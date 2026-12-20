@@ -23,17 +23,17 @@ public final class primaire_partitie_tabel {
         public long sectie_AANTAL() { return sectie_AANTAL; }
     }
 
-    public List<partitie_WAARDE> Lezen(byte[] 첫구역) {
-        if (첫구역 == null || 첫구역.length < 512
-                || (첫구역[510] & 0xff) != 0x55 || (첫구역[511] & 0xff) != 0xaa) {
+    public List<partitie_WAARDE> Lezen(byte[] eersteSectie) {
+        if (eersteSectie == null || eersteSectie.length < 512
+                || (eersteSectie[510] & 0xff) != 0x55 || (eersteSectie[511] & 0xff) != 0xaa) {
             throw new IllegalArgumentException("올바른 MBR이 아닙니다.");
         }
         List<partitie_WAARDE> resultaat = new ArrayList<partitie_WAARDE>();
         for (int INDEX = 0; INDEX < 4; INDEX++) {
             int positie = 446 + INDEX * 16;
-            int soort_WAARDE = 첫구역[positie + 4] & 0xff;
-            long starten = little_endian_geheel_getal(첫구역, positie + 8);
-            long Grootte = little_endian_geheel_getal(첫구역, positie + 12);
+            int soort_WAARDE = eersteSectie[positie + 4] & 0xff;
+            long starten = little_endian_geheel_getal(eersteSectie, positie + 8);
+            long Grootte = little_endian_geheel_getal(eersteSectie, positie + 12);
             if (soort_WAARDE != 0 && Grootte != 0) {
                 resultaat.add(new partitie_WAARDE(soort_WAARDE, starten, Grootte));
             }

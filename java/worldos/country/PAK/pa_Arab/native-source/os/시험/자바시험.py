@@ -24,13 +24,13 @@ def تدوین_قدر(مشین, ناں, اجزاء_قدر, ذخیرہ_کرو_ق�
         مشین.기다림('...> ', چلاؤ)
     چلاؤ = len(مشین.لاگ_صف)
     مشین.직렬.sendall(b'.save\n' if ذخیرہ_کرو_قدر else b'.cancel\n')
-    결과 = مشین.기다림('jkoros> ', چلاؤ)
-    assert ('Saved:' if ذخیرہ_کرو_قدر else 'Cancelled; original preserved') in 결과, 결과
+    نَتِیجَہ = مشین.기다림('jkoros> ', چلاؤ)
+    assert ('Saved:' if ذخیرہ_کرو_قدر else 'Cancelled; original preserved') in نَتِیجَہ, نَتِیجَہ
 
 
 def فائل_پتا():
-    결과 = subprocess.check_output(['nm', '-n', str(위치 / 'build/kernel.elf')], universal_newlines=True)
-    for لائن in 결과.splitlines():
+    نَتِیجَہ = subprocess.check_output(['nm', '-n', str(위치 / 'build/kernel.elf')], universal_newlines=True)
+    for لائن in نَتِیجَہ.splitlines():
         if لائن.endswith(' ram_files'):
             return int(لائن.split()[0], 16)
     raise AssertionError('ram_files symbol missing')
@@ -48,9 +48,9 @@ def مہمان_فائل(مشین, سلاٹ_قدر, سائز, راہ):
     raise AssertionError('guest file export failed')
 
 
-def 실행시험(종류):
-    مشین = مجازی_مشین(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, نیٹ_ورک_قدر=False)
-    결과 = {}
+def 실행시험(قسم):
+    مشین = مجازی_مشین(위치 / ('build/kernel.elf' if قسم == 'elf' else 'build/kernel.iso'), قسم, نیٹ_ورک_قدر=False)
+    نَتِیجَہ = {}
     try:
         مشین.حکم('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
         مشین.حکم('java -version', ['class 45..52 subset; not OpenJDK', 'Exit: 0'])
@@ -99,7 +99,7 @@ def 실행시험(종류):
         기대 = ['720', '21', '0', 'true', 'false', 'true', '-2147483648', 'guest', '5', '2',
                 'sum=21', '12xfalse', 'logic=true', 'b', 'letter=b', '20']
         출력 = مشین.حکم('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
-        결과['guest_output'] = 출력
+        نَتِیجَہ['guest_output'] = 출력
         داخلہ_فرست = مشین.حکم('ls', ['Calc.class'])
         سائز = int(re.search(r'Calc\.class\s+(\d+) bytes', داخلہ_فرست).group(1))
         with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as ڈائریکٹری_قدر:
@@ -107,8 +107,8 @@ def 실행시험(종류):
             کوائف = مہمان_فائل(مشین, 3, سائز, راہ)
             اصلی_کوائف = subprocess.check_output(['java', '-Xverify:all', '-cp', ڈائریکٹری_قدر, 'Calc', '6', 'guest'], universal_newlines=True)
             assert اصلی_کوائف.splitlines() == 기대, اصلی_کوائف
-            결과['class_sha256'] = hashlib.sha256(کوائف).hexdigest()
-            결과['openjdk_output'] = اصلی_کوائف
+            نَتِیجَہ['class_sha256'] = hashlib.sha256(کوائف).hexdigest()
+            نَتِیجَہ['openjdk_output'] = اصلی_کوائف
         # 실패한 تدوین_قدر/컴파일은 기존 class를 보존한다.
         تدوین_قدر(مشین, 'Calc.java', 'not Java at all', ذخیرہ_کرو_قدر=False)
         مشین.حکم('javac Calc.java', ['Compiled:', 'Exit: 0'])
@@ -156,9 +156,9 @@ def 실행시험(종류):
         مشین.حکم('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
         مشین.حکم('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in مشین.لاگ_صف.decode('utf-8', 'replace')
-        결과['serial'] = مشین.لاگ_صف.decode('utf-8', 'replace')
-        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
-        return 결과
+        نَتِیجَہ['serial'] = مشین.لاگ_صف.decode('utf-8', 'replace')
+        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(قسم))
+        return نَتِیجَہ
     finally:
         مشین.بند_کرو()
 
@@ -178,15 +178,15 @@ def 주코드(کوائف):
         return قدر
     문자들 = {}
     for 수 in range(1, 짧()):
-        종류 = کوائف[위치값]
+        قسم = کوائف[위치값]
         위치값 += 1
-        if 종류 == 1:
+        if قسم == 1:
             لمبائی_قدر = 짧()
             문자들[수] = کوائف[위치값:위치값 + لمبائی_قدر]
             위치값 += لمبائی_قدر
-        elif 종류 in (7, 8): 위치값 += 2
-        elif 종류 in (3, 9, 10, 12): 위치값 += 4
-        else: raise AssertionError(종류)
+        elif قسم in (7, 8): 위치값 += 2
+        elif قسم in (3, 9, 10, 12): 위치값 += 4
+        else: raise AssertionError(قسم)
     위치값 += 6
     개수 = 짧()
     위치값 += 개수 * 2
@@ -259,6 +259,6 @@ if __name__ == '__main__':
     해석 = argparse.ArgumentParser()
     해석.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
     인수 = 해석.parse_args()
-    결과 = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
-    결과['import'] = 적재시험()
-    (위치 / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')
+    نَتِیجَہ = {قسم: 실행시험(قسم) for قسم in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
+    نَتِیجَہ['import'] = 적재시험()
+    (위치 / 'build/자바시험.json').write_text(json.dumps(نَتِیجَہ, ensure_ascii=False, indent=2) + '\n')

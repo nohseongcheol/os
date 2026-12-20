@@ -38,5 +38,193 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "이름": "kirteN",
+      "가운데": "pdeng",
+      "경계": "sing_mana",
+      "넷째": "ba_sáw",
+      "다섯째": "ba_san",
+      "단어": "ktien",
+      "둘": "ár",
+      "둘째": "ba_ár",
+      "셋째": "ba_lái",
+      "첫째": "nyngkong",
+      "클래스명": "kyrteng_badei_kajuh",
+      "하나": "wei",
+      "test_낱말": "test_ktien",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "pdeng",
+      "wikt-native/Khasi"
+    ],
+    "경계": [
+      "sing-mana",
+      "wikt-native/Khasi",
+      {
+        "entry_language": "Khasi",
+        "form": "সীমানা",
+        "language": "bn",
+        "relation": "borrowed"
+      }
+    ],
+    "넷째": [
+      "ba sáw",
+      "number-tables/khasi.htm"
+    ],
+    "다섯째": [
+      "ba san",
+      "number-tables/khasi.htm"
+    ],
+    "단어": [
+      "ktien",
+      "wikt-native/Khasi",
+      {
+        "entry_language": "Khasi",
+        "form": "*ktəːɲ",
+        "language": "aav-pkl-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘": [
+      "ár",
+      "number-tables/khasi.htm"
+    ],
+    "둘째": [
+      "ba ár",
+      "number-tables/khasi.htm"
+    ],
+    "셋째": [
+      "ba lái",
+      "number-tables/khasi.htm"
+    ],
+    "이름": [
+      "kirteN",
+      "panlex/110/kha-000/57"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "nyngkong",
+      "wikt-native/Khasi"
+    ],
+    "클래스명": [
+      "kyrteng badei kajuh",
+      "plm/31729152/kha-000"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "wei",
+      "wikt-native/Khasi",
+      {
+        "entry_language": "Khasi",
+        "form": "*wiː",
+        "language": "aav-khs-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Khasi/pdeng": {
+      "url": "https://en.wiktionary.org/wiki/pdeng#Khasi",
+      "language": "kha"
+    },
+    "wikt-native/Khasi/sing-mana": {
+      "url": "https://en.wiktionary.org/wiki/sing-mana#Khasi",
+      "language": "kha"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "number-tables/khasi.htm": {
+      "language": "Khasi",
+      "sha256": "0a6ff98958e0ed1933dc3d486f2a3d5a394c791014651522ad202714aa531123",
+      "url": "https://www.omniglot.com/language/numbers/khasi.htm"
+    },
+    "wikt-native/Khasi/ktien": {
+      "url": "https://en.wiktionary.org/wiki/ktien#Khasi",
+      "language": "kha"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Khasi/nyngkong": {
+      "url": "https://en.wiktionary.org/wiki/nyngkong#Khasi",
+      "language": "kha"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt-native/Khasi/wei": {
+      "url": "https://en.wiktionary.org/wiki/wei#Khasi",
+      "language": "kha"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ktien",
+      "subject_role": "단어",
+      "attestation": [
+        "ktien",
+        "wikt-native/Khasi",
+        {
+          "entry_language": "Khasi",
+          "form": "*ktəːɲ",
+          "language": "aav-pkl-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Khasi/ktien": {
+          "url": "https://en.wiktionary.org/wiki/ktien#Khasi",
+          "language": "kha"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

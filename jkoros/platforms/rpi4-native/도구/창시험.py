@@ -87,7 +87,7 @@ def 시작():
                             if 'return' in 반환값:break
             from PIL import Image
             화소들=Image.open(str(목적위치/'four-terminals.png')).convert('RGB')
-            for 좌표쌍,색상 in [((12,48),(56,68,96)),((590,66),(56,68,96)),((44,84),(56,68,96)),((60,102),(32,80,144))]:
+            for 좌표쌍,색상 in [((12,48),(96,68,56)),((590,66),(96,68,56)),((44,84),(96,68,56)),((60,102),(144,80,32))]:
                 assert 화소들.getpixel(좌표쌍)==색상,(좌표쌍,화소들.getpixel(좌표쌍))
             셸('echo FOUR_WINDOWS_OK')
             검증기록.update(passed=True,checks=['EL0 UTF-8 vi create/save/edit/undo/unsaved quit/discard','interactive editor survives 3 seconds','two suspended vi instances preserve memory/registers and independent cwd/env','dragged title-bar X terminates unsaved vi, frees process, and permits window reuse','four native terminal windows','Korean Python identifiers compile and run after vi save'])

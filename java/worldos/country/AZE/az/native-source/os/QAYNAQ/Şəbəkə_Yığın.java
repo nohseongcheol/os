@@ -58,12 +58,12 @@ public final class Şəbəkə_Yığın {
     static int eynisəviyyəli_ünvan(int tutacaq_VALUE) { int slot_daxiletmə = INDEX(tutacaq_VALUE); return slot_daxiletmə < 0 ? -9 : RECEIVED_ünvan[slot_daxiletmə]; }
     static int 상대접속번호(int tutacaq_VALUE) { int slot_daxiletmə = INDEX(tutacaq_VALUE); return slot_daxiletmə < 0 ? -9 : 받은접속번호[slot_daxiletmə]; }
 
-    static void 바깥머리(int 종류, boolean yayım_VALUE) {
+    static void 바깥머리(int tip, boolean yayım_VALUE) {
         for (int INDEX = 0; INDEX < 6; INDEX++) {
             출력틀[INDEX] = yayım_VALUE ? 255 : 찾은장치[INDEX];
             출력틀[6 + INDEX] = Şəbəkə_drayver.cihaz_ünvan[INDEX];
         }
-        넣기16(출력틀, 12, 종류);
+        넣기16(출력틀, 12, tip);
     }
     static void HTTP_sorğusu_ünvan(int təyinat_VALUE_a0fbc067) {
         바깥머리(0x0806, true);
@@ -78,14 +78,14 @@ public final class Şəbəkə_Yığın {
     static void Proses_ünvan(int uzunluq_VALUE) {
         if (uzunluq_VALUE < 42 || tam_ədəd_16(입력틀, 14) != 1 || tam_ədəd_16(입력틀, 16) != 0x0800
             || 입력틀[18] != 6 || 입력틀[19] != 4 || tam_ədəd_32(입력틀, 38) != 내주소) { 폐기수++; return; }
-        int 종류 = tam_ədəd_16(입력틀, 20), eynisəviyyəli_VALUE = tam_ədəd_32(입력틀, 28);
-        if (종류 == 2 && eynisəviyyəli_VALUE == 찾을주소) {
+        int tip = tam_ədəd_16(입력틀, 20), eynisəviyyəli_VALUE = tam_ədəd_32(입력틀, 28);
+        if (tip == 2 && eynisəviyyəli_VALUE == 찾을주소) {
             for (int INDEX = 0; INDEX < 6; INDEX++) {
                 if (입력틀[6 + INDEX] != 입력틀[22 + INDEX] || 입력틀[32 + INDEX] != Şəbəkə_drayver.cihaz_ünvan[INDEX]) return;
             }
             for (int INDEX = 0; INDEX < 6; INDEX++) 찾은장치[INDEX] = 입력틀[22 + INDEX];
             찾은주소 = eynisəviyyəli_VALUE;
-        } else if (종류 == 1) {
+        } else if (tip == 1) {
             바깥머리(0x0806, false);
             넣기16(출력틀, 14, 1); 넣기16(출력틀, 16, 0x0800);
             출력틀[18] = 6; 출력틀[19] = 4; 넣기16(출력틀, 20, 2);
@@ -140,9 +140,9 @@ public final class Şəbəkə_Yığın {
         int Sonrakı_element = (ünvan & Şəbəkə_maska) == (내주소 & Şəbəkə_maska) ? ünvan : şlüz_VALUE;
         if (Sonrakı_element == 찾은주소) return 0;
         찾을주소 = Sonrakı_element;
-        int İcra_Et = cihaz_VALUE.밀리초(), Sonrakı_HTTP_sorğusu = İcra_Et;
-        while (cihaz_VALUE.밀리초() - İcra_Et < 1000) {
-            if (cihaz_VALUE.밀리초() - Sonrakı_HTTP_sorğusu >= 0) { HTTP_sorğusu_ünvan(Sonrakı_element); Sonrakı_HTTP_sorğusu += 300; }
+        int İcra_Et = cihaz_VALUE.millisaniyə(), Sonrakı_HTTP_sorğusu = İcra_Et;
+        while (cihaz_VALUE.millisaniyə() - İcra_Et < 1000) {
+            if (cihaz_VALUE.millisaniyə() - Sonrakı_HTTP_sorğusu >= 0) { HTTP_sorğusu_ünvan(Sonrakı_element); Sonrakı_HTTP_sorğusu += 300; }
             yoxlamaq();
             if (찾은주소 == Sonrakı_element) return 0;
             cihaz_VALUE.잠시양보();
@@ -173,7 +173,7 @@ public final class Şəbəkə_Yığın {
     static int 받기(int tutacaq_VALUE, int[] verilənlər, int 용량, int 제한) {
         int slot_daxiletmə = INDEX(tutacaq_VALUE);
         if (slot_daxiletmə < 0) return -9;
-        int İcra_Et = cihaz_VALUE.밀리초();
+        int İcra_Et = cihaz_VALUE.millisaniyə();
         while (true) {
             yoxlamaq();
             int uzunluq_VALUE = RECEIVED_uzunluq[slot_daxiletmə];
@@ -184,7 +184,7 @@ public final class Şəbəkə_Yığın {
                 return uzunluq_VALUE;
             }
             if (제한 == 0) return -11;
-            if (cihaz_VALUE.밀리초() - İcra_Et >= 제한) return -110;
+            if (cihaz_VALUE.millisaniyə() - İcra_Et >= 제한) return -110;
             cihaz_VALUE.잠시양보();
         }
     }

@@ -18,13 +18,13 @@ class 실행오류(RuntimeError):
     pass
 
 
-def կատարել_խեցի_հրաման(인수):
-    환경 = dict(os.environ, LC_ALL='C')
-    չափ = subprocess.run([str(արժեք) for արժեք in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+def կատարել_խեցի_հրաման(արգումենտ):
+    Միջավայր = dict(os.environ, LC_ALL='C')
+    չափ = subprocess.run([str(արժեք) for արժեք in արգումենտ], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                         env=Միջավայր, timeout=180)
     Բովանդակություն_արժեք = չափ.stdout.decode('utf-8', 'replace')
     if չափ.returncode:
-        raise 실행오류('Հրահանգ ձախողում_արժեք: ' + ' '.join(str(արժեք) for արժեք in 인수) + '\n' + Բովանդակություն_արժեք[-10000:])
+        raise 실행오류('Հրահանգ ձախողում_արժեք: ' + ' '.join(str(արժեք) for արժեք in արգումենտ) + '\n' + Բովանդակություն_արժեք[-10000:])
     return Բովանդակություն_արժեք
 
 
@@ -223,8 +223,8 @@ def Գործարկել():
         raise 실행오류('/dev/vboxdrv에 접근할 수 없습니다. հոստ 드라이버 또는 샌드박스 권한을 확인하세요. 자동 재설치/թույլտվություն_արժեք 변경은 하지 않습니다.')
     os.umask(0o077)
     կատարել_հրաման.Ճանապարհ('lock').parent.mkdir(parents=True, exist_ok=True)
-    with կատարել_հրաման.Ճանապարհ('lock').open('a') as 잠금:
-        try: fcntl.flock(잠금, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    with կատարել_հրաման.Ճանապարհ('lock').open('a') as Կողպել:
+        try: fcntl.flock(Կողպել, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError: raise 실행오류('다른 jkoros VirtualBox կատարել_հրաման 작업이 진행 중입니다.')
         print(json.dumps(կատարել_հրաման.կատարել_հրաման(), ensure_ascii=False, indent=2))
 

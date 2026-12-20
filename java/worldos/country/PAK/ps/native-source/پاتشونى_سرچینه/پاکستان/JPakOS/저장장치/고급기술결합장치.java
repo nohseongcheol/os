@@ -34,7 +34,7 @@ public final class 고급기술결합장치 {
         System.arraycopy(쓸자료, 0, اومتوک, برخه_لړیال * 구역크기, 구역크기);
     }
 
-    public void 지우기() {
+    public void ړنګول() {
         if (읽기전용) {
             throw new IllegalStateException("لوستل 전용 장치입니다.");
         }

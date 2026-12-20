@@ -2,7 +2,7 @@
 /* Passive FTP service in EL1. Uploads commit to the Java RAM VFS only after EOF. */
 #include "통신망.h"
 #include "string.h"
-#include "파일규약.h"
+#include "파일호출규약.h"
 extern uintptr_t 보드밀리초(void);
 extern int32_t 자바파일항목길이(int32_t), 자바파일항목바이트(int32_t,int32_t), 자바파일항목크기(int32_t);
 extern int32_t 자바파일항목개수(void);
@@ -100,7 +100,7 @@ static void 명령(void) {
     else if (같은지(줄, "PASV")) 수동연결준비(0);
     else if (같은지(줄, "EPSV")) { if (*부가인수 && !같은지(부가인수, "1")) 응답("522 IPv4 only\r\n"); else 수동연결준비(1); }
     else if (같은지(줄, "ABOR")) { 전송멈추기(); 응답("226 Transfer aborted\r\n"); }
-    else if (같은지(줄, "DELE")) { 응답(경로(부가인수) && pk_unlink(파일이름) == 0 ? "250 Deleted\r\n" : "550 Cannot delete file\r\n"); }
+    else if (같은지(줄, "DELE")) { 응답(경로(부가인수) && 체계파일이름지우기(파일이름) == 0 ? "250 Deleted\r\n" : "550 Cannot delete file\r\n"); }
     else if (같은지(줄, "LIST") || 같은지(줄, "NLST") || 같은지(줄, "MLSD")) {
         if (수행작업) { 응답("450 Transfer in progress\r\n"); return; }
         if (수동연결 < 0 && 자료 < 0) { 응답("425 Use PASV or EPSV\r\n"); return; }
@@ -110,8 +110,8 @@ static void 명령(void) {
     }
     else if (같은지(줄, "SIZE")) {
         if (!경로(부가인수)) { 응답("550 Invalid filename\r\n"); return; }
-        int 파일기술자 = pk_open(파일이름, 읽기전용, 0); if (파일기술자 < 0) { 응답("550 File unavailable\r\n"); return; }
-        int 크기 = pk_size(파일기술자); pk_close(파일기술자); char 응답자료[32] = "213 "; unsigned 개수 = 4;
+        int 파일기술자 = 체계파일열기(파일이름, 읽기전용, 0); if (파일기술자 < 0) { 응답("550 File unavailable\r\n"); return; }
+        int 크기 = 체계파일크기읽기(파일기술자); 체계파일닫기(파일기술자); char 응답자료[32] = "213 "; unsigned 개수 = 4;
         수치(크기, 응답자료, &개수); 응답자료[개수++] = '\r'; 응답자료[개수++] = '\n'; 응답자료[개수] = 0; 응답(응답자료);
     } else if (같은지(줄, "STOR") || 같은지(줄, "RETR")) {
         if (수행작업) { 응답("450 Transfer in progress\r\n"); return; }
@@ -120,9 +120,9 @@ static void 명령(void) {
         수행작업 = 같은지(줄, "STOR") ? 1 : 2; 사용량 = 보낸수 = 실패여부 = 0;
         memcpy(전송파일이름, 파일이름, strlen(파일이름) + 1);
         if (수행작업 == 2) {
-            int 파일기술자 = pk_open(파일이름, 읽기전용, 0);
+            int 파일기술자 = 체계파일열기(파일이름, 읽기전용, 0);
             if (파일기술자 < 0) { 수행작업 = 0; 응답("550 File unavailable\r\n"); return; }
-            int 개수 = pk_read(파일기술자, 전송상태, sizeof(전송상태)); pk_close(파일기술자);
+            int 개수 = 체계파일읽기(파일기술자, 전송상태, sizeof(전송상태)); 체계파일닫기(파일기술자);
             if (개수 < 0) { 수행작업 = 0; 응답("451 Read failed\r\n"); return; } 사용량 = 개수;
         }
         응답("150 Opening binary data connection\r\n");
@@ -158,8 +158,8 @@ void 파일전송살피기(void) {
         if (개수 == 0) {
             int 결과 = -1;
             if (!실패여부) {
-                int 파일기술자 = pk_open(전송파일이름, 쓰기전용 | 없으면만들기 | 내용비우기, 0600);
-                if (파일기술자 >= 0) { 결과 = pk_write(파일기술자, 전송상태, 사용량); pk_close(파일기술자); }
+                int 파일기술자 = 체계파일열기(전송파일이름, 쓰기전용 | 없으면만들기 | 내용비우기, 0600);
+                if (파일기술자 >= 0) { 결과 = 체계파일쓰기(파일기술자, 전송상태, 사용량); 체계파일닫기(파일기술자); }
             }
             int 성공여부 = !실패여부 && 결과 == (int)사용량; 전송멈추기(); 응답(성공여부 ? "226 Upload committed to RAM\r\n" : "552 File exceeds RAM limit or storage full\r\n"); break;
         }
@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == 응답크기) { 응답크기 = 응답전송량 = 0; if (끝내기) 연결끊기(); }
 }
+
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));
+extern __typeof__(파일전송제어) ftp_control __attribute__((alias("파일전송제어")));

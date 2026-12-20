@@ -18,13 +18,13 @@ public final class Workspace {
     private final JTextField path = new JTextField("NNONO.java", 26);
     private final JTextField Linnya = new JTextField("NNONO", 15);
     private final JTextField arguments = new JTextField(25);
-    private final Properties messages = new Properties();
+    private final Properties Bubaka_bwa_sisitemu = new Properties();
     private final Path Tterekero = Paths.get(System.getProperty("user.home"), "workspace");
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private volatile Process process;
 
     private String Bulambe(String key) {
-        return messages.getProperty(key, key);
+        return Bubaka_bwa_sisitemu.getProperty(key, key);
     }
 
     private void append(String Bigambo) {
@@ -120,7 +120,7 @@ public final class Workspace {
 
     private void initialize() {
         try (Reader reader = new InputStreamReader(Workspace.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
-            messages.load(reader);
+            Bubaka_bwa_sisitemu.load(reader);
             Files.createDirectories(Tterekero);
         } catch (Exception exception) { throw new IllegalStateException(exception); }
         window.setTitle(Bulambe("workspace") + " · WorldOS " + Bulambe("identity"));

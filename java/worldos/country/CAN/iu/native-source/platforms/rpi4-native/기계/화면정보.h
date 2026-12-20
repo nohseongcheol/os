@@ -11,8 +11,8 @@ void 보드그림준비(volatile uint32_t *titiqqat, unsigned 폭, unsigned taki
 int 보드그림범위(int *가로, int *세로, int *폭, int *takininga_atuutilik);
 int 보드그림시작(int 가로, int 세로, int 폭, int takininga_atuutilik);
 void 보드그림마침(void);
-void 보드사각그림(int 가로, int 세로, int 폭, int takininga_atuutilik, uint32_t 색);
-/* taannallarik_titiqqat saqqilli_atuutilik 메모리에 기록한 pel 수. 포인터 갱신은 제외한다. */
+void 보드사각그림(int 가로, int 세로, int 폭, int takininga_atuutilik, uint32_t ᐊᒥᐊᑦ);
+/* taannallarik_titiqqat saqqilli_atuutilik 메모리에 기록한 pel ᓈᓴᐅᑦ. 포인터 갱신은 제외한다. */
 uint64_t 보드그림기록수(void);
 uint32_t 보드화면읽기(unsigned 가로, unsigned 세로);
 #endif

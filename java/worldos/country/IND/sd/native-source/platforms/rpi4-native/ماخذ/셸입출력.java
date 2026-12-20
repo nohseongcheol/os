@@ -7,7 +7,7 @@ public final class 셸입출력 {
     static int ناڪامي_قدر;
     static boolean اجازت_ڏيو_متعامل = true;
     public static int 대화가능() { return اجازت_ڏيو_متعامل && 입력파일 < 3 && آئوٽ_پٽ_فائل < 3 && !파이프입력 && !파이프출력 ? 1 : 0; }
-    public static int 출력(int چينل_قدر, int قدر) {
+    public static int آئوٽ_پٽ(int چينل_قدر, int قدر) {
         if (چينل_قدر != 1) return 0;
         if (آئوٽ_پٽ_فائل >= 3) { int 처리값 = ميموري_فائلون.لکو(آئوٽ_پٽ_فائل, قدر); if (처리값 < 0) ناڪامي_قدر = 처리값; return 1; }
         if (!파이프출력) return 0;
@@ -15,7 +15,7 @@ public final class 셸입출력 {
         else 출력자료[출력길이++] = قدر;
         return 1;
     }
-    public static int 입력() {
+    public static int اِن_پُٽ() {
         if (입력파일 >= 3) { int 처리값 = ميموري_فائلون.읽기(입력파일); return 처리값 == 256 ? -2 : 처리값; }
         if (파이프입력) return 입력위치 < 입력길이 ? 입력자료[입력위치++] : -2;
         return -3; // UART로 اڳيان_قدر

@@ -9,6 +9,6 @@ if __name__ == '__main__':
     program_Launcher.run_module('BLD_PYTHON', run_name='__main__', alter_sys=True)
 else:
     gerçekleme = AL_değer.import_module('BLD_PYTHON')
-    eşleme_değer = {'ld': 'bağlayıcı_araç', 'archive': 'Arşiv', 'SHA256': 'doğrulama_özet', 'build_python': 'açmak_PYTHON', 'root': 'kök_ADRES', 'source': '원본자료', 'name': 'İsim', 'path': 'yol', 'VERSION': 'sürüm_değer_237a4c94', 'cc': 'C_derleyici', 'tar': '타르꾸러미', 'newlib': '뉴리브포함경로', 'member': 'üye'}
+    eşleme_değer = {'ld': 'bağlayıcı_araç', 'archive': 'Arşiv', 'SHA256': 'doğrulama_özet', 'build_python': 'açmak_PYTHON', 'root': 'kök_ADRES', 'source': 'özgünVeri', 'name': 'İsim', 'path': 'yol', 'VERSION': 'sürüm_değer_237a4c94', 'cc': 'C_derleyici', 'tar': 'tarPaketi', 'newlib': 'newlibBaşlıkDosyalarıYolu', 'member': 'üye'}
     for Önceki_öğe, geçerli_öğe in eşleme_değer.items():
         if hasattr(gerçekleme, geçerli_öğe): globals()[Önceki_öğe] = getattr(gerçekleme, geçerli_öğe)

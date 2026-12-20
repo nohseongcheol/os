@@ -21,7 +21,7 @@ public final class igendanwa_agaciro {
     public static native void Gutegura_ukoresha_porogaramu();
     public static native void ukoresha_gukuraho_TOC();
     public static native int ihuriro_ukoresha_porogaramu(int icyinjizwa_aderesi, int 스택주소);
-    public static native int 밀리초();
+    public static native int milisegonda();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

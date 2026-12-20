@@ -16,8 +16,18 @@ static volatile uint32_t ਪੱਤਰ_ਡੱਬਾ_ਸਮੱਗਰੀ[64] __attr
 static unsigned 화면준비됨;
 static uint32_t 팔기억킬로바이트;
 
-void *memset(void *ਸਮੱਗਰੀ_ਸਥਿਤੀ_ਬਦਲੋ, int ਵਰਣ_ਕੋਡ, size_t 개수) { unsigned char *ਅਗਲਾ_ਔਫਸੈਟ = ਸਮੱਗਰੀ_ਸਥਿਤੀ_ਬਦਲੋ; while (개수--) *ਅਗਲਾ_ਔਫਸੈਟ++ = ਵਰਣ_ਕੋਡ; return ਸਮੱਗਰੀ_ਸਥਿਤੀ_ਬਦਲੋ; }
-void *memcpy(void *ਮੰਜਿਲ_ਸਮੱਗਰੀ, const void *ਨਿਰਭਰ_ਰਹਿਣ_ਵਾਲਾ_ਸਮੱਗਰੀ, size_t 개수) { unsigned char *첫째값 = ਮੰਜਿਲ_ਸਮੱਗਰੀ; const unsigned char *둘째값 = ਨਿਰਭਰ_ਰਹਿਣ_ਵਾਲਾ_ਸਮੱਗਰੀ; while (개수--) *첫째값++ = *둘째값++; return ਮੰਜਿਲ_ਸਮੱਗਰੀ; }
+void *ਮੈਮਰੀ_ਦੇ_ਬਾਈਟ_ਭਰੋ(void *ਮੰਜ਼ਿਲ_ਦਾ_ਪਤਾ, int ਭਰਨ_ਦਾ_ਮੁੱਲ, size_t ਬਾਈਟਾਂ_ਦੀ_ਗਿਣਤੀ) {
+    for (size_t ਬਾਈਟ_ਦਾ_ਸੂਚਕ = 0; ਬਾਈਟ_ਦਾ_ਸੂਚਕ < ਬਾਈਟਾਂ_ਦੀ_ਗਿਣਤੀ; ++ਬਾਈਟ_ਦਾ_ਸੂਚਕ) {
+        ((unsigned char *)ਮੰਜ਼ਿਲ_ਦਾ_ਪਤਾ)[ਬਾਈਟ_ਦਾ_ਸੂਚਕ] = (unsigned char)ਭਰਨ_ਦਾ_ਮੁੱਲ;
+    }
+    return ਮੰਜ਼ਿਲ_ਦਾ_ਪਤਾ;
+}
+void *ਮੈਮਰੀ_ਦੇ_ਬਾਈਟ_ਨਕਲ_ਕਰੋ(void *ਮੰਜ਼ਿਲ_ਦਾ_ਪਤਾ, const void *ਸਰੋਤ_ਦਾ_ਪਤਾ, size_t ਬਾਈਟਾਂ_ਦੀ_ਗਿਣਤੀ) {
+    for (size_t ਬਾਈਟ_ਦਾ_ਸੂਚਕ = 0; ਬਾਈਟ_ਦਾ_ਸੂਚਕ < ਬਾਈਟਾਂ_ਦੀ_ਗਿਣਤੀ; ++ਬਾਈਟ_ਦਾ_ਸੂਚਕ) {
+        ((unsigned char *)ਮੰਜ਼ਿਲ_ਦਾ_ਪਤਾ)[ਬਾਈਟ_ਦਾ_ਸੂਚਕ] = ((const unsigned char *)ਸਰੋਤ_ਦਾ_ਪਤਾ)[ਬਾਈਟ_ਦਾ_ਸੂਚਕ];
+    }
+    return ਮੰਜ਼ਿਲ_ਦਾ_ਪਤਾ;
+}
 
 static int ਪੱਤਰ_ਡੱਬਾ(void) {
     uint32_t 요청 = (uint32_t)(uintptr_t)ਪੱਤਰ_ਡੱਬਾ_ਸਮੱਗਰੀ | 8;
@@ -66,7 +76,7 @@ static unsigned 직렬이전글자;
     return ਕੀਮਤ & 255;
 }
 ਮਸ਼ੀਨ_ਸ਼ਬਦ 보드글자읽기(void) {
-    network_poll();
+    통신망살피기();
     static unsigned 꾸러미안쪽,사용량; static unsigned char ਪੈਕੇਟ_ਸਮੱਗਰੀ[6];
     if(ਟਰਮੀਨਲ_ਲੰਬਿਤ())return (uint32_t)-4096;
     if(흐름목록){int32_t ਵਰਣ_ਕੋਡ=자바셸입력();if(ਵਰਣ_ਕੋਡ!=-3)return (uint32_t)ਵਰਣ_ਕੋਡ;}
@@ -132,15 +142,15 @@ void 보드준비(void) {
     기억장벽();
     직렬글출력("JKOROS AARCH64 BARE METAL\r\n");
     사용자체계준비();
-    network_init();
+    ਤਿਆਰ_ਕਰੋ_ਨੈਟਵਰਕ();
 }
-ਮਸ਼ੀਨ_ਸ਼ਬਦ ਬੋਰਡ_ਫਈਲ_ਦਾ_ਖਰੜਾ_ਤਬਦਾਲਾ(ਮਸ਼ੀਨ_ਸ਼ਬਦ ਐਕਸ਼ਨ) { return (uint32_t)ftp_control((int)ਐਕਸ਼ਨ); }
+ਮਸ਼ੀਨ_ਸ਼ਬਦ ਬੋਰਡ_ਫਈਲ_ਦਾ_ਖਰੜਾ_ਤਬਦਾਲਾ(ਮਸ਼ੀਨ_ਸ਼ਬਦ ਐਕਸ਼ਨ) { return (uint32_t)ਲਿਖਤ_ਪੱਤਰ_ਸਥਾਂਨਤਰ_ਨਿਯੰਤਰਣ((int)ਐਕਸ਼ਨ); }
 ਮਸ਼ੀਨ_ਸ਼ਬਦ ਬੋਰਡ_ਨੈਟਵਰਕ_ਸਥਿਤੀ(ਮਸ਼ੀਨ_ਸ਼ਬਦ ਦਾਖਲਾ_ਕੀਮਤ, ਮਸ਼ੀਨ_ਸ਼ਬਦ ਅਨੁਕ੍ਰਮਣਿਕਾ) { return 망상태읽기(ਦਾਖਲਾ_ਕੀਮਤ, ਅਨੁਕ੍ਰਮਣਿਕਾ); }
 ਮਸ਼ੀਨ_ਸ਼ਬਦ ਬੋਰਡ_ਨੈਟਵਰਕ_ਸੈਟਿੰਗਾਂ(ਮਸ਼ੀਨ_ਸ਼ਬਦ ਐਕਸ਼ਨ, ਮਸ਼ੀਨ_ਸ਼ਬਦ ਪਤਾ, ਮਸ਼ੀਨ_ਸ਼ਬਦ ਮਾਸਕ_ਕੀਮਤ, ਮਸ਼ੀਨ_ਸ਼ਬਦ ਗੇਟਵੇ_ਕੀਮਤ) { return (uint32_t)ਰੂਪ_ਦਿਉ_ਨੈਟਵਰਕ(ਐਕਸ਼ਨ, ਪਤਾ, ਮਾਸਕ_ਕੀਮਤ, ਗੇਟਵੇ_ਕੀਮਤ); }
 ਮਸ਼ੀਨ_ਸ਼ਬਦ 보드응답보내기(ਮਸ਼ੀਨ_ਸ਼ਬਦ ਪਤਾ, ਮਸ਼ੀਨ_ਸ਼ਬਦ ਕ੍ਰਮ_ਕੀਮਤ) { return (uint32_t)응답시험시작(ਪਤਾ, ਕ੍ਰਮ_ਕੀਮਤ); }
 ਮਸ਼ੀਨ_ਸ਼ਬਦ 보드응답읽기(ਮਸ਼ੀਨ_ਸ਼ਬਦ ਦਾਖਲਾ_ਕੀਮਤ) { return (uint32_t)응답시험읽기(ਦਾਖਲਾ_ਕੀਮਤ); }
 ਮਸ਼ੀਨ_ਸ਼ਬਦ 보드전원끄기(void) {
-    ftp_control(0);
+    ਲਿਖਤ_ਪੱਤਰ_ਸਥਾਂਨਤਰ_ਨਿਯੰਤਰਣ(0);
     for (unsigned ਅਨੁਕ੍ਰਮਣਿਕਾ=0; ਅਨੁਕ੍ਰਮਣਿਕਾ<32; ਅਨੁਕ੍ਰਮਣਿਕਾ++) ਬੰਦ_ਕਰੋ_ਨੈਟਵਰਕ(ਅਨੁਕ੍ਰਮਣਿਕਾ);
     for (unsigned ਅਨੁਕ੍ਰਮਣਿਕਾ=0; ਅਨੁਕ੍ਰਮਣਿਕਾ<4; ਅਨੁਕ੍ਰਮਣਿਕਾ++) ਬੋਰਡ_ਉਪਭੋਗਤਾ_ਨਿਯੰਤਰਣ(32+ਅਨੁਕ੍ਰਮਣਿਕਾ);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -207,7 +217,7 @@ static int 현재작업;
 extern void ਸੰਦਰਭ_ਸਵਿੱਚ(ਸੰਦਰਭ_fe31e688 *, ਸੰਦਰਭ_fe31e688 *);
 extern void 자바작업(int32_t);
 ਮਸ਼ੀਨ_ਸ਼ਬਦ ਬੋਰਡ_ਮੁਅੱਤਲ(void) {
-    network_poll();
+    통신망살피기();
     int 이전 = 현재작업, ਅਗਲਾ_ਆਇਟਮ = (이전 + 1) % 3;
     while (ਅਗਲਾ_ਆਇਟਮ != 이전 && !실행중[ਅਗਲਾ_ਆਇਟਮ]) ਅਗਲਾ_ਆਇਟਮ = (ਅਗਲਾ_ਆਇਟਮ + 1) % 3;
     if (ਅਗਲਾ_ਆਇਟਮ != 이전) {
@@ -227,7 +237,7 @@ static void ਕਾਰਜ_ਬੂਟ(void) {
 }
 ਮਸ਼ੀਨ_ਸ਼ਬਦ ਬੋਰਡ_ਕਾਰਜ_ਬਣਾਓ(ਮਸ਼ੀਨ_ਸ਼ਬਦ ਤਫ਼ਤੀਸ਼_ਕਰਨ_ਵਾਲਾ_ਕੀਮਤ) {
     if (ਤਫ਼ਤੀਸ਼_ਕਰਨ_ਵਾਲਾ_ਕੀਮਤ < 1 || ਤਫ਼ਤੀਸ਼_ਕਰਨ_ਵਾਲਾ_ਕੀਮਤ > 2 || 실행중[ਤਫ਼ਤੀਸ਼_ਕਰਨ_ਵਾਲਾ_ਕੀਮਤ]) return (uint32_t)-1;
-    memset(&작업문맥들[ਤਫ਼ਤੀਸ਼_ਕਰਨ_ਵਾਲਾ_ਕੀਮਤ], 0, sizeof(ਸੰਦਰਭ_fe31e688));
+    ਮੈਮਰੀ_ਦੇ_ਬਾਈਟ_ਭਰੋ(&작업문맥들[ਤਫ਼ਤੀਸ਼_ਕਰਨ_ਵਾਲਾ_ਕੀਮਤ], 0, sizeof(ਸੰਦਰਭ_fe31e688));
     *(uint64_t *)쌓임공간들[ਤਫ਼ਤੀਸ਼_ਕਰਨ_ਵਾਲਾ_ਕੀਮਤ - 1] = 0x6b6f726f7373746bull;
     작업문맥들[ਤਫ਼ਤੀਸ਼_ਕਰਨ_ਵਾਲਾ_ਕੀਮਤ].저장값[11] = (uintptr_t)ਕਾਰਜ_ਬੂਟ;
     작업문맥들[ਤਫ਼ਤੀਸ਼_ਕਰਨ_ਵਾਲਾ_ਕੀਮਤ].저장값[12] = (uintptr_t)(쌓임공간들[ਤਫ਼ਤੀਸ਼_ਕਰਨ_ਵਾਲਾ_ਕੀਮਤ - 1] + sizeof(쌓임공간들[0]));
@@ -248,3 +258,22 @@ extern unsigned char 커널쌓임공간끝[];
     return 0;
 }
 int *pk_errno_location(void) { static int 오류들[3]; return &오류들[현재작업]; }
+
+extern __typeof__(ਬੋਰਡ_ਕਾਰਜ_ਬਣਾਓ) board_task_create __attribute__((alias("ਬੋਰਡ_ਕਾਰਜ_ਬਣਾਓ")));
+extern __typeof__(ਬੋਰਡ_ਕਾਰਜ_ਸਥਿਤੀ) board_task_state __attribute__((alias("ਬੋਰਡ_ਕਾਰਜ_ਸਥਿਤੀ")));
+extern __typeof__(ਬੋਰਡ_ਚੈਨਲ) board_channel __attribute__((alias("ਬੋਰਡ_ਚੈਨਲ")));
+extern __typeof__(ਬੋਰਡ_ਫਈਲ_ਦਾ_ਖਰੜਾ_ਤਬਦਾਲਾ) board_ftp __attribute__((alias("ਬੋਰਡ_ਫਈਲ_ਦਾ_ਖਰੜਾ_ਤਬਦਾਲਾ")));
+extern __typeof__(ਬੋਰਡ_ਮੁਅੱਤਲ) board_yield __attribute__((alias("ਬੋਰਡ_ਮੁਅੱਤਲ")));
+extern __typeof__(ਬੋਰਡ_ਰੁਕੋ) board_stop __attribute__((alias("ਬੋਰਡ_ਰੁਕੋ")));
+extern __typeof__(보드글자쓰기) board_putc __attribute__((alias("보드글자쓰기")));
+extern __typeof__(보드글자읽기) board_getc __attribute__((alias("보드글자읽기")));
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));
+extern __typeof__(보드예외) board_exception __attribute__((alias("보드예외")));
+extern __typeof__(보드예외수준) board_el __attribute__((alias("보드예외수준")));
+extern __typeof__(보드원시글자읽기) board_raw_getc __attribute__((alias("보드원시글자읽기")));
+extern __typeof__(보드준비) board_init __attribute__((alias("보드준비")));
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(보드흐름설정) board_streams __attribute__((alias("보드흐름설정")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));
+extern __typeof__(ਮੈਮਰੀ_ਦੇ_ਬਾਈਟ_ਭਰੋ) memset __attribute__((alias("ਮੈਮਰੀ_ਦੇ_ਬਾਈਟ_ਭਰੋ")));
+extern __typeof__(ਮੈਮਰੀ_ਦੇ_ਬਾਈਟ_ਨਕਲ_ਕਰੋ) memcpy __attribute__((alias("ਮੈਮਰੀ_ਦੇ_ਬਾਈਟ_ਨਕਲ_ਕਰੋ")));

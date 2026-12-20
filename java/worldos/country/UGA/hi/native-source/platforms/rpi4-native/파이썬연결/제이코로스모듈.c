@@ -77,18 +77,18 @@ static mp_obj_t यूज़र_डेटाग्राम_प्रॉटो�
 }
 static MP_DEFINE_CONST_FUN_OBJ_3(전문전송객체, यूज़र_डेटाग्राम_प्रॉटोकॉल_भेजें);
 static uint32_t पढें_इंटरनेट_पता(mp_obj_t मान) {
-    size_t 길이; const char *पाठ=mp_obj_str_get_data(मान,&길이);
+    size_t लंबाई; const char *पाठ=mp_obj_str_get_data(मान,&लंबाई);
     unsigned अद्यतित_पद=0; uint32_t पता=0;
     for(unsigned 부분=0;부분<4;부분++) {
         unsigned मान=0,숫자수=0;
-        while(अद्यतित_पद<길이&&पाठ[अद्यतित_पद]>='0'&&पाठ[अद्यतित_पद]<='9') {
+        while(अद्यतित_पद<लंबाई&&पाठ[अद्यतित_पद]>='0'&&पाठ[अद्यतित_पद]<='9') {
             मान=मान*10+पाठ[अद्यतित_पद++]-'0'; if(++숫자수>3||मान>255)mp_raise_OSError(MP_EINVAL);
         }
         if(!숫자수)mp_raise_OSError(MP_EINVAL);
         पता=पता<<8|मान;
-        if(부분<3&&(अद्यतित_पद>=길이||पाठ[अद्यतित_पद++]!='.'))mp_raise_OSError(MP_EINVAL);
+        if(부분<3&&(अद्यतित_पद>=लंबाई||पाठ[अद्यतित_पद++]!='.'))mp_raise_OSError(MP_EINVAL);
     }
-    if(अद्यतित_पद!=길이)mp_raise_OSError(MP_EINVAL);
+    if(अद्यतित_पद!=लंबाई)mp_raise_OSError(MP_EINVAL);
     return पता;
 }
 static mp_obj_t 전문주소전송(size_t 항목수, const mp_obj_t *तर्क_सरणी) {
@@ -121,9 +121,9 @@ static mp_obj_t कनेक्ट_स्ट्रीम(mp_obj_t एंडप�
 }
 static MP_DEFINE_CONST_FUN_OBJ_3(स्ट्रीम_कनेक्टर_ऑब्जेक्ट,कनेक्ट_स्ट्रीम);
 static mp_obj_t पढें_स्ट्रीम(mp_obj_t एंडपॉइंट,mp_obj_t 한도) {
-    int 길이=mp_obj_get_int(한도); if(길이<1||길이>512)mp_raise_OSError(MP_EINVAL);
+    int लंबाई=mp_obj_get_int(한도); if(लंबाई<1||लंबाई>512)mp_raise_OSError(MP_EINVAL);
     unsigned char आँकड़े[512];
-    intptr_t 개수=결과검사(사용자호출(2,mp_obj_get_int(एंडपॉइंट),(uintptr_t)आँकड़े,길이,0,0,0));
+    intptr_t 개수=결과검사(사용자호출(2,mp_obj_get_int(एंडपॉइंट),(uintptr_t)आँकड़े,लंबाई,0,0,0));
     return mp_obj_new_bytes(आँकड़े,개수);
 }
 static MP_DEFINE_CONST_FUN_OBJ_2(स्ट्रीम_पाठक_ऑब्जेक्ट,पढें_स्ट्रीम);

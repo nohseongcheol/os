@@ -23,8 +23,8 @@ def whakahaere():
     해석기.add_argument('--access', type=Path, default=whakaatu_pūtake / 'build/remote/access.json')
     해석기.add_argument('--output', type=Path, default=whakaatu_pūtake / 'build/verification/native-remote')
     인수 = 해석기.parse_args()
-    출력 = 인수.output
-    출력.mkdir(parents=True, exist_ok=True)
+    huaputa = 인수.output
+    huaputa.mkdir(parents=True, exist_ok=True)
     Ngā_Tautuhinga = json.loads(인수.access.read_text())
     pūrongo_uara = {'passed': False, 'physical_board_tested': False, 'linux_loaded': False,
           'kernel_sha256': hashlib.sha256(인수.kernel.read_bytes()).hexdigest(), 'checks': []}
@@ -69,13 +69,13 @@ def whakahaere():
                                     env=환경,start_new_session=True,timeout=50)
                 return mēhua
             mēhua=haumaru_anga('!' + Ngā_Tautuhinga['ssh_password'], 'echo SHOULD_NOT_RUN')
-            (출력/'ssh-rejected.log').write_bytes(mēhua.stderr)
+            (huaputa/'ssh-rejected.log').write_bytes(mēhua.stderr)
             assert mēhua.returncode!=0 and b'Permission denied' in mēhua.stderr and b'SHOULD_NOT_RUN' not in LOG_RECORD, mēhua.stderr
             pūrongo_uara['checks'].append('SSH incorrect password rejected')
             time.sleep(.5)
             mēhua=haumaru_anga(Ngā_Tautuhinga['ssh_password'], 'echo SSH_NATIVE_PASS')
-            (출력/'ssh.log').write_bytes(mēhua.stderr)
-            (출력/'ssh-output.txt').write_bytes(mēhua.stdout)
+            (huaputa/'ssh.log').write_bytes(mēhua.stderr)
+            (huaputa/'ssh-output.txt').write_bytes(mēhua.stdout)
             assert mēhua.returncode==0 and b'SSH_NATIVE_PASS' in mēhua.stdout, (mēhua.returncode,mēhua.stdout,mēhua.stderr)
             pūrongo_uara['checks'].append('OpenSSH password authentication and native shell exec')
             assert b'cipher: aes128-ctr MAC: hmac-sha2-256' in mēhua.stderr, mēhua.stderr
@@ -83,7 +83,7 @@ def whakahaere():
             print('SSH authentication / exec PASS',flush=True)
             time.sleep(.3)
             mēhua=haumaru_anga(Ngā_Tautuhinga['ssh_password'], 'cd /example/java; java 출력예제; cd /')
-            assert mēhua.returncode==0 and 'JAVA 출력: 안녕하세요 😀'.encode() in mēhua.stdout,mēhua.stdout
+            assert mēhua.returncode==0 and 'JAVA huaputa: 안녕하세요 😀'.encode() in mēhua.stdout,mēhua.stdout
             pūrongo_uara['checks'].append('SSH executes EL0 Java example with UTF-8 output')
             time.sleep(.3)
             mēhua=haumaru_anga(Ngā_Tautuhinga['ssh_password'], 'missing_remote_command')
@@ -91,7 +91,7 @@ def whakahaere():
             pūrongo_uara['checks'].append('SSH nonzero command exit status')
             time.sleep(.3)
             mēhua=haumaru_anga(Ngā_Tautuhinga['ssh_password'], 'cat /example/java/창예제.java', ('-o', 'RekeyLimit=1K'))
-            (출력/'ssh-rekey.log').write_bytes(mēhua.stderr)
+            (huaputa/'ssh-rekey.log').write_bytes(mēhua.stderr)
             assert mēhua.returncode==0 and 'class 창예제'.encode() in mēhua.stdout, (mēhua.returncode,mēhua.stdout,mēhua.stderr)
             assert mēhua.stderr.count(b'SSH2_MSG_NEWKEYS received')>=2, mēhua.stderr
             pūrongo_uara['checks'].append('OpenSSH rekey during native command output')
@@ -105,14 +105,14 @@ def whakahaere():
                 while whakaatu_uara not in 대화기록:
                     if time.monotonic()>마감 or pāhekoheko_wātū.poll() is not None:raise AssertionError('SSH interactive missing '+repr(whakaatu_uara)+' '+repr(bytes(대화기록)))
                     for tāurunga_uara,_ in tīpakonga_uara.select(.1):
-                        조각=tāurunga_uara.fileobj.read(4096)
-                        if 조각:대화기록.extend(조각)
+                        kongakonga=tāurunga_uara.fileobj.read(4096)
+                        if kongakonga:대화기록.extend(kongakonga)
             try:
                 대화읽기(b'shared native console')
                 pāhekoheko_wātū.stdin.write(b'echo SSH_INTERACTIVE_PASS\r');pāhekoheko_wātū.stdin.flush();대화읽기(b'\r\nSSH_INTERACTIVE_PASS\r\n')
                 pāhekoheko_wātū.stdin.write(b'\x04');pāhekoheko_wātū.stdin.flush();나머지,Pōhēhē=pāhekoheko_wātū.communicate(timeout=15)
                 assert pāhekoheko_wātū.returncode==0 and b'PTY allocation request failed' not in Pōhēhē,(pāhekoheko_wātū.returncode,Pōhēhē)
-                (출력/'ssh-interactive.txt').write_bytes(대화기록+나머지)
+                (huaputa/'ssh-interactive.txt').write_bytes(대화기록+나머지)
             finally:
                 tīpakonga_uara.close()
                 if pāhekoheko_wātū.poll() is None:pāhekoheko_wātū.kill();pāhekoheko_wātū.wait()
@@ -139,22 +139,22 @@ def whakahaere():
             pūrongo_uara['checks'].append('VNC incorrect password rejected')
             TŪHONO,tūnga_uara=화면인증(Ngā_Tautuhinga['vnc_password']);assert tūnga_uara==0
             with TŪHONO:
-                TŪHONO.sendall(b'\x01');초기=정확히(TŪHONO,24);너비,높이=struct.unpack('!HH',초기[:4]);Ingoa=정확히(TŪHONO,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Ingoa
-                def 화면(증분=0):
-                    TŪHONO.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(TŪHONO,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    tātuhi_uara=bytearray(너비*높이*4)
+                TŪHONO.sendall(b'\x01');초기=정확히(TŪHONO,24);너비,tiketike=struct.unpack('!HH',초기[:4]);Ingoa=정확히(TŪHONO,struct.unpack('!I',초기[20:24])[0])
+                assert (너비,tiketike)==(640,480) and b'jkoros native'==Ingoa
+                def mata(증분=0):
+                    TŪHONO.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,tiketike));머리=정확히(TŪHONO,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    tātuhi_uara=bytearray(너비*tiketike*4)
                     for _ in range(수):
-                        taunga_x,세로좌표,영역너비,영역높이,aratuka_MODE=struct.unpack('!HHHHi',정확히(TŪHONO,12));assert aratuka_MODE==0 and taunga_x+영역너비<=너비 and 세로좌표+영역높이<=높이
+                        taunga_x,세로좌표,영역너비,영역높이,aratuka_MODE=struct.unpack('!HHHHi',정확히(TŪHONO,12));assert aratuka_MODE==0 and taunga_x+영역너비<=너비 and 세로좌표+영역높이<=tiketike
                         pika=정확히(TŪHONO,영역너비*영역높이*4);합계+=len(pika)
                         for hononga in range(영역높이):tātuhi_uara[((세로좌표+hononga)*너비+taunga_x)*4:((세로좌표+hononga)*너비+taunga_x+영역너비)*4]=pika[hononga*영역너비*4:(hononga+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(tātuhi_uara),'raw','BGRX').save(str(출력/'native-vnc.png'))
+                        Image.frombytes('RGB',(너비,tiketike),bytes(tātuhi_uara),'raw','BGRX').save(str(huaputa/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=mata();assert 수>0 and 합계==너비*tiketike*4
                 pūrongo_uara['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=mata(1);assert 합계<너비*tiketike*4
                 pūrongo_uara['checks'].append('RFB incremental update')
                 처음=len(LOG_RECORD)
                 for pūāhua_uara in 'echo VNC_NATIVE_PASS\r':
@@ -162,12 +162,12 @@ def whakahaere():
                     TŪHONO.sendall(struct.pack('!BBHI',4,1,0,tohu));TŪHONO.sendall(struct.pack('!BBHI',4,0,0,tohu))
                 기다림(b'VNC_NATIVE_PASS',처음)
                 pūrongo_uara['checks'].append('Authenticated VNC keyboard executes guest shell command')
-                def 글쇠(tohu,누름=1):TŪHONO.sendall(struct.pack('!BBHI',4,누름,0,tohu))
+                def pato(tohu,누름=1):TŪHONO.sendall(struct.pack('!BBHI',4,누름,0,tohu))
                 처음=len(LOG_RECORD)
-                for pūāhua_uara in 'echo ':글쇠(ord(pūāhua_uara))
-                글쇠(0xffc6)
-                for pūāhua_uara in 'gksrmf':글쇠(ord(pūāhua_uara))
-                글쇠(0xffc6);글쇠(0xff0d)
+                for pūāhua_uara in 'echo ':pato(ord(pūāhua_uara))
+                pato(0xffc6)
+                for pūāhua_uara in 'gksrmf':pato(ord(pūāhua_uara))
+                pato(0xffc6);pato(0xff0d)
                 기다림('\r\n한글\r\n'.encode(),처음)
                 pūrongo_uara['checks'].append('Native VNC F9 two-set Hangul composition')
                 TŪHONO.sendall(struct.pack('!BBHH',5,0,120,100))
@@ -179,8 +179,8 @@ def whakahaere():
             Hātepe_uara.terminate()
             try: Hātepe_uara.wait(timeout=5)
             except subprocess.TimeoutExpired: Hātepe_uara.kill();Hātepe_uara.wait()
-        (출력/'serial.log').write_bytes(LOG_RECORD)
-        (출력/'report.json').write_text(json.dumps(pūrongo_uara,ensure_ascii=False,indent=2)+'\n')
+        (huaputa/'serial.log').write_bytes(LOG_RECORD)
+        (huaputa/'report.json').write_text(json.dumps(pūrongo_uara,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(pūrongo_uara,ensure_ascii=False,indent=2))
 
 

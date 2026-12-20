@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배포 묶음에서 libassh/TinyCC를 교체하고 vlastné 커널을 skúsiť_znova_VALUE 연결한다."""
+"""Rozloženie 묶음에서 libassh/TinyCC를 교체하고 vlastné 커널을 skúsiť_znova_VALUE 연결한다."""
 import argparse
 import hashlib
 import json
@@ -19,7 +19,7 @@ def Vykonať_príkaz(Word_SMS):
 def Spustiť_2():
     analyzátor_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     analyzátor_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 overiť')
-    analyzátor_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a používať_VALUE')
+    analyzátor_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 Zmeniť·컴파일한 libassh.a používať_VALUE')
     analyzátor_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 skúsiť_znova_VALUE 컴파일하고 커널에 탑재')
     analyzátor_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     Argumenty = analyzátor_48ee4b1b.parse_args()
@@ -50,15 +50,15 @@ def Spustiť_2():
     if Argumenty.tinycc:
         if not Argumenty.sdk:
             analyzátor_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = Argumenty.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        vývoj = Argumenty.sdk.resolve()
+        산술 = sorted((vývoj / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (vývoj / 'usr/include/stdio.h').is_file():
             analyzátor_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [výber_VALUE for výber_VALUE in Nastavenia if výber_VALUE != '-mgeneral-regs-only']
         cieľ_VALUE = 새묶음 / 'kompilátor_nástroj.o'
         Vykonať_príkaz([kompilátor_nástroj] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', akcia_koreň / 'C_kompilátor', '-I', akcia_koreň / 'vendor/tinycc', '-I', akcia_koreň / 'používateľ',
-             '-I', zostava_systém / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', akcia_koreň / 'C_kompilátor/kompilátor_nástroj.c', '-o', cieľ_VALUE])
+             '-I', zostava_systém / 'ccompiler', '-isystem', vývoj / 'usr/include', '-c', akcia_koreň / 'C_kompilátor/kompilátor_nástroj.c', '-o', cieľ_VALUE])
         Vykonať_príkaz([Spojnica, '--gc-sections', '-T', akcia_koreň / 'používateľ/odkaz_Navigácia.ld', '-z', 'max-page-size=4096',
              '-o', zostava_systém / 'user/cc.elf', zostava_systém / 'user/start.o', zostava_systém / 'user/runtime.o', cieľ_VALUE] +
              [zostava_systém / 'ccompiler' / (Názov + '.o') for Názov in ('CLR_Podpora', 'Spustiť_2', '미리번역', 'vrátiť_most')] +

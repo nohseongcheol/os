@@ -3,7 +3,7 @@ package Eesti_Vabariik.JEstOS.tuum;
 
 import Eesti_Vabariik.JEstOS.Mälu_regioon.기억공간관리자;
 import Eesti_Vabariik.JEstOS.Mälu_regioon.쪽관리자;
-import Eesti_Vabariik.JEstOS.입력.입력관리자;
+import Eesti_Vabariik.JEstOS.Sisend.입력관리자;
 import Eesti_Vabariik.JEstOS.작업.Joonis_VALUE;
 import Eesti_Vabariik.JEstOS.작업.plaanija;
 import Eesti_Vabariik.JEstOS.체계호출.체계호출;

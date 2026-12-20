@@ -34,7 +34,7 @@ public final class Workspace {
         });
     }
 
-    private void error(Exception exception) {
+    private void ⴰⵣⴳⵍ(Exception exception) {
         append(label("error") + ": " + exception.toString() + "\n");
     }
 
@@ -48,17 +48,17 @@ public final class Workspace {
         try {
             source.setText(Files.readString(directory.resolve(path.getText()), StandardCharsets.UTF_8));
             source.setCaretPosition(0);
-        } catch (Exception exception) { error(exception); }
+        } catch (Exception exception) { ⴰⵣⴳⵍ(exception); }
     }
 
     private boolean save() {
         try {
-            Path file = directory.resolve(path.getText()).normalize();
-            Files.createDirectories(file.getParent());
-            Files.writeString(file, source.getText(), StandardCharsets.UTF_8);
-            append(label("save") + ": " + file + "\n");
+            Path Afaylu = directory.resolve(path.getText()).normalize();
+            Files.createDirectories(Afaylu.getParent());
+            Files.writeString(Afaylu, source.getText(), StandardCharsets.UTF_8);
+            append(label("save") + ": " + Afaylu + "\n");
             return true;
-        } catch (Exception exception) { error(exception); return false; }
+        } catch (Exception exception) { ⴰⵣⴳⵍ(exception); return false; }
     }
 
     private int execute(List<String> command) throws Exception {
@@ -75,14 +75,14 @@ public final class Workspace {
 
     private void compile(boolean run) {
         if (!save()) return;
-        String file = directory.resolve(path.getText()).toString();
+        String Afaylu = directory.resolve(path.getText()).toString();
         String className = name.getText().trim();
         String text = arguments.getText();
         worker.submit(() -> {
             try {
                 Files.createDirectories(directory.resolve("classes"));
                 int result = execute(Arrays.asList("javac", "-encoding", "UTF-8", "-cp", "/opt/worldos/edition.jar",
-                        "-d", directory.resolve("classes").toString(), file));
+                        "-d", directory.resolve("classes").toString(), Afaylu));
                 if (run && result == 0) {
                     List<String> command = new ArrayList<>(Arrays.asList("java", "-cp", directory.resolve("classes")
                             + File.pathSeparator + "/opt/worldos/edition.jar", className));
@@ -92,7 +92,7 @@ public final class Workspace {
                     while (parser.nextToken() != StreamTokenizer.TT_EOF) command.add(parser.sval);
                     execute(command);
                 }
-            } catch (Exception exception) { error(exception); }
+            } catch (Exception exception) { ⴰⵣⴳⵍ(exception); }
         });
     }
 
@@ -107,7 +107,7 @@ public final class Workspace {
     private void terminal() {
         try { new ProcessBuilder("xterm", "-fa", "monospace", "-fs", "12", "-e", "/bin/sh")
                 .directory(directory.toFile()).start(); }
-        catch (Exception exception) { error(exception); }
+        catch (Exception exception) { ⴰⵣⴳⵍ(exception); }
     }
 
     private void choose() {
@@ -135,9 +135,9 @@ public final class Workspace {
         output.setFont(new Font("Monospaced", Font.PLAIN, 14));
         output.setEditable(false);
         JPanel panel = new JPanel(new GridLayout(0, 1));
-        JPanel file = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        file.add(new JLabel(label("file"))); file.add(path);
-        panel.add(file);
+        JPanel Afaylu = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        Afaylu.add(new JLabel(label("file"))); Afaylu.add(path);
+        panel.add(Afaylu);
         JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.LEADING));
         button(toolbar, "open", () -> choose());
         button(toolbar, "save", () -> save());

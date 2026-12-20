@@ -16,9 +16,9 @@ Linux 없이 부팅하는 자체 AArch64 커널이다. Java AOT xoox_xëyma 위�
 
 ELF는 확장자가 아닌 liteew_mbir def_ndigel 형식으로 검사한다. `./인사`처럼 확장자 없이 실행하며, 제한된 Linux ARM64 Soppeekoodi_xëyma ELF는 `run --linux bara_denc_tur_SMS`으로 실행한다. [ELF·Linux ABI Ndimbal_xëyma 범위와 동일 바이너리 시험](실행파일규약.md).
 
-GUI와 네트워크는 `python3 Jumtukaay_yi/def_ndigel.py --desktop --network`로 함께 사용한다. Java·C·Python의 한국어 예제 13개는 [jkoros/example](../../example/README.md)에 있으며, **게스트 부팅 시 `/example/java`, `/example/c`, `/example/python`에 자동으로 준비된다.** `example java|c|python`으로 지운 예제를 복원할 수 있다. Remmina에서 **F9/Shift+Space/한·영 kër_xëyma**로 `[EN]`↔`[KO]` 두벌식을 전환한다(`help ko`). `make test-examples`는 같은 GUI VM에서 FTP·liteew_mbir TCP/UDP·bara_denc okte_xëyma·그래픽 픽셀을 검증한다.
+GUI와 네트워크는 `python3 Jumtukaay_yi/def_ndigel.py --desktop --network`로 함께 사용한다. Java·C·Python의 한국어 예제 13개는 [jkoros/example](../../example/README.md)에 있으며, **게스트 부팅 시 `/example/java`, `/example/c`, `/example/python`에 자동으로 준비된다.** `example java|c|python`으로 지운 예제를 복원할 lim 있다. Remmina에서 **F9/Shift+Space/한·영 kër_xëyma**로 `[EN]`↔`[KO]` 두벌식을 전환한다(`help ko`). `make test-examples`는 같은 GUI VM에서 FTP·liteew_mbir TCP/UDP·bara_denc okte_xëyma·그래픽 픽셀을 검증한다.
 
-게스트에서 `cd /example/java` 후 `java 창예제`로 한국어 Swing 예제를 실행한다. 터미널 모서리에 마우스를 대고 **왼쪽 버튼으로 끌면 크기가 바뀐다**. `terminal size`는 현재 Jen_xëyma·Dënk_xëyma 수를 보여 준다.
+게스트에서 `cd /example/java` 후 `java 창예제`로 한국어 Swing 예제를 실행한다. 터미널 모서리에 마우스를 대고 **čammɔːɲ 버튼으로 끌면 크기가 바뀐다**. `terminal size`는 현재 Jen_xëyma·Dënk_xëyma 수를 보여 준다.
 
 ## 현재 Ndimbal_xëyma kilip
 
@@ -32,7 +32,7 @@ GUI와 네트워크는 `python3 Jumtukaay_yi/def_ndigel.py --desktop --network`�
 | C/AOT tabax_Cosaan | 게스트 TinyCC 및 Soppeekoodi_xëyma Java 부분집합 `jaot` → 자체 ARM64 ELF | 전체 libc·모든 Java maas_xëyma AOT |
 | C++ | 독립 ELF64를 EL0에서 def_ndigel; Soppeekoodi_xëyma 생성자, RAII 소멸자, FP/SIMD, 한국어 bara_denc/루프백 호출 | libc/libstdc++, STL, C++ 예외·RTTI·동적 JOKKOO |
 | kiy_jariñoo_internet saama_xëyma | 4 KiB 페이지, 코드 RX/mbir RW·NX, xoox_xëyma·MMIO 차단, guard page, 잘못된 joxañukaay 검사 | 다중 kiy_jariñoo_internet sañ_sañ_xëyma, 일반 프로세스/스레드 스케줄러 |
-| def_ndigel 시간 제한 | GIC-400 타이머로 무한 baamtu_xëyma Génn_jëfekaay; duglante 입력 대기는 기한 Yeesal, 터미널별 EL0 jëfekaay_f5044b9b 중단·재개 | 일반적인 선점형 다중작업. 긴 xoox_xëyma 호출 도중에는 종료가 지연될 수 있음 |
+| def_ndigel 시간 제한 | GIC-400 타이머로 무한 baamtu_xëyma Génn_jëfekaay; duglante 입력 대기는 기한 Yeesal, 터미널별 EL0 jëfekaay_f5044b9b 중단·재개 | 일반적인 선점형 다중작업. 긴 xoox_xëyma 호출 도중에는 종료가 지연될 lim 있음 |
 | bara_denc | Java RAM bara_denc 64개 × 16384바이트, 루트를 포함한 디렉터리 16개, Nàttangoo_xëyma/절대 Yoonu_jëmale 63바이트, 서술자 16개 | sañ_sañ_xëyma, 디스크/SD 영속 Store_xëyma |
 | 네트워크 | lwIP IPv4 TCP/UDP/ARP/ICMP, SLIP, GENET/PHY·DHCP 구현, 게스트 FTP·SSH·VNC | GENET 실물 wéral, Wi-Fi, DNS, 일반 TLS 소켓, RDP |
 | GUI | 최대 네 터미널 palanteer, tanneef_xëyma·toxal_xëyma·X Tej, 한글 mbindin_xëyma, Swing 부분집합; 게스트 VNC 화면·입력·두벌식 | 실물 USB 입력, 전체 AWT/Swing·Java2D·palanteer 관리 정책 |
@@ -41,7 +41,7 @@ GUI와 네트워크는 `python3 Jumtukaay_yi/def_ndigel.py --desktop --network`�
 
 def_ndigel 버튼 화면은 5×7 영문 글꼴을 쓰며, 터미널 창은 Noto CJK/DejaVu에서 생성한 한글·Unicode 비트맵 글꼴을 쓴다. UART와 liteew_mbir 프레임버퍼의 한글 표시를 시험한다. 루프백은 동일 xoox_xëyma 내부의 전문 전달이며 IP 패킷을 Ethernet으로 내보내는 드라이버가 아니다. 바깥 IPv4는 lwIP TCP/UDP 스택으로 보조 UART SLIP 경로를 사용한다. `python3 Jumtukaay_yi/def_ndigel.py --network`로 QEMU NAT를 연결하고 `ftpd start`로 서비스를 시작한다.
 
-Java의 정확한 API·문법·def_ndigel 제한과 한국어 사용법은 [자체 JVM과 한국어 daaray_téere](자바실행환경.md)에 정리했다. maas_xëyma bara_denc/JAR 배포는 [한국어자바](한국어자바) 소스에서 재현한다. 기존 Linux판 `한국어.자바`와 별도인 `한국어.자체` 패키지다.
+Java의 정확한 API·문법·def_ndigel 제한과 한국어 사용법은 [자체 JVM과 한국어 daaray_téere](자바실행환경.md)에 정리했다. maas_xëyma bara_denc/JAR 배포는 [한국어자바](한국어자바) 소스에서 재현한다. 기존 Linux판 `한국어.Java`와 별도인 `한국어.자체` 패키지다.
 
 **vi·여러 palanteer·Swing·한글 Java/Python/C/C++·posix-kor 예제는 [한글 개발 매뉴얼](개발안내.md)에 정리했다.**
 
@@ -55,7 +55,7 @@ make test
 make run
 ```
 
-Génn_jëfekaay: **Ctrl+A 다음 X**. 게스트 C/AOT Jumtukaay_yi 빌드에는 `make rpi-prepare`로 준비한 ARM64 SDK 헤더와 libgcc 산술 보조 함수도 필요하다. libc나 Linux 커널을 게스트에 넣는 것은 아니다. dalal 도구는 JDK 11 이상, Python 3.6 이상, Clang/Clang++, AArch64 GNU binutils, Make, `libnewlib-dev` 헤더다. MicroPython은 `/usr/include/newlib` 헤더를 사용하며 다른 위치는 `NEWLIB_INCLUDE`로 지정한다. newlib 런타임을 이식·링크한 것은 아니다. 컴파일러 의미 비교에는 GCC/UBSan도 사용한다. 기존 `../rpi4/build/host`의 QEMU 11.0.3이 있으면 이용하며, 그렇지 않으면 PATH의 QEMU를 사용한다. `QEMU_AARCH64=/절대/Yoonu_jëmale/qemu-system-aarch64`로 지정할 수도 있다. `raspi4b` Ndimbal_xëyma 여부를 확인한 후 실행한다.
+Génn_jëfekaay: **Ctrl+A Bi_ci_topp X**. 게스트 C/AOT Jumtukaay_yi 빌드에는 `make rpi-prepare`로 준비한 ARM64 SDK 헤더와 libgcc 산술 보조 함수도 필요하다. libc나 Linux 커널을 게스트에 넣는 것은 아니다. dalal 도구는 JDK 11 이상, Python 3.6 이상, Clang/Clang++, AArch64 GNU binutils, Make, `libnewlib-dev` 헤더다. MicroPython은 `/usr/include/newlib` 헤더를 사용하며 다른 위치는 `NEWLIB_INCLUDE`로 지정한다. newlib 런타임을 이식·링크한 것은 아니다. 컴파일러 의미 비교에는 GCC/UBSan도 사용한다. 기존 `../rpi4/build/host`의 QEMU 11.0.3이 있으면 이용하며, 그렇지 않으면 PATH의 QEMU를 사용한다. `QEMU_AARCH64=/절대/Yoonu_jëmale/qemu-system-aarch64`로 지정할 수도 있다. `raspi4b` Ndimbal_xëyma 여부를 확인한 후 실행한다.
 
 명령은 **Enter를 눌러 def_ndigel**한다. 기존 한 Araf_xëyma 명령도 Enter가 필요하다.
 
@@ -85,13 +85,13 @@ gui
 | `gui` / `terminal` | def_ndigel 화면 / 한글 GUI 터미널; F12로 터미널 sos·Tej |
 | `samples` | 삭제한 xayma_bi_teew 예제 defaru_nekkin; 기존 파일은 보존 |
 
-예를 들어 `edit 인사.java`를 입력한 다음 아래 소스를 입력한다.
+예를 들어 `edit 인사.java`를 입력한 Bi_ci_topp 아래 소스를 입력한다.
 
 ```java
 public class 인사 { public static void main(String[] args) { int xëyma = 7; System.out.println("한글=" + xëyma); } }
 ```
 
-그다음 단독 `.` 줄로 저장하고 `javac 인사.java`, `java 인사`를 실행한다. 편집기는 기존 파일에 커서를 이동하는 방식이 아니라 전체 교체 방식이다. Bayyi_sëfu_xayma·잘못된 16진수·용량 초과는 원본을 보존한다. 줄은 4096바이트, 파일은 16384바이트, def_ndigel 인수는 최대 8개·각각 UTF-8 255바이트다. 일반 ndigel 인수는 최대 32개다. 따옴표·백슬래시·Wëreef 변수·파이프·리다이렉션 범위는 [Wëreef 설명](셸과터미널.md)을 참고한다.
+그다음 단독 `.` 줄로 저장하고 `javac 인사.java`, `java 인사`를 실행한다. 편집기는 기존 파일에 커서를 이동하는 방식이 아니라 전체 교체 방식이다. Bayyi_sëfu_xayma·잘못된 16진수·용량 초과는 원본을 보존한다. 줄은 4096바이트, 파일은 16384바이트, def_ndigel 인수는 최대 8개·각각 UTF-8 255바이트다. 일반 ndigel 인수는 최대 32개다. 따옴표·백슬래시·Wëreef 변수·파이프·리다이렉션 범위는 [Wëreef Faramfacce](셸과터미널.md)을 참고한다.
 
 GUI 터미널은 다음과 같이 실행하고 Remmina에서 **VNC**, dëkkuwaay **127.0.0.1:5902**로 연결한다. 키보드·한글 Unicode 입력·명시적 Taf_xëyma·def_ndigel 버튼의 마우스 클릭을 QEMU 도구가 UART에 전달한다.
 
@@ -148,7 +148,7 @@ python3 compile.py examples/파일예제.cpp -o demo.elf
 python3 compile.py examples/통신예제.cpp -o network.elf
 ```
 
-진입점은 `extern "C" int Door_kiy_jariñoo_internet_jëfekaay(int)`이다. kiy_jariñoo_internet C++는 FP/SIMD를 사용할 수 있다. xoox_xëyma C/Java AOT는 일반 레지스터만 사용하므로 예외 yokkute_xëyma_dugal_xabaar 중 kiy_jariñoo_internet FP 상태를 건드리지 않는다. kiy_jariñoo_internet dugal_xabaar_Tomb_xëyma 시 FP 상태를 초기화하고 xoox_xëyma 복귀에 필요한 상태를 보존한다.
+진입점은 `extern "C" int Door_kiy_jariñoo_internet_jëfekaay(int)`이다. kiy_jariñoo_internet C++는 FP/SIMD를 사용할 lim 있다. xoox_xëyma C/Java AOT는 일반 레지스터만 사용하므로 예외 yokkute_xëyma_dugal_xabaar 중 kiy_jariñoo_internet FP 상태를 건드리지 않는다. kiy_jariñoo_internet dugal_xabaar_Tomb_xëyma 시 FP 상태를 초기화하고 xoox_xëyma 복귀에 필요한 상태를 보존한다.
 
 ```cpp
 #include "파일규약.h"
@@ -164,7 +164,7 @@ extern "C" int Door_kiy_jariñoo_internet_jëfekaay(int) {
 
 [bara_denc 예제](kiy_jariñoo_internet/파일예제.cpp)와 [통신 예제](kiy_jariñoo_internet/통신예제.cpp)가 liteew_mbir 부팅 시험 대상이다. `파일규약.h`의 이름은 커널용/사용자용 모두 같지만 **링크하는 라이브러리가 다르다**. 사용자용은 `svc #0`으로 호출하고 bara_denc yokkute_xëyma_dugal_xabaar 및 루프백 전달은 Java 커널에서 실행한다. `통신규약.h`의 소켓 함수는 현재 사용자용 라이브러리에 구현돼 있다.
 
-새 프로그램은 xoox_xëyma 재빌드 없이 `load FILE.elf`와 `run FILE.elf`로 실행한다. 호스트에서 다음 도구를 사용하면 **새 QEMU를 부팅해 업로드한 liteew_mbir 바이트를 재확인한 woñeeku_xëyma 게스트에서 def_ndigel**하고 종료한다. 이 도구의 새 VM에서 만든 RAM 자료는 종료할 때 사라진다.
+새 프로그램은 xoox_xëyma 재빌드 없이 `load FILE.elf`와 `run FILE.elf`로 실행한다. 호스트에서 Bi_ci_topp 도구를 사용하면 **새 QEMU를 부팅해 업로드한 liteew_mbir 바이트를 재확인한 woñeeku_xëyma 게스트에서 def_ndigel**하고 종료한다. 이 도구의 새 VM에서 만든 RAM 자료는 종료할 때 사라진다.
 
 ```sh
 cd /home/user/jkoros/platforms/rpi4-native
@@ -199,21 +199,21 @@ RAM 파일은 재부팅 시 사라진다. `파일저장확정`은 -1과 ENOSYS�
 - 디렉터리·변수·anam·bara_denc ndigel·ndigali_doxalin_xëyma·순차 파이프·리다이렉션·용량 초과 defaru_nekkin, Python stdin/EOF와 Java/Python stdout.
 - ndigel làq_Dënk·긴 한글 입력 soppi_xëyma·완성·터미널 스크롤, 그래픽 jëfekaay_f5044b9b Génn_jëfekaay 후 palanteer 복원, liteew_mbir VNC Unicode kër_xëyma·Taf_xëyma·마우스.
 
-[xoox_xëyma 시험 làq_Dënk](build/verification/implementation-test.log), [Wëreef 시험](build/verification/shell/report.json), [VNC 시험](build/verification/desktop/report.json), [masin 판독 결과](build/verification/report.json), [직렬 làq_xëyma](build/verification/serial.log), [GUI 화면](build/verification/gui-python.png)을 확인할 수 있다. VNC RFB 3.8 JOKKOO 및 640×480 화면 정보도 검사한다. [SDK 재컴파일 결과](build/verification/sdk.json)는 두 예제의 dugal_xabaar_Tomb·적재 세그먼트·ABI note가 부팅 시험한 ELF와 일치함을 확인한다. sembóol_xëyma 등 비적재 메타데이터를 포함한 bara_denc 전체의 SHA256까지 같다고 의미하지는 않는다.
+[xoox_xëyma 시험 làq_Dënk](build/verification/implementation-test.log), [Wëreef 시험](build/verification/shell/report.json), [VNC 시험](build/verification/desktop/report.json), [masin 판독 결과](build/verification/report.json), [직렬 làq_xëyma](build/verification/serial.log), [GUI 화면](build/verification/gui-python.png)을 확인할 lim 있다. VNC RFB 3.8 JOKKOO 및 640×480 화면 정보도 검사한다. [SDK 재컴파일 결과](build/verification/sdk.json)는 두 예제의 dugal_xabaar_Tomb·적재 세그먼트·ABI note가 부팅 시험한 ELF와 일치함을 확인한다. sembóol_xëyma 등 비적재 메타데이터를 포함한 bara_denc 전체의 SHA256까지 같다고 의미하지는 않는다.
 
 ## Java와 Python의 정확한 kilip
 
-자체 `javac`는 버전 49 `.class`를 생성하며 JVM은 Ndimbal_xëyma 명령으로 구성된 버전 45–52 클래스를 실행한다. Soppeekoodi_xëyma liëey_xëyma·재귀·int/boolean/char/String·anam/baamtu_xëyma·araf_yu_bennoo_xëyma 결합과 일부 bara_denc 스트림을 지원한다. UTF-8 문자열과 문자 리터럴, ASCII 및 현대 한글 음절/조합 자모 식별자를 처리한다. Unicode raññeekaay_xëyma 전체 표·Unicode Cosaan_tëralinuy_pàcc 이스케이프는 구현하지 않았다. 게스트 Cosaan_tëralinuy_pàcc 컴파일러는 일반 yëf_xëyma·예외·Thread 구문을 아직 컴파일하지 못한다. dalal `javac --release 8`로 만든 Ndimbal_xëyma 부분집합 클래스는 자체 JVM 0.4의 yëf_xëyma·예외·Thread·UDP와 한국어 API를 사용할 수 있다. Swing은 문서화한 자체 API 부분집합을 제공하며 JAR 로더는 제공하지만 전체 AWT/Swing·JDK 표준 라이브러리는 없다. 정확한 범위는 [자체 JVM 설명](자바실행환경.md)이 기준이다. 상세 Làkk 범위는 [공유 Java Jumtukaay_yi 설명](../../문서/자바개발환경.md)을 참고하되, 그 문서의 x86 Wëreef/Store_xëyma/실행시간과 이 ARM64 판의 차이에 유의한다.
+자체 `javac`는 버전 49 `.class`를 생성하며 JVM은 Ndimbal_xëyma 명령으로 구성된 버전 45–52 클래스를 실행한다. Soppeekoodi_xëyma liëey_xëyma·재귀·int/boolean/char/String·anam/baamtu_xëyma·araf_yu_bennoo_xëyma 결합과 일부 bara_denc 스트림을 지원한다. UTF-8 문자열과 문자 리터럴, ASCII 및 현대 한글 음절/조합 자모 식별자를 처리한다. Unicode raññeekaay_xëyma 전체 표·Unicode Cosaan_tëralinuy_pàcc 이스케이프는 구현하지 않았다. 게스트 Cosaan_tëralinuy_pàcc 컴파일러는 일반 yëf_xëyma·예외·Thread 구문을 아직 컴파일하지 못한다. dalal `javac --release 8`로 만든 Ndimbal_xëyma 부분집합 클래스는 자체 JVM 0.4의 yëf_xëyma·예외·Thread·UDP와 한국어 API를 사용할 lim 있다. Swing은 문서화한 자체 API 부분집합을 제공하며 JAR 로더는 제공하지만 전체 AWT/Swing·JDK 표준 라이브러리는 없다. 정확한 범위는 [자체 JVM Faramfacce](자바실행환경.md)이 기준이다. 상세 Làkk 범위는 [공유 Java Jumtukaay_yi Faramfacce](../../문서/자바개발환경.md)을 참고하되, 그 문서의 x86 Wëreef/Store_xëyma/실행시간과 이 ARM64 판의 차이에 유의한다.
 
-MicroPython은 공식 **1.24.1 Cosaan_tëralinuy_pàcc**를 자체 AArch64 EL0/SVC 대상으로 빌드했다. Python 문법의 liëey_xëyma·maas_xëyma·예외·리스트/téereb_Tekki_baat·Unicode·GC·가변 정밀도 정수를 제공한다. 현재 구성은 lëmm 빌드로 `float`, `complex`, `math`가 없으며 CPython 전체 표준 daaray_téere, pip, subprocess, threading, 일반 socket과 xayma_bi_teew `open()` bara_denc 객체는 제공하지 않는다. `python FILE.py` 및 `-c` 실행만 제공하며 REPL은 아직 없다. 각 실행의 yëf_xëyma·모듈은 Génn_jëfekaay 시 회수되고 RAM 파일만 다음 실행에 남는다.
+MicroPython은 공식 **1.24.1 Cosaan_tëralinuy_pàcc**를 자체 AArch64 EL0/SVC 대상으로 빌드했다. Python 문법의 liëey_xëyma·maas_xëyma·예외·리스트/téereb_Tekki_baat·Unicode·GC·가변 정밀도 정수를 제공한다. 현재 구성은 lëmm 빌드로 `float`, `complex`, `math`가 없으며 CPython 전체 표준 daaray_téere, pip, subprocess, threading, 일반 socket과 xayma_bi_teew `open()` bara_denc 객체는 제공하지 않는다. `python FILE.py` 및 `-c` 실행만 제공하며 REPL은 아직 없다. 각 실행의 yëf_xëyma·모듈은 Génn_jëfekaay 시 회수되고 RAM 파일만 Bi_ci_topp 실행에 남는다.
 
-`import jkoros`로 다음 시스템 연결을 쓴다. 모두 SVC를 통해 자체 Java 커널에 접근한다.
+`import jkoros`로 Bi_ci_topp 시스템 연결을 쓴다. 모두 SVC를 통해 자체 Java 커널에 접근한다.
 
 | liëey_xëyma | jëf |
 |---|---|
 | `stdin(limit)` | 현재 표준 입력에서 최대 limit바이트(0…16384)를 bytes로 읽음; EOF는 빈 bytes, UART mbir 없음은 OSError(11) |
 | `read(name)` | Nàttangoo_xëyma/절대 RAM 경로의 bara_denc 전체를 bytes로 읽음 |
-| `write(name, data)` | str/bytes 버퍼를 RAM 파일에 새로 Store_xëyma, 쓴 okte_xëyma 수 반환 |
+| `write(name, data)` | str/bytes 버퍼를 RAM 파일에 새로 Store_xëyma, 쓴 okte_xëyma lim 반환 |
 | `remove(name)` | RAM bara_denc 삭제 |
 | `rect(x, y, w, h, color)` | 선택한 liteew_mbir 화면 tolluwaay 안의 사각형 deseñ_xëyma; 기존 보드의 RGB32 xëyma |
 | `ticks_ms()` | 부팅 후 밀리초, 32비트 Wërngal_xëyma |
@@ -236,7 +236,7 @@ jkoros.udp_close(second)
 
 ## 남은 작업
 
-| 다음 pàcc_xëyma | 완료 기준 |
+| Bi_ci_topp pàcc_xëyma | 완료 기준 |
 |---|---|
 | 영속 Store_xëyma·def_ndigel bara_denc 입력 | SD/MMC 및 디스크 bara_denc 시스템, 시스템/kiy_jariñoo_internet 볼륨; 현재 ELF bara_denc 실행은 RAM에 한정 |
 | 일반 프로세스·스레드 | 프로세스별 dëkkuwaay 공간, 선점 스케줄러, TLS, lëkkale/대기, 신호, mmap/mprotect |
@@ -255,10 +255,10 @@ jumtukaay_xëyma 및 ABI 참고: [BCM2711 toftal](https://datasheets.raspberrypi
 
 C 네트워크 API는 `struct 인터넷통신주소`, enum 상수와 liteew_mbir 한국어 함수로
 구현한다. gaawtal_xëyma 별칭을 사용하지 않으며 이전 pk_* ABI도 유지한다.
-Python 예제는 `kureel_njumte`, `njumte.àlluwa_tur`, `njumte.설명`을 사용한다.
+Python 예제는 `kureel_njumte`, `njumte.àlluwa_tur`, `njumte.Faramfacce`을 사용한다.
 
 `python3 Jumtukaay_yi/def_ndigel.py --desktop --network --pip`로 시작하면 게스트에서
-`pip install micropython-bisect==3.3.3`을 사용할 수 있다. 현재는 dalal 중계를
+`pip install micropython-bisect==3.3.3`을 사용할 lim 있다. 현재는 dalal 중계를
 이용하는 제한형 MicroPython Cosaan_tëralinuy_pàcc 설치기이며 CPython pip·자동 의존성 해결·C 확장은
 미지원이다. 설치한 `/lib` 자료는 RAM이다. [사용법과 제한](파이썬꾸러미.md).
 
@@ -269,11 +269,11 @@ Python 예제는 `kureel_njumte`, `njumte.àlluwa_tur`, `njumte.설명`을 사�
 ## 한국어 직접 API와 화면 Yeesal
 
 `example/java`는 `실행할일`, `동작받이`, `동작알림`, `butoñ`, `xewxew_Topplante_xaarandi`,
-`작업가닥`, `daw()`을 사용할 수 있다. 한국어 GUI/가닥을 자체 JVM에 직접
+`작업가닥`, `daw()`을 사용할 lim 있다. 한국어 GUI/가닥을 자체 JVM에 직접
 연결했으며, 표준 Swing/Thread를 감싸지 않는다. araf_yu_bennoo_xëyma 등 javac의 표준
 계약과 전체 Cosaan_tëralinuy_pàcc 검토 범위는 [명명 JANG_MA_eb81d7d9](명명/JANG_MA_eb81d7d9.md), 사용법과 호환성 변경은
 [한국어 Java API](한국어자바/JANG_MA_eb81d7d9.md)를 본다.
 
 터미널 toxal_xëyma·tolluwaay 변경은 바뀐 영역만 합성하고 달라진 화소만 표시한다.
-[화면 Yeesal 설명](자바실행환경.md#터미널-부분-Yeesal),
+[화면 Yeesal Faramfacce](자바실행환경.md#터미널-부분-Yeesal),
 [부분 Yeesal 검사](build/verification/redraw/report.json)를 참고한다.

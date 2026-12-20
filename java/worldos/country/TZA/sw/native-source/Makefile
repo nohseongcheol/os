@@ -59,13 +59,13 @@ run-gui:
 	$(MAKE) -C os run-gui
 
 vbox:
-	$(PYTHON) Zana/가상상자.py run
+	$(PYTHON) Zana/KidhibitiChaVirtualBox.py run
 
 vbox-status:
-	$(PYTHON) Zana/가상상자.py status
+	$(PYTHON) Zana/KidhibitiChaVirtualBox.py status
 
 test-vbox:
-	$(PYTHON) -m unittest discover -s Zana/시험 -p 'test_*.py' -v
+	$(PYTHON) -m unittest discover -s Zana/Majaribio -p 'test_*.py' -v
 
 test:
 	$(MAKE) -C compiler test
@@ -82,4 +82,4 @@ clean:
 	$(MAKE) -C 한국어자바 clean
 	$(MAKE) -C platforms/rpi4 clean
 	$(MAKE) -C platforms/rpi4-native clean
-	rm -rf -- build 결과
+	rm -rf -- build tokeo

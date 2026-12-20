@@ -9,6 +9,6 @@ if __name__ == '__main__':
     app_Launcher.run_module('SDK_compilar', run_name='__main__', alter_sys=True)
 else:
     implementação = PEGAR_VALOR.import_module('SDK_compilar')
-    mapeamento_VALOR = {'compiler': 'compilador_ferramenta', 'obj': 'arquivo_de_destino', 'sdk': 'kit_de_desenvolvimento', 'output': 'saída', 'main': 'iniciar', 'elf': 'executável', 'is_c': 'TI_C_Idioma', 'parser': 'analisador', 'language': 'Idioma', 'work': '작업경로', 'args': 'argumento_MATRIZ'}
+    mapeamento_VALOR = {'compiler': 'compilador_ferramenta', 'obj': 'arquivo_de_destino', 'sdk': 'kit_de_desenvolvimento', 'output': 'saída', 'main': 'iniciar', 'elf': 'executável', 'is_c': 'TI_C_Idioma', 'parser': 'analisador', 'language': 'Idioma', 'work': 'caminhoDeTrabalho', 'args': 'argumento_MATRIZ'}
     for Anterior_item, em_dia_item in mapeamento_VALOR.items():
         if hasattr(implementação, em_dia_item): globals()[Anterior_item] = getattr(implementação, em_dia_item)

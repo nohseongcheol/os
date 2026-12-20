@@ -59,11 +59,11 @@ class 한글조합:
                 첫소리,가운뎃소리,끝소리 = uhlamvusimo_imininingwane,'',''
                 Umlando = [('','','')]
         elif 끝소리:
-            왼쪽,오른쪽 = 끝소리가르기.get(끝소리, ('',끝소리))
-            자신.상태값 = 첫소리,가운뎃소리,왼쪽
+            kwesokunxele,kwesokudla = 끝소리가르기.get(끝소리, ('',끝소리))
+            자신.상태값 = 첫소리,가운뎃소리,kwesokunxele
             확정글 = 자신.Itekisi()
-            첫소리,가운뎃소리,끝소리 = 오른쪽,uhlamvusimo_imininingwane,''
-            Umlando = [('','',''),(오른쪽,'','')]
+            첫소리,가운뎃소리,끝소리 = kwesokudla,uhlamvusimo_imininingwane,''
+            Umlando = [('','',''),(kwesokudla,'','')]
         elif 가운뎃소리:
             if (가운뎃소리,uhlamvusimo_imininingwane) in 겹가운뎃소리:
                 가운뎃소리 = 겹가운뎃소리[가운뎃소리,uhlamvusimo_imininingwane]

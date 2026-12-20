@@ -4,6 +4,6 @@ package suomi.oma;
 /** 한국어로 esittely·던지기·잡기를 할 numero 있는 pätemätön_argumentti_poikkeus. */
 public class pätemätön_argumentti_poikkeus extends java.lang.IllegalArgumentException {
     public pätemätön_argumentti_poikkeus() { super(); }
-    public pätemätön_argumentti_poikkeus(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public pätemätön_argumentti_poikkeus(String Kuvaus) { super(Kuvaus); }
+    public String Kuvaus() { return getMessage(); }
 }

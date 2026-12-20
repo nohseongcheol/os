@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 자체 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 ഇന്പുട്ട്·RAM 되돌림을 자체 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -69,7 +69,7 @@ def നടപ്പിലാക്കുക():
     실물기록 = json.loads((സംഭരണം_പാത/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for പേരു്, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import കൂട്ടുക\n', '검증꾸러미/계산.py': 'def കൂട്ടുക(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'മൂല്യം=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         ഡാറ്റാ = 시험휠(പേരു്, 파일들)
@@ -113,17 +113,17 @@ def നടപ്പിലാക്കുക():
     try:
         기다리기()
         നടപ്പാക്കുക_കമാന്_ഡ്('pip --help', 'MicroPython ഉറവിടം_ശാഖി 설치기')
-        അപ്_ലോഡ്_ഫയലുകൾ('오류시험.py', (പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം/'시험/파이썬/한국어오류시험.py').read_bytes())
+        അപ്_ലോഡ്_ഫയലുകൾ('오류시험.py', (പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം/'시험/പൈത്തൺ/한국어오류시험.py').read_bytes())
         നടപ്പാക്കുക_കമാന്_ഡ്('python 오류시험.py', '한국어 ഫയല് ഒഴിവാക്കൽ പരിശോധിക്കുക')
         നടപ്പാക്കുക_കമാന്_ഡ്('pip install micropython-bisect==3.3.3 --port '+str(പോര്_ട്ട്_നമ്പര്), 'ഇന്_സ്റ്റാള്_ചെയ്യുക_മൂല്യം 완료: micropython-bisect 3.3.3')
         നടപ്പാക്കുക_കമാന്_ഡ്('python -c \'from bisect import insort as 순서대로넣기; മൂല്യം=[1,5]; 순서대로넣기(മൂല്യം,3); print(മൂല്യം)\'', '[1, 3, 5]')
         നടപ്പാക്കുക_കമാന്_ഡ്('python -m pip list', 'micropython-bisect 3.3.3')
         നടപ്പാക്കുക_കമാന്_ഡ്('pip install micropython-bisect==3.3.3 --port '+str(പോര്_ട്ട്_നമ്പര്), '이미 설치됨:')
         നടപ്പാക്കുക_കമാന്_ഡ്('pip install jkoros-fixture==1.0 --port '+str(പോര്_ട്ട്_നമ്പര്), 'ഇന്_സ്റ്റാള്_ചെയ്യുക_മൂല്യം 완료: jkoros-fixture')
-        നടപ്പാക്കുക_കമാന്_ഡ്('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        നടപ്പാക്കുക_കമാന്_ഡ്('python -c \'from 검증꾸러미 import കൂട്ടുക; print(കൂട്ടുക(20,22))\'', '\n42\n')
         നടപ്പാക്കുക_കമാന്_ഡ്('pip install jkoros-syntax==1.0 --port '+str(പോര്_ട്ട്_നമ്പര്), 'ബണ്ടിൽ പിശക്:', 1)
         നടപ്പാക്കുക_കമാന്_ഡ്('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 പിശക് 보존")\'', '구문 പിശക് 보존')
-        അപ്_ലോഡ്_ഫയലുകൾ('공간시험.py', (പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        അപ്_ലോഡ്_ഫയലുകൾ('공간시험.py', (പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം/'시험/പൈത്തൺ/꾸러미공간시험.py').read_bytes())
         നടപ്പാക്കുക_കമാന്_ഡ്('python 공간시험.py '+str(പോര്_ട്ട്_നമ്പര്), 'ബണ്ടിൽ 공간 부족 되돌림 പരിശോധിക്കുക')
         നടപ്പാക്കുക_കമാന്_ഡ്('pip uninstall jkoros-fixture', 'നീക്കംചെയ്യുക_എന്_ട്രി 완료: jkoros-fixture')
         നടപ്പാക്കുക_കമാന്_ഡ്('pip uninstall micropython-bisect', 'നീക്കംചെയ്യുക_എന്_ട്രി 완료: micropython-bisect')

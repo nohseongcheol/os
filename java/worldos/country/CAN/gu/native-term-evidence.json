@@ -51,5 +51,1033 @@
     "etymology_review": "pending",
     "whole_roles": 1268,
     "pending_roles": 2361
+  },
+  "residual_names": {
+    "global_roles": {
+      "가운데": "મધ્ય",
+      "개발": "વિકાસ",
+      "높이": "ઉંચાઈ",
+      "둘": "બે",
+      "문서": "દસ્તાવેજ",
+      "밀리초": "મિલિસેકન્ડ",
+      "설명": "વર્ણન",
+      "첫째": "પહેલું",
+      "초": "સેકન્ડ",
+      "판번호": "આવૃત્તિ",
+      "하나": "એક",
+      "간격": "છોડેલી_જગ્યા",
+      "계산": "ગણના",
+      "까닭": "કારણ",
+      "나누기": "ભાગાકાર",
+      "나라": "દેશ",
+      "너비": "પહોળાઈ",
+      "넷째": "ચોથું",
+      "다섯째": "પાંચમું",
+      "더하기": "વત્તા",
+      "둘째": "બીજું",
+      "방향": "દિશા",
+      "변환": "રુપાંતર_કરો",
+      "빼기": "બાદબાકી",
+      "사각형": "લંબચોરસ",
+      "색": "રંગ",
+      "셋째": "ત્રીજું",
+      "속도": "ગતિ",
+      "수": "નંબર",
+      "연결됨": "જોડાયેલ",
+      "예제": "ઉદાહરણો",
+      "오른쪽": "જમણું",
+      "왼쪽": "ડાબું",
+      "지금": "હમણાં",
+      "화면": "સ્ક્રીન",
+      "거짓": "ખોટું",
+      "깊이": "ઊંડાઈ",
+      "새라이브러리": "નવી_લાઇબ્રેરી",
+      "새이름": "નવું_નામ",
+      "수정": "બદલો",
+      "아래": "નીચેનું",
+      "위": "ટોચનું",
+      "음수": "ઋણ",
+      "입력": "ઈનપુટ",
+      "입력줄": "ઈનપુટ_લીટી",
+      "자바": "જાવા",
+      "참": "ખરું",
+      "최대": "મહત્તમ",
+      "최소": "ન્યુનતમ",
+      "통신": "સંદેશાવ્યવહાર",
+      "특수": "ખાસ",
+      "파이썬": "પાયથોન",
+      "플래그": "નિશાનીઓ",
+      "합": "સરવાળો",
+      "환경": "પર્યાવરણ",
+      "test_낱말": "test_શબ્દ",
+      "test_언어": "test_ભાષા"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "મધ્ય",
+      "wikt/middle"
+    ],
+    "간격": [
+      "છોડેલી જગ્યા",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "개발": [
+      "વિકાસ",
+      "wikt/development"
+    ],
+    "거짓": [
+      "ખોટું",
+      "ui/libreoffice/6b1ce6e34b2305b9"
+    ],
+    "계산": [
+      "ગણના",
+      "wikt-native/Gujarati",
+      {
+        "entry_language": "Gujarati",
+        "form": "गणना",
+        "language": "sa",
+        "relation": "learned borrowing"
+      }
+    ],
+    "글쇠판": [
+      "કીબોર્ડ",
+      "cldr/keyboard"
+    ],
+    "깊이": [
+      "ઊંડાઈ",
+      "ui/libreoffice/81f12a100b2e348a"
+    ],
+    "까닭": [
+      "કારણ",
+      "wikt-native/Gujarati",
+      {
+        "entry_language": "Gujarati",
+        "form": "कारण",
+        "language": "sa",
+        "relation": "learned borrowing"
+      }
+    ],
+    "나누기": [
+      "ભાગાકાર",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "દેશ",
+      "wikt-native/Gujarati",
+      {
+        "entry_language": "Gujarati",
+        "form": "देश",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "너비": [
+      "પહોળાઈ",
+      "ui/gtk/35b93ae761a78831"
+    ],
+    "넷째": [
+      "ચોથું",
+      "wikt-native/Gujarati",
+      {
+        "entry_language": "Gujarati",
+        "form": "चउथउं",
+        "language": "inc-ogu",
+        "relation": "inherited"
+      }
+    ],
+    "높이": [
+      "ઉંચાઈ",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "પાંચમું",
+      "wikt-native/Gujarati"
+    ],
+    "닫기": [
+      "બંધ કરો",
+      "ui/gtk/5aed754f0aa692e2"
+    ],
+    "대상": [
+      "લક્ષ્ય",
+      "ui/gtk/36abc913b9ba5188"
+    ],
+    "더하기": [
+      "વત્તા",
+      "cldr/annotation-➕"
+    ],
+    "동작": [
+      "ક્રિયા",
+      "ui/gtk/deb5f0947cc1e3f4"
+    ],
+    "둘": [
+      "બે",
+      "wikt/two",
+      {
+        "entry_language": "Gujarati",
+        "form": "बि",
+        "language": "inc-mgu",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "બીજું",
+      "wikt-native/Gujarati",
+      {
+        "entry_language": "Gujarati",
+        "form": "बीजउ",
+        "language": "inc-mgu",
+        "relation": "inherited"
+      }
+    ],
+    "문서": [
+      "દસ્તાવેજ",
+      "wikt/documentation",
+      {
+        "entry_language_code": "gu",
+        "form": "دَسْتَاویز",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "밀리초": [
+      "મિલિસેકન્ડ",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "દિશા",
+      "ui/gtk/60041dd87409b06f",
+      {
+        "entry_language": "Gujarati",
+        "form": "दिशा",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "변환": [
+      "રુપાંતર કરો",
+      "ui/gtk/c3d9f540b5890330"
+    ],
+    "보내기": [
+      "મોકલો",
+      "ui/libreoffice/1bac23feaf43a440"
+    ],
+    "빼기": [
+      "બાદબાકી",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "લંબચોરસ",
+      "wikt-native/Gujarati"
+    ],
+    "새라이브러리": [
+      "નવી લાઇબ્રેરી",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "નવું નામ",
+      "ui/libreoffice/4db13c920910af6d"
+    ],
+    "색": [
+      "રંગ",
+      "ui/gtk/b3e808583205d46c",
+      {
+        "entry_language": "Gujarati",
+        "form": "रङ्ग",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "선택사항": [
+      "વિકલ્પો",
+      "ui/libreoffice/29c4cb07d8bf5f46"
+    ],
+    "설명": [
+      "વર્ણન",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "ત્રીજું",
+      "wikt-native/Gujarati",
+      {
+        "entry_language": "Gujarati",
+        "form": "त्रीजउं",
+        "language": "inc-ogu",
+        "relation": "inherited"
+      }
+    ],
+    "속도": [
+      "ગતિ",
+      "wikt-native/Gujarati",
+      {
+        "entry_language": "Gujarati",
+        "form": "गति",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "수": [
+      "નંબર",
+      "plm/27917043/guj-000",
+      {
+        "entry_language_code": "gu",
+        "form": "number",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "수정": [
+      "બદલો",
+      "ui/libreoffice/c9c4ca6370b242f4"
+    ],
+    "아래": [
+      "નીચેનું",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "언어": [
+      "ભાષા",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "gu",
+        "form": "भाषा",
+        "language": "sa",
+        "relation": "learned borrowing"
+      }
+    ],
+    "연결됨": [
+      "જોડાયેલ",
+      "ui/gtk/f357a636d8d50424"
+    ],
+    "열기": [
+      "ખોલો",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "예제": [
+      "ઉદાહરણો",
+      "ui/nautilus/9538a137951cd508"
+    ],
+    "오류": [
+      "ભૂલ",
+      "ui/gtk/dc45e90c35588b8b"
+    ],
+    "오른쪽": [
+      "જમણું",
+      "ui/gtk/4a89e5ce60013949",
+      {
+        "entry_language_code": "gu",
+        "form": "जमन",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "ડાબું",
+      "ui/gtk/ee2d65d716bcff19",
+      {
+        "entry_language_code": "gu",
+        "form": "डाबउ",
+        "language": "inc-ogu",
+        "relation": "inherited"
+      }
+    ],
+    "위": [
+      "ટોચનું",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "음수": [
+      "ઋણ",
+      "ui/libreoffice/39372842516ea1ca"
+    ],
+    "이름": [
+      "નામ",
+      "wd/Q82799",
+      {
+        "entry_language": "Gujarati",
+        "form": "नाम",
+        "language": "inc-ogu",
+        "relation": "inherited"
+      }
+    ],
+    "인수": [
+      "દલીલો",
+      "ui/glib/ba23e6e8b44596bf"
+    ],
+    "입력": [
+      "ઈનપુટ",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "입력줄": [
+      "ઈનપુટ લીટી",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자바": [
+      "જાવા",
+      "wd/Q251"
+    ],
+    "조건": [
+      "શરત",
+      "ui/libreoffice/63e3e04968c904ad"
+    ],
+    "주소": [
+      "સરનામું",
+      "ui/gtk/aa70ae276ed11a54",
+      {
+        "entry_language_code": "gu",
+        "form": "سَر نَامَه",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "지금": [
+      "હમણાં",
+      "ui/gtk/14b30289393fb03b"
+    ],
+    "참": [
+      "ખરું",
+      "ui/libreoffice/9f9fa95c9ef33971"
+    ],
+    "첫째": [
+      "પહેલું",
+      "wikt/first",
+      {
+        "entry_language": "Gujarati",
+        "form": "पहिलउं",
+        "language": "inc-ogu",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "સેકન્ડ",
+      "wd/Q11574"
+    ],
+    "최대": [
+      "મહત્તમ",
+      "ui/libreoffice/96fe0a9efb7f4407"
+    ],
+    "최소": [
+      "ન્યુનતમ",
+      "ui/libreoffice/dbb6d68c23ac2c60"
+    ],
+    "출력": [
+      "આઉટપુટ",
+      "ui/gtk/84220478db5f0902"
+    ],
+    "크기": [
+      "માપ",
+      "ui/gtk/00d9ea57eea249ec"
+    ],
+    "클래스경로": [
+      "વર્ગ પાથ",
+      "ui/libreoffice/0fff8db88926b4da"
+    ],
+    "통신": [
+      "સંદેશાવ્યવહાર",
+      "ui/libreoffice/38d789ae55867e43"
+    ],
+    "특수": [
+      "ખાસ",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "파이썬": [
+      "પાયથોન",
+      "wd/Q28865"
+    ],
+    "파일": [
+      "ફાઈલ",
+      "ui/gtk/ba8235817b8cc2e5"
+    ],
+    "판번호": [
+      "આવૃત્તિ",
+      "mw/version-software-version"
+    ],
+    "플래그": [
+      "નિશાનીઓ",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "하나": [
+      "એક",
+      "wikt/one",
+      {
+        "entry_language": "Gujarati",
+        "form": "एक्क",
+        "language": "inc-apa",
+        "relation": "inherited"
+      }
+    ],
+    "합": [
+      "સરવાળો",
+      "ui/libreoffice/31cc81ab3ef514dc"
+    ],
+    "화면": [
+      "સ્ક્રીન",
+      "ui/gtk/ae7e01f36b8da1ac"
+    ],
+    "환경": [
+      "પર્યાવરણ",
+      "ui/libreoffice/d397b7025ae62fa7"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/6b1ce6e34b2305b9": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_FALSE",
+      "korean": "거짓",
+      "msgid": "False",
+      "roles": [
+        "거짓"
+      ]
+    },
+    "wikt-native/Gujarati/ગણના": {
+      "url": "https://en.wiktionary.org/wiki/%E0%AA%97%E0%AA%A3%E0%AA%A8%E0%AA%BE#Gujarati",
+      "language": "gu"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "ui/libreoffice/81f12a100b2e348a": {
+      "component": "svx",
+      "context": "extrustiondepthdialog|label2",
+      "korean": "깊이",
+      "msgid": "Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wikt-native/Gujarati/કારણ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%AA%95%E0%AA%BE%E0%AA%B0%E0%AA%A3#Gujarati",
+      "language": "gu"
+    },
+    "wikt-native/Gujarati/દેશ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%AA%A6%E0%AB%87%E0%AA%B6#Gujarati",
+      "language": "gu"
+    },
+    "ui/gtk/35b93ae761a78831": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "너비",
+      "msgid": "Width",
+      "roles": [
+        "너비"
+      ]
+    },
+    "wikt-native/Gujarati/ચોથું": {
+      "url": "https://en.wiktionary.org/wiki/%E0%AA%9A%E0%AB%8B%E0%AA%A5%E0%AB%81%E0%AA%82#Gujarati",
+      "language": "gu"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt-native/Gujarati/પાંચમું": {
+      "url": "https://en.wiktionary.org/wiki/%E0%AA%AA%E0%AA%BE%E0%AA%82%E0%AA%9A%E0%AA%AE%E0%AB%81%E0%AA%82#Gujarati",
+      "language": "gu"
+    },
+    "ui/gtk/5aed754f0aa692e2": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기",
+      "msgid": "Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "ui/gtk/36abc913b9ba5188": {
+      "component": "po",
+      "context": "",
+      "korean": "대상",
+      "msgid": "Target",
+      "roles": [
+        "대상"
+      ]
+    },
+    "ui/gtk/deb5f0947cc1e3f4": {
+      "component": "po",
+      "context": "",
+      "korean": "동작",
+      "msgid": "Action",
+      "roles": [
+        "동작"
+      ]
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Gujarati/બીજું": {
+      "url": "https://en.wiktionary.org/wiki/%E0%AA%AC%E0%AB%80%E0%AA%9C%E0%AB%81%E0%AA%82#Gujarati",
+      "language": "gu"
+    },
+    "wikt/documentation": {
+      "url": "https://en.wiktionary.org/wiki/documentation#English"
+    },
+    "ui/gtk/60041dd87409b06f": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "ui/gtk/c3d9f540b5890330": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "변환(_C)",
+      "msgid": "_Convert",
+      "roles": [
+        "변환"
+      ]
+    },
+    "ui/libreoffice/1bac23feaf43a440": {
+      "component": "sfx2",
+      "context": "STR_PDF_EXPORT_SEND",
+      "korean": "보내기",
+      "msgid": "Send",
+      "roles": [
+        "보내기"
+      ]
+    },
+    "wikt-native/Gujarati/લંબચોરસ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%AA%B2%E0%AA%82%E0%AA%AC%E0%AA%9A%E0%AB%8B%E0%AA%B0%E0%AA%B8#Gujarati",
+      "language": "gu"
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/4db13c920910af6d": {
+      "component": "sc",
+      "context": "movecopysheet|newNameLabel",
+      "korean": "새 이름(_N)",
+      "msgid": "New _name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "ui/gtk/b3e808583205d46c": {
+      "component": "po",
+      "context": "",
+      "korean": "색",
+      "msgid": "Color",
+      "roles": [
+        "색"
+      ]
+    },
+    "ui/libreoffice/29c4cb07d8bf5f46": {
+      "component": "sfx2",
+      "context": "STR_GID_OPTIONS",
+      "korean": "선택사항",
+      "msgid": "Options",
+      "roles": [
+        "선택사항"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Gujarati/ત્રીજું": {
+      "url": "https://en.wiktionary.org/wiki/%E0%AA%A4%E0%AB%8D%E0%AA%B0%E0%AB%80%E0%AA%9C%E0%AB%81%E0%AA%82#Gujarati",
+      "language": "gu"
+    },
+    "wikt-native/Gujarati/ગતિ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%AA%97%E0%AA%A4%E0%AA%BF#Gujarati",
+      "language": "gu"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "ui/libreoffice/c9c4ca6370b242f4": {
+      "component": "svx",
+      "context": "chinesedictionary|modify",
+      "korean": "수정(_M)",
+      "msgid": "_Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/gtk/f357a636d8d50424": {
+      "component": "po",
+      "context": "",
+      "korean": "연결됨",
+      "msgid": "Connected",
+      "roles": [
+        "연결됨"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/9538a137951cd508": {
+      "component": "po",
+      "context": "",
+      "korean": "예제: ",
+      "msgid": "Examples: ",
+      "roles": [
+        "예제"
+      ]
+    },
+    "ui/gtk/dc45e90c35588b8b": {
+      "component": "po",
+      "context": "",
+      "korean": "오류",
+      "msgid": "Error",
+      "roles": [
+        "오류"
+      ]
+    },
+    "ui/gtk/4a89e5ce60013949": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "오른쪽(_R)",
+      "msgid": "_Right",
+      "roles": [
+        "오른쪽"
+      ]
+    },
+    "ui/gtk/ee2d65d716bcff19": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "왼쪽(_L)",
+      "msgid": "_Left",
+      "roles": [
+        "왼쪽"
+      ]
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/libreoffice/39372842516ea1ca": {
+      "component": "sc",
+      "context": "databaroptions|label7",
+      "korean": "음수:",
+      "msgid": "Negative:",
+      "roles": [
+        "음수"
+      ]
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "ui/glib": {
+      "sha256": "05c2031f9bdf6b5aba7a06ca84f0b4aced28b19bf1b50c6ab25cc675277cbc3f",
+      "url": "https://download.gnome.org/sources/glib/2.82/glib-2.82.5.tar.xz"
+    },
+    "ui/glib/ba23e6e8b44596bf": {
+      "component": "po",
+      "context": "",
+      "korean": "인수:\n",
+      "msgid": "Arguments:\n",
+      "roles": [
+        "인수"
+      ]
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "wd/Q251": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q251.json",
+      "revision": 2582093256
+    },
+    "ui/libreoffice/63e3e04968c904ad": {
+      "component": "svx",
+      "context": "adddataitemdialog|calculatecond",
+      "korean": "조건",
+      "msgid": "Condition",
+      "roles": [
+        "조건"
+      ]
+    },
+    "ui/gtk/aa70ae276ed11a54": {
+      "component": "po",
+      "context": "",
+      "korean": "주소",
+      "msgid": "Address",
+      "roles": [
+        "주소"
+      ]
+    },
+    "ui/gtk/14b30289393fb03b": {
+      "component": "po",
+      "context": "",
+      "korean": "지금(_N)",
+      "msgid": "_Now",
+      "roles": [
+        "지금"
+      ]
+    },
+    "ui/libreoffice/9f9fa95c9ef33971": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_TRUE",
+      "korean": "참",
+      "msgid": "True",
+      "roles": [
+        "참"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "ui/libreoffice/96fe0a9efb7f4407": {
+      "component": "svx",
+      "context": "functionmenu|max",
+      "korean": "최대",
+      "msgid": "Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "ui/libreoffice/dbb6d68c23ac2c60": {
+      "component": "sc",
+      "context": "SCSTR_VALID_MINIMUM",
+      "korean": "최소(~M)",
+      "msgid": "~Minimum",
+      "roles": [
+        "최소"
+      ]
+    },
+    "ui/gtk/84220478db5f0902": {
+      "component": "po",
+      "context": "",
+      "korean": "출력",
+      "msgid": "output",
+      "roles": [
+        "출력"
+      ]
+    },
+    "ui/gtk/00d9ea57eea249ec": {
+      "component": "po",
+      "context": "",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "ui/libreoffice/0fff8db88926b4da": {
+      "component": "cui",
+      "context": "javaclasspathdialog|JavaClassPath",
+      "korean": "클래스 경로",
+      "msgid": "Class Path",
+      "roles": [
+        "클래스경로"
+      ]
+    },
+    "ui/libreoffice/38d789ae55867e43": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_COMMUNICATION",
+      "korean": "통신",
+      "msgid": "Communication",
+      "roles": [
+        "통신"
+      ]
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "wd/Q28865": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q28865.json",
+      "revision": 2579905709
+    },
+    "ui/gtk/ba8235817b8cc2e5": {
+      "component": "po",
+      "context": "",
+      "korean": "파일",
+      "msgid": "File",
+      "roles": [
+        "파일"
+      ]
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "ui/libreoffice/31cc81ab3ef514dc": {
+      "component": "svx",
+      "context": "functionmenu|sum",
+      "korean": "합",
+      "msgid": "Sum",
+      "roles": [
+        "합"
+      ]
+    },
+    "ui/gtk/ae7e01f36b8da1ac": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "화면",
+      "msgid": "Screen",
+      "roles": [
+        "화면"
+      ]
+    },
+    "ui/libreoffice/d397b7025ae62fa7": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_ENVIRONMENT",
+      "korean": "환경",
+      "msgid": "Environment",
+      "roles": [
+        "환경"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_શબ્દ",
+      "subject_role": "단어",
+      "attestation": [
+        "શબ્દ",
+        "wikt-native/Gujarati",
+        {
+          "entry_language": "Gujarati",
+          "form": "शब्द",
+          "language": "sa",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "wikt-native/Gujarati/શબ્દ": {
+          "url": "https://en.wiktionary.org/wiki/%E0%AA%B6%E0%AA%AC%E0%AB%8D%E0%AA%A6#Gujarati",
+          "language": "gu"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_ભાષા",
+      "subject_role": "언어",
+      "attestation": [
+        "ભાષા",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "gu",
+          "form": "भाषा",
+          "language": "sa",
+          "relation": "learned borrowing"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

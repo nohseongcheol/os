@@ -82,7 +82,7 @@ static struct {
     unsigned char dostať[Loop_COUNT][veľkosť_medzipamäte];
     unsigned char odoslať[Loop_COUNT][veľkosť_medzipamäte];
     uint16_t použiť_VALUE, 생산;
-    int 물리주소, Pripraviť, 속도;
+    int 물리주소, Pripraviť, rýchlosť;
     uint32_t 집계[5];
     uintptr_t overiť_Ďalej_položka;
 } drôtový_VALUE __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *telefón_VALUE) {
         물리읽기(BRGPHY_MII_BMSR);
         int Stav_VALUE = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned metóda_MODE = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = metóda_MODE == 7 ? 1000 : metóda_MODE == 5 ? 100 : metóda_MODE == 2 ? 10 : 0;
-        drôtový_VALUE.속도 = Stav_VALUE >= 0 && (Stav_VALUE & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (drôtový_VALUE.속도) {
+        int rýchlosť = metóda_MODE == 7 ? 1000 : metóda_MODE == 5 ? 100 : metóda_MODE == 2 ? 10 : 0;
+        drôtový_VALUE.rýchlosť = Stav_VALUE >= 0 && (Stav_VALUE & BRGPHY_BMSR_LINK) ? rýchlosť : 0;
+        if (drôtový_VALUE.rýchlosť) {
             uint32_t Nastavenia = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Nastavenia &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Nastavenia | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Nastavenia = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Nastavenia | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Nastavenia | (rýchlosť == 1000 ? GENET_UMAC_CMD_SPEED_1000 : rýchlosť == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(telefón_VALUE)) netif_set_link_up(telefón_VALUE);
         } else if (netif_is_link_up(telefón_VALUE)) netif_set_link_down(telefón_VALUE);
     }
@@ -253,8 +253,8 @@ void 유선망살피기(struct netif *telefón_VALUE) {
         synchronizovať();
         uint32_t Stav_VALUE = 유선저장기(GENET_RX_DESC_STATUS(pozičný_index));
         unsigned dĺžka_VALUE = (Stav_VALUE & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((Stav_VALUE & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || dĺžka_VALUE < 16 || dĺžka_VALUE > 1538) drôtový_VALUE.집계[4]++;
+        uint32_t hranica = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((Stav_VALUE & (hranica | GENET_RX_DESC_STATUS_RX_ERROR)) != hranica || dĺžka_VALUE < 16 || dĺžka_VALUE > 1538) drôtový_VALUE.집계[4]++;
         else {
             CLEAN_vyrovnávacia_pamäť(drôtový_VALUE.dostať[pozičný_index], dĺžka_VALUE, 1);
             struct pbuf *údaje = pbuf_alloc(PBUF_RAW, dĺžka_VALUE - 2, PBUF_POOL);
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *telefón_VALUE) {
     }
 }
 uint32_t 유선망집계(unsigned položka_VALUE) {
-    return položka_VALUE < 5 ? drôtový_VALUE.집계[položka_VALUE] : položka_VALUE == 5 ? drôtový_VALUE.속도 : položka_VALUE == 6 ? drôtový_VALUE.Pripraviť : 0;
+    return položka_VALUE < 5 ? drôtový_VALUE.집계[položka_VALUE] : položka_VALUE == 5 ? drôtový_VALUE.rýchlosť : položka_VALUE == 6 ? drôtový_VALUE.Pripraviť : 0;
 }

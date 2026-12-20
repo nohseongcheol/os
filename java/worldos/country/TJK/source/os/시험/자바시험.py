@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from 사용자통신시험 import виртуалӣ_компютер, 위치
+from 사용자통신시험 import виртуалӣ_компютер, макон
 
 
 def таҳрир_қимат(компютер, Ном, Мӯҳтаво_қимат, ҳифз_кардан_қимат=True):
@@ -24,13 +24,13 @@ def таҳрир_қимат(компютер, Ном, Мӯҳтаво_қимат,
         компютер.기다림('...> ', порча)
     порча = len(компютер.сабт_кардан_сабт)
     компютер.직렬.sendall(b'.save\n' if ҳифз_кардан_қимат else b'.cancel\n')
-    결과 = компютер.기다림('jkoros> ', порча)
-    assert ('Saved:' if ҳифз_кардан_қимат else 'Cancelled; original preserved') in 결과, 결과
+    натиҷа = компютер.기다림('jkoros> ', порча)
+    assert ('Saved:' if ҳифз_кардан_қимат else 'Cancelled; original preserved') in натиҷа, натиҷа
 
 
 def файл_суроға():
-    결과 = subprocess.check_output(['nm', '-n', str(위치 / 'build/kernel.elf')], universal_newlines=True)
-    for хат in 결과.splitlines():
+    натиҷа = subprocess.check_output(['nm', '-n', str(макон / 'build/kernel.elf')], universal_newlines=True)
+    for хат in натиҷа.splitlines():
         if хат.endswith(' ram_files'):
             return int(хат.split()[0], 16)
     raise AssertionError('ram_files symbol missing')
@@ -49,8 +49,8 @@ def меҳмон_файл(компютер, ковокӣ_қимат, андоз�
 
 
 def 실행시험(종류):
-    компютер = виртуалӣ_компютер(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, Шабака_қимат=False)
-    결과 = {}
+    компютер = виртуалӣ_компютер(макон / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, Шабака_қимат=False)
+    натиҷа = {}
     try:
         компютер.фармон('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
         компютер.фармон('java -version', ['class 45..52 subset; not OpenJDK', 'Exit: 0'])
@@ -99,7 +99,7 @@ def 실행시험(종류):
         기대 = ['720', '21', '0', 'true', 'false', 'true', '-2147483648', 'guest', '5', '2',
                 'sum=21', '12xfalse', 'logic=true', 'b', 'letter=b', '20']
         출력 = компютер.фармон('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
-        결과['guest_output'] = 출력
+        натиҷа['guest_output'] = 출력
         ворида_Рӯйхат = компютер.фармон('ls', ['Calc.class'])
         андоза_кардан = int(re.search(r'Calc\.class\s+(\d+) bytes', ворида_Рӯйхат).group(1))
         with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as директория_қимат:
@@ -107,8 +107,8 @@ def 실행시험(종류):
             иттилоот = меҳмон_файл(компютер, 3, андоза_кардан, масир)
             воқеӣ_иттилоот = subprocess.check_output(['java', '-Xverify:all', '-cp', директория_қимат, 'Calc', '6', 'guest'], universal_newlines=True)
             assert воқеӣ_иттилоот.splitlines() == 기대, воқеӣ_иттилоот
-            결과['class_sha256'] = hashlib.sha256(иттилоот).hexdigest()
-            결과['openjdk_output'] = воқеӣ_иттилоот
+            натиҷа['class_sha256'] = hashlib.sha256(иттилоот).hexdigest()
+            натиҷа['openjdk_output'] = воқеӣ_иттилоот
         # 실패한 таҳрир_қимат/컴파일은 기존 class를 보존한다.
         таҳрир_қимат(компютер, 'Calc.java', 'not Java at all', ҳифз_кардан_қимат=False)
         компютер.фармон('javac Calc.java', ['Compiled:', 'Exit: 0'])
@@ -156,9 +156,9 @@ def 실행시험(종류):
         компютер.фармон('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
         компютер.фармон('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in компютер.сабт_кардан_сабт.decode('utf-8', 'replace')
-        결과['serial'] = компютер.сабт_кардан_сабт.decode('utf-8', 'replace')
+        натиҷа['serial'] = компютер.сабт_кардан_сабт.decode('utf-8', 'replace')
         print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
-        return 결과
+        return натиҷа
     finally:
         компютер.Пӯшидан()
 
@@ -236,11 +236,11 @@ def 적재시험():
             масир = директория_қимат / (Ном + '.class'); масир.write_bytes(иттилоот)
             ворида_қимат.append(Ном + '.class=' + str(масир))
         гуруҳ_қимат = директория_қимат / 'build/java-files.bin'
-        subprocess.run([sys.executable, str(위치 / 'Абзорҳо/자바파일묶기.py'), '-o', str(гуруҳ_қимат)] + ворида_қимат, check=True)
-        subprocess.run(['as', '--32', '-o', str(директория_қимат / 'user.o'), str(위치 / '부팅/корбар.s')], cwd=str(директория_қимат), check=True)
+        subprocess.run([sys.executable, str(макон / 'Абзорҳо/자바파일묶기.py'), '-o', str(гуруҳ_қимат)] + ворида_қимат, check=True)
+        subprocess.run(['as', '--32', '-o', str(директория_қимат / 'user.o'), str(макон / '부팅/корбар.s')], cwd=str(директория_қимат), check=True)
         ҳаста_қимат = директория_қимат / 'kernel.elf'
-        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/Пайванд_Тарҳбандӣ.ld'), '-o', str(ҳаста_қимат),
-                        str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(директория_қимат / 'user.o'), str(위치 / 'build/apps.o')], check=True)
+        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(макон / '부팅/Пайванд_Тарҳбандӣ.ld'), '-o', str(ҳаста_қимат),
+                        str(макон / 'build/boot.o'), str(макон / 'build/java.o'), str(директория_қимат / 'user.o'), str(макон / 'build/apps.o')], check=True)
         компютер = виртуалӣ_компютер(ҳаста_қимат, Шабака_қимат=False)
         try:
             компютер.фармон('java Imported guest', ['from OpenJDK: 12', '\r\nu\r\n', '한글', 'Exit: 0'])
@@ -259,6 +259,6 @@ if __name__ == '__main__':
     해석 = argparse.ArgumentParser()
     해석.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
     인수 = 해석.parse_args()
-    결과 = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
-    결과['import'] = 적재시험()
-    (위치 / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')
+    натиҷа = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
+    натиҷа['import'] = 적재시험()
+    (макон / 'build/자바시험.json').write_text(json.dumps(натиҷа, ensure_ascii=False, indent=2) + '\n')

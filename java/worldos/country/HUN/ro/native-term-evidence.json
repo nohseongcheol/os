@@ -6,7 +6,16 @@
     "WorldOS native/terms.py (current implementation roles)"
   ],
   "review": "Native-speaker review pending; proposals are not official standard terminology.",
-  "lexical_evidence": [],
+  "lexical_evidence": [
+    {
+      "lexeme": "comandă",
+      "role": "run an external command",
+      "reference": "https://dexonline.ro/definitie/comand%C4%83",
+      "verified": "dictionary etymology",
+      "historical_etymology": "DEX gives French commande as the source of the Romanian noun.",
+      "compound_status": "modern function-based project proposal"
+    }
+  ],
   "thread_example": {
     "name": "작업가닥",
     "meaning": "An independently scheduled execution sequence; current kernel schedules cooperatively.",
@@ -51,5 +60,1220 @@
     "etymology_review": "pending",
     "whole_roles": 1780,
     "pending_roles": 1840
+  },
+  "residual_names": {
+    "global_roles": {
+      "가상상자": "AdministratorVirtualBox",
+      "가상상자실행": "PornireCuVirtualBox",
+      "가짜상자": "SimulatorVirtualBox",
+      "등록목록": "citeșteListaMașinilorÎnregistrate",
+      "리눅스시작": "IntrareProcesLinux",
+      "문서": "Documentație",
+      "시험": "Teste",
+      "읽은값": "valoareCitită",
+      "가운데": "mijloc",
+      "개발": "dezvoltare",
+      "거리": "distanță",
+      "경계": "frontieră",
+      "까닭": "cauză",
+      "너비": "lățime",
+      "넷째": "patrulea",
+      "높이": "înălțime",
+      "다섯째": "cincilea",
+      "단말": "terminal",
+      "덧셈": "adunare",
+      "둘": "doi",
+      "둘째": "secund",
+      "명령어": "instrucțiune",
+      "밀리초": "milisecundă",
+      "색": "culoare",
+      "설명": "Descriere",
+      "성공": "succes",
+      "속도": "viteză",
+      "예제": "exemplu",
+      "왼쪽": "stâng",
+      "입력": "intrare",
+      "접두": "Prefix",
+      "차이": "diferență",
+      "첫째": "prim",
+      "초": "secundă",
+      "최소": "minimum",
+      "하나": "unu",
+      "하드웨어": "hardware",
+      "한쌍": "pereche",
+      "화면": "ecran",
+      "간격": "Spațiere",
+      "계산": "sămădaș",
+      "나누기": "împărțire",
+      "더하기": "plus",
+      "뜻": "semnificație",
+      "방향": "Direcție",
+      "빼기": "minus",
+      "셋째": "terț",
+      "수량": "cuantum",
+      "연결됨": "Conectat",
+      "웹": "Web",
+      "정적": "Static",
+      "조각": "crâmpei",
+      "종류": "tipar",
+      "좌표": "coordonată",
+      "주소범위": "Interval_de_adresă",
+      "최대": "maxim",
+      "통신": "chinologhie",
+      "플래그": "Fanioane",
+      "환경": "Mediu",
+      "후보": "candidat",
+      "test_낱말": "test_cuvânt",
+      "test_언어": "test_Limbă",
+      "계속": "Continuă",
+      "깊이": "Adâncime",
+      "뒤로": "Înapoi",
+      "배포": "Distribuție",
+      "새라이브러리": "Bibliotecă_nouă",
+      "새이름": "Nume_nou",
+      "소켓": "Socket",
+      "수": "număr",
+      "수정": "Modifică",
+      "아래": "Jos",
+      "위": "Sus",
+      "음수": "Negativ",
+      "이후": "După",
+      "입력줄": "Rând_de_intrare",
+      "자바": "Java",
+      "제한": "Limită",
+      "특수": "Special"
+    },
+    "launcher_local_roles": {
+      "기대해시": "amprentăAșteptată",
+      "명령출력": "citeșteIeșireaComenzii",
+      "부분": "componentăDinCale",
+      "빈칸": "sariPesteSpații",
+      "소유파일들": "fișiereleEdiției",
+      "작업경로": "directorDeLucru",
+      "추가인수": "argumenteSuplimentare",
+      "호출": "porneșteUtilitarul"
+    },
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "mijloc",
+      "wikt/middle",
+      {
+        "entry_language_code": "ro",
+        "form": "medius locus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "간격": [
+      "Spațiere",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "개발": [
+      "dezvoltare",
+      "wikt/development"
+    ],
+    "거리": [
+      "distanță",
+      "wikt/distance",
+      {
+        "entry_language": "Romanian",
+        "form": "distance",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "경계": [
+      "frontieră",
+      "wikt/boundary",
+      {
+        "entry_language_code": "ro",
+        "form": "frontière",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "경로": [
+      "Cale",
+      "ui/gtk/696dcda53f7e14ba",
+      {
+        "entry_language_code": "ro",
+        "form": "callis",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "계산": [
+      "sămădaș",
+      "wikt-native/Romanian",
+      {
+        "entry_language": "Romanian",
+        "form": "számadás",
+        "language": "hu",
+        "relation": "borrowed"
+      }
+    ],
+    "계속": [
+      "Continuă",
+      "commonvoice/ro/pages/contribute/common.ftl#continue"
+    ],
+    "글쇠판": [
+      "tastatură",
+      "cldr/keyboard",
+      {
+        "entry_language_code": "ro",
+        "form": "Tastatur",
+        "language": "de",
+        "relation": "borrowed"
+      }
+    ],
+    "기계": [
+      "mașină",
+      "wikt/machine",
+      {
+        "entry_language": "Romanian",
+        "form": "machine",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "기호": [
+      "simbol",
+      "wikt/symbol",
+      {
+        "entry_language": "Romanian",
+        "form": "symbolum",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "깊이": [
+      "Adâncime",
+      "ui/libreoffice/dbef70447901f730"
+    ],
+    "까닭": [
+      "cauză",
+      "wikt/cause",
+      {
+        "entry_language": "Romanian",
+        "form": "cause",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "나누기": [
+      "împărțire",
+      "cldr/annotation-➗"
+    ],
+    "너비": [
+      "lățime",
+      "wd/P2049"
+    ],
+    "넷째": [
+      "patrulea",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "înălțime",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "cincilea",
+      "wikt/fifth"
+    ],
+    "단말": [
+      "terminal",
+      "wikt/terminal",
+      {
+        "entry_language_code": "ro",
+        "form": "terminale",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "단추": [
+      "buton",
+      "wikt/button",
+      {
+        "entry_language_code": "ro",
+        "form": "bouton",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "닫기": [
+      "Închide",
+      "ui/gtk/5aed754f0aa692e2"
+    ],
+    "더하기": [
+      "plus",
+      "cldr/annotation-➕"
+    ],
+    "덧셈": [
+      "adunare",
+      "wikt/addition"
+    ],
+    "둘": [
+      "doi",
+      "wikt/two"
+    ],
+    "둘째": [
+      "secund",
+      "wikt/second",
+      {
+        "entry_language": "Romanian",
+        "form": "second",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "뒤로": [
+      "Înapoi",
+      "commonvoice/ro/pages/demo.ftl#card-button-back"
+    ],
+    "뜻": [
+      "semnificație",
+      "wikt-native/Romanian"
+    ],
+    "명령어": [
+      "instrucțiune",
+      "wikt/instruction",
+      {
+        "entry_language_code": "ro",
+        "form": "instruction",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "밀리초": [
+      "milisecundă",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "Direcție",
+      "ui/gtk/60041dd87409b06f",
+      {
+        "entry_language_code": "ro",
+        "form": "directio",
+        "language": "la",
+        "relation": "borrowed"
+      }
+    ],
+    "배포": [
+      "Distribuție",
+      "ui/libreoffice/955a34cb783ae2f2"
+    ],
+    "빼기": [
+      "minus",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "dreptunghi",
+      "wikt/rectangle",
+      {
+        "entry_language": "Romanian",
+        "form": "rectangle",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "새라이브러리": [
+      "Bibliotecă nouă",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "Nume nou",
+      "ui/libreoffice/4db13c920910af6d"
+    ],
+    "색": [
+      "culoare",
+      "wd/Q1075",
+      {
+        "entry_language": "Romanian",
+        "form": "color",
+        "language": "la",
+        "relation": "borrowed"
+      }
+    ],
+    "선택사항": [
+      "Opțiuni",
+      "ui/libreoffice/29c4cb07d8bf5f46"
+    ],
+    "설명": [
+      "Descriere",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "succes",
+      "wikt/success",
+      {
+        "entry_language": "Romanian",
+        "form": "succès",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "셋째": [
+      "terț",
+      "wikt-native/Romanian",
+      {
+        "entry_language": "Romanian",
+        "form": "terzo",
+        "language": "it",
+        "relation": "borrowed"
+      }
+    ],
+    "소켓": [
+      "Socket",
+      "ui/libreoffice/c195335caddc066e"
+    ],
+    "속도": [
+      "viteză",
+      "wikt/speed",
+      {
+        "entry_language": "Romanian",
+        "form": "vitesse",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "수": [
+      "număr",
+      "wikt-fr/39864643/0"
+    ],
+    "수량": [
+      "cuantum",
+      "wikt-native/Romanian",
+      {
+        "entry_language": "Romanian",
+        "form": "quantum",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "수정": [
+      "Modifică",
+      "ui/libreoffice/c9c4ca6370b242f4"
+    ],
+    "아래": [
+      "Jos",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "연결": [
+      "Conectează",
+      "ui/gtk/4785f10a2c018e65"
+    ],
+    "연결됨": [
+      "Conectat",
+      "ui/gtk/f357a636d8d50424"
+    ],
+    "열기": [
+      "Deschide",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "예제": [
+      "exemplu",
+      "wikt/example",
+      {
+        "entry_language": "Romanian",
+        "form": "exemple",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "왼쪽": [
+      "stâng",
+      "wikt/left",
+      {
+        "entry_language_code": "ro",
+        "form": "-",
+        "language": "la-vul",
+        "relation": "inherited"
+      }
+    ],
+    "웹": [
+      "Web",
+      "ui/gnome-builder/fc37207c12ba0519"
+    ],
+    "위": [
+      "Sus",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "음수": [
+      "Negativ",
+      "ui/libreoffice/c2742fbd8c63866e"
+    ],
+    "이후": [
+      "După",
+      "ui/libreoffice/b47c51753ad55bac"
+    ],
+    "인수": [
+      "Argumente",
+      "ui/glib/ba23e6e8b44596bf"
+    ],
+    "입력": [
+      "intrare",
+      "wikt/input"
+    ],
+    "입력줄": [
+      "Rând de intrare",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자료": [
+      "date",
+      "wikt/data"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "Prefix",
+      "mw/interwiki-prefix-label",
+      {
+        "entry_language_code": "ro",
+        "form": "préfixe",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "정적": [
+      "Static",
+      "ui/gnome-builder/287d996812d8a4b8"
+    ],
+    "제한": [
+      "Limită",
+      "ui/libreoffice/407d857343cd6c8e"
+    ],
+    "조각": [
+      "crâmpei",
+      "wikt-native/Romanian",
+      {
+        "entry_language": "Romanian",
+        "form": "крѫпъ",
+        "language": "cu",
+        "relation": "borrowed"
+      }
+    ],
+    "조건": [
+      "condiție",
+      "wikt-native/Romanian",
+      {
+        "entry_language": "Romanian",
+        "form": "condition",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "종류": [
+      "tipar",
+      "wikt-native/Romanian",
+      {
+        "entry_language": "Romanian",
+        "form": "τυπάριον",
+        "language": "grc",
+        "relation": "derived"
+      }
+    ],
+    "좌표": [
+      "coordonată",
+      "wikt-native/Romanian"
+    ],
+    "주소범위": [
+      "Interval de adresă",
+      "ui/gnome-builder/4b263fde009f481f"
+    ],
+    "줄": [
+      "Linie",
+      "ui/gnome-builder/9fdd8e72d6da9130",
+      {
+        "entry_language_code": "ro",
+        "form": "linea",
+        "language": "it",
+        "relation": "borrowed"
+      }
+    ],
+    "차이": [
+      "diferență",
+      "wikt/difference",
+      {
+        "entry_language_code": "ro",
+        "form": "différence",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "참조": [
+      "referință",
+      "wikt/reference"
+    ],
+    "첫째": [
+      "prim",
+      "wikt/first",
+      {
+        "entry_language": "Romanian",
+        "form": "prīmus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "secundă",
+      "cldr/duration-second",
+      {
+        "entry_language_code": "ro",
+        "form": "seconde",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "최대": [
+      "maxim",
+      "wikt-native/Romanian",
+      {
+        "entry_language": "Romanian",
+        "form": "maxime",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "최소": [
+      "minimum",
+      "wikt/minimum",
+      {
+        "entry_language_code": "ro",
+        "form": "minimum",
+        "language": "la",
+        "relation": "learned borrowing"
+      }
+    ],
+    "컴파일러": [
+      "compilator",
+      "wikt/compiler"
+    ],
+    "터미널": [
+      "Terminal",
+      "ui/gnome-builder/e996a4f0adf18a4c",
+      {
+        "entry_language_code": "ro",
+        "form": "terminale",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "통신": [
+      "chinologhie",
+      "wikt-native/Romanian",
+      {
+        "entry_language": "Romanian",
+        "form": "κοινολογία",
+        "language": "el",
+        "relation": "borrowed"
+      }
+    ],
+    "특수": [
+      "Special",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "플래그": [
+      "Fanioane",
+      "ui/gtk/c2bab480a2dd1121"
+    ],
+    "하나": [
+      "unu",
+      "wikt/one",
+      {
+        "entry_language": "Romanian",
+        "form": "ūnus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "하드웨어": [
+      "hardware",
+      "wikt/hardware"
+    ],
+    "한쌍": [
+      "pereche",
+      "wikt/pair",
+      {
+        "entry_language_code": "ro",
+        "form": "pariculus",
+        "language": "la-lat",
+        "relation": "inherited"
+      }
+    ],
+    "화면": [
+      "ecran",
+      "wikt/screen",
+      {
+        "entry_language_code": "ro",
+        "form": "écran",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "환경": [
+      "Mediu",
+      "ui/gnome-builder/1f1229ebc81258ef"
+    ],
+    "활성": [
+      "Activ",
+      "ui/gtk/bf46653e269a7507",
+      {
+        "entry_language_code": "ro",
+        "form": "actif",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "후보": [
+      "candidat",
+      "wikt-native/Romanian",
+      {
+        "entry_language": "Romanian",
+        "form": "candidat",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "wikt/boundary": {
+      "url": "https://en.wiktionary.org/wiki/boundary#English"
+    },
+    "ui/gtk/696dcda53f7e14ba": {
+      "component": "po",
+      "context": "",
+      "korean": "경로",
+      "msgid": "Path",
+      "roles": [
+        "경로"
+      ]
+    },
+    "wikt-native/Romanian/sămădaș": {
+      "url": "https://en.wiktionary.org/wiki/s%C4%83m%C4%83da%C8%99#Romanian",
+      "language": "ro"
+    },
+    "commonvoice/ro/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ro/pages/contribute/common.ftl"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "wikt/symbol": {
+      "url": "https://en.wiktionary.org/wiki/symbol#English"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/dbef70447901f730": {
+      "component": "svx",
+      "context": "docking3deffects|depthft",
+      "korean": "깊이(_D)",
+      "msgid": "_Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt/terminal": {
+      "url": "https://en.wiktionary.org/wiki/terminal#English"
+    },
+    "wikt/button": {
+      "url": "https://en.wiktionary.org/wiki/button#English"
+    },
+    "ui/gtk/5aed754f0aa692e2": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기",
+      "msgid": "Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "wikt/addition": {
+      "url": "https://en.wiktionary.org/wiki/addition#English"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/ro/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ro/pages/demo.ftl"
+    },
+    "wikt-native/Romanian/semnificație": {
+      "url": "https://en.wiktionary.org/wiki/semnifica%C8%9Bie#Romanian",
+      "language": "ro"
+    },
+    "wikt/instruction": {
+      "url": "https://en.wiktionary.org/wiki/instruction#English"
+    },
+    "ui/gtk/60041dd87409b06f": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "ui/libreoffice/955a34cb783ae2f2": {
+      "component": "sc",
+      "context": "randomnumbergenerator|distribution-label",
+      "korean": "배포:",
+      "msgid": "Distribution:",
+      "roles": [
+        "배포"
+      ]
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/4db13c920910af6d": {
+      "component": "sc",
+      "context": "movecopysheet|newNameLabel",
+      "korean": "새 이름(_N)",
+      "msgid": "New _name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/libreoffice/29c4cb07d8bf5f46": {
+      "component": "sfx2",
+      "context": "STR_GID_OPTIONS",
+      "korean": "선택사항",
+      "msgid": "Options",
+      "roles": [
+        "선택사항"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt-native/Romanian/terț": {
+      "url": "https://en.wiktionary.org/wiki/ter%C8%9B#Romanian",
+      "language": "ro"
+    },
+    "ui/libreoffice/c195335caddc066e": {
+      "component": "dbaccess",
+      "context": "generalspecialjdbcdetailspage|socketLabel",
+      "korean": "소켓:",
+      "msgid": "Socket:",
+      "roles": [
+        "소켓"
+      ]
+    },
+    "wikt/speed": {
+      "url": "https://en.wiktionary.org/wiki/speed#English"
+    },
+    "wikt-fr/39864643/0": {
+      "entry": "nombre",
+      "role": "수",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39864643"
+    },
+    "wikt-native/Romanian/cuantum": {
+      "url": "https://en.wiktionary.org/wiki/cuantum#Romanian",
+      "language": "ro"
+    },
+    "ui/libreoffice/c9c4ca6370b242f4": {
+      "component": "svx",
+      "context": "chinesedictionary|modify",
+      "korean": "수정(_M)",
+      "msgid": "_Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/gtk/4785f10a2c018e65": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_N)",
+      "msgid": "Co_nnect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/gtk/f357a636d8d50424": {
+      "component": "po",
+      "context": "",
+      "korean": "연결됨",
+      "msgid": "Connected",
+      "roles": [
+        "연결됨"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt/example": {
+      "url": "https://en.wiktionary.org/wiki/example#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "ui/gnome-builder": {
+      "sha256": "4687b93c47cd1e33665a2dc503790b6213ee827872fc004d978d14bcbfa9b495",
+      "url": "https://download.gnome.org/sources/gnome-builder/47/gnome-builder-47.2.tar.xz"
+    },
+    "ui/gnome-builder/fc37207c12ba0519": {
+      "component": "po",
+      "context": "",
+      "korean": "웹",
+      "msgid": "Web",
+      "roles": [
+        "웹"
+      ]
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/libreoffice/c2742fbd8c63866e": {
+      "component": "sfx2",
+      "context": "editdurationdialog|negative",
+      "korean": "음수(_N)",
+      "msgid": "_Negative",
+      "roles": [
+        "음수"
+      ]
+    },
+    "ui/libreoffice/b47c51753ad55bac": {
+      "component": "cui",
+      "context": "numberingoptionspage|suffixft",
+      "korean": "이후:",
+      "msgid": "After:",
+      "roles": [
+        "이후"
+      ]
+    },
+    "ui/glib": {
+      "sha256": "05c2031f9bdf6b5aba7a06ca84f0b4aced28b19bf1b50c6ab25cc675277cbc3f",
+      "url": "https://download.gnome.org/sources/glib/2.82/glib-2.82.5.tar.xz"
+    },
+    "ui/glib/ba23e6e8b44596bf": {
+      "component": "po",
+      "context": "",
+      "korean": "인수:\n",
+      "msgid": "Arguments:\n",
+      "roles": [
+        "인수"
+      ]
+    },
+    "wikt/input": {
+      "url": "https://en.wiktionary.org/wiki/input#English"
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "wikt/data": {
+      "url": "https://en.wiktionary.org/wiki/data#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "ui/gnome-builder/287d996812d8a4b8": {
+      "component": "po",
+      "context": "",
+      "korean": "정적",
+      "msgid": "Static",
+      "roles": [
+        "정적"
+      ]
+    },
+    "ui/libreoffice/407d857343cd6c8e": {
+      "component": "dbaccess",
+      "context": "querypropertiesdialog|limit-label",
+      "korean": "제한:",
+      "msgid": "Limit:",
+      "roles": [
+        "제한"
+      ]
+    },
+    "wikt-native/Romanian/crâmpei": {
+      "url": "https://en.wiktionary.org/wiki/cr%C3%A2mpei#Romanian",
+      "language": "ro"
+    },
+    "wikt-native/Romanian/condiție": {
+      "url": "https://en.wiktionary.org/wiki/condi%C8%9Bie#Romanian",
+      "language": "ro"
+    },
+    "wikt-native/Romanian/tipar": {
+      "url": "https://en.wiktionary.org/wiki/tipar#Romanian",
+      "language": "ro"
+    },
+    "wikt-native/Romanian/coordonată": {
+      "url": "https://en.wiktionary.org/wiki/coordonat%C4%83#Romanian",
+      "language": "ro"
+    },
+    "ui/gnome-builder/4b263fde009f481f": {
+      "component": "po",
+      "context": "",
+      "korean": "주소 범위",
+      "msgid": "Address Range",
+      "roles": [
+        "주소범위"
+      ]
+    },
+    "ui/gnome-builder/9fdd8e72d6da9130": {
+      "component": "po",
+      "context": "",
+      "korean": "줄",
+      "msgid": "Line",
+      "roles": [
+        "줄"
+      ]
+    },
+    "wikt/difference": {
+      "url": "https://en.wiktionary.org/wiki/difference#English"
+    },
+    "wikt/reference": {
+      "url": "https://en.wiktionary.org/wiki/reference#English"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wikt-native/Romanian/maxim": {
+      "url": "https://en.wiktionary.org/wiki/maxim#Romanian",
+      "language": "ro"
+    },
+    "wikt/minimum": {
+      "url": "https://en.wiktionary.org/wiki/minimum#English"
+    },
+    "wikt/compiler": {
+      "url": "https://en.wiktionary.org/wiki/compiler#English"
+    },
+    "ui/gnome-builder/e996a4f0adf18a4c": {
+      "component": "po",
+      "context": "",
+      "korean": "터미널",
+      "msgid": "Terminal",
+      "roles": [
+        "터미널"
+      ]
+    },
+    "wikt-native/Romanian/chinologhie": {
+      "url": "https://en.wiktionary.org/wiki/chinologhie#Romanian",
+      "language": "ro"
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "ui/gtk/c2bab480a2dd1121": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/hardware": {
+      "url": "https://en.wiktionary.org/wiki/hardware#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "wikt/screen": {
+      "url": "https://en.wiktionary.org/wiki/screen#English"
+    },
+    "ui/gnome-builder/1f1229ebc81258ef": {
+      "component": "po",
+      "context": "",
+      "korean": "환경",
+      "msgid": "Environment",
+      "roles": [
+        "환경"
+      ]
+    },
+    "ui/gtk/bf46653e269a7507": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "활성",
+      "msgid": "Active",
+      "roles": [
+        "활성"
+      ]
+    },
+    "wikt-native/Romanian/candidat": {
+      "url": "https://en.wiktionary.org/wiki/candidat#Romanian",
+      "language": "ro"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_cuvânt",
+      "subject_role": "단어",
+      "attestation": [
+        "cuvânt",
+        "wikt-native/Romanian",
+        {
+          "entry_language": "Romanian",
+          "form": "conventus",
+          "language": "la",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Romanian/cuvânt": {
+          "url": "https://en.wiktionary.org/wiki/cuv%C3%A2nt#Romanian",
+          "language": "ro"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Limbă",
+      "subject_role": "언어",
+      "attestation": [
+        "Limbă",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "ro",
+          "form": "lingua",
+          "language": "la",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

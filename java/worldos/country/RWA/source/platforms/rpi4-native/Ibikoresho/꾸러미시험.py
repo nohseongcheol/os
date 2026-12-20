@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 자체 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 Iyinjiza·RAM 되돌림을 자체 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -69,7 +69,7 @@ def ihuriro():
     실물기록 = json.loads((Ububiko_inzira/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Izina, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import ikimenyetso_kinini_cyo_guteranya\n', '검증꾸러미/계산.py': 'def ikimenyetso_kinini_cyo_guteranya(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'agaciro=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         amakurushingiro = 시험휠(Izina, 파일들)
@@ -113,17 +113,17 @@ def ihuriro():
     try:
         기다리기()
         gukora_ibwiriza('pip --help', 'MicroPython inkomoko_igiti 설치기')
-        gukurura_Dosiye('오류시험.py', (기준/'시험/파이썬/한국어오류시험.py').read_bytes())
+        gukurura_Dosiye('오류시험.py', (기준/'시험/Python/한국어오류시험.py').read_bytes())
         gukora_ibwiriza('python 오류시험.py', 'Ikinyarwanda Idosiye 예외 gusuzuma')
         gukora_ibwiriza('pip install micropython-bisect==3.3.3 --port '+str(접속번호), 'kwinjiza_agaciro 완료: micropython-bisect 3.3.3')
         gukora_ibwiriza('python -c \'from bisect import insort as 순서대로넣기; agaciro=[1,5]; 순서대로넣기(agaciro,3); print(agaciro)\'', '[1, 3, 5]')
         gukora_ibwiriza('python -m pip list', 'micropython-bisect 3.3.3')
         gukora_ibwiriza('pip install micropython-bisect==3.3.3 --port '+str(접속번호), '이미 설치됨:')
         gukora_ibwiriza('pip install jkoros-fixture==1.0 --port '+str(접속번호), 'kwinjiza_agaciro 완료: jkoros-fixture')
-        gukora_ibwiriza('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        gukora_ibwiriza('python -c \'from 검증꾸러미 import ikimenyetso_kinini_cyo_guteranya; print(ikimenyetso_kinini_cyo_guteranya(20,22))\'', '\n42\n')
         gukora_ibwiriza('pip install jkoros-syntax==1.0 --port '+str(접속번호), 'ipaki IKOSA:', 1)
         gukora_ibwiriza('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 IKOSA 보존")\'', '구문 IKOSA 보존')
-        gukurura_Dosiye('공간시험.py', (기준/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        gukurura_Dosiye('공간시험.py', (기준/'시험/Python/꾸러미공간시험.py').read_bytes())
         gukora_ibwiriza('python 공간시험.py '+str(접속번호), 'ipaki 공간 부족 되돌림 gusuzuma')
         gukora_ibwiriza('pip uninstall jkoros-fixture', 'gukuramo_icyinjizwa 완료: jkoros-fixture')
         gukora_ibwiriza('pip uninstall micropython-bisect', 'gukuramo_icyinjizwa 완료: micropython-bisect')

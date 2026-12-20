@@ -56,13 +56,13 @@ public final class Memori_sistem_berkas {
             : "임시 berkas 8칸, 파일당 16384바이트; coba_lagi_VALUE 시작하면 사라짐\n");
     }
 
-    static void perintah(int[] 입력, int jalankan, int panjang_VALUE, int Aksi) {
-        while (jalankan < panjang_VALUE && 입력[jalankan] == ' ') jalankan++;
+    static void perintah(int[] Masukan, int jalankan, int panjang_VALUE, int Aksi) {
+        while (jalankan < panjang_VALUE && Masukan[jalankan] == ' ') jalankan++;
         int 끝 = panjang_VALUE;
-        while (끝 > jalankan && 입력[끝 - 1] == ' ') 끝--;
+        while (끝 > jalankan && Masukan[끝 - 1] == ' ') 끝--;
         int 수 = 끝 - jalankan;
         if (수 < 1 || 수 > 63) { SMS_Terminal.Tulis("올바르지 않은 berkas Nama_2\n"); return; }
-        for (int slot_entri = 0; slot_entri < 64; slot_entri++) Nama_2[slot_entri] = slot_entri < 수 ? 입력[jalankan + slot_entri] : 0;
+        for (int slot_entri = 0; slot_entri < 64; slot_entri++) Nama_2[slot_entri] = slot_entri < 수 ? Masukan[jalankan + slot_entri] : 0;
         int INDEX = FIND_entri(Nama_2, 수);
         if (INDEX == -22) { SMS_Terminal.Tulis("올바르지 않은 berkas Nama_2\n"); return; }
         if (Aksi == 0) {
@@ -76,16 +76,16 @@ public final class Memori_sistem_berkas {
         } else { 이름들[INDEX * 64] = 0; ukuran_Daftar[INDEX] = 0; SMS_Terminal.Tulis("파일을 지웠습니다\n"); }
     }
 
-    static boolean teknologi_informasi_EXACT(int[] 입력, int panjang_VALUE, String 문구) {
+    static boolean teknologi_informasi_EXACT(int[] Masukan, int panjang_VALUE, String 문구) {
         if (panjang_VALUE != 문구.length()) return false;
-        for (int slot_entri = 0; slot_entri < panjang_VALUE; slot_entri++) if (입력[slot_entri] != 문구.charAt(slot_entri)) return false;
+        for (int slot_entri = 0; slot_entri < panjang_VALUE; slot_entri++) if (Masukan[slot_entri] != 문구.charAt(slot_entri)) return false;
         return true;
     }
 
-    static void Diedit_baris(int[] 입력, int panjang_VALUE, boolean baris_luapan) {
-        if (teknologi_informasi_EXACT(입력, panjang_VALUE, ".cancel")) {
+    static void Diedit_baris(int[] Masukan, int panjang_VALUE, boolean baris_luapan) {
+        if (teknologi_informasi_EXACT(Masukan, panjang_VALUE, ".cancel")) {
             편집중 = false; SMS_Terminal.Tulis("취소했습니다. 원래 파일은 그대로입니다\n");
-        } else if (teknologi_informasi_EXACT(입력, panjang_VALUE, ".save")) {
+        } else if (teknologi_informasi_EXACT(Masukan, panjang_VALUE, ".save")) {
             편집중 = false;
             if (luapan_VALUE) { SMS_Terminal.Tulis("입력이 너무 깁니다. 원래 파일은 그대로입니다\n"); return; }
             int 수 = 0;
@@ -95,19 +95,19 @@ public final class Memori_sistem_berkas {
             SMS_Terminal.수쓰기(hasil); SMS_Terminal.문자(10);
         } else if (baris_luapan || panjang_VALUE + 1 > 최대크기 - Edit_ukuran) luapan_VALUE = true;
         else {
-            for (int 수 = 0; 수 < panjang_VALUE; 수++) Edit_VALUE[Edit_ukuran++] = 입력[수];
+            for (int 수 = 0; 수 < panjang_VALUE; 수++) Edit_VALUE[Edit_ukuran++] = Masukan[수];
             Edit_VALUE[Edit_ukuran++] = 10;
         }
     }
 
-    static void 예제(String berkas, String Isi_VALUE) {
+    static void misal(String berkas, String Isi_VALUE) {
         for (int 수 = 0; 수 < 64; 수++) Nama_2[수] = 수 < berkas.length() ? berkas.charAt(수) : 0;
         for (int 수 = 0; 수 < Isi_VALUE.length(); 수++) Edit_VALUE[수] = Isi_VALUE.charAt(수);
         Store_VALUE(Nama_2, berkas.length(), Edit_VALUE, Isi_VALUE.length());
     }
 
     static void Siapkan() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        misal("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int grup_VALUE = Ponsel_VALUE.자바파일묶음(), Ukuran = Ponsel_VALUE.자바파일묶음크기();
         if (Ukuran < 8 || 실행관리.수(grup_VALUE) != 0x464a4b4a) { SMS_Terminal.Tulis("올바르지 않은 Java berkas grup_VALUE\n"); return; }
         int item_COUNT = 실행관리.수(grup_VALUE + 4);

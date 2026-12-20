@@ -38,5 +38,1240 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "ꯁꯦꯝꯐꯝ",
+      "오류": "ꯑꯔꯥꯟꯕ",
+      "이름": "ꯃꯃꯤꯡ",
+      "크기": "ꯆꯥꯎꯕꯒꯤ_ꯆꯥꯡ",
+      "파일": "ꯈꯣꯝꯖꯤꯟꯗꯨꯅꯥ_ꯍꯥꯞꯐꯝ",
+      "도구": "ꯈꯨꯠꯂꯥꯏꯁꯤꯡ",
+      "취소": "ꯇꯣꯛꯄ",
+      "초": "সেকেণ্ড",
+      "test_낱말": "test_ৱাহৈশিং",
+      "test_언어": "test_লোল",
+      "가운데": "মযাই",
+      "간격": "হাংহল্লিবা",
+      "값": "ভেল্যু",
+      "거짓": "অরানবা",
+      "계승": "মচেৎ_মকাযগী_ওইবা",
+      "그림": "অয়েকপা",
+      "글꼴": "ময়েক",
+      "기본": "দিফোল্ত",
+      "길이": "অশাংবা",
+      "깊이": "অরুবা",
+      "내용": "হীরম",
+      "너비": "অপাকপা",
+      "높이": "অৱাংবা",
+      "단어": "ৱাহৈশিং",
+      "닫기": "লোইশিনবা",
+      "대상": "পান্দম",
+      "동작": "থবক",
+      "라이브러리": "লাইব্রেরী",
+      "매크로": "মেক্রো",
+      "모드": "মোদ",
+      "목록": "পরিং",
+      "무시": "করিসু_খল্লুনু",
+      "문맥": "কন্তেক্স",
+      "바꾸기": "শিনদোকপা",
+      "방향": "মাযকৈ",
+      "배열": "এরে",
+      "보기": "মীতয়েং",
+      "보호": "ঙাক_শেনবা",
+      "복사": "শিনবা",
+      "사전": "দিক্সনারী",
+      "새라이브러리": "অনৌবা_লাইব্রেরি",
+      "색": "মচু",
+      "서식": "ফোর্মেত",
+      "선택": "অখনবা",
+      "선택사항": "অপাম্বশিং",
+      "설명": "শন্দোকনা_তাকপা",
+      "수정": "শেমদোকপা",
+      "순서": "মথং_মনাও",
+      "시간": "মতম",
+      "아래": "মখা",
+      "암호": "পাসৱাৰ্দ",
+      "언어": "লোল",
+      "열": "কলম",
+      "열기": "হাংদোকপা",
+      "예제": "খুদম",
+      "오류값": "অশোযবা_কোদ",
+      "오른쪽": "য়েত্থংবা",
+      "왼쪽": "ওইথংবা",
+      "원문": "হৌরকফম_কোদ",
+      "위": "মথক",
+      "위치": "মফম",
+      "유니코드": "ইউনিকোদ",
+      "이동": "মফম_হোংবা",
+      "입력": "ইনপুত",
+      "입력줄": "ইনপুত_পরেং",
+      "자바": "Java",
+      "정수": "ইন্তিজর",
+      "조건": "ফিবম",
+      "주소": "এদ্রেস",
+      "줄간격": "পরিংগী_হাংহল্লিবা",
+      "참": "অচুম্বা",
+      "참조": "রিফরেন্স",
+      "최대": "খ্বাইদগী_য়াম্বা",
+      "최소": "খ্বাইদগী_য়ামদবা",
+      "출력": "আউতপুত",
+      "클래스경로": "ক্লেস_পাথ",
+      "통신": "ঈ_পাউ_ফাওনবা",
+      "특수": "অখন্নবা",
+      "파이썬": "Python",
+      "파일명": "ফাইল_মমিং",
+      "패턴": "নোম্না",
+      "편집": "শেমদোক_শাদোক_তৌবা",
+      "표": "তেবল",
+      "플래그": "ফিরালশিং",
+      "필드이름": "ফিল্দ_মমিং",
+      "함수": "ফঙ্কসন",
+      "해상도": "রিজোলুসন",
+      "행": "পরেং",
+      "화상": "বিতমেপ",
+      "확장": "শন্দোকপা",
+      "활성": "শিনবাংলিবা",
+      "활성화": "ঙমলিবা"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "মযাই",
+      "ui/libreoffice/afed4dae060b4504"
+    ],
+    "간격": [
+      "হাংহল্লিবা",
+      "ui/libreoffice/e94cca7ab8b39a8e"
+    ],
+    "값": [
+      "ভেল্যু",
+      "ui/libreoffice/d41d50af23a13855"
+    ],
+    "거짓": [
+      "অরানবা",
+      "ui/libreoffice/6b1ce6e34b2305b9"
+    ],
+    "계승": [
+      "মচেৎ-মকাযগী ওইবা",
+      "ui/libreoffice/311a447e7f828ad1"
+    ],
+    "그림": [
+      "অয়েকপা",
+      "ui/libreoffice/f842b752840728ae"
+    ],
+    "글꼴": [
+      "ময়েক",
+      "ui/libreoffice/ca6a426d56096c7a"
+    ],
+    "기본": [
+      "দিফোল্ত",
+      "ui/libreoffice/883bb580bca73f91"
+    ],
+    "길이": [
+      "অশাংবা",
+      "ui/libreoffice/97a030089de14e24"
+    ],
+    "깊이": [
+      "অরুবা",
+      "ui/libreoffice/81f12a100b2e348a"
+    ],
+    "내용": [
+      "হীরম",
+      "ui/libreoffice/3d4a13fea62a09d9"
+    ],
+    "너비": [
+      "অপাকপা",
+      "ui/libreoffice/dc80f64ce14149bb"
+    ],
+    "높이": [
+      "অৱাংবা",
+      "ui/libreoffice/b73fd14ac6541efd"
+    ],
+    "단어": [
+      "ৱাহৈশিং",
+      "ui/libreoffice/c0671b4a202a9804"
+    ],
+    "닫기": [
+      "লোইশিনবা",
+      "ui/libreoffice/52c63fc7d0d32e1a"
+    ],
+    "대상": [
+      "পান্দম",
+      "ui/libreoffice/449782fd8055d2a5"
+    ],
+    "동작": [
+      "থবক",
+      "ui/libreoffice/bab85d970b2388e0"
+    ],
+    "라이브러리": [
+      "লাইব্রেরী",
+      "ui/libreoffice/cb76cac3151e6a0b"
+    ],
+    "매크로": [
+      "মেক্রো",
+      "ui/libreoffice/a823835237b3aa2f"
+    ],
+    "모드": [
+      "মোদ",
+      "ui/libreoffice/03b4c481a1f60bf1"
+    ],
+    "목록": [
+      "পরিং",
+      "ui/libreoffice/26202130f57b1dd5"
+    ],
+    "무시": [
+      "করিসু খল্লুনু",
+      "ui/libreoffice/e61d92fa4781193b"
+    ],
+    "문맥": [
+      "কন্তেক্স",
+      "ui/libreoffice/26e52601a5874f73"
+    ],
+    "바꾸기": [
+      "শিনদোকপা",
+      "ui/libreoffice/e0ece8cfb85858ef"
+    ],
+    "방향": [
+      "মাযকৈ",
+      "ui/libreoffice/b05966e0a827ea60"
+    ],
+    "배열": [
+      "এরে",
+      "ui/libreoffice/7fd34920e7f83e3b"
+    ],
+    "보기": [
+      "মীতয়েং",
+      "ui/libreoffice/65cceef74cf3d153"
+    ],
+    "보호": [
+      "ঙাক-শেনবা",
+      "ui/libreoffice/2667d12b7994a399"
+    ],
+    "복사": [
+      "শিনবা",
+      "ui/libreoffice/f27024c5c3dca3ae"
+    ],
+    "사전": [
+      "দিক্সনারী",
+      "ui/libreoffice/6115ee9293292e86"
+    ],
+    "새라이브러리": [
+      "অনৌবা লাইব্রেরি",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "색": [
+      "মচু",
+      "ui/libreoffice/3dde9a55dec2e4c9"
+    ],
+    "서식": [
+      "ফোর্মেত",
+      "ui/libreoffice/74ec0397d624d287"
+    ],
+    "선택": [
+      "অখনবা",
+      "ui/libreoffice/592a4ffe69dc3513"
+    ],
+    "선택사항": [
+      "অপাম্বশিং",
+      "ui/libreoffice/29c4cb07d8bf5f46"
+    ],
+    "설명": [
+      "শন্দোকনা তাকপা",
+      "ui/libreoffice/ab617dba2a949110"
+    ],
+    "수정": [
+      "শেমদোকপা",
+      "ui/libreoffice/e7f16165711fa81c"
+    ],
+    "순서": [
+      "মথং-মনাও",
+      "ui/libreoffice/9e8ba9fd344febf1"
+    ],
+    "시간": [
+      "মতম",
+      "ui/libreoffice/e57a31703aa1b1e8"
+    ],
+    "아래": [
+      "মখা",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "암호": [
+      "পাসৱাৰ্দ",
+      "ui/libreoffice/616a3d9a1fa014ab"
+    ],
+    "언어": [
+      "লোল",
+      "ui/libreoffice/dfb7986541000033"
+    ],
+    "열": [
+      "কলম",
+      "ui/libreoffice/aa31e302f01fb7cd"
+    ],
+    "열기": [
+      "হাংদোকপা",
+      "ui/libreoffice/9a1a02a3c88d7952"
+    ],
+    "예제": [
+      "খুদম",
+      "ui/libreoffice/eff2a4be19ac4dc0"
+    ],
+    "오류값": [
+      "অশোযবা কোদ",
+      "ui/libreoffice/a676c1110a71c34f"
+    ],
+    "오른쪽": [
+      "য়েত্থংবা",
+      "ui/libreoffice/b7d81ff3022e008d"
+    ],
+    "왼쪽": [
+      "ওইথংবা",
+      "ui/libreoffice/66987b005f92fa4e"
+    ],
+    "원문": [
+      "হৌরকফম কোদ",
+      "ui/libreoffice/406d822ed797f31f"
+    ],
+    "위": [
+      "মথক",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "위치": [
+      "মফম",
+      "ui/libreoffice/eeb059cb9a8c43fc"
+    ],
+    "유니코드": [
+      "ইউনিকোদ",
+      "ui/libreoffice/680f90bb786e8f2c"
+    ],
+    "이동": [
+      "মফম হোংবা",
+      "ui/libreoffice/e8848168f6e0cb7d"
+    ],
+    "입력": [
+      "ইনপুত",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "입력줄": [
+      "ইনপুত পরেং",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정수": [
+      "ইন্তিজর",
+      "ui/libreoffice/e1869bf0d3273a21"
+    ],
+    "조건": [
+      "ফিবম",
+      "ui/libreoffice/63e3e04968c904ad"
+    ],
+    "주소": [
+      "এদ্রেস",
+      "ui/libreoffice/8e7536b28d6052c3"
+    ],
+    "줄간격": [
+      "পরিংগী হাংহল্লিবা",
+      "ui/libreoffice/ad92a177b87bc511"
+    ],
+    "참": [
+      "অচুম্বা",
+      "ui/libreoffice/9f9fa95c9ef33971"
+    ],
+    "참조": [
+      "রিফরেন্স",
+      "ui/libreoffice/f1ed8142e63429c0"
+    ],
+    "초": [
+      "সেকেণ্ড",
+      "cldr/date-field-second"
+    ],
+    "최대": [
+      "খ্বাইদগী য়াম্বা",
+      "ui/libreoffice/96fe0a9efb7f4407"
+    ],
+    "최소": [
+      "খ্বাইদগী য়ামদবা",
+      "ui/libreoffice/3d5c810b82a592d0"
+    ],
+    "출력": [
+      "আউতপুত",
+      "ui/libreoffice/5da14f20831f17a5"
+    ],
+    "클래스경로": [
+      "ক্লেস পাথ",
+      "ui/libreoffice/0fff8db88926b4da"
+    ],
+    "통신": [
+      "ঈ পাউ ফাওনবা",
+      "ui/libreoffice/38d789ae55867e43"
+    ],
+    "특수": [
+      "অখন্নবা",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "ফাইল মমিং",
+      "ui/libreoffice/4ca1f69322937722"
+    ],
+    "패턴": [
+      "নোম্না",
+      "ui/libreoffice/0003b802e13f5b90"
+    ],
+    "편집": [
+      "শেমদোক-শাদোক তৌবা",
+      "ui/libreoffice/5af193d074b8dfb4"
+    ],
+    "표": [
+      "তেবল",
+      "ui/libreoffice/976fe587f6e22673"
+    ],
+    "플래그": [
+      "ফিরালশিং",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "필드이름": [
+      "ফিল্দ মমিং",
+      "ui/libreoffice/776ce4b391d532c3"
+    ],
+    "함수": [
+      "ফঙ্কসন",
+      "ui/libreoffice/083119b3cf3092d6"
+    ],
+    "해상도": [
+      "রিজোলুসন",
+      "ui/libreoffice/e0edd315e51d9912"
+    ],
+    "행": [
+      "পরেং",
+      "ui/libreoffice/7168b46f550d4995"
+    ],
+    "화상": [
+      "বিতমেপ",
+      "ui/libreoffice/2af532a5d4e475c2"
+    ],
+    "확장": [
+      "শন্দোকপা",
+      "ui/libreoffice/106c083572856f38"
+    ],
+    "활성": [
+      "শিনবাংলিবা",
+      "ui/libreoffice/b6bf8199b6f7a122"
+    ],
+    "활성화": [
+      "ঙমলিবা",
+      "ui/libreoffice/9b8c49f563888432"
+    ]
+  },
+  "dictionary_sources": {
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/afed4dae060b4504": {
+      "component": "sc",
+      "context": "databaroptions|axis_pos",
+      "korean": "가운데",
+      "msgid": "Middle",
+      "roles": [
+        "가운데"
+      ]
+    },
+    "ui/libreoffice/e94cca7ab8b39a8e": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "ui/libreoffice/d41d50af23a13855": {
+      "component": "sc",
+      "context": "SCSTR_VALID_VALUE",
+      "korean": "값(~V)",
+      "msgid": "~Value",
+      "roles": [
+        "값"
+      ]
+    },
+    "ui/libreoffice/6b1ce6e34b2305b9": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_FALSE",
+      "korean": "거짓",
+      "msgid": "False",
+      "roles": [
+        "거짓"
+      ]
+    },
+    "ui/libreoffice/311a447e7f828ad1": {
+      "component": "starmath",
+      "context": "RID_FACTX_HELP",
+      "korean": "계승",
+      "msgid": "Factorial",
+      "roles": [
+        "계승"
+      ]
+    },
+    "ui/libreoffice/f842b752840728ae": {
+      "component": "svtools",
+      "context": "STR_DESCRIPTION_FACTORY_DRAW",
+      "korean": "그림",
+      "msgid": "Drawing",
+      "roles": [
+        "그림"
+      ]
+    },
+    "ui/libreoffice/ca6a426d56096c7a": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "글꼴",
+      "msgid": "Font",
+      "roles": [
+        "글꼴"
+      ]
+    },
+    "ui/libreoffice/883bb580bca73f91": {
+      "component": "sc",
+      "context": "SCSTR_NO_TAB_BG_COLOR",
+      "korean": "기본",
+      "msgid": "Default",
+      "roles": [
+        "기본"
+      ]
+    },
+    "ui/libreoffice/97a030089de14e24": {
+      "component": "sc",
+      "context": "SC_OPCODE_REPLACE",
+      "korean": "길이",
+      "msgid": "Length",
+      "roles": [
+        "길이"
+      ]
+    },
+    "ui/libreoffice/81f12a100b2e348a": {
+      "component": "svx",
+      "context": "extrustiondepthdialog|label2",
+      "korean": "깊이",
+      "msgid": "Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "ui/libreoffice/3d4a13fea62a09d9": {
+      "component": "svx",
+      "context": "classificationdialog|label-Content",
+      "korean": "내용",
+      "msgid": "Content",
+      "roles": [
+        "내용"
+      ]
+    },
+    "ui/libreoffice/dc80f64ce14149bb": {
+      "component": "svx",
+      "context": "compressgraphicdialog|label3",
+      "korean": "너비:",
+      "msgid": "Width:",
+      "roles": [
+        "너비"
+      ]
+    },
+    "ui/libreoffice/b73fd14ac6541efd": {
+      "component": "svx",
+      "context": "compressgraphicdialog|label4",
+      "korean": "높이:",
+      "msgid": "Height:",
+      "roles": [
+        "높이"
+      ]
+    },
+    "ui/libreoffice/c0671b4a202a9804": {
+      "component": "cui",
+      "context": "hangulhanjaconversiondialog|label3",
+      "korean": "단어",
+      "msgid": "Word",
+      "roles": [
+        "단어"
+      ]
+    },
+    "ui/libreoffice/52c63fc7d0d32e1a": {
+      "component": "vcl",
+      "context": "SV_BUTTONTEXT_CLOSE",
+      "korean": "닫기(~C)",
+      "msgid": "~Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "ui/libreoffice/449782fd8055d2a5": {
+      "component": "sc",
+      "context": "SC_OPCODE_FORECAST_ETS_ADD",
+      "korean": "대상",
+      "msgid": "Target",
+      "roles": [
+        "대상"
+      ]
+    },
+    "ui/libreoffice/bab85d970b2388e0": {
+      "component": "svx",
+      "context": "acceptrejectchangesdialog|calcaction",
+      "korean": "동작",
+      "msgid": "Action",
+      "roles": [
+        "동작"
+      ]
+    },
+    "ui/libreoffice/cb76cac3151e6a0b": {
+      "component": "cui",
+      "context": "STR_LIBRARY",
+      "korean": "라이브러리",
+      "msgid": "Library",
+      "roles": [
+        "라이브러리"
+      ]
+    },
+    "ui/libreoffice/a823835237b3aa2f": {
+      "component": "sc",
+      "context": "erroralerttabpage|actionCB",
+      "korean": "매크로",
+      "msgid": "Macro",
+      "roles": [
+        "매크로"
+      ]
+    },
+    "ui/libreoffice/03b4c481a1f60bf1": {
+      "component": "svtools",
+      "context": "graphicexport|label12",
+      "korean": "모드",
+      "msgid": "Mode",
+      "roles": [
+        "모드"
+      ]
+    },
+    "ui/libreoffice/26202130f57b1dd5": {
+      "component": "svx",
+      "context": "redlinecontrol|view",
+      "korean": "목록",
+      "msgid": "List",
+      "roles": [
+        "목록"
+      ]
+    },
+    "ui/libreoffice/e61d92fa4781193b": {
+      "component": "vcl",
+      "context": "SV_BUTTONTEXT_IGNORE",
+      "korean": "무시(~I)",
+      "msgid": "~Ignore",
+      "roles": [
+        "무시"
+      ]
+    },
+    "ui/libreoffice/26e52601a5874f73": {
+      "component": "cui",
+      "context": "optctlpage|numerals",
+      "korean": "문맥",
+      "msgid": "Context",
+      "roles": [
+        "문맥"
+      ]
+    },
+    "ui/libreoffice/e0ece8cfb85858ef": {
+      "component": "svx",
+      "context": "RID_STR_DATANAV_SUBM_REPLACE",
+      "korean": "바꾸기: ",
+      "msgid": "Replace: ",
+      "roles": [
+        "바꾸기"
+      ]
+    },
+    "ui/libreoffice/b05966e0a827ea60": {
+      "component": "cui",
+      "context": "splitcellsdialog|label2",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "ui/libreoffice/7fd34920e7f83e3b": {
+      "component": "sc",
+      "context": "SC_OPCODE_SUM_PRODUCT",
+      "korean": "배열 ",
+      "msgid": "Array ",
+      "roles": [
+        "배열"
+      ]
+    },
+    "ui/libreoffice/65cceef74cf3d153": {
+      "component": "sfx2",
+      "context": "STR_GID_VIEW",
+      "korean": "보기",
+      "msgid": "View",
+      "roles": [
+        "보기"
+      ]
+    },
+    "ui/libreoffice/2667d12b7994a399": {
+      "component": "cui",
+      "context": "possizetabpage|label3",
+      "korean": "보호",
+      "msgid": "Protect",
+      "roles": [
+        "보호"
+      ]
+    },
+    "ui/libreoffice/f27024c5c3dca3ae": {
+      "component": "sfx2",
+      "context": "STR_HELP_MENU_TEXT_COPY",
+      "korean": "복사(~C)",
+      "msgid": "~Copy",
+      "roles": [
+        "복사"
+      ]
+    },
+    "ui/libreoffice/6115ee9293292e86": {
+      "component": "svtools",
+      "context": "STR_SVT_COLLATE_DICTIONARY",
+      "korean": "사전",
+      "msgid": "Dictionary",
+      "roles": [
+        "사전"
+      ]
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/3dde9a55dec2e4c9": {
+      "component": "sc",
+      "context": "databaroptions|fill_type",
+      "korean": "색",
+      "msgid": "Color",
+      "roles": [
+        "색"
+      ]
+    },
+    "ui/libreoffice/74ec0397d624d287": {
+      "component": "sfx2",
+      "context": "STR_GID_FORMAT",
+      "korean": "서식",
+      "msgid": "Format",
+      "roles": [
+        "서식"
+      ]
+    },
+    "ui/libreoffice/592a4ffe69dc3513": {
+      "component": "svx",
+      "context": "RID_SVXSTR_QRY_PRINT_SELECTION",
+      "korean": "선택(~S)",
+      "msgid": "~Selection",
+      "roles": [
+        "선택"
+      ]
+    },
+    "ui/libreoffice/29c4cb07d8bf5f46": {
+      "component": "sfx2",
+      "context": "STR_GID_OPTIONS",
+      "korean": "선택사항",
+      "msgid": "Options",
+      "roles": [
+        "선택사항"
+      ]
+    },
+    "ui/libreoffice/ab617dba2a949110": {
+      "component": "xmlsecurity",
+      "context": "digitalsignaturesdialog|description",
+      "korean": "설명",
+      "msgid": "Description",
+      "roles": [
+        "설명"
+      ]
+    },
+    "ui/libreoffice/e7f16165711fa81c": {
+      "component": "sfx2",
+      "context": "STR_GID_MODIFY",
+      "korean": "수정",
+      "msgid": "Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/9e8ba9fd344febf1": {
+      "component": "dbaccess",
+      "context": "sortdialog|label6",
+      "korean": "순서",
+      "msgid": "Order",
+      "roles": [
+        "순서"
+      ]
+    },
+    "ui/libreoffice/e57a31703aa1b1e8": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_TIME",
+      "korean": "시간",
+      "msgid": "Time",
+      "roles": [
+        "시간"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/libreoffice/616a3d9a1fa014ab": {
+      "component": "svtools",
+      "context": "placeedit|passwordLabel",
+      "korean": "암호:",
+      "msgid": "Password:",
+      "roles": [
+        "암호"
+      ]
+    },
+    "ui/libreoffice/dfb7986541000033": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "언어",
+      "msgid": "Language",
+      "roles": [
+        "언어"
+      ]
+    },
+    "ui/libreoffice/aa31e302f01fb7cd": {
+      "component": "sc",
+      "context": "SC_OPCODE_ADDRESS",
+      "korean": "열",
+      "msgid": "Column",
+      "roles": [
+        "열"
+      ]
+    },
+    "ui/libreoffice/9a1a02a3c88d7952": {
+      "component": "vcl",
+      "context": "SV_BUTTONTEXT_OPEN",
+      "korean": "열기(_O)",
+      "msgid": "~Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "ui/libreoffice/eff2a4be19ac4dc0": {
+      "component": "sc",
+      "context": "conditionalentry|preview|tooltip_text",
+      "korean": "예제",
+      "msgid": "Example",
+      "roles": [
+        "예제"
+      ]
+    },
+    "ui/libreoffice/a676c1110a71c34f": {
+      "component": "dbaccess",
+      "context": "STR_EXCEPTION_ERRORCODE",
+      "korean": "오류 코드",
+      "msgid": "Error code",
+      "roles": [
+        "오류값"
+      ]
+    },
+    "ui/libreoffice/b7d81ff3022e008d": {
+      "component": "svx",
+      "context": "RID_SVXITEMS_PAGE_USAGE_RIGHT",
+      "korean": "오른쪽",
+      "msgid": "Right",
+      "roles": [
+        "오른쪽"
+      ]
+    },
+    "ui/libreoffice/66987b005f92fa4e": {
+      "component": "svx",
+      "context": "RID_SVXITEMS_PAGE_USAGE_LEFT",
+      "korean": "왼쪽",
+      "msgid": "Left",
+      "roles": [
+        "왼쪽"
+      ]
+    },
+    "ui/libreoffice/406d822ed797f31f": {
+      "component": "svtools",
+      "context": "STR_DESCRIPTION_SOURCEFILE",
+      "korean": "원본 코드",
+      "msgid": "Source code",
+      "roles": [
+        "원문"
+      ]
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/libreoffice/eeb059cb9a8c43fc": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "위치",
+      "msgid": "Position",
+      "roles": [
+        "위치"
+      ]
+    },
+    "ui/libreoffice/680f90bb786e8f2c": {
+      "component": "svtools",
+      "context": "STR_SVT_COLLATE_UNICODE",
+      "korean": "유니코드",
+      "msgid": "Unicode",
+      "roles": [
+        "유니코드"
+      ]
+    },
+    "ui/libreoffice/e8848168f6e0cb7d": {
+      "component": "sc",
+      "context": "STR_UNDO_MOVE",
+      "korean": "이동",
+      "msgid": "Move",
+      "roles": [
+        "이동"
+      ]
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "ui/libreoffice/e1869bf0d3273a21": {
+      "component": "sc",
+      "context": "SC_OPCODE_GCD",
+      "korean": "정수 ",
+      "msgid": "Integer ",
+      "roles": [
+        "정수"
+      ]
+    },
+    "ui/libreoffice/63e3e04968c904ad": {
+      "component": "svx",
+      "context": "adddataitemdialog|calculatecond",
+      "korean": "조건",
+      "msgid": "Condition",
+      "roles": [
+        "조건"
+      ]
+    },
+    "ui/libreoffice/8e7536b28d6052c3": {
+      "component": "cui",
+      "context": "optuserpage|label1",
+      "korean": "주소",
+      "msgid": "Address",
+      "roles": [
+        "주소"
+      ]
+    },
+    "ui/libreoffice/ad92a177b87bc511": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "줄 간격",
+      "msgid": "Line spacing",
+      "roles": [
+        "줄간격"
+      ]
+    },
+    "ui/libreoffice/9f9fa95c9ef33971": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_TRUE",
+      "korean": "참",
+      "msgid": "True",
+      "roles": [
+        "참"
+      ]
+    },
+    "ui/libreoffice/f1ed8142e63429c0": {
+      "component": "svx",
+      "context": "RID_STR_DATANAV_SUBM_REF",
+      "korean": "참조: ",
+      "msgid": "Reference: ",
+      "roles": [
+        "참조"
+      ]
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "ui/libreoffice/96fe0a9efb7f4407": {
+      "component": "svx",
+      "context": "functionmenu|max",
+      "korean": "최대",
+      "msgid": "Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "ui/libreoffice/3d5c810b82a592d0": {
+      "component": "svx",
+      "context": "functionmenu|min",
+      "korean": "최소",
+      "msgid": "Minimum",
+      "roles": [
+        "최소"
+      ]
+    },
+    "ui/libreoffice/5da14f20831f17a5": {
+      "component": "dbaccess",
+      "context": "directsqldialog|label3",
+      "korean": "출력",
+      "msgid": "Output",
+      "roles": [
+        "출력"
+      ]
+    },
+    "ui/libreoffice/0fff8db88926b4da": {
+      "component": "cui",
+      "context": "javaclasspathdialog|JavaClassPath",
+      "korean": "클래스 경로",
+      "msgid": "Class Path",
+      "roles": [
+        "클래스경로"
+      ]
+    },
+    "ui/libreoffice/38d789ae55867e43": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_COMMUNICATION",
+      "korean": "통신",
+      "msgid": "Communication",
+      "roles": [
+        "통신"
+      ]
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "ui/libreoffice/4ca1f69322937722": {
+      "component": "basctl",
+      "context": "RID_STR_FILENAME",
+      "korean": "파일 이름:",
+      "msgid": "File name:",
+      "roles": [
+        "파일명"
+      ]
+    },
+    "ui/libreoffice/0003b802e13f5b90": {
+      "component": "svx",
+      "context": "RID_SVXSTR_PATTERN",
+      "korean": "패턴",
+      "msgid": "Pattern",
+      "roles": [
+        "패턴"
+      ]
+    },
+    "ui/libreoffice/5af193d074b8dfb4": {
+      "component": "sfx2",
+      "context": "STR_EDIT_TEMPLATE",
+      "korean": "편집(~E)",
+      "msgid": "~Edit",
+      "roles": [
+        "편집"
+      ]
+    },
+    "ui/libreoffice/976fe587f6e22673": {
+      "component": "svx",
+      "context": "RID_RSC_TABWIN_PREFIX",
+      "korean": "표",
+      "msgid": "Table",
+      "roles": [
+        "표"
+      ]
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "ui/libreoffice/776ce4b391d532c3": {
+      "component": "sc",
+      "context": "pivotfilterdialog|label3",
+      "korean": "필드명",
+      "msgid": "Field name",
+      "roles": [
+        "필드이름"
+      ]
+    },
+    "ui/libreoffice/083119b3cf3092d6": {
+      "component": "sc",
+      "context": "SC_OPCODE_AGGREGATE",
+      "korean": "함수",
+      "msgid": "Function",
+      "roles": [
+        "함수"
+      ]
+    },
+    "ui/libreoffice/e0edd315e51d9912": {
+      "component": "svx",
+      "context": "compressgraphicdialog|label22",
+      "korean": "해상도",
+      "msgid": "Resolution",
+      "roles": [
+        "해상도"
+      ]
+    },
+    "ui/libreoffice/7168b46f550d4995": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "행",
+      "msgid": "Row",
+      "roles": [
+        "행"
+      ]
+    },
+    "ui/libreoffice/2af532a5d4e475c2": {
+      "component": "svx",
+      "context": "RID_SVXSTR_BITMAP",
+      "korean": "비트맵",
+      "msgid": "Bitmap",
+      "roles": [
+        "화상"
+      ]
+    },
+    "ui/libreoffice/106c083572856f38": {
+      "component": "desktop",
+      "context": "RID_STR_PACKAGE_BUNDLE",
+      "korean": "확장",
+      "msgid": "Extension",
+      "roles": [
+        "확장"
+      ]
+    },
+    "ui/libreoffice/b6bf8199b6f7a122": {
+      "component": "svx",
+      "context": "imapdialog|TBI_ACTIVE",
+      "korean": "활성",
+      "msgid": "Active",
+      "roles": [
+        "활성"
+      ]
+    },
+    "ui/libreoffice/9b8c49f563888432": {
+      "component": "desktop",
+      "context": "RID_CTX_ITEM_ENABLE",
+      "korean": "활성화(~E)",
+      "msgid": "~Enable",
+      "roles": [
+        "활성화"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ৱাহৈশিং",
+      "subject_role": "단어",
+      "attestation": [
+        "ৱাহৈশিং",
+        "ui/libreoffice/c0671b4a202a9804"
+      ],
+      "sources": {
+        "ui/libreoffice": {
+          "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+          "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+        },
+        "ui/libreoffice/c0671b4a202a9804": {
+          "component": "cui",
+          "context": "hangulhanjaconversiondialog|label3",
+          "korean": "단어",
+          "msgid": "Word",
+          "roles": [
+            "단어"
+          ]
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_লোল",
+      "subject_role": "언어",
+      "attestation": [
+        "লোল",
+        "ui/libreoffice/dfb7986541000033"
+      ],
+      "sources": {
+        "ui/libreoffice": {
+          "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+          "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+        },
+        "ui/libreoffice/dfb7986541000033": {
+          "component": "svx",
+          "context": "RID_ATTR_NAMES",
+          "korean": "언어",
+          "msgid": "Language",
+          "roles": [
+            "언어"
+          ]
+        }
+      }
+    }
   }
 }

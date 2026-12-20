@@ -23,7 +23,7 @@ void *memset(void *목적, int 값, size_t 바이트수) {
 }
 int putchar(int 문자) { unsigned char 값 = 문자; return write(1, &값, 1) == 1 ? 값 : EOF; }
 int puts(const char *문자열) {
-    size_t 길이 = strlen(문자열), 위치 = 0;
-    while (위치 < 길이) { ssize_t 결과 = write(1, 문자열 + 위치, 길이 - 위치); if (결과 <= 0) return EOF; 위치 += 결과; }
+    size_t 길이 = strlen(문자열), pozisyoon = 0;
+    while (pozisyoon < 길이) { ssize_t 결과 = write(1, 문자열 + pozisyoon, 길이 - pozisyoon); if (결과 <= 0) return EOF; pozisyoon += 결과; }
     return putchar('\n') == EOF ? EOF : 0;
 }

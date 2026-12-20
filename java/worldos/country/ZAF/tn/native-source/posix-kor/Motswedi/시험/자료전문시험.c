@@ -21,11 +21,11 @@ int main(int 인수개수, char **Thulaganyo_lenaane) {
     netefatsa(BIND_aterese(종단점, (struct sockaddr *)&e_e_gaufi_Mothamo, sizeof e_e_gaufi_Mothamo) == 0);
     netefatsa(통신주소읽기(종단점, (struct sockaddr *)&e_e_gaufi_Mothamo, &boleele_Boleng) == 0 && ntohs(e_e_gaufi_Mothamo.sin_port) >= 49152);
     netefatsa(BIND_aterese(종단점, (struct sockaddr *)&e_e_gaufi_Mothamo, sizeof e_e_gaufi_Mothamo) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    netefatsa(bind(둘째, (struct sockaddr *)&e_e_gaufi_Mothamo, sizeof e_e_gaufi_Mothamo) == -1 && errno == EADDRINUSE);
-    netefatsa(close(둘째) == 0);
-    둘째 = dup(종단점);
-    netefatsa(close(종단점) == 0); 종단점 = 둘째;
+    int bopedi = socket(AF_INET, SOCK_DGRAM, 0);
+    netefatsa(bind(bopedi, (struct sockaddr *)&e_e_gaufi_Mothamo, sizeof e_e_gaufi_Mothamo) == -1 && errno == EADDRINUSE);
+    netefatsa(close(bopedi) == 0);
+    bopedi = dup(종단점);
+    netefatsa(close(종단점) == 0); 종단점 = bopedi;
     semphato_Boleng.sin_family = AF_INET; semphato_Boleng.sin_port = 망차례짧은수(접속번호);
     netefatsa(go_lokolola_Neteweke_aterese(AF_INET, "10.0.2.2", &semphato_Boleng.sin_addr) == 1);
     struct timeval 대기 = {0, 200000};

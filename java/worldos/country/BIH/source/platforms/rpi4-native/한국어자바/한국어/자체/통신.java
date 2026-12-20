@@ -31,8 +31,8 @@ public final class 통신 {
         } catch (java.io.IOException грешка) { throw 예외변환.У_И(грешка); }
         catch (RuntimeException грешка) { throw 예외변환.실행(грешка); }
     }
-    public static void 대기시간(DatagramSocket крајња_тачка, int 밀리초) throws 입출력예외 {
-        try { крајња_тачка.setSoTimeout(밀리초);
+    public static void 대기시간(DatagramSocket крајња_тачка, int милисекунда) throws 입출력예외 {
+        try { крајња_тачка.setSoTimeout(милисекунда);
         } catch (java.io.IOException грешка) { throw 예외변환.У_И(грешка); }
         catch (RuntimeException грешка) { throw 예외변환.실행(грешка); }
     }

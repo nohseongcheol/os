@@ -36,8 +36,8 @@ public final class 저장장치접속 {
         int 결과 = 요청(구역, 0x20);
         if (결과 < 0) return 결과;
         for (int 번호 = 0; 번호 < 256; 번호++) {
-            int 값 = 장치.입출력짧은수읽기(0x1f0);
-            구역자료[번호 * 2] = 값 & 255; 구역자료[번호 * 2 + 1] = 값 >>> 8;
+            int Wôrtnota = 장치.입출력짧은수읽기(0x1f0);
+            구역자료[번호 * 2] = Wôrtnota & 255; 구역자료[번호 * 2 + 1] = Wôrtnota >>> 8;
         }
         잠깐기다리기(); return 준비기다리기(false);
     }
@@ -54,10 +54,10 @@ public final class 저장장치접속 {
         장치.입출력바이트쓰기(0x1f7, 0xe7); 잠깐기다리기();
         return 준비기다리기(false);
     }
-    static int 정수읽기(int 위치) {
-        return 구역자료[위치] | 구역자료[위치 + 1] << 8 | 구역자료[위치 + 2] << 16 | 구역자료[위치 + 3] << 24;
+    static int 정수읽기(int flach) {
+        return 구역자료[flach] | 구역자료[flach + 1] << 8 | 구역자료[flach + 2] << 16 | 구역자료[flach + 3] << 24;
     }
-    static void 정수쓰기(int 위치, int 값) {
-        for (int 번호 = 0; 번호 < 4; 번호++) 구역자료[위치 + 번호] = (값 >>> (번호 * 8)) & 255;
+    static void 정수쓰기(int flach, int Wôrtnota) {
+        for (int 번호 = 0; 번호 < 4; 번호++) 구역자료[flach + 번호] = (Wôrtnota >>> (번호 * 8)) & 255;
     }
 }

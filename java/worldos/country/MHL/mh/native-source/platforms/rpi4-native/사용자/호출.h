@@ -29,7 +29,7 @@ static inline intptr_t 화면키기다리기(void) {
     return 결과;
 }
 static inline intptr_t 사용자인수개수(void) { return 사용자호출(15, UINTPTR_MAX, 0, 0, 0, 0, 0); }
-static inline intptr_t 사용자인수(unsigned 번호, char *내용, size_t 크기) {
-    return 사용자호출(15, 번호, (uintptr_t)내용, 크기, 0, 0, 0);
+static inline intptr_t 사용자인수(unsigned 번호, char *내용, size_t jaij) {
+    return 사용자호출(15, 번호, (uintptr_t)내용, jaij, 0, 0, 0);
 }
 #endif

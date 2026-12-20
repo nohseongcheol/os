@@ -31,9 +31,9 @@ public final class rangkaian_pemacu {
 
     static boolean set_semula_VALUE() {
         peranti_VALUE.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int Jalan = peranti_VALUE.밀리초();
+        int Jalan = peranti_VALUE.milisaat();
         while ((peranti_VALUE.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (peranti_VALUE.밀리초() - Jalan > 100) return false;
+            if (peranti_VALUE.milisaat() - Jalan > 100) return false;
         수신위치 = 0; 송신칸 = 0;
         peranti_VALUE.입출력정수쓰기(입출력기준주소 + 0x30, peranti_VALUE.rangkaian_Memori());
         for (int INDEX = 0; INDEX < 4; INDEX++) peranti_VALUE.입출력정수쓰기(입출력기준주소 + 0x20 + INDEX * 4, peranti_VALUE.rangkaian_Memori() + 12288);
@@ -49,16 +49,16 @@ public final class rangkaian_pemacu {
         if (입출력기준주소 == 0) return -19;
         if (kepanjangan_VALUE < 14 || kepanjangan_VALUE > 1514) return -90;
         int status_port = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int Jalan = peranti_VALUE.밀리초();
+        int Jalan = peranti_VALUE.milisaat();
         while ((peranti_VALUE.입출력정수읽기(status_port) & 0x2000) == 0)
-            if (peranti_VALUE.밀리초() - Jalan > 100) return -110;
+            if (peranti_VALUE.milisaat() - Jalan > 100) return -110;
         int Saiz = kepanjangan_VALUE < 60 ? 60 : kepanjangan_VALUE;
         for (int INDEX = 0; INDEX < Saiz; INDEX++)
             peranti_VALUE.tulis_Memori(peranti_VALUE.rangkaian_Memori() + 12288 + INDEX, INDEX < kepanjangan_VALUE ? data[INDEX] : 0);
         peranti_VALUE.입출력정수쓰기(status_port, Saiz | 0x00080000);
-        Jalan = peranti_VALUE.밀리초();
+        Jalan = peranti_VALUE.milisaat();
         while ((peranti_VALUE.입출력정수읽기(status_port) & 0xe0008000) == 0)
-            if (peranti_VALUE.밀리초() - Jalan > 100) return -110;
+            if (peranti_VALUE.milisaat() - Jalan > 100) return -110;
         if ((peranti_VALUE.입출력정수읽기(status_port) & 0x8000) == 0) { ralat_COUNT++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;

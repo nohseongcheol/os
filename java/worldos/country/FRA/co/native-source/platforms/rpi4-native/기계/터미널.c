@@ -178,7 +178,7 @@ static int 모서리찾기(int 식별자,int 가로,int 세로) {
     int 위쪽=세로<(int)창->세로좌표+8,아래쪽=세로>=(int)(창->세로좌표+창->높이)-8;
     return (왼쪽||오른쪽)&&(위쪽||아래쪽)?1+오른쪽+아래쪽*2:0;
 }
-static int 사이값(int 값,int 최소,int 최대){return 값<최소?최소:값>최대?최대:값;}
+static int 사이값(int Valore,int 최소,int 최대){return Valore<최소?최소:Valore>최대?최대:Valore;}
 static void 크기옮기기(int 가로,int 세로) {
     터미널상태 *창=&창들[크기끌기];int 왼쪽=처음가로,위쪽=처음세로,오른쪽=처음가로+처음너비,아래쪽=처음세로+처음높이;
     if(잡은모서리==1||잡은모서리==3)왼쪽=사이값(처음가로+가로-잡은가로,0,오른쪽-360);
@@ -198,10 +198,10 @@ static void 크기옮기기(int 가로,int 세로) {
     창->가로좌표=왼쪽;창->세로좌표=위쪽;창->너비=오른쪽-왼쪽;창->높이=아래쪽-위쪽;
     창자리그리기(옛가로,옛세로,옛폭,옛길이,창);
 }
-void 터미널가리킴(unsigned 다음,int 가로좌표,int 세로좌표){
-    unsigned 눌림=다음&~단추들;단추들=다음;
+void 터미널가리킴(unsigned Seguita,int 가로좌표,int 세로좌표){
+    unsigned 눌림=Seguita&~단추들;단추들=Seguita;
     if(!바탕화면){끌기=-1;크기끌기=-1;보드포인터(가로좌표,세로좌표,1);return;}
-    if(!(다음&1)){끌기=-1;크기끌기=-1;}
+    if(!(Seguita&1)){끌기=-1;크기끌기=-1;}
     if(크기끌기>=0&&!창들[크기끌기].살아있음)크기끌기=-1;
     if(끌기>=0&&!창들[끌기].살아있음)끌기=-1;
     if(크기끌기>=0){
@@ -238,16 +238,24 @@ void 터미널가리킴(unsigned 다음,int 가로좌표,int 세로좌표){
     if(초점>=0&&(눌림&(8|16))){터미널항목=&창들[초점];if(눌림&8){unsigned 한도=터미널항목->맨위;if(한도>기록줄수-터미널항목->행수)한도=기록줄수-터미널항목->행수;터미널항목->밀어올리기=터미널항목->밀어올리기+9>한도?한도:터미널항목->밀어올리기+9;}else 터미널항목->밀어올리기=터미널항목->밀어올리기<9?0:터미널항목->밀어올리기-9;다시그리기();}
 }
 void 터미널바로가기키(unsigned 누름값){if(누름값==1)만들기();if(누름값==2&&항목수)앞으로올리기(순서[0]);if(누름값==3)창닫기(초점);}
-기계낱말 보드터미널(기계낱말 동작){
-    if(동작==300){if(!창들[출력결과].살아있음)return 만들기();바탕화면=1;다시그리기();return 0;}
-    if(동작==0){창닫기(초점);return 0;}if(동작==1)return (uint32_t)만들기();if(동작==2)return 초점>=0;
-    if(동작==9){바탕화면=0;return 0;}if(동작==7)return 항목수;if(동작==10)return 초점+1;if(동작==11)return 출력결과;
-    if(동작==13){터미널상태 *창=&창들[출력결과];return 창->살아있음?(창->행수<<16)|창->열수:(19<<16)|68;}
-    if(동작==14){unsigned 값=창들[출력결과].크기바뀜;창들[출력결과].크기바뀜=0;return 값;}
-    if(동작==12){unsigned 값=대기중;대기중=0;return 값;}
-    if(동작>=20&&동작<24)return 창들[동작-20].살아있음;
-    if(동작>=100&&동작<104){출력결과=동작-100;터미널항목=&창들[출력결과];return 0;}
-    if(동작>=200&&동작<204){앞으로올리기(동작-200);return 0;}
-    if(동작==3){다시그리기();return 0;}터미널항목=&창들[출력결과];if(!터미널항목->살아있음)return 0;
-    if(동작==4)비우기();if(동작==5||동작==6){unsigned 이전=단추들;터미널가리킴(동작==5?8:16,0,0);단추들=이전;}return 1;
+기계낱말 보드터미널(기계낱말 azzione){
+    if(azzione==300){if(!창들[출력결과].살아있음)return 만들기();바탕화면=1;다시그리기();return 0;}
+    if(azzione==0){창닫기(초점);return 0;}if(azzione==1)return (uint32_t)만들기();if(azzione==2)return 초점>=0;
+    if(azzione==9){바탕화면=0;return 0;}if(azzione==7)return 항목수;if(azzione==10)return 초점+1;if(azzione==11)return 출력결과;
+    if(azzione==13){터미널상태 *창=&창들[출력결과];return 창->살아있음?(창->행수<<16)|창->열수:(19<<16)|68;}
+    if(azzione==14){unsigned Valore=창들[출력결과].크기바뀜;창들[출력결과].크기바뀜=0;return Valore;}
+    if(azzione==12){unsigned Valore=대기중;대기중=0;return Valore;}
+    if(azzione>=20&&azzione<24)return 창들[azzione-20].살아있음;
+    if(azzione>=100&&azzione<104){출력결과=azzione-100;터미널항목=&창들[출력결과];return 0;}
+    if(azzione>=200&&azzione<204){앞으로올리기(azzione-200);return 0;}
+    if(azzione==3){다시그리기();return 0;}터미널항목=&창들[출력결과];if(!터미널항목->살아있음)return 0;
+    if(azzione==4)비우기();if(azzione==5||azzione==6){unsigned 이전=단추들;터미널가리킴(azzione==5?8:16,0,0);단추들=이전;}return 1;
 }
+
+extern __typeof__(보드터미널) board_terminal __attribute__((alias("보드터미널")));
+extern __typeof__(터미널가리킴) terminal_pointer __attribute__((alias("터미널가리킴")));
+extern __typeof__(터미널글자그림) terminal_glyph __attribute__((alias("터미널글자그림")));
+extern __typeof__(터미널대기) terminal_pending __attribute__((alias("터미널대기")));
+extern __typeof__(터미널바로가기키) terminal_hotkey __attribute__((alias("터미널바로가기키")));
+extern __typeof__(터미널바이트) terminal_byte __attribute__((alias("터미널바이트")));
+extern __typeof__(터미널입력방식) terminal_input_mode __attribute__((alias("터미널입력방식")));

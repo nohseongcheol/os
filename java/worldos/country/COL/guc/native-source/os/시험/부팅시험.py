@@ -67,7 +67,7 @@ def 시험(종류):
 
             기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
             assert b'JAVA SELFTEST PASS' in aa_innachikimaajatü_aparatsee
-            assert '자바 기계어 keetnerü_ajutuu 시작'.encode() in aa_innachikimaajatü_aparatsee
+            assert 'Java 기계어 keetnerü_ajutuu 시작'.encode() in aa_innachikimaajatü_aparatsee
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')

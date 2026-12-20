@@ -28,7 +28,6 @@ test_소유표식거부	translation-review-required
 test_실패시기존출력보존	translation-review-required
 test_실행중유지	translation-review-required
 test_앞글자지우기	translation-review-required
-test_언어	translation-review-required
 test_일시정지재개	translation-review-required
 test_저장상태재개와로그보존	translation-review-required
 test_전환반복확정	translation-review-required
@@ -166,7 +165,6 @@ x86자바파일수	translation-review-required
 경로읽기	translation-review-required
 경로확인	translation-review-required
 경우들	translation-review-required
-계산	translation-review-required
 계산가능	translation-review-required
 계산시험	translation-review-required
 계속	translation-review-required
@@ -270,7 +268,6 @@ x86자바파일수	translation-review-required
 글쇠넣기	translation-review-required
 글쇠누르기	translation-review-required
 글쇠배열	translation-review-required
-글쇠판	translation-review-required
 글쇠판항목	translation-review-required
 글쓰기	translation-review-required
 글얻기	translation-review-required
@@ -424,9 +421,7 @@ x86자바파일수	translation-review-required
 끼워넣기	translation-review-required
 나	translation-review-required
 나누개	translation-review-required
-나누기	translation-review-required
 나눔	translation-review-required
-나라	translation-review-required
 나머지	translation-review-required
 나머지부분	translation-review-required
 나무	translation-review-required
@@ -568,7 +563,6 @@ x86자바파일수	translation-review-required
 대화형	translation-review-required
 더읽음	translation-review-required
 더있음	translation-review-required
-더하기	translation-review-required
 던진객체	translation-review-required
 덧붙이기	translation-review-required
 덧붙임	translation-review-required
@@ -606,7 +600,6 @@ x86자바파일수	translation-review-required
 도구화면높이	translation-review-required
 도구흐름	translation-review-required
 도우미	translation-review-required
-도움	translation-review-required
 도움말	translation-review-required
 도전	translation-review-required
 도착	translation-review-required
@@ -614,7 +607,6 @@ x86자바파일수	translation-review-required
 독점생성	translation-review-required
 동기화	translation-review-required
 동등식	translation-review-required
-동작	translation-review-required
 동작맡기기	translation-review-required
 동작받기	translation-review-required
 동작받이	translation-review-required
@@ -655,7 +647,6 @@ x86자바파일수	translation-review-required
 되부름목록	translation-review-required
 두바이트	translation-review-required
 두바이트읽기	translation-review-required
-둘	translation-review-required
 둘째	translation-review-required
 둘째값	translation-review-required
 둘째글자	translation-review-required
@@ -886,7 +877,6 @@ x86자바파일수	translation-review-required
 미리번역기억조회	translation-review-required
 미사용값	translation-review-required
 미지원	translation-review-required
-밀리초	translation-review-required
 밀리초값	translation-review-required
 밀어쓰기	translation-review-required
 밀어올리기	translation-review-required
@@ -1194,14 +1184,12 @@ x86자바파일수	translation-review-required
 빨강이동	translation-review-required
 빨강최대	translation-review-required
 빨이	translation-review-required
-빼기	translation-review-required
 뿌리	translation-review-required
 뿌리들	translation-review-required
 뿌리주소	translation-review-required
 뿌리파일계층	translation-review-required
 사각그림	translation-review-required
 사각영역	translation-review-required
-사각형	translation-review-required
 사각형객체	translation-review-required
 사각형그리기	translation-review-required
 사각형들	translation-review-required
@@ -1441,7 +1429,6 @@ x86자바파일수	translation-review-required
 소스해시	translation-review-required
 소유	translation-review-required
 소유값	translation-review-required
-소유자	translation-review-required
 소유종	translation-review-required
 소유파일	translation-review-required
 소유파일들	translation-review-required
@@ -1696,7 +1683,6 @@ x86자바파일수	translation-review-required
 양의길이더하기	translation-review-required
 양쪽수신창구	translation-review-required
 어셈블리자료	translation-review-required
-언어	translation-review-required
 얻기	translation-review-required
 없으면만들기	translation-review-required
 엑스대상	translation-review-required
@@ -1958,7 +1944,6 @@ x86자바파일수	translation-review-required
 이동비트	translation-review-required
 이동시간	translation-review-required
 이동여부	translation-review-required
-이름	translation-review-required
 이름값	translation-review-required
 이름같음	translation-review-required
 이름검사	translation-review-required
@@ -2152,7 +2137,6 @@ x86자바파일수	translation-review-required
 자릿값	translation-review-required
 자릿수	translation-review-required
 자모	translation-review-required
-자바	translation-review-required
 자바가상기계	translation-review-required
 자바검사	translation-review-required
 자바경로바이트	translation-review-required
@@ -2480,7 +2464,6 @@ x86자바파일수	translation-review-required
 제한시간	translation-review-required
 조각	translation-review-required
 조각들	translation-review-required
-조건	translation-review-required
 조건성립	translation-review-required
 조립	translation-review-required
 조합	translation-review-required
@@ -2741,7 +2724,6 @@ x86자바파일수	translation-review-required
 첫조각	translation-review-required
 첫주소	translation-review-required
 첫줄	translation-review-required
-첫째	translation-review-required
 첫째값	translation-review-required
 첫쪽	translation-review-required
 첫칸	translation-review-required
@@ -2755,7 +2737,6 @@ x86자바파일수	translation-review-required
 체계제어저장값	translation-review-required
 체계조회	translation-review-required
 체계호출	translation-review-required
-초	translation-review-required
 초기	translation-review-required
 초기값	translation-review-required
 초기쌓임공간	translation-review-required
@@ -3106,7 +3087,6 @@ x86자바파일수	translation-review-required
 포함인수	translation-review-required
 포함항목	translation-review-required
 폭	translation-review-required
-폴더	translation-review-required
 폴더길이	translation-review-required
 폴더만들기	translation-review-required
 폴더만들기객체	translation-review-required
@@ -3166,7 +3146,6 @@ x86자바파일수	translation-review-required
 필수	translation-review-required
 필요	translation-review-required
 필요수	translation-review-required
-하나	translation-review-required
 하나라도	translation-review-required
 하드웨어	translation-review-required
 하드웨어시험	translation-review-required
@@ -3365,7 +3344,6 @@ x86자바파일수	translation-review-required
 화면호출	translation-review-required
 화상	translation-review-required
 화상기다리기	translation-review-required
-화소	translation-review-required
 화소들	translation-review-required
 화소바이트	translation-review-required
 화소자료	translation-review-required

@@ -65,35 +65,35 @@ public final class 명령해석기 {
         } else 문자단말.쓰기("알 수 없는 명령입니다. help를 입력하세요.\n");
     }
 
-    static void 받아쓰기(int 값) {
-        if (값 == 10 && 앞줄복귀) { 앞줄복귀 = false; return; }
-        앞줄복귀 = 값 == 13;
-        if (값 == 10 || 값 == 13) {
+    static void 받아쓰기(int Halaga) {
+        if (Halaga == 10 && 앞줄복귀) { 앞줄복귀 = false; return; }
+        앞줄복귀 = Halaga == 13;
+        if (Halaga == 10 || Halaga == 13) {
             문자단말.문자(10);
             if (주기억파일체계.편집중) 주기억파일체계.편집줄(입력, 길이, 줄넘침);
             else 처리();
             길이 = 0;
             줄넘침 = false;
             문자단말.쓰기(주기억파일체계.편집중 ? "...> " : "jkoros> ");
-        } else if (값 == 8 || 값 == 127) {
+        } else if (Halaga == 8 || Halaga == 127) {
             if (길이 > 0) {
                 길이--;
                 문자단말.직렬바이트(8); 문자단말.직렬바이트(32); 문자단말.직렬바이트(8);
                 문자단말.화면문자(8);
             }
-        } else if (값 >= 32 && 값 < 127 && 길이 < 입력.length) {
-            입력[길이++] = 값;
-            문자단말.문자(값);
-        } else if (값 >= 32 && 값 < 127) 줄넘침 = true;
+        } else if (Halaga >= 32 && Halaga < 127 && 길이 < 입력.length) {
+            입력[길이++] = Halaga;
+            문자단말.문자(Halaga);
+        } else if (Halaga >= 32 && Halaga < 127) 줄넘침 = true;
     }
 
     static void 시작() {
         도움말();
         문자단말.쓰기("READY\njkoros> ");
         while (true) {
-            int 값 = 문자단말.직렬읽기();
-            if (값 < 0) 값 = 글쇠판.읽기();
-            if (값 >= 0) 받아쓰기(값);
+            int Halaga = 문자단말.직렬읽기();
+            if (Halaga < 0) Halaga = 글쇠판.읽기();
+            if (Halaga >= 0) 받아쓰기(Halaga);
             else { 통신망.확인(); 장치.잠시양보(); }
         }
     }

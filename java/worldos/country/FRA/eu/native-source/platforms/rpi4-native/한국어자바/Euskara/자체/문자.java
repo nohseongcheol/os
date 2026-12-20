@@ -37,10 +37,10 @@ public final class 문자 {
         for (int Loop_INDIZE = 0; Loop_INDIZE < byte_balio.length;) {
             int karaktere_kode = byte_balio[Loop_INDIZE++] & 255, 수 = karaktere_kode < 128 ? 0 : karaktere_kode >= 194 && karaktere_kode < 224 ? 1 : karaktere_kode >= 224 && karaktere_kode < 240 ? 2 : karaktere_kode >= 240 && karaktere_kode <= 244 ? 3 : -1;
             if (수 < 0 || byte_balio.length - Loop_INDIZE < 수) throw new baliogabe_arg_salbuespen("잘못된 UTF-8");
-            int 최소 = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
+            int Gutxienekoa = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
             if (수 > 0) karaktere_kode &= (1 << (6 - 수)) - 1;
             for (int barnekoa_kargu = 0; barnekoa_kargu < 수; barnekoa_kargu++) { int ATZERA_balio = byte_balio[Loop_INDIZE++] & 255; if ((ATZERA_balio & 192) != 128) throw new baliogabe_arg_salbuespen("잘못된 UTF-8"); karaktere_kode = karaktere_kode << 6 | ATZERA_balio & 63; }
-            if (karaktere_kode < 최소 || karaktere_kode > 0x10ffff || karaktere_kode >= 0xd800 && karaktere_kode <= 0xdfff) throw new baliogabe_arg_salbuespen("잘못된 UTF-8");
+            if (karaktere_kode < Gutxienekoa || karaktere_kode > 0x10ffff || karaktere_kode >= 0xd800 && karaktere_kode <= 0xdfff) throw new baliogabe_arg_salbuespen("잘못된 UTF-8");
             if (karaktere_kode < 65536) EMAITZA.append((char)karaktere_kode);
             else { karaktere_kode -= 65536; EMAITZA.append((char)(0xd800 | karaktere_kode >> 10)); EMAITZA.append((char)(0xdc00 | karaktere_kode & 1023)); }
         }

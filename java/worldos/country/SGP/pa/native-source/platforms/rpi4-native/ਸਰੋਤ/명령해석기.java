@@ -7,7 +7,7 @@ public final class 명령해석기 {
     static boolean 앞줄;
     static void 원바이트(int ਕੀਮਤ) { ਬੋਰਡ.직렬쓰기(ਕੀਮਤ); }
     static int 줄읽기() { return ਕਤਾਰ_ਸੰਪਾਦਕ.ਪੜ੍ਹਨ(); }
-    static boolean 나누기(int ਆਕਾਰ) {
+    static boolean ਤਕਸੀਮ(int ਆਕਾਰ) {
         int ਸਥਿਤੀ = 0, 끝 = 0; 토큰수 = 0;
         while (ਸਥਿਤੀ < ਆਕਾਰ) {
             while (ਸਥਿਤੀ < ਆਕਾਰ && (ਲਾਈਨ[ਸਥਿਤੀ] == 32 || ਲਾਈਨ[ਸਥਿਤੀ] == 9)) ਸਥਿਤੀ++;
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.ਲਿਖਣ("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.ਲਿਖਣ("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.ਲਿਖਣ("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.ਲਿਖਣ("모서리 + 왼쪽 버튼 ਖਿੱਚੋ_ਕੀਮਤ: ਟਰਮੀਨਲ ਆਕਾਰ ਬਦਲੋ_ਕੀਮਤ; terminal size: ਕੋਲਮ_ਕੀਮਤ/ਕਤਾਰ_ਕੀਮਤ\n");
+        단말.ਲਿਖਣ("모서리 + ਖੱਬੇ 버튼 ਖਿੱਚੋ_ਕੀਮਤ: ਟਰਮੀਨਲ ਆਕਾਰ ਬਦਲੋ_ਕੀਮਤ; terminal size: ਕੋਲਮ_ਕੀਮਤ/ਕਤਾਰ_ਕੀਮਤ\n");
         단말.ਲਿਖਣ("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.ਲਿਖਣ("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.ਲਿਖਣ("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -317,7 +317,7 @@ public final class 명령해석기 {
         else if (같음(0, "gui") || 같음(0, "v")) { ਬੋਰਡ.ਟਰਮੀਨਲ(9); ਡੈਸਕਟੌਪ.ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼(); }
         else if (같음(0, "c")) ਪੱਕੇ_ਹੋਣਾ.씨시험();
         else if (같음(0, "tasks") || 같음(0, "t")) ਪੱਕੇ_ਹੋਣਾ.작업시험();
-        else if (같음(0, "g")) ਪੱਕੇ_ਹੋਣਾ.화면();
+        else if (같음(0, "g")) ਪੱਕੇ_ਹੋਣਾ.ਸਕਰੀਨ();
         else if (같음(0, "selftest") || 같음(0, "u")) ਪੱਕੇ_ਹੋਣਾ.사용자시험();
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = ਬੋਰਡ.ਚਲਾਉ_ਉਪਭੋਗਤਾ_ਐਪਲੀਕੇਸ਼(0); if (처리값 == 0) 단말.ਲਿਖਣ("ELF DEMO PASS\n"); else ਗਲਤੀ(처리값);
@@ -332,7 +332,7 @@ public final class 명령해석기 {
         else if (같음(0, "samples")) { ਬੰਡਲ.ਤਿਆਰ_ਕਰੋ(); 단말.ਲਿਖਣ("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
             int ਭਾਸ਼ਾ = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (토큰수 != 2 || ਭਾਸ਼ਾ < 0) 단말.ਲਿਖਣ("example java|c|python: ਆਉਟਪੁੱਟ, ਫਾਇਲ, 네트워크, 그래픽, Java Swing ਵਿੰਡੋ 예제\n");
+            if (토큰수 != 2 || ਭਾਸ਼ਾ < 0) 단말.ਲਿਖਣ("example java|c|python: ਆਉਟਪੁੱਟ, ਫਾਇਲ, 네트워크, 그래픽, Java Swing ਵਿੰਡੋ ਉਦਾਹਰਨਾਂ\n");
             else { int 처리값 = 예제꾸러미.ਸਥਾਪਿਤ_ਕਰੋ_ਕੀਮਤ(ਭਾਸ਼ਾ); if (처리값 < 0) { ਗਲਤੀ(처리값); if (처리값 == -28) 단말.ਲਿਖਣ("RAM full: remove unused files, then retry example\n"); } else 단말.ਲਿਖਣ("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {

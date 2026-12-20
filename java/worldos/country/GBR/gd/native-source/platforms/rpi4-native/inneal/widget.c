@@ -16,7 +16,7 @@ int 화면보임(int sealbhadair_nì){if(sealbhadair_nì<0||sealbhadair_nì>=4)r
 void 화면초기화(int sealbhadair_nì){memset(요소들[sealbhadair_nì],0,sizeof(요소들[sealbhadair_nì]));cur_a_steach_COUNT[sealbhadair_nì]=첫항목[sealbhadair_nì]=fòcasaichte[sealbhadair_nì]=긴부호없는값[sealbhadair_nì]=0;}
 static void suidhich(int sealbhadair_nì,widget_cor *너비값,int *co_chomharra_x,int *세로좌표){*co_chomharra_x=너비값->co_chomharra_x;*세로좌표=너비값->세로좌표;int dàta_suidhich=너비값->부모항목;for(int nì_COUNT=0;dàta_suidhich&&nì_COUNT<32;nì_COUNT++){widget_cor *위쪽=eileamaid_VALUE(sealbhadair_nì,dàta_suidhich);if(!위쪽)break;*co_chomharra_x+=위쪽->co_chomharra_x;*세로좌표+=위쪽->세로좌표+(위쪽->roinn_seòrsa_VALUE==1?30:0);dàta_suidhich=위쪽->부모항목;}}
 static int 표시됨(int sealbhadair_nì,widget_cor *너비값){for(int nì_COUNT=0;nì_COUNT<32;nì_COUNT++){if(!너비값->보이는지)return 0;if(너비값->roinn_seòrsa_VALUE==1)return 1;너비값=eileamaid_VALUE(sealbhadair_nì,너비값->부모항목);if(!너비값)return 0;}return 0;}
-static void SMS(int co_chomharra_x,int 세로좌표,widget_cor *너비값,int 최대값,unsigned 색상,unsigned 배경색){int 현재위치=0;for(unsigned 순번=0;순번<너비값->faid_VALUE;순번++){unsigned caractar_còdachadh=너비값->SMS[순번],너비=caractar_còdachadh>=256?16:8;if(현재위치+(int)너비>최대값)break;터미널글자그림(co_chomharra_x+현재위치,세로좌표,caractar_còdachadh,색상,배경색);현재위치+=너비;}}
+static void SMS(int co_chomharra_x,int 세로좌표,widget_cor *너비값,int 최대값,unsigned 색상,unsigned 배경색){int 현재위치=0;for(unsigned 순번=0;순번<너비값->faid_VALUE;순번++){unsigned caractar_còdachadh=너비값->SMS[순번],leud=caractar_còdachadh>=256?16:8;if(현재위치+(int)leud>최대값)break;터미널글자그림(co_chomharra_x+현재위치,세로좌표,caractar_còdachadh,색상,배경색);현재위치+=leud;}}
 void 화면다시그림(int sealbhadair_nì){
     if(!화면보임(sealbhadair_nì))return;
     for(int 처리차례=1;처리차례<=5;처리차례++)for(int 순번=0;순번<32;순번++){
@@ -64,7 +64,7 @@ int 화면호출(int sealbhadair_nì,unsigned Gnìomh,int aithnichear_VALUE,int 
     if(!너비값)return -9;
     int 이전표시=표시됨(sealbhadair_nì,너비값);
     if(Gnìomh==1){int 바탕너비=보드화면너비(),바탕높이=보드화면높이();if(첫째값<0||SECOND_VALUE<0||còd_a_charactair<1||ceann_uidhe_dàta<1||첫째값>바탕너비||SECOND_VALUE>바탕높이||còd_a_charactair>바탕너비-첫째값||ceann_uidhe_dàta>바탕높이-SECOND_VALUE)return -22;너비값->co_chomharra_x=첫째값;너비값->세로좌표=SECOND_VALUE;너비값->너비값=còd_a_charactair;너비값->높이값=ceann_uidhe_dàta;너비값->de_làimh_co_dhealbhachd=1;}
-    else if(Gnìomh==2){widget_cor *eileamaid_cloinne=eileamaid_VALUE(sealbhadair_nì,첫째값);if(!eileamaid_cloinne||eileamaid_cloinne==너비값||eileamaid_cloinne->roinn_seòrsa_VALUE==1)return -22;int dàta_suidhich=aithnichear_VALUE;for(int 깊이=0;dàta_suidhich&&깊이<32;깊이++){if(dàta_suidhich==첫째값)return -22;widget_cor *위쪽=eileamaid_VALUE(sealbhadair_nì,dàta_suidhich);dàta_suidhich=위쪽?위쪽->부모항목:0;}eileamaid_cloinne->부모항목=aithnichear_VALUE;if(!eileamaid_cloinne->de_làimh_co_dhealbhachd){int 형제요소=0;for(int 순번=0;순번<32;순번++)if(&요소들[sealbhadair_nì][순번]!=eileamaid_cloinne&&요소들[sealbhadair_nì][순번].부모항목==aithnichear_VALUE)형제요소++;eileamaid_cloinne->세로좌표=16+형제요소*36;}}
+    else if(Gnìomh==2){widget_cor *eileamaid_cloinne=eileamaid_VALUE(sealbhadair_nì,첫째값);if(!eileamaid_cloinne||eileamaid_cloinne==너비값||eileamaid_cloinne->roinn_seòrsa_VALUE==1)return -22;int dàta_suidhich=aithnichear_VALUE;for(int Doimhne=0;dàta_suidhich&&Doimhne<32;Doimhne++){if(dàta_suidhich==첫째값)return -22;widget_cor *위쪽=eileamaid_VALUE(sealbhadair_nì,dàta_suidhich);dàta_suidhich=위쪽?위쪽->부모항목:0;}eileamaid_cloinne->부모항목=aithnichear_VALUE;if(!eileamaid_cloinne->de_làimh_co_dhealbhachd){int 형제요소=0;for(int 순번=0;순번<32;순번++)if(&요소들[sealbhadair_nì][순번]!=eileamaid_cloinne&&요소들[sealbhadair_nì][순번].부모항목==aithnichear_VALUE)형제요소++;eileamaid_cloinne->세로좌표=16+형제요소*36;}}
     else if(Gnìomh==3)너비값->보이는지=첫째값!=0;
     else if(Gnìomh==4)너비값->보이는지=0;
     else if(Gnìomh==7)너비값->co_dhealbhachd_poileasaidh=첫째값;
@@ -74,3 +74,11 @@ int 화면호출(int sealbhadair_nì,unsigned Gnìomh,int aithnichear_VALUE,int 
     if(이전표시||표시됨(sealbhadair_nì,너비값))bòrd_tèirmineal(3);return 0;
 }
 int 화면글(int sealbhadair_nì,int aithnichear_VALUE,const uint32_t *dàta,unsigned nì_COUNT){widget_cor *너비값=eileamaid_VALUE(sealbhadair_nì,aithnichear_VALUE);if(!너비값)return -9;if(nì_COUNT>127)return -22;for(unsigned 순번=0;순번<nì_COUNT;순번++){unsigned caractar_còdachadh=dàta[순번];if(caractar_còdachadh>0x10ffff||(caractar_còdachadh>=0xd800&&caractar_còdachadh<=0xdfff))return -22;}for(unsigned 순번=0;순번<nì_COUNT;순번++)너비값->SMS[순번]=dàta[순번];너비값->faid_VALUE=nì_COUNT;if(표시됨(sealbhadair_nì,너비값))bòrd_tèirmineal(3);return 0;}
+
+extern __typeof__(화면가리킴) gui_pointer __attribute__((alias("화면가리킴")));
+extern __typeof__(화면글) gui_text __attribute__((alias("화면글")));
+extern __typeof__(화면누름) gui_key __attribute__((alias("화면누름")));
+extern __typeof__(화면다시그림) gui_redraw __attribute__((alias("화면다시그림")));
+extern __typeof__(화면보임) gui_visible __attribute__((alias("화면보임")));
+extern __typeof__(화면초기화) gui_reset __attribute__((alias("화면초기화")));
+extern __typeof__(화면호출) gui_call __attribute__((alias("화면호출")));

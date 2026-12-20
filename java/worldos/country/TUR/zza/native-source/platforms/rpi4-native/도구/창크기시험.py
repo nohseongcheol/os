@@ -73,14 +73,14 @@ def 창크기시험(너비, 높이, 결과경로):
                 assert 면적 == 너비*높이, 면적
                 return 그림
 
-    def 화소확인(좌표, 색):
+    def 화소확인(좌표, rang):
         마감 = time.monotonic()+10
         while True:
             그림 = 화상()
-            if 그림.getpixel(좌표) == 색: return 그림
-            if time.monotonic() > 마감: raise AssertionError((좌표, 그림.getpixel(좌표), 색))
+            if 그림.getpixel(좌표) == rang: return 그림
+            if time.monotonic() > 마감: raise AssertionError((좌표, 그림.getpixel(좌표), rang))
 
-    def 올리기(이름, 자료): 전송.storbinary('STOR '+이름, io.BytesIO(자료))
+    def 올리기(name, 자료): 전송.storbinary('STOR '+name, io.BytesIO(자료))
 
     try:
         기다리기(b'TERMINAL READY')
@@ -104,10 +104,10 @@ def 창크기시험(너비, 높이, 결과경로):
                     if 자료:기록.extend(자료)
         창=[12,48,568,360]
         def 크기확인():
-            열,행=(창[2]-24)//8,(창[3]-56)//16
+            열,qor=(창[2]-24)//8,(창[3]-56)//16
             글=셸('terminal size')
-            assert 'TERMINAL SIZE {}x{}\r\n'.format(열,행) in 글,글
-            # 실제 창 테두리: 단지 크기 조회 값만 바뀐 것이 아닌지 확인한다.
+            assert 'TERMINAL SIZE {}x{}\r\n'.format(열,qor) in 글,글
+            # 실제 창 테두리: 단지 Girsîye 조회 값만 바뀐 것이 아닌지 확인한다.
             가리키기(너비-1,10,0);숨고르기()
             화소확인((창[0],창[1]),(32,80,144))
             그림=화소확인((창[0]+창[2]-1,창[1]+창[3]-1),(39,49,64))
@@ -145,7 +145,7 @@ def 창크기시험(너비, 높이, 결과경로):
         기다리기(b'NORMAL',글보내기('vi /크기자료.txt\n'))
         기다리기(b'INSERT',글보내기('i미저장 한글 자료\n'));숨고르기()
         크기끌기(4,(-너비,-높이))
-        # ANSI 행 이동에 새 행 수가 나타나는지, 한 글자도 입력하지 않고 확인한다.
+        # ANSI qor 이동에 새 qor 수가 나타나는지, 한 글자도 입력하지 않고 확인한다.
         assert ('\x1b[{};1H'.format((창[3]-56)//16)).encode() in 기록[-4096:]
         글보내기('작은 창에서도 이어 쓰기\n');숨고르기()
         크기끌기(4,(너비,높이))
@@ -155,12 +155,12 @@ def 창크기시험(너비, 높이, 결과경로):
         내용=bytearray();전송.retrbinary('RETR 크기자료.txt',내용.extend)
         assert 내용=='미저장 한글 자료\n작은 창에서도 이어 쓰기\n큰 창에서도 이어 쓰기\n'.encode(),내용
         크기확인().save(str(결과경로/(크기글+'-large.png')))
-        # 두 번째 창은 기본 크기, 다시 첫 창을 고르면 앞에서 바꾼 크기가 유지된다.
+        # 두 번째 창은 기본 Girsîye, 다시 첫 창을 고르면 앞에서 바꾼 크기가 유지된다.
         시작=len(기록);클릭(70,16);기다리기(b'TERMINAL FOCUS 2',시작)
         assert 'TERMINAL SIZE 68x19' in 셸('terminal size')
         시작=len(기록);클릭(180,16);기다리기(b'TERMINAL FOCUS 1',시작);크기확인()
         크기끌기(4,(-너비,-높이));크기확인().save(str(결과경로/(크기글+'-small.png')))
-        # 크기 변경 뒤 X 닫기도 새로운 오른쪽 가장자리를 사용한다.
+        # Girsîye 변경 뒤 X 닫기도 새로운 오른쪽 가장자리를 사용한다.
         시작=len(기록);클릭(창[0]+창[2]-20,창[1]+15);기다리기(b'TERMINAL FOCUS 2',시작)
         assert 'RESIZE CLOSED' in 셸('echo RESIZE CLOSED')
         print('PASS:',크기글,'four corners, left drag, cursor, limits, live shell/vi, independent windows',flush=True)

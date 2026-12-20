@@ -51,5 +51,1234 @@
     "etymology_review": "pending",
     "whole_roles": 1483,
     "pending_roles": 2141
+  },
+  "residual_names": {
+    "global_roles": {
+      "개발": "desenvolvemento",
+      "거리": "distancia",
+      "경계": "fronteira",
+      "글쇠": "tecla",
+      "까닭": "causa",
+      "너비": "ancho",
+      "높이": "altura",
+      "다섯째": "quinto",
+      "덧셈": "adición",
+      "둘": "dous",
+      "둘째": "segundo",
+      "문서": "documentación",
+      "밀리초": "milisegundo",
+      "사각형": "rectángulo",
+      "색": "cor",
+      "설명": "Descrición",
+      "성공": "éxito",
+      "셋째": "terceiro",
+      "예제": "exemplo",
+      "왼쪽": "esquerda",
+      "이유": "razón",
+      "접두": "Prefixo",
+      "차이": "diferenza",
+      "첫째": "primeiro",
+      "최대": "máximo",
+      "최소": "mínimo",
+      "판번호": "Versión",
+      "하나": "un",
+      "하드웨어": "hardware",
+      "한쌍": "par",
+      "간격": "Espaciado",
+      "그림": "risco",
+      "나누기": "división",
+      "나라": "país",
+      "넷째": "cuarto",
+      "더하기": "suma",
+      "뜻": "significado",
+      "방향": "Enderezo",
+      "변수": "Variábeis",
+      "빼기": "resta",
+      "속도": "velocidade",
+      "수량": "cantidade",
+      "연결됨": "Conectado",
+      "웹": "Web",
+      "조각": "fragmento",
+      "종류": "tipo",
+      "주소범위": "Rango_de_enderezos",
+      "출력파일": "Ficheiro_de_saída",
+      "컴파일러": "Compilador",
+      "통신": "comunicación",
+      "플래그": "Bandeiras",
+      "환경": "Ambiente",
+      "후보": "candidato",
+      "가운데": "Medio",
+      "깊이": "Profundidade",
+      "나중에": "Máis_tarde",
+      "문맥": "Contexto",
+      "배포": "Distribución",
+      "새라이브러리": "Nova_biblioteca",
+      "새이름": "Novo_nome",
+      "소켓": "Socket",
+      "수정": "Modificar",
+      "아래": "Inferior",
+      "위": "Superior",
+      "음수": "Negativa",
+      "이후": "Despois",
+      "입력": "Entrada",
+      "입력줄": "Liña_de_entrada",
+      "자바": "Java",
+      "제한": "Límite",
+      "특수": "Especial",
+      "test_낱말": "test_palabra",
+      "test_언어": "test_Lingua",
+      "계속": "Continuar",
+      "뒤로": "Anterior"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가상기계": [
+      "máquina virtual",
+      "wikt/virtual machine"
+    ],
+    "가운데": [
+      "Medio",
+      "ui/libreoffice/afed4dae060b4504"
+    ],
+    "간격": [
+      "Espaciado",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "개발": [
+      "desenvolvemento",
+      "wikt/development"
+    ],
+    "거리": [
+      "distancia",
+      "wikt/distance",
+      {
+        "entry_language": "Galician",
+        "form": "distantia",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "경계": [
+      "fronteira",
+      "wikt/boundary"
+    ],
+    "계속": [
+      "Continuar",
+      "commonvoice/gl/pages/contribute/common.ftl#continue"
+    ],
+    "그림": [
+      "risco",
+      "wikt-native/Galician"
+    ],
+    "글쇠": [
+      "tecla",
+      "wikt/key"
+    ],
+    "글쇠판": [
+      "teclado",
+      "cldr/keyboard"
+    ],
+    "기계": [
+      "máquina",
+      "wikt/machine",
+      {
+        "entry_language": "Galician",
+        "form": "machina",
+        "language": "la",
+        "relation": "learned borrowing"
+      }
+    ],
+    "기호": [
+      "símbolo",
+      "wikt/symbol",
+      {
+        "entry_language": "Galician",
+        "form": "symbolum",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "깊이": [
+      "Profundidade",
+      "ui/libreoffice/dbef70447901f730"
+    ],
+    "까닭": [
+      "causa",
+      "wikt/cause",
+      {
+        "entry_language": "Galician",
+        "form": "causa",
+        "language": "la",
+        "relation": "learned borrowing"
+      }
+    ],
+    "나누기": [
+      "división",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "país",
+      "wikt-native/Galician",
+      {
+        "entry_language": "Galician",
+        "form": "pays",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "나중에": [
+      "Máis tarde",
+      "ui/libreoffice/fd798b6e034b7a70"
+    ],
+    "너비": [
+      "ancho",
+      "wd/P2049",
+      {
+        "entry_language_code": "gl",
+        "form": "amplus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "넷째": [
+      "cuarto",
+      "wikt-native/Galician",
+      {
+        "entry_language": "Galician",
+        "form": "quarto",
+        "language": "roa-opt",
+        "relation": "inherited"
+      }
+    ],
+    "높이": [
+      "altura",
+      "wd/P2048",
+      {
+        "entry_language": "Galician",
+        "form": "altura",
+        "language": "roa-opt",
+        "relation": "inherited"
+      }
+    ],
+    "다섯째": [
+      "quinto",
+      "wikt/fifth",
+      {
+        "entry_language": "Galician",
+        "form": "quintus",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "단추": [
+      "botón",
+      "wikt/button"
+    ],
+    "닫기": [
+      "Pechar",
+      "ui/gtk/5aed754f0aa692e2"
+    ],
+    "더하기": [
+      "suma",
+      "cldr/annotation-➕"
+    ],
+    "덧셈": [
+      "adición",
+      "wikt/addition"
+    ],
+    "도구": [
+      "Ferramentas",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "dous",
+      "wikt/two",
+      {
+        "entry_language": "Galician",
+        "form": "dous",
+        "language": "roa-opt",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "segundo",
+      "wikt/second"
+    ],
+    "뒤로": [
+      "Anterior",
+      "commonvoice/gl/pages/demo.ftl#card-button-back"
+    ],
+    "뜻": [
+      "significado",
+      "wikt-native/Galician",
+      {
+        "entry_language": "Galician",
+        "form": "significātus",
+        "language": "la",
+        "relation": "learned borrowing"
+      }
+    ],
+    "문맥": [
+      "Contexto",
+      "ui/libreoffice/26e52601a5874f73"
+    ],
+    "문서": [
+      "documentación",
+      "wikt/documentation"
+    ],
+    "밀리초": [
+      "milisegundo",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "Enderezo",
+      "ui/gtk/60041dd87409b06f",
+      {
+        "entry_language_code": "gl",
+        "form": "endereçar",
+        "language": "roa-opt",
+        "relation": "derived"
+      }
+    ],
+    "배포": [
+      "Distribución",
+      "ui/libreoffice/955a34cb783ae2f2"
+    ],
+    "변수": [
+      "Variábeis",
+      "ui/gnome-builder/2e4ccfc79b3aa5bd"
+    ],
+    "빼기": [
+      "resta",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "rectángulo",
+      "wikt/rectangle"
+    ],
+    "새라이브러리": [
+      "Nova biblioteca",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "Novo nome",
+      "ui/libreoffice/4db13c920910af6d"
+    ],
+    "색": [
+      "cor",
+      "wd/Q1075"
+    ],
+    "선택사항": [
+      "Opcións",
+      "ui/libreoffice/29c4cb07d8bf5f46"
+    ],
+    "설명": [
+      "Descrición",
+      "mw/listfiles_description",
+      {
+        "entry_language_code": "gl",
+        "form": "dēscrīptiō",
+        "language": "la",
+        "relation": "learned borrowing"
+      }
+    ],
+    "성공": [
+      "éxito",
+      "wikt/success"
+    ],
+    "셋째": [
+      "terceiro",
+      "wikt/third",
+      {
+        "entry_language": "Galician",
+        "form": "tertiārius",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "소켓": [
+      "Socket",
+      "ui/libreoffice/c195335caddc066e"
+    ],
+    "속도": [
+      "velocidade",
+      "wikt-native/Galician",
+      {
+        "entry_language": "Galician",
+        "form": "vēlōcitās",
+        "language": "la",
+        "relation": "learned borrowing"
+      }
+    ],
+    "수량": [
+      "cantidade",
+      "wikt-native/Galician",
+      {
+        "entry_language": "Galician",
+        "form": "quantitas",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "수정": [
+      "Modificar",
+      "ui/libreoffice/c9c4ca6370b242f4"
+    ],
+    "아래": [
+      "Inferior",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "연결": [
+      "Conectar",
+      "ui/gtk/4785f10a2c018e65"
+    ],
+    "연결됨": [
+      "Conectado",
+      "ui/gtk/f357a636d8d50424"
+    ],
+    "열기": [
+      "Abrir",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "예제": [
+      "exemplo",
+      "wikt/example",
+      {
+        "entry_language": "Galician",
+        "form": "exemplo",
+        "language": "roa-opt",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "esquerda",
+      "wikt/left"
+    ],
+    "웹": [
+      "Web",
+      "ui/gnome-builder/fc37207c12ba0519",
+      {
+        "entry_language_code": "gl",
+        "form": "web",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "위": [
+      "Superior",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "음수": [
+      "Negativa",
+      "ui/libreoffice/c2742fbd8c63866e"
+    ],
+    "이유": [
+      "razón",
+      "wikt/reason",
+      {
+        "entry_language": "Galician",
+        "form": "razon",
+        "language": "roa-opt",
+        "relation": "inherited"
+      }
+    ],
+    "이후": [
+      "Despois",
+      "ui/libreoffice/b47c51753ad55bac"
+    ],
+    "입력": [
+      "Entrada",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "입력줄": [
+      "Liña de entrada",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자료": [
+      "datos",
+      "wikt/data"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "Prefixo",
+      "mw/interwiki-prefix-label",
+      {
+        "entry_language_code": "gl",
+        "form": "praefixum",
+        "language": "la-lat",
+        "relation": "borrowed"
+      }
+    ],
+    "정수": [
+      "número enteiro",
+      "wd/Q12503"
+    ],
+    "제한": [
+      "Límite",
+      "ui/libreoffice/407d857343cd6c8e"
+    ],
+    "조각": [
+      "fragmento",
+      "wikt-native/Galician",
+      {
+        "entry_language": "Galician",
+        "form": "fragmentum",
+        "language": "la",
+        "relation": "learned borrowing"
+      }
+    ],
+    "조건": [
+      "condición",
+      "wikt-native/Galician",
+      {
+        "entry_language": "Galician",
+        "form": "condiçon",
+        "language": "roa-opt",
+        "relation": "inherited"
+      }
+    ],
+    "종류": [
+      "tipo",
+      "wikt-native/Galician",
+      {
+        "entry_language": "Galician",
+        "form": "typus",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "주소범위": [
+      "Rango de enderezos",
+      "ui/gnome-builder/4b263fde009f481f"
+    ],
+    "줄": [
+      "Liña",
+      "ui/gnome-builder/9fdd8e72d6da9130",
+      {
+        "entry_language_code": "gl",
+        "form": "linna",
+        "language": "roa-opt",
+        "relation": "inherited"
+      }
+    ],
+    "중지": [
+      "Deter",
+      "ui/gtk/6ffda5fd75fe43e2"
+    ],
+    "차이": [
+      "diferenza",
+      "wikt/difference"
+    ],
+    "창": [
+      "Xanela",
+      "ui/gtk/528cf8107333e52d",
+      {
+        "entry_language_code": "gl",
+        "form": "janella",
+        "language": "roa-opt",
+        "relation": "inherited"
+      }
+    ],
+    "첫째": [
+      "primeiro",
+      "wikt/first",
+      {
+        "entry_language": "Galician",
+        "form": "primeiro",
+        "language": "roa-opt",
+        "relation": "inherited"
+      }
+    ],
+    "최대": [
+      "máximo",
+      "wikt/maximum",
+      {
+        "entry_language_code": "gl",
+        "form": "maximus",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "최소": [
+      "mínimo",
+      "wikt/minimum",
+      {
+        "entry_language_code": "gl",
+        "form": "minimus",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "출력파일": [
+      "Ficheiro de saída",
+      "ui/glib/df7ac0f6ee5997a1"
+    ],
+    "컴파일러": [
+      "Compilador",
+      "ui/gnome-builder/d3cfd7d4cf197935"
+    ],
+    "터미널": [
+      "Terminal",
+      "ui/gnome-builder/e996a4f0adf18a4c"
+    ],
+    "통신": [
+      "comunicación",
+      "wikt-native/Galician",
+      {
+        "entry_language": "Galician",
+        "form": "communicatio",
+        "language": "la",
+        "relation": "learned borrowing"
+      }
+    ],
+    "특수": [
+      "Especial",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "판번호": [
+      "Versión",
+      "mw/version-software-version",
+      {
+        "entry_language_code": "gl",
+        "form": "versiō",
+        "language": "la",
+        "relation": "learned borrowing"
+      }
+    ],
+    "플래그": [
+      "Bandeiras",
+      "ui/gtk/c2bab480a2dd1121"
+    ],
+    "하나": [
+      "un",
+      "wikt/one",
+      {
+        "entry_language": "Galician",
+        "form": "un",
+        "language": "roa-opt",
+        "relation": "inherited"
+      }
+    ],
+    "하드웨어": [
+      "hardware",
+      "wikt/hardware"
+    ],
+    "한쌍": [
+      "par",
+      "wikt/pair"
+    ],
+    "화소": [
+      "píxel",
+      "cldr/graphics-pixel"
+    ],
+    "환경": [
+      "Ambiente",
+      "ui/gnome-builder/1f1229ebc81258ef"
+    ],
+    "활성": [
+      "Activo",
+      "ui/gtk/bf46653e269a7507",
+      {
+        "entry_language_code": "gl",
+        "form": "āctīvus",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "후보": [
+      "candidato",
+      "wikt-native/Galician",
+      {
+        "entry_language": "Galician",
+        "form": "candidātus",
+        "language": "la",
+        "relation": "derived"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/virtual machine": {
+      "url": "https://en.wiktionary.org/wiki/virtual%20machine#English"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/afed4dae060b4504": {
+      "component": "sc",
+      "context": "databaroptions|axis_pos",
+      "korean": "가운데",
+      "msgid": "Middle",
+      "roles": [
+        "가운데"
+      ]
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/boundary": {
+      "url": "https://en.wiktionary.org/wiki/boundary#English"
+    },
+    "commonvoice/gl/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/gl/pages/contribute/common.ftl"
+    },
+    "wikt-native/Galician/risco": {
+      "url": "https://en.wiktionary.org/wiki/risco#Galician",
+      "language": "gl"
+    },
+    "wikt/key": {
+      "url": "https://en.wiktionary.org/wiki/key#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "wikt/symbol": {
+      "url": "https://en.wiktionary.org/wiki/symbol#English"
+    },
+    "ui/libreoffice/dbef70447901f730": {
+      "component": "svx",
+      "context": "docking3deffects|depthft",
+      "korean": "깊이(_D)",
+      "msgid": "_Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "wikt-native/Galician/país": {
+      "url": "https://en.wiktionary.org/wiki/pa%C3%ADs#Galician",
+      "language": "gl"
+    },
+    "ui/libreoffice/fd798b6e034b7a70": {
+      "component": "dbaccess",
+      "context": "migrationwarndialog|later",
+      "korean": "나중에(_L)",
+      "msgid": "_Later",
+      "roles": [
+        "나중에"
+      ]
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt-native/Galician/cuarto": {
+      "url": "https://en.wiktionary.org/wiki/cuarto#Galician",
+      "language": "gl"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt/button": {
+      "url": "https://en.wiktionary.org/wiki/button#English"
+    },
+    "ui/gtk/5aed754f0aa692e2": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기",
+      "msgid": "Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "wikt/addition": {
+      "url": "https://en.wiktionary.org/wiki/addition#English"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/gl/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/gl/pages/demo.ftl"
+    },
+    "wikt-native/Galician/significado": {
+      "url": "https://en.wiktionary.org/wiki/significado#Galician",
+      "language": "gl"
+    },
+    "ui/libreoffice/26e52601a5874f73": {
+      "component": "cui",
+      "context": "optctlpage|numerals",
+      "korean": "문맥",
+      "msgid": "Context",
+      "roles": [
+        "문맥"
+      ]
+    },
+    "wikt/documentation": {
+      "url": "https://en.wiktionary.org/wiki/documentation#English"
+    },
+    "ui/gtk/60041dd87409b06f": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "ui/libreoffice/955a34cb783ae2f2": {
+      "component": "sc",
+      "context": "randomnumbergenerator|distribution-label",
+      "korean": "배포:",
+      "msgid": "Distribution:",
+      "roles": [
+        "배포"
+      ]
+    },
+    "ui/gnome-builder": {
+      "sha256": "4687b93c47cd1e33665a2dc503790b6213ee827872fc004d978d14bcbfa9b495",
+      "url": "https://download.gnome.org/sources/gnome-builder/47/gnome-builder-47.2.tar.xz"
+    },
+    "ui/gnome-builder/2e4ccfc79b3aa5bd": {
+      "component": "po",
+      "context": "",
+      "korean": "변수",
+      "msgid": "Variable",
+      "roles": [
+        "변수"
+      ]
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/4db13c920910af6d": {
+      "component": "sc",
+      "context": "movecopysheet|newNameLabel",
+      "korean": "새 이름(_N)",
+      "msgid": "New _name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/libreoffice/29c4cb07d8bf5f46": {
+      "component": "sfx2",
+      "context": "STR_GID_OPTIONS",
+      "korean": "선택사항",
+      "msgid": "Options",
+      "roles": [
+        "선택사항"
+      ]
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "ui/libreoffice/c195335caddc066e": {
+      "component": "dbaccess",
+      "context": "generalspecialjdbcdetailspage|socketLabel",
+      "korean": "소켓:",
+      "msgid": "Socket:",
+      "roles": [
+        "소켓"
+      ]
+    },
+    "wikt-native/Galician/velocidade": {
+      "url": "https://en.wiktionary.org/wiki/velocidade#Galician",
+      "language": "gl"
+    },
+    "wikt-native/Galician/cantidade": {
+      "url": "https://en.wiktionary.org/wiki/cantidade#Galician",
+      "language": "gl"
+    },
+    "ui/libreoffice/c9c4ca6370b242f4": {
+      "component": "svx",
+      "context": "chinesedictionary|modify",
+      "korean": "수정(_M)",
+      "msgid": "_Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/gtk/4785f10a2c018e65": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_N)",
+      "msgid": "Co_nnect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/gtk/f357a636d8d50424": {
+      "component": "po",
+      "context": "",
+      "korean": "연결됨",
+      "msgid": "Connected",
+      "roles": [
+        "연결됨"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt/example": {
+      "url": "https://en.wiktionary.org/wiki/example#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "ui/gnome-builder/fc37207c12ba0519": {
+      "component": "po",
+      "context": "",
+      "korean": "웹",
+      "msgid": "Web",
+      "roles": [
+        "웹"
+      ]
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/libreoffice/c2742fbd8c63866e": {
+      "component": "sfx2",
+      "context": "editdurationdialog|negative",
+      "korean": "음수(_N)",
+      "msgid": "_Negative",
+      "roles": [
+        "음수"
+      ]
+    },
+    "wikt/reason": {
+      "url": "https://en.wiktionary.org/wiki/reason#English"
+    },
+    "ui/libreoffice/b47c51753ad55bac": {
+      "component": "cui",
+      "context": "numberingoptionspage|suffixft",
+      "korean": "이후:",
+      "msgid": "After:",
+      "roles": [
+        "이후"
+      ]
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "wikt/data": {
+      "url": "https://en.wiktionary.org/wiki/data#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "ui/libreoffice/407d857343cd6c8e": {
+      "component": "dbaccess",
+      "context": "querypropertiesdialog|limit-label",
+      "korean": "제한:",
+      "msgid": "Limit:",
+      "roles": [
+        "제한"
+      ]
+    },
+    "wikt-native/Galician/fragmento": {
+      "url": "https://en.wiktionary.org/wiki/fragmento#Galician",
+      "language": "gl"
+    },
+    "wikt-native/Galician/condición": {
+      "url": "https://en.wiktionary.org/wiki/condici%C3%B3n#Galician",
+      "language": "gl"
+    },
+    "wikt-native/Galician/tipo": {
+      "url": "https://en.wiktionary.org/wiki/tipo#Galician",
+      "language": "gl"
+    },
+    "ui/gnome-builder/4b263fde009f481f": {
+      "component": "po",
+      "context": "",
+      "korean": "주소 범위",
+      "msgid": "Address Range",
+      "roles": [
+        "주소범위"
+      ]
+    },
+    "ui/gnome-builder/9fdd8e72d6da9130": {
+      "component": "po",
+      "context": "",
+      "korean": "줄",
+      "msgid": "Line",
+      "roles": [
+        "줄"
+      ]
+    },
+    "ui/gtk/6ffda5fd75fe43e2": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "wikt/difference": {
+      "url": "https://en.wiktionary.org/wiki/difference#English"
+    },
+    "ui/gtk/528cf8107333e52d": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "창",
+      "msgid": "Window",
+      "roles": [
+        "창"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wikt/maximum": {
+      "url": "https://en.wiktionary.org/wiki/maximum#English"
+    },
+    "wikt/minimum": {
+      "url": "https://en.wiktionary.org/wiki/minimum#English"
+    },
+    "ui/glib": {
+      "sha256": "05c2031f9bdf6b5aba7a06ca84f0b4aced28b19bf1b50c6ab25cc675277cbc3f",
+      "url": "https://download.gnome.org/sources/glib/2.82/glib-2.82.5.tar.xz"
+    },
+    "ui/glib/df7ac0f6ee5997a1": {
+      "component": "po",
+      "context": "",
+      "korean": "출력 파일",
+      "msgid": "Output file",
+      "roles": [
+        "출력파일"
+      ]
+    },
+    "ui/gnome-builder/d3cfd7d4cf197935": {
+      "component": "po",
+      "context": "",
+      "korean": "컴파일러",
+      "msgid": "Compiler",
+      "roles": [
+        "컴파일러"
+      ]
+    },
+    "ui/gnome-builder/e996a4f0adf18a4c": {
+      "component": "po",
+      "context": "",
+      "korean": "터미널",
+      "msgid": "Terminal",
+      "roles": [
+        "터미널"
+      ]
+    },
+    "wikt-native/Galician/comunicación": {
+      "url": "https://en.wiktionary.org/wiki/comunicaci%C3%B3n#Galician",
+      "language": "gl"
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "ui/gtk/c2bab480a2dd1121": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/hardware": {
+      "url": "https://en.wiktionary.org/wiki/hardware#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "ui/gnome-builder/1f1229ebc81258ef": {
+      "component": "po",
+      "context": "",
+      "korean": "환경",
+      "msgid": "Environment",
+      "roles": [
+        "환경"
+      ]
+    },
+    "ui/gtk/bf46653e269a7507": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "활성",
+      "msgid": "Active",
+      "roles": [
+        "활성"
+      ]
+    },
+    "wikt-native/Galician/candidato": {
+      "url": "https://en.wiktionary.org/wiki/candidato#Galician",
+      "language": "gl"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_palabra",
+      "subject_role": "단어",
+      "attestation": [
+        "palabra",
+        "wikt-native/Galician",
+        {
+          "entry_language": "Galician",
+          "form": "palavra",
+          "language": "roa-opt",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Galician/palabra": {
+          "url": "https://en.wiktionary.org/wiki/palabra#Galician",
+          "language": "gl"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Lingua",
+      "subject_role": "언어",
+      "attestation": [
+        "Lingua",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "gl",
+          "form": "lingua",
+          "language": "roa-opt",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

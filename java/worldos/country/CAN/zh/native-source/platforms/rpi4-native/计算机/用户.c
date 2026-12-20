@@ -446,7 +446,7 @@ static intptr_t 原生系统调用(用户帧 *文件条目) {
 }
 #include "Linux兼容性.inc"
 static intptr_t 系统调用(用户帧 *文件条目) {
-    network_poll();
+    审查网络();
     return Linux调用约定 ? Linux系统调用(文件条目) : 原生系统调用(文件条目);
 }
 static void 发回内核(用户帧 *文件条目, int 结果) {
@@ -581,3 +581,14 @@ uintptr_t 板用户有效性校验(void) {
         if (用户有效性校验ELF(无效可执行项列[序数索引].数据, 无效可执行项列[序数索引].大小) != 用户可执行文件错误) return 序数索引 + 1;
     return 0;
 }
+
+extern __typeof__(板用户Linux文件) board_user_linux_file __attribute__((alias("板用户Linux文件")));
+extern __typeof__(板用户控制) board_user_control __attribute__((alias("板用户控制")));
+extern __typeof__(板用户文件) board_user_file __attribute__((alias("板用户文件")));
+extern __typeof__(板用户有效性校验) board_user_validate __attribute__((alias("板用户有效性校验")));
+extern __typeof__(板用户运行) board_user_run __attribute__((alias("板用户运行")));
+extern __typeof__(板调用参数字节) board_args_byte __attribute__((alias("板调用参数字节")));
+extern __typeof__(板调用参数开始位置) board_args_begin __attribute__((alias("板调用参数开始位置")));
+extern __typeof__(用户异常) user_exception __attribute__((alias("用户异常")));
+extern __typeof__(用户有效性校验ELF) user_validate_elf __attribute__((alias("用户有效性校验ELF")));
+extern __typeof__(用户系统初始化操作) user_system_init __attribute__((alias("用户系统初始化操作")));

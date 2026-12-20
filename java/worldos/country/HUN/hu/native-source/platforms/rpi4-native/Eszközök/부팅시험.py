@@ -68,7 +68,7 @@ def Futtatás():
             for parancs_bájt, jelölő in [(b'c', b'C++ POSIX-KOR PASS')] * 20 + [(b't', b'TASK PASS')] * 3 + [
                     (b'e', b'ELF DEMO PASS')] * 20 + [(b'n', b'EL0 UDP LOOPBACK PASS')] * 12 + [
                     (b'u', b'USER PROTECTION PASS'),
-                    (b'f', '시험.txt'.encode('utf-8')), (b'i', b'Java subset + MicroPython; no full OpenJDK/CPython/Swing.')]:
+                    (b'f', 'Tesztek.txt'.encode('utf-8')), (b'i', b'Java subset + MicroPython; no full OpenJDK/CPython/Swing.')]:
                 Ofszet_ÉRTÉK = len(átirat)
                 Folyamat.stdin.write(parancs_bájt + b'\n')
                 Folyamat.stdin.flush()
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             felület('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             rajz_útvonal = kimenet / 'java-framebuffer'; rajz_útvonal.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(teendő_gyök / 'dist/jkoros-native-korean.jar'), '-d', str(rajz_útvonal), str(teendő_gyök / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(teendő_gyök / 'dist/jkoros-native-korean.jar'), '-d', str(rajz_útvonal), str(teendő_gyök / 'Tesztek/Java/화면시험.java')])
             feltölt_Files('화면시험.class', (rajz_útvonal / '화면시험.class').read_bytes())
-            felület('java 화면시험', ['화면 klip elutasít_ÉRTÉK', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            felület('java 화면시험', ['képernyő klip elutasít_ÉRTÉK', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             felület('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as kliens:
                 kliens.settimeout(10)

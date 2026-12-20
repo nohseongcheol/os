@@ -15,8 +15,8 @@ public final class izlazni_tok {
         } catch (java.io.IOException GREŠKA) { throw CONVERT_iznimka.U_I(GREŠKA); }
         catch (RuntimeException GREŠKA) { throw CONVERT_iznimka.Izvrši_naredba(GREŠKA); }
     }
-    public void Zapisuj(byte[] podaci, int Pokreni, int 길이) throws U_I_iznimka {
-        try { 표준흐름.write(podaci, Pokreni, 길이);
+    public void Zapisuj(byte[] podaci, int Pokreni, int duljina) throws U_I_iznimka {
+        try { 표준흐름.write(podaci, Pokreni, duljina);
         } catch (java.io.IOException GREŠKA) { throw CONVERT_iznimka.U_I(GREŠKA); }
         catch (RuntimeException GREŠKA) { throw CONVERT_iznimka.Izvrši_naredba(GREŠKA); }
     }

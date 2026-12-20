@@ -6,10 +6,10 @@ final class 예외변환 {
     private 예외변환() {}
     public static 입출력예외 оролт_гаралт(java.io.IOException Алдаа) {
         if (Алдаа instanceof 입출력예외) return (입출력예외)Алдаа;
-        if (Алдаа instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("통신 대기시간을 넘었습니다.");
+        if (Алдаа instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("Харилцаа 대기시간을 넘었습니다.");
         if (Алдаа instanceof java.net.UnknownHostException) return new 주소확인예외("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (Алдаа instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 багана_утга 수 없습니다.");
-        if (Алдаа instanceof java.net.SocketException) return new 통신예외("통신 Холбох 작업 гэмтэл_утга: " + Алдаа.getMessage());
+        if (Алдаа instanceof java.net.SocketException) return new 통신예외("Харилцаа Холбох 작업 гэмтэл_утга: " + Алдаа.getMessage());
         return new 입출력예외("оролт_гаралт 작업 гэмтэл_утга: " + Алдаа.getMessage());
     }
     public static RuntimeException Гүйцэтгэх_команд(RuntimeException Алдаа) {

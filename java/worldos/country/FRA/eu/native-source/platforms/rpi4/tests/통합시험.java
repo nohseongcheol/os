@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import Euskara.자바.*;
+import Euskara.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -38,16 +38,16 @@ public class 통합시험 {
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
         try (ServerSocket zerbitzari_balio = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> erantzun = 일꾼.submit(() -> {
-                try (Socket 소켓 = zerbitzari_balio.accept()) {
-                    BufferedReader Irakurri = new BufferedReader(new InputStreamReader(소켓.getInputStream()));
+                try (Socket Socket_a = zerbitzari_balio.accept()) {
+                    BufferedReader Irakurri = new BufferedReader(new InputStreamReader(Socket_a.getInputStream()));
                     String Marra;
                     while ((Marra = Irakurri.readLine()) != null && !Marra.isEmpty()) {}
                     byte[] testu_nagusi = 문자.부호화(Testua);
-                    소켓.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + testu_nagusi.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
-                    소켓.getOutputStream().write(testu_nagusi);
+                    Socket_a.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + testu_nagusi.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
+                    Socket_a.getOutputStream().write(testu_nagusi);
                 } catch (IOException errorea) { throw new UncheckedIOException(errorea); }
             });
-            egiaztatu(통신.HARTU_balio(URI.create("http://127.0.0.1:" + zerbitzari_balio.getLocalPort()), Duration.ofSeconds(30)).body().equals(Testua), "HTTP_TCP");
+            egiaztatu(Komunikazioa.HARTU_balio(URI.create("http://127.0.0.1:" + zerbitzari_balio.getLocalPort()), Duration.ofSeconds(30)).body().equals(Testua), "HTTP_TCP");
             erantzun.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         egiaztatu(new ProcessBuilder("/bin/echo", "prozesu_balio").start().waitFor() == 0, "PROCESS");
@@ -59,10 +59,10 @@ public class 통합시험 {
                 JTextArea testua_idazteko_eremu = new JTextArea(Testua);
                 testua_idazteko_eremu.setFont(letra_tipo_balio);
                 JFrame Leihoa = 화면.Leihoa("그래픽 baliozkotu", testua_idazteko_eremu, 800, 240);
-                BufferedImage 그림 = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
-                Graphics2D 붓 = 그림.createGraphics();
+                BufferedImage Marrazkia = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
+                Graphics2D 붓 = Marrazkia.createGraphics();
                 Leihoa.paint(붓); 붓.dispose();
-                try { javax.imageio.ImageIO.write(그림, "png", Path.of(System.getProperty("user.home"), "그래픽시험.png").toFile()); }
+                try { javax.imageio.ImageIO.write(Marrazkia, "png", Path.of(System.getProperty("user.home"), "그래픽시험.png").toFile()); }
                 catch (IOException errorea) { throw new UncheckedIOException(errorea); }
                 Leihoa.dispose();
                 egiaztatu(testua_idazteko_eremu.getText().equals(Testua), "SWING");

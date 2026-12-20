@@ -32,8 +32,8 @@ public final class 파일보존 {
     static int 보존본검사(int 보존본) {
         int BEGIN_seksie = 1 + 보존본 * 259;
         if (Berging_mobiel_verbinding.Lees(BEGIN_seksie) < 0 || Berging_mobiel_verbinding.ontleed_heelgetal(0) != 0x4a4b534e) return -1;
-        int 세대 = Berging_mobiel_verbinding.ontleed_heelgetal(4), 검사합 = Berging_mobiel_verbinding.ontleed_heelgetal(8);
-        if (세대 < 1 || Berging_mobiel_verbinding.ontleed_heelgetal(12) != (세대 ^ 검사합 ^ 0x4a4b534e)) return -1;
+        int 세대 = Berging_mobiel_verbinding.ontleed_heelgetal(4), kontrolesom = Berging_mobiel_verbinding.ontleed_heelgetal(8);
+        if (세대 < 1 || Berging_mobiel_verbinding.ontleed_heelgetal(12) != (세대 ^ kontrolesom ^ 0x4a4b534e)) return -1;
         int huts_lêer = 0x811c9dc5;
         for (int seksie_VALUE = 0; seksie_VALUE < 258; seksie_VALUE++) {
             if (Berging_mobiel_verbinding.Lees(BEGIN_seksie + 1 + seksie_VALUE) < 0) return -1;
@@ -43,7 +43,7 @@ public final class 파일보존 {
                 if (seksie_VALUE < 2) lêer_tabel[seksie_VALUE * 512 + gleuf_inskrywing] = VALUE;
             }
         }
-        return huts_lêer == 검사합 && tjek_tabel() ? 세대 : -1;
+        return huts_lêer == kontrolesom && tjek_tabel() ? 세대 : -1;
     }
     static int Lading(int 보존본) {
         int BEGIN_seksie = 1 + 보존본 * 259;
@@ -70,9 +70,9 @@ public final class 파일보존 {
             SMS_Terminaal.Skryf("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         Berging_mobiel_verbinding.사용가능 = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { SMS_Terminaal.Skryf("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int eerste = 보존본검사(0), tweede = 보존본검사(1);
+        if (eerste < 0 && tweede < 0) { SMS_Terminaal.Skryf("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = eerste >= tweede ? 0 : 1; 세대번호 = eerste >= tweede ? eerste : tweede;
         if (Lading(현재보존본) < 0) {
             SMS_Terminaal.Skryf("STORE read failed; halted to preserve files\n"); mobiel_VALUE.정지();
         }

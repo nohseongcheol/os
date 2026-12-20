@@ -31,12 +31,12 @@ static struct assh_session_s *සබැඳුම_e05f319b;
 static struct assh_channel_s *නාලිකාව_පිවිසුම;
 static int 듣는곳=-1,සමානයා_අගය=-1,인증됨,셸시작됨,විධානය_ටයිප්_කරන්න,නිමා_කරන්න_තත්වය=-1,닫을예정,ඇරඹුම_දොස,셸대기중;
 static uintptr_t 접속시각,재접속시각,닫는시각;
-static unsigned char 입력줄[8192],출력줄[65536];
+static unsigned char ආදාන_රේඛාව[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *말,unsigned අගය) {
     while(*말)보드글자쓰기(*말++);
-    char සංඛ්_යාංකය_අගය[12];unsigned 수=0;do{සංඛ්_යාංකය_අගය[수++]='0'+අගය%10;අගය/=10;}while(අගය);
-    while(수)보드글자쓰기(සංඛ්_යාංකය_අගය[--수]);보드글자쓰기(10);
+    char සංඛ්_යාංකය_අගය[12];unsigned අංක=0;do{සංඛ්_යාංකය_අගය[අංක++]='0'+අගය%10;අගය/=10;}while(අගය);
+    while(අංක)보드글자쓰기(සංඛ්_යාංකය_අගය[--අංක]);보드글자쓰기(10);
 }
 static assh_status_t පිළියෙල_කරන්න_මතකය(void *දත්ත,void **යොමුව,size_t ප්_රමාණය,enum assh_alloc_type_e 종류) {
     (void)දත්ත;(void)종류;
@@ -60,12 +60,12 @@ static void වසන්න_සබැඳුම(void) {
     if(සමානයා_අගය>=0)වසන්න_ජාලය(සමානයා_අගය);සමානයා_අගය=-1;විධානය_ටයිප්_කරන්න=0;නිමා_කරන්න_තත්වය=-1;닫을예정=0;
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
-int 원격입력넣기(const unsigned char *දත්ත,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=දත්ත[순번];return 수;
+int 원격입력넣기(const unsigned char *දත්ත,unsigned අංක) {
+    if(අංක>sizeof(ආදාන_රේඛාව)-입력수)return -11;
+    for(unsigned 순번=0;순번<අංක;순번++)ආදාන_රේඛාව[(입력앞+입력수++)%sizeof(ආදාන_රේඛාව)]=දත්ත[순번];return අංක;
 }
 int 원격입력(void) {
-    if(!입력수)return -1;int අනුලකුණ_අගය=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return අනුලකුණ_අගය;
+    if(!입력수)return -1;int අනුලකුණ_අගය=ආදාන_රේඛාව[입력앞];입력앞=(입력앞+1)%sizeof(ආදාන_රේඛාව);입력수--;return අනුලකුණ_අගය;
 }
 void 원격출력(unsigned char අනුලකුණ_අගය) {
     if(!셸시작됨||닫을예정)return;
@@ -137,7 +137,7 @@ static void 요청처리(struct assh_event_request_s *සිදුවීම) {
         for(unsigned 순번=0;순번<දිග_අගය;순번++)if(!විධානය[순번])return;
         විධානය_ටයිප්_කරන්න=1;
     }else if(!같은말(&සිදුවීම->type,"shell")||සිදුවීම->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<දිග_අගය+2)return;
+    if(sizeof(ආදාන_රේඛාව)-입력수<දිග_අගය+2)return;
     const unsigned char 지움=21,끝=13;
     원격입력넣기(&지움,1);if(දිග_අගය)원격입력넣기(විධානය,දිග_අගය);원격입력넣기(&끝,1);
     셸시작됨=1;සිදුවීම->reply=ASSH_CONNECTION_REPLY_SUCCESS;
@@ -146,37 +146,37 @@ static void 요청처리(struct assh_event_request_s *සිදුවීම) {
 void 원격살피기(void) {
     원격화면살피기();
     if(듣는곳<0)return;
-    uintptr_t 지금=보드밀리초();
-    if(සමානයා_අගය<0){if(지금<재접속시각)return;සමානයා_අගය=망연결받기(듣는곳);if(සමානයා_අගය<0)return;
-        접속시각=지금;assh_status_t දෝෂය=assh_session_create(සන්දර්භය_අගය,&සබැඳුම_e05f319b);
+    uintptr_t දැන්=보드밀리초();
+    if(සමානයා_අගය<0){if(දැන්<재접속시각)return;සමානයා_අගය=망연결받기(듣는곳);if(සමානයා_අගය<0)return;
+        접속시각=දැන්;assh_status_t දෝෂය=assh_session_create(සන්දර්භය_අගය,&සබැඳුම_e05f319b);
         if(දෝෂය){සබැඳුම_e05f319b=0;진단("SSH session error ",දෝෂය);වසන්න_සබැඳුම();return;}}
-    if((!인증됨&&지금-접속시각>30000)||닫을예정==2||(닫을예정&&지금>=닫는시각)){වසන්න_සබැඳුම();return;}
+    if((!인증됨&&දැන්-접속시각>30000)||닫을예정==2||(닫을예정&&දැන්>=닫는시각)){වසන්න_සබැඳුම();return;}
     if(නාලිකාව_පිවිසුම&&셸시작됨&&!닫을예정) {
-        if(출력수){size_t 수=sizeof(출력줄)-출력앞;if(수>출력수)수=출력수;if(수>2048)수=2048;
-            assh_status_t දෝෂය=assh_channel_data(නාලිකාව_පිවිසුම,출력줄+출력앞,&수);
-            if(!දෝෂය){출력앞=(출력앞+수)%sizeof(출력줄);출력수-=수;}
+        if(출력수){size_t අංක=sizeof(출력줄)-출력앞;if(අංක>출력수)අංක=출력수;if(අංක>2048)අංක=2048;
+            assh_status_t දෝෂය=assh_channel_data(නාලිකාව_පිවිසුම,출력줄+출력앞,&අංක);
+            if(!දෝෂය){출력앞=(출력앞+අංක)%sizeof(출력줄);출력수-=අංක;}
             else if(දෝෂය!=ASSH_NO_DATA){වසන්න_සබැඳුම();return;}
         }
         if(නිමා_කරන්න_තත්වය>=0&&!출력수){unsigned char තත්වය_අගය[4];assh_store_u32(තත්වය_අගය,(uint32_t)නිමා_කරන්න_තත්වය);
             if(assh_request(සබැඳුම_e05f319b,නාලිකාව_පිවිසුම,"exit-status",11,තත්වය_අගය,4,0)||assh_channel_eof(නාලිකාව_පිවිසුම)||assh_channel_close(නාලිකාව_පිවිසුම)) {වසන්න_සබැඳුම();return;}
-            닫을예정=1;닫는시각=지금+3000;
+            닫을예정=1;닫는시각=දැන්+3000;
         }
     }
     for(unsigned අනුක්_රමය_අගය=0;අනුක්_රමය_අගය<16;අනුක්_රමය_අගය++) {
         struct assh_event_s සිදුවීම;
-        if(!assh_event_get(සබැඳුම_e05f319b,&සිදුවීම,지금/1000)){වසන්න_සබැඳුම();return;}
+        if(!assh_event_get(සබැඳුම_e05f319b,&සිදුවීම,දැන්/1000)){වසන්න_සබැඳුම();return;}
         assh_status_t දෝෂය=ASSH_OK;int 쉬기=0,끊기=0;
         switch(සිදුවීම.id) {
         case ASSH_EVENT_READ: {
-            int 수=통신읽기(සමානයා_අගය,සිදුවීම.transport.read.buf.data,සිදුවීම.transport.read.buf.size);
-            if(수>0)සිදුවීම.transport.read.transferred=수;
-            else if(수==-11)쉬기=1;else 끊기=1;
+            int අංක=통신읽기(සමානයා_අගය,සිදුවීම.transport.read.buf.data,සිදුවීම.transport.read.buf.size);
+            if(අංක>0)සිදුවීම.transport.read.transferred=අංක;
+            else if(අංක==-11)쉬기=1;else 끊기=1;
             break;
         }
         case ASSH_EVENT_WRITE: {
-            int 수=통신쓰기(සමානයා_අගය,සිදුවීම.transport.write.buf.data,සිදුවීම.transport.write.buf.size);
-            if(수>0)සිදුවීම.transport.write.transferred=수;
-            else if(수==-11)쉬기=1;else 끊기=1;
+            int අංක=통신쓰기(සමානයා_අගය,සිදුවීම.transport.write.buf.data,සිදුවීම.transport.write.buf.size);
+            if(අංක>0)සිදුවීම.transport.write.transferred=අංක;
+            else if(අංක==-11)쉬기=1;else 끊기=1;
             break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_METHODS:
@@ -203,15 +203,15 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *දත්ත=&සිදුවීම.connection.channel_data;
             if(!셸시작됨||දත්ත->ch!=නාලිකාව_පිවිසුම||දත්ත->ext){끊기=1;break;}
-            unsigned 수=දත්ත->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
-            for(unsigned 순번=0;순번<수;순번++)if(දත්ත->data.data[순번]==4){නිමා_කරන්න_තත්වය=0;수=순번;දත්ත->transferred=දත්ත->data.size;break;}
-            원격입력넣기(දත්ත->data.data,수);if(!දත්ත->transferred)දත්ත->transferred=수;
-            if(!수&&නිමා_කරන්න_තත්වය<0)쉬기=1;
+            unsigned අංක=දත්ත->data.size;if(අංක>sizeof(ආදාන_රේඛාව)-입력수)අංක=sizeof(ආදාන_රේඛාව)-입력수;
+            for(unsigned 순번=0;순번<අංක;순번++)if(දත්ත->data.data[순번]==4){නිමා_කරන්න_තත්වය=0;අංක=순번;දත්ත->transferred=දත්ත->data.size;break;}
+            원격입력넣기(දත්ත->data.data,අංක);if(!දත්ත->transferred)දත්ත->transferred=අංක;
+            if(!අංක&&නිමා_කරන්න_තත්වය<0)쉬기=1;
             break;
         }
         case ASSH_EVENT_CHANNEL_EOF: break; /* stdin EOF does not close stdout. */
         case ASSH_EVENT_CHANNEL_CLOSE:
-        case ASSH_EVENT_CHANNEL_ABORT: නාලිකාව_පිවිසුම=0;셸시작됨=0;닫을예정=1;닫는시각=지금+1000;break;
+        case ASSH_EVENT_CHANNEL_ABORT: නාලිකාව_පිවිසුම=0;셸시작됨=0;닫을예정=1;닫는시각=දැන්+1000;break;
         case ASSH_EVENT_SESSION_ERROR: 인증됨=셸시작됨=0;진단("SSH error ",සිදුවීම.session.error.code);끊기=1;break;
         case ASSH_EVENT_DISCONNECT: 끊기=1;break;
         default: break;

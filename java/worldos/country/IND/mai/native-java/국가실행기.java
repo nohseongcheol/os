@@ -5,7 +5,7 @@ import java.nio.file.*;
 import java.security.MessageDigest;
 import java.util.*;
 
-/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */
+/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java उपकरण. */
 public final class 국가실행기 {
     static final class 자료해석기 {
         final String श्रोोत; int स्थिति;
@@ -14,77 +14,77 @@ public final class 국가실행기 {
         Object पढ़ू() {
             빈칸(); char 글자 = श्रोोत.charAt(स्थिति++);
             if (글자 == '{') {
-                Map<String,Object> 결과 = new LinkedHashMap<>(); 빈칸();
-                if (श्रोोत.charAt(स्थिति) == '}') { स्थिति++; return 결과; }
+                Map<String,Object> नतीजा = new LinkedHashMap<>(); 빈칸();
+                if (श्रोोत.charAt(स्थिति) == '}') { स्थिति++; return नतीजा; }
                 while (true) {
                     String नाम = (String)पढ़ू(); 빈칸(); if (श्रोोत.charAt(स्थिति++) != ':') throw new IllegalArgumentException("자료 구분 त्रुटि");
-                    결과.put(नाम, पढ़ू()); 빈칸(); char 구분 = श्रोोत.charAt(स्थिति++);
-                    if (구분 == '}') return 결과; if (구분 != ',') throw new IllegalArgumentException("자료 구분 त्रुटि");
+                    नतीजा.put(नाम, पढ़ू()); 빈칸(); char 구분 = श्रोोत.charAt(स्थिति++);
+                    if (구분 == '}') return नतीजा; if (구분 != ',') throw new IllegalArgumentException("자료 구분 त्रुटि");
                 }
             }
             if (글자 == '[') {
-                List<Object> 결과 = new ArrayList<>(); 빈칸();
-                if (श्रोोत.charAt(स्थिति) == ']') { स्थिति++; return 결과; }
+                List<Object> नतीजा = new ArrayList<>(); 빈칸();
+                if (श्रोोत.charAt(स्थिति) == ']') { स्थिति++; return नतीजा; }
                 while (true) {
-                    결과.add(पढ़ू()); 빈칸(); char 구분 = श्रोोत.charAt(स्थिति++);
-                    if (구분 == ']') return 결과; if (구분 != ',') throw new IllegalArgumentException("자료 구분 त्रुटि");
+                    नतीजा.add(पढ़ू()); 빈칸(); char 구분 = श्रोोत.charAt(स्थिति++);
+                    if (구분 == ']') return नतीजा; if (구분 != ',') throw new IllegalArgumentException("자료 구분 त्रुटि");
                 }
             }
             if (글자 == '"') {
-                StringBuilder 결과 = new StringBuilder();
+                StringBuilder नतीजा = new StringBuilder();
                 while (true) {
-                    char 다음 = श्रोोत.charAt(स्थिति++); if (다음 == '"') return 결과.toString();
+                    char 다음 = श्रोोत.charAt(स्थिति++); if (다음 == '"') return नतीजा.toString();
                     if (다음 == '\\') {
                         다음 = श्रोोत.charAt(स्थिति++);
-                        if (다음 == 'u') { 결과.append((char)Integer.parseInt(श्रोोत.substring(स्थिति, स्थिति + 4),16)); स्थिति += 4; continue; }
+                        if (다음 == 'u') { नतीजा.append((char)Integer.parseInt(श्रोोत.substring(स्थिति, स्थिति + 4),16)); स्थिति += 4; continue; }
                         if (다음 == 'n') 다음 = '\n'; else if (다음 == 'r') 다음 = '\r'; else if (다음 == 't') 다음 = '\t';
                         else if (다음 == 'b') 다음 = '\b'; else if (다음 == 'f') 다음 = '\f';
                         else if (다음 != '"' && 다음 != '\\' && 다음 != '/') throw new IllegalArgumentException("문자 이스케이프 त्रुटि");
                     }
-                    결과.append(다음);
+                    नतीजा.append(다음);
                 }
             }
             int चलाबू = स्थिति - 1;
             while (स्थिति < श्रोोत.length() && ",]} \t\r\n".indexOf(श्रोोत.charAt(स्थिति)) < 0) स्थिति++;
-            String 값 = श्रोोत.substring(चलाबू, स्थिति);
-            if (값.equals("true")) return Boolean.TRUE; if (값.equals("false")) return Boolean.FALSE; if (값.equals("null")) return null;
-            return Double.valueOf(값);
+            String मूल्य = श्रोोत.substring(चलाबू, स्थिति);
+            if (मूल्य.equals("true")) return Boolean.TRUE; if (मूल्य.equals("false")) return Boolean.FALSE; if (मूल्य.equals("null")) return null;
+            return Double.valueOf(मूल्य);
         }
     }
     static String 해시(Path पथ) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] 자료 = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(पथ)) { for (int 길이; (길이 = 입력.read(자료)) >= 0;) 계산.update(자료,0,길이); }
+        try (InputStream इनपुट = Files.newInputStream(पथ)) { for (int लंबाई; (लंबाई = इनपुट.read(자료)) >= 0;) 계산.update(자료,0,लंबाई); }
         return 해시글(계산.digest());
     }
     static String 해시글(byte[] 자료) {
-        StringBuilder पाठ = new StringBuilder(); for (byte 값 : 자료) पाठ.append(String.format(Locale.ROOT,"%02x",값 & 255)); return पाठ.toString();
+        StringBuilder पाठ = new StringBuilder(); for (byte मूल्य : 자료) पाठ.append(String.format(Locale.ROOT,"%02x",मूल्य & 255)); return पाठ.toString();
     }
     static Path 내부경로(Path 기준, String नाम) {
-        Path 결과 = 기준.resolve(नाम).normalize();
-        if (नाम.isEmpty() || Paths.get(नाम).isAbsolute() || !결과.startsWith(기준) || नाम.indexOf('\\') >= 0)
+        Path नतीजा = 기준.resolve(नाम).normalize();
+        if (नाम.isEmpty() || Paths.get(नाम).isAbsolute() || !नतीजा.startsWith(기준) || नाम.indexOf('\\') >= 0)
             throw new IllegalArgumentException("범위를 벗어난 पथ: " + नाम);
         for (Path 부분 : Paths.get(नाम)) if (부분.toString().equals("..")) throw new IllegalArgumentException("상위 पथ 금지: " + नाम);
-        for (Path 현재 = 결과; 현재 != null && 현재.startsWith(기준); 현재 = 현재.getParent())
+        for (Path 현재 = नतीजा; 현재 != null && 현재.startsWith(기준); 현재 = 현재.getParent())
             if (Files.isSymbolicLink(현재)) throw new IllegalArgumentException("의존성 경로의 링크 금지: " + नाम);
-        return 결과;
+        return नतीजा;
     }
     static String 명령출력(List<String> कमांड) throws Exception {
         Process 과정 = new ProcessBuilder(कमांड).redirectError(ProcessBuilder.Redirect.INHERIT).start();
-        String 결과 = new String(과정.getInputStream().readAllBytes(),StandardCharsets.UTF_8);
-        if (과정.waitFor() != 0) throw new IOException("कमांड 실패: " + कमांड.get(0)); return 결과;
+        String नतीजा = new String(과정.getInputStream().readAllBytes(),StandardCharsets.UTF_8);
+        if (과정.waitFor() != 0) throw new IOException("कमांड 실패: " + कमांड.get(0)); return नतीजा;
     }
     static void 풀기(Path 압축, Path 목적) throws Exception {
         for (String नाम : 명령출력(Arrays.asList("tar","-tzf",압축.toString())).split("\n")) 내부경로(목적, नाम);
         for (String 줄 : 명령출력(Arrays.asList("tar","-tvzf",압축.toString())).split("\n"))
-            if (!줄.isEmpty() && 줄.charAt(0) != '-' && 줄.charAt(0) != 'd') throw new IOException("외부 링크 또는 특수 파일을 포함한 의존성");
+            if (!줄.isEmpty() && 줄.charAt(0) != '-' && 줄.charAt(0) != 'd') throw new IOException("외부 링크 또는 विशेष 파일을 포함한 의존성");
         Files.createDirectories(목적);
         int 상태 = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",압축.toString(),"-C",목적.toString()).inheritIO().start().waitFor();
         if (상태 != 0) throw new IOException("의존성 압축 해제 실패");
     }
-    static void 호출(Path 작업경로, Path 도구, List<String> आर्गुमेंट्स, Map<String,String> 환경) throws Exception {
-        List<String> कमांड = new ArrayList<>(Arrays.asList("python3", 도구.toString())); कमांड.addAll(आर्गुमेंट्स);
+    static void 호출(Path 작업경로, Path उपकरण, List<String> आर्गुमेंट्स, Map<String,String> 환경) throws Exception {
+        List<String> कमांड = new ArrayList<>(Arrays.asList("python3", उपकरण.toString())); कमांड.addAll(आर्गुमेंट्स);
         ProcessBuilder 실행 = new ProcessBuilder(कमांड).directory(작업경로.toFile()).inheritIO(); 실행.environment().putAll(환경);
-        int 상태 = 실행.start().waitFor(); if (상태 != 0) throw new IOException("도구 실패: " + 도구 + " (" + 상태 + ")");
+        int 상태 = 실행.start().waitFor(); if (상태 != 0) throw new IOException("उपकरण 실패: " + उपकरण + " (" + 상태 + ")");
     }
     @SuppressWarnings("unchecked")
     public static void main(String[] आर्गुमेंट्स) throws Exception {

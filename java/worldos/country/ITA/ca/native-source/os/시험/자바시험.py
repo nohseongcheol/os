@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 Executa_ordre, error_VALOR/recurs_VALOR 경계 시험."""
+"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 Executa_ordre, error_VALOR/recurs_VALOR frontera 시험."""
 import argparse
 import hashlib
 import json
@@ -258,7 +258,7 @@ def 적재시험():
 if __name__ == '__main__':
     analitzar_VALOR = argparse.ArgumentParser()
     analitzar_VALOR.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
-    인수 = analitzar_VALOR.parse_args()
-    RESULTAT = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
+    argument = analitzar_VALOR.parse_args()
+    RESULTAT = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if argument.boot == 'both' else (argument.boot,))}
     RESULTAT['import'] = 적재시험()
     (Posició / 'build/자바시험.json').write_text(json.dumps(RESULTAT, ensure_ascii=False, indent=2) + '\n')

@@ -11,3 +11,5 @@ int úsáideoir_Start(int 전달값) {
 }
 void *memset(void *sonraí_suíomh, int VALUE, size_t iontráil_COUNT) { unsigned char *sprioc_sonraí = sonraí_suíomh; while (iontráil_COUNT--) *sprioc_sonraí++ = VALUE; return sonraí_suíomh; }
 void *memcpy(void *sprioc_sonraí, const void *teaghrán_sonraí, size_t iontráil_COUNT) { unsigned char *첫째값 = sprioc_sonraí; const unsigned char *SECOND_VALUE = teaghrán_sonraí; while (iontráil_COUNT--) *첫째값++ = *SECOND_VALUE++; return sprioc_sonraí; }
+
+extern __typeof__(úsáideoir_Start) user_start __attribute__((alias("úsáideoir_Start")));

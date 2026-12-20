@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define bula_faele open
-#define tlhama_faele creat
-#define 파일자료읽기 read
-#define kwala_faele_tshedimosetso write
-#define tswala_faele close
-#define batla_faele lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define tlosa_faele_tsenyo_leina unlink
-#define sete_faele_boleele ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int bula_faele(const char *faele_tsenyo_leina, int bula_Diseting, ...);
+int tlhama_faele(const char *faele_tsenyo_leina, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *tshedimosetso, size_t 바이트수);
+ssize_t kwala_faele_tshedimosetso(int 파일서술자, const void *tshedimosetso, size_t 바이트수);
+int tswala_faele(int 파일서술자);
+off_t batla_faele(int 파일서술자, off_t Baya_ka_Tekatekanyo_Boleng, int 기준);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int tlosa_faele_tsenyo_leina(const char *faele_tsenyo_leina);
+int sete_faele_boleele(int 파일서술자, off_t 바이트수);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *kemo_Boleng);
+int 파일서술자제어(int 파일서술자, int Taelo, ...);
+#ifdef __cplusplus
+}
+#endif
 #define puiso_fela_Boleng O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define buisa_kwala O_RDWR

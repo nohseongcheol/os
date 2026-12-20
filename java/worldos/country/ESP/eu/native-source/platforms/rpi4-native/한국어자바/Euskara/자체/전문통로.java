@@ -5,7 +5,7 @@ package Euskara.자체;
 public final class 전문통로 {
     private final java.net.DatagramSocket 표준종단;
     private 전문통로(int ataka_zenbaki) throws S_I_salbuespen {
-        try { 표준종단 = 통신.Ireki(ataka_zenbaki);
+        try { 표준종단 = Komunikazioa.Ireki(ataka_zenbaki);
         } catch (java.io.IOException errorea) { throw BIHURTU_salbuespen.S_I(errorea); }
         catch (RuntimeException errorea) { throw BIHURTU_salbuespen.exekutatu_komando(errorea); }
     }
@@ -15,21 +15,21 @@ public final class 전문통로 {
         catch (RuntimeException errorea) { throw BIHURTU_salbuespen.exekutatu_komando(errorea); }
     }
     public void bidali(String helbide, int ataka_zenbaki, String datuak) throws S_I_salbuespen {
-        try { 통신.bidali(표준종단, helbide, ataka_zenbaki, datuak);
+        try { Komunikazioa.bidali(표준종단, helbide, ataka_zenbaki, datuak);
         } catch (java.io.IOException errorea) { throw BIHURTU_salbuespen.S_I(errorea); }
         catch (RuntimeException errorea) { throw BIHURTU_salbuespen.exekutatu_komando(errorea); }
     }
     public String 받기() throws S_I_salbuespen {
-        try { return 통신.받기(표준종단);
+        try { return Komunikazioa.받기(표준종단);
         } catch (java.io.IOException errorea) { throw BIHURTU_salbuespen.S_I(errorea); }
         catch (RuntimeException errorea) { throw BIHURTU_salbuespen.exekutatu_komando(errorea); }
     }
-    public void DENBORA_MUGA(int 밀리초) throws S_I_salbuespen {
-        try { 통신.DENBORA_MUGA(표준종단, 밀리초);
+    public void DENBORA_MUGA(int milisegundo) throws S_I_salbuespen {
+        try { Komunikazioa.DENBORA_MUGA(표준종단, milisegundo);
         } catch (java.io.IOException errorea) { throw BIHURTU_salbuespen.S_I(errorea); }
         catch (RuntimeException errorea) { throw BIHURTU_salbuespen.exekutatu_komando(errorea); }
     }
     public int ataka_zenbaki() { return 표준종단.getLocalPort(); }
     public boolean 닫힘() { return 표준종단.isClosed(); }
-    public void Itxi() { 통신.Itxi(표준종단); }
+    public void Itxi() { Komunikazioa.Itxi(표준종단); }
 }

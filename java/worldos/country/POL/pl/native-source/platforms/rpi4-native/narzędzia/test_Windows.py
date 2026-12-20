@@ -34,7 +34,7 @@ def Uruchom_2():
             기다리기(b'jkoros-native> ',0)
             powłoka('terminal');uchwyt_konkurs(.3)
             powłoka('mkdir first; cd first; export NAME=one')
-            wysłać('vi 첫째.py\n'.encode(),b'NORMAL')
+            wysłać('vi pierwszy.py\n'.encode(),b'NORMAL')
             wysłać('i값 = 21\nprint(WARTOŚĆ * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             Koniec_przesunąć=time.monotonic()+3
@@ -42,22 +42,22 @@ def Uruchom_2():
             wysłać(skrót_WARTOŚĆ(1),b'TERMINAL FOCUS 2');uchwyt_konkurs(.2)
             assert b'/\r\n' in powłoka('pwd')
             powłoka('export NAME=two')
-            wysłać('vi 둘째.txt\n'.encode(),b'NORMAL')
+            wysłać('vi drugi.txt\n'.encode(),b'NORMAL')
             wysłać('i두 번째 Okno\n'.encode(),b'INSERT')
             wysłać(klikać_przycisk(180,12),b'TERMINAL FOCUS 1');uchwyt_konkurs(.2)
             polecenie_tryb();wysłać(b':wq\r')
             assert b'one:/first' in powłoka('echo "$NAME:$PWD"')
-            assert 'WARTOŚĆ = 21\r\nprint(WARTOŚĆ * 2)'.encode() in powłoka('cat 첫째.py')
-            WYNIK=powłoka('python 첫째.py');assert b'42\r\n' in WYNIK,WYNIK
+            assert 'WARTOŚĆ = 21\r\nprint(WARTOŚĆ * 2)'.encode() in powłoka('cat pierwszy.py')
+            WYNIK=powłoka('python pierwszy.py');assert b'42\r\n' in WYNIK,WYNIK
             # Close the first shell with its actual title-bar X; second editor resumes.
             wysłać(klikać_przycisk(560,63),b'TERMINAL FOCUS 2');uchwyt_konkurs(.2)
             polecenie_tryb();wysłać(b':wq\r')
             assert b'two:/' in powłoka('echo "$NAME:$PWD"')
-            assert '두 번째 Okno'.encode() in powłoka('cat 둘째.txt')
+            assert '두 번째 Okno'.encode() in powłoka('cat drugi.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            wysłać('vi 둘째.txt\n'.encode(),b'NORMAL');wysłać(b'xu',b'NORMAL')
+            wysłać('vi drugi.txt\n'.encode(),b'NORMAL');wysłać(b'xu',b'NORMAL')
             wysłać(b'iX',b'INSERT');polecenie_tryb();wysłać(b':q\r',b'Unsaved')
-            wysłać(b':q!\r');assert '두 번째 Okno'.encode() in powłoka('cat 둘째.txt')
+            wysłać(b':q!\r');assert '두 번째 Okno'.encode() in powłoka('cat drugi.txt')
             wysłać(skrót_WARTOŚĆ(1),b'TERMINAL FOCUS 1');uchwyt_konkurs(.2)
             wysłać(skrót_WARTOŚĆ(1),b'TERMINAL FOCUS 3');uchwyt_konkurs(.2)
             wysłać(skrót_WARTOŚĆ(1),b'TERMINAL FOCUS 4');uchwyt_konkurs(.2)

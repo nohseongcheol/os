@@ -84,7 +84,7 @@ def Kör():
             text = Shell('./인사.jar 세상')
             assert 'JAR köra_kommando: 세상' in text and 'exit 0' in text, text
             validering_Rapport['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct data { int nummer; double 비율; };\nint SUM_värde(int n) { return n ? n + SUM_värde(n-1) : 0; }\nint main(void) { struct data värde = {SUM_värde(10), 1.25}; if (värde.nummer != 55 || värde.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = skapa_fil("cc.txt", läsa_skriva | 없으면만들기 | trimma_Innehåll, 0600); if (문서 < 0) return 1; skriva_fil_data(문서, 인사, sizeof(인사)-1); Stäng_fil(문서); skriva_fil_data(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct data { int nummer; double 비율; };\nint SUM_värde(int n) { return n ? n + SUM_värde(n-1) : 0; }\nint main(void) { struct data värde = {SUM_värde(10), 1.25}; if (värde.nummer != 55 || värde.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int Dokumentation = skapa_fil("cc.txt", läsa_skriva | 없으면만들기 | trimma_Innehåll, 0600); if (Dokumentation < 0) return 1; skriva_fil_data(Dokumentation, 인사, sizeof(인사)-1); Stäng_fil(Dokumentation); skriva_fil_data(1, 인사, sizeof(인사)-1); return 0; }\n'
             filöverföring_kontakt.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             text = Shell('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in text and 'exit 0' in text, text
             text = Shell('run 한글.elf'); assert 'CC NATIVE PASS' in text and 'exit 0' in text, text

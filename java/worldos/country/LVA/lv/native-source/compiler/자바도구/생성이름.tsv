@@ -4,7 +4,7 @@ heap_used	kaudze_patēriņš
 new_array	piešķirt_ARRAY
 checked	čeks_ARRAY_INDEX
 length	길이얻기
-divide	나누기
+divide	dalīt
 remainder	나머지여부
 arithmetic_shift	부호유지옮기기
 count	krājums_COUNT

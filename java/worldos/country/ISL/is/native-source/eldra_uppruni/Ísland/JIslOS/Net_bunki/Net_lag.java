@@ -16,8 +16,8 @@ public final class Net_lag {
     private final Map<Integer, 자료처리기> 사용자자료단위처리기 = new HashMap<Integer, 자료처리기>();
     private final Map<Integer, 자료처리기> 전송제어처리기 = new HashMap<Integer, 자료처리기>();
 
-    public void skrá_Ethernet(int 종류, 자료처리기 처리기) {
-        이더넷처리기.put(Integer.valueOf(종류 & 0xffff), 처리기);
+    public void skrá_Ethernet(int stíll, 자료처리기 처리기) {
+        이더넷처리기.put(Integer.valueOf(stíll & 0xffff), 처리기);
     }
 
     public void skrá_IP(int samningsvirði, 자료처리기 처리기) {
@@ -36,13 +36,13 @@ public final class Net_lag {
         if (!Net_Verkfæri.upplýsingatækni_Ethernet_ramma(ramma_INDEX)) {
             return false;
         }
-        int 종류 = Net_Verkfæri.Ethernet_UPPER_samskiptaregla(ramma_INDEX);
-        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(종류));
+        int stíll = Net_Verkfæri.Ethernet_UPPER_samskiptaregla(ramma_INDEX);
+        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(stíll));
         if (직접처리기 != null) {
             직접처리기.Ferli_VALUE_færsla(ramma_INDEX, 14, ramma_INDEX.length - 14);
             return true;
         }
-        return 종류 == 0x0800 && 상호통신망받기(ramma_INDEX, 14);
+        return stíll == 0x0800 && 상호통신망받기(ramma_INDEX, 14);
     }
 
     private boolean 상호통신망받기(byte[] gögn, int Keyra_2) {

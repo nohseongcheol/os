@@ -25,7 +25,7 @@ def செயல்படுத்துக():
     பார்சர்_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     பார்சர்_48ee4b1b.add_argument('--resolution', choices=('640x480', '1280x720', '1920x1080'), default='640x480', help='SD 부팅 HDMI/프레임버퍼 அளவு')
     தெளிவுத்திறன்_மதிப்பு = பார்சர்_48ee4b1b.parse_args().resolution
-    너비, 높이 = map(int, தெளிவுத்திறன்_மதிப்பு.split('x'))
+    அகலம், உயரம் = map(int, தெளிவுத்திறன்_மதிப்பு.split('x'))
     화면무리, 화면방식 = {'640x480': (2, 4), '1280x720': (1, 4), '1920x1080': (1, 16)}[தெளிவுத்திறன்_மதிப்பு]
     기초제어프로그램 = திட்டப்பணி_மூலம் / 'vendor/pi4-firmware.tar.gz'
     예상결과 = 기초제어프로그램.with_name(기초제어프로그램.name + '.sha256')
@@ -55,7 +55,7 @@ def செயல்படுத்துக():
         shutil.copyfile(str(திட்டப்பணி_மூலம் / 'build/kernel8.img'), str(부팅경로 / 'kernel8.img'))
         அமைப்புகள் = (திட்டப்பணி_மூலம் / '부팅/config.txt').read_text()
         அமைப்புகள் = அமைப்புகள்.replace('hdmi_group=2', 'hdmi_group=' + str(화면무리)).replace('hdmi_mode=4', 'hdmi_mode=' + str(화면방식))
-        அமைப்புகள் = அமைப்புகள்.replace('framebuffer_width=640', 'framebuffer_width=' + str(너비)).replace('framebuffer_height=480', 'framebuffer_height=' + str(높이))
+        அமைப்புகள் = அமைப்புகள்.replace('framebuffer_width=640', 'framebuffer_width=' + str(அகலம்)).replace('framebuffer_height=480', 'framebuffer_height=' + str(உயரம்))
         (부팅경로 / 'config.txt').write_text(அமைப்புகள்)
         shutil.copyfile(str(உரிமம்), str(부팅경로 / 'LICENCE.broadcom'))
         shutil.copyfile(str(திட்டப்பணி_மூலம் / 'vendor/LICENSE.micropython'), str(부팅경로 / 'LICENSE.micropython'))
@@ -120,7 +120,7 @@ def செயல்படுத்துக():
                     'gui': 'four resizable terminal windows and native Swing subset peers',
                     'terminal_resize': 'hover corner; hold left mouse button and drag; live shell/vi grid',
                     'java_gui_example': '/example/java/창예제.java; run: java 창예제',
-                    'framebuffer_resolution': [너비, 높이], 'framebuffer_format': 'RGB32',
+                    'framebuffer_resolution': [அகலம், உயரம்], 'framebuffer_format': 'RGB32',
                     'vi': 'EL0 vi command subset', 'cooperative_user_sessions': 4, 'full_swing': False,
                     'shell': 'directories, scripts, variables, sequential 16 KiB pipes, redirects',
                     'qemu_input': 'host VNC-to-UART bridge', 'native_usb_input': False,

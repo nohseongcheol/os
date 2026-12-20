@@ -54,8 +54,8 @@ def Rith_2():
         with traschóiritheoir_TYPE(uimhir_phoirt,taifead=True,aoi_ADDRESS=ipTestText('10.0.2.20'),óstach_ADDRESS='127.0.0.2') as traschóiritheoir_VALUE:
             Próiseas_VALUE=subprocess.Popen(Ordú()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(rialú_cosán)]+traschóiritheoir_VALUE.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             CHOOSE_mír=selectors.DefaultSelector();CHOOSE_mír.register(Próiseas_VALUE.stdout,selectors.EVENT_READ)
-            def 받기(seó_VALUE,Rith_2=0,제한=45):
-                끝=time.monotonic()+제한
+            def 받기(seó_VALUE,Rith_2=0,Teorainn=45):
+                끝=time.monotonic()+Teorainn
                 while seó_VALUE not in LOG_ró[Rith_2:]:
                     if time.monotonic()>끝 or Próiseas_VALUE.poll() is not None:raise AssertionError('Missing '+repr(seó_VALUE)+'\n'+LOG_ró[Rith_2:].decode('utf-8','replace'))
                     for eochair_VALUE,_ in CHOOSE_mír.select(.1):

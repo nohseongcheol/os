@@ -23,14 +23,14 @@ oma ARM64 커널만 개발한다면 `--profile native`로 GUI/Linux Suorita_kome
 생략할 numero 있다. kääntää_Järjestelmä 도구가 이미 설치되어 있으면 `--no-host-install`을 추가한다.
 `--no-prepare`는 다운로드하지 않고 소스만 검사할 때 쓰는 명시적 선택이다.
 
-Valmistele 도중 네트워크 오류가 나면 풀린 폴더에서 `./unpack.sh --prepare`를 yrittää_uudelleen_ARVO 실행한다.
-기존 tulostuspaikka Directory_ARVO 위에는 압축을 풀지 않는다. 개인 수정 파일을 덮어쓰지 않으며,
+Valmistele 도중 netti 오류가 나면 풀린 폴더에서 `./unpack.sh --prepare`를 yrittää_uudelleen_ARVO 실행한다.
+기존 tulostuspaikka Directory_ARVO 위에는 압축을 풀지 않는다. 개인 Muuta 파일을 덮어쓰지 않으며,
 복원 tavoite 파일의 내용이 예상 해시와 다르면 중단한다.
 
 압축에서 `build`, `dist`, `TULOS`, `.vbox`, Python 캐시, LOG_ARVO, käyttäjätila 디스크와
 yhteys_e05f319b 키를 제외한다. Alpine 패키지 캐시는 외부에서 필요한 패키지만 yrittää_uudelleen_ARVO 받는다.
 libassh, BearSSL, lwIP, uzlib, MicroPython 중 고정 URL/해시로 복구할 numero 있는 원본은
-제외하지만 로컬 수정 파일은 포함한다. 정확한 재다운로드 주소를 고정하지 못한
+제외하지만 로컬 Muuta 파일은 포함한다. 정확한 재다운로드 주소를 고정하지 못한
 TinyCC 스냅샷, oma fontti_ARVO, 프로젝트 소스와 라이선스 고지는 포함한다.
 
 인터넷과 Ubuntu 패키지 säilö_juuri 및 Alpine 3.24 säilö_juuri 접근이 필요하다.

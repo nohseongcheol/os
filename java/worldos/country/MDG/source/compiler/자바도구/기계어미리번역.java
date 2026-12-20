@@ -9,17 +9,17 @@ import java.util.regex.*;
 /** Java 클래스 파일에서 독립 ARM64 커널용 C 원문을 만든다. 호스트 JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class 번역오류 extends RuntimeException {
-        번역오류(String 설명) { super(설명); }
+        번역오류(String Visavisa) { super(Visavisa); }
     }
     static final class 자료읽개 {
         final byte[] 자료;
-        int 위치;
+        int petraka;
         자료읽개(byte[] 입력자료) { 자료 = 입력자료; }
-        byte[] Mamaky(int 길이) {
-            if (길이 < 0 || 길이 > 자료.length - 위치) throw new 번역오류("잘린 클래스 또는 Baiko 자료");
-            byte[] 결과 = Arrays.copyOfRange(자료, 위치, 위치 + 길이); 위치 += 길이; return 결과;
+        byte[] Mamaky(int halavana) {
+            if (halavana < 0 || halavana > 자료.length - petraka) throw new 번역오류("잘린 클래스 또는 Baiko 자료");
+            byte[] vokatra = Arrays.copyOfRange(자료, petraka, petraka + halavana); petraka += halavana; return vokatra;
         }
-        int 한바이트() { if (위치 >= 자료.length) throw new 번역오류("잘린 Baiko 자료"); return 자료[위치++] & 255; }
+        int 한바이트() { if (petraka >= 자료.length) throw new 번역오류("잘린 Baiko 자료"); return 자료[petraka++] & 255; }
         int 두바이트() { return (한바이트() << 8) | 한바이트(); }
         int 네바이트() { return (두바이트() << 16) | 두바이트(); }
         int 부호한바이트() { return (byte) 한바이트(); }
@@ -56,13 +56,13 @@ public final class 기계어미리번역 {
             읽개.Mamaky(4);
             int 개수 = 읽개.두바이트(); 상수종류 = new int[개수]; 상수값 = new Object[개수];
             for (int 순번 = 1; 순번 < 개수; 순번++) {
-                int 종류 = 읽개.한바이트(); 상수종류[순번] = 종류;
-                switch (종류) {
+                int lohavy = 읽개.한바이트(); 상수종류[순번] = lohavy;
+                switch (lohavy) {
                     case 1:
-                        int 길이 = 읽개.두바이트();
-                        byte[] 문자자료 = 읽개.Mamaky(길이), 길이붙인자료 = new byte[길이 + 2];
-                        길이붙인자료[0] = (byte)(길이 >> 8); 길이붙인자료[1] = (byte)길이;
-                        System.arraycopy(문자자료, 0, 길이붙인자료, 2, 길이);
+                        int halavana = 읽개.두바이트();
+                        byte[] 문자자료 = 읽개.Mamaky(halavana), 길이붙인자료 = new byte[halavana + 2];
+                        길이붙인자료[0] = (byte)(halavana >> 8); 길이붙인자료[1] = (byte)halavana;
+                        System.arraycopy(문자자료, 0, 길이붙인자료, 2, halavana);
                         상수값[순번] = new DataInputStream(new ByteArrayInputStream(길이붙인자료)).readUTF(); break;
                     case 3: 상수값[순번] = 읽개.네바이트(); break;
                     case 4: 읽개.Mamaky(4); break;
@@ -71,14 +71,14 @@ public final class 기계어미리번역 {
                     case 9: case 10: case 11: case 12: case 18:
                         상수값[순번] = new int[]{읽개.두바이트(), 읽개.두바이트()}; break;
                     case 15: 상수값[순번] = new int[]{읽개.한바이트(), 읽개.두바이트()}; break;
-                    default: throw new 번역오류("지원하지 않는 상수 종류: " + 종류);
+                    default: throw new 번역오류("지원하지 않는 상수 lohavy: " + lohavy);
                 }
             }
             읽개.두바이트(); Anarana = 클래스명(읽개.두바이트());
             if (!클래스명(읽개.두바이트()).equals("java/lang/Object") || 읽개.두바이트() != 0)
                 throw new 번역오류(Anarana + ": 상속 및 인터페이스 미지원");
             필드 = 멤버읽기(읽개); 함수 = 멤버읽기(읽개); 속성읽기(읽개);
-            if (읽개.위치 != 읽개.자료.length) throw new 번역오류("클래스 뒤에 남은 자료");
+            if (읽개.petraka != 읽개.자료.length) throw new 번역오류("클래스 뒤에 남은 자료");
         }
         String 문자(int 번호) {
             if (번호 < 1 || 번호 >= 상수종류.length || 상수종류[번호] != 1) throw new 번역오류("문자 상수 번호 Tsy_fetezana");
@@ -94,21 +94,21 @@ public final class 기계어미리번역 {
             return new 함수참조(클래스명(쌍[0]), 문자(이름쌍[0]), 문자(이름쌍[1]));
         }
         Map<String, byte[]> 속성읽기(자료읽개 읽개) {
-            Map<String, byte[]> 결과 = new LinkedHashMap<>();
+            Map<String, byte[]> vokatra = new LinkedHashMap<>();
             int 개수 = 읽개.두바이트();
             for (int 순번 = 0; 순번 < 개수; 순번++) {
-                String 속성이름 = 문자(읽개.두바이트()); byte[] 값 = 읽개.Mamaky(읽개.네바이트());
-                if (결과.put(속성이름, 값) != null) throw new 번역오류("겹친 속성: " + 속성이름);
+                String 속성이름 = 문자(읽개.두바이트()); byte[] Sanda = 읽개.Mamaky(읽개.네바이트());
+                if (vokatra.put(속성이름, Sanda) != null) throw new 번역오류("겹친 속성: " + 속성이름);
             }
-            return 결과;
+            return vokatra;
         }
         List<멤버자료> 멤버읽기(자료읽개 읽개) {
-            List<멤버자료> 결과 = new ArrayList<>(); int 개수 = 읽개.두바이트();
+            List<멤버자료> vokatra = new ArrayList<>(); int 개수 = 읽개.두바이트();
             for (int 순번 = 0; 순번 < 개수; 순번++) {
                 int 접근 = 읽개.두바이트(); String 함수이름 = 문자(읽개.두바이트()), 서술 = 문자(읽개.두바이트());
-                결과.add(new 멤버자료(접근, 함수이름, 서술, 속성읽기(읽개)));
+                vokatra.add(new 멤버자료(접근, 함수이름, 서술, 속성읽기(읽개)));
             }
-            return 결과;
+            return vokatra;
         }
     }
     static final class 함수형식 {
@@ -124,20 +124,20 @@ public final class 기계어미리번역 {
         }
     }
     static List<String> 형식읽기(String 서술) {
-        List<String> 결과 = new ArrayList<>();
+        List<String> vokatra = new ArrayList<>();
         String[] 허용형식 = {"Ljava/lang/String;", "[I", "I", "Z", "B", "C", "S", "V"};
-        for (int 위치 = 0; 위치 < 서술.length();) {
+        for (int petraka = 0; petraka < 서술.length();) {
             String 선택 = null;
-            for (String 형식 : 허용형식) if (서술.startsWith(형식, 위치)) { 선택 = 형식; break; }
+            for (String 형식 : 허용형식) if (서술.startsWith(형식, petraka)) { 선택 = 형식; break; }
             if (선택 == null) throw new 번역오류("지원하지 않는 자료형: " + 서술);
-            결과.add(선택); 위치 += 선택.length();
+            vokatra.add(선택); petraka += 선택.length();
         }
-        return 결과;
+        return vokatra;
     }
-    static String 기호(String 종류, String... 부분들) {
+    static String 기호(String lohavy, String... 부분들) {
         try {
             byte[] 해시 = MessageDigest.getInstance("SHA-256").digest(String.join("\0", 부분들).getBytes(StandardCharsets.UTF_8));
-            StringBuilder Soratra = new StringBuilder("j_" + 종류 + "_");
+            StringBuilder Soratra = new StringBuilder("j_" + lohavy + "_");
             for (int 순번 = 0; 순번 < 12; 순번++) Soratra.append(String.format(Locale.ROOT, "%02x", 해시[순번] & 255));
             return Soratra.toString();
         } catch (Exception Tsy_fetezana) { throw new 번역오류(Tsy_fetezana.toString()); }
@@ -173,7 +173,7 @@ public final class 기계어미리번역 {
             }
         }
     }
-    String 문자열기호(String Soratra) { return 문자열들.computeIfAbsent(Soratra, 값 -> "j_text_" + 문자열들.size()); }
+    String 문자열기호(String Soratra) { return 문자열들.computeIfAbsent(Soratra, Sanda -> "j_text_" + 문자열들.size()); }
     String 상수표현(클래스자료 자료, int 번호) {
         if (번호 < 1 || 번호 >= 자료.상수종류.length) throw new 번역오류("상수 번호 범위 Tsy_fetezana");
         if (자료.상수종류[번호] == 3) return "(word)(uint32_t)(" + 자료.상수값[번호] + ")";
@@ -186,8 +186,8 @@ public final class 기계어미리번역 {
         return "static word " + 기호("method", 참조.부분들()) + "(" + (개수 == 0 ? "void" : String.join(", ", 인수들)) + ")";
     }
     void 지역검사(int 번호, int 지역변수수) { if (번호 < 0 || 번호 >= 지역변수수) throw new 번역오류("지역 변수 번호 범위 Tsy_fetezana"); }
-    void 분기넣기(List<String> 출력, Set<Integer> 분기들, int 위치, int 이동량, String 조건) {
-        int 목적 = 위치 + 이동량; 분기들.add(목적);
+    void 분기넣기(List<String> 출력, Set<Integer> 분기들, int petraka, int 이동량, String 조건) {
+        int 목적 = petraka + 이동량; 분기들.add(목적);
         출력.add((조건 == null ? "" : "if (" + 조건 + ") ") + "goto b" + 목적 + ";");
     }
     String 함수본문(함수참조 함수, 멤버자료 자료) {
@@ -202,8 +202,8 @@ public final class 기계어미리번역 {
         for (int 순번 = 0; 순번 < 형식.인수.size(); 순번++) 출력.add("l[" + 순번 + "] = a" + 순번 + ";");
         Set<Integer> 경계들 = new HashSet<>(), 분기들 = new HashSet<>();
         String[] 비교들 = {"==", "!=", "<", ">=", ">", "<=", "==", "!="};
-        while (명령자료.위치 < 명령자료.자료.length) {
-            int 위치 = 명령자료.위치, Baiko = 명령자료.한바이트(); 경계들.add(위치); 출력.add("b" + 위치 + ":;");
+        while (명령자료.petraka < 명령자료.자료.length) {
+            int petraka = 명령자료.petraka, Baiko = 명령자료.한바이트(); 경계들.add(petraka); 출력.add("b" + petraka + ":;");
             if (Baiko == 0) continue;
             if (Baiko == 1) 출력.add("PUSH(0);");
             else if (Baiko >= 2 && Baiko <= 8) 출력.add("PUSH((uint32_t)(" + (Baiko - 3) + "));");
@@ -221,7 +221,7 @@ public final class 기계어미리번역 {
             else if (Baiko >= 89 && Baiko <= 95) {
                 int[] 개수들 = {1,2,3,2,3,4,2}; String[] 순서들 = {"aa","aba","acba","baba","bacba","badcba","ab"};
                 for (int 순번 = 0; 순번 < 개수들[Baiko - 89]; 순번++) 출력.add("abcd".charAt(순번) + " = POP();");
-                for (char 값 : 순서들[Baiko - 89].toCharArray()) 출력.add("PUSH(" + 값 + ");");
+                for (char Sanda : 순서들[Baiko - 89].toCharArray()) 출력.add("PUSH(" + Sanda + ");");
             } else if (Baiko == 96 || Baiko == 100 || Baiko == 104 || Baiko == 126 || Baiko == 128 || Baiko == 130) {
                 String 연산 = Baiko == 96 ? "+" : Baiko == 100 ? "-" : Baiko == 104 ? "*" : Baiko == 126 ? "&" : Baiko == 128 ? "|" : "^";
                 출력.add("b = POP(); a = POP(); PUSH((uint32_t)a " + 연산 + " (uint32_t)b);");
@@ -234,33 +234,33 @@ public final class 기계어미리번역 {
                 출력.add("l[" + 번호 + "] = (uint32_t)l[" + 번호 + "] + (uint32_t)(" + 증가량 + ");");
             } else if (Baiko >= 145 && Baiko <= 147) 출력.add("a = POP(); PUSH((uint32_t)(" + (Baiko == 145 ? "int8_t" : Baiko == 146 ? "uint16_t" : "int16_t") + ")a);");
             else if (Baiko >= 153 && Baiko <= 158) {
-                출력.add("a = POP();"); 분기넣기(출력, 분기들, 위치, 명령자료.부호두바이트(), "(int32_t)a " + 비교들[Baiko - 153] + " 0");
+                출력.add("a = POP();"); 분기넣기(출력, 분기들, petraka, 명령자료.부호두바이트(), "(int32_t)a " + 비교들[Baiko - 153] + " 0");
             } else if (Baiko >= 159 && Baiko <= 166) {
-                출력.add("b = POP(); a = POP();"); 분기넣기(출력, 분기들, 위치, 명령자료.부호두바이트(), Baiko >= 165 ? "a " + 비교들[Baiko - 159] + " b" : "(int32_t)a " + 비교들[Baiko - 159] + " (int32_t)b");
-            } else if (Baiko == 167 || Baiko == 200) 분기넣기(출력, 분기들, 위치, Baiko == 167 ? 명령자료.부호두바이트() : 명령자료.네바이트(), null);
+                출력.add("b = POP(); a = POP();"); 분기넣기(출력, 분기들, petraka, 명령자료.부호두바이트(), Baiko >= 165 ? "a " + 비교들[Baiko - 159] + " b" : "(int32_t)a " + 비교들[Baiko - 159] + " (int32_t)b");
+            } else if (Baiko == 167 || Baiko == 200) 분기넣기(출력, 분기들, petraka, Baiko == 167 ? 명령자료.부호두바이트() : 명령자료.네바이트(), null);
             else if (Baiko == 170 || Baiko == 171) {
-                while (명령자료.위치 % 4 != 0) 명령자료.한바이트();
+                while (명령자료.petraka % 4 != 0) 명령자료.한바이트();
                 int 기본 = 명령자료.네바이트(); 출력.add("a = POP();");
                 if (Baiko == 170) {
                     int 아래 = 명령자료.네바이트(), 위 = 명령자료.네바이트(); long 개수 = (long)위 - 아래 + 1;
-                    if (개수 < 1 || 개수 > (명령자료.자료.length - 명령자료.위치) / 4) throw new 번역오류("switch 범위 Tsy_fetezana");
-                    for (long 값 = 아래; 값 <= 위; 값++) 분기넣기(출력, 분기들, 위치, 명령자료.네바이트(), "(int32_t)a == (" + 값 + ")");
+                    if (개수 < 1 || 개수 > (명령자료.자료.length - 명령자료.petraka) / 4) throw new 번역오류("switch 범위 Tsy_fetezana");
+                    for (long Sanda = 아래; Sanda <= 위; Sanda++) 분기넣기(출력, 분기들, petraka, 명령자료.네바이트(), "(int32_t)a == (" + Sanda + ")");
                 } else {
                     int 개수 = 명령자료.네바이트(), 앞값 = 0;
-                    if (개수 < 0 || 개수 > (명령자료.자료.length - 명령자료.위치) / 8) throw new 번역오류("switch Habe Tsy_fetezana");
+                    if (개수 < 0 || 개수 > (명령자료.자료.length - 명령자료.petraka) / 8) throw new 번역오류("switch Habe Tsy_fetezana");
                     for (int 순번 = 0; 순번 < 개수; 순번++) {
-                        int 값 = 명령자료.네바이트(); if (순번 > 0 && 값 <= 앞값) throw new 번역오류("switch 순서 Tsy_fetezana"); 앞값 = 값;
-                        분기넣기(출력, 분기들, 위치, 명령자료.네바이트(), "(int32_t)a == (" + 값 + ")");
+                        int Sanda = 명령자료.네바이트(); if (순번 > 0 && Sanda <= 앞값) throw new 번역오류("switch 순서 Tsy_fetezana"); 앞값 = Sanda;
+                        분기넣기(출력, 분기들, petraka, 명령자료.네바이트(), "(int32_t)a == (" + Sanda + ")");
                     }
                 }
-                분기넣기(출력, 분기들, 위치, 기본, null);
+                분기넣기(출력, 분기들, petraka, 기본, null);
             } else if (Baiko == 172 || Baiko == 176 || Baiko == 177) 출력.add("return " + (Baiko == 177 ? "0" : "POP()") + ";");
             else if (Baiko == 178 || Baiko == 179) {
-                함수참조 참조 = 클래스.참조(명령자료.두바이트()); if (!필드들.containsKey(참조)) throw new 번역오류("알 수 없는 필드");
+                함수참조 참조 = 클래스.참조(명령자료.두바이트()); if (!필드들.containsKey(참조)) throw new 번역오류("알 nomerao 없는 필드");
                 출력.add(기호("init", 참조.소유) + "();"); String 필드 = 기호("field", 참조.부분들());
                 출력.add(Baiko == 178 ? "PUSH(" + 필드 + ");" : 필드 + " = POP();");
             } else if (Baiko == 184) {
-                함수참조 참조 = 클래스.참조(명령자료.두바이트()); if (!함수들.containsKey(참조)) throw new 번역오류("알 수 없는 함수");
+                함수참조 참조 = 클래스.참조(명령자료.두바이트()); if (!함수들.containsKey(참조)) throw new 번역오류("알 nomerao 없는 함수");
                 함수형식 호출형식 = new 함수형식(참조.서술); int 개수 = 호출형식.인수.size();
                 출력.add(기호("init", 참조.소유) + "();"); 출력.add("if(sp < " + 개수 + ") kernel_panic(\"call stack underflow\"); sp -= " + 개수 + ";");
                 List<String> 호출인수 = new ArrayList<>(); for (int 순번 = 0; 순번 < 개수; 순번++) 호출인수.add("s[sp + " + 순번 + "]");
@@ -281,8 +281,8 @@ public final class 기계어미리번역 {
                 else if (확장 == 132) 출력.add("l[" + 번호 + "] = (uint32_t)l[" + 번호 + "] + (uint32_t)(" + 명령자료.부호두바이트() + ");");
                 else throw new 번역오류("미지원 wide Baiko");
             } else if (Baiko == 198 || Baiko == 199) {
-                출력.add("a = POP();"); 분기넣기(출력, 분기들, 위치, 명령자료.부호두바이트(), "a " + (Baiko == 198 ? "==" : "!=") + " 0");
-            } else throw new 번역오류(함수.소유 + "." + 함수.Anarana + ", 바이트 " + 위치 + ": 미지원 Baiko " + Baiko);
+                출력.add("a = POP();"); 분기넣기(출력, 분기들, petraka, 명령자료.부호두바이트(), "a " + (Baiko == 198 ? "==" : "!=") + " 0");
+            } else throw new 번역오류(함수.소유 + "." + 함수.Anarana + ", 바이트 " + petraka + ": 미지원 Baiko " + Baiko);
         }
         if (!경계들.containsAll(분기들)) throw new 번역오류("Baiko 경계가 아닌 곳으로 분기");
         출력.add("kernel_panic(\"method fell through\"); }"); return String.join("\n", 출력);
@@ -318,8 +318,8 @@ public final class 기계어미리번역 {
         }
         for (Map.Entry<함수참조, 멤버자료> 항목 : 필드들.entrySet()) {
             함수참조 참조 = 항목.getKey(); byte[] 상수 = 항목.getValue().속성.get("ConstantValue");
-            String 값 = 상수 == null ? "0" : 상수표현(클래스들.get(참조.소유), new 자료읽개(상수).두바이트());
-            필드선언들.add("static word " + 기호("field", 참조.부분들()) + " = " + 값 + ";");
+            String Sanda = 상수 == null ? "0" : 상수표현(클래스들.get(참조.소유), new 자료읽개(상수).두바이트());
+            필드선언들.add("static word " + 기호("field", 참조.부분들()) + " = " + Sanda + ";");
         }
         for (String Anarana : 클래스들.keySet()) {
             String 초기화 = 기호("init", Anarana), 상태 = 기호("state", Anarana);
@@ -347,7 +347,7 @@ public final class 기계어미리번역 {
             String[] 쌍 = 줄.split("\t"); 이름표.put(쌍[0], 쌍[1]);
         }
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
-        Matcher 찾개 = 토막식.matcher(LOHARANO); StringBuffer 결과 = new StringBuffer();
+        Matcher 찾개 = 토막식.matcher(LOHARANO); StringBuffer vokatra = new StringBuffer();
         while (찾개.find()) {
             String Anarana = 찾개.group(), 새이름 = Anarana;
             if (!Anarana.startsWith("//") && !Anarana.startsWith("/*") && !Anarana.startsWith("\"") && !Anarana.startsWith("'") && !공개이름.contains(Anarana)) {
@@ -360,9 +360,9 @@ public final class 기계어미리번역 {
                     새이름 = 표기.toString();
                 }
             }
-            찾개.appendReplacement(결과, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(vokatra, Matcher.quoteReplacement(새이름));
         }
-        찾개.appendTail(결과); return 결과.toString();
+        찾개.appendTail(vokatra); return vokatra.toString();
     }
     String 엑스함수본문(함수참조 함수, 멤버자료 자료, Map<String,String> 기계표, String 대상) {
         String 표식 = 기호("method", 함수.부분들());
@@ -381,9 +381,9 @@ public final class 기계어미리번역 {
         for (int 순번 = 0; 순번 < 형식.인수.size(); 순번++) Collections.addAll(줄,"movl " + (8 + 4 * (형식.인수.size() - 순번 - 1)) + "(%ebp), %eax","movl %eax, -" + (4 * (순번 + 1)) + "(%ebp)");
         클래스자료 클래스 = 클래스들.get(함수.소유); Set<Integer> 경계들 = new HashSet<>(), 분기들 = new HashSet<>();
         String[] 비교들 = {"je","jne","jl","jge","jg","jle","je","jne"};
-        while (명령자료.위치 < 명령자료.자료.length) {
-            int 위치 = 명령자료.위치, Baiko = 명령자료.한바이트(); String 자리 = 표식 + "_b" + 위치;
-            줄.add(자리 + ":"); 경계들.add(위치);
+        while (명령자료.petraka < 명령자료.자료.length) {
+            int petraka = 명령자료.petraka, Baiko = 명령자료.한바이트(); String 자리 = 표식 + "_b" + petraka;
+            줄.add(자리 + ":"); 경계들.add(petraka);
             if (Baiko == 0) 줄.add("nop");
             else if (Baiko == 1) 줄.add("pushl $0");
             else if (Baiko >= 2 && Baiko <= 8) 줄.add("pushl $" + (Baiko - 3));
@@ -413,27 +413,27 @@ public final class 기계어미리번역 {
             else if (Baiko >= 153 && Baiko <= 166) {
                 if (Baiko <= 158) Collections.addAll(줄,"popl %eax","testl %eax, %eax");
                 else Collections.addAll(줄,"popl %ecx","popl %eax","cmpl %ecx, %eax");
-                int 목적 = 위치 + 명령자료.부호두바이트(); 분기들.add(목적); 줄.add(비교들[Baiko - (Baiko <= 158 ? 153 : 159)] + " " + 표식 + "_b" + 목적);
+                int 목적 = petraka + 명령자료.부호두바이트(); 분기들.add(목적); 줄.add(비교들[Baiko - (Baiko <= 158 ? 153 : 159)] + " " + 표식 + "_b" + 목적);
             } else if (Baiko == 167 || Baiko == 200) {
-                int 목적 = 위치 + (Baiko == 167 ? 명령자료.부호두바이트() : 명령자료.네바이트()); 분기들.add(목적); 줄.add("jmp " + 표식 + "_b" + 목적);
+                int 목적 = petraka + (Baiko == 167 ? 명령자료.부호두바이트() : 명령자료.네바이트()); 분기들.add(목적); 줄.add("jmp " + 표식 + "_b" + 목적);
             } else if (Baiko == 170 || Baiko == 171) {
-                while (명령자료.위치 % 4 != 0) 명령자료.한바이트();
-                int 기본 = 위치 + 명령자료.네바이트(); 분기들.add(기본); 줄.add("popl %eax");
+                while (명령자료.petraka % 4 != 0) 명령자료.한바이트();
+                int 기본 = petraka + 명령자료.네바이트(); 분기들.add(기본); 줄.add("popl %eax");
                 int 개수, 아래 = 0;
-                if (Baiko == 170) { 아래 = 명령자료.네바이트(); int 위 = 명령자료.네바이트(); long 길이 = (long)위 - 아래 + 1; if (길이 < 1 || 길이 > (명령자료.자료.length - 명령자료.위치) / 4) throw new 번역오류("switch 범위 Tsy_fetezana"); 개수 = (int)길이; }
-                else { 개수 = 명령자료.네바이트(); if (개수 < 0 || 개수 > (명령자료.자료.length - 명령자료.위치) / 8) throw new 번역오류("switch Habe Tsy_fetezana"); }
+                if (Baiko == 170) { 아래 = 명령자료.네바이트(); int 위 = 명령자료.네바이트(); long halavana = (long)위 - 아래 + 1; if (halavana < 1 || halavana > (명령자료.자료.length - 명령자료.petraka) / 4) throw new 번역오류("switch 범위 Tsy_fetezana"); 개수 = (int)halavana; }
+                else { 개수 = 명령자료.네바이트(); if (개수 < 0 || 개수 > (명령자료.자료.length - 명령자료.petraka) / 8) throw new 번역오류("switch Habe Tsy_fetezana"); }
                 for (int 순번 = 0; 순번 < 개수; 순번++) {
-                    int 값 = Baiko == 170 ? 아래 + 순번 : 명령자료.네바이트(), 목적 = 위치 + 명령자료.네바이트(); 분기들.add(목적);
-                    Collections.addAll(줄,"cmpl $" + 값 + ", %eax","je " + 표식 + "_b" + 목적);
+                    int Sanda = Baiko == 170 ? 아래 + 순번 : 명령자료.네바이트(), 목적 = petraka + 명령자료.네바이트(); 분기들.add(목적);
+                    Collections.addAll(줄,"cmpl $" + Sanda + ", %eax","je " + 표식 + "_b" + 목적);
                 }
                 줄.add("jmp " + 표식 + "_b" + 기본);
             } else if (Baiko == 172 || Baiko == 176 || Baiko == 177) {
                 if (Baiko != 177) 줄.add("popl %eax"); Collections.addAll(줄,"leave","ret");
             } else if (Baiko == 178 || Baiko == 179) {
-                함수참조 참조 = 클래스.참조(명령자료.두바이트()); if (!필드들.containsKey(참조)) throw new 번역오류("알 수 없는 필드");
+                함수참조 참조 = 클래스.참조(명령자료.두바이트()); if (!필드들.containsKey(참조)) throw new 번역오류("알 nomerao 없는 필드");
                 Collections.addAll(줄,"call " + 기호("init",참조.소유),(Baiko == 178 ? "pushl " : "popl ") + 기호("field",참조.부분들()));
             } else if (Baiko == 184) {
-                함수참조 참조 = 클래스.참조(명령자료.두바이트()); if (!함수들.containsKey(참조)) throw new 번역오류("알 수 없는 함수");
+                함수참조 참조 = 클래스.참조(명령자료.두바이트()); if (!함수들.containsKey(참조)) throw new 번역오류("알 nomerao 없는 함수");
                 함수형식 호출형식 = new 함수형식(참조.서술); Collections.addAll(줄,"call " + 기호("init",참조.소유),"call " + 기호("method",참조.부분들()));
                 if (!호출형식.인수.isEmpty()) 줄.add("addl $" + 호출형식.인수.size() * 4 + ", %esp");
                 if (!호출형식.반환.equals("V")) 줄.add("pushl %eax");
@@ -451,7 +451,7 @@ public final class 기계어미리번역 {
                 else if (확장 == 132) 줄.add("addl $" + 명령자료.부호두바이트() + ", -" + 4 * (번호 + 1) + "(%ebp)");
                 else throw new 번역오류("wide Baiko 미지원");
             } else if (Baiko == 198 || Baiko == 199) {
-                int 목적 = 위치 + 명령자료.부호두바이트(); 분기들.add(목적); Collections.addAll(줄,"popl %eax","testl %eax, %eax",(Baiko == 198 ? "je " : "jne ") + 표식 + "_b" + 목적);
+                int 목적 = petraka + 명령자료.부호두바이트(); 분기들.add(목적); Collections.addAll(줄,"popl %eax","testl %eax, %eax",(Baiko == 198 ? "je " : "jne ") + 표식 + "_b" + 목적);
             } else throw new 번역오류("미지원 Baiko: " + Baiko);
         }
         if (!경계들.containsAll(분기들)) throw new 번역오류("Baiko 경계가 아닌 곳으로 분기");
@@ -476,8 +476,8 @@ public final class 기계어미리번역 {
             함수참조 초기화참조 = new 함수참조(자료.Anarana,"<clinit>","()V"); if (함수들.containsKey(초기화참조)) 줄.add("call " + 기호("method",초기화참조.부분들()));
             Collections.addAll(줄,"movl $2, " + 상태,초기화 + "_done:","ret");
             for (멤버자료 필드 : 자료.필드) {
-                byte[] 상수 = 필드.속성.get("ConstantValue"); String 값 = 상수 == null ? "0" : 엑스상수(자료,new 자료읽개(상수).두바이트());
-                Collections.addAll(줄,".data",".balign 4",기호("field",자료.Anarana,필드.Anarana,필드.서술) + ": .long " + 값);
+                byte[] 상수 = 필드.속성.get("ConstantValue"); String Sanda = 상수 == null ? "0" : 엑스상수(자료,new 자료읽개(상수).두바이트());
+                Collections.addAll(줄,".data",".balign 4",기호("field",자료.Anarana,필드.Anarana,필드.서술) + ": .long " + Sanda);
             }
             for (멤버자료 함수 : 자료.함수) if (!함수.Anarana.equals("<init>")) 줄.add(엑스함수본문(new 함수참조(자료.Anarana,함수.Anarana,함수.서술),함수,기계표,대상));
         }
@@ -536,7 +536,7 @@ public final class 기계어미리번역 {
             List<String> 기호자료 = new ArrayList<>(), 원문자료 = new ArrayList<>();
             for (함수참조 참조 : 변환.함수들.keySet()) 기호자료.add(자료문자열(기호("method",참조.부분들())) + ":" + 자료문자열(참조.소유 + "." + 참조.Anarana + 참조.서술));
             for (Path 입력 : 입력들) {
-                byte[] 해시 = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder Soratra = new StringBuilder(); for (byte 값 : 해시) Soratra.append(String.format(Locale.ROOT,"%02x",값 & 255));
+                byte[] 해시 = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder Soratra = new StringBuilder(); for (byte Sanda : 해시) Soratra.append(String.format(Locale.ROOT,"%02x",Sanda & 255));
                 원문자료.add(자료문자열(입력.toAbsolutePath().toString()) + ":" + 자료문자열(Soratra.toString()));
             }
             Files.writeString(Paths.get(출력 + ".json"),"{\"target\":" + 자료문자열(대상) + ",\"entry\":" + 자료문자열(진입점) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",기호자료) + "},\"sources\":{" + String.join(",",원문자료) + "}}\n",StandardCharsets.UTF_8);
@@ -549,8 +549,8 @@ public final class 기계어미리번역 {
             String 진입점 = null, 대상 = "kernel", 엑스대상 = null; Path 출력경로 = null; int 낱말수 = 262144; boolean 범용표기 = false;
             List<String> 내보냄 = new ArrayList<>(); List<Path> 경로들 = new ArrayList<>();
             for (int 순번 = 0; 순번 < 인수.length; 순번++) {
-                String 값 = 인수[순번];
-                switch (값) {
+                String Sanda = 인수[순번];
+                switch (Sanda) {
                     case "--target": 엑스대상 = 인수[++순번]; break;
                     case "--help": case "-h": System.out.println("사용법: --entry 클래스.함수 -o 출력 [--target linux|kernel|user] [--profile kernel|user] [--export 기호=클래스.함수] 클래스파일 또는 Java원문"); return;
                     case "--entry": 진입점 = 인수[++순번]; break;
@@ -559,13 +559,13 @@ public final class 기계어미리번역 {
                     case "--export": 내보냄.add(인수[++순번]); break;
                     case "-o": 출력경로 = Paths.get(인수[++순번]); break;
                     case "--ucn": 범용표기 = true; break;
-                    default: if (값.startsWith("-")) throw new 번역오류("알 수 없는 옵션: " + 값); 경로들.add(Paths.get(값));
+                    default: if (Sanda.startsWith("-")) throw new 번역오류("알 nomerao 없는 옵션: " + Sanda); 경로들.add(Paths.get(Sanda));
                 }
             }
             if (진입점 == null || 출력경로 == null || 경로들.isEmpty()) throw new 번역오류("--entry, -o, 클래스 파일이 필요합니다");
             Path 자원 = Paths.get(System.getProperty("jkoros.compiler.resources"));
             if (엑스대상 != null) {
-                if (!Arrays.asList("linux","kernel","user").contains(엑스대상)) throw new 번역오류("알 수 없는 실행 대상");
+                if (!Arrays.asList("linux","kernel","user").contains(엑스대상)) throw new 번역오류("알 nomerao 없는 실행 대상");
                 엑스번역(경로들,엑스대상,진입점,내보냄,출력경로,자원); return;
             }
             String LOHARANO = new 기계어미리번역(경로들, 대상, 낱말수, 자원).생성(진입점, 내보냄, 범용표기);

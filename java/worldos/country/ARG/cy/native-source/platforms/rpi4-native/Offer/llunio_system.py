@@ -35,11 +35,11 @@ def Gweithredu_2():
     ffont_data = (prosiect_gwraidd / 'vendor/terminal-font.bin').read_bytes()
     if len(ffont_data) != 65616 * 32 or hashlib.sha256(ffont_data).hexdigest() != ffont_gwybodaeth['sha256']:
         raise SystemExit('Terfynell ffont_VALUE Maint/SHA256 불일치')
-    allgludo_tabl = {'jshell_interactive': '셸입출력.technoleg_gwybodaeth_rhyngweithiol', 'jshell_output': '셸입출력.Allbwn', 'jshell_input': '셸입출력.입력', 'java_task': 'cnewyllyn.작업', 'jfs_path_start': 'Cof_Ffeil.llwybr_START',
+    allgludo_tabl = {'jshell_interactive': '셸입출력.technoleg_gwybodaeth_rhyngweithiol', 'jshell_output': '셸입출력.Allbwn', 'jshell_input': '셸입출력.mewnbwn', 'java_task': 'cnewyllyn.작업', 'jfs_path_start': 'Cof_Ffeil.llwybr_START',
                'jfs_path_byte': 'Cof_Ffeil.llwybr_beit', 'jfs_open': 'Cof_Ffeil.Agor',
                'jfs_read': 'Cof_Ffeil.Darllen', 'jfs_write': 'Cof_Ffeil.Ysgrifennu',
                'jfs_seek': 'Cof_Ffeil.chwilio_safle', 'jfs_close': 'Cof_Ffeil.Cau',
-               'jfs_size': 'Cof_Ffeil.Maint', 'jfs_unlink': 'Cof_Ffeil.지우기',
+               'jfs_size': 'Cof_Ffeil.Maint', 'jfs_unlink': 'Cof_Ffeil.Dileu',
                'jfs_truncate': 'Cof_Ffeil.set_hyd'}
     allgludo_tabl.update({'jfs_entry_count': 'Cof_Ffeil.파일한도', 'jfs_entry_length': 'Cof_Ffeil.공개이름길이', 'jfs_entry_byte': 'Cof_Ffeil.공개이름바이트', 'jfs_entry_size': 'Cof_Ffeil.공개파일크기'})
     allgludo_tabl.update({'jdraw_prepare': '화면합성.Paratoi', 'jdraw_width': '화면합성.너비얻기',
@@ -58,7 +58,7 @@ def Gweithredu_2():
         if symbol_VALUE.startswith('jstream_') or symbol_VALUE.startswith('jnet_') and symbol_VALUE not in ('jnet_put', 'jnet_get'):
             allgludo_tabl[symbol_VALUE.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = allgludo_tabl.pop(symbol_VALUE)
     예제들 = ['public final class bwndel { public static void Paratoi() {']
-    for LLWYBR in sorted((prosiect_gwraidd / '예제').iterdir()):
+    for LLWYBR in sorted((prosiect_gwraidd / 'enghraifft').iterdir()):
         if LLWYBR.is_file():
             예제들.append('명령해석기.statig_ffeil(%s, %s);' %
                 (json.dumps(LLWYBR.name), json.dumps(LLWYBR.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def Gweithredu_2():
         Dosbarth_llwybr = Path(작업경로)
         Gweithredu_gorchymyn(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', Dosbarth_llwybr, '-sourcepath', Dosbarth_llwybr, '-d', Dosbarth_llwybr] + sorted((prosiect_gwraidd / 'FFYNHONNELL').glob('*.java')) + [llunio_llwybr / 'bwndel.java', llunio_llwybr / '예제꾸러미.java'])
-        # Ffeil·cragen·ffenestr 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # Ffeil·cragen·ffenestr 세션·통신과 Java Sgrin 합성 배열을 모두 수용한다.
         arg_ARAE = ['sh', 저장소 / 'compiler/미리번역.sh', '--entry', 'cnewyllyn.Gweithredu_2', '--heap-words', '1048576', '-o', llunio_llwybr / 'kernel-java.c']
         for symbol_VALUE, dull_cofnod in sorted(allgludo_tabl.items()):
             arg_ARAE += ['--export', symbol_VALUE + '=' + dull_cofnod]

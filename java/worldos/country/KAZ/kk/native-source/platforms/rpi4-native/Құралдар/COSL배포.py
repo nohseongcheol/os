@@ -23,16 +23,16 @@ def хэш_файл(Жол_2):
 def 점검():
     for Аты in ('vendor/wolfssh', 'vendor/wolfssl', '원격/user_settings.h'):
         if (жоба_түбір / Аты).exists():
-            raise SystemExit('COSL 배포 Тоқтату: 이전 GPL 원격 구현이 көз_дарақ 트리에 남아 있습니다: ' + Аты)
+            raise SystemExit('COSL Үлестірім Тоқтату: 이전 GPL 원격 구현이 көз_дарақ 트리에 남아 있습니다: ' + Аты)
     сымды_мән = (жоба_түбір / 'желі_Бума/сымды_желі.c').read_text()
     if 'BSD-2-Clause AND BSD-4-Clause' not in сымды_мән or 'SPDX-License-Identifier: GPL' in сымды_мән:
-        raise SystemExit('COSL 배포 Тоқтату: BSD GENET 구현·고지 тексеру 필요')
+        raise SystemExit('COSL Үлестірім Тоқтату: BSD GENET 구현·고지 тексеру 필요')
     for Аты in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
         if not (репозиторий_түбір / Аты).is_file():
-            raise SystemExit('COSL 배포 고지 없음: ' + Аты)
+            raise SystemExit('COSL Үлестірім 고지 없음: ' + Аты)
     символ_мән = subprocess.check_output(['aarch64-linux-gnu-nm', str(жоба_түбір / 'build/kernel.elf')]).decode()
     if re.search(r'\b(?:wolfSSH_|wolfSSL_|wc_[A-Z])\w*', символ_мән):
-        raise SystemExit('COSL 배포 Тоқтату: 커널에 이전 GPL құпиясөз_мән/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
+        raise SystemExit('COSL Үлестірім Тоқтату: 커널에 이전 GPL құпиясөз_мән/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
     for Аты in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
         if not re.search(r'\b' + Аты + r'$', символ_мән, re.M):
             raise SystemExit('COSL 대체 구현 누락: ' + Аты)
@@ -53,8 +53,8 @@ def 점검():
 
 def байланыстыру_қатысушы():
     есеп_мән = 점검()
-    배포 = жоба_түбір / 'dist'
-    배포.mkdir(exist_ok=True)
+    Үлестірім = жоба_түбір / 'dist'
+    Үлестірім.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='cosl-', dir=str(жоба_түбір / 'build')) as 임시:
         Топ_мән = Path(임시) / 'jkoros-native-relink'
         Топ_мән.mkdir()
@@ -129,13 +129,13 @@ This is a relink kit for one device image. Objects contain the same embedded dev
 key as that image. Keep personal development images and build/remote credentials
 out of public source uploads; provision appropriate images for recipients.
 ''')
-        мақсатты_мән = 배포 / 'jkoros-native-relink.tar.gz'
+        мақсатты_мән = Үлестірім / 'jkoros-native-relink.tar.gz'
         임시압축 = Path(임시) / мақсатты_мән.name
         with tarfile.open(str(임시압축), 'w:gz') as Мұрағат_мән:
             Мұрағат_мән.add(str(Топ_мән), arcname=Топ_мән.name)
         임시압축.replace(мақсатты_мән)
     есеп_мән['relink_archive_sha256'] = хэш_файл(мақсатты_мән)
-    (배포 / 'cosl-distribution.json').write_text(json.dumps(есеп_мән, ensure_ascii=False, indent=2) + '\n')
+    (Үлестірім / 'cosl-distribution.json').write_text(json.dumps(есеп_мән, ensure_ascii=False, indent=2) + '\n')
     return мақсатты_мән
 
 

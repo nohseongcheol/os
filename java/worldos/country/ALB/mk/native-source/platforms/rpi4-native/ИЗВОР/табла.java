@@ -2,18 +2,18 @@
 /** ARM64 машина 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class табла {
     public static native int 표시화소읽기(int 가로, int вертикала_позиционирање);
-    public static native void запиши_екран_пиксел(int 가로, int вертикала_позиционирање, int 색);
+    public static native void запиши_екран_пиксел(int 가로, int вертикала_позиционирање, int боја);
     public static native int набљудување(int 종류, int Дејство);
     public static native void крај_далечинскo_наредба(int статус_VALUE);
     public static native void далечинскo_почекај(int статус_VALUE);
     public static native void 직렬쓰기(int VALUE);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int милисекунда();
     public static native int ЦПУ_дозвола_ниво();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int вертикала_позиционирање, int 색);
+    public static native void 화면점(int 가로, int вертикала_позиционирање, int боја);
     public static native void YIELD_ЦПУ();
     public static native int Create_задача(int INDEX);
     public static native int задача_статус(int INDEX);

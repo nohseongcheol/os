@@ -6,10 +6,10 @@ final class 예외변환 {
     private 예외변환() {}
     public static 입출력예외 입출력(java.io.IOException خاتالىق) {
         if (خاتالىق instanceof 입출력예외) return (입출력예외)خاتالىق;
-        if (خاتالىق instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("통신 대기시간을 넘었습니다.");
-        if (خاتالىق instanceof java.net.UnknownHostException) return new 주소확인예외("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
-        if (خاتالىق instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 ئىستون_قىممىتى 수 없습니다.");
-        if (خاتالىق instanceof java.net.SocketException) return new 통신예외("통신 ئۇلا 작업 مەغلۇپ_بولۇش_قىممىتى: " + خاتالىق.getMessage());
+        if (خاتالىق instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("ئالاقە 대기시간을 넘었습니다.");
+        if (خاتالىق instanceof java.net.UnknownHostException) return new 주소확인예외("주소를 확인할 سان 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
+        if (خاتالىق instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 ئىستون_قىممىتى سان 없습니다.");
+        if (خاتالىق instanceof java.net.SocketException) return new 통신예외("ئالاقە ئۇلا 작업 مەغلۇپ_بولۇش_قىممىتى: " + خاتالىق.getMessage());
         return new 입출력예외("입출력 작업 مەغلۇپ_بولۇش_قىممىتى: " + خاتالىق.getMessage());
     }
     public static RuntimeException ئىجرا_قىلىش_بۇيرۇق(RuntimeException خاتالىق) {

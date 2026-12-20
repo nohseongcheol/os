@@ -23,16 +23,16 @@ def raspršivanje_Datoteka(PUTANJA):
 def 점검():
     for Ime in ('vendor/wolfssh', 'vendor/wolfssl', 'udaljeno_VALUE/user_settings.h'):
         if (akcija_korijen / Ime).exists():
-            raise SystemExit('COSL 배포 Zaustavi: 이전 GPL udaljeno_VALUE 구현이 izvor_stablo 트리에 남아 있습니다: ' + Ime)
+            raise SystemExit('COSL Raspodjela Zaustavi: 이전 GPL udaljeno_VALUE 구현이 izvor_stablo 트리에 남아 있습니다: ' + Ime)
     ožičen_VALUE = (akcija_korijen / 'mreža_hrpa/ožičen_mreža.c').read_text()
     if 'BSD-2-Clause AND BSD-4-Clause' not in ožičen_VALUE or 'SPDX-License-Identifier: GPL' in ožičen_VALUE:
-        raise SystemExit('COSL 배포 Zaustavi: BSD GENET 구현·고지 provjeriti 필요')
+        raise SystemExit('COSL Raspodjela Zaustavi: BSD GENET 구현·고지 provjeriti 필요')
     for Ime in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
         if not (spremište_korijen / Ime).is_file():
-            raise SystemExit('COSL 배포 고지 없음: ' + Ime)
+            raise SystemExit('COSL Raspodjela 고지 없음: ' + Ime)
     simbol_VALUE = subprocess.check_output(['aarch64-linux-gnu-nm', str(akcija_korijen / 'build/kernel.elf')]).decode()
     if re.search(r'\b(?:wolfSSH_|wolfSSL_|wc_[A-Z])\w*', simbol_VALUE):
-        raise SystemExit('COSL 배포 Zaustavi: 커널에 이전 GPL lozinka_VALUE/SSH 심볼이 남아 있습니다. pokušati_ponovno_VALUE 빌드하세요.')
+        raise SystemExit('COSL Raspodjela Zaustavi: 커널에 이전 GPL lozinka_VALUE/SSH 심볼이 남아 있습니다. pokušati_ponovno_VALUE 빌드하세요.')
     for Ime in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
         if not re.search(r'\b' + Ime + r'$', simbol_VALUE, re.M):
             raise SystemExit('COSL 대체 구현 누락: ' + Ime)
@@ -53,8 +53,8 @@ def 점검():
 
 def BIND_sudionik():
     izvješće_VALUE = 점검()
-    배포 = akcija_korijen / 'dist'
-    배포.mkdir(exist_ok=True)
+    Raspodjela = akcija_korijen / 'dist'
+    Raspodjela.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='cosl-', dir=str(akcija_korijen / 'build')) as 임시:
         Grupa_VALUE = Path(임시) / 'jkoros-native-relink'
         Grupa_VALUE.mkdir()
@@ -129,13 +129,13 @@ This is a relink kit for one device image. Objects contain the same embedded dev
 key as that image. Keep personal development images and build/remote credentials
 out of public source uploads; provision appropriate images for recipients.
 ''')
-        cilj = 배포 / 'jkoros-native-relink.tar.gz'
+        cilj = Raspodjela / 'jkoros-native-relink.tar.gz'
         임시압축 = Path(임시) / cilj.name
         with tarfile.open(str(임시압축), 'w:gz') as Arhiva_VALUE:
             Arhiva_VALUE.add(str(Grupa_VALUE), arcname=Grupa_VALUE.name)
         임시압축.replace(cilj)
     izvješće_VALUE['relink_archive_sha256'] = raspršivanje_Datoteka(cilj)
-    (배포 / 'cosl-distribution.json').write_text(json.dumps(izvješće_VALUE, ensure_ascii=False, indent=2) + '\n')
+    (Raspodjela / 'cosl-distribution.json').write_text(json.dumps(izvješće_VALUE, ensure_ascii=False, indent=2) + '\n')
     return cilj
 
 

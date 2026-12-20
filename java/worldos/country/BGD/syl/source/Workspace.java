@@ -16,7 +16,7 @@ public final class Workspace {
     private final JTextArea source = new JTextArea();
     private final JTextArea output = new JTextArea();
     private final JTextField path = new JTextField("source.java", 26);
-    private final JTextField name = new JTextField("source", 15);
+    private final JTextField ꠘꠣꠝ = new JTextField("source", 15);
     private final JTextField arguments = new JTextField(25);
     private final Properties messages = new Properties();
     private final Path directory = Paths.get(System.getProperty("user.home"), "workspace");
@@ -34,7 +34,7 @@ public final class Workspace {
         });
     }
 
-    private void error(Exception exception) {
+    private void ꠛꠦꠠꠣ(Exception exception) {
         append(label("error") + ": " + exception.toString() + "\n");
     }
 
@@ -48,17 +48,17 @@ public final class Workspace {
         try {
             source.setText(Files.readString(directory.resolve(path.getText()), StandardCharsets.UTF_8));
             source.setCaretPosition(0);
-        } catch (Exception exception) { error(exception); }
+        } catch (Exception exception) { ꠛꠦꠠꠣ(exception); }
     }
 
-    private boolean save() {
+    private boolean ꠛꠖꠟꠣꠁꠟ_ꠅꠔꠣ_ꠎꠝꠣ_ꠖꠦꠁꠘ() {
         try {
-            Path file = directory.resolve(path.getText()).normalize();
-            Files.createDirectories(file.getParent());
-            Files.writeString(file, source.getText(), StandardCharsets.UTF_8);
-            append(label("save") + ": " + file + "\n");
+            Path ꠚꠣꠁꠟ = directory.resolve(path.getText()).normalize();
+            Files.createDirectories(ꠚꠣꠁꠟ.getParent());
+            Files.writeString(ꠚꠣꠁꠟ, source.getText(), StandardCharsets.UTF_8);
+            append(label("save") + ": " + ꠚꠣꠁꠟ + "\n");
             return true;
-        } catch (Exception exception) { error(exception); return false; }
+        } catch (Exception exception) { ꠛꠦꠠꠣ(exception); return false; }
     }
 
     private int execute(List<String> command) throws Exception {
@@ -74,15 +74,15 @@ public final class Workspace {
     }
 
     private void compile(boolean run) {
-        if (!save()) return;
-        String file = directory.resolve(path.getText()).toString();
-        String className = name.getText().trim();
+        if (!ꠛꠖꠟꠣꠁꠟ_ꠅꠔꠣ_ꠎꠝꠣ_ꠖꠦꠁꠘ()) return;
+        String ꠚꠣꠁꠟ = directory.resolve(path.getText()).toString();
+        String className = ꠘꠣꠝ.getText().trim();
         String text = arguments.getText();
         worker.submit(() -> {
             try {
                 Files.createDirectories(directory.resolve("classes"));
                 int result = execute(Arrays.asList("javac", "-encoding", "UTF-8", "-cp", "/opt/worldos/edition.jar",
-                        "-d", directory.resolve("classes").toString(), file));
+                        "-d", directory.resolve("classes").toString(), ꠚꠣꠁꠟ));
                 if (run && result == 0) {
                     List<String> command = new ArrayList<>(Arrays.asList("java", "-cp", directory.resolve("classes")
                             + File.pathSeparator + "/opt/worldos/edition.jar", className));
@@ -92,7 +92,7 @@ public final class Workspace {
                     while (parser.nextToken() != StreamTokenizer.TT_EOF) command.add(parser.sval);
                     execute(command);
                 }
-            } catch (Exception exception) { error(exception); }
+            } catch (Exception exception) { ꠛꠦꠠꠣ(exception); }
         });
     }
 
@@ -107,7 +107,7 @@ public final class Workspace {
     private void terminal() {
         try { new ProcessBuilder("xterm", "-fa", "monospace", "-fs", "12", "-e", "/bin/sh")
                 .directory(directory.toFile()).start(); }
-        catch (Exception exception) { error(exception); }
+        catch (Exception exception) { ꠛꠦꠠꠣ(exception); }
     }
 
     private void choose() {
@@ -135,21 +135,21 @@ public final class Workspace {
         output.setFont(new Font("Monospaced", Font.PLAIN, 14));
         output.setEditable(false);
         JPanel panel = new JPanel(new GridLayout(0, 1));
-        JPanel file = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        file.add(new JLabel(label("file"))); file.add(path);
-        panel.add(file);
+        JPanel ꠚꠣꠁꠟ = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        ꠚꠣꠁꠟ.add(new JLabel(label("file"))); ꠚꠣꠁꠟ.add(path);
+        panel.add(ꠚꠣꠁꠟ);
         JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.LEADING));
         button(toolbar, "open", () -> choose());
-        button(toolbar, "save", () -> save());
+        button(toolbar, "save", () -> ꠛꠖꠟꠣꠁꠟ_ꠅꠔꠣ_ꠎꠝꠣ_ꠖꠦꠁꠘ());
         button(toolbar, "compile", () -> compile(false));
         button(toolbar, "run", () -> compile(true));
         button(toolbar, "stop", () -> stop());
         button(toolbar, "terminal", () -> terminal());
         panel.add(toolbar);
-        JPanel settings = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        settings.add(new JLabel(label("class"))); settings.add(name);
-        settings.add(new JLabel(label("arguments"))); settings.add(arguments);
-        panel.add(settings);
+        JPanel ꠑꠤꠇꠑꠣꠇ = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        ꠑꠤꠇꠑꠣꠇ.add(new JLabel(label("class"))); ꠑꠤꠇꠑꠣꠇ.add(ꠘꠣꠝ);
+        ꠑꠤꠇꠑꠣꠇ.add(new JLabel(label("arguments"))); ꠑꠤꠇꠑꠣꠇ.add(arguments);
+        panel.add(ꠑꠤꠇꠑꠣꠇ);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(source), new JScrollPane(output));
         split.setResizeWeight(0.72);
         window.add(panel, BorderLayout.NORTH);
@@ -159,8 +159,8 @@ public final class Workspace {
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         source.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         output.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
-        Dimension size = Toolkit.getDefaultToolkit().getScreenSize();
-        window.setSize(Math.min(1240, size.width - 40), Math.min(760, size.height - 60));
+        Dimension ꠍꠣꠁꠎ = Toolkit.getDefaultToolkit().getScreenSize();
+        window.setSize(Math.min(1240, ꠍꠣꠁꠎ.width - 40), Math.min(760, ꠍꠣꠁꠎ.height - 60));
         window.setLocationRelativeTo(null);
         window.setVisible(true);
         load();

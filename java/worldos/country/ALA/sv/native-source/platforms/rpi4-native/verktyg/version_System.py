@@ -58,9 +58,9 @@ def Kör():
         if symbol_värde.startswith('jstream_') or symbol_värde.startswith('jnet_') and symbol_värde not in ('jnet_put', 'jnet_get'):
             exportera_tabell[symbol_värde.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = exportera_tabell.pop(symbol_värde)
     예제들 = ['public final class bunt { public static void Förbereda() {']
-    for sökväg_2 in sorted((åtgärd_rot / '예제').iterdir()):
+    for sökväg_2 in sorted((åtgärd_rot / 'exempel').iterdir()):
         if sökväg_2.is_file():
-            예제들.append('명령해석기.statisk_fil(%s, %s);' %
+            예제들.append('skal.statisk_fil(%s, %s);' %
                 (json.dumps(sökväg_2.name), json.dumps(sökväg_2.read_text(encoding='utf-8'), ensure_ascii=True)))
     (version_väg / 'bunt.java').write_text('\n'.join(예제들 + ['}}']), encoding='utf-8')
     예제만들기(åtgärd_rot, centrallager_rot, köra_kommando)

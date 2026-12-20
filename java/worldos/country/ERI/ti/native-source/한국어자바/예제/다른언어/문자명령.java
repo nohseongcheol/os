@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import ትግርኛ.자바.문자;
+import ትግርኛ.Java.문자;
 
-/** 다른 언어가 표준 출력으로 결과를 받을 수 있는 작은 Java ምእታው_ነጥቢ. */
+/** 다른 언어가 표준 출력으로 결과를 받을 ቁጽሪ 있는 작은 Java ምእታው_ነጥቢ. */
 public final class 문자명령 {
     public static void main(String[] 인수) {
         if (인수.length != 1) {

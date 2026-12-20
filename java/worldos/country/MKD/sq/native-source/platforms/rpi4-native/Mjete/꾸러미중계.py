@@ -31,7 +31,7 @@ def vlerësoj_shteg(Emër, instalim_shteg=True):
     if '\\' in Emër or any(ord(karakter_VALUE) < 32 or ord(karakter_VALUE) == 127 for karakter_VALUE in Emër):
         raise ValueError('잘못된 grupoj POZICIONI 문자')
     if instalim_shteg and (len(('/lib/' + Emër).encode()) > 63 or Emër in ('한국어.py', 'grupoj.py')):
-        raise ValueError('grupoj POZICIONI 제한 또는 vlerë_e_parazgjedhur bibliotekë 충돌: ' + Emër)
+        raise ValueError('grupoj POZICIONI Limiti 또는 vlerë_e_parazgjedhur bibliotekë 충돌: ' + Emër)
     return Emër
 
 
@@ -43,7 +43,7 @@ def 압축풀기(skedar_futje_emër, të_dhëna, Emër, version_VALUE):
         if POZICIONI in 파일들:
             raise ValueError('중복 grupoj POZICIONI: ' + POZICIONI)
         if len(Përmbajtje_VALUE) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + POZICIONI)
+            raise ValueError('파일당 16 KiB Limiti 초과: ' + POZICIONI)
         Përmbajtje_VALUE.decode('utf-8')
         파일들[POZICIONI] = Përmbajtje_VALUE
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def 압축풀기(skedar_futje_emër, të_dhëna, Emër, version_VALUE):
         with zipfile.ZipFile(io.BytesIO(të_dhëna)) as grupoj:
             항목들 = grupoj.infolist()
             if len(항목들) > 256 or sum(futje_VALUE.file_size for futje_VALUE in 항목들) > 1048576:
-                raise ValueError('arkiv_VALUE liroj_hapësira_ruajtëse Madhësi 제한 초과')
+                raise ValueError('arkiv_VALUE liroj_hapësira_ruajtëse Madhësi Limiti 초과')
             punë_Listë = [futje_VALUE for futje_VALUE in 항목들 if futje_VALUE.filename.endswith('.dist-info/WHEEL')]
             if len(punë_Listë) != 1:
                 raise ValueError('wheel punë_VALUE 명세가 필요합니다.')
@@ -83,7 +83,7 @@ def 압축풀기(skedar_futje_emër, të_dhëna, Emër, version_VALUE):
                 futje_COUNT += 1
                 전체크기 += futje_VALUE.size
                 if futje_COUNT > 256 or 전체크기 > 1048576:
-                    raise ValueError('arkiv_VALUE liroj_hapësira_ruajtëse Madhësi 제한 초과')
+                    raise ValueError('arkiv_VALUE liroj_hapësira_ruajtëse Madhësi Limiti 초과')
                 vlerësoj_shteg(futje_VALUE.name, False)
                 부분들 = futje_VALUE.name.split('/')
                 뿌리들.add(부분들[0])
@@ -121,7 +121,7 @@ def 웹읽기(email, 한도):
             raise ValueError('예상하지 않은 배포 email lëviz_VALUE')
         të_dhëna = replikë.read(한도 + 1)
     if len(të_dhëna) > 한도:
-        raise ValueError('배포 Kartelë Madhësi 제한 초과')
+        raise ValueError('배포 Kartelë Madhësi Limiti 초과')
     return të_dhëna
 
 
@@ -158,12 +158,12 @@ class grupoj_depo:
             msinfo32_exe = json.loads(웹읽기(email, 4194304).decode())
             if msinfo32_exe['info'].get('requires_dist'):
                 raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다.')
-            후보 = [futje_VALUE for futje_VALUE in msinfo32_exe['urls'] if not futje_VALUE.get('yanked') and futje_VALUE['filename'].endswith('-none-any.whl')]
-            if not 후보 and Emër.startswith('micropython-'):
-                후보 = [futje_VALUE for futje_VALUE in msinfo32_exe['urls'] if not futje_VALUE.get('yanked') and futje_VALUE['filename'].endswith('.tar.gz')]
-            if not 후보:
+            kandidat = [futje_VALUE for futje_VALUE in msinfo32_exe['urls'] if not futje_VALUE.get('yanked') and futje_VALUE['filename'].endswith('-none-any.whl')]
+            if not kandidat and Emër.startswith('micropython-'):
+                kandidat = [futje_VALUE for futje_VALUE in msinfo32_exe['urls'] if not futje_VALUE.get('yanked') and futje_VALUE['filename'].endswith('.tar.gz')]
+            if not kandidat:
                 raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
-            përzgjedhje_VALUE = 후보[0]
+            përzgjedhje_VALUE = kandidat[0]
             të_dhëna = 웹읽기(përzgjedhje_VALUE['url'], 4194304)
             if hashlib.sha256(të_dhëna).hexdigest() != përzgjedhje_VALUE['digests']['sha256']:
                 raise ValueError('PyPI 배포 Kartelë SHA-256 불일치')
@@ -185,10 +185,10 @@ class 꾸러미요청(socketserver.BaseRequestHandler):
         try:
             요청 = bytearray()
             while b'\n' not in 요청 and len(요청) < 100:
-                조각 = 자신.request.recv(100 - len(요청))
-                if not 조각:
+                thyez = 자신.request.recv(100 - len(요청))
+                if not thyez:
                     return
-                요청.extend(조각)
+                요청.extend(thyez)
             if not 요청.endswith(b'\n') or 요청.count(b'\n') != 1:
                 raise ValueError('잘못된 grupoj 요청')
             replikë = 자신.server.depo_rrënjë.Përgatit(요청[:-1].decode('ascii'))

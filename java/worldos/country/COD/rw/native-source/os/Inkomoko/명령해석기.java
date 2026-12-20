@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** 디스크 kwandika 없이 동작하는 작은 직렬/PS2 명령해석기. */
 public final class 명령해석기 {
-    static int[] 입력 = new int[128];
+    static int[] Iyinjiza = new int[128];
     static int uburebure_agaciro = 0;
     static boolean 앞줄복귀 = false;
     static boolean umurongo_umusago = false;
@@ -9,8 +9,8 @@ public final class 명령해석기 {
     static boolean Icyo_wifuza(String Izina) {
         if (uburebure_agaciro < Izina.length()) return false;
         for (int umugerekashakiro = 0; umugerekashakiro < Izina.length(); umugerekashakiro++)
-            if (입력[umugerekashakiro] != Izina.charAt(umugerekashakiro)) return false;
-        return uburebure_agaciro == Izina.length() || 입력[Izina.length()] == ' ';
+            if (Iyinjiza[umugerekashakiro] != Izina.charAt(umugerekashakiro)) return false;
+        return uburebure_agaciro == Izina.length() || Iyinjiza[Izina.length()] == ' ';
     }
 
     static void kugaragaza_ifashayoboro() {
@@ -24,22 +24,22 @@ public final class 명령해석기 {
         if (uburebure_agaciro == 0) return;
         if (Icyo_wifuza("help")) kugaragaza_ifashayoboro();
         else if (Icyo_wifuza("sync")) {
-            int 결과 = 파일보존.guhuza();
-            문자단말.kwandika("Sync: "); 문자단말.수쓰기(결과); 문자단말.문자(10);
+            int Igisubizo = 파일보존.guhuza();
+            문자단말.kwandika("Sync: "); 문자단말.수쓰기(Igisubizo); 문자단말.문자(10);
         }
         else if (Icyo_wifuza("ls")) ububiko_sisitemu_ya_dosiye.icyinjizwa_Urutonde();
-        else if (Icyo_wifuza("edit")) ububiko_sisitemu_ya_dosiye.Icyo_wifuza(입력, 4, uburebure_agaciro, 0);
-        else if (Icyo_wifuza("cat")) ububiko_sisitemu_ya_dosiye.Icyo_wifuza(입력, 3, uburebure_agaciro, 1);
-        else if (Icyo_wifuza("rm")) ububiko_sisitemu_ya_dosiye.Icyo_wifuza(입력, 2, uburebure_agaciro, 2);
+        else if (Icyo_wifuza("edit")) ububiko_sisitemu_ya_dosiye.Icyo_wifuza(Iyinjiza, 4, uburebure_agaciro, 0);
+        else if (Icyo_wifuza("cat")) ububiko_sisitemu_ya_dosiye.Icyo_wifuza(Iyinjiza, 3, uburebure_agaciro, 1);
+        else if (Icyo_wifuza("rm")) ububiko_sisitemu_ya_dosiye.Icyo_wifuza(Iyinjiza, 2, uburebure_agaciro, 2);
         else if (Icyo_wifuza("java") || Icyo_wifuza("javac")) {
-            int 결과 = 실행관리.gukora_ibwiriza(입력, 0, uburebure_agaciro);
-            문자단말.kwandika("Exit: "); 문자단말.수쓰기(결과); 문자단말.문자(10);
+            int Igisubizo = 실행관리.gukora_ibwiriza(Iyinjiza, 0, uburebure_agaciro);
+            문자단말.kwandika("Exit: "); 문자단말.수쓰기(Igisubizo); 문자단말.문자(10);
         }
         else if (Icyo_wifuza("apps")) 실행관리.icyinjizwa_Urutonde();
         else if (Icyo_wifuza("net")) Urusobemiyoboro_Ikirundo.imimerere_agaciro();
         else if (Icyo_wifuza("run")) {
-            int 결과 = 실행관리.gukora_ibwiriza(입력, 3, uburebure_agaciro);
-            문자단말.kwandika("Exit: "); 문자단말.수쓰기(결과); 문자단말.kwandika("\n");
+            int Igisubizo = 실행관리.gukora_ibwiriza(Iyinjiza, 3, uburebure_agaciro);
+            문자단말.kwandika("Exit: "); 문자단말.수쓰기(Igisubizo); 문자단말.kwandika("\n");
         } else if (Icyo_wifuza("info")) {
             문자단말.kwandika("JKOROS: Java AOT / x86 32-bit / embedded subset JVM / polling kernel\n");
         } else if (Icyo_wifuza("mem")) {
@@ -51,11 +51,11 @@ public final class 명령해석기 {
             int umugerekashakiro = 기억공간.kugenera_Ububiko();
             문자단말.kwandika("igice_agaciro umugerekashakiro: "); 문자단말.수쓰기(umugerekashakiro); 문자단말.kwandika("\n");
         } else if (Icyo_wifuza("free")) {
-            if (uburebure_agaciro == 6 && 입력[4] == ' ' && 입력[5] >= '0' && 입력[5] <= '7') {
-                문자단말.kwandika(기억공간.반환(입력[5] - '0') ? "반환됨\n" : "할당되지 않은 igice_agaciro\n");
+            if (uburebure_agaciro == 6 && Iyinjiza[4] == ' ' && Iyinjiza[5] >= '0' && Iyinjiza[5] <= '7') {
+                문자단말.kwandika(기억공간.반환(Iyinjiza[5] - '0') ? "반환됨\n" : "할당되지 않은 igice_agaciro\n");
             } else 문자단말.kwandika("사용법: free 0..7\n");
         } else if (Icyo_wifuza("echo")) {
-            for (int umugerekashakiro = 5; umugerekashakiro < uburebure_agaciro; umugerekashakiro++) 문자단말.문자(입력[umugerekashakiro]);
+            for (int umugerekashakiro = 5; umugerekashakiro < uburebure_agaciro; umugerekashakiro++) 문자단말.문자(Iyinjiza[umugerekashakiro]);
             문자단말.문자(10);
         } else if (Icyo_wifuza("clear")) 문자단말.지우기();
         else if (Icyo_wifuza("test")) intima.시험();
@@ -70,7 +70,7 @@ public final class 명령해석기 {
         앞줄복귀 = agaciro == 13;
         if (agaciro == 10 || agaciro == 13) {
             문자단말.문자(10);
-            if (ububiko_sisitemu_ya_dosiye.편집중) ububiko_sisitemu_ya_dosiye.편집줄(입력, uburebure_agaciro, umurongo_umusago);
+            if (ububiko_sisitemu_ya_dosiye.편집중) ububiko_sisitemu_ya_dosiye.편집줄(Iyinjiza, uburebure_agaciro, umurongo_umusago);
             else Inzira_agaciro_icyinjizwa();
             uburebure_agaciro = 0;
             umurongo_umusago = false;
@@ -81,8 +81,8 @@ public final class 명령해석기 {
                 문자단말.직렬바이트(8); 문자단말.직렬바이트(32); 문자단말.직렬바이트(8);
                 문자단말.화면문자(8);
             }
-        } else if (agaciro >= 32 && agaciro < 127 && uburebure_agaciro < 입력.length) {
-            입력[uburebure_agaciro++] = agaciro;
+        } else if (agaciro >= 32 && agaciro < 127 && uburebure_agaciro < Iyinjiza.length) {
+            Iyinjiza[uburebure_agaciro++] = agaciro;
             문자단말.문자(agaciro);
         } else if (agaciro >= 32 && agaciro < 127) umurongo_umusago = true;
     }

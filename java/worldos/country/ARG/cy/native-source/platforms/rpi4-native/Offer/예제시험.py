@@ -16,7 +16,7 @@ from 예제되돌림서버 import 되돌림서버
 from Gweithredu_gorchymyn import prosiect_gwraidd
 
 
-def test_언어(Iaith,되돌림서버항목,mesur_data):
+def test_Iaith(Iaith,되돌림서버항목,mesur_data):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));ffeil_trosglwyddo_rhif_porth=임시자원.getsockname()[1]
     Proses=subprocess.Popen(['python3',str(prosiect_gwraidd/'Offer/Gweithredu_gorchymyn.py'),'--desktop','--network','--port','0','--ftp-port',str(ffeil_trosglwyddo_rhif_porth)],
@@ -107,13 +107,13 @@ def test_언어(Iaith,되돌림서버항목,mesur_data):
         elif Iaith=='c':
             for Enw,전달값,예상결과 in [('Allbwn','', 'C Allbwn: 안녕하세요 😀'),('Ffeil','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.UDP_porth),'C 네트워크 dilysu: UDP 한글')]:
-                Gweithredu_gorchymyn('cc '+Enw+'예제.c -o Gweithredu_gorchymyn','Compiled native ARM64 ELF:')
+                Gweithredu_gorchymyn('cc '+Enw+'enghraifft.c -o Gweithredu_gorchymyn','Compiled native ARM64 ELF:')
                 Gweithredu_gorchymyn('./Gweithredu_gorchymyn'+전달값,예상결과)
             Gweithredu_gorchymyn('cc 그래픽예제.c -o Gweithredu_gorchymyn','Compiled native ARM64 ELF:');graffeg_gorchymyn='./Gweithredu_gorchymyn'
         else:
             for Enw,전달값,예상결과 in [('Allbwn','','PYTHON Allbwn: 안녕하세요 😀'),('Ffeil','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.UDP_porth),'PYTHON 네트워크 dilysu: UDP 한글')]:
-                Gweithredu_gorchymyn('python '+Enw+'예제.py'+전달값,예상결과)
+                Gweithredu_gorchymyn('python '+Enw+'enghraifft.py'+전달값,예상결과)
             graffeg_gorchymyn='python 그래픽예제.py'
         START_lluniad=START_OFFSET(graffeg_gorchymyn)
         Testun=수신하기('그림을 확인한 BACK_VALUE Enter를 누르세요.\r\n'.encode(),START_lluniad)
@@ -130,7 +130,7 @@ def test_언어(Iaith,되돌림서버항목,mesur_data):
         assert 'exit 0' in 수신하기(b'jkoros-native> ',START_lluniad)
         if Iaith=='java':
             START_ffenestr=START_OFFSET('java 창예제')
-            수신하기('GUI 예제 Paratoi: 창예제'.encode(),START_ffenestr)
+            수신하기('GUI enghraifft Paratoi: 창예제'.encode(),START_ffenestr)
             def clicio_VALUE(가로,Ar_i_fyny_safle):
                 for botwm in (1,0):cleient.sendall(struct.pack('>BBHH',5,botwm,가로,Ar_i_fyny_safle))
             time.sleep(.3)
@@ -176,7 +176,7 @@ def Gweithredu_2():
     try:
         with 되돌림서버() as 되돌림서버항목:
             for Iaith in ('java','c','python'):
-                test_언어(Iaith,되돌림서버항목,mesur_data);dilysu_adrodd['languages'].append(Iaith)
+                test_Iaith(Iaith,되돌림서버항목,mesur_data);dilysu_adrodd['languages'].append(Iaith)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert 되돌림서버항목.수신됨==[(ardal_VALUE,data.encode()) for ardal_VALUE,data in 예상결과],되돌림서버항목.수신됨
             dilysu_adrodd['host_network_payloads']=[{'protocol':ardal_VALUE,'text':data.decode()} for ardal_VALUE,data in 되돌림서버항목.수신됨]

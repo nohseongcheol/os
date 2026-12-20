@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 Vykonať_príkaz, zlyhanie_VALUE/zdroj_VALUE 경계 시험."""
+"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 Vykonať_príkaz, zlyhanie_VALUE/zdroj_VALUE hranica 시험."""
 import argparse
 import hashlib
 import json
@@ -127,7 +127,7 @@ def test_spustiť(종류):
             počítač_5eb260fa.Príkaz('javac Calc.java', ['javac error:', 'Exit: 1'])
             počítač_5eb260fa.Príkaz('java Calc 6 guest', ['\r\n720\r\n', 'Exit: 0'])
         # šprint_VALUE 실행은 používateľ halda_VALUE/프레임을 매번 초기화한다.
-        for 수 in range(12):
+        for číslo in range(12):
             počítač_5eb260fa.Príkaz('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         počítač_5eb260fa.Príkaz('java Calc nope guest', ['NumberFormatException', 'Exit: 1'])
         počítač_5eb260fa.Príkaz('java Calc 6', ['ArrayIndexOutOfBoundsException', 'Exit: 1'])
@@ -151,8 +151,8 @@ def test_spustiť(종류):
         počítač_5eb260fa.Príkaz('.save', ['Too much input; original preserved'])
         počítač_5eb260fa.Príkaz('javac Hello.java', ['Compiled:', 'Exit: 0'])
         úprava_VALUE(počítač_5eb260fa, 'Full.java', 'public class Full { public static void main(String[] args) {} }')
-        for 수 in range(3):
-            úprava_VALUE(počítač_5eb260fa, 'f' + str(수), 'occupied')
+        for číslo in range(3):
+            úprava_VALUE(počítač_5eb260fa, 'f' + str(číslo), 'occupied')
         počítač_5eb260fa.Príkaz('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
         počítač_5eb260fa.Príkaz('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in počítač_5eb260fa.LOG_RECORD.decode('utf-8', 'replace')
@@ -177,12 +177,12 @@ def 주코드(údaje):
         pozícia_VALUE += 4
         return VALUE
     문자들 = {}
-    for 수 in range(1, 짧()):
+    for číslo in range(1, 짧()):
         종류 = údaje[pozícia_VALUE]
         pozícia_VALUE += 1
         if 종류 == 1:
             dĺžka_VALUE = 짧()
-            문자들[수] = údaje[pozícia_VALUE:pozícia_VALUE + dĺžka_VALUE]
+            문자들[číslo] = údaje[pozícia_VALUE:pozícia_VALUE + dĺžka_VALUE]
             pozícia_VALUE += dĺžka_VALUE
         elif 종류 in (7, 8): pozícia_VALUE += 2
         elif 종류 in (3, 9, 10, 12): pozícia_VALUE += 4
@@ -191,11 +191,11 @@ def 주코드(údaje):
     položka_COUNT = 짧()
     pozícia_VALUE += položka_COUNT * 2
     assert 짧() == 0
-    for 수 in range(짧()):
+    for číslo in range(짧()):
         짧()
         Názov = 짧()
         짧()
-        for 수 in range(짧()):
+        for číslo in range(짧()):
             atribút_VALUE = 짧()
             Veľkosť = 정()
             if 문자들[Názov] == b'main' and 문자들[atribút_VALUE] == b'Code':

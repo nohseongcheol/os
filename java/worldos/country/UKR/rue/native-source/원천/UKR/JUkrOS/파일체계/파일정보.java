@@ -2,16 +2,16 @@
 package UKR.JUkrOS.파일체계;
 
 public final class 파일정보 {
-    private final int 크기;
+    private final int Розмір_в_байтах;
     private final int 형태;
 
-    public 파일정보(int 크기, int 형태) {
-        this.크기 = 크기;
+    public 파일정보(int Розмір_в_байтах, int 형태) {
+        this.Розмір_в_байтах = Розмір_в_байтах;
         this.형태 = 형태;
     }
 
-    public int 크기() {
-        return 크기;
+    public int Розмір_в_байтах() {
+        return Розмір_в_байтах;
     }
 
     public int 형태() {

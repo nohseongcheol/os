@@ -21,11 +21,11 @@ int main(int 인수개수, char **دلیل_فرست) {
     تصدیق_کرو(بنھنا_پتا(종단점, (struct sockaddr *)&مقامی_سکوپ, sizeof مقامی_سکوپ) == 0);
     تصدیق_کرو(통신주소읽기(종단점, (struct sockaddr *)&مقامی_سکوپ, &لمبائی_قدر) == 0 && ntohs(مقامی_سکوپ.sin_port) >= 49152);
     تصدیق_کرو(بنھنا_پتا(종단점, (struct sockaddr *)&مقامی_سکوپ, sizeof مقامی_سکوپ) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    تصدیق_کرو(bind(둘째, (struct sockaddr *)&مقامی_سکوپ, sizeof مقامی_سکوپ) == -1 && errno == EADDRINUSE);
-    تصدیق_کرو(close(둘째) == 0);
-    둘째 = dup(종단점);
-    تصدیق_کرو(close(종단점) == 0); 종단점 = 둘째;
+    int دوجا = socket(AF_INET, SOCK_DGRAM, 0);
+    تصدیق_کرو(bind(دوجا, (struct sockaddr *)&مقامی_سکوپ, sizeof مقامی_سکوپ) == -1 && errno == EADDRINUSE);
+    تصدیق_کرو(close(دوجا) == 0);
+    دوجا = dup(종단점);
+    تصدیق_کرو(close(종단점) == 0); 종단점 = دوجا;
     ہم_سر_قدر.sin_family = AF_INET; ہم_سر_قدر.sin_port = 망차례짧은수(접속번호);
     تصدیق_کرو(망주소해석하기(AF_INET, "10.0.2.2", &ہم_سر_قدر.sin_addr) == 1);
     struct timeval 대기 = {0, 200000};

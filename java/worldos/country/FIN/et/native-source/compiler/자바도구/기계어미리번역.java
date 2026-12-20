@@ -9,15 +9,15 @@ import java.util.regex.*;
 /** Java tund_VALUE 파일에서 독립 ARM64 커널용 C 원문을 만든다. host JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Tõlkimine_tõrge extends RuntimeException {
-        Tõlkimine_tõrge(String 설명) { super(설명); }
+        Tõlkimine_tõrge(String Kirjeldus) { super(Kirjeldus); }
     }
     static final class andmed_Reader {
         final byte[] andmed;
         int Asukoht;
         andmed_Reader(byte[] 입력자료) { andmed = 입력자료; }
-        byte[] Lugemine(int 길이) {
-            if (길이 < 0 || 길이 > andmed.length - Asukoht) throw new Tõlkimine_tõrge("잘린 tund_VALUE 또는 Käsk andmed");
-            byte[] TULEMUS = Arrays.copyOfRange(andmed, Asukoht, Asukoht + 길이); Asukoht += 길이; return TULEMUS;
+        byte[] Lugemine(int pikkus) {
+            if (pikkus < 0 || pikkus > andmed.length - Asukoht) throw new Tõlkimine_tõrge("잘린 tund_VALUE 또는 Käsk andmed");
+            byte[] TULEMUS = Arrays.copyOfRange(andmed, Asukoht, Asukoht + pikkus); Asukoht += pikkus; return TULEMUS;
         }
         int 한바이트() { if (Asukoht >= andmed.length) throw new Tõlkimine_tõrge("잘린 Käsk andmed"); return andmed[Asukoht++] & 255; }
         int 두바이트() { return (한바이트() << 8) | 한바이트(); }
@@ -56,13 +56,13 @@ public final class 기계어미리번역 {
             Reader_VALUE.Lugemine(4);
             int kaup_COUNT = Reader_VALUE.두바이트(); 상수종류 = new int[kaup_COUNT]; konstant_andmed = new Object[kaup_COUNT];
             for (int 순번 = 1; 순번 < kaup_COUNT; 순번++) {
-                int 종류 = Reader_VALUE.한바이트(); 상수종류[순번] = 종류;
-                switch (종류) {
+                int tüüp = Reader_VALUE.한바이트(); 상수종류[순번] = tüüp;
+                switch (tüüp) {
                     case 1:
-                        int 길이 = Reader_VALUE.두바이트();
-                        byte[] märk_puhver = Reader_VALUE.Lugemine(길이), 길이붙인자료 = new byte[길이 + 2];
-                        길이붙인자료[0] = (byte)(길이 >> 8); 길이붙인자료[1] = (byte)길이;
-                        System.arraycopy(märk_puhver, 0, 길이붙인자료, 2, 길이);
+                        int pikkus = Reader_VALUE.두바이트();
+                        byte[] märk_puhver = Reader_VALUE.Lugemine(pikkus), 길이붙인자료 = new byte[pikkus + 2];
+                        길이붙인자료[0] = (byte)(pikkus >> 8); 길이붙인자료[1] = (byte)pikkus;
+                        System.arraycopy(märk_puhver, 0, 길이붙인자료, 2, pikkus);
                         konstant_andmed[순번] = new DataInputStream(new ByteArrayInputStream(길이붙인자료)).readUTF(); break;
                     case 3: konstant_andmed[순번] = Reader_VALUE.네바이트(); break;
                     case 4: Reader_VALUE.Lugemine(4); break;
@@ -71,7 +71,7 @@ public final class 기계어미리번역 {
                     case 9: case 10: case 11: case 12: case 18:
                         konstant_andmed[순번] = new int[]{Reader_VALUE.두바이트(), Reader_VALUE.두바이트()}; break;
                     case 15: konstant_andmed[순번] = new int[]{Reader_VALUE.한바이트(), Reader_VALUE.두바이트()}; break;
-                    default: throw new Tõlkimine_tõrge("지원하지 않는 konstant_VALUE 종류: " + 종류);
+                    default: throw new Tõlkimine_tõrge("지원하지 않는 konstant_VALUE tüüp: " + tüüp);
                 }
             }
             Reader_VALUE.두바이트(); Nimi_2 = klassinimi(Reader_VALUE.두바이트());
@@ -134,10 +134,10 @@ public final class 기계어미리번역 {
         }
         return TULEMUS;
     }
-    static String sümbol(String 종류, String... 부분들) {
+    static String sümbol(String tüüp, String... 부분들) {
         try {
             byte[] räsikood_Fail = MessageDigest.getInstance("SHA-256").digest(String.join("\0", 부분들).getBytes(StandardCharsets.UTF_8));
-            StringBuilder Tekst = new StringBuilder("j_" + 종류 + "_");
+            StringBuilder Tekst = new StringBuilder("j_" + tüüp + "_");
             for (int 순번 = 0; 순번 < 12; 순번++) Tekst.append(String.format(Locale.ROOT, "%02x", räsikood_Fail[순번] & 255));
             return Tekst.toString();
         } catch (Exception VIGA) { throw new Tõlkimine_tõrge(VIGA.toString()); }
@@ -185,7 +185,7 @@ public final class 기계어미리번역 {
         for (int 순번 = 0; 순번 < kaup_COUNT; 순번++) 인수들.add("word a" + 순번);
         return "static word " + sümbol("method", viide.부분들()) + "(" + (kaup_COUNT == 0 ? "void" : String.join(", ", 인수들)) + ")";
     }
-    void tšekk_kohalik(int INDEX, int 지역변수수) { if (INDEX < 0 || INDEX >= 지역변수수) throw new Tõlkimine_tõrge("kohalik_skoop 변수 INDEX klipp VIGA"); }
+    void tšekk_kohalik(int INDEX, int 지역변수수) { if (INDEX < 0 || INDEX >= 지역변수수) throw new Tõlkimine_tõrge("kohalik_skoop Muutuja INDEX klipp VIGA"); }
     void 분기넣기(List<String> Väljund, Set<Integer> haru_Loend, int Asukoht, int 이동량, String tingimus) {
         int sihtkoht_VALUE = Asukoht + 이동량; haru_Loend.add(sihtkoht_VALUE);
         Väljund.add((tingimus == null ? "" : "if (" + tingimus + ") ") + "goto b" + sihtkoht_VALUE + ";");
@@ -195,7 +195,7 @@ public final class 기계어미리번역 {
         andmed_Reader Reader_VALUE = new andmed_Reader(sisu_andmed); int 쌓임깊이 = Reader_VALUE.두바이트(), 지역변수수 = Reader_VALUE.두바이트();
         andmed_Reader käsk_andmed = new andmed_Reader(Reader_VALUE.Lugemine(Reader_VALUE.네바이트()));
         if (Reader_VALUE.두바이트() != 0) throw new Tõlkimine_tõrge("try/catch/finally 미지원");
-        함수형식 vorming_VALUE = new 함수형식(FUNCTION_VALUE.서술); if (지역변수수 < vorming_VALUE.Argumendid.size()) throw new Tõlkimine_tõrge("매개변수보다 적은 kohalik_skoop 변수");
+        함수형식 vorming_VALUE = new 함수형식(FUNCTION_VALUE.서술); if (지역변수수 < vorming_VALUE.Argumendid.size()) throw new Tõlkimine_tõrge("매개변수보다 적은 kohalik_skoop Muutuja");
         tund_andmed tund_VALUE = 클래스들.get(FUNCTION_VALUE.omanik_VALUE);
         List<String> Väljund = new ArrayList<>(); Väljund.add(함수원형(FUNCTION_VALUE) + " {");
         Väljund.add("word s[" + Math.max(쌓임깊이, 1) + "], l[" + Math.max(지역변수수, 1) + "] = {0}, a,b,c,d; size_t sp = 0;");
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (käsk_andmed.Asukoht % 4 != 0) käsk_andmed.한바이트();
                 int vaikeväärtus = käsk_andmed.네바이트(); Väljund.add("a = POP();");
                 if (Käsk == 170) {
-                    int 아래 = käsk_andmed.네바이트(), 위 = käsk_andmed.네바이트(); long kaup_COUNT = (long)위 - 아래 + 1;
+                    int Alaservaga_tasa = käsk_andmed.네바이트(), Ülaservaga_tasa = käsk_andmed.네바이트(); long kaup_COUNT = (long)Ülaservaga_tasa - Alaservaga_tasa + 1;
                     if (kaup_COUNT < 1 || kaup_COUNT > (käsk_andmed.andmed.length - käsk_andmed.Asukoht) / 4) throw new Tõlkimine_tõrge("switch klipp VIGA");
-                    for (long VALUE = 아래; VALUE <= 위; VALUE++) 분기넣기(Väljund, haru_Loend, Asukoht, käsk_andmed.네바이트(), "(int32_t)a == (" + VALUE + ")");
+                    for (long VALUE = Alaservaga_tasa; VALUE <= Ülaservaga_tasa; VALUE++) 분기넣기(Väljund, haru_Loend, Asukoht, käsk_andmed.네바이트(), "(int32_t)a == (" + VALUE + ")");
                 } else {
                     int kaup_COUNT = käsk_andmed.네바이트(), esikaamera_andmed = 0;
                     if (kaup_COUNT < 0 || kaup_COUNT > (käsk_andmed.andmed.length - käsk_andmed.Asukoht) / 8) throw new Tõlkimine_tõrge("switch Suurus VIGA");
@@ -295,7 +295,7 @@ public final class 기계어미리번역 {
         }
         if (valim_VALUE == null || (함수들.get(valim_VALUE).pöördus_kirje & 0x100) != 0) throw new Tõlkimine_tõrge("내보낼 함수가 없음 또는 native FUNCTION_VALUE");
         함수형식 vorming_VALUE = new 함수형식(valim_VALUE.서술);
-        if ((진입점여부 && !vorming_VALUE.Argumendid.isEmpty()) || !Arrays.asList("V", "I").contains(vorming_VALUE.tagasi_saatma_näitaja)) throw new Tõlkimine_tõrge("kirje_p_VALUE 또는 C 경계 vorming_VALUE VIGA");
+        if ((진입점여부 && !vorming_VALUE.Argumendid.isEmpty()) || !Arrays.asList("V", "I").contains(vorming_VALUE.tagasi_saatma_näitaja)) throw new Tõlkimine_tõrge("kirje_p_VALUE 또는 C piir vorming_VALUE VIGA");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
         for (int 순번 = 0; 순번 < vorming_VALUE.Argumendid.size(); 순번++) {
             if (!vorming_VALUE.Argumendid.get(순번).equals("I")) throw new Tõlkimine_tõrge("C 경계는 int 인수만 tugi_VALUE");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern kogum_avaldis = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = kogum_avaldis.matcher(ALLIKAS); StringBuffer TULEMUS = new StringBuffer();
         while (찾개.find()) {
-            String Nimi_2 = 찾개.group(), 새이름 = Nimi_2;
+            String Nimi_2 = 찾개.group(), Uus_nimi = Nimi_2;
             if (!Nimi_2.startsWith("//") && !Nimi_2.startsWith("/*") && !Nimi_2.startsWith("\"") && !Nimi_2.startsWith("'") && !공개이름.contains(Nimi_2)) {
-                새이름 = nimetus_tabel.getOrDefault(Nimi_2, Nimi_2);
-                if (Nimi_2.matches("a[0-9]+")) 새이름 = "Argumendid" + Nimi_2.substring(1);
-                if (Nimi_2.matches("b[0-9]+")) 새이름 = "haru" + Nimi_2.substring(1);
+                Uus_nimi = nimetus_tabel.getOrDefault(Nimi_2, Nimi_2);
+                if (Nimi_2.matches("a[0-9]+")) Uus_nimi = "Argumendid" + Nimi_2.substring(1);
+                if (Nimi_2.matches("b[0-9]+")) Uus_nimi = "haru" + Nimi_2.substring(1);
                 if (범용표기) {
                     StringBuilder esitus_VALUE = new StringBuilder();
-                    for (char märk_VALUE : 새이름.toCharArray()) esitus_VALUE.append(märk_VALUE < 128 ? Character.toString(märk_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)märk_VALUE));
-                    새이름 = esitus_VALUE.toString();
+                    for (char märk_VALUE : Uus_nimi.toCharArray()) esitus_VALUE.append(märk_VALUE < 128 ? Character.toString(märk_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)märk_VALUE));
+                    Uus_nimi = esitus_VALUE.toString();
                 }
             }
-            찾개.appendReplacement(TULEMUS, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(TULEMUS, Matcher.quoteReplacement(Uus_nimi));
         }
         찾개.appendTail(TULEMUS); return TULEMUS.toString();
     }
@@ -376,7 +376,7 @@ public final class 기계어미리번역 {
         andmed_Reader Reader_VALUE = new andmed_Reader(sisu_SMS); Reader_VALUE.두바이트(); int kohalik_COUNT = Reader_VALUE.두바이트();
         andmed_Reader käsk_andmed = new andmed_Reader(Reader_VALUE.Lugemine(Reader_VALUE.네바이트()));
         if (Reader_VALUE.두바이트() != 0) throw new Tõlkimine_tõrge("try/catch/finally 미지원");
-        함수형식 vorming_VALUE = new 함수형식(FUNCTION_VALUE.서술); if (kohalik_COUNT < vorming_VALUE.Argumendid.size()) throw new Tõlkimine_tõrge("매개변수보다 적은 kohalik_skoop 변수");
+        함수형식 vorming_VALUE = new 함수형식(FUNCTION_VALUE.서술); if (kohalik_COUNT < vorming_VALUE.Argumendid.size()) throw new Tõlkimine_tõrge("매개변수보다 적은 kohalik_skoop Muutuja");
         Collections.addAll(Joon,".text",".globl " + marker_VALUE,".type " + marker_VALUE + ", @function",marker_VALUE + ":","pushl %ebp","movl %esp, %ebp","subl $" + kohalik_COUNT * 4 + ", %esp");
         for (int 순번 = 0; 순번 < vorming_VALUE.Argumendid.size(); 순번++) Collections.addAll(Joon,"movl " + (8 + 4 * (vorming_VALUE.Argumendid.size() - 순번 - 1)) + "(%ebp), %eax","movl %eax, -" + (4 * (순번 + 1)) + "(%ebp)");
         tund_andmed tund_VALUE = 클래스들.get(FUNCTION_VALUE.omanik_VALUE); Set<Integer> 경계들 = new HashSet<>(), haru_Loend = new HashSet<>();
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (Käsk == 170 || Käsk == 171) {
                 while (käsk_andmed.Asukoht % 4 != 0) käsk_andmed.한바이트();
                 int vaikeväärtus = Asukoht + käsk_andmed.네바이트(); haru_Loend.add(vaikeväärtus); Joon.add("popl %eax");
-                int kaup_COUNT, 아래 = 0;
-                if (Käsk == 170) { 아래 = käsk_andmed.네바이트(); int 위 = käsk_andmed.네바이트(); long 길이 = (long)위 - 아래 + 1; if (길이 < 1 || 길이 > (käsk_andmed.andmed.length - käsk_andmed.Asukoht) / 4) throw new Tõlkimine_tõrge("switch klipp VIGA"); kaup_COUNT = (int)길이; }
+                int kaup_COUNT, Alaservaga_tasa = 0;
+                if (Käsk == 170) { Alaservaga_tasa = käsk_andmed.네바이트(); int Ülaservaga_tasa = käsk_andmed.네바이트(); long pikkus = (long)Ülaservaga_tasa - Alaservaga_tasa + 1; if (pikkus < 1 || pikkus > (käsk_andmed.andmed.length - käsk_andmed.Asukoht) / 4) throw new Tõlkimine_tõrge("switch klipp VIGA"); kaup_COUNT = (int)pikkus; }
                 else { kaup_COUNT = käsk_andmed.네바이트(); if (kaup_COUNT < 0 || kaup_COUNT > (käsk_andmed.andmed.length - käsk_andmed.Asukoht) / 8) throw new Tõlkimine_tõrge("switch Suurus VIGA"); }
                 for (int 순번 = 0; 순번 < kaup_COUNT; 순번++) {
-                    int VALUE = Käsk == 170 ? 아래 + 순번 : käsk_andmed.네바이트(), sihtkoht_VALUE = Asukoht + käsk_andmed.네바이트(); haru_Loend.add(sihtkoht_VALUE);
+                    int VALUE = Käsk == 170 ? Alaservaga_tasa + 순번 : käsk_andmed.네바이트(), sihtkoht_VALUE = Asukoht + käsk_andmed.네바이트(); haru_Loend.add(sihtkoht_VALUE);
                     Collections.addAll(Joon,"cmpl $" + VALUE + ", %eax","je " + marker_VALUE + "_b" + sihtkoht_VALUE);
                 }
                 Joon.add("jmp " + marker_VALUE + "_b" + vaikeväärtus);
@@ -508,10 +508,10 @@ public final class 기계어미리번역 {
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",tund_tee.toString(),"-sourcepath",tund_tee.toString(),"-d",tund_tee.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int lähe_COUNT = 0;
-            for (Path 입력 : 입력들) {
-                if (Väljund.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new Tõlkimine_tõrge("Väljund 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); lähe_COUNT++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path Sisend : 입력들) {
+                if (Väljund.toAbsolutePath().normalize().equals(Sisend.toAbsolutePath().normalize())) throw new Tõlkimine_tõrge("Väljund 파일과 입력이 같음");
+                if (Sisend.toString().endsWith(".java")) { 자바명령.add(Sisend.toString()); lähe_COUNT++; }
+                else if (Sisend.toString().endsWith(".class")) 바이트코드.add(Sisend);
                 else throw new Tõlkimine_tõrge(".java 또는 .class만 tugi_VALUE");
             }
             if (lähe_COUNT > 0) Täida_tööriist(자바명령);
@@ -535,9 +535,9 @@ public final class 기계어미리번역 {
             Files.writeString(Paths.get(Väljund + ".s"),조립,StandardCharsets.UTF_8);
             List<String> sümbol_andmed = new ArrayList<>(), lähe_andmed = new ArrayList<>();
             for (meetod_viide viide : CONVERT_VALUE.함수들.keySet()) sümbol_andmed.add(andmed_string(sümbol("method",viide.부분들())) + ":" + andmed_string(viide.omanik_VALUE + "." + viide.Nimi_2 + viide.서술));
-            for (Path 입력 : 입력들) {
-                byte[] räsikood_Fail = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder Tekst = new StringBuilder(); for (byte VALUE : räsikood_Fail) Tekst.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
-                lähe_andmed.add(andmed_string(입력.toAbsolutePath().toString()) + ":" + andmed_string(Tekst.toString()));
+            for (Path Sisend : 입력들) {
+                byte[] räsikood_Fail = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(Sisend)); StringBuilder Tekst = new StringBuilder(); for (byte VALUE : räsikood_Fail) Tekst.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
+                lähe_andmed.add(andmed_string(Sisend.toAbsolutePath().toString()) + ":" + andmed_string(Tekst.toString()));
             }
             Files.writeString(Paths.get(Väljund + ".json"),"{\"target\":" + andmed_string(siht) + ",\"entry\":" + andmed_string(kirje_p) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",sümbol_andmed) + "},\"sources\":{" + String.join(",",lähe_andmed) + "}}\n",StandardCharsets.UTF_8);
         } finally {

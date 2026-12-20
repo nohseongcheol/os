@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define buka_fail open
-#define cipta_fail creat
-#define 파일자료읽기 read
-#define tulis_fail_data write
-#define Tutup_fail close
-#define cari_fail lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define alih_keluar_fail_pemasukan_nama unlink
-#define set_fail_kepanjangan ftruncate
-#define lakukan_storan_fail fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int buka_fail(const char *fail_pemasukan_nama, int buka_Seting, ...);
+int cipta_fail(const char *fail_pemasukan_nama, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *data, size_t bait_COUNT);
+ssize_t tulis_fail_data(int 파일서술자, const void *data, size_t bait_COUNT);
+int Tutup_fail(int 파일서술자);
+off_t cari_fail(int 파일서술자, off_t Ofset_VALUE, int projek_akar);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int alih_keluar_fail_pemasukan_nama(const char *fail_pemasukan_nama);
+int set_fail_kepanjangan(int 파일서술자, off_t bait_COUNT);
+int lakukan_storan_fail(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *status_VALUE);
+int 파일서술자제어(int 파일서술자, int Perintah, ...);
+#ifdef __cplusplus
+}
+#endif
 #define baca_sahaja_VALUE O_RDONLY
 #define tulis_sahaja_VALUE O_WRONLY
 #define baca_tulis O_RDWR

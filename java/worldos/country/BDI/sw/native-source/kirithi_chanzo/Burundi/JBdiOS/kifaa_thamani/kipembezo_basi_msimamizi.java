@@ -37,9 +37,9 @@ public final class kipembezo_basi_msimamizi {
     }
 
     public kifaa_thamani gundua_ingizo(int mchuuzi_kitambulishi, int kifaa_kitambulishi) {
-        for (kifaa_thamani 후보 : Vifaa_Orodha) {
-            if (후보.mchuuzi_kitambulishi == mchuuzi_kitambulishi && 후보.kifaa_kitambulishi == kifaa_kitambulishi) {
-                return 후보;
+        for (kifaa_thamani mwaniaji : Vifaa_Orodha) {
+            if (mwaniaji.mchuuzi_kitambulishi == mchuuzi_kitambulishi && mwaniaji.kifaa_kitambulishi == kifaa_kitambulishi) {
+                return mwaniaji;
             }
         }
         return null;

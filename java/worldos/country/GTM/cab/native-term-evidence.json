@@ -38,5 +38,100 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "둘": "biñá",
+      "하나": "aban",
+      "넷째": "ligádürün",
+      "다섯째": "lisengü",
+      "둘째": "libiáma",
+      "셋째": "lüruan",
+      "이름": "iri",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "넷째": [
+      "ligádürün",
+      "number-tables/garifuna.htm"
+    ],
+    "다섯째": [
+      "lisengü",
+      "number-tables/garifuna.htm"
+    ],
+    "둘": [
+      "biñá",
+      "wikt/two"
+    ],
+    "둘째": [
+      "libiáma",
+      "number-tables/garifuna.htm"
+    ],
+    "셋째": [
+      "lüruan",
+      "number-tables/garifuna.htm"
+    ],
+    "이름": [
+      "iri",
+      "wikt-native/Garifuna"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "aban",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "number-tables/garifuna.htm": {
+      "language": "Garifuna",
+      "sha256": "dacbafa5e4af98b24f2df6e850d7e89d2fd7e908422932af4f2638e9e8666cce",
+      "url": "https://www.omniglot.com/language/numbers/garifuna.htm"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Garifuna/iri": {
+      "url": "https://en.wiktionary.org/wiki/iri#Garifuna",
+      "language": "cab"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
   }
 }

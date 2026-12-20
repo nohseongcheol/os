@@ -7,8 +7,8 @@ public final class დავალება_სტატუსი_სეგმ�
     private int 영번쌓임주소;
     private int 입출력허용표위치 = 104;
 
-    public void 특권쌓임공간설정(int 조각, int მისამართი) {
-        영번쌓임조각 = 조각;
+    public void 특권쌓임공간설정(int ფარჩა, int მისამართი) {
+        영번쌓임조각 = ფარჩა;
         영번쌓임주소 = მისამართი;
     }
 

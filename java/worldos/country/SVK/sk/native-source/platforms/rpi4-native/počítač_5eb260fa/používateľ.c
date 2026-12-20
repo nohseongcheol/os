@@ -36,7 +36,7 @@ extern int používateľ_zadať(uintptr_t položka_bod, uintptr_t Vrstvy_Úloži
 extern void používateľ_vrátiť(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t koreň_adresa[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t stred[4][512] __attribute__((aligned(4096)));
 static uint64_t strana_Zoznam[používateľ_strana_COUNT] __attribute__((aligned(4096)));
 static uint8_t Povolenia_Zoznam[používateľ_strana_COUNT];
 static int Aktívny, Súbor_Zoznam[16], 리눅스규약;
@@ -101,22 +101,22 @@ static void Stop_TIMEOUT(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void START_TIMEOUT(void) {
-    uint64_t 간격 = FREQUENCY * 2, zapnúť = 1;
-    termín_čas = Hodiny_VALUE() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(zapnúť) : "memory");
+    uint64_t Rozostupy = FREQUENCY * 2, zapnúť = 1;
+    termín_čas = Hodiny_VALUE() + Rozostupy;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(Rozostupy), "r"(zapnúť) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned blok_údajov = 0; blok_údajov < 4; blok_údajov++) {
-        koreň_adresa[blok_údajov] = (uintptr_t)가운데[blok_údajov] | 3;
+        koreň_adresa[blok_údajov] = (uintptr_t)stred[blok_údajov] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t adresa = ((uintptr_t)blok_údajov << 30) | ((uintptr_t)순번 << 21);
-            가운데[blok_údajov][순번] = adresa | 1 | prístup_fixka | používateľ_nie_Vykonať;
-            if (adresa >= 0xfc000000ul) 가운데[blok_údajov][순번] |= nie_Vykonať_povolenie; // Device-nGnRnE
-            else 가운데[blok_údajov][순번] |= 보통기억; // Normal, non-cacheable
+            stred[blok_údajov][순번] = adresa | 1 | prístup_fixka | používateľ_nie_Vykonať;
+            if (adresa >= 0xfc000000ul) stred[blok_údajov][순번] |= nie_Vykonať_povolenie; // Device-nGnRnE
+            else stred[blok_údajov][순번] |= 보통기억; // Normal, non-cacheable
         }
     }
     for (unsigned SECOND_VALUE = 0; SECOND_VALUE < používateľ_strana_COUNT / 512; SECOND_VALUE++)
-        가운데[0][(používateľ_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(strana_Zoznam + SECOND_VALUE * 512) | 3;
+        stred[0][(používateľ_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(strana_Zoznam + SECOND_VALUE * 512) | 3;
     for (unsigned 순번 = 0; 순번 < používateľ_strana_COUNT; 순번++) strana_Zoznam[순번] = (používateľ_BASE + 순번 * veľkosť_stránky) | jadro_strana;
     uint64_t Pamäť_atribút_register = 0x4400, adresa_Preklad_riadenie = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -139,7 +139,7 @@ void 사용자체계준비(void) {
     počítač_register(IRQ_procesor_rozhranie + 4) = 0xff;
     počítač_register(IRQ_procesor_rozhranie + 8) = 0;
     // Security 확장이 없는 GICv2는 Secure 뷰로 보인다. Group1 enable과
-    // AckCtl을 함께 설정해야 IRQ 30을 IAR에서 정상 확인할 수 있다.
+    // AckCtl을 함께 설정해야 IRQ 30을 IAR에서 정상 확인할 číslo 있다.
     int Zabezpečenie = (počítač_register(IRQ_distribútor + 4) & (1u << 10)) != 0;
     počítač_register(IRQ_distribútor) = Zabezpečenie ? 1 : 3;
     počítač_register(IRQ_procesor_rozhranie) = Zabezpečenie ? 1 : 7;
@@ -267,7 +267,7 @@ static intptr_t 자체체계호출(používateľ_rám *Súbor_položka) {
         if (첫째값 == 1 || 첫째값 == 2) {
             uint64_t 출력시작=Hodiny_VALUE();
             for (size_t 순번 = 0; 순번 < bod_kódu; 순번++) Panel_Kanál(첫째값, ((const unsigned char *)SECOND_VALUE)[순번]);
-            /* 큰 tty를 그린 jadro_VALUE 시간만 돌려준다. EL0 계산 기한은 늘리지 않는다. */
+            /* 큰 tty를 그린 jadro_VALUE 시간만 돌려준다. EL0 kalkulácia 기한은 늘리지 않는다. */
             if(interaktívny){
                 termín_čas+=Hodiny_VALUE()-출력시작;
                 __asm__ volatile("msr cntp_cval_el0, %0; isb" :: "r"(termín_čas) : "memory");
@@ -363,7 +363,7 @@ static intptr_t 자체체계호출(používateľ_rám *Súbor_položka) {
         KR=(int32_t)보드글자읽기();
         if(KR==-4096)return KR;
         START_TIMEOUT();return KR<0?-11:KR;
-    case 17: { // 유한한 협력 počkaj_VALUE: 통신 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
+    case 17: { // 유한한 협력 počkaj_VALUE: Komunikácia 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
         if (첫째값 > 100) return -22;
         uint64_t ukončiť_hovor_čas = Hodiny_VALUE() + FREQUENCY * 첫째값 / 1000;
         do { 통신망살피기(); 파일전송살피기(); __asm__ volatile("yield"); } while (Hodiny_VALUE() < ukončiť_hovor_čas);
@@ -384,7 +384,7 @@ static intptr_t 자체체계호출(používateľ_rám *Súbor_položka) {
     case 21:
         if(bod_kódu>127)return -22;if(!používateľ_rozsah(SECOND_VALUE,bod_kódu*sizeof(uint32_t),0))return -14;
         return 화면글(vlastník_objekt,첫째값,(const uint32_t *)SECOND_VALUE,bod_kódu);
-    case 22: // 화면 Veľkosť dotaz_VALUE: 0=너비, 1=výška_VALUE. 사용자에게 주소를 노출하지 않는다.
+    case 22: // obrazovka Veľkosť dotaz_VALUE: 0=šírka, 1=výška_VALUE. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(používateľ_rám *Súbor_položka) {
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(používateľ_rám *Súbor_položka) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(Súbor_položka) : 자체체계호출(Súbor_položka);
 }
 static void vrátiť_jadro(používateľ_rám *Súbor_položka, int KR) {
@@ -581,3 +581,14 @@ uintptr_t Panel_používateľ_overiť(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].údaje, 잘못된실행항목들[순번].Veľkosť) != používateľ_spustiteľný_súbor_Chyba) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(Panel_používateľ_Súbor) board_user_file __attribute__((alias("Panel_používateľ_Súbor")));
+extern __typeof__(Panel_používateľ_overiť) board_user_validate __attribute__((alias("Panel_používateľ_overiť")));
+extern __typeof__(Panel_používateľ_spustiť) board_user_run __attribute__((alias("Panel_používateľ_spustiť")));
+extern __typeof__(Panel_používateľský_ovládací_prvok) board_user_control __attribute__((alias("Panel_používateľský_ovládací_prvok")));
+extern __typeof__(používateľská_výnimka) user_exception __attribute__((alias("používateľská_výnimka")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

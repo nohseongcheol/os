@@ -21,7 +21,7 @@ def 시작():
               'kernel_sha256': hashlib.sha256((기준 / 'build/kernel8.img').read_bytes()).hexdigest()}
     대화기록 = bytearray()
     자바원문 = 결과자료 / '꾸러미시험.java'
-    자바원문.write_text('public class 꾸러미시험 { public static void main(String[] 인수) throws Exception { 한국어.자체.출력.줄쓰기("JAR 실행: " + 인수[0]); 한국어.자체.파일.쓰기("jar.txt", "자체 커널 파일"); 한국어.자체.출력.줄쓰기(한국어.자체.파일.읽기("jar.txt")); } }', encoding='utf-8')
+    자바원문.write_text('public class 꾸러미시험 { public static void main(String[] 인수) throws Exception { 한국어.자체.출력.줄쓰기("JAR 실행: " + 인수[0]); 한국어.자체.फाइल.쓰기("jar.txt", "자체 커널 फाइल"); 한국어.자체.출력.줄쓰기(한국어.자체.फाइल.읽기("jar.txt")); } }', encoding='utf-8')
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준/'build/java-library/classes'), '-d', str(결과자료), str(자바원문)])
     압축꾸러미 = io.BytesIO()
     with zipfile.ZipFile(압축꾸러미, 'w', zipfile.ZIP_DEFLATED) as 자바꾸러미:
@@ -54,8 +54,8 @@ def 시작():
             파일전송접속 = ftplib.FTP(); 파일전송접속.encoding = 'utf-8'; 파일전송접속.connect('127.0.0.1', 접속번호, timeout=20); 파일전송접속.login()
             내용자료 = bytes(range(256)) * 32
             파일전송접속.storbinary('STOR binary.dat', io.BytesIO(내용자료))
-            결과 = bytearray(); 파일전송접속.retrbinary('RETR binary.dat', 결과.extend)
-            assert 결과 == 내용자료; assert 파일전송접속.size('binary.dat') == len(내용자료)
+            फिथाय = bytearray(); 파일전송접속.retrbinary('RETR binary.dat', फिथाय.extend)
+            assert फिथाय == 내용자료; assert 파일전송접속.size('binary.dat') == len(내용자료)
             검증기록['checks'].append('real TCP PASV binary STOR/RETR and SIZE, 8192 bytes including SLIP escapes')
             파일전송접속.storbinary('STOR 한글.txt', io.BytesIO('안녕하세요 😀\n'.encode()))
             assert '안녕하세요 😀' in 셸('cat 한글.txt')
@@ -65,46 +65,46 @@ def 시작():
             try: 파일전송접속.storbinary('STOR binary.dat', io.BytesIO(b'x' * 16385))
             except ftplib.error_perm as 보조항목: assert str(보조항목).startswith('552'), str(보조항목)
             else: raise AssertionError('oversized upload accepted')
-            결과 = bytearray(); 파일전송접속.retrbinary('RETR binary.dat', 결과.extend); assert 결과 == 내용자료
+            फिथाय = bytearray(); 파일전송접속.retrbinary('RETR binary.dat', फिथाय.extend); assert फिथाय == 내용자료
             검증기록['checks'].append('oversized replacement rejected; previous file preserved')
             with 파일전송접속.transfercmd('STOR pending.txt') as 올리기:
                 # A control command must not change the active upload's destination.
                 assert 파일전송접속.size('binary.dat') == len(내용자료)
                 올리기.sendall(b'UPLOAD TARGET PRESERVED')
             assert 파일전송접속.voidresp().startswith('226')
-            결과 = bytearray(); 파일전송접속.retrbinary('RETR pending.txt', 결과.extend)
-            assert 결과 == b'UPLOAD TARGET PRESERVED'
-            결과 = bytearray(); 파일전송접속.retrbinary('RETR binary.dat', 결과.extend)
-            assert 결과 == 내용자료
+            फिथाय = bytearray(); 파일전송접속.retrbinary('RETR pending.txt', फिथाय.extend)
+            assert फिथाय == b'UPLOAD TARGET PRESERVED'
+            फिथाय = bytearray(); 파일전송접속.retrbinary('RETR binary.dat', फिथाय.extend)
+            assert फिथाय == 내용자료
             파일전송접속.delete('pending.txt')
             검증기록['checks'].append('interleaved SIZE cannot change the active STOR destination')
             파일전송접속.storbinary('STOR 인사.jar', io.BytesIO(압축꾸러미.getvalue()))
             글 = 셸('java -jar 인사.jar 누리')
-            assert 'JAR 실행: 누리' in 글 and '자체 커널 파일' in 글 and 'exit 0' in 글, 글
+            assert 'JAR 실행: 누리' in 글 and '자체 커널 फाइल' in 글 and 'exit 0' in 글, 글
             글 = 셸('./인사.jar 세상')
             assert 'JAR 실행: 세상' in 글 and 'exit 0' in 글, 글
             검증기록['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct 자료 { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct 자료 값 = {합(10), 1.25}; if (값.수 != 55 || 값.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = 파일열기("cc.txt", 읽고쓰기 | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; 파일자료쓰기(문서, 인사, sizeof(인사)-1); 파일닫기(문서); 파일자료쓰기(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct 자료 { int 수; double 비율; };\nint दाजाबगासै(int n) { return n ? n + दाजाबगासै(n-1) : 0; }\nint main(void) { struct 자료 बेसेन = {दाजाबगासै(10), 1.25}; if (बेसेन.수 != 55 || बेसेन.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = 파일열기("cc.txt", 읽고쓰기 | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; 파일자료쓰기(문서, 인사, sizeof(인사)-1); 파일닫기(문서); 파일자료쓰기(1, 인사, sizeof(인사)-1); return 0; }\n'
             파일전송접속.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             글 = 셸('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in 글 and 'exit 0' in 글, 글
             글 = 셸('run 한글.elf'); assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글, 글
             assert 'CC NATIVE PASS' in 셸('cat cc.txt')
             실행파일 = bytearray(); 파일전송접속.retrbinary('RETR 한글.elf', 실행파일.extend)
             assert 실행파일[:4] == b'\x7fELF' and 실행파일[18:20] == b'\xb7\x00'
-            파일전송접속.storbinary('STOR 복사.elf', io.BytesIO(실행파일)); 글 = 셸('run 복사.elf'); assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글, 글
+            파일전송접속.storbinary('STOR कपि_खालाम.elf', io.BytesIO(실행파일)); 글 = 셸('run कपि_खालाम.elf'); assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글, 글
             파일전송접속.storbinary('STOR 실행', io.BytesIO(실행파일)); 글=셸('./실행');assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글,글
             파일전송접속.storbinary('STOR मुं.txt', io.BytesIO(실행파일)); 글=셸('./मुं.txt');assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글,글
             셸('rm 실행 मुं.txt')
             검증기록['checks'].append('guest TinyCC compiles UTF-8 C with recursion/struct/double and Korean POSIX; ELF64 download, re-upload and EL0 execution')
-            셸('rm binary.dat 한글.txt 한글.c 한글.elf 복사.elf cc.txt jar.txt')
+            셸('rm binary.dat 한글.txt 한글.c 한글.elf कपि_खालाम.elf cc.txt jar.txt')
             리눅스파일,예상결과=리눅스예제(결과자료/'linux-reference')
             파일전송접속.storbinary('STOR 리눅스인사',io.BytesIO(리눅스파일.read_bytes()))
             글=셸('./리눅스인사');assert 'exit -8' in 글,글
             글=셸('run --linux 리눅스인사 한글인수');assert 예상결과+'exit 0' in 글,글
             assert 'LINUX ELF FILE IO' in 셸('cat linux.txt')
             파일전송접속.delete('리눅스인사');파일전송접속.delete('linux.txt')
-            파일전송접속.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in 셸('./거짓.elf');파일전송접속.delete('거짓.elf')
+            파일전송접속.storbinary('STOR नंखाय.elf',io.BytesIO(b'plain text'))
+            assert '실행할 수 없습니다:' in 셸('./नंखाय.elf');파일전송접속.delete('नंखाय.elf')
             검증기록['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as 되돌림서버항목:
                 통신원문 = 결과자료/'바깥통신.java'
@@ -112,12 +112,12 @@ def 시작():
 public class 바깥통신 { public static void main(String[] args) throws Exception {
  Socket 연결 = 한국어.자체.연결통신.연결("10.0.2.2", Integer.parseInt(args[0]));
  연결.getOutputStream().write("TCP 한글\\n".getBytes("UTF-8"));
- byte[] 원문 = "TCP 한글\\n".getBytes("UTF-8");
- for (int i=0;i<원문.length;i++) if (연결.getInputStream().read() != (원문[i]&255)) throw new RuntimeException("TCP mismatch");
+ byte[] फुंखा_क_ड = "TCP 한글\\n".getBytes("UTF-8");
+ for (int i=0;i<फुंखा_क_ड.length;i++) if (연결.getInputStream().read() != (फुंखा_क_ड[i]&255)) throw new RuntimeException("TCP mismatch");
  연결.close();
- DatagramSocket 종단 = 한국어.자체.통신.열기(0); 한국어.자체.통신.대기시간(종단, 500);
- 한국어.자체.통신.보내기(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!한국어.자체.통신.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket 종단 = 한국어.자체.फोनांजाब.खेव(0); 한국어.자체.फोनांजाब.대기시간(종단, 500);
+ 한국어.자체.फोनांजाब.보내기(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!한국어.자체.फोनांजाब.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  종단.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(기준/'build/java-library/classes'),'-d',str(결과자료),str(통신원문)])
@@ -134,7 +134,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
   ServerSocket 서버 = new ServerSocket(9300); DatagramSocket 종단 = new DatagramSocket(9301);
   System.out.println("SERVER READY"); Socket 손님 = 서버.accept();
   손님.getOutputStream().write(손님.getInputStream().read()+1); 손님.close(); 서버.close();
-  byte[] 내용 = new byte[8]; DatagramPacket 전문 = new DatagramPacket(내용, 내용.length); 종단.receive(전문);
+  byte[] थानाय_आयदा = new byte[8]; DatagramPacket 전문 = new DatagramPacket(थानाय_आयदा, थानाय_आयदा.length); 종단.receive(전문);
   종단.send(전문); 종단.close(); System.out.println("INBOUND TCP UDP PASS");
  }
 }''',encoding='utf-8')
@@ -148,11 +148,11 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             글=수신하기();assert 'INBOUND TCP UDP PASS' in 글 and 'exit 0' in 글,글
             검증기록['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             파일전송접속.delete('서버시험.class')
-            명령열 = 'public class 빛 { public static void main(String[] 인수) throws Exception { int 합 = 0; int 수 = 1; while (수 <= 10) { 합 = 합 + 수; 수 = 수 + 1; } 한국어.자체.출력.수쓰기(합); 한국어.자체.파일.쓰기("aot.txt", "한글 AOT 파일 😀"); 한국어.자체.출력.줄쓰기(한국어.자체.파일.읽기("aot.txt")); } }'
+            명령열 = 'public class 빛 { public static void main(String[] 인수) throws Exception { int दाजाबगासै = 0; int 수 = 1; while (수 <= 10) { दाजाबगासै = दाजाबगासै + 수; 수 = 수 + 1; } 한국어.자체.출력.수쓰기(दाजाबगासै); 한국어.자체.फाइल.쓰기("aot.txt", "한글 AOT फाइल 😀"); 한국어.자체.출력.줄쓰기(한국어.자체.फाइल.읽기("aot.txt")); } }'
             파일전송접속.storbinary('STOR 빛.java', io.BytesIO(명령열.encode()))
             글 = 셸('javac 빛.java'); assert 'exit 0' in 글 and 'Compiled:' in 글, 글
             글 = 셸('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in 글 and 'exit 0' in 글, 글
-            글 = 셸('run 빛.elf'); assert '\n55\n' in 글 and '한글 AOT 파일 😀' in 글 and 'exit 0' in 글, 글
+            글 = 셸('run 빛.elf'); assert '\n55\n' in 글 and '한글 AOT फाइल 😀' in 글 and 'exit 0' in 글, 글
             자체실행파일 = bytearray(); 파일전송접속.retrbinary('RETR 빛.elf', 자체실행파일.extend)
             글 = 셸('jaot 인사.jar -o 빛.elf'); assert 'exit 1' in 글 and 'unsupported' in 글, 글
             보존자료 = bytearray(); 파일전송접속.retrbinary('RETR 빛.elf', 보존자료.extend); assert 자체실행파일 == 보존자료
@@ -163,16 +163,16 @@ public class 바깥통신 { public static void main(String[] args) throws Except
                 자바꾸러미.writestr('빛.class', 바이트코드)
             파일전송접속.storbinary('STOR 빛.jar', io.BytesIO(묶인자료.getvalue()))
             글 = 셸('jaot 빛.jar -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in 글 and 'exit 0' in 글, 글
-            글 = 셸('run 빛.elf'); assert '\n55\n' in 글 and '한글 AOT 파일 😀' in 글 and 'exit 0' in 글, 글
+            글 = 셸('run 빛.elf'); assert '\n55\n' in 글 and '한글 AOT फाइल 😀' in 글 and 'exit 0' in 글, 글
             검증기록['checks'].append('guest javac -> guest jaot -> native ARM64 ELF executes arithmetic and Korean file/print intrinsics')
             검증기록['checks'].append('guest JAR -> native AOT ELF; unsupported bytecode rejected without overwriting previous ELF; MUTF-8 emoji')
             정적원문=결과자료/'정적시험.java'
             정적원문.write_text('''public class 정적시험 {
  static int 기준 = 3;
- static int 합(int n) { return n == 0 ? 0 : n + 합(n-1); }
+ static int दाजाबगासै(int n) { return n == 0 ? 0 : n + दाजाबगासै(n-1); }
  public static void main(String[] 인수) {
-  int[] 값 = new int[] {기준, 합(10)};
-  System.out.println(값[0] + 값[1]); System.out.println(인수[0]);
+  int[] बेसेन = new int[] {기준, दाजाबगासै(10)};
+  System.out.println(बेसेन[0] + बेसेन[1]); System.out.println(인수[0]);
  }
 }''',encoding='utf-8')
             subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-d',str(결과자료),str(정적원문)])
@@ -186,7 +186,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             글=셸('java -jar 인사.jar');assert 'Main-Class\nexit 1' in 글,글
             검증기록['checks'].append('tampered ZIP metadata rejected by guest JAR loader')
             파일전송접속.quit(); assert 'FTP stopped' in 셸('ftpd stop')
-            assert not 연결다리.오류, 연결다리.오류
+            assert not 연결다리.गोरोनथि, 연결다리.गोरोनथि
             검증기록.update(passed=True, frames_to_guest=연결다리.커널수신틀수, frames_from_guest=연결다리.커널발신틀수)
             print('PASS native ARM64 TCP/FTP upload, download, Unicode, failed overwrite preservation')
         finally:
@@ -198,7 +198,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             try: 실행과정.wait(timeout=5)
             except subprocess.TimeoutExpired: 실행과정.kill(); 실행과정.wait()
             준비선택기.close(); 실행과정.stdin.close(); 실행과정.stdout.close()
-            검증기록['bridge_error'] = 연결다리.오류
+            검증기록['bridge_error'] = 연결다리.गोरोनथि
             검증기록['frames_to_guest'] = 연결다리.커널수신틀수; 검증기록['frames_from_guest'] = 연결다리.커널발신틀수
             (결과자료/'packets.json').write_text(json.dumps(연결다리.추적기록,indent=2)+'\n')
             (결과자료 / 'serial.log').write_bytes(대화기록)

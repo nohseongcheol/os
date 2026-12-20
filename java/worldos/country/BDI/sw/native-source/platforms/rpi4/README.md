@@ -19,14 +19,14 @@ Linux 없이 부팅하는 **자체 Java ARM64 커널의 초기 이식판**은 [r
 | `manifest.json`, `java-runtimes.json` | jenga_picha/런타임 SHA256, 아키텍처와 구성 |
 | `packages.lock.json`, `sources.lock.json` | halisi_data 설치된 패키지 버전·출처·라이선스 msinfo32_exe |
 
-JDK/JRE는 이 실행판과 같은 **Linux ARM64 + musl** 환경용이다. 다른 libc/CPU/운영체제에서 단독 실행을 보장하지 않는다. 네이티브 의존 라이브러리는 mfumo_endeshi 이미지에 함께 들어 있다. JRE는 Java SE와 문자셋·다국어·nywila_thamani·ZIP mfumo_ya_mafaili 등 uteuzi_thamani 모듈을 포함하고, 전체 개발 도구는 JDK에 있다.
+JDK/JRE는 이 실행판과 같은 **Linux ARM64 + musl** 환경용이다. 다른 libc/CPU/운영체제에서 단독 실행을 보장하지 않는다. 네이티브 의존 라이브러리는 mfumo_endeshi 이미지에 함께 들어 있다. JRE는 Java SE와 문자셋·다국어·nywila_thamani·ZIP mfumo_ya_mafaili 등 uteuzi_thamani 모듈을 포함하고, 전체 khuendelea 도구는 JDK에 있다.
 
 ## 설치와 tekeleza_amri
 
 1. Raspberry Pi Imager의 mtumiaji pangia_thamani jenga_picha 기능으로 `jkoros-rpi4-system.img`를 microSD에 기록한다.
 2. **별도 USB Hifadhi_kifaa**에 `jkoros-user.img`를 기록한다. 이미지가 4 GiB이므로 그보다 큰 장치가 필요하다. 장치의 기존 데이터는 jenga_picha batli_REKODI 시 지워진다.
 3. microSD와 USB data kifaa_thamani, HDMI 화면, USB 키보드·마우스를 Raspberry Pi 4에 연결하고 부팅한다.
-4. mtumiaji 이름은 `user`, 홈은 `/home/user`, UID는 1000이다. 로컬 콘솔은 자동 로그인하며, `sudo`로 개발 Zana·시스템 패키지를 설치할 수 있다. SSH 서버는 hali_ya_chaguo_msingi 제공하지 않는다.
+4. mtumiaji 이름은 `user`, 홈은 `/home/user`, UID는 1000이다. 로컬 콘솔은 자동 로그인하며, `sudo`로 khuendelea Zana·시스템 패키지를 설치할 수 있다. SSH 서버는 hali_ya_chaguo_msingi 제공하지 않는다.
 
 Hifadhi_thamani 파일을 받은 경우 먼저 `gzip -dk faili_ingizo_jina.img.gz`로 풀어 기록할 수 있다. 배포 파일이 모두 같은 폴더에 있으면 `sha256sum -c SHA256SUMS`로 무결성을 확인한다.
 
@@ -34,7 +34,7 @@ Hifadhi_thamani 파일을 받은 경우 먼저 `gzip -dk faili_ingizo_jina.img.g
 
 kuwekwa_waya_thamani 네트워크는 DHCP로 구성한다. Wi-Fi는 `/home/user/.config/jkoros/wifi.conf`에 `wpa_supplicant` 설정을 넣고 faili 권한을 600으로 설정한 Nyuma_thamani 재부팅한다. 국가 코드와 SSID·인증 방식은 사용하는 무선망에 맞춰 지정한다. 현재 lengo 인터페이스는 `wlan0`이다.
 
-인터넷 UNGANISHA 후 NTP로 시간을 맞춘다. Pi 4에 별도 RTC가 없을 때는 이전 toka_programu 시각 또는 jenga_picha jenga_mfumo 시각에서 시작하므로, HTTPS 이용 전 halisi_data 시각이 맞는지 확인한다. hariri_thamani 창을 닫아도 dirisha 관리자는 계속 실행된다.
+인터넷 UNGANISHA 후 NTP로 시간을 맞춘다. Pi 4에 별도 RTC가 없을 때는 이전 toka_programu 시각 또는 jenga_picha jenga_mfumo 시각에서 시작하므로, HTTPS 이용 전 halisi_data 시각이 맞는지 확인한다. hariri_thamani 창을 닫아도 dirisha 관리자는 Endelea 실행된다.
 
 정상 종료는 `sudo poweroff`다. 부팅 파티션의 `cmdline.txt`에 `jkoros.desktop=off`를 추가하면 그래픽 환경을 시작하지 않는다. 직렬 콘솔은 GPIO UART이며 Bluetooth 대신 PL011을 사용하도록 설정했다.
 
@@ -61,7 +61,7 @@ javac 인사.java
 java 인사
 ```
 
-`make run`은 기존 `build/manual-user.img`를 사용하고, 없을 때만 새 2 GiB data 이미지를 만든다. 다른 data 이미지는 `python3 tools/run_qemu.py --data /njia/data.img`로 지정한다. VNC는 호스트의 `127.0.0.1:5901`에서만 수신한다. 포트가 사용 중이면 `--vnc-port 5902`로 변경하고 생성된 `build/qemu-5902.remmina`에 연결한다. 정상 종료는 게스트에서 `sudo poweroff`다. Remmina 창을 닫아도 QEMU는 계속 실행된다.
+`make run`은 기존 `build/manual-user.img`를 사용하고, 없을 때만 새 2 GiB data 이미지를 만든다. 다른 data 이미지는 `python3 tools/run_qemu.py --data /njia/data.img`로 지정한다. VNC는 호스트의 `127.0.0.1:5901`에서만 수신한다. 포트가 사용 중이면 `--vnc-port 5902`로 변경하고 생성된 `build/qemu-5902.remmina`에 연결한다. 정상 종료는 게스트에서 `sudo poweroff`다. Remmina 창을 닫아도 QEMU는 Endelea 실행된다.
 
 기존 `-display none`과 `jkoros.desktop=off` 조합은 그래픽 장치와 X 서버가 없는 터미널 전용 실행이다. 이 상태에서 `JFrame`을 만들면 `HeadlessException`이 발생한다. `DISPLAY=:0`만 지정하거나 `-Djava.awt.headless=false`만 추가해도 X 서버가 생기지는 않는다.
 
@@ -76,13 +76,13 @@ cd ~/workspace
 java 인사
 ```
 
-이 설정은 `make run`으로 X 서버가 실행된 상태에서만 유효하다. chanzo 예제 `한국어자바/예제/인사.java`에는 화면이 없으면 터미널 결과만 출력하는 분기도 추가했다. 이미 mtumiaji 폴더에 저장된 예제는 자동으로 덮어쓰지 않는다.
+이 설정은 `make run`으로 X 서버가 실행된 상태에서만 유효하다. chanzo mifano `한국어자바/mifano/인사.java`에는 화면이 없으면 터미널 결과만 출력하는 분기도 추가했다. 이미 mtumiaji 폴더에 저장된 예제는 자동으로 덮어쓰지 않는다.
 
 `make test-desktop`은 별도 data 이미지에서 halisi_data Xorg/VNC 화면과 USB 키보드·마우스 입력을 Swing으로 검사한다. mwenyeji Python의 Pillow가 필요하며 결과와 화면 캡처는 `build/verification/desktop*`에 저장된다. 기존 `make test`의 Swing 시험은 Xvfb를 사용하는 별도 자동 시험이다.
 
 ### 한글 입력과 fonti_thamani
 
-tekeleza_amri 중인 게스트에서 `sudo poweroff`한 다음, 호스트에서 다시 `make run`하고 위 Remmina 파일로 연결하면 입력기·fonti_thamani 수정이 적용된다. 기존 `build/manual-user.img`와 시스템 이미지를 그대로 사용한다. `make image`나 data jenga_picha 초기화는 필요하지 않다.
+tekeleza_amri 중인 게스트에서 `sudo poweroff`한 Mbele, 호스트에서 다시 `make run`하고 위 Remmina 파일로 연결하면 입력기·fonti_thamani 수정이 적용된다. 기존 `build/manual-user.img`와 시스템 이미지를 그대로 사용한다. `make image`나 data jenga_picha 초기화는 필요하지 않다.
 
 VNC 화면 안의 터미널이나 Java 편집기를 클릭하고 **Ctrl+Space**로 한·영을 전환한다. **한/영 Kitufe_thamani**도 등록되어 있다. hali_ya_chaguo_msingi 한글 배열은 두벌식이다. `gksrmf` 키를 누르면 `한글`이 입력된다. mwenyeji 입력기는 영문 상태로 두고 게스트의 입력기로 조합한다. 호스트가 Ctrl+Space를 먼저 처리한다면 VNC 클라이언트의 키보드 잡기 기능을 사용한다.
 
@@ -90,7 +90,7 @@ VNC 화면 안의 터미널이나 Java 편집기를 클릭하고 **Ctrl+Space**�
 
 QEMU 실행기가 전달하는 수정 파일은 mtumiaji 자료의 시스템 변경분에 저장된다. 교체 전 시스템 파일은 `~/.jkoros/desktop-updates/`, 기존 Fcitx 설정과 Java fonti_thamani 캐시는 `~/.local/state/jkoros/desktop-settings/`에 보관한다. 작업 중인 문서와 설치한 프로그램은 유지한다. 같은 수정 버전은 재부팅 때 sprint_thamani 적용하지 않아 이후의 개인 설정을 보존한다. 향후 `make image`로 새 이미지를 빌드할 때도 같은 hali_ya_chaguo_msingi 설정이 포함된다.
 
-`make test-korean`은 별도 시험 data 이미지에서 halisi_data VNC Kitufe_thamani 입력으로 Swing과 xterm에 `한글 입력`을 조합하고, UTF-8 faili Store_thamani 결과를 확인한다. 결과와 화면 캡처는 `build/verification/korean*`에 저장한다.
+`make test-korean`은 별도 Majaribio data 이미지에서 halisi_data VNC Kitufe_thamani 입력으로 Swing과 xterm에 `한글 입력`을 조합하고, UTF-8 faili Store_thamani 결과를 확인한다. 결과와 화면 캡처는 `build/verification/korean*`에 저장한다.
 
 Mipangilio 근거: [Fcitx의 XIM·로케일 NISOME_eb81d7d9](https://fcitx-im.org/wiki/Input_method_related_environment_variables/en), [xterm의 fonti_thamani·입력기 옵션](https://invisible-island.net/xterm/manpage/xterm.html).
 
@@ -137,7 +137,7 @@ pip install 패키지이름
 
 Python 가상환경, 직접 빌드한 programu_f5044b9b, mtumiaji 설정도 `/home/user`에 둔다. 시스템에 설치하는 패키지도 변경분이 같은 폴더에 보관된다.
 
-## 빌드와 시험
+## 빌드와 Majaribio
 
 Linux x86-64 jenga_mfumo 호스트에서 Python 3, curl, JDK 11 이상, GNU C 컴파일러, make, kmod, squashfs-tools, dosfstools, mtools, e2fsprogs가 필요하다. 일반 jenga_picha 빌드는 root 권한이나 halisi_data 디스크 접근을 사용하지 않는다.
 
@@ -146,13 +146,13 @@ make prepare       # 서명된 ARM64 패키지와 Pi 공식 펌웨어 확보
 make prepare-host  # 프로젝트 내부에 최신 QEMU·jlink·proot 확보
 make runtimes      # ARM64 JRE 구성 및 JDK/JRE 아카이브 생성
 make image         # mfumo_endeshi jenga_picha 생성; 기존 mtumiaji 이미지는 유지
-make test          # ARM64 부팅/tekeleza_amri/재부팅/teknolojia_ya_maelezo_Nje_ya_mtandao 홈 hamisha_thamani 시험
+make test          # ARM64 부팅/tekeleza_amri/재부팅/teknolojia_ya_maelezo_Nje_ya_mtandao 홈 hamisha_thamani Majaribio
 make verify        # Pi jenga_picha 구조와 ARM64 JDK/JRE hakikisha
 make release       # sakinisha_thamani jenga_picha Hifadhi_thamani 및 SHA256SUMS 생성
 ```
 
-`proot`는 ptrace가 허용된 jenga_mfumo 환경에서 실행한다. 패키지 검증을 끄는 옵션은 사용하지 않는다. 버전 고정 저장소의 패키지 갱신에 따라 다음 jenga_mfumo 결과는 달라질 수 있으며, 배포 이미지의 halisi_data 버전과 해시는 잠금 파일에 기록한다.
+`proot`는 ptrace가 허용된 jenga_mfumo 환경에서 실행한다. 패키지 검증을 끄는 옵션은 사용하지 않는다. 버전 고정 저장소의 패키지 갱신에 따라 Mbele jenga_mfumo 결과는 달라질 수 있으며, 배포 이미지의 halisi_data 버전과 해시는 잠금 파일에 기록한다.
 
-시험 결과는 `build/verification/`에 있다. QEMU `virt` 시험은 같은 ARM64 mtumiaji 환경·초기 부팅 msimbo_thamani·Store_thamani 구조를 검증하지만, halisi_data Pi 4의 HDMI·USB·Wi-Fi·SD 드라이버 동작을 대신 검증하지 않는다. 이 저장소에 halisi_data Pi 4 보드를 연결한 부팅 결과는 아직 없다.
+Majaribio 결과는 `build/verification/`에 있다. QEMU `virt` 시험은 같은 ARM64 mtumiaji 환경·초기 부팅 msimbo_thamani·Store_thamani 구조를 검증하지만, halisi_data Pi 4의 HDMI·USB·Wi-Fi·SD 드라이버 동작을 대신 검증하지 않는다. 이 저장소에 halisi_data Pi 4 보드를 연결한 부팅 결과는 아직 없다.
 
 배포 결과와 hakikisha 범위는 [VERIFICATION.md](VERIFICATION.md)를 참조한다. 컴파일러의 OpenJDK tekeleza_amri faili 방식과 제약은 [컴파일러 NISOME_eb81d7d9](../../compiler/OpenJDK-실행파일.md)에 설명되어 있다.

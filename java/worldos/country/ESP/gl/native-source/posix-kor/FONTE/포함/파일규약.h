@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define abrir_Ficheiro open
-#define crear_Ficheiro creat
-#define 파일자료읽기 read
-#define escribir_Ficheiro_datos write
-#define peche_Ficheiro close
-#define buscar_Ficheiro lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define eliminar_Ficheiro_introdución_nome unlink
-#define conxunto_Ficheiro_duración ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int abrir_Ficheiro(const char *Ficheiro_introdución_nome, int abrir_Configuración, ...);
+int crear_Ficheiro(const char *Ficheiro_introdución_nome, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *datos, size_t byte_CONTAR);
+ssize_t escribir_Ficheiro_datos(int 파일서술자, const void *datos, size_t byte_CONTAR);
+int peche_Ficheiro(int 파일서술자);
+off_t buscar_Ficheiro(int 파일서술자, off_t DESPRAZAMENTO_VALOR, int Project_raíz);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int eliminar_Ficheiro_introdución_nome(const char *Ficheiro_introdución_nome);
+int conxunto_Ficheiro_duración(int 파일서술자, off_t byte_CONTAR);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *Estado_VALOR);
+int 파일서술자제어(int 파일서술자, int Orde, ...);
+#ifdef __cplusplus
+}
+#endif
 #define só_de_lectura_VALOR O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define de_lectura_e_escrita O_RDWR

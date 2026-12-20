@@ -2,18 +2,18 @@
 /** ARM64 počítač mez_HODNOTA. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class Panel {
     public static native int 표시화소읽기(int 가로, int Svislá_pozice);
-    public static native void zápis_displej_pixel(int 가로, int Svislá_pozice, int 색);
+    public static native void zápis_displej_pixel(int 가로, int Svislá_pozice, int barva);
     public static native int stínový_provoz(int Druh_HODNOTA, int Akce);
     public static native void konec_vzdálený_příkaz(int Stav_HODNOTA);
     public static native void vzdálený_počkej(int Stav_HODNOTA);
     public static native void 직렬쓰기(int HODNOTA);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int milisekunda();
     public static native int CPU_oprávnění_úroveň();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int Svislá_pozice, int 색);
+    public static native void 화면점(int 가로, int Svislá_pozice, int barva);
     public static native void YIELD_CPU();
     public static native int Create_úkol(int INDEX);
     public static native int úkol_Stav(int INDEX);

@@ -35,7 +35,7 @@ public final class paket_ujian {
         rangkaian_tindan.넣기16(bingkai_INDEX, 40, SUM_VALUE == 0 ? 65535 : SUM_VALUE);
     }
     static void tolak_VALUE(int kepanjangan_VALUE) { rangkaian_tindan.Proses_bingkai(kepanjangan_VALUE); tentu_sahkan(rangkaian_tindan.RECEIVED_kepanjangan[0] == -1); }
-    public static void main(String[] 인수) {
+    public static void main(String[] Argumen) {
         for (int kepanjangan_VALUE : new int[]{0, 1, 2, 7, 1023, 1024}) {
             Sediakan(kepanjangan_VALUE); rangkaian_tindan.Proses_bingkai(kepanjangan_VALUE + 42);
             tentu_sahkan(rangkaian_tindan.RECEIVED_kepanjangan[0] == kepanjangan_VALUE);

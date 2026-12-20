@@ -2,23 +2,23 @@
 #include <string.h>
 #include "두벌식표.h"
 static unsigned 제어,윗글쇠,한글;
-typedef struct {unsigned 첫,가운데,끝;} 조합상태;
+typedef struct {unsigned 첫,Middel,끝;} 조합상태;
 static 조합상태 조합,기록[16];
 static unsigned 기록수;
 void 원격글쇠확정(void){memset(&조합,0,sizeof(조합));기록수=0;}
 void 원격글쇠초기화(void){제어=윗글쇠=한글=0;원격글쇠확정();}
 static void 글넣기(unsigned 값){
-    unsigned char 글[4];unsigned 수;
-    if(값<128){글[0]=값;수=1;}else if(값<2048){글[0]=0xc0|(값>>6);글[1]=0x80|(값&63);수=2;}
-    else if(값<65536){글[0]=0xe0|(값>>12);글[1]=0x80|((값>>6)&63);글[2]=0x80|(값&63);수=3;}
-    else{글[0]=0xf0|(값>>18);글[1]=0x80|((값>>12)&63);글[2]=0x80|((값>>6)&63);글[3]=0x80|(값&63);수=4;}
-    원격입력넣기(글,수);
+    unsigned char 글[4];unsigned Nuumer;
+    if(값<128){글[0]=값;Nuumer=1;}else if(값<2048){글[0]=0xc0|(값>>6);글[1]=0x80|(값&63);Nuumer=2;}
+    else if(값<65536){글[0]=0xe0|(값>>12);글[1]=0x80|((값>>6)&63);글[2]=0x80|(값&63);Nuumer=3;}
+    else{글[0]=0xf0|(값>>18);글[1]=0x80|((값>>12)&63);글[2]=0x80|((값>>6)&63);글[3]=0x80|(값&63);Nuumer=4;}
+    원격입력넣기(글,Nuumer);
 }
-static int 찾기(const unsigned *목록,unsigned 수,unsigned 값){for(unsigned 순번=0;순번<수;순번++)if(목록[순번]==값)return 순번;return -1;}
-static unsigned 겹찾기(const unsigned 표[][3],unsigned 수,unsigned 가,unsigned 나){for(unsigned 순번=0;순번<수;순번++)if(표[순번][0]==가&&표[순번][1]==나)return 표[순번][2];return 0;}
+static int 찾기(const unsigned *목록,unsigned Nuumer,unsigned 값){for(unsigned 순번=0;순번<Nuumer;순번++)if(목록[순번]==값)return 순번;return -1;}
+static unsigned 겹찾기(const unsigned 표[][3],unsigned Nuumer,unsigned 가,unsigned 나){for(unsigned 순번=0;순번<Nuumer;순번++)if(표[순번][0]==가&&표[순번][1]==나)return 표[순번][2];return 0;}
 static unsigned 조합글(void){
-    if(조합.첫&&조합.가운데)return 0xac00+(찾기(첫소리목록,19,조합.첫)*21+찾기(가운뎃소리목록,21,조합.가운데))*28+(조합.끝?찾기(끝소리목록,28,조합.끝):0);
-    return 조합.첫?조합.첫:조합.가운데;
+    if(조합.첫&&조합.Middel)return 0xac00+(찾기(첫소리목록,19,조합.첫)*21+찾기(가운뎃소리목록,21,조합.Middel))*28+(조합.끝?찾기(끝소리목록,28,조합.끝):0);
+    return 조합.첫?조합.첫:조합.Middel;
 }
 static int 한글넣기(unsigned 글쇠){
     unsigned 자모=0;for(unsigned 순번=0;순번<sizeof(글쇠배열)/sizeof(글쇠배열[0]);순번++)if(글쇠배열[순번][0]==글쇠)자모=글쇠배열[순번][1];
@@ -26,16 +26,16 @@ static int 한글넣기(unsigned 글쇠){
     unsigned 이전=조합글(),확정=0;조합상태 전=조합;
     if(기록수<16)기록[기록수++]=전;
     if(찾기(첫소리목록,19,자모)>=0){
-        if(조합.첫&&조합.가운데&&!조합.끝&&찾기(끝소리목록,28,자모)>=0)조합.끝=자모;
+        if(조합.첫&&조합.Middel&&!조합.끝&&찾기(끝소리목록,28,자모)>=0)조합.끝=자모;
         else{unsigned 겹=겹찾기(겹끝소리,11,조합.끝,자모);if(조합.끝&&겹)조합.끝=겹;
             else{확정=이전;원격글쇠확정();조합.첫=자모;기록수=1;memset(기록,0,sizeof(조합상태));}}
     }else if(조합.끝){
         unsigned 왼쪽=0,오른쪽=조합.끝;for(unsigned 순번=0;순번<11;순번++)if(겹끝소리[순번][2]==조합.끝){왼쪽=겹끝소리[순번][0];오른쪽=겹끝소리[순번][1];break;}
-        조합.끝=왼쪽;확정=조합글();원격글쇠확정();조합.첫=오른쪽;조합.가운데=자모;기록수=2;
+        조합.끝=왼쪽;확정=조합글();원격글쇠확정();조합.첫=오른쪽;조합.Middel=자모;기록수=2;
         memset(기록,0,2*sizeof(조합상태));기록[1].첫=오른쪽;
-    }else if(조합.가운데){unsigned 겹=겹찾기(겹가운뎃소리,7,조합.가운데,자모);
-        if(겹)조합.가운데=겹;else{확정=이전;원격글쇠확정();조합.가운데=자모;기록수=1;memset(기록,0,sizeof(조합상태));}
-    }else 조합.가운데=자모;
+    }else if(조합.Middel){unsigned 겹=겹찾기(겹가운뎃소리,7,조합.Middel,자모);
+        if(겹)조합.Middel=겹;else{확정=이전;원격글쇠확정();조합.Middel=자모;기록수=1;memset(기록,0,sizeof(조합상태));}
+    }else 조합.Middel=자모;
     if(이전)글넣기(127);if(확정)글넣기(확정);unsigned 지금=조합글();if(지금)글넣기(지금);return 1;
 }
 void 원격글쇠(unsigned 기호,int 누름){

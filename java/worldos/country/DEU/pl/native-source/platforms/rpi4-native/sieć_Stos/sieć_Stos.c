@@ -26,7 +26,7 @@ static unsigned char 송신자료[32768];
 static unsigned 송신앞자리, 송신개수;
 static uint32_t KWOTA_WYKUP_datagram_ILE_LICZB, 보낸전문수, KWOTA_WYKUP_bajt_ILE_LICZB, 보낸바이트수, 버린전문수;
 typedef struct {
-    int TYP_obszar, odbierać_port, systemy_informacyjne_oczekujący, 연결됨, Plik_Koniec, błąd;
+    int TYP_obszar, odbierać_port, systemy_informacyjne_oczekujący, Połączone, Plik_Koniec, błąd;
     struct tcp_pcb *połączenie_kontrola;
     struct udp_pcb *datagram_kontrola;
     unsigned przód_wpis, wpis_ILE_LICZB;
@@ -86,13 +86,13 @@ static err_t 수신됨(void *부가인수, struct tcp_pcb *통신제어블록, s
 }
 static void 실패여부(void *부가인수, err_t błąd) { gniazdo_uczestnik_3db661a2 *ciąg_dane = 부가인수; ciąg_dane->połączenie_kontrola = 0; ciąg_dane->błąd = numer_błędu(błąd); }
 static void 되부름목록(gniazdo_uczestnik_3db661a2 *ciąg_dane) { tcp_arg(ciąg_dane->połączenie_kontrola, ciąg_dane); tcp_recv(ciąg_dane->połączenie_kontrola, 수신됨); tcp_err(ciąg_dane->połączenie_kontrola, 실패여부); }
-static err_t 연결됨(void *부가인수, struct tcp_pcb *통신제어블록, err_t błąd) {
-    gniazdo_uczestnik_3db661a2 *ciąg_dane = 부가인수; (void)통신제어블록; if (błąd) ciąg_dane->błąd = numer_błędu(błąd); else ciąg_dane->연결됨 = 1; return ERR_OK;
+static err_t Połączone(void *부가인수, struct tcp_pcb *통신제어블록, err_t błąd) {
+    gniazdo_uczestnik_3db661a2 *ciąg_dane = 부가인수; (void)통신제어블록; if (błąd) ciąg_dane->błąd = numer_błędu(błąd); else ciąg_dane->Połączone = 1; return ERR_OK;
 }
 static err_t 연결받음(void *부가인수, struct tcp_pcb *통신제어블록, err_t błąd) {
     gniazdo_uczestnik_3db661a2 *nadrzędny = 부가인수; if (błąd) return błąd;
     int dojście_do_pliku = 예약하기(1); if (dojście_do_pliku < 0) return ERR_MEM;
-    gniazdo_uczestnik_3db661a2 *ciąg_dane = &통신끝점들[dojście_do_pliku]; ciąg_dane->połączenie_kontrola = 통신제어블록; ciąg_dane->연결됨 = 1; ciąg_dane->systemy_informacyjne_oczekujący = (int)(nadrzędny - 통신끝점들);
+    gniazdo_uczestnik_3db661a2 *ciąg_dane = &통신끝점들[dojście_do_pliku]; ciąg_dane->połączenie_kontrola = 통신제어블록; ciąg_dane->Połączone = 1; ciąg_dane->systemy_informacyjne_oczekujący = (int)(nadrzędny - 통신끝점들);
     ciąg_dane->węzeł_równorzędny_ADRES = lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(&통신제어블록->remote_ip))); ciąg_dane->węzeł_równorzędny_uczestnik_identyfikator = 통신제어블록->remote_port;
     되부름목록(ciąg_dane); return ERR_OK;
 }
@@ -131,12 +131,12 @@ int NET_nasłuchiwać(int dojście_do_pliku) {
 int NET_POŁĄCZ(int dojście_do_pliku, uint32_t Adres, unsigned numer_portu) {
     gniazdo_uczestnik_3db661a2 *ciąg_dane = pobrać_WARTOŚĆ(dojście_do_pliku); if (!ciąg_dane || ciąg_dane->TYP_obszar != 1) return -9;
     if (ciąg_dane->błąd) return ciąg_dane->błąd;
-    if (ciąg_dane->연결됨) return 0;
+    if (ciąg_dane->Połączone) return 0;
     if (ciąg_dane->węzeł_równorzędny_uczestnik_identyfikator) return -115;
     if (!numer_portu || numer_portu > 65535 || !Adres) return -22;
     ip_addr_t adres_internetowy; ip_addr_set_ip4_u32(&adres_internetowy, lwip_htonl(Adres));
     ciąg_dane->węzeł_równorzędny_ADRES = Adres; ciąg_dane->węzeł_równorzędny_uczestnik_identyfikator = numer_portu;
-    err_t 보조항목 = tcp_connect(ciąg_dane->połączenie_kontrola, &adres_internetowy, numer_portu, 연결됨); return 보조항목 ? numer_błędu(보조항목) : -115;
+    err_t 보조항목 = tcp_connect(ciąg_dane->połączenie_kontrola, &adres_internetowy, numer_portu, Połączone); return 보조항목 ? numer_błędu(보조항목) : -115;
 }
 int NET_akceptować(int dojście_do_pliku) {
     gniazdo_uczestnik_3db661a2 *ciąg_dane = pobrać_WARTOŚĆ(dojście_do_pliku); if (!ciąg_dane || !ciąg_dane->odbierać_port) return -22;
@@ -152,7 +152,7 @@ int 통신읽기(int dojście_do_pliku, void *dane, unsigned towar_ILE_LICZB) {
 }
 int NET_zapis(int dojście_do_pliku, const void *dane, unsigned towar_ILE_LICZB) {
     gniazdo_uczestnik_3db661a2 *ciąg_dane = pobrać_WARTOŚĆ(dojście_do_pliku); if (!ciąg_dane || ciąg_dane->TYP_obszar != 1) return -9;
-    if (ciąg_dane->błąd) return ciąg_dane->błąd; if (!ciąg_dane->połączenie_kontrola || !ciąg_dane->연결됨) return -107;
+    if (ciąg_dane->błąd) return ciąg_dane->błąd; if (!ciąg_dane->połączenie_kontrola || !ciąg_dane->Połączone) return -107;
     if (!towar_ILE_LICZB) return 0; if (towar_ILE_LICZB > tcp_sndbuf(ciąg_dane->połączenie_kontrola)) towar_ILE_LICZB = tcp_sndbuf(ciąg_dane->połączenie_kontrola);
     if (!towar_ILE_LICZB) return -11; if (towar_ILE_LICZB > 1024) towar_ILE_LICZB = 1024;
     err_t 보조항목 = tcp_write(ciąg_dane->połączenie_kontrola, dane, towar_ILE_LICZB, TCP_WRITE_FLAG_COPY); if (보조항목) return numer_błędu(보조항목);
@@ -233,7 +233,7 @@ uint32_t 망상태읽기(unsigned wpis_WARTOŚĆ, unsigned INDEKS) {
     if (wpis_WARTOŚĆ == 11) return sieć_numer_portu(INDEKS);
     if (wpis_WARTOŚĆ == 12) return Koniec_punkt->węzeł_równorzędny_ADRES;
     if (wpis_WARTOŚĆ == 13) return Koniec_punkt->węzeł_równorzędny_uczestnik_identyfikator;
-    if (wpis_WARTOŚĆ == 14) return Koniec_punkt->odbierać_port ? 1 : Koniec_punkt->Plik_Koniec ? 3 : Koniec_punkt->błąd ? 4 : Koniec_punkt->연결됨 ? 2 : 0;
+    if (wpis_WARTOŚĆ == 14) return Koniec_punkt->odbierać_port ? 1 : Koniec_punkt->Plik_Koniec ? 3 : Koniec_punkt->błąd ? 4 : Koniec_punkt->Połączone ? 2 : 0;
     if (wpis_WARTOŚĆ == 15) return Koniec_punkt->wpis_ILE_LICZB;
     if (wpis_WARTOŚĆ == 16) {
         const ip_addr_t *Adres = Koniec_punkt->TYP_obszar == 1 && Koniec_punkt->połączenie_kontrola ? &Koniec_punkt->połączenie_kontrola->local_ip :
@@ -309,3 +309,20 @@ int 응답시험읽기(unsigned wpis_WARTOŚĆ) {
     통신망살피기();
     return wpis_WARTOŚĆ == 0 ? odpowiedź_Stan : wpis_WARTOŚĆ == 1 ? (int)czas_odpowiedzi : wpis_WARTOŚĆ == 2 ? (int)odpowiedź_SEKWENCJA : -22;
 }
+
+extern __typeof__(NET_BIND) net_bind __attribute__((alias("NET_BIND")));
+extern __typeof__(NET_POŁĄCZ) net_connect __attribute__((alias("NET_POŁĄCZ")));
+extern __typeof__(NET_akceptować) net_accept __attribute__((alias("NET_akceptować")));
+extern __typeof__(NET_nasłuchiwać) net_listen __attribute__((alias("NET_nasłuchiwać")));
+extern __typeof__(NET_węzeł_równorzędny_ADRES) net_peer_address __attribute__((alias("NET_węzeł_równorzędny_ADRES")));
+extern __typeof__(NET_zapis) net_write __attribute__((alias("NET_zapis")));
+extern __typeof__(Przygotuj_sieć) network_init __attribute__((alias("Przygotuj_sieć")));
+extern __typeof__(Twórca_gniazdo_uczestnik) net_socket __attribute__((alias("Twórca_gniazdo_uczestnik")));
+extern __typeof__(Zamknij_sieć) net_close __attribute__((alias("Zamknij_sieć")));
+extern __typeof__(odbierać_datagram) net_recvfrom __attribute__((alias("odbierać_datagram")));
+extern __typeof__(sieć_numer_portu) net_port __attribute__((alias("sieć_numer_portu")));
+extern __typeof__(wysłać_datagram) net_sendto __attribute__((alias("wysłać_datagram")));
+extern __typeof__(węzeł_równorzędny_numer_portu) net_peer_port __attribute__((alias("węzeł_równorzędny_numer_portu")));
+extern __typeof__(통신망살피기) network_poll __attribute__((alias("통신망살피기")));
+extern __typeof__(통신읽기) net_read __attribute__((alias("통신읽기")));
+extern __typeof__(통신주소재사용) net_reuse __attribute__((alias("통신주소재사용")));

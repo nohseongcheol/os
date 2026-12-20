@@ -9,7 +9,7 @@ import 한국어.자체.실행할일;
 import 한국어.자체.동작받이;
 import 한국어.자체.동작알림;
 
-/** 자체 커널의 Swing prozor: bs 입력 → dugme → Pročitaj_me_eb81d7d9 Tekst osvježiti. */
+/** 자체 커널의 Swing prozor: bs Ulaz → dugme → Pročitaj_me_eb81d7d9 Tekst osvježiti. */
 public class 창예제 implements 실행할일, 동작받이 {
     private prozor 인사창;
     private SMS_polje naziv_polje;
@@ -26,7 +26,7 @@ public class 창예제 implements 실행할일, 동작받이 {
         인사창.dodati_element(인사말);
         인사창.dodati_element(new Oznaka("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.program_prozor();
-        Ispis.pisati_redak("GUI 예제 Pripremiti: 창예제");
+        Ispis.pisati_redak("GUI Primjeri Pripremiti: 창예제");
     }
 
     public void 인사하기() {

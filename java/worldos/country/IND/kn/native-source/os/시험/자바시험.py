@@ -127,7 +127,7 @@ def 실행시험(종류):
             ಯಂತ್ರ.ಆಜ್ಞೆ('javac Calc.java', ['javac error:', 'Exit: 1'])
             ಯಂತ್ರ.ಆಜ್ಞೆ('java Calc 6 guest', ['\r\n720\r\n', 'Exit: 0'])
         # ಸ್ಪ್ರಿಂಟ್_ಮೌಲ್ಯ 실행은 ಬಳಕೆದಾರ 힙/프레임을 매번 초기화한다.
-        for 수 in range(12):
+        for ಅಂಕಿ in range(12):
             ಯಂತ್ರ.ಆಜ್ಞೆ('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         ಯಂತ್ರ.ಆಜ್ಞೆ('java Calc nope guest', ['NumberFormatException', 'Exit: 1'])
         ಯಂತ್ರ.ಆಜ್ಞೆ('java Calc 6', ['ArrayIndexOutOfBoundsException', 'Exit: 1'])
@@ -151,8 +151,8 @@ def 실행시험(종류):
         ಯಂತ್ರ.ಆಜ್ಞೆ('.save', ['Too much input; original preserved'])
         ಯಂತ್ರ.ಆಜ್ಞೆ('javac Hello.java', ['Compiled:', 'Exit: 0'])
         ಸಂಪಾದನೆ_ಮೌಲ್ಯ(ಯಂತ್ರ, 'Full.java', 'public class Full { public static void main(String[] args) {} }')
-        for 수 in range(3):
-            ಸಂಪಾದನೆ_ಮೌಲ್ಯ(ಯಂತ್ರ, 'f' + str(수), 'occupied')
+        for ಅಂಕಿ in range(3):
+            ಸಂಪಾದನೆ_ಮೌಲ್ಯ(ಯಂತ್ರ, 'f' + str(ಅಂಕಿ), 'occupied')
         ಯಂತ್ರ.ಆಜ್ಞೆ('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
         ಯಂತ್ರ.ಆಜ್ಞೆ('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in ಯಂತ್ರ.ಲಾಗ್_ದಾಖಲೆ.decode('utf-8', 'replace')
@@ -177,12 +177,12 @@ def 주코드(ಡೇಟಾ):
         ಹುದ್ದೆ_ಮೌಲ್ಯ += 4
         return ಮೌಲ್ಯ
     문자들 = {}
-    for 수 in range(1, 짧()):
+    for ಅಂಕಿ in range(1, 짧()):
         종류 = ಡೇಟಾ[ಹುದ್ದೆ_ಮೌಲ್ಯ]
         ಹುದ್ದೆ_ಮೌಲ್ಯ += 1
         if 종류 == 1:
             ಉದ್ದ_ಮೌಲ್ಯ = 짧()
-            문자들[수] = ಡೇಟಾ[ಹುದ್ದೆ_ಮೌಲ್ಯ:ಹುದ್ದೆ_ಮೌಲ್ಯ + ಉದ್ದ_ಮೌಲ್ಯ]
+            문자들[ಅಂಕಿ] = ಡೇಟಾ[ಹುದ್ದೆ_ಮೌಲ್ಯ:ಹುದ್ದೆ_ಮೌಲ್ಯ + ಉದ್ದ_ಮೌಲ್ಯ]
             ಹುದ್ದೆ_ಮೌಲ್ಯ += ಉದ್ದ_ಮೌಲ್ಯ
         elif 종류 in (7, 8): ಹುದ್ದೆ_ಮೌಲ್ಯ += 2
         elif 종류 in (3, 9, 10, 12): ಹುದ್ದೆ_ಮೌಲ್ಯ += 4
@@ -191,11 +191,11 @@ def 주코드(ಡೇಟಾ):
     개수 = 짧()
     ಹುದ್ದೆ_ಮೌಲ್ಯ += 개수 * 2
     assert 짧() == 0
-    for 수 in range(짧()):
+    for ಅಂಕಿ in range(짧()):
         짧()
         ಹೆಸರು = 짧()
         짧()
-        for 수 in range(짧()):
+        for ಅಂಕಿ in range(짧()):
             ವಿಶೇಷಣ_ಮೌಲ್ಯ = 짧()
             ಗಾತ್ರ = 정()
             if 문자들[ಹೆಸರು] == b'main' and 문자들[ವಿಶೇಷಣ_ಮೌಲ್ಯ] == b'Code':
@@ -258,7 +258,7 @@ def 적재시험():
 if __name__ == '__main__':
     ಪಾರ್ಸ್_ಮಾಡಿ_ಮೌಲ್ಯ = argparse.ArgumentParser()
     ಪಾರ್ಸ್_ಮಾಡಿ_ಮೌಲ್ಯ.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
-    인수 = ಪಾರ್ಸ್_ಮಾಡಿ_ಮೌಲ್ಯ.parse_args()
-    ಮಾಪನ = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
+    ಆರ್ಗ್ಯುಮೆಂಟುಗಳು = ಪಾರ್ಸ್_ಮಾಡಿ_ಮೌಲ್ಯ.parse_args()
+    ಮಾಪನ = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.boot == 'both' else (ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.boot,))}
     ಮಾಪನ['import'] = 적재시험()
     (ಸ್ಥಾನ / 'build/자바시험.json').write_text(json.dumps(ಮಾಪನ, ensure_ascii=False, indent=2) + '\n')

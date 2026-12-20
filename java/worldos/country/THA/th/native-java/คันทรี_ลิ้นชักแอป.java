@@ -53,7 +53,7 @@ public final class คันทรี_ลิ้นชักแอป {
     }
     static String แฮช_แฟ้ม(Path เส้นทาง) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] ข้อมูล = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(เส้นทาง)) { for (int 길이; (길이 = 입력.read(ข้อมูล)) >= 0;) 계산.update(ข้อมูล,0,길이); }
+        try (InputStream ป้อนค่า = Files.newInputStream(เส้นทาง)) { for (int ความยาว; (ความยาว = ป้อนค่า.read(ข้อมูล)) >= 0;) 계산.update(ข้อมูล,0,ความยาว); }
         return แฮช_ข้อความ(계산.digest());
     }
     static String แฮช_ข้อความ(byte[] ข้อมูล) {
@@ -76,7 +76,7 @@ public final class คันทรี_ลิ้นชักแอป {
     static void แยก(Path เก็บถาวร_ค่า, Path ปลายทาง_ค่า_a0fbc067) throws Exception {
         for (String ชื่อ : คําสั่ง_ผลผลิต(Arrays.asList("tar","-tzf",เก็บถาวร_ค่า.toString())).split("\n")) ภายใน_พาธ(ปลายทาง_ค่า_a0fbc067, ชื่อ);
         for (String บรรทัด : คําสั่ง_ผลผลิต(Arrays.asList("tar","-tvzf",เก็บถาวร_ค่า.toString())).split("\n"))
-            if (!บรรทัด.isEmpty() && บรรทัด.charAt(0) != '-' && บรรทัด.charAt(0) != 'd') throw new IOException("ภายนอก_ค่า 링크 또는 특수 파일을 포함한 의존성");
+            if (!บรรทัด.isEmpty() && บรรทัด.charAt(0) != '-' && บรรทัด.charAt(0) != 'd') throw new IOException("ภายนอก_ค่า 링크 또는 พิเศษ 파일을 포함한 의존성");
         Files.createDirectories(ปลายทาง_ค่า_a0fbc067);
         int สถานะ_ค่า = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",เก็บถาวร_ค่า.toString(),"-C",ปลายทาง_ค่า_a0fbc067.toString()).inheritIO().start().waitFor();
         if (สถานะ_ค่า != 0) throw new IOException("의존성 เก็บถาวร_ค่า ปล่อย_ที่เก็บ ความล้มเหลว_ค่า");

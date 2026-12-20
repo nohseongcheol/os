@@ -7,8 +7,8 @@ public final class Wurin_adana_na_ura_haɗi {
         for (int Indes = 0; Indes < 4; Indes++) na_ura_Daraja.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int Tafiyar_da = na_ura_Daraja.밀리초();
-        while (na_ura_Daraja.밀리초() - Tafiyar_da < 500) {
+        int Tafiyar_da = na_ura_Daraja.millisakan();
+        while (na_ura_Daraja.millisakan() - Tafiyar_da < 500) {
             int Matsayi_Daraja = na_ura_Daraja.입출력바이트읽기(0x1f7);
             if (Matsayi_Daraja == 0 || Matsayi_Daraja == 255) return -19;
             if ((Matsayi_Daraja & 128) == 0) {

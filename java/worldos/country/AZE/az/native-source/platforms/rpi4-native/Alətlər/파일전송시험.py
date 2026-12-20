@@ -21,7 +21,7 @@ def İcra_Et():
               'kernel_sha256': hashlib.sha256((Project_kök / 'build/kernel8.img').read_bytes()).hexdigest()}
     대화기록 = bytearray()
     자바원문 = ölçü_verilənlər / '꾸러미시험.java'
-    자바원문.write_text('public class 꾸러미시험 { public static void main(String[] 인수) throws Exception { 한국어.자체.출력.yazmaq_xətt("JAR icra_etmək_əmr: " + 인수[0]); 한국어.자체.FAYL.Yazma("jar.txt", "자체 nüvə_VALUE FAYL"); 한국어.자체.출력.yazmaq_xətt(한국어.자체.FAYL.Oxuma("jar.txt")); } }', encoding='utf-8')
+    자바원문.write_text('public class 꾸러미시험 { public static void main(String[] 인수) throws Exception { 한국어.자체.çıxış.yazmaq_xətt("JAR icra_etmək_əmr: " + 인수[0]); 한국어.자체.FAYL.Yazma("jar.txt", "자체 nüvə_VALUE FAYL"); 한국어.자체.çıxış.yazmaq_xətt(한국어.자체.FAYL.Oxuma("jar.txt")); } }', encoding='utf-8')
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(Project_kök/'build/java-library/classes'), '-d', str(ölçü_verilənlər), str(자바원문)])
     Arxiv = io.BytesIO()
     with zipfile.ZipFile(Arxiv, 'w', zipfile.ZIP_DEFLATED) as 자바꾸러미:
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             Mətn=수신하기();assert 'INBOUND TCP UDP PASS' in Mətn and 'exit 0' in Mətn,Mətn
             yoxlama_hesabat['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             fayl_ötürmə_qoşulma.delete('서버시험.class')
-            təlimat_SEQUENCE = 'public class 빛 { public static void main(String[] 인수) throws Exception { int SUM_VALUE = 0; int 수 = 1; while (수 <= 10) { SUM_VALUE = SUM_VALUE + 수; 수 = 수 + 1; } 한국어.자체.출력.수쓰기(SUM_VALUE); 한국어.자체.FAYL.Yazma("aot.txt", "한글 AOT FAYL 😀"); 한국어.자체.출력.yazmaq_xətt(한국어.자체.FAYL.Oxuma("aot.txt")); } }'
+            təlimat_SEQUENCE = 'public class 빛 { public static void main(String[] 인수) throws Exception { int SUM_VALUE = 0; int 수 = 1; while (수 <= 10) { SUM_VALUE = SUM_VALUE + 수; 수 = 수 + 1; } 한국어.자체.çıxış.수쓰기(SUM_VALUE); 한국어.자체.FAYL.Yazma("aot.txt", "한글 AOT FAYL 😀"); 한국어.자체.çıxış.yazmaq_xətt(한국어.자체.FAYL.Oxuma("aot.txt")); } }'
             fayl_ötürmə_qoşulma.storbinary('STOR 빛.java', io.BytesIO(təlimat_SEQUENCE.encode()))
             Mətn = örtük('javac 빛.java'); assert 'exit 0' in Mətn and 'Compiled:' in Mətn, Mətn
             Mətn = örtük('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in Mətn and 'exit 0' in Mətn, Mətn

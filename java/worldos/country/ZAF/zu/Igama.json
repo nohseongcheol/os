@@ -98,11 +98,20 @@
     "native_review": "pending"
   },
   "data": {
-    "text": "data",
-    "identifier": "data",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "imininingwane",
+    "identifier": "imininingwane",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/zu.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "data",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "datagram": {
     "text": "datagram",
@@ -154,11 +163,20 @@
     "native_review": "pending"
   },
   "initialize": {
-    "text": "initialize",
-    "identifier": "initialize",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "qalisa",
+    "identifier": "qalisa",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/zu.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "initialize",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "key": {
     "text": "key",
@@ -259,11 +277,20 @@
     "native_review": "pending"
   },
   "process": {
-    "text": "process",
-    "identifier": "process",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Inqubo",
+    "identifier": "Inqubo",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/zu.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "process",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "read": {
     "text": "_Funda",
@@ -329,11 +356,20 @@
     "native_review": "pending"
   },
   "source": {
-    "text": "source",
-    "identifier": "source",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Umkitizo",
+    "identifier": "Umkitizo",
+    "status": "proposal",
+    "source": "Wikidata Q128751",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "source",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://www.wikidata.org/wiki/Special:PermanentLink/2556558987"
+    ]
   },
   "split": {
     "text": "split",
@@ -385,11 +421,20 @@
     "native_review": "pending"
   },
   "window": {
-    "text": "window",
-    "identifier": "window",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ifasitela",
+    "identifier": "ifasitela",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/zu.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "window",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "worker": {
     "text": "worker",

@@ -1,7 +1,7 @@
 PYTHON ?= python3
 JAVAC ?= javac
 JAR ?= jar
-SOURCES := $(shell find 원문 -name '*.java')
+SOURCES := $(shell find Žrědłowy_kod -name '*.java')
 .PHONY: all
 all: build/한국어자바.jar
 build/한국어자바.jar: $(SOURCES)

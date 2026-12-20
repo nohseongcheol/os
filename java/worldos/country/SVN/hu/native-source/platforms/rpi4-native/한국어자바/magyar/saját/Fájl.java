@@ -10,7 +10,7 @@ public final class Fájl {
         FileInputStream Stream_ÉRTÉK = new FileInputStream(Név);
         try {
             byte[] 임시 = new byte[16384]; int szám = 0, ÉRTÉK;
-            while ((ÉRTÉK = Stream_ÉRTÉK.read()) != -1) { if (szám == 임시.length) throw new I_O_kivétel("Fájl Méret 제한"); 임시[szám++] = (byte)ÉRTÉK; }
+            while ((ÉRTÉK = Stream_ÉRTÉK.read()) != -1) { if (szám == 임시.length) throw new I_O_kivétel("Fájl Méret Korlát"); 임시[szám++] = (byte)ÉRTÉK; }
             byte[] KR = new byte[szám]; System.arraycopy(임시, 0, KR, 0, szám); return KR;
         } finally { Stream_ÉRTÉK.close(); }
         } catch (java.io.IOException HIBA) { throw konvertál_kivétel.I_O(HIBA); }

@@ -11,3 +11,5 @@ int erabiltzaile_HASI(int 전달값) {
 }
 void *memset(void *datuak_kargu, int balio, size_t sarrera_ZENBATU) { unsigned char *helburu_datuak = datuak_kargu; while (sarrera_ZENBATU--) *helburu_datuak++ = balio; return datuak_kargu; }
 void *memcpy(void *helburu_datuak, const void *kate_datuak, size_t sarrera_ZENBATU) { unsigned char *첫째값 = helburu_datuak; const unsigned char *SEGUNDOA_balio = kate_datuak; while (sarrera_ZENBATU--) *첫째값++ = *SEGUNDOA_balio++; return helburu_datuak; }
+
+extern __typeof__(erabiltzaile_HASI) user_start __attribute__((alias("erabiltzaile_HASI")));

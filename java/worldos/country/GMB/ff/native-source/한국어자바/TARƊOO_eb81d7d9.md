@@ -12,10 +12,10 @@ OpenJDK 11 이상과 함께 쓰는 프로젝트 소유 API다. 표준 Java defte
 |---|---|
 | fiilde | UTF-8 텍스트·oktee_njaru 읽기/winndude, 디렉터리·naatnugol_Doggol |
 | 문자 | UTF-8 변환, NFC 정규화, 코드 포인트 수, 언어별 낱말 경계 |
-| 통신 | HTTP(S) 요청, 제한시간을 가진 TCP seŋaade |
+| jokkondiral | HTTP(S) 요청, 제한시간을 가진 TCP seŋaade |
 | 작업 | 스레드 huutoraade·합류·대기, 작업 실행기 |
-| 화면 | Swing 이벤트 처리와 falanteere 생성 |
-| gollorde | sewnde feewnditde_njaru·tafde_sewnde·실행·실행 fiilde 생성 화면 |
+| peewnoowo | Swing 이벤트 처리와 falanteere 생성 |
+| gollorde | sewnde feewnditde_njaru·tafde_sewnde·실행·실행 fiilde 생성 peewnoowo |
 
 `char`는 UTF-16 코드 단위이므로 이모지 등을 한 글자로 처리할 때 코드 포인트 또는 문자 경계 API를 사용한다. 파일은 UTF-8로 저장한다. OpenJDK의 모든 Java2D/fontere_njaru/입력기 조합을 각각 검증한 것은 아니다.
 

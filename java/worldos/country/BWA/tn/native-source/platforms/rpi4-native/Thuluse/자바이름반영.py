@@ -8,7 +8,7 @@ from pathlib import Path
 대응 = json.loads((기준 / '명명/자바이름.json').read_text())
 토막식 = re.compile(r'//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[\w$]+|[^\w\s]', re.UNICODE)
 rekota_mola = []
-for Lenaneofaele_Boleng in ('Motswedi', 'modirisi/자바', '한국어자바'):
+for Lenaneofaele_Boleng in ('Motswedi', 'modirisi/Java', '한국어자바'):
     for tsela in sorted((기준 / Lenaneofaele_Boleng).rglob('*.java')):
         Motswedi = tsela.read_text()
         토막들 = list(토막식.finditer(Motswedi))

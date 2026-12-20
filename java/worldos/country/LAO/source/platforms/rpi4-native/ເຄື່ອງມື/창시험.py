@@ -34,7 +34,7 @@ def ແລ່ນ():
             기다리기(b'jkoros-native> ',0)
             ເຊລ('terminal');ຈັດ_ການ_ງານ(.3)
             ເຊລ('mkdir first; cd first; export NAME=one')
-            ສົ່ງ('vi 첫째.py\n'.encode(),b'NORMAL')
+            ສົ່ງ('vi ທີ່ນຶ່ງ.py\n'.encode(),b'NORMAL')
             ສົ່ງ('i값 = 21\nprint(ຄ່າ * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             ຈົບ_ອອບເຊັດ=time.monotonic()+3
@@ -42,22 +42,22 @@ def ແລ່ນ():
             ສົ່ງ(ທາງລັດ_ຄ່າ(1),b'TERMINAL FOCUS 2');ຈັດ_ການ_ງານ(.2)
             assert b'/\r\n' in ເຊລ('pwd')
             ເຊລ('export NAME=two')
-            ສົ່ງ('vi 둘째.txt\n'.encode(),b'NORMAL')
+            ສົ່ງ('vi ທີ່ສອງ.txt\n'.encode(),b'NORMAL')
             ສົ່ງ('i두 번째 ວິນໂດ\n'.encode(),b'INSERT')
             ສົ່ງ(ກົດ_ປຸ່ມ(180,12),b'TERMINAL FOCUS 1');ຈັດ_ການ_ງານ(.2)
             ຄໍາສັ່ງ_ໂຫມດ();ສົ່ງ(b':wq\r')
             assert b'one:/first' in ເຊລ('echo "$NAME:$PWD"')
-            assert 'ຄ່າ = 21\r\nprint(ຄ່າ * 2)'.encode() in ເຊລ('cat 첫째.py')
-            ມາດຕະການ=ເຊລ('python 첫째.py');assert b'42\r\n' in ມາດຕະການ,ມາດຕະການ
+            assert 'ຄ່າ = 21\r\nprint(ຄ່າ * 2)'.encode() in ເຊລ('cat ທີ່ນຶ່ງ.py')
+            ມາດຕະການ=ເຊລ('python ທີ່ນຶ່ງ.py');assert b'42\r\n' in ມາດຕະການ,ມາດຕະການ
             # Close the first shell with its actual title-bar X; second editor resumes.
             ສົ່ງ(ກົດ_ປຸ່ມ(560,63),b'TERMINAL FOCUS 2');ຈັດ_ການ_ງານ(.2)
             ຄໍາສັ່ງ_ໂຫມດ();ສົ່ງ(b':wq\r')
             assert b'two:/' in ເຊລ('echo "$NAME:$PWD"')
-            assert '두 번째 ວິນໂດ'.encode() in ເຊລ('cat 둘째.txt')
+            assert '두 번째 ວິນໂດ'.encode() in ເຊລ('cat ທີ່ສອງ.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            ສົ່ງ('vi 둘째.txt\n'.encode(),b'NORMAL');ສົ່ງ(b'xu',b'NORMAL')
+            ສົ່ງ('vi ທີ່ສອງ.txt\n'.encode(),b'NORMAL');ສົ່ງ(b'xu',b'NORMAL')
             ສົ່ງ(b'iX',b'INSERT');ຄໍາສັ່ງ_ໂຫມດ();ສົ່ງ(b':q\r',b'Unsaved')
-            ສົ່ງ(b':q!\r');assert '두 번째 ວິນໂດ'.encode() in ເຊລ('cat 둘째.txt')
+            ສົ່ງ(b':q!\r');assert '두 번째 ວິນໂດ'.encode() in ເຊລ('cat ທີ່ສອງ.txt')
             ສົ່ງ(ທາງລັດ_ຄ່າ(1),b'TERMINAL FOCUS 1');ຈັດ_ການ_ງານ(.2)
             ສົ່ງ(ທາງລັດ_ຄ່າ(1),b'TERMINAL FOCUS 3');ຈັດ_ການ_ງານ(.2)
             ສົ່ງ(ທາງລັດ_ຄ່າ(1),b'TERMINAL FOCUS 4');ຈັດ_ການ_ງານ(.2)

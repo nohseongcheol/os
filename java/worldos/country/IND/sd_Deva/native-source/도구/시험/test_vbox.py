@@ -32,13 +32,13 @@ class 가짜상자:
         if 동작 == 'list':
             return '\n'.join('"{}" {{{}}}'.format(값['name'], 번호) for 번호, 값 in self.가상기계들.items())
         if 동작 == 'createvm':
-            번호, 이름 = 인수[인수.index('--uuid') + 1], 인수[인수.index('--name') + 1]
-            self.가상기계들[번호] = {'UUID': 번호, 'name': 이름, 'VMState': 'poweroff',
-                'CfgFile': str(self.뿌리 / '.vbox/machines' / 이름 / (이름 + '.vbox')), 'owner': None}
+            번호, नालो = 인수[인수.index('--uuid') + 1], 인수[인수.index('--name') + 1]
+            self.가상기계들[번호] = {'UUID': 번호, 'name': नालो, 'VMState': 'poweroff',
+                'CfgFile': str(self.뿌리 / '.vbox/machines' / नालो / (नालो + '.vbox')), 'owner': None}
             return ''
         기계 = self.가상기계들[인수[2]]
         if 동작 == 'showvminfo':
-            return '\n'.join('{}={}'.format(json.dumps(이름), json.dumps(값)) for 이름, 값 in 기계.items() if 이름 != 'owner')
+            return '\n'.join('{}={}'.format(json.dumps(नालो), json.dumps(값)) for नालो, 값 in 기계.items() if नालो != 'owner')
         if 동작 == 'getextradata': return 'Value: ' + 기계['owner'] if 기계['owner'] else 'No value set!'
         if 동작 == 'setextradata': 기계['owner'] = 인수[4]
         elif 동작 == 'storagectl': 기계['storagecontrollername0'] = 'JKOROS IDE'
@@ -61,17 +61,17 @@ class 실행시험(unittest.TestCase):
         self.실행 = 모듈.실행기(self.뿌리, 'jkoros operating system', 명령=self.상자)
 
     def 만들기(self):
-        결과 = self.실행.실행()
+        फलु = self.실행.실행()
         self.상자.명령들.clear()
-        return self.상자.가상기계들[결과['uuid']]
+        return self.상자.가상기계들[फलु['uuid']]
 
     def 변경없음(self):
         self.assertTrue(all(명령[0] == 'VBoxManage' and 명령[1] in ('list', 'showvminfo', 'getextradata') for 명령 in self.상자.명령들))
 
     def test_첫생성과광학부팅(self):
-        결과 = self.실행.실행()
-        self.assertEqual(결과['state'], 'running')
-        self.assertTrue(Path(결과['iso']).is_file())
+        फलु = self.실행.실행()
+        self.assertEqual(फलु['state'], 'running')
+        self.assertTrue(Path(फलु['iso']).is_file())
         self.assertTrue(any('--nic1' in 명령 and 'none' in 명령 for 명령 in self.상자.명령들))
         self.assertFalse(any('hdd' in 명령 or 'discardstate' in 명령 or 'createmedium' in 명령 for 명령 in self.상자.명령들))
 
@@ -160,9 +160,9 @@ class 실행시험(unittest.TestCase):
         with self.assertRaises(모듈.실행오류): self.실행.경로('media/kernel.iso')
 
     def test_VirtualBox52복합속성(self):
-        결과 = 모듈.속성('VMState="running"\nVideoMode="720,400,0"@0,0 1\n"IDE-0-0"="/a b.iso"')
-        self.assertEqual(결과['VMState'], 'running')
-        self.assertEqual(결과['IDE-0-0'], '/a b.iso')
+        फलु = 모듈.속성('VMState="running"\nVideoMode="720,400,0"@0,0 1\n"IDE-0-0"="/a b.iso"')
+        self.assertEqual(फलु['VMState'], 'running')
+        self.assertEqual(फलु['IDE-0-0'], '/a b.iso')
 
 
 if __name__ == '__main__': unittest.main()

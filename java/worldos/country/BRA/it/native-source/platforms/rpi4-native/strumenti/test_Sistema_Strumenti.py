@@ -32,7 +32,7 @@ def avvia():
     def Lettura(Nome):
         percorso=strumenti/(nome_tabella.get(Nome,Nome)+'.py');valore_di_contratto=importlib.util.spec_from_file_location('test_'+Nome,str(percorso));modulo_VALORE=importlib.util.module_from_spec(valore_di_contratto);valore_di_contratto.loader.exec_module(modulo_VALORE);return modulo_VALORE
     esecuzione_modulo=Lettura('Esegui_comando');rete_modulo=Lettura('bridge_3de4fe3a');comando=getattr(esecuzione_modulo,nome_tabella.get('comando','comando'));bridge_TIPO=getattr(rete_modulo,nome_tabella.get('bridge_3de4fe3a','bridge_3de4fe3a'))
-    alias_VALORE=Impostazioni.get('commands',{}).get('aliases',{'ipconfig':'아이피설정','ip':'indirizzo_IP','ping':'test_risposta','route':'경로표','netstat':'통신현황','ps':'작업목록','top':'작업현황','free':'기억현황','df':'저장현황','uptime':'가동시간','poweroff':'전원끄기','help':'mostra_aiuto'})
+    alias_VALORE=Impostazioni.get('commands',{}).get('aliases',{'ipconfig':'아이피설정','ip':'indirizzo_IP','ping':'test_risposta','route':'경로표','netstat':'통신현황','ps':'작업목록','top':'작업현황','free':'기억현황','df':'저장현황','uptime':'가동시간','poweroff':'spegniAlimentazione','help':'mostra_aiuto'})
     sys.path.insert(0,str(azione_radice/'tools'))
     from ip_config import read_config
     import ipaddress
@@ -46,18 +46,18 @@ def avvia():
     uscitaTesto=argomenti.output or azione_radice/'build/verification/system-tools';uscitaTesto.mkdir(parents=True,exist_ok=True)
     Report_VALORE={'passed':False,'country':Impostazioni.get('country','jkoros'),'linux_loaded':False,'kernel_sha256':hashlib.sha256((azione_radice/'build/kernel8.img').read_bytes()).hexdigest(),'checks':[]}
     LOG_riga=bytearray();SEQUENZA_VALORE=[0]
-    with tempfile.TemporaryDirectory(prefix='native-system-') as 임시:
-        controllo_percorso=Path(임시)/'qmp.sock'
+    with tempfile.TemporaryDirectory(prefix='native-system-') as valoreTemporaneo:
+        controllo_percorso=Path(valoreTemporaneo)/'qmp.sock'
         while True:
             with socket.socket() as Cerca_VALORE:Cerca_VALORE.bind(('127.0.0.1',0));numero_di_porta=Cerca_VALORE.getsockname()[1]
             if not 50000<=numero_di_porta<=50007:break
         with bridge_TIPO(numero_di_porta,acquisire=True,guest_e_mail=ipTestText('10.0.2.20'),ID_host='127.0.0.2') as bridge_VALORE:
-            Processi_VALORE=subprocess.Popen(comando()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(controllo_percorso)]+bridge_VALORE.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
+            Processi_VALORE=subprocess.Popen(comando()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(controllo_percorso)]+bridge_VALORE.argomentoInoltrato(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             SCEGLI_articolo=selectors.DefaultSelector();SCEGLI_articolo.register(Processi_VALORE.stdout,selectors.EVENT_READ)
-            def ricevere(mostrare_VALORE,avvia=0,제한=45):
-                끝=time.monotonic()+제한
+            def ricevere(mostrare_VALORE,avvia=0,valoreLimite=45):
+                estremoFinale=time.monotonic()+valoreLimite
                 while mostrare_VALORE not in LOG_riga[avvia:]:
-                    if time.monotonic()>끝 or Processi_VALORE.poll() is not None:raise AssertionError('Missing '+repr(mostrare_VALORE)+'\n'+LOG_riga[avvia:].decode('utf-8','replace'))
+                    if time.monotonic()>estremoFinale or Processi_VALORE.poll() is not None:raise AssertionError('Missing '+repr(mostrare_VALORE)+'\n'+LOG_riga[avvia:].decode('utf-8','replace'))
                     for tasto_VALORE,_ in SCEGLI_articolo.select(.1):
                         dati=tasto_VALORE.fileobj.read(65536)
                         if dati:LOG_riga.extend(dati)
@@ -71,9 +71,9 @@ def avvia():
                 chiudere_funzione=LOG_riga.index(chiudere_marcatore,avvia)+len(chiudere_marcatore)
                 ricevere(b'jkoros-native> ',chiudere_funzione)
                 return LOG_riga[avvia:].decode('utf-8','replace').replace('\r\n','\n')
-            def verificare(testo,*값들):
+            def verificare(testo,*insiemeDiValori):
                 replica=Shell(testo)
-                for VALORE in 값들:assert ipTestText(VALORE) in replica,(testo,VALORE,replica)
+                for VALORE in insiemeDiValori:assert ipTestText(VALORE) in replica,(testo,VALORE,replica)
                 return replica
             try:
                 ricevere(b'jkoros-native> ')
@@ -102,19 +102,19 @@ def avvia():
                         client_VALORE.storbinary('STOR net-state.txt',io.BytesIO(dati));RICEV_SCAD_dati=bytearray();client_VALORE.retrbinary('RETR net-state.txt',RICEV_SCAD_dati.extend);assert RICEV_SCAD_dati==dati;client_VALORE.delete('net-state.txt')
                     verificare('ftpd stop','FTP stopped');verificare('ipconfig set 10.0.2.15 255.255.255.0 10.0.2.2','inet 10.0.2.15')
                     Report_VALORE['checks'].append('IPv4 validation, real address/link/route changes, ICMP success/timeout, FTP after IP change, socket table')
-                    def 저장값(testo):
-                        찾음=re.search(r'\nramfs (\d+) (\d+) (\d+) (\d+) (\d+)/64 /',testo);assert 찾음,testo;return tuple(map(int,찾음.groups()))
-                    전=저장값(verificare('df','RAM only'));verificare('echo disk-proof > sys-state.txt');후=저장값(verificare(alias_VALORE['df'],'RAM only'))
-                    assert 후[1]-전[1]==16384 and 후[4]-전[4]==1 and 후[3]-전[3]==11,(전,후)
-                    verificare('rm sys-state.txt');assert 저장값(Shell('df'))==전
+                    def salvataggioEseguito(testo):
+                        valoreTrovato=re.search(r'\nramfs (\d+) (\d+) (\d+) (\d+) (\d+)/64 /',testo);assert valoreTrovato,testo;return tuple(map(int,valoreTrovato.groups()))
+                    valoreAntecedente=salvataggioEseguito(verificare('df','RAM only'));verificare('echo disk-proof > sys-state.txt');statoSuccessivo=salvataggioEseguito(verificare(alias_VALORE['df'],'RAM only'))
+                    assert statoSuccessivo[1]-valoreAntecedente[1]==16384 and statoSuccessivo[4]-valoreAntecedente[4]==1 and statoSuccessivo[3]-valoreAntecedente[3]==11,(valoreAntecedente,statoSuccessivo)
+                    verificare('rm sys-state.txt');assert salvataggioEseguito(Shell('df'))==valoreAntecedente
                     Memoria_VALORE=verificare(alias_VALORE['free'],'AOT heap KiB total/used/free:','EL0 mapped KiB: 0');quantità_VALORE=list(map(int,re.search(r'total/used/free: (\d+)/(\d+)/(\d+)',Memoria_VALORE).groups()));assert 0<quantità_VALORE[1]<=quantità_VALORE[0] and quantità_VALORE[1]+quantità_VALORE[2]==quantità_VALORE[0]
                     verificare(alias_VALORE['ps'],'kernel/shell');verificare(alias_VALORE['uptime'],'seconds')
                     stato_info=verificare(alias_VALORE['top']+' -n 2','kernel/shell');assert stato_info.count('PID SLOT STATE')==2,stato_info
                     # Park a real EL0 editor in terminal 0, inspect it from terminal 1.
                     verificare('terminal','TERMINAL READY');avvia=len(LOG_riga);inviare(b'vi process.txt\n');ricevere(b'NORMAL',avvia)
                     avvia=len(LOG_riga);inviare(bytes([30,2,1,0,0,0,0]));ricevere(b'jkoros-native> ',avvia)
-                    voce_elenco=verificare('ps','SUSPENDED','vi process.txt');찾음=re.search(r'\n(\d+) 0 SUSPENDED (\d+) (\d+) (\d+) vi process.txt',voce_elenco);assert 찾음 and int(찾음.group(2))>0,voce_elenco
-                    verificare('free','EL0 mapped KiB: '+찾음.group(2))
+                    voce_elenco=verificare('ps','SUSPENDED','vi process.txt');valoreTrovato=re.search(r'\n(\d+) 0 SUSPENDED (\d+) (\d+) (\d+) vi process.txt',voce_elenco);assert valoreTrovato and int(valoreTrovato.group(2))>0,voce_elenco
+                    verificare('free','EL0 mapped KiB: '+valoreTrovato.group(2))
                     avvia=len(LOG_riga);inviare(b'top\n');ricevere(b'PID SLOT STATE',avvia);inviare(b'q');ricevere(b'jkoros-native> ',avvia)
                     # Test a multibyte prefix through the real shell completion path.
                     if alias_VALORE['df']!='df':

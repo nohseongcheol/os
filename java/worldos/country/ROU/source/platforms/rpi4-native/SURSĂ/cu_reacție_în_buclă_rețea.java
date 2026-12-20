@@ -22,15 +22,15 @@ public final class cu_reacție_în_buclă_rețea {
     }
     static int 임시창구() {
         for (int 시도 = 0; 시도 < 16; 시도++) {
-            int 후보 = Următorul_participant++;
+            int candidat = Următorul_participant++;
             if (Următorul_participant > 65535) Următorul_participant = 49152;
-            if (!겹침(후보)) return 후보;
+            if (!겹침(candidat)) return candidat;
         }
         return -98;
     }
-    public static int crea_intrare(int regiune_VALUE, int 종류, int caz_VALUE) {
+    public static int crea_intrare(int regiune_VALUE, int tipar, int caz_VALUE) {
         if (regiune_VALUE != 2) return -97;
-        if (종류 != 2 || (caz_VALUE != 0 && caz_VALUE != 17)) return -93;
+        if (tipar != 2 || (caz_VALUE != 0 && caz_VALUE != 17)) return -93;
         for (int 칸 = 0; 칸 < 8; 칸++) if (utiliza_VALUE[칸] == 0) {
             utiliza_VALUE[칸] = 1; muta_VALUE[칸] = 0; adresa[칸] = 0; frontală_VALUE[칸] = 0; element_COUNT[칸] = 0; RECEIVED_muta[칸] = 0;
             return 칸 + 32;
@@ -63,7 +63,7 @@ public final class cu_reacție_în_buclă_rețea {
             if (KR < 0) return KR;
         }
         int destinație_VALUE = -1;
-        for (int 후보 = 0; 후보 < 8; 후보++) if (utiliza_VALUE[후보] != 0 && muta_VALUE[후보] == participant_număr_port) destinație_VALUE = 후보;
+        for (int candidat = 0; candidat < 8; candidat++) if (utiliza_VALUE[candidat] != 0 && muta_VALUE[candidat] == participant_număr_port) destinație_VALUE = candidat;
         if (destinație_VALUE < 0) return -111;
         if (element_COUNT[destinație_VALUE] == 4) return -11;
         int index_de_poziție = destinație_VALUE * 4 + (frontală_VALUE[destinație_VALUE] + element_COUNT[destinație_VALUE]) % 4;

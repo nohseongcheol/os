@@ -17,7 +17,7 @@ public final class igalaujaq {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int 숫자(int immikkuuqtuq_atuutilik) { return immikkuuqtuq_atuutilik <= '9' ? immikkuuqtuq_atuutilik - '0' : immikkuuqtuq_atuutilik - 'A' + 10; }
-    static void titiqqaq(int 가로, int 세로, String Ilulingit_atuutilik, int 색) {
+    static void titiqqaq(int 가로, int 세로, String Ilulingit_atuutilik, int ᐊᒥᐊᑦ) {
         for (int immikkuuqtuq_atuutilik = 0; immikkuuqtuq_atuutilik < Ilulingit_atuutilik.length(); immikkuuqtuq_atuutilik++) {
             int 찾음 = -1;
             for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == Ilulingit_atuutilik.charAt(immikkuuqtuq_atuutilik)) 찾음 = 후보;
@@ -26,7 +26,7 @@ public final class igalaujaq {
                 int 위치 = 찾음 * 14 + sanimukutaak_atuutilik * 2;
                 int bit_atuutilik = 숫자(모양들.charAt(위치)) * 16 + 숫자(모양들.charAt(위치 + 1));
                 for (int ammukutaak_atuutilik = 0; ammukutaak_atuutilik < 5; ammukutaak_atuutilik++) if ((bit_atuutilik & (16 >> ammukutaak_atuutilik)) != 0)
-                    kernel.사각형(가로 + immikkuuqtuq_atuutilik * 12 + ammukutaak_atuutilik * 2, 세로 + sanimukutaak_atuutilik * 2, 2, 2, 색);
+                    kernel.사각형(가로 + immikkuuqtuq_atuutilik * 12 + ammukutaak_atuutilik * 2, 세로 + sanimukutaak_atuutilik * 2, 2, 2, ᐊᒥᐊᑦ);
             }
         }
     }
@@ -58,7 +58,7 @@ public final class igalaujaq {
             if (입력 == 't' || 입력 == 'T') { 명령해석기.터미널(false); return; }
             if (입력 == 'q' || 입력 == 'Q' || 입력 == 27) break;
             if (입력 == 9 || 입력 == 'j') {
-                nirulussimaniq_atuutilik = (nirulussimaniq_atuutilik + 1) % 5; 그리기(nirulussimaniq_atuutilik, qanuilinganiq_atuutilik); 단말.titiraq("GUI FOCUS "); 단말.수(nirulussimaniq_atuutilik); 단말.문자(10);
+                nirulussimaniq_atuutilik = (nirulussimaniq_atuutilik + 1) % 5; 그리기(nirulussimaniq_atuutilik, qanuilinganiq_atuutilik); 단말.titiraq("GUI FOCUS "); 단말.ᓈᓴᐅᑦ(nirulussimaniq_atuutilik); 단말.문자(10);
             } else if (입력 == 13 || 입력 == 10) {
                 if (nirulussimaniq_atuutilik == 4) { 명령해석기.터미널(false); return; }
                 int 결과;
@@ -69,7 +69,7 @@ public final class igalaujaq {
                 } else 결과 = 명령해석기.예제실행(12, "hello.py");
                 qanuilinganiq_atuutilik = 결과 != 0 ? "PROGRAM FAILED" : nirulussimaniq_atuutilik == 0 ? "C++ FILE OK" : nirulussimaniq_atuutilik == 1 ? "UDP LOOPBACK OK" : nirulussimaniq_atuutilik == 2 ? "JAVA OK" : "MICROPYTHON OK";
                 그리기(nirulussimaniq_atuutilik, qanuilinganiq_atuutilik);
-                단말.titiraq("GUI ACTION "); 단말.수(nirulussimaniq_atuutilik); 단말.titiraq(" RESULT "); 단말.수(결과); 단말.문자(10);
+                단말.titiraq("GUI ACTION "); 단말.ᓈᓴᐅᑦ(nirulussimaniq_atuutilik); 단말.titiraq(" RESULT "); 단말.ᓈᓴᐅᑦ(결과); 단말.문자(10);
             }
         }
         kernel.화면();

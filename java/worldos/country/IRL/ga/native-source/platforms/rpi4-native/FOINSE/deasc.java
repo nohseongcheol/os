@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 프레임버퍼 위의 작은 Rith_ordú 화면. 입력은 UART의 TAB/ENTER/Q를 사용한다.
+/** 프레임버퍼 위의 작은 Rith_ordú scáileán. 입력은 UART의 TAB/ENTER/Q를 사용한다.
  * 자체 5x7 영문 글꼴의 제한된 UI이며 Swing, USB HID, 한글 입력기는 아니다.
  */
 public final class deasc {
@@ -17,7 +17,7 @@ public final class deasc {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int digit_VALUE(int carachtar_VALUE) { return carachtar_VALUE <= '9' ? carachtar_VALUE - '0' : carachtar_VALUE - 'A' + 10; }
-    static void Téacs(int 가로, int Ingearach_suíomh, String Inneachar_VALUE, int 색) {
+    static void Téacs(int 가로, int Ingearach_suíomh, String Inneachar_VALUE, int dath) {
         for (int carachtar_VALUE = 0; carachtar_VALUE < Inneachar_VALUE.length(); carachtar_VALUE++) {
             int 찾음 = -1;
             for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == Inneachar_VALUE.charAt(carachtar_VALUE)) 찾음 = 후보;
@@ -26,17 +26,17 @@ public final class deasc {
                 int suíomh = 찾음 * 14 + ró_VALUE * 2;
                 int giotán_VALUE = digit_VALUE(모양들.charAt(suíomh)) * 16 + digit_VALUE(모양들.charAt(suíomh + 1));
                 for (int colún_VALUE = 0; colún_VALUE < 5; colún_VALUE++) if ((giotán_VALUE & (16 >> colún_VALUE)) != 0)
-                    eithne.사각형(가로 + carachtar_VALUE * 12 + colún_VALUE * 2, Ingearach_suíomh + ró_VALUE * 2, 2, 2, 색);
+                    eithne.dronuilleog(가로 + carachtar_VALUE * 12 + colún_VALUE * 2, Ingearach_suíomh + ró_VALUE * 2, 2, 2, dath);
             }
         }
     }
     static void 그리기(int roghnú_VALUE, String staid_VALUE) {
-        eithne.사각형(0, 0, clár.화면너비(), clár.화면높이(), 0x302018);
-        eithne.사각형(32, 24, 576, 432, 0xefe8e2);
-        eithne.사각형(32, 24, 576, 48, 0x905020);
+        eithne.dronuilleog(0, 0, clár.화면너비(), clár.화면높이(), 0x302018);
+        eithne.dronuilleog(32, 24, 576, 432, 0xefe8e2);
+        eithne.dronuilleog(32, 24, 576, 48, 0x905020);
         Téacs(52, 40, "JKOROS PROGRAMS", 0xffffff);
         for (int INDEX = 0; INDEX < 5; INDEX++) {
-            eithne.사각형(64, 112 + INDEX * 52, 512, 40, INDEX == roghnú_VALUE ? 0xd0a040 : 0xd8d0c8);
+            eithne.dronuilleog(64, 112 + INDEX * 52, 512, 40, INDEX == roghnú_VALUE ? 0xd0a040 : 0xd8d0c8);
             Téacs(84, 128 + INDEX * 52, INDEX == 0 ? "RUN C++ FILE PROGRAM" : INDEX == 1 ? "RUN UDP LOOPBACK" : INDEX == 2 ? "COMPILE AND RUN JAVA" : INDEX == 3 ? "RUN MICROPYTHON" : "OPEN TERMINAL", 0x201810);
         }
         Téacs(68, 384, staid_VALUE, 0x205020);
@@ -50,16 +50,16 @@ public final class deasc {
         그리기(roghnú_VALUE, staid_VALUE);
         단말.Scríobh("GUI READY: UART TAB selects, ENTER runs, Q exits\n");
         while (true) {
-            int 입력 = clár.직렬읽기();
-            if (입력 < 0) { clár.YIELD_CPU(); continue; }
-            if (입력 == 10 && 앞줄) { 앞줄 = false; continue; }
-            앞줄 = 입력 == 13;
-            if (입력 >= '1' && 입력 <= '5') { roghnú_VALUE = 입력 - '1'; 입력 = 13; }
-            if (입력 == 't' || 입력 == 'T') { 명령해석기.Teirminéal(false); return; }
-            if (입력 == 'q' || 입력 == 'Q' || 입력 == 27) break;
-            if (입력 == 9 || 입력 == 'j') {
+            int ionchur = clár.직렬읽기();
+            if (ionchur < 0) { clár.YIELD_CPU(); continue; }
+            if (ionchur == 10 && 앞줄) { 앞줄 = false; continue; }
+            앞줄 = ionchur == 13;
+            if (ionchur >= '1' && ionchur <= '5') { roghnú_VALUE = ionchur - '1'; ionchur = 13; }
+            if (ionchur == 't' || ionchur == 'T') { 명령해석기.Teirminéal(false); return; }
+            if (ionchur == 'q' || ionchur == 'Q' || ionchur == 27) break;
+            if (ionchur == 9 || ionchur == 'j') {
                 roghnú_VALUE = (roghnú_VALUE + 1) % 5; 그리기(roghnú_VALUE, staid_VALUE); 단말.Scríobh("GUI FOCUS "); 단말.수(roghnú_VALUE); 단말.문자(10);
-            } else if (입력 == 13 || 입력 == 10) {
+            } else if (ionchur == 13 || ionchur == 10) {
                 if (roghnú_VALUE == 4) { 명령해석기.Teirminéal(false); return; }
                 int tomhas;
                 if (roghnú_VALUE < 2) tomhas = clár.rith_úsáideoir_clár(roghnú_VALUE == 0 ? 0 : 9);
@@ -72,7 +72,7 @@ public final class deasc {
                 단말.Scríobh("GUI ACTION "); 단말.수(roghnú_VALUE); 단말.Scríobh(" RESULT "); 단말.수(tomhas); 단말.문자(10);
             }
         }
-        eithne.화면();
+        eithne.scáileán();
         단말.Scríobh("GUI EXIT\n");
     }
 }

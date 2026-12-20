@@ -100,14 +100,14 @@ public final class Hukommelse_filsystem {
         }
     }
 
-    static void 예제(String Fil, String Indhold_VÆRDI) {
+    static void Eksempler(String Fil, String Indhold_VÆRDI) {
         for (int tal = 0; tal < 64; tal++) Navn[tal] = tal < Fil.length() ? Fil.charAt(tal) : 0;
         for (int tal = 0; tal < Indhold_VÆRDI.length(); tal++) Rediger_VÆRDI[tal] = Indhold_VÆRDI.charAt(tal);
         Store_VÆRDI(Navn, Fil.length(), Rediger_VÆRDI, Indhold_VÆRDI.length());
     }
 
     static void Tilrettelæg() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        Eksempler("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int gruppe_VÆRDI = enhed_VÆRDI.자바파일묶음(), Størrelse = enhed_VÆRDI.자바파일묶음크기();
         if (Størrelse < 8 || udførelse_Leder.tal(gruppe_VÆRDI) != 0x464a4b4a) { sms_Terminal.Skrive("올바르지 않은 Java Fil gruppe_VÆRDI\n"); return; }
         int vare_TÆL = udførelse_Leder.tal(gruppe_VÆRDI + 4);

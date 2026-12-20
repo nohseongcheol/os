@@ -9,8 +9,8 @@ extern int 자바그림범위(int,int,int,int),자바그림범위값(int),자바
 uintptr_t 보드표시화소읽기(uintptr_t 가로,uintptr_t Вертикаль_урнаштыру){
     return 화소들&&가로<화면너비&&Вертикаль_урнаштыру<화면높이?화소들[Вертикаль_урнаштыру*화면줄낱말수+가로]:0;
 }
-void 보드표시화소쓰기(uintptr_t 가로,uintptr_t Вертикаль_урнаштыру,uintptr_t 색){
-    if(화소들&&가로<화면너비&&Вертикаль_урнаштыру<화면높이)화소들[Вертикаль_урнаштыру*화면줄낱말수+가로]=(uint32_t)색;
+void 보드표시화소쓰기(uintptr_t 가로,uintptr_t Вертикаль_урнаштыру,uintptr_t төс){
+    if(화소들&&가로<화면너비&&Вертикаль_урнаштыру<화면높이)화소들[Вертикаль_урнаштыру*화면줄낱말수+가로]=(uint32_t)төс;
 }
 void такта_Әзерләү_сызым(volatile uint32_t *мәгълүмат,unsigned 폭,unsigned озынлык_VALUE,unsigned юлара_интервал_VALUE){
     화소들=мәгълүмат;화면너비=폭;화면높이=озынлык_VALUE;화면줄낱말수=юлара_интервал_VALUE/4;자바그림준비((int)폭,(int)озынлык_VALUE);
@@ -25,6 +25,10 @@ int 보드그림범위(int *가로,int *Вертикаль_урнаштыру,in
 }
 int такта_Start_сызым(int 가로,int Вертикаль_урнаштыру,int 폭,int озынлык_VALUE){return 자바그림시작(가로,Вертикаль_урнаштыру,폭,озынлык_VALUE);}
 void такта_Әзер_сызым(void){자바그림마침();}
-uintptr_t такта_нокта(uintptr_t 가로,uintptr_t Вертикаль_урнаштыру,uintptr_t 색){return (unsigned)자바그림화소((int)가로,(int)Вертикаль_урнаштыру,(int)색);}
-void 보드사각그림(int 가로,int Вертикаль_урнаштыру,int 폭,int озынлык_VALUE,uint32_t 색){자바사각그림(가로,Вертикаль_урнаштыру,폭,озынлык_VALUE,(int)색);}
+uintptr_t такта_нокта(uintptr_t 가로,uintptr_t Вертикаль_урнаштыру,uintptr_t төс){return (unsigned)자바그림화소((int)가로,(int)Вертикаль_урнаштыру,(int)төс);}
+void 보드사각그림(int 가로,int Вертикаль_урнаштыру,int 폭,int озынлык_VALUE,uint32_t төс){자바사각그림(가로,Вертикаль_урнаштыру,폭,озынлык_VALUE,(int)төс);}
 void такта_күрсәткеч(int 가로,int Вертикаль_урнаштыру,unsigned форма_VALUE){자바포인터(가로,Вертикаль_урнаштыру,(int)форма_VALUE);}
+
+extern __typeof__(такта_нокта) board_pixel __attribute__((alias("такта_нокта")));
+extern __typeof__(보드표시화소쓰기) board_framebuffer_write __attribute__((alias("보드표시화소쓰기")));
+extern __typeof__(보드표시화소읽기) board_framebuffer_read __attribute__((alias("보드표시화소읽기")));

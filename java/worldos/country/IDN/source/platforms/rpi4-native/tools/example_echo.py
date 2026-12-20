@@ -9,6 +9,6 @@ if __name__ == '__main__':
     apl_peluncur.run_module('예제되돌림서버', run_name='__main__', alter_sys=True)
 else:
     implementasi = TAKE_VALUE.import_module('예제되돌림서버')
-    대응 = {'data': 'data', 'sock': '소켓', 'tcp_port': 'TCP_port', 'chunk': '조각', 'received': '수신됨', 'self': '자신', 'UDP': '전문요청처리', 'thread': 'tugasLatar', 'echo': 'echo_server_entri', 'TCP': 'handel_koneksi_permintaan', 'EchoServers': 'echo_Server', 'parser': 'parser', 'server': 'server_VALUE', 'udp_port': 'UDP_port', 'args': 'argumen_ARRAY'}
+    대응 = {'data': 'data', 'sock': 'Soket', 'tcp_port': 'TCP_port', 'chunk': 'fragmen', 'received': '수신됨', 'self': '자신', 'UDP': '전문요청처리', 'thread': 'tugasLatar', 'echo': 'echo_server_entri', 'TCP': 'handel_koneksi_permintaan', 'EchoServers': 'echo_Server', 'parser': 'parser', 'server': 'server_VALUE', 'udp_port': 'UDP_port', 'args': 'argumen_ARRAY'}
     for 이전, saat_ini_item in 대응.items():
         if hasattr(implementasi, saat_ini_item): globals()[이전] = getattr(implementasi, saat_ini_item)

@@ -12,7 +12,7 @@ import Singapura.JSgpOS.sistem_fail.sistem_fail;
 
 /** Java 관리 커널의 조립과 시작을 담당한다. */
 public final class kernel {
-    private final 하드웨어 peranti_VALUE;
+    private final perkakasan peranti_VALUE;
     private final Memori_pengurus Memori_rantau = new Memori_pengurus(32 * 1024 * 1024);
     private final halaman_pengurus 쪽관리 = new halaman_pengurus();
     private final sistem_fail sistem_fail = new sistem_fail();
@@ -21,7 +21,7 @@ public final class kernel {
     private final Proses_VALUE 첫과정;
     private final panggilan_sistem panggilan_sistem;
 
-    public kernel(하드웨어 peranti_VALUE) {
+    public kernel(perkakasan peranti_VALUE) {
         this.peranti_VALUE = peranti_VALUE;
         첫과정 = Penjadual.첫과정(new 파일서술자표(sistem_fail));
         panggilan_sistem = new panggilan_sistem(sistem_fail, 쪽관리, Penjadual, peranti_VALUE, 입력관리);

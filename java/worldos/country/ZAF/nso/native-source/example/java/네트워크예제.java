@@ -16,9 +16,9 @@ public class 네트워크예제 {
             Ikgokaganye.대기시간(700);
             byte[] molaetša = 문자.부호화("JAVA TCP nso\n");
             Ikgokaganye.출력().Ngwala(molaetša);
-            입력흐름 입력 = Ikgokaganye.입력();
+            입력흐름 Tlaleletšo = Ikgokaganye.Tlaleletšo();
             for (int 수 = 0; 수 < 문자.바이트수(molaetša); 수++) {
-                검사.참인지(입력.Bala() == (molaetša[수] & 255), "TCP fetola 불일치");
+                검사.참인지(Tlaleletšo.Bala() == (molaetša[수] & 255), "TCP fetola 불일치");
             }
         } finally { Ikgokaganye.Tswalela(); }
         전문통로 종단 = 전문통로.Bula(0);

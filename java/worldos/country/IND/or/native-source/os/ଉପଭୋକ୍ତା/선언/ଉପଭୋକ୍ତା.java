@@ -11,7 +11,7 @@ public final class ଉପଭୋକ୍ତା {
     public static native int ଲିଖନ_ଫାଇଲ୍(int[] ନାମ, int[] ଡାଟା, int ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ);
     public static native int ଲେଖନ୍ତୁ(String ବିଷୟ_ମୂଲ୍ୟ);
     public static native int 인수개수();
-    public static native String 인수(int ଅନୁକ୍ରମଣିକା);
+    public static native String ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ(int ଅନୁକ୍ରମଣିକା);
     public static native int 실행권한();
     public static native int ଖୋଲିବା_ନେଟ୍_ୱାର୍କ୍(int ସ୍ଥାନୀୟ_ପୋର୍ଟ);
     public static native int ପଠାନ୍ତୁ_ଡାଟା(int ହାଣ୍ଡେଲ୍_ମୂଲ୍ୟ, int ଠିକଣା, int ଲକ୍ଷସ୍ଥଳ_ପୋର୍ଟ, int[] ଡାଟା, int ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ);

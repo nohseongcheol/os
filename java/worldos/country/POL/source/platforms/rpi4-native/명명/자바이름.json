@@ -139,7 +139,7 @@
   "array": "TABLICA_odwołanie",
   "rest": "남은길이",
   "tc": "셋째형식",
-  "v": "읽은값",
+  "v": "odczytanaWartość",
   "digits": "자릿수",
   "named": "이름지정여부",
   "columns": "LICZBA_KOLUMN",

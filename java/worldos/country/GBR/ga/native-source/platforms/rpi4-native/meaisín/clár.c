@@ -66,7 +66,7 @@ meaisín_Word 보드원시글자읽기(void) {
     return VALUE & 255;
 }
 meaisín_Word 보드글자읽기(void) {
-    network_poll();
+    통신망살피기();
     static unsigned 꾸러미안쪽,사용량; static unsigned char paicéad_sonraí[6];
     if(Teirminéal_Ar_feitheamh())return (uint32_t)-4096;
     if(흐름목록){int32_t pointe_cóid=자바셸입력();if(pointe_cóid!=-3)return (uint32_t)pointe_cóid;}
@@ -88,8 +88,8 @@ meaisín_Word clár_stop(meaisín_Word staid_VALUE) {
     직렬글출력("\r\nHALTED "); 직렬열여섯진출력(staid_VALUE); 직렬글출력("\r\n");
     for (;;) __asm__ volatile("wfe");
 }
-void 커널중단(const char *까닭) __attribute__((noreturn));
-void 커널중단(const char *까닭) { 직렬글출력("\r\nPANIC: "); 직렬글출력(까닭); clár_stop(1); __builtin_unreachable(); }
+void 커널중단(const char *réasún) __attribute__((noreturn));
+void 커널중단(const char *réasún) { 직렬글출력("\r\nPANIC: "); 직렬글출력(réasún); clár_stop(1); __builtin_unreachable(); }
 void clár_eisceacht(meaisín_Word eisceacht_staid, meaisín_Word ordú_suíomh, meaisín_Word neamhbhailí_ADDRESS) {
     직렬글출력("\r\nEXCEPTION ESR="); 직렬열여섯진출력(eisceacht_staid);
     직렬글출력(" PC="); 직렬열여섯진출력(ordú_suíomh); 직렬글출력(" FAR="); 직렬열여섯진출력(neamhbhailí_ADDRESS);
@@ -118,11 +118,11 @@ void 보드준비(void) {
     bosca_ríomhphoist_sonraí[0] = 36; bosca_ríomhphoist_sonraí[1] = 0; bosca_ríomhphoist_sonraí[2] = 0x38002; bosca_ríomhphoist_sonraí[3] = 12;
     bosca_ríomhphoist_sonraí[4] = 0; bosca_ríomhphoist_sonraí[5] = 2; bosca_ríomhphoist_sonraí[6] = 48000000; bosca_ríomhphoist_sonraí[7] = 0; bosca_ríomhphoist_sonraí[8] = 0;
     int 시계정상 = bosca_ríomhphoist();
-    uint32_t 속도 = 시계정상 && bosca_ríomhphoist_sonraí[6] >= 1843200 ? bosca_ríomhphoist_sonraí[6] : 48000000;
+    uint32_t gearradh = 시계정상 && bosca_ríomhphoist_sonraí[6] >= 1843200 ? bosca_ríomhphoist_sonraí[6] : 48000000;
     bosca_ríomhphoist_sonraí[0]=32; bosca_ríomhphoist_sonraí[1]=0; bosca_ríomhphoist_sonraí[2]=0x10005; bosca_ríomhphoist_sonraí[3]=8; bosca_ríomhphoist_sonraí[4]=0;
     bosca_ríomhphoist_sonraí[5]=bosca_ríomhphoist_sonraí[6]=bosca_ríomhphoist_sonraí[7]=0;
     if (bosca_ríomhphoist() && bosca_ríomhphoist_sonraí[4]==0x80000008u) 팔기억킬로바이트=bosca_ríomhphoist_sonraí[6]/1024;
-    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)속도 * 4 + 57600) / 115200);
+    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)gearradh * 4 + 57600) / 115200);
     meaisín_cláraigh(직렬장치 + 0x44) = 0x7ff;
     meaisín_cláraigh(직렬장치 + 0x24) = 육십사배나눔수 / 64;
     meaisín_cláraigh(직렬장치 + 0x28) = 육십사배나눔수 % 64;
@@ -132,15 +132,15 @@ void 보드준비(void) {
     기억장벽();
     직렬글출력("JKOROS AARCH64 BARE METAL\r\n");
     사용자체계준비();
-    network_init();
+    Ullmhaigh_Líonra();
 }
-meaisín_Word clár_FTP(meaisín_Word Gníomh) { return (uint32_t)ftp_control((int)Gníomh); }
+meaisín_Word clár_FTP(meaisín_Word Gníomh) { return (uint32_t)comhad_traschur_rialú((int)Gníomh); }
 meaisín_Word clár_Líonra_staid(meaisín_Word iontráil_VALUE, meaisín_Word INDEX) { return 망상태읽기(iontráil_VALUE, INDEX); }
 meaisín_Word clár_Líonra_Socruithe(meaisín_Word Gníomh, meaisín_Word ADDRESS, meaisín_Word masc_VALUE, meaisín_Word geata_VALUE) { return (uint32_t)cumraigh_Líonra(Gníomh, ADDRESS, masc_VALUE, geata_VALUE); }
 meaisín_Word 보드응답보내기(meaisín_Word ADDRESS, meaisín_Word ord_VALUE) { return (uint32_t)응답시험시작(ADDRESS, ord_VALUE); }
 meaisín_Word 보드응답읽기(meaisín_Word iontráil_VALUE) { return (uint32_t)응답시험읽기(iontráil_VALUE); }
 meaisín_Word 보드전원끄기(void) {
-    ftp_control(0);
+    comhad_traschur_rialú(0);
     for (unsigned INDEX=0; INDEX<32; INDEX++) dún_Líonra(INDEX);
     for (unsigned INDEX=0; INDEX<4; INDEX++) clár_rialtán_úsáideora(32+INDEX);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -177,7 +177,7 @@ meaisín_Word 보드화면기억공간(void) {
         0
     };
     for (size_t 순번 = 0; 순번 < sizeof(iarratas_HTTP)/4; 순번++) bosca_ríomhphoist_sonraí[순번] = iarratas_HTTP[순번];
-    // 위 메시지의 iarbhír_sonraí 길이를 사용: 태그 추가 시 fad_VALUE 불일치를 방지한다.
+    // Ag_barr 메시지의 iarbhír_sonraí 길이를 사용: 태그 추가 시 fad_VALUE 불일치를 방지한다.
     bosca_ríomhphoist_sonraí[0] = sizeof(iarratas_HTTP);
     if (!bosca_ríomhphoist()) return 0;
     const unsigned 응답들[] = {4, 9, 14, 18, 22, 27, 32};
@@ -207,7 +207,7 @@ static int 현재작업;
 extern void Comhthéacs_SWITCH(Comhthéacs *, Comhthéacs *);
 extern void 자바작업(int32_t);
 meaisín_Word clár_YIELD(void) {
-    network_poll();
+    통신망살피기();
     int 이전 = 현재작업, Ar_aghaidh_mír = (이전 + 1) % 3;
     while (Ar_aghaidh_mír != 이전 && !실행중[Ar_aghaidh_mír]) Ar_aghaidh_mír = (Ar_aghaidh_mír + 1) % 3;
     if (Ar_aghaidh_mír != 이전) {
@@ -248,3 +248,20 @@ meaisín_Word clár_iarratas_córas(meaisín_Word iontráil_VALUE, meaisín_Word
     return 0;
 }
 int *pk_errno_location(void) { static int 오류들[3]; return &오류들[현재작업]; }
+
+extern __typeof__(clár_FTP) board_ftp __attribute__((alias("clár_FTP")));
+extern __typeof__(clár_YIELD) board_yield __attribute__((alias("clár_YIELD")));
+extern __typeof__(clár_cainéal) board_channel __attribute__((alias("clár_cainéal")));
+extern __typeof__(clár_eisceacht) board_exception __attribute__((alias("clár_eisceacht")));
+extern __typeof__(clár_stop) board_stop __attribute__((alias("clár_stop")));
+extern __typeof__(clár_tasc_Create) board_task_create __attribute__((alias("clár_tasc_Create")));
+extern __typeof__(clár_tasc_staid) board_task_state __attribute__((alias("clár_tasc_staid")));
+extern __typeof__(보드글자쓰기) board_putc __attribute__((alias("보드글자쓰기")));
+extern __typeof__(보드글자읽기) board_getc __attribute__((alias("보드글자읽기")));
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));
+extern __typeof__(보드예외수준) board_el __attribute__((alias("보드예외수준")));
+extern __typeof__(보드원시글자읽기) board_raw_getc __attribute__((alias("보드원시글자읽기")));
+extern __typeof__(보드준비) board_init __attribute__((alias("보드준비")));
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(보드흐름설정) board_streams __attribute__((alias("보드흐름설정")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

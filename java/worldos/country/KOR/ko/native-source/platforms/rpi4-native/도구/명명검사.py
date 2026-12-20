@@ -72,7 +72,7 @@ def 시작():
         if 이름 in 시언어예제: 실패들.append('C 통신 예제에 남은 표준 이름: '+이름)
     파이썬예제 = (기준.parents[1]/'example/python/네트워크예제.py').read_text()
     if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python 통신 예제에 남은 표준 예외 직접 사용')
-    머리 = (기준.parents[1]/'posix-kor/arm64-native/포함/통신규약.h').read_text()
+    머리 = (기준.parents[1]/'posix-kor/arm64-native/포함/통신호출규약.h').read_text()
     for 이름 in ('인터넷주소갈래', '전문통신', '전문전송규약', '통신주소', '인터넷통신주소', '통신종단점만들기', '자료전문보내기'):
         if re.search(r'^#define\s+'+이름+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 매크로 사용: '+이름)
     자바파일수 = 0
@@ -103,11 +103,15 @@ def 시작():
         for 항목 in 분석['선언'].values():
             이름 = 항목['이름']; 경로 = Path(항목['파일'])
             원문 = 경로.read_bytes()
+            if 'posix-kor/arm64-native' in 경로.as_posix() and 항목['종류'] in (7,8,9):
+                실패들.append('{}:{}: 자체 선언에 남은 외국어 이름 {}'.format(경로.relative_to(저장소),항목['줄'],이름))
+                continue
             # 한국어 소스가 공개 ABI 매크로를 거쳐 영어 심볼이 된 경우는 허용한다.
             if 원문[항목['변위']:항목['변위']+len(이름)] == 이름.encode() and 이름 not in 공개규약:
-                실패들.append('{}:{}: {}'.format(경로.relative_to(기준), 항목['줄'], 이름))
+                실패들.append('{}:{}: {}'.format(경로.relative_to(저장소), 항목['줄'], 이름))
         기록['c_semantic_checked'] = True
-        기록['c_source_sha256'] = {str(Path(파일).relative_to(기준)):해시 for 파일,해시 in 분석['원문해시'].items()}
+        기록['posix_arm64_included'] = True
+        기록['c_source_sha256'] = {str(Path(파일).relative_to(저장소)):해시 for 파일,해시 in 분석['원문해시'].items()}
     기록['passed'] = not 실패들; 기록['failures'] = 실패들
     목적 = 기준/'build/verification/naming'; 목적.mkdir(parents=True, exist_ok=True)
     (목적/'report.json').write_text(json.dumps(기록, ensure_ascii=False, indent=2)+'\n')

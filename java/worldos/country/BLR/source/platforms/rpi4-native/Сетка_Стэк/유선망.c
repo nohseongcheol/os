@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[고리개수][буфер_памер];
     unsigned char адправіць[고리개수][буфер_памер];
     uint16_t 소비, 생산;
-    int 물리주소, Падрыхтаваць, 속도;
+    int 물리주소, Падрыхтаваць, скорасць;
     uint32_t 집계[5];
     uintptr_t 다음확인;
 } 유선 __attribute__((aligned(64)));
@@ -191,8 +191,8 @@ int 유선장치있음(void) {
 err_t 유선망준비(struct netif *прылада_значэнне) {
     unsigned char адрас[6];
     if (!유선장치있음() || !보드기계주소(адрас) || (адрас[0] & 1)) return ERR_IF;
-    unsigned 합 = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) 합 |= адрас[순번];
-    if (!합) return ERR_IF;
+    unsigned сума = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) сума |= адрас[순번];
+    if (!сума) return ERR_IF;
     memset(&유선, 0, sizeof(유선));
     유선저장기(GENET_INTRL2_CPU_SET_MASK) = UINT32_MAX;
     유선저장기(GENET_RX_DMA_CTRL) = 유선저장기(GENET_TX_DMA_CTRL) = 0;
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *прылада_значэнне) {
         물리읽기(BRGPHY_MII_BMSR);
         int стан_значэнне = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned спосаб_рэжым = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = спосаб_рэжым == 7 ? 1000 : спосаб_рэжым == 5 ? 100 : спосаб_рэжым == 2 ? 10 : 0;
-        유선.속도 = стан_значэнне >= 0 && (стан_значэнне & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (유선.속도) {
+        int скорасць = спосаб_рэжым == 7 ? 1000 : спосаб_рэжым == 5 ? 100 : спосаб_рэжым == 2 ? 10 : 0;
+        유선.скорасць = стан_значэнне >= 0 && (стан_значэнне & BRGPHY_BMSR_LINK) ? скорасць : 0;
+        if (유선.скорасць) {
             uint32_t Усталёўкі = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Усталёўкі &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Усталёўкі | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Усталёўкі = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Усталёўкі | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Усталёўкі | (скорасць == 1000 ? GENET_UMAC_CMD_SPEED_1000 : скорасць == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(прылада_значэнне)) netif_set_link_up(прылада_значэнне);
         } else if (netif_is_link_up(прылада_значэнне)) netif_set_link_down(прылада_значэнне);
     }
@@ -253,8 +253,8 @@ void 유선망살피기(struct netif *прылада_значэнне) {
         сінхранізаваць();
         uint32_t стан_значэнне = 유선저장기(GENET_RX_DESC_STATUS(자리));
         unsigned даўжыня_значэнне = (стан_значэнне & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((стан_значэнне & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || даўжыня_значэнне < 16 || даўжыня_значэнне > 1538) 유선.집계[4]++;
+        uint32_t мяжа = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((стан_значэнне & (мяжа | GENET_RX_DESC_STATUS_RX_ERROR)) != мяжа || даўжыня_значэнне < 16 || даўжыня_значэнне > 1538) 유선.집계[4]++;
         else {
             Ясны_кэш(유선.받기[자리], даўжыня_значэнне, 1);
             struct pbuf *дадзеныя = pbuf_alloc(PBUF_RAW, даўжыня_значэнне - 2, PBUF_POOL);
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *прылада_значэнне) {
     }
 }
 uint32_t 유선망집계(unsigned увядзенне_значэнне) {
-    return увядзенне_значэнне < 5 ? 유선.집계[увядзенне_значэнне] : увядзенне_значэнне == 5 ? 유선.속도 : увядзенне_значэнне == 6 ? 유선.Падрыхтаваць : 0;
+    return увядзенне_значэнне < 5 ? 유선.집계[увядзенне_значэнне] : увядзенне_значэнне == 5 ? 유선.скорасць : увядзенне_значэнне == 6 ? 유선.Падрыхтаваць : 0;
 }

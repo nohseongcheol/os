@@ -25,7 +25,7 @@ def phethagatša_taelo():
     # 생성 AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Ikgokaganye 이름만 유지한다.
     머리 = ['/* 한국어 mohlodi_mohlare 이름과 기존 motšhene Ikgokaganye taba_boleng. 자동 생성: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
-    머리 += ['#define '+새이름+' '+옛이름 for 옛이름,새이름 in sorted(kgokaganya_tafola.items())]
+    머리 += ['#define '+Leina_le_lefsa+' '+옛이름 for 옛이름,Leina_le_lefsa in sorted(kgokaganya_tafola.items())]
     머리 += ['#endif','']
     (기준/'명명/기계연결이름.h').write_text('\n'.join(머리))
     Diphetogo_Lenaneo = defaultdict(dict)
@@ -36,12 +36,12 @@ def phethagatša_taelo():
     hlokomologa_boleng = []
     for Faele,fetoša_boleng in Diphetogo_Lenaneo.items():
         Tsejana = Path(Faele); 원본 = Tsejana.read_bytes(); data = 원본
-        for E_Šetšego_boleng,(옛이름,새이름) in sorted(fetoša_boleng.items(),reverse=True):
+        for E_Šetšego_boleng,(옛이름,Leina_le_lefsa) in sorted(fetoša_boleng.items(),reverse=True):
             끝 = E_Šetšego_boleng+len(옛이름.encode())
             if 원본[E_Šetšego_boleng:끝] != 옛이름.encode():
                 hlokomologa_boleng.append((str(Tsejana.relative_to(기준)),E_Šetšego_boleng,옛이름));continue
-            data = data[:E_Šetšego_boleng]+새이름.encode()+data[끝:]
-            pego_rei.append('{}\t{}\t{}\t{}'.format(Tsejana.relative_to(기준),E_Šetšego_boleng,옛이름,새이름))
+            data = data[:E_Šetšego_boleng]+Leina_le_lefsa.encode()+data[끝:]
+            pego_rei.append('{}\t{}\t{}\t{}'.format(Tsejana.relative_to(기준),E_Šetšego_boleng,옛이름,Leina_le_lefsa))
         Tsejana.write_bytes(data)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')
@@ -53,8 +53,8 @@ def phethagatša_taelo():
             전처리 = 이어짐 or bool(re.match(r'\s*#',mothaladi))
             이어짐 = 전처리 and mothaladi.rstrip().endswith('\\')
             if 전처리:
-                표 = leina_tafola if re.match(r'\s*#\s*define\b',mothaladi) or 이어짐 else makhro_boleng
-                mothaladi_Lenaneo[lokela] = 낱말.sub(lambda 맞음: 표.get(맞음[0],맞음[0]) if 맞음[0] not in SD else 맞음[0],mothaladi)
+                Lenaneo = leina_tafola if re.match(r'\s*#\s*define\b',mothaladi) or 이어짐 else makhro_boleng
+                mothaladi_Lenaneo[lokela] = 낱말.sub(lambda 맞음: Lenaneo.get(맞음[0],맞음[0]) if 맞음[0] not in SD else 맞음[0],mothaladi)
         Tsejana.write_text(''.join(mothaladi_Lenaneo))
     # 각 자체 Fetolela_mohlodi 단위에만 연결표를 넣는다. 외부 배포본에는 전파하지 않는다.
     for Tsejana in sorted({Path(go_tsenya_tshedimošo_boleng['Faele']) for go_tsenya_tshedimošo_boleng in 선언표.values()}):

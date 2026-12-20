@@ -4,7 +4,7 @@ public final class mfumo_zana {
     static int anwani_thamani;
     static boolean 같음(int kielezo, String Neno_SMS) { return 명령해석기.같음(kielezo, Neno_SMS); }
     static int 개수() { return 명령해석기.토큰수; }
-    static void kushindwa_thamani(String NISOME_eb81d7d9) { 명령해석기.결과=2; 단말.andika(NISOME_eb81d7d9); 단말.문자(10); }
+    static void kushindwa_thamani(String NISOME_eb81d7d9) { 명령해석기.tokeo=2; 단말.andika(NISOME_eb81d7d9); 단말.문자(10); }
     static void kosa(int thamani) { 명령해석기.kosa(thamani); }
     static void 수항목(String Jina, int thamani) { 단말.andika(Jina); 단말.수(thamani); 단말.문자(10); }
     static int dijiti_thamani(int kielezo, int 한도) {
@@ -46,8 +46,8 @@ public final class mfumo_zana {
         int anwani=anwani_thamani;
         if(!주소읽기(endesha+1)){kushindwa_thamani("Invalid IPv4 netmask");return;} int barakoa_thamani=anwani_thamani;
         if(!주소읽기(endesha+2)){kushindwa_thamani("Invalid IPv4 gateway");return;}
-        int 결과=보드.Mtandao_Mipangilio(0,anwani,barakoa_thamani,anwani_thamani);
-        if(결과<0) { kosa(결과); if(결과==-16)단말.andika("Close sockets and stop ftpd before changing address.\n"); }
+        int tokeo=보드.Mtandao_Mipangilio(0,anwani,barakoa_thamani,anwani_thamani);
+        if(tokeo<0) { kosa(tokeo); if(tokeo==-16)단말.andika("Close sockets and stop ftpd before changing address.\n"); }
         else { 단말.andika("IPv4 configuration applied (until reboot)\n"); onyesha_Mtandao_hali(); }
     }
     static void Mtandao_amri(boolean anwani_ya_IP) {
@@ -74,9 +74,9 @@ public final class mfumo_zana {
         }
         단말.andika("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
-    static boolean subiri_hali(int 밀리초) {
-        int endesha=보드.밀리초();
-        while(보드.밀리초()-endesha<밀리초) {
+    static boolean subiri_hali(int millisekunde) {
+        int endesha=보드.millisekunde();
+        while(보드.millisekunde()-endesha<millisekunde) {
             if(셸입출력.teknolojia_ya_maelezo_ingiliani()!=0){int kibambo_thamani=보드.직렬읽기();if(kibambo_thamani==3 || kibambo_thamani=='q' || kibambo_thamani=='Q' || kibambo_thamani==27 || kibambo_thamani==-4096)return false;}
             보드.ahirisha_CPU();
         }
@@ -87,29 +87,29 @@ public final class mfumo_zana {
         for(int 자리=1;자리<개수();자리++) {
             if(같음(자리,"-c")){횟수=dijiti_thamani(++자리,100);if(횟수<1){kushindwa_thamani("ping: -c 1..100");return;}}
             else if(같음(자리,"-W")){제한=dijiti_thamani(++자리,10);if(제한<1){kushindwa_thamani("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(lengo<0)lengo=자리;else{kushindwa_thamani("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(lengo<0)lengo=자리;else{kushindwa_thamani("사용법: ping [-c 횟수] [-W sekunde] IPv4");return;}
         }
         if(lengo<0 || !주소읽기(lengo)){kushindwa_thamani("ping: an IPv4 address is required (DNS is not configured)");return;}
         int anwani=anwani_thamani, 보낸수=0, 받은수=0, 누적=0, 최솟값=100000, 최댓값=0;
         단말.andika("PING ");andika_anwani(anwani);단말.andika(" 32 ICMP bytes\n");
-        boolean 계속=true;
-        for(int mpangilio_thamani=1;mpangilio_thamani<=횟수 && 계속;mpangilio_thamani++) {
+        boolean Endelea=true;
+        for(int mpangilio_thamani=1;mpangilio_thamani<=횟수 && Endelea;mpangilio_thamani++) {
             int 처리값=보드.응답보내기(anwani,mpangilio_thamani);
             if(처리값<0){kosa(처리값);break;}보낸수++;
-            int endesha=보드.밀리초();
-            while(보드.응답읽기(0)==-11 && 보드.밀리초()-endesha<제한)if(!subiri_hali(1)){계속=false;break;}
-            if(!계속)break;
+            int endesha=보드.millisekunde();
+            while(보드.응답읽기(0)==-11 && 보드.millisekunde()-endesha<제한)if(!subiri_hali(1)){Endelea=false;break;}
+            if(!Endelea)break;
             if(보드.응답읽기(0)==0){
                 int saa_thamani_4692cef5=보드.응답읽기(1);받은수++;누적+=saa_thamani_4692cef5;if(saa_thamani_4692cef5<최솟값)최솟값=saa_thamani_4692cef5;if(saa_thamani_4692cef5>최댓값)최댓값=saa_thamani_4692cef5;
                 단말.andika("32 bytes from ");andika_anwani(anwani);단말.andika(" seq=");단말.수(mpangilio_thamani);단말.andika(" ttl=");단말.수(보드.응답읽기(2));단말.andika(" time=");단말.수(saa_thamani_4692cef5);단말.andika(" ms\n");
             }else{단말.andika("Request timeout seq=");단말.수(mpangilio_thamani);단말.문자(10);}
-            if(mpangilio_thamani<횟수)계속=subiri_hali(200);
+            if(mpangilio_thamani<횟수)Endelea=subiri_hali(200);
         }
         단말.수(보낸수);단말.andika(" transmitted, ");단말.수(받은수);단말.andika(" received, ");단말.수(보낸수==0?100:(보낸수-받은수)*100/보낸수);단말.andika("% packet loss\n");
         if(받은수>0){단말.andika("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/받은수);단말.문자('/');단말.수(최댓값);단말.andika(" ms\n");}
-        명령해석기.결과=계속?(받은수==0?1:0):130;
+        명령해석기.tokeo=Endelea?(받은수==0?1:0):130;
     }
-    static void onyesha_Shughuli() { 단말.andika("up ");단말.수(보드.밀리초()/1000);단말.andika(" seconds\n"); }
+    static void onyesha_Shughuli() { 단말.andika("up ");단말.수(보드.millisekunde()/1000);단말.andika(" seconds\n"); }
     static void onyesha_kumbukumbu() {
         수항목("ARM RAM KiB (firmware): ",보드.uliza_mfumo(0,0));
         수항목("Kernel image+BSS+stack KiB: ",보드.uliza_mfumo(1,0));
@@ -123,7 +123,7 @@ public final class mfumo_zana {
     }
     static void onyesha_Kazi() {
         단말.andika("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.andika("1 - RUN - - ");단말.수(보드.밀리초());단말.andika(" kernel/shell\n");
+        단말.andika("1 - RUN - - ");단말.수(보드.millisekunde());단말.andika(" kernel/shell\n");
         for(int kielezo=1;kielezo<3;kielezo++)if(보드.kazi_hali(kielezo)>0){단말.수(kielezo+1);단말.andika(" - READY 64 - - kernel-task\n");}
         for(int kielezo=0;kielezo<4;kielezo++){
             int hali_thamani=보드.uliza_mfumo(20,kielezo);if(hali_thamani==0)continue;
@@ -153,7 +153,7 @@ public final class mfumo_zana {
     }
     static void onyesha_msaada() {
         단말.andika("--- Network / system commands ---\n");
-        for(int kielezo=0;kielezo<12;kielezo++){단말.andika(표준말(kielezo));단말.andika(" / ");단말.andika(관리명령.Neno_SMS(kielezo));단말.andika(" : ");단말.andika(관리명령.설명(kielezo));단말.문자(10);}
+        for(int kielezo=0;kielezo<12;kielezo++){단말.andika(표준말(kielezo));단말.andika(" / ");단말.andika(관리명령.Neno_SMS(kielezo));단말.andika(" : ");단말.andika(관리명령.Maelezo(kielezo));단말.문자(10);}
         단말.andika("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.andika("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.andika("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

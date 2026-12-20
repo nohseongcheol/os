@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.каталог_VALUE = Path(self.임시.name)
 
-    def төзү_чыганак(self, чыганак, 추가=None, 성공=True, максат_кыйммәт='linux', 내보냄=None):
+    def төзү_чыганак(self, чыганак, 추가=None, уңыш=True, максат_кыйммәт='linux', 내보냄=None):
         юл_Исемлек_4d1a5003 = []
         for исем, Эчтәлек_VALUE in dict({'시험': чыганак}, **(추가 or {})).items():
             Yul = self.каталог_VALUE / (исем + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: команда += ['--export', 내보냄]
         үлчәм = subprocess.run(команда + юл_Исемлек_4d1a5003,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if уңыш:
             self.assertEqual(үлчәм.returncode, 0, үлчәм.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(үлчәм.returncode, 0)
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         선언 = '\n'.join('int VALUE{} = {};'.format(INDEX, INDEX) for INDEX in range(270))
         덧셈 = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
         self.자바대조('public class 시험 { public static int эшләтү() {' + 선언 +
-                    'VALUE_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'VALUE269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
-                self.төзү_чыганак('public class 시험 { ' + 몸체 + ' }', 성공=False)
+                self.төзү_чыганак('public class 시험 { ' + 몸체 + ' }', уңыш=False)
 
     def test_실패시기존출력보존(self):
         출력 = self.каталог_VALUE / 'native'
         출력.write_bytes(b'original-output')
-        self.төзү_чыганак('public class 시험 { public static int эшләтү() { return missing; } }', 성공=False)
+        self.төзү_чыганак('public class 시험 { public static int эшләтү() { return missing; } }', уңыш=False)
         self.assertEqual(출력.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.каталог_VALUE / 'native')]))
         # кулланучы ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.төзү_чыганак('public class 시험 { public static int эшләтү() { return мобиль_VALUE.포트읽기(1); } }',
-                    {'мобиль_VALUE': 'public class мобиль_VALUE { public static native int 포트읽기(int VALUE); }'}, 성공=False, максат_кыйммәт='user')
+                    {'мобиль_VALUE': 'public class мобиль_VALUE { public static native int 포트읽기(int VALUE); }'}, уңыш=False, максат_кыйммәт='user')
 
     def test_내보내기검증(self):
         чыганак = 'public class 시험 { public static int эшләтү() { return 0; } static int 호출(int VALUE) { return VALUE; } }'
         self.төзү_чыганак(чыганак, максат_кыйммәт='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.каталог_VALUE / 'native')]))
-        self.төзү_чыганак(чыганак, 성공=False, 내보냄='bad;name=시험.호출')
-        self.төзү_чыганак(чыганак, 성공=False, 내보냄='missing=시험.없음')
+        self.төзү_чыганак(чыганак, уңыш=False, 내보냄='bad;name=시험.호출')
+        self.төзү_чыганак(чыганак, уңыш=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

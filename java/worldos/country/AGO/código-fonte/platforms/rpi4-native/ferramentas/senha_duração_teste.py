@@ -8,7 +8,7 @@ import re
 import subprocess
 import tempfile
 from remoto_Configurações import Preparar
-from COSL배포 import destino_nome, biblioteca
+from DistribuiçãoCOSL import destino_nome, biblioteca
 
 ação_raiz = Path(__file__).resolve().parents[1]
 
@@ -17,11 +17,11 @@ def iniciar():
     saídaTexto = ação_raiz / 'build/verification/password-length'
     saídaTexto.mkdir(parents=True, exist_ok=True)
     Configurações_pessoais = ação_raiz / 'build/remote/access.json'
-    원래설정 = Configurações_pessoais.read_bytes()
+    configuraçãoDeOrigem = Configurações_pessoais.read_bytes()
     relatar_VALOR = {'passed': False, 'checks': [], 'physical_board_tested': False}
     try:
-        with tempfile.TemporaryDirectory(prefix='jkoros-password-') as 임시:
-            teste_workspace = Path(임시)
+        with tempfile.TemporaryDirectory(prefix='jkoros-password-') as valorTemporário:
+            teste_workspace = Path(valorTemporário)
             Configurações_caminho = teste_workspace / 'build/remote'
             Configurações_caminho.mkdir(parents=True)
             Configurações_Arquivo = Configurações_caminho / 'access.json'
@@ -30,12 +30,12 @@ def iniciar():
                 Configurações_Arquivo.chmod(0o600)
             def verificar_Configurações(shell, tela):
                 gravar_Configurações({'user': 'user', 'ssh_password': shell, 'vnc_password': tela})
-                원본 = Configurações_Arquivo.read_bytes()
+                original = Configurações_Arquivo.read_bytes()
                 Preparar(teste_workspace)
-                assert Configurações_Arquivo.read_bytes() == 원본, 'Settings were rewritten'
+                assert Configurações_Arquivo.read_bytes() == original, 'Settings were rewritten'
                 HEAD_VALOR = (Configurações_caminho / 'Perfil.h').read_text()
-                일치 = re.search(r'tela_senha\[\] = \{([^}]+)\}', HEAD_VALOR)
-                assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
+                éIgual = re.search(r'tela_senha\[\] = \{([^}]+)\}', HEAD_VALOR)
+                assert éIgual and len(éIgual.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (Configurações_caminho / 'Perfil.h').stat().st_mode & 0o777 == 0o600
             for shell, tela in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
@@ -67,16 +67,16 @@ def iniciar():
                 resultado = saídaTexto / Nome
                 resultado.mkdir(exist_ok=True)
                 with (resultado / 'build.log').open('wb') as LOG_linha:
-                    목적들 = []
-                    for 원본 in sorted((ação_raiz / 'remoto_VALOR').glob('*.c')):
-                        destino_VALOR = teste_workspace / (원본.stem + '.o')
+                    destinos = []
+                    for original in sorted((ação_raiz / 'remoto_VALOR').glob('*.c')):
+                        destino_VALOR = teste_workspace / (original.stem + '.o')
                         Executar_comando([compilador_ferramenta] + Definições + ['-std=c11', '-DNDEBUG', '-ffunction-sections', '-fdata-sections',
                              '-I', Configurações_caminho, '-I', ação_raiz / 'remoto_VALOR', '-I', ação_raiz / 'vendor/libassh/src',
                              '-I', ação_raiz / 'vendor/bearssl/inc', '-I', ação_raiz / 'vendor/bearssl/src',
-                             '-isystem', '/usr/include/newlib', '-c', 원본, '-o', destino_VALOR], LOG_linha)
-                        목적들.append(destino_VALOR)
+                             '-isystem', '/usr/include/newlib', '-c', original, '-o', destino_VALOR], LOG_linha)
+                        destinos.append(destino_VALOR)
                     remoto_grupo = teste_workspace / 'libremote.a'
-                    Executar_comando([arquivo_ferramenta, 'rcs', remoto_grupo] + 목적들, LOG_linha)
+                    Executar_comando([arquivo_ferramenta, 'rcs', remoto_grupo] + destinos, LOG_linha)
                     Executar_comando([Conector, '--gc-sections', '-T', ação_raiz / 'arranque_da_máquina/disposição_de_ligação.ld', '-o', teste_workspace / 'kernel.elf'] +
                          [ação_raiz / 'build' / (Nome + '.o') for Nome in destino_nome] + ['--start-group'] +
                          [remoto_grupo if caminho == 'remote/libremote.a' else ação_raiz / 'build' / caminho for caminho in biblioteca] + ['--end-group'], LOG_linha)
@@ -90,7 +90,7 @@ def iniciar():
                 relatar_VALOR['checks'].append(Nome + ': actual OpenSSH authentication/exec and VNC authentication/framebuffer/input passed; wrong passwords rejected')
         relatar_VALOR['passed'] = True
     finally:
-        relatar_VALOR['personal_settings_unchanged'] = Configurações_pessoais.read_bytes() == 원래설정
+        relatar_VALOR['personal_settings_unchanged'] = Configurações_pessoais.read_bytes() == configuraçãoDeOrigem
         if not relatar_VALOR['personal_settings_unchanged']:
             relatar_VALOR['passed'] = False
         relatar_VALOR['kernel_sha256'] = hashlib.sha256((ação_raiz / 'build/kernel8.img').read_bytes()).hexdigest()

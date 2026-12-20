@@ -14,8 +14,8 @@ projek_akar = Path(__file__).resolve().parents[1]
 
 
 def Jalan():
-    출력 = projek_akar / 'build/verification/password-length'
-    출력.mkdir(parents=True, exist_ok=True)
+    output = projek_akar / 'build/verification/password-length'
+    output.mkdir(parents=True, exist_ok=True)
     seting_peribadi = projek_akar / 'build/remote/access.json'
     원래설정 = seting_peribadi.read_bytes()
     lapor_VALUE = {'passed': False, 'checks': [], 'physical_board_tested': False}
@@ -28,8 +28,8 @@ def Jalan():
             def tulis_Seting(data):
                 Seting_fail.write_text(json.dumps(data, ensure_ascii=False) + '\n')
                 Seting_fail.chmod(0o600)
-            def tentu_sahkan_Seting(cangkerang, 화면):
-                tulis_Seting({'user': 'user', 'ssh_password': cangkerang, 'vnc_password': 화면})
+            def tentu_sahkan_Seting(cangkerang, skrin):
+                tulis_Seting({'user': 'user', 'ssh_password': cangkerang, 'vnc_password': skrin})
                 원본 = Seting_fail.read_bytes()
                 Sediakan(ujian_ruang_kerja)
                 assert Seting_fail.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def Jalan():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (Seting_laluan / 'Profil.h').stat().st_mode & 0o777 == 0o600
-            for cangkerang, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for cangkerang, skrin in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                tentu_sahkan_Seting(cangkerang, 화면)
+                tentu_sahkan_Seting(cangkerang, skrin)
             lapor_VALUE['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for ubah_VALUE, pemasukan_VALUE in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -58,13 +58,13 @@ def Jalan():
             번역기 = os.environ.get('ARM64_CC', 'clang')
             Penyambung = os.environ.get('ARM64_LD', 'aarch64-linux-gnu-ld')
             Arkib_alat = os.environ.get('ARM64_AR', 'aarch64-linux-gnu-ar')
-            def laksanakan_perintah(인수, LOG_baris):
-                subprocess.run(list(map(str, 인수)), cwd=str(projek_akar), stdout=LOG_baris,
+            def laksanakan_perintah(Argumen, LOG_baris):
+                subprocess.run(list(map(str, Argumen)), cwd=str(projek_akar), stdout=LOG_baris,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for Nama, cangkerang, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for Nama, cangkerang, skrin in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + Nama, flush=True)
-                tentu_sahkan_Seting(cangkerang, 화면)
-                ukuran = 출력 / Nama
+                tentu_sahkan_Seting(cangkerang, skrin)
+                ukuran = output / Nama
                 ukuran.mkdir(exist_ok=True)
                 with (ukuran / 'build.log').open('wb') as LOG_baris:
                     목적들 = []
@@ -94,7 +94,7 @@ def Jalan():
         if not lapor_VALUE['personal_settings_unchanged']:
             lapor_VALUE['passed'] = False
         lapor_VALUE['kernel_sha256'] = hashlib.sha256((projek_akar / 'build/kernel8.img').read_bytes()).hexdigest()
-        (출력 / 'report.json').write_text(json.dumps(lapor_VALUE, ensure_ascii=False, indent=2) + '\n')
+        (output / 'report.json').write_text(json.dumps(lapor_VALUE, ensure_ascii=False, indent=2) + '\n')
     assert lapor_VALUE['personal_settings_unchanged'], 'Personal settings unexpectedly changed'
     print(json.dumps(lapor_VALUE, ensure_ascii=False, indent=2))
 

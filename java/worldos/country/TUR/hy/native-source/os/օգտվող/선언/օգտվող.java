@@ -11,7 +11,7 @@ public final class օգտվող {
     public static native int գրել_նիշք(int[] Անուն, int[] տվյալ, int տեւողություն_արժեք);
     public static native int Գրել(String Բովանդակություն_արժեք);
     public static native int 인수개수();
-    public static native String 인수(int դասիչ);
+    public static native String արգումենտ(int դասիչ);
     public static native int 실행권한();
     public static native int բացել_Ցանց(int տեղային_միացք);
     public static native int ուղարկել_տվյալ(int բռնակ_արժեք, int հասցե, int նպատակակետ_միացք, int[] տվյալ, int տեւողություն_արժեք);

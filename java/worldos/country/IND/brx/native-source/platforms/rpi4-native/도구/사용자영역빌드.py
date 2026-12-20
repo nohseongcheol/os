@@ -34,7 +34,7 @@ def 사용자영역만들기(기준경로, 저장소경로, 시언어번역기, 
         클래스경로 = Path(작업경로)
         실행(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', 클래스경로, '-sourcepath', 클래스경로, '-d', 클래스경로] +
-            [자료위치 for 자료위치 in sorted((저장소경로 / 'os/사용자/자바').glob('*.java')) if 자료위치.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [자료위치 for 자료위치 in sorted((저장소경로 / 'os/사용자/Java').glob('*.java')) if 자료위치.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         실행(['sh', 저장소경로 / 'compiler/미리번역.sh', '--entry', '도구시작.시작',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(클래스경로.glob('*.class')))
     압축해제경로 = 기준경로 / 'vendor/uzlib'
@@ -64,8 +64,8 @@ def 사용자영역만들기(기준경로, 저장소경로, 시언어번역기, 
                ('wrong-abi', 호출규약 + 8, 'I', 2), ('dynamic', 글, 'I', 2),
                ('unaligned-load', 글 + 16, 'Q', 명령주소 + 8),
                ('overlap', 자료 + 16, 'Q', 명령주소)]
-    for मुं, 변위, 자료서식, 값 in 수정사항:
-        바뀐자료 = bytearray(유효함); struct.pack_into('<' + 자료서식, 바뀐자료, 변위, 값)
+    for मुं, 변위, 자료서식, बेसेन in 수정사항:
+        바뀐자료 = bytearray(유효함); struct.pack_into('<' + 자료서식, 바뀐자료, 변위, बेसेन)
         시험사례.append((मुं, bytes(바뀐자료)))
     탑재덩이들 = [(मुं.replace('-', '_'), 출력결과 / (मुं + '.elf')) for मुं in ('demo', 'fault', 'network', 'java-tools', 'python', 'vi', 'cc')]
     for 색인, (मुं, 내용자료) in enumerate(시험사례):

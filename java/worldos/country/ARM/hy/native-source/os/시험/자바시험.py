@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 կատարել_հրաման, ձախողում_արժեք/միջոց_արժեք 경계 시험."""
+"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 կատարել_հրաման, ձախողում_արժեք/միջոց_արժեք սահման 시험."""
 import argparse
 import hashlib
 import json
@@ -48,8 +48,8 @@ def հյուր_նիշք(մեքենա, փորակ_արժեք, Չափս, Ճանա�
     raise AssertionError('guest file export failed')
 
 
-def 실행시험(종류):
-    մեքենա = վիրտուալ_մեքենա(Դիրք / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, Ցանց_արժեք=False)
+def 실행시험(տեսակ):
+    մեքենա = վիրտուալ_մեքենա(Դիրք / ('build/kernel.elf' if տեսակ == 'elf' else 'build/kernel.iso'), տեսակ, Ցանց_արժեք=False)
     չափ = {}
     try:
         մեքենա.Հրահանգ('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
@@ -157,7 +157,7 @@ def 실행시험(종류):
         մեքենա.Հրահանգ('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in մեքենա.մատյան_տող.decode('utf-8', 'replace')
         չափ['serial'] = մեքենա.մատյան_տող.decode('utf-8', 'replace')
-        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
+        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(տեսակ))
         return չափ
     finally:
         մեքենա.Փակ()
@@ -178,15 +178,15 @@ def 주코드(տվյալ):
         return արժեք
     문자들 = {}
     for 수 in range(1, 짧()):
-        종류 = տվյալ[դիրք_արժեք]
+        տեսակ = տվյալ[դիրք_արժեք]
         դիրք_արժեք += 1
-        if 종류 == 1:
+        if տեսակ == 1:
             տեւողություն_արժեք = 짧()
             문자들[수] = տվյալ[դիրք_արժեք:դիրք_արժեք + տեւողություն_արժեք]
             դիրք_արժեք += տեւողություն_արժեք
-        elif 종류 in (7, 8): դիրք_արժեք += 2
-        elif 종류 in (3, 9, 10, 12): դիրք_արժեք += 4
-        else: raise AssertionError(종류)
+        elif տեսակ in (7, 8): դիրք_արժեք += 2
+        elif տեսակ in (3, 9, 10, 12): դիրք_արժեք += 4
+        else: raise AssertionError(տեսակ)
     դիրք_արժեք += 6
     개수 = 짧()
     դիրք_արժեք += 개수 * 2
@@ -258,7 +258,7 @@ def 적재시험():
 if __name__ == '__main__':
     վերլուծել_արժեք = argparse.ArgumentParser()
     վերլուծել_արժեք.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
-    인수 = վերլուծել_արժեք.parse_args()
-    չափ = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
+    արգումենտ = վերլուծել_արժեք.parse_args()
+    չափ = {տեսակ: 실행시험(տեսակ) for տեսակ in (('elf', 'iso') if արգումենտ.boot == 'both' else (արգումենտ.boot,))}
     չափ['import'] = 적재시험()
     (Դիրք / 'build/자바시험.json').write_text(json.dumps(չափ, ensure_ascii=False, indent=2) + '\n')

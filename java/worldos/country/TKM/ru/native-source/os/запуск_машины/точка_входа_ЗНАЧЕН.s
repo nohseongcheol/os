@@ -30,7 +30,7 @@ protected_entry:
     movl %ebp, boot_info
     movl $stack_top, %esp
     xorl %ebp, %ebp
-    # текущий_товар 판은 단일 실행 흐름의 폴링 커널이다. IRQ를 열지 않는다.
+    # текущий_товар 판은 단일 ВыполнитьСистемнуюКоманду 흐름의 폴링 커널이다. IRQ를 열지 않는다.
     movb $0xff, %al
     outb %al, $0x21
     outb %al, $0xa1
@@ -78,7 +78,7 @@ rt_test_exit:
     outl %eax, %dx
     ret
 
-# восстановить_Состояние 가능한 Java исключение 대신 ошибка 번호를 직렬 단말로 알리고 중단한다.
+# восстановить_Состояние 가능한 Java исключение 대신 ошибка 번호를 последовательноеЗначение 단말로 알리고 중단한다.
 .globl rt_panic
 rt_panic:
     movl %eax, %ebp

@@ -34,7 +34,7 @@ def നടപ്പിലാക്കുക():
             기다리기(b'jkoros-native> ',0)
             ഷെല്('terminal');കൈകാര്യംചെയ്യല്_ഇവന്റ്(.3)
             ഷെല്('mkdir first; cd first; export NAME=one')
-            അയയ്ക്കുക('vi 첫째.py\n'.encode(),b'NORMAL')
+            അയയ്ക്കുക('vi ഒന്നാം.py\n'.encode(),b'NORMAL')
             അയയ്ക്കുക('i값 = 21\nprint(മൂല്യം * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             അവസാനിപ്പിക്കുക_ഓഫ്_സെറ്റ്=time.monotonic()+3
@@ -42,22 +42,22 @@ def നടപ്പിലാക്കുക():
             അയയ്ക്കുക(എളുപ്പവഴി_മൂല്യം(1),b'TERMINAL FOCUS 2');കൈകാര്യംചെയ്യല്_ഇവന്റ്(.2)
             assert b'/\r\n' in ഷെല്('pwd')
             ഷെല്('export NAME=two')
-            അയയ്ക്കുക('vi 둘째.txt\n'.encode(),b'NORMAL')
+            അയയ്ക്കുക('vi രണ്ടാം.txt\n'.encode(),b'NORMAL')
             അയയ്ക്കുക('i두 번째 ജാലകം\n'.encode(),b'INSERT')
             അയയ്ക്കുക(ക്ലിക്ക്_ചെയ്യുക_ബട്ടണ്(180,12),b'TERMINAL FOCUS 1');കൈകാര്യംചെയ്യല്_ഇവന്റ്(.2)
             കമാന്_ഡ്_മോഡ്();അയയ്ക്കുക(b':wq\r')
             assert b'one:/first' in ഷെല്('echo "$NAME:$PWD"')
-            assert 'മൂല്യം = 21\r\nprint(മൂല്യം * 2)'.encode() in ഷെല്('cat 첫째.py')
-            അളവ്=ഷെല്('python 첫째.py');assert b'42\r\n' in അളവ്,അളവ്
+            assert 'മൂല്യം = 21\r\nprint(മൂല്യം * 2)'.encode() in ഷെല്('cat ഒന്നാം.py')
+            അളവ്=ഷെല്('python ഒന്നാം.py');assert b'42\r\n' in അളവ്,അളവ്
             # Close the first shell with its actual title-bar X; second editor resumes.
             അയയ്ക്കുക(ക്ലിക്ക്_ചെയ്യുക_ബട്ടണ്(560,63),b'TERMINAL FOCUS 2');കൈകാര്യംചെയ്യല്_ഇവന്റ്(.2)
             കമാന്_ഡ്_മോഡ്();അയയ്ക്കുക(b':wq\r')
             assert b'two:/' in ഷെല്('echo "$NAME:$PWD"')
-            assert '두 번째 ജാലകം'.encode() in ഷെല്('cat 둘째.txt')
+            assert '두 번째 ജാലകം'.encode() in ഷെല്('cat രണ്ടാം.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            അയയ്ക്കുക('vi 둘째.txt\n'.encode(),b'NORMAL');അയയ്ക്കുക(b'xu',b'NORMAL')
+            അയയ്ക്കുക('vi രണ്ടാം.txt\n'.encode(),b'NORMAL');അയയ്ക്കുക(b'xu',b'NORMAL')
             അയയ്ക്കുക(b'iX',b'INSERT');കമാന്_ഡ്_മോഡ്();അയയ്ക്കുക(b':q\r',b'Unsaved')
-            അയയ്ക്കുക(b':q!\r');assert '두 번째 ജാലകം'.encode() in ഷെല്('cat 둘째.txt')
+            അയയ്ക്കുക(b':q!\r');assert '두 번째 ജാലകം'.encode() in ഷെല്('cat രണ്ടാം.txt')
             അയയ്ക്കുക(എളുപ്പവഴി_മൂല്യം(1),b'TERMINAL FOCUS 1');കൈകാര്യംചെയ്യല്_ഇവന്റ്(.2)
             അയയ്ക്കുക(എളുപ്പവഴി_മൂല്യം(1),b'TERMINAL FOCUS 3');കൈകാര്യംചെയ്യല്_ഇവന്റ്(.2)
             അയയ്ക്കുക(എളുപ്പവഴി_മൂല്യം(1),b'TERMINAL FOCUS 4');കൈകാര്യംചെയ്യല്_ഇവന്റ്(.2)

@@ -11,7 +11,7 @@ public final class povezava {
         } catch (java.io.IOException NAPAKA) { throw CONVERT_izjema.V_I(NAPAKA); }
         catch (RuntimeException NAPAKA) { throw CONVERT_izjema.Izvedi_ukaz(NAPAKA); }
     }
-    public vhodni_tok 입력() throws V_I_izjema {
+    public vhodni_tok Vnos() throws V_I_izjema {
         try { return new vhodni_tok(표준연결.getInputStream());
         } catch (java.io.IOException NAPAKA) { throw CONVERT_izjema.V_I(NAPAKA); }
         catch (RuntimeException NAPAKA) { throw CONVERT_izjema.Izvedi_ukaz(NAPAKA); }
@@ -21,15 +21,15 @@ public final class povezava {
         } catch (java.io.IOException NAPAKA) { throw CONVERT_izjema.V_I(NAPAKA); }
         catch (RuntimeException NAPAKA) { throw CONVERT_izjema.Izvedi_ukaz(NAPAKA); }
     }
-    public void TIMEOUT(int 밀리초) throws V_I_izjema {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void TIMEOUT(int milisekunda) throws V_I_izjema {
+        try { 표준연결.setSoTimeout(milisekunda);
         } catch (java.io.IOException NAPAKA) { throw CONVERT_izjema.V_I(NAPAKA); }
         catch (RuntimeException NAPAKA) { throw CONVERT_izjema.Izvedi_ukaz(NAPAKA); }
     }
     public int številka_vrat() { return 표준연결.getPort(); }
     public int lokalen_krajeven_številka_vrat() { return 표준연결.getLocalPort(); }
     public boolean 닫힘() { return 표준연결.isClosed(); }
-    public boolean 연결됨() { return 표준연결.isConnected(); }
+    public boolean Povezano() { return 표준연결.isConnected(); }
     public void Zapri() throws V_I_izjema {
         try { 표준연결.close();
         } catch (java.io.IOException NAPAKA) { throw CONVERT_izjema.V_I(NAPAKA); }

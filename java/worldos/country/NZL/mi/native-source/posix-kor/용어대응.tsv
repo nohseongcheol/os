@@ -27,7 +27,7 @@ ntohl	pūkoro_whakaraupapa_tau_tōpū	TAUMAHI_uara	32비트 값을 kawe_tono 장
 errno	오류번호	변수	실패한 C 호출의 양수 Pōhēhē INDEX	errno.h
 fd	파일서술자	변수	Hātepe_uara 안의 열린 대상을 식별하는 tau_tōpū	kōnae_I_O.c
 count	paita_COUNT	변수	raraunga 전송량의 단위가 바이트임을 드러낸다	kōnae_I_O.c
-offset	OFFSET_uara	변수	whakaatu_pūtake 위치에 더할 whakawaehere_uara 있는 거리	kōnae_I_O.c
+offset	OFFSET_uara	변수	whakaatu_pūtake 위치에 더할 whakawaehere_uara 있는 mataratanga	kōnae_I_O.c
 flags	tiwhikete_Ngā_Tautuhinga	변수	Kōnae uru_tāurunga 방식과 Huaki hohenga	kōnae_I_O.c
 mode	허가	변수	waihanga 파일에 기록할 허가 moka_uara	kōnae_I_O.c
 timeout	수신대기밀리초	변수	수신 대기 시간의 단위를 명시한다	파일서술자관리.java
@@ -41,7 +41,7 @@ generation	세대번호	변수	성공한 Store_uara 시점의 whakaraupapa_uara	
 포트짧은쓰기	입출력짧은수쓰기	TAUMAHI_uara	CPU I_O 주소에 16비트를 쓴다	pūkoro_uara.java
 메모리파일.java	Pūmahara_pūnaha_kōnae.java	Kōnae·hōputu_uara	주기억 내 Kōnae 자료와 이름을 관리한다	os/pūtake
 통신장치.java	whatunga_atekōkiri.java	Kōnae·hōputu_uara	PCI 망장치를 찾아 초기화하고 송수신한다	os/pūtake
-file I/O	kōnae_I_O.c	Kōnae	C 호출과 kākano_uara_0611a8a8 파일서술자 호출의 경계	posix-kor/pūtake/구현
-socket interface	통신종단점.c	Kōnae	C 소켓과 kākano_uara_0611a8a8 자료전문 기능의 경계	posix-kor/pūtake/구현
-syscall bridge	pūnaha_mahi_Ngā_Waeatanga.s	Kōnae	C 호출 규약과 kākano_uara_0611a8a8 레지스터 규약의 경계	posix-kor/mīhini
+file I/O	kōnae_I_O.c	Kōnae	C 호출과 kākano_uara_0611a8a8 파일서술자 호출의 kotinga	posix-kor/pūtake/구현
+socket interface	통신종단점.c	Kōnae	C 소켓과 kākano_uara_0611a8a8 자료전문 기능의 kotinga	posix-kor/pūtake/구현
+syscall bridge	pūnaha_mahi_Ngā_Waeatanga.s	Kōnae	C 호출 규약과 kākano_uara_0611a8a8 레지스터 규약의 kotinga	posix-kor/mīhini
 startup	Start_kaiwhakamahi_kaupapa.s	Kōnae	kaiwhakamahi 진입점에서 C main을 시작한다	posix-kor/mīhini

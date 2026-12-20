@@ -7,7 +7,7 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 
 ## düz_gor 경로의 bölüji_baha_d8ba4873
 
-| niýet | 입력과 결과 | ýerine_ýetir_buýruk şert |
+| niýet | 입력과 netije | ýerine_ýetir_buýruk şert |
 |---|---|---|
 | `linux`, `kernel`, `user` | 제한된 Java → 자체 x86 AOT → ELF32 | 해당 CPU·자체 ABI |
 | `arm64.py` | 제한된 Java class → freestanding C → AArch64 | 자체 ARM64 ýadro_baha/ulanyjy ABI |
@@ -40,7 +40,7 @@ gor_agaç·düz_ulgam·부트 JDK 경로에 공백을 허용하지 않는다. �
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI Kitaphana
-- `jkoros-openjdk-build.json`: tapgyr_baha·buýruk·gor_agaç 식별 heş_kody_faýl·성공/näsazlyk_baha·ABI 검사
+- `jkoros-openjdk-build.json`: tapgyr_baha·buýruk·gor_agaç 식별 heş_kody_faýl·üstünlik/näsazlyk_baha·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 hasaba_alyş_baha
 
 실패하면 çyk_programma 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -94,7 +94,7 @@ python3 compiler/test_openjdk_image.py \
 경로만 지정해 실행할 수 없으며, 준비한 musl 환경 또는 일치하는 Linux 환경이 필요하다.
 Raspberry Pi용 ARM64 산출물이라고 표시하지 않는다.
 
-준비된 이 작업 공간에서는 다음 단축 명령으로 같은 musl 환경을 사용한다.
+준비된 이 작업 공간에서는 Indiki 단축 명령으로 같은 musl 환경을 사용한다.
 ulanyjy·마운트·PID 네임스페이스를 허용하는 호스트에서 실행하며, `build`는 앞의 고정 gor_agaç/전용 환경을 재사용한다. 마운트는 새 네임스페이스 안에서만 생성되고 종료하면 사라진다. 네임스페이스를 사용할 수 없으면 `openjdk_local.py --proot build` 형식의 느린 대체 경로가 있다.
 
 ```sh

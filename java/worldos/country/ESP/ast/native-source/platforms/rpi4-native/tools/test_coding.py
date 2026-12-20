@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""기존 Camín 호환 진입점. 실제 구현: ../도구/코딩시험.py"""
+"""기존 Camín 호환 진입점. 실제 구현: ../Ferramientes/코딩시험.py"""
 import importlib as 가져오기
-import sys as 체계
+import sys as sistema_operativu
 from pathlib import Path as Camín
-체계.path.insert(0, str(Camín(__file__).resolve().parents[1] / '도구'))
+sistema_operativu.path.insert(0, str(Camín(__file__).resolve().parents[1] / 'Ferramientes'))
 if __name__ == '__main__':
     import runpy as 실행기
     실행기.run_module('코딩시험', run_name='__main__', alter_sys=True)

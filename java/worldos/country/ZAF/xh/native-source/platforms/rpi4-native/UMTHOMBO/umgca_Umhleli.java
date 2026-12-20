@@ -12,9 +12,9 @@ public final class umgca_Umhleli {
         for(int 자리=시작자리;자리<끝자리;자리++) {
             int ikhowudi_yekharakhtha=ufako_nkcukacha_uludwe.charAt(자리);
             if(ikhowudi_yekharakhtha>=0xd800 && ikhowudi_yekharakhtha<=0xdbff && 자리+1<끝자리)ikhowudi_yekharakhtha=0x10000+((ikhowudi_yekharakhtha-0xd800)<<10)+ufako_nkcukacha_uludwe.charAt(++자리)-0xdc00;
-            int 수=ikhowudi_yekharakhtha<128?1:ikhowudi_yekharakhtha<2048?2:ikhowudi_yekharakhtha<65536?3:4;
-            if(바이트수+수>62)return;
-            for(int ULANDELELWANO_ixabiso=수-1;ULANDELELWANO_ixabiso>=0;ULANDELELWANO_ixabiso--)명령후보[바이트수++]=수==1?ikhowudi_yekharakhtha:ULANDELELWANO_ixabiso==수-1?(수==2?0xc0:수==3?0xe0:0xf0)|(ikhowudi_yekharakhtha>>(6*ULANDELELWANO_ixabiso)):0x80|((ikhowudi_yekharakhtha>>(6*ULANDELELWANO_ixabiso))&63);
+            int inamba=ikhowudi_yekharakhtha<128?1:ikhowudi_yekharakhtha<2048?2:ikhowudi_yekharakhtha<65536?3:4;
+            if(바이트수+inamba>62)return;
+            for(int ULANDELELWANO_ixabiso=inamba-1;ULANDELELWANO_ixabiso>=0;ULANDELELWANO_ixabiso--)명령후보[바이트수++]=inamba==1?ikhowudi_yekharakhtha:ULANDELELWANO_ixabiso==inamba-1?(inamba==2?0xc0:inamba==3?0xe0:0xf0)|(ikhowudi_yekharakhtha>>(6*ULANDELELWANO_ixabiso)):0x80|((ikhowudi_yekharakhtha>>(6*ULANDELELWANO_ixabiso))&63);
         }
         if(바이트수<입력길이)return;
         for(int 자리=0;자리<입력길이;자리++)if(명령후보[자리]!=명령해석기.umgca[자리])return;
@@ -40,11 +40,11 @@ public final class umgca_Umhleli {
         while (폭(qala_i_window, ikhesa_ixabiso) > 보이는폭()) qala_i_window = Emva_ixabiso(qala_i_window);
         int 끝자리 = qala_i_window;
         while (끝자리 < Ubukhulu && 폭(qala_i_window, Emva_ixabiso(끝자리)) <= 보이는폭()) 끝자리 = Emva_ixabiso(끝자리);
-        단말.Bhala("\r\u001b["); 단말.수(umgca_wemiyalelo ? 16 : 7); 단말.Bhala("G\u001b[K");
+        단말.Bhala("\r\u001b["); 단말.inamba(umgca_wemiyalelo ? 16 : 7); 단말.Bhala("G\u001b[K");
         if (qala_i_window > 0) 단말.문자('<');
         for (int iluphu_indeksa = qala_i_window; iluphu_indeksa < 끝자리; iluphu_indeksa++) 보드.직렬쓰기(명령해석기.umgca[iluphu_indeksa]);
         단말.문자(끝자리 < Ubukhulu ? '>' : ' ');
-        단말.Bhala("\u001b["); 단말.수(폭(ikhesa_ixabiso, 끝자리) + 1); 단말.문자('D');
+        단말.Bhala("\u001b["); 단말.inamba(폭(ikhesa_ixabiso, 끝자리) + 1); 단말.문자('D');
         가로보기 = qala_i_window > 0 || 끝자리 < Ubukhulu || 폭(0, Ubukhulu) > 보이는폭();
     }
     static void 기록넣기() {
@@ -67,7 +67,7 @@ public final class umgca_Umhleli {
     }
     static void bonisa_ilog() {
         for (int 항목수 = 0; 항목수 < 기록수; 항목수++) {
-            int 보관칸 = (ilog_umqolo_phela + 16 - 기록수 + 항목수) % 16; 단말.수(항목수 + 1); 단말.Bhala("  ");
+            int 보관칸 = (ilog_umqolo_phela + 16 - 기록수 + 항목수) % 16; 단말.inamba(항목수 + 1); 단말.Bhala("  ");
             for (int iluphu_indeksa = 0; iluphu_indeksa < ilog_ubude[보관칸]; iluphu_indeksa++) 보드.직렬쓰기(ilog_umqolo[보관칸 * 1024 + iluphu_indeksa]); 단말.문자(10);
         }
     }

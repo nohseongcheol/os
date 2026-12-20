@@ -72,11 +72,11 @@ def Køyr_2():
             grensesnitt('echo recovered | wc -c','10\n')
             grensesnitt("python -c 'import jkoros; print(jkoros.read("+'"/작업/app_f5044b9b.txt"'+"))'",'456','exit 0')
             grensesnitt('cd /; javac Hello.java','Compiled:','exit 0')
-            grensesnitt('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Fil('/작업/자바.txt')
+            grensesnitt('java Hello > /작업/Programmeringsspråket_Java.txt'); assert '안녕하세요'.encode() in Fil('/작업/Programmeringsspråket_Java.txt')
             grensesnitt('cd 작업; echo "echo script > 실행결과" > Kommando.sh; echo "false || echo recovered >> 실행결과" >> Kommando.sh; sh Kommando.sh')
             assert Fil('실행결과')==b'script\nrecovered\n'
             grensesnitt('rm 실행결과; echo "exit 7" > Utgang_app.sh; sh Utgang_app.sh; echo $?','7\n')
-            grensesnitt('rm Utgang_app.sh Kommando.sh app_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            grensesnitt('rm Utgang_app.sh Kommando.sh app_f5044b9b.txt Programmeringsspråket_Java.txt 인사.txt; cd /; rmdir 작업')
             validering_rapport['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             grensesnitt('echo history-proof','history-proof')
             forretningsmål=sende(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert forretningsmål.count('history-proof')>=2, forretningsmål

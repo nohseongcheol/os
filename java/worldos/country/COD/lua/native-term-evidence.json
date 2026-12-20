@@ -38,5 +38,126 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Bulongolodi",
+      "오류": "Dilema",
+      "파일": "Kasheta_ka_mfishii",
+      "도구": "Biamu",
+      "취소": "Kwimakija",
+      "암호": "Muaku_bua_kupita",
+      "둘": "bidi",
+      "모양": "mubidi",
+      "이름": "dina",
+      "하나": "mwe",
+      "계속": "Tungunuka",
+      "성공": "Mudimu_mukumbaja",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "계속": [
+      "Tungunuka",
+      "commonvoice/lua/pages/contribute/common.ftl#continue"
+    ],
+    "도구": [
+      "Biamu",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "bidi",
+      "wikt-native/Luba-Kasai"
+    ],
+    "모양": [
+      "mubidi",
+      "wikt-native/Luba-Kasai"
+    ],
+    "성공": [
+      "Mudimu mukumbaja",
+      "commonvoice/lua/pages/contribute/common.ftl#success"
+    ],
+    "암호": [
+      "Muaku bua kupita",
+      "mw/userlogin-yourpassword"
+    ],
+    "이름": [
+      "dina",
+      "wikt-native/Luba-Kasai"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "mwe",
+      "wikt-native/Luba-Kasai"
+    ]
+  },
+  "dictionary_sources": {
+    "commonvoice/lua/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lua/pages/contribute/common.ftl"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Luba-Kasai/bidi": {
+      "url": "https://en.wiktionary.org/wiki/bidi#Luba-Kasai",
+      "language": "lua"
+    },
+    "wikt-native/Luba-Kasai/mubidi": {
+      "url": "https://en.wiktionary.org/wiki/mubidi#Luba-Kasai",
+      "language": "lua"
+    },
+    "commonvoice/lua/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lua/pages/contribute/common.ftl"
+    },
+    "wikt-native/Luba-Kasai/dina": {
+      "url": "https://en.wiktionary.org/wiki/dina#Luba-Kasai",
+      "language": "lua"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt-native/Luba-Kasai/mwe": {
+      "url": "https://en.wiktionary.org/wiki/mwe#Luba-Kasai",
+      "language": "lua"
+    }
   }
 }

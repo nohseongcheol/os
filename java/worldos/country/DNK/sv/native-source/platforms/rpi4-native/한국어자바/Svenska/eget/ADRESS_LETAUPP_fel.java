@@ -4,6 +4,6 @@ package Svenska.eget;
 /** 한국어로 deklaration·던지기·잡기를 할 nummer 있는 ADRESS_LETAUPP_fel. */
 public class ADRESS_LETAUPP_fel extends indata_utleverans_fel {
     public ADRESS_LETAUPP_fel() { super(); }
-    public ADRESS_LETAUPP_fel(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public ADRESS_LETAUPP_fel(String Beskrivning) { super(Beskrivning); }
+    public String Beskrivning() { return getMessage(); }
 }

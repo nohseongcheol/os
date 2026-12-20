@@ -67,10 +67,10 @@ public final class prozesu_balio {
         aplik_atseden = 새끝;
     }
 
-    public void 실행문맥설정(int HASI_helbide, String[] parametro_arg, String[] 환경) {
+    public void 실행문맥설정(int HASI_helbide, String[] parametro_arg, String[] Ingurunea) {
         실행시작주소 = HASI_helbide;
         실행인자 = parametro_arg.clone();
-        환경값 = 환경.clone();
+        환경값 = Ingurunea.clone();
     }
 
     public int 실행시작주소() { return 실행시작주소; }

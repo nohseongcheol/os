@@ -3,7 +3,7 @@ package Itiyoophiya.JEthOS.핵심;
 
 import Itiyoophiya.JEthOS.기억공간.기억공간관리자;
 import Itiyoophiya.JEthOS.기억공간.쪽관리자;
-import Itiyoophiya.JEthOS.입력.입력관리자;
+import Itiyoophiya.JEthOS.Eo.입력관리자;
 import Itiyoophiya.JEthOS.작업.과정;
 import Itiyoophiya.JEthOS.작업.배정기;
 import Itiyoophiya.JEthOS.체계호출.체계호출;

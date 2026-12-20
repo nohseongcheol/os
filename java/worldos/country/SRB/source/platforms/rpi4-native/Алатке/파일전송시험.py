@@ -84,7 +84,7 @@ def Покрени():
             Текст = љуска('./인사.jar 세상')
             assert 'JAR Изврши_команда: 세상' in Текст and 'exit 0' in Текст, Текст
             провјера_извештај['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct подаци { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct подаци вриједност = {합(10), 1.25}; if (вриједност.수 != 55 || вриједност.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = креирати_фајл("cc.txt", за_читање_писање | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; писати_фајл_подаци(문서, 인사, sizeof(인사)-1); затварање_фајл(문서); писати_фајл_подаци(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct подаци { int број; double 비율; };\nint Збир(int n) { return n ? n + Збир(n-1) : 0; }\nint main(void) { struct подаци вриједност = {Збир(10), 1.25}; if (вриједност.број != 55 || вриједност.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = креирати_фајл("cc.txt", за_читање_писање | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; писати_фајл_подаци(문서, 인사, sizeof(인사)-1); затварање_фајл(문서); писати_фајл_подаци(1, 인사, sizeof(인사)-1); return 0; }\n'
             фајл_пренос_веза.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             Текст = љуска('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in Текст and 'exit 0' in Текст, Текст
             Текст = љуска('run 한글.elf'); assert 'CC NATIVE PASS' in Текст and 'exit 0' in Текст, Текст
@@ -103,8 +103,8 @@ def Покрени():
             Текст=љуска('run --linux 리눅스인사 한글인수');assert 예상결과+'exit 0' in Текст,Текст
             assert 'LINUX ELF FILE IO' in љуска('cat linux.txt')
             фајл_пренос_веза.delete('리눅스인사');фајл_пренос_веза.delete('linux.txt')
-            фајл_пренос_веза.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in љуска('./거짓.elf');фајл_пренос_веза.delete('거짓.elf')
+            фајл_пренос_веза.storbinary('STOR Нетачно.elf',io.BytesIO(b'plain text'))
+            assert '실행할 број 없습니다:' in љуска('./Нетачно.elf');фајл_пренос_веза.delete('Нетачно.elf')
             провјера_извештај['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as 되돌림서버항목:
                 통신원문 = мера_подаци/'바깥통신.java'
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] ИЗВОР = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<ИЗВОР.length;i++) if (Повежи_се.getInputStream().read() != (ИЗВОР[i]&255)) throw new RuntimeException("TCP mismatch");
  Повежи_се.close();
- DatagramSocket крајња_тачка = 한국어.자체.통신.Отвори(0); 한국어.자체.통신.대기시간(крајња_тачка, 500);
- 한국어.자체.통신.послати(крајња_тачка, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!한국어.자체.통신.받기(крајња_тачка).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket крајња_тачка = 한국어.자체.комуникација.Отвори(0); 한국어.자체.комуникација.대기시간(крајња_тачка, 500);
+ 한국어.자체.комуникација.послати(крајња_тачка, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!한국어.자체.комуникација.받기(крајња_тачка).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  крајња_тачка.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(пројектовати_корен/'build/java-library/classes'),'-d',str(мера_подаци),str(통신원문)])
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             Текст=수신하기();assert 'INBOUND TCP UDP PASS' in Текст and 'exit 0' in Текст,Текст
             провјера_извештај['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             фајл_пренос_веза.delete('서버시험.class')
-            명령열 = 'public class 빛 { public static void main(String[] Аргументи) throws Exception { int 합 = 0; int 수 = 1; while (수 <= 10) { 합 = 합 + 수; 수 = 수 + 1; } 한국어.자체.Излаз.수쓰기(합); 한국어.자체.Датотека.Пише("aot.txt", "한글 AOT Датотека 😀"); 한국어.자체.Излаз.писати_редак(한국어.자체.Датотека.Чита("aot.txt")); } }'
+            명령열 = 'public class 빛 { public static void main(String[] Аргументи) throws Exception { int Збир = 0; int број = 1; while (број <= 10) { Збир = Збир + број; број = број + 1; } 한국어.자체.Излаз.수쓰기(Збир); 한국어.자체.Датотека.Пише("aot.txt", "한글 AOT Датотека 😀"); 한국어.자체.Излаз.писати_редак(한국어.자체.Датотека.Чита("aot.txt")); } }'
             фајл_пренос_веза.storbinary('STOR 빛.java', io.BytesIO(명령열.encode()))
             Текст = љуска('javac 빛.java'); assert 'exit 0' in Текст and 'Compiled:' in Текст, Текст
             Текст = љуска('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in Текст and 'exit 0' in Текст, Текст
@@ -169,9 +169,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             статични_извор=мера_подаци/'정적시험.java'
             статични_извор.write_text('''public class 정적시험 {
  static int пројектовати_корен = 3;
- static int 합(int n) { return n == 0 ? 0 : n + 합(n-1); }
+ static int Збир(int n) { return n == 0 ? 0 : n + Збир(n-1); }
  public static void main(String[] Аргументи) {
-  int[] вриједност = new int[] {пројектовати_корен, 합(10)};
+  int[] вриједност = new int[] {пројектовати_корен, Збир(10)};
   System.out.println(вриједност[0] + вриједност[1]); System.out.println(Аргументи[0]);
  }
 }''',encoding='utf-8')

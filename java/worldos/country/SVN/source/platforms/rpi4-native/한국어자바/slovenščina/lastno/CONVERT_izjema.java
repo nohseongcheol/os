@@ -6,10 +6,10 @@ final class CONVERT_izjema {
     private CONVERT_izjema() {}
     public static V_I_izjema V_I(java.io.IOException NAPAKA) {
         if (NAPAKA instanceof V_I_izjema) return (V_I_izjema)NAPAKA;
-        if (NAPAKA instanceof java.net.SocketTimeoutException) return new počakaj_TIMEOUT_izjema("통신 대기시간을 넘었습니다.");
+        if (NAPAKA instanceof java.net.SocketTimeoutException) return new počakaj_TIMEOUT_izjema("Komunikacija 대기시간을 넘었습니다.");
         if (NAPAKA instanceof java.net.UnknownHostException) return new naslov_LOOKUP_izjema("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (NAPAKA instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 COLUMN_VALUE 수 없습니다.");
-        if (NAPAKA instanceof java.net.SocketException) return new 통신예외("통신 Poveži 작업 napaka_VALUE: " + NAPAKA.getMessage());
+        if (NAPAKA instanceof java.net.SocketException) return new 통신예외("Komunikacija Poveži 작업 napaka_VALUE: " + NAPAKA.getMessage());
         return new V_I_izjema("V_I 작업 napaka_VALUE: " + NAPAKA.getMessage());
     }
     public static RuntimeException Izvedi_ukaz(RuntimeException NAPAKA) {

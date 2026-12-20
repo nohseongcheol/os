@@ -2,7 +2,7 @@
 /** ARM64 ម៉ាស៊ីន 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class ផ្ទាំង {
     public static native int 표시화소읽기(int 가로, int បញ្ឈរ_កំណត់ទីតាំង);
-    public static native void សរសេរ_បង្ហាញ_ចំនុចតូចៗ(int 가로, int បញ្ឈរ_កំណត់ទីតាំង, int 색);
+    public static native void សរសេរ_បង្ហាញ_ចំនុចតូចៗ(int 가로, int បញ្ឈរ_កំណត់ទីតាំង, int ពណ៌);
     public static native int ការបញ្ជាពីចម្ងាយ(int 종류, int អំពើ);
     public static native void បញ្ចប់_ពីចម្ងាយ_ពាក្យបញ្ជា(int ភាព_តំលៃ);
     public static native void ពីចម្ងាយ_រង់ចាំ(int ភាព_តំលៃ);
@@ -13,7 +13,7 @@ public final class ផ្ទាំង {
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int បញ្ឈរ_កំណត់ទីតាំង, int 색);
+    public static native void 화면점(int 가로, int បញ្ឈរ_កំណត់ទីតាំង, int ពណ៌);
     public static native void ផ្អាក_អ្នក_ចាត់ចែង();
     public static native int បង្កើត_ធូឌូ(int សន្ទស្សន៏);
     public static native int ធូឌូ_ភាព(int សន្ទស្សន៏);

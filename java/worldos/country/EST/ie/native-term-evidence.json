@@ -38,5 +38,841 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "글표지": "Etiquette",
+      "설정": "Configurationes",
+      "오류": "Erra",
+      "이름": "Nómine",
+      "창": "Fenestre",
+      "크기": "Grandore",
+      "파일": "Figura",
+      "도구": "Utensiles",
+      "취소": "Anullar",
+      "파일명": "File_nómine",
+      "값": "Valore",
+      "색": "color",
+      "암호": "Parol_passe",
+      "언어": "Lingue",
+      "초": "seconde",
+      "판번호": "Version",
+      "경로": "Rute",
+      "글꼴": "Fonde",
+      "너비": "Largore",
+      "단위": "Unité",
+      "닫기": "Cluder",
+      "동작": "Action",
+      "명령줄": "Linea_de_comandes",
+      "모드": "Mode",
+      "바꾸기": "Substituer",
+      "방향": "Direction",
+      "변환": "Converter",
+      "보기": "Vise",
+      "복사": "Copiar",
+      "붙여넣기": "Collar",
+      "상태": "Statu",
+      "선택": "Selection",
+      "설명": "Descrition",
+      "소유자": "Possessor",
+      "속성": "Atribute",
+      "숨김": "celat",
+      "압축": "Archive",
+      "여백": "Márgine",
+      "연결": "Conexer",
+      "연결끊기": "Desconexer",
+      "연결됨": "Conexet",
+      "열기": "Aperter",
+      "예제": "Exemples",
+      "오른쪽": "A_dextri",
+      "왼쪽": "A_levul",
+      "운영체제": "Sistema_operativ",
+      "위치": "Position",
+      "주소": "Adresse",
+      "중지": "Stoppar",
+      "지금": "Nu",
+      "채움": "Plenar",
+      "최근": "Recentis",
+      "커서": "Apuntator",
+      "파일열기": "Aperter_li_file",
+      "파일체계": "Fil_sistema",
+      "패턴": "Mustre",
+      "편집": "Redacter",
+      "풀기": "Extraer",
+      "프로그램": "Programma",
+      "해상도": "Resolution",
+      "화면": "Ecran",
+      "활성": "Activ",
+      "test_언어": "test_Lingue",
+      "도움말": "Auxilie",
+      "자바": "Java",
+      "저장": "Gardar",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Valore",
+      "mw/redirect-value"
+    ],
+    "경로": [
+      "Rute",
+      "ui/gtk/696dcda53f7e14ba"
+    ],
+    "글꼴": [
+      "Fonde",
+      "ui/gtk/ad2dbca791c67614"
+    ],
+    "너비": [
+      "Largore",
+      "ui/gtk/d8431b59d8094cdf"
+    ],
+    "단위": [
+      "Unité",
+      "ui/gtk/05ba1407caa14510"
+    ],
+    "닫기": [
+      "Cluder",
+      "ui/gtk/5aed754f0aa692e2"
+    ],
+    "도구": [
+      "Utensiles",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "Auxilie",
+      "commonvoice/ie/pages/common.ftl#help"
+    ],
+    "동작": [
+      "Action",
+      "ui/gtk/deb5f0947cc1e3f4"
+    ],
+    "명령줄": [
+      "Linea de comandes",
+      "ui/gtk/0e4d38536d49d9ad"
+    ],
+    "모드": [
+      "Mode",
+      "ui/gtk/6833f4017cad01a8"
+    ],
+    "바꾸기": [
+      "Substituer",
+      "ui/gtk/51c7679061863427"
+    ],
+    "방향": [
+      "Direction",
+      "ui/gtk/60041dd87409b06f"
+    ],
+    "변환": [
+      "Converter",
+      "ui/gtk/c3d9f540b5890330"
+    ],
+    "보기": [
+      "Vise",
+      "ui/nautilus/1e47823200252a28"
+    ],
+    "복사": [
+      "Copiar",
+      "ui/gtk/97807e05d1b96ec9"
+    ],
+    "붙여넣기": [
+      "Collar",
+      "ui/gtk/36bfcea686b4d451"
+    ],
+    "상태": [
+      "Statu",
+      "ui/gtk/1b11abb1df03d180"
+    ],
+    "색": [
+      "color",
+      "wd/Q1075"
+    ],
+    "선택": [
+      "Selection",
+      "ui/gtk/c89a6cb738c2139e"
+    ],
+    "설명": [
+      "Descrition",
+      "ui/nautilus/e12d1cce9c3a0ac3"
+    ],
+    "소유자": [
+      "Possessor",
+      "ui/nautilus/3e28ea53311746cb"
+    ],
+    "속성": [
+      "Atribute",
+      "ui/gtk/832bd684f18747aa"
+    ],
+    "숨김": [
+      "celat",
+      "ui/glib/853cc8a32692dc34"
+    ],
+    "암호": [
+      "Parol-passe",
+      "mw/userlogin-yourpassword"
+    ],
+    "압축": [
+      "Archive",
+      "ui/gtk/4e642b4da3cc3aaa"
+    ],
+    "언어": [
+      "Lingue",
+      "mw/pagelang-language"
+    ],
+    "여백": [
+      "Márgine",
+      "ui/gtk/dfc52eff96d05161"
+    ],
+    "연결": [
+      "Conexer",
+      "ui/gtk/4785f10a2c018e65"
+    ],
+    "연결끊기": [
+      "Desconexer",
+      "ui/gtk/70056d64bcdbfcce"
+    ],
+    "연결됨": [
+      "Conexet",
+      "ui/gtk/f357a636d8d50424"
+    ],
+    "열기": [
+      "Aperter",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "예제": [
+      "Exemples",
+      "ui/nautilus/9538a137951cd508"
+    ],
+    "오른쪽": [
+      "A dextri",
+      "ui/gtk/4a89e5ce60013949"
+    ],
+    "왼쪽": [
+      "A levul",
+      "ui/gtk/ee2d65d716bcff19"
+    ],
+    "운영체제": [
+      "Sistema operativ",
+      "ui/nautilus/520c20785188294a"
+    ],
+    "위치": [
+      "Position",
+      "ui/gtk/0b99c5b0c00a3636"
+    ],
+    "이름": [
+      "Nómine",
+      "ui/gtk/56f30c4b6f2b577a"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Gardar",
+      "commonvoice/ie/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "주소": [
+      "Adresse",
+      "ui/gtk/aa70ae276ed11a54"
+    ],
+    "중지": [
+      "Stoppar",
+      "ui/gtk/6ffda5fd75fe43e2"
+    ],
+    "지금": [
+      "Nu",
+      "ui/gtk/14b30289393fb03b"
+    ],
+    "창": [
+      "Fenestre",
+      "ui/gtk/528cf8107333e52d"
+    ],
+    "채움": [
+      "Plenar",
+      "ui/gtk/fa54b9a80dc68ae8"
+    ],
+    "초": [
+      "seconde",
+      "wd/Q11574"
+    ],
+    "최근": [
+      "Recentis",
+      "ui/gtk/010719367df85f87"
+    ],
+    "커서": [
+      "Apuntator",
+      "ui/gtk/3b3402d08fc2b652"
+    ],
+    "크기": [
+      "Grandore",
+      "ui/gtk/00d9ea57eea249ec"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일열기": [
+      "Aperter li file",
+      "ui/nautilus/bb6e6b5c05b9dc6d"
+    ],
+    "파일체계": [
+      "Fil-sistema",
+      "ui/gtk/beed4b8dd9c53e3d"
+    ],
+    "판번호": [
+      "Version",
+      "mw/version-software-version"
+    ],
+    "패턴": [
+      "Mustre",
+      "ui/gtk/1c2b451e803c1111"
+    ],
+    "편집": [
+      "Redacter",
+      "ui/gtk/2f7f01430546bc23"
+    ],
+    "풀기": [
+      "Extraer",
+      "ui/nautilus/1fe92e9817463eb4"
+    ],
+    "프로그램": [
+      "Programma",
+      "ui/gtk/8a960605601e9239"
+    ],
+    "해상도": [
+      "Resolution",
+      "ui/gtk/85dfa12d3fe480f7"
+    ],
+    "화면": [
+      "Ecran",
+      "ui/gtk/ae7e01f36b8da1ac"
+    ],
+    "활성": [
+      "Activ",
+      "ui/gtk/bf46653e269a7507"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/696dcda53f7e14ba": {
+      "component": "po",
+      "context": "",
+      "korean": "경로",
+      "msgid": "Path",
+      "roles": [
+        "경로"
+      ]
+    },
+    "ui/gtk/ad2dbca791c67614": {
+      "component": "po",
+      "context": "",
+      "korean": "글꼴",
+      "msgid": "Font",
+      "roles": [
+        "글꼴"
+      ]
+    },
+    "ui/gtk/d8431b59d8094cdf": {
+      "component": "po",
+      "context": "",
+      "korean": "너비",
+      "msgid": "Width",
+      "roles": [
+        "너비"
+      ]
+    },
+    "ui/gtk/05ba1407caa14510": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "단위",
+      "msgid": "Unit",
+      "roles": [
+        "단위"
+      ]
+    },
+    "ui/gtk/5aed754f0aa692e2": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기",
+      "msgid": "Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "commonvoice/ie/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ie/pages/common.ftl"
+    },
+    "ui/gtk/deb5f0947cc1e3f4": {
+      "component": "po",
+      "context": "",
+      "korean": "동작",
+      "msgid": "Action",
+      "roles": [
+        "동작"
+      ]
+    },
+    "ui/gtk/0e4d38536d49d9ad": {
+      "component": "po",
+      "context": "",
+      "korean": "명령행",
+      "msgid": "Command Line",
+      "roles": [
+        "명령줄"
+      ]
+    },
+    "ui/gtk/6833f4017cad01a8": {
+      "component": "po",
+      "context": "",
+      "korean": "모드",
+      "msgid": "Mode",
+      "roles": [
+        "모드"
+      ]
+    },
+    "ui/gtk/51c7679061863427": {
+      "component": "po",
+      "context": "",
+      "korean": "바꾸기(_R)",
+      "msgid": "_Replace",
+      "roles": [
+        "바꾸기"
+      ]
+    },
+    "ui/gtk/60041dd87409b06f": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "ui/gtk/c3d9f540b5890330": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "변환(_C)",
+      "msgid": "_Convert",
+      "roles": [
+        "변환"
+      ]
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/1e47823200252a28": {
+      "component": "po",
+      "context": "shortcut window",
+      "korean": "보기",
+      "msgid": "View",
+      "roles": [
+        "보기"
+      ]
+    },
+    "ui/gtk/97807e05d1b96ec9": {
+      "component": "po",
+      "context": "",
+      "korean": "복사",
+      "msgid": "Copy",
+      "roles": [
+        "복사"
+      ]
+    },
+    "ui/gtk/36bfcea686b4d451": {
+      "component": "po",
+      "context": "",
+      "korean": "붙여넣기",
+      "msgid": "Paste",
+      "roles": [
+        "붙여넣기"
+      ]
+    },
+    "ui/gtk/1b11abb1df03d180": {
+      "component": "po",
+      "context": "",
+      "korean": "상태",
+      "msgid": "State",
+      "roles": [
+        "상태"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/gtk/c89a6cb738c2139e": {
+      "component": "po",
+      "context": "",
+      "korean": "선택(_L)",
+      "msgid": "Se_lection",
+      "roles": [
+        "선택"
+      ]
+    },
+    "ui/nautilus/e12d1cce9c3a0ac3": {
+      "component": "po",
+      "context": "",
+      "korean": "설명",
+      "msgid": "Description",
+      "roles": [
+        "설명"
+      ]
+    },
+    "ui/nautilus/3e28ea53311746cb": {
+      "component": "po",
+      "context": "",
+      "korean": "소유자",
+      "msgid": "Owner",
+      "roles": [
+        "소유자"
+      ]
+    },
+    "ui/gtk/832bd684f18747aa": {
+      "component": "po",
+      "context": "",
+      "korean": "속성",
+      "msgid": "Attribute",
+      "roles": [
+        "속성"
+      ]
+    },
+    "ui/glib": {
+      "sha256": "05c2031f9bdf6b5aba7a06ca84f0b4aced28b19bf1b50c6ab25cc675277cbc3f",
+      "url": "https://download.gnome.org/sources/glib/2.82/glib-2.82.5.tar.xz"
+    },
+    "ui/glib/853cc8a32692dc34": {
+      "component": "po",
+      "context": "",
+      "korean": "숨김\n",
+      "msgid": "hidden\n",
+      "roles": [
+        "숨김"
+      ]
+    },
+    "ui/gtk/4e642b4da3cc3aaa": {
+      "component": "po",
+      "context": "",
+      "korean": "압축",
+      "msgid": "Archive",
+      "roles": [
+        "압축"
+      ]
+    },
+    "ui/gtk/dfc52eff96d05161": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "여백",
+      "msgid": "Margin",
+      "roles": [
+        "여백"
+      ]
+    },
+    "ui/gtk/4785f10a2c018e65": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_N)",
+      "msgid": "Co_nnect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/gtk/70056d64bcdbfcce": {
+      "component": "po",
+      "context": "",
+      "korean": "연결 끊기",
+      "msgid": "Disconnect",
+      "roles": [
+        "연결끊기"
+      ]
+    },
+    "ui/gtk/f357a636d8d50424": {
+      "component": "po",
+      "context": "",
+      "korean": "연결됨",
+      "msgid": "Connected",
+      "roles": [
+        "연결됨"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "ui/nautilus/9538a137951cd508": {
+      "component": "po",
+      "context": "",
+      "korean": "예제: ",
+      "msgid": "Examples: ",
+      "roles": [
+        "예제"
+      ]
+    },
+    "ui/gtk/4a89e5ce60013949": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "오른쪽(_R)",
+      "msgid": "_Right",
+      "roles": [
+        "오른쪽"
+      ]
+    },
+    "ui/gtk/ee2d65d716bcff19": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "왼쪽(_L)",
+      "msgid": "_Left",
+      "roles": [
+        "왼쪽"
+      ]
+    },
+    "ui/nautilus/520c20785188294a": {
+      "component": "po",
+      "context": "",
+      "korean": "운영체제",
+      "msgid": "Operating System",
+      "roles": [
+        "운영체제",
+        "체계"
+      ]
+    },
+    "ui/gtk/0b99c5b0c00a3636": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "위치",
+      "msgid": "Position",
+      "roles": [
+        "위치"
+      ]
+    },
+    "ui/gtk/56f30c4b6f2b577a": {
+      "component": "po",
+      "context": "",
+      "korean": "이름",
+      "msgid": "Name",
+      "roles": [
+        "이름"
+      ]
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/ie/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ie/pages/profile/info.ftl"
+    },
+    "ui/gtk/aa70ae276ed11a54": {
+      "component": "po",
+      "context": "",
+      "korean": "주소",
+      "msgid": "Address",
+      "roles": [
+        "주소"
+      ]
+    },
+    "ui/gtk/6ffda5fd75fe43e2": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "ui/gtk/14b30289393fb03b": {
+      "component": "po",
+      "context": "",
+      "korean": "지금(_N)",
+      "msgid": "_Now",
+      "roles": [
+        "지금"
+      ]
+    },
+    "ui/gtk/528cf8107333e52d": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "창",
+      "msgid": "Window",
+      "roles": [
+        "창"
+      ]
+    },
+    "ui/gtk/fa54b9a80dc68ae8": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "채움",
+      "msgid": "Fill",
+      "roles": [
+        "채움"
+      ]
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "ui/gtk/010719367df85f87": {
+      "component": "po",
+      "context": "",
+      "korean": "최근",
+      "msgid": "Recent",
+      "roles": [
+        "최근"
+      ]
+    },
+    "ui/gtk/3b3402d08fc2b652": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "커서",
+      "msgid": "Cursor",
+      "roles": [
+        "커서"
+      ]
+    },
+    "ui/gtk/00d9ea57eea249ec": {
+      "component": "po",
+      "context": "",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "ui/nautilus/bb6e6b5c05b9dc6d": {
+      "component": "po",
+      "context": "",
+      "korean": "파일 열기",
+      "msgid": "Open File",
+      "roles": [
+        "파일열기"
+      ]
+    },
+    "ui/gtk/beed4b8dd9c53e3d": {
+      "component": "po",
+      "context": "",
+      "korean": "파일시스템",
+      "msgid": "File System",
+      "roles": [
+        "파일체계"
+      ]
+    },
+    "ui/gtk/1c2b451e803c1111": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "패턴",
+      "msgid": "Pattern",
+      "roles": [
+        "패턴"
+      ]
+    },
+    "ui/gtk/2f7f01430546bc23": {
+      "component": "po",
+      "context": "Action name",
+      "korean": "편집",
+      "msgid": "Edit",
+      "roles": [
+        "편집"
+      ]
+    },
+    "ui/nautilus/1fe92e9817463eb4": {
+      "component": "po",
+      "context": "",
+      "korean": "풀기",
+      "msgid": "Extract",
+      "roles": [
+        "풀기"
+      ]
+    },
+    "ui/gtk/8a960605601e9239": {
+      "component": "po",
+      "context": "",
+      "korean": "프로그램",
+      "msgid": "Program",
+      "roles": [
+        "프로그램"
+      ]
+    },
+    "ui/gtk/85dfa12d3fe480f7": {
+      "component": "po",
+      "context": "printing option",
+      "korean": "해상도",
+      "msgid": "Resolution",
+      "roles": [
+        "해상도"
+      ]
+    },
+    "ui/gtk/ae7e01f36b8da1ac": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "화면",
+      "msgid": "Screen",
+      "roles": [
+        "화면"
+      ]
+    },
+    "ui/gtk/bf46653e269a7507": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "활성",
+      "msgid": "Active",
+      "roles": [
+        "활성"
+      ]
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_Lingue",
+      "subject_role": "언어",
+      "attestation": [
+        "Lingue",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

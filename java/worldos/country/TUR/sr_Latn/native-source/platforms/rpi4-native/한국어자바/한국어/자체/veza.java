@@ -16,20 +16,20 @@ public final class veza {
         } catch (java.io.IOException greška) { throw CONVERT_izuzetak.U_I(greška); }
         catch (RuntimeException greška) { throw CONVERT_izuzetak.Izvrši_komanda(greška); }
     }
-    public 출력흐름 출력() throws U_I_izuzetak {
+    public 출력흐름 izlaz() throws U_I_izuzetak {
         try { return new 출력흐름(표준연결.getOutputStream());
         } catch (java.io.IOException greška) { throw CONVERT_izuzetak.U_I(greška); }
         catch (RuntimeException greška) { throw CONVERT_izuzetak.Izvrši_komanda(greška); }
     }
-    public void TIMEOUT(int 밀리초) throws U_I_izuzetak {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void TIMEOUT(int milisekunda) throws U_I_izuzetak {
+        try { 표준연결.setSoTimeout(milisekunda);
         } catch (java.io.IOException greška) { throw CONVERT_izuzetak.U_I(greška); }
         catch (RuntimeException greška) { throw CONVERT_izuzetak.Izvrši_komanda(greška); }
     }
     public int broj_porta() { return 표준연결.getPort(); }
     public int lokalni_broj_porta() { return 표준연결.getLocalPort(); }
     public boolean 닫힘() { return 표준연결.isClosed(); }
-    public boolean 연결됨() { return 표준연결.isConnected(); }
+    public boolean Povezan() { return 표준연결.isConnected(); }
     public void Zatvori() throws U_I_izuzetak {
         try { 표준연결.close();
         } catch (java.io.IOException greška) { throw CONVERT_izuzetak.U_I(greška); }

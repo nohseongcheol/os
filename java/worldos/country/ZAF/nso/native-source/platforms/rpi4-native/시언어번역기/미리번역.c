@@ -34,7 +34,7 @@ static int 서술자(unsigned sešupi_boleng,int*결과){
 }
 static void 속성들(void){unsigned 개수=절반값();for(unsigned 순번=0;순번<개수&&!잘못됨;순번++){절반값();unsigned Bogolo=가득참();가져오기(Bogolo);}}
 static int 해석하기(void){
-    if(가득참()!=0xcafebabe)return -1;unsigned ngwana_bešene=절반값(),판번호=절반값();if(ngwana_bešene||판번호<45||판번호>52)return -1;
+    if(가득참()!=0xcafebabe)return -1;unsigned ngwana_bešene=절반값(),Bešene=절반값();if(ngwana_bešene||Bešene<45||Bešene>52)return -1;
     상수모음=절반값();if(상수모음<1||상수모음>512)return -1;
     for(unsigned 순번=1;순번<상수모음&&!잘못됨;순번++){
         magoro_Lenaneo[순번]=paete_data();switch(magoro_Lenaneo[순번]){
@@ -147,7 +147,7 @@ static unsigned molokoloko_thutišo(unsigned *자료위치,unsigned fetša_E_Še
     if(khouto_ya_tlhaka<128)return khouto_ya_tlhaka;
     unsigned 개수=khouto_ya_tlhaka>=0xc0&&khouto_ya_tlhaka<=0xdf?1:khouto_ya_tlhaka>=0xe0&&khouto_ya_tlhaka<=0xef?2:3;
     if(개수==3||개수>fetša_E_Šetšego-*자료위치){잘못됨=1;return 0;}unsigned boleng=khouto_ya_tlhaka&((1u<<(6-개수))-1);
-    for(unsigned 순번=0;순번<개수;순번++){unsigned 다음=data[(*자료위치)++];if((다음&0xc0)!=0x80)잘못됨=1;boleng=boleng<<6|(다음&63);}
+    for(unsigned 순번=0;순번<개수;순번++){unsigned Latelago=data[(*자료위치)++];if((Latelago&0xc0)!=0x80)잘못됨=1;boleng=boleng<<6|(Latelago&63);}
     if((개수==1&&boleng<128&&boleng!=0)||(개수==2&&boleng<2048))잘못됨=1;return boleng;
 }
 static void molokoloko_ya_go_se_fetoge(unsigned sešupi_boleng){
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Leina){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",go_tsenya_tshedimošo_ntlha);
     return 잘못됨?0:Sengwalwa;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

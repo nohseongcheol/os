@@ -1,8 +1,8 @@
-"""자체 커널의 Datoteka·통신·화면 호출과 한국어 izuzetak. 표준 이름은 이 연결부에서만 쓴다."""
+"""자체 커널의 Datoteka·komunikacija·Ekran 호출과 한국어 izuzetak. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as operativni_sistem
 import sys as CLR_komponenta
 
-def 출력(*VALUE, razdelnik=" ", 끝="\n", **기존인수):
+def izlaz(*VALUE, razdelnik=" ", 끝="\n", **기존인수):
     # 기존 print의 sep/end 인수도 연결부에서 호환한다.
     if "sep" not in 기존인수: 기존인수["sep"] = razdelnik
     if "end" not in 기존인수: 기존인수["end"] = 끝
@@ -13,14 +13,14 @@ ceo_broj = int
 다시시도오류 = 11
 
 class sistem_greška(OSError):
-    def __init__(자신, INDEX, 설명="operativni_sistem 작업에 실패했습니다."):
-        super().__init__(INDEX, 설명)
+    def __init__(자신, INDEX, Opis="operativni_sistem 작업에 실패했습니다."):
+        super().__init__(INDEX, Opis)
         자신.INDEX = INDEX
-        자신.설명 = 설명
+        자신.Opis = Opis
 
-def 운영호출(FUNCTION_VALUE, *인수):
+def 운영호출(FUNCTION_VALUE, *Argumenti):
     try:
-        return FUNCTION_VALUE(*인수)
+        return FUNCTION_VALUE(*Argumenti)
     except OSError as greška:
         INDEX = greška.args[0] if greška.args else 0
         raise sistem_greška(INDEX)
@@ -55,8 +55,8 @@ def primiti_datagram(učesnik):
 def Zatvori_Mreža(učesnik):
     return 운영호출(operativni_sistem.udp_close, učesnik)
 
-def 네모그리기(*인수):
-    return 운영호출(operativni_sistem.rect, *인수)
+def 네모그리기(*Argumenti):
+    return 운영호출(operativni_sistem.rect, *Argumenti)
 
 def 화면크기():
     return 운영호출(operativni_sistem.screen_size)
@@ -64,4 +64,4 @@ def 화면크기():
 def 그림기다리기():
     return 운영호출(operativni_sistem.wait_key)
 
-밀리초 = operativni_sistem.ticks_ms
+milisekunda = operativni_sistem.ticks_ms

@@ -9,9 +9,9 @@ public final class Fitchî {
         try {
         FileInputStream 흐름 = new FileInputStream(No);
         try {
-            byte[] 임시 = new byte[16384]; int 수 = 0, 값;
-            while ((값 = 흐름.read()) != -1) { if (수 == 임시.length) throw new 입출력예외("Fitchî Grandeu 제한"); 임시[수++] = (byte)값; }
-            byte[] 결과 = new byte[수]; System.arraycopy(임시, 0, 결과, 0, 수); return 결과;
+            byte[] 임시 = new byte[16384]; int limero = 0, Valixhance;
+            while ((Valixhance = 흐름.read()) != -1) { if (limero == 임시.length) throw new 입출력예외("Fitchî Grandeu 제한"); 임시[limero++] = (byte)Valixhance; }
+            byte[] rizultat = new byte[limero]; System.arraycopy(임시, 0, rizultat, 0, limero); return rizultat;
         } finally { 흐름.close(); }
         } catch (java.io.IOException AROKE) { throw 예외변환.입출력(AROKE); }
         catch (RuntimeException AROKE) { throw 예외변환.실행(AROKE); }

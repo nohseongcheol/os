@@ -2,7 +2,7 @@
 #define 자체사용자호출머리
 #include <stdint.h>
 #include <stddef.h>
-// JKOROS ABI v1: x8=호출 ಪದಸೂಚಿ, x0..x5=인수, x0=ಮಾಪನ/음수 ದೋಷ. Linux ABI 아님.
+// JKOROS ABI v1: x8=호출 ಪದಸೂಚಿ, x0..x5=ಆರ್ಗ್ಯುಮೆಂಟುಗಳು, x0=ಮಾಪನ/ಋಣ ದೋಷ. Linux ABI 아님.
 static inline intptr_t 사용자호출(uintptr_t ಪದಸೂಚಿ, uintptr_t 가, uintptr_t 나, uintptr_t 다,
                                 uintptr_t 라, uintptr_t 마, uintptr_t 바) {
     register uintptr_t 저장기영 __asm__("x0") = 가;

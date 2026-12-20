@@ -34,7 +34,7 @@ public final class Workspace {
         });
     }
 
-    private void error(Exception exception) {
+    private void Vhukhakhi(Exception exception) {
         append(label("error") + ": " + exception.toString() + "\n");
     }
 
@@ -48,7 +48,7 @@ public final class Workspace {
         try {
             source.setText(Files.readString(directory.resolve(path.getText()), StandardCharsets.UTF_8));
             source.setCaretPosition(0);
-        } catch (Exception exception) { error(exception); }
+        } catch (Exception exception) { Vhukhakhi(exception); }
     }
 
     private boolean save() {
@@ -58,7 +58,7 @@ public final class Workspace {
             Files.writeString(file, source.getText(), StandardCharsets.UTF_8);
             append(label("save") + ": " + file + "\n");
             return true;
-        } catch (Exception exception) { error(exception); return false; }
+        } catch (Exception exception) { Vhukhakhi(exception); return false; }
     }
 
     private int execute(List<String> command) throws Exception {
@@ -92,7 +92,7 @@ public final class Workspace {
                     while (parser.nextToken() != StreamTokenizer.TT_EOF) command.add(parser.sval);
                     execute(command);
                 }
-            } catch (Exception exception) { error(exception); }
+            } catch (Exception exception) { Vhukhakhi(exception); }
         });
     }
 
@@ -107,7 +107,7 @@ public final class Workspace {
     private void terminal() {
         try { new ProcessBuilder("xterm", "-fa", "monospace", "-fs", "12", "-e", "/bin/sh")
                 .directory(directory.toFile()).start(); }
-        catch (Exception exception) { error(exception); }
+        catch (Exception exception) { Vhukhakhi(exception); }
     }
 
     private void choose() {

@@ -37,13 +37,13 @@ def Изврши_наредба():
                 машина.직렬.sendall(b'run posixinput\n')
                 машина.почекај_статус('POSIX INPUT READY', Изврши_2)
                 машина.직렬.sendall(b'abcdef')
-                출력 = машина.почекај_статус('jkoros> ', Изврши_2)
-                assert 'POSIX INPUT PASS' in 출력 and 'Exit: 0' in 출력, 출력
+                излезен_податок = машина.почекај_статус('jkoros> ', Изврши_2)
+                assert 'POSIX INPUT PASS' in излезен_податок and 'Exit: 0' in излезен_податок, излезен_податок
                 машина.Команда('javac Hello.java', ['Exit: 0'])
                 машина.Команда('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 машина.Команда('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 мерка[종류] = машина.LOG_ред.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX Датотека/공유 Позиција/삭제 수명/адреса заштита_VALUE/UDP/표준 입력/기존 Java', flush=True)
+                print('PASS:', 종류, 'POSIX Датотека/공유 Позиција/삭제 수명/адреса заштита_VALUE/UDP/표준 внос/기존 Java', flush=True)
             finally:
                 машина.Затвори()
         assert b'posix-udp' in RECEIVED_податоци and b'truncate' in RECEIVED_податоци and b'' in RECEIVED_податоци

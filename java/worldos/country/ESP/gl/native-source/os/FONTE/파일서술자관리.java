@@ -5,7 +5,7 @@ public final class 파일서술자관리 {
     static final int de_lectura_e_escrita_marca = 2, crear_introdución = 64, 독점생성 = 128, desmarcar_Contido = 512;
     static final int 이어쓰기 = 1024, 기다리지않기 = 2048, 실행시닫기 = 524288;
     static int[] abrir_agarradoira = new int[서술자한도], 서술자설정 = new int[서술자한도];
-    static int[] 종류 = new int[서술자한도], obxectivo_VALOR = new int[서술자한도];
+    static int[] tipo = new int[서술자한도], obxectivo_VALOR = new int[서술자한도];
     static int[] Ficheiro_cargo = new int[서술자한도], abrir_Configuración = new int[서술자한도], Material_de_referencia_CONTAR = new int[서술자한도];
     static int[] Rede_agarradoira = new int[서술자한도], 수신대기밀리초 = new int[서술자한도];
     static int[] camiño_nome = new int[64], Transferir_datos = new int[1024];
@@ -24,7 +24,7 @@ public final class 파일서술자관리 {
     }
     static int Conectar(int 서술자, int 기술, int 파일종류, int Ficheiro_obxectivo_VALOR, int Configuración) {
         abrir_agarradoira[서술자] = 기술 + 1; 서술자설정[서술자] = (Configuración & 실행시닫기) != 0 ? 1 : 0;
-        종류[기술] = 파일종류; obxectivo_VALOR[기술] = Ficheiro_obxectivo_VALOR; Material_de_referencia_CONTAR[기술] = 1;
+        tipo[기술] = 파일종류; obxectivo_VALOR[기술] = Ficheiro_obxectivo_VALOR; Material_de_referencia_CONTAR[기술] = 1;
         abrir_Configuración[기술] = Configuración & (3 | 이어쓰기 | 기다리지않기); Ficheiro_cargo[기술] = 0;
         Rede_agarradoira[기술] = 0; 수신대기밀리초[기술] = 0;
         return 서술자;
@@ -42,9 +42,9 @@ public final class 파일서술자관리 {
         abrir_agarradoira[서술자] = 0; 서술자설정[서술자] = 0;
         Material_de_referencia_CONTAR[기술]--;
         if (Material_de_referencia_CONTAR[기술] == 0) {
-            if (종류[기술] == 2) Memoria_sistema_de_ficheiros.abrir_CONTAR[obxectivo_VALOR[기술]]--;
-            if (종류[기술] == 3 && Rede_agarradoira[기술] != 0) Rede_Montón.Pechar(Rede_agarradoira[기술]);
-            종류[기술] = 0;
+            if (tipo[기술] == 2) Memoria_sistema_de_ficheiros.abrir_CONTAR[obxectivo_VALOR[기술]]--;
+            if (tipo[기술] == 3 && Rede_agarradoira[기술] != 0) Rede_Montón.Pechar(Rede_agarradoira[기술]);
+            tipo[기술] = 0;
         }
         return 0;
     }
@@ -88,8 +88,8 @@ public final class 파일서술자관리 {
         if (duración_VALOR < 0) return -22;
         if (duración_VALOR == 0) return 0;
         if (!실행관리.clip(datos_ENDEREZO, duración_VALOR)) return -14;
-        if (종류[기술] == 3) return 자료전문받기(서술자, datos_ENDEREZO, duración_VALOR, 0, 0);
-        if (종류[기술] == 1) {
+        if (tipo[기술] == 3) return 자료전문받기(서술자, datos_ENDEREZO, duración_VALOR, 0, 0);
+        if (tipo[기술] == 1) {
             int RECIBIDO_CONTAR = 0;
             while (RECIBIDO_CONTAR < duración_VALOR) {
                 int VALOR = SMS_Terminal.직렬읽기();
@@ -119,8 +119,8 @@ public final class 파일서술자관리 {
         if (duración_VALOR < 0) return -22;
         if (duración_VALOR == 0) return 0;
         if (!실행관리.clip(datos_ENDEREZO, duración_VALOR)) return -14;
-        if (종류[기술] == 3) return -89; // 연결하지 않은 자료전문 종단점에는 destino_VALOR 주소가 필요하다.
-        if (종류[기술] == 1) {
+        if (tipo[기술] == 3) return -89; // 연결하지 않은 자료전문 종단점에는 destino_VALOR 주소가 필요하다.
+        if (tipo[기술] == 1) {
             if (duración_VALOR > 16384) duración_VALOR = 16384;
             for (int ÍNDICE = 0; ÍNDICE < duración_VALOR; ÍNDICE++) {
                 int VALOR = dispositivo_VALOR.기억읽기(datos_ENDEREZO + ÍNDICE);
@@ -142,7 +142,7 @@ public final class 파일서술자관리 {
     static int buscar_Ficheiro(int 서술자, int DESPRAZAMENTO_VALOR, int Project_raíz) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        if (종류[기술] != 2) return -29;
+        if (tipo[기술] != 2) return -29;
         if (Project_raíz < 0 || Project_raíz > 2) return -22;
         int Fondo_VALOR = Project_raíz == 0 ? 0 : (Project_raíz == 1 ? Ficheiro_cargo[기술] : Memoria_sistema_de_ficheiros.크기들[obxectivo_VALOR[기술]]);
         if (DESPRAZAMENTO_VALOR > 0 && Fondo_VALOR > 2147483647 - DESPRAZAMENTO_VALOR) return -75;
@@ -171,7 +171,7 @@ public final class 파일서술자관리 {
     static int conxunto_Ficheiro_duración(int 서술자, int duración_VALOR) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        if (종류[기술] != 2 || (abrir_Configuración[기술] & 3) == 0 || duración_VALOR < 0) return -22;
+        if (tipo[기술] != 2 || (abrir_Configuración[기술] & 3) == 0 || duración_VALOR < 0) return -22;
         if (duración_VALOR > Memoria_sistema_de_ficheiros.최대크기) return -27;
         int Ficheiro = obxectivo_VALOR[기술], ENDEREZO = dispositivo_VALOR.Ficheiro_Memoria() + Ficheiro * Memoria_sistema_de_ficheiros.최대크기;
         for (int ÍNDICE = Memoria_sistema_de_ficheiros.크기들[Ficheiro]; ÍNDICE < duración_VALOR; ÍNDICE++) dispositivo_VALOR.escribir_Memoria(ENDEREZO + ÍNDICE, 0);
@@ -183,12 +183,12 @@ public final class 파일서술자관리 {
         if (기술 < 0) return -9;
         if (!실행관리.clip(ENDEREZO, 48)) return -14;
         for (int ÍNDICE = 0; ÍNDICE < 12; ÍNDICE++) 실행관리.수쓰기(ENDEREZO + ÍNDICE * 4, 0);
-        int Ficheiro = obxectivo_VALOR[기술], Tamaño = 종류[기술] == 2 ? Memoria_sistema_de_ficheiros.크기들[Ficheiro] : 0;
-        int 허가 = 종류[기술] == 2 ? Memoria_sistema_de_ficheiros.허가들[Ficheiro] : 438;
+        int Ficheiro = obxectivo_VALOR[기술], Tamaño = tipo[기술] == 2 ? Memoria_sistema_de_ficheiros.크기들[Ficheiro] : 0;
+        int 허가 = tipo[기술] == 2 ? Memoria_sistema_de_ficheiros.허가들[Ficheiro] : 438;
         실행관리.수쓰기(ENDEREZO, 1);
-        실행관리.수쓰기(ENDEREZO + 4, 종류[기술] == 2 ? Ficheiro + 1 : 100 + 기술);
-        실행관리.수쓰기(ENDEREZO + 8, (종류[기술] == 2 ? 32768 : (종류[기술] == 1 ? 8192 : 49152)) | 허가);
-        실행관리.수쓰기(ENDEREZO + 12, 종류[기술] == 2 && Memoria_sistema_de_ficheiros.이름들[Ficheiro * 64] == 0 ? 0 : 1);
+        실행관리.수쓰기(ENDEREZO + 4, tipo[기술] == 2 ? Ficheiro + 1 : 100 + 기술);
+        실행관리.수쓰기(ENDEREZO + 8, (tipo[기술] == 2 ? 32768 : (tipo[기술] == 1 ? 8192 : 49152)) | 허가);
+        실행관리.수쓰기(ENDEREZO + 12, tipo[기술] == 2 && Memoria_sistema_de_ficheiros.이름들[Ficheiro * 64] == 0 ? 0 : 1);
         실행관리.수쓰기(ENDEREZO + 28, Tamaño); 실행관리.수쓰기(ENDEREZO + 32, 512);
         실행관리.수쓰기(ENDEREZO + 36, (Tamaño + 511) / 512);
         return 0;
@@ -217,7 +217,7 @@ public final class 파일서술자관리 {
     static int 종단점기술(int 서술자) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        return 종류[기술] == 3 ? 기술 : -88;
+        return tipo[기술] == 3 ? 기술 : -88;
     }
     static int ENDEREZO_32(int ENDEREZO) {
         return dispositivo_VALOR.기억읽기(ENDEREZO) << 24 | dispositivo_VALOR.기억읽기(ENDEREZO + 1) << 16
@@ -296,12 +296,12 @@ public final class 파일서술자관리 {
         }
         int RESULTANTE = Automático_ligar(기술);
         if (RESULTANTE < 0) return RESULTANTE;
-        int Executar_2 = dispositivo_VALOR.밀리초();
+        int Executar_2 = dispositivo_VALOR.milisegundo();
         while (true) {
             RESULTANTE = Rede_Montón.받기(Rede_agarradoira[기술], Transferir_datos, 1024, 0);
             if (RESULTANTE != -11) break;
             if ((Configuración & 64) != 0 || (abrir_Configuración[기술] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[기술] > 0 && dispositivo_VALOR.밀리초() - Executar_2 >= 수신대기밀리초[기술]) return -11;
+            if (수신대기밀리초[기술] > 0 && dispositivo_VALOR.milisegundo() - Executar_2 >= 수신대기밀리초[기술]) return -11;
             if (dispositivo_VALOR.사용자남은밀리초() <= 10) return -11;
             dispositivo_VALOR.잠시양보();
         }
@@ -326,11 +326,11 @@ public final class 파일서술자관리 {
         실행관리.수쓰기(duración_ENDEREZO, 16);
         return 0;
     }
-    static int 수신대기정하기(int 서술자, int 밀리초) {
+    static int 수신대기정하기(int 서술자, int milisegundo) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[기술] = 밀리초;
+        if (milisegundo < 0 || milisegundo > 2000) return -22;
+        수신대기밀리초[기술] = milisegundo;
         return 0;
     }
 }

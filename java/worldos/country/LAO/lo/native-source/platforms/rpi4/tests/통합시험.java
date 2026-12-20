@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.ພາສາຈາວາ.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -31,14 +31,14 @@ public class 통합시험 {
         확인(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("ຮັບ_ຮອງ"); }
         catch (IOException ຂໍ້ຍົກເວັ້ນ) { 확인(ຂໍ້ຍົກເວັ້ນ.getMessage().equals("ຮັບ_ຮອງ"), "EXCEPTION"); }
-        AtomicInteger 합 = new AtomicInteger();
-        Thread ສອດຕໍ່_ຄ່າ = 작업.ແລ່ນ("한글 ສອດຕໍ່_ຄ່າ", () -> 합.set(123));
+        AtomicInteger ຜົນລວມ = new AtomicInteger();
+        Thread ສອດຕໍ່_ຄ່າ = 작업.ແລ່ນ("한글 ສອດຕໍ່_ຄ່າ", () -> ຜົນລວມ.set(123));
         작업.기다리기(ສອດຕໍ່_ຄ່າ);
-        확인(합.get() == 123, "THREAD");
+        확인(ຜົນລວມ.get() == 123, "THREAD");
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
-        try (ServerSocket 서버 = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
+        try (ServerSocket ເຊີຟເວີ = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> ຕອບກັບ = 일꾼.submit(() -> {
-                try (Socket 소켓 = 서버.accept()) {
+                try (Socket 소켓 = ເຊີຟເວີ.accept()) {
                     BufferedReader 읽기 = new BufferedReader(new InputStreamReader(소켓.getInputStream()));
                     String ສາຍ;
                     while ((ສາຍ = 읽기.readLine()) != null && !ສາຍ.isEmpty()) {}
@@ -47,7 +47,7 @@ public class 통합시험 {
                     소켓.getOutputStream().write(ເນື້ອໃນເອກະສານ);
                 } catch (IOException ຂໍ້ຜິດພາດ) { throw new UncheckedIOException(ຂໍ້ຜິດພາດ); }
             });
-            확인(통신.가져오기(URI.create("http://127.0.0.1:" + 서버.getLocalPort()), Duration.ofSeconds(30)).body().equals(ຂໍ້ຄວາມ), "HTTP_TCP");
+            확인(ການຕິດຕໍ່.가져오기(URI.create("http://127.0.0.1:" + ເຊີຟເວີ.getLocalPort()), Duration.ofSeconds(30)).body().equals(ຂໍ້ຄວາມ), "HTTP_TCP");
             ຕອບກັບ.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         확인(new ProcessBuilder("/bin/echo", "ຂະ_ບວນ_ການ_ຄ່າ").start().waitFor() == 0, "PROCESS");
@@ -58,7 +58,7 @@ public class 통합시험 {
                 확인(ຮູບແບບຕົວຫນັງສື_ຄ່າ.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea ກ່ອງ_ຂໍ້_ຄວາມ = new JTextArea(ຂໍ້ຄວາມ);
                 ກ່ອງ_ຂໍ້_ຄວາມ.setFont(ຮູບແບບຕົວຫນັງສື_ຄ່າ);
-                JFrame ວິນໂດ = 화면.ວິນໂດ("그래픽 ຮັບ_ຮອງ", ກ່ອງ_ຂໍ້_ຄວາມ, 800, 240);
+                JFrame ວິນໂດ = ຫນ້າຈໍ.ວິນໂດ("그래픽 ຮັບ_ຮອງ", ກ່ອງ_ຂໍ້_ຄວາມ, 800, 240);
                 BufferedImage ການ_ແຕ້ມ_ຄ່າ = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = ການ_ແຕ້ມ_ຄ່າ.createGraphics();
                 ວິນໂດ.paint(붓); 붓.dispose();

@@ -23,16 +23,16 @@ def cod_hash_Fișier(Cale):
 def 점검():
     for Nume in ('vendor/wolfssh', 'vendor/wolfssl', 'la_distanță_VALUE/user_settings.h'):
         if (Project_rădăcină / Nume).exists():
-            raise SystemExit('COSL 배포 Oprește: Anteriorul_element GPL la_distanță_VALUE 구현이 sursă_arborescență 트리에 남아 있습니다: ' + Nume)
+            raise SystemExit('COSL Distribuție Oprește: Anteriorul_element GPL la_distanță_VALUE 구현이 sursă_arborescență 트리에 남아 있습니다: ' + Nume)
     cu_fir_VALUE = (Project_rădăcină / 'rețea_Teanc/cu_fir_rețea.c').read_text()
     if 'BSD-2-Clause AND BSD-4-Clause' not in cu_fir_VALUE or 'SPDX-License-Identifier: GPL' in cu_fir_VALUE:
-        raise SystemExit('COSL 배포 Oprește: BSD GENET 구현·고지 verifica 필요')
+        raise SystemExit('COSL Distribuție Oprește: BSD GENET 구현·고지 verifica 필요')
     for Nume in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
         if not (depozit_rădăcină / Nume).is_file():
-            raise SystemExit('COSL 배포 고지 없음: ' + Nume)
+            raise SystemExit('COSL Distribuție 고지 없음: ' + Nume)
     simbol_VALUE = subprocess.check_output(['aarch64-linux-gnu-nm', str(Project_rădăcină / 'build/kernel.elf')]).decode()
     if re.search(r'\b(?:wolfSSH_|wolfSSL_|wc_[A-Z])\w*', simbol_VALUE):
-        raise SystemExit('COSL 배포 Oprește: 커널에 Anteriorul_element GPL parolă_VALUE/SSH 심볼이 남아 있습니다. reîncerca_VALUE 빌드하세요.')
+        raise SystemExit('COSL Distribuție Oprește: 커널에 Anteriorul_element GPL parolă_VALUE/SSH 심볼이 남아 있습니다. reîncerca_VALUE 빌드하세요.')
     for Nume in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
         if not re.search(r'\b' + Nume + r'$', simbol_VALUE, re.M):
             raise SystemExit('COSL 대체 구현 누락: ' + Nume)
@@ -53,8 +53,8 @@ def 점검():
 
 def BIND_participant():
     raport_VALUE = 점검()
-    배포 = Project_rădăcină / 'dist'
-    배포.mkdir(exist_ok=True)
+    Distribuție = Project_rădăcină / 'dist'
+    Distribuție.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='cosl-', dir=str(Project_rădăcină / 'build')) as 임시:
         grup_VALUE = Path(임시) / 'jkoros-native-relink'
         grup_VALUE.mkdir()
@@ -129,13 +129,13 @@ This is a relink kit for one device image. Objects contain the same embedded dev
 key as that image. Keep personal development images and build/remote credentials
 out of public source uploads; provision appropriate images for recipients.
 ''')
-        țintă = 배포 / 'jkoros-native-relink.tar.gz'
+        țintă = Distribuție / 'jkoros-native-relink.tar.gz'
         임시압축 = Path(임시) / țintă.name
         with tarfile.open(str(임시압축), 'w:gz') as Arhivă_VALUE:
             Arhivă_VALUE.add(str(grup_VALUE), arcname=grup_VALUE.name)
         임시압축.replace(țintă)
     raport_VALUE['relink_archive_sha256'] = cod_hash_Fișier(țintă)
-    (배포 / 'cosl-distribution.json').write_text(json.dumps(raport_VALUE, ensure_ascii=False, indent=2) + '\n')
+    (Distribuție / 'cosl-distribution.json').write_text(json.dumps(raport_VALUE, ensure_ascii=False, indent=2) + '\n')
     return țintă
 
 

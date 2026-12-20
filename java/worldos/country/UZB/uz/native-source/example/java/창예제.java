@@ -9,7 +9,7 @@ import 한국어.자체.실행할일;
 import 한국어.자체.동작받이;
 import 한국어.자체.동작알림;
 
-/** 자체 커널의 Swing oyna: uz 입력 → tugma → ma_lumot_fayli_eb81d7d9 Matn yangilamoq. */
+/** 자체 커널의 Swing oyna: uz Kiritish → tugma → ma_lumot_fayli_eb81d7d9 Matn yangilamoq. */
 public class 창예제 implements 실행할일, 동작받이 {
     private oyna 인사창;
     private SMS_ma_lumotlar_maydoni nom_ma_lumotlar_maydoni;
@@ -26,7 +26,7 @@ public class 창예제 implements 실행할일, 동작받이 {
         인사창.qo_shmoq_element(인사말);
         인사창.qo_shmoq_element(new Yorliq("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.ko_rsatmoq_oyna();
-        출력.yozmoq_satr("GUI 예제 Tayyorlamoq: 창예제");
+        출력.yozmoq_satr("GUI misol Tayyorlamoq: 창예제");
     }
 
     public void 인사하기() {

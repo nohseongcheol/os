@@ -1,4 +1,4 @@
-"""독립된 vlastiti ABI ELF64와 로더 odbiti_VALUE 시험 자료를 만든다."""
+"""독립된 vlastiti ABI ELF64와 로더 odbiti_VALUE Testovi 자료를 만든다."""
 import struct
 import tempfile
 from pathlib import Path
@@ -34,7 +34,7 @@ def Create_korisnik_Space(korijen_put, spremište_put, C_kompilator, 시플플�
         poduka_put = Path(작업경로)
         Izvrši_naredba(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', poduka_put, '-sourcepath', poduka_put, '-d', poduka_put] +
-            [podaci_položaj for podaci_položaj in sorted((spremište_put / 'os/korisnik/자바').glob('*.java')) if podaci_položaj.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [podaci_položaj for podaci_položaj in sorted((spremište_put / 'os/korisnik/Java').glob('*.java')) if podaci_položaj.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         Izvrši_naredba(['sh', spremište_put / 'compiler/미리번역.sh', '--entry', 'alat_unos.Pokreni',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(poduka_put.glob('*.class')))
     압축해제경로 = korijen_put / 'vendor/uzlib'

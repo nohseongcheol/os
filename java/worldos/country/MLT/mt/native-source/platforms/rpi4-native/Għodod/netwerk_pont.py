@@ -73,10 +73,10 @@ class netwerk_pont:
     def 실행틀(자신, pakkett_data):
         자신.대기중[1] += struct.pack('!I', len(pakkett_data)) + pakkett_data
 
-    def traċċar_pakkett(자신, 방향, pakkett_data):
+    def traċċar_pakkett(자신, direzzjoni, pakkett_data):
         if not 자신.iġbed or len(pakkett_data)<20: return
         OFFSET_VALUE=(pakkett_data[0]&15)*4
-        entrata_VALUE={'time':time.monotonic(),'direction':방향,'bytes':len(pakkett_data),'protocol':pakkett_data[9]}
+        entrata_VALUE={'time':time.monotonic(),'direction':direzzjoni,'bytes':len(pakkett_data),'protocol':pakkett_data[9]}
         if pakkett_data[9]==6 and len(pakkett_data)>=OFFSET_VALUE+20:
             원본자료,destinazzjoni_data_ADDRESS,순서번호,확인번호,설정비트,tieqa=struct.unpack_from('!HHIIHH',pakkett_data,OFFSET_VALUE)
             entrata_VALUE.update(source=원본자료,destination=destinazzjoni_data_ADDRESS,seq=순서번호,ack=확인번호,flags=설정비트&255,window=tieqa,

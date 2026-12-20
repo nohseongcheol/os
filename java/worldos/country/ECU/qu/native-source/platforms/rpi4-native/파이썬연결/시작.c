@@ -19,22 +19,22 @@ static mp_obj_t 파일객체열기(size_t 개수, const mp_obj_t *인수, mp_map
 }
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, 파일객체열기);
 
-mp_uint_t mp_hal_stdout_tx_strn(const char *글, size_t 길이) {
-    intptr_t 결과 = 사용자호출(1, 1, (uintptr_t)글, 길이, 0, 0, 0);
+mp_uint_t mp_hal_stdout_tx_strn(const char *글, size_t karu_kay) {
+    intptr_t 결과 = 사용자호출(1, 1, (uintptr_t)글, karu_kay, 0, 0, 0);
     return 결과 < 0 ? 0 : 결과;
 }
 void mp_hal_stdout_tx_str(const char *문자열값) { mp_hal_stdout_tx_strn(문자열값, strlen(문자열값)); }
 void mp_hal_stdout_tx_strn_cooked(const char *문자열값, size_t 개수) { mp_hal_stdout_tx_strn(문자열값, 개수); }
-void nlr_jump_fail(void *값) {
-    (void)값;
+void nlr_jump_fail(void *Chani) {
+    (void)Chani;
     mp_hal_stdout_tx_str("MicroPython fatal exception\n");
     사용자호출(6, 1, 0, 0, 0, 0, 0); for (;;) {}
 }
 void abort(void) { nlr_jump_fail(NULL); }
 void gc_collect(void) { gc_collect_start(); gc_helper_collect_regs_and_stack(); gc_collect_end(); }
 mp_import_stat_t mp_import_stat(const char *경로) {
-    intptr_t 종류 = 사용자호출(18, (uintptr_t)경로, 0, 0, 0, 0, 0);
-    return 종류 == 2 ? MP_IMPORT_STAT_DIR : 종류 == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
+    intptr_t t_aqa = 사용자호출(18, (uintptr_t)경로, 0, 0, 0, 0, 0);
+    return t_aqa == 2 ? MP_IMPORT_STAT_DIR : t_aqa == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
 }
 mp_lexer_t *mp_lexer_new_from_file(qstr 파일이름) {
     intptr_t 파일기술자 = 사용자호출(3, (uintptr_t)qstr_str(파일이름), 0, 0, 0, 0, 0);
@@ -78,17 +78,19 @@ int 사용자진입연결(int 미사용값) {
         mp_lexer_t *낱말해석기 = !strcmp(전달인수[0], "-c")
             ? mp_lexer_new_from_str_len(MP_QSTR__lt_stdin_gt_, 전달인수[1], strlen(전달인수[1]), 0)
             : mp_lexer_new_from_file(qstr_from_str(전달인수[0]));
-        qstr 이름 = 낱말해석기->source_name;
+        qstr Suti = 낱말해석기->source_name;
         mp_parse_tree_t 구문나무 = mp_parse(낱말해석기, MP_PARSE_FILE_INPUT);
-        mp_obj_t 명령열 = mp_compile(&구문나무, 이름, false);
+        mp_obj_t 명령열 = mp_compile(&구문나무, Suti, false);
         mp_call_function_0(명령열);
         nlr_pop();
     } else {
         mp_obj_t 예외 = MP_OBJ_FROM_PTR(비지역복귀.ret_val);
         if (mp_obj_is_subclass_fast(MP_OBJ_FROM_PTR(mp_obj_get_type(예외)), MP_OBJ_FROM_PTR(&mp_type_SystemExit))) {
-            mp_obj_t 값 = mp_obj_exception_get_value(예외);
-            상태 = 값 == mp_const_none ? 0 : mp_obj_is_int(값) ? mp_obj_get_int(값) : 1;
+            mp_obj_t Chani = mp_obj_exception_get_value(예외);
+            상태 = Chani == mp_const_none ? 0 : mp_obj_is_int(Chani) ? mp_obj_get_int(Chani) : 1;
         } else { mp_obj_print_exception(&mp_plat_print, 예외); 상태 = 1; }
     }
     mp_deinit(); return 상태;
 }
+
+extern __typeof__(사용자진입연결) user_start __attribute__((alias("사용자진입연결")));

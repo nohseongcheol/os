@@ -1,0 +1,71 @@
+/* Nederlands bron_structuur 이름과 기존 machine Verbinden contractwaarde. 자동 genereren: naamgeving/CNamen.json */
+#ifndef HeaderMetEigenMachinekoppelnamen
+#define HeaderMetEigenMachinekoppelnamen
+
+#pragma redefine_extname contextomschakeling context_switch
+
+#pragma redefine_extname JavaIngang java_entry
+#pragma redefine_extname JavaTaak java_task
+
+#pragma redefine_extname byteVanJavaBestandsvermelding jfs_entry_byte
+#pragma redefine_extname aantalJavaBestandsvermeldingen jfs_entry_count
+#pragma redefine_extname lengteVanJavaBestandsvermelding jfs_entry_length
+#pragma redefine_extname grootteVanJavaBestandsvermelding jfs_entry_size
+
+#pragma redefine_extname beginVanJavaPad jfs_path_start
+#pragma redefine_extname padbyteVoorJava jfs_path_byte
+#pragma redefine_extname maakJavaMap jfs_mkdir
+#pragma redefine_extname verwijderJavaMap jfs_rmdir
+#pragma redefine_extname soortJavaVermelding jfs_kind
+
+#pragma redefine_extname adresVanLusnetwerk jloopnet_address
+#pragma redefine_extname koppelLusnetwerksocket jloopnet_bind
+#pragma redefine_extname sluitLusnetwerksocket jloopnet_close
+#pragma redefine_extname wederpartijVanLusnetwerk jloopnet_peer
+#pragma redefine_extname poortVanLusnetwerk jloopnet_port
+#pragma redefine_extname ontvangViaLusnetwerk jloopnet_recv
+#pragma redefine_extname verzendViaLusnetwerk jloopnet_send
+#pragma redefine_extname maakLusnetwerksocket jloopnet_socket
+#pragma redefine_extname aanvaardLusstroom jloopstream_accept
+#pragma redefine_extname koppelLusstroom jloopstream_bind
+#pragma redefine_extname sluitLusstroom jloopstream_close
+#pragma redefine_extname verbindLusstroom jloopstream_connect
+#pragma redefine_extname maakLusstroom jloopstream_create
+#pragma redefine_extname luisterOpLusstroom jloopstream_listen
+#pragma redefine_extname wederpartijVanLusstroom jloopstream_peer
+#pragma redefine_extname poortVanLusstroom jloopstream_port
+#pragma redefine_extname leesUitLusstroom jloopstream_read
+#pragma redefine_extname schrijfNaarLusstroom jloopstream_write
+
+#pragma redefine_extname haalJavaNetwerkgegevensOp jnet_get
+
+#pragma redefine_extname plaatsJavaNetwerkgegevens jnet_put
+
+#pragma redefine_extname invoerVoorJavaShell jshell_input
+#pragma redefine_extname interactieveJavaShell jshell_interactive
+#pragma redefine_extname uitvoerVanJavaShell jshell_output
+
+#pragma redefine_extname Terminal_lettertype terminal_font
+
+#pragma redefine_extname gebruiker_invoeren user_enter
+
+#pragma redefine_extname bewaarGebruikersFPUToestand user_fp_save
+#pragma redefine_extname gebruiker_cv user_resume
+#pragma redefine_extname gebruiker_Retour user_return
+
+#pragma redefine_extname AOT_Geheugen_ZOEKEN aot_heap_info
+#pragma redefine_extname Stapeltop __stack_top
+
+#pragma redefine_extname bereidTekenenVoor jdraw_prepare
+#pragma redefine_extname beëindigTekenen jdraw_end
+#pragma redefine_extname tekenJavaRechthoek jdraw_rectangle
+#pragma redefine_extname tekenJavaAanwijzer jdraw_pointer
+#pragma redefine_extname breedteVanTekenoppervlak jdraw_width
+#pragma redefine_extname hoogteVanTekenoppervlak jdraw_height
+#pragma redefine_extname leesLageTekenteller jdraw_count_low
+#pragma redefine_extname leesHogeTekenteller jdraw_count_high
+#pragma redefine_extname begrensTekenoppervlak jdraw_clip
+#pragma redefine_extname begrenzingswaardeVoorTekenen jdraw_clip_value
+#pragma redefine_extname beginMetTekenen jdraw_begin
+#pragma redefine_extname tekenJavaPixel jdraw_pixel
+#endif

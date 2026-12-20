@@ -92,3 +92,5 @@ int òjìàrụ_Mbido(int 미사용값) {
     }
     mp_deinit(); return ọnọdụ_valuu;
 }
+
+extern __typeof__(òjìàrụ_Mbido) user_start __attribute__((alias("òjìàrụ_Mbido")));

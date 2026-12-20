@@ -19,7 +19,7 @@ def تدوین_قدر(مشین, اجزاء_قدر):
     return مشین.기다림('jkoros> ', چلاؤ)
 
 def نفاذ_کرو_حکم():
-    결과 = {}
+    نَتِیجَہ = {}
     with tempfile.TemporaryDirectory(prefix='jkoros-store-') as 임시:
         میڈیا_قدر = Path(임시) / 'files.img'
         میڈیا_ٹول.بنڑاؤ_داخلہ(میڈیا_قدر)
@@ -31,7 +31,7 @@ def نفاذ_کرو_حکم():
             تدوین_قدر(مشین, 'generation-two')
             مشین.حکم('sync', ['Sync: 0'])
             تدوین_قدر(مشین, 'unsynced-three')
-            결과['save'] = مشین.لاگ_صف.decode('utf-8', 'replace')
+            نَتِیجَہ['save'] = مشین.لاگ_صف.decode('utf-8', 'replace')
         finally:
             مشین.بند_کرو()
         مشین = مجازی_مشین(위치 / 'build/kernel.iso', 'iso', 저장매체=میڈیا_قدر)
@@ -39,7 +39,7 @@ def نفاذ_کرو_حکم():
             출력 = مشین.حکم('cat note.txt', ['generation-two'])
             assert 'unsynced-three' not in 출력
             مشین.حکم('cat stored.txt', ['saved-from-C'])
-            결과['restore'] = مشین.لاگ_صف.decode('utf-8', 'replace')
+            نَتِیجَہ['restore'] = مشین.لاگ_صف.decode('utf-8', 'replace')
         finally:
             مشین.بند_کرو()
         کوائف = bytearray(میڈیا_قدر.read_bytes())
@@ -51,7 +51,7 @@ def نفاذ_کرو_حکم():
         try:
             مشین.حکم('cat note.txt', ['generation-one'])
             مشین.حکم('cat stored.txt', ['saved-from-C'])
-            결과['checksum_fallback'] = مشین.لاگ_صف.decode('utf-8', 'replace')
+            نَتِیجَہ['checksum_fallback'] = مشین.لاگ_صف.decode('utf-8', 'replace')
         finally:
             مشین.بند_کرو()
         다른매체 = Path(임시) / 'foreign.img'
@@ -63,8 +63,8 @@ def نفاذ_کرو_حکم():
         finally:
             مشین.بند_کرو()
         assert hashlib.sha256(다른매체.read_bytes()).hexdigest() == 이전
-        결과['foreign_disk_unchanged'] = True
-    (위치 / 'build/보존시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+        نَتِیجَہ['foreign_disk_unchanged'] = True
+    (위치 / 'build/보존시험.json').write_text(json.dumps(نَتِیجَہ, ensure_ascii=False, indent=2))
     print('PASS: POSIX fsync/IDE ذخیرہ_کرو_قدر/ISO 재부팅/검사합 بحال_کرنا_حالت/다른 میڈیا_قدر 비변경', flush=True)
 
 if __name__ == '__main__':

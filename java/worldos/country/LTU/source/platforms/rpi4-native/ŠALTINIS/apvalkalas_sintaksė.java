@@ -4,7 +4,7 @@ public final class apvalkalas_sintaksė {
     static int[] ŠALTINIS = new int[4 * 4096], 종류 = new int[4 * 128], Paleisti = new int[4 * 128], 끝 = new int[4 * 128];
     static int[] kintamasis_pavadinimas = new int[16 * 32], kintamasis_duomenys = new int[16 * 256], 이름길이 = new int[16], 값길이 = new int[16];
     static int[] scenarijus_VALUE = new int[4 * 16384];
-    static int Būsena_VALUE, 깊이, 쓴수;
+    static int Būsena_VALUE, Gylis, 쓴수;
     static boolean 연결중, scenarijus_baigti_pokalbį, 확장오류;
     static boolean pavadinimas_simbolis(int simbolio_kodas) { return simbolio_kodas >= 'a' && simbolio_kodas <= 'z' || simbolio_kodas >= 'A' && simbolio_kodas <= 'Z' || simbolio_kodas == '_' || simbolio_kodas >= 128; }
     static boolean 이름뒤(int simbolio_kodas) { return pavadinimas_simbolis(simbolio_kodas) || simbolio_kodas >= '0' && simbolio_kodas <= '9'; }
@@ -92,7 +92,7 @@ public final class apvalkalas_sintaksė {
         return !확장오류;
     }
     static int 환경설정(int argumentas_INDEX, boolean pašalinti) {
-        int vietinis_Start = 명령해석기.시작점[argumentas_INDEX], baigti_pokalbį_padėtis = vietinis_Start + 명령해석기.길이[argumentas_INDEX], 같음자리 = vietinis_Start;
+        int vietinis_Start = 명령해석기.시작점[argumentas_INDEX], baigti_pokalbį_padėtis = vietinis_Start + 명령해석기.ilgis[argumentas_INDEX], 같음자리 = vietinis_Start;
         while (같음자리 < baigti_pokalbį_padėtis && 명령해석기.žetonas_VALUE[같음자리] != '=') 같음자리++;
         int įrašas_COUNT = 같음자리 - vietinis_Start;
         if (įrašas_COUNT < 1 || įrašas_COUNT > 31 || !pavadinimas_simbolis(명령해석기.žetonas_VALUE[vietinis_Start]) || !pašalinti && 같음자리 == baigti_pokalbį_padėtis || baigti_pokalbį_padėtis - 같음자리 - 1 > 255) return 2;
@@ -120,7 +120,7 @@ public final class apvalkalas_sintaksė {
         }
     }
     static void Vykdyti_komanda(int[] duomenys_ARRAY, int 시작변위, int įrašas_COUNT, int 중첩깊이) {
-        if (중첩깊이 >= 4 || įrašas_COUNT > 4096) { KLAIDA("Komanda 파일의 įdėjimas_VALUE 또는 Eilutė 길이 제한을 넘었습니다"); return; }
+        if (중첩깊이 >= 4 || įrašas_COUNT > 4096) { KLAIDA("Komanda 파일의 įdėjimas_VALUE 또는 Eilutė ilgis 제한을 넘었습니다"); return; }
         for (int Loop_INDEX = 0; Loop_INDEX < įrašas_COUNT; Loop_INDEX++) ŠALTINIS[중첩깊이 * 4096 + Loop_INDEX] = duomenys_ARRAY[시작변위 + Loop_INDEX];
         int bendras_COUNT = Skaitymas(įrašas_COUNT, 중첩깊이); if (bendras_COUNT < 0) return;
         int 읽는자리 = 0, 조건성립 = 1;
@@ -136,11 +136,11 @@ public final class apvalkalas_sintaksė {
                     명령해석기.žetonas_COUNT = 0; 쓴수 = 0; 확장오류 = false;
                     for (int Loop_INDEX = 읽는자리; Loop_INDEX < toliau_padėtis; Loop_INDEX++) {
                         int 자료종류 = 종류[중첩깊이 * 128 + Loop_INDEX];
-                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { KLAIDA("입력 전환이 겹쳤습니다"); return; } 입력쪽 = ++Loop_INDEX; } else { if (išeiga_puslapis >= 0) { KLAIDA("Išvestis 전환이 겹쳤습니다"); return; } išeiga_puslapis = ++Loop_INDEX; 출력방식 = 자료종류; } continue; }
+                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { KLAIDA("Įvesti 전환이 겹쳤습니다"); return; } 입력쪽 = ++Loop_INDEX; } else { if (išeiga_puslapis >= 0) { KLAIDA("Išvestis 전환이 겹쳤습니다"); return; } išeiga_puslapis = ++Loop_INDEX; 출력방식 = 자료종류; } continue; }
                         if (명령해석기.žetonas_COUNT == 32) { KLAIDA("인수가 너무 많습니다"); return; }
                         int argumentas_INDEX = 명령해석기.žetonas_COUNT++; 명령해석기.시작점[argumentas_INDEX] = 쓴수;
                         if (!Word_VALUE(Loop_INDEX, 중첩깊이)) return;
-                        명령해석기.길이[argumentas_INDEX] = 쓴수 - 명령해석기.시작점[argumentas_INDEX];
+                        명령해석기.ilgis[argumentas_INDEX] = 쓴수 - 명령해석기.시작점[argumentas_INDEX];
                     }
                     연결중 = 이전자리 || ryšys_Stream || 입력쪽 >= 0 || išeiga_puslapis >= 0;
                     if (연결중 && (명령해석기.같음(0, "vi") || 명령해석기.같음(0, "edit") || 명령해석기.같음(0, "load") || 명령해석기.같음(0, "gui") || 명령해석기.같음(0, "terminal") || 명령해석기.같음(0, "sh") || 명령해석기.같음(0, "source"))) { KLAIDA("대화형 명령과 Komanda 파일은 Į_I 전환이나 Stream_VALUE 연결에 쓸 numeris 없습니다"); return; }
@@ -155,7 +155,7 @@ public final class apvalkalas_sintaksė {
                         if (입출력바꿈 == 0) 셸입출력.įvesties_failas = 처리값; else 셸입출력.išvesties_failas = 처리값;
                     }
                     셸입출력.대화허용 = 중첩깊이 == 0 && 읽는자리 == 0 && toliau_padėtis == bendras_COUNT;
-                    깊이 = 중첩깊이; 명령해석기.REZULTATAS = 0; Lenta.입출력전환(1);
+                    Gylis = 중첩깊이; 명령해석기.REZULTATAS = 0; Lenta.입출력전환(1);
                     명령해석기.Komanda();
                     Lenta.Terminalas(3);
                     int 반환값 = 명령해석기.REZULTATAS, 흐름오류 = 셸입출력.triktis_VALUE;
@@ -171,8 +171,8 @@ public final class apvalkalas_sintaksė {
         }
     }
     static void Vykdyti_Failas() {
-        if (명령해석기.žetonas_COUNT != 2 || 깊이 >= 3) { 명령해석기.REZULTATAS = 2; 단말.Rašymas("사용법: sh Failas (įdėjimas_VALUE 깊이 <= 3)\n"); return; }
-        int 중첩깊이 = 깊이 + 1, 처리값 = 명령해석기.KELIAS(1); if (처리값 >= 0) 처리값 = atmintis_Failai.Atverti(0);
+        if (명령해석기.žetonas_COUNT != 2 || Gylis >= 3) { 명령해석기.REZULTATAS = 2; 단말.Rašymas("사용법: sh Failas (įdėjimas_VALUE Gylis <= 3)\n"); return; }
+        int 중첩깊이 = Gylis + 1, 처리값 = 명령해석기.KELIAS(1); if (처리값 >= 0) 처리값 = atmintis_Failai.Atverti(0);
         if (처리값 < 0) { 명령해석기.KLAIDA(처리값); return; }
         int įrašas_COUNT = 0, baitas_duomenys;
         while ((baitas_duomenys = atmintis_Failai.Skaitymas(처리값)) != 256 && baitas_duomenys >= 0 && įrašas_COUNT < 16384) scenarijus_VALUE[중첩깊이 * 16384 + įrašas_COUNT++] = baitas_duomenys;
@@ -182,6 +182,6 @@ public final class apvalkalas_sintaksė {
             int 유효길이 = baigti_pokalbį_padėtis - 읽는자리; if (유효길이 > 0 && scenarijus_VALUE[중첩깊이 * 16384 + baigti_pokalbį_padėtis - 1] == 13) 유효길이--;
             Vykdyti_komanda(scenarijus_VALUE, 중첩깊이 * 16384 + 읽는자리, 유효길이, 중첩깊이); 읽는자리 = baigti_pokalbį_padėtis + 1;
         }
-        명령해석기.REZULTATAS = Būsena_VALUE; scenarijus_baigti_pokalbį = false; 깊이 = 중첩깊이 - 1;
+        명령해석기.REZULTATAS = Būsena_VALUE; scenarijus_baigti_pokalbį = false; Gylis = 중첩깊이 - 1;
     }
 }

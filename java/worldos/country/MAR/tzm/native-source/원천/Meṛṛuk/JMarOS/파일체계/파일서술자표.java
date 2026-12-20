@@ -4,7 +4,7 @@ package Meṛṛuk.JMarOS.파일체계;
 import java.util.HashMap;
 import java.util.Map;
 
-/** 과정마다 독립적인 서술자와 공유 가능한 열린 파일 설명을 유지한다. */
+/** 과정마다 독립적인 서술자와 공유 가능한 열린 Afaylu 설명을 유지한다. */
 public final class 파일서술자표 {
     private static final int 최대서술자 = 32;
 
@@ -24,8 +24,8 @@ public final class 파일서술자표 {
         this.파일체계 = 파일체계;
     }
 
-    public int 열기(String 이름) {
-        파일체계.열린파일 열린파일 = 파일체계.열기(이름);
+    public int 열기(String isem) {
+        파일체계.열린파일 열린파일 = 파일체계.열기(isem);
         if (열린파일 == null) {
             return -2;
         }

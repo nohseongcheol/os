@@ -24,7 +24,7 @@ def بنائیں_نیٹ_ورک_48d29d6d(روٹ_راہ, 시언어번역기, مح�
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        نفاذ_کریں_حکم([محفوظ_ٹول, 'rcs', 새라이브러리] + منزل_مقصود_فائلیں)
-        새라이브러리.replace(لائبریری)
+        نئی_لائبریری=Path(임시경로)/'libnetwork.a'
+        نفاذ_کریں_حکم([محفوظ_ٹول, 'rcs', نئی_لائبریری] + منزل_مقصود_فائلیں)
+        نئی_لائبریری.replace(لائبریری)
     return لائبریری

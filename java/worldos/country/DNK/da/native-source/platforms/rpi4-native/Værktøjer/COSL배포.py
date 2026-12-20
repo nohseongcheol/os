@@ -26,7 +26,7 @@ def 점검():
             raise SystemExit('COSL distribution_VÆRDI Stop: Forrige_vare GPL fjern_VÆRDI 구현이 kilde_træ 트리에 남아 있습니다: ' + Navn)
     traditionel_VÆRDI = (To_do_rod / 'netværk_Stak/traditionel_netværk.c').read_text()
     if 'BSD-2-Clause AND BSD-4-Clause' not in traditionel_VÆRDI or 'SPDX-License-Identifier: GPL' in traditionel_VÆRDI:
-        raise SystemExit('COSL distribution_VÆRDI Stop: BSD GENET 구현·고지 bekræfte 필요')
+        raise SystemExit('COSL distribution_VÆRDI Stop: BSD GENET implementering·고지 bekræfte 필요')
     for Navn in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
         if not (lager_rod / Navn).is_file():
             raise SystemExit('COSL distribution_VÆRDI 고지 없음: ' + Navn)
@@ -35,7 +35,7 @@ def 점검():
         raise SystemExit('COSL distribution_VÆRDI Stop: 커널에 Forrige_vare GPL adgangskode_VÆRDI/SSH 심볼이 남아 있습니다. prøve_igen_VÆRDI 빌드하세요.')
     for Navn in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
         if not re.search(r'\b' + Navn + r'$', symbol_VÆRDI, re.M):
-            raise SystemExit('COSL 대체 구현 누락: ' + Navn)
+            raise SystemExit('COSL 대체 implementering 누락: ' + Navn)
     with tempfile.TemporaryDirectory(dir=str(To_do_rod / 'build')) as 임시:
         Image_VÆRDI = Path(임시) / 'kernel.img'
         subprocess.check_call(['aarch64-linux-gnu-objcopy', '-O', 'binary', str(To_do_rod / 'build/kernel.elf'), str(Image_VÆRDI)])

@@ -4,7 +4,7 @@ import java.util.ArrayList;
 /** pagpasok_list(目錄): 순서가 있는 항목의 모음. 이 판은 string_VALUE 목록을 제공한다. */
 public final class pagpasok_list {
     private final ArrayList<String> pagpasok_VALUE = new ArrayList<String>();
-    public void 더하기(String VALUE) { pagpasok_VALUE.add(VALUE); }
+    public void plus(String VALUE) { pagpasok_VALUE.add(VALUE); }
     public String 읽기(int pagkakasunud_sunod_VALUE) { return pagpasok_VALUE.get(pagkakasunud_sunod_VALUE); }
     public String REPLACE_VALUE(int pagkakasunud_sunod_VALUE, String VALUE) { return pagpasok_VALUE.set(pagkakasunud_sunod_VALUE, VALUE); }
     public String burahin_pagpasok(int pagkakasunud_sunod_VALUE) { return pagpasok_VALUE.remove(pagkakasunud_sunod_VALUE); }

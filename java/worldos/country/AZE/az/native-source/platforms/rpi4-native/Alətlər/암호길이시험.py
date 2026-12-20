@@ -14,8 +14,8 @@ Project_kök = Path(__file__).resolve().parents[1]
 
 
 def İcra_Et():
-    출력 = Project_kök / 'build/verification/password-length'
-    출력.mkdir(parents=True, exist_ok=True)
+    çıxış = Project_kök / 'build/verification/password-length'
+    çıxış.mkdir(parents=True, exist_ok=True)
     fərdi_parametrlər = Project_kök / 'build/remote/access.json'
     원래설정 = fərdi_parametrlər.read_bytes()
     hesabat_VALUE = {'passed': False, 'checks': [], 'physical_board_tested': False}
@@ -28,8 +28,8 @@ def İcra_Et():
             def yazmaq_Parametrlər(verilənlər):
                 Parametrlər_fayl.write_text(json.dumps(verilənlər, ensure_ascii=False) + '\n')
                 Parametrlər_fayl.chmod(0o600)
-            def yoxlamaq_Parametrlər(örtük, 화면):
-                yazmaq_Parametrlər({'user': 'user', 'ssh_password': örtük, 'vnc_password': 화면})
+            def yoxlamaq_Parametrlər(örtük, ekran):
+                yazmaq_Parametrlər({'user': 'user', 'ssh_password': örtük, 'vnc_password': ekran})
                 원본 = Parametrlər_fayl.read_bytes()
                 Hazırla(시험터)
                 assert Parametrlər_fayl.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def İcra_Et():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (Parametrlər_yol / 'Profil.h').stat().st_mode & 0o777 == 0o600
-            for örtük, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for örtük, ekran in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                yoxlamaq_Parametrlər(örtük, 화면)
+                yoxlamaq_Parametrlər(örtük, ekran)
             hesabat_VALUE['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for dəyişdirmək_VALUE, daxiletmə_VALUE in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,10 +61,10 @@ def İcra_Et():
             def icra_etmək_əmr(인수, LOG_yaz):
                 subprocess.run(list(map(str, 인수)), cwd=str(Project_kök), stdout=LOG_yaz,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for Ad, örtük, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for Ad, örtük, ekran in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + Ad, flush=True)
-                yoxlamaq_Parametrlər(örtük, 화면)
-                ölçü = 출력 / Ad
+                yoxlamaq_Parametrlər(örtük, ekran)
+                ölçü = çıxış / Ad
                 ölçü.mkdir(exist_ok=True)
                 with (ölçü / 'build.log').open('wb') as LOG_yaz:
                     목적들 = []
@@ -94,7 +94,7 @@ def İcra_Et():
         if not hesabat_VALUE['personal_settings_unchanged']:
             hesabat_VALUE['passed'] = False
         hesabat_VALUE['kernel_sha256'] = hashlib.sha256((Project_kök / 'build/kernel8.img').read_bytes()).hexdigest()
-        (출력 / 'report.json').write_text(json.dumps(hesabat_VALUE, ensure_ascii=False, indent=2) + '\n')
+        (çıxış / 'report.json').write_text(json.dumps(hesabat_VALUE, ensure_ascii=False, indent=2) + '\n')
     assert hesabat_VALUE['personal_settings_unchanged'], 'Personal settings unexpectedly changed'
     print(json.dumps(hesabat_VALUE, ensure_ascii=False, indent=2))
 

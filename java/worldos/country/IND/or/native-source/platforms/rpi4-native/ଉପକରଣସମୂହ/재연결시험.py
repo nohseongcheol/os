@@ -15,7 +15,7 @@ from ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ import �
 def ଚଳାନ୍ତୁ():
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('--sdk', type=Path, default=ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍.parent / 'rpi4/build/rootfs')
-    인수 = 해석기.parse_args()
+    ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ = 해석기.parse_args()
     ନିର୍ଗମ = ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍ / 'build/verification/cosl-relink'
     ନିର୍ଗମ.mkdir(parents=True, exist_ok=True)
     ରିପୋର୍ଟ_ମୂଲ୍ୟ = {'passed': False, 'physical_board_tested': False, 'checks': [],
@@ -41,7 +41,7 @@ def ଚଳାନ୍ତୁ():
             ଅବସ୍ଥାନ = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
             assert ମୂଳ_ପାଠ.count(ଅବସ୍ଥାନ) == 1
             번역기.write_text(ମୂଳ_ପାଠ.replace(ଅବସ୍ଥାନ, ଅବସ୍ଥାନ + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
-            재연결('modified-tinycc.log', ['--tinycc', '--sdk', str(인수.sdk.resolve()),
+            재연결('modified-tinycc.log', ['--tinycc', '--sdk', str(ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.sdk.resolve()),
                                          '--libassh-archive', 'build/relinked/libassh.a'])
             ଚିତ୍ର_ମୂଲ୍ୟ = ଉତ୍ସ / 'build/relinked/kernel8.img'
             ରିପୋର୍ଟ_ମୂଲ୍ୟ['modified_kernel_sha256'] = hashlib.sha256(ଚିତ୍ର_ମୂଲ୍ୟ.read_bytes()).hexdigest()

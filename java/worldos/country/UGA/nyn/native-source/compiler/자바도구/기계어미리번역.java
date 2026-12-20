@@ -97,8 +97,8 @@ public final class 기계어미리번역 {
             Map<String, byte[]> 결과 = new LinkedHashMap<>();
             int 개수 = 읽개.두바이트();
             for (int 순번 = 0; 순번 < 개수; 순번++) {
-                String 속성이름 = 문자(읽개.두바이트()); byte[] 값 = 읽개.읽기(읽개.네바이트());
-                if (결과.put(속성이름, 값) != null) throw new 번역오류("겹친 속성: " + 속성이름);
+                String 속성이름 = 문자(읽개.두바이트()); byte[] Omuhendo = 읽개.읽기(읽개.네바이트());
+                if (결과.put(속성이름, Omuhendo) != null) throw new 번역오류("겹친 속성: " + 속성이름);
             }
             return 결과;
         }
@@ -173,7 +173,7 @@ public final class 기계어미리번역 {
             }
         }
     }
-    String 문자열기호(String 글) { return 문자열들.computeIfAbsent(글, 값 -> "j_text_" + 문자열들.size()); }
+    String 문자열기호(String 글) { return 문자열들.computeIfAbsent(글, Omuhendo -> "j_text_" + 문자열들.size()); }
     String 상수표현(클래스자료 자료, int 번호) {
         if (번호 < 1 || 번호 >= 자료.상수종류.length) throw new 번역오류("상수 번호 범위 오류");
         if (자료.상수종류[번호] == 3) return "(word)(uint32_t)(" + 자료.상수값[번호] + ")";
@@ -221,7 +221,7 @@ public final class 기계어미리번역 {
             else if (명령 >= 89 && 명령 <= 95) {
                 int[] 개수들 = {1,2,3,2,3,4,2}; String[] 순서들 = {"aa","aba","acba","baba","bacba","badcba","ab"};
                 for (int 순번 = 0; 순번 < 개수들[명령 - 89]; 순번++) 출력.add("abcd".charAt(순번) + " = POP();");
-                for (char 값 : 순서들[명령 - 89].toCharArray()) 출력.add("PUSH(" + 값 + ");");
+                for (char Omuhendo : 순서들[명령 - 89].toCharArray()) 출력.add("PUSH(" + Omuhendo + ");");
             } else if (명령 == 96 || 명령 == 100 || 명령 == 104 || 명령 == 126 || 명령 == 128 || 명령 == 130) {
                 String 연산 = 명령 == 96 ? "+" : 명령 == 100 ? "-" : 명령 == 104 ? "*" : 명령 == 126 ? "&" : 명령 == 128 ? "|" : "^";
                 출력.add("b = POP(); a = POP(); PUSH((uint32_t)a " + 연산 + " (uint32_t)b);");
@@ -244,13 +244,13 @@ public final class 기계어미리번역 {
                 if (명령 == 170) {
                     int 아래 = 명령자료.네바이트(), 위 = 명령자료.네바이트(); long 개수 = (long)위 - 아래 + 1;
                     if (개수 < 1 || 개수 > (명령자료.자료.length - 명령자료.위치) / 4) throw new 번역오류("switch 범위 오류");
-                    for (long 값 = 아래; 값 <= 위; 값++) 분기넣기(출력, 분기들, 위치, 명령자료.네바이트(), "(int32_t)a == (" + 값 + ")");
+                    for (long Omuhendo = 아래; Omuhendo <= 위; Omuhendo++) 분기넣기(출력, 분기들, 위치, 명령자료.네바이트(), "(int32_t)a == (" + Omuhendo + ")");
                 } else {
                     int 개수 = 명령자료.네바이트(), 앞값 = 0;
                     if (개수 < 0 || 개수 > (명령자료.자료.length - 명령자료.위치) / 8) throw new 번역오류("switch 크기 오류");
                     for (int 순번 = 0; 순번 < 개수; 순번++) {
-                        int 값 = 명령자료.네바이트(); if (순번 > 0 && 값 <= 앞값) throw new 번역오류("switch 순서 오류"); 앞값 = 값;
-                        분기넣기(출력, 분기들, 위치, 명령자료.네바이트(), "(int32_t)a == (" + 값 + ")");
+                        int Omuhendo = 명령자료.네바이트(); if (순번 > 0 && Omuhendo <= 앞값) throw new 번역오류("switch 순서 오류"); 앞값 = Omuhendo;
+                        분기넣기(출력, 분기들, 위치, 명령자료.네바이트(), "(int32_t)a == (" + Omuhendo + ")");
                     }
                 }
                 분기넣기(출력, 분기들, 위치, 기본, null);
@@ -318,8 +318,8 @@ public final class 기계어미리번역 {
         }
         for (Map.Entry<함수참조, 멤버자료> 항목 : 필드들.entrySet()) {
             함수참조 참조 = 항목.getKey(); byte[] 상수 = 항목.getValue().속성.get("ConstantValue");
-            String 값 = 상수 == null ? "0" : 상수표현(클래스들.get(참조.소유), new 자료읽개(상수).두바이트());
-            필드선언들.add("static word " + 기호("field", 참조.부분들()) + " = " + 값 + ";");
+            String Omuhendo = 상수 == null ? "0" : 상수표현(클래스들.get(참조.소유), new 자료읽개(상수).두바이트());
+            필드선언들.add("static word " + 기호("field", 참조.부분들()) + " = " + Omuhendo + ";");
         }
         for (String 이름 : 클래스들.keySet()) {
             String 초기화 = 기호("init", 이름), 상태 = 기호("state", 이름);
@@ -423,8 +423,8 @@ public final class 기계어미리번역 {
                 if (명령 == 170) { 아래 = 명령자료.네바이트(); int 위 = 명령자료.네바이트(); long 길이 = (long)위 - 아래 + 1; if (길이 < 1 || 길이 > (명령자료.자료.length - 명령자료.위치) / 4) throw new 번역오류("switch 범위 오류"); 개수 = (int)길이; }
                 else { 개수 = 명령자료.네바이트(); if (개수 < 0 || 개수 > (명령자료.자료.length - 명령자료.위치) / 8) throw new 번역오류("switch 크기 오류"); }
                 for (int 순번 = 0; 순번 < 개수; 순번++) {
-                    int 값 = 명령 == 170 ? 아래 + 순번 : 명령자료.네바이트(), 목적 = 위치 + 명령자료.네바이트(); 분기들.add(목적);
-                    Collections.addAll(줄,"cmpl $" + 값 + ", %eax","je " + 표식 + "_b" + 목적);
+                    int Omuhendo = 명령 == 170 ? 아래 + 순번 : 명령자료.네바이트(), 목적 = 위치 + 명령자료.네바이트(); 분기들.add(목적);
+                    Collections.addAll(줄,"cmpl $" + Omuhendo + ", %eax","je " + 표식 + "_b" + 목적);
                 }
                 줄.add("jmp " + 표식 + "_b" + 기본);
             } else if (명령 == 172 || 명령 == 176 || 명령 == 177) {
@@ -476,8 +476,8 @@ public final class 기계어미리번역 {
             함수참조 초기화참조 = new 함수참조(자료.이름,"<clinit>","()V"); if (함수들.containsKey(초기화참조)) 줄.add("call " + 기호("method",초기화참조.부분들()));
             Collections.addAll(줄,"movl $2, " + 상태,초기화 + "_done:","ret");
             for (멤버자료 필드 : 자료.필드) {
-                byte[] 상수 = 필드.속성.get("ConstantValue"); String 값 = 상수 == null ? "0" : 엑스상수(자료,new 자료읽개(상수).두바이트());
-                Collections.addAll(줄,".data",".balign 4",기호("field",자료.이름,필드.이름,필드.서술) + ": .long " + 값);
+                byte[] 상수 = 필드.속성.get("ConstantValue"); String Omuhendo = 상수 == null ? "0" : 엑스상수(자료,new 자료읽개(상수).두바이트());
+                Collections.addAll(줄,".data",".balign 4",기호("field",자료.이름,필드.이름,필드.서술) + ": .long " + Omuhendo);
             }
             for (멤버자료 함수 : 자료.함수) if (!함수.이름.equals("<init>")) 줄.add(엑스함수본문(new 함수참조(자료.이름,함수.이름,함수.서술),함수,기계표,대상));
         }
@@ -536,7 +536,7 @@ public final class 기계어미리번역 {
             List<String> 기호자료 = new ArrayList<>(), 원문자료 = new ArrayList<>();
             for (함수참조 참조 : 변환.함수들.keySet()) 기호자료.add(자료문자열(기호("method",참조.부분들())) + ":" + 자료문자열(참조.소유 + "." + 참조.이름 + 참조.서술));
             for (Path 입력 : 입력들) {
-                byte[] 해시 = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder 글 = new StringBuilder(); for (byte 값 : 해시) 글.append(String.format(Locale.ROOT,"%02x",값 & 255));
+                byte[] 해시 = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder 글 = new StringBuilder(); for (byte Omuhendo : 해시) 글.append(String.format(Locale.ROOT,"%02x",Omuhendo & 255));
                 원문자료.add(자료문자열(입력.toAbsolutePath().toString()) + ":" + 자료문자열(글.toString()));
             }
             Files.writeString(Paths.get(출력 + ".json"),"{\"target\":" + 자료문자열(대상) + ",\"entry\":" + 자료문자열(진입점) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",기호자료) + "},\"sources\":{" + String.join(",",원문자료) + "}}\n",StandardCharsets.UTF_8);
@@ -549,8 +549,8 @@ public final class 기계어미리번역 {
             String 진입점 = null, 대상 = "kernel", 엑스대상 = null; Path 출력경로 = null; int 낱말수 = 262144; boolean 범용표기 = false;
             List<String> 내보냄 = new ArrayList<>(); List<Path> 경로들 = new ArrayList<>();
             for (int 순번 = 0; 순번 < 인수.length; 순번++) {
-                String 값 = 인수[순번];
-                switch (값) {
+                String Omuhendo = 인수[순번];
+                switch (Omuhendo) {
                     case "--target": 엑스대상 = 인수[++순번]; break;
                     case "--help": case "-h": System.out.println("사용법: --entry 클래스.함수 -o 출력 [--target linux|kernel|user] [--profile kernel|user] [--export 기호=클래스.함수] 클래스파일 또는 Java원문"); return;
                     case "--entry": 진입점 = 인수[++순번]; break;
@@ -559,7 +559,7 @@ public final class 기계어미리번역 {
                     case "--export": 내보냄.add(인수[++순번]); break;
                     case "-o": 출력경로 = Paths.get(인수[++순번]); break;
                     case "--ucn": 범용표기 = true; break;
-                    default: if (값.startsWith("-")) throw new 번역오류("알 수 없는 옵션: " + 값); 경로들.add(Paths.get(값));
+                    default: if (Omuhendo.startsWith("-")) throw new 번역오류("알 수 없는 옵션: " + Omuhendo); 경로들.add(Paths.get(Omuhendo));
                 }
             }
             if (진입점 == null || 출력경로 == null || 경로들.isEmpty()) throw new 번역오류("--entry, -o, 클래스 파일이 필요합니다");

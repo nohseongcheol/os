@@ -9,7 +9,7 @@ static char запис_Клас[256];
 static unsigned 두바이트읽기(unsigned чинний_посада) { return Архів[чинний_посада] | Архів[чинний_посада+1] << 8; }
 static uint32_t 네바이트읽기(unsigned чинний_посада) { return 두바이트읽기(чинний_посада) | (uint32_t)두바이트읽기(чинний_посада+2) << 16; }
 static int кліп(unsigned чинний_посада, unsigned 개수, unsigned 한도) { return чинний_посада <= 한도 && 개수 <= 한도-чинний_посада; }
-static size_t 길이(const char *рядок_дані) { size_t 개수=0; while(рядок_дані[개수]) 개수++; return 개수; }
+static size_t довжина_або_відстань(const char *рядок_дані) { size_t 개수=0; while(рядок_дані[개수]) 개수++; return 개수; }
 static int 같음(const unsigned char *첫째값, const unsigned char *둘째값, unsigned 개수) { for(unsigned 순번=0;순번<개수;순번++)if(첫째값[순번]!=둘째값[순번])return 0;return 1; }
 static int Файл_завершити_виклик(void *미사용값) { (void)미사용값; return -1; }
 static int атрибут_дані(const char *рядок_введення,unsigned 사용량,int *진입점있음) {
@@ -45,7 +45,7 @@ static int елемент(unsigned чинний_посада, unsigned char *К�
     return випуск_змінювати_розмір;
 }
 int 꾸러미읽기(const char *Назва, unsigned char *КР_дані, unsigned буфер_ресурс) {
-    if(!항목들)return -2;unsigned 개수=길이(Назва),чинний_посада=중앙목록;
+    if(!항목들)return -2;unsigned 개수=довжина_або_відстань(Назва),чинний_посада=중앙목록;
     for(unsigned 순번=0;순번<항목들;순번++) {
         unsigned 이름길이=두바이트읽기(чинний_посада+28);
         if(이름길이==개수 && 같음(Архів+чинний_посада+46,(const unsigned char*)Назва,개수))return елемент(чинний_посада,КР_дані,буфер_ресурс);
@@ -94,3 +94,7 @@ int 꾸러미열기(const char *Файл_запис_ім_я) {
     int результат=атрибут_дані(논리크기,사용량,&진입점있음);if(результат)return результат;
     return 진입점있음?0:-8;
 }
+
+extern __typeof__(꾸러미열기) jar_open __attribute__((alias("꾸러미열기")));
+extern __typeof__(꾸러미읽기) jar_read __attribute__((alias("꾸러미읽기")));
+extern __typeof__(꾸러미진입클래스) jar_main __attribute__((alias("꾸러미진입클래스")));

@@ -44,7 +44,7 @@ public class 그래픽입력시험 {
         if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 화면 없음");
         SwingUtilities.invokeAndWait(() -> {
             fensetere = new JFrame("QEMU 키보드·마우스 시험");
-            JButton konopo = new JButton("한글 화면 · 이 단추를 누르고 K를 입력");
+            JButton konopo = new JButton("한글 화면 · 이 단추를 누르고 K를 Tsenya");
             konopo.addActionListener(tiragalo -> { 누름 = true; netefatsa(); });
             fensetere.getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
                     .put(KeyStroke.getKeyStroke('k'), "키시험");
@@ -59,9 +59,9 @@ public class 그래픽입력시험 {
             fensetere.setVisible(true);
             fensetere.toFront();
             Timer Baakanya = new Timer(750, tiragalo -> {
-                Point 위치 = konopo.getLocationOnScreen();
-                System.out.println("JKOROS_GUI_READY " + (위치.x + konopo.getWidth() / 2)
-                        + " " + (위치.y + konopo.getHeight() / 2));
+                Point felo = konopo.getLocationOnScreen();
+                System.out.println("JKOROS_GUI_READY " + (felo.x + konopo.getWidth() / 2)
+                        + " " + (felo.y + konopo.getHeight() / 2));
             });
             Baakanya.setRepeats(false);
             Baakanya.start();

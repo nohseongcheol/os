@@ -51,10 +51,10 @@ public final class 파일서술자관리 {
     // C 경로는 NUL 끝 paete_boleng 문자열이다. 루트의 한 이름만 지원한다.
     static int 경로읽기(int atrese) {
         if (!실행관리.setsopolwa(atrese, 1)) return -14;
-        int 위치 = sedirišwa_boleng.기억읽기(atrese) == '/' ? 1 : 0;
+        int Boemo = sedirišwa_boleng.기억읽기(atrese) == '/' ? 1 : 0;
         for (int botelele_boleng = 0; botelele_boleng < 64; botelele_boleng++) {
-            if (!실행관리.setsopolwa(atrese + 위치 + botelele_boleng, 1)) return -14;
-            int boleng = sedirišwa_boleng.기억읽기(atrese + 위치 + botelele_boleng);
+            if (!실행관리.setsopolwa(atrese + Boemo + botelele_boleng, 1)) return -14;
+            int boleng = sedirišwa_boleng.기억읽기(atrese + Boemo + botelele_boleng);
             tsela_leina[botelele_boleng] = boleng;
             if (boleng == 0) return botelele_boleng == 0 ? -2 : (memori_tshepedišo_ya_difaele.lekola_leina(tsela_leina, botelele_boleng) ? botelele_boleng : -22);
             if (boleng == '/') return -20;
@@ -105,10 +105,10 @@ public final class 파일서술자관리 {
             }
             return 받은수;
         }
-        int Faele = nepo[기술], 위치 = 파일위치[기술];
-        if (위치 >= memori_tshepedišo_ya_difaele.bogolo_Lenaneo[Faele]) return 0;
-        if (botelele_boleng > memori_tshepedišo_ya_difaele.bogolo_Lenaneo[Faele] - 위치) botelele_boleng = memori_tshepedišo_ya_difaele.bogolo_Lenaneo[Faele] - 위치;
-        int 원본주소 = sedirišwa_boleng.faele_memori() + Faele * memori_tshepedišo_ya_difaele.최대크기 + 위치;
+        int Faele = nepo[기술], Boemo = 파일위치[기술];
+        if (Boemo >= memori_tshepedišo_ya_difaele.bogolo_Lenaneo[Faele]) return 0;
+        if (botelele_boleng > memori_tshepedišo_ya_difaele.bogolo_Lenaneo[Faele] - Boemo) botelele_boleng = memori_tshepedišo_ya_difaele.bogolo_Lenaneo[Faele] - Boemo;
+        int 원본주소 = sedirišwa_boleng.faele_memori() + Faele * memori_tshepedišo_ya_difaele.최대크기 + Boemo;
         for (int lokela = 0; lokela < botelele_boleng; lokela++) sedirišwa_boleng.ngwala_memori(data_atrese + lokela, sedirišwa_boleng.기억읽기(원본주소 + lokela));
         파일위치[기술] += botelele_boleng;
         return botelele_boleng;
@@ -129,14 +129,14 @@ public final class 파일서술자관리 {
             return botelele_boleng;
         }
         int Faele = nepo[기술], Bogolo = memori_tshepedišo_ya_difaele.bogolo_Lenaneo[Faele];
-        int 위치 = (bula_Dipeakanyo[기술] & 이어쓰기) != 0 ? Bogolo : 파일위치[기술];
-        if (위치 >= memori_tshepedišo_ya_difaele.최대크기) return -27;
-        if (botelele_boleng > memori_tshepedišo_ya_difaele.최대크기 - 위치) botelele_boleng = memori_tshepedišo_ya_difaele.최대크기 - 위치;
+        int Boemo = (bula_Dipeakanyo[기술] & 이어쓰기) != 0 ? Bogolo : 파일위치[기술];
+        if (Boemo >= memori_tshepedišo_ya_difaele.최대크기) return -27;
+        if (botelele_boleng > memori_tshepedišo_ya_difaele.최대크기 - Boemo) botelele_boleng = memori_tshepedišo_ya_difaele.최대크기 - Boemo;
         int boyo_atrese = sedirišwa_boleng.faele_memori() + Faele * memori_tshepedišo_ya_difaele.최대크기;
-        for (int lokela = Bogolo; lokela < 위치; lokela++) sedirišwa_boleng.ngwala_memori(boyo_atrese + lokela, 0);
-        for (int lokela = 0; lokela < botelele_boleng; lokela++) sedirišwa_boleng.ngwala_memori(boyo_atrese + 위치 + lokela, sedirišwa_boleng.기억읽기(data_atrese + lokela));
-        파일위치[기술] = 위치 + botelele_boleng;
-        if (위치 + botelele_boleng > Bogolo) memori_tshepedišo_ya_difaele.bogolo_Lenaneo[Faele] = 위치 + botelele_boleng;
+        for (int lokela = Bogolo; lokela < Boemo; lokela++) sedirišwa_boleng.ngwala_memori(boyo_atrese + lokela, 0);
+        for (int lokela = 0; lokela < botelele_boleng; lokela++) sedirišwa_boleng.ngwala_memori(boyo_atrese + Boemo + lokela, sedirišwa_boleng.기억읽기(data_atrese + lokela));
+        파일위치[기술] = Boemo + botelele_boleng;
+        if (Boemo + botelele_boleng > Bogolo) memori_tshepedišo_ya_difaele.bogolo_Lenaneo[Faele] = Boemo + botelele_boleng;
         return botelele_boleng;
     }
     static int nyaka_faele(int 서술자, int E_Šetšego_boleng, int 기준) {

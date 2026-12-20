@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_kelma	functional-proposal
+test_언어	test_Lingwa	functional-proposal
 가닥	fil_VALUE	functional-proposal
 가닥객체	fil_oġġett	functional-proposal
 가닥대상	fil_mira	functional-proposal
@@ -64,6 +66,7 @@ original	localized	status
 경로이름	mogħdija_isem	functional-proposal
 경로인수	mogħdija_argument	functional-proposal
 경로확인	vvalida_mogħdija	functional-proposal
+계속	Kompli	functional-proposal
 계승	fattur_2474c4d7	functional-proposal
 계층	saff_VALUE	functional-proposal
 고객	klijent_VALUE	functional-proposal
@@ -182,6 +185,7 @@ original	localized	status
 길이주소	tul_ADDRESS	functional-proposal
 길이포인터	tul_pointer	functional-proposal
 깃발	mmarka_VALUE	functional-proposal
+까닭	kaġun	functional-proposal
 꺼내기	POP_VALUE	functional-proposal
 꼬리	tarf_VALUE	functional-proposal
 꼬리표들	Tags_Lista	functional-proposal
@@ -197,7 +201,9 @@ original	localized	status
 끝점	ttermina_punt	functional-proposal
 끝주소	ttermina_ADDRESS	functional-proposal
 끼워넣기	daħħal	functional-proposal
+나누기	sinjal_diviżjoni_grassett	functional-proposal
 나눔	diviżjoni_miżura	functional-proposal
+나라	pajjiż	functional-proposal
 내려받기	niżżel	functional-proposal
 내보낼함수	esporta_metodu	functional-proposal
 내부값	lokali	functional-proposal
@@ -207,9 +213,11 @@ original	localized	status
 내용자료	payload_data	functional-proposal
 넘침	overflow_VALUE	functional-proposal
 넘침여부	overflow	functional-proposal
+넷째	ir_raba	functional-proposal
 누르기	klikkja_buttuna	functional-proposal
 다리	pont_VALUE	functional-proposal
 다리형	pont_TYPE	functional-proposal
+다섯째	il_ħames	functional-proposal
 다음	Li_Jmiss_element	functional-proposal
 다음가닥	Li_Jmiss_fil	functional-proposal
 다음과정	Li_Jmiss_Proċess	functional-proposal
@@ -236,6 +244,8 @@ original	localized	status
 대화	interattiv_sessjoni	functional-proposal
 대화허용	ppermetti_interattiv	functional-proposal
 대화형	interattiv	functional-proposal
+더하기	sinjal_plus_grassett	functional-proposal
+덧셈	żied	functional-proposal
 도구	Għodod	functional-proposal
 도구글자	għodda_karattru	functional-proposal
 도구닫기	għodda_agħlaq	functional-proposal
@@ -263,6 +273,8 @@ original	localized	status
 되돌림변경	erġa_lura_Bidliet	functional-proposal
 되돌림자료	erġa_lura_data	functional-proposal
 되돌림저장	punt_ta_kontroll	functional-proposal
+둘	tnejn	functional-proposal
+둘째	it_tieni	functional-proposal
 둘째값	SECOND_VALUE	functional-proposal
 둘째글자	SECOND_karattru	functional-proposal
 둘째사건	SECOND_avveniment	functional-proposal
@@ -377,6 +389,7 @@ original	localized	status
 문자자료	karattru_bafer	functional-proposal
 문자화면	karattru_wera	functional-proposal
 문장	struzzjoni_VALUE	functional-proposal
+밀리초	millisekonda	functional-proposal
 밀어올리기	skrollja	functional-proposal
 밑	BASE_VALUE	functional-proposal
 바꾸기	REPLACE_VALUE	functional-proposal
@@ -409,6 +422,7 @@ original	localized	status
 받음	aċċetta_konnessjoni	functional-proposal
 방송	xandira_VALUE	functional-proposal
 방식	metodu_MODE	functional-proposal
+방향	direzzjoni	functional-proposal
 배열	ARRAY_VALUE	functional-proposal
 배열길이	ARRAY_tul	functional-proposal
 배열만들기	alloka_ARRAY	functional-proposal
@@ -508,6 +522,7 @@ original	localized	status
 빌드	bena_sistema	functional-proposal
 빌드경로	bena_mogħdija	functional-proposal
 빌드하기	bena	functional-proposal
+빼기	sinjal_minus_grassett	functional-proposal
 뿌리	għerq_VALUE	functional-proposal
 뿌리주소	għerq_ADDRESS	functional-proposal
 사건	avveniment	functional-proposal
@@ -577,6 +592,7 @@ original	localized	status
 상태열	stat_kju	functional-proposal
 상태포트	stat_port	functional-proposal
 상호통신망등록	i_rreġistra_IP	functional-proposal
+색	kulur	functional-proposal
 색인	LOOKUP_INDEX	functional-proposal
 생성	iġġenera	functional-proposal
 서버	server_VALUE	functional-proposal
@@ -586,6 +602,7 @@ original	localized	status
 선택	għażla_VALUE	functional-proposal
 선택기	selettur_a916db4e	functional-proposal
 선택사항	Għażliet	functional-proposal
+설명	Deskrizzjoni	functional-proposal
 설정	Settings	functional-proposal
 설정값	Settings_VALUE	functional-proposal
 설정경로	Settings_mogħdija	functional-proposal
@@ -596,9 +613,11 @@ original	localized	status
 설정확인	vverifika_Settings	functional-proposal
 설치	installa_VALUE	functional-proposal
 설치경로	installazzjoni_mogħdija	functional-proposal
+성공	suċċess	functional-proposal
 세로	Vertikali_pożizzjoni	functional-proposal
 세로이동	Vertikali	functional-proposal
 셈통	kontatur_VALUE	functional-proposal
+셋째	it_tilet	functional-proposal
 셸	shell	functional-proposal
 셸과터미널	shell_AND_Terminal	functional-proposal
 셸도구	shell_Għodod	functional-proposal
@@ -613,6 +632,7 @@ original	localized	status
 소유	propjetarju_VALUE	functional-proposal
 소유자	propjetarju_oġġett	functional-proposal
 소유종	propjetarju	functional-proposal
+속도	veloċità	functional-proposal
 속성	attribut_VALUE	functional-proposal
 속성값	attribut_data	functional-proposal
 속성수	attribut_COUNT	functional-proposal
@@ -737,6 +757,7 @@ original	localized	status
 영상	IMAGE_VALUE	functional-proposal
 영상끝	IMAGE_ttermina_ADDRESS	functional-proposal
 영상만들기	ħalaq_IMAGE	functional-proposal
+예제	eżempju	functional-proposal
 오류	żball	functional-proposal
 오류값	kodiċi_tal_iżball	functional-proposal
 오류수	żball_COUNT	functional-proposal
@@ -750,6 +771,7 @@ original	localized	status
 완충공간	bafer_Ħażna	functional-proposal
 완충크기	bafer_daqqas	functional-proposal
 왼	LEFT_VALUE	functional-proposal
+왼쪽	xellug	functional-proposal
 요소	element_VALUE	functional-proposal
 요약	sommarju_VALUE	functional-proposal
 우편자료	kaxxa_tal_ittri_data	functional-proposal
@@ -870,6 +892,7 @@ original	localized	status
 자리	pożizzjoni_INDEX	functional-proposal
 자리값	INDEX_VALUE	functional-proposal
 자릿값	ċifra	functional-proposal
+자바	Java	functional-proposal
 자식	tfal_VALUE	functional-proposal
 자식공간	tfal_SPACE	functional-proposal
 자식식별자	tfal_identifikatur	functional-proposal
@@ -936,6 +959,7 @@ original	localized	status
 접근	aċċess_entrata	functional-proposal
 접근값	aċċess_VALUE	functional-proposal
 접근권한	permessi	functional-proposal
+접두	Prefiss	functional-proposal
 접면수	interface_COUNT	functional-proposal
 접속	konnessjoni_e05f319b	functional-proposal
 접속설정	Profil	functional-proposal
@@ -1080,10 +1104,12 @@ original	localized	status
 처리	Proċess_VALUE_entrata	functional-proposal
 처리방식	Proċess_MODE	functional-proposal
 첨자	subscript_VALUE	functional-proposal
+첫째	l_ewwel	functional-proposal
 체계	sistema_operattiva_VALUE	functional-proposal
 체계도구	sistema_għodda	functional-proposal
 체계이름	sistema_isem	functional-proposal
 체계조회	query_sistema	functional-proposal
+초	sekonda	functional-proposal
 초기화	inizjala	functional-proposal
 초점	Fokus	functional-proposal
 초점요소	Ffokata	functional-proposal
@@ -1161,6 +1187,7 @@ original	localized	status
 통과수	għadda_COUNT	functional-proposal
 통로	Kanal_entrata	functional-proposal
 통로번호	Kanal	functional-proposal
+통신	komunikazzjoni	functional-proposal
 통신기억	netwerk_Memorja	functional-proposal
 통신다리	netwerk_pont	functional-proposal
 통신다리항목	netwerk_pont_entrata	functional-proposal
@@ -1244,6 +1271,7 @@ original	localized	status
 파일호출	fajl_Telefonati	functional-proposal
 파일흐름호출	fajl_Stream_CALL	functional-proposal
 판	verżjoni_VALUE	functional-proposal
+판번호	Verżjoni	functional-proposal
 판이름	verżjoni_isem	functional-proposal
 패턴	disinn_VALUE	functional-proposal
 편집	editja_VALUE	functional-proposal
@@ -1292,6 +1320,8 @@ original	localized	status
 필드상수	qasam_valur_fiss	functional-proposal
 필드수	qasam_COUNT	functional-proposal
 필드이름	isem_il_qasam	functional-proposal
+하나	wieħed	functional-proposal
+하드웨어	ħardwer	functional-proposal
 한국	Malta	functional-proposal
 한국어	Malti	functional-proposal
 할당	alloka_Ħażna	functional-proposal

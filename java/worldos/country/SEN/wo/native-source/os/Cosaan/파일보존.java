@@ -70,9 +70,9 @@ public final class 파일보존 {
             문자단말.biir("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         Dencukaay_toftal_jokkalóo.사용가능 = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { 문자단말.biir("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int 첫째 = 보존본검사(0), ňaareel = 보존본검사(1);
+        if (첫째 < 0 && ňaareel < 0) { 문자단말.biir("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = 첫째 >= ňaareel ? 0 : 1; 세대번호 = 첫째 >= ňaareel ? 첫째 : ňaareel;
         if (Yab(현재보존본) < 0) {
             문자단말.biir("STORE read failed; halted to preserve files\n"); toftal_xëyma.정지();
         }
@@ -81,7 +81,7 @@ public final class 파일보존 {
     static int lëkkale() {
         if (!Dencukaay_toftal_jokkalóo.사용가능) return -19;
         if (세대번호 == 2147483647) return -75;
-        int 다음 = 현재보존본 == 0 ? 1 : 0, Door_dog = 1 + 다음 * 259;
+        int Bi_ci_topp = 현재보존본 == 0 ? 1 : 0, Door_dog = 1 + Bi_ci_topp * 259;
         // 새 본문보다 먼저 이전 commit을 무효화하고 toftal_xëyma 캐시를 비운다.
         efaase_mbir();
         if (Dencukaay_toftal_jokkalóo.biir(Door_dog) < 0 || Dencukaay_toftal_jokkalóo.밀어쓰기() < 0) return -5;
@@ -110,7 +110,7 @@ public final class 파일보존 {
         Dencukaay_toftal_jokkalóo.biir_lëmm_xëyma(4, 세대번호 + 1); Dencukaay_toftal_jokkalóo.biir_lëmm_xëyma(8, caabiy_teqale_bi_bara_denc);
         Dencukaay_toftal_jokkalóo.biir_lëmm_xëyma(12, (세대번호 + 1) ^ caabiy_teqale_bi_bara_denc ^ 0x4a4b534e);
         if (Dencukaay_toftal_jokkalóo.biir(Door_dog) < 0 || Dencukaay_toftal_jokkalóo.밀어쓰기() < 0) return -5;
-        현재보존본 = 다음; 세대번호++;
+        현재보존본 = Bi_ci_topp; 세대번호++;
         return 0;
     }
 }

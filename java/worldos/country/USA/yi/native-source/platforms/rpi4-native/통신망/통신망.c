@@ -30,7 +30,7 @@ typedef struct {
     struct tcp_pcb *연결제어;
     struct udp_pcb *전문제어;
     unsigned 맨앞, 항목수;
-    unsigned char 자료[4096];
+    unsigned char דאַטן[4096];
     unsigned 길이목록[4], 접속번호들[4], 상대창구번호;
     uint32_t 주소목록[4], 상대주소;
 } 통신끝점;
@@ -77,10 +77,10 @@ void 통신망준비(void) {
 static err_t 수신됨(void *부가인수, struct tcp_pcb *통신제어블록, struct pbuf *자료위치, err_t טעות) {
     통신끝점 *문자열값 = 부가인수; (void)통신제어블록; (void)טעות;
     if (!자료위치) { 문자열값->파일끝 = 1; return ERR_OK; }
-    if (자료위치->tot_len > sizeof(문자열값->자료) - 문자열값->항목수) return ERR_MEM;
-    unsigned 현재위치 = (문자열값->맨앞 + 문자열값->항목수) % sizeof(문자열값->자료);
+    if (자료위치->tot_len > sizeof(문자열값->דאַטן) - 문자열값->항목수) return ERR_MEM;
+    unsigned 현재위치 = (문자열값->맨앞 + 문자열값->항목수) % sizeof(문자열값->דאַטן);
     for (struct pbuf *다음위치 = 자료위치; 다음위치; 다음위치 = 다음위치->next) for (unsigned 순번 = 0; 순번 < 다음위치->len; 순번++) {
-        문자열값->자료[현재위치] = ((unsigned char *)다음위치->payload)[순번]; 현재위치 = (현재위치 + 1) % sizeof(문자열값->자료);
+        문자열값->דאַטן[현재위치] = ((unsigned char *)다음위치->payload)[순번]; 현재위치 = (현재위치 + 1) % sizeof(문자열값->דאַטן);
     }
     문자열값->항목수 += 자료위치->tot_len; pbuf_free(자료위치); return ERR_OK;
 }
@@ -100,7 +100,7 @@ static void 전문(void *부가인수, struct udp_pcb *통신제어블록, struc
     통신끝점 *문자열값 = 부가인수; (void)통신제어블록;
     if (문자열값->항목수 < 4 && 자료위치->tot_len <= 512) {
         unsigned 자리 = (문자열값->맨앞 + 문자열값->항목수) % 4;
-        pbuf_copy_partial(자료위치, 문자열값->자료 + 자리 * 512, 자료위치->tot_len, 0);
+        pbuf_copy_partial(자료위치, 문자열값->דאַטן + 자리 * 512, 자료위치->tot_len, 0);
         문자열값->길이목록[자리] = 자료위치->tot_len; 문자열값->접속번호들[자리] = 접속번호;
         문자열값->주소목록[자리] = lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(주소))); 문자열값->항목수++;
     }
@@ -143,32 +143,32 @@ int 망연결받기(int 파일기술자) {
     for (int 순번 = 0; 순번 < 32; 순번++) if (통신끝점들[순번].유형 == 1 && 통신끝점들[순번].대기중 == 파일기술자) { 통신끝점들[순번].대기중 = -1; return 순번; }
     return -11;
 }
-int 통신읽기(int 파일기술자, void *자료, unsigned 개수) {
+int 통신읽기(int 파일기술자, void *דאַטן, unsigned 개수) {
     통신끝점 *문자열값 = 얻기(파일기술자); if (!문자열값 || 문자열값->유형 != 1) return -9;
     if (!개수) return 0; if (!문자열값->항목수) return 문자열값->טעות ? 문자열값->טעות : 문자열값->파일끝 ? 0 : -11;
     if (개수 > 문자열값->항목수) 개수 = 문자열값->항목수;
-    for (unsigned 순번 = 0; 순번 < 개수; 순번++) { ((unsigned char *)자료)[순번] = 문자열값->자료[문자열값->맨앞]; 문자열값->맨앞 = (문자열값->맨앞 + 1) % sizeof(문자열값->자료); }
+    for (unsigned 순번 = 0; 순번 < 개수; 순번++) { ((unsigned char *)דאַטן)[순번] = 문자열값->דאַטן[문자열값->맨앞]; 문자열값->맨앞 = (문자열값->맨앞 + 1) % sizeof(문자열값->דאַטן); }
     문자열값->항목수 -= 개수; if (문자열값->연결제어) tcp_recved(문자열값->연결제어, 개수); return 개수;
 }
-int 통신쓰기(int 파일기술자, const void *자료, unsigned 개수) {
+int 통신쓰기(int 파일기술자, const void *דאַטן, unsigned 개수) {
     통신끝점 *문자열값 = 얻기(파일기술자); if (!문자열값 || 문자열값->유형 != 1) return -9;
     if (문자열값->טעות) return 문자열값->טעות; if (!문자열값->연결제어 || !문자열값->연결됨) return -107;
     if (!개수) return 0; if (개수 > tcp_sndbuf(문자열값->연결제어)) 개수 = tcp_sndbuf(문자열값->연결제어);
     if (!개수) return -11; if (개수 > 1024) 개수 = 1024;
-    err_t 보조항목 = tcp_write(문자열값->연결제어, 자료, 개수, TCP_WRITE_FLAG_COPY); if (보조항목) return 오류번호(보조항목);
+    err_t 보조항목 = tcp_write(문자열값->연결제어, דאַטן, 개수, TCP_WRITE_FLAG_COPY); if (보조항목) return 오류번호(보조항목);
     tcp_output(문자열값->연결제어); return 개수;
 }
-int 전문보내기(int 파일기술자, const void *자료, unsigned 개수, uint32_t 주소, unsigned 접속번호) {
+int 전문보내기(int 파일기술자, const void *דאַטן, unsigned 개수, uint32_t 주소, unsigned 접속번호) {
     통신끝점 *문자열값 = 얻기(파일기술자); if (!문자열값 || 문자열값->유형 != 2) return -9;
     if (개수 > 512) return -90; if (!접속번호 || 접속번호 > 65535) return -22;
     struct pbuf *자료위치 = pbuf_alloc(PBUF_TRANSPORT, 개수, PBUF_RAM); if (!자료위치) return -11;
-    pbuf_take(자료위치, 자료, 개수); ip_addr_t 인터넷주소; ip_addr_set_ip4_u32(&인터넷주소, lwip_htonl(주소));
+    pbuf_take(자료위치, דאַטן, 개수); ip_addr_t 인터넷주소; ip_addr_set_ip4_u32(&인터넷주소, lwip_htonl(주소));
     err_t 보조항목 = udp_sendto(문자열값->전문제어, 자료위치, &인터넷주소, 접속번호); pbuf_free(자료위치); return 보조항목 ? 오류번호(보조항목) : (int)개수;
 }
-int 전문받기(int 파일기술자, void *자료, unsigned 개수) {
+int 전문받기(int 파일기술자, void *דאַטן, unsigned 개수) {
     통신끝점 *문자열값 = 얻기(파일기술자); if (!문자열값 || 문자열값->유형 != 2) return -9;
     if (!문자열값->항목수) return -11; unsigned 현재위치 = 문자열값->맨앞;
-    if (개수 > 문자열값->길이목록[현재위치]) 개수 = 문자열값->길이목록[현재위치]; memcpy(자료, 문자열값->자료 + 현재위치 * 512, 개수);
+    if (개수 > 문자열값->길이목록[현재위치]) 개수 = 문자열값->길이목록[현재위치]; memcpy(דאַטן, 문자열값->דאַטן + 현재위치 * 512, 개수);
     문자열값->상대창구번호 = 문자열값->접속번호들[현재위치]; 문자열값->상대주소 = 문자열값->주소목록[현재위치]; 문자열값->맨앞 = (현재위치 + 1) % 4; 문자열값->항목수--; return 개수;
 }
 unsigned 통신접속번호(int 파일기술자) { 통신끝점 *문자열값 = 얻기(파일기술자); return !문자열값 ? 0 : 문자열값->연결제어 ? 문자열값->연결제어->local_port : 문자열값->전문제어 ? 문자열값->전문제어->local_port : 0; }
@@ -209,7 +209,7 @@ void 통신망살피기(void) {
     살피는중 = 0;
 }
 
-/* 설정·조회는 lwIP의 실제 인터페이스와 끝점 표를 사용한다. */
+/* איינשטעלונגען·조회는 lwIP의 실제 인터페이스와 끝점 표를 사용한다. */
 uint32_t 망상태읽기(unsigned 항목, unsigned 번호) {
     if(항목==20)return 유선사용;
     if(항목==21)return 준비됨&&netif_is_link_up(&연결장치);
@@ -243,11 +243,11 @@ uint32_t 망상태읽기(unsigned 항목, unsigned 번호) {
     return 0;
 }
 
-int 망설정하기(unsigned 동작, uint32_t 주소, uint32_t 가림, uint32_t 관문) {
+int 망설정하기(unsigned אַקציע, uint32_t 주소, uint32_t 가림, uint32_t 관문) {
     if (!준비됨) return -100;
-    if (동작 == 1) { netif_set_up(&연결장치); return 0; }
-    if (동작 == 2) { netif_set_down(&연결장치); return 0; }
-    if (동작 != 0) return -22;
+    if (אַקציע == 1) { netif_set_up(&연결장치); return 0; }
+    if (אַקציע == 2) { netif_set_down(&연결장치); return 0; }
+    if (אַקציע != 0) return -22;
     /* 유니캐스트 IPv4, 연속 가림, 같은 망의 선택적 기본 관문. */
     uint32_t 뒤집은가림 = ~가림;
     if (!가림 || (뒤집은가림 & (뒤집은가림 + 1)) || !주소 || (주소 >> 24) == 127 ||
@@ -269,23 +269,23 @@ static struct raw_pcb *응답끝점;
 static uint32_t 시험주소, 시험시각, 응답시간;
 static unsigned 시험순서, 시험식별자, 응답차례;
 static int 응답상태;
-static u8_t 응답받음(void *인수, struct raw_pcb *끝점, struct pbuf *자료, const ip_addr_t *주소) {
+static u8_t 응답받음(void *인수, struct raw_pcb *끝점, struct pbuf *דאַטן, const ip_addr_t *주소) {
     (void)인수; (void)끝점;
     unsigned char 머리[20], 응답[16];
-    if (응답상태 != -11 || 자료->tot_len < 36 ||
-        lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(주소))) != 시험주소 || pbuf_copy_partial(자료, 머리, 20, 0) != 20) return 0;
+    if (응답상태 != -11 || דאַטן->tot_len < 36 ||
+        lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(주소))) != 시험주소 || pbuf_copy_partial(דאַטן, 머리, 20, 0) != 20) return 0;
     unsigned 머리크기 = (머리[0] & 15) * 4;
-    if ((머리[0] >> 4) != 4 || 머리크기 < 20 || 자료->tot_len < 머리크기 + 16 ||
-        pbuf_copy_partial(자료, 응답, 16, 머리크기) != 16 || 응답[0] || 응답[1] ||
+    if ((머리[0] >> 4) != 4 || 머리크기 < 20 || דאַטן->tot_len < 머리크기 + 16 ||
+        pbuf_copy_partial(דאַטן, 응답, 16, 머리크기) != 16 || 응답[0] || 응답[1] ||
         (((unsigned)응답[4] << 8) | 응답[5]) != 시험식별자 ||
         (((unsigned)응답[6] << 8) | 응답[7]) != 시험순서 ||
         응답[8] != 'J' || 응답[9] != 'K' || 응답[10] != 'O' || 응답[11] != 'S' ||
         (((uint32_t)응답[12] << 24) | ((uint32_t)응답[13] << 16) | ((uint32_t)응답[14] << 8) | 응답[15]) != 시험시각) return 0;
     /* raw callback precedes icmp_input: verify the complete ICMP checksum. */
-    if (pbuf_remove_header(자료, 머리크기)) return 0;
-    if (inet_chksum_pbuf(자료)) { pbuf_add_header(자료, 머리크기); return 0; }
+    if (pbuf_remove_header(דאַטן, 머리크기)) return 0;
+    if (inet_chksum_pbuf(דאַטן)) { pbuf_add_header(דאַטן, 머리크기); return 0; }
     응답시간 = (uint32_t)보드밀리초() - 시험시각; 응답차례 = 머리[8]; 응답상태 = 0;
-    pbuf_free(자료); return 1;
+    pbuf_free(דאַטן); return 1;
 }
 int 응답시험시작(uint32_t 주소, unsigned 순서) {
     if (!준비됨 || !netif_is_up(&연결장치)) return -100;
@@ -293,14 +293,14 @@ int 응답시험시작(uint32_t 주소, unsigned 순서) {
     if (!응답끝점) { 응답끝점 = raw_new(IP_PROTO_ICMP); if (!응답끝점) return -12; raw_recv(응답끝점, 응답받음, 0); }
     시험주소 = 주소; 시험순서 = 순서 & 65535; 시험식별자 = (시험식별자 + 1) & 65535;
     시험시각 = 보드밀리초(); 응답상태 = -11; 응답시간 = 응답차례 = 0;
-    unsigned char 자료[32] = {8,0,0,0};
-    자료[4] = 시험식별자 >> 8; 자료[5] = 시험식별자; 자료[6] = 시험순서 >> 8; 자료[7] = 시험순서;
-    자료[8]='J'; 자료[9]='K'; 자료[10]='O'; 자료[11]='S';
-    자료[12]=시험시각 >> 24; 자료[13]=시험시각 >> 16; 자료[14]=시험시각 >> 8; 자료[15]=시험시각;
-    for (unsigned 자리 = 16; 자리 < sizeof(자료); 자리++) 자료[자리] = 자리;
-    uint16_t 확인합 = inet_chksum(자료, sizeof(자료)); memcpy(자료 + 2, &확인합, 2);
-    struct pbuf *전문 = pbuf_alloc(PBUF_IP, sizeof(자료), PBUF_RAM); if (!전문) return -12;
-    pbuf_take(전문, 자료, sizeof(자료)); ip_addr_t 목적지; ip_addr_set_ip4_u32(&목적지, lwip_htonl(주소));
+    unsigned char דאַטן[32] = {8,0,0,0};
+    דאַטן[4] = 시험식별자 >> 8; דאַטן[5] = 시험식별자; דאַטן[6] = 시험순서 >> 8; דאַטן[7] = 시험순서;
+    דאַטן[8]='J'; דאַטן[9]='K'; דאַטן[10]='O'; דאַטן[11]='S';
+    דאַטן[12]=시험시각 >> 24; דאַטן[13]=시험시각 >> 16; דאַטן[14]=시험시각 >> 8; דאַטן[15]=시험시각;
+    for (unsigned 자리 = 16; 자리 < sizeof(דאַטן); 자리++) דאַטן[자리] = 자리;
+    uint16_t 확인합 = inet_chksum(דאַטן, sizeof(דאַטן)); memcpy(דאַטן + 2, &확인합, 2);
+    struct pbuf *전문 = pbuf_alloc(PBUF_IP, sizeof(דאַטן), PBUF_RAM); if (!전문) return -12;
+    pbuf_take(전문, דאַטן, sizeof(דאַטן)); ip_addr_t 목적지; ip_addr_set_ip4_u32(&목적지, lwip_htonl(주소));
     err_t 처리값 = raw_sendto(응답끝점, 전문, &목적지); pbuf_free(전문);
     if (처리값) 응답상태 = 오류번호(처리값);
     return 처리값 ? 응답상태 : 0;
@@ -309,3 +309,20 @@ int 응답시험읽기(unsigned 항목) {
     통신망살피기();
     return 항목 == 0 ? 응답상태 : 항목 == 1 ? (int)응답시간 : 항목 == 2 ? (int)응답차례 : -22;
 }
+
+extern __typeof__(망연결받기) net_accept __attribute__((alias("망연결받기")));
+extern __typeof__(망연결하기) net_connect __attribute__((alias("망연결하기")));
+extern __typeof__(망주소묶기) net_bind __attribute__((alias("망주소묶기")));
+extern __typeof__(상대접속번호) net_peer_port __attribute__((alias("상대접속번호")));
+extern __typeof__(상대통신주소) net_peer_address __attribute__((alias("상대통신주소")));
+extern __typeof__(연결기다리기) net_listen __attribute__((alias("연결기다리기")));
+extern __typeof__(전문받기) net_recvfrom __attribute__((alias("전문받기")));
+extern __typeof__(전문보내기) net_sendto __attribute__((alias("전문보내기")));
+extern __typeof__(통신끝점만들기) net_socket __attribute__((alias("통신끝점만들기")));
+extern __typeof__(통신닫기) net_close __attribute__((alias("통신닫기")));
+extern __typeof__(통신망살피기) network_poll __attribute__((alias("통신망살피기")));
+extern __typeof__(통신망준비) network_init __attribute__((alias("통신망준비")));
+extern __typeof__(통신쓰기) net_write __attribute__((alias("통신쓰기")));
+extern __typeof__(통신읽기) net_read __attribute__((alias("통신읽기")));
+extern __typeof__(통신접속번호) net_port __attribute__((alias("통신접속번호")));
+extern __typeof__(통신주소재사용) net_reuse __attribute__((alias("통신주소재사용")));

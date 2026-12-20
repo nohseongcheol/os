@@ -19,11 +19,11 @@ public class 한글입력시험 {
             readme_файл_eb81d7d9.setFont(арип_маани.deriveFont(16f)); 입력.setFont(арип_маани);
             입력.enableInputMethods(true);
             입력.addActionListener(окуя -> {
-                String 결과 = 입력.getText().trim();
+                String натыйжа = 입력.getText().trim();
                 try {
-                    Files.writeString(Path.of(System.getProperty("user.home"), "한글입력검증.txt"), 결과, StandardCharsets.UTF_8);
+                    Files.writeString(Path.of(System.getProperty("user.home"), "한글입력검증.txt"), натыйжа, StandardCharsets.UTF_8);
                 } catch (Exception Ката) { throw new RuntimeException(Ката); }
-                System.out.println("JKOROS_HANGUL_RESULT " + Base64.getEncoder().encodeToString(결과.getBytes(StandardCharsets.UTF_8)));
+                System.out.println("JKOROS_HANGUL_RESULT " + Base64.getEncoder().encodeToString(натыйжа.getBytes(StandardCharsets.UTF_8)));
             });
             нуска_маани.add(readme_файл_eb81d7d9, BorderLayout.NORTH); нуска_маани.add(입력, BorderLayout.CENTER);
             терезе.add(нуска_маани); терезе.setSize(850, 230); терезе.setLocation(100, 100);

@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import भारत.JIndOS.기억공간.मेमरी_वेवस्थापक;
 import भारत.JIndOS.기억공간.पान_वेवस्थापक;
-import भारत.JIndOS.입력.입력사건;
+import भारत.JIndOS.आदान.입력사건;
 import भारत.JIndOS.작업.प्रक्रिया_मोल;
 import भारत.JIndOS.체계호출.체계호출;
 import भारत.JIndOS.फायल_प्रणाली.실행파일적재기;
@@ -142,7 +142,7 @@ public final class 전체시험 {
 
     private static void 하드웨어시험(येजमान_हार्डवॅर मोबायल_मोल) {
         मोबायल_मोल.बरोवचें_पोर्ट_बायट(0x3f8, 0xab);
-        पुनर्तपासणी_करची(मोबायल_मोल.포트바이트읽기(0x3f8) == 0xab, "हार्डवॅर_पोर्ट I_O 경계");
+        पुनर्तपासणी_करची(मोबायल_मोल.포트바이트읽기(0x3f8) == 0xab, "हार्डवॅर_पोर्ट I_O शीम");
         पुनर्तपासणी_करची(मोबायल_मोल.직렬기록().contains("JIndOS"), "직렬 LOG_नोंद");
     }
 

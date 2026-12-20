@@ -446,7 +446,7 @@ static intptr_t appelSystèmeNatif(cadreUtilisateur *entréeÉlémentFichier) {
 }
 #include "compatibilitéLinux.inc"
 static intptr_t AppelSystème(cadreUtilisateur *entréeÉlémentFichier) {
-    network_poll();
+    inspecterRéseau();
     return aBILinux ? appelSystèmeLinux(entréeÉlémentFichier) : appelSystèmeNatif(entréeÉlémentFichier);
 }
 static void noyauRetourner(cadreUtilisateur *entréeÉlémentFichier, int résultat) {
@@ -581,3 +581,14 @@ uintptr_t validerUtilisateurCarteMatérielle(void) {
         if (eLFValiderUtilisateur(exécutablesInvalide[indiceOrdinal].Données, exécutablesInvalide[indiceOrdinal].taille) != erreurCodeExécutableUtilisateur) return indiceOrdinal + 1;
     return 0;
 }
+
+extern __typeof__(contrôleUtilisateurCarteMatérielle) board_user_control __attribute__((alias("contrôleUtilisateurCarteMatérielle")));
+extern __typeof__(débutPositionArgumentsAppelCarteMatérielle) board_args_begin __attribute__((alias("débutPositionArgumentsAppelCarteMatérielle")));
+extern __typeof__(eLFValiderUtilisateur) user_validate_elf __attribute__((alias("eLFValiderUtilisateur")));
+extern __typeof__(exceptionUtilisateur) user_exception __attribute__((alias("exceptionUtilisateur")));
+extern __typeof__(fichierLinuxUtilisateurCarteMatérielle) board_user_linux_file __attribute__((alias("fichierLinuxUtilisateurCarteMatérielle")));
+extern __typeof__(fichierUtilisateurCarteMatérielle) board_user_file __attribute__((alias("fichierUtilisateurCarteMatérielle")));
+extern __typeof__(lancerUtilisateurCarteMatérielle) board_user_run __attribute__((alias("lancerUtilisateurCarteMatérielle")));
+extern __typeof__(octetArgumentsAppelCarteMatérielle) board_args_byte __attribute__((alias("octetArgumentsAppelCarteMatérielle")));
+extern __typeof__(opérationInitialisationSystèmeUtilisateur) user_system_init __attribute__((alias("opérationInitialisationSystèmeUtilisateur")));
+extern __typeof__(validerUtilisateurCarteMatérielle) board_user_validate __attribute__((alias("validerUtilisateurCarteMatérielle")));

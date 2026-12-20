@@ -1,4 +1,5 @@
 original	localized	status
+test_언어	test_Anüikii	functional-proposal
 가닥	akumajia_ipa_ajutuu	functional-proposal
 가닥상태	akumajia_ipa_jamakua_iparülein	functional-proposal
 가닥틀	akumajia_ipa_otpünaa	functional-proposal
@@ -85,6 +86,7 @@ original	localized	status
 대화	atütüjiraaya_a_ttawo_ulu	functional-proposal
 대화허용	A_tte_eraa_atütüjiraaya	functional-proposal
 대화형	atütüjiraaya	functional-proposal
+도구	A_yataayaapala	functional-proposal
 도구글자	a_yataaya_jeerü	functional-proposal
 도구닫기	a_yataaya_asürülaa	functional-proposal
 도구바이트쓰기	a_yataaya_ashajaa_waai	functional-proposal
@@ -95,11 +97,13 @@ original	localized	status
 도구화면	a_yataaya_po_upünawaa_e_ruushi	functional-proposal
 도구흐름	a_yataaya_palantüsü	functional-proposal
 도움	akaaliijiaa_ajutuu_8d901cc2	functional-proposal
+도움말	Akaaliijiaa	functional-proposal
 동기화	awanaawajaa	functional-proposal
 동작	aa_inra_awai	functional-proposal
 되돌림길이	atsataa_akaliaa	functional-proposal
 되돌림자료	atsataa_atijaaya	functional-proposal
 되돌림저장	aa_inmajio_u	functional-proposal
+둘	piama	functional-proposal
 라이브러리	anaajaalee	functional-proposal
 로그	aa_innachikimaajatü_ajutuu	functional-proposal
 마디	asho_oo_ajutuu	functional-proposal
@@ -234,6 +238,7 @@ original	localized	status
 상태포트	jamakua_iparülein_outtülee	functional-proposal
 서식	akua_ipaa	functional-proposal
 선택사항	Aneekuui	functional-proposal
+설정	Apansajaa	functional-proposal
 설치	e_itawaa_ajutuu	functional-proposal
 설치경로	e_itaayaa_wopu_a_ttaaleemüin	functional-proposal
 셸	aluwataalapu_u	functional-proposal
@@ -301,6 +306,7 @@ original	localized	status
 오류	ajachitia	functional-proposal
 오류값	anüliaa_mojukua_ipatsü	functional-proposal
 올릴자료	o_ote_eraa_atijaaya	functional-proposal
+왼쪽	epee_r̃uu	functional-proposal
 요소	apüshii_ajutuu	functional-proposal
 우편자료	imeeitpala_atijaaya	functional-proposal
 우편함	imeeitpala	functional-proposal
@@ -320,6 +326,7 @@ original	localized	status
 이더넷자료	Ethernet	functional-proposal
 이더넷접속번호	Ethernet_outtülee	functional-proposal
 이더넷틀	Ethernet_otpünaa	functional-proposal
+이름	anülia	functional-proposal
 이미지	akompiraajaa_ayaakuaa	functional-proposal
 이용허락파일	aapuushikii	functional-proposal
 인수바이트	ajutuu_waai	functional-proposal
@@ -350,6 +357,7 @@ original	localized	status
 자료형	atijaayakua_ipa	functional-proposal
 자르기	ajaletaa_ajutuu	functional-proposal
 자리값	ee_iyatialujuna_ajutuu	functional-proposal
+자바	Java	functional-proposal
 자식	apüshii_achiiruajatü_ajutuu	functional-proposal
 자식공간	apüshii_achiiruajatü_WAARAKATAJÜLÜ	functional-proposal
 자식요소	apüshii_achiiruajatü	functional-proposal
@@ -445,6 +453,7 @@ original	localized	status
 커널쪽	keetnerü_ee_iyalaaya	functional-proposal
 커서	ee_iyatiaa_ajutuu	functional-proposal
 컴파일	akompiraajaa_eejeejetülein	functional-proposal
+크기	Ajaꞌapüin	functional-proposal
 크기배율	anaataaja_apüin	functional-proposal
 클래스	akotchijuushi_ajutuu_55654bf1	functional-proposal
 클래스경로	akotchijuushi_wopu_a_ttaaleemüin	functional-proposal
@@ -474,6 +483,7 @@ original	localized	status
 틀	otpünaa_ee_iyatialujuna	functional-proposal
 틀명령	otpünaa_aluwataaya	functional-proposal
 틀초기화	anaajaa_otpünaa	functional-proposal
+파이썬	Python	functional-proposal
 파일	anaajaalaa	functional-proposal
 파일기술자	anaajaalaa_aapaaya	functional-proposal
 파일끝	anaajaalaa_ajattiraa	functional-proposal
@@ -513,6 +523,7 @@ original	localized	status
 프로그램	akumajiaa_f5044b9b	functional-proposal
 필드	apülajanaa_ajutuu	functional-proposal
 필드상수	apülajanaa_waneepiajutu	functional-proposal
+하나	wane	functional-proposal
 한국	COL	functional-proposal
 할일	aa_innajatü_aa_inra_awai	functional-proposal
 항목	ekeroliaa_ajutuu	functional-proposal

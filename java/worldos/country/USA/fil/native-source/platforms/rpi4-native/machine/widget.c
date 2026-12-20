@@ -74,3 +74,11 @@ int 화면호출(int may_ari_bagay,unsigned aksyon,int tagakilala_VALUE,int 첫�
     if(이전표시||표시됨(may_ari_bagay,너비값))board_Terminal(3);return 0;
 }
 int 화면글(int may_ari_bagay,int tagakilala_VALUE,const uint32_t *data,unsigned item_COUNT){widget_katayuan *너비값=elemento_VALUE(may_ari_bagay,tagakilala_VALUE);if(!너비값)return -9;if(item_COUNT>127)return -22;for(unsigned 순번=0;순번<item_COUNT;순번++){unsigned karakter_pag_encode=data[순번];if(karakter_pag_encode>0x10ffff||(karakter_pag_encode>=0xd800&&karakter_pag_encode<=0xdfff))return -22;}for(unsigned 순번=0;순번<item_COUNT;순번++)너비값->SMS[순번]=data[순번];너비값->haba_VALUE=item_COUNT;if(표시됨(may_ari_bagay,너비값))board_Terminal(3);return 0;}
+
+extern __typeof__(화면가리킴) gui_pointer __attribute__((alias("화면가리킴")));
+extern __typeof__(화면글) gui_text __attribute__((alias("화면글")));
+extern __typeof__(화면누름) gui_key __attribute__((alias("화면누름")));
+extern __typeof__(화면다시그림) gui_redraw __attribute__((alias("화면다시그림")));
+extern __typeof__(화면보임) gui_visible __attribute__((alias("화면보임")));
+extern __typeof__(화면초기화) gui_reset __attribute__((alias("화면초기화")));
+extern __typeof__(화면호출) gui_call __attribute__((alias("화면호출")));

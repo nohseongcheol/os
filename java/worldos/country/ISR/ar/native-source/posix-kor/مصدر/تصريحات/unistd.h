@@ -7,14 +7,14 @@
 #define SEEK_SET 0
 #define SEEK_CUR 1
 #define SEEK_END 2
-ssize_t read(int 파일서술자, void *بيانات, size_t 바이트수);
-ssize_t write(int 파일서술자, const void *بيانات, size_t 바이트수);
-int close(int 파일서술자);
-off_t lseek(int 파일서술자, off_t إزاحة_قيمة, int يعرض_جذر);
-int dup(int 파일서술자);
-int dup2(int 파일서술자, int 새서술자);
+ssize_t read(int واصف_الملف, void *بيانات, size_t عدد_البايتات);
+ssize_t write(int واصف_الملف, const void *بيانات, size_t عدد_البايتات);
+int close(int واصف_الملف);
+off_t lseek(int واصف_الملف, off_t إزاحة_قيمة, int يعرض_جذر);
+int dup(int واصف_الملف);
+int dup2(int واصف_الملف, int الواصف_الجديد);
 int unlink(const char *ملف_إدخال_اسم);
-int ftruncate(int 파일서술자, off_t 바이트수);
-int fsync(int 파일서술자);
+int ftruncate(int واصف_الملف, off_t عدد_البايتات);
+int fsync(int واصف_الملف);
 void _exit(int التعليمة_البرمجية_للخروج) __attribute__((noreturn));
 #endif

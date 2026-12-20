@@ -13,7 +13,7 @@ def সঞ্চালন():
     출력결과 = 기준 / 'build/verification/jvm'
     শ্ৰেণী_পথ = 출력결과 / 'classes'; শ্ৰেণী_পথ.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = 기준 / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((기준 / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((기준 / '시험/জাভা').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(শ্ৰেণী_পথ)] + [str(ষ্ট্ৰিং_ডাটা) for ষ্ট্ৰিং_ডাটা in 원문목록])
     시험목록 = [('객체시험', ['পটভূমি_মান', 'শাখা_মান', '계산가능']), ('예외시험', []), ('모음시험', []),
              ('가닥시험', ['কাউণ্টাৰ_মান', 'কার্য্য_কাৰ্য', 'আঁহ_মান']), ('한글시험', []), ('통신시험', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('বৈধকৰণ_কৰক.꾸러미시험', []), ('진입호환시험', [])]
@@ -27,7 +27,7 @@ def সঞ্চালন():
             명령인수 = ['python3', str(기준 / 'সঁজুলিসমূহ/নিষ্পাদন_ফাইল.py'), str(শ্ৰেণী_পথ / (নাম.replace('.', '/') + '.class'))]
             if '.' in নাম: 명령인수 += ['--class-name', নাম]
             for 포함항목 in 포함인수: 명령인수 += ['--include', str(শ্ৰেণী_পথ / (포함항목 + '.class'))]
-            if নাম == '한글소스': 명령인수[2] = str(기준 / '시험/자바/한글소스.java')
+            if নাম == '한글소스': 명령인수[2] = str(기준 / '시험/জাভা/한글소스.java')
             완료량 = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             প্ৰকৃত_পৰিমাপ = 완료량.stdout.decode('utf-8').replace('\r\n', '\n')
             (출력결과 / (নাম + '.log')).write_text(প্ৰকৃত_পৰিমাপ, encoding='utf-8')

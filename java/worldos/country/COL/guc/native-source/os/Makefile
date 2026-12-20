@@ -29,8 +29,8 @@ build/java.o: $(SOURCES) $(COMPILER) $(COMPILER_SOURCES) ../compiler/실행지�
 build/boot.o: 부팅/ekeroliaa_o_uchikanain_ajutuu.s | build
 	$(AS) --32 -o $@ $<
 
-build/java-files.bin: FORCE 도구/자바파일묶기.py | build
-	$(PYTHON) 도구/자바파일묶기.py -o $@ $(JAVA_FILES)
+build/java-files.bin: FORCE A_yataayaapala/자바파일묶기.py | build
+	$(PYTHON) A_yataayaapala/자바파일묶기.py -o $@ $(JAVA_FILES)
 
 build/user.o: 부팅/ka_yataayakalü.s build/java-files.bin | build
 	$(AS) --32 -o $@ $<
@@ -56,8 +56,8 @@ $(POSIX_OBJECTS): build/posix-ready
 
 apps: $(USER_OBJECTS) $(POSIX_OBJECTS)
 
-build/apps.bin: $(USER_OBJECTS) $(POSIX_OBJECTS) ka_yataayakalü/akumajiaa_f5044b9b.mk 도구/묶기.py
-	$(PYTHON) 도구/묶기.py -o $@ $(foreach app,$(APP_NAMES) $(POSIX_NAMES),$(app)=build/apps/$(app).elf)
+build/apps.bin: $(USER_OBJECTS) $(POSIX_OBJECTS) ka_yataayakalü/akumajiaa_f5044b9b.mk A_yataayaapala/묶기.py
+	$(PYTHON) A_yataayaapala/묶기.py -o $@ $(foreach app,$(APP_NAMES) $(POSIX_NAMES),$(app)=build/apps/$(app).elf)
 
 build/apps.o: build/apps.bin 부팅/실행묶음.s
 	$(AS) --32 -o $@ 부팅/실행묶음.s
@@ -81,8 +81,8 @@ run-gui: build/kernel.iso
 	$(QEMU) -m 64M -cdrom $< $(NET_ARGS) $(STORE_ARGS) -serial stdio -no-reboot
 
 .PHONY: run-store
-build/files.img: 도구/저장매체만들기.py | build
-	$(PYTHON) 도구/저장매체만들기.py $@
+build/files.img: A_yataayaapala/저장매체만들기.py | build
+	$(PYTHON) A_yataayaapala/저장매체만들기.py $@
 run-store: build/files.img
 	$(MAKE) run STORE_ARGS='-drive file=build/files.img,format=raw,if=ide,index=0'
 

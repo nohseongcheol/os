@@ -6,7 +6,7 @@
 #include <stdint.h>
 extern const unsigned char *시언어출력(size_t *);
 extern const char *자바미리번역원문(const char *);
-typedef struct { unsigned char waarde_VALUE[16];uint16_t TYPE_kategorie,masjien_TYPE;uint32_t 판번호;uint64_t inskrywing_p,program_Loopkop_OFFSET,seksie_Loopkop_OFFSET;uint32_t konfigurasie_Agtergrond_intelligente_oordragdiens;uint16_t Grootte,program_Loopkop_verstel,program_Loopkop_COUNT,seksie_Loopkop_verstel,seksie_Loopkop_COUNT,seksie_naam_tabel; } Loopkop_VALUE;
+typedef struct { unsigned char waarde_VALUE[16];uint16_t TYPE_kategorie,masjien_TYPE;uint32_t Weergawe;uint64_t inskrywing_p,program_Loopkop_OFFSET,seksie_Loopkop_OFFSET;uint32_t konfigurasie_Agtergrond_intelligente_oordragdiens;uint16_t Grootte,program_Loopkop_verstel,program_Loopkop_COUNT,seksie_Loopkop_verstel,seksie_Loopkop_COUNT,seksie_naam_tabel; } Loopkop_VALUE;
 typedef struct {uint32_t TYPE_kategorie,konfigurasie_Agtergrond_intelligente_oordragdiens;uint64_t OFFSET_VALUE,adres,물리주소,파일영역크기,기억영역크기,맞춤;} segment_VALUE;
 static unsigned char foto[16384];
 static int publiseer_inskrywing(const char *Naam){

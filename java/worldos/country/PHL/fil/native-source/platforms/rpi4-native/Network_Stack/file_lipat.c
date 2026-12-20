@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == tumugon_sukat) { tumugon_sukat = 응답전송량 = 0; if (lumabas_app) idiskonekta(); }
 }
+
+extern __typeof__(file_lipat_control) ftp_control __attribute__((alias("file_lipat_control")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

@@ -10,13 +10,13 @@ public final class jadro {
     static boolean 시험() {
         int[] 값들 = new int[4];
         값들[2] = celkovo_VALUE(10);
-        int 음수 = -7;
-        int 최소 = 0x80000000;
+        int Záporné = -7;
+        int minimum = 0x80000000;
         int delenie_KR = -1;
         int INDEX = Pamäť_oblasť.vyhradiť_Úložisko();
         boolean odovzdať_VALUE = 값들[0] == 0 && 값들[2] == 55 && 값들.length == 4
-            && 음수 / 3 == -2 && 음수 % 3 == -1 && 최소 / delenie_KR == 최소
-            && 최소 % delenie_KR == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
+            && Záporné / 3 == -2 && Záporné % 3 == -1 && minimum / delenie_KR == minimum
+            && minimum % delenie_KR == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
             && INDEX >= 0 && Pamäť_oblasť.vrátiť_KR(INDEX) && !Pamäť_oblasť.vrátiť_KR(INDEX);
         SMS_Terminál.Zápis(odovzdať_VALUE ? "JAVA SELFTEST PASS\n" : "JAVA SELFTEST FAIL\n");
         return odovzdať_VALUE;
@@ -25,7 +25,7 @@ public final class jadro {
     public static void Spustiť_2() {
         SMS_Terminál.Pripraviť();
         SMS_Terminál.Zápis("JKOROS NATIVE JAVA\n");
-        SMS_Terminál.Zápis("자바 기계어 jadro_VALUE Spustiť_2\n");
+        SMS_Terminál.Zápis("Java 기계어 jadro_VALUE Spustiť_2\n");
         if (telefón_VALUE.부팅표식() != 0x2badb002) {
             SMS_Terminál.Zápis("BAD MULTIBOOT MAGIC\n");
             telefón_VALUE.정지();

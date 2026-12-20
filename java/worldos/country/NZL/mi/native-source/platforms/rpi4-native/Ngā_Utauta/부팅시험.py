@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tūturu_raraunga raspi4b 부팅, UART 입력, 재실행, framebuffer 픽셀을 검사한다."""
+"""tūturu_raraunga raspi4b 부팅, UART kōkuhunga, 재실행, framebuffer 픽셀을 검사한다."""
 import hashlib
 import json
 from pathlib import Path
@@ -53,9 +53,9 @@ def whakahaere():
                 def EXACT_uara(rahi):
                     mēhua = b''
                     while len(mēhua) < rahi:
-                        조각 = 화면접속자.recv(rahi - len(mēhua))
-                        if not 조각: raise AssertionError('VNC disconnected')
-                        mēhua += 조각
+                        kongakonga = 화면접속자.recv(rahi - len(mēhua))
+                        if not kongakonga: raise AssertionError('VNC disconnected')
+                        mēhua += kongakonga
                     return mēhua
                 assert EXACT_uara(12) == b'RFB 003.008\n'
                 화면접속자.sendall(b'RFB 003.008\n')
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             anga('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             tātuhi_ara = 출력결과 / 'java-framebuffer'; tātuhi_ara.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(whakaatu_pūtake / 'dist/jkoros-native-korean.jar'), '-d', str(tātuhi_ara), str(whakaatu_pūtake / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(whakaatu_pūtake / 'dist/jkoros-native-korean.jar'), '-d', str(tātuhi_ara), str(whakaatu_pūtake / '시험/Java/화면시험.java')])
             tukuatu_Ngā_Kōnae('화면시험.class', (tātuhi_ara / '화면시험.class').read_bytes())
-            anga('java 화면시험', ['화면 topenga 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            anga('java 화면시험', ['mata topenga 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             anga('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as kiritaki:
                 kiritaki.settimeout(10)

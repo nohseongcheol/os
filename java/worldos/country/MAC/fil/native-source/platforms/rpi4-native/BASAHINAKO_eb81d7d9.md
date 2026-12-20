@@ -41,7 +41,7 @@ GUI와 네트워크는 `python3 Mga_Tool/Mag_execute_utos.py --desktop --network
 
 Mag_execute_utos 버튼 화면은 5×7 영문 글꼴을 쓰며, Terminal 창은 Noto CJK/DejaVu에서 생성한 한글·Unicode 비트맵 글꼴을 쓴다. UART와 totoo_data 프레임버퍼의 한글 표시를 시험한다. 루프백은 동일 kernel_VALUE 내부의 전문 전달이며 IP 패킷을 Ethernet으로 내보내는 드라이버가 아니다. 바깥 IPv4는 lwIP TCP/UDP 스택으로 보조 UART SLIP 경로를 사용한다. `python3 Mga_Tool/Mag_execute_utos.py --network`로 QEMU NAT를 연결하고 `ftpd start`로 서비스를 시작한다.
 
-Java의 정확한 API·문법·Mag_execute_utos 제한과 한국어 사용법은 [자체 JVM과 한국어 library](자바실행환경.md)에 정리했다. kategorya_VALUE_55654bf1 file/JAR 배포는 [한국어자바](한국어자바) 소스에서 재현한다. 기존 Linux판 `한국어.자바`와 별도인 `한국어.자체` 패키지다.
+Java의 정확한 API·문법·Mag_execute_utos 제한과 한국어 사용법은 [자체 JVM과 한국어 library](자바실행환경.md)에 정리했다. kategorya_VALUE_55654bf1 file/JAR 배포는 [한국어자바](한국어자바) 소스에서 재현한다. 기존 Linux판 `한국어.Java`와 별도인 `한국어.자체` 패키지다.
 
 **vi·여러 window·Swing·한글 Java/Python/C/C++·posix-kor 예제는 [한글 개발 매뉴얼](개발안내.md)에 정리했다.**
 
@@ -216,7 +216,7 @@ MicroPython은 공식 **1.24.1 pinagmulan_balangkas**를 자체 AArch64 EL0/SVC 
 | `write(name, data)` | str/bytes 버퍼를 RAM 파일에 새로 Store_VALUE, 쓴 byte_VALUE 수 반환 |
 | `remove(name)` | RAM file 삭제 |
 | `rect(x, y, w, h, color)` | 선택한 totoo_data 화면 sukat_82232621 안의 사각형 iginuhit_VALUE; 기존 보드의 RGB32 VALUE |
-| `ticks_ms()` | 부팅 후 밀리초, 32비트 Cycle_VALUE |
+| `ticks_ms()` | 부팅 후 milisegundo, 32비트 Cycle_VALUE |
 | `udp_open(port)` | 127.0.0.1의 UDP 소켓 buksan/묶기; 0은 자동 포트 |
 | `udp_send(fd, port, data)` | 루프백 patutunguhan_VALUE 포트에 str/bytes 버퍼 lipat_VALUE |
 | `udp_recv(fd)` | `(bytes, 보낸포트)` 반환; 비어 있으면 `OSError(11)` |

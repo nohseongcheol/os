@@ -9,17 +9,17 @@ from pathlib import Path
 구현 = 씨.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
 class сатр_қимат_6ca8363c(씨.Structure): _fields_ = [('иттилоот',씨.c_void_p),('намоиш_додан_қимат',씨.c_uint)]
 class курсор_қимат(씨.Structure): _fields_ = [('종류',씨.c_uint),('보조',씨.c_int),('иттилоот',씨.c_void_p*3)]
-class 위치(씨.Structure): _fields_ = [('иттилоот',씨.c_void_p*2),('Интиқолшавӣ_қимат',씨.c_uint)]
+class макон(씨.Structure): _fields_ = [('иттилоот',씨.c_void_p*2),('Интиқолшавӣ_қимат',씨.c_uint)]
 def функсия_қимат(Ном, 반환, *인수):
     ворида_қимат = getattr(구현, Ном); ворида_қимат.restype = 반환; ворида_қимат.argtypes = list(인수); return ворида_қимат
 글얻기 = функсия_қимат('clang_getCString',씨.c_char_p,сатр_қимат_6ca8363c)
 нашр_Матн = функсия_қимат('clang_disposeString',None,сатр_қимат_6ca8363c)
 def Матн(қимат):
-    결과 = (글얻기(қимат) or b'').decode('utf-8'); нашр_Матн(қимат); return 결과
+    натиҷа = (글얻기(қимат) or b'').decode('utf-8'); нашр_Матн(қимат); return натиҷа
 이름얻기 = функсия_қимат('clang_getCursorSpelling',сатр_қимат_6ca8363c,курсор_қимат)
 참조얻기 = функсия_қимат('clang_getCursorReferenced',курсор_қимат,курсор_қимат)
-위치얻기 = функсия_қимат('clang_getCursorLocation',위치,курсор_қимат)
-파일위치 = функсия_қимат('clang_getFileLocation',None,위치,씨.POINTER(씨.c_void_p),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint))
+위치얻기 = функсия_қимат('clang_getCursorLocation',макон,курсор_қимат)
+파일위치 = функсия_қимат('clang_getFileLocation',None,макон,씨.POINTER(씨.c_void_p),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint))
 файл_ворида_ном = функсия_қимат('clang_getFileName',сатр_қимат_6ca8363c,씨.c_void_p)
 고유이름 = функсия_қимат('clang_getCursorUSR',сатр_қимат_6ca8363c,курсор_қимат)
 연결종류 = функсия_қимат('clang_getCursorLinkage',씨.c_uint,курсор_қимат)
@@ -43,7 +43,7 @@ def 자리(ворида_қимат):
 def иҷро_кардан_фармон():
     색인 = 생성(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # 번역기.c는 자체 선언 없이 TinyCC 외부 단일 Тарҷума_манбаъ 단위만 포함한다.
-    # 외부 선언을 자체 이름으로 세지 않으며, воқеӣ_иттилоот 빌드에서는 계속 컴파일한다.
+    # 외부 선언을 자체 이름으로 세지 않으며, воқеӣ_иттилоот 빌드에서는 Давом_додан 컴파일한다.
     소유파일 = {str(масир.resolve()) for масир in 기준.rglob('*') if масир.suffix in ('.c','.h','.cpp','.inc')
               and not set(масир.relative_to(기준).parts)&{'build','dist','vendor','__pycache__'}
               and масир.relative_to(기준).as_posix() != '시언어번역기/번역기.c'}

@@ -74,42 +74,42 @@ public final class sistema_ferramenta {
         }
         단말.Escritura("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
-    static boolean agarda_Estado(int 밀리초) {
-        int Executar_2=Panel.밀리초();
-        while(Panel.밀리초()-Executar_2<밀리초) {
+    static boolean agarda_Estado(int milisegundo) {
+        int Executar_2=Panel.milisegundo();
+        while(Panel.milisegundo()-Executar_2<milisegundo) {
             if(셸입출력.Tecnoloxía_da_información_TI_interactivo()!=0){int carácter_VALOR=Panel.직렬읽기();if(carácter_VALOR==3 || carácter_VALOR=='q' || carácter_VALOR=='Q' || carácter_VALOR==27 || carácter_VALOR==-4096)return false;}
             Panel.suspender_CPU();
         }
         return true;
     }
     static void 응답시험() {
-        int 횟수=4, 제한=1000, obxectivo_VALOR=-1;
+        int 횟수=4, Límite=1000, obxectivo_VALOR=-1;
         for(int cargo_ÍNDICE=1;cargo_ÍNDICE<elemento_CONTAR();cargo_ÍNDICE++) {
             if(같음(cargo_ÍNDICE,"-c")){횟수=díxito_VALOR(++cargo_ÍNDICE,100);if(횟수<1){erro_VALOR("ping: -c 1..100");return;}}
-            else if(같음(cargo_ÍNDICE,"-W")){제한=díxito_VALOR(++cargo_ÍNDICE,10);if(제한<1){erro_VALOR("ping: -W 1..10 seconds");return;}제한*=1000;}
+            else if(같음(cargo_ÍNDICE,"-W")){Límite=díxito_VALOR(++cargo_ÍNDICE,10);if(Límite<1){erro_VALOR("ping: -W 1..10 seconds");return;}Límite*=1000;}
             else if(obxectivo_VALOR<0)obxectivo_VALOR=cargo_ÍNDICE;else{erro_VALOR("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
         }
         if(obxectivo_VALOR<0 || !주소읽기(obxectivo_VALOR)){erro_VALOR("ping: an IPv4 address is required (DNS is not configured)");return;}
         int ENDEREZO=ENDEREZO_VALOR, 보낸수=0, RECIBIDO_CONTAR=0, 누적=0, 최솟값=100000, 최댓값=0;
         단말.Escritura("PING ");escribir_ENDEREZO(ENDEREZO);단말.Escritura(" 32 ICMP bytes\n");
-        boolean 계속=true;
-        for(int orde_VALOR=1;orde_VALOR<=횟수 && 계속;orde_VALOR++) {
+        boolean Continuar=true;
+        for(int orde_VALOR=1;orde_VALOR<=횟수 && Continuar;orde_VALOR++) {
             int 처리값=Panel.enviar_resposta(ENDEREZO,orde_VALOR);
             if(처리값<0){ERRO(처리값);break;}보낸수++;
-            int Executar_2=Panel.밀리초();
-            while(Panel.응답읽기(0)==-11 && Panel.밀리초()-Executar_2<제한)if(!agarda_Estado(1)){계속=false;break;}
-            if(!계속)break;
+            int Executar_2=Panel.milisegundo();
+            while(Panel.응답읽기(0)==-11 && Panel.milisegundo()-Executar_2<Límite)if(!agarda_Estado(1)){Continuar=false;break;}
+            if(!Continuar)break;
             if(Panel.응답읽기(0)==0){
                 int hora_VALOR=Panel.응답읽기(1);RECIBIDO_CONTAR++;누적+=hora_VALOR;if(hora_VALOR<최솟값)최솟값=hora_VALOR;if(hora_VALOR>최댓값)최댓값=hora_VALOR;
                 단말.Escritura("32 bytes from ");escribir_ENDEREZO(ENDEREZO);단말.Escritura(" seq=");단말.수(orde_VALOR);단말.Escritura(" ttl=");단말.수(Panel.응답읽기(2));단말.Escritura(" time=");단말.수(hora_VALOR);단말.Escritura(" ms\n");
             }else{단말.Escritura("Request timeout seq=");단말.수(orde_VALOR);단말.문자(10);}
-            if(orde_VALOR<횟수)계속=agarda_Estado(200);
+            if(orde_VALOR<횟수)Continuar=agarda_Estado(200);
         }
         단말.수(보낸수);단말.Escritura(" transmitted, ");단말.수(RECIBIDO_CONTAR);단말.Escritura(" received, ");단말.수(보낸수==0?100:(보낸수-RECIBIDO_CONTAR)*100/보낸수);단말.Escritura("% packet loss\n");
         if(RECIBIDO_CONTAR>0){단말.Escritura("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/RECIBIDO_CONTAR);단말.문자('/');단말.수(최댓값);단말.Escritura(" ms\n");}
-        명령해석기.RESULTANTE=계속?(RECIBIDO_CONTAR==0?1:0):130;
+        명령해석기.RESULTANTE=Continuar?(RECIBIDO_CONTAR==0?1:0):130;
     }
-    static void mostrar_Actividade() { 단말.Escritura("up ");단말.수(Panel.밀리초()/1000);단말.Escritura(" seconds\n"); }
+    static void mostrar_Actividade() { 단말.Escritura("up ");단말.수(Panel.milisegundo()/1000);단말.Escritura(" seconds\n"); }
     static void mostrar_Memoria() {
         수항목("ARM RAM KiB (firmware): ",Panel.consulta_sistema(0,0));
         수항목("Kernel image+BSS+stack KiB: ",Panel.consulta_sistema(1,0));
@@ -123,7 +123,7 @@ public final class sistema_ferramenta {
     }
     static void mostrar_Tasks() {
         단말.Escritura("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.Escritura("1 - RUN - - ");단말.수(Panel.밀리초());단말.Escritura(" kernel/shell\n");
+        단말.Escritura("1 - RUN - - ");단말.수(Panel.milisegundo());단말.Escritura(" kernel/shell\n");
         for(int ÍNDICE=1;ÍNDICE<3;ÍNDICE++)if(Panel.tarefa_Estado(ÍNDICE)>0){단말.수(ÍNDICE+1);단말.Escritura(" - READY 64 - - kernel-task\n");}
         for(int ÍNDICE=0;ÍNDICE<4;ÍNDICE++){
             int Estado_VALOR=Panel.consulta_sistema(20,ÍNDICE);if(Estado_VALOR==0)continue;
@@ -153,7 +153,7 @@ public final class sistema_ferramenta {
     }
     static void mostrar_axuda() {
         단말.Escritura("--- Network / system commands ---\n");
-        for(int ÍNDICE=0;ÍNDICE<12;ÍNDICE++){단말.Escritura(표준말(ÍNDICE));단말.Escritura(" / ");단말.Escritura(관리명령.Word_SMS(ÍNDICE));단말.Escritura(" : ");단말.Escritura(관리명령.설명(ÍNDICE));단말.문자(10);}
+        for(int ÍNDICE=0;ÍNDICE<12;ÍNDICE++){단말.Escritura(표준말(ÍNDICE));단말.Escritura(" / ");단말.Escritura(관리명령.Word_SMS(ÍNDICE));단말.Escritura(" : ");단말.Escritura(관리명령.Descrición(ÍNDICE));단말.문자(10);}
         단말.Escritura("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.Escritura("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.Escritura("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

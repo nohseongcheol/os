@@ -11,29 +11,29 @@ import java.util.*;
 /** Local-language Java entry points into the real JDK/Linux implementation. */
 public final class SystemCalls {
     private SystemCalls() { }
-    public static RandomAccessFile open(String path, String mode) throws IOException {
-        return new RandomAccessFile(path, mode);
+    public static RandomAccessFile open(String راههه, String mode) throws IOException {
+        return new RandomAccessFile(راههه, mode);
     }
-    public static int read(RandomAccessFile file, byte[] data) throws IOException {
-        return file.read(data);
+    public static int read(RandomAccessFile فائل, byte[] ڪوائف) throws IOException {
+        return فائل.read(ڪوائف);
     }
-    public static void write(RandomAccessFile file, byte[] data) throws IOException {
-        file.write(data);
+    public static void لکو(RandomAccessFile فائل, byte[] ڪوائف) throws IOException {
+        فائل.write(ڪوائف);
     }
-    public static void seek(RandomAccessFile file, long position) throws IOException {
-        file.seek(position);
+    public static void seek(RandomAccessFile فائل, long position) throws IOException {
+        فائل.seek(position);
     }
-    public static void sync(RandomAccessFile file) throws IOException {
-        file.getFD().sync();
+    public static void sync(RandomAccessFile فائل) throws IOException {
+        فائل.getFD().sync();
     }
-    public static void close(RandomAccessFile file) throws IOException {
-        file.close();
+    public static void close(RandomAccessFile فائل) throws IOException {
+        فائل.close();
     }
-    public static void remove(String path) throws IOException {
-        Files.delete(Paths.get(path));
+    public static void فائيل_ڊاهيو(String راههه) throws IOException {
+        Files.delete(Paths.get(راههه));
     }
-    public static long size(String path) throws IOException {
-        return Files.size(Paths.get(path));
+    public static long ماپَ(String راههه) throws IOException {
+        return Files.size(Paths.get(راههه));
     }
     public static Socket connect(String address, int port) throws IOException {
         return new Socket(address, port);
@@ -41,12 +41,12 @@ public final class SystemCalls {
     public static DatagramSocket datagram(int port) throws SocketException {
         return new DatagramSocket(port);
     }
-    public static Thread thread(Runnable action) {
-        Thread thread = new Thread(action);
+    public static Thread thread(Runnable عمل) {
+        Thread thread = new Thread(عمل);
         thread.start();
         return thread;
     }
-    public static Process execute(List<String> command) throws IOException {
-        return new ProcessBuilder(command).start();
+    public static Process execute(List<String> حڪم) throws IOException {
+        return new ProcessBuilder(حڪم).start();
     }
 }

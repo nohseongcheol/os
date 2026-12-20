@@ -36,7 +36,7 @@ extern int përdorues_fut(uintptr_t futje_p, uintptr_t Stivë_hapësira_ruajtës
 extern void përdorues_Kthe(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t rrënjë_email[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t mes[4][512] __attribute__((aligned(4096)));
 static uint64_t faqe_Listë[përdorues_faqe_COUNT] __attribute__((aligned(4096)));
 static uint8_t Lejet_Listë[përdorues_faqe_COUNT];
 static int Aktiv, skedar_Listë[16], 리눅스규약;
@@ -101,22 +101,22 @@ static void Ndal_TIMEOUT(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void nis_TIMEOUT(void) {
-    uint64_t 간격 = FREQUENCY * 2, aktivizoj = 1;
-    마감시각 = Ora_VALUE() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(aktivizoj) : "memory");
+    uint64_t Hapësira = FREQUENCY * 2, aktivizoj = 1;
+    마감시각 = Ora_VALUE() + Hapësira;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(Hapësira), "r"(aktivizoj) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned të_dhëna_bllokoj = 0; të_dhëna_bllokoj < 4; të_dhëna_bllokoj++) {
-        rrënjë_email[të_dhëna_bllokoj] = (uintptr_t)가운데[të_dhëna_bllokoj] | 3;
+        rrënjë_email[të_dhëna_bllokoj] = (uintptr_t)mes[të_dhëna_bllokoj] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t email = ((uintptr_t)të_dhëna_bllokoj << 30) | ((uintptr_t)순번 << 21);
-            가운데[të_dhëna_bllokoj][순번] = email | 1 | 접근표시 | përdorues_Jo_zbatoj;
-            if (email >= 0xfc000000ul) 가운데[të_dhëna_bllokoj][순번] |= Jo_zbatoj_leje; // Device-nGnRnE
-            else 가운데[të_dhëna_bllokoj][순번] |= 보통기억; // Normal, non-cacheable
+            mes[të_dhëna_bllokoj][순번] = email | 1 | 접근표시 | përdorues_Jo_zbatoj;
+            if (email >= 0xfc000000ul) mes[të_dhëna_bllokoj][순번] |= Jo_zbatoj_leje; // Device-nGnRnE
+            else mes[të_dhëna_bllokoj][순번] |= 보통기억; // Normal, non-cacheable
         }
     }
     for (unsigned SECOND_VALUE = 0; SECOND_VALUE < përdorues_faqe_COUNT / 512; SECOND_VALUE++)
-        가운데[0][(përdorues_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(faqe_Listë + SECOND_VALUE * 512) | 3;
+        mes[0][(përdorues_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(faqe_Listë + SECOND_VALUE * 512) | 3;
     for (unsigned 순번 = 0; 순번 < përdorues_faqe_COUNT; 순번++) faqe_Listë[순번] = (përdorues_BASE + 순번 * përmasat_e_faqes) | bërthamë_faqe;
     uint64_t Memorie_atribut_regjistroj = 0x4400, email_Përkthimi_kontroll = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -147,7 +147,7 @@ void 사용자체계준비(void) {
 }
 
 typedef struct {
-    unsigned char 형식식별[16]; uint16_t TYPE_kategori, makinë_TYPE; uint32_t 판번호;
+    unsigned char 형식식별[16]; uint16_t TYPE_kategori, makinë_TYPE; uint32_t Versioni;
     uint64_t futje_p, program_Kreu_OFFSET, seksion_Kreu_OFFSET; uint32_t konfigurim_Shërbimi_i_transferimit_inteligjent_në_sfond;
     uint16_t 실행머리크기, program_Kreu_futje_ndryshoj_përmasat, program_Kreu_COUNT, seksion_Kreu_futje_ndryshoj_përmasat, seksion_Kreu_COUNT, seksion_emër_tabelë_INDEX;
 } 실행파일머리;
@@ -167,9 +167,9 @@ static int 부가정보검사(const unsigned char *të_dhëna_pozicioni, size_t 
         const unsigned char Emër[] = {'J','K','O','R','O','S',0};
         int 일치 = 낱말들[0] == sizeof(Emër) && 낱말들[1] == 4 && 낱말들[2] == 1;
         if (일치) for (unsigned 순번 = 0; 순번 < sizeof(Emër); 순번++) if (të_dhëna_pozicioni[현재위치 + 순번] != Emër[순번]) 일치 = 0;
-        uint32_t 판번호 = 0;
-        if (일치) memcpy(&판번호, të_dhëna_pozicioni + 현재위치 + 이름영역크기, 4);
-        if (일치 && 판번호 == 1) return 1;
+        uint32_t Versioni = 0;
+        if (일치) memcpy(&Versioni, të_dhëna_pozicioni + 현재위치 + 이름영역크기, 4);
+        if (일치 && Versioni == 1) return 1;
         현재위치 += 이름영역크기 + 설명크기;
     }
     return 0;
@@ -179,7 +179,7 @@ static int 실행파일검사(const unsigned char *të_dhëna, size_t Madhësi, 
     실행파일머리 실행머리; memcpy(&실행머리, të_dhëna, sizeof(실행머리));
     if (실행머리.형식식별[0] != 127 || 실행머리.형식식별[1] != 'E' || 실행머리.형식식별[2] != 'L' || 실행머리.형식식별[3] != 'F' ||
         실행머리.형식식별[4] != 2 || 실행머리.형식식별[5] != 1 || 실행머리.형식식별[6] != 1 || (실행머리.형식식별[7] != 0 && (!리눅스방식 || 실행머리.형식식별[7] != 3)) ||
-        실행머리.TYPE_kategori != 2 || 실행머리.makinë_TYPE != 183 || 실행머리.판번호 != 1 || 실행머리.konfigurim_Shërbimi_i_transferimit_inteligjent_në_sfond || 실행머리.실행머리크기 != sizeof(실행머리) ||
+        실행머리.TYPE_kategori != 2 || 실행머리.makinë_TYPE != 183 || 실행머리.Versioni != 1 || 실행머리.konfigurim_Shërbimi_i_transferimit_inteligjent_në_sfond || 실행머리.실행머리크기 != sizeof(실행머리) ||
         실행머리.program_Kreu_futje_ndryshoj_përmasat != sizeof(실행파일구획) || !실행머리.program_Kreu_COUNT || 실행머리.program_Kreu_COUNT > 16 ||
         실행머리.program_Kreu_OFFSET < sizeof(실행머리) || !포함된범위(실행머리.program_Kreu_OFFSET, (uint64_t)실행머리.program_Kreu_COUNT * sizeof(실행파일구획), Madhësi)) return 사용자실행파일오류;
     uint8_t 사용량[(përdorues_IMAGE_mbaroj - përdorues_BASE) / përmasat_e_faqes] = {0};
@@ -363,7 +363,7 @@ static intptr_t 자체체계호출(përdorues_kuadër *skedar_futje) {
         llogaritje=(int32_t)보드글자읽기();
         if(llogaritje==-4096)return llogaritje;
         nis_TIMEOUT();return llogaritje<0?-11:llogaritje;
-    case 17: { // 유한한 협력 Prit_VALUE: 통신 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
+    case 17: { // 유한한 협력 Prit_VALUE: Komunikimi 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
         if (첫째값 > 100) return -22;
         uint64_t mbaroj_Ora = Ora_VALUE() + FREQUENCY * 첫째값 / 1000;
         do { 통신망살피기(); 파일전송살피기(); __asm__ volatile("yield"); } while (Ora_VALUE() < mbaroj_Ora);
@@ -384,7 +384,7 @@ static intptr_t 자체체계호출(përdorues_kuadër *skedar_futje) {
     case 21:
         if(kodi_i_karakterit>127)return -22;if(!사용자범위(SECOND_VALUE,kodi_i_karakterit*sizeof(uint32_t),0))return -14;
         return 화면글(pronari_objekt,첫째값,(const uint32_t *)SECOND_VALUE,kodi_i_karakterit);
-    case 22: // 화면 Madhësi pyetja_VALUE: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // ekran Madhësi pyetja_VALUE: 0=gjerësia, 1=lartësia. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(përdorues_kuadër *skedar_futje) {
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(përdorues_kuadër *skedar_futje) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(skedar_futje) : 자체체계호출(skedar_futje);
 }
 static void Kthe_bërthamë(përdorues_kuadër *skedar_futje, int llogaritje) {
@@ -581,3 +581,14 @@ uintptr_t panel_përdorues_vlerësoj(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].të_dhëna, 잘못된실행항목들[순번].Madhësi) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(panel_kontroll_përdoruesi) board_user_control __attribute__((alias("panel_kontroll_përdoruesi")));
+extern __typeof__(panel_përdorues_skedar) board_user_file __attribute__((alias("panel_përdorues_skedar")));
+extern __typeof__(panel_përdorues_varg) board_user_run __attribute__((alias("panel_përdorues_varg")));
+extern __typeof__(panel_përdorues_vlerësoj) board_user_validate __attribute__((alias("panel_përdorues_vlerësoj")));
+extern __typeof__(përdorues_përjashtim) user_exception __attribute__((alias("përdorues_përjashtim")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

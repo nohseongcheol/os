@@ -11,14 +11,14 @@ import time
 tūranga = Path(__file__).resolve().parents[1]
 
 
-def 기다리기(검사, 설명, 제한=15):
+def 기다리기(검사, Whakaaturanga, 제한=15):
     끝 = time.monotonic() + 제한
     while time.monotonic() < 끝:
         mēhua = 검사()
         if mēhua:
             return mēhua
         time.sleep(0.05)
-    raise AssertionError('TIME_uara 초과: ' + 설명)
+    raise AssertionError('TIME_uara 초과: ' + Whakaaturanga)
 
 
 def 시험(종류):
@@ -59,15 +59,15 @@ def 시험(종류):
                     raise AssertionError('QEMU 비정상 Putaatu_kaupapa: ' + str(Hātepe_uara.returncode))
                 return aho_uara.encode('utf-8') in LOG_RECORD[whakahaere:]
 
-            def 명령시험(입력, 기대):
+            def 명령시험(kōkuhunga, 기대):
                 whakahaere = len(LOG_RECORD)
-                직렬.sendall(입력.encode('ascii'))
+                직렬.sendall(kōkuhunga.encode('ascii'))
                 기다리기(lambda: 포함(기대, whakahaere), 기대)
                 기다리기(lambda: 포함('jkoros> ', whakahaere), 'tono 후 프롬프트')
 
             기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
             assert b'JAVA SELFTEST PASS' in LOG_RECORD
-            assert '자바 기계어 kākano_uara_0611a8a8 whakahaere'.encode() in LOG_RECORD
+            assert 'Java 기계어 kākano_uara_0611a8a8 whakahaere'.encode() in LOG_RECORD
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')
@@ -89,12 +89,12 @@ def 시험(종류):
             for kī_uara in ('i', 'n', 'f', 'o', 'ret'):
                 kaupane_uara.sendall(('sendkey ' + kī_uara + ' 30\n').encode())
                 time.sleep(0.09)
-            기다리기(lambda: 포함('embedded subset JVM / polling kernel', whakahaere), 'PS/2 info 입력')
+            기다리기(lambda: 포함('embedded subset JVM / polling kernel', whakahaere), 'PS/2 info kōkuhunga')
             명령시험('echo ' + 'a' * 150 + '\n', 'a' * 123)
             직렬.sendall(b'halt\n')
             기다리기(lambda: 포함('HALTED'), '정지 tono')
             assert b'PANIC' not in LOG_RECORD and b'SELFTEST FAIL' not in LOG_RECORD
-            print('PASS: {} 부팅, Java 자체 시험, 직렬 tono, PS/2 입력, tiritiri_Rokiroki/반환, 정지'.format(종류))
+            print('PASS: {} 부팅, Java 자체 시험, 직렬 tono, PS/2 kōkuhunga, tiritiri_Rokiroki/반환, 정지'.format(종류))
             return LOG_RECORD.decode('utf-8', 'replace')
         finally:
             직렬.close()

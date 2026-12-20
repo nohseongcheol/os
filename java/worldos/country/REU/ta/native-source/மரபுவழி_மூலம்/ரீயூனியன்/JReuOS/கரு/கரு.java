@@ -3,7 +3,7 @@ package ரீயூனியன்.JReuOS.கரு;
 
 import ரீயூனியன்.JReuOS.기억공간.நினைவகம்_மேலாளர்;
 import ரீயூனியன்.JReuOS.기억공간.பக்கம்_மேலாளர்;
-import ரீயூனியன்.JReuOS.입력.입력관리자;
+import ரீயூனியன்.JReuOS.உள்ளீடு.입력관리자;
 import ரீயூனியன்.JReuOS.작업.செயலகம்_மதிப்பு;
 import ரீயூனியன்.JReuOS.작업.திட்டமிடுநர்;
 import ரீயூனியன்.JReuOS.체계호출.체계호출;

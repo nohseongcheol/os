@@ -18,13 +18,13 @@ public final class Workspace {
     private final JTextField LALANA = new JTextField("LOHARANO.java", 26);
     private final JTextField Anarana = new JTextField("LOHARANO", 15);
     private final JTextField arguments = new JTextField(25);
-    private final Properties messages = new Properties();
+    private final Properties Hafatry_ny_rindrankajy = new Properties();
     private final Path Lahatahiry = Paths.get(System.getProperty("user.home"), "workspace");
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private volatile Process process;
 
     private String Mari_tsoratra(String key) {
-        return messages.getProperty(key, key);
+        return Hafatry_ny_rindrankajy.getProperty(key, key);
     }
 
     private void append(String Soratra) {
@@ -110,7 +110,7 @@ public final class Workspace {
         catch (Exception exception) { Tsy_fetezana(exception); }
     }
 
-    private void choose() {
+    private void Misafidia_rakitra_iray() {
         JFileChooser chooser = new JFileChooser(Lahatahiry.toFile());
         if (chooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION) {
             LALANA.setText(chooser.getSelectedFile().getAbsolutePath());
@@ -120,7 +120,7 @@ public final class Workspace {
 
     private void initialize() {
         try (Reader reader = new InputStreamReader(Workspace.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
-            messages.load(reader);
+            Hafatry_ny_rindrankajy.load(reader);
             Files.createDirectories(Lahatahiry);
         } catch (Exception exception) { throw new IllegalStateException(exception); }
         window.setTitle(Mari_tsoratra("workspace") + " · WorldOS " + Mari_tsoratra("identity"));
@@ -139,7 +139,7 @@ public final class Workspace {
         Rakitra.add(new JLabel(Mari_tsoratra("file"))); Rakitra.add(LALANA);
         Tontonana.add(Rakitra);
         JPanel Anjam_pitaovana = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        button(Anjam_pitaovana, "open", () -> choose());
+        button(Anjam_pitaovana, "open", () -> Misafidia_rakitra_iray());
         button(Anjam_pitaovana, "save", () -> Raiketo());
         button(Anjam_pitaovana, "compile", () -> compile(false));
         button(Anjam_pitaovana, "run", () -> compile(true));

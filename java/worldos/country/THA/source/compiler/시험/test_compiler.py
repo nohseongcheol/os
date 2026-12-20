@@ -14,7 +14,7 @@ class การทดสอบ_ดั้งเดิม(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.ไดเรกทอรี_ค่า = Path(self.임시.name)
 
-    def คอมไพล์_แหล่ง(self, รหัสต้นฉบับ, ผนวก_รายการ=None, 성공=True, เป้าหมาย='linux', 내보냄=None):
+    def คอมไพล์_แหล่ง(self, รหัสต้นฉบับ, ผนวก_รายการ=None, ความสําเร็จ=True, เป้าหมาย='linux', 내보냄=None):
         พาธ_รายการ = []
         for ชื่อ, เนื้อหา_ค่า in dict({'시험': รหัสต้นฉบับ}, **(ผนวก_รายการ or {})).items():
             เส้นทาง = self.ไดเรกทอรี_ค่า / (ชื่อ + '.java')
@@ -24,7 +24,7 @@ class การทดสอบ_ดั้งเดิม(unittest.TestCase):
         if 내보냄 is not None: คําสั่ง += ['--export', 내보냄]
         ผลลัพธ์ = subprocess.run(คําสั่ง + พาธ_รายการ,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if ความสําเร็จ:
             self.assertEqual(ผลลัพธ์.returncode, 0, ผลลัพธ์.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(ผลลัพธ์.returncode, 0)
@@ -42,7 +42,7 @@ class การทดสอบ_ดั้งเดิม(unittest.TestCase):
                        [str(เส้นทาง) for เส้นทาง in self.ไดเรกทอรี_ค่า.glob('*.java')], check=True, timeout=30)
         기대 = subprocess.run(['java', '-cp', str(self.ไดเรกทอรี_ค่า), 'โฮสต์'], timeout=5).returncode
         ค่าจริง_ข้อมูล = self.실행결과()
-        self.assertGreaterEqual(ค่าจริง_ข้อมูล, 0, '신호로 종료됨 (샌드박스의 32비트 syscall 제한 여부 ยืนยัน)')
+        self.assertGreaterEqual(ค่าจริง_ข้อมูล, 0, '신호로 종료됨 (샌드박스의 32비트 syscall ขีดจํากัด 여부 ยืนยัน)')
         self.assertEqual(ค่าจริง_ข้อมูล, 기대)
 
     def test_정수연산과이동(self):
@@ -52,14 +52,14 @@ class การทดสอบ_ดั้งเดิม(unittest.TestCase):
                     + (가 << 나) + (가 >> 나) + (가 >>> 나);
             }
             public static int เรียกใช้งาน() {
-                int 합 = 7;
+                int ผลรวม = 7;
                 int ค่า = 12345;
                 for (int ดัชนี = -65; ดัชนี <= 65; ดัชนี++) {
                     ค่า = ค่า * 1664525 + 1013904223;
-                    합 = 합 * 31 + 섞기(ค่า, ดัชนี);
-                    합 += (byte)ค่า + (short)ค่า + (char)ค่า;
+                    ผลรวม = ผลรวม * 31 + 섞기(ค่า, ดัชนี);
+                    ผลรวม += (byte)ค่า + (short)ค่า + (char)ค่า;
                 }
-                return (합 & 0x7fffffff) % 251;
+                return (ผลรวม & 0x7fffffff) % 251;
             }
         }''')
 
@@ -67,11 +67,11 @@ class การทดสอบ_ดั้งเดิม(unittest.TestCase):
         self.자바대조('''public class 시험 {
             static int[] ค่า = {0, 1, -1, 7, -7, 2147483647, -2147483648};
             public static int เรียกใช้งาน() {
-                int 합 = 13;
+                int ผลรวม = 13;
                 for (int 가 = 0; 가 < ค่า.length; 가++)
                     for (int 나 = 1; 나 < ค่า.length; 나++)
-                        합 = 합 * 31 + ค่า[가] / ค่า[나] + ค่า[가] % ค่า[나];
-                return (합 & 0x7fffffff) % 251;
+                        ผลรวม = ผลรวม * 31 + ค่า[가] / ค่า[나] + ค่า[가] % ค่า[나];
+                return (ผลรวม & 0x7fffffff) % 251;
             }
         }''')
 
@@ -131,9 +131,9 @@ class การทดสอบ_ดั้งเดิม(unittest.TestCase):
 
     def test_wide지역변수(self):
         การประกาศ = '\n'.join('int ค่า{} = {};'.format(ดัชนี, ดัชนี) for ดัชนี in range(270))
-        덧셈 = '+'.join('ค่า{}'.format(ดัชนี) for ดัชนี in range(270))
+        การบวก = '+'.join('ค่า{}'.format(ดัชนี) for ดัชนี in range(270))
         self.자바대조('public class 시험 { public static int เรียกใช้งาน() {' + การประกาศ +
-                    'ค่า_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'ค่า269 += 300; return (' + การบวก + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class การทดสอบ_ดั้งเดิม(unittest.TestCase):
         ]
         for เนื้อความ_ค่า in 경우들:
             with self.subTest(เนื้อความ_ค่า=เนื้อความ_ค่า):
-                self.คอมไพล์_แหล่ง('public class 시험 { ' + เนื้อความ_ค่า + ' }', 성공=False)
+                self.คอมไพล์_แหล่ง('public class 시험 { ' + เนื้อความ_ค่า + ' }', ความสําเร็จ=False)
 
     def test_실패시기존출력보존(self):
         ข้อความออก = self.ไดเรกทอรี_ค่า / 'native'
         ข้อความออก.write_bytes(b'original-output')
-        self.คอมไพล์_แหล่ง('public class 시험 { public static int เรียกใช้งาน() { return missing; } }', 성공=False)
+        self.คอมไพล์_แหล่ง('public class 시험 { public static int เรียกใช้งาน() { return missing; } }', ความสําเร็จ=False)
         self.assertEqual(ข้อความออก.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,15 +188,19 @@ class การทดสอบ_ดั้งเดิม(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.ไดเรกทอรี_ค่า / 'native')]))
         # ผู้ใช้ ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.คอมไพล์_แหล่ง('public class 시험 { public static int เรียกใช้งาน() { return อุปกรณ์_ค่า.포트읽기(1); } }',
-                    {'อุปกรณ์_ค่า': 'public class อุปกรณ์_ค่า { public static native int 포트읽기(int ค่า); }'}, 성공=False, เป้าหมาย='user')
+                    {'อุปกรณ์_ค่า': 'public class อุปกรณ์_ค่า { public static native int 포트읽기(int ค่า); }'}, ความสําเร็จ=False, เป้าหมาย='user')
 
     def การทดสอบ_ส่งออก_การตรวจสอบความถูกต้อง(self):
         รหัสต้นฉบับ = 'public class 시험 { public static int เรียกใช้งาน() { return 0; } static int 호출(int ค่า) { return ค่า; } }'
         self.คอมไพล์_แหล่ง(รหัสต้นฉบับ, เป้าหมาย='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.ไดเรกทอรี_ค่า / 'native')]))
-        self.คอมไพล์_แหล่ง(รหัสต้นฉบับ, 성공=False, 내보냄='bad;name=시험.호출')
-        self.คอมไพล์_แหล่ง(รหัสต้นฉบับ, 성공=False, 내보냄='missing=시험.없음')
+        self.คอมไพล์_แหล่ง(รหัสต้นฉบับ, ความสําเร็จ=False, 내보냄='bad;name=시험.호출')
+        self.คอมไพล์_แหล่ง(รหัสต้นฉบับ, ความสําเร็จ=False, 내보냄='missing=시험.없음')
 
+
+
+การทดสอบ_ดั้งเดิม.test_การทดสอบ_การเตรียมใช้งาน_วงกลม = การทดสอบ_ดั้งเดิม.การทดสอบ_การเตรียมใช้งาน_วงกลม
+การทดสอบ_ดั้งเดิม.test_การทดสอบ_ส่งออก_การตรวจสอบความถูกต้อง = การทดสอบ_ดั้งเดิม.การทดสอบ_ส่งออก_การตรวจสอบความถูกต้อง
 
 if __name__ == '__main__':
     unittest.main()

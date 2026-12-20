@@ -51,5 +51,533 @@
     "etymology_review": "pending",
     "whole_roles": 1371,
     "pending_roles": 2275
+  },
+  "residual_names": {
+    "global_roles": {
+      "가운데": "урта",
+      "거리": "ара",
+      "너비": "киңлек",
+      "넷째": "дүртенче",
+      "다섯째": "бишенче",
+      "둘": "ике",
+      "둘째": "икенче",
+      "밀리초": "миллисекунд",
+      "사각형": "турыпочмак",
+      "색": "төс",
+      "설명": "Тасвир",
+      "성공": "уңыш",
+      "셋째": "өченче",
+      "예제": "мисал",
+      "왼쪽": "сул",
+      "이유": "сәбәп",
+      "접두": "Өстәлмә",
+      "첫째": "беренче",
+      "초": "секунд",
+      "판번호": "Юрама",
+      "하나": "бер",
+      "뜻": "мәгънә",
+      "test_낱말": "test_сүз",
+      "test_언어": "test_Тел",
+      "간격": "Ара",
+      "계속": "Дәвам_итү",
+      "깊이": "Тирәнлек",
+      "높이": "Биеклек",
+      "뒤로": "Кире",
+      "방향": "Юнәлеш",
+      "새라이브러리": "Яңа_китапханә",
+      "새이름": "Яңа_исем",
+      "수정": "Үзгәртү",
+      "아래": "Аскы_кырый_буенча",
+      "위": "Өске_кырый_буенча",
+      "자바": "Java",
+      "지우기": "Бетерү",
+      "특수": "Махсус"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "урта",
+      "wikt/middle",
+      {
+        "entry_language": "Tatar",
+        "form": "*ortu",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "간격": [
+      "Ара",
+      "ui/libreoffice/e94cca7ab8b39a8e"
+    ],
+    "거리": [
+      "ара",
+      "wikt/distance"
+    ],
+    "계속": [
+      "Дәвам итү",
+      "commonvoice/tt/pages/contribute/common.ftl#continue"
+    ],
+    "기계": [
+      "машина",
+      "wikt/machine"
+    ],
+    "기호": [
+      "символ",
+      "wikt/symbol"
+    ],
+    "깊이": [
+      "Тирәнлек",
+      "ui/libreoffice/81f12a100b2e348a"
+    ],
+    "너비": [
+      "киңлек",
+      "wd/P2049"
+    ],
+    "넷째": [
+      "дүртенче",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "Биеклек",
+      "ui/libreoffice/b73fd14ac6541efd"
+    ],
+    "다섯째": [
+      "бишенче",
+      "wikt/fifth"
+    ],
+    "도구": [
+      "Кораллар",
+      "mw/toolbox"
+    ],
+    "동작": [
+      "Гамәл",
+      "ui/libreoffice/bab85d970b2388e0"
+    ],
+    "둘": [
+      "ике",
+      "wikt/two"
+    ],
+    "둘째": [
+      "икенче",
+      "wikt/second"
+    ],
+    "뒤로": [
+      "Кире",
+      "commonvoice/tt/pages/demo.ftl#card-button-back"
+    ],
+    "뜻": [
+      "мәгънә",
+      "wikt-native/Tatar",
+      {
+        "entry_language": "Tatar",
+        "form": "مَعْنَى",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "밀리초": [
+      "миллисекунд",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "Юнәлеш",
+      "ui/libreoffice/10083f0d7768a0dd"
+    ],
+    "사각형": [
+      "турыпочмак",
+      "wikt/rectangle"
+    ],
+    "새라이브러리": [
+      "Яңа китапханә",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "Яңа исем",
+      "ui/libreoffice/2fd63ad46ce3f4b2"
+    ],
+    "색": [
+      "төс",
+      "wd/Q1075",
+      {
+        "entry_language": "Tatar",
+        "form": "*tǖs",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "설명": [
+      "Тасвир",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "уңыш",
+      "wikt/success"
+    ],
+    "셋째": [
+      "өченче",
+      "wikt/third"
+    ],
+    "수정": [
+      "Үзгәртү",
+      "ui/libreoffice/e7f16165711fa81c"
+    ],
+    "아래": [
+      "Аскы кырый буенча",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "예제": [
+      "мисал",
+      "wikt/example"
+    ],
+    "오류": [
+      "Хата",
+      "ui/libreoffice/b50a6e41412bb184"
+    ],
+    "왼쪽": [
+      "сул",
+      "wikt/left"
+    ],
+    "위": [
+      "Өске кырый буенча",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "이름": [
+      "исем",
+      "wd/Q82799",
+      {
+        "entry_language": "Tatar",
+        "form": "اِسْم",
+        "language": "ar",
+        "relation": "derived"
+      }
+    ],
+    "이유": [
+      "сәбәп",
+      "wikt/reason"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "Өстәлмә",
+      "mw/interwiki-prefix-label"
+    ],
+    "지우기": [
+      "Бетерү",
+      "commonvoice/tt/pages/common.ftl#delete"
+    ],
+    "첫째": [
+      "беренче",
+      "wikt/first",
+      {
+        "entry_language": "Tatar",
+        "form": "برنج",
+        "language": "otk",
+        "relation": "derived"
+      }
+    ],
+    "초": [
+      "секунд",
+      "cldr/duration-second"
+    ],
+    "특수": [
+      "Махсус",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "판번호": [
+      "Юрама",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "бер",
+      "wikt/one",
+      {
+        "entry_language": "Tatar",
+        "form": "*bīr",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/e94cca7ab8b39a8e": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "commonvoice/tt/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/tt/pages/contribute/common.ftl"
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "wikt/symbol": {
+      "url": "https://en.wiktionary.org/wiki/symbol#English"
+    },
+    "ui/libreoffice/81f12a100b2e348a": {
+      "component": "svx",
+      "context": "extrustiondepthdialog|label2",
+      "korean": "깊이",
+      "msgid": "Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "ui/libreoffice/b73fd14ac6541efd": {
+      "component": "svx",
+      "context": "compressgraphicdialog|label4",
+      "korean": "높이:",
+      "msgid": "Height:",
+      "roles": [
+        "높이"
+      ]
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "ui/libreoffice/bab85d970b2388e0": {
+      "component": "svx",
+      "context": "acceptrejectchangesdialog|calcaction",
+      "korean": "동작",
+      "msgid": "Action",
+      "roles": [
+        "동작"
+      ]
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/tt/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/tt/pages/demo.ftl"
+    },
+    "wikt-native/Tatar/мәгънә": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BC%D3%99%D0%B3%D1%8A%D0%BD%D3%99#Tatar",
+      "language": "tt"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "ui/libreoffice/10083f0d7768a0dd": {
+      "component": "sc",
+      "context": "filldlg|label1",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/2fd63ad46ce3f4b2": {
+      "component": "cui",
+      "context": "RID_SVXSTR_LABEL_NEW_NAME",
+      "korean": "새 이름(~N)",
+      "msgid": "~New name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "ui/libreoffice/e7f16165711fa81c": {
+      "component": "sfx2",
+      "context": "STR_GID_MODIFY",
+      "korean": "수정",
+      "msgid": "Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "wikt/example": {
+      "url": "https://en.wiktionary.org/wiki/example#English"
+    },
+    "ui/libreoffice/b50a6e41412bb184": {
+      "component": "vcl",
+      "context": "SV_MSGBOX_ERROR",
+      "korean": "오류",
+      "msgid": "Error",
+      "roles": [
+        "오류"
+      ]
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "wikt/reason": {
+      "url": "https://en.wiktionary.org/wiki/reason#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/tt/pages/common.ftl#delete": {
+      "key": "delete",
+      "english": "Delete",
+      "korean": "삭제",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/tt/pages/common.ftl"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_сүз",
+      "subject_role": "단어",
+      "attestation": [
+        "сүз",
+        "wikt-native/Tatar",
+        {
+          "entry_language": "Tatar",
+          "form": "*söŕ",
+          "language": "trk-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Tatar/сүз": {
+          "url": "https://en.wiktionary.org/wiki/%D1%81%D2%AF%D0%B7#Tatar",
+          "language": "tt"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Тел",
+      "subject_role": "언어",
+      "attestation": [
+        "Тел",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "tt",
+          "form": "*til",
+          "language": "trk-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

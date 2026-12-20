@@ -48,9 +48,9 @@ public final class 체계호출 {
         return 현재과정.파일서술자().열기(이름);
     }
 
-    public int 읽기(과정 현재과정, int 서술자, byte[] 받을곳, int 크기) {
+    public int 읽기(과정 현재과정, int 서술자, byte[] 받을곳, int Greeße) {
         if (서술자 == 0) {
-            if (크기 <= 0 || 받을곳.length == 0) {
+            if (Greeße <= 0 || 받을곳.length == 0) {
                 return 0;
             }
             입력사건 사건 = 입력관리.다음사건();
@@ -60,18 +60,18 @@ public final class 체계호출 {
             받을곳[0] = (byte) 사건.첫째값();
             return 1;
         }
-        return 현재과정.파일서술자().읽기(서술자, 받을곳, 크기);
+        return 현재과정.파일서술자().읽기(서술자, 받을곳, Greeße);
     }
 
-    public int 쓰기(과정 현재과정, int 서술자, byte[] 자료, int 크기) {
+    public int 쓰기(과정 현재과정, int 서술자, byte[] 자료, int Greeße) {
         if (서술자 != 1 && 서술자 != 2) {
             return 현재과정.파일서술자().열려있음(서술자) ? -30 : -9;
         }
-        if (크기 < 0 || 크기 > 자료.length) {
+        if (Greeße < 0 || Greeße > 자료.length) {
             return -22;
         }
-        장치.직렬출력(new String(자료, 0, 크기, java.nio.charset.StandardCharsets.UTF_8));
-        return 크기;
+        장치.직렬출력(new String(자료, 0, Greeße, java.nio.charset.StandardCharsets.UTF_8));
+        return Greeße;
     }
 
     public int 닫기(과정 현재과정, int 서술자) {
@@ -218,11 +218,11 @@ public final class 체계호출 {
             return -7;
         }
         for (실행파일적재기.구역 구역 : 영상.구역들()) {
-            if ((구역.깃발() & 2) == 0 || 구역.크기() == 0) {
+            if ((구역.깃발() & 2) == 0 || 구역.Greeße() == 0) {
                 continue;
             }
             int 첫쪽 = 구역.주소() / 쪽관리자.쪽크기;
-            int 끝쪽 = (구역.주소() + 구역.크기() + 쪽관리자.쪽크기 - 1) / 쪽관리자.쪽크기;
+            int 끝쪽 = (구역.주소() + 구역.Greeße() + 쪽관리자.쪽크기 - 1) / 쪽관리자.쪽크기;
             for (int 번호 = 첫쪽; 번호 < 끝쪽; 번호++) {
                 int 주소 = 번호 * 쪽관리자.쪽크기;
                 try {
@@ -232,9 +232,9 @@ public final class 체계호출 {
                     쪽관리.쪽연결(현재과정.주소공간(), 주소, true);
                 }
             }
-            for (int 번호 = 0; 번호 < 구역.크기(); 번호++) {
-                byte 값 = 구역.종류() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
-                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.주소() + 번호, 값);
+            for (int 번호 = 0; 번호 < 구역.Greeße(); 번호++) {
+                byte Kennung_oder_Dateinoame = 구역.종류() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
+                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.주소() + 번호, Kennung_oder_Dateinoame);
             }
         }
         현재과정.실행문맥설정(영상.시작주소(), 인자, 환경);

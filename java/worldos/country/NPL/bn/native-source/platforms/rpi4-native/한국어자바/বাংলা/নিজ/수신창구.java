@@ -20,8 +20,8 @@ public final class 수신창구 {
         catch (RuntimeException ত্রুটি) { throw 예외변환.কার্যকর_করুন_আদেশ(ত্রুটি); }
     }
     public int পোর্ট_নম্বর() { return 표준창구.getLocalPort(); }
-    public void টাইমআউট(int 밀리초) throws ইনপুট_আউটপুট_ব্যতিক্রম {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void টাইমআউট(int মিলিসেকেন্ড) throws ইনপুট_আউটপুট_ব্যতিক্রম {
+        try { 표준창구.setSoTimeout(মিলিসেকেন্ড);
         } catch (java.io.IOException ত্রুটি) { throw 예외변환.ইনপুট_আউটপুট(ত্রুটি); }
         catch (RuntimeException ত্রুটি) { throw 예외변환.কার্যকর_করুন_আদেশ(ত্রুটি); }
     }

@@ -7,15 +7,15 @@ public final class 명령해석기 {
     static boolean 앞줄;
     static void 원바이트(int boleng) { 보드.직렬쓰기(boleng); }
     static int 줄읽기() { return mothaladi_Morulaganyi.Bala(); }
-    static boolean 나누기(int Bogolo) {
-        int 위치 = 0, 끝 = 0; 토큰수 = 0;
-        while (위치 < Bogolo) {
-            while (위치 < Bogolo && (mothaladi[위치] == 32 || mothaladi[위치] == 9)) 위치++;
-            if (위치 == Bogolo) break;
+    static boolean leswao_le_legolo_la_aroganya(int Bogolo) {
+        int Boemo = 0, 끝 = 0; 토큰수 = 0;
+        while (Boemo < Bogolo) {
+            while (Boemo < Bogolo && (mothaladi[Boemo] == 32 || mothaladi[Boemo] == 9)) Boemo++;
+            if (Boemo == Bogolo) break;
             if (토큰수 == 16) { 단말.Ngwala("Taelo ripaganya_boleng: 인수가 너무 많습니다\n"); return false; }
             시작점[토큰수] = 끝; int 인용 = 0;
-            while (위치 < Bogolo) {
-                int boleng = mothaladi[위치++];
+            while (Boemo < Bogolo) {
+                int boleng = mothaladi[Boemo++];
                 if (인용 == 0 && (boleng == 32 || boleng == 9)) break;
                 if (boleng == 인용) { 인용 = 0; continue; }
                 if (인용 == 0 && (boleng == 39 || boleng == 34)) { 인용 = boleng; continue; }
@@ -64,11 +64,11 @@ public final class 명령해석기 {
         단말.Ngwala("EDIT: Faele 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
         int Bogolo = 0;
         while (true) {
-            단말.Ngwala("edit> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Ngwala("EDIT CANCELLED\n"); return; }
-            if (입력 == 1 && mothaladi[0] == '.') break;
-            if (입력 + 1 > 편집내용.length - Bogolo) { 단말.Ngwala("EDIT CANCELLED: file too large\n"); return; }
-            for (int ditaelopoeletšwa_lokela = 0; ditaelopoeletšwa_lokela < 입력; ditaelopoeletšwa_lokela++) 편집내용[Bogolo++] = mothaladi[ditaelopoeletšwa_lokela];
+            단말.Ngwala("edit> "); int Tlaleletšo = 줄읽기();
+            if (Tlaleletšo < 0) { 단말.Ngwala("EDIT CANCELLED\n"); return; }
+            if (Tlaleletšo == 1 && mothaladi[0] == '.') break;
+            if (Tlaleletšo + 1 > 편집내용.length - Bogolo) { 단말.Ngwala("EDIT CANCELLED: file too large\n"); return; }
+            for (int ditaelopoeletšwa_lokela = 0; ditaelopoeletšwa_lokela < Tlaleletšo; ditaelopoeletšwa_lokela++) 편집내용[Bogolo++] = mothaladi[ditaelopoeletšwa_lokela];
             편집내용[Bogolo++] = 10;
         }
         memori_Difaele.tsela_Thomišo(rulaganya_leina_botelele);
@@ -103,11 +103,11 @@ public final class 명령해석기 {
         단말.Ngwala("LOAD: 두 자리씩 십육진수를 입력하세요. .은 보존, Ctrl-C는 취소합니다\n");
         int Bogolo = 0;
         while (true) {
-            단말.Ngwala("hex> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Ngwala("LOAD CANCELLED\n"); return; }
-            if (입력 == 1 && mothaladi[0] == '.') break;
+            단말.Ngwala("hex> "); int Tlaleletšo = 줄읽기();
+            if (Tlaleletšo < 0) { 단말.Ngwala("LOAD CANCELLED\n"); return; }
+            if (Tlaleletšo == 1 && mothaladi[0] == '.') break;
             int 앞 = -1;
-            for (int ditaelopoeletšwa_lokela = 0; ditaelopoeletšwa_lokela < 입력; ditaelopoeletšwa_lokela++) {
+            for (int ditaelopoeletšwa_lokela = 0; ditaelopoeletšwa_lokela < Tlaleletšo; ditaelopoeletšwa_lokela++) {
                 if (mothaladi[ditaelopoeletšwa_lokela] == 32 || mothaladi[ditaelopoeletšwa_lokela] == 9) continue;
                 int boleng = 십육(mothaladi[ditaelopoeletšwa_lokela]);
                 if (boleng < 0 || Bogolo >= 편집내용.length) { 단말.Ngwala("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.Ngwala("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.Ngwala("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.Ngwala("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.Ngwala("모서리 + 왼쪽 버튼 goga_boleng: 터미널 Bogolo fetoša_boleng; terminal size: kholomo_boleng/rei_boleng\n");
+        단말.Ngwala("모서리 + La_nngele 버튼 goga_boleng: 터미널 Bogolo fetoša_boleng; terminal size: kholomo_boleng/rei_boleng\n");
         단말.Ngwala("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.Ngwala("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.Ngwala("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -287,7 +287,7 @@ public final class 명령해석기 {
         else if (같음(0, "false")) 결과 = 1;
         else if (같음(0, "history")) mothaladi_Morulaganyi.bontšha_pego();
         else if (같음(0, "exit")) {
-            if (šele_tatelanyotlhaka_tirišong.깊이 > 0) { 결과 = 토큰수 == 1 ? šele_tatelanyotlhaka_tirišong.boemo_boleng : šele_Ditholosi.숫자(1); if (결과 < 0 || 결과 > 255) 결과 = 2; šele_tatelanyotlhaka_tirišong.skripte_fetša = true; }
+            if (šele_tatelanyotlhaka_tirišong.Botebo > 0) { 결과 = 토큰수 == 1 ? šele_tatelanyotlhaka_tirišong.boemo_boleng : šele_Ditholosi.숫자(1); if (결과 < 0 || 결과 > 255) 결과 = 2; šele_tatelanyotlhaka_tirišong.skripte_fetša = true; }
             else if (보드.터미널(2) != 0) 터미널(true);
             else 단말.Ngwala("Use Ctrl+A then X to stop QEMU.\n");
         }
@@ -317,7 +317,7 @@ public final class 명령해석기 {
         else if (같음(0, "gui") || 같음(0, "v")) { 보드.터미널(9); teskethopo.phethagatša_taelo(); }
         else if (같음(0, "c")) khenele.씨시험();
         else if (같음(0, "tasks") || 같음(0, "t")) khenele.작업시험();
-        else if (같음(0, "g")) khenele.화면();
+        else if (같음(0, "g")) khenele.Sekirini();
         else if (같음(0, "selftest") || 같음(0, "u")) khenele.사용자시험();
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = 보드.sepetša_mošomiši_tirišo(0); if (처리값 == 0) 단말.Ngwala("ELF DEMO PASS\n"); else Phošo(처리값);
@@ -332,7 +332,7 @@ public final class 명령해석기 {
         else if (같음(0, "samples")) { sehlopha.Lokišetša(); 단말.Ngwala("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
             int Polelo = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (토큰수 != 2 || Polelo < 0) 단말.Ngwala("example java|c|python: 출력, Faele, 네트워크, 그래픽, Java Swing lefastere 예제\n");
+            if (토큰수 != 2 || Polelo < 0) 단말.Ngwala("example java|c|python: 출력, Faele, 네트워크, 그래픽, Java Swing lefastere Mohlala\n");
             else { int 처리값 = 예제꾸러미.hloma_boleng(Polelo); if (처리값 < 0) { Phošo(처리값); if (처리값 == -28) 단말.Ngwala("RAM full: remove unused files, then retry example\n"); } else 단말.Ngwala("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {

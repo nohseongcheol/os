@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define crear_arxiu open
-#define Crear_arxiu creat
-#define tancar_arxiu_dades read
-#define escriure_arxiu_dades write
-#define Tanca_arxiu close
-#define cercar_arxiu lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define suprimir_arxiu_introducció_nom unlink
-#define conjunt_arxiu_durada ftruncate
-#define 파일저장확정 fsync
-#define tancar_arxiu_estat fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int crear_arxiu(const char *arxiu_introducció_nom, int crear_Configuració, ...);
+int Crear_arxiu(const char *arxiu_introducció_nom, mode_t 허가);
+ssize_t tancar_arxiu_dades(int 파일서술자, void *dades, size_t byte_COMPT);
+ssize_t escriure_arxiu_dades(int 파일서술자, const void *dades, size_t byte_COMPT);
+int Tanca_arxiu(int 파일서술자);
+off_t cercar_arxiu(int 파일서술자, off_t DESPLAÇAMENT_VALOR, int Project_rel);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int suprimir_arxiu_introducció_nom(const char *arxiu_introducció_nom);
+int conjunt_arxiu_durada(int 파일서술자, off_t byte_COMPT);
+int 파일저장확정(int 파일서술자);
+int tancar_arxiu_estat(int 파일서술자, struct stat *Estat_VALOR);
+int 파일서술자제어(int 파일서술자, int Ordre, ...);
+#ifdef __cplusplus
+}
+#endif
 #define només_de_lectura_VALOR O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define lectura_escriptura O_RDWR

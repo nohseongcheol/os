@@ -11,11 +11,13 @@ int بەکارهێنەر_دەستپێك(int 미사용값){
 void *memset(void*자료위치,int کۆدی_نووسە,size_t 개수){unsigned char*جێمەبەست_دەیتا=자료위치;while(개수--)*جێمەبەست_دەیتا++=کۆدی_نووسە;return 자료위치;}
 void *memcpy(void*جێمەبەست_دەیتا,const void*رست_دەیتا,size_t 개수){unsigned char*첫째값=جێمەبەست_دەیتا;const unsigned char*둘째값=رست_دەیتا;while(개수--)*첫째값++=*둘째값++;return جێمەبەست_دەیتا;}
 /* 게스트 ELF는 16 KiB 이하: 두 이름이 같은 SVC 본문을 복제하지 않게 한다. */
-__attribute__((noinline)) int pk_rectangle(unsigned پۆوتانی_x,unsigned 세로좌표,unsigned 너비,unsigned 높이,unsigned 색상){return 화면사각형(پۆوتانی_x,세로좌표,너비,높이,색상);}
+__attribute__((noinline)) int pk_rectangle(unsigned پۆوتانی_x,unsigned 세로좌표,unsigned پانی,unsigned بەرزی,unsigned 색상){return 화면사각형(پۆوتانی_x,세로좌표,پانی,بەرزی,색상);}
 __attribute__((noinline)) unsigned pk_ticks_ms(void){return 사용자호출(7,0,0,0,0,0,0);}
 __attribute__((noinline)) int pk_graphics_wait(void){return 화면키기다리기();}
-int 네모그리기(unsigned 가로,unsigned 세로,unsigned 너비,unsigned 높이,unsigned 색상){return pk_rectangle(가로,세로,너비,높이,색상);}
+int 네모그리기(unsigned 가로,unsigned 세로,unsigned پانی,unsigned بەرزی,unsigned 색상){return pk_rectangle(가로,세로,پانی,بەرزی,색상);}
 unsigned 밀리초(void){return pk_ticks_ms();}
 int 그림기다리기(void){return pk_graphics_wait();}
 int 화면너비(void){return 화면너비읽기();}
 int 화면높이(void){return 화면높이읽기();}
+
+extern __typeof__(بەکارهێنەر_دەستپێك) user_start __attribute__((alias("بەکارهێنەر_دەستپێك")));

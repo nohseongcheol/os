@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import Noreg.JNorOS.기억공간.Minne_leiar;
 import Noreg.JNorOS.기억공간.side_leiar;
-import Noreg.JNorOS.입력.입력사건;
+import Noreg.JNorOS.Inndata.입력사건;
 import Noreg.JNorOS.작업.Prosess_VALUE;
 import Noreg.JNorOS.체계호출.체계호출;
 import Noreg.JNorOS.filsystem.실행파일적재기;
@@ -126,7 +126,7 @@ public final class 전체시험 {
         stadfeste(kjerne_VALUE.체계호출().fil_styring(kjerne_VALUE.첫과정(), 서술자, 2, 1) == 0, "Utfør_kommando 시 Lukk Innstillingar");
         stadfeste(kjerne_VALUE.체계호출().Utfør_kommando(kjerne_VALUE.첫과정(), data, new String[] {"시험", "값"}, new String[] {"Språk=한국어"}) == 0, "ELF Utfør_kommando IMAGE_VALUE 적재");
         stadfeste(kjerne_VALUE.첫과정().실행시작주소() == 0x04001000, "Utfør_kommando Køyr_2 ADDRESS 반영");
-        stadfeste(kjerne_VALUE.첫과정().실행인자().length == 2 && kjerne_VALUE.첫과정().환경값().length == 1, "Utfør_kommando 인자와 환경");
+        stadfeste(kjerne_VALUE.첫과정().실행인자().length == 2 && kjerne_VALUE.첫과정().환경값().length == 1, "Utfør_kommando 인자와 Omgivnadar");
         stadfeste(!kjerne_VALUE.첫과정().파일서술자().informasjonsteknologi_opne(서술자), "Utfør_kommando 시 서술자 Lukk");
         stadfeste(kjerne_VALUE.쪽관리().바이트읽기(kjerne_VALUE.첫과정().ADDRESS_område(), 0x04002000) == 0, "빈 data del_VALUE 영 starte");
     }
@@ -142,7 +142,7 @@ public final class 전체시험 {
 
     private static void 하드웨어시험(호스트하드웨어 mobil_VALUE) {
         mobil_VALUE.skrive_port_byte(0x3f8, 0xab);
-        stadfeste(mobil_VALUE.포트바이트읽기(0x3f8) == 0xab, "포트 I_U 경계");
+        stadfeste(mobil_VALUE.포트바이트읽기(0x3f8) == 0xab, "포트 I_U grense");
         stadfeste(mobil_VALUE.직렬기록().contains("JNorOS"), "직렬 LOG_rad");
     }
 

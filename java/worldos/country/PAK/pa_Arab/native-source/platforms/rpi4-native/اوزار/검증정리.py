@@ -11,10 +11,10 @@ import zipfile
 기준 = Path(__file__).resolve().parents[1]
 
 def ہیش_فائل(راہ):
-    계산 = hashlib.sha256()
+    لیکھا = hashlib.sha256()
     with راہ.open('rb') as فائل:
-        for کوائف in iter(lambda: فائل.read(1048576), b''): 계산.update(کوائف)
-    return 계산.hexdigest()
+        for کوائف in iter(lambda: فائل.read(1048576), b''): لیکھا.update(کوائف)
+    return لیکھا.hexdigest()
 
 def چلاؤ():
     جواز_دہی_راہ = 기준/'build/verification'
@@ -53,7 +53,7 @@ def چلاؤ():
     if sorted(پڑتال_جزیات_کاری['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
         raise SystemExit('640×480, 1280×720, 1920×1080 اصلی_کوائف 화면 시험 필요')
     if 자바검사['korean_library_sha256'] != ہیش_فائل(기준/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 پیچھے_قدر 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java 시험 پیچھے_قدر 라이브러리가 바뀌었습니다.')
     for ناں in ('한국어통신시험','한국어예외시험'):
         if not any(داخلہ_قدر['name']==ناں and داخلہ_قدر.get('openjdk_output_equal') for داخلہ_قدر in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+ناں)

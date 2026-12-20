@@ -18,3 +18,14 @@ void 자바출력(maṣíìnì_Ọ̀rọ̀ 자료위치,int 수치,int 줄바꿈
 }
 maṣíìnì_Ọ̀rọ̀ 자바파일쓰기(maṣíìnì_Ọ̀rọ̀ ọ̀nà,maṣíìnì_Ọ̀rọ̀ iye){const char*fọ́nrán_détà=(const char*)iye;unsigned 개수=gígùn_iye(fọ́nrán_détà);int fáìlì_èkù=ṣí_fáìlì((const char*)ọ̀nà,쓰기전용|없으면만들기|내용비우기,0600);if(fáìlì_èkù<0)자바실패();int 반환값=kọ_fáìlì_détà(fáìlì_èkù,fọ́nrán_détà,개수);pa_dé_fáìlì(fáìlì_èkù);if(반환값!=(int)개수)자바실패();return 0;}
 maṣíìnì_Ọ̀rọ̀ 자바파일읽기(maṣíìnì_Ọ̀rọ̀ ọ̀nà){int fáìlì_èkù=ṣí_fáìlì((const char*)ọ̀nà,kàn_kàá_iye,0);if(fáìlì_èkù<0)자바실패();int 개수=fáìlì_ìwọn(fáìlì_èkù);if(개수<0||개수>16384||(unsigned)(개수+8)/8>8192-사용량)자바실패();char*자료위치=(char*)(동적기억공간+사용량);사용량+=(개수+8)/8;int 반환값=파일자료읽기(fáìlì_èkù,자료위치,개수);pa_dé_fáìlì(fáìlì_èkù);if(반환값!=개수)자바실패();자료위치[개수]=0;return (maṣíìnì_Ọ̀rọ̀)자료위치;}
+
+extern __typeof__(자바길이) jlength __attribute__((alias("자바길이")));
+extern __typeof__(자바꺼내기) jpop __attribute__((alias("자바꺼내기")));
+extern __typeof__(자바나누기) jdivide __attribute__((alias("자바나누기")));
+extern __typeof__(자바배열) jarray __attribute__((alias("자바배열")));
+extern __typeof__(자바색인) jindex __attribute__((alias("자바색인")));
+extern __typeof__(자바실패) jfail __attribute__((alias("자바실패")));
+extern __typeof__(자바쌓기) jpush __attribute__((alias("자바쌓기")));
+extern __typeof__(자바출력) jprint __attribute__((alias("자바출력")));
+extern __typeof__(자바파일쓰기) jfwrite __attribute__((alias("자바파일쓰기")));
+extern __typeof__(자바파일읽기) jfread __attribute__((alias("자바파일읽기")));

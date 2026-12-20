@@ -24,13 +24,13 @@ def 편집(기계, 이름, 내용, 저장=True):
         기계.기다림('...> ', 시작)
     시작 = len(기계.기록)
     기계.직렬.sendall(b'.save\n' if 저장 else b'.cancel\n')
-    결과 = 기계.기다림('jkoros> ', 시작)
-    assert ('Saved:' if 저장 else 'Cancelled; original preserved') in 결과, 결과
+    resultaat = 기계.기다림('jkoros> ', 시작)
+    assert ('Saved:' if 저장 else 'Cancelled; original preserved') in resultaat, resultaat
 
 
 def 파일주소():
-    결과 = subprocess.check_output(['nm', '-n', str(위치 / 'build/kernel.elf')], universal_newlines=True)
-    for 줄 in 결과.splitlines():
+    resultaat = subprocess.check_output(['nm', '-n', str(위치 / 'build/kernel.elf')], universal_newlines=True)
+    for 줄 in resultaat.splitlines():
         if 줄.endswith(' ram_files'):
             return int(줄.split()[0], 16)
     raise AssertionError('ram_files symbol missing')
@@ -50,7 +50,7 @@ def 게스트파일(기계, 슬롯, 크기, 경로):
 
 def 실행시험(종류):
     기계 = 가상기계(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, 망=False)
-    결과 = {}
+    resultaat = {}
     try:
         기계.명령('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
         기계.명령('java -version', ['class 45..52 subset; not OpenJDK', 'Exit: 0'])
@@ -99,7 +99,7 @@ def 실행시험(종류):
         기대 = ['720', '21', '0', 'true', 'false', 'true', '-2147483648', 'guest', '5', '2',
                 'sum=21', '12xfalse', 'logic=true', 'b', 'letter=b', '20']
         출력 = 기계.명령('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
-        결과['guest_output'] = 출력
+        resultaat['guest_output'] = 출력
         목록 = 기계.명령('ls', ['Calc.class'])
         크기 = int(re.search(r'Calc\.class\s+(\d+) bytes', 목록).group(1))
         with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as 폴더:
@@ -107,8 +107,8 @@ def 실행시험(종류):
             자료 = 게스트파일(기계, 3, 크기, 경로)
             실제 = subprocess.check_output(['java', '-Xverify:all', '-cp', 폴더, 'Calc', '6', 'guest'], universal_newlines=True)
             assert 실제.splitlines() == 기대, 실제
-            결과['class_sha256'] = hashlib.sha256(자료).hexdigest()
-            결과['openjdk_output'] = 실제
+            resultaat['class_sha256'] = hashlib.sha256(자료).hexdigest()
+            resultaat['openjdk_output'] = 실제
         # 실패한 편집/컴파일은 기존 class를 보존한다.
         편집(기계, 'Calc.java', 'not Java at all', 저장=False)
         기계.명령('javac Calc.java', ['Compiled:', 'Exit: 0'])
@@ -156,9 +156,9 @@ def 실행시험(종류):
         기계.명령('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
         기계.명령('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in 기계.기록.decode('utf-8', 'replace')
-        결과['serial'] = 기계.기록.decode('utf-8', 'replace')
+        resultaat['serial'] = 기계.기록.decode('utf-8', 'replace')
         print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
-        return 결과
+        return resultaat
     finally:
         기계.닫기()
 
@@ -236,7 +236,7 @@ def 적재시험():
             경로 = 폴더 / (이름 + '.class'); 경로.write_bytes(자료)
             항목.append(이름 + '.class=' + str(경로))
         묶음 = 폴더 / 'build/java-files.bin'
-        subprocess.run([sys.executable, str(위치 / '도구/자바파일묶기.py'), '-o', str(묶음)] + 항목, check=True)
+        subprocess.run([sys.executable, str(위치 / 'Ulpmiddeln/자바파일묶기.py'), '-o', str(묶음)] + 항목, check=True)
         subprocess.run(['as', '--32', '-o', str(폴더 / 'user.o'), str(위치 / '부팅/사용자.s')], cwd=str(폴더), check=True)
         커널 = 폴더 / 'kernel.elf'
         subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/배치.ld'), '-o', str(커널),
@@ -259,6 +259,6 @@ if __name__ == '__main__':
     해석 = argparse.ArgumentParser()
     해석.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
     인수 = 해석.parse_args()
-    결과 = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
-    결과['import'] = 적재시험()
-    (위치 / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')
+    resultaat = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
+    resultaat['import'] = 적재시험()
+    (위치 / 'build/자바시험.json').write_text(json.dumps(resultaat, ensure_ascii=False, indent=2) + '\n')

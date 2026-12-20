@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""skutečný_data ring 3 ELF/hostit UDP 왕복/chránit_HODNOTA chyba/časová_hodnota 제한/잘못된 ELF를 검증한다."""
+"""skutečný_data ring 3 ELF/hostit UDP 왕복/chránit_HODNOTA chyba/časová_hodnota Limit/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -47,8 +47,8 @@ class virtuální_počítač:
             self.Zavřené()
             raise
 
-    def čekací_stav(self, 문구, Spustit_2=0, 제한=15):
-        끝 = time.monotonic() + 제한
+    def čekací_stav(self, 문구, Spustit_2=0, Limit=15):
+        끝 = time.monotonic() + Limit
         while time.monotonic() < 끝:
             if 문구.encode() in self.LOGZ_ZÁZNAM[Spustit_2:]:
                 return self.LOGZ_ZÁZNAM[Spustit_2:].decode('utf-8', 'replace')
@@ -220,7 +220,7 @@ def Provést_příkaz():
                     počítač.příkaz('run ' + Název, ['Exit: ' + str(Stav_HODNOTA)])
                     počítač.příkaz('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 VÝSLEDEK['protection'] = počítač.LOGZ_ZÁZNAM.decode()
-                print('PASS: uživatelský_prostor Paměť_data/hardware_port 격리, 잘못된 ukazatel/ELF, CPU výjimka, 무한 sprint_HODNOTA 제한', flush=True)
+                print('PASS: uživatelský_prostor Paměť_data/hardware_port 격리, 잘못된 ukazatel/ELF, CPU výjimka, 무한 sprint_HODNOTA Limit', flush=True)
             finally:
                 (pozice / 'build/Ochrana_test-last.log').write_bytes(počítač.LOGZ_ZÁZNAM)
                 počítač.Zavřené()

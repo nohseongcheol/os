@@ -31,9 +31,9 @@ public final class võrk_draiver {
 
     static boolean lähtesta_VALUE() {
         seade_VALUE.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int Käivita_2 = seade_VALUE.밀리초();
+        int Käivita_2 = seade_VALUE.millisekund();
         while ((seade_VALUE.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (seade_VALUE.밀리초() - Käivita_2 > 100) return false;
+            if (seade_VALUE.millisekund() - Käivita_2 > 100) return false;
         saama_ametikoht = 0; 송신칸 = 0;
         seade_VALUE.입출력정수쓰기(입출력기준주소 + 0x30, seade_VALUE.võrk_Mälu());
         for (int INDEX = 0; INDEX < 4; INDEX++) seade_VALUE.입출력정수쓰기(입출력기준주소 + 0x20 + INDEX * 4, seade_VALUE.võrk_Mälu() + 12288);
@@ -45,24 +45,24 @@ public final class võrk_draiver {
         return true;
     }
 
-    static int saatma(int[] andmed, int 길이) {
+    static int saatma(int[] andmed, int pikkus) {
         if (입출력기준주소 == 0) return -19;
-        if (길이 < 14 || 길이 > 1514) return -90;
+        if (pikkus < 14 || pikkus > 1514) return -90;
         int olek_port = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int Käivita_2 = seade_VALUE.밀리초();
+        int Käivita_2 = seade_VALUE.millisekund();
         while ((seade_VALUE.입출력정수읽기(olek_port) & 0x2000) == 0)
-            if (seade_VALUE.밀리초() - Käivita_2 > 100) return -110;
-        int Suurus = 길이 < 60 ? 60 : 길이;
+            if (seade_VALUE.millisekund() - Käivita_2 > 100) return -110;
+        int Suurus = pikkus < 60 ? 60 : pikkus;
         for (int INDEX = 0; INDEX < Suurus; INDEX++)
-            seade_VALUE.kirjutamine_Mälu(seade_VALUE.võrk_Mälu() + 12288 + INDEX, INDEX < 길이 ? andmed[INDEX] : 0);
+            seade_VALUE.kirjutamine_Mälu(seade_VALUE.võrk_Mälu() + 12288 + INDEX, INDEX < pikkus ? andmed[INDEX] : 0);
         seade_VALUE.입출력정수쓰기(olek_port, Suurus | 0x00080000);
-        Käivita_2 = seade_VALUE.밀리초();
+        Käivita_2 = seade_VALUE.millisekund();
         while ((seade_VALUE.입출력정수읽기(olek_port) & 0xe0008000) == 0)
-            if (seade_VALUE.밀리초() - Käivita_2 > 100) return -110;
+            if (seade_VALUE.millisekund() - Käivita_2 > 100) return -110;
         if ((seade_VALUE.입출력정수읽기(olek_port) & 0x8000) == 0) { tõrge_COUNT++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;
-        return 길이;
+        return pikkus;
     }
 
     static int saama(int[] andmed) {
@@ -81,15 +81,15 @@ public final class võrk_draiver {
             if (!lähtesta_VALUE()) 입출력기준주소 = 0;
             return 0;
         }
-        int 길이 = Suurus - 4;
+        int pikkus = Suurus - 4;
         if ((Olek_VALUE & 1) != 0) {
-            for (int INDEX = 0; INDEX < 길이; INDEX++) andmed[INDEX] = seade_VALUE.기억읽기(머리 + 4 + INDEX);
+            for (int INDEX = 0; INDEX < pikkus; INDEX++) andmed[INDEX] = seade_VALUE.기억읽기(머리 + 4 + INDEX);
             saama_COUNT++;
-        } else { 길이 = 0; tõrge_COUNT++; }
+        } else { pikkus = 0; tõrge_COUNT++; }
         saama_ametikoht = (saama_ametikoht + Suurus + 4 + 3) & ~3;
         saama_ametikoht &= 8191;
         seade_VALUE.입출력짧은수쓰기(입출력기준주소 + 0x38, (saama_ametikoht - 16) & 65535);
         seade_VALUE.입출력짧은수쓰기(입출력기준주소 + 0x3e, 0x000f);
-        return 길이;
+        return pikkus;
     }
 }

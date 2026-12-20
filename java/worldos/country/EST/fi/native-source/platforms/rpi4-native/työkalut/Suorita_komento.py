@@ -50,10 +50,10 @@ def 모의기계():
 def lukea_tarkkuus(teksti):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', teksti):
         raise argparse.ArgumentTypeError('tarkkuus_ARVO muoto_ARVO: 1920x1080')
-    너비, 높이 = map(int, teksti.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('Tuki_ARVO leikata: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    leveys, korkeus = map(int, teksti.split('x'))
+    if not (640 <= leveys <= 1920 and 480 <= korkeus <= 1080):
+        raise argparse.ArgumentTypeError('Tuki_ARVO leikata: leveys 640~1920, korkeus 480~1080')
+    return leveys, korkeus
 
 
 def komento(tarkkuus_ARVO=(640, 480)):
@@ -61,17 +61,17 @@ def komento(tarkkuus_ARVO=(640, 480)):
     지원목록 = subprocess.check_output(Tausta_ARVO + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = lukea_tarkkuus('{}x{}'.format(*tarkkuus_ARVO))
+    leveys, korkeus = lukea_tarkkuus('{}x{}'.format(*tarkkuus_ARVO))
     return Tausta_ARVO + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
-                   '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
+                   '-global', 'bcm2835-fb.xres=' + str(leveys),
+                   '-global', 'bcm2835-fb.yres=' + str(korkeus), '-kernel',
                    str(aloite_juuri / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
 
 def Suorita_2():
     jäsennin = argparse.ArgumentParser(description='oma Java Pi4 ydin_ARVO. 직렬 셸은 Ctrl+A X, --desktop은 Ctrl+C로 Lopeta_ohjelma.')
     jäsennin.add_argument('--display', default='none', help='none 또는 gtk/sdl (isäntä Tuki_ARVO 필요)')
-    jäsennin.add_argument('--resolution', type=lukea_tarkkuus, default=(640, 480), help='koneen_käynnistys 화면 Koko. 예: 1920x1080; oletusarvo 640x480')
+    jäsennin.add_argument('--resolution', type=lukea_tarkkuus, default=(640, 480), help='koneen_käynnistys kuvaruutu Koko. 예: 1920x1080; oletusarvo 640x480')
     jäsennin.add_argument('--vnc', help='예: 127.0.0.1:2 → VNC laitteisto_portti 5902. Avain_ARVO 입력은 UART 터미널에서 합니다.')
     jäsennin.add_argument('--desktop', action='store_true', help='VNC 키보드/한글 입력을 UART로 연결하고 GUI 터미널을 엽니다.')
     jäsennin.add_argument('--port', type=int, default=5902, help='--desktop의 localhost VNC laitteisto_portti')

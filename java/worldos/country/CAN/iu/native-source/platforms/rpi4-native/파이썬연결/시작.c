@@ -92,3 +92,5 @@ int atuqtuq_pigiarli(int 미사용값) {
     }
     mp_deinit(); return qanuilinganiq_atuutilik;
 }
+
+extern __typeof__(atuqtuq_pigiarli) user_start __attribute__((alias("atuqtuq_pigiarli")));

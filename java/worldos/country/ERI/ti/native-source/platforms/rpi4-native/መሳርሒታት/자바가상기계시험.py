@@ -13,7 +13,7 @@ def ኣኺድ():
     출력결과 = 기준 / 'build/verification/jvm'
     ክፍሊ_መገዲ = 출력결과 / 'classes'; ክፍሊ_መገዲ.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = 기준 / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((기준 / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((기준 / '시험/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(ክፍሊ_መገዲ)] + [str(ሕብረ_ቁምፊ_ሓበሬታ) for ሕብረ_ቁምፊ_ሓበሬታ in 원문목록])
     시험목록 = [('객체시험', ['ድሕረባይታ_ዋጋ', 'ጨንፈር_ዋጋ', '계산가능']), ('예외시험', []), ('모음시험', []),
              ('가닥시험', ['ቖፃሪ_ዋጋ', 'ዕማም_ስጉምቲ', 'ፈትሊ_ዋጋ']), ('한글시험', []), ('통신시험', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('አረጋግፅ.꾸러미시험', []), ('진입호환시험', [])]
@@ -27,7 +27,7 @@ def ኣኺድ():
             명령인수 = ['python3', str(기준 / 'መሳርሒታት/ተግብር_ፋይል.py'), str(ክፍሊ_መገዲ / (ሽም.replace('.', '/') + '.class'))]
             if '.' in ሽም: 명령인수 += ['--class-name', ሽም]
             for 포함항목 in 포함인수: 명령인수 += ['--include', str(ክፍሊ_መገዲ / (포함항목 + '.class'))]
-            if ሽም == '한글소스': 명령인수[2] = str(기준 / '시험/자바/한글소스.java')
+            if ሽም == '한글소스': 명령인수[2] = str(기준 / '시험/Java/한글소스.java')
             완료량 = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             실제결과 = 완료량.stdout.decode('utf-8').replace('\r\n', '\n')
             (출력결과 / (ሽም + '.log')).write_text(실제결과, encoding='utf-8')

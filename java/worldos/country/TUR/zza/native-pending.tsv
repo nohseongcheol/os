@@ -28,7 +28,6 @@ test_소유표식거부	translation-review-required
 test_실패시기존출력보존	translation-review-required
 test_실행중유지	translation-review-required
 test_앞글자지우기	translation-review-required
-test_언어	translation-review-required
 test_일시정지재개	translation-review-required
 test_저장상태재개와로그보존	translation-review-required
 test_전환반복확정	translation-review-required
@@ -147,7 +146,6 @@ x86자바파일수	translation-review-required
 겹끝소리	translation-review-required
 겹찾기	translation-review-required
 겹침	translation-review-required
-경계	translation-review-required
 경계들	translation-review-required
 경계시험	translation-review-required
 경계원문	translation-review-required
@@ -169,7 +167,6 @@ x86자바파일수	translation-review-required
 계산	translation-review-required
 계산가능	translation-review-required
 계산시험	translation-review-required
-계속	translation-review-required
 계층	translation-review-required
 고객	translation-review-required
 고급기술결합장치	translation-review-required
@@ -338,7 +335,6 @@ x86자바파일수	translation-review-required
 기본호출	translation-review-required
 기술	translation-review-required
 기술찾기	translation-review-required
-기억	translation-review-required
 기억공간	translation-review-required
 기억공간관리자	translation-review-required
 기억공간시험	translation-review-required
@@ -375,7 +371,6 @@ x86자바파일수	translation-review-required
 길이포인터	translation-review-required
 깃발	translation-review-required
 깊이	translation-review-required
-까닭	translation-review-required
 까지	translation-review-required
 꼬리	translation-review-required
 꼬리표들	translation-review-required
@@ -456,7 +451,6 @@ x86자바파일수	translation-review-required
 낱말번호	translation-review-required
 낱말수	translation-review-required
 낱말해석기	translation-review-required
-내려받기	translation-review-required
 내보내기	translation-review-required
 내보내기목록	translation-review-required
 내보낼함수	translation-review-required
@@ -513,7 +507,6 @@ x86자바파일수	translation-review-required
 다시그리기	translation-review-required
 다시받을때	translation-review-required
 다시시도오류	translation-review-required
-다음	translation-review-required
 다음가닥	translation-review-required
 다음과정	translation-review-required
 다음사건	translation-review-required
@@ -537,7 +530,6 @@ x86자바파일수	translation-review-required
 단추	translation-review-required
 단추들	translation-review-required
 단항	translation-review-required
-닫기	translation-review-required
 닫는시각	translation-review-required
 닫을예정	translation-review-required
 닫힘	translation-review-required
@@ -607,7 +599,6 @@ x86자바파일수	translation-review-required
 도구흐름	translation-review-required
 도우미	translation-review-required
 도움	translation-review-required
-도움말	translation-review-required
 도전	translation-review-required
 도착	translation-review-required
 도착위치	translation-review-required
@@ -655,7 +646,6 @@ x86자바파일수	translation-review-required
 되부름목록	translation-review-required
 두바이트	translation-review-required
 두바이트읽기	translation-review-required
-둘	translation-review-required
 둘째	translation-review-required
 둘째값	translation-review-required
 둘째글자	translation-review-required
@@ -831,7 +821,6 @@ x86자바파일수	translation-review-required
 목적파일들	translation-review-required
 목적파일변환기	translation-review-required
 목적포트	translation-review-required
-목표	translation-review-required
 몸체	translation-review-required
 몸체들	translation-review-required
 무리식별자	translation-review-required
@@ -956,7 +945,6 @@ x86자바파일수	translation-review-required
 방식	translation-review-required
 방향	translation-review-required
 배경색	translation-review-required
-배열	translation-review-required
 배열길이	translation-review-required
 배열돌려주기	translation-review-required
 배열범위예외	translation-review-required
@@ -1358,7 +1346,6 @@ x86자바파일수	translation-review-required
 새파일	translation-review-required
 새파일만들기	translation-review-required
 새폭	translation-review-required
-색	translation-review-required
 색상	translation-review-required
 색상들	translation-review-required
 색인	translation-review-required
@@ -1395,7 +1382,6 @@ x86자바파일수	translation-review-required
 선행값	translation-review-required
 설명	translation-review-required
 설명크기	translation-review-required
-설정	translation-review-required
 설정값	translation-review-required
 설정경로	translation-review-required
 설정복사	translation-review-required
@@ -1441,7 +1427,6 @@ x86자바파일수	translation-review-required
 소스해시	translation-review-required
 소유	translation-review-required
 소유값	translation-review-required
-소유자	translation-review-required
 소유종	translation-review-required
 소유파일	translation-review-required
 소유파일들	translation-review-required
@@ -1696,7 +1681,6 @@ x86자바파일수	translation-review-required
 양의길이더하기	translation-review-required
 양쪽수신창구	translation-review-required
 어셈블리자료	translation-review-required
-언어	translation-review-required
 얻기	translation-review-required
 없으면만들기	translation-review-required
 엑스대상	translation-review-required
@@ -1757,7 +1741,6 @@ x86자바파일수	translation-review-required
 예상한오류	translation-review-required
 예약어	translation-review-required
 예약하기	translation-review-required
-예외	translation-review-required
 예외기록	translation-review-required
 예외던짐	translation-review-required
 예외들	translation-review-required
@@ -1773,7 +1756,6 @@ x86자바파일수	translation-review-required
 예외참조	translation-review-required
 예외처리	translation-review-required
 예외포함	translation-review-required
-예제	translation-review-required
 예제검사	translation-review-required
 예제경로	translation-review-required
 예제꾸러미	translation-review-required
@@ -1821,7 +1803,6 @@ x86자바파일수	translation-review-required
 왼	translation-review-required
 왼경계	translation-review-required
 왼올림	translation-review-required
-왼쪽	translation-review-required
 요구	translation-review-required
 요구값	translation-review-required
 요소	translation-review-required
@@ -1898,7 +1879,6 @@ x86자바파일수	translation-review-required
 위로밀기	translation-review-required
 위쪽	translation-review-required
 위쪽기억크기	translation-review-required
-위치	translation-review-required
 위치값	translation-review-required
 위치얻기	translation-review-required
 위치옮기기	translation-review-required
@@ -1958,7 +1938,6 @@ x86자바파일수	translation-review-required
 이동비트	translation-review-required
 이동시간	translation-review-required
 이동여부	translation-review-required
-이름	translation-review-required
 이름값	translation-review-required
 이름같음	translation-review-required
 이름검사	translation-review-required
@@ -2152,7 +2131,6 @@ x86자바파일수	translation-review-required
 자릿값	translation-review-required
 자릿수	translation-review-required
 자모	translation-review-required
-자바	translation-review-required
 자바가상기계	translation-review-required
 자바검사	translation-review-required
 자바경로바이트	translation-review-required
@@ -2331,7 +2309,6 @@ x86자바파일수	translation-review-required
 재연결	translation-review-required
 재연결꾸러미	translation-review-required
 재접속시각	translation-review-required
-저장	translation-review-required
 저장값	translation-review-required
 저장경로	translation-review-required
 저장기	translation-review-required
@@ -2852,7 +2829,6 @@ x86자바파일수	translation-review-required
 코드상수	translation-review-required
 코드크기	translation-review-required
 코드포인트수	translation-review-required
-크기	translation-review-required
 크기객체	translation-review-required
 크기검사	translation-review-required
 크기글	translation-review-required
@@ -3068,7 +3044,6 @@ x86자바파일수	translation-review-required
 파일흐름호출	translation-review-required
 판	translation-review-required
 판매자식별자	translation-review-required
-판번호	translation-review-required
 팔기억킬로바이트	translation-review-required
 패킷시험	translation-review-required
 패턴	translation-review-required
@@ -3166,7 +3141,6 @@ x86자바파일수	translation-review-required
 필수	translation-review-required
 필요	translation-review-required
 필요수	translation-review-required
-하나	translation-review-required
 하나라도	translation-review-required
 하드웨어	translation-review-required
 하드웨어시험	translation-review-required
@@ -3255,7 +3229,6 @@ x86자바파일수	translation-review-required
 해제	translation-review-required
 해제크기	translation-review-required
 핵심	translation-review-required
-행	translation-review-required
 행동	translation-review-required
 행수	translation-review-required
 행위치	translation-review-required

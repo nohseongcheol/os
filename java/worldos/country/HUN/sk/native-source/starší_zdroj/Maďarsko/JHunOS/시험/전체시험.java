@@ -19,7 +19,7 @@ import Maďarsko.JHunOS.sieť_Vrstvy.sieť_Nástroje;
 import Maďarsko.JHunOS.sieť_Vrstvy.sieťová_vrstva;
 import Maďarsko.JHunOS.telefón_VALUE.Hodiny;
 import Maďarsko.JHunOS.서술자.úloha_Stav_segment;
-import Maďarsko.JHunOS.화면.znak_displej;
+import Maďarsko.JHunOS.obrazovka.znak_displej;
 import Maďarsko.JHunOS.systém_súborov.기본분할영역표;
 
 public final class 전체시험 {
@@ -126,7 +126,7 @@ public final class 전체시험 {
         overiť(jadro_VALUE.체계호출().Súbor_riadenie(jadro_VALUE.첫과정(), 서술자, 2, 1) == 0, "Vykonať_príkaz 시 Zatvoriť Nastavenia");
         overiť(jadro_VALUE.체계호출().Vykonať_príkaz(jadro_VALUE.첫과정(), údaje, new String[] {"시험", "값"}, new String[] {"Jazyky=Slovenský"}) == 0, "ELF Vykonať_príkaz IMAGE_VALUE 적재");
         overiť(jadro_VALUE.첫과정().실행시작주소() == 0x04001000, "Vykonať_príkaz Spustiť_2 adresa 반영");
-        overiť(jadro_VALUE.첫과정().실행인자().length == 2 && jadro_VALUE.첫과정().환경값().length == 1, "Vykonať_príkaz 인자와 환경");
+        overiť(jadro_VALUE.첫과정().실행인자().length == 2 && jadro_VALUE.첫과정().환경값().length == 1, "Vykonať_príkaz 인자와 Prostredie");
         overiť(!jadro_VALUE.첫과정().파일서술자().Informačné_systémy_otvoriť(서술자), "Vykonať_príkaz 시 서술자 Zatvoriť");
         overiť(jadro_VALUE.쪽관리().바이트읽기(jadro_VALUE.첫과정().adresa_priestor(), 0x04002000) == 0, "빈 údaje sekcia_VALUE 영 incializovať");
     }
@@ -142,7 +142,7 @@ public final class 전체시험 {
 
     private static void test_hardvér(hostiteľ_hardvér telefón_VALUE) {
         telefón_VALUE.zapísať_port_Byte(0x3f8, 0xab);
-        overiť(telefón_VALUE.포트바이트읽기(0x3f8) == 0xab, "hardvér_port vstup_a_výstup 경계");
+        overiť(telefón_VALUE.포트바이트읽기(0x3f8) == 0xab, "hardvér_port vstup_a_výstup hranica");
         overiť(telefón_VALUE.직렬기록().contains("JHunOS"), "직렬 LOG_RECORD");
     }
 
@@ -207,9 +207,9 @@ public final class 전체시험 {
     }
 
     private static void 화면과시계시험() {
-        znak_displej 화면 = new znak_displej();
-        화면.Výstup("가나\n다");
-        overiť(화면.문자(0, 0) == '가' && 화면.문자(0, 1) == '다', "문자 화면 Výstup");
+        znak_displej obrazovka = new znak_displej();
+        obrazovka.Výstup("가나\n다");
+        overiť(obrazovka.문자(0, 0) == '가' && obrazovka.문자(0, 1) == '다', "문자 obrazovka Výstup");
         Hodiny Hodiny = new Hodiny(100);
         for (int INDEX = 0; INDEX < 10; INDEX++) {
             Hodiny.틱();

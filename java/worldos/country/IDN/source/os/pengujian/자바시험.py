@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 Jalankan_perintah, kegagalan_VALUE/sumber_daya_VALUE 경계 pengujian."""
+"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 Jalankan_perintah, kegagalan_VALUE/sumber_daya_VALUE batas pengujian."""
 import argparse
 import hashlib
 import json

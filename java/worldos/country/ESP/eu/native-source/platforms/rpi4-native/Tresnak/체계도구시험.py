@@ -22,10 +22,10 @@ def Exekutatu_2():
     analizatzaile_48ee4b1b=argparse.ArgumentParser();analizatzaile_48ee4b1b.add_argument('--edition',type=Path);analizatzaile_48ee4b1b.add_argument('--output',type=Path);analizatzaile_48ee4b1b.add_argument('--poweroff-only',action='store_true');Argumentuak=analizatzaile_48ee4b1b.parse_args()
     Project_erro=Path(__file__).resolve().parents[1];Ezarpenak={};izen_taula={}
     if Argumentuak.edition:
-        나라=Argumentuak.edition.resolve();Ezarpenak=json.loads((나라/'native.json').read_text());izen_taula=Ezarpenak['identifiers'];Project_erro=나라/Ezarpenak['source']/Ezarpenak['native']
+        herri=Argumentuak.edition.resolve();Ezarpenak=json.loads((herri/'native.json').read_text());izen_taula=Ezarpenak['identifiers'];Project_erro=herri/Ezarpenak['source']/Ezarpenak['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        Ostalari=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(herri/'native-edition.py'),'check'])
+        Ostalari=herri/'host/qemu'
         if Ostalari.is_file():os.environ['QEMU_AARCH64']=str(Ostalari)
     Tresnak=Project_erro/Path(Ezarpenak.get('runner','Tresnak/exekutatu_komando.py')).parent
     sys.path.insert(0,str(Tresnak))
@@ -54,8 +54,8 @@ def Exekutatu_2():
         with zubi_MOTA(ataka_zenbaki,atera_ba7b8054=True,gonbidatu_helbide=ipTestText('10.0.2.20'),Ostalari_helbide='127.0.0.2') as zubi_balio:
             prozesu_balio=subprocess.Popen(Komandoa()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(kontrol_bide_izen)]+zubi_balio.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             AUKERATU_elementu=selectors.DefaultSelector();AUKERATU_elementu.register(prozesu_balio.stdout,selectors.EVENT_READ)
-            def 받기(erakutsi_balio,Exekutatu_2=0,제한=45):
-                끝=time.monotonic()+제한
+            def 받기(erakutsi_balio,Exekutatu_2=0,Muga=45):
+                끝=time.monotonic()+Muga
                 while erakutsi_balio not in LOG_marka[Exekutatu_2:]:
                     if time.monotonic()>끝 or prozesu_balio.poll() is not None:raise AssertionError('Missing '+repr(erakutsi_balio)+'\n'+LOG_marka[Exekutatu_2:].decode('utf-8','replace'))
                     for gako_balio,_ in AUKERATU_elementu.select(.1):

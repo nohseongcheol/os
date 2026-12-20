@@ -4,6 +4,6 @@ package עברית.עצמי;
 /** 한국어로 הצהרה·던지기·잡기를 할 수 있는 כתב_לשדר_חריגה. */
 public class כתב_לשדר_חריגה extends java.lang.ClassCastException {
     public כתב_לשדר_חריגה() { super(); }
-    public כתב_לשדר_חריגה(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public כתב_לשדר_חריגה(String תיאור) { super(תיאור); }
+    public String תיאור() { return getMessage(); }
 }

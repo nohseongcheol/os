@@ -23,6 +23,6 @@ Cymraeg·표준 구조체는 16바이트 ABI 배치를 공유하지만 서로 �
 lwIP TCP/UDP와 QEMU UART SLIP 연결을 사용한다. go_iawn_data Pi 4 GENET 드라이버는 미지원이다.
 소켓도 go_iawn_data SWYDDOGAETH_VALUE `cau_ffeil`로 닫는다.
 
-[사용법·구조·한계](../../platforms/rpi4-native/README.md), [defnyddiwr ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ Ffeil 예제](../../platforms/rpi4-native/defnyddiwr/파일예제.cpp), [UDP 루프백 예제](../../platforms/rpi4-native/defnyddiwr/통신예제.cpp), [기존 cnewyllyn_VALUE 내부 호출 시험](../../platforms/rpi4-native/시험/ffeil_Galwadau.cpp)을 참고한다.
+[사용법·구조·한계](../../platforms/rpi4-native/README.md), [defnyddiwr ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ Ffeil enghraifft](../../platforms/rpi4-native/defnyddiwr/파일예제.cpp), [UDP 루프백 enghraifft](../../platforms/rpi4-native/defnyddiwr/통신예제.cpp), [기존 cnewyllyn_VALUE 내부 호출 시험](../../platforms/rpi4-native/시험/ffeil_Galwadau.cpp)을 참고한다.
 
-C11/C++11의 한글 dynodwr_VALUE·헤더 사용, SDK llunio_system, ELF 업로드·Gweithredu_gorchymyn, Gwall/부분 I_O 처리는 [한글 개발 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 통신 예제](../../platforms/rpi4-native/예제/한글코딩/ffrwd_VALUE.c)도 제공한다.
+C11/C++11의 한글 dynodwr_VALUE·헤더 사용, SDK llunio_system, ELF 업로드·Gweithredu_gorchymyn, Gwall/부분 I_O 처리는 [한글 개발 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 Cyfathrebu enghraifft](../../platforms/rpi4-native/enghraifft/한글코딩/ffrwd_VALUE.c)도 제공한다.

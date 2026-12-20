@@ -41,11 +41,11 @@ public final class 체계호출 {
         return 현재과정.부모식별자();
     }
 
-    public int 열기(과정 현재과정, String 이름, int 깃발) {
+    public int 열기(과정 현재과정, String 名称, int 깃발) {
         if (깃발 != 읽기만) {
             return -30;
         }
-        return 현재과정.파일서술자().열기(이름);
+        return 현재과정.파일서술자().열기(名称);
     }
 
     public int 읽기(과정 현재과정, int 서술자, byte[] 받을곳, int 크기) {
@@ -90,8 +90,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().지정복제(서술자, 새서술자);
     }
 
-    public int 접근가능(String 이름, int 방식) {
-        파일정보 정보 = 파일체계.정보(이름);
+    public int 접근가능(String 名称, int 방식) {
+        파일정보 정보 = 파일체계.정보(名称);
         if (정보 == null) {
             return -2;
         }
@@ -104,8 +104,8 @@ public final class 체계호출 {
         return 0;
     }
 
-    public int 작업목록바꾸기(String 이름) {
-        return "/".equals(이름) ? 0 : -20;
+    public int 작업목록바꾸기(String 名称) {
+        return "/".equals(名称) ? 0 : -20;
     }
 
     public String 현재작업목록(int 받을크기) {
@@ -149,7 +149,7 @@ public final class 체계호출 {
         return -22;
     }
 
-    public int 만들기(String 이름, int 권한) {
+    public int 만들기(String 名称, int 권한) {
         return -30;
     }
 
@@ -161,8 +161,8 @@ public final class 체계호출 {
         return new 체계정보("JChnOS", "JChnOS", "0.1", "Java managed kernel", "i386");
     }
 
-    public 파일정보 파일정보(String 이름) {
-        return 파일체계.정보(이름);
+    public 파일정보 파일정보(String 名称) {
+        return 파일체계.정보(名称);
     }
 
     public 과정 과정복제(과정 부모) {
@@ -233,8 +233,8 @@ public final class 체계호출 {
                 }
             }
             for (int 번호 = 0; 번호 < 구역.크기(); 번호++) {
-                byte 값 = 구역.종류() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
-                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.주소() + 번호, 값);
+                byte 值 = 구역.종류() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
+                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.주소() + 번호, 值);
             }
         }
         현재과정.실행문맥설정(영상.시작주소(), 인자, 환경);

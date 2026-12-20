@@ -37,10 +37,10 @@ public final class 문자 {
         for (int Loop_INDEKS = 0; Loop_INDEKS < bajt_WARTOŚĆ.length;) {
             int kod_znaku = bajt_WARTOŚĆ[Loop_INDEKS++] & 255, identyfikator = kod_znaku < 128 ? 0 : kod_znaku >= 194 && kod_znaku < 224 ? 1 : kod_znaku >= 224 && kod_znaku < 240 ? 2 : kod_znaku >= 240 && kod_znaku <= 244 ? 3 : -1;
             if (identyfikator < 0 || bajt_WARTOŚĆ.length - Loop_INDEKS < identyfikator) throw new nieważny_argument_wyjątek("잘못된 UTF-8");
-            int 최소 = identyfikator == 1 ? 128 : identyfikator == 2 ? 2048 : identyfikator == 3 ? 65536 : 0;
+            int minimum = identyfikator == 1 ? 128 : identyfikator == 2 ? 2048 : identyfikator == 3 ? 65536 : 0;
             if (identyfikator > 0) kod_znaku &= (1 << (6 - identyfikator)) - 1;
             for (int wewnętrzne_stanowisko = 0; wewnętrzne_stanowisko < identyfikator; wewnętrzne_stanowisko++) { int BACK_WARTOŚĆ = bajt_WARTOŚĆ[Loop_INDEKS++] & 255; if ((BACK_WARTOŚĆ & 192) != 128) throw new nieważny_argument_wyjątek("잘못된 UTF-8"); kod_znaku = kod_znaku << 6 | BACK_WARTOŚĆ & 63; }
-            if (kod_znaku < 최소 || kod_znaku > 0x10ffff || kod_znaku >= 0xd800 && kod_znaku <= 0xdfff) throw new nieważny_argument_wyjątek("잘못된 UTF-8");
+            if (kod_znaku < minimum || kod_znaku > 0x10ffff || kod_znaku >= 0xd800 && kod_znaku <= 0xdfff) throw new nieważny_argument_wyjątek("잘못된 UTF-8");
             if (kod_znaku < 65536) WYNIK.append((char)kod_znaku);
             else { kod_znaku -= 65536; WYNIK.append((char)(0xd800 | kod_znaku >> 10)); WYNIK.append((char)(0xdc00 | kod_znaku & 1023)); }
         }

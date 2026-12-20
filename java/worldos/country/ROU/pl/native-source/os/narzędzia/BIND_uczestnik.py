@@ -11,7 +11,7 @@ def BIND_uczestnik():
     analizować_WARTOŚĆ.add_argument('files', nargs='+', help='Nazwa=ELF경로')
     parametr_argument = analizować_WARTOŚĆ.parse_args()
     if len(parametr_argument.files) > 32:
-        analizować_WARTOŚĆ.error('program_f5044b9b 최대 32개')
+        analizować_WARTOŚĆ.error('program_f5044b9b maksimum 32개')
     항목들 = []
     이름들 = set()
     for wpis_WARTOŚĆ in parametr_argument.files:

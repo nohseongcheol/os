@@ -34,7 +34,7 @@ def Ажиллуулах():
             기다리기(b'jkoros-native> ',0)
             бүрхүүл('terminal');барих_үйлдэл(.3)
             бүрхүүл('mkdir first; cd first; export NAME=one')
-            илгээх('vi 첫째.py\n'.encode(),b'NORMAL')
+            илгээх('vi анхдугаар.py\n'.encode(),b'NORMAL')
             илгээх('i값 = 21\nprint(утга * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             дуусгах_Оффсет=time.monotonic()+3
@@ -42,22 +42,22 @@ def Ажиллуулах():
             илгээх(файлын_холбоос_утга(1),b'TERMINAL FOCUS 2');барих_үйлдэл(.2)
             assert b'/\r\n' in бүрхүүл('pwd')
             бүрхүүл('export NAME=two')
-            илгээх('vi 둘째.txt\n'.encode(),b'NORMAL')
+            илгээх('vi хоёрдугаар.txt\n'.encode(),b'NORMAL')
             илгээх('i두 번째 цонх\n'.encode(),b'INSERT')
             илгээх(товших_товч(180,12),b'TERMINAL FOCUS 1');барих_үйлдэл(.2)
             команд_горим();илгээх(b':wq\r')
             assert b'one:/first' in бүрхүүл('echo "$NAME:$PWD"')
-            assert 'утга = 21\r\nprint(утга * 2)'.encode() in бүрхүүл('cat 첫째.py')
-            결과=бүрхүүл('python 첫째.py');assert b'42\r\n' in 결과,결과
+            assert 'утга = 21\r\nprint(утга * 2)'.encode() in бүрхүүл('cat анхдугаар.py')
+            дүн=бүрхүүл('python анхдугаар.py');assert b'42\r\n' in дүн,дүн
             # Close the first shell with its actual title-bar X; second editor resumes.
             илгээх(товших_товч(560,63),b'TERMINAL FOCUS 2');барих_үйлдэл(.2)
             команд_горим();илгээх(b':wq\r')
             assert b'two:/' in бүрхүүл('echo "$NAME:$PWD"')
-            assert '두 번째 цонх'.encode() in бүрхүүл('cat 둘째.txt')
+            assert '두 번째 цонх'.encode() in бүрхүүл('cat хоёрдугаар.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            илгээх('vi 둘째.txt\n'.encode(),b'NORMAL');илгээх(b'xu',b'NORMAL')
+            илгээх('vi хоёрдугаар.txt\n'.encode(),b'NORMAL');илгээх(b'xu',b'NORMAL')
             илгээх(b'iX',b'INSERT');команд_горим();илгээх(b':q\r',b'Unsaved')
-            илгээх(b':q!\r');assert '두 번째 цонх'.encode() in бүрхүүл('cat 둘째.txt')
+            илгээх(b':q!\r');assert '두 번째 цонх'.encode() in бүрхүүл('cat хоёрдугаар.txt')
             илгээх(файлын_холбоос_утга(1),b'TERMINAL FOCUS 1');барих_үйлдэл(.2)
             илгээх(файлын_холбоос_утга(1),b'TERMINAL FOCUS 3');барих_үйлдэл(.2)
             илгээх(файлын_холбоос_утга(1),b'TERMINAL FOCUS 4');барих_үйлдэл(.2)

@@ -35,13 +35,13 @@ public final class 실행관리 {
         }
     }
 
-    static int FIND_iontráil(int[] 입력, int Rith_2, int fad_VALUE) {
+    static int FIND_iontráil(int[] ionchur, int Rith_2, int fad_VALUE) {
         if (fad_VALUE <= 0 || fad_VALUE >= 16) return 0;
         for (int INDEX = 0; INDEX < Grúpa_COUNT(); INDEX++) {
             int iontráil_VALUE = gléas_VALUE.실행묶음() + 8 + INDEX * 24;
             boolean 같음 = gléas_VALUE.기억읽기(iontráil_VALUE + fad_VALUE) == 0;
             for (int carachtar_VALUE = 0; carachtar_VALUE < fad_VALUE; carachtar_VALUE++)
-                if (입력[Rith_2 + carachtar_VALUE] != gléas_VALUE.기억읽기(iontráil_VALUE + carachtar_VALUE)) 같음 = false;
+                if (ionchur[Rith_2 + carachtar_VALUE] != gléas_VALUE.기억읽기(iontráil_VALUE + carachtar_VALUE)) 같음 = false;
             if (같음) return iontráil_VALUE;
         }
         return 0;
@@ -78,11 +78,11 @@ public final class 실행관리 {
         return 실행가능 ? iontráil_pointe_VALUE : -8;
     }
 
-    static int Rith_ordú(int[] 입력, int Rith_2, int fad_VALUE) {
-        while (Rith_2 < fad_VALUE && 입력[Rith_2] == ' ') Rith_2++;
+    static int Rith_ordú(int[] ionchur, int Rith_2, int fad_VALUE) {
+        while (Rith_2 < fad_VALUE && ionchur[Rith_2] == ' ') Rith_2++;
         int 끝 = Rith_2;
-        while (끝 < fad_VALUE && 입력[끝] != ' ') 끝++;
-        int iontráil_VALUE = FIND_iontráil(입력, Rith_2, 끝 - Rith_2);
+        while (끝 < fad_VALUE && ionchur[끝] != ' ') 끝++;
+        int iontráil_VALUE = FIND_iontráil(ionchur, Rith_2, 끝 - Rith_2);
         if (iontráil_VALUE == 0) return -2;
         int suíomh = 수(iontráil_VALUE + 16), Méid = 수(iontráil_VALUE + 20);
         if (suíomh < 8 + Grúpa_COUNT() * 24 || Méid < 52 || suíomh > gléas_VALUE.실행묶음크기() - Méid) return -8;
@@ -100,14 +100,14 @@ public final class 실행관리 {
         argóint_COUNT = 0;
         int Store_VALUE = argóint_Start;
         while (끝 < fad_VALUE) {
-            while (끝 < fad_VALUE && 입력[끝] == ' ') 끝++;
+            while (끝 < fad_VALUE && ionchur[끝] == ' ') 끝++;
             if (끝 == fad_VALUE) break;
             if (argóint_COUNT == argóint_ADDRESS.length) return -22;
             Rith_2 = 끝;
-            while (끝 < fad_VALUE && 입력[끝] != ' ') 끝++;
+            while (끝 < fad_VALUE && ionchur[끝] != ' ') 끝++;
             argóint_ADDRESS[argóint_COUNT++] = Store_VALUE;
             수쓰기(Store_VALUE, 끝 - Rith_2);
-            for (int carachtar_VALUE = Rith_2; carachtar_VALUE < 끝; carachtar_VALUE++) 수쓰기(Store_VALUE + 4 + (carachtar_VALUE - Rith_2) * 4, 입력[carachtar_VALUE]);
+            for (int carachtar_VALUE = Rith_2; carachtar_VALUE < 끝; carachtar_VALUE++) 수쓰기(Store_VALUE + 4 + (carachtar_VALUE - Rith_2) * 4, ionchur[carachtar_VALUE]);
             Store_VALUE += 4 + (끝 - Rith_2) * 4;
         }
         Líonra_Cruach.CLEAN_Próiseas();

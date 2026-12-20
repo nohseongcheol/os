@@ -11,3 +11,5 @@ int usuari_Inici(int 전달값) {
 }
 void *memset(void *dades_càrrec, int VALOR, size_t introducció_COMPT) { unsigned char *destinació_dades = dades_càrrec; while (introducció_COMPT--) *destinació_dades++ = VALOR; return dades_càrrec; }
 void *memcpy(void *destinació_dades, const void *cadena_dades, size_t introducció_COMPT) { unsigned char *첫째값 = destinació_dades; const unsigned char *SEGON_VALOR = cadena_dades; while (introducció_COMPT--) *첫째값++ = *SEGON_VALOR++; return destinació_dades; }
+
+extern __typeof__(usuari_Inici) user_start __attribute__((alias("usuari_Inici")));

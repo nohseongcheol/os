@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int انتقال_مرتب_کردن(int فهرست, int 거리, int نمایش_دادن_جذر) {
+    public int انتقال_مرتب_کردن(int فهرست, int مسافت, int نمایش_دادن_جذر) {
         서술자 ورودی_مقدار = 서술자들.get(Integer.valueOf(فهرست));
         if (ورودی_مقدار == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = زمینه_مقدار_0764f371 + 거리;
+        int 새위치 = زمینه_مقدار_0764f371 + مسافت;
         if (새위치 < 0) {
             return -22;
         }

@@ -18,16 +18,16 @@ def 변환(ЭХ):
 def Гүйцэтгэх_команд():
     해석기 = argparse.ArgumentParser()
     해석기.add_argument('원본', type=Path)
-    해석기.add_argument('출력', type=Path)
+    해석기.add_argument('Хариу', type=Path)
     인수 = 해석기.parse_args()
     for Файл in sorted(인수.원본.rglob('*')):
         if Файл.suffix not in ('.c', '.h'):
             continue
-        출력 = 인수.출력 / Файл.relative_to(인수.원본)
-        출력.parent.mkdir(parents=True, exist_ok=True)
+        Хариу = 인수.Хариу / Файл.relative_to(인수.원본)
+        Хариу.parent.mkdir(parents=True, exist_ok=True)
         새원문 = 변환(Файл.read_text())
-        if not 출력.exists() or 출력.read_text() != 새원문:
-            출력.write_text(새원문)
+        if not Хариу.exists() or Хариу.read_text() != 새원문:
+            Хариу.write_text(새원문)
 
 if __name__ == '__main__':
     Гүйцэтгэх_команд()

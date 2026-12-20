@@ -65,8 +65,8 @@ static void Aika_tayil(void){
     Rubuta_16(출력,가로);Rubuta_16(출력+2,세로);Rubuta_16(출력+4,Ƙarshe_Maɓallin_X-가로);Rubuta_16(출력+6,Ƙarshe_Maɓallin_Y-세로);Rubuta_32(출력+8,0);
     출력수=12;보낸수=0;
     for(unsigned Maɓallin_Y_Mai_tsarawa=세로;Maɓallin_Y_Mai_tsarawa<Ƙarshe_Maɓallin_Y;Maɓallin_Y_Mai_tsarawa++)for(unsigned gamayyar_x=가로;gamayyar_x<Ƙarshe_Maɓallin_X;gamayyar_x++){
-        uint32_t 색=보드화면읽기(gamayyar_x,Maɓallin_Y_Mai_tsarawa),Daraja=(((색>>16)&255)*빨강최대/255)<<빨강이동|
-            (((색>>8)&255)*초록최대/255)<<초록이동|((색&255)*파랑최대/255)<<파랑이동;
+        uint32_t launi=보드화면읽기(gamayyar_x,Maɓallin_Y_Mai_tsarawa),Daraja=(((launi>>16)&255)*빨강최대/255)<<빨강이동|
+            (((launi>>8)&255)*초록최대/255)<<초록이동|((launi&255)*파랑최대/255)<<파랑이동;
         for(unsigned 순번=0;순번<pel_girma;순번++)출력[출력수++]=Daraja>>(8*(큰끝?pel_girma-1-순번:순번));
     }
 }
@@ -103,10 +103,10 @@ void 원격화면살피기(void){
     if(rubuta_ɓangare==2){unsigned 수=읽기16(입력+2);if(수>128){Rufe();return;}필요+=수*4;}
     if(rubuta_ɓangare==6){unsigned 수=읽기32(입력+4);if(수>4096){Rufe();return;}필요+=수;}
     if(입력수<필요)return;
-    if(rubuta_ɓangare==0){unsigned bit_Daraja=입력[4],빨=읽기16(입력+8),초=읽기16(입력+10),파=읽기16(입력+12),빨이=입력[14],초이=입력[15],파이=입력[16];
-        if((bit_Daraja!=16&&bit_Daraja!=32)||!입력[7]||입력[6]>1||!빨||!초||!파||빨>255||초>255||파>255||빨이>24||초이>24||파이>24||
-           ((uint64_t)빨<<빨이)>((1ull<<bit_Daraja)-1)||((uint64_t)초<<초이)>((1ull<<bit_Daraja)-1)||((uint64_t)파<<파이)>((1ull<<bit_Daraja)-1)){Rufe();return;}
-        pel_girma=bit_Daraja/8;큰끝=입력[6];빨강최대=빨;초록최대=초;파랑최대=파;빨강이동=빨이;초록이동=초이;파랑이동=파이;memset(지난요약,0,sizeof(지난요약));
+    if(rubuta_ɓangare==0){unsigned bit_Daraja=입력[4],빨=읽기16(입력+8),daƙiƙa=읽기16(입력+10),파=읽기16(입력+12),빨이=입력[14],초이=입력[15],파이=입력[16];
+        if((bit_Daraja!=16&&bit_Daraja!=32)||!입력[7]||입력[6]>1||!빨||!daƙiƙa||!파||빨>255||daƙiƙa>255||파>255||빨이>24||초이>24||파이>24||
+           ((uint64_t)빨<<빨이)>((1ull<<bit_Daraja)-1)||((uint64_t)daƙiƙa<<초이)>((1ull<<bit_Daraja)-1)||((uint64_t)파<<파이)>((1ull<<bit_Daraja)-1)){Rufe();return;}
+        pel_girma=bit_Daraja/8;큰끝=입력[6];빨강최대=빨;초록최대=daƙiƙa;파랑최대=파;빨강이동=빨이;초록이동=초이;파랑이동=파이;memset(지난요약,0,sizeof(지난요약));
     }else if(rubuta_ɓangare==3)화면요청(입력);
     else if(rubuta_ɓangare==4)원격글쇠(읽기32(입력+4),입력[1]!=0);
     else if(rubuta_ɓangare==5){unsigned gamayyar_x=읽기16(입력+2),Maɓallin_Y_Mai_tsarawa=읽기16(입력+4);if(gamayyar_x>=너비)gamayyar_x=너비-1;if(Maɓallin_Y_Mai_tsarawa>=높이)Maɓallin_Y_Mai_tsarawa=높이-1;

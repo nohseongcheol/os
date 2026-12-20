@@ -3,11 +3,11 @@
 public final class 명령해석기 {
     static int[] laini = new int[4096], tuzo_thamani = new int[4096], 시작점 = new int[32], urefu_thamani = new int[32];
     static int[] 편집내용 = new int[16384], hariri_jina = new int[63];
-    static int 토큰수, hariri_jina_urefu, 결과;
+    static int 토큰수, hariri_jina_urefu, tokeo;
     static boolean 앞줄;
     static void 원바이트(int thamani) { 보드.직렬쓰기(thamani); }
     static int 줄읽기() { return laini_Kihariri.읽기(); }
-    static boolean 나누기(int panga_ukubwa) {
+    static boolean gawanya(int panga_ukubwa) {
         int 위치 = 0, 끝 = 0; 토큰수 = 0;
         while (위치 < panga_ukubwa) {
             while (위치 < panga_ukubwa && (laini[위치] == 32 || laini[위치] == 9)) 위치++;
@@ -42,23 +42,23 @@ public final class 명령해석기 {
     }
     static int njia(int kielezo) {
         if (kielezo >= 토큰수) return -22;
-        int 결과 = kumbukumbu_Faili.njia_Anza(urefu_thamani[kielezo]); if (결과 < 0) return 결과;
+        int tokeo = kumbukumbu_Faili.njia_Anza(urefu_thamani[kielezo]); if (tokeo < 0) return tokeo;
         for (int kitanzi_kielezo = 0; kitanzi_kielezo < urefu_thamani[kielezo]; kitanzi_kielezo++) {
-            결과 = kumbukumbu_Faili.njia_baiti(kitanzi_kielezo, tuzo_thamani[시작점[kielezo] + kitanzi_kielezo]); if (결과 < 0) return 결과;
+            tokeo = kumbukumbu_Faili.njia_baiti(kitanzi_kielezo, tuzo_thamani[시작점[kielezo] + kitanzi_kielezo]); if (tokeo < 0) return tokeo;
         }
         return 0;
     }
-    static void kosa(int kielezo) { 결과 = 1; 단말.andika("kosa "); 단말.수(kielezo); 단말.문자(10); }
+    static void kosa(int kielezo) { tokeo = 1; 단말.andika("kosa "); 단말.수(kielezo); 단말.문자(10); }
     static void Onesha_thamani() {
         if (토큰수 != 2) { 단말.andika("사용법: cat faili\n"); return; }
-        int 결과 = njia(1); if (결과 < 0) { kosa(결과); return; }
+        int tokeo = njia(1); if (tokeo < 0) { kosa(tokeo); return; }
         int faili = kumbukumbu_Faili.unda(0); if (faili < 0) { kosa(faili); return; }
         while (true) { int thamani = kumbukumbu_Faili.읽기(faili); if (thamani == 256) break; if (thamani < 0) { kosa(thamani); break; } 원바이트(thamani); }
         kumbukumbu_Faili.funga(faili); 단말.문자(10);
     }
     static void hariri_thamani() {
         if (토큰수 != 2) { 단말.andika("사용법: edit faili\n"); return; }
-        int 결과 = njia(1); if (결과 < 0) { kosa(결과); return; }
+        int tokeo = njia(1); if (tokeo < 0) { kosa(tokeo); return; }
         hariri_jina_urefu = urefu_thamani[1];
         for (int kitanzi_kielezo = 0; kitanzi_kielezo < hariri_jina_urefu; kitanzi_kielezo++) hariri_jina[kitanzi_kielezo] = tuzo_thamani[시작점[1] + kitanzi_kielezo];
         단말.andika("EDIT: faili 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
@@ -85,7 +85,7 @@ public final class 명령해석기 {
     }
     static void 이진입출력(boolean 넣기) {
         if (토큰수 != 2) { 단말.andika("사용법: load faili | hex faili\n"); return; }
-        int 결과 = njia(1); if (결과 < 0) { kosa(결과); return; }
+        int tokeo = njia(1); if (tokeo < 0) { kosa(tokeo); return; }
         if (!넣기) {
             int faili = kumbukumbu_Faili.unda(0); if (faili < 0) { kosa(faili); return; }
             단말.andika("HEX BEGIN "); 단말.수(kumbukumbu_Faili.panga_ukubwa(faili)); 단말.문자(10);
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.andika("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.andika("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.andika("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.andika("모서리 + 왼쪽 버튼 kokota_thamani: 터미널 panga_ukubwa badilisha_thamani_16f64fe4; terminal size: safuwima_thamani/kumbukumbu_thamani\n");
+        단말.andika("모서리 + kushoto 버튼 kokota_thamani: 터미널 panga_ukubwa badilisha_thamani_16f64fe4; terminal size: safuwima_thamani/kumbukumbu_thamani\n");
         단말.andika("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.andika("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.andika("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -280,21 +280,21 @@ public final class 명령해석기 {
         else if (같음(0, "env")) sheli_sintaksi.환경보기();
         else if (같음(0, "export") || 같음(0, "unset")) {
             if (토큰수 == 1) sheli_sintaksi.환경보기();
-            for (int kitanzi_kielezo = 1; kitanzi_kielezo < 토큰수; kitanzi_kielezo++) { int 처리값 = sheli_sintaksi.환경설정(kitanzi_kielezo, 같음(0, "unset")); if (처리값 != 0) { 결과 = 처리값; 단말.andika("amri changanua_thamani: 변수 이름이 잘못되었거나 예약된 이름이거나 환경 공간이 가득 찼습니다\n"); } }
+            for (int kitanzi_kielezo = 1; kitanzi_kielezo < 토큰수; kitanzi_kielezo++) { int 처리값 = sheli_sintaksi.환경설정(kitanzi_kielezo, 같음(0, "unset")); if (처리값 != 0) { tokeo = 처리값; 단말.andika("amri changanua_thamani: 변수 이름이 잘못되었거나 예약된 이름이거나 환경 공간이 가득 찼습니다\n"); } }
         }
         else if (같음(0, "sh") || 같음(0, "source")) sheli_sintaksi.tekeleza_faili();
-        else if (같음(0, "true")) 결과 = 0;
-        else if (같음(0, "false")) 결과 = 1;
+        else if (같음(0, "true")) tokeo = 0;
+        else if (같음(0, "false")) tokeo = 1;
         else if (같음(0, "history")) laini_Kihariri.onyesha_batli();
         else if (같음(0, "exit")) {
-            if (sheli_sintaksi.깊이 > 0) { 결과 = 토큰수 == 1 ? sheli_sintaksi.hali_thamani : sheli_Zana.dijiti_thamani(1); if (결과 < 0 || 결과 > 255) 결과 = 2; sheli_sintaksi.hati_tamatia = true; }
+            if (sheli_sintaksi.깊이 > 0) { tokeo = 토큰수 == 1 ? sheli_sintaksi.hali_thamani : sheli_Zana.dijiti_thamani(1); if (tokeo < 0 || tokeo > 255) tokeo = 2; sheli_sintaksi.hati_tamatia = true; }
             else if (보드.터미널(2) != 0) 터미널(true);
             else 단말.andika("Use Ctrl+A then X to stop QEMU.\n");
         }
         else if (같음(0, "edit")) hariri_thamani();
         else if (같음(0, "load") || 같음(0, "hex")) 이진입출력(같음(0, "load"));
         else if (같음(0, "rm")) {
-            if (토큰수 < 2) { 결과 = 2; 단말.andika("사용법: rm faili...\n"); }
+            if (토큰수 < 2) { tokeo = 2; 단말.andika("사용법: rm faili...\n"); }
             for (int kitanzi_kielezo = 1; kitanzi_kielezo < 토큰수; kitanzi_kielezo++) { int 처리값 = njia(kitanzi_kielezo); if (처리값 == 0) 처리값 = kumbukumbu_Faili.futa_ingizo(); if (처리값 < 0) kosa(처리값); }
         }
         else if (같음(0, "echo")) {
@@ -304,12 +304,12 @@ public final class 명령해석기 {
         }
         else if (같음(0, "clear")) 단말.andika("\u001b[2J\u001b[H");
         else if (같음(0, "javac") || 같음(0, "java") || 같음(0, "python") || 같음(0, "pip")) {
-            int 처리값 = 같음(0, "pip") ? 파이썬꾸러미() : Zana(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
+            int 처리값 = 같음(0, "pip") ? 파이썬꾸러미() : Zana(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); tokeo = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
             if (처리값 != -1005 && !sheli_sintaksi.연결중) { 단말.andika("exit "); 단말.수(처리값); 단말.문자(10); }
         }
-        else if (같음(0, "vi")) { int 처리값 = Zana(13); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
-        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = Zana(15); 결과 = 처리값 < 0 ? 126 : 처리값; if (!sheli_sintaksi.연결중) { 단말.andika("exit "); 단말.수(처리값); 단말.문자(10); } }
-        else if (같음(0, "jaot")) { int 처리값 = Zana(16); 결과 = 처리값 < 0 ? 126 : 처리값; if (!sheli_sintaksi.연결중) { 단말.andika("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "vi")) { int 처리값 = Zana(13); tokeo = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
+        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = Zana(15); tokeo = 처리값 < 0 ? 126 : 처리값; if (!sheli_sintaksi.연결중) { 단말.andika("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "jaot")) { int 처리값 = Zana(16); tokeo = 처리값 < 0 ? 126 : 처리값; if (!sheli_sintaksi.연결중) { 단말.andika("exit "); 단말.수(처리값); 단말.문자(10); } }
         else if (같음(0, "terminal")) {
             if (같음(1, "size")) { int panga_ukubwa = 보드.터미널(13); 단말.andika("TERMINAL SIZE "); 단말.수(panga_ukubwa & 65535); 단말.문자('x'); 단말.수(panga_ukubwa >>> 16); 단말.문자(10); }
             else 터미널(false);
@@ -322,7 +322,7 @@ public final class 명령해석기 {
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = 보드.endesha_mtumiaji_programu(0); if (처리값 == 0) 단말.andika("ELF DEMO PASS\n"); else kosa(처리값);
         }
-        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? zana_ingizo(-2, 2) : Zana(-1); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !sheli_sintaksi.연결중) { 단말.andika("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? zana_ingizo(-2, 2) : Zana(-1); tokeo = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !sheli_sintaksi.연결중) { 단말.andika("exit "); 단말.수(처리값); 단말.문자(10); } }
         else if (같음(0, "n") || (같음(0, "net") && 같음(1, "test"))) kiini.통신시험();
         else if (같음(0, "ftpd")) {
             if (같음(1, "start")) { int 처리값 = 보드.faili_hamisha_huduma(1); if (처리값 < 0) kosa(처리값); else { 단말.andika("FTP listening "); mfumo_zana.andika_anwani(보드.Mtandao_hali(0,0)); 단말.andika(":21 (SLIP / anonymous / RAM)\n"); } }
@@ -332,16 +332,16 @@ public final class 명령해석기 {
         else if (같음(0, "samples")) { fungasha.Andaa(); 단말.andika("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
             int Lugha = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (토큰수 != 2 || Lugha < 0) 단말.andika("example java|c|python: 출력, faili, 네트워크, 그래픽, Java Swing dirisha 예제\n");
+            if (토큰수 != 2 || Lugha < 0) 단말.andika("example java|c|python: 출력, faili, 네트워크, 그래픽, Java Swing dirisha mifano\n");
             else { int 처리값 = 예제꾸러미.sakinisha_thamani(Lugha); if (처리값 < 0) { kosa(처리값); if (처리값 == -28) 단말.andika("RAM full: remove unused files, then retry example\n"); } else 단말.andika("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {
             int umbiza_thamani = 실행형식();
             if (umbiza_thamani == 1 || umbiza_thamani == 2) {
-                int 처리값 = zana_ingizo(umbiza_thamani == 1 ? -1 : 14, 0); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
+                int 처리값 = zana_ingizo(umbiza_thamani == 1 ? -1 : 14, 0); tokeo = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
                 if (처리값 != -1005 && !sheli_sintaksi.연결중) { 단말.andika("exit "); 단말.수(처리값); 단말.문자(10); }
-            } else if (umbiza_thamani == 0) { 결과 = 126; 단말.andika("실행할 수 없습니다: ELF 또는 JAR 머리부가 필요합니다\n"); }
-            else { 결과 = 127; 단말.andika("Unknown command. help: commands\n"); }
+            } else if (umbiza_thamani == 0) { tokeo = 126; 단말.andika("실행할 수 없습니다: ELF 또는 JAR 머리부가 필요합니다\n"); }
+            else { tokeo = 127; 단말.andika("Unknown command. help: commands\n"); }
         }
     }
     public static void tekeleza_amri() {

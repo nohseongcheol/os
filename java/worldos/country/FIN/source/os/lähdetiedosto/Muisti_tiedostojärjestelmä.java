@@ -100,14 +100,14 @@ public final class Muisti_tiedostojärjestelmä {
         }
     }
 
-    static void 예제(String tiedoston_nimi, String Sisältö_ARVO) {
+    static void esimerkki(String tiedoston_nimi, String Sisältö_ARVO) {
         for (int numero = 0; numero < 64; numero++) Nimi[numero] = numero < tiedoston_nimi.length() ? tiedoston_nimi.charAt(numero) : 0;
         for (int numero = 0; numero < Sisältö_ARVO.length(); numero++) muutos_ARVO[numero] = Sisältö_ARVO.charAt(numero);
         Store_ARVO(Nimi, tiedoston_nimi.length(), muutos_ARVO, Sisältö_ARVO.length());
     }
 
     static void Valmistele() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        esimerkki("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int Ryhmä_ARVO = laite_ARVO.자바파일묶음(), Koko = laite_ARVO.자바파일묶음크기();
         if (Koko < 8 || suoritus_Valvoja.numero(Ryhmä_ARVO) != 0x464a4b4a) { SMS_Pääte.Kirjoitus("올바르지 않은 Java tiedoston_nimi Ryhmä_ARVO\n"); return; }
         int kohde_LASKE = suoritus_Valvoja.numero(Ryhmä_ARVO + 4);

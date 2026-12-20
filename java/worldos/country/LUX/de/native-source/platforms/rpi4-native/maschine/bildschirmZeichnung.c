@@ -28,3 +28,7 @@ void platineBeendenZeichnung(void){javaZeichnungEnde();}
 uintptr_t platineBildpunkt(uintptr_t waagerechtPosition,uintptr_t senkrechtPosition,uintptr_t farbeWert){return (unsigned)javaZeichnungBildpunkt((int)waagerechtPosition,(int)senkrechtPosition,(int)farbeWert);}
 void platineRechteckFüllen(int waagerechtPosition,int senkrechtPosition,int breiteSpannweite,int Länge,uint32_t farbeWert){javaZeichnungRechteck(waagerechtPosition,senkrechtPosition,breiteSpannweite,Länge,(int)farbeWert);}
 void platineZeiger(int waagerechtPosition,int senkrechtPosition,unsigned formWert){javaZeichnungZeiger(waagerechtPosition,senkrechtPosition,(int)formWert);}
+
+extern __typeof__(platineBildpufferLesen) board_framebuffer_read __attribute__((alias("platineBildpufferLesen")));
+extern __typeof__(platineBildpufferSchreiben) board_framebuffer_write __attribute__((alias("platineBildpufferSchreiben")));
+extern __typeof__(platineBildpunkt) board_pixel __attribute__((alias("platineBildpunkt")));

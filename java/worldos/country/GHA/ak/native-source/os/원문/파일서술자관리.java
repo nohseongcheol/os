@@ -93,7 +93,7 @@ public final class 파일서술자관리 {
             int 받은수 = 0;
             while (받은수 < 길이) {
                 int 값 = 문자단말.직렬읽기();
-                if (값 < 0) 값 = 글쇠판.읽기();
+                if (값 < 0) 값 = kiibɔd.읽기();
                 if (값 < 0) {
                     if (받은수 > 0) return 받은수;
                     if ((열기설정[기술] & 기다리지않기) != 0) return -11;
@@ -296,12 +296,12 @@ public final class 파일서술자관리 {
         }
         int 결과 = 자동묶기(기술);
         if (결과 < 0) return 결과;
-        int 시작 = 장치.밀리초();
+        int 시작 = 장치.millisɛkɛn();
         while (true) {
             결과 = 통신망.받기(통신손잡이[기술], 전송자료, 1024, 0);
             if (결과 != -11) break;
             if ((설정 & 64) != 0 || (열기설정[기술] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[기술] > 0 && 장치.밀리초() - 시작 >= 수신대기밀리초[기술]) return -11;
+            if (수신대기밀리초[기술] > 0 && 장치.millisɛkɛn() - 시작 >= 수신대기밀리초[기술]) return -11;
             if (장치.사용자남은밀리초() <= 10) return -11;
             장치.잠시양보();
         }
@@ -326,11 +326,11 @@ public final class 파일서술자관리 {
         실행관리.수쓰기(길이주소, 16);
         return 0;
     }
-    static int 수신대기정하기(int 서술자, int 밀리초) {
+    static int 수신대기정하기(int 서술자, int millisɛkɛn) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[기술] = 밀리초;
+        if (millisɛkɛn < 0 || millisɛkɛn > 2000) return -22;
+        수신대기밀리초[기술] = millisɛkɛn;
         return 0;
     }
 }

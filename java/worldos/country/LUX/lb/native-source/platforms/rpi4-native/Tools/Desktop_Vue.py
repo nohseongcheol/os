@@ -129,14 +129,14 @@ class Verbannen_Desktop:
             Server_VALUE.connect(str(Wee))
             # 초기 협상은 순서대로 끝낸다. 이후 출력 가닥만 클라이언트에 쓴다.
             Client.sendall(EXACT_VALUE(Server_VALUE,12))
-            판번호=EXACT_VALUE(Client,12)
-            if 판번호 not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
-            Server_VALUE.sendall(판번호)
+            Versioun=EXACT_VALUE(Client,12)
+            if Versioun not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
+            Server_VALUE.sendall(Versioun)
             Element_COUNT=EXACT_VALUE(Server_VALUE,1);Client.sendall(Element_COUNT+EXACT_VALUE(Server_VALUE,Element_COUNT[0]))
             Sécherheet=EXACT_VALUE(Client,1)
             if Sécherheet!=b'\x01': raise ValueError('unexpected security type')
             Server_VALUE.sendall(Sécherheet)
-            if 판번호==b'RFB 003.008\n':Client.sendall(EXACT_VALUE(Server_VALUE,4))
+            if Versioun==b'RFB 003.008\n':Client.sendall(EXACT_VALUE(Server_VALUE,4))
             Server_VALUE.sendall(EXACT_VALUE(Client,1))
             초기값=EXACT_VALUE(Server_VALUE,24)
             Client.sendall(초기값+EXACT_VALUE(Server_VALUE,struct.unpack('>I',초기값[20:])[0]))
@@ -153,10 +153,10 @@ class Verbannen_Desktop:
                             if verstoppt_VALUE:Client.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             Client.sendall(bytes([Kategorie_VALUE])+머리)
                             for _ in range(Agab_COUNT):
-                                사각형=EXACT_VALUE(Server_VALUE,12);가로,Vertikal_positionéieren,폭,높이,Codéierung_VALUE=struct.unpack('>HHHHi',사각형)
+                                Rechteck=EXACT_VALUE(Server_VALUE,12);가로,Vertikal_positionéieren,폭,Héicht,Codéierung_VALUE=struct.unpack('>HHHHi',Rechteck)
                                 if Codéierung_VALUE!=0:raise ValueError('unexpected framebuffer encoding: '+str(Codéierung_VALUE))
-                                Client.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                Client.sendall(Rechteck)
+                                남음=폭*Héicht*화소바이트
                                 while 남음:
                                     Daten=EXACT_VALUE(Server_VALUE,min(남음,65536));Client.sendall(Daten);남음-=len(Daten)
                         elif Kategorie_VALUE==1:
@@ -208,7 +208,7 @@ class Verbannen_Desktop:
                     if Agab_COUNT>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(Agab_COUNT)+'i',EXACT_VALUE(Client,Agab_COUNT*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 Standardwäert Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 Ecran 중계는 Standardwäert Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     Textkierper=struct.pack('>BHi',0,1,0)
                 elif Kategorie_VALUE in (3,150): Textkierper=EXACT_VALUE(Client,9)
                 elif Kategorie_VALUE==248:

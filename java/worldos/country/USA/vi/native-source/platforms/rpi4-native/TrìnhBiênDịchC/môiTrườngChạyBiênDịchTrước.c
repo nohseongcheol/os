@@ -18,3 +18,14 @@ void inJava(từMáy vịTríDữLiệu,int giáTrịThuộcSố,int xuốngDòn
 }
 từMáy ghiTệpJava(từMáy đườngDẫn,từMáy giáTrị){const char*dữLiệuChuỗi=(const char*)giáTrị;unsigned sốLượngPhầnMục=độDài(dữLiệuChuỗi);int thẻXửLýTệp=mởTệp((const char*)đườngDẫn,ghiGiáTrịChỉ|ThiếuNếuTạo|CácNộiDungCắtNgắn,0600);if(thẻXửLýTệp<0)thấtBạiJava();int giáTrịĐãTrảVề=ghiDữLiệuTệp(thẻXửLýTệp,dữLiệuChuỗi,sốLượngPhầnMục);đóngTệp(thẻXửLýTệp);if(giáTrịĐãTrảVề!=(int)sốLượngPhầnMục)thấtBạiJava();return 0;}
 từMáy đọcTệpJava(từMáy đườngDẫn){int thẻXửLýTệp=mởTệp((const char*)đườngDẫn,đọcGiáTrịChỉ,0);if(thẻXửLýTệp<0)thấtBạiJava();int sốLượngPhầnMục=cỡTệp(thẻXửLýTệp);if(sốLượngPhầnMục<0||sốLượngPhầnMục>16384||(unsigned)(sốLượngPhầnMục+8)/8>8192-sứcChứaĐãDùng)thấtBạiJava();char*vịTríDữLiệu=(char*)(lưuTrữVùngNhớĐộng+sứcChứaĐãDùng);sứcChứaĐãDùng+=(sốLượngPhầnMục+8)/8;int giáTrịĐãTrảVề=đọcDữLiệuTệp(thẻXửLýTệp,vịTríDữLiệu,sốLượngPhầnMục);đóngTệp(thẻXửLýTệp);if(giáTrịĐãTrảVề!=sốLượngPhầnMục)thấtBạiJava();vịTríDữLiệu[sốLượngPhầnMục]=0;return (từMáy)vịTríDữLiệu;}
+
+extern __typeof__(chiaJava) jdivide __attribute__((alias("chiaJava")));
+extern __typeof__(chỉSốJava) jindex __attribute__((alias("chỉSốJava")));
+extern __typeof__(ghiTệpJava) jfwrite __attribute__((alias("ghiTệpJava")));
+extern __typeof__(giáTrịLấyĐỉnhJava) jpop __attribute__((alias("giáTrịLấyĐỉnhJava")));
+extern __typeof__(inJava) jprint __attribute__((alias("inJava")));
+extern __typeof__(mảngJava) jarray __attribute__((alias("mảngJava")));
+extern __typeof__(thấtBạiJava) jfail __attribute__((alias("thấtBạiJava")));
+extern __typeof__(đẩyJava) jpush __attribute__((alias("đẩyJava")));
+extern __typeof__(đọcTệpJava) jfread __attribute__((alias("đọcTệpJava")));
+extern __typeof__(độDàiJava) jlength __attribute__((alias("độDàiJava")));

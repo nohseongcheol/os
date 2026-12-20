@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) Amathuluzi/개발꾸러미내보내기.py
 
-.PHONY: 모두 akha_isistimu yenza_umyalo 시험 통신 ideskithophu_buka isithombe_inani 개발꾸러미
+.PHONY: 모두 akha_isistimu yenza_umyalo 시험 Ukuxoxisana ideskithophu_buka isithombe_inani 개발꾸러미
 모두: all
 akha_isistimu: build
 yenza_umyalo: run
 시험: test
-통신: network
+Ukuxoxisana: network
 ideskithophu_buka: desktop
 isithombe_inani: image
 개발꾸러미: sdk

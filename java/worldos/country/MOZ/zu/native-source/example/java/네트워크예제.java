@@ -16,9 +16,9 @@ public class 네트워크예제 {
             Xhumanisa.대기시간(700);
             byte[] umlayezo = 문자.부호화("JAVA TCP zu\n");
             Xhumanisa.출력().Bhala(umlayezo);
-            입력흐름 입력 = Xhumanisa.입력();
+            입력흐름 Umfakela = Xhumanisa.Umfakela();
             for (int 수 = 0; 수 < 문자.바이트수(umlayezo); 수++) {
-                검사.참인지(입력.Funda() == (umlayezo[수] & 255), "TCP phendula 불일치");
+                검사.참인지(Umfakela.Funda() == (umlayezo[수] & 255), "TCP phendula 불일치");
             }
         } finally { Xhumanisa.Vala(); }
         전문통로 종단 = 전문통로.Vula(0);

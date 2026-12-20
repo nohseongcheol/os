@@ -19,7 +19,7 @@
   "ASSH_PV": "libassh의 공개 विन्यास 및 मॉड्यूल_मान घोषणा मामला_मान",
   "NDEBUG": "libassh의 공개 विन्यास 및 मॉड्यूल_मान घोषणा मामला_मान",
   "__BIT": "FreeBSD GENET बाहरी_मान 헤더가 요구하는 बिट_मान मैक्रो_मान",
-  "JKOROS_GENET_TEST": "실물 MMIO 접근을 모의 장치로 바꾸는 시험 बिल्ड_सिस्टम मामला_मान",
+  "JKOROS_GENET_TEST": "실물 MMIO 접근을 모의 장치로 바꾸는 परीक्षण बिल्ड_सिस्टम मामला_मान",
   "CONFIG_ASSH_SERVER": "libassh의 공개 विन्यास मामला_मान",
   "CONFIG_ASSH_SERVER_AUTH_PASSWORD": "libassh의 공개 विन्यास मामला_मान",
   "CONFIG_ASSH_BIGNUM_BUILTIN": "libassh의 공개 विन्यास मामला_मान",

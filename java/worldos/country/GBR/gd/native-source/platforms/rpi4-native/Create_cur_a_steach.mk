@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) innealan/개발꾸러미내보내기.py
 
-.PHONY: 모두 tog_siostam gnìomhaich_àithne 시험 통신 deasg_seall IMAGE_VALUE 개발꾸러미
+.PHONY: 모두 tog_siostam gnìomhaich_àithne 시험 Conaltradh deasg_seall IMAGE_VALUE 개발꾸러미
 모두: all
 tog_siostam: build
 gnìomhaich_àithne: run
 시험: test
-통신: network
+Conaltradh: network
 deasg_seall: desktop
 IMAGE_VALUE: image
 개발꾸러미: sdk

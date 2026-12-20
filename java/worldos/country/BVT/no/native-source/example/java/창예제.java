@@ -9,7 +9,7 @@ import 한국어.자체.실행할일;
 import 한국어.자체.동작받이;
 import 한국어.자체.동작알림;
 
-/** 자체 커널의 Swing 창: no 입력 → 단추 → 안내 글 갱신. */
+/** 자체 커널의 Swing 창: no inndata → 단추 → 안내 글 갱신. */
 public class 창예제 implements 실행할일, 동작받이 {
     private 창 인사창;
     private 입력칸 이름입력;

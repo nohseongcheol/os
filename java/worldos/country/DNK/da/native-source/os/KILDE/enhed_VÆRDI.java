@@ -21,7 +21,7 @@ public final class enhed_VÆRDI {
     public static native void Tilrettelæg_bruger_app();
     public static native void bruger_rydde_Indhold();
     public static native int køre_bruger_app(int post_mail, int operand_Stak_mail);
-    public static native int 밀리초();
+    public static native int millisekund();
     public static native int 사용자남은밀리초();
     public static native int eksekverbar_fil_bundt();
     public static native int eksekverbar_fil_bundt_tilpasse_størrelse();

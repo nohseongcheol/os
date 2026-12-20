@@ -68,7 +68,7 @@ def הפעלה():
             for פקודה_בית, סמן in [(b'c', b'C++ POSIX-KOR PASS')] * 20 + [(b't', b'TASK PASS')] * 3 + [
                     (b'e', b'ELF DEMO PASS')] * 20 + [(b'n', b'EL0 UDP LOOPBACK PASS')] * 12 + [
                     (b'u', b'USER PROTECTION PASS'),
-                    (b'f', '시험.txt'.encode('utf-8')), (b'i', b'Java subset + MicroPython; no full OpenJDK/CPython/Swing.')]:
+                    (b'f', 'בדיקות.txt'.encode('utf-8')), (b'i', b'Java subset + MicroPython; no full OpenJDK/CPython/Swing.')]:
                 היסט_ערך = len(תמליל)
                 תהליך.stdin.write(פקודה_בית + b'\n')
                 תהליך.stdin.flush()
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             מעטפת('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             ציור_נתיב = פלט / 'java-framebuffer'; ציור_נתיב.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(לשקף_בסיס / 'dist/jkoros-native-korean.jar'), '-d', str(ציור_נתיב), str(לשקף_בסיס / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(לשקף_בסיס / 'dist/jkoros-native-korean.jar'), '-d', str(ציור_נתיב), str(לשקף_בסיס / 'בדיקות/Java/화면시험.java')])
             העלה_קבצים('화면시험.class', (ציור_נתיב / '화면시험.class').read_bytes())
-            מעטפת('java 화면시험', ['화면 לגזור דחייה_ערך', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            מעטפת('java 화면시험', ['מָסָךְ לגזור דחייה_ערך', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             מעטפת('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as לקוח:
                 לקוח.settimeout(10)

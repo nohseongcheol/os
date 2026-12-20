@@ -140,9 +140,9 @@ public final class netwerk_Munzell {
         int Li_Jmiss_element = (ADDRESS & netwerk_maskra) == (내주소 & netwerk_maskra) ? ADDRESS : gateway_VALUE;
         if (Li_Jmiss_element == 찾은주소) return 0;
         찾을주소 = Li_Jmiss_element;
-        int serje = mowbajl_VALUE.밀리초(), 다음요청 = serje;
-        while (mowbajl_VALUE.밀리초() - serje < 1000) {
-            if (mowbajl_VALUE.밀리초() - 다음요청 >= 0) { 주소요청(Li_Jmiss_element); 다음요청 += 300; }
+        int serje = mowbajl_VALUE.millisekonda(), 다음요청 = serje;
+        while (mowbajl_VALUE.millisekonda() - serje < 1000) {
+            if (mowbajl_VALUE.millisekonda() - 다음요청 >= 0) { 주소요청(Li_Jmiss_element); 다음요청 += 300; }
             vverifika();
             if (찾은주소 == Li_Jmiss_element) return 0;
             mowbajl_VALUE.잠시양보();
@@ -173,7 +173,7 @@ public final class netwerk_Munzell {
     static int 받기(int handle_VALUE, int[] data, int 용량, int 제한) {
         int slott_entrata = INDEX(handle_VALUE);
         if (slott_entrata < 0) return -9;
-        int serje = mowbajl_VALUE.밀리초();
+        int serje = mowbajl_VALUE.millisekonda();
         while (true) {
             vverifika();
             int tul_VALUE = RECEIVED_tul[slott_entrata];
@@ -184,7 +184,7 @@ public final class netwerk_Munzell {
                 return tul_VALUE;
             }
             if (제한 == 0) return -11;
-            if (mowbajl_VALUE.밀리초() - serje >= 제한) return -110;
+            if (mowbajl_VALUE.millisekonda() - serje >= 제한) return -110;
             mowbajl_VALUE.잠시양보();
         }
     }

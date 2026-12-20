@@ -7,7 +7,7 @@ public final class ლექსიკონი {
     public String 넣기(String 열쇠, String მნიშვნელობა) { return შენატანი_მნიშვნელობა.put(열쇠, მნიშვნელობა); }
     public String ძებნა_შენატანი(String 열쇠) { return შენატანი_მნიშვნელობა.get(열쇠); }
     public boolean 있는가(String 열쇠) { return შენატანი_მნიშვნელობა.containsKey(열쇠); }
-    public String 지우기(String 열쇠) { return შენატანი_მნიშვნელობა.remove(열쇠); }
+    public String წაშლა(String 열쇠) { return შენატანი_მნიშვნელობა.remove(열쇠); }
     public int ზომა() { return შენატანი_მნიშვნელობა.size(); }
     public void გასუფთავება_სარჩევი() { შენატანი_მნიშვნელობა.clear(); }
 }

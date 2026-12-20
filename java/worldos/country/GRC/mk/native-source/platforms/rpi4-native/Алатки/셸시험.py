@@ -25,8 +25,8 @@ def Изврши_2():
             while 확인표시 not in податоци:
                 if time.monotonic()>крај_OFFSET or Процес.poll() is not None: raise AssertionError('UART timeout/exit: '+податоци.decode('utf-8','replace'))
                 for 누름값,_ in 준비살피미.select(.1):
-                    조각=누름값.fileobj.read(4096)
-                    if 조각: податоци.extend(조각); 대화기록.extend(조각)
+                    одломка=누름값.fileobj.read(4096)
+                    if одломка: податоци.extend(одломка); 대화기록.extend(одломка)
                 if b'PANIC:' in податоци or b'FAIL ' in податоци: raise AssertionError(податоци)
             return податоци.decode('utf-8','replace').replace('\r\n','\n')
         def испрати(податоци, 확인표시=b'jkoros-native> '):
@@ -72,11 +72,11 @@ def Изврши_2():
             обвивка('echo recovered | wc -c','10\n')
             обвивка("python -c 'import jkoros; print(jkoros.read("+'"/작업/програма_f5044b9b.txt"'+"))'",'456','exit 0')
             обвивка('cd /; javac Hello.java','Compiled:','exit 0')
-            обвивка('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Датотека('/작업/자바.txt')
+            обвивка('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Датотека('/작업/Java.txt')
             обвивка('cd 작업; echo "echo script > 실행결과" > Команда.sh; echo "false || echo recovered >> 실행결과" >> Команда.sh; sh Команда.sh')
             assert Датотека('실행결과')==b'script\nrecovered\n'
             обвивка('rm 실행결과; echo "exit 7" > Излез_програма.sh; sh Излез_програма.sh; echo $?','7\n')
-            обвивка('rm Излез_програма.sh Команда.sh програма_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            обвивка('rm Излез_програма.sh Команда.sh програма_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             проверка_извештај['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             обвивка('echo history-proof','history-proof')
             мерка=испрати(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert мерка.count('history-proof')>=2, мерка

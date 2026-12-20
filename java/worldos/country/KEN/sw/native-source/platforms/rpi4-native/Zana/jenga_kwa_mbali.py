@@ -22,10 +22,10 @@ def unda_kwa_mbali(기준, 번역기, Hifadhi_zana, Mipangilio, tekeleza_amri):
     인수 = Mipangilio + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', 기준 / 'kwa_mbali_thamani', '-I', 출력, '-I', salama_sheli,
                     '-I', nywila_thamani / 'inc', '-I', nywila_thamani / 'src', '-isystem', '/usr/include/newlib']
-    def 묶기(Jina, njia_Orodha, 접두):
+    def 묶기(Jina, njia_Orodha, kiambishi_awali):
         목적들 = []
         for njia in njia_Orodha:
-            fikio_thamani = 출력 / (접두 + njia.stem + '.o')
+            fikio_thamani = 출력 / (kiambishi_awali + njia.stem + '.o')
             tekeleza_amri([번역기] + 인수 + ['-c', njia, '-o', fikio_thamani])
             목적들.append(fikio_thamani)
         with tempfile.TemporaryDirectory(dir=str(출력)) as 임시:

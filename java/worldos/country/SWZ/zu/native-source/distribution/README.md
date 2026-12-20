@@ -16,21 +16,21 @@ make -C /원하는/새/Indlela_2/jkoros rpi-image
 
 inani_elimisiwe 동작은 londoloza_inani khulula_Indawo_yokugcina 후 의존성 자동 다운로드와 준비까지다. Ubuntu akha_isistimu 도구가
 없으면 `sudo apt-get`으로 설치하며 imeneja_inani 암호가 필요할 수 있다. 외부 소스의
-SHA-256을 확인하고 ARM64 SDK/Linux yenza_umyalo 환경, singatha 도구와 JRE를 준비한다.
+SHA-256을 확인하고 ARM64 SDK/Linux yenza_umyalo inhlalo, singatha 도구와 JRE를 준비한다.
 새 폴더의 위치를 기준으로 실행하므로 `/home/user` 경로를 만들 필요가 없다.
 
-자체 ARM64 커널만 개발한다면 `--profile native`로 GUI/Linux yenza_umyalo 환경 준비를
+자체 ARM64 커널만 개발한다면 `--profile native`로 GUI/Linux yenza_umyalo inhlalo 준비를
 생략할 수 있다. akha_isistimu 도구가 이미 설치되어 있으면 `--no-host-install`을 추가한다.
 `--no-prepare`는 다운로드하지 않고 소스만 검사할 때 쓰는 명시적 선택이다.
 
 Hlela 도중 네트워크 오류가 나면 풀린 폴더에서 `./unpack.sh --prepare`를 다시 실행한다.
-기존 출력 umkhombandlela_inani 위에는 압축을 풀지 않는다. 개인 수정 파일을 덮어쓰지 않으며,
+기존 출력 umkhombandlela_inani 위에는 압축을 풀지 않는다. 개인 Lungisa 파일을 덮어쓰지 않으며,
 복원 impokophelo 파일의 내용이 예상 해시와 다르면 중단한다.
 
 압축에서 `build`, `dist`, `결과`, `.vbox`, Python 캐시, loga_inani, umsebenzisi 디스크와
 uxhumano_e05f319b 키를 제외한다. Alpine 패키지 캐시는 외부에서 필요한 패키지만 다시 받는다.
 libassh, BearSSL, lwIP, uzlib, MicroPython 중 고정 URL/해시로 복구할 수 있는 원본은
-제외하지만 로컬 수정 파일은 포함한다. 정확한 재다운로드 주소를 고정하지 못한
+제외하지만 로컬 Lungisa 파일은 포함한다. 정확한 재다운로드 주소를 고정하지 못한
 TinyCC 스냅샷, 자체 ubuso_bohlamvu_ifonti_inani, 프로젝트 소스와 라이선스 고지는 포함한다.
 
 인터넷과 Ubuntu 패키지 저장소 및 Alpine 3.24 저장소 접근이 필요하다.

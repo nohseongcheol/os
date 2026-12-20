@@ -25,11 +25,11 @@ public final class 기억파일 {
         내용[칸] = (내용[칸] & ~(255 << 이동)) | ((값 & 255) << 이동);
     }
 
-    public static int 경로시작(int 크기) {
+    public static int 경로시작(int 大細) {
         경로길이 = 0;
-        if (크기 < 1 || 크기 > 63) return -36;
-        경로길이 = 크기;
-        for (int 반복자리 = 0; 반복자리 < 크기; 반복자리++) 경로[반복자리] = 0;
+        if (大細 < 1 || 大細 > 63) return -36;
+        경로길이 = 大細;
+        for (int 반복자리 = 0; 반복자리 < 大細; 반복자리++) 경로[반복자리] = 0;
         return 0;
     }
     public static int 경로바이트(int 번호, int 값) {
@@ -99,16 +99,16 @@ public final class 기억파일 {
         if (칸 < 0) return -9;
         참조수[대상[칸]]--; 사용[칸] = 0; return 0;
     }
-    public static int 크기(int 서술자) {
+    public static int 大細(int 서술자) {
         int 칸 = 확인(서술자); return 칸 < 0 ? -9 : 길이[대상[칸]];
     }
-    public static int 길이정하기(int 서술자, int 크기) {
+    public static int 길이정하기(int 서술자, int 大細) {
         int 칸 = 확인(서술자);
         if (칸 < 0 || (방식[칸] & 3) == 0) return -9;
-        if (크기 < 0 || 크기 > 16384) return -22;
+        if (大細 < 0 || 大細 > 16384) return -22;
         int 파일 = 대상[칸];
-        while (길이[파일] < 크기) 자료쓰기(파일, 길이[파일]++, 0);
-        길이[파일] = 크기; return 0;
+        while (길이[파일] < 大細) 자료쓰기(파일, 길이[파일]++, 0);
+        길이[파일] = 大細; return 0;
     }
     public static int 지우기() {
         if (경로길이 == 0) return -22;

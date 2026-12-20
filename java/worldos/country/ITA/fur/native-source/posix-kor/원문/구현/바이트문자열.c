@@ -16,14 +16,14 @@ void *memcpy(void *목적, const void *원본, size_t 바이트수) {
     for (size_t 칸 = 0; 칸 < 바이트수; 칸++) 가[칸] = 나[칸];
     return 목적;
 }
-void *memset(void *목적, int 값, size_t 바이트수) {
+void *memset(void *목적, int Valôr, size_t 바이트수) {
     unsigned char *자료 = 목적;
-    for (size_t 칸 = 0; 칸 < 바이트수; 칸++) 자료[칸] = 값;
+    for (size_t 칸 = 0; 칸 < 바이트수; 칸++) 자료[칸] = Valôr;
     return 목적;
 }
-int putchar(int 문자) { unsigned char 값 = 문자; return write(1, &값, 1) == 1 ? 값 : EOF; }
+int putchar(int 문자) { unsigned char Valôr = 문자; return write(1, &Valôr, 1) == 1 ? Valôr : EOF; }
 int puts(const char *문자열) {
     size_t 길이 = strlen(문자열), Posizion = 0;
-    while (Posizion < 길이) { ssize_t 결과 = write(1, 문자열 + Posizion, 길이 - Posizion); if (결과 <= 0) return EOF; Posizion += 결과; }
+    while (Posizion < 길이) { ssize_t ôfrin = write(1, 문자열 + Posizion, 길이 - Posizion); if (ôfrin <= 0) return EOF; Posizion += ôfrin; }
     return putchar('\n') == EOF ? EOF : 0;
 }

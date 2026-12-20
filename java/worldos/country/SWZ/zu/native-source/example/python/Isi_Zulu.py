@@ -1,4 +1,4 @@
-"""자체 커널의 Ihele·통신·화면 호출과 Isi_Zulu 예외. 표준 이름은 이 연결부에서만 쓴다."""
+"""자체 커널의 Ihele·Ukuxoxisana·화면 호출과 Isi_Zulu 예외. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as isistimu_yokusebenza
 import sys as isikhathi_sokusebenza_solimi_esivamile
 
@@ -13,10 +13,10 @@ inamba = int
 다시시도오류 = 11
 
 class isistimu_iphutha(OSError):
-    def __init__(자신, thola_inkomba, 설명="isistimu_yokusebenza 작업에 실패했습니다."):
-        super().__init__(thola_inkomba, 설명)
+    def __init__(자신, thola_inkomba, Ukulanda="isistimu_yokusebenza 작업에 실패했습니다."):
+        super().__init__(thola_inkomba, Ukulanda)
         자신.thola_inkomba = thola_inkomba
-        자신.설명 = 설명
+        자신.Ukulanda = Ukulanda
 
 def 운영호출(umsebenzi_inani, *인수):
     try:

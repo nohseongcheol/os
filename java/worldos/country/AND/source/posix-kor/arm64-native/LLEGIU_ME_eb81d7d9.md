@@ -23,6 +23,6 @@ Català·표준 구조체는 16바이트 ABI 배치를 공유하지만 서로 �
 lwIP TCP/UDP와 QEMU UART SLIP 연결을 사용한다. real_dades Pi 4 GENET 드라이버는 미지원이다.
 소켓도 real_dades FUNCIÓ_VALOR `Tanca_arxiu`로 닫는다.
 
-[사용법·구조·한계](../../platforms/rpi4-native/README.md), [usuari ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ Fitxer 예제](../../platforms/rpi4-native/usuari/ExempleFitxer.cpp), [UDP 루프백 예제](../../platforms/rpi4-native/usuari/통신예제.cpp), [기존 nucli_VALOR 내부 호출 시험](../../platforms/rpi4-native/시험/arxiu_Trucades.cpp)을 참고한다.
+[사용법·구조·한계](../../platforms/rpi4-native/README.md), [usuari ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ Fitxer exemple](../../platforms/rpi4-native/usuari/ExempleFitxer.cpp), [UDP 루프백 exemple](../../platforms/rpi4-native/usuari/통신예제.cpp), [기존 nucli_VALOR 내부 호출 시험](../../platforms/rpi4-native/시험/arxiu_Trucades.cpp)을 참고한다.
 
-C11/C++11의 한글 identificador_VALOR·헤더 ús_VALOR, SDK generar_sistema, ELF 업로드·Executa_ordre, s_ha_produït_un_error/부분 E_S 처리는 [한글 개발 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 통신 예제](../../platforms/rpi4-native/예제/한글코딩/flux_VALOR.c)도 제공한다.
+C11/C++11의 한글 identificador_VALOR·헤더 ús_VALOR, SDK generar_sistema, ELF 업로드·Executa_ordre, s_ha_produït_un_error/부분 E_S 처리는 [한글 desenvolupament 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 comunicació exemple](../../platforms/rpi4-native/exemple/한글코딩/flux_VALOR.c)도 제공한다.

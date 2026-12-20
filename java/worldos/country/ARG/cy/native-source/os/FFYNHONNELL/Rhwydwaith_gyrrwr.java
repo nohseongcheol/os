@@ -31,9 +31,9 @@ public final class Rhwydwaith_gyrrwr {
 
     static boolean Ailosod_VALUE() {
         dyfais_VALUE.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int Gweithredu_2 = dyfais_VALUE.밀리초();
+        int Gweithredu_2 = dyfais_VALUE.milieiliad();
         while ((dyfais_VALUE.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (dyfais_VALUE.밀리초() - Gweithredu_2 > 100) return false;
+            if (dyfais_VALUE.milieiliad() - Gweithredu_2 > 100) return false;
         수신위치 = 0; 송신칸 = 0;
         dyfais_VALUE.입출력정수쓰기(입출력기준주소 + 0x30, dyfais_VALUE.Rhwydwaith_Cof());
         for (int INDEX = 0; INDEX < 4; INDEX++) dyfais_VALUE.입출력정수쓰기(입출력기준주소 + 0x20 + INDEX * 4, dyfais_VALUE.Rhwydwaith_Cof() + 12288);
@@ -49,16 +49,16 @@ public final class Rhwydwaith_gyrrwr {
         if (입출력기준주소 == 0) return -19;
         if (hyd_VALUE < 14 || hyd_VALUE > 1514) return -90;
         int cyflwr_porth = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int Gweithredu_2 = dyfais_VALUE.밀리초();
+        int Gweithredu_2 = dyfais_VALUE.milieiliad();
         while ((dyfais_VALUE.입출력정수읽기(cyflwr_porth) & 0x2000) == 0)
-            if (dyfais_VALUE.밀리초() - Gweithredu_2 > 100) return -110;
+            if (dyfais_VALUE.milieiliad() - Gweithredu_2 > 100) return -110;
         int Maint = hyd_VALUE < 60 ? 60 : hyd_VALUE;
         for (int INDEX = 0; INDEX < Maint; INDEX++)
             dyfais_VALUE.ysgrifennu_Cof(dyfais_VALUE.Rhwydwaith_Cof() + 12288 + INDEX, INDEX < hyd_VALUE ? data[INDEX] : 0);
         dyfais_VALUE.입출력정수쓰기(cyflwr_porth, Maint | 0x00080000);
-        Gweithredu_2 = dyfais_VALUE.밀리초();
+        Gweithredu_2 = dyfais_VALUE.milieiliad();
         while ((dyfais_VALUE.입출력정수읽기(cyflwr_porth) & 0xe0008000) == 0)
-            if (dyfais_VALUE.밀리초() - Gweithredu_2 > 100) return -110;
+            if (dyfais_VALUE.milieiliad() - Gweithredu_2 > 100) return -110;
         if ((dyfais_VALUE.입출력정수읽기(cyflwr_porth) & 0x8000) == 0) { gwall_COUNT++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;

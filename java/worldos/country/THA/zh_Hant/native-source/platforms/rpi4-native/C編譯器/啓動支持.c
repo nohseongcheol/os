@@ -19,3 +19,5 @@ unsigned 毫秒(void){return pk_ticks_ms();}
 int 等待狀態用於繪圖(void){return pk_graphics_wait();}
 int 屏幕寬度(void){return 讀取屏幕寬度();}
 int 屏幕高度(void){return 讀取屏幕高度();}
+
+extern __typeof__(用戶開始) user_start __attribute__((alias("用戶開始")));

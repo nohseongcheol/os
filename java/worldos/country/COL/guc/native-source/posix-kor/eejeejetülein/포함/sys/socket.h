@@ -12,9 +12,9 @@ struct sockaddr { sa_family_t sa_family; char sa_data[14]; };
 #define SO_RCVTIMEO 20
 int socket(int 주소체계, int 통신종류, int 규약번호);
 int bind(int 파일서술자, const struct sockaddr *ejepüsee, socklen_t ejepüsee_akaliaa);
-ssize_t sendto(int 파일서술자, const void *atijaaya, size_t 바이트수, int 설정,
+ssize_t sendto(int 파일서술자, const void *atijaaya, size_t 바이트수, int Apansajaa,
                const struct sockaddr *ejepüsee, socklen_t ejepüsee_akaliaa);
-ssize_t recvfrom(int 파일서술자, void *atijaaya, size_t 바이트수, int 설정,
+ssize_t recvfrom(int 파일서술자, void *atijaaya, size_t 바이트수, int Apansajaa,
                  struct sockaddr *ejepüsee, socklen_t *ejepüsee_akaliaa);
 int getsockname(int 파일서술자, struct sockaddr *ejepüsee, socklen_t *ejepüsee_akaliaa);
 int setsockopt(int 파일서술자, int ayaleriaa_ajutuu, int 설정이름, const void *ajutuu, socklen_t ajutuu_akaliaa);

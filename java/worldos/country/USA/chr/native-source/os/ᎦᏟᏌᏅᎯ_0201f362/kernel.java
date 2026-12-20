@@ -25,7 +25,7 @@ public final class kernel {
     public static void ᎠᎢᏎᏍᏗ() {
         문자단말.ᎭᏛᏅᎢᏍᏓ();
         문자단말.ᎪᏪᎶᏗ("JKOROS NATIVE JAVA\n");
-        문자단말.ᎪᏪᎶᏗ("자바 기계어 kernel_ᏧᎬᏩᎶᏗᏯ ᎠᎢᏎᏍᏗ\n");
+        문자단말.ᎪᏪᎶᏗ("Java 기계어 kernel_ᏧᎬᏩᎶᏗᏯ ᎠᎢᏎᏍᏗ\n");
         if (ᎠᏂᎩᏍᎩ_ᏧᎬᏩᎶᏗᏯ.부팅표식() != 0x2badb002) {
             문자단말.ᎪᏪᎶᏗ("BAD MULTIBOOT MAGIC\n");
             ᎠᏂᎩᏍᎩ_ᏧᎬᏩᎶᏗᏯ.정지();

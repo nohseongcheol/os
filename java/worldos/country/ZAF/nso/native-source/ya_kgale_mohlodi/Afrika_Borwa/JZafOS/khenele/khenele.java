@@ -3,7 +3,7 @@ package Afrika_Borwa.JZafOS.khenele;
 
 import Afrika_Borwa.JZafOS.기억공간.memori_molaodi;
 import Afrika_Borwa.JZafOS.기억공간.letlakala_molaodi;
-import Afrika_Borwa.JZafOS.입력.입력관리자;
+import Afrika_Borwa.JZafOS.Tlaleletšo.입력관리자;
 import Afrika_Borwa.JZafOS.작업.tiragalo_boleng;
 import Afrika_Borwa.JZafOS.작업.배정기;
 import Afrika_Borwa.JZafOS.체계호출.체계호출;

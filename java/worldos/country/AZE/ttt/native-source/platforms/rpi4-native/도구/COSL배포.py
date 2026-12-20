@@ -21,21 +21,21 @@ def 해시(경로):
 
 
 def 점검():
-    for 이름 in ('vendor/wolfssh', 'vendor/wolfssl', '원격/user_settings.h'):
-        if (기준 / 이름).exists():
-            raise SystemExit('COSL 배포 중지: 이전 GPL 원격 구현이 소스 트리에 남아 있습니다: ' + 이름)
+    for num in ('vendor/wolfssh', 'vendor/wolfssl', '원격/user_settings.h'):
+        if (기준 / num).exists():
+            raise SystemExit('COSL 배포 중지: 이전 GPL 원격 구현이 소스 트리에 남아 있습니다: ' + num)
     유선 = (기준 / '통신망/유선망.c').read_text()
     if 'BSD-2-Clause AND BSD-4-Clause' not in 유선 or 'SPDX-License-Identifier: GPL' in 유선:
         raise SystemExit('COSL 배포 중지: BSD GENET 구현·고지 확인 필요')
-    for 이름 in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
-        if not (저장소 / 이름).is_file():
-            raise SystemExit('COSL 배포 고지 없음: ' + 이름)
+    for num in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
+        if not (저장소 / num).is_file():
+            raise SystemExit('COSL 배포 고지 없음: ' + num)
     심볼 = subprocess.check_output(['aarch64-linux-gnu-nm', str(기준 / 'build/kernel.elf')]).decode()
     if re.search(r'\b(?:wolfSSH_|wolfSSL_|wc_[A-Z])\w*', 심볼):
         raise SystemExit('COSL 배포 중지: 커널에 이전 GPL 암호/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
-    for 이름 in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
-        if not re.search(r'\b' + 이름 + r'$', 심볼, re.M):
-            raise SystemExit('COSL 대체 구현 누락: ' + 이름)
+    for num in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
+        if not re.search(r'\b' + num + r'$', 심볼, re.M):
+            raise SystemExit('COSL 대체 구현 누락: ' + num)
     with tempfile.TemporaryDirectory(dir=str(기준 / 'build')) as 임시:
         영상 = Path(임시) / 'kernel.img'
         subprocess.check_call(['aarch64-linux-gnu-objcopy', '-O', 'binary', str(기준 / 'build/kernel.elf'), str(영상)])
@@ -46,7 +46,7 @@ def 점검():
           'genet': 'FreeBSD BSD-2-Clause AND BSD-4-Clause port', 'ssh': 'libassh LGPL-2.1-or-later',
           'vnc_crypto': 'BearSSL MIT', 'physical_board_tested': False,
           'third_party_terms_preserved': True, 'legal_certification': False,
-          'libraries': {이름: 해시(기준 / 'build' / 이름) for 이름 in 라이브러리}}
+          'libraries': {num: 해시(기준 / 'build' / num) for num in 라이브러리}}
     (기준 / 'build/cosl-distribution-check.json').write_text(json.dumps(보고, ensure_ascii=False, indent=2) + '\n')
     return 보고
 
@@ -65,18 +65,18 @@ def 묶기():
                 shutil.copytree(str(원본), str(목적), ignore=shutil.ignore_patterns('__pycache__', '*.pyc'))
             else:
                 shutil.copy2(str(원본), str(목적))
-        for 이름 in 목적이름:
-            복사(기준 / 'build' / (이름 + '.o'), 'objects/' + 이름 + '.o')
-        for 이름 in 라이브러리:
-            복사(기준 / 'build' / 이름, 'objects/' + Path(이름).name)
-        for 이름 in ('vendor/libassh', 'vendor/tinycc', 'vendor/uzlib', 'vendor/bearssl', 'vendor/freebsd-genet',
+        for num in 목적이름:
+            복사(기준 / 'build' / (num + '.o'), 'objects/' + num + '.o')
+        for num in 라이브러리:
+            복사(기준 / 'build' / num, 'objects/' + Path(num).name)
+        for num in ('vendor/libassh', 'vendor/tinycc', 'vendor/uzlib', 'vendor/bearssl', 'vendor/freebsd-genet',
                      '시언어번역기', '사용자', '명명', '기계', '통신망/통신망.h', '부팅/배치.ld',
                      '원격/assh_config.h', '원격/config.h', '원격/ctype.h', '원격/arpa',
                      'build/remote/libassh-build.json', 'build/programs.S', 'build/programs.h',
                      'build/ccompiler/resources.h', 'vendor/remote-sources.json', 'COSL배포안내.md'):
-            복사(기준 / 이름, 이름)
-        for 이름 in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
-            복사(저장소 / 이름, 이름)
+            복사(기준 / num, num)
+        for num in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
+            복사(저장소 / num, num)
         for 경로 in sorted((기준 / 'vendor').glob('LICENSE*')):
             복사(경로, 'vendor/' + 경로.name)
         복사(기준 / 'vendor/LICENCE.broadcom', 'vendor/LICENCE.broadcom')
@@ -85,11 +85,11 @@ def 묶기():
         복사(기준 / '도구/재연결.py', 'relink.py')
         for 경로 in sorted((기준 / 'build/user').glob('*.elf')):
             복사(경로, 'build/user/' + 경로.name)
-        for 이름 in ('start', 'runtime', 'jar', 'tinflate', 'crc32', 'adler32'):
-            복사(기준 / 'build/user' / (이름 + '.o'), 'build/user/' + 이름 + '.o')
-        for 이름 in ('crt', 'aot-runtime', '실행지원', '시작', '미리번역', '되돌림'):
-            복사(기준 / 'build/ccompiler' / (이름 + '.o'), 'build/ccompiler/' + 이름 + '.o')
-        명세 = dict(보고, objects=['objects/' + 이름 + '.o' for 이름 in 목적이름],
+        for num in ('start', 'runtime', 'jar', 'tinflate', 'crc32', 'adler32'):
+            복사(기준 / 'build/user' / (num + '.o'), 'build/user/' + num + '.o')
+        for num in ('crt', 'aot-runtime', '실행지원', '시작', '미리번역', '되돌림'):
+            복사(기준 / 'build/ccompiler' / (num + '.o'), 'build/ccompiler/' + num + '.o')
+        명세 = dict(보고, objects=['objects/' + num + '.o' for num in 목적이름],
                     libraries=['objects/' + Path(경로).name for 경로 in 라이브러리])
         (묶음 / 'relink.json').write_text(json.dumps(명세, ensure_ascii=False, indent=2) + '\n')
         (묶음 / 'README.md').write_text('''# jkoros native LGPL source and relink kit

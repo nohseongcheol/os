@@ -19,7 +19,7 @@ def ئىجرا_قىلىش_بۇيرۇق(سۆز_تېكست):
 def ئىجرا_قىل_2():
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 دەلىللىمەك')
-    해석기.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
+    해석기.add_argument('--libassh-archive', type=Path, help='별도로 ئۆزگەرت·컴파일한 libassh.a 사용')
     해석기.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     해석기.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     ئۆزگەرگۈچىلەر = 해석기.parse_args()
@@ -50,15 +50,15 @@ def ئىجرا_قىل_2():
     if ئۆزگەرگۈچىلەر.tinycc:
         if not ئۆزگەرگۈچىلەر.sdk:
             해석기.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = ئۆزگەرگۈچىلەر.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        تەرەققىيات = ئۆزگەرگۈچىلەر.sdk.resolve()
+        산술 = sorted((تەرەققىيات / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (تەرەققىيات / 'usr/include/stdio.h').is_file():
             해석기.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [تاللاش_قىممىتى for تاللاش_قىممىتى in تەڭشەكلەر if تاللاش_قىممىتى != '-mgeneral-regs-only']
         نىشان_قىممىتى = 새묶음 / '번역기.o'
         ئىجرا_قىلىش_بۇيرۇق([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', كۆرسىتىش_يىلتىز / '시언어번역기', '-I', كۆرسىتىش_يىلتىز / 'vendor/tinycc', '-I', كۆرسىتىش_يىلتىز / 'ئىشلەتكۈچى',
-             '-I', نۇسخا_سىستېما / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', كۆرسىتىش_يىلتىز / '시언어번역기/번역기.c', '-o', نىشان_قىممىتى])
+             '-I', نۇسخا_سىستېما / 'ccompiler', '-isystem', تەرەققىيات / 'usr/include', '-c', كۆرسىتىش_يىلتىز / '시언어번역기/번역기.c', '-o', نىشان_قىممىتى])
         ئىجرا_قىلىش_بۇيرۇق([ئۇلىغۇچ, '--gc-sections', '-T', كۆرسىتىش_يىلتىز / 'ئىشلەتكۈچى/ئۇلانما_لايىھە.ld', '-z', 'max-page-size=4096',
              '-o', نۇسخا_سىستېما / 'user/cc.elf', نۇسخا_سىستېما / 'user/start.o', نۇسخا_سىستېما / 'user/runtime.o', نىشان_قىممىتى] +
              [نۇسخا_سىستېما / 'ccompiler' / (ئاتى + '.o') for ئاتى in ('ئورتاق_تىل_ئىجرا_ۋاقتى_قوللاش', 'ئىجرا_قىل_2', '미리번역', 'قايتۇرۇپ_بېرىش_كۆۋرۈك')] +

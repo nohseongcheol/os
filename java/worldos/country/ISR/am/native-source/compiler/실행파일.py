@@ -14,17 +14,17 @@ def መደብ_ምዝግብ_ስም(path):
     """Read this_class, accepting all current constant-pool tags."""
     from 컴파일러 import 자료읽기, 수정유티에프해독, 컴파일오류
     r = 자료읽기(Path(path).read_bytes())
-    if r.수('I') != 0xcafebabe:
+    if r.ቁጥር('I') != 0xcafebabe:
         raise 컴파일오류('Java መደብ_እሴት 표식이 아님: ' + str(path))
     r.ማንበቢያ(4)
-    pool = [None] * r.수('H')
+    pool = [None] * r.ቁጥር('H')
     i = 1
     while i < len(pool):
-        tag = r.수('B')
+        tag = r.ቁጥር('B')
         if tag == 1:
-            pool[i] = 수정유티에프해독(r.ማንበቢያ(r.수('H')))
+            pool[i] = 수정유티에프해독(r.ማንበቢያ(r.ቁጥር('H')))
         elif tag in (7, 8, 16, 19, 20):
-            pool[i] = r.수('H')
+            pool[i] = r.ቁጥር('H')
         elif tag in (3, 4, 9, 10, 11, 12, 17, 18):
             r.ማንበቢያ(4)
         elif tag in (5, 6):
@@ -33,11 +33,11 @@ def መደብ_ምዝግብ_ስም(path):
         elif tag == 15:
             r.ማንበቢያ(3)
         else:
-            raise 컴파일오류('알 수 없는 ቋሚ_እሴት 종류: ' + str(tag))
+            raise 컴파일오류('알 ቁጥር 없는 ቋሚ_እሴት 종류: ' + str(tag))
         i += 1
     r.ማንበቢያ(2)
     try:
-        name = pool[pool[r.수('H')]]
+        name = pool[pool[r.ቁጥር('H')]]
     except (IndexError, TypeError):
         raise 컴파일오류('잘못된 መደብ_እሴት ስም ማጣቀሻ')
     if not isinstance(name, str) or any(p in ('', '.', '..') for p in name.split('/')) or '\\' in name:
@@ -55,9 +55,9 @@ def ፍጠር_ምዝግብ(args):
     from 컴파일러 import 컴파일오류
     output = Path(args.output).absolute()
     if ':' in str(output):
-        raise 컴파일오류('ፈጽም_ትእዛዝ ፋይል 경로에는 Java መደብ_እሴት መተላለፊያ 구분자인 콜론(:)을 사용할 수 없음')
+        raise 컴파일오류('ፈጽም_ትእዛዝ ፋይል 경로에는 Java መደብ_እሴት መተላለፊያ 구분자인 콜론(:)을 사용할 ቁጥር 없음')
     if output.is_symlink():
-        raise 컴파일오류('출력은 심볼릭 링크일 수 없음')
+        raise 컴파일오류('출력은 심볼릭 링크일 ቁጥር 없음')
     inputs = [Path(p).resolve() for p in args.sources]
     dependencies = [Path(p).resolve() for p in args.classpath]
     if output.resolve() in inputs + dependencies:
@@ -86,7 +86,7 @@ def ፍጠር_ምዝግብ(args):
         for i, p in enumerate(inputs + dependencies):
             if p.is_dir():
                 if p == output.parent or p in output.parents:
-                    raise 컴파일오류('ውጤት 디렉터리를 포함한 입력 디렉터리는 사용할 수 없음')
+                    raise 컴파일오류('ውጤት 디렉터리를 포함한 ማስገቢያ 디렉터리는 사용할 ቁጥር 없음')
                 dest = lib / ('dependency-' + str(i))
                 shutil.copytree(str(p), str(dest), symlinks=False)
                 paths.append(str(dest.relative_to(app)))
@@ -106,7 +106,7 @@ def ፍጠር_ምዝግብ(args):
                 shutil.copy2(str(p), str(dest))
                 paths.append(str(dest.relative_to(app)))
             else:
-                raise 컴파일오류('ድገፍ_እሴት 입력: .java, .class, .jar, መደብ_እሴት/리소스 디렉터리')
+                raise 컴파일오류('ድገፍ_እሴት ማስገቢያ: .java, .class, .jar, መደብ_እሴት/리소스 디렉터리')
             if p.is_file():
                 digests[str(p)] = hashlib.sha256(p.read_bytes()).hexdigest()
         if sources:
@@ -120,7 +120,7 @@ def ፍጠር_ምዝግብ(args):
                 with zipfile.ZipFile(str(app / p)) as z:
                     found = found or entry_file in z.namelist()
         if not found:
-            raise 컴파일오류('ምዝግብ_ቦታ_እሴት 클래스를 찾을 수 없음: ' + args.entry)
+            raise 컴파일오류('ምዝግብ_ቦታ_እሴት 클래스를 찾을 ቁጥር 없음: ' + args.entry)
         if args.bundle_runtime:
             runtime = Path(args.bundle_runtime).resolve()
             if not (runtime / 'bin/java').is_file():

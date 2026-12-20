@@ -8,22 +8,22 @@ import java.util.List;
 /** ELF32 little-endian نفاذ_کرو_حکم 파일의 머리부와 적재 구역을 검증한다. */
 public final class 실행파일적재기 {
     public static final class سیکشن_قدر {
-        private final int 종류;
+        private final int قسم;
         private final int جھنڈا_قدر;
         private final int پتا;
         private final int 파일위치;
         private final int سائز;
 
-        سیکشن_قدر(int 종류, int جھنڈا_قدر, int پتا, int 파일위치, int سائز) {
-            this.종류 = 종류;
+        سیکشن_قدر(int قسم, int جھنڈا_قدر, int پتا, int 파일위치, int سائز) {
+            this.قسم = قسم;
             this.جھنڈا_قدر = جھنڈا_قدر;
             this.پتا = پتا;
             this.파일위치 = 파일위치;
             this.سائز = سائز;
         }
 
-        public int 종류() {
-            return 종류;
+        public int قسم() {
+            return قسم;
         }
 
         public int جھنڈا_قدر() {
@@ -80,15 +80,15 @@ public final class 실행파일적재기 {
         List<سیکشن_قدر> 구역들 = new ArrayList<سیکشن_قدر>();
         for (int اشاریہ = 0; اشاریہ < 구역수; اشاریہ++) {
             int 위치 = 구역표위치 + اشاریہ * سیکشن_داخلہ_سائز;
-            int 종류 = 정수읽기(کوائف, 위치 + 4);
+            int قسم = 정수읽기(کوائف, 위치 + 4);
             int جھنڈا_قدر = 정수읽기(کوائف, 위치 + 8);
             int پتا = 정수읽기(کوائف, 위치 + 12);
             int 파일위치 = 정수읽기(کوائف, 위치 + 16);
             int سائز = 정수읽기(کوائف, 위치 + 20);
-            if (سائز < 0 || (종류 != 8 && ((long) 파일위치 + سائز > کوائف.length || 파일위치 < 0))) {
+            if (سائز < 0 || (قسم != 8 && ((long) 파일위치 + سائز > کوائف.length || 파일위치 < 0))) {
                 throw new IllegalArgumentException("ELF سیکشن_قدر کوائف 범위가 올바르지 않습니다.");
             }
-            구역들.add(new سیکشن_قدر(종류, جھنڈا_قدر, پتا, 파일위치, سائز));
+            구역들.add(new سیکشن_قدر(قسم, جھنڈا_قدر, پتا, 파일위치, سائز));
         }
         return new نقش(مکھ_پتا, 구역들);
     }

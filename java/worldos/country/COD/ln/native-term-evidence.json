@@ -38,5 +38,617 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Palamɛ́tɛlɛ",
+      "오류": "Mbéba",
+      "파일": "kásá",
+      "도구": "Bisáleli",
+      "취소": "Kozóngela",
+      "가운데": "kati",
+      "글쇠판": "mángolá",
+      "기계": "masíni",
+      "둘": "míbalé",
+      "밀리초": "millisekundí",
+      "색": "lángi",
+      "소유자": "nkolo",
+      "암호": "Mot_de_passe",
+      "언어": "lokótá",
+      "오른쪽": "a_mobáli",
+      "왼쪽": "a_mwásí",
+      "이름": "kombo",
+      "초": "sekundí",
+      "하나": "mɔ̌kɔ́",
+      "거리": "ntaka",
+      "경계": "ndelo",
+      "글꼴": "Polósi",
+      "기호": "elembo",
+      "까닭": "ntina",
+      "나라": "ekólo",
+      "너비": "Bonene",
+      "넷째": "ya_mínei",
+      "높이": "Bolayi",
+      "다섯째": "ya_mítáno",
+      "단어": "liloba",
+      "단위": "bomɔkɔ",
+      "둘째": "ya_míbalé",
+      "바꾸기": "Kitanisa",
+      "보기": "Monisa",
+      "복사": "Kopi",
+      "붙여넣기": "Bamba",
+      "설명": "Bolimboli",
+      "셋째": "ya_mísató",
+      "속도": "mbangu",
+      "압축": "Libómbí",
+      "연결": "Konekte",
+      "연결끊기": "Kodɛkonɛkitɛ",
+      "열기": "Fungola",
+      "예제": "Ba_ndakisa",
+      "접두": "libandi",
+      "중지": "Kanga",
+      "체계": "Litámbwisi_mokonzi",
+      "크기": "Bonɛ́nɛ",
+      "파일명": "Kombo_ya_fisyé",
+      "프로그램": "Programi",
+      "test_낱말": "test_liloba",
+      "test_언어": "test_lokótá",
+      "도움말": "Lisalisi",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "kati",
+      "wikt/middle",
+      {
+        "entry_language": "Lingala",
+        "form": "kati",
+        "language": "kg",
+        "relation": "borrowed"
+      }
+    ],
+    "거리": [
+      "ntaka",
+      "wikt-native/Lingala"
+    ],
+    "경계": [
+      "ndelo",
+      "wikt-native/Lingala",
+      {
+        "entry_language": "Lingala",
+        "form": "ndelo",
+        "language": "bni",
+        "relation": "borrowed"
+      }
+    ],
+    "글꼴": [
+      "Polósi",
+      "ui/nautilus/ad2dbca791c67614"
+    ],
+    "글쇠판": [
+      "mángolá",
+      "wd/Q250"
+    ],
+    "기계": [
+      "masíni",
+      "wikt/machine"
+    ],
+    "기호": [
+      "elembo",
+      "wikt-native/Lingala"
+    ],
+    "까닭": [
+      "ntina",
+      "wikt-native/Lingala",
+      {
+        "entry_language": "Lingala",
+        "form": "ntina",
+        "language": "bni",
+        "relation": "borrowed"
+      }
+    ],
+    "나라": [
+      "ekólo",
+      "wikt-native/Lingala"
+    ],
+    "너비": [
+      "Bonene",
+      "ui/nautilus/d8431b59d8094cdf"
+    ],
+    "넷째": [
+      "ya mínei",
+      "number-tables/lingala.htm"
+    ],
+    "높이": [
+      "Bolayi",
+      "ui/nautilus/e447a846792def37"
+    ],
+    "다섯째": [
+      "ya mítáno",
+      "number-tables/lingala.htm"
+    ],
+    "단어": [
+      "liloba",
+      "wikt-native/Lingala",
+      {
+        "entry_language": "Lingala",
+        "form": "liloba",
+        "language": "bni",
+        "relation": "borrowed"
+      }
+    ],
+    "단위": [
+      "bomɔkɔ",
+      "plm/129876/lin-000"
+    ],
+    "도구": [
+      "Bisáleli",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "Lisalisi",
+      "commonvoice/ln/pages/common.ftl#help"
+    ],
+    "둘": [
+      "míbalé",
+      "wikt/two"
+    ],
+    "둘째": [
+      "ya míbalé",
+      "number-tables/lingala.htm"
+    ],
+    "밀리초": [
+      "millisekundí",
+      "cldr/duration-millisecond"
+    ],
+    "바꾸기": [
+      "Kitanisa",
+      "ui/nautilus/51c7679061863427"
+    ],
+    "보기": [
+      "Monisa",
+      "ui/nautilus/1e47823200252a28"
+    ],
+    "복사": [
+      "Kopi",
+      "ui/nautilus/093d48b73a22664b"
+    ],
+    "붙여넣기": [
+      "Bamba",
+      "ui/nautilus/904cbda2b513d8df"
+    ],
+    "색": [
+      "lángi",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Bolimboli",
+      "ui/nautilus/e12d1cce9c3a0ac3"
+    ],
+    "셋째": [
+      "ya mísató",
+      "number-tables/lingala.htm"
+    ],
+    "소유자": [
+      "nkolo",
+      "wikt/owner",
+      {
+        "entry_language": "Lingala",
+        "form": "nkolo",
+        "language": "bni",
+        "relation": "borrowed"
+      }
+    ],
+    "속도": [
+      "mbangu",
+      "wikt-native/Lingala",
+      {
+        "entry_language": "Lingala",
+        "form": "lobangu",
+        "language": "bni",
+        "relation": "borrowed"
+      }
+    ],
+    "암호": [
+      "Mot de passe",
+      "mw/userlogin-yourpassword"
+    ],
+    "압축": [
+      "Libómbí",
+      "ui/nautilus/4e642b4da3cc3aaa"
+    ],
+    "언어": [
+      "lokótá",
+      "wikt/language"
+    ],
+    "연결": [
+      "Konekte",
+      "ui/nautilus/7ad0a10383c08f86"
+    ],
+    "연결끊기": [
+      "Kodɛkonɛkitɛ",
+      "ui/nautilus/70056d64bcdbfcce"
+    ],
+    "열기": [
+      "Fungola",
+      "ui/nautilus/d704d29068fbb8ba"
+    ],
+    "예제": [
+      "Ba ndakisa",
+      "ui/nautilus/9538a137951cd508"
+    ],
+    "오른쪽": [
+      "_a mobáli",
+      "panlex/207/lin-000/199"
+    ],
+    "왼쪽": [
+      "_a mwásí",
+      "panlex/207/lin-000/200"
+    ],
+    "이름": [
+      "kombo",
+      "wd/Q82799"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "libandi",
+      "wikt-native/Lingala"
+    ],
+    "중지": [
+      "Kanga",
+      "ui/nautilus/8b0b46deea110962"
+    ],
+    "체계": [
+      "Litámbwisi-mokonzi",
+      "plm/1249164/lin-000"
+    ],
+    "초": [
+      "sekundí",
+      "cldr/duration-second"
+    ],
+    "크기": [
+      "Bonɛ́nɛ",
+      "ui/nautilus/00d9ea57eea249ec"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Kombo ya fisyé",
+      "ui/nautilus/9d6603df6f365288"
+    ],
+    "프로그램": [
+      "Programi",
+      "ui/nautilus/8a960605601e9239"
+    ],
+    "하나": [
+      "mɔ̌kɔ́",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Lingala/ntaka": {
+      "url": "https://en.wiktionary.org/wiki/ntaka#Lingala",
+      "language": "ln"
+    },
+    "wikt-native/Lingala/ndelo": {
+      "url": "https://en.wiktionary.org/wiki/ndelo#Lingala",
+      "language": "ln"
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/ad2dbca791c67614": {
+      "component": "po",
+      "context": "",
+      "korean": "글꼴",
+      "msgid": "Font",
+      "roles": [
+        "글꼴"
+      ]
+    },
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "wikt-native/Lingala/elembo": {
+      "url": "https://en.wiktionary.org/wiki/elembo#Lingala",
+      "language": "ln"
+    },
+    "wikt-native/Lingala/ntina": {
+      "url": "https://en.wiktionary.org/wiki/ntina#Lingala",
+      "language": "ln"
+    },
+    "wikt-native/Lingala/ekólo": {
+      "url": "https://en.wiktionary.org/wiki/ek%C3%B3lo#Lingala",
+      "language": "ln"
+    },
+    "ui/nautilus/d8431b59d8094cdf": {
+      "component": "po",
+      "context": "",
+      "korean": "너비",
+      "msgid": "Width",
+      "roles": [
+        "너비"
+      ]
+    },
+    "number-tables/lingala.htm": {
+      "language": "Lingala",
+      "sha256": "04e5c01905651fd456aa94138373137490b076202e778e838b1244fe5c37e32c",
+      "url": "https://www.omniglot.com/language/numbers/lingala.htm"
+    },
+    "ui/nautilus/e447a846792def37": {
+      "component": "po",
+      "context": "",
+      "korean": "높이",
+      "msgid": "Height",
+      "roles": [
+        "높이"
+      ]
+    },
+    "wikt-native/Lingala/liloba": {
+      "url": "https://en.wiktionary.org/wiki/liloba#Lingala",
+      "language": "ln"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/ln/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ln/pages/common.ftl"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "ui/nautilus/51c7679061863427": {
+      "component": "po",
+      "context": "",
+      "korean": "바꾸기(_R)",
+      "msgid": "_Replace",
+      "roles": [
+        "바꾸기"
+      ]
+    },
+    "ui/nautilus/1e47823200252a28": {
+      "component": "po",
+      "context": "shortcut window",
+      "korean": "보기",
+      "msgid": "View",
+      "roles": [
+        "보기"
+      ]
+    },
+    "ui/nautilus/093d48b73a22664b": {
+      "component": "po",
+      "context": "",
+      "korean": "복사(_C)",
+      "msgid": "_Copy",
+      "roles": [
+        "복사"
+      ]
+    },
+    "ui/nautilus/904cbda2b513d8df": {
+      "component": "po",
+      "context": "",
+      "korean": "붙여넣기(_P)",
+      "msgid": "_Paste",
+      "roles": [
+        "붙여넣기"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/nautilus/e12d1cce9c3a0ac3": {
+      "component": "po",
+      "context": "",
+      "korean": "설명",
+      "msgid": "Description",
+      "roles": [
+        "설명"
+      ]
+    },
+    "wikt/owner": {
+      "url": "https://en.wiktionary.org/wiki/owner#English"
+    },
+    "wikt-native/Lingala/mbangu": {
+      "url": "https://en.wiktionary.org/wiki/mbangu#Lingala",
+      "language": "ln"
+    },
+    "ui/nautilus/4e642b4da3cc3aaa": {
+      "component": "po",
+      "context": "",
+      "korean": "압축",
+      "msgid": "Archive",
+      "roles": [
+        "압축"
+      ]
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "ui/nautilus/7ad0a10383c08f86": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_N)",
+      "msgid": "Con_nect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/nautilus/70056d64bcdbfcce": {
+      "component": "po",
+      "context": "",
+      "korean": "연결 끊기",
+      "msgid": "Disconnect",
+      "roles": [
+        "연결끊기"
+      ]
+    },
+    "ui/nautilus/d704d29068fbb8ba": {
+      "component": "po",
+      "context": "",
+      "korean": "열기",
+      "msgid": "Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "ui/nautilus/9538a137951cd508": {
+      "component": "po",
+      "context": "",
+      "korean": "예제: ",
+      "msgid": "Examples: ",
+      "roles": [
+        "예제"
+      ]
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Lingala/libandi": {
+      "url": "https://en.wiktionary.org/wiki/libandi#Lingala",
+      "language": "ln"
+    },
+    "ui/nautilus/8b0b46deea110962": {
+      "component": "po",
+      "context": "",
+      "korean": "중지(_O)",
+      "msgid": "St_op",
+      "roles": [
+        "중지"
+      ]
+    },
+    "ui/nautilus/00d9ea57eea249ec": {
+      "component": "po",
+      "context": "",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "ui/nautilus/9d6603df6f365288": {
+      "component": "po",
+      "context": "",
+      "korean": "파일 이름",
+      "msgid": "File Name",
+      "roles": [
+        "파일명"
+      ]
+    },
+    "ui/nautilus/8a960605601e9239": {
+      "component": "po",
+      "context": "",
+      "korean": "프로그램",
+      "msgid": "Program",
+      "roles": [
+        "프로그램"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_liloba",
+      "subject_role": "단어",
+      "attestation": [
+        "liloba",
+        "wikt-native/Lingala",
+        {
+          "entry_language": "Lingala",
+          "form": "liloba",
+          "language": "bni",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "wikt-native/Lingala/liloba": {
+          "url": "https://en.wiktionary.org/wiki/liloba#Lingala",
+          "language": "ln"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_lokótá",
+      "subject_role": "언어",
+      "attestation": [
+        "lokótá",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

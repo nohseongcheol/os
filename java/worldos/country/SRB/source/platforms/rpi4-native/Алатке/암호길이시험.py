@@ -28,8 +28,8 @@ def Покрени():
             def писати_Поставке(подаци):
                 Поставке_фајл.write_text(json.dumps(подаци, ensure_ascii=False) + '\n')
                 Поставке_фајл.chmod(0o600)
-            def потврдити_Поставке(љуска, 화면):
-                писати_Поставке({'user': 'user', 'ssh_password': љуска, 'vnc_password': 화면})
+            def потврдити_Поставке(љуска, Екран):
+                писати_Поставке({'user': 'user', 'ssh_password': љуска, 'vnc_password': Екран})
                 원본 = Поставке_фајл.read_bytes()
                 Припремити(시험터)
                 assert Поставке_фајл.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def Покрени():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (Поставке_пут / 'Профил.h').stat().st_mode & 0o777 == 0o600
-            for љуска, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for љуска, Екран in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                потврдити_Поставке(љуска, 화면)
+                потврдити_Поставке(љуска, Екран)
             извештај_вриједност['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for промијенити_вриједност, унос_вриједност in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,9 +61,9 @@ def Покрени():
             def Изврши_команда(Аргументи, евиденција_ред):
                 subprocess.run(list(map(str, Аргументи)), cwd=str(пројектовати_корен), stdout=евиденција_ред,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for Назив, љуска, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for Назив, љуска, Екран in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + Назив, flush=True)
-                потврдити_Поставке(љуска, 화면)
+                потврдити_Поставке(љуска, Екран)
                 ИСХОД = Излаз / Назив
                 ИСХОД.mkdir(exist_ok=True)
                 with (ИСХОД / 'build.log').open('wb') as евиденција_ред:

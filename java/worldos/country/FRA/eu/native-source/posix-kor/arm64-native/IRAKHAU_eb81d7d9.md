@@ -23,6 +23,6 @@ Euskara·표준 구조체는 16바이트 ABI 배치를 공유하지만 서로 �
 lwIP TCP/UDP와 QEMU UART SLIP 연결을 사용한다. benetako_datuak Pi 4 GENET 드라이버는 미지원이다.
 소켓도 benetako_datuak FUNTZIOA_balio `itxi_fitxategi`로 닫는다.
 
-[사용법·구조·한계](../../platforms/rpi4-native/README.md), [erabiltzaile ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ Fitxategia 예제](../../platforms/rpi4-native/erabiltzaile/파일예제.cpp), [UDP 루프백 예제](../../platforms/rpi4-native/erabiltzaile/통신예제.cpp), [기존 nukleo_balio 내부 호출 시험](../../platforms/rpi4-native/시험/fitxategi_Deiak.cpp)을 참고한다.
+[사용법·구조·한계](../../platforms/rpi4-native/README.md), [erabiltzaile ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ Fitxategia adibide](../../platforms/rpi4-native/erabiltzaile/파일예제.cpp), [UDP 루프백 adibide](../../platforms/rpi4-native/erabiltzaile/통신예제.cpp), [기존 nukleo_balio 내부 호출 시험](../../platforms/rpi4-native/시험/fitxategi_Deiak.cpp)을 참고한다.
 
-C11/C++11의 한글 identifikatzaile_balio·헤더 사용, SDK eraiki_sistema, ELF 업로드·exekutatu_komando, errorea/부분 S_I 처리는 [한글 개발 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 통신 예제](../../platforms/rpi4-native/예제/한글코딩/Stream_balio.c)도 제공한다.
+C11/C++11의 한글 identifikatzaile_balio·헤더 사용, SDK eraiki_sistema, ELF 업로드·exekutatu_komando, errorea/부분 S_I 처리는 [한글 개발 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 Komunikazioa adibide](../../platforms/rpi4-native/adibide/한글코딩/Stream_balio.c)도 제공한다.

@@ -13,11 +13,11 @@ int main(int 인수수,char **인수) {
     salgy.접속번호=망차례짧은수(port_baha);salgy.Internet_salgy.salgy_baha=Tor_bitin(0x0a000202);
     const char 전문[]="C UDP Turkmen";
     if(자료전문보내기(종단,전문,sizeof(전문)-1,0,(struct 통신주소 *)&salgy,sizeof(salgy))!=sizeof(전문)-1)return 5;
-    char jogap_bermek[512];unsigned Bitir=밀리초();int 받은수;
+    char jogap_bermek[512];unsigned Bitir=millisekunt();int 받은수;
     do {
         받은수=자료전문받기(종단,jogap_bermek,sizeof(jogap_bermek),0,0,0);
         if(받은수<0&&오류번호!=다시시도오류)return 6;
-    } while(받은수<0&&(unsigned)(밀리초()-Bitir)<700);
+    } while(받은수<0&&(unsigned)(millisekunt()-Bitir)<700);
     ýap_faýl(종단);if(받은수!=sizeof(전문)-1)return 7;
     for(int 수=0;수<받은수;수++)if(전문[수]!=jogap_bermek[수])return 8;
     return 출력("C 네트워크 barla: UDP Turkmen\n");

@@ -38,5 +38,136 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "تەنزیمەیل",
+      "오류": "خەتا",
+      "이름": "ناو",
+      "크기": "ئەنازە",
+      "파일": "پەڕگە",
+      "도구": "ئەفزارەیل",
+      "취소": "هەڵوەشاننەوە",
+      "파일명": "ناو_پەڕگە",
+      "값": "نرخ",
+      "설명": "وەسف",
+      "암호": "وێەروشە",
+      "언어": "زوان",
+      "접두": "پێشگر",
+      "판번호": "وەشان",
+      "나라": "وەڵات",
+      "test_언어": "test_زوان",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "نرخ",
+      "mw/redirect-value"
+    ],
+    "나라": [
+      "وەڵات",
+      "wikt-native/Southern Kurdish",
+      {
+        "entry_language": "Southern Kurdish",
+        "form": "ولاية",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "도구": [
+      "ئەفزارەیل",
+      "mw/toolbox"
+    ],
+    "설명": [
+      "وەسف",
+      "mw/listfiles_description"
+    ],
+    "암호": [
+      "وێەروشە",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "زوان",
+      "mw/pagelang-language"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "پێشگر",
+      "mw/interwiki-prefix-label"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "ناو پەڕگە",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "وەشان",
+      "mw/version-software-version"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Southern Kurdish/وەڵات": {
+      "url": "https://en.wiktionary.org/wiki/%D9%88%DB%95%DA%B5%D8%A7%D8%AA#Southern_Kurdish",
+      "language": "sdh"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_زوان",
+      "subject_role": "언어",
+      "attestation": [
+        "زوان",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

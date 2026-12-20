@@ -6,11 +6,11 @@ public final class 패킷시험 {
     static int 횟수 = 0;
     static void ngqinisisa(boolean ixabiso) { if (!ixabiso) throw new AssertionError("case " + 횟수); 횟수++; }
     static int 검사합(int[] ixabiso, int Phumeza, int ubude_ixabiso, int 초기) {
-        int 합 = 초기;
-        for (int indeksa = 0; indeksa < ubude_ixabiso; indeksa++) 합 += ixabiso[Phumeza + indeksa] << ((indeksa & 1) == 0 ? 8 : 0);
-        합 = (합 & 65535) + (합 >>> 16);
-        합 = (합 & 65535) + (합 >>> 16);
-        return ~합 & 65535;
+        int Isixa_esipheleleyo = 초기;
+        for (int indeksa = 0; indeksa < ubude_ixabiso; indeksa++) Isixa_esipheleleyo += ixabiso[Phumeza + indeksa] << ((indeksa & 1) == 0 ? 8 : 0);
+        Isixa_esipheleleyo = (Isixa_esipheleleyo & 65535) + (Isixa_esipheleleyo >>> 16);
+        Isixa_esipheleleyo = (Isixa_esipheleleyo & 65535) + (Isixa_esipheleleyo >>> 16);
+        return ~Isixa_esipheleleyo & 65535;
     }
     static void lungisa(int ubude_ixabiso) {
         Inethiwekhi_fumba.과정정리();
@@ -31,8 +31,8 @@ public final class 패킷시험 {
         Inethiwekhi_fumba.넣기16(ifreyim_indeksa, 24, 0); Inethiwekhi_fumba.넣기16(ifreyim_indeksa, 40, 0);
         Inethiwekhi_fumba.넣기16(ifreyim_indeksa, 24, 검사합(ifreyim_indeksa, 14, 20, 0));
         int 초기 = Inethiwekhi_fumba.가상머리합(Inethiwekhi_fumba.inani_elipheleleyo_32(ifreyim_indeksa, 26), Inethiwekhi_fumba.내주소, ubude_ixabiso + 8);
-        int 합 = 검사합(ifreyim_indeksa, 34, ubude_ixabiso + 8, 초기);
-        Inethiwekhi_fumba.넣기16(ifreyim_indeksa, 40, 합 == 0 ? 65535 : 합);
+        int Isixa_esipheleleyo = 검사합(ifreyim_indeksa, 34, ubude_ixabiso + 8, 초기);
+        Inethiwekhi_fumba.넣기16(ifreyim_indeksa, 40, Isixa_esipheleleyo == 0 ? 65535 : Isixa_esipheleleyo);
     }
     static void 거부(int ubude_ixabiso) { Inethiwekhi_fumba.Inkqubo_ifreyim(ubude_ixabiso); ngqinisisa(Inethiwekhi_fumba.받은길이[0] == -1); }
     public static void main(String[] 인수) {

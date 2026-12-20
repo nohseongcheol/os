@@ -21,11 +21,11 @@ int main(int 인수개수, char **argument_Seznam) {
     ověřit(vázat_ODKAZ(účastník_HODNOTA, (struct sockaddr *)&místní_obor, sizeof místní_obor) == 0);
     ověřit(통신주소읽기(účastník_HODNOTA, (struct sockaddr *)&místní_obor, &délka_HODNOTA) == 0 && ntohs(místní_obor.sin_port) >= 49152);
     ověřit(vázat_ODKAZ(účastník_HODNOTA, (struct sockaddr *)&místní_obor, sizeof místní_obor) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    ověřit(bind(둘째, (struct sockaddr *)&místní_obor, sizeof místní_obor) == -1 && errno == EADDRINUSE);
-    ověřit(close(둘째) == 0);
-    둘째 = dup(účastník_HODNOTA);
-    ověřit(close(účastník_HODNOTA) == 0); účastník_HODNOTA = 둘째;
+    int druhý = socket(AF_INET, SOCK_DGRAM, 0);
+    ověřit(bind(druhý, (struct sockaddr *)&místní_obor, sizeof místní_obor) == -1 && errno == EADDRINUSE);
+    ověřit(close(druhý) == 0);
+    druhý = dup(účastník_HODNOTA);
+    ověřit(close(účastník_HODNOTA) == 0); účastník_HODNOTA = druhý;
     partner_HODNOTA.sin_family = AF_INET; partner_HODNOTA.sin_port = 망차례짧은수(číslo_portu);
     ověřit(parsovat_ID_sítě(AF_INET, "10.0.2.2", &partner_HODNOTA.sin_addr) == 1);
     struct timeval počkej_HODNOTA = {0, 200000};

@@ -6,10 +6,10 @@ final class 예외변환 {
     private 예외변환() {}
     public static 입출력예외 შეტანა_გამოტანა(java.io.IOException შეცდომა) {
         if (შეცდომა instanceof 입출력예외) return (입출력예외)შეცდომა;
-        if (შეცდომა instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("통신 대기시간을 넘었습니다.");
+        if (შეცდომა instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("კომუნიკაცია 대기시간을 넘었습니다.");
         if (შეცდომა instanceof java.net.UnknownHostException) return new 주소확인예외("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (შეცდომა instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 სვეტი_მნიშვნელობა 수 없습니다.");
-        if (შეცდომა instanceof java.net.SocketException) return new 통신예외("통신 დაკავშირება 작업 მარცხი_მნიშვნელობა: " + შეცდომა.getMessage());
+        if (შეცდომა instanceof java.net.SocketException) return new 통신예외("კომუნიკაცია დაკავშირება 작업 მარცხი_მნიშვნელობა: " + შეცდომა.getMessage());
         return new 입출력예외("შეტანა_გამოტანა 작업 მარცხი_მნიშვნელობა: " + შეცდომა.getMessage());
     }
     public static RuntimeException შესრულება_ბრძანება(RuntimeException შეცდომა) {

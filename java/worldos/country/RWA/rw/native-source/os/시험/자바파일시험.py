@@ -5,14 +5,14 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
-from 사용자통신시험 import kidafatika_imashini, 위치
+from 사용자통신시험 import kidafatika_imashini, umwanya
 from 자바시험 import guhindura_agaciro, 게스트파일
 
 def gukora_ibwiriza():
-    결과 = {}
-    Inkomoko = (위치.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
+    Igisubizo = {}
+    Inkomoko = (umwanya.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
     for 종류 in ('elf', 'iso'):
-        imashini = kidafatika_imashini(위치 / ('build/kernel.' + 종류), 종류, Urusobemiyoboro_agaciro=False)
+        imashini = kidafatika_imashini(umwanya / ('build/kernel.' + 종류), 종류, Urusobemiyoboro_agaciro=False)
         try:
             guhindura_agaciro(imashini, 'FileDemo.java', Inkomoko)
             imashini.Icyo_wifuza('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
@@ -38,11 +38,11 @@ public class FileDemo {
             imashini.Icyo_wifuza('javac FileDemo.java', ['Exit: 0'])
             imashini.Icyo_wifuza('java FileDemo', ['FileNotFoundException', 'Exit: 1'])
             imashini.Icyo_wifuza('run hello recovered', ['Exit: 0'])
-            결과[종류] = imashini.kubika_umurongo.decode('utf-8', 'replace')
+            Igisubizo[종류] = imashini.kubika_umurongo.decode('utf-8', 'replace')
         finally:
             imashini.Gufunga()
         print('PASS:', 종류, '게스트 Java Idosiye 생성/이어쓰기/bayiti_agaciro/EOF/닫힘/kudakora_agaciro/OpenJDK 교차 gukora_ibwiriza', flush=True)
-    (위치 / 'build/자바파일시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+    (umwanya / 'build/자바파일시험.json').write_text(json.dumps(Igisubizo, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':
     gukora_ibwiriza()

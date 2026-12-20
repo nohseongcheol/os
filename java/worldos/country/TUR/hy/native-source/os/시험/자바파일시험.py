@@ -11,8 +11,8 @@ from 자바시험 import խմբագրել_արժեք, հյուր_նիշք
 def կատարել_հրաման():
     չափ = {}
     ԱՂԲՅՈՒՐ = (Դիրք.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
-    for 종류 in ('elf', 'iso'):
-        մեքենա = վիրտուալ_մեքենա(Դիրք / ('build/kernel.' + 종류), 종류, Ցանց_արժեք=False)
+    for տեսակ in ('elf', 'iso'):
+        մեքենա = վիրտուալ_մեքենա(Դիրք / ('build/kernel.' + տեսակ), տեսակ, Ցանց_արժեք=False)
         try:
             խմբագրել_արժեք(մեքենա, 'FileDemo.java', ԱՂԲՅՈՒՐ)
             մեքենա.Հրահանգ('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
@@ -38,10 +38,10 @@ public class FileDemo {
             մեքենա.Հրահանգ('javac FileDemo.java', ['Exit: 0'])
             մեքենա.Հրահանգ('java FileDemo', ['FileNotFoundException', 'Exit: 1'])
             մեքենա.Հրահանգ('run hello recovered', ['Exit: 0'])
-            չափ[종류] = մեքենա.մատյան_տող.decode('utf-8', 'replace')
+            չափ[տեսակ] = մեքենա.մատյան_տող.decode('utf-8', 'replace')
         finally:
             մեքենա.Փակ()
-        print('PASS:', 종류, '게스트 Java Ֆայլ արտադրել/이어쓰기/բայթ_արժեք/EOF/닫힘/ձախողում_արժեք/OpenJDK 교차 կատարել_հրաման', flush=True)
+        print('PASS:', տեսակ, '게스트 Java Ֆայլ արտադրել/이어쓰기/բայթ_արժեք/EOF/닫힘/ձախողում_արժեք/OpenJDK 교차 կատարել_հրաման', flush=True)
     (Դիրք / 'build/자바파일시험.json').write_text(json.dumps(չափ, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':

@@ -25,7 +25,7 @@ public final class 핵심 {
     public static void Oetveure() {
         문자단말.준비();
         문자단말.Sjrieve("JKOROS NATIVE JAVA\n");
-        문자단말.Sjrieve("자바 기계어 커널 Oetveure\n");
+        문자단말.Sjrieve("Java 기계어 커널 Oetveure\n");
         if (장치.부팅표식() != 0x2badb002) {
             문자단말.Sjrieve("BAD MULTIBOOT MAGIC\n");
             장치.정지();

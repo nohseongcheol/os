@@ -7,60 +7,111 @@
     "native_review": "pending"
   },
   "address": {
-    "text": "address",
-    "identifier": "address",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ಜಾಲ_ವಿಳಾಸ",
+    "identifier": "ಜಾಲ_ವಿಳಾಸ",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "address",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "api": {
-    "text": "SystemCalls",
-    "identifier": "SystemCalls",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ವ್ಯವಸ್ಥೆಯಕಾರ್ಯಗಳು",
+    "identifier": "ವ್ಯವಸ್ಥೆಯಕಾರ್ಯಗಳು",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/system-operations.tsv",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "SystemCalls",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "append": {
-    "text": "append",
-    "identifier": "append",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ಔಟ್ಪುಟಿನ_ಕೊನೆಗೆ_ಸೇರಿಸು",
+    "identifier": "ಔಟ್ಪುಟಿನ_ಕೊನೆಗೆ_ಸೇರಿಸು",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "append",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "arguments": {
-    "text": "arguments",
-    "identifier": "arguments",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ಆದೇಶದ_ಆರ್ಗ್ಯುಮೆಂಟುಗಳು",
+    "identifier": "ಆದೇಶದ_ಆರ್ಗ್ಯುಮೆಂಟುಗಳು",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "arguments",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "button": {
-    "text": "button",
-    "identifier": "button",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ಗುಂಡಿ",
+    "identifier": "ಗುಂಡಿ",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "button",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "choose": {
-    "text": "choose",
-    "identifier": "choose",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ಕಡತವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+    "identifier": "ಕಡತವನ್ನು_ಆಯ್ಕೆಮಾಡಿ",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / resources/lib/ooui/i18n/kn.json / ooui-selectfile-button-select",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "choose",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "chooser": {
-    "text": "chooser",
-    "identifier": "chooser",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ಕಡತ_ಆಯ್ಕೆಯ_ಕಿಟಕಿ",
+    "identifier": "ಕಡತ_ಆಯ್ಕೆಯ_ಕಿಟಕಿ",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "chooser",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "class": {
-    "text": "className",
-    "identifier": "className",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ವರ್ಗದ_ಹೆಸರು",
+    "identifier": "ವರ್ಗದ_ಹೆಸರು",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "className",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "close": {
     "text": "ಮುಚ್ಚು",
@@ -77,11 +128,17 @@
     "native_review": "pending"
   },
   "compile": {
-    "text": "compile",
-    "identifier": "compile",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ಮೂಲಸಂಕೇತವನ್ನು_ಕಂಪೈಲ್_ಮಾಡು",
+    "identifier": "ಮೂಲಸಂಕೇತವನ್ನು_ಕಂಪೈಲ್_ಮಾಡು",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "compile",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "connect": {
     "text": "ಸಂಪರ್ಕ ಕಲ್ಪಿಸು(_C)",
@@ -91,25 +148,46 @@
     "native_review": "pending"
   },
   "current": {
-    "text": "current",
-    "identifier": "current",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ಪ್ರಸ್ತುತ_ಪ್ರಕ್ರಿಯೆ",
+    "identifier": "ಪ್ರಸ್ತುತ_ಪ್ರಕ್ರಿಯೆ",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "current",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "data": {
-    "text": "data",
-    "identifier": "data",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ಡೇಟಾ",
+    "identifier": "ಡೇಟಾ",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/kn.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "data",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "datagram": {
-    "text": "datagram",
-    "identifier": "datagram",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ಡೇಟಾಗ್ರಾಮ್_ಸಾಕೆಟ್_ತೆರೆ",
+    "identifier": "ಡೇಟಾಗ್ರಾಮ್_ಸಾಕೆಟ್_ತೆರೆ",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "datagram",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "directory": {
     "text": "ಕೋಶ",
@@ -126,18 +204,33 @@
     "native_review": "pending"
   },
   "event": {
-    "text": "event",
-    "identifier": "event",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ಘಟನೆ",
+    "identifier": "ಘಟನೆ",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "event",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "exception": {
-    "text": "exception",
-    "identifier": "exception",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ವಿನಾಯಿತಿ",
+    "identifier": "ವಿನಾಯಿತಿ",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/kn.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "exception",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "execute": {
     "text": "ಚಲಾಯಿಸು",
@@ -154,18 +247,33 @@
     "native_review": "pending"
   },
   "initialize": {
-    "text": "initialize",
-    "identifier": "initialize",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ಆರಂಭಗೊಳಿಸು",
+    "identifier": "ಆರಂಭಗೊಳಿಸು",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/kn.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "initialize",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "key": {
-    "text": "key",
-    "identifier": "key",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ಸಂದೇಶದ_ಕೀಲಿ",
+    "identifier": "ಸಂದೇಶದ_ಕೀಲಿ",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "key",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "label": {
     "text": "ಲೇಬಲ್",
@@ -175,11 +283,20 @@
     "native_review": "pending"
   },
   "line": {
-    "text": "line",
-    "identifier": "line",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ಸಾಲು",
+    "identifier": "ಸಾಲು",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/kn.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "line",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "load": {
     "text": "ಲೋಡ್",
@@ -189,11 +306,17 @@
     "native_review": "pending"
   },
   "messages": {
-    "text": "messages",
-    "identifier": "messages",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ಸಂಪರ್ಕತಳದ_ಸಂದೇಶಗಳು",
+    "identifier": "ಸಂಪರ್ಕತಳದ_ಸಂದೇಶಗಳು",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "messages",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "mode": {
     "text": "ಸ್ಥಿತಿ",
@@ -231,11 +354,20 @@
     "native_review": "pending"
   },
   "parser": {
-    "text": "parser",
-    "identifier": "parser",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ಪಾರ್ಸರ್",
+    "identifier": "ಪಾರ್ಸರ್",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/kn.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "parser",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "path": {
     "text": "ಮಾರ್ಗ",
@@ -273,11 +405,17 @@
     "native_review": "pending"
   },
   "reader": {
-    "text": "reader",
-    "identifier": "reader",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ಪಠ್ಯ_ಓದುಗ",
+    "identifier": "ಪಠ್ಯ_ಓದುಗ",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "reader",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "remove": {
     "text": "ತೆಗೆದು ಹಾಕು",
@@ -287,11 +425,17 @@
     "native_review": "pending"
   },
   "result": {
-    "text": "result",
-    "identifier": "result",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ನಿರ್ಗಮನ_ಸಂಕೇತ",
+    "identifier": "ನಿರ್ಗಮನ_ಸಂಕೇತ",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "result",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "run": {
     "text": "ಚಲಾಯಿಸು(_R)",
@@ -308,11 +452,17 @@
     "native_review": "pending"
   },
   "seek": {
-    "text": "seek",
-    "identifier": "seek",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ಕಡತದಸ್ಥಾನಬದಲಿಸು",
+    "identifier": "ಕಡತದಸ್ಥಾನಬದಲಿಸು",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/system-operations.tsv",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "seek",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "settings": {
     "text": "ಸಿದ್ಧತೆಗಳು(_S)",
@@ -336,11 +486,17 @@
     "native_review": "pending"
   },
   "split": {
-    "text": "split",
-    "identifier": "split",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ವಿಭಜಿತ_ಫಲಕ",
+    "identifier": "ವಿಭಜಿತ_ಫಲಕ",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "split",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "stop": {
     "text": "ನಿಲ್ಲು(_S)",
@@ -350,11 +506,17 @@
     "native_review": "pending"
   },
   "sync": {
-    "text": "sync",
-    "identifier": "sync",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ಕಡತವನ್ನುಸಿಂಕ್ರೊನೈಸ್ಮಾಡು",
+    "identifier": "ಕಡತವನ್ನುಸಿಂಕ್ರೊನೈಸ್ಮಾಡು",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/system-operations.tsv",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "sync",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "terminal": {
     "text": "ಟರ್ಮಿನಲ್",
@@ -371,11 +533,17 @@
     "native_review": "pending"
   },
   "thread": {
-    "text": "thread",
-    "identifier": "thread",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ಥ್ರೆಡ್_ಆರಂಭಿಸು",
+    "identifier": "ಥ್ರೆಡ್_ಆರಂಭಿಸು",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "thread",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "toolbar": {
     "text": "ಉಪಕರಣಪಟ್ಟಿ(_T)",
@@ -385,25 +553,46 @@
     "native_review": "pending"
   },
   "window": {
-    "text": "window",
-    "identifier": "window",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ವಿಂಡೋ",
+    "identifier": "ವಿಂಡೋ",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/kn.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "window",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "worker": {
-    "text": "worker",
-    "identifier": "worker",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ಹಿನ್ನೆಲೆ_ಕಾರ್ಯನಿರ್ವಾಹಕ",
+    "identifier": "ಹಿನ್ನೆಲೆ_ಕಾರ್ಯನಿರ್ವಾಹಕ",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "worker",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "workspace": {
-    "text": "Workspace",
-    "identifier": "Workspace",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ಪ್ರೋಗ್ರಾಮಿಂಗ್ಕಾರ್ಯಾಗಾರ",
+    "identifier": "ಪ್ರೋಗ್ರಾಮಿಂಗ್ಕಾರ್ಯಾಗಾರ",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/system-operations.tsv",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "Workspace",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "write": {
     "text": "ಬರೆ(_W)",

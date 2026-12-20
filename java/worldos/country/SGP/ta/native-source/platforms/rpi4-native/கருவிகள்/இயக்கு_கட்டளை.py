@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(உரை):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', உரை):
         raise argparse.ArgumentTypeError('தெளிவுத்திறன்_மதிப்பு வடிவமை_மதிப்பு: 1920x1080')
-    너비, 높이 = map(int, உரை.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('ஆதரவு_மதிப்பு கிளிப்: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    அகலம், உயரம் = map(int, உரை.split('x'))
+    if not (640 <= அகலம் <= 1920 and 480 <= உயரம் <= 1080):
+        raise argparse.ArgumentTypeError('ஆதரவு_மதிப்பு கிளிப்: அகலம் 640~1920, உயரம் 480~1080')
+    return அகலம், உயரம்
 
 
 def கட்டளை(தெளிவுத்திறன்_மதிப்பு=(640, 480)):
@@ -61,17 +61,17 @@ def கட்டளை(தெளிவுத்திறன்_மதிப்�
     지원목록 = subprocess.check_output(பின்புல_மதிப்பு + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = 해상도읽기('{}x{}'.format(*தெளிவுத்திறன்_மதிப்பு))
+    அகலம், உயரம் = 해상도읽기('{}x{}'.format(*தெளிவுத்திறன்_மதிப்பு))
     return பின்புல_மதிப்பு + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
-                   '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
+                   '-global', 'bcm2835-fb.xres=' + str(அகலம்),
+                   '-global', 'bcm2835-fb.yres=' + str(உயரம்), '-kernel',
                    str(திட்டப்பணி_மூலம் / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
 
 def செயல்படுத்துக():
     பார்சர் = argparse.ArgumentParser(description='자체 Java Pi4 கரு_மதிப்பு. 직렬 셸은 Ctrl+A X, --desktop은 Ctrl+C로 முடிவு_நிரல்.')
     பார்சர்.add_argument('--display', default='none', help='none 또는 gtk/sdl (ஓம்பு ஆதரவு_மதிப்பு 필요)')
-    பார்சர்.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 화면 அளவு. 예: 1920x1080; இயல்புநிலை_மதிப்பு 640x480')
+    பார்சர்.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 திரை அளவு. 예: 1920x1080; இயல்புநிலை_மதிப்பு 640x480')
     பார்சர்.add_argument('--vnc', help='예: 127.0.0.1:2 → VNC 포트 5902. சாவி_மதிப்பு 입력은 UART 터미널에서 합니다.')
     பார்சர்.add_argument('--desktop', action='store_true', help='VNC 키보드/한글 입력을 UART로 연결하고 GUI 터미널을 엽니다.')
     பார்சர்.add_argument('--port', type=int, default=5902, help='--desktop의 localhost VNC 포트')
@@ -84,7 +84,7 @@ def செயல்படுத்துக():
     பார்சர்.add_argument('--pip', action='store_true', help='PyPI மூலம்_மரம் மூட்டை 중계 செயல்படுத்துக (--network 필요, MicroPython 호환 소스만)')
     பார்சர்.add_argument('--pip-port', type=int, default=8027, help='மூட்டை 중계의 localhost TCP 포트')
     பார்சர்.add_argument('--pip-cache', type=Path, default=திட்டப்பணி_மூலம்/'build/pip-cache')
-    பார்சர்.add_argument('--pip-offline', action='store_true', help='이미 받은 배포 파일만 제공')
+    பார்சர்.add_argument('--pip-offline', action='store_true', help='이미 받은 விநியோகம் 파일만 제공')
     மதிப்புரு_கோவை = பார்சர்.parse_args()
     if மதிப்புரு_கோவை.remote:
         மதிப்புரு_கோவை.network=True

@@ -129,14 +129,14 @@ class I_Connect_idesktophu:
             iseva_ixabiso.connect(str(INDLELA))
             # 초기 협상은 순서대로 끝낸다. 이후 출력 가닥만 클라이언트에 쓴다.
             iklayenti.sendall(정확한값(iseva_ixabiso,12))
-            판번호=정확한값(iklayenti,12)
-            if 판번호 not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
-            iseva_ixabiso.sendall(판번호)
+            Inguqulelo=정확한값(iklayenti,12)
+            if Inguqulelo not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
+            iseva_ixabiso.sendall(Inguqulelo)
             개수=정확한값(iseva_ixabiso,1);iklayenti.sendall(개수+정확한값(iseva_ixabiso,개수[0]))
             Ukhuseleko=정확한값(iklayenti,1)
             if Ukhuseleko!=b'\x01': raise ValueError('unexpected security type')
             iseva_ixabiso.sendall(Ukhuseleko)
-            if 판번호==b'RFB 003.008\n':iklayenti.sendall(정확한값(iseva_ixabiso,4))
+            if Inguqulelo==b'RFB 003.008\n':iklayenti.sendall(정확한값(iseva_ixabiso,4))
             iseva_ixabiso.sendall(정확한값(iklayenti,1))
             초기값=정확한값(iseva_ixabiso,24)
             iklayenti.sendall(초기값+정확한값(iseva_ixabiso,struct.unpack('>I',초기값[20:])[0]))
@@ -153,10 +153,10 @@ class I_Connect_idesktophu:
                             if efihliweyo_ixabiso:iklayenti.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             iklayenti.sendall(bytes([udidi_ixabiso])+머리)
                             for _ in range(항목수):
-                                사각형=정확한값(iseva_ixabiso,12);가로,세로,폭,높이,ujiko_nkcukacha_zibe_ziikhowudi_ixabiso=struct.unpack('>HHHHi',사각형)
+                                uxande=정확한값(iseva_ixabiso,12);가로,세로,폭,Umphakamo,ujiko_nkcukacha_zibe_ziikhowudi_ixabiso=struct.unpack('>HHHHi',uxande)
                                 if ujiko_nkcukacha_zibe_ziikhowudi_ixabiso!=0:raise ValueError('unexpected framebuffer encoding: '+str(ujiko_nkcukacha_zibe_ziikhowudi_ixabiso))
-                                iklayenti.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                iklayenti.sendall(uxande)
+                                남음=폭*Umphakamo*화소바이트
                                 while 남음:
                                     iingcombolo=정확한값(iseva_ixabiso,min(남음,65536));iklayenti.sendall(iingcombolo);남음-=len(iingcombolo)
                         elif udidi_ixabiso==1:
@@ -208,7 +208,7 @@ class I_Connect_idesktophu:
                     if 항목수>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(항목수)+'i',정확한값(iklayenti,항목수*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 ixabiso_elisisiseko Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 Iskrini 중계는 ixabiso_elisisiseko Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     isiqu_sombhalo=struct.pack('>BHi',0,1,0)
                 elif udidi_ixabiso in (3,150): isiqu_sombhalo=정확한값(iklayenti,9)
                 elif udidi_ixabiso==248:

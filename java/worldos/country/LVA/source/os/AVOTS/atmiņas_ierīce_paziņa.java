@@ -7,8 +7,8 @@ public final class atmiņas_ierīce_paziņa {
         for (int INDEX = 0; INDEX < 4; INDEX++) ierīce_VALUE.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int Palaist = ierīce_VALUE.밀리초();
-        while (ierīce_VALUE.밀리초() - Palaist < 500) {
+        int Palaist = ierīce_VALUE.milisekunde();
+        while (ierīce_VALUE.milisekunde() - Palaist < 500) {
             int Statuss_VALUE = ierīce_VALUE.입출력바이트읽기(0x1f7);
             if (Statuss_VALUE == 0 || Statuss_VALUE == 255) return -19;
             if ((Statuss_VALUE & 128) == 0) {

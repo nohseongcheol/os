@@ -2,18 +2,18 @@
 /** ARM64 kone rajattu_alue_ARVO. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class Taulu {
     public static native int lukea_näyttö_kuvapiste(int 가로, int toimiala_toimi);
-    public static native void kirjoitus_näyttö_kuvapiste(int 가로, int toimiala_toimi, int 색);
+    public static native void kirjoitus_näyttö_kuvapiste(int 가로, int toimiala_toimi, int väri);
     public static native int etähallinta(int 종류, int Toiminto);
     public static native void lopettaa_puhelu_etä_komento(int Tila_ARVO);
     public static native void etä_odottaa(int Tila_ARVO);
     public static native void 직렬쓰기(int ARVO);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int millisekunti();
     public static native int suoritin_oikeus_taso();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int toimiala_toimi, int 색);
+    public static native void 화면점(int 가로, int toimiala_toimi, int väri);
     public static native void TUOTTO_suoritin();
     public static native int Luo_tehtävä(int INDEKSI);
     public static native int tehtävä_Tila(int INDEKSI);

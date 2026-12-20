@@ -5,7 +5,7 @@ package Македонски.자체;
 public final class 전문통로 {
     private final java.net.DatagramSocket 표준종단;
     private 전문통로(int број_на_порта) throws В_И_исклучок {
-        try { 표준종단 = 통신.Отвори(број_на_порта);
+        try { 표준종단 = комуникација.Отвори(број_на_порта);
         } catch (java.io.IOException ГРЕШКА) { throw CONVERT_исклучок.В_И(ГРЕШКА); }
         catch (RuntimeException ГРЕШКА) { throw CONVERT_исклучок.Изврши_наредба(ГРЕШКА); }
     }
@@ -15,21 +15,21 @@ public final class 전문통로 {
         catch (RuntimeException ГРЕШКА) { throw CONVERT_исклучок.Изврши_наредба(ГРЕШКА); }
     }
     public void испрати(String адреса, int број_на_порта, String податоци) throws В_И_исклучок {
-        try { 통신.испрати(표준종단, адреса, број_на_порта, податоци);
+        try { комуникација.испрати(표준종단, адреса, број_на_порта, податоци);
         } catch (java.io.IOException ГРЕШКА) { throw CONVERT_исклучок.В_И(ГРЕШКА); }
         catch (RuntimeException ГРЕШКА) { throw CONVERT_исклучок.Изврши_наредба(ГРЕШКА); }
     }
     public String 받기() throws В_И_исклучок {
-        try { return 통신.받기(표준종단);
+        try { return комуникација.받기(표준종단);
         } catch (java.io.IOException ГРЕШКА) { throw CONVERT_исклучок.В_И(ГРЕШКА); }
         catch (RuntimeException ГРЕШКА) { throw CONVERT_исклучок.Изврши_наредба(ГРЕШКА); }
     }
-    public void TIMEOUT(int 밀리초) throws В_И_исклучок {
-        try { 통신.TIMEOUT(표준종단, 밀리초);
+    public void TIMEOUT(int милисекунда) throws В_И_исклучок {
+        try { комуникација.TIMEOUT(표준종단, милисекунда);
         } catch (java.io.IOException ГРЕШКА) { throw CONVERT_исклучок.В_И(ГРЕШКА); }
         catch (RuntimeException ГРЕШКА) { throw CONVERT_исклучок.Изврши_наредба(ГРЕШКА); }
     }
     public int број_на_порта() { return 표준종단.getLocalPort(); }
     public boolean 닫힘() { return 표준종단.isClosed(); }
-    public void Затвори() { 통신.Затвори(표준종단); }
+    public void Затвори() { комуникација.Затвори(표준종단); }
 }

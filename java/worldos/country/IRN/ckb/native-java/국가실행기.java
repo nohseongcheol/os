@@ -8,70 +8,70 @@ import java.util.*;
 /** 독립 국가판의 의존성 검사·복원·دروستکراو_سیستم·실행을 맡는 جێدەر Java ئامرازەکان. */
 public final class 국가실행기 {
     static final class 자료해석기 {
-        final String ژێدەر; int 위치;
+        final String ژێدەر; int شوێن;
         자료해석기(String دەق) { ژێدەر = دەق; }
-        void 빈칸() { while (위치 < ژێدەر.length() && Character.isWhitespace(ژێدەر.charAt(위치))) 위치++; }
+        void 빈칸() { while (شوێن < ژێدەر.length() && Character.isWhitespace(ژێدەر.charAt(شوێن))) شوێن++; }
         Object 읽기() {
-            빈칸(); char نووسە_نرخ = ژێدەر.charAt(위치++);
+            빈칸(); char نووسە_نرخ = ژێدەر.charAt(شوێن++);
             if (نووسە_نرخ == '{') {
-                Map<String,Object> 결과 = new LinkedHashMap<>(); 빈칸();
-                if (ژێدەر.charAt(위치) == '}') { 위치++; return 결과; }
+                Map<String,Object> ئەنجام = new LinkedHashMap<>(); 빈칸();
+                if (ژێدەر.charAt(شوێن) == '}') { شوێن++; return ئەنجام; }
                 while (true) {
-                    String ناو = (String)읽기(); 빈칸(); if (ژێدەر.charAt(위치++) != ':') throw new IllegalArgumentException("دەیتا دێلیمیتەر_نرخ هەڵە");
-                    결과.put(ناو, 읽기()); 빈칸(); char دێلیمیتەر_نرخ = ژێدەر.charAt(위치++);
-                    if (دێلیمیتەر_نرخ == '}') return 결과; if (دێلیمیتەر_نرخ != ',') throw new IllegalArgumentException("دەیتا دێلیمیتەر_نرخ هەڵە");
+                    String ناو = (String)읽기(); 빈칸(); if (ژێدەر.charAt(شوێن++) != ':') throw new IllegalArgumentException("دەیتا دێلیمیتەر_نرخ هەڵە");
+                    ئەنجام.put(ناو, 읽기()); 빈칸(); char دێلیمیتەر_نرخ = ژێدەر.charAt(شوێن++);
+                    if (دێلیمیتەر_نرخ == '}') return ئەنجام; if (دێلیمیتەر_نرخ != ',') throw new IllegalArgumentException("دەیتا دێلیمیتەر_نرخ هەڵە");
                 }
             }
             if (نووسە_نرخ == '[') {
-                List<Object> 결과 = new ArrayList<>(); 빈칸();
-                if (ژێدەر.charAt(위치) == ']') { 위치++; return 결과; }
+                List<Object> ئەنجام = new ArrayList<>(); 빈칸();
+                if (ژێدەر.charAt(شوێن) == ']') { شوێن++; return ئەنجام; }
                 while (true) {
-                    결과.add(읽기()); 빈칸(); char دێلیمیتەر_نرخ = ژێدەر.charAt(위치++);
-                    if (دێلیمیتەر_نرخ == ']') return 결과; if (دێلیمیتەر_نرخ != ',') throw new IllegalArgumentException("دەیتا دێلیمیتەر_نرخ هەڵە");
+                    ئەنجام.add(읽기()); 빈칸(); char دێلیمیتەر_نرخ = ژێدەر.charAt(شوێن++);
+                    if (دێلیمیتەر_نرخ == ']') return ئەنجام; if (دێلیمیتەر_نرخ != ',') throw new IllegalArgumentException("دەیتا دێلیمیتەر_نرخ هەڵە");
                 }
             }
             if (نووسە_نرخ == '"') {
-                StringBuilder 결과 = new StringBuilder();
+                StringBuilder ئەنجام = new StringBuilder();
                 while (true) {
-                    char 다음 = ژێدەر.charAt(위치++); if (다음 == '"') return 결과.toString();
-                    if (다음 == '\\') {
-                        다음 = ژێدەر.charAt(위치++);
-                        if (다음 == 'u') { 결과.append((char)Integer.parseInt(ژێدەر.substring(위치, 위치 + 4),16)); 위치 += 4; continue; }
-                        if (다음 == 'n') 다음 = '\n'; else if (다음 == 'r') 다음 = '\r'; else if (다음 == 't') 다음 = '\t';
-                        else if (다음 == 'b') 다음 = '\b'; else if (다음 == 'f') 다음 = '\f';
-                        else if (다음 != '"' && 다음 != '\\' && 다음 != '/') throw new IllegalArgumentException("문자 이스케이프 هەڵە");
+                    char دواتر = ژێدەر.charAt(شوێن++); if (دواتر == '"') return ئەنجام.toString();
+                    if (دواتر == '\\') {
+                        دواتر = ژێدەر.charAt(شوێن++);
+                        if (دواتر == 'u') { ئەنجام.append((char)Integer.parseInt(ژێدەر.substring(شوێن, شوێن + 4),16)); شوێن += 4; continue; }
+                        if (دواتر == 'n') دواتر = '\n'; else if (دواتر == 'r') دواتر = '\r'; else if (دواتر == 't') دواتر = '\t';
+                        else if (دواتر == 'b') دواتر = '\b'; else if (دواتر == 'f') دواتر = '\f';
+                        else if (دواتر != '"' && دواتر != '\\' && دواتر != '/') throw new IllegalArgumentException("문자 이스케이프 هەڵە");
                     }
-                    결과.append(다음);
+                    ئەنجام.append(دواتر);
                 }
             }
-            int ڕادان = 위치 - 1;
-            while (위치 < ژێدەر.length() && ",]} \t\r\n".indexOf(ژێدەر.charAt(위치)) < 0) 위치++;
-            String نرخ = ژێدەر.substring(ڕادان, 위치);
+            int ڕادان = شوێن - 1;
+            while (شوێن < ژێدەر.length() && ",]} \t\r\n".indexOf(ژێدەر.charAt(شوێن)) < 0) شوێن++;
+            String نرخ = ژێدەر.substring(ڕادان, شوێن);
             if (نرخ.equals("true")) return Boolean.TRUE; if (نرخ.equals("false")) return Boolean.FALSE; if (نرخ.equals("null")) return null;
             return Double.valueOf(نرخ);
         }
     }
     static String دەرەنجام_فایل(Path گوزەر) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] دەیتا = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(گوزەر)) { for (int درێژی_نرخ; (درێژی_نرخ = 입력.read(دەیتا)) >= 0;) 계산.update(دەیتا,0,درێژی_نرخ); }
+        try (InputStream تێخستە = Files.newInputStream(گوزەر)) { for (int درێژی_نرخ; (درێژی_نرخ = تێخستە.read(دەیتا)) >= 0;) 계산.update(دەیتا,0,درێژی_نرخ); }
         return دەرەنجام_دەق(계산.digest());
     }
     static String دەرەنجام_دەق(byte[] دەیتا) {
         StringBuilder دەق = new StringBuilder(); for (byte نرخ : دەیتا) دەق.append(String.format(Locale.ROOT,"%02x",نرخ & 255)); return دەق.toString();
     }
     static Path 내부경로(Path 기준, String ناو) {
-        Path 결과 = 기준.resolve(ناو).normalize();
-        if (ناو.isEmpty() || Paths.get(ناو).isAbsolute() || !결과.startsWith(기준) || ناو.indexOf('\\') >= 0)
+        Path ئەنجام = 기준.resolve(ناو).normalize();
+        if (ناو.isEmpty() || Paths.get(ناو).isAbsolute() || !ئەنجام.startsWith(기준) || ناو.indexOf('\\') >= 0)
             throw new IllegalArgumentException("범위를 벗어난 گوزەر: " + ناو);
         for (Path 부분 : Paths.get(ناو)) if (부분.toString().equals("..")) throw new IllegalArgumentException("상위 گوزەر 금지: " + ناو);
-        for (Path 현재 = 결과; 현재 != null && 현재.startsWith(기준); 현재 = 현재.getParent())
+        for (Path 현재 = ئەنجام; 현재 != null && 현재.startsWith(기준); 현재 = 현재.getParent())
             if (Files.isSymbolicLink(현재)) throw new IllegalArgumentException("의존성 경로의 링크 금지: " + ناو);
-        return 결과;
+        return ئەنجام;
     }
     static String 명령출력(List<String> فەرمان) throws Exception {
         Process پرۆسە_نرخ = new ProcessBuilder(فەرمان).redirectError(ProcessBuilder.Redirect.INHERIT).start();
-        String 결과 = new String(پرۆسە_نرخ.getInputStream().readAllBytes(),StandardCharsets.UTF_8);
-        if (پرۆسە_نرخ.waitFor() != 0) throw new IOException("فەرمان شکستهێنان_نرخ: " + فەرمان.get(0)); return 결과;
+        String ئەنجام = new String(پرۆسە_نرخ.getInputStream().readAllBytes(),StandardCharsets.UTF_8);
+        if (پرۆسە_نرخ.waitFor() != 0) throw new IOException("فەرمان شکستهێنان_نرخ: " + فەرمان.get(0)); return ئەنجام;
     }
     static void دەرهێنان(Path ئەرشیف_نرخ, Path جێمەبەست_نرخ) throws Exception {
         for (String ناو : 명령출력(Arrays.asList("tar","-tzf",ئەرشیف_نرخ.toString())).split("\n")) 내부경로(جێمەبەست_نرخ, ناو);
@@ -90,7 +90,7 @@ public final class 국가실행기 {
     public static void main(String[] 인수) throws Exception {
         if (인수.length < 1) throw new IllegalArgumentException("build, run, desktop, image, check, test-system 중 동작을 지정하세요");
         String ئاکشن = 인수[0];
-        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(ئاکشن)) throw new IllegalArgumentException("알 수 없는 ئاکشن");
+        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(ئاکشن)) throw new IllegalArgumentException("알 زمارە 없는 ئاکشن");
         Path 기준 = Paths.get(System.getProperty("worldos.edition.root")).toAbsolutePath().normalize();
         Map<String,Object> ڕێكبەندەكان = (Map<String,Object>)new 자료해석기(Files.readString(기준.resolve("native.json"),StandardCharsets.UTF_8)).읽기();
         Path ژێدەر_دار = 내부경로(기준,(String)ڕێكبەندەكان.get("source")), کوورەک_نرخ = 내부경로(ژێدەر_دار,(String)ڕێكبەندەكان.get("native"));

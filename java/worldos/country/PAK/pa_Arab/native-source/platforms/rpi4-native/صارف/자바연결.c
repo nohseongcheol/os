@@ -112,9 +112,9 @@ static int راہ(مشین_لفظ آبجیکٹ_حوالہ, char 결과자료[512
     while (완료량 < 항목수) {
         مشین_لفظ 개수 = 항목수 - 완료량 < 256 ? 항목수 - 완료량 : 256;
         for (مشین_لفظ 순번 = 0; 순번 < 개수; 순번++) کوائف_بلاک[순번] = 첫째값[1 + 완료량 + 순번];
-        intptr_t 결과 = 호출(1, فائل_نبٹنا, (مشین_لفظ)کوائف_بلاک, 개수);
-        if (결과 <= 0) { ٹول_بند_کرو(فائل_نبٹنا); return (uint32_t)(결과 ? 결과 : -5); }
-        완료량 += 결과;
+        intptr_t نَتِیجَہ = 호출(1, فائل_نبٹنا, (مشین_لفظ)کوائف_بلاک, 개수);
+        if (نَتِیجَہ <= 0) { ٹول_بند_کرو(فائل_نبٹنا); return (uint32_t)(نَتِیجَہ ? نَتِیجَہ : -5); }
+        완료량 += نَتِیجَہ;
     }
     ٹول_بند_کرو(فائل_نبٹنا); return 항목수;
 }
@@ -158,9 +158,9 @@ int مکھ_صارف_ایپ(int طریقہ_موڈ) {
         }
         꾸러미사용중 = 1;
     }
-    int 결과 = 자바진입();
+    int نَتِیجَہ = 자바진입();
     if (대기중짝글자) کریکٹر(0xfffd);
-    return 결과;
+    return نَتِیجَہ;
 }
 
 // UDP는 자체 커널의 SVC를 통과하며 현재 127.0.0.1만 제공한다.
@@ -195,8 +195,8 @@ static uint32_t 바이트순서뒤집기(uint32_t 개수) { return (개수>>24)|
     struct 자바주소 첫째값 = 전문주소(접속번호); 첫째값.پتا = 바이트순서뒤집기(پتا);
     uint32_t چلاؤ = 호출(7, 0, 0, 0);
     for (;;) {
-        intptr_t 결과 = 호출(37, فائل_نبٹنا, (مشین_لفظ)&첫째값, sizeof(첫째값));
-        if (결과 != -115) return (uint32_t)결과;
+        intptr_t نَتِیجَہ = 호출(37, فائل_نبٹنا, (مشین_لفظ)&첫째값, sizeof(첫째값));
+        if (نَتِیجَہ != -115) return (uint32_t)نَتِیجَہ;
         if ((uint32_t)(호출(7, 0, 0, 0) - چلاؤ) >= 1000) return (uint32_t)-110;
     }
 }
@@ -238,3 +238,28 @@ static uint32_t 바이트순서뒤집기(uint32_t 개수) { return (개수>>24)|
     for(مشین_لفظ 순번=0;순번<개수;순번++){unsigned کریکٹر_ضابطہ_ربائی=원본주소[순번+1];if(کریکٹر_ضابطہ_ربائی>=0xd800&&کریکٹر_ضابطہ_ربائی<=0xdbff&&순번+1<개수){unsigned 낮은값=원본주소[++순번+1];if(낮은값<0xdc00||낮은값>0xdfff)return (uint32_t)-22;کریکٹر_ضابطہ_ربائی=0x10000+((کریکٹر_ضابطہ_ربائی-0xd800)<<10)+낮은값-0xdc00;}if(항목수==127)return (uint32_t)-22;کوائف[항목수++]=کریکٹر_ضابطہ_ربائی;}
     return (uint32_t)사용자호출(21,شناخت_کرنڑ_آلا_قدر,(مشین_لفظ)کوائف,항목수,0,0,0);
 }
+
+extern __typeof__(ٹول_بند_کرو) tool_close __attribute__((alias("ٹول_بند_کرو")));
+extern __typeof__(ٹول_بنڑاؤ) tool_open __attribute__((alias("ٹول_بنڑاؤ")));
+extern __typeof__(ٹول_جڑو) tool_connect __attribute__((alias("ٹول_جڑو")));
+extern __typeof__(ٹول_دلیل) tool_argument __attribute__((alias("ٹول_دلیل")));
+extern __typeof__(ٹول_سٹریم) tool_stream __attribute__((alias("ٹول_سٹریم")));
+extern __typeof__(ٹول_لکھو) tool_write __attribute__((alias("ٹول_لکھو")));
+extern __typeof__(ٹول_لکھو_بائٹ) tool_write_byte __attribute__((alias("ٹول_لکھو_بائٹ")));
+extern __typeof__(ٹول_کریکٹر) tool_character __attribute__((alias("ٹول_کریکٹر")));
+extern __typeof__(도구밀리초) tool_millis __attribute__((alias("도구밀리초")));
+extern __typeof__(도구바이트읽기) tool_read_byte __attribute__((alias("도구바이트읽기")));
+extern __typeof__(도구분류) tool_kind __attribute__((alias("도구분류")));
+extern __typeof__(도구사각형) tool_rectangle __attribute__((alias("도구사각형")));
+extern __typeof__(도구인수개수) tool_argc __attribute__((alias("도구인수개수")));
+extern __typeof__(도구읽기) tool_read __attribute__((alias("도구읽기")));
+extern __typeof__(도구전문받기) tool_udp_recv __attribute__((alias("도구전문받기")));
+extern __typeof__(도구전문보내기) tool_udp_send __attribute__((alias("도구전문보내기")));
+extern __typeof__(도구전문열기) tool_udp_open __attribute__((alias("도구전문열기")));
+extern __typeof__(도구전문접속번호) tool_udp_port __attribute__((alias("도구전문접속번호")));
+extern __typeof__(도구전문주소보내기) tool_udp_send_address __attribute__((alias("도구전문주소보내기")));
+extern __typeof__(도구출력) tool_print __attribute__((alias("도구출력")));
+extern __typeof__(도구화면) tool_gui __attribute__((alias("도구화면")));
+extern __typeof__(도구화면글) tool_gui_text __attribute__((alias("도구화면글")));
+extern __typeof__(도구화면기다리기) tool_graphics_wait __attribute__((alias("도구화면기다리기")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

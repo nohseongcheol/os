@@ -9,6 +9,6 @@ if __name__ == '__main__':
     app_app_lade.run_module('build_net', run_name='__main__', alter_sys=True)
 else:
     implementatie = NEMEN_WAARDE.import_module('build_net')
-    toewijzing_WAARDE = {'obj': 'doelbestand', 'objects': 'doel_Files', 'library': 'bibliotheek', 'output': 'uitvoer', 'port': 'poortnummer', 'root': 'wortel_ADRES', 'files': 'bestandslijst', 'source': '원본자료', 'run': 'Uitvoeren_opdracht', 'flags': 'configuratie_BITS', 'path': 'pad', 'build_network': 'maken_net', 'cc': 'C_compiler', 'ar': 'Archief_hulpmiddel'}
+    toewijzing_WAARDE = {'obj': 'doelbestand', 'objects': 'doel_Files', 'library': 'bibliotheek', 'output': 'uitvoer', 'port': 'poortnummer', 'root': 'wortel_ADRES', 'files': 'bestandslijst', 'source': 'oorspronkelijkeGegevens', 'run': 'Uitvoeren_opdracht', 'flags': 'configuratie_BITS', 'path': 'pad', 'build_network': 'maken_net', 'cc': 'C_compiler', 'ar': 'Archief_hulpmiddel'}
     for Vorige_item, actueel_item in toewijzing_WAARDE.items():
         if hasattr(implementatie, actueel_item): globals()[Vorige_item] = getattr(implementatie, actueel_item)

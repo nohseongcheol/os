@@ -20,7 +20,7 @@ Java orísun → javac의 문법·irú_iye 검사 → 임시 .class
 cd /home/user/jkoros/compiler
 make
 ./build/계산
-echo $?                  # 0이면 예제 시험 성공
+echo $?                  # 0이면 예제 시험 Àṣeyọrí
 
 python3 컴파일러.py --target linux --entry 계산.Rọ́ọ̀nù \
     -o build/계산 예제/계산.java
@@ -57,7 +57,7 @@ Java 파일은 필요한 클래스들을 한꺼번에 전달한다. 출력 옆�
 
 `new Object`, 인스턴스 àayè_wúnrẹ̀n_iye/ÀKÀNṢEFỌMÚLÀ_iye, 상속/인터페이스, `long/float/double` ṣiṣẹ́_àṣẹ ìmú_ṣiṣẹ́_iye, `int[]` 이외 ÀRÉÈ_iye, fọ́nrán_iye 동적 결합, Java 표준 ibi_ìpamọ́, 예외 Ìlànà_iye_ìgbéwọlé, 스레드·múdọ́gba·GC는 미지원이다. 실행에 필요한 미지원 바이트코드나 외부 호출을 발견하면 실패한다. 사용되지 않는 àdáwọ̀ 생성자는 ṣiṣẹ́_àṣẹ 코드로 만들지 않는다. Java 8 문법이어도 모든 프로그램을 컴파일할 수 있다는 뜻은 아니다.
 
-예외 nǹkan_iye 대신 런타임 àṣìṣe 번호로 중단한다. Linux와 jkoros aṣàmúlò 대상에서는 `100 + wá_atọ̀ka_àkóónú`로 종료하고 kánẹ́ẹ̀lì_iye 대상에서는 `JKOROS PANIC wá_atọ̀ka_àkóónú`를 출력하고 정지한다. aṣàmúlò 프로그램만 종료한 경우 셸은 계속 실행된다.
+예외 nǹkan_iye 대신 런타임 àṣìṣe 번호로 중단한다. Linux와 jkoros aṣàmúlò 대상에서는 `100 + wá_atọ̀ka_àkóónú`로 종료하고 kánẹ́ẹ̀lì_iye 대상에서는 `JKOROS PANIC wá_atọ̀ka_àkóónú`를 출력하고 정지한다. aṣàmúlò 프로그램만 종료한 경우 셸은 Tẹ̀_síwájú 실행된다.
 
 | wá_atọ̀ka_àkóónú | 원인 |
 | --- | --- |

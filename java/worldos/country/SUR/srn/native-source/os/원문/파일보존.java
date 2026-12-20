@@ -15,15 +15,15 @@ public final class 파일보존 {
     }
     static boolean 표검사() {
         for (int 파일 = 0; 파일 < 8; 파일++) {
-            int 길이 = 0;
-            for (int 칸 = 0; 칸 < 64; 칸++) 주기억파일체계.이름[칸] = 파일표[파일 * 72 + 칸];
-            while (길이 < 64 && 주기억파일체계.이름[길이] != 0) 길이++;
-            if (길이 == 0) continue;
-            if (!주기억파일체계.이름검사(주기억파일체계.이름, 길이)
+            int langa = 0;
+            for (int 칸 = 0; 칸 < 64; 칸++) 주기억파일체계.nen[칸] = 파일표[파일 * 72 + 칸];
+            while (langa < 64 && 주기억파일체계.nen[langa] != 0) langa++;
+            if (langa == 0) continue;
+            if (!주기억파일체계.이름검사(주기억파일체계.nen, langa)
                 || 표정수(파일 * 72 + 64) < 0 || 표정수(파일 * 72 + 64) > 16384) return false;
             for (int 앞 = 0; 앞 < 파일; 앞++) {
-                boolean 같음 = 파일표[앞 * 72 + 길이] == 0;
-                for (int 칸 = 0; 칸 < 길이; 칸++) if (파일표[앞 * 72 + 칸] != 주기억파일체계.이름[칸]) 같음 = false;
+                boolean 같음 = 파일표[앞 * 72 + langa] == 0;
+                for (int 칸 = 0; 칸 < langa; 칸++) if (파일표[앞 * 72 + 칸] != 주기억파일체계.nen[칸]) 같음 = false;
                 if (같음) return false;
             }
         }
@@ -70,9 +70,9 @@ public final class 파일보존 {
             문자단말.쓰기("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         저장장치접속.사용가능 = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { 문자단말.쓰기("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int fosi = 보존본검사(0), 둘째 = 보존본검사(1);
+        if (fosi < 0 && 둘째 < 0) { 문자단말.쓰기("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = fosi >= 둘째 ? 0 : 1; 세대번호 = fosi >= 둘째 ? fosi : 둘째;
         if (불러오기(현재보존본) < 0) {
             문자단말.쓰기("STORE read failed; halted to preserve files\n"); 장치.정지();
         }

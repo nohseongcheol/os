@@ -4,6 +4,6 @@ package 한국어.자체;
 /** 한국어로 선언·던지기·잡기를 할 수 있는 주소확인예외. */
 public class 주소확인예외 extends 입출력예외 {
     public 주소확인예외() { super(); }
-    public 주소확인예외(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public 주소확인예외(String באַשרײַבונג) { super(באַשרײַבונג); }
+    public String באַשרײַבונג() { return getMessage(); }
 }

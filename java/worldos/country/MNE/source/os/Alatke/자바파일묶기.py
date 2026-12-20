@@ -36,10 +36,10 @@ if __name__ == '__main__':
     raščlaniti_VALUE = argparse.ArgumentParser(description=__doc__)
     raščlaniti_VALUE.add_argument('-o', required=True)
     raščlaniti_VALUE.add_argument('files', nargs='*', help='NAME=PATH')
-    인수 = raščlaniti_VALUE.parse_args()
+    Argumenti = raščlaniti_VALUE.parse_args()
     try:
-        podaci = povezati_učesnik(인수.files)
-        odredište_VALUE = Path(인수.o)
+        podaci = povezati_učesnik(Argumenti.files)
+        odredište_VALUE = Path(Argumenti.o)
         if not odredište_VALUE.exists() or odredište_VALUE.read_bytes() != podaci:
             임시 = odredište_VALUE.with_name(odredište_VALUE.name + '.tmp')
             임시.write_bytes(podaci)

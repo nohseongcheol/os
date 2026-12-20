@@ -309,3 +309,20 @@ int 応答試験読取(unsigned 入口値) {
     通信網調査();
     return 入口値 == 0 ? 応答状況 : 入口値 == 1 ? (int)応答時間 : 入口値 == 2 ? (int)応答列順 : -22;
 }
+
+extern __typeof__(ソケット通信端点作成) net_socket __attribute__((alias("ソケット通信端点作成")));
+extern __typeof__(データグラム受取) net_recvfrom __attribute__((alias("データグラム受取")));
+extern __typeof__(データグラム送信) net_sendto __attribute__((alias("データグラム送信")));
+extern __typeof__(再利用ソケット番地) net_reuse __attribute__((alias("再利用ソケット番地")));
+extern __typeof__(網受理) net_accept __attribute__((alias("網受理")));
+extern __typeof__(網接続) net_connect __attribute__((alias("網接続")));
+extern __typeof__(網接続待機) net_listen __attribute__((alias("網接続待機")));
+extern __typeof__(網書込) net_write __attribute__((alias("網書込")));
+extern __typeof__(網結合) net_bind __attribute__((alias("網結合")));
+extern __typeof__(網読取) net_read __attribute__((alias("網読取")));
+extern __typeof__(網通信相手番地) net_peer_address __attribute__((alias("網通信相手番地")));
+extern __typeof__(通信相手ポート番号) net_peer_port __attribute__((alias("通信相手ポート番号")));
+extern __typeof__(通信網ポート番号) net_port __attribute__((alias("通信網ポート番号")));
+extern __typeof__(通信網用意) network_init __attribute__((alias("通信網用意")));
+extern __typeof__(通信網調査) network_poll __attribute__((alias("通信網調査")));
+extern __typeof__(通信網閉鎖) net_close __attribute__((alias("通信網閉鎖")));

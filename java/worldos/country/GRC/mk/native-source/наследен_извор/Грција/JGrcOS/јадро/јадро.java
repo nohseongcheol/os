@@ -3,7 +3,7 @@ package Грција.JGrcOS.јадро;
 
 import Грција.JGrcOS.기억공간.Меморија_управник;
 import Грција.JGrcOS.기억공간.страница_управник;
-import Грција.JGrcOS.입력.입력관리자;
+import Грција.JGrcOS.внос.입력관리자;
 import Грција.JGrcOS.작업.Процес_VALUE;
 import Грција.JGrcOS.작업.Распоредувач;
 import Грција.JGrcOS.체계호출.체계호출;

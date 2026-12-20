@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return läsa_storlek;
     }
 
-    public int flytta_placera(int INDEX, int 거리, int åtgärd_rot) {
+    public int flytta_placera(int INDEX, int distans, int åtgärd_rot) {
         서술자 post_värde = 서술자들.get(Integer.valueOf(INDEX));
         if (post_värde == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = Bakgrund_värde + 거리;
+        int 새위치 = Bakgrund_värde + distans;
         if (새위치 < 0) {
             return -22;
         }

@@ -50,15 +50,15 @@ def 시작():
     if 인수.tinycc:
         if not 인수.sdk:
             해석기.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = 인수.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        maendeleo = 인수.sdk.resolve()
+        산술 = sorted((maendeleo / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (maendeleo / 'usr/include/stdio.h').is_file():
             해석기.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [선택 for 선택 in 설정 if 선택 != '-mgeneral-regs-only']
         목적 = 새묶음 / '번역기.o'
         실행([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', 기준 / '시언어번역기', '-I', 기준 / 'vendor/tinycc', '-I', 기준 / '사용자',
-             '-I', 빌드 / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', 기준 / '시언어번역기/번역기.c', '-o', 목적])
+             '-I', 빌드 / 'ccompiler', '-isystem', maendeleo / 'usr/include', '-c', 기준 / '시언어번역기/번역기.c', '-o', 목적])
         실행([연결기, '--gc-sections', '-T', 기준 / '사용자/배치.ld', '-z', 'max-page-size=4096',
              '-o', 빌드 / 'user/cc.elf', 빌드 / 'user/start.o', 빌드 / 'user/runtime.o', 목적] +
              [빌드 / 'ccompiler' / (이름 + '.o') for 이름 in ('실행지원', '시작', '미리번역', '되돌림')] +

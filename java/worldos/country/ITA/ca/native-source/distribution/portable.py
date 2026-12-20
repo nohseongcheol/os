@@ -56,7 +56,7 @@ def config(root):
 def vendor_index(root):
     """Map reproducible extracted WorldOS files; retain any local modifications."""
     indexes, mapping = {}, {}
-    for path in sorted((root / '나라').glob('*/native.json')):
+    for path in sorted((root / 'país').glob('*/native.json')):
         data = json.loads(path.read_text())
         archive = path.parent / 'native-vendor.tar.gz'
         digest = data['vendor_sha256']
@@ -95,7 +95,7 @@ def pack(root, output, level=9):
             p = parent / name
             rel = str(p.relative_to(root))
             special = (cfg['project'] == 'worldos' and len(p.relative_to(root).parts) == 3
-                       and p.relative_to(root).parts[0] == '나라' and name == 'host')
+                       and p.relative_to(root).parts[0] == 'país' and name == 'host')
             if name in SKIP_DIRS or special or rel in cfg.get('exclude_dirs', []):
                 folders.remove(name); skipped[rel + '/'] = 'cache/output'
             elif p.is_symlink():

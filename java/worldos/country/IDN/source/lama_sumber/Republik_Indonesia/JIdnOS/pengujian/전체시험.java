@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import Republik_Indonesia.JIdnOS.Memori_wilayah.Memori_Manajer;
 import Republik_Indonesia.JIdnOS.Memori_wilayah.halaman_Manajer;
-import Republik_Indonesia.JIdnOS.입력.입력사건;
+import Republik_Indonesia.JIdnOS.Masukan.입력사건;
 import Republik_Indonesia.JIdnOS.작업.Proses_VALUE;
 import Republik_Indonesia.JIdnOS.panggilan_sistem.panggilan_sistem;
 import Republik_Indonesia.JIdnOS.sistem_berkas.실행파일적재기;
@@ -19,7 +19,7 @@ import Republik_Indonesia.JIdnOS.jaringan_tumpuk.jaringan_Alat;
 import Republik_Indonesia.JIdnOS.jaringan_tumpuk.lapisan_jaringan;
 import Republik_Indonesia.JIdnOS.Ponsel_VALUE.Jam;
 import Republik_Indonesia.JIdnOS.서술자.tugas_Status_segmen;
-import Republik_Indonesia.JIdnOS.화면.karakter_tampilan;
+import Republik_Indonesia.JIdnOS.layar.karakter_tampilan;
 import Republik_Indonesia.JIdnOS.sistem_berkas.기본분할영역표;
 
 public final class 전체시험 {
@@ -142,7 +142,7 @@ public final class 전체시험 {
 
     private static void 하드웨어시험(호스트하드웨어 Ponsel_VALUE) {
         Ponsel_VALUE.tulis_port_byte(0x3f8, 0xab);
-        periksa(Ponsel_VALUE.포트바이트읽기(0x3f8) == 0xab, "포트 I_O 경계");
+        periksa(Ponsel_VALUE.포트바이트읽기(0x3f8) == 0xab, "포트 I_O batas");
         periksa(Ponsel_VALUE.직렬기록().contains("JIdnOS"), "직렬 LOG_baris");
     }
 
@@ -207,9 +207,9 @@ public final class 전체시험 {
     }
 
     private static void 화면과시계시험() {
-        karakter_tampilan 화면 = new karakter_tampilan();
-        화면.keluaranTeks("가나\n다");
-        periksa(화면.문자(0, 0) == '가' && 화면.문자(0, 1) == '다', "문자 화면 keluaranTeks");
+        karakter_tampilan layar = new karakter_tampilan();
+        layar.keluaranTeks("가나\n다");
+        periksa(layar.문자(0, 0) == '가' && layar.문자(0, 1) == '다', "문자 layar keluaranTeks");
         Jam Jam = new Jam(100);
         for (int INDEX = 0; INDEX < 10; INDEX++) {
             Jam.틱();

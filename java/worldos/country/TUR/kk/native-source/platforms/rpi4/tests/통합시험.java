@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -31,23 +31,23 @@ public class 통합시험 {
         тексеру(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("тексеру_5fb2b747"); }
         catch (IOException ерекшелік) { тексеру(ерекшелік.getMessage().equals("тексеру_5fb2b747"), "EXCEPTION"); }
-        AtomicInteger 합 = new AtomicInteger();
-        Thread ағын_мән = 작업.Орындау_2("한글 ағын_мән", () -> 합.set(123));
+        AtomicInteger Қосынды = new AtomicInteger();
+        Thread ағын_мән = 작업.Орындау_2("한글 ағын_мән", () -> Қосынды.set(123));
         작업.기다리기(ағын_мән);
-        тексеру(합.get() == 123, "THREAD");
+        тексеру(Қосынды.get() == 123, "THREAD");
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
         try (ServerSocket сервер_мән = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> жауап = 일꾼.submit(() -> {
-                try (Socket 소켓 = сервер_мән.accept()) {
-                    BufferedReader Оқу = new BufferedReader(new InputStreamReader(소켓.getInputStream()));
+                try (Socket Сокет = сервер_мән.accept()) {
+                    BufferedReader Оқу = new BufferedReader(new InputStreamReader(Сокет.getInputStream()));
                     String Жол;
                     while ((Жол = Оқу.readLine()) != null && !Жол.isEmpty()) {}
                     byte[] негізгі_мәтін = 문자.부호화(Мәтін);
-                    소켓.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + негізгі_мәтін.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
-                    소켓.getOutputStream().write(негізгі_мәтін);
+                    Сокет.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + негізгі_мәтін.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
+                    Сокет.getOutputStream().write(негізгі_мәтін);
                 } catch (IOException Қате) { throw new UncheckedIOException(Қате); }
             });
-            тексеру(통신.가져오기(URI.create("http://127.0.0.1:" + сервер_мән.getLocalPort()), Duration.ofSeconds(30)).body().equals(Мәтін), "HTTP_TCP");
+            тексеру(Байланыс.가져오기(URI.create("http://127.0.0.1:" + сервер_мән.getLocalPort()), Duration.ofSeconds(30)).body().equals(Мәтін), "HTTP_TCP");
             жауап.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         тексеру(new ProcessBuilder("/bin/echo", "Процесс_мән").start().waitFor() == 0, "PROCESS");
@@ -58,7 +58,7 @@ public class 통합시험 {
                 тексеру(қаріп_мән.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea өңдеу_өрісі = new JTextArea(Мәтін);
                 өңдеу_өрісі.setFont(қаріп_мән);
-                JFrame Терезе = 화면.Терезе("그래픽 тексеру_5fb2b747", өңдеу_өрісі, 800, 240);
+                JFrame Терезе = бейнебет.Терезе("그래픽 тексеру_5fb2b747", өңдеу_өрісі, 800, 240);
                 BufferedImage сызба_мән = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = сызба_мән.createGraphics();
                 Терезе.paint(붓); 붓.dispose();

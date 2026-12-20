@@ -8,13 +8,13 @@
 #include <stdarg.h>
 #include <string.h>
 #include <stdint.h>
-static unsigned char podatki[16384];static unsigned 길이,sprotno_položaj;static int informacijska_tehnologija_neveljaven;
+static unsigned char podatki[16384];static unsigned dolžina,sprotno_položaj;static int informacijska_tehnologija_neveljaven;
 static unsigned Zvrsti_Seznam[512],첫째값[512],SECOND_VALUE[512],konstanta_seštevek,sprotno_Razred;
 static char Besedilo[65536];static unsigned velikost_besedila;
 typedef struct {unsigned konfiguracija_storitev_Background_Intelligent_Transfer_Service,Ime,서술값,navodilo_SEQUENCE,Velikost,지역변수들,Sklad_Senzor_prostora;} metoda_vnos;
 static metoda_vnos 메소드목록[64];static unsigned 메소드개수;
 static unsigned ime_polja[64],필드서술[64],polje_konstanta[64],필드개수;
-static unsigned TAKE_VALUE(unsigned element_COUNT){if(sprotno_položaj>길이||element_COUNT>길이-sprotno_položaj){informacijska_tehnologija_neveljaven=1;return 0;}unsigned podatki_položaj=sprotno_položaj;sprotno_položaj+=element_COUNT;return podatki_položaj;}
+static unsigned TAKE_VALUE(unsigned element_COUNT){if(sprotno_položaj>dolžina||element_COUNT>dolžina-sprotno_položaj){informacijska_tehnologija_neveljaven=1;return 0;}unsigned podatki_položaj=sprotno_položaj;sprotno_položaj+=element_COUNT;return podatki_položaj;}
 static unsigned bajt_podatki(void){unsigned podatki_položaj=TAKE_VALUE(1);return informacijska_tehnologija_neveljaven?0:podatki[podatki_položaj];}
 static unsigned 절반값(void){unsigned koordinata_x=bajt_podatki();return koordinata_x<<8|bajt_podatki();}
 static uint32_t 가득참(void){uint32_t koordinata_x=절반값();return koordinata_x<<16|절반값();}
@@ -61,7 +61,7 @@ static int 해석하기(void){
         metoda_vnos*Skupina_spremeniti_velikost=메소드목록+순번;Skupina_spremeniti_velikost->konfiguracija_storitev_Background_Intelligent_Transfer_Service=절반값();Skupina_spremeniti_velikost->Ime=절반값();Skupina_spremeniti_velikost->서술값=절반값();unsigned vnos_COUNT=절반값();
         for(unsigned 안쪽순번=0;안쪽순번<vnos_COUNT&&!informacijska_tehnologija_neveljaven;안쪽순번++){
             unsigned Ime=절반값(),Velikost=가득참(),Zaženi=sprotno_položaj;
-            if(Velikost>길이-sprotno_položaj)return -1;
+            if(Velikost>dolžina-sprotno_položaj)return -1;
             if(UNICODE_VALUE(Ime,"Code")){
                 Skupina_spremeniti_velikost->Sklad_Senzor_prostora=절반값();Skupina_spremeniti_velikost->지역변수들=절반값();Skupina_spremeniti_velikost->Velikost=가득참();Skupina_spremeniti_velikost->navodilo_SEQUENCE=TAKE_VALUE(Skupina_spremeniti_velikost->Velikost);
                 if(Skupina_spremeniti_velikost->Sklad_Senzor_prostora>128||Skupina_spremeniti_velikost->지역변수들>128||Skupina_spremeniti_velikost->Velikost>8192||절반값())return -1;lastnosti();
@@ -70,7 +70,7 @@ static int 해석하기(void){
         }
         if(!UNICODE_VALUE(Skupina_spremeniti_velikost->Ime,"<init>")&&(!(Skupina_spremeniti_velikost->konfiguracija_storitev_Background_Intelligent_Transfer_Service&8)||(Skupina_spremeniti_velikost->konfiguracija_storitev_Background_Intelligent_Transfer_Service&(0x100|0x20))||!Skupina_spremeniti_velikost->Velikost))return -1;
     }
-    lastnosti();return informacijska_tehnologija_neveljaven||sprotno_položaj!=길이?-1:0;
+    lastnosti();return informacijska_tehnologija_neveljaven||sprotno_položaj!=dolžina?-1:0;
 }
 static void konstanta_VALUE(unsigned identifikator_VALUE){
     if(!identifikator_VALUE||identifikator_VALUE>=konstanta_seštevek){informacijska_tehnologija_neveljaven=1;return;}
@@ -102,8 +102,8 @@ static void prevajati_metoda(unsigned LOOKUP_INDEX){
     내보내기("static W m%u(",LOOKUP_INDEX);for(int 순번=0;순번<element_COUNT;순번++)내보내기(순번?",W a%d":"W a%d",순번);if(!element_COUNT)내보내기("void");
     if((unsigned)element_COUNT>Skupina_spremeniti_velikost->지역변수들){informacijska_tehnologija_neveljaven=1;return;}
     내보내기("){W v[%u]={0},s[128],x[16];int sp=0;W q,r;\n",Skupina_spremeniti_velikost->지역변수들?Skupina_spremeniti_velikost->지역변수들:1);for(int 순번=0;순번<element_COUNT;순번++)내보내기("v[%d]=a%d;",순번,순번);
-    unsigned 저장값=길이;길이=Skupina_spremeniti_velikost->navodilo_SEQUENCE+Skupina_spremeniti_velikost->Velikost;sprotno_položaj=Skupina_spremeniti_velikost->navodilo_SEQUENCE;
-    while(sprotno_položaj<길이&&!informacijska_tehnologija_neveljaven){unsigned ukaz_položaj=sprotno_položaj-Skupina_spremeniti_velikost->navodilo_SEQUENCE,postopek_VALUE=bajt_podatki();내보내기("L%u:;",ukaz_položaj);
+    unsigned 저장값=dolžina;dolžina=Skupina_spremeniti_velikost->navodilo_SEQUENCE+Skupina_spremeniti_velikost->Velikost;sprotno_položaj=Skupina_spremeniti_velikost->navodilo_SEQUENCE;
+    while(sprotno_položaj<dolžina&&!informacijska_tehnologija_neveljaven){unsigned ukaz_položaj=sprotno_položaj-Skupina_spremeniti_velikost->navodilo_SEQUENCE,postopek_VALUE=bajt_podatki();내보내기("L%u:;",ukaz_položaj);
         if(postopek_VALUE==0){}
         else if(postopek_VALUE==1)내보내기("P(0);");
         else if(postopek_VALUE>=2&&postopek_VALUE<=8)내보내기("P(%uU);",postopek_VALUE-3);
@@ -124,7 +124,7 @@ static void prevajati_metoda(unsigned LOOKUP_INDEX){
         else if(postopek_VALUE==108||postopek_VALUE==112)내보내기("q=Q();r=Q();P((unsigned)jdivide((int)r,(int)q,%d));",postopek_VALUE==112);
         else if(postopek_VALUE==116)내보내기("P(0U-(unsigned)Q());");
         else if(postopek_VALUE==122)내보내기("q=Q();r=Q();P((unsigned)((int)r>>((unsigned)q&31)));");
-        else if(postopek_VALUE==132){unsigned 순번=bajt_podatki();int 차이=(int8_t)bajt_podatki();if(순번>=Skupina_spremeniti_velikost->지역변수들)informacijska_tehnologija_neveljaven=1;내보내기("v[%u]=(unsigned)v[%u]+%uU;",순번,순번,(unsigned)차이);}
+        else if(postopek_VALUE==132){unsigned 순번=bajt_podatki();int razlika=(int8_t)bajt_podatki();if(순번>=Skupina_spremeniti_velikost->지역변수들)informacijska_tehnologija_neveljaven=1;내보내기("v[%u]=(unsigned)v[%u]+%uU;",순번,순번,(unsigned)razlika);}
         else if(postopek_VALUE>=145&&postopek_VALUE<=147)내보내기("P((unsigned)(%s)Q());",postopek_VALUE==145?"signed char":postopek_VALUE==146?"unsigned short":"short");
         else if(postopek_VALUE>=153&&postopek_VALUE<=166){int tarča=(int)ukaz_položaj+(int16_t)절반값();const char*Primerjava_VALUE[]={"==","!=","<",">=",">","<="};if(tarča<0||tarča>=(int)Skupina_spremeniti_velikost->Velikost){informacijska_tehnologija_neveljaven=1;break;}if(postopek_VALUE<159)내보내기("if((int)Q()%s0)goto L%d;",Primerjava_VALUE[postopek_VALUE-153],tarča);else if(postopek_VALUE<165)내보내기("q=Q();r=Q();if((int)r%s(int)q)goto L%d;",Primerjava_VALUE[postopek_VALUE-159],tarča);else 내보내기("q=Q();r=Q();if(r%sq)goto L%d;",postopek_VALUE==165?"==":"!=",tarča);}
         else if(postopek_VALUE==167){int tarča=(int)ukaz_položaj+(int16_t)절반값();if(tarča<0||tarča>=(int)Skupina_spremeniti_velikost->Velikost)informacijska_tehnologija_neveljaven=1;내보내기("goto L%d;",tarča);}
@@ -140,7 +140,7 @@ static void prevajati_metoda(unsigned LOOKUP_INDEX){
         if(informacijska_tehnologija_neveljaven)printf("jaot: method %u bytecode %u at %u unsupported or malformed\n",LOOKUP_INDEX,postopek_VALUE,ukaz_položaj);
         내보내기("\n");
     }
-    길이=저장값;내보내기("jfail();return 0;}\n");
+    dolžina=저장값;내보내기("jfail();return 0;}\n");
 }
 static unsigned niz_enota(unsigned *podatki_položaj,unsigned končati_klic_odmik){
     if(*podatki_položaj>=končati_klic_odmik){informacijska_tehnologija_neveljaven=1;return 0;}unsigned koda_znaka=podatki[(*podatki_položaj)++];
@@ -165,8 +165,8 @@ const char *자바미리번역원문(const char*Ime){
     size_t element_COUNT=strlen(Ime);
     if(element_COUNT>4&&!strcmp(Ime+element_COUNT-4,".jar")){
         if(꾸러미열기(Ime)<0){printf("jaot: invalid JAR/Main-Class\n");return 0;}char POT[256];const char*vnos_metoda=꾸러미진입클래스();element_COUNT=strlen(vnos_metoda);if(element_COUNT+6>=sizeof(POT))return 0;
-        for(unsigned 순번=0;순번<element_COUNT;순번++)POT[순번]=vnos_metoda[순번]=='.'?'/':vnos_metoda[순번];strcpy(POT+element_COUNT,".class");int vnos_COUNT=꾸러미읽기(POT,podatki,sizeof(podatki));if(vnos_COUNT<0)return 0;길이=vnos_COUNT;
-    }else{intptr_t Datoteka_ročica=사용자호출(3,(uintptr_t)Ime,0,0,0,0,0);if(Datoteka_ročica<0)return 0;intptr_t vnos_COUNT=사용자호출(9,Datoteka_ročica,0,0,0,0,0);if(vnos_COUNT<0||vnos_COUNT>sizeof(podatki)){사용자호출(4,Datoteka_ročica,0,0,0,0,0);return 0;}intptr_t RECEIVED_COUNT=사용자호출(2,Datoteka_ročica,(uintptr_t)podatki,vnos_COUNT,0,0,0);사용자호출(4,Datoteka_ročica,0,0,0,0,0);if(RECEIVED_COUNT!=vnos_COUNT)return 0;길이=vnos_COUNT;}
+        for(unsigned 순번=0;순번<element_COUNT;순번++)POT[순번]=vnos_metoda[순번]=='.'?'/':vnos_metoda[순번];strcpy(POT+element_COUNT,".class");int vnos_COUNT=꾸러미읽기(POT,podatki,sizeof(podatki));if(vnos_COUNT<0)return 0;dolžina=vnos_COUNT;
+    }else{intptr_t Datoteka_ročica=사용자호출(3,(uintptr_t)Ime,0,0,0,0,0);if(Datoteka_ročica<0)return 0;intptr_t vnos_COUNT=사용자호출(9,Datoteka_ročica,0,0,0,0,0);if(vnos_COUNT<0||vnos_COUNT>sizeof(podatki)){사용자호출(4,Datoteka_ročica,0,0,0,0,0);return 0;}intptr_t RECEIVED_COUNT=사용자호출(2,Datoteka_ročica,(uintptr_t)podatki,vnos_COUNT,0,0,0);사용자호출(4,Datoteka_ročica,0,0,0,0,0);if(RECEIVED_COUNT!=vnos_COUNT)return 0;dolžina=vnos_COUNT;}
     if(해석하기()<0){printf("jaot: requires static Java 8 int/reference subset without exceptions\n");return 0;}
     내보내기("typedef unsigned long W; extern void jfail(void);extern void jpush(W*,int*,W);extern W jpop(W*,int*);extern W jarray(int);extern W*jindex(W,int);extern int jlength(W),jdivide(int,int,int);extern void jprint(W,int,int);extern W jfread(W),jfwrite(W,W);static W fields[64];\n#define P(x) jpush(s,&sp,(W)(x))\n#define Q() jpop(s,&sp)\n");
     for(unsigned 순번=1;순번<konstanta_seštevek&&!informacijska_tehnologija_neveljaven;순번++)if(Zvrsti_Seznam[순번]==8)niz_konstanta(순번);
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Ime){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",vnos_p);
     return informacijska_tehnologija_neveljaven?0:Besedilo;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

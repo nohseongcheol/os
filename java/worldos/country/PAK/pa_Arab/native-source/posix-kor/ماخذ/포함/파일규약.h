@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define بنڑاؤ_فائل open
-#define بنڑاؤ_فائل_e47823fb creat
-#define 파일자료읽기 read
-#define لکھو_فائل_کوائف write
-#define بند_کرو_فائل close
-#define تلاش_کرو_فائل lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define ہٹاؤ_فائل_داخلہ_ناں unlink
-#define سیٹ_فائل_لمبائی ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int بنڑاؤ_فائل(const char *فائل_داخلہ_ناں, int بنڑاؤ_سیٹنگاں, ...);
+int بنڑاؤ_فائل_e47823fb(const char *فائل_داخلہ_ناں, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *کوائف, size_t 바이트수);
+ssize_t لکھو_فائل_کوائف(int 파일서술자, const void *کوائف, size_t 바이트수);
+int بند_کرو_فائل(int 파일서술자);
+off_t تلاش_کرو_فائل(int 파일서술자, off_t آف_سیٹ_قدر, int 기준);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int ہٹاؤ_فائل_داخلہ_ناں(const char *فائل_داخلہ_ناں);
+int سیٹ_فائل_لمبائی(int 파일서술자, off_t 바이트수);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *حالت_قدر);
+int 파일서술자제어(int 파일서술자, int حکم, ...);
+#ifdef __cplusplus
+}
+#endif
 #define صرف_مطالعہ_قدر O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define پڑھو_لکھو O_RDWR

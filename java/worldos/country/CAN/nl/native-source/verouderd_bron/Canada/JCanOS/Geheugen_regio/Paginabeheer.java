@@ -12,7 +12,7 @@ public final class Paginabeheer {
     private static final class page_WAARDE {
         private byte[] gegevens = new byte[paginaformaat];
         private int verwijzen_AANTAL = 1;
-        private boolean 쓰기가능 = true;
+        private boolean magSchrijven = true;
         private boolean kopiëren_bij_schrijven;
     }
 
@@ -20,32 +20,32 @@ public final class Paginabeheer {
         private final Map<Integer, page_WAARDE> page_tabel = new HashMap<Integer, page_WAARDE>();
     }
 
-    public adresruimte 새주소공간() {
+    public adresruimte nieuweAdresruimte() {
         return new adresruimte();
     }
 
-    public void MAP_page(adresruimte ADRES_regio, int virtueel_adres, boolean 쓰기가능) {
+    public void MAP_page(adresruimte ADRES_regio, int virtueel_adres, boolean magSchrijven) {
         int INDEX = page_nummer(virtueel_adres);
-        page_WAARDE 새쪽 = new page_WAARDE();
-        새쪽.쓰기가능 = 쓰기가능;
-        ADRES_regio.page_tabel.put(Integer.valueOf(INDEX), 새쪽);
+        page_WAARDE nieuwePagina = new page_WAARDE();
+        nieuwePagina.magSchrijven = magSchrijven;
+        ADRES_regio.page_tabel.put(Integer.valueOf(INDEX), nieuwePagina);
     }
 
-    public adresruimte kloon_kopiëren_bij_schrijven(adresruimte 원본) {
-        adresruimte 복제본 = new adresruimte();
-        for (Map.Entry<Integer, page_WAARDE> invoer_WAARDE_962f286b : 원본.page_tabel.entrySet()) {
+    public adresruimte kloon_kopiëren_bij_schrijven(adresruimte origineel) {
+        adresruimte gekloondeWaarde = new adresruimte();
+        for (Map.Entry<Integer, page_WAARDE> invoer_WAARDE_962f286b : origineel.page_tabel.entrySet()) {
             page_WAARDE Gedeeld_page = invoer_WAARDE_962f286b.getValue();
             Gedeeld_page.verwijzen_AANTAL++;
-            if (Gedeeld_page.쓰기가능) {
-                Gedeeld_page.쓰기가능 = false;
+            if (Gedeeld_page.magSchrijven) {
+                Gedeeld_page.magSchrijven = false;
                 Gedeeld_page.kopiëren_bij_schrijven = true;
             }
-            복제본.page_tabel.put(invoer_WAARDE_962f286b.getKey(), Gedeeld_page);
+            gekloondeWaarde.page_tabel.put(invoer_WAARDE_962f286b.getKey(), Gedeeld_page);
         }
-        return 복제본;
+        return gekloondeWaarde;
     }
 
-    public byte 바이트읽기(adresruimte ADRES_regio, int virtueel_adres) {
+    public byte leesByteWaarde(adresruimte ADRES_regio, int virtueel_adres) {
         page_WAARDE doel = Zoeken_page(ADRES_regio, virtueel_adres);
         return doel.gegevens[Math.floorMod(virtueel_adres, paginaformaat)];
     }
@@ -53,7 +53,7 @@ public final class Paginabeheer {
     public void schrijven_byte_WAARDE(adresruimte ADRES_regio, int virtueel_adres, byte WAARDE) {
         int INDEX = page_nummer(virtueel_adres);
         page_WAARDE doel = Zoeken_page(ADRES_regio, virtueel_adres);
-        if (!doel.쓰기가능) {
+        if (!doel.magSchrijven) {
             if (!doel.kopiëren_bij_schrijven) {
                 throw new IllegalStateException("Lezen 전용 쪽입니다.");
             }
@@ -73,7 +73,7 @@ public final class Paginabeheer {
             if (doel.kopiëren_bij_schrijven) {
                 maken_Privé_page(ADRES_regio, INDEX, doel);
             } else {
-                doel.쓰기가능 = true;
+                doel.magSchrijven = true;
             }
         }
     }
@@ -87,7 +87,7 @@ public final class Paginabeheer {
     private page_WAARDE maken_Privé_page(adresruimte ADRES_regio, int INDEX, page_WAARDE Gedeeld_page) {
         page_WAARDE Privé_page = new page_WAARDE();
         Privé_page.gegevens = Arrays.copyOf(Gedeeld_page.gegevens, Gedeeld_page.gegevens.length);
-        Privé_page.쓰기가능 = true;
+        Privé_page.magSchrijven = true;
         Privé_page.kopiëren_bij_schrijven = false;
         Gedeeld_page.verwijzen_AANTAL--;
         ADRES_regio.page_tabel.put(Integer.valueOf(INDEX), Privé_page);

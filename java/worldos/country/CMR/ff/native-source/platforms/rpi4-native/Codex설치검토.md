@@ -14,9 +14,9 @@
 | 실행 fiilde | `기계/kuutoro.c`: AArch64 ET_EXEC만, PT_INTERP/PT_DYNAMIC/PT_TLS 거부, 업로드 실행 버퍼 16384바이트 | faandaare 바이너리에 맞는 ELF 적재·재배치·실행 ɓamtinde, teskordu_keɓe/fiilde 제한 timmital_njaru |
 | Linux ABI | `기계/리눅스호환.inc`: read/write/openat/brk 등 제한된 번호만 Yuɓɓo_golle_njaru_naatnugol, 나머지는 ENOSYS | libc/런타임에 필요한 시스템 호출을 추가하거나 자체 ABI용 런타임 이식 |
 | 프로세스·스레드 | 일반 fork/clone/execve, pthread/futex, 시그널, mmap, poll/epoll 계열이 미완성 | 비동기 I/O·스레드·자식 ginol 실행·yaltude_tafirde/haaytude_hiisoore 기능 |
-| fiilde | `sewnde/기억파일.java`: RAM fiilde 64개, 파일당 16 KiB, 비영속 | 큰 실행 fiilde·프로젝트·설정·세션을 위한 영속 VFS, fiilde 권한·laawol·디렉터리 timmital_njaru |
+| fiilde | `sewnde/기억파일.java`: RAM fiilde 64개, 파일당 16 KiB, 비영속 | 큰 실행 fiilde·프로젝트·Dartinde·세션을 위한 영속 VFS, fiilde 권한·laawol·디렉터리 timmital_njaru |
 | 네트워크 | lwIP TCP/UDP는 있으나 `통신망/lwipopts.h`의 LWIP_DNS=0, 일반 HTTPS 클라이언트 없음 | DNS, TLS 인증서 검증·신뢰 저장소·정확한 시각, HTTPS/스트리밍 |
-| 터미널·도구 | 자체 셸과 GUI 터미널은 있지만 표준 PTY·일반 프로세스 작업 yuurnitorde_njaru 없음 | jokkondirtoo CLI용 터미널 기능, laalagal/fiilde 검색/tafde_yuɓɓo 도구 seŋaade |
+| 터미널·Kuuruɗum | 자체 셸과 GUI 터미널은 있지만 표준 PTY·일반 프로세스 작업 yuurnitorde_njaru 없음 | jokkondirtoo CLI용 터미널 기능, laalagal/fiilde 검색/tafde_yuɓɓo Kuuruɗum seŋaade |
 | 실행 권한 | EL0 보호는 있으나 Codex의 Linux 샌드박스와 같은 정책 집행 환경 없음 | fiilde·네트워크·ginol 권한 정책과 승인 기능; 자체 커널에 맞는 격리 구현 |
 
 여기서 ELF의 PT_TLS는 스레드별 resde_njaru 공간이다. HTTPS의 TLS finnde_njaru 통신과 서로 다른 기능이다.
@@ -43,7 +43,7 @@ SSH/VNC를 위한 finnde_njaru 라이브러리를 넣은 상태도 HTTPS 구현 
    이 구성은 자체 커널을 유지하지만, 공식 CLI 자체는 외부 호스트에서 실행된다.
 
 3. **자체 API 클라이언트 제작**
-   자체 ABI의 C 또는 지원되는 Java 부분집합으로 jokkondirtoo_jokkondiral UI와 fiilde/ginol 도구 호출 루프를 만든다.
+   자체 ABI의 C 또는 지원되는 Java 부분집합으로 jokkondirtoo_jokkondiral UI와 fiilde/ginol Kuuruɗum 호출 루프를 만든다.
    외부 중계기를 쓰지 않는다면 DNS/검증 가능한 TLS/HTTPS와 인증 keɓe 저장을 먼저 구현해야 한다.
    이는 OpenAI API를 이용하는 별도 에이전트이며 공식 Codex CLI 전체의 이식으로 표시하지 않는다.
 
@@ -55,16 +55,16 @@ SSH/VNC를 위한 finnde_njaru 라이브러리를 넣은 상태도 HTTPS 구현 
 ## 단계별 완료 기준
 
 - 직접 이식: `--version` huutoraade → 인증/HTTPS → fiilde 읽기·수정 → 자식 ginol 실행 →
-  jokkondirtoo 입력/스트리밍 → 권한 제한·haaytude_hiisoore → 재부팅 후 설정/세션 보존을 각각 laatii_keɓe 게스트에서 확인한다.
+  jokkondirtoo 입력/스트리밍 → 권한 제한·haaytude_hiisoore → 재부팅 후 Dartinde/세션 보존을 각각 laatii_keɓe 게스트에서 확인한다.
 - njaatigi seŋaade: 게스트에서 요청 입력 → njaatigi Codex Yuɓɓo_golle_njaru_naatnugol → 게스트 fiilde waklude_njaru ƴeewtaade →
   게스트 javac/cc 실행 → 결과 표시를 처음부터 끝까지 검증한다.
-- COSL 상업 조건을 유지하려면 새로 도입하는 런타임/통신 라이브러리의 라이선스와
+- COSL 상업 조건을 유지하려면 새로 도입하는 런타임/jokkondiral 라이브러리의 라이선스와
   Codex 배포 버전의 제3자 고지를 검토한다. 외부 구성요소를 일괄 COSL로 재라이선스하지 않는다.
 
 ## 공식 문서
 
 - [Codex CLI diiñde_njaru 및 gollal](https://learn.chatgpt.com/docs/codex/cli): 표준 Linux/macOS 독립 diiñde_njaru 경로와 프로젝트 fiilde·ginol 작업.
-- [인증](https://learn.chatgpt.com/docs/auth): ChatGPT/API 인증, 헤드리스 장치의 `codex login --device-auth`, HTTPS 인증서 설정.
+- [인증](https://learn.chatgpt.com/docs/auth): ChatGPT/API 인증, 헤드리스 장치의 `codex login --device-auth`, HTTPS 인증서 Dartinde.
 - [샌드박스](https://learn.chatgpt.com/docs/sandboxing): 운영체제별 집행 방식, Linux의 bubblewrap 및 kuutoro 네임스페이스 요구 사항.
 - [공개 구성요소](https://learn.chatgpt.com/docs/open-source): CLI/SDK/app-server의 공개 sewnde_lekki 위치와 비공개 구성요소 구분.
 

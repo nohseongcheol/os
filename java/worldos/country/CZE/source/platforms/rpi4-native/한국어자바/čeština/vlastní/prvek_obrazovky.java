@@ -1,6 +1,6 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package čeština.vlastní;
-/** čeština 화면 구성요소를 만드는 편의 funkce_HODNOTA. */
+/** čeština obrazovka 구성요소를 만드는 편의 funkce_HODNOTA. */
 public final class prvek_obrazovky {
     private prvek_obrazovky() {}
     public static void 나중에실행(실행할일 úkol_Akce) { událost_fronta.나중에실행(úkol_Akce); }

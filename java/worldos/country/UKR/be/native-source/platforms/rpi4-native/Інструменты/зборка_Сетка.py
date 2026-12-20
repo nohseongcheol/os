@@ -24,7 +24,7 @@ def стварыць_Сетка(기준경로, 시언어번역기, Архіў_і�
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        выканаць_каманда([Архіў_інструмент, 'rcs', 새라이브러리] + прызначэнне_Файлы)
-        새라이브러리.replace(бібліятэка)
+        Новая_Бібліятэка=Path(임시경로)/'libnetwork.a'
+        выканаць_каманда([Архіў_інструмент, 'rcs', Новая_Бібліятэка] + прызначэнне_Файлы)
+        Новая_Бібліятэка.replace(бібліятэка)
     return бібліятэка

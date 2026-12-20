@@ -25,9 +25,9 @@ def Executar_2():
             executar_comando('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=medida_datos/'fluxo_VALOR.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/fluxo_VALOR.c'),'-o',str(실행파일)])
-        executar_comando('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        executar_comando('korean-python',Project_raíz/'예제/한글코딩/인사.py',['--include',str(Project_raíz/'예제/한글코딩/Galego.py')],'안녕하세요 누리')
-        executar_comando('guest-korean-javac',Project_raíz/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        executar_comando('c-stream-queues',실행파일,[],'C posix-kor 연결형 comunicación PASS')
+        executar_comando('korean-python',Project_raíz/'exemplo/한글코딩/인사.py',['--include',str(Project_raíz/'exemplo/한글코딩/Galego.py')],'안녕하세요 누리')
+        executar_comando('guest-korean-javac',Project_raíz/'exemplo/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         validación_informe['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(medida_datos/'report.json').write_text(json.dumps(validación_informe,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':Executar_2()

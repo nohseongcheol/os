@@ -21,11 +21,11 @@ int main(int 인수개수, char **argument_Zoznam) {
     overiť(BIND_adresa(účastník_VALUE, (struct sockaddr *)&miestny_Rozsah, sizeof miestny_Rozsah) == 0);
     overiť(통신주소읽기(účastník_VALUE, (struct sockaddr *)&miestny_Rozsah, &dĺžka_VALUE) == 0 && ntohs(miestny_Rozsah.sin_port) >= 49152);
     overiť(BIND_adresa(účastník_VALUE, (struct sockaddr *)&miestny_Rozsah, sizeof miestny_Rozsah) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    overiť(bind(둘째, (struct sockaddr *)&miestny_Rozsah, sizeof miestny_Rozsah) == -1 && errno == EADDRINUSE);
-    overiť(close(둘째) == 0);
-    둘째 = dup(účastník_VALUE);
-    overiť(close(účastník_VALUE) == 0); účastník_VALUE = 둘째;
+    int druhý = socket(AF_INET, SOCK_DGRAM, 0);
+    overiť(bind(druhý, (struct sockaddr *)&miestny_Rozsah, sizeof miestny_Rozsah) == -1 && errno == EADDRINUSE);
+    overiť(close(druhý) == 0);
+    druhý = dup(účastník_VALUE);
+    overiť(close(účastník_VALUE) == 0); účastník_VALUE = druhý;
     partnerský_uzol_VALUE.sin_family = AF_INET; partnerský_uzol_VALUE.sin_port = 망차례짧은수(číslo_portu);
     overiť(analyzovať_sieťová_identifikácia(AF_INET, "10.0.2.2", &partnerský_uzol_VALUE.sin_addr) == 1);
     struct timeval počkaj_VALUE = {0, 200000};

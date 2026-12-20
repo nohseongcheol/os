@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package ଭାରତ.JIndOS.କେନ୍ଦ୍ରିକ;
 
-/** Java 관리 커널과 CPU 고유 코드 사이의 유일한 경계다. */
+/** Java 관리 커널과 CPU ଅନନ୍ୟ 코드 사이의 유일한 경계다. */
 public interface ହାର୍ଡୱେର୍_ମୂଲ୍ୟ {
     void 직렬출력(String ବିଷୟ_ମୂଲ୍ୟ);
 

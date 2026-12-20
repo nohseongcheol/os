@@ -24,7 +24,7 @@ def atvērt_tīkls_48d29d6d(sakne_ceļš, C_kompilators, Arhīvs_rīks, konfigur
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(ražojums)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        Izpildīt_komanda([Arhīvs_rīks, 'rcs', 새라이브러리] + mērķis_Faili)
-        새라이브러리.replace(bibliotēka)
+        Jauna_bibliotēka=Path(임시경로)/'libnetwork.a'
+        Izpildīt_komanda([Arhīvs_rīks, 'rcs', Jauna_bibliotēka] + mērķis_Faili)
+        Jauna_bibliotēka.replace(bibliotēka)
     return bibliotēka

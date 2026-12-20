@@ -92,3 +92,5 @@ int кулланучы_Start(int 미사용값) {
     }
     mp_deinit(); return халәт_VALUE;
 }
+
+extern __typeof__(кулланучы_Start) user_start __attribute__((alias("кулланучы_Start")));

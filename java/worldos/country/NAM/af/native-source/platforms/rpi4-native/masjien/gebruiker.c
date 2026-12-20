@@ -36,7 +36,7 @@ extern int gebruiker_invoer(uintptr_t inskrywing_p, uintptr_t Stapel_Berging, ui
 extern void gebruiker_teruggee(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t wortel_adres[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t midde[4][512] __attribute__((aligned(4096)));
 static uint64_t bladsy_Lys[gebruiker_bladsy_COUNT] __attribute__((aligned(4096)));
 static uint8_t Toestemmings_Lys[gebruiker_bladsy_COUNT];
 static int Aktief, lêer_Lys[16], 리눅스규약;
@@ -101,22 +101,22 @@ static void Stop_UITTELLING(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void BEGIN_UITTELLING(void) {
-    uint64_t 간격 = FREQUENCY * 2, aktiveer = 1;
-    마감시각 = Klok_VALUE() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(aktiveer) : "memory");
+    uint64_t Spasiëring = FREQUENCY * 2, aktiveer = 1;
+    마감시각 = Klok_VALUE() + Spasiëring;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(Spasiëring), "r"(aktiveer) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned data_blokkeer = 0; data_blokkeer < 4; data_blokkeer++) {
-        wortel_adres[data_blokkeer] = (uintptr_t)가운데[data_blokkeer] | 3;
+        wortel_adres[data_blokkeer] = (uintptr_t)midde[data_blokkeer] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t adres = ((uintptr_t)data_blokkeer << 30) | ((uintptr_t)순번 << 21);
-            가운데[data_blokkeer][순번] = adres | 1 | 접근표시 | gebruiker_nee_uitvoer;
-            if (adres >= 0xfc000000ul) 가운데[data_blokkeer][순번] |= nee_uitvoer_toestemming; // Device-nGnRnE
-            else 가운데[data_blokkeer][순번] |= 보통기억; // Normal, non-cacheable
+            midde[data_blokkeer][순번] = adres | 1 | 접근표시 | gebruiker_nee_uitvoer;
+            if (adres >= 0xfc000000ul) midde[data_blokkeer][순번] |= nee_uitvoer_toestemming; // Device-nGnRnE
+            else midde[data_blokkeer][순번] |= 보통기억; // Normal, non-cacheable
         }
     }
     for (unsigned SECOND_VALUE = 0; SECOND_VALUE < gebruiker_bladsy_COUNT / 512; SECOND_VALUE++)
-        가운데[0][(gebruiker_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(bladsy_Lys + SECOND_VALUE * 512) | 3;
+        midde[0][(gebruiker_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(bladsy_Lys + SECOND_VALUE * 512) | 3;
     for (unsigned 순번 = 0; 순번 < gebruiker_bladsy_COUNT; 순번++) bladsy_Lys[순번] = (gebruiker_BASE + 순번 * bladsygrootte) | kern_bladsy;
     uint64_t Geheue_kenmerk_registreer = 0x4400, adres_Vertaling_kontrole = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -139,7 +139,7 @@ void 사용자체계준비(void) {
     masjien_registreer(IRQ_SVE_koppelvlak + 4) = 0xff;
     masjien_registreer(IRQ_SVE_koppelvlak + 8) = 0;
     // Security 확장이 없는 GICv2는 Secure 뷰로 보인다. Group1 enable과
-    // AckCtl을 함께 설정해야 IRQ 30을 IAR에서 정상 확인할 수 있다.
+    // AckCtl을 함께 설정해야 IRQ 30을 IAR에서 정상 확인할 aantal 있다.
     int Sekuriteit = (masjien_registreer(IRQ_verspreider + 4) & (1u << 10)) != 0;
     masjien_registreer(IRQ_verspreider) = Sekuriteit ? 1 : 3;
     masjien_registreer(IRQ_SVE_koppelvlak) = Sekuriteit ? 1 : 7;
@@ -147,7 +147,7 @@ void 사용자체계준비(void) {
 }
 
 typedef struct {
-    unsigned char 형식식별[16]; uint16_t TYPE_kategorie, masjien_TYPE; uint32_t 판번호;
+    unsigned char 형식식별[16]; uint16_t TYPE_kategorie, masjien_TYPE; uint32_t Weergawe;
     uint64_t inskrywing_p, program_Loopkop_OFFSET, seksie_Loopkop_OFFSET; uint32_t konfigurasie_Agtergrond_intelligente_oordragdiens;
     uint16_t 실행머리크기, program_Loopkop_inskrywing_verstel, program_Loopkop_COUNT, seksie_Loopkop_inskrywing_verstel, seksie_Loopkop_COUNT, seksie_naam_tabel_INDEX;
 } 실행파일머리;
@@ -167,9 +167,9 @@ static int 부가정보검사(const unsigned char *data_plaas, size_t Grootte) {
         const unsigned char Naam[] = {'J','K','O','R','O','S',0};
         int 일치 = 낱말들[0] == sizeof(Naam) && 낱말들[1] == 4 && 낱말들[2] == 1;
         if (일치) for (unsigned 순번 = 0; 순번 < sizeof(Naam); 순번++) if (data_plaas[현재위치 + 순번] != Naam[순번]) 일치 = 0;
-        uint32_t 판번호 = 0;
-        if (일치) memcpy(&판번호, data_plaas + 현재위치 + 이름영역크기, 4);
-        if (일치 && 판번호 == 1) return 1;
+        uint32_t Weergawe = 0;
+        if (일치) memcpy(&Weergawe, data_plaas + 현재위치 + 이름영역크기, 4);
+        if (일치 && Weergawe == 1) return 1;
         현재위치 += 이름영역크기 + 설명크기;
     }
     return 0;
@@ -179,7 +179,7 @@ static int 실행파일검사(const unsigned char *data, size_t Grootte, int 리
     실행파일머리 실행머리; memcpy(&실행머리, data, sizeof(실행머리));
     if (실행머리.형식식별[0] != 127 || 실행머리.형식식별[1] != 'E' || 실행머리.형식식별[2] != 'L' || 실행머리.형식식별[3] != 'F' ||
         실행머리.형식식별[4] != 2 || 실행머리.형식식별[5] != 1 || 실행머리.형식식별[6] != 1 || (실행머리.형식식별[7] != 0 && (!리눅스방식 || 실행머리.형식식별[7] != 3)) ||
-        실행머리.TYPE_kategorie != 2 || 실행머리.masjien_TYPE != 183 || 실행머리.판번호 != 1 || 실행머리.konfigurasie_Agtergrond_intelligente_oordragdiens || 실행머리.실행머리크기 != sizeof(실행머리) ||
+        실행머리.TYPE_kategorie != 2 || 실행머리.masjien_TYPE != 183 || 실행머리.Weergawe != 1 || 실행머리.konfigurasie_Agtergrond_intelligente_oordragdiens || 실행머리.실행머리크기 != sizeof(실행머리) ||
         실행머리.program_Loopkop_inskrywing_verstel != sizeof(실행파일구획) || !실행머리.program_Loopkop_COUNT || 실행머리.program_Loopkop_COUNT > 16 ||
         실행머리.program_Loopkop_OFFSET < sizeof(실행머리) || !포함된범위(실행머리.program_Loopkop_OFFSET, (uint64_t)실행머리.program_Loopkop_COUNT * sizeof(실행파일구획), Grootte)) return 사용자실행파일오류;
     uint8_t 사용량[(gebruiker_foto_beëindig - gebruiker_BASE) / bladsygrootte] = {0};
@@ -248,9 +248,9 @@ static int 주소출력검사(uintptr_t 가리킴값, uintptr_t lengte_wyser, pk
     if (*수용량 && !사용자범위(가리킴값, *수용량, 1)) return -14;
     return 0;
 }
-static void 주소출력(uintptr_t 가리킴값, uintptr_t lengte_wyser, pk_socklen_t 수용량, int adres, int 접속번호) {
+static void 주소출력(uintptr_t 가리킴값, uintptr_t lengte_wyser, pk_socklen_t 수용량, int adres, int Poortnommer) {
     struct pk_sockaddr_in VALUE; memset(&VALUE, 0, sizeof(VALUE));
-    VALUE.sin_family = AF_INET; VALUE.sin_port = pk_htons(접속번호); VALUE.sin_addr.s_addr = pk_htonl(adres);
+    VALUE.sin_family = AF_INET; VALUE.sin_port = pk_htons(Poortnommer); VALUE.sin_addr.s_addr = pk_htonl(adres);
     if (수용량) memcpy((void *)가리킴값, &VALUE, 수용량);
     pk_socklen_t lengte_VALUE = sizeof(VALUE); memcpy((void *)lengte_wyser, &lengte_VALUE, sizeof(lengte_VALUE));
 }
@@ -363,7 +363,7 @@ static intptr_t 자체체계호출(gebruiker_raam *lêer_inskrywing) {
         maatreël=(int32_t)보드글자읽기();
         if(maatreël==-4096)return maatreël;
         BEGIN_UITTELLING();return maatreël<0?-11:maatreël;
-    case 17: { // 유한한 협력 wag_VALUE: 통신 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
+    case 17: { // 유한한 협력 wag_VALUE: Kommunikasie 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
         if (첫째값 > 100) return -22;
         uint64_t beëindig_tyd = Klok_VALUE() + FREQUENCY * 첫째값 / 1000;
         do { 통신망살피기(); 파일전송살피기(); __asm__ volatile("yield"); } while (Klok_VALUE() < beëindig_tyd);
@@ -384,7 +384,7 @@ static intptr_t 자체체계호출(gebruiker_raam *lêer_inskrywing) {
     case 21:
         if(karakterkode>127)return -22;if(!사용자범위(SECOND_VALUE,karakterkode*sizeof(uint32_t),0))return -14;
         return 화면글(eienaar_objek,첫째값,(const uint32_t *)SECOND_VALUE,karakterkode);
-    case 22: // 화면 Grootte navraag_VALUE: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // 화면 Grootte navraag_VALUE: 0=breedte, 1=hoogte. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(gebruiker_raam *lêer_inskrywing) {
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(gebruiker_raam *lêer_inskrywing) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(lêer_inskrywing) : 자체체계호출(lêer_inskrywing);
 }
 static void teruggee_kern(gebruiker_raam *lêer_inskrywing, int maatreël) {
@@ -581,3 +581,14 @@ uintptr_t bord_gebruiker_valideer(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].data, 잘못된실행항목들[순번].Grootte) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(bord_gebruiker_lêer) board_user_file __attribute__((alias("bord_gebruiker_lêer")));
+extern __typeof__(bord_gebruiker_ry) board_user_run __attribute__((alias("bord_gebruiker_ry")));
+extern __typeof__(bord_gebruiker_valideer) board_user_validate __attribute__((alias("bord_gebruiker_valideer")));
+extern __typeof__(bord_gebruikersbeheer) board_user_control __attribute__((alias("bord_gebruikersbeheer")));
+extern __typeof__(gebruiker_uitsondering) user_exception __attribute__((alias("gebruiker_uitsondering")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

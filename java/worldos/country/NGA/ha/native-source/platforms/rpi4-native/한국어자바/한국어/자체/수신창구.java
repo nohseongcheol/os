@@ -20,8 +20,8 @@ public final class 수신창구 {
         catch (RuntimeException Kuskure) { throw 예외변환.gudanar_Umarni(Kuskure); }
     }
     public int lambar_kafa() { return 표준창구.getLocalPort(); }
-    public void 대기시간(int 밀리초) throws I_O_banbanchi {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void 대기시간(int millisakan) throws I_O_banbanchi {
+        try { 표준창구.setSoTimeout(millisakan);
         } catch (java.io.IOException Kuskure) { throw 예외변환.I_O(Kuskure); }
         catch (RuntimeException Kuskure) { throw 예외변환.gudanar_Umarni(Kuskure); }
     }

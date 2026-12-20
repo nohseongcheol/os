@@ -11,7 +11,7 @@ public final class ئۇلىنىش {
         } catch (java.io.IOException خاتالىق) { throw 예외변환.입출력(خاتالىق); }
         catch (RuntimeException خاتالىق) { throw 예외변환.ئىجرا_قىلىش_بۇيرۇق(خاتالىق); }
     }
-    public 입력흐름 입력() throws 입출력예외 {
+    public 입력흐름 كىرگۈز() throws 입출력예외 {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException خاتالىق) { throw 예외변환.입출력(خاتالىق); }
         catch (RuntimeException خاتالىق) { throw 예외변환.ئىجرا_قىلىش_بۇيرۇق(خاتالىق); }
@@ -21,8 +21,8 @@ public final class ئۇلىنىش {
         } catch (java.io.IOException خاتالىق) { throw 예외변환.입출력(خاتالىق); }
         catch (RuntimeException خاتالىق) { throw 예외변환.ئىجرا_قىلىش_بۇيرۇق(خاتالىق); }
     }
-    public void ۋاقىت_ئاشتى(int 밀리초) throws 입출력예외 {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void ۋاقىت_ئاشتى(int مىللى_سېكۇنت) throws 입출력예외 {
+        try { 표준연결.setSoTimeout(مىللى_سېكۇنت);
         } catch (java.io.IOException خاتالىق) { throw 예외변환.입출력(خاتالىق); }
         catch (RuntimeException خاتالىق) { throw 예외변환.ئىجرا_قىلىش_بۇيرۇق(خاتالىق); }
     }

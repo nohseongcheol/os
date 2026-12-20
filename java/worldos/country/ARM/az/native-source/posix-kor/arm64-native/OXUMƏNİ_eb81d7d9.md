@@ -23,6 +23,6 @@ Dəstək_VALUE: `açmaq_fayl`, `파일자료읽기`, `yazmaq_fayl_verilənlər`,
 lwIP TCP/UDP와 QEMU UART SLIP 연결을 사용한다. faktiki_verilənlər Pi 4 GENET 드라이버는 미지원이다.
 소켓도 faktiki_verilənlər FUNCTION_VALUE `bağlamaq_fayl`로 닫는다.
 
-[사용법·구조·한계](../../platforms/rpi4-native/README.md), [istifadəçi ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ FAYL 예제](../../platforms/rpi4-native/istifadəçi/파일예제.cpp), [UDP 루프백 예제](../../platforms/rpi4-native/istifadəçi/통신예제.cpp), [기존 nüvə_VALUE 내부 호출 시험](../../platforms/rpi4-native/시험/fayl_Zənglər.cpp)을 참고한다.
+[사용법·구조·한계](../../platforms/rpi4-native/README.md), [istifadəçi ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ FAYL illüstrasiya](../../platforms/rpi4-native/istifadəçi/파일예제.cpp), [UDP 루프백 illüstrasiya](../../platforms/rpi4-native/istifadəçi/통신예제.cpp), [기존 nüvə_VALUE 내부 호출 시험](../../platforms/rpi4-native/시험/fayl_Zənglər.cpp)을 참고한다.
 
-C11/C++11의 한글 identifikator_VALUE·헤더 사용, SDK qurmaq_sistem, ELF 업로드·icra_etmək_əmr, XƏTA/부분 giriş_çıxış 처리는 [한글 개발 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 통신 예제](../../platforms/rpi4-native/예제/한글코딩/axın_VALUE.c)도 제공한다.
+C11/C++11의 한글 identifikator_VALUE·헤더 사용, SDK qurmaq_sistem, ELF 업로드·icra_etmək_əmr, XƏTA/부분 giriş_çıxış 처리는 [한글 inkişaf 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 통신 illüstrasiya](../../platforms/rpi4-native/illüstrasiya/한글코딩/axın_VALUE.c)도 제공한다.

@@ -38,5 +38,277 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Pagkay_o",
+      "오류": "Sala_Eror",
+      "이름": "Ngalan",
+      "크기": "Kadakuon",
+      "파일": "Tangkas",
+      "도구": "Mga_Galamiton",
+      "취소": "Kanselahon",
+      "파일명": "Ngalan_sang_file",
+      "값": "Balor",
+      "기계": "makina",
+      "기호": "timaan",
+      "둘": "duha",
+      "설명": "Paglaragway",
+      "암호": "Kontrasenyas",
+      "언어": "Lenggwahe",
+      "오른쪽": "tuô",
+      "왼쪽": "wala",
+      "접두": "Prefix",
+      "판번호": "Bersion",
+      "하나": "isa",
+      "가운데": "gintung_an",
+      "결과": "hinimulatan",
+      "나라": "distrito",
+      "내용": "sulud",
+      "높이": "taas",
+      "다섯째": "ikalimá",
+      "둘째": "ikaduhá",
+      "색": "duag",
+      "성공": "kadalag_an",
+      "예제": "ehemplo",
+      "후보": "pililion",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_Lenggwahe"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "gintung-an",
+      "plm/31737684/hil-000"
+    ],
+    "값": [
+      "Balor",
+      "mw/redirect-value"
+    ],
+    "결과": [
+      "hinimulatan",
+      "plm/31705364/hil-000"
+    ],
+    "기계": [
+      "makina",
+      "wikt/machine"
+    ],
+    "기호": [
+      "timaan",
+      "wikt/symbol"
+    ],
+    "나라": [
+      "distrito",
+      "plm/31737765/hil-000",
+      {
+        "entry_language_code": "hil",
+        "form": "distrito",
+        "language": "es",
+        "relation": "borrowed"
+      }
+    ],
+    "내용": [
+      "sulud",
+      "wikt-native/Hiligaynon"
+    ],
+    "높이": [
+      "taas",
+      "wikt-native/Hiligaynon",
+      {
+        "entry_language": "Hiligaynon",
+        "form": "*atas",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ],
+    "다섯째": [
+      "ikalimá",
+      "number-tables/hiligaynon.htm"
+    ],
+    "도구": [
+      "Mga Galamiton",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "duha",
+      "wikt/two"
+    ],
+    "둘째": [
+      "ikaduhá",
+      "number-tables/hiligaynon.htm"
+    ],
+    "색": [
+      "duag",
+      "wikt-native/Hiligaynon"
+    ],
+    "설명": [
+      "Paglaragway",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "kadalag-an",
+      "wikt-native/Hiligaynon"
+    ],
+    "암호": [
+      "Kontrasenyas",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Lenggwahe",
+      "mw/pagelang-language"
+    ],
+    "예제": [
+      "ehemplo",
+      "wikt-native/Hiligaynon",
+      {
+        "entry_language": "Hiligaynon",
+        "form": "ejemplo",
+        "language": "es",
+        "relation": "borrowed"
+      }
+    ],
+    "오른쪽": [
+      "tuô",
+      "wikt/right"
+    ],
+    "왼쪽": [
+      "wala",
+      "wikt/left"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "Prefix",
+      "mw/interwiki-prefix-label"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Ngalan sang file",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "Bersion",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "isa",
+      "wikt/one",
+      {
+        "entry_language": "Hiligaynon",
+        "form": "*isa",
+        "language": "phi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "후보": [
+      "pililion",
+      "plm/31742652/hil-000"
+    ]
+  },
+  "dictionary_sources": {
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "wikt/symbol": {
+      "url": "https://en.wiktionary.org/wiki/symbol#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Hiligaynon/sulud": {
+      "url": "https://en.wiktionary.org/wiki/sulud#Hiligaynon",
+      "language": "hil"
+    },
+    "wikt-native/Hiligaynon/taas": {
+      "url": "https://en.wiktionary.org/wiki/taas#Hiligaynon",
+      "language": "hil"
+    },
+    "number-tables/hiligaynon.htm": {
+      "language": "Hiligaynon",
+      "sha256": "031dd628aea9a830aad0b481147722addb46dfddc8bcd63e43309950333661ab",
+      "url": "https://www.omniglot.com/language/numbers/hiligaynon.htm"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Hiligaynon/duag": {
+      "url": "https://en.wiktionary.org/wiki/duag#Hiligaynon",
+      "language": "hil"
+    },
+    "wikt-native/Hiligaynon/kadalag-an": {
+      "url": "https://en.wiktionary.org/wiki/kadalag-an#Hiligaynon",
+      "language": "hil"
+    },
+    "wikt-native/Hiligaynon/ehemplo": {
+      "url": "https://en.wiktionary.org/wiki/ehemplo#Hiligaynon",
+      "language": "hil"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_Lenggwahe",
+      "subject_role": "언어",
+      "attestation": [
+        "Lenggwahe",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

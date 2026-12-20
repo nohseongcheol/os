@@ -5,32 +5,32 @@ public final class 체계도구 {
     static boolean 같음(int 번호, String 말) { return 명령해석기.같음(번호, 말); }
     static int 개수() { return 명령해석기.토큰수; }
     static void 실패(String 안내) { 명령해석기.결과=2; 단말.쓰기(안내); 단말.문자(10); }
-    static void 오류(int 값) { 명령해석기.오류(값); }
-    static void 수항목(String 이름, int 값) { 단말.쓰기(이름); 단말.수(값); 단말.문자(10); }
+    static void Самынь(int Значени) { 명령해석기.Самынь(Значени); }
+    static void 수항목(String Лӹм, int Значени) { 단말.쓰기(Лӹм); 단말.수(Значени); 단말.문자(10); }
     static int 숫자(int 번호, int 한도) {
         if (번호>=개수() || 명령해석기.길이[번호]==0) return -1;
-        int 값=0;
+        int Значени=0;
         for (int 순번=0; 순번<명령해석기.길이[번호]; 순번++) {
             int 글자=명령해석기.토큰[명령해석기.시작점[번호]+순번]-'0';
-            if (글자<0 || 글자>9 || 값>(한도-글자)/10) return -1;
-            값=값*10+글자;
+            if (글자<0 || 글자>9 || Значени>(한도-글자)/10) return -1;
+            Значени=Значени*10+글자;
         }
-        return 값<=한도?값:-1;
+        return Значени<=한도?Значени:-1;
     }
     static boolean 주소읽기(int 번호) {
         if (번호>=개수()) return false;
-        int 값=0, 덩이=0, 숫자수=0, 점수=0;
+        int Значени=0, 덩이=0, 숫자수=0, 점수=0;
         for (int 순번=0; 순번<명령해석기.길이[번호]; 순번++) {
             int 글자=명령해석기.토큰[명령해석기.시작점[번호]+순번];
-            if (글자=='.') { if (숫자수==0 || ++점수>3) return false; 값=(값<<8)|덩이; 덩이=숫자수=0; }
+            if (글자=='.') { if (숫자수==0 || ++점수>3) return false; Значени=(Значени<<8)|덩이; 덩이=숫자수=0; }
             else { if (글자<'0' || 글자>'9' || ++숫자수>3) return false; 덩이=덩이*10+글자-'0'; if(덩이>255)return false; }
         }
         if (점수!=3 || 숫자수==0) return false;
-        주소값=(값<<8)|덩이; return true;
+        주소값=(Значени<<8)|덩이; return true;
     }
-    static void 주소쓰기(int 값) {
-        단말.수((값>>>24)&255); 단말.문자('.'); 단말.수((값>>>16)&255); 단말.문자('.');
-        단말.수((값>>>8)&255); 단말.문자('.'); 단말.수(값&255);
+    static void 주소쓰기(int Значени) {
+        단말.수((Значени>>>24)&255); 단말.문자('.'); 단말.수((Значени>>>16)&255); 단말.문자('.');
+        단말.수((Значени>>>8)&255); 단말.문자('.'); 단말.수(Значени&255);
     }
     static void 망보기() {
         단말.쓰기(보드.망상태(20,0)!=0?"en0: ":"sl0: "); 단말.쓰기(보드.망상태(3,0)!=0?"UP":"DOWN");
@@ -47,7 +47,7 @@ public final class 체계도구 {
         if(!주소읽기(시작+1)){실패("Invalid IPv4 netmask");return;} int 가림=주소값;
         if(!주소읽기(시작+2)){실패("Invalid IPv4 gateway");return;}
         int 결과=보드.망설정(0,주소,가림,주소값);
-        if(결과<0) { 오류(결과); if(결과==-16)단말.쓰기("Close sockets and stop ftpd before changing address.\n"); }
+        if(결과<0) { Самынь(결과); if(결과==-16)단말.쓰기("Close sockets and stop ftpd before changing address.\n"); }
         else { 단말.쓰기("IPv4 configuration applied (until reboot)\n"); 망보기(); }
     }
     static void 망명령(boolean 아이피) {
@@ -92,22 +92,22 @@ public final class 체계도구 {
         if(대상<0 || !주소읽기(대상)){실패("ping: an IPv4 address is required (DNS is not configured)");return;}
         int 주소=주소값, 보낸수=0, 받은수=0, 누적=0, 최솟값=100000, 최댓값=0;
         단말.쓰기("PING ");주소쓰기(주소);단말.쓰기(" 32 ICMP bytes\n");
-        boolean 계속=true;
-        for(int 순서=1;순서<=횟수 && 계속;순서++) {
+        boolean Пакыла_ӹштӓш=true;
+        for(int 순서=1;순서<=횟수 && Пакыла_ӹштӓш;순서++) {
             int 처리값=보드.응답보내기(주소,순서);
-            if(처리값<0){오류(처리값);break;}보낸수++;
+            if(처리값<0){Самынь(처리값);break;}보낸수++;
             int 시작=보드.밀리초();
-            while(보드.응답읽기(0)==-11 && 보드.밀리초()-시작<제한)if(!기다림(1)){계속=false;break;}
-            if(!계속)break;
+            while(보드.응답읽기(0)==-11 && 보드.밀리초()-시작<제한)if(!기다림(1)){Пакыла_ӹштӓш=false;break;}
+            if(!Пакыла_ӹштӓш)break;
             if(보드.응답읽기(0)==0){
                 int 시간=보드.응답읽기(1);받은수++;누적+=시간;if(시간<최솟값)최솟값=시간;if(시간>최댓값)최댓값=시간;
                 단말.쓰기("32 bytes from ");주소쓰기(주소);단말.쓰기(" seq=");단말.수(순서);단말.쓰기(" ttl=");단말.수(보드.응답읽기(2));단말.쓰기(" time=");단말.수(시간);단말.쓰기(" ms\n");
             }else{단말.쓰기("Request timeout seq=");단말.수(순서);단말.문자(10);}
-            if(순서<횟수)계속=기다림(200);
+            if(순서<횟수)Пакыла_ӹштӓш=기다림(200);
         }
         단말.수(보낸수);단말.쓰기(" transmitted, ");단말.수(받은수);단말.쓰기(" received, ");단말.수(보낸수==0?100:(보낸수-받은수)*100/보낸수);단말.쓰기("% packet loss\n");
         if(받은수>0){단말.쓰기("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/받은수);단말.문자('/');단말.수(최댓값);단말.쓰기(" ms\n");}
-        명령해석기.결과=계속?(받은수==0?1:0):130;
+        명령해석기.결과=Пакыла_ӹштӓш?(받은수==0?1:0):130;
     }
     static void 가동보기() { 단말.쓰기("up ");단말.수(보드.밀리초()/1000);단말.쓰기(" seconds\n"); }
     static void 기억보기() {
@@ -151,9 +151,9 @@ public final class 체계도구 {
         if(번호==0)return "ipconfig";if(번호==1)return "ip";if(번호==2)return "ping";if(번호==3)return "route";if(번호==4)return "netstat";
         if(번호==5)return "ps";if(번호==6)return "top";if(번호==7)return "free";if(번호==8)return "df";if(번호==9)return "uptime";if(번호==10)return "poweroff";return "help";
     }
-    static void 도움말() {
+    static void Палшык() {
         단말.쓰기("--- Network / system commands ---\n");
-        for(int 번호=0;번호<12;번호++){단말.쓰기(표준말(번호));단말.쓰기(" / ");단말.쓰기(관리명령.말(번호));단말.쓰기(" : ");단말.쓰기(관리명령.설명(번호));단말.문자(10);}
+        for(int 번호=0;번호<12;번호++){단말.쓰기(표준말(번호));단말.쓰기(" / ");단말.쓰기(관리명령.말(번호));단말.쓰기(" : ");단말.쓰기(관리명령.Сирен_анжыктымаш(번호));단말.문자(10);}
         단말.쓰기("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.쓰기("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.쓰기("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");
@@ -163,7 +163,7 @@ public final class 체계도구 {
         for(int 번호=0;번호<12;번호++)if(같음(0,표준말(번호)) || 같음(0,관리명령.말(번호)))명령=번호;
         if(같음(0,"ifconfig"))명령=0;if(같음(0,"ss"))명령=4;
         if(명령<0)return false;
-        if(명령==11){if(같음(1,"net") || 같음(1,"system"))도움말();else if(같음(1,"ko") || 같음(1,"input"))명령해석기.한글도움말();else 명령해석기.도움말();return true;}
+        if(명령==11){if(같음(1,"net") || 같음(1,"system"))Палшык();else if(같음(1,"ko") || 같음(1,"input"))명령해석기.한글도움말();else 명령해석기.Палшык();return true;}
         if(명령==0 || 명령==1)망명령(명령==1);
         else if(명령==2)응답시험();
         else if(명령==6)현황보기();

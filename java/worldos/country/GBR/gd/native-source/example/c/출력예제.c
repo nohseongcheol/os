@@ -1,2 +1,2 @@
 #include "예제규약.h"
-int main(void) { return 출력("C 출력: gd 😀\n"); }
+int main(void) { return às_chur("C às_chur: gd 😀\n"); }

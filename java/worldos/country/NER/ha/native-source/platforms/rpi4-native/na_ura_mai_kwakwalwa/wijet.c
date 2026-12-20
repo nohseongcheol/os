@@ -74,3 +74,11 @@ int 화면호출(int mamallaki_abu,unsigned Aiki,int mai_ganewa_Daraja,int 첫�
     if(이전표시||표시됨(mamallaki_abu,너비값))보드터미널(3);return 0;
 }
 int 화면글(int mamallaki_abu,int mai_ganewa_Daraja,const uint32_t *Tarin_bayani,unsigned 개수){wijet_Matsayi *너비값=Dan_gutsuren_bayani_Daraja(mamallaki_abu,mai_ganewa_Daraja);if(!너비값)return -9;if(개수>127)return -22;for(unsigned 순번=0;순번<개수;순번++){unsigned Harafi_Juyar_da_bayanai_zuwa_lamba=Tarin_bayani[순번];if(Harafi_Juyar_da_bayanai_zuwa_lamba>0x10ffff||(Harafi_Juyar_da_bayanai_zuwa_lamba>=0xd800&&Harafi_Juyar_da_bayanai_zuwa_lamba<=0xdfff))return -22;}for(unsigned 순번=0;순번<개수;순번++)너비값->SMS[순번]=Tarin_bayani[순번];너비값->Tsawo_Daraja=개수;if(표시됨(mamallaki_abu,너비값))보드터미널(3);return 0;}
+
+extern __typeof__(화면가리킴) gui_pointer __attribute__((alias("화면가리킴")));
+extern __typeof__(화면글) gui_text __attribute__((alias("화면글")));
+extern __typeof__(화면누름) gui_key __attribute__((alias("화면누름")));
+extern __typeof__(화면다시그림) gui_redraw __attribute__((alias("화면다시그림")));
+extern __typeof__(화면보임) gui_visible __attribute__((alias("화면보임")));
+extern __typeof__(화면초기화) gui_reset __attribute__((alias("화면초기화")));
+extern __typeof__(화면호출) gui_call __attribute__((alias("화면호출")));

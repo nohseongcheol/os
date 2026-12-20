@@ -6,10 +6,10 @@ final class CONVERT_uitsondering {
     private CONVERT_uitsondering() {}
     public static I_O_uitsondering I_O(java.io.IOException Fout) {
         if (Fout instanceof I_O_uitsondering) return (I_O_uitsondering)Fout;
-        if (Fout instanceof java.net.SocketTimeoutException) return new wag_UITTELLING_uitsondering("통신 대기시간을 넘었습니다.");
-        if (Fout instanceof java.net.UnknownHostException) return new adres_LOOKUP_uitsondering("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
-        if (Fout instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 kolom_VALUE 수 없습니다.");
-        if (Fout instanceof java.net.SocketException) return new 통신예외("통신 Koppel 작업 faling_VALUE: " + Fout.getMessage());
+        if (Fout instanceof java.net.SocketTimeoutException) return new wag_UITTELLING_uitsondering("Kommunikasie 대기시간을 넘었습니다.");
+        if (Fout instanceof java.net.UnknownHostException) return new adres_LOOKUP_uitsondering("주소를 확인할 aantal 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
+        if (Fout instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 kolom_VALUE aantal 없습니다.");
+        if (Fout instanceof java.net.SocketException) return new 통신예외("Kommunikasie Koppel 작업 faling_VALUE: " + Fout.getMessage());
         return new I_O_uitsondering("I_O 작업 faling_VALUE: " + Fout.getMessage());
     }
     public static RuntimeException uitvoer_bevel(RuntimeException Fout) {

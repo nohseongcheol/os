@@ -20,8 +20,8 @@ public final class 수신창구 {
         catch (RuntimeException errorea) { throw BIHURTU_salbuespen.exekutatu_komando(errorea); }
     }
     public int ataka_zenbaki() { return 표준창구.getLocalPort(); }
-    public void DENBORA_MUGA(int 밀리초) throws S_I_salbuespen {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void DENBORA_MUGA(int milisegundo) throws S_I_salbuespen {
+        try { 표준창구.setSoTimeout(milisegundo);
         } catch (java.io.IOException errorea) { throw BIHURTU_salbuespen.S_I(errorea); }
         catch (RuntimeException errorea) { throw BIHURTU_salbuespen.exekutatu_komando(errorea); }
     }

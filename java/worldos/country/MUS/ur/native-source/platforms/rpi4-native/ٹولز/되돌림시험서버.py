@@ -16,9 +16,9 @@ class 되돌림시험서버:
                 with رابطہ_e05f319b:
                     رابطہ_e05f319b.settimeout(5); کوائف = bytearray()
                     while b'\n' not in کوائف:
-                        조각 = رابطہ_e05f319b.recv(512)
-                        if not 조각: raise RuntimeError('TCP EOF before request')
-                        کوائف.extend(조각)
+                        پارچہ = رابطہ_e05f319b.recv(512)
+                        if not پارچہ: raise RuntimeError('TCP EOF before request')
+                        کوائف.extend(پارچہ)
                     자신.수신됨['tcp'] = bytes(کوائف); رابطہ_e05f319b.sendall(کوائف)
             except Exception as 보조항목: 자신.오류들.append(str(보조항목))
         def 전문제어():

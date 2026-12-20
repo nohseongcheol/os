@@ -11,3 +11,5 @@ int istifadəçi_Başla(int 전달값) {
 }
 void *memset(void *verilənlər_yerinə_qoymaq, int VALUE, size_t daxiletmə_COUNT) { unsigned char *təyinat_verilənlər = verilənlər_yerinə_qoymaq; while (daxiletmə_COUNT--) *təyinat_verilənlər++ = VALUE; return verilənlər_yerinə_qoymaq; }
 void *memcpy(void *təyinat_verilənlər, const void *sətir_verilənlər, size_t daxiletmə_COUNT) { unsigned char *첫째값 = təyinat_verilənlər; const unsigned char *SECOND_VALUE = sətir_verilənlər; while (daxiletmə_COUNT--) *첫째값++ = *SECOND_VALUE++; return təyinat_verilənlər; }
+
+extern __typeof__(istifadəçi_Başla) user_start __attribute__((alias("istifadəçi_Başla")));

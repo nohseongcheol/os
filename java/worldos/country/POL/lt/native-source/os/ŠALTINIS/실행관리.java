@@ -8,8 +8,8 @@ public final class 실행관리 {
     static int argumentas_COUNT = 0;
     static int[] argumentas_ADDRESS = new int[16];
 
-    static boolean klipas(int ADDRESS, int 길이) {
-        return ADDRESS >= Start_naudotojas_programa && ADDRESS < naudotojas_baigti_pokalbį && 길이 >= 0 && 길이 <= naudotojas_baigti_pokalbį - ADDRESS;
+    static boolean klipas(int ADDRESS, int ilgis) {
+        return ADDRESS >= Start_naudotojas_programa && ADDRESS < naudotojas_baigti_pokalbį && ilgis >= 0 && ilgis <= naudotojas_baigti_pokalbį - ADDRESS;
     }
 
     static int numeris(int ADDRESS) { return atmintis_sritis.analizuoti_sintaksę_sveikasis_skaičius(ADDRESS); }
@@ -35,27 +35,27 @@ public final class 실행관리 {
         }
     }
 
-    static int FIND_įrašas(int[] 입력, int Paleisti, int 길이) {
-        if (길이 <= 0 || 길이 >= 16) return 0;
+    static int FIND_įrašas(int[] Įvesti, int Paleisti, int ilgis) {
+        if (ilgis <= 0 || ilgis >= 16) return 0;
         for (int INDEX = 0; INDEX < Grupė_COUNT(); INDEX++) {
             int įrašas_VALUE = įrenginys_VALUE.실행묶음() + 8 + INDEX * 24;
-            boolean 같음 = įrenginys_VALUE.기억읽기(įrašas_VALUE + 길이) == 0;
-            for (int simbolis_VALUE_068c2631 = 0; simbolis_VALUE_068c2631 < 길이; simbolis_VALUE_068c2631++)
-                if (입력[Paleisti + simbolis_VALUE_068c2631] != įrenginys_VALUE.기억읽기(įrašas_VALUE + simbolis_VALUE_068c2631)) 같음 = false;
+            boolean 같음 = įrenginys_VALUE.기억읽기(įrašas_VALUE + ilgis) == 0;
+            for (int simbolis_VALUE_068c2631 = 0; simbolis_VALUE_068c2631 < ilgis; simbolis_VALUE_068c2631++)
+                if (Įvesti[Paleisti + simbolis_VALUE_068c2631] != įrenginys_VALUE.기억읽기(įrašas_VALUE + simbolis_VALUE_068c2631)) 같음 = false;
             if (같음) return įrašas_VALUE;
         }
         return 0;
     }
 
-    static int tikrinti(int Failas, int 길이) {
-        if (길이 < 52 || numeris(Failas) != 0x464c457f || įrenginys_VALUE.기억읽기(Failas + 4) != 1
+    static int tikrinti(int Failas, int ilgis) {
+        if (ilgis < 52 || numeris(Failas) != 0x464c457f || įrenginys_VALUE.기억읽기(Failas + 4) != 1
             || įrenginys_VALUE.기억읽기(Failas + 5) != 1 || įrenginys_VALUE.기억읽기(Failas + 6) != 1
             || 짧은수(Failas + 16) != 2 || 짧은수(Failas + 18) != 3 || numeris(Failas + 20) != 1
             || 짧은수(Failas + 40) != 52 || 짧은수(Failas + 42) != 32) return -8;
         int įrašas_p_VALUE = numeris(Failas + 24);
         int lentelė_padėtis = numeris(Failas + 28);
         int prekė_COUNT = 짧은수(Failas + 44);
-        if (prekė_COUNT == 0 || prekė_COUNT > 16 || lentelė_padėtis < 52 || lentelė_padėtis > 길이 - prekė_COUNT * 32) return -8;
+        if (prekė_COUNT == 0 || prekė_COUNT > 16 || lentelė_padėtis < 52 || lentelė_padėtis > ilgis - prekė_COUNT * 32) return -8;
         boolean 실행가능 = false;
         for (int INDEX = 0; INDEX < prekė_COUNT; INDEX++) {
             int LOOKUP_lentelė = Failas + lentelė_padėtis + INDEX * 32;
@@ -65,7 +65,7 @@ public final class 실행관리 {
             int Pozicija = numeris(LOOKUP_lentelė + 4), ADDRESS = numeris(LOOKUP_lentelė + 8), failo_dydis = numeris(LOOKUP_lentelė + 16), atmintis_dydis = numeris(LOOKUP_lentelė + 20);
             int lygiuoti_VALUE = numeris(LOOKUP_lentelė + 28);
             if (ADDRESS < Start_naudotojas_programa || ADDRESS >= IMAGE_baigti_pokalbį_ADDRESS || atmintis_dydis < 0 || atmintis_dydis > IMAGE_baigti_pokalbį_ADDRESS - ADDRESS
-                || failo_dydis < 0 || failo_dydis > atmintis_dydis || Pozicija < 0 || (failo_dydis > 0 && Pozicija > 길이 - failo_dydis)
+                || failo_dydis < 0 || failo_dydis > atmintis_dydis || Pozicija < 0 || (failo_dydis > 0 && Pozicija > ilgis - failo_dydis)
                 || (lygiuoti_VALUE != 0 && (lygiuoti_VALUE < 0 || (lygiuoti_VALUE & (lygiuoti_VALUE - 1)) != 0
                     || ((ADDRESS - Pozicija) & (lygiuoti_VALUE - 1)) != 0))) return -8;
             for (int priekinis_VALUE = 0; priekinis_VALUE < INDEX; priekinis_VALUE++) {
@@ -78,11 +78,11 @@ public final class 실행관리 {
         return 실행가능 ? įrašas_p_VALUE : -8;
     }
 
-    static int Vykdyti_komanda(int[] 입력, int Paleisti, int 길이) {
-        while (Paleisti < 길이 && 입력[Paleisti] == ' ') Paleisti++;
+    static int Vykdyti_komanda(int[] Įvesti, int Paleisti, int ilgis) {
+        while (Paleisti < ilgis && Įvesti[Paleisti] == ' ') Paleisti++;
         int 끝 = Paleisti;
-        while (끝 < 길이 && 입력[끝] != ' ') 끝++;
-        int įrašas_VALUE = FIND_įrašas(입력, Paleisti, 끝 - Paleisti);
+        while (끝 < ilgis && Įvesti[끝] != ' ') 끝++;
+        int įrašas_VALUE = FIND_įrašas(Įvesti, Paleisti, 끝 - Paleisti);
         if (įrašas_VALUE == 0) return -2;
         int Pozicija = numeris(įrašas_VALUE + 16), Dydis = numeris(įrašas_VALUE + 20);
         if (Pozicija < 8 + Grupė_COUNT() * 24 || Dydis < 52 || Pozicija > įrenginys_VALUE.실행묶음크기() - Dydis) return -8;
@@ -99,15 +99,15 @@ public final class 실행관리 {
         }
         argumentas_COUNT = 0;
         int Store_VALUE = argumentas_Start;
-        while (끝 < 길이) {
-            while (끝 < 길이 && 입력[끝] == ' ') 끝++;
-            if (끝 == 길이) break;
+        while (끝 < ilgis) {
+            while (끝 < ilgis && Įvesti[끝] == ' ') 끝++;
+            if (끝 == ilgis) break;
             if (argumentas_COUNT == argumentas_ADDRESS.length) return -22;
             Paleisti = 끝;
-            while (끝 < 길이 && 입력[끝] != ' ') 끝++;
+            while (끝 < ilgis && Įvesti[끝] != ' ') 끝++;
             argumentas_ADDRESS[argumentas_COUNT++] = Store_VALUE;
             rašymas_numeris(Store_VALUE, 끝 - Paleisti);
-            for (int simbolis_VALUE_068c2631 = Paleisti; simbolis_VALUE_068c2631 < 끝; simbolis_VALUE_068c2631++) rašymas_numeris(Store_VALUE + 4 + (simbolis_VALUE_068c2631 - Paleisti) * 4, 입력[simbolis_VALUE_068c2631]);
+            for (int simbolis_VALUE_068c2631 = Paleisti; simbolis_VALUE_068c2631 < 끝; simbolis_VALUE_068c2631++) rašymas_numeris(Store_VALUE + 4 + (simbolis_VALUE_068c2631 - Paleisti) * 4, Įvesti[simbolis_VALUE_068c2631]);
             Store_VALUE += 4 + (끝 - Paleisti) * 4;
         }
         tinklas_eilė.CLEAN_Procesas();

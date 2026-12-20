@@ -153,10 +153,10 @@ class कनॅक्ट_डॅस्कटॉप:
                             if लिपिल्लें_मोल:क्लायंट.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             क्लायंट.sendall(bytes([वर्ग_मोल])+머리)
                             for _ in range(प्रवेश_COUNT):
-                                사각형=EXACT_मोल(सर्वर_मोल,12);가로,उबें_स्थिती,폭,높이,एनकोडिंग_मोल=struct.unpack('>HHHHi',사각형)
+                                사각형=EXACT_मोल(सर्वर_मोल,12);가로,उबें_स्थिती,폭,उंचाय,एनकोडिंग_मोल=struct.unpack('>HHHHi',사각형)
                                 if एनकोडिंग_मोल!=0:raise ValueError('unexpected framebuffer encoding: '+str(एनकोडिंग_मोल))
                                 क्लायंट.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                남음=폭*उंचाय*화소바이트
                                 while 남음:
                                     डेटा=EXACT_मोल(सर्वर_मोल,min(남음,65536));क्लायंट.sendall(डेटा);남음-=len(डेटा)
                         elif वर्ग_मोल==1:

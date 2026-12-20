@@ -94,3 +94,7 @@ int JAR打開(const char *檔案條目名稱) {
     int 結果=屬性資料(邏輯,已使用容量,&條目分存在判斷);if(結果)return 結果;
     return 條目分存在判斷?0:-8;
 }
+
+extern __typeof__(JAR主操作) jar_main __attribute__((alias("JAR主操作")));
+extern __typeof__(JAR打開) jar_open __attribute__((alias("JAR打開")));
+extern __typeof__(JAR讀取) jar_read __attribute__((alias("JAR讀取")));

@@ -4,7 +4,7 @@ import java.util.ArrayList;
 /** մուտքագրում_Ցուցակ(目錄): 순서가 있는 항목의 모음. 이 판은 տող_արժեք_6ca8363c 목록을 제공한다. */
 public final class մուտքագրում_Ցուցակ {
     private final ArrayList<String> մուտքագրում_արժեք = new ArrayList<String>();
-    public void 더하기(String արժեք) { մուտքագրում_արժեք.add(արժեք); }
+    public void գումարման_նշան(String արժեք) { մուտքագրում_արժեք.add(արժեք); }
     public String Ընթերցում(int կարգ_արժեք) { return մուտքագրում_արժեք.get(կարգ_արժեք); }
     public String փոխարինել_արժեք(int կարգ_արժեք, String արժեք) { return մուտքագրում_արժեք.set(կարգ_արժեք, արժեք); }
     public String 지우기(int կարգ_արժեք) { return մուտքագրում_արժեք.remove(կարգ_արժեք); }

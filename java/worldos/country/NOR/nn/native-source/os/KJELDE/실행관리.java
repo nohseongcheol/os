@@ -35,13 +35,13 @@ public final class 실행관리 {
         }
     }
 
-    static int Søk_oppføring(int[] 입력, int Køyr_2, int lengd_VALUE) {
+    static int Søk_oppføring(int[] Inndata, int Køyr_2, int lengd_VALUE) {
         if (lengd_VALUE <= 0 || lengd_VALUE >= 16) return 0;
         for (int INDEX = 0; INDEX < gruppe_COUNT(); INDEX++) {
             int oppføring_VALUE = mobil_VALUE.실행묶음() + 8 + INDEX * 24;
             boolean 같음 = mobil_VALUE.기억읽기(oppføring_VALUE + lengd_VALUE) == 0;
             for (int teikn_VALUE = 0; teikn_VALUE < lengd_VALUE; teikn_VALUE++)
-                if (입력[Køyr_2 + teikn_VALUE] != mobil_VALUE.기억읽기(oppføring_VALUE + teikn_VALUE)) 같음 = false;
+                if (Inndata[Køyr_2 + teikn_VALUE] != mobil_VALUE.기억읽기(oppføring_VALUE + teikn_VALUE)) 같음 = false;
             if (같음) return oppføring_VALUE;
         }
         return 0;
@@ -78,11 +78,11 @@ public final class 실행관리 {
         return 실행가능 ? oppføring_p_VALUE : -8;
     }
 
-    static int Utfør_kommando(int[] 입력, int Køyr_2, int lengd_VALUE) {
-        while (Køyr_2 < lengd_VALUE && 입력[Køyr_2] == ' ') Køyr_2++;
+    static int Utfør_kommando(int[] Inndata, int Køyr_2, int lengd_VALUE) {
+        while (Køyr_2 < lengd_VALUE && Inndata[Køyr_2] == ' ') Køyr_2++;
         int 끝 = Køyr_2;
-        while (끝 < lengd_VALUE && 입력[끝] != ' ') 끝++;
-        int oppføring_VALUE = Søk_oppføring(입력, Køyr_2, 끝 - Køyr_2);
+        while (끝 < lengd_VALUE && Inndata[끝] != ' ') 끝++;
+        int oppføring_VALUE = Søk_oppføring(Inndata, Køyr_2, 끝 - Køyr_2);
         if (oppføring_VALUE == 0) return -2;
         int Posisjon = 수(oppføring_VALUE + 16), Storleik = 수(oppføring_VALUE + 20);
         if (Posisjon < 8 + gruppe_COUNT() * 24 || Storleik < 52 || Posisjon > mobil_VALUE.실행묶음크기() - Storleik) return -8;
@@ -100,14 +100,14 @@ public final class 실행관리 {
         argument_COUNT = 0;
         int Store_VALUE = argument_START;
         while (끝 < lengd_VALUE) {
-            while (끝 < lengd_VALUE && 입력[끝] == ' ') 끝++;
+            while (끝 < lengd_VALUE && Inndata[끝] == ' ') 끝++;
             if (끝 == lengd_VALUE) break;
             if (argument_COUNT == argument_ADDRESS.length) return -22;
             Køyr_2 = 끝;
-            while (끝 < lengd_VALUE && 입력[끝] != ' ') 끝++;
+            while (끝 < lengd_VALUE && Inndata[끝] != ' ') 끝++;
             argument_ADDRESS[argument_COUNT++] = Store_VALUE;
             수쓰기(Store_VALUE, 끝 - Køyr_2);
-            for (int teikn_VALUE = Køyr_2; teikn_VALUE < 끝; teikn_VALUE++) 수쓰기(Store_VALUE + 4 + (teikn_VALUE - Køyr_2) * 4, 입력[teikn_VALUE]);
+            for (int teikn_VALUE = Køyr_2; teikn_VALUE < 끝; teikn_VALUE++) 수쓰기(Store_VALUE + 4 + (teikn_VALUE - Køyr_2) * 4, Inndata[teikn_VALUE]);
             Store_VALUE += 4 + (끝 - Køyr_2) * 4;
         }
         Nettverk_Stabel.CLEAN_Prosess();

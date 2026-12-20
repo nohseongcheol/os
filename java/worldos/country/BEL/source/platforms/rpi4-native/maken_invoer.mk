@@ -20,12 +20,12 @@ build:
 	$(PYTHON) hulpmiddelen/bouwen.py
 .PHONY: cosl-check cosl-dist test-relink
 cosl-check:
-	$(PYTHON) hulpmiddelen/COSL배포.py check
+	$(PYTHON) hulpmiddelen/COSLDistributie.py check
 cosl-dist: build
 	$(PYTHON) hulpmiddelen/maken_kopie.py --resolution $(RESOLUTION)
 test-relink:
-	$(PYTHON) hulpmiddelen/COSL배포.py bundle
-	$(PYTHON) hulpmiddelen/재연결시험.py
+	$(PYTHON) hulpmiddelen/COSLDistributie.py bundle
+	$(PYTHON) hulpmiddelen/Herverbindingstest.py
 desktop: build
 	$(PYTHON) hulpmiddelen/Uitvoeren_opdracht.py --desktop --resolution $(RESOLUTION) $(ARGS)
 test-shell: build
@@ -39,13 +39,13 @@ test-stream: build
 test-ftp: build
 	$(PYTHON) hulpmiddelen/test_FTP.py
 test-elf: build
-	$(PYTHON) hulpmiddelen/실행파일시험.py
+	$(PYTHON) hulpmiddelen/testELF.py
 test-examples: build
-	$(PYTHON) hulpmiddelen/예제시험.py
+	$(PYTHON) hulpmiddelen/testVoorbeelden.py
 network: build
 	$(PYTHON) hulpmiddelen/Uitvoeren_opdracht.py --network --resolution $(RESOLUTION) $(ARGS)
 test-coding: build
-	$(PYTHON) hulpmiddelen/코딩시험.py
+	$(PYTHON) hulpmiddelen/testProgrammeren.py
 test-desktop: build
 	$(PYTHON) hulpmiddelen/test_pc.py
 run: build
@@ -55,26 +55,26 @@ test-compiler:
 test-jvm: build
 	$(PYTHON) hulpmiddelen/test_JVM.py
 test: build test-compiler
-	$(PYTHON) hulpmiddelen/한글입력시험.py
+	$(PYTHON) hulpmiddelen/testHangulInvoer.py
 	$(PYTHON) hulpmiddelen/test_Shell.py
 	$(PYTHON) hulpmiddelen/test_pc.py
 	$(PYTHON) hulpmiddelen/test_Windows.py
 	$(PYTHON) hulpmiddelen/test_Swing.py
 	$(PYTHON) hulpmiddelen/test_Stream.py
-	$(PYTHON) hulpmiddelen/코딩시험.py
+	$(PYTHON) hulpmiddelen/testProgrammeren.py
 	$(PYTHON) hulpmiddelen/test_JVM.py
-	$(PYTHON) hulpmiddelen/부팅시험.py
+	$(PYTHON) hulpmiddelen/testOpstarten.py
 	$(PYTHON) hulpmiddelen/test_bundel.py
 	$(PYTHON) hulpmiddelen/resolutie_test.py
-	$(PYTHON) hulpmiddelen/창크기시험.py
+	$(PYTHON) hulpmiddelen/testVenstervergroting.py
 image: build
 	$(PYTHON) hulpmiddelen/maken_kopie.py --resolution $(RESOLUTION)
 	$(PYTHON) hulpmiddelen/exporteren_SDK.py
 sdk: build
 	$(PYTHON) hulpmiddelen/exporteren_SDK.py
 
-.PHONY: 모두 bouwen Uitvoeren_opdracht tests communicatie pc_Weergave kopie_WAARDE Development_Kit
-모두: all
+.PHONY: bouwAlles bouwen Uitvoeren_opdracht tests communicatie pc_Weergave kopie_WAARDE Development_Kit
+bouwAlles: all
 bouwen: build
 Uitvoeren_opdracht: run
 tests: test
@@ -85,12 +85,12 @@ Development_Kit: sdk
 
 .PHONY: test-boot test-remmina test-naming
 test-boot: build
-	$(PYTHON) hulpmiddelen/부팅시험.py
+	$(PYTHON) hulpmiddelen/testOpstarten.py
 test-remmina: build
-	$(PYTHON) hulpmiddelen/원격한글시험.py
+	$(PYTHON) hulpmiddelen/testRemmina.py
 test-naming:
-	$(PYTHON) hulpmiddelen/명명검사.py --C_Taal
-	$(PYTHON) hulpmiddelen/직접호출검사.py
+	$(PYTHON) hulpmiddelen/controleerNaamgeving.py --C_Taal
+	$(PYTHON) hulpmiddelen/controleerRechtstreekseAanroepen.py
 	$(PYTHON) hulpmiddelen/bron_beoordeling.py
 
 .PHONY: test-pip
@@ -103,7 +103,7 @@ test-resolution: build
 
 .PHONY: test-resize
 test-resize: build
-	$(PYTHON) hulpmiddelen/창크기시험.py
+	$(PYTHON) hulpmiddelen/testVenstervergroting.py
 
 .PHONY: test-redraw
 test-redraw: build
@@ -115,7 +115,7 @@ test-system: build
 
 .PHONY: test-layers
 test-layers: build
-	$(PYTHON) hulpmiddelen/실행계층점검.py
+	$(PYTHON) hulpmiddelen/Uitvoeringscontroles.py
 
 .PHONY: clean
 clean:

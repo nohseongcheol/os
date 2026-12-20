@@ -1,5 +1,5 @@
 #include "../명명/기계연결이름.h"
-#include "../기계/화면정보.h"
+#include "../mâchina/화면정보.h"
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -29,7 +29,7 @@ int main(void){
     for(int 차례=0;차례<80;차례++){
         터미널가리킴(1,가로+100,세로+15);
         int 새가로=80+(차례*37)%850,새세로=50+(차례*13)%450;
-        보드화소(1900,1050,0x123456); /* 갱신 영역 밖의 사용자 그림 */
+        보드화소(1900,1050,0x123456); /* 갱신 영역 밖의 사용자 disàggn */
         uint64_t 이전=보드그림기록수();clock_t 시작=clock();
         터미널가리킴(1,새가로+100,새세로+15);
         이동시간+=(double)(clock()-시작)/CLOCKS_PER_SEC;
@@ -57,3 +57,6 @@ int main(void){
     printf("PASS: 80 moves, 40 resizes, 4 overlapping windows; %.3f ms/move; %llu framebuffer writes/move\n",이동시간*1000/80,(unsigned long long)(이동기록/80));
     return 0;
 }
+
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

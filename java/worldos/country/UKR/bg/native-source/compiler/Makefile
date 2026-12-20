@@ -1,12 +1,12 @@
 PYTHON ?= python3
 .PHONY: all test openjdk-build-local openjdk-test-local
-all: build/계산
+all: build/изчисление
 
-build/계산: 미리번역.sh $(wildcard 자바도구/*) обща_езикова_среда_Поддръжка.s 리눅스시작.s 예제/계산.java
-	sh 미리번역.sh --target linux --entry 계산.Стартиране -o $@ 예제/계산.java
+build/изчисление: 미리번역.sh $(wildcard 자바도구/*) обща_езикова_среда_Поддръжка.s ВходнаТочкаНаПроцесВLinux.s пример/изчисление.java
+	sh 미리번역.sh --target linux --entry изчисление.Стартиране -o $@ пример/изчисление.java
 
 test: all
-	$(PYTHON) -m unittest discover -s 시험 -p 'test_*.py' -v
+	$(PYTHON) -m unittest discover -s Тестове -p 'test_*.py' -v
 
 openjdk-build-local:
 	$(PYTHON) openjdk_local.py build

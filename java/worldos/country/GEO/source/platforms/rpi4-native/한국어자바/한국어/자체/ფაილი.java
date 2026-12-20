@@ -10,7 +10,7 @@ public final class ფაილი {
         FileInputStream ნაკადი_მნიშვნელობა = new FileInputStream(სახელი);
         try {
             byte[] 임시 = new byte[16384]; int 수 = 0, მნიშვნელობა;
-            while ((მნიშვნელობა = ნაკადი_მნიშვნელობა.read()) != -1) { if (수 == 임시.length) throw new 입출력예외("ფაილი ზომა 제한"); 임시[수++] = (byte)მნიშვნელობა; }
+            while ((მნიშვნელობა = ნაკადი_მნიშვნელობა.read()) != -1) { if (수 == 임시.length) throw new 입출력예외("ფაილი ზომა ზღვარი"); 임시[수++] = (byte)მნიშვნელობა; }
             byte[] გაზომვა = new byte[수]; System.arraycopy(임시, 0, გაზომვა, 0, 수); return გაზომვა;
         } finally { ნაკადი_მნიშვნელობა.close(); }
         } catch (java.io.IOException შეცდომა) { throw 예외변환.შეტანა_გამოტანა(შეცდომა); }

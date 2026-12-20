@@ -26,8 +26,8 @@ def BIND_participant(항목들):
         raise ValueError('RAM file limit: 8 files including the default Hello.java')
     KR = bytearray(struct.pack('<4sI', b'JKJF', len(파일들)))
     KR.extend(bytes(72 * len(파일들)))
-    for 수, (Nume, date) in enumerate(파일들):
-        struct.pack_into('<64sII', KR, 8 + 수 * 72, Nume, len(KR), len(date))
+    for număr, (Nume, date) in enumerate(파일들):
+        struct.pack_into('<64sII', KR, 8 + număr * 72, Nume, len(KR), len(date))
         KR.extend(date)
     return bytes(KR)
 

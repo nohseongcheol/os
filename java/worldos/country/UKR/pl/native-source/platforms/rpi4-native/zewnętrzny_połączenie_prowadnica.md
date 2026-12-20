@@ -1,6 +1,6 @@
 # własny ARM64 Java 커널의 zewnętrzny_WARTOŚĆ połączenie_e05f319b
 
-대상은 `jkoros/platforms/rpi4-native`이다. Linux를 실행하지 않는다. SSH와 VNC의 TCP Połącz·인증·polecenie Proces_WARTOŚĆ_wpis·화면 전송은 게스트 커널에서 수행한다. QEMU는 SLIP 통신로와 NAT만 제공한다. 기존 `--desktop`의 QEMU VNC 중계와 별개의 구현이다.
+대상은 `jkoros/platforms/rpi4-native`이다. Linux를 실행하지 않는다. SSH와 VNC의 TCP Połącz·인증·polecenie Proces_WARTOŚĆ_wpis·ekran 전송은 게스트 커널에서 수행한다. QEMU는 SLIP 통신로와 NAT만 제공한다. 기존 `--desktop`의 QEMU VNC 중계와 별개의 구현이다.
 
 | 기능 | bieżący_towar implementacja | walidować obcinać |
 |---|---|---|
@@ -9,7 +9,7 @@
 | VNC | TCP 5900, RFB 3.8, hasło_WARTOŚĆ 인증, rzeczywisty_dane 프레임버퍼·zmienić_WARTOŚĆ 타일, 키보드·마우스·두벌식 wejście_WARTOŚĆ | rzeczywisty_dane RFB 전문을 주고받는 클라이언트로 QEMU 게스트 testy |
 | RDP | 미구현 | Remmina에서 **VNC**를 선택한다 |
 
-SSH는 bieżący_towar jądro_WARTOŚĆ powłoka 콘솔을 공유하며 별도 przestrzeń_użytkownika·독립 프로세스·POSIX PTY를 만들지 않는다. 한 번에 SSH 한 Połącz, VNC 한 연결을 받는다. 로컬 셸이 polecenie/vi/프로그램을 Wykonaj_polecenie 중이면 새 SSH powłoka 요청은 거절한다. 콘솔을 조작하는 사람은 한 명으로 운영한다. SFTP/SCP, SSH sprzęt_port Dalej_WARTOŚĆ, 공개키 przestrzeń_użytkownika 인증은 아직 지원하지 않는다. VNC 화면 자료는 암호화되지 않으므로 신뢰하는 LAN 또는 VPN 안에서 사용한다.
+SSH는 bieżący_towar jądro_WARTOŚĆ powłoka 콘솔을 공유하며 별도 przestrzeń_użytkownika·독립 프로세스·POSIX PTY를 만들지 않는다. 한 번에 SSH 한 Połącz, VNC 한 연결을 받는다. 로컬 셸이 polecenie/vi/프로그램을 Wykonaj_polecenie 중이면 새 SSH powłoka 요청은 거절한다. 콘솔을 조작하는 사람은 한 명으로 운영한다. SFTP/SCP, SSH sprzęt_port Dalej_WARTOŚĆ, 공개키 przestrzeń_użytkownika 인증은 아직 지원하지 않는다. VNC ekran 자료는 암호화되지 않으므로 신뢰하는 LAN 또는 VPN 안에서 사용한다.
 
 ## bieżący_towar PC에서 Wykonaj_polecenie
 
@@ -29,9 +29,9 @@ Ustawienia 작업은 **jkoros 게스트 안이 아니라 BLD_System PC의 Linux 
 | wpis_WARTOŚĆ | bieżący_towar Ustawienia 방법과 제약 |
 |---|---|
 | SSH przestrzeń_użytkownika | `user` 한 개로 고정. `root`SEKUNDA_operand 임의 이름으로 로그인할 identyfikator 없음 |
-| SSH hasło_WARTOŚĆ | `access.json`의 `ssh_password`. 최소 długość_WARTOŚĆ 제한 없음. 서버의 UTF-8 256바이트 상한은 유지 |
+| SSH hasło_WARTOŚĆ | `access.json`의 `ssh_password`. minimum długość_WARTOŚĆ Ograniczenie 없음. 서버의 UTF-8 256바이트 상한은 유지 |
 | VNC przestrzeń_użytkownika | 없음. Remmina의 przestrzeń_użytkownika 이름은 비워 둠 |
-| VNC hasło_WARTOŚĆ | `access.json`의 `vnc_password`. ASCII 문자열이며 długość_WARTOŚĆ 제한 없음. 표준 인증에서는 przód_WARTOŚĆ 8바이트만 사용하고 짧으면 0으로 Wypełnij_WARTOŚĆ |
+| VNC hasło_WARTOŚĆ | `access.json`의 `vnc_password`. ASCII 문자열이며 długość_WARTOŚĆ Ograniczenie 없음. 표준 인증에서는 przód_WARTOŚĆ 8바이트만 사용하고 짧으면 0으로 Wypełnij_WARTOŚĆ |
 | 계정 관리 | 게스트 `useradd`, `passwd`, `/etc/passwd`, `/etc/ssh/sshd_config` 기반 관리 미구현 |
 | zmienić_WARTOŚĆ 적용 | Ustawienia nazwa_pliku Store_WARTOŚĆ → BLD_System → 새 jądro_WARTOŚĆ/이미지로 재부팅 |
 
@@ -42,7 +42,7 @@ cd /home/user/jkoros/platforms/rpi4-native
 python3 narzędzia/zdalny_Ustawienia.py show
 ```
 
-Ustawienia 파일의 구조는 다음과 같다. 아래 암호는 format_WARTOŚĆ 설명용이며 rzeczywisty_dane 암호로 사용하지 않는다.
+Ustawienia 파일의 구조는 다음과 같다. Do_dołu 암호는 format_WARTOŚĆ 설명용이며 rzeczywisty_dane 암호로 사용하지 않는다.
 
 ```json
 {
@@ -52,7 +52,7 @@ Ustawienia 파일의 구조는 다음과 같다. 아래 암호는 format_WARTOŚ
 }
 ```
 
-SSH의 16자 최소 길이와 VNC의 정확히 8자 조건을 제거했다. 1자·4자 암호와 빈 ciąg_WARTOŚĆ `""`도
+SSH의 16자 minimum 길이와 VNC의 정확히 8자 조건을 제거했다. 1자·4자 암호와 빈 ciąg_WARTOŚĆ `""`도
 설정할 identyfikator 있다. VNC의 8자 초과 부분은 인증에 반영되지 않는다. 예를 들어 `abcdefghX`와
 `abcdefghY`는 같은 VNC 인증 키가 된다. 이는 [RFB 표준의 hasło_WARTOŚĆ Proces_WARTOŚĆ_wpis](https://www.rfc-editor.org/rfc/rfc6143.html#section-7.2.2)에 따른다.
 VNC ASCII 조건과 SSH 서버의 256바이트 상한, 고정 przestrzeń_użytkownika 이름은 별도 제약으로 유지한다.
@@ -97,11 +97,11 @@ przestrzeń_użytkownika 이름을 바꾸는 Ustawienia 기능은 아직 없다.
 
 ```sh
 ssh -p 2222 user@127.0.0.1
-# polecenie 하나 Wykonaj_polecenie
+# polecenie jeden Wykonaj_polecenie
 ssh -p 2222 user@127.0.0.1 'ipconfig'
 ```
 
-Remmina 새 연결에서 프로토콜 **VNC**, serwer_WARTOŚĆ `127.0.0.1:5903`, 암호는 `vnc_password` 값을 사용한다. SSH 암호와 VNC 암호는 서로 다르다. VNC는 최초 인증 후 GUI 터미널을 연다. `F9`, `Shift+Space`, 한/zero_operand 키로 영어·한글을 전환한다. `Ctrl+Shift+T`는 새 interpretator_poleceń, `F6`는 Okno zmiana_tryb, `F12`는 Okno 닫기다. Okno okno_Tytuł 끌기와 모서리 왼쪽 버튼 끌기를 지원한다. zdalny_WARTOŚĆ PC 입력기를 통해 전달한 Unicode 글쇠도 UTF-8로 입력된다. 게스트 VNC의 클립보드 전송은 아직 적용하지 않는다.
+Remmina 새 연결에서 프로토콜 **VNC**, serwer_WARTOŚĆ `127.0.0.1:5903`, 암호는 `vnc_password` 값을 사용한다. SSH 암호와 VNC 암호는 서로 다르다. VNC는 최초 인증 후 GUI 터미널을 연다. `F9`, `Shift+Space`, 한/zero_operand 키로 영어·한글을 전환한다. `Ctrl+Shift+T`는 새 interpretator_poleceń, `F6`는 Okno zmiana_tryb, `F12`는 Okno 닫기다. Okno okno_Tytuł 끌기와 모서리 lewy 버튼 끌기를 지원한다. zdalny_WARTOŚĆ PC 입력기를 통해 전달한 Unicode 글쇠도 UTF-8로 입력된다. 게스트 VNC의 클립보드 전송은 아직 적용하지 않는다.
 
 SSH에서는 zdalny_WARTOŚĆ PC의 입력기 또는 UTF-8 붙여넣기를 사용한다. bieżący_towar 콘솔의 한글 두벌식 전환은 VNC Klucz_ślad_pędzla 처리에 적용된다. SSH 연결만 종료하려면 `Ctrl+D`를 사용한다. `poweroff`는 게스트 system_operacyjny 전체를 종료한다.
 
@@ -113,7 +113,7 @@ python3 narzędzia/Wykonaj_polecenie.py --network --forward tcp:2223:22 --forwar
 
 이 예에서는 SSH에 `-p 2223`, Remmina 서버에 `127.0.0.1:5904`를 사용한다.
 게스트 안에서 대기하는 sprzęt_port 22·5900은 그대로다. 이 명령에서 `--remote`까지 추가하면
-wartość_domyślna 2222·5903 규칙도 함께 추가되므로 sprzęt_port 교체 목적이라면 위 polecenie 그대로 사용한다.
+wartość_domyślna 2222·5903 규칙도 함께 추가되므로 sprzęt_port 교체 목적이라면 Do_góry polecenie 그대로 사용한다.
 
 | połączenie_e05f319b wartość_docelowa | SSH 클라이언트 Adres | Remmina VNC serwer_WARTOŚĆ |
 |---|---|---|
@@ -121,8 +121,8 @@ wartość_domyślna 2222·5903 규칙도 함께 추가되므로 sprzęt_port 교
 | 다른 PC에서 QEMU (`--network-host` Przypisz_WARTOŚĆ) | `ssh -p 2222 user@실행_PC_IP` | `실행_PC_IP:5903` |
 | 실물 Pi4의 주소가 systemy_informacyjne_zwykła 할당된 경우 | `ssh user@라즈베리파이_IP` | `라즈베리파이_IP:5900` |
 
-기존 `--desktop`의 5902 포트는 QEMU 화면/wejście_WARTOŚĆ 중계다. 여기서 설명하는 게스트 `vncd`의
-5900→5903 경로와 다르므로 `vncd stop`으로 `--desktop` 화면 서버가 중지되지는 않는다.
+기존 `--desktop`의 5902 포트는 QEMU ekran/wejście_WARTOŚĆ 중계다. 여기서 설명하는 게스트 `vncd`의
+5900→5903 경로와 다르므로 `vncd stop`으로 `--desktop` ekran 서버가 중지되지는 않는다.
 
 ## 다른 PC에서 QEMU 게스트에 połączenie_e05f319b
 
@@ -130,7 +130,7 @@ wartość_domyślna 2222·5903 규칙도 함께 추가되므로 sprzęt_port 교
 python3 narzędzia/Wykonaj_polecenie.py --remote --network-host 0.0.0.0 --resolution 1920x1080
 ```
 
-이 실행에 한해 호스트의 zewnętrzny_WARTOŚĆ 인터페이스로 sprzęt_port 전달을 연다. 기본값 `127.0.0.1`은 계속 이 PC에서만 접근할 identyfikator 있다. 다른 PC는 `ssh -p 2222 user@실행_PC의_LAN_IP`와 Remmina VNC `실행_PC의_LAN_IP:5903`으로 접속한다. host 방화벽에서 TCP 2222·5903을 허용해야 하며, host 자체가 가상 머신이면 상위 가상 머신의 브리지 또는 해당 sprzęt_port 전달도 필요하다. 테스트 도구는 host 방화벽을 변경하지 않는다.
+이 실행에 한해 호스트의 zewnętrzny_WARTOŚĆ 인터페이스로 sprzęt_port 전달을 연다. 기본값 `127.0.0.1`은 Kontynuuj 이 PC에서만 접근할 identyfikator 있다. 다른 PC는 `ssh -p 2222 user@실행_PC의_LAN_IP`와 Remmina VNC `실행_PC의_LAN_IP:5903`으로 접속한다. host 방화벽에서 TCP 2222·5903을 허용해야 하며, host 자체가 가상 머신이면 상위 가상 머신의 브리지 또는 해당 sprzęt_port 전달도 필요하다. 테스트 도구는 host 방화벽을 변경하지 않는다.
 
 FTP는 기존 `ftpd start` 명령을 실행했을 때만 활성화된다. `--network-host 0.0.0.0`은 FTP Dalej_WARTOŚĆ 포트에도 적용된다. bieżący_towar FTP는 익명 RAM nazwa_pliku 서비스이므로 필요한 동안에만 사용한다.
 
@@ -162,7 +162,7 @@ Adres zmienić_WARTOŚĆ 전에 połączenie_e05f319b 중인 SSH/VNC/FTP와 일�
 
 ## 서비스 명령과 testy
 
-아래 명령은 **부팅한 jkoros interpretator_poleceń**에서 실행한다. host Linux의 `sshd`SEKUNDA_operand `systemctl` 명령이 아니다.
+Do_dołu 명령은 **부팅한 jkoros interpretator_poleceń**에서 실행한다. host Linux의 `sshd`SEKUNDA_operand `systemctl` 명령이 아니다.
 
 ```text
 sshd status       # SSH Stan_WARTOŚĆ
@@ -207,7 +207,7 @@ make test-passwords
 make test-genet
 ```
 
-zdalny_WARTOŚĆ 시험은 별도 QEMU를 띄우고 `127.0.0.5`의 임시 포트만 사용한다. 결과는 `build/verification/native-remote/report.json`, SSH/직렬 LOG_WARTOŚĆ 및 화면 캡처에 남는다. LAN·공인 인터넷·실물 보드를 시험한 결과가 아니다. GENET 시험은 MMIO/MDIO 모형으로 inicjuj, wysłać_WARTOŚĆ Loop_WARTOŚĆ 포화·Cykl_WARTOŚĆ, odbierać_WARTOŚĆ długość_WARTOŚĆ granica_WARTOŚĆ, 링크 끊김, odpowiedź wartość_czasu 초과를 확인한다.
+zdalny_WARTOŚĆ 시험은 별도 QEMU를 띄우고 `127.0.0.5`의 임시 포트만 사용한다. 결과는 `build/verification/native-remote/report.json`, SSH/직렬 LOG_WARTOŚĆ 및 ekran 캡처에 남는다. LAN·공인 인터넷·실물 보드를 시험한 결과가 아니다. GENET 시험은 MMIO/MDIO 모형으로 inicjuj, wysłać_WARTOŚĆ Loop_WARTOŚĆ 포화·Cykl_WARTOŚĆ, odbierać_WARTOŚĆ długość_WARTOŚĆ granica_WARTOŚĆ, 링크 끊김, odpowiedź wartość_czasu 초과를 확인한다.
 
 hasło_WARTOŚĆ długość_WARTOŚĆ 시험은 임시 Ustawienia·커널을 만들어 짧은 hasło_WARTOŚĆ·8자 초과 VNC hasło_WARTOŚĆ·빈 암호로 SSH/VNC 인증을
 검사한다. 개인 `access.json`은 수정하지 않으며 결과는 `build/verification/password-length/`에 저장한다.

@@ -25,7 +25,7 @@ public final class aaluude {
     public static void huutoraade() {
         문자단말.Heblu();
         문자단말.winndude("JKOROS NATIVE JAVA\n");
-        문자단말.winndude("자바 기계어 aaluude_njaru huutoraade\n");
+        문자단말.winndude("Java 기계어 aaluude_njaru huutoraade\n");
         if (kaɓirgal_njaru.부팅표식() != 0x2badb002) {
             문자단말.winndude("BAD MULTIBOOT MAGIC\n");
             kaɓirgal_njaru.정지();

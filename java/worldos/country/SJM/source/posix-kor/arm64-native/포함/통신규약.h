@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* norsk 자료형은 makro_VERDI 별칭이 아닌 독립된 구조체다.
- * e_post(住所)는 도착할 곳, 갈래는 e_post operativsystem_VERDI, datagram(電文)은 grense_VERDI 있는 통신 자료다. */
+ * e_post(住所)는 도착할 곳, 갈래는 e_post operativsystem_VERDI, datagram(電文)은 grense_VERDI 있는 kommunikasjon 자료다. */
 enum nettverk_konstant {
     sky_serie = 2, strøm_nettverk = 1, datagramsocket = 2,
     strøm_transportprotokoll = 6, datagram_protokoll = 17,
@@ -46,14 +46,14 @@ int KOBLE_TIL_nettverk(int deltaker, const struct socket_e_post *e_post, socket_
 int 통신연결기다리기(int deltaker, int Venter_ANTALL);
 int godta_nettverkstilkobling(int deltaker, struct socket_e_post *e_post, socket_e_post_lengde_Type *lengde_VERDI);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_connect(int fd, const struct pk_sockaddr *e_post, pk_socklen_t lengde_VERDI);
+int pk_listen(int fd, int Venter_ANTALL);
+int pk_accept(int fd, struct pk_sockaddr *e_post, pk_socklen_t *lengde_VERDI);
+int pk_socket(int e_post_serie, int type, int overføre_protokoll);
+int pk_bind(int fd, const struct pk_sockaddr *e_post, pk_socklen_t lengde_VERDI);
+intptr_t pk_sendto(int fd, const void *data, size_t byte_ANTALL, int Innstillinger, const struct pk_sockaddr *e_post, pk_socklen_t lengde_VERDI);
+intptr_t pk_recvfrom(int fd, void *data, size_t byte_ANTALL, int Innstillinger, struct pk_sockaddr *e_post, pk_socklen_t *lengde_VERDI);
+int pk_getsockname(int fd, struct pk_sockaddr *e_post, pk_socklen_t *lengde_VERDI);
 #ifdef __cplusplus
 }
 #endif

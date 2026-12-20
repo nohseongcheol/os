@@ -10,13 +10,13 @@ public final class 출력흐름 {
         } catch (java.io.IOException Doilleid) { throw 예외변환.입출력(Doilleid); }
         catch (RuntimeException Doilleid) { throw 예외변환.실행(Doilleid); }
     }
-    public void 쓰기(byte[] 자료) throws 입출력예외 {
-        try { 표준흐름.write(자료);
+    public void 쓰기(byte[] nheeghyn) throws 입출력예외 {
+        try { 표준흐름.write(nheeghyn);
         } catch (java.io.IOException Doilleid) { throw 예외변환.입출력(Doilleid); }
         catch (RuntimeException Doilleid) { throw 예외변환.실행(Doilleid); }
     }
-    public void 쓰기(byte[] 자료, int Roie, int 길이) throws 입출력예외 {
-        try { 표준흐름.write(자료, Roie, 길이);
+    public void 쓰기(byte[] nheeghyn, int Roie, int 길이) throws 입출력예외 {
+        try { 표준흐름.write(nheeghyn, Roie, 길이);
         } catch (java.io.IOException Doilleid) { throw 예외변환.입출력(Doilleid); }
         catch (RuntimeException Doilleid) { throw 예외변환.실행(Doilleid); }
     }
@@ -25,7 +25,7 @@ public final class 출력흐름 {
         } catch (java.io.IOException Doilleid) { throw 예외변환.입출력(Doilleid); }
         catch (RuntimeException Doilleid) { throw 예외변환.실행(Doilleid); }
     }
-    public void 닫기() throws 입출력예외 {
+    public void Dooiney() throws 입출력예외 {
         try { 표준흐름.close();
         } catch (java.io.IOException Doilleid) { throw 예외변환.입출력(Doilleid); }
         catch (RuntimeException Doilleid) { throw 예외변환.실행(Doilleid); }

@@ -8,7 +8,7 @@ import Ermenistan.JArmOS.기억공간.쪽관리자;
 import Ermenistan.JArmOS.입력.입력사건;
 import Ermenistan.JArmOS.작업.과정;
 import Ermenistan.JArmOS.체계호출.체계호출;
-import Ermenistan.JArmOS.파일체계.실행파일적재기;
+import Ermenistan.JArmOS.Pergala_Pelan.실행파일적재기;
 import Ermenistan.JArmOS.핵심.핵심;
 import Ermenistan.JArmOS.호스트.호스트하드웨어;
 import Ermenistan.JArmOS.개입중단.개입중단관리자;
@@ -19,8 +19,8 @@ import Ermenistan.JArmOS.통신망.통신망도구;
 import Ermenistan.JArmOS.통신망.통신망계층;
 import Ermenistan.JArmOS.장치.시계;
 import Ermenistan.JArmOS.서술자.작업상태구역;
-import Ermenistan.JArmOS.화면.문자화면;
-import Ermenistan.JArmOS.파일체계.기본분할영역표;
+import Ermenistan.JArmOS.Monîtor.문자화면;
+import Ermenistan.JArmOS.Pergala_Pelan.기본분할영역표;
 
 public final class 전체시험 {
     private static int 통과수;
@@ -64,13 +64,13 @@ public final class 전체시험 {
         관리자.바이트쓰기(부모공간, 0x1010, (byte) 7);
         쪽관리자.주소공간 자식공간 = 관리자.쓰기시복사복제(부모공간);
         관리자.바이트쓰기(자식공간, 0x1010, (byte) 9);
-        확인(관리자.바이트읽기(부모공간, 0x1010) == 7, "Binivîse 시 복사 부모 격리");
-        확인(관리자.바이트읽기(자식공간, 0x1010) == 9, "Binivîse 시 복사 자식 Binivîse");
+        확인(관리자.바이트읽기(부모공간, 0x1010) == 7, "Binivîse 시 Kopîkirin 부모 격리");
+        확인(관리자.바이트읽기(자식공간, 0x1010) == 9, "Binivîse 시 Kopîkirin 자식 Binivîse");
     }
 
     private static void 파일과과정시험(핵심 커널) {
         byte[] 내용 = "안녕하세요".getBytes(StandardCharsets.UTF_8);
-        커널.파일체계().파일추가("시험", 내용);
+        커널.Pergala_Pelan().파일추가("시험", 내용);
         과정 부모 = 커널.첫과정();
         체계호출 호출 = 커널.체계호출();
         int 서술자 = 호출.Veke(부모, "/시험", 체계호출.읽기만);
@@ -124,7 +124,7 @@ public final class 전체시험 {
         확인(영상.구역들().size() == 1 && 영상.구역들().get(0).종류() == 8, "ELF 빈 자료 구역");
         int 서술자 = 커널.체계호출().Veke(커널.첫과정(), "시험", 체계호출.읽기만);
         확인(커널.체계호출().파일제어(커널.첫과정(), 서술자, 2, 1) == 0, "실행 시 Bigire Vebijêrk");
-        확인(커널.체계호출().실행(커널.첫과정(), 자료, new String[] {"시험", "값"}, new String[] {"언어=한국어"}) == 0, "ELF 실행 영상 적재");
+        확인(커널.체계호출().실행(커널.첫과정(), 자료, new String[] {"시험", "값"}, new String[] {"Ziman=한국어"}) == 0, "ELF 실행 영상 적재");
         확인(커널.첫과정().실행시작주소() == 0x04001000, "실행 Bimeşîne 주소 반영");
         확인(커널.첫과정().실행인자().length == 2 && 커널.첫과정().환경값().length == 1, "실행 인자와 환경");
         확인(!커널.첫과정().파일서술자().열려있음(서술자), "실행 시 서술자 Bigire");
@@ -193,7 +193,7 @@ public final class 전체시험 {
 
         통신망계층 계층 = new 통신망계층();
         int[] 받은수 = new int[1];
-        계층.사용자자료단위등록(7, (자료, Bimeşîne, 길이) -> 받은수[0]++);
+        계층.사용자자료단위등록(7, (자료, Bimeşîne, dirêjahî) -> 받은수[0]++);
         byte[] 틀 = new byte[14 + 20 + 8];
         틀[12] = 0x08;
         틀[13] = 0x00;
@@ -207,26 +207,26 @@ public final class 전체시험 {
     }
 
     private static void 화면과시계시험() {
-        문자화면 화면 = new 문자화면();
-        화면.출력("가나\n다");
-        확인(화면.문자(0, 0) == '가' && 화면.문자(0, 1) == '다', "문자 화면 출력");
+        문자화면 Monîtor = new 문자화면();
+        Monîtor.출력("가나\n다");
+        확인(Monîtor.문자(0, 0) == '가' && Monîtor.문자(0, 1) == '다', "문자 Monîtor 출력");
         시계 시계 = new 시계(100);
         for (int 번호 = 0; 번호 < 10; 번호++) {
             시계.틱();
         }
-        확인(시계.지난밀리초() == 100, "시계 틱 변환");
+        확인(시계.지난밀리초() == 100, "시계 틱 Veguherandin");
     }
 
-    private static void 정수쓰기(byte[] 자료, int Cih, int 값) {
-        자료[Cih] = (byte) 값;
-        자료[Cih + 1] = (byte) (값 >>> 8);
-        자료[Cih + 2] = (byte) (값 >>> 16);
-        자료[Cih + 3] = (byte) (값 >>> 24);
+    private static void 정수쓰기(byte[] 자료, int Cih, int Nirx) {
+        자료[Cih] = (byte) Nirx;
+        자료[Cih + 1] = (byte) (Nirx >>> 8);
+        자료[Cih + 2] = (byte) (Nirx >>> 16);
+        자료[Cih + 3] = (byte) (Nirx >>> 24);
     }
 
-    private static void 짧은정수쓰기(byte[] 자료, int Cih, int 값) {
-        자료[Cih] = (byte) 값;
-        자료[Cih + 1] = (byte) (값 >>> 8);
+    private static void 짧은정수쓰기(byte[] 자료, int Cih, int Nirx) {
+        자료[Cih] = (byte) Nirx;
+        자료[Cih + 1] = (byte) (Nirx >>> 8);
     }
 
     private static void 확인(boolean 조건, String Nav) {

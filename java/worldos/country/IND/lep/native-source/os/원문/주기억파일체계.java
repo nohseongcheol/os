@@ -100,14 +100,14 @@ public final class 주기억파일체계 {
         }
     }
 
-    static void 예제(String 파일, String 내용) {
+    static void ᰇᰧᰶ(String 파일, String 내용) {
         for (int 수 = 0; 수 < 64; 수++) 이름[수] = 수 < 파일.length() ? 파일.charAt(수) : 0;
         for (int 수 = 0; 수 < 내용.length(); 수++) 편집[수] = 내용.charAt(수);
         저장(이름, 파일.length(), 편집, 내용.length());
     }
 
     static void 준비() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        ᰇᰧᰶ("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int 묶음 = 장치.자바파일묶음(), 크기 = 장치.자바파일묶음크기();
         if (크기 < 8 || 실행관리.수(묶음) != 0x464a4b4a) { 문자단말.쓰기("올바르지 않은 Java 파일 묶음\n"); return; }
         int 개수 = 실행관리.수(묶음 + 4);

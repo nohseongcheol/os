@@ -25,7 +25,7 @@ def ጻፍ_መዝግብ(መተላለፊያ, ውሂብ):
 
 def ቼክ_ዱካ(መተላለፊያ):
     if not isinstance(መተላለፊያ, str) or not መተላለፊያ.endswith(".py"):
-        raise ValueError("Python 소스만 설치할 수 있습니다.")
+        raise ValueError("Python 소스만 설치할 ቁጥር 있습니다.")
     if any(부분 in ("", ".", "..") or 부분.startswith(".") for 부분 in መተላለፊያ.split("/")):
         raise ValueError("허용하지 않는 ቀርቅብ መተላለፊያ")
     if "\\" in መተላለፊያ or any(ord(ቁምፊ_እሴት) < 32 or ord(ቁምፊ_እሴት) == 127 for ቁምፊ_እሴት in መተላለፊያ):
@@ -148,8 +148,8 @@ def ጫን_እሴት(요청, የወደብ_ቁጥር):
     try:
         for መተላለፊያ, ውሂብ in 파일들.items():
             부분들 = መተላለፊያ.split("/")
-            for 수 in range(2, len(부분들)):
-                ማውጫ_እሴት = "/".join(부분들[:수])
+            for ቁጥር in range(2, len(부분들)):
+                ማውጫ_እሴት = "/".join(부분들[:ቁጥር])
                 종류 = ስርዓተ_ክወና.path_kind(ማውጫ_እሴት)
                 if 종류 == 0:
                     ስርዓተ_ክወና.mkdir(ማውጫ_እሴት)

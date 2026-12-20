@@ -81,15 +81,15 @@ public final class 국가실행기 {
         int status_VALUE = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",Arkib_VALUE.toString(),"-C",destinasi_VALUE.toString()).inheritIO().start().waitFor();
         if (status_VALUE != 0) throw new IOException("의존성 Arkib_VALUE keluaran_Storan kegagalan_VALUE");
     }
-    static void 호출(Path 작업경로, Path alat, List<String> 인수, Map<String,String> persekitaran) throws Exception {
-        List<String> Perintah = new ArrayList<>(Arrays.asList("python3", alat.toString())); Perintah.addAll(인수);
+    static void 호출(Path 작업경로, Path alat, List<String> Argumen, Map<String,String> persekitaran) throws Exception {
+        List<String> Perintah = new ArrayList<>(Arrays.asList("python3", alat.toString())); Perintah.addAll(Argumen);
         ProcessBuilder laksanakan_perintah = new ProcessBuilder(Perintah).directory(작업경로.toFile()).inheritIO(); laksanakan_perintah.environment().putAll(persekitaran);
         int status_VALUE = laksanakan_perintah.start().waitFor(); if (status_VALUE != 0) throw new IOException("alat kegagalan_VALUE: " + alat + " (" + status_VALUE + ")");
     }
     @SuppressWarnings("unchecked")
-    public static void main(String[] 인수) throws Exception {
-        if (인수.length < 1) throw new IllegalArgumentException("build, run, desktop, image, check, test-system 중 동작을 지정하세요");
-        String Aksi = 인수[0];
+    public static void main(String[] Argumen) throws Exception {
+        if (Argumen.length < 1) throw new IllegalArgumentException("build, run, desktop, image, check, test-system 중 동작을 지정하세요");
+        String Aksi = Argumen[0];
         if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(Aksi)) throw new IllegalArgumentException("알 수 없는 Aksi");
         Path projek_akar = Paths.get(System.getProperty("worldos.edition.root")).toAbsolutePath().normalize();
         Map<String,Object> Tetapan = (Map<String,Object>)new data_penghurai(Files.readString(projek_akar.resolve("native.json"),StandardCharsets.UTF_8)).Baca();
@@ -130,7 +130,7 @@ public final class 국가실행기 {
             호출(kernel_VALUE,내부경로(kernel_VALUE,(String)Tetapan.get("builder")),Collections.emptyList(),persekitaran);
             Files.writeString(bina_penanda,sumber_cincangan + "\n");
         }
-        List<String> 추가인수 = new ArrayList<>(Arrays.asList(인수).subList(1,인수.length));
+        List<String> 추가인수 = new ArrayList<>(Arrays.asList(Argumen).subList(1,Argumen.length));
         if (Aksi.equals("run") || Aksi.equals("desktop")) {
             if (Aksi.equals("desktop")) 추가인수.add(0,"--desktop");
             호출(kernel_VALUE,내부경로(kernel_VALUE,(String)Tetapan.get("runner")),추가인수,persekitaran);

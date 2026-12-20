@@ -30,7 +30,7 @@ def Pornește():
     if zonă_VALUE not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         parser.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(argument_ARRAY.arguments) > 7 or any(len(șir_date.encode('utf-8')) > 255 or '\n' in șir_date or '\r' in șir_date for șir_date in argument_ARRAY.arguments):
-        parser.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        parser.error('인수는 maxim 7개, 각각 UTF-8 255바이트 이하입니다.')
     Opțiuni = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if argument_ARRAY.vnc: Opțiuni += ['-vnc', argument_ARRAY.vnc]
     Proces = subprocess.Popen(Comandă() + Opțiuni, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -40,8 +40,8 @@ def Pornește():
         while marcaj not in 출력결과:
             if time.monotonic() > termina_un_apel_OFFSET: raise RuntimeError('UART timeout: ' + 출력결과.decode('utf-8', 'replace'))
             for 누름값, _ in selector.select(0.1):
-                조각 = 누름값.fileobj.read(4096)
-                if 조각: 출력결과.extend(조각)
+                crâmpei = 누름값.fileobj.read(4096)
+                if crâmpei: 출력결과.extend(crâmpei)
             if b'PANIC:' in 출력결과 or b'FAIL ' in 출력결과: raise RuntimeError(출력결과.decode('utf-8', 'replace'))
             if Proces.poll() is not None: raise RuntimeError('QEMU exited: ' + 출력결과.decode('utf-8', 'replace'))
         return bytes(출력결과)
@@ -64,7 +64,7 @@ def Pornește():
         Fișier_Listă = [(element_COUNT, destinație_date) for element_COUNT, destinație_date in Fișier_Listă if element_COUNT != Nume] + [(Nume, date)]
         for Upload_nume, Upload_date in Fișier_Listă:
             if len(Upload_date) > 16384 or len(Upload_nume.encode('utf-8')) > 63 or '\n' in Upload_nume or '\r' in Upload_nume:
-                raise ValueError('adăuga_intrare 파일의 Nume/Mărime 제한 초과: ' + Upload_nume)
+                raise ValueError('adăuga_intrare 파일의 Nume/Mărime Limită 초과: ' + Upload_nume)
             trimite('load ' + shlex.quote(Upload_nume), b'hex> ')
             for 순번 in range(0, len(Upload_date), 64): trimite(Upload_date[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in trimite('.'): raise RuntimeError('upload failed: ' + Upload_nume)

@@ -38,5 +38,330 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Paràmeter",
+      "크기": "Amzura_an_otet",
+      "파일": "Archivi",
+      "도구": "Utiss",
+      "취소": "Anulé",
+      "파일명": "Nòm_dl_archivi",
+      "값": "Valor",
+      "개발": "svilup",
+      "글쇠판": "Tastera_dël_calcolator",
+      "둘": "doi",
+      "사각형": "retàngol",
+      "색": "Color",
+      "설명": "Descrission",
+      "암호": "Ciav",
+      "언어": "Lenga",
+      "접두": "Prefiss",
+      "정수": "nùmer_antregh",
+      "초": "second",
+      "판번호": "Version",
+      "하나": "un",
+      "결과": "arzultà",
+      "나라": "pais",
+      "넷째": "quàrt",
+      "다섯째": "quint",
+      "단어": "mòt",
+      "셋째": "terẑ",
+      "속도": "andi",
+      "시간": "temp",
+      "아이피": "anformàtica",
+      "예제": "esempi",
+      "조건": "condission",
+      "첫째": "prüm",
+      "통신": "comunicassion",
+      "test_낱말": "test_mòt",
+      "test_언어": "test_Lenga",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Valor",
+      "mw/redirect-value"
+    ],
+    "개발": [
+      "svilup",
+      "wikt/development"
+    ],
+    "결과": [
+      "arzultà",
+      "plm/28493536/pms-000"
+    ],
+    "글쇠판": [
+      "Tastera dël calcolator",
+      "wd/Q250"
+    ],
+    "나라": [
+      "pais",
+      "wikt-native/Piedmontese",
+      {
+        "entry_language": "Piedmontese",
+        "form": "pāgēnsis",
+        "language": "la-lat",
+        "relation": "inherited"
+      }
+    ],
+    "넷째": [
+      "quàrt",
+      "number-tables/piedmontese.htm"
+    ],
+    "다섯째": [
+      "quint",
+      "number-tables/piedmontese.htm"
+    ],
+    "단어": [
+      "mòt",
+      "wikt-native/Piedmontese"
+    ],
+    "도구": [
+      "Utiss",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "doi",
+      "wikt/two",
+      {
+        "entry_language": "Piedmontese",
+        "form": "duo",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "사각형": [
+      "retàngol",
+      "wikt/rectangle"
+    ],
+    "색": [
+      "Color",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Descrission",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "terẑ",
+      "number-tables/piedmontese.htm"
+    ],
+    "속도": [
+      "andi",
+      "plm/28602793/pms-000"
+    ],
+    "시간": [
+      "temp",
+      "plm/28502418/pms-000"
+    ],
+    "아이피": [
+      "anformàtica",
+      "plm/31728471/pms-000"
+    ],
+    "암호": [
+      "Ciav",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Lenga",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "pms",
+        "form": "lingua",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "예제": [
+      "esempi",
+      "wikt-native/Piedmontese"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "Prefiss",
+      "mw/interwiki-prefix-label"
+    ],
+    "정수": [
+      "nùmer antregh",
+      "wd/Q12503"
+    ],
+    "조건": [
+      "condission",
+      "wikt-native/Piedmontese"
+    ],
+    "첫째": [
+      "prüm",
+      "number-tables/piedmontese.htm"
+    ],
+    "초": [
+      "second",
+      "wd/Q11574"
+    ],
+    "통신": [
+      "comunicassion",
+      "wikt-native/Piedmontese"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Nòm dl'archivi",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "Version",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "un",
+      "wikt/one",
+      {
+        "entry_language": "Piedmontese",
+        "form": "ūnus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "wikt-native/Piedmontese/pais": {
+      "url": "https://en.wiktionary.org/wiki/pais#Piedmontese",
+      "language": "pms"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "number-tables/piedmontese.htm": {
+      "language": "Piedmontese",
+      "sha256": "62cb183b6da42fe89e36d018d9fdadbe09718d1e1fdfc094dd1233a6fcf90a7c",
+      "url": "https://www.omniglot.com/language/numbers/piedmontese.htm"
+    },
+    "wikt-native/Piedmontese/mòt": {
+      "url": "https://en.wiktionary.org/wiki/m%C3%B2t#Piedmontese",
+      "language": "pms"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt-native/Piedmontese/esempi": {
+      "url": "https://en.wiktionary.org/wiki/esempi#Piedmontese",
+      "language": "pms"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "wikt-native/Piedmontese/condission": {
+      "url": "https://en.wiktionary.org/wiki/condission#Piedmontese",
+      "language": "pms"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "wikt-native/Piedmontese/comunicassion": {
+      "url": "https://en.wiktionary.org/wiki/comunicassion#Piedmontese",
+      "language": "pms"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_mòt",
+      "subject_role": "단어",
+      "attestation": [
+        "mòt",
+        "wikt-native/Piedmontese"
+      ],
+      "sources": {
+        "wikt-native/Piedmontese/mòt": {
+          "url": "https://en.wiktionary.org/wiki/m%C3%B2t#Piedmontese",
+          "language": "pms"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Lenga",
+      "subject_role": "언어",
+      "attestation": [
+        "Lenga",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "pms",
+          "form": "lingua",
+          "language": "la",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

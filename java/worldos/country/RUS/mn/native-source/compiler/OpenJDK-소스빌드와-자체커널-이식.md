@@ -7,7 +7,7 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 
 ## хөрвүүлэх_эх 경로의 тусгаарлах_тэмдэгт_утга
 
-| зорилго | 입력과 결과 | Гүйцэтгэх_команд нөхцөл |
+| зорилго | 입력과 дүн | Гүйцэтгэх_команд нөхцөл |
 |---|---|---|
 | `linux`, `kernel`, `user` | 제한된 Java → 자체 x86 AOT → ELF32 | 해당 CPU·자체 ABI |
 | `arm64.py` | 제한된 Java class → freestanding C → AArch64 | 자체 ARM64 кернел_утга/хэрэглэгч ABI |
@@ -22,8 +22,8 @@ OpenJDK는 Java Файл 묶음만으로 이루어져 있지 않다. HotSpot VM,
 ## эх_мод хувилбар_систем Тушаал
 
 호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ 컴파일러·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux сан 빌드에는 X11·үсгийн_хэв_утга 등의
-개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
+хөгжил 헤더를 준비한다. Swing/AWT의 Linux сан 빌드에는 X11·үсгийн_хэв_утга 등의
+хөгжил 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
 cd /home/user/jkoros
@@ -40,7 +40,7 @@ python3 compiler/컴파일러.py --target openjdk-build \
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI сан
-- `jkoros-openjdk-build.json`: үе_шат_утга_29ee1bb7·Тушаал·эх_мод 식별 Оруулсан_мэдээллийг_өөрчлөх_хэрэгсэл_файл·성공/гэмтэл_утга·ABI 검사
+- `jkoros-openjdk-build.json`: үе_шат_утга_29ee1bb7·Тушаал·эх_мод 식별 Оруулсан_мэдээллийг_өөрчлөх_хэрэгсэл_файл·амжилт/гэмтэл_утга·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 бичих_утга_e0918eb0
 
 실패하면 Гарах_програм 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -162,24 +162,24 @@ OpenJDK의 네이티브 VM도 үйлдлийн_систем ABI를 갖춘 хэр
 
 1. **үйлдлийн_систем ABI와 libc 기반**: 큰 Файл·хаяг 공간, 페이지 예약/확정/해제와 хамгаалах_утга өөрчлөх_утга,
    표준 Файл/тактын_дохио 인터페이스, Алдаа индекс·C 런타임·зорилго sysroot를 구현한다.
-2. **бодит_өгөгдөл 네이티브 스레드와 синхрончлох**: pthread에 대응하는 스케줄링·TLS·뮤텍스·нөхцөл 변수,
+2. **бодит_өгөгдөл 네이티브 스레드와 синхрончлох**: pthread에 대응하는 스케줄링·TLS·뮤텍스·нөхцөл Хувьсагч,
    원자 үйлдэл_утга·санах_ой_өгөгдөл дараалал_утга·중단/깨우기, 신호/예외 문맥과 가드 페이지를 제공한다.
-   현재 vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
+   현재 vi/Swing의 Оролт 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 сан·TLS 또는 이식에 맞는 статик_утга Холбох,
-   JVM 네이티브 тэмдэг 해결, 영속 Файл 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
+   JVM 네이티브 тэмдэг 해결, 영속 Файл 시스템, 일반 프로그램의 2초 Хязгаарлалт 재설계를 수행한다.
 4. **HotSpot OS 포트**: хувилбар_систем 시스템과 `src/hotspot/os`, `os_cpu`에 자체 OS/AArch64 경계를
    구현한다. 기존 AArch64 Тушаал 생성기는 재사용할 수 있지만 OS 종속부를 구현해야 한다.
    첫 Гүйцэтгэх_команд 목표는 `java -Xint -version`과 작은 HelloWorld다.
 5. **класс_утга сан·javac**: java.base의 JNI/Файл/네트워크/프로세스 연결과 모듈 적재를
    구현한 Буцах_утга 자체 кернел_утга 안에서 `javac Hello.java`, `java Hello`를 확인한다.
-6. **GUI와 외부 네트워크**: AWT/Java2D의 цонх·입력·үсгийн_хэв_утга 백엔드와 бодит_өгөгдөл NIC/TCP/IP를
+6. **GUI와 외부 네트워크**: AWT/Java2D의 цонх·Оролт·үсгийн_хэв_утга 백엔드와 бодит_өгөгдөл NIC/TCP/IP를
    이식한다. 현재 자체 Swing 부분집합이나 루프백 API가 OpenJDK의 구현을 대신하지 않는다.
 7. **баталгаажуулах**: 단계별 OS ABI 시험, OpenJDK jtreg 시험, GUI/한글/네트워크 부하 시험,
    бодит_өгөгдөл Pi4 검증을 수행한다. 일부 시험 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.
 
 근거가 되는 OpenJDK 코드:
 [POSIX санах_ой_өгөгдөл·OS 구현](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/posix/os_posix.cpp),
-[Linux AArch64 OS 경계](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
+[Linux AArch64 OS хил](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
 [Linux 스레드·신호·санах_ой_өгөгдөл үйл_явц_утга_оролт](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/linux/os_linux.cpp).
 
 자체 Java AOT 자체를 OpenJDK의 Java 코드 전체를 처리하도록 확장하는 경로도 별도 개발이다.

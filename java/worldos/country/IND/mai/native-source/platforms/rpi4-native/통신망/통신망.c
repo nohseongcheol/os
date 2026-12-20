@@ -48,8 +48,8 @@ static int 예약하기(int 유형) {
     return -24;
 }
 static void 내보내기(unsigned 문자값) { 송신자료[(송신앞자리 + 송신개수++) % sizeof(송신자료)] = 문자값; }
-static err_t 출력결과(struct netif *개수, struct pbuf *자료위치, const ip4_addr_t *주소) {
-    (void)개수; (void)주소;
+static err_t 출력결과(struct netif *개수, struct pbuf *자료위치, const ip4_addr_t *पता) {
+    (void)개수; (void)पता;
     if (자료위치->tot_len > 1500 || 송신개수 + 2 * 자료위치->tot_len + 2 > sizeof(송신자료)) return ERR_MEM;
     내보내기(192);
     for (struct pbuf *다음위치 = 자료위치; 다음위치; 다음위치 = 다음위치->next) for (unsigned 순번 = 0; 순번 < 다음위치->len; 순번++) {
@@ -96,13 +96,13 @@ static err_t 연결받음(void *부가인수, struct tcp_pcb *통신제어블록
     문자열값->상대주소 = lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(&통신제어블록->remote_ip))); 문자열값->상대창구번호 = 통신제어블록->remote_port;
     되부름목록(문자열값); return ERR_OK;
 }
-static void 전문(void *부가인수, struct udp_pcb *통신제어블록, struct pbuf *자료위치, const ip_addr_t *주소, u16_t 접속번호) {
+static void 전문(void *부가인수, struct udp_pcb *통신제어블록, struct pbuf *자료위치, const ip_addr_t *पता, u16_t 접속번호) {
     통신끝점 *문자열값 = 부가인수; (void)통신제어블록;
     if (문자열값->항목수 < 4 && 자료위치->tot_len <= 512) {
         unsigned 자리 = (문자열값->맨앞 + 문자열값->항목수) % 4;
         pbuf_copy_partial(자료위치, 문자열값->자료 + 자리 * 512, 자료위치->tot_len, 0);
         문자열값->길이목록[자리] = 자료위치->tot_len; 문자열값->접속번호들[자리] = 접속번호;
-        문자열값->주소목록[자리] = lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(주소))); 문자열값->항목수++;
+        문자열값->주소목록[자리] = lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(पता))); 문자열값->항목수++;
     }
     pbuf_free(자료위치);
 }
@@ -115,10 +115,10 @@ int 통신끝점만들기(int 유형) {
     else { 문자열값->전문제어 = udp_new(); if (문자열값->전문제어) udp_recv(문자열값->전문제어, 전문, 문자열값); }
     if (!문자열값->연결제어 && !문자열값->전문제어) { 문자열값->유형 = 0; return -12; } return 파일기술자;
 }
-int 망주소묶기(int 파일기술자, uint32_t 주소, unsigned 접속번호) {
+int 망주소묶기(int 파일기술자, uint32_t पता, unsigned 접속번호) {
     통신끝점 *문자열값 = 얻기(파일기술자); if (!문자열값) return -9;
-    if (접속번호 > 65535 || (주소 && 주소 != lwip_ntohl(ip4_addr_get_u32(netif_ip4_addr(&연결장치))) && 주소 != 0x7f000001)) return -99;
-    ip_addr_t 인터넷주소; ip_addr_set_ip4_u32(&인터넷주소, lwip_htonl(주소));
+    if (접속번호 > 65535 || (पता && पता != lwip_ntohl(ip4_addr_get_u32(netif_ip4_addr(&연결장치))) && पता != 0x7f000001)) return -99;
+    ip_addr_t 인터넷주소; ip_addr_set_ip4_u32(&인터넷주소, lwip_htonl(पता));
     err_t 보조항목 = 문자열값->유형 == 1 ? tcp_bind(문자열값->연결제어, &인터넷주소, 접속번호) : udp_bind(문자열값->전문제어, &인터넷주소, 접속번호); return 보조항목 ? 오류번호(보조항목) : 0;
 }
 void 통신주소재사용(int 파일기술자) { 통신끝점 *문자열값 = 얻기(파일기술자); if (문자열값 && 문자열값->연결제어) ip_set_option(문자열값->연결제어, SOF_REUSEADDR); }
@@ -128,14 +128,14 @@ int 연결기다리기(int 파일기술자) {
     err_t 보조항목; struct tcp_pcb *통신제어블록 = tcp_listen_with_backlog_and_err(문자열값->연결제어, 4, &보조항목);
     if (!통신제어블록) return 오류번호(보조항목); 문자열값->연결제어 = 통신제어블록; 문자열값->수신창구 = 1; tcp_arg(통신제어블록, 문자열값); tcp_accept(통신제어블록, 연결받음); return 0;
 }
-int 망연결하기(int 파일기술자, uint32_t 주소, unsigned 접속번호) {
+int 망연결하기(int 파일기술자, uint32_t पता, unsigned 접속번호) {
     통신끝점 *문자열값 = 얻기(파일기술자); if (!문자열값 || 문자열값->유형 != 1) return -9;
     if (문자열값->त्रुटि) return 문자열값->त्रुटि;
     if (문자열값->연결됨) return 0;
     if (문자열값->상대창구번호) return -115;
-    if (!접속번호 || 접속번호 > 65535 || !주소) return -22;
-    ip_addr_t 인터넷주소; ip_addr_set_ip4_u32(&인터넷주소, lwip_htonl(주소));
-    문자열값->상대주소 = 주소; 문자열값->상대창구번호 = 접속번호;
+    if (!접속번호 || 접속번호 > 65535 || !पता) return -22;
+    ip_addr_t 인터넷주소; ip_addr_set_ip4_u32(&인터넷주소, lwip_htonl(पता));
+    문자열값->상대주소 = पता; 문자열값->상대창구번호 = 접속번호;
     err_t 보조항목 = tcp_connect(문자열값->연결제어, &인터넷주소, 접속번호, 연결됨); return 보조항목 ? 오류번호(보조항목) : -115;
 }
 int 망연결받기(int 파일기술자) {
@@ -158,11 +158,11 @@ int 통신쓰기(int 파일기술자, const void *자료, unsigned 개수) {
     err_t 보조항목 = tcp_write(문자열값->연결제어, 자료, 개수, TCP_WRITE_FLAG_COPY); if (보조항목) return 오류번호(보조항목);
     tcp_output(문자열값->연결제어); return 개수;
 }
-int 전문보내기(int 파일기술자, const void *자료, unsigned 개수, uint32_t 주소, unsigned 접속번호) {
+int 전문보내기(int 파일기술자, const void *자료, unsigned 개수, uint32_t पता, unsigned 접속번호) {
     통신끝점 *문자열값 = 얻기(파일기술자); if (!문자열값 || 문자열값->유형 != 2) return -9;
     if (개수 > 512) return -90; if (!접속번호 || 접속번호 > 65535) return -22;
     struct pbuf *자료위치 = pbuf_alloc(PBUF_TRANSPORT, 개수, PBUF_RAM); if (!자료위치) return -11;
-    pbuf_take(자료위치, 자료, 개수); ip_addr_t 인터넷주소; ip_addr_set_ip4_u32(&인터넷주소, lwip_htonl(주소));
+    pbuf_take(자료위치, 자료, 개수); ip_addr_t 인터넷주소; ip_addr_set_ip4_u32(&인터넷주소, lwip_htonl(पता));
     err_t 보조항목 = udp_sendto(문자열값->전문제어, 자료위치, &인터넷주소, 접속번호); pbuf_free(자료위치); return 보조항목 ? 오류번호(보조항목) : (int)개수;
 }
 int 전문받기(int 파일기술자, void *자료, unsigned 개수) {
@@ -236,31 +236,31 @@ uint32_t 망상태읽기(unsigned 항목, unsigned 번호) {
     if (항목 == 14) return 끝점->수신창구 ? 1 : 끝점->파일끝 ? 3 : 끝점->त्रुटि ? 4 : 끝점->연결됨 ? 2 : 0;
     if (항목 == 15) return 끝점->항목수;
     if (항목 == 16) {
-        const ip_addr_t *주소 = 끝점->유형 == 1 && 끝점->연결제어 ? &끝점->연결제어->local_ip :
+        const ip_addr_t *पता = 끝점->유형 == 1 && 끝점->연결제어 ? &끝점->연결제어->local_ip :
             끝점->유형 == 2 && 끝점->전문제어 ? &끝점->전문제어->local_ip : 0;
-        return 주소 ? lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(주소))) : 0;
+        return पता ? lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(पता))) : 0;
     }
     return 0;
 }
 
-int 망설정하기(unsigned क्रिया, uint32_t 주소, uint32_t 가림, uint32_t 관문) {
+int 망설정하기(unsigned क्रिया, uint32_t पता, uint32_t 가림, uint32_t 관문) {
     if (!준비됨) return -100;
     if (क्रिया == 1) { netif_set_up(&연결장치); return 0; }
     if (क्रिया == 2) { netif_set_down(&연결장치); return 0; }
     if (क्रिया != 0) return -22;
-    /* 유니캐스트 IPv4, 연속 가림, 같은 망의 선택적 기본 관문. */
+    /* 유니캐스트 IPv4, 연속 가림, 같은 망의 선택적 मूलभूत 관문. */
     uint32_t 뒤집은가림 = ~가림;
-    if (!가림 || (뒤집은가림 & (뒤집은가림 + 1)) || !주소 || (주소 >> 24) == 127 ||
-        (주소 >> 24) == 0 || (주소 >> 28) >= 14 ||
-        (뒤집은가림 > 1 && (!(주소 & 뒤집은가림) || (주소 & 뒤집은가림) == 뒤집은가림)) ||
-        (관문 && ((관문 & 가림) != (주소 & 가림) || 관문 == 주소 || (관문 >> 28) >= 14 ||
+    if (!가림 || (뒤집은가림 & (뒤집은가림 + 1)) || !पता || (पता >> 24) == 127 ||
+        (पता >> 24) == 0 || (पता >> 28) >= 14 ||
+        (뒤집은가림 > 1 && (!(पता & 뒤집은가림) || (पता & 뒤집은가림) == 뒤집은가림)) ||
+        (관문 && ((관문 & 가림) != (पता & 가림) || 관문 == पता || (관문 >> 28) >= 14 ||
          (뒤집은가림 > 1 && (!(관문 & 뒤집은가림) || (관문 & 뒤집은가림) == 뒤집은가림))))) return -22;
-    /* 기존 연결을 주소 변경으로 몰래 끊지 않는다. */
+    /* 기존 연결을 पता 변경으로 몰래 끊지 않는다. */
     for (unsigned 번호 = 0; 번호 < 32; 번호++) if (통신끝점들[번호].유형 &&
         !(통신끝점들[번호].수신창구 && 통신끝점들[번호].연결제어 && ip_addr_isany(&통신끝점들[번호].연결제어->local_ip))) return -16;
     if(유선사용)dhcp_stop(&연결장치);
     ip4_addr_t 새주소, 새가림, 새관문;
-    ip4_addr_set_u32(&새주소, lwip_htonl(주소)); ip4_addr_set_u32(&새가림, lwip_htonl(가림)); ip4_addr_set_u32(&새관문, lwip_htonl(관문));
+    ip4_addr_set_u32(&새주소, lwip_htonl(पता)); ip4_addr_set_u32(&새가림, lwip_htonl(가림)); ip4_addr_set_u32(&새관문, lwip_htonl(관문));
     netif_set_addr(&연결장치, &새주소, &새가림, &새관문);
     return 0;
 }
@@ -269,11 +269,11 @@ static struct raw_pcb *응답끝점;
 static uint32_t 시험주소, 시험시각, 응답시간;
 static unsigned 시험순서, 시험식별자, 응답차례;
 static int 응답상태;
-static u8_t 응답받음(void *आर्गुमेंट्स, struct raw_pcb *끝점, struct pbuf *자료, const ip_addr_t *주소) {
+static u8_t 응답받음(void *आर्गुमेंट्स, struct raw_pcb *끝점, struct pbuf *자료, const ip_addr_t *पता) {
     (void)आर्गुमेंट्स; (void)끝점;
     unsigned char 머리[20], 응답[16];
     if (응답상태 != -11 || 자료->tot_len < 36 ||
-        lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(주소))) != 시험주소 || pbuf_copy_partial(자료, 머리, 20, 0) != 20) return 0;
+        lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(पता))) != 시험주소 || pbuf_copy_partial(자료, 머리, 20, 0) != 20) return 0;
     unsigned 머리크기 = (머리[0] & 15) * 4;
     if ((머리[0] >> 4) != 4 || 머리크기 < 20 || 자료->tot_len < 머리크기 + 16 ||
         pbuf_copy_partial(자료, 응답, 16, 머리크기) != 16 || 응답[0] || 응답[1] ||
@@ -287,11 +287,11 @@ static u8_t 응답받음(void *आर्गुमेंट्स, struct raw_pcb
     응답시간 = (uint32_t)보드밀리초() - 시험시각; 응답차례 = 머리[8]; 응답상태 = 0;
     pbuf_free(자료); return 1;
 }
-int 응답시험시작(uint32_t 주소, unsigned 순서) {
+int 응답시험시작(uint32_t पता, unsigned क्रम) {
     if (!준비됨 || !netif_is_up(&연결장치)) return -100;
-    if (!주소 || (주소 >> 28) >= 14 || 주소 == 0xffffffffu) return -22;
+    if (!पता || (पता >> 28) >= 14 || पता == 0xffffffffu) return -22;
     if (!응답끝점) { 응답끝점 = raw_new(IP_PROTO_ICMP); if (!응답끝점) return -12; raw_recv(응답끝점, 응답받음, 0); }
-    시험주소 = 주소; 시험순서 = 순서 & 65535; 시험식별자 = (시험식별자 + 1) & 65535;
+    시험주소 = पता; 시험순서 = क्रम & 65535; 시험식별자 = (시험식별자 + 1) & 65535;
     시험시각 = 보드밀리초(); 응답상태 = -11; 응답시간 = 응답차례 = 0;
     unsigned char 자료[32] = {8,0,0,0};
     자료[4] = 시험식별자 >> 8; 자료[5] = 시험식별자; 자료[6] = 시험순서 >> 8; 자료[7] = 시험순서;
@@ -300,7 +300,7 @@ int 응답시험시작(uint32_t 주소, unsigned 순서) {
     for (unsigned 자리 = 16; 자리 < sizeof(자료); 자리++) 자료[자리] = 자리;
     uint16_t 확인합 = inet_chksum(자료, sizeof(자료)); memcpy(자료 + 2, &확인합, 2);
     struct pbuf *전문 = pbuf_alloc(PBUF_IP, sizeof(자료), PBUF_RAM); if (!전문) return -12;
-    pbuf_take(전문, 자료, sizeof(자료)); ip_addr_t 목적지; ip_addr_set_ip4_u32(&목적지, lwip_htonl(주소));
+    pbuf_take(전문, 자료, sizeof(자료)); ip_addr_t 목적지; ip_addr_set_ip4_u32(&목적지, lwip_htonl(पता));
     err_t 처리값 = raw_sendto(응답끝점, 전문, &목적지); pbuf_free(전문);
     if (처리값) 응답상태 = 오류번호(처리값);
     return 처리값 ? 응답상태 : 0;
@@ -309,3 +309,20 @@ int 응답시험읽기(unsigned 항목) {
     통신망살피기();
     return 항목 == 0 ? 응답상태 : 항목 == 1 ? (int)응답시간 : 항목 == 2 ? (int)응답차례 : -22;
 }
+
+extern __typeof__(망연결받기) net_accept __attribute__((alias("망연결받기")));
+extern __typeof__(망연결하기) net_connect __attribute__((alias("망연결하기")));
+extern __typeof__(망주소묶기) net_bind __attribute__((alias("망주소묶기")));
+extern __typeof__(상대접속번호) net_peer_port __attribute__((alias("상대접속번호")));
+extern __typeof__(상대통신주소) net_peer_address __attribute__((alias("상대통신주소")));
+extern __typeof__(연결기다리기) net_listen __attribute__((alias("연결기다리기")));
+extern __typeof__(전문받기) net_recvfrom __attribute__((alias("전문받기")));
+extern __typeof__(전문보내기) net_sendto __attribute__((alias("전문보내기")));
+extern __typeof__(통신끝점만들기) net_socket __attribute__((alias("통신끝점만들기")));
+extern __typeof__(통신닫기) net_close __attribute__((alias("통신닫기")));
+extern __typeof__(통신망살피기) network_poll __attribute__((alias("통신망살피기")));
+extern __typeof__(통신망준비) network_init __attribute__((alias("통신망준비")));
+extern __typeof__(통신쓰기) net_write __attribute__((alias("통신쓰기")));
+extern __typeof__(통신읽기) net_read __attribute__((alias("통신읽기")));
+extern __typeof__(통신접속번호) net_port __attribute__((alias("통신접속번호")));
+extern __typeof__(통신주소재사용) net_reuse __attribute__((alias("통신주소재사용")));

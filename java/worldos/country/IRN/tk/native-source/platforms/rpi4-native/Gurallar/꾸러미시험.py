@@ -69,7 +69,7 @@ def Bitir():
     실물기록 = json.loads((Ammar_ýol/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Ad, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import goşmak\n', '검증꾸러미/계산.py': 'def goşmak(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'baha=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         maglumat = 시험휠(Ad, 파일들)
@@ -113,17 +113,17 @@ def Bitir():
     try:
         기다리기()
         ýerine_ýetir_buýruk('pip --help', 'MicroPython gor_agaç 설치기')
-        ýükle_Faýllar('오류시험.py', (기준/'시험/파이썬/한국어오류시험.py').read_bytes())
+        ýükle_Faýllar('오류시험.py', (기준/'시험/Python/한국어오류시험.py').read_bytes())
         ýerine_ýetir_buýruk('python 오류시험.py', '한국어 Faýl 예외 barla')
         ýerine_ýetir_buýruk('pip install micropython-bisect==3.3.3 --port '+str(접속번호), 'gurna_baha 완료: micropython-bisect 3.3.3')
         ýerine_ýetir_buýruk('python -c \'from bisect import insort as 순서대로넣기; baha=[1,5]; 순서대로넣기(baha,3); print(baha)\'', '[1, 3, 5]')
         ýerine_ýetir_buýruk('python -m pip list', 'micropython-bisect 3.3.3')
         ýerine_ýetir_buýruk('pip install micropython-bisect==3.3.3 --port '+str(접속번호), '이미 설치됨:')
         ýerine_ýetir_buýruk('pip install jkoros-fixture==1.0 --port '+str(접속번호), 'gurna_baha 완료: jkoros-fixture')
-        ýerine_ýetir_buýruk('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        ýerine_ýetir_buýruk('python -c \'from 검증꾸러미 import goşmak; print(goşmak(20,22))\'', '\n42\n')
         ýerine_ýetir_buýruk('pip install jkoros-syntax==1.0 --port '+str(접속번호), 'toplum Hata:', 1)
         ýerine_ýetir_buýruk('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 Hata 보존")\'', '구문 Hata 보존')
-        ýükle_Faýllar('공간시험.py', (기준/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        ýükle_Faýllar('공간시험.py', (기준/'시험/Python/꾸러미공간시험.py').read_bytes())
         ýerine_ýetir_buýruk('python 공간시험.py '+str(접속번호), 'toplum 공간 부족 되돌림 barla')
         ýerine_ýetir_buýruk('pip uninstall jkoros-fixture', 'aýyr_girizmeklik 완료: jkoros-fixture')
         ýerine_ýetir_buýruk('pip uninstall micropython-bisect', 'aýyr_girizmeklik 완료: micropython-bisect')

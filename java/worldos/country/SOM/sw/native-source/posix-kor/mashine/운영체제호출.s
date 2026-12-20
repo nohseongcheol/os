@@ -1,7 +1,7 @@
 .code32
 .text
 .globl jkoros_syscall, _exit
-# i386 cdecl 호출 경계. kiini_thamani_0611a8a8 ABI EAX/EBX/ECX/EDX/ESI/EDI와 변환한다.
+# i386 cdecl 호출 mpaka. kiini_thamani_0611a8a8 ABI EAX/EBX/ECX/EDX/ESI/EDI와 변환한다.
 jkoros_syscall:
     pushl %ebp
     movl %esp, %ebp

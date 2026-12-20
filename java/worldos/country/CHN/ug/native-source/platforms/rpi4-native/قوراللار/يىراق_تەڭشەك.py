@@ -47,7 +47,7 @@ def تەييارلىماق(كۆرسىتىش_يىلتىز=كۆرسىتىش_يىل
     # The native DES code must always receive exactly eight bytes, even for "".
     화면열쇠 = 화면암호[:8].ljust(8, b'\0')
     def رەت_قىممىتى(ئاتى, قىممىتى):
-        return 'static const unsigned char '+ئاتى+'[] = {'+','.join(str(수) for 수 in قىممىتى)+'};\n'
+        return 'static const unsigned char '+ئاتى+'[] = {'+','.join(str(سان) for سان in قىممىتى)+'};\n'
     머리 = رەت_قىممىتى('كۆچمە_ئاچقۇچ', ئاچقۇچ_قىممىتى.read_bytes())
     머리 += رەت_قىممىتى('셸암호요약', hashlib.sha256(قاپ_پارول).digest())
     머리 += رەت_قىممىتى('화면암호', 화면열쇠)

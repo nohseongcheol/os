@@ -34,7 +34,7 @@ def Ustvari_uporabnik_Space(koren_pot, shramba_pot, C_prevajalnik, 시플플번�
         Razred_pot = Path(작업경로)
         Izvedi_ukaz(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', Razred_pot, '-sourcepath', Razred_pot, '-d', Razred_pot] +
-            [podatki_položaj for podatki_položaj in sorted((shramba_pot / 'os/uporabnik/자바').glob('*.java')) if podatki_položaj.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [podatki_položaj for podatki_položaj in sorted((shramba_pot / 'os/uporabnik/Java').glob('*.java')) if podatki_položaj.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         Izvedi_ukaz(['sh', shramba_pot / 'compiler/미리번역.sh', '--entry', 'orodje_vnos.Zaženi',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(Razred_pot.glob('*.class')))
     압축해제경로 = koren_pot / 'vendor/uzlib'

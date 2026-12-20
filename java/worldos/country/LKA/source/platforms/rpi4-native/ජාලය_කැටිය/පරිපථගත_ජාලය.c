@@ -191,8 +191,8 @@ int 유선장치있음(void) {
 err_t පිළියෙල_කරන්න_පරිපථගත_ජාලය(struct netif *ජංගම_අගය) {
     unsigned char යොමුව[6];
     if (!유선장치있음() || !보드기계주소(යොමුව) || (යොමුව[0] & 1)) return ERR_IF;
-    unsigned 합 = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) 합 |= යොමුව[순번];
-    if (!합) return ERR_IF;
+    unsigned එකතුව = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) එකතුව |= යොමුව[순번];
+    if (!එකතුව) return ERR_IF;
     memset(&පරිපථගත_අගය, 0, sizeof(පරිපථගත_අගය));
     유선저장기(GENET_INTRL2_CPU_SET_MASK) = UINT32_MAX;
     유선저장기(GENET_RX_DMA_CTRL) = 유선저장기(GENET_TX_DMA_CTRL) = 0;
@@ -228,9 +228,9 @@ err_t පිළියෙල_කරන්න_පරිපථගත_ජාලය(s
 }
 void 유선망살피기(struct netif *ජංගම_අගය) {
     if (!පරිපථගත_අගය.පිළියෙල_කරන්න) return;
-    uintptr_t 지금 = 보드밀리초();
-    if (지금 >= පරිපථගත_අගය.다음확인) {
-        පරිපථගත_අගය.다음확인 = 지금 + 500;
+    uintptr_t දැන් = 보드밀리초();
+    if (දැන් >= පරිපථගත_අගය.다음확인) {
+        පරිපථගත_අගය.다음확인 = දැන් + 500;
         물리읽기(BRGPHY_MII_BMSR);
         int තත්වය_අගය = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned ක්_රමය_ප්_රකාරය = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;

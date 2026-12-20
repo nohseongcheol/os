@@ -38,9 +38,9 @@ def порча():
             # Only the extracted test copy is modified. The actual vendored source stays unchanged.
             번역기 = манбаъ / 'vendor/tinycc/libtcc.c'
             матни_асосӣ = 번역기.read_text()
-            위치 = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
-            assert матни_асосӣ.count(위치) == 1
-            번역기.write_text(матни_асосӣ.replace(위치, 위치 + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
+            макон = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
+            assert матни_асосӣ.count(макон) == 1
+            번역기.write_text(матни_асосӣ.replace(макон, макон + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
             재연결('modified-tinycc.log', ['--tinycc', '--sdk', str(인수.sdk.resolve()),
                                          '--libassh-archive', 'build/relinked/libassh.a'])
             расм_қимат = манбаъ / 'build/relinked/kernel8.img'
@@ -76,10 +76,10 @@ def порча():
                 for 자리 in range(0, len(시험), 64):
                     фиристодан(시험[자리:자리+64].hex(), b'hex> ')
                 assert b'LOADED' in фиристодан('.')
-                결과 = фиристодан('cc /relink.c -o /relink')
-                assert b'Compiled native ARM64 ELF' in 결과, 결과
-                결과 = фиристодан('run /relink')
-                assert b'LGPL_RELINKED_TINYCC_2026' in 결과 and b'exit 0' in 결과, 결과
+                натиҷа = фиристодан('cc /relink.c -o /relink')
+                assert b'Compiled native ARM64 ELF' in натиҷа, натиҷа
+                натиҷа = фиристодан('run /relink')
+                assert b'LGPL_RELINKED_TINYCC_2026' in натиҷа and b'exit 0' in натиҷа, натиҷа
                 гузориш_қимат['checks'].append('Booted modified kernel; guest cc compiled source requiring new macro; resulting ELF executed')
             finally:
                 интихоб_қимат.close()

@@ -1,4 +1,4 @@
-/* dearbh_dàta 화면 메모리와 기존 C 호출 규약만 연결한다. 합성 구현은 tùs/화면합성.java. */
+/* dearbh_dàta sgàilean 메모리와 기존 C 호출 규약만 연결한다. 합성 구현은 tùs/화면합성.java. */
 #include "../명명/기계연결이름.h"
 #include "화면정보.h"
 static volatile uint32_t *화소들;
@@ -9,8 +9,8 @@ extern int 자바그림범위(int,int,int,int),자바그림범위값(int),자바
 uintptr_t 보드표시화소읽기(uintptr_t 가로,uintptr_t inghearach_suidhich){
     return 화소들&&가로<화면너비&&inghearach_suidhich<화면높이?화소들[inghearach_suidhich*화면줄낱말수+가로]:0;
 }
-void 보드표시화소쓰기(uintptr_t 가로,uintptr_t inghearach_suidhich,uintptr_t 색){
-    if(화소들&&가로<화면너비&&inghearach_suidhich<화면높이)화소들[inghearach_suidhich*화면줄낱말수+가로]=(uint32_t)색;
+void 보드표시화소쓰기(uintptr_t 가로,uintptr_t inghearach_suidhich,uintptr_t dath){
+    if(화소들&&가로<화면너비&&inghearach_suidhich<화면높이)화소들[inghearach_suidhich*화면줄낱말수+가로]=(uint32_t)dath;
 }
 void bòrd_Ullaich_tarraing(volatile uint32_t *dàta,unsigned 폭,unsigned faid_VALUE,unsigned beàrn_eadar_dà_loidhne_VALUE){
     화소들=dàta;화면너비=폭;화면높이=faid_VALUE;화면줄낱말수=beàrn_eadar_dà_loidhne_VALUE/4;자바그림준비((int)폭,(int)faid_VALUE);
@@ -25,6 +25,10 @@ int 보드그림범위(int *가로,int *inghearach_suidhich,int *폭,int *faid_V
 }
 int bòrd_Start_tarraing(int 가로,int inghearach_suidhich,int 폭,int faid_VALUE){return 자바그림시작(가로,inghearach_suidhich,폭,faid_VALUE);}
 void bòrd_Coilean_tarraing(void){자바그림마침();}
-uintptr_t bòrd_pel(uintptr_t 가로,uintptr_t inghearach_suidhich,uintptr_t 색){return (unsigned)자바그림화소((int)가로,(int)inghearach_suidhich,(int)색);}
-void 보드사각그림(int 가로,int inghearach_suidhich,int 폭,int faid_VALUE,uint32_t 색){자바사각그림(가로,inghearach_suidhich,폭,faid_VALUE,(int)색);}
+uintptr_t bòrd_pel(uintptr_t 가로,uintptr_t inghearach_suidhich,uintptr_t dath){return (unsigned)자바그림화소((int)가로,(int)inghearach_suidhich,(int)dath);}
+void 보드사각그림(int 가로,int inghearach_suidhich,int 폭,int faid_VALUE,uint32_t dath){자바사각그림(가로,inghearach_suidhich,폭,faid_VALUE,(int)dath);}
 void bòrd_tomhaire(int 가로,int inghearach_suidhich,unsigned cruth_VALUE){자바포인터(가로,inghearach_suidhich,(int)cruth_VALUE);}
+
+extern __typeof__(bòrd_pel) board_pixel __attribute__((alias("bòrd_pel")));
+extern __typeof__(보드표시화소쓰기) board_framebuffer_write __attribute__((alias("보드표시화소쓰기")));
+extern __typeof__(보드표시화소읽기) board_framebuffer_read __attribute__((alias("보드표시화소읽기")));

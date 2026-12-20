@@ -70,9 +70,9 @@ public final class 파일보존 {
             SMS_Teirminéal.Scríobh("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         Stóras_gléas_nasc.teicneolaíocht_faisnéise_ar_fáil = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { SMS_Teirminéal.Scríobh("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int aonú = 보존본검사(0), dóú = 보존본검사(1);
+        if (aonú < 0 && dóú < 0) { SMS_Teirminéal.Scríobh("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = aonú >= dóú ? 0 : 1; 세대번호 = aonú >= dóú ? aonú : dóú;
         if (Lód(현재보존본) < 0) {
             SMS_Teirminéal.Scríobh("STORE read failed; halted to preserve files\n"); gléas_VALUE.정지();
         }

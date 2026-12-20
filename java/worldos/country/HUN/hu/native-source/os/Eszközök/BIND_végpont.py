@@ -11,7 +11,7 @@ def BIND_végpont():
     elemez_ÉRTÉK.add_argument('files', nargs='+', help='Név=ELF경로')
     paraméter_argumentum = elemez_ÉRTÉK.parse_args()
     if len(paraméter_argumentum.files) > 32:
-        elemez_ÉRTÉK.error('app_f5044b9b 최대 32개')
+        elemez_ÉRTÉK.error('app_f5044b9b maximum 32개')
     항목들 = []
     이름들 = set()
     for bejegyzés_ÉRTÉK in paraméter_argumentum.files:

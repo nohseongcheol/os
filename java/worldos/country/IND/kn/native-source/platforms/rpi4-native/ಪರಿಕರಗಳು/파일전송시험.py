@@ -21,7 +21,7 @@ def ಚಲಾಯಿಸು_2():
               'kernel_sha256': hashlib.sha256((ಬಿಂಬಿಸು_ಮೂಲ / 'build/kernel8.img').read_bytes()).hexdigest()}
     대화기록 = bytearray()
     자바원문 = ಮಾಪನ_ಡೇಟಾ / '꾸러미시험.java'
-    자바원문.write_text('public class 꾸러미시험 { public static void main(String[] 인수) throws Exception { ಕನ್ನಡ.자체.ಔಟ್_ಪುಟ್.ಬರೆ_ಸಾಲು("JAR ಪೂರೈಸು_ಆದೇಶ: " + 인수[0]); ಕನ್ನಡ.자체.ಕಡತ.ಬರೆ("jar.txt", "자체 ಕರ್ನಲ್_ಮೌಲ್ಯ ಕಡತ"); ಕನ್ನಡ.자체.ಔಟ್_ಪುಟ್.ಬರೆ_ಸಾಲು(ಕನ್ನಡ.자체.ಕಡತ.ಓದು("jar.txt")); } }', encoding='utf-8')
+    자바원문.write_text('public class 꾸러미시험 { public static void main(String[] ಆರ್ಗ್ಯುಮೆಂಟುಗಳು) throws Exception { ಕನ್ನಡ.자체.ಔಟ್_ಪುಟ್.ಬರೆ_ಸಾಲು("JAR ಪೂರೈಸು_ಆದೇಶ: " + ಆರ್ಗ್ಯುಮೆಂಟುಗಳು[0]); ಕನ್ನಡ.자체.ಕಡತ.ಬರೆ("jar.txt", "자체 ಕರ್ನಲ್_ಮೌಲ್ಯ ಕಡತ"); ಕನ್ನಡ.자체.ಔಟ್_ಪುಟ್.ಬರೆ_ಸಾಲು(ಕನ್ನಡ.자체.ಕಡತ.ಓದು("jar.txt")); } }', encoding='utf-8')
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(ಬಿಂಬಿಸು_ಮೂಲ/'build/java-library/classes'), '-d', str(ಮಾಪನ_ಡೇಟಾ), str(자바원문)])
     ಅರ್ಖೀವ್ = io.BytesIO()
     with zipfile.ZipFile(ಅರ್ಖೀವ್, 'w', zipfile.ZIP_DEFLATED) as 자바꾸러미:
@@ -84,7 +84,7 @@ def ಚಲಾಯಿಸು_2():
             ಪಠ್ಯ = ಶೆಲ್('./인사.jar 세상')
             assert 'JAR ಪೂರೈಸು_ಆದೇಶ: 세상' in ಪಠ್ಯ and 'exit 0' in ಪಠ್ಯ, ಪಠ್ಯ
             ದೃಢೀಕರಣ_ವರದಿ['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct ಡೇಟಾ { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct ಡೇಟಾ ಮೌಲ್ಯ = {합(10), 1.25}; if (ಮೌಲ್ಯ.수 != 55 || ಮೌಲ್ಯ.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = ರಚಿಸು_ಫೈಲ್("cc.txt", ಓದು_ಬರೆ | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; ಬರೆ_ಫೈಲ್_ಡೇಟಾ(문서, 인사, sizeof(인사)-1); ಮುಚ್ಚು_ಫೈಲ್(문서); ಬರೆ_ಫೈಲ್_ಡೇಟಾ(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct ಡೇಟಾ { int ಅಂಕಿ; double 비율; };\nint ಮೊತ್ತ(int n) { return n ? n + ಮೊತ್ತ(n-1) : 0; }\nint main(void) { struct ಡೇಟಾ ಮೌಲ್ಯ = {ಮೊತ್ತ(10), 1.25}; if (ಮೌಲ್ಯ.ಅಂಕಿ != 55 || ಮೌಲ್ಯ.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int ದಸ್ತಾವೇಜು = ರಚಿಸು_ಫೈಲ್("cc.txt", ಓದು_ಬರೆ | 없으면만들기 | 내용비우기, 0600); if (ದಸ್ತಾವೇಜು < 0) return 1; ಬರೆ_ಫೈಲ್_ಡೇಟಾ(ದಸ್ತಾವೇಜು, 인사, sizeof(인사)-1); ಮುಚ್ಚು_ಫೈಲ್(ದಸ್ತಾವೇಜು); ಬರೆ_ಫೈಲ್_ಡೇಟಾ(1, 인사, sizeof(인사)-1); return 0; }\n'
             ಫೈಲ್_ವರ್ಗಾವಣೆ_ಸಂಪರ್ಕ.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             ಪಠ್ಯ = ಶೆಲ್('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in ಪಠ್ಯ and 'exit 0' in ಪಠ್ಯ, ಪಠ್ಯ
             ಪಠ್ಯ = ಶೆಲ್('run 한글.elf'); assert 'CC NATIVE PASS' in ಪಠ್ಯ and 'exit 0' in ಪಠ್ಯ, ಪಠ್ಯ
@@ -103,8 +103,8 @@ def ಚಲಾಯಿಸು_2():
             ಪಠ್ಯ=ಶೆಲ್('run --linux 리눅스인사 한글인수');assert 예상결과+'exit 0' in ಪಠ್ಯ,ಪಠ್ಯ
             assert 'LINUX ELF FILE IO' in ಶೆಲ್('cat linux.txt')
             ಫೈಲ್_ವರ್ಗಾವಣೆ_ಸಂಪರ್ಕ.delete('리눅스인사');ಫೈಲ್_ವರ್ಗಾವಣೆ_ಸಂಪರ್ಕ.delete('linux.txt')
-            ಫೈಲ್_ವರ್ಗಾವಣೆ_ಸಂಪರ್ಕ.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in ಶೆಲ್('./거짓.elf');ಫೈಲ್_ವರ್ಗಾವಣೆ_ಸಂಪರ್ಕ.delete('거짓.elf')
+            ಫೈಲ್_ವರ್ಗಾವಣೆ_ಸಂಪರ್ಕ.storbinary('STOR ಅಸತ್ಯ.elf',io.BytesIO(b'plain text'))
+            assert '실행할 ಅಂಕಿ 없습니다:' in ಶೆಲ್('./ಅಸತ್ಯ.elf');ಫೈಲ್_ವರ್ಗಾವಣೆ_ಸಂಪರ್ಕ.delete('ಅಸತ್ಯ.elf')
             ದೃಢೀಕರಣ_ವರದಿ['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as 되돌림서버항목:
                 통신원문 = ಮಾಪನ_ಡೇಟಾ/'바깥통신.java'
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             ಪಠ್ಯ=수신하기();assert 'INBOUND TCP UDP PASS' in ಪಠ್ಯ and 'exit 0' in ಪಠ್ಯ,ಪಠ್ಯ
             ದೃಢೀಕರಣ_ವರದಿ['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             ಫೈಲ್_ವರ್ಗಾವಣೆ_ಸಂಪರ್ಕ.delete('서버시험.class')
-            명령열 = 'public class 빛 { public static void main(String[] 인수) throws Exception { int 합 = 0; int 수 = 1; while (수 <= 10) { 합 = 합 + 수; 수 = 수 + 1; } ಕನ್ನಡ.자체.ಔಟ್_ಪುಟ್.수쓰기(합); ಕನ್ನಡ.자체.ಕಡತ.ಬರೆ("aot.txt", "한글 AOT ಕಡತ 😀"); ಕನ್ನಡ.자체.ಔಟ್_ಪುಟ್.ಬರೆ_ಸಾಲು(ಕನ್ನಡ.자체.ಕಡತ.ಓದು("aot.txt")); } }'
+            명령열 = 'public class 빛 { public static void main(String[] ಆರ್ಗ್ಯುಮೆಂಟುಗಳು) throws Exception { int ಮೊತ್ತ = 0; int ಅಂಕಿ = 1; while (ಅಂಕಿ <= 10) { ಮೊತ್ತ = ಮೊತ್ತ + ಅಂಕಿ; ಅಂಕಿ = ಅಂಕಿ + 1; } ಕನ್ನಡ.자체.ಔಟ್_ಪುಟ್.수쓰기(ಮೊತ್ತ); ಕನ್ನಡ.자체.ಕಡತ.ಬರೆ("aot.txt", "한글 AOT ಕಡತ 😀"); ಕನ್ನಡ.자체.ಔಟ್_ಪುಟ್.ಬರೆ_ಸಾಲು(ಕನ್ನಡ.자체.ಕಡತ.ಓದು("aot.txt")); } }'
             ಫೈಲ್_ವರ್ಗಾವಣೆ_ಸಂಪರ್ಕ.storbinary('STOR 빛.java', io.BytesIO(명령열.encode()))
             ಪಠ್ಯ = ಶೆಲ್('javac 빛.java'); assert 'exit 0' in ಪಠ್ಯ and 'Compiled:' in ಪಠ್ಯ, ಪಠ್ಯ
             ಪಠ್ಯ = ಶೆಲ್('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in ಪಠ್ಯ and 'exit 0' in ಪಠ್ಯ, ಪಠ್ಯ
@@ -169,10 +169,10 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             ಸ್ಥಾಯಿ_ಮೂಲ=ಮಾಪನ_ಡೇಟಾ/'정적시험.java'
             ಸ್ಥಾಯಿ_ಮೂಲ.write_text('''public class 정적시험 {
  static int ಬಿಂಬಿಸು_ಮೂಲ = 3;
- static int 합(int n) { return n == 0 ? 0 : n + 합(n-1); }
- public static void main(String[] 인수) {
-  int[] ಮೌಲ್ಯ = new int[] {ಬಿಂಬಿಸು_ಮೂಲ, 합(10)};
-  System.out.println(ಮೌಲ್ಯ[0] + ಮೌಲ್ಯ[1]); System.out.println(인수[0]);
+ static int ಮೊತ್ತ(int n) { return n == 0 ? 0 : n + ಮೊತ್ತ(n-1); }
+ public static void main(String[] ಆರ್ಗ್ಯುಮೆಂಟುಗಳು) {
+  int[] ಮೌಲ್ಯ = new int[] {ಬಿಂಬಿಸು_ಮೂಲ, ಮೊತ್ತ(10)};
+  System.out.println(ಮೌಲ್ಯ[0] + ಮೌಲ್ಯ[1]); System.out.println(ಆರ್ಗ್ಯುಮೆಂಟುಗಳು[0]);
  }
 }''',encoding='utf-8')
             subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-d',str(ಮಾಪನ_ಡೇಟಾ),str(ಸ್ಥಾಯಿ_ಮೂಲ)])

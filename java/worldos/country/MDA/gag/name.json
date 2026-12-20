@@ -119,11 +119,20 @@
     "native_review": "pending"
   },
   "error": {
-    "text": "error",
-    "identifier": "error",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Kusurluk",
+    "identifier": "Kusurluk",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/gag.json / error",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "error",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "event": {
     "text": "event",
@@ -147,11 +156,20 @@
     "native_review": "pending"
   },
   "file": {
-    "text": "file",
-    "identifier": "file",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Fayl",
+    "identifier": "Fayl",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/gag.json / nstab-image",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "file",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "initialize": {
     "text": "initialize",
@@ -189,11 +207,20 @@
     "native_review": "pending"
   },
   "messages": {
-    "text": "messages",
-    "identifier": "messages",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Sistema tekstleri",
+    "identifier": "Sistema_tekstleri",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/gag.json / allmessages",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "messages",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "mode": {
     "text": "mode",

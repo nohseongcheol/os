@@ -1,8 +1,8 @@
-#include "../명명/စက်ချိတ်အမည်များ.h"
+#include "../အမည်ပေးခြင်း/စက်ချိတ်အမည်များ.h"
 /* Passive FTP service in EL1. Uploads commit to the Java RAM VFS only after EOF. */
 #include "ကွန်ရက်အလွှာစု.h"
 #include "string.h"
-#include "파일규약.h"
+#include "ဖိုင်ဒွိစုံကြားခံစံ.h"
 extern uintptr_t 보드밀리초(void);
 extern int32_t 자바파일항목길이(int32_t), 자바파일항목바이트(int32_t,int32_t), 자바파일항목크기(int32_t);
 extern int32_t 자바파일항목개수(void);
@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == 응답크기) { 응답크기 = 응답전송량 = 0; if (ပရိုဂရမ်ထွက်) ချိတ်ဆက်မှုဖြုတ်(); }
 }
+
+extern __typeof__(ဖိုင်လွှဲပြောင်းထိန်းချုပ်) ftp_control __attribute__((alias("ဖိုင်လွှဲပြောင်းထိန်းချုပ်")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

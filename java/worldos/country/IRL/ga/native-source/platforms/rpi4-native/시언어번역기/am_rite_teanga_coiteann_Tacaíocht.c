@@ -52,7 +52,7 @@ long double strtold(const char*teaghrán_sonraí,char**cuir_deireadh_le_OFFSET){
     for(;;){int pointe_cóid=*teaghrán_sonraí,sprioc_sonraí=pointe_cóid>='0'&&pointe_cóid<='9'?pointe_cóid-'0':pointe_cóid>='a'&&pointe_cóid<='f'?pointe_cóid-'a'+10:pointe_cóid>='A'&&pointe_cóid<='F'?pointe_cóid-'A'+10:99;
         if(pointe_cóid=='.'&&!소수부){소수부=1;teaghrán_sonraí++;continue;}if(sprioc_sonraí>=Cúlra_VALUE)break;하나라도=1;teaghrán_sonraí++;임시값=임시값*Cúlra_VALUE+sprioc_sonraí;if(소수부)scálaigh*=Cúlra_VALUE;
     }임시값/=scálaigh;
-    if((Cúlra_VALUE==10&&(*teaghrán_sonraí=='e'||*teaghrán_sonraí=='E'))||(Cúlra_VALUE==16&&(*teaghrán_sonraí=='p'||*teaghrán_sonraí=='P'))){const char*seó_VALUE=teaghrán_sonraí++;int 빼기=0;if(*teaghrán_sonraí=='-'||*teaghrán_sonraí=='+')빼기=*teaghrán_sonraí++=='-';int mír_COUNT=0,iontráil_COUNT=0;while(*teaghrán_sonraí>='0'&&*teaghrán_sonraí<='9'){iontráil_COUNT++;if(mír_COUNT<20000)mír_COUNT=mír_COUNT*10+*teaghrán_sonraí-'0';teaghrán_sonraí++;}if(!iontráil_COUNT)teaghrán_sonraí=seó_VALUE;else{long double fachtóir=Cúlra_VALUE==16?2:10;while(mír_COUNT-->0&&mír_COUNT<200000)임시값=빼기?임시값/fachtóir:임시값*fachtóir;}}
+    if((Cúlra_VALUE==10&&(*teaghrán_sonraí=='e'||*teaghrán_sonraí=='E'))||(Cúlra_VALUE==16&&(*teaghrán_sonraí=='p'||*teaghrán_sonraí=='P'))){const char*seó_VALUE=teaghrán_sonraí++;int lúide=0;if(*teaghrán_sonraí=='-'||*teaghrán_sonraí=='+')lúide=*teaghrán_sonraí++=='-';int mír_COUNT=0,iontráil_COUNT=0;while(*teaghrán_sonraí>='0'&&*teaghrán_sonraí<='9'){iontráil_COUNT++;if(mír_COUNT<20000)mír_COUNT=mír_COUNT*10+*teaghrán_sonraí-'0';teaghrán_sonraí++;}if(!iontráil_COUNT)teaghrán_sonraí=seó_VALUE;else{long double fachtóir=Cúlra_VALUE==16?2:10;while(mír_COUNT-->0&&mír_COUNT<200000)임시값=lúide?임시값/fachtóir:임시값*fachtóir;}}
     if(cuir_deireadh_le_OFFSET)*cuir_deireadh_le_OFFSET=(char*)(하나라도?teaghrán_sonraí:Start_OFFSET);return 음수여부?-임시값:임시값;
 }
 double strtod(const char*teaghrán_sonraí,char**보조항목){return (double)strtold(teaghrán_sonraí,보조항목);}float strtof(const char*teaghrán_sonraí,char**보조항목){return (float)strtold(teaghrán_sonraí,보조항목);}
@@ -71,7 +71,7 @@ int open(const char*Ainm,int 설정비트,...){
 }
 int close(int comhad_hanla){if(comhad_hanla==100){출력열림=0;return 0;}if(comhad_hanla>=128&&comhad_hanla<152){열림[comhad_hanla-128].사용량=0;return 0;}intptr_t 반환값=사용자호출(4,comhad_hanla,0,0,0,0,0);if(반환값<0){ERREÁID=-반환값;return -1;}return 0;}
 long read(int comhad_hanla,void*sonraí,size_t mír_COUNT){
-    if(comhad_hanla>=128&&comhad_hanla<152&&열림[comhad_hanla-128].사용량){int 순번=comhad_hanla-128;const 번역기자원*반환값=&번역기자원들[열림[순번].LOOKUP_INDEX];size_t 왼쪽=반환값->Méid-열림[순번].suíomh;if(mír_COUNT>왼쪽)mír_COUNT=왼쪽;memcpy(sonraí,반환값->sonraí+열림[순번].suíomh,mír_COUNT);열림[순번].suíomh+=mír_COUNT;return mír_COUNT;}
+    if(comhad_hanla>=128&&comhad_hanla<152&&열림[comhad_hanla-128].사용량){int 순번=comhad_hanla-128;const 번역기자원*반환값=&번역기자원들[열림[순번].LOOKUP_INDEX];size_t clé=반환값->Méid-열림[순번].suíomh;if(mír_COUNT>clé)mír_COUNT=clé;memcpy(sonraí,반환값->sonraí+열림[순번].suíomh,mír_COUNT);열림[순번].suíomh+=mír_COUNT;return mír_COUNT;}
     intptr_t 반환값=사용자호출(2,comhad_hanla,(uintptr_t)sonraí,mír_COUNT,0,0,0);if(반환값<0){ERREÁID=-반환값;return -1;}return 반환값;
 }
 long write(int comhad_hanla,const void*sonraí,size_t mír_COUNT){
@@ -99,8 +99,8 @@ int fputs(const char*teaghrán_sonraí,FILE*comhad_iontráil){return fwrite(teag
 static void 넣기(char*tomhas_sonraí,size_t 용량한도,size_t*현재위치,char pointe_cóid){if(*현재위치+1<용량한도)tomhas_sonraí[*현재위치]=pointe_cóid;(*현재위치)++;}
 int vsnprintf(char*tomhas_sonraí,size_t 용량한도,const char*formáid,va_list 가변인수){
     size_t 현재위치=0;while(*formáid){if(*formáid!='%'){넣기(tomhas_sonraí,용량한도,&현재위치,*formáid++);continue;}formáid++;
-        int 왼쪽=0,영값=0,대체값=0;while(*formáid=='-'||*formáid=='0'||*formáid=='#'||*formáid=='+'||*formáid==' '){if(*formáid=='-')왼쪽=1;if(*formáid=='0')영값=1;if(*formáid=='#')대체값=1;formáid++;}
-        int 너비=0,정밀도=-1;if(*formáid=='*'){너비=va_arg(가변인수,int);formáid++;}else while(*formáid>='0'&&*formáid<='9')너비=너비*10+*formáid++-'0';
+        int clé=0,영값=0,대체값=0;while(*formáid=='-'||*formáid=='0'||*formáid=='#'||*formáid=='+'||*formáid==' '){if(*formáid=='-')clé=1;if(*formáid=='0')영값=1;if(*formáid=='#')대체값=1;formáid++;}
+        int leithead=0,정밀도=-1;if(*formáid=='*'){leithead=va_arg(가변인수,int);formáid++;}else while(*formáid>='0'&&*formáid<='9')leithead=leithead*10+*formáid++-'0';
         if(*formáid=='.'){formáid++;정밀도=0;if(*formáid=='*'){정밀도=va_arg(가변인수,int);formáid++;}else while(*formáid>='0'&&*formáid<='9')정밀도=정밀도*10+*formáid++-'0';}
         int 넓은글자=0;while(*formáid=='l'||*formáid=='z'||*formáid=='t'||*formáid=='j'||*formáid=='h'){if(*formáid!='h')넓은글자=1;formáid++;}
         char TYPE_catagóir=*formáid?*formáid++:0,maolán_Stóras[80];const char*teaghrán_sonraí=maolán_Stóras;size_t mír_COUNT=0;
@@ -115,11 +115,11 @@ int vsnprintf(char*tomhas_sonraí,size_t 용량한도,const char*formáid,va_lis
             do{digit_COUNT[사용량++]="0123456789abcdef"[VALUE%Cúlra_VALUE];VALUE/=Cúlra_VALUE;}while(VALUE);
             if(음수표시)maolán_Stóras[mír_COUNT++]='-';if(TYPE_catagóir=='p'||(대체값&&Cúlra_VALUE==16)){maolán_Stóras[mír_COUNT++]='0';maolán_Stóras[mír_COUNT++]='x';}
             for(int líon_VALUE=(int)사용량;정밀도>líon_VALUE&&mír_COUNT<sizeof(maolán_Stóras)-사용량;líon_VALUE++)maolán_Stóras[mír_COUNT++]='0';
-            if(영값&&!왼쪽&&정밀도<0)while(너비>(int)(mír_COUNT+사용량)&&mír_COUNT<sizeof(maolán_Stóras)-사용량)maolán_Stóras[mír_COUNT++]='0';
+            if(영값&&!clé&&정밀도<0)while(leithead>(int)(mír_COUNT+사용량)&&mír_COUNT<sizeof(maolán_Stóras)-사용량)maolán_Stóras[mír_COUNT++]='0';
             while(사용량)maolán_Stóras[mír_COUNT++]=digit_COUNT[--사용량];
         }else{maolán_Stóras[0]='?';mír_COUNT=1;}
-        if(너비>4096)너비=4096;while(!왼쪽&&너비>(int)mír_COUNT){넣기(tomhas_sonraí,용량한도,&현재위치,' ');너비--;}
-        for(size_t 순번=0;순번<mír_COUNT;순번++)넣기(tomhas_sonraí,용량한도,&현재위치,teaghrán_sonraí[순번]);while(왼쪽&&너비>(int)mír_COUNT){넣기(tomhas_sonraí,용량한도,&현재위치,' ');너비--;}
+        if(leithead>4096)leithead=4096;while(!clé&&leithead>(int)mír_COUNT){넣기(tomhas_sonraí,용량한도,&현재위치,' ');leithead--;}
+        for(size_t 순번=0;순번<mír_COUNT;순번++)넣기(tomhas_sonraí,용량한도,&현재위치,teaghrán_sonraí[순번]);while(clé&&leithead>(int)mír_COUNT){넣기(tomhas_sonraí,용량한도,&현재위치,' ');leithead--;}
     }if(용량한도)tomhas_sonraí[현재위치<용량한도?현재위치:용량한도-1]=0;return 현재위치;
 }
 int snprintf(char*tomhas_sonraí,size_t 용량한도,const char*comhad_iontráil,...){va_list 첫째값;va_start(첫째값,comhad_iontráil);int 반환값=vsnprintf(tomhas_sonraí,용량한도,comhad_iontráil,첫째값);va_end(첫째값);return 반환값;}
@@ -127,3 +127,5 @@ int sprintf(char*tomhas_sonraí,const char*comhad_iontráil,...){va_list 첫째�
 int vfprintf(FILE*sruth_VALUE,const char*comhad_iontráil,va_list 첫째값){char SECOND_VALUE[2048];int mír_COUNT=vsnprintf(SECOND_VALUE,sizeof(SECOND_VALUE),comhad_iontráil,첫째값);if(mír_COUNT>2047)mír_COUNT=2047;return fwrite(SECOND_VALUE,1,mír_COUNT,sruth_VALUE)==(size_t)mír_COUNT?mír_COUNT:-1;}
 int fprintf(FILE*sruth_VALUE,const char*comhad_iontráil,...){va_list 첫째값;va_start(첫째값,comhad_iontráil);int 반환값=vfprintf(sruth_VALUE,comhad_iontráil,첫째값);va_end(첫째값);return 반환값;}
 int printf(const char*comhad_iontráil,...){va_list 첫째값;va_start(첫째값,comhad_iontráil);int 반환값=vfprintf(stdout,comhad_iontráil,첫째값);va_end(첫째값);return 반환값;}
+
+extern __typeof__(시언어출력) cc_output __attribute__((alias("시언어출력")));

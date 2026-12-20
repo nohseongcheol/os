@@ -86,7 +86,7 @@ def стварыць_увядзенне(args):
         for i, p in enumerate(inputs + dependencies):
             if p.is_dir():
                 if p == output.parent or p in output.parents:
-                    raise 컴파일오류('Выхад 디렉터리를 포함한 입력 디렉터리는 사용할 수 없음')
+                    raise 컴파일오류('Выхад 디렉터리를 포함한 Увод 디렉터리는 사용할 수 없음')
                 dest = lib / ('dependency-' + str(i))
                 shutil.copytree(str(p), str(dest), symlinks=False)
                 paths.append(str(dest.relative_to(app)))
@@ -106,7 +106,7 @@ def стварыць_увядзенне(args):
                 shutil.copy2(str(p), str(dest))
                 paths.append(str(dest.relative_to(app)))
             else:
-                raise 컴파일오류('апора_значэнне 입력: .java, .class, .jar, клас_значэнне/리소스 디렉터리')
+                raise 컴파일오류('апора_значэнне Увод: .java, .class, .jar, клас_значэнне/리소스 디렉터리')
             if p.is_file():
                 digests[str(p)] = hashlib.sha256(p.read_bytes()).hexdigest()
         if sources:

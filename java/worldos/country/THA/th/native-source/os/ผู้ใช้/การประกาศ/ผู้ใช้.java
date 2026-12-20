@@ -8,13 +8,13 @@ public final class ผู้ใช้ {
     public static native int 파일저장확정(int 파일서술자);
     public static native int 파일읽기(int[] ชื่อ, int[] ข้อมูล);
     public static native int 문자쓰기(int 문자);
-    public static native int 파일쓰기(int[] ชื่อ, int[] ข้อมูล, int 길이);
+    public static native int 파일쓰기(int[] ชื่อ, int[] ข้อมูล, int ความยาว);
     public static native int เขียน(String เนื้อหา_ค่า);
     public static native int 인수개수();
     public static native String อาร์กิวเมนต์(int ดัชนี);
     public static native int 실행권한();
     public static native int เปิด_เครือข่าย(int ท้องถิ่น_แปลง);
-    public static native int ส่ง_ข้อมูล(int จุดจับ_ค่า, int อีเมล, int ปลายทาง_แปลง, int[] ข้อมูล, int 길이);
+    public static native int ส่ง_ข้อมูล(int จุดจับ_ค่า, int อีเมล, int ปลายทาง_แปลง, int[] ข้อมูล, int ความยาว);
     public static native int รับ_ข้อมูล(int จุดจับ_ค่า, int[] ข้อมูล, int 제한밀리초);
     public static native int ปิด_เครือข่าย(int จุดจับ_ค่า);
     public static native int 내주소();

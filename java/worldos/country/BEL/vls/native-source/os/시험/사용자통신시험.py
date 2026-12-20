@@ -63,11 +63,11 @@ class 가상기계:
     def 명령(self, 문자열, 기대):
         시작 = len(self.기록)
         self.직렬.sendall((문자열 + '\n').encode())
-        결과 = self.기다림('jkoros> ', 시작)
+        resultaat = self.기다림('jkoros> ', 시작)
         for 문구 in 기대:
-            assert 문구 in 결과, (문자열, 문구, 결과)
-        assert 'PANIC' not in 결과, 결과
-        return 결과
+            assert 문구 in resultaat, (문자열, 문구, resultaat)
+        assert 'PANIC' not in resultaat, resultaat
+        return resultaat
 
     def 닫기(self):
         self.직렬.close()
@@ -156,7 +156,7 @@ def 보호커널(폴더):
     for 이름, 자료 in 변형들.items():
         파일 = 폴더 / (이름 + '.elf'); 파일.write_bytes(자료)
         항목들.append(이름 + '=' + str(파일))
-    subprocess.run([sys.executable, str(위치 / '도구/묶기.py'), '-o', str(폴더 / 'apps.bin')] + 항목들, check=True)
+    subprocess.run([sys.executable, str(위치 / 'Ulpmiddeln/묶기.py'), '-o', str(폴더 / 'apps.bin')] + 항목들, check=True)
     원문 = 폴더 / 'apps.s'
     원문.write_text('.section .rodata.apps,"a"\n.globl app_blob_start,app_blob_end\napp_blob_start:\n.incbin "' +
                    str(폴더 / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')
@@ -168,7 +168,7 @@ def 보호커널(폴더):
 
 
 def 실행():
-    결과 = {}
+    resultaat = {}
     서버 = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     서버.bind(('127.0.0.1', 0))
     서버.settimeout(0.1)
@@ -198,7 +198,7 @@ def 실행():
                 기계.명령('run stress {}'.format(창구), ['UDP STRESS PASS', 'Exit: 0'])
                 기계.명령('run udp 10.0.2.2 {} drop-me'.format(창구), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 기계.명령('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                결과[종류] = 기계.기록.decode('utf-8', 'replace')
+                resultaat[종류] = 기계.기록.decode('utf-8', 'replace')
                 print('PASS: {} 사용자 ELF/ring 3/인수/UDP 호스트 왕복/시간 초과/셸 복귀'.format(종류), flush=True)
             finally:
                 try: 기계.명령('net', [])
@@ -210,7 +210,7 @@ def 실행():
             기계.명령('net', ['NET unavailable'])
             기계.명령('run udp 10.0.2.2 9 hello', ['UDP OPEN FAILED', 'Exit: 3'])
             기계.명령('run hello', ['USER MODE ring 3', 'Exit: 0'])
-            결과['no_nic'] = 기계.기록.decode()
+            resultaat['no_nic'] = 기계.기록.decode()
         finally: 기계.닫기()
         with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as 임시:
             기계 = 가상기계(보호커널(Path(임시)), 망=False)
@@ -219,7 +219,7 @@ def 실행():
                                    ('spin', 124), ('badelf', -8), ('badentry', -8), ('badtable', -8), ('badsize', -8)]:
                     기계.명령('run ' + 이름, ['Exit: ' + str(상태)])
                     기계.명령('run hello', ['USER MODE ring 3', 'Exit: 0'])
-                결과['protection'] = 기계.기록.decode()
+                resultaat['protection'] = 기계.기록.decode()
                 print('PASS: 사용자 메모리/포트 격리, 잘못된 포인터/ELF, CPU 예외, 무한 반복 제한', flush=True)
             finally:
                 (위치 / 'build/보호시험-last.log').write_bytes(기계.기록)
@@ -228,8 +228,8 @@ def 실행():
         종료.set()
         일꾼.join(timeout=2)
         서버.close()
-    결과['host_udp_received'] = [{'length': len(자료), 'sha256': hashlib.sha256(자료).hexdigest()} for 자료 in 받은것]
-    (위치 / 'build/사용자통신시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    resultaat['host_udp_received'] = [{'length': len(자료), 'sha256': hashlib.sha256(자료).hexdigest()} for 자료 in 받은것]
+    (위치 / 'build/사용자통신시험.json').write_text(json.dumps(resultaat, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

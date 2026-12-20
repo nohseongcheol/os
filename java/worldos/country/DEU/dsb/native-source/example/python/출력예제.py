@@ -1,3 +1,3 @@
-from 한국어 import 출력
-출력("PYTHON 출력: dsb 😀")
-출력(6 * 7)
+from 한국어 import Wudaśe
+Wudaśe("PYTHON Wudaśe: dsb 😀")
+Wudaśe(6 * 7)

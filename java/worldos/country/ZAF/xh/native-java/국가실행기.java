@@ -8,52 +8,52 @@ import java.util.*;
 /** 독립 국가판의 의존성 검사·복원·yakha_inkqubo·실행을 맡는 umsingathi Java Izixhobo. */
 public final class 국가실행기 {
     static final class 자료해석기 {
-        final String UMTHOMBO; int 위치;
+        final String UMTHOMBO; int Indawo;
         자료해석기(String Umbhalo) { UMTHOMBO = Umbhalo; }
-        void 빈칸() { while (위치 < UMTHOMBO.length() && Character.isWhitespace(UMTHOMBO.charAt(위치))) 위치++; }
+        void 빈칸() { while (Indawo < UMTHOMBO.length() && Character.isWhitespace(UMTHOMBO.charAt(Indawo))) Indawo++; }
         Object Funda() {
-            빈칸(); char ikharakhtha_ixabiso = UMTHOMBO.charAt(위치++);
+            빈칸(); char ikharakhtha_ixabiso = UMTHOMBO.charAt(Indawo++);
             if (ikharakhtha_ixabiso == '{') {
                 Map<String,Object> 결과 = new LinkedHashMap<>(); 빈칸();
-                if (UMTHOMBO.charAt(위치) == '}') { 위치++; return 결과; }
+                if (UMTHOMBO.charAt(Indawo) == '}') { Indawo++; return 결과; }
                 while (true) {
-                    String Igama = (String)Funda(); 빈칸(); if (UMTHOMBO.charAt(위치++) != ':') throw new IllegalArgumentException("iingcombolo isinqandi_esimiselweyo_ixabiso Impazamo");
-                    결과.put(Igama, Funda()); 빈칸(); char isinqandi_esimiselweyo_ixabiso = UMTHOMBO.charAt(위치++);
+                    String Igama = (String)Funda(); 빈칸(); if (UMTHOMBO.charAt(Indawo++) != ':') throw new IllegalArgumentException("iingcombolo isinqandi_esimiselweyo_ixabiso Impazamo");
+                    결과.put(Igama, Funda()); 빈칸(); char isinqandi_esimiselweyo_ixabiso = UMTHOMBO.charAt(Indawo++);
                     if (isinqandi_esimiselweyo_ixabiso == '}') return 결과; if (isinqandi_esimiselweyo_ixabiso != ',') throw new IllegalArgumentException("iingcombolo isinqandi_esimiselweyo_ixabiso Impazamo");
                 }
             }
             if (ikharakhtha_ixabiso == '[') {
                 List<Object> 결과 = new ArrayList<>(); 빈칸();
-                if (UMTHOMBO.charAt(위치) == ']') { 위치++; return 결과; }
+                if (UMTHOMBO.charAt(Indawo) == ']') { Indawo++; return 결과; }
                 while (true) {
-                    결과.add(Funda()); 빈칸(); char isinqandi_esimiselweyo_ixabiso = UMTHOMBO.charAt(위치++);
+                    결과.add(Funda()); 빈칸(); char isinqandi_esimiselweyo_ixabiso = UMTHOMBO.charAt(Indawo++);
                     if (isinqandi_esimiselweyo_ixabiso == ']') return 결과; if (isinqandi_esimiselweyo_ixabiso != ',') throw new IllegalArgumentException("iingcombolo isinqandi_esimiselweyo_ixabiso Impazamo");
                 }
             }
             if (ikharakhtha_ixabiso == '"') {
                 StringBuilder 결과 = new StringBuilder();
                 while (true) {
-                    char 다음 = UMTHOMBO.charAt(위치++); if (다음 == '"') return 결과.toString();
-                    if (다음 == '\\') {
-                        다음 = UMTHOMBO.charAt(위치++);
-                        if (다음 == 'u') { 결과.append((char)Integer.parseInt(UMTHOMBO.substring(위치, 위치 + 4),16)); 위치 += 4; continue; }
-                        if (다음 == 'n') 다음 = '\n'; else if (다음 == 'r') 다음 = '\r'; else if (다음 == 't') 다음 = '\t';
-                        else if (다음 == 'b') 다음 = '\b'; else if (다음 == 'f') 다음 = '\f';
-                        else if (다음 != '"' && 다음 != '\\' && 다음 != '/') throw new IllegalArgumentException("문자 이스케이프 Impazamo");
+                    char Elandelayo = UMTHOMBO.charAt(Indawo++); if (Elandelayo == '"') return 결과.toString();
+                    if (Elandelayo == '\\') {
+                        Elandelayo = UMTHOMBO.charAt(Indawo++);
+                        if (Elandelayo == 'u') { 결과.append((char)Integer.parseInt(UMTHOMBO.substring(Indawo, Indawo + 4),16)); Indawo += 4; continue; }
+                        if (Elandelayo == 'n') Elandelayo = '\n'; else if (Elandelayo == 'r') Elandelayo = '\r'; else if (Elandelayo == 't') Elandelayo = '\t';
+                        else if (Elandelayo == 'b') Elandelayo = '\b'; else if (Elandelayo == 'f') Elandelayo = '\f';
+                        else if (Elandelayo != '"' && Elandelayo != '\\' && Elandelayo != '/') throw new IllegalArgumentException("문자 이스케이프 Impazamo");
                     }
-                    결과.append(다음);
+                    결과.append(Elandelayo);
                 }
             }
-            int Phumeza = 위치 - 1;
-            while (위치 < UMTHOMBO.length() && ",]} \t\r\n".indexOf(UMTHOMBO.charAt(위치)) < 0) 위치++;
-            String ixabiso = UMTHOMBO.substring(Phumeza, 위치);
+            int Phumeza = Indawo - 1;
+            while (Indawo < UMTHOMBO.length() && ",]} \t\r\n".indexOf(UMTHOMBO.charAt(Indawo)) < 0) Indawo++;
+            String ixabiso = UMTHOMBO.substring(Phumeza, Indawo);
             if (ixabiso.equals("true")) return Boolean.TRUE; if (ixabiso.equals("false")) return Boolean.FALSE; if (ixabiso.equals("null")) return null;
             return Double.valueOf(ixabiso);
         }
     }
     static String i_hash_ifayile(Path INDLELA) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] iingcombolo = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(INDLELA)) { for (int ubude_ixabiso; (ubude_ixabiso = 입력.read(iingcombolo)) >= 0;) 계산.update(iingcombolo,0,ubude_ixabiso); }
+        try (InputStream Igalelo = Files.newInputStream(INDLELA)) { for (int ubude_ixabiso; (ubude_ixabiso = Igalelo.read(iingcombolo)) >= 0;) 계산.update(iingcombolo,0,ubude_ixabiso); }
         return i_hash_I_SMS(계산.digest());
     }
     static String i_hash_I_SMS(byte[] iingcombolo) {
@@ -76,7 +76,7 @@ public final class 국가실행기 {
     static void isicatshulwa(Path Uvimba_ixabiso, Path indawo_ekuyiwa_kuyo_ixabiso) throws Exception {
         for (String Igama : 명령출력(Arrays.asList("tar","-tzf",Uvimba_ixabiso.toString())).split("\n")) 내부경로(indawo_ekuyiwa_kuyo_ixabiso, Igama);
         for (String umgca : 명령출력(Arrays.asList("tar","-tvzf",Uvimba_ixabiso.toString())).split("\n"))
-            if (!umgca.isEmpty() && umgca.charAt(0) != '-' && umgca.charAt(0) != 'd') throw new IOException("외부 링크 또는 특수 파일을 포함한 의존성");
+            if (!umgca.isEmpty() && umgca.charAt(0) != '-' && umgca.charAt(0) != 'd') throw new IOException("외부 링크 또는 Okohlobo_Olulodwa 파일을 포함한 의존성");
         Files.createDirectories(indawo_ekuyiwa_kuyo_ixabiso);
         int imo_ixabiso = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",Uvimba_ixabiso.toString(),"-C",indawo_ekuyiwa_kuyo_ixabiso.toString()).inheritIO().start().waitFor();
         if (imo_ixabiso != 0) throw new IOException("의존성 Uvimba_ixabiso vulela_Ugcino ukungaphumeleli_ixabiso");
@@ -90,7 +90,7 @@ public final class 국가실행기 {
     public static void main(String[] 인수) throws Exception {
         if (인수.length < 1) throw new IllegalArgumentException("build, run, desktop, image, check, test-system 중 동작을 지정하세요");
         String Intshukumo = 인수[0];
-        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(Intshukumo)) throw new IllegalArgumentException("알 수 없는 Intshukumo");
+        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(Intshukumo)) throw new IllegalArgumentException("알 inamba 없는 Intshukumo");
         Path 기준 = Paths.get(System.getProperty("worldos.edition.root")).toAbsolutePath().normalize();
         Map<String,Object> Imimiselo = (Map<String,Object>)new 자료해석기(Files.readString(기준.resolve("native.json"),StandardCharsets.UTF_8)).Funda();
         Path umthombo_umthi = 내부경로(기준,(String)Imimiselo.get("source")), ikheneli_ixabiso = 내부경로(umthombo_umthi,(String)Imimiselo.get("native"));

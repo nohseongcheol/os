@@ -38,5 +38,127 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "창": "Pencere",
+      "도구": "Алетлер",
+      "설명": "Тасвир",
+      "암호": "Пароль",
+      "언어": "Тиль",
+      "넷째": "дёртюнджи",
+      "다섯째": "бешинджи",
+      "둘": "эки",
+      "둘째": "экинджи",
+      "셋째": "учюнджи",
+      "자바": "Java",
+      "첫째": "биринджи",
+      "파이썬": "Python",
+      "test_언어": "test_Тиль"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "넷째": [
+      "дёртюнджи",
+      "number-tables/crimeantatar.htm"
+    ],
+    "다섯째": [
+      "бешинджи",
+      "number-tables/crimeantatar.htm"
+    ],
+    "도구": [
+      "Алетлер",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "эки",
+      "number-tables/crimeantatar.htm"
+    ],
+    "둘째": [
+      "экинджи",
+      "number-tables/crimeantatar.htm"
+    ],
+    "설명": [
+      "Тасвир",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "учюнджи",
+      "number-tables/crimeantatar.htm"
+    ],
+    "암호": [
+      "Пароль",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Тиль",
+      "mw/pagelang-language"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "биринджи",
+      "number-tables/crimeantatar.htm"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ]
+  },
+  "dictionary_sources": {
+    "number-tables/crimeantatar.htm": {
+      "language": "Crimean Tatar",
+      "sha256": "66856f111bff1f6e259fda0a304df00d94061826ed87093c67bbc2ead8da5aa6",
+      "url": "https://www.omniglot.com/language/numbers/crimeantatar.htm"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_Тиль",
+      "subject_role": "언어",
+      "attestation": [
+        "Тиль",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

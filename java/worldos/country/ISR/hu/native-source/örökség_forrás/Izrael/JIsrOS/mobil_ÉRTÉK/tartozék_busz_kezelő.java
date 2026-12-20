@@ -37,9 +37,9 @@ public final class tartozék_busz_kezelő {
     }
 
     public mobil_ÉRTÉK keres_bejegyzés(int vendor_azonosító, int mobil_azonosító) {
-        for (mobil_ÉRTÉK 후보 : Eszközök_Lista) {
-            if (후보.vendor_azonosító == vendor_azonosító && 후보.mobil_azonosító == mobil_azonosító) {
-                return 후보;
+        for (mobil_ÉRTÉK jelölt : Eszközök_Lista) {
+            if (jelölt.vendor_azonosító == vendor_azonosító && jelölt.mobil_azonosító == mobil_azonosító) {
+                return jelölt;
             }
         }
         return null;

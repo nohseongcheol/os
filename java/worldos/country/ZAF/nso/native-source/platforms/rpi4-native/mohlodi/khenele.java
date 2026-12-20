@@ -61,11 +61,11 @@ public final class khenele {
         kgonthiša(작업합[1] == 155 && 작업합[2] == 265, 23);
         단말.Ngwala("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int 세로, int 너비, int 높이, int 색) {
-        for (int 세로좌표 = 세로; 세로좌표 < 세로 + 높이; 세로좌표++)
-            for (int kamano_ya_x = 가로; kamano_ya_x < 가로 + 너비; kamano_ya_x++) 보드.화면점(kamano_ya_x, 세로좌표, 색);
+    static void 사각형(int 가로, int 세로, int Bophara, int Bophagamo, int mmala) {
+        for (int 세로좌표 = 세로; 세로좌표 < 세로 + Bophagamo; 세로좌표++)
+            for (int kamano_ya_x = 가로; kamano_ya_x < 가로 + Bophara; kamano_ya_x++) 보드.화면점(kamano_ya_x, 세로좌표, mmala);
     }
-    static void 화면() {
+    static void Sekirini() {
         if (보드.화면준비() == 0) { 단말.Ngwala("FRAMEBUFFER unavailable\n"); return; }
         사각형(0, 0, 보드.화면너비(), 보드.화면높이(), 0x302018);
         사각형(40, 40, 560, 400, 0xefe8e2);
@@ -115,7 +115,7 @@ public final class khenele {
         계산시험();
         씨시험();
         작업시험();
-        화면();
+        Sekirini();
         사용자시험();
         통신시험();
         단말.Ngwala("NATIVE READY\n");

@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(دەق):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', دەق):
         raise argparse.ArgumentTypeError('وردبینی_نرخ بیچم_نرخ: 1920x1080')
-    너비, 높이 = map(int, دەق.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('پشتیوانی_نرخ کلیپ: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    پانی, بەرزی = map(int, دەق.split('x'))
+    if not (640 <= پانی <= 1920 and 480 <= بەرزی <= 1080):
+        raise argparse.ArgumentTypeError('پشتیوانی_نرخ کلیپ: پانی 640~1920, بەرزی 480~1080')
+    return پانی, بەرزی
 
 
 def فەرمان(وردبینی_نرخ=(640, 480)):
@@ -61,10 +61,10 @@ def فەرمان(وردبینی_نرخ=(640, 480)):
     지원목록 = subprocess.check_output(بن_زمینه_نرخ + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = 해상도읽기('{}x{}'.format(*وردبینی_نرخ))
+    پانی, بەرزی = 해상도읽기('{}x{}'.format(*وردبینی_نرخ))
     return بن_زمینه_نرخ + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
-                   '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
+                   '-global', 'bcm2835-fb.xres=' + str(پانی),
+                   '-global', 'bcm2835-fb.yres=' + str(بەرزی), '-kernel',
                    str(기준 / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
 
@@ -84,7 +84,7 @@ def ڕادان():
     인수해석기.add_argument('--pip', action='store_true', help='PyPI ژێدەر_دار گورزە 중계 ڕادان (--network 필요, MicroPython 호환 소스만)')
     인수해석기.add_argument('--pip-port', type=int, default=8027, help='گورزە 중계의 localhost TCP 포트')
     인수해석기.add_argument('--pip-cache', type=Path, default=기준/'build/pip-cache')
-    인수해석기.add_argument('--pip-offline', action='store_true', help='이미 받은 배포 파일만 제공')
+    인수해석기.add_argument('--pip-offline', action='store_true', help='이미 받은 دابەشکردن 파일만 제공')
     ئارگیومێنت_ڕیزی_داتا = 인수해석기.parse_args()
     if ئارگیومێنت_ڕیزی_داتا.remote:
         ئارگیومێنت_ڕیزی_داتا.network=True

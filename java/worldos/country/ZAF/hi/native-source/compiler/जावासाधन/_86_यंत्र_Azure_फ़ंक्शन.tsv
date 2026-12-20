@@ -15,7 +15,7 @@ kernel	입출력짧은수읽기	(I)I	rt_in16
 kernel	사용자준비	()V	rt_user_setup
 kernel	उपयोगकर्ता_साफ_करें_सामग्री	()V	rt_user_clear
 kernel	चलाएँ_उपयोगकर्ता_ऐप	(II)I	rt_enter_user
-kernel	밀리초	()I	rt_millis
+kernel	मिलीसेकंड	()I	rt_millis
 kernel	사용자남은밀리초	()I	rt_user_remaining
 kernel	निष्पादन_योग्य_फ़ाइल_बंडल	()I	rt_app_blob
 kernel	निष्पादन_योग्य_फ़ाइल_बंडल_आकार	()I	rt_app_blob_size

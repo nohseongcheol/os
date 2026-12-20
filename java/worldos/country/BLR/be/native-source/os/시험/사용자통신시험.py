@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""фактычны_дадзеныя ring 3 ELF/вузел UDP 왕복/ахоўваць_значэнне ПАМЫЛКА/час_значэнне 제한/잘못된 ELF를 검증한다."""
+"""фактычны_дадзеныя ring 3 ELF/вузел UDP 왕복/ахоўваць_значэнне ПАМЫЛКА/час_значэнне Абмежаванне/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -47,8 +47,8 @@ class віртуальны_камп_ютар:
             self.Закрыць()
             raise
 
-    def чакае_стан(self, 문구, Выканаць=0, 제한=15):
-        끝 = time.monotonic() + 제한
+    def чакае_стан(self, 문구, Выканаць=0, Абмежаванне=15):
+        끝 = time.monotonic() + Абмежаванне
         while time.monotonic() < 끝:
             if 문구.encode() in self.журнал_запіс[Выканаць:]:
                 return self.журнал_запіс[Выканаць:].decode('utf-8', 'replace')
@@ -63,11 +63,11 @@ class віртуальны_камп_ютар:
     def Загад(self, радок_значэнне, 기대):
         Выканаць = len(self.журнал_запіс)
         self.직렬.sendall((радок_значэнне + '\n').encode())
-        결과 = self.чакае_стан('jkoros> ', Выканаць)
+        рэзультат = self.чакае_стан('jkoros> ', Выканаць)
         for 문구 in 기대:
-            assert 문구 in 결과, (радок_значэнне, 문구, 결과)
-        assert 'PANIC' not in 결과, 결과
-        return 결과
+            assert 문구 in рэзультат, (радок_значэнне, 문구, рэзультат)
+        assert 'PANIC' not in рэзультат, рэзультат
+        return рэзультат
 
     def Закрыць(self):
         self.직렬.close()
@@ -151,8 +151,8 @@ def 보호커널(каталог_значэнне):
     잘못 = bytearray(정상); 잘못[0] = 0; 변형들['badelf'] = 잘못
     잘못 = bytearray(정상); struct.pack_into('<I', 잘못, 24, 0x00100000); 변형들['badentry'] = 잘못
     잘못 = bytearray(정상); struct.pack_into('<I', 잘못, 28, 0x7fffffff); 변형들['badtable'] = 잘못
-    잘못 = bytearray(정상); 표 = struct.unpack_from('<I', 잘못, 28)[0]
-    struct.pack_into('<I', 잘못, 표 + 20, 0x7fffffff); 변형들['badsize'] = 잘못
+    잘못 = bytearray(정상); Табліца = struct.unpack_from('<I', 잘못, 28)[0]
+    struct.pack_into('<I', 잘못, Табліца + 20, 0x7fffffff); 변형들['badsize'] = 잘못
     for Назва, дадзеныя in 변형들.items():
         Файл = каталог_значэнне / (Назва + '.elf'); Файл.write_bytes(дадзеныя)
         항목들.append(Назва + '=' + str(Файл))
@@ -168,7 +168,7 @@ def 보호커널(каталог_значэнне):
 
 
 def выканаць_каманда():
-    결과 = {}
+    рэзультат = {}
     сервер_значэнне = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     сервер_значэнне.bind(('127.0.0.1', 0))
     сервер_значэнне.settimeout(0.1)
@@ -198,8 +198,8 @@ def выканаць_каманда():
                 камп_ютар.Загад('run stress {}'.format(порт_значэнне), ['UDP STRESS PASS', 'Exit: 0'])
                 камп_ютар.Загад('run udp 10.0.2.2 {} drop-me'.format(порт_значэнне), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 камп_ютар.Загад('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                결과[종류] = камп_ютар.журнал_запіс.decode('utf-8', 'replace')
-                print('PASS: {} карыстальнік ELF/ring 3/인수/UDP вузел 왕복/час_значэнне 초과/абалонка 복귀'.format(종류), flush=True)
+                рэзультат[종류] = камп_ютар.журнал_запіс.decode('utf-8', 'replace')
+                print('PASS: {} карыстальнік ELF/ring 3/Аргументы/UDP вузел 왕복/час_значэнне 초과/абалонка 복귀'.format(종류), flush=True)
             finally:
                 try: камп_ютар.Загад('net', [])
                 except Exception: pass
@@ -210,7 +210,7 @@ def выканаць_каманда():
             камп_ютар.Загад('net', ['NET unavailable'])
             камп_ютар.Загад('run udp 10.0.2.2 9 hello', ['UDP OPEN FAILED', 'Exit: 3'])
             камп_ютар.Загад('run hello', ['USER MODE ring 3', 'Exit: 0'])
-            결과['no_nic'] = камп_ютар.журнал_запіс.decode()
+            рэзультат['no_nic'] = камп_ютар.журнал_запіс.decode()
         finally: камп_ютар.Закрыць()
         with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as 임시:
             камп_ютар = віртуальны_камп_ютар(보호커널(Path(임시)), Сетка_значэнне=False)
@@ -219,8 +219,8 @@ def выканаць_каманда():
                                    ('spin', 124), ('badelf', -8), ('badentry', -8), ('badtable', -8), ('badsize', -8)]:
                     камп_ютар.Загад('run ' + Назва, ['Exit: ' + str(стан_значэнне)])
                     камп_ютар.Загад('run hello', ['USER MODE ring 3', 'Exit: 0'])
-                결과['protection'] = камп_ютар.журнал_запіс.decode()
-                print('PASS: карыстальнік памяць_дадзеныя/포트 격리, 잘못된 указальнік/ELF, CPU выключэнне, 무한 спрынт_значэнне 제한', flush=True)
+                рэзультат['protection'] = камп_ютар.журнал_запіс.decode()
+                print('PASS: карыстальнік памяць_дадзеныя/포트 격리, 잘못된 указальнік/ELF, CPU выключэнне, 무한 спрынт_значэнне Абмежаванне', flush=True)
             finally:
                 (Пазіцыя / 'build/보호시험-last.log').write_bytes(камп_ютар.журнал_запіс)
                 камп_ютар.Закрыць()
@@ -228,8 +228,8 @@ def выканаць_каманда():
         Выхад_праграма.set()
         일꾼.join(timeout=2)
         сервер_значэнне.close()
-    결과['host_udp_received'] = [{'length': len(дадзеныя), 'sha256': hashlib.sha256(дадзеныя).hexdigest()} for дадзеныя in 받은것]
-    (Пазіцыя / 'build/사용자통신시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    рэзультат['host_udp_received'] = [{'length': len(дадзеныя), 'sha256': hashlib.sha256(дадзеныя).hexdigest()} for дадзеныя in 받은것]
+    (Пазіцыя / 'build/사용자통신시험.json').write_text(json.dumps(рэзультат, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

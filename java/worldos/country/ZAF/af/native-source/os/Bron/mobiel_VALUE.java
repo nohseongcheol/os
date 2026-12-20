@@ -21,7 +21,7 @@ public final class mobiel_VALUE {
     public static native void Maak_gereed_gebruiker_program();
     public static native void gebruiker_vee_uit_inhoud();
     public static native int ry_gebruiker_program(int inskrywing_adres, int 스택주소);
-    public static native int 밀리초();
+    public static native int millisekonde();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

@@ -5,7 +5,7 @@ import java.nio.file.*;
 import java.security.MessageDigest;
 import java.util.*;
 
-/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */
+/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java Къураллар. */
 public final class 국가실행기 {
     static final class 자료해석기 {
         final String 원문; int 위치;
@@ -17,9 +17,9 @@ public final class 국가실행기 {
                 Map<String,Object> 결과 = new LinkedHashMap<>(); 빈칸();
                 if (원문.charAt(위치) == '}') { 위치++; return 결과; }
                 while (true) {
-                    String 이름 = (String)읽기(); 빈칸(); if (원문.charAt(위치++) != ':') throw new IllegalArgumentException("자료 구분 오류");
-                    결과.put(이름, 읽기()); 빈칸(); char 구분 = 원문.charAt(위치++);
-                    if (구분 == '}') return 결과; if (구분 != ',') throw new IllegalArgumentException("자료 구분 오류");
+                    String Ат = (String)읽기(); 빈칸(); if (원문.charAt(위치++) != ':') throw new IllegalArgumentException("자료 구분 Хата");
+                    결과.put(Ат, 읽기()); 빈칸(); char 구분 = 원문.charAt(위치++);
+                    if (구분 == '}') return 결과; if (구분 != ',') throw new IllegalArgumentException("자료 구분 Хата");
                 }
             }
             if (글자 == '[') {
@@ -27,45 +27,45 @@ public final class 국가실행기 {
                 if (원문.charAt(위치) == ']') { 위치++; return 결과; }
                 while (true) {
                     결과.add(읽기()); 빈칸(); char 구분 = 원문.charAt(위치++);
-                    if (구분 == ']') return 결과; if (구분 != ',') throw new IllegalArgumentException("자료 구분 오류");
+                    if (구분 == ']') return 결과; if (구분 != ',') throw new IllegalArgumentException("자료 구분 Хата");
                 }
             }
             if (글자 == '"') {
                 StringBuilder 결과 = new StringBuilder();
                 while (true) {
-                    char 다음 = 원문.charAt(위치++); if (다음 == '"') return 결과.toString();
-                    if (다음 == '\\') {
-                        다음 = 원문.charAt(위치++);
-                        if (다음 == 'u') { 결과.append((char)Integer.parseInt(원문.substring(위치, 위치 + 4),16)); 위치 += 4; continue; }
-                        if (다음 == 'n') 다음 = '\n'; else if (다음 == 'r') 다음 = '\r'; else if (다음 == 't') 다음 = '\t';
-                        else if (다음 == 'b') 다음 = '\b'; else if (다음 == 'f') 다음 = '\f';
-                        else if (다음 != '"' && 다음 != '\\' && 다음 != '/') throw new IllegalArgumentException("문자 이스케이프 오류");
+                    char Сонгъ = 원문.charAt(위치++); if (Сонгъ == '"') return 결과.toString();
+                    if (Сонгъ == '\\') {
+                        Сонгъ = 원문.charAt(위치++);
+                        if (Сонгъ == 'u') { 결과.append((char)Integer.parseInt(원문.substring(위치, 위치 + 4),16)); 위치 += 4; continue; }
+                        if (Сонгъ == 'n') Сонгъ = '\n'; else if (Сонгъ == 'r') Сонгъ = '\r'; else if (Сонгъ == 't') Сонгъ = '\t';
+                        else if (Сонгъ == 'b') Сонгъ = '\b'; else if (Сонгъ == 'f') Сонгъ = '\f';
+                        else if (Сонгъ != '"' && Сонгъ != '\\' && Сонгъ != '/') throw new IllegalArgumentException("문자 이스케이프 Хата");
                     }
-                    결과.append(다음);
+                    결과.append(Сонгъ);
                 }
             }
             int 시작 = 위치 - 1;
             while (위치 < 원문.length() && ",]} \t\r\n".indexOf(원문.charAt(위치)) < 0) 위치++;
-            String 값 = 원문.substring(시작, 위치);
-            if (값.equals("true")) return Boolean.TRUE; if (값.equals("false")) return Boolean.FALSE; if (값.equals("null")) return null;
-            return Double.valueOf(값);
+            String Къыймат = 원문.substring(시작, 위치);
+            if (Къыймат.equals("true")) return Boolean.TRUE; if (Къыймат.equals("false")) return Boolean.FALSE; if (Къыймат.equals("null")) return null;
+            return Double.valueOf(Къыймат);
         }
     }
     static String 해시(Path 경로) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] 자료 = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(경로)) { for (int 길이; (길이 = 입력.read(자료)) >= 0;) 계산.update(자료,0,길이); }
+        try (InputStream 입력 = Files.newInputStream(경로)) { for (int узунлукъ; (узунлукъ = 입력.read(자료)) >= 0;) 계산.update(자료,0,узунлукъ); }
         return 해시글(계산.digest());
     }
     static String 해시글(byte[] 자료) {
-        StringBuilder 글 = new StringBuilder(); for (byte 값 : 자료) 글.append(String.format(Locale.ROOT,"%02x",값 & 255)); return 글.toString();
+        StringBuilder 글 = new StringBuilder(); for (byte Къыймат : 자료) 글.append(String.format(Locale.ROOT,"%02x",Къыймат & 255)); return 글.toString();
     }
-    static Path 내부경로(Path 기준, String 이름) {
-        Path 결과 = 기준.resolve(이름).normalize();
-        if (이름.isEmpty() || Paths.get(이름).isAbsolute() || !결과.startsWith(기준) || 이름.indexOf('\\') >= 0)
-            throw new IllegalArgumentException("범위를 벗어난 경로: " + 이름);
-        for (Path 부분 : Paths.get(이름)) if (부분.toString().equals("..")) throw new IllegalArgumentException("상위 경로 금지: " + 이름);
+    static Path 내부경로(Path 기준, String Ат) {
+        Path 결과 = 기준.resolve(Ат).normalize();
+        if (Ат.isEmpty() || Paths.get(Ат).isAbsolute() || !결과.startsWith(기준) || Ат.indexOf('\\') >= 0)
+            throw new IllegalArgumentException("범위를 벗어난 경로: " + Ат);
+        for (Path 부분 : Paths.get(Ат)) if (부분.toString().equals("..")) throw new IllegalArgumentException("상위 경로 금지: " + Ат);
         for (Path 현재 = 결과; 현재 != null && 현재.startsWith(기준); 현재 = 현재.getParent())
-            if (Files.isSymbolicLink(현재)) throw new IllegalArgumentException("의존성 경로의 링크 금지: " + 이름);
+            if (Files.isSymbolicLink(현재)) throw new IllegalArgumentException("의존성 경로의 링크 금지: " + Ат);
         return 결과;
     }
     static String 명령출력(List<String> 명령) throws Exception {
@@ -74,31 +74,31 @@ public final class 국가실행기 {
         if (과정.waitFor() != 0) throw new IOException("명령 실패: " + 명령.get(0)); return 결과;
     }
     static void 풀기(Path 압축, Path 목적) throws Exception {
-        for (String 이름 : 명령출력(Arrays.asList("tar","-tzf",압축.toString())).split("\n")) 내부경로(목적, 이름);
+        for (String Ат : 명령출력(Arrays.asList("tar","-tzf",압축.toString())).split("\n")) 내부경로(목적, Ат);
         for (String 줄 : 명령출력(Arrays.asList("tar","-tvzf",압축.toString())).split("\n"))
             if (!줄.isEmpty() && 줄.charAt(0) != '-' && 줄.charAt(0) != 'd') throw new IOException("외부 링크 또는 특수 파일을 포함한 의존성");
         Files.createDirectories(목적);
         int 상태 = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",압축.toString(),"-C",목적.toString()).inheritIO().start().waitFor();
         if (상태 != 0) throw new IOException("의존성 압축 해제 실패");
     }
-    static void 호출(Path 작업경로, Path 도구, List<String> 인수, Map<String,String> 환경) throws Exception {
-        List<String> 명령 = new ArrayList<>(Arrays.asList("python3", 도구.toString())); 명령.addAll(인수);
+    static void 호출(Path 작업경로, Path Къураллар, List<String> 인수, Map<String,String> 환경) throws Exception {
+        List<String> 명령 = new ArrayList<>(Arrays.asList("python3", Къураллар.toString())); 명령.addAll(인수);
         ProcessBuilder 실행 = new ProcessBuilder(명령).directory(작업경로.toFile()).inheritIO(); 실행.environment().putAll(환경);
-        int 상태 = 실행.start().waitFor(); if (상태 != 0) throw new IOException("도구 실패: " + 도구 + " (" + 상태 + ")");
+        int 상태 = 실행.start().waitFor(); if (상태 != 0) throw new IOException("Къураллар 실패: " + Къураллар + " (" + 상태 + ")");
     }
     @SuppressWarnings("unchecked")
     public static void main(String[] 인수) throws Exception {
         if (인수.length < 1) throw new IllegalArgumentException("build, run, desktop, image, check, test-system 중 동작을 지정하세요");
         String 동작 = 인수[0];
-        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(동작)) throw new IllegalArgumentException("알 수 없는 동작");
+        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(동작)) throw new IllegalArgumentException("알 номер 없는 동작");
         Path 기준 = Paths.get(System.getProperty("worldos.edition.root")).toAbsolutePath().normalize();
         Map<String,Object> 설정 = (Map<String,Object>)new 자료해석기(Files.readString(기준.resolve("native.json"),StandardCharsets.UTF_8)).읽기();
         Path 소스 = 내부경로(기준,(String)설정.get("source")), 커널 = 내부경로(소스,(String)설정.get("native"));
         List<String> 소유파일들 = (List<String>)(List<?>)설정.get("owned_files");
-        for (String 이름 : 소유파일들) if (!Files.isRegularFile(내부경로(소스,이름))) throw new IOException("소스 없음: " + 이름);
+        for (String Ат : 소유파일들) if (!Files.isRegularFile(내부경로(소스,Ат))) throw new IOException("소스 없음: " + Ат);
         if (동작.equals("check")) { System.out.println(설정.get("country") + " " + 설정.get("language") + " 독립 소스 확인 완료"); return; }
         String 자원상대 = (String)설정.getOrDefault("resource_root", ".");
-        if (!자원상대.equals(".") && !자원상대.equals("..")) throw new IllegalArgumentException("의존성 기준 경로 오류");
+        if (!자원상대.equals(".") && !자원상대.equals("..")) throw new IllegalArgumentException("의존성 기준 경로 Хата");
         Path 자원 = 기준.resolve(자원상대).normalize(); Path 압축 = 자원.resolve("native-vendor.tar.gz");
         String 기대해시 = (String)설정.get("vendor_sha256");
         if (!해시(압축).equals(기대해시)) throw new IOException("의존성 SHA-256 불일치");
@@ -123,7 +123,7 @@ public final class 국가실행기 {
             환경.put("QEMU_AARCH64",실행기.toString());
         }
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
-        for (String 이름 : 소유파일들) { 계산.update(이름.getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(내부경로(소스,이름))); }
+        for (String Ат : 소유파일들) { 계산.update(Ат.getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(내부경로(소스,Ат))); }
         계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
         String 소스해시 = 해시글(계산.digest()); Path 빌드표식 = 커널.resolve("build/worldos-source.sha256");
         if (동작.equals("build") || !Files.isRegularFile(빌드표식) || !Files.readString(빌드표식).trim().equals(소스해시)) {

@@ -2,16 +2,16 @@
 package Haïti.JHtiOS.파일체계;
 
 public final class 파일정보 {
-    private final int 크기;
+    private final int Gwosè;
     private final int 형태;
 
-    public 파일정보(int 크기, int 형태) {
-        this.크기 = 크기;
+    public 파일정보(int Gwosè, int 형태) {
+        this.Gwosè = Gwosè;
         this.형태 = 형태;
     }
 
-    public int 크기() {
-        return 크기;
+    public int Gwosè() {
+        return Gwosè;
     }
 
     public int 형태() {

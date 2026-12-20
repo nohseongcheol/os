@@ -3,7 +3,7 @@ package ڀارت.JIndOS.ڪرنل;
 
 import ڀارت.JIndOS.기억공간.ميموري_مئنيجر;
 import ڀارت.JIndOS.기억공간.صفحو_مئنيجر;
-import ڀارت.JIndOS.입력.입력관리자;
+import ڀارت.JIndOS.اِن_پُٽ.입력관리자;
 import ڀارت.JIndOS.작업.عمل_قدر;
 import ڀارت.JIndOS.작업.배정기;
 import ڀارت.JIndOS.체계호출.체계호출;

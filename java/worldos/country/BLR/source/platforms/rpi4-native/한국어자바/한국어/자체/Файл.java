@@ -10,8 +10,8 @@ public final class Файл {
         FileInputStream паток_значэнне = new FileInputStream(Назва);
         try {
             byte[] 임시 = new byte[16384]; int 수 = 0, значэнне;
-            while ((значэнне = паток_значэнне.read()) != -1) { if (수 == 임시.length) throw new увод_вывад_выключэнне("Файл Памер 제한"); 임시[수++] = (byte)значэнне; }
-            byte[] 결과 = new byte[수]; System.arraycopy(임시, 0, 결과, 0, 수); return 결과;
+            while ((значэнне = паток_значэнне.read()) != -1) { if (수 == 임시.length) throw new увод_вывад_выключэнне("Файл Памер Абмежаванне"); 임시[수++] = (byte)значэнне; }
+            byte[] рэзультат = new byte[수]; System.arraycopy(임시, 0, рэзультат, 0, 수); return рэзультат;
         } finally { паток_значэнне.close(); }
         } catch (java.io.IOException ПАМЫЛКА) { throw 예외변환.увод_вывад(ПАМЫЛКА); }
         catch (RuntimeException ПАМЫЛКА) { throw 예외변환.выканаць_каманда(ПАМЫЛКА); }

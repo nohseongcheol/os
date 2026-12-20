@@ -21,11 +21,11 @@ int main(int 인수개수, char **isiniki_myalelo_uludwe) {
     ngqinisisa(BOPHELELA_idilesi(종단점, (struct sockaddr *)&eyale_ndawo_umda, sizeof eyale_ndawo_umda) == 0);
     ngqinisisa(통신주소읽기(종단점, (struct sockaddr *)&eyale_ndawo_umda, &ubude_ixabiso) == 0 && ntohs(eyale_ndawo_umda.sin_port) >= 49152);
     ngqinisisa(BOPHELELA_idilesi(종단점, (struct sockaddr *)&eyale_ndawo_umda, sizeof eyale_ndawo_umda) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    ngqinisisa(bind(둘째, (struct sockaddr *)&eyale_ndawo_umda, sizeof eyale_ndawo_umda) == -1 && errno == EADDRINUSE);
-    ngqinisisa(close(둘째) == 0);
-    둘째 = dup(종단점);
-    ngqinisisa(close(종단점) == 0); 종단점 = 둘째;
+    int okwesibini = socket(AF_INET, SOCK_DGRAM, 0);
+    ngqinisisa(bind(okwesibini, (struct sockaddr *)&eyale_ndawo_umda, sizeof eyale_ndawo_umda) == -1 && errno == EADDRINUSE);
+    ngqinisisa(close(okwesibini) == 0);
+    okwesibini = dup(종단점);
+    ngqinisisa(close(종단점) == 0); 종단점 = okwesibini;
     untanga_ixabiso.sin_family = AF_INET; untanga_ixabiso.sin_port = 망차례짧은수(접속번호);
     ngqinisisa(ingcaciso_yegama_Inethiwekhi_idilesi(AF_INET, "10.0.2.2", &untanga_ixabiso.sin_addr) == 1);
     struct timeval 대기 = {0, 200000};

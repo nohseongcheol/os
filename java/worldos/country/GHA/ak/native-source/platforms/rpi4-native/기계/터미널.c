@@ -238,16 +238,24 @@ void 터미널가리킴(unsigned 다음,int 가로좌표,int 세로좌표){
     if(초점>=0&&(눌림&(8|16))){터미널항목=&창들[초점];if(눌림&8){unsigned 한도=터미널항목->맨위;if(한도>기록줄수-터미널항목->행수)한도=기록줄수-터미널항목->행수;터미널항목->밀어올리기=터미널항목->밀어올리기+9>한도?한도:터미널항목->밀어올리기+9;}else 터미널항목->밀어올리기=터미널항목->밀어올리기<9?0:터미널항목->밀어올리기-9;다시그리기();}
 }
 void 터미널바로가기키(unsigned 누름값){if(누름값==1)만들기();if(누름값==2&&항목수)앞으로올리기(순서[0]);if(누름값==3)창닫기(초점);}
-기계낱말 보드터미널(기계낱말 동작){
-    if(동작==300){if(!창들[출력결과].살아있음)return 만들기();바탕화면=1;다시그리기();return 0;}
-    if(동작==0){창닫기(초점);return 0;}if(동작==1)return (uint32_t)만들기();if(동작==2)return 초점>=0;
-    if(동작==9){바탕화면=0;return 0;}if(동작==7)return 항목수;if(동작==10)return 초점+1;if(동작==11)return 출력결과;
-    if(동작==13){터미널상태 *창=&창들[출력결과];return 창->살아있음?(창->행수<<16)|창->열수:(19<<16)|68;}
-    if(동작==14){unsigned 값=창들[출력결과].크기바뀜;창들[출력결과].크기바뀜=0;return 값;}
-    if(동작==12){unsigned 값=대기중;대기중=0;return 값;}
-    if(동작>=20&&동작<24)return 창들[동작-20].살아있음;
-    if(동작>=100&&동작<104){출력결과=동작-100;터미널항목=&창들[출력결과];return 0;}
-    if(동작>=200&&동작<204){앞으로올리기(동작-200);return 0;}
-    if(동작==3){다시그리기();return 0;}터미널항목=&창들[출력결과];if(!터미널항목->살아있음)return 0;
-    if(동작==4)비우기();if(동작==5||동작==6){unsigned 이전=단추들;터미널가리킴(동작==5?8:16,0,0);단추들=이전;}return 1;
+기계낱말 보드터미널(기계낱말 adeyɛ){
+    if(adeyɛ==300){if(!창들[출력결과].살아있음)return 만들기();바탕화면=1;다시그리기();return 0;}
+    if(adeyɛ==0){창닫기(초점);return 0;}if(adeyɛ==1)return (uint32_t)만들기();if(adeyɛ==2)return 초점>=0;
+    if(adeyɛ==9){바탕화면=0;return 0;}if(adeyɛ==7)return 항목수;if(adeyɛ==10)return 초점+1;if(adeyɛ==11)return 출력결과;
+    if(adeyɛ==13){터미널상태 *창=&창들[출력결과];return 창->살아있음?(창->행수<<16)|창->열수:(19<<16)|68;}
+    if(adeyɛ==14){unsigned 값=창들[출력결과].크기바뀜;창들[출력결과].크기바뀜=0;return 값;}
+    if(adeyɛ==12){unsigned 값=대기중;대기중=0;return 값;}
+    if(adeyɛ>=20&&adeyɛ<24)return 창들[adeyɛ-20].살아있음;
+    if(adeyɛ>=100&&adeyɛ<104){출력결과=adeyɛ-100;터미널항목=&창들[출력결과];return 0;}
+    if(adeyɛ>=200&&adeyɛ<204){앞으로올리기(adeyɛ-200);return 0;}
+    if(adeyɛ==3){다시그리기();return 0;}터미널항목=&창들[출력결과];if(!터미널항목->살아있음)return 0;
+    if(adeyɛ==4)비우기();if(adeyɛ==5||adeyɛ==6){unsigned 이전=단추들;터미널가리킴(adeyɛ==5?8:16,0,0);단추들=이전;}return 1;
 }
+
+extern __typeof__(보드터미널) board_terminal __attribute__((alias("보드터미널")));
+extern __typeof__(터미널가리킴) terminal_pointer __attribute__((alias("터미널가리킴")));
+extern __typeof__(터미널글자그림) terminal_glyph __attribute__((alias("터미널글자그림")));
+extern __typeof__(터미널대기) terminal_pending __attribute__((alias("터미널대기")));
+extern __typeof__(터미널바로가기키) terminal_hotkey __attribute__((alias("터미널바로가기키")));
+extern __typeof__(터미널바이트) terminal_byte __attribute__((alias("터미널바이트")));
+extern __typeof__(터미널입력방식) terminal_input_mode __attribute__((alias("터미널입력방식")));

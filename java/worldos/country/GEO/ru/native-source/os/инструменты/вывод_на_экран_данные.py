@@ -3,7 +3,7 @@
 import argparse
 import socket
 
-def 실행():
+def ВыполнитьСистемнуюКоманду():
     анализировать_ЗНАЧЕН = argparse.ArgumentParser(description='jkoros пространство_пользователя UDP 예제의 로컬 Возврат_мост сервер_ЗНАЧЕН')
     анализировать_ЗНАЧЕН.add_argument('--port', type=int, default=9000)
     параметр_аргумент = анализировать_ЗНАЧЕН.parse_args()
@@ -16,5 +16,5 @@ def 실행():
             сервер_ЗНАЧЕН.sendto(данные, одноранговый_ЗНАЧЕН)
 
 if __name__ == '__main__':
-    try: 실행()
+    try: ВыполнитьСистемнуюКоманду()
     except KeyboardInterrupt: pass

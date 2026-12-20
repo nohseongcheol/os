@@ -17,10 +17,10 @@ from exekutatu_komando import Komandoa
 from local_input import create
 
 
-def BERDIN_balio(소켓, Tamaina):
+def BERDIN_balio(Socket_a, Tamaina):
     datuak = bytearray()
     while len(datuak) < Tamaina:
-        조각 = 소켓.recv(Tamaina - len(datuak))
+        조각 = Socket_a.recv(Tamaina - len(datuak))
         if not 조각: raise EOFError()
         datuak.extend(조각)
     return bytes(datuak)
@@ -96,11 +96,11 @@ class teklatu:
 
 class KONEKTATU_mahaigain:
     def __init__(자신, Prozesua):
-        자신.Prozesua=Prozesua; 자신.잠금=threading.Lock(); 자신.준비완료=False; 자신.Terminala=False; 자신.시작화면=False; 자신.닫힘=False
+        자신.Prozesua=Prozesua; 자신.Blokeatu=threading.Lock(); 자신.준비완료=False; 자신.Terminala=False; 자신.시작화면=False; 자신.닫힘=False
 
     def bidali(자신, datuak):
         if not datuak or 자신.닫힘: return
-        with 자신.잠금:
+        with 자신.Blokeatu:
             try: 자신.Prozesua.stdin.write(datuak); 자신.Prozesua.stdin.flush()
             except (BrokenPipeError, ValueError): pass
 
@@ -127,16 +127,16 @@ class KONEKTATU_mahaigain:
         이전단추=0
         try:
             zerbitzari_balio.connect(str(Bide_izena))
-            # 초기 협상은 순서대로 끝낸다. 이후 Irteera 가닥만 클라이언트에 쓴다.
+            # 초기 협상은 순서대로 끝낸다. Ondoren Irteera 가닥만 클라이언트에 쓴다.
             bezero.sendall(BERDIN_balio(zerbitzari_balio,12))
-            판번호=BERDIN_balio(bezero,12)
-            if 판번호 not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
-            zerbitzari_balio.sendall(판번호)
+            Bertsioa=BERDIN_balio(bezero,12)
+            if Bertsioa not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
+            zerbitzari_balio.sendall(Bertsioa)
             elementu_ZENBATU=BERDIN_balio(zerbitzari_balio,1);bezero.sendall(elementu_ZENBATU+BERDIN_balio(zerbitzari_balio,elementu_ZENBATU[0]))
             segurtasun=BERDIN_balio(bezero,1)
             if segurtasun!=b'\x01': raise ValueError('unexpected security type')
             zerbitzari_balio.sendall(segurtasun)
-            if 판번호==b'RFB 003.008\n':bezero.sendall(BERDIN_balio(zerbitzari_balio,4))
+            if Bertsioa==b'RFB 003.008\n':bezero.sendall(BERDIN_balio(zerbitzari_balio,4))
             zerbitzari_balio.sendall(BERDIN_balio(bezero,1))
             초기값=BERDIN_balio(zerbitzari_balio,24)
             bezero.sendall(초기값+BERDIN_balio(zerbitzari_balio,struct.unpack('>I',초기값[20:])[0]))
@@ -153,10 +153,10 @@ class KONEKTATU_mahaigain:
                             if Ezkutua_balio:bezero.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             bezero.sendall(bytes([Kategoria_balio])+머리)
                             for _ in range(sarrera_ZENBATU):
-                                사각형=BERDIN_balio(zerbitzari_balio,12);가로,Bertikala_kargu,폭,높이,kodeketa_balio=struct.unpack('>HHHHi',사각형)
+                                laukizuzen=BERDIN_balio(zerbitzari_balio,12);가로,Bertikala_kargu,폭,altuera,kodeketa_balio=struct.unpack('>HHHHi',laukizuzen)
                                 if kodeketa_balio!=0:raise ValueError('unexpected framebuffer encoding: '+str(kodeketa_balio))
-                                bezero.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                bezero.sendall(laukizuzen)
+                                남음=폭*altuera*화소바이트
                                 while 남음:
                                     datuak=BERDIN_balio(zerbitzari_balio,min(남음,65536));bezero.sendall(datuak);남음-=len(datuak)
                         elif Kategoria_balio==1:
@@ -225,10 +225,10 @@ class KONEKTATU_mahaigain:
         except (OSError,EOFError,ValueError) as errorea:
             if str(errorea): print('VNC client:',errorea,file=sys.stderr,flush=True)
         finally:
-            for 소켓 in (bezero,zerbitzari_balio):
-                try: 소켓.shutdown(socket.SHUT_RDWR)
+            for Socket_a in (bezero,zerbitzari_balio):
+                try: Socket_a.shutdown(socket.SHUT_RDWR)
                 except OSError: pass
-                소켓.close()
+                Socket_a.close()
 
 
 def exekutatu_mahaigain(ataka_zenbaki=5902, sare=False, fitxategi_transferitu_ataka_zenbaki=2121, 전달규칙들=(), bereizmen_balio=(640, 480), gonbidatu_helbide=None, Ostalari_helbide='127.0.0.1'):

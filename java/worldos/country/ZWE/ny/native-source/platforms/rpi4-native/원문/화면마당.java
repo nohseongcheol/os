@@ -23,8 +23,8 @@ public final class 화면마당 {
             for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == 내용.charAt(글자)) 찾음 = 후보;
             if (찾음 < 0) continue;
             for (int 행 = 0; 행 < 7; 행++) {
-                int 위치 = 찾음 * 14 + 행 * 2;
-                int 비트 = 숫자(모양들.charAt(위치)) * 16 + 숫자(모양들.charAt(위치 + 1));
+                int nyota = 찾음 * 14 + 행 * 2;
+                int 비트 = 숫자(모양들.charAt(nyota)) * 16 + 숫자(모양들.charAt(nyota + 1));
                 for (int 열 = 0; 열 < 5; 열++) if ((비트 & (16 >> 열)) != 0)
                     핵심.사각형(가로 + 글자 * 12 + 열 * 2, 세로 + 행 * 2, 2, 2, 색);
             }

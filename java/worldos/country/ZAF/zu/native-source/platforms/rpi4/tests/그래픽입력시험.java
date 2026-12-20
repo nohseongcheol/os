@@ -44,7 +44,7 @@ public class 그래픽입력시험 {
         if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 화면 없음");
         SwingUtilities.invokeAndWait(() -> {
             ifasitela = new JFrame("QEMU 키보드·마우스 시험");
-            JButton inkinobho = new JButton("한글 화면 · 이 단추를 누르고 K를 입력");
+            JButton inkinobho = new JButton("한글 화면 · 이 단추를 누르고 K를 Umfakela");
             inkinobho.addActionListener(isigameko -> { 누름 = true; qiniseka(); });
             ifasitela.getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
                     .put(KeyStroke.getKeyStroke('k'), "키시험");
@@ -59,9 +59,9 @@ public class 그래픽입력시험 {
             ifasitela.setVisible(true);
             ifasitela.toFront();
             Timer Hlela = new Timer(750, isigameko -> {
-                Point 위치 = inkinobho.getLocationOnScreen();
-                System.out.println("JKOROS_GUI_READY " + (위치.x + inkinobho.getWidth() / 2)
-                        + " " + (위치.y + inkinobho.getHeight() / 2));
+                Point Isimo = inkinobho.getLocationOnScreen();
+                System.out.println("JKOROS_GUI_READY " + (Isimo.x + inkinobho.getWidth() / 2)
+                        + " " + (Isimo.y + inkinobho.getHeight() / 2));
             });
             Hlela.setRepeats(false);
             Hlela.start();

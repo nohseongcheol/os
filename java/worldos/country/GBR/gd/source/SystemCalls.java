@@ -11,28 +11,28 @@ import java.util.*;
 /** Local-language Java entry points into the real JDK/Linux implementation. */
 public final class SystemCalls {
     private SystemCalls() { }
-    public static RandomAccessFile open(String Slighe, String mode) throws IOException {
+    public static RandomAccessFile Fosgail(String Slighe, String mode) throws IOException {
         return new RandomAccessFile(Slighe, mode);
     }
-    public static int read(RandomAccessFile file, byte[] data) throws IOException {
-        return file.read(data);
+    public static int read(RandomAccessFile faidhle, byte[] dàta) throws IOException {
+        return faidhle.read(dàta);
     }
-    public static void write(RandomAccessFile file, byte[] data) throws IOException {
-        file.write(data);
+    public static void sgrìobh(RandomAccessFile faidhle, byte[] dàta) throws IOException {
+        faidhle.write(dàta);
     }
-    public static void seek(RandomAccessFile file, long position) throws IOException {
-        file.seek(position);
+    public static void seek(RandomAccessFile faidhle, long position) throws IOException {
+        faidhle.seek(position);
     }
-    public static void sync(RandomAccessFile file) throws IOException {
-        file.getFD().sync();
+    public static void sync(RandomAccessFile faidhle) throws IOException {
+        faidhle.getFD().sync();
     }
-    public static void close(RandomAccessFile file) throws IOException {
-        file.close();
+    public static void close(RandomAccessFile faidhle) throws IOException {
+        faidhle.close();
     }
     public static void Thoir_air_falbh(String Slighe) throws IOException {
         Files.delete(Paths.get(Slighe));
     }
-    public static long size(String Slighe) throws IOException {
+    public static long Meud(String Slighe) throws IOException {
         return Files.size(Paths.get(Slighe));
     }
     public static Socket connect(String address, int port) throws IOException {
@@ -46,7 +46,7 @@ public final class SystemCalls {
         thread.start();
         return thread;
     }
-    public static Process Ruith(List<String> command) throws IOException {
-        return new ProcessBuilder(command).start();
+    public static Process Ruith(List<String> àithne) throws IOException {
+        return new ProcessBuilder(àithne).start();
     }
 }

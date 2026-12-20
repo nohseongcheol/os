@@ -8,9 +8,9 @@ static void 검사(int sąlyga, int Eilutė) {
     검사항목수++;
     if (!sąlyga) {
         puts("POSIX CHECK FAILED");
-        char skaitmuo_VALUE[12]; int 길이 = 0;
-        do { skaitmuo_VALUE[길이++] = '0' + Eilutė % 10; Eilutė /= 10; } while (Eilutė);
-        while (길이) putchar(skaitmuo_VALUE[--길이]);
+        char skaitmuo_VALUE[12]; int ilgis = 0;
+        do { skaitmuo_VALUE[ilgis++] = '0' + Eilutė % 10; Eilutė /= 10; } while (Eilutė);
+        while (ilgis) putchar(skaitmuo_VALUE[--ilgis]);
         putchar('\n'); _exit(1);
     }
 }

@@ -9,6 +9,6 @@ if __name__ == '__main__':
     app_Launcher.run_module('BLD_rete', run_name='__main__', alter_sys=True)
 else:
     implementazione = INCLUDI_VALORE.import_module('BLD_rete')
-    mapping_VALORE = {'obj': 'file_di_destinazione', 'objects': 'meta_File', 'library': 'Catalogo', 'output': 'output', 'port': 'numero_di_porta', 'root': 'radice_e_mail', 'files': 'elenco_file', 'source': '원본자료', 'run': 'Esegui_comando', 'flags': 'configurazione_BITS', 'path': 'percorso', 'build_network': 'Crea_rete', 'cc': 'C_compilatore', 'ar': 'Archivio_strumento'}
+    mapping_VALORE = {'obj': 'file_di_destinazione', 'objects': 'meta_File', 'library': 'Catalogo', 'output': 'output', 'port': 'numero_di_porta', 'root': 'radice_e_mail', 'files': 'elenco_file', 'source': 'datiDiOrigine', 'run': 'Esegui_comando', 'flags': 'configurazione_BITS', 'path': 'percorso', 'build_network': 'Crea_rete', 'cc': 'C_compilatore', 'ar': 'Archivio_strumento'}
     for Indietro_articolo, Regolari_articolo in mapping_VALORE.items():
         if hasattr(implementazione, Regolari_articolo): globals()[Indietro_articolo] = getattr(implementazione, Regolari_articolo)

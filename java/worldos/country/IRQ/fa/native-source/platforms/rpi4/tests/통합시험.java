@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import فارسی.자바.*;
+import فارسی.جاوا.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -31,10 +31,10 @@ public class 통합시험 {
         تأیید_صحت(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("ارزیابی_کردن"); }
         catch (IOException استثنا) { تأیید_صحت(استثنا.getMessage().equals("ارزیابی_کردن"), "EXCEPTION"); }
-        AtomicInteger 합 = new AtomicInteger();
-        Thread رشته_مقدار = 작업.اجرا_2("한글 رشته_مقدار", () -> 합.set(123));
+        AtomicInteger مجموع = new AtomicInteger();
+        Thread رشته_مقدار = 작업.اجرا_2("한글 رشته_مقدار", () -> مجموع.set(123));
         작업.기다리기(رشته_مقدار);
-        تأیید_صحت(합.get() == 123, "THREAD");
+        تأیید_صحت(مجموع.get() == 123, "THREAD");
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
         try (ServerSocket سرور_مقدار = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> پاسخ_دادن = 일꾼.submit(() -> {
@@ -47,7 +47,7 @@ public class 통합시험 {
                     소켓.getOutputStream().write(متن_اصلی);
                 } catch (IOException خطا) { throw new UncheckedIOException(خطا); }
             });
-            تأیید_صحت(통신.가져오기(URI.create("http://127.0.0.1:" + سرور_مقدار.getLocalPort()), Duration.ofSeconds(30)).body().equals(متن), "HTTP_TCP");
+            تأیید_صحت(ارتباط.가져오기(URI.create("http://127.0.0.1:" + سرور_مقدار.getLocalPort()), Duration.ofSeconds(30)).body().equals(متن), "HTTP_TCP");
             پاسخ_دادن.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         تأیید_صحت(new ProcessBuilder("/bin/echo", "فرآیند_مقدار").start().waitFor() == 0, "PROCESS");
@@ -58,7 +58,7 @@ public class 통합시험 {
                 تأیید_صحت(قلم_مقدار.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea قسمت_متن = new JTextArea(متن);
                 قسمت_متن.setFont(قلم_مقدار);
-                JFrame پنجره = 화면.پنجره("그래픽 ارزیابی_کردن", قسمت_متن, 800, 240);
+                JFrame پنجره = اکران.پنجره("그래픽 ارزیابی_کردن", قسمت_متن, 800, 240);
                 BufferedImage نقاشی_مقدار = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = نقاشی_مقدار.createGraphics();
                 پنجره.paint(붓); 붓.dispose();

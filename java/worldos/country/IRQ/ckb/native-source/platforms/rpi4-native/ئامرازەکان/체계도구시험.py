@@ -43,7 +43,7 @@ def ڕادان():
                '10.0.2.2':ipSettings['GATEWAY'],'255.255.255.0':ipSettings['NETMASK']}
     def ipTestText(text):
         return re.sub(r'10\.0\.2\.(?:254|15|20|21|0|2)(?![0-9])|255\.255\.255\.0',lambda match:ipTestMap[match.group()],text)
-    출력=인수.output or 기준/'build/verification/system-tools';출력.mkdir(parents=True,exist_ok=True)
+    دەرخستە=인수.output or 기준/'build/verification/system-tools';دەرخستە.mkdir(parents=True,exist_ok=True)
     ڕاپۆرت_نرخ={'passed':False,'country':ڕێكبەندەكان.get('country','jkoros'),'linux_loaded':False,'kernel_sha256':hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest(),'checks':[]}
     تۆمار_ڕزن=bytearray();زنجیره_نرخ=[0]
     with tempfile.TemporaryDirectory(prefix='native-system-') as 임시:
@@ -137,7 +137,7 @@ def ڕادان():
                 if پرۆسە_نرخ.poll() is None:os.killpg(پرۆسە_نرخ.pid,signal.SIGTERM)
                 try:پرۆسە_نرخ.wait(timeout=10)
                 except subprocess.TimeoutExpired:پرۆسە_نرخ.kill();پرۆسە_نرخ.wait()
-                هەڵبژاردن_ئایتم.close();(출력/'serial.log').write_bytes(تۆمار_ڕزن);(출력/'report.json').write_text(json.dumps(ڕاپۆرت_نرخ,ensure_ascii=False,indent=2)+'\n')
+                هەڵبژاردن_ئایتم.close();(دەرخستە/'serial.log').write_bytes(تۆمار_ڕزن);(دەرخستە/'report.json').write_text(json.dumps(ڕاپۆرت_نرخ,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({کلیل_نرخ:نرخ for کلیل_نرخ,نرخ in ڕاپۆرت_نرخ.items() if کلیل_نرخ!='network_trace'},ensure_ascii=False),flush=True)
 
 

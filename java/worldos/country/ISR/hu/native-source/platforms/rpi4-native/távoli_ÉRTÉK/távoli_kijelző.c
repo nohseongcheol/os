@@ -1,6 +1,6 @@
 /* RFB 3.8 / VNC authentication / Raw true-colour rectangles.
  * 한 Kapcsolódás, 제한된 bevitel_ÉRTÉK hossz_ÉRTÉK, 비동기 küld_ÉRTÉK, 요청한 영역의 변경된 타일만 전송한다.
- * VNC의 화면 adat 자체는 암호화되지 않는다. SSH와 별도의 TCP 5900 서비스다. */
+ * VNC의 képernyő adat 자체는 암호화되지 않는다. SSH와 별도의 TCP 5900 서비스다. */
 #include "távoli_ÉRTÉK.h"
 #include "kriptográfia_támogat.h"
 #include "Profil.h"
@@ -18,7 +18,7 @@ static int Hallgatás_végpont=-1,társ_ÉRTÉK=-1,fázis_ÉRTÉK,닫을예정;
 static uintptr_t ismerős_IDŐ,다시받을때;
 static unsigned char bevitel_ÉRTÉK[8192],Kimenet[4096],kihívás_ÉRTÉK[16];
 static unsigned bevitel_DARAB,kimenet_DARAB,보낸수;
-static unsigned 너비,높이,képpont_méretez=4,csökkenő_helyiértékű_ÉRTÉK,빨강최대=255,초록최대=255,파랑최대=255,piros_eltol=16,zöld_eltol=8,kék_eltol;
+static unsigned szélesség,magasság,képpont_méretez=4,csökkenő_helyiértékű_ÉRTÉK,빨강최대=255,초록최대=255,파랑최대=255,piros_eltol=16,zöld_eltol=8,kék_eltol;
 static uint32_t Előző_összegzés[60*68];
 static unsigned short 바뀐타일[60*68];
 static unsigned csempe_DARAB,csempe_pozíció,igényelt_X,igényelt_Y,요청폭,요청높이;
@@ -39,14 +39,14 @@ int vezérlő_távoli_kijelző(unsigned Művelet){
 }
 static uint32_t csempe_összegzés(unsigned 가로,unsigned szektor_pozíció){
     uint32_t ÉRTÉK=2166136261u;
-    for(unsigned Y_koordináta=szektor_pozíció;Y_koordináta<szektor_pozíció+16&&Y_koordináta<높이;Y_koordináta++)for(unsigned x_koordináta=가로;x_koordináta<가로+32&&x_koordináta<너비;x_koordináta++)ÉRTÉK=(ÉRTÉK^보드화면읽기(x_koordináta,Y_koordináta))*16777619u;
+    for(unsigned Y_koordináta=szektor_pozíció;Y_koordináta<szektor_pozíció+16&&Y_koordináta<magasság;Y_koordináta++)for(unsigned x_koordináta=가로;x_koordináta<가로+32&&x_koordináta<szélesség;x_koordináta++)ÉRTÉK=(ÉRTÉK^보드화면읽기(x_koordináta,Y_koordináta))*16777619u;
     return ÉRTÉK;
 }
 static void 화면요청(const unsigned char *adat_pozíció){
     igényelt_X=읽기16(adat_pozíció+2);igényelt_Y=읽기16(adat_pozíció+4);요청폭=읽기16(adat_pozíció+6);요청높이=읽기16(adat_pozíció+8);
-    if(igényelt_X>=너비||igényelt_Y>=높이)요청폭=요청높이=0;
-    if(요청폭>너비-igényelt_X&&igényelt_X<너비)요청폭=너비-igényelt_X;
-    if(요청높이>높이-igényelt_Y&&igényelt_Y<높이)요청높이=높이-igényelt_Y;
+    if(igényelt_X>=szélesség||igényelt_Y>=magasság)요청폭=요청높이=0;
+    if(요청폭>szélesség-igényelt_X&&igényelt_X<szélesség)요청폭=szélesség-igényelt_X;
+    if(요청높이>magasság-igényelt_Y&&igényelt_Y<magasság)요청높이=magasság-igényelt_Y;
     csempe_DARAB=csempe_pozíció=0;
     if(요청폭&&요청높이)for(unsigned Y_koordináta=igényelt_Y/16;Y_koordináta<=(igényelt_Y+요청높이-1)/16;Y_koordináta++)for(unsigned x_koordináta=igényelt_X/32;x_koordináta<=(igényelt_X+요청폭-1)/32;x_koordináta++){
         unsigned helyzetindex=Y_koordináta*60+x_koordináta;uint32_t összegzés_ÉRTÉK=csempe_összegzés(x_koordináta*32,Y_koordináta*16);
@@ -56,7 +56,7 @@ static void 화면요청(const unsigned char *adat_pozíció){
 }
 static void küld_csempe(void){
     unsigned helyzetindex=바뀐타일[csempe_pozíció++],가로=(helyzetindex%60)*32,szektor_pozíció=(helyzetindex/60)*16;
-    unsigned megszüntet_X=가로+32,megszüntet_Y=szektor_pozíció+16;if(megszüntet_X>너비)megszüntet_X=너비;if(megszüntet_Y>높이)megszüntet_Y=높이;
+    unsigned megszüntet_X=가로+32,megszüntet_Y=szektor_pozíció+16;if(megszüntet_X>szélesség)megszüntet_X=szélesség;if(megszüntet_Y>magasság)megszüntet_Y=magasság;
     /* 부분 타일 kérés 뒤에도 나머지 화소를 보낸 것으로 처리하지 않는다. */
     int 전부=가로>=igényelt_X&&szektor_pozíció>=igényelt_Y&&megszüntet_X<=igényelt_X+요청폭&&megszüntet_Y<=igényelt_Y+요청높이;
     if(전부)Előző_összegzés[helyzetindex]=csempe_összegzés(가로,szektor_pozíció);
@@ -65,8 +65,8 @@ static void küld_csempe(void){
     ír_16(Kimenet,가로);ír_16(Kimenet+2,szektor_pozíció);ír_16(Kimenet+4,megszüntet_X-가로);ír_16(Kimenet+6,megszüntet_Y-szektor_pozíció);ír_32(Kimenet+8,0);
     kimenet_DARAB=12;보낸수=0;
     for(unsigned Y_koordináta=szektor_pozíció;Y_koordináta<megszüntet_Y;Y_koordináta++)for(unsigned x_koordináta=가로;x_koordináta<megszüntet_X;x_koordináta++){
-        uint32_t 색=보드화면읽기(x_koordináta,Y_koordináta),ÉRTÉK=(((색>>16)&255)*빨강최대/255)<<piros_eltol|
-            (((색>>8)&255)*초록최대/255)<<zöld_eltol|((색&255)*파랑최대/255)<<kék_eltol;
+        uint32_t szín=보드화면읽기(x_koordináta,Y_koordináta),ÉRTÉK=(((szín>>16)&255)*빨강최대/255)<<piros_eltol|
+            (((szín>>8)&255)*초록최대/255)<<zöld_eltol|((szín&255)*파랑최대/255)<<kék_eltol;
         for(unsigned 순번=0;순번<képpont_méretez;순번++)Kimenet[kimenet_DARAB++]=ÉRTÉK>>(8*(csökkenő_helyiértékű_ÉRTÉK?képpont_méretez-1-순번:순번));
     }
 }
@@ -92,9 +92,9 @@ void 원격화면살피기(void){
         unsigned 차이=0;for(unsigned 순번=0;순번<16;순번++)차이|=정답[순번]^bevitel_ÉRTÉK[순번];felhasznál_ÉRTÉK(16);memset(&jelszó_ÉRTÉK,0,sizeof(jelszó_ÉRTÉK));memset(열쇠,0,8);memset(정답,0,16);memset(kihívás_ÉRTÉK,0,16);
         ír_32(Kimenet,차이?1:0);kimenet_DARAB=4;보낸수=0;
         if(차이){ír_32(Kimenet+4,19);memcpy(Kimenet+8,"Authentication fail",19);kimenet_DARAB=27;닫을예정=1;}else fázis_ÉRTÉK=4;return;}
-    if(fázis_ÉRTÉK==4&&bevitel_DARAB){felhasznál_ÉRTÉK(1);너비=보드화면너비();높이=보드화면높이();if(!너비||!높이||너비>1920||높이>1080){Bezárás();return;}
+    if(fázis_ÉRTÉK==4&&bevitel_DARAB){felhasznál_ÉRTÉK(1);szélesség=보드화면너비();magasság=보드화면높이();if(!szélesség||!magasság||szélesség>1920||magasság>1080){Bezárás();return;}
         if(!fal_Terminál(7)){const unsigned char Esemény[]={30,2,1,0,0,0,0};csatorna_távoli_bevitel(Esemény,7);}
-        memset(Kimenet,0,40);ír_16(Kimenet,너비);ír_16(Kimenet+2,높이);Kimenet[4]=32;Kimenet[5]=24;Kimenet[7]=1;
+        memset(Kimenet,0,40);ír_16(Kimenet,szélesség);ír_16(Kimenet+2,magasság);Kimenet[4]=32;Kimenet[5]=24;Kimenet[7]=1;
         ír_16(Kimenet+8,255);ír_16(Kimenet+10,255);ír_16(Kimenet+12,255);Kimenet[14]=16;Kimenet[15]=8;
         const char *Név="jkoros native";ír_32(Kimenet+20,strlen(Név));memcpy(Kimenet+24,Név,strlen(Név));kimenet_DARAB=24+strlen(Név);보낸수=0;fázis_ÉRTÉK=5;return;}
     if(fázis_ÉRTÉK!=5||!bevitel_DARAB)return;
@@ -103,13 +103,13 @@ void 원격화면살피기(void){
     if(beír_terület==2){unsigned szám=읽기16(bevitel_ÉRTÉK+2);if(szám>128){Bezárás();return;}필요+=szám*4;}
     if(beír_terület==6){unsigned szám=읽기32(bevitel_ÉRTÉK+4);if(szám>4096){Bezárás();return;}필요+=szám;}
     if(bevitel_DARAB<필요)return;
-    if(beír_terület==0){unsigned bit_ÉRTÉK=bevitel_ÉRTÉK[4],빨=읽기16(bevitel_ÉRTÉK+8),초=읽기16(bevitel_ÉRTÉK+10),파=읽기16(bevitel_ÉRTÉK+12),piros_Csatorna_eltol=bevitel_ÉRTÉK[14],zöld_Csatorna_eltol=bevitel_ÉRTÉK[15],kék_Csatorna_eltol=bevitel_ÉRTÉK[16];
-        if((bit_ÉRTÉK!=16&&bit_ÉRTÉK!=32)||!bevitel_ÉRTÉK[7]||bevitel_ÉRTÉK[6]>1||!빨||!초||!파||빨>255||초>255||파>255||piros_Csatorna_eltol>24||zöld_Csatorna_eltol>24||kék_Csatorna_eltol>24||
-           ((uint64_t)빨<<piros_Csatorna_eltol)>((1ull<<bit_ÉRTÉK)-1)||((uint64_t)초<<zöld_Csatorna_eltol)>((1ull<<bit_ÉRTÉK)-1)||((uint64_t)파<<kék_Csatorna_eltol)>((1ull<<bit_ÉRTÉK)-1)){Bezárás();return;}
-        képpont_méretez=bit_ÉRTÉK/8;csökkenő_helyiértékű_ÉRTÉK=bevitel_ÉRTÉK[6];빨강최대=빨;초록최대=초;파랑최대=파;piros_eltol=piros_Csatorna_eltol;zöld_eltol=zöld_Csatorna_eltol;kék_eltol=kék_Csatorna_eltol;memset(Előző_összegzés,0,sizeof(Előző_összegzés));
+    if(beír_terület==0){unsigned bit_ÉRTÉK=bevitel_ÉRTÉK[4],빨=읽기16(bevitel_ÉRTÉK+8),másodperc=읽기16(bevitel_ÉRTÉK+10),파=읽기16(bevitel_ÉRTÉK+12),piros_Csatorna_eltol=bevitel_ÉRTÉK[14],zöld_Csatorna_eltol=bevitel_ÉRTÉK[15],kék_Csatorna_eltol=bevitel_ÉRTÉK[16];
+        if((bit_ÉRTÉK!=16&&bit_ÉRTÉK!=32)||!bevitel_ÉRTÉK[7]||bevitel_ÉRTÉK[6]>1||!빨||!másodperc||!파||빨>255||másodperc>255||파>255||piros_Csatorna_eltol>24||zöld_Csatorna_eltol>24||kék_Csatorna_eltol>24||
+           ((uint64_t)빨<<piros_Csatorna_eltol)>((1ull<<bit_ÉRTÉK)-1)||((uint64_t)másodperc<<zöld_Csatorna_eltol)>((1ull<<bit_ÉRTÉK)-1)||((uint64_t)파<<kék_Csatorna_eltol)>((1ull<<bit_ÉRTÉK)-1)){Bezárás();return;}
+        képpont_méretez=bit_ÉRTÉK/8;csökkenő_helyiértékű_ÉRTÉK=bevitel_ÉRTÉK[6];빨강최대=빨;초록최대=másodperc;파랑최대=파;piros_eltol=piros_Csatorna_eltol;zöld_eltol=zöld_Csatorna_eltol;kék_eltol=kék_Csatorna_eltol;memset(Előző_összegzés,0,sizeof(Előző_összegzés));
     }else if(beír_terület==3)화면요청(bevitel_ÉRTÉK);
     else if(beír_terület==4)távoli_Kulcs_tollvonás(읽기32(bevitel_ÉRTÉK+4),bevitel_ÉRTÉK[1]!=0);
-    else if(beír_terület==5){unsigned x_koordináta=읽기16(bevitel_ÉRTÉK+2),Y_koordináta=읽기16(bevitel_ÉRTÉK+4);if(x_koordináta>=너비)x_koordináta=너비-1;if(Y_koordináta>=높이)Y_koordináta=높이-1;
+    else if(beír_terület==5){unsigned x_koordináta=읽기16(bevitel_ÉRTÉK+2),Y_koordináta=읽기16(bevitel_ÉRTÉK+4);if(x_koordináta>=szélesség)x_koordináta=szélesség-1;if(Y_koordináta>=magasság)Y_koordináta=magasság-1;
         if(bevitel_ÉRTÉK[1])véglegesít_távoli_Kulcs();
         unsigned char Esemény[]={30,1,bevitel_ÉRTÉK[1],x_koordináta&255,x_koordináta>>8,Y_koordináta&255,Y_koordináta>>8};csatorna_távoli_bevitel(Esemény,sizeof(Esemény));}
     felhasznál_ÉRTÉK(필요);

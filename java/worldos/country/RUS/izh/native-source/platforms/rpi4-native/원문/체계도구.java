@@ -6,11 +6,11 @@ public final class 체계도구 {
     static int 개수() { return 명령해석기.토큰수; }
     static void 실패(String 안내) { 명령해석기.결과=2; 단말.쓰기(안내); 단말.문자(10); }
     static void 오류(int 값) { 명령해석기.오류(값); }
-    static void 수항목(String 이름, int 값) { 단말.쓰기(이름); 단말.수(값); 단말.문자(10); }
+    static void 수항목(String nimi, int 값) { 단말.쓰기(nimi); 단말.수(값); 단말.문자(10); }
     static int 숫자(int 번호, int 한도) {
-        if (번호>=개수() || 명령해석기.길이[번호]==0) return -1;
+        if (번호>=개수() || 명령해석기.kvantitetta[번호]==0) return -1;
         int 값=0;
-        for (int 순번=0; 순번<명령해석기.길이[번호]; 순번++) {
+        for (int 순번=0; 순번<명령해석기.kvantitetta[번호]; 순번++) {
             int 글자=명령해석기.토큰[명령해석기.시작점[번호]+순번]-'0';
             if (글자<0 || 글자>9 || 값>(한도-글자)/10) return -1;
             값=값*10+글자;
@@ -20,7 +20,7 @@ public final class 체계도구 {
     static boolean 주소읽기(int 번호) {
         if (번호>=개수()) return false;
         int 값=0, 덩이=0, 숫자수=0, 점수=0;
-        for (int 순번=0; 순번<명령해석기.길이[번호]; 순번++) {
+        for (int 순번=0; 순번<명령해석기.kvantitetta[번호]; 순번++) {
             int 글자=명령해석기.토큰[명령해석기.시작점[번호]+순번];
             if (글자=='.') { if (숫자수==0 || ++점수>3) return false; 값=(값<<8)|덩이; 덩이=숫자수=0; }
             else { if (글자<'0' || 글자>'9' || ++숫자수>3) return false; 덩이=덩이*10+글자-'0'; if(덩이>255)return false; }
@@ -83,13 +83,13 @@ public final class 체계도구 {
         return true;
     }
     static void 응답시험() {
-        int 횟수=4, 제한=1000, 대상=-1;
+        int 횟수=4, 제한=1000, maali=-1;
         for(int 자리=1;자리<개수();자리++) {
             if(같음(자리,"-c")){횟수=숫자(++자리,100);if(횟수<1){실패("ping: -c 1..100");return;}}
             else if(같음(자리,"-W")){제한=숫자(++자리,10);if(제한<1){실패("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(대상<0)대상=자리;else{실패("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(maali<0)maali=자리;else{실패("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
         }
-        if(대상<0 || !주소읽기(대상)){실패("ping: an IPv4 address is required (DNS is not configured)");return;}
+        if(maali<0 || !주소읽기(maali)){실패("ping: an IPv4 address is required (DNS is not configured)");return;}
         int 주소=주소값, 보낸수=0, 받은수=0, 누적=0, 최솟값=100000, 최댓값=0;
         단말.쓰기("PING ");주소쓰기(주소);단말.쓰기(" 32 ICMP bytes\n");
         boolean 계속=true;
@@ -134,7 +134,7 @@ public final class 체계도구 {
     }
     static void 저장보기() {
         int 칸수=0, 자료수=0;
-        for(int 번호=0;번호<기억파일.파일수;번호++)if(기억파일.이름길이[번호]>0 || 기억파일.참조수[번호]>0){칸수++;자료수+=기억파일.길이[번호];}
+        for(int 번호=0;번호<기억파일.파일수;번호++)if(기억파일.이름길이[번호]>0 || 기억파일.참조수[번호]>0){칸수++;자료수+=기억파일.kvantitetta[번호];}
         단말.쓰기("Filesystem Total Reserved Available Data Files Mount\nramfs ");단말.수(기억파일.파일수*16384);단말.문자(' ');단말.수(칸수*16384);단말.문자(' ');단말.수((기억파일.파일수-칸수)*16384);단말.문자(' ');단말.수(자료수);단말.문자(' ');단말.수(칸수);단말.문자('/');단말.수(기억파일.파일수);단말.쓰기(" /\nBytes; each occupied slot reserves 16384 bytes. RAM only, not persistent disk.\n");
     }
     static void 현황보기() {

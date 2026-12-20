@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) Alati/izvesti_SDK.py
 
-.PHONY: 모두 verzija_sistem Izvrši_komanda 시험 통신 desktop_Prikaz IMAGE_VALUE 개발꾸러미
+.PHONY: 모두 verzija_sistem Izvrši_komanda 시험 Komunikacija desktop_Prikaz IMAGE_VALUE 개발꾸러미
 모두: all
 verzija_sistem: build
 Izvrši_komanda: run
 시험: test
-통신: network
+Komunikacija: network
 desktop_Prikaz: desktop
 IMAGE_VALUE: image
 개발꾸러미: sdk

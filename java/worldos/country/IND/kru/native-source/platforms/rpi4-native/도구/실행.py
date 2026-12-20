@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(글):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', 글):
         raise argparse.ArgumentTypeError('해상도 형식: 1920x1080')
-    너비, 높이 = map(int, 글.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('지원 범위: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    चकड़, 높이 = map(int, 글.split('x'))
+    if not (640 <= चकड़ <= 1920 and 480 <= 높이 <= 1080):
+        raise argparse.ArgumentTypeError('지원 범위: चकड़ 640~1920, 높이 480~1080')
+    return चकड़, 높이
 
 
 def 명령(해상도=(640, 480)):
@@ -61,9 +61,9 @@ def 명령(해상도=(640, 480)):
     지원목록 = subprocess.check_output(바탕 + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = 해상도읽기('{}x{}'.format(*해상도))
+    चकड़, 높이 = 해상도읽기('{}x{}'.format(*해상도))
     return 바탕 + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
+                   '-global', 'bcm2835-fb.xres=' + str(चकड़),
                    '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
                    str(기준 / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 

@@ -22,10 +22,10 @@ def ක්_රියාත්මක_කරන්න_2():
     해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');විස්තාරක=해석기.parse_args()
     기준=Path(__file__).resolve().parents[1];සැකසුම්={};නම_වගුව={}
     if විස්තාරක.edition:
-        나라=විස්තාරක.edition.resolve();සැකසුම්=json.loads((나라/'native.json').read_text());නම_වගුව=සැකසුම්['identifiers'];기준=나라/සැකසුම්['source']/සැකසුම්['native']
+        රට=විස්තාරක.edition.resolve();සැකසුම්=json.loads((රට/'native.json').read_text());නම_වගුව=සැකසුම්['identifiers'];기준=රට/සැකසුම්['source']/සැකසුම්['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        ධාරකය=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(රට/'native-edition.py'),'check'])
+        ධාරකය=රට/'host/qemu'
         if ධාරකය.is_file():os.environ['QEMU_AARCH64']=str(ධාරකය)
     මෙවලම්=기준/Path(සැකසුම්.get('runner','මෙවලම්/ක්_රියාත්මක_කරන්න_විධානය.py')).parent
     sys.path.insert(0,str(මෙවලම්))

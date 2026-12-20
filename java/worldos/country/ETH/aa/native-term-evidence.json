@@ -38,5 +38,235 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "둘": "nammáy",
+      "언어": "af",
+      "오른쪽": "midga",
+      "왼쪽": "gəráː",
+      "이름": "migaq",
+      "하나": "inkíttu",
+      "결과": "xalu",
+      "그림": "weelisenta",
+      "기계": "makiina",
+      "도움": "caraa",
+      "색": "bisu",
+      "소유자": "baqla",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_af",
+      "계속": "Warray",
+      "도움말": "Cato",
+      "성공": "Aslaage"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "결과": [
+      "xalu",
+      "wikt-native/Afar"
+    ],
+    "계속": [
+      "Warray",
+      "commonvoice/aa/pages/contribute/common.ftl#continue"
+    ],
+    "그림": [
+      "weelisenta",
+      "wikt-native/Afar"
+    ],
+    "기계": [
+      "makiina",
+      "wikt-native/Afar",
+      {
+        "entry_language": "Afar",
+        "form": "-",
+        "language": "ayn",
+        "relation": "borrowed"
+      }
+    ],
+    "도움": [
+      "caraa",
+      "wikt-native/Afar"
+    ],
+    "도움말": [
+      "Cato",
+      "commonvoice/aa/pages/common.ftl#help"
+    ],
+    "둘": [
+      "nammáy",
+      "wikt/two"
+    ],
+    "색": [
+      "bisu",
+      "wikt-native/Afar"
+    ],
+    "성공": [
+      "Aslaage",
+      "commonvoice/aa/pages/contribute/common.ftl#success"
+    ],
+    "소유자": [
+      "baqla",
+      "wikt-native/Afar",
+      {
+        "entry_language": "Afar",
+        "form": "-",
+        "language": "sem",
+        "relation": "borrowed"
+      }
+    ],
+    "언어": [
+      "af",
+      "wikt/language",
+      {
+        "entry_language": "Afar",
+        "form": "*ʔaf-",
+        "language": "cus-pro",
+        "relation": "inherited"
+      }
+    ],
+    "오른쪽": [
+      "midga",
+      "wikt/right"
+    ],
+    "왼쪽": [
+      "gəráː",
+      "panlex/207/aar-000/200"
+    ],
+    "이름": [
+      "migaq",
+      "wikt/name"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "inkíttu",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Afar/xalu": {
+      "url": "https://en.wiktionary.org/wiki/xalu#Afar",
+      "language": "aa"
+    },
+    "commonvoice/aa/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/aa/pages/contribute/common.ftl"
+    },
+    "wikt-native/Afar/weelisenta": {
+      "url": "https://en.wiktionary.org/wiki/weelisenta#Afar",
+      "language": "aa"
+    },
+    "wikt-native/Afar/makiina": {
+      "url": "https://en.wiktionary.org/wiki/makiina#Afar",
+      "language": "aa"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Afar/caraa": {
+      "url": "https://en.wiktionary.org/wiki/caraa#Afar",
+      "language": "aa"
+    },
+    "commonvoice/aa/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/aa/pages/common.ftl"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Afar/bisu": {
+      "url": "https://en.wiktionary.org/wiki/bisu#Afar",
+      "language": "aa"
+    },
+    "commonvoice/aa/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/aa/pages/contribute/common.ftl"
+    },
+    "wikt-native/Afar/baqla": {
+      "url": "https://en.wiktionary.org/wiki/baqla#Afar",
+      "language": "aa"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_af",
+      "subject_role": "언어",
+      "attestation": [
+        "af",
+        "wikt/language",
+        {
+          "entry_language": "Afar",
+          "form": "*ʔaf-",
+          "language": "cus-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

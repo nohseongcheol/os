@@ -8,17 +8,17 @@ import java.util.List;
 /** DOS MBR의 네 ნაგულისხმევი_მნიშვნელობა 분할 영역을 읽는다. */
 public final class 기본분할영역표 {
     public static final class დანაყოფი_მნიშვნელობა {
-        private final int 종류;
+        private final int ტიპი;
         private final long დაწყება_სექცია;
         private final long 구역수;
 
-        დანაყოფი_მნიშვნელობა(int 종류, long დაწყება_სექცია, long 구역수) {
-            this.종류 = 종류;
+        დანაყოფი_მნიშვნელობა(int ტიპი, long დაწყება_სექცია, long 구역수) {
+            this.ტიპი = ტიპი;
             this.დაწყება_სექცია = დაწყება_სექცია;
             this.구역수 = 구역수;
         }
 
-        public int 종류() { return 종류; }
+        public int ტიპი() { return ტიპი; }
         public long დაწყება_სექცია() { return დაწყება_სექცია; }
         public long 구역수() { return 구역수; }
     }
@@ -31,11 +31,11 @@ public final class 기본분할영역표 {
         List<დანაყოფი_მნიშვნელობა> გაზომვა = new ArrayList<დანაყოფი_მნიშვნელობა>();
         for (int ინდექსი = 0; ინდექსი < 4; ინდექსი++) {
             int პოზიცია = 446 + ინდექსი * 16;
-            int 종류 = 첫구역[პოზიცია + 4] & 0xff;
+            int ტიპი = 첫구역[პოზიცია + 4] & 0xff;
             long გაშვება = 작은순서정수(첫구역, პოზიცია + 8);
             long ზომა = 작은순서정수(첫구역, პოზიცია + 12);
-            if (종류 != 0 && ზომა != 0) {
-                გაზომვა.add(new დანაყოფი_მნიშვნელობა(종류, გაშვება, ზომა));
+            if (ტიპი != 0 && ზომა != 0) {
+                გაზომვა.add(new დანაყოფი_მნიშვნელობა(ტიპი, გაშვება, ზომა));
             }
         }
         return Collections.unmodifiableList(გაზომვა);

@@ -8,7 +8,7 @@ public final class jadro {
     static int náhodný_počiatočná_hodnota = 17;
 
     static void overiť(boolean podmienka, int INDEX) {
-        if (!podmienka) { 단말.Zápis("FAIL "); 단말.수(INDEX); Panel.Zastaviť(INDEX); }
+        if (!podmienka) { 단말.Zápis("FAIL "); 단말.číslo(INDEX); Panel.Zastaviť(INDEX); }
     }
     static int vetva(int VALUE) {
         switch (VALUE) { case -100: return 7; case 2: return 9; case 1000: return 11; default: return 3; }
@@ -61,11 +61,11 @@ public final class jadro {
         overiť(úloha_SUM[1] == 155 && úloha_SUM[2] == 265, 23);
         단말.Zápis("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void obdĺžnik(int 가로, int vertikála_pozícia, int 너비, int výška_VALUE, int 색) {
+    static void obdĺžnik(int 가로, int vertikála_pozícia, int šírka, int výška_VALUE, int farba) {
         for (int Y_súradnica = vertikála_pozícia; Y_súradnica < vertikála_pozícia + výška_VALUE; Y_súradnica++)
-            for (int X_súradnica = 가로; X_súradnica < 가로 + 너비; X_súradnica++) Panel.화면점(X_súradnica, Y_súradnica, 색);
+            for (int X_súradnica = 가로; X_súradnica < 가로 + šírka; X_súradnica++) Panel.화면점(X_súradnica, Y_súradnica, farba);
     }
-    static void 화면() {
+    static void obrazovka() {
         if (Panel.화면준비() == 0) { 단말.Zápis("FRAMEBUFFER unavailable\n"); return; }
         obdĺžnik(0, 0, Panel.화면너비(), Panel.화면높이(), 0x302018);
         obdĺžnik(40, 40, 560, 400, 0xefe8e2);
@@ -73,8 +73,8 @@ public final class jadro {
         obdĺžnik(60, 110, 240, 140, 0x90b050);
         obdĺžnik(320, 110, 260, 140, 0xd0a040);
         obdĺžnik(60, 290, 520, 120, 0xd8d0c8);
-        단말.Zápis("FRAMEBUFFER PASS "); 단말.수(Panel.화면너비()); 단말.문자('x');
-        단말.수(Panel.화면높이()); 단말.Zápis(" RGB32 (drawing only)\n");
+        단말.Zápis("FRAMEBUFFER PASS "); 단말.číslo(Panel.화면너비()); 단말.문자('x');
+        단말.číslo(Panel.화면높이()); 단말.Zápis(" RGB32 (drawing only)\n");
     }
     static void test_C() {
         int KR = Panel.씨플러스시험();
@@ -85,14 +85,14 @@ public final class jadro {
         overiť(Panel.skontrolovať_používateľ_program() == 0, 200);
         단말.Zápis("ELF64 REJECT PASS malformed / ABI / bounds / W^X\n");
         int 처음결과 = Panel.spustiť_používateľ_program(0);
-        if (처음결과 != 0) { 단말.Zápis("USER DEMO RESULT "); 단말.수(처음결과); 단말.문자(10); }
+        if (처음결과 != 0) { 단말.Zápis("USER DEMO RESULT "); 단말.číslo(처음결과); 단말.문자(10); }
         overiť(처음결과 == 0, 201);
         단말.Zápis("EL0 C++ PASS constructors / RAII / file / heap / syscall pointers\n");
         int[] 예상 = new int[]{-1001, -1001, -1002, -1001, -1003, -1004, -1001, -1002};
         for (int INDEX = 0; INDEX < 예상.length; INDEX++) {
-            단말.Zápis("USER CHECK "); 단말.수(INDEX); 단말.문자(10);
+            단말.Zápis("USER CHECK "); 단말.číslo(INDEX); 단말.문자(10);
             int KR = Panel.spustiť_používateľ_program(INDEX + 1);
-            if (KR != 예상[INDEX]) { 단말.Zápis("USER RESULT "); 단말.수(KR); 단말.문자(10); }
+            if (KR != 예상[INDEX]) { 단말.Zápis("USER RESULT "); 단말.číslo(KR); 단말.문자(10); }
             overiť(KR == 예상[INDEX], 210 + INDEX);
         }
         overiť(Panel.spustiť_používateľ_program(0) == 0, 220);
@@ -100,7 +100,7 @@ public final class jadro {
     }
     static void test_Siete() {
         int KR = Panel.spustiť_používateľ_program(9);
-        if (KR != 0) { 단말.Zápis("UDP RESULT "); 단말.수(KR); 단말.문자(10); }
+        if (KR != 0) { 단말.Zápis("UDP RESULT "); 단말.číslo(KR); 단말.문자(10); }
         overiť(KR == 0, 230);
     }
     static void Systémové_informácie() {
@@ -115,7 +115,7 @@ public final class jadro {
         계산시험();
         test_C();
         test_Tasks();
-        화면();
+        obrazovka();
         사용자시험();
         test_Siete();
         단말.Zápis("NATIVE READY\n");

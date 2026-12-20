@@ -8,11 +8,11 @@ import الصومال.JSomOS.نواة.أجهزة_قيمة;
 /** 일반 JVM에서 관리 커널을 결정적으로 시험하는 أجهزة_قيمة 대역이다. */
 public final class مضيف_أجهزة implements أجهزة_قيمة {
     private final Map<Integer, Integer> أجهزة_منفذ_قيمة = new HashMap<Integer, Integer>();
-    private final StringBuilder 직렬기록 = new StringBuilder();
+    private final StringBuilder سجل_المنفذ_التسلسلي = new StringBuilder();
 
     @Override
-    public void 직렬출력(String محتوى_قيمة) {
-        직렬기록.append(محتوى_قيمة);
+    public void خرج_تسلسلي(String محتوى_قيمة) {
+        سجل_المنفذ_التسلسلي.append(محتوى_قيمة);
         System.out.print(محتوى_قيمة);
     }
 
@@ -28,12 +28,12 @@ public final class مضيف_أجهزة implements أجهزة_قيمة {
     }
 
     @Override
-    public void 중앙처리장치멈춤() {
+    public void إيقاف_المعالج() {
         // مضيف 시험에서는 التالي_عنصر 사건을 기다리지 않고 즉시 반환한다.
     }
 
-    public String 직렬기록() {
-        return 직렬기록.toString();
+    public String سجل_المنفذ_التسلسلي() {
+        return سجل_المنفذ_التسلسلي.toString();
     }
 }
 

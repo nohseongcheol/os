@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_سۆز	functional-proposal
+test_언어	test_تىل	functional-proposal
 가닥	ئېقىم_قىممىتى_5b72a632	functional-proposal
 가닥객체	ئېقىم_ئوبيېكت	functional-proposal
 가닥대상	ئېقىم_نىشان	functional-proposal
@@ -16,12 +18,14 @@ original	localized	status
 가상주소	مەۋھۇم_ئادرېس	functional-proposal
 가상표시장치	مەۋھۇم_كۆرسەتكۈچ	functional-proposal
 가상호출	مەۋھۇم_تېلېفون	functional-proposal
+가운데	ئوتتۇرا	functional-proposal
 가지	شاخ_قىممىتى	functional-proposal
 감시	كۆرسەتكۈچ_قىممىتى	functional-proposal
 감시경로	كۆرسەتكۈچ_يول	functional-proposal
 값	قىممىتى	functional-proposal
 값269	قىممىتى_269	functional-proposal
 값길이	قىممىتى_ئۇزۇنلۇق	functional-proposal
+개발	تەرەققىيات	functional-proposal
 개인설정	خۇسۇسىي_تەڭشەكلەر	functional-proposal
 개인쪽	خۇسۇسىي_بەت	functional-proposal
 개인쪽만들기	قۇرۇش_خۇسۇسىي_بەت	functional-proposal
@@ -30,6 +34,9 @@ original	localized	status
 객체	ئوبيېكت_قىممىتى	functional-proposal
 객체참조	ئوبيېكت_پايدىلانما	functional-proposal
 갱신	يېڭىلىماق	functional-proposal
+거리	ئارىلىق	functional-proposal
+거부	رەت_قىل	functional-proposal
+거짓	يالغان	functional-proposal
 검사식	تەكشۈرۈش_ئىپادە	functional-proposal
 검사자리	تەكشۈرۈش_ئورۇنلاشتۇرۇش	functional-proposal
 검증	دەلىللەش	functional-proposal
@@ -45,6 +52,7 @@ original	localized	status
 결과경로	ئۆلچەم_يول	functional-proposal
 결과자료	ئۆلچەم_مەلۇمات	functional-proposal
 겹	قاپلاش_قىممىتى	functional-proposal
+경계	چېگرا	functional-proposal
 경로	يول	functional-proposal
 경로검사	تەكشۈرۈش_يول	functional-proposal
 경로길이	يول_ئۇزۇنلۇق	functional-proposal
@@ -57,6 +65,7 @@ original	localized	status
 경로이름	يول_نامى	functional-proposal
 경로인수	يول_دەلىل	functional-proposal
 경로확인	دەلىللەش_يول_f98b46e1	functional-proposal
+계속	داۋاملاشتۇر	functional-proposal
 계승	فاكتورىيال	functional-proposal
 계층	قەۋەت_قىممىتى	functional-proposal
 고객	ئابۇنىتېر_قىممىتى	functional-proposal
@@ -162,6 +171,8 @@ original	localized	status
 길이주소	ئۇزۇنلۇق_ئادرېس	functional-proposal
 길이포인터	ئۇزۇنلۇق_ئىسترېلكا	functional-proposal
 깃발	بەلگە_قىممىتى_58846146	functional-proposal
+깊이	چوڭقۇرلۇقى	functional-proposal
+까닭	سەۋەپ	functional-proposal
 꺼내기	پوچتا_كېلىشىمى_قىممىتى	functional-proposal
 꼬리	قۇيرۇق_قىممىتى	functional-proposal
 꼬리표들	بەلگىلەر_تىزىم	functional-proposal
@@ -175,7 +186,9 @@ original	localized	status
 끝점	تاماملىماق_نوقتا	functional-proposal
 끝주소	تاماملىماق_ئادرېس	functional-proposal
 끼워넣기	قىستۇرماق	functional-proposal
+나누기	ئېغىر_بۆلۈش_بەلگىسى	functional-proposal
 나눔	بۆلۈش_ئۆلچەم	functional-proposal
+나라	ئەل	functional-proposal
 내려받기	چۈشۈرۈش	functional-proposal
 내보낼함수	چىقىرىش_ئۇسۇل	functional-proposal
 내부값	يەرلىك	functional-proposal
@@ -183,11 +196,15 @@ original	localized	status
 내용길이	مەزمۇن_ئۇزۇنلۇق	functional-proposal
 내용시작	مەزمۇن_باشلاش	functional-proposal
 내용자료	يۈك_مەلۇمات	functional-proposal
+너비	كەڭلىك	functional-proposal
 넘침	تېشىپ_كېتىش_قىممىتى	functional-proposal
 넘침여부	تېشىپ_كېتىش	functional-proposal
+넷째	تۆتىنچى	functional-proposal
+높이	ئېگىزلىك	functional-proposal
 누르기	چەكمەك_كۇنۇپكا	functional-proposal
 다리	كۆۋرۈك_قىممىتى	functional-proposal
 다리형	كۆۋرۈك_تىپ	functional-proposal
+다섯째	بەشىنچى	functional-proposal
 다음	كېيىنكى_تۈر	functional-proposal
 다음가닥	كېيىنكى_ئېقىم	functional-proposal
 다음과정	كېيىنكى_جەريان	functional-proposal
@@ -213,6 +230,7 @@ original	localized	status
 대화	ئۆز_ئارا_پاراڭ	functional-proposal
 대화허용	رۇخسەتنامە_ئۆز_ئارا	functional-proposal
 대화형	ئۆز_ئارا	functional-proposal
+더하기	ئېغىر_قوشۇش_بەلگىسى	functional-proposal
 도구	قوراللار	functional-proposal
 도구글자	قورال_ھەرپ_بەلگە	functional-proposal
 도구닫기	قورال_ئاياغ	functional-proposal
@@ -235,12 +253,16 @@ original	localized	status
 되돌림변경	يېنىش_ئۆزگەرتىش	functional-proposal
 되돌림자료	يېنىش_مەلۇمات	functional-proposal
 되돌림저장	تەكشۈرۈش_نۇقتىسى	functional-proposal
+둘	ئىككى	functional-proposal
+둘째	ئىككىنچى	functional-proposal
 뒤	ئارقىغا_قىممىتى	functional-proposal
 뒤길이	ئارقىغا_قىممىتى_ئۇزۇنلۇق	functional-proposal
+뒤로	قايتىش	functional-proposal
 뒤형	ئارقىغا_قىممىتى_تىپ	functional-proposal
 들어가기	كىرمەك	functional-proposal
 등록	تىزىملىتىش_كىرگۈزۈش	functional-proposal
 따옴표	نەقىل	functional-proposal
+뜻	مەنە	functional-proposal
 라이브러리	ئامبار	functional-proposal
 라이선스검토	ئىجازەت_تەكشۈرۈش	functional-proposal
 로그	خاتىرە_قىممىتى	functional-proposal
@@ -340,6 +362,7 @@ original	localized	status
 문자자료	ھەرپ_بەلگە_بۇففېر	functional-proposal
 문자화면	ھەرپ_بەلگە_كۆرسەتكۈچ	functional-proposal
 문장	جۈملە_قىممىتى	functional-proposal
+밀리초	مىللى_سېكۇنت	functional-proposal
 밀어올리기	سىيرىلماق	functional-proposal
 바꾸기	ئالماشتۇرماق_قىممىتى	functional-proposal
 바로가기	قىسقا_يول_قىممىتى	functional-proposal
@@ -359,6 +382,7 @@ original	localized	status
 받음	قوبۇللاش_ئۇلىنىش	functional-proposal
 방송	تارقىتىش_قىممىتى	functional-proposal
 방식	ئۇسۇل_ھالەت	functional-proposal
+방향	يۆنىلىش	functional-proposal
 배열	رەت_قىممىتى	functional-proposal
 배열길이	رەت_ئۇزۇنلۇق	functional-proposal
 배열돌려주기	قايتۇرۇپ_بېرىش_رەت	functional-proposal
@@ -384,7 +408,9 @@ original	localized	status
 벡터	ۋېكتور_قىممىتى	functional-proposal
 변경	ئۆزگەرتمەك_قىممىتى	functional-proposal
 변경들	ئۆزگەرتىش_تىزىم	functional-proposal
+변수	ئۆزگەرگۈچى	functional-proposal
 변위	ئاغما_قىممىتى	functional-proposal
+변환	ئايلاندۇر	functional-proposal
 별명	باشقا_نام_قىممىتى	functional-proposal
 보고	خەۋەر_قىممىتى	functional-proposal
 보기	كۆرۈنمە_قىممىتى	functional-proposal
@@ -455,8 +481,10 @@ original	localized	status
 빌드	نۇسخا_سىستېما	functional-proposal
 빌드경로	نۇسخا_يول	functional-proposal
 빌드하기	نۇسخا	functional-proposal
+빼기	ئېغىر_ئېلىش_بەلگىسى	functional-proposal
 뿌리	يىلتىز_قىممىتى	functional-proposal
 뿌리주소	يىلتىز_ئادرېس	functional-proposal
+사각형	تىك_تۆتبۇلۇڭ	functional-proposal
 사건	ھادىسە	functional-proposal
 사건들	پائالىيەتلەر_تىزىم	functional-proposal
 사건목록	ھادىسە_تىزىم	functional-proposal
@@ -518,6 +546,9 @@ original	localized	status
 상태열	ھالەت_تەرتىپ	functional-proposal
 상태포트	بىكار_ئېغىز	functional-proposal
 상호통신망등록	تىزىملىتىش_ئىنتېرنېت_كېلىشىمى	functional-proposal
+새라이브러리	يېڭى_ئامبار	functional-proposal
+새이름	يېڭى_ئات	functional-proposal
+색	رەڭ	functional-proposal
 색인	ئىزدەش_ئىندېكس	functional-proposal
 생성	ھاسىل_قىلىش	functional-proposal
 서버	مۇلازىمىتېر_قىممىتى	functional-proposal
@@ -527,6 +558,7 @@ original	localized	status
 선택	تاللاش_قىممىتى	functional-proposal
 선택기	تاللىغۇچ_a916db4e	functional-proposal
 선택사항	تاللانمىلار	functional-proposal
+설명	چۈشەندۈرۈش	functional-proposal
 설정	تەڭشەكلەر	functional-proposal
 설정값	تەڭشەك_قىممىتى	functional-proposal
 설정경로	تەڭشەك_يول	functional-proposal
@@ -537,9 +569,11 @@ original	localized	status
 설정확인	دەلىللىمەك_تەڭشەك	functional-proposal
 설치	قاچىلاش_قىممىتى	functional-proposal
 설치경로	قاچىلاش_يول	functional-proposal
+성공	ئۇتۇق	functional-proposal
 세로	تىك_ئورۇنلاشتۇرۇش	functional-proposal
 세로이동	تىك	functional-proposal
 셈통	سانىغۇچ_قىممىتى	functional-proposal
+셋째	ئۈچىنچى	functional-proposal
 셸	قاپ	functional-proposal
 셸도구	قاپ_قوراللار	functional-proposal
 셸암호	قاپ_پارول	functional-proposal
@@ -556,12 +590,14 @@ original	localized	status
 손님	مېھمان_قىممىتى	functional-proposal
 손잡이	تۇتقۇچ_قىممىتى	functional-proposal
 송신	ئەۋەتمەك_قىممىتى	functional-proposal
+수	سان	functional-proposal
 수16	پۈتۈن_سان_16	functional-proposal
 수32	پۈتۈن_سان_32	functional-proposal
 수동배치	قولدا_لايىھە	functional-proposal
 수동연결	قولدا_ئۇلىنىش	functional-proposal
 수동연결준비	تەييارلىماق_قولدا_ئۇلىنىش	functional-proposal
 수문자	خانا_ھەرپ_بەلگە	functional-proposal
+수정	ئۆزگەرت	functional-proposal
 순서	تەرتىپ_قىممىتى	functional-proposal
 순서들	تەرتىپ_تىزىم	functional-proposal
 순환	دەۋرىي_قىممىتى	functional-proposal
@@ -572,6 +608,7 @@ original	localized	status
 스크립트끝	قوليازما_تاماملىماق	functional-proposal
 스택명령	دۆۋە_بۇيرۇق	functional-proposal
 슬롯	ئوقۇر_قىممىتى	functional-proposal
+시간	زامان	functional-proposal
 시간제한멈춤	توختاتماق_ۋاقىت_ئاشتى	functional-proposal
 시간제한시작	باشلاش_ۋاقىت_ئاشتى	functional-proposal
 시계	سائەت	functional-proposal
@@ -625,6 +662,7 @@ original	localized	status
 쓰기위치	يازماق_ئورۇنلاشتۇرۇش	functional-proposal
 씨앗	ئۇرۇق_قىممىتى	functional-proposal
 씨앗상태	ئۇرۇق_ھالەت	functional-proposal
+아래	ئاستى	functional-proposal
 아이피	IP_ئادرېسى	functional-proposal
 안내	چۈشەندۈرۈش_ھۆججىتى_eb81d7d9	functional-proposal
 안내문	ئەسكەرتمە	functional-proposal
@@ -664,14 +702,17 @@ original	localized	status
 영상	رەسىم_قىممىتى	functional-proposal
 영상끝	رەسىم_تاماملىماق_ئادرېس	functional-proposal
 영상만들기	قۇرۇش_رەسىم	functional-proposal
+예제	مىسال	functional-proposal
 오류	خاتالىق	functional-proposal
 오류참조	خاتالىق_پايدىلانما	functional-proposal
+오른쪽	ئوڭ	functional-proposal
 올리기	يۈكلىمەك_ھۆججەت	functional-proposal
 올릴이름	يۈكلىمەك_نامى	functional-proposal
 올릴자료	يۈكلىمەك_مەلۇمات	functional-proposal
 옮기기	ئىزدەش_ئورۇنلاشتۇرۇش	functional-proposal
 완충공간	بۇففېر_بوشلۇق	functional-proposal
 완충크기	بۇففېر_ئۆزگەرتمەك	functional-proposal
+왼쪽	سول	functional-proposal
 요소	ئېلېمېنت_قىممىتى	functional-proposal
 우편자료	خەت_ساندۇقى_مەلۇمات	functional-proposal
 우편함	خەت_ساندۇقى	functional-proposal
@@ -703,6 +744,7 @@ original	localized	status
 원소형식	زاپچاس	functional-proposal
 원천	كونا_مەنبە	functional-proposal
 원천파일	كونا_مەنبە_ھۆججەت	functional-proposal
+위	ئۇستى	functional-proposal
 위치	ئورۇن	functional-proposal
 위치값	ئورۇنلاشتۇرۇش_قىممىتى	functional-proposal
 위치옮기기	يۆتكىمەك_ئورۇنلاشتۇرۇش	functional-proposal
@@ -737,6 +779,8 @@ original	localized	status
 이름형식	نامى_فورمات	functional-proposal
 이미지	نۇسخا_رەسىم	functional-proposal
 이용허락파일	ئىجازەت	functional-proposal
+이유	سەۋەب	functional-proposal
+이후	داۋامى	functional-proposal
 인수	ئۆزگەرگۈچىلەر	functional-proposal
 인수기억	دەلىل_ساقلىغۇچ	functional-proposal
 인수목록	دەلىل_تىزىم	functional-proposal
@@ -758,6 +802,8 @@ original	localized	status
 읽기쓰기	ئوقۇش_يېزىش_بەلگە	functional-proposal
 읽기작업	ئوقۇغۇچ	functional-proposal
 읽기전용	ئوقۇشقىلا_بولىدىغان_قىممىتى	functional-proposal
+입력	كىرگۈز	functional-proposal
+입력줄	قۇر_كىرگۈز	functional-proposal
 입력칸	تېكىست_بۆلىكى	functional-proposal
 잇기	ئۇلانما_قىممىتى	functional-proposal
 자동파일	ئاپتوماتىك_ھۆججەت	functional-proposal
@@ -780,6 +826,7 @@ original	localized	status
 자리	ئورۇنلاشتۇرۇش_ئىندېكس	functional-proposal
 자리값	ئىندېكس_قىممىتى	functional-proposal
 자릿값	خانا	functional-proposal
+자바	Java	functional-proposal
 자식	بالا_قىممىتى	functional-proposal
 자식공간	بالا_بوشلۇق	functional-proposal
 자식식별자	بالا_پەرقلەندۈرگۈچ	functional-proposal
@@ -868,6 +915,7 @@ original	localized	status
 종가닥	تۈركۈم_ئېقىم	functional-proposal
 종료	چىقىش_ئەپ	functional-proposal
 종료정책	تۈزۈم	functional-proposal
+종류	تۈر	functional-proposal
 종상태	تۈركۈم_ئېنىقلىما_ھالەت	functional-proposal
 종이름	تۈركۈم_ئېنىقلىما_نامى	functional-proposal
 종적재	يۈكلەش_تۈركۈم_ئېنىقلىما	functional-proposal
@@ -912,6 +960,7 @@ original	localized	status
 줄쓰기	يازماق_قۇر	functional-proposal
 줄편집	قۇر_تەھرىرلىگۈچ	functional-proposal
 중지	توختا	functional-proposal
+지금	دەرھال	functional-proposal
 지난기록	تارىخ	functional-proposal
 지역	يەرلىك_بوشلۇق	functional-proposal
 지역값	يەرلىك_قىممىتى	functional-proposal
@@ -925,6 +974,7 @@ original	localized	status
 지역추가	قوشماق_يەرلىك	functional-proposal
 지역크기	يەرلىك_ئۆزگەرتمەك	functional-proposal
 지역형	يەرلىك_تىپ	functional-proposal
+지우기	ئۆچۈر	functional-proposal
 지원	قوللاش_قىممىتى	functional-proposal
 진입	كىرگۈزۈش_نوقتا_قىممىتى	functional-proposal
 진입점	كىرگۈزۈش_نوقتا	functional-proposal
@@ -938,6 +988,7 @@ original	localized	status
 쪽찾기	ئىزدەش_بەت	functional-proposal
 쪽크기	بەت_ھەجىمى	functional-proposal
 쪽표	بەت_جەدۋەل	functional-proposal
+참	راست	functional-proposal
 참조	پايدىلانما	functional-proposal
 참조이름	پايدىلانما_نامى	functional-proposal
 참조파일	پايدىلانما_ھۆججەت	functional-proposal
@@ -959,14 +1010,18 @@ original	localized	status
 처리	جەريان_قىممىتى_كىرگۈزۈش	functional-proposal
 처리방식	جەريان_ھالەت	functional-proposal
 첨자	تۆۋەن_ئىندېكس_قىممىتى	functional-proposal
+첫째	بىرىنچى	functional-proposal
 체계	مەشغۇلات_سىستېمىسى_قىممىتى	functional-proposal
 체계도구	سىستېما_قورال	functional-proposal
 체계이름	سىستېما_نامى	functional-proposal
 체계조회	تەكشۈرۈش_سىستېما	functional-proposal
+초	سېكۇنت	functional-proposal
 초기화	دەسلەپلەشتۈرمەك	functional-proposal
 초점	فوكۇس	functional-proposal
 초점요소	نۇقتىلىق	functional-proposal
 최근	يېقىنقى_قىممىتى	functional-proposal
+최대	ئەڭ_چوڭ	functional-proposal
+최소	ئەڭ_كىچىك	functional-proposal
 출력	چىقار	functional-proposal
 출력파일	چىقما_ھۆججەت	functional-proposal
 취소	ئىناۋەتسىز_مەشغۇلات	functional-proposal
@@ -1030,6 +1085,7 @@ original	localized	status
 통과	ئۆتكۈزۈش_قىممىتى	functional-proposal
 통로	قانال_كىرگۈزۈش	functional-proposal
 통로번호	قانال	functional-proposal
+통신	ئالاقە	functional-proposal
 통신기억	تور_ساقلىغۇچ	functional-proposal
 통신다리	تور_كۆۋرۈك	functional-proposal
 통신다리항목	تور_كۆۋرۈك_كىرگۈزۈش	functional-proposal
@@ -1054,6 +1110,7 @@ original	localized	status
 통신점검	تور_تەكشۈرۈش	functional-proposal
 통신주소묶기	باغلاش_ئادرېس	functional-proposal
 통신창구	تور_ئېغىز	functional-proposal
+특수	ئالاھىدە	functional-proposal
 특수문자	ئالاھىدە_ھەرپ_بەلگىلەر	functional-proposal
 틀	رامكا_ئىندېكس	functional-proposal
 틀명령	رامكا_بۇيرۇق	functional-proposal
@@ -1062,6 +1119,7 @@ original	localized	status
 틀처리	جەريان_رامكا	functional-proposal
 틀초기화	دەسلەپلەشتۈرمەك_رامكا	functional-proposal
 틀함수	رامكا_ئۇسۇل	functional-proposal
+파이썬	پايسون	functional-proposal
 파일	ھۆججەت	functional-proposal
 파일객체열기	قۇرۇش_ھۆججەت_ئوبيېكت	functional-proposal
 파일기술자	ھۆججەت_تۇتقۇچ	functional-proposal
@@ -1104,6 +1162,7 @@ original	localized	status
 파일호출	ھۆججەت_تېلېفون	functional-proposal
 파일흐름호출	ھۆججەت_ئېقىم_تېلېفون	functional-proposal
 판	نەشىر_نومۇرى_قىممىتى	functional-proposal
+판번호	نەشرى	functional-proposal
 판이름	نەشىر_نومۇرى_نامى	functional-proposal
 패턴	ئەندىزە_قىممىتى	functional-proposal
 편집	تەھرىرلەش_قىممىتى	functional-proposal
@@ -1152,8 +1211,10 @@ original	localized	status
 필드	بۆلەك_قىممىتى_0f39cf1c	functional-proposal
 필드상수	بۆلەك_تۇراقلىق_مىقدار	functional-proposal
 필드이름	بۆلەك_نامى	functional-proposal
+하나	بىر	functional-proposal
 하드웨어	قاتتىق_دېتال_قىممىتى	functional-proposal
 한국	ئافغانىستان	functional-proposal
+한쌍	جۈپ	functional-proposal
 할당	تەقسىملەش_بوشلۇق	functional-proposal
 할일	ۋەزىپە_ھەرىكەت	functional-proposal
 함수	فۇنكسىيە_قىممىتى	functional-proposal
@@ -1174,6 +1235,7 @@ original	localized	status
 함수찾기	ئىزدەش_ئۇسۇل	functional-proposal
 함수형	ئۇسۇل_تىپ	functional-proposal
 함수호출	تېلېفون_ئۇسۇل	functional-proposal
+합	يىغىندا	functional-proposal
 항목	كىرگۈزۈش_قىممىتى	functional-proposal
 항목시작	كىرگۈزۈش_باشلاش	functional-proposal
 항목자리	كىرگۈزۈش_ئورۇنلاشتۇرۇش	functional-proposal
@@ -1204,6 +1266,7 @@ original	localized	status
 호스트주소	باقار_ئادرېس	functional-proposal
 호스트하드웨어	باقار_قاتتىق_دېتال	functional-proposal
 호출틀	رامكا	functional-proposal
+화면	ئېكران	functional-proposal
 화면갈무리	ئېكراندىن_تۇتۇش	functional-proposal
 화면마당	ئۈستەليۈزى	functional-proposal
 화면요소	بىرىكمە	functional-proposal
@@ -1218,9 +1281,11 @@ original	localized	status
 확인	دەلىللىمەك	functional-proposal
 확장	كېڭەيتمە_قىممىتى	functional-proposal
 확장오류	كېڭەيتمە_خاتالىق	functional-proposal
+환경	مۇھىت	functional-proposal
 활동시각	مەشغۇلات_4d9c9a53	functional-proposal
 활성	ئاكتىپ	functional-proposal
 활성화	ئىشلەتمەك	functional-proposal
+후보	نامزات	functional-proposal
 흐름	ئېقىم_قىممىتى	functional-proposal
 흐름쓰기	يازماق_ئېقىم	functional-proposal
 흐름쓰기객체	ئېقىم_يازغۇچ_ئوبيېكت	functional-proposal

@@ -38,5 +38,523 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "도구": "Gereidsjapskis",
+      "취소": "Aafbraeke",
+      "파일명": "Besjtandsnaom",
+      "값": "Waerd",
+      "목록": "lies",
+      "사각형": "rechhook",
+      "색": "kluuer",
+      "설명": "Besjrieving",
+      "암호": "Wachwaord",
+      "언어": "Spraok",
+      "오른쪽": "rechs",
+      "왼쪽": "links",
+      "정수": "gans_getal",
+      "초": "secónd",
+      "판번호": "Versie",
+      "하나": "ein",
+      "간격": "Sjpasiëring",
+      "거리": "aafstandj",
+      "결과": "autkoms",
+      "글꼴": "Booksjtaaftiep",
+      "기계": "Maschin",
+      "너비": "Breide",
+      "넷째": "veerdje",
+      "높이": "Huugde",
+      "다섯째": "viefdje",
+      "단어": "waord",
+      "둘": "twéï",
+      "둘째": "twieëdje",
+      "량": "wieväöldrighed",
+      "모드": "Modus",
+      "셋째": "dèrdje",
+      "소유자": "èègener",
+      "수": "nómmer",
+      "시간": "tied",
+      "아이피": "IP_adres",
+      "위치": "Posisie",
+      "채움": "Völle",
+      "첫째": "ieëste",
+      "패턴": "Dèssae",
+      "화면": "Sjirm",
+      "환경": "miljeu",
+      "활성": "Aktief",
+      "test_낱말": "test_waord",
+      "test_언어": "test_Spraok",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "간격": [
+      "Sjpasiëring",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "값": [
+      "Waerd",
+      "mw/redirect-value"
+    ],
+    "거리": [
+      "aafstandj",
+      "plm/28595845/lim-000"
+    ],
+    "결과": [
+      "autkoms",
+      "plm/28493536/lim-000"
+    ],
+    "글꼴": [
+      "Booksjtaaftiep",
+      "ui/gtk/ad2dbca791c67614"
+    ],
+    "기계": [
+      "Maschin",
+      "wikt-native/Limburgish",
+      {
+        "entry_language": "Limburgish",
+        "form": "machine",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "너비": [
+      "Breide",
+      "ui/gtk/35b93ae761a78831"
+    ],
+    "넷째": [
+      "veerdje",
+      "number-tables/limburgish.htm"
+    ],
+    "높이": [
+      "Huugde",
+      "ui/gtk/60ccd6be51c892a8"
+    ],
+    "다섯째": [
+      "viefdje",
+      "number-tables/limburgish.htm"
+    ],
+    "단어": [
+      "waord",
+      "wikt-native/Limburgish",
+      {
+        "entry_language": "Limburgish",
+        "form": "wort",
+        "language": "dum",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "Gereidsjapskis",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "twéï",
+      "wikt-native/Limburgish",
+      {
+        "entry_language": "Limburgish",
+        "form": "*twai-",
+        "language": "gmw-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "twieëdje",
+      "number-tables/limburgish.htm"
+    ],
+    "량": [
+      "wieväöldrighed",
+      "plm/28558354/lim-000"
+    ],
+    "모드": [
+      "Modus",
+      "ui/gtk/c91eb97a6a5ea42f"
+    ],
+    "목록": [
+      "lies",
+      "wikt/list"
+    ],
+    "사각형": [
+      "rechhook",
+      "wikt/rectangle"
+    ],
+    "색": [
+      "kluuer",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Besjrieving",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "dèrdje",
+      "number-tables/limburgish.htm"
+    ],
+    "소유자": [
+      "èègener",
+      "plm/28532598/lim-000"
+    ],
+    "수": [
+      "nómmer",
+      "plm/37301377/lim-000"
+    ],
+    "시간": [
+      "tied",
+      "plm/28534963/lim-000",
+      {
+        "entry_language_code": "li",
+        "form": "*tīdiz",
+        "language": "gem-pro",
+        "relation": "inherited"
+      }
+    ],
+    "아이피": [
+      "IP-adres",
+      "plm/28077299/lim-000"
+    ],
+    "암호": [
+      "Wachwaord",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Spraok",
+      "mw/pagelang-language"
+    ],
+    "연결": [
+      "Verbènje",
+      "ui/nautilus/bfdc4be015b68425"
+    ],
+    "열기": [
+      "Äöpene",
+      "ui/nautilus/762bb841546f6657"
+    ],
+    "오른쪽": [
+      "rechs",
+      "panlex/207/lim-000/199"
+    ],
+    "왼쪽": [
+      "links",
+      "panlex/207/lim-000/200"
+    ],
+    "위치": [
+      "Posisie",
+      "ui/gtk/0b99c5b0c00a3636"
+    ],
+    "이름": [
+      "Naam",
+      "ui/nautilus/56f30c4b6f2b577a"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정수": [
+      "gans getal",
+      "wd/Q12503"
+    ],
+    "중지": [
+      "Sjtop",
+      "ui/nautilus/4efdc7308a32ade8"
+    ],
+    "채움": [
+      "Völle",
+      "ui/gtk/fa54b9a80dc68ae8"
+    ],
+    "첫째": [
+      "ieëste",
+      "number-tables/limburgish.htm"
+    ],
+    "초": [
+      "secónd",
+      "wd/Q11574"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Versie",
+      "mw/version-software-version"
+    ],
+    "패턴": [
+      "Dèssae",
+      "ui/gtk/1c2b451e803c1111"
+    ],
+    "하나": [
+      "ein",
+      "wikt/one"
+    ],
+    "화면": [
+      "Sjirm",
+      "ui/gtk/ae7e01f36b8da1ac"
+    ],
+    "환경": [
+      "miljeu",
+      "plm/98161/lim-000"
+    ],
+    "활성": [
+      "Aktief",
+      "ui/gtk/bf46653e269a7507"
+    ]
+  },
+  "dictionary_sources": {
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "ui/gtk/ad2dbca791c67614": {
+      "component": "po",
+      "context": "",
+      "korean": "글꼴",
+      "msgid": "Font",
+      "roles": [
+        "글꼴"
+      ]
+    },
+    "wikt-native/Limburgish/Maschin": {
+      "url": "https://en.wiktionary.org/wiki/Maschin#Limburgish",
+      "language": "li"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/gtk/35b93ae761a78831": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "너비",
+      "msgid": "Width",
+      "roles": [
+        "너비"
+      ]
+    },
+    "number-tables/limburgish.htm": {
+      "language": "Limburgish",
+      "sha256": "34f777651b49ccba863cb49c42d25a6699985709fc7d1a77cfa7cf13806367b9",
+      "url": "https://www.omniglot.com/language/numbers/limburgish.htm"
+    },
+    "ui/gtk/60ccd6be51c892a8": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "높이",
+      "msgid": "Height",
+      "roles": [
+        "높이"
+      ]
+    },
+    "wikt-native/Limburgish/waord": {
+      "url": "https://en.wiktionary.org/wiki/waord#Limburgish",
+      "language": "li"
+    },
+    "wikt-native/Limburgish/twéï": {
+      "url": "https://en.wiktionary.org/wiki/tw%C3%A9%C3%AF#Limburgish",
+      "language": "li"
+    },
+    "ui/gtk/c91eb97a6a5ea42f": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "모드",
+      "msgid": "Mode",
+      "roles": [
+        "모드"
+      ]
+    },
+    "wikt/list": {
+      "url": "https://en.wiktionary.org/wiki/list#English"
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/bfdc4be015b68425": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_C)",
+      "msgid": "_Connect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/nautilus/762bb841546f6657": {
+      "component": "po",
+      "context": "",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "ui/gtk/0b99c5b0c00a3636": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "위치",
+      "msgid": "Position",
+      "roles": [
+        "위치"
+      ]
+    },
+    "ui/nautilus/56f30c4b6f2b577a": {
+      "component": "po",
+      "context": "",
+      "korean": "이름",
+      "msgid": "Name",
+      "roles": [
+        "이름"
+      ]
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "ui/nautilus/4efdc7308a32ade8": {
+      "component": "po",
+      "context": "",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "ui/gtk/fa54b9a80dc68ae8": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "채움",
+      "msgid": "Fill",
+      "roles": [
+        "채움"
+      ]
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "ui/gtk/1c2b451e803c1111": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "패턴",
+      "msgid": "Pattern",
+      "roles": [
+        "패턴"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "ui/gtk/ae7e01f36b8da1ac": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "화면",
+      "msgid": "Screen",
+      "roles": [
+        "화면"
+      ]
+    },
+    "ui/gtk/bf46653e269a7507": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "활성",
+      "msgid": "Active",
+      "roles": [
+        "활성"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_waord",
+      "subject_role": "단어",
+      "attestation": [
+        "waord",
+        "wikt-native/Limburgish",
+        {
+          "entry_language": "Limburgish",
+          "form": "wort",
+          "language": "dum",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Limburgish/waord": {
+          "url": "https://en.wiktionary.org/wiki/waord#Limburgish",
+          "language": "li"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Spraok",
+      "subject_role": "언어",
+      "attestation": [
+        "Spraok",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

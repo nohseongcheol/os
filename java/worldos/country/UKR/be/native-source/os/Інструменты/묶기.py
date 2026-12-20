@@ -11,7 +11,7 @@ def 묶기():
     해석.add_argument('files', nargs='+', help='Назва=ELF경로')
     параметр_аргумент = 해석.parse_args()
     if len(параметр_аргумент.files) > 32:
-        해석.error('праграма_f5044b9b 최대 32개')
+        해석.error('праграма_f5044b9b Максімум 32개')
     항목들 = []
     이름들 = set()
     for увядзенне_значэнне in параметр_аргумент.files:
@@ -23,13 +23,13 @@ def 묶기():
         if len(дадзеныя) > 2 * 1024 * 1024:
             해석.error('выканаць_каманда 파일이 너무 큼')
         항목들.append((Назва.encode(), дадзеныя))
-    결과 = bytearray(8 + 24 * len(항목들))
-    struct.pack_into('<II', 결과, 0, 0x50414b4a, len(항목들))
+    рэзультат = bytearray(8 + 24 * len(항목들))
+    struct.pack_into('<II', рэзультат, 0, 0x50414b4a, len(항목들))
     for індэкс, (Назва, дадзеныя) in enumerate(항목들):
-        결과.extend(bytes((-len(결과)) % 16))
-        struct.pack_into('<16sII', 결과, 8 + індэкс * 24, Назва, len(결과), len(дадзеныя))
-        결과.extend(дадзеныя)
-    Path(параметр_аргумент.o).write_bytes(결과)
+        рэзультат.extend(bytes((-len(рэзультат)) % 16))
+        struct.pack_into('<16sII', рэзультат, 8 + індэкс * 24, Назва, len(рэзультат), len(дадзеныя))
+        рэзультат.extend(дадзеныя)
+    Path(параметр_аргумент.o).write_bytes(рэзультат)
 
 if __name__ == '__main__':
     묶기()

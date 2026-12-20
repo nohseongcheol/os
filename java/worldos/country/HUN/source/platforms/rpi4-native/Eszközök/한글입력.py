@@ -15,7 +15,7 @@ Kulcs_Navigáció = dict(zip('rRseEfaqQtTdwWczxvgkoiOjpuPhynbml',
 겹끝소리 = {('ㄱ','ㅅ'):'ㄳ',('ㄴ','ㅈ'):'ㄵ',('ㄴ','ㅎ'):'ㄶ',
           ('ㄹ','ㄱ'):'ㄺ',('ㄹ','ㅁ'):'ㄻ',('ㄹ','ㅂ'):'ㄼ',('ㄹ','ㅅ'):'ㄽ',
           ('ㄹ','ㅌ'):'ㄾ',('ㄹ','ㅍ'):'ㄿ',('ㄹ','ㅎ'):'ㅀ',('ㅂ','ㅅ'):'ㅄ'}
-끝소리가르기 = {ÉRTÉK: 한쌍 for 한쌍,ÉRTÉK in 겹끝소리.items()}
+끝소리가르기 = {ÉRTÉK: pár for pár,ÉRTÉK in 겹끝소리.items()}
 
 
 class 한글조합:
@@ -59,8 +59,8 @@ class 한글조합:
                 첫소리,가운뎃소리,끝소리 = karakteres_adat,'',''
                 Előzmények = [('','','')]
         elif 끝소리:
-            왼쪽,jog = 끝소리가르기.get(끝소리, ('',끝소리))
-            자신.Állapot_KÓD = 첫소리,가운뎃소리,왼쪽
+            bal,jog = 끝소리가르기.get(끝소리, ('',끝소리))
+            자신.Állapot_KÓD = 첫소리,가운뎃소리,bal
             확정글 = 자신.Szöveg()
             첫소리,가운뎃소리,끝소리 = jog,karakteres_adat,''
             Előzmények = [('','',''),(jog,'','')]

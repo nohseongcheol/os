@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define crea_Fișier open
-#define crea_Fișier_e47823fb creat
-#define 파일자료읽기 read
-#define scriere_Fișier_date write
-#define închide_Fișier close
-#define căuta_Fișier lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define elimina_Fișier_intrare_nume unlink
-#define set_Fișier_lungime ftruncate
-#define comitere_Fișiere fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int crea_Fișier(const char *Fișier_intrare_nume, int crea_Setări, ...);
+int crea_Fișier_e47823fb(const char *Fișier_intrare_nume, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *date, size_t byte_COUNT);
+ssize_t scriere_Fișier_date(int 파일서술자, const void *date, size_t byte_COUNT);
+int închide_Fișier(int 파일서술자);
+off_t căuta_Fișier(int 파일서술자, off_t OFFSET_VALUE, int Project_rădăcină);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int elimina_Fișier_intrare_nume(const char *Fișier_intrare_nume);
+int set_Fișier_lungime(int 파일서술자, off_t byte_COUNT);
+int comitere_Fișiere(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *Stare_VALUE);
+int 파일서술자제어(int 파일서술자, int Comandă, ...);
+#ifdef __cplusplus
+}
+#endif
 #define doar_în_citire_VALUE O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define citire_scriere O_RDWR

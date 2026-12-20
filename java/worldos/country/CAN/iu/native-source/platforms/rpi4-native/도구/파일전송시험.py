@@ -84,7 +84,7 @@ def 시작():
             titiqqaq = piqujijjutiliriji('./인사.jar 세상')
             assert 'JAR 실행: 세상' in titiqqaq and 'exit 0' in titiqqaq, titiqqaq
             naammannirainiq_unikkaaq['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct titiqqat { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct titiqqat atuutilik = {합(10), 1.25}; if (atuutilik.수 != 55 || atuutilik.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = matuirli_ini("cc.txt", uqalimaarli_titirarli | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; titiraq_ini_titiqqat(문서, 인사, sizeof(인사)-1); matuli_ini(문서); titiraq_ini_titiqqat(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct titiqqat { int ᓈᓴᐅᑦ; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct titiqqat atuutilik = {합(10), 1.25}; if (atuutilik.ᓈᓴᐅᑦ != 55 || atuutilik.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = matuirli_ini("cc.txt", uqalimaarli_titirarli | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; titiraq_ini_titiqqat(문서, 인사, sizeof(인사)-1); matuli_ini(문서); titiraq_ini_titiqqat(1, 인사, sizeof(인사)-1); return 0; }\n'
             ini_aullaaqtilli_kasuqsimaniq.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             titiqqaq = piqujijjutiliriji('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in titiqqaq and 'exit 0' in titiqqaq, titiqqaq
             titiqqaq = piqujijjutiliriji('run 한글.elf'); assert 'CC NATIVE PASS' in titiqqaq and 'exit 0' in titiqqaq, titiqqaq
@@ -104,7 +104,7 @@ def 시작():
             assert 'LINUX ELF FILE IO' in piqujijjutiliriji('cat linux.txt')
             ini_aullaaqtilli_kasuqsimaniq.delete('리눅스인사');ini_aullaaqtilli_kasuqsimaniq.delete('linux.txt')
             ini_aullaaqtilli_kasuqsimaniq.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in piqujijjutiliriji('./거짓.elf');ini_aullaaqtilli_kasuqsimaniq.delete('거짓.elf')
+            assert '실행할 ᓈᓴᐅᑦ 없습니다:' in piqujijjutiliriji('./거짓.elf');ini_aullaaqtilli_kasuqsimaniq.delete('거짓.elf')
             naammannirainiq_unikkaaq['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as 되돌림서버항목:
                 통신원문 = 결과자료/'바깥통신.java'
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             titiqqaq=수신하기();assert 'INBOUND TCP UDP PASS' in titiqqaq and 'exit 0' in titiqqaq,titiqqaq
             naammannirainiq_unikkaaq['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             ini_aullaaqtilli_kasuqsimaniq.delete('서버시험.class')
-            명령열 = 'public class 빛 { public static void main(String[] 인수) throws Exception { int 합 = 0; int 수 = 1; while (수 <= 10) { 합 = 합 + 수; 수 = 수 + 1; } 한국어.자체.출력.수쓰기(합); 한국어.자체.ini.titiraq("aot.txt", "한글 AOT ini 😀"); 한국어.자체.출력.titiraq_titikutaak(한국어.자체.ini.읽기("aot.txt")); } }'
+            명령열 = 'public class 빛 { public static void main(String[] 인수) throws Exception { int 합 = 0; int ᓈᓴᐅᑦ = 1; while (ᓈᓴᐅᑦ <= 10) { 합 = 합 + ᓈᓴᐅᑦ; ᓈᓴᐅᑦ = ᓈᓴᐅᑦ + 1; } 한국어.자체.출력.수쓰기(합); 한국어.자체.ini.titiraq("aot.txt", "한글 AOT ini 😀"); 한국어.자체.출력.titiraq_titikutaak(한국어.자체.ini.읽기("aot.txt")); } }'
             ini_aullaaqtilli_kasuqsimaniq.storbinary('STOR 빛.java', io.BytesIO(명령열.encode()))
             titiqqaq = piqujijjutiliriji('javac 빛.java'); assert 'exit 0' in titiqqaq and 'Compiled:' in titiqqaq, titiqqaq
             titiqqaq = piqujijjutiliriji('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in titiqqaq and 'exit 0' in titiqqaq, titiqqaq

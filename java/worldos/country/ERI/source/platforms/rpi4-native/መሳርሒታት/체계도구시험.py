@@ -22,10 +22,10 @@ def ኣኺድ():
     해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');인수=해석기.parse_args()
     기준=Path(__file__).resolve().parents[1];ኣቀማምጣታት={};ሽም_ሰሌዳ={}
     if 인수.edition:
-        나라=인수.edition.resolve();ኣቀማምጣታት=json.loads((나라/'native.json').read_text());ሽም_ሰሌዳ=ኣቀማምጣታት['identifiers'];기준=나라/ኣቀማምጣታት['source']/ኣቀማምጣታት['native']
+        ዓዲ=인수.edition.resolve();ኣቀማምጣታት=json.loads((ዓዲ/'native.json').read_text());ሽም_ሰሌዳ=ኣቀማምጣታት['identifiers'];기준=ዓዲ/ኣቀማምጣታት['source']/ኣቀማምጣታት['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        አዐንግድ=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(ዓዲ/'native-edition.py'),'check'])
+        አዐንግድ=ዓዲ/'host/qemu'
         if አዐንግድ.is_file():os.environ['QEMU_AARCH64']=str(አዐንግድ)
     መሳርሒታት=기준/Path(ኣቀማምጣታት.get('runner','መሳርሒታት/ተግብር_ትእዛዝ.py')).parent
     sys.path.insert(0,str(መሳርሒታት))

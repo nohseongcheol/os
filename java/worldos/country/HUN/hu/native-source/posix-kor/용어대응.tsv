@@ -27,7 +27,7 @@ ntohl	mobil_rendel_egész_szám	FÜGGVÉNY_ÉRTÉK	32비트 값을 végrehajt_pa
 errno	hibaszám	változó_ÉRTÉK	실패한 C 호출의 양수 HIBA INDEX	errno.h
 fd	파일서술자	változó_ÉRTÉK	folyamat_ÉRTÉK 안의 열린 대상을 식별하는 egész_szám	Fájl_I_O.c
 count	bájt_DARAB	változó_ÉRTÉK	adat 전송량의 단위가 바이트임을 드러낸다	Fájl_I_O.c
-offset	Ofszet_ÉRTÉK	változó_ÉRTÉK	teendő_gyök 위치에 더할 kódolás_ÉRTÉK 있는 거리	Fájl_I_O.c
+offset	Ofszet_ÉRTÉK	változó_ÉRTÉK	teendő_gyök 위치에 더할 kódolás_ÉRTÉK 있는 táv	Fájl_I_O.c
 flags	készít_Gépház	változó_ÉRTÉK	Fájl hozzáfér_bejegyzés 방식과 Megnyitás Művelet	Fájl_I_O.c
 mode	engedély_engedély	változó_ÉRTÉK	generálás 파일에 기록할 engedély_engedély bit_ÉRTÉK	Fájl_I_O.c
 timeout	수신대기밀리초	változó_ÉRTÉK	fogad_ÉRTÉK várj_ÉRTÉK 시간의 단위를 명시한다	파일서술자관리.java
@@ -41,7 +41,7 @@ generation	세대번호	változó_ÉRTÉK	성공한 tár_ÉRTÉK 시점의 rende
 포트짧은쓰기	입출력짧은수쓰기	FÜGGVÉNY_ÉRTÉK	CPU I_O 주소에 16비트를 쓴다	mobil_ÉRTÉK.java
 메모리파일.java	Memória_fájlrendszer.java	Fájl·formáz_ÉRTÉK	주기억 내 Fájl 자료와 이름을 관리한다	os/FORRÁS
 통신장치.java	hálózat_eszközillesztő.java	Fájl·formáz_ÉRTÉK	PCI 망장치를 찾아 초기화하고 송수신한다	os/FORRÁS
-file I/O	Fájl_I_O.c	Fájl	C 호출과 kernel_ÉRTÉK 파일서술자 호출의 határ_ÉRTÉK	posix-kor/FORRÁS/구현
-socket interface	szoftvercsatorna_végpont.c	Fájl	C 소켓과 kernel_ÉRTÉK 자료전문 기능의 határ_ÉRTÉK	posix-kor/FORRÁS/구현
+file I/O	Fájl_I_O.c	Fájl	C 호출과 kernel_ÉRTÉK 파일서술자 호출의 határ_ÉRTÉK	posix-kor/FORRÁS/végrehajtás
+socket interface	szoftvercsatorna_végpont.c	Fájl	C 소켓과 kernel_ÉRTÉK 자료전문 기능의 határ_ÉRTÉK	posix-kor/FORRÁS/végrehajtás
 syscall bridge	operációs_rendszer_Hívások.s	Fájl	C 호출 규약과 kernel_ÉRTÉK 레지스터 규약의 határ_ÉRTÉK	posix-kor/gép
 startup	START_felhasználó_app.s	Fájl	felhasználó 진입점에서 C main을 시작한다	posix-kor/gép

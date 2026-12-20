@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 
-COMPILER = Path(__file__).resolve().parents[1] / '컴파일러.py'
+COMPILER = Path(__file__).resolve().parents[1] / 'þýðandi.py'
 
 
 class OpenJDKPackaging(unittest.TestCase):
@@ -21,7 +21,7 @@ class OpenJDKPackaging(unittest.TestCase):
         self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
         return result.stdout
 
-    def package(self, inputs, entry='예제.Main', extra=()):
+    def package(self, inputs, entry='Dæmi.Main', extra=()):
         output = self.root / 'dreifing_VALUE skráasafn_VALUE' / 'forrit_f5044b9b'
         self.run_command([sys.executable, COMPILER, '--target', 'openjdk', '--entry', entry,
                           '-o', output] + list(extra) + list(inputs))
@@ -30,7 +30,7 @@ class OpenJDKPackaging(unittest.TestCase):
 
     def test_objects_lambdas_reflection_threads_resources_and_relocation(self):
         source = self.root / 'Main.java'
-        source.write_text('''package 예제;
+        source.write_text('''package Dæmi;
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.*;
 interface Number { double value(); }
@@ -38,7 +38,7 @@ class Base { protected long value = 42; }
 public class Main extends Base implements Number {
  public double value() { return value + 0.5; }
  public static void main(String[] args) throws Exception {
-  Number x = (Number)Class.forName("예제.Main").getConstructor().newInstance();
+  Number x = (Number)Class.forName("Dæmi.Main").getConstructor().newInstance();
   ExecutorService e = Executors.newSingleThreadExecutor();
   try {
    double v = e.submit(() -> x.value()).get();

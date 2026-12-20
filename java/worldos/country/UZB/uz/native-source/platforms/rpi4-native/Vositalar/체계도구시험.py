@@ -22,10 +22,10 @@ def Bajarish():
     parser_48ee4b1b=argparse.ArgumentParser();parser_48ee4b1b.add_argument('--edition',type=Path);parser_48ee4b1b.add_argument('--output',type=Path);parser_48ee4b1b.add_argument('--poweroff-only',action='store_true');인수=parser_48ee4b1b.parse_args()
     Project_ildiz=Path(__file__).resolve().parents[1];Moslamalar={};nom_jadval={}
     if 인수.edition:
-        나라=인수.edition.resolve();Moslamalar=json.loads((나라/'native.json').read_text());nom_jadval=Moslamalar['identifiers'];Project_ildiz=나라/Moslamalar['source']/Moslamalar['native']
+        mamlakat=인수.edition.resolve();Moslamalar=json.loads((mamlakat/'native.json').read_text());nom_jadval=Moslamalar['identifiers'];Project_ildiz=mamlakat/Moslamalar['source']/Moslamalar['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        tashkilotchi=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(mamlakat/'native-edition.py'),'check'])
+        tashkilotchi=mamlakat/'host/qemu'
         if tashkilotchi.is_file():os.environ['QEMU_AARCH64']=str(tashkilotchi)
     Vositalar=Project_ildiz/Path(Moslamalar.get('runner','Vositalar/bajarmoq_buyruq.py')).parent
     sys.path.insert(0,str(Vositalar))

@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** estatiko_balio IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** estatiko_balio IPv4/ARP/UDP. Gehienekoa 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class sare_pila {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int sare_maskara = 0xffffff00; /* ip.conf:NETMASK */
@@ -140,9 +140,9 @@ public final class sare_pila {
         int Hurrengoa_elementu = (helbide & sare_maskara) == (내주소 & sare_maskara) ? helbide : atebide_balio;
         if (Hurrengoa_elementu == 찾은주소) return 0;
         찾을주소 = Hurrengoa_elementu;
-        int Exekutatu_2 = gailu_balio.밀리초(), Hurrengoa_eskaera = Exekutatu_2;
-        while (gailu_balio.밀리초() - Exekutatu_2 < 1000) {
-            if (gailu_balio.밀리초() - Hurrengoa_eskaera >= 0) { eskaera_helbide(Hurrengoa_elementu); Hurrengoa_eskaera += 300; }
+        int Exekutatu_2 = gailu_balio.milisegundo(), Hurrengoa_eskaera = Exekutatu_2;
+        while (gailu_balio.milisegundo() - Exekutatu_2 < 1000) {
+            if (gailu_balio.milisegundo() - Hurrengoa_eskaera >= 0) { eskaera_helbide(Hurrengoa_elementu); Hurrengoa_eskaera += 300; }
             egiaztatu();
             if (찾은주소 == Hurrengoa_elementu) return 0;
             gailu_balio.잠시양보();
@@ -170,10 +170,10 @@ public final class sare_pila {
         EMAITZA = sare_kontrolatzaile.bidali(출력틀, luzera_balio + 42);
         return EMAITZA < 0 ? EMAITZA : luzera_balio;
     }
-    static int 받기(int helduleku_balio, int[] datuak, int ahalmen_balio, int 제한) {
+    static int 받기(int helduleku_balio, int[] datuak, int ahalmen_balio, int Muga) {
         int 칸 = INDIZE(helduleku_balio);
         if (칸 < 0) return -9;
-        int Exekutatu_2 = gailu_balio.밀리초();
+        int Exekutatu_2 = gailu_balio.milisegundo();
         while (true) {
             egiaztatu();
             int luzera_balio = RECEIVED_luzera[칸];
@@ -183,8 +183,8 @@ public final class sare_pila {
                 for (int INDIZE = 0; INDIZE < luzera_balio; INDIZE++) datuak[INDIZE] = RECEIVED_datuak[칸 * 1024 + INDIZE];
                 return luzera_balio;
             }
-            if (제한 == 0) return -11;
-            if (gailu_balio.밀리초() - Exekutatu_2 >= 제한) return -110;
+            if (Muga == 0) return -11;
+            if (gailu_balio.milisegundo() - Exekutatu_2 >= Muga) return -110;
             gailu_balio.잠시양보();
         }
     }

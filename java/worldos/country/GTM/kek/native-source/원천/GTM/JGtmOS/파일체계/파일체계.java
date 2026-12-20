@@ -20,35 +20,35 @@ public final class 파일체계 {
 
     private final Map<String, byte[]> 파일들 = new LinkedHashMap<String, byte[]>();
 
-    public void 파일추가(String 이름, byte[] 자료) {
-        파일들.put(정규이름(이름), Arrays.copyOf(자료, 자료.length));
+    public void 파일추가(String kʼabʼaʼej, byte[] 자료) {
+        파일들.put(정규이름(kʼabʼaʼej), Arrays.copyOf(자료, 자료.length));
     }
 
-    열린파일 열기(String 이름) {
-        byte[] 자료 = 파일들.get(정규이름(이름));
+    열린파일 열기(String kʼabʼaʼej) {
+        byte[] 자료 = 파일들.get(정규이름(kʼabʼaʼej));
         if (자료 == null) {
             return null;
         }
         return new 열린파일(자료);
     }
 
-    public boolean 존재함(String 이름) {
-        return 파일들.containsKey(정규이름(이름));
+    public boolean 존재함(String kʼabʼaʼej) {
+        return 파일들.containsKey(정규이름(kʼabʼaʼej));
     }
 
-    public 파일정보 정보(String 이름) {
-        byte[] 자료 = 파일들.get(정규이름(이름));
+    public 파일정보 정보(String kʼabʼaʼej) {
+        byte[] 자료 = 파일들.get(정규이름(kʼabʼaʼej));
         if (자료 == null) {
             return null;
         }
         return new 파일정보(자료.length, 0100444);
     }
 
-    private String 정규이름(String 이름) {
-        if (이름 == null) {
+    private String 정규이름(String kʼabʼaʼej) {
+        if (kʼabʼaʼej == null) {
             throw new NullPointerException("파일 이름이 없습니다.");
         }
-        String 결과 = 이름.startsWith("/") ? 이름.substring(1) : 이름;
+        String 결과 = kʼabʼaʼej.startsWith("/") ? kʼabʼaʼej.substring(1) : kʼabʼaʼej;
         return 결과.toUpperCase(Locale.ROOT);
     }
 }

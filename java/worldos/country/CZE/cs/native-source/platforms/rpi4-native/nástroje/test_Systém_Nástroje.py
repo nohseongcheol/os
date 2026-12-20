@@ -54,8 +54,8 @@ def Spustit_2():
         with most_TYP(číslo_portu,čerpat=True,host_ODKAZ=ipTestText('10.0.2.20'),hostit_ODKAZ='127.0.0.2') as most_HODNOTA:
             Proces_HODNOTA=subprocess.Popen(příkaz()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(řízení_cesta)]+most_HODNOTA.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             ZVOLIT_zboží=selectors.DefaultSelector();ZVOLIT_zboží.register(Proces_HODNOTA.stdout,selectors.EVENT_READ)
-            def dostat(zobrazit_HODNOTA,Spustit_2=0,제한=45):
-                끝=time.monotonic()+제한
+            def dostat(zobrazit_HODNOTA,Spustit_2=0,Limit=45):
+                끝=time.monotonic()+Limit
                 while zobrazit_HODNOTA not in LOGZ_ZÁZNAM[Spustit_2:]:
                     if time.monotonic()>끝 or Proces_HODNOTA.poll() is not None:raise AssertionError('Missing '+repr(zobrazit_HODNOTA)+'\n'+LOGZ_ZÁZNAM[Spustit_2:].decode('utf-8','replace'))
                     for Klíč_HODNOTA,_ in ZVOLIT_zboží.select(.1):

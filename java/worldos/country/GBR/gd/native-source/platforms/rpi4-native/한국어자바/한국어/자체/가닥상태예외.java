@@ -4,6 +4,6 @@ package 한국어.자체;
 /** 한국어로 선언·던지기·잡기를 할 수 있는 가닥상태예외. */
 public class 가닥상태예외 extends java.lang.IllegalThreadStateException {
     public 가닥상태예외() { super(); }
-    public 가닥상태예외(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public 가닥상태예외(String Tuairisgeul) { super(Tuairisgeul); }
+    public String Tuairisgeul() { return getMessage(); }
 }

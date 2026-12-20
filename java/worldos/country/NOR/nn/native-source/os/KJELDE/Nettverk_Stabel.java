@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** statisk_VALUE IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** statisk_VALUE IPv4/ARP/UDP. maksimum 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class Nettverk_Stabel {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int Nettverk_maske = 0xffffff00; /* ip.conf:NETMASK */
@@ -140,9 +140,9 @@ public final class Nettverk_Stabel {
         int Neste_vare = (ADDRESS & Nettverk_maske) == (내주소 & Nettverk_maske) ? ADDRESS : gateway_VALUE;
         if (Neste_vare == 찾은주소) return 0;
         찾을주소 = Neste_vare;
-        int Køyr_2 = mobil_VALUE.밀리초(), 다음요청 = Køyr_2;
-        while (mobil_VALUE.밀리초() - Køyr_2 < 1000) {
-            if (mobil_VALUE.밀리초() - 다음요청 >= 0) { 주소요청(Neste_vare); 다음요청 += 300; }
+        int Køyr_2 = mobil_VALUE.millisekund(), 다음요청 = Køyr_2;
+        while (mobil_VALUE.millisekund() - Køyr_2 < 1000) {
+            if (mobil_VALUE.millisekund() - 다음요청 >= 0) { 주소요청(Neste_vare); 다음요청 += 300; }
             stadfeste();
             if (찾은주소 == Neste_vare) return 0;
             mobil_VALUE.잠시양보();
@@ -170,21 +170,21 @@ public final class Nettverk_Stabel {
         forretningsmål = Nettverk_drivar.sende(출력틀, lengd_VALUE + 42);
         return forretningsmål < 0 ? forretningsmål : lengd_VALUE;
     }
-    static int 받기(int handtak_VALUE, int[] data, int 용량, int 제한) {
+    static int 받기(int handtak_VALUE, int[] data, int kapasitet, int Avgrensing) {
         int felt_oppføring = INDEX(handtak_VALUE);
         if (felt_oppføring < 0) return -9;
-        int Køyr_2 = mobil_VALUE.밀리초();
+        int Køyr_2 = mobil_VALUE.millisekund();
         while (true) {
             stadfeste();
             int lengd_VALUE = RECEIVED_lengd[felt_oppføring];
             if (lengd_VALUE >= 0) {
                 RECEIVED_lengd[felt_oppføring] = -1;
-                if (lengd_VALUE > 용량) return -90;
+                if (lengd_VALUE > kapasitet) return -90;
                 for (int INDEX = 0; INDEX < lengd_VALUE; INDEX++) data[INDEX] = RECEIVED_data[felt_oppføring * 1024 + INDEX];
                 return lengd_VALUE;
             }
-            if (제한 == 0) return -11;
-            if (mobil_VALUE.밀리초() - Køyr_2 >= 제한) return -110;
+            if (Avgrensing == 0) return -11;
+            if (mobil_VALUE.millisekund() - Køyr_2 >= Avgrensing) return -110;
             mobil_VALUE.잠시양보();
         }
     }

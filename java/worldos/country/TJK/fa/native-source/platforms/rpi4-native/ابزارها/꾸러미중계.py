@@ -158,12 +158,12 @@ class دسته_کردن_مخزن:
             اطلاعات_سیستم = json.loads(웹읽기(آدرس, 4194304).decode())
             if اطلاعات_سیستم['info'].get('requires_dist'):
                 raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다.')
-            후보 = [ورودی_مقدار for ورودی_مقدار in اطلاعات_سیستم['urls'] if not ورودی_مقدار.get('yanked') and ورودی_مقدار['filename'].endswith('-none-any.whl')]
-            if not 후보 and نام.startswith('micropython-'):
-                후보 = [ورودی_مقدار for ورودی_مقدار in اطلاعات_سیستم['urls'] if not ورودی_مقدار.get('yanked') and ورودی_مقدار['filename'].endswith('.tar.gz')]
-            if not 후보:
+            داوطلب = [ورودی_مقدار for ورودی_مقدار in اطلاعات_سیستم['urls'] if not ورودی_مقدار.get('yanked') and ورودی_مقدار['filename'].endswith('-none-any.whl')]
+            if not داوطلب and نام.startswith('micropython-'):
+                داوطلب = [ورودی_مقدار for ورودی_مقدار in اطلاعات_سیستم['urls'] if not ورودی_مقدار.get('yanked') and ورودی_مقدار['filename'].endswith('.tar.gz')]
+            if not داوطلب:
                 raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
-            مورد_انتخابی_مقدار = 후보[0]
+            مورد_انتخابی_مقدار = داوطلب[0]
             داده_ها = 웹읽기(مورد_انتخابی_مقدار['url'], 4194304)
             if hashlib.sha256(داده_ها).hexdigest() != مورد_انتخابی_مقدار['digests']['sha256']:
                 raise ValueError('PyPI 배포 پرونده SHA-256 불일치')

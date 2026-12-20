@@ -37,9 +37,9 @@ public final class tilbehør_bus_Leder {
     }
 
     public enhed_VÆRDI Søg_post(int kreditor_identifikator, int enhed_identifikator) {
-        for (enhed_VÆRDI 후보 : Enheder_Liste) {
-            if (후보.kreditor_identifikator == kreditor_identifikator && 후보.enhed_identifikator == enhed_identifikator) {
-                return 후보;
+        for (enhed_VÆRDI emne : Enheder_Liste) {
+            if (emne.kreditor_identifikator == kreditor_identifikator && emne.enhed_identifikator == enhed_identifikator) {
+                return emne;
             }
         }
         return null;

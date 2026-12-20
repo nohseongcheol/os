@@ -30,7 +30,7 @@ def Покрени():
     if област_вриједност not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         анализатор.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(аргумент_низ.arguments) > 7 or any(len(ниска_подаци.encode('utf-8')) > 255 or '\n' in ниска_подаци or '\r' in ниска_подаци for ниска_подаци in аргумент_низ.arguments):
-        анализатор.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        анализатор.error('인수는 Максимум 7개, 각각 UTF-8 255바이트 이하입니다.')
     Опције = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if аргумент_низ.vnc: Опције += ['-vnc', аргумент_низ.vnc]
     Процес = subprocess.Popen(Наредба() + Опције, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)

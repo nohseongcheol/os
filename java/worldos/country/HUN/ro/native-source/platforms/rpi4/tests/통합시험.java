@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import Română.자바.*;
+import Română.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -38,16 +38,16 @@ public class 통합시험 {
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
         try (ServerSocket server_VALUE = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> replică = 일꾼.submit(() -> {
-                try (Socket 소켓 = server_VALUE.accept()) {
-                    BufferedReader Citire = new BufferedReader(new InputStreamReader(소켓.getInputStream()));
+                try (Socket Socket = server_VALUE.accept()) {
+                    BufferedReader Citire = new BufferedReader(new InputStreamReader(Socket.getInputStream()));
                     String Linie;
                     while ((Linie = Citire.readLine()) != null && !Linie.isEmpty()) {}
                     byte[] text_corp = 문자.codifica(SMS);
-                    소켓.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + text_corp.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
-                    소켓.getOutputStream().write(text_corp);
+                    Socket.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + text_corp.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
+                    Socket.getOutputStream().write(text_corp);
                 } catch (IOException eroare) { throw new UncheckedIOException(eroare); }
             });
-            verifica(통신.TAKE_VALUE(URI.create("http://127.0.0.1:" + server_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(SMS), "HTTP_TCP");
+            verifica(chinologhie.TAKE_VALUE(URI.create("http://127.0.0.1:" + server_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(SMS), "HTTP_TCP");
             replică.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         verifica(new ProcessBuilder("/bin/echo", "Proces_VALUE").start().waitFor() == 0, "PROCESS");
@@ -58,7 +58,7 @@ public class 통합시험 {
                 verifica(font_VALUE.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea casetă_de_editare = new JTextArea(SMS);
                 casetă_de_editare.setFont(font_VALUE);
-                JFrame Fereastră = 화면.Fereastră("그래픽 valida", casetă_de_editare, 800, 240);
+                JFrame Fereastră = ecran.Fereastră("그래픽 valida", casetă_de_editare, 800, 240);
                 BufferedImage desen_VALUE = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = desen_VALUE.createGraphics();
                 Fereastră.paint(붓); 붓.dispose();

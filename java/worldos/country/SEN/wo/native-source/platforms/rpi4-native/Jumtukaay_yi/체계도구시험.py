@@ -22,10 +22,10 @@ def daw():
     해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');인수=해석기.parse_args()
     기준=Path(__file__).resolve().parents[1];Jekkal_yi={};tur_àlluwa={}
     if 인수.edition:
-        나라=인수.edition.resolve();Jekkal_yi=json.loads((나라/'native.json').read_text());tur_àlluwa=Jekkal_yi['identifiers'];기준=나라/Jekkal_yi['source']/Jekkal_yi['native']
+        réew=인수.edition.resolve();Jekkal_yi=json.loads((réew/'native.json').read_text());tur_àlluwa=Jekkal_yi['identifiers'];기준=réew/Jekkal_yi['source']/Jekkal_yi['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        dalal=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(réew/'native-edition.py'),'check'])
+        dalal=réew/'host/qemu'
         if dalal.is_file():os.environ['QEMU_AARCH64']=str(dalal)
     Jumtukaay_yi=기준/Path(Jekkal_yi.get('runner','Jumtukaay_yi/def_ndigel.py')).parent
     sys.path.insert(0,str(Jumtukaay_yi))

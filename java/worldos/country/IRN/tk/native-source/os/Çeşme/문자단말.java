@@ -2,7 +2,7 @@
 /** COM1 직렬 출력과 VGA 80x25 문자 화면. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class 문자단말 {
     static int ýer_girizmeklik = 0;
-    static int 색 = 7;
+    static int reňk = 7;
 
     static void Taýýarla() {
         enjam_baha.입출력바이트쓰기(0x3f9, 0);
@@ -24,7 +24,7 @@ public final class 문자단말 {
     static void 지우기() {
         for (int indeks = 0; indeks < 2000; indeks++) {
             enjam_baha.ýaz_ýat(0xb8000 + indeks * 2, 32);
-            enjam_baha.ýaz_ýat(0xb8001 + indeks * 2, 색);
+            enjam_baha.ýaz_ýat(0xb8001 + indeks * 2, reňk);
         }
         ýer_girizmeklik = 0;
         kursor_baha();
@@ -48,7 +48,7 @@ public final class 문자단말 {
             }
         } else {
             enjam_baha.ýaz_ýat(0xb8000 + ýer_girizmeklik * 2, baha < 128 ? baha : '?');
-            enjam_baha.ýaz_ýat(0xb8001 + ýer_girizmeklik * 2, 색);
+            enjam_baha.ýaz_ýat(0xb8001 + ýer_girizmeklik * 2, reňk);
             ýer_girizmeklik++;
         }
         if (ýer_girizmeklik >= 2000) {
@@ -56,7 +56,7 @@ public final class 문자단말 {
                 enjam_baha.ýaz_ýat(0xb8000 + indeks, enjam_baha.기억읽기(0xb80a0 + indeks));
             for (int indeks = 1920; indeks < 2000; indeks++) {
                 enjam_baha.ýaz_ýat(0xb8000 + indeks * 2, 32);
-                enjam_baha.ýaz_ýat(0xb8001 + indeks * 2, 색);
+                enjam_baha.ýaz_ýat(0xb8001 + indeks * 2, reňk);
             }
             ýer_girizmeklik = 1920;
         }

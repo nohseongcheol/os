@@ -238,3 +238,28 @@ palabraMáquina textoGUIHerramienta(palabraMáquina valorIdentificador,palabraM�
     for(palabraMáquina índiceOrdinal=0;índiceOrdinal<númeroElementosElementoLista;índiceOrdinal++){unsigned codificaciónEstadoCarácter=direcciónOriginal[índiceOrdinal+1];if(codificaciónEstadoCarácter>=0xd800&&codificaciónEstadoCarácter<=0xdbff&&índiceOrdinal+1<númeroElementosElementoLista){unsigned valorBajo=direcciónOriginal[++índiceOrdinal+1];if(valorBajo<0xdc00||valorBajo>0xdfff)return (uint32_t)-22;codificaciónEstadoCarácter=0x10000+((codificaciónEstadoCarácter-0xd800)<<10)+valorBajo-0xdc00;}if(númeroElementosEntradaElemento==127)return (uint32_t)-22;Datos[númeroElementosEntradaElemento++]=codificaciónEstadoCarácter;}
     return (uint32_t)invocarUsuario(21,valorIdentificador,(palabraMáquina)Datos,númeroElementosEntradaElemento,0,0,0);
 }
+
+extern __typeof__(abrirHerramienta) tool_open __attribute__((alias("abrirHerramienta")));
+extern __typeof__(abrirUDPHerramienta) tool_udp_open __attribute__((alias("abrirUDPHerramienta")));
+extern __typeof__(argumentoHerramienta) tool_argument __attribute__((alias("argumentoHerramienta")));
+extern __typeof__(byteEscribirHerramienta) tool_write_byte __attribute__((alias("byteEscribirHerramienta")));
+extern __typeof__(byteLeerHerramienta) tool_read_byte __attribute__((alias("byteLeerHerramienta")));
+extern __typeof__(carácterHerramienta) tool_character __attribute__((alias("carácterHerramienta")));
+extern __typeof__(cerrarHerramienta) tool_close __attribute__((alias("cerrarHerramienta")));
+extern __typeof__(claseTipoHerramienta) tool_kind __attribute__((alias("claseTipoHerramienta")));
+extern __typeof__(conectarHerramienta) tool_connect __attribute__((alias("conectarHerramienta")));
+extern __typeof__(direcciónEnviarUDPHerramienta) tool_udp_send_address __attribute__((alias("direcciónEnviarUDPHerramienta")));
+extern __typeof__(enviarUDPHerramienta) tool_udp_send __attribute__((alias("enviarUDPHerramienta")));
+extern __typeof__(escribirHerramienta) tool_write __attribute__((alias("escribirHerramienta")));
+extern __typeof__(esperarGráficosHerramienta) tool_graphics_wait __attribute__((alias("esperarGráficosHerramienta")));
+extern __typeof__(flujoHerramienta) tool_stream __attribute__((alias("flujoHerramienta")));
+extern __typeof__(gUIHerramienta) tool_gui __attribute__((alias("gUIHerramienta")));
+extern __typeof__(imprimirHerramienta) tool_print __attribute__((alias("imprimirHerramienta")));
+extern __typeof__(leerHerramienta) tool_read __attribute__((alias("leerHerramienta")));
+extern __typeof__(milisegundosTranscurridosHerramienta) tool_millis __attribute__((alias("milisegundosTranscurridosHerramienta")));
+extern __typeof__(númeroArgumentosHerramienta) tool_argc __attribute__((alias("númeroArgumentosHerramienta")));
+extern __typeof__(operaciónRecepciónUDPHerramienta) tool_udp_recv __attribute__((alias("operaciónRecepciónUDPHerramienta")));
+extern __typeof__(paradaFatalNúcleo) kernel_panic __attribute__((alias("paradaFatalNúcleo")));
+extern __typeof__(puertoUDPHerramienta) tool_udp_port __attribute__((alias("puertoUDPHerramienta")));
+extern __typeof__(rectánguloHerramienta) tool_rectangle __attribute__((alias("rectánguloHerramienta")));
+extern __typeof__(textoGUIHerramienta) tool_gui_text __attribute__((alias("textoGUIHerramienta")));

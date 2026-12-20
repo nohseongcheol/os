@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""새 파일에만 JKSTORE1 전용 저장 매체를 만든다. 기존 파일/장치는 덮어쓰지 않는다."""
+"""새 파일에만 JKSTORE1 전용 저장 매체를 만든다. 기존 fijle/장치는 덮어쓰지 않는다."""
 import argparse
 from pathlib import Path
 import struct

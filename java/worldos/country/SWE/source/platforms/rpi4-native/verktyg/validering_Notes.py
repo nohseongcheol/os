@@ -11,10 +11,10 @@ import zipfile
 åtgärd_rot = Path(__file__).resolve().parents[1]
 
 def hash_fil(sökväg_2):
-    계산 = hashlib.sha256()
+    kalkylering = hashlib.sha256()
     with sökväg_2.open('rb') as filnamn:
-        for data in iter(lambda: filnamn.read(1048576), b''): 계산.update(data)
-    return 계산.hexdigest()
+        for data in iter(lambda: filnamn.read(1048576), b''): kalkylering.update(data)
+    return kalkylering.hexdigest()
 
 def Kör():
     validering_väg = åtgärd_rot/'build/verification'
@@ -24,7 +24,7 @@ def Kör():
         relativ_sökväg = 'report.json' if Namn == 'boot' else Namn+'/report.json'
         data = json.loads((validering_väg/relativ_sökväg).read_text())
         if not data.get('passed') or data.get('kernel_sha256') != kärna_hash:
-            raise SystemExit('aktuellt_objekt 커널에 대한 성공 기록이 필요합니다: '+relativ_sökväg)
+            raise SystemExit('aktuellt_objekt 커널에 대한 framgång 기록이 필요합니다: '+relativ_sökväg)
         기록들[Namn] = {'passed': True, 'report': relativ_sökväg}
     check_namn = json.loads((validering_väg/'naming/report.json').read_text())
     if not check_namn['passed'] or not check_namn['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -49,18 +49,18 @@ def Kör():
     if sorted(check_storlek['resolutions']) != [[640,480],[1920,1080]]:
         raise SystemExit('두 해상도의 모서리 Storlek 조절 tester 필요')
     if not 예제검사.get('swing_example_korean_input_button_label_and_close') or 예제검사['examples_executed'] != 13:
-        raise SystemExit('Svenska Swing 창을 포함한 예제 13개 tester 필요')
+        raise SystemExit('Svenska Swing 창을 포함한 exempel 13개 tester 필요')
     if sorted(check_upplösning['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
         raise SystemExit('640×480, 1280×720, 1920×1080 verklig_data skärmbild tester 필요')
     if 자바검사['korean_library_sha256'] != hash_fil(åtgärd_rot/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 tester BACK_värde 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java tester BACK_värde 라이브러리가 바뀌었습니다.')
     for Namn in ('한국어통신시험','한국어예외시험'):
         if not any(post_värde['name']==Namn and post_värde.get('openjdk_output_equal') for post_värde in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 tester 필요: '+Namn)
     fel_ange = sorted(sökväg_2.stem for sökväg_2 in (åtgärd_rot/'한국어자바/Svenska/eget').glob('*fel_31f743d2.java'))
     fel_LOG = (validering_väg/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for Namn in fel_ange:
-        if '\n'+Namn+'\n' not in fel_LOG: raise SystemExit('fel_31f743d2 generera·잡기·설명 tester 필요: '+Namn)
+        if '\n'+Namn+'\n' not in fel_LOG: raise SystemExit('fel_31f743d2 generera·잡기·Beskrivning tester 필요: '+Namn)
     명세 = json.loads((åtgärd_rot/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != hash_fil(åtgärd_rot/'dist/jkoros-native-rpi4.img'):
         raise SystemExit('fördelning_värde BILD_värde hash_fil 불일치')

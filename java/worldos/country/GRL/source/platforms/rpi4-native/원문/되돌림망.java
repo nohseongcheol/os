@@ -47,9 +47,9 @@ public final class 되돌림망 {
         if (겹침(창구번호)) return -98;
         창구[칸] = 창구번호; 주소[칸] = 망주소; return 0;
     }
-    public static int 자료넣기(int 번호, int 값) {
+    public static int 자료넣기(int 번호, int Nalinga) {
         if (번호 < 0 || 번호 >= 512) return -22;
-        전달[번호] = 값 & 255; return 0;
+        전달[번호] = Nalinga & 255; return 0;
     }
     public static int 자료읽기(int 번호) { return 번호 >= 0 && 번호 < 512 ? 전달[번호] : -22; }
     public static int 보내기(int 번호, int 망주소, int 창구번호, int 크기) {
@@ -85,7 +85,7 @@ public final class 되돌림망 {
     public static int 창구읽기(int 번호) { int 칸 = 확인(번호); return 칸 < 0 ? -9 : 창구[칸]; }
     public static int 주소읽기(int 번호) { int 칸 = 확인(번호); return 칸 < 0 ? -9 : 주소[칸]; }
     public static int 보낸곳(int 번호) { int 칸 = 확인(번호); return 칸 < 0 ? -9 : 받은창구[칸]; }
-    public static int 닫기(int 번호) {
+    public static int Matuuk(int 번호) {
         int 칸 = 확인(번호); if (칸 < 0) return -9;
         사용[칸] = 0; 개수[칸] = 0; 창구[칸] = 0; return 0;
     }

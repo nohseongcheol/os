@@ -16,7 +16,7 @@ build/변환완료: $(원문목록) Eines/identificador_conversió.py
 	$(PYTHON) Eines/identificador_conversió.py FONT build/FONT
 	touch $@
 build/%.o: build/변환완료
-	$(CC) $(CFLAGS) -c build/FONT/구현/$*.c -o $@
+	$(CC) $(CFLAGS) -c build/FONT/implementació/$*.c -o $@
 build/sistema_operatiu_Trucades.o: màquina/sistema_operatiu_Trucades.s
 	mkdir -p build
 	$(AS) --32 -o $@ $<

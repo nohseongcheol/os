@@ -446,7 +446,7 @@ static intptr_t systemnahSystemAufrufVorgang(benutzerRahmen *dateiEintrag) {
 }
 #include "linuxVerträglichkeit.inc"
 static intptr_t Systemaufruf(benutzerRahmen *dateiEintrag) {
-    network_poll();
+    netzwerkUntersuchen();
     return linuxABI ? linuxSystemAufrufVorgang(dateiEintrag) : systemnahSystemAufrufVorgang(dateiEintrag);
 }
 static void zurückkehrenBetriebskern(benutzerRahmen *dateiEintrag, int ergebnis) {
@@ -581,3 +581,14 @@ uintptr_t platineBenutzerValidieren(void) {
         if (benutzerValidierenELF(ungültigAusführdateien[ordnungszahlIndex].Daten, ungültigAusführdateien[ordnungszahlIndex].größe) != benutzerAusführdateiFehler) return ordnungszahlIndex + 1;
     return 0;
 }
+
+extern __typeof__(benutzerAusnahme) user_exception __attribute__((alias("benutzerAusnahme")));
+extern __typeof__(benutzerSystemInitialisierungsvorgang) user_system_init __attribute__((alias("benutzerSystemInitialisierungsvorgang")));
+extern __typeof__(benutzerValidierenELF) user_validate_elf __attribute__((alias("benutzerValidierenELF")));
+extern __typeof__(platineAufrufargumenteBeginn) board_args_begin __attribute__((alias("platineAufrufargumenteBeginn")));
+extern __typeof__(platineAufrufargumenteByte) board_args_byte __attribute__((alias("platineAufrufargumenteByte")));
+extern __typeof__(platineBenutzerAusführenVorgang) board_user_run __attribute__((alias("platineBenutzerAusführenVorgang")));
+extern __typeof__(platineBenutzerDatei) board_user_file __attribute__((alias("platineBenutzerDatei")));
+extern __typeof__(platineBenutzerLinuxDatei) board_user_linux_file __attribute__((alias("platineBenutzerLinuxDatei")));
+extern __typeof__(platineBenutzerSteuerung) board_user_control __attribute__((alias("platineBenutzerSteuerung")));
+extern __typeof__(platineBenutzerValidieren) board_user_validate __attribute__((alias("platineBenutzerValidieren")));

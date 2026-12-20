@@ -38,5 +38,291 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Konfigurasaun",
+      "오류": "Sala",
+      "파일": "Fail",
+      "도구": "Kaixa_besi_nian",
+      "취소": "Para",
+      "둘": "rua",
+      "언어": "língua",
+      "오른쪽": "kuana",
+      "왼쪽": "karuk",
+      "이름": "naran",
+      "판번호": "Versaun",
+      "하나": "ida",
+      "계층": "taan",
+      "나라": "rain",
+      "너비": "luan",
+      "단어": "lia",
+      "색": "kór",
+      "시간": "tempu",
+      "예제": "ezemplar",
+      "종류": "hanesan",
+      "첫째": "dahuluk",
+      "통신": "komunikasaun",
+      "test_낱말": "test_lia",
+      "test_언어": "test_língua",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "계층": [
+      "taan",
+      "wikt-native/Tetum"
+    ],
+    "나라": [
+      "rain",
+      "wikt-native/Tetum"
+    ],
+    "너비": [
+      "luan",
+      "wikt-native/Tetum"
+    ],
+    "단어": [
+      "lia",
+      "wikt-native/Tetum"
+    ],
+    "도구": [
+      "Kaixa besi nian",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "rua",
+      "wikt/two",
+      {
+        "comparative_evidence": {
+          "etymon_id": "30558",
+          "form": "*duSa",
+          "language": "PAN",
+          "reference": "https://github.com/lexibank/acd/blob/16085f25f14b43878d3d84d484ee1092f9e40335/cldf/cognatesets.csv",
+          "relation": "cognate in reconstructed set"
+        },
+        "entry_language": "Tetum",
+        "form": "*dua",
+        "language": "poz-cet-pro",
+        "relation": "inherited"
+      }
+    ],
+    "색": [
+      "kór",
+      "wikt-native/Tetum",
+      {
+        "entry_language": "Tetum",
+        "form": "cor",
+        "language": "pt",
+        "relation": "borrowed"
+      }
+    ],
+    "시간": [
+      "tempu",
+      "plm/28378714/tet-000"
+    ],
+    "언어": [
+      "língua",
+      "wikt/language"
+    ],
+    "예제": [
+      "ezemplar",
+      "wikt-native/Tetum"
+    ],
+    "오른쪽": [
+      "kuana",
+      "wikt/right",
+      {
+        "entry_language_code": "tet",
+        "form": "*(ka-)wanan",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "karuk",
+      "wikt/left"
+    ],
+    "이름": [
+      "naran",
+      "wikt/name",
+      {
+        "comparative_evidence": {
+          "etymon_id": "30393",
+          "form": "*ŋajan",
+          "language": "PAN",
+          "reference": "https://github.com/lexibank/acd/blob/16085f25f14b43878d3d84d484ee1092f9e40335/cldf/cognatesets.csv",
+          "relation": "cognate in reconstructed set"
+        },
+        "entry_language": "Tetum",
+        "form": "*ŋajan",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "종류": [
+      "hanesan",
+      "wikt-native/Tetum"
+    ],
+    "첫째": [
+      "dahuluk",
+      "wikt-native/Tetum"
+    ],
+    "통신": [
+      "komunikasaun",
+      "wikt-native/Tetum",
+      {
+        "entry_language": "Tetum",
+        "form": "comunicação",
+        "language": "pt",
+        "relation": "borrowed"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Versaun",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "ida",
+      "wikt/one",
+      {
+        "entry_language": "Tetum",
+        "form": "*isa",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Tetum/taan": {
+      "url": "https://en.wiktionary.org/wiki/taan#Tetum",
+      "language": "tet"
+    },
+    "wikt-native/Tetum/rain": {
+      "url": "https://en.wiktionary.org/wiki/rain#Tetum",
+      "language": "tet"
+    },
+    "wikt-native/Tetum/luan": {
+      "url": "https://en.wiktionary.org/wiki/luan#Tetum",
+      "language": "tet"
+    },
+    "wikt-native/Tetum/lia": {
+      "url": "https://en.wiktionary.org/wiki/lia#Tetum",
+      "language": "tet"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Tetum/kór": {
+      "url": "https://en.wiktionary.org/wiki/k%C3%B3r#Tetum",
+      "language": "tet"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt-native/Tetum/ezemplar": {
+      "url": "https://en.wiktionary.org/wiki/ezemplar#Tetum",
+      "language": "tet"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Tetum/hanesan": {
+      "url": "https://en.wiktionary.org/wiki/hanesan#Tetum",
+      "language": "tet"
+    },
+    "wikt-native/Tetum/dahuluk": {
+      "url": "https://en.wiktionary.org/wiki/dahuluk#Tetum",
+      "language": "tet"
+    },
+    "wikt-native/Tetum/komunikasaun": {
+      "url": "https://en.wiktionary.org/wiki/komunikasaun#Tetum",
+      "language": "tet"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_lia",
+      "subject_role": "단어",
+      "attestation": [
+        "lia",
+        "wikt-native/Tetum"
+      ],
+      "sources": {
+        "wikt-native/Tetum/lia": {
+          "url": "https://en.wiktionary.org/wiki/lia#Tetum",
+          "language": "tet"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_língua",
+      "subject_role": "언어",
+      "attestation": [
+        "língua",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

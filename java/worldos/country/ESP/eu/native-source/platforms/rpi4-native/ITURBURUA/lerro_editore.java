@@ -110,8 +110,8 @@ public final class lerro_editore {
         kurtsore_balio = Tamaina; 다시();
     }
     static int 탈출읽기() {
-        int 시작점 = arbel.밀리초();
-        while (arbel.밀리초() - 시작점 < 80) { int byte_datuak = arbel.직렬읽기(); if (byte_datuak >= 0) return byte_datuak; arbel.YIELD_PUZ(); }
+        int 시작점 = arbel.milisegundo();
+        while (arbel.milisegundo() - 시작점 < 80) { int byte_datuak = arbel.직렬읽기(); if (byte_datuak >= 0) return byte_datuak; arbel.YIELD_PUZ(); }
         return -1;
     }
     static void 탈출() {

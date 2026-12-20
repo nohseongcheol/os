@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == odpowiedź_zmienić_rozmiar) { odpowiedź_zmienić_rozmiar = 응답전송량 = 0; if (zakończ_program) rozłączać(); }
 }
+
+extern __typeof__(transfer_plików_kontrola) ftp_control __attribute__((alias("transfer_plików_kontrola")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

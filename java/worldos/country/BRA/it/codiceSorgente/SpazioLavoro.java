@@ -34,8 +34,8 @@ public final class SpazioLavoro {
         });
     }
 
-    private void errore(Exception exception) {
-        aggiungi_in_fondo_alla_lista(Etichetta("error") + ": " + exception.toString() + "\n");
+    private void errore(Exception eccezione) {
+        aggiungi_in_fondo_alla_lista(Etichetta("error") + ": " + eccezione.toString() + "\n");
     }
 
     private void pulsante(JPanel Pannello, String Chiave, Runnable Azione) {
@@ -48,7 +48,7 @@ public final class SpazioLavoro {
         try {
             codiceSorgente.setText(Files.readString(cartella.resolve(percorso.getText()), StandardCharsets.UTF_8));
             codiceSorgente.setCaretPosition(0);
-        } catch (Exception exception) { errore(exception); }
+        } catch (Exception eccezione) { errore(eccezione); }
     }
 
     private boolean Salva() {
@@ -58,7 +58,7 @@ public final class SpazioLavoro {
             Files.writeString(file, codiceSorgente.getText(), StandardCharsets.UTF_8);
             aggiungi_in_fondo_alla_lista(Etichetta("save") + ": " + file + "\n");
             return true;
-        } catch (Exception exception) { errore(exception); return false; }
+        } catch (Exception eccezione) { errore(eccezione); return false; }
     }
 
     private int Esegui(List<String> comando) throws Exception {
@@ -92,7 +92,7 @@ public final class SpazioLavoro {
                     while (analizzatoreArgomenti.nextToken() != StreamTokenizer.TT_EOF) comando.add(analizzatoreArgomenti.sval);
                     Esegui(comando);
                 }
-            } catch (Exception exception) { errore(exception); }
+            } catch (Exception eccezione) { errore(eccezione); }
         });
     }
 
@@ -107,13 +107,13 @@ public final class SpazioLavoro {
     private void terminale() {
         try { new ProcessBuilder("xterm", "-fa", "monospace", "-fs", "12", "-e", "/bin/sh")
                 .directory(cartella.toFile()).start(); }
-        catch (Exception exception) { errore(exception); }
+        catch (Exception eccezione) { errore(eccezione); }
     }
 
     private void scelta() {
-        JFileChooser chooser = new JFileChooser(cartella.toFile());
-        if (chooser.showOpenDialog(Finestra) == JFileChooser.APPROVE_OPTION) {
-            percorso.setText(chooser.getSelectedFile().getAbsolutePath());
+        JFileChooser selettoreDiFile = new JFileChooser(cartella.toFile());
+        if (selettoreDiFile.showOpenDialog(Finestra) == JFileChooser.APPROVE_OPTION) {
+            percorso.setText(selettoreDiFile.getSelectedFile().getAbsolutePath());
             caricaSorgente();
         }
     }
@@ -122,7 +122,7 @@ public final class SpazioLavoro {
         try (Reader lettoreTesto = new InputStreamReader(SpazioLavoro.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
             messaggi.load(lettoreTesto);
             Files.createDirectories(cartella);
-        } catch (Exception exception) { throw new IllegalStateException(exception); }
+        } catch (Exception eccezione) { throw new IllegalStateException(eccezione); }
         Finestra.setTitle(Etichetta("workspace") + " · WorldOS " + Etichetta("identity"));
         Finestra.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
         Finestra.addWindowListener(new WindowAdapter() {
@@ -150,12 +150,12 @@ public final class SpazioLavoro {
         Impostazioni.add(new JLabel(Etichetta("class"))); Impostazioni.add(Nome);
         Impostazioni.add(new JLabel(Etichetta("arguments"))); Impostazioni.add(argomenti);
         Pannello.add(Impostazioni);
-        JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(codiceSorgente), new JScrollPane(uscitaTesto));
-        split.setResizeWeight(0.72);
+        JSplitPane pannelloDiviso = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(codiceSorgente), new JScrollPane(uscitaTesto));
+        pannelloDiviso.setResizeWeight(0.72);
         Finestra.add(Pannello, BorderLayout.NORTH);
-        Finestra.add(split, BorderLayout.CENTER);
+        Finestra.add(pannelloDiviso, BorderLayout.CENTER);
         Pannello.applyComponentOrientation(ComponentOrientation.getOrientation(Locale.forLanguageTag(Etichetta("locale"))));
-        split.applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
+        pannelloDiviso.applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         codiceSorgente.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         uscitaTesto.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
@@ -164,7 +164,7 @@ public final class SpazioLavoro {
         Finestra.setLocationRelativeTo(null);
         Finestra.setVisible(true);
         caricaSorgente();
-        split.setDividerLocation(0.72);
+        pannelloDiviso.setDividerLocation(0.72);
         aggiungi_in_fondo_alla_lista("OpenJDK " + System.getProperty("java.version") + " · " + System.getProperty("os.name") + "\n");
         aggiungi_in_fondo_alla_lista(Etichetta("help") + "\n");
     }

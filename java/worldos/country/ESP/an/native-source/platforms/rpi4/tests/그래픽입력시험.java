@@ -40,11 +40,11 @@ public class 그래픽입력시험 {
         }
     }
 
-    public static void main(String[] 인수) throws Exception {
-        if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 화면 없음");
+    public static void main(String[] Argumentos) throws Exception {
+        if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 Pantalla 없음");
         SwingUtilities.invokeAndWait(() -> {
             창 = new JFrame("QEMU 키보드·마우스 시험");
-            JButton 단추 = new JButton("한글 화면 · 이 단추를 누르고 K를 입력");
+            JButton 단추 = new JButton("한글 Pantalla · 이 단추를 누르고 K를 Dentrada");
             단추.addActionListener(사건 -> { 누름 = true; 확인(); });
             창.getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
                     .put(KeyStroke.getKeyStroke('k'), "키시험");
@@ -59,9 +59,9 @@ public class 그래픽입력시험 {
             창.setVisible(true);
             창.toFront();
             Timer 준비 = new Timer(750, 사건 -> {
-                Point 위치 = 단추.getLocationOnScreen();
-                System.out.println("JKOROS_GUI_READY " + (위치.x + 단추.getWidth() / 2)
-                        + " " + (위치.y + 단추.getHeight() / 2));
+                Point Posición = 단추.getLocationOnScreen();
+                System.out.println("JKOROS_GUI_READY " + (Posición.x + 단추.getWidth() / 2)
+                        + " " + (Posición.y + 단추.getHeight() / 2));
             });
             준비.setRepeats(false);
             준비.start();

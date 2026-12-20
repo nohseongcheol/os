@@ -24,7 +24,7 @@ public final class 단말 {
             문자(ᏧᎬᏩᎶᏗᏯ);
         }
     }
-    static void 수(int ᏧᎬᏩᎶᏗᏯ) {
+    static void ᏎᏍᏗ(int ᏧᎬᏩᎶᏗᏯ) {
         if (ᏧᎬᏩᎶᏗᏯ < 0) 문자('-'); else ᏧᎬᏩᎶᏗᏯ = -ᏧᎬᏩᎶᏗᏯ;
         int 자리 = 1000000000;
         boolean ᎠᎢᏎᏍᏗ = false;

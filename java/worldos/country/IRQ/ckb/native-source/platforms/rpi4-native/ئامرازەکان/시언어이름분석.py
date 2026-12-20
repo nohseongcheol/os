@@ -9,17 +9,17 @@ from pathlib import Path
 구현 = 씨.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
 class رست_نرخ(씨.Structure): _fields_ = [('دەیتا',씨.c_void_p),('نیشاندان_نرخ',씨.c_uint)]
 class جێنیشاندەر_نرخ(씨.Structure): _fields_ = [('종류',씨.c_uint),('보조',씨.c_int),('دەیتا',씨.c_void_p*3)]
-class 위치(씨.Structure): _fields_ = [('دەیتا',씨.c_void_p*2),('ئۆفسێت_نرخ',씨.c_uint)]
+class شوێن(씨.Structure): _fields_ = [('دەیتا',씨.c_void_p*2),('ئۆفسێت_نرخ',씨.c_uint)]
 def کردار_نرخ(ناو, 반환, *인수):
     تێنووسین_نرخ = getattr(구현, ناو); تێنووسین_نرخ.restype = 반환; تێنووسین_نرخ.argtypes = list(인수); return تێنووسین_نرخ
 글얻기 = کردار_نرخ('clang_getCString',씨.c_char_p,رست_نرخ)
 وەشان_دەق = کردار_نرخ('clang_disposeString',None,رست_نرخ)
 def دەق(نرخ):
-    결과 = (글얻기(نرخ) or b'').decode('utf-8'); وەشان_دەق(نرخ); return 결과
+    ئەنجام = (글얻기(نرخ) or b'').decode('utf-8'); وەشان_دەق(نرخ); return ئەنجام
 이름얻기 = کردار_نرخ('clang_getCursorSpelling',رست_نرخ,جێنیشاندەر_نرخ)
 참조얻기 = کردار_نرخ('clang_getCursorReferenced',جێنیشاندەر_نرخ,جێنیشاندەر_نرخ)
-위치얻기 = کردار_نرخ('clang_getCursorLocation',위치,جێنیشاندەر_نرخ)
-파일위치 = کردار_نرخ('clang_getFileLocation',None,위치,씨.POINTER(씨.c_void_p),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint))
+위치얻기 = کردار_نرخ('clang_getCursorLocation',شوێن,جێنیشاندەر_نرخ)
+파일위치 = کردار_نرخ('clang_getFileLocation',None,شوێن,씨.POINTER(씨.c_void_p),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint))
 فایل_تێنووسین_ناو = کردار_نرخ('clang_getFileName',رست_نرخ,씨.c_void_p)
 بێهاوتا_ناو = کردار_نرخ('clang_getCursorUSR',رست_نرخ,جێنیشاندەر_نرخ)
 연결종류 = کردار_نرخ('clang_getCursorLinkage',씨.c_uint,جێنیشاندەر_نرخ)
@@ -43,7 +43,7 @@ def 자리(تێنووسین_نرخ):
 def جێبەجێکردن_فەرمان():
     색인 = 생성(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # 번역기.c는 자체 선언 없이 TinyCC 외부 단일 وەرگێڕان_ژێدەر 단위만 포함한다.
-    # 외부 선언을 자체 이름으로 세지 않으며, ڕاستەکی_دەیتا 빌드에서는 계속 컴파일한다.
+    # 외부 선언을 자체 이름으로 세지 않으며, ڕاستەکی_دەیتا 빌드에서는 بەردەوام 컴파일한다.
     소유파일 = {str(گوزەر.resolve()) for گوزەر in 기준.rglob('*') if گوزەر.suffix in ('.c','.h','.cpp','.inc')
               and not set(گوزەر.relative_to(기준).parts)&{'build','dist','vendor','__pycache__'}
               and گوزەر.relative_to(기준).as_posix() != '시언어번역기/번역기.c'}
@@ -63,7 +63,7 @@ def جێبەجێکردن_فەرمان():
             인수 += ['-I'+str(기준/'파이썬연결'),'-I'+str(기준/'build/micropython-1.24.1'),'-I'+str(기준/'build/python'),'-isystem','/usr/include/newlib']
         if 'دوورەدەس_نرخ' in گوزەر.parts:
             인수 += ['-isystem', '/usr/include/newlib']
-        if '배포' in گوزەر.parts: 인수 += ['-D__JKOROS__=1']
+        if 'دابەشکردن' in گوزەر.parts: 인수 += ['-D__JKOROS__=1']
         if گوزەر.name=='گورزە.c': 인수 += ['-I'+str(기준/'vendor/uzlib'),'-DUZLIB_CONF_PARANOID_CHECKS=1']
         گروپ_نرخ = (씨.c_char_p*len(인수))(*[تێنووسین_نرخ.encode() for تێنووسین_نرخ in 인수])
         وەرگێڕان_وانە = 분석(색인,str(گوزەر).encode(),گروپ_نرخ,len(인수),None,0,1)

@@ -9,5 +9,5 @@ int main(void) {
     Zatvori_Datoteka(Datoteka);
     if(길이!=sizeof(podaci)-1)return 4;
     for(int 수=0;수<길이;수++)if(podaci[수]!=읽은글[수])return 5;
-    return 출력(읽은글);
+    return izlaz(읽은글);
 }

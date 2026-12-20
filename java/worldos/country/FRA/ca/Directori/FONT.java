@@ -4,8 +4,8 @@ import javax.swing.*;
 import java.nio.file.*;
 
 public class FONT {
-    public static void main(String[] arguments) throws Exception {
-        Path Fitxer = Path.of("text.txt");
+    public static void main(String[] argumentsDeLaComanda) throws Exception {
+        Path Fitxer = Path.of("textEscrit.txt");
         Files.writeString(Fitxer, "Hello from WorldOS!\n");
         System.out.print(Files.readString(Fitxer));
         SwingUtilities.invokeLater(() -> {

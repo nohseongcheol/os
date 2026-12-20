@@ -30,3 +30,7 @@ extern "C" uintptr_t 시플플시험(void) {
     if (kurema_dosiye("../금지", soma_gusa_agaciro) != -1) return 19;
     return 0;
 }
+
+extern "C" {
+extern __typeof__(시플플시험) cpp_test __attribute__((alias("시플플시험")));
+}

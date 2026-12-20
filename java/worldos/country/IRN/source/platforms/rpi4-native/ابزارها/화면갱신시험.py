@@ -9,7 +9,7 @@ import subprocess
 نمایش_دادن_جذر = Path(__file__).resolve().parents[1]
 
 def اجرا_2():
-    منبع_فایل = ['시험/화면갱신.c', 'دستگاه/화면그림.c', 'دستگاه/پایانه.c', 'دستگاه/ویجت.c']
+    منبع_فایل = ['آزمونها/화면갱신.c', 'دستگاه/화면그림.c', 'دستگاه/پایانه.c', 'دستگاه/ویجت.c']
     검증원문들 = منبع_فایل + ['مبداء/화면합성.java', 'مبداء/تخته_ای.java', '../../compiler/자바도구/기계어미리번역.java']
     مقصد_مقدار = نمایش_دادن_جذر/'build/verification/redraw'; مقصد_مقدار.mkdir(parents=True, exist_ok=True)
     واقعه_نگار_ردیف = {'passed': False, 'test_environment': 'host CPU, Java AOT framebuffer composition and native terminal/widgets with memory framebuffer',

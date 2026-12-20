@@ -22,10 +22,10 @@ def Покрени():
     анализатор_48ee4b1b=argparse.ArgumentParser();анализатор_48ee4b1b.add_argument('--edition',type=Path);анализатор_48ee4b1b.add_argument('--output',type=Path);анализатор_48ee4b1b.add_argument('--poweroff-only',action='store_true');Аргументи=анализатор_48ee4b1b.parse_args()
     пројектовати_корен=Path(__file__).resolve().parents[1];Поставке={};име_табела={}
     if Аргументи.edition:
-        나라=Аргументи.edition.resolve();Поставке=json.loads((나라/'native.json').read_text());име_табела=Поставке['identifiers'];пројектовати_корен=나라/Поставке['source']/Поставке['native']
+        земља=Аргументи.edition.resolve();Поставке=json.loads((земља/'native.json').read_text());име_табела=Поставке['identifiers'];пројектовати_корен=земља/Поставке['source']/Поставке['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        хост=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(земља/'native-edition.py'),'check'])
+        хост=земља/'host/qemu'
         if хост.is_file():os.environ['QEMU_AARCH64']=str(хост)
     Алатке=пројектовати_корен/Path(Поставке.get('runner','Алатке/Изврши_команда.py')).parent
     sys.path.insert(0,str(Алатке))
@@ -107,7 +107,7 @@ def Покрени():
                     전=저장값(потврдити('df','RAM only'));потврдити('echo disk-proof > sys-state.txt');후=저장값(потврдити(пречица_вриједност_0a38607b['df'],'RAM only'))
                     assert 후[1]-전[1]==16384 and 후[4]-전[4]==1 and 후[3]-전[3]==11,(전,후)
                     потврдити('rm sys-state.txt');assert 저장값(љуска('df'))==전
-                    Меморија_вриједност=потврдити(пречица_вриједност_0a38607b['free'],'AOT heap KiB total/used/free:','EL0 mapped KiB: 0');량=list(map(int,re.search(r'total/used/free: (\d+)/(\d+)/(\d+)',Меморија_вриједност).groups()));assert 0<량[1]<=량[0] and 량[1]+량[2]==량[0]
+                    Меморија_вриједност=потврдити(пречица_вриједност_0a38607b['free'],'AOT heap KiB total/used/free:','EL0 mapped KiB: 0');квантитет=list(map(int,re.search(r'total/used/free: (\d+)/(\d+)/(\d+)',Меморија_вриједност).groups()));assert 0<квантитет[1]<=квантитет[0] and квантитет[1]+квантитет[2]==квантитет[0]
                     потврдити(пречица_вриједност_0a38607b['ps'],'kernel/shell');потврдити(пречица_вриједност_0a38607b['uptime'],'seconds')
                     стање_информација=потврдити(пречица_вриједност_0a38607b['top']+' -n 2','kernel/shell');assert стање_информација.count('PID SLOT STATE')==2,стање_информација
                     # Park a real EL0 editor in terminal 0, inspect it from terminal 1.

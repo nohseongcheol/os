@@ -38,5 +38,207 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Kunozga",
+      "오류": "Suzgo",
+      "도구": "Vilwelo",
+      "취소": "Kuleka",
+      "기계": "makina",
+      "둘": "wili",
+      "설명": "Malongosolelo",
+      "암호": "Pasiwedi",
+      "언어": "Chiyowoyelo",
+      "이름": "zina",
+      "하나": "moza",
+      "단어": "lizgu",
+      "셋째": "citatu",
+      "크기": "ukuru",
+      "test_낱말": "test_lizgu",
+      "test_언어": "test_Chiyowoyelo",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "기계": [
+      "makina",
+      "wikt/machine"
+    ],
+    "단어": [
+      "lizgu",
+      "wikt-native/Tumbuka",
+      {
+        "entry_language": "Tumbuka",
+        "form": "*ìjʊ́ì",
+        "language": "bnt-pro",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "Vilwelo",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "wili",
+      "wikt/two"
+    ],
+    "설명": [
+      "Malongosolelo",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "citatu",
+      "wikt-native/Tumbuka"
+    ],
+    "암호": [
+      "Pasiwedi",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Chiyowoyelo",
+      "mw/pagelang-language"
+    ],
+    "이름": [
+      "zina",
+      "wd/Q82799",
+      {
+        "entry_language": "Tumbuka",
+        "form": "*ìjínà",
+        "language": "bnt-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "크기": [
+      "ukuru",
+      "wikt-native/Tumbuka",
+      {
+        "entry_language": "Tumbuka",
+        "form": "*bʊ̀kʊ́dʊ́",
+        "language": "bnt-pro",
+        "relation": "inherited"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "moza",
+      "wikt/one",
+      {
+        "entry_language": "Tumbuka",
+        "form": "*-mòì",
+        "language": "bnt-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "wikt-native/Tumbuka/lizgu": {
+      "url": "https://en.wiktionary.org/wiki/lizgu#Tumbuka",
+      "language": "tum"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Tumbuka/citatu": {
+      "url": "https://en.wiktionary.org/wiki/citatu#Tumbuka",
+      "language": "tum"
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Tumbuka/ukuru": {
+      "url": "https://en.wiktionary.org/wiki/ukuru#Tumbuka",
+      "language": "tum"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_lizgu",
+      "subject_role": "단어",
+      "attestation": [
+        "lizgu",
+        "wikt-native/Tumbuka",
+        {
+          "entry_language": "Tumbuka",
+          "form": "*ìjʊ́ì",
+          "language": "bnt-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Tumbuka/lizgu": {
+          "url": "https://en.wiktionary.org/wiki/lizgu#Tumbuka",
+          "language": "tum"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Chiyowoyelo",
+      "subject_role": "언어",
+      "attestation": [
+        "Chiyowoyelo",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

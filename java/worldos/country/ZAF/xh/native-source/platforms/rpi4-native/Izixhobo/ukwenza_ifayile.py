@@ -30,7 +30,7 @@ def Phumeza():
     if udidi_ixabiso not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         인수해석기.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(isiniki_myalelo_ULUHLU.arguments) > 7 or any(len(uluhlu_lweekharektha_iingcombolo.encode('utf-8')) > 255 or '\n' in uluhlu_lweekharektha_iingcombolo or '\r' in uluhlu_lweekharektha_iingcombolo for uluhlu_lweekharektha_iingcombolo in isiniki_myalelo_ULUHLU.arguments):
-        인수해석기.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        인수해석기.error('인수는 Okona_kuninzi 7개, 각각 UTF-8 255바이트 이하입니다.')
     uKhetho = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if isiniki_myalelo_ULUHLU.vnc: uKhetho += ['-vnc', isiniki_myalelo_ULUHLU.vnc]
     Inkqubo = subprocess.Popen(Umyalelo() + uKhetho, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)

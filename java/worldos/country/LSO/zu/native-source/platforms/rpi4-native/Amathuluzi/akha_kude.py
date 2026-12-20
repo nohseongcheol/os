@@ -22,10 +22,10 @@ def yakha_kude(기준, 번역기, londoloza_ithuluzi, Izinhlelo, yenza_umyalo):
     인수 = Izinhlelo + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', 기준 / 'kude_inani', '-I', 출력, '-I', ivikelekile_isihumushi_miyalelo,
                     '-I', iphasiwedi_inani / 'inc', '-I', iphasiwedi_inani / 'src', '-isystem', '/usr/include/newlib']
-    def 묶기(Igama, umzila_Uhlu, 접두):
+    def 묶기(Igama, umzila_Uhlu, isiqalo):
         목적들 = []
         for Indlela_2 in umzila_Uhlu:
-            isikhumulo_inani = 출력 / (접두 + Indlela_2.stem + '.o')
+            isikhumulo_inani = 출력 / (isiqalo + Indlela_2.stem + '.o')
             yenza_umyalo([번역기] + 인수 + ['-c', Indlela_2, '-o', isikhumulo_inani])
             목적들.append(isikhumulo_inani)
         with tempfile.TemporaryDirectory(dir=str(출력)) as 임시:

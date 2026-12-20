@@ -54,8 +54,8 @@ def endesha():
             faili_hamisha_muunganisho = ftplib.FTP(); faili_hamisha_muunganisho.encoding = 'utf-8'; faili_hamisha_muunganisho.connect('127.0.0.1', namba_ya_kituo, timeout=20); faili_hamisha_muunganisho.login()
             data_muhimu_data = bytes(range(256)) * 32
             faili_hamisha_muunganisho.storbinary('STOR binary.dat', io.BytesIO(data_muhimu_data))
-            결과 = bytearray(); faili_hamisha_muunganisho.retrbinary('RETR binary.dat', 결과.extend)
-            assert 결과 == data_muhimu_data; assert faili_hamisha_muunganisho.size('binary.dat') == len(data_muhimu_data)
+            tokeo = bytearray(); faili_hamisha_muunganisho.retrbinary('RETR binary.dat', tokeo.extend)
+            assert tokeo == data_muhimu_data; assert faili_hamisha_muunganisho.size('binary.dat') == len(data_muhimu_data)
             uhakikishi_ripoti['checks'].append('real TCP PASV binary STOR/RETR and SIZE, 8192 bytes including SLIP escapes')
             faili_hamisha_muunganisho.storbinary('STOR 한글.txt', io.BytesIO('안녕하세요 😀\n'.encode()))
             assert '안녕하세요 😀' in sheli('cat 한글.txt')
@@ -65,17 +65,17 @@ def endesha():
             try: faili_hamisha_muunganisho.storbinary('STOR binary.dat', io.BytesIO(b'x' * 16385))
             except ftplib.error_perm as 보조항목: assert str(보조항목).startswith('552'), str(보조항목)
             else: raise AssertionError('oversized upload accepted')
-            결과 = bytearray(); faili_hamisha_muunganisho.retrbinary('RETR binary.dat', 결과.extend); assert 결과 == data_muhimu_data
+            tokeo = bytearray(); faili_hamisha_muunganisho.retrbinary('RETR binary.dat', tokeo.extend); assert tokeo == data_muhimu_data
             uhakikishi_ripoti['checks'].append('oversized replacement rejected; previous file preserved')
             with faili_hamisha_muunganisho.transfercmd('STOR pending.txt') as pakia_Faili:
                 # A control command must not change the active upload's destination.
                 assert faili_hamisha_muunganisho.size('binary.dat') == len(data_muhimu_data)
                 pakia_Faili.sendall(b'UPLOAD TARGET PRESERVED')
             assert faili_hamisha_muunganisho.voidresp().startswith('226')
-            결과 = bytearray(); faili_hamisha_muunganisho.retrbinary('RETR pending.txt', 결과.extend)
-            assert 결과 == b'UPLOAD TARGET PRESERVED'
-            결과 = bytearray(); faili_hamisha_muunganisho.retrbinary('RETR binary.dat', 결과.extend)
-            assert 결과 == data_muhimu_data
+            tokeo = bytearray(); faili_hamisha_muunganisho.retrbinary('RETR pending.txt', tokeo.extend)
+            assert tokeo == b'UPLOAD TARGET PRESERVED'
+            tokeo = bytearray(); faili_hamisha_muunganisho.retrbinary('RETR binary.dat', tokeo.extend)
+            assert tokeo == data_muhimu_data
             faili_hamisha_muunganisho.delete('pending.txt')
             uhakikishi_ripoti['checks'].append('interleaved SIZE cannot change the active STOR destination')
             faili_hamisha_muunganisho.storbinary('STOR 인사.jar', io.BytesIO(Hifadhi_eb6be19d.getvalue()))
@@ -84,7 +84,7 @@ def endesha():
             SMS = sheli('./인사.jar 세상')
             assert 'JAR tekeleza_amri: 세상' in SMS and 'exit 0' in SMS, SMS
             uhakikishi_ripoti['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct data { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct data thamani = {합(10), 1.25}; if (thamani.수 != 55 || thamani.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = unda_faili("cc.txt", soma_andika | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; andika_faili_data(문서, 인사, sizeof(인사)-1); funga_faili(문서); andika_faili_data(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct data { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct data thamani = {합(10), 1.25}; if (thamani.수 != 55 || thamani.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int Nyaraka = unda_faili("cc.txt", soma_andika | 없으면만들기 | 내용비우기, 0600); if (Nyaraka < 0) return 1; andika_faili_data(Nyaraka, 인사, sizeof(인사)-1); funga_faili(Nyaraka); andika_faili_data(1, 인사, sizeof(인사)-1); return 0; }\n'
             faili_hamisha_muunganisho.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             SMS = sheli('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in SMS and 'exit 0' in SMS, SMS
             SMS = sheli('run 한글.elf'); assert 'CC NATIVE PASS' in SMS and 'exit 0' in SMS, SMS

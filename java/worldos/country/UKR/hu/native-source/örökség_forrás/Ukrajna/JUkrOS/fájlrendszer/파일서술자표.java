@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int áthelyez_pozíció(int INDEX, int 거리, int teendő_gyök) {
+    public int áthelyez_pozíció(int INDEX, int táv, int teendő_gyök) {
         서술자 bejegyzés_ÉRTÉK = 서술자들.get(Integer.valueOf(INDEX));
         if (bejegyzés_ÉRTÉK == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = Háttér_ÉRTÉK + 거리;
+        int 새위치 = Háttér_ÉRTÉK + táv;
         if (새위치 < 0) {
             return -22;
         }

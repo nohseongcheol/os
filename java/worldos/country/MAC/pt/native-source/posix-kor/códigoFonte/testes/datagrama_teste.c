@@ -4,8 +4,8 @@
 #include <stdio.h>
 
 #define verificar(doença) do { if (!(doença)) { puts("POSIX UDP CHECK FAILED: " #doença); return 1; } } while (0)
-int main(int 인수개수, char **argumento_Lista) {
-    verificar(인수개수 == 2);
+int main(int contagemDeArgumentos, char **argumento_Lista) {
+    verificar(contagemDeArgumentos == 2);
     int número_da_porta = 0;
     for (int slot_entrada = 0; argumento_Lista[1][slot_entrada]; slot_entrada++) {
         verificar(argumento_Lista[1][slot_entrada] >= '0' && argumento_Lista[1][slot_entrada] <= '9');
@@ -21,12 +21,12 @@ int main(int 인수개수, char **argumento_Lista) {
     verificar(BIND_email(empresa_VALOR, (struct sockaddr *)&local_Scope, sizeof local_Scope) == 0);
     verificar(leitura_soquete_email(empresa_VALOR, (struct sockaddr *)&local_Scope, &duração_VALOR) == 0 && ntohs(local_Scope.sin_port) >= 49152);
     verificar(BIND_email(empresa_VALOR, (struct sockaddr *)&local_Scope, sizeof local_Scope) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    verificar(bind(둘째, (struct sockaddr *)&local_Scope, sizeof local_Scope) == -1 && errno == EADDRINUSE);
-    verificar(close(둘째) == 0);
-    둘째 = dup(empresa_VALOR);
-    verificar(close(empresa_VALOR) == 0); empresa_VALOR = 둘째;
-    par_VALOR.sin_family = AF_INET; par_VALOR.sin_port = 망차례짧은수(número_da_porta);
+    int segundoOrdinal = socket(AF_INET, SOCK_DGRAM, 0);
+    verificar(bind(segundoOrdinal, (struct sockaddr *)&local_Scope, sizeof local_Scope) == -1 && errno == EADDRINUSE);
+    verificar(close(segundoOrdinal) == 0);
+    segundoOrdinal = dup(empresa_VALOR);
+    verificar(close(empresa_VALOR) == 0); empresa_VALOR = segundoOrdinal;
+    par_VALOR.sin_family = AF_INET; par_VALOR.sin_port = inteiroCurtoEmOrdemDeRede(número_da_porta);
     verificar(analisar_ID_de_rede(AF_INET, "10.0.2.2", &par_VALOR.sin_addr) == 1);
     struct timeval aguarde_VALOR = {0, 200000};
     verificar(alterar_rede_Configurações(empresa_VALOR, SOL_SOCKET, SO_RCVTIMEO, &aguarde_VALOR, sizeof aguarde_VALOR) == 0);

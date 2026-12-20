@@ -5,7 +5,7 @@ OpenJDK 자체를 소스에서 만드는 기능은 [OpenJDK ماخذ_شجر 빌�
 `--target openjdk`는 OpenJDK로 실행하는 네이티브 ELF 실행기와 `.app` کوائف 폴더를 만든다. Java 바이트코드를 모두 기계어로 미리 변환하는 AOT는 아니다. آبجیکٹ_قدر·상속·인터페이스·استثنا·스레드·리플렉션·람다·표준 라이브러리는 설치된 OpenJDK가 실행하며, 필요한 코드는 JVM의 JIT가 기계어로 컴파일한다.
 
 ```sh
-python3 compiler/컴파일러.py --target openjdk --entry 예제.Main \
+python3 compiler/컴파일러.py --target openjdk --entry ندرشن.Main \
   -o build/ایپ_f5044b9b build/classes
 ./build/ایپ_f5044b9b "فارورڈ_قدر دلائل"
 ```

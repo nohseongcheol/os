@@ -164,35 +164,35 @@ int BEGIN_gebruiker_program(int metode_MODE) {
 }
 
 // UDP는 자체 커널의 SVC를 통과하며 현재 127.0.0.1만 제공한다.
-struct 자바주소 { uint16_t Gesin, 접속번호; uint32_t adres; unsigned char 영값[8]; };
-static struct 자바주소 GDP_Gebruikersdatagramprotokol_adres(unsigned 접속번호) {
-    struct 자바주소 첫째값 = {2, (uint16_t)((접속번호 << 8) | (접속번호 >> 8)), 0x0100007f, {0}}; return 첫째값;
+struct 자바주소 { uint16_t Gesin, Poortnommer; uint32_t adres; unsigned char 영값[8]; };
+static struct 자바주소 GDP_Gebruikersdatagramprotokol_adres(unsigned Poortnommer) {
+    struct 자바주소 첫째값 = {2, (uint16_t)((Poortnommer << 8) | (Poortnommer >> 8)), 0x0100007f, {0}}; return 첫째값;
 }
-masjien_Word nutsmiddel_GDP_Gebruikersdatagramprotokol_skep(masjien_Word 접속번호) {
+masjien_Word nutsmiddel_GDP_Gebruikersdatagramprotokol_skep(masjien_Word Poortnommer) {
     intptr_t lêer_handvatsel = 호출(32, 2, 2, 17); if (lêer_handvatsel < 0) return (uint32_t)lêer_handvatsel;
-    struct 자바주소 첫째값 = GDP_Gebruikersdatagramprotokol_adres(접속번호);
+    struct 자바주소 첫째값 = GDP_Gebruikersdatagramprotokol_adres(Poortnommer);
     첫째값.adres = 0;
     intptr_t stand_VALUE = 호출(33, lêer_handvatsel, (masjien_Word)&첫째값, sizeof(첫째값));
     if (stand_VALUE < 0) { nutsmiddel_sluit(lêer_handvatsel); return (uint32_t)stand_VALUE; }
     return lêer_handvatsel;
 }
-masjien_Word nutsmiddel_GDP_Gebruikersdatagramprotokol_e_pos(masjien_Word lêer_handvatsel, masjien_Word 접속번호, masjien_Word ARRAY_VALUE, masjien_Word lengte_VALUE) {
+masjien_Word nutsmiddel_GDP_Gebruikersdatagramprotokol_e_pos(masjien_Word lêer_handvatsel, masjien_Word Poortnommer, masjien_Word ARRAY_VALUE, masjien_Word lengte_VALUE) {
     const masjien_Word *원본주소 = (const masjien_Word *)ARRAY_VALUE; unsigned char data[512];
     if (lengte_VALUE > 512 || lengte_VALUE > 원본주소[0]) return (uint32_t)-90;
     for (masjien_Word 순번 = 0; 순번 < lengte_VALUE; 순번++) data[순번] = 원본주소[순번 + 1];
-    struct 자바주소 첫째값 = GDP_Gebruikersdatagramprotokol_adres(접속번호);
+    struct 자바주소 첫째값 = GDP_Gebruikersdatagramprotokol_adres(Poortnommer);
     return (uint32_t)사용자호출(34, lêer_handvatsel, (masjien_Word)data, lengte_VALUE, 0, (masjien_Word)&첫째값, sizeof(첫째값));
 }
 static uint32_t 바이트순서뒤집기(uint32_t item_COUNT) { return (item_COUNT>>24)|((item_COUNT>>8)&0xff00)|((item_COUNT<<8)&0xff0000)|(item_COUNT<<24); }
-masjien_Word nutsmiddel_GDP_Gebruikersdatagramprotokol_e_pos_adres(masjien_Word lêer_handvatsel, masjien_Word adres, masjien_Word 접속번호, masjien_Word ARRAY_VALUE, masjien_Word lengte_VALUE) {
+masjien_Word nutsmiddel_GDP_Gebruikersdatagramprotokol_e_pos_adres(masjien_Word lêer_handvatsel, masjien_Word adres, masjien_Word Poortnommer, masjien_Word ARRAY_VALUE, masjien_Word lengte_VALUE) {
     const masjien_Word *원본주소 = (const masjien_Word *)ARRAY_VALUE; unsigned char data[512];
     if (lengte_VALUE > 512 || lengte_VALUE > 원본주소[0]) return (uint32_t)-90;
     for (masjien_Word 순번 = 0; 순번 < lengte_VALUE; 순번++) data[순번] = 원본주소[순번 + 1];
-    struct 자바주소 첫째값 = GDP_Gebruikersdatagramprotokol_adres(접속번호); 첫째값.adres = 바이트순서뒤집기(adres);
+    struct 자바주소 첫째값 = GDP_Gebruikersdatagramprotokol_adres(Poortnommer); 첫째값.adres = 바이트순서뒤집기(adres);
     return (uint32_t)사용자호출(34, lêer_handvatsel, (masjien_Word)data, lengte_VALUE, 0, (masjien_Word)&첫째값, sizeof(첫째값));
 }
-masjien_Word nutsmiddel_KOPPEL(masjien_Word lêer_handvatsel, masjien_Word adres, masjien_Word 접속번호) {
-    struct 자바주소 첫째값 = GDP_Gebruikersdatagramprotokol_adres(접속번호); 첫째값.adres = 바이트순서뒤집기(adres);
+masjien_Word nutsmiddel_KOPPEL(masjien_Word lêer_handvatsel, masjien_Word adres, masjien_Word Poortnommer) {
+    struct 자바주소 첫째값 = GDP_Gebruikersdatagramprotokol_adres(Poortnommer); 첫째값.adres = 바이트순서뒤집기(adres);
     uint32_t Loop = 호출(7, 0, 0, 0);
     for (;;) {
         intptr_t maatreël = 호출(37, lêer_handvatsel, (masjien_Word)&첫째값, sizeof(첫째값));
@@ -205,13 +205,13 @@ masjien_Word 도구전문받기(masjien_Word lêer_handvatsel, masjien_Word ARRA
     if (수용량 > 512 || bestemming_adres[0] < 514) return (uint32_t)-90;
     struct 자바주소 첫째값; unsigned lengte_data = sizeof(첫째값);
     intptr_t item_COUNT = 사용자호출(35, lêer_handvatsel, (masjien_Word)data, 수용량, 0, (masjien_Word)&첫째값, (masjien_Word)&lengte_data);
-    if (item_COUNT >= 0) { for (intptr_t 순번 = 0; 순번 < item_COUNT; 순번++) bestemming_adres[순번 + 1] = data[순번]; bestemming_adres[513] = (첫째값.접속번호 << 8 | 첫째값.접속번호 >> 8) & 65535; bestemming_adres[514] = 바이트순서뒤집기(첫째값.adres); }
+    if (item_COUNT >= 0) { for (intptr_t 순번 = 0; 순번 < item_COUNT; 순번++) bestemming_adres[순번 + 1] = data[순번]; bestemming_adres[513] = (첫째값.Poortnommer << 8 | 첫째값.Poortnommer >> 8) & 65535; bestemming_adres[514] = 바이트순서뒤집기(첫째값.adres); }
     return (uint32_t)item_COUNT;
 }
 masjien_Word nutsmiddel_GDP_Gebruikersdatagramprotokol_ombou(masjien_Word lêer_handvatsel) {
     struct 자바주소 첫째값; unsigned lengte_data = sizeof(첫째값);
     intptr_t 반환값 = 호출(36, lêer_handvatsel, (masjien_Word)&첫째값, (masjien_Word)&lengte_data);
-    return (uint32_t)(반환값 < 0 ? 반환값 : (첫째값.접속번호 << 8 | 첫째값.접속번호 >> 8) & 65535);
+    return (uint32_t)(반환값 < 0 ? 반환값 : (첫째값.Poortnommer << 8 | 첫째값.Poortnommer >> 8) & 65535);
 }
 masjien_Word 도구밀리초(void) { return (uint32_t)호출(7, 0, 0, 0); }
 masjien_Word 도구화면너비(void) { return (uint32_t)화면너비읽기(); }
@@ -238,3 +238,28 @@ masjien_Word nutsmiddel_GUI_SMS(masjien_Word waarde_VALUE,masjien_Word ARRAY_VAL
     for(masjien_Word 순번=0;순번<item_COUNT;순번++){unsigned karakter_enkodering=원본주소[순번+1];if(karakter_enkodering>=0xd800&&karakter_enkodering<=0xdbff&&순번+1<item_COUNT){unsigned 낮은값=원본주소[++순번+1];if(낮은값<0xdc00||낮은값>0xdfff)return (uint32_t)-22;karakter_enkodering=0x10000+((karakter_enkodering-0xd800)<<10)+낮은값-0xdc00;}if(inskrywing_COUNT==127)return (uint32_t)-22;data[inskrywing_COUNT++]=karakter_enkodering;}
     return (uint32_t)사용자호출(21,waarde_VALUE,(masjien_Word)data,inskrywing_COUNT,0,0,0);
 }
+
+extern __typeof__(nutsmiddel_GDP_Gebruikersdatagramprotokol_e_pos) tool_udp_send __attribute__((alias("nutsmiddel_GDP_Gebruikersdatagramprotokol_e_pos")));
+extern __typeof__(nutsmiddel_GDP_Gebruikersdatagramprotokol_e_pos_adres) tool_udp_send_address __attribute__((alias("nutsmiddel_GDP_Gebruikersdatagramprotokol_e_pos_adres")));
+extern __typeof__(nutsmiddel_GDP_Gebruikersdatagramprotokol_ombou) tool_udp_port __attribute__((alias("nutsmiddel_GDP_Gebruikersdatagramprotokol_ombou")));
+extern __typeof__(nutsmiddel_GDP_Gebruikersdatagramprotokol_skep) tool_udp_open __attribute__((alias("nutsmiddel_GDP_Gebruikersdatagramprotokol_skep")));
+extern __typeof__(nutsmiddel_GUI) tool_gui __attribute__((alias("nutsmiddel_GUI")));
+extern __typeof__(nutsmiddel_GUI_SMS) tool_gui_text __attribute__((alias("nutsmiddel_GUI_SMS")));
+extern __typeof__(nutsmiddel_KOPPEL) tool_connect __attribute__((alias("nutsmiddel_KOPPEL")));
+extern __typeof__(nutsmiddel_Stream) tool_stream __attribute__((alias("nutsmiddel_Stream")));
+extern __typeof__(nutsmiddel_argument) tool_argument __attribute__((alias("nutsmiddel_argument")));
+extern __typeof__(nutsmiddel_grafika_wag) tool_graphics_wait __attribute__((alias("nutsmiddel_grafika_wag")));
+extern __typeof__(nutsmiddel_karakter) tool_character __attribute__((alias("nutsmiddel_karakter")));
+extern __typeof__(nutsmiddel_skep) tool_open __attribute__((alias("nutsmiddel_skep")));
+extern __typeof__(nutsmiddel_skryf) tool_write __attribute__((alias("nutsmiddel_skryf")));
+extern __typeof__(nutsmiddel_skryf_greep) tool_write_byte __attribute__((alias("nutsmiddel_skryf_greep")));
+extern __typeof__(nutsmiddel_sluit) tool_close __attribute__((alias("nutsmiddel_sluit")));
+extern __typeof__(도구밀리초) tool_millis __attribute__((alias("도구밀리초")));
+extern __typeof__(도구바이트읽기) tool_read_byte __attribute__((alias("도구바이트읽기")));
+extern __typeof__(도구분류) tool_kind __attribute__((alias("도구분류")));
+extern __typeof__(도구사각형) tool_rectangle __attribute__((alias("도구사각형")));
+extern __typeof__(도구인수개수) tool_argc __attribute__((alias("도구인수개수")));
+extern __typeof__(도구읽기) tool_read __attribute__((alias("도구읽기")));
+extern __typeof__(도구전문받기) tool_udp_recv __attribute__((alias("도구전문받기")));
+extern __typeof__(도구출력) tool_print __attribute__((alias("도구출력")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

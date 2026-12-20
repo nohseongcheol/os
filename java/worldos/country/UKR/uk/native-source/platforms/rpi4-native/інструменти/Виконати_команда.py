@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(текст):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', текст):
         raise argparse.ArgumentTypeError('роздільна_здатність_значення формат_значення: 1920x1080')
-    너비, 높이 = map(int, текст.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('опора_значення кліп: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    ширина, висота = map(int, текст.split('x'))
+    if not (640 <= ширина <= 1920 and 480 <= висота <= 1080):
+        raise argparse.ArgumentTypeError('опора_значення кліп: ширина 640~1920, висота 480~1080')
+    return ширина, висота
 
 
 def команда(роздільна_здатність_значення=(640, 480)):
@@ -61,17 +61,17 @@ def команда(роздільна_здатність_значення=(640, 
     지원목록 = subprocess.check_output(Фон_значення + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = 해상도읽기('{}x{}'.format(*роздільна_здатність_значення))
+    ширина, висота = 해상도읽기('{}x{}'.format(*роздільна_здатність_значення))
     return Фон_значення + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
-                   '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
+                   '-global', 'bcm2835-fb.xres=' + str(ширина),
+                   '-global', 'bcm2835-fb.yres=' + str(висота), '-kernel',
                    str(Дії_корінь / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
 
 def запустити():
     аналізатор = argparse.ArgumentParser(description='своє Java Pi4 ядро_значення. 직렬 셸은 Ctrl+A X, --desktop은 Ctrl+C로 Вийти_програма.')
     аналізатор.add_argument('--display', default='none', help='none 또는 gtk/sdl (хост опора_значення 필요)')
-    аналізатор.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='запуск_машини 화면 Розмір. 예: 1920x1080; стандартне_значення 640x480')
+    аналізатор.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='запуск_машини екран Розмір. 예: 1920x1080; стандартне_значення 640x480')
     аналізатор.add_argument('--vnc', help='예: 127.0.0.1:2 → VNC обладнання_порт 5902. Ключ_значення 입력은 UART 터미널에서 합니다.')
     аналізатор.add_argument('--desktop', action='store_true', help='VNC 키보드/한글 입력을 UART로 연결하고 GUI 터미널을 엽니다.')
     аналізатор.add_argument('--port', type=int, default=5902, help='--desktop의 localhost VNC обладнання_порт')
@@ -84,7 +84,7 @@ def запустити():
     аналізатор.add_argument('--pip', action='store_true', help='PyPI джерело_дерево набір 중계 запустити (--network 필요, MicroPython 호환 소스만)')
     аналізатор.add_argument('--pip-port', type=int, default=8027, help='набір 중계의 localhost TCP обладнання_порт')
     аналізатор.add_argument('--pip-cache', type=Path, default=Дії_корінь/'build/pip-cache')
-    аналізатор.add_argument('--pip-offline', action='store_true', help='이미 받은 배포 파일만 제공')
+    аналізатор.add_argument('--pip-offline', action='store_true', help='이미 받은 Розподіл 파일만 제공')
     аргумент_масив = аналізатор.parse_args()
     if аргумент_масив.remote:
         аргумент_масив.network=True

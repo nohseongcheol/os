@@ -92,3 +92,5 @@ int ਉਪਭੋਗਤਾ_ਸੁਰੂ(int 미사용값) {
     }
     mp_deinit(); return ਸਥਿਤੀ_ਕੀਮਤ;
 }
+
+extern __typeof__(ਉਪਭੋਗਤਾ_ਸੁਰੂ) user_start __attribute__((alias("ਉਪਭੋਗਤਾ_ਸੁਰੂ")));

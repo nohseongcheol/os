@@ -34,7 +34,7 @@ def Keyra_2():
             기다리기(b'jkoros-native> ',0)
             skel('terminal');hald_atvik(.3)
             skel('mkdir first; cd first; export NAME=one')
-            senda('vi 첫째.py\n'.encode(),b'NORMAL')
+            senda('vi fyrstur.py\n'.encode(),b'NORMAL')
             senda('i값 = 21\nprint(VALUE * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             ljúka_OFFSET=time.monotonic()+3
@@ -42,22 +42,22 @@ def Keyra_2():
             senda(flýtileið_VALUE(1),b'TERMINAL FOCUS 2');hald_atvik(.2)
             assert b'/\r\n' in skel('pwd')
             skel('export NAME=two')
-            senda('vi 둘째.txt\n'.encode(),b'NORMAL')
+            senda('vi annar.txt\n'.encode(),b'NORMAL')
             senda('i두 번째 Gluggi\n'.encode(),b'INSERT')
             senda(smella_hnappur(180,12),b'TERMINAL FOCUS 1');hald_atvik(.2)
             skipun_MODE();senda(b':wq\r')
             assert b'one:/first' in skel('echo "$NAME:$PWD"')
-            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in skel('cat 첫째.py')
-            NIÐURSTAÐA=skel('python 첫째.py');assert b'42\r\n' in NIÐURSTAÐA,NIÐURSTAÐA
+            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in skel('cat fyrstur.py')
+            NIÐURSTAÐA=skel('python fyrstur.py');assert b'42\r\n' in NIÐURSTAÐA,NIÐURSTAÐA
             # Close the first shell with its actual title-bar X; second editor resumes.
             senda(smella_hnappur(560,63),b'TERMINAL FOCUS 2');hald_atvik(.2)
             skipun_MODE();senda(b':wq\r')
             assert b'two:/' in skel('echo "$NAME:$PWD"')
-            assert '두 번째 Gluggi'.encode() in skel('cat 둘째.txt')
+            assert '두 번째 Gluggi'.encode() in skel('cat annar.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            senda('vi 둘째.txt\n'.encode(),b'NORMAL');senda(b'xu',b'NORMAL')
+            senda('vi annar.txt\n'.encode(),b'NORMAL');senda(b'xu',b'NORMAL')
             senda(b'iX',b'INSERT');skipun_MODE();senda(b':q\r',b'Unsaved')
-            senda(b':q!\r');assert '두 번째 Gluggi'.encode() in skel('cat 둘째.txt')
+            senda(b':q!\r');assert '두 번째 Gluggi'.encode() in skel('cat annar.txt')
             senda(flýtileið_VALUE(1),b'TERMINAL FOCUS 1');hald_atvik(.2)
             senda(flýtileið_VALUE(1),b'TERMINAL FOCUS 3');hald_atvik(.2)
             senda(flýtileið_VALUE(1),b'TERMINAL FOCUS 4');hald_atvik(.2)

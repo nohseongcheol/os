@@ -25,8 +25,8 @@ mp_uint_t mp_hal_stdout_tx_strn(const char *글, size_t 길이) {
 }
 void mp_hal_stdout_tx_str(const char *문자열값) { mp_hal_stdout_tx_strn(문자열값, strlen(문자열값)); }
 void mp_hal_stdout_tx_strn_cooked(const char *문자열값, size_t 개수) { mp_hal_stdout_tx_strn(문자열값, 개수); }
-void nlr_jump_fail(void *값) {
-    (void)값;
+void nlr_jump_fail(void *Ma_uhiga) {
+    (void)Ma_uhiga;
     mp_hal_stdout_tx_str("MicroPython fatal exception\n");
     사용자호출(6, 1, 0, 0, 0, 0, 0); for (;;) {}
 }
@@ -86,9 +86,11 @@ int 사용자진입연결(int 미사용값) {
     } else {
         mp_obj_t 예외 = MP_OBJ_FROM_PTR(비지역복귀.ret_val);
         if (mp_obj_is_subclass_fast(MP_OBJ_FROM_PTR(mp_obj_get_type(예외)), MP_OBJ_FROM_PTR(&mp_type_SystemExit))) {
-            mp_obj_t 값 = mp_obj_exception_get_value(예외);
-            상태 = 값 == mp_const_none ? 0 : mp_obj_is_int(값) ? mp_obj_get_int(값) : 1;
+            mp_obj_t Ma_uhiga = mp_obj_exception_get_value(예외);
+            상태 = Ma_uhiga == mp_const_none ? 0 : mp_obj_is_int(Ma_uhiga) ? mp_obj_get_int(Ma_uhiga) : 1;
         } else { mp_obj_print_exception(&mp_plat_print, 예외); 상태 = 1; }
     }
     mp_deinit(); return 상태;
 }
+
+extern __typeof__(사용자진입연결) user_start __attribute__((alias("사용자진입연결")));

@@ -238,3 +238,28 @@ static uint32_t उलट_बाइट_क्रम(uint32_t आयटम_सं
     for(मशीन_शब्द क्रमांक_अनुक्रमणिका=0;क्रमांक_अनुक्रमणिका<आयटम_संख्या;क्रमांक_अनुक्रमणिका++){unsigned वर्ण_एन्कोडिंग=मूळ_पत्ता_4c9bece9[क्रमांक_अनुक्रमणिका+1];if(वर्ण_एन्कोडिंग>=0xd800&&वर्ण_एन्कोडिंग<=0xdbff&&क्रमांक_अनुक्रमणिका+1<आयटम_संख्या){unsigned कमी_मूल्य=मूळ_पत्ता_4c9bece9[++क्रमांक_अनुक्रमणिका+1];if(कमी_मूल्य<0xdc00||कमी_मूल्य>0xdfff)return (uint32_t)-22;वर्ण_एन्कोडिंग=0x10000+((वर्ण_एन्कोडिंग-0xd800)<<10)+कमी_मूल्य-0xdc00;}if(प्रविष्टी_संख्या==127)return (uint32_t)-22;डेटा[प्रविष्टी_संख्या++]=वर्ण_एन्कोडिंग;}
     return (uint32_t)प्रयोक्ता_आवाहन(21,आयडेंटिफायर_मूल्य,(मशीन_शब्द)डेटा,प्रविष्टी_संख्या,0,0,0);
 }
+
+extern __typeof__(गाभा_संकटथांबा) kernel_panic __attribute__((alias("गाभा_संकटथांबा")));
+extern __typeof__(साधन_आयत) tool_rectangle __attribute__((alias("साधन_आयत")));
+extern __typeof__(साधन_उघडा) tool_open __attribute__((alias("साधन_उघडा")));
+extern __typeof__(साधन_कनेक्ट) tool_connect __attribute__((alias("साधन_कनेक्ट")));
+extern __typeof__(साधन_ग्राफिक्स_प्रतीक्षा_करा) tool_graphics_wait __attribute__((alias("साधन_ग्राफिक्स_प्रतीक्षा_करा")));
+extern __typeof__(साधन_चित्रसंवाद) tool_gui __attribute__((alias("साधन_चित्रसंवाद")));
+extern __typeof__(साधन_चित्रसंवाद_मजकूर) tool_gui_text __attribute__((alias("साधन_चित्रसंवाद_मजकूर")));
+extern __typeof__(साधन_छापा) tool_print __attribute__((alias("साधन_छापा")));
+extern __typeof__(साधन_प्रकार) tool_kind __attribute__((alias("साधन_प्रकार")));
+extern __typeof__(साधन_प्रवाह) tool_stream __attribute__((alias("साधन_प्रवाह")));
+extern __typeof__(साधन_मिटवा) tool_close __attribute__((alias("साधन_मिटवा")));
+extern __typeof__(साधन_मिलिसेकंद) tool_millis __attribute__((alias("साधन_मिलिसेकंद")));
+extern __typeof__(साधन_लिहा) tool_write __attribute__((alias("साधन_लिहा")));
+extern __typeof__(साधन_लिहा_बाइट) tool_write_byte __attribute__((alias("साधन_लिहा_बाइट")));
+extern __typeof__(साधन_वर्ण) tool_character __attribute__((alias("साधन_वर्ण")));
+extern __typeof__(साधन_वाचा) tool_read __attribute__((alias("साधन_वाचा")));
+extern __typeof__(साधन_वाचा_बाइट) tool_read_byte __attribute__((alias("साधन_वाचा_बाइट")));
+extern __typeof__(साधन_वितर्क) tool_argument __attribute__((alias("साधन_वितर्क")));
+extern __typeof__(साधन_वितर्कसंख्या) tool_argc __attribute__((alias("साधन_वितर्कसंख्या")));
+extern __typeof__(साधन_स्वतंत्रसंदेशसंचार_उघडा) tool_udp_open __attribute__((alias("साधन_स्वतंत्रसंदेशसंचार_उघडा")));
+extern __typeof__(साधन_स्वतंत्रसंदेशसंचार_पाठवा) tool_udp_send __attribute__((alias("साधन_स्वतंत्रसंदेशसंचार_पाठवा")));
+extern __typeof__(साधन_स्वतंत्रसंदेशसंचार_पाठवा_पत्ता) tool_udp_send_address __attribute__((alias("साधन_स्वतंत्रसंदेशसंचार_पाठवा_पत्ता")));
+extern __typeof__(साधन_स्वतंत्रसंदेशसंचार_पॉर्ट) tool_udp_port __attribute__((alias("साधन_स्वतंत्रसंदेशसंचार_पॉर्ट")));
+extern __typeof__(साधन_स्वतंत्रसंदेशसंचार_स्वीकार) tool_udp_recv __attribute__((alias("साधन_स्वतंत्रसंदेशसंचार_स्वीकार")));

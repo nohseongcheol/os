@@ -16,7 +16,7 @@ build/변환완료: $(원문목록) Verktøy/identifikator_konvertering.py
 	$(PYTHON) Verktøy/identifikator_konvertering.py KJELDE build/KJELDE
 	touch $@
 build/%.o: build/변환완료
-	$(CC) $(CFLAGS) -c build/KJELDE/구현/$*.c -o $@
+	$(CC) $(CFLAGS) -c build/KJELDE/gjennomføring/$*.c -o $@
 build/operativsystem_Samtalar.o: maskin/operativsystem_Samtalar.s
 	mkdir -p build
 	$(AS) --32 -o $@ $<

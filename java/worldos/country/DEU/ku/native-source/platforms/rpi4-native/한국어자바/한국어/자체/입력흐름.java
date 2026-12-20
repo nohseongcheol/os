@@ -15,8 +15,8 @@ public final class 입력흐름 {
         } catch (java.io.IOException Çewtî) { throw 예외변환.입출력(Çewtî); }
         catch (RuntimeException Çewtî) { throw 예외변환.실행(Çewtî); }
     }
-    public int Bixwîne(byte[] 자료, int Bimeşîne, int 길이) throws 입출력예외 {
-        try { return 표준흐름.read(자료, Bimeşîne, 길이);
+    public int Bixwîne(byte[] 자료, int Bimeşîne, int dirêjahî) throws 입출력예외 {
+        try { return 표준흐름.read(자료, Bimeşîne, dirêjahî);
         } catch (java.io.IOException Çewtî) { throw 예외변환.입출력(Çewtî); }
         catch (RuntimeException Çewtî) { throw 예외변환.실행(Çewtî); }
     }

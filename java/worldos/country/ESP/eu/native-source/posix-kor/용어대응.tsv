@@ -24,16 +24,16 @@ htons	망차례짧은수	FUNTZIOA_balio	16비트 값을 망의 byte_balio 차례
 htonl	sare_osoko_zenbaki	FUNTZIOA_balio	32비트 값을 망의 byte_balio 차례로 바꾼다	통신규약.h
 ntohs	장치차례짧은수	FUNTZIOA_balio	16비트 값을 exekutatu_komando 장치의 byte_balio 차례로 바꾼다	통신규약.h
 ntohl	gailu_ordena_osoko_zenbaki	FUNTZIOA_balio	32비트 값을 exekutatu_komando 장치의 byte_balio 차례로 바꾼다	통신규약.h
-errno	errorearen_zenbaki	변수	실패한 C 호출의 양수 errorea INDIZE	errno.h
-fd	파일서술자	변수	prozesu_balio 안의 열린 대상을 식별하는 osoko_zenbaki	fitxategi_S_I.c
-count	byte_ZENBATU	변수	datuak 전송량의 단위가 바이트임을 드러낸다	fitxategi_S_I.c
-offset	Geruzak_balio	변수	Project_erro 위치에 더할 kodeketa_balio 있는 거리	fitxategi_S_I.c
-flags	ireki_Ezarpenak	변수	Fitxategia atzitu_sarrera 방식과 Ireki Ekintza	fitxategi_S_I.c
-mode	허가	변수	sortu 파일에 기록할 허가 bit_balio	fitxategi_S_I.c
-timeout	수신대기밀리초	변수	수신 itxaron_balio 시간의 단위를 명시한다	파일서술자관리.java
-창구들	접속번호들	변수	UDP 종단점에 배정한 번호들	sare_pila.java
-통신장치.포트	sare_kontrolatzaile.입출력기준주소	변수	NIC의 CPU S_I helbide 공간 Project_erro	sare_kontrolatzaile.java
-generation	세대번호	변수	성공한 Store_balio 시점의 ordena_balio	파일보존.java
+errno	errorearen_zenbaki	Aldakorra	실패한 C 호출의 양수 errorea INDIZE	errno.h
+fd	파일서술자	Aldakorra	prozesu_balio 안의 열린 대상을 식별하는 osoko_zenbaki	fitxategi_S_I.c
+count	byte_ZENBATU	Aldakorra	datuak 전송량의 단위가 바이트임을 드러낸다	fitxategi_S_I.c
+offset	Geruzak_balio	Aldakorra	Project_erro 위치에 더할 kodeketa_balio 있는 distantzia	fitxategi_S_I.c
+flags	ireki_Ezarpenak	Aldakorra	Fitxategia atzitu_sarrera 방식과 Ireki Ekintza	fitxategi_S_I.c
+mode	허가	Aldakorra	sortu 파일에 기록할 허가 bit_balio	fitxategi_S_I.c
+timeout	수신대기밀리초	Aldakorra	수신 itxaron_balio 시간의 단위를 명시한다	파일서술자관리.java
+창구들	접속번호들	Aldakorra	UDP 종단점에 배정한 번호들	sare_pila.java
+통신장치.포트	sare_kontrolatzaile.입출력기준주소	Aldakorra	NIC의 CPU S_I helbide 공간 Project_erro	sare_kontrolatzaile.java
+generation	세대번호	Aldakorra	성공한 Store_balio 시점의 ordena_balio	파일보존.java
 포트읽기	입출력바이트읽기	FUNTZIOA_balio	CPU S_I 주소에서 한 바이트를 읽는다	gailu_balio.java
 포트쓰기	입출력바이트쓰기	FUNTZIOA_balio	CPU S_I 주소에 한 바이트를 쓴다	gailu_balio.java
 포트정수읽기	입출력정수읽기	FUNTZIOA_balio	CPU S_I 주소에서 32비트를 읽는다	gailu_balio.java

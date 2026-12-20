@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[Loop_COUNT][bafer_podesiti_veličinu];
     unsigned char poslati[Loop_COUNT][bafer_podesiti_veličinu];
     uint16_t 소비, 생산;
-    int 물리주소, Pripremiti, 속도;
+    int 물리주소, Pripremiti, brzina;
     uint32_t 집계[5];
     uintptr_t potvrditi_Dalje_stavka;
 } ožičen_VALUE __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *uređaj_VALUE) {
         물리읽기(BRGPHY_MII_BMSR);
         int stanje_VALUE = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned metoda_mod = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = metoda_mod == 7 ? 1000 : metoda_mod == 5 ? 100 : metoda_mod == 2 ? 10 : 0;
-        ožičen_VALUE.속도 = stanje_VALUE >= 0 && (stanje_VALUE & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (ožičen_VALUE.속도) {
+        int brzina = metoda_mod == 7 ? 1000 : metoda_mod == 5 ? 100 : metoda_mod == 2 ? 10 : 0;
+        ožičen_VALUE.brzina = stanje_VALUE >= 0 && (stanje_VALUE & BRGPHY_BMSR_LINK) ? brzina : 0;
+        if (ožičen_VALUE.brzina) {
             uint32_t Postavke = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Postavke &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Postavke | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Postavke = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Postavke | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Postavke | (brzina == 1000 ? GENET_UMAC_CMD_SPEED_1000 : brzina == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(uređaj_VALUE)) netif_set_link_up(uređaj_VALUE);
         } else if (netif_is_link_up(uređaj_VALUE)) netif_set_link_down(uređaj_VALUE);
     }
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *uređaj_VALUE) {
     }
 }
 uint32_t 유선망집계(unsigned unos_VALUE) {
-    return unos_VALUE < 5 ? ožičen_VALUE.집계[unos_VALUE] : unos_VALUE == 5 ? ožičen_VALUE.속도 : unos_VALUE == 6 ? ožičen_VALUE.Pripremiti : 0;
+    return unos_VALUE < 5 ? ožičen_VALUE.집계[unos_VALUE] : unos_VALUE == 5 ? ožičen_VALUE.brzina : unos_VALUE == 6 ? ožičen_VALUE.Pripremiti : 0;
 }

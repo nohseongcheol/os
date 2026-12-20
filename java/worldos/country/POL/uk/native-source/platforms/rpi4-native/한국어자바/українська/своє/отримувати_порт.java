@@ -20,8 +20,8 @@ public final class отримувати_порт {
         catch (RuntimeException ПОМИЛКА) { throw перетворити_виняток.Виконати_команда(ПОМИЛКА); }
     }
     public int номер_порту() { return 표준창구.getLocalPort(); }
-    public void 대기시간(int 밀리초) throws ввід_вивід_виняток {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void 대기시간(int мілісекунда) throws ввід_вивід_виняток {
+        try { 표준창구.setSoTimeout(мілісекунда);
         } catch (java.io.IOException ПОМИЛКА) { throw перетворити_виняток.ввід_вивід(ПОМИЛКА); }
         catch (RuntimeException ПОМИЛКА) { throw перетворити_виняток.Виконати_команда(ПОМИЛКА); }
     }

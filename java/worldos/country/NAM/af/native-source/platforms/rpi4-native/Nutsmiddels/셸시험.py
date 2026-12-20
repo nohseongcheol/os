@@ -72,11 +72,11 @@ def Loop():
             dop('echo recovered | wc -c','10\n')
             dop("python -c 'import jkoros; print(jkoros.read("+'"/작업/program_f5044b9b.txt"'+"))'",'456','exit 0')
             dop('cd /; javac Hello.java','Compiled:','exit 0')
-            dop('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Lêer('/작업/자바.txt')
+            dop('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Lêer('/작업/Java.txt')
             dop('cd 작업; echo "echo script > 실행결과" > Opdrag.sh; echo "false || echo recovered >> 실행결과" >> Opdrag.sh; sh Opdrag.sh')
             assert Lêer('실행결과')==b'script\nrecovered\n'
             dop('rm 실행결과; echo "exit 7" > Verlaat_program.sh; sh Verlaat_program.sh; echo $?','7\n')
-            dop('rm Verlaat_program.sh Opdrag.sh program_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            dop('rm Verlaat_program.sh Opdrag.sh program_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             validering_verslag['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             dop('echo history-proof','history-proof')
             maatreël=e_pos(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert maatreël.count('history-proof')>=2, maatreël

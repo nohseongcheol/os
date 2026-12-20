@@ -59,14 +59,14 @@ def 시작():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            loonto = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def 보안셸(암호, 명령어, 추가=()):
-                환경['JKOROS_TEST_PASSWORD']=암호
+                loonto['JKOROS_TEST_PASSWORD']=암호
                 인수=['ssh','-v']+list(추가)+['-p',str(셸포트),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',명령어]
                 결과=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                                    env=loonto,start_new_session=True,timeout=50)
                 return 결과
             결과=보안셸('!' + 설정['ssh_password'], 'echo SHOULD_NOT_RUN')
             (출력/'ssh-rejected.log').write_bytes(결과.stderr)
@@ -98,7 +98,7 @@ def 시작():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(셸포트),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            대화=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            대화=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=loonto,start_new_session=True,bufsize=0)
             대화기록=bytearray();선택=selectors.DefaultSelector();선택.register(대화.stdout,selectors.EVENT_READ)
             def 대화읽기(표시):
                 마감=time.monotonic()+30
@@ -139,22 +139,22 @@ def 시작():
             보고['checks'].append('VNC incorrect password rejected')
             연결,상태=화면인증(설정['vnc_password']);assert 상태==0
             with 연결:
-                연결.sendall(b'\x01');초기=정확히(연결,24);너비,높이=struct.unpack('!HH',초기[:4]);이름=정확히(연결,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==이름
+                연결.sendall(b'\x01');초기=정확히(연결,24);levehys,korkehus=struct.unpack('!HH',초기[:4]);nimi=정확히(연결,struct.unpack('!I',초기[20:24])[0])
+                assert (levehys,korkehus)==(640,480) and b'jkoros native'==nimi
                 def 화면(증분=0):
-                    연결.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(연결,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    그림=bytearray(너비*높이*4)
+                    연결.sendall(struct.pack('!BBHHHH',3,증분,0,0,levehys,korkehus));머리=정확히(연결,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    그림=bytearray(levehys*korkehus*4)
                     for _ in range(수):
-                        가로좌표,세로좌표,영역너비,영역높이,방식=struct.unpack('!HHHHi',정확히(연결,12));assert 방식==0 and 가로좌표+영역너비<=너비 and 세로좌표+영역높이<=높이
+                        가로좌표,세로좌표,영역너비,영역높이,방식=struct.unpack('!HHHHi',정확히(연결,12));assert 방식==0 and 가로좌표+영역너비<=levehys and 세로좌표+영역높이<=korkehus
                         화소=정확히(연결,영역너비*영역높이*4);합계+=len(화소)
-                        for 줄 in range(영역높이):그림[((세로좌표+줄)*너비+가로좌표)*4:((세로좌표+줄)*너비+가로좌표+영역너비)*4]=화소[줄*영역너비*4:(줄+1)*영역너비*4]
+                        for 줄 in range(영역높이):그림[((세로좌표+줄)*levehys+가로좌표)*4:((세로좌표+줄)*levehys+가로좌표+영역너비)*4]=화소[줄*영역너비*4:(줄+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(그림),'raw','BGRX').save(str(출력/'native-vnc.png'))
+                        Image.frombytes('RGB',(levehys,korkehus),bytes(그림),'raw','BGRX').save(str(출력/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=화면();assert 수>0 and 합계==levehys*korkehus*4
                 보고['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=화면(1);assert 합계<levehys*korkehus*4
                 보고['checks'].append('RFB incremental update')
                 처음=len(기록)
                 for 글자 in 'echo VNC_NATIVE_PASS\r':

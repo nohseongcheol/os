@@ -11,17 +11,17 @@ import time
 Položaj = Path(__file__).resolve().parents[1]
 
 
-def 기다리기(검사, 설명, 제한=15):
-    끝 = time.monotonic() + 제한
+def 기다리기(검사, Opis, Meja=15):
+    끝 = time.monotonic() + Meja
     while time.monotonic() < 끝:
         REZULTAT = 검사()
         if REZULTAT:
             return REZULTAT
         time.sleep(0.05)
-    raise AssertionError('čas_VALUE 초과: ' + 설명)
+    raise AssertionError('čas_VALUE 초과: ' + Opis)
 
 
-def 시험(종류):
+def 시험(vrsta):
     with tempfile.TemporaryDirectory(prefix='jkoros-boot-test-') as 임시:
         임시 = Path(임시)
         직렬경로 = 임시 / 'serial.sock'
@@ -29,7 +29,7 @@ def 시험(종류):
         Ukaz = ['qemu-system-i386', '-m', '64M', '-display', 'none', '-no-reboot',
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(monitor_pot) + ',server,nowait']
-        Ukaz += ['-kernel', str(Položaj / 'build/kernel.elf')] if 종류 == 'elf' else [
+        Ukaz += ['-kernel', str(Položaj / 'build/kernel.elf')] if vrsta == 'elf' else [
             '-cdrom', str(Položaj / 'build/kernel.iso'), '-boot', 'd']
         # 직렬 클라이언트가 연결되기 전에 출력이 유실되지 않도록 CPU를 일시 정지한다.
         Ukaz += ['-S']
@@ -59,15 +59,15 @@ def 시험(종류):
                     raise AssertionError('QEMU 비정상 Izhod_aplikacija: ' + str(Proces_VALUE.returncode))
                 return niz_VALUE.encode('utf-8') in LOG_zapis[Zaženi:]
 
-            def 명령시험(입력, 기대):
+            def 명령시험(Vnos, 기대):
                 Zaženi = len(LOG_zapis)
-                직렬.sendall(입력.encode('ascii'))
+                직렬.sendall(Vnos.encode('ascii'))
                 기다리기(lambda: 포함(기대, Zaženi), 기대)
                 기다리기(lambda: 포함('jkoros> ', Zaženi), 'Ukaz 후 프롬프트')
 
-            기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
+            기다리기(lambda: 포함('READY'), vrsta + ' 부팅')
             assert b'JAVA SELFTEST PASS' in LOG_zapis
-            assert '자바 기계어 jedro_VALUE Zaženi'.encode() in LOG_zapis
+            assert 'Java 기계어 jedro_VALUE Zaženi'.encode() in LOG_zapis
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')
@@ -89,12 +89,12 @@ def 시험(종류):
             for Ključ_VALUE in ('i', 'n', 'f', 'o', 'ret'):
                 monitor_VALUE.sendall(('sendkey ' + Ključ_VALUE + ' 30\n').encode())
                 time.sleep(0.09)
-            기다리기(lambda: 포함('embedded subset JVM / polling kernel', Zaženi), 'PS/2 info 입력')
+            기다리기(lambda: 포함('embedded subset JVM / polling kernel', Zaženi), 'PS/2 info Vnos')
             명령시험('echo ' + 'a' * 150 + '\n', 'a' * 123)
             직렬.sendall(b'halt\n')
             기다리기(lambda: 포함('HALTED'), '정지 Ukaz')
             assert b'PANIC' not in LOG_zapis and b'SELFTEST FAIL' not in LOG_zapis
-            print('PASS: {} 부팅, Java lastno 시험, 직렬 Ukaz, PS/2 입력, dodeliti_Senzor_prostora/vrni_KR, 정지'.format(종류))
+            print('PASS: {} 부팅, Java lastno 시험, 직렬 Ukaz, PS/2 Vnos, dodeliti_Senzor_prostora/vrni_KR, 정지'.format(vrsta))
             return LOG_zapis.decode('utf-8', 'replace')
         finally:
             직렬.close()
@@ -108,5 +108,5 @@ def 시험(종류):
 
 
 if __name__ == '__main__':
-    REZULTAT = {종류: 시험(종류) for 종류 in ('elf', 'iso')}
+    REZULTAT = {vrsta: 시험(vrsta) for vrsta in ('elf', 'iso')}
     (Položaj / 'build/부팅시험.json').write_text(json.dumps(REZULTAT, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

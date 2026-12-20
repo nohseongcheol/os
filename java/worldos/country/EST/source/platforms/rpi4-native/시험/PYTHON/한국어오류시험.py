@@ -7,7 +7,7 @@ try:
         raise AssertionError("비어 있는 datagramm 대기에서 예외가 필요합니다.")
     except süsteem_tõrge as VIGA:
         assert VIGA.INDEX == 다시시도오류
-        assert VIGA.설명 == "operatsioonisüsteem 작업에 실패했습니다."
+        assert VIGA.Kirjeldus == "operatsioonisüsteem 작업에 실패했습니다."
         Väljund("Eesti datagramm erand kinnitama")
 finally:
     Sule_võrk(osaleja)

@@ -7,7 +7,7 @@ public final class 명령해석기 {
     static boolean 앞줄;
     static void 원바이트(int VALUE) { bord.직렬쓰기(VALUE); }
     static int 줄읽기() { return linja_Editur.읽기(); }
-    static boolean 나누기(int daqqas) {
+    static boolean sinjal_diviżjoni_grassett(int daqqas) {
         int pożizzjoni = 0, 끝 = 0; token_COUNT = 0;
         while (pożizzjoni < daqqas) {
             while (pożizzjoni < daqqas && (linja[pożizzjoni] == 32 || linja[pożizzjoni] == 9)) pożizzjoni++;
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.kiteb("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.kiteb("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.kiteb("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.kiteb("모서리 + 왼쪽 버튼 dreggja_VALUE: Terminal daqqas bidel_VALUE; terminal size: COLUMN_VALUE/ROW_VALUE\n");
+        단말.kiteb("모서리 + xellug 버튼 dreggja_VALUE: Terminal daqqas bidel_VALUE; terminal size: COLUMN_VALUE/ROW_VALUE\n");
         단말.kiteb("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.kiteb("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.kiteb("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -332,7 +332,7 @@ public final class 명령해석기 {
         else if (같음(0, "samples")) { lott.Ħejji(); 단말.kiteb("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
             int Lingwa = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (token_COUNT != 2 || Lingwa < 0) 단말.kiteb("example java|c|python: 출력, fajl, 네트워크, 그래픽, Java Swing tieqa 예제\n");
+            if (token_COUNT != 2 || Lingwa < 0) 단말.kiteb("example java|c|python: 출력, fajl, 네트워크, 그래픽, Java Swing tieqa eżempju\n");
             else { int 처리값 = 예제꾸러미.installa_VALUE(Lingwa); if (처리값 < 0) { żball(처리값); if (처리값 == -28) 단말.kiteb("RAM full: remove unused files, then retry example\n"); } else 단말.kiteb("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {

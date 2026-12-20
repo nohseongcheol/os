@@ -62,15 +62,15 @@ def Spustiť_2():
     KR_cesta.mkdir(parents=True, exist_ok=True)
     Úložisko_cesta = KR_cesta/'cache'
     Úložisko_cesta.mkdir(exist_ok=True)
-    # skutočný_údaje PyPI 배포 Súbor. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
+    # skutočný_údaje PyPI Rozloženie Súbor. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
     zväzok_odkladací_priestor(akcia_koreň/'build/pip-cache').Pripraviť('micropython-bisect==3.3.3')
     for 꼬리 in ('.archive', '.json'):
         shutil.copyfile(str(akcia_koreň/'build/pip-cache'/('micropython-bisect==3.3.3'+꼬리)), str(Úložisko_cesta/('micropython-bisect==3.3.3'+꼬리)))
     hardvér_LOG = json.loads((Úložisko_cesta/'micropython-bisect==3.3.3.json').read_text())
     assert hardvér_LOG['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Názov, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,SECOND_operand):\n return 가+SECOND_operand\n'}),
-            ('jkoros-space', {'space%d.py' % 수: 'VALUE=1\n' for 수 in range(4)}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .kalkulácia import plus\n', '검증꾸러미/kalkulácia.py': 'def plus(가,SECOND_operand):\n return 가+SECOND_operand\n'}),
+            ('jkoros-space', {'space%d.py' % číslo: 'VALUE=1\n' for číslo in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         údaje = test_koliesko(Názov, 파일들)
         (Úložisko_cesta/(Názov+'==1.0.archive')).write_bytes(údaje)
@@ -120,7 +120,7 @@ def Spustiť_2():
         Vykonať_príkaz('python -m pip list', 'micropython-bisect 3.3.3')
         Vykonať_príkaz('pip install micropython-bisect==3.3.3 --port '+str(číslo_portu), '이미 설치됨:')
         Vykonať_príkaz('pip install jkoros-fixture==1.0 --port '+str(číslo_portu), 'inštalovať_VALUE 완료: jkoros-fixture')
-        Vykonať_príkaz('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        Vykonať_príkaz('python -c \'from 검증꾸러미 import plus; print(plus(20,22))\'', '\n42\n')
         Vykonať_príkaz('pip install jkoros-syntax==1.0 --port '+str(číslo_portu), 'zväzok chyba:', 1)
         Vykonať_príkaz('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 chyba 보존")\'', '구문 chyba 보존')
         nahrať_Súbory('공간시험.py', (akcia_koreň/'시험/PYTHON/zväzok_priestor_názvov_test.py').read_bytes())

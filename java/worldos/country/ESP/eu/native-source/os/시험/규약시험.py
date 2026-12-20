@@ -43,7 +43,7 @@ def exekutatu_komando():
                 gailu.Komandoa('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 gailu.Komandoa('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 EMAITZA[종류] = gailu.LOG_marka.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX Fitxategia/공유 Posizioa/삭제 수명/helbide babestu_balio/UDP/표준 입력/기존 Java', flush=True)
+                print('PASS:', 종류, 'POSIX Fitxategia/공유 Posizioa/삭제 수명/helbide babestu_balio/UDP/표준 Sarrera/기존 Java', flush=True)
             finally:
                 gailu.Itxi()
         assert b'posix-udp' in RECEIVED_datuak and b'truncate' in RECEIVED_datuak and b'' in RECEIVED_datuak

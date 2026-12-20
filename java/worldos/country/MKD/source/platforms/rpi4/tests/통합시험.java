@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import Македонски.자바.*;
+import Македонски.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -47,7 +47,7 @@ public class 통합시험 {
                     소켓.getOutputStream().write(основен_текст);
                 } catch (IOException ГРЕШКА) { throw new UncheckedIOException(ГРЕШКА); }
             });
-            провери(통신.TAKE_VALUE(URI.create("http://127.0.0.1:" + сервер_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(Текст), "HTTP_TCP");
+            провери(комуникација.TAKE_VALUE(URI.create("http://127.0.0.1:" + сервер_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(Текст), "HTTP_TCP");
             одговори.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         провери(new ProcessBuilder("/bin/echo", "Процес_VALUE").start().waitFor() == 0, "PROCESS");
@@ -58,7 +58,7 @@ public class 통합시험 {
                 провери(фонт_VALUE.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea област_со_текст = new JTextArea(Текст);
                 област_со_текст.setFont(фонт_VALUE);
-                JFrame прозорец = 화면.прозорец("그래픽 потврди", област_со_текст, 800, 240);
+                JFrame прозорец = екра́н.прозорец("그래픽 потврди", област_со_текст, 800, 240);
                 BufferedImage цртеж_VALUE = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = цртеж_VALUE.createGraphics();
                 прозорец.paint(붓); 붓.dispose();

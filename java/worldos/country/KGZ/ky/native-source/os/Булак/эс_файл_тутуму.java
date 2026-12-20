@@ -90,9 +90,9 @@ public final class эс_файл_тутуму {
             if (ашыра_толтуруу_маани) { 문자단말.Жазуу("입력이 너무 깁니다. 원래 파일은 그대로입니다\n"); return; }
             int 수 = 0;
             while (수 < 64 && Аты[수] != 0) 수++;
-            int 결과 = сактагыч_маани(Аты, 수, түзөтүү_маани, түзөтүү_көлөм);
-            문자단말.Жазуу(결과 >= 0 ? "보존한 байт_маани 수: " : "보존 натыйжасыз_маани: ");
-            문자단말.수쓰기(결과); 문자단말.문자(10);
+            int натыйжа = сактагыч_маани(Аты, 수, түзөтүү_маани, түзөтүү_көлөм);
+            문자단말.Жазуу(натыйжа >= 0 ? "보존한 байт_маани 수: " : "보존 натыйжасыз_маани: ");
+            문자단말.수쓰기(натыйжа); 문자단말.문자(10);
         } else if (сап_ашыра_толтуруу || узундук_маани + 1 > 최대크기 - түзөтүү_көлөм) ашыра_толтуруу_маани = true;
         else {
             for (int 수 = 0; 수 < узундук_маани; 수++) түзөтүү_маани[түзөтүү_көлөм++] = 입력[수];
@@ -100,14 +100,14 @@ public final class эс_файл_тутуму {
         }
     }
 
-    static void 예제(String Файл, String Мазмун_маани) {
+    static void мисал(String Файл, String Мазмун_маани) {
         for (int 수 = 0; 수 < 64; 수++) Аты[수] = 수 < Файл.length() ? Файл.charAt(수) : 0;
         for (int 수 = 0; 수 < Мазмун_маани.length(); 수++) түзөтүү_маани[수] = Мазмун_маани.charAt(수);
         сактагыч_маани(Аты, Файл.length(), түзөтүү_маани, Мазмун_маани.length());
     }
 
     static void Даярдоо() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        мисал("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int топ_маани = түзмөк_маани.자바파일묶음(), Өлчөмү = түзмөк_маани.자바파일묶음크기();
         if (Өлчөмү < 8 || 실행관리.수(топ_маани) != 0x464a4b4a) { 문자단말.Жазуу("올바르지 않은 Java Файл топ_маани\n"); return; }
         int 개수 = 실행관리.수(топ_маани + 4);

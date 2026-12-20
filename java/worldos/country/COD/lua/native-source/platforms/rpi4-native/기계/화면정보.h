@@ -5,7 +5,7 @@
 uintptr_t 보드화면너비(void);
 uintptr_t 보드화면높이(void);
 /* 0: 숨김, 1: 화살표, 2: 좌상↔우하, 3: 우상↔좌하. */
-void 보드포인터(int 가로, int 세로, unsigned 모양);
+void 보드포인터(int 가로, int 세로, unsigned mubidi);
 /* 한 번에 32줄을 완성한 뒤, 달라진 화소만 실제 화면에 옮긴다. */
 void 보드그림준비(volatile uint32_t *자료, unsigned 폭, unsigned 길이, unsigned 줄간격);
 int 보드그림범위(int *가로, int *세로, int *폭, int *길이);

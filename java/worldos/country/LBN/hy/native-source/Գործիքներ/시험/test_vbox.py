@@ -17,37 +17,37 @@ class 가짜상자:
         self.가상기계들 = {}
         self.ձախողում_արժեք = None
 
-    def __call__(self, 인수):
-        인수 = list(map(str, 인수))
-        self.명령들.append(인수)
-        if self.ձախողում_արժեք == 인수[1] or (인수[0] == 'make' and self.ձախողում_արժեք == 'make'):
+    def __call__(self, արգումենտ):
+        արգումենտ = list(map(str, արգումենտ))
+        self.명령들.append(արգումենտ)
+        if self.ձախողում_արժեք == արգումենտ[1] or (արգումենտ[0] == 'make' and self.ձախողում_արժեք == 'make'):
             self.ձախողում_արժեք = None
             raise հանգույց_արժեք_6d2d8bf4.실행오류('시험용 ձախողում_արժեք')
-        if 인수[0] == 'make':
+        if արգումենտ[0] == 'make':
             Ճանապարհ = self.արմատ_արժեք / 'os/build/kernel.iso'
             Ճանապարհ.parent.mkdir(parents=True, exist_ok=True)
             Ճանապարհ.write_bytes(b'fake-iso-for-launcher-test')
             return 'build complete\n'
-        Գործողություն = 인수[1]
+        Գործողություն = արգումենտ[1]
         if Գործողություն == 'list':
             return '\n'.join('"{}" {{{}}}'.format(արժեք['name'], դասիչ) for դասիչ, արժեք in self.가상기계들.items())
         if Գործողություն == 'createvm':
-            դասիչ, Անուն = 인수[인수.index('--uuid') + 1], 인수[인수.index('--name') + 1]
+            դասիչ, Անուն = արգումենտ[արգումենտ.index('--uuid') + 1], արգումենտ[արգումենտ.index('--name') + 1]
             self.가상기계들[դասիչ] = {'UUID': դասիչ, 'name': Անուն, 'VMState': 'poweroff',
                 'CfgFile': str(self.արմատ_արժեք / '.vbox/machines' / Անուն / (Անուն + '.vbox')), 'owner': None}
             return ''
-        մեքենա = self.가상기계들[인수[2]]
+        մեքենա = self.가상기계들[արգումենտ[2]]
         if Գործողություն == 'showvminfo':
             return '\n'.join('{}={}'.format(json.dumps(Անուն), json.dumps(արժեք)) for Անուն, արժեք in մեքենա.items() if Անուն != 'owner')
         if Գործողություն == 'getextradata': return 'Value: ' + մեքենա['owner'] if մեքենա['owner'] else 'No value set!'
-        if Գործողություն == 'setextradata': մեքենա['owner'] = 인수[4]
+        if Գործողություն == 'setextradata': մեքենա['owner'] = արգումենտ[4]
         elif Գործողություն == 'storagectl': մեքենա['storagecontrollername0'] = 'JKOROS IDE'
-        elif Գործողություն == 'storageattach': մեքենա['JKOROS IDE-0-0'] = 인수[인수.index('--medium') + 1]
+        elif Գործողություն == 'storageattach': մեքենա['JKOROS IDE-0-0'] = արգումենտ[արգումենտ.index('--medium') + 1]
         elif Գործողություն == 'startvm': մեքենա['VMState'] = 'running'
         elif Գործողություն == 'controlvm':
-            assert 인수[3] == 'resume'
+            assert արգումենտ[3] == 'resume'
             մեքենա['VMState'] = 'running'
-        elif Գործողություն != 'modifyvm': raise AssertionError(인수)
+        elif Գործողություն != 'modifyvm': raise AssertionError(արգումենտ)
         return ''
 
 

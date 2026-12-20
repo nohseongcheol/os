@@ -23,16 +23,16 @@ def হ্যাশ_ফাইল(পথ_2):
 def 점검():
     for নাম in ('vendor/wolfssh', 'vendor/wolfssl', 'দূরবর্তী_মান/user_settings.h'):
         if (প্রকল্প_মূল / নাম).exists():
-            raise SystemExit('COSL 배포 বন্ধ_করুন_2: 이전 GPL দূরবর্তী_মান 구현이 উত্স_ট্রী 트리에 남아 있습니다: ' + নাম)
+            raise SystemExit('COSL বিতরণ বন্ধ_করুন_2: 이전 GPL দূরবর্তী_মান 구현이 উত্স_ট্রী 트리에 남아 있습니다: ' + নাম)
     ওয়্যার্ড_মান = (প্রকল্প_মূল / 'নেটওয়ার্ক_গাদা/ওয়্যার্ড_নেটওয়ার্ক.c').read_text()
     if 'BSD-2-Clause AND BSD-4-Clause' not in ওয়্যার্ড_মান or 'SPDX-License-Identifier: GPL' in ওয়্যার্ড_মান:
-        raise SystemExit('COSL 배포 বন্ধ_করুন_2: BSD GENET 구현·고지 যাচাই_করা 필요')
+        raise SystemExit('COSL বিতরণ বন্ধ_করুন_2: BSD GENET 구현·고지 যাচাই_করা 필요')
     for নাম in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
         if not (সংগ্রহস্থলের_মূল / নাম).is_file():
-            raise SystemExit('COSL 배포 고지 없음: ' + নাম)
+            raise SystemExit('COSL বিতরণ 고지 없음: ' + নাম)
     প্রতীক_মান = subprocess.check_output(['aarch64-linux-gnu-nm', str(প্রকল্প_মূল / 'build/kernel.elf')]).decode()
     if re.search(r'\b(?:wolfSSH_|wolfSSL_|wc_[A-Z])\w*', প্রতীক_মান):
-        raise SystemExit('COSL 배포 বন্ধ_করুন_2: 커널에 이전 GPL পাসওয়ার্ড_মান/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
+        raise SystemExit('COSL বিতরণ বন্ধ_করুন_2: 커널에 이전 GPL পাসওয়ার্ড_মান/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
     for নাম in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
         if not re.search(r'\b' + নাম + r'$', প্রতীক_মান, re.M):
             raise SystemExit('COSL 대체 구현 누락: ' + নাম)
@@ -53,8 +53,8 @@ def 점검():
 
 def 묶기():
     রিপোর্ট_মান = 점검()
-    배포 = প্রকল্প_মূল / 'dist'
-    배포.mkdir(exist_ok=True)
+    বিতরণ = প্রকল্প_মূল / 'dist'
+    বিতরণ.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='cosl-', dir=str(প্রকল্প_মূল / 'build')) as 임시:
         দল_মান = Path(임시) / 'jkoros-native-relink'
         দল_মান.mkdir()
@@ -129,13 +129,13 @@ This is a relink kit for one device image. Objects contain the same embedded dev
 key as that image. Keep personal development images and build/remote credentials
 out of public source uploads; provision appropriate images for recipients.
 ''')
-        লক্ষ্য = 배포 / 'jkoros-native-relink.tar.gz'
+        লক্ষ্য = বিতরণ / 'jkoros-native-relink.tar.gz'
         임시압축 = Path(임시) / লক্ষ্য.name
         with tarfile.open(str(임시압축), 'w:gz') as সংগ্রহ_করা_মান:
             সংগ্রহ_করা_মান.add(str(দল_মান), arcname=দল_মান.name)
         임시압축.replace(লক্ষ্য)
     রিপোর্ট_মান['relink_archive_sha256'] = হ্যাশ_ফাইল(লক্ষ্য)
-    (배포 / 'cosl-distribution.json').write_text(json.dumps(রিপোর্ট_মান, ensure_ascii=False, indent=2) + '\n')
+    (বিতরণ / 'cosl-distribution.json').write_text(json.dumps(রিপোর্ট_মান, ensure_ascii=False, indent=2) + '\n')
     return লক্ষ্য
 
 

@@ -4,16 +4,16 @@
 
 ## 1. 현재 제공하는 isomero
 
-패키지는 `Ikinyarwanda.자바`, sisitemu_ngengamikorere 안의 JAR 경로는 `/opt/jkoros/lib/한국어자바.jar`다. **도우미 icyiciro_agaciro_55654bf1 5개, 공개 kitayega_agaciro uburyo_agaciro 22개, 별도 GUI 프로그램인 imbuga_y_akazi 1개**가 있다. JAR는 Java 11 이상을 대상으로 빌드하며 현재 ARM64 배포판에는 OpenJDK 25가 포함돼 있다.
+패키지는 `Ikinyarwanda.Java`, sisitemu_ngengamikorere 안의 JAR 경로는 `/opt/jkoros/lib/한국어자바.jar`다. **도우미 icyiciro_agaciro_55654bf1 5개, 공개 kitayega_agaciro uburyo_agaciro 22개, 별도 GUI 프로그램인 imbuga_y_akazi 1개**가 있다. JAR는 Java 11 이상을 대상으로 빌드하며 현재 ARM64 배포판에는 OpenJDK 25가 포함돼 있다.
 
 | icyiciro_agaciro_55654bf1 | uburyo_agaciro 수 | 기능 | Inkomoko |
 |---|---:|---|---|
-| `Idosiye` | 9 | UTF-8 텍스트·bayiti_agaciro Idosiye, ububiko_agaciro_e5561a2b, icyinjizwa_Urutonde | [Idosiye.java](Inkomoko/Ikinyarwanda/자바/Idosiye.java) |
-| `문자` | 5 | UTF-8 변환, NFC kuboneza_agaciro, 코드 포인트, igicenteruro_agaciro 경계 | [문자.java](Inkomoko/Ikinyarwanda/자바/문자.java) |
-| `통신` | 2 | HTTP(S) GET, TCP Guhuza | [통신.java](Inkomoko/Ikinyarwanda/자바/통신.java) |
-| `작업` | 4 | 스레드 gukora_ibwiriza·대기, 고정 Ingano 작업 porogaramu_umukozi | [작업.java](Inkomoko/Ikinyarwanda/자바/작업.java) |
-| `화면` | 2 | Swing 이벤트 Inzira_agaciro_icyinjizwa 가닥에 작업 예약, idirishya 생성 | [화면.java](Inkomoko/Ikinyarwanda/자바/화면.java) |
-| `imbuga_y_akazi` | icyinjizwa_inota `main` | Java Inkomoko guhindura_agaciro·Store_agaciro·gusohora_inkomoko·gukora_ibwiriza | [imbuga_y_akazi.java](Inkomoko/Ikinyarwanda/자바/imbuga_y_akazi.java) |
+| `Idosiye` | 9 | UTF-8 텍스트·bayiti_agaciro Idosiye, ububiko_agaciro_e5561a2b, icyinjizwa_Urutonde | [Idosiye.java](Inkomoko/Ikinyarwanda/Java/Idosiye.java) |
+| `문자` | 5 | UTF-8 변환, NFC kuboneza_agaciro, 코드 포인트, igicenteruro_agaciro 경계 | [문자.java](Inkomoko/Ikinyarwanda/Java/문자.java) |
+| `Itumanaho` | 2 | HTTP(S) GET, TCP Guhuza | [Itumanaho.java](Inkomoko/Ikinyarwanda/Java/Itumanaho.java) |
+| `작업` | 4 | 스레드 gukora_ibwiriza·대기, 고정 Ingano 작업 porogaramu_umukozi | [작업.java](Inkomoko/Ikinyarwanda/Java/작업.java) |
+| `Ikirahuri` | 2 | Swing 이벤트 Inzira_agaciro_icyinjizwa 가닥에 작업 예약, idirishya 생성 | [Ikirahuri.java](Inkomoko/Ikinyarwanda/Java/Ikirahuri.java) |
+| `imbuga_y_akazi` | icyinjizwa_inota `main` | Java Inkomoko guhindura_agaciro·Store_agaciro·gusohora_inkomoko·gukora_ibwiriza | [imbuga_y_akazi.java](Inkomoko/Ikinyarwanda/Java/imbuga_y_akazi.java) |
 
 표준 JDK 전체를 한국어로 번역한 라이브러리는 아니다. Java 키워드와 `String`, `Path`, `Socket`, `JFrame`, `IOException` 같은 표준 ubwoko_bw_amakurushingiro·예외를 함께 사용한다. 이 도우미에 없는 기능은 OpenJDK의 표준 API 또는 별도 라이브러리로 구현한다. 예를 들어 HTTP POST, UDP, Swing buto·메뉴에는 각각 표준 Java API를 사용한다.
 
@@ -22,7 +22,7 @@
 게스트 운영체제의 작업 폴더에서 `사용예.java`를 작성한다.
 
 ```java
-import Ikinyarwanda.자바.*;
+import Ikinyarwanda.Java.*;
 import java.nio.file.Path;
 
 public class 사용예 {
@@ -51,15 +51,15 @@ gucumbikira 저장소에서는 다음처럼 gusohora_sisitemu·실행한다. guc
 ```sh
 cd /home/user/jkoros/한국어자바
 make
-javac -encoding UTF-8 -cp build/한국어자바.jar 예제/인사.java
-java -cp build/한국어자바.jar:예제 인사
+javac -encoding UTF-8 -cp build/한국어자바.jar Urugero/인사.java
+java -cp build/한국어자바.jar:Urugero 인사
 ```
 
 ## 3. 전체 도우미 API
 
-아래 메서드는 모두 `public static`이며, 객체를 만들지 않고 `Idosiye.읽기(...)`처럼 호출한다. 표의 이름은 nyakuri_amakurushingiro inkomoko_igiti 및 JAR의 `javap -public` 결과와 대조했다. 선언된 검사 예외 외에도 잘못된 인수 등에 대한 표준 Java gukora_ibwiriza 시 예외가 발생할 수 있다.
+Hasi 메서드는 모두 `public static`이며, 객체를 만들지 않고 `Idosiye.읽기(...)`처럼 호출한다. 표의 이름은 nyakuri_amakurushingiro inkomoko_igiti 및 JAR의 `javap -public` 결과와 대조했다. 선언된 검사 예외 외에도 잘못된 인수 등에 대한 표준 Java gukora_ibwiriza 시 예외가 발생할 수 있다.
 
-### Idosiye: `Ikinyarwanda.자바.Idosiye`
+### Idosiye: `Ikinyarwanda.Java.Idosiye`
 
 `Path`는 `java.nio.file.Path`, `List`는 `java.util.List`다.
 
@@ -73,11 +73,11 @@ java -cp build/한국어자바.jar:예제 인사
 | `kurema_ububiko(Path Inzira)` | `Path` | 필요한 상위 폴더까지 생성 |
 | `있는가(Path Inzira)` | `boolean` | 존재 여부 gusuzuma. 확인할 수 없는 경우도 `false`일 수 있음 |
 | `지우기(Path Inzira)` | `boolean` | 삭제했으면 `true`, 없으면 `false`. 폴더의 재귀 삭제는 아님 |
-| `icyinjizwa_Urutonde(Path Inzira)` | `List<Path>` | 바로 아래 항목을 Inzira gutondeka_agaciro 순서로 반환. 재귀 탐색은 아님 |
+| `icyinjizwa_Urutonde(Path Inzira)` | `List<Path>` | 바로 Hasi 항목을 Inzira gutondeka_agaciro 순서로 반환. 재귀 탐색은 아님 |
 
-`Inzira`, `있는가`를 제외한 위 메서드는 `IOException`을 선언한다. `kwandika`와 `kwandika_bayiti_agaciro`는 상위 폴더를 자동으로 만들거나 내용을 이어 쓰지 않는다. 필요한 폴더는 먼저 생성한다. 큰 파일은 전체 내용을 메모리에 담는 대신 표준 Java 스트림·umurongo_agaciro API를 사용하는 방식으로 작성할 수 있다.
+`Inzira`, `있는가`를 제외한 Hejuru 메서드는 `IOException`을 선언한다. `kwandika`와 `kwandika_bayiti_agaciro`는 상위 폴더를 자동으로 만들거나 내용을 이어 쓰지 않는다. 필요한 폴더는 먼저 생성한다. 큰 파일은 전체 내용을 메모리에 담는 대신 표준 Java 스트림·umurongo_agaciro API를 사용하는 방식으로 작성할 수 있다.
 
-### 문자: `Ikinyarwanda.자바.문자`
+### 문자: `Ikinyarwanda.Java.문자`
 
 | uburyo_agaciro | 반환형 | Igikorwa·icyangombwa |
 |---|---|---|
@@ -89,7 +89,7 @@ java -cp build/한국어자바.jar:예제 인사
 
 `낱말`은 공백·문장부호 구간도 반환한다. 자연어 형태소 분석기나 공백을 제거한 Ijambo_agaciro icyinjizwa_Urutonde API는 아니다. `kuboneza_agaciro`는 입력기나 Gusemura_inkomoko 기능이 아니다. 코드 포인트 수 역시 사람이 보는 inyuguti_agaciro 수와 항상 같지는 않다. 여러 코드 포인트로 이루어진 결합 문자·가족 이모지 등을 구분해야 한다.
 
-### 통신: `Ikinyarwanda.자바.통신`
+### Itumanaho: `Ikinyarwanda.Java.Itumanaho`
 
 | uburyo_agaciro | 반환형 | Igikorwa·icyangombwa |
 |---|---|---|
@@ -101,68 +101,68 @@ java -cp build/한국어자바.jar:예제 인사
 `연결하기`는 `IOException`을 선언한다. 연결된 소켓은 호출자가 `close()` 또는 try-with-resources로 닫아야 한다. 제한밀리초의 0은 제한 없음이며, kwandika 전체의 마감 시간을 보장하는 옵션은 아니다.
 
 ```java
-var gusubiza = 통신.가져오기(
+var gusubiza = Itumanaho.가져오기(
     java.net.URI.create("http://127.0.0.1:8000/"),
     java.time.Duration.ofSeconds(5));
 System.out.println(gusubiza.statusCode());
 System.out.println(gusubiza.body());
 ```
 
-위 조각은 uburyo_agaciro 안에서 실행하며 별도로 해당 주소의 서버를 실행해야 한다. Java 예외 처리가 필요하다.
+Hejuru 조각은 uburyo_agaciro 안에서 실행하며 별도로 해당 주소의 서버를 실행해야 한다. Java 예외 처리가 필요하다.
 
-### 작업: `Ikinyarwanda.자바.작업`
+### 작업: `Ikinyarwanda.Java.작업`
 
 | uburyo_agaciro | 반환형 | Igikorwa·icyangombwa |
 |---|---|---|
 | `ihuriro(String Izina, Runnable Igikorwa)` | `Thread` | 이름을 지정한 스레드를 만들고 즉시 ihuriro |
 | `기다리기(Thread mugenaporogaramu_agaciro)` | `void` | 해당 스레드가 종료할 때까지 `join()` |
-| `쉬기(long 밀리초)` | `void` | 호출한 스레드를 지정 시간 동안 `sleep()` |
+| `쉬기(long milisegonda)` | `void` | 호출한 스레드를 지정 igihe 동안 `sleep()` |
 | `작업대(int 가닥수)` | `ExecutorService` | 고정 Ingano 작업 porogaramu_umukozi 생성. 가닥수는 양수 |
 
 `기다리기`, `쉬기`는 `InterruptedException`을 선언한다. 작업 실행기는 사용 후 `shutdown()`으로 종료하고 필요하면 `awaitTermination(...)`으로 완료를 기다린다. Swing 이벤트 Inzira_agaciro_icyinjizwa 가닥에서 긴 작업이나 `기다리기`를 실행하면 화면이 멈출 수 있다.
 
-### 화면: `Ikinyarwanda.자바.화면`
+### Ikirahuri: `Ikinyarwanda.Java.Ikirahuri`
 
 | uburyo_agaciro | 반환형 | Igikorwa·icyangombwa |
 |---|---|---|
 | `나중에(Runnable Igikorwa)` | `void` | Swing 이벤트 Inzira_agaciro_icyinjizwa 가닥에 실행을 예약하고 반환 |
-| `idirishya(String idirishya_Umutwe, JComponent Ibirimo_agaciro, int 너비, int 높이)` | `JFrame` | Ibirimo_agaciro·크기를 지정한 창을 생성해 kugaragaza_agaciro |
+| `idirishya(String idirishya_Umutwe, JComponent Ibirimo_agaciro, int Akarambararo, int uburebure)` | `JFrame` | Ibirimo_agaciro·크기를 지정한 창을 생성해 kugaragaza_agaciro |
 
 `idirishya`을 Swing 이벤트 Inzira_agaciro_icyinjizwa mugenaporogaramu_agaciro 밖에서 부르면 `IllegalStateException`이 발생한다. 그래픽 세션도 필요하다. QEMU에서는 VNC 데스크톱의 터미널에서 실행한다.
 
 ```java
-화면.나중에(() -> 화면.idirishya(
-    "Ikinyarwanda 화면", new javax.swing.JLabel("안녕하세요"), 500, 180));
+Ikirahuri.나중에(() -> Ikirahuri.idirishya(
+    "Ikinyarwanda Ikirahuri", new javax.swing.JLabel("안녕하세요"), 500, 180));
 ```
 
-반환된 `JFrame`에 표준 Swing API를 추가로 사용할 수 있다. 창의 Gufunga 동작은 `DISPOSE_ON_CLOSE`다. `화면.나중에`가 반환됐다고 idirishya 생성이 이미 끝난 것은 아니다.
+반환된 `JFrame`에 표준 Swing API를 추가로 사용할 수 있다. 창의 Gufunga 동작은 `DISPOSE_ON_CLOSE`다. `Ikirahuri.나중에`가 반환됐다고 idirishya 생성이 이미 끝난 것은 아니다.
 
 ### imbuga_y_akazi: guhindura_agaciro·gusohora_inkomoko GUI
 
 ```sh
-java -cp /opt/jkoros/lib/한국어자바.jar Ikinyarwanda.자바.imbuga_y_akazi
+java -cp /opt/jkoros/lib/한국어자바.jar Ikinyarwanda.Java.imbuga_y_akazi
 ```
 
-`~/workspace`의 원문을 Gufungura·저장하고, `javac`로 컴파일해 `java`로 실행한다. gukora_ibwiriza Idosiye 만들기는 `jclassc --target openjdk` 경로를 사용한다. 작업마당은 개발용 프로그램이며 별도의 Idosiye·문자 API 클래스가 아니다. 생성하는 gukora_ibwiriza Idosiye 방식은 [컴파일러 설명](../compiler/OpenJDK-실행파일.md)을 따른다.
+`~/workspace`의 원문을 Gufungura·저장하고, `javac`로 컴파일해 `java`로 실행한다. gukora_ibwiriza Idosiye 만들기는 `jclassc --target openjdk` 경로를 사용한다. 작업마당은 개발용 프로그램이며 별도의 Idosiye·문자 API 클래스가 아니다. 생성하는 gukora_ibwiriza Idosiye 방식은 [컴파일러 Isobanuramiterere](../compiler/OpenJDK-실행파일.md)을 따른다.
 
 ## 4. Python과 C++에서 사용할 수 있는가?
 
 | uburyo_uburyo | 현재 포함 imimerere_agaciro | 호출 가능 kiripu |
 |---|---|---|
-| Java → Ikinyarwanda JAR | agaciro_gasanzweho 포함 | 위 22개 메서드와 imbuga_y_akazi |
-| Python → `java` ishami_agaciro_b642f4b4 프로세스 | Python·Java agaciro_gasanzweho 포함 | 작은 Java 진입점을 통해 호출하고 표준 출력·Idosiye 등으로 결과 koherereza_agaciro |
+| Java → Ikinyarwanda JAR | agaciro_gasanzweho 포함 | Hejuru 22개 메서드와 imbuga_y_akazi |
+| Python → `java` ishami_agaciro_b642f4b4 프로세스 | Python·Java agaciro_gasanzweho 포함 | 작은 Java 진입점을 통해 호출하고 표준 출력·Idosiye 등으로 Igisubizo koherereza_agaciro |
 | Python → JPype → JVM | JPype는 agaciro_gasanzweho 배포에 없음 | 별도 kwinjiza_agaciro 후 Java icyiciro_agaciro_55654bf1·uburyo_agaciro 호출 가능. 이 배포판의 ARM64/musl/Python 3.14 조합은 추가 kwemeza 필요 |
 | C++ → JNI → JVM | `g++`, JNI 헤더, `libjvm.so` 포함 | JVM을 생성하고 Ikinyarwanda icyiciro_agaciro_55654bf1·메서드를 직접 호출할 수 있음 |
 | Python용 독립 Ikinyarwanda isomero | 현재 agaciro_gasanzweho 제공 없음 | 필요하면 Python 표준 라이브러리를 감싸는 Ikinyarwanda 모듈을 별도로 작성 |
-| C/C++용 독립 Ikinyarwanda isomero | 자체 x86 `posix-kor`와 자체 ARM64 커널용 초기 RAM Idosiye 연결이 별도로 존재 | 둘 다 이 Linux/OpenJDK 실행판의 libc 라이브러리는 아님 |
+| C/C++용 독립 Ikinyarwanda isomero | 자체 x86 `posix-kor`와 자체 ARM64 커널용 초기 RAM Idosiye 연결이 별도로 존재 | kabiri 다 이 Linux/OpenJDK 실행판의 libc 라이브러리는 아님 |
 
 Python의 일반 `import`나 `ctypes.CDLL`로 JAR를 바로 읽을 수는 없다. C++의 `#include`나 일반 네이티브 링커만으로 Java 메서드를 연결할 수도 없다. JVM 프로세스 또는 JVM Guhuza 계층을 거쳐야 한다.
 
 ### Python: 추가 패키지 없이 호출
 
-gukora_ibwiriza 가능한 예제 원문은 [문자명령.java](예제/다른언어/문자명령.java), [파이썬호출.py](예제/다른언어/파이썬호출.py)다. Python이 Java 진입점을 실행하고 `문자.코드포인트수`의 umubare_wuzuye 결과를 받는다. 인수 목록을 사용하며 insomamabwiriza Icyo_wifuza 문자열을 조립하지 않는다. `subprocess.run`의 프로세스 gukora_ibwiriza·gusohoka_porogaramu 코드·출력 Inzira_agaciro_icyinjizwa 방식은 [Python 공식 문서](https://docs.python.org/3/library/subprocess.html)를 따른다.
+gukora_ibwiriza 가능한 Urugero 원문은 [문자명령.java](Urugero/다른언어/문자명령.java), [파이썬호출.py](Urugero/다른언어/파이썬호출.py)다. Python이 Java 진입점을 실행하고 `문자.코드포인트수`의 umubare_wuzuye 결과를 받는다. 인수 목록을 사용하며 insomamabwiriza Icyo_wifuza 문자열을 조립하지 않는다. `subprocess.run`의 프로세스 gukora_ibwiriza·gusohoka_porogaramu 코드·출력 Inzira_agaciro_icyinjizwa 방식은 [Python 공식 문서](https://docs.python.org/3/library/subprocess.html)를 따른다.
 
-두 예제 파일을 게스트의 같은 폴더에 복사한 Ikibanza_agaciro 그 폴더에서 실행한다. 예제 Idosiye 자체는 agaciro_gasanzweho 시스템 이미지에 자동 설치돼 있지 않다.
+두 Urugero 파일을 게스트의 같은 폴더에 복사한 Ikibanza_agaciro 그 폴더에서 실행한다. Urugero Idosiye 자체는 agaciro_gasanzweho 시스템 이미지에 자동 설치돼 있지 않다.
 
 ```sh
 mkdir -p classes
@@ -170,13 +170,13 @@ javac -encoding UTF-8 -cp /opt/jkoros/lib/한국어자바.jar -d classes 문자�
 python3 파이썬호출.py --text '한글 😀'
 ```
 
-출력: `Python → Ikinyarwanda.자바.문자.코드포인트수: 4`
+출력: `Python → Ikinyarwanda.Java.문자.코드포인트수: 4`
 
-이 예제의 Python FUNCTION_agaciro `코드포인트수`는 이번 문서의 Guhuza 예제이며 기존에 설치된 Python 라이브러리는 아니다. 현재 예제는 호출할 때마다 JVM 프로세스를 시작한다. Java ikintu_agaciro_2ed200e9 자체를 Python으로 가져오는 방식은 아니며, 다른 메서드를 사용하려면 진입점의 인수·결과 형식을 확장한다.
+이 예제의 Python FUNCTION_agaciro `코드포인트수`는 이번 문서의 Guhuza 예제이며 기존에 설치된 Python 라이브러리는 아니다. 현재 예제는 호출할 때마다 JVM 프로세스를 시작한다. Java ikintu_agaciro_2ed200e9 자체를 Python으로 가져오는 방식은 아니며, 다른 메서드를 사용하려면 진입점의 인수·Igisubizo 형식을 확장한다.
 
 ### Python: JPype로 같은 프로세스에서 호출
 
-JPype를 별도 설치한 환경에서는 다음 형태로 연결할 수 있다. **아래는 ihitamo_agaciro 가능한 Guhuza 방법이며, 현재 배포판에 JPype가 설치돼 있거나 gukora_ibwiriza 검증됐다는 뜻은 아니다.** JVM 시작과 `JClass`를 통한 icyiciro_agaciro_55654bf1 접근은 [JPype 공식 설명](https://jpype.readthedocs.io/en/latest/userguide.html)을 참고한다.
+JPype를 별도 설치한 환경에서는 다음 형태로 연결할 수 있다. **아래는 ihitamo_agaciro 가능한 Guhuza 방법이며, 현재 배포판에 JPype가 설치돼 있거나 gukora_ibwiriza 검증됐다는 뜻은 아니다.** JVM 시작과 `JClass`를 통한 icyiciro_agaciro_55654bf1 접근은 [JPype 공식 Isobanuramiterere](https://jpype.readthedocs.io/en/latest/userguide.html)을 참고한다.
 
 ```python
 import jpype
@@ -185,7 +185,7 @@ jpype.startJVM(
     "/usr/lib/jvm/java-25-openjdk/lib/server/libjvm.so",
     classpath=["/opt/jkoros/lib/한국어자바.jar"])
 try:
-    문자 = jpype.JClass("Ikinyarwanda.자바.문자")
+    문자 = jpype.JClass("Ikinyarwanda.Java.문자")
     print(문자.코드포인트수(jpype.JString("한글 😀")))
 finally:
     jpype.shutdownJVM()
@@ -195,10 +195,10 @@ Python·JVM·Guhuza 모듈의 CPU 아키텍처가 맞아야 한다. 이 실행�
 
 ### C++: JNI로 직접 호출
 
-[자바호출.cpp](예제/다른언어/자바호출.cpp)는 nyakuri_amakurushingiro gukora_ibwiriza 가능한 예제다. JVM을 작업 스레드에서 생성하고 다음 메서드를 찾는다.
+[자바호출.cpp](Urugero/다른언어/자바호출.cpp)는 nyakuri_amakurushingiro gukora_ibwiriza 가능한 예제다. JVM을 작업 스레드에서 생성하고 다음 메서드를 찾는다.
 
 ```cpp
-jclass type = env->FindClass("Ikinyarwanda/자바/문자");
+jclass type = env->FindClass("Ikinyarwanda/Java/문자");
 jmethodID method = env->GetStaticMethodID(
     type, "코드포인트수", "(Ljava/lang/String;)I");
 ```
@@ -215,7 +215,7 @@ g++ -std=c++11 -Wall -Wextra -pthread \
 ./자바호출 /opt/jkoros/lib/한국어자바.jar
 ```
 
-출력: `C++ → Ikinyarwanda.자바.문자.코드포인트수: 4`
+출력: `C++ → Ikinyarwanda.Java.문자.코드포인트수: 4`
 
 예제는 `한글 😀`을 UTF-16으로 만들어 `NewString`에 전달한다. `NewStringUTF`가 받는 modified UTF-8은 일반 UTF-8과 차이가 있으므로, 일반 UTF-8 이모지 바이트를 그대로 넘기는 예제로 작성하지 않았다. [JNI igicenteruro_agaciro imiterere_agaciro](https://docs.oracle.com/en/java/javase/25/docs/specs/jni/types.html#modified-utf-8-strings)
 
@@ -233,9 +233,9 @@ g++ -std=c++11 -Wall -Wextra -pthread \
 
 패키지 포함 여부는 [배포 패키지 icyinjizwa_Urutonde](../platforms/rpi4/dist/packages.lock.json) 및 gusohora_sisitemu 루트의 nyakuri_amakurushingiro 파일로 확인했다. JNI 헤더는 JDK의 `include/jni.h`, `include/linux/jni_md.h`, JVM 라이브러리는 `lib/server/libjvm.so`에 있다. 사용자가 이후 별도로 설치한 패키지는 이 agaciro_gasanzweho 배포 목록과 다를 수 있다.
 
-이번에 **gucumbikira x86_64/OpenJDK 11에서** Python ishami_agaciro_b642f4b4 프로세스 호출과 C++ JNI 직접 호출을 gusohora_inkomoko·실행해 각각 결과 4를 확인했다. JAR 공개 메서드도 소스와 대조했다. Python Guhuza 예제는 추가 패키지를 설치하지 않는다.
+이번에 **gucumbikira x86_64/OpenJDK 11에서** Python ishami_agaciro_b642f4b4 프로세스 호출과 C++ JNI 직접 호출을 gusohora_inkomoko·실행해 각각 Igisubizo 4를 확인했다. JAR 공개 메서드도 소스와 대조했다. Python Guhuza 예제는 추가 패키지를 설치하지 않는다.
 
-문서의 Java 사용 예제도 gusohora_inkomoko·실행했고, 22개 메서드의 문서 포함 여부와 로컬 문서 링크를 확인했다. [예제 kwemeza kubika_umurongo](build/다른언어/iyemeza_raporo.json)
+문서의 Java 사용 예제도 gusohora_inkomoko·실행했고, 22개 메서드의 문서 포함 여부와 로컬 문서 링크를 확인했다. [Urugero kwemeza kubika_umurongo](build/다른언어/iyemeza_raporo.json)
 
 기존 ARM64 QEMU에서는 Java의 Idosiye·inikode_agaciro·스레드·HTTP 및 Swing 시험 결과가 있다. 이번 Python/C++ Guhuza 예제의 **ARM64 게스트 실행과 JPype 설치는 별도 검증하지 않았다.** 이미지와 gukora_ibwiriza 중인 ukoresha 환경은 이 문서 작업에서 변경하지 않았다. [기존 sisitemu_ngengamikorere kwemeza kubika_umurongo](../platforms/rpi4/VERIFICATION.md)
 
@@ -246,9 +246,9 @@ cd /home/user/jkoros/한국어자바
 make
 mkdir -p build/다른언어
 javac -encoding UTF-8 --release 11 -cp build/한국어자바.jar \
-  -d build/다른언어 예제/다른언어/문자명령.java
-python3 예제/다른언어/파이썬호출.py \
+  -d build/다른언어 Urugero/다른언어/문자명령.java
+python3 Urugero/다른언어/파이썬호출.py \
   --jar build/한국어자바.jar --classes build/다른언어
 ```
 
-gucumbikira C++ 예제는 위 JNI gusohora_inkomoko 명령의 JDK 경로를 **gucumbikira JDK Inzira**로 바꾸고, Inkomoko `예제/다른언어/자바호출.cpp`와 JAR `build/한국어자바.jar`를 지정한다. ARM64 게스트 JDK의 헤더·isomero 경로를 gucumbikira x86_64 링크 명령에 섞지 않는다.
+gucumbikira C++ 예제는 Hejuru JNI gusohora_inkomoko 명령의 JDK 경로를 **gucumbikira JDK Inzira**로 바꾸고, Inkomoko `Urugero/다른언어/자바호출.cpp`와 JAR `build/한국어자바.jar`를 지정한다. ARM64 게스트 JDK의 헤더·isomero 경로를 gucumbikira x86_64 링크 명령에 섞지 않는다.

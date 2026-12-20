@@ -1,8 +1,8 @@
-"""Asli 커널의 Fail·통신·화면 호출과 Melayu pengecualian. 표준 이름은 이 연결부에서만 쓴다."""
+"""Asli 커널의 Fail·komunikasi·skrin 호출과 Melayu pengecualian. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as sistem_pengendalian
 import sys as masa_jalan_bahasa_biasa
 
-def 출력(*VALUE, pemisah=" ", 끝="\n", **기존인수):
+def output(*VALUE, pemisah=" ", 끝="\n", **기존인수):
     # 기존 print의 sep/end 인수도 연결부에서 호환한다.
     if "sep" not in 기존인수: 기존인수["sep"] = pemisah
     if "end" not in 기존인수: 기존인수["end"] = 끝
@@ -13,14 +13,14 @@ integer = int
 다시시도오류 = 11
 
 class sistem_ralat(OSError):
-    def __init__(자신, INDEX, 설명="sistem_pengendalian 작업에 실패했습니다."):
-        super().__init__(INDEX, 설명)
+    def __init__(자신, INDEX, Keterangan="sistem_pengendalian 작업에 실패했습니다."):
+        super().__init__(INDEX, Keterangan)
         자신.INDEX = INDEX
-        자신.설명 = 설명
+        자신.Keterangan = Keterangan
 
-def 운영호출(fungsi_VALUE, *인수):
+def 운영호출(fungsi_VALUE, *Argumen):
     try:
-        return fungsi_VALUE(*인수)
+        return fungsi_VALUE(*Argumen)
     except OSError as RALAT:
         INDEX = RALAT.args[0] if RALAT.args else 0
         raise sistem_ralat(INDEX)
@@ -55,8 +55,8 @@ def 전문받기(peserta):
 def Tutup_rangkaian(peserta):
     return 운영호출(sistem_pengendalian.udp_close, peserta)
 
-def Lukis_segi_empat_tepat(*인수):
-    return 운영호출(sistem_pengendalian.rect, *인수)
+def Lukis_segi_empat_tepat(*Argumen):
+    return 운영호출(sistem_pengendalian.rect, *Argumen)
 
 def 화면크기():
     return 운영호출(sistem_pengendalian.screen_size)
@@ -64,4 +64,4 @@ def 화면크기():
 def 그림기다리기():
     return 운영호출(sistem_pengendalian.wait_key)
 
-밀리초 = sistem_pengendalian.ticks_ms
+milisaat = sistem_pengendalian.ticks_ms

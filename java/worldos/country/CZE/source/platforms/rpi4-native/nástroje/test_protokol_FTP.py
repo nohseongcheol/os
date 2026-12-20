@@ -84,7 +84,7 @@ def Spustit_2():
             text = prostředí('./인사.jar 세상')
             assert 'JAR Provést_příkaz: 세상' in text and 'exit 0' in text, text
             ověření_Zpráva['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <Soubor_ABI.h>\nstruct data { int číslo; double 비율; };\nint SUMA_HODNOTA(int n) { return n ? n + SUMA_HODNOTA(n-1) : 0; }\nint main(void) { struct data HODNOTA = {SUMA_HODNOTA(10), 1.25}; if (HODNOTA.číslo != 55 || HODNOTA.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = otevřít_Soubor("cc.txt", pro_čtení_i_zápis | 없으면만들기 | stříhat_Obsah, 0600); if (문서 < 0) return 1; zápis_Soubor_data(문서, 인사, sizeof(인사)-1); Zavřít_Soubor(문서); zápis_Soubor_data(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <Soubor_ABI.h>\nstruct data { int číslo; double 비율; };\nint SUMA_HODNOTA(int n) { return n ? n + SUMA_HODNOTA(n-1) : 0; }\nint main(void) { struct data HODNOTA = {SUMA_HODNOTA(10), 1.25}; if (HODNOTA.číslo != 55 || HODNOTA.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int Dokumentace = otevřít_Soubor("cc.txt", pro_čtení_i_zápis | 없으면만들기 | stříhat_Obsah, 0600); if (Dokumentace < 0) return 1; zápis_Soubor_data(Dokumentace, 인사, sizeof(인사)-1); Zavřít_Soubor(Dokumentace); zápis_Soubor_data(1, 인사, sizeof(인사)-1); return 0; }\n'
             přenos_souborů_kontakt.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             text = prostředí('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in text and 'exit 0' in text, text
             text = prostředí('run 한글.elf'); assert 'CC NATIVE PASS' in text and 'exit 0' in text, text

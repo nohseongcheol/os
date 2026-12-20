@@ -2,7 +2,7 @@
 #define ursprunglig_användare_ring_huvud
 #include <stdint.h>
 #include <stddef.h>
-// JKOROS ABI v1: x8=호출 INDEX, x0..x5=argument, x0=RESULTAT/음수 fel. Linux ABI 아님.
+// JKOROS ABI v1: x8=호출 INDEX, x0..x5=argument, x0=RESULTAT/Negativ fel. Linux ABI 아님.
 static inline intptr_t 사용자호출(uintptr_t INDEX, uintptr_t 가, uintptr_t SEKUND_operand, uintptr_t 다,
                                 uintptr_t 라, uintptr_t 마, uintptr_t 바) {
     register uintptr_t register_noll __asm__("x0") = 가;

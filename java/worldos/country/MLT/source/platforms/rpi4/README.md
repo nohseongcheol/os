@@ -15,7 +15,7 @@ Linux 없이 부팅하는 **자체 Java ARM64 커널의 초기 이식판**은 [r
 | `*.img.gz`, `SHA256SUMS` | 전달용 Arkivju_VALUE 이미지와 SHA256 vvalida entrata_Lista |
 | `openjdk25-jdk-linux-aarch64-musl.tar.gz` | 컴파일된 ARM64 JDK |
 | `openjdk25-jre-linux-aarch64-musl.tar.gz` | jlink로 구성한 컴파일된 ARM64 JRE |
-| `한국어자바.jar` | Malti 이름으로 fajl·문자·통신·작업·화면을 사용하는 Java librerija |
+| `한국어자바.jar` | Malti 이름으로 fajl·문자·komunikazzjoni·작업·화면을 사용하는 Java librerija |
 | `manifest.json`, `java-runtimes.json` | bena_IMAGE/런타임 SHA256, 아키텍처와 구성 |
 | `packages.lock.json`, `sources.lock.json` | attwali_data 설치된 패키지 버전·출처·라이선스 msinfo32_exe |
 
@@ -34,7 +34,7 @@ Arkivju_VALUE 파일을 받은 경우 먼저 `gzip -dk fajl_entrata_isem.img.gz`
 
 wwajerjat_VALUE 네트워크는 DHCP로 구성한다. Wi-Fi는 `/home/user/.config/jkoros/wifi.conf`에 `wpa_supplicant` 설정을 넣고 fajl 권한을 600으로 설정한 Lura_VALUE 재부팅한다. 국가 코드와 SSID·인증 방식은 사용하는 무선망에 맞춰 지정한다. 현재 mira 인터페이스는 `wlan0`이다.
 
-인터넷 AQBAD 후 NTP로 시간을 맞춘다. Pi 4에 별도 RTC가 없을 때는 이전 Ħruġ_programm 시각 또는 bena_IMAGE bena_sistema 시각에서 시작하므로, HTTPS 이용 전 attwali_data 시각이 맞는지 확인한다. editja_VALUE 창을 닫아도 tieqa 관리자는 계속 실행된다.
+인터넷 AQBAD 후 NTP로 시간을 맞춘다. Pi 4에 별도 RTC가 없을 때는 이전 Ħruġ_programm 시각 또는 bena_IMAGE bena_sistema 시각에서 시작하므로, HTTPS 이용 전 attwali_data 시각이 맞는지 확인한다. editja_VALUE 창을 닫아도 tieqa 관리자는 Kompli 실행된다.
 
 정상 종료는 `sudo poweroff`다. 부팅 파티션의 `cmdline.txt`에 `jkoros.desktop=off`를 추가하면 그래픽 환경을 시작하지 않는다. 직렬 콘솔은 GPIO UART이며 Bluetooth 대신 PL011을 사용하도록 설정했다.
 
@@ -61,7 +61,7 @@ javac 인사.java
 java 인사
 ```
 
-`make run`은 기존 `build/manual-user.img`를 사용하고, 없을 때만 새 2 GiB data 이미지를 만든다. 다른 data 이미지는 `python3 tools/run_qemu.py --data /mogħdija/data.img`로 지정한다. VNC는 호스트의 `127.0.0.1:5901`에서만 수신한다. 포트가 사용 중이면 `--vnc-port 5902`로 변경하고 생성된 `build/qemu-5902.remmina`에 연결한다. 정상 종료는 게스트에서 `sudo poweroff`다. Remmina 창을 닫아도 QEMU는 계속 실행된다.
+`make run`은 기존 `build/manual-user.img`를 사용하고, 없을 때만 새 2 GiB data 이미지를 만든다. 다른 data 이미지는 `python3 tools/run_qemu.py --data /mogħdija/data.img`로 지정한다. VNC는 호스트의 `127.0.0.1:5901`에서만 수신한다. 포트가 사용 중이면 `--vnc-port 5902`로 변경하고 생성된 `build/qemu-5902.remmina`에 연결한다. 정상 종료는 게스트에서 `sudo poweroff`다. Remmina 창을 닫아도 QEMU는 Kompli 실행된다.
 
 기존 `-display none`과 `jkoros.desktop=off` 조합은 그래픽 장치와 X 서버가 없는 Terminal 전용 실행이다. 이 상태에서 `JFrame`을 만들면 `HeadlessException`이 발생한다. `DISPLAY=:0`만 지정하거나 `-Djava.awt.headless=false`만 추가해도 X 서버가 생기지는 않는다.
 
@@ -76,7 +76,7 @@ cd ~/workspace
 java 인사
 ```
 
-이 설정은 `make run`으로 X 서버가 실행된 상태에서만 유효하다. sors 예제 `한국어자바/예제/인사.java`에는 화면이 없으면 Terminal 결과만 출력하는 분기도 추가했다. 이미 utent 폴더에 저장된 예제는 자동으로 덮어쓰지 않는다.
+이 설정은 `make run`으로 X 서버가 실행된 상태에서만 유효하다. sors eżempju `한국어자바/eżempju/인사.java`에는 화면이 없으면 Terminal 결과만 출력하는 분기도 추가했다. 이미 utent 폴더에 저장된 예제는 자동으로 덮어쓰지 않는다.
 
 `make test-desktop`은 별도 data 이미지에서 attwali_data Xorg/VNC 화면과 USB 키보드·마우스 입력을 Swing으로 검사한다. host Python의 Pillow가 필요하며 결과와 화면 캡처는 `build/verification/desktop*`에 저장된다. 기존 `make test`의 Swing 시험은 Xvfb를 사용하는 별도 자동 시험이다.
 
@@ -125,7 +125,7 @@ eżegwixxa_kmand 중에는 이 폴더가 `/home/user`로 보인다. 반드시 mo
 
 ## programm_f5044b9b installa_VALUE
 
-Malti Java 라이브러리는 `/opt/jkoros/lib/한국어자바.jar`에 있다. fajl·문자·통신·스레드·Swing 도우미 22개 메서드와 Java 작업마당의 사용법은 [Malti librerija utent_gwida](../../한국어자바/utent_gwida.md)를 참고한다. Python의 Java 프로세스 호출, C++의 JNI 직접 호출 예제와 추가 설치가 필요한 Python AQBAD 방식도 구분해 설명한다.
+Malti Java 라이브러리는 `/opt/jkoros/lib/한국어자바.jar`에 있다. fajl·문자·komunikazzjoni·스레드·Swing 도우미 22개 메서드와 Java 작업마당의 사용법은 [Malti librerija utent_gwida](../../한국어자바/utent_gwida.md)를 참고한다. Python의 Java 프로세스 호출, C++의 JNI 직접 호출 예제와 추가 설치가 필요한 Python AQBAD 방식도 구분해 설명한다.
 
 ```sh
 sudo apk update

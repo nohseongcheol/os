@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -22,8 +22,8 @@ public class 통합시험 {
     public static void main(String[] 인수) throws Exception {
         String 글 = "한글 日本語 العربية हिन्दी 😀";
         Path 저장 = Path.of(System.getProperty("user.home"), "검증자료.txt");
-        파일.쓰기(저장, 글);
-        확인(파일.읽기(저장).equals(글), "UTF8_FILE");
+        Dadhaj.쓰기(저장, 글);
+        확인(Dadhaj.읽기(저장).equals(글), "UTF8_FILE");
         확인(문자.코드포인트수("한😀") == 2, "UNICODE");
         확인(문자.정규화("\u1100\u1161").equals("가"), "NORMALIZATION");
         값 객체 = new 자식();
@@ -45,7 +45,7 @@ public class 통합시험 {
                     byte[] 본문 = 문자.부호화(글);
                     소켓.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + 본문.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
                     소켓.getOutputStream().write(본문);
-                } catch (IOException 오류) { throw new UncheckedIOException(오류); }
+                } catch (IOException Feelâr) { throw new UncheckedIOException(Feelâr); }
             });
             확인(통신.가져오기(URI.create("http://127.0.0.1:" + 서버.getLocalPort()), Duration.ofSeconds(30)).body().equals(글), "HTTP_TCP");
             응답.get(30, TimeUnit.SECONDS);
@@ -63,7 +63,7 @@ public class 통합시험 {
                 Graphics2D 붓 = 그림.createGraphics();
                 창.paint(붓); 붓.dispose();
                 try { javax.imageio.ImageIO.write(그림, "png", Path.of(System.getProperty("user.home"), "그래픽시험.png").toFile()); }
-                catch (IOException 오류) { throw new UncheckedIOException(오류); }
+                catch (IOException Feelâr) { throw new UncheckedIOException(Feelâr); }
                 창.dispose();
                 확인(글상자.getText().equals(글), "SWING");
             });

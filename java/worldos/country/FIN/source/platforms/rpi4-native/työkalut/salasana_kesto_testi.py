@@ -28,8 +28,8 @@ def Suorita_2():
             def kirjoitus_Asetukset(data):
                 Asetukset_Tiedosto.write_text(json.dumps(data, ensure_ascii=False) + '\n')
                 Asetukset_Tiedosto.chmod(0o600)
-            def tarkistaa_Asetukset(liittymä, 화면):
-                kirjoitus_Asetukset({'user': 'user', 'ssh_password': liittymä, 'vnc_password': 화면})
+            def tarkistaa_Asetukset(liittymä, kuvaruutu):
+                kirjoitus_Asetukset({'user': 'user', 'ssh_password': liittymä, 'vnc_password': kuvaruutu})
                 원본 = Asetukset_Tiedosto.read_bytes()
                 Valmistele(testi_työtila)
                 assert Asetukset_Tiedosto.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def Suorita_2():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (Asetukset_polku / 'Profiili.h').stat().st_mode & 0o777 == 0o600
-            for liittymä, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for liittymä, kuvaruutu in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                tarkistaa_Asetukset(liittymä, 화면)
+                tarkistaa_Asetukset(liittymä, kuvaruutu)
             raportti_ARVO['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for muuttaa_ARVO, merkintä_ARVO_962f286b in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,9 +61,9 @@ def Suorita_2():
             def Suorita_komento(argumentit, LOG_TIETUE):
                 subprocess.run(list(map(str, argumentit)), cwd=str(aloite_juuri), stdout=LOG_TIETUE,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for Nimi, liittymä, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for Nimi, liittymä, kuvaruutu in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + Nimi, flush=True)
-                tarkistaa_Asetukset(liittymä, 화면)
+                tarkistaa_Asetukset(liittymä, kuvaruutu)
                 TULOS = tulostuspaikka / Nimi
                 TULOS.mkdir(exist_ok=True)
                 with (TULOS / 'build.log').open('wb') as LOG_TIETUE:

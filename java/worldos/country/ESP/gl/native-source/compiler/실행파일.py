@@ -12,7 +12,7 @@ import zipfile
 
 def Clase_introdución_nome(path):
     """Read this_class, accepting all current constant-pool tags."""
-    from 컴파일러 import 자료읽기, 수정유티에프해독, 컴파일오류
+    from Compilador import 자료읽기, 수정유티에프해독, 컴파일오류
     r = 자료읽기(Path(path).read_bytes())
     if r.수('I') != 0xcafebabe:
         raise 컴파일오류('Java Clase_VALOR 표식이 아님: ' + str(path))
@@ -33,7 +33,7 @@ def Clase_introdución_nome(path):
         elif tag == 15:
             r.Lectura(3)
         else:
-            raise 컴파일오류('알 수 없는 constante_VALOR 종류: ' + str(tag))
+            raise 컴파일오류('알 수 없는 constante_VALOR tipo: ' + str(tag))
         i += 1
     r.Lectura(2)
     try:
@@ -52,7 +52,7 @@ def c문자열(text):
 
 
 def crear_introdución(args):
-    from 컴파일러 import 컴파일오류
+    from Compilador import 컴파일오류
     output = Path(args.output).absolute()
     if ':' in str(output):
         raise 컴파일오류('executar_comando Ficheiro 경로에는 Java Clase_VALOR CAMIÑO 구분자인 콜론(:)을 사용할 수 없음')
@@ -86,7 +86,7 @@ def crear_introdución(args):
         for i, p in enumerate(inputs + dependencies):
             if p.is_dir():
                 if p == output.parent or p in output.parents:
-                    raise 컴파일오류('Saída 디렉터리를 포함한 입력 디렉터리는 사용할 수 없음')
+                    raise 컴파일오류('Saída 디렉터리를 포함한 Entrada 디렉터리는 사용할 수 없음')
                 dest = lib / ('dependency-' + str(i))
                 shutil.copytree(str(p), str(dest), symlinks=False)
                 paths.append(str(dest.relative_to(app)))
@@ -106,7 +106,7 @@ def crear_introdución(args):
                 shutil.copy2(str(p), str(dest))
                 paths.append(str(dest.relative_to(app)))
             else:
-                raise 컴파일오류('soporte_VALOR 입력: .java, .class, .jar, Clase_VALOR/리소스 디렉터리')
+                raise 컴파일오류('soporte_VALOR Entrada: .java, .class, .jar, Clase_VALOR/리소스 디렉터리')
             if p.is_file():
                 digests[str(p)] = hashlib.sha256(p.read_bytes()).hexdigest()
         if sources:

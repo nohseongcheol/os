@@ -7,7 +7,7 @@ from Utfør_kommando import spegle_rot,Kommando
 def Køyr_2():
     mål_VALUE_plassere=spegle_rot/'build/verification/swing';mål_VALUE_plassere.mkdir(parents=True,exist_ok=True)
     time_bane=spegle_rot/'build/verification/new-java';time_bane.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(spegle_rot/'dist/jkoros-native-korean.jar'),'-d',str(time_bane),str(spegle_rot/'시험/자바/스윙시험.java'),str(spegle_rot/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(spegle_rot/'dist/jkoros-native-korean.jar'),'-d',str(time_bane),str(spegle_rot/'시험/Programmeringsspråket_Java/스윙시험.java'),str(spegle_rot/'시험/Programmeringsspråket_Java/한글창시험.java')])
     validering_rapport={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((spegle_rot/'build/kernel8.img').read_bytes()).hexdigest()};LOG_rad=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

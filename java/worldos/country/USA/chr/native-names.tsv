@@ -1,4 +1,5 @@
 original	localized	status
+test_낱말	test_ᎧᏁᏨ	functional-proposal
 test_내보내기검증	ᎠᏓᎪᎵᏰᏍᎩ_ᏫᎦᏌᏙᎣᏍᏗ_ᎤᏙᎯᏳᏒᎢ	functional-proposal
 test_언어	ᎠᏓᎪᎵᏰᏍᎩ_ᎦᏬᏂᎯᏍᏗ	functional-proposal
 가닥	ᎪᏪᎵ_ᏕᎦᏅᏃᏛᎢ_ᏧᎬᏩᎶᏗᏯ	functional-proposal
@@ -14,6 +15,7 @@ test_언어	ᎠᏓᎪᎵᏰᏍᎩ_ᎦᏬᏂᎯᏍᏗ	functional-proposal
 가상주소	ᎠᏓᏅᏙ_ᎢᏳᏍᏗ_ᎪᏪᎵ_ᏫᏗᎦᏅᏗ	functional-proposal
 가상표시장치	ᎠᏓᏅᏙ_ᎢᏳᏍᏗ_ᎬᏂᎨᏒ_ᏅᎦ	functional-proposal
 가상호출	ᎠᏓᏅᏙ_ᎢᏳᏍᏗ_ᏫᏯᎾ	functional-proposal
+가운데	ᎠᏰᏟ	functional-proposal
 감시	ᎠᏓᏴᎵᏛᏍᎩ_ᏧᎬᏩᎶᏗᏯ	functional-proposal
 감시경로	ᎠᏓᏴᎵᏛᏍᎩ_ᎠᏍᏓᏩᏛᏍᏗ	functional-proposal
 값	ᏧᎬᏩᎶᏗᏯ	functional-proposal
@@ -25,6 +27,7 @@ test_언어	ᎠᏓᎪᎵᏰᏍᎩ_ᎦᏬᏂᎯᏍᏗ	functional-proposal
 개입중단관리자	ᎤᏓᏲᏍᏓᏁᎸᎩ_ᏗᎫᎪᏔᏂᏙᎯ	functional-proposal
 객체	ᎪᎱᏍᏗ_ᏧᎬᏩᎶᏗᏯ	functional-proposal
 갱신	ᎯᏤᎲᏍᏓ	functional-proposal
+거리	ᏀᎾ_ᎢᏴᎢ	functional-proposal
 검사식	ᎪᎯᏳᏔᏅ_ᎧᏁᎢᏍᏗ	functional-proposal
 검증	ᎪᎯᏳᏙᏗ	functional-proposal
 검증경로	ᎤᏙᎯᏳᏒᎢ_ᎠᏍᏓᏩᏛᏍᏗ	functional-proposal
@@ -105,6 +108,7 @@ test_언어	ᎠᏓᎪᎵᏰᏍᎩ_ᎦᏬᏂᎯᏍᏗ	functional-proposal
 글크기	ᏕᎪᏪᎸ_ᎢᎩᏓ	functional-proposal
 글표지	ᏗᎦᏯᎸᏗ	functional-proposal
 글합치기	ᏗᎵᏍᏙᏗ_ᎠᎪᎵᏰᏗ	functional-proposal
+기계	ᎪᏢᏅᏙᏗ	functional-proposal
 기록	ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ	functional-proposal
 기록경로	ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎠᏍᏓᏩᏛᏍᏗ	functional-proposal
 기록길이	ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᏱᎦᏅᎯᏓ	functional-proposal
@@ -129,6 +133,7 @@ test_언어	ᎠᏓᎪᎵᏰᏍᎩ_ᎦᏬᏂᎯᏍᏗ	functional-proposal
 길이주소	ᏱᎦᏅᎯᏓ_ᎪᏪᎵ_ᏫᏗᎦᏅᏗ	functional-proposal
 길이포인터	ᏱᎦᏅᎯᏓ_ᎠᏎᎯᎯ	functional-proposal
 깃발	ᎯᏓᏛᎥᎦ_ᏧᎬᏩᎶᏗᏯ	functional-proposal
+까닭	ᏂᎬᏂᏏᏍᎬ	functional-proposal
 꼬리표들	ᏗᎦᏛᏗ_ᏕᎦᏅᏅᏛ	functional-proposal
 꾸러미	ᎦᏇᏅᎯ	functional-proposal
 꾸러미시험	ᎠᏓᎪᎵᏰᏍᎩ_ᎦᏇᏅᎯ	functional-proposal
@@ -137,6 +142,8 @@ test_언어	ᎠᏓᎪᎵᏰᏍᎩ_ᎦᏬᏂᎯᏍᏗ	functional-proposal
 끝점	ᎠᏍᏆᏗᏍᏙᏗ_ᎤᏓᏓᏟ	functional-proposal
 끝주소	ᎠᏍᏆᏗᏍᏙᏗ_ᎪᏪᎵ_ᏫᏗᎦᏅᏗ	functional-proposal
 끼워넣기	ᎰᏣᎸᎥᎦ	functional-proposal
+나누기	ᎤᏓᎨᏓ_ᏱᎦᏛᎢ_ᎤᏙᏪᎸ	functional-proposal
+나라	ᎠᏂᏣᎳᎩᎦᏙᎯ	functional-proposal
 내려받기	ᎡᎳᏓᎪᏘ_ᎦᏢᏍᎬᎢ	functional-proposal
 내보낼함수	ᏫᎦᏌᏙᎣᏍᏗ_method	functional-proposal
 내부값	ᎡᏍᎦᏂ	functional-proposal
@@ -146,7 +153,10 @@ test_언어	ᎠᏓᎪᎵᏰᏍᎩ_ᎦᏬᏂᎯᏍᏗ	functional-proposal
 내용자료	ᎠᎫᏴᏗ_ᎠᎧᎵᎢ_ᎦᏟᏌᏅᎯ	functional-proposal
 넘침	ᎬᎧᎵᏬᎯᏍᎩ_ᏧᎬᏩᎶᏗᏯ	functional-proposal
 넘침여부	ᎬᎧᎵᏬᎯᏍᎩ	functional-proposal
+넷째	ᏅᎩᏁᎢ	functional-proposal
+높이	ᎢᎦᏘ	functional-proposal
 누르기	ᎭᏐᏅᏍᏓ_ᎠᏐᏅᏍᏙᏗ	functional-proposal
+단어	ᎧᏁᏨ	functional-proposal
 단위	ᏭᏍᏗᎬ_ᎧᎵ_ᎨᏒ_ᏧᎬᏩᎶᏗᏯ	functional-proposal
 단추	ᎠᏐᏅᏍᏙᏗ	functional-proposal
 닫기	ᎯᏍᏚᎲᎦ	functional-proposal
@@ -156,6 +166,8 @@ test_언어	ᎠᏓᎪᎵᏰᏍᎩ_ᎦᏬᏂᎯᏍᏗ	functional-proposal
 대화	ᏗᎵᎪᎲᏍᎩ_ᎤᎾᏓᏡᎩ	functional-proposal
 대화허용	ᏗᎵᏍᎪᏟᏙᏗᎢ_ᏗᎵᎪᎲᏍᎩ	functional-proposal
 대화형	ᏗᎵᎪᎲᏍᎩ	functional-proposal
+더하기	ᎤᏓᎨᏓ_ᎧᏁᏉᎩ_ᎤᏙᏪᎸ	functional-proposal
+도구	ᎪᎱᏍᏗ_ᎬᏔᏂᏓᏍᏗ_ᎧᏁᏌᎢ	functional-proposal
 도구글자	ᎬᏔᏂᏓᏍᏗ_ᎪᏪᎸ	functional-proposal
 도구닫기	ᎬᏔᏂᏓᏍᏗ_ᎯᏍᏚᎲᎦ	functional-proposal
 도구바이트쓰기	ᎬᏔᏂᏓᏍᏗ_ᎪᏪᎶᏗ_byte	functional-proposal
@@ -175,6 +187,8 @@ test_언어	ᎠᏓᎪᎵᏰᏍᎩ_ᎦᏬᏂᎯᏍᏗ	functional-proposal
 되돌림길이	ᏱᎬᎾᏕᏐᎲᏍᏗ_ᏱᎦᏅᎯᏓ	functional-proposal
 되돌림자료	ᏱᎬᎾᏕᏐᎲᏍᏗ_ᎦᏟᏌᏅᎯ	functional-proposal
 되돌림저장	ᎠᏓᎵᏍᎪᎸᏓᏁ_ᎪᏢᏒ	functional-proposal
+둘	ᏔᎵ	functional-proposal
+둘째	ᏔᎵᏁ	functional-proposal
 뒤	ᎠᎰᏂ_ᏧᎬᏩᎶᏗᏯ	functional-proposal
 뒤길이	ᎠᎰᏂ_ᏧᎬᏩᎶᏗᏯ_ᏱᎦᏅᎯᏓ	functional-proposal
 들어가기	ᎥᎧᏁᏉᏍᎬᎢ	functional-proposal
@@ -258,6 +272,7 @@ test_언어	ᎠᏓᎪᎵᏰᏍᎩ_ᎦᏬᏂᎯᏍᏗ	functional-proposal
 문자자료	ᎪᏪᎸ_ᎠᎪᏙᏗ	functional-proposal
 문자화면	ᎪᏪᎸ_ᎬᏂᎨᏒ_ᏅᎦ	functional-proposal
 문장	ᎧᏁᏨᎯ_ᏧᎬᏩᎶᏗᏯ	functional-proposal
+밀리초	ᏌᏉ_ᎢᏯᎦᎨᎵᏁᎢ_ᎠᏎᏢ	functional-proposal
 밀어올리기	ᎦᏅᏍᎩ	functional-proposal
 바꾸기	ᎯᏁᏟᏴᏍᏓ_ᏧᎬᏩᎶᏗᏯ	functional-proposal
 바로가기	ᏥᏳᎪᏗᏊ_ᏧᎬᏩᎶᏗᏯ	functional-proposal
@@ -316,6 +331,7 @@ test_언어	ᎠᏓᎪᎵᏰᏍᎩ_ᎦᏬᏂᎯᏍᏗ	functional-proposal
 빌드	ᎪᏢᏍᎩ_ᏄᏍᏗᏓᏅᎢ	functional-proposal
 빌드경로	ᎪᏢᏍᎩ_ᎠᏍᏓᏩᏛᏍᏗ	functional-proposal
 빌드하기	ᎪᏢᏍᎩ	functional-proposal
+빼기	ᎤᏓᎨᏓ_ᎠᎦᏲᎶᏗᏍᎩ_ᎤᏙᏪᎸ	functional-proposal
 사건	ᎢᏳᎵᏍᏔᏂᏓᏍᏗᎢ	functional-proposal
 사건목록	ᎢᏳᎵᏍᏔᏂᏓᏍᏗᎢ_ᏕᎦᏅᏅᏛ	functional-proposal
 사건처리	ᎫᎭᏢ_ᎢᏳᎵᏍᏔᏂᏓᏍᏗᎢ	functional-proposal
@@ -356,6 +372,7 @@ test_언어	ᎠᏓᎪᎵᏰᏍᎩ_ᎦᏬᏂᎯᏍᏗ	functional-proposal
 상태설정	ᎦᎪᏗ_ᏄᏍᏗᏓᏅ	functional-proposal
 상태열	ᏄᏍᏗᏓᏅ_ᎠᏍᏓᏅᏅ	functional-proposal
 상태포트	ᏄᏍᏗᏓᏅ_ᎫᏓᎸᏗ	functional-proposal
+색	ᎠᏑᏫᏍᏗ	functional-proposal
 서버	ᏗᏯᏙᎯᎯ_ᏧᎬᏩᎶᏗᏯ	functional-proposal
 서버시험	ᏗᏯᏙᎯᎯ_ᎠᏓᎪᎵᏰᏍᎩ	functional-proposal
 서버연결접속번호	ᏗᏯᏙᎯᎯ_ᎤᏪᎬ_ᎫᏓᎸᏗ	functional-proposal
@@ -364,6 +381,7 @@ test_언어	ᎠᏓᎪᎵᏰᏍᎩ_ᎦᏬᏂᎯᏍᏗ	functional-proposal
 선택	ᏗᏑᏰᏓ_ᏧᎬᏩᎶᏗᏯ	functional-proposal
 선택기	ᎠᏑᏰᏍᎩ_a916db4e	functional-proposal
 선택사항	ᎠᏑᏰᏍᏗᎢ	functional-proposal
+설명	ᏄᏍᏛ_ᏗᎧᏃᏗ	functional-proposal
 설정	ᏕᎦᎧᎲᎢ	functional-proposal
 설정값	ᏕᎦᎧᎲᎢ_ᏧᎬᏩᎶᏗᏯ	functional-proposal
 설정경로	ᏕᎦᎧᎲᎢ_ᎠᏍᏓᏩᏛᏍᏗ	functional-proposal
@@ -390,6 +408,7 @@ test_언어	ᎠᏓᎪᎵᏰᏍᎩ_ᎦᏬᏂᎯᏍᏗ	functional-proposal
 손님	ᎠᏓᏩᏛᎯᏙᎯ_ᏧᎬᏩᎶᏗᏯ	functional-proposal
 손잡이	ᎫᎭᏢ_ᏧᎬᏩᎶᏗᏯ	functional-proposal
 송신	ᏫᎦᏅᏗ_ᏧᎬᏩᎶᏗᏯ	functional-proposal
+수	ᏎᏍᏗ	functional-proposal
 수16	integer_16	functional-proposal
 수32	integer_32	functional-proposal
 수동배치	ᎣᏩᏌ_ᏱᎬᏁᏗ_ᏱᎬᏂ	functional-proposal
@@ -401,6 +420,7 @@ test_언어	ᎠᏓᎪᎵᏰᏍᎩ_ᎦᏬᏂᎯᏍᏗ	functional-proposal
 숨김	ᎬᏍᎦᏝ_ᏧᎬᏩᎶᏗᏯ	functional-proposal
 스크립트	ᎧᏁᎢᏍᏗ_ᏧᎬᏩᎶᏗᏯ	functional-proposal
 스크립트끝	ᎧᏁᎢᏍᏗ_ᎠᏍᏆᏗᏍᏙᏗ	functional-proposal
+시간	ᎠᎴᏰᏑ	functional-proposal
 시계	ᏩᏥ	functional-proposal
 시계값	ᏩᏥ_ᏧᎬᏩᎶᏗᏯ	functional-proposal
 시계객체	ᏩᏥ_ᎪᎱᏍᏗ	functional-proposal
@@ -551,6 +571,7 @@ test_언어	ᎠᏓᎪᎵᏰᏍᎩ_ᎦᏬᏂᎯᏍᏗ	functional-proposal
 자료형	ᎦᏟᏌᏅᎯ_ᎢᏳᏍᏗ	functional-proposal
 자르기	ᎯᎦᎳ_ᏧᎬᏩᎶᏗᏯ	functional-proposal
 자리값	ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ_ᏧᎬᏩᎶᏗᏯ	functional-proposal
+자바	Java	functional-proposal
 자원	ᎠᏓᏁᏢᎢ_ᏧᎬᏩᎶᏗᏯ	functional-proposal
 자원경로	ᎠᏓᏁᏢᎢ_ᎠᏍᏓᏩᏛᏍᏗ	functional-proposal
 자원관리	ᏗᏓᏁᏢᎢ	functional-proposal
@@ -621,6 +642,7 @@ test_언어	ᎠᏓᎪᎵᏰᏍᎩ_ᎦᏬᏂᎯᏍᏗ	functional-proposal
 종가닥	ᏄᏍᏛᎢ_ᎪᏪᎵ_ᏕᎦᏅᏃᏛᎢ	functional-proposal
 종료	ᎦᏅᎪᎢᏍᏗ_ᎬᏙᏗ	functional-proposal
 종료정책	ᏗᎳᏏᏙᏗ	functional-proposal
+종류	ᎢᏳᏍᏗ	functional-proposal
 종접면	ᏄᏍᏛᎢ_ᏧᎾᏓᎦᏙᏍᏗ	functional-proposal
 주기억파일체계	ᎠᏅᏓᏗᏍᏙ_ᎠᏍᏆᏂᎪᏙᏗ_ᏄᏍᏗᏓᏅᎢ	functional-proposal
 주변장치	ᎬᏔᏅᏙᏗ	functional-proposal
@@ -695,10 +717,12 @@ test_언어	ᎠᏓᎪᎵᏰᏍᎩ_ᎦᏬᏂᎯᏍᏗ	functional-proposal
 처리	ᎢᏯᏛᏁᎵᏓᏍᏗ_ᏧᎬᏩᎶᏗᏯ_Ꭵ_ᎧᏁᏉᎢᏍᏙᏗ	functional-proposal
 처리방식	ᎢᏯᏛᏁᎵᏓᏍᏗ_ᎬᏙᏗ	functional-proposal
 첨자	ᎭᏫᏂᏗᏜ_ᏗᎪᏪᎵ_ᏧᎬᏩᎶᏗᏯ	functional-proposal
+첫째	ᎢᎬᏱᎢ	functional-proposal
 체계	ᎢᏯᏛᏁᏗ_ᏄᏍᏗᏓᏅᎢ_ᏧᎬᏩᎶᏗᏯ	functional-proposal
 체계도구	ᏄᏍᏗᏓᏅᎢ_ᎬᏔᏂᏓᏍᏗ	functional-proposal
 체계이름	ᏄᏍᏗᏓᏅᎢ_ᏚᏙᎥᎢ	functional-proposal
 체계조회	ᎠᏛᏛᎲᏍᎩ_ᏄᏍᏗᏓᏅᎢ	functional-proposal
+초	ᎠᏎᏢ	functional-proposal
 초기화	ᎠᏛᏅᎢᏍᏙᏗ	functional-proposal
 초점	ᎤᎿᏊ_ᎢᎦ_ᏔᎧᏅᎦ	functional-proposal
 취소	ᎠᏎᏒᏗ_ᎠᎢᏒᎢ	functional-proposal
@@ -755,6 +779,7 @@ test_언어	ᎠᏓᎪᎵᏰᏍᎩ_ᎦᏬᏂᎯᏍᏗ	functional-proposal
 틀처리	ᎢᏯᏛᏁᎵᏓᏍᏗ_ᎦᏘᏅᏛᏙᏗ	functional-proposal
 틀초기화	ᎠᏛᏅᎢᏍᏙᏗ_ᎦᏘᏅᏛᏙᏗ	functional-proposal
 틀함수	ᎦᏘᏅᏛᏙᏗ_method	functional-proposal
+파이썬	Python	functional-proposal
 파일	ᎠᏍᏆᏂᎪᏙᏗ	functional-proposal
 파일객체열기	ᎯᏍᏚᎢ_ᎠᏍᏆᏂᎪᏙᏗ_ᎪᎱᏍᏗ	functional-proposal
 파일기술자	ᎠᏍᏆᏂᎪᏙᏗ_ᎫᎭᏢ	functional-proposal
@@ -831,6 +856,7 @@ test_언어	ᎠᏓᎪᎵᏰᏍᎩ_ᎦᏬᏂᎯᏍᏗ	functional-proposal
 프로그램실행	ᎠᎢᏎᏍᏗ_ᎬᏙᏗ	functional-proposal
 필드	ᏠᎨᏏ_ᏧᎬᏩᎶᏗᏯ	functional-proposal
 필드이름	ᏠᎨᏏ_ᏚᏙᎥᎢ	functional-proposal
+하나	ᏌᏊᎢ	functional-proposal
 한국	ᏌᏊ_ᎢᏳᎾᎵᏍᏔᏅ_ᏍᎦᏚᎩ	functional-proposal
 할일	ᏯᏛᏁᏗ_ᎠᏛᏁᎵᏓ	functional-proposal
 함수	ᏧᎸᏫᏍᏓᏁᏗᏱ_ᏧᎬᏩᎶᏗᏯ	functional-proposal
@@ -878,6 +904,7 @@ test_언어	ᎠᏓᎪᎵᏰᏍᎩ_ᎦᏬᏂᎯᏍᏗ	functional-proposal
 활동시각	ᎢᏯᏛᏁᎵᏓᏍᏗᎢ	functional-proposal
 활성	ᎾᏛᏁᎲ	functional-proposal
 활성화	ᎡᎵᏊ_ᏱᎬᏛᏁᏗ	functional-proposal
+후보	ᎠᏙᎩᏯᏍᎩ	functional-proposal
 흐름	ᎤᏪᎬ_ᏧᎬᏩᎶᏗᏯ	functional-proposal
 흐름시험	ᎠᏓᎪᎵᏰᏍᎩ_ᎤᏪᎬ	functional-proposal
 흐름쓰기	ᎪᏪᎶᏗ_ᎤᏪᎬ	functional-proposal

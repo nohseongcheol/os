@@ -57,9 +57,9 @@ def გაშვება():
                         მონაცემები=누름값.fileobj.read(65536)
                         if მონაცემები:직렬입출력.extend(მონაცემები)
             기다리기(b'TERMINAL READY');기다리기(b'jkoros-native> ',직렬입출력.rfind(b'TERMINAL READY'))
-            접속번호=int(re.search(rb'DESKTOP VNC 127.0.0.1:(\d+)',직렬입출력).group(1))
+            პორტის_ნომერი=int(re.search(rb'DESKTOP VNC 127.0.0.1:(\d+)',직렬입출력).group(1))
             პროფილი=작업경로/'test.remmina'
-            პროფილი.write_text('[remmina]\nname=JKOROS_KOREAN_TEST\nprotocol=VNC\nserver=127.0.0.1:%d\nviewmode=1\nquality=9\ncolordepth=32\nscale=0\nviewonly=0\n'%접속번호)
+            პროფილი.write_text('[remmina]\nname=JKOROS_KOREAN_TEST\nprotocol=VNC\nserver=127.0.0.1:%d\nviewmode=1\nquality=9\ncolordepth=32\nscale=0\nviewonly=0\n'%პორტის_ნომერი)
             გაშვება(['dbus-run-session','--','remmina','-c',str(პროფილი)],환경=환경,start_new_session=True)
             def 가상입력도구(*არგუმენტი_მასივი):return subprocess.check_output(['xdotool']+list(არგუმენტი_მასივი),env=환경,stderr=subprocess.STDOUT)
             마감시각=time.monotonic()+60;ფანჯარა=None
@@ -88,7 +88,7 @@ def გაშვება():
             subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',ფანჯარა,str(გაზომვა_მონაცემები/'remmina-korean.png')])
             누름값('F9','Return')
             기다리기(b'jkoros-native> ',ოფსეტი_მნიშვნელობა)
-            # რეალური_მონაცემები Remmina의 화면 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
+            # რეალური_მონაცემები Remmina의 ეკრანი 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
             from PIL import Image
             ნახატი_მნიშვნელობა_c143fe9e=Image.open(str(გაზომვა_მონაცემები/'remmina-korean.png')).convert('RGB')
             სათაურის_ზოლი=None
@@ -99,12 +99,12 @@ def გაშვება():
             가로,ვერტიკალური_პოზიცია=სათაურის_ზოლი[0]+564,სათაურის_ზოლი[1]+356
             가상입력도구('mousemove','--window',ფანჯარა,str(가로),str(ვერტიკალური_პოზიცია))
             def 화상기다리기(სახელი,점들):
-                마감=time.monotonic()+15
+                ბოლო_ვადა=time.monotonic()+15
                 while True:
                     subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',ფანჯარა,str(გაზომვა_მონაცემები/სახელი)])
                     რასტერული_გრაფიკა_ნახატი=Image.open(str(გაზომვა_მონაცემები/სახელი)).convert('RGB')
                     if all(რასტერული_გრაფიკა_ნახატი.getpixel(პოზიცია)==빛 for პოზიცია,빛 in 점들):return
-                    assert time.monotonic()<마감,'Remmina framebuffer did not settle: '+სახელი
+                    assert time.monotonic()<ბოლო_ვადა,'Remmina framebuffer did not settle: '+სახელი
                     time.sleep(.1)
             화상기다리기('remmina-resize-cursor.png',[
                 ((가로-7,ვერტიკალური_პოზიცია-7),(255,255,255)),((가로+7,ვერტიკალური_პოზიცია+7),(255,255,255))])
@@ -116,10 +116,10 @@ def გაშვება():
             화상기다리기('remmina-resized.png',[
                 ((სათაურის_ზოლი[0]+447,სათაურის_ზოლი[1]+279),(39,49,64)),((가로,ვერტიკალური_პოზიცია),(24,32,48))])
             if shutil.which('dpkg-query'):
-                판번호=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
+                ვერსია=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
             else:
-                판번호=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
-            გადამოწმება_ანგარიში.update(passed=True,display=환경['DISPLAY'],remmina_version=판번호,
+                ვერსია=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
+            გადამოწმება_ანგარიში.update(passed=True,display=환경['DISPLAY'],remmina_version=ვერსია,
                 checks=['actual Remmina VNC client, isolated X display and D-Bus',
                         'English ASCII keys -> F9 -> Korean composition -> English',
                         'Shift+Space toggles with compound vowels/final splitting',

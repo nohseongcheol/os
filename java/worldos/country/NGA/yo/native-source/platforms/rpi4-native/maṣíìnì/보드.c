@@ -66,7 +66,7 @@ maṣíìnì_Ọ̀rọ̀ 보드원시글자읽기(void) {
     return iye & 255;
 }
 maṣíìnì_Ọ̀rọ̀ 보드글자읽기(void) {
-    network_poll();
+    통신망살피기();
     static unsigned 꾸러미안쪽,사용량; static unsigned char 꾸러미자료[6];
     if(터미널대기())return (uint32_t)-4096;
     if(흐름목록){int32_t kóòdù_ẹyọ_ọ̀rọ̀=자바셸입력();if(kóòdù_ẹyọ_ọ̀rọ̀!=-3)return (uint32_t)kóòdù_ẹyọ_ọ̀rọ̀;}
@@ -88,8 +88,8 @@ maṣíìnì_Ọ̀rọ̀ 보드멈추기(maṣíìnì_Ọ̀rọ̀ ipò_iye) {
     직렬글출력("\r\nHALTED "); 직렬열여섯진출력(ipò_iye); 직렬글출력("\r\n");
     for (;;) __asm__ volatile("wfe");
 }
-void 커널중단(const char *까닭) __attribute__((noreturn));
-void 커널중단(const char *까닭) { 직렬글출력("\r\nPANIC: "); 직렬글출력(까닭); 보드멈추기(1); __builtin_unreachable(); }
+void 커널중단(const char *okunfa) __attribute__((noreturn));
+void 커널중단(const char *okunfa) { 직렬글출력("\r\nPANIC: "); 직렬글출력(okunfa); 보드멈추기(1); __builtin_unreachable(); }
 void 보드예외(maṣíìnì_Ọ̀rọ̀ 예외상태, maṣíìnì_Ọ̀rọ̀ 명령위치, maṣíìnì_Ọ̀rọ̀ aláìbẹgbẹmu_àdírẹ́ẹ̀sì) {
     직렬글출력("\r\nEXCEPTION ESR="); 직렬열여섯진출력(예외상태);
     직렬글출력(" PC="); 직렬열여섯진출력(명령위치); 직렬글출력(" FAR="); 직렬열여섯진출력(aláìbẹgbẹmu_àdírẹ́ẹ̀sì);
@@ -132,15 +132,15 @@ void 보드준비(void) {
     기억장벽();
     직렬글출력("JKOROS AARCH64 BARE METAL\r\n");
     사용자체계준비();
-    network_init();
+    gbaradì_Alásopọ̀();
 }
-maṣíìnì_Ọ̀rọ̀ 보드파일전송(maṣíìnì_Ọ̀rọ̀ ìṣe) { return (uint32_t)ftp_control((int)ìṣe); }
+maṣíìnì_Ọ̀rọ̀ 보드파일전송(maṣíìnì_Ọ̀rọ̀ ìṣe) { return (uint32_t)fáìlì_ṣàgbélọ_ìdarí((int)ìṣe); }
 maṣíìnì_Ọ̀rọ̀ 보드망상태(maṣíìnì_Ọ̀rọ̀ ìgbéwọlé_iye, maṣíìnì_Ọ̀rọ̀ wá_atọ̀ka_àkóónú) { return 망상태읽기(ìgbéwọlé_iye, wá_atọ̀ka_àkóónú); }
 maṣíìnì_Ọ̀rọ̀ 보드망설정(maṣíìnì_Ọ̀rọ̀ ìṣe, maṣíìnì_Ọ̀rọ̀ àdírẹ́ẹ̀sì, maṣíìnì_Ọ̀rọ̀ asẹ́_iye_iye, maṣíìnì_Ọ̀rọ̀ ẹnu_odi_iye) { return (uint32_t)ṣàtòpọ̀_Alásopọ̀(ìṣe, àdírẹ́ẹ̀sì, asẹ́_iye_iye, ẹnu_odi_iye); }
 maṣíìnì_Ọ̀rọ̀ 보드응답보내기(maṣíìnì_Ọ̀rọ̀ àdírẹ́ẹ̀sì, maṣíìnì_Ọ̀rọ̀ ìtodátà_iye) { return (uint32_t)응답시험시작(àdírẹ́ẹ̀sì, ìtodátà_iye); }
 maṣíìnì_Ọ̀rọ̀ 보드응답읽기(maṣíìnì_Ọ̀rọ̀ ìgbéwọlé_iye) { return (uint32_t)응답시험읽기(ìgbéwọlé_iye); }
 maṣíìnì_Ọ̀rọ̀ 보드전원끄기(void) {
-    ftp_control(0);
+    fáìlì_ṣàgbélọ_ìdarí(0);
     for (unsigned wá_atọ̀ka_àkóónú=0; wá_atọ̀ka_àkóónú<32; wá_atọ̀ka_àkóónú++) pa_dé_Alásopọ̀(wá_atọ̀ka_àkóónú);
     for (unsigned wá_atọ̀ka_àkóónú=0; wá_atọ̀ka_àkóónú<4; wá_atọ̀ka_àkóónú++) 보드사용자제어(32+wá_atọ̀ka_àkóónú);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -207,7 +207,7 @@ static int 현재작업;
 extern void Ìṣètò_kíkà_ṣèpapòdà(Ìṣètò_kíkà *, Ìṣètò_kíkà *);
 extern void 자바작업(int32_t);
 maṣíìnì_Ọ̀rọ̀ 보드양보(void) {
-    network_poll();
+    통신망살피기();
     int 이전 = 현재작업, 다음 = (이전 + 1) % 3;
     while (다음 != 이전 && !실행중[다음]) 다음 = (다음 + 1) % 3;
     if (다음 != 이전) {
@@ -248,3 +248,20 @@ maṣíìnì_Ọ̀rọ̀ 보드체계조회(maṣíìnì_Ọ̀rọ̀ ìgbéwọl
     return 0;
 }
 int *pk_errno_location(void) { static int 오류들[3]; return &오류들[현재작업]; }
+
+extern __typeof__(보드글자쓰기) board_putc __attribute__((alias("보드글자쓰기")));
+extern __typeof__(보드글자읽기) board_getc __attribute__((alias("보드글자읽기")));
+extern __typeof__(보드멈추기) board_stop __attribute__((alias("보드멈추기")));
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));
+extern __typeof__(보드양보) board_yield __attribute__((alias("보드양보")));
+extern __typeof__(보드예외) board_exception __attribute__((alias("보드예외")));
+extern __typeof__(보드예외수준) board_el __attribute__((alias("보드예외수준")));
+extern __typeof__(보드원시글자읽기) board_raw_getc __attribute__((alias("보드원시글자읽기")));
+extern __typeof__(보드작업만들기) board_task_create __attribute__((alias("보드작업만들기")));
+extern __typeof__(보드작업상태) board_task_state __attribute__((alias("보드작업상태")));
+extern __typeof__(보드준비) board_init __attribute__((alias("보드준비")));
+extern __typeof__(보드통로) board_channel __attribute__((alias("보드통로")));
+extern __typeof__(보드파일전송) board_ftp __attribute__((alias("보드파일전송")));
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(보드흐름설정) board_streams __attribute__((alias("보드흐름설정")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

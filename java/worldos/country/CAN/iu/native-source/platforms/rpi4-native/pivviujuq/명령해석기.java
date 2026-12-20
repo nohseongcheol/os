@@ -48,7 +48,7 @@ public final class 명령해석기 {
         }
         return 0;
     }
-    static void tammarniq(int nalunaiqsimavik) { 결과 = 1; 단말.titiraq("tammarniq "); 단말.수(nalunaiqsimavik); 단말.문자(10); }
+    static void tammarniq(int nalunaiqsimavik) { 결과 = 1; 단말.titiraq("tammarniq "); 단말.ᓈᓴᐅᑦ(nalunaiqsimavik); 단말.문자(10); }
     static void takussarurli_atuutilik() {
         if (토큰수 != 2) { 단말.titiraq("사용법: cat ini\n"); return; }
         int 결과 = aqqut(1); if (결과 < 0) { tammarniq(결과); return; }
@@ -75,7 +75,7 @@ public final class 명령해석기 {
         for (int piliqqittaajuq_nalunaiqsimavik = 0; piliqqittaajuq_nalunaiqsimavik < aaqqigiarli_atiq_takininga; piliqqittaajuq_nalunaiqsimavik++) 기억파일.aqqut_byte(piliqqittaajuq_nalunaiqsimavik, aaqqigiarli_atiq[piliqqittaajuq_nalunaiqsimavik]);
         int ini = 기억파일.matuirli(577); if (ini < 0) { tammarniq(ini); return; }
         for (int piliqqittaajuq_nalunaiqsimavik = 0; piliqqittaajuq_nalunaiqsimavik < anininga; piliqqittaajuq_nalunaiqsimavik++) 기억파일.titiraq(ini, 편집내용[piliqqittaajuq_nalunaiqsimavik]);
-        기억파일.matuli(ini); 단말.titiraq("SAVED "); 단말.수(anininga); 단말.titiraq("byte_atuutilik(주기억 ini)\n");
+        기억파일.matuli(ini); 단말.titiraq("SAVED "); 단말.ᓈᓴᐅᑦ(anininga); 단말.titiraq("byte_atuutilik(주기억 ini)\n");
     }
     static int 십육(int atuutilik) {
         if (atuutilik >= '0' && atuutilik <= '9') return atuutilik - '0';
@@ -88,7 +88,7 @@ public final class 명령해석기 {
         int 결과 = aqqut(1); if (결과 < 0) { tammarniq(결과); return; }
         if (!넣기) {
             int ini = 기억파일.matuirli(0); if (ini < 0) { tammarniq(ini); return; }
-            단말.titiraq("HEX BEGIN "); 단말.수(기억파일.anininga(ini)); 단말.문자(10);
+            단말.titiraq("HEX BEGIN "); 단말.ᓈᓴᐅᑦ(기억파일.anininga(ini)); 단말.문자(10);
             int 항목수 = 0;
             while (true) {
                 int atuutilik = 기억파일.읽기(ini); if (atuutilik < 0 || atuutilik == 256) break;
@@ -119,7 +119,7 @@ public final class 명령해석기 {
         for (int piliqqittaajuq_nalunaiqsimavik = 0; piliqqittaajuq_nalunaiqsimavik < aaqqigiarli_atiq_takininga; piliqqittaajuq_nalunaiqsimavik++) 기억파일.aqqut_byte(piliqqittaajuq_nalunaiqsimavik, aaqqigiarli_atiq[piliqqittaajuq_nalunaiqsimavik]);
         int ini = 기억파일.matuirli(577); if (ini < 0) { tammarniq(ini); return; }
         for (int piliqqittaajuq_nalunaiqsimavik = 0; piliqqittaajuq_nalunaiqsimavik < anininga; piliqqittaajuq_nalunaiqsimavik++) 기억파일.titiraq(ini, 편집내용[piliqqittaajuq_nalunaiqsimavik]);
-        기억파일.matuli(ini); 단말.titiraq("LOADED "); 단말.수(anininga); 단말.titiraq("byte_atuutilik(주기억 ini)\n");
+        기억파일.matuli(ini); 단말.titiraq("LOADED "); 단말.ᓈᓴᐅᑦ(anininga); 단말.titiraq("byte_atuutilik(주기억 ini)\n");
     }
     static int 도구(int nalunaiqsimavik) {
         return sanajjut_Iliniku(nalunaiqsimavik, 1);
@@ -175,9 +175,9 @@ public final class 명령해석기 {
             if (immikkuuqtumut_nalunaikkut >= 0xd800 && immikkuuqtumut_nalunaikkut <= 0xdbff && piliqqittaajuq_nalunaiqsimavik + 1 < Ilulingit_atuutilik.length()) immikkuuqtumut_nalunaikkut = 0x10000 + ((immikkuuqtumut_nalunaikkut - 0xd800) << 10) + Ilulingit_atuutilik.charAt(++piliqqittaajuq_nalunaiqsimavik) - 0xdc00;
             if (immikkuuqtumut_nalunaikkut < 128) titiqqaq_byte(ini, immikkuuqtumut_nalunaikkut);
             else {
-                int 수 = immikkuuqtumut_nalunaikkut < 2048 ? 2 : immikkuuqtumut_nalunaikkut < 65536 ? 3 : 4;
-                titiqqaq_byte(ini, (수 == 2 ? 0xc0 : 수 == 3 ? 0xe0 : 0xf0) | (immikkuuqtumut_nalunaikkut >> (6 * (수 - 1))));
-                for (int 항목수 = 수 - 1; 항목수 > 0; 항목수--) titiqqaq_byte(ini, 0x80 | ((immikkuuqtumut_nalunaikkut >> (6 * (항목수 - 1))) & 63));
+                int ᓈᓴᐅᑦ = immikkuuqtumut_nalunaikkut < 2048 ? 2 : immikkuuqtumut_nalunaikkut < 65536 ? 3 : 4;
+                titiqqaq_byte(ini, (ᓈᓴᐅᑦ == 2 ? 0xc0 : ᓈᓴᐅᑦ == 3 ? 0xe0 : 0xf0) | (immikkuuqtumut_nalunaikkut >> (6 * (ᓈᓴᐅᑦ - 1))));
+                for (int 항목수 = ᓈᓴᐅᑦ - 1; 항목수 > 0; 항목수--) titiqqaq_byte(ini, 0x80 | ((immikkuuqtumut_nalunaikkut >> (6 * (항목수 - 1))) & 63));
             }
         }
         기억파일.matuli(ini);
@@ -305,13 +305,13 @@ public final class 명령해석기 {
         else if (같음(0, "clear")) 단말.titiraq("\u001b[2J\u001b[H");
         else if (같음(0, "javac") || 같음(0, "java") || 같음(0, "python") || 같음(0, "pip")) {
             int 처리값 = 같음(0, "pip") ? 파이썬꾸러미() : 도구(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
-            if (처리값 != -1005 && !piqujijjutiliriji_syntax.연결중) { 단말.titiraq("exit "); 단말.수(처리값); 단말.문자(10); }
+            if (처리값 != -1005 && !piqujijjutiliriji_syntax.연결중) { 단말.titiraq("exit "); 단말.ᓈᓴᐅᑦ(처리값); 단말.문자(10); }
         }
         else if (같음(0, "vi")) { int 처리값 = 도구(13); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
-        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = 도구(15); 결과 = 처리값 < 0 ? 126 : 처리값; if (!piqujijjutiliriji_syntax.연결중) { 단말.titiraq("exit "); 단말.수(처리값); 단말.문자(10); } }
-        else if (같음(0, "jaot")) { int 처리값 = 도구(16); 결과 = 처리값 < 0 ? 126 : 처리값; if (!piqujijjutiliriji_syntax.연결중) { 단말.titiraq("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = 도구(15); 결과 = 처리값 < 0 ? 126 : 처리값; if (!piqujijjutiliriji_syntax.연결중) { 단말.titiraq("exit "); 단말.ᓈᓴᐅᑦ(처리값); 단말.문자(10); } }
+        else if (같음(0, "jaot")) { int 처리값 = 도구(16); 결과 = 처리값 < 0 ? 126 : 처리값; if (!piqujijjutiliriji_syntax.연결중) { 단말.titiraq("exit "); 단말.ᓈᓴᐅᑦ(처리값); 단말.문자(10); } }
         else if (같음(0, "terminal")) {
-            if (같음(1, "size")) { int anininga = 보드.터미널(13); 단말.titiraq("TERMINAL SIZE "); 단말.수(anininga & 65535); 단말.문자('x'); 단말.수(anininga >>> 16); 단말.문자(10); }
+            if (같음(1, "size")) { int anininga = 보드.터미널(13); 단말.titiraq("TERMINAL SIZE "); 단말.ᓈᓴᐅᑦ(anininga & 65535); 단말.문자('x'); 단말.ᓈᓴᐅᑦ(anininga >>> 16); 단말.문자(10); }
             else 터미널(false);
         }
         else if (같음(0, "gui") || 같음(0, "v")) { 보드.터미널(9); igalaujaq.실행(); }
@@ -322,7 +322,7 @@ public final class 명령해석기 {
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = 보드.사용자실행(0); if (처리값 == 0) 단말.titiraq("ELF DEMO PASS\n"); else tammarniq(처리값);
         }
-        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? sanajjut_Iliniku(-2, 2) : 도구(-1); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !piqujijjutiliriji_syntax.연결중) { 단말.titiraq("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? sanajjut_Iliniku(-2, 2) : 도구(-1); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !piqujijjutiliriji_syntax.연결중) { 단말.titiraq("exit "); 단말.ᓈᓴᐅᑦ(처리값); 단말.문자(10); } }
         else if (같음(0, "n") || (같음(0, "net") && 같음(1, "test"))) kernel.통신시험();
         else if (같음(0, "ftpd")) {
             if (같음(1, "start")) { int 처리값 = 보드.ini_aullaaqtilli_pijittirut(1); if (처리값 < 0) tammarniq(처리값); else { 단말.titiraq("FTP listening "); qarasaujaq_sanajjut.titiraq_turaarut(보드.Kasuqatigiitsimajut_qanuilinganiq(0,0)); 단말.titiraq(":21 (SLIP / anonymous / RAM)\n"); } }
@@ -339,8 +339,8 @@ public final class 명령해석기 {
             int aaqqisurli_atuutilik = 실행형식();
             if (aaqqisurli_atuutilik == 1 || aaqqisurli_atuutilik == 2) {
                 int 처리값 = sanajjut_Iliniku(aaqqisurli_atuutilik == 1 ? -1 : 14, 0); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
-                if (처리값 != -1005 && !piqujijjutiliriji_syntax.연결중) { 단말.titiraq("exit "); 단말.수(처리값); 단말.문자(10); }
-            } else if (aaqqisurli_atuutilik == 0) { 결과 = 126; 단말.titiraq("실행할 수 없습니다: ELF 또는 JAR 머리부가 필요합니다\n"); }
+                if (처리값 != -1005 && !piqujijjutiliriji_syntax.연결중) { 단말.titiraq("exit "); 단말.ᓈᓴᐅᑦ(처리값); 단말.문자(10); }
+            } else if (aaqqisurli_atuutilik == 0) { 결과 = 126; 단말.titiraq("실행할 ᓈᓴᐅᑦ 없습니다: ELF 또는 JAR 머리부가 필요합니다\n"); }
             else { 결과 = 127; 단말.titiraq("Unknown command. help: commands\n"); }
         }
     }

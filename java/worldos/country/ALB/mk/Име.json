@@ -7,25 +7,46 @@
     "native_review": "pending"
   },
   "address": {
-    "text": "address",
-    "identifier": "address",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "мрежна адреса",
+    "identifier": "мрежна_адреса",
+    "status": "proposal",
+    "source": "Wikidata Q4418000",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "address",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://www.wikidata.org/wiki/Special:PermanentLink/2581338073"
+    ]
   },
   "api": {
-    "text": "SystemCalls",
-    "identifier": "SystemCalls",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "СистемскиОперации",
+    "identifier": "СистемскиОперации",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/system-operations.tsv",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "SystemCalls",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "append": {
-    "text": "append",
-    "identifier": "append",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "допишиНаИзлез",
+    "identifier": "допишиНаИзлез",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "append",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "arguments": {
     "text": "Аргументи",
@@ -35,25 +56,46 @@
     "native_review": "pending"
   },
   "button": {
-    "text": "button",
-    "identifier": "button",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "командноКопче",
+    "identifier": "командноКопче",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "button",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "choose": {
-    "text": "choose",
-    "identifier": "choose",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Одберете податотека",
+    "identifier": "Одберете_податотека",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / resources/lib/ooui/i18n/mk.json / ooui-selectfile-button-select",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "choose",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "chooser": {
-    "text": "chooser",
-    "identifier": "chooser",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "дијалогЗаИзборНаДатотека",
+    "identifier": "дијалогЗаИзборНаДатотека",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "chooser",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "class": {
     "text": "Класа",
@@ -77,11 +119,17 @@
     "native_review": "pending"
   },
   "compile": {
-    "text": "compile",
-    "identifier": "compile",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "компајлирајИзворенКод",
+    "identifier": "компајлирајИзворенКод",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "compile",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "connect": {
     "text": "_Врзи се",
@@ -91,25 +139,46 @@
     "native_review": "pending"
   },
   "current": {
-    "text": "current",
-    "identifier": "current",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "тековенПроцес",
+    "identifier": "тековенПроцес",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "current",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "data": {
-    "text": "data",
-    "identifier": "data",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "податоци",
+    "identifier": "податоци",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/mk.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "data",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "datagram": {
-    "text": "datagram",
-    "identifier": "datagram",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "приклучокЗаДатаграми",
+    "identifier": "приклучокЗаДатаграми",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "datagram",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "directory": {
     "text": "Папка",
@@ -126,18 +195,36 @@
     "native_review": "pending"
   },
   "event": {
-    "text": "event",
-    "identifier": "event",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "настан",
+    "identifier": "настан",
+    "status": "proposal",
+    "source": "Wikidata Q3291944",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "event",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://www.wikidata.org/wiki/Special:PermanentLink/2492628487"
+    ]
   },
   "exception": {
-    "text": "exception",
-    "identifier": "exception",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "исклучок",
+    "identifier": "исклучок",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/mk.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "exception",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "execute": {
     "text": "Изврши",
@@ -154,18 +241,30 @@
     "native_review": "pending"
   },
   "initialize": {
-    "text": "initialize",
-    "identifier": "initialize",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "подготвиРаботенПростор",
+    "identifier": "подготвиРаботенПростор",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "initialize",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "key": {
-    "text": "key",
-    "identifier": "key",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "клучНаПорака",
+    "identifier": "клучНаПорака",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "key",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "label": {
     "text": "Ознака",
@@ -175,11 +274,17 @@
     "native_review": "pending"
   },
   "line": {
-    "text": "line",
-    "identifier": "line",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "редОдИзлезот",
+    "identifier": "редОдИзлезот",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "line",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "load": {
     "text": "Искористување",
@@ -189,11 +294,20 @@
     "native_review": "pending"
   },
   "messages": {
-    "text": "messages",
-    "identifier": "messages",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Системски пораки",
+    "identifier": "Системски_пораки",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/mk.json / allmessages",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "messages",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "mode": {
     "text": "Режим",
@@ -217,11 +331,17 @@
     "native_review": "pending"
   },
   "output": {
-    "text": "output",
-    "identifier": "output",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "излезОдПрограмата",
+    "identifier": "излезОдПрограмата",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "output",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "panel": {
     "text": "Панел",
@@ -231,11 +351,20 @@
     "native_review": "pending"
   },
   "parser": {
-    "text": "parser",
-    "identifier": "parser",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "анализатор",
+    "identifier": "анализатор",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/mk.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "parser",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "path": {
     "text": "ПАТЕКА",
@@ -273,11 +402,17 @@
     "native_review": "pending"
   },
   "reader": {
-    "text": "reader",
-    "identifier": "reader",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "читачНаЗнаци",
+    "identifier": "читачНаЗнаци",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "reader",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "remove": {
     "text": "Отстрани",
@@ -287,11 +422,17 @@
     "native_review": "pending"
   },
   "result": {
-    "text": "result",
-    "identifier": "result",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "излезенКод",
+    "identifier": "излезенКод",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "result",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "run": {
     "text": "_Изврши",
@@ -308,11 +449,17 @@
     "native_review": "pending"
   },
   "seek": {
-    "text": "seek",
-    "identifier": "seek",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "поставиПозицијаВоДатотеката",
+    "identifier": "поставиПозицијаВоДатотеката",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/system-operations.tsv",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "seek",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "settings": {
     "text": "_Подесувања",
@@ -336,11 +483,17 @@
     "native_review": "pending"
   },
   "split": {
-    "text": "split",
-    "identifier": "split",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "поделенПриказ",
+    "identifier": "поделенПриказ",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "split",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "stop": {
     "text": "_Стоп",
@@ -350,11 +503,17 @@
     "native_review": "pending"
   },
   "sync": {
-    "text": "sync",
-    "identifier": "sync",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "синхронизирајДатотека",
+    "identifier": "синхронизирајДатотека",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/system-operations.tsv",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "sync",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "terminal": {
     "text": "Терминал",
@@ -371,11 +530,17 @@
     "native_review": "pending"
   },
   "thread": {
-    "text": "thread",
-    "identifier": "thread",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "нишкаНаИзвршување",
+    "identifier": "нишкаНаИзвршување",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "thread",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "toolbar": {
     "text": "_Лента со алатки",
@@ -385,25 +550,46 @@
     "native_review": "pending"
   },
   "window": {
-    "text": "window",
-    "identifier": "window",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "прозорец",
+    "identifier": "прозорец",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/mk.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "window",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "worker": {
-    "text": "worker",
-    "identifier": "worker",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "работнаНишка",
+    "identifier": "работнаНишка",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "worker",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "workspace": {
-    "text": "Workspace",
-    "identifier": "Workspace",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ПрограмерскаРаботилница",
+    "identifier": "ПрограмерскаРаботилница",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/system-operations.tsv",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "Workspace",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "write": {
     "text": "_Запиши",

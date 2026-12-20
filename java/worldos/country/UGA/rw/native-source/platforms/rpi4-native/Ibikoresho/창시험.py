@@ -34,7 +34,7 @@ def ihuriro():
             기다리기(b'jkoros-native> ',0)
             insomamabwiriza('terminal');umukondo_icyabaye(.3)
             insomamabwiriza('mkdir first; cd first; export NAME=one')
-            kohereza('vi 첫째.py\n'.encode(),b'NORMAL')
+            kohereza('vi mbere.py\n'.encode(),b'NORMAL')
             kohereza('i값 = 21\nprint(agaciro * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             kurangiza_Ofuseti=time.monotonic()+3
@@ -47,8 +47,8 @@ def ihuriro():
             kohereza(gukanda_buto(180,12),b'TERMINAL FOCUS 1');umukondo_icyabaye(.2)
             ibwiriza_uburyo();kohereza(b':wq\r')
             assert b'one:/first' in insomamabwiriza('echo "$NAME:$PWD"')
-            assert 'agaciro = 21\r\nprint(agaciro * 2)'.encode() in insomamabwiriza('cat 첫째.py')
-            결과=insomamabwiriza('python 첫째.py');assert b'42\r\n' in 결과,결과
+            assert 'agaciro = 21\r\nprint(agaciro * 2)'.encode() in insomamabwiriza('cat mbere.py')
+            Igisubizo=insomamabwiriza('python mbere.py');assert b'42\r\n' in Igisubizo,Igisubizo
             # Close the first shell with its actual title-bar X; second editor resumes.
             kohereza(gukanda_buto(560,63),b'TERMINAL FOCUS 2');umukondo_icyabaye(.2)
             ibwiriza_uburyo();kohereza(b':wq\r')

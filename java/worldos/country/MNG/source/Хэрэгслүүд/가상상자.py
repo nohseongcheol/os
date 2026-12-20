@@ -20,16 +20,16 @@ class 실행오류(RuntimeError):
 
 def Гүйцэтгэх_бүрхүүл_команд(인수):
     환경 = dict(os.environ, LC_ALL='C')
-    결과 = subprocess.run([str(утга) for утга in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    дүн = subprocess.run([str(утга) for утга in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                          env=환경, timeout=180)
-    Агуулга_утга = 결과.stdout.decode('utf-8', 'replace')
-    if 결과.returncode:
+    Агуулга_утга = дүн.stdout.decode('utf-8', 'replace')
+    if дүн.returncode:
         raise 실행오류('Тушаал гэмтэл_утга: ' + ' '.join(str(утга) for утга in 인수) + '\n' + Агуулга_утга[-10000:])
     return Агуулга_утга
 
 
 def аттрибут_утга(Агуулга_утга):
-    결과 = {}
+    дүн = {}
     for Шугам in Агуулга_утга.splitlines():
         if '=' not in Шугам:
             continue
@@ -43,16 +43,16 @@ def аттрибут_утга(Агуулга_утга):
                 if 끝 == len(утга): утга = 읽은값
             except ValueError:
                 raise 실행오류('VirtualBox аттрибут_утга формат_утга Алдаа: ' + Шугам)
-        결과[Нэр] = утга
-    return 결과
+        дүн[Нэр] = утга
+    return дүн
 
 
 def 등록목록(Агуулга_утга):
-    결과 = {}
+    дүн = {}
     for Шугам in Агуулга_утга.splitlines():
         일치 = re.fullmatch(r'"(.*)" \{([0-9a-fA-F-]{36})\}', Шугам)
-        if 일치: 결과[일치.group(2).lower()] = 일치.group(1)
-    return 결과
+        if 일치: дүн[일치.group(2).lower()] = 일치.group(1)
+    return дүн
 
 
 def 검사합(ЗАМ):
@@ -74,12 +74,12 @@ class програм_гишүүн:
     def ЗАМ(self, ижил_түвшин_утга):
         if Path(ижил_түвшин_утга).is_absolute() or '..' in Path(ижил_түвшин_утга).parts:
             raise 실행오류('잘못된 관리 ЗАМ: ' + str(ижил_түвшин_утга))
-        결과 = self.보관
+        дүн = self.보관
         for 부분 in ['.vbox'] + list(Path(ижил_түвшин_утга).parts):
-            if 부분 == '.vbox': 결과 = self.보관
-            else: 결과 = 결과 / 부분
-            if 결과.is_symlink(): raise 실행오류('Холбох 경로는 사용하지 않습니다: ' + str(결과))
-        return 결과
+            if 부분 == '.vbox': дүн = self.보관
+            else: дүн = дүн / 부분
+            if дүн.is_symlink(): raise 실행오류('Холбох 경로는 사용하지 않습니다: ' + str(дүн))
+        return дүн
 
     def Унших(self):
         ЗАМ = self.ЗАМ('state.json')
@@ -103,8 +103,8 @@ class програм_гишүүн:
         if төлөв_утга['uuid'] not in 등록됨:
             raise 실행오류('관리 VM이 등록되어 있지 않습니다. 기존 .vbox/machines 안의 VM 등록을 복구하세요. 새 VM으로 덮어쓰지 않습니다.')
         системийн_мэдээлэл = аттрибут_утга(self.Тушаал(['VBoxManage', 'showvminfo', төлөв_утга['uuid'], '--machinereadable']))
-        위치 = Path(системийн_мэдээлэл.get('CfgFile', '')).resolve()
-        if self.ЗАМ('machines').resolve() not in 위치.parents or системийн_мэдээлэл.get('UUID') != төлөв_утга['uuid']:
+        Байрлал = Path(системийн_мэдээлэл.get('CfgFile', '')).resolve()
+        if self.ЗАМ('machines').resolve() not in Байрлал.parents or системийн_мэдээлэл.get('UUID') != төлөв_утга['uuid']:
             raise 실행오류('이 프로젝트의 VM Тохиргоо ЗАМ/UUID와 일치하지 않아 변경하지 않습니다.')
         표식 = self.Тушаал(['VBoxManage', 'getextradata', төлөв_утга['uuid'], 'JKOROS/Owner']).strip()
         if 표식 != 'Value: ' + төлөв_утга['owner']:

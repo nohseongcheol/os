@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define തുറക്കുക_ഫയല് open
-#define സൃഷ്_ടിക്കുക_ഫയല് creat
-#define 파일자료읽기 read
-#define റൈറ്റ്_ചെയ്യുക_ഫയല്_ഡാറ്റാ write
-#define അടയ്ക്കുക_ഫയല് close
-#define തിരയുക_ഫയല് lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define നീക്കംചെയ്യുക_ഫയല്_എന്_ട്രി_നാ_മം unlink
-#define ഗണം_ഫയല്_ദൈര്_ഘ്യം ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int തുറക്കുക_ഫയല്(const char *ഫയല്_എന്_ട്രി_നാ_മം, int തുറക്കുക_ക്രമീകരണം, ...);
+int സൃഷ്_ടിക്കുക_ഫയല്(const char *ഫയല്_എന്_ട്രി_നാ_മം, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *ഡാറ്റാ, size_t 바이트수);
+ssize_t റൈറ്റ്_ചെയ്യുക_ഫയല്_ഡാറ്റാ(int 파일서술자, const void *ഡാറ്റാ, size_t 바이트수);
+int അടയ്ക്കുക_ഫയല്(int 파일서술자);
+off_t തിരയുക_ഫയല്(int 파일서술자, off_t ഓഫ്_സെറ്റ്_മൂല്യം, int പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int നീക്കംചെയ്യുക_ഫയല്_എന്_ട്രി_നാ_മം(const char *ഫയല്_എന്_ട്രി_നാ_മം);
+int ഗണം_ഫയല്_ദൈര്_ഘ്യം(int 파일서술자, off_t 바이트수);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *അവസ്ഥ_മൂല്യം);
+int 파일서술자제어(int 파일서술자, int ആജ്ഞ, ...);
+#ifdef __cplusplus
+}
+#endif
 #define വായന_മാത്രം_മൂല്യം O_RDONLY
 #define എഴുതാന്_മാത്രം_മൂല്യം O_WRONLY
 #define വായനാ_റൈറ്റ് O_RDWR

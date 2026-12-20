@@ -13,7 +13,7 @@ def Diriša():
     출력결과 = 기준 / 'build/verification/jvm'
     legoro_tsela = 출력결과 / 'classes'; legoro_tsela.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = 기준 / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((기준 / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((기준 / '시험/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(legoro_tsela)] + [str(molokoloko_data) for molokoloko_data in 원문목록])
     시험목록 = [('객체시험', ['Bokamorago_boleng', 'lekala_boleng', '계산가능']), ('예외시험', []), ('모음시험', []),
              ('가닥시험', ['sebadi_boleng', 'mošomo_tiro', 'threte_boleng']), ('한글시험', []), ('통신시험', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('kgonthiša_5fb2b747.꾸러미시험', []), ('진입호환시험', [])]
@@ -27,7 +27,7 @@ def Diriša():
             명령인수 = ['python3', str(기준 / 'Ditholosi/phethagatša_faele.py'), str(legoro_tsela / (Leina.replace('.', '/') + '.class'))]
             if '.' in Leina: 명령인수 += ['--class-name', Leina]
             for 포함항목 in 포함인수: 명령인수 += ['--include', str(legoro_tsela / (포함항목 + '.class'))]
-            if Leina == '한글소스': 명령인수[2] = str(기준 / '시험/자바/한글소스.java')
+            if Leina == '한글소스': 명령인수[2] = str(기준 / '시험/Java/한글소스.java')
             완료량 = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             실제결과 = 완료량.stdout.decode('utf-8').replace('\r\n', '\n')
             (출력결과 / (Leina + '.log')).write_text(실제결과, encoding='utf-8')

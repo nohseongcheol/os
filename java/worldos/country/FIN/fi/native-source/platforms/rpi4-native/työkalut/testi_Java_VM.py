@@ -13,7 +13,7 @@ def Suorita_2():
     tulos = aloite_juuri / 'build/verification/jvm'
     Luokka_polku = tulos / 'classes'; Luokka_polku.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = aloite_juuri / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((aloite_juuri / 'testit/자바').rglob('*.java'))
+    원문목록 = sorted((aloite_juuri / 'testit/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(Luokka_polku)] + [str(merkkijono_data) for merkkijono_data in 원문목록])
     testi_luettelo = [('객체시험', ['Tausta_ARVO', 'haara_ARVO', '계산가능']), ('예외시험', []), ('perintä_testi', []),
              ('가닥시험', ['laskuri_ARVO', 'tehtävä_toimi', 'säie_ARVO']), ('한글시험', []), ('testi_Verkot', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('vahvista.testi_nippu', []), ('merkintä_yhteensopivuus_testi', [])]
@@ -27,7 +27,7 @@ def Suorita_2():
             명령인수 = ['python3', str(aloite_juuri / 'työkalut/Suorita_Tiedosto.py'), str(Luokka_polku / (Nimi.replace('.', '/') + '.class'))]
             if '.' in Nimi: 명령인수 += ['--class-name', Nimi]
             for sisältää in 포함인수: 명령인수 += ['--include', str(Luokka_polku / (sisältää + '.class'))]
-            if Nimi == '한글소스': 명령인수[2] = str(aloite_juuri / 'testit/자바/한글소스.java')
+            if Nimi == '한글소스': 명령인수[2] = str(aloite_juuri / 'testit/Java/한글소스.java')
             valmis_määrä = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             todellinen_KR = valmis_määrä.stdout.decode('utf-8').replace('\r\n', '\n')
             (tulos / (Nimi + '.log')).write_text(todellinen_KR, encoding='utf-8')

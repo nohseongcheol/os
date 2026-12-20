@@ -37,7 +37,7 @@ public class 창예제 implements 실행할일, 동작받이 {
 
     public void 실행하기() { 창열기(); }
     public void 동작받기(동작알림 알림) {
-        출력.줄쓰기("동작 알림: " + 알림.명령글());
+        출력.줄쓰기("tego 알림: " + 알림.명령글());
         인사하기();
     }
     public static void 시작() {

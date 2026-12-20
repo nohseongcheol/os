@@ -12,14 +12,14 @@ public final class 실행파일적재기 {
         private final int 깃발;
         private final int 주소;
         private final int 파일위치;
-        private final int 크기;
+        private final int Быдӟалаез;
 
-        구역(int 종류, int 깃발, int 주소, int 파일위치, int 크기) {
+        구역(int 종류, int 깃발, int 주소, int 파일위치, int Быдӟалаез) {
             this.종류 = 종류;
             this.깃발 = 깃발;
             this.주소 = 주소;
             this.파일위치 = 파일위치;
-            this.크기 = 크기;
+            this.Быдӟалаез = Быдӟалаез;
         }
 
         public int 종류() {
@@ -38,8 +38,8 @@ public final class 실행파일적재기 {
             return 파일위치;
         }
 
-        public int 크기() {
-            return 크기;
+        public int Быдӟалаез() {
+            return Быдӟалаез;
         }
     }
 
@@ -61,52 +61,52 @@ public final class 실행파일적재기 {
         }
     }
 
-    public 실행영상 검사(byte[] 자료) {
-        if (자료 == null || 자료.length < 52
-                || 자료[0] != 0x7f || 자료[1] != 'E' || 자료[2] != 'L' || 자료[3] != 'F') {
+    public 실행영상 검사(byte[] тодэт) {
+        if (тодэт == null || тодэт.length < 52
+                || тодэт[0] != 0x7f || тодэт[1] != 'E' || тодэт[2] != 'L' || тодэт[3] != 'F') {
             throw new IllegalArgumentException("ELF 마법값이 올바르지 않습니다.");
         }
-        if (자료[4] != 1 || 자료[5] != 1) {
+        if (тодэт[4] != 1 || тодэт[5] != 1) {
             throw new IllegalArgumentException("ELF32 little-endian 형식이 아닙니다.");
         }
-        int 시작주소 = 정수읽기(자료, 24);
-        int 구역표위치 = 정수읽기(자료, 32);
-        int 구역항목크기 = 짧은정수읽기(자료, 46);
-        int 구역수 = 짧은정수읽기(자료, 48);
+        int 시작주소 = 정수읽기(тодэт, 24);
+        int 구역표위치 = 정수읽기(тодэт, 32);
+        int 구역항목크기 = 짧은정수읽기(тодэт, 46);
+        int 구역수 = 짧은정수읽기(тодэт, 48);
         if (구역항목크기 < 40 || 구역표위치 < 0
-                || (long) 구역표위치 + (long) 구역항목크기 * 구역수 > 자료.length) {
+                || (long) 구역표위치 + (long) 구역항목크기 * 구역수 > тодэт.length) {
             throw new IllegalArgumentException("ELF 구역표 범위가 올바르지 않습니다.");
         }
         List<구역> 구역들 = new ArrayList<구역>();
         for (int 번호 = 0; 번호 < 구역수; 번호++) {
             int 위치 = 구역표위치 + 번호 * 구역항목크기;
-            int 종류 = 정수읽기(자료, 위치 + 4);
-            int 깃발 = 정수읽기(자료, 위치 + 8);
-            int 주소 = 정수읽기(자료, 위치 + 12);
-            int 파일위치 = 정수읽기(자료, 위치 + 16);
-            int 크기 = 정수읽기(자료, 위치 + 20);
-            if (크기 < 0 || (종류 != 8 && ((long) 파일위치 + 크기 > 자료.length || 파일위치 < 0))) {
-                throw new IllegalArgumentException("ELF 구역 자료 범위가 올바르지 않습니다.");
+            int 종류 = 정수읽기(тодэт, 위치 + 4);
+            int 깃발 = 정수읽기(тодэт, 위치 + 8);
+            int 주소 = 정수읽기(тодэт, 위치 + 12);
+            int 파일위치 = 정수읽기(тодэт, 위치 + 16);
+            int Быдӟалаез = 정수읽기(тодэт, 위치 + 20);
+            if (Быдӟалаез < 0 || (종류 != 8 && ((long) 파일위치 + Быдӟалаез > тодэт.length || 파일위치 < 0))) {
+                throw new IllegalArgumentException("ELF 구역 тодэт 범위가 올바르지 않습니다.");
             }
-            구역들.add(new 구역(종류, 깃발, 주소, 파일위치, 크기));
+            구역들.add(new 구역(종류, 깃발, 주소, 파일위치, Быдӟалаез));
         }
         return new 실행영상(시작주소, 구역들);
     }
 
-    private int 정수읽기(byte[] 자료, int 위치) {
-        if (위치 < 0 || 위치 > 자료.length - 4) {
+    private int 정수읽기(byte[] тодэт, int 위치) {
+        if (위치 < 0 || 위치 > тодэт.length - 4) {
             throw new IllegalArgumentException("ELF 정수 범위를 벗어났습니다.");
         }
-        return (자료[위치] & 0xff)
-                | ((자료[위치 + 1] & 0xff) << 8)
-                | ((자료[위치 + 2] & 0xff) << 16)
-                | ((자료[위치 + 3] & 0xff) << 24);
+        return (тодэт[위치] & 0xff)
+                | ((тодэт[위치 + 1] & 0xff) << 8)
+                | ((тодэт[위치 + 2] & 0xff) << 16)
+                | ((тодэт[위치 + 3] & 0xff) << 24);
     }
 
-    private int 짧은정수읽기(byte[] 자료, int 위치) {
-        if (위치 < 0 || 위치 > 자료.length - 2) {
+    private int 짧은정수읽기(byte[] тодэт, int 위치) {
+        if (위치 < 0 || 위치 > тодэт.length - 2) {
             throw new IllegalArgumentException("ELF 짧은 정수 범위를 벗어났습니다.");
         }
-        return (자료[위치] & 0xff) | ((자료[위치 + 1] & 0xff) << 8);
+        return (тодэт[위치] & 0xff) | ((тодэт[위치 + 1] & 0xff) << 8);
     }
 }

@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java Clase_VALOR 파일에서 독립 ARM64 커널용 C 원문을 만든다. hospedar JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Tradución_erro extends RuntimeException {
-        Tradución_erro(String 설명) { super(설명); }
+        Tradución_erro(String Descrición) { super(Descrición); }
     }
     static final class datos_Lector {
         final byte[] datos;
@@ -56,8 +56,8 @@ public final class 기계어미리번역 {
             Lector_VALOR.Lectura(4);
             int elemento_CONTAR = Lector_VALOR.두바이트(); 상수종류 = new int[elemento_CONTAR]; constante_datos = new Object[elemento_CONTAR];
             for (int 순번 = 1; 순번 < elemento_CONTAR; 순번++) {
-                int 종류 = Lector_VALOR.한바이트(); 상수종류[순번] = 종류;
-                switch (종류) {
+                int tipo = Lector_VALOR.한바이트(); 상수종류[순번] = tipo;
+                switch (tipo) {
                     case 1:
                         int duración_VALOR = Lector_VALOR.두바이트();
                         byte[] carácter_búfer = Lector_VALOR.Lectura(duración_VALOR), 길이붙인자료 = new byte[duración_VALOR + 2];
@@ -71,7 +71,7 @@ public final class 기계어미리번역 {
                     case 9: case 10: case 11: case 12: case 18:
                         constante_datos[순번] = new int[]{Lector_VALOR.두바이트(), Lector_VALOR.두바이트()}; break;
                     case 15: constante_datos[순번] = new int[]{Lector_VALOR.한바이트(), Lector_VALOR.두바이트()}; break;
-                    default: throw new Tradución_erro("지원하지 않는 constante_VALOR 종류: " + 종류);
+                    default: throw new Tradución_erro("지원하지 않는 constante_VALOR tipo: " + tipo);
                 }
             }
             Lector_VALOR.두바이트(); Nome = nome_de_clase(Lector_VALOR.두바이트());
@@ -134,10 +134,10 @@ public final class 기계어미리번역 {
         }
         return RESULTANTE;
     }
-    static String símbolo(String 종류, String... 부분들) {
+    static String símbolo(String tipo, String... 부분들) {
         try {
             byte[] hash_Ficheiro = MessageDigest.getInstance("SHA-256").digest(String.join("\0", 부분들).getBytes(StandardCharsets.UTF_8));
-            StringBuilder Texto = new StringBuilder("j_" + 종류 + "_");
+            StringBuilder Texto = new StringBuilder("j_" + tipo + "_");
             for (int 순번 = 0; 순번 < 12; 순번++) Texto.append(String.format(Locale.ROOT, "%02x", hash_Ficheiro[순번] & 255));
             return Texto.toString();
         } catch (Exception ERRO) { throw new Tradución_erro(ERRO.toString()); }
@@ -185,7 +185,7 @@ public final class 기계어미리번역 {
         for (int 순번 = 0; 순번 < elemento_CONTAR; 순번++) 인수들.add("word a" + 순번);
         return "static word " + símbolo("method", Material_de_referencia.부분들()) + "(" + (elemento_CONTAR == 0 ? "void" : String.join(", ", 인수들)) + ")";
     }
-    void cheque_local(int ÍNDICE, int 지역변수수) { if (ÍNDICE < 0 || ÍNDICE >= 지역변수수) throw new Tradución_erro("local_Ámbito 변수 ÍNDICE clip ERRO"); }
+    void cheque_local(int ÍNDICE, int 지역변수수) { if (ÍNDICE < 0 || ÍNDICE >= 지역변수수) throw new Tradución_erro("local_Ámbito Variábeis ÍNDICE clip ERRO"); }
     void 분기넣기(List<String> Saída, Set<Integer> ramificación_Lista, int Posición, int 이동량, String condición) {
         int destino_VALOR = Posición + 이동량; ramificación_Lista.add(destino_VALOR);
         Saída.add((condición == null ? "" : "if (" + condición + ") ") + "goto b" + destino_VALOR + ";");
@@ -195,7 +195,7 @@ public final class 기계어미리번역 {
         datos_Lector Lector_VALOR = new datos_Lector(corpo_datos); int 쌓임깊이 = Lector_VALOR.두바이트(), 지역변수수 = Lector_VALOR.두바이트();
         datos_Lector comando_datos = new datos_Lector(Lector_VALOR.Lectura(Lector_VALOR.네바이트()));
         if (Lector_VALOR.두바이트() != 0) throw new Tradución_erro("try/catch/finally 미지원");
-        함수형식 formato_VALOR = new 함수형식(FUNCIÓN_VALOR.서술); if (지역변수수 < formato_VALOR.Argumentos.size()) throw new Tradución_erro("매개변수보다 적은 local_Ámbito 변수");
+        함수형식 formato_VALOR = new 함수형식(FUNCIÓN_VALOR.서술); if (지역변수수 < formato_VALOR.Argumentos.size()) throw new Tradución_erro("매개변수보다 적은 local_Ámbito Variábeis");
         Clase_datos Clase_VALOR = 클래스들.get(FUNCIÓN_VALOR.propietario_VALOR);
         List<String> Saída = new ArrayList<>(); Saída.add(함수원형(FUNCIÓN_VALOR) + " {");
         Saída.add("word s[" + Math.max(쌓임깊이, 1) + "], l[" + Math.max(지역변수수, 1) + "] = {0}, a,b,c,d; size_t sp = 0;");
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (comando_datos.Posición % 4 != 0) comando_datos.한바이트();
                 int valor_predefinido = comando_datos.네바이트(); Saída.add("a = POP();");
                 if (Orde == 170) {
-                    int 아래 = comando_datos.네바이트(), 위 = comando_datos.네바이트(); long elemento_CONTAR = (long)위 - 아래 + 1;
+                    int Inferior = comando_datos.네바이트(), Superior = comando_datos.네바이트(); long elemento_CONTAR = (long)Superior - Inferior + 1;
                     if (elemento_CONTAR < 1 || elemento_CONTAR > (comando_datos.datos.length - comando_datos.Posición) / 4) throw new Tradución_erro("switch clip ERRO");
-                    for (long VALOR = 아래; VALOR <= 위; VALOR++) 분기넣기(Saída, ramificación_Lista, Posición, comando_datos.네바이트(), "(int32_t)a == (" + VALOR + ")");
+                    for (long VALOR = Inferior; VALOR <= Superior; VALOR++) 분기넣기(Saída, ramificación_Lista, Posición, comando_datos.네바이트(), "(int32_t)a == (" + VALOR + ")");
                 } else {
                     int elemento_CONTAR = comando_datos.네바이트(), frontal_datos = 0;
                     if (elemento_CONTAR < 0 || elemento_CONTAR > (comando_datos.datos.length - comando_datos.Posición) / 8) throw new Tradución_erro("switch Tamaño ERRO");
@@ -295,7 +295,7 @@ public final class 기계어미리번역 {
         }
         if (selección_VALOR == null || (함수들.get(selección_VALOR).acceso_introdución & 0x100) != 0) throw new Tradución_erro("내보낼 함수가 없음 또는 native FUNCIÓN_VALOR");
         함수형식 formato_VALOR = new 함수형식(selección_VALOR.서술);
-        if ((진입점여부 && !formato_VALOR.Argumentos.isEmpty()) || !Arrays.asList("V", "I").contains(formato_VALOR.devolver_medida)) throw new Tradución_erro("introdución_p_VALOR 또는 C 경계 formato_VALOR ERRO");
+        if ((진입점여부 && !formato_VALOR.Argumentos.isEmpty()) || !Arrays.asList("V", "I").contains(formato_VALOR.devolver_medida)) throw new Tradución_erro("introdución_p_VALOR 또는 C fronteira formato_VALOR ERRO");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
         for (int 순번 = 0; 순번 < formato_VALOR.Argumentos.size(); 순번++) {
             if (!formato_VALOR.Argumentos.get(순번).equals("I")) throw new Tradución_erro("C 경계는 int 인수만 soporte_VALOR");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = 토막식.matcher(FONTE); StringBuffer RESULTANTE = new StringBuffer();
         while (찾개.find()) {
-            String Nome = 찾개.group(), 새이름 = Nome;
+            String Nome = 찾개.group(), Novo_nome = Nome;
             if (!Nome.startsWith("//") && !Nome.startsWith("/*") && !Nome.startsWith("\"") && !Nome.startsWith("'") && !공개이름.contains(Nome)) {
-                새이름 = nome_táboa.getOrDefault(Nome, Nome);
-                if (Nome.matches("a[0-9]+")) 새이름 = "Argumentos" + Nome.substring(1);
-                if (Nome.matches("b[0-9]+")) 새이름 = "ramificación" + Nome.substring(1);
+                Novo_nome = nome_táboa.getOrDefault(Nome, Nome);
+                if (Nome.matches("a[0-9]+")) Novo_nome = "Argumentos" + Nome.substring(1);
+                if (Nome.matches("b[0-9]+")) Novo_nome = "ramificación" + Nome.substring(1);
                 if (범용표기) {
                     StringBuilder notación_VALOR = new StringBuilder();
-                    for (char carácter_VALOR : 새이름.toCharArray()) notación_VALOR.append(carácter_VALOR < 128 ? Character.toString(carácter_VALOR) : String.format(Locale.ROOT, "\\u%04x", (int)carácter_VALOR));
-                    새이름 = notación_VALOR.toString();
+                    for (char carácter_VALOR : Novo_nome.toCharArray()) notación_VALOR.append(carácter_VALOR < 128 ? Character.toString(carácter_VALOR) : String.format(Locale.ROOT, "\\u%04x", (int)carácter_VALOR));
+                    Novo_nome = notación_VALOR.toString();
                 }
             }
-            찾개.appendReplacement(RESULTANTE, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(RESULTANTE, Matcher.quoteReplacement(Novo_nome));
         }
         찾개.appendTail(RESULTANTE); return RESULTANTE.toString();
     }
@@ -376,7 +376,7 @@ public final class 기계어미리번역 {
         datos_Lector Lector_VALOR = new datos_Lector(corpo_do_texto); Lector_VALOR.두바이트(); int local_CONTAR = Lector_VALOR.두바이트();
         datos_Lector comando_datos = new datos_Lector(Lector_VALOR.Lectura(Lector_VALOR.네바이트()));
         if (Lector_VALOR.두바이트() != 0) throw new Tradución_erro("try/catch/finally 미지원");
-        함수형식 formato_VALOR = new 함수형식(FUNCIÓN_VALOR.서술); if (local_CONTAR < formato_VALOR.Argumentos.size()) throw new Tradución_erro("매개변수보다 적은 local_Ámbito 변수");
+        함수형식 formato_VALOR = new 함수형식(FUNCIÓN_VALOR.서술); if (local_CONTAR < formato_VALOR.Argumentos.size()) throw new Tradución_erro("매개변수보다 적은 local_Ámbito Variábeis");
         Collections.addAll(Liña,".text",".globl " + 표식,".type " + 표식 + ", @function",표식 + ":","pushl %ebp","movl %esp, %ebp","subl $" + local_CONTAR * 4 + ", %esp");
         for (int 순번 = 0; 순번 < formato_VALOR.Argumentos.size(); 순번++) Collections.addAll(Liña,"movl " + (8 + 4 * (formato_VALOR.Argumentos.size() - 순번 - 1)) + "(%ebp), %eax","movl %eax, -" + (4 * (순번 + 1)) + "(%ebp)");
         Clase_datos Clase_VALOR = 클래스들.get(FUNCIÓN_VALOR.propietario_VALOR); Set<Integer> 경계들 = new HashSet<>(), ramificación_Lista = new HashSet<>();
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (Orde == 170 || Orde == 171) {
                 while (comando_datos.Posición % 4 != 0) comando_datos.한바이트();
                 int valor_predefinido = Posición + comando_datos.네바이트(); ramificación_Lista.add(valor_predefinido); Liña.add("popl %eax");
-                int elemento_CONTAR, 아래 = 0;
-                if (Orde == 170) { 아래 = comando_datos.네바이트(); int 위 = comando_datos.네바이트(); long duración_VALOR = (long)위 - 아래 + 1; if (duración_VALOR < 1 || duración_VALOR > (comando_datos.datos.length - comando_datos.Posición) / 4) throw new Tradución_erro("switch clip ERRO"); elemento_CONTAR = (int)duración_VALOR; }
+                int elemento_CONTAR, Inferior = 0;
+                if (Orde == 170) { Inferior = comando_datos.네바이트(); int Superior = comando_datos.네바이트(); long duración_VALOR = (long)Superior - Inferior + 1; if (duración_VALOR < 1 || duración_VALOR > (comando_datos.datos.length - comando_datos.Posición) / 4) throw new Tradución_erro("switch clip ERRO"); elemento_CONTAR = (int)duración_VALOR; }
                 else { elemento_CONTAR = comando_datos.네바이트(); if (elemento_CONTAR < 0 || elemento_CONTAR > (comando_datos.datos.length - comando_datos.Posición) / 8) throw new Tradución_erro("switch Tamaño ERRO"); }
                 for (int 순번 = 0; 순번 < elemento_CONTAR; 순번++) {
-                    int VALOR = Orde == 170 ? 아래 + 순번 : comando_datos.네바이트(), destino_VALOR = Posición + comando_datos.네바이트(); ramificación_Lista.add(destino_VALOR);
+                    int VALOR = Orde == 170 ? Inferior + 순번 : comando_datos.네바이트(), destino_VALOR = Posición + comando_datos.네바이트(); ramificación_Lista.add(destino_VALOR);
                     Collections.addAll(Liña,"cmpl $" + VALOR + ", %eax","je " + 표식 + "_b" + destino_VALOR);
                 }
                 Liña.add("jmp " + 표식 + "_b" + valor_predefinido);
@@ -508,10 +508,10 @@ public final class 기계어미리번역 {
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",Clase_camiño.toString(),"-sourcepath",Clase_camiño.toString(),"-d",Clase_camiño.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int fonte_CONTAR = 0;
-            for (Path 입력 : 입력들) {
-                if (Saída.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new Tradución_erro("Saída 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); fonte_CONTAR++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path Entrada : 입력들) {
+                if (Saída.toAbsolutePath().normalize().equals(Entrada.toAbsolutePath().normalize())) throw new Tradución_erro("Saída 파일과 입력이 같음");
+                if (Entrada.toString().endsWith(".java")) { 자바명령.add(Entrada.toString()); fonte_CONTAR++; }
+                else if (Entrada.toString().endsWith(".class")) 바이트코드.add(Entrada);
                 else throw new Tradución_erro(".java 또는 .class만 soporte_VALOR");
             }
             if (fonte_CONTAR > 0) executar_ferramenta(자바명령);
@@ -535,9 +535,9 @@ public final class 기계어미리번역 {
             Files.writeString(Paths.get(Saída + ".s"),조립,StandardCharsets.UTF_8);
             List<String> símbolo_datos = new ArrayList<>(), datos_de_orixe = new ArrayList<>();
             for (함수참조 Material_de_referencia : CONVERTER_VALOR.함수들.keySet()) símbolo_datos.add(datos_cadea(símbolo("method",Material_de_referencia.부분들())) + ":" + datos_cadea(Material_de_referencia.propietario_VALOR + "." + Material_de_referencia.Nome + Material_de_referencia.서술));
-            for (Path 입력 : 입력들) {
-                byte[] hash_Ficheiro = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder Texto = new StringBuilder(); for (byte VALOR : hash_Ficheiro) Texto.append(String.format(Locale.ROOT,"%02x",VALOR & 255));
-                datos_de_orixe.add(datos_cadea(입력.toAbsolutePath().toString()) + ":" + datos_cadea(Texto.toString()));
+            for (Path Entrada : 입력들) {
+                byte[] hash_Ficheiro = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(Entrada)); StringBuilder Texto = new StringBuilder(); for (byte VALOR : hash_Ficheiro) Texto.append(String.format(Locale.ROOT,"%02x",VALOR & 255));
+                datos_de_orixe.add(datos_cadea(Entrada.toAbsolutePath().toString()) + ":" + datos_cadea(Texto.toString()));
             }
             Files.writeString(Paths.get(Saída + ".json"),"{\"target\":" + datos_cadea(obxectivo_VALOR) + ",\"entry\":" + datos_cadea(introdución_p) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",símbolo_datos) + "},\"sources\":{" + String.join(",",datos_de_orixe) + "}}\n",StandardCharsets.UTF_8);
         } finally {

@@ -74,12 +74,12 @@ public final class 전체시험 {
         과정 부모 = 커널.첫과정();
         체계호출 호출 = 커널.체계호출();
         int 서술자 = 호출.열기(부모, "/시험", 체계호출.읽기만);
-        확인(서술자 >= 3, "파일 열기");
+        확인(서술자 >= 3, "Waihona 열기");
 
         byte[] 받을곳 = new byte[내용.length];
-        확인(호출.읽기(부모, 서술자, 받을곳, 받을곳.length) == 내용.length, "파일 읽기");
-        확인(Arrays.equals(내용, 받을곳), "파일 내용");
-        확인(호출.위치옮기기(부모, 서술자, 0, 체계호출.찾기시작) == 0, "파일 위치 이동");
+        확인(호출.읽기(부모, 서술자, 받을곳, 받을곳.length) == 내용.length, "Waihona 읽기");
+        확인(Arrays.equals(내용, 받을곳), "Waihona 내용");
+        확인(호출.위치옮기기(부모, 서술자, 0, 체계호출.찾기시작) == 0, "Waihona 위치 이동");
 
         int 복제서술자 = 호출.서술자복제(부모, 서술자);
         확인(복제서술자 >= 0, "서술자 복제");
@@ -124,7 +124,7 @@ public final class 전체시험 {
         확인(영상.구역들().size() == 1 && 영상.구역들().get(0).종류() == 8, "ELF 빈 자료 구역");
         int 서술자 = 커널.체계호출().열기(커널.첫과정(), "시험", 체계호출.읽기만);
         확인(커널.체계호출().파일제어(커널.첫과정(), 서술자, 2, 1) == 0, "실행 시 닫기 설정");
-        확인(커널.체계호출().실행(커널.첫과정(), 자료, new String[] {"시험", "값"}, new String[] {"언어=한국어"}) == 0, "ELF 실행 영상 적재");
+        확인(커널.체계호출().실행(커널.첫과정(), 자료, new String[] {"시험", "값"}, new String[] {"ʻōlelo=한국어"}) == 0, "ELF 실행 영상 적재");
         확인(커널.첫과정().실행시작주소() == 0x04001000, "실행 시작 주소 반영");
         확인(커널.첫과정().실행인자().length == 2 && 커널.첫과정().환경값().length == 1, "실행 인자와 환경");
         확인(!커널.첫과정().파일서술자().열려있음(서술자), "실행 시 서술자 닫기");
@@ -142,7 +142,7 @@ public final class 전체시험 {
 
     private static void 하드웨어시험(호스트하드웨어 장치) {
         장치.포트바이트쓰기(0x3f8, 0xab);
-        확인(장치.포트바이트읽기(0x3f8) == 0xab, "포트 입출력 경계");
+        확인(장치.포트바이트읽기(0x3f8) == 0xab, "포트 입출력 anapuni");
         확인(장치.직렬기록().contains("JUsaOS"), "직렬 기록");
     }
 
@@ -193,7 +193,7 @@ public final class 전체시험 {
 
         통신망계층 계층 = new 통신망계층();
         int[] 받은수 = new int[1];
-        계층.사용자자료단위등록(7, (자료, 시작, 길이) -> 받은수[0]++);
+        계층.사용자자료단위등록(7, (자료, 시작, lōʻihi) -> 받은수[0]++);
         byte[] 틀 = new byte[14 + 20 + 8];
         틀[12] = 0x08;
         틀[13] = 0x00;
@@ -217,23 +217,23 @@ public final class 전체시험 {
         확인(시계.지난밀리초() == 100, "시계 틱 변환");
     }
 
-    private static void 정수쓰기(byte[] 자료, int 위치, int 값) {
-        자료[위치] = (byte) 값;
-        자료[위치 + 1] = (byte) (값 >>> 8);
-        자료[위치 + 2] = (byte) (값 >>> 16);
-        자료[위치 + 3] = (byte) (값 >>> 24);
+    private static void 정수쓰기(byte[] 자료, int 위치, int Helu) {
+        자료[위치] = (byte) Helu;
+        자료[위치 + 1] = (byte) (Helu >>> 8);
+        자료[위치 + 2] = (byte) (Helu >>> 16);
+        자료[위치 + 3] = (byte) (Helu >>> 24);
     }
 
-    private static void 짧은정수쓰기(byte[] 자료, int 위치, int 값) {
-        자료[위치] = (byte) 값;
-        자료[위치 + 1] = (byte) (값 >>> 8);
+    private static void 짧은정수쓰기(byte[] 자료, int 위치, int Helu) {
+        자료[위치] = (byte) Helu;
+        자료[위치 + 1] = (byte) (Helu >>> 8);
     }
 
-    private static void 확인(boolean 조건, String 이름) {
+    private static void 확인(boolean 조건, String inoa) {
         if (!조건) {
-            throw new AssertionError("실패: " + 이름);
+            throw new AssertionError("hāʻule: " + inoa);
         }
         통과수++;
-        System.out.println("통과: " + 이름);
+        System.out.println("통과: " + inoa);
     }
 }

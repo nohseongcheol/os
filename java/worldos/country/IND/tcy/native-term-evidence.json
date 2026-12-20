@@ -38,5 +38,180 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "ಸಂಯೋಜನೆಲು",
+      "오류": "ದೋಷ",
+      "이름": "ಪುದರ್",
+      "크기": "ಗಾತ್ರೊ",
+      "파일": "ಫೈಲ್",
+      "도구": "ಉಪಕರಣೊಲು",
+      "취소": "ವಜಾ_ಮಲ್ಪುಲೆ",
+      "파일명": "ಕಡತದ_ಪುದರ್",
+      "값": "ಬಿಲೆ",
+      "글쇠판": "ಕೀಬೋರ್ಡ್",
+      "색": "ಬಣ್ಣೊ",
+      "설명": "ವಿವರಣೆ",
+      "암호": "ಪ್ರವೇಸೊಪದೊ",
+      "언어": "ಬಾಸೆ",
+      "판번호": "ಆವೃತ್ತಿ",
+      "둘": "ಎರಡ್",
+      "하나": "ಒಂಜಿ",
+      "test_언어": "test_ಬಾಸೆ",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "ಬಿಲೆ",
+      "mw/redirect-value"
+    ],
+    "글쇠판": [
+      "ಕೀಬೋರ್ಡ್",
+      "wd/Q250"
+    ],
+    "도구": [
+      "ಉಪಕರಣೊಲು",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "ಎರಡ್",
+      "wikt-native/Tulu",
+      {
+        "entry_language": "Tulu",
+        "form": "*ir-",
+        "language": "dra-pro",
+        "relation": "inherited"
+      }
+    ],
+    "색": [
+      "ಬಣ್ಣೊ",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "ವಿವರಣೆ",
+      "mw/listfiles_description"
+    ],
+    "암호": [
+      "ಪ್ರವೇಸೊಪದೊ",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "ಬಾಸೆ",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "tcy",
+        "form": "भाषा",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "ಕಡತದ ಪುದರ್",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "ಆವೃತ್ತಿ",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "ಒಂಜಿ",
+      "wikt-native/Tulu",
+      {
+        "entry_language": "Tulu",
+        "form": "*onṯu",
+        "language": "dra-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "wikt-native/Tulu/ಎರಡ್": {
+      "url": "https://en.wiktionary.org/wiki/%E0%B2%8E%E0%B2%B0%E0%B2%A1%E0%B3%8D#Tulu",
+      "language": "tcy"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt-native/Tulu/ಒಂಜಿ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%B2%92%E0%B2%82%E0%B2%9C%E0%B2%BF#Tulu",
+      "language": "tcy"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_ಬಾಸೆ",
+      "subject_role": "언어",
+      "attestation": [
+        "ಬಾಸೆ",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "tcy",
+          "form": "भाषा",
+          "language": "sa",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

@@ -53,10 +53,10 @@ public final class Workspace {
 
     private boolean save() {
         try {
-            Path file = directory.resolve(path.getText()).normalize();
-            Files.createDirectories(file.getParent());
-            Files.writeString(file, source.getText(), StandardCharsets.UTF_8);
-            append(label("save") + ": " + file + "\n");
+            Path फाइल = directory.resolve(path.getText()).normalize();
+            Files.createDirectories(फाइल.getParent());
+            Files.writeString(फाइल, source.getText(), StandardCharsets.UTF_8);
+            append(label("save") + ": " + फाइल + "\n");
             return true;
         } catch (Exception exception) { error(exception); return false; }
     }
@@ -75,14 +75,14 @@ public final class Workspace {
 
     private void compile(boolean run) {
         if (!save()) return;
-        String file = directory.resolve(path.getText()).toString();
+        String फाइल = directory.resolve(path.getText()).toString();
         String className = name.getText().trim();
         String text = arguments.getText();
         worker.submit(() -> {
             try {
                 Files.createDirectories(directory.resolve("classes"));
                 int result = execute(Arrays.asList("javac", "-encoding", "UTF-8", "-cp", "/opt/worldos/edition.jar",
-                        "-d", directory.resolve("classes").toString(), file));
+                        "-d", directory.resolve("classes").toString(), फाइल));
                 if (run && result == 0) {
                     List<String> command = new ArrayList<>(Arrays.asList("java", "-cp", directory.resolve("classes")
                             + File.pathSeparator + "/opt/worldos/edition.jar", className));
@@ -135,9 +135,9 @@ public final class Workspace {
         output.setFont(new Font("Monospaced", Font.PLAIN, 14));
         output.setEditable(false);
         JPanel panel = new JPanel(new GridLayout(0, 1));
-        JPanel file = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        file.add(new JLabel(label("file"))); file.add(path);
-        panel.add(file);
+        JPanel फाइल = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        फाइल.add(new JLabel(label("file"))); फाइल.add(path);
+        panel.add(फाइल);
         JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.LEADING));
         button(toolbar, "open", () -> choose());
         button(toolbar, "save", () -> save());

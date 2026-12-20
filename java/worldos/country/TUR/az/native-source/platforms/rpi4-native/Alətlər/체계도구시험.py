@@ -22,10 +22,10 @@ def İcra_Et():
     parser_48ee4b1b=argparse.ArgumentParser();parser_48ee4b1b.add_argument('--edition',type=Path);parser_48ee4b1b.add_argument('--output',type=Path);parser_48ee4b1b.add_argument('--poweroff-only',action='store_true');인수=parser_48ee4b1b.parse_args()
     Project_kök=Path(__file__).resolve().parents[1];Sazlama={};ad_cədvəl={}
     if 인수.edition:
-        나라=인수.edition.resolve();Sazlama=json.loads((나라/'native.json').read_text());ad_cədvəl=Sazlama['identifiers'];Project_kök=나라/Sazlama['source']/Sazlama['native']
+        ölkə=인수.edition.resolve();Sazlama=json.loads((ölkə/'native.json').read_text());ad_cədvəl=Sazlama['identifiers'];Project_kök=ölkə/Sazlama['source']/Sazlama['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        host=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(ölkə/'native-edition.py'),'check'])
+        host=ölkə/'host/qemu'
         if host.is_file():os.environ['QEMU_AARCH64']=str(host)
     Alətlər=Project_kök/Path(Sazlama.get('runner','Alətlər/icra_etmək_əmr.py')).parent
     sys.path.insert(0,str(Alətlər))
@@ -43,7 +43,7 @@ def İcra_Et():
                '10.0.2.2':ipSettings['GATEWAY'],'255.255.255.0':ipSettings['NETMASK']}
     def ipTestText(text):
         return re.sub(r'10\.0\.2\.(?:254|15|20|21|0|2)(?![0-9])|255\.255\.255\.0',lambda match:ipTestMap[match.group()],text)
-    출력=인수.output or Project_kök/'build/verification/system-tools';출력.mkdir(parents=True,exist_ok=True)
+    çıxış=인수.output or Project_kök/'build/verification/system-tools';çıxış.mkdir(parents=True,exist_ok=True)
     hesabat_VALUE={'passed':False,'country':Sazlama.get('country','jkoros'),'linux_loaded':False,'kernel_sha256':hashlib.sha256((Project_kök/'build/kernel8.img').read_bytes()).hexdigest(),'checks':[]}
     LOG_yaz=bytearray();SEQUENCE_VALUE=[0]
     with tempfile.TemporaryDirectory(prefix='native-system-') as 임시:
@@ -137,7 +137,7 @@ def İcra_Et():
                 if Proses_VALUE.poll() is None:os.killpg(Proses_VALUE.pid,signal.SIGTERM)
                 try:Proses_VALUE.wait(timeout=10)
                 except subprocess.TimeoutExpired:Proses_VALUE.kill();Proses_VALUE.wait()
-                CHOOSE_element.close();(출력/'serial.log').write_bytes(LOG_yaz);(출력/'report.json').write_text(json.dumps(hesabat_VALUE,ensure_ascii=False,indent=2)+'\n')
+                CHOOSE_element.close();(çıxış/'serial.log').write_bytes(LOG_yaz);(çıxış/'report.json').write_text(json.dumps(hesabat_VALUE,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({Açar_VALUE:VALUE for Açar_VALUE,VALUE in hesabat_VALUE.items() if Açar_VALUE!='network_trace'},ensure_ascii=False),flush=True)
 
 

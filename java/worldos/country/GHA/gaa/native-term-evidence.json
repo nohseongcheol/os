@@ -38,5 +38,159 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "Tɔtɔmɔ",
+      "파일": "Faili",
+      "도구": "Nitsumɔ_nibii",
+      "취소": "Foo_mli",
+      "값": "Ejala",
+      "둘": "enyɔ̃",
+      "암호": "Paswɛdi",
+      "왼쪽": "abɛku",
+      "초": "sɛkɛnsii",
+      "하나": "ekome",
+      "넷째": "nɔ_ni_ji_ejwɛ",
+      "다섯째": "nɔ_ni_ji_enumɔ",
+      "둘째": "nɔ_ni_ji_enyɔ",
+      "셋째": "nɔ_ni_ji_etɛ",
+      "첫째": "klɛŋklɛŋ",
+      "자바": "Java",
+      "파이썬": "Python",
+      "계속": "Tsanɔ",
+      "성공": "Ŋnkunim"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Ejala",
+      "mw/redirect-value"
+    ],
+    "계속": [
+      "Tsanɔ",
+      "commonvoice/gaa/pages/contribute/common.ftl#continue"
+    ],
+    "넷째": [
+      "nɔ ni ji ejwɛ",
+      "number-tables/ga.htm"
+    ],
+    "다섯째": [
+      "nɔ ni ji enumɔ",
+      "number-tables/ga.htm"
+    ],
+    "도구": [
+      "Nitsumɔ nibii",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "enyɔ̃",
+      "wikt/two"
+    ],
+    "둘째": [
+      "nɔ ni ji enyɔ",
+      "number-tables/ga.htm"
+    ],
+    "성공": [
+      "Ŋnkunim",
+      "commonvoice/gaa/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "nɔ ni ji etɛ",
+      "number-tables/ga.htm"
+    ],
+    "암호": [
+      "Paswɛdi",
+      "mw/userlogin-yourpassword"
+    ],
+    "왼쪽": [
+      "abɛku",
+      "panlex/207/gaa-000/200"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "klɛŋklɛŋ",
+      "number-tables/ga.htm"
+    ],
+    "초": [
+      "sɛkɛnsii",
+      "cldr/duration-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ekome",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/gaa/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/gaa/pages/contribute/common.ftl"
+    },
+    "number-tables/ga.htm": {
+      "language": "Ga",
+      "sha256": "20dd9c4a84750c5f802a7656ef62ac869307ca2bc82e403d7f7c1064a5b8831b",
+      "url": "https://www.omniglot.com/language/numbers/ga.htm"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "commonvoice/gaa/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/gaa/pages/contribute/common.ftl"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
   }
 }

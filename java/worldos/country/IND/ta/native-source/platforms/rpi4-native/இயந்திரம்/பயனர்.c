@@ -36,7 +36,7 @@ extern int பயனர்_உள்ளிடு(uintptr_t நுழைவுப
 extern void 사용자복귀(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t மூலம்_முகவரி[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t நடு[4][512] __attribute__((aligned(4096)));
 static uint64_t பக்கம்_பட்டியல்[사용자쪽수] __attribute__((aligned(4096)));
 static uint8_t அனுமதிகள்_பட்டியல்[사용자쪽수];
 static int இயக்க, கோப்பு_பட்டியல்[16], 리눅스규약;
@@ -101,22 +101,22 @@ static void 시간제한멈춤(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void 시간제한시작(void) {
-    uint64_t 간격 = 진동수 * 2, இயக்கு_0b9ce0d7 = 1;
-    마감시각 = கடிகாரம்_மதிப்பு() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(இயக்கு_0b9ce0d7) : "memory");
+    uint64_t இடைவெளி = 진동수 * 2, இயக்கு_0b9ce0d7 = 1;
+    마감시각 = கடிகாரம்_மதிப்பு() + இடைவெளி;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(இடைவெளி), "r"(இயக்கு_0b9ce0d7) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned தரவு_தடு = 0; தரவு_தடு < 4; தரவு_தடு++) {
-        மூலம்_முகவரி[தரவு_தடு] = (uintptr_t)가운데[தரவு_தடு] | 3;
+        மூலம்_முகவரி[தரவு_தடு] = (uintptr_t)நடு[தரவு_தடு] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t முகவரி = ((uintptr_t)தரவு_தடு << 30) | ((uintptr_t)순번 << 21);
-            가운데[தரவு_தடு][순번] = முகவரி | 1 | 접근표시 | பயனர்_இல்லை_இயக்கு;
-            if (முகவரி >= 0xfc000000ul) 가운데[தரவு_தடு][순번] |= இல்லை_இயக்கு_அனுமதி; // Device-nGnRnE
-            else 가운데[தரவு_தடு][순번] |= 보통기억; // Normal, non-cacheable
+            நடு[தரவு_தடு][순번] = முகவரி | 1 | 접근표시 | பயனர்_இல்லை_இயக்கு;
+            if (முகவரி >= 0xfc000000ul) நடு[தரவு_தடு][순번] |= இல்லை_இயக்கு_அனுமதி; // Device-nGnRnE
+            else நடு[தரவு_தடு][순번] |= 보통기억; // Normal, non-cacheable
         }
     }
     for (unsigned 둘째값 = 0; 둘째값 < 사용자쪽수 / 512; 둘째값++)
-        가운데[0][(사용자바탕 >> 21) + 둘째값] = (uintptr_t)(பக்கம்_பட்டியல் + 둘째값 * 512) | 3;
+        நடு[0][(사용자바탕 >> 21) + 둘째값] = (uintptr_t)(பக்கம்_பட்டியல் + 둘째값 * 512) | 3;
     for (unsigned 순번 = 0; 순번 < 사용자쪽수; 순번++) பக்கம்_பட்டியல்[순번] = (사용자바탕 + 순번 * பக்க_அளவு) | கரு_பக்கம்;
     uint64_t நினைவகம்_பண்புக்கூறு_பதிவு_செய் = 0x4400, முகவரி_மொழிபெயர்ப்பு_கட்டுப்பாடு = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -363,7 +363,7 @@ static intptr_t 자체체계호출(பயனர்_ஃபிரேம் *கோ
         அளவிடக்கூடியது=(int32_t)보드글자읽기();
         if(அளவிடக்கூடியது==-4096)return அளவிடக்கூடியது;
         시간제한시작();return அளவிடக்கூடியது<0?-11:அளவிடக்கூடியது;
-    case 17: { // 유한한 협력 காத்திரு_மதிப்பு: 통신 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
+    case 17: { // 유한한 협력 காத்திரு_மதிப்பு: தொடர்பு 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
         if (첫째값 > 100) return -22;
         uint64_t முடி_நேரம் = கடிகாரம்_மதிப்பு() + 진동수 * 첫째값 / 1000;
         do { 통신망살피기(); 파일전송살피기(); __asm__ volatile("yield"); } while (கடிகாரம்_மதிப்பு() < முடி_நேரம்);
@@ -384,7 +384,7 @@ static intptr_t 자체체계호출(பயனர்_ஃபிரேம் *கோ
     case 21:
         if(எழுத்துக்குறி_குறியீடு>127)return -22;if(!사용자범위(둘째값,எழுத்துக்குறி_குறியீடு*sizeof(uint32_t),0))return -14;
         return 화면글(உரிமையாளர்_பொருள்,첫째값,(const uint32_t *)둘째값,எழுத்துக்குறி_குறியீடு);
-    case 22: // 화면 அளவு வினவல்_மதிப்பு: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // திரை அளவு வினவல்_மதிப்பு: 0=அகலம், 1=உயரம். 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(பயனர்_ஃபிரேம் *கோ
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(பயனர்_ஃபிரேம் *கோப்பு_உள்ளீடு) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(கோப்பு_உள்ளீடு) : 자체체계호출(கோப்பு_உள்ளீடு);
 }
 static void 커널돌아가기(பயனர்_ஃபிரேம் *கோப்பு_உள்ளீடு, int அளவிடக்கூடியது) {
@@ -581,3 +581,14 @@ uintptr_t போர்டு_பயனர்_சரிபார்(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].தரவு, 잘못된실행항목들[순번].அளவு) != பயனர்_செயல்படுத்தக்கூடிய_கோப்பு_பிழை) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(பயனர்_விதிவிலக்கு) user_exception __attribute__((alias("பயனர்_விதிவிலக்கு")));
+extern __typeof__(போர்டு_பயனர்_இயக்கு) board_user_run __attribute__((alias("போர்டு_பயனர்_இயக்கு")));
+extern __typeof__(போர்டு_பயனர்_கட்டுப்பாடு) board_user_control __attribute__((alias("போர்டு_பயனர்_கட்டுப்பாடு")));
+extern __typeof__(போர்டு_பயனர்_கோப்பு) board_user_file __attribute__((alias("போர்டு_பயனர்_கோப்பு")));
+extern __typeof__(போர்டு_பயனர்_சரிபார்) board_user_validate __attribute__((alias("போர்டு_பயனர்_சரிபார்")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

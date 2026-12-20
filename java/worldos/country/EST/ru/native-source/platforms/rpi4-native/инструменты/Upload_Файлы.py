@@ -6,5 +6,5 @@ from pathlib import Path
 данные=аргумент_МАССИВ.file.read_bytes();Название=аргумент_МАССИВ.name or аргумент_МАССИВ.file.name
 if len(данные)>16384 or not 1<=len(Название.encode('utf-8'))<=63 or any(ord(код_знака)<32 for код_знака in Название):данные_позиция.error('RAM file <=16384 bytes and UTF-8 name <=63 bytes required')
 print('load '+shlex.quote(Название))
-for 순번 in range(0,len(данные),64):print(данные[순번:순번+64].hex())
+for порядковыйИндекс in range(0,len(данные),64):print(данные[порядковыйИндекс:порядковыйИндекс+64].hex())
 print('.')

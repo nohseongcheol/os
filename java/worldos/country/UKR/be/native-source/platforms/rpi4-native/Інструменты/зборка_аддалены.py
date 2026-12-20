@@ -19,14 +19,14 @@ def стварыць_аддалены(기준, 번역기, Архіў_інстру
     원본들 += [бяспечны_абалонка / (Назва + '.c') for Назва in (
         'ecc_weierstrass', 'cipher_builtin_aes', 'cipher_builtin_arc4', 'cipher_builtin_chachapoly',
         'mac_builtin', 'compress_none', 'cipher_none', 'mac_none', 'sign_none', 'key_none')]
-    인수 = Усталёўкі + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
+    Аргументы = Усталёўкі + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', 기준 / 'аддалены_значэнне', '-I', Выхад, '-I', бяспечны_абалонка,
                     '-I', пароль_значэнне / 'inc', '-I', пароль_значэнне / 'src', '-isystem', '/usr/include/newlib']
     def 묶기(Назва, шлях_Спіс, 접두):
         목적들 = []
         for ШЛЯХ in шлях_Спіс:
             прызначэнне_значэнне_a0fbc067 = Выхад / (접두 + ШЛЯХ.stem + '.o')
-            выканаць_каманда([번역기] + 인수 + ['-c', ШЛЯХ, '-o', прызначэнне_значэнне_a0fbc067])
+            выканаць_каманда([번역기] + Аргументы + ['-c', ШЛЯХ, '-o', прызначэнне_значэнне_a0fbc067])
             목적들.append(прызначэнне_значэнне_a0fbc067)
         with tempfile.TemporaryDirectory(dir=str(Выхад)) as 임시:
             Група_значэнне = Path(임시) / Назва

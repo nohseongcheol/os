@@ -24,7 +24,7 @@ def Krijo_rrjet(rrënjë_shteg, 시언어번역기, arkiv_vegël, konfigurim_Sh�
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        zbatoj_komandë([arkiv_vegël, 'rcs', 새라이브러리] + vendmbërritje_Skedarët)
-        새라이브러리.replace(bibliotekë)
+        Biblotekë_e_re=Path(임시경로)/'libnetwork.a'
+        zbatoj_komandë([arkiv_vegël, 'rcs', Biblotekë_e_re] + vendmbërritje_Skedarët)
+        Biblotekë_e_re.replace(bibliotekë)
     return bibliotekë

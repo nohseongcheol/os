@@ -25,9 +25,9 @@ def সঞ্চালন():
             নিষ্পাদন_আদেশ('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=পৰিমাপ_ডাটা/'ষ্ট্ৰিম_মান.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/ষ্ট্ৰিম_মান.c'),'-o',str(실행파일)])
-        নিষ্পাদন_আদেশ('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        নিষ্পাদন_আদেশ('korean-python',기준/'예제/한글코딩/인사.py',['--include',str(기준/'예제/한글코딩/한국어.py')],'안녕하세요 누리')
-        নিষ্পাদন_আদেশ('guest-korean-javac',기준/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        নিষ্পাদন_আদেশ('c-stream-queues',실행파일,[],'C posix-kor 연결형 যোগাযোগ PASS')
+        নিষ্পাদন_আদেশ('korean-python',기준/'উদাহৰণসমূহ/한글코딩/인사.py',['--include',str(기준/'উদাহৰণসমূহ/한글코딩/한국어.py')],'안녕하세요 누리')
+        নিষ্পাদন_আদেশ('guest-korean-javac',기준/'উদাহৰণসমূহ/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         বৈধতা_ৰিপ_ৰ্ট['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(পৰিমাপ_ডাটা/'report.json').write_text(json.dumps(বৈধতা_ৰিপ_ৰ্ট,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':সঞ্চালন()

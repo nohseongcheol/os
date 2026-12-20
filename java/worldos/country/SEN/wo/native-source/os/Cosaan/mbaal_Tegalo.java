@@ -137,14 +137,14 @@ public final class mbaal_Tegalo {
     }
     static int seet_dëkkuwaay(int dëkkuwaay) {
         if (dëkkuwaay == 0 || dëkkuwaay == -1 || (dëkkuwaay >>> 28) >= 14 || (dëkkuwaay >>> 24) == 127 || dëkkuwaay == 내주소) return -101;
-        int 다음 = (dëkkuwaay & mbaal_muuraay) == (내주소 & mbaal_muuraay) ? dëkkuwaay : bunt_xëyma;
-        if (다음 == 찾은주소) return 0;
-        찾을주소 = 다음;
+        int Bi_ci_topp = (dëkkuwaay & mbaal_muuraay) == (내주소 & mbaal_muuraay) ? dëkkuwaay : bunt_xëyma;
+        if (Bi_ci_topp == 찾은주소) return 0;
+        찾을주소 = Bi_ci_topp;
         int daw = toftal_xëyma.밀리초(), 다음요청 = daw;
         while (toftal_xëyma.밀리초() - daw < 1000) {
-            if (toftal_xëyma.밀리초() - 다음요청 >= 0) { 주소요청(다음); 다음요청 += 300; }
+            if (toftal_xëyma.밀리초() - 다음요청 >= 0) { 주소요청(Bi_ci_topp); 다음요청 += 300; }
             luñutu();
-            if (찾은주소 == 다음) return 0;
+            if (찾은주소 == Bi_ci_topp) return 0;
             toftal_xëyma.잠시양보();
         }
         return -110;

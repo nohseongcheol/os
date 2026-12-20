@@ -7,7 +7,7 @@ try:
         raise AssertionError("비어 있는 datagram 대기에서 예외가 필요합니다.")
     except systemfeil as feil:
         assert feil.INDEKS == 다시시도오류
-        assert feil.설명 == "operativsystem 작업에 실패했습니다."
+        assert feil.Beskrivelse == "operativsystem 작업에 실패했습니다."
         Utgang("norsk datagram unntak bekrefte")
 finally:
     Lukk_nettverk(deltaker)

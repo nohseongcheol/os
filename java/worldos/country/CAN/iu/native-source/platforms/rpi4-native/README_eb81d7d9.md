@@ -16,7 +16,7 @@ Linux 없이 부팅하는 자체 AArch64 커널이다. Java AOT kernel_atuutilik
 
 ELF는 확장자가 아닌 taannallarik_titiqqat 실행 형식으로 검사한다. `./인사`처럼 확장자 없이 실행하며, 제한된 Linux ARM64 surravviqanngittuq_atuutilik ELF는 `run --linux ini_atiq_titiqqaq`으로 실행한다. [ELF·Linux ABI ikajuqsuiniq_atuutilik 범위와 동일 바이너리 시험](실행파일규약.md).
 
-GUI와 네트워크는 `python3 도구/실행.py --desktop --network`로 함께 사용한다. Java·C·Python의 한국어 예제 13개는 [jkoros/example](../../example/README.md)에 있으며, **게스트 부팅 시 `/example/java`, `/example/c`, `/example/python`에 자동으로 준비된다.** `example java|c|python`으로 지운 예제를 복원할 수 있다. Remmina에서 **F9/Shift+Space/한·영 naqigaq_atuutilik**로 `[EN]`↔`[KO]` 두벌식을 전환한다(`help ko`). `make test-examples`는 같은 GUI VM에서 FTP·taannallarik_titiqqat TCP/UDP·ini byte_atuutilik·그래픽 픽셀을 검증한다.
+GUI와 네트워크는 `python3 도구/실행.py --desktop --network`로 함께 사용한다. Java·C·Python의 한국어 예제 13개는 [jkoros/example](../../example/README.md)에 있으며, **게스트 부팅 시 `/example/java`, `/example/c`, `/example/python`에 자동으로 준비된다.** `example java|c|python`으로 지운 예제를 복원할 ᓈᓴᐅᑦ 있다. Remmina에서 **F9/Shift+Space/한·영 naqigaq_atuutilik**로 `[EN]`↔`[KO]` 두벌식을 전환한다(`help ko`). `make test-examples`는 같은 GUI VM에서 FTP·taannallarik_titiqqat TCP/UDP·ini byte_atuutilik·그래픽 픽셀을 검증한다.
 
 게스트에서 `cd /example/java` 후 `java 창예제`로 한국어 Swing 예제를 실행한다. 터미널 모서리에 마우스를 대고 **왼쪽 버튼으로 끌면 크기가 바뀐다**. `terminal size`는 현재 ammukutaak_atuutilik·sanimukutaak_atuutilik 수를 보여 준다.
 
@@ -32,7 +32,7 @@ GUI와 네트워크는 `python3 도구/실행.py --desktop --network`로 함께 
 | C/AOT sanali_pivviujuq | 게스트 TinyCC 및 surravviqanngittuq_atuutilik Java 부분집합 `jaot` → 자체 ARM64 ELF | 전체 libc·모든 Java naliannuungavik_atuutilik AOT |
 | C++ | 독립 ELF64를 EL0에서 실행; surravviqanngittuq_atuutilik 생성자, RAII 소멸자, FP/SIMD, 한국어 ini/루프백 호출 | libc/libstdc++, STL, C++ 예외·RTTI·동적 kasurli |
 | atuqtuq pijjairli_atuutilik | 4 KiB 페이지, 코드 RX/titiqqat RW·NX, kernel_atuutilik·MMIO 차단, guard page, 잘못된 포인터 검사 | 다중 atuqtuq pijunnaqtittijjut_atuutilik, 일반 프로세스/스레드 스케줄러 |
-| 실행 시간 제한 | GIC-400 타이머로 무한 utiqtaqtuq_atuutilik taima_pilirijjut; ilaliujjarvilik 입력 대기는 기한 qittaijarli, 터미널별 EL0 pilirijjut_f5044b9b 중단·재개 | 일반적인 선점형 다중작업. 긴 kernel_atuutilik 호출 도중에는 종료가 지연될 수 있음 |
+| 실행 시간 제한 | GIC-400 타이머로 무한 utiqtaqtuq_atuutilik taima_pilirijjut; ilaliujjarvilik 입력 대기는 기한 qittaijarli, 터미널별 EL0 pilirijjut_f5044b9b 중단·재개 | 일반적인 선점형 다중작업. 긴 kernel_atuutilik 호출 도중에는 종료가 지연될 ᓈᓴᐅᑦ 있음 |
 | ini | Java RAM ini 64개 × 16384바이트, 루트를 포함한 디렉터리 16개, ilagijaujuq_atuutilik/절대 aqqut 63바이트, 서술자 16개 | pijunnaqtittijjut_atuutilik, 디스크/SD 영속 tuqqurli_atuutilik |
 | 네트워크 | lwIP IPv4 TCP/UDP/ARP/ICMP, SLIP, GENET/PHY·DHCP 구현, 게스트 FTP·SSH·VNC | GENET 실물 naammannirarli, Wi-Fi, DNS, 일반 TLS 소켓, RDP |
 | GUI | 최대 네 터미널 igalaangujaq, nirulussimaniq_atuutilik·nuulli_atuutilik·X matuli, 한글 titirausiq_atuutilik, Swing 부분집합; 게스트 VNC 화면·입력·두벌식 | 실물 USB 입력, 전체 AWT/Swing·Java2D·igalaangujaq 관리 정책 |
@@ -41,7 +41,7 @@ GUI와 네트워크는 `python3 도구/실행.py --desktop --network`로 함께 
 
 실행 버튼 화면은 5×7 영문 글꼴을 쓰며, 터미널 창은 Noto CJK/DejaVu에서 생성한 한글·Unicode 비트맵 글꼴을 쓴다. UART와 taannallarik_titiqqat 프레임버퍼의 한글 표시를 시험한다. 루프백은 동일 kernel_atuutilik 내부의 전문 전달이며 IP 패킷을 Ethernet으로 내보내는 드라이버가 아니다. 바깥 IPv4는 lwIP TCP/UDP 스택으로 보조 UART SLIP 경로를 사용한다. `python3 도구/실행.py --network`로 QEMU NAT를 연결하고 `ftpd start`로 서비스를 시작한다.
 
-Java의 정확한 API·문법·실행 제한과 한국어 사용법은 [자체 JVM과 한국어 tukisiurvik](자바실행환경.md)에 정리했다. naliannuungavik_atuutilik ini/JAR 배포는 [한국어자바](한국어자바) 소스에서 재현한다. 기존 Linux판 `한국어.자바`와 별도인 `한국어.자체` 패키지다.
+Java의 정확한 API·문법·실행 제한과 한국어 사용법은 [자체 JVM과 한국어 tukisiurvik](자바실행환경.md)에 정리했다. naliannuungavik_atuutilik ini/JAR 배포는 [한국어자바](한국어자바) 소스에서 재현한다. 기존 Linux판 `한국어.Java`와 별도인 `한국어.자체` 패키지다.
 
 **vi·여러 igalaangujaq·Swing·한글 Java/Python/C/C++·posix-kor 예제는 [한글 개발 매뉴얼](개발안내.md)에 정리했다.**
 
@@ -148,7 +148,7 @@ python3 compile.py examples/파일예제.cpp -o demo.elf
 python3 compile.py examples/통신예제.cpp -o network.elf
 ```
 
-진입점은 `extern "C" int pigiarli_atuqtuq_pilirijjut(int)`이다. atuqtuq C++는 FP/SIMD를 사용할 수 있다. kernel_atuutilik C/Java AOT는 일반 레지스터만 사용하므로 예외 Pivallianiq_atuutilik_Iliniku 중 atuqtuq FP 상태를 건드리지 않는다. atuqtuq Iliniku_puinti_atuutilik 시 FP 상태를 초기화하고 kernel_atuutilik 복귀에 필요한 상태를 보존한다.
+진입점은 `extern "C" int pigiarli_atuqtuq_pilirijjut(int)`이다. atuqtuq C++는 FP/SIMD를 사용할 ᓈᓴᐅᑦ 있다. kernel_atuutilik C/Java AOT는 일반 레지스터만 사용하므로 예외 Pivallianiq_atuutilik_Iliniku 중 atuqtuq FP 상태를 건드리지 않는다. atuqtuq Iliniku_puinti_atuutilik 시 FP 상태를 초기화하고 kernel_atuutilik 복귀에 필요한 상태를 보존한다.
 
 ```cpp
 #include "파일규약.h"
@@ -199,11 +199,11 @@ RAM 파일은 재부팅 시 사라진다. `파일저장확정`은 -1과 ENOSYS�
 - 디렉터리·변수·qanuinniq·ini piqujijjut·pilirijjutiralaaq_atuutilik·순차 파이프·리다이렉션·용량 초과 복구, Python stdin/EOF와 Java/Python stdout.
 - piqujijjut papattivik_sanimukutaak·긴 한글 입력 aaqqigiarli_atuutilik·완성·터미널 스크롤, 그래픽 pilirijjut_f5044b9b taima_pilirijjut 후 igalaangujaq 복원, taannallarik_titiqqat VNC Unicode naqigaq_atuutilik·nipitilli_atuutilik·마우스.
 
-[kernel_atuutilik 시험 papattivik_sanimukutaak](build/verification/implementation-test.log), [piqujijjutiliriji 시험](build/verification/shell/report.json), [VNC 시험](build/verification/desktop/report.json), [기계 판독 결과](build/verification/report.json), [직렬 papattivik_atuutilik](build/verification/serial.log), [GUI 화면](build/verification/gui-python.png)을 확인할 수 있다. VNC RFB 3.8 kasurli 및 640×480 화면 정보도 검사한다. [SDK 재컴파일 결과](build/verification/sdk.json)는 두 예제의 Iliniku_puinti·적재 세그먼트·ABI note가 부팅 시험한 ELF와 일치함을 확인한다. 심볼 등 비적재 메타데이터를 포함한 ini 전체의 SHA256까지 같다고 의미하지는 않는다.
+[kernel_atuutilik 시험 papattivik_sanimukutaak](build/verification/implementation-test.log), [piqujijjutiliriji 시험](build/verification/shell/report.json), [VNC 시험](build/verification/desktop/report.json), [기계 판독 결과](build/verification/report.json), [직렬 papattivik_atuutilik](build/verification/serial.log), [GUI 화면](build/verification/gui-python.png)을 확인할 ᓈᓴᐅᑦ 있다. VNC RFB 3.8 kasurli 및 640×480 화면 정보도 검사한다. [SDK 재컴파일 결과](build/verification/sdk.json)는 두 예제의 Iliniku_puinti·적재 세그먼트·ABI note가 부팅 시험한 ELF와 일치함을 확인한다. 심볼 등 비적재 메타데이터를 포함한 ini 전체의 SHA256까지 같다고 의미하지는 않는다.
 
 ## Java와 Python의 정확한 Nakatigat
 
-자체 `javac`는 버전 49 `.class`를 생성하며 JVM은 ikajuqsuiniq_atuutilik 명령으로 구성된 버전 45–52 클래스를 실행한다. surravviqanngittuq_atuutilik sugiakkannirut_atuutilik·재귀·int/boolean/char/String·qanuinniq/utiqtaqtuq_atuutilik·qimiaq_atuutilik 결합과 일부 ini 스트림을 지원한다. UTF-8 문자열과 문자 리터럴, ASCII 및 현대 한글 음절/조합 자모 식별자를 처리한다. Unicode 식별자 전체 표·Unicode pivviujuq_attavigiit 이스케이프는 구현하지 않았다. 게스트 pivviujuq_attavigiit 컴파일러는 일반 kisu_atuutilik·예외·Thread 구문을 아직 컴파일하지 못한다. tuttarvik `javac --release 8`로 만든 ikajuqsuiniq_atuutilik 부분집합 클래스는 자체 JVM 0.4의 kisu_atuutilik·예외·Thread·UDP와 한국어 API를 사용할 수 있다. Swing은 문서화한 자체 API 부분집합을 제공하며 JAR 로더는 제공하지만 전체 AWT/Swing·JDK 표준 라이브러리는 없다. 정확한 범위는 [자체 JVM 설명](자바실행환경.md)이 기준이다. 상세 pilirijjutinut_uqausiq 범위는 [공유 Java 도구 설명](../../문서/자바개발환경.md)을 참고하되, 그 문서의 x86 piqujijjutiliriji/tuqqurli_atuutilik/실행시간과 이 ARM64 판의 차이에 유의한다.
+자체 `javac`는 버전 49 `.class`를 생성하며 JVM은 ikajuqsuiniq_atuutilik 명령으로 구성된 버전 45–52 클래스를 실행한다. surravviqanngittuq_atuutilik sugiakkannirut_atuutilik·재귀·int/boolean/char/String·qanuinniq/utiqtaqtuq_atuutilik·qimiaq_atuutilik 결합과 일부 ini 스트림을 지원한다. UTF-8 문자열과 문자 리터럴, ASCII 및 현대 한글 음절/조합 자모 식별자를 처리한다. Unicode 식별자 전체 표·Unicode pivviujuq_attavigiit 이스케이프는 구현하지 않았다. 게스트 pivviujuq_attavigiit 컴파일러는 일반 kisu_atuutilik·예외·Thread 구문을 아직 컴파일하지 못한다. tuttarvik `javac --release 8`로 만든 ikajuqsuiniq_atuutilik 부분집합 클래스는 자체 JVM 0.4의 kisu_atuutilik·예외·Thread·UDP와 한국어 API를 사용할 ᓈᓴᐅᑦ 있다. Swing은 문서화한 자체 API 부분집합을 제공하며 JAR 로더는 제공하지만 전체 AWT/Swing·JDK 표준 라이브러리는 없다. 정확한 범위는 [자체 JVM 설명](자바실행환경.md)이 기준이다. 상세 pilirijjutinut_uqausiq 범위는 [공유 Java 도구 설명](../../문서/자바개발환경.md)을 참고하되, 그 문서의 x86 piqujijjutiliriji/tuqqurli_atuutilik/실행시간과 이 ARM64 판의 차이에 유의한다.
 
 MicroPython은 공식 **1.24.1 pivviujuq_attavigiit**를 자체 AArch64 EL0/SVC 대상으로 빌드했다. Python 문법의 sugiakkannirut_atuutilik·naliannuungavik_atuutilik·예외·리스트/사전·Unicode·GC·가변 정밀도 정수를 제공한다. 현재 구성은 naasaut 빌드로 `float`, `complex`, `math`가 없으며 CPython 전체 표준 tukisiurvik, pip, subprocess, threading, 일반 socket과 Aturniliuvagiiqtut `open()` ini 객체는 제공하지 않는다. `python FILE.py` 및 `-c` 실행만 제공하며 REPL은 아직 없다. 각 실행의 kisu_atuutilik·모듈은 taima_pilirijjut 시 회수되고 RAM 파일만 다음 실행에 남는다.
 
@@ -213,7 +213,7 @@ MicroPython은 공식 **1.24.1 pivviujuq_attavigiit**를 자체 AArch64 EL0/SVC 
 |---|---|
 | `stdin(limit)` | 현재 표준 입력에서 최대 limit바이트(0…16384)를 bytes로 읽음; EOF는 빈 bytes, UART titiqqat 없음은 OSError(11) |
 | `read(name)` | ilagijaujuq_atuutilik/절대 RAM 경로의 ini 전체를 bytes로 읽음 |
-| `write(name, data)` | str/bytes 버퍼를 RAM 파일에 새로 tuqqurli_atuutilik, 쓴 byte_atuutilik 수 반환 |
+| `write(name, data)` | str/bytes 버퍼를 RAM 파일에 새로 tuqqurli_atuutilik, 쓴 byte_atuutilik ᓈᓴᐅᑦ 반환 |
 | `remove(name)` | RAM ini 삭제 |
 | `rect(x, y, w, h, color)` | 선택한 taannallarik_titiqqat 화면 anininga 안의 사각형 titiraujarniq_atuutilik; 기존 보드의 RGB32 atuutilik |
 | `ticks_ms()` | 부팅 후 밀리초, 32비트 Utiqtarninga_atuutilik |
@@ -258,18 +258,18 @@ C 네트워크 API는 `struct 인터넷통신주소`, enum 상수와 taannallari
 Python 예제는 `qarasaujaq_tammarniq`, `tammarniq.nalunaiqsimavik`, `tammarniq.설명`을 사용한다.
 
 `python3 도구/실행.py --desktop --network --pip`로 시작하면 게스트에서
-`pip install micropython-bisect==3.3.3`을 사용할 수 있다. 현재는 tuttarvik 중계를
+`pip install micropython-bisect==3.3.3`을 사용할 ᓈᓴᐅᑦ 있다. 현재는 tuttarvik 중계를
 이용하는 제한형 MicroPython pivviujuq_attavigiit 설치기이며 CPython pip·자동 의존성 해결·C 확장은
 미지원이다. 설치한 `/lib` 자료는 RAM이다. [사용법과 제한](파이썬꾸러미.md).
 
 ## 화면 anininga nirulussimaniq_atuutilik
 
-`python3 도구/실행.py --desktop --network --resolution 1920x1080`으로 Full HD 화면을 사용한다. 기본값은 640×480이며 1280×720도 가능하다. 터미널 nuulli_atuutilik, Swing 가운데 kasurvik_ilinganinga, Java·C·Python 그리기도 taannallarik_titiqqat 크기를 따른다. SD 영상은 `make image RESOLUTION=1920x1080`으로 만든다. [설정·한국어 API·naammannirarli README_eb81d7d9](화면해상도.md).
+`python3 도구/실행.py --desktop --network --resolution 1920x1080`으로 Full HD 화면을 사용한다. 기본값은 640×480이며 1280×720도 가능하다. 터미널 nuulli_atuutilik, Swing ᕿᑎᖅ kasurvik_ilinganinga, Java·C·Python 그리기도 taannallarik_titiqqat 크기를 따른다. SD 영상은 `make image RESOLUTION=1920x1080`으로 만든다. [설정·한국어 API·naammannirarli README_eb81d7d9](화면해상도.md).
 
 ## 한국어 직접 API와 화면 qittaijarli
 
 `example/java`는 `실행할일`, `동작받이`, `동작알림`, `tikkuagaq`, `piniku_utaqqivik`,
-`작업가닥`, `시작()`을 사용할 수 있다. 한국어 GUI/가닥을 자체 JVM에 직접
+`작업가닥`, `시작()`을 사용할 ᓈᓴᐅᑦ 있다. 한국어 GUI/가닥을 자체 JVM에 직접
 연결했으며, 표준 Swing/Thread를 감싸지 않는다. qimiaq_atuutilik 등 javac의 표준
 계약과 전체 pivviujuq_attavigiit 검토 범위는 [명명 README_eb81d7d9](명명/README_eb81d7d9.md), 사용법과 호환성 변경은
 [한국어 Java API](한국어자바/README_eb81d7d9.md)를 본다.

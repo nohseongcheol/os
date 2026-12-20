@@ -59,14 +59,14 @@ def 시작():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            mourin_sahpw = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def 보안셸(암호, 명령어, 추가=()):
-                환경['JKOROS_TEST_PASSWORD']=암호
+                mourin_sahpw['JKOROS_TEST_PASSWORD']=암호
                 인수=['ssh','-v']+list(추가)+['-p',str(셸포트),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',명령어]
                 결과=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                                    env=mourin_sahpw,start_new_session=True,timeout=50)
                 return 결과
             결과=보안셸('!' + 설정['ssh_password'], 'echo SHOULD_NOT_RUN')
             (출력/'ssh-rejected.log').write_bytes(결과.stderr)
@@ -98,7 +98,7 @@ def 시작():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(셸포트),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            대화=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            대화=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=mourin_sahpw,start_new_session=True,bufsize=0)
             대화기록=bytearray();선택=selectors.DefaultSelector();선택.register(대화.stdout,selectors.EVENT_READ)
             def 대화읽기(표시):
                 마감=time.monotonic()+30
@@ -139,8 +139,8 @@ def 시작():
             보고['checks'].append('VNC incorrect password rejected')
             연결,상태=화면인증(설정['vnc_password']);assert 상태==0
             with 연결:
-                연결.sendall(b'\x01');초기=정확히(연결,24);너비,높이=struct.unpack('!HH',초기[:4]);이름=정확히(연결,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==이름
+                연결.sendall(b'\x01');초기=정확히(연결,24);너비,높이=struct.unpack('!HH',초기[:4]);ahd=정확히(연결,struct.unpack('!I',초기[20:24])[0])
+                assert (너비,높이)==(640,480) and b'jkoros native'==ahd
                 def 화면(증분=0):
                     연결.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(연결,4);수=struct.unpack('!H',머리[2:])[0];합계=0
                     그림=bytearray(너비*높이*4)

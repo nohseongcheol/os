@@ -34,15 +34,15 @@ def 시작():
     실행모듈=읽기('실행');망모듈=읽기('통신다리');명령=getattr(실행모듈,이름표.get('명령','명령'));다리형=getattr(망모듈,이름표.get('통신다리','통신다리'))
     별명=설정.get('commands',{}).get('aliases',{'ipconfig':'아이피설정','ip':'아이피','ping':'응답시험','route':'경로표','netstat':'통신현황','ps':'작업목록','top':'작업현황','free':'기억현황','df':'저장현황','uptime':'가동시간','poweroff':'전원끄기','help':'도움말'})
     sys.path.insert(0,str(기준/'tools'))
-    from ip_config import read_config
+    from 통신주소설정 import 설정읽기
     import ipaddress
-    ipSettings=read_config(기준);ipNetwork=ipaddress.IPv4Network(ipSettings['network'])
-    ipHosts=[str(ipNetwork.network_address+i) for i in range(4,min(ipNetwork.num_addresses-1,255)) if str(ipNetwork.network_address+i) not in (ipSettings['IP'],ipSettings['GATEWAY'])]
-    ipTestMap={'10.0.2.15':ipSettings['IP'],'10.0.2.20':ipHosts[0],'10.0.2.21':ipHosts[1],
-               '10.0.2.254':str(ipNetwork.broadcast_address-1),'10.0.2.0':str(ipNetwork.network_address),
-               '10.0.2.2':ipSettings['GATEWAY'],'255.255.255.0':ipSettings['NETMASK']}
-    def ipTestText(text):
-        return re.sub(r'10\.0\.2\.(?:254|15|20|21|0|2)(?![0-9])|255\.255\.255\.0',lambda match:ipTestMap[match.group()],text)
+    통신설정=설정읽기(기준);통신주소범위=ipaddress.IPv4Network(통신설정['network'])
+    시험주소들=[str(통신주소범위.network_address+주소차례) for 주소차례 in range(4,min(통신주소범위.num_addresses-1,255)) if str(통신주소범위.network_address+주소차례) not in (통신설정['IP'],통신설정['GATEWAY'])]
+    시험주소표={'10.0.2.15':통신설정['IP'],'10.0.2.20':시험주소들[0],'10.0.2.21':시험주소들[1],
+               '10.0.2.254':str(통신주소범위.broadcast_address-1),'10.0.2.0':str(통신주소범위.network_address),
+               '10.0.2.2':통신설정['GATEWAY'],'255.255.255.0':통신설정['NETMASK']}
+    def 시험주소반영(문자열값):
+        return re.sub(r'10\.0\.2\.(?:254|15|20|21|0|2)(?![0-9])|255\.255\.255\.0',lambda 일치값:시험주소표[일치값.group()],문자열값)
     출력=인수.output or 기준/'build/verification/system-tools';출력.mkdir(parents=True,exist_ok=True)
     보고={'passed':False,'country':설정.get('country','jkoros'),'linux_loaded':False,'kernel_sha256':hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest(),'checks':[]}
     기록=bytearray();차례=[0]
@@ -51,7 +51,7 @@ def 시작():
         while True:
             with socket.socket() as 탐색:탐색.bind(('127.0.0.1',0));접속번호=탐색.getsockname()[1]
             if not 50000<=접속번호<=50007:break
-        with 다리형(접속번호,포착여부=True,게스트주소=ipTestText('10.0.2.20'),호스트주소='127.0.0.2') as 다리:
+        with 다리형(접속번호,포착여부=True,게스트주소=시험주소반영('10.0.2.20'),호스트주소='127.0.0.2') as 다리:
             과정=subprocess.Popen(명령()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(제어경로)]+다리.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             고르기=selectors.DefaultSelector();고르기.register(과정.stdout,selectors.EVENT_READ)
             def 받기(표시,시작=0,제한=45):
@@ -64,7 +64,7 @@ def 시작():
                 return 기록[시작:].decode('utf-8','replace').replace('\r\n','\n')
             def 보내기(자료):과정.stdin.write(자료);과정.stdin.flush()
             def 셸(글):
-                글=ipTestText(글)
+                글=시험주소반영(글)
                 print(보고['country'],글,flush=True);차례[0]+=1;표시='__SYSTEM_DONE_'+str(차례[0])+'__';시작=len(기록)
                 보내기((글+'; echo; echo '+표시+'\n').encode())
                 끝표시=('\r\n'+표시+'\r\n').encode();받기(끝표시,시작)
@@ -73,7 +73,7 @@ def 시작():
                 return 기록[시작:].decode('utf-8','replace').replace('\r\n','\n')
             def 확인(글,*값들):
                 응답=셸(글)
-                for 값 in 값들:assert ipTestText(값) in 응답,(글,값,응답)
+                for 값 in 값들:assert 시험주소반영(값) in 응답,(글,값,응답)
                 return 응답
             try:
                 받기(b'jkoros-native> ')

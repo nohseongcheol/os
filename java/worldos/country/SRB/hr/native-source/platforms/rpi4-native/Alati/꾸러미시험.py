@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 vlastiti 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 Unos·RAM 되돌림을 vlastiti 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -46,9 +46,9 @@ def 호스트검사():
 
 
 def 빈접속번호():
-    with socket.socket() as 소켓:
-        소켓.bind(('127.0.0.1', 0))
-        return 소켓.getsockname()[1]
+    with socket.socket() as Priključak:
+        Priključak.bind(('127.0.0.1', 0))
+        return Priključak.getsockname()[1]
 
 
 def Pokreni():
@@ -62,15 +62,15 @@ def Pokreni():
     KR_put.mkdir(parents=True, exist_ok=True)
     Pohrana_put = KR_put/'cache'
     Pohrana_put.mkdir(exist_ok=True)
-    # stvaran_podaci PyPI 배포 Datoteka. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
+    # stvaran_podaci PyPI Raspodjela Datoteka. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
     komplet_spremište(akcija_korijen/'build/pip-cache').Pripremi('micropython-bisect==3.3.3')
     for 꼬리 in ('.archive', '.json'):
         shutil.copyfile(str(akcija_korijen/'build/pip-cache'/('micropython-bisect==3.3.3'+꼬리)), str(Pohrana_put/('micropython-bisect==3.3.3'+꼬리)))
     실물기록 = json.loads((Pohrana_put/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Ime, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,SECOND_operand):\n return 가+SECOND_operand\n'}),
-            ('jkoros-space', {'space%d.py' % 수: 'VALUE=1\n' for 수 in range(4)}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import plus\n', '검증꾸러미/계산.py': 'def plus(가,SECOND_operand):\n return 가+SECOND_operand\n'}),
+            ('jkoros-space', {'space%d.py' % broj: 'VALUE=1\n' for broj in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         podaci = 시험휠(Ime, 파일들)
         (Pohrana_put/(Ime+'==1.0.archive')).write_bytes(podaci)
@@ -113,17 +113,17 @@ def Pokreni():
     try:
         기다리기()
         Izvrši_naredba('pip --help', 'MicroPython izvor_stablo 설치기')
-        Prijenos_Datoteke('오류시험.py', (akcija_korijen/'시험/PYTHON/한국어오류시험.py').read_bytes())
+        Prijenos_Datoteke('오류시험.py', (akcija_korijen/'Testovi/PYTHON/한국어오류시험.py').read_bytes())
         Izvrši_naredba('python 오류시험.py', 'hrvatski Datoteka iznimka provjeriti')
         Izvrši_naredba('pip install micropython-bisect==3.3.3 --port '+str(broj_priključka), 'instaliraj_VALUE 완료: micropython-bisect 3.3.3')
         Izvrši_naredba('python -c \'from bisect import insort as 순서대로넣기; VALUE=[1,5]; 순서대로넣기(VALUE,3); print(VALUE)\'', '[1, 3, 5]')
         Izvrši_naredba('python -m pip list', 'micropython-bisect 3.3.3')
         Izvrši_naredba('pip install micropython-bisect==3.3.3 --port '+str(broj_priključka), '이미 설치됨:')
         Izvrši_naredba('pip install jkoros-fixture==1.0 --port '+str(broj_priključka), 'instaliraj_VALUE 완료: jkoros-fixture')
-        Izvrši_naredba('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        Izvrši_naredba('python -c \'from 검증꾸러미 import plus; print(plus(20,22))\'', '\n42\n')
         Izvrši_naredba('pip install jkoros-syntax==1.0 --port '+str(broj_priključka), 'komplet GREŠKA:', 1)
         Izvrši_naredba('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 GREŠKA 보존")\'', '구문 GREŠKA 보존')
-        Prijenos_Datoteke('공간시험.py', (akcija_korijen/'시험/PYTHON/꾸러미공간시험.py').read_bytes())
+        Prijenos_Datoteke('공간시험.py', (akcija_korijen/'Testovi/PYTHON/꾸러미공간시험.py').read_bytes())
         Izvrši_naredba('python 공간시험.py '+str(broj_priključka), 'komplet adresa_regije 부족 vratiti_most provjeriti')
         Izvrši_naredba('pip uninstall jkoros-fixture', 'ukloniti_unos 완료: jkoros-fixture')
         Izvrši_naredba('pip uninstall micropython-bisect', 'ukloniti_unos 완료: micropython-bisect')

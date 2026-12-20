@@ -11,74 +11,74 @@ extern int32_t jfs_unlink(void);
 extern int32_t jfs_truncate(int32_t, int32_t);
 extern int32_t jfs_size(int32_t);
 
-static int result(int value) {
-    if (value < 0) { 오류번호 = -value; return -1; }
-    return value;
+static int result(int valuu) {
+    if (valuu < 0) { 오류번호 = -valuu; return -1; }
+    return valuu;
 }
-static int path_set(const char *path) {
-    if (!path) return result(-14);
-    size_t length = 0;
-    while (length < 64 && path[length]) length++;
-    if (result(jfs_path_start((int32_t)length)) < 0) return -1;
-    for (size_t i = 0; i < length; i++)
-        if (result(jfs_path_byte(i, (unsigned char)path[i])) < 0) return -1;
+static int path_set(const char *ụzọ_ozi) {
+    if (!ụzọ_ozi) return result(-14);
+    size_t ogologo_valuu = 0;
+    while (ogologo_valuu < 64 && ụzọ_ozi[ogologo_valuu]) ogologo_valuu++;
+    if (result(jfs_path_start((int32_t)ogologo_valuu)) < 0) return -1;
+    for (size_t ntụkwàsa_n_akụkụ_n_àlà_valuu = 0; ntụkwàsa_n_akụkụ_n_àlà_valuu < ogologo_valuu; ntụkwàsa_n_akụkụ_n_àlà_valuu++)
+        if (result(jfs_path_byte(ntụkwàsa_n_akụkụ_n_àlà_valuu, (unsigned char)ụzọ_ozi[ntụkwàsa_n_akụkụ_n_àlà_valuu])) < 0) return -1;
     return 0;
 }
-int pk_open(const char *path, int flags, ...) {
+int mepee_ọbọakwụkwọ(const char *ụzọ_ozi, int mepee_Mwube, ...) {
     // 현재 파일에는 Òhèrèikike 메타데이터가 없다. 가변 mode 인수는 저장하지 않는다.
-    if (path_set(path) < 0) return -1;
-    return result(jfs_open(flags));
+    if (path_set(ụzọ_ozi) < 0) return -1;
+    return result(jfs_open(mepee_Mwube));
 }
-입출력결과형 pk_read(int fd, void *buffer, size_t count) {
+입출력결과형 파일자료읽기(int fd, void *datà, size_t count) {
     if (count > INTPTR_MAX) return result(-22);
-    if (!buffer && count) return result(-14);
+    if (!datà && count) return result(-14);
     if (!count) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
-    unsigned char *p = buffer;
+    unsigned char *p = datà;
     size_t done = 0;
     while (done < count) {
-        int value = jfs_read(fd);
-        if (value < 0) return done ? (입출력결과형)done : result(value);
-        if (value == 256) break;
-        p[done++] = value;
+        int valuu = jfs_read(fd);
+        if (valuu < 0) return done ? (입출력결과형)done : result(valuu);
+        if (valuu == 256) break;
+        p[done++] = valuu;
     }
     return done;
 }
-입출력결과형 pk_write(int fd, const void *buffer, size_t count) {
+입출력결과형 dee_ọbọakwụkwọ_datà(int fd, const void *datà, size_t count) {
     if (count > INTPTR_MAX) return result(-22);
-    if (!buffer && count) return result(-14);
+    if (!datà && count) return result(-14);
     if (!count) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
-    const unsigned char *p = buffer;
+    const unsigned char *p = datà;
     size_t done = 0;
     while (done < count) {
-        int value = jfs_write(fd, p[done]);
-        if (value < 0) return done ? (입출력결과형)done : result(value);
+        int valuu = jfs_write(fd, p[done]);
+        if (valuu < 0) return done ? (입출력결과형)done : result(valuu);
         done++;
     }
     return done;
 }
-int pk_close(int fd) { return result(jfs_close(fd)); }
-ọbọakwụkwọ_Nnokwata_pinye pk_lseek(int fd, ọbọakwụkwọ_Nnokwata_pinye offset, int origin) {
-    if (offset < -16384 || offset > 16384) return result(-22);
-    return result(jfs_seek(fd, (int32_t)offset, origin));
+int mmechi_ọbọakwụkwọ(int fd) { return result(jfs_close(fd)); }
+ọbọakwụkwọ_Nnokwata_pinye ọchịchọ_ọbọakwụkwọ(int fd, ọbọakwụkwọ_Nnokwata_pinye Nnokwata_valuu, int origin) {
+    if (Nnokwata_valuu < -16384 || Nnokwata_valuu > 16384) return result(-22);
+    return result(jfs_seek(fd, (int32_t)Nnokwata_valuu, origin));
 }
-int pk_unlink(const char *path) { return path_set(path) < 0 ? -1 : result(jfs_unlink()); }
-int pk_ftruncate(int fd, ọbọakwụkwọ_Nnokwata_pinye size) {
-    if (size < 0 || size > 16384) return result(-22);
-    return result(jfs_truncate(fd, (int32_t)size));
+int wepụ_ọbọakwụkwọ_ndebà_akara_ahà(const char *ụzọ_ozi) { return path_set(ụzọ_ozi) < 0 ? -1 : result(jfs_unlink()); }
+int Seti_ọbọakwụkwọ_ogologo(int fd, ọbọakwụkwọ_Nnokwata_pinye Ụhara) {
+    if (Ụhara < 0 || Ụhara > 16384) return result(-22);
+    return result(jfs_truncate(fd, (int32_t)Ụhara));
 }
-int pk_fsync(int fd) {
+int 파일저장확정(int fd) {
     if (result(jfs_size(fd)) < 0) return -1;
     return result(-38); // ENOSYS: RAM 내용이 디스크에 저장되었다고 거짓 응답하지 않는다.
 }
-int pk_size(int fd) { return result(jfs_size(fd)); }
+int ọbọakwụkwọ_ụha(int fd) { return result(jfs_size(fd)); }
 
 /* Faịlụ 함수도 독립된 한국어 ọrụ_valuu 심볼로 제공한다. */
-int mepee_ọbọakwụkwọ(const char *ụzọ_ozi,int usoro_moòdù,...) { return pk_open(ụzọ_ozi,usoro_moòdù); }
-입출력결과형 파일자료읽기(int Faịlụ,void *datà,size_t 개수) { return pk_read(Faịlụ,datà,개수); }
-입출력결과형 dee_ọbọakwụkwọ_datà(int Faịlụ,const void *datà,size_t 개수) { return pk_write(Faịlụ,datà,개수); }
-int mmechi_ọbọakwụkwọ(int Faịlụ) { return pk_close(Faịlụ); }
-ọbọakwụkwọ_Nnokwata_pinye ọchịchọ_ọbọakwụkwọ(int Faịlụ,ọbọakwụkwọ_Nnokwata_pinye 거리,int 기준) { return pk_lseek(Faịlụ,거리,기준); }
-int wepụ_ọbọakwụkwọ_ndebà_akara_ahà(const char *ụzọ_ozi) { return pk_unlink(ụzọ_ozi); }
-int Seti_ọbọakwụkwọ_ogologo(int Faịlụ,ọbọakwụkwọ_Nnokwata_pinye Ụhara) { return pk_ftruncate(Faịlụ,Ụhara); }
-int 파일저장확정(int Faịlụ) { return pk_fsync(Faịlụ); }
-int ọbọakwụkwọ_ụha(int Faịlụ) { return pk_size(Faịlụ); }
+int pk_open(const char *ụzọ_ozi,int usoro_moòdù,...) { return mepee_ọbọakwụkwọ(ụzọ_ozi,usoro_moòdù); }
+입출력결과형 pk_read(int Faịlụ,void *datà,size_t 개수) { return 파일자료읽기(Faịlụ,datà,개수); }
+입출력결과형 pk_write(int Faịlụ,const void *datà,size_t 개수) { return dee_ọbọakwụkwọ_datà(Faịlụ,datà,개수); }
+int pk_close(int Faịlụ) { return mmechi_ọbọakwụkwọ(Faịlụ); }
+ọbọakwụkwọ_Nnokwata_pinye pk_lseek(int Faịlụ,ọbọakwụkwọ_Nnokwata_pinye 거리,int 기준) { return ọchịchọ_ọbọakwụkwọ(Faịlụ,거리,기준); }
+int pk_unlink(const char *ụzọ_ozi) { return wepụ_ọbọakwụkwọ_ndebà_akara_ahà(ụzọ_ozi); }
+int pk_ftruncate(int Faịlụ,ọbọakwụkwọ_Nnokwata_pinye Ụhara) { return Seti_ọbọakwụkwọ_ogologo(Faịlụ,Ụhara); }
+int pk_fsync(int Faịlụ) { return 파일저장확정(Faịlụ); }
+int pk_size(int Faịlụ) { return ọbọakwụkwọ_ụha(Faịlụ); }

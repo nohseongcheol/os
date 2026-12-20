@@ -34,7 +34,7 @@ static int 서술자(unsigned ઓળખકર્તા_મૂલ્ય,int*પ�
 }
 static void 속성들(void){unsigned 개수=절반값();for(unsigned 순번=0;순번<개수&&!ઇન્ટરમિટેંટ_અમાન્ય;순번++){절반값();unsigned માપ=가득참();가져오기(માપ);}}
 static int 해석하기(void){
-    if(가득참()!=0xcafebabe)return -1;unsigned સગીર_વર્ઝન=절반값(),판번호=절반값();if(સગીર_વર્ઝન||판번호<45||판번호>52)return -1;
+    if(가득참()!=0xcafebabe)return -1;unsigned સગીર_વર્ઝન=절반값(),આવૃત્તિ=절반값();if(સગીર_વર્ઝન||આવૃત્તિ<45||આવૃત્તિ>52)return -1;
     상수모음=절반값();if(상수모음<1||상수모음>512)return -1;
     for(unsigned 순번=1;순번<상수모음&&!ઇન્ટરમિટેંટ_અમાન્ય;순번++){
         ટૅગ્સ_સૂચી[순번]=બાઇટ_ડેટા();switch(ટૅગ્સ_સૂચી[순번]){
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*નામ){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",પ્રવેશ_બિંદુ);
     return ઇન્ટરમિટેંટ_અમાન્ય?0:લખાણ;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

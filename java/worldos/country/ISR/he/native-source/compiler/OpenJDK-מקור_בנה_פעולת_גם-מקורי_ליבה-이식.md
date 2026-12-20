@@ -15,15 +15,15 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 | **`openjdk-build`** | OpenJDK 전체 מקור_עץ → 공식 configure/make → JDK בנה_תמונה | **בנייה יעד OS/CPU의 לבצע_פקודה ערך_חוזה** |
 
 OpenJDK는 Java קובץ 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI חיבור,
-כיתה_ערך 라이브러리의 C/C++ 구현, תוכנית_מפעיל, מודול_ערך בנה_תמונה 및 יצר 도구를 함께 빌드한다.
+כיתה_ערך 라이브러리의 C/C++ מִימוּשׁ, תוכנית_מפעיל, מודול_ערך בנה_תמונה 및 יצר 도구를 함께 빌드한다.
 따라서 עצמי AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
-공식 절차는 [OpenJDK בנייה 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
+공식 절차는 [OpenJDK בנייה תיעוד](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
 
 ## מקור_עץ בנייה פקודה
 
 호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ מהדר·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux ספריה 빌드에는 X11·גופן_ערך 등의
-개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
+הִתְפַּתְּחוּת 헤더를 준비한다. Swing/AWT의 Linux ספריה 빌드에는 X11·גופן_ערך 등의
+הִתְפַּתְּחוּת 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
 cd /home/user/jkoros
@@ -40,7 +40,7 @@ python3 compiler/מהדר.py --target openjdk-build \
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI ספריה
-- `jkoros-openjdk-build.json`: במה_ערך·פקודה·מקור_עץ 식별 קוד_Hash_קובץ·성공/כשל_ערך·ABI 검사
+- `jkoros-openjdk-build.json`: במה_ערך·פקודה·מקור_עץ 식별 קוד_Hash_קובץ·הַצלָחָה/כשל_ערך·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 לרשום_ערך
 
 실패하면 יציאה_תוכנית 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -79,10 +79,10 @@ java·javac לבצע_פקודה 시험을 통과했다. 기존 מהדר 회귀 �
 java·libjvm 해시가 일치하는지도 확인한 결과다.
 
 [בנייה לרשום_שיא](build/openjdk-port/linux-x86_64/jkoros-openjdk-build.json)의 `passed`와
-[לבצע_פקודה 시험](build/openjdk-port/smoke/report.json)을 각각 확인한다.
+[לבצע_פקודה בדיקות](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 לבצע_פקודה 시험은 새로 빌드한 java/javac로 한글 מקור_עץ, long/double, UTF-8 קובץ,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 בפועל_נתונים JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 בפועל_נתונים JFrame מָסָךְ 시험을 뜻하지 않는다.
 Linux에서 한 시험이 עצמי ליבה_ערך 시험으로 바뀌는 것은 아니다.
 
 ```sh
@@ -143,7 +143,7 @@ ELF 호환성 검사는 בפועל_נתונים ליבה_ערך 로더의 모든
 146,199,951바이트다. 커널의 נוכחי_פריט 제한은
 [ELF 로더](../platforms/rpi4-native/מחשב/משתמש.c),
 [למען למען_אזור הגדרה_ערך](../platforms/rpi4-native/מחשב/משתמש.h),
-[RAM קובץ 구현](../platforms/rpi4-native/קודמקור/קבציםבזיכרון.java),
+[RAM קובץ מִימוּשׁ](../platforms/rpi4-native/קודמקור/קבציםבזיכרון.java),
 [משתמש ABI](../platforms/rpi4-native/USER-ABI.md)에서 확인할 수 있다.
 큰 내장 프로그램을 커널에 묶는 기존 경로는 RAM קובץ 업로드 제한을 피하지만,
 OpenJDK에 필요한 למען למען_אזור·스레드·동적 חיבור 기능까지 제공하지는 않는다.
@@ -174,12 +174,12 @@ OpenJDK의 네이티브 VM도 מערכת_הפעלה ABI를 갖춘 משתמש 프
    구현한 הקודם_ערך עצמי ליבה_ערך 안에서 `javac Hello.java`, `java Hello`를 확인한다.
 6. **GUI와 חיצוני_ערך 네트워크**: AWT/Java2D의 חלון·קלט_ערך·גופן_ערך 백엔드와 בפועל_נתונים NIC/TCP/IP를
    이식한다. נוכחי_פריט עצמי Swing 부분집합이나 루프백 API가 OpenJDK의 구현을 대신하지 않는다.
-7. **לאמת**: 단계별 OS ABI 시험, OpenJDK jtreg 시험, GUI/한글/네트워크 부하 시험,
-   בפועל_נתונים Pi4 검증을 수행한다. 일부 시험 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.
+7. **לאמת**: 단계별 OS ABI בדיקות, OpenJDK jtreg בדיקות, GUI/한글/네트워크 부하 בדיקות,
+   בפועל_נתונים Pi4 검증을 수행한다. 일부 בדיקות 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.
 
 근거가 되는 OpenJDK קוד_ערך:
-[POSIX זיכרון_נתונים·OS 구현](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/posix/os_posix.cpp),
-[Linux AArch64 OS 경계](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
+[POSIX זיכרון_נתונים·OS מִימוּשׁ](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/posix/os_posix.cpp),
+[Linux AArch64 OS גְּבוּל](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
 [Linux 스레드·신호·זיכרון_נתונים תהליך_ערך_ערך](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/linux/os_linux.cpp).
 
 עצמי Java AOT 자체를 OpenJDK의 Java קוד_ערך 전체를 처리하도록 확장하는 경로도 별도 개발이다.

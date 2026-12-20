@@ -3,7 +3,7 @@ package Avstrija.JAutOS.jedro;
 
 import Avstrija.JAutOS.pomnilnik_območje.pomnilnik_Upravitelj;
 import Avstrija.JAutOS.pomnilnik_območje.stran_Upravitelj;
-import Avstrija.JAutOS.입력.입력관리자;
+import Avstrija.JAutOS.Vnos.입력관리자;
 import Avstrija.JAutOS.작업.Proces_VALUE;
 import Avstrija.JAutOS.작업.Načrtovalec;
 import Avstrija.JAutOS.체계호출.체계호출;

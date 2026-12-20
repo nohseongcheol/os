@@ -1,8 +1,8 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** COM1 직렬 출력과 VGA 80x25 문자 화면. 한글은 직렬 단말에 UTF-8로 출력한다. */
+/** COM1 직렬 출력과 VGA 80x25 문자 sgàilean. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class SMS_tèirmineal {
     static int slot_cur_a_steach = 0;
-    static int 색 = 7;
+    static int dath = 7;
 
     static void Ullaich() {
         uidheam_VALUE.입출력바이트쓰기(0x3f9, 0);
@@ -24,7 +24,7 @@ public final class SMS_tèirmineal {
     static void 지우기() {
         for (int INDEX = 0; INDEX < 2000; INDEX++) {
             uidheam_VALUE.sgrìobh_cuimhne(0xb8000 + INDEX * 2, 32);
-            uidheam_VALUE.sgrìobh_cuimhne(0xb8001 + INDEX * 2, 색);
+            uidheam_VALUE.sgrìobh_cuimhne(0xb8001 + INDEX * 2, dath);
         }
         slot_cur_a_steach = 0;
         cursair_VALUE();
@@ -48,7 +48,7 @@ public final class SMS_tèirmineal {
             }
         } else {
             uidheam_VALUE.sgrìobh_cuimhne(0xb8000 + slot_cur_a_steach * 2, VALUE < 128 ? VALUE : '?');
-            uidheam_VALUE.sgrìobh_cuimhne(0xb8001 + slot_cur_a_steach * 2, 색);
+            uidheam_VALUE.sgrìobh_cuimhne(0xb8001 + slot_cur_a_steach * 2, dath);
             slot_cur_a_steach++;
         }
         if (slot_cur_a_steach >= 2000) {
@@ -56,7 +56,7 @@ public final class SMS_tèirmineal {
                 uidheam_VALUE.sgrìobh_cuimhne(0xb8000 + INDEX, uidheam_VALUE.기억읽기(0xb80a0 + INDEX));
             for (int INDEX = 1920; INDEX < 2000; INDEX++) {
                 uidheam_VALUE.sgrìobh_cuimhne(0xb8000 + INDEX * 2, 32);
-                uidheam_VALUE.sgrìobh_cuimhne(0xb8001 + INDEX * 2, 색);
+                uidheam_VALUE.sgrìobh_cuimhne(0xb8001 + INDEX * 2, dath);
             }
             slot_cur_a_steach = 1920;
         }

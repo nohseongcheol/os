@@ -69,7 +69,7 @@ def Жүргүзүү():
     실물기록 = json.loads((сактагыч_жол/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Аты, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import плюс\n', '검증꾸러미/계산.py': 'def плюс(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'маани=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         берилмелер = 시험휠(Аты, 파일들)
@@ -113,17 +113,17 @@ def Жүргүзүү():
     try:
         기다리기()
         аткаруу_буйрук('pip --help', 'MicroPython башат_дарак 설치기')
-        жүктөп_жөнөтүү_Файлдар('오류시험.py', (기준/'시험/파이썬/한국어오류시험.py').read_bytes())
+        жүктөп_жөнөтүү_Файлдар('오류시험.py', (기준/'시험/Python/한국어오류시험.py').read_bytes())
         аткаруу_буйрук('python 오류시험.py', '한국어 Файл 예외 тууралыгын_аныктоо')
         аткаруу_буйрук('pip install micropython-bisect==3.3.3 --port '+str(접속번호), 'орнотуу_маани 완료: micropython-bisect 3.3.3')
         аткаруу_буйрук('python -c \'from bisect import insort as 순서대로넣기; маани=[1,5]; 순서대로넣기(маани,3); print(маани)\'', '[1, 3, 5]')
         аткаруу_буйрук('python -m pip list', 'micropython-bisect 3.3.3')
         аткаруу_буйрук('pip install micropython-bisect==3.3.3 --port '+str(접속번호), '이미 설치됨:')
         аткаруу_буйрук('pip install jkoros-fixture==1.0 --port '+str(접속번호), 'орнотуу_маани 완료: jkoros-fixture')
-        аткаруу_буйрук('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        аткаруу_буйрук('python -c \'from 검증꾸러미 import плюс; print(плюс(20,22))\'', '\n42\n')
         аткаруу_буйрук('pip install jkoros-syntax==1.0 --port '+str(접속번호), 'пакет Ката:', 1)
         аткаруу_буйрук('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 Ката 보존")\'', '구문 Ката 보존')
-        жүктөп_жөнөтүү_Файлдар('공간시험.py', (기준/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        жүктөп_жөнөтүү_Файлдар('공간시험.py', (기준/'시험/Python/꾸러미공간시험.py').read_bytes())
         аткаруу_буйрук('python 공간시험.py '+str(접속번호), 'пакет 공간 부족 되돌림 тууралыгын_аныктоо')
         аткаруу_буйрук('pip uninstall jkoros-fixture', 'алып_салуу_киргизме_жазуу 완료: jkoros-fixture')
         аткаруу_буйрук('pip uninstall micropython-bisect', 'алып_салуу_киргизме_жазуу 완료: micropython-bisect')

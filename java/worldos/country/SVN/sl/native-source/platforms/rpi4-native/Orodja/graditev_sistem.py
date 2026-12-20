@@ -35,7 +35,7 @@ def Zaženi():
     pisava_podatki = (pobuda_koren / 'vendor/terminal-font.bin').read_bytes()
     if len(pisava_podatki) != 65616 * 32 or hashlib.sha256(pisava_podatki).hexdigest() != pisava_informacije['sha256']:
         raise SystemExit('Terminal pisava_VALUE Velikost/SHA256 불일치')
-    izvoziti_tabela = {'jshell_interactive': '셸입출력.informacijska_tehnologija_interaktiven', 'jshell_output': '셸입출력.Izpis', 'jshell_input': '셸입출력.입력', 'java_task': 'jedro.작업', 'jfs_path_start': 'pomnilnik_Datoteke.pot_Start',
+    izvoziti_tabela = {'jshell_interactive': '셸입출력.informacijska_tehnologija_interaktiven', 'jshell_output': '셸입출력.Izpis', 'jshell_input': '셸입출력.Vnos', 'java_task': 'jedro.작업', 'jfs_path_start': 'pomnilnik_Datoteke.pot_Start',
                'jfs_path_byte': 'pomnilnik_Datoteke.pot_bajt', 'jfs_open': 'pomnilnik_Datoteke.Odpri',
                'jfs_read': 'pomnilnik_Datoteke.Branje', 'jfs_write': 'pomnilnik_Datoteke.Pisanje',
                'jfs_seek': 'pomnilnik_Datoteke.iskati_položaj', 'jfs_close': 'pomnilnik_Datoteke.Zapri',
@@ -58,7 +58,7 @@ def Zaženi():
         if simbol_VALUE.startswith('jstream_') or simbol_VALUE.startswith('jnet_') and simbol_VALUE not in ('jnet_put', 'jnet_get'):
             izvoziti_tabela[simbol_VALUE.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = izvoziti_tabela.pop(simbol_VALUE)
     예제들 = ['public final class sveženj { public static void Pripravi() {']
-    for POT in sorted((pobuda_koren / '예제').iterdir()):
+    for POT in sorted((pobuda_koren / 'primer').iterdir()):
         if POT.is_file():
             예제들.append('명령해석기.statičen_Datoteka(%s, %s);' %
                 (json.dumps(POT.name), json.dumps(POT.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def Zaženi():
         Razred_pot = Path(작업경로)
         Izvedi_ukaz(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', Razred_pot, '-sourcepath', Razred_pot, '-d', Razred_pot] + sorted((pobuda_koren / 'VIR').glob('*.java')) + [graditev_pot / 'sveženj.java', graditev_pot / '예제꾸러미.java'])
-        # Datoteka·lupina·okno 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # Datoteka·lupina·okno 세션·통신과 Java ekran 합성 배열을 모두 수용한다.
         argument_ARRAY = ['sh', shramba_koren / 'compiler/미리번역.sh', '--entry', 'jedro.Zaženi', '--heap-words', '1048576', '-o', graditev_pot / 'kernel-java.c']
         for simbol_VALUE, metoda_vnos in sorted(izvoziti_tabela.items()):
             argument_ARRAY += ['--export', simbol_VALUE + '=' + metoda_vnos]

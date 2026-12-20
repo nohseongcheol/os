@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (فهرست==10) return "خاموش";
         return "راهنما";
     }
-    static String 설명(int فهرست) {
+    static String توضیح(int فهرست) {
         if (فهرست==0) return "IPv4 settings: address, netmask, gateway";
         if (فهرست==1) return "IPv4 interface and route tools";
         if (فهرست==2) return "ICMP echo and round-trip time";

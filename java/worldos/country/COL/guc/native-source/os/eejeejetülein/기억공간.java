@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 부팅 정보 조회와 4KiB 고정 크기 작업 alüjalee_ajutuu 할당/반환. 일반 물리 ee_iyalaaya_ajutuu 관리자는 아니다. */
+/** 부팅 정보 조회와 4KiB 고정 Ajaꞌapüin 작업 alüjalee_ajutuu 할당/반환. 일반 물리 ee_iyalaaya_ajutuu 관리자는 아니다. */
 public final class 기억공간 {
     static int[] alüjalee_ajutuu = new int[8192];
     static int[] 사용 = new int[8];

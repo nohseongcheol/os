@@ -4,7 +4,7 @@ heap_used	동적기억사용량
 new_array	joylashtirmoq_ARRAY
 checked	chek_ARRAY_INDEX
 length	olish_ARRAY_uzunlik
-divide	나누기
+divide	boʻluv
 remainder	나머지여부
 arithmetic_shift	부호유지옮기기
 count	element_COUNT

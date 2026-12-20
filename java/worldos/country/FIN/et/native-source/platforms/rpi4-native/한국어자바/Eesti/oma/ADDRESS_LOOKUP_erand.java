@@ -4,6 +4,6 @@ package Eesti.oma;
 /** 한국어로 deklaratsioon·던지기·잡기를 할 number 있는 ADDRESS_LOOKUP_erand. */
 public class ADDRESS_LOOKUP_erand extends I_O_erand {
     public ADDRESS_LOOKUP_erand() { super(); }
-    public ADDRESS_LOOKUP_erand(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public ADDRESS_LOOKUP_erand(String Kirjeldus) { super(Kirjeldus); }
+    public String Kirjeldus() { return getMessage(); }
 }

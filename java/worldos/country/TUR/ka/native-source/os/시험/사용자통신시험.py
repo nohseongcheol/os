@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""რეალური_მონაცემები ring 3 ELF/მასპინძელი UDP 왕복/დაცვა_მნიშვნელობა შეცდომა/დრო_მნიშვნელობა 제한/잘못된 ELF를 검증한다."""
+"""რეალური_მონაცემები ring 3 ELF/მასპინძელი UDP 왕복/დაცვა_მნიშვნელობა შეცდომა/დრო_მნიშვნელობა ზღვარი/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -16,7 +16,7 @@ import time
 
 
 class ვირტუალური_კომპიუტერი:
-    def __init__(self, გეზი, 종류='elf', ქსელი_მნიშვნელობა=True, 저장매체=None):
+    def __init__(self, გეზი, ტიპი='elf', ქსელი_მნიშვნელობა=True, 저장매체=None):
         self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
         საქაღალდე_მნიშვნელობა = Path(self.임시.name)
         self.ჟურნალი_ჩაწერა = bytearray()
@@ -27,7 +27,7 @@ class ვირტუალური_კომპიუტერი:
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(მონიტორი_მდებარეობა) + ',server,nowait']
         ბრძანება += ['-netdev', 'user,id=net0', '-device', 'rtl8139,netdev=net0'] if ქსელი_მნიშვნელობა else ['-net', 'none']
-        ბრძანება += ['-kernel', str(გეზი)] if 종류 == 'elf' else ['-cdrom', str(გეზი), '-boot', 'd']
+        ბრძანება += ['-kernel', str(გეზი)] if ტიპი == 'elf' else ['-cdrom', str(გეზი), '-boot', 'd']
         if 저장매체 is not None:
             ბრძანება += ['-drive', 'file=' + str(저장매체) + ',format=raw,if=ide,index=0']
         self.პროცესი_მნიშვნელობა = subprocess.Popen(ბრძანება, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -47,8 +47,8 @@ class ვირტუალური_კომპიუტერი:
             self.დახურვა()
             raise
 
-    def მოლოდინი_სტატუსი(self, 문구, გაშვება=0, 제한=15):
-        끝 = time.monotonic() + 제한
+    def მოლოდინი_სტატუსი(self, 문구, გაშვება=0, ზღვარი=15):
+        끝 = time.monotonic() + ზღვარი
         while time.monotonic() < 끝:
             if 문구.encode() in self.ჟურნალი_ჩაწერა[გაშვება:]:
                 return self.ჟურნალი_ჩაწერა[გაშვება:].decode('utf-8', 'replace')
@@ -184,8 +184,8 @@ def შესრულება_ბრძანება():
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            კომპიუტერი = ვირტუალური_კომპიუტერი(პოზიცია / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+        for ტიპი in ('elf', 'iso'):
+            კომპიუტერი = ვირტუალური_კომპიუტერი(პოზიცია / ('build/kernel.elf' if ტიპი == 'elf' else 'build/kernel.iso'), ტიპი)
             try:
                 კომპიუტერი.ბრძანება('apps', ['hello', 'udp', 'netcheck', 'stress'])
                 კომპიუტერი.ბრძანება('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
@@ -198,8 +198,8 @@ def შესრულება_ბრძანება():
                 კომპიუტერი.ბრძანება('run stress {}'.format(პორტი_მნიშვნელობა), ['UDP STRESS PASS', 'Exit: 0'])
                 კომპიუტერი.ბრძანება('run udp 10.0.2.2 {} drop-me'.format(პორტი_მნიშვნელობა), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 კომპიუტერი.ბრძანება('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                გაზომვა[종류] = კომპიუტერი.ჟურნალი_ჩაწერა.decode('utf-8', 'replace')
-                print('PASS: {} მომხმარებელი ELF/ring 3/인수/UDP მასპინძელი 왕복/დრო_მნიშვნელობა 초과/გარემო 복귀'.format(종류), flush=True)
+                გაზომვა[ტიპი] = კომპიუტერი.ჟურნალი_ჩაწერა.decode('utf-8', 'replace')
+                print('PASS: {} მომხმარებელი ELF/ring 3/არგუმენტები/UDP მასპინძელი 왕복/დრო_მნიშვნელობა 초과/გარემო 복귀'.format(ტიპი), flush=True)
             finally:
                 try: კომპიუტერი.ბრძანება('net', [])
                 except Exception: pass
@@ -220,7 +220,7 @@ def შესრულება_ბრძანება():
                     კომპიუტერი.ბრძანება('run ' + სახელი, ['Exit: ' + str(სტატუსი_მნიშვნელობა)])
                     კომპიუტერი.ბრძანება('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 გაზომვა['protection'] = კომპიუტერი.ჟურნალი_ჩაწერა.decode()
-                print('PASS: მომხმარებელი მეხსიერება_მონაცემები/포트 격리, 잘못된 კურსორი/ELF, CPU 예외, 무한 იტერაცია_მნიშვნელობა 제한', flush=True)
+                print('PASS: მომხმარებელი მეხსიერება_მონაცემები/포트 격리, 잘못된 კურსორი/ELF, CPU 예외, 무한 იტერაცია_მნიშვნელობა ზღვარი', flush=True)
             finally:
                 (პოზიცია / 'build/보호시험-last.log').write_bytes(კომპიუტერი.ჟურნალი_ჩაწერა)
                 კომპიუტერი.დახურვა()

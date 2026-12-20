@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ᎤᏙᎯᏳ_ᎾᏍᎩ_ᎨᏒ_ᎦᏟᏌᏅᎯ ring 3 ELF/ᎠᏁᏢᏍᎩ UDP 왕복/ᎠᏓᎦᏎᏍᏙᏗ_ᏧᎬᏩᎶᏗᏯ ᎦᎵᏓᏍᏔᏅ/시간 제한/잘못된 ELF를 검증한다."""
+"""ᎤᏙᎯᏳ_ᎾᏍᎩ_ᎨᏒ_ᎦᏟᏌᏅᎯ ring 3 ELF/ᎠᏁᏢᏍᎩ UDP 왕복/ᎠᏓᎦᏎᏍᏙᏗ_ᏧᎬᏩᎶᏗᏯ ᎦᎵᏓᏍᏔᏅ/ᎠᎴᏰᏑ 제한/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -16,7 +16,7 @@ import time
 
 
 class 가상기계:
-    def __init__(self, ᎠᏍᏓᏩᏛᏍᏗ, 종류='elf', ᏧᎾᏚᏓᎵ_ᏧᎬᏩᎶᏗᏯ=True, 저장매체=None):
+    def __init__(self, ᎠᏍᏓᏩᏛᏍᏗ, ᎢᏳᏍᏗ='elf', ᏧᎾᏚᏓᎵ_ᏧᎬᏩᎶᏗᏯ=True, 저장매체=None):
         self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
         ᎠᏓᏎᎮᎯ_ᏫᎦᎷᎯᏍᏗ_ᏧᎬᏩᎶᏗᏯ = Path(self.임시.name)
         self.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ = bytearray()
@@ -27,7 +27,7 @@ class 가상기계:
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(ᎠᏓᏴᎵᏛᏍᎩ_ᎠᏍᏓᏩᏛᏍᏗ) + ',server,nowait']
         ᎤᏁᏤᎸᎩ += ['-netdev', 'user,id=net0', '-device', 'rtl8139,netdev=net0'] if ᏧᎾᏚᏓᎵ_ᏧᎬᏩᎶᏗᏯ else ['-net', 'none']
-        ᎤᏁᏤᎸᎩ += ['-kernel', str(ᎠᏍᏓᏩᏛᏍᏗ)] if 종류 == 'elf' else ['-cdrom', str(ᎠᏍᏓᏩᏛᏍᏗ), '-boot', 'd']
+        ᎤᏁᏤᎸᎩ += ['-kernel', str(ᎠᏍᏓᏩᏛᏍᏗ)] if ᎢᏳᏍᏗ == 'elf' else ['-cdrom', str(ᎠᏍᏓᏩᏛᏍᏗ), '-boot', 'd']
         if 저장매체 is not None:
             ᎤᏁᏤᎸᎩ += ['-drive', 'file=' + str(저장매체) + ',format=raw,if=ide,index=0']
         self.ᎢᏯᏛᏁᎵᏓᏍᏗ_ᏧᎬᏩᎶᏗᏯ = subprocess.Popen(ᎤᏁᏤᎸᎩ, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -36,7 +36,7 @@ class 가상기계:
             while not (직렬경로.exists() and ᎠᏓᏴᎵᏛᏍᎩ_ᎠᏍᏓᏩᏛᏍᏗ.exists()):
                 if self.ᎢᏯᏛᏁᎵᏓᏍᏗ_ᏧᎬᏩᎶᏗᏯ.poll() is not None:
                     raise AssertionError(self.ᎢᏯᏛᏁᎵᏓᏍᏗ_ᏧᎬᏩᎶᏗᏯ.stderr.read().decode())
-                if time.monotonic() > 끝: raise AssertionError('QEMU ᎠᎢᏎᏍᏗ 시간 초과')
+                if time.monotonic() > 끝: raise AssertionError('QEMU ᎠᎢᏎᏍᏗ ᎠᎴᏰᏑ 초과')
                 time.sleep(0.03)
             self.직렬.connect(str(직렬경로))
             self.ᎠᏓᏴᎵᏛᏍᎩ_ᏧᎬᏩᎶᏗᏯ.connect(str(ᎠᏓᏴᎵᏛᏍᎩ_ᎠᏍᏓᏩᏛᏍᏗ))
@@ -156,7 +156,7 @@ def 보호커널(ᎠᏓᏎᎮᎯ_ᏫᎦᎷᎯᏍᏗ_ᏧᎬᏩᎶᏗᏯ):
     for ᏚᏙᎥᎢ, ᎦᏟᏌᏅᎯ in 변형들.items():
         ᎠᏍᏆᏂᎪᏙᏗ = ᎠᏓᏎᎮᎯ_ᏫᎦᎷᎯᏍᏗ_ᏧᎬᏩᎶᏗᏯ / (ᏚᏙᎥᎢ + '.elf'); ᎠᏍᏆᏂᎪᏙᏗ.write_bytes(ᎦᏟᏌᏅᎯ)
         항목들.append(ᏚᏙᎥᎢ + '=' + str(ᎠᏍᏆᏂᎪᏙᏗ))
-    subprocess.run([sys.executable, str(위치 / '도구/묶기.py'), '-o', str(ᎠᏓᏎᎮᎯ_ᏫᎦᎷᎯᏍᏗ_ᏧᎬᏩᎶᏗᏯ / 'apps.bin')] + 항목들, check=True)
+    subprocess.run([sys.executable, str(위치 / 'ᎪᎱᏍᏗ_ᎬᏔᏂᏓᏍᏗ_ᎧᏁᏌᎢ/묶기.py'), '-o', str(ᎠᏓᏎᎮᎯ_ᏫᎦᎷᎯᏍᏗ_ᏧᎬᏩᎶᏗᏯ / 'apps.bin')] + 항목들, check=True)
     ᎦᏟᏌᏅᎯ_0201f362 = ᎠᏓᏎᎮᎯ_ᏫᎦᎷᎯᏍᏗ_ᏧᎬᏩᎶᏗᏯ / 'apps.s'
     ᎦᏟᏌᏅᎯ_0201f362.write_text('.section .rodata.apps,"a"\n.globl app_blob_start,app_blob_end\napp_blob_start:\n.incbin "' +
                    str(ᎠᏓᏎᎮᎯ_ᏫᎦᎷᎯᏍᏗ_ᏧᎬᏩᎶᏗᏯ / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')
@@ -184,46 +184,46 @@ def ᎠᎴᏅᏗᏱ_ᎤᏁᏤᎸᎩ():
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            기계 = 가상기계(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+        for ᎢᏳᏍᏗ in ('elf', 'iso'):
+            ᎪᏢᏅᏙᏗ = 가상기계(위치 / ('build/kernel.elf' if ᎢᏳᏍᏗ == 'elf' else 'build/kernel.iso'), ᎢᏳᏍᏗ)
             try:
-                기계.ᎤᏁᏤᎸᎩ('apps', ['hello', 'udp', 'netcheck', 'stress'])
-                기계.ᎤᏁᏤᎸᎩ('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
-                기계.ᎤᏁᏤᎸᎩ('run missing', ['Exit: -2'])
-                기계.ᎤᏁᏤᎸᎩ('net', ['NET RTL8139'])
-                기계.ᎤᏁᏤᎸᎩ('run netcheck', ['UDP API CHECK PASS', 'Exit: 0'])
+                ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('apps', ['hello', 'udp', 'netcheck', 'stress'])
+                ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
+                ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('run missing', ['Exit: -2'])
+                ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('net', ['NET RTL8139'])
+                ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('run netcheck', ['UDP API CHECK PASS', 'Exit: 0'])
                 for ᎦᎸᏛᎢ_ᏧᎬᏩᎶᏗᏯ in ('hello-network', 'odd', 'even', 'repeat-123'):
-                    기계.ᎤᏁᏤᎸᎩ('run udp 10.0.2.2 {} {}'.format(ᎫᏓᎸᏗ_ᏧᎬᏩᎶᏗᏯ, ᎦᎸᏛᎢ_ᏧᎬᏩᎶᏗᏯ), ['UDP SENT', 'UDP ECHO PASS', 'Exit: 0'])
+                    ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('run udp 10.0.2.2 {} {}'.format(ᎫᏓᎸᏗ_ᏧᎬᏩᎶᏗᏯ, ᎦᎸᏛᎢ_ᏧᎬᏩᎶᏗᏯ), ['UDP SENT', 'UDP ECHO PASS', 'Exit: 0'])
                     assert ᎦᎸᏛᎢ_ᏧᎬᏩᎶᏗᏯ.encode() in 받은것, 'ᎠᏁᏢᏍᎩ 서버에서 자료를 받지 못함'
-                기계.ᎤᏁᏤᎸᎩ('run stress {}'.format(ᎫᏓᎸᏗ_ᏧᎬᏩᎶᏗᏯ), ['UDP STRESS PASS', 'Exit: 0'])
-                기계.ᎤᏁᏤᎸᎩ('run udp 10.0.2.2 {} drop-me'.format(ᎫᏓᎸᏗ_ᏧᎬᏩᎶᏗᏯ), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
-                기계.ᎤᏁᏤᎸᎩ('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                결과[종류] = 기계.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ.decode('utf-8', 'replace')
-                print('PASS: {} ᎬᏗᏍᎩ ELF/ring 3/인수/UDP ᎠᏁᏢᏍᎩ 왕복/시간 초과/ᎤᏯᏍᎦ 복귀'.format(종류), flush=True)
+                ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('run stress {}'.format(ᎫᏓᎸᏗ_ᏧᎬᏩᎶᏗᏯ), ['UDP STRESS PASS', 'Exit: 0'])
+                ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('run udp 10.0.2.2 {} drop-me'.format(ᎫᏓᎸᏗ_ᏧᎬᏩᎶᏗᏯ), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
+                ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('run hello recovered', ['arg: recovered', 'Exit: 0'])
+                결과[ᎢᏳᏍᏗ] = ᎪᏢᏅᏙᏗ.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ.decode('utf-8', 'replace')
+                print('PASS: {} ᎬᏗᏍᎩ ELF/ring 3/인수/UDP ᎠᏁᏢᏍᎩ 왕복/ᎠᎴᏰᏑ 초과/ᎤᏯᏍᎦ 복귀'.format(ᎢᏳᏍᏗ), flush=True)
             finally:
-                try: 기계.ᎤᏁᏤᎸᎩ('net', [])
+                try: ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('net', [])
                 except Exception: pass
-                (위치 / 'build/사용자통신-last.log').write_bytes(기계.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ)
-                기계.ᎯᏍᏚᎲᎦ()
-        기계 = 가상기계(위치 / 'build/kernel.elf', ᏧᎾᏚᏓᎵ_ᏧᎬᏩᎶᏗᏯ=False)
+                (위치 / 'build/사용자통신-last.log').write_bytes(ᎪᏢᏅᏙᏗ.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ)
+                ᎪᏢᏅᏙᏗ.ᎯᏍᏚᎲᎦ()
+        ᎪᏢᏅᏙᏗ = 가상기계(위치 / 'build/kernel.elf', ᏧᎾᏚᏓᎵ_ᏧᎬᏩᎶᏗᏯ=False)
         try:
-            기계.ᎤᏁᏤᎸᎩ('net', ['NET unavailable'])
-            기계.ᎤᏁᏤᎸᎩ('run udp 10.0.2.2 9 hello', ['UDP OPEN FAILED', 'Exit: 3'])
-            기계.ᎤᏁᏤᎸᎩ('run hello', ['USER MODE ring 3', 'Exit: 0'])
-            결과['no_nic'] = 기계.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ.decode()
-        finally: 기계.ᎯᏍᏚᎲᎦ()
+            ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('net', ['NET unavailable'])
+            ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('run udp 10.0.2.2 9 hello', ['UDP OPEN FAILED', 'Exit: 3'])
+            ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('run hello', ['USER MODE ring 3', 'Exit: 0'])
+            결과['no_nic'] = ᎪᏢᏅᏙᏗ.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ.decode()
+        finally: ᎪᏢᏅᏙᏗ.ᎯᏍᏚᎲᎦ()
         with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as 임시:
-            기계 = 가상기계(보호커널(Path(임시)), ᏧᎾᏚᏓᎵ_ᏧᎬᏩᎶᏗᏯ=False)
+            ᎪᏢᏅᏙᏗ = 가상기계(보호커널(Path(임시)), ᏧᎾᏚᏓᎵ_ᏧᎬᏩᎶᏗᏯ=False)
             try:
                 for ᏚᏙᎥᎢ, ᏄᏍᏗᏓᏅ_ᏧᎬᏩᎶᏗᏯ in [('badmem', 142), ('badport', 141), ('badptr', 0), ('badfile', 0), ('fault', 134),
                                    ('spin', 124), ('badelf', -8), ('badentry', -8), ('badtable', -8), ('badsize', -8)]:
-                    기계.ᎤᏁᏤᎸᎩ('run ' + ᏚᏙᎥᎢ, ['Exit: ' + str(ᏄᏍᏗᏓᏅ_ᏧᎬᏩᎶᏗᏯ)])
-                    기계.ᎤᏁᏤᎸᎩ('run hello', ['USER MODE ring 3', 'Exit: 0'])
-                결과['protection'] = 기계.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ.decode()
+                    ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('run ' + ᏚᏙᎥᎢ, ['Exit: ' + str(ᏄᏍᏗᏓᏅ_ᏧᎬᏩᎶᏗᏯ)])
+                    ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('run hello', ['USER MODE ring 3', 'Exit: 0'])
+                결과['protection'] = ᎪᏢᏅᏙᏗ.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ.decode()
                 print('PASS: ᎬᏗᏍᎩ ᎠᏅᏓᏗᏍᏙ_ᎦᏟᏌᏅᎯ/포트 격리, 잘못된 ᎠᏎᎯᎯ/ELF, CPU 예외, 무한 반복 제한', flush=True)
             finally:
-                (위치 / 'build/보호시험-last.log').write_bytes(기계.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ)
-                기계.ᎯᏍᏚᎲᎦ()
+                (위치 / 'build/보호시험-last.log').write_bytes(ᎪᏢᏅᏙᏗ.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ)
+                ᎪᏢᏅᏙᏗ.ᎯᏍᏚᎲᎦ()
     finally:
         ᎦᏅᎪᎢᏍᏗ_ᎬᏙᏗ.set()
         일꾼.join(timeout=2)

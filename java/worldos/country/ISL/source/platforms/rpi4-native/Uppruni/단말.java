@@ -15,9 +15,9 @@ public final class 단말 {
         for (int INDEX = 0; INDEX < Texti.length(); INDEX++) {
             int VALUE = Texti.charAt(INDEX);
             if (VALUE >= 0xd800 && VALUE <= 0xdbff && INDEX + 1 < Texti.length()) {
-                int 아래 = Texti.charAt(INDEX + 1);
-                if (아래 >= 0xdc00 && 아래 <= 0xdfff) {
-                    VALUE = 0x10000 + ((VALUE - 0xd800) << 10) + 아래 - 0xdc00; INDEX++;
+                int Neðst = Texti.charAt(INDEX + 1);
+                if (Neðst >= 0xdc00 && Neðst <= 0xdfff) {
+                    VALUE = 0x10000 + ((VALUE - 0xd800) << 10) + Neðst - 0xdc00; INDEX++;
                 }
             }
             if (VALUE >= 0xd800 && VALUE <= 0xdfff) VALUE = 0xfffd;

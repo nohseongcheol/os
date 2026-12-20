@@ -10,7 +10,7 @@ public final class Файл {
         FileInputStream ағым_мән = new FileInputStream(Аты);
         try {
             byte[] 임시 = new byte[16384]; int 수 = 0, мән;
-            while ((мән = ағым_мән.read()) != -1) { if (수 == 임시.length) throw new енгізу_шығару_ерекшелік("Файл Өлшемі 제한"); 임시[수++] = (byte)мән; }
+            while ((мән = ағым_мән.read()) != -1) { if (수 == 임시.length) throw new енгізу_шығару_ерекшелік("Файл Өлшемі Шегі"); 임시[수++] = (byte)мән; }
             byte[] НӘТИЖЕ = new byte[수]; System.arraycopy(임시, 0, НӘТИЖЕ, 0, 수); return НӘТИЖЕ;
         } finally { ағым_мән.close(); }
         } catch (java.io.IOException Қате) { throw Түрлендіру_ерекшелік.енгізу_шығару(Қате); }

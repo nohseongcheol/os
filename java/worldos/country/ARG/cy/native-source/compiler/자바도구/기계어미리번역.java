@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java Dosbarth_VALUE 파일에서 독립 ARM64 커널용 C 원문을 만든다. lletya JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Cyfieithu_gwall extends RuntimeException {
-        Cyfieithu_gwall(String 설명) { super(설명); }
+        Cyfieithu_gwall(String Disgrifiad) { super(Disgrifiad); }
     }
     static final class data_darllenwr {
         final byte[] data;
@@ -185,7 +185,7 @@ public final class 기계어미리번역 {
         for (int 순번 = 0; 순번 < eitem_COUNT; 순번++) 인수들.add("word a" + 순번);
         return "static word " + symbol("method", cyfeiriad.부분들()) + "(" + (eitem_COUNT == 0 ? "void" : String.join(", ", 인수들)) + ")";
     }
-    void gwirio_lleol(int INDEX, int 지역변수수) { if (INDEX < 0 || INDEX >= 지역변수수) throw new Cyfieithu_gwall("lleol_cwmpas 변수 INDEX clip Gwall"); }
+    void gwirio_lleol(int INDEX, int 지역변수수) { if (INDEX < 0 || INDEX >= 지역변수수) throw new Cyfieithu_gwall("lleol_cwmpas Newidyn INDEX clip Gwall"); }
     void 분기넣기(List<String> Allbwn, Set<Integer> cangen_Rhestr, int safle, int 이동량, String cyflwr) {
         int cyrchfan_VALUE = safle + 이동량; cangen_Rhestr.add(cyrchfan_VALUE);
         Allbwn.add((cyflwr == null ? "" : "if (" + cyflwr + ") ") + "goto b" + cyrchfan_VALUE + ";");
@@ -195,7 +195,7 @@ public final class 기계어미리번역 {
         data_darllenwr darllenwr_VALUE = new data_darllenwr(corff_data); int 쌓임깊이 = darllenwr_VALUE.두바이트(), 지역변수수 = darllenwr_VALUE.두바이트();
         data_darllenwr gorchymyn_data = new data_darllenwr(darllenwr_VALUE.Darllen(darllenwr_VALUE.네바이트()));
         if (darllenwr_VALUE.두바이트() != 0) throw new Cyfieithu_gwall("try/catch/finally 미지원");
-        함수형식 fformat_VALUE = new 함수형식(SWYDDOGAETH_VALUE.서술); if (지역변수수 < fformat_VALUE.인수.size()) throw new Cyfieithu_gwall("매개변수보다 적은 lleol_cwmpas 변수");
+        함수형식 fformat_VALUE = new 함수형식(SWYDDOGAETH_VALUE.서술); if (지역변수수 < fformat_VALUE.인수.size()) throw new Cyfieithu_gwall("매개변수보다 적은 lleol_cwmpas Newidyn");
         Dosbarth_data Dosbarth_VALUE = 클래스들.get(SWYDDOGAETH_VALUE.perchennog_VALUE);
         List<String> Allbwn = new ArrayList<>(); Allbwn.add(함수원형(SWYDDOGAETH_VALUE) + " {");
         Allbwn.add("word s[" + Math.max(쌓임깊이, 1) + "], l[" + Math.max(지역변수수, 1) + "] = {0}, a,b,c,d; size_t sp = 0;");
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (gorchymyn_data.safle % 4 != 0) gorchymyn_data.한바이트();
                 int gwerth_diofyn = gorchymyn_data.네바이트(); Allbwn.add("a = POP();");
                 if (Gorchymyn == 170) {
-                    int 아래 = gorchymyn_data.네바이트(), 위 = gorchymyn_data.네바이트(); long eitem_COUNT = (long)위 - 아래 + 1;
+                    int Gwaelod = gorchymyn_data.네바이트(), Brig = gorchymyn_data.네바이트(); long eitem_COUNT = (long)Brig - Gwaelod + 1;
                     if (eitem_COUNT < 1 || eitem_COUNT > (gorchymyn_data.data.length - gorchymyn_data.safle) / 4) throw new Cyfieithu_gwall("switch clip Gwall");
-                    for (long VALUE = 아래; VALUE <= 위; VALUE++) 분기넣기(Allbwn, cangen_Rhestr, safle, gorchymyn_data.네바이트(), "(int32_t)a == (" + VALUE + ")");
+                    for (long VALUE = Gwaelod; VALUE <= Brig; VALUE++) 분기넣기(Allbwn, cangen_Rhestr, safle, gorchymyn_data.네바이트(), "(int32_t)a == (" + VALUE + ")");
                 } else {
                     int eitem_COUNT = gorchymyn_data.네바이트(), 앞값 = 0;
                     if (eitem_COUNT < 0 || eitem_COUNT > (gorchymyn_data.data.length - gorchymyn_data.safle) / 8) throw new Cyfieithu_gwall("switch Maint Gwall");
@@ -295,7 +295,7 @@ public final class 기계어미리번역 {
         }
         if (dewisiad_VALUE == null || (함수들.get(dewisiad_VALUE).mynediad_cofnod & 0x100) != 0) throw new Cyfieithu_gwall("내보낼 함수가 없음 또는 native SWYDDOGAETH_VALUE");
         함수형식 fformat_VALUE = new 함수형식(dewisiad_VALUE.서술);
-        if ((진입점여부 && !fformat_VALUE.인수.isEmpty()) || !Arrays.asList("V", "I").contains(fformat_VALUE.return_mesur)) throw new Cyfieithu_gwall("cofnod_p_VALUE 또는 C 경계 fformat_VALUE Gwall");
+        if ((진입점여부 && !fformat_VALUE.인수.isEmpty()) || !Arrays.asList("V", "I").contains(fformat_VALUE.return_mesur)) throw new Cyfieithu_gwall("cofnod_p_VALUE 또는 C ffin fformat_VALUE Gwall");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
         for (int 순번 = 0; 순번 < fformat_VALUE.인수.size(); 순번++) {
             if (!fformat_VALUE.인수.get(순번).equals("I")) throw new Cyfieithu_gwall("C 경계는 int 인수만 Cymorth_VALUE");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = 토막식.matcher(FFYNHONNELL); StringBuffer mesur = new StringBuffer();
         while (찾개.find()) {
-            String Enw = 찾개.group(), 새이름 = Enw;
+            String Enw = 찾개.group(), Enw_newydd = Enw;
             if (!Enw.startsWith("//") && !Enw.startsWith("/*") && !Enw.startsWith("\"") && !Enw.startsWith("'") && !공개이름.contains(Enw)) {
-                새이름 = enw_tabl.getOrDefault(Enw, Enw);
-                if (Enw.matches("a[0-9]+")) 새이름 = "인수" + Enw.substring(1);
-                if (Enw.matches("b[0-9]+")) 새이름 = "cangen" + Enw.substring(1);
+                Enw_newydd = enw_tabl.getOrDefault(Enw, Enw);
+                if (Enw.matches("a[0-9]+")) Enw_newydd = "인수" + Enw.substring(1);
+                if (Enw.matches("b[0-9]+")) Enw_newydd = "cangen" + Enw.substring(1);
                 if (범용표기) {
-                    StringBuilder 표기 = new StringBuilder();
-                    for (char nod_VALUE : 새이름.toCharArray()) 표기.append(nod_VALUE < 128 ? Character.toString(nod_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)nod_VALUE));
-                    새이름 = 표기.toString();
+                    StringBuilder nodiad = new StringBuilder();
+                    for (char nod_VALUE : Enw_newydd.toCharArray()) nodiad.append(nod_VALUE < 128 ? Character.toString(nod_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)nod_VALUE));
+                    Enw_newydd = nodiad.toString();
                 }
             }
-            찾개.appendReplacement(mesur, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(mesur, Matcher.quoteReplacement(Enw_newydd));
         }
         찾개.appendTail(mesur); return mesur.toString();
     }
@@ -376,7 +376,7 @@ public final class 기계어미리번역 {
         data_darllenwr darllenwr_VALUE = new data_darllenwr(corff_y_testun); darllenwr_VALUE.두바이트(); int lleol_COUNT = darllenwr_VALUE.두바이트();
         data_darllenwr gorchymyn_data = new data_darllenwr(darllenwr_VALUE.Darllen(darllenwr_VALUE.네바이트()));
         if (darllenwr_VALUE.두바이트() != 0) throw new Cyfieithu_gwall("try/catch/finally 미지원");
-        함수형식 fformat_VALUE = new 함수형식(SWYDDOGAETH_VALUE.서술); if (lleol_COUNT < fformat_VALUE.인수.size()) throw new Cyfieithu_gwall("매개변수보다 적은 lleol_cwmpas 변수");
+        함수형식 fformat_VALUE = new 함수형식(SWYDDOGAETH_VALUE.서술); if (lleol_COUNT < fformat_VALUE.인수.size()) throw new Cyfieithu_gwall("매개변수보다 적은 lleol_cwmpas Newidyn");
         Collections.addAll(llinell,".text",".globl " + 표식,".type " + 표식 + ", @function",표식 + ":","pushl %ebp","movl %esp, %ebp","subl $" + lleol_COUNT * 4 + ", %esp");
         for (int 순번 = 0; 순번 < fformat_VALUE.인수.size(); 순번++) Collections.addAll(llinell,"movl " + (8 + 4 * (fformat_VALUE.인수.size() - 순번 - 1)) + "(%ebp), %eax","movl %eax, -" + (4 * (순번 + 1)) + "(%ebp)");
         Dosbarth_data Dosbarth_VALUE = 클래스들.get(SWYDDOGAETH_VALUE.perchennog_VALUE); Set<Integer> 경계들 = new HashSet<>(), cangen_Rhestr = new HashSet<>();
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (Gorchymyn == 170 || Gorchymyn == 171) {
                 while (gorchymyn_data.safle % 4 != 0) gorchymyn_data.한바이트();
                 int gwerth_diofyn = safle + gorchymyn_data.네바이트(); cangen_Rhestr.add(gwerth_diofyn); llinell.add("popl %eax");
-                int eitem_COUNT, 아래 = 0;
-                if (Gorchymyn == 170) { 아래 = gorchymyn_data.네바이트(); int 위 = gorchymyn_data.네바이트(); long hyd_VALUE = (long)위 - 아래 + 1; if (hyd_VALUE < 1 || hyd_VALUE > (gorchymyn_data.data.length - gorchymyn_data.safle) / 4) throw new Cyfieithu_gwall("switch clip Gwall"); eitem_COUNT = (int)hyd_VALUE; }
+                int eitem_COUNT, Gwaelod = 0;
+                if (Gorchymyn == 170) { Gwaelod = gorchymyn_data.네바이트(); int Brig = gorchymyn_data.네바이트(); long hyd_VALUE = (long)Brig - Gwaelod + 1; if (hyd_VALUE < 1 || hyd_VALUE > (gorchymyn_data.data.length - gorchymyn_data.safle) / 4) throw new Cyfieithu_gwall("switch clip Gwall"); eitem_COUNT = (int)hyd_VALUE; }
                 else { eitem_COUNT = gorchymyn_data.네바이트(); if (eitem_COUNT < 0 || eitem_COUNT > (gorchymyn_data.data.length - gorchymyn_data.safle) / 8) throw new Cyfieithu_gwall("switch Maint Gwall"); }
                 for (int 순번 = 0; 순번 < eitem_COUNT; 순번++) {
-                    int VALUE = Gorchymyn == 170 ? 아래 + 순번 : gorchymyn_data.네바이트(), cyrchfan_VALUE = safle + gorchymyn_data.네바이트(); cangen_Rhestr.add(cyrchfan_VALUE);
+                    int VALUE = Gorchymyn == 170 ? Gwaelod + 순번 : gorchymyn_data.네바이트(), cyrchfan_VALUE = safle + gorchymyn_data.네바이트(); cangen_Rhestr.add(cyrchfan_VALUE);
                     Collections.addAll(llinell,"cmpl $" + VALUE + ", %eax","je " + 표식 + "_b" + cyrchfan_VALUE);
                 }
                 llinell.add("jmp " + 표식 + "_b" + gwerth_diofyn);
@@ -508,10 +508,10 @@ public final class 기계어미리번역 {
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",Dosbarth_llwybr.toString(),"-sourcepath",Dosbarth_llwybr.toString(),"-d",Dosbarth_llwybr.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int ffynhonnell_COUNT = 0;
-            for (Path 입력 : 입력들) {
-                if (Allbwn.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new Cyfieithu_gwall("Allbwn 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); ffynhonnell_COUNT++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path mewnbwn : 입력들) {
+                if (Allbwn.toAbsolutePath().normalize().equals(mewnbwn.toAbsolutePath().normalize())) throw new Cyfieithu_gwall("Allbwn 파일과 입력이 같음");
+                if (mewnbwn.toString().endsWith(".java")) { 자바명령.add(mewnbwn.toString()); ffynhonnell_COUNT++; }
+                else if (mewnbwn.toString().endsWith(".class")) 바이트코드.add(mewnbwn);
                 else throw new Cyfieithu_gwall(".java 또는 .class만 Cymorth_VALUE");
             }
             if (ffynhonnell_COUNT > 0) Gweithredu_offeryn(자바명령);
@@ -535,9 +535,9 @@ public final class 기계어미리번역 {
             Files.writeString(Paths.get(Allbwn + ".s"),조립,StandardCharsets.UTF_8);
             List<String> symbol_data = new ArrayList<>(), data_ffynhonnell = new ArrayList<>();
             for (dull_cyfeiriad cyfeiriad : CONVERT_VALUE.함수들.keySet()) symbol_data.add(data_testun(symbol("method",cyfeiriad.부분들())) + ":" + data_testun(cyfeiriad.perchennog_VALUE + "." + cyfeiriad.Enw + cyfeiriad.서술));
-            for (Path 입력 : 입력들) {
-                byte[] hash_ffeil = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder Testun = new StringBuilder(); for (byte VALUE : hash_ffeil) Testun.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
-                data_ffynhonnell.add(data_testun(입력.toAbsolutePath().toString()) + ":" + data_testun(Testun.toString()));
+            for (Path mewnbwn : 입력들) {
+                byte[] hash_ffeil = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(mewnbwn)); StringBuilder Testun = new StringBuilder(); for (byte VALUE : hash_ffeil) Testun.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
+                data_ffynhonnell.add(data_testun(mewnbwn.toAbsolutePath().toString()) + ":" + data_testun(Testun.toString()));
             }
             Files.writeString(Paths.get(Allbwn + ".json"),"{\"target\":" + data_testun(targed) + ",\"entry\":" + data_testun(cofnod_p) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",symbol_data) + "},\"sources\":{" + String.join(",",data_ffynhonnell) + "}}\n",StandardCharsets.UTF_8);
         } finally {

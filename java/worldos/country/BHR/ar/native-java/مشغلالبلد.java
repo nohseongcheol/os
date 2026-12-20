@@ -5,28 +5,28 @@ import java.nio.file.*;
 import java.security.MessageDigest;
 import java.util.*;
 
-/** 독립 국가판의 의존성 검사·복원·بنية_نظام·실행을 맡는 مضيف Java أدوات. */
+/** 독립 국가판의 الاعتماديات فحوص·복원·بنية_نظام·실행을 맡는 مضيف Java أدوات. */
 public final class مشغلالبلد {
     static final class بيانات_المحلل {
         final String مصدر; int موضع;
         بيانات_المحلل(String نص) { مصدر = نص; }
-        void 빈칸() { while (موضع < مصدر.length() && Character.isWhitespace(مصدر.charAt(موضع))) موضع++; }
+        void تخطي_المحارف_البيضاء() { while (موضع < مصدر.length() && Character.isWhitespace(مصدر.charAt(موضع))) موضع++; }
         Object قراءة() {
-            빈칸(); char حرف_قيمة = مصدر.charAt(موضع++);
+            تخطي_المحارف_البيضاء(); char حرف_قيمة = مصدر.charAt(موضع++);
             if (حرف_قيمة == '{') {
-                Map<String,Object> نتيجة = new LinkedHashMap<>(); 빈칸();
+                Map<String,Object> نتيجة = new LinkedHashMap<>(); تخطي_المحارف_البيضاء();
                 if (مصدر.charAt(موضع) == '}') { موضع++; return نتيجة; }
                 while (true) {
-                    String اسم = (String)قراءة(); 빈칸(); if (مصدر.charAt(موضع++) != ':') throw new IllegalArgumentException("بيانات محدِّد_قيمة خطأ");
-                    نتيجة.put(اسم, قراءة()); 빈칸(); char محدِّد_قيمة = مصدر.charAt(موضع++);
+                    String اسم = (String)قراءة(); تخطي_المحارف_البيضاء(); if (مصدر.charAt(موضع++) != ':') throw new IllegalArgumentException("بيانات محدِّد_قيمة خطأ");
+                    نتيجة.put(اسم, قراءة()); تخطي_المحارف_البيضاء(); char محدِّد_قيمة = مصدر.charAt(موضع++);
                     if (محدِّد_قيمة == '}') return نتيجة; if (محدِّد_قيمة != ',') throw new IllegalArgumentException("بيانات محدِّد_قيمة خطأ");
                 }
             }
             if (حرف_قيمة == '[') {
-                List<Object> نتيجة = new ArrayList<>(); 빈칸();
+                List<Object> نتيجة = new ArrayList<>(); تخطي_المحارف_البيضاء();
                 if (مصدر.charAt(موضع) == ']') { موضع++; return نتيجة; }
                 while (true) {
-                    نتيجة.add(قراءة()); 빈칸(); char محدِّد_قيمة = مصدر.charAt(موضع++);
+                    نتيجة.add(قراءة()); تخطي_المحارف_البيضاء(); char محدِّد_قيمة = مصدر.charAt(موضع++);
                     if (محدِّد_قيمة == ']') return نتيجة; if (محدِّد_قيمة != ',') throw new IllegalArgumentException("بيانات محدِّد_قيمة خطأ");
                 }
             }
@@ -39,7 +39,7 @@ public final class مشغلالبلد {
                         if (التالي_عنصر == 'u') { نتيجة.append((char)Integer.parseInt(مصدر.substring(موضع, موضع + 4),16)); موضع += 4; continue; }
                         if (التالي_عنصر == 'n') التالي_عنصر = '\n'; else if (التالي_عنصر == 'r') التالي_عنصر = '\r'; else if (التالي_عنصر == 't') التالي_عنصر = '\t';
                         else if (التالي_عنصر == 'b') التالي_عنصر = '\b'; else if (التالي_عنصر == 'f') التالي_عنصر = '\f';
-                        else if (التالي_عنصر != '"' && التالي_عنصر != '\\' && التالي_عنصر != '/') throw new IllegalArgumentException("문자 이스케이프 خطأ");
+                        else if (التالي_عنصر != '"' && التالي_عنصر != '\\' && التالي_عنصر != '/') throw new IllegalArgumentException("المحارف 이스케이프 خطأ");
                     }
                     نتيجة.append(التالي_عنصر);
                 }
@@ -52,9 +52,9 @@ public final class مشغلالبلد {
         }
     }
     static String تجزئة_ملف(Path مسار) throws Exception {
-        MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] بيانات = new byte[1024 * 1024];
-        try (InputStream إدخال_قيمة = Files.newInputStream(مسار)) { for (int 길이; (길이 = إدخال_قيمة.read(بيانات)) >= 0;) 계산.update(بيانات,0,길이); }
-        return تجزئة_نص(계산.digest());
+        MessageDigest حاسب_البصمة = MessageDigest.getInstance("SHA-256"); byte[] بيانات = new byte[1024 * 1024];
+        try (InputStream إدخال_قيمة = Files.newInputStream(مسار)) { for (int عدد_البايتات_المقروءة; (عدد_البايتات_المقروءة = إدخال_قيمة.read(بيانات)) >= 0;) حاسب_البصمة.update(بيانات,0,عدد_البايتات_المقروءة); }
+        return تجزئة_نص(حاسب_البصمة.digest());
     }
     static String تجزئة_نص(byte[] بيانات) {
         StringBuilder نص = new StringBuilder(); for (byte قيمة : بيانات) نص.append(String.format(Locale.ROOT,"%02x",قيمة & 255)); return نص.toString();
@@ -63,9 +63,9 @@ public final class مشغلالبلد {
         Path نتيجة = يعرض_جذر.resolve(اسم).normalize();
         if (اسم.isEmpty() || Paths.get(اسم).isAbsolute() || !نتيجة.startsWith(يعرض_جذر) || اسم.indexOf('\\') >= 0)
             throw new IllegalArgumentException("범위를 벗어난 مسار: " + اسم);
-        for (Path 부분 : Paths.get(اسم)) if (부분.toString().equals("..")) throw new IllegalArgumentException("상위 مسار 금지: " + اسم);
+        for (Path جزء_المسار : Paths.get(اسم)) if (جزء_المسار.toString().equals("..")) throw new IllegalArgumentException("상위 مسار قيمة_محظورة: " + اسم);
         for (Path حديث_عنصر = نتيجة; حديث_عنصر != null && حديث_عنصر.startsWith(يعرض_جذر); حديث_عنصر = حديث_عنصر.getParent())
-            if (Files.isSymbolicLink(حديث_عنصر)) throw new IllegalArgumentException("의존성 경로의 링크 금지: " + اسم);
+            if (Files.isSymbolicLink(حديث_عنصر)) throw new IllegalArgumentException("الاعتماديات 경로의 링크 قيمة_محظورة: " + اسم);
         return نتيجة;
     }
     static String أمر_الناتج(List<String> أمر) throws Exception {
@@ -76,14 +76,14 @@ public final class مشغلالبلد {
     static void يستخرج(Path أرشيف_قيمة, Path وجهة_قيمة) throws Exception {
         for (String اسم : أمر_الناتج(Arrays.asList("tar","-tzf",أرشيف_قيمة.toString())).split("\n")) داخلي_مسار(وجهة_قيمة, اسم);
         for (String سطر : أمر_الناتج(Arrays.asList("tar","-tvzf",أرشيف_قيمة.toString())).split("\n"))
-            if (!سطر.isEmpty() && سطر.charAt(0) != '-' && سطر.charAt(0) != 'd') throw new IOException("خارجي_قيمة 링크 또는 특수 파일을 포함한 의존성");
+            if (!سطر.isEmpty() && سطر.charAt(0) != '-' && سطر.charAt(0) != 'd') throw new IOException("خارجي_قيمة 링크 또는 قيمة_خاصة 파일을 포함한 الاعتماديات");
         Files.createDirectories(وجهة_قيمة);
         int حالة_قيمة = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",أرشيف_قيمة.toString(),"-C",وجهة_قيمة.toString()).inheritIO().start().waitFor();
-        if (حالة_قيمة != 0) throw new IOException("의존성 أرشيف_قيمة إصدار_تخزين فشل_قيمة");
+        if (حالة_قيمة != 0) throw new IOException("الاعتماديات أرشيف_قيمة إصدار_تخزين فشل_قيمة");
     }
-    static void 호출(Path 작업경로, Path أدوات, List<String> وسائط, Map<String,String> بيئة_التشغيل) throws Exception {
+    static void تشغيل_الأداة(Path دليل_العمل, Path أدوات, List<String> وسائط, Map<String,String> بيئة_التشغيل) throws Exception {
         List<String> أمر = new ArrayList<>(Arrays.asList("python3", أدوات.toString())); أمر.addAll(وسائط);
-        ProcessBuilder ينفذ_أمر = new ProcessBuilder(أمر).directory(작업경로.toFile()).inheritIO(); ينفذ_أمر.environment().putAll(بيئة_التشغيل);
+        ProcessBuilder ينفذ_أمر = new ProcessBuilder(أمر).directory(دليل_العمل.toFile()).inheritIO(); ينفذ_أمر.environment().putAll(بيئة_التشغيل);
         int حالة_قيمة = ينفذ_أمر.start().waitFor(); if (حالة_قيمة != 0) throw new IOException("أدوات فشل_قيمة: " + أدوات + " (" + حالة_قيمة + ")");
     }
     @SuppressWarnings("unchecked")
@@ -94,16 +94,16 @@ public final class مشغلالبلد {
         Path يعرض_جذر = Paths.get(System.getProperty("worldos.edition.root")).toAbsolutePath().normalize();
         Map<String,Object> إعدادات = (Map<String,Object>)new بيانات_المحلل(Files.readString(يعرض_جذر.resolve("native.json"),StandardCharsets.UTF_8)).قراءة();
         Path مصدر_شجرة = داخلي_مسار(يعرض_جذر,(String)إعدادات.get("source")), نواة_قيمة = داخلي_مسار(مصدر_شجرة,(String)إعدادات.get("native"));
-        List<String> 소유파일들 = (List<String>)(List<?>)إعدادات.get("owned_files");
-        for (String اسم : 소유파일들) if (!Files.isRegularFile(داخلي_مسار(مصدر_شجرة,اسم))) throw new IOException("مصدر_شجرة 없음: " + اسم);
-        if (إجراء.equals("check")) { System.out.println(إعدادات.get("country") + " " + إعدادات.get("language") + " 독립 مصدر_شجرة يتحقق 완료"); return; }
+        List<String> ملفات_الإصدار = (List<String>)(List<?>)إعدادات.get("owned_files");
+        for (String اسم : ملفات_الإصدار) if (!Files.isRegularFile(داخلي_مسار(مصدر_شجرة,اسم))) throw new IOException("مصدر_شجرة 없음: " + اسم);
+        if (إجراء.equals("check")) { System.out.println(إعدادات.get("country") + " " + إعدادات.get("language") + " 독립 مصدر_شجرة يتحقق مكتمل"); return; }
         String مصدر_مسار_نسبي = (String)إعدادات.getOrDefault("resource_root", ".");
-        if (!مصدر_مسار_نسبي.equals(".") && !مصدر_مسار_نسبي.equals("..")) throw new IllegalArgumentException("의존성 يعرض_جذر مسار خطأ");
+        if (!مصدر_مسار_نسبي.equals(".") && !مصدر_مسار_نسبي.equals("..")) throw new IllegalArgumentException("الاعتماديات يعرض_جذر مسار خطأ");
         Path مصدر_قيمة = يعرض_جذر.resolve(مصدر_مسار_نسبي).normalize(); Path أرشيف_قيمة = مصدر_قيمة.resolve("native-vendor.tar.gz");
-        String 기대해시 = (String)إعدادات.get("vendor_sha256");
-        if (!تجزئة_ملف(أرشيف_قيمة).equals(기대해시)) throw new IOException("의존성 SHA-256 불일치");
+        String البصمة_المتوقعة = (String)إعدادات.get("vendor_sha256");
+        if (!تجزئة_ملف(أرشيف_قيمة).equals(البصمة_المتوقعة)) throw new IOException("الاعتماديات SHA-256 불일치");
         Path علامة_قيمة_7e8f90bd = مصدر_شجرة.resolve(".vendor-sha256");
-        if (!Files.isRegularFile(علامة_قيمة_7e8f90bd) || !Files.readString(علامة_قيمة_7e8f90bd).trim().equals(기대해시)) { يستخرج(أرشيف_قيمة, مصدر_شجرة); Files.writeString(علامة_قيمة_7e8f90bd,기대해시 + "\n"); }
+        if (!Files.isRegularFile(علامة_قيمة_7e8f90bd) || !Files.readString(علامة_قيمة_7e8f90bd).trim().equals(البصمة_المتوقعة)) { يستخرج(أرشيف_قيمة, مصدر_شجرة); Files.writeString(علامة_قيمة_7e8f90bd,البصمة_المتوقعة + "\n"); }
         Map<String,String> بيئة_التشغيل = new HashMap<>(System.getenv());
         Path ipConfig = null;
         if (بيئة_التشغيل.containsKey("IP_CONFIG")) ipConfig = Paths.get(بيئة_التشغيل.get("IP_CONFIG")).toAbsolutePath().normalize();
@@ -122,22 +122,22 @@ public final class مشغلالبلد {
             }
             بيئة_التشغيل.put("QEMU_AARCH64",تطبيق_مشغّل.toString());
         }
-        MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
-        for (String اسم : 소유파일들) { 계산.update(اسم.getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(داخلي_مسار(مصدر_شجرة,اسم))); }
-        계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
-        String مصدر_تجزئة = تجزئة_نص(계산.digest()); Path بنية_علامة = نواة_قيمة.resolve("build/worldos-source.sha256");
+        MessageDigest حاسب_البصمة = MessageDigest.getInstance("SHA-256"); Collections.sort(ملفات_الإصدار);
+        for (String اسم : ملفات_الإصدار) { حاسب_البصمة.update(اسم.getBytes(StandardCharsets.UTF_8)); حاسب_البصمة.update(Files.readAllBytes(داخلي_مسار(مصدر_شجرة,اسم))); }
+        حاسب_البصمة.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); حاسب_البصمة.update(Files.readAllBytes(ipConfig));
+        String مصدر_تجزئة = تجزئة_نص(حاسب_البصمة.digest()); Path بنية_علامة = نواة_قيمة.resolve("build/worldos-source.sha256");
         if (إجراء.equals("build") || !Files.isRegularFile(بنية_علامة) || !Files.readString(بنية_علامة).trim().equals(مصدر_تجزئة)) {
-            호출(نواة_قيمة,داخلي_مسار(نواة_قيمة,(String)إعدادات.get("builder")),Collections.emptyList(),بيئة_التشغيل);
+            تشغيل_الأداة(نواة_قيمة,داخلي_مسار(نواة_قيمة,(String)إعدادات.get("builder")),Collections.emptyList(),بيئة_التشغيل);
             Files.writeString(بنية_علامة,مصدر_تجزئة + "\n");
         }
-        List<String> 추가인수 = new ArrayList<>(Arrays.asList(وسائط).subList(1,وسائط.length));
+        List<String> الوسائط_الإضافية = new ArrayList<>(Arrays.asList(وسائط).subList(1,وسائط.length));
         if (إجراء.equals("run") || إجراء.equals("desktop")) {
-            if (إجراء.equals("desktop")) 추가인수.add(0,"--desktop");
-            호출(نواة_قيمة,داخلي_مسار(نواة_قيمة,(String)إعدادات.get("runner")),추가인수,بيئة_التشغيل);
-        } else if (إجراء.equals("image")) 호출(نواة_قيمة,داخلي_مسار(نواة_قيمة,(String)إعدادات.get("image_builder")),추가인수,بيئة_التشغيل);
+            if (إجراء.equals("desktop")) الوسائط_الإضافية.add(0,"--desktop");
+            تشغيل_الأداة(نواة_قيمة,داخلي_مسار(نواة_قيمة,(String)إعدادات.get("runner")),الوسائط_الإضافية,بيئة_التشغيل);
+        } else if (إجراء.equals("image")) تشغيل_الأداة(نواة_قيمة,داخلي_مسار(نواة_قيمة,(String)إعدادات.get("image_builder")),الوسائط_الإضافية,بيئة_التشغيل);
         else if (إجراء.equals("test-system")) {
-            추가인수.add(0,يعرض_جذر.toString()); 추가인수.add(0,"--edition");
-            호출(نواة_قيمة,داخلي_مسار(نواة_قيمة,(String)إعدادات.get("system_tester")),추가인수,بيئة_التشغيل);
+            الوسائط_الإضافية.add(0,يعرض_جذر.toString()); الوسائط_الإضافية.add(0,"--edition");
+            تشغيل_الأداة(نواة_قيمة,داخلي_مسار(نواة_قيمة,(String)إعدادات.get("system_tester")),الوسائط_الإضافية,بيئة_التشغيل);
         }
     }
 }

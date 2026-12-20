@@ -185,10 +185,10 @@ class 꾸러미요청(socketserver.BaseRequestHandler):
         try:
             요청 = bytearray()
             while b'\n' not in 요청 and len(요청) < 100:
-                조각 = 자신.request.recv(100 - len(요청))
-                if not 조각:
+                پارچہ = 자신.request.recv(100 - len(요청))
+                if not پارچہ:
                     return
-                요청.extend(조각)
+                요청.extend(پارچہ)
             if not 요청.endswith(b'\n') or 요청.count(b'\n') != 1:
                 raise ValueError('잘못된 بنڈل 요청')
             جواب_دیں = 자신.server.저장소.تیار_کریں(요청[:-1].decode('ascii'))

@@ -38,5 +38,203 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "ᥐᥣᥢ_ᥖᥒᥲ",
+      "오류": "ᥚᥤᥖᥴ",
+      "이름": "ᥓᥪ",
+      "파일": "ᥜᥣᥭᥱ",
+      "도구": "ᥑᥫᥒ_ᥐᥛᥳ_ᥐᥦᥛ",
+      "취소": "ᥟᥛᥱ_ᥞᥥᥖᥱ",
+      "파일명": "ᥓᥪ_ᥜᥣᥭᥱ",
+      "값": "ᥐᥣ_ᥑᥢᥴ",
+      "둘": "ᥔᥩᥒᥴ",
+      "암호": "ᥑᥨᥝᥲ_ᥘᥙᥳ",
+      "언어": "ᥑᥣᥛᥰ",
+      "하나": "ᥘᥫᥒ",
+      "까닭": "ᥚᥧᥰ",
+      "나라": "ᥖᥫᥒᥰ",
+      "소유자": "ᥓᥝᥲ",
+      "이유": "ᥘᥩᥒ",
+      "test_언어": "test_ᥑᥣᥛᥰ",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "ᥐᥣ ᥑᥢᥴ",
+      "mw/redirect-value"
+    ],
+    "까닭": [
+      "ᥚᥧᥰ",
+      "wikt-native/Tai Nüa"
+    ],
+    "나라": [
+      "ᥖᥫᥒᥰ",
+      "wikt-native/Tai Nüa"
+    ],
+    "도구": [
+      "ᥑᥫᥒ ᥐᥛᥳ ᥐᥦᥛ",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "ᥔᥩᥒᥴ",
+      "wikt/two",
+      {
+        "entry_language": "Tai Nüa",
+        "form": "*soːŋᴬ",
+        "language": "tai-pro",
+        "relation": "inherited"
+      }
+    ],
+    "소유자": [
+      "ᥓᥝᥲ",
+      "wikt-native/Tai Nüa",
+      {
+        "entry_language": "Tai Nüa",
+        "form": "*ɕɤwꟲ",
+        "language": "tai-pro",
+        "relation": "inherited"
+      }
+    ],
+    "암호": [
+      "ᥑᥨᥝᥲ ᥘᥙᥳ",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "ᥑᥣᥛᥰ",
+      "wikt/language",
+      {
+        "entry_language": "Tai Nüa",
+        "form": "*ɡamᴬ",
+        "language": "tai-pro",
+        "relation": "inherited"
+      }
+    ],
+    "이름": [
+      "ᥓᥪ",
+      "wikt-native/Tai Nüa",
+      {
+        "entry_language": "Tai Nüa",
+        "form": "*ɟɤːᴮ",
+        "language": "tai-pro",
+        "relation": "inherited"
+      }
+    ],
+    "이유": [
+      "ᥘᥩᥒ",
+      "wikt-native/Tai Nüa"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ᥘᥫᥒ",
+      "wikt/one",
+      {
+        "entry_language": "Tai Nüa",
+        "form": "*nɯːŋᴮ",
+        "language": "tai-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Tai Nüa/ᥚᥧᥰ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%A5%9A%E1%A5%A7%E1%A5%B0#Tai_N%C3%BCa",
+      "language": "tdd"
+    },
+    "wikt-native/Tai Nüa/ᥖᥫᥒᥰ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%A5%96%E1%A5%AB%E1%A5%92%E1%A5%B0#Tai_N%C3%BCa",
+      "language": "tdd"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Tai Nüa/ᥓᥝᥲ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%A5%93%E1%A5%9D%E1%A5%B2#Tai_N%C3%BCa",
+      "language": "tdd"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt-native/Tai Nüa/ᥓᥪ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%A5%93%E1%A5%AA#Tai_N%C3%BCa",
+      "language": "tdd"
+    },
+    "wikt-native/Tai Nüa/ᥘᥩᥒ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%A5%98%E1%A5%A9%E1%A5%92#Tai_N%C3%BCa",
+      "language": "tdd"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_ᥑᥣᥛᥰ",
+      "subject_role": "언어",
+      "attestation": [
+        "ᥑᥣᥛᥰ",
+        "wikt/language",
+        {
+          "entry_language": "Tai Nüa",
+          "form": "*ɡamᴬ",
+          "language": "tai-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

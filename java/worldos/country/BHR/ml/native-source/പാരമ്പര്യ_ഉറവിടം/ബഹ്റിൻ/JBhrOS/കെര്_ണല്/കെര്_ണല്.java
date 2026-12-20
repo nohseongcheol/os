@@ -3,7 +3,7 @@ package ബഹ്റിൻ.JBhrOS.കെര്_ണല്;
 
 import ബഹ്റിൻ.JBhrOS.기억공간.മെമ്മറി_മാനേജര്;
 import ബഹ്റിൻ.JBhrOS.기억공간.പേജ്_മാനേജര്;
-import ബഹ്റിൻ.JBhrOS.입력.입력관리자;
+import ബഹ്റിൻ.JBhrOS.ഇന്പുട്ട്.입력관리자;
 import ബഹ്റിൻ.JBhrOS.작업.പ്രോസസ്_മൂല്യം;
 import ബഹ്റിൻ.JBhrOS.작업.ഷെഡ്യൂളർ;
 import ബഹ്റിൻ.JBhrOS.체계호출.체계호출;

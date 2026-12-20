@@ -2,16 +2,16 @@
 package IND.JIndOS.파일체계;
 
 public final class 파일정보 {
-    private final int 크기;
+    private final int ಗಾತ್ರೊ;
     private final int 형태;
 
-    public 파일정보(int 크기, int 형태) {
-        this.크기 = 크기;
+    public 파일정보(int ಗಾತ್ರೊ, int 형태) {
+        this.ಗಾತ್ರೊ = ಗಾತ್ರೊ;
         this.형태 = 형태;
     }
 
-    public int 크기() {
-        return 크기;
+    public int ಗಾತ್ರೊ() {
+        return ಗಾತ್ರೊ;
     }
 
     public int 형태() {

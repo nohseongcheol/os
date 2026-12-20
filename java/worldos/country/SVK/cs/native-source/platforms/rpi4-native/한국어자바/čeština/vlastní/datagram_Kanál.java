@@ -24,8 +24,8 @@ public final class datagram_Kanál {
         } catch (java.io.IOException chyba) { throw CONVERT_výjimka.vstup_a_výstup(chyba); }
         catch (RuntimeException chyba) { throw CONVERT_výjimka.Provést_příkaz(chyba); }
     }
-    public void TIMEOUT(int 밀리초) throws vstup_a_výstup_výjimka {
-        try { komunikace.TIMEOUT(Standard_účastník, 밀리초);
+    public void TIMEOUT(int milisekunda) throws vstup_a_výstup_výjimka {
+        try { komunikace.TIMEOUT(Standard_účastník, milisekunda);
         } catch (java.io.IOException chyba) { throw CONVERT_výjimka.vstup_a_výstup(chyba); }
         catch (RuntimeException chyba) { throw CONVERT_výjimka.Provést_příkaz(chyba); }
     }

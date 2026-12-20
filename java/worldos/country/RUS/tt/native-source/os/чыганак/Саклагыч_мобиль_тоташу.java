@@ -7,8 +7,8 @@ public final class Саклагыч_мобиль_тоташу {
         for (int INDEX = 0; INDEX < 4; INDEX++) мобиль_VALUE.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int эшләтү = мобиль_VALUE.밀리초();
-        while (мобиль_VALUE.밀리초() - эшләтү < 500) {
+        int эшләтү = мобиль_VALUE.миллисекунд();
+        while (мобиль_VALUE.миллисекунд() - эшләтү < 500) {
             int халәт_VALUE = мобиль_VALUE.입출력바이트읽기(0x1f7);
             if (халәт_VALUE == 0 || халәт_VALUE == 255) return -19;
             if ((халәт_VALUE & 128) == 0) {

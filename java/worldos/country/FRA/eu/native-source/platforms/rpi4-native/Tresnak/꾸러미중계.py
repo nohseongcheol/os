@@ -31,7 +31,7 @@ def baliozkotu_bide_izen(Izena, instalazio_bide_izen=True):
     if '\\' in Izena or any(ord(karaktere_balio) < 32 or ord(karaktere_balio) == 127 for karaktere_balio in Izena):
         raise ValueError('잘못된 multzo Bide_izena 문자')
     if instalazio_bide_izen and (len(('/lib/' + Izena).encode()) > 63 or Izena in ('Euskara.py', 'multzo.py')):
-        raise ValueError('multzo Bide_izena 제한 또는 balio_lehenetsi liburutegi 충돌: ' + Izena)
+        raise ValueError('multzo Bide_izena Muga 또는 balio_lehenetsi liburutegi 충돌: ' + Izena)
     return Izena
 
 
@@ -43,7 +43,7 @@ def 압축풀기(fitxategi_sarrera_izen, datuak, Izena, bertsio_balio):
         if Bide_izena in 파일들:
             raise ValueError('중복 multzo Bide_izena: ' + Bide_izena)
         if len(eduki_balio) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + Bide_izena)
+            raise ValueError('파일당 16 KiB Muga 초과: ' + Bide_izena)
         eduki_balio.decode('utf-8')
         파일들[Bide_izena] = eduki_balio
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def 압축풀기(fitxategi_sarrera_izen, datuak, Izena, bertsio_balio):
         with zipfile.ZipFile(io.BytesIO(datuak)) as multzo:
             항목들 = multzo.infolist()
             if len(항목들) > 256 or sum(sarrera_balio.file_size for sarrera_balio in 항목들) > 1048576:
-                raise ValueError('artxibo_balio askatu_biltegi Tamaina 제한 초과')
+                raise ValueError('artxibo_balio askatu_biltegi Tamaina Muga 초과')
             kasu_Zerrenda = [sarrera_balio for sarrera_balio in 항목들 if sarrera_balio.filename.endswith('.dist-info/WHEEL')]
             if len(kasu_Zerrenda) != 1:
                 raise ValueError('wheel kasu_balio 명세가 필요합니다.')
@@ -83,7 +83,7 @@ def 압축풀기(fitxategi_sarrera_izen, datuak, Izena, bertsio_balio):
                 sarrera_ZENBATU += 1
                 전체크기 += sarrera_balio.size
                 if sarrera_ZENBATU > 256 or 전체크기 > 1048576:
-                    raise ValueError('artxibo_balio askatu_biltegi Tamaina 제한 초과')
+                    raise ValueError('artxibo_balio askatu_biltegi Tamaina Muga 초과')
                 baliozkotu_bide_izen(sarrera_balio.name, False)
                 부분들 = sarrera_balio.name.split('/')
                 뿌리들.add(부분들[0])
@@ -104,10 +104,10 @@ def 압축풀기(fitxategi_sarrera_izen, datuak, Izena, bertsio_balio):
     else:
         raise ValueError('순수 Python wheel 또는 micropython-* iturburu_zuhaitz 배포형이 필요합니다.')
     if not 파일들 or len(명세들) != 1:
-        raise ValueError('소스와 배포 메타데이터가 필요합니다.')
+        raise ValueError('소스와 Banaketa 메타데이터가 필요합니다.')
     명세 = email.parser.Parser().parsestr(명세들[0])
     if analizatu_eskaera(명세.get('Name', ''))[0] != Izena or 명세.get('Version') != bertsio_balio:
-        raise ValueError('배포 메타데이터의 Izena·버전 불일치')
+        raise ValueError('Banaketa 메타데이터의 Izena·버전 불일치')
     if 명세.get_all('Requires-Dist') or 명세.get_all('Requires'):
         raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다. 의존성 없는 호환 꾸러미를 사용하십시오.')
     return 파일들
@@ -115,13 +115,13 @@ def 압축풀기(fitxategi_sarrera_izen, datuak, Izena, bertsio_balio):
 
 def 웹읽기(helbide, 한도):
     if not helbide.startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-        raise ValueError('PyPI HTTPS 배포 주소만 허용합니다.')
+        raise ValueError('PyPI HTTPS Banaketa 주소만 허용합니다.')
     with urllib.request.urlopen(helbide, timeout=30) as erantzun:
         if not erantzun.geturl().startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-            raise ValueError('예상하지 않은 배포 helbide eraman_balio')
+            raise ValueError('예상하지 않은 Banaketa helbide eraman_balio')
         datuak = erantzun.read(한도 + 1)
     if len(datuak) > 한도:
-        raise ValueError('배포 Fitxategia Tamaina 제한 초과')
+        raise ValueError('Banaketa Fitxategia Tamaina Muga 초과')
     return datuak
 
 
@@ -150,7 +150,7 @@ class multzo_biltegi:
             LOG_marka = json.loads(LOG_bide_izen.read_text())
             datuak = 배포경로.read_bytes()
             if hashlib.sha256(datuak).hexdigest() != LOG_marka['sha256']:
-                raise ValueError('저장된 배포 파일의 SHA-256 불일치')
+                raise ValueError('저장된 Banaketa 파일의 SHA-256 불일치')
         else:
             if 자신.informatika_lineaz_kanpo:
                 raise ValueError('informatika_lineaz_kanpo 저장소에 없는 multzo: ' + eskaera)
@@ -162,11 +162,11 @@ class multzo_biltegi:
             if not 후보 and Izena.startswith('micropython-'):
                 후보 = [sarrera_balio for sarrera_balio in msinfo32_exe['urls'] if not sarrera_balio.get('yanked') and sarrera_balio['filename'].endswith('.tar.gz')]
             if not 후보:
-                raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
+                raise ValueError('지원되는 순수 Python Banaketa 파일이 없습니다.')
             hautapen_balio = 후보[0]
             datuak = 웹읽기(hautapen_balio['url'], 4194304)
             if hashlib.sha256(datuak).hexdigest() != hautapen_balio['digests']['sha256']:
-                raise ValueError('PyPI 배포 Fitxategia SHA-256 불일치')
+                raise ValueError('PyPI Banaketa Fitxategia SHA-256 불일치')
             LOG_marka = {'name': Izena, 'version': msinfo32_exe['info']['version'], 'filename': hautapen_balio['filename'],
                     'url': hautapen_balio['url'], 'sha256': hautapen_balio['digests']['sha256']}
             # 검사가 끝나기 전에는 저장하지 않는다.
@@ -226,7 +226,7 @@ def Exekutatu_2():
     analizatzaile_48ee4b1b.add_argument('--port', type=int, default=8027)
     analizatzaile_48ee4b1b.add_argument('--cache', type=Path, default=Project_erro/'build/pip-cache')
     analizatzaile_48ee4b1b.add_argument('--offline', action='store_true')
-    analizatzaile_48ee4b1b.add_argument('--fetch', help='exekutatu_komando 없이 호환 배포 파일을 내려받아 검사·Store_balio')
+    analizatzaile_48ee4b1b.add_argument('--fetch', help='exekutatu_komando 없이 호환 Banaketa 파일을 내려받아 검사·Store_balio')
     Argumentuak = analizatzaile_48ee4b1b.parse_args()
     if Argumentuak.fetch:
         datuak = multzo_biltegi(Argumentuak.cache, Argumentuak.offline).준비(Argumentuak.fetch)

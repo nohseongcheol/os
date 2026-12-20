@@ -26,8 +26,8 @@ def Жүргүзүү():
         실행파일=결과자료/'агым_маани.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/агым_маани.c'),'-o',str(실행파일)])
         аткаруу_буйрук('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        аткаруу_буйрук('korean-python',기준/'예제/한글코딩/인사.py',['--include',str(기준/'예제/한글코딩/한국어.py')],'안녕하세요 누리')
-        аткаруу_буйрук('guest-korean-javac',기준/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        аткаруу_буйрук('korean-python',기준/'мисал/한글코딩/인사.py',['--include',str(기준/'мисал/한글코딩/한국어.py')],'안녕하세요 누리')
+        аткаруу_буйрук('guest-korean-javac',기준/'мисал/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         ырастоо_отчет['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(결과자료/'report.json').write_text(json.dumps(ырастоо_отчет,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':Жүргүзүү()

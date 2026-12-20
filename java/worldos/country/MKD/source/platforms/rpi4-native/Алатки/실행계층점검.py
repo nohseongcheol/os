@@ -18,8 +18,8 @@ from 되돌림시험서버 import 되돌림시험서버
 
 
 def Изврши_2():
-    출력 = Project_корен / 'build/verification/execution-network-review'
-    출력.mkdir(parents=True, exist_ok=True)
+    излезен_податок = Project_корен / 'build/verification/execution-network-review'
+    излезен_податок.mkdir(parents=True, exist_ok=True)
     извештај_VALUE = {'passed': False, 'linux_loaded': False, 'checks': [],
           'kernel_sha256': hashlib.sha256((Project_корен / 'build/kernel8.img').read_bytes()).hexdigest(),
           'network_scope': 'QEMU guest <-> independent host TCP/UDP peers; not a public Internet or remote LAN test'}
@@ -67,9 +67,9 @@ public class 수신점검 {
 }''',
     }
     for Име, ИЗВОР in извор_Датотеки.items():
-        (출력 / (Име + '.java')).write_text(ИЗВОР, encoding='utf-8')
-    subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(출력)] +
-                          [str(출력 / (Име + '.java')) for Име in извор_Датотеки])
+        (излезен_податок / (Име + '.java')).write_text(ИЗВОР, encoding='utf-8')
+    subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(излезен_податок)] +
+                          [str(излезен_податок / (Име + '.java')) for Име in извор_Датотеки])
     LOG_ред = bytearray()
     def празно_број_на_порта(TYPE_област=socket.SOCK_STREAM):
         with socket.socket(socket.AF_INET, TYPE_област) as SEARCH_VALUE:
@@ -93,9 +93,9 @@ public class 수신점검 {
                     if time.monotonic() > 끝 or Процес_VALUE.poll() is not None:
                         raise AssertionError('Missing ' + repr(прикажи_VALUE) + '\n' + LOG_ред[처음:].decode('utf-8', 'replace'))
                     for Клуч_VALUE, _ in CHOOSE_ставка.select(.05):
-                        조각 = Клуч_VALUE.fileobj.read(65536)
-                        if 조각:
-                            LOG_ред.extend(조각)
+                        одломка = Клуч_VALUE.fileobj.read(65536)
+                        if одломка:
+                            LOG_ред.extend(одломка)
                 return LOG_ред[처음:].decode('utf-8', 'replace').replace('\r\n', '\n')
             def испрати(податоци):
                 Процес_VALUE.stdin.write(податоци)
@@ -144,7 +144,7 @@ public class 수신점검 {
                     пренос_VALUE.connect('127.0.0.4', датотека_број_на_порта, timeout=20)
                     пренос_VALUE.login()
                     for Име in извор_Датотеки:
-                        пренос_VALUE.storbinary('STOR ' + Име + '.class', io.BytesIO((출력 / (Име + '.class')).read_bytes()))
+                        пренос_VALUE.storbinary('STOR ' + Име + '.class', io.BytesIO((излезен_податок / (Име + '.class')).read_bytes()))
                 처음 = len(LOG_ред)
                 испрати('java дозвола_провери\n'.encode())
                 받기(b'EL0_PROBE_READY\r\n', 처음)
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOG_ред)
                 испрати('java 창예제\n'.encode())
-                받기('GUI 예제 Подготви: 창예제\r\n'.encode(), 처음)
+                받기('GUI пример Подготви: 창예제\r\n'.encode(), 처음)
                 처음 = len(LOG_ред)
                 испрати(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)
@@ -210,8 +210,8 @@ public class 수신점검 {
             except subprocess.TimeoutExpired:
                 Процес_VALUE.kill()
                 Процес_VALUE.wait()
-        (출력 / 'serial.log').write_bytes(LOG_ред)
-        (출력 / 'report.json').write_text(json.dumps(извештај_VALUE, ensure_ascii=False, indent=2) + '\n')
+        (излезен_податок / 'serial.log').write_bytes(LOG_ред)
+        (излезен_податок / 'report.json').write_text(json.dumps(извештај_VALUE, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps({Клуч_VALUE: извештај_VALUE[Клуч_VALUE] for Клуч_VALUE in ('passed', 'checks', 'network_scope')}, ensure_ascii=False, indent=2))
 
 

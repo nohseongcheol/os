@@ -33,8 +33,8 @@ void nlr_jump_fail(void *VALUE) {
 void abort(void) { nlr_jump_fail(NULL); }
 void gc_collect(void) { gc_collect_start(); gc_helper_collect_regs_and_stack(); gc_collect_end(); }
 mp_import_stat_t mp_import_stat(const char *Cale) {
-    intptr_t 종류 = 사용자호출(18, (uintptr_t)Cale, 0, 0, 0, 0, 0);
-    return 종류 == 2 ? MP_IMPORT_STAT_DIR : 종류 == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
+    intptr_t tipar = 사용자호출(18, (uintptr_t)Cale, 0, 0, 0, 0, 0);
+    return tipar == 2 ? MP_IMPORT_STAT_DIR : tipar == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
 }
 mp_lexer_t *mp_lexer_new_from_file(qstr Fișier_intrare_nume) {
     intptr_t Fișier_handle = 사용자호출(3, (uintptr_t)qstr_str(Fișier_intrare_nume), 0, 0, 0, 0, 0);
@@ -92,3 +92,5 @@ int utilizator_buta(int 미사용값) {
     }
     mp_deinit(); return Stare_VALUE;
 }
+
+extern __typeof__(utilizator_buta) user_start __attribute__((alias("utilizator_buta")));

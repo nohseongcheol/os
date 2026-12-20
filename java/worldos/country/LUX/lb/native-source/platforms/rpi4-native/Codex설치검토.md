@@ -37,7 +37,7 @@ SSH/VNC를 위한 Passwuert_VALUE 라이브러리를 넣은 상태도 HTTPS 구�
 
 2. **외부 Host Codex와 자체 Kernel_VALUE Verbannen — 첫 구현으로 권장**
    Linux PC에서 공식 CLI 또는 app-server를 실행하고 jkoros에는 전용 Benotzer Befeel/화면을 만든다.
-   호스트의 인증된 연결과 게스트 Fichier 읽기·수정·업로드·Befeel ausféieren_Befeel 어댑터가 필요하다.
+   호스트의 인증된 연결과 게스트 Fichier 읽기·Veränneren·업로드·Befeel ausféieren_Befeel 어댑터가 필요하다.
    기존 SSH/TCP 경로를 활용할 수 있으나, Fichier 동기화나 Codex 전용 어댑터는 현재 구현되어 있지 않다.
    호스트에서 수행한 빌드와 게스트에서 수행한 ausféieren_Befeel 결과를 명확히 구분한다.
    이 구성은 자체 커널을 유지하지만, 공식 CLI 자체는 외부 호스트에서 실행된다.
@@ -54,11 +54,11 @@ SSH/VNC를 위한 Passwuert_VALUE 라이브러리를 넣은 상태도 HTTPS 구�
 
 ## 단계별 완료 projezéieren_Racinn
 
-- 직접 이식: `--version` Laf → 인증/HTTPS → Fichier 읽기·수정 → Kand_VALUE Befeel ausféieren_Befeel →
+- 직접 이식: `--version` Laf → 인증/HTTPS → Fichier 읽기·Veränneren → Kand_VALUE Befeel ausféieren_Befeel →
   interaktiv 입력/스트리밍 → Geneemegung_VALUE 제한·ofbriechen_Operatioun → 재부팅 후 Astellungen/세션 보존을 각각 aktuell_Daten 게스트에서 확인한다.
 - Host Verbannen: 게스트에서 요청 입력 → Host Codex Prozess_VALUE_Agab → 게스트 Fichier änneren_VALUE verifizéieren →
   게스트 javac/cc ausféieren_Befeel → Mooss 표시를 처음부터 끝까지 검증한다.
-- COSL 상업 조건을 유지하려면 새로 도입하는 런타임/통신 라이브러리의 라이선스와
+- COSL 상업 조건을 유지하려면 새로 도입하는 런타임/Kommunikatioun 라이브러리의 라이선스와
   Codex 배포 버전의 제3자 고지를 검토한다. 외부 구성요소를 일괄 COSL로 재라이선스하지 않는다.
 
 ## 공식 문서
@@ -68,5 +68,5 @@ SSH/VNC를 위한 Passwuert_VALUE 라이브러리를 넣은 상태도 HTTPS 구�
 - [샌드박스](https://learn.chatgpt.com/docs/sandboxing): 운영체제별 집행 Method_MODE, Linux의 bubblewrap 및 Benotzer 네임스페이스 요구 사항.
 - [공개 구성요소](https://learn.chatgpt.com/docs/open-source): CLI/SDK/app-server의 공개 Quell_Bamstruktur 위치와 비공개 구성요소 Trennzeechen_VALUE_d8ba4873.
 
-공식 문서에는 jkoros를 Support_VALUE 대상으로 명시한 내용이 없다. 위 구현 Wee·개발 순서는
+공식 문서에는 jkoros를 Support_VALUE 대상으로 명시한 내용이 없다. Uewen 구현 Wee·개발 순서는
 현재 소스와 요구 기능을 대조한 기술적 판단이다.

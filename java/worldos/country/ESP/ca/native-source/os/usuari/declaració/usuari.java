@@ -11,7 +11,7 @@ public final class usuari {
     public static native int escriure_arxiu(int[] Nom, int[] dades, int durada_VALOR);
     public static native int Escriptura(String contingut_VALOR);
     public static native int 인수개수();
-    public static native String 인수(int INDEX);
+    public static native String argument(int INDEX);
     public static native int 실행권한();
     public static native int crear_xarxa(int local_port);
     public static native int enviar_dades(int control_VALOR_f011887b, int Adreça, int destinació_port, int[] dades, int durada_VALOR);

@@ -92,3 +92,5 @@ int používateľ_START(int 미사용값) {
     }
     mp_deinit(); return Stav_VALUE;
 }
+
+extern __typeof__(používateľ_START) user_start __attribute__((alias("používateľ_START")));

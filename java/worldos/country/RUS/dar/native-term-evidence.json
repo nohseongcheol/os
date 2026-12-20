@@ -38,5 +38,189 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Баршес",
+      "둘": "чІвел",
+      "언어": "мез",
+      "오른쪽": "балуй_шали",
+      "왼쪽": "алгъай_шали",
+      "이름": "у",
+      "하나": "ца",
+      "까닭": "сабаб",
+      "넷째": "авъибил",
+      "다섯째": "шуибил",
+      "단어": "ант",
+      "수": "номер",
+      "시간": "замана",
+      "첫째": "цаибил",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_ант",
+      "test_언어": "test_мез",
+      "계속": "Даимбарес",
+      "성공": "ХӀядурли_саби"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "계속": [
+      "Даимбарес",
+      "commonvoice/dar/pages/contribute/common.ftl#continue"
+    ],
+    "까닭": [
+      "сабаб",
+      "plm/28592122/dar-000"
+    ],
+    "넷째": [
+      "авъибил",
+      "number-tables/dargwa.htm"
+    ],
+    "다섯째": [
+      "шуибил",
+      "number-tables/dargwa.htm"
+    ],
+    "단어": [
+      "ант",
+      "plm/28603212/dar-000"
+    ],
+    "둘": [
+      "чІвел",
+      "panlex/207/dar-001/23"
+    ],
+    "성공": [
+      "ХӀядурли саби",
+      "commonvoice/dar/pages/contribute/common.ftl#success"
+    ],
+    "수": [
+      "номер",
+      "plm/37301377/dar-000"
+    ],
+    "시간": [
+      "замана",
+      "plm/28534963/dar-000"
+    ],
+    "언어": [
+      "мез",
+      "wikt/language"
+    ],
+    "오른쪽": [
+      "балуй шали",
+      "panlex/207/dar-000/199"
+    ],
+    "왼쪽": [
+      "алгъай шали",
+      "panlex/207/dar-000/200"
+    ],
+    "이름": [
+      "у",
+      "panlex/207/dar-000/207"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "цаибил",
+      "number-tables/dargwa.htm"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ца",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "commonvoice/dar/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/dar/pages/contribute/common.ftl"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "number-tables/dargwa.htm": {
+      "language": "Dargwa",
+      "sha256": "fbc8dc904d50c3d49d470b327d28ccaf029b63d45eacf55c5966b2c5dc1c8506",
+      "url": "https://www.omniglot.com/language/numbers/dargwa.htm"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "commonvoice/dar/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/dar/pages/contribute/common.ftl"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ант",
+      "subject_role": "단어",
+      "attestation": [
+        "ант",
+        "plm/28603212/dar-000"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_мез",
+      "subject_role": "언어",
+      "attestation": [
+        "мез",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

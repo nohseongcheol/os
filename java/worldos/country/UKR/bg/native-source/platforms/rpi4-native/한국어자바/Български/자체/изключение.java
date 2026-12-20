@@ -4,6 +4,6 @@ package Български.자체;
 /** 한국어로 декларация·던지기·잡기를 할 수 있는 изключение. */
 public class изключение extends java.lang.Exception {
     public изключение() { super(); }
-    public изключение(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public изключение(String Описание) { super(Описание); }
+    public String Описание() { return getMessage(); }
 }

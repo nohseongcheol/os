@@ -2,7 +2,7 @@
 #include <string.h>
 #include "두벌식표.h"
 static unsigned yuurnitorde_njaru,feɗoode_SHIFT,한글;
-typedef struct {unsigned 첫,가운데,끝;} 조합상태;
+typedef struct {unsigned 첫,hakkunde,끝;} 조합상태;
 static 조합상태 조합,suurnal_winndande[16];
 static unsigned 기록수;
 void 원격글쇠확정(void){memset(&조합,0,sizeof(조합));기록수=0;}
@@ -17,8 +17,8 @@ static void 글넣기(unsigned njaru){
 static int yiylaade_naatnugol(const unsigned *naatnugol_Doggol,unsigned 수,unsigned njaru){for(unsigned 순번=0;순번<수;순번++)if(naatnugol_Doggol[순번]==njaru)return 순번;return -1;}
 static unsigned 겹찾기(const unsigned 표[][3],unsigned 수,unsigned 가,unsigned 나){for(unsigned 순번=0;순번<수;순번++)if(표[순번][0]==가&&표[순번][1]==나)return 표[순번][2];return 0;}
 static unsigned 조합글(void){
-    if(조합.첫&&조합.가운데)return 0xac00+(yiylaade_naatnugol(첫소리목록,19,조합.첫)*21+yiylaade_naatnugol(가운뎃소리목록,21,조합.가운데))*28+(조합.끝?yiylaade_naatnugol(끝소리목록,28,조합.끝):0);
-    return 조합.첫?조합.첫:조합.가운데;
+    if(조합.첫&&조합.hakkunde)return 0xac00+(yiylaade_naatnugol(첫소리목록,19,조합.첫)*21+yiylaade_naatnugol(가운뎃소리목록,21,조합.hakkunde))*28+(조합.끝?yiylaade_naatnugol(끝소리목록,28,조합.끝):0);
+    return 조합.첫?조합.첫:조합.hakkunde;
 }
 static int 한글넣기(unsigned 글쇠){
     unsigned 자모=0;for(unsigned 순번=0;순번<sizeof(kelal_lelngo)/sizeof(kelal_lelngo[0]);순번++)if(kelal_lelngo[순번][0]==글쇠)자모=kelal_lelngo[순번][1];
@@ -26,16 +26,16 @@ static int 한글넣기(unsigned 글쇠){
     unsigned 이전=조합글(),확정=0;조합상태 전=조합;
     if(기록수<16)suurnal_winndande[기록수++]=전;
     if(yiylaade_naatnugol(첫소리목록,19,자모)>=0){
-        if(조합.첫&&조합.가운데&&!조합.끝&&yiylaade_naatnugol(끝소리목록,28,자모)>=0)조합.끝=자모;
+        if(조합.첫&&조합.hakkunde&&!조합.끝&&yiylaade_naatnugol(끝소리목록,28,자모)>=0)조합.끝=자모;
         else{unsigned 겹=겹찾기(겹끝소리,11,조합.끝,자모);if(조합.끝&&겹)조합.끝=겹;
             else{확정=이전;원격글쇠확정();조합.첫=자모;기록수=1;memset(suurnal_winndande,0,sizeof(조합상태));}}
     }else if(조합.끝){
         unsigned 왼쪽=0,오른쪽=조합.끝;for(unsigned 순번=0;순번<11;순번++)if(겹끝소리[순번][2]==조합.끝){왼쪽=겹끝소리[순번][0];오른쪽=겹끝소리[순번][1];break;}
-        조합.끝=왼쪽;확정=조합글();원격글쇠확정();조합.첫=오른쪽;조합.가운데=자모;기록수=2;
+        조합.끝=왼쪽;확정=조합글();원격글쇠확정();조합.첫=오른쪽;조합.hakkunde=자모;기록수=2;
         memset(suurnal_winndande,0,2*sizeof(조합상태));suurnal_winndande[1].첫=오른쪽;
-    }else if(조합.가운데){unsigned 겹=겹찾기(겹가운뎃소리,7,조합.가운데,자모);
-        if(겹)조합.가운데=겹;else{확정=이전;원격글쇠확정();조합.가운데=자모;기록수=1;memset(suurnal_winndande,0,sizeof(조합상태));}
-    }else 조합.가운데=자모;
+    }else if(조합.hakkunde){unsigned 겹=겹찾기(겹가운뎃소리,7,조합.hakkunde,자모);
+        if(겹)조합.hakkunde=겹;else{확정=이전;원격글쇠확정();조합.hakkunde=자모;기록수=1;memset(suurnal_winndande,0,sizeof(조합상태));}
+    }else 조합.hakkunde=자모;
     if(이전)글넣기(127);if(확정)글넣기(확정);unsigned 지금=조합글();if(지금)글넣기(지금);return 1;
 }
 void 원격글쇠(unsigned 기호,int 누름){

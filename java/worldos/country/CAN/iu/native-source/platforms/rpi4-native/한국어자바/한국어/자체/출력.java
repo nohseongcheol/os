@@ -5,5 +5,5 @@ public final class 출력 {
     private 출력() {}
     public static void titiraq(String titiqqaq) { System.out.print(titiqqaq); }
     public static void titiraq_titikutaak(String titiqqaq) { System.out.println(titiqqaq); }
-    public static void 수쓰기(int 수) { System.out.println(수); }
+    public static void 수쓰기(int ᓈᓴᐅᑦ) { System.out.println(ᓈᓴᐅᑦ); }
 }

@@ -53,9 +53,9 @@ def چلائیں():
                 def 정확한값(حجم):
                     پیمائش = b''
                     while len(پیمائش) < حجم:
-                        조각 = 화면접속자.recv(حجم - len(پیمائش))
-                        if not 조각: raise AssertionError('VNC disconnected')
-                        پیمائش += 조각
+                        پارچہ = 화면접속자.recv(حجم - len(پیمائش))
+                        if not پارچہ: raise AssertionError('VNC disconnected')
+                        پیمائش += پارچہ
                     return پیمائش
                 assert 정확한값(12) == b'RFB 003.008\n'
                 화면접속자.sendall(b'RFB 003.008\n')
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             شیل('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             ڈرائنگ_راہ = 출력결과 / 'java-framebuffer'; ڈرائنگ_راہ.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(عکس_ڈالنا_روٹ / 'dist/jkoros-native-korean.jar'), '-d', str(ڈرائنگ_راہ), str(عکس_ڈالنا_روٹ / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(عکس_ڈالنا_روٹ / 'dist/jkoros-native-korean.jar'), '-d', str(ڈرائنگ_راہ), str(عکس_ڈالنا_روٹ / '시험/جاوا/화면시험.java')])
             اپ_لوڈ_کريں_فائلیں('화면시험.class', (ڈرائنگ_راہ / '화면시험.class').read_bytes())
-            شیل('java 화면시험', ['화면 تراشہ رد_کریں_قدر', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            شیل('java 화면시험', ['سْکْرِین تراشہ رد_کریں_قدر', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             شیل('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as کلائنٹ:
                 کلائنٹ.settimeout(10)
@@ -251,8 +251,8 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             # framebuffer 응답뿐 아니라 اصل_کوائف scanout 픽셀도 확인한다.
             with سکرين_تراشے.open('rb') as فائل_اندراج:
                 assert فائل_اندراج.readline().strip() == b'P6'
-                치수 = فائل_اندراج.readline().strip()
-                assert 치수 == b'640 480', 치수
+                طول_و_عرض = فائل_اندراج.readline().strip()
+                assert طول_و_عرض == b'640 480', طول_و_عرض
                 assert فائل_اندراج.readline().strip() == b'255'
                 화소들 = فائل_اندراج.read()
             assert len(화소들) == 640 * 480 * 3

@@ -19,7 +19,7 @@ import Singapura.JSgpOS.rangkaian_tindan.rangkaian_Alat;
 import Singapura.JSgpOS.rangkaian_tindan.rangkaian_lapisan;
 import Singapura.JSgpOS.peranti_VALUE.Jam;
 import Singapura.JSgpOS.서술자.tugas_status_segmen;
-import Singapura.JSgpOS.화면.aksara_papar;
+import Singapura.JSgpOS.skrin.aksara_papar;
 import Singapura.JSgpOS.sistem_fail.기본분할영역표;
 
 public final class 전체시험 {
@@ -98,7 +98,7 @@ public final class 전체시험 {
         tentu_sahkan(호출.접근가능("ujian", 1) == -13, "laksanakan_perintah keizinan_VALUE tolak_VALUE");
         tentu_sahkan(호출.ID_pengguna() == 0 && 호출.무리식별자() == 0, "사용자와 무리 식별자");
         tentu_sahkan("/".equals(호출.현재작업목록(2)) && 호출.tukar_senarai_tugas("/") == 0, "현재 작업 pemasukan_Senarai");
-        tentu_sahkan(호출.teknologi_maklumat_Terminal(부모, 1), "표준 출력 단말");
+        tentu_sahkan(호출.teknologi_maklumat_Terminal(부모, 1), "표준 output 단말");
         tentu_sahkan("JSgpOS".equals(호출.sistem_Butiran().sistem_nama()), "sistem_pengendalian_VALUE msinfo32_exe");
     }
 
@@ -121,7 +121,7 @@ public final class 전체시험 {
 
         실행파일적재기.imej imej_VALUE = new 실행파일적재기().검사(data);
         tentu_sahkan(imej_VALUE.alamat_mula() == 0x04001000, "ELF Jalan e_mel");
-        tentu_sahkan(imej_VALUE.구역들().size() == 1 && imej_VALUE.구역들().get(0).종류() == 8, "ELF 빈 data seksyen_VALUE");
+        tentu_sahkan(imej_VALUE.구역들().size() == 1 && imej_VALUE.구역들().get(0).jenis() == 8, "ELF 빈 data seksyen_VALUE");
         int 서술자 = kernel_VALUE.panggilan_sistem().Buka(kernel_VALUE.첫과정(), "ujian", panggilan_sistem.baca_sahaja_bendera);
         tentu_sahkan(kernel_VALUE.panggilan_sistem().kawalan_fail(kernel_VALUE.첫과정(), 서술자, 2, 1) == 0, "laksanakan_perintah 시 Tutup Tetapan");
         tentu_sahkan(kernel_VALUE.panggilan_sistem().laksanakan_perintah(kernel_VALUE.첫과정(), data, new String[] {"ujian", "값"}, new String[] {"Bahasa=Melayu"}) == 0, "ELF laksanakan_perintah imej_VALUE 적재");
@@ -136,13 +136,13 @@ public final class 전체시험 {
         kernel_VALUE.입력관리().쥐이동(3, -2);
         입력사건 첫사건 = kernel_VALUE.입력관리().Seterusnya_acara();
         입력사건 SECOND_acara = kernel_VALUE.입력관리().Seterusnya_acara();
-        tentu_sahkan(첫사건.jenis_peristiwa() == 입력사건.종류.Kunci_bawah, "자판 Peristiwa");
+        tentu_sahkan(첫사건.jenis_peristiwa() == 입력사건.jenis.Kunci_bawah, "자판 Peristiwa");
         tentu_sahkan(SECOND_acara.첫째값() == 3 && SECOND_acara.SECOND_VALUE() == -2, "쥐 alih_VALUE Peristiwa");
     }
 
     private static void 하드웨어시험(호스트하드웨어 peranti_VALUE) {
         peranti_VALUE.tulis_port_bait(0x3f8, 0xab);
-        tentu_sahkan(peranti_VALUE.포트바이트읽기(0x3f8) == 0xab, "포트 I_O 경계");
+        tentu_sahkan(peranti_VALUE.포트바이트읽기(0x3f8) == 0xab, "포트 I_O had");
         tentu_sahkan(peranti_VALUE.직렬기록().contains("JSgpOS"), "직렬 LOG_baris");
     }
 
@@ -207,9 +207,9 @@ public final class 전체시험 {
     }
 
     private static void 화면과시계시험() {
-        aksara_papar 화면 = new aksara_papar();
-        화면.출력("가나\n다");
-        tentu_sahkan(화면.문자(0, 0) == '가' && 화면.문자(0, 1) == '다', "문자 화면 출력");
+        aksara_papar skrin = new aksara_papar();
+        skrin.output("가나\n다");
+        tentu_sahkan(skrin.문자(0, 0) == '가' && skrin.문자(0, 1) == '다', "문자 skrin output");
         Jam Jam = new Jam(100);
         for (int INDEX = 0; INDEX < 10; INDEX++) {
             Jam.detik_VALUE();

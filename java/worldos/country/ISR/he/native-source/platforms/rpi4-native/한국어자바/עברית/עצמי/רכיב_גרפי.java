@@ -1,6 +1,6 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package עברית.עצמי;
-/** עברית 화면 구성요소를 만드는 편의 פונקציה_ערך. */
+/** עברית מָסָךְ 구성요소를 만드는 편의 פונקציה_ערך. */
 public final class רכיב_גרפי {
     private רכיב_גרפי() {}
     public static void 나중에실행(실행할일 משימה_המלצה) { אירוע_תור.나중에실행(משימה_המלצה); }

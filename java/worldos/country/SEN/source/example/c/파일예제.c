@@ -8,6 +8,6 @@ int main(void) {
     char 읽은글[128]={0};int diir_xëyma=파일자료읽기(bara_denc,읽은글,sizeof(읽은글)-1);
     Tej_bara_denc(bara_denc);
     if(diir_xëyma!=sizeof(mbir)-1)return 4;
-    for(int 수=0;수<diir_xëyma;수++)if(mbir[수]!=읽은글[수])return 5;
+    for(int lim=0;lim<diir_xëyma;lim++)if(mbir[lim]!=읽은글[lim])return 5;
     return 출력(읽은글);
 }

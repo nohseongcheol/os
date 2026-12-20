@@ -19,7 +19,7 @@ def ausféieren_Befeel(Word_SMS):
 def Laf():
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 verifizéieren')
-    해석기.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
+    해석기.add_argument('--libassh-archive', type=Path, help='별도로 Veränneren·컴파일한 libassh.a 사용')
     해석기.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     해석기.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     인수 = 해석기.parse_args()

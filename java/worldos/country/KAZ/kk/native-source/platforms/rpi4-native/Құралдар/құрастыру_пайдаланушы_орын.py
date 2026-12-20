@@ -29,12 +29,12 @@ def жасау_пайдаланушы_орын(түбір_жол, репозит
         орындау_пәрмен([연결편집기, '-T', 원본자료 / 'Cілтеме_макет.ld', '-z', 'max-page-size=4096', '-o', 출력결과 / (Аты + '.elf'),
              출력결과 / 'start.o', 출력결과 / 'runtime.o', 출력결과 / (Аты + '.o'), құрастыру_жол / 'libposix-kor-user.a'])
     자바라이브러리만들기(түбір_жол, орындау_пәрмен)
-    # 기존 자체 Java 컴파일러/JVM을 별도의 EL0 ELF로 재사용한다.
+    # 기존 자체 Java компилятор/JVM을 별도의 EL0 ELF로 재사용한다.
     with tempfile.TemporaryDirectory(prefix='java-tools-', dir=str(құрастыру_жол)) as 작업경로:
         оқу_жол = Path(작업경로)
         орындау_пәрмен(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', оқу_жол, '-sourcepath', оқу_жол, '-d', оқу_жол] +
-            [деректер_лауазым for деректер_лауазым in sorted((репозиторий_жол / 'os/пайдаланушы/자바').glob('*.java')) if деректер_лауазым.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [деректер_лауазым for деректер_лауазым in sorted((репозиторий_жол / 'os/пайдаланушы/Java').glob('*.java')) if деректер_лауазым.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         орындау_пәрмен(['sh', репозиторий_жол / 'compiler/미리번역.sh', '--entry', 'құрал_енгізу.Орындау_2',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(оқу_жол.glob('*.class')))
     압축해제경로 = түбір_жол / 'vendor/uzlib'

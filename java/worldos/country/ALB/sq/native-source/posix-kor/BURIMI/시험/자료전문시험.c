@@ -21,11 +21,11 @@ int main(int 인수개수, char **argument_Listë) {
     verifikoj(BIND_email(종단점, (struct sockaddr *)&lokal_fushë, sizeof lokal_fushë) == 0);
     verifikoj(통신주소읽기(종단점, (struct sockaddr *)&lokal_fushë, &gjatësi_VALUE) == 0 && ntohs(lokal_fushë.sin_port) >= 49152);
     verifikoj(BIND_email(종단점, (struct sockaddr *)&lokal_fushë, sizeof lokal_fushë) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    verifikoj(bind(둘째, (struct sockaddr *)&lokal_fushë, sizeof lokal_fushë) == -1 && errno == EADDRINUSE);
-    verifikoj(close(둘째) == 0);
-    둘째 = dup(종단점);
-    verifikoj(close(종단점) == 0); 종단점 = 둘째;
+    int dytë = socket(AF_INET, SOCK_DGRAM, 0);
+    verifikoj(bind(dytë, (struct sockaddr *)&lokal_fushë, sizeof lokal_fushë) == -1 && errno == EADDRINUSE);
+    verifikoj(close(dytë) == 0);
+    dytë = dup(종단점);
+    verifikoj(close(종단점) == 0); 종단점 = dytë;
     homolog_VALUE.sin_family = AF_INET; homolog_VALUE.sin_port = 망차례짧은수(numri_i_portës);
     verifikoj(analizoj_rrjet_email(AF_INET, "10.0.2.2", &homolog_VALUE.sin_addr) == 1);
     struct timeval Prit_VALUE = {0, 200000};

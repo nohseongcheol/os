@@ -10,7 +10,7 @@ public final class tiedoston_nimi {
         FileInputStream virta_ARVO = new FileInputStream(Nimi);
         try {
             byte[] 임시 = new byte[16384]; int numero = 0, ARVO;
-            while ((ARVO = virta_ARVO.read()) != -1) { if (numero == 임시.length) throw new I_O_poikkeus("tiedoston_nimi Koko 제한"); 임시[numero++] = (byte)ARVO; }
+            while ((ARVO = virta_ARVO.read()) != -1) { if (numero == 임시.length) throw new I_O_poikkeus("tiedoston_nimi Koko Rajattu_määrä"); 임시[numero++] = (byte)ARVO; }
             byte[] TULOS = new byte[numero]; System.arraycopy(임시, 0, TULOS, 0, numero); return TULOS;
         } finally { virta_ARVO.close(); }
         } catch (java.io.IOException VIRHE) { throw MUUNNA_poikkeus.I_O(VIRHE); }

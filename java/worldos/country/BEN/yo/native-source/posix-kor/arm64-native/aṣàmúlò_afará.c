@@ -5,31 +5,31 @@
 static int kóòdù_àṣìṣe;
 int *pk_errno_location(void) { return &kóòdù_àṣìṣe; }
 static intptr_t 결과검사(intptr_t 결과) { if (결과 < 0) { kóòdù_àṣìṣe = -결과; return -1; } return 결과; }
-int pk_open(const char *path, int flags, ...) { return 결과검사(사용자호출(3, (uintptr_t)path, flags, 0, 0, 0, 0)); }
+int pk_open(const char *ọ̀nà, int ṣí_Àwọn_ààtò, ...) { return 결과검사(사용자호출(3, (uintptr_t)ọ̀nà, ṣí_Àwọn_ààtò, 0, 0, 0, 0)); }
 입출력결과형 pk_read(int fd, void *p, size_t n) { return 결과검사(사용자호출(2, fd, (uintptr_t)p, n, 0, 0, 0)); }
 입출력결과형 pk_write(int fd, const void *p, size_t n) { return 결과검사(사용자호출(1, fd, (uintptr_t)p, n, 0, 0, 0)); }
 int pk_close(int fd) { return 결과검사(사용자호출(4, fd, 0, 0, 0, 0, 0)); }
-fáìlì_Ìtayọ_irú pk_lseek(int fd, fáìlì_Ìtayọ_irú offset, int origin) { return 결과검사(사용자호출(5, fd, offset, origin, 0, 0, 0)); }
-int pk_unlink(const char *path) { return 결과검사(사용자호출(11, (uintptr_t)path, 0, 0, 0, 0, 0)); }
-int pk_ftruncate(int fd, fáìlì_Ìtayọ_irú size) { return 결과검사(사용자호출(10, fd, size, 0, 0, 0, 0)); }
+fáìlì_Ìtayọ_irú pk_lseek(int fd, fáìlì_Ìtayọ_irú Ìtayọ_iye, int origin) { return 결과검사(사용자호출(5, fd, Ìtayọ_iye, origin, 0, 0, 0)); }
+int pk_unlink(const char *ọ̀nà) { return 결과검사(사용자호출(11, (uintptr_t)ọ̀nà, 0, 0, 0, 0, 0)); }
+int pk_ftruncate(int fd, fáìlì_Ìtayọ_irú Ìwọ̀n) { return 결과검사(사용자호출(10, fd, Ìwọ̀n, 0, 0, 0, 0)); }
 int pk_fsync(int fd) { return 결과검사(사용자호출(12, fd, 0, 0, 0, 0, 0)); }
 int pk_size(int fd) { return 결과검사(사용자호출(9, fd, 0, 0, 0, 0, 0)); }
-int pk_socket(int domain, int type, int protocol) { return 결과검사(사용자호출(32, domain, type, protocol, 0, 0, 0)); }
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return 결과검사(사용자호출(33, fd, (uintptr_t)address, length, 0, 0, 0));
+int pk_socket(int àdírẹ́ẹ̀sì_Ẹbí, int type, int ṣàgbélọ_ìfẹnukò) { return 결과검사(사용자호출(32, àdírẹ́ẹ̀sì_Ẹbí, type, ṣàgbélọ_ìfẹnukò, 0, 0, 0)); }
+int pk_bind(int fd, const struct pk_sockaddr *àdírẹ́ẹ̀sì, pk_socklen_t gígùn_iye) {
+    return 결과검사(사용자호출(33, fd, (uintptr_t)àdírẹ́ẹ̀sì, gígùn_iye, 0, 0, 0));
 }
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return 결과검사(사용자호출(34, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, length));
+intptr_t pk_sendto(int fd, const void *détà, size_t count, int Àwọn_ààtò, const struct pk_sockaddr *àdírẹ́ẹ̀sì, pk_socklen_t gígùn_iye) {
+    return 결과검사(사용자호출(34, fd, (uintptr_t)détà, count, Àwọn_ààtò, (uintptr_t)àdírẹ́ẹ̀sì, gígùn_iye));
 }
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return 결과검사(사용자호출(35, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, (uintptr_t)length));
+intptr_t pk_recvfrom(int fd, void *détà, size_t count, int Àwọn_ààtò, struct pk_sockaddr *àdírẹ́ẹ̀sì, pk_socklen_t *gígùn_iye) {
+    return 결과검사(사용자호출(35, fd, (uintptr_t)détà, count, Àwọn_ààtò, (uintptr_t)àdírẹ́ẹ̀sì, (uintptr_t)gígùn_iye));
 }
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return 결과검사(사용자호출(36, fd, (uintptr_t)address, (uintptr_t)length, 0, 0, 0));
+int pk_getsockname(int fd, struct pk_sockaddr *àdírẹ́ẹ̀sì, pk_socklen_t *gígùn_iye) {
+    return 결과검사(사용자호출(36, fd, (uintptr_t)àdírẹ́ẹ̀sì, (uintptr_t)gígùn_iye, 0, 0, 0));
 }
-int pk_connect(int fd,const struct pk_sockaddr *address,pk_socklen_t length){return 결과검사(사용자호출(37,fd,(uintptr_t)address,length,0,0,0));}
+int pk_connect(int fd,const struct pk_sockaddr *àdírẹ́ẹ̀sì,pk_socklen_t gígùn_iye){return 결과검사(사용자호출(37,fd,(uintptr_t)àdírẹ́ẹ̀sì,gígùn_iye,0,0,0));}
 int pk_listen(int fd,int backlog){return 결과검사(사용자호출(38,fd,backlog,0,0,0,0));}
-int pk_accept(int fd,struct pk_sockaddr *address,pk_socklen_t *length){return 결과검사(사용자호출(39,fd,(uintptr_t)address,(uintptr_t)length,0,0,0));}
+int pk_accept(int fd,struct pk_sockaddr *àdírẹ́ẹ̀sì,pk_socklen_t *gígùn_iye){return 결과검사(사용자호출(39,fd,(uintptr_t)àdírẹ́ẹ̀sì,(uintptr_t)gígùn_iye,0,0,0));}
 
 /* 한국어 공개 함수의 gangan_détà EL0 구현. 구조체는 SVC에서 ṣẹ̀dà_iye·검증한다. */
 int 통신종단점만들기(int àdírẹ́ẹ̀sì_Ẹbí,int 통신방식,int ṣàgbélọ_ìfẹnukò) {

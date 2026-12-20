@@ -3,7 +3,7 @@
 #include "파일규약.h"
 #define 편집용량 16384
 static unsigned char Tekst[편집용량],opozvati_radnju_podaci[편집용량],복사자료[편집용량],mjera_podaci[1024];
-static int dužina_VALUE,INDEX_VALUE,맨위,왼쪽,변경됨,Umetni,opozvati_radnju_dužina,위쪽,opozvati_radnju_Promjene,되돌림있음,instanca_dužina,사용량,Kolone=68,ROW_COUNT=19;
+static int dužina_VALUE,INDEX_VALUE,맨위,Lijevo,변경됨,Umetni,opozvati_radnju_dužina,위쪽,opozvati_radnju_Promjene,되돌림있음,instanca_dužina,사용량,Kolone=68,ROW_COUNT=19;
 static char fajl_unos_naziv[64],Naredba[128],FIND_unos[128];
 static const char *알림문="NORMAL  i:insert  :w:save  :q:quit";
 static unsigned na_čekanju_ključ;
@@ -17,24 +17,24 @@ static int 이전항목(int podaci_položaj){if(podaci_položaj){podaci_položaj
 static int Dalje_stavka(int podaci_položaj){if(podaci_položaj<dužina_VALUE){podaci_položaj++;while(podaci_položaj<dužina_VALUE&&(Tekst[podaci_položaj]&192)==128)podaci_položaj++;}return podaci_položaj;}
 static int Pokreni(int podaci_položaj){while(podaci_položaj>0&&Tekst[podaci_položaj-1]!='\n')podaci_položaj--;return podaci_položaj;}
 static int završiti_Pomak(int podaci_položaj){while(podaci_položaj<dužina_VALUE&&Tekst[podaci_položaj]!='\n')podaci_položaj++;return podaci_položaj;}
-static int 너비(unsigned kôd_znaka){return kôd_znaka>=196?2:1;}
-static int COLUMN(int podaci_položaj){int kôd_znaka=0;for(int 순번=Pokreni(podaci_položaj);순번<podaci_položaj;순번=Dalje_stavka(순번))kôd_znaka+=Tekst[순번]=='\t'?4-kôd_znaka%4:너비(Tekst[순번]);return kôd_znaka;}
+static int širina(unsigned kôd_znaka){return kôd_znaka>=196?2:1;}
+static int COLUMN(int podaci_položaj){int kôd_znaka=0;for(int 순번=Pokreni(podaci_položaj);순번<podaci_položaj;순번=Dalje_stavka(순번))kôd_znaka+=Tekst[순번]=='\t'?4-kôd_znaka%4:širina(Tekst[순번]);return kôd_znaka;}
 static void tačka_pregleda(void){for(int 순번=0;순번<dužina_VALUE;순번++)opozvati_radnju_podaci[순번]=Tekst[순번];opozvati_radnju_dužina=dužina_VALUE;위쪽=INDEX_VALUE;opozvati_radnju_Promjene=변경됨;되돌림있음=1;}
 static void 바이트지우기(int 출발위치,int 도착위치){tačka_pregleda();for(int 순번=도착위치;순번<dužina_VALUE;순번++)Tekst[출발위치+순번-도착위치]=Tekst[순번];dužina_VALUE-=도착위치-출발위치;INDEX_VALUE=출발위치;변경됨=1;}
 static int 덧붙이기(const unsigned char *string_podaci,int stavka_COUNT){if(stavka_COUNT>편집용량-dužina_VALUE){알림문="File full (16384 bytes)";return 0;}tačka_pregleda();for(int 순번=dužina_VALUE-1;순번>=INDEX_VALUE;순번--)Tekst[순번+stavka_COUNT]=Tekst[순번];for(int 순번=0;순번<stavka_COUNT;순번++)Tekst[INDEX_VALUE+순번]=string_podaci[순번];dužina_VALUE+=stavka_COUNT;INDEX_VALUE+=stavka_COUNT;변경됨=1;return 1;}
-static void Vertikalno(int 차이){int COLUMN_položaj=COLUMN(INDEX_VALUE),podaci_položaj=Pokreni(INDEX_VALUE);if(차이<0){if(!podaci_položaj)return;podaci_položaj=Pokreni(podaci_položaj-1);}else{podaci_položaj=završiti_Pomak(podaci_položaj);if(podaci_položaj==dužina_VALUE)return;podaci_položaj++;}int kôd_znaka=0;while(podaci_položaj<dužina_VALUE&&Tekst[podaci_položaj]!='\n'&&kôd_znaka<COLUMN_položaj){kôd_znaka+=Tekst[podaci_položaj]=='\t'?4-kôd_znaka%4:너비(Tekst[podaci_položaj]);podaci_položaj=Dalje_stavka(podaci_položaj);}INDEX_VALUE=podaci_položaj;}
+static void Vertikalno(int 차이){int COLUMN_položaj=COLUMN(INDEX_VALUE),podaci_položaj=Pokreni(INDEX_VALUE);if(차이<0){if(!podaci_položaj)return;podaci_položaj=Pokreni(podaci_položaj-1);}else{podaci_položaj=završiti_Pomak(podaci_položaj);if(podaci_položaj==dužina_VALUE)return;podaci_položaj++;}int kôd_znaka=0;while(podaci_položaj<dužina_VALUE&&Tekst[podaci_položaj]!='\n'&&kôd_znaka<COLUMN_položaj){kôd_znaka+=Tekst[podaci_položaj]=='\t'?4-kôd_znaka%4:širina(Tekst[podaci_položaj]);podaci_položaj=Dalje_stavka(podaci_položaj);}INDEX_VALUE=podaci_položaj;}
 static void 화면그리기(void){
     if(INDEX_VALUE>dužina_VALUE)INDEX_VALUE=dužina_VALUE;if(맨위>INDEX_VALUE)맨위=Pokreni(INDEX_VALUE);맨위=Pokreni(맨위);
     int ROW_položaj=0;for(int 순번=맨위;순번<INDEX_VALUE;순번++)if(Tekst[순번]=='\n')ROW_položaj++;
     while(ROW_položaj>=ROW_COUNT-1){맨위=završiti_Pomak(맨위);if(맨위<dužina_VALUE)맨위++;ROW_položaj--;}
-    int COLUMN_položaj=COLUMN(INDEX_VALUE);if(COLUMN_položaj<왼쪽)왼쪽=COLUMN_položaj;if(COLUMN_položaj-왼쪽>=Kolone-1)왼쪽=COLUMN_položaj-Kolone+2;
+    int COLUMN_položaj=COLUMN(INDEX_VALUE);if(COLUMN_položaj<Lijevo)Lijevo=COLUMN_položaj;if(COLUMN_položaj-Lijevo>=Kolone-1)Lijevo=COLUMN_položaj-Kolone+2;
     글내보내기("\033[?25l");int podaci_položaj=맨위;
     for(int 반환값=0;반환값<ROW_COUNT-1;반환값++){
         pomaći_VALUE(반환값+1,1);글내보내기("\033[0m\033[2K");int kôd_znaka=0,그려진상태=0;
         if(podaci_položaj>=dužina_VALUE&&반환값>ROW_položaj){글내보내기("\033[90m~\033[0m");continue;}
         while(podaci_položaj<dužina_VALUE&&Tekst[podaci_položaj]!='\n'){
-            int Dalje_Pomak=Dalje_stavka(podaci_položaj),너비값=Tekst[podaci_položaj]=='\t'?4-kôd_znaka%4:너비(Tekst[podaci_položaj]);
-            if(kôd_znaka>=왼쪽&&kôd_znaka-왼쪽+너비값<Kolone){
+            int Dalje_Pomak=Dalje_stavka(podaci_položaj),너비값=Tekst[podaci_položaj]=='\t'?4-kôd_znaka%4:širina(Tekst[podaci_položaj]);
+            if(kôd_znaka>=Lijevo&&kôd_znaka-Lijevo+너비값<Kolone){
                 if(Tekst[podaci_položaj]=='\t'){for(int 안쪽순번=0;안쪽순번<너비값;안쪽순번++)bajt_podaci(' ');}else if(Tekst[podaci_položaj]<32||Tekst[podaci_položaj]==127){bajt_podaci('?');}else for(int 안쪽순번=podaci_položaj;안쪽순번<Dalje_Pomak;안쪽순번++)bajt_podaci(Tekst[안쪽순번]);그려진상태+=너비값;
             }kôd_znaka+=너비값;podaci_položaj=Dalje_Pomak;
         }
@@ -45,7 +45,7 @@ static void 화면그리기(void){
     글내보내기("L");int Linija=1;for(int 순번=0;순번<INDEX_VALUE;순번++)if(Tekst[순번]=='\n')Linija++;수치(Linija);글내보내기(" ");
     // A second status is printed only when it fits; command/message is ASCII.
     if(알림문){int stavka_COUNT=0;글내보내기(" | ");while(알림문[stavka_COUNT]&&stavka_COUNT<20)bajt_podaci(알림문[stavka_COUNT++]);}
-    stanje_IMAGE=0;글내보내기("\033[0m");pomaći_VALUE(ROW_položaj+1,COLUMN_položaj-왼쪽+1);글내보내기("\033[?25h");출력비우기();
+    stanje_IMAGE=0;글내보내기("\033[0m");pomaći_VALUE(ROW_položaj+1,COLUMN_položaj-Lijevo+1);글내보내기("\033[?25h");출력비우기();
 }
 static int 누름값(void){
     if(na_čekanju_ključ){int 셋째순번=na_čekanju_ključ;na_čekanju_ključ=0;return 셋째순번;}

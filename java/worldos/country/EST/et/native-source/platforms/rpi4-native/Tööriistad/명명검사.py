@@ -22,7 +22,7 @@ def Käivita_2():
     가변매개함수 = set()
     나무들 = {}
     공용번역기들 = [hoidla_juur/'compiler/kompilaator.py', hoidla_juur/'compiler/기계어미리번역.py']
-    for RADA in list((Project_juur/'Tööriistad').glob('*.py')) + list((Project_juur/'예제').rglob('*.py')) + 공용번역기들:
+    for RADA in list((Project_juur/'Tööriistad').glob('*.py')) + list((Project_juur/'Näited').rglob('*.py')) + 공용번역기들:
         if RADA.name.endswith(('이름반영.py', '이름분석.py')): continue
         Fail_COUNT += 1
         나무 = ast.parse(RADA.read_text()); 나무들[RADA] = 나무
@@ -52,9 +52,9 @@ def Käivita_2():
         이전, tähtaja_piires_kaup, Joonis_VALUE_kirje = Joon.split('\t')
         if not (Project_juur/tähtaja_piires_kaup).is_file(): 실패들.append('liigutama_VALUE Fail 없음: '+tähtaja_piires_kaup)
         if Joonis_VALUE_kirje == '호환진입점유지' and not (Project_juur/이전).is_file(): 실패들.append('호환 kirje_p 없음: '+이전)
-    예제 = (Project_juur.parents[1]/'example/java/VõrguNäide.java').read_text()
+    Näited = (Project_juur.parents[1]/'example/java/VõrguNäide.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in Näited: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for RADA in sorted((Project_juur.parents[1]/'example/java').glob('*.java')):
@@ -69,14 +69,14 @@ def Käivita_2():
             실패들.append(Nimi_2+': Eesti 직접 구현에 표준 objekt_VALUE 래퍼가 남았습니다.')
     시언어예제 = (Project_juur.parents[1]/'example/c/VõrguNäide.c').read_text()
     for Nimi_2 in ('AF_INET', 'SOCK_DGRAM', 'IPPROTO_UDP', 'pk_sockaddr', 'sin_family', 'sin_port', 'sin_addr', 's_addr'):
-        if Nimi_2 in 시언어예제: 실패들.append('C 통신 예제에 남은 표준 Nimi_2: '+Nimi_2)
+        if Nimi_2 in 시언어예제: 실패들.append('C Suhtlemine 예제에 남은 표준 Nimi_2: '+Nimi_2)
     파이썬예제 = (Project_juur.parents[1]/'example/python/VõrguNäide.py').read_text()
-    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python 통신 예제에 남은 표준 erand 직접 kasutus_VALUE')
+    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python Suhtlemine 예제에 남은 표준 erand 직접 kasutus_VALUE')
     머리 = (Project_juur.parents[1]/'posix-kor/arm64-native/포함/통신규약.h').read_text()
     for Nimi_2 in ('pilv_Pere', 'datagrammisokkel', 'datagramm_protokoll', '통신주소', '인터넷통신주소', 'avama_osaleja', 'saatma_datagramm_andmed'):
         if re.search(r'^#define\s+'+Nimi_2+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 makro_VALUE kasutus_VALUE: '+Nimi_2)
     자바파일수 = 0
-    for juur_VALUE in ('ALLIKAS', 'kasutaja/자바', '한국어자바'):
+    for juur_VALUE in ('ALLIKAS', 'kasutaja/Java', '한국어자바'):
         for RADA in (Project_juur/juur_VALUE).rglob('*.java'):
             자바파일수 += 1
             ALLIKAS = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', RADA.read_text())
@@ -112,6 +112,6 @@ def Käivita_2():
     sihtkoht_VALUE = Project_juur/'build/verification/naming'; sihtkoht_VALUE.mkdir(parents=True, exist_ok=True)
     (sihtkoht_VALUE/'report.json').write_text(json.dumps(LOG_kirje, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: Eesti deklaratsioon·Fail RADA·호환 kirje_p·통신 예제')
+    print('PASS: Eesti deklaratsioon·Fail RADA·호환 kirje_p·Suhtlemine Näited')
 
 if __name__ == '__main__': Käivita_2()

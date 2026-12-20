@@ -34,6 +34,10 @@ def 시작():
             기준 / 'build/user/demo.elf': 'examples/demo.elf',
             기준 / 'build/user/network.elf': 'examples/network.elf',
         }
+        # 이전 포함 진입점이 사용하는 새 머리파일도 SDK에 함께 담는다.
+        for 머리파일 in (포직스경로 / '포함').glob('*.h'):
+            파일목록[머리파일] = 'include/' + 머리파일.name
+        파일목록[포직스경로 / '명명안내.md'] = '명명안내.md'
         꾸러미명세 = {'abi': 'JKOROS AArch64 EL0 v1', 'libc': False, 'libstdcxx': False, 'sha256': {}}
         for 원본자료, 대상 in 파일목록.items():
             목적자료주소 = 개발꾸러미 / 대상

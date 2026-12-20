@@ -5,5 +5,5 @@ public final class 출력 {
     private 출력() {}
     public static void 쓰기(String 글) { System.out.print(글); }
     public static void 줄쓰기(String 글) { System.out.println(글); }
-    public static void 수쓰기(int 수) { System.out.println(수); }
+    public static void 수쓰기(int niver) { System.out.println(niver); }
 }

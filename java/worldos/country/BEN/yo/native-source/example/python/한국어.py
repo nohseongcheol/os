@@ -13,10 +13,10 @@ nọ́ńbà_odindi = int
 다시시도오류 = 11
 
 class ètò_àṣìṣe(OSError):
-    def __init__(자신, wá_atọ̀ka_àkóónú, 설명="OS 작업에 실패했습니다."):
-        super().__init__(wá_atọ̀ka_àkóónú, 설명)
+    def __init__(자신, wá_atọ̀ka_àkóónú, Ìjúwe="OS 작업에 실패했습니다."):
+        super().__init__(wá_atọ̀ka_àkóónú, Ìjúwe)
         자신.wá_atọ̀ka_àkóónú = wá_atọ̀ka_àkóónú
-        자신.설명 = 설명
+        자신.Ìjúwe = Ìjúwe
 
 def 운영호출(ÀKÀNṢEFỌMÚLÀ_iye, *인수):
     try:

@@ -30,7 +30,7 @@ def Sebenzisa():
     if umunxa_inani not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         인수해석기.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(i_agumenti_AMALUNGU_AFANAYO.arguments) > 7 or any(len(uchunge_imininingwane.encode('utf-8')) > 255 or '\n' in uchunge_imininingwane or '\r' in uchunge_imininingwane for uchunge_imininingwane in i_agumenti_AMALUNGU_AFANAYO.arguments):
-        인수해석기.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        인수해석기.error('인수는 Okukhulu 7개, 각각 UTF-8 255바이트 이하입니다.')
     Izinketho = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if i_agumenti_AMALUNGU_AFANAYO.vnc: Izinketho += ['-vnc', i_agumenti_AMALUNGU_AFANAYO.vnc]
     Inqubo = subprocess.Popen(Umlayelo() + Izinketho, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)

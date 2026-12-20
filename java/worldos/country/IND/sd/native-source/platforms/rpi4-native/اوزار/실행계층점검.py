@@ -18,8 +18,8 @@ from 되돌림시험서버 import 되돌림시험서버
 
 
 def هلائڻ():
-    출력 = 기준 / 'build/verification/execution-network-review'
-    출력.mkdir(parents=True, exist_ok=True)
+    آئوٽ_پٽ = 기준 / 'build/verification/execution-network-review'
+    آئوٽ_پٽ.mkdir(parents=True, exist_ok=True)
     رپورٽ_قدر = {'passed': False, 'linux_loaded': False, 'checks': [],
           'kernel_sha256': hashlib.sha256((기준 / 'build/kernel8.img').read_bytes()).hexdigest(),
           'network_scope': 'QEMU guest <-> independent host TCP/UDP peers; not a public Internet or remote LAN test'}
@@ -27,7 +27,7 @@ def هلائڻ():
         '권한점검': '''public class 권한점검 {
  public static void main(String[] 인수) {
   System.out.println("EL0_PROBE_READY");
-  int 수 = 0; while (true) { 수++; }
+  int عَدَدُ = 0; while (true) { عَدَدُ++; }
  }
 }''',
         'نيٽ_ورڪ_پڙتال_ڪريو': '''import java.net.*;
@@ -67,9 +67,9 @@ public class 수신점검 {
 }''',
     }
     for نالو, ماخذ in ماخذ_فائلون.items():
-        (출력 / (نالو + '.java')).write_text(ماخذ, encoding='utf-8')
-    subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(출력)] +
-                          [str(출력 / (نالو + '.java')) for نالو in ماخذ_فائلون])
+        (آئوٽ_پٽ / (نالو + '.java')).write_text(ماخذ, encoding='utf-8')
+    subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(آئوٽ_پٽ)] +
+                          [str(آئوٽ_پٽ / (نالو + '.java')) for نالو in ماخذ_فائلون])
     لاگ_صف = bytearray()
     def 빈접속번호(قسم_قسم=socket.SOCK_STREAM):
         with socket.socket(socket.AF_INET, قسم_قسم) as ڳولا_قدر:
@@ -144,7 +144,7 @@ public class 수신점검 {
                     منتقلي_قدر.connect('127.0.0.4', 파일접속번호, timeout=20)
                     منتقلي_قدر.login()
                     for نالو in ماخذ_فائلون:
-                        منتقلي_قدر.storbinary('STOR ' + نالو + '.class', io.BytesIO((출력 / (نالو + '.class')).read_bytes()))
+                        منتقلي_قدر.storbinary('STOR ' + نالو + '.class', io.BytesIO((آئوٽ_پٽ / (نالو + '.class')).read_bytes()))
                 처음 = len(لاگ_صف)
                 اي_ميل('java 권한점검\n'.encode())
                 받기(b'EL0_PROBE_READY\r\n', 처음)
@@ -164,7 +164,7 @@ public class 수신점검 {
                     assert 'OUTBOUND_TCP_UDP_PASS' in متن and 'exit 0' in متن, متن
                     assert همعصر_قدر.수신됨 == {'tcp': 'TCP 한글\n'.encode(), 'udp': 'UDP 한글'.encode()}, همعصر_قدر.수신됨
                     assert not همعصر_قدر.오류들, همعصر_قدر.오류들
-                    رپورٽ_قدر['outbound_peers'] = {종류: ڪوائف.decode() for 종류, ڪوائف in همعصر_قدر.수신됨.items()}
+                    رپورٽ_قدر['outbound_peers'] = {قسم: ڪوائف.decode() for قسم, ڪوائف in همعصر_قدر.수신됨.items()}
                 처음 = len(لاگ_صف)
                 اي_ميل('java 수신점검\n'.encode())
                 받기(b'INBOUND_READY\r\n', 처음)
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(لاگ_صف)
                 اي_ميل('java 창예제\n'.encode())
-                받기('GUI 예제 تياري_ڪريو: 창예제\r\n'.encode(), 처음)
+                받기('GUI نمونو تياري_ڪريو: 창예제\r\n'.encode(), 처음)
                 처음 = len(لاگ_صف)
                 اي_ميل(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)
@@ -210,8 +210,8 @@ public class 수신점검 {
             except subprocess.TimeoutExpired:
                 عمل_قدر.kill()
                 عمل_قدر.wait()
-        (출력 / 'serial.log').write_bytes(لاگ_صف)
-        (출력 / 'report.json').write_text(json.dumps(رپورٽ_قدر, ensure_ascii=False, indent=2) + '\n')
+        (آئوٽ_پٽ / 'serial.log').write_bytes(لاگ_صف)
+        (آئوٽ_پٽ / 'report.json').write_text(json.dumps(رپورٽ_قدر, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps({ڪليد_قدر: رپورٽ_قدر[ڪليد_قدر] for ڪليد_قدر in ('passed', 'checks', 'network_scope')}, ensure_ascii=False, indent=2))
 
 

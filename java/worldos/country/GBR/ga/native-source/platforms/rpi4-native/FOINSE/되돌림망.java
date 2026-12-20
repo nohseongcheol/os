@@ -71,13 +71,13 @@ public final class 되돌림망 {
         fad_VALUE[suíomh_INDEX] = Méid; 보낸창구[suíomh_INDEX] = port_VALUE[spás_iontráil]; mír_COUNT[sprioc_VALUE]++;
         return Méid;
     }
-    public static int 받기(int INDEX, int 용량) {
+    public static int 받기(int INDEX, int acmhainn) {
         int spás_iontráil = fíoraigh(INDEX);
         if (spás_iontráil < 0) return -9;
-        if (용량 < 0 || 용량 > 512) return -22;
+        if (acmhainn < 0 || acmhainn > 512) return -22;
         if (mír_COUNT[spás_iontráil] == 0) return -11;
         int suíomh_INDEX = spás_iontráil * 4 + 앞[spás_iontráil];
-        int Méid = fad_VALUE[suíomh_INDEX] < 용량 ? fad_VALUE[suíomh_INDEX] : 용량;
+        int Méid = fad_VALUE[suíomh_INDEX] < acmhainn ? fad_VALUE[suíomh_INDEX] : acmhainn;
         for (int beart_VALUE = 0; beart_VALUE < Méid; beart_VALUE++) Ar_aghaidh_VALUE[beart_VALUE] = sonraí[suíomh_INDEX * 512 + beart_VALUE];
         RECEIVED_port[spás_iontráil] = 보낸창구[suíomh_INDEX]; 앞[spás_iontráil] = (앞[spás_iontráil] + 1) % 4; mír_COUNT[spás_iontráil]--;
         return Méid;

@@ -1,10 +1,19 @@
 {
   "action": {
-    "text": "action",
-    "identifier": "action",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "aa_inra_awai",
+    "identifier": "aa_inra_awai",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/guc.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "action",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "address": {
     "text": "address",
@@ -63,18 +72,36 @@
     "native_review": "pending"
   },
   "close": {
-    "text": "close",
-    "identifier": "close",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "asürülaa",
+    "identifier": "asürülaa",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/guc.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "close",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "command": {
-    "text": "command",
-    "identifier": "command",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "aluwataaya",
+    "identifier": "aluwataaya",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/guc.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "command",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "compile": {
     "text": "compile",
@@ -84,11 +111,20 @@
     "native_review": "pending"
   },
   "connect": {
-    "text": "connect",
-    "identifier": "connect",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "a_ataa",
+    "identifier": "a_ataa",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/guc.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "connect",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "current": {
     "text": "current",
@@ -98,11 +134,20 @@
     "native_review": "pending"
   },
   "data": {
-    "text": "data",
-    "identifier": "data",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "atijaaya",
+    "identifier": "atijaaya",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/guc.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "data",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "datagram": {
     "text": "datagram",
@@ -119,11 +164,20 @@
     "native_review": "pending"
   },
   "error": {
-    "text": "error",
-    "identifier": "error",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ajachitia",
+    "identifier": "ajachitia",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/guc.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "error",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "event": {
     "text": "event",
@@ -147,11 +201,20 @@
     "native_review": "pending"
   },
   "file": {
-    "text": "file",
-    "identifier": "file",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "anaajaalaa",
+    "identifier": "anaajaalaa",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/guc.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "file",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "initialize": {
     "text": "initialize",
@@ -175,11 +238,20 @@
     "native_review": "pending"
   },
   "line": {
-    "text": "line",
-    "identifier": "line",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "liinia",
+    "identifier": "liinia",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/guc.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "line",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "load": {
     "text": "load",
@@ -238,11 +310,20 @@
     "native_review": "pending"
   },
   "path": {
-    "text": "path",
-    "identifier": "path",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "wopu_a_ttaaleemüin",
+    "identifier": "wopu_a_ttaaleemüin",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/guc.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "path",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "port": {
     "text": "port",
@@ -315,11 +396,20 @@
     "native_review": "pending"
   },
   "settings": {
-    "text": "settings",
-    "identifier": "settings",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Apansajaa",
+    "identifier": "Apansajaa",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / skins/MinervaNeue/i18n/guc.json / mobile-frontend-main-menu-settings",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "settings",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "size": {
     "text": "size",
@@ -343,11 +433,20 @@
     "native_review": "pending"
   },
   "stop": {
-    "text": "stop",
-    "identifier": "stop",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "eimale_eraa",
+    "identifier": "eimale_eraa",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/guc.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "stop",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "sync": {
     "text": "sync",
@@ -385,11 +484,20 @@
     "native_review": "pending"
   },
   "window": {
-    "text": "window",
-    "identifier": "window",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "analaaya",
+    "identifier": "analaaya",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/guc.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "window",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "worker": {
     "text": "worker",
@@ -406,10 +514,19 @@
     "native_review": "pending"
   },
   "write": {
-    "text": "write",
-    "identifier": "write",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ashajaa",
+    "identifier": "ashajaa",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/guc.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "write",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   }
 }

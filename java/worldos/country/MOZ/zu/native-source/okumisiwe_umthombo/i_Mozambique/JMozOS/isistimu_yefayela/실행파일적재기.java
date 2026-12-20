@@ -79,12 +79,12 @@ public final class 실행파일적재기 {
         }
         List<isigaba_inani> 구역들 = new ArrayList<isigaba_inani>();
         for (int thola_inkomba = 0; thola_inkomba < 구역수; thola_inkomba++) {
-            int 위치 = 구역표위치 + thola_inkomba * isigaba_okufakwayo_linganisa;
-            int 종류 = zawula_inamba(imininingwane, 위치 + 4);
-            int iflegi_inani = zawula_inamba(imininingwane, 위치 + 8);
-            int ikheli = zawula_inamba(imininingwane, 위치 + 12);
-            int 파일위치 = zawula_inamba(imininingwane, 위치 + 16);
-            int Ubungako = zawula_inamba(imininingwane, 위치 + 20);
+            int Isimo = 구역표위치 + thola_inkomba * isigaba_okufakwayo_linganisa;
+            int 종류 = zawula_inamba(imininingwane, Isimo + 4);
+            int iflegi_inani = zawula_inamba(imininingwane, Isimo + 8);
+            int ikheli = zawula_inamba(imininingwane, Isimo + 12);
+            int 파일위치 = zawula_inamba(imininingwane, Isimo + 16);
+            int Ubungako = zawula_inamba(imininingwane, Isimo + 20);
             if (Ubungako < 0 || (종류 != 8 && ((long) 파일위치 + Ubungako > imininingwane.length || 파일위치 < 0))) {
                 throw new IllegalArgumentException("ELF isigaba_inani imininingwane 범위가 올바르지 않습니다.");
             }
@@ -93,20 +93,20 @@ public final class 실행파일적재기 {
         return new isithombe(qala_ikheli, 구역들);
     }
 
-    private int zawula_inamba(byte[] imininingwane, int 위치) {
-        if (위치 < 0 || 위치 > imininingwane.length - 4) {
+    private int zawula_inamba(byte[] imininingwane, int Isimo) {
+        if (Isimo < 0 || Isimo > imininingwane.length - 4) {
             throw new IllegalArgumentException("ELF inamba 범위를 벗어났습니다.");
         }
-        return (imininingwane[위치] & 0xff)
-                | ((imininingwane[위치 + 1] & 0xff) << 8)
-                | ((imininingwane[위치 + 2] & 0xff) << 16)
-                | ((imininingwane[위치 + 3] & 0xff) << 24);
+        return (imininingwane[Isimo] & 0xff)
+                | ((imininingwane[Isimo + 1] & 0xff) << 8)
+                | ((imininingwane[Isimo + 2] & 0xff) << 16)
+                | ((imininingwane[Isimo + 3] & 0xff) << 24);
     }
 
-    private int 짧은정수읽기(byte[] imininingwane, int 위치) {
-        if (위치 < 0 || 위치 > imininingwane.length - 2) {
+    private int 짧은정수읽기(byte[] imininingwane, int Isimo) {
+        if (Isimo < 0 || Isimo > imininingwane.length - 2) {
             throw new IllegalArgumentException("ELF 짧은 inamba 범위를 벗어났습니다.");
         }
-        return (imininingwane[위치] & 0xff) | ((imininingwane[위치 + 1] & 0xff) << 8);
+        return (imininingwane[Isimo] & 0xff) | ((imininingwane[Isimo + 1] & 0xff) << 8);
     }
 }

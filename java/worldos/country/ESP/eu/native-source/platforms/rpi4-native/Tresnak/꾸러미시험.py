@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 자체 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 Sarrera·RAM 되돌림을 자체 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -46,9 +46,9 @@ def txeke_Ostalari():
 
 
 def 빈접속번호():
-    with socket.socket() as 소켓:
-        소켓.bind(('127.0.0.1', 0))
-        return 소켓.getsockname()[1]
+    with socket.socket() as Socket_a:
+        Socket_a.bind(('127.0.0.1', 0))
+        return Socket_a.getsockname()[1]
 
 
 def Exekutatu_2():
@@ -62,14 +62,14 @@ def Exekutatu_2():
     neurria_bide_izen.mkdir(parents=True, exist_ok=True)
     biltegi_bide_izen_02e62bb7 = neurria_bide_izen/'cache'
     biltegi_bide_izen_02e62bb7.mkdir(exist_ok=True)
-    # benetako_datuak PyPI 배포 Fitxategia. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
+    # benetako_datuak PyPI Banaketa Fitxategia. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
     multzo_biltegi(Project_erro/'build/pip-cache').준비('micropython-bisect==3.3.3')
     for 꼬리 in ('.archive', '.json'):
         shutil.copyfile(str(Project_erro/'build/pip-cache'/('micropython-bisect==3.3.3'+꼬리)), str(biltegi_bide_izen_02e62bb7/('micropython-bisect==3.3.3'+꼬리)))
     실물기록 = json.loads((biltegi_bide_izen_02e62bb7/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Izena, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import plus\n', '검증꾸러미/계산.py': 'def plus(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'balio=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         datuak = 시험휠(Izena, 파일들)
@@ -120,7 +120,7 @@ def Exekutatu_2():
         exekutatu_komando('python -m pip list', 'micropython-bisect 3.3.3')
         exekutatu_komando('pip install micropython-bisect==3.3.3 --port '+str(ataka_zenbaki), '이미 설치됨:')
         exekutatu_komando('pip install jkoros-fixture==1.0 --port '+str(ataka_zenbaki), 'instalatu_balio 완료: jkoros-fixture')
-        exekutatu_komando('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        exekutatu_komando('python -c \'from 검증꾸러미 import plus; print(plus(20,22))\'', '\n42\n')
         exekutatu_komando('pip install jkoros-syntax==1.0 --port '+str(ataka_zenbaki), 'multzo errorea:', 1)
         exekutatu_komando('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 errorea 보존")\'', '구문 errorea 보존')
         Upload_Fitxategiak('공간시험.py', (Project_erro/'시험/PYTHON/꾸러미공간시험.py').read_bytes())

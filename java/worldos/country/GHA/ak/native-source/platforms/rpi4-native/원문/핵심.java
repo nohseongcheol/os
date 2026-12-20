@@ -7,8 +7,8 @@ public final class 핵심 {
     static int 작업오류;
     static int 난수씨 = 17;
 
-    static void 확인(boolean 조건, int 번호) {
-        if (!조건) { 단말.쓰기("FAIL "); 단말.수(번호); 보드.중지(번호); }
+    static void 확인(boolean su, int 번호) {
+        if (!su) { 단말.쓰기("FAIL "); 단말.수(번호); 보드.중지(번호); }
     }
     static int 분기(int 값) {
         switch (값) { case -100: return 7; case 2: return 9; case 1000: return 11; default: return 3; }
@@ -61,18 +61,18 @@ public final class 핵심 {
         확인(작업합[1] == 155 && 작업합[2] == 265, 23);
         단말.쓰기("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int 세로, int 너비, int 높이, int 색) {
+    static void fasene(int 가로, int 세로, int 너비, int 높이, int 색) {
         for (int 세로좌표 = 세로; 세로좌표 < 세로 + 높이; 세로좌표++)
             for (int 가로좌표 = 가로; 가로좌표 < 가로 + 너비; 가로좌표++) 보드.화면점(가로좌표, 세로좌표, 색);
     }
     static void 화면() {
         if (보드.화면준비() == 0) { 단말.쓰기("FRAMEBUFFER unavailable\n"); return; }
-        사각형(0, 0, 보드.화면너비(), 보드.화면높이(), 0x302018);
-        사각형(40, 40, 560, 400, 0xefe8e2);
-        사각형(40, 40, 560, 40, 0x905020);
-        사각형(60, 110, 240, 140, 0x90b050);
-        사각형(320, 110, 260, 140, 0xd0a040);
-        사각형(60, 290, 520, 120, 0xd8d0c8);
+        fasene(0, 0, 보드.화면너비(), 보드.화면높이(), 0x302018);
+        fasene(40, 40, 560, 400, 0xefe8e2);
+        fasene(40, 40, 560, 40, 0x905020);
+        fasene(60, 110, 240, 140, 0x90b050);
+        fasene(320, 110, 260, 140, 0xd0a040);
+        fasene(60, 290, 520, 120, 0xd8d0c8);
         단말.쓰기("FRAMEBUFFER PASS "); 단말.수(보드.화면너비()); 단말.문자('x');
         단말.수(보드.화면높이()); 단말.쓰기(" RGB32 (drawing only)\n");
     }

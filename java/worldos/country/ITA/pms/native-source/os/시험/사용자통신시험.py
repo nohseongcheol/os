@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""실제 ring 3 ELF/호스트 UDP 왕복/보호 Eror/시간 제한/잘못된 ELF를 검증한다."""
+"""실제 ring 3 ELF/호스트 UDP 왕복/보호 Eror/temp 제한/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -36,7 +36,7 @@ class 가상기계:
             while not (직렬경로.exists() and 감시경로.exists()):
                 if self.과정.poll() is not None:
                     raise AssertionError(self.과정.stderr.read().decode())
-                if time.monotonic() > 끝: raise AssertionError('QEMU 시작 시간 초과')
+                if time.monotonic() > 끝: raise AssertionError('QEMU 시작 temp 초과')
                 time.sleep(0.03)
             self.직렬.connect(str(직렬경로))
             self.감시.connect(str(감시경로))
@@ -63,11 +63,11 @@ class 가상기계:
     def 명령(self, 문자열, 기대):
         시작 = len(self.기록)
         self.직렬.sendall((문자열 + '\n').encode())
-        결과 = self.기다림('jkoros> ', 시작)
+        arzultà = self.기다림('jkoros> ', 시작)
         for 문구 in 기대:
-            assert 문구 in 결과, (문자열, 문구, 결과)
-        assert 'PANIC' not in 결과, 결과
-        return 결과
+            assert 문구 in arzultà, (문자열, 문구, arzultà)
+        assert 'PANIC' not in arzultà, arzultà
+        return arzultà
 
     def 닫기(self):
         self.직렬.close()
@@ -154,9 +154,9 @@ def 보호커널(폴더):
     잘못 = bytearray(정상); 표 = struct.unpack_from('<I', 잘못, 28)[0]
     struct.pack_into('<I', 잘못, 표 + 20, 0x7fffffff); 변형들['badsize'] = 잘못
     for Nòm, 자료 in 변형들.items():
-        파일 = 폴더 / (Nòm + '.elf'); 파일.write_bytes(자료)
-        항목들.append(Nòm + '=' + str(파일))
-    subprocess.run([sys.executable, str(위치 / '도구/묶기.py'), '-o', str(폴더 / 'apps.bin')] + 항목들, check=True)
+        Archivi = 폴더 / (Nòm + '.elf'); Archivi.write_bytes(자료)
+        항목들.append(Nòm + '=' + str(Archivi))
+    subprocess.run([sys.executable, str(위치 / 'Utiss/묶기.py'), '-o', str(폴더 / 'apps.bin')] + 항목들, check=True)
     원문 = 폴더 / 'apps.s'
     원문.write_text('.section .rodata.apps,"a"\n.globl app_blob_start,app_blob_end\napp_blob_start:\n.incbin "' +
                    str(폴더 / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')
@@ -168,7 +168,7 @@ def 보호커널(폴더):
 
 
 def 실행():
-    결과 = {}
+    arzultà = {}
     서버 = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     서버.bind(('127.0.0.1', 0))
     서버.settimeout(0.1)
@@ -198,8 +198,8 @@ def 실행():
                 기계.명령('run stress {}'.format(창구), ['UDP STRESS PASS', 'Exit: 0'])
                 기계.명령('run udp 10.0.2.2 {} drop-me'.format(창구), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 기계.명령('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                결과[종류] = 기계.기록.decode('utf-8', 'replace')
-                print('PASS: {} 사용자 ELF/ring 3/인수/UDP 호스트 왕복/시간 초과/셸 복귀'.format(종류), flush=True)
+                arzultà[종류] = 기계.기록.decode('utf-8', 'replace')
+                print('PASS: {} 사용자 ELF/ring 3/인수/UDP 호스트 왕복/temp 초과/셸 복귀'.format(종류), flush=True)
             finally:
                 try: 기계.명령('net', [])
                 except Exception: pass
@@ -210,7 +210,7 @@ def 실행():
             기계.명령('net', ['NET unavailable'])
             기계.명령('run udp 10.0.2.2 9 hello', ['UDP OPEN FAILED', 'Exit: 3'])
             기계.명령('run hello', ['USER MODE ring 3', 'Exit: 0'])
-            결과['no_nic'] = 기계.기록.decode()
+            arzultà['no_nic'] = 기계.기록.decode()
         finally: 기계.닫기()
         with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as 임시:
             기계 = 가상기계(보호커널(Path(임시)), 망=False)
@@ -219,7 +219,7 @@ def 실행():
                                    ('spin', 124), ('badelf', -8), ('badentry', -8), ('badtable', -8), ('badsize', -8)]:
                     기계.명령('run ' + Nòm, ['Exit: ' + str(상태)])
                     기계.명령('run hello', ['USER MODE ring 3', 'Exit: 0'])
-                결과['protection'] = 기계.기록.decode()
+                arzultà['protection'] = 기계.기록.decode()
                 print('PASS: 사용자 메모리/포트 격리, 잘못된 포인터/ELF, CPU 예외, 무한 반복 제한', flush=True)
             finally:
                 (위치 / 'build/보호시험-last.log').write_bytes(기계.기록)
@@ -228,8 +228,8 @@ def 실행():
         종료.set()
         일꾼.join(timeout=2)
         서버.close()
-    결과['host_udp_received'] = [{'length': len(자료), 'sha256': hashlib.sha256(자료).hexdigest()} for 자료 in 받은것]
-    (위치 / 'build/사용자통신시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    arzultà['host_udp_received'] = [{'length': len(자료), 'sha256': hashlib.sha256(자료).hexdigest()} for 자료 in 받은것]
+    (위치 / 'build/사용자통신시험.json').write_text(json.dumps(arzultà, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

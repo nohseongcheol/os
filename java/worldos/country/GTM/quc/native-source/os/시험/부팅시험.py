@@ -21,7 +21,7 @@ def 기다리기(검사, 설명, 제한=15):
     raise AssertionError('시간 초과: ' + 설명)
 
 
-def 시험(종류):
+def 시험(achʼ):
     with tempfile.TemporaryDirectory(prefix='jkoros-boot-test-') as 임시:
         임시 = Path(임시)
         직렬경로 = 임시 / 'serial.sock'
@@ -29,7 +29,7 @@ def 시험(종류):
         명령 = ['qemu-system-i386', '-m', '64M', '-display', 'none', '-no-reboot',
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(감시경로) + ',server,nowait']
-        명령 += ['-kernel', str(위치 / 'build/kernel.elf')] if 종류 == 'elf' else [
+        명령 += ['-kernel', str(위치 / 'build/kernel.elf')] if achʼ == 'elf' else [
             '-cdrom', str(위치 / 'build/kernel.iso'), '-boot', 'd']
         # 직렬 클라이언트가 연결되기 전에 출력이 유실되지 않도록 CPU를 일시 정지한다.
         명령 += ['-S']
@@ -65,9 +65,9 @@ def 시험(종류):
                 기다리기(lambda: 포함(기대, 시작), 기대)
                 기다리기(lambda: 포함('jkoros> ', 시작), '명령 후 프롬프트')
 
-            기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
+            기다리기(lambda: 포함('READY'), achʼ + ' 부팅')
             assert b'JAVA SELFTEST PASS' in 기록
-            assert '자바 기계어 커널 시작'.encode() in 기록
+            assert 'Java 기계어 커널 시작'.encode() in 기록
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')
@@ -94,7 +94,7 @@ def 시험(종류):
             직렬.sendall(b'halt\n')
             기다리기(lambda: 포함('HALTED'), '정지 명령')
             assert b'PANIC' not in 기록 and b'SELFTEST FAIL' not in 기록
-            print('PASS: {} 부팅, Java 자체 시험, 직렬 명령, PS/2 입력, 할당/반환, 정지'.format(종류))
+            print('PASS: {} 부팅, Java 자체 시험, 직렬 명령, PS/2 입력, 할당/반환, 정지'.format(achʼ))
             return 기록.decode('utf-8', 'replace')
         finally:
             직렬.close()
@@ -108,5 +108,5 @@ def 시험(종류):
 
 
 if __name__ == '__main__':
-    결과 = {종류: 시험(종류) for 종류 in ('elf', 'iso')}
+    결과 = {achʼ: 시험(achʼ) for achʼ in ('elf', 'iso')}
     (위치 / 'build/부팅시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

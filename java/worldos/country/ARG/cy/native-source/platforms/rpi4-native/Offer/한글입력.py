@@ -15,7 +15,7 @@ bysell_Llywio = dict(zip('rRseEfaqQtTdwWczxvgkoiOjpuPhynbml',
 겹끝소리 = {('ㄱ','ㅅ'):'ㄳ',('ㄴ','ㅈ'):'ㄵ',('ㄴ','ㅎ'):'ㄶ',
           ('ㄹ','ㄱ'):'ㄺ',('ㄹ','ㅁ'):'ㄻ',('ㄹ','ㅂ'):'ㄼ',('ㄹ','ㅅ'):'ㄽ',
           ('ㄹ','ㅌ'):'ㄾ',('ㄹ','ㅍ'):'ㄿ',('ㄹ','ㅎ'):'ㅀ',('ㅂ','ㅅ'):'ㅄ'}
-끝소리가르기 = {VALUE: 한쌍 for 한쌍,VALUE in 겹끝소리.items()}
+끝소리가르기 = {VALUE: pâr for pâr,VALUE in 겹끝소리.items()}
 
 
 class 한글조합:
@@ -59,8 +59,8 @@ class 한글조합:
                 첫소리,가운뎃소리,끝소리 = nod_data,'',''
                 Hanes = [('','','')]
         elif 끝소리:
-            왼쪽,RIGHT = 끝소리가르기.get(끝소리, ('',끝소리))
-            자신.cyflwr_cod = 첫소리,가운뎃소리,왼쪽
+            chwith,RIGHT = 끝소리가르기.get(끝소리, ('',끝소리))
+            자신.cyflwr_cod = 첫소리,가운뎃소리,chwith
             확정글 = 자신.Testun()
             첫소리,가운뎃소리,끝소리 = RIGHT,nod_data,''
             Hanes = [('','',''),(RIGHT,'','')]

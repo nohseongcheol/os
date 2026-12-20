@@ -54,8 +54,8 @@ def 시작():
             파일전송접속 = ftplib.FTP(); 파일전송접속.encoding = 'utf-8'; 파일전송접속.connect('127.0.0.1', 접속번호, timeout=20); 파일전송접속.login()
             내용자료 = bytes(range(256)) * 32
             파일전송접속.storbinary('STOR binary.dat', io.BytesIO(내용자료))
-            결과 = bytearray(); 파일전송접속.retrbinary('RETR binary.dat', 결과.extend)
-            assert 결과 == 내용자료; assert 파일전송접속.size('binary.dat') == len(내용자료)
+            xalu = bytearray(); 파일전송접속.retrbinary('RETR binary.dat', xalu.extend)
+            assert xalu == 내용자료; assert 파일전송접속.size('binary.dat') == len(내용자료)
             검증기록['checks'].append('real TCP PASV binary STOR/RETR and SIZE, 8192 bytes including SLIP escapes')
             파일전송접속.storbinary('STOR 한글.txt', io.BytesIO('안녕하세요 😀\n'.encode()))
             assert '안녕하세요 😀' in 셸('cat 한글.txt')
@@ -65,17 +65,17 @@ def 시작():
             try: 파일전송접속.storbinary('STOR binary.dat', io.BytesIO(b'x' * 16385))
             except ftplib.error_perm as 보조항목: assert str(보조항목).startswith('552'), str(보조항목)
             else: raise AssertionError('oversized upload accepted')
-            결과 = bytearray(); 파일전송접속.retrbinary('RETR binary.dat', 결과.extend); assert 결과 == 내용자료
+            xalu = bytearray(); 파일전송접속.retrbinary('RETR binary.dat', xalu.extend); assert xalu == 내용자료
             검증기록['checks'].append('oversized replacement rejected; previous file preserved')
             with 파일전송접속.transfercmd('STOR pending.txt') as 올리기:
                 # A control command must not change the active upload's destination.
                 assert 파일전송접속.size('binary.dat') == len(내용자료)
                 올리기.sendall(b'UPLOAD TARGET PRESERVED')
             assert 파일전송접속.voidresp().startswith('226')
-            결과 = bytearray(); 파일전송접속.retrbinary('RETR pending.txt', 결과.extend)
-            assert 결과 == b'UPLOAD TARGET PRESERVED'
-            결과 = bytearray(); 파일전송접속.retrbinary('RETR binary.dat', 결과.extend)
-            assert 결과 == 내용자료
+            xalu = bytearray(); 파일전송접속.retrbinary('RETR pending.txt', xalu.extend)
+            assert xalu == b'UPLOAD TARGET PRESERVED'
+            xalu = bytearray(); 파일전송접속.retrbinary('RETR binary.dat', xalu.extend)
+            assert xalu == 내용자료
             파일전송접속.delete('pending.txt')
             검증기록['checks'].append('interleaved SIZE cannot change the active STOR destination')
             파일전송접속.storbinary('STOR 인사.jar', io.BytesIO(압축꾸러미.getvalue()))
@@ -93,8 +93,8 @@ def 시작():
             assert 실행파일[:4] == b'\x7fELF' and 실행파일[18:20] == b'\xb7\x00'
             파일전송접속.storbinary('STOR 복사.elf', io.BytesIO(실행파일)); 글 = 셸('run 복사.elf'); assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글, 글
             파일전송접속.storbinary('STOR 실행', io.BytesIO(실행파일)); 글=셸('./실행');assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글,글
-            파일전송접속.storbinary('STOR 이름.txt', io.BytesIO(실행파일)); 글=셸('./이름.txt');assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글,글
-            셸('rm 실행 이름.txt')
+            파일전송접속.storbinary('STOR migaq.txt', io.BytesIO(실행파일)); 글=셸('./migaq.txt');assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글,글
+            셸('rm 실행 migaq.txt')
             검증기록['checks'].append('guest TinyCC compiles UTF-8 C with recursion/struct/double and Korean POSIX; ELF64 download, re-upload and EL0 execution')
             셸('rm binary.dat 한글.txt 한글.c 한글.elf 복사.elf cc.txt jar.txt')
             리눅스파일,예상결과=리눅스예제(결과자료/'linux-reference')

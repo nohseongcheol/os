@@ -16,8 +16,18 @@ static volatile uint32_t donnéesBoîteMessages[64] __attribute__((aligned(16)))
 static unsigned prêtÉcran;
 static uint32_t unitéOctetKibiMémoireARM;
 
-void *memset(void *positionDonnées, int codeCaractère, size_t nombreÉlémentsÉlémentListe) { unsigned char *décalageSuivant = positionDonnées; while (nombreÉlémentsÉlémentListe--) *décalageSuivant++ = codeCaractère; return positionDonnées; }
-void *memcpy(void *donnéesDestination, const void *donnéesChaîne, size_t nombreÉlémentsÉlémentListe) { unsigned char *valeurPremier = donnéesDestination; const unsigned char *valeurDeuxième = donnéesChaîne; while (nombreÉlémentsÉlémentListe--) *valeurPremier++ = *valeurDeuxième++; return donnéesDestination; }
+void *remplirOctetsEnMémoire(void *destination, int octetDeRemplissage, size_t nombreOctets) {
+    for (size_t indiceOctet = 0; indiceOctet < nombreOctets; ++indiceOctet) {
+        ((unsigned char *)destination)[indiceOctet] = (unsigned char)octetDeRemplissage;
+    }
+    return destination;
+}
+void *copierOctetsEnMémoire(void *destination, const void *source, size_t nombreOctets) {
+    for (size_t indiceOctet = 0; indiceOctet < nombreOctets; ++indiceOctet) {
+        ((unsigned char *)destination)[indiceOctet] = ((const unsigned char *)source)[indiceOctet];
+    }
+    return destination;
+}
 
 static int boîteMessages(void) {
     uint32_t requête = (uint32_t)(uintptr_t)donnéesBoîteMessages | 8;
@@ -66,7 +76,7 @@ motMachine obtenirCaractèreBrutCarteMatérielle(void) {
     return valeur & 255;
 }
 motMachine obtenirCaractèreCarteMatérielle(void) {
-    network_poll();
+    inspecterRéseau();
     static unsigned paquetEntrant,capacitéUtilisé; static unsigned char donnéesPaquet[6];
     if(enAttenteTerminal())return (uint32_t)-4096;
     if(fluxListe){int32_t codeCaractère=entréeConsoleJava();if(codeCaractère!=-3)return (uint32_t)codeCaractère;}
@@ -132,15 +142,15 @@ void opérationInitialisationCarteMatérielle(void) {
     barrièreMémoire();
     uARTAfficherLigne("JKOROS AARCH64 BARE METAL\r\n");
     opérationInitialisationSystèmeUtilisateur();
-    network_init();
+    préparerRéseau();
 }
-motMachine fTPCarteMatérielle(motMachine action) { return (uint32_t)ftp_control((int)action); }
+motMachine fTPCarteMatérielle(motMachine action) { return (uint32_t)contrôleTransfertFichier((int)action); }
 motMachine étatRéseauCarteMatérielle(motMachine valeurEntréeÉlément, motMachine numéro) { return lireÉtatRéseau(valeurEntréeÉlément, numéro); }
 motMachine réglagesRéseauCarteMatérielle(motMachine action, motMachine adresse, motMachine valeurMasque, motMachine valeurPasserelle) { return (uint32_t)configurerRéseau(action, adresse, valeurMasque, valeurPasserelle); }
 motMachine réponseRetourEnvoyerCarteMatérielle(motMachine adresse, motMachine valeurOrdre) { return (uint32_t)démarrerTestRéponseRetour(adresse, valeurOrdre); }
 motMachine réponseRetourLireCarteMatérielle(motMachine valeurEntréeÉlément) { return (uint32_t)lireTestRéponseRetour(valeurEntréeÉlément); }
 motMachine désactivéAlimentationCarteMatérielle(void) {
-    ftp_control(0);
+    contrôleTransfertFichier(0);
     for (unsigned numéro=0; numéro<32; numéro++) fermerRéseau(numéro);
     for (unsigned numéro=0; numéro<4; numéro++) contrôleUtilisateurCarteMatérielle(32+numéro);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -207,7 +217,7 @@ static int tâcheActuel;
 extern void commuterContexte(contexte *, contexte *);
 extern void tâcheJava(int32_t);
 motMachine céderCarteMatérielle(void) {
-    network_poll();
+    inspecterRéseau();
     int élémentListePrécédentÉlément = tâcheActuel, élémentListeSuivant = (élémentListePrécédentÉlément + 1) % 3;
     while (élémentListeSuivant != élémentListePrécédentÉlément && !estEnExécution[élémentListeSuivant]) élémentListeSuivant = (élémentListeSuivant + 1) % 3;
     if (élémentListeSuivant != élémentListePrécédentÉlément) {
@@ -227,7 +237,7 @@ static void amorçageInitialTâche(void) {
 }
 motMachine créerTâcheCarteMatérielle(motMachine valeurIdentificateur) {
     if (valeurIdentificateur < 1 || valeurIdentificateur > 2 || estEnExécution[valeurIdentificateur]) return (uint32_t)-1;
-    memset(&contextes[valeurIdentificateur], 0, sizeof(contexte));
+    remplirOctetsEnMémoire(&contextes[valeurIdentificateur], 0, sizeof(contexte));
     *(uint64_t *)piles[valeurIdentificateur - 1] = 0x6b6f726f7373746bull;
     contextes[valeurIdentificateur].enregistré[11] = (uintptr_t)amorçageInitialTâche;
     contextes[valeurIdentificateur].enregistré[12] = (uintptr_t)(piles[valeurIdentificateur - 1] + sizeof(piles[0]));
@@ -248,3 +258,22 @@ motMachine systèmeInterrogerCarteMatérielle(motMachine valeurEntréeÉlément,
     return 0;
 }
 int *pk_errno_location(void) { static int erreurs[3]; return &erreurs[tâcheActuel]; }
+
+extern __typeof__(arrêtFatalNoyau) kernel_panic __attribute__((alias("arrêtFatalNoyau")));
+extern __typeof__(arrêterCarteMatérielle) board_stop __attribute__((alias("arrêterCarteMatérielle")));
+extern __typeof__(canalCarteMatérielle) board_channel __attribute__((alias("canalCarteMatérielle")));
+extern __typeof__(créerTâcheCarteMatérielle) board_task_create __attribute__((alias("créerTâcheCarteMatérielle")));
+extern __typeof__(céderCarteMatérielle) board_yield __attribute__((alias("céderCarteMatérielle")));
+extern __typeof__(exceptionCarteMatérielle) board_exception __attribute__((alias("exceptionCarteMatérielle")));
+extern __typeof__(fTPCarteMatérielle) board_ftp __attribute__((alias("fTPCarteMatérielle")));
+extern __typeof__(fluxListeCarteMatérielle) board_streams __attribute__((alias("fluxListeCarteMatérielle")));
+extern __typeof__(millisecondesÉcouléesCarteMatérielle) board_millis __attribute__((alias("millisecondesÉcouléesCarteMatérielle")));
+extern __typeof__(niveauExceptionCarteMatérielle) board_el __attribute__((alias("niveauExceptionCarteMatérielle")));
+extern __typeof__(obtenirCaractèreBrutCarteMatérielle) board_raw_getc __attribute__((alias("obtenirCaractèreBrutCarteMatérielle")));
+extern __typeof__(obtenirCaractèreCarteMatérielle) board_getc __attribute__((alias("obtenirCaractèreCarteMatérielle")));
+extern __typeof__(opérationInitialisationCarteMatérielle) board_init __attribute__((alias("opérationInitialisationCarteMatérielle")));
+extern __typeof__(tamponImageCarteMatérielle) board_framebuffer __attribute__((alias("tamponImageCarteMatérielle")));
+extern __typeof__(écrireCaractèreCarteMatérielle) board_putc __attribute__((alias("écrireCaractèreCarteMatérielle")));
+extern __typeof__(étatValeurTâcheCarteMatérielle) board_task_state __attribute__((alias("étatValeurTâcheCarteMatérielle")));
+extern __typeof__(remplirOctetsEnMémoire) memset __attribute__((alias("remplirOctetsEnMémoire")));
+extern __typeof__(copierOctetsEnMémoire) memcpy __attribute__((alias("copierOctetsEnMémoire")));

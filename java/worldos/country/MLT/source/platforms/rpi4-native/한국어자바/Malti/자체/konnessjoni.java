@@ -21,8 +21,8 @@ public final class konnessjoni {
         } catch (java.io.IOException żball) { throw 예외변환.I_O(żball); }
         catch (RuntimeException żball) { throw 예외변환.eżegwixxa_kmand(żball); }
     }
-    public void TIMEOUT(int 밀리초) throws 입출력예외 {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void TIMEOUT(int millisekonda) throws 입출력예외 {
+        try { 표준연결.setSoTimeout(millisekonda);
         } catch (java.io.IOException żball) { throw 예외변환.I_O(żball); }
         catch (RuntimeException żball) { throw 예외변환.eżegwixxa_kmand(żball); }
     }

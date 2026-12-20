@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define जारी_फ़ाइल open
-#define बनाएँ_फ़ाइल creat
-#define पढें_फ़ाइल_डेटा read
-#define लिखना_फ़ाइल_डेटा write
-#define बंद_फ़ाइल close
-#define खोजें_फ़ाइल lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define निकालें_फ़ाइल_एन्ट्री_नाम unlink
-#define 파일길이정하기 ftruncate
-#define कमिट_फ़ाइल_संग्रहण fsync
-#define पढें_फ़ाइल_स्थिति fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int जारी_फ़ाइल(const char *फ़ाइल_एन्ट्री_नाम, int जारी_सेटिंग, ...);
+int बनाएँ_फ़ाइल(const char *फ़ाइल_एन्ट्री_नाम, mode_t 허가);
+ssize_t पढें_फ़ाइल_डेटा(int 파일서술자, void *आँकड़े, size_t 바이트수);
+ssize_t लिखना_फ़ाइल_डेटा(int 파일서술자, const void *आँकड़े, size_t 바이트수);
+int बंद_फ़ाइल(int 파일서술자);
+off_t खोजें_फ़ाइल(int 파일서술자, off_t ऑफ़सेट_मान, int प्रोजेक्ट_करें_मूल);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int निकालें_फ़ाइल_एन्ट्री_नाम(const char *फ़ाइल_एन्ट्री_नाम);
+int 파일길이정하기(int 파일서술자, off_t 바이트수);
+int कमिट_फ़ाइल_संग्रहण(int 파일서술자);
+int पढें_फ़ाइल_स्थिति(int 파일서술자, struct stat *अवस्था_मान);
+int 파일서술자제어(int 파일서술자, int आदेश, ...);
+#ifdef __cplusplus
+}
+#endif
 #define केवल_पढ़ने_के_लिए_मान O_RDONLY
 #define सिर्फ_लिखे_मान O_WRONLY
 #define पठन_लेखन O_RDWR

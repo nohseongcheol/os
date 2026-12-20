@@ -8,7 +8,7 @@ from pathlib import Path
 Project_raíz = Path(__file__).resolve().parents[1]
 구현 = 씨.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
 class cadea_VALOR(씨.Structure): _fields_ = [('datos',씨.c_void_p),('mostrar_VALOR',씨.c_uint)]
-class cursor_VALOR(씨.Structure): _fields_ = [('종류',씨.c_uint),('보조',씨.c_int),('datos',씨.c_void_p*3)]
+class cursor_VALOR(씨.Structure): _fields_ = [('tipo',씨.c_uint),('보조',씨.c_int),('datos',씨.c_void_p*3)]
 class Posición(씨.Structure): _fields_ = [('datos',씨.c_void_p*2),('DESPRAZAMENTO_VALOR',씨.c_uint)]
 def FUNCIÓN_VALOR(Nome, devolver_medida, *Argumentos):
     introdución_VALOR = getattr(구현, Nome); introdución_VALOR.restype = devolver_medida; introdución_VALOR.argtypes = list(Argumentos); return introdución_VALOR
@@ -43,7 +43,7 @@ def cargo_ÍNDICE(introdución_VALOR):
 def executar_comando():
     Busca_ÍNDICE = xerar(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # 번역기.c는 자체 declaración 없이 TinyCC externo_VALOR 단일 TRADUCIR_fonte 단위만 포함한다.
-    # externo_VALOR 선언을 자체 이름으로 세지 않으며, real_datos 빌드에서는 계속 컴파일한다.
+    # externo_VALOR 선언을 자체 이름으로 세지 않으며, real_datos 빌드에서는 Continuar 컴파일한다.
     소유파일 = {str(CAMIÑO.resolve()) for CAMIÑO in Project_raíz.rglob('*') if CAMIÑO.suffix in ('.c','.h','.cpp','.inc')
               and not set(CAMIÑO.relative_to(Project_raíz).parts)&{'build','dist','vendor','__pycache__'}
               and CAMIÑO.relative_to(Project_raíz).as_posix() != '시언어번역기/번역기.c'}
@@ -63,7 +63,7 @@ def executar_comando():
             Argumentos += ['-I'+str(Project_raíz/'PYTHON_ponte'),'-I'+str(Project_raíz/'build/micropython-1.24.1'),'-I'+str(Project_raíz/'build/python'),'-isystem','/usr/include/newlib']
         if 'remoto_VALOR' in CAMIÑO.parts:
             Argumentos += ['-isystem', '/usr/include/newlib']
-        if '배포' in CAMIÑO.parts: Argumentos += ['-D__JKOROS__=1']
+        if 'Distribución' in CAMIÑO.parts: Argumentos += ['-D__JKOROS__=1']
         if CAMIÑO.name=='paquete.c': Argumentos += ['-I'+str(Project_raíz/'vendor/uzlib'),'-DUZLIB_CONF_PARANOID_CHECKS=1']
         Grupo_VALOR = (씨.c_char_p*len(Argumentos))(*[introdución_VALOR.encode() for introdución_VALOR in Argumentos])
         Tradución_lección = Análise_VALOR(Busca_ÍNDICE,str(CAMIÑO).encode(),Grupo_VALOR,len(Argumentos),None,0,1)
@@ -74,12 +74,12 @@ def executar_comando():
         @방문형
         def 살피기(introdución_VALOR,부모,datos):
             Ficheiro,DESPRAZAMENTO_VALOR,Liña = cargo_ÍNDICE(introdución_VALOR)
-            if Ficheiro not in 소유파일: return 2 if introdución_VALOR.종류==300 else 1
+            if Ficheiro not in 소유파일: return 2 if introdución_VALOR.tipo==300 else 1
             낱말 = Texto(obter_nome(introdución_VALOR))
             if not 낱말 or any(ord(carácter_VALOR)>127 for carácter_VALOR in 낱말): return 2
-            if introdución_VALOR.종류 in (2,3,4,5,6,7,8,9,10,20,21,501):
+            if introdución_VALOR.tipo in (2,3,4,5,6,7,8,9,10,20,21,501):
                 ÚNICO_VALOR = Texto(ÚNICO_nome(introdución_VALOR)) or Ficheiro+':'+str(DESPRAZAMENTO_VALOR)
-                선언들[ÚNICO_VALOR] = {'Ficheiro':Ficheiro,'DESPRAZAMENTO_VALOR':DESPRAZAMENTO_VALOR,'Liña':Liña,'종류':introdución_VALOR.종류,'Nome':낱말,'Conectar':연결종류(introdución_VALOR)}
+                선언들[ÚNICO_VALOR] = {'Ficheiro':Ficheiro,'DESPRAZAMENTO_VALOR':DESPRAZAMENTO_VALOR,'Liña':Liña,'tipo':introdución_VALOR.tipo,'Nome':낱말,'Conectar':연결종류(introdución_VALOR)}
                 참조들.append((Ficheiro,DESPRAZAMENTO_VALOR,낱말,ÚNICO_VALOR))
             else:
                 Material_de_referencia = obter_Material_de_referencia(introdución_VALOR)

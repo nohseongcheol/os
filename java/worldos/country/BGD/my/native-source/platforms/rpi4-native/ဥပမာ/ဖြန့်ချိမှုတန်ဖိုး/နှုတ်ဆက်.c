@@ -1,4 +1,4 @@
-#include <파일규약.h>
+#include <ဖိုင်ဒွိစုံကြားခံစံ.h>
 #if defined(__linux__) || !defined(__JKOROS__) || __STDC_HOSTED__
 #error This sample must be compiled with the native guest cc command.
 #endif

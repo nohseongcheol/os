@@ -15,10 +15,10 @@ from mahaigain_ikusi import BERDIN_balio
 from exekutatu_komando import Project_erro
 
 
-def 창크기시험(너비, 높이, neurria_bide_izen):
+def 창크기시험(zabalera, altuera, neurria_bide_izen):
     with socket.socket() as 임시:
         임시.bind(('127.0.0.1', 0)); ataka_zenbaki = 임시.getsockname()[1]
-    크기글 = '{}x{}'.format(너비, 높이)
+    크기글 = '{}x{}'.format(zabalera, altuera)
     prozesu_balio = subprocess.Popen(['python3', str(Project_erro/'Tresnak/exekutatu_komando.py'), '--desktop', '--network', '--port', '0',
         '--ftp-port', str(ataka_zenbaki), '--resolution', 크기글], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
     선택기 = selectors.DefaultSelector(); 선택기.register(prozesu_balio.stdout, selectors.EVENT_READ)
@@ -51,8 +51,8 @@ def 창크기시험(너비, 높이, neurria_bide_izen):
 
     def bit_mapa_irudi():
         # 비증분 요청의 모든 사각형을 합친다. 각 화소의 stride도 benetako_datuak 너비를 쓴다.
-        urruneko_balio.sendall(struct.pack('>BBHHHH', 3, 0, 0, 0, 너비, 높이))
-        그림 = Image.new('RGB', (너비, 높이)); area_balio = 0
+        urruneko_balio.sendall(struct.pack('>BBHHHH', 3, 0, 0, 0, zabalera, altuera))
+        Marrazkia = Image.new('RGB', (zabalera, altuera)); area_balio = 0
         while True:
             종류 = BERDIN_balio(urruneko_balio, 1)[0]
             if 종류 == 2: continue
@@ -66,19 +66,19 @@ def 창크기시험(너비, 높이, neurria_bide_izen):
                     assert 폭==0 and luzera_balio==0, 'remote cursor must be hidden'
                     erakusle_Ezkutua[0]=True
                     continue
-                assert kodeketa_balio == 0 and 가로+폭 <= 너비 and Bertikala_kargu+luzera_balio <= 높이
-                그림.paste(Image.frombytes('RGB', (폭, luzera_balio), BERDIN_balio(urruneko_balio, 폭*luzera_balio*4), 'raw', 'BGRX'), (가로, Bertikala_kargu))
+                assert kodeketa_balio == 0 and 가로+폭 <= zabalera and Bertikala_kargu+luzera_balio <= altuera
+                Marrazkia.paste(Image.frombytes('RGB', (폭, luzera_balio), BERDIN_balio(urruneko_balio, 폭*luzera_balio*4), 'raw', 'BGRX'), (가로, Bertikala_kargu))
                 area_balio += 폭*luzera_balio
             if area_balio:
-                assert area_balio == 너비*높이, area_balio
-                return 그림
+                assert area_balio == zabalera*altuera, area_balio
+                return Marrazkia
 
-    def txeke_pixel(koordenatu_balio, 색):
+    def txeke_pixel(koordenatu_balio, kolore):
         마감 = time.monotonic()+10
         while True:
-            그림 = bit_mapa_irudi()
-            if 그림.getpixel(koordenatu_balio) == 색: return 그림
-            if time.monotonic() > 마감: raise AssertionError((koordenatu_balio, 그림.getpixel(koordenatu_balio), 색))
+            Marrazkia = bit_mapa_irudi()
+            if Marrazkia.getpixel(koordenatu_balio) == kolore: return Marrazkia
+            if time.monotonic() > 마감: raise AssertionError((koordenatu_balio, Marrazkia.getpixel(koordenatu_balio), kolore))
 
     def Upload_Fitxategiak(Izena, datuak): transferitu_balio.storbinary('STOR '+Izena, io.BytesIO(datuak))
 
@@ -91,13 +91,13 @@ def 창크기시험(너비, 높이, neurria_bide_izen):
         assert BERDIN_balio(urruneko_balio, 12) == b'RFB 003.008\n'; urruneko_balio.sendall(b'RFB 003.008\n')
         assert 1 in BERDIN_balio(urruneko_balio, BERDIN_balio(urruneko_balio, 1)[0]); urruneko_balio.sendall(b'\x01')
         assert BERDIN_balio(urruneko_balio, 4) == b'\0'*4; urruneko_balio.sendall(b'\x01')
-        초기 = BERDIN_balio(urruneko_balio, 24); assert struct.unpack('>HH', 초기[:4]) == (너비, 높이)
+        초기 = BERDIN_balio(urruneko_balio, 24); assert struct.unpack('>HH', 초기[:4]) == (zabalera, altuera)
         BERDIN_balio(urruneko_balio, struct.unpack('>I', 초기[20:])[0])
         urruneko_balio.sendall(b'\0\0\0\0'+struct.pack('>BBBBHHHBBB3x', 32, 24, 0, 1, 255, 255, 255, 16, 8, 0))
         urruneko_balio.sendall(struct.pack('>BBHii', 2, 0, 2, 0, -239))
-        txeke_pixel((너비-1, 높이-1), (24, 32, 48))
-        def 숨고르기(초=.25):
-            끝=time.monotonic()+초
+        txeke_pixel((zabalera-1, altuera-1), (24, 32, 48))
+        def 숨고르기(segundo=.25):
+            끝=time.monotonic()+segundo
             while time.monotonic()<끝:
                 for Gertaera,_ in 선택기.select(.02):
                     datuak=Gertaera.fileobj.read(65536)
@@ -108,47 +108,47 @@ def 창크기시험(너비, 높이, neurria_bide_izen):
             Testua=shell('terminal size')
             assert 'TERMINAL SIZE {}x{}\r\n'.format(zutabe_balio,ERRENKADA_balio) in Testua,Testua
             # benetako_datuak Leihoa 테두리: 단지 Tamaina kontsulta_balio 값만 바뀐 것이 아닌지 확인한다.
-            가리키기(너비-1,10,0);숨고르기()
+            가리키기(zabalera-1,10,0);숨고르기()
             txeke_pixel((Leihoa[0],Leihoa[1]),(32,80,144))
-            그림=txeke_pixel((Leihoa[0]+Leihoa[2]-1,Leihoa[1]+Leihoa[3]-1),(39,49,64))
-            return 그림
-        def 모서리(방향):
-            return (Leihoa[0]+(3 if 방향 in (1,3) else Leihoa[2]-4),Leihoa[1]+(3 if 방향<=2 else Leihoa[3]-4))
-        def aldatu_tamaina_arrastatu(방향,차이,botoia=1):
-            가,세=모서리(방향);가리키기(가,세,0);숨고르기()
+            Marrazkia=txeke_pixel((Leihoa[0]+Leihoa[2]-1,Leihoa[1]+Leihoa[3]-1),(39,49,64))
+            return Marrazkia
+        def 모서리(Norabidea):
+            return (Leihoa[0]+(3 if Norabidea in (1,3) else Leihoa[2]-4),Leihoa[1]+(3 if Norabidea<=2 else Leihoa[3]-4))
+        def aldatu_tamaina_arrastatu(Norabidea,차이,botoia=1):
+            가,세=모서리(Norabidea);가리키기(가,세,0);숨고르기()
             # 대각선 양방향 화살표의 흰 선과 반대 방향의 빈 점을 확인한다.
-            흰점=(가-7 if 방향 in (1,4) else 가+7,세-7)
+            흰점=(가-7 if Norabidea in (1,4) else 가+7,세-7)
             txeke_pixel(흰점,(255,255,255))
             가리키기(가,세,botoia)
-            끝가=max(0,min(너비-1,가+차이[0]));amaitu_Bertikala=max(0,min(높이-1,세+차이[1]))
+            끝가=max(0,min(zabalera-1,가+차이[0]));amaitu_Bertikala=max(0,min(altuera-1,세+차이[1]))
             가리키기(끝가,amaitu_Bertikala,botoia);가리키기(끝가,amaitu_Bertikala,0);숨고르기()
             if botoia==1:
-                EZKER_balio,위,폭,luzera_balio=Leihoa;ESKUIN_balio,아래=EZKER_balio+폭,위+luzera_balio
-                if 방향 in (1,3):EZKER_balio=max(0,min(ESKUIN_balio-360,EZKER_balio+끝가-가))
-                else:ESKUIN_balio=max(EZKER_balio+360,min(너비,ESKUIN_balio+끝가-가))
-                if 방향<=2:위=max(34,min(아래-216,위+amaitu_Bertikala-세))
-                else:아래=max(위+216,min(높이,아래+amaitu_Bertikala-세))
-                Leihoa[:]=[EZKER_balio,위,ESKUIN_balio-EZKER_balio,아래-위]
+                EZKER_balio,Goian,폭,luzera_balio=Leihoa;ESKUIN_balio,Behean=EZKER_balio+폭,Goian+luzera_balio
+                if Norabidea in (1,3):EZKER_balio=max(0,min(ESKUIN_balio-360,EZKER_balio+끝가-가))
+                else:ESKUIN_balio=max(EZKER_balio+360,min(zabalera,ESKUIN_balio+끝가-가))
+                if Norabidea<=2:Goian=max(34,min(Behean-216,Goian+amaitu_Bertikala-세))
+                else:Behean=max(Goian+216,min(altuera,Behean+amaitu_Bertikala-세))
+                Leihoa[:]=[EZKER_balio,Goian,ESKUIN_balio-EZKER_balio,Behean-Goian]
         크기확인();assert erakusle_Ezkutua[0]
         aldatu_tamaina_arrastatu(4,(-100,-60),4);크기확인() # ESKUIN 버튼은 크기를 바꾸지 않는다.
-        for 방향,차이 in ((4,(-120,-80)),(1,(24,16)),(2,(40,16)),(3,(24,32))):
-            aldatu_tamaina_arrastatu(방향,차이);크기확인()
-        # 입력 중인 긴 한글 명령은 줄바꿈/가로 스크롤과 무관하게 그대로 실행된다.
+        for Norabidea,차이 in ((4,(-120,-80)),(1,(24,16)),(2,(40,16)),(3,(24,32))):
+            aldatu_tamaina_arrastatu(Norabidea,차이);크기확인()
+        # Sarrera 중인 긴 한글 명령은 줄바꿈/가로 스크롤과 무관하게 그대로 실행된다.
         긴글='크기가 바뀌어도 입력한 한글 명령이 그대로 남습니다 '*3
         bidali_SMSa("echo '"+긴글+"'");숨고르기()
         aldatu_tamaina_arrastatu(4,(-1000,-1000));assert Leihoa[2:]==[360,216]
-        aldatu_tamaina_arrastatu(4,(너비,높이))
+        aldatu_tamaina_arrastatu(4,(zabalera,altuera))
         Exekutatu_2=bidali_SMSa('\n');기다리기(('\r\n'+긴글+'\r\n').encode(),Exekutatu_2);크기확인()
         # vi가 edizio_balio 중에 화면 크기를 다시 읽고, 저장하지 않은 한글도 유지한다.
         shell('ftpd start')
         transferitu_balio=ftplib.FTP();transferitu_balio.encoding='utf-8';transferitu_balio.connect('127.0.0.1',ataka_zenbaki,timeout=20);transferitu_balio.login()
         기다리기(b'NORMAL',bidali_SMSa('vi /크기자료.txt\n'))
         기다리기(b'INSERT',bidali_SMSa('i미저장 한글 datuak\n'));숨고르기()
-        aldatu_tamaina_arrastatu(4,(-너비,-높이))
+        aldatu_tamaina_arrastatu(4,(-zabalera,-altuera))
         # ANSI ERRENKADA_balio 이동에 새 ERRENKADA_balio 수가 나타나는지, 한 글자도 입력하지 않고 확인한다.
         assert ('\x1b[{};1H'.format((Leihoa[3]-56)//16)).encode() in LOG_marka[-4096:]
         bidali_SMSa('작은 창에서도 이어 Idatzi\n');숨고르기()
-        aldatu_tamaina_arrastatu(4,(너비,높이))
+        aldatu_tamaina_arrastatu(4,(zabalera,altuera))
         bidali_SMSa('큰 창에서도 이어 Idatzi\n');숨고르기()
         klik_botoi(0xff1b);klik_botoi(0xff1b,False);숨고르기()
         기다리기(b'jkoros-native> ',bidali_SMSa(':wq\n'))
@@ -159,7 +159,7 @@ def 창크기시험(너비, 높이, neurria_bide_izen):
         Exekutatu_2=len(LOG_marka);klik_balio(70,16);기다리기(b'TERMINAL FOCUS 2',Exekutatu_2)
         assert 'TERMINAL SIZE 68x19' in shell('terminal size')
         Exekutatu_2=len(LOG_marka);klik_balio(180,16);기다리기(b'TERMINAL FOCUS 1',Exekutatu_2);크기확인()
-        aldatu_tamaina_arrastatu(4,(-너비,-높이));크기확인().save(str(neurria_bide_izen/(크기글+'-small.png')))
+        aldatu_tamaina_arrastatu(4,(-zabalera,-altuera));크기확인().save(str(neurria_bide_izen/(크기글+'-small.png')))
         # Tamaina aldatu_balio ATZERA_balio X 닫기도 새로운 ESKUIN 가장자리를 사용한다.
         Exekutatu_2=len(LOG_marka);klik_balio(Leihoa[0]+Leihoa[2]-20,Leihoa[1]+15);기다리기(b'TERMINAL FOCUS 2',Exekutatu_2)
         assert 'RESIZE CLOSED' in shell('echo RESIZE CLOSED')
@@ -178,8 +178,8 @@ def Exekutatu_2():
     neurria_bide_izen=Project_erro/'build/verification/resize';neurria_bide_izen.mkdir(parents=True,exist_ok=True)
     LOG_marka={'passed':False,'kernel_sha256':hashlib.sha256((Project_erro/'build/kernel8.img').read_bytes()).hexdigest(),'resolutions':[]}
     try:
-        for 너비,높이 in ((640,480),(1920,1080)):
-            창크기시험(너비,높이,neurria_bide_izen);LOG_marka['resolutions'].append([너비,높이])
+        for zabalera,altuera in ((640,480),(1920,1080)):
+            창크기시험(zabalera,altuera,neurria_bide_izen);LOG_marka['resolutions'].append([zabalera,altuera])
         LOG_marka.update(passed=True,checks=['native diagonal cursor pixels and hidden RFB cursor','all four corners use left drag; right drag ignored',
             'minimum/maximum geometry and current text rows/columns','long Korean shell input and unsaved vi text preserved',
             'vi redraws during idle resize','per-window geometry and resized X close'])

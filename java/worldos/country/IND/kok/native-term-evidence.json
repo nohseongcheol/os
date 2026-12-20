@@ -51,5 +51,521 @@
     "etymology_review": "pending",
     "whole_roles": 1387,
     "pending_roles": 2269
+  },
+  "residual_names": {
+    "global_roles": {
+      "밀리초": "मिलीसॅकंड",
+      "첫째": "पयलें",
+      "초": "सॅकंड",
+      "경계": "शीम",
+      "나누기": "भागाकार",
+      "넷째": "चवथें",
+      "더하기": "अदीक",
+      "둘": "दोन",
+      "빼기": "वजा",
+      "하나": "एक",
+      "test_낱말": "test_उतर",
+      "test_언어": "test_भास",
+      "간격": "अवकाश",
+      "깊이": "खोलाय",
+      "너비": "रुंदाय",
+      "높이": "उंचाय",
+      "새라이브러리": "नवीन_पुस्तकालय",
+      "색": "रंग",
+      "설명": "विवरण",
+      "수정": "बदलात",
+      "아래": "तळ",
+      "예제": "देख",
+      "왼쪽": "दावे",
+      "위": "वयर",
+      "입력": "आदान",
+      "입력줄": "आदान_वळ",
+      "자바": "Java",
+      "최대": "कमाल",
+      "최소": "किमान",
+      "통신": "दळणवळण",
+      "특수": "खाशेलें",
+      "플래그": "झेंडे"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "간격": [
+      "अवकाश",
+      "ui/libreoffice/e94cca7ab8b39a8e"
+    ],
+    "값": [
+      "मोल",
+      "ui/libreoffice/7755e521cc79c909"
+    ],
+    "경계": [
+      "शीम",
+      "wikt-native/Konkani"
+    ],
+    "글쇠판": [
+      "किबोर्ड",
+      "cldr/keyboard"
+    ],
+    "깊이": [
+      "खोलाय",
+      "ui/libreoffice/81f12a100b2e348a"
+    ],
+    "나누기": [
+      "भागाकार",
+      "cldr/annotation-➗"
+    ],
+    "너비": [
+      "रुंदाय",
+      "ui/libreoffice/93360232b7f28c73"
+    ],
+    "넷째": [
+      "चवथें",
+      "wikt-native/Konkani",
+      {
+        "entry_language": "Konkani",
+        "form": "𑀘𑀉𑀢𑁆𑀣",
+        "language": "pra-mah",
+        "relation": "inherited"
+      }
+    ],
+    "높이": [
+      "उंचाय",
+      "ui/libreoffice/b73fd14ac6541efd"
+    ],
+    "대상": [
+      "लक्ष्य",
+      "ui/libreoffice/449782fd8055d2a5"
+    ],
+    "더하기": [
+      "अदीक",
+      "cldr/annotation-➕"
+    ],
+    "둘": [
+      "दोन",
+      "wikt-native/Konkani",
+      {
+        "entry_language": "Konkani",
+        "form": "द्व",
+        "language": "sa",
+        "relation": "derived"
+      }
+    ],
+    "밀리초": [
+      "मिलीसॅकंड",
+      "cldr/duration-millisecond"
+    ],
+    "빼기": [
+      "वजा",
+      "cldr/annotation-➖"
+    ],
+    "새라이브러리": [
+      "नवीन पुस्तकालय",
+      "ui/libreoffice/cccd9453e04f2c96"
+    ],
+    "색": [
+      "रंग",
+      "ui/libreoffice/3dde9a55dec2e4c9"
+    ],
+    "선택사항": [
+      "पर्याय",
+      "ui/libreoffice/29c4cb07d8bf5f46"
+    ],
+    "설명": [
+      "विवरण",
+      "ui/libreoffice/ab617dba2a949110"
+    ],
+    "수정": [
+      "बदलात",
+      "ui/libreoffice/e7f16165711fa81c"
+    ],
+    "아래": [
+      "तळ",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "언어": [
+      "भास",
+      "wikt/language",
+      {
+        "entry_language": "Konkani",
+        "form": "𑀪𑀸𑀲𑀸",
+        "language": "pra-mah",
+        "relation": "inherited"
+      }
+    ],
+    "예제": [
+      "देख",
+      "ui/libreoffice/eff2a4be19ac4dc0"
+    ],
+    "왼쪽": [
+      "दावे",
+      "ui/libreoffice/66987b005f92fa4e"
+    ],
+    "위": [
+      "वयर",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "입력": [
+      "आदान",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "입력줄": [
+      "आदान वळ",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "주소": [
+      "नामो",
+      "ui/libreoffice/8e7536b28d6052c3"
+    ],
+    "첫째": [
+      "पयलें",
+      "wikt/first",
+      {
+        "entry_language": "Konkani",
+        "form": "𑀧𑀳𑀺𑀮",
+        "language": "pra-mah",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "सॅकंड",
+      "cldr/duration-second"
+    ],
+    "최대": [
+      "कमाल",
+      "ui/libreoffice/96fe0a9efb7f4407"
+    ],
+    "최소": [
+      "किमान",
+      "ui/libreoffice/3d5c810b82a592d0"
+    ],
+    "통신": [
+      "दळणवळण",
+      "ui/libreoffice/38d789ae55867e43"
+    ],
+    "특수": [
+      "खाशेलें",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "플래그": [
+      "झेंडे",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "하나": [
+      "एक",
+      "wikt-native/Konkani",
+      {
+        "entry_language": "Konkani",
+        "form": "एक्क",
+        "language": "inc-apa",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/e94cca7ab8b39a8e": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "ui/libreoffice/7755e521cc79c909": {
+      "component": "sfx2",
+      "context": "custominfopage|value",
+      "korean": "값",
+      "msgid": "Value",
+      "roles": [
+        "값"
+      ]
+    },
+    "wikt-native/Konkani/शीम": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%B6%E0%A5%80%E0%A4%AE#Konkani",
+      "language": "kok"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "ui/libreoffice/81f12a100b2e348a": {
+      "component": "svx",
+      "context": "extrustiondepthdialog|label2",
+      "korean": "깊이",
+      "msgid": "Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "ui/libreoffice/93360232b7f28c73": {
+      "component": "sc",
+      "context": "SC_OPCODE_OFFSET",
+      "korean": "너비",
+      "msgid": "Width",
+      "roles": [
+        "너비"
+      ]
+    },
+    "wikt-native/Konkani/चवथें": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%9A%E0%A4%B5%E0%A4%A5%E0%A5%87%E0%A4%82#Konkani",
+      "language": "kok"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/libreoffice/b73fd14ac6541efd": {
+      "component": "svx",
+      "context": "compressgraphicdialog|label4",
+      "korean": "높이:",
+      "msgid": "Height:",
+      "roles": [
+        "높이"
+      ]
+    },
+    "ui/libreoffice/449782fd8055d2a5": {
+      "component": "sc",
+      "context": "SC_OPCODE_FORECAST_ETS_ADD",
+      "korean": "대상",
+      "msgid": "Target",
+      "roles": [
+        "대상"
+      ]
+    },
+    "wikt-native/Konkani/दोन": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%A6%E0%A5%8B%E0%A4%A8#Konkani",
+      "language": "kok"
+    },
+    "ui/libreoffice/cccd9453e04f2c96": {
+      "component": "basctl",
+      "context": "RID_STR_NEWLIB",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/3dde9a55dec2e4c9": {
+      "component": "sc",
+      "context": "databaroptions|fill_type",
+      "korean": "색",
+      "msgid": "Color",
+      "roles": [
+        "색"
+      ]
+    },
+    "ui/libreoffice/29c4cb07d8bf5f46": {
+      "component": "sfx2",
+      "context": "STR_GID_OPTIONS",
+      "korean": "선택사항",
+      "msgid": "Options",
+      "roles": [
+        "선택사항"
+      ]
+    },
+    "ui/libreoffice/ab617dba2a949110": {
+      "component": "xmlsecurity",
+      "context": "digitalsignaturesdialog|description",
+      "korean": "설명",
+      "msgid": "Description",
+      "roles": [
+        "설명"
+      ]
+    },
+    "ui/libreoffice/e7f16165711fa81c": {
+      "component": "sfx2",
+      "context": "STR_GID_MODIFY",
+      "korean": "수정",
+      "msgid": "Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "ui/libreoffice/eff2a4be19ac4dc0": {
+      "component": "sc",
+      "context": "conditionalentry|preview|tooltip_text",
+      "korean": "예제",
+      "msgid": "Example",
+      "roles": [
+        "예제"
+      ]
+    },
+    "ui/libreoffice/66987b005f92fa4e": {
+      "component": "svx",
+      "context": "RID_SVXITEMS_PAGE_USAGE_LEFT",
+      "korean": "왼쪽",
+      "msgid": "Left",
+      "roles": [
+        "왼쪽"
+      ]
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "ui/libreoffice/8e7536b28d6052c3": {
+      "component": "cui",
+      "context": "optuserpage|label1",
+      "korean": "주소",
+      "msgid": "Address",
+      "roles": [
+        "주소"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "ui/libreoffice/96fe0a9efb7f4407": {
+      "component": "svx",
+      "context": "functionmenu|max",
+      "korean": "최대",
+      "msgid": "Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "ui/libreoffice/3d5c810b82a592d0": {
+      "component": "svx",
+      "context": "functionmenu|min",
+      "korean": "최소",
+      "msgid": "Minimum",
+      "roles": [
+        "최소"
+      ]
+    },
+    "ui/libreoffice/38d789ae55867e43": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_COMMUNICATION",
+      "korean": "통신",
+      "msgid": "Communication",
+      "roles": [
+        "통신"
+      ]
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt-native/Konkani/एक": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%8F%E0%A4%95#Konkani",
+      "language": "kok"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_उतर",
+      "subject_role": "단어",
+      "attestation": [
+        "उतर",
+        "wikt-native/Konkani"
+      ],
+      "sources": {
+        "wikt-native/Konkani/उतर": {
+          "url": "https://en.wiktionary.org/wiki/%E0%A4%89%E0%A4%A4%E0%A4%B0#Konkani",
+          "language": "kok"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_भास",
+      "subject_role": "언어",
+      "attestation": [
+        "भास",
+        "wikt/language",
+        {
+          "entry_language": "Konkani",
+          "form": "𑀪𑀸𑀲𑀸",
+          "language": "pra-mah",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

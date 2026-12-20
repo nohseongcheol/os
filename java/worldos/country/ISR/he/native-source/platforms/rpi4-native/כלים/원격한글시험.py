@@ -88,7 +88,7 @@ def הפעלה():
             subprocess.check_call(['import','-display',סביבה['DISPLAY'],'-window',חלון,str(תוצאה_נתונים/'remmina-korean.png')])
             누름값('F9','Return')
             기다리기(b'jkoros-native> ',היסט_ערך)
-            # בפועל_נתונים Remmina의 화면 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
+            # בפועל_נתונים Remmina의 מָסָךְ 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
             from PIL import Image
             ציור_ערך=Image.open(str(תוצאה_נתונים/'remmina-korean.png')).convert('RGB')
             פס_כותרת=None

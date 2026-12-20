@@ -38,5 +38,277 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Джарашдырыўла",
+      "오류": "Халат",
+      "이름": "Ат",
+      "크기": "Ёлчем",
+      "파일": "Файл",
+      "도구": "Адырла",
+      "취소": "Ызына_ал",
+      "파일명": "Файлны_аты",
+      "값": "Магъана",
+      "둘": "эки",
+      "설명": "Ачыкълау",
+      "암호": "Пароль",
+      "언어": "Тил",
+      "오른쪽": "онг",
+      "왼쪽": "сол",
+      "접두": "Префикс",
+      "초": "секунд",
+      "판번호": "Версия",
+      "하나": "бир",
+      "길이": "узунлукъ",
+      "까닭": "сылтау",
+      "단어": "сёз",
+      "량": "сан",
+      "셋째": "ючюнчю",
+      "속도": "терклик",
+      "시간": "заман",
+      "test_낱말": "test_сёз",
+      "test_언어": "test_Тил",
+      "규칙": "джорукъ",
+      "넷째": "тёртюнчю",
+      "다섯째": "бешинчи",
+      "둘째": "экинчи",
+      "색": "бет",
+      "자바": "Java",
+      "첫째": "биринчи",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Магъана",
+      "mw/redirect-value"
+    ],
+    "규칙": [
+      "джорукъ",
+      "wikt-fr/40062121/1"
+    ],
+    "길이": [
+      "узунлукъ",
+      "plm/28197344/krc-000"
+    ],
+    "까닭": [
+      "сылтау",
+      "plm/28592122/krc-000"
+    ],
+    "넷째": [
+      "тёртюнчю",
+      "number-tables/karachaybalkar.htm"
+    ],
+    "다섯째": [
+      "бешинчи",
+      "number-tables/karachaybalkar.htm"
+    ],
+    "단어": [
+      "сёз",
+      "plm/27961480/krc-000"
+    ],
+    "도구": [
+      "Адырла",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "эки",
+      "wikt/two",
+      {
+        "entry_language": "Karachay-Balkar",
+        "form": "*ẹk(k)i",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "экинчи",
+      "number-tables/karachaybalkar.htm"
+    ],
+    "량": [
+      "сан",
+      "plm/28558354/krc-000"
+    ],
+    "색": [
+      "бет",
+      "wikt-fr/40002451/0"
+    ],
+    "설명": [
+      "Ачыкълау",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "ючюнчю",
+      "plm/28612062/krc-000"
+    ],
+    "속도": [
+      "терклик",
+      "plm/28602793/krc-000"
+    ],
+    "시간": [
+      "заман",
+      "plm/28534963/krc-000"
+    ],
+    "암호": [
+      "Пароль",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Тил",
+      "mw/pagelang-language"
+    ],
+    "오른쪽": [
+      "онг",
+      "wikt/right"
+    ],
+    "왼쪽": [
+      "сол",
+      "panlex/207/krc-000/200"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "Префикс",
+      "mw/interwiki-prefix-label"
+    ],
+    "첫째": [
+      "биринчи",
+      "number-tables/karachaybalkar.htm"
+    ],
+    "초": [
+      "секунд",
+      "wd/Q11574"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Файлны аты",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "Версия",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "бир",
+      "wikt/one",
+      {
+        "entry_language": "Karachay-Balkar",
+        "form": "*bīr",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-fr/40062121/1": {
+      "entry": "règle",
+      "role": "규칙",
+      "translation_section": 1,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40062121"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "number-tables/karachaybalkar.htm": {
+      "language": "Karachay-Balkar",
+      "sha256": "0f44b439be3db0b3036e36dcff463e3ce9d25c10b4bb98a49d1e001f58f8e5a6",
+      "url": "https://www.omniglot.com/language/numbers/karachaybalkar.htm"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-fr/40002451/0": {
+      "entry": "couleur",
+      "role": "색",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40002451"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_сёз",
+      "subject_role": "단어",
+      "attestation": [
+        "сёз",
+        "plm/27961480/krc-000"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Тил",
+      "subject_role": "언어",
+      "attestation": [
+        "Тил",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

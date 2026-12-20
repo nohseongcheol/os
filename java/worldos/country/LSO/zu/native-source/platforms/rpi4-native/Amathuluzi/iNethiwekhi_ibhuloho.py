@@ -73,10 +73,10 @@ class iNethiwekhi_ibhuloho:
     def 실행틀(자신, iphakethe_imininingwane):
         자신.대기중[1] += struct.pack('!I', len(iphakethe_imininingwane)) + iphakethe_imininingwane
 
-    def ithreyisi_iphakethe(자신, 방향, iphakethe_imininingwane):
+    def ithreyisi_iphakethe(자신, Indlela, iphakethe_imininingwane):
         if not 자신.thwebula or len(iphakethe_imininingwane)<20: return
         I_ofisethi_inani=(iphakethe_imininingwane[0]&15)*4
-        okufakwayo_inani={'time':time.monotonic(),'direction':방향,'bytes':len(iphakethe_imininingwane),'protocol':iphakethe_imininingwane[9]}
+        okufakwayo_inani={'time':time.monotonic(),'direction':Indlela,'bytes':len(iphakethe_imininingwane),'protocol':iphakethe_imininingwane[9]}
         if iphakethe_imininingwane[9]==6 and len(iphakethe_imininingwane)>=I_ofisethi_inani+20:
             원본자료,isikhumulo_imininingwane_ikheli,순서번호,확인번호,설정비트,ifasitela=struct.unpack_from('!HHIIHH',iphakethe_imininingwane,I_ofisethi_inani)
             okufakwayo_inani.update(source=원본자료,destination=isikhumulo_imininingwane_ikheli,seq=순서번호,ack=확인번호,flags=설정비트&255,window=ifasitela,

@@ -150,11 +150,11 @@ def o_rnatish_VALUE(요청, 접속번호):
             부분들 = yo_l.split("/")
             for 수 in range(2, len(부분들)):
                 katalog_VALUE = "/".join(부분들[:수])
-                종류 = operatsion_tizim.path_kind(katalog_VALUE)
-                if 종류 == 0:
+                jins = operatsion_tizim.path_kind(katalog_VALUE)
+                if jins == 0:
                     operatsion_tizim.mkdir(katalog_VALUE)
                     만든폴더.append(katalog_VALUE)
-                elif 종류 != 2:
+                elif jins != 2:
                     raise ValueError("katalog_VALUE 경로에 파일이 있습니다: " + katalog_VALUE)
             만든파일.append(yo_l)
             yozmoq_LOG(yo_l, ma_lumotlar)

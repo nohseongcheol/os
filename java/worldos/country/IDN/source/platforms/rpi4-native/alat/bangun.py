@@ -35,7 +35,7 @@ def jalankan():
     font_data = (Tugas_akar / 'vendor/terminal-font.bin').read_bytes()
     if len(font_data) != 65616 * 32 or hashlib.sha256(font_data).hexdigest() != font_info['sha256']:
         raise SystemExit('terminal font_VALUE Ukuran/SHA256 불일치')
-    Ekspor_tabel = {'jshell_interactive': '셸입출력.teknologi_informasi_interaktif', 'jshell_output': '셸입출력.keluaranTeks', 'jshell_input': '셸입출력.입력', 'java_task': 'Inti.작업', 'jfs_path_start': 'BerkasMemori.jalur_Mulai',
+    Ekspor_tabel = {'jshell_interactive': '셸입출력.teknologi_informasi_interaktif', 'jshell_output': '셸입출력.keluaranTeks', 'jshell_input': '셸입출력.Masukan', 'java_task': 'Inti.작업', 'jfs_path_start': 'BerkasMemori.jalur_Mulai',
                'jfs_path_byte': 'BerkasMemori.jalur_byte', 'jfs_open': 'BerkasMemori.Buka',
                'jfs_read': 'BerkasMemori.Baca', 'jfs_write': 'BerkasMemori.Tulis',
                'jfs_seek': 'BerkasMemori.cari_posisi', 'jfs_close': 'BerkasMemori.Tutup',
@@ -58,7 +58,7 @@ def jalankan():
         if simbol_VALUE.startswith('jstream_') or simbol_VALUE.startswith('jnet_') and simbol_VALUE not in ('jnet_put', 'jnet_get'):
             Ekspor_tabel[simbol_VALUE.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = Ekspor_tabel.pop(simbol_VALUE)
     예제들 = ['public final class paket { public static void Siapkan() {']
-    for jalur in sorted((Tugas_akar / '예제').iterdir()):
+    for jalur in sorted((Tugas_akar / 'misal').iterdir()):
         if jalur.is_file():
             예제들.append('PenafsirPerintah.statik_file(%s, %s);' %
                 (json.dumps(jalur.name), json.dumps(jalur.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def jalankan():
         Kelas_jalur = Path(작업경로)
         Jalankan_perintah(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', Kelas_jalur, '-sourcepath', Kelas_jalur, '-d', Kelas_jalur] + sorted((Tugas_akar / 'kodeSumber').glob('*.java')) + [build_jalur / 'paket.java', build_jalur / '예제꾸러미.java'])
-        # berkas·shell·Jendela 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # berkas·shell·Jendela 세션·통신과 Java layar 합성 배열을 모두 수용한다.
         argumen_ARRAY = ['sh', repositori_akar / 'compiler/미리번역.sh', '--entry', 'Inti.jalankan', '--heap-words', '1048576', '-o', build_jalur / 'kernel-java.c']
         for simbol_VALUE, metode_entri in sorted(Ekspor_tabel.items()):
             argumen_ARRAY += ['--export', simbol_VALUE + '=' + metode_entri]

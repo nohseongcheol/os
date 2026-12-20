@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -47,7 +47,7 @@ public class 통합시험 {
                     소켓.getOutputStream().write(देखीचो_उतारो);
                 } catch (IOException चूक) { throw new UncheckedIOException(चूक); }
             });
-            पुनर्तपासणी_करची(통신.TAKE_मोल(URI.create("http://127.0.0.1:" + सर्वर_मोल.getLocalPort()), Duration.ofSeconds(30)).body().equals(SMS), "HTTP_TCP");
+            पुनर्तपासणी_करची(दळणवळण.TAKE_मोल(URI.create("http://127.0.0.1:" + सर्वर_मोल.getLocalPort()), Duration.ofSeconds(30)).body().equals(SMS), "HTTP_TCP");
             जाप_दिवप.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         पुनर्तपासणी_करची(new ProcessBuilder("/bin/echo", "प्रक्रिया_मोल").start().waitFor() == 0, "PROCESS");

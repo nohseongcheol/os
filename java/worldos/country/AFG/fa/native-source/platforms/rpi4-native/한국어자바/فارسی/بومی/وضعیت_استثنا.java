@@ -4,6 +4,6 @@ package فارسی.بومی;
 /** 한국어로 اعلامیه·던지기·잡기를 할 수 있는 وضعیت_استثنا. */
 public class وضعیت_استثنا extends java.lang.IllegalStateException {
     public وضعیت_استثنا() { super(); }
-    public وضعیت_استثنا(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public وضعیت_استثنا(String توضیح) { super(توضیح); }
+    public String توضیح() { return getMessage(); }
 }

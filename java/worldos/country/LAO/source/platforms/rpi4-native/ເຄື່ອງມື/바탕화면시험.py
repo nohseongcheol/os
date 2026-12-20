@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ຕົວ_ຈິງ_ຂໍ້ມູນ RFB 클라이언트로 QEMU 창의 한글/ກະແຈ_ຄ່າ/클립보드/마우스와 화면 전송을 검사한다."""
+"""ຕົວ_ຈິງ_ຂໍ້ມູນ RFB 클라이언트로 QEMU 창의 한글/ກະແຈ_ຄ່າ/클립보드/마우스와 ຫນ້າຈໍ 전송을 검사한다."""
 import hashlib
 import json
 import re
@@ -61,7 +61,7 @@ def ແລ່ນ():
             까지('한글 읽'.encode(),ອອບເຊັດ_ຄ່າ); 까지(b'jkoros-native> ',ອອບເຊັດ_ຄ່າ)
             ອອບເຊັດ_ຄ່າ=len(대화기록); 글자입력('help ko\n')
             까지('한/영 ກະແຈ_ຄ່າ, Shift+Space 또는 F9'.encode(),ອອບເຊັດ_ຄ່າ); 까지(b'jkoros-native> ',ອອບເຊັດ_ຄ່າ)
-            ອອບເຊັດ_ຄ່າ=len(대화기록); 글자입력('clear\necho "VNC 한글 입력 😀"\n'); 까지('VNC 한글 입력 😀\r\n'.encode(),ອອບເຊັດ_ຄ່າ)
+            ອອບເຊັດ_ຄ່າ=len(대화기록); 글자입력('clear\necho "VNC 한글 ຂາເຂົ້າ 😀"\n'); 까지('VNC 한글 ຂາເຂົ້າ 😀\r\n'.encode(),ອອບເຊັດ_ຄ່າ)
             ອອບເຊັດ_ຄ່າ=len(대화기록); 누름값(0xffe3); 누름값(ord('u')); 누름값(ord('u'),False); 누름값(0xffe3,False); 글자입력('echo CONTROL_OK\n'); 까지(b'\r\nCONTROL_OK\r\n',ອອບເຊັດ_ຄ່າ)
             # A shared clipboard is not a paste command. Require explicit Ctrl+Shift+V.
             ຄລິບບອດ_ຄ່າ='echo "ວາງ_ຄ່າ 완료"\n'.encode(); ອອບເຊັດ_ຄ່າ=len(대화기록)

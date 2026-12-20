@@ -25,7 +25,7 @@ def เรียกใช้งาน():
     ตัวแยกวิเคราะห์_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     ตัวแยกวิเคราะห์_48ee4b1b.add_argument('--resolution', choices=('640x480', '1280x720', '1920x1080'), default='640x480', help='SD 부팅 HDMI/프레임버퍼 ขนาด')
     ความละเอียด_ค่า = ตัวแยกวิเคราะห์_48ee4b1b.parse_args().resolution
-    너비, 높이 = map(int, ความละเอียด_ค่า.split('x'))
+    ความกว้าง, ความสูง = map(int, ความละเอียด_ค่า.split('x'))
     화면무리, 화면방식 = {'640x480': (2, 4), '1280x720': (1, 4), '1920x1080': (1, 16)}[ความละเอียด_ค่า]
     เฟิร์มแวร์_ค่า = แสดง_ราก / 'vendor/pi4-firmware.tar.gz'
     예상결과 = เฟิร์มแวร์_ค่า.with_name(เฟิร์มแวร์_ค่า.name + '.sha256')
@@ -55,7 +55,7 @@ def เรียกใช้งาน():
         shutil.copyfile(str(แสดง_ราก / 'build/kernel8.img'), str(부팅경로 / 'kernel8.img'))
         ตั้งค่า = (แสดง_ราก / '부팅/config.txt').read_text()
         ตั้งค่า = ตั้งค่า.replace('hdmi_group=2', 'hdmi_group=' + str(화면무리)).replace('hdmi_mode=4', 'hdmi_mode=' + str(화면방식))
-        ตั้งค่า = ตั้งค่า.replace('framebuffer_width=640', 'framebuffer_width=' + str(너비)).replace('framebuffer_height=480', 'framebuffer_height=' + str(높이))
+        ตั้งค่า = ตั้งค่า.replace('framebuffer_width=640', 'framebuffer_width=' + str(ความกว้าง)).replace('framebuffer_height=480', 'framebuffer_height=' + str(ความสูง))
         (부팅경로 / 'config.txt').write_text(ตั้งค่า)
         shutil.copyfile(str(สิทธิการใช้งาน), str(부팅경로 / 'LICENCE.broadcom'))
         shutil.copyfile(str(แสดง_ราก / 'vendor/LICENSE.micropython'), str(부팅경로 / 'LICENSE.micropython'))
@@ -120,7 +120,7 @@ def เรียกใช้งาน():
                     'gui': 'four resizable terminal windows and native Swing subset peers',
                     'terminal_resize': 'hover corner; hold left mouse button and drag; live shell/vi grid',
                     'java_gui_example': '/example/java/창예제.java; run: java 창예제',
-                    'framebuffer_resolution': [너비, 높이], 'framebuffer_format': 'RGB32',
+                    'framebuffer_resolution': [ความกว้าง, ความสูง], 'framebuffer_format': 'RGB32',
                     'vi': 'EL0 vi command subset', 'cooperative_user_sessions': 4, 'full_swing': False,
                     'shell': 'directories, scripts, variables, sequential 16 KiB pipes, redirects',
                     'qemu_input': 'host VNC-to-UART bridge', 'native_usb_input': False,

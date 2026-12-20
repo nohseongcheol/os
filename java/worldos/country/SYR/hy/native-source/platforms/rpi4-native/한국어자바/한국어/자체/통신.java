@@ -31,8 +31,8 @@ public final class 통신 {
         } catch (java.io.IOException Սխալ) { throw 예외변환.ներածում_արտածում(Սխալ); }
         catch (RuntimeException Սխալ) { throw 예외변환.կատարել_հրաման(Սխալ); }
     }
-    public static void 대기시간(DatagramSocket 종단, int 밀리초) throws 입출력예외 {
-        try { 종단.setSoTimeout(밀리초);
+    public static void 대기시간(DatagramSocket 종단, int միլիվայրկյան) throws 입출력예외 {
+        try { 종단.setSoTimeout(միլիվայրկյան);
         } catch (java.io.IOException Սխալ) { throw 예외변환.ներածում_արտածում(Սխալ); }
         catch (RuntimeException Սխալ) { throw 예외변환.կատարել_հրաման(Սխալ); }
     }

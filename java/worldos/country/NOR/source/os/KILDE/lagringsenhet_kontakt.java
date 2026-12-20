@@ -7,8 +7,8 @@ public final class lagringsenhet_kontakt {
         for (int INDEKS = 0; INDEKS < 4; INDEKS++) enhet_VERDI.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int Kjør_2 = enhet_VERDI.밀리초();
-        while (enhet_VERDI.밀리초() - Kjør_2 < 500) {
+        int Kjør_2 = enhet_VERDI.millisekund();
+        while (enhet_VERDI.millisekund() - Kjør_2 < 500) {
             int status_VERDI = enhet_VERDI.입출력바이트읽기(0x1f7);
             if (status_VERDI == 0 || status_VERDI == 255) return -19;
             if ((status_VERDI & 128) == 0) {

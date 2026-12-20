@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 from build_gebruiker_Space import maken_gebruiker_Space
 from build_net import maken_net
-from 예제빌드 import 예제만들기
+from bouwVoorbeelden import maakVoorbeelden
 from build_extern import maken_extern
 
 Taken_wortel = Path(__file__).resolve().parents[1]
@@ -18,58 +18,58 @@ build_pad = Taken_wortel / 'build'
 
 
 def Uitvoeren_opdracht(argument_MATRIX):
-    subprocess.check_call([str(첫째값) for 첫째값 in argument_MATRIX], cwd=str(Taken_wortel))
+    subprocess.check_call([str(eersteWaarde) for eersteWaarde in argument_MATRIX], cwd=str(Taken_wortel))
 
 
 def starten():
     build_pad.mkdir(exist_ok=True)
     C_compiler = os.environ.get('ARM64_CC', 'clang')
-    시플플번역기 = os.environ.get('ARM64_CXX', 'clang++')
+    CppCompiler = os.environ.get('ARM64_CXX', 'clang++')
     linker_hulpmiddel = os.environ.get('ARM64_LD', 'aarch64-linux-gnu-ld')
     object_Bestand_conversieprogramma = os.environ.get('ARM64_OBJCOPY', 'aarch64-linux-gnu-objcopy')
     Archief_hulpmiddel = os.environ.get('ARM64_AR', 'aarch64-linux-gnu-ar')
-    for hulpmiddelen in ('javac', C_compiler, 시플플번역기, linker_hulpmiddel, object_Bestand_conversieprogramma, Archief_hulpmiddel):
+    for hulpmiddelen in ('javac', C_compiler, CppCompiler, linker_hulpmiddel, object_Bestand_conversieprogramma, Archief_hulpmiddel):
         if not shutil.which(hulpmiddelen):
             raise SystemExit('필요한 bouwen hulpmiddelen 없음: ' + hulpmiddelen)
     lettertype_info = json.loads((Taken_wortel / 'vendor/terminal-font.json').read_text())
     lettertype_gegevens = (Taken_wortel / 'vendor/terminal-font.bin').read_bytes()
     if len(lettertype_gegevens) != 65616 * 32 or hashlib.sha256(lettertype_gegevens).hexdigest() != lettertype_info['sha256']:
         raise SystemExit('terminal lettertype_WAARDE Grootte/SHA256 불일치')
-    exporteren_tabel = {'jshell_interactive': '셸입출력.informatie_interactief', 'jshell_output': '셸입출력.tekstuitvoer', 'jshell_input': '셸입출력.invoer_WAARDE', 'java_task': 'Kern.작업', 'jfs_path_start': 'GeheugenBestanden.pad_START',
+    exporteren_tabel = {'jshell_interactive': 'ShellInEnUitvoer.informatie_interactief', 'jshell_output': 'ShellInEnUitvoer.tekstuitvoer', 'jshell_input': 'ShellInEnUitvoer.invoer_WAARDE', 'java_task': 'Kern.voerTaakUit', 'jfs_path_start': 'GeheugenBestanden.pad_START',
                'jfs_path_byte': 'GeheugenBestanden.pad_byte', 'jfs_open': 'GeheugenBestanden.Openen',
                'jfs_read': 'GeheugenBestanden.Lezen', 'jfs_write': 'GeheugenBestanden.Schrijven',
                'jfs_seek': 'GeheugenBestanden.zoeken_functie', 'jfs_close': 'GeheugenBestanden.Sluiten',
                'jfs_size': 'GeheugenBestanden.Grootte', 'jfs_unlink': 'GeheugenBestanden.wissen_invoer',
                'jfs_truncate': 'GeheugenBestanden.set_tijdsduur'}
-    exporteren_tabel.update({'jfs_entry_count': 'GeheugenBestanden.파일한도', 'jfs_entry_length': 'GeheugenBestanden.공개이름길이', 'jfs_entry_byte': 'GeheugenBestanden.공개이름바이트', 'jfs_entry_size': 'GeheugenBestanden.공개파일크기'})
-    exporteren_tabel.update({'jdraw_prepare': '화면합성.Bereid_voor', 'jdraw_width': '화면합성.너비얻기',
-        'jdraw_height': '화면합성.ophalen_hoogte', 'jdraw_count_low': '화면합성.기록아래얻기',
-        'jdraw_count_high': '화면합성.기록위얻기', 'jdraw_clip': '화면합성.clip',
-        'jdraw_clip_value': '화면합성.clip_WAARDE', 'jdraw_begin': '화면합성.starten',
-        'jdraw_end': '화면합성.Voltooien', 'jdraw_pixel': '화면합성.pixel',
-        'jdraw_rectangle': '화면합성.rechthoek_vullen', 'jdraw_pointer': '화면합성.wijzer'})
+    exporteren_tabel.update({'jfs_entry_count': 'GeheugenBestanden.bestandslimiet', 'jfs_entry_length': 'GeheugenBestanden.lengteVanGeëxporteerdeNaam', 'jfs_entry_byte': 'GeheugenBestanden.byteVanGeëxporteerdeNaam', 'jfs_entry_size': 'GeheugenBestanden.grootteVanGeëxporteerdBestand'})
+    exporteren_tabel.update({'jdraw_prepare': 'Beeldbuffersamensteller.Bereid_voor', 'jdraw_width': 'Beeldbuffersamensteller.leesBreedte',
+        'jdraw_height': 'Beeldbuffersamensteller.ophalen_hoogte', 'jdraw_count_low': 'Beeldbuffersamensteller.leesLaagTellerwoord',
+        'jdraw_count_high': 'Beeldbuffersamensteller.leesHoogTellerwoord', 'jdraw_clip': 'Beeldbuffersamensteller.clip',
+        'jdraw_clip_value': 'Beeldbuffersamensteller.clip_WAARDE', 'jdraw_begin': 'Beeldbuffersamensteller.starten',
+        'jdraw_end': 'Beeldbuffersamensteller.Voltooien', 'jdraw_pixel': 'Beeldbuffersamensteller.pixel',
+        'jdraw_rectangle': 'Beeldbuffersamensteller.rechthoek_vullen', 'jdraw_pointer': 'Beeldbuffersamensteller.wijzer'})
     exporteren_tabel.update({'jfs_mkdir': 'GeheugenBestanden.maken_map', 'jfs_rmdir': 'GeheugenBestanden.verwijderen_map', 'jfs_kind': 'GeheugenBestanden.invoer_soort'})
     exporteren_tabel.update({'jnet_socket': 'loopback_net.maken_invoer', 'jnet_bind': 'loopback_net.BIND_eindpunt',
-        'jnet_put': 'loopback_net.자료넣기', 'jnet_get': 'loopback_net.자료읽기', 'jnet_send': 'loopback_net.e_mailen',
-        'jnet_recv': 'loopback_net.ontvangen', 'jnet_port': 'loopback_net.창구읽기', 'jnet_address': 'loopback_net.주소읽기',
+        'jnet_put': 'loopback_net.plaatsGegevens', 'jnet_get': 'loopback_net.leesGegevens', 'jnet_send': 'loopback_net.e_mailen',
+        'jnet_recv': 'loopback_net.ontvangen', 'jnet_port': 'loopback_net.leesPoortVanEindpunt', 'jnet_address': 'loopback_net.leesAdres',
         'jnet_peer': 'loopback_net.afzender_eindpunt', 'jnet_close': 'loopback_net.Sluiten'})
-    exporteren_tabel.update({'jstream_create': 'Stream_net.maken_invoer', 'jstream_bind': 'Stream_net.BIND_eindpunt', 'jstream_listen': 'Stream_net.듣기', 'jstream_connect': 'Stream_net.Verbinden', 'jstream_accept': 'Stream_net.accepteren_verbinding', 'jstream_read': 'Stream_net.Lezen', 'jstream_write': 'Stream_net.Schrijven', 'jstream_port': 'Stream_net.창구읽기', 'jstream_peer': 'Stream_net.상대창구읽기', 'jstream_close': 'Stream_net.Sluiten'})
+    exporteren_tabel.update({'jstream_create': 'Stream_net.maken_invoer', 'jstream_bind': 'Stream_net.BIND_eindpunt', 'jstream_listen': 'Stream_net.luisterOpEindpunt', 'jstream_connect': 'Stream_net.Verbinden', 'jstream_accept': 'Stream_net.accepteren_verbinding', 'jstream_read': 'Stream_net.Lezen', 'jstream_write': 'Stream_net.Schrijven', 'jstream_port': 'Stream_net.leesPoortVanEindpunt', 'jstream_peer': 'Stream_net.leesPoortVanWederpartij', 'jstream_close': 'Stream_net.Sluiten'})
     for symbool_WAARDE in list(exporteren_tabel):
         if symbool_WAARDE.startswith('jstream_') or symbool_WAARDE.startswith('jnet_') and symbool_WAARDE not in ('jnet_put', 'jnet_get'):
             exporteren_tabel[symbool_WAARDE.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = exporteren_tabel.pop(symbool_WAARDE)
-    예제들 = ['public final class bundel { public static void Bereid_voor() {']
-    for pad in sorted((Taken_wortel / '예제').iterdir()):
+    voorbeeldvermeldingen = ['public final class bundel { public static void Bereid_voor() {']
+    for pad in sorted((Taken_wortel / 'voorbeeld').iterdir()):
         if pad.is_file():
-            예제들.append('Opdrachtvertolker.statisch_Bestand(%s, %s);' %
+            voorbeeldvermeldingen.append('Opdrachtvertolker.statisch_Bestand(%s, %s);' %
                 (json.dumps(pad.name), json.dumps(pad.read_text(encoding='utf-8'), ensure_ascii=True)))
-    (build_pad / 'bundel.java').write_text('\n'.join(예제들 + ['}}']), encoding='utf-8')
-    예제만들기(Taken_wortel, opslagplaats_wortel, Uitvoeren_opdracht)
-    with tempfile.TemporaryDirectory(prefix='classes-', dir=str(build_pad)) as 작업경로:
-        les_pad = Path(작업경로)
+    (build_pad / 'bundel.java').write_text('\n'.join(voorbeeldvermeldingen + ['}}']), encoding='utf-8')
+    maakVoorbeelden(Taken_wortel, opslagplaats_wortel, Uitvoeren_opdracht)
+    with tempfile.TemporaryDirectory(prefix='classes-', dir=str(build_pad)) as werkpad:
+        les_pad = Path(werkpad)
         Uitvoeren_opdracht(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
-             '-classpath', les_pad, '-sourcepath', les_pad, '-d', les_pad] + sorted((Taken_wortel / 'broncode').glob('*.java')) + [build_pad / 'bundel.java', build_pad / '예제꾸러미.java'])
-        # bestand·Shell·Venster 세션·통신과 Java scherm 합성 배열을 모두 수용한다.
-        argument_MATRIX = ['sh', opslagplaats_wortel / 'compiler/미리번역.sh', '--entry', 'Kern.starten', '--heap-words', '1048576', '-o', build_pad / 'kernel-java.c']
+             '-classpath', les_pad, '-sourcepath', les_pad, '-d', les_pad] + sorted((Taken_wortel / 'broncode').glob('*.java')) + [build_pad / 'bundel.java', build_pad / 'Voorbeeldbundel.java'])
+        # bestand·Shell·Venster 세션·통신과 Java scherm 합성 배열을 bouwAlles 수용한다.
+        argument_MATRIX = ['sh', opslagplaats_wortel / 'compiler/voorafVertaald.sh', '--entry', 'Kern.starten', '--heap-words', '1048576', '-o', build_pad / 'kernel-java.c']
         for symbool_WAARDE, methode_invoer in sorted(exporteren_tabel.items()):
             argument_MATRIX += ['--export', symbool_WAARDE + '=' + methode_invoer]
         Uitvoeren_opdracht(argument_MATRIX + sorted(les_pad.glob('*.class')))
@@ -77,12 +77,12 @@ def starten():
     configuratie_BITS = ['--target=aarch64-none-elf', '-mcpu=cortex-a72', '-mgeneral-regs-only',
              '-ffreestanding', '-fno-builtin', '-fno-stack-protector', '-fno-pic',
              '-fno-unwind-tables', '-fno-asynchronous-unwind-tables', '-O2']
-    포직스경로 = opslagplaats_wortel / 'posix-kor/arm64-native'
-    maken_gebruiker_Space(Taken_wortel, opslagplaats_wortel, C_compiler, 시플플번역기, linker_hulpmiddel, Archief_hulpmiddel, configuratie_BITS, Uitvoeren_opdracht)
+    padNaarPOSIXBroncode = opslagplaats_wortel / 'posix-kor/arm64-native'
+    maken_gebruiker_Space(Taken_wortel, opslagplaats_wortel, C_compiler, CppCompiler, linker_hulpmiddel, Archief_hulpmiddel, configuratie_BITS, Uitvoeren_opdracht)
     net = maken_net(Taken_wortel, C_compiler, Archief_hulpmiddel, configuratie_BITS, Uitvoeren_opdracht)
     extern_gebruik = maken_extern(Taken_wortel, C_compiler, Archief_hulpmiddel, configuratie_BITS, Uitvoeren_opdracht)
-    포함인수 = ['-I', 포직스경로 / 'declaraties', '-I', build_pad]
-    빌드작업 = [(C_compiler, [], build_pad / 'terminal-font.S', 'font.o'),
+    bevatElement = ['-I', padNaarPOSIXBroncode / 'declaraties', '-I', build_pad]
+    bouwtaken = [(C_compiler, [], build_pad / 'terminal-font.S', 'font.o'),
             (C_compiler, ['-std=c11', '-Wall', '-Wextra', '-Werror'], Taken_wortel / 'machine/terminal.c', 'terminal.o'),
             (C_compiler, ['-std=c11', '-Wall', '-Wextra', '-Werror'], Taken_wortel / 'machine/schermelement.c', 'widgets.o'),
             (C_compiler, ['-std=c11'], build_pad / 'kernel-java.c', 'java.o'),
@@ -90,11 +90,11 @@ def starten():
             (C_compiler, ['-std=c11', '-Wall', '-Wextra', '-Werror'], Taken_wortel / 'machine/scherm_tekening.c', 'drawing.o'),
             (C_compiler, ['-std=c11', '-Wall', '-Wextra', '-Werror'], Taken_wortel / 'machine/gebruikersruimte.c', 'user.o'),
             (C_compiler, [], Taken_wortel / 'machineopstart/beginpunt_WAARDE.S', 'entry.o'),
-            (C_compiler, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 포직스경로 / 'Verbinden.c', 'posix.o'),
-            (시플플번역기, ['-std=c++11', '-fno-exceptions', '-fno-rtti', '-Wall', '-Wextra', '-Werror'], Taken_wortel / 'tests/Bestand_Oproepen.cpp', 'cpp.o')]
-    for compiler_hulpmiddel, 추가영역, 원본자료, uitvoer in 빌드작업:
-        원본설정 = [Bestand_invoer for Bestand_invoer in configuratie_BITS if Bestand_invoer != '-mgeneral-regs-only'] if 원본자료.suffix == '.S' else configuratie_BITS
-        Uitvoeren_opdracht([compiler_hulpmiddel] + 원본설정 + 추가영역 + 포함인수 + ['-c', 원본자료, '-o', build_pad / uitvoer])
+            (C_compiler, ['-std=c11', '-Wall', '-Wextra', '-Werror'], padNaarPOSIXBroncode / 'Verbinden.c', 'posix.o'),
+            (CppCompiler, ['-std=c++11', '-fno-exceptions', '-fno-rtti', '-Wall', '-Wextra', '-Werror'], Taken_wortel / 'tests/Bestand_Oproepen.cpp', 'cpp.o')]
+    for compiler_hulpmiddel, aanvullendGebied, oorspronkelijkeGegevens, uitvoer in bouwtaken:
+        oorspronkelijkeConfiguratie = [Bestand_invoer for Bestand_invoer in configuratie_BITS if Bestand_invoer != '-mgeneral-regs-only'] if oorspronkelijkeGegevens.suffix == '.S' else configuratie_BITS
+        Uitvoeren_opdracht([compiler_hulpmiddel] + oorspronkelijkeConfiguratie + aanvullendGebied + bevatElement + ['-c', oorspronkelijkeGegevens, '-o', build_pad / uitvoer])
     Uitvoeren_opdracht([Archief_hulpmiddel, 'rcs', build_pad / 'libposix-kor-arm64.a', build_pad / 'posix.o'])
     Uitvoeren_opdracht([linker_hulpmiddel, '--gc-sections', '-T', Taken_wortel / 'machineopstart/koppelindeling.ld', '-Map', build_pad / 'kernel.map', '-o', build_pad / 'kernel.elf'] +
         [build_pad / Naam for Naam in ('entry.o', 'java.o', 'board.o', 'drawing.o', 'terminal.o', 'widgets.o', 'font.o', 'user.o', 'programs.o', 'cpp.o')] + ['--start-group', build_pad / 'libposix-kor-arm64.a', net, extern_gebruik, build_pad / 'remote/libassh.a', build_pad / 'remote/libbearssl.a', '--end-group'])
@@ -137,7 +137,7 @@ def starten():
     for Naam in ('kernel8.img', 'kernel.elf', 'libposix-kor-arm64.a', 'libposix-kor-user.a', 'user/demo.elf', 'user/fault.elf', 'user/network.elf', 'user/java-tools.elf', 'user/python.elf', 'user/vi.elf', 'user/cc.elf'):
         bundel_manifest['sha256'][Naam] = hashlib.sha256((build_pad / Naam).read_bytes()).hexdigest()
     (build_pad / 'build.json').write_text(json.dumps(bundel_manifest, indent=2) + '\n')
-    print('완료:', build_pad / 'kernel8.img')
+    print('isVoltooid:', build_pad / 'kernel8.img')
 
 
 if __name__ == '__main__':

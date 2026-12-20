@@ -53,7 +53,7 @@ public final class 국가실행기 {
     }
     static String ഹാഷ്_ഫയല്(Path വഴി) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] ഡാറ്റാ = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(വഴി)) { for (int ദൈര്_ഘ്യം_മൂല്യം; (ദൈര്_ഘ്യം_മൂല്യം = 입력.read(ഡാറ്റാ)) >= 0;) 계산.update(ഡാറ്റാ,0,ദൈര്_ഘ്യം_മൂല്യം); }
+        try (InputStream ഇന്പുട്ട് = Files.newInputStream(വഴി)) { for (int ദൈര്_ഘ്യം_മൂല്യം; (ദൈര്_ഘ്യം_മൂല്യം = ഇന്പുട്ട്.read(ഡാറ്റാ)) >= 0;) 계산.update(ഡാറ്റാ,0,ദൈര്_ഘ്യം_മൂല്യം); }
         return ഹാഷ്_ലിഖിതം(계산.digest());
     }
     static String ഹാഷ്_ലിഖിതം(byte[] ഡാറ്റാ) {
@@ -76,14 +76,14 @@ public final class 국가실행기 {
     static void വേർതിരിക്കുക(Path ശേഖരം_മൂല്യം, Path ഉദ്ദിഷ്ടസ്ഥാനം_മൂല്യം) throws Exception {
         for (String പേരു് : 명령출력(Arrays.asList("tar","-tzf",ശേഖരം_മൂല്യം.toString())).split("\n")) 내부경로(ഉദ്ദിഷ്ടസ്ഥാനം_മൂല്യം, പേരു്);
         for (String ലൈൻ : 명령출력(Arrays.asList("tar","-tvzf",ശേഖരം_മൂല്യം.toString())).split("\n"))
-            if (!ലൈൻ.isEmpty() && ലൈൻ.charAt(0) != '-' && ലൈൻ.charAt(0) != 'd') throw new IOException("외부 링크 또는 특수 파일을 포함한 의존성");
+            if (!ലൈൻ.isEmpty() && ലൈൻ.charAt(0) != '-' && ലൈൻ.charAt(0) != 'd') throw new IOException("외부 링크 또는 വിശേഷ 파일을 포함한 의존성");
         Files.createDirectories(ഉദ്ദിഷ്ടസ്ഥാനം_മൂല്യം);
         int അവസ്ഥ_മൂല്യം = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",ശേഖരം_മൂല്യം.toString(),"-C",ഉദ്ദിഷ്ടസ്ഥാനം_മൂല്യം.toString()).inheritIO().start().waitFor();
         if (അവസ്ഥ_മൂല്യം != 0) throw new IOException("의존성 ശേഖരം_മൂല്യം റിലീസ്_സംഭരണം പരാജയം_മൂല്യം");
     }
-    static void 호출(Path 작업경로, Path ഉപകരണങ്ങൾ, List<String> 인수, Map<String,String> 환경) throws Exception {
+    static void 호출(Path 작업경로, Path ഉപകരണങ്ങൾ, List<String> 인수, Map<String,String> പരിസരം) throws Exception {
         List<String> ആജ്ഞ = new ArrayList<>(Arrays.asList("python3", ഉപകരണങ്ങൾ.toString())); ആജ്ഞ.addAll(인수);
-        ProcessBuilder നടപ്പാക്കുക_കമാന്_ഡ് = new ProcessBuilder(ആജ്ഞ).directory(작업경로.toFile()).inheritIO(); നടപ്പാക്കുക_കമാന്_ഡ്.environment().putAll(환경);
+        ProcessBuilder നടപ്പാക്കുക_കമാന്_ഡ് = new ProcessBuilder(ആജ്ഞ).directory(작업경로.toFile()).inheritIO(); നടപ്പാക്കുക_കമാന്_ഡ്.environment().putAll(പരിസരം);
         int അവസ്ഥ_മൂല്യം = നടപ്പാക്കുക_കമാന്_ഡ്.start().waitFor(); if (അവസ്ഥ_മൂല്യം != 0) throw new IOException("ഉപകരണങ്ങൾ പരാജയം_മൂല്യം: " + ഉപകരണങ്ങൾ + " (" + അവസ്ഥ_മൂല്യം + ")");
     }
     @SuppressWarnings("unchecked")
@@ -104,40 +104,40 @@ public final class 국가실행기 {
         if (!ഹാഷ്_ഫയല്(ശേഖരം_മൂല്യം).equals(기대해시)) throw new IOException("의존성 SHA-256 불일치");
         Path 표식 = ഉറവിടം_ശാഖി.resolve(".vendor-sha256");
         if (!Files.isRegularFile(표식) || !Files.readString(표식).trim().equals(기대해시)) { വേർതിരിക്കുക(ശേഖരം_മൂല്യം, ഉറവിടം_ശാഖി); Files.writeString(표식,기대해시 + "\n"); }
-        Map<String,String> 환경 = new HashMap<>(System.getenv());
+        Map<String,String> പരിസരം = new HashMap<>(System.getenv());
         Path ipConfig = null;
-        if (환경.containsKey("IP_CONFIG")) ipConfig = Paths.get(환경.get("IP_CONFIG")).toAbsolutePath().normalize();
+        if (പരിസരം.containsKey("IP_CONFIG")) ipConfig = Paths.get(പരിസരം.get("IP_CONFIG")).toAbsolutePath().normalize();
         else for (Path parent = പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം; parent != null; parent = parent.getParent()) {
             if (Files.isRegularFile(parent.resolve("ip.conf"))) { ipConfig = parent.resolve("ip.conf"); break; }
         }
         if (ipConfig == null) ipConfig = ഉറവിടം_ശാഖി.resolve("ip.conf");
         if (!Files.isRegularFile(ipConfig)) throw new IOException("Missing ip.conf: " + ipConfig);
-        환경.put("IP_CONFIG", ipConfig.toString());
-        if (Arrays.asList("run","desktop","test-system").contains(നടപടി) && !환경.containsKey("QEMU_AARCH64")) {
+        പരിസരം.put("IP_CONFIG", ipConfig.toString());
+        if (Arrays.asList("run","desktop","test-system").contains(നടപടി) && !പരിസരം.containsKey("QEMU_AARCH64")) {
             Path പ്രോഗ്രാം_ആപ്പ്_ഡ്രോയർ = ഉറവിടം_മൂല്യം.resolve("host/qemu"), 실행기표식 = ഉറവിടം_മൂല്യം.resolve("host/.qemu-sha256");
             String ആപ്പ്_ഡ്രോയർ_ഹാഷ് = (String)സജ്ജീകരണം.get("qemu_sha256");
             if (!Files.isRegularFile(പ്രോഗ്രാം_ആപ്പ്_ഡ്രോയർ) || !Files.isRegularFile(실행기표식) || !Files.readString(실행기표식).trim().equals(ആപ്പ്_ഡ്രോയർ_ഹാഷ്)) {
                 Path ആപ്പ്_ഡ്രോയർ_ശേഖരം = ഉറവിടം_മൂല്യം.resolve("qemu-host.tar.gz"); if (!ഹാഷ്_ഫയല്(ആപ്പ്_ഡ്രോയർ_ശേഖരം).equals(ആപ്പ്_ഡ്രോയർ_ഹാഷ്)) throw new IOException("QEMU SHA-256 불일치");
                 വേർതിരിക്കുക(ആപ്പ്_ഡ്രോയർ_ശേഖരം,ഉറവിടം_മൂല്യം.resolve("host")); Files.writeString(실행기표식,ആപ്പ്_ഡ്രോയർ_ഹാഷ് + "\n");
             }
-            환경.put("QEMU_AARCH64",പ്രോഗ്രാം_ആപ്പ്_ഡ്രോയർ.toString());
+            പരിസരം.put("QEMU_AARCH64",പ്രോഗ്രാം_ആപ്പ്_ഡ്രോയർ.toString());
         }
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
         for (String പേരു് : 소유파일들) { 계산.update(പേരു്.getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(내부경로(ഉറവിടം_ശാഖി,പേരു്))); }
         계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
         String ഉറവിടം_ഹാഷ് = ഹാഷ്_ലിഖിതം(계산.digest()); Path 빌드표식 = കെര്_ണല്_മൂല്യം.resolve("build/worldos-source.sha256");
         if (നടപടി.equals("build") || !Files.isRegularFile(빌드표식) || !Files.readString(빌드표식).trim().equals(ഉറവിടം_ഹാഷ്)) {
-            호출(കെര്_ണല്_മൂല്യം,내부경로(കെര്_ണല്_മൂല്യം,(String)സജ്ജീകരണം.get("builder")),Collections.emptyList(),환경);
+            호출(കെര്_ണല്_മൂല്യം,내부경로(കെര്_ണല്_മൂല്യം,(String)സജ്ജീകരണം.get("builder")),Collections.emptyList(),പരിസരം);
             Files.writeString(빌드표식,ഉറവിടം_ഹാഷ് + "\n");
         }
         List<String> 추가인수 = new ArrayList<>(Arrays.asList(인수).subList(1,인수.length));
         if (നടപടി.equals("run") || നടപടി.equals("desktop")) {
             if (നടപടി.equals("desktop")) 추가인수.add(0,"--desktop");
-            호출(കെര്_ണല്_മൂല്യം,내부경로(കെര്_ണല്_മൂല്യം,(String)സജ്ജീകരണം.get("runner")),추가인수,환경);
-        } else if (നടപടി.equals("image")) 호출(കെര്_ണല്_മൂല്യം,내부경로(കെര്_ണല്_മൂല്യം,(String)സജ്ജീകരണം.get("image_builder")),추가인수,환경);
+            호출(കെര്_ണല്_മൂല്യം,내부경로(കെര്_ണല്_മൂല്യം,(String)സജ്ജീകരണം.get("runner")),추가인수,പരിസരം);
+        } else if (നടപടി.equals("image")) 호출(കെര്_ണല്_മൂല്യം,내부경로(കെര്_ണല്_മൂല്യം,(String)സജ്ജീകരണം.get("image_builder")),추가인수,പരിസരം);
         else if (നടപടി.equals("test-system")) {
             추가인수.add(0,പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം.toString()); 추가인수.add(0,"--edition");
-            호출(കെര്_ണല്_മൂല്യം,내부경로(കെര്_ണല്_മൂല്യം,(String)സജ്ജീകരണം.get("system_tester")),추가인수,환경);
+            호출(കെര്_ണല്_മൂല്യം,내부경로(കെര്_ണല്_മൂല്യം,(String)സജ്ജീകരണം.get("system_tester")),추가인수,പരിസരം);
         }
     }
 }

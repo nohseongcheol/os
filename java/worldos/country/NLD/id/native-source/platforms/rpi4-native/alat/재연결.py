@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배포 묶음에서 libassh/TinyCC를 교체하고 Asli 커널을 coba_lagi_VALUE 연결한다."""
+"""Distribusi 묶음에서 libassh/TinyCC를 교체하고 Asli 커널을 coba_lagi_VALUE 연결한다."""
 import argparse
 import hashlib
 import json
@@ -19,7 +19,7 @@ def Jalankan_perintah(Kata_SMS):
 def jalankan():
     parser_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     parser_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 periksa')
-    parser_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a gunakan_VALUE')
+    parser_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 Ubah·컴파일한 libassh.a gunakan_VALUE')
     parser_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 coba_lagi_VALUE 컴파일하고 커널에 탑재')
     parser_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     argumen = parser_48ee4b1b.parse_args()
@@ -50,15 +50,15 @@ def jalankan():
     if argumen.tinycc:
         if not argumen.sdk:
             parser_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = argumen.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        perkembangan = argumen.sdk.resolve()
+        산술 = sorted((perkembangan / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (perkembangan / 'usr/include/stdio.h').is_file():
             parser_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [pilihan_VALUE for pilihan_VALUE in Konfigurasi if pilihan_VALUE != '-mgeneral-regs-only']
         tujuan_VALUE = 새묶음 / '번역기.o'
         Jalankan_perintah([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', Tugas_akar / '시언어번역기', '-I', Tugas_akar / 'vendor/tinycc', '-I', Tugas_akar / 'ruang_pengguna',
-             '-I', bangun / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', Tugas_akar / '시언어번역기/번역기.c', '-o', tujuan_VALUE])
+             '-I', bangun / 'ccompiler', '-isystem', perkembangan / 'usr/include', '-c', Tugas_akar / '시언어번역기/번역기.c', '-o', tujuan_VALUE])
         Jalankan_perintah([Konektor, '--gc-sections', '-T', Tugas_akar / 'ruang_pengguna/tata_letak_penautan.ld', '-z', 'max-page-size=4096',
              '-o', bangun / 'user/cc.elf', bangun / 'user/start.o', bangun / 'user/runtime.o', tujuan_VALUE] +
              [bangun / 'ccompiler' / (Nama_2 + '.o') for Nama_2 in ('runtime_bahasa_umum_dukung', 'jalankan', '미리번역', 'kembalikan_bridge')] +

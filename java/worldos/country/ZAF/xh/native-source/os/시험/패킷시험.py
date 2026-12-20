@@ -3,7 +3,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-위치 = Path(__file__).resolve().parents[1]
+Indawo = Path(__file__).resolve().parents[1]
 with tempfile.TemporaryDirectory(prefix='jkoros-packet-test-') as 임시:
     isalathisi_ixabiso_e5561a2b = Path(임시)
     경계 = isalathisi_ixabiso_e5561a2b / '시험장치.java'
@@ -17,5 +17,5 @@ class Inethiwekhi_idrayiva {
     static int thumela(int[] iingcombolo, int ubude_ixabiso) { kutshanje_ixabiso = iingcombolo.clone(); return ubude_ixabiso; }
 }''', encoding='utf-8')
     subprocess.run(['javac', '-encoding', 'UTF-8', '-d', str(isalathisi_ixabiso_e5561a2b), str(경계),
-                    str(위치 / 'UMTHOMBO/Inethiwekhi_fumba.java'), str(위치 / '시험/패킷시험.java')], check=True)
+                    str(Indawo / 'UMTHOMBO/Inethiwekhi_fumba.java'), str(Indawo / '시험/패킷시험.java')], check=True)
     subprocess.run(['java', '-cp', str(isalathisi_ixabiso_e5561a2b), '패킷시험'], check=True, timeout=10)

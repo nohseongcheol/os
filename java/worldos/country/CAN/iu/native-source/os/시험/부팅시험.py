@@ -67,7 +67,7 @@ def 시험(종류):
 
             기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
             assert b'JAVA SELFTEST PASS' in papattivik_sanimukutaak
-            assert '자바 기계어 kernel_atuutilik 시작'.encode() in papattivik_sanimukutaak
+            assert 'Java 기계어 kernel_atuutilik 시작'.encode() in papattivik_sanimukutaak
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')
@@ -81,7 +81,7 @@ def 시험(종류):
             명령시험('alloc\n', 'sukuttia_atuutilik nalunaiqsimavik: 3')
             명령시험('free 0\n', '반환됨')
             명령시험('test\n', 'JAVA SELFTEST PASS')
-            명령시험('unknown\n', '알 수 없는 명령입니다')
+            명령시험('unknown\n', '알 ᓈᓴᐅᑦ 없는 명령입니다')
             명령시험('clear\n', 'jkoros> ')
 
             # GUI 자판과 동일한 PS/2 장치를 통해 명령을 주입한다.

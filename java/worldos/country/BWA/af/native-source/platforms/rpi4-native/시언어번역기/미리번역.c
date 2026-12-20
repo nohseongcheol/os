@@ -34,7 +34,7 @@ static int 서술자(unsigned waarde_VALUE,int*maatreël){
 }
 static void kenmerke(void){unsigned item_COUNT=절반값();for(unsigned 순번=0;순번<item_COUNT&&!잘못됨;순번++){절반값();unsigned Grootte=가득참();TAKE_VALUE(Grootte);}}
 static int 해석하기(void){
-    if(가득참()!=0xcafebabe)return -1;unsigned minderjarige_weergawe=절반값(),판번호=절반값();if(minderjarige_weergawe||판번호<45||판번호>52)return -1;
+    if(가득참()!=0xcafebabe)return -1;unsigned minderjarige_weergawe=절반값(),Weergawe=절반값();if(minderjarige_weergawe||Weergawe<45||Weergawe>52)return -1;
     konstante_poel=절반값();if(konstante_poel<1||konstante_poel>512)return -1;
     for(unsigned 순번=1;순번<konstante_poel&&!잘못됨;순번++){
         Merkers_Lys[순번]=greep_data();switch(Merkers_Lys[순번]){
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Naam){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",inskrywing_p);
     return 잘못됨?0:Teks;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

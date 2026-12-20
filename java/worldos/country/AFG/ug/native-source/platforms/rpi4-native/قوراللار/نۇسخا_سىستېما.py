@@ -35,11 +35,11 @@ def ئىجرا_قىل_2():
     خەت_نۇسخا_مەلۇمات = (كۆرسىتىش_يىلتىز / 'vendor/terminal-font.bin').read_bytes()
     if len(خەت_نۇسخا_مەلۇمات) != 65616 * 32 or hashlib.sha256(خەت_نۇسخا_مەلۇمات).hexdigest() != خەت_نۇسخا_ئۇچۇر['sha256']:
         raise SystemExit('تېرمىنال خەت_نۇسخا_قىممىتى چوڭلۇقى/SHA256 불일치')
-    چىقىرىش_جەدۋەل = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.چىقار', 'jshell_input': '셸입출력.입력', 'java_task': 'يادرو.작업', 'jfs_path_start': 'ساقلىغۇچ_ھۆججەت.يول_باشلاش',
+    چىقىرىش_جەدۋەل = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.چىقار', 'jshell_input': '셸입출력.كىرگۈز', 'java_task': 'يادرو.작업', 'jfs_path_start': 'ساقلىغۇچ_ھۆججەت.يول_باشلاش',
                'jfs_path_byte': 'ساقلىغۇچ_ھۆججەت.يول_بايت', 'jfs_open': 'ساقلىغۇچ_ھۆججەت.ئاچ',
                'jfs_read': 'ساقلىغۇچ_ھۆججەت.ئوقۇ', 'jfs_write': 'ساقلىغۇچ_ھۆججەت.ياز',
                'jfs_seek': 'ساقلىغۇچ_ھۆججەت.ئىزدەش_ئورۇنلاشتۇرۇش', 'jfs_close': 'ساقلىغۇچ_ھۆججەت.ياپ',
-               'jfs_size': 'ساقلىغۇچ_ھۆججەت.چوڭلۇقى', 'jfs_unlink': 'ساقلىغۇچ_ھۆججەت.지우기',
+               'jfs_size': 'ساقلىغۇچ_ھۆججەت.چوڭلۇقى', 'jfs_unlink': 'ساقلىغۇچ_ھۆججەت.ئۆچۈر',
                'jfs_truncate': 'ساقلىغۇچ_ھۆججەت.توپ_ئۇزۇنلۇق'}
     چىقىرىش_جەدۋەل.update({'jfs_entry_count': 'ساقلىغۇچ_ھۆججەت.파일한도', 'jfs_entry_length': 'ساقلىغۇچ_ھۆججەت.공개이름길이', 'jfs_entry_byte': 'ساقلىغۇچ_ھۆججەت.공개이름바이트', 'jfs_entry_size': 'ساقلىغۇچ_ھۆججەت.공개파일크기'})
     چىقىرىش_جەدۋەل.update({'jdraw_prepare': '화면합성.تەييارلىماق', 'jdraw_width': '화면합성.너비얻기',
@@ -58,7 +58,7 @@ def ئىجرا_قىل_2():
         if بەلگە_قىممىتى.startswith('jstream_') or بەلگە_قىممىتى.startswith('jnet_') and بەلگە_قىممىتى not in ('jnet_put', 'jnet_get'):
             چىقىرىش_جەدۋەل[بەلگە_قىممىتى.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = چىقىرىش_جەدۋەل.pop(بەلگە_قىممىتى)
     예제들 = ['public final class توپلام { public static void تەييارلىماق() {']
-    for يول in sorted((كۆرسىتىش_يىلتىز / '예제').iterdir()):
+    for يول in sorted((كۆرسىتىش_يىلتىز / 'مىسال').iterdir()):
         if يول.is_file():
             예제들.append('명령해석기.ئىستاتىك_ھۆججەت(%s, %s);' %
                 (json.dumps(يول.name), json.dumps(يول.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def ئىجرا_قىل_2():
         تۈركۈم_يول = Path(작업경로)
         ئىجرا_قىلىش_بۇيرۇق(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', تۈركۈم_يول, '-sourcepath', تۈركۈم_يول, '-d', تۈركۈم_يول] + sorted((كۆرسىتىش_يىلتىز / 'مەنبە').glob('*.java')) + [نۇسخا_يول / 'توپلام.java', نۇسخا_يول / '예제꾸러미.java'])
-        # ھۆججەت·قاپ·كۆزنەك 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # ھۆججەت·قاپ·كۆزنەك 세션·통신과 Java ئېكران 합성 배열을 모두 수용한다.
         دەلىل_رەت = ['sh', 저장소 / 'compiler/미리번역.sh', '--entry', 'يادرو.ئىجرا_قىل_2', '--heap-words', '1048576', '-o', نۇسخا_يول / 'kernel-java.c']
         for بەلگە_قىممىتى, ئۇسۇل_كىرگۈزۈش in sorted(چىقىرىش_جەدۋەل.items()):
             دەلىل_رەت += ['--export', بەلگە_قىممىتى + '=' + ئۇسۇل_كىرگۈزۈش]

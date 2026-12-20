@@ -28,8 +28,8 @@ def Pokreni():
             def pisati_Postavke(podaci):
                 Postavke_fajl.write_text(json.dumps(podaci, ensure_ascii=False) + '\n')
                 Postavke_fajl.chmod(0o600)
-            def potvrditi_Postavke(ljuska, 화면):
-                pisati_Postavke({'user': 'user', 'ssh_password': ljuska, 'vnc_password': 화면})
+            def potvrditi_Postavke(ljuska, Ekran):
+                pisati_Postavke({'user': 'user', 'ssh_password': ljuska, 'vnc_password': Ekran})
                 원본 = Postavke_fajl.read_bytes()
                 Pripremiti(시험터)
                 assert Postavke_fajl.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def Pokreni():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (Postavke_put / 'Profil.h').stat().st_mode & 0o777 == 0o600
-            for ljuska, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for ljuska, Ekran in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                potvrditi_Postavke(ljuska, 화면)
+                potvrditi_Postavke(ljuska, Ekran)
             izvještaj_VALUE['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for promijeniti_VALUE, unos_VALUE in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,9 +61,9 @@ def Pokreni():
             def Izvrši_komanda(Argumenti, LOG_red):
                 subprocess.run(list(map(str, Argumenti)), cwd=str(projicirati_koijen), stdout=LOG_red,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for Naziv, ljuska, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for Naziv, ljuska, Ekran in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + Naziv, flush=True)
-                potvrditi_Postavke(ljuska, 화면)
+                potvrditi_Postavke(ljuska, Ekran)
                 mjera = Ispis / Naziv
                 mjera.mkdir(exist_ok=True)
                 with (mjera / 'build.log').open('wb') as LOG_red:

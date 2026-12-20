@@ -59,11 +59,11 @@ class 한글조합:
                 첫소리,가운뎃소리,끝소리 = tlhaka_data,'',''
                 Histori = [('','','')]
         elif 끝소리:
-            왼쪽,오른쪽 = 끝소리가르기.get(끝소리, ('',끝소리))
-            자신.상태값 = 첫소리,가운뎃소리,왼쪽
+            La_nngele,La_go_ja = 끝소리가르기.get(끝소리, ('',끝소리))
+            자신.상태값 = 첫소리,가운뎃소리,La_nngele
             확정글 = 자신.Sengwalwa()
-            첫소리,가운뎃소리,끝소리 = 오른쪽,tlhaka_data,''
-            Histori = [('','',''),(오른쪽,'','')]
+            첫소리,가운뎃소리,끝소리 = La_go_ja,tlhaka_data,''
+            Histori = [('','',''),(La_go_ja,'','')]
         elif 가운뎃소리:
             if (가운뎃소리,tlhaka_data) in 겹가운뎃소리:
                 가운뎃소리 = 겹가운뎃소리[가운뎃소리,tlhaka_data]

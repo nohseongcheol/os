@@ -28,7 +28,7 @@ class 네이티브시험(unittest.TestCase):
             self.assertEqual(결과.returncode, 0, 결과.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(결과.returncode, 0)
-            self.assertIn('컴파일 오류'.encode(), 결과.stderr)
+            self.assertIn('컴파일 Bérlurache'.encode(), 결과.stderr)
         return 결과
 
     def 실행결과(self):
@@ -89,10 +89,10 @@ class 네이티브시험(unittest.TestCase):
     def test_정적필드와인수순서(self):
         self.자바대조('''public class 시험 {
             static int 값 = 보조.초기값();
-            static int 계산(int 가, int 나, int 다, int 라, int 마) {
+            static int cartchul(int 가, int 나, int 다, int 라, int 마) {
                 return 가 + 나 * 2 + 다 * 3 + 라 * 4 + 마 * 5;
             }
-            public static int 시작() { return 계산(1, 2, 3, 4, 값) + 보조.읽기(); }
+            public static int 시작() { return cartchul(1, 2, 3, 4, 값) + 보조.읽기(); }
         }''', {'보조': '''public class 보조 {
             static int 값 = 3;
             static int 초기값() { return ++값; }
@@ -155,7 +155,7 @@ class 네이티브시험(unittest.TestCase):
             'static long 값; public static int 시작() { return 0; }',
             'public static int 시작() { Object 값 = new Object(); return 0; }',
             'public static int 시작() { System.out.println("hello"); return 0; }',
-            'public static int 시작() { try { return 1; } catch (Exception 오류) { return 2; } }',
+            'public static int 시작() { try { return 1; } catch (Exception Bérlurache) { return 2; } }',
             'public static synchronized int 시작() { return 0; }',
             'public static int 시작() { return new byte[3].length; }',
             'static native int 외부(); public static int 시작() { return 외부(); }',

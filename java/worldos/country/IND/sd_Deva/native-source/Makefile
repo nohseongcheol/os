@@ -82,4 +82,4 @@ clean:
 	$(MAKE) -C 한국어자바 clean
 	$(MAKE) -C platforms/rpi4 clean
 	$(MAKE) -C platforms/rpi4-native clean
-	rm -rf -- build 결과
+	rm -rf -- build फलु

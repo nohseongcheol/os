@@ -14,7 +14,7 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 | `openjdk` | Java 앱 → 기존 OpenJDK를 호출하는 실행기와 `.app` | 일치하는 OS/CPU의 설치된 JVM |
 | **`openjdk-build`** | OpenJDK 전체 소스 → 공식 configure/make → JDK 이미지 | **빌드 대상 OS/CPU의 실행 규약** |
 
-OpenJDK는 Java 파일 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI 연결,
+OpenJDK는 Java Berkas 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI 연결,
 클래스 라이브러리의 C/C++ 구현, 실행기, 모듈 이미지 및 생성 도구를 함께 빌드한다.
 따라서 자체 AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
 공식 절차는 [OpenJDK 빌드 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
@@ -22,7 +22,7 @@ OpenJDK는 Java 파일 묶음만으로 이루어져 있지 않다. HotSpot VM, J
 ## 소스 빌드 명령
 
 호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ 컴파일러·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux 라이브러리 빌드에는 X11·글꼴 등의
+개발 헤더를 준비한다. Swing/AWT의 Linux Pustaka 빌드에는 X11·글꼴 등의
 개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
@@ -39,15 +39,15 @@ python3 compiler/컴파일러.py --target openjdk-build \
 주요 산출물:
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
-- `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI 라이브러리
-- `jkoros-openjdk-build.json`: 단계·명령·소스 식별 해시·성공/실패·ABI 검사
+- `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI Pustaka
+- `jkoros-openjdk-build.json`: 단계·명령·소스 식별 해시·Sukses/실패·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 로그
 
 실패하면 종료 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
 있더라도 새 빌드 성공으로 기록하지 않는다. `native_kernel_port_complete`는 false다.
 소스 빌드만으로 자체 커널 실행 시험을 통과한 것으로 처리하지 않는다.
 
-다른 CPU용 Linux JDK를 만들 때는 대상에 맞는 최신 교차 컴파일러와 **대상 libc/헤더/라이브러리**가 필요하다.
+다른 CPU용 Linux JDK를 만들 때는 대상에 맞는 최신 교차 컴파일러와 **대상 libc/헤더/Pustaka**가 필요하다.
 다음은 그러한 도구를 준비한 환경에서 사용하는 형식이다.
 
 ```sh
@@ -80,7 +80,7 @@ java·libjvm 해시가 일치하는지도 확인한 결과다.
 
 [빌드 기록](build/openjdk-port/linux-x86_64/jkoros-openjdk-build.json)의 `passed`와
 [실행 시험](build/openjdk-port/smoke/report.json)을 각각 확인한다.
-실행 시험은 새로 빌드한 java/javac로 한글 소스, long/double, UTF-8 파일,
+실행 시험은 새로 빌드한 java/javac로 한글 소스, long/double, UTF-8 Berkas,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
 `window_tested: false`인 결과는 실제 JFrame 화면 시험을 뜻하지 않는다.
 Linux에서 한 시험이 자체 커널 시험으로 바뀌는 것은 아니다.
@@ -94,7 +94,7 @@ python3 compiler/test_openjdk_image.py \
 경로만 지정해 실행할 수 없으며, 준비한 musl 환경 또는 일치하는 Linux 환경이 필요하다.
 Raspberry Pi용 ARM64 산출물이라고 표시하지 않는다.
 
-준비된 이 작업 공간에서는 다음 단축 명령으로 같은 musl 환경을 사용한다.
+준비된 이 작업 공간에서는 Sabanjure 단축 명령으로 같은 musl 환경을 사용한다.
 사용자·마운트·PID 네임스페이스를 허용하는 호스트에서 실행하며, `build`는 앞의 고정 소스/전용 환경을 재사용한다. 마운트는 새 네임스페이스 안에서만 생성되고 종료하면 사라진다. 네임스페이스를 사용할 수 없으면 `openjdk_local.py --proot build` 형식의 느린 대체 경로가 있다.
 
 ```sh
@@ -131,11 +131,11 @@ ELF 호환성 검사는 실제 커널 로더의 모든 검증을 대체하지 �
 
 | 확인한 조건 | ARM64 OpenJDK | 현재 자체 커널 |
 |---|---|---|
-| ELF | PIE/공유 라이브러리, 동적 재배치 | 고정 주소 ET_EXEC, 자체 ABI note |
+| ELF | PIE/공유 Pustaka, 동적 재배치 | 고정 주소 ET_EXEC, 자체 ABI note |
 | 실행기 | `/lib/ld-musl-aarch64.so.1` 필요 | PT_INTERP/PT_DYNAMIC/PT_TLS 거부 |
-| 네이티브 VM | pthread, mmap/mprotect, signal, dlopen 등 호출 | 일부 파일·루프백·GUI SVC와 협력식 세션 |
+| 네이티브 VM | pthread, mmap/mprotect, signal, dlopen 등 호출 | 일부 Berkas·루프백·GUI SVC와 협력식 세션 |
 | 메모리 | VM·GC·클래스·코드 캐시의 동적 주소 공간 | 사용자 영역 16 MiB, 이미지 영역 12 MiB |
-| 파일 | 큰 `lib/modules`, 공유 라이브러리 및 자료 | RAM 파일 하나당 16 KiB, 영속 저장 없음 |
+| Berkas | 큰 `lib/modules`, 공유 Pustaka 및 자료 | RAM Berkas 하나당 16 KiB, 영속 Simpen 없음 |
 | Java 클래스 | OpenJDK 25 class 버전 69 | 자체 JVM은 class 45…52 부분집합 |
 | Swing | OpenJDK AWT/Java2D/JNI·글꼴·창 시스템 | 별도로 구현한 Swing API 부분집합 |
 
@@ -143,13 +143,13 @@ ELF 호환성 검사는 실제 커널 로더의 모든 검증을 대체하지 �
 146,199,951바이트다. 커널의 현재 제한은
 [ELF 로더](../platforms/rpi4-native/기계/사용자.c),
 [주소 공간 정의](../platforms/rpi4-native/기계/사용자.h),
-[RAM 파일 구현](../platforms/rpi4-native/원문/기억파일.java),
+[RAM Berkas 구현](../platforms/rpi4-native/원문/기억파일.java),
 [사용자 ABI](../platforms/rpi4-native/USER-ABI.md)에서 확인할 수 있다.
-큰 내장 프로그램을 커널에 묶는 기존 경로는 RAM 파일 업로드 제한을 피하지만,
+큰 내장 프로그램을 커널에 묶는 기존 경로는 RAM Berkas 업로드 제한을 피하지만,
 OpenJDK에 필요한 주소 공간·스레드·동적 연결 기능까지 제공하지는 않는다.
 
 같은 AArch64 기계어라는 사실만으로 운영체제 호출·메모리·동적 연결 규약까지 맞지는 않는다.
-파일 크기 제한이나 ELF 형식 검사만 풀어도 해결되는 문제가 아니다.
+Berkas Ukuran_bèt 제한이나 ELF 형식 검사만 풀어도 해결되는 문제가 아니다.
 
 ## 자체 커널을 유지하면서 이식하는 단계
 
@@ -160,17 +160,17 @@ OpenJDK의 네이티브 VM도 운영체제 ABI를 갖춘 사용자 프로그램�
 구현하는 방식으로 가능하다. 아래는 현재 코드와 실제 의존성에 근거한 설계 방향이며,
 이미 구현되었다는 목록은 아니다.
 
-1. **운영체제 ABI와 libc 기반**: 큰 파일·주소 공간, 페이지 예약/확정/해제와 보호 변경,
-   표준 파일/시계 인터페이스, 오류 번호·C 런타임·대상 sysroot를 구현한다.
+1. **운영체제 ABI와 libc 기반**: 큰 Berkas·주소 공간, 페이지 예약/확정/해제와 보호 변경,
+   표준 Berkas/시계 인터페이스, Masalah 번호·C 런타임·대상 sysroot를 구현한다.
 2. **실제 네이티브 스레드와 동기화**: pthread에 대응하는 스케줄링·TLS·뮤텍스·조건 변수,
    원자 연산·메모리 순서·중단/깨우기, 신호/예외 문맥과 가드 페이지를 제공한다.
    현재 vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
-3. **로더와 런타임 수명**: ELF 재배치·공유 라이브러리·TLS 또는 이식에 맞는 정적 연결,
-   JVM 네이티브 기호 해결, 영속 파일 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
+3. **로더와 런타임 수명**: ELF 재배치·공유 Pustaka·TLS 또는 이식에 맞는 정적 연결,
+   JVM 네이티브 기호 해결, 영속 Berkas 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
 4. **HotSpot OS 포트**: 빌드 시스템과 `src/hotspot/os`, `os_cpu`에 자체 OS/AArch64 경계를
    구현한다. 기존 AArch64 명령 생성기는 재사용할 수 있지만 OS 종속부를 구현해야 한다.
    첫 실행 목표는 `java -Xint -version`과 작은 HelloWorld다.
-5. **클래스 라이브러리·javac**: java.base의 JNI/파일/네트워크/프로세스 연결과 모듈 적재를
+5. **클래스 Pustaka·javac**: java.base의 JNI/Berkas/네트워크/프로세스 연결과 모듈 적재를
    구현한 뒤 자체 커널 안에서 `javac Hello.java`, `java Hello`를 확인한다.
 6. **GUI와 외부 네트워크**: AWT/Java2D의 창·입력·글꼴 백엔드와 실제 NIC/TCP/IP를
    이식한다. 현재 자체 Swing 부분집합이나 루프백 API가 OpenJDK의 구현을 대신하지 않는다.

@@ -26,7 +26,7 @@ static unsigned char 송신자료[32768];
 static unsigned 송신앞자리, 송신개수;
 static uint32_t BELOPP_datagram_ANTAL, 보낸전문수, BELOPP_byte_ANTAL, 보낸바이트수, 버린전문수;
 typedef struct {
-    int Typ_område, få_port, informationsteknik_väntar, 연결됨, fil_avsluta, fel;
+    int Typ_område, få_port, informationsteknik_väntar, Ansluten, fil_avsluta, fel;
     struct tcp_pcb *kontakt_kontroll;
     struct udp_pcb *datagram_kontroll;
     unsigned framåtvänd_post, post_ANTAL;
@@ -86,13 +86,13 @@ static err_t 수신됨(void *부가인수, struct tcp_pcb *통신제어블록, s
 }
 static void 실패여부(void *부가인수, err_t fel) { socket_deltagare_3db661a2 *sträng_data = 부가인수; sträng_data->kontakt_kontroll = 0; sträng_data->fel = felnummer(fel); }
 static void 되부름목록(socket_deltagare_3db661a2 *sträng_data) { tcp_arg(sträng_data->kontakt_kontroll, sträng_data); tcp_recv(sträng_data->kontakt_kontroll, 수신됨); tcp_err(sträng_data->kontakt_kontroll, 실패여부); }
-static err_t 연결됨(void *부가인수, struct tcp_pcb *통신제어블록, err_t fel) {
-    socket_deltagare_3db661a2 *sträng_data = 부가인수; (void)통신제어블록; if (fel) sträng_data->fel = felnummer(fel); else sträng_data->연결됨 = 1; return ERR_OK;
+static err_t Ansluten(void *부가인수, struct tcp_pcb *통신제어블록, err_t fel) {
+    socket_deltagare_3db661a2 *sträng_data = 부가인수; (void)통신제어블록; if (fel) sträng_data->fel = felnummer(fel); else sträng_data->Ansluten = 1; return ERR_OK;
 }
 static err_t 연결받음(void *부가인수, struct tcp_pcb *통신제어블록, err_t fel) {
     socket_deltagare_3db661a2 *överordnad = 부가인수; if (fel) return fel;
     int filreferens = 예약하기(1); if (filreferens < 0) return ERR_MEM;
-    socket_deltagare_3db661a2 *sträng_data = &통신끝점들[filreferens]; sträng_data->kontakt_kontroll = 통신제어블록; sträng_data->연결됨 = 1; sträng_data->informationsteknik_väntar = (int)(överordnad - 통신끝점들);
+    socket_deltagare_3db661a2 *sträng_data = &통신끝점들[filreferens]; sträng_data->kontakt_kontroll = 통신제어블록; sträng_data->Ansluten = 1; sträng_data->informationsteknik_väntar = (int)(överordnad - 통신끝점들);
     sträng_data->peer_ADRESS = lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(&통신제어블록->remote_ip))); sträng_data->peer_deltagare_nummer = 통신제어블록->remote_port;
     되부름목록(sträng_data); return ERR_OK;
 }
@@ -131,12 +131,12 @@ int NET_lyssna(int filreferens) {
 int NET_ANSLUT(int filreferens, uint32_t Adress, unsigned portnummer) {
     socket_deltagare_3db661a2 *sträng_data = hämta_värde(filreferens); if (!sträng_data || sträng_data->Typ_område != 1) return -9;
     if (sträng_data->fel) return sträng_data->fel;
-    if (sträng_data->연결됨) return 0;
+    if (sträng_data->Ansluten) return 0;
     if (sträng_data->peer_deltagare_nummer) return -115;
     if (!portnummer || portnummer > 65535 || !Adress) return -22;
     ip_addr_t Internetadress; ip_addr_set_ip4_u32(&Internetadress, lwip_htonl(Adress));
     sträng_data->peer_ADRESS = Adress; sträng_data->peer_deltagare_nummer = portnummer;
-    err_t 보조항목 = tcp_connect(sträng_data->kontakt_kontroll, &Internetadress, portnummer, 연결됨); return 보조항목 ? felnummer(보조항목) : -115;
+    err_t 보조항목 = tcp_connect(sträng_data->kontakt_kontroll, &Internetadress, portnummer, Ansluten); return 보조항목 ? felnummer(보조항목) : -115;
 }
 int NET_acceptera(int filreferens) {
     socket_deltagare_3db661a2 *sträng_data = hämta_värde(filreferens); if (!sträng_data || !sträng_data->få_port) return -22;
@@ -152,7 +152,7 @@ int NET_läsa(int filreferens, void *data, unsigned objekt_ANTAL) {
 }
 int NET_skriva(int filreferens, const void *data, unsigned objekt_ANTAL) {
     socket_deltagare_3db661a2 *sträng_data = hämta_värde(filreferens); if (!sträng_data || sträng_data->Typ_område != 1) return -9;
-    if (sträng_data->fel) return sträng_data->fel; if (!sträng_data->kontakt_kontroll || !sträng_data->연결됨) return -107;
+    if (sträng_data->fel) return sträng_data->fel; if (!sträng_data->kontakt_kontroll || !sträng_data->Ansluten) return -107;
     if (!objekt_ANTAL) return 0; if (objekt_ANTAL > tcp_sndbuf(sträng_data->kontakt_kontroll)) objekt_ANTAL = tcp_sndbuf(sträng_data->kontakt_kontroll);
     if (!objekt_ANTAL) return -11; if (objekt_ANTAL > 1024) objekt_ANTAL = 1024;
     err_t 보조항목 = tcp_write(sträng_data->kontakt_kontroll, data, objekt_ANTAL, TCP_WRITE_FLAG_COPY); if (보조항목) return felnummer(보조항목);
@@ -233,7 +233,7 @@ uint32_t läsa_nätverk_status(unsigned post_värde, unsigned INDEX) {
     if (post_värde == 11) return nätverk_portnummer(INDEX);
     if (post_värde == 12) return avsluta_peka->peer_ADRESS;
     if (post_värde == 13) return avsluta_peka->peer_deltagare_nummer;
-    if (post_värde == 14) return avsluta_peka->få_port ? 1 : avsluta_peka->fil_avsluta ? 3 : avsluta_peka->fel ? 4 : avsluta_peka->연결됨 ? 2 : 0;
+    if (post_värde == 14) return avsluta_peka->få_port ? 1 : avsluta_peka->fil_avsluta ? 3 : avsluta_peka->fel ? 4 : avsluta_peka->Ansluten ? 2 : 0;
     if (post_värde == 15) return avsluta_peka->post_ANTAL;
     if (post_värde == 16) {
         const ip_addr_t *Adress = avsluta_peka->Typ_område == 1 && avsluta_peka->kontakt_kontroll ? &avsluta_peka->kontakt_kontroll->local_ip :
@@ -309,3 +309,20 @@ int läsa_svar_test(unsigned post_värde) {
     통신망살피기();
     return post_värde == 0 ? svar_status : post_värde == 1 ? (int)svarstid : post_värde == 2 ? (int)svar_SEKVENS : -22;
 }
+
+extern __typeof__(Förbereda_nätverk) network_init __attribute__((alias("Förbereda_nätverk")));
+extern __typeof__(NET_ANSLUT) net_connect __attribute__((alias("NET_ANSLUT")));
+extern __typeof__(NET_BIND) net_bind __attribute__((alias("NET_BIND")));
+extern __typeof__(NET_acceptera) net_accept __attribute__((alias("NET_acceptera")));
+extern __typeof__(NET_lyssna) net_listen __attribute__((alias("NET_lyssna")));
+extern __typeof__(NET_läsa) net_read __attribute__((alias("NET_läsa")));
+extern __typeof__(NET_peer_ADRESS) net_peer_address __attribute__((alias("NET_peer_ADRESS")));
+extern __typeof__(NET_skriva) net_write __attribute__((alias("NET_skriva")));
+extern __typeof__(Skapa_socket_deltagare) net_socket __attribute__((alias("Skapa_socket_deltagare")));
+extern __typeof__(Stäng_nätverk) net_close __attribute__((alias("Stäng_nätverk")));
+extern __typeof__(få_datagram) net_recvfrom __attribute__((alias("få_datagram")));
+extern __typeof__(nätverk_portnummer) net_port __attribute__((alias("nätverk_portnummer")));
+extern __typeof__(peer_portnummer) net_peer_port __attribute__((alias("peer_portnummer")));
+extern __typeof__(skicka_datagram) net_sendto __attribute__((alias("skicka_datagram")));
+extern __typeof__(통신망살피기) network_poll __attribute__((alias("통신망살피기")));
+extern __typeof__(통신주소재사용) net_reuse __attribute__((alias("통신주소재사용")));

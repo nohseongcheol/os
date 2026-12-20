@@ -36,7 +36,7 @@ extern int 사용자진입(uintptr_t 진입점, uintptr_t 쌓임공간, uintptr_
 extern void 사용자복귀(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t 뿌리주소[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t mouwhoumbe[4][512] __attribute__((aligned(4096)));
 static uint64_t 쪽목록[사용자쪽수] __attribute__((aligned(4096)));
 static uint8_t 권한목록[사용자쪽수];
 static int 활성, 파일목록[16], 리눅스규약;
@@ -107,16 +107,16 @@ static void 시간제한시작(void) {
 }
 void 사용자체계준비(void) {
     for (unsigned 자료덩이 = 0; 자료덩이 < 4; 자료덩이++) {
-        뿌리주소[자료덩이] = (uintptr_t)가운데[자료덩이] | 3;
+        뿌리주소[자료덩이] = (uintptr_t)mouwhoumbe[자료덩이] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t 주소 = ((uintptr_t)자료덩이 << 30) | ((uintptr_t)순번 << 21);
-            가운데[자료덩이][순번] = 주소 | 1 | 접근표시 | 사용자실행금지;
-            if (주소 >= 0xfc000000ul) 가운데[자료덩이][순번] |= 권한실행금지; // Device-nGnRnE
-            else 가운데[자료덩이][순번] |= 보통기억; // Normal, non-cacheable
+            mouwhoumbe[자료덩이][순번] = 주소 | 1 | 접근표시 | 사용자실행금지;
+            if (주소 >= 0xfc000000ul) mouwhoumbe[자료덩이][순번] |= 권한실행금지; // Device-nGnRnE
+            else mouwhoumbe[자료덩이][순번] |= 보통기억; // Normal, non-cacheable
         }
     }
     for (unsigned 둘째값 = 0; 둘째값 < 사용자쪽수 / 512; 둘째값++)
-        가운데[0][(사용자바탕 >> 21) + 둘째값] = (uintptr_t)(쪽목록 + 둘째값 * 512) | 3;
+        mouwhoumbe[0][(사용자바탕 >> 21) + 둘째값] = (uintptr_t)(쪽목록 + 둘째값 * 512) | 3;
     for (unsigned 순번 = 0; 순번 < 사용자쪽수; 순번++) 쪽목록[순번] = (사용자바탕 + 순번 * 쪽크기) | 커널쪽;
     uint64_t 기억속성저장값 = 0x4400, 주소변환제어 = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(사용자실행틀 *파일항목) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(파일항목) : 자체체계호출(파일항목);
 }
 static void 커널돌아가기(사용자실행틀 *파일항목, int 결과) {
@@ -581,3 +581,14 @@ uintptr_t 보드사용자검사(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].자료, 잘못된실행항목들[순번].크기) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(보드사용자검사) board_user_validate __attribute__((alias("보드사용자검사")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드사용자실행) board_user_run __attribute__((alias("보드사용자실행")));
+extern __typeof__(보드사용자제어) board_user_control __attribute__((alias("보드사용자제어")));
+extern __typeof__(보드사용자파일) board_user_file __attribute__((alias("보드사용자파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자예외) user_exception __attribute__((alias("사용자예외")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

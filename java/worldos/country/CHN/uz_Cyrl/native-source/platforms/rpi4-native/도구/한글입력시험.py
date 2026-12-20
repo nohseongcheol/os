@@ -34,7 +34,7 @@ class 한글입력시험(unittest.TestCase):
         자신.assertEqual(자신.글완충,'읽')
         for 예상결과 in ('일','이','ㅇ',''):
             자신.글쇠누르기(0xff08); 자신.assertEqual(자신.글완충,예상결과)
-        자신.유형('gksk'); 자신.assertEqual(자신.글완충,'하나')
+        자신.유형('gksk'); 자신.assertEqual(자신.글완충,'бир')
         자신.글쇠누르기(0xff08); 자신.assertEqual(자신.글완충,'하ㄴ')
 
     def test_전환반복확정(자신):
@@ -51,7 +51,7 @@ class 한글입력시험(unittest.TestCase):
 
     def test_붙이기유니코드(자신):
         자신.글쇠누르기(0xffc6); 자신.유형('rk')
-        자신.글쇠판항목.붙임판='붙여넣기'.encode()
+        자신.글쇠판항목.붙임판='Қўйиш'.encode()
         자신.글쇠판항목.누름값(True,0xffe3); 자신.글쇠판항목.누름값(True,0xffe1)
         자신.글쇠누르기(ord('v'))
         자신.글쇠판항목.누름값(False,0xffe1); 자신.글쇠판항목.누름값(False,0xffe3)

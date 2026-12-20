@@ -11,8 +11,8 @@ from 자바시험 import ṣàtúnṣe_iye, àlejò_fáìlì
 def ṣiṣẹ́_àṣẹ():
     결과 = {}
     orísun = (위치.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
-    for 종류 in ('elf', 'iso'):
-        maṣíìnì = àfojúunúṣe_maṣíìnì(위치 / ('build/kernel.' + 종류), 종류, Alásopọ̀_iye=False)
+    for ẹka in ('elf', 'iso'):
+        maṣíìnì = àfojúunúṣe_maṣíìnì(위치 / ('build/kernel.' + ẹka), ẹka, Alásopọ̀_iye=False)
         try:
             ṣàtúnṣe_iye(maṣíìnì, 'FileDemo.java', orísun)
             maṣíìnì.Àṣẹ('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
@@ -38,10 +38,10 @@ public class FileDemo {
             maṣíìnì.Àṣẹ('javac FileDemo.java', ['Exit: 0'])
             maṣíìnì.Àṣẹ('java FileDemo', ['FileNotFoundException', 'Exit: 1'])
             maṣíìnì.Àṣẹ('run hello recovered', ['Exit: 0'])
-            결과[종류] = maṣíìnì.àkọsílẹ̀_ìṣe_ìlà_ìbú.decode('utf-8', 'replace')
+            결과[ẹka] = maṣíìnì.àkọsílẹ̀_ìṣe_ìlà_ìbú.decode('utf-8', 'replace')
         finally:
             maṣíìnì.Ti()
-        print('PASS:', 종류, '게스트 Java Fáìlì 생성/이어쓰기/báìtì_iye/EOF/닫힘/ìkùnà_iye/OpenJDK 교차 ṣiṣẹ́_àṣẹ', flush=True)
+        print('PASS:', ẹka, '게스트 Java Fáìlì 생성/이어쓰기/báìtì_iye/EOF/닫힘/ìkùnà_iye/OpenJDK 교차 ṣiṣẹ́_àṣẹ', flush=True)
     (위치 / 'build/자바파일시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':

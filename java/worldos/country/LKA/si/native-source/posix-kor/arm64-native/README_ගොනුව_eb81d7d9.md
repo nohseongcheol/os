@@ -23,6 +23,6 @@ make -C /home/user/jkoros/platforms/rpi4-native test
 lwIP TCP/UDP와 QEMU UART SLIP 연결을 사용한다. තථ්_ය_දත්ත Pi 4 GENET 드라이버는 미지원이다.
 소켓도 තථ්_ය_දත්ත ශ්_රිතය_අගය `වසන්න_ගොනුව`로 닫는다.
 
-[사용법·구조·한계](../../platforms/rpi4-native/README.md), [පරිශීලක ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ ගොනු 예제](../../platforms/rpi4-native/පරිශීලක/파일예제.cpp), [UDP 루프백 예제](../../platforms/rpi4-native/පරිශීලක/통신예제.cpp), [기존 කර්නලය_අගය 내부 호출 시험](../../platforms/rpi4-native/시험/파일호출.cpp)을 참고한다.
+[사용법·구조·한계](../../platforms/rpi4-native/README.md), [පරිශීලක ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ ගොනු උදාහරණය](../../platforms/rpi4-native/පරිශීලක/파일예제.cpp), [UDP 루프백 උදාහරණය](../../platforms/rpi4-native/පරිශීලක/통신예제.cpp), [기존 කර්නලය_අගය 내부 호출 시험](../../platforms/rpi4-native/시험/파일호출.cpp)을 참고한다.
 
-C11/C++11의 한글 හඳුන්වනය_අගය·헤더 사용, SDK තැනුම_පද්ධතිය, ELF 업로드·ක්_රියාත්මක_කරන්න_විධානය, දෝෂය/부분 ආදාන_ප්_රතිදාන 처리는 [한글 개발 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 통신 예제](../../platforms/rpi4-native/예제/한글코딩/දහර_අගය.c)도 제공한다.
+C11/C++11의 한글 හඳුන්වනය_අගය·헤더 사용, SDK තැනුම_පද්ධතිය, ELF 업로드·ක්_රියාත්මක_කරන්න_විධානය, දෝෂය/부분 ආදාන_ප්_රතිදාන 처리는 [한글 සංවර්ධනය 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 සන්නිවේදනය උදාහරණය](../../platforms/rpi4-native/උදාහරණය/한글코딩/දහර_අගය.c)도 제공한다.

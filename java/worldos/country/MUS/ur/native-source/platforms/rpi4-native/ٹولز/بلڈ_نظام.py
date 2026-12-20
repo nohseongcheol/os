@@ -58,7 +58,7 @@ def چلائیں():
         if علامت_قدر.startswith('jstream_') or علامت_قدر.startswith('jnet_') and علامت_قدر not in ('jnet_put', 'jnet_get'):
             برآمد_کریں_جدول[علامت_قدر.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = برآمد_کریں_جدول.pop(علامت_قدر)
     예제들 = ['public final class بنڈل { public static void تیار_کریں() {']
-    for راستہ_2 in sorted((عکس_ڈالنا_روٹ / '예제').iterdir()):
+    for راستہ_2 in sorted((عکس_ڈالنا_روٹ / 'ندرشن').iterdir()):
         if راستہ_2.is_file():
             예제들.append('명령해석기.جامد_فائل(%s, %s);' %
                 (json.dumps(راستہ_2.name), json.dumps(راستہ_2.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def چلائیں():
         صنف_راہ = Path(작업경로)
         نفاذ_کریں_حکم(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', صنف_راہ, '-sourcepath', صنف_راہ, '-d', صنف_راہ] + sorted((عکس_ڈالنا_روٹ / 'ماخذ_فائل').glob('*.java')) + [بلڈ_راہ / 'بنڈل.java', بلڈ_راہ / '예제꾸러미.java'])
-        # فائل_کا_نام·شیل·ونڈو 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # فائل_کا_نام·شیل·ونڈو 세션·통신과 Java سْکْرِین 합성 배열을 모두 수용한다.
         دلائل_لڑی = ['sh', 저장소 / 'compiler/미리번역.sh', '--entry', 'کرنیل.چلائیں', '--heap-words', '1048576', '-o', بلڈ_راہ / 'kernel-java.c']
         for علامت_قدر, طریقہ_اندراج in sorted(برآمد_کریں_جدول.items()):
             دلائل_لڑی += ['--export', علامت_قدر + '=' + طریقہ_اندراج]

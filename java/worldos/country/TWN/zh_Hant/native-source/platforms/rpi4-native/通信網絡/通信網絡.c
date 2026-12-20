@@ -309,3 +309,20 @@ int 讀取響應測試(unsigned 條目值) {
     審查網路();
     return 條目值 == 0 ? 響應狀態 : 條目值 == 1 ? (int)響應時間 : 條目值 == 2 ? (int)響應序列 : -22;
 }
+
+extern __typeof__(創建通訊端端點) net_socket __attribute__((alias("創建通訊端端點")));
+extern __typeof__(審查網路) network_poll __attribute__((alias("審查網路")));
+extern __typeof__(對端埠編號) net_peer_port __attribute__((alias("對端埠編號")));
+extern __typeof__(接收數據報) net_recvfrom __attribute__((alias("接收數據報")));
+extern __typeof__(準備網路) network_init __attribute__((alias("準備網路")));
+extern __typeof__(發送數據報) net_sendto __attribute__((alias("發送數據報")));
+extern __typeof__(網路埠編號) net_port __attribute__((alias("網路埠編號")));
+extern __typeof__(網路層偵聽) net_listen __attribute__((alias("網路層偵聽")));
+extern __typeof__(網路層寫入) net_write __attribute__((alias("網路層寫入")));
+extern __typeof__(網路層對端地址) net_peer_address __attribute__((alias("網路層對端地址")));
+extern __typeof__(網路層接受) net_accept __attribute__((alias("網路層接受")));
+extern __typeof__(網路層綁定) net_bind __attribute__((alias("網路層綁定")));
+extern __typeof__(網路層讀取) net_read __attribute__((alias("網路層讀取")));
+extern __typeof__(網路層連接) net_connect __attribute__((alias("網路層連接")));
+extern __typeof__(複用通訊端地址) net_reuse __attribute__((alias("複用通訊端地址")));
+extern __typeof__(關閉網路) net_close __attribute__((alias("關閉網路")));

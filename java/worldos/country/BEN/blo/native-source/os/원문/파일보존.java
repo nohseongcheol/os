@@ -70,9 +70,9 @@ public final class 파일보존 {
             문자단말.쓰기("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         저장장치접속.사용가능 = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { 문자단말.쓰기("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int nsǝbaka = 보존본검사(0), nnyɩʊtaja = 보존본검사(1);
+        if (nsǝbaka < 0 && nnyɩʊtaja < 0) { 문자단말.쓰기("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = nsǝbaka >= nnyɩʊtaja ? 0 : 1; 세대번호 = nsǝbaka >= nnyɩʊtaja ? nsǝbaka : nnyɩʊtaja;
         if (불러오기(현재보존본) < 0) {
             문자단말.쓰기("STORE read failed; halted to preserve files\n"); 장치.정지();
         }

@@ -7,9 +7,9 @@ import Latvija.JLvaOS.작업.plānotājs;
 import Latvija.JLvaOS.failu_sistēma.izpildāms_fails_ielādētājs;
 import Latvija.JLvaOS.failu_sistēma.failu_sistēma;
 import Latvija.JLvaOS.failu_sistēma.Fails_informācija;
-import Latvija.JLvaOS.kodols.하드웨어;
-import Latvija.JLvaOS.입력.입력관리자;
-import Latvija.JLvaOS.입력.입력사건;
+import Latvija.JLvaOS.kodols.aparatūra;
+import Latvija.JLvaOS.Ievade.입력관리자;
+import Latvija.JLvaOS.Ievade.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {
@@ -22,10 +22,10 @@ public final class 체계호출 {
     private final 쪽관리자 쪽관리;
     private final plānotājs plānotājs;
     private final izpildāms_fails_ielādētājs ielādētājs = new izpildāms_fails_ielādētājs();
-    private final 하드웨어 ierīce_VALUE;
+    private final aparatūra ierīce_VALUE;
     private final 입력관리자 입력관리;
 
-    public 체계호출(failu_sistēma failu_sistēma, 쪽관리자 쪽관리, plānotājs plānotājs, 하드웨어 ierīce_VALUE, 입력관리자 입력관리) {
+    public 체계호출(failu_sistēma failu_sistēma, 쪽관리자 쪽관리, plānotājs plānotājs, aparatūra ierīce_VALUE, 입력관리자 입력관리) {
         this.failu_sistēma = failu_sistēma;
         this.쪽관리 = 쪽관리;
         this.plānotājs = plānotājs;
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return pašreizējais_Process.파일서술자().Aizvērt(서술자);
     }
 
-    public int pārvietot_amats(Process_VALUE pašreizējais_Process, int 서술자, int 거리, int Project_sakne) {
-        return pašreizējais_Process.파일서술자().pārvietot_amats(서술자, 거리, Project_sakne);
+    public int pārvietot_amats(Process_VALUE pašreizējais_Process, int 서술자, int atstatums, int Project_sakne) {
+        return pašreizējais_Process.파일서술자().pārvietot_amats(서술자, atstatums, Project_sakne);
     }
 
     public int 서술자복제(Process_VALUE pašreizējais_Process, int 서술자) {
@@ -207,14 +207,14 @@ public final class 체계호출 {
         return Izpildīt_komanda(pašreizējais_Process, izpildāms_fails, new String[0], new String[0]);
     }
 
-    public int Izpildīt_komanda(Process_VALUE pašreizējais_Process, byte[] izpildāms_fails, String[] parametrs_arg, String[] 환경) {
+    public int Izpildīt_komanda(Process_VALUE pašreizējais_Process, byte[] izpildāms_fails, String[] parametrs_arg, String[] Vide) {
         izpildāms_fails_ielādētājs.IMAGE IMAGE_VALUE;
         try {
             IMAGE_VALUE = ielādētājs.검사(izpildāms_fails);
         } catch (IllegalArgumentException Kļūda) {
             return -8;
         }
-        if (parametrs_arg == null || 환경 == null || parametrs_arg.length > 16 || 환경.length > 16) {
+        if (parametrs_arg == null || Vide == null || parametrs_arg.length > 16 || Vide.length > 16) {
             return -7;
         }
         for (izpildāms_fails_ielādētājs.sadaļa_VALUE sadaļa_VALUE : IMAGE_VALUE.구역들()) {
@@ -237,7 +237,7 @@ public final class 체계호출 {
                 쪽관리.rakstīšana_byte_VALUE(pašreizējais_Process.adrese_telpa(), sadaļa_VALUE.adrese() + INDEX, VALUE);
             }
         }
-        pašreizējais_Process.실행문맥설정(IMAGE_VALUE.Sākt_adrese(), parametrs_arg, 환경);
+        pašreizējais_Process.실행문맥설정(IMAGE_VALUE.Sākt_adrese(), parametrs_arg, Vide);
         pašreizējais_Process.파일서술자().실행시닫기();
         return 0;
     }

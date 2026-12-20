@@ -56,13 +56,13 @@ public final class inkumbulo_isistimu_yefayela {
             : "임시 Ihele 8칸, 파일당 16384바이트; 다시 시작하면 사라짐\n");
     }
 
-    static void Umlayelo(int[] 입력, int Sebenzisa, int ubude_inani, int Isenzo) {
-        while (Sebenzisa < ubude_inani && 입력[Sebenzisa] == ' ') Sebenzisa++;
+    static void Umlayelo(int[] Umfakela, int Sebenzisa, int ubude_inani, int Isenzo) {
+        while (Sebenzisa < ubude_inani && Umfakela[Sebenzisa] == ' ') Sebenzisa++;
         int 끝 = ubude_inani;
-        while (끝 > Sebenzisa && 입력[끝 - 1] == ' ') 끝--;
+        while (끝 > Sebenzisa && Umfakela[끝 - 1] == ' ') 끝--;
         int 수 = 끝 - Sebenzisa;
         if (수 < 1 || 수 > 63) { 문자단말.Bhala("올바르지 않은 Ihele Igama\n"); return; }
-        for (int isikhala_okufakwayo = 0; isikhala_okufakwayo < 64; isikhala_okufakwayo++) Igama[isikhala_okufakwayo] = isikhala_okufakwayo < 수 ? 입력[Sebenzisa + isikhala_okufakwayo] : 0;
+        for (int isikhala_okufakwayo = 0; isikhala_okufakwayo < 64; isikhala_okufakwayo++) Igama[isikhala_okufakwayo] = isikhala_okufakwayo < 수 ? Umfakela[Sebenzisa + isikhala_okufakwayo] : 0;
         int thola_inkomba = thola_okufakwayo(Igama, 수);
         if (thola_inkomba == -22) { 문자단말.Bhala("올바르지 않은 Ihele Igama\n"); return; }
         if (Isenzo == 0) {
@@ -76,16 +76,16 @@ public final class inkumbulo_isistimu_yefayela {
         } else { 이름들[thola_inkomba * 64] = 0; linganisa_Uhlu[thola_inkomba] = 0; 문자단말.Bhala("파일을 지웠습니다\n"); }
     }
 
-    static boolean 정확(int[] 입력, int ubude_inani, String 문구) {
+    static boolean 정확(int[] Umfakela, int ubude_inani, String 문구) {
         if (ubude_inani != 문구.length()) return false;
-        for (int isikhala_okufakwayo = 0; isikhala_okufakwayo < ubude_inani; isikhala_okufakwayo++) if (입력[isikhala_okufakwayo] != 문구.charAt(isikhala_okufakwayo)) return false;
+        for (int isikhala_okufakwayo = 0; isikhala_okufakwayo < ubude_inani; isikhala_okufakwayo++) if (Umfakela[isikhala_okufakwayo] != 문구.charAt(isikhala_okufakwayo)) return false;
         return true;
     }
 
-    static void 편집줄(int[] 입력, int ubude_inani, boolean umugqa_ukukapaka) {
-        if (정확(입력, ubude_inani, ".cancel")) {
+    static void 편집줄(int[] Umfakela, int ubude_inani, boolean umugqa_ukukapaka) {
+        if (정확(Umfakela, ubude_inani, ".cancel")) {
             편집중 = false; 문자단말.Bhala("취소했습니다. 원래 파일은 그대로입니다\n");
-        } else if (정확(입력, ubude_inani, ".save")) {
+        } else if (정확(Umfakela, ubude_inani, ".save")) {
             편집중 = false;
             if (ukukapaka_inani) { 문자단말.Bhala("입력이 너무 깁니다. 원래 파일은 그대로입니다\n"); return; }
             int 수 = 0;
@@ -95,19 +95,19 @@ public final class inkumbulo_isistimu_yefayela {
             문자단말.수쓰기(결과); 문자단말.문자(10);
         } else if (umugqa_ukukapaka || ubude_inani + 1 > 최대크기 - hlela_linganisa) ukukapaka_inani = true;
         else {
-            for (int 수 = 0; 수 < ubude_inani; 수++) hlela_inani[hlela_linganisa++] = 입력[수];
+            for (int 수 = 0; 수 < ubude_inani; 수++) hlela_inani[hlela_linganisa++] = Umfakela[수];
             hlela_inani[hlela_linganisa++] = 10;
         }
     }
 
-    static void 예제(String Ihele, String Okuqukethwe_inani) {
+    static void umzekelo(String Ihele, String Okuqukethwe_inani) {
         for (int 수 = 0; 수 < 64; 수++) Igama[수] = 수 < Ihele.length() ? Ihele.charAt(수) : 0;
         for (int 수 = 0; 수 < Okuqukethwe_inani.length(); 수++) hlela_inani[수] = Okuqukethwe_inani.charAt(수);
         Store_inani(Igama, Ihele.length(), hlela_inani, Okuqukethwe_inani.length());
     }
 
     static void Hlela() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        umzekelo("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int iqoqo_inani = idivayisi_inani.자바파일묶음(), Ubungako = idivayisi_inani.자바파일묶음크기();
         if (Ubungako < 8 || 실행관리.수(iqoqo_inani) != 0x464a4b4a) { 문자단말.Bhala("올바르지 않은 Java Ihele iqoqo_inani\n"); return; }
         int 개수 = 실행관리.수(iqoqo_inani + 4);
@@ -116,11 +116,11 @@ public final class inkumbulo_isistimu_yefayela {
             int okufakwayo_inani = iqoqo_inani + 8 + 수 * 72, ubude_inani = 0;
             for (int isikhala_okufakwayo = 0; isikhala_okufakwayo < 64; isikhala_okufakwayo++) Igama[isikhala_okufakwayo] = idivayisi_inani.기억읽기(okufakwayo_inani + isikhala_okufakwayo);
             while (ubude_inani < 64 && Igama[ubude_inani] != 0) ubude_inani++;
-            int 위치 = 실행관리.수(okufakwayo_inani + 64), ifayela_linganisa = 실행관리.수(okufakwayo_inani + 68);
-            if (!hlola_igama(Igama, ubude_inani) || ifayela_linganisa < 0 || ifayela_linganisa > 최대크기 || 위치 < 8 + 개수 * 72 || 위치 > Ubungako - ifayela_linganisa) {
+            int Isimo = 실행관리.수(okufakwayo_inani + 64), ifayela_linganisa = 실행관리.수(okufakwayo_inani + 68);
+            if (!hlola_igama(Igama, ubude_inani) || ifayela_linganisa < 0 || ifayela_linganisa > 최대크기 || Isimo < 8 + 개수 * 72 || Isimo > Ubungako - ifayela_linganisa) {
                 문자단말.Bhala("올바르지 않은 Java Ihele okufakwayo_inani\n"); return;
             }
-            for (int isikhala_okufakwayo = 0; isikhala_okufakwayo < ifayela_linganisa; isikhala_okufakwayo++) hlela_inani[isikhala_okufakwayo] = idivayisi_inani.기억읽기(iqoqo_inani + 위치 + isikhala_okufakwayo);
+            for (int isikhala_okufakwayo = 0; isikhala_okufakwayo < ifayela_linganisa; isikhala_okufakwayo++) hlela_inani[isikhala_okufakwayo] = idivayisi_inani.기억읽기(iqoqo_inani + Isimo + isikhala_okufakwayo);
             if (Store_inani(Igama, ubude_inani, hlela_inani, ifayela_linganisa) < 0) { 문자단말.Bhala("Java 파일을 가져오지 못했습니다\n"); return; }
         }
     }

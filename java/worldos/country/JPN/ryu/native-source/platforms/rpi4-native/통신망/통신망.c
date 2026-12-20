@@ -209,7 +209,7 @@ void 통신망살피기(void) {
     살피는중 = 0;
 }
 
-/* 설정·조회는 lwIP의 실제 인터페이스와 끝점 표를 사용한다. */
+/* 設定·조회는 lwIP의 실제 인터페이스와 끝점 표를 사용한다. */
 uint32_t 망상태읽기(unsigned 항목, unsigned 번호) {
     if(항목==20)return 유선사용;
     if(항목==21)return 준비됨&&netif_is_link_up(&연결장치);
@@ -309,3 +309,20 @@ int 응답시험읽기(unsigned 항목) {
     통신망살피기();
     return 항목 == 0 ? 응답상태 : 항목 == 1 ? (int)응답시간 : 항목 == 2 ? (int)응답차례 : -22;
 }
+
+extern __typeof__(망연결받기) net_accept __attribute__((alias("망연결받기")));
+extern __typeof__(망연결하기) net_connect __attribute__((alias("망연결하기")));
+extern __typeof__(망주소묶기) net_bind __attribute__((alias("망주소묶기")));
+extern __typeof__(상대접속번호) net_peer_port __attribute__((alias("상대접속번호")));
+extern __typeof__(상대통신주소) net_peer_address __attribute__((alias("상대통신주소")));
+extern __typeof__(연결기다리기) net_listen __attribute__((alias("연결기다리기")));
+extern __typeof__(전문받기) net_recvfrom __attribute__((alias("전문받기")));
+extern __typeof__(전문보내기) net_sendto __attribute__((alias("전문보내기")));
+extern __typeof__(통신끝점만들기) net_socket __attribute__((alias("통신끝점만들기")));
+extern __typeof__(통신닫기) net_close __attribute__((alias("통신닫기")));
+extern __typeof__(통신망살피기) network_poll __attribute__((alias("통신망살피기")));
+extern __typeof__(통신망준비) network_init __attribute__((alias("통신망준비")));
+extern __typeof__(통신쓰기) net_write __attribute__((alias("통신쓰기")));
+extern __typeof__(통신읽기) net_read __attribute__((alias("통신읽기")));
+extern __typeof__(통신접속번호) net_port __attribute__((alias("통신접속번호")));
+extern __typeof__(통신주소재사용) net_reuse __attribute__((alias("통신주소재사용")));

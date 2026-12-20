@@ -8,22 +8,22 @@ import java.util.List;
 /** ELF32 little-endian Udfør_kommando 파일의 머리부와 적재 구역을 검증한다. */
 public final class eksekverbar_fil_indlæsningsfunktion {
     public static final class sektion_VÆRDI {
-        private final int 종류;
+        private final int art;
         private final int flag_VÆRDI;
         private final int mail;
         private final int fil_placere;
         private final int Størrelse;
 
-        sektion_VÆRDI(int 종류, int flag_VÆRDI, int mail, int fil_placere, int Størrelse) {
-            this.종류 = 종류;
+        sektion_VÆRDI(int art, int flag_VÆRDI, int mail, int fil_placere, int Størrelse) {
+            this.art = art;
             this.flag_VÆRDI = flag_VÆRDI;
             this.mail = mail;
             this.fil_placere = fil_placere;
             this.Størrelse = Størrelse;
         }
 
-        public int 종류() {
-            return 종류;
+        public int art() {
+            return art;
         }
 
         public int flag_VÆRDI() {
@@ -80,15 +80,15 @@ public final class eksekverbar_fil_indlæsningsfunktion {
         List<sektion_VÆRDI> 구역들 = new ArrayList<sektion_VÆRDI>();
         for (int INDEKS = 0; INDEKS < sektion_TÆL; INDEKS++) {
             int Placering = sektion_tabel_placere + INDEKS * sektion_post_tilpasse_størrelse;
-            int 종류 = opdele_tekst_heltal(data, Placering + 4);
+            int art = opdele_tekst_heltal(data, Placering + 4);
             int flag_VÆRDI = opdele_tekst_heltal(data, Placering + 8);
             int mail = opdele_tekst_heltal(data, Placering + 12);
             int fil_placere = opdele_tekst_heltal(data, Placering + 16);
             int Størrelse = opdele_tekst_heltal(data, Placering + 20);
-            if (Størrelse < 0 || (종류 != 8 && ((long) fil_placere + Størrelse > data.length || fil_placere < 0))) {
+            if (Størrelse < 0 || (art != 8 && ((long) fil_placere + Størrelse > data.length || fil_placere < 0))) {
                 throw new IllegalArgumentException("ELF sektion_VÆRDI data 범위가 올바르지 않습니다.");
             }
-            구역들.add(new sektion_VÆRDI(종류, flag_VÆRDI, mail, fil_placere, Størrelse));
+            구역들.add(new sektion_VÆRDI(art, flag_VÆRDI, mail, fil_placere, Størrelse));
         }
         return new Image(START_mail, 구역들);
     }

@@ -78,7 +78,7 @@ rt_test_exit:
     outl %eax, %dx
     ret
 
-# 복구 가능한 Java 예외 대신 오류 번호를 직렬 단말로 알리고 중단한다.
+# 복구 가능한 Java 예외 대신 Agul 번호를 직렬 단말로 알리고 중단한다.
 .globl rt_panic
 rt_panic:
     movl %eax, %ebp

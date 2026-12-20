@@ -55,5 +55,754 @@
     "verified_lexeme_history": null,
     "whole_roles": 1476,
     "pending_roles": 2159
+  },
+  "residual_names": {
+    "global_roles": {
+      "가운데": "orta",
+      "개발": "inkişaf",
+      "거리": "ara",
+      "까닭": "səbəb",
+      "너비": "eni",
+      "넷째": "dördüncü",
+      "높이": "ucalıq",
+      "다섯째": "beşinci",
+      "둘": "iki",
+      "둘째": "ikinci",
+      "밀리초": "millisaniyə",
+      "사각형": "düzbucaq",
+      "색": "rəng",
+      "설명": "İzah",
+      "성공": "uğur",
+      "셋째": "üçüncü",
+      "왼쪽": "sol",
+      "입력": "giriş",
+      "접두": "Prefiks",
+      "차이": "fərq",
+      "첫째": "birinci",
+      "초": "saniyə",
+      "출력": "çıxış",
+      "하나": "bir",
+      "하드웨어": "aparat_təminatı",
+      "한쌍": "cüt",
+      "화면": "ekran",
+      "간격": "Boşluq",
+      "계산": "haqq_hesab",
+      "나누기": "qalın_bölmə_işarəsi",
+      "나라": "ölkə",
+      "더하기": "qalın_üstəgəl_işarəsi",
+      "뜻": "anlam",
+      "방향": "istiqamət",
+      "빼기": "qalın_çıxma_işarəsi",
+      "속도": "sürət",
+      "수량": "kəmiyyət",
+      "예제": "illüstrasiya",
+      "종류": "tip",
+      "환경": "mühit",
+      "후보": "namizəd",
+      "나눗셈": "bölmə",
+      "새라이브러리": "Yeni_Kitabxana",
+      "자바": "Java",
+      "test_낱말": "test_kəlmə",
+      "test_언어": "test_Dil"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "orta",
+      "wikt/middle",
+      {
+        "entry_language": "Azerbaijani",
+        "form": "*ortu",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "간격": [
+      "Boşluq",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "개발": [
+      "inkişaf",
+      "wikt/development",
+      {
+        "entry_language_code": "az",
+        "form": "انكشاف",
+        "language": "ota",
+        "relation": "borrowed"
+      }
+    ],
+    "거리": [
+      "ara",
+      "wikt/distance",
+      {
+        "entry_language_code": "az",
+        "form": "آرا",
+        "language": "trk-oat",
+        "relation": "inherited"
+      }
+    ],
+    "계산": [
+      "haqq-hesab",
+      "wikt-native/Azerbaijani"
+    ],
+    "글쇠판": [
+      "klaviatura",
+      "cldr/keyboard",
+      {
+        "entry_language_code": "az",
+        "form": "клавиату́ра",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "기계": [
+      "maşın",
+      "wikt/machine",
+      {
+        "entry_language": "Azerbaijani",
+        "form": "machine",
+        "language": "fr",
+        "relation": "derived"
+      }
+    ],
+    "기호": [
+      "simvol",
+      "wikt/symbol",
+      {
+        "entry_language": "Azerbaijani",
+        "form": "си́мвол",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "까닭": [
+      "səbəb",
+      "wikt/cause",
+      {
+        "entry_language": "Azerbaijani",
+        "form": "سَبَب",
+        "language": "ar",
+        "relation": "derived"
+      }
+    ],
+    "나누기": [
+      "qalın bölmə işarəsi",
+      "cldr/annotation-➗"
+    ],
+    "나눗셈": [
+      "bölmə",
+      "wikt-fr/40102092/2"
+    ],
+    "나라": [
+      "ölkə",
+      "wikt-native/Azerbaijani",
+      {
+        "entry_language": "Azerbaijani",
+        "form": "*ül-",
+        "language": "trk-pro",
+        "relation": "derived"
+      }
+    ],
+    "너비": [
+      "eni",
+      "wd/P2049"
+    ],
+    "넷째": [
+      "dördüncü",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "ucalıq",
+      "wikt/height"
+    ],
+    "다섯째": [
+      "beşinci",
+      "wikt/fifth"
+    ],
+    "닫기": [
+      "Bağla",
+      "ui/nautilus/7034d1f8cb1ea033"
+    ],
+    "더하기": [
+      "qalın üstəgəl işarəsi",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "Alətlər",
+      "mw/toolbox"
+    ],
+    "동작": [
+      "Gedişat",
+      "ui/gtk/31c4e9becb1436f8"
+    ],
+    "둘": [
+      "iki",
+      "wikt/two",
+      {
+        "entry_language": "Azerbaijani",
+        "form": "*ẹk(k)i",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "ikinci",
+      "wikt/second",
+      {
+        "entry_language": "Azerbaijani",
+        "form": "*ẹk(k)inč",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "뜻": [
+      "anlam",
+      "wikt-native/Azerbaijani",
+      {
+        "entry_language": "Azerbaijani",
+        "form": "anlam",
+        "language": "tr",
+        "relation": "borrowed"
+      }
+    ],
+    "밀리초": [
+      "millisaniyə",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "istiqamət",
+      "wikt-native/Azerbaijani",
+      {
+        "entry_language": "Azerbaijani",
+        "form": "اِسْتِقَامَة",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "빼기": [
+      "qalın çıxma işarəsi",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "düzbucaq",
+      "wikt/rectangle"
+    ],
+    "새라이브러리": [
+      "Yeni Kitabxana",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "색": [
+      "rəng",
+      "wd/Q1075",
+      {
+        "entry_language": "Azerbaijani",
+        "form": "رَنگ",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "선택사항": [
+      "Seçimlər",
+      "ui/libreoffice/29c4cb07d8bf5f46"
+    ],
+    "설명": [
+      "İzah",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "uğur",
+      "wikt/success",
+      {
+        "entry_language": "Azerbaijani",
+        "form": "*ugur",
+        "language": "trk-cmn-pro",
+        "relation": "inherited"
+      }
+    ],
+    "셋째": [
+      "üçüncü",
+      "wikt/third"
+    ],
+    "속도": [
+      "sürət",
+      "wikt-native/Azerbaijani",
+      {
+        "entry_language": "Azerbaijani",
+        "form": "سُرْعَة",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "수량": [
+      "kəmiyyət",
+      "wikt-native/Azerbaijani",
+      {
+        "entry_language": "Azerbaijani",
+        "form": "كَمِّيَّة",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "언어": [
+      "Dil",
+      "mw/pagelang-language"
+    ],
+    "연결": [
+      "Bağlan",
+      "ui/nautilus/bfdc4be015b68425"
+    ],
+    "열기": [
+      "Aç",
+      "ui/nautilus/d704d29068fbb8ba"
+    ],
+    "예제": [
+      "illüstrasiya",
+      "wikt-native/Azerbaijani",
+      {
+        "entry_language": "Azerbaijani",
+        "form": "иллюстра́ция",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "오류": [
+      "XƏTA",
+      "ui/libreoffice/cce04cf6088bf145"
+    ],
+    "왼쪽": [
+      "sol",
+      "wikt/left",
+      {
+        "entry_language_code": "az",
+        "form": "*sōl",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "입력": [
+      "giriş",
+      "wikt/input"
+    ],
+    "자료": [
+      "verilənlər",
+      "wikt/data"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "Prefiks",
+      "mw/interwiki-prefix-label"
+    ],
+    "조건": [
+      "şərt",
+      "wikt-native/Azerbaijani",
+      {
+        "entry_language": "Azerbaijani",
+        "form": "شَرْط",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "종류": [
+      "tip",
+      "wikt-native/Azerbaijani",
+      {
+        "entry_language": "Azerbaijani",
+        "form": "тип",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "중지": [
+      "Dayan",
+      "ui/nautilus/4efdc7308a32ade8"
+    ],
+    "차이": [
+      "fərq",
+      "wikt/difference",
+      {
+        "entry_language_code": "az",
+        "form": "فَرْق",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "첫째": [
+      "birinci",
+      "wikt/first",
+      {
+        "entry_language": "Azerbaijani",
+        "form": "*bīrinč",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "saniyə",
+      "cldr/duration-second",
+      {
+        "entry_language": "Azerbaijani",
+        "form": "ثَانِيَة",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "출력": [
+      "çıxış",
+      "wikt/output"
+    ],
+    "하나": [
+      "bir",
+      "wikt/one",
+      {
+        "entry_language": "Azerbaijani",
+        "form": "بر",
+        "language": "trk-oat",
+        "relation": "inherited"
+      }
+    ],
+    "하드웨어": [
+      "aparat təminatı",
+      "wikt/hardware"
+    ],
+    "한쌍": [
+      "cüt",
+      "wikt/pair",
+      {
+        "entry_language_code": "az",
+        "form": "جفت",
+        "language": "fa",
+        "relation": "borrowed"
+      }
+    ],
+    "화면": [
+      "ekran",
+      "wikt/screen"
+    ],
+    "화소": [
+      "piksel",
+      "cldr/graphics-pixel"
+    ],
+    "환경": [
+      "mühit",
+      "wikt-native/Azerbaijani",
+      {
+        "entry_language": "Azerbaijani",
+        "form": "مُحِيط",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "후보": [
+      "namizəd",
+      "wikt-native/Azerbaijani",
+      {
+        "entry_language": "Azerbaijani",
+        "form": "نامزد",
+        "language": "fa",
+        "relation": "borrowed"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "wikt-native/Azerbaijani/haqq-hesab": {
+      "url": "https://en.wiktionary.org/wiki/haqq-hesab#Azerbaijani",
+      "language": "az_Latn"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "wikt/symbol": {
+      "url": "https://en.wiktionary.org/wiki/symbol#English"
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "wikt-fr/40102092/2": {
+      "entry": "division",
+      "role": "나눗셈",
+      "translation_section": 2,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40102092"
+    },
+    "wikt-native/Azerbaijani/ölkə": {
+      "url": "https://en.wiktionary.org/wiki/%C3%B6lk%C9%99#Azerbaijani",
+      "language": "az_Latn"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt/height": {
+      "url": "https://en.wiktionary.org/wiki/height#English"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/7034d1f8cb1ea033": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기(_C)",
+      "msgid": "_Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "ui/gtk/31c4e9becb1436f8": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "동작",
+      "msgid": "Action",
+      "roles": [
+        "동작"
+      ]
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "wikt-native/Azerbaijani/anlam": {
+      "url": "https://en.wiktionary.org/wiki/anlam#Azerbaijani",
+      "language": "az_Latn"
+    },
+    "wikt-native/Azerbaijani/istiqamət": {
+      "url": "https://en.wiktionary.org/wiki/istiqam%C9%99t#Azerbaijani",
+      "language": "az_Latn"
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/libreoffice/29c4cb07d8bf5f46": {
+      "component": "sfx2",
+      "context": "STR_GID_OPTIONS",
+      "korean": "선택사항",
+      "msgid": "Options",
+      "roles": [
+        "선택사항"
+      ]
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt-native/Azerbaijani/sürət": {
+      "url": "https://en.wiktionary.org/wiki/s%C3%BCr%C9%99t#Azerbaijani",
+      "language": "az_Latn"
+    },
+    "wikt-native/Azerbaijani/kəmiyyət": {
+      "url": "https://en.wiktionary.org/wiki/k%C9%99miyy%C9%99t#Azerbaijani",
+      "language": "az_Latn"
+    },
+    "ui/nautilus/bfdc4be015b68425": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_C)",
+      "msgid": "_Connect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/nautilus/d704d29068fbb8ba": {
+      "component": "po",
+      "context": "",
+      "korean": "열기",
+      "msgid": "Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt-native/Azerbaijani/illüstrasiya": {
+      "url": "https://en.wiktionary.org/wiki/ill%C3%BCstrasiya#Azerbaijani",
+      "language": "az_Latn"
+    },
+    "ui/libreoffice/cce04cf6088bf145": {
+      "component": "desktop",
+      "context": "RID_STR_UNOPKG_ERROR",
+      "korean": "오류: ",
+      "msgid": "ERROR: ",
+      "roles": [
+        "오류"
+      ]
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt/input": {
+      "url": "https://en.wiktionary.org/wiki/input#English"
+    },
+    "wikt/data": {
+      "url": "https://en.wiktionary.org/wiki/data#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Azerbaijani/şərt": {
+      "url": "https://en.wiktionary.org/wiki/%C5%9F%C9%99rt#Azerbaijani",
+      "language": "az_Latn"
+    },
+    "wikt-native/Azerbaijani/tip": {
+      "url": "https://en.wiktionary.org/wiki/tip#Azerbaijani",
+      "language": "az_Latn"
+    },
+    "ui/nautilus/4efdc7308a32ade8": {
+      "component": "po",
+      "context": "",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "wikt/difference": {
+      "url": "https://en.wiktionary.org/wiki/difference#English"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wikt/output": {
+      "url": "https://en.wiktionary.org/wiki/output#English"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/hardware": {
+      "url": "https://en.wiktionary.org/wiki/hardware#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "wikt/screen": {
+      "url": "https://en.wiktionary.org/wiki/screen#English"
+    },
+    "wikt-native/Azerbaijani/mühit": {
+      "url": "https://en.wiktionary.org/wiki/m%C3%BChit#Azerbaijani",
+      "language": "az_Latn"
+    },
+    "wikt-native/Azerbaijani/namizəd": {
+      "url": "https://en.wiktionary.org/wiki/namiz%C9%99d#Azerbaijani",
+      "language": "az_Latn"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_kəlmə",
+      "subject_role": "단어",
+      "attestation": [
+        "kəlmə",
+        "wikt-native/Azerbaijani",
+        {
+          "entry_language": "Azerbaijani",
+          "form": "كَلِمَة",
+          "language": "ar",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "wikt-native/Azerbaijani/kəlmə": {
+          "url": "https://en.wiktionary.org/wiki/k%C9%99lm%C9%99#Azerbaijani",
+          "language": "az_Latn"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Dil",
+      "subject_role": "언어",
+      "attestation": [
+        "Dil",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

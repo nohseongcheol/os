@@ -3,19 +3,19 @@
 public final class 명령해석기 {
     static int[] Mola = new int[4096], papetlana_Boleng = new int[4096], 시작점 = new int[32], boleele_Boleng = new int[32];
     static int[] 편집내용 = new int[16384], Tseleganya_leina = new int[63];
-    static int 토큰수, Tseleganya_leina_boleele, 결과;
+    static int 토큰수, Tseleganya_leina_boleele, botso;
     static boolean 앞줄;
     static void 원바이트(int Boleng) { 보드.직렬쓰기(Boleng); }
     static int 줄읽기() { return Mola_Setseleganyi.읽기(); }
-    static boolean 나누기(int lekanya) {
-        int 위치 = 0, 끝 = 0; 토큰수 = 0;
-        while (위치 < lekanya) {
-            while (위치 < lekanya && (Mola[위치] == 32 || Mola[위치] == 9)) 위치++;
-            if (위치 == lekanya) break;
+    static boolean letshwao_la_arola_le_le_boima(int lekanya) {
+        int felo = 0, 끝 = 0; 토큰수 = 0;
+        while (felo < lekanya) {
+            while (felo < lekanya && (Mola[felo] == 32 || Mola[felo] == 9)) felo++;
+            if (felo == lekanya) break;
             if (토큰수 == 16) { 단말.kwala("Taelo go_lokolola_Boleng: 인수가 너무 많습니다\n"); return false; }
             시작점[토큰수] = 끝; int 인용 = 0;
-            while (위치 < lekanya) {
-                int Boleng = Mola[위치++];
+            while (felo < lekanya) {
+                int Boleng = Mola[felo++];
                 if (인용 == 0 && (Boleng == 32 || Boleng == 9)) break;
                 if (Boleng == 인용) { 인용 = 0; continue; }
                 if (인용 == 0 && (Boleng == 39 || Boleng == 34)) { 인용 = Boleng; continue; }
@@ -42,33 +42,33 @@ public final class 명령해석기 {
     }
     static int tsela(int tshupane) {
         if (tshupane >= 토큰수) return -22;
-        int 결과 = memori_Difaele.tsela_simolola(boleele_Boleng[tshupane]); if (결과 < 0) return 결과;
+        int botso = memori_Difaele.tsela_simolola(boleele_Boleng[tshupane]); if (botso < 0) return botso;
         for (int lupu_tshupane = 0; lupu_tshupane < boleele_Boleng[tshupane]; lupu_tshupane++) {
-            결과 = memori_Difaele.tsela_baete(lupu_tshupane, papetlana_Boleng[시작점[tshupane] + lupu_tshupane]); if (결과 < 0) return 결과;
+            botso = memori_Difaele.tsela_baete(lupu_tshupane, papetlana_Boleng[시작점[tshupane] + lupu_tshupane]); if (botso < 0) return botso;
         }
         return 0;
     }
-    static void phoso(int tshupane) { 결과 = 1; 단말.kwala("phoso "); 단말.수(tshupane); 단말.문자(10); }
+    static void phoso(int tshupane) { botso = 1; 단말.kwala("phoso "); 단말.수(tshupane); 단말.문자(10); }
     static void Tebego_Boleng() {
         if (토큰수 != 2) { 단말.kwala("사용법: cat faele\n"); return; }
-        int 결과 = tsela(1); if (결과 < 0) { phoso(결과); return; }
+        int botso = tsela(1); if (botso < 0) { phoso(botso); return; }
         int faele = memori_Difaele.bula(0); if (faele < 0) { phoso(faele); return; }
         while (true) { int Boleng = memori_Difaele.읽기(faele); if (Boleng == 256) break; if (Boleng < 0) { phoso(Boleng); break; } 원바이트(Boleng); }
         memori_Difaele.tswala(faele); 단말.문자(10);
     }
     static void Tseleganya_Boleng() {
         if (토큰수 != 2) { 단말.kwala("사용법: edit faele\n"); return; }
-        int 결과 = tsela(1); if (결과 < 0) { phoso(결과); return; }
+        int botso = tsela(1); if (botso < 0) { phoso(botso); return; }
         Tseleganya_leina_boleele = boleele_Boleng[1];
         for (int lupu_tshupane = 0; lupu_tshupane < Tseleganya_leina_boleele; lupu_tshupane++) Tseleganya_leina[lupu_tshupane] = papetlana_Boleng[시작점[1] + lupu_tshupane];
-        단말.kwala("EDIT: faele 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
+        단말.kwala("EDIT: faele 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(Bogolo 16384바이트)\n");
         int lekanya = 0;
         while (true) {
-            단말.kwala("edit> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.kwala("EDIT CANCELLED\n"); return; }
-            if (입력 == 1 && Mola[0] == '.') break;
-            if (입력 + 1 > 편집내용.length - lekanya) { 단말.kwala("EDIT CANCELLED: file too large\n"); return; }
-            for (int lupu_tshupane = 0; lupu_tshupane < 입력; lupu_tshupane++) 편집내용[lekanya++] = Mola[lupu_tshupane];
+            단말.kwala("edit> "); int Tsenya = 줄읽기();
+            if (Tsenya < 0) { 단말.kwala("EDIT CANCELLED\n"); return; }
+            if (Tsenya == 1 && Mola[0] == '.') break;
+            if (Tsenya + 1 > 편집내용.length - lekanya) { 단말.kwala("EDIT CANCELLED: file too large\n"); return; }
+            for (int lupu_tshupane = 0; lupu_tshupane < Tsenya; lupu_tshupane++) 편집내용[lekanya++] = Mola[lupu_tshupane];
             편집내용[lekanya++] = 10;
         }
         memori_Difaele.tsela_simolola(Tseleganya_leina_boleele);
@@ -85,7 +85,7 @@ public final class 명령해석기 {
     }
     static void 이진입출력(boolean 넣기) {
         if (토큰수 != 2) { 단말.kwala("사용법: load faele | hex faele\n"); return; }
-        int 결과 = tsela(1); if (결과 < 0) { phoso(결과); return; }
+        int botso = tsela(1); if (botso < 0) { phoso(botso); return; }
         if (!넣기) {
             int faele = memori_Difaele.bula(0); if (faele < 0) { phoso(faele); return; }
             단말.kwala("HEX BEGIN "); 단말.수(memori_Difaele.lekanya(faele)); 단말.문자(10);
@@ -103,11 +103,11 @@ public final class 명령해석기 {
         단말.kwala("LOAD: 두 자리씩 십육진수를 입력하세요. .은 보존, Ctrl-C는 취소합니다\n");
         int lekanya = 0;
         while (true) {
-            단말.kwala("hex> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.kwala("LOAD CANCELLED\n"); return; }
-            if (입력 == 1 && Mola[0] == '.') break;
+            단말.kwala("hex> "); int Tsenya = 줄읽기();
+            if (Tsenya < 0) { 단말.kwala("LOAD CANCELLED\n"); return; }
+            if (Tsenya == 1 && Mola[0] == '.') break;
             int 앞 = -1;
-            for (int lupu_tshupane = 0; lupu_tshupane < 입력; lupu_tshupane++) {
+            for (int lupu_tshupane = 0; lupu_tshupane < Tsenya; lupu_tshupane++) {
                 if (Mola[lupu_tshupane] == 32 || Mola[lupu_tshupane] == 9) continue;
                 int Boleng = 십육(Mola[lupu_tshupane]);
                 if (Boleng < 0 || lekanya >= 편집내용.length) { 단말.kwala("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.kwala("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.kwala("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.kwala("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.kwala("모서리 + 왼쪽 버튼 Goga_Boleng: 터미널 lekanya fetola_Boleng; terminal size: Kholomo_Boleng/mola_Boleng\n");
+        단말.kwala("모서리 + Molema 버튼 Goga_Boleng: 터미널 lekanya fetola_Boleng; terminal size: Kholomo_Boleng/mola_Boleng\n");
         단말.kwala("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.kwala("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.kwala("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -280,21 +280,21 @@ public final class 명령해석기 {
         else if (같음(0, "env")) setlhalosataelo_popapolelo.환경보기();
         else if (같음(0, "export") || 같음(0, "unset")) {
             if (토큰수 == 1) setlhalosataelo_popapolelo.환경보기();
-            for (int lupu_tshupane = 1; lupu_tshupane < 토큰수; lupu_tshupane++) { int 처리값 = setlhalosataelo_popapolelo.환경설정(lupu_tshupane, 같음(0, "unset")); if (처리값 != 0) { 결과 = 처리값; 단말.kwala("Taelo go_lokolola_Boleng: 변수 이름이 잘못되었거나 예약된 이름이거나 환경 공간이 가득 찼습니다\n"); } }
+            for (int lupu_tshupane = 1; lupu_tshupane < 토큰수; lupu_tshupane++) { int 처리값 = setlhalosataelo_popapolelo.환경설정(lupu_tshupane, 같음(0, "unset")); if (처리값 != 0) { botso = 처리값; 단말.kwala("Taelo go_lokolola_Boleng: 변수 이름이 잘못되었거나 예약된 이름이거나 환경 공간이 가득 찼습니다\n"); } }
         }
         else if (같음(0, "sh") || 같음(0, "source")) setlhalosataelo_popapolelo.diragatsa_faele();
-        else if (같음(0, "true")) 결과 = 0;
-        else if (같음(0, "false")) 결과 = 1;
+        else if (같음(0, "true")) botso = 0;
+        else if (같음(0, "false")) botso = 1;
         else if (같음(0, "history")) Mola_Setseleganyi.bontsha_rekota();
         else if (같음(0, "exit")) {
-            if (setlhalosataelo_popapolelo.깊이 > 0) { 결과 = 토큰수 == 1 ? setlhalosataelo_popapolelo.kemo_Boleng : setlhalosataelo_Thuluse.dijite_Boleng(1); if (결과 < 0 || 결과 > 255) 결과 = 2; setlhalosataelo_popapolelo.Sekeripiti_kgaola = true; }
+            if (setlhalosataelo_popapolelo.깊이 > 0) { botso = 토큰수 == 1 ? setlhalosataelo_popapolelo.kemo_Boleng : setlhalosataelo_Thuluse.dijite_Boleng(1); if (botso < 0 || botso > 255) botso = 2; setlhalosataelo_popapolelo.Sekeripiti_kgaola = true; }
             else if (보드.터미널(2) != 0) 터미널(true);
             else 단말.kwala("Use Ctrl+A then X to stop QEMU.\n");
         }
         else if (같음(0, "edit")) Tseleganya_Boleng();
         else if (같음(0, "load") || 같음(0, "hex")) 이진입출력(같음(0, "load"));
         else if (같음(0, "rm")) {
-            if (토큰수 < 2) { 결과 = 2; 단말.kwala("사용법: rm faele...\n"); }
+            if (토큰수 < 2) { botso = 2; 단말.kwala("사용법: rm faele...\n"); }
             for (int lupu_tshupane = 1; lupu_tshupane < 토큰수; lupu_tshupane++) { int 처리값 = tsela(lupu_tshupane); if (처리값 == 0) 처리값 = memori_Difaele.지우기(); if (처리값 < 0) phoso(처리값); }
         }
         else if (같음(0, "echo")) {
@@ -304,12 +304,12 @@ public final class 명령해석기 {
         }
         else if (같음(0, "clear")) 단말.kwala("\u001b[2J\u001b[H");
         else if (같음(0, "javac") || 같음(0, "java") || 같음(0, "python") || 같음(0, "pip")) {
-            int 처리값 = 같음(0, "pip") ? 파이썬꾸러미() : Thuluse(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
+            int 처리값 = 같음(0, "pip") ? 파이썬꾸러미() : Thuluse(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); botso = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
             if (처리값 != -1005 && !setlhalosataelo_popapolelo.연결중) { 단말.kwala("exit "); 단말.수(처리값); 단말.문자(10); }
         }
-        else if (같음(0, "vi")) { int 처리값 = Thuluse(13); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
-        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = Thuluse(15); 결과 = 처리값 < 0 ? 126 : 처리값; if (!setlhalosataelo_popapolelo.연결중) { 단말.kwala("exit "); 단말.수(처리값); 단말.문자(10); } }
-        else if (같음(0, "jaot")) { int 처리값 = Thuluse(16); 결과 = 처리값 < 0 ? 126 : 처리값; if (!setlhalosataelo_popapolelo.연결중) { 단말.kwala("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "vi")) { int 처리값 = Thuluse(13); botso = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
+        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = Thuluse(15); botso = 처리값 < 0 ? 126 : 처리값; if (!setlhalosataelo_popapolelo.연결중) { 단말.kwala("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "jaot")) { int 처리값 = Thuluse(16); botso = 처리값 < 0 ? 126 : 처리값; if (!setlhalosataelo_popapolelo.연결중) { 단말.kwala("exit "); 단말.수(처리값); 단말.문자(10); } }
         else if (같음(0, "terminal")) {
             if (같음(1, "size")) { int lekanya = 보드.터미널(13); 단말.kwala("TERMINAL SIZE "); 단말.수(lekanya & 65535); 단말.문자('x'); 단말.수(lekanya >>> 16); 단말.문자(10); }
             else 터미널(false);
@@ -322,7 +322,7 @@ public final class 명령해석기 {
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = 보드.dirisa_modirisi_Tiriso(0); if (처리값 == 0) 단말.kwala("ELF DEMO PASS\n"); else phoso(처리값);
         }
-        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? sediriswa_tsenyo(-2, 2) : Thuluse(-1); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !setlhalosataelo_popapolelo.연결중) { 단말.kwala("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? sediriswa_tsenyo(-2, 2) : Thuluse(-1); botso = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !setlhalosataelo_popapolelo.연결중) { 단말.kwala("exit "); 단말.수(처리값); 단말.문자(10); } }
         else if (같음(0, "n") || (같음(0, "net") && 같음(1, "test"))) Khenele.통신시험();
         else if (같음(0, "ftpd")) {
             if (같음(1, "start")) { int 처리값 = 보드.faele_fudusa_Tirelo(1); if (처리값 < 0) phoso(처리값); else { 단말.kwala("FTP listening "); tsamaiso_sediriswa.kwala_aterese(보드.Neteweke_kemo(0,0)); 단말.kwala(":21 (SLIP / anonymous / RAM)\n"); } }
@@ -332,16 +332,16 @@ public final class 명령해석기 {
         else if (같음(0, "samples")) { ngatanngwe.Baakanya(); 단말.kwala("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
             int Puo = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (토큰수 != 2 || Puo < 0) 단말.kwala("example java|c|python: 출력, faele, 네트워크, 그래픽, Java Swing fensetere 예제\n");
+            if (토큰수 != 2 || Puo < 0) 단말.kwala("example java|c|python: 출력, faele, 네트워크, 그래픽, Java Swing fensetere Sekai\n");
             else { int 처리값 = 예제꾸러미.tsenya_Boleng(Puo); if (처리값 < 0) { phoso(처리값); if (처리값 == -28) 단말.kwala("RAM full: remove unused files, then retry example\n"); } else 단말.kwala("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {
             int fometa_Boleng = 실행형식();
             if (fometa_Boleng == 1 || fometa_Boleng == 2) {
-                int 처리값 = sediriswa_tsenyo(fometa_Boleng == 1 ? -1 : 14, 0); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
+                int 처리값 = sediriswa_tsenyo(fometa_Boleng == 1 ? -1 : 14, 0); botso = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
                 if (처리값 != -1005 && !setlhalosataelo_popapolelo.연결중) { 단말.kwala("exit "); 단말.수(처리값); 단말.문자(10); }
-            } else if (fometa_Boleng == 0) { 결과 = 126; 단말.kwala("실행할 수 없습니다: ELF 또는 JAR 머리부가 필요합니다\n"); }
-            else { 결과 = 127; 단말.kwala("Unknown command. help: commands\n"); }
+            } else if (fometa_Boleng == 0) { botso = 126; 단말.kwala("실행할 수 없습니다: ELF 또는 JAR 머리부가 필요합니다\n"); }
+            else { botso = 127; 단말.kwala("Unknown command. help: commands\n"); }
         }
     }
     public static void diragatsa_Taelo() {

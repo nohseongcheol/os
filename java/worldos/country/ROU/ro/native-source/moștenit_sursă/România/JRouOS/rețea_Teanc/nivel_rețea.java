@@ -16,8 +16,8 @@ public final class nivel_rețea {
     private final Map<Integer, 자료처리기> 사용자자료단위처리기 = new HashMap<Integer, 자료처리기>();
     private final Map<Integer, 자료처리기> 전송제어처리기 = new HashMap<Integer, 자료처리기>();
 
-    public void registru_Ethernet(int 종류, 자료처리기 처리기) {
-        이더넷처리기.put(Integer.valueOf(종류 & 0xffff), 처리기);
+    public void registru_Ethernet(int tipar, 자료처리기 처리기) {
+        이더넷처리기.put(Integer.valueOf(tipar & 0xffff), 처리기);
     }
 
     public void registru_IP(int caz_VALUE, 자료처리기 처리기) {
@@ -36,13 +36,13 @@ public final class nivel_rețea {
         if (!rețea_Instrumente.sisteme_de_informații_Ethernet_cadru(cadru_INDEX)) {
             return false;
         }
-        int 종류 = rețea_Instrumente.Ethernet_UPPER_protocol(cadru_INDEX);
-        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(종류));
+        int tipar = rețea_Instrumente.Ethernet_UPPER_protocol(cadru_INDEX);
+        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(tipar));
         if (직접처리기 != null) {
             직접처리기.Proces_VALUE_intrare(cadru_INDEX, 14, cadru_INDEX.length - 14);
             return true;
         }
-        return 종류 == 0x0800 && primi_cloud_pachet(cadru_INDEX, 14);
+        return tipar == 0x0800 && primi_cloud_pachet(cadru_INDEX, 14);
     }
 
     private boolean primi_cloud_pachet(byte[] date, int Pornește) {

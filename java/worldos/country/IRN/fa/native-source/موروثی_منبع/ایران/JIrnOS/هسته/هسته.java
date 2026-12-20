@@ -3,7 +3,7 @@ package ایران.JIrnOS.هسته;
 
 import ایران.JIrnOS.기억공간.حافظه_مدیر;
 import ایران.JIrnOS.기억공간.صفحه_مدیر;
-import ایران.JIrnOS.입력.입력관리자;
+import ایران.JIrnOS.ورودی.입력관리자;
 import ایران.JIrnOS.작업.فرآیند_مقدار;
 import ایران.JIrnOS.작업.زمان_بند;
 import ایران.JIrnOS.체계호출.체계호출;
@@ -12,7 +12,7 @@ import ایران.JIrnOS.سیستم_پرونده.سیستم_پرونده;
 
 /** Java 관리 커널의 조립과 시작을 담당한다. */
 public final class هسته {
-    private final 하드웨어 دستگاه_مقدار;
+    private final سختافزار دستگاه_مقدار;
     private final حافظه_مدیر 기억공간 = new حافظه_مدیر(32 * 1024 * 1024);
     private final صفحه_مدیر 쪽관리 = new صفحه_مدیر();
     private final سیستم_پرونده سیستم_پرونده = new سیستم_پرونده();
@@ -21,7 +21,7 @@ public final class هسته {
     private final فرآیند_مقدار 첫과정;
     private final 체계호출 체계호출;
 
-    public هسته(하드웨어 دستگاه_مقدار) {
+    public هسته(سختافزار دستگاه_مقدار) {
         this.دستگاه_مقدار = دستگاه_مقدار;
         첫과정 = زمان_بند.첫과정(new 파일서술자표(سیستم_پرونده));
         체계호출 = new 체계호출(سیستم_پرونده, 쪽관리, زمان_بند, دستگاه_مقدار, 입력관리);

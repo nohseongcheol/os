@@ -21,7 +21,7 @@ def সঞ্চালন():
               'kernel_sha256': hashlib.sha256((기준 / 'build/kernel8.img').read_bytes()).hexdigest()}
     대화기록 = bytearray()
     자바원문 = পৰিমাপ_ডাটা / '꾸러미시험.java'
-    자바원문.write_text('public class 꾸러미시험 { public static void main(String[] 인수) throws Exception { 한국어.자체.নিৰ্গম.লিখক_লাইন("JAR নিষ্পাদন_আদেশ: " + 인수[0]); 한국어.자체.নথিপত্ৰ.লিখা("jar.txt", "자체 কাৰ্ণেল_মান নথিপত্ৰ"); 한국어.자체.নিৰ্গম.লিখক_লাইন(한국어.자체.নথিপত্ৰ.পড়া("jar.txt")); } }', encoding='utf-8')
+    자바원문.write_text('public class 꾸러미시험 { public static void main(String[] তৰ্কসমূহ) throws Exception { 한국어.자체.নিৰ্গম.লিখক_লাইন("JAR নিষ্পাদন_আদেশ: " + তৰ্কসমূহ[0]); 한국어.자체.নথিপত্ৰ.লিখা("jar.txt", "자체 কাৰ্ণেল_মান নথিপত্ৰ"); 한국어.자체.নিৰ্গম.লিখক_লাইন(한국어.자체.নথিপত্ৰ.পড়া("jar.txt")); } }', encoding='utf-8')
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준/'build/java-library/classes'), '-d', str(পৰিমাপ_ডাটা), str(자바원문)])
     অভিলেখাগাৰ = io.BytesIO()
     with zipfile.ZipFile(অভিলেখাগাৰ, 'w', zipfile.ZIP_DEFLATED) as 자바꾸러미:
@@ -84,7 +84,7 @@ def সঞ্চালন():
             টেক্সট = শ্বেল('./인사.jar 세상')
             assert 'JAR নিষ্পাদন_আদেশ: 세상' in টেক্সট and 'exit 0' in টেক্সট, টেক্সট
             বৈধতা_ৰিপ_ৰ্ট['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct ডাটা { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct ডাটা মান = {합(10), 1.25}; if (মান.수 != 55 || মান.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = খোলক_ফাইল("cc.txt", পঢ়িব_লিখিব_পৰা | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; লিখক_ফাইল_ডাটা(문서, 인사, sizeof(인사)-1); বন্ধ_কৰক_ফাইল(문서); লিখক_ফাইল_ডাটা(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct ডাটা { int 수; double 비율; };\nint যোগফল(int n) { return n ? n + যোগফল(n-1) : 0; }\nint main(void) { struct ডাটা মান = {যোগফল(10), 1.25}; if (মান.수 != 55 || মান.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int আলেখ্যন = খোলক_ফাইল("cc.txt", পঢ়িব_লিখিব_পৰা | 없으면만들기 | 내용비우기, 0600); if (আলেখ্যন < 0) return 1; লিখক_ফাইল_ডাটা(আলেখ্যন, 인사, sizeof(인사)-1); বন্ধ_কৰক_ফাইল(আলেখ্যন); লিখক_ফাইল_ডাটা(1, 인사, sizeof(인사)-1); return 0; }\n'
             ফাইল_স্থানান্তৰণ_সংযোগ.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             টেক্সট = শ্বেল('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in টেক্সট and 'exit 0' in টেক্সট, টেক্সট
             টেক্সট = শ্বেল('run 한글.elf'); assert 'CC NATIVE PASS' in টেক্সট and 'exit 0' in টেক্সট, টেক্সট
@@ -103,8 +103,8 @@ def সঞ্চালন():
             টেক্সট=শ্বেল('run --linux 리눅스인사 한글인수');assert 예상결과+'exit 0' in টেক্সট,টেক্সট
             assert 'LINUX ELF FILE IO' in শ্বেল('cat linux.txt')
             ফাইল_স্থানান্তৰণ_সংযোগ.delete('리눅스인사');ফাইল_স্থানান্তৰণ_সংযোগ.delete('linux.txt')
-            ফাইল_স্থানান্তৰণ_সংযোগ.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in শ্বেল('./거짓.elf');ফাইল_স্থানান্তৰণ_সংযোগ.delete('거짓.elf')
+            ফাইল_স্থানান্তৰণ_সংযোগ.storbinary('STOR মিছা.elf',io.BytesIO(b'plain text'))
+            assert '실행할 수 없습니다:' in শ্বেল('./মিছা.elf');ফাইল_স্থানান্তৰণ_সংযোগ.delete('মিছা.elf')
             বৈধতা_ৰিপ_ৰ্ট['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as 되돌림서버항목:
                 통신원문 = পৰিমাপ_ডাটা/'바깥통신.java'
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] উৎস = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<উৎস.length;i++) if (সংযোগ_স্থাপনা.getInputStream().read() != (উৎস[i]&255)) throw new RuntimeException("TCP mismatch");
  সংযোগ_স্থাপনা.close();
- DatagramSocket 종단 = 한국어.자체.통신.খোলো(0); 한국어.자체.통신.대기시간(종단, 500);
- 한국어.자체.통신.ই_মেইল_কৰক(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!한국어.자체.통신.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket 종단 = 한국어.자체.যোগাযোগ.খোলো(0); 한국어.자체.যোগাযোগ.대기시간(종단, 500);
+ 한국어.자체.যোগাযোগ.ই_মেইল_কৰক(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!한국어.자체.যোগাযোগ.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  종단.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(기준/'build/java-library/classes'),'-d',str(পৰিমাপ_ডাটা),str(통신원문)])
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             টেক্সট=수신하기();assert 'INBOUND TCP UDP PASS' in টেক্সট and 'exit 0' in টেক্সট,টেক্সট
             বৈধতা_ৰিপ_ৰ্ট['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             ফাইল_স্থানান্তৰণ_সংযোগ.delete('서버시험.class')
-            명령열 = 'public class 빛 { public static void main(String[] 인수) throws Exception { int 합 = 0; int 수 = 1; while (수 <= 10) { 합 = 합 + 수; 수 = 수 + 1; } 한국어.자체.নিৰ্গম.수쓰기(합); 한국어.자체.নথিপত্ৰ.লিখা("aot.txt", "한글 AOT নথিপত্ৰ 😀"); 한국어.자체.নিৰ্গম.লিখক_লাইন(한국어.자체.নথিপত্ৰ.পড়া("aot.txt")); } }'
+            명령열 = 'public class 빛 { public static void main(String[] তৰ্কসমূহ) throws Exception { int যোগফল = 0; int 수 = 1; while (수 <= 10) { যোগফল = যোগফল + 수; 수 = 수 + 1; } 한국어.자체.নিৰ্গম.수쓰기(যোগফল); 한국어.자체.নথিপত্ৰ.লিখা("aot.txt", "한글 AOT নথিপত্ৰ 😀"); 한국어.자체.নিৰ্গম.লিখক_লাইন(한국어.자체.নথিপত্ৰ.পড়া("aot.txt")); } }'
             ফাইল_স্থানান্তৰণ_সংযোগ.storbinary('STOR 빛.java', io.BytesIO(명령열.encode()))
             টেক্সট = শ্বেল('javac 빛.java'); assert 'exit 0' in টেক্সট and 'Compiled:' in টেক্সট, টেক্সট
             টেক্সট = শ্বেল('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in টেক্সট and 'exit 0' in টেক্সট, টেক্সট
@@ -169,10 +169,10 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             স্থিৰ_উৎস=পৰিমাপ_ডাটা/'정적시험.java'
             স্থিৰ_উৎস.write_text('''public class 정적시험 {
  static int 기준 = 3;
- static int 합(int n) { return n == 0 ? 0 : n + 합(n-1); }
- public static void main(String[] 인수) {
-  int[] মান = new int[] {기준, 합(10)};
-  System.out.println(মান[0] + মান[1]); System.out.println(인수[0]);
+ static int যোগফল(int n) { return n == 0 ? 0 : n + যোগফল(n-1); }
+ public static void main(String[] তৰ্কসমূহ) {
+  int[] মান = new int[] {기준, যোগফল(10)};
+  System.out.println(মান[0] + মান[1]); System.out.println(তৰ্কসমূহ[0]);
  }
 }''',encoding='utf-8')
             subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-d',str(পৰিমাপ_ডাটা),str(স্থিৰ_উৎস)])

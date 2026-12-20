@@ -5,7 +5,7 @@ This validates file structure and instruction boundaries, not JVM type safety.
 import struct
 import zipfile
 from pathlib import Path
-from compilatore import errore_di_compilazione, 자료읽기, 수정유티에프해독
+from compilatore import errore_di_compilazione, leggiDati, decodificaUTF8Modificato
 
 
 NAMES = '''nop aconst_null iconst_m1 iconst_0 iconst_1 iconst_2 iconst_3 iconst_4 iconst_5
@@ -57,7 +57,7 @@ def width(desc): return 2 if desc in ('J', 'D') else (0 if desc == 'V' else 1)
 
 
 def instructions(data):
-    r, out, branches = 자료읽기(data), [], []
+    r, out, branches = leggiDati(data), [], []
     while r.posizione < len(data):
         pc, op = r.posizione, r.numero('B')
         if op >= len(NAMES): raise errore_di_compilazione('Reserved/invalid opcode 0x{:02x} at {}'.format(op, pc))
@@ -107,7 +107,7 @@ def instructions(data):
 class ClassFile:
     def __init__(self, data, origin='class'):
         self.origin = origin
-        r = 자료읽기(data)
+        r = leggiDati(data)
         if r.numero('I') != 0xcafebabe: raise errore_di_compilazione('Invalid class magic: ' + origin)
         self.minor, self.major = r.numero('H'), r.numero('H')
         self.cp = [None] * r.numero('H')
@@ -115,7 +115,7 @@ class ClassFile:
         i = 1
         while i < len(self.cp):
             tag = r.numero('B')
-            if tag == 1: value = 수정유티에프해독(r.Lettura(r.numero('H')))
+            if tag == 1: value = decodificaUTF8Modificato(r.Lettura(r.numero('H')))
             elif tag in (3, 4): value = r.numero('I')
             elif tag in (5, 6): value = r.numero('Q')
             elif tag in (7, 8, 16, 19, 20): value = r.numero('H')
@@ -166,7 +166,7 @@ class ClassFile:
 
     def code(self, attrs):
         if 'Code' not in attrs: return None
-        r = 자료읽기(attrs['Code'])
+        r = leggiDati(attrs['Code'])
         stack, locals_, size = r.numero('H'), r.numero('H'), r.numero('I')
         if size < 1 or size > 65535: raise errore_di_compilazione('Invalid Code length')
         code = instructions(r.Lettura(size))

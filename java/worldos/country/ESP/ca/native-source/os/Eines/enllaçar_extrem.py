@@ -11,7 +11,7 @@ def enllaçar_extrem():
     analitzar_VALOR.add_argument('files', nargs='+', help='Nom=ELF경로')
     paràmetre_arg = analitzar_VALOR.parse_args()
     if len(paràmetre_arg.files) > 32:
-        analitzar_VALOR.error('programa_f5044b9b 최대 32개')
+        analitzar_VALOR.error('programa_f5044b9b màxim 32개')
     항목들 = []
     이름들 = set()
     for introducció_VALOR in paràmetre_arg.files:

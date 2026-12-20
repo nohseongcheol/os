@@ -31,18 +31,18 @@ def 시작():
                         if 낱말 and all(ord(글자)<128 for 글자 in 낱말) and 낱말 != '_' and not 낱말.startswith('__'):
                             남은선언.append({'name': 낱말, 'line': 마디.lineno})
                     항목['ascii_python_declarations'] = 남은선언
-                except (SyntaxError, UnicodeError) as 오류:
-                    항목['parse_error'] = str(오류)
+                except (SyntaxError, UnicodeError) as गोरोनथि:
+                    항목['parse_error'] = str(गोरोनथि)
             기록.append(항목)
-    결과 = {'scope': 'first-party Java/C/C++/Python, entire jkoros repository',
+    फिथाय = {'scope': 'first-party Java/C/C++/Python, entire jkoros repository',
           'excluded_directory_names': sorted(제외), 'files': 기록,
           'file_count': len(기록), 'ascii_filename_count': sum(항목['ascii_filename'] for 항목 in 기록),
           'python_files_with_ascii_declarations': sum(bool(항목.get('ascii_python_declarations')) for 항목 in 기록),
           'all_repository_identifiers_korean': False,
           'note': '표준 연결 계약과 호환 진입점도 목록에 포함한다. ASCII가 곧 결함이라는 뜻은 아니다. C 의미 분석은 naming/report.json을 본다.'}
     목적 = 기준/'build/verification/naming'; 목적.mkdir(parents=True, exist_ok=True)
-    (목적/'source-review.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2)+'\n')
-    print('원문', 결과['file_count'], '개; ASCII 파일명', 결과['ascii_filename_count'],
-          '개; 영어 선언이 남은 Python 파일', 결과['python_files_with_ascii_declarations'], '개')
+    (목적/'source-review.json').write_text(json.dumps(फिथाय, ensure_ascii=False, indent=2)+'\n')
+    print('फुंखा_क_ड', फिथाय['file_count'], '개; ASCII फाइलनि_मुं', फिथाय['ascii_filename_count'],
+          '개; 영어 선언이 남은 Python फाइल', फिथाय['python_files_with_ascii_declarations'], '개')
 
 if __name__ == '__main__': 시작()

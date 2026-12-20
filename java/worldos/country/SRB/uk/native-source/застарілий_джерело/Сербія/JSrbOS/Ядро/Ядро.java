@@ -3,7 +3,7 @@ package Сербія.JSrbOS.Ядро;
 
 import Сербія.JSrbOS.Пам_ять_область.기억공간관리자;
 import Сербія.JSrbOS.Пам_ять_область.쪽관리자;
-import Сербія.JSrbOS.입력.입력관리자;
+import Сербія.JSrbOS.вхід.입력관리자;
 import Сербія.JSrbOS.작업.процес_значення;
 import Сербія.JSrbOS.작업.планувальник;
 import Сербія.JSrbOS.системний_виклик.системний_виклик;

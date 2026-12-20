@@ -59,14 +59,14 @@ def चलाएँ():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            पर्यावरण = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def सुरक्षित_शेल(पासवर्ड_मान, 명령어, जोड़ें_एन्ट्री=()):
-                환경['JKOROS_TEST_PASSWORD']=पासवर्ड_मान
+                पर्यावरण['JKOROS_TEST_PASSWORD']=पासवर्ड_मान
                 तर्क=['ssh','-v']+list(जोड़ें_एन्ट्री)+['-p',str(शेल_पोर्ट),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',명령어]
                 परिणाम=subprocess.run(तर्क,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                                    env=पर्यावरण,start_new_session=True,timeout=50)
                 return परिणाम
             परिणाम=सुरक्षित_शेल('!' + विन्यास['ssh_password'], 'echo SHOULD_NOT_RUN')
             (निर्गम/'ssh-rejected.log').write_bytes(परिणाम.stderr)
@@ -98,15 +98,15 @@ def चलाएँ():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(शेल_पोर्ट),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            대화=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            대화=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=पर्यावरण,start_new_session=True,bufsize=0)
             बोला_गया_पाठ=bytearray();चयन_मान=selectors.DefaultSelector();चयन_मान.register(대화.stdout,selectors.EVENT_READ)
             def 대화읽기(शो_मान):
                 अंति_म_समय_सीमा_मान=time.monotonic()+30
                 while शो_मान not in बोला_गया_पाठ:
                     if time.monotonic()>अंति_म_समय_सीमा_मान or 대화.poll() is not None:raise AssertionError('SSH interactive missing '+repr(शो_मान)+' '+repr(bytes(बोला_गया_पाठ)))
                     for एन्ट्री_मान,_ in चयन_मान.select(.1):
-                        조각=एन्ट्री_मान.fileobj.read(4096)
-                        if 조각:बोला_गया_पाठ.extend(조각)
+                        खंडा=एन्ट्री_मान.fileobj.read(4096)
+                        if खंडा:बोला_गया_पाठ.extend(खंडा)
             try:
                 대화읽기(b'shared native console')
                 대화.stdin.write(b'echo SSH_INTERACTIVE_PASS\r');대화.stdin.flush();대화읽기(b'\r\nSSH_INTERACTIVE_PASS\r\n')
@@ -117,10 +117,10 @@ def चलाएँ():
                 चयन_मान.close()
                 if 대화.poll() is None:대화.kill();대화.wait()
             रिपोर्ट_मान['checks'].append('SSH interactive terminal request, command, Ctrl-D disconnect')
-            def 정확히(जोड़ना, 수):
+            def 정확히(जोड़ना, संख्या):
                 आँकड़े=bytearray()
-                while len(आँकड़े)<수:
-                    चंक_मान=जोड़ना.recv(수-len(आँकड़े))
+                while len(आँकड़े)<संख्या:
+                    चंक_मान=जोड़ना.recv(संख्या-len(आँकड़े))
                     if not चंक_मान: raise AssertionError('RFB EOF')
                     आँकड़े.extend(चंक_मान)
                 return bytes(आँकड़े)
@@ -130,7 +130,7 @@ def चलाएँ():
                 जोड़ना.sendall(b'RFB 003.008\n');assert 정확히(जोड़ना,2)==b'\x01\x02'
                 जोड़ना.sendall(b'\x02');चुनौती_मान=정확히(जोड़ना,16)
                 입력암호=पासवर्ड_मान.encode('ascii')[:8].ljust(8, b'\0')
-                열쇠=bytes(int('{:08b}'.format(수)[::-1],2) for 수 in 입력암호)
+                열쇠=bytes(int('{:08b}'.format(संख्या)[::-1],2) for संख्या in 입력암호)
                 जोड़ना.sendall(DES.new(열쇠,DES.MODE_ECB).encrypt(चुनौती_मान))
                 अवस्था_मान=struct.unpack('!I',정확히(जोड़ना,4))[0]
                 return जोड़ना,अवस्था_मान
@@ -139,22 +139,22 @@ def चलाएँ():
             रिपोर्ट_मान['checks'].append('VNC incorrect password rejected')
             जोड़ना,अवस्था_मान=화면인증(विन्यास['vnc_password']);assert अवस्था_मान==0
             with जोड़ना:
-                जोड़ना.sendall(b'\x01');प्रारंभिक_स्थिति=정확히(जोड़ना,24);너비,높이=struct.unpack('!HH',प्रारंभिक_स्थिति[:4]);नाम=정확히(जोड़ना,struct.unpack('!I',प्रारंभिक_स्थिति[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==नाम
-                def 화면(वृद्धि_चरण=0):
-                    जोड़ना.sendall(struct.pack('!BBHHHH',3,वृद्धि_चरण,0,0,너비,높이));머리=정확히(जोड़ना,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    ड्रॉइंग_मान=bytearray(너비*높이*4)
-                    for _ in range(수):
-                        x_निर्देशांक,세로좌표,영역너비,영역높이,विधि_मोड=struct.unpack('!HHHHi',정확히(जोड़ना,12));assert विधि_मोड==0 and x_निर्देशांक+영역너비<=너비 and 세로좌표+영역높이<=높이
+                जोड़ना.sendall(b'\x01');प्रारंभिक_स्थिति=정확히(जोड़ना,24);चौड़ाई,ऊँचाई=struct.unpack('!HH',प्रारंभिक_स्थिति[:4]);नाम=정확히(जोड़ना,struct.unpack('!I',प्रारंभिक_स्थिति[20:24])[0])
+                assert (चौड़ाई,ऊँचाई)==(640,480) and b'jkoros native'==नाम
+                def स्क्रीन(वृद्धि_चरण=0):
+                    जोड़ना.sendall(struct.pack('!BBHHHH',3,वृद्धि_चरण,0,0,चौड़ाई,ऊँचाई));머리=정확히(जोड़ना,4);संख्या=struct.unpack('!H',머리[2:])[0];합계=0
+                    ड्रॉइंग_मान=bytearray(चौड़ाई*ऊँचाई*4)
+                    for _ in range(संख्या):
+                        x_निर्देशांक,세로좌표,영역너비,영역높이,विधि_मोड=struct.unpack('!HHHHi',정확히(जोड़ना,12));assert विधि_मोड==0 and x_निर्देशांक+영역너비<=चौड़ाई and 세로좌표+영역높이<=ऊँचाई
                         पिक्सेल=정확히(जोड़ना,영역너비*영역높이*4);합계+=len(पिक्सेल)
-                        for पंक्ति in range(영역높이):ड्रॉइंग_मान[((세로좌표+पंक्ति)*너비+x_निर्देशांक)*4:((세로좌표+पंक्ति)*너비+x_निर्देशांक+영역너비)*4]=पिक्सेल[पंक्ति*영역너비*4:(पंक्ति+1)*영역너비*4]
+                        for पंक्ति in range(영역높이):ड्रॉइंग_मान[((세로좌표+पंक्ति)*चौड़ाई+x_निर्देशांक)*4:((세로좌표+पंक्ति)*चौड़ाई+x_निर्देशांक+영역너비)*4]=पिक्सेल[पंक्ति*영역너비*4:(पंक्ति+1)*영역너비*4]
                     if not वृद्धि_चरण:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(ड्रॉइंग_मान),'raw','BGRX').save(str(निर्गम/'native-vnc.png'))
-                    return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                        Image.frombytes('RGB',(चौड़ाई,ऊँचाई),bytes(ड्रॉइंग_मान),'raw','BGRX').save(str(निर्गम/'native-vnc.png'))
+                    return संख्या,합계
+                संख्या,합계=स्क्रीन();assert संख्या>0 and 합계==चौड़ाई*ऊँचाई*4
                 रिपोर्ट_मान['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                संख्या,합계=स्क्रीन(1);assert 합계<चौड़ाई*ऊँचाई*4
                 रिपोर्ट_मान['checks'].append('RFB incremental update')
                 처음=len(लॉग_रिकॉर्ड)
                 for कैरेक्टर_मान in 'echo VNC_NATIVE_PASS\r':

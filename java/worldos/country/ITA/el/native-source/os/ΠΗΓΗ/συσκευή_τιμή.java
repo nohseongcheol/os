@@ -21,7 +21,7 @@ public final class συσκευή_τιμή {
     public static native void Προετοίμασε_χρήστης_εφαρμογή();
     public static native void χρήστης_εκκαθαρίζω_Περιεχόμενα();
     public static native int εκτελώ_χρήστης_εφαρμογή(int καταχώρηση_διεύθυνση, int τελεστέος_δέσμη_διεύθυνση);
-    public static native int 밀리초();
+    public static native int χιλιοστό_του_δευτερολέπτου();
     public static native int 사용자남은밀리초();
     public static native int εκτελέσιμο_πακέτο();
     public static native int εκτελέσιμο_πακέτο_αλλάζω_μέγεθος();

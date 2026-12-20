@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.បញ្ជី_តំលៃ = Path(self.임시.name)
 
-    def ចងក្រង_ប្រភព(self, ប្រភព, 추가=None, 성공=True, គោលដៅ='linux', 내보냄=None):
+    def ចងក្រង_ប្រភព(self, ប្រភព, 추가=None, ជោគជ័យ=True, គោលដៅ='linux', 내보냄=None):
         ផ្លូវ_បញ្ជី = []
         for ឈ្មោះ, មាតិកា_តំលៃ in dict({'시험': ប្រភព}, **(추가 or {})).items():
             ផ្លូវ = self.បញ្ជី_តំលៃ / (ឈ្មោះ + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: ពាក្យ_បញ្ជា += ['--export', 내보냄]
         ការវាស់វែង = subprocess.run(ពាក្យ_បញ្ជា + ផ្លូវ_បញ្ជី,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if ជោគជ័យ:
             self.assertEqual(ការវាស់វែង.returncode, 0, ការវាស់វែង.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(ការវាស់វែង.returncode, 0)
@@ -52,14 +52,14 @@ class 네이티브시험(unittest.TestCase):
                     + (가 << 나) + (가 >> 나) + (가 >>> 나);
             }
             public static int រត់() {
-                int 합 = 7;
+                int ផលបូក = 7;
                 int តំលៃ = 12345;
                 for (int សន្ទស្សន៏ = -65; សន្ទស្សន៏ <= 65; សន្ទស្សន៏++) {
                     តំលៃ = តំលៃ * 1664525 + 1013904223;
-                    합 = 합 * 31 + 섞기(តំលៃ, សន្ទស្សន៏);
-                    합 += (byte)តំលៃ + (short)តំលៃ + (char)តំលៃ;
+                    ផលបូក = ផលបូក * 31 + 섞기(តំលៃ, សន្ទស្សន៏);
+                    ផលបូក += (byte)តំលៃ + (short)តំលៃ + (char)តំលៃ;
                 }
-                return (합 & 0x7fffffff) % 251;
+                return (ផលបូក & 0x7fffffff) % 251;
             }
         }''')
 
@@ -67,11 +67,11 @@ class 네이티브시험(unittest.TestCase):
         self.자바대조('''public class 시험 {
             static int[] តំលៃ = {0, 1, -1, 7, -7, 2147483647, -2147483648};
             public static int រត់() {
-                int 합 = 13;
+                int ផលបូក = 13;
                 for (int 가 = 0; 가 < តំលៃ.length; 가++)
                     for (int 나 = 1; 나 < តំលៃ.length; 나++)
-                        합 = 합 * 31 + តំលៃ[가] / តំលៃ[나] + តំលៃ[가] % តំលៃ[나];
-                return (합 & 0x7fffffff) % 251;
+                        ផលបូក = ផលបូក * 31 + តំលៃ[가] / តំលៃ[나] + តំលៃ[가] % តំលៃ[나];
+                return (ផលបូក & 0x7fffffff) % 251;
             }
         }''')
 
@@ -89,10 +89,10 @@ class 네이티브시험(unittest.TestCase):
     def test_정적필드와인수순서(self):
         self.자바대조('''public class 시험 {
             static int តំលៃ = 보조.초기값();
-            static int 계산(int 가, int 나, int 다, int 라, int 마) {
+            static int គណនា(int 가, int 나, int 다, int 라, int 마) {
                 return 가 + 나 * 2 + 다 * 3 + 라 * 4 + 마 * 5;
             }
-            public static int រត់() { return 계산(1, 2, 3, 4, តំលៃ) + 보조.អាន(); }
+            public static int រត់() { return គណនា(1, 2, 3, 4, តំលៃ) + 보조.អាន(); }
         }''', {'보조': '''public class 보조 {
             static int តំលៃ = 3;
             static int 초기값() { return ++តំលៃ; }
@@ -131,9 +131,9 @@ class 네이티브시험(unittest.TestCase):
 
     def test_wide지역변수(self):
         ការប្រកាស = '\n'.join('int តំលៃ{} = {};'.format(សន្ទស្សន៏, សន្ទស្សន៏) for សន្ទស្សន៏ in range(270))
-        덧셈 = '+'.join('តំលៃ{}'.format(សន្ទស្សន៏) for សន្ទស្សន៏ in range(270))
+        វិធីបូក = '+'.join('តំលៃ{}'.format(សន្ទស្សន៏) for សន្ទស្សន៏ in range(270))
         self.자바대조('public class 시험 { public static int រត់() {' + ការប្រកាស +
-                    'តំលៃ_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'តំលៃ269 += 300; return (' + វិធីបូក + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for តួ_តំលៃ in 경우들:
             with self.subTest(តួ_តំលៃ=តួ_តំលៃ):
-                self.ចងក្រង_ប្រភព('public class 시험 { ' + តួ_តំលៃ + ' }', 성공=False)
+                self.ចងក្រង_ប្រភព('public class 시험 { ' + តួ_តំលៃ + ' }', ជោគជ័យ=False)
 
     def test_실패시기존출력보존(self):
         លទ្ធផល = self.បញ្ជី_តំលៃ / 'native'
         លទ្ធផល.write_bytes(b'original-output')
-        self.ចងក្រង_ប្រភព('public class 시험 { public static int រត់() { return missing; } }', 성공=False)
+        self.ចងក្រង_ប្រភព('public class 시험 { public static int រត់() { return missing; } }', ជោគជ័យ=False)
         self.assertEqual(លទ្ធផល.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.បញ្ជី_តំលៃ / 'native')]))
         # អ្នកប្រើ ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.ចងក្រង_ប្រភព('public class 시험 { public static int រត់() { return ឧបករណ៍_តំលៃ.포트읽기(1); } }',
-                    {'ឧបករណ៍_តំលៃ': 'public class ឧបករណ៍_តំលៃ { public static native int 포트읽기(int តំលៃ); }'}, 성공=False, គោលដៅ='user')
+                    {'ឧបករណ៍_តំលៃ': 'public class ឧបករណ៍_តំលៃ { public static native int 포트읽기(int តំលៃ); }'}, ជោគជ័យ=False, គោលដៅ='user')
 
     def test_내보내기검증(self):
         ប្រភព = 'public class 시험 { public static int រត់() { return 0; } static int 호출(int តំលៃ) { return តំលៃ; } }'
         self.ចងក្រង_ប្រភព(ប្រភព, គោលដៅ='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.បញ្ជី_តំលៃ / 'native')]))
-        self.ចងក្រង_ប្រភព(ប្រភព, 성공=False, 내보냄='bad;name=시험.호출')
-        self.ចងក្រង_ប្រភព(ប្រភព, 성공=False, 내보냄='missing=시험.없음')
+        self.ចងក្រង_ប្រភព(ប្រភព, ជោគជ័យ=False, 내보냄='bad;name=시험.호출')
+        self.ចងក្រង_ប្រភព(ប្រភព, ជោគជ័យ=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

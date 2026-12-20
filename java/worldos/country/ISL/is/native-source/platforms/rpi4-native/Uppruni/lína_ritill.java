@@ -2,7 +2,7 @@
 /** UTF-8 bæti_VALUE 경계를 지키는 삽입/삭제, 방향키, Skipun LOG_lína, Tab lokið_VALUE. */
 public final class lína_ritill {
     static boolean skipanalína;
-    static int[] LOG_lína = new int[16 * 1024], LOG_lengd = new int[16], Store_VALUE = new int[4096], 후보 = new int[64];
+    static int[] LOG_lína = new int[16 * 1024], LOG_lengd = new int[16], Store_VALUE = new int[4096], frambjóðandi = new int[64];
     static int LOG_COUNT, LOG_lína_ljúka, Leit_VALUE, 저장길이, Stærð, bendill_VALUE, 후보수, 후보길이, Opna_gluggi;
     static boolean 가로보기;
     static String 명령들 = "help info pwd cd ls mkdir rmdir touch cp mv rm cat edit load hex echo clear wc grep head tail tee env export unset history sh source true false exit terminal gui vi javac java python pip jaot cc tcc ftpd sshd vncd öruggt_skel fjartengdur_birta run samples example tasks selftest ipconfig ip ifconfig ping route netstat ss ps top free df uptime poweroff";
@@ -19,7 +19,7 @@ public final class lína_ritill {
         if(bæti_COUNT<입력길이)return;
         for(int staða_INDEX=0;staða_INDEX<입력길이;staða_INDEX++)if(명령후보[staða_INDEX]!=명령해석기.Lína[staða_INDEX])return;
         후보수++;후보길이=bæti_COUNT+1;
-        for(int staða_INDEX=0;staða_INDEX<bæti_COUNT;staða_INDEX++)후보[staða_INDEX]=명령후보[staða_INDEX];후보[bæti_COUNT]=' ';
+        for(int staða_INDEX=0;staða_INDEX<bæti_COUNT;staða_INDEX++)frambjóðandi[staða_INDEX]=명령후보[staða_INDEX];frambjóðandi[bæti_COUNT]=' ';
     }
     static int myndavél_að_framan_VALUE(int 읽는자리) { if (읽는자리 > 0) { 읽는자리--; while (읽는자리 > 0 && (명령해석기.Lína[읽는자리] & 192) == 128) 읽는자리--; } return 읽는자리; }
     static int TIL_BAKA_VALUE(int 읽는자리) { if (읽는자리 < Stærð) { 읽는자리++; while (읽는자리 < Stærð && (명령해석기.Lína[읽는자리] & 192) == 128) 읽는자리++; } return 읽는자리; }
@@ -75,7 +75,7 @@ public final class lína_ritill {
         if (færsla_COUNT < samtala_COUNT || færsla_COUNT > 62) return;
         for (int Loop_INDEX = 0; Loop_INDEX < samtala_COUNT; Loop_INDEX++) if (gögn_ARRAY[Opna_staða + Loop_INDEX] != 명령해석기.Lína[접두말 + Loop_INDEX]) return;
         후보수++; 후보길이 = færsla_COUNT + 1;
-        for (int Loop_INDEX = 0; Loop_INDEX < færsla_COUNT; Loop_INDEX++) 후보[Loop_INDEX] = gögn_ARRAY[Opna_staða + Loop_INDEX]; 후보[færsla_COUNT] = skráasafn_númer ? '/' : ' ';
+        for (int Loop_INDEX = 0; Loop_INDEX < færsla_COUNT; Loop_INDEX++) frambjóðandi[Loop_INDEX] = gögn_ARRAY[Opna_staða + Loop_INDEX]; frambjóðandi[færsla_COUNT] = skráasafn_númer ? '/' : ' ';
     }
     static void lokið_VALUE() {
         if (!skipanalína || bendill_VALUE != Stærð) return;
@@ -104,14 +104,14 @@ public final class lína_ritill {
         }
         if (후보수 != 1) { bretti.직렬쓰기(7); return; }
         for (int Loop_INDEX = færsla_COUNT; Loop_INDEX < 후보길이 && Stærð < 명령해석기.Lína.length - 1; Loop_INDEX++) {
-            if (후보[Loop_INDEX] == ' ' && Loop_INDEX != 후보길이 - 1) 명령해석기.Lína[Stærð++] = '\\';
-            명령해석기.Lína[Stærð++] = 후보[Loop_INDEX];
+            if (frambjóðandi[Loop_INDEX] == ' ' && Loop_INDEX != 후보길이 - 1) 명령해석기.Lína[Stærð++] = '\\';
+            명령해석기.Lína[Stærð++] = frambjóðandi[Loop_INDEX];
         }
         bendill_VALUE = Stærð; 다시();
     }
     static int 탈출읽기() {
-        int 시작점 = bretti.밀리초();
-        while (bretti.밀리초() - 시작점 < 80) { int bæti_gögn = bretti.직렬읽기(); if (bæti_gögn >= 0) return bæti_gögn; bretti.YIELD_örgjörvi(); }
+        int 시작점 = bretti.millisekúnda();
+        while (bretti.millisekúnda() - 시작점 < 80) { int bæti_gögn = bretti.직렬읽기(); if (bæti_gögn >= 0) return bæti_gögn; bretti.YIELD_örgjörvi(); }
         return -1;
     }
     static void 탈출() {

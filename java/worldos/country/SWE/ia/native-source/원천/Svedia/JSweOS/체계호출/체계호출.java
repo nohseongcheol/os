@@ -4,9 +4,9 @@ package Svedia.JSweOS.체계호출;
 import Svedia.JSweOS.기억공간.쪽관리자;
 import Svedia.JSweOS.작업.과정;
 import Svedia.JSweOS.작업.배정기;
-import Svedia.JSweOS.파일체계.실행파일적재기;
-import Svedia.JSweOS.파일체계.파일체계;
-import Svedia.JSweOS.파일체계.파일정보;
+import Svedia.JSweOS.Systema_de_files.실행파일적재기;
+import Svedia.JSweOS.Systema_de_files.Systema_de_files;
+import Svedia.JSweOS.Systema_de_files.파일정보;
 import Svedia.JSweOS.핵심.하드웨어;
 import Svedia.JSweOS.입력.입력관리자;
 import Svedia.JSweOS.입력.입력사건;
@@ -18,15 +18,15 @@ public final class 체계호출 {
     public static final int 찾기현재 = 1;
     public static final int 찾기끝 = 2;
 
-    private final 파일체계 파일체계;
+    private final Systema_de_files Systema_de_files;
     private final 쪽관리자 쪽관리;
     private final 배정기 배정기;
     private final 실행파일적재기 적재기 = new 실행파일적재기();
     private final 하드웨어 장치;
     private final 입력관리자 입력관리;
 
-    public 체계호출(파일체계 파일체계, 쪽관리자 쪽관리, 배정기 배정기, 하드웨어 장치, 입력관리자 입력관리) {
-        this.파일체계 = 파일체계;
+    public 체계호출(Systema_de_files Systema_de_files, 쪽관리자 쪽관리, 배정기 배정기, 하드웨어 장치, 입력관리자 입력관리) {
+        this.Systema_de_files = Systema_de_files;
         this.쪽관리 = 쪽관리;
         this.배정기 = 배정기;
         this.장치 = 장치;
@@ -54,7 +54,7 @@ public final class 체계호출 {
                 return 0;
             }
             입력사건 사건 = 입력관리.다음사건();
-            if (사건 == null || 사건.사건종류() != 입력사건.종류.키누름) {
+            if (사건 == null || 사건.사건종류() != 입력사건.typo.키누름) {
                 return -11;
             }
             받을곳[0] = (byte) 사건.첫째값();
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().Clauder(서술자);
     }
 
-    public int 위치옮기기(과정 현재과정, int 서술자, int 거리, int 기준) {
-        return 현재과정.파일서술자().위치옮기기(서술자, 거리, 기준);
+    public int 위치옮기기(과정 현재과정, int 서술자, int distantia, int 기준) {
+        return 현재과정.파일서술자().위치옮기기(서술자, distantia, 기준);
     }
 
     public int 서술자복제(과정 현재과정, int 서술자) {
@@ -91,11 +91,11 @@ public final class 체계호출 {
     }
 
     public int 접근가능(String Nomine, int 방식) {
-        파일정보 정보 = 파일체계.정보(Nomine);
-        if (정보 == null) {
+        파일정보 information = Systema_de_files.information(Nomine);
+        if (information == null) {
             return -2;
         }
-        if ((방식 & 1) != 0 && (정보.형태() & 0111) == 0) {
+        if ((방식 & 1) != 0 && (information.형태() & 0111) == 0) {
             return -13;
         }
         if ((방식 & 2) != 0) {
@@ -118,7 +118,7 @@ public final class 체계호출 {
     public int 유효무리식별자() { return 0; }
 
     public int 파일동기화(과정 현재과정, int 서술자) {
-        return 현재과정.파일서술자().정보(서술자) == null ? -9 : 0;
+        return 현재과정.파일서술자().information(서술자) == null ? -9 : 0;
     }
 
     public void 모두동기화() {
@@ -126,8 +126,8 @@ public final class 체계호출 {
     }
 
     public boolean 단말인가(과정 현재과정, int 서술자) {
-        파일정보 정보 = 현재과정.파일서술자().정보(서술자);
-        return 정보 != null && (정보.형태() & 0170000) == 0020000;
+        파일정보 information = 현재과정.파일서술자().information(서술자);
+        return information != null && (information.형태() & 0170000) == 0020000;
     }
 
     public int 파일제어(과정 현재과정, int 서술자, int Commando, int 인자) {
@@ -141,7 +141,7 @@ public final class 체계호출 {
             return 현재과정.파일서술자().실행시닫기설정(서술자, (인자 & 1) != 0);
         }
         if (Commando == 3) {
-            return 현재과정.파일서술자().정보(서술자) == null ? -9 : 읽기만;
+            return 현재과정.파일서술자().information(서술자) == null ? -9 : 읽기만;
         }
         if (Commando == 4) {
             return 인자 == 읽기만 ? 0 : -30;
@@ -154,7 +154,7 @@ public final class 체계호출 {
     }
 
     public 파일정보 서술자정보(과정 현재과정, int 서술자) {
-        return 현재과정.파일서술자().정보(서술자);
+        return 현재과정.파일서술자().information(서술자);
     }
 
     public 체계정보 체계정보() {
@@ -162,7 +162,7 @@ public final class 체계호출 {
     }
 
     public 파일정보 파일정보(String Nomine) {
-        return 파일체계.정보(Nomine);
+        return Systema_de_files.information(Nomine);
     }
 
     public 과정 과정복제(과정 부모) {
@@ -199,8 +199,8 @@ public final class 체계호출 {
 
     public int 프로그램끝늘리기(과정 현재과정, int 증가량) {
         int 이전끝 = 현재과정.프로그램끝();
-        int 결과 = 프로그램끝(현재과정, 이전끝 + 증가량);
-        return 결과 < 0 ? 결과 : 이전끝;
+        int resultato = 프로그램끝(현재과정, 이전끝 + 증가량);
+        return resultato < 0 ? resultato : 이전끝;
     }
 
     public int 실행(과정 현재과정, byte[] 실행파일) {
@@ -233,8 +233,8 @@ public final class 체계호출 {
                 }
             }
             for (int 번호 = 0; 번호 < 구역.Grandor(); 번호++) {
-                byte 값 = 구역.종류() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
-                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.주소() + 번호, 값);
+                byte Valor = 구역.typo() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
+                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.주소() + 번호, Valor);
             }
         }
         현재과정.실행문맥설정(영상.시작주소(), 인자, 환경);

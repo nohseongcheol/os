@@ -17,7 +17,7 @@ public final class 기계어미리번역 {
         کوائف_پڑھن_والا(byte[] 입력자료) { کوائف = 입력자료; }
         byte[] 읽기(int لمبائی_قدر) {
             if (لمبائی_قدر < 0 || لمبائی_قدر > کوائف.length - 위치) throw new ترجمہ_نقص("잘린 درجہ_قدر 또는 حکم کوائف");
-            byte[] 결과 = Arrays.copyOfRange(کوائف, 위치, 위치 + لمبائی_قدر); 위치 += لمبائی_قدر; return 결과;
+            byte[] نَتِیجَہ = Arrays.copyOfRange(کوائف, 위치, 위치 + لمبائی_قدر); 위치 += لمبائی_قدر; return نَتِیجَہ;
         }
         int 한바이트() { if (위치 >= کوائف.length) throw new ترجمہ_نقص("잘린 حکم کوائف"); return کوائف[위치++] & 255; }
         int 두바이트() { return (한바이트() << 8) | 한바이트(); }
@@ -56,8 +56,8 @@ public final class 기계어미리번역 {
             پڑھن_والا_قدر.읽기(4);
             int 개수 = پڑھن_والا_قدر.두바이트(); 상수종류 = new int[개수]; مستقل_کوائف = new Object[개수];
             for (int 순번 = 1; 순번 < 개수; 순번++) {
-                int 종류 = پڑھن_والا_قدر.한바이트(); 상수종류[순번] = 종류;
-                switch (종류) {
+                int قسم = پڑھن_والا_قدر.한바이트(); 상수종류[순번] = قسم;
+                switch (قسم) {
                     case 1:
                         int لمبائی_قدر = پڑھن_والا_قدر.두바이트();
                         byte[] کریکٹر_بفر = پڑھن_والا_قدر.읽기(لمبائی_قدر), 길이붙인자료 = new byte[لمبائی_قدر + 2];
@@ -71,7 +71,7 @@ public final class 기계어미리번역 {
                     case 9: case 10: case 11: case 12: case 18:
                         مستقل_کوائف[순번] = new int[]{پڑھن_والا_قدر.두바이트(), پڑھن_والا_قدر.두바이트()}; break;
                     case 15: مستقل_کوائف[순번] = new int[]{پڑھن_والا_قدر.한바이트(), پڑھن_والا_قدر.두바이트()}; break;
-                    default: throw new ترجمہ_نقص("지원하지 않는 مستقل_قدر 종류: " + 종류);
+                    default: throw new ترجمہ_نقص("지원하지 않는 مستقل_قدر قسم: " + قسم);
                 }
             }
             پڑھن_والا_قدر.두바이트(); ناں = درجہ_ناں(پڑھن_والا_قدر.두바이트());
@@ -94,21 +94,21 @@ public final class 기계어미리번역 {
             return new طریقہ_حوالہ(درجہ_ناں(جوڑا_قدر[0]), 문자(ناں_جوڑا[0]), 문자(ناں_جوڑا[1]));
         }
         Map<String, byte[]> 속성읽기(کوائف_پڑھن_والا پڑھن_والا_قدر) {
-            Map<String, byte[]> 결과 = new LinkedHashMap<>();
+            Map<String, byte[]> نَتِیجَہ = new LinkedHashMap<>();
             int 개수 = پڑھن_والا_قدر.두바이트();
             for (int 순번 = 0; 순번 < 개수; 순번++) {
                 String وصف_ناں = 문자(پڑھن_والا_قدر.두바이트()); byte[] قدر = پڑھن_والا_قدر.읽기(پڑھن_والا_قدر.네바이트());
-                if (결과.put(وصف_ناں, قدر) != null) throw new ترجمہ_نقص("겹친 وصف_قدر: " + وصف_ناں);
+                if (نَتِیجَہ.put(وصف_ناں, قدر) != null) throw new ترجمہ_نقص("겹친 وصف_قدر: " + وصف_ناں);
             }
-            return 결과;
+            return نَتِیجَہ;
         }
         List<رکن_کوائف> 멤버읽기(کوائف_پڑھن_والا پڑھن_والا_قدر) {
-            List<رکن_کوائف> 결과 = new ArrayList<>(); int 개수 = پڑھن_والا_قدر.두바이트();
+            List<رکن_کوائف> نَتِیجَہ = new ArrayList<>(); int 개수 = پڑھن_والا_قدر.두바이트();
             for (int 순번 = 0; 순번 < 개수; 순번++) {
                 int پہنچ_داخلہ = پڑھن_والا_قدر.두바이트(); String طریقہ_داخلہ_ناں = 문자(پڑھن_والا_قدر.두바이트()), 서술 = 문자(پڑھن_والا_قدر.두바이트());
-                결과.add(new رکن_کوائف(پہنچ_داخلہ, طریقہ_داخلہ_ناں, 서술, 속성읽기(پڑھن_والا_قدر)));
+                نَتِیجَہ.add(new رکن_کوائف(پہنچ_داخلہ, طریقہ_داخلہ_ناں, 서술, 속성읽기(پڑھن_والا_قدر)));
             }
-            return 결과;
+            return نَتِیجَہ;
         }
     }
     static final class 함수형식 {
@@ -124,20 +124,20 @@ public final class 기계어미리번역 {
         }
     }
     static List<String> 형식읽기(String 서술) {
-        List<String> 결과 = new ArrayList<>();
+        List<String> نَتِیجَہ = new ArrayList<>();
         String[] 허용형식 = {"Ljava/lang/String;", "[I", "I", "Z", "B", "C", "S", "V"};
         for (int 위치 = 0; 위치 < 서술.length();) {
             String انتخاب_قدر = null;
             for (String وضع_قدر : 허용형식) if (서술.startsWith(وضع_قدر, 위치)) { انتخاب_قدر = وضع_قدر; break; }
             if (انتخاب_قدر == null) throw new ترجمہ_نقص("지원하지 않는 ڈیٹا_قسم: " + 서술);
-            결과.add(انتخاب_قدر); 위치 += انتخاب_قدر.length();
+            نَتِیجَہ.add(انتخاب_قدر); 위치 += انتخاب_قدر.length();
         }
-        return 결과;
+        return نَتِیجَہ;
     }
-    static String علامت(String 종류, String... 부분들) {
+    static String علامت(String قسم, String... 부분들) {
         try {
             byte[] ہیش_فائل = MessageDigest.getInstance("SHA-256").digest(String.join("\0", 부분들).getBytes(StandardCharsets.UTF_8));
-            StringBuilder متن = new StringBuilder("j_" + 종류 + "_");
+            StringBuilder متن = new StringBuilder("j_" + قسم + "_");
             for (int 순번 = 0; 순번 < 12; 순번++) متن.append(String.format(Locale.ROOT, "%02x", ہیش_فائل[순번] & 255));
             return متن.toString();
         } catch (Exception نقص) { throw new ترجمہ_نقص(نقص.toString()); }
@@ -347,7 +347,7 @@ public final class 기계어미리번역 {
             String[] جوڑا_قدر = لائن.split("\t"); ناں_جدول.put(جوڑا_قدر[0], جوڑا_قدر[1]);
         }
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
-        Matcher 찾개 = 토막식.matcher(ماخذ); StringBuffer 결과 = new StringBuffer();
+        Matcher 찾개 = 토막식.matcher(ماخذ); StringBuffer نَتِیجَہ = new StringBuffer();
         while (찾개.find()) {
             String ناں = 찾개.group(), 새이름 = ناں;
             if (!ناں.startsWith("//") && !ناں.startsWith("/*") && !ناں.startsWith("\"") && !ناں.startsWith("'") && !공개이름.contains(ناں)) {
@@ -360,9 +360,9 @@ public final class 기계어미리번역 {
                     새이름 = 표기.toString();
                 }
             }
-            찾개.appendReplacement(결과, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(نَتِیجَہ, Matcher.quoteReplacement(새이름));
         }
-        찾개.appendTail(결과); return 결과.toString();
+        찾개.appendTail(نَتِیجَہ); return نَتِیجَہ.toString();
     }
     String 엑스함수본문(طریقہ_حوالہ فعل_قدر, رکن_کوائف کوائف, Map<String,String> مشین_جدول, String ہدف) {
         String 표식 = علامت("method", فعل_قدر.부분들());

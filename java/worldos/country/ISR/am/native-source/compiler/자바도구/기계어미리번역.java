@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java መደብ_እሴት 파일에서 독립 ARM64 커널용 C 원문을 만든다. አዘጋጅ_b78e430d JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class ትርጉም_ስህተት extends RuntimeException {
-        ትርጉም_ስህተት(String 설명) { super(설명); }
+        ትርጉም_ስህተት(String ማጠቃለያ) { super(ማጠቃለያ); }
     }
     static final class ውሂብ_አንባቢ {
         final byte[] ውሂብ;
@@ -185,7 +185,7 @@ public final class 기계어미리번역 {
         for (int 순번 = 0; 순번 < 개수; 순번++) 인수들.add("word a" + 순번);
         return "static word " + ምልክት_ad6f1a96("method", ማጣቀሻ.부분들()) + "(" + (개수 == 0 ? "void" : String.join(", ", 인수들)) + ")";
     }
-    void ቼክ_የአካባቢ(int መረጃ_ጠቆመ, int 지역변수수) { if (መረጃ_ጠቆመ < 0 || መረጃ_ጠቆመ >= 지역변수수) throw new ትርጉም_ስህተት("የአካባቢ_ስፋት 변수 መረጃ_ጠቆመ ቅንጥብ ስህተት"); }
+    void ቼክ_የአካባቢ(int መረጃ_ጠቆመ, int 지역변수수) { if (መረጃ_ጠቆመ < 0 || መረጃ_ጠቆመ >= 지역변수수) throw new ትርጉም_ስህተት("የአካባቢ_ስፋት ተለዋዋጭ መረጃ_ጠቆመ ቅንጥብ ስህተት"); }
     void 분기넣기(List<String> ውጤት, Set<Integer> ቅርንጫፍ_ዝርዝር, int አካባቢ, int 이동량, String ሁኔታ) {
         int መድረሻ_እሴት = አካባቢ + 이동량; ቅርንጫፍ_ዝርዝር.add(መድረሻ_እሴት);
         ውጤት.add((ሁኔታ == null ? "" : "if (" + ሁኔታ + ") ") + "goto b" + መድረሻ_እሴት + ";");
@@ -195,7 +195,7 @@ public final class 기계어미리번역 {
         ውሂብ_አንባቢ አንባቢ_እሴት = new ውሂብ_አንባቢ(አካል_ውሂብ); int 쌓임깊이 = አንባቢ_እሴት.두바이트(), 지역변수수 = አንባቢ_እሴት.두바이트();
         ውሂብ_አንባቢ ትእዛዝ_ውሂብ = new ውሂብ_አንባቢ(አንባቢ_እሴት.ማንበቢያ(አንባቢ_እሴት.네바이트()));
         if (አንባቢ_እሴት.두바이트() != 0) throw new ትርጉም_ስህተት("try/catch/finally 미지원");
-        함수형식 ቅርጸት_እሴት = new 함수형식(ተግባር_እሴት.서술); if (지역변수수 < ቅርጸት_እሴት.인수.size()) throw new ትርጉም_ስህተት("매개변수보다 적은 የአካባቢ_ስፋት 변수");
+        함수형식 ቅርጸት_እሴት = new 함수형식(ተግባር_እሴት.서술); if (지역변수수 < ቅርጸት_እሴት.인수.size()) throw new ትርጉም_ስህተት("매개변수보다 적은 የአካባቢ_ስፋት ተለዋዋጭ");
         መደብ_ውሂብ መደብ_እሴት = 클래스들.get(ተግባር_እሴት.ባለቤት_እሴት);
         List<String> ውጤት = new ArrayList<>(); ውጤት.add(함수원형(ተግባር_እሴት) + " {");
         ውጤት.add("word s[" + Math.max(쌓임깊이, 1) + "], l[" + Math.max(지역변수수, 1) + "] = {0}, a,b,c,d; size_t sp = 0;");
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (ትእዛዝ_ውሂብ.አካባቢ % 4 != 0) ትእዛዝ_ውሂብ.한바이트();
                 int ነባሪ_እሴት = ትእዛዝ_ውሂብ.네바이트(); ውጤት.add("a = POP();");
                 if (ትእዛዝ == 170) {
-                    int 아래 = ትእዛዝ_ውሂብ.네바이트(), 위 = ትእዛዝ_ውሂብ.네바이트(); long 개수 = (long)위 - 아래 + 1;
+                    int ከ_ታች = ትእዛዝ_ውሂብ.네바이트(), ከ_ላይ = ትእዛዝ_ውሂብ.네바이트(); long 개수 = (long)ከ_ላይ - ከ_ታች + 1;
                     if (개수 < 1 || 개수 > (ትእዛዝ_ውሂብ.ውሂብ.length - ትእዛዝ_ውሂብ.አካባቢ) / 4) throw new ትርጉም_ስህተት("switch ቅንጥብ ስህተት");
-                    for (long እሴት = 아래; እሴት <= 위; እሴት++) 분기넣기(ውጤት, ቅርንጫፍ_ዝርዝር, አካባቢ, ትእዛዝ_ውሂብ.네바이트(), "(int32_t)a == (" + እሴት + ")");
+                    for (long እሴት = ከ_ታች; እሴት <= ከ_ላይ; እሴት++) 분기넣기(ውጤት, ቅርንጫፍ_ዝርዝር, አካባቢ, ትእዛዝ_ውሂብ.네바이트(), "(int32_t)a == (" + እሴት + ")");
                 } else {
                     int 개수 = ትእዛዝ_ውሂብ.네바이트(), ፊት_ውሂብ = 0;
                     if (개수 < 0 || 개수 > (ትእዛዝ_ውሂብ.ውሂብ.length - ትእዛዝ_ውሂብ.አካባቢ) / 8) throw new ትርጉም_ስህተት("switch መጠን ስህተት");
@@ -256,11 +256,11 @@ public final class 기계어미리번역 {
                 분기넣기(ውጤት, ቅርንጫፍ_ዝርዝር, አካባቢ, ነባሪ_እሴት, null);
             } else if (ትእዛዝ == 172 || ትእዛዝ == 176 || ትእዛዝ == 177) ውጤት.add("return " + (ትእዛዝ == 177 ? "0" : "POP()") + ";");
             else if (ትእዛዝ == 178 || ትእዛዝ == 179) {
-                ስልት_ማጣቀሻ ማጣቀሻ = መደብ_እሴት.ማጣቀሻ(ትእዛዝ_ውሂብ.두바이트()); if (!필드들.containsKey(ማጣቀሻ)) throw new ትርጉም_ስህተት("알 수 없는 መስክ_እሴት");
+                ስልት_ማጣቀሻ ማጣቀሻ = መደብ_እሴት.ማጣቀሻ(ትእዛዝ_ውሂብ.두바이트()); if (!필드들.containsKey(ማጣቀሻ)) throw new ትርጉም_ስህተት("알 ቁጥር 없는 መስክ_እሴት");
                 ውጤት.add(ምልክት_ad6f1a96("init", ማጣቀሻ.ባለቤት_እሴት) + "();"); String መስክ_እሴት = ምልክት_ad6f1a96("field", ማጣቀሻ.부분들());
                 ውጤት.add(ትእዛዝ == 178 ? "PUSH(" + መስክ_እሴት + ");" : መስክ_እሴት + " = POP();");
             } else if (ትእዛዝ == 184) {
-                ስልት_ማጣቀሻ ማጣቀሻ = መደብ_እሴት.ማጣቀሻ(ትእዛዝ_ውሂብ.두바이트()); if (!함수들.containsKey(ማጣቀሻ)) throw new ትርጉም_ስህተት("알 수 없는 ተግባር_እሴት");
+                ስልት_ማጣቀሻ ማጣቀሻ = መደብ_እሴት.ማጣቀሻ(ትእዛዝ_ውሂብ.두바이트()); if (!함수들.containsKey(ማጣቀሻ)) throw new ትርጉም_ስህተት("알 ቁጥር 없는 ተግባር_እሴት");
                 함수형식 호출형식 = new 함수형식(ማጣቀሻ.서술); int 개수 = 호출형식.인수.size();
                 ውጤት.add(ምልክት_ad6f1a96("init", ማጣቀሻ.ባለቤት_እሴት) + "();"); ውጤት.add("if(sp < " + 개수 + ") kernel_panic(\"call stack underflow\"); sp -= " + 개수 + ";");
                 List<String> 호출인수 = new ArrayList<>(); for (int 순번 = 0; 순번 < 개수; 순번++) 호출인수.add("s[sp + " + 순번 + "]");
@@ -295,7 +295,7 @@ public final class 기계어미리번역 {
         }
         if (የተመረጠ_እሴት == null || (함수들.get(የተመረጠ_እሴት).መዳረሻ_ምዝግብ & 0x100) != 0) throw new ትርጉም_ስህተት("내보낼 함수가 없음 또는 native ተግባር_እሴት");
         함수형식 ቅርጸት_እሴት = new 함수형식(የተመረጠ_እሴት.서술);
-        if ((진입점여부 && !ቅርጸት_እሴት.인수.isEmpty()) || !Arrays.asList("V", "I").contains(ቅርጸት_እሴት.반환)) throw new ትርጉም_ስህተት("ምዝግብ_ቦታ_እሴት 또는 C 경계 ቅርጸት_እሴት ስህተት");
+        if ((진입점여부 && !ቅርጸት_እሴት.인수.isEmpty()) || !Arrays.asList("V", "I").contains(ቅርጸት_እሴት.반환)) throw new ትርጉም_ስህተት("ምዝግብ_ቦታ_እሴት 또는 C ወሰን ቅርጸት_እሴት ስህተት");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
         for (int 순번 = 0; 순번 < ቅርጸት_እሴት.인수.size(); 순번++) {
             if (!ቅርጸት_እሴት.인수.get(순번).equals("I")) throw new ትርጉም_ስህተት("C 경계는 int 인수만 ድገፍ_እሴት");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = 토막식.matcher(ምንጭ); StringBuffer ልኬት = new StringBuffer();
         while (찾개.find()) {
-            String ስም = 찾개.group(), 새이름 = ስም;
+            String ስም = 찾개.group(), አዲስ_ስም = ስም;
             if (!ስም.startsWith("//") && !ስም.startsWith("/*") && !ስም.startsWith("\"") && !ስም.startsWith("'") && !공개이름.contains(ስም)) {
-                새이름 = ስም_ሰንጠረዥ.getOrDefault(ስም, ስም);
-                if (ስም.matches("a[0-9]+")) 새이름 = "인수" + ስም.substring(1);
-                if (ስም.matches("b[0-9]+")) 새이름 = "ቅርንጫፍ" + ስም.substring(1);
+                አዲስ_ስም = ስም_ሰንጠረዥ.getOrDefault(ስም, ስም);
+                if (ስም.matches("a[0-9]+")) አዲስ_ስም = "인수" + ስም.substring(1);
+                if (ስም.matches("b[0-9]+")) አዲስ_ስም = "ቅርንጫፍ" + ስም.substring(1);
                 if (범용표기) {
                     StringBuilder አጻጻፍ_እሴት = new StringBuilder();
-                    for (char ቁምፊ_እሴት : 새이름.toCharArray()) አጻጻፍ_እሴት.append(ቁምፊ_እሴት < 128 ? Character.toString(ቁምፊ_እሴት) : String.format(Locale.ROOT, "\\u%04x", (int)ቁምፊ_እሴት));
-                    새이름 = አጻጻፍ_እሴት.toString();
+                    for (char ቁምፊ_እሴት : አዲስ_ስም.toCharArray()) አጻጻፍ_እሴት.append(ቁምፊ_እሴት < 128 ? Character.toString(ቁምፊ_እሴት) : String.format(Locale.ROOT, "\\u%04x", (int)ቁምፊ_እሴት));
+                    አዲስ_ስም = አጻጻፍ_እሴት.toString();
                 }
             }
-            찾개.appendReplacement(ልኬት, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(ልኬት, Matcher.quoteReplacement(አዲስ_ስም));
         }
         찾개.appendTail(ልኬት); return ልኬት.toString();
     }
@@ -376,7 +376,7 @@ public final class 기계어미리번역 {
         ውሂብ_አንባቢ አንባቢ_እሴት = new ውሂብ_አንባቢ(የጽሁፍ_አካል); አንባቢ_እሴት.두바이트(); int 지역수 = አንባቢ_እሴት.두바이트();
         ውሂብ_አንባቢ ትእዛዝ_ውሂብ = new ውሂብ_አንባቢ(አንባቢ_እሴት.ማንበቢያ(አንባቢ_እሴት.네바이트()));
         if (አንባቢ_እሴት.두바이트() != 0) throw new ትርጉም_ስህተት("try/catch/finally 미지원");
-        함수형식 ቅርጸት_እሴት = new 함수형식(ተግባር_እሴት.서술); if (지역수 < ቅርጸት_እሴት.인수.size()) throw new ትርጉም_ስህተት("매개변수보다 적은 የአካባቢ_ስፋት 변수");
+        함수형식 ቅርጸት_እሴት = new 함수형식(ተግባር_እሴት.서술); if (지역수 < ቅርጸት_እሴት.인수.size()) throw new ትርጉም_ስህተት("매개변수보다 적은 የአካባቢ_ስፋት ተለዋዋጭ");
         Collections.addAll(መስመር,".text",".globl " + 표식,".type " + 표식 + ", @function",표식 + ":","pushl %ebp","movl %esp, %ebp","subl $" + 지역수 * 4 + ", %esp");
         for (int 순번 = 0; 순번 < ቅርጸት_እሴት.인수.size(); 순번++) Collections.addAll(መስመር,"movl " + (8 + 4 * (ቅርጸት_እሴት.인수.size() - 순번 - 1)) + "(%ebp), %eax","movl %eax, -" + (4 * (순번 + 1)) + "(%ebp)");
         መደብ_ውሂብ መደብ_እሴት = 클래스들.get(ተግባር_እሴት.ባለቤት_እሴት); Set<Integer> 경계들 = new HashSet<>(), ቅርንጫፍ_ዝርዝር = new HashSet<>();
@@ -419,21 +419,21 @@ public final class 기계어미리번역 {
             } else if (ትእዛዝ == 170 || ትእዛዝ == 171) {
                 while (ትእዛዝ_ውሂብ.አካባቢ % 4 != 0) ትእዛዝ_ውሂብ.한바이트();
                 int ነባሪ_እሴት = አካባቢ + ትእዛዝ_ውሂብ.네바이트(); ቅርንጫፍ_ዝርዝር.add(ነባሪ_እሴት); መስመር.add("popl %eax");
-                int 개수, 아래 = 0;
-                if (ትእዛዝ == 170) { 아래 = ትእዛዝ_ውሂብ.네바이트(); int 위 = ትእዛዝ_ውሂብ.네바이트(); long ርዝመት_እሴት = (long)위 - 아래 + 1; if (ርዝመት_እሴት < 1 || ርዝመት_እሴት > (ትእዛዝ_ውሂብ.ውሂብ.length - ትእዛዝ_ውሂብ.አካባቢ) / 4) throw new ትርጉም_ስህተት("switch ቅንጥብ ስህተት"); 개수 = (int)ርዝመት_እሴት; }
+                int 개수, ከ_ታች = 0;
+                if (ትእዛዝ == 170) { ከ_ታች = ትእዛዝ_ውሂብ.네바이트(); int ከ_ላይ = ትእዛዝ_ውሂብ.네바이트(); long ርዝመት_እሴት = (long)ከ_ላይ - ከ_ታች + 1; if (ርዝመት_እሴት < 1 || ርዝመት_እሴት > (ትእዛዝ_ውሂብ.ውሂብ.length - ትእዛዝ_ውሂብ.አካባቢ) / 4) throw new ትርጉም_ስህተት("switch ቅንጥብ ስህተት"); 개수 = (int)ርዝመት_እሴት; }
                 else { 개수 = ትእዛዝ_ውሂብ.네바이트(); if (개수 < 0 || 개수 > (ትእዛዝ_ውሂብ.ውሂብ.length - ትእዛዝ_ውሂብ.አካባቢ) / 8) throw new ትርጉም_ስህተት("switch መጠን ስህተት"); }
                 for (int 순번 = 0; 순번 < 개수; 순번++) {
-                    int እሴት = ትእዛዝ == 170 ? 아래 + 순번 : ትእዛዝ_ውሂብ.네바이트(), መድረሻ_እሴት = አካባቢ + ትእዛዝ_ውሂብ.네바이트(); ቅርንጫፍ_ዝርዝር.add(መድረሻ_እሴት);
+                    int እሴት = ትእዛዝ == 170 ? ከ_ታች + 순번 : ትእዛዝ_ውሂብ.네바이트(), መድረሻ_እሴት = አካባቢ + ትእዛዝ_ውሂብ.네바이트(); ቅርንጫፍ_ዝርዝር.add(መድረሻ_እሴት);
                     Collections.addAll(መስመር,"cmpl $" + እሴት + ", %eax","je " + 표식 + "_b" + መድረሻ_እሴት);
                 }
                 መስመር.add("jmp " + 표식 + "_b" + ነባሪ_እሴት);
             } else if (ትእዛዝ == 172 || ትእዛዝ == 176 || ትእዛዝ == 177) {
                 if (ትእዛዝ != 177) መስመር.add("popl %eax"); Collections.addAll(መስመር,"leave","ret");
             } else if (ትእዛዝ == 178 || ትእዛዝ == 179) {
-                ስልት_ማጣቀሻ ማጣቀሻ = መደብ_እሴት.ማጣቀሻ(ትእዛዝ_ውሂብ.두바이트()); if (!필드들.containsKey(ማጣቀሻ)) throw new ትርጉም_ስህተት("알 수 없는 መስክ_እሴት");
+                ስልት_ማጣቀሻ ማጣቀሻ = መደብ_እሴት.ማጣቀሻ(ትእዛዝ_ውሂብ.두바이트()); if (!필드들.containsKey(ማጣቀሻ)) throw new ትርጉም_ስህተት("알 ቁጥር 없는 መስክ_እሴት");
                 Collections.addAll(መስመር,"call " + ምልክት_ad6f1a96("init",ማጣቀሻ.ባለቤት_እሴት),(ትእዛዝ == 178 ? "pushl " : "popl ") + ምልክት_ad6f1a96("field",ማጣቀሻ.부분들()));
             } else if (ትእዛዝ == 184) {
-                ስልት_ማጣቀሻ ማጣቀሻ = መደብ_እሴት.ማጣቀሻ(ትእዛዝ_ውሂብ.두바이트()); if (!함수들.containsKey(ማጣቀሻ)) throw new ትርጉም_ስህተት("알 수 없는 ተግባር_እሴት");
+                ስልት_ማጣቀሻ ማጣቀሻ = መደብ_እሴት.ማጣቀሻ(ትእዛዝ_ውሂብ.두바이트()); if (!함수들.containsKey(ማጣቀሻ)) throw new ትርጉም_ስህተት("알 ቁጥር 없는 ተግባር_እሴት");
                 함수형식 호출형식 = new 함수형식(ማጣቀሻ.서술); Collections.addAll(መስመር,"call " + ምልክት_ad6f1a96("init",ማጣቀሻ.ባለቤት_እሴት),"call " + ምልክት_ad6f1a96("method",ማጣቀሻ.부분들()));
                 if (!호출형식.인수.isEmpty()) መስመር.add("addl $" + 호출형식.인수.size() * 4 + ", %esp");
                 if (!호출형식.반환.equals("V")) መስመር.add("pushl %eax");
@@ -508,10 +508,10 @@ public final class 기계어미리번역 {
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",መደብ_ዱካ.toString(),"-sourcepath",መደብ_ዱካ.toString(),"-d",መደብ_ዱካ.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int 원문수 = 0;
-            for (Path 입력 : 입력들) {
-                if (ውጤት.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new ትርጉም_ስህተት("ውጤት 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); 원문수++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path ማስገቢያ : 입력들) {
+                if (ውጤት.toAbsolutePath().normalize().equals(ማስገቢያ.toAbsolutePath().normalize())) throw new ትርጉም_ስህተት("ውጤት 파일과 입력이 같음");
+                if (ማስገቢያ.toString().endsWith(".java")) { 자바명령.add(ማስገቢያ.toString()); 원문수++; }
+                else if (ማስገቢያ.toString().endsWith(".class")) 바이트코드.add(ማስገቢያ);
                 else throw new ትርጉም_ስህተት(".java 또는 .class만 ድገፍ_እሴት");
             }
             if (원문수 > 0) ፈጽም_መሳሪያ(자바명령);
@@ -535,9 +535,9 @@ public final class 기계어미리번역 {
             Files.writeString(Paths.get(ውጤት + ".s"),조립,StandardCharsets.UTF_8);
             List<String> ምልክት_ውሂብ = new ArrayList<>(), የምንጭ_ውሂብ = new ArrayList<>();
             for (ስልት_ማጣቀሻ ማጣቀሻ : 변환.함수들.keySet()) ምልክት_ውሂብ.add(ውሂብ_ኅብረቁምፊ(ምልክት_ad6f1a96("method",ማጣቀሻ.부분들())) + ":" + ውሂብ_ኅብረቁምፊ(ማጣቀሻ.ባለቤት_እሴት + "." + ማጣቀሻ.ስም + ማጣቀሻ.서술));
-            for (Path 입력 : 입력들) {
-                byte[] ሃሽ_ፋይል = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder ጽሁፍ = new StringBuilder(); for (byte እሴት : ሃሽ_ፋይል) ጽሁፍ.append(String.format(Locale.ROOT,"%02x",እሴት & 255));
-                የምንጭ_ውሂብ.add(ውሂብ_ኅብረቁምፊ(입력.toAbsolutePath().toString()) + ":" + ውሂብ_ኅብረቁምፊ(ጽሁፍ.toString()));
+            for (Path ማስገቢያ : 입력들) {
+                byte[] ሃሽ_ፋይል = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(ማስገቢያ)); StringBuilder ጽሁፍ = new StringBuilder(); for (byte እሴት : ሃሽ_ፋይል) ጽሁፍ.append(String.format(Locale.ROOT,"%02x",እሴት & 255));
+                የምንጭ_ውሂብ.add(ውሂብ_ኅብረቁምፊ(ማስገቢያ.toAbsolutePath().toString()) + ":" + ውሂብ_ኅብረቁምፊ(ጽሁፍ.toString()));
             }
             Files.writeString(Paths.get(ውጤት + ".json"),"{\"target\":" + ውሂብ_ኅብረቁምፊ(ዓላማ) + ",\"entry\":" + ውሂብ_ኅብረቁምፊ(ምዝግብ_ቦታ) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",ምልክት_ውሂብ) + "},\"sources\":{" + String.join(",",የምንጭ_ውሂብ) + "}}\n",StandardCharsets.UTF_8);
         } finally {
@@ -559,13 +559,13 @@ public final class 기계어미리번역 {
                     case "--export": 내보냄.add(인수[++순번]); break;
                     case "-o": 출력경로 = Paths.get(인수[++순번]); break;
                     case "--ucn": 범용표기 = true; break;
-                    default: if (እሴት.startsWith("-")) throw new ትርጉም_ስህተት("알 수 없는 옵션: " + እሴት); ዱካ_ዝርዝር.add(Paths.get(እሴት));
+                    default: if (እሴት.startsWith("-")) throw new ትርጉም_ስህተት("알 ቁጥር 없는 옵션: " + እሴት); ዱካ_ዝርዝር.add(Paths.get(እሴት));
                 }
             }
             if (ምዝግብ_ቦታ == null || 출력경로 == null || ዱካ_ዝርዝር.isEmpty()) throw new ትርጉም_ስህተት("--entry, -o, መደብ_እሴት 파일이 필요합니다");
             Path ሃብት_እሴት = Paths.get(System.getProperty("jkoros.compiler.resources"));
             if (엑스대상 != null) {
-                if (!Arrays.asList("linux","kernel","user").contains(엑스대상)) throw new ትርጉም_ስህተት("알 수 없는 ፈጽም_ትእዛዝ ዓላማ");
+                if (!Arrays.asList("linux","kernel","user").contains(엑스대상)) throw new ትርጉም_ስህተት("알 ቁጥር 없는 ፈጽም_ትእዛዝ ዓላማ");
                 엑스번역(ዱካ_ዝርዝር,엑스대상,ምዝግብ_ቦታ,내보냄,출력경로,ሃብት_እሴት); return;
             }
             String ምንጭ = new 기계어미리번역(ዱካ_ዝርዝር, ዓላማ, 낱말수, ሃብት_እሴት).አዘጋጅ(ምዝግብ_ቦታ, 내보냄, 범용표기);

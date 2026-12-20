@@ -2,16 +2,16 @@
 package Раҫҫей.JRusOS.파일체계;
 
 public final class 파일정보 {
-    private final int 크기;
+    private final int Виҫи;
     private final int 형태;
 
-    public 파일정보(int 크기, int 형태) {
-        this.크기 = 크기;
+    public 파일정보(int Виҫи, int 형태) {
+        this.Виҫи = Виҫи;
         this.형태 = 형태;
     }
 
-    public int 크기() {
-        return 크기;
+    public int Виҫи() {
+        return Виҫи;
     }
 
     public int 형태() {

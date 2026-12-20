@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (tshupane==10) return "poweroff";
         return "help";
     }
-    static String 설명(int tshupane) {
+    static String Tlhaloso(int tshupane) {
         if (tshupane==0) return "IPv4 settings: address, netmask, gateway";
         if (tshupane==1) return "IPv4 interface and route tools";
         if (tshupane==2) return "ICMP echo and round-trip time";

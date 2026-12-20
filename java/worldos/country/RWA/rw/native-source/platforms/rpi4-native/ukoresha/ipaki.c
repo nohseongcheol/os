@@ -84,13 +84,17 @@ int 꾸러미열기(const char *dosiye_icyinjizwa_izina) {
         unsigned uburebure_amakurushingiro=umugerekashakiro_agaciro-ihuriro;if(umugerekashakiro_agaciro<(unsigned)itsinda_ingano)umugerekashakiro_agaciro++;if(uburebure_amakurushingiro && 꾸러미명세[ihuriro+uburebure_amakurushingiro-1]=='\r')uburebure_amakurushingiro--;
         if(사용량 && uburebure_amakurushingiro && 꾸러미명세[ihuriro]==' ') {ihuriro++;uburebure_amakurushingiro--;}
         else {
-            int 결과=ikiranga_amakurushingiro(논리크기,사용량,&진입점있음);if(결과)return 결과;
+            int Igisubizo=ikiranga_amakurushingiro(논리크기,사용량,&진입점있음);if(Igisubizo)return Igisubizo;
             사용량=0;if(!uburebure_amakurushingiro)break;
         }
         if(uburebure_amakurushingiro>sizeof(논리크기)-사용량)return -8;
         for(unsigned 순번=0;순번<uburebure_amakurushingiro;순번++)논리크기[사용량++]=꾸러미명세[ihuriro+순번];
     }
     /* The last attribute may be followed by only one newline. */
-    int 결과=ikiranga_amakurushingiro(논리크기,사용량,&진입점있음);if(결과)return 결과;
+    int Igisubizo=ikiranga_amakurushingiro(논리크기,사용량,&진입점있음);if(Igisubizo)return Igisubizo;
     return 진입점있음?0:-8;
 }
+
+extern __typeof__(꾸러미열기) jar_open __attribute__((alias("꾸러미열기")));
+extern __typeof__(꾸러미읽기) jar_read __attribute__((alias("꾸러미읽기")));
+extern __typeof__(꾸러미진입클래스) jar_main __attribute__((alias("꾸러미진입클래스")));

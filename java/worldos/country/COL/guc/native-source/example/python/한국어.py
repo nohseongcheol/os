@@ -31,14 +31,14 @@ def 글부호화(글):
 def 글해독(atijaaya):
     return atijaaya.decode("utf-8")
 
-def 파일읽기(이름):
-    return 운영호출(a_yatawajiraaya_a_laülaasü.read, 이름)
+def 파일읽기(anülia):
+    return 운영호출(a_yatawajiraaya_a_laülaasü.read, anülia)
 
-def ashajaa_anaajaalaa(이름, atijaaya):
-    return 운영호출(a_yatawajiraaya_a_laülaasü.write, 이름, atijaaya)
+def ashajaa_anaajaalaa(anülia, atijaaya):
+    return 운영호출(a_yatawajiraaya_a_laülaasü.write, anülia, atijaaya)
 
-def 파일지우기(이름):
-    return 운영호출(a_yatawajiraaya_a_laülaasü.remove, 이름)
+def 파일지우기(anülia):
+    return 운영호출(a_yatawajiraaya_a_laülaasü.remove, anülia)
 
 def 전문통신열기(접속번호):
     return 운영호출(a_yatawajiraaya_a_laülaasü.udp_open, 접속번호)

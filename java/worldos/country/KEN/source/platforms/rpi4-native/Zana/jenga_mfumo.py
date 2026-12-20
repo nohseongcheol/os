@@ -58,7 +58,7 @@ def endesha():
         if ishara_thamani.startswith('jstream_') or ishara_thamani.startswith('jnet_') and ishara_thamani not in ('jnet_put', 'jnet_get'):
             hamisha_jedwali[ishara_thamani.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = hamisha_jedwali.pop(ishara_thamani)
     예제들 = ['public final class fungasha { public static void Andaa() {']
-    for njia in sorted((기준 / '예제').iterdir()):
+    for njia in sorted((기준 / 'mifano').iterdir()):
         if njia.is_file():
             예제들.append('명령해석기.tuli_faili(%s, %s);' %
                 (json.dumps(njia.name), json.dumps(njia.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -91,7 +91,7 @@ def endesha():
             (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 기준 / 'mashine/mtumiaji.c', 'user.o'),
             (시언어번역기, [], 기준 / '부팅/ingizo_pointi_thamani.S', 'entry.o'),
             (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 포직스경로 / 'UNGANISHA.c', 'posix.o'),
-            (시플플번역기, ['-std=c++11', '-fno-exceptions', '-fno-rtti', '-Wall', '-Wextra', '-Werror'], 기준 / '시험/파일호출.cpp', 'cpp.o')]
+            (시플플번역기, ['-std=c++11', '-fno-exceptions', '-fno-rtti', '-Wall', '-Wextra', '-Werror'], 기준 / 'Majaribio/파일호출.cpp', 'cpp.o')]
     for 번역기, 추가영역, 원본자료, 출력결과 in 빌드작업:
         원본설정 = [faili_ingizo for faili_ingizo in usanidi_Huduma_ya_Uhamisho_wa_Ujasusi_wa_Mandharinyuma if faili_ingizo != '-mgeneral-regs-only'] if 원본자료.suffix == '.S' else usanidi_Huduma_ya_Uhamisho_wa_Ujasusi_wa_Mandharinyuma
         tekeleza_amri([번역기] + 원본설정 + 추가영역 + 포함인수 + ['-c', 원본자료, '-o', jenga_njia / 출력결과])

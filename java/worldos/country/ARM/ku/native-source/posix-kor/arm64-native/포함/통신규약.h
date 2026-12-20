@@ -27,7 +27,7 @@ struct 인터넷통신주소 {
     uint16_t 주소갈래;
     uint16_t 접속번호;
     struct 인터넷주소값 인터넷주소;
-    unsigned char 여백[8];
+    unsigned char Kelek[8];
 };
 typedef struct 통신주소 통신주소형;
 typedef struct 인터넷통신주소 인터넷통신주소형;
@@ -38,29 +38,29 @@ typedef char 인터넷통신주소배치검사[(offsetof(struct 인터넷통신�
 extern "C" {
 #endif
 int 통신종단점만들기(int 주소갈래, int 통신방식, int 전송규약);
-int 통신주소묶기(int 종단, const struct 통신주소 *주소, 통신주소길이형 길이);
-intptr_t 자료전문보내기(int 종단, const void *자료, size_t 개수, int 선택, const struct 통신주소 *주소, 통신주소길이형 길이);
-intptr_t 자료전문받기(int 종단, void *자료, size_t 개수, int 선택, struct 통신주소 *주소, 통신주소길이형 *길이);
-int 통신주소읽기(int 종단, struct 통신주소 *주소, 통신주소길이형 *길이);
-int 통신연결하기(int 종단, const struct 통신주소 *주소, 통신주소길이형 길이);
+int 통신주소묶기(int 종단, const struct 통신주소 *주소, 통신주소길이형 dirêjahî);
+intptr_t 자료전문보내기(int 종단, const void *자료, size_t 개수, int Hilbijartin, const struct 통신주소 *주소, 통신주소길이형 dirêjahî);
+intptr_t 자료전문받기(int 종단, void *자료, size_t 개수, int Hilbijartin, struct 통신주소 *주소, 통신주소길이형 *dirêjahî);
+int 통신주소읽기(int 종단, struct 통신주소 *주소, 통신주소길이형 *dirêjahî);
+int 통신연결하기(int 종단, const struct 통신주소 *주소, 통신주소길이형 dirêjahî);
 int 통신연결기다리기(int 종단, int 대기수);
-int 통신연결받기(int 종단, struct 통신주소 *주소, 통신주소길이형 *길이);
+int 통신연결받기(int 종단, struct 통신주소 *주소, 통신주소길이형 *dirêjahî);
 
 int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
 int pk_listen(int fd, int backlog);
 int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
 int pk_socket(int domain, int type, int protocol);
 int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
+intptr_t pk_sendto(int fd, const void *buffer, size_t count, int Vebijêrk, const struct pk_sockaddr *address, pk_socklen_t length);
+intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int Vebijêrk, struct pk_sockaddr *address, pk_socklen_t *length);
 int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
 #ifdef __cplusplus
 }
 #endif
-static inline uint16_t 망차례짧은수(uint16_t 값) { return (uint16_t)((값 >> 8) | (값 << 8)); }
-static inline uint32_t 망차례정수(uint32_t 값) { return ((값 & 255u) << 24) | ((값 & 0xff00u) << 8) | ((값 >> 8) & 0xff00u) | (값 >> 24); }
-static inline uint16_t 장치차례짧은수(uint16_t 값) { return 망차례짧은수(값); }
-static inline uint32_t 장치차례정수(uint32_t 값) { return 망차례정수(값); }
+static inline uint16_t 망차례짧은수(uint16_t Nirx) { return (uint16_t)((Nirx >> 8) | (Nirx << 8)); }
+static inline uint32_t 망차례정수(uint32_t Nirx) { return ((Nirx & 255u) << 24) | ((Nirx & 0xff00u) << 8) | ((Nirx >> 8) & 0xff00u) | (Nirx >> 24); }
+static inline uint16_t 장치차례짧은수(uint16_t Nirx) { return 망차례짧은수(Nirx); }
+static inline uint32_t 장치차례정수(uint32_t Nirx) { return 망차례정수(Nirx); }
 static inline uint16_t pk_htons(uint16_t x) { return 망차례짧은수(x); }
 static inline uint32_t pk_htonl(uint32_t x) { return 망차례정수(x); }
 #endif

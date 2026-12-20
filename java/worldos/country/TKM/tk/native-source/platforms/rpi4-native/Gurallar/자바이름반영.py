@@ -8,7 +8,7 @@ from pathlib import Path
 대응 = json.loads((기준 / '명명/자바이름.json').read_text())
 토막식 = re.compile(r'//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[\w$]+|[^\w\s]', re.UNICODE)
 hasaba_alyş_setir = []
-for katalog_baha in ('Çeşme', 'ulanyjy/자바', '한국어자바'):
+for katalog_baha in ('Çeşme', 'ulanyjy/Java', '한국어자바'):
     for Ýol in sorted((기준 / katalog_baha).rglob('*.java')):
         Çeşme = Ýol.read_text()
         토막들 = list(토막식.finditer(Çeşme))

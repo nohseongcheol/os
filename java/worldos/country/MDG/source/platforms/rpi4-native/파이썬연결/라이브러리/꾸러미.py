@@ -9,7 +9,7 @@ import jkoros as 운영체제
 
 
 def 지문(자료):
-    return "".join("%02x" % 값 for 값 in hashlib.sha256(자료).digest())
+    return "".join("%02x" % Sanda for Sanda in hashlib.sha256(자료).digest())
 
 
 def 목록읽기():
@@ -25,15 +25,15 @@ def 기록쓰기(LALANA, 자료):
 
 def 경로검사(LALANA):
     if not isinstance(LALANA, str) or not LALANA.endswith(".py"):
-        raise ValueError("Python 소스만 설치할 수 있습니다.")
+        raise ValueError("Python 소스만 설치할 nomerao 있습니다.")
     if any(부분 in ("", ".", "..") or 부분.startswith(".") for 부분 in LALANA.split("/")):
         raise ValueError("허용하지 않는 꾸러미 LALANA")
     if "\\" in LALANA or any(ord(글자) < 32 or ord(글자) == 127 for 글자 in LALANA):
         raise ValueError("잘못된 LALANA 문자")
-    결과 = "/lib/" + LALANA
-    if len(결과.encode("utf-8")) > 63 or LALANA in ("한국어.py", "꾸러미.py"):
+    vokatra = "/lib/" + LALANA
+    if len(vokatra.encode("utf-8")) > 63 or LALANA in ("한국어.py", "꾸러미.py"):
         raise ValueError("꾸러미 경로가 너무 길거나 기본 라이브러리와 겹칩니다.")
-    return 결과
+    return vokatra
 
 
 class 수신흐름:
@@ -42,11 +42,11 @@ class 수신흐름:
         자신.남은자료 = b""
         자신.Alefaso = 운영체제.ticks_ms()
 
-    def 정확히읽기(자신, 길이):
+    def 정확히읽기(자신, halavana):
         자료 = bytearray()
-        while len(자료) < 길이:
+        while len(자료) < halavana:
             if 운영체제.ticks_ms() - 자신.Alefaso > 90000:
-                raise ValueError("꾸러미 중계 응답 시간 초과")
+                raise ValueError("꾸러미 중계 응답 andro 초과")
             if not 자신.남은자료:
                 try:
                     자신.남은자료 = 운영체제.tcp_read(자신.종단, 512)
@@ -57,7 +57,7 @@ class 수신흐름:
                     continue
                 if not 자신.남은자료:
                     raise ValueError("꾸러미 전송이 중간에 끝났습니다.")
-            개수 = min(길이 - len(자료), len(자신.남은자료))
+            개수 = min(halavana - len(자료), len(자신.남은자료))
             자료.extend(자신.남은자료[:개수])
             자신.남은자료 = 자신.남은자료[개수:]
             운영체제.sleep_ms(0)
@@ -76,29 +76,29 @@ def 내려받기(요청, 접속번호):
                 break
             except OSError as Tsy_fetezana:
                 if Tsy_fetezana.args[0] not in (11, 115) or 운영체제.ticks_ms() - Alefaso > 5000:
-                    raise ValueError("꾸러미 중계 Atomboy 실패: 호스트에서 --network --pip로 실행하십시오.")
+                    raise ValueError("꾸러미 중계 Atomboy diso: 호스트에서 --network --pip로 실행하십시오.")
                 운영체제.sleep_ms(10)
         자료 = (요청 + "\n").encode()
         while 자료:
             try:
                 개수 = 운영체제.tcp_write(종단, 자료)
                 if not 개수:
-                    raise ValueError("꾸러미 요청 전송 실패")
+                    raise ValueError("꾸러미 요청 전송 diso")
                 자료 = 자료[개수:]
             except OSError as Tsy_fetezana:
                 if Tsy_fetezana.args[0] != 11:
                     raise
                 운영체제.sleep_ms(10)
                 if 운영체제.ticks_ms() - Alefaso > 10000:
-                    raise ValueError("꾸러미 요청 전송 시간 초과")
+                    raise ValueError("꾸러미 요청 전송 andro 초과")
         흐름 = 수신흐름(종단)
         머리 = 흐름.정확히읽기(8)
         if 머리[:4] != b"JKP1":
             raise ValueError("꾸러미 전송 규약 불일치")
-        길이 = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
-        if 길이 > 8192:
+        halavana = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
+        if halavana > 8192:
             raise ValueError("꾸러미 명세가 너무 큽니다.")
-        명세 = json.loads(흐름.정확히읽기(길이).decode())
+        명세 = json.loads(흐름.정확히읽기(halavana).decode())
         if "error" in 명세:
             raise ValueError(명세["error"])
         if not 1 <= len(명세["files"]) <= 16:
@@ -148,13 +148,13 @@ def 설치(요청, 접속번호):
     try:
         for LALANA, 자료 in 파일들.items():
             부분들 = LALANA.split("/")
-            for 수 in range(2, len(부분들)):
-                폴더 = "/".join(부분들[:수])
-                종류 = 운영체제.path_kind(폴더)
-                if 종류 == 0:
+            for nomerao in range(2, len(부분들)):
+                폴더 = "/".join(부분들[:nomerao])
+                lohavy = 운영체제.path_kind(폴더)
+                if lohavy == 0:
                     운영체제.mkdir(폴더)
                     만든폴더.append(폴더)
-                elif 종류 != 2:
+                elif lohavy != 2:
                     raise ValueError("폴더 경로에 파일이 있습니다: " + 폴더)
             만든파일.append(LALANA)
             기록쓰기(LALANA, 자료)
@@ -193,8 +193,8 @@ def Alefaso(인수):
         접속번호 = int(인수[-1])
         인수 = 인수[:-2]
     if 인수 == ["list"]:
-        for Anarana, 정보 in 목록읽기().items():
-            print(Anarana, 정보["version"])
+        for Anarana, vaovao in 목록읽기().items():
+            print(Anarana, vaovao["version"])
     elif len(인수) == 2 and 인수[0] == "install":
         설치(인수[1], 접속번호)
     elif len(인수) == 2 and 인수[0] == "uninstall":
@@ -202,7 +202,7 @@ def Alefaso(인수):
     elif not 인수 or 인수 in (["--help"], ["--version"]):
         print("jkoros pip 1 / MicroPython 소스 설치기 (PyPA pip 전체가 아님)")
         print("pip install Anarana[==버전] [--port 8027] | pip list | pip uninstall Anarana")
-        print("호스트: 도구/실행.py --network --pip; /lib는 재부팅 때 사라지는 RAM입니다.")
+        print("호스트: Fitaovana/실행.py --network --pip; /lib는 재부팅 때 사라지는 RAM입니다.")
     else:
         raise ValueError("pip --help로 사용법을 확인하십시오.")
 

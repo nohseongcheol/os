@@ -11,13 +11,13 @@ from 자바시험 import რედაქტირება_მნიშვნე
 def შესრულება_ბრძანება():
     გაზომვა = {}
     წყარო = (პოზიცია.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
-    for 종류 in ('elf', 'iso'):
-        კომპიუტერი = ვირტუალური_კომპიუტერი(პოზიცია / ('build/kernel.' + 종류), 종류, ქსელი_მნიშვნელობა=False)
+    for ტიპი in ('elf', 'iso'):
+        კომპიუტერი = ვირტუალური_კომპიუტერი(პოზიცია / ('build/kernel.' + ტიპი), ტიპი, ქსელი_მნიშვნელობა=False)
         try:
             რედაქტირება_მნიშვნელობა(კომპიუტერი, 'FileDemo.java', წყარო)
             კომპიუტერი.ბრძანება('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
             for იტერაცია_მნიშვნელობა in range(2):
-                출력 = კომპიუტერი.ბრძანება('java FileDemo', ['65\r\n255\r\n66\r\n-1\r\n', 'JAVA FILE IO PASS', 'Exit: 0'])
+                გამოტანა = კომპიუტერი.ბრძანება('java FileDemo', ['65\r\n255\r\n66\r\n-1\r\n', 'JAVA FILE IO PASS', 'Exit: 0'])
             შენატანი_სია = კომპიუტერი.ბრძანება('ls', ['java.txt  3 bytes'])
             ზომა = int(re.search(r'FileDemo.class\s+(\d+) bytes', შენატანი_სია)[1])
             with tempfile.TemporaryDirectory(prefix='jkoros-stream-class-') as 임시:
@@ -38,10 +38,10 @@ public class FileDemo {
             კომპიუტერი.ბრძანება('javac FileDemo.java', ['Exit: 0'])
             კომპიუტერი.ბრძანება('java FileDemo', ['FileNotFoundException', 'Exit: 1'])
             კომპიუტერი.ბრძანება('run hello recovered', ['Exit: 0'])
-            გაზომვა[종류] = კომპიუტერი.ჟურნალი_ჩაწერა.decode('utf-8', 'replace')
+            გაზომვა[ტიპი] = კომპიუტერი.ჟურნალი_ჩაწერა.decode('utf-8', 'replace')
         finally:
             კომპიუტერი.დახურვა()
-        print('PASS:', 종류, '게스트 Java ფაილი დაგენერირება/이어쓰기/ბაიტი_მნიშვნელობა/EOF/닫힘/მარცხი_მნიშვნელობა/OpenJDK 교차 შესრულება_ბრძანება', flush=True)
+        print('PASS:', ტიპი, '게스트 Java ფაილი დაგენერირება/이어쓰기/ბაიტი_მნიშვნელობა/EOF/닫힘/მარცხი_მნიშვნელობა/OpenJDK 교차 შესრულება_ბრძანება', flush=True)
     (პოზიცია / 'build/자바파일시험.json').write_text(json.dumps(გაზომვა, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':

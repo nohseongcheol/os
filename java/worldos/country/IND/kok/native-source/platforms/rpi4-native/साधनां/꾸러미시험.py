@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 자체 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 आदान·RAM 되돌림을 자체 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -69,7 +69,7 @@ def चलोवप():
     हार्डवॅर_LOG = json.loads((सांठवण_पाथ/'micropython-bisect==3.3.3.json').read_text())
     assert हार्डवॅर_LOG['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for नांव, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import अदीक\n', '검증꾸러미/계산.py': 'def अदीक(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'मोल=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         डेटा = 시험휠(नांव, 파일들)
@@ -120,7 +120,7 @@ def चलोवप():
         पाळो_दिवचो_आदेश('python -m pip list', 'micropython-bisect 3.3.3')
         पाळो_दिवचो_आदेश('pip install micropython-bisect==3.3.3 --port '+str(접속번호), '이미 설치됨:')
         पाळो_दिवचो_आदेश('pip install jkoros-fixture==1.0 --port '+str(접속번호), 'स्थापणूक_मोल 완료: jkoros-fixture')
-        पाळो_दिवचो_आदेश('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        पाळो_दिवचो_आदेश('python -c \'from 검증꾸러미 import अदीक; print(अदीक(20,22))\'', '\n42\n')
         पाळो_दिवचो_आदेश('pip install jkoros-syntax==1.0 --port '+str(접속번호), 'रास चूक:', 1)
         पाळो_दिवचो_आदेश('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 चूक 보존")\'', '구문 चूक 보존')
         अपलोड_करचें_फायली('공간시험.py', (प्रॉजॅक्ट_रूट/'시험/PYTHON/꾸러미공간시험.py').read_bytes())

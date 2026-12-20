@@ -19,33 +19,33 @@ static void 응답(const char *문자열값) {
     if (개수 > sizeof(응답모음) - 응답크기) { 끝내기 = 1; return; }
     memcpy(응답모음 + 응답크기, 문자열값, 개수); 응답크기 += 개수;
 }
-static void 수치(unsigned 값, char *결과자료, unsigned *개수) {
+static void 수치(unsigned Valore, char *결과자료, unsigned *개수) {
     char 숫자수[10]; unsigned 항목수 = 0;
-    do { 숫자수[항목수++] = '0' + 값 % 10; 값 /= 10; } while (값);
+    do { 숫자수[항목수++] = '0' + Valore % 10; Valore /= 10; } while (Valore);
     while (항목수) 결과자료[(*개수)++] = 숫자수[--항목수];
 }
 static void 전송멈추기(void) {
     if (자료 >= 0) 통신닫기(자료); if (수동연결 >= 0) 통신닫기(수동연결);
     자료 = 수동연결 = -1; 수행작업 = 사용량 = 보낸수 = 실패여부 = 0;
 }
-static void 연결끊기(void) {
+static void Desconexer(void) {
     전송멈추기(); if (제어연결 >= 0) 통신닫기(제어연결); 제어연결 = -1;
     로그인됨 = 사용자확인 = 줄길이 = 줄오류 = 응답크기 = 응답전송량 = 끝내기 = 0;
 }
-int 파일전송제어(int 동작) {
-    if (동작 == 2) return 수신창구 >= 0;
-    if (동작 == 0) { 연결끊기(); if (수신창구 >= 0) 통신닫기(수신창구); 수신창구 = -1; return 0; }
-    if (동작 != 1) return -22; if (수신창구 >= 0) return 0;
+int 파일전송제어(int Action) {
+    if (Action == 2) return 수신창구 >= 0;
+    if (Action == 0) { Desconexer(); if (수신창구 >= 0) 통신닫기(수신창구); 수신창구 = -1; return 0; }
+    if (Action != 1) return -22; if (수신창구 >= 0) return 0;
     수신창구 = 통신끝점만들기(1); if (수신창구 < 0) return 수신창구;
     int 반환값 = 망주소묶기(수신창구, 망상태읽기(0,0), 21); if (!반환값) 반환값 = 연결기다리기(수신창구);
     if (반환값 < 0) { 통신닫기(수신창구); 수신창구 = -1; } return 반환값;
 }
-static int 경로(const char *이름) {
-    unsigned 개수 = 0; if (*이름 == '/') 이름++;
-    if (!*이름 || 같은지(이름, ".") || 같은지(이름, "..")) return 0;
+static int Rute(const char *Nómine) {
+    unsigned 개수 = 0; if (*Nómine == '/') Nómine++;
+    if (!*Nómine || 같은지(Nómine, ".") || 같은지(Nómine, "..")) return 0;
     파일이름[개수++] = '/';
-    while (*이름) {
-        unsigned char 문자값 = *이름++;
+    while (*Nómine) {
+        unsigned char 문자값 = *Nómine++;
         if (개수 >= 63 || 문자값 < 32 || 문자값 == 127 || 문자값 == '/' || 문자값 == '\\') return 0;
         파일이름[개수++] = 문자값;
     }
@@ -76,8 +76,8 @@ static void 수동연결준비(int 확장여부) {
     unsigned 개수 = strlen(앞부분); memcpy(응답자료, 앞부분, 개수);
     if (확장여부) { 수치(접속번호, 응답자료, &개수); 응답자료[개수++] = '|'; }
     else {
-        uint32_t 주소=망상태읽기(0,0);
-        for (int 자리=24;자리>=0;자리-=8) { 수치((주소>>자리)&255,응답자료,&개수);응답자료[개수++]=','; }
+        uint32_t Adresse=망상태읽기(0,0);
+        for (int 자리=24;자리>=0;자리-=8) { 수치((Adresse>>자리)&255,응답자료,&개수);응답자료[개수++]=','; }
         수치(접속번호 / 256, 응답자료, &개수); 응답자료[개수++] = ','; 수치(접속번호 % 256, 응답자료, &개수);
     }
     응답자료[개수++] = ')'; 응답자료[개수++] = '\r'; 응답자료[개수++] = '\n'; 응답자료[개수] = 0; 응답(응답자료);
@@ -100,7 +100,7 @@ static void 명령(void) {
     else if (같은지(줄, "PASV")) 수동연결준비(0);
     else if (같은지(줄, "EPSV")) { if (*부가인수 && !같은지(부가인수, "1")) 응답("522 IPv4 only\r\n"); else 수동연결준비(1); }
     else if (같은지(줄, "ABOR")) { 전송멈추기(); 응답("226 Transfer aborted\r\n"); }
-    else if (같은지(줄, "DELE")) { 응답(경로(부가인수) && pk_unlink(파일이름) == 0 ? "250 Deleted\r\n" : "550 Cannot delete file\r\n"); }
+    else if (같은지(줄, "DELE")) { 응답(Rute(부가인수) && pk_unlink(파일이름) == 0 ? "250 Deleted\r\n" : "550 Cannot delete file\r\n"); }
     else if (같은지(줄, "LIST") || 같은지(줄, "NLST") || 같은지(줄, "MLSD")) {
         if (수행작업) { 응답("450 Transfer in progress\r\n"); return; }
         if (수동연결 < 0 && 자료 < 0) { 응답("425 Use PASV or EPSV\r\n"); return; }
@@ -109,14 +109,14 @@ static void 명령(void) {
         응답("150 Opening directory listing\r\n");
     }
     else if (같은지(줄, "SIZE")) {
-        if (!경로(부가인수)) { 응답("550 Invalid filename\r\n"); return; }
+        if (!Rute(부가인수)) { 응답("550 Invalid filename\r\n"); return; }
         int 파일기술자 = pk_open(파일이름, 읽기전용, 0); if (파일기술자 < 0) { 응답("550 File unavailable\r\n"); return; }
-        int 크기 = pk_size(파일기술자); pk_close(파일기술자); char 응답자료[32] = "213 "; unsigned 개수 = 4;
-        수치(크기, 응답자료, &개수); 응답자료[개수++] = '\r'; 응답자료[개수++] = '\n'; 응답자료[개수] = 0; 응답(응답자료);
+        int Grandore = pk_size(파일기술자); pk_close(파일기술자); char 응답자료[32] = "213 "; unsigned 개수 = 4;
+        수치(Grandore, 응답자료, &개수); 응답자료[개수++] = '\r'; 응답자료[개수++] = '\n'; 응답자료[개수] = 0; 응답(응답자료);
     } else if (같은지(줄, "STOR") || 같은지(줄, "RETR")) {
         if (수행작업) { 응답("450 Transfer in progress\r\n"); return; }
         if (수동연결 < 0 && 자료 < 0) { 응답("425 Use PASV or EPSV\r\n"); return; }
-        if (!경로(부가인수)) { 응답("550 Invalid filename\r\n"); return; }
+        if (!Rute(부가인수)) { 응답("550 Invalid filename\r\n"); return; }
         수행작업 = 같은지(줄, "STOR") ? 1 : 2; 사용량 = 보낸수 = 실패여부 = 0;
         memcpy(전송파일이름, 파일이름, strlen(파일이름) + 1);
         if (수행작업 == 2) {
@@ -136,10 +136,10 @@ void 파일전송살피기(void) {
         else { 제어연결 = 들어온연결; 활동시각 = 보드밀리초(); 응답("220 jkoros native ARM64 FTP ready\r\n"); }
     }
     if (제어연결 < 0) return;
-    if ((uint32_t)(보드밀리초() - 활동시각) > 60000) { 연결끊기(); return; }
+    if ((uint32_t)(보드밀리초() - 활동시각) > 60000) { Desconexer(); return; }
     if (!끝내기) for (unsigned 처리한도 = 0; 처리한도 < 256; 처리한도++) {
         unsigned char 문자값; int 반환값 = 통신읽기(제어연결, &문자값, 1);
-        if (반환값 == -11) break; if (반환값 <= 0) { 연결끊기(); return; } 활동시각 = 보드밀리초();
+        if (반환값 == -11) break; if (반환값 <= 0) { Desconexer(); return; } 활동시각 = 보드밀리초();
         if (문자값 == '\n') { if (줄오류) 응답("500 Command too long or invalid\r\n"); else 명령(); 줄길이 = 줄오류 = 0; if (끝내기) break; }
         else if (문자값 != '\r') { if (!문자값 || 줄길이 >= sizeof(줄) - 1) 줄오류 = 1; else 줄[줄길이++] = 문자값; }
     }
@@ -173,7 +173,10 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 < 응답크기) {
         int 개수 = 통신쓰기(제어연결, 응답모음 + 응답전송량, 응답크기 - 응답전송량);
-        if (개수 > 0) 응답전송량 += 개수; else if (개수 != -11) { 연결끊기(); return; }
+        if (개수 > 0) 응답전송량 += 개수; else if (개수 != -11) { Desconexer(); return; }
     }
-    if (응답전송량 == 응답크기) { 응답크기 = 응답전송량 = 0; if (끝내기) 연결끊기(); }
+    if (응답전송량 == 응답크기) { 응답크기 = 응답전송량 = 0; if (끝내기) Desconexer(); }
 }
+
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));
+extern __typeof__(파일전송제어) ftp_control __attribute__((alias("파일전송제어")));

@@ -9,7 +9,7 @@ import subprocess
 기준 = Path(__file__).resolve().parents[1]
 
 def endesha():
-    chanzo_Faili = ['시험/화면갱신.c', 'mashine/화면그림.c', 'mashine/터미널.c', 'mashine/wijeti.c']
+    chanzo_Faili = ['Majaribio/화면갱신.c', 'mashine/화면그림.c', 'mashine/터미널.c', 'mashine/wijeti.c']
     검증원문들 = chanzo_Faili + ['chanzo/화면합성.java', 'chanzo/보드.java', '../../compiler/자바도구/기계어미리번역.java']
     fikio_thamani = 기준/'build/verification/redraw'; fikio_thamani.mkdir(parents=True, exist_ok=True)
     batli_REKODI = {'passed': False, 'test_environment': 'host CPU, Java AOT framebuffer composition and native terminal/widgets with memory framebuffer',
@@ -30,16 +30,16 @@ def endesha():
         mchoro_fikio = fikio_thamani/'mchoro_thamani.o'
         subprocess.check_call(['clang', '-std=c11', '-O2', '-c', str(fikio_thamani/'mchoro_thamani.c'), '-o', str(mchoro_fikio)])
         subprocess.check_call(amri+[str(mchoro_fikio), 'build/terminal-font.S', '-o', str(fikio_thamani/'화면갱신시험')], cwd=str(기준))
-        결과 = subprocess.check_output([str(fikio_thamani/'화면갱신시험')], timeout=30).decode()
-        (fikio_thamani/'hakikisha.log').write_text(결과)
-        맞음 = re.search(r'([\d.]+) ms/move; (\d+) framebuffer writes/move', 결과)
-        assert 맞음 and 'PASS:' in 결과, 결과
+        tokeo = subprocess.check_output([str(fikio_thamani/'화면갱신시험')], timeout=30).decode()
+        (fikio_thamani/'hakikisha.log').write_text(tokeo)
+        맞음 = re.search(r'([\d.]+) ms/move; (\d+) framebuffer writes/move', tokeo)
+        assert 맞음 and 'PASS:' in tokeo, tokeo
         batli_REKODI.update(passed=True, move_count=80, resize_count=40, window_count=4,
                    host_cpu_ms_per_move=float(맞음[1]), mean_framebuffer_writes_per_move=int(맞음[2]),
                    full_redraw_reference_equal=True, untouched_outside_damage=True,
                    unchanged_pixels_not_written=True, repeated_position_not_repainted=True,
                    padded_stride_preserved=True)
-        print(결과, end='')
+        print(tokeo, end='')
     finally:
         (fikio_thamani/'report.json').write_text(json.dumps(batli_REKODI, ensure_ascii=False, indent=2)+'\n')
 

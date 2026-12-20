@@ -34,7 +34,7 @@ static int 서술자(unsigned 식별자,int*결과){
 }
 static void 속성들(void){unsigned 개수=절반값();for(unsigned 순번=0;순번<개수&&!잘못됨;순번++){절반값();unsigned 크기=가득참();가져오기(크기);}}
 static int 해석하기(void){
-    if(가득참()!=0xcafebabe)return -1;unsigned 부버전=절반값(),판번호=절반값();if(부버전||판번호<45||판번호>52)return -1;
+    if(가득참()!=0xcafebabe)return -1;unsigned 부버전=절반값(),版本=절반값();if(부버전||版本<45||版本>52)return -1;
     상수모음=절반값();if(상수모음<1||상수모음>512)return -1;
     for(unsigned 순번=1;순번<상수모음&&!잘못됨;순번++){
         꼬리표들[순번]=바이트값();switch(꼬리표들[순번]){
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*이름){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",진입점);
     return 잘못됨?0:글;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

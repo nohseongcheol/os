@@ -1,7 +1,7 @@
 .code32
 .text
 .globl jkoros_syscall, _exit
-# i386 cdecl 호출 경계. cnewyllyn_VALUE ABI EAX/EBX/ECX/EDX/ESI/EDI와 변환한다.
+# i386 cdecl 호출 ffin. cnewyllyn_VALUE ABI EAX/EBX/ECX/EDX/ESI/EDI와 변환한다.
 jkoros_syscall:
     pushl %ebp
     movl %esp, %ebp

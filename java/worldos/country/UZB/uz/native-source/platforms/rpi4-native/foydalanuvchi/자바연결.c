@@ -238,3 +238,28 @@ static uint32_t 바이트순서뒤집기(uint32_t element_COUNT) { return (eleme
     for(기계낱말 순번=0;순번<element_COUNT;순번++){unsigned belgi_kodlash=원본주소[순번+1];if(belgi_kodlash>=0xd800&&belgi_kodlash<=0xdbff&&순번+1<element_COUNT){unsigned 낮은값=원본주소[++순번+1];if(낮은값<0xdc00||낮은값>0xdfff)return (uint32_t)-22;belgi_kodlash=0x10000+((belgi_kodlash-0xd800)<<10)+낮은값-0xdc00;}if(kiritish_COUNT==127)return (uint32_t)-22;ma_lumotlar[kiritish_COUNT++]=belgi_kodlash;}
     return (uint32_t)사용자호출(21,identifikator_VALUE,(기계낱말)ma_lumotlar,kiritish_COUNT,0,0,0);
 }
+
+extern __typeof__(vosita_GUI) tool_gui __attribute__((alias("vosita_GUI")));
+extern __typeof__(vosita_GUI_SMS) tool_gui_text __attribute__((alias("vosita_GUI_SMS")));
+extern __typeof__(vosita_UDP_ochmoq) tool_udp_open __attribute__((alias("vosita_UDP_ochmoq")));
+extern __typeof__(vosita_UDP_port) tool_udp_port __attribute__((alias("vosita_UDP_port")));
+extern __typeof__(vosita_UDP_yuborish) tool_udp_send __attribute__((alias("vosita_UDP_yuborish")));
+extern __typeof__(vosita_UDP_yuborish_manzil) tool_udp_send_address __attribute__((alias("vosita_UDP_yuborish_manzil")));
+extern __typeof__(vosita_belgi) tool_character __attribute__((alias("vosita_belgi")));
+extern __typeof__(vosita_dalil) tool_argument __attribute__((alias("vosita_dalil")));
+extern __typeof__(vosita_grafika_bir_daqiqa) tool_graphics_wait __attribute__((alias("vosita_grafika_bir_daqiqa")));
+extern __typeof__(vosita_ochmoq) tool_open __attribute__((alias("vosita_ochmoq")));
+extern __typeof__(vosita_oqim) tool_stream __attribute__((alias("vosita_oqim")));
+extern __typeof__(vosita_ulash) tool_connect __attribute__((alias("vosita_ulash")));
+extern __typeof__(vosita_yopmoq) tool_close __attribute__((alias("vosita_yopmoq")));
+extern __typeof__(vosita_yozmoq) tool_write __attribute__((alias("vosita_yozmoq")));
+extern __typeof__(vosita_yozmoq_bayt) tool_write_byte __attribute__((alias("vosita_yozmoq_bayt")));
+extern __typeof__(도구밀리초) tool_millis __attribute__((alias("도구밀리초")));
+extern __typeof__(도구바이트읽기) tool_read_byte __attribute__((alias("도구바이트읽기")));
+extern __typeof__(도구분류) tool_kind __attribute__((alias("도구분류")));
+extern __typeof__(도구사각형) tool_rectangle __attribute__((alias("도구사각형")));
+extern __typeof__(도구인수개수) tool_argc __attribute__((alias("도구인수개수")));
+extern __typeof__(도구읽기) tool_read __attribute__((alias("도구읽기")));
+extern __typeof__(도구전문받기) tool_udp_recv __attribute__((alias("도구전문받기")));
+extern __typeof__(도구출력) tool_print __attribute__((alias("도구출력")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

@@ -28,8 +28,8 @@ def Орындау_2():
             def жазу_Параметрлер(деректер):
                 Параметрлер_файл.write_text(json.dumps(деректер, ensure_ascii=False) + '\n')
                 Параметрлер_файл.chmod(0o600)
-            def тексеру_Параметрлер(қоршам, 화면):
-                жазу_Параметрлер({'user': 'user', 'ssh_password': қоршам, 'vnc_password': 화면})
+            def тексеру_Параметрлер(қоршам, бейнебет):
+                жазу_Параметрлер({'user': 'user', 'ssh_password': қоршам, 'vnc_password': бейнебет})
                 원본 = Параметрлер_файл.read_bytes()
                 Дайындау(시험터)
                 assert Параметрлер_файл.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def Орындау_2():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (Параметрлер_жол / 'Профиль.h').stat().st_mode & 0o777 == 0o600
-            for қоршам, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for қоршам, бейнебет in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                тексеру_Параметрлер(қоршам, 화면)
+                тексеру_Параметрлер(қоршам, бейнебет)
             есеп_мән['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for өзгерту_мән, енгізу_мән in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,9 +61,9 @@ def Орындау_2():
             def орындау_пәрмен(Аргументтер, журнал_жол):
                 subprocess.run(list(map(str, Аргументтер)), cwd=str(жоба_түбір), stdout=журнал_жол,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for Аты, қоршам, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for Аты, қоршам, бейнебет in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + Аты, flush=True)
-                тексеру_Параметрлер(қоршам, 화면)
+                тексеру_Параметрлер(қоршам, бейнебет)
                 НӘТИЖЕ = Шығысы / Аты
                 НӘТИЖЕ.mkdir(exist_ok=True)
                 with (НӘТИЖЕ / 'build.log').open('wb') as журнал_жол:

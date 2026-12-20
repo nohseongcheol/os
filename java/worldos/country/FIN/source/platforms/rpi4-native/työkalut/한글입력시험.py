@@ -20,7 +20,7 @@ class 한글입력시험(unittest.TestCase):
     def TYYPPI_alue(자신, 누름열):
         for 누름값 in 누름열: 자신.paina_Avain(ord(누름값))
 
-    def test_낱말(자신):
+    def test_sananen(자신):
         for 누름열,예상결과 in [('gksrmf','한글'),('dkssudgktpdy','안녕하세요'),
                 ('rhk','과'),('rhos','괜'),('dml','의'),('rkqt','값'),
                 ('rkqtk','갑사'),('dkswdk','앉아'),('qkfrk','발가'),
@@ -34,7 +34,7 @@ class 한글입력시험(unittest.TestCase):
         자신.assertEqual(자신.SMS_puskuri,'읽')
         for 예상결과 in ('일','이','ㅇ',''):
             자신.paina_Avain(0xff08); 자신.assertEqual(자신.SMS_puskuri,예상결과)
-        자신.TYYPPI_alue('gksk'); 자신.assertEqual(자신.SMS_puskuri,'하나')
+        자신.TYYPPI_alue('gksk'); 자신.assertEqual(자신.SMS_puskuri,'yksi')
         자신.paina_Avain(0xff08); 자신.assertEqual(자신.SMS_puskuri,'하ㄴ')
 
     def test_전환반복확정(자신):

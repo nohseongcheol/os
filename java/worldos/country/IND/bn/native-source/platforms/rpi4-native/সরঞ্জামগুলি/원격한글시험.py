@@ -29,21 +29,21 @@ def চালনা():
             else:
                 뿌리파일계층=প্রকল্প_মূল.parent/'rpi4/build/rootfs'
                 সার্ভার_মান=['qemu-aarch64','-L',str(뿌리파일계층),str(뿌리파일계층/'usr/bin/Xvfb')]
-            def চালনা(যুক্তি_অ্যারে,환경=None,**이름붙인인수):
+            def চালনা(যুক্তি_অ্যারে,পরিবেশ=None,**이름붙인인수):
                 লগ_সারি=(পরিমাপ_ডাটা/('process-%d.log'%len(기록들))).open('wb');기록들.append(লগ_সারি)
-                ডাটা_পদ=subprocess.Popen(যুক্তি_অ্যারে,env=환경,stdout=লগ_সারি,stderr=subprocess.STDOUT,**이름붙인인수)
+                ডাটা_পদ=subprocess.Popen(যুক্তি_অ্যারে,env=পরিবেশ,stdout=লগ_সারি,stderr=subprocess.STDOUT,**이름붙인인수)
                 실행과정들.append(ডাটা_পদ);return ডাটা_পদ
-            환경=dict(os.environ)
-            for নাম in ('DISPLAY','WAYLAND_DISPLAY','DBUS_SESSION_BUS_ADDRESS','XAUTHORITY'):환경.pop(নাম,None)
-            환경.update(GTK_IM_MODULE='gtk-im-context-simple',NO_AT_BRIDGE='1',
+            পরিবেশ=dict(os.environ)
+            for নাম in ('DISPLAY','WAYLAND_DISPLAY','DBUS_SESSION_BUS_ADDRESS','XAUTHORITY'):পরিবেশ.pop(নাম,None)
+            পরিবেশ.update(GTK_IM_MODULE='gtk-im-context-simple',NO_AT_BRIDGE='1',
                 XDG_CONFIG_HOME=str(작업경로/'config'),XDG_DATA_HOME=str(작업경로/'data'),XDG_CACHE_HOME=str(작업경로/'cache'))
             수치=next(개수 for 개수 in range(80,200) if not Path('/tmp/.X11-unix/X'+str(개수)).exists() and not Path('/tmp/.X%d-lock'%개수).exists())
-            환경['DISPLAY']=':'+str(수치)
-            ডিসপ্লে=চালনা(সার্ভার_মান+[환경['DISPLAY'],'-screen','0','1024x768x24','-nolisten','tcp','-ac','-noreset','-extension','GLX'],환경=환경)
+            পরিবেশ['DISPLAY']=':'+str(수치)
+            ডিসপ্লে=চালনা(সার্ভার_মান+[পরিবেশ['DISPLAY'],'-screen','0','1024x768x24','-nolisten','tcp','-ac','-noreset','-extension','GLX'],পরিবেশ=পরিবেশ)
             마감시각=time.monotonic()+30
             while True:
                 assert ডিসপ্লে.poll() is None and time.monotonic()<마감시각,'Xvfb failed; see process-0.log'
-                준비완료=subprocess.run(['xdotool','getdisplaygeometry'],env=환경,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                준비완료=subprocess.run(['xdotool','getdisplaygeometry'],env=পরিবেশ,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
                 if 준비완료.returncode==0:break
                 time.sleep(.1)
             অতিথি=subprocess.Popen(['python3',str(প্রকল্প_মূল/'সরঞ্জামগুলি/কার্যকর_করুন_আদেশ.py'),'--desktop','--port','0'],
@@ -60,15 +60,15 @@ def চালনা():
             পোর্ট_নম্বর=int(re.search(rb'DESKTOP VNC 127.0.0.1:(\d+)',직렬입출력).group(1))
             বিবরণী=작업경로/'test.remmina'
             বিবরণী.write_text('[remmina]\nname=JKOROS_KOREAN_TEST\nprotocol=VNC\nserver=127.0.0.1:%d\nviewmode=1\nquality=9\ncolordepth=32\nscale=0\nviewonly=0\n'%পোর্ট_নম্বর)
-            চালনা(['dbus-run-session','--','remmina','-c',str(বিবরণী)],환경=환경,start_new_session=True)
-            def 가상입력도구(*যুক্তি_অ্যারে):return subprocess.check_output(['xdotool']+list(যুক্তি_অ্যারে),env=환경,stderr=subprocess.STDOUT)
+            চালনা(['dbus-run-session','--','remmina','-c',str(বিবরণী)],পরিবেশ=পরিবেশ,start_new_session=True)
+            def 가상입력도구(*যুক্তি_অ্যারে):return subprocess.check_output(['xdotool']+list(যুক্তি_অ্যারে),env=পরিবেশ,stderr=subprocess.STDOUT)
             마감시각=time.monotonic()+60;উইন্ডো=None
             while time.monotonic()<마감시각:
-                দেখুন_পরিমাপ=subprocess.run(['xdotool','search','--onlyvisible','--name','JKOROS_KOREAN_TEST'],env=환경,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
+                দেখুন_পরিমাপ=subprocess.run(['xdotool','search','--onlyvisible','--name','JKOROS_KOREAN_TEST'],env=পরিবেশ,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
                 if দেখুন_পরিমাপ.returncode==0:
                     후보=দেখুন_পরিমাপ.stdout.splitlines()[-1].decode()
                     time.sleep(.5)
-                    ফোকাসযুক্ত=subprocess.run(['xdotool','windowfocus','--sync',후보],env=환경,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+                    ফোকাসযুক্ত=subprocess.run(['xdotool','windowfocus','--sync',후보],env=পরিবেশ,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
                     if ফোকাসযুক্ত.returncode==0:উইন্ডো=후보;break
                 time.sleep(.1)
             assert উইন্ডো,'Remmina window not found'
@@ -85,10 +85,10 @@ def চালনা():
             기다리기('한/영 কী_মান, Shift+Space 또는 F9'.encode(),অফসেট_মান);기다리기(b'jkoros-native> ',অফসেট_মান)
             অফসেট_মান=len(직렬입출력);글자입력('echo ');누름값('F9');글자입력('gksrmf dlfr')
             기다리기('읽'.encode(),অফসেট_মান)
-            subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',উইন্ডো,str(পরিমাপ_ডাটা/'remmina-korean.png')])
+            subprocess.check_call(['import','-display',পরিবেশ['DISPLAY'],'-window',উইন্ডো,str(পরিমাপ_ডাটা/'remmina-korean.png')])
             누름값('F9','Return')
             기다리기(b'jkoros-native> ',অফসেট_মান)
-            # প্রকৃত_ডাটা Remmina의 화면 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
+            # প্রকৃত_ডাটা Remmina의 পর্দা 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
             from PIL import Image
             অঙ্কন_মান=Image.open(str(পরিমাপ_ডাটা/'remmina-korean.png')).convert('RGB')
             শিরোনাম_বার=None
@@ -101,7 +101,7 @@ def চালনা():
             def 화상기다리기(নাম,점들):
                 마감=time.monotonic()+15
                 while True:
-                    subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',উইন্ডো,str(পরিমাপ_ডাটা/নাম)])
+                    subprocess.check_call(['import','-display',পরিবেশ['DISPLAY'],'-window',উইন্ডো,str(পরিমাপ_ডাটা/নাম)])
                     বিটম্যাপ_ছবি=Image.open(str(পরিমাপ_ডাটা/নাম)).convert('RGB')
                     if all(বিটম্যাপ_ছবি.getpixel(অবস্থান)==빛 for অবস্থান,빛 in 점들):return
                     assert time.monotonic()<마감,'Remmina framebuffer did not settle: '+নাম
@@ -116,10 +116,10 @@ def চালনা():
             화상기다리기('remmina-resized.png',[
                 ((শিরোনাম_বার[0]+447,শিরোনাম_বার[1]+279),(39,49,64)),((가로,উল্লম্ব_পদ),(24,32,48))])
             if shutil.which('dpkg-query'):
-                판번호=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
+                সংস্করণ=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
             else:
-                판번호=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
-            বৈধকরণ_রিপোর্ট.update(passed=True,display=환경['DISPLAY'],remmina_version=판번호,
+                সংস্করণ=subprocess.check_output(['remmina','--version'],env=পরিবেশ,stderr=subprocess.STDOUT).decode('utf-8','replace')
+            বৈধকরণ_রিপোর্ট.update(passed=True,display=পরিবেশ['DISPLAY'],remmina_version=সংস্করণ,
                 checks=['actual Remmina VNC client, isolated X display and D-Bus',
                         'English ASCII keys -> F9 -> Korean composition -> English',
                         'Shift+Space toggles with compound vowels/final splitting',
@@ -127,9 +127,9 @@ def চালনা():
                         'actual Remmina left-button corner resize changes grid to 53x14'])
             print('PASS: actual Remmina F9/Shift+Space Korean input and help',flush=True)
         finally:
-            if not বৈধকরণ_রিপোর্ট['passed'] and '환경' in locals() and 환경.get('DISPLAY','').startswith(':'):
+            if not বৈধকরণ_রিপোর্ট['passed'] and 'পরিবেশ' in locals() and পরিবেশ.get('DISPLAY','').startswith(':'):
                 try:
-                    subprocess.run(['import','-display',환경['DISPLAY'],'-window','root',str(পরিমাপ_ডাটা/'failure.png')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10)
+                    subprocess.run(['import','-display',পরিবেশ['DISPLAY'],'-window','root',str(পরিমাপ_ডাটা/'failure.png')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10)
                 except (OSError,subprocess.TimeoutExpired):pass
             for ডাটা_পদ in reversed(실행과정들):
                 if ডাটা_পদ.poll() is None:

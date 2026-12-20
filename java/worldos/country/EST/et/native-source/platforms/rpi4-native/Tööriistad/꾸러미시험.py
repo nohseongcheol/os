@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 oma 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 Sisend·RAM 되돌림을 oma 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -46,9 +46,9 @@ def tšekk_host():
 
 
 def 빈접속번호():
-    with socket.socket() as 소켓:
-        소켓.bind(('127.0.0.1', 0))
-        return 소켓.getsockname()[1]
+    with socket.socket() as Pesa:
+        Pesa.bind(('127.0.0.1', 0))
+        return Pesa.getsockname()[1]
 
 
 def Käivita_2():

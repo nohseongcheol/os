@@ -27,7 +27,7 @@ def ئىجرا_قىل_2():
         '권한점검': '''public class 권한점검 {
  public static void main(String[] ئۆزگەرگۈچىلەر) {
   System.out.println("EL0_PROBE_READY");
-  int 수 = 0; while (true) { 수++; }
+  int سان = 0; while (true) { سان++; }
  }
 }''',
         'تور_تەكشۈرۈش': '''import java.net.*;
@@ -164,7 +164,7 @@ public class 수신점검 {
                     assert 'OUTBOUND_TCP_UDP_PASS' in تېكىست and 'exit 0' in تېكىست, تېكىست
                     assert باراۋەرلىك_قىممىتى.수신됨 == {'tcp': 'TCP 한글\n'.encode(), 'udp': 'UDP 한글'.encode()}, باراۋەرلىك_قىممىتى.수신됨
                     assert not باراۋەرلىك_قىممىتى.오류들, باراۋەرلىك_قىممىتى.오류들
-                    خەۋەر_قىممىتى['outbound_peers'] = {종류: مەلۇمات.decode() for 종류, مەلۇمات in باراۋەرلىك_قىممىتى.수신됨.items()}
+                    خەۋەر_قىممىتى['outbound_peers'] = {تۈر: مەلۇمات.decode() for تۈر, مەلۇمات in باراۋەرلىك_قىممىتى.수신됨.items()}
                 처음 = len(خاتىرە_قۇر)
                 ئەۋەتمەك('java 수신점검\n'.encode())
                 받기(b'INBOUND_READY\r\n', 처음)
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(خاتىرە_قۇر)
                 ئەۋەتمەك('java 창예제\n'.encode())
-                받기('GUI 예제 تەييارلىماق: 창예제\r\n'.encode(), 처음)
+                받기('GUI مىسال تەييارلىماق: 창예제\r\n'.encode(), 처음)
                 처음 = len(خاتىرە_قۇر)
                 ئەۋەتمەك(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

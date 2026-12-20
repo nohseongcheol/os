@@ -2,7 +2,7 @@
 /** COM1 직렬 출력과 VGA 80x25 문자 화면. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class 문자단말 {
     static int ààyè_ìfàyọkàsí_ìgbéwọlé = 0;
-    static int 색 = 7;
+    static int ní_àwọ̀ = 7;
 
     static void gbaradì() {
         ohun_èlò_iye.입출력바이트쓰기(0x3f9, 0);
@@ -24,7 +24,7 @@ public final class 문자단말 {
     static void 지우기() {
         for (int wá_atọ̀ka_àkóónú = 0; wá_atọ̀ka_àkóónú < 2000; wá_atọ̀ka_àkóónú++) {
             ohun_èlò_iye.kọ_ibi_ìpamọ́(0xb8000 + wá_atọ̀ka_àkóónú * 2, 32);
-            ohun_èlò_iye.kọ_ibi_ìpamọ́(0xb8001 + wá_atọ̀ka_àkóónú * 2, 색);
+            ohun_èlò_iye.kọ_ibi_ìpamọ́(0xb8001 + wá_atọ̀ka_àkóónú * 2, ní_àwọ̀);
         }
         ààyè_ìfàyọkàsí_ìgbéwọlé = 0;
         kọ́sọ̀_iye();
@@ -48,7 +48,7 @@ public final class 문자단말 {
             }
         } else {
             ohun_èlò_iye.kọ_ibi_ìpamọ́(0xb8000 + ààyè_ìfàyọkàsí_ìgbéwọlé * 2, iye < 128 ? iye : '?');
-            ohun_èlò_iye.kọ_ibi_ìpamọ́(0xb8001 + ààyè_ìfàyọkàsí_ìgbéwọlé * 2, 색);
+            ohun_èlò_iye.kọ_ibi_ìpamọ́(0xb8001 + ààyè_ìfàyọkàsí_ìgbéwọlé * 2, ní_àwọ̀);
             ààyè_ìfàyọkàsí_ìgbéwọlé++;
         }
         if (ààyè_ìfàyọkàsí_ìgbéwọlé >= 2000) {
@@ -56,7 +56,7 @@ public final class 문자단말 {
                 ohun_èlò_iye.kọ_ibi_ìpamọ́(0xb8000 + wá_atọ̀ka_àkóónú, ohun_èlò_iye.기억읽기(0xb80a0 + wá_atọ̀ka_àkóónú));
             for (int wá_atọ̀ka_àkóónú = 1920; wá_atọ̀ka_àkóónú < 2000; wá_atọ̀ka_àkóónú++) {
                 ohun_èlò_iye.kọ_ibi_ìpamọ́(0xb8000 + wá_atọ̀ka_àkóónú * 2, 32);
-                ohun_èlò_iye.kọ_ibi_ìpamọ́(0xb8001 + wá_atọ̀ka_àkóónú * 2, 색);
+                ohun_èlò_iye.kọ_ibi_ìpamọ́(0xb8001 + wá_atọ̀ka_àkóónú * 2, ní_àwọ̀);
             }
             ààyè_ìfàyọkàsí_ìgbéwọlé = 1920;
         }

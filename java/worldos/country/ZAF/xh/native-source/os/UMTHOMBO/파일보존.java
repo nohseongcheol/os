@@ -7,11 +7,11 @@ public final class 파일보존 {
     static void susa_iingcombolo() {
         for (int indeksa = 0; indeksa < 512; indeksa++) Ugcino_isixhobo_uqhagamshelo.icandelo_iingcombolo[indeksa] = 0;
     }
-    static int itheyibhile_inani_elipheleleyo(int 위치) {
-        return ifayile_itheyibhile[위치] | ifayile_itheyibhile[위치 + 1] << 8 | ifayile_itheyibhile[위치 + 2] << 16 | ifayile_itheyibhile[위치 + 3] << 24;
+    static int itheyibhile_inani_elipheleleyo(int Indawo) {
+        return ifayile_itheyibhile[Indawo] | ifayile_itheyibhile[Indawo + 1] << 8 | ifayile_itheyibhile[Indawo + 2] << 16 | ifayile_itheyibhile[Indawo + 3] << 24;
     }
-    static void bhala_itheyibhile_inani_elipheleleyo(int 위치, int ixabiso) {
-        for (int indeksa = 0; indeksa < 4; indeksa++) ifayile_itheyibhile[위치 + indeksa] = (ixabiso >>> (indeksa * 8)) & 255;
+    static void bhala_itheyibhile_inani_elipheleleyo(int Indawo, int ixabiso) {
+        for (int indeksa = 0; indeksa < 4; indeksa++) ifayile_itheyibhile[Indawo + indeksa] = (ixabiso >>> (indeksa * 8)) & 255;
     }
     static boolean jonga_itheyibhile() {
         for (int iFayili = 0; iFayili < 8; iFayili++) {
@@ -70,9 +70,9 @@ public final class 파일보존 {
             문자단말.Bhala("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         Ugcino_isixhobo_uqhagamshelo.사용가능 = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { 문자단말.Bhala("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int okokuqala = 보존본검사(0), okwesibini = 보존본검사(1);
+        if (okokuqala < 0 && okwesibini < 0) { 문자단말.Bhala("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = okokuqala >= okwesibini ? 0 : 1; 세대번호 = okokuqala >= okwesibini ? okokuqala : okwesibini;
         if (Faka(현재보존본) < 0) {
             문자단말.Bhala("STORE read failed; halted to preserve files\n"); isixhobo_ixabiso.정지();
         }
@@ -81,7 +81,7 @@ public final class 파일보존 {
     static int ngqamanisa() {
         if (!Ugcino_isixhobo_uqhagamshelo.사용가능) return -19;
         if (세대번호 == 2147483647) return -75;
-        int 다음 = 현재보존본 == 0 ? 1 : 0, qala_icandelo = 1 + 다음 * 259;
+        int Elandelayo = 현재보존본 == 0 ? 1 : 0, qala_icandelo = 1 + Elandelayo * 259;
         // 새 본문보다 먼저 이전 commit을 무효화하고 isixhobo_ixabiso 캐시를 비운다.
         susa_iingcombolo();
         if (Ugcino_isixhobo_uqhagamshelo.Bhala(qala_icandelo) < 0 || Ugcino_isixhobo_uqhagamshelo.밀어쓰기() < 0) return -5;
@@ -97,9 +97,9 @@ public final class 파일보존 {
                 int ixabiso = 0;
                 if (icandelo_ixabiso < 2) ixabiso = ifayile_itheyibhile[icandelo_ixabiso * 512 + isithuba_ufako_nkcukacha];
                 else {
-                    int iFayili = (icandelo_ixabiso - 2) / 32, 위치 = (icandelo_ixabiso - 2) % 32 * 512 + isithuba_ufako_nkcukacha;
-                    if (ifayile_itheyibhile[iFayili * 72] != 0 && 위치 < imemori_uhlobo_loseto_lwefayile.isayizi_uludwe[iFayili])
-                        ixabiso = isixhobo_ixabiso.기억읽기(isixhobo_ixabiso.ifayile_imemori() + iFayili * 16384 + 위치);
+                    int iFayili = (icandelo_ixabiso - 2) / 32, Indawo = (icandelo_ixabiso - 2) % 32 * 512 + isithuba_ufako_nkcukacha;
+                    if (ifayile_itheyibhile[iFayili * 72] != 0 && Indawo < imemori_uhlobo_loseto_lwefayile.isayizi_uludwe[iFayili])
+                        ixabiso = isixhobo_ixabiso.기억읽기(isixhobo_ixabiso.ifayile_imemori() + iFayili * 16384 + Indawo);
                 }
                 Ugcino_isixhobo_uqhagamshelo.icandelo_iingcombolo[isithuba_ufako_nkcukacha] = ixabiso; i_hash_ifayile = 바이트해시(i_hash_ifayile, ixabiso);
             }
@@ -110,7 +110,7 @@ public final class 파일보존 {
         Ugcino_isixhobo_uqhagamshelo.bhala_inani_elipheleleyo_ixabiso(4, 세대번호 + 1); Ugcino_isixhobo_uqhagamshelo.bhala_inani_elipheleleyo_ixabiso(8, i_hash_ifayile);
         Ugcino_isixhobo_uqhagamshelo.bhala_inani_elipheleleyo_ixabiso(12, (세대번호 + 1) ^ i_hash_ifayile ^ 0x4a4b534e);
         if (Ugcino_isixhobo_uqhagamshelo.Bhala(qala_icandelo) < 0 || Ugcino_isixhobo_uqhagamshelo.밀어쓰기() < 0) return -5;
-        현재보존본 = 다음; 세대번호++;
+        현재보존본 = Elandelayo; 세대번호++;
         return 0;
     }
 }

@@ -37,7 +37,7 @@ public final class ibi_ìpamọ́_Àwọn_fáìlì {
         ọ̀nà[wá_atọ̀ka_àkóónú] = iye; return 0;
     }
     static int wá_ìgbéwọlé() {
-        for (int fáìlì_wá_atọ̀ka_àkóónú = 0; fáìlì_wá_atọ̀ka_àkóónú < 파일수; fáìlì_wá_atọ̀ka_àkóónú++) if (이름길이[fáìlì_wá_atọ̀ka_àkóónú] > 0 && 이름길이[fáìlì_wá_atọ̀ka_àkóónú] == 정규길이 && 접두(Orúkọ, fáìlì_wá_atọ̀ka_àkóónú * 64, 이름길이[fáìlì_wá_atọ̀ka_àkóónú], 정규, 정규길이)) return fáìlì_wá_atọ̀ka_àkóónú;
+        for (int fáìlì_wá_atọ̀ka_àkóónú = 0; fáìlì_wá_atọ̀ka_àkóónú < 파일수; fáìlì_wá_atọ̀ka_àkóónú++) if (이름길이[fáìlì_wá_atọ̀ka_àkóónú] > 0 && 이름길이[fáìlì_wá_atọ̀ka_àkóónú] == 정규길이 && afomọ_ibẹrẹ(Orúkọ, fáìlì_wá_atọ̀ka_àkóónú * 64, 이름길이[fáìlì_wá_atọ̀ka_àkóónú], 정규, 정규길이)) return fáìlì_wá_atọ̀ka_àkóónú;
         return -1;
     }
     public static int Ṣi(int 플래그) {
@@ -133,7 +133,7 @@ public final class ibi_ìpamọ́_Àwọn_fáìlì {
     public static int 공개파일크기(int wá_atọ̀ka_àkóónú) { return wá_atọ̀ka_àkóónú >= 0 && wá_atọ̀ka_àkóónú < 파일수 ? gígùn_iye[wá_atọ̀ka_àkóónú] : -22; }
     static int[] 정규 = new int[64], 현재 = new int[64], àkójọpọ̀_fáìlì_orúkọ = new int[16 * 64], àkójọpọ̀_fáìlì_gígùn = new int[16];
     static int 정규길이, 현재길이;
-    static boolean 접두(int[] 이름들, int Rọ́ọ̀nù, int ọ̀nà_iye, int[] 앞, int ìṣáájú_ọ̀nà) {
+    static boolean afomọ_ibẹrẹ(int[] 이름들, int Rọ́ọ̀nù, int ọ̀nà_iye, int[] 앞, int ìṣáájú_ọ̀nà) {
         if (ọ̀nà_iye < ìṣáájú_ọ̀nà) return false;
         for (int ṣetúnṣe_wá_atọ̀ka_àkóónú = 0; ṣetúnṣe_wá_atọ̀ka_àkóónú < ìṣáájú_ọ̀nà; ṣetúnṣe_wá_atọ̀ka_àkóónú++) if (이름들[Rọ́ọ̀nù + ṣetúnṣe_wá_atọ̀ka_àkóónú] != 앞[ṣetúnṣe_wá_atọ̀ka_àkóónú]) return false;
         return true;
@@ -160,7 +160,7 @@ public final class ibi_ìpamọ́_Àwọn_fáìlì {
     }
     static int wá_àkójọpọ̀_fáìlì(int 항목수) {
         if (항목수 == 0) return 0;
-        for (int ṣetúnṣe_wá_atọ̀ka_àkóónú = 1; ṣetúnṣe_wá_atọ̀ka_àkóónú < 16; ṣetúnṣe_wá_atọ̀ka_àkóónú++) if (àkójọpọ̀_fáìlì_gígùn[ṣetúnṣe_wá_atọ̀ka_àkóónú] == 항목수 && 접두(àkójọpọ̀_fáìlì_orúkọ, ṣetúnṣe_wá_atọ̀ka_àkóónú * 64, 항목수, 정규, 항목수)) return ṣetúnṣe_wá_atọ̀ka_àkóónú;
+        for (int ṣetúnṣe_wá_atọ̀ka_àkóónú = 1; ṣetúnṣe_wá_atọ̀ka_àkóónú < 16; ṣetúnṣe_wá_atọ̀ka_àkóónú++) if (àkójọpọ̀_fáìlì_gígùn[ṣetúnṣe_wá_atọ̀ka_àkóónú] == 항목수 && afomọ_ibẹrẹ(àkójọpọ̀_fáìlì_orúkọ, ṣetúnṣe_wá_atọ̀ka_àkóónú * 64, 항목수, 정규, 항목수)) return ṣetúnṣe_wá_atọ̀ka_àkóónú;
         return -1;
     }
     static int 부모확인() {
@@ -189,12 +189,12 @@ public final class ibi_ìpamọ́_Àwọn_fáìlì {
     public static int ṣèmúkúro_àkójọpọ̀_fáìlì() {
         int 처리값 = ṣe_níwọ̀n_iye(); if (처리값 < 0) return 처리값;
         int 폴더번호 = wá_àkójọpọ̀_fáìlì(정규길이); if (폴더번호 < 0) return -2; if (폴더번호 == 0) return -16;
-        if (현재길이 == 정규길이 && 접두(현재, 0, 현재길이, 정규, 정규길이)) return -16;
+        if (현재길이 == 정규길이 && afomọ_ibẹrẹ(현재, 0, 현재길이, 정규, 정규길이)) return -16;
         for (int ṣetúnṣe_wá_atọ̀ka_àkóónú = 0; ṣetúnṣe_wá_atọ̀ka_àkóónú < 파일수; ṣetúnṣe_wá_atọ̀ka_àkóónú++) {
-            if (이름길이[ṣetúnṣe_wá_atọ̀ka_àkóónú] > 정규길이 && 접두(Orúkọ, ṣetúnṣe_wá_atọ̀ka_àkóónú * 64, 이름길이[ṣetúnṣe_wá_atọ̀ka_àkóónú], 정규, 정규길이) && Orúkọ[ṣetúnṣe_wá_atọ̀ka_àkóónú * 64 + 정규길이] == '/') return -39;
+            if (이름길이[ṣetúnṣe_wá_atọ̀ka_àkóónú] > 정규길이 && afomọ_ibẹrẹ(Orúkọ, ṣetúnṣe_wá_atọ̀ka_àkóónú * 64, 이름길이[ṣetúnṣe_wá_atọ̀ka_àkóónú], 정규, 정규길이) && Orúkọ[ṣetúnṣe_wá_atọ̀ka_àkóónú * 64 + 정규길이] == '/') return -39;
         }
         for (int ṣetúnṣe_wá_atọ̀ka_àkóónú = 0; ṣetúnṣe_wá_atọ̀ka_àkóónú < 16; ṣetúnṣe_wá_atọ̀ka_àkóónú++) {
-            if (àkójọpọ̀_fáìlì_gígùn[ṣetúnṣe_wá_atọ̀ka_àkóónú] > 정규길이 && 접두(àkójọpọ̀_fáìlì_orúkọ, ṣetúnṣe_wá_atọ̀ka_àkóónú * 64, àkójọpọ̀_fáìlì_gígùn[ṣetúnṣe_wá_atọ̀ka_àkóónú], 정규, 정규길이) && àkójọpọ̀_fáìlì_orúkọ[ṣetúnṣe_wá_atọ̀ka_àkóónú * 64 + 정규길이] == '/') return -39;
+            if (àkójọpọ̀_fáìlì_gígùn[ṣetúnṣe_wá_atọ̀ka_àkóónú] > 정규길이 && afomọ_ibẹrẹ(àkójọpọ̀_fáìlì_orúkọ, ṣetúnṣe_wá_atọ̀ka_àkóónú * 64, àkójọpọ̀_fáìlì_gígùn[ṣetúnṣe_wá_atọ̀ka_àkóónú], 정규, 정규길이) && àkójọpọ̀_fáìlì_orúkọ[ṣetúnṣe_wá_atọ̀ka_àkóónú * 64 + 정규길이] == '/') return -39;
         }
         àkójọpọ̀_fáìlì_gígùn[폴더번호] = 0; return 0;
     }
@@ -208,7 +208,7 @@ public final class ibi_ìpamọ́_Àwọn_fáìlì {
         이름길이[원본번호] = 정규길이; for (int ṣetúnṣe_wá_atọ̀ka_àkóónú = 0; ṣetúnṣe_wá_atọ̀ka_àkóónú < 정규길이; ṣetúnṣe_wá_atọ̀ka_àkóónú++) Orúkọ[원본번호 * 64 + ṣetúnṣe_wá_atọ̀ka_àkóónú] = 정규[ṣetúnṣe_wá_atọ̀ka_àkóónú]; return 0;
     }
     static int ìgbéwọlé_bẹ̀rẹ̀(int[] détà_ÀRÉÈ, int 시작점, int 항목수) {
-        if (!접두(détà_ÀRÉÈ, 시작점, 항목수, 정규, 정규길이)) return -1;
+        if (!afomọ_ibẹrẹ(détà_ÀRÉÈ, 시작점, 항목수, 정규, 정규길이)) return -1;
         int 시작자리 = 정규길이;
         if (시작자리 > 0) { if (항목수 <= 시작자리 || détà_ÀRÉÈ[시작점 + 시작자리] != '/') return -1; 시작자리++; }
         if (항목수 <= 시작자리) return -1;

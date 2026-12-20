@@ -36,10 +36,10 @@ if __name__ == '__main__':
     పార్స్_మూల్యం = argparse.ArgumentParser(description=__doc__)
     పార్స్_మూల్యం.add_argument('-o', required=True)
     పార్స్_మూల్యం.add_argument('files', nargs='*', help='NAME=PATH')
-    인수 = పార్స్_మూల్యం.parse_args()
+    వాదనలు = పార్స్_మూల్యం.parse_args()
     try:
-        డేటా = 묶기(인수.files)
-        గమ్యం_మూల్యం = Path(인수.o)
+        డేటా = 묶기(వాదనలు.files)
+        గమ్యం_మూల్యం = Path(వాదనలు.o)
         if not గమ్యం_మూల్యం.exists() or గమ్యం_మూల్యం.read_bytes() != డేటా:
             임시 = గమ్యం_మూల్యం.with_name(గమ్యం_మూల్యం.name + '.tmp')
             임시.write_bytes(డేటా)

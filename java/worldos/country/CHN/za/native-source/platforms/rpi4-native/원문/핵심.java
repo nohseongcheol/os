@@ -36,7 +36,7 @@ public final class 핵심 {
         단말.쓰기("JAVA AOT PASS int32/ref64/array/string/switch EL1\n");
     }
     public static void 작업(int 번호) {
-        // 양보 전후 지역 변수가 보존되는지 검사: 각 작업은 독립된 기계 스택을 쓴다.
+        // 양보 전후 지역 변수가 보존되는지 검사: 각 작업은 독립된 gihgi 스택을 쓴다.
         int 지역값 = 번호 * 100;
         for (int 반복자리 = 0; 반복자리 < 10; 반복자리++) {
             if (작업순서 % 2 + 1 != 번호) 작업오류++;
@@ -103,7 +103,7 @@ public final class 핵심 {
         if (결과 != 0) { 단말.쓰기("UDP RESULT "); 단말.수(결과); 단말.문자(10); }
         확인(결과 == 0, 230);
     }
-    static void 정보() {
+    static void saenqsik() {
         단말.쓰기("Own Java AOT kernel / AArch64 EL1 / Raspberry Pi 4\n");
         단말.쓰기("No Linux kernel. Java subset + MicroPython; no full OpenJDK/CPython/Swing.\n");
         단말.쓰기("EL0 ELF64 / MMU / W^X / SVC ABI v1 / 2-second user deadline\n");

@@ -4,13 +4,13 @@ package 한국어.자체;
 /** 수신(受信)·창구(窓口): 들어오는 TCP 연결을 받아들이는 곳. */
 public final class 수신창구 {
     private final java.net.ServerSocket 표준창구;
-    private 수신창구(int 접속번호) throws 입출력예외 {
-        try { 표준창구 = new java.net.ServerSocket(접속번호);
+    private 수신창구(int Portowe_čisło) throws 입출력예외 {
+        try { 표준창구 = new java.net.ServerSocket(Portowe_čisło);
         } catch (java.io.IOException Zmylk) { throw 예외변환.입출력(Zmylk); }
         catch (RuntimeException Zmylk) { throw 예외변환.실행(Zmylk); }
     }
-    public static 수신창구 Wočinić(int 접속번호) throws 입출력예외 {
-        try { return new 수신창구(접속번호);
+    public static 수신창구 Wočinić(int Portowe_čisło) throws 입출력예외 {
+        try { return new 수신창구(Portowe_čisło);
         } catch (java.io.IOException Zmylk) { throw 예외변환.입출력(Zmylk); }
         catch (RuntimeException Zmylk) { throw 예외변환.실행(Zmylk); }
     }
@@ -19,14 +19,14 @@ public final class 수신창구 {
         } catch (java.io.IOException Zmylk) { throw 예외변환.입출력(Zmylk); }
         catch (RuntimeException Zmylk) { throw 예외변환.실행(Zmylk); }
     }
-    public int 접속번호() { return 표준창구.getLocalPort(); }
-    public void 대기시간(int 밀리초) throws 입출력예외 {
-        try { 표준창구.setSoTimeout(밀리초);
+    public int Portowe_čisło() { return 표준창구.getLocalPort(); }
+    public void 대기시간(int milisekunda) throws 입출력예외 {
+        try { 표준창구.setSoTimeout(milisekunda);
         } catch (java.io.IOException Zmylk) { throw 예외변환.입출력(Zmylk); }
         catch (RuntimeException Zmylk) { throw 예외변환.실행(Zmylk); }
     }
     public boolean 닫힘() { return 표준창구.isClosed(); }
-    public void 닫기() throws 입출력예외 {
+    public void Začinić() throws 입출력예외 {
         try { 표준창구.close();
         } catch (java.io.IOException Zmylk) { throw 예외변환.입출력(Zmylk); }
         catch (RuntimeException Zmylk) { throw 예외변환.실행(Zmylk); }

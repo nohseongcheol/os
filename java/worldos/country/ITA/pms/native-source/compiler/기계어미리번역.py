@@ -22,8 +22,8 @@ class 기계어번역기:
             if 범용문자표기: 명령.append('--ucn')
             for 지정 in 내보내기목록: 명령.extend(['--export', 지정])
             명령.extend(str(경로) for 경로 in 자신.경로들)
-            결과 = subprocess.run(명령, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-            if 결과.returncode: raise 컴파일오류(결과.stderr.decode('utf-8', 'replace'))
+            arzultà = subprocess.run(명령, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            if arzultà.returncode: raise 컴파일오류(arzultà.stderr.decode('utf-8', 'replace'))
             return 결과경로.read_text()
 
 def 시작():

@@ -73,10 +73,10 @@ class silta_3de4fe3a:
     def suoritus_kuva(자신, paketti_data):
         자신.tietojärjestelmät_Odottaa[1] += struct.pack('!I', len(paketti_data)) + paketti_data
 
-    def jälki_paketti(자신, 방향, paketti_data):
+    def jälki_paketti(자신, Suunta, paketti_data):
         if not 자신.siepata or len(paketti_data)<20: return
         SIIRTYMÄ_ARVO=(paketti_data[0]&15)*4
-        merkintä_ARVO_962f286b={'time':time.monotonic(),'direction':방향,'bytes':len(paketti_data),'protocol':paketti_data[9]}
+        merkintä_ARVO_962f286b={'time':time.monotonic(),'direction':Suunta,'bytes':len(paketti_data),'protocol':paketti_data[9]}
         if paketti_data[9]==6 and len(paketti_data)>=SIIRTYMÄ_ARVO+20:
             원본자료,kohde_data_OSOITE,tilata_numero,확인번호,määritys_Background_Intelligent_Transfer_Service,Ikkuna=struct.unpack_from('!HHIIHH',paketti_data,SIIRTYMÄ_ARVO)
             merkintä_ARVO_962f286b.update(source=원본자료,destination=kohde_data_OSOITE,seq=tilata_numero,ack=확인번호,flags=määritys_Background_Intelligent_Transfer_Service&255,window=Ikkuna,

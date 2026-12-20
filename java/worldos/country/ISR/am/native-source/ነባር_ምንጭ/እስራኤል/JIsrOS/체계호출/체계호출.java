@@ -8,8 +8,8 @@ import እስራኤል.JIsrOS.የፋይል_ስርዓት.실행파일적재기;
 import እስራኤል.JIsrOS.የፋይል_ስርዓት.የፋይል_ስርዓት;
 import እስራኤል.JIsrOS.የፋይል_ስርዓት.ፋይል_መረጃ;
 import እስራኤል.JIsrOS.ዓንኳር.하드웨어;
-import እስራኤል.JIsrOS.입력.입력관리자;
-import እስራኤል.JIsrOS.입력.입력사건;
+import እስራኤል.JIsrOS.ማስገቢያ.입력관리자;
+import እስራኤል.JIsrOS.ማስገቢያ.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().መዝጊያ(서술자);
     }
 
-    public int አንቀሳቅስ_በቦታ_አስቀመጠ(ሂደት_እሴት 현재과정, int 서술자, int 거리, int አሳይ_ስር) {
-        return 현재과정.파일서술자().አንቀሳቅስ_በቦታ_አስቀመጠ(서술자, 거리, አሳይ_ስር);
+    public int አንቀሳቅስ_በቦታ_አስቀመጠ(ሂደት_እሴት 현재과정, int 서술자, int እርቀት, int አሳይ_ስር) {
+        return 현재과정.파일서술자().አንቀሳቅስ_በቦታ_አስቀመጠ(서술자, እርቀት, አሳይ_ስር);
     }
 
     public int 서술자복제(ሂደት_እሴት 현재과정, int 서술자) {

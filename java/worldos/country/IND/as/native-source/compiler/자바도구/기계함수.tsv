@@ -5,7 +5,7 @@ kernel	অন্ত_কৰক_দূৰবৰ্তী_আদেশ	(I)V	ব_ৰ
 kernel	원격대기	(I)V	보드원격대기
 kernel	직렬쓰기	(I)V	board_putc
 kernel	직렬읽기	()I	board_getc
-kernel	밀리초	()I	board_millis
+kernel	মিলিছেকেণ্ড	()I	board_millis
 kernel	화면준비	()I	board_framebuffer
 kernel	화면너비	()I	보드화면너비
 kernel	화면높이	()I	보드화면높이
@@ -43,7 +43,7 @@ user	লিখক_ফাইল	([I[II)I	tool_write
 user	লিখা	(Ljava/lang/String;)I	tool_print
 user	লিখক_বৰ্ণ_মান	(I)I	tool_character
 user	인수개수	()I	tool_argc
-user	인수	(I)Ljava/lang/String;	tool_argument
+user	তৰ্কসমূহ	(I)Ljava/lang/String;	tool_argument
 user	도구번호	()I	tool_kind
 user	화면연결	(IIIIII)I	tool_gui
 user	화면글	(I[II)I	tool_gui_text
@@ -54,6 +54,6 @@ user	ই_মেইল_কৰক_নেটৱৰ্ক	(II[II)I	tool_udp_send
 user	ই_মেইল_কৰক_নেটৱৰ্ক	(III[II)I	tool_udp_send_address
 user	통신받기	(I[II)I	tool_udp_recv
 user	নেটৱৰ্ক_পৰ্ট	(I)I	tool_udp_port
-user	밀리초	()I	tool_millis
+user	মিলিছেকেণ্ড	()I	tool_millis
 user	그림대기	()I	tool_graphics_wait
 user	사각형	(IIIII)I	tool_rectangle

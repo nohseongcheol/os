@@ -38,5 +38,111 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "단어": "छिक",
+      "셋째": "सुम्बा",
+      "시간": "टेम",
+      "언어": "तम्ङे",
+      "이름": "मिन",
+      "test_낱말": "test_छिक",
+      "test_언어": "test_तम्ङे",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "단어": [
+      "छिक",
+      "plm/28603212/xsr-001"
+    ],
+    "셋째": [
+      "सुम्बा",
+      "plm/28612062/xsr-001"
+    ],
+    "시간": [
+      "टेम",
+      "plm/37301444/xsr-001"
+    ],
+    "언어": [
+      "तम्ङे",
+      "plm/28626773/xsr-001"
+    ],
+    "이름": [
+      "मिन",
+      "plm/37301370/xsr-001"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ]
+  },
+  "dictionary_sources": {
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_छिक",
+      "subject_role": "단어",
+      "attestation": [
+        "छिक",
+        "plm/28603212/xsr-001"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_तम्ङे",
+      "subject_role": "언어",
+      "attestation": [
+        "तम्ङे",
+        "plm/28626773/xsr-001"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    }
   }
 }

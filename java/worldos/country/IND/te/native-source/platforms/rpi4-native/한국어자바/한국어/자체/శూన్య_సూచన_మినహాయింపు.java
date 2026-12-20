@@ -4,6 +4,6 @@ package 한국어.자체;
 /** 한국어로 ప్రకటన·던지기·잡기를 할 수 있는 శూన్య_సూచన_మినహాయింపు. */
 public class శూన్య_సూచన_మినహాయింపు extends java.lang.NullPointerException {
     public శూన్య_సూచన_మినహాయింపు() { super(); }
-    public శూన్య_సూచన_మినహాయింపు(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public శూన్య_సూచన_మినహాయింపు(String వివరణ) { super(వివరణ); }
+    public String వివరణ() { return getMessage(); }
 }

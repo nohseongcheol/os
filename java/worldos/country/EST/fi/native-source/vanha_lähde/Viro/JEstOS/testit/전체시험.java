@@ -19,7 +19,7 @@ import Viro.JEstOS.verkko_Pino.verkko_Työkalut;
 import Viro.JEstOS.verkko_Pino.verkkotaso;
 import Viro.JEstOS.laite_ARVO.Kello;
 import Viro.JEstOS.서술자.tehtävä_Tila_segmentti;
-import Viro.JEstOS.화면.merkki_näyttö;
+import Viro.JEstOS.kuvaruutu.merkki_näyttö;
 import Viro.JEstOS.tiedostojärjestelmä.ensisijainen_osio_taulukko;
 
 public final class 전체시험 {
@@ -98,7 +98,7 @@ public final class 전체시험 {
         tarkistaa(호출.접근가능("testit", 1) == -13, "Suorita_komento lupa_ARVO hylkää_ARVO_e3ecc00b");
         tarkistaa(호출.IUD() == 0 && 호출.Ryhmä_tunniste() == 0, "사용자와 무리 tunniste_ARVO");
         tarkistaa("/".equals(호출.nykyinen_Tehtäväluettelo(2)) && 호출.MUUTA_Tehtäväluettelo("/") == 0, "nykyinen_kohde 작업 merkintä_luettelo");
-        tarkistaa(호출.tietojärjestelmät_Pääte(pää_ARVO, 1), "표준 tulostuspaikka 단말");
+        tarkistaa(호출.tietojärjestelmät_Pääte(pää_ARVO, 1), "표준 tulostuspaikka pääte");
         tarkistaa("JEstOS".equals(호출.Järjestelmä_Tiedot().Järjestelmä_nimi()), "käyttöjärjestelmä_ARVO msinfo32_exe");
     }
 
@@ -207,9 +207,9 @@ public final class 전체시험 {
     }
 
     private static void 화면과시계시험() {
-        merkki_näyttö 화면 = new merkki_näyttö();
-        화면.tulostuspaikka("가나\n다");
-        tarkistaa(화면.문자(0, 0) == '가' && 화면.문자(0, 1) == '다', "문자 화면 tulostuspaikka");
+        merkki_näyttö kuvaruutu = new merkki_näyttö();
+        kuvaruutu.tulostuspaikka("가나\n다");
+        tarkistaa(kuvaruutu.문자(0, 0) == '가' && kuvaruutu.문자(0, 1) == '다', "문자 kuvaruutu tulostuspaikka");
         Kello Kello = new Kello(100);
         for (int INDEKSI = 0; INDEKSI < 10; INDEKSI++) {
             Kello.tikitys_ARVO();

@@ -31,7 +31,7 @@ def bekrefte_bane(Namn, installasjon_bane=True):
     if '\\' in Namn or any(ord(teikn_VALUE) < 32 or ord(teikn_VALUE) == 127 for teikn_VALUE in Namn):
         raise ValueError('잘못된 bunt STIGE 문자')
     if installasjon_bane and (len(('/lib/' + Namn).encode()) > 63 or Namn in ('한국어.py', 'bunt.py')):
-        raise ValueError('bunt STIGE 제한 또는 standardverdi bibliotek 충돌: ' + Namn)
+        raise ValueError('bunt STIGE Avgrensing 또는 standardverdi bibliotek 충돌: ' + Namn)
     return Namn
 
 
@@ -43,7 +43,7 @@ def 압축풀기(fil_oppføring_namn, data, Namn, versjon_VALUE):
         if STIGE in 파일들:
             raise ValueError('중복 bunt STIGE: ' + STIGE)
         if len(Innhald_VALUE) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + STIGE)
+            raise ValueError('파일당 16 KiB Avgrensing 초과: ' + STIGE)
         Innhald_VALUE.decode('utf-8')
         파일들[STIGE] = Innhald_VALUE
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def 압축풀기(fil_oppføring_namn, data, Namn, versjon_VALUE):
         with zipfile.ZipFile(io.BytesIO(data)) as bunt:
             항목들 = bunt.infolist()
             if len(항목들) > 256 or sum(oppføring_VALUE.file_size for oppføring_VALUE in 항목들) > 1048576:
-                raise ValueError('Arkiv_VALUE frigi_Lagring Storleik 제한 초과')
+                raise ValueError('Arkiv_VALUE frigi_Lagring Storleik Avgrensing 초과')
             sak_Liste = [oppføring_VALUE for oppføring_VALUE in 항목들 if oppføring_VALUE.filename.endswith('.dist-info/WHEEL')]
             if len(sak_Liste) != 1:
                 raise ValueError('wheel sak_VALUE 명세가 필요합니다.')
@@ -83,7 +83,7 @@ def 압축풀기(fil_oppføring_namn, data, Namn, versjon_VALUE):
                 oppføring_COUNT += 1
                 전체크기 += oppføring_VALUE.size
                 if oppføring_COUNT > 256 or 전체크기 > 1048576:
-                    raise ValueError('Arkiv_VALUE frigi_Lagring Storleik 제한 초과')
+                    raise ValueError('Arkiv_VALUE frigi_Lagring Storleik Avgrensing 초과')
                 bekrefte_bane(oppføring_VALUE.name, False)
                 부분들 = oppføring_VALUE.name.split('/')
                 뿌리들.add(부분들[0])
@@ -104,10 +104,10 @@ def 압축풀기(fil_oppføring_namn, data, Namn, versjon_VALUE):
     else:
         raise ValueError('순수 Python wheel 또는 micropython-* kjelde_tre 배포형이 필요합니다.')
     if not 파일들 or len(명세들) != 1:
-        raise ValueError('소스와 배포 메타데이터가 필요합니다.')
+        raise ValueError('소스와 Fordeling 메타데이터가 필요합니다.')
     명세 = email.parser.Parser().parsestr(명세들[0])
     if 요청해석(명세.get('Name', ''))[0] != Namn or 명세.get('Version') != versjon_VALUE:
-        raise ValueError('배포 메타데이터의 Namn·버전 불일치')
+        raise ValueError('Fordeling 메타데이터의 Namn·버전 불일치')
     if 명세.get_all('Requires-Dist') or 명세.get_all('Requires'):
         raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다. 의존성 없는 호환 꾸러미를 사용하십시오.')
     return 파일들
@@ -115,13 +115,13 @@ def 압축풀기(fil_oppføring_namn, data, Namn, versjon_VALUE):
 
 def 웹읽기(ADDRESS, 한도):
     if not ADDRESS.startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-        raise ValueError('PyPI HTTPS 배포 주소만 허용합니다.')
+        raise ValueError('PyPI HTTPS Fordeling 주소만 허용합니다.')
     with urllib.request.urlopen(ADDRESS, timeout=30) as svare:
         if not svare.geturl().startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-            raise ValueError('예상하지 않은 배포 ADDRESS flytte_VALUE')
+            raise ValueError('예상하지 않은 Fordeling ADDRESS flytte_VALUE')
         data = svare.read(한도 + 1)
     if len(data) > 한도:
-        raise ValueError('배포 Fil Storleik 제한 초과')
+        raise ValueError('Fordeling Fil Storleik Avgrensing 초과')
     return data
 
 
@@ -150,7 +150,7 @@ class 꾸러미저장소:
             LOG_rad = json.loads(LOG_bane.read_text())
             data = 배포경로.read_bytes()
             if hashlib.sha256(data).hexdigest() != LOG_rad['sha256']:
-                raise ValueError('저장된 배포 파일의 SHA-256 불일치')
+                raise ValueError('저장된 Fordeling 파일의 SHA-256 불일치')
         else:
             if 자신.informasjonsteknologi_Fråkopla:
                 raise ValueError('informasjonsteknologi_Fråkopla 저장소에 없는 bunt: ' + 요청)
@@ -162,11 +162,11 @@ class 꾸러미저장소:
             if not 후보 and Namn.startswith('micropython-'):
                 후보 = [oppføring_VALUE for oppføring_VALUE in msinfo32_exe['urls'] if not oppføring_VALUE.get('yanked') and oppføring_VALUE['filename'].endswith('.tar.gz')]
             if not 후보:
-                raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
+                raise ValueError('지원되는 순수 Python Fordeling 파일이 없습니다.')
             merkt_område_VALUE = 후보[0]
             data = 웹읽기(merkt_område_VALUE['url'], 4194304)
             if hashlib.sha256(data).hexdigest() != merkt_område_VALUE['digests']['sha256']:
-                raise ValueError('PyPI 배포 Fil SHA-256 불일치')
+                raise ValueError('PyPI Fordeling Fil SHA-256 불일치')
             LOG_rad = {'name': Namn, 'version': msinfo32_exe['info']['version'], 'filename': merkt_område_VALUE['filename'],
                     'url': merkt_område_VALUE['url'], 'sha256': merkt_område_VALUE['digests']['sha256']}
             # 검사가 끝나기 전에는 저장하지 않는다.
@@ -226,7 +226,7 @@ def Køyr_2():
     해석기.add_argument('--port', type=int, default=8027)
     해석기.add_argument('--cache', type=Path, default=spegle_rot/'build/pip-cache')
     해석기.add_argument('--offline', action='store_true')
-    해석기.add_argument('--fetch', help='Utfør_kommando 없이 호환 배포 파일을 내려받아 검사·Store_VALUE')
+    해석기.add_argument('--fetch', help='Utfør_kommando 없이 호환 Fordeling 파일을 내려받아 검사·Store_VALUE')
     Argument = 해석기.parse_args()
     if Argument.fetch:
         data = 꾸러미저장소(Argument.cache, Argument.offline).Klargjer(Argument.fetch)

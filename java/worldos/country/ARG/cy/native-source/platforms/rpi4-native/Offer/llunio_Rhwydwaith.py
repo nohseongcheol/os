@@ -24,7 +24,7 @@ def Creu_Rhwydwaith(gwraidd_llwybr, 시언어번역기, Archif_offeryn, 설정�
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        Gweithredu_gorchymyn([Archif_offeryn, 'rcs', 새라이브러리] + cyrchfan_Ffeil)
-        새라이브러리.replace(llyfrgell)
+        Llyfrgell_Newydd=Path(임시경로)/'libnetwork.a'
+        Gweithredu_gorchymyn([Archif_offeryn, 'rcs', Llyfrgell_Newydd] + cyrchfan_Ffeil)
+        Llyfrgell_Newydd.replace(llyfrgell)
     return llyfrgell

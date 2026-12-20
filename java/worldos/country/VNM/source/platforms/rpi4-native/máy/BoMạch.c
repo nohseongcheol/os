@@ -16,8 +16,18 @@ static volatile uint32_t dữLiệuHộpThư[64] __attribute__((aligned(16)));
 static unsigned sẵnSàngMànHình;
 static uint32_t bKiBộNhớARM;
 
-void *memset(void *vịTríDữLiệu, int mãKýTự, size_t sốLượngPhầnMục) { unsigned char *độLệchKếTiếp = vịTríDữLiệu; while (sốLượngPhầnMục--) *độLệchKếTiếp++ = mãKýTự; return vịTríDữLiệu; }
-void *memcpy(void *dữLiệuĐích, const void *dữLiệuChuỗi, size_t sốLượngPhầnMục) { unsigned char *giáTrịĐầuTiên = dữLiệuĐích; const unsigned char *giáTrịThứHai = dữLiệuChuỗi; while (sốLượngPhầnMục--) *giáTrịĐầuTiên++ = *giáTrịThứHai++; return dữLiệuĐích; }
+void *điềnByteBộNhớ(void *địaChỉĐích, int giáTrịĐiền, size_t sốByte) {
+    for (size_t chỉSốByte = 0; chỉSốByte < sốByte; ++chỉSốByte) {
+        ((unsigned char *)địaChỉĐích)[chỉSốByte] = (unsigned char)giáTrịĐiền;
+    }
+    return địaChỉĐích;
+}
+void *saoChépByteBộNhớ(void *địaChỉĐích, const void *địaChỉNguồn, size_t sốByte) {
+    for (size_t chỉSốByte = 0; chỉSốByte < sốByte; ++chỉSốByte) {
+        ((unsigned char *)địaChỉĐích)[chỉSốByte] = ((const unsigned char *)địaChỉNguồn)[chỉSốByte];
+    }
+    return địaChỉĐích;
+}
 
 static int hộpThư(void) {
     uint32_t yêuCầu = (uint32_t)(uintptr_t)dữLiệuHộpThư | 8;
@@ -66,7 +76,7 @@ từMáy lấyKýTựThôBoMạch(void) {
     return giáTrị & 255;
 }
 từMáy lấyKýTựBoMạch(void) {
-    network_poll();
+    xemXétMạng();
     static unsigned góiTinTrong,sứcChứaĐãDùng; static unsigned char dữLiệuGóiTin[6];
     if(đangChờThiếtBịCuối())return (uint32_t)-4096;
     if(cácLuồng){int32_t mãKýTự=đầuVàoVỏLệnhJava();if(mãKýTự!=-3)return (uint32_t)mãKýTự;}
@@ -132,15 +142,15 @@ void khởiTạoGọnBoMạch(void) {
     ràoChắnBộNhớ();
     uARTĐặtChuỗi("JKOROS AARCH64 BARE METAL\r\n");
     khởiTạoGọnHệThốngNgườiDùng();
-    network_init();
+    chuẩnBịMạng();
 }
-từMáy fTPBoMạch(từMáy hànhĐộng) { return (uint32_t)ftp_control((int)hànhĐộng); }
+từMáy fTPBoMạch(từMáy hànhĐộng) { return (uint32_t)điềuKhiểnChuyểnGiaoTệp((int)hànhĐộng); }
 từMáy tìnhTrạngMạngBoMạch(từMáy giáTrịMục, từMáy sốHiệu) { return đọcTìnhTrạngMạng(giáTrịMục, sốHiệu); }
 từMáy cácThiếtLậpMạngBoMạch(từMáy hànhĐộng, từMáy địaChỉ, từMáy giáTrịMặtNạ, từMáy giáTrịCổngNối) { return (uint32_t)đặtCấuHìnhMạng(hànhĐộng, địaChỉ, giáTrịMặtNạ, giáTrịCổngNối); }
 từMáy phảnHồiGửiBoMạch(từMáy địaChỉ, từMáy giáTrịThứTự) { return (uint32_t)bắtChạyThửPhảnHồi(địaChỉ, giáTrịThứTự); }
 từMáy phảnHồiĐọcBoMạch(từMáy giáTrịMục) { return (uint32_t)đọcThửPhảnHồi(giáTrịMục); }
 từMáy tắtNguồnĐiệnBoMạch(void) {
-    ftp_control(0);
+    điềuKhiểnChuyểnGiaoTệp(0);
     for (unsigned sốHiệu=0; sốHiệu<32; sốHiệu++) đóngMạng(sốHiệu);
     for (unsigned sốHiệu=0; sốHiệu<4; sốHiệu++) điềuKhiểnNgườiDùngBoMạch(32+sốHiệu);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -207,7 +217,7 @@ static int tácVụHiệnTại;
 extern void chuyểnNgữCảnh(ngữCảnh *, ngữCảnh *);
 extern void tácVụJava(int32_t);
 từMáy nhườngBoMạch(void) {
-    network_poll();
+    xemXétMạng();
     int phầnMụcTrướcĐó = tácVụHiệnTại, phầnMụcKếTiếp = (phầnMụcTrướcĐó + 1) % 3;
     while (phầnMụcKếTiếp != phầnMụcTrướcĐó && !làĐangChạy[phầnMụcKếTiếp]) phầnMụcKếTiếp = (phầnMụcKếTiếp + 1) % 3;
     if (phầnMụcKếTiếp != phầnMụcTrướcĐó) {
@@ -227,7 +237,7 @@ static void mồiKhởiĐộngTácVụ(void) {
 }
 từMáy tạoTácVụBoMạch(từMáy giáTrịĐịnhDanh) {
     if (giáTrịĐịnhDanh < 1 || giáTrịĐịnhDanh > 2 || làĐangChạy[giáTrịĐịnhDanh]) return (uint32_t)-1;
-    memset(&cácNgữCảnh[giáTrịĐịnhDanh], 0, sizeof(ngữCảnh));
+    điềnByteBộNhớ(&cácNgữCảnh[giáTrịĐịnhDanh], 0, sizeof(ngữCảnh));
     *(uint64_t *)cácNgănXếp[giáTrịĐịnhDanh - 1] = 0x6b6f726f7373746bull;
     cácNgữCảnh[giáTrịĐịnhDanh].đãLưu[11] = (uintptr_t)mồiKhởiĐộngTácVụ;
     cácNgữCảnh[giáTrịĐịnhDanh].đãLưu[12] = (uintptr_t)(cácNgănXếp[giáTrịĐịnhDanh - 1] + sizeof(cácNgănXếp[0]));
@@ -248,3 +258,22 @@ từMáy hệThốngTruyVấnBoMạch(từMáy giáTrịMục, từMáy sốHi�
     return 0;
 }
 int *pk_errno_location(void) { static int cácLỗi[3]; return &cácLỗi[tácVụHiệnTại]; }
+
+extern __typeof__(bộĐệmKhungBoMạch) board_framebuffer __attribute__((alias("bộĐệmKhungBoMạch")));
+extern __typeof__(cácLuồngBoMạch) board_streams __attribute__((alias("cácLuồngBoMạch")));
+extern __typeof__(dừngBoMạch) board_stop __attribute__((alias("dừngBoMạch")));
+extern __typeof__(dừngKhẩnNhân) kernel_panic __attribute__((alias("dừngKhẩnNhân")));
+extern __typeof__(fTPBoMạch) board_ftp __attribute__((alias("fTPBoMạch")));
+extern __typeof__(khởiTạoGọnBoMạch) board_init __attribute__((alias("khởiTạoGọnBoMạch")));
+extern __typeof__(kênhBoMạch) board_channel __attribute__((alias("kênhBoMạch")));
+extern __typeof__(lấyKýTựBoMạch) board_getc __attribute__((alias("lấyKýTựBoMạch")));
+extern __typeof__(lấyKýTựThôBoMạch) board_raw_getc __attribute__((alias("lấyKýTựThôBoMạch")));
+extern __typeof__(miliGiâyGọnBoMạch) board_millis __attribute__((alias("miliGiâyGọnBoMạch")));
+extern __typeof__(mứcNgoạiLệBoMạch) board_el __attribute__((alias("mứcNgoạiLệBoMạch")));
+extern __typeof__(ngoạiLệBoMạch) board_exception __attribute__((alias("ngoạiLệBoMạch")));
+extern __typeof__(nhườngBoMạch) board_yield __attribute__((alias("nhườngBoMạch")));
+extern __typeof__(trạngTháiTácVụBoMạch) board_task_state __attribute__((alias("trạngTháiTácVụBoMạch")));
+extern __typeof__(tạoTácVụBoMạch) board_task_create __attribute__((alias("tạoTácVụBoMạch")));
+extern __typeof__(đặtKýTựBoMạch) board_putc __attribute__((alias("đặtKýTựBoMạch")));
+extern __typeof__(điềnByteBộNhớ) memset __attribute__((alias("điềnByteBộNhớ")));
+extern __typeof__(saoChépByteBộNhớ) memcpy __attribute__((alias("saoChépByteBộNhớ")));

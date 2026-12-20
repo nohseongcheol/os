@@ -36,7 +36,7 @@ def type_hangul(client, x, y):
         client.sock.sendall(struct.pack('!BBHH', 5, mask, x, y))
         time.sleep(.2)
     toggle(client)
-    for char in 'gksrmf dlqfur ':  # Korean Dubeolsik: 한글 입력
+    for char in 'gksrmf dlqfur ':  # Korean Dubeolsik: 한글 Eo
         press(client, ord(char))
     toggle(client)
     press(client, 0xff0d)
@@ -100,7 +100,7 @@ def main():
             swing = base64.b64decode(result[1]).decode('utf-8')
             client.screenshot(report / 'korean-swing.png')
             send('fcitx5-remote -c')
-            script = "import pathlib; value=input('Ctrl+Space: '); pathlib.Path('/home/user/터미널입력검증.txt').write_text(value.strip(),encoding='utf-8'); print('입력 결과:',value); input('Enter to close: ')"
+            script = "import pathlib; value=input('Ctrl+Space: '); pathlib.Path('/home/user/터미널입력검증.txt').write_text(value.strip(),encoding='utf-8'); print('Eo Guma:',value); input('Enter to close: ')"
             encoded = base64.b64encode(script.encode()).decode()
             send("printf '%s' '" + encoded + "' | base64 -d > /tmp/terminal-input.py")
             send('jkoros-terminal -report-fonts -geometry 88x8+120+420 -title "한글 터미널" -e python3 /tmp/terminal-input.py >/tmp/xterm-fonts.log 2>&1 &')
@@ -115,8 +115,8 @@ def main():
             send('cat /var/log/desktop.log | tail -n 15')
             send('sudo poweroff')
             assert process.wait(timeout=60) == 0
-            assert swing == '한글 입력', repr(swing)
-            assert terminal == '한글 입력', repr(terminal)
+            assert swing == '한글 Eo', repr(swing)
+            assert terminal == '한글 Eo', repr(terminal)
             content = log.read_text(errors='replace')
             assert 'JKOROS_OVERLAY_READONLY' in content and 'JKOROS_DATA_READONLY' in content
             wide = content.split('Loaded XftFonts(Noto Sans Mono CJK KR[wide])', 1)[1]

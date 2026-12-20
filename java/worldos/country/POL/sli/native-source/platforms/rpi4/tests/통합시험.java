@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -12,9 +12,9 @@ import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class 통합시험 {
-    interface 값 { long 읽기(); }
-    static class 부모 { protected long 값 = 42; }
-    static class 자식 extends 부모 implements 값 { public long 읽기() { return 값; } }
+    interface Kennung_oder_Dateinoame { long 읽기(); }
+    static class 부모 { protected long Kennung_oder_Dateinoame = 42; }
+    static class 자식 extends 부모 implements Kennung_oder_Dateinoame { public long 읽기() { return Kennung_oder_Dateinoame; } }
     private static void 확인(boolean 조건, String 이름) {
         if (!조건) throw new AssertionError(이름);
         System.out.println("PASS " + 이름);
@@ -22,11 +22,11 @@ public class 통합시험 {
     public static void main(String[] 인수) throws Exception {
         String 글 = "한글 日本語 العربية हिन्दी 😀";
         Path 저장 = Path.of(System.getProperty("user.home"), "검증자료.txt");
-        파일.쓰기(저장, 글);
-        확인(파일.읽기(저장).equals(글), "UTF8_FILE");
+        Datei.쓰기(저장, 글);
+        확인(Datei.읽기(저장).equals(글), "UTF8_FILE");
         확인(문자.코드포인트수("한😀") == 2, "UNICODE");
         확인(문자.정규화("\u1100\u1161").equals("가"), "NORMALIZATION");
-        값 객체 = new 자식();
+        Kennung_oder_Dateinoame 객체 = new 자식();
         확인(객체.읽기() == 42 && (long)자식.class.getMethod("읽기").invoke(객체) == 42, "OBJECT_INHERITANCE_REFLECTION");
         확인(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("검증"); }

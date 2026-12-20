@@ -11,14 +11,14 @@ import time
 Положај = Path(__file__).resolve().parents[1]
 
 
-def 기다리기(검사, 설명, 제한=15):
+def 기다리기(검사, Опис, 제한=15):
     끝 = time.monotonic() + 제한
     while time.monotonic() < 끝:
         ИСХОД = 검사()
         if ИСХОД:
             return ИСХОД
         time.sleep(0.05)
-    raise AssertionError('시간 초과: ' + 설명)
+    raise AssertionError('време 초과: ' + Опис)
 
 
 def 시험(종류):
@@ -51,23 +51,23 @@ def 시험(종류):
             def 포함(문자열, Покрени=0):
                 Чита, _, _ = select.select([직렬], [], [], 0.1)
                 if Чита:
-                    자료 = 직렬.recv(65536)
-                    if not 자료:
+                    податак = 직렬.recv(65536)
+                    if not податак:
                         raise AssertionError('직렬 Повежи_се 종료')
-                    기록.extend(자료)
+                    기록.extend(податак)
                 if 과정.poll() is not None:
                     raise AssertionError('QEMU 비정상 종료: ' + str(과정.returncode))
                 return 문자열.encode('utf-8') in 기록[Покрени:]
 
-            def 명령시험(입력, 기대):
+            def 명령시험(Унос, 기대):
                 Покрени = len(기록)
-                직렬.sendall(입력.encode('ascii'))
+                직렬.sendall(Унос.encode('ascii'))
                 기다리기(lambda: 포함(기대, Покрени), 기대)
                 기다리기(lambda: 포함('jkoros> ', Покрени), 'Наредба 후 프롬프트')
 
             기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
             assert b'JAVA SELFTEST PASS' in 기록
-            assert '자바 기계어 커널 Покрени'.encode() in 기록
+            assert 'Јава 기계어 커널 Покрени'.encode() in 기록
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')
@@ -81,7 +81,7 @@ def 시험(종류):
             명령시험('alloc\n', '구역 번호: 3')
             명령시험('free 0\n', '반환됨')
             명령시험('test\n', 'JAVA SELFTEST PASS')
-            명령시험('unknown\n', '알 수 없는 명령입니다')
+            명령시험('unknown\n', '알 број 없는 명령입니다')
             명령시험('clear\n', 'jkoros> ')
 
             # GUI 자판과 동일한 PS/2 장치를 통해 명령을 주입한다.
@@ -89,12 +89,12 @@ def 시험(종류):
             for 키 in ('i', 'n', 'f', 'o', 'ret'):
                 감시.sendall(('sendkey ' + 키 + ' 30\n').encode())
                 time.sleep(0.09)
-            기다리기(lambda: 포함('embedded subset JVM / polling kernel', Покрени), 'PS/2 info 입력')
+            기다리기(lambda: 포함('embedded subset JVM / polling kernel', Покрени), 'PS/2 info Унос')
             명령시험('echo ' + 'a' * 150 + '\n', 'a' * 123)
             직렬.sendall(b'halt\n')
             기다리기(lambda: 포함('HALTED'), '정지 Наредба')
             assert b'PANIC' not in 기록 and b'SELFTEST FAIL' not in 기록
-            print('PASS: {} 부팅, Java 자체 시험, 직렬 Наредба, PS/2 입력, 할당/반환, 정지'.format(종류))
+            print('PASS: {} 부팅, Java 자체 시험, 직렬 Наредба, PS/2 Унос, 할당/반환, 정지'.format(종류))
             return 기록.decode('utf-8', 'replace')
         finally:
             직렬.close()

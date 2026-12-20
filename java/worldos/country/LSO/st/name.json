@@ -147,11 +147,20 @@
     "native_review": "pending"
   },
   "file": {
-    "text": "file",
-    "identifier": "file",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Faele",
+    "identifier": "Faele",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/st.json / nstab-image",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "file",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "initialize": {
     "text": "initialize",

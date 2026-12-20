@@ -100,14 +100,14 @@ public final class Minne_filsystem {
         }
     }
 
-    static void 예제(String filnamn, String Innehåll_värde) {
+    static void exempel(String filnamn, String Innehåll_värde) {
         for (int nummer = 0; nummer < 64; nummer++) Namn[nummer] = nummer < filnamn.length() ? filnamn.charAt(nummer) : 0;
         for (int nummer = 0; nummer < Innehåll_värde.length(); nummer++) ändring_värde[nummer] = Innehåll_värde.charAt(nummer);
         Store_värde(Namn, filnamn.length(), ändring_värde, Innehåll_värde.length());
     }
 
     static void Förbereda() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        exempel("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int grupp_värde = enhet_värde.자바파일묶음(), Storlek = enhet_värde.자바파일묶음크기();
         if (Storlek < 8 || körning_Ansvarig.nummer(grupp_värde) != 0x464a4b4a) { SMS_Terminal.Skriv("올바르지 않은 Java filnamn grupp_värde\n"); return; }
         int objekt_ANTAL = körning_Ansvarig.nummer(grupp_värde + 4);

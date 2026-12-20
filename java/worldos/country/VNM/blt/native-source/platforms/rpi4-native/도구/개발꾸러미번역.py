@@ -19,11 +19,11 @@ def 시작():
         목적파일, 실행파일 = Path(작업경로) / 'program.o', Path(작업경로) / 'program.elf'
         시언어여부 = 인수배열.source.suffix == '.c'
         번역기 = os.environ.get('ARM64_CC', 'clang') if 시언어여부 else os.environ.get('ARM64_CXX', 'clang++')
-        언어 = ['-std=c11'] if 시언어여부 else ['-std=c++11', '-fno-exceptions', '-fno-rtti']
+        ꪁꪫꪱꪣ = ['-std=c11'] if 시언어여부 else ['-std=c++11', '-fno-exceptions', '-fno-rtti']
         subprocess.check_call([번역기, '--target=aarch64-none-elf',
             '-mcpu=cortex-a72', '-ffreestanding', '-fno-builtin', '-fno-stack-protector', '-fno-pic',
             '-fno-unwind-tables', '-fno-asynchronous-unwind-tables',
-            '-O2', '-I', str(개발꾸러미 / 'include'), '-c', str(인수배열.source.resolve()), '-o', str(목적파일)] + 언어)
+            '-O2', '-I', str(개발꾸러미 / 'include'), '-c', str(인수배열.source.resolve()), '-o', str(목적파일)] + ꪁꪫꪱꪣ)
         subprocess.check_call([os.environ.get('ARM64_LD', 'aarch64-linux-gnu-ld'), '-T', str(개발꾸러미 / 'user.ld'),
             '-z', 'max-page-size=4096', '-o', str(실행파일), str(개발꾸러미 / 'lib/start.o'), str(개발꾸러미 / 'lib/runtime.o'),
             str(목적파일), str(개발꾸러미 / 'lib/libposix-kor-user.a')])

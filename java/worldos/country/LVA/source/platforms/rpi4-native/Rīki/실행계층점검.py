@@ -87,8 +87,8 @@ public class saņemt_čeks {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             CHOOSE_krājums = selectors.DefaultSelector()
             CHOOSE_krājums.register(Process_VALUE.stdout, selectors.EVENT_READ)
-            def saņemt(rādīt_VALUE=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def saņemt(rādīt_VALUE=b'jkoros-native> ', 처음=0, Robeža=60):
+                끝 = time.monotonic() + Robeža
                 while rādīt_VALUE not in LOG_RECORD[처음:]:
                     if time.monotonic() > 끝 or Process_VALUE.poll() is not None:
                         raise AssertionError('Missing ' + repr(rādīt_VALUE) + '\n' + LOG_RECORD[처음:].decode('utf-8', 'replace'))
@@ -184,7 +184,7 @@ public class saņemt_čeks {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOG_RECORD)
                 sūtīt('java LogaPiemērs\n'.encode())
-                saņemt('GUI 예제 Sagatavot: LogaPiemērs\r\n'.encode(), 처음)
+                saņemt('GUI piemērs Sagatavot: LogaPiemērs\r\n'.encode(), 처음)
                 처음 = len(LOG_RECORD)
                 sūtīt(bytes([30, 2, 1, 0, 0, 0, 0]))
                 saņemt(처음=처음)

@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 프레임버퍼 위의 작은 실행 화면. 입력은 UART의 TAB/ENTER/Q를 사용한다.
+/** 프레임버퍼 위의 작은 실행 𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮. 입력은 UART의 TAB/ENTER/Q를 사용한다.
  * 자체 5x7 영문 글꼴의 제한된 UI이며 Swing, USB HID, 한글 입력기는 아니다.
  */
 public final class 화면마당 {
@@ -24,8 +24,8 @@ public final class 화면마당 {
             if (찾음 < 0) continue;
             for (int 행 = 0; 행 < 7; 행++) {
                 int 위치 = 찾음 * 14 + 행 * 2;
-                int 비트 = 숫자(모양들.charAt(위치)) * 16 + 숫자(모양들.charAt(위치 + 1));
-                for (int 열 = 0; 열 < 5; 열++) if ((비트 & (16 >> 열)) != 0)
+                int 𞤦𞤭𞥅𞤼𞥆𞤵 = 숫자(모양들.charAt(위치)) * 16 + 숫자(모양들.charAt(위치 + 1));
+                for (int 열 = 0; 열 < 5; 열++) if ((𞤦𞤭𞥅𞤼𞥆𞤵 & (16 >> 열)) != 0)
                     핵심.사각형(가로 + 글자 * 12 + 열 * 2, 세로 + 행 * 2, 2, 2, 색);
             }
         }
@@ -72,7 +72,7 @@ public final class 화면마당 {
                 단말.쓰기("GUI ACTION "); 단말.수(선택); 단말.쓰기(" RESULT "); 단말.수(결과); 단말.문자(10);
             }
         }
-        핵심.화면();
+        핵심.𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮();
         단말.쓰기("GUI EXIT\n");
     }
 }

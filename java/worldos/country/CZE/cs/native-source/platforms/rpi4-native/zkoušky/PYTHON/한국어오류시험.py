@@ -7,7 +7,7 @@ try:
         raise AssertionError("비어 있는 datagram 대기에서 예외가 필요합니다.")
     except chyba_systému as chyba:
         assert chyba.INDEX == 다시시도오류
-        assert chyba.설명 == "operační_systém 작업에 실패했습니다."
+        assert chyba.Popis == "operační_systém 작업에 실패했습니다."
         výstupní_pozice("čeština datagram výjimka ověřit")
 finally:
     Zavřít_síť(účastník)

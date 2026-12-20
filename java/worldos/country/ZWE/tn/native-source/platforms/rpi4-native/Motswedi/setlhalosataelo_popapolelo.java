@@ -25,7 +25,7 @@ public final class setlhalosataelo_popapolelo {
                 int 따옴표 = 0;
                 while (ga_jaana_tshupane < 항목수) {
                     khoutuletshwao = Motswedi[기준자리 + ga_jaana_tshupane];
-                    if (khoutuletshwao == '`' && 따옴표 != 39 || khoutuletshwao == '$' && 따옴표 != 39 && ga_jaana_tshupane + 1 < 항목수 && Motswedi[기준자리 + ga_jaana_tshupane + 1] == '(') { phoso("Taelo 결과 치환은 지원하지 않습니다"); return -1; }
+                    if (khoutuletshwao == '`' && 따옴표 != 39 || khoutuletshwao == '$' && 따옴표 != 39 && ga_jaana_tshupane + 1 < 항목수 && Motswedi[기준자리 + ga_jaana_tshupane + 1] == '(') { phoso("Taelo botso 치환은 지원하지 않습니다"); return -1; }
                     if (khoutuletshwao == '\\' && 따옴표 != 39) { if (++ga_jaana_tshupane == 항목수) { phoso("Mola 끝의 역빗금 뒤에 문자가 필요합니다"); return -1; } ga_jaana_tshupane++; continue; }
                     if (khoutuletshwao == 따옴표) { 따옴표 = 0; ga_jaana_tshupane++; continue; }
                     if (따옴표 == 0 && (khoutuletshwao == 39 || khoutuletshwao == 34)) { 따옴표 = khoutuletshwao; ga_jaana_tshupane++; continue; }
@@ -136,7 +136,7 @@ public final class setlhalosataelo_popapolelo {
                     명령해석기.토큰수 = 0; 쓴수 = 0; katoloso_phoso = false;
                     for (int lupu_tshupane = 읽는자리; lupu_tshupane < 다음자리; lupu_tshupane++) {
                         int 자료종류 = 종류[중첩깊이 * 128 + lupu_tshupane];
-                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { phoso("입력 전환이 겹쳤습니다"); return; } 입력쪽 = ++lupu_tshupane; } else { if (출력쪽 >= 0) { phoso("출력 전환이 겹쳤습니다"); return; } 출력쪽 = ++lupu_tshupane; 출력방식 = 자료종류; } continue; }
+                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { phoso("Tsenya 전환이 겹쳤습니다"); return; } 입력쪽 = ++lupu_tshupane; } else { if (출력쪽 >= 0) { phoso("출력 전환이 겹쳤습니다"); return; } 출력쪽 = ++lupu_tshupane; 출력방식 = 자료종류; } continue; }
                         if (명령해석기.토큰수 == 32) { phoso("인수가 너무 많습니다"); return; }
                         int Thulaganyo_tshupane = 명령해석기.토큰수++; 명령해석기.시작점[Thulaganyo_tshupane] = 쓴수;
                         if (!Lefoko_Boleng(lupu_tshupane, 중첩깊이)) return;
@@ -155,10 +155,10 @@ public final class setlhalosataelo_popapolelo {
                         if (입출력바꿈 == 0) 셸입출력.입력파일 = 처리값; else 셸입출력.Faele_ya_Tiro_e_e_Dirilweng = 처리값;
                     }
                     셸입출력.letla_Tirisano = 중첩깊이 == 0 && 읽는자리 == 0 && 다음자리 == 총수;
-                    깊이 = 중첩깊이; 명령해석기.결과 = 0; 보드.입출력전환(1);
+                    깊이 = 중첩깊이; 명령해석기.botso = 0; 보드.입출력전환(1);
                     명령해석기.Taelo();
                     보드.터미널(3);
-                    int 반환값 = 명령해석기.결과, moela_phoso = 셸입출력.palelo_Boleng;
+                    int 반환값 = 명령해석기.botso, moela_phoso = 셸입출력.palelo_Boleng;
                     셸입출력.끝(); 연결중 = false;
                     kemo_Boleng = moela_phoso < 0 ? 1 : 반환값;
                     if (moela_phoso < 0) { 명령해석기.phoso(moela_phoso); return; }
@@ -171,7 +171,7 @@ public final class setlhalosataelo_popapolelo {
         }
     }
     static void diragatsa_faele() {
-        if (명령해석기.토큰수 != 2 || 깊이 >= 3) { 명령해석기.결과 = 2; 단말.kwala("사용법: sh faele (중첩 깊이 <= 3)\n"); return; }
+        if (명령해석기.토큰수 != 2 || 깊이 >= 3) { 명령해석기.botso = 2; 단말.kwala("사용법: sh faele (중첩 깊이 <= 3)\n"); return; }
         int 중첩깊이 = 깊이 + 1, 처리값 = 명령해석기.tsela(1); if (처리값 >= 0) 처리값 = memori_Difaele.bula(0);
         if (처리값 < 0) { 명령해석기.phoso(처리값); return; }
         int 항목수 = 0, baete_tshedimosetso;
@@ -182,6 +182,6 @@ public final class setlhalosataelo_popapolelo {
             int 유효길이 = 끝자리 - 읽는자리; if (유효길이 > 0 && Sekeripiti_Boleng[중첩깊이 * 16384 + 끝자리 - 1] == 13) 유효길이--;
             diragatsa_Taelo(Sekeripiti_Boleng, 중첩깊이 * 16384 + 읽는자리, 유효길이, 중첩깊이); 읽는자리 = 끝자리 + 1;
         }
-        명령해석기.결과 = kemo_Boleng; Sekeripiti_kgaola = false; 깊이 = 중첩깊이 - 1;
+        명령해석기.botso = kemo_Boleng; Sekeripiti_kgaola = false; 깊이 = 중첩깊이 - 1;
     }
 }

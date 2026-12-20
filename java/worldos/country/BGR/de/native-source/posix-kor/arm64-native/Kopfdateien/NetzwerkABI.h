@@ -46,14 +46,14 @@ int netzwerkVerbinden(int endpunkt, const struct NetzbuchseAdresse *adresse, net
 int fürNetzwerkVerbindungWarten(int endpunkt, int wartendAnzahl);
 int netzwerkVerbindungAnnehmen(int endpunkt, struct NetzbuchseAdresse *adresse, netzbuchseAdresseLängeTyp *Länge);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_connect(int dateiDeskriptor, const struct pk_sockaddr *adresse, pk_socklen_t Länge);
+int pk_listen(int dateiDeskriptor, int wartendAnzahl);
+int pk_accept(int dateiDeskriptor, struct pk_sockaddr *adresse, pk_socklen_t *Länge);
+int pk_socket(int adresseFamilie, int kommunikationBetriebsart, int übertragungProtokoll);
+int pk_bind(int dateiDeskriptor, const struct pk_sockaddr *adresse, pk_socklen_t Länge);
+intptr_t pk_sendto(int dateiDeskriptor, const void *Daten, size_t byteAnzahl, int einstellungen, const struct pk_sockaddr *adresse, pk_socklen_t Länge);
+intptr_t pk_recvfrom(int dateiDeskriptor, void *Daten, size_t byteAnzahl, int einstellungen, struct pk_sockaddr *adresse, pk_socklen_t *Länge);
+int pk_getsockname(int dateiDeskriptor, struct pk_sockaddr *adresse, pk_socklen_t *Länge);
 #ifdef __cplusplus
 }
 #endif

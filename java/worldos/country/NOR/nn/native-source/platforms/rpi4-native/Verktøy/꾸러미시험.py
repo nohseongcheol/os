@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 자체 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 Inndata·RAM 되돌림을 자체 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -46,9 +46,9 @@ def sjekk_vert():
 
 
 def tom_portnummer():
-    with socket.socket() as 소켓:
-        소켓.bind(('127.0.0.1', 0))
-        return 소켓.getsockname()[1]
+    with socket.socket() as Socket:
+        Socket.bind(('127.0.0.1', 0))
+        return Socket.getsockname()[1]
 
 
 def Køyr_2():
@@ -62,7 +62,7 @@ def Køyr_2():
     forretningsmål_bane.mkdir(parents=True, exist_ok=True)
     Lagring_bane = forretningsmål_bane/'cache'
     Lagring_bane.mkdir(exist_ok=True)
-    # faktisk_data PyPI 배포 Fil. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
+    # faktisk_data PyPI Fordeling Fil. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
     꾸러미저장소(spegle_rot/'build/pip-cache').Klargjer('micropython-bisect==3.3.3')
     for side_VALUE_906127f7 in ('.archive', '.json'):
         shutil.copyfile(str(spegle_rot/'build/pip-cache'/('micropython-bisect==3.3.3'+side_VALUE_906127f7)), str(Lagring_bane/('micropython-bisect==3.3.3'+side_VALUE_906127f7)))

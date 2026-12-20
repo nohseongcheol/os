@@ -24,7 +24,7 @@ def tlhama_Neteweke(기준경로, 시언어번역기, boloka_sediriswa, 설정�
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        diragatsa_Taelo([boloka_sediriswa, 'rcs', 새라이브러리] + bogorogelo_Difaele)
-        새라이브러리.replace(laeborari)
+        Ntsha_Library=Path(임시경로)/'libnetwork.a'
+        diragatsa_Taelo([boloka_sediriswa, 'rcs', Ntsha_Library] + bogorogelo_Difaele)
+        Ntsha_Library.replace(laeborari)
     return laeborari

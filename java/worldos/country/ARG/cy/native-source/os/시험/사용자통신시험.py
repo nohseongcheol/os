@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""go_iawn_data ring 3 ELF/lletya UDP 왕복/diogelu_VALUE Gwall/TIME_VALUE 제한/잘못된 ELF를 검증한다."""
+"""go_iawn_data ring 3 ELF/lletya UDP 왕복/diogelu_VALUE Gwall/TIME_VALUE Terfyn/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -47,8 +47,8 @@ class rhith_peiriant:
             self.Cau()
             raise
 
-    def aros_cyflwr(self, 문구, Gweithredu_2=0, 제한=15):
-        끝 = time.monotonic() + 제한
+    def aros_cyflwr(self, 문구, Gweithredu_2=0, Terfyn=15):
+        끝 = time.monotonic() + Terfyn
         while time.monotonic() < 끝:
             if 문구.encode() in self.LOG_rhes[Gweithredu_2:]:
                 return self.LOG_rhes[Gweithredu_2:].decode('utf-8', 'replace')
@@ -220,7 +220,7 @@ def Gweithredu_gorchymyn():
                     peiriant.Gorchymyn('run ' + Enw, ['Exit: ' + str(cyflwr_VALUE)])
                     peiriant.Gorchymyn('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 mesur['protection'] = peiriant.LOG_rhes.decode()
-                print('PASS: defnyddiwr Cof_data/포트 격리, 잘못된 pwyntydd/ELF, CPU eithriad, 무한 iteriad_VALUE 제한', flush=True)
+                print('PASS: defnyddiwr Cof_data/포트 격리, 잘못된 pwyntydd/ELF, CPU eithriad, 무한 iteriad_VALUE Terfyn', flush=True)
             finally:
                 (safle / 'build/보호시험-last.log').write_bytes(peiriant.LOG_rhes)
                 peiriant.Cau()

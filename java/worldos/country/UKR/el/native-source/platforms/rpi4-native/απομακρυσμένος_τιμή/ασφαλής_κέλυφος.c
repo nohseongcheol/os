@@ -35,8 +35,8 @@ static unsigned char είσοδος_γραμμή[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *λέξη_μήνυμα,unsigned τιμή) {
     while(*λέξη_μήνυμα)보드글자쓰기(*λέξη_μήνυμα++);
-    char ψηφίο_τιμή[12];unsigned 수=0;do{ψηφίο_τιμή[수++]='0'+τιμή%10;τιμή/=10;}while(τιμή);
-    while(수)보드글자쓰기(ψηφίο_τιμή[--수]);보드글자쓰기(10);
+    char ψηφίο_τιμή[12];unsigned αριθμός=0;do{ψηφίο_τιμή[αριθμός++]='0'+τιμή%10;τιμή/=10;}while(τιμή);
+    while(αριθμός)보드글자쓰기(ψηφίο_τιμή[--αριθμός]);보드글자쓰기(10);
 }
 static assh_status_t Προετοίμασε_Μνήμη(void *δεδομένα,void **διεύθυνση,size_t Μέγεθος,enum assh_alloc_type_e 종류) {
     (void)δεδομένα;(void)종류;
@@ -45,7 +45,7 @@ static assh_status_t Προετοίμασε_Μνήμη(void *δεδομένα,vo
     if(!새주소)return ASSH_ERR_MEM;*διεύθυνση=새주소;return ASSH_OK;
 }
 static assh_status_t Προετοίμασε_τυχαίος(struct assh_context_s *δεδομένα,const struct assh_buffer_s *αρχική_τιμή) {
-    (void)δεδομένα;(void)αρχική_τιμή;unsigned char 시험[32];int μέτρηση=απομακρυσμένος_τυχαίος(시험,sizeof(시험));memset(시험,0,sizeof(시험));
+    (void)δεδομένα;(void)αρχική_τιμή;unsigned char Δοκιμές[32];int μέτρηση=απομακρυσμένος_τυχαίος(Δοκιμές,sizeof(Δοκιμές));memset(Δοκιμές,0,sizeof(Δοκιμές));
     return μέτρηση?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static assh_status_t 난수받기(struct assh_context_s *δεδομένα,uint8_t *μέτρηση,size_t διάρκεια_τιμή,uint_fast8_t 종류) {
@@ -60,9 +60,9 @@ static void κλείνω_σύνδεση(void) {
     if(ομότιμος_τιμή>=0)κλείνω_δίκτυο(ομότιμος_τιμή);ομότιμος_τιμή=-1;εντολή_Τύπος=0;Τελική_οντότητα_Κατάσταση=-1;닫을예정=0;
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
-int τροφοδοσία_απομακρυσμένος_είσοδος(const unsigned char *δεδομένα,unsigned 수) {
-    if(수>sizeof(είσοδος_γραμμή)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)είσοδος_γραμμή[(입력앞+입력수++)%sizeof(είσοδος_γραμμή)]=δεδομένα[순번];return 수;
+int τροφοδοσία_απομακρυσμένος_είσοδος(const unsigned char *δεδομένα,unsigned αριθμός) {
+    if(αριθμός>sizeof(είσοδος_γραμμή)-입력수)return -11;
+    for(unsigned 순번=0;순번<αριθμός;순번++)είσοδος_γραμμή[(입력앞+입력수++)%sizeof(είσοδος_γραμμή)]=δεδομένα[순번];return αριθμός;
 }
 int απομακρυσμένος_είσοδος(void) {
     if(!입력수)return -1;int χαρακτήρας_τιμή=είσοδος_γραμμή[입력앞];입력앞=(입력앞+1)%sizeof(είσοδος_γραμμή);입력수--;return χαρακτήρας_τιμή;
@@ -146,37 +146,37 @@ static void δείκτης_χειρισμού_αίτηση(struct assh_event_req
 void 원격살피기(void) {
     원격화면살피기();
     if(Ακρόαση_τελικό_σημείο<0)return;
-    uintptr_t 지금=보드밀리초();
-    if(ομότιμος_τιμή<0){if(지금<재접속시각)return;ομότιμος_τιμή=망연결받기(Ακρόαση_τελικό_σημείο);if(ομότιμος_τιμή<0)return;
-        σύνδεση_ώρα=지금;assh_status_t ΣΦΑΛΜΑ=assh_session_create(περιβάλλον_τιμή,&σύνδεση_e05f319b);
+    uintptr_t Τώρα=보드밀리초();
+    if(ομότιμος_τιμή<0){if(Τώρα<재접속시각)return;ομότιμος_τιμή=망연결받기(Ακρόαση_τελικό_σημείο);if(ομότιμος_τιμή<0)return;
+        σύνδεση_ώρα=Τώρα;assh_status_t ΣΦΑΛΜΑ=assh_session_create(περιβάλλον_τιμή,&σύνδεση_e05f319b);
         if(ΣΦΑΛΜΑ){σύνδεση_e05f319b=0;진단("SSH session error ",ΣΦΑΛΜΑ);κλείνω_σύνδεση();return;}}
-    if((!인증됨&&지금-σύνδεση_ώρα>30000)||닫을예정==2||(닫을예정&&지금>=닫는시각)){κλείνω_σύνδεση();return;}
+    if((!인증됨&&Τώρα-σύνδεση_ώρα>30000)||닫을예정==2||(닫을예정&&Τώρα>=닫는시각)){κλείνω_σύνδεση();return;}
     if(Κανάλι_καταχώρηση&&셸시작됨&&!닫을예정) {
-        if(출력수){size_t 수=sizeof(출력줄)-출력앞;if(수>출력수)수=출력수;if(수>2048)수=2048;
-            assh_status_t ΣΦΑΛΜΑ=assh_channel_data(Κανάλι_καταχώρηση,출력줄+출력앞,&수);
-            if(!ΣΦΑΛΜΑ){출력앞=(출력앞+수)%sizeof(출력줄);출력수-=수;}
+        if(출력수){size_t αριθμός=sizeof(출력줄)-출력앞;if(αριθμός>출력수)αριθμός=출력수;if(αριθμός>2048)αριθμός=2048;
+            assh_status_t ΣΦΑΛΜΑ=assh_channel_data(Κανάλι_καταχώρηση,출력줄+출력앞,&αριθμός);
+            if(!ΣΦΑΛΜΑ){출력앞=(출력앞+αριθμός)%sizeof(출력줄);출력수-=αριθμός;}
             else if(ΣΦΑΛΜΑ!=ASSH_NO_DATA){κλείνω_σύνδεση();return;}
         }
         if(Τελική_οντότητα_Κατάσταση>=0&&!출력수){unsigned char Κατάσταση_τιμή[4];assh_store_u32(Κατάσταση_τιμή,(uint32_t)Τελική_οντότητα_Κατάσταση);
             if(assh_request(σύνδεση_e05f319b,Κανάλι_καταχώρηση,"exit-status",11,Κατάσταση_τιμή,4,0)||assh_channel_eof(Κανάλι_καταχώρηση)||assh_channel_close(Κανάλι_καταχώρηση)) {κλείνω_σύνδεση();return;}
-            닫을예정=1;닫는시각=지금+3000;
+            닫을예정=1;닫는시각=Τώρα+3000;
         }
     }
     for(unsigned ακολουθία_τιμή=0;ακολουθία_τιμή<16;ακολουθία_τιμή++) {
         struct assh_event_s Συμβάν;
-        if(!assh_event_get(σύνδεση_e05f319b,&Συμβάν,지금/1000)){κλείνω_σύνδεση();return;}
+        if(!assh_event_get(σύνδεση_e05f319b,&Συμβάν,Τώρα/1000)){κλείνω_σύνδεση();return;}
         assh_status_t ΣΦΑΛΜΑ=ASSH_OK;int 쉬기=0,αποσυνδέω_τελικό_σημείο=0;
         switch(Συμβάν.id) {
         case ASSH_EVENT_READ: {
-            int 수=통신읽기(ομότιμος_τιμή,Συμβάν.transport.read.buf.data,Συμβάν.transport.read.buf.size);
-            if(수>0)Συμβάν.transport.read.transferred=수;
-            else if(수==-11)쉬기=1;else αποσυνδέω_τελικό_σημείο=1;
+            int αριθμός=통신읽기(ομότιμος_τιμή,Συμβάν.transport.read.buf.data,Συμβάν.transport.read.buf.size);
+            if(αριθμός>0)Συμβάν.transport.read.transferred=αριθμός;
+            else if(αριθμός==-11)쉬기=1;else αποσυνδέω_τελικό_σημείο=1;
             break;
         }
         case ASSH_EVENT_WRITE: {
-            int 수=통신쓰기(ομότιμος_τιμή,Συμβάν.transport.write.buf.data,Συμβάν.transport.write.buf.size);
-            if(수>0)Συμβάν.transport.write.transferred=수;
-            else if(수==-11)쉬기=1;else αποσυνδέω_τελικό_σημείο=1;
+            int αριθμός=통신쓰기(ομότιμος_τιμή,Συμβάν.transport.write.buf.data,Συμβάν.transport.write.buf.size);
+            if(αριθμός>0)Συμβάν.transport.write.transferred=αριθμός;
+            else if(αριθμός==-11)쉬기=1;else αποσυνδέω_τελικό_σημείο=1;
             break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_METHODS:
@@ -187,8 +187,8 @@ void 원격살피기(void) {
             struct assh_event_userauth_server_password_s *δεδομένα=&Συμβάν.userauth_server.password;
             if(같은말(&δεδομένα->username,"user")&&δεδομένα->password.size<=256&&!δεδομένα->new_password.size) {
                 unsigned char σύνοψη_τιμή[32];απομακρυσμένος_σύνοψη(δεδομένα->password.data,δεδομένα->password.size,σύνοψη_τιμή);
-                unsigned 차이=0;for(unsigned 순번=0;순번<32;순번++)차이|=σύνοψη_τιμή[순번]^κέλυφος_κωδικός_πρόσβασης_σύνοψη[순번];memset(σύνοψη_τιμή,0,32);
-                if(!차이)δεδομένα->result=ASSH_SERVER_PWSTATUS_SUCCESS;
+                unsigned διαφορά=0;for(unsigned 순번=0;순번<32;순번++)διαφορά|=σύνοψη_τιμή[순번]^κέλυφος_κωδικός_πρόσβασης_σύνοψη[순번];memset(σύνοψη_τιμή,0,32);
+                if(!διαφορά)δεδομένα->result=ASSH_SERVER_PWSTATUS_SUCCESS;
             }break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_SUCCESS: 인증됨=1;break;
@@ -203,15 +203,15 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *δεδομένα=&Συμβάν.connection.channel_data;
             if(!셸시작됨||δεδομένα->ch!=Κανάλι_καταχώρηση||δεδομένα->ext){αποσυνδέω_τελικό_σημείο=1;break;}
-            unsigned 수=δεδομένα->data.size;if(수>sizeof(είσοδος_γραμμή)-입력수)수=sizeof(είσοδος_γραμμή)-입력수;
-            for(unsigned 순번=0;순번<수;순번++)if(δεδομένα->data.data[순번]==4){Τελική_οντότητα_Κατάσταση=0;수=순번;δεδομένα->transferred=δεδομένα->data.size;break;}
-            τροφοδοσία_απομακρυσμένος_είσοδος(δεδομένα->data.data,수);if(!δεδομένα->transferred)δεδομένα->transferred=수;
-            if(!수&&Τελική_οντότητα_Κατάσταση<0)쉬기=1;
+            unsigned αριθμός=δεδομένα->data.size;if(αριθμός>sizeof(είσοδος_γραμμή)-입력수)αριθμός=sizeof(είσοδος_γραμμή)-입력수;
+            for(unsigned 순번=0;순번<αριθμός;순번++)if(δεδομένα->data.data[순번]==4){Τελική_οντότητα_Κατάσταση=0;αριθμός=순번;δεδομένα->transferred=δεδομένα->data.size;break;}
+            τροφοδοσία_απομακρυσμένος_είσοδος(δεδομένα->data.data,αριθμός);if(!δεδομένα->transferred)δεδομένα->transferred=αριθμός;
+            if(!αριθμός&&Τελική_οντότητα_Κατάσταση<0)쉬기=1;
             break;
         }
         case ASSH_EVENT_CHANNEL_EOF: break; /* stdin EOF does not close stdout. */
         case ASSH_EVENT_CHANNEL_CLOSE:
-        case ASSH_EVENT_CHANNEL_ABORT: Κανάλι_καταχώρηση=0;셸시작됨=0;닫을예정=1;닫는시각=지금+1000;break;
+        case ASSH_EVENT_CHANNEL_ABORT: Κανάλι_καταχώρηση=0;셸시작됨=0;닫을예정=1;닫는시각=Τώρα+1000;break;
         case ASSH_EVENT_SESSION_ERROR: 인증됨=셸시작됨=0;진단("SSH error ",Συμβάν.session.error.code);αποσυνδέω_τελικό_σημείο=1;break;
         case ASSH_EVENT_DISCONNECT: αποσυνδέω_τελικό_σημείο=1;break;
         default: break;

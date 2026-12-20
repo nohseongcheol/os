@@ -46,7 +46,7 @@ public final class lupina_Orodja {
         int 처리값 = 명령해석기.POT(1); if (처리값 >= 0) 처리값 = pomnilnik_Datoteke.normalizirati_VALUE();
         if (처리값 < 0) { 명령해석기.NAPAKA(처리값); return; }
         int 원본번호 = pomnilnik_Datoteke.FIND_vnos(); if (원본번호 < 0) { 명령해석기.NAPAKA(-2); return; }
-        int vnos_COUNT = pomnilnik_Datoteke.길이[원본번호]; for (int Loop_INDEX = 0; Loop_INDEX < vnos_COUNT; Loop_INDEX++) podatki[Loop_INDEX] = pomnilnik_Datoteke.자료읽기(원본번호, Loop_INDEX);
+        int vnos_COUNT = pomnilnik_Datoteke.dolžina[원본번호]; for (int Loop_INDEX = 0; Loop_INDEX < vnos_COUNT; Loop_INDEX++) podatki[Loop_INDEX] = pomnilnik_Datoteke.자료읽기(원본번호, Loop_INDEX);
         처리값 = 명령해석기.POT(2); if (처리값 >= 0) 처리값 = pomnilnik_Datoteke.normalizirati_VALUE();
         if (처리값 < 0) { 명령해석기.NAPAKA(처리값); return; }
         if (pomnilnik_Datoteke.FIND_vnos() == 원본번호) { if (!이동여부) 명령해석기.NAPAKA(-22); return; }
@@ -57,7 +57,7 @@ public final class lupina_Orodja {
     }
     static int številka_VALUE(int argument_INDEX) {
         if (argument_INDEX >= 명령해석기.žeton_COUNT) return -1;
-        int vnos_COUNT = 0; for (int Loop_INDEX = 0; Loop_INDEX < 명령해석기.길이[argument_INDEX]; Loop_INDEX++) { int koda_znaka = 명령해석기.žeton_VALUE[명령해석기.시작점[argument_INDEX] + Loop_INDEX]; if (koda_znaka < '0' || koda_znaka > '9' || vnos_COUNT > 10000) return -1; vnos_COUNT = vnos_COUNT * 10 + koda_znaka - '0'; } return vnos_COUNT;
+        int vnos_COUNT = 0; for (int Loop_INDEX = 0; Loop_INDEX < 명령해석기.dolžina[argument_INDEX]; Loop_INDEX++) { int koda_znaka = 명령해석기.žeton_VALUE[명령해석기.시작점[argument_INDEX] + Loop_INDEX]; if (koda_znaka < '0' || koda_znaka > '9' || vnos_COUNT > 10000) return -1; vnos_COUNT = vnos_COUNT * 10 + koda_znaka - '0'; } return vnos_COUNT;
     }
     static void 세기() {
         int argument_INDEX = 1, 선택번호 = 0;
@@ -78,8 +78,8 @@ public final class lupina_Orodja {
             bajt_podatki = Branje();
             if (bajt_podatki == 10 || bajt_podatki == 256 || bajt_podatki < 0) {
                 boolean 찾은여부 = false;
-                for (int Loop_INDEX = 0; Loop_INDEX <= vnos_COUNT - 명령해석기.길이[1]; Loop_INDEX++) {
-                    boolean 같은여부 = true; for (int notranje_položaj = 0; notranje_položaj < 명령해석기.길이[1]; notranje_položaj++) if (podatki[Loop_INDEX + notranje_položaj] != 명령해석기.žeton_VALUE[명령해석기.시작점[1] + notranje_položaj]) 같은여부 = false;
+                for (int Loop_INDEX = 0; Loop_INDEX <= vnos_COUNT - 명령해석기.dolžina[1]; Loop_INDEX++) {
+                    boolean 같은여부 = true; for (int notranje_položaj = 0; notranje_položaj < 명령해석기.dolžina[1]; notranje_položaj++) if (podatki[Loop_INDEX + notranje_položaj] != 명령해석기.žeton_VALUE[명령해석기.시작점[1] + notranje_položaj]) 같은여부 = false;
                     if (같은여부) 찾은여부 = true;
                 }
                 if (찾은여부 && (vnos_COUNT > 0 || bajt_podatki == 10)) { for (int Loop_INDEX = 0; Loop_INDEX < vnos_COUNT; Loop_INDEX++) Tabla.직렬쓰기(podatki[Loop_INDEX]); 단말.문자(10); 일치수++; }

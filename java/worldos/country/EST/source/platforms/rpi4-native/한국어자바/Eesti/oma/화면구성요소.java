@@ -4,5 +4,5 @@ package Eesti.oma;
 public abstract class 화면구성요소 {
     public native String 글읽기();
     public native void kirjutamine_SMS(String Tekst);
-    public native void 자리정하기(int 가로, int vertikaal_ametikoht, int 폭, int 높이);
+    public native void 자리정하기(int 가로, int vertikaal_ametikoht, int 폭, int kõrgus);
 }

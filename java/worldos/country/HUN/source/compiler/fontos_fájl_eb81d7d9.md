@@ -19,16 +19,16 @@ Java FORRÁS → javac의 문법·beír_ÉRTÉK 검사 → 임시 .class
 ```sh
 cd /home/user/jkoros/compiler
 make
-./build/계산
-echo $?                  # 0이면 예제 시험 성공
+./build/kalkuláció
+echo $?                  # 0이면 példa Tesztek eredmény
 
-python3 fordítóprogram.py --target linux --entry 계산.Futtatás \
-    -o build/계산 예제/계산.java
+python3 fordítóprogram.py --target linux --entry kalkuláció.Futtatás \
+    -o build/kalkuláció példa/kalkuláció.java
 
 make test
 ```
 
-`linux` 대상은 Linux의 32비트 végrehajt_parancs 호환 기능이 필요하다. `int 0x80`을 차단하는 샌드박스에서는 `Bad system call`이 발생할 szám 있다. informatikai_részleg_normál Linux gazda 또는 해당 실행을 허용한 시험 환경에서 실행한다. 시험의 비정상 종료를 통과로 처리하지 않는다.
+`linux` 대상은 Linux의 32비트 végrehajt_parancs 호환 기능이 필요하다. `int 0x80`을 차단하는 샌드박스에서는 `Bad system call`이 발생할 szám 있다. informatikai_részleg_normál Linux gazda 또는 해당 실행을 허용한 Tesztek 환경에서 실행한다. 시험의 비정상 종료를 통과로 처리하지 않는다.
 
 진입점은 `static int Futtatás()` 또는 `static void Futtatás()`처럼 인수가 없어야 한다. `--entry 패키지.tanóra_ÉRTÉK.FÜGGVÉNY_ÉRTÉK`로 선택한다. `int` 반환값은 Linux 프로세스 kilép_app 코드가 되며 셸에는 하위 8비트가 보인다. 일반 `main(String[] args)` végrehajt_parancs 환경이나 표준 I_O 라이브러리는 제공하지 않는다.
 
@@ -47,24 +47,24 @@ Java 파일은 필요한 클래스들을 한꺼번에 전달한다. Kimenet 옆�
 
 ## támogat_ÉRTÉK klip
 
-- `int`, `boolean`, `byte`, `short`, `char`의 32비트 계산 및 beír_ÉRTÉK konvertál_ÉRTÉK.
+- `int`, `boolean`, `byte`, `short`, `char`의 32비트 kalkuláció 및 beír_ÉRTÉK konvertál_ÉRTÉK.
 - statikus_ÉRTÉK 필드와 statikus_ÉRTÉK FÜGGVÉNY_ÉRTÉK, 매개변수·반환값, 재귀, 클래스별 지연 초기화와 inicializál Ciklus_ÉRTÉK.
 - 조건문, 반복문, 단락 평가, 삼항식, egész_szám `switch`, 넓은 helyi_hatókör változó_ÉRTÉK 인덱스.
-- 덧셈·뺄셈·곱셈·나눗셈·나머지·bit_ÉRTÉK 연산과 áthelyez_ÉRTÉK. Java의 오버플로 및 `MIN_VALUE / -1` 동작을 유지한다.
+- összeadás·뺄셈·곱셈·나눗셈·나머지·bit_ÉRTÉK 연산과 áthelyez_ÉRTÉK. Java의 오버플로 및 `MIN_VALUE / -1` 동작을 유지한다.
 - `int[]` generálás·초기값 0·hossz_ÉRTÉK·Olvasás·Írás·hivatkozik 비교. 256KiB 고정 TÖMB_ÉRTÉK régió_ÉRTÉK, 널/alsó_index_ÉRTÉK/Méret/CÍM_régió 검사.
 - sztring_ÉRTÉK 리터럴과 `String` hivatkozik, `length()` 및 `charAt()`. 문자열은 UTF-16 KÓD_ÉRTÉK 단위로 저장하고 같은 리터럴은 공유한다. NUL 및 대리쌍도 시험한다.
 - magyar tanóra_ÉRTÉK·FÜGGVÉNY_ÉRTÉK·változó_ÉRTÉK·Fájl Név.
 
 `new Object`, 인스턴스 mezőérték/FÜGGVÉNY_ÉRTÉK, 상속/인터페이스, `long/float/double` végrehajt_parancs műtét_ÉRTÉK, `int[]` 이외 TÖMB_ÉRTÉK, sztring_ÉRTÉK 동적 결합, Java 표준 kódtár, kivétel folyamat_ÉRTÉK_bejegyzés, 스레드·szinkronizál·GC는 미지원이다. 실행에 필요한 미지원 바이트코드나 külső_ÉRTÉK 호출을 발견하면 실패한다. 사용되지 않는 alapértelmezett_érték 생성자는 végrehajt_parancs 코드로 만들지 않는다. Java 8 문법이어도 모든 프로그램을 컴파일할 szám 있다는 뜻은 아니다.
 
-kivétel objektum_ÉRTÉK 대신 런타임 HIBA 번호로 중단한다. Linux와 jkoros felhasználó 대상에서는 `100 + INDEX`로 종료하고 kernel_ÉRTÉK 대상에서는 `JKOROS PANIC INDEX`를 출력하고 정지한다. felhasználó 프로그램만 종료한 경우 셸은 계속 실행된다.
+kivétel objektum_ÉRTÉK 대신 런타임 HIBA 번호로 중단한다. Linux와 jkoros felhasználó 대상에서는 `100 + INDEX`로 종료하고 kernel_ÉRTÉK 대상에서는 `JKOROS PANIC INDEX`를 출력하고 정지한다. felhasználó 프로그램만 종료한 경우 셸은 Folytatás 실행된다.
 
 | INDEX | 원인 |
 | --- | --- |
 | 1 | 0으로 osztás_KR |
 | 2 | 널 hivatkozik |
 | 3 | TÖMB_ÉRTÉK/sztring_ÉRTÉK alsó_index_ÉRTÉK klip 초과 |
-| 4 | 음수 TÖMB_ÉRTÉK Méret |
+| 4 | Negatív TÖMB_ÉRTÉK Méret |
 | 5 | TÖMB_ÉRTÉK régió_ÉRTÉK 부족 |
 
 TÖMB_ÉRTÉK 영역은 증가식 할당이며 회수하지 않는다. 재귀 스택의 határ_ÉRTÉK 검사도 아직 없으므로 무제한 재귀를 안전하게 처리하는 런타임은 아니다. 특권 kernel_ÉRTÉK 및 신뢰할 szám 있는 작은 프로그램용 kiinduló_állapot 구현이다.
@@ -75,8 +75,8 @@ kernel_ÉRTÉK 대상에서는 `os/FORRÁS/mobil_ÉRTÉK.java`, felhasználó �
 
 Java FORRÁS 또는 `.class` 입력을 받는다. 전체 JVM 바이트코드 검증기는 제공하지 않는다. 어노테이션 처리는 비활성화하고 비어 있는 tanóra_ÉRTÉK ÚTVONAL/FORRÁS 경로에서 명시한 소스만 컴파일한다.
 
-## 검증과 구현 근거
+## 검증과 végrehajtás 근거
 
-`시험/test_compiler.py`의 14개 시험에는 네이티브 ELF와 OpenJDK의 műtét_ÉRTÉK KR 대조, tanóra_ÉRTÉK inicializál, egész_szám 극값, sztring_ÉRTÉK/TÖMB_ÉRTÉK, 재귀·switch·wide, 런타임 오류와 미지원 기능 elutasít_ÉRTÉK, hiba_ÉRTÉK 시 Kimenet 보존, felhasználó ELF/engedély_ÉRTÉK határ_ÉRTÉK 및 내보내기 검증이 포함된다. 이것은 Java 전체 적합성 시험은 아니다.
+`Tesztek/test_compiler.py`의 14개 시험에는 네이티브 ELF와 OpenJDK의 műtét_ÉRTÉK KR 대조, tanóra_ÉRTÉK inicializál, egész_szám 극값, sztring_ÉRTÉK/TÖMB_ÉRTÉK, 재귀·switch·wide, 런타임 오류와 미지원 기능 elutasít_ÉRTÉK, hiba_ÉRTÉK 시 Kimenet 보존, felhasználó ELF/engedély_ÉRTÉK határ_ÉRTÉK 및 내보내기 검증이 포함된다. 이것은 Java 전체 적합성 시험은 아니다.
 
 Parancs 의미와 tanóra_ÉRTÉK Fájl 형식은 Oracle의 [JVM Parancs 명세](https://docs.oracle.com/javase/specs/jvms/se11/html/jvms-6.html), [tanóra_ÉRTÉK Fájl 명세](https://docs.oracle.com/javase/specs/jvms/se11/html/jvms-4.html)를 참고했다.

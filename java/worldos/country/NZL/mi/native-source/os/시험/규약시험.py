@@ -37,13 +37,13 @@ def kawe_tono():
                 mīhini.직렬.sendall(b'run posixinput\n')
                 mīhini.기다림('POSIX INPUT READY', whakahaere)
                 mīhini.직렬.sendall(b'abcdef')
-                출력 = mīhini.기다림('jkoros> ', whakahaere)
-                assert 'POSIX INPUT PASS' in 출력 and 'Exit: 0' in 출력, 출력
+                huaputa = mīhini.기다림('jkoros> ', whakahaere)
+                assert 'POSIX INPUT PASS' in huaputa and 'Exit: 0' in huaputa, huaputa
                 mīhini.tono('javac Hello.java', ['Exit: 0'])
                 mīhini.tono('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 mīhini.tono('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 mēhua[종류] = mīhini.LOG_RECORD.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX Kōnae/공유 tūranga/삭제 수명/ADDRESS pare_uara/UDP/표준 입력/기존 Java', flush=True)
+                print('PASS:', 종류, 'POSIX Kōnae/공유 tūranga/삭제 수명/ADDRESS pare_uara/UDP/표준 kōkuhunga/기존 Java', flush=True)
             finally:
                 mīhini.Kati()
         assert b'posix-udp' in RECEIVED_raraunga and b'truncate' in RECEIVED_raraunga and b'' in RECEIVED_raraunga

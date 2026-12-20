@@ -7,53 +7,98 @@
     "native_review": "pending"
   },
   "address": {
-    "text": "address",
-    "identifier": "address",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "netwerkadres",
+    "identifier": "netwerkadres",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "address",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "api": {
-    "text": "SystemCalls",
-    "identifier": "SystemCalls",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Stelselbewerkings",
+    "identifier": "Stelselbewerkings",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/system-operations.tsv",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "SystemCalls",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "append": {
-    "text": "append",
-    "identifier": "append",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "voegAgteraan",
+    "identifier": "voegAgteraan",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "append",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "arguments": {
-    "text": "arguments",
-    "identifier": "arguments",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "opdragargumente",
+    "identifier": "opdragargumente",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "arguments",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "button": {
-    "text": "button",
-    "identifier": "button",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "knoppie",
+    "identifier": "knoppie",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "button",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "choose": {
-    "text": "choose",
-    "identifier": "choose",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Kies 'n lêer",
+    "identifier": "Kies_n_lêer",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / resources/lib/ooui/i18n/af.json / ooui-selectfile-button-select",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "choose",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "chooser": {
-    "text": "chooser",
-    "identifier": "chooser",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "lêerkieser",
+    "identifier": "lêerkieser",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "chooser",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "class": {
     "text": "Klas",
@@ -77,11 +122,17 @@
     "native_review": "pending"
   },
   "compile": {
-    "text": "compile",
-    "identifier": "compile",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "kompileerBronkode",
+    "identifier": "kompileerBronkode",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "compile",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "connect": {
     "text": "K_oppel",
@@ -91,25 +142,43 @@
     "native_review": "pending"
   },
   "current": {
-    "text": "current",
-    "identifier": "current",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "huidigeProses",
+    "identifier": "huidigeProses",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "current",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "data": {
-    "text": "data",
-    "identifier": "data",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "greepdata",
+    "identifier": "greepdata",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "data",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "datagram": {
-    "text": "datagram",
-    "identifier": "datagram",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "openDatagramsok",
+    "identifier": "openDatagramsok",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "datagram",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "directory": {
     "text": "Gids",
@@ -126,18 +195,36 @@
     "native_review": "pending"
   },
   "event": {
-    "text": "event",
-    "identifier": "event",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "gebeurtenis",
+    "identifier": "gebeurtenis",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/af.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "event",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "exception": {
-    "text": "exception",
-    "identifier": "exception",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "uitsondering",
+    "identifier": "uitsondering",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/af.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "exception",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "execute": {
     "text": "Voer uit",
@@ -154,18 +241,33 @@
     "native_review": "pending"
   },
   "initialize": {
-    "text": "initialize",
-    "identifier": "initialize",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "inisialiseer",
+    "identifier": "inisialiseer",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/af.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "initialize",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "key": {
-    "text": "key",
-    "identifier": "key",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "boodskapsleutel",
+    "identifier": "boodskapsleutel",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "key",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "label": {
     "text": "etiket",
@@ -175,11 +277,17 @@
     "native_review": "pending"
   },
   "line": {
-    "text": "line",
-    "identifier": "line",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "teksreël",
+    "identifier": "teksreël",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "line",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "load": {
     "text": "_Lading",
@@ -189,11 +297,17 @@
     "native_review": "pending"
   },
   "messages": {
-    "text": "messages",
-    "identifier": "messages",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "boodskappe",
+    "identifier": "boodskappe",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "messages",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "mode": {
     "text": "Modus",
@@ -210,11 +324,17 @@
     "native_review": "pending"
   },
   "open": {
-    "text": "open",
-    "identifier": "open",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "maakLêerOop",
+    "identifier": "maakLêerOop",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "open",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "output": {
     "text": "Afvoer",
@@ -231,11 +351,20 @@
     "native_review": "pending"
   },
   "parser": {
-    "text": "parser",
-    "identifier": "parser",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ontleder",
+    "identifier": "ontleder",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/af.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "parser",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "path": {
     "text": "Pad",
@@ -259,11 +388,20 @@
     "native_review": "pending"
   },
   "process": {
-    "text": "process",
-    "identifier": "process",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Proses",
+    "identifier": "Proses",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/af.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "process",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "read": {
     "text": "_Lees",
@@ -273,11 +411,17 @@
     "native_review": "pending"
   },
   "reader": {
-    "text": "reader",
-    "identifier": "reader",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "reëlleser",
+    "identifier": "reëlleser",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "reader",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "remove": {
     "text": "Verwyder",
@@ -287,11 +431,17 @@
     "native_review": "pending"
   },
   "result": {
-    "text": "result",
-    "identifier": "result",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "uitgangstatus",
+    "identifier": "uitgangstatus",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "result",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "run": {
     "text": "_Loop",
@@ -308,11 +458,17 @@
     "native_review": "pending"
   },
   "seek": {
-    "text": "seek",
-    "identifier": "seek",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "stelLêerposisie",
+    "identifier": "stelLêerposisie",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/system-operations.tsv",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "seek",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "settings": {
     "text": "_Instellings",
@@ -336,25 +492,43 @@
     "native_review": "pending"
   },
   "split": {
-    "text": "split",
-    "identifier": "split",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "verdeelvenster",
+    "identifier": "verdeelvenster",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "split",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "stop": {
-    "text": "stop",
-    "identifier": "stop",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "stopProses",
+    "identifier": "stopProses",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "stop",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "sync": {
-    "text": "sync",
-    "identifier": "sync",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "sinchroniseerLêer",
+    "identifier": "sinchroniseerLêer",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/system-operations.tsv",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "sync",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "terminal": {
     "text": "Terminaal",
@@ -371,11 +545,17 @@
     "native_review": "pending"
   },
   "thread": {
-    "text": "thread",
-    "identifier": "thread",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "beginDraad",
+    "identifier": "beginDraad",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "thread",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "toolbar": {
     "text": "_Nutsbalk",
@@ -385,25 +565,46 @@
     "native_review": "pending"
   },
   "window": {
-    "text": "window",
-    "identifier": "window",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "venster",
+    "identifier": "venster",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/af.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "window",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "worker": {
-    "text": "worker",
-    "identifier": "worker",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "agtergrondwerker",
+    "identifier": "agtergrondwerker",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "worker",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "workspace": {
-    "text": "Workspace",
-    "identifier": "Workspace",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Programmeerwerkplek",
+    "identifier": "Programmeerwerkplek",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/system-operations.tsv",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "Workspace",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "write": {
     "text": "_Skryf",

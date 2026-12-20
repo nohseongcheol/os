@@ -13,9 +13,9 @@ import time
 from 사용자통신시험 import 가상기계, 위치
 
 
-def 편집(기계, 이름, 내용, 저장=True):
+def 편집(기계, Ism, 내용, 저장=True):
     시작 = len(기계.기록)
-    기계.직렬.sendall(('edit ' + 이름 + '\n').encode())
+    기계.직렬.sendall(('edit ' + Ism + '\n').encode())
     기계.기다림('...> ', 시작)
     for 줄 in 내용.splitlines():
         assert len(줄) <= 128
@@ -164,7 +164,7 @@ def 실행시험(종류):
 
 
 def 주코드(자료):
-    """손상 시험용 main Code의 실제 파일 오프셋/길이만 읽는다."""
+    """손상 시험용 main Code의 실제 Afaylu 오프셋/길이만 읽는다."""
     위치값 = 8
     def 짧():
         nonlocal 위치값
@@ -181,9 +181,9 @@ def 주코드(자료):
         종류 = 자료[위치값]
         위치값 += 1
         if 종류 == 1:
-            길이 = 짧()
-            문자들[수] = 자료[위치값:위치값 + 길이]
-            위치값 += 길이
+            ⵜⵉⵖⵣⵉ = 짧()
+            문자들[수] = 자료[위치값:위치값 + ⵜⵉⵖⵣⵉ]
+            위치값 += ⵜⵉⵖⵣⵉ
         elif 종류 in (7, 8): 위치값 += 2
         elif 종류 in (3, 9, 10, 12): 위치값 += 4
         else: raise AssertionError(종류)
@@ -193,12 +193,12 @@ def 주코드(자료):
     assert 짧() == 0
     for 수 in range(짧()):
         짧()
-        이름 = 짧()
+        Ism = 짧()
         짧()
         for 수 in range(짧()):
             속성 = 짧()
             크기 = 정()
-            if 문자들[이름] == b'main' and 문자들[속성] == b'Code':
+            if 문자들[Ism] == b'main' and 문자들[속성] == b'Code':
                 return 위치값 + 8, struct.unpack_from('>I', 자료, 위치값 + 4)[0]
             위치값 += 크기
     raise AssertionError('main Code missing')
@@ -220,23 +220,23 @@ def 적재시험():
 }''')
         subprocess.run(['javac', '--release', '8', '-encoding', 'UTF-8', str(원문)], check=True)
         원본 = (폴더 / 'Imported.class').read_bytes()
-        코드, 길이 = 주코드(원본)
+        코드, ⵜⵉⵖⵣⵉ = 주코드(원본)
         변형 = {}
         자료 = bytearray(원본); 자료[0] = 0; 변형['BadMagic'] = 자료
         자료 = bytearray(원본); 자료[7] = 61; 변형['BadVer'] = 자료
         자료 = bytearray(원본); 자료[8:10] = b'\xff\xff'; 변형['BadPool'] = 자료
-        자료 = bytearray(원본); 자료[코드:코드 + 길이] = bytes(길이)
-        자료[코드:코드 + 3] = b'\xa7\x00\x01'; 자료[코드 + 길이 - 1] = 177; 변형['BadJump'] = 자료
-        자료 = bytearray(원본); 자료[코드:코드 + 길이] = bytes(길이)
-        자료[코드] = 87; 자료[코드 + 길이 - 1] = 177; 변형['BadStack'] = 자료
-        # 이름 검사를 통과시켜 실제 실행 중의 스택 오류까지 검사한다.
+        자료 = bytearray(원본); 자료[코드:코드 + ⵜⵉⵖⵣⵉ] = bytes(ⵜⵉⵖⵣⵉ)
+        자료[코드:코드 + 3] = b'\xa7\x00\x01'; 자료[코드 + ⵜⵉⵖⵣⵉ - 1] = 177; 변형['BadJump'] = 자료
+        자료 = bytearray(원본); 자료[코드:코드 + ⵜⵉⵖⵣⵉ] = bytes(ⵜⵉⵖⵣⵉ)
+        자료[코드] = 87; 자료[코드 + ⵜⵉⵖⵣⵉ - 1] = 177; 변형['BadStack'] = 자료
+        # Ism 검사를 통과시켜 실제 실행 중의 스택 오류까지 검사한다.
         변형['BadStack'] = 변형['BadStack'].replace(b'Imported', b'BadStack')
         항목 = ['Imported.class=' + str(폴더 / 'Imported.class'), 'Imported.java=' + str(원문)]
-        for 이름, 자료 in 변형.items():
-            경로 = 폴더 / (이름 + '.class'); 경로.write_bytes(자료)
-            항목.append(이름 + '.class=' + str(경로))
+        for Ism, 자료 in 변형.items():
+            경로 = 폴더 / (Ism + '.class'); 경로.write_bytes(자료)
+            항목.append(Ism + '.class=' + str(경로))
         묶음 = 폴더 / 'build/java-files.bin'
-        subprocess.run([sys.executable, str(위치 / '도구/자바파일묶기.py'), '-o', str(묶음)] + 항목, check=True)
+        subprocess.run([sys.executable, str(위치 / 'Imassn/자바파일묶기.py'), '-o', str(묶음)] + 항목, check=True)
         subprocess.run(['as', '--32', '-o', str(폴더 / 'user.o'), str(위치 / '부팅/사용자.s')], cwd=str(폴더), check=True)
         커널 = 폴더 / 'kernel.elf'
         subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/배치.ld'), '-o', str(커널),
@@ -245,9 +245,9 @@ def 적재시험():
         try:
             기계.명령('java Imported guest', ['from OpenJDK: 12', '\r\nu\r\n', '한글', 'Exit: 0'])
             기계.명령('cat Imported.java', ['int[] values = new int[3]'])
-            for 이름, 문구 in [('BadMagic', 'not a class file'), ('BadVer', 'supported class versions'),
+            for Ism, 문구 in [('BadMagic', 'not a class file'), ('BadVer', 'supported class versions'),
                                  ('BadPool', 'constant pool limit'), ('BadJump', 'invalid branch target'), ('BadStack', 'operand stack underflow')]:
-                기계.명령('java ' + 이름, [문구, 'Exit: 1'])
+                기계.명령('java ' + Ism, [문구, 'Exit: 1'])
                 기계.명령('java Imported again', ['from OpenJDK: 12', 'Exit: 0'])
             print('PASS: OpenJDK -> guest class loading, int arrays, UTF-8, malformed classes')
             return 기계.기록.decode('utf-8', 'replace')

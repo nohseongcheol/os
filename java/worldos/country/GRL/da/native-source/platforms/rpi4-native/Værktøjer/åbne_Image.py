@@ -25,7 +25,7 @@ def Kør_2():
     parser_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     parser_48ee4b1b.add_argument('--resolution', choices=('640x480', '1280x720', '1920x1080'), default='640x480', help='SD 부팅 HDMI/프레임버퍼 Størrelse')
     opløsning_VÆRDI = parser_48ee4b1b.parse_args().resolution
-    너비, 높이 = map(int, opløsning_VÆRDI.split('x'))
+    bredde, højde = map(int, opløsning_VÆRDI.split('x'))
     skærmbillede_gruppe, skærmbillede_HYPPIGST = {'640x480': (2, 4), '1280x720': (1, 4), '1920x1080': (1, 16)}[opløsning_VÆRDI]
     Firmware_VÆRDI = To_do_rod / 'vendor/pi4-firmware.tar.gz'
     예상결과 = Firmware_VÆRDI.with_name(Firmware_VÆRDI.name + '.sha256')
@@ -55,7 +55,7 @@ def Kør_2():
         shutil.copyfile(str(To_do_rod / 'build/kernel8.img'), str(부팅경로 / 'kernel8.img'))
         Indstillinger = (To_do_rod / '부팅/config.txt').read_text()
         Indstillinger = Indstillinger.replace('hdmi_group=2', 'hdmi_group=' + str(skærmbillede_gruppe)).replace('hdmi_mode=4', 'hdmi_mode=' + str(skærmbillede_HYPPIGST))
-        Indstillinger = Indstillinger.replace('framebuffer_width=640', 'framebuffer_width=' + str(너비)).replace('framebuffer_height=480', 'framebuffer_height=' + str(높이))
+        Indstillinger = Indstillinger.replace('framebuffer_width=640', 'framebuffer_width=' + str(bredde)).replace('framebuffer_height=480', 'framebuffer_height=' + str(højde))
         (부팅경로 / 'config.txt').write_text(Indstillinger)
         shutil.copyfile(str(licens), str(부팅경로 / 'LICENCE.broadcom'))
         shutil.copyfile(str(To_do_rod / 'vendor/LICENSE.micropython'), str(부팅경로 / 'LICENSE.micropython'))
@@ -120,7 +120,7 @@ def Kør_2():
                     'gui': 'four resizable terminal windows and native Swing subset peers',
                     'terminal_resize': 'hover corner; hold left mouse button and drag; live shell/vi grid',
                     'java_gui_example': '/example/java/Vindueseksempel.java; run: java Vindueseksempel',
-                    'framebuffer_resolution': [너비, 높이], 'framebuffer_format': 'RGB32',
+                    'framebuffer_resolution': [bredde, højde], 'framebuffer_format': 'RGB32',
                     'vi': 'EL0 vi command subset', 'cooperative_user_sessions': 4, 'full_swing': False,
                     'shell': 'directories, scripts, variables, sequential 16 KiB pipes, redirects',
                     'qemu_input': 'host VNC-to-UART bridge', 'native_usb_input': False,

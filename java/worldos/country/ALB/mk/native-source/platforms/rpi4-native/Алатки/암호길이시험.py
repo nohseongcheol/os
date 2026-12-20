@@ -14,8 +14,8 @@ Project_корен = Path(__file__).resolve().parents[1]
 
 
 def Изврши_2():
-    출력 = Project_корен / 'build/verification/password-length'
-    출력.mkdir(parents=True, exist_ok=True)
+    излезен_податок = Project_корен / 'build/verification/password-length'
+    излезен_податок.mkdir(parents=True, exist_ok=True)
     лични_параметри = Project_корен / 'build/remote/access.json'
     원래설정 = лични_параметри.read_bytes()
     извештај_VALUE = {'passed': False, 'checks': [], 'physical_board_tested': False}
@@ -28,8 +28,8 @@ def Изврши_2():
             def запиши_Параметри(податоци):
                 Параметри_датотека.write_text(json.dumps(податоци, ensure_ascii=False) + '\n')
                 Параметри_датотека.chmod(0o600)
-            def провери_Параметри(обвивка, 화면):
-                запиши_Параметри({'user': 'user', 'ssh_password': обвивка, 'vnc_password': 화면})
+            def провери_Параметри(обвивка, екра́н):
+                запиши_Параметри({'user': 'user', 'ssh_password': обвивка, 'vnc_password': екра́н})
                 원본 = Параметри_датотека.read_bytes()
                 Подготви(시험터)
                 assert Параметри_датотека.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def Изврши_2():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (Параметри_патека / 'Профил.h').stat().st_mode & 0o777 == 0o600
-            for обвивка, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for обвивка, екра́н in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                провери_Параметри(обвивка, 화면)
+                провери_Параметри(обвивка, екра́н)
             извештај_VALUE['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for измени_VALUE, внес_VALUE in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,10 +61,10 @@ def Изврши_2():
             def Изврши_наредба(Аргументи, LOG_ред):
                 subprocess.run(list(map(str, Аргументи)), cwd=str(Project_корен), stdout=LOG_ред,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for Име, обвивка, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for Име, обвивка, екра́н in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + Име, flush=True)
-                провери_Параметри(обвивка, 화면)
-                мерка = 출력 / Име
+                провери_Параметри(обвивка, екра́н)
+                мерка = излезен_податок / Име
                 мерка.mkdir(exist_ok=True)
                 with (мерка / 'build.log').open('wb') as LOG_ред:
                     목적들 = []
@@ -94,7 +94,7 @@ def Изврши_2():
         if not извештај_VALUE['personal_settings_unchanged']:
             извештај_VALUE['passed'] = False
         извештај_VALUE['kernel_sha256'] = hashlib.sha256((Project_корен / 'build/kernel8.img').read_bytes()).hexdigest()
-        (출력 / 'report.json').write_text(json.dumps(извештај_VALUE, ensure_ascii=False, indent=2) + '\n')
+        (излезен_податок / 'report.json').write_text(json.dumps(извештај_VALUE, ensure_ascii=False, indent=2) + '\n')
     assert извештај_VALUE['personal_settings_unchanged'], 'Personal settings unexpectedly changed'
     print(json.dumps(извештај_VALUE, ensure_ascii=False, indent=2))
 

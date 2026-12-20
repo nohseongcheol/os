@@ -7,8 +7,8 @@ public final class lagerenhed_forbindelse {
         for (int INDEKS = 0; INDEKS < 4; INDEKS++) enhed_VÆRDI.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int Kør_2 = enhed_VÆRDI.밀리초();
-        while (enhed_VÆRDI.밀리초() - Kør_2 < 500) {
+        int Kør_2 = enhed_VÆRDI.millisekund();
+        while (enhed_VÆRDI.millisekund() - Kør_2 < 500) {
             int status_VÆRDI = enhed_VÆRDI.입출력바이트읽기(0x1f7);
             if (status_VÆRDI == 0 || status_VÆRDI == 255) return -19;
             if ((status_VÆRDI & 128) == 0) {

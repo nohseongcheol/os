@@ -6,8 +6,8 @@ static long 호출(long nalunaiqsimavik, long 가, long 나, long 다, long 라)
     __asm__ volatile("svc #0" : "+r"(저장기영) : "r"(저장기일),"r"(저장기이),"r"(저장기삼),"r"(저장기팔) : "memory","cc");
     return 저장기영;
 }
-static int takininga_atuutilik(const char *titiqqaq) { int 수=0;while(titiqqaq[수])수++;return 수; }
-static int 출력(const char *titiqqaq) { int 수=takininga_atuutilik(titiqqaq);return 호출(64,1,(long)titiqqaq,수,0)==수; }
+static int takininga_atuutilik(const char *titiqqaq) { int ᓈᓴᐅᑦ=0;while(titiqqaq[ᓈᓴᐅᑦ])ᓈᓴᐅᑦ++;return ᓈᓴᐅᑦ; }
+static int 출력(const char *titiqqaq) { int ᓈᓴᐅᑦ=takininga_atuutilik(titiqqaq);return 호출(64,1,(long)titiqqaq,ᓈᓴᐅᑦ,0)==ᓈᓴᐅᑦ; }
 int main(int 인수수,char **인수) {
     if(인수수!=2 || !인수[0] || !인수[1] || 인수[2])return 2;
     /* Linux syscall 6 is not jkoros's exit syscall. */

@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
-from 컴파일러 import 컴파일오류
+from Compilador import 컴파일오류
 
 기준 = Path(__file__).resolve().parent
 
@@ -22,8 +22,8 @@ class 기계어번역기:
             if 범용문자표기: Comanda.append('--ucn')
             for 지정 in 내보내기목록: Comanda.extend(['--export', 지정])
             Comanda.extend(str(CAMIN) for CAMIN in 자신.경로들)
-            결과 = subprocess.run(Comanda, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-            if 결과.returncode: raise 컴파일오류(결과.stderr.decode('utf-8', 'replace'))
+            resultat = subprocess.run(Comanda, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            if resultat.returncode: raise 컴파일오류(resultat.stderr.decode('utf-8', 'replace'))
             return 결과경로.read_text()
 
 def Executar_2():

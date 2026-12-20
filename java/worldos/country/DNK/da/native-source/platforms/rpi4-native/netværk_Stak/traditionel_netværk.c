@@ -82,7 +82,7 @@ static struct {
     unsigned char modtage[Loop_TÆL][bufferstørrelse];
     unsigned char maile[Loop_TÆL][bufferstørrelse];
     uint16_t bruge_VÆRDI, 생산;
-    int 물리주소, Tilrettelæg, 속도;
+    int 물리주소, Tilrettelæg, hastighed;
     uint32_t Statistik_VÆRDI[5];
     uintptr_t bekræfte_Næste_vare;
 } traditionel_VÆRDI __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *enhed_VÆRDI) {
         물리읽기(BRGPHY_MII_BMSR);
         int status_VÆRDI = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned metode_HYPPIGST = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = metode_HYPPIGST == 7 ? 1000 : metode_HYPPIGST == 5 ? 100 : metode_HYPPIGST == 2 ? 10 : 0;
-        traditionel_VÆRDI.속도 = status_VÆRDI >= 0 && (status_VÆRDI & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (traditionel_VÆRDI.속도) {
+        int hastighed = metode_HYPPIGST == 7 ? 1000 : metode_HYPPIGST == 5 ? 100 : metode_HYPPIGST == 2 ? 10 : 0;
+        traditionel_VÆRDI.hastighed = status_VÆRDI >= 0 && (status_VÆRDI & BRGPHY_BMSR_LINK) ? hastighed : 0;
+        if (traditionel_VÆRDI.hastighed) {
             uint32_t Indstillinger = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Indstillinger &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Indstillinger | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Indstillinger = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Indstillinger | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Indstillinger | (hastighed == 1000 ? GENET_UMAC_CMD_SPEED_1000 : hastighed == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(enhed_VÆRDI)) netif_set_link_up(enhed_VÆRDI);
         } else if (netif_is_link_up(enhed_VÆRDI)) netif_set_link_down(enhed_VÆRDI);
     }
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *enhed_VÆRDI) {
     }
 }
 uint32_t traditionel_netværk_Statistik(unsigned post_VÆRDI_962f286b) {
-    return post_VÆRDI_962f286b < 5 ? traditionel_VÆRDI.Statistik_VÆRDI[post_VÆRDI_962f286b] : post_VÆRDI_962f286b == 5 ? traditionel_VÆRDI.속도 : post_VÆRDI_962f286b == 6 ? traditionel_VÆRDI.Tilrettelæg : 0;
+    return post_VÆRDI_962f286b < 5 ? traditionel_VÆRDI.Statistik_VÆRDI[post_VÆRDI_962f286b] : post_VÆRDI_962f286b == 5 ? traditionel_VÆRDI.hastighed : post_VÆRDI_962f286b == 6 ? traditionel_VÆRDI.Tilrettelæg : 0;
 }

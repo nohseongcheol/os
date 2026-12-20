@@ -3,7 +3,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-위치 = Path(__file__).resolve().parents[1]
+макон = Path(__file__).resolve().parents[1]
 with tempfile.TemporaryDirectory(prefix='jkoros-packet-test-') as 임시:
     директория_қимат = Path(임시)
     경계 = директория_қимат / '시험장치.java'
@@ -17,5 +17,5 @@ class Шабака_драйвер {
     static int фиристодан(int[] иттилоот, int дарозӣ_қимат) { охирин_қимат = иттилоот.clone(); return дарозӣ_қимат; }
 }''', encoding='utf-8')
     subprocess.run(['javac', '-encoding', 'UTF-8', '-d', str(директория_қимат), str(경계),
-                    str(위치 / 'манбаъ/Шабака_ҷамъ.java'), str(위치 / '시험/패킷시험.java')], check=True)
+                    str(макон / 'манбаъ/Шабака_ҷамъ.java'), str(макон / '시험/패킷시험.java')], check=True)
     subprocess.run(['java', '-cp', str(директория_қимат), '패킷시험'], check=True, timeout=10)

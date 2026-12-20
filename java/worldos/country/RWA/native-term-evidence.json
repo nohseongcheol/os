@@ -51,5 +51,631 @@
     "etymology_review": "pending",
     "whole_roles": 1072,
     "pending_roles": 2568
+  },
+  "residual_names": {
+    "global_roles": {
+      "색": "ibara",
+      "하나": "rimwe",
+      "간격": "itandukanya",
+      "나누기": "ikimenyetso_kinini_cyo_kugabanya",
+      "나라": "igihugu",
+      "너비": "Akarambararo",
+      "높이": "uburebure",
+      "더하기": "ikimenyetso_kinini_cyo_guteranya",
+      "둘": "kabiri",
+      "밀리초": "milisegonda",
+      "빼기": "ikimenyetso_kinini_cyo_gukuramo",
+      "설명": "Isobanuramiterere",
+      "시간": "igihe",
+      "위치": "umwanya",
+      "첫째": "mbere",
+      "화면": "Ikirahuri",
+      "결과": "Igisubizo",
+      "깊이": "Ubujyakuzimu",
+      "방향": "Icyerekezo",
+      "새라이브러리": "Isomero_rishya",
+      "수정": "Guhindura",
+      "아래": "Hasi",
+      "예제": "Urugero",
+      "오른쪽": "Iburyo",
+      "왼쪽": "Ibumoso",
+      "위": "Hejuru",
+      "입력": "Iyinjiza",
+      "입력줄": "Umurongo_w_iyinjiza",
+      "자바": "Java",
+      "초": "amasogonda",
+      "최대": "Kinini",
+      "최소": "Gito",
+      "통신": "Itumanaho",
+      "특수": "Bidasanzwe",
+      "파이썬": "Python",
+      "표": "Imbonerahamwe",
+      "플래그": "Amabendera",
+      "합": "Igiteranyo",
+      "test_낱말": "test_ijambo",
+      "test_언어": "test_ururimi"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "간격": [
+      "itandukanya",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "결과": [
+      "Igisubizo",
+      "ui/libreoffice/6323aada9addc500"
+    ],
+    "글쇠판": [
+      "mwandikisho",
+      "cldr/keyboard"
+    ],
+    "깊이": [
+      "Ubujyakuzimu",
+      "ui/libreoffice/81f12a100b2e348a"
+    ],
+    "나누기": [
+      "ikimenyetso kinini cyo kugabanya",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "igihugu",
+      "wikt-native/Rwanda-Rundi"
+    ],
+    "너비": [
+      "Akarambararo",
+      "ui/gtk/35b93ae761a78831"
+    ],
+    "높이": [
+      "uburebure",
+      "ui/gtk/60ccd6be51c892a8"
+    ],
+    "닫기": [
+      "Gufunga",
+      "ui/libreoffice/52c63fc7d0d32e1a"
+    ],
+    "더하기": [
+      "ikimenyetso kinini cyo guteranya",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "Ibikoresho",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "kabiri",
+      "number-tables/kinyarwanda.htm"
+    ],
+    "마침": [
+      "Kurangiza",
+      "ui/libreoffice/7fd4c35f8df13346"
+    ],
+    "밀리초": [
+      "milisegonda",
+      "plm/37186529/kin-000"
+    ],
+    "방향": [
+      "Icyerekezo",
+      "ui/libreoffice/10083f0d7768a0dd"
+    ],
+    "빼기": [
+      "ikimenyetso kinini cyo gukuramo",
+      "cldr/annotation-➖"
+    ],
+    "새라이브러리": [
+      "Isomero rishya",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "색": [
+      "ibara",
+      "wd/Q1075"
+    ],
+    "선택사항": [
+      "Amahitamo",
+      "ui/libreoffice/29c4cb07d8bf5f46"
+    ],
+    "설명": [
+      "Isobanuramiterere",
+      "ui/nautilus/e12d1cce9c3a0ac3"
+    ],
+    "설정": [
+      "Amagenamiterere",
+      "ui/libreoffice/19af9411bbfe36a2"
+    ],
+    "수정": [
+      "Guhindura",
+      "ui/libreoffice/e7f16165711fa81c"
+    ],
+    "시간": [
+      "igihe",
+      "plm/28502418/kin-000"
+    ],
+    "아래": [
+      "Hasi",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "열기": [
+      "Gufungura",
+      "ui/nautilus/d704d29068fbb8ba"
+    ],
+    "예제": [
+      "Urugero",
+      "ui/libreoffice/eff2a4be19ac4dc0"
+    ],
+    "오른쪽": [
+      "Iburyo",
+      "ui/libreoffice/b7d81ff3022e008d"
+    ],
+    "왼쪽": [
+      "Ibumoso",
+      "ui/libreoffice/66987b005f92fa4e"
+    ],
+    "위": [
+      "Hejuru",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "위치": [
+      "umwanya",
+      "ui/gtk/0b99c5b0c00a3636"
+    ],
+    "입력": [
+      "Iyinjiza",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "입력줄": [
+      "Umurongo w'iyinjiza",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "mbere",
+      "number-tables/kinyarwanda.htm"
+    ],
+    "초": [
+      "amasogonda",
+      "ui/libreoffice/8236a9a9d9e00453"
+    ],
+    "최대": [
+      "Kinini",
+      "ui/libreoffice/d9b6bb85e0bebf57"
+    ],
+    "최소": [
+      "Gito",
+      "ui/libreoffice/5ff2eba703adde53"
+    ],
+    "크기": [
+      "Ingano",
+      "ui/gtk/00d9ea57eea249ec"
+    ],
+    "통신": [
+      "Itumanaho",
+      "ui/libreoffice/38d789ae55867e43"
+    ],
+    "특수": [
+      "Bidasanzwe",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "표": [
+      "Imbonerahamwe",
+      "ui/libreoffice/976fe587f6e22673"
+    ],
+    "플래그": [
+      "Amabendera",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "하나": [
+      "rimwe",
+      "wikt/one"
+    ],
+    "합": [
+      "Igiteranyo",
+      "ui/libreoffice/31cc81ab3ef514dc"
+    ],
+    "화면": [
+      "Ikirahuri",
+      "ui/gtk/ae7e01f36b8da1ac"
+    ]
+  },
+  "dictionary_sources": {
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/6323aada9addc500": {
+      "component": "sc",
+      "context": "SC_OPCODE_IFS_MS",
+      "korean": "결과",
+      "msgid": "Result",
+      "roles": [
+        "결과"
+      ]
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "ui/libreoffice/81f12a100b2e348a": {
+      "component": "svx",
+      "context": "extrustiondepthdialog|label2",
+      "korean": "깊이",
+      "msgid": "Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wikt-native/Rwanda-Rundi/igihugu": {
+      "url": "https://en.wiktionary.org/wiki/igihugu#Rwanda-Rundi",
+      "language": "rw"
+    },
+    "ui/gtk/35b93ae761a78831": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "너비",
+      "msgid": "Width",
+      "roles": [
+        "너비"
+      ]
+    },
+    "ui/gtk/60ccd6be51c892a8": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "높이",
+      "msgid": "Height",
+      "roles": [
+        "높이"
+      ]
+    },
+    "ui/libreoffice/52c63fc7d0d32e1a": {
+      "component": "vcl",
+      "context": "SV_BUTTONTEXT_CLOSE",
+      "korean": "닫기(~C)",
+      "msgid": "~Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "number-tables/kinyarwanda.htm": {
+      "language": "Kinyarwanda",
+      "sha256": "4576f146c9bd5c9e6c1f98d41a1444539b41d18f197d66c6121337e6511b5674",
+      "url": "https://www.omniglot.com/language/numbers/kinyarwanda.htm"
+    },
+    "ui/libreoffice/7fd4c35f8df13346": {
+      "component": "svx",
+      "context": "RID_SVXSTR_RECOVERYONLY_FINISH",
+      "korean": "마침(~F)",
+      "msgid": "~Finish",
+      "roles": [
+        "마침"
+      ]
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "ui/libreoffice/10083f0d7768a0dd": {
+      "component": "sc",
+      "context": "filldlg|label1",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/libreoffice/29c4cb07d8bf5f46": {
+      "component": "sfx2",
+      "context": "STR_GID_OPTIONS",
+      "korean": "선택사항",
+      "msgid": "Options",
+      "roles": [
+        "선택사항"
+      ]
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/e12d1cce9c3a0ac3": {
+      "component": "po",
+      "context": "",
+      "korean": "설명",
+      "msgid": "Description",
+      "roles": [
+        "설명"
+      ]
+    },
+    "ui/libreoffice/19af9411bbfe36a2": {
+      "component": "sc",
+      "context": "solveroptionsdialog|label1",
+      "korean": "설정:",
+      "msgid": "Settings:",
+      "roles": [
+        "설정"
+      ]
+    },
+    "ui/libreoffice/e7f16165711fa81c": {
+      "component": "sfx2",
+      "context": "STR_GID_MODIFY",
+      "korean": "수정",
+      "msgid": "Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/nautilus/d704d29068fbb8ba": {
+      "component": "po",
+      "context": "",
+      "korean": "열기",
+      "msgid": "Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "ui/libreoffice/eff2a4be19ac4dc0": {
+      "component": "sc",
+      "context": "conditionalentry|preview|tooltip_text",
+      "korean": "예제",
+      "msgid": "Example",
+      "roles": [
+        "예제"
+      ]
+    },
+    "ui/libreoffice/b7d81ff3022e008d": {
+      "component": "svx",
+      "context": "RID_SVXITEMS_PAGE_USAGE_RIGHT",
+      "korean": "오른쪽",
+      "msgid": "Right",
+      "roles": [
+        "오른쪽"
+      ]
+    },
+    "ui/libreoffice/66987b005f92fa4e": {
+      "component": "svx",
+      "context": "RID_SVXITEMS_PAGE_USAGE_LEFT",
+      "korean": "왼쪽",
+      "msgid": "Left",
+      "roles": [
+        "왼쪽"
+      ]
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/gtk/0b99c5b0c00a3636": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "위치",
+      "msgid": "Position",
+      "roles": [
+        "위치"
+      ]
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "ui/libreoffice/8236a9a9d9e00453": {
+      "component": "sc",
+      "context": "STR_DPFIELD_GROUP_BY_SECONDS",
+      "korean": "초",
+      "msgid": "Seconds",
+      "roles": [
+        "초"
+      ]
+    },
+    "ui/libreoffice/d9b6bb85e0bebf57": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최대",
+      "msgid": "Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "ui/libreoffice/5ff2eba703adde53": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최소",
+      "msgid": "Minimum",
+      "roles": [
+        "최소"
+      ]
+    },
+    "ui/gtk/00d9ea57eea249ec": {
+      "component": "po",
+      "context": "",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "ui/libreoffice/38d789ae55867e43": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_COMMUNICATION",
+      "korean": "통신",
+      "msgid": "Communication",
+      "roles": [
+        "통신"
+      ]
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "ui/libreoffice/976fe587f6e22673": {
+      "component": "svx",
+      "context": "RID_RSC_TABWIN_PREFIX",
+      "korean": "표",
+      "msgid": "Table",
+      "roles": [
+        "표"
+      ]
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "ui/libreoffice/31cc81ab3ef514dc": {
+      "component": "svx",
+      "context": "functionmenu|sum",
+      "korean": "합",
+      "msgid": "Sum",
+      "roles": [
+        "합"
+      ]
+    },
+    "ui/gtk/ae7e01f36b8da1ac": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "화면",
+      "msgid": "Screen",
+      "roles": [
+        "화면"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ijambo",
+      "subject_role": "단어",
+      "attestation": [
+        "ijambo",
+        "wikt-native/Rwanda-Rundi"
+      ],
+      "sources": {
+        "wikt-native/Rwanda-Rundi/ijambo": {
+          "url": "https://en.wiktionary.org/wiki/ijambo#Rwanda-Rundi",
+          "language": "rw"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_ururimi",
+      "subject_role": "언어",
+      "attestation": [
+        "ururimi",
+        "wikt/language",
+        {
+          "entry_language": "Rwanda-Rundi",
+          "form": "*dʊ̀dɪ́mì",
+          "language": "bnt-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

@@ -18,13 +18,13 @@ class 실행오류(RuntimeError):
     pass
 
 
-def gnìomhaich_slige_àithne(인수):
-    환경 = dict(os.environ, LC_ALL='C')
-    tomhas = subprocess.run([str(VALUE) for VALUE in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+def gnìomhaich_slige_àithne(Argamaidean):
+    àrainneachd = dict(os.environ, LC_ALL='C')
+    tomhas = subprocess.run([str(VALUE) for VALUE in Argamaidean], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                         env=àrainneachd, timeout=180)
     susbaint_VALUE = tomhas.stdout.decode('utf-8', 'replace')
     if tomhas.returncode:
-        raise 실행오류('àithne fàilligeadh_VALUE: ' + ' '.join(str(VALUE) for VALUE in 인수) + '\n' + susbaint_VALUE[-10000:])
+        raise 실행오류('àithne fàilligeadh_VALUE: ' + ' '.join(str(VALUE) for VALUE in Argamaidean) + '\n' + susbaint_VALUE[-10000:])
     return susbaint_VALUE
 
 
@@ -223,8 +223,8 @@ def ruith():
         raise 실행오류('/dev/vboxdrv에 접근할 수 없습니다. òstair 드라이버 또는 샌드박스 권한을 확인하세요. 자동 재설치/cead_VALUE 변경은 하지 않습니다.')
     os.umask(0o077)
     gnìomhaich_àithne.Slighe('lock').parent.mkdir(parents=True, exist_ok=True)
-    with gnìomhaich_àithne.Slighe('lock').open('a') as 잠금:
-        try: fcntl.flock(잠금, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    with gnìomhaich_àithne.Slighe('lock').open('a') as Glais:
+        try: fcntl.flock(Glais, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError: raise 실행오류('다른 jkoros VirtualBox gnìomhaich_àithne 작업이 진행 중입니다.')
         print(json.dumps(gnìomhaich_àithne.gnìomhaich_àithne(), ensure_ascii=False, indent=2))
 

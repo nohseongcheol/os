@@ -9,9 +9,9 @@ public final class ಕಡತ {
         try {
         FileInputStream ಸ್ಟ್ರೀಮ್_ಮೌಲ್ಯ = new FileInputStream(ಹೆಸರು);
         try {
-            byte[] 임시 = new byte[16384]; int 수 = 0, ಮೌಲ್ಯ;
-            while ((ಮೌಲ್ಯ = ಸ್ಟ್ರೀಮ್_ಮೌಲ್ಯ.read()) != -1) { if (수 == 임시.length) throw new ಇನ್_ಪುಟ್_ಔಟ್_ಪುಟ್_ವಿನಾಯಿತಿ("ಕಡತ ಗಾತ್ರ 제한"); 임시[수++] = (byte)ಮೌಲ್ಯ; }
-            byte[] ಮಾಪನ = new byte[수]; System.arraycopy(임시, 0, ಮಾಪನ, 0, 수); return ಮಾಪನ;
+            byte[] 임시 = new byte[16384]; int ಅಂಕಿ = 0, ಮೌಲ್ಯ;
+            while ((ಮೌಲ್ಯ = ಸ್ಟ್ರೀಮ್_ಮೌಲ್ಯ.read()) != -1) { if (ಅಂಕಿ == 임시.length) throw new ಇನ್_ಪುಟ್_ಔಟ್_ಪುಟ್_ವಿನಾಯಿತಿ("ಕಡತ ಗಾತ್ರ 제한"); 임시[ಅಂಕಿ++] = (byte)ಮೌಲ್ಯ; }
+            byte[] ಮಾಪನ = new byte[ಅಂಕಿ]; System.arraycopy(임시, 0, ಮಾಪನ, 0, ಅಂಕಿ); return ಮಾಪನ;
         } finally { ಸ್ಟ್ರೀಮ್_ಮೌಲ್ಯ.close(); }
         } catch (java.io.IOException ದೋಷ) { throw 예외변환.ಇನ್_ಪುಟ್_ಔಟ್_ಪುಟ್(ದೋಷ); }
         catch (RuntimeException ದೋಷ) { throw 예외변환.ಪೂರೈಸು_ಆದೇಶ(ದೋಷ); }

@@ -3,9 +3,9 @@
 #include <string.h>
 #include <stdio.h>
 
-static int 검사항목수;
-static void 검사(int condizione, int riga_di_ingresso) {
-    검사항목수++;
+static int numeroDiElementiVerificati;
+static void Verifiche(int condizione, int riga_di_ingresso) {
+    numeroDiElementiVerificati++;
     if (!condizione) {
         puts("POSIX CHECK FAILED");
         char cifra_VALORE[12]; int durata_VALORE = 0;
@@ -14,25 +14,25 @@ static void 검사(int condizione, int riga_di_ingresso) {
         putchar('\n'); _exit(1);
     }
 }
-#define verificare(condizione) 검사((condizione), __LINE__)
+#define verificare(condizione) Verifiche((condizione), __LINE__)
 
-int main(int 인수개수, char **argomento_elenco) {
+int main(int conteggioDegliArgomenti, char **argomento_elenco) {
     char dati[32]; struct stat Stato_VALORE;
-    verificare(인수개수 == 2 && strcmp(argomento_elenco[1], "check") == 0 && argomento_elenco[2] == 0);
+    verificare(conteggioDegliArgomenti == 2 && strcmp(argomento_elenco[1], "check") == 0 && argomento_elenco[2] == 0);
     verificare(sizeof(struct stat) == 48 && sizeof(struct sockaddr_in) == 16);
     verificare(aperto_File("absent", di_sola_lettura_VALORE) == -1 && numero_errore == ENOENT);
-    int file = aperto_File("/posix.txt", in_lettura_scrittura | 새파일만들기, 0640);
+    int file = aperto_File("/posix.txt", in_lettura_scrittura | creaNuovoFile, 0640);
     verificare(file == 3);
     verificare(scrivere_File_dati(file, "abcd", 4) == 4);
     verificare(aperto_File("posix.txt", O_RDWR | O_CREAT | O_EXCL, 0600) == -1 && errno == EEXIST);
-    verificare(파일상태읽기(file, &Stato_VALORE) == 0 && Stato_VALORE.st_size == 4 && S_ISREG(Stato_VALORE.st_mode));
+    verificare(leggiStatoDelFile(file, &Stato_VALORE) == 0 && Stato_VALORE.st_size == 4 && S_ISREG(Stato_VALORE.st_mode));
     verificare((Stato_VALORE.st_mode & 0777) == 0640 && Stato_VALORE.st_nlink == 1);
-    verificare(cercare_File(file, 0, 처음기준) == 0);
+    verificare(cercare_File(file, 0, DallInizio) == 0);
     int clone_VALORE = Duplica_File_descrittore(file);
     verificare(clone_VALORE == 4);
-    verificare(파일자료읽기(clone_VALORE, dati, 2) == 2 && memcmp(dati, "ab", 2) == 0);
-    verificare(파일자료읽기(file, dati, 2) == 2 && memcmp(dati, "cd", 2) == 0);
-    verificare(파일자료읽기(file, dati, 1) == 0);
+    verificare(leggiDatiDelFile(clone_VALORE, dati, 2) == 2 && memcmp(dati, "ab", 2) == 0);
+    verificare(leggiDatiDelFile(file, dati, 2) == 2 && memcmp(dati, "cd", 2) == 0);
+    verificare(leggiDatiDelFile(file, dati, 1) == 0);
     verificare(fcntl(file, F_SETFD, FD_CLOEXEC) == 0 && fcntl(file, F_GETFD) == 1);
     verificare(fcntl(clone_VALORE, F_GETFD) == 0);
     verificare(dup2(file, file) == file && fcntl(file, F_GETFD) == 1);
@@ -61,11 +61,11 @@ int main(int 인수개수, char **argomento_elenco) {
     verificare(read(file, NULL, 0) == 0 && write(file, NULL, 0) == 0);
     verificare(rimuovere_File_voce_nome("posix.txt") == 0);
     verificare(fstat(file, &Stato_VALORE) == 0 && Stato_VALORE.st_nlink == 0 && Stato_VALORE.st_size == 6);
-    int 새파일 = open("posix.txt", O_RDWR | O_CREAT | O_EXCL, 0600);
-    verificare(새파일 == 5 && fstat(새파일, &Stato_VALORE) == 0 && Stato_VALORE.st_size == 0);
+    int nuovoFile = open("posix.txt", O_RDWR | O_CREAT | O_EXCL, 0600);
+    verificare(nuovoFile == 5 && fstat(nuovoFile, &Stato_VALORE) == 0 && Stato_VALORE.st_size == 0);
     verificare(read(file, dati, 2) == 2 && memcmp(dati, "ab", 2) == 0);
-    verificare(close(file) == 0 && close(clone_VALORE) == 0 && close(새파일) == 0);
-    verificare(close(새파일) == -1 && errno == EBADF);
+    verificare(close(file) == 0 && close(clone_VALORE) == 0 && close(nuovoFile) == 0);
+    verificare(close(nuovoFile) == -1 && errno == EBADF);
     verificare(unlink("posix.txt") == 0);
     file = open("posix.txt", O_WRONLY | O_CREAT | O_CLOEXEC, 0600);
     verificare(file == 3 && fcntl(file, F_GETFD) == 1);
@@ -92,22 +92,22 @@ int main(int 인수개수, char **argomento_elenco) {
     verificare(inet_pton(AF_INET, "01.0.0.1", &e_mail) == 0);
     verificare(inet_ntop(AF_INET, &e_mail, e_mail_SMS, 3) == NULL && errno == ENOSPC);
     verificare(ntohs(htons(12345)) == 12345 && ntohl(htonl(0x89abcdef)) == 0x89abcdef);
-    int 보관[8], articolo_CONTA_NUMERI = 0; char Nome[] = "slot0";
+    int conservaValore[8], articolo_CONTA_NUMERI = 0; char Nome[] = "slot0";
     for (int INDICE = 0; INDICE < 8; INDICE++) {
         Nome[4] = '0' + INDICE;
-        int 열린파일 = open(Nome, O_RDWR | O_CREAT | O_EXCL, 0600);
-        if (열린파일 < 0) { verificare(errno == ENOSPC); break; }
-        보관[articolo_CONTA_NUMERI++] = 열린파일;
+        int fileAperto = open(Nome, O_RDWR | O_CREAT | O_EXCL, 0600);
+        if (fileAperto < 0) { verificare(errno == ENOSPC); break; }
+        conservaValore[articolo_CONTA_NUMERI++] = fileAperto;
     }
     verificare(articolo_CONTA_NUMERI > 0 && articolo_CONTA_NUMERI < 8);
     verificare(unlink("slot0") == 0);
     verificare(open("held-slot", O_RDWR | O_CREAT, 0600) == -1 && errno == ENOSPC);
-    verificare(close(보관[0]) == 0);
+    verificare(close(conservaValore[0]) == 0);
     file = open("held-slot", O_RDWR | O_CREAT | O_EXCL, 0600);
     verificare(file >= 0 && close(file) == 0 && unlink("held-slot") == 0);
     for (int INDICE = 1; INDICE < articolo_CONTA_NUMERI; INDICE++) {
         Nome[4] = '0' + INDICE;
-        verificare(close(보관[INDICE]) == 0 && unlink(Nome) == 0);
+        verificare(close(conservaValore[INDICE]) == 0 && unlink(Nome) == 0);
     }
     verificare(fsync(-1) == -1 && errno == EBADF);
     verificare(fsync(1) == -1 && errno == EINVAL);

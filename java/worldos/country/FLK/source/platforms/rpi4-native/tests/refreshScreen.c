@@ -57,3 +57,6 @@ int main(void){
     printf("PASS: 80 moves, 40 resizes, 4 overlapping windows; %.3f ms/move; %llu framebuffer writes/move\n",movementTime*1000/80,(unsigned long long)(moveLog/80));
     return 0;
 }
+
+extern __typeof__(boardFramebuffer) board_framebuffer __attribute__((alias("boardFramebuffer")));
+extern __typeof__(kernelPanic) kernel_panic __attribute__((alias("kernelPanic")));

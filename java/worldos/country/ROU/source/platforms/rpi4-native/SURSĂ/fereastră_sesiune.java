@@ -29,13 +29,13 @@ public final class fereastră_sesiune {
         int Următorul_poziție = (사건번호 & 15) - 1; if (Următorul_poziție < 0) Următorul_poziție = 0;
         if (Pregătiți[Următorul_poziție] == 0) for (int Loop_INDEX = 0; Loop_INDEX < 30000; Loop_INDEX++) 보관[Următorul_poziție * 30000 + Loop_INDEX] = 0;
         curent_element = Următorul_poziție; căuta_poziție(curent_element, false); Avizier.Terminal(100 + curent_element); 이어읽기 = true;
-        단말.Scriere("\nTERMINAL FOCUS "); 단말.수(curent_element + 1); 단말.문자(10);
+        terminal.Scriere("\nTERMINAL FOCUS "); terminal.număr(curent_element + 1); terminal.문자(10);
     }
     static boolean CV_executare() {
         if (Avizier.control_utilizator_program(16 + curent_element) == 0) return false;
         셸입출력.대화허용 = true; 셸입출력.Pornește(false, false); Avizier.입출력전환(1);
         int 처리값 = Avizier.control_utilizator_program(curent_element); 셸입출력.끝();
-        if (처리값 != -1005) { 이어읽기 = false; shell_sintaxă.Stare_VALUE = 처리값 < 0 ? 126 : 처리값; 단말.Scriere("exit "); 단말.수(처리값); 단말.문자(10); Avizier.Terminal(3); }
+        if (처리값 != -1005) { 이어읽기 = false; shell_sintaxă.Stare_VALUE = 처리값 < 0 ? 126 : 처리값; terminal.Scriere("exit "); terminal.număr(처리값); terminal.문자(10); Avizier.Terminal(3); }
         return true;
     }
 }

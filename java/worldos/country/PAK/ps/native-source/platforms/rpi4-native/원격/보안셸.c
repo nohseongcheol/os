@@ -45,12 +45,12 @@ static assh_status_t 기억마련(void *اومتوک,void **پته,size_t کچ,e
     if(!새주소)return ASSH_ERR_MEM;*پته=새주소;return ASSH_OK;
 }
 static assh_status_t 난수준비(struct assh_context_s *اومتوک,const struct assh_buffer_s *씨앗) {
-    (void)اومتوک;(void)씨앗;unsigned char 시험[32];int 결과=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
-    return 결과?ASSH_ERR_CRYPTO:ASSH_OK;
+    (void)اومتوک;(void)씨앗;unsigned char 시험[32];int نتيجه=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
+    return نتيجه?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *اومتوک,uint8_t *결과,size_t اوږدوالى_ارزښت,uint_fast8_t 종류) {
+static assh_status_t 난수받기(struct assh_context_s *اومتوک,uint8_t *نتيجه,size_t اوږدوالى_ارزښت,uint_fast8_t 종류) {
     (void)اومتوک;(void)종류;if(اوږدوالى_ارزښت>65536)return ASSH_ERR_CRYPTO;
-    return 원격난수(결과,اوږدوالى_ارزښت)?ASSH_ERR_CRYPTO:ASSH_OK;
+    return 원격난수(نتيجه,اوږدوالى_ارزښت)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *اومتوک){(void)اومتوک;}
 static const struct assh_prng_s 난수기={난수준비,난수받기,난수끝};
@@ -97,8 +97,8 @@ static int 셸준비(void) {
         if(تېروتنه){진단("SSH init error ",تېروتنه);assh_context_release(문맥);문맥=0;return -5;}
     }
     int درشل_ارزښت=통신끝점만들기(1);if(درشل_ارزښت<0)return درشل_ارزښت;통신주소재사용(درشل_ارزښت);
-    int 결과=망주소묶기(درشل_ارزښت,0,22);if(!결과)결과=연결기다리기(درشل_ارزښت);
-    if(결과<0){بندول_جال(درشل_ارزښت);return 결과;}듣는곳=درشل_ارزښت;return 0;
+    int نتيجه=망주소묶기(درشل_ارزښت,0,22);if(!نتيجه)نتيجه=연결기다리기(درشل_ارزښت);
+    if(نتيجه<0){بندول_جال(درشل_ارزښت);return نتيجه;}듣는곳=درشل_ارزښت;return 0;
 }
 uintptr_t 보드원격제어(uintptr_t 종류,uintptr_t چار) {
     if(종류==1)return(uint32_t)원격화면제어(چار);
@@ -146,11 +146,11 @@ static void 요청처리(struct assh_event_request_s *پېښه) {
 void 원격살피기(void) {
     원격화면살피기();
     if(듣는곳<0)return;
-    uintptr_t 지금=보드밀리초();
-    if(جوړه_ارزښت<0){if(지금<재접속시각)return;جوړه_ارزښت=망연결받기(듣는곳);if(جوړه_ارزښت<0)return;
-        접속시각=지금;assh_status_t تېروتنه=assh_session_create(문맥,&پيوستون_e05f319b);
+    uintptr_t اوس=보드밀리초();
+    if(جوړه_ارزښت<0){if(اوس<재접속시각)return;جوړه_ارزښت=망연결받기(듣는곳);if(جوړه_ارزښت<0)return;
+        접속시각=اوس;assh_status_t تېروتنه=assh_session_create(문맥,&پيوستون_e05f319b);
         if(تېروتنه){پيوستون_e05f319b=0;진단("SSH session error ",تېروتنه);بندول_پيوستون();return;}}
-    if((!인증됨&&지금-접속시각>30000)||닫을예정==2||(닫을예정&&지금>=닫는시각)){بندول_پيوستون();return;}
+    if((!인증됨&&اوس-접속시각>30000)||닫을예정==2||(닫을예정&&اوس>=닫는시각)){بندول_پيوستون();return;}
     if(چینل_ننوت&&셸시작됨&&!닫을예정) {
         if(출력수){size_t 수=sizeof(출력줄)-출력앞;if(수>출력수)수=출력수;if(수>2048)수=2048;
             assh_status_t تېروتنه=assh_channel_data(چینل_ننوت,출력줄+출력앞,&수);
@@ -159,12 +159,12 @@ void 원격살피기(void) {
         }
         if(پاى_انکړ>=0&&!출력수){unsigned char انکړ_ارزښت[4];assh_store_u32(انکړ_ارزښت,(uint32_t)پاى_انکړ);
             if(assh_request(پيوستون_e05f319b,چینل_ننوت,"exit-status",11,انکړ_ارزښت,4,0)||assh_channel_eof(چینل_ننوت)||assh_channel_close(چینل_ننوت)) {بندول_پيوستون();return;}
-            닫을예정=1;닫는시각=지금+3000;
+            닫을예정=1;닫는시각=اوس+3000;
         }
     }
     for(unsigned 차례=0;차례<16;차례++) {
         struct assh_event_s پېښه;
-        if(!assh_event_get(پيوستون_e05f319b,&پېښه,지금/1000)){بندول_پيوستون();return;}
+        if(!assh_event_get(پيوستون_e05f319b,&پېښه,اوس/1000)){بندول_پيوستون();return;}
         assh_status_t تېروتنه=ASSH_OK;int 쉬기=0,끊기=0;
         switch(پېښه.id) {
         case ASSH_EVENT_READ: {
@@ -211,7 +211,7 @@ void 원격살피기(void) {
         }
         case ASSH_EVENT_CHANNEL_EOF: break; /* stdin EOF does not close stdout. */
         case ASSH_EVENT_CHANNEL_CLOSE:
-        case ASSH_EVENT_CHANNEL_ABORT: چینل_ننوت=0;셸시작됨=0;닫을예정=1;닫는시각=지금+1000;break;
+        case ASSH_EVENT_CHANNEL_ABORT: چینل_ننوت=0;셸시작됨=0;닫을예정=1;닫는시각=اوس+1000;break;
         case ASSH_EVENT_SESSION_ERROR: 인증됨=셸시작됨=0;진단("SSH error ",پېښه.session.error.code);끊기=1;break;
         case ASSH_EVENT_DISCONNECT: 끊기=1;break;
         default: break;

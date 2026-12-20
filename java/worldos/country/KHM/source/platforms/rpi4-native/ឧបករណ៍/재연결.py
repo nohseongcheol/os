@@ -19,7 +19,7 @@ def អនុវត្ត_ពាក្យបញ្ជា(ពាក្យ_អត�
 def រត់():
     មុខងារ_ញែក_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     មុខងារ_ញែក_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 ផ្ទៀងផ្ទាត់')
-    មុខងារ_ញែក_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
+    មុខងារ_ញែក_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 កែប្រែ·컴파일한 libassh.a 사용')
     មុខងារ_ញែក_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     មុខងារ_ញែក_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     អាគុយម៉ង់ = មុខងារ_ញែក_48ee4b1b.parse_args()
@@ -50,15 +50,15 @@ def រត់():
     if អាគុយម៉ង់.tinycc:
         if not អាគុយម៉ង់.sdk:
             មុខងារ_ញែក_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = អាគុយម៉ង់.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        អភិវឌ្ឍន៍ = អាគុយម៉ង់.sdk.resolve()
+        산술 = sorted((អភិវឌ្ឍន៍ / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (អភិវឌ្ឍន៍ / 'usr/include/stdio.h').is_file():
             មុខងារ_ញែក_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [ការជ្រើស_តំលៃ for ការជ្រើស_តំលៃ in ការកំណត់ if ការជ្រើស_តំលៃ != '-mgeneral-regs-only']
         ទិសដៅ_តំលៃ = 새묶음 / '번역기.o'
         អនុវត្ត_ពាក្យបញ្ជា([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', បញ្ចាំង_ឬស / '시언어번역기', '-I', បញ្ចាំង_ឬស / 'vendor/tinycc', '-I', បញ្ចាំង_ឬស / 'អ្នកប្រើ',
-             '-I', ចងក្រង_ប្រព័ន្ធ / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', បញ្ចាំង_ឬស / '시언어번역기/번역기.c', '-o', ទិសដៅ_តំលៃ])
+             '-I', ចងក្រង_ប្រព័ន្ធ / 'ccompiler', '-isystem', អភិវឌ្ឍន៍ / 'usr/include', '-c', បញ្ចាំង_ឬស / '시언어번역기/번역기.c', '-o', ទិសដៅ_តំលៃ])
         អនុវត្ត_ពាក្យបញ្ជា([អង្គភ្ជាប់, '--gc-sections', '-T', បញ្ចាំង_ឬស / 'អ្នកប្រើ/តំណ_ប្លង់.ld', '-z', 'max-page-size=4096',
              '-o', ចងក្រង_ប្រព័ន្ធ / 'user/cc.elf', ចងក្រង_ប្រព័ន្ធ / 'user/start.o', ចងក្រង_ប្រព័ន្ធ / 'user/runtime.o', ទិសដៅ_តំលៃ] +
              [ចងក្រង_ប្រព័ន្ធ / 'ccompiler' / (ឈ្មោះ + '.o') for ឈ្មោះ in ('ដំណើរការភាសាទូទៅ_ទម្រ', 'រត់', '미리번역', '되돌림')] +

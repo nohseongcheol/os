@@ -38,5 +38,201 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "넷째": "startto",
+      "둘": "dui",
+      "언어": "tšimb",
+      "이름": "nau",
+      "하나": "iek",
+      "다섯째": "pangȟto",
+      "단어": "lau",
+      "둘째": "duito",
+      "셋째": "tritto",
+      "첫째": "iekto",
+      "test_낱말": "test_lau",
+      "test_언어": "test_tšimb",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "넷째": [
+      "startto",
+      "wikt/fourth"
+    ],
+    "다섯째": [
+      "pangȟto",
+      "wikt-native/Kalo Finnish Romani"
+    ],
+    "단어": [
+      "lau",
+      "wikt-native/Kalo Finnish Romani"
+    ],
+    "둘": [
+      "dui",
+      "wikt/two",
+      {
+        "entry_language": "Kalo Finnish Romani",
+        "form": "द्व",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "duito",
+      "wikt-native/Kalo Finnish Romani"
+    ],
+    "셋째": [
+      "tritto",
+      "wikt-native/Kalo Finnish Romani"
+    ],
+    "언어": [
+      "tšimb",
+      "wd/Q34770",
+      {
+        "entry_language": "Kalo Finnish Romani",
+        "form": "जिह्वा",
+        "language": "sa",
+        "relation": "derived"
+      }
+    ],
+    "이름": [
+      "nau",
+      "wd/Q82799"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "iekto",
+      "wikt-native/Kalo Finnish Romani"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "iek",
+      "wikt/one",
+      {
+        "entry_language": "Kalo Finnish Romani",
+        "form": "एक",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt-native/Kalo Finnish Romani/pangȟto": {
+      "url": "https://en.wiktionary.org/wiki/pang%C8%9Fto#Kalo_Finnish_Romani",
+      "language": "rmf"
+    },
+    "wikt-native/Kalo Finnish Romani/lau": {
+      "url": "https://en.wiktionary.org/wiki/lau#Kalo_Finnish_Romani",
+      "language": "rmf"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Kalo Finnish Romani/duito": {
+      "url": "https://en.wiktionary.org/wiki/duito#Kalo_Finnish_Romani",
+      "language": "rmf"
+    },
+    "wikt-native/Kalo Finnish Romani/tritto": {
+      "url": "https://en.wiktionary.org/wiki/tritto#Kalo_Finnish_Romani",
+      "language": "rmf"
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Kalo Finnish Romani/iekto": {
+      "url": "https://en.wiktionary.org/wiki/iekto#Kalo_Finnish_Romani",
+      "language": "rmf"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_lau",
+      "subject_role": "단어",
+      "attestation": [
+        "lau",
+        "wikt-native/Kalo Finnish Romani"
+      ],
+      "sources": {
+        "wikt-native/Kalo Finnish Romani/lau": {
+          "url": "https://en.wiktionary.org/wiki/lau#Kalo_Finnish_Romani",
+          "language": "rmf"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_tšimb",
+      "subject_role": "언어",
+      "attestation": [
+        "tšimb",
+        "wd/Q34770",
+        {
+          "entry_language": "Kalo Finnish Romani",
+          "form": "जिह्वा",
+          "language": "sa",
+          "relation": "derived"
+        }
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

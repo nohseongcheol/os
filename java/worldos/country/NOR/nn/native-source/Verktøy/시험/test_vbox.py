@@ -5,9 +5,9 @@ import tempfile
 import unittest
 import uuid
 
-정의 = importlib.util.spec_from_file_location('jkoros_vbox', str(Path(__file__).resolve().parents[1] / '가상상자.py'))
-modul_VALUE = importlib.util.module_from_spec(정의)
-정의.loader.exec_module(modul_VALUE)
+definisjon = importlib.util.spec_from_file_location('jkoros_vbox', str(Path(__file__).resolve().parents[1] / '가상상자.py'))
+modul_VALUE = importlib.util.module_from_spec(definisjon)
+definisjon.loader.exec_module(modul_VALUE)
 
 
 class 가짜상자:

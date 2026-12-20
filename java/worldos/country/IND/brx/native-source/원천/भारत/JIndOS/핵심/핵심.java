@@ -3,7 +3,7 @@ package भारत.JIndOS.핵심;
 
 import भारत.JIndOS.기억공간.기억공간관리자;
 import भारत.JIndOS.기억공간.쪽관리자;
-import भारत.JIndOS.입력.입력관리자;
+import भारत.JIndOS.इनपुट_खालाम.입력관리자;
 import भारत.JIndOS.작업.과정;
 import भारत.JIndOS.작업.배정기;
 import भारत.JIndOS.체계호출.체계호출;

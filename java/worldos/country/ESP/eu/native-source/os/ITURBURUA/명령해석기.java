@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** 디스크 Idatzi 없이 동작하는 작은 직렬/PS2 명령해석기. */
 public final class 명령해석기 {
-    static int[] 입력 = new int[128];
+    static int[] Sarrera = new int[128];
     static int luzera_balio = 0;
     static boolean 앞줄복귀 = false;
     static boolean 줄넘침 = false;
@@ -9,8 +9,8 @@ public final class 명령해석기 {
     static boolean Komandoa(String Izena) {
         if (luzera_balio < Izena.length()) return false;
         for (int INDIZE = 0; INDIZE < Izena.length(); INDIZE++)
-            if (입력[INDIZE] != Izena.charAt(INDIZE)) return false;
-        return luzera_balio == Izena.length() || 입력[Izena.length()] == ' ';
+            if (Sarrera[INDIZE] != Izena.charAt(INDIZE)) return false;
+        return luzera_balio == Izena.length() || Sarrera[Izena.length()] == ' ';
     }
 
     static void erakutsi_laguntza() {
@@ -28,17 +28,17 @@ public final class 명령해석기 {
             SMS_Terminal.Idatzi("Sync: "); SMS_Terminal.수쓰기(EMAITZA); SMS_Terminal.문자(10);
         }
         else if (Komandoa("ls")) Memoria_fitxategi_sistema.sarrera_Zerrenda();
-        else if (Komandoa("edit")) Memoria_fitxategi_sistema.Komandoa(입력, 4, luzera_balio, 0);
-        else if (Komandoa("cat")) Memoria_fitxategi_sistema.Komandoa(입력, 3, luzera_balio, 1);
-        else if (Komandoa("rm")) Memoria_fitxategi_sistema.Komandoa(입력, 2, luzera_balio, 2);
+        else if (Komandoa("edit")) Memoria_fitxategi_sistema.Komandoa(Sarrera, 4, luzera_balio, 0);
+        else if (Komandoa("cat")) Memoria_fitxategi_sistema.Komandoa(Sarrera, 3, luzera_balio, 1);
+        else if (Komandoa("rm")) Memoria_fitxategi_sistema.Komandoa(Sarrera, 2, luzera_balio, 2);
         else if (Komandoa("java") || Komandoa("javac")) {
-            int EMAITZA = 실행관리.exekutatu_komando(입력, 0, luzera_balio);
+            int EMAITZA = 실행관리.exekutatu_komando(Sarrera, 0, luzera_balio);
             SMS_Terminal.Idatzi("Exit: "); SMS_Terminal.수쓰기(EMAITZA); SMS_Terminal.문자(10);
         }
         else if (Komandoa("apps")) 실행관리.sarrera_Zerrenda();
         else if (Komandoa("net")) sare_pila.Egoera_balio();
         else if (Komandoa("run")) {
-            int EMAITZA = 실행관리.exekutatu_komando(입력, 3, luzera_balio);
+            int EMAITZA = 실행관리.exekutatu_komando(Sarrera, 3, luzera_balio);
             SMS_Terminal.Idatzi("Exit: "); SMS_Terminal.수쓰기(EMAITZA); SMS_Terminal.Idatzi("\n");
         } else if (Komandoa("info")) {
             SMS_Terminal.Idatzi("JKOROS: Java AOT / x86 32-bit / embedded subset JVM / polling kernel\n");
@@ -51,11 +51,11 @@ public final class 명령해석기 {
             int INDIZE = 기억공간.esleitu_biltegi();
             SMS_Terminal.Idatzi("sekzio_balio INDIZE: "); SMS_Terminal.수쓰기(INDIZE); SMS_Terminal.Idatzi("\n");
         } else if (Komandoa("free")) {
-            if (luzera_balio == 6 && 입력[4] == ' ' && 입력[5] >= '0' && 입력[5] <= '7') {
-                SMS_Terminal.Idatzi(기억공간.itzuli_neurria(입력[5] - '0') ? "반환됨\n" : "할당되지 않은 sekzio_balio\n");
+            if (luzera_balio == 6 && Sarrera[4] == ' ' && Sarrera[5] >= '0' && Sarrera[5] <= '7') {
+                SMS_Terminal.Idatzi(기억공간.itzuli_neurria(Sarrera[5] - '0') ? "반환됨\n" : "할당되지 않은 sekzio_balio\n");
             } else SMS_Terminal.Idatzi("사용법: free 0..7\n");
         } else if (Komandoa("echo")) {
-            for (int INDIZE = 5; INDIZE < luzera_balio; INDIZE++) SMS_Terminal.문자(입력[INDIZE]);
+            for (int INDIZE = 5; INDIZE < luzera_balio; INDIZE++) SMS_Terminal.문자(Sarrera[INDIZE]);
             SMS_Terminal.문자(10);
         } else if (Komandoa("clear")) SMS_Terminal.ezabatu_sarrera();
         else if (Komandoa("test")) nukleo.시험();
@@ -70,7 +70,7 @@ public final class 명령해석기 {
         앞줄복귀 = balio == 13;
         if (balio == 10 || balio == 13) {
             SMS_Terminal.문자(10);
-            if (Memoria_fitxategi_sistema.편집중) Memoria_fitxategi_sistema.Editatutakoak_lerro(입력, luzera_balio, 줄넘침);
+            if (Memoria_fitxategi_sistema.편집중) Memoria_fitxategi_sistema.Editatutakoak_lerro(Sarrera, luzera_balio, 줄넘침);
             else prozesu_balio_sarrera();
             luzera_balio = 0;
             줄넘침 = false;
@@ -81,8 +81,8 @@ public final class 명령해석기 {
                 SMS_Terminal.직렬바이트(8); SMS_Terminal.직렬바이트(32); SMS_Terminal.직렬바이트(8);
                 SMS_Terminal.화면문자(8);
             }
-        } else if (balio >= 32 && balio < 127 && luzera_balio < 입력.length) {
-            입력[luzera_balio++] = balio;
+        } else if (balio >= 32 && balio < 127 && luzera_balio < Sarrera.length) {
+            Sarrera[luzera_balio++] = balio;
             SMS_Terminal.문자(balio);
         } else if (balio >= 32 && balio < 127) 줄넘침 = true;
     }

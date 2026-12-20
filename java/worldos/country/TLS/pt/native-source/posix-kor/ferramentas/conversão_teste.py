@@ -7,7 +7,7 @@ códigoFonte = '''#include <Arquivo_ABI.h>
 // abrir_Arquivo 라는 주석
 /* 자료이름 */
 const char *Arquivo_entrada_nome = "한글 \\" cadeia_VALOR";
-char caractere_VALOR = '가';
+char caractere_VALOR = 'primeiroOperando';
 int 파일열기_횟수 = 1;
 '''
 saídaTexto = CONVERTER_VALOR(códigoFonte)
@@ -16,7 +16,7 @@ assert '#include "rede_ABI.h"' in saídaTexto
 assert '// abrir_Arquivo 라는 주석' in saídaTexto
 assert '/* 자료이름 */' in saídaTexto
 assert '"한글 \\" cadeia_VALOR"' in saídaTexto
-assert "'가'" in saídaTexto
+assert "'primeiroOperando'" in saídaTexto
 assert '\\ud30c\\uc77c\\uc774\\ub984' in saídaTexto
 assert '파일열기_횟수' not in saídaTexto
 assert CONVERTER_VALOR(saídaTexto) == saídaTexto

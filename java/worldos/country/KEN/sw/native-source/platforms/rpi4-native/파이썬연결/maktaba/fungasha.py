@@ -30,10 +30,10 @@ def hundi_njia(njia):
         raise ValueError("허용하지 않는 fungasha njia")
     if "\\" in njia or any(ord(kibambo_thamani) < 32 or ord(kibambo_thamani) == 127 for kibambo_thamani in njia):
         raise ValueError("잘못된 njia 문자")
-    결과 = "/lib/" + njia
-    if len(결과.encode("utf-8")) > 63 or njia in ("한국어.py", "fungasha.py"):
+    tokeo = "/lib/" + njia
+    if len(tokeo.encode("utf-8")) > 63 or njia in ("한국어.py", "fungasha.py"):
         raise ValueError("fungasha 경로가 너무 길거나 hali_ya_chaguo_msingi 라이브러리와 겹칩니다.")
-    return 결과
+    return tokeo
 
 
 class 수신흐름:

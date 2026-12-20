@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""iarbhír_sonraí raspi4b 부팅, UART 입력, 재실행, framebuffer 픽셀을 검사한다."""
+"""iarbhír_sonraí raspi4b 부팅, UART ionchur, 재실행, framebuffer 픽셀을 검사한다."""
 import hashlib
 import json
 from pathlib import Path
@@ -68,7 +68,7 @@ def Rith_2():
             for ordú_beart, 확인표시 in [(b'c', b'C++ POSIX-KOR PASS')] * 20 + [(b't', b'TASK PASS')] * 3 + [
                     (b'e', b'ELF DEMO PASS')] * 20 + [(b'n', b'EL0 UDP LOOPBACK PASS')] * 12 + [
                     (b'u', b'USER PROTECTION PASS'),
-                    (b'f', '시험.txt'.encode('utf-8')), (b'i', b'Java subset + MicroPython; no full OpenJDK/CPython/Swing.')]:
+                    (b'f', 'Tástálacha.txt'.encode('utf-8')), (b'i', b'Java subset + MicroPython; no full OpenJDK/CPython/Swing.')]:
                 OFFSET_VALUE = len(대화기록)
                 Próiseas.stdin.write(ordú_beart + b'\n')
                 Próiseas.stdin.flush()
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             blaosc('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             líníocht_cosán = 출력결과 / 'java-framebuffer'; líníocht_cosán.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(teilgean_fréamh / 'dist/jkoros-native-korean.jar'), '-d', str(líníocht_cosán), str(teilgean_fréamh / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(teilgean_fréamh / 'dist/jkoros-native-korean.jar'), '-d', str(líníocht_cosán), str(teilgean_fréamh / 'Tástálacha/Java/화면시험.java')])
             uaslódáil_Comhaid('화면시험.class', (líníocht_cosán / '화면시험.class').read_bytes())
-            blaosc('java 화면시험', ['화면 gearrthóg diúltaigh_VALUE', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            blaosc('java 화면시험', ['scáileán gearrthóg diúltaigh_VALUE', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             blaosc('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as cliant:
                 cliant.settimeout(10)

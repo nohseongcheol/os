@@ -24,7 +24,7 @@ def ସୃଷ୍ଟି_ନେଟ୍_ୱାର୍କ୍(ରୁଟ୍_ପଥ, 시�
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ([ଅଭିଲେଖାଗାର_ଉପକରଣ, 'rcs', 새라이브러리] + ଲକ୍ଷସ୍ଥଳ_ଫାଇଲ୍_ଗୁଡିକ)
-        새라이브러리.replace(ଲାଇବ୍ରେରୀ)
+        ନୂଆ_ଲାଇବ୍ରେରୀ=Path(임시경로)/'libnetwork.a'
+        ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ([ଅଭିଲେଖାଗାର_ଉପକରଣ, 'rcs', ନୂଆ_ଲାଇବ୍ରେରୀ] + ଲକ୍ଷସ୍ଥଳ_ଫାଇଲ୍_ଗୁଡିକ)
+        ନୂଆ_ଲାଇବ୍ରେରୀ.replace(ଲାଇବ୍ରେରୀ)
     return ଲାଇବ୍ରେରୀ

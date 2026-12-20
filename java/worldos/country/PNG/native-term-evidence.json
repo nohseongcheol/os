@@ -38,5 +38,362 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "Birua",
+      "파일": "Fail",
+      "도구": "Ol_tul",
+      "취소": "Toromwe_senis",
+      "파일명": "Nem_bilong_fail",
+      "가운데": "namel",
+      "둘": "tupela",
+      "색": "kala",
+      "언어": "tokples",
+      "이름": "nem",
+      "하나": "wanpela",
+      "까닭": "kos",
+      "나라": "kantri",
+      "넷째": "namba_foa",
+      "다섯째": "namba_faiv",
+      "단어": "tok",
+      "둘째": "namba_tu",
+      "뜻": "mining",
+      "셋째": "namba_tri",
+      "속도": "spit",
+      "시간": "taim",
+      "위치": "posisen",
+      "정보": "infomesen",
+      "첫째": "namba_wan",
+      "크기": "sais",
+      "통신": "komunikesen",
+      "환경": "envaironmen",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_tok",
+      "test_언어": "test_tokples"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "namel",
+      "wikt/middle"
+    ],
+    "까닭": [
+      "kos",
+      "wikt-native/Tok Pisin",
+      {
+        "entry_language": "Tok Pisin",
+        "form": "cause",
+        "language": "en",
+        "relation": "derived"
+      }
+    ],
+    "나라": [
+      "kantri",
+      "plm/27872404/tpi-000",
+      {
+        "entry_language_code": "tpi",
+        "form": "country",
+        "language": "en",
+        "relation": "derived"
+      }
+    ],
+    "넷째": [
+      "namba foa",
+      "number-tables/tokpisin.htm"
+    ],
+    "다섯째": [
+      "namba faiv",
+      "number-tables/tokpisin.htm"
+    ],
+    "단어": [
+      "tok",
+      "wikt-native/Tok Pisin",
+      {
+        "entry_language": "Tok Pisin",
+        "form": "talk",
+        "language": "en",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "Ol tul",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "tupela",
+      "wikt/two"
+    ],
+    "둘째": [
+      "namba tu",
+      "number-tables/tokpisin.htm"
+    ],
+    "뜻": [
+      "mining",
+      "wikt-native/Tok Pisin",
+      {
+        "entry_language": "Tok Pisin",
+        "form": "meaning",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "색": [
+      "kala",
+      "wd/Q1075",
+      {
+        "entry_language": "Tok Pisin",
+        "form": "color",
+        "language": "en",
+        "relation": "derived"
+      }
+    ],
+    "셋째": [
+      "namba tri",
+      "number-tables/tokpisin.htm"
+    ],
+    "속도": [
+      "spit",
+      "wikt-native/Tok Pisin",
+      {
+        "entry_language": "Tok Pisin",
+        "form": "speed",
+        "language": "en",
+        "relation": "derived"
+      }
+    ],
+    "시간": [
+      "taim",
+      "plm/27951667/tpi-000",
+      {
+        "entry_language_code": "tpi",
+        "form": "time",
+        "language": "en",
+        "relation": "inherited"
+      }
+    ],
+    "언어": [
+      "tokples",
+      "wd/Q34770"
+    ],
+    "위치": [
+      "posisen",
+      "wikt-native/Tok Pisin",
+      {
+        "entry_language": "Tok Pisin",
+        "form": "position",
+        "language": "en",
+        "relation": "derived"
+      }
+    ],
+    "이름": [
+      "nem",
+      "wikt/name",
+      {
+        "entry_language": "Tok Pisin",
+        "form": "name",
+        "language": "en",
+        "relation": "derived"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정보": [
+      "infomesen",
+      "wikt-native/Tok Pisin",
+      {
+        "entry_language": "Tok Pisin",
+        "form": "information",
+        "language": "en",
+        "relation": "derived"
+      }
+    ],
+    "첫째": [
+      "namba wan",
+      "number-tables/tokpisin.htm"
+    ],
+    "크기": [
+      "sais",
+      "wikt-native/Tok Pisin",
+      {
+        "entry_language": "Tok Pisin",
+        "form": "size",
+        "language": "en",
+        "relation": "derived"
+      }
+    ],
+    "통신": [
+      "komunikesen",
+      "wikt-native/Tok Pisin",
+      {
+        "entry_language": "Tok Pisin",
+        "form": "communication",
+        "language": "en",
+        "relation": "derived"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "wanpela",
+      "wikt/one"
+    ],
+    "환경": [
+      "envaironmen",
+      "wikt-native/Tok Pisin",
+      {
+        "entry_language": "Tok Pisin",
+        "form": "environment",
+        "language": "en",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "wikt-native/Tok Pisin/kos": {
+      "url": "https://en.wiktionary.org/wiki/kos#Tok_Pisin",
+      "language": "tpi"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "number-tables/tokpisin.htm": {
+      "language": "Tok Pisin",
+      "sha256": "e6e8f0ad85df7c3614965529f1f0d880baac93acf438aa49ac66194da528fa21",
+      "url": "https://www.omniglot.com/language/numbers/tokpisin.htm"
+    },
+    "wikt-native/Tok Pisin/tok": {
+      "url": "https://en.wiktionary.org/wiki/tok#Tok_Pisin",
+      "language": "tpi"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Tok Pisin/mining": {
+      "url": "https://en.wiktionary.org/wiki/mining#Tok_Pisin",
+      "language": "tpi"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt-native/Tok Pisin/spit": {
+      "url": "https://en.wiktionary.org/wiki/spit#Tok_Pisin",
+      "language": "tpi"
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "wikt-native/Tok Pisin/posisen": {
+      "url": "https://en.wiktionary.org/wiki/posisen#Tok_Pisin",
+      "language": "tpi"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Tok Pisin/infomesen": {
+      "url": "https://en.wiktionary.org/wiki/infomesen#Tok_Pisin",
+      "language": "tpi"
+    },
+    "wikt-native/Tok Pisin/sais": {
+      "url": "https://en.wiktionary.org/wiki/sais#Tok_Pisin",
+      "language": "tpi"
+    },
+    "wikt-native/Tok Pisin/komunikesen": {
+      "url": "https://en.wiktionary.org/wiki/komunikesen#Tok_Pisin",
+      "language": "tpi"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt-native/Tok Pisin/envaironmen": {
+      "url": "https://en.wiktionary.org/wiki/envaironmen#Tok_Pisin",
+      "language": "tpi"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_tok",
+      "subject_role": "단어",
+      "attestation": [
+        "tok",
+        "wikt-native/Tok Pisin",
+        {
+          "entry_language": "Tok Pisin",
+          "form": "talk",
+          "language": "en",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Tok Pisin/tok": {
+          "url": "https://en.wiktionary.org/wiki/tok#Tok_Pisin",
+          "language": "tpi"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_tokples",
+      "subject_role": "언어",
+      "attestation": [
+        "tokples",
+        "wd/Q34770"
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        }
+      }
+    }
   }
 }

@@ -30,7 +30,7 @@ def Zaženi():
     if območje_VALUE not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         razčlenjevalnik.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(argument_ARRAY.arguments) > 7 or any(len(niz_podatki.encode('utf-8')) > 255 or '\n' in niz_podatki or '\r' in niz_podatki for niz_podatki in argument_ARRAY.arguments):
-        razčlenjevalnik.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        razčlenjevalnik.error('인수는 Maximum 7개, 각각 UTF-8 255바이트 이하입니다.')
     Možnosti = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if argument_ARRAY.vnc: Možnosti += ['-vnc', argument_ARRAY.vnc]
     Opravilo = subprocess.Popen(Ukaz() + Možnosti, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -64,7 +64,7 @@ def Zaženi():
         Datoteka_Seznam = [(element_COUNT, cilj_podatki) for element_COUNT, cilj_podatki in Datoteka_Seznam if element_COUNT != Ime] + [(Ime, podatki)]
         for Upload_ime, Upload_podatki in Datoteka_Seznam:
             if len(Upload_podatki) > 16384 or len(Upload_ime.encode('utf-8')) > 63 or '\n' in Upload_ime or '\r' in Upload_ime:
-                raise ValueError('dodati_vnos 파일의 Ime/Velikost 제한 초과: ' + Upload_ime)
+                raise ValueError('dodati_vnos 파일의 Ime/Velikost Meja 초과: ' + Upload_ime)
             poslati('load ' + shlex.quote(Upload_ime), b'hex> ')
             for 순번 in range(0, len(Upload_podatki), 64): poslati(Upload_podatki[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in poslati('.'): raise RuntimeError('upload failed: ' + Upload_ime)

@@ -5,7 +5,7 @@ import java.nio.file.*;
 import java.security.MessageDigest;
 import java.util.*;
 
-/** 독립 국가판의 의존성 검사·복원·tafde_yuɓɓo·실행을 맡는 njaatigi Java 도구. */
+/** 독립 국가판의 의존성 검사·복원·tafde_yuɓɓo·실행을 맡는 njaatigi Java Kuuruɗum. */
 public final class 국가실행기 {
     static final class 자료해석기 {
         final String sewnde; int 위치;
@@ -33,15 +33,15 @@ public final class 국가실행기 {
             if (alkulal_njaru == '"') {
                 StringBuilder 결과 = new StringBuilder();
                 while (true) {
-                    char 다음 = sewnde.charAt(위치++); if (다음 == '"') return 결과.toString();
-                    if (다음 == '\\') {
-                        다음 = sewnde.charAt(위치++);
-                        if (다음 == 'u') { 결과.append((char)Integer.parseInt(sewnde.substring(위치, 위치 + 4),16)); 위치 += 4; continue; }
-                        if (다음 == 'n') 다음 = '\n'; else if (다음 == 'r') 다음 = '\r'; else if (다음 == 't') 다음 = '\t';
-                        else if (다음 == 'b') 다음 = '\b'; else if (다음 == 'f') 다음 = '\f';
-                        else if (다음 != '"' && 다음 != '\\' && 다음 != '/') throw new IllegalArgumentException("문자 이스케이프 juumre");
+                    char Yeeso = sewnde.charAt(위치++); if (Yeeso == '"') return 결과.toString();
+                    if (Yeeso == '\\') {
+                        Yeeso = sewnde.charAt(위치++);
+                        if (Yeeso == 'u') { 결과.append((char)Integer.parseInt(sewnde.substring(위치, 위치 + 4),16)); 위치 += 4; continue; }
+                        if (Yeeso == 'n') Yeeso = '\n'; else if (Yeeso == 'r') Yeeso = '\r'; else if (Yeeso == 't') Yeeso = '\t';
+                        else if (Yeeso == 'b') Yeeso = '\b'; else if (Yeeso == 'f') Yeeso = '\f';
+                        else if (Yeeso != '"' && Yeeso != '\\' && Yeeso != '/') throw new IllegalArgumentException("문자 이스케이프 juumre");
                     }
-                    결과.append(다음);
+                    결과.append(Yeeso);
                 }
             }
             int huutoraade = 위치 - 1;
@@ -81,10 +81,10 @@ public final class 국가실행기 {
         int ngonka_njaru = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",ƴeewtirde_njaru.toString(),"-C",tiindaare_njaru.toString()).inheritIO().start().waitFor();
         if (ngonka_njaru != 0) throw new IOException("의존성 ƴeewtirde_njaru 해제 ella_njaru");
     }
-    static void 호출(Path 작업경로, Path 도구, List<String> 인수, Map<String,String> 환경) throws Exception {
-        List<String> ginol = new ArrayList<>(Arrays.asList("python3", 도구.toString())); ginol.addAll(인수);
+    static void 호출(Path 작업경로, Path Kuuruɗum, List<String> 인수, Map<String,String> 환경) throws Exception {
+        List<String> ginol = new ArrayList<>(Arrays.asList("python3", Kuuruɗum.toString())); ginol.addAll(인수);
         ProcessBuilder 실행 = new ProcessBuilder(ginol).directory(작업경로.toFile()).inheritIO(); 실행.environment().putAll(환경);
-        int ngonka_njaru = 실행.start().waitFor(); if (ngonka_njaru != 0) throw new IOException("도구 ella_njaru: " + 도구 + " (" + ngonka_njaru + ")");
+        int ngonka_njaru = 실행.start().waitFor(); if (ngonka_njaru != 0) throw new IOException("Kuuruɗum ella_njaru: " + Kuuruɗum + " (" + ngonka_njaru + ")");
     }
     @SuppressWarnings("unchecked")
     public static void main(String[] 인수) throws Exception {
@@ -92,15 +92,15 @@ public final class 국가실행기 {
         String gollal = 인수[0];
         if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(gollal)) throw new IllegalArgumentException("알 수 없는 gollal");
         Path 기준 = Paths.get(System.getProperty("worldos.edition.root")).toAbsolutePath().normalize();
-        Map<String,Object> 설정 = (Map<String,Object>)new 자료해석기(Files.readString(기준.resolve("native.json"),StandardCharsets.UTF_8)).읽기();
-        Path sewnde_lekki = 내부경로(기준,(String)설정.get("source")), aaluude_njaru = 내부경로(sewnde_lekki,(String)설정.get("native"));
-        List<String> 소유파일들 = (List<String>)(List<?>)설정.get("owned_files");
+        Map<String,Object> Dartinde = (Map<String,Object>)new 자료해석기(Files.readString(기준.resolve("native.json"),StandardCharsets.UTF_8)).읽기();
+        Path sewnde_lekki = 내부경로(기준,(String)Dartinde.get("source")), aaluude_njaru = 내부경로(sewnde_lekki,(String)Dartinde.get("native"));
+        List<String> 소유파일들 = (List<String>)(List<?>)Dartinde.get("owned_files");
         for (String innde : 소유파일들) if (!Files.isRegularFile(내부경로(sewnde_lekki,innde))) throw new IOException("sewnde_lekki 없음: " + innde);
-        if (gollal.equals("check")) { System.out.println(설정.get("country") + " " + 설정.get("language") + " 독립 sewnde_lekki ƴeewtaade 완료"); return; }
-        String 자원상대 = (String)설정.getOrDefault("resource_root", ".");
+        if (gollal.equals("check")) { System.out.println(Dartinde.get("country") + " " + Dartinde.get("language") + " 독립 sewnde_lekki ƴeewtaade 완료"); return; }
+        String 자원상대 = (String)Dartinde.getOrDefault("resource_root", ".");
         if (!자원상대.equals(".") && !자원상대.equals("..")) throw new IllegalArgumentException("의존성 기준 laawol juumre");
         Path wallitorde_njaru = 기준.resolve(자원상대).normalize(); Path ƴeewtirde_njaru = wallitorde_njaru.resolve("native-vendor.tar.gz");
-        String 기대해시 = (String)설정.get("vendor_sha256");
+        String 기대해시 = (String)Dartinde.get("vendor_sha256");
         if (!해시(ƴeewtirde_njaru).equals(기대해시)) throw new IOException("의존성 SHA-256 불일치");
         Path 표식 = sewnde_lekki.resolve(".vendor-sha256");
         if (!Files.isRegularFile(표식) || !Files.readString(표식).trim().equals(기대해시)) { 풀기(ƴeewtirde_njaru, sewnde_lekki); Files.writeString(표식,기대해시 + "\n"); }
@@ -115,7 +115,7 @@ public final class 국가실행기 {
         환경.put("IP_CONFIG", ipConfig.toString());
         if (Arrays.asList("run","desktop","test-system").contains(gollal) && !환경.containsKey("QEMU_AARCH64")) {
             Path 실행기 = wallitorde_njaru.resolve("host/qemu"), 실행기표식 = wallitorde_njaru.resolve("host/.qemu-sha256");
-            String 실행기해시 = (String)설정.get("qemu_sha256");
+            String 실행기해시 = (String)Dartinde.get("qemu_sha256");
             if (!Files.isRegularFile(실행기) || !Files.isRegularFile(실행기표식) || !Files.readString(실행기표식).trim().equals(실행기해시)) {
                 Path 실행기압축 = wallitorde_njaru.resolve("qemu-host.tar.gz"); if (!해시(실행기압축).equals(실행기해시)) throw new IOException("QEMU SHA-256 불일치");
                 풀기(실행기압축,wallitorde_njaru.resolve("host")); Files.writeString(실행기표식,실행기해시 + "\n");
@@ -127,17 +127,17 @@ public final class 국가실행기 {
         계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
         String 소스해시 = 해시글(계산.digest()); Path 빌드표식 = aaluude_njaru.resolve("build/worldos-source.sha256");
         if (gollal.equals("build") || !Files.isRegularFile(빌드표식) || !Files.readString(빌드표식).trim().equals(소스해시)) {
-            호출(aaluude_njaru,내부경로(aaluude_njaru,(String)설정.get("builder")),Collections.emptyList(),환경);
+            호출(aaluude_njaru,내부경로(aaluude_njaru,(String)Dartinde.get("builder")),Collections.emptyList(),환경);
             Files.writeString(빌드표식,소스해시 + "\n");
         }
         List<String> 추가인수 = new ArrayList<>(Arrays.asList(인수).subList(1,인수.length));
         if (gollal.equals("run") || gollal.equals("desktop")) {
             if (gollal.equals("desktop")) 추가인수.add(0,"--desktop");
-            호출(aaluude_njaru,내부경로(aaluude_njaru,(String)설정.get("runner")),추가인수,환경);
-        } else if (gollal.equals("image")) 호출(aaluude_njaru,내부경로(aaluude_njaru,(String)설정.get("image_builder")),추가인수,환경);
+            호출(aaluude_njaru,내부경로(aaluude_njaru,(String)Dartinde.get("runner")),추가인수,환경);
+        } else if (gollal.equals("image")) 호출(aaluude_njaru,내부경로(aaluude_njaru,(String)Dartinde.get("image_builder")),추가인수,환경);
         else if (gollal.equals("test-system")) {
             추가인수.add(0,기준.toString()); 추가인수.add(0,"--edition");
-            호출(aaluude_njaru,내부경로(aaluude_njaru,(String)설정.get("system_tester")),추가인수,환경);
+            호출(aaluude_njaru,내부경로(aaluude_njaru,(String)Dartinde.get("system_tester")),추가인수,환경);
         }
     }
 }

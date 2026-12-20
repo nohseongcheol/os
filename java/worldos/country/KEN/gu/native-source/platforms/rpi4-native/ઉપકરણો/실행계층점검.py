@@ -27,7 +27,7 @@ def ચલાવો_2():
         '권한점검': '''public class 권한점검 {
  public static void main(String[] દલીલો) {
   System.out.println("EL0_PROBE_READY");
-  int 수 = 0; while (true) { 수++; }
+  int નંબર = 0; while (true) { નંબર++; }
  }
 }''',
         'નેટવર્ક_તપાસો': '''import java.net.*;
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(લૉગ_પંક્તિ)
                 મોકલો('java 창예제\n'.encode())
-                받기('GUI 예제 તૈયાર_કરો: 창예제\r\n'.encode(), 처음)
+                받기('GUI ઉદાહરણો તૈયાર_કરો: 창예제\r\n'.encode(), 처음)
                 처음 = len(લૉગ_પંક્તિ)
                 મોકલો(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

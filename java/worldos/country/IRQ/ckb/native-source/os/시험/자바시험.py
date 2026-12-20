@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 جێبەجێکردن_فەرمان, شکستهێنان_نرخ/ژێدەر_نرخ 경계 시험."""
+"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 جێبەجێکردن_فەرمان, شکستهێنان_نرخ/ژێدەر_نرخ سِنور 시험."""
 import argparse
 import hashlib
 import json
@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from 사용자통신시험 import مەجازی_مەکینه, 위치
+from 사용자통신시험 import مەجازی_مەکینه, شوێن
 
 
 def بژار_نرخ(مەکینه, ناو, ناوەرۆک_نرخ, Store_نرخ=True):
@@ -24,13 +24,13 @@ def بژار_نرخ(مەکینه, ناو, ناوەرۆک_نرخ, Store_نرخ=Tr
         مەکینه.چاوەڕوان_کردن_دۆخ('...> ', ڕادان)
     ڕادان = len(مەکینه.تۆمار_ڕزن)
     مەکینه.직렬.sendall(b'.save\n' if Store_نرخ else b'.cancel\n')
-    결과 = مەکینه.چاوەڕوان_کردن_دۆخ('jkoros> ', ڕادان)
-    assert ('Saved:' if Store_نرخ else 'Cancelled; original preserved') in 결과, 결과
+    ئەنجام = مەکینه.چاوەڕوان_کردن_دۆخ('jkoros> ', ڕادان)
+    assert ('Saved:' if Store_نرخ else 'Cancelled; original preserved') in ئەنجام, ئەنجام
 
 
 def فایل_ناونیشان():
-    결과 = subprocess.check_output(['nm', '-n', str(위치 / 'build/kernel.elf')], universal_newlines=True)
-    for دێڕ in 결과.splitlines():
+    ئەنجام = subprocess.check_output(['nm', '-n', str(شوێن / 'build/kernel.elf')], universal_newlines=True)
+    for دێڕ in ئەنجام.splitlines():
         if دێڕ.endswith(' ram_files'):
             return int(دێڕ.split()[0], 16)
     raise AssertionError('ram_files symbol missing')
@@ -49,8 +49,8 @@ def 게스트파일(مەکینه, کەلێن_بۆ_نووسین_یان_رەمز_�
 
 
 def 실행시험(종류):
-    مەکینه = مەجازی_مەکینه(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, تۆڕ_نرخ=False)
-    결과 = {}
+    مەکینه = مەجازی_مەکینه(شوێن / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, تۆڕ_نرخ=False)
+    ئەنجام = {}
     try:
         مەکینه.فەرمان('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
         مەکینه.فەرمان('java -version', ['class 45..52 subset; not OpenJDK', 'Exit: 0'])
@@ -98,8 +98,8 @@ def 실행시험(종류):
         مەکینه.فەرمان('javac Calc.java', ['Compiled: Calc.class', 'Exit: 0'])
         기대 = ['720', '21', '0', 'true', 'false', 'true', '-2147483648', 'guest', '5', '2',
                 'sum=21', '12xfalse', 'logic=true', 'b', 'letter=b', '20']
-        출력 = مەکینه.فەرمان('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
-        결과['guest_output'] = 출력
+        دەرخستە = مەکینه.فەرمان('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
+        ئەنجام['guest_output'] = دەرخستە
         تێنووسین_لیست = مەکینه.فەرمان('ls', ['Calc.class'])
         گۆڕینی_ئەندازە = int(re.search(r'Calc\.class\s+(\d+) bytes', تێنووسین_لیست).group(1))
         with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as ڕێبەرنامە_نرخ:
@@ -107,8 +107,8 @@ def 실행시험(종류):
             دەیتا = 게스트파일(مەکینه, 3, گۆڕینی_ئەندازە, گوزەر)
             ڕاستەکی_دەیتا = subprocess.check_output(['java', '-Xverify:all', '-cp', ڕێبەرنامە_نرخ, 'Calc', '6', 'guest'], universal_newlines=True)
             assert ڕاستەکی_دەیتا.splitlines() == 기대, ڕاستەکی_دەیتا
-            결과['class_sha256'] = hashlib.sha256(دەیتا).hexdigest()
-            결과['openjdk_output'] = ڕاستەکی_دەیتا
+            ئەنجام['class_sha256'] = hashlib.sha256(دەیتا).hexdigest()
+            ئەنجام['openjdk_output'] = ڕاستەکی_دەیتا
         # 실패한 بژار_نرخ/컴파일은 기존 class를 보존한다.
         بژار_نرخ(مەکینه, 'Calc.java', 'not Java at all', Store_نرخ=False)
         مەکینه.فەرمان('javac Calc.java', ['Compiled:', 'Exit: 0'])
@@ -127,7 +127,7 @@ def 실행시험(종류):
             مەکینه.فەرمان('javac Calc.java', ['javac error:', 'Exit: 1'])
             مەکینه.فەرمان('java Calc 6 guest', ['\r\n720\r\n', 'Exit: 0'])
         # دووبارەکردنەوە_نرخ 실행은 بەکارهێنەر 힙/프레임을 매번 초기화한다.
-        for 수 in range(12):
+        for زمارە in range(12):
             مەکینه.فەرمان('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         مەکینه.فەرمان('java Calc nope guest', ['NumberFormatException', 'Exit: 1'])
         مەکینه.فەرمان('java Calc 6', ['ArrayIndexOutOfBoundsException', 'Exit: 1'])
@@ -151,14 +151,14 @@ def 실행시험(종류):
         مەکینه.فەرمان('.save', ['Too much input; original preserved'])
         مەکینه.فەرمان('javac Hello.java', ['Compiled:', 'Exit: 0'])
         بژار_نرخ(مەکینه, 'Full.java', 'public class Full { public static void main(String[] args) {} }')
-        for 수 in range(3):
-            بژار_نرخ(مەکینه, 'f' + str(수), 'occupied')
+        for زمارە in range(3):
+            بژار_نرخ(مەکینه, 'f' + str(زمارە), 'occupied')
         مەکینه.فەرمان('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
         مەکینه.فەرمان('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in مەکینه.تۆمار_ڕزن.decode('utf-8', 'replace')
-        결과['serial'] = مەکینه.تۆمار_ڕزن.decode('utf-8', 'replace')
+        ئەنجام['serial'] = مەکینه.تۆمار_ڕزن.decode('utf-8', 'replace')
         print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
-        return 결과
+        return ئەنجام
     finally:
         مەکینه.داخستن()
 
@@ -177,12 +177,12 @@ def 주코드(دەیتا):
         위치값 += 4
         return نرخ
     문자들 = {}
-    for 수 in range(1, 짧()):
+    for زمارە in range(1, 짧()):
         종류 = دەیتا[위치값]
         위치값 += 1
         if 종류 == 1:
             درێژی_نرخ = 짧()
-            문자들[수] = دەیتا[위치값:위치값 + درێژی_نرخ]
+            문자들[زمارە] = دەیتا[위치값:위치값 + درێژی_نرخ]
             위치값 += درێژی_نرخ
         elif 종류 in (7, 8): 위치값 += 2
         elif 종류 in (3, 9, 10, 12): 위치값 += 4
@@ -191,11 +191,11 @@ def 주코드(دەیتا):
     개수 = 짧()
     위치값 += 개수 * 2
     assert 짧() == 0
-    for 수 in range(짧()):
+    for زمارە in range(짧()):
         짧()
         ناو = 짧()
         짧()
-        for 수 in range(짧()):
+        for زمارە in range(짧()):
             تایبەتمەندی_نرخ = 짧()
             گۆڕینی_ئەندازە = 정()
             if 문자들[ناو] == b'main' and 문자들[تایبەتمەندی_نرخ] == b'Code':
@@ -236,11 +236,11 @@ def 적재시험():
             گوزەر = ڕێبەرنامە_نرخ / (ناو + '.class'); گوزەر.write_bytes(دەیتا)
             تێنووسین_نرخ.append(ناو + '.class=' + str(گوزەر))
         گروپ_نرخ = ڕێبەرنامە_نرخ / 'build/java-files.bin'
-        subprocess.run([sys.executable, str(위치 / 'ئامرازەکان/자바파일묶기.py'), '-o', str(گروپ_نرخ)] + تێنووسین_نرخ, check=True)
-        subprocess.run(['as', '--32', '-o', str(ڕێبەرنامە_نرخ / 'user.o'), str(위치 / '부팅/بەکارهێنەر.s')], cwd=str(ڕێبەرنامە_نرخ), check=True)
+        subprocess.run([sys.executable, str(شوێن / 'ئامرازەکان/자바파일묶기.py'), '-o', str(گروپ_نرخ)] + تێنووسین_نرخ, check=True)
+        subprocess.run(['as', '--32', '-o', str(ڕێبەرنامە_نرخ / 'user.o'), str(شوێن / '부팅/بەکارهێنەر.s')], cwd=str(ڕێبەرنامە_نرخ), check=True)
         کوورەک_نرخ = ڕێبەرنامە_نرخ / 'kernel.elf'
-        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/لینك_ڕیزبەست.ld'), '-o', str(کوورەک_نرخ),
-                        str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(ڕێبەرنامە_نرخ / 'user.o'), str(위치 / 'build/apps.o')], check=True)
+        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(شوێن / '부팅/لینك_ڕیزبەست.ld'), '-o', str(کوورەک_نرخ),
+                        str(شوێن / 'build/boot.o'), str(شوێن / 'build/java.o'), str(ڕێبەرنامە_نرخ / 'user.o'), str(شوێن / 'build/apps.o')], check=True)
         مەکینه = مەجازی_مەکینه(کوورەک_نرخ, تۆڕ_نرخ=False)
         try:
             مەکینه.فەرمان('java Imported guest', ['from OpenJDK: 12', '\r\nu\r\n', '한글', 'Exit: 0'])
@@ -259,6 +259,6 @@ if __name__ == '__main__':
     해석 = argparse.ArgumentParser()
     해석.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
     인수 = 해석.parse_args()
-    결과 = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
-    결과['import'] = 적재시험()
-    (위치 / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')
+    ئەنجام = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
+    ئەنجام['import'] = 적재시험()
+    (شوێن / 'build/자바시험.json').write_text(json.dumps(ئەنجام, ensure_ascii=False, indent=2) + '\n')

@@ -76,7 +76,7 @@ def 시작():
     for atiq in ('cloud_illumiuqatigiit', '전문통신', '전문전송규약', '통신주소', '인터넷통신주소', '통신종단점만들기', '자료전문보내기'):
         if re.search(r'^#define\s+'+atiq+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 aulattijjutialaaq_atuutilik 사용: '+atiq)
     자바파일수 = 0
-    for 뿌리 in ('pivviujuq', 'atuqtuq/자바', '한국어자바'):
+    for 뿌리 in ('pivviujuq', 'atuqtuq/Java', '한국어자바'):
         for aqqut in (기준/뿌리).rglob('*.java'):
             자바파일수 += 1
             pivviujuq = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', aqqut.read_text())

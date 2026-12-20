@@ -31,7 +31,7 @@ def staðfesta_slóð(Heiti, uppsetning_slóð=True):
     if '\\' in Heiti or any(ord(stafur_VALUE) < 32 or ord(stafur_VALUE) == 127 for stafur_VALUE in Heiti):
         raise ValueError('잘못된 búnt SLÓÐ 문자')
     if uppsetning_slóð and (len(('/lib/' + Heiti).encode()) > 63 or Heiti in ('Íslenska.py', 'búnt.py')):
-        raise ValueError('búnt SLÓÐ 제한 또는 sjálfgildi safn 충돌: ' + Heiti)
+        raise ValueError('búnt SLÓÐ Takmörk 또는 sjálfgildi safn 충돌: ' + Heiti)
     return Heiti
 
 
@@ -43,7 +43,7 @@ def 압축풀기(skrá_færsla_heiti, gögn, Heiti, útgáfa_VALUE):
         if SLÓÐ in 파일들:
             raise ValueError('중복 búnt SLÓÐ: ' + SLÓÐ)
         if len(Efni_VALUE) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + SLÓÐ)
+            raise ValueError('파일당 16 KiB Takmörk 초과: ' + SLÓÐ)
         Efni_VALUE.decode('utf-8')
         파일들[SLÓÐ] = Efni_VALUE
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def 압축풀기(skrá_færsla_heiti, gögn, Heiti, útgáfa_VALUE):
         with zipfile.ZipFile(io.BytesIO(gögn)) as búnt:
             항목들 = búnt.infolist()
             if len(항목들) > 256 or sum(færsla_VALUE.file_size for færsla_VALUE in 항목들) > 1048576:
-                raise ValueError('Safn_VALUE losa_geymsla Stærð 제한 초과')
+                raise ValueError('Safn_VALUE losa_geymsla Stærð Takmörk 초과')
             mál_Listi = [færsla_VALUE for færsla_VALUE in 항목들 if færsla_VALUE.filename.endswith('.dist-info/WHEEL')]
             if len(mál_Listi) != 1:
                 raise ValueError('wheel samningsvirði 명세가 필요합니다.')
@@ -83,7 +83,7 @@ def 압축풀기(skrá_færsla_heiti, gögn, Heiti, útgáfa_VALUE):
                 færsla_COUNT += 1
                 samtala_breyta_stærð += færsla_VALUE.size
                 if færsla_COUNT > 256 or samtala_breyta_stærð > 1048576:
-                    raise ValueError('Safn_VALUE losa_geymsla Stærð 제한 초과')
+                    raise ValueError('Safn_VALUE losa_geymsla Stærð Takmörk 초과')
                 staðfesta_slóð(færsla_VALUE.name, False)
                 부분들 = færsla_VALUE.name.split('/')
                 뿌리들.add(부분들[0])
@@ -121,7 +121,7 @@ def 웹읽기(slóð, 한도):
             raise ValueError('예상하지 않은 dreifing_VALUE slóð færa_VALUE')
         gögn = svara.read(한도 + 1)
     if len(gögn) > 한도:
-        raise ValueError('dreifing_VALUE Skrá Stærð 제한 초과')
+        raise ValueError('dreifing_VALUE Skrá Stærð Takmörk 초과')
     return gögn
 
 
@@ -158,12 +158,12 @@ class búnt_gagnageymsla:
             msinfo32_exe = json.loads(웹읽기(slóð, 4194304).decode())
             if msinfo32_exe['info'].get('requires_dist'):
                 raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다.')
-            후보 = [færsla_VALUE for færsla_VALUE in msinfo32_exe['urls'] if not færsla_VALUE.get('yanked') and færsla_VALUE['filename'].endswith('-none-any.whl')]
-            if not 후보 and Heiti.startswith('micropython-'):
-                후보 = [færsla_VALUE for færsla_VALUE in msinfo32_exe['urls'] if not færsla_VALUE.get('yanked') and færsla_VALUE['filename'].endswith('.tar.gz')]
-            if not 후보:
+            frambjóðandi = [færsla_VALUE for færsla_VALUE in msinfo32_exe['urls'] if not færsla_VALUE.get('yanked') and færsla_VALUE['filename'].endswith('-none-any.whl')]
+            if not frambjóðandi and Heiti.startswith('micropython-'):
+                frambjóðandi = [færsla_VALUE for færsla_VALUE in msinfo32_exe['urls'] if not færsla_VALUE.get('yanked') and færsla_VALUE['filename'].endswith('.tar.gz')]
+            if not frambjóðandi:
                 raise ValueError('지원되는 순수 Python dreifing_VALUE 파일이 없습니다.')
-            val_VALUE = 후보[0]
+            val_VALUE = frambjóðandi[0]
             gögn = 웹읽기(val_VALUE['url'], 4194304)
             if hashlib.sha256(gögn).hexdigest() != val_VALUE['digests']['sha256']:
                 raise ValueError('PyPI dreifing_VALUE Skrá SHA-256 불일치')

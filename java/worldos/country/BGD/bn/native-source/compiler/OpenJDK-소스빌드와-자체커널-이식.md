@@ -17,13 +17,13 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 OpenJDK는 Java নথির_নাম 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI সংযোগ_স্থাপনা,
 শ্রেণী_মান 라이브러리의 C/C++ 구현, অ্যাপ_অ্যাপ_লঞ্চার, মডিউল_মান গঠন_ছবি 및 সৃষ্টি_করুন 도구를 함께 빌드한다.
 따라서 নিজ AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
-공식 절차는 [OpenJDK গঠন_সিস্টেম 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
+공식 절차는 [OpenJDK গঠন_সিস্টেম নথিপত্র](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
 
 ## উত্স_ট্রী গঠন_সিস্টেম আদেশ
 
 호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ 컴파일러·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux লাইব্রেরি 빌드에는 X11·হরফ_মান 등의
-개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
+বিকাশ 헤더를 준비한다. Swing/AWT의 Linux লাইব্রেরি 빌드에는 X11·হরফ_মান 등의
+বিকাশ 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
 cd /home/user/jkoros
@@ -40,7 +40,7 @@ python3 compiler/컴파일러.py --target openjdk-build \
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI লাইব্রেরি
-- `jkoros-openjdk-build.json`: স্টেজ_মান·আদেশ·উত্স_ট্রী 식별 হ্যাশ_ফাইল·성공/বিফলতা_মান·ABI 검사
+- `jkoros-openjdk-build.json`: স্টেজ_মান·আদেশ·উত্স_ট্রী 식별 হ্যাশ_ফাইল·কামিয়াবি/বিফলতা_মান·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 লগ_মান
 
 실패하면 প্রস্থান_অ্যাপ 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -74,7 +74,7 @@ python3 compiler/컴파일러.py --target openjdk-build \
 
 이 소스로 `make images`를 완료하고, 생성한 **OpenJDK 25.0.4-internal / Linux x86_64 musl**의
 java·javac কার্যকর_করুন_আদেশ 시험을 통과했다. 기존 컴파일러 회귀 시험과 새 গঠন_সিস্টেম পথ_2 시험도
-총 **25개 পাস_মান**했다. 공식 배포 바이너리나 Java SE 호환 인증을 받은 배포판은 아니다.
+총 **25개 পাস_মান**했다. 공식 বিতরণ 바이너리나 Java SE 호환 인증을 받은 배포판은 아니다.
 [통합 বৈধ_করুন লগ_সারি](build/openjdk-port/verification.json)은 গঠন_সিস্টেম 산출물과 কার্যকর_করুন_আদেশ 시험의
 java·libjvm 해시가 일치하는지도 확인한 결과다.
 
@@ -82,7 +82,7 @@ java·libjvm 해시가 일치하는지도 확인한 결과다.
 [কার্যকর_করুন_আদেশ 시험](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 কার্যকর_করুন_আদেশ 시험은 새로 빌드한 java/javac로 한글 উত্স_ট্রী, long/double, UTF-8 নথির_নাম,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 প্রকৃত_ডাটা JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 প্রকৃত_ডাটা JFrame পর্দা 시험을 뜻하지 않는다.
 Linux에서 한 시험이 নিজ কারনেল_মান 시험으로 바뀌는 것은 아니다.
 
 ```sh
@@ -91,7 +91,7 @@ python3 compiler/test_openjdk_image.py \
 ```
 
 현재 별도 환경에서 만든 JDK는 **Linux x86_64 musl용**이다. 일반 glibc 호스트에서
-경로만 지정해 실행할 수 없으며, 준비한 musl 환경 또는 일치하는 Linux 환경이 필요하다.
+경로만 지정해 실행할 수 없으며, 준비한 musl পরিবেশ 또는 일치하는 Linux 환경이 필요하다.
 Raspberry Pi용 ARM64 산출물이라고 표시하지 않는다.
 
 준비된 이 작업 공간에서는 পরবর্তী_দফা 단축 명령으로 같은 musl 환경을 사용한다.
@@ -164,7 +164,7 @@ OpenJDK의 네이티브 VM도 অপারেটিং_সিস্টেম ABI
    표준 নথির_নাম/ঘড়ি 인터페이스, ত্রুটি সূচি·C 런타임·লক্ষ্য sysroot를 구현한다.
 2. **প্রকৃত_ডাটা 네이티브 스레드와 সমলয়_করা**: pthread에 대응하는 스케줄링·TLS·뮤텍스·শর্ত 변수,
    원자 অপারেশন_মান·মেমরি_ডাটা ক্রম_মান·중단/깨우기, 신호/ব্যতিক্রম 문맥과 가드 페이지를 제공한다.
-   현재 vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
+   현재 vi/Swing의 ইনপুট 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 লাইব্রেরি·TLS 또는 이식에 맞는 স্থির_মান সংযোগ_স্থাপনা,
    JVM 네이티브 প্রতীক 해결, 영속 নথির_নাম 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
 4. **HotSpot OS হার্ডওয়্যার_পোর্ট**: গঠন_সিস্টেম 시스템과 `src/hotspot/os`, `os_cpu`에 নিজ OS/AArch64 경계를
@@ -172,14 +172,14 @@ OpenJDK의 네이티브 VM도 অপারেটিং_সিস্টেম ABI
    첫 কার্যকর_করুন_আদেশ 목표는 `java -Xint -version`과 작은 HelloWorld다.
 5. **শ্রেণী_মান লাইব্রেরি·javac**: java.base의 JNI/নথির_নাম/네트워크/프로세스 연결과 মডিউল_মান 적재를
    구현한 ফিরে_যান_মান নিজ কারনেল_মান 안에서 `javac Hello.java`, `java Hello`를 확인한다.
-6. **GUI와 외부 네트워크**: AWT/Java2D의 উইন্ডো·입력·হরফ_মান 백엔드와 প্রকৃত_ডাটা NIC/TCP/IP를
+6. **GUI와 외부 네트워크**: AWT/Java2D의 উইন্ডো·ইনপুট·হরফ_মান 백엔드와 প্রকৃত_ডাটা NIC/TCP/IP를
    이식한다. 현재 নিজ Swing 부분집합이나 루프백 API가 OpenJDK의 구현을 대신하지 않는다.
 7. **বৈধ_করুন**: 단계별 OS ABI 시험, OpenJDK jtreg 시험, GUI/한글/네트워크 부하 시험,
    প্রকৃত_ডাটা Pi4 검증을 수행한다. 일부 시험 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.
 
 근거가 되는 OpenJDK কোড_মান:
 [POSIX মেমরি_ডাটা·OS 구현](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/posix/os_posix.cpp),
-[Linux AArch64 OS 경계](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
+[Linux AArch64 OS সীমানা](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
 [Linux 스레드·신호·মেমরি_ডাটা প্রসেসর_মান_ভুক্তি](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/linux/os_linux.cpp).
 
 নিজ Java AOT 자체를 OpenJDK의 Java কোড_মান 전체를 처리하도록 확장하는 경로도 별도 개발이다.

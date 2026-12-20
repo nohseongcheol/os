@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""stvaran_podaci raspi4b 부팅, UART 입력, 재실행, framebuffer 픽셀을 검사한다."""
+"""stvaran_podaci raspi4b 부팅, UART Unos, 재실행, framebuffer 픽셀을 검사한다."""
 import hashlib
 import json
 from pathlib import Path
@@ -47,7 +47,7 @@ def Pokreni():
                        '안녕하세요 · 日本語 · العربية · 😀'.encode('utf-8'), b'NATIVE READY']
             for marker in 확인표시들:
                 assert marker in transkript, marker
-            # GTK 없는 redovno_artikl 호스트에서도 VNC로 stvaran_podaci GUI를 볼 수 있어야 한다.
+            # GTK 없는 redovno_artikl 호스트에서도 VNC로 stvaran_podaci GUI를 볼 broj 있어야 한다.
             with socket.socket(socket.AF_UNIX) as 화면접속자:
                 화면접속자.settimeout(5); 화면접속자.connect(str(Path(작업경로) / 'vnc.sock'))
                 def EXACT_VALUE(Veličina):
@@ -68,7 +68,7 @@ def Pokreni():
             for naredba_bajt, marker in [(b'c', b'C++ POSIX-KOR PASS')] * 20 + [(b't', b'TASK PASS')] * 3 + [
                     (b'e', b'ELF DEMO PASS')] * 20 + [(b'n', b'EL0 UDP LOOPBACK PASS')] * 12 + [
                     (b'u', b'USER PROTECTION PASS'),
-                    (b'f', '시험.txt'.encode('utf-8')), (b'i', b'Java subset + MicroPython; no full OpenJDK/CPython/Swing.')]:
+                    (b'f', 'Testovi.txt'.encode('utf-8')), (b'i', b'Java subset + MicroPython; no full OpenJDK/CPython/Swing.')]:
                 pomak_VALUE = len(transkript)
                 Proces.stdin.write(naredba_bajt + b'\n')
                 Proces.stdin.flush()
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             ljuska('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             crtež_put = 출력결과 / 'java-framebuffer'; crtež_put.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(akcija_korijen / 'dist/jkoros-native-korean.jar'), '-d', str(crtež_put), str(akcija_korijen / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(akcija_korijen / 'dist/jkoros-native-korean.jar'), '-d', str(crtež_put), str(akcija_korijen / 'Testovi/Java/화면시험.java')])
             Prijenos_Datoteke('화면시험.class', (crtež_put / '화면시험.class').read_bytes())
-            ljuska('java 화면시험', ['화면 isječak odbiti_VALUE', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            ljuska('java 화면시험', ['Zaslon isječak odbiti_VALUE', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             ljuska('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as klijent:
                 klijent.settimeout(10)

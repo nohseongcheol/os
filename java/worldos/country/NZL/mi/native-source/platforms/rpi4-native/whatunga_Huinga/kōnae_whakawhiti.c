@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == whakautu_rahi) { whakautu_rahi = 응답전송량 = 0; if (wehe_kaupapa) momotu(); }
 }
+
+extern __typeof__(kōnae_whakawhiti_mana) ftp_control __attribute__((alias("kōnae_whakawhiti_mana")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

@@ -4,7 +4,7 @@ public final class Shell_syntaks {
     static int[] KILDE = new int[4 * 4096], 종류 = new int[4 * 128], Kjør_2 = new int[4 * 128], 끝 = new int[4 * 128];
     static int[] variabel_navn = new int[16 * 32], variabel_data = new int[16 * 256], 이름길이 = new int[16], VERDI_lengde = new int[16];
     static int[] skript_VERDI = new int[4 * 16384];
-    static int status_VERDI, 깊이, 쓴수;
+    static int status_VERDI, Dybde, 쓴수;
     static boolean 연결중, skript_avslutte_en_samtale, filtype_feil;
     static boolean navn_tegn(int tegnkode) { return tegnkode >= 'a' && tegnkode <= 'z' || tegnkode >= 'A' && tegnkode <= 'Z' || tegnkode == '_' || tegnkode >= 128; }
     static boolean 이름뒤(int tegnkode) { return navn_tegn(tegnkode) || tegnkode >= '0' && tegnkode <= '9'; }
@@ -155,7 +155,7 @@ public final class Shell_syntaks {
                         if (입출력바꿈 == 0) 셸입출력.inndatafil = 처리값; else 셸입출력.utdatafil = 처리값;
                     }
                     셸입출력.Tillat_interaktiv = 중첩깊이 == 0 && 읽는자리 == 0 && Neste_plassere == total_ANTALL;
-                    깊이 = 중첩깊이; 명령해석기.KR = 0; Tavle.입출력전환(1);
+                    Dybde = 중첩깊이; 명령해석기.KR = 0; Tavle.입출력전환(1);
                     명령해석기.Kommando();
                     Tavle.Terminal(3);
                     int 반환값 = 명령해석기.KR, strøm_feil = 셸입출력.feil_VERDI;
@@ -171,8 +171,8 @@ public final class Shell_syntaks {
         }
     }
     static void Utfør_Fil() {
-        if (명령해석기.token_ANTALL != 2 || 깊이 >= 3) { 명령해석기.KR = 2; 단말.Skriv("사용법: sh Fil (nesting_VERDI 깊이 <= 3)\n"); return; }
-        int 중첩깊이 = 깊이 + 1, 처리값 = 명령해석기.Sti(1); if (처리값 >= 0) 처리값 = Minne_Filer.Åpne(0);
+        if (명령해석기.token_ANTALL != 2 || Dybde >= 3) { 명령해석기.KR = 2; 단말.Skriv("사용법: sh Fil (nesting_VERDI Dybde <= 3)\n"); return; }
+        int 중첩깊이 = Dybde + 1, 처리값 = 명령해석기.Sti(1); if (처리값 >= 0) 처리값 = Minne_Filer.Åpne(0);
         if (처리값 < 0) { 명령해석기.feil(처리값); return; }
         int oppføring_ANTALL = 0, byte_data;
         while ((byte_data = Minne_Filer.Les(처리값)) != 256 && byte_data >= 0 && oppføring_ANTALL < 16384) skript_VERDI[중첩깊이 * 16384 + oppføring_ANTALL++] = byte_data;
@@ -182,6 +182,6 @@ public final class Shell_syntaks {
             int gyldig_lengde = avslutte_en_samtale_plassere - 읽는자리; if (gyldig_lengde > 0 && skript_VERDI[중첩깊이 * 16384 + avslutte_en_samtale_plassere - 1] == 13) gyldig_lengde--;
             Utfør_kommando(skript_VERDI, 중첩깊이 * 16384 + 읽는자리, gyldig_lengde, 중첩깊이); 읽는자리 = avslutte_en_samtale_plassere + 1;
         }
-        명령해석기.KR = status_VERDI; skript_avslutte_en_samtale = false; 깊이 = 중첩깊이 - 1;
+        명령해석기.KR = status_VERDI; skript_avslutte_en_samtale = false; Dybde = 중첩깊이 - 1;
     }
 }

@@ -37,9 +37,9 @@ public final class 주변장치연결관리자 {
     }
 
     public mobil_VALUE FIND_intrare(int furnizor_identificator, int mobil_identificator) {
-        for (mobil_VALUE 후보 : Dispozitive_Listă) {
-            if (후보.furnizor_identificator == furnizor_identificator && 후보.mobil_identificator == mobil_identificator) {
-                return 후보;
+        for (mobil_VALUE candidat : Dispozitive_Listă) {
+            if (candidat.furnizor_identificator == furnizor_identificator && candidat.mobil_identificator == mobil_identificator) {
+                return candidat;
             }
         }
         return null;

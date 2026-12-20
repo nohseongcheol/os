@@ -2,6 +2,6 @@
 public class ContohFail {
     public static void Jalan() throws Melayu.Asli.I_O_pengecualian {
         Melayu.Asli.Fail.Tulis("java.txt", "JAVA Fail: ms 😀\n");
-        Melayu.Asli.출력.Tulis(Melayu.Asli.Fail.Baca("java.txt"));
+        Melayu.Asli.output.Tulis(Melayu.Asli.Fail.Baca("java.txt"));
     }
 }

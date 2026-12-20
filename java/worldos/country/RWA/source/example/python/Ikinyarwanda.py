@@ -1,4 +1,4 @@
-"""자체 커널의 Idosiye·통신·화면 호출과 Ikinyarwanda 예외. 표준 이름은 이 연결부에서만 쓴다."""
+"""자체 커널의 Idosiye·Itumanaho·Ikirahuri 호출과 Ikinyarwanda 예외. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as sisitemu_ngengamikorere
 import sys as igihe_ururimi_rukorwamo
 
@@ -13,10 +13,10 @@ umubare_wuzuye = int
 다시시도오류 = 11
 
 class sisitemu_ikosa(OSError):
-    def __init__(자신, umugerekashakiro, 설명="sisitemu_ngengamikorere 작업에 실패했습니다."):
-        super().__init__(umugerekashakiro, 설명)
+    def __init__(자신, umugerekashakiro, Isobanuramiterere="sisitemu_ngengamikorere 작업에 실패했습니다."):
+        super().__init__(umugerekashakiro, Isobanuramiterere)
         자신.umugerekashakiro = umugerekashakiro
-        자신.설명 = 설명
+        자신.Isobanuramiterere = Isobanuramiterere
 
 def 운영호출(FUNCTION_agaciro, *인수):
     try:
@@ -64,4 +64,4 @@ def 화면크기():
 def 그림기다리기():
     return 운영호출(sisitemu_ngengamikorere.wait_key)
 
-밀리초 = sisitemu_ngengamikorere.ticks_ms
+milisegonda = sisitemu_ngengamikorere.ticks_ms

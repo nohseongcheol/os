@@ -8,7 +8,7 @@ import java.util.Map;
 public final class мрежов_слой {
     @FunctionalInterface
     public interface 자료처리기 {
-        void Процес_стойност_запис(byte[] данни, int Стартиране, int 길이);
+        void Процес_стойност_запис(byte[] данни, int Стартиране, int дължина);
     }
 
     private final Map<Integer, 자료처리기> 이더넷처리기 = new HashMap<Integer, 자료처리기>();

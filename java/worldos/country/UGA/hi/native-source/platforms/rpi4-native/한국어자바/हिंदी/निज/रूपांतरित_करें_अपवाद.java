@@ -6,10 +6,10 @@ final class रूपांतरित_करें_अपवाद {
     private रूपांतरित_करें_अपवाद() {}
     public static इनपुट_आउटपुट_अपवाद इनपुट_आउटपुट(java.io.IOException त्रुटि) {
         if (त्रुटि instanceof इनपुट_आउटपुट_अपवाद) return (इनपुट_आउटपुट_अपवाद)त्रुटि;
-        if (त्रुटि instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("통신 대기시간을 넘었습니다.");
-        if (त्रुटि instanceof java.net.UnknownHostException) return new पता_लुकअप_अपवाद("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
-        if (त्रुटि instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 कालम_मान 수 없습니다.");
-        if (त्रुटि instanceof java.net.SocketException) return new 통신예외("통신 जोड़ना 작업 विफलता_मान: " + त्रुटि.getMessage());
+        if (त्रुटि instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("संचार 대기시간을 넘었습니다.");
+        if (त्रुटि instanceof java.net.UnknownHostException) return new पता_लुकअप_अपवाद("주소를 확인할 संख्या 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
+        if (त्रुटि instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 कालम_मान संख्या 없습니다.");
+        if (त्रुटि instanceof java.net.SocketException) return new 통신예외("संचार जोड़ना 작업 विफलता_मान: " + त्रुटि.getMessage());
         return new इनपुट_आउटपुट_अपवाद("इनपुट_आउटपुट 작업 विफलता_मान: " + त्रुटि.getMessage());
     }
     public static RuntimeException निष्पादित_करें_आदेश(RuntimeException त्रुटि) {

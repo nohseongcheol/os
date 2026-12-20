@@ -296,12 +296,12 @@ public final class 파일서술자관리 {
         }
         int Mooss = 자동묶기(기술);
         if (Mooss < 0) return Mooss;
-        int Laf = Mobil_VALUE.밀리초();
+        int Laf = Mobil_VALUE.Millisekonn();
         while (true) {
             Mooss = Reseau_Stapel.받기(Reseau_Handle[기술], Transfer_Daten, 1024, 0);
             if (Mooss != -11) break;
             if ((Astellungen & 64) != 0 || (ariichten_Astellungen[기술] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[기술] > 0 && Mobil_VALUE.밀리초() - Laf >= 수신대기밀리초[기술]) return -11;
+            if (수신대기밀리초[기술] > 0 && Mobil_VALUE.Millisekonn() - Laf >= 수신대기밀리초[기술]) return -11;
             if (Mobil_VALUE.사용자남은밀리초() <= 10) return -11;
             Mobil_VALUE.잠시양보();
         }
@@ -326,11 +326,11 @@ public final class 파일서술자관리 {
         실행관리.수쓰기(Längt_Adress, 16);
         return 0;
     }
-    static int 수신대기정하기(int 서술자, int 밀리초) {
+    static int 수신대기정하기(int 서술자, int Millisekonn) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[기술] = 밀리초;
+        if (Millisekonn < 0 || Millisekonn > 2000) return -22;
+        수신대기밀리초[기술] = Millisekonn;
         return 0;
     }
 }

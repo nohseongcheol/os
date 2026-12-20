@@ -7,12 +7,12 @@ from pathlib import Path
 import re
 import unicodedata
 for 경로 in Path('원천').rglob('*.java'):
-    이름 = 경로.stem
-    if not 이름.isidentifier() or unicodedata.normalize('NFC', 이름) != 이름:
+    rĩĩtwa = 경로.stem
+    if not rĩĩtwa.isidentifier() or unicodedata.normalize('NFC', rĩĩtwa) != rĩĩtwa:
         raise SystemExit('식별자 또는 정규화 오류: ' + str(경로))
     원문 = 경로.read_text(encoding='utf-8')
     선언 = re.search(r'public\s+(?:(?:final|abstract)\s+)?(?:class|interface|enum)\s+([^\s<{]+)', 원문)
-    if 선언 and 선언.group(1) != 이름:
-        raise SystemExit('파일·공개 형식 이름 불일치: ' + str(경로))
-print('UTF-8 공개 형식·파일 이름 확인 완료; 현지어 검토 상태는 국가판 명명 자료 참조')
+    if 선언 and 선언.group(1) != rĩĩtwa:
+        raise SystemExit('Failo·공개 형식 rĩĩtwa 불일치: ' + str(경로))
+print('UTF-8 공개 형식·Failo rĩĩtwa 확인 완료; 현지어 검토 상태는 국가판 명명 자료 참조')
 PY

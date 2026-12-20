@@ -11,9 +11,9 @@ huunde_fiilde_Doggol := $(addprefix build/,$(addsuffix .o,$(구현이름))) buil
 CFLAGS := -m32 -std=c11 -O2 -ffreestanding -fno-builtin -fno-pie -fno-pic -fno-stack-protector -fno-asynchronous-unwind-tables -fextended-identifiers -nostdinc -Wall -Wextra -Werror -Ibuild/sewnde/포함
 .PHONY: all test test-tools
 all: build/libposix-kor.a $(시험목록)
-build/변환완료: $(원문목록) 도구/식별자변환.py
+build/변환완료: $(원문목록) Kuuruɗum/식별자변환.py
 	mkdir -p build
-	$(PYTHON) 도구/식별자변환.py sewnde build/sewnde
+	$(PYTHON) Kuuruɗum/식별자변환.py sewnde build/sewnde
 	touch $@
 build/%.o: build/변환완료
 	$(CC) $(CFLAGS) -c build/sewnde/구현/$*.c -o $@
@@ -31,7 +31,7 @@ build/%.elf: build/변환완료 build/huɓɓude_kuutoro_tafirde.o build/libposix
 test:
 	$(MAKE) -C ../os test-posix
 test-tools:
-	$(PYTHON) 도구/변환시험.py
+	$(PYTHON) Kuuruɗum/변환시험.py
 
 .PHONY: clean
 clean:

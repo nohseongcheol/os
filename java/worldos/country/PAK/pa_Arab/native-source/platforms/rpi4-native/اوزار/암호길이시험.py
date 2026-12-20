@@ -64,9 +64,9 @@ def چلاؤ():
             for ناں, شیل, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + ناں, flush=True)
                 تصدیق_کرو_سیٹنگاں(شیل, 화면)
-                결과 = 출력 / ناں
-                결과.mkdir(exist_ok=True)
-                with (결과 / 'build.log').open('wb') as لاگ_صف:
+                نَتِیجَہ = 출력 / ناں
+                نَتِیجَہ.mkdir(exist_ok=True)
+                with (نَتِیجَہ / 'build.log').open('wb') as لاگ_صف:
                     목적들 = []
                     for 원본 in sorted((기준 / 'بعيد_قدر').glob('*.c')):
                         منزل_مقصود_قدر = 시험터 / (원본.stem + '.o')
@@ -82,10 +82,10 @@ def چلاؤ():
                          [بعيد_گٹھ if راہ == 'remote/libremote.a' else 기준 / 'build' / راہ for راہ in لائبریری] + ['--end-group'], لاگ_صف)
                     نفاذ_کرو_حکم([os.environ.get('ARM64_OBJCOPY', 'aarch64-linux-gnu-objcopy'), '-O', 'binary',
                          시험터 / 'kernel.elf', 시험터 / 'kernel8.img'], لاگ_صف)
-                with (결과 / 'remote-test.log').open('wb') as لاگ_صف:
+                with (نَتِیجَہ / 'remote-test.log').open('wb') as لاگ_صف:
                     نفاذ_کرو_حکم(['python3', 기준 / 'اوزار/원격접속시험.py', '--kernel', 시험터 / 'kernel8.img',
-                         '--access', سیٹنگاں_فائل, '--output', 결과], لاگ_صف)
-                تریخ_دے_مطابق_کرو = json.loads((결과 / 'report.json').read_text())
+                         '--access', سیٹنگاں_فائل, '--output', نَتِیجَہ], لاگ_صف)
+                تریخ_دے_مطابق_کرو = json.loads((نَتِیجَہ / 'report.json').read_text())
                 assert تریخ_دے_مطابق_کرو['passed']
                 رپورٹ_قدر['checks'].append(ناں + ': actual OpenSSH authentication/exec and VNC authentication/framebuffer/input passed; wrong passwords rejected')
         رپورٹ_قدر['passed'] = True

@@ -5,7 +5,7 @@ This validates file structure and instruction boundaries, not JVM type safety.
 import struct
 import zipfile
 from pathlib import Path
-from compiler import compilatiefout, 자료읽기, 수정유티에프해독
+from compiler import compilatiefout, leesGegevens, decodeerGewijzigdUTF8
 
 
 NAMES = '''nop aconst_null iconst_m1 iconst_0 iconst_1 iconst_2 iconst_3 iconst_4 iconst_5
@@ -57,7 +57,7 @@ def width(desc): return 2 if desc in ('J', 'D') else (0 if desc == 'V' else 1)
 
 
 def instructions(data):
-    r, out, branches = 자료읽기(data), [], []
+    r, out, branches = leesGegevens(data), [], []
     while r.positie < len(data):
         pc, op = r.positie, r.nummer('B')
         if op >= len(NAMES): raise compilatiefout('Reserved/invalid opcode 0x{:02x} at {}'.format(op, pc))
@@ -107,7 +107,7 @@ def instructions(data):
 class ClassFile:
     def __init__(self, data, origin='class'):
         self.origin = origin
-        r = 자료읽기(data)
+        r = leesGegevens(data)
         if r.nummer('I') != 0xcafebabe: raise compilatiefout('Invalid class magic: ' + origin)
         self.minor, self.major = r.nummer('H'), r.nummer('H')
         self.cp = [None] * r.nummer('H')
@@ -115,7 +115,7 @@ class ClassFile:
         i = 1
         while i < len(self.cp):
             tag = r.nummer('B')
-            if tag == 1: value = 수정유티에프해독(r.Lezen(r.nummer('H')))
+            if tag == 1: value = decodeerGewijzigdUTF8(r.Lezen(r.nummer('H')))
             elif tag in (3, 4): value = r.nummer('I')
             elif tag in (5, 6): value = r.nummer('Q')
             elif tag in (7, 8, 16, 19, 20): value = r.nummer('H')
@@ -166,7 +166,7 @@ class ClassFile:
 
     def code(self, attrs):
         if 'Code' not in attrs: return None
-        r = 자료읽기(attrs['Code'])
+        r = leesGegevens(attrs['Code'])
         stack, locals_, size = r.nummer('H'), r.nummer('H'), r.nummer('I')
         if size < 1 or size > 65535: raise compilatiefout('Invalid Code length')
         code = instructions(r.Lezen(size))

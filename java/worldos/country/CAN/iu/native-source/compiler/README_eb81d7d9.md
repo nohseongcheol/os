@@ -28,7 +28,7 @@ python3 컴파일러.py --target linux --entry 계산.시작 \
 make test
 ```
 
-`linux` 대상은 Linux의 32비트 실행 호환 기능이 필요하다. `int 0x80`을 차단하는 샌드박스에서는 `Bad system call`이 발생할 수 있다. 정상 Linux tuttarvik 또는 해당 실행을 허용한 시험 환경에서 실행한다. 시험의 비정상 종료를 통과로 처리하지 않는다.
+`linux` 대상은 Linux의 32비트 실행 호환 기능이 필요하다. `int 0x80`을 차단하는 샌드박스에서는 `Bad system call`이 발생할 ᓈᓴᐅᑦ 있다. 정상 Linux tuttarvik 또는 해당 실행을 허용한 시험 환경에서 실행한다. 시험의 비정상 종료를 통과로 처리하지 않는다.
 
 진입점은 `static int 시작()` 또는 `static void 시작()`처럼 인수가 없어야 한다. `--entry 패키지.naliannuungavik_atuutilik.sugiakkannirut_atuutilik`로 선택한다. `int` 반환값은 Linux 프로세스 taima_pilirijjut 코드가 되며 셸에는 하위 8비트가 보인다. 일반 `main(String[] args)` 실행 환경이나 표준 I_O 라이브러리는 제공하지 않는다.
 
@@ -50,12 +50,12 @@ Java 파일은 필요한 클래스들을 한꺼번에 전달한다. 출력 옆�
 - `int`, `boolean`, `byte`, `short`, `char`의 32비트 계산 및 qanuittuuninga_atuutilik 변환.
 - surravviqanngittuq_atuutilik 필드와 surravviqanngittuq_atuutilik sugiakkannirut_atuutilik, 매개변수·반환값, 재귀, 클래스별 지연 초기화와 aturunnaqsili Utiqtarninga_atuutilik.
 - 조건문, 반복문, 단락 평가, 삼항식, naasaut `switch`, 넓은 tamaani_qinirvik 변수 인덱스.
-- 덧셈·뺄셈·곱셈·나눗셈·나머지·bit_atuutilik 연산과 nuulli_atuutilik. Java의 오버플로 및 `MIN_VALUE / -1` 동작을 유지한다.
+- ᑲᑎᑎᕆᓂᖅ·뺄셈·곱셈·나눗셈·나머지·bit_atuutilik 연산과 nuulli_atuutilik. Java의 오버플로 및 `MIN_VALUE / -1` 동작을 유지한다.
 - `int[]` 생성·초기값 0·takininga_atuutilik·읽기·titiraq·참조 비교. 256KiB 고정 array_atuutilik 영역, 널/qulikkanniagut_titiraqsimajuq_atuutilik/anininga/공간 검사.
 - qimiaq_atuutilik 리터럴과 `String` 참조, `length()` 및 `charAt()`. 문자열은 UTF-16 코드 단위로 저장하고 같은 리터럴은 공유한다. NUL 및 대리쌍도 시험한다.
 - 한국어 naliannuungavik_atuutilik·sugiakkannirut_atuutilik·변수·ini atiq.
 
-`new Object`, 인스턴스 kisumuungavik_atuutilik/sugiakkannirut_atuutilik, 상속/인터페이스, `long/float/double` 실행 aulattiniq_atuutilik, `int[]` 이외 array_atuutilik, qimiaq_atuutilik 동적 결합, Java 표준 tukisiurvik, 예외 Pivallianiq_atuutilik_Iliniku, 스레드·asiqqunniqannginniq·GC는 미지원이다. 실행에 필요한 미지원 바이트코드나 외부 호출을 발견하면 실패한다. 사용되지 않는 Aturniliuvagiiqtut 생성자는 실행 코드로 만들지 않는다. Java 8 문법이어도 모든 프로그램을 컴파일할 수 있다는 뜻은 아니다.
+`new Object`, 인스턴스 kisumuungavik_atuutilik/sugiakkannirut_atuutilik, 상속/인터페이스, `long/float/double` 실행 aulattiniq_atuutilik, `int[]` 이외 array_atuutilik, qimiaq_atuutilik 동적 결합, Java 표준 tukisiurvik, 예외 Pivallianiq_atuutilik_Iliniku, 스레드·asiqqunniqannginniq·GC는 미지원이다. 실행에 필요한 미지원 바이트코드나 외부 호출을 발견하면 실패한다. 사용되지 않는 Aturniliuvagiiqtut 생성자는 실행 코드로 만들지 않는다. Java 8 문법이어도 모든 프로그램을 컴파일할 ᓈᓴᐅᑦ 있다는 뜻은 아니다.
 
 예외 kisu_atuutilik 대신 런타임 tammarniq 번호로 중단한다. Linux와 jkoros atuqtuq 대상에서는 `100 + nalunaiqsimavik`로 종료하고 kernel_atuutilik 대상에서는 `JKOROS PANIC nalunaiqsimavik`를 출력하고 정지한다. atuqtuq 프로그램만 종료한 경우 셸은 계속 실행된다.
 
@@ -67,7 +67,7 @@ Java 파일은 필요한 클래스들을 한꺼번에 전달한다. 출력 옆�
 | 4 | 음수 array_atuutilik anininga |
 | 5 | array_atuutilik 영역 부족 |
 
-array_atuutilik 영역은 증가식 할당이며 회수하지 않는다. 재귀 스택의 경계 검사도 아직 없으므로 무제한 재귀를 안전하게 처리하는 런타임은 아니다. 특권 kernel_atuutilik 및 신뢰할 수 있는 작은 프로그램용 초기 구현이다.
+array_atuutilik 영역은 증가식 할당이며 회수하지 않는다. 재귀 스택의 경계 검사도 아직 없으므로 무제한 재귀를 안전하게 처리하는 런타임은 아니다. 특권 kernel_atuutilik 및 신뢰할 ᓈᓴᐅᑦ 있는 작은 프로그램용 초기 구현이다.
 
 ## native 경계와 ABI
 

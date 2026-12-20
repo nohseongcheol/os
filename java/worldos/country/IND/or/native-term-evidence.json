@@ -51,5 +51,1046 @@
     "etymology_review": "pending",
     "whole_roles": 1286,
     "pending_roles": 2345
+  },
+  "residual_names": {
+    "global_roles": {
+      "가운데": "ମଝି",
+      "너비": "ପ୍ରସ୍ଥ",
+      "높이": "ଉଚ୍ଚତା",
+      "덧셈": "ମିଶାଣ",
+      "둘": "ଦୁଇ",
+      "문서": "ଦଲିଲଗୁଡ଼ିକ",
+      "밀리초": "ମିଲିସେକେଣ୍ଡ",
+      "색": "ରଙ୍ଗ",
+      "설명": "ବିବରଣୀ",
+      "왼쪽": "ବାମ",
+      "판번호": "ସଂସ୍କରଣ",
+      "하나": "ଏକ",
+      "한쌍": "ଜୋଡା",
+      "간격": "ବ୍ଯବଧାନ",
+      "거리": "ବାଟ",
+      "경계": "ପ୍ରତିଷ୍ଠା",
+      "나누기": "ହରଣ_କରିବା",
+      "나라": "ମୁଲକ",
+      "단어": "କଥା",
+      "더하기": "ଯୁକ୍ତ_ଚିହ୍ନ",
+      "뜻": "ମାନେ",
+      "방향": "ଦିଗ",
+      "변환": "ରୂପାନ୍ତରିତ_କରନ୍ତୁ",
+      "빼기": "ଫେଡାଣ_ଚିହ୍ନ",
+      "성공": "ଜୟ",
+      "셋째": "ତୃତୀୟାଂଶ",
+      "속도": "ଚାଲି",
+      "수량": "ମାନ",
+      "예제": "ଉଦାହରଣଗୁଡ଼ିକ",
+      "인수": "ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ",
+      "종류": "ଲେଖ",
+      "지금": "ବର୍ତମାନ",
+      "초": "ସେକେଣ୍ଡ୍",
+      "화면": "ପରଦା",
+      "test_낱말": "test_କଥା",
+      "test_언어": "test_ଭାଷା",
+      "거짓": "ମିଥ୍ଯା",
+      "계속": "ଆଗକୁ_ବଢ଼ନ୍ତୁ",
+      "고유": "ଅନନ୍ୟ",
+      "깊이": "ଗଭୀରତା",
+      "뒤로": "ପୂର୍ବ",
+      "새라이브러리": "ନୂଆ_ଲାଇବ୍ରେରୀ",
+      "새이름": "ନୂତନ_ନାମ",
+      "수정": "ପରିବର୍ତ୍ତନ_କର",
+      "아래": "ତଳ",
+      "오른쪽": "ଡାହାଣ",
+      "위": "ଉପର",
+      "음수": "ଋଣାତ୍ମକ",
+      "이유": "କାରଣ",
+      "이후": "ପରେ",
+      "입력": "ଇନପୁଟ",
+      "입력줄": "ନିବେଶ_ରେଖା",
+      "자바": "ଜାଭା",
+      "참": "ସତ୍ଯ",
+      "최대": "ସର୍ବାଧିକ",
+      "최소": "ସର୍ବନିମ୍ନ",
+      "통신": "ୟୋଗାୟୋଗ",
+      "특수": "ବିଶେଷ",
+      "파이썬": "ପାଇଥନ୍",
+      "플래그": "ପତାକାଗୁଡିକ",
+      "합": "ସମଷ୍ଟି",
+      "환경": "ପରିବେଶ"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "ମଝି",
+      "wikt/middle",
+      {
+        "entry_language_code": "or",
+        "form": "मध्य",
+        "language": "sa",
+        "relation": "derived"
+      }
+    ],
+    "간격": [
+      "ବ୍ଯବଧାନ",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "값": [
+      "ମୂଲ୍ୟ",
+      "mw/redirect-value"
+    ],
+    "거리": [
+      "ବାଟ",
+      "wikt-native/Odia",
+      {
+        "entry_language": "Odia",
+        "form": "वाट",
+        "language": "sa",
+        "relation": "learned borrowing"
+      }
+    ],
+    "거짓": [
+      "ମିଥ୍ଯା",
+      "ui/libreoffice/6b1ce6e34b2305b9"
+    ],
+    "경계": [
+      "ପ୍ରତିଷ୍ଠା",
+      "wikt-native/Odia",
+      {
+        "entry_language": "Odia",
+        "form": "प्रतिष्ठा",
+        "language": "sa",
+        "relation": "learned borrowing"
+      }
+    ],
+    "계속": [
+      "ଆଗକୁ ବଢ଼ନ୍ତୁ",
+      "commonvoice/or/pages/contribute/common.ftl#continue"
+    ],
+    "고유": [
+      "ଅନନ୍ୟ",
+      "ui/libreoffice/89ddbb084cd20ae5"
+    ],
+    "깊이": [
+      "ଗଭୀରତା",
+      "ui/libreoffice/81f12a100b2e348a"
+    ],
+    "나누기": [
+      "ହରଣ କରିବା",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "ମୁଲକ",
+      "wikt-native/Odia",
+      {
+        "entry_language": "Odia",
+        "form": "ملک",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "너비": [
+      "ପ୍ରସ୍ଥ",
+      "wd/P2049"
+    ],
+    "높이": [
+      "ଉଚ୍ଚତା",
+      "wd/P2048"
+    ],
+    "단어": [
+      "କଥା",
+      "wikt-native/Odia",
+      {
+        "entry_language": "Odia",
+        "form": "कथा",
+        "language": "sa",
+        "relation": "learned borrowing"
+      }
+    ],
+    "닫기": [
+      "ବନ୍ଦ କରନ୍ତୁ",
+      "ui/gtk/524b0a14d4e89900"
+    ],
+    "더하기": [
+      "ଯୁକ୍ତ ଚିହ୍ନ",
+      "cldr/annotation-➕"
+    ],
+    "덧셈": [
+      "ମିଶାଣ",
+      "wikt/addition"
+    ],
+    "둘": [
+      "ଦୁଇ",
+      "wikt/two",
+      {
+        "entry_language": "Odia",
+        "form": "द्व",
+        "language": "sa",
+        "relation": "derived"
+      }
+    ],
+    "뒤로": [
+      "ପୂର୍ବ",
+      "commonvoice/or/pages/demo.ftl#card-button-back"
+    ],
+    "뜻": [
+      "ମାନେ",
+      "wikt-native/Odia",
+      {
+        "entry_language": "Odia",
+        "form": "معنی",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "문서": [
+      "ଦଲିଲଗୁଡ଼ିକ",
+      "wikt/documentation"
+    ],
+    "밀리초": [
+      "ମିଲିସେକେଣ୍ଡ",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "ଦିଗ",
+      "ui/gtk/60041dd87409b06f"
+    ],
+    "변환": [
+      "ରୂପାନ୍ତରିତ କରନ୍ତୁ",
+      "ui/gtk/c3d9f540b5890330"
+    ],
+    "보내기": [
+      "ପଠାନ୍ତୁ",
+      "ui/libreoffice/1bac23feaf43a440"
+    ],
+    "빼기": [
+      "ଫେଡାଣ ଚିହ୍ନ",
+      "cldr/annotation-➖"
+    ],
+    "사전": [
+      "ଅଭିଧାନ",
+      "ui/libreoffice/6115ee9293292e86"
+    ],
+    "새라이브러리": [
+      "ନୂଆ ଲାଇବ୍ରେରୀ",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "ନୂତନ ନାମ",
+      "ui/libreoffice/2fd63ad46ce3f4b2"
+    ],
+    "색": [
+      "ରଙ୍ଗ",
+      "wd/Q1075",
+      {
+        "entry_language": "Odia",
+        "form": "रङ्ग",
+        "language": "sa",
+        "relation": "learned borrowing"
+      }
+    ],
+    "설명": [
+      "ବିବରଣୀ",
+      "mw/listfiles_description"
+    ],
+    "설정": [
+      "ବିନ୍ଯାସ",
+      "ui/gtk/2762d4edf524f1a9"
+    ],
+    "성공": [
+      "ଜୟ",
+      "wikt-native/Odia",
+      {
+        "entry_language": "Odia",
+        "form": "जय",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "셋째": [
+      "ତୃତୀୟାଂଶ",
+      "wikt-native/Odia"
+    ],
+    "속도": [
+      "ଚାଲି",
+      "wikt-native/Odia",
+      {
+        "entry_language": "Odia",
+        "form": "*चल्या",
+        "language": "sa",
+        "relation": "derived"
+      }
+    ],
+    "수량": [
+      "ମାନ",
+      "wikt-native/Odia"
+    ],
+    "수정": [
+      "ପରିବର୍ତ୍ତନ କର",
+      "ui/libreoffice/c9c4ca6370b242f4"
+    ],
+    "아래": [
+      "ତଳ",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "언어": [
+      "ଭାଷା",
+      "mw/pagelang-language",
+      {
+        "entry_language": "Odia",
+        "form": "भाषा",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "연결": [
+      "ସଂଯୋଗ କରନ୍ତୁ",
+      "ui/gtk/4785f10a2c018e65"
+    ],
+    "열기": [
+      "ଖୋଲନ୍ତୁ",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "예제": [
+      "ଉଦାହରଣଗୁଡ଼ିକ",
+      "ui/nautilus/9538a137951cd508"
+    ],
+    "오른쪽": [
+      "ଡାହାଣ",
+      "ui/libreoffice/b7d81ff3022e008d"
+    ],
+    "왼쪽": [
+      "ବାମ",
+      "wikt/left",
+      {
+        "entry_language_code": "or",
+        "form": "वाम",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "위": [
+      "ଉପର",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "위치": [
+      "ଅବସ୍ଥାନ",
+      "ui/gtk/0b99c5b0c00a3636"
+    ],
+    "음수": [
+      "ଋଣାତ୍ମକ",
+      "ui/libreoffice/c2742fbd8c63866e"
+    ],
+    "이름": [
+      "ନାମ",
+      "wd/Q82799",
+      {
+        "entry_language": "Odia",
+        "form": "नामन्",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "이유": [
+      "କାରଣ",
+      "ui/libreoffice/cb85db0002355232"
+    ],
+    "이후": [
+      "ପରେ",
+      "ui/libreoffice/b47c51753ad55bac"
+    ],
+    "인수": [
+      "ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ",
+      "ui/glib/ba23e6e8b44596bf"
+    ],
+    "입력": [
+      "ଇନପୁଟ",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "입력줄": [
+      "ନିବେଶ ରେଖା",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자바": [
+      "ଜାଭା",
+      "wd/Q251"
+    ],
+    "종류": [
+      "ଲେଖ",
+      "wikt-native/Odia",
+      {
+        "entry_language": "Odia",
+        "form": "लेख",
+        "language": "sa",
+        "relation": "learned borrowing"
+      }
+    ],
+    "주소": [
+      "ଠିକଣା",
+      "ui/libreoffice/8e7536b28d6052c3"
+    ],
+    "지금": [
+      "ବର୍ତମାନ",
+      "ui/gtk/14b30289393fb03b"
+    ],
+    "참": [
+      "ସତ୍ଯ",
+      "ui/libreoffice/9f9fa95c9ef33971"
+    ],
+    "참조": [
+      "ପ୍ରସଙ୍ଗ",
+      "ui/libreoffice/f1ed8142e63429c0"
+    ],
+    "초": [
+      "ସେକେଣ୍ଡ୍",
+      "cldr/date-field-second"
+    ],
+    "최대": [
+      "ସର୍ବାଧିକ",
+      "ui/libreoffice/96fe0a9efb7f4407"
+    ],
+    "최소": [
+      "ସର୍ବନିମ୍ନ",
+      "ui/libreoffice/3d5c810b82a592d0"
+    ],
+    "크기": [
+      "ଆକାର",
+      "ui/gtk/00d9ea57eea249ec"
+    ],
+    "클래스경로": [
+      "ଶ୍ରେଣୀ ପଥ",
+      "ui/libreoffice/0fff8db88926b4da"
+    ],
+    "통신": [
+      "ୟୋଗାୟୋଗ",
+      "ui/libreoffice/38d789ae55867e43"
+    ],
+    "특수": [
+      "ବିଶେଷ",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "파이썬": [
+      "ପାଇଥନ୍",
+      "wd/Q28865"
+    ],
+    "파일": [
+      "ଫାଇଲ",
+      "ui/gtk/ba8235817b8cc2e5"
+    ],
+    "판번호": [
+      "ସଂସ୍କରଣ",
+      "mw/version-software-version"
+    ],
+    "플래그": [
+      "ପତାକାଗୁଡିକ",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "하나": [
+      "ଏକ",
+      "wikt/one",
+      {
+        "entry_language": "Odia",
+        "form": "𑀏𑀓𑁆𑀓",
+        "language": "pra-mag",
+        "relation": "derived"
+      }
+    ],
+    "한쌍": [
+      "ଜୋଡା",
+      "wikt/pair"
+    ],
+    "합": [
+      "ସମଷ୍ଟି",
+      "ui/libreoffice/31cc81ab3ef514dc"
+    ],
+    "화면": [
+      "ପରଦା",
+      "ui/gtk/ae7e01f36b8da1ac",
+      {
+        "entry_language_code": "or",
+        "form": "پَرْدَه",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "환경": [
+      "ପରିବେଶ",
+      "ui/libreoffice/d397b7025ae62fa7"
+    ],
+    "활성": [
+      "ସକ୍ରିୟ",
+      "ui/gtk/bf46653e269a7507"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Odia/ବାଟ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%AC%AC%E0%AC%BE%E0%AC%9F#Odia",
+      "language": "or"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/6b1ce6e34b2305b9": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_FALSE",
+      "korean": "거짓",
+      "msgid": "False",
+      "roles": [
+        "거짓"
+      ]
+    },
+    "wikt-native/Odia/ପ୍ରତିଷ୍ଠା": {
+      "url": "https://en.wiktionary.org/wiki/%E0%AC%AA%E0%AD%8D%E0%AC%B0%E0%AC%A4%E0%AC%BF%E0%AC%B7%E0%AD%8D%E0%AC%A0%E0%AC%BE#Odia",
+      "language": "or"
+    },
+    "commonvoice/or/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/or/pages/contribute/common.ftl"
+    },
+    "ui/libreoffice/89ddbb084cd20ae5": {
+      "component": "dbaccess",
+      "context": "indexdesigndialog|UNIQUE",
+      "korean": "고유(_U)",
+      "msgid": "_Unique",
+      "roles": [
+        "고유"
+      ]
+    },
+    "ui/libreoffice/81f12a100b2e348a": {
+      "component": "svx",
+      "context": "extrustiondepthdialog|label2",
+      "korean": "깊이",
+      "msgid": "Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/Odia/ମୁଲକ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%AC%AE%E0%AD%81%E0%AC%B2%E0%AC%95#Odia",
+      "language": "or"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt-native/Odia/କଥା": {
+      "url": "https://en.wiktionary.org/wiki/%E0%AC%95%E0%AC%A5%E0%AC%BE#Odia",
+      "language": "or"
+    },
+    "ui/gtk/524b0a14d4e89900": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "닫기(_C)",
+      "msgid": "_Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "wikt/addition": {
+      "url": "https://en.wiktionary.org/wiki/addition#English"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "commonvoice/or/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/or/pages/demo.ftl"
+    },
+    "wikt-native/Odia/ମାନେ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%AC%AE%E0%AC%BE%E0%AC%A8%E0%AD%87#Odia",
+      "language": "or"
+    },
+    "wikt/documentation": {
+      "url": "https://en.wiktionary.org/wiki/documentation#English"
+    },
+    "ui/gtk/60041dd87409b06f": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "ui/gtk/c3d9f540b5890330": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "변환(_C)",
+      "msgid": "_Convert",
+      "roles": [
+        "변환"
+      ]
+    },
+    "ui/libreoffice/1bac23feaf43a440": {
+      "component": "sfx2",
+      "context": "STR_PDF_EXPORT_SEND",
+      "korean": "보내기",
+      "msgid": "Send",
+      "roles": [
+        "보내기"
+      ]
+    },
+    "ui/libreoffice/6115ee9293292e86": {
+      "component": "svtools",
+      "context": "STR_SVT_COLLATE_DICTIONARY",
+      "korean": "사전",
+      "msgid": "Dictionary",
+      "roles": [
+        "사전"
+      ]
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/2fd63ad46ce3f4b2": {
+      "component": "cui",
+      "context": "RID_SVXSTR_LABEL_NEW_NAME",
+      "korean": "새 이름(~N)",
+      "msgid": "~New name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/gtk/2762d4edf524f1a9": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "설정",
+      "msgid": "Settings",
+      "roles": [
+        "설정"
+      ]
+    },
+    "wikt-native/Odia/ଜୟ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%AC%9C%E0%AD%9F#Odia",
+      "language": "or"
+    },
+    "wikt-native/Odia/ତୃତୀୟାଂଶ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%AC%A4%E0%AD%83%E0%AC%A4%E0%AD%80%E0%AD%9F%E0%AC%BE%E0%AC%82%E0%AC%B6#Odia",
+      "language": "or"
+    },
+    "wikt-native/Odia/ଚାଲି": {
+      "url": "https://en.wiktionary.org/wiki/%E0%AC%9A%E0%AC%BE%E0%AC%B2%E0%AC%BF#Odia",
+      "language": "or"
+    },
+    "wikt-native/Odia/ମାନ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%AC%AE%E0%AC%BE%E0%AC%A8#Odia",
+      "language": "or"
+    },
+    "ui/libreoffice/c9c4ca6370b242f4": {
+      "component": "svx",
+      "context": "chinesedictionary|modify",
+      "korean": "수정(_M)",
+      "msgid": "_Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/gtk/4785f10a2c018e65": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_N)",
+      "msgid": "Co_nnect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/9538a137951cd508": {
+      "component": "po",
+      "context": "",
+      "korean": "예제: ",
+      "msgid": "Examples: ",
+      "roles": [
+        "예제"
+      ]
+    },
+    "ui/libreoffice/b7d81ff3022e008d": {
+      "component": "svx",
+      "context": "RID_SVXITEMS_PAGE_USAGE_RIGHT",
+      "korean": "오른쪽",
+      "msgid": "Right",
+      "roles": [
+        "오른쪽"
+      ]
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/gtk/0b99c5b0c00a3636": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "위치",
+      "msgid": "Position",
+      "roles": [
+        "위치"
+      ]
+    },
+    "ui/libreoffice/c2742fbd8c63866e": {
+      "component": "sfx2",
+      "context": "editdurationdialog|negative",
+      "korean": "음수(_N)",
+      "msgid": "_Negative",
+      "roles": [
+        "음수"
+      ]
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "ui/libreoffice/cb85db0002355232": {
+      "component": "filter",
+      "context": "pdfsignpage|label14",
+      "korean": "이유:",
+      "msgid": "Reason:",
+      "roles": [
+        "이유"
+      ]
+    },
+    "ui/libreoffice/b47c51753ad55bac": {
+      "component": "cui",
+      "context": "numberingoptionspage|suffixft",
+      "korean": "이후:",
+      "msgid": "After:",
+      "roles": [
+        "이후"
+      ]
+    },
+    "ui/glib": {
+      "sha256": "05c2031f9bdf6b5aba7a06ca84f0b4aced28b19bf1b50c6ab25cc675277cbc3f",
+      "url": "https://download.gnome.org/sources/glib/2.82/glib-2.82.5.tar.xz"
+    },
+    "ui/glib/ba23e6e8b44596bf": {
+      "component": "po",
+      "context": "",
+      "korean": "인수:\n",
+      "msgid": "Arguments:\n",
+      "roles": [
+        "인수"
+      ]
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "wd/Q251": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q251.json",
+      "revision": 2582093256
+    },
+    "wikt-native/Odia/ଲେଖ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%AC%B2%E0%AD%87%E0%AC%96#Odia",
+      "language": "or"
+    },
+    "ui/libreoffice/8e7536b28d6052c3": {
+      "component": "cui",
+      "context": "optuserpage|label1",
+      "korean": "주소",
+      "msgid": "Address",
+      "roles": [
+        "주소"
+      ]
+    },
+    "ui/gtk/14b30289393fb03b": {
+      "component": "po",
+      "context": "",
+      "korean": "지금(_N)",
+      "msgid": "_Now",
+      "roles": [
+        "지금"
+      ]
+    },
+    "ui/libreoffice/9f9fa95c9ef33971": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_TRUE",
+      "korean": "참",
+      "msgid": "True",
+      "roles": [
+        "참"
+      ]
+    },
+    "ui/libreoffice/f1ed8142e63429c0": {
+      "component": "svx",
+      "context": "RID_STR_DATANAV_SUBM_REF",
+      "korean": "참조: ",
+      "msgid": "Reference: ",
+      "roles": [
+        "참조"
+      ]
+    },
+    "ui/libreoffice/96fe0a9efb7f4407": {
+      "component": "svx",
+      "context": "functionmenu|max",
+      "korean": "최대",
+      "msgid": "Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "ui/libreoffice/3d5c810b82a592d0": {
+      "component": "svx",
+      "context": "functionmenu|min",
+      "korean": "최소",
+      "msgid": "Minimum",
+      "roles": [
+        "최소"
+      ]
+    },
+    "ui/gtk/00d9ea57eea249ec": {
+      "component": "po",
+      "context": "",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "ui/libreoffice/0fff8db88926b4da": {
+      "component": "cui",
+      "context": "javaclasspathdialog|JavaClassPath",
+      "korean": "클래스 경로",
+      "msgid": "Class Path",
+      "roles": [
+        "클래스경로"
+      ]
+    },
+    "ui/libreoffice/38d789ae55867e43": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_COMMUNICATION",
+      "korean": "통신",
+      "msgid": "Communication",
+      "roles": [
+        "통신"
+      ]
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "wd/Q28865": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q28865.json",
+      "revision": 2579905709
+    },
+    "ui/gtk/ba8235817b8cc2e5": {
+      "component": "po",
+      "context": "",
+      "korean": "파일",
+      "msgid": "File",
+      "roles": [
+        "파일"
+      ]
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "ui/libreoffice/31cc81ab3ef514dc": {
+      "component": "svx",
+      "context": "functionmenu|sum",
+      "korean": "합",
+      "msgid": "Sum",
+      "roles": [
+        "합"
+      ]
+    },
+    "ui/gtk/ae7e01f36b8da1ac": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "화면",
+      "msgid": "Screen",
+      "roles": [
+        "화면"
+      ]
+    },
+    "ui/libreoffice/d397b7025ae62fa7": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_ENVIRONMENT",
+      "korean": "환경",
+      "msgid": "Environment",
+      "roles": [
+        "환경"
+      ]
+    },
+    "ui/gtk/bf46653e269a7507": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "활성",
+      "msgid": "Active",
+      "roles": [
+        "활성"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_କଥା",
+      "subject_role": "단어",
+      "attestation": [
+        "କଥା",
+        "wikt-native/Odia",
+        {
+          "entry_language": "Odia",
+          "form": "कथा",
+          "language": "sa",
+          "relation": "learned borrowing"
+        }
+      ],
+      "sources": {
+        "wikt-native/Odia/କଥା": {
+          "url": "https://en.wiktionary.org/wiki/%E0%AC%95%E0%AC%A5%E0%AC%BE#Odia",
+          "language": "or"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_ଭାଷା",
+      "subject_role": "언어",
+      "attestation": [
+        "ଭାଷା",
+        "mw/pagelang-language",
+        {
+          "entry_language": "Odia",
+          "form": "भाषा",
+          "language": "sa",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

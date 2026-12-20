@@ -31,12 +31,12 @@ static struct assh_session_s *веза_e05f319b;
 static struct assh_channel_s *Канал_унос;
 static int Слушање_крајња_тачка=-1,상대=-1,인증됨,셸시작됨,команда_тип,завршити_стање=-1,닫을예정,покретање_грешка,љуска_Чекам;
 static uintptr_t веза_време,재접속시각,닫는시각;
-static unsigned char 입력줄[8192],출력줄[65536];
+static unsigned char Линија_уноса[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *Укрштенице_Текст,unsigned вриједност) {
     while(*Укрштенице_Текст)보드글자쓰기(*Укрштенице_Текст++);
-    char цифра_вриједност[12];unsigned 수=0;do{цифра_вриједност[수++]='0'+вриједност%10;вриједност/=10;}while(вриједност);
-    while(수)보드글자쓰기(цифра_вриједност[--수]);보드글자쓰기(10);
+    char цифра_вриједност[12];unsigned број=0;do{цифра_вриједност[број++]='0'+вриједност%10;вриједност/=10;}while(вриједност);
+    while(број)보드글자쓰기(цифра_вриједност[--број]);보드글자쓰기(10);
 }
 static assh_status_t Припремити_Меморија(void *подаци,void **адреса,size_t Величина,enum assh_alloc_type_e 종류) {
     (void)подаци;(void)종류;
@@ -60,12 +60,12 @@ static void затварање_веза(void) {
     if(상대>=0)затварање_Мрежа(상대);상대=-1;команда_тип=0;завршити_стање=-1;닫을예정=0;
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
-int 원격입력넣기(const unsigned char *подаци,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=подаци[순번];return 수;
+int 원격입력넣기(const unsigned char *подаци,unsigned број) {
+    if(број>sizeof(Линија_уноса)-입력수)return -11;
+    for(unsigned 순번=0;순번<број;순번++)Линија_уноса[(입력앞+입력수++)%sizeof(Линија_уноса)]=подаци[순번];return број;
 }
 int 원격입력(void) {
-    if(!입력수)return -1;int знак_вриједност=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return знак_вриједност;
+    if(!입력수)return -1;int знак_вриједност=Линија_уноса[입력앞];입력앞=(입력앞+1)%sizeof(Линија_уноса);입력수--;return знак_вриједност;
 }
 void 원격출력(unsigned char знак_вриједност) {
     if(!셸시작됨||닫을예정)return;
@@ -137,7 +137,7 @@ static void хватиште_захтев(struct assh_event_request_s *Дога�
         for(unsigned 순번=0;순번<дужина_вриједност;순번++)if(!Наредба[순번])return;
         команда_тип=1;
     }else if(!같은말(&Догађај->type,"shell")||Догађај->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<дужина_вриједност+2)return;
+    if(sizeof(Линија_уноса)-입력수<дужина_вриједност+2)return;
     const unsigned char 지움=21,끝=13;
     원격입력넣기(&지움,1);if(дужина_вриједност)원격입력넣기(Наредба,дужина_вриједност);원격입력넣기(&끝,1);
     셸시작됨=1;Догађај->reply=ASSH_CONNECTION_REPLY_SUCCESS;
@@ -152,9 +152,9 @@ void 원격살피기(void) {
         if(ГРЕШКА){веза_e05f319b=0;진단("SSH session error ",ГРЕШКА);затварање_веза();return;}}
     if((!인증됨&&САДА_вриједност-веза_време>30000)||닫을예정==2||(닫을예정&&САДА_вриједност>=닫는시각)){затварање_веза();return;}
     if(Канал_унос&&셸시작됨&&!닫을예정) {
-        if(출력수){size_t 수=sizeof(출력줄)-출력앞;if(수>출력수)수=출력수;if(수>2048)수=2048;
-            assh_status_t ГРЕШКА=assh_channel_data(Канал_унос,출력줄+출력앞,&수);
-            if(!ГРЕШКА){출력앞=(출력앞+수)%sizeof(출력줄);출력수-=수;}
+        if(출력수){size_t број=sizeof(출력줄)-출력앞;if(број>출력수)број=출력수;if(број>2048)број=2048;
+            assh_status_t ГРЕШКА=assh_channel_data(Канал_унос,출력줄+출력앞,&број);
+            if(!ГРЕШКА){출력앞=(출력앞+број)%sizeof(출력줄);출력수-=број;}
             else if(ГРЕШКА!=ASSH_NO_DATA){затварање_веза();return;}
         }
         if(завршити_стање>=0&&!출력수){unsigned char стање_вриједност[4];assh_store_u32(стање_вриједност,(uint32_t)завршити_стање);
@@ -168,15 +168,15 @@ void 원격살피기(void) {
         assh_status_t ГРЕШКА=ASSH_OK;int 쉬기=0,прекинути_везу_крајња_тачка=0;
         switch(Догађај.id) {
         case ASSH_EVENT_READ: {
-            int 수=통신읽기(상대,Догађај.transport.read.buf.data,Догађај.transport.read.buf.size);
-            if(수>0)Догађај.transport.read.transferred=수;
-            else if(수==-11)쉬기=1;else прекинути_везу_крајња_тачка=1;
+            int број=통신읽기(상대,Догађај.transport.read.buf.data,Догађај.transport.read.buf.size);
+            if(број>0)Догађај.transport.read.transferred=број;
+            else if(број==-11)쉬기=1;else прекинути_везу_крајња_тачка=1;
             break;
         }
         case ASSH_EVENT_WRITE: {
-            int 수=통신쓰기(상대,Догађај.transport.write.buf.data,Догађај.transport.write.buf.size);
-            if(수>0)Догађај.transport.write.transferred=수;
-            else if(수==-11)쉬기=1;else прекинути_везу_крајња_тачка=1;
+            int број=통신쓰기(상대,Догађај.transport.write.buf.data,Догађај.transport.write.buf.size);
+            if(број>0)Догађај.transport.write.transferred=број;
+            else if(број==-11)쉬기=1;else прекинути_везу_крајња_тачка=1;
             break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_METHODS:
@@ -203,10 +203,10 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *подаци=&Догађај.connection.channel_data;
             if(!셸시작됨||подаци->ch!=Канал_унос||подаци->ext){прекинути_везу_крајња_тачка=1;break;}
-            unsigned 수=подаци->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
-            for(unsigned 순번=0;순번<수;순번++)if(подаци->data.data[순번]==4){завршити_стање=0;수=순번;подаци->transferred=подаци->data.size;break;}
-            원격입력넣기(подаци->data.data,수);if(!подаци->transferred)подаци->transferred=수;
-            if(!수&&завршити_стање<0)쉬기=1;
+            unsigned број=подаци->data.size;if(број>sizeof(Линија_уноса)-입력수)број=sizeof(Линија_уноса)-입력수;
+            for(unsigned 순번=0;순번<број;순번++)if(подаци->data.data[순번]==4){завршити_стање=0;број=순번;подаци->transferred=подаци->data.size;break;}
+            원격입력넣기(подаци->data.data,број);if(!подаци->transferred)подаци->transferred=број;
+            if(!број&&завршити_стање<0)쉬기=1;
             break;
         }
         case ASSH_EVENT_CHANNEL_EOF: break; /* stdin EOF does not close stdout. */

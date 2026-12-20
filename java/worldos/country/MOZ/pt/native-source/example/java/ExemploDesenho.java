@@ -7,6 +7,6 @@ public class ExemploDesenho {
         Português.nativo.tela.retângulo(600, 450, 28, 20, 0xff0000);
         Português.nativo.saídaTexto.gravar_linha("JAVA 그래픽: RGB");
         Português.nativo.saídaTexto.gravar_linha("Enter");
-        Português.nativo.tela.기다리기();
+        Português.nativo.tela.aguardarConclusão();
     }
 }

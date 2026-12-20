@@ -72,11 +72,11 @@ def Käivita_2():
             kest('echo recovered | wc -c','10\n')
             kest("python -c 'import jkoros; print(jkoros.read("+'"/작업/programm_f5044b9b.txt"'+"))'",'456','exit 0')
             kest('cd /; javac Hello.java','Compiled:','exit 0')
-            kest('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Fail('/작업/자바.txt')
+            kest('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Fail('/작업/Java.txt')
             kest('cd 작업; echo "echo script > 실행결과" > Käsk.sh; echo "false || echo recovered >> 실행결과" >> Käsk.sh; sh Käsk.sh')
             assert Fail('실행결과')==b'script\nrecovered\n'
             kest('rm 실행결과; echo "exit 7" > Välju_programm.sh; sh Välju_programm.sh; echo $?','7\n')
-            kest('rm Välju_programm.sh Käsk.sh programm_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            kest('rm Välju_programm.sh Käsk.sh programm_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             kinnitamine_aruanne['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             kest('echo history-proof','history-proof')
             TULEMUS=saatma(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert TULEMUS.count('history-proof')>=2, TULEMUS

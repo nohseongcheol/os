@@ -1,10 +1,10 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** 제한된 o_zaro_faol qobiq 문법. 파이프는 순차 bajarmoq_buyruq, 환경은 같은 셸에서 공유한다. */
 public final class qobiq_sintaksis {
-    static int[] manba = new int[4 * 4096], 종류 = new int[4 * 128], Bajarish = new int[4 * 128], 끝 = new int[4 * 128];
+    static int[] manba = new int[4 * 4096], jins = new int[4 * 128], Bajarish = new int[4 * 128], 끝 = new int[4 * 128];
     static int[] 변수이름 = new int[16 * 32], 변수값 = new int[16 * 256], 이름길이 = new int[16], VALUE_uzunlik = new int[16];
     static int[] ssenariy_VALUE = new int[4 * 16384];
-    static int holat_VALUE_e10195a1, 깊이, 쓴수;
+    static int holat_VALUE_e10195a1, Chuqurligi, 쓴수;
     static boolean 연결중, ssenariy_to_xtatmoq, kengaytma_xato;
     static boolean nom_belgi(int belgi_kodi) { return belgi_kodi >= 'a' && belgi_kodi <= 'z' || belgi_kodi >= 'A' && belgi_kodi <= 'Z' || belgi_kodi == '_' || belgi_kodi >= 128; }
     static boolean 이름뒤(int belgi_kodi) { return nom_belgi(belgi_kodi) || belgi_kodi >= '0' && belgi_kodi <= '9'; }
@@ -39,16 +39,16 @@ public final class qobiq_sintaksis {
                     if (수치) { Xato("번호를 지정한 Fayl 서술자 I_O 전환은 지원하지 않습니다"); return -1; }
                 }
             }
-            종류[maxsus_belgi + 총수] = 자료종류; Bajarish[maxsus_belgi + 총수] = Start_holat; 끝[maxsus_belgi + 총수] = 현재자리; 총수++;
+            jins[maxsus_belgi + 총수] = 자료종류; Bajarish[maxsus_belgi + 총수] = Start_holat; 끝[maxsus_belgi + 총수] = 현재자리; 총수++;
         }
         boolean 낱말 = false;
         for (int Loop_INDEX = 0; Loop_INDEX < 총수; Loop_INDEX++) {
-            int 임시값 = 종류[maxsus_belgi + Loop_INDEX];
+            int 임시값 = jins[maxsus_belgi + Loop_INDEX];
             if (임시값 == 0) 낱말 = true;
-            else if (임시값 >= 5) { if (++Loop_INDEX == 총수 || 종류[maxsus_belgi + Loop_INDEX] != 0) { Xato("I_O 전환에 Fayl 이름이 필요합니다"); return -1; } }
+            else if (임시값 >= 5) { if (++Loop_INDEX == 총수 || jins[maxsus_belgi + Loop_INDEX] != 0) { Xato("I_O 전환에 Fayl 이름이 필요합니다"); return -1; } }
             else { if (!낱말 || Loop_INDEX == 총수 - 1 && 임시값 != 1) { Xato("명령이 빠졌습니다"); return -1; } 낱말 = false; }
         }
-        if (총수 > 0 && !낱말 && 종류[maxsus_belgi + 총수 - 1] != 1) { Xato("명령이 빠졌습니다"); return -1; }
+        if (총수 > 0 && !낱말 && jins[maxsus_belgi + 총수 - 1] != 1) { Xato("명령이 빠졌습니다"); return -1; }
         return 총수;
     }
     static boolean 구간말(int[] ma_lumotlar_ARRAY, int mahalliy_Start, int kiritish_COUNT, String belgi_holat) {
@@ -126,17 +126,17 @@ public final class qobiq_sintaksis {
         int 읽는자리 = 0, 조건성립 = 1;
         while (읽는자리 < 총수) {
             int Guruh_to_xtatmoq = 읽는자리;
-            while (Guruh_to_xtatmoq < 총수 && (종류[중첩깊이 * 128 + Guruh_to_xtatmoq] == 0 || 종류[중첩깊이 * 128 + Guruh_to_xtatmoq] >= 4)) Guruh_to_xtatmoq++;
+            while (Guruh_to_xtatmoq < 총수 && (jins[중첩깊이 * 128 + Guruh_to_xtatmoq] == 0 || jins[중첩깊이 * 128 + Guruh_to_xtatmoq] >= 4)) Guruh_to_xtatmoq++;
             boolean bajarmoq = 조건성립 == 1 || 조건성립 == 2 && holat_VALUE_e10195a1 == 0 || 조건성립 == 3 && holat_VALUE_e10195a1 != 0;
             if (bajarmoq) {
                 boolean 이전자리 = false;
                 while (읽는자리 < Guruh_to_xtatmoq) {
-                    int Keyingi_holat = 읽는자리; while (Keyingi_holat < Guruh_to_xtatmoq && 종류[중첩깊이 * 128 + Keyingi_holat] != 4) Keyingi_holat++;
+                    int Keyingi_holat = 읽는자리; while (Keyingi_holat < Guruh_to_xtatmoq && jins[중첩깊이 * 128 + Keyingi_holat] != 4) Keyingi_holat++;
                     boolean ulash_oqim = Keyingi_holat < Guruh_to_xtatmoq; int 입력쪽 = -1, 출력쪽 = -1, 출력방식 = 0;
                     명령해석기.token_COUNT = 0; 쓴수 = 0; kengaytma_xato = false;
                     for (int Loop_INDEX = 읽는자리; Loop_INDEX < Keyingi_holat; Loop_INDEX++) {
-                        int 자료종류 = 종류[중첩깊이 * 128 + Loop_INDEX];
-                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { Xato("입력 전환이 겹쳤습니다"); return; } 입력쪽 = ++Loop_INDEX; } else { if (출력쪽 >= 0) { Xato("출력 전환이 겹쳤습니다"); return; } 출력쪽 = ++Loop_INDEX; 출력방식 = 자료종류; } continue; }
+                        int 자료종류 = jins[중첩깊이 * 128 + Loop_INDEX];
+                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { Xato("Kiritish 전환이 겹쳤습니다"); return; } 입력쪽 = ++Loop_INDEX; } else { if (출력쪽 >= 0) { Xato("출력 전환이 겹쳤습니다"); return; } 출력쪽 = ++Loop_INDEX; 출력방식 = 자료종류; } continue; }
                         if (명령해석기.token_COUNT == 32) { Xato("인수가 너무 많습니다"); return; }
                         int dalil_INDEX = 명령해석기.token_COUNT++; 명령해석기.시작점[dalil_INDEX] = 쓴수;
                         if (!Word_VALUE(Loop_INDEX, 중첩깊이)) return;
@@ -155,7 +155,7 @@ public final class qobiq_sintaksis {
                         if (입출력바꿈 == 0) 셸입출력.입력파일 = 처리값; else 셸입출력.chiqish_fayli = 처리값;
                     }
                     셸입출력.Ruxsatnoma_o_zaro_faol = 중첩깊이 == 0 && 읽는자리 == 0 && Keyingi_holat == 총수;
-                    깊이 = 중첩깊이; 명령해석기.o_lchov = 0; yozuv_taxtasi.입출력전환(1);
+                    Chuqurligi = 중첩깊이; 명령해석기.o_lchov = 0; yozuv_taxtasi.입출력전환(1);
                     명령해석기.Buyruq();
                     yozuv_taxtasi.Terminal(3);
                     int 반환값 = 명령해석기.o_lchov, oqim_xato = 셸입출력.to_xtab_qolish_VALUE;
@@ -166,13 +166,13 @@ public final class qobiq_sintaksis {
                     이전자리 = true; 읽는자리 = Keyingi_holat + 1;
                 }
             }
-            if (Guruh_to_xtatmoq < 총수) 조건성립 = 종류[중첩깊이 * 128 + Guruh_to_xtatmoq];
+            if (Guruh_to_xtatmoq < 총수) 조건성립 = jins[중첩깊이 * 128 + Guruh_to_xtatmoq];
             읽는자리 = Guruh_to_xtatmoq + 1;
         }
     }
     static void bajarmoq_fayl() {
-        if (명령해석기.token_COUNT != 2 || 깊이 >= 3) { 명령해석기.o_lchov = 2; 단말.Yozish("사용법: sh Fayl (ichiga_joylangan_VALUE 깊이 <= 3)\n"); return; }
-        int 중첩깊이 = 깊이 + 1, 처리값 = 명령해석기.yo_l(1); if (처리값 >= 0) 처리값 = Xotira_Fayllar.Ochish(0);
+        if (명령해석기.token_COUNT != 2 || Chuqurligi >= 3) { 명령해석기.o_lchov = 2; 단말.Yozish("사용법: sh Fayl (ichiga_joylangan_VALUE Chuqurligi <= 3)\n"); return; }
+        int 중첩깊이 = Chuqurligi + 1, 처리값 = 명령해석기.yo_l(1); if (처리값 >= 0) 처리값 = Xotira_Fayllar.Ochish(0);
         if (처리값 < 0) { 명령해석기.Xato(처리값); return; }
         int kiritish_COUNT = 0, bayt_ma_lumotlar;
         while ((bayt_ma_lumotlar = Xotira_Fayllar.Oʻqish(처리값)) != 256 && bayt_ma_lumotlar >= 0 && kiritish_COUNT < 16384) ssenariy_VALUE[중첩깊이 * 16384 + kiritish_COUNT++] = bayt_ma_lumotlar;
@@ -182,6 +182,6 @@ public final class qobiq_sintaksis {
             int 유효길이 = to_xtatmoq_holat - 읽는자리; if (유효길이 > 0 && ssenariy_VALUE[중첩깊이 * 16384 + to_xtatmoq_holat - 1] == 13) 유효길이--;
             bajarmoq_buyruq(ssenariy_VALUE, 중첩깊이 * 16384 + 읽는자리, 유효길이, 중첩깊이); 읽는자리 = to_xtatmoq_holat + 1;
         }
-        명령해석기.o_lchov = holat_VALUE_e10195a1; ssenariy_to_xtatmoq = false; 깊이 = 중첩깊이 - 1;
+        명령해석기.o_lchov = holat_VALUE_e10195a1; ssenariy_to_xtatmoq = false; Chuqurligi = 중첩깊이 - 1;
     }
 }

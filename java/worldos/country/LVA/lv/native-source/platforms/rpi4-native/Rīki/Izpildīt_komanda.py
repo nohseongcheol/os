@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(Teksts):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', Teksts):
         raise argparse.ArgumentTypeError('izšķirtspēja_VALUE formāts_VALUE: 1920x1080')
-    너비, 높이 = map(int, Teksts.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('Atbalsts_VALUE klips: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    platums, augstums = map(int, Teksts.split('x'))
+    if not (640 <= platums <= 1920 and 480 <= augstums <= 1080):
+        raise argparse.ArgumentTypeError('Atbalsts_VALUE klips: platums 640~1920, augstums 480~1080')
+    return platums, augstums
 
 
 def Komanda(izšķirtspēja_VALUE=(640, 480)):
@@ -61,17 +61,17 @@ def Komanda(izšķirtspēja_VALUE=(640, 480)):
     지원목록 = subprocess.check_output(Fons_VALUE + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = 해상도읽기('{}x{}'.format(*izšķirtspēja_VALUE))
+    platums, augstums = 해상도읽기('{}x{}'.format(*izšķirtspēja_VALUE))
     return Fons_VALUE + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
-                   '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
+                   '-global', 'bcm2835-fb.xres=' + str(platums),
+                   '-global', 'bcm2835-fb.yres=' + str(augstums), '-kernel',
                    str(Project_sakne / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
 
 def Palaist():
     parsētājs = argparse.ArgumentParser(description='savs Java Pi4 kodols_VALUE. 직렬 셸은 Ctrl+A X, --desktop은 Ctrl+C로 Iziet_programma.')
     parsētājs.add_argument('--display', default='none', help='none 또는 gtk/sdl (viesot Atbalsts_VALUE 필요)')
-    parsētājs.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 화면 Izmērs. 예: 1920x1080; noklusējuma_vērtība 640x480')
+    parsētājs.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 ekrāns Izmērs. 예: 1920x1080; noklusējuma_vērtība 640x480')
     parsētājs.add_argument('--vnc', help='예: 127.0.0.1:2 → VNC 포트 5902. Atslēga_VALUE 입력은 UART 터미널에서 합니다.')
     parsētājs.add_argument('--desktop', action='store_true', help='VNC 키보드/한글 입력을 UART로 연결하고 GUI 터미널을 엽니다.')
     parsētājs.add_argument('--port', type=int, default=5902, help='--desktop의 localhost VNC 포트')

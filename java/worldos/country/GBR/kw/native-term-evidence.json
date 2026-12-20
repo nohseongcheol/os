@@ -38,5 +38,634 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Settyansow",
+      "오류": "Gwall",
+      "크기": "Myns",
+      "파일": "Restren",
+      "도구": "Toulys",
+      "취소": "Hedhi",
+      "파일명": "Hanow_an_restren",
+      "기계": "jynn",
+      "너비": "lester",
+      "높이": "ughelder",
+      "둘": "dew",
+      "색": "liw",
+      "설명": "Deskrifans",
+      "암호": "Ger_tremena",
+      "언어": "yeth",
+      "오른쪽": "dyghow",
+      "왼쪽": "kledh",
+      "이름": "hanow",
+      "인수": "oberadow",
+      "정수": "kowlniver",
+      "초": "eylen",
+      "하나": "un",
+      "거리": "pellder",
+      "결과": "holyans",
+      "규칙": "rewl",
+      "길이": "hys",
+      "내용": "dalgh",
+      "넷째": "peswara",
+      "다섯째": "pympes",
+      "단어": "ger",
+      "둘째": "eyl",
+      "모양": "furv",
+      "목표": "gol",
+      "바이트": "bayt",
+      "셋째": "tressa",
+      "소유자": "perghen",
+      "속도": "tooth",
+      "수": "niver",
+      "시간": "amser",
+      "실패": "falladow",
+      "이유": "poll",
+      "종류": "kinda",
+      "첫째": "kynsa",
+      "test_낱말": "test_ger",
+      "test_언어": "test_yeth",
+      "계속": "Pesya",
+      "내려받기": "Iskarga",
+      "다음": "Nessa",
+      "닫기": "Degea",
+      "도움말": "Gweres",
+      "뒤로": "War_lergh",
+      "성공": "Sewena",
+      "자바": "Java",
+      "저장": "Gwitha",
+      "파이썬": "Python",
+      "판번호": "Gwersyon"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "거리": [
+      "pellder",
+      "wikt-native/Cornish"
+    ],
+    "결과": [
+      "holyans",
+      "plm/28493536/cor-000"
+    ],
+    "계속": [
+      "Pesya",
+      "commonvoice/kw/pages/contribute/common.ftl#continue"
+    ],
+    "규칙": [
+      "rewl",
+      "wikt-native/Cornish"
+    ],
+    "기계": [
+      "jynn",
+      "wikt/machine"
+    ],
+    "길이": [
+      "hys",
+      "wikt-native/Cornish",
+      {
+        "entry_language": "Cornish",
+        "form": "hes",
+        "language": "cnx",
+        "relation": "inherited"
+      }
+    ],
+    "내려받기": [
+      "Iskarga",
+      "commonvoice/kw/pages/datasets.ftl#download"
+    ],
+    "내용": [
+      "dalgh",
+      "wikt-native/Cornish",
+      {
+        "entry_language": "Cornish",
+        "form": "*dalɣ-",
+        "language": "cel-bry-pro",
+        "relation": "inherited"
+      }
+    ],
+    "너비": [
+      "lester",
+      "wd/P2049"
+    ],
+    "넷째": [
+      "peswara",
+      "wikt-native/Cornish"
+    ],
+    "높이": [
+      "ughelder",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "pympes",
+      "wikt-native/Cornish"
+    ],
+    "다음": [
+      "Nessa",
+      "commonvoice/kw/pages/demo.ftl#card-button-next"
+    ],
+    "단어": [
+      "ger",
+      "plm/28603212/cor-000",
+      {
+        "entry_language_code": "kw",
+        "form": "*gėr",
+        "language": "cel-bry-pro",
+        "relation": "inherited"
+      }
+    ],
+    "닫기": [
+      "Degea",
+      "commonvoice/kw/pages/profile/info.ftl#profile-close"
+    ],
+    "도구": [
+      "Toulys",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "Gweres",
+      "commonvoice/kw/pages/common.ftl#help"
+    ],
+    "둘": [
+      "dew",
+      "wikt/two",
+      {
+        "entry_language": "Cornish",
+        "form": "*dow",
+        "language": "cel-bry-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "eyl",
+      "wikt-native/Cornish",
+      {
+        "entry_language": "Cornish",
+        "form": "*ėl",
+        "language": "cel-bry-pro",
+        "relation": "inherited"
+      }
+    ],
+    "뒤로": [
+      "War-lergh",
+      "commonvoice/kw/pages/demo.ftl#card-button-back"
+    ],
+    "모양": [
+      "furv",
+      "wikt-native/Cornish",
+      {
+        "entry_language": "Cornish",
+        "form": "furf",
+        "language": "oco",
+        "relation": "inherited"
+      }
+    ],
+    "목표": [
+      "gol",
+      "wikt-native/Cornish",
+      {
+        "entry_language": "Cornish",
+        "form": "goal",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "바이트": [
+      "bayt",
+      "wikt-native/Cornish",
+      {
+        "entry_language": "Cornish",
+        "form": "byte",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "색": [
+      "liw",
+      "wd/Q1075",
+      {
+        "entry_language": "Cornish",
+        "form": "liu",
+        "language": "oco",
+        "relation": "inherited"
+      }
+    ],
+    "설명": [
+      "Deskrifans",
+      "mw/listfiles_description"
+    ],
+    "설정": [
+      "Settyansow",
+      "commonvoice/kw/pages/profile/info.ftl#settings"
+    ],
+    "성공": [
+      "Sewena",
+      "commonvoice/kw/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "tressa",
+      "wikt-native/Cornish",
+      {
+        "entry_language": "Cornish",
+        "form": "tresse",
+        "language": "cnx",
+        "relation": "inherited"
+      }
+    ],
+    "소유자": [
+      "perghen",
+      "wikt-native/Cornish"
+    ],
+    "속도": [
+      "tooth",
+      "wikt-native/Cornish"
+    ],
+    "수": [
+      "niver",
+      "plm/27917043/cor-000",
+      {
+        "entry_language_code": "kw",
+        "form": "*niβ̃er",
+        "language": "cel-bry-pro",
+        "relation": "inherited"
+      }
+    ],
+    "시간": [
+      "amser",
+      "plm/28534963/cor-000"
+    ],
+    "실패": [
+      "falladow",
+      "wikt-native/Cornish"
+    ],
+    "암호": [
+      "Ger-tremena",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "yeth",
+      "wd/Q34770",
+      {
+        "entry_language": "Cornish",
+        "form": "*jeiθ",
+        "language": "cel-bry-pro",
+        "relation": "inherited"
+      }
+    ],
+    "오른쪽": [
+      "dyghow",
+      "wikt/right",
+      {
+        "entry_language_code": "kw",
+        "form": "dehow",
+        "language": "cnx",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "kledh",
+      "wikt/left",
+      {
+        "entry_language_code": "kw",
+        "form": "*kleð",
+        "language": "cel-bry-pro",
+        "relation": "inherited"
+      }
+    ],
+    "이름": [
+      "hanow",
+      "wikt/name",
+      {
+        "entry_language": "Cornish",
+        "form": "*anw",
+        "language": "cel-bry-pro",
+        "relation": "inherited"
+      }
+    ],
+    "이유": [
+      "poll",
+      "wikt-native/Cornish",
+      {
+        "entry_language": "Cornish",
+        "form": "*puɨll",
+        "language": "cel-bry-pro",
+        "relation": "inherited"
+      }
+    ],
+    "인수": [
+      "oberadow",
+      "wikt/argument"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Gwitha",
+      "commonvoice/kw/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "정수": [
+      "kowlniver",
+      "wikt/integer"
+    ],
+    "종류": [
+      "kinda",
+      "wikt-native/Cornish",
+      {
+        "entry_language": "Cornish",
+        "form": "kynde",
+        "language": "enm",
+        "relation": "borrowed"
+      }
+    ],
+    "첫째": [
+      "kynsa",
+      "wikt-native/Cornish",
+      {
+        "entry_language": "Cornish",
+        "form": "*kɨnthaβ̃",
+        "language": "cel-bry-pro",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "eylen",
+      "wd/Q11574"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Gwersyon",
+      "commonvoice/kw/pages/datasets.ftl#dataset-version"
+    ],
+    "하나": [
+      "un",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Cornish/pellder": {
+      "url": "https://en.wiktionary.org/wiki/pellder#Cornish",
+      "language": "kw"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "commonvoice/kw/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kw/pages/contribute/common.ftl"
+    },
+    "wikt-native/Cornish/rewl": {
+      "url": "https://en.wiktionary.org/wiki/rewl#Cornish",
+      "language": "kw"
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "wikt-native/Cornish/hys": {
+      "url": "https://en.wiktionary.org/wiki/hys#Cornish",
+      "language": "kw"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "commonvoice/kw/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kw/pages/datasets.ftl"
+    },
+    "wikt-native/Cornish/dalgh": {
+      "url": "https://en.wiktionary.org/wiki/dalgh#Cornish",
+      "language": "kw"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt-native/Cornish/peswara": {
+      "url": "https://en.wiktionary.org/wiki/peswara#Cornish",
+      "language": "kw"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt-native/Cornish/pympes": {
+      "url": "https://en.wiktionary.org/wiki/pympes#Cornish",
+      "language": "kw"
+    },
+    "commonvoice/kw/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kw/pages/demo.ftl"
+    },
+    "commonvoice/kw/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kw/pages/profile/info.ftl"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/kw/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kw/pages/common.ftl"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Cornish/eyl": {
+      "url": "https://en.wiktionary.org/wiki/eyl#Cornish",
+      "language": "kw"
+    },
+    "commonvoice/kw/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kw/pages/demo.ftl"
+    },
+    "wikt-native/Cornish/furv": {
+      "url": "https://en.wiktionary.org/wiki/furv#Cornish",
+      "language": "kw"
+    },
+    "wikt-native/Cornish/gol": {
+      "url": "https://en.wiktionary.org/wiki/gol#Cornish",
+      "language": "kw"
+    },
+    "wikt-native/Cornish/bayt": {
+      "url": "https://en.wiktionary.org/wiki/bayt#Cornish",
+      "language": "kw"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "commonvoice/kw/pages/profile/info.ftl#settings": {
+      "key": "settings",
+      "english": "Settings",
+      "korean": "설정",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kw/pages/profile/info.ftl"
+    },
+    "commonvoice/kw/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kw/pages/contribute/common.ftl"
+    },
+    "wikt-native/Cornish/tressa": {
+      "url": "https://en.wiktionary.org/wiki/tressa#Cornish",
+      "language": "kw"
+    },
+    "wikt-native/Cornish/perghen": {
+      "url": "https://en.wiktionary.org/wiki/perghen#Cornish",
+      "language": "kw"
+    },
+    "wikt-native/Cornish/tooth": {
+      "url": "https://en.wiktionary.org/wiki/tooth#Cornish",
+      "language": "kw"
+    },
+    "wikt-native/Cornish/falladow": {
+      "url": "https://en.wiktionary.org/wiki/falladow#Cornish",
+      "language": "kw"
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "wikt-native/Cornish/poll": {
+      "url": "https://en.wiktionary.org/wiki/poll#Cornish",
+      "language": "kw"
+    },
+    "wikt/argument": {
+      "url": "https://en.wiktionary.org/wiki/argument#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/kw/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kw/pages/profile/info.ftl"
+    },
+    "wikt/integer": {
+      "url": "https://en.wiktionary.org/wiki/integer#English"
+    },
+    "wikt-native/Cornish/kinda": {
+      "url": "https://en.wiktionary.org/wiki/kinda#Cornish",
+      "language": "kw"
+    },
+    "wikt-native/Cornish/kynsa": {
+      "url": "https://en.wiktionary.org/wiki/kynsa#Cornish",
+      "language": "kw"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "commonvoice/kw/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kw/pages/datasets.ftl"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ger",
+      "subject_role": "단어",
+      "attestation": [
+        "ger",
+        "plm/28603212/cor-000",
+        {
+          "entry_language_code": "kw",
+          "form": "*gėr",
+          "language": "cel-bry-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_yeth",
+      "subject_role": "언어",
+      "attestation": [
+        "yeth",
+        "wd/Q34770",
+        {
+          "entry_language": "Cornish",
+          "form": "*jeiθ",
+          "language": "cel-bry-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

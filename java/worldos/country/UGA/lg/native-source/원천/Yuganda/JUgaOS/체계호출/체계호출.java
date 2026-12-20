@@ -4,9 +4,9 @@ package Yuganda.JUgaOS.체계호출;
 import Yuganda.JUgaOS.기억공간.쪽관리자;
 import Yuganda.JUgaOS.작업.과정;
 import Yuganda.JUgaOS.작업.배정기;
-import Yuganda.JUgaOS.파일체계.실행파일적재기;
-import Yuganda.JUgaOS.파일체계.파일체계;
-import Yuganda.JUgaOS.파일체계.파일정보;
+import Yuganda.JUgaOS.Sisitemu_ya_fayiro.실행파일적재기;
+import Yuganda.JUgaOS.Sisitemu_ya_fayiro.Sisitemu_ya_fayiro;
+import Yuganda.JUgaOS.Sisitemu_ya_fayiro.파일정보;
 import Yuganda.JUgaOS.핵심.하드웨어;
 import Yuganda.JUgaOS.입력.입력관리자;
 import Yuganda.JUgaOS.입력.입력사건;
@@ -18,15 +18,15 @@ public final class 체계호출 {
     public static final int 찾기현재 = 1;
     public static final int 찾기끝 = 2;
 
-    private final 파일체계 파일체계;
+    private final Sisitemu_ya_fayiro Sisitemu_ya_fayiro;
     private final 쪽관리자 쪽관리;
     private final 배정기 배정기;
     private final 실행파일적재기 적재기 = new 실행파일적재기();
     private final 하드웨어 장치;
     private final 입력관리자 입력관리;
 
-    public 체계호출(파일체계 파일체계, 쪽관리자 쪽관리, 배정기 배정기, 하드웨어 장치, 입력관리자 입력관리) {
-        this.파일체계 = 파일체계;
+    public 체계호출(Sisitemu_ya_fayiro Sisitemu_ya_fayiro, 쪽관리자 쪽관리, 배정기 배정기, 하드웨어 장치, 입력관리자 입력관리) {
+        this.Sisitemu_ya_fayiro = Sisitemu_ya_fayiro;
         this.쪽관리 = 쪽관리;
         this.배정기 = 배정기;
         this.장치 = 장치;
@@ -91,7 +91,7 @@ public final class 체계호출 {
     }
 
     public int 접근가능(String Linnya, int 방식) {
-        파일정보 정보 = 파일체계.정보(Linnya);
+        파일정보 정보 = Sisitemu_ya_fayiro.정보(Linnya);
         if (정보 == null) {
             return -2;
         }
@@ -162,7 +162,7 @@ public final class 체계호출 {
     }
 
     public 파일정보 파일정보(String Linnya) {
-        return 파일체계.정보(Linnya);
+        return Sisitemu_ya_fayiro.정보(Linnya);
     }
 
     public 과정 과정복제(과정 부모) {

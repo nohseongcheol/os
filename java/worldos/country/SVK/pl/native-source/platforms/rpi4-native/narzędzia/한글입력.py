@@ -15,7 +15,7 @@ Klucz_Układ = dict(zip('rRseEfaqQtTdwWczxvgkoiOjpuPhynbml',
 겹끝소리 = {('ㄱ','ㅅ'):'ㄳ',('ㄴ','ㅈ'):'ㄵ',('ㄴ','ㅎ'):'ㄶ',
           ('ㄹ','ㄱ'):'ㄺ',('ㄹ','ㅁ'):'ㄻ',('ㄹ','ㅂ'):'ㄼ',('ㄹ','ㅅ'):'ㄽ',
           ('ㄹ','ㅌ'):'ㄾ',('ㄹ','ㅍ'):'ㄿ',('ㄹ','ㅎ'):'ㅀ',('ㅂ','ㅅ'):'ㅄ'}
-끝소리가르기 = {WARTOŚĆ: 한쌍 for 한쌍,WARTOŚĆ in 겹끝소리.items()}
+끝소리가르기 = {WARTOŚĆ: para for para,WARTOŚĆ in 겹끝소리.items()}
 
 
 class 한글조합:
@@ -59,8 +59,8 @@ class 한글조합:
                 첫소리,가운뎃소리,끝소리 = dane_znakowe,'',''
                 Historia = [('','','')]
         elif 끝소리:
-            왼쪽,PRAWY = 끝소리가르기.get(끝소리, ('',끝소리))
-            자신.Stan_KOD = 첫소리,가운뎃소리,왼쪽
+            lewy,PRAWY = 끝소리가르기.get(끝소리, ('',끝소리))
+            자신.Stan_KOD = 첫소리,가운뎃소리,lewy
             확정글 = 자신.tekst()
             첫소리,가운뎃소리,끝소리 = PRAWY,dane_znakowe,''
             Historia = [('','',''),(PRAWY,'','')]

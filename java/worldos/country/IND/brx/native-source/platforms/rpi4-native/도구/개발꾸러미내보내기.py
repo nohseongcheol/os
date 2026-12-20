@@ -27,19 +27,19 @@ def 시작():
             기준 / 'build/user/runtime.o': 'lib/runtime.o',
             기준 / 'build/libposix-kor-user.a': 'lib/libposix-kor-user.a',
             기준 / '사용자/파일예제.cpp': 'examples/파일예제.cpp',
-            기준 / '예제/한글코딩/인사.c': 'examples/인사.c',
-            기준 / '예제/한글코딩/흐름.c': 'examples/흐름.c',
-            기준 / '예제/한글코딩/인사.cpp': 'examples/인사.cpp',
+            기준 / 'बिदिन्थि/한글코딩/인사.c': 'examples/인사.c',
+            기준 / 'बिदिन्थि/한글코딩/흐름.c': 'examples/흐름.c',
+            기준 / 'बिदिन्थि/한글코딩/인사.cpp': 'examples/인사.cpp',
             기준 / '사용자/통신예제.cpp': 'examples/통신예제.cpp',
             기준 / 'build/user/demo.elf': 'examples/demo.elf',
             기준 / 'build/user/network.elf': 'examples/network.elf',
         }
         꾸러미명세 = {'abi': 'JKOROS AArch64 EL0 v1', 'libc': False, 'libstdcxx': False, 'sha256': {}}
-        for 원본자료, 대상 in 파일목록.items():
-            목적자료주소 = 개발꾸러미 / 대상
+        for 원본자료, थांखिनाय in 파일목록.items():
+            목적자료주소 = 개발꾸러미 / थांखिनाय
             목적자료주소.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(str(원본자료), str(목적자료주소))
-            꾸러미명세['sha256'][대상] = hashlib.sha256(목적자료주소.read_bytes()).hexdigest()
+            꾸러미명세['sha256'][थांखिनाय] = hashlib.sha256(목적자료주소.read_bytes()).hexdigest()
         (개발꾸러미 / 'manifest.json').write_text(json.dumps(꾸러미명세, indent=2) + '\n')
         (개발꾸러미 / 'README.txt').write_text('JKOROS native AArch64 EL0 SDK, ABI v1.\n'
             'python3 compile.py examples/파일예제.cpp -o demo.elf\n'

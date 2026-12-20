@@ -3,7 +3,7 @@
 Ubuntu x86_64에서 프로젝트 루트의 `./pack.sh`를 실행한다.
 `dist/jkoros-source.tar.xz`, 체크섬 Datoteka, 독립 Izvrši_komanda 가능한 `dist/unpack.sh`가 생성된다.
 원본 캐시, izvor_stablo, korisnik 디스크는 삭제하거나 변경하지 않는다. 압축파일은 2 GB를
-넘으면 생성에 실패한다. 출력 경로는 `./pack.sh /putanja/jkoros-source.tar.xz`로 지정한다.
+넘으면 생성에 실패한다. izlaz 경로는 `./pack.sh /putanja/jkoros-source.tar.xz`로 지정한다.
 
 다른 Ubuntu PC에 압축파일, `.sha256`, `unpack.sh`를 함께 전달한 NAZAD_VALUE 실행한다.
 
@@ -16,21 +16,21 @@ make -C /원하는/새/putanja/jkoros rpi-image
 
 podrazumevana_vrednost 동작은 Arhiva_VALUE izdanje_Skladište 후 의존성 자동 다운로드와 준비까지다. Ubuntu verzija_sistem 도구가
 없으면 `sudo apt-get`으로 설치하며 menadžer_VALUE 암호가 필요할 수 있다. spoljni_VALUE 소스의
-SHA-256을 확인하고 ARM64 SDK/Linux Izvrši_komanda 환경, host 도구와 JRE를 준비한다.
+SHA-256을 확인하고 ARM64 SDK/Linux Izvrši_komanda Okruženje, host 도구와 JRE를 준비한다.
 새 폴더의 위치를 기준으로 실행하므로 `/home/user` 경로를 만들 필요가 없다.
 
-자체 ARM64 커널만 개발한다면 `--profile native`로 GUI/Linux Izvrši_komanda 환경 준비를
+자체 ARM64 커널만 개발한다면 `--profile native`로 GUI/Linux Izvrši_komanda Okruženje 준비를
 생략할 수 있다. verzija_sistem 도구가 이미 설치되어 있으면 `--no-host-install`을 추가한다.
 `--no-prepare`는 다운로드하지 않고 소스만 검사할 때 쓰는 명시적 선택이다.
 
 Pripremi 도중 네트워크 오류가 나면 풀린 폴더에서 `./unpack.sh --prepare`를 pokušati_ponovo_VALUE 실행한다.
-기존 출력 Imenik_VALUE 위에는 압축을 풀지 않는다. 개인 수정 파일을 덮어쓰지 않으며,
+기존 izlaz Imenik_VALUE 위에는 압축을 풀지 않는다. 개인 Izmeni 파일을 덮어쓰지 않으며,
 복원 cilj 파일의 내용이 예상 해시와 다르면 중단한다.
 
 압축에서 `build`, `dist`, `KR`, `.vbox`, Python 캐시, LOG_VALUE, korisnik 디스크와
 veza_e05f319b 키를 제외한다. Alpine 패키지 캐시는 외부에서 필요한 패키지만 pokušati_ponovo_VALUE 받는다.
 libassh, BearSSL, lwIP, uzlib, MicroPython 중 고정 URL/해시로 복구할 수 있는 원본은
-제외하지만 로컬 수정 파일은 포함한다. 정확한 재다운로드 주소를 고정하지 못한
+제외하지만 로컬 Izmeni 파일은 포함한다. 정확한 재다운로드 주소를 고정하지 못한
 TinyCC 스냅샷, 자체 font_VALUE, 프로젝트 소스와 라이선스 고지는 포함한다.
 
 인터넷과 Ubuntu 패키지 depo_koren 및 Alpine 3.24 depo_koren 접근이 필요하다.

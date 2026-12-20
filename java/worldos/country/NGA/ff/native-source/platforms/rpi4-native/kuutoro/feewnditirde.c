@@ -14,15 +14,15 @@ static void 글내보내기(const char *ɓoggol_keɓe){while(*ɓoggol_keɓe)okte
 static void 수치(unsigned 개수){char 둘째값[12];int 순번=0;do{둘째값[순번++]='0'+개수%10;개수/=10;}while(개수);while(순번)oktee_keɓe(둘째값[--순번]);}
 static void dirtinde_njaru(int 행위치,int 열위치){글내보내기("\033[");수치(행위치);oktee_keɓe(';');수치(열위치);oktee_keɓe('H');}
 static int 이전항목(int 자료위치){if(자료위치){자료위치--;while(자료위치>0&&(binndi[자료위치]&192)==128)자료위치--;}return 자료위치;}
-static int 다음(int 자료위치){if(자료위치<njuuteendi_njaru){자료위치++;while(자료위치<njuuteendi_njaru&&(binndi[자료위치]&192)==128)자료위치++;}return 자료위치;}
+static int Yeeso(int 자료위치){if(자료위치<njuuteendi_njaru){자료위치++;while(자료위치<njuuteendi_njaru&&(binndi[자료위치]&192)==128)자료위치++;}return 자료위치;}
 static int huutoraade(int 자료위치){while(자료위치>0&&binndi[자료위치-1]!='\n')자료위치--;return 자료위치;}
 static int 끝위치(int 자료위치){while(자료위치<njuuteendi_njaru&&binndi[자료위치]!='\n')자료위치++;return 자료위치;}
 static int 너비(unsigned 문자값){return 문자값>=196?2:1;}
-static int darol(int 자료위치){int 문자값=0;for(int 순번=huutoraade(자료위치);순번<자료위치;순번=다음(순번))문자값+=binndi[순번]=='\t'?4-문자값%4:너비(binndi[순번]);return 문자값;}
+static int darol(int 자료위치){int 문자값=0;for(int 순번=huutoraade(자료위치);순번<자료위치;순번=Yeeso(순번))문자값+=binndi[순번]=='\t'?4-문자값%4:너비(binndi[순번]);return 문자값;}
 static void aynirde(void){for(int 순번=0;순번<njuuteendi_njaru;순번++)firtude_keɓe[순번]=binndi[순번];firtude_njuuteendi=njuuteendi_njaru;위쪽=joopirdu_njaru;되돌림변경=변경됨;되돌림있음=1;}
 static void 바이트지우기(int 출발위치,int 도착위치){aynirde();for(int 순번=도착위치;순번<njuuteendi_njaru;순번++)binndi[출발위치+순번-도착위치]=binndi[순번];njuuteendi_njaru-=도착위치-출발위치;joopirdu_njaru=출발위치;변경됨=1;}
 static int 덧붙이기(const unsigned char *ɓoggol_keɓe,int 개수){if(개수>편집용량-njuuteendi_njaru){알림문="File full (16384 bytes)";return 0;}aynirde();for(int 순번=njuuteendi_njaru-1;순번>=joopirdu_njaru;순번--)binndi[순번+개수]=binndi[순번];for(int 순번=0;순번<개수;순번++)binndi[joopirdu_njaru+순번]=ɓoggol_keɓe[순번];njuuteendi_njaru+=개수;joopirdu_njaru+=개수;변경됨=1;return 1;}
-static void 세로이동(int 차이){int 열위치=darol(joopirdu_njaru),자료위치=huutoraade(joopirdu_njaru);if(차이<0){if(!자료위치)return;자료위치=huutoraade(자료위치-1);}else{자료위치=끝위치(자료위치);if(자료위치==njuuteendi_njaru)return;자료위치++;}int 문자값=0;while(자료위치<njuuteendi_njaru&&binndi[자료위치]!='\n'&&문자값<열위치){문자값+=binndi[자료위치]=='\t'?4-문자값%4:너비(binndi[자료위치]);자료위치=다음(자료위치);}joopirdu_njaru=자료위치;}
+static void 세로이동(int 차이){int 열위치=darol(joopirdu_njaru),자료위치=huutoraade(joopirdu_njaru);if(차이<0){if(!자료위치)return;자료위치=huutoraade(자료위치-1);}else{자료위치=끝위치(자료위치);if(자료위치==njuuteendi_njaru)return;자료위치++;}int 문자값=0;while(자료위치<njuuteendi_njaru&&binndi[자료위치]!='\n'&&문자값<열위치){문자값+=binndi[자료위치]=='\t'?4-문자값%4:너비(binndi[자료위치]);자료위치=Yeeso(자료위치);}joopirdu_njaru=자료위치;}
 static void 화면그리기(void){
     if(joopirdu_njaru>njuuteendi_njaru)joopirdu_njaru=njuuteendi_njaru;if(맨위>joopirdu_njaru)맨위=huutoraade(joopirdu_njaru);맨위=huutoraade(맨위);
     int 행위치=0;for(int 순번=맨위;순번<joopirdu_njaru;순번++)if(binndi[순번]=='\n')행위치++;
@@ -33,7 +33,7 @@ static void 화면그리기(void){
         dirtinde_njaru(반환값+1,1);글내보내기("\033[0m\033[2K");int 문자값=0,그려진상태=0;
         if(자료위치>=njuuteendi_njaru&&반환값>행위치){글내보내기("\033[90m~\033[0m");continue;}
         while(자료위치<njuuteendi_njaru&&binndi[자료위치]!='\n'){
-            int 다음위치=다음(자료위치),너비값=binndi[자료위치]=='\t'?4-문자값%4:너비(binndi[자료위치]);
+            int 다음위치=Yeeso(자료위치),너비값=binndi[자료위치]=='\t'?4-문자값%4:너비(binndi[자료위치]);
             if(문자값>=왼쪽&&문자값-왼쪽+너비값<열수){
                 if(binndi[자료위치]=='\t'){for(int 안쪽순번=0;안쪽순번<너비값;안쪽순번++)oktee_keɓe(' ');}else if(binndi[자료위치]<32||binndi[자료위치]==127){oktee_keɓe('?');}else for(int 안쪽순번=자료위치;안쪽순번<다음위치;안쪽순번++)oktee_keɓe(binndi[안쪽순번]);그려진상태+=너비값;
             }문자값+=너비값;자료위치=다음위치;
@@ -97,13 +97,13 @@ int huɓɓude_kuutoro_tafirde(int 무시값){
     글내보내기("\033[2J\033[H");출력비우기();
     int 앞부분=0,끝내기=0;
     while(!끝내기){화면그리기();int 셋째순번=누름값();if(셋째순번==27)셋째순번=탈출됨();알림문=0;
-        if(셋째순번==1001){세로이동(-1);continue;}if(셋째순번==1002){세로이동(1);continue;}if(셋째순번==1003){joopirdu_njaru=다음(joopirdu_njaru);continue;}if(셋째순번==1004){joopirdu_njaru=이전항목(joopirdu_njaru);continue;}
+        if(셋째순번==1001){세로이동(-1);continue;}if(셋째순번==1002){세로이동(1);continue;}if(셋째순번==1003){joopirdu_njaru=Yeeso(joopirdu_njaru);continue;}if(셋째순번==1004){joopirdu_njaru=이전항목(joopirdu_njaru);continue;}
         if(셋째순번==1005){joopirdu_njaru=huutoraade(joopirdu_njaru);continue;}if(셋째순번==1006){joopirdu_njaru=끝위치(joopirdu_njaru);continue;}
         if(셋째순번==1008||셋째순번==1009){for(int 순번=0;순번<행수-2;순번++)세로이동(셋째순번==1008?-1:1);continue;}
         if(tummbude){
             if(셋째순번==27||셋째순번==3){tummbude=0;continue;}
             if(셋째순번==127||셋째순번==8){if(joopirdu_njaru)바이트지우기(이전항목(joopirdu_njaru),joopirdu_njaru);continue;}
-            if(셋째순번==1007){if(joopirdu_njaru<njuuteendi_njaru)바이트지우기(joopirdu_njaru,다음(joopirdu_njaru));continue;}
+            if(셋째순번==1007){if(joopirdu_njaru<njuuteendi_njaru)바이트지우기(joopirdu_njaru,Yeeso(joopirdu_njaru));continue;}
             if(셋째순번==13)셋째순번=10;if(셋째순번==10||셋째순번==9||(셋째순번>=32&&셋째순번<256)){
                 unsigned char 둘째값[4];둘째값[0]=셋째순번;int 개수=셋째순번<128?1:셋째순번>=0xc2&&셋째순번<0xe0?2:셋째순번<0xf0?3:셋째순번<=0xf4?4:0;
                 if(!개수){알림문="Invalid UTF-8";continue;}int 유효함=1;for(int 순번=1;순번<개수;순번++){int 문자값=누름값();if(문자값<128||문자값>191){대기누름=문자값;유효함=0;break;}둘째값[순번]=문자값;}
@@ -111,13 +111,13 @@ int huɓɓude_kuutoro_tafirde(int 무시값){
             }continue;
         }
         if(앞부분){int 자료위치=앞부분;앞부분=0;if(자료위치=='g'&&셋째순번=='g'){joopirdu_njaru=0;continue;}if(자료위치=='Z'&&셋째순번=='Z'){끝내기=resde_njaru();continue;}if((자료위치=='d'&&셋째순번=='d')||(자료위치=='y'&&셋째순번=='y')){int 첫째값=huutoraade(joopirdu_njaru),둘째값=끝위치(joopirdu_njaru);if(둘째값<njuuteendi_njaru)둘째값++;waanjitaade_njuuteendi=둘째값-첫째값;for(int 순번=0;순번<waanjitaade_njuuteendi;순번++)복사자료[순번]=binndi[첫째값+순번];if(자료위치=='d')바이트지우기(첫째값,둘째값);continue;}}
-        if(셋째순번=='i'){tummbude=1;continue;}if(셋째순번=='a'){if(joopirdu_njaru<끝위치(joopirdu_njaru))joopirdu_njaru=다음(joopirdu_njaru);tummbude=1;continue;}
+        if(셋째순번=='i'){tummbude=1;continue;}if(셋째순번=='a'){if(joopirdu_njaru<끝위치(joopirdu_njaru))joopirdu_njaru=Yeeso(joopirdu_njaru);tummbude=1;continue;}
         if(셋째순번=='I'){joopirdu_njaru=huutoraade(joopirdu_njaru);tummbude=1;continue;}if(셋째순번=='A'){joopirdu_njaru=끝위치(joopirdu_njaru);tummbude=1;continue;}
         if(셋째순번=='o'||셋째순번=='O'){unsigned char diidol_taƴde='\n';joopirdu_njaru=셋째순번=='o'?끝위치(joopirdu_njaru):huutoraade(joopirdu_njaru);if(덧붙이기(&diidol_taƴde,1)){if(셋째순번=='O')joopirdu_njaru--;tummbude=1;}continue;}
-        if(셋째순번=='h'){joopirdu_njaru=이전항목(joopirdu_njaru);continue;}if(셋째순번=='l'){joopirdu_njaru=다음(joopirdu_njaru);continue;}if(셋째순번=='j'){세로이동(1);continue;}if(셋째순번=='k'){세로이동(-1);continue;}
+        if(셋째순번=='h'){joopirdu_njaru=이전항목(joopirdu_njaru);continue;}if(셋째순번=='l'){joopirdu_njaru=Yeeso(joopirdu_njaru);continue;}if(셋째순번=='j'){세로이동(1);continue;}if(셋째순번=='k'){세로이동(-1);continue;}
         if(셋째순번=='0'){joopirdu_njaru=huutoraade(joopirdu_njaru);continue;}if(셋째순번=='$'){joopirdu_njaru=끝위치(joopirdu_njaru);continue;}if(셋째순번=='G'){joopirdu_njaru=huutoraade(njuuteendi_njaru);continue;}
         if(셋째순번=='g'||셋째순번=='d'||셋째순번=='y'||셋째순번=='Z'){앞부분=셋째순번;continue;}
-        if(셋째순번=='x'||셋째순번==1007){if(joopirdu_njaru<njuuteendi_njaru)바이트지우기(joopirdu_njaru,다음(joopirdu_njaru));continue;}
+        if(셋째순번=='x'||셋째순번==1007){if(joopirdu_njaru<njuuteendi_njaru)바이트지우기(joopirdu_njaru,Yeeso(joopirdu_njaru));continue;}
         if(셋째순번=='p'&&waanjitaade_njuuteendi){joopirdu_njaru=끝위치(joopirdu_njaru);if(joopirdu_njaru<njuuteendi_njaru)joopirdu_njaru++;덧붙이기(복사자료,waanjitaade_njuuteendi);continue;}
         if(셋째순번=='u'&&되돌림있음){for(int 순번=0;순번<편집용량;순번++){unsigned char 둘째값=binndi[순번];binndi[순번]=firtude_keɓe[순번];firtude_keɓe[순번]=둘째값;}int 개수=njuuteendi_njaru;njuuteendi_njaru=firtude_njuuteendi;firtude_njuuteendi=개수;개수=joopirdu_njaru;joopirdu_njaru=위쪽;위쪽=개수;개수=변경됨;변경됨=되돌림변경;되돌림변경=개수;continue;}
         if(셋째순번==':'||셋째순번=='/'){끝내기=hirjinaango(셋째순번);continue;}if(셋째순번=='n'){다음찾기();continue;}

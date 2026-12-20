@@ -53,7 +53,7 @@ public final class 국가실행기 {
     }
     static String ແຮຊ_ຟາຍ(Path ທາງໂຄຈອນ) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] ຂໍ້ມູນ = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(ທາງໂຄຈອນ)) { for (int ຄວາມຍາວ_ຄ່າ; (ຄວາມຍາວ_ຄ່າ = 입력.read(ຂໍ້ມູນ)) >= 0;) 계산.update(ຂໍ້ມູນ,0,ຄວາມຍາວ_ຄ່າ); }
+        try (InputStream ຂາເຂົ້າ = Files.newInputStream(ທາງໂຄຈອນ)) { for (int ຄວາມຍາວ_ຄ່າ; (ຄວາມຍາວ_ຄ່າ = ຂາເຂົ້າ.read(ຂໍ້ມູນ)) >= 0;) 계산.update(ຂໍ້ມູນ,0,ຄວາມຍາວ_ຄ່າ); }
         return ແຮຊ_ຂໍ້ຄວາມ(계산.digest());
     }
     static String ແຮຊ_ຂໍ້ຄວາມ(byte[] ຂໍ້ມູນ) {
@@ -76,14 +76,14 @@ public final class 국가실행기 {
     static void ແຕກໄຟລ໌(Path ການສໍາເນົາ_ຄ່າ, Path ປາຍທາງ_ຄ່າ) throws Exception {
         for (String ຊື່ : 명령출력(Arrays.asList("tar","-tzf",ການສໍາເນົາ_ຄ່າ.toString())).split("\n")) 내부경로(ປາຍທາງ_ຄ່າ, ຊື່);
         for (String ສາຍ : 명령출력(Arrays.asList("tar","-tvzf",ການສໍາເນົາ_ຄ່າ.toString())).split("\n"))
-            if (!ສາຍ.isEmpty() && ສາຍ.charAt(0) != '-' && ສາຍ.charAt(0) != 'd') throw new IOException("외부 링크 또는 특수 파일을 포함한 의존성");
+            if (!ສາຍ.isEmpty() && ສາຍ.charAt(0) != '-' && ສາຍ.charAt(0) != 'd') throw new IOException("외부 링크 또는 ພິເສດ 파일을 포함한 의존성");
         Files.createDirectories(ປາຍທາງ_ຄ່າ);
         int ສະຖານະ_ຄ່າ = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",ການສໍາເນົາ_ຄ່າ.toString(),"-C",ປາຍທາງ_ຄ່າ.toString()).inheritIO().start().waitFor();
         if (ສະຖານະ_ຄ່າ != 0) throw new IOException("의존성 ການສໍາເນົາ_ຄ່າ ເວີຊັນ_ບ່ອນເກັບຂໍ້ມູນ ຫຼົ້ມເຫຼວ_ຄ່າ");
     }
-    static void 호출(Path 작업경로, Path ເຄື່ອງມື, List<String> 인수, Map<String,String> 환경) throws Exception {
+    static void 호출(Path 작업경로, Path ເຄື່ອງມື, List<String> 인수, Map<String,String> ສະພາບແວດລ້ອມ) throws Exception {
         List<String> ຄໍາສັ່ງ_1f12b8e2 = new ArrayList<>(Arrays.asList("python3", ເຄື່ອງມື.toString())); ຄໍາສັ່ງ_1f12b8e2.addAll(인수);
-        ProcessBuilder ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ = new ProcessBuilder(ຄໍາສັ່ງ_1f12b8e2).directory(작업경로.toFile()).inheritIO(); ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ.environment().putAll(환경);
+        ProcessBuilder ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ = new ProcessBuilder(ຄໍາສັ່ງ_1f12b8e2).directory(작업경로.toFile()).inheritIO(); ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ.environment().putAll(ສະພາບແວດລ້ອມ);
         int ສະຖານະ_ຄ່າ = ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ.start().waitFor(); if (ສະຖານະ_ຄ່າ != 0) throw new IOException("ເຄື່ອງມື ຫຼົ້ມເຫຼວ_ຄ່າ: " + ເຄື່ອງມື + " (" + ສະຖານະ_ຄ່າ + ")");
     }
     @SuppressWarnings("unchecked")
@@ -104,40 +104,40 @@ public final class 국가실행기 {
         if (!ແຮຊ_ຟາຍ(ການສໍາເນົາ_ຄ່າ).equals(기대해시)) throw new IOException("의존성 SHA-256 불일치");
         Path 표식 = ແຫຼ່ງທີ່ມາ_ຕົ້ນໄມ້.resolve(".vendor-sha256");
         if (!Files.isRegularFile(표식) || !Files.readString(표식).trim().equals(기대해시)) { ແຕກໄຟລ໌(ການສໍາເນົາ_ຄ່າ, ແຫຼ່ງທີ່ມາ_ຕົ້ນໄມ້); Files.writeString(표식,기대해시 + "\n"); }
-        Map<String,String> 환경 = new HashMap<>(System.getenv());
+        Map<String,String> ສະພາບແວດລ້ອມ = new HashMap<>(System.getenv());
         Path ipConfig = null;
-        if (환경.containsKey("IP_CONFIG")) ipConfig = Paths.get(환경.get("IP_CONFIG")).toAbsolutePath().normalize();
+        if (ສະພາບແວດລ້ອມ.containsKey("IP_CONFIG")) ipConfig = Paths.get(ສະພາບແວດລ້ອມ.get("IP_CONFIG")).toAbsolutePath().normalize();
         else for (Path parent = ໂຄງ_ການ_ເລກຮາກ; parent != null; parent = parent.getParent()) {
             if (Files.isRegularFile(parent.resolve("ip.conf"))) { ipConfig = parent.resolve("ip.conf"); break; }
         }
         if (ipConfig == null) ipConfig = ແຫຼ່ງທີ່ມາ_ຕົ້ນໄມ້.resolve("ip.conf");
         if (!Files.isRegularFile(ipConfig)) throw new IOException("Missing ip.conf: " + ipConfig);
-        환경.put("IP_CONFIG", ipConfig.toString());
-        if (Arrays.asList("run","desktop","test-system").contains(ຄໍາສັ່ງ) && !환경.containsKey("QEMU_AARCH64")) {
+        ສະພາບແວດລ້ອມ.put("IP_CONFIG", ipConfig.toString());
+        if (Arrays.asList("run","desktop","test-system").contains(ຄໍາສັ່ງ) && !ສະພາບແວດລ້ອມ.containsKey("QEMU_AARCH64")) {
             Path ແອັບ_ຕົວເປີດໃຊ້ = ແຫຼ່ງ_ຄ່າ.resolve("host/qemu"), 실행기표식 = ແຫຼ່ງ_ຄ່າ.resolve("host/.qemu-sha256");
             String ຕົວເປີດໃຊ້_ແຮຊ = (String)ການຕັ້ງຄ່າ.get("qemu_sha256");
             if (!Files.isRegularFile(ແອັບ_ຕົວເປີດໃຊ້) || !Files.isRegularFile(실행기표식) || !Files.readString(실행기표식).trim().equals(ຕົວເປີດໃຊ້_ແຮຊ)) {
                 Path ຕົວເປີດໃຊ້_ການສໍາເນົາ = ແຫຼ່ງ_ຄ່າ.resolve("qemu-host.tar.gz"); if (!ແຮຊ_ຟາຍ(ຕົວເປີດໃຊ້_ການສໍາເນົາ).equals(ຕົວເປີດໃຊ້_ແຮຊ)) throw new IOException("QEMU SHA-256 불일치");
                 ແຕກໄຟລ໌(ຕົວເປີດໃຊ້_ການສໍາເນົາ,ແຫຼ່ງ_ຄ່າ.resolve("host")); Files.writeString(실행기표식,ຕົວເປີດໃຊ້_ແຮຊ + "\n");
             }
-            환경.put("QEMU_AARCH64",ແອັບ_ຕົວເປີດໃຊ້.toString());
+            ສະພາບແວດລ້ອມ.put("QEMU_AARCH64",ແອັບ_ຕົວເປີດໃຊ້.toString());
         }
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
         for (String ຊື່ : 소유파일들) { 계산.update(ຊື່.getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(내부경로(ແຫຼ່ງທີ່ມາ_ຕົ້ນໄມ້,ຊື່))); }
         계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
         String ແຫຼ່ງທີ່ມາ_ແຮຊ = ແຮຊ_ຂໍ້ຄວາມ(계산.digest()); Path 빌드표식 = ແກນກາງ_ຄ່າ.resolve("build/worldos-source.sha256");
         if (ຄໍາສັ່ງ.equals("build") || !Files.isRegularFile(빌드표식) || !Files.readString(빌드표식).trim().equals(ແຫຼ່ງທີ່ມາ_ແຮຊ)) {
-            호출(ແກນກາງ_ຄ່າ,내부경로(ແກນກາງ_ຄ່າ,(String)ການຕັ້ງຄ່າ.get("builder")),Collections.emptyList(),환경);
+            호출(ແກນກາງ_ຄ່າ,내부경로(ແກນກາງ_ຄ່າ,(String)ການຕັ້ງຄ່າ.get("builder")),Collections.emptyList(),ສະພາບແວດລ້ອມ);
             Files.writeString(빌드표식,ແຫຼ່ງທີ່ມາ_ແຮຊ + "\n");
         }
         List<String> 추가인수 = new ArrayList<>(Arrays.asList(인수).subList(1,인수.length));
         if (ຄໍາສັ່ງ.equals("run") || ຄໍາສັ່ງ.equals("desktop")) {
             if (ຄໍາສັ່ງ.equals("desktop")) 추가인수.add(0,"--desktop");
-            호출(ແກນກາງ_ຄ່າ,내부경로(ແກນກາງ_ຄ່າ,(String)ການຕັ້ງຄ່າ.get("runner")),추가인수,환경);
-        } else if (ຄໍາສັ່ງ.equals("image")) 호출(ແກນກາງ_ຄ່າ,내부경로(ແກນກາງ_ຄ່າ,(String)ການຕັ້ງຄ່າ.get("image_builder")),추가인수,환경);
+            호출(ແກນກາງ_ຄ່າ,내부경로(ແກນກາງ_ຄ່າ,(String)ການຕັ້ງຄ່າ.get("runner")),추가인수,ສະພາບແວດລ້ອມ);
+        } else if (ຄໍາສັ່ງ.equals("image")) 호출(ແກນກາງ_ຄ່າ,내부경로(ແກນກາງ_ຄ່າ,(String)ການຕັ້ງຄ່າ.get("image_builder")),추가인수,ສະພາບແວດລ້ອມ);
         else if (ຄໍາສັ່ງ.equals("test-system")) {
             추가인수.add(0,ໂຄງ_ການ_ເລກຮາກ.toString()); 추가인수.add(0,"--edition");
-            호출(ແກນກາງ_ຄ່າ,내부경로(ແກນກາງ_ຄ່າ,(String)ການຕັ້ງຄ່າ.get("system_tester")),추가인수,환경);
+            호출(ແກນກາງ_ຄ່າ,내부경로(ແກນກາງ_ຄ່າ,(String)ການຕັ້ງຄ່າ.get("system_tester")),추가인수,ສະພາບແວດລ້ອມ);
         }
     }
 }

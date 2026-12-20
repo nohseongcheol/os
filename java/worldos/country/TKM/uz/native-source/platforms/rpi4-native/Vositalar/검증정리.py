@@ -24,7 +24,7 @@ def Bajarish():
         상대경로 = 'report.json' if Nomi == 'boot' else Nomi+'/report.json'
         ma_lumotlar = json.loads((tasdiq_yo_l/상대경로).read_text())
         if not ma_lumotlar.get('passed') or ma_lumotlar.get('kernel_sha256') != o_zak_tasodifiy_ma_lumot:
-            raise SystemExit('현재 커널에 대한 성공 기록이 필요합니다: '+상대경로)
+            raise SystemExit('현재 커널에 대한 muvaffaqiyat 기록이 필요합니다: '+상대경로)
         기록들[Nomi] = {'passed': True, 'report': 상대경로}
     chek_nom = json.loads((tasdiq_yo_l/'naming/report.json').read_text())
     if not chek_nom['passed'] or not chek_nom['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -49,18 +49,18 @@ def Bajarish():
     if sorted(chek_o_lcham['resolutions']) != [[640,480],[1920,1080]]:
         raise SystemExit('두 해상도의 모서리 Hajmi 조절 시험 필요')
     if not 예제검사.get('swing_example_korean_input_button_label_and_close') or 예제검사['examples_executed'] != 13:
-        raise SystemExit('한국어 Swing 창을 포함한 예제 13개 시험 필요')
+        raise SystemExit('한국어 Swing 창을 포함한 misol 13개 시험 필요')
     if sorted(chek_ruxsat['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
         raise SystemExit('640×480, 1280×720, 1920×1080 real_ma_lumotlar 화면 시험 필요')
     if 자바검사['korean_library_sha256'] != tasodifiy_ma_lumot_fayl(Project_ildiz/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 Orqaga_VALUE 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java 시험 Orqaga_VALUE 라이브러리가 바뀌었습니다.')
     for Nomi in ('한국어통신시험','한국어예외시험'):
         if not any(kiritish_VALUE['name']==Nomi and kiritish_VALUE.get('openjdk_output_equal') for kiritish_VALUE in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+Nomi)
     istisno_Ro_yxat = sorted(yo_l.stem for yo_l in (Project_ildiz/'한국어자바/한국어/자체').glob('*istisno.java'))
     istisno_LOG = (tasdiq_yo_l/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for Nomi in istisno_Ro_yxat:
-        if '\n'+Nomi+'\n' not in istisno_LOG: raise SystemExit('istisno generatsiiyalash·잡기·설명 시험 필요: '+Nomi)
+        if '\n'+Nomi+'\n' not in istisno_LOG: raise SystemExit('istisno generatsiiyalash·잡기·Taʼrif 시험 필요: '+Nomi)
     명세 = json.loads((Project_ildiz/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != tasodifiy_ma_lumot_fayl(Project_ildiz/'dist/jkoros-native-rpi4.img'):
         raise SystemExit('배포 rasm_VALUE tasodifiy_ma_lumot_fayl 불일치')

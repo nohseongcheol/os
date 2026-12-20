@@ -25,8 +25,8 @@ public class 그래픽입력시험 {
                                     동기화.waitForIdle();
                                     Thread.sleep(500);
                                     System.out.println("JKOROS_GREETING_VISIBLE");
-                                } catch (Exception 오류) {
-                                    throw new RuntimeException(오류);
+                                } catch (Exception Gwall) {
+                                    throw new RuntimeException(Gwall);
                                 }
                             }).start();
                             return;
@@ -34,13 +34,13 @@ public class 그래픽입력시험 {
                     }
                     throw new AssertionError("인사 창이 표시되지 않았습니다");
                 });
-            } catch (Exception 오류) {
-                throw new RuntimeException(오류);
+            } catch (Exception Gwall) {
+                throw new RuntimeException(Gwall);
             }
         }
     }
 
-    public static void main(String[] 인수) throws Exception {
+    public static void main(String[] oberadow) throws Exception {
         if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 화면 없음");
         SwingUtilities.invokeAndWait(() -> {
             창 = new JFrame("QEMU 키보드·마우스 시험");

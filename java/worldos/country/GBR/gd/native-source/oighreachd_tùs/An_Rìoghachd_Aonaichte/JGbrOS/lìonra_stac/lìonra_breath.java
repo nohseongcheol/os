@@ -16,8 +16,8 @@ public final class lìonra_breath {
     private final Map<Integer, 자료처리기> 사용자자료단위처리기 = new HashMap<Integer, 자료처리기>();
     private final Map<Integer, 자료처리기> 전송제어처리기 = new HashMap<Integer, 자료처리기>();
 
-    public void clàraich_Ethernet(int 종류, 자료처리기 처리기) {
-        이더넷처리기.put(Integer.valueOf(종류 & 0xffff), 처리기);
+    public void clàraich_Ethernet(int clò, 자료처리기 처리기) {
+        이더넷처리기.put(Integer.valueOf(clò & 0xffff), 처리기);
     }
 
     public void clàraich_IP(int cùis_VALUE, 자료처리기 처리기) {
@@ -36,13 +36,13 @@ public final class lìonra_breath {
         if (!lìonra_innealan.이더넷틀인가(frèam_INDEX)) {
             return false;
         }
-        int 종류 = lìonra_innealan.Ethernet_UPPER_pròtacal(frèam_INDEX);
-        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(종류));
+        int clò = lìonra_innealan.Ethernet_UPPER_pròtacal(frèam_INDEX);
+        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(clò));
         if (직접처리기 != null) {
             직접처리기.Pròiseas_VALUE_cur_a_steach(frèam_INDEX, 14, frèam_INDEX.length - 14);
             return true;
         }
-        return 종류 == 0x0800 && 상호통신망받기(frèam_INDEX, 14);
+        return clò == 0x0800 && 상호통신망받기(frèam_INDEX, 14);
     }
 
     private boolean 상호통신망받기(byte[] dàta, int ruith) {

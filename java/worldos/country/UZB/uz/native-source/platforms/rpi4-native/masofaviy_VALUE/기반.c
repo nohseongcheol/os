@@ -74,8 +74,8 @@ int 원격난수(unsigned char *ko_chirish_joyi_VALUE,unsigned uzunlik_VALUE){
         if(!차이){for(unsigned 순번=0;순번<32;순번++)모의씨앗[순번]=ma_lumotlar[8+순번];for(unsigned 순번=0;순번<40;순번++)ma_lumotlar[순번]=0;quvvatlash_holat=2;}
         else {quvvatlash_holat=1;난수저장기(0)=(난수저장기(0)&~0x1fffu)|1;}
     }
-    if(quvvatlash_holat==2){while(uzunlik_VALUE){unsigned char Keyingi_element[32],입력[33];memcpy(입력,모의씨앗,32);입력[32]=0;masofaviy_xulosa(입력,33,Keyingi_element);
-        입력[32]=1;masofaviy_xulosa(입력,33,모의씨앗);memset(입력,0,33);
+    if(quvvatlash_holat==2){while(uzunlik_VALUE){unsigned char Keyingi_element[32],Kiritish[33];memcpy(Kiritish,모의씨앗,32);Kiritish[32]=0;masofaviy_xulosa(Kiritish,33,Keyingi_element);
+        Kiritish[32]=1;masofaviy_xulosa(Kiritish,33,모의씨앗);memset(Kiritish,0,33);
         unsigned 수=uzunlik_VALUE<32?uzunlik_VALUE:32;memcpy(ko_chirish_joyi_VALUE,Keyingi_element,수);memset(Keyingi_element,0,32);ko_chirish_joyi_VALUE+=수;uzunlik_VALUE-=수;}return 0;}
     uintptr_t 제한=보드밀리초()+1000;
     while(uzunlik_VALUE){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>제한)return -1;

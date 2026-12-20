@@ -1,12 +1,12 @@
 #include "../명명/기계연결이름.h"
-#include "../기계/화면정보.h"
+#include "../mashina/화면정보.h"
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
 #include <stdlib.h>
-void 커널중단(const char *설명){fputs(설명,stderr);abort();}
+void 커널중단(const char *Taʼrif){fputs(Taʼrif,stderr);abort();}
 extern uintptr_t yozuv_taxtasi_Terminal(uintptr_t),yozuv_taxtasi_piksel(uintptr_t,uintptr_t,uintptr_t);
 extern void Terminal_kursor(unsigned,int,int),Terminal_bayt(unsigned);
 extern int 화면호출(int,unsigned,int,int,int,int,int);
@@ -24,7 +24,7 @@ int main(void){
     yozuv_taxtasi_Terminal(300);yozmoq_SMS("첫 창의 한글 ma_lumotlar\n");
     for(int INDEX=1;INDEX<4;INDEX++){yozuv_taxtasi_Terminal(1);yozuv_taxtasi_Terminal(100+INDEX);yozmoq_SMS("겹친 창의 한글 ma_lumotlar\n\033[41m색칠한 빈칸     \033[0m\n");}
     전체와비교();
-    int 가로=60,Vertikal_holat=102,폭=568,높이=360;
+    int 가로=60,Vertikal_holat=102,폭=568,balandlik=360;
     uint64_t ko_chirmoq_LOG=0;double 이동시간=0;
     for(int SEQUENCE_VALUE=0;SEQUENCE_VALUE<80;SEQUENCE_VALUE++){
         Terminal_kursor(1,가로+100,Vertikal_holat+15);
@@ -34,7 +34,7 @@ int main(void){
         Terminal_kursor(1,새가로+100,새세로+15);
         이동시간+=(double)(clock()-Bajarish)/CLOCKS_PER_SEC;
         ko_chirmoq_LOG+=yozuv_taxtasi_chizish_COUNT()-이전;
-        assert(yozuv_taxtasi_chizish_COUNT()-이전<=2u*폭*높이);
+        assert(yozuv_taxtasi_chizish_COUNT()-이전<=2u*폭*balandlik);
         assert(화면[1050][1900]==0x123456);
         yozuv_taxtasi_piksel(1900,1050,0x302018);
         Terminal_kursor(0,새가로+100,새세로+15);가로=새가로;Vertikal_holat=새세로;
@@ -43,12 +43,12 @@ int main(void){
     for(int SEQUENCE_VALUE=0;SEQUENCE_VALUE<40;SEQUENCE_VALUE++){
         int 새폭=360+(SEQUENCE_VALUE*29)%700,새높이=216+(SEQUENCE_VALUE*17)%350;
         if(새폭>1920-가로)새폭=1920-가로;if(새높이>1080-Vertikal_holat)새높이=1080-Vertikal_holat;
-        Terminal_kursor(1,가로+폭-4,Vertikal_holat+높이-4);
+        Terminal_kursor(1,가로+폭-4,Vertikal_holat+balandlik-4);
         Terminal_kursor(1,가로+새폭-4,Vertikal_holat+새높이-4);
         uint64_t 이전=yozuv_taxtasi_chizish_COUNT();
         Terminal_kursor(1,가로+새폭-4,Vertikal_holat+새높이-4);
         assert(yozuv_taxtasi_chizish_COUNT()==이전); /* 같은 좌표의 중복 hodisa */
-        Terminal_kursor(0,가로+새폭-4,Vertikal_holat+새높이-4);폭=새폭;높이=새높이;
+        Terminal_kursor(0,가로+새폭-4,Vertikal_holat+새높이-4);폭=새폭;balandlik=새높이;
         전체와비교();
     }
     /* 잘린 범위와 real_ma_lumotlar satr 간격을 지킨다. */
@@ -57,3 +57,6 @@ int main(void){
     printf("PASS: 80 moves, 40 resizes, 4 overlapping windows; %.3f ms/move; %llu framebuffer writes/move\n",이동시간*1000/80,(unsigned long long)(ko_chirmoq_LOG/80));
     return 0;
 }
+
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

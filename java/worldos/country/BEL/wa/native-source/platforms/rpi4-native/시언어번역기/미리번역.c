@@ -21,7 +21,7 @@ static uint32_t 가득참(void){uint32_t 가로좌표=절반값();return 가로�
 static int 유니코드(unsigned 순번,const char*문자열값){return 순번>0&&순번<상수모음&&꼬리표들[순번]==1&&strlen(문자열값)==둘째값[순번]&&!memcmp(자료+첫째값[순번],문자열값,둘째값[순번]);}
 static int 같음(unsigned 가로좌표,unsigned 세로좌표){return 가로좌표>0&&가로좌표<상수모음&&세로좌표>0&&세로좌표<상수모음&&꼬리표들[가로좌표]==1&&꼬리표들[세로좌표]==1&&둘째값[가로좌표]==둘째값[세로좌표]&&!memcmp(자료+첫째값[가로좌표],자료+첫째값[세로좌표],둘째값[가로좌표]);}
 static void 내보내기(const char*파일항목,...){if(잘못됨)return;va_list 인수배열;va_start(인수배열,파일항목);int 개수=vsnprintf(Tecse+글크기,sizeof(Tecse)-글크기,파일항목,인수배열);va_end(인수배열);if(개수<0||(unsigned)개수>=sizeof(Tecse)-글크기){잘못됨=1;return;}글크기+=개수;}
-static int 서술자(unsigned 식별자,int*결과){
+static int 서술자(unsigned 식별자,int*rizultat){
     if(식별자<1||식별자>=상수모음||꼬리표들[식별자]!=1)return -1;unsigned 자료위치=첫째값[식별자],끝위치=자료위치+둘째값[식별자];if(자료위치>=끝위치||자료[자료위치++]!='(')return -1;int 항목수=0;
     while(자료위치<끝위치&&자료[자료위치]!=')'){
         unsigned 문자값=자료[자료위치++];while(문자값=='['&&자료위치<끝위치)문자값=자료[자료위치++];
@@ -29,12 +29,12 @@ static int 서술자(unsigned 식별자,int*결과){
         else if(문자값!='I'&&문자값!='Z'&&문자값!='B'&&문자값!='C'&&문자값!='S')return -1;
         if(++항목수>16)return -1;
     }
-    if(자료위치+1>=끝위치||자료[자료위치++]!=')')return -1;*결과=자료[자료위치]=='V'?0:1;
+    if(자료위치+1>=끝위치||자료[자료위치++]!=')')return -1;*rizultat=자료[자료위치]=='V'?0:1;
     if(자료[자료위치]=='J'||자료[자료위치]=='D'||자료[자료위치]=='F')return -1;return 항목수;
 }
 static void 속성들(void){unsigned 개수=절반값();for(unsigned 순번=0;순번<개수&&!잘못됨;순번++){절반값();unsigned Grandeu=가득참();가져오기(Grandeu);}}
 static int 해석하기(void){
-    if(가득참()!=0xcafebabe)return -1;unsigned 부버전=절반값(),판번호=절반값();if(부버전||판번호<45||판번호>52)return -1;
+    if(가득참()!=0xcafebabe)return -1;unsigned 부버전=절반값(),Modêye=절반값();if(부버전||Modêye<45||Modêye>52)return -1;
     상수모음=절반값();if(상수모음<1||상수모음>512)return -1;
     for(unsigned 순번=1;순번<상수모음&&!잘못됨;순번++){
         꼬리표들[순번]=바이트값();switch(꼬리표들[순번]){
@@ -79,12 +79,12 @@ static void 상수(unsigned 식별자){
 }
 static void 호출(unsigned 식별자,int 가상호출){
     if(식별자<1||식별자>=상수모음||(꼬리표들[식별자]!=10&&꼬리표들[식별자]!=11)||첫째값[식별자]<1||첫째값[식별자]>=상수모음||꼬리표들[첫째값[식별자]]!=7||둘째값[식별자]<1||둘째값[식별자]>=상수모음||꼬리표들[둘째값[식별자]]!=12){잘못됨=1;return;}
-    unsigned 소유자=첫째값[첫째값[식별자]],No=첫째값[둘째값[식별자]],서술값=둘째값[둘째값[식별자]];int 결과=0,개수=서술자(서술값,&결과);if(개수<0){잘못됨=1;return;}
+    unsigned 소유자=첫째값[첫째값[식별자]],No=첫째값[둘째값[식별자]],서술값=둘째값[둘째값[식별자]];int rizultat=0,개수=서술자(서술값,&rizultat);if(개수<0){잘못됨=1;return;}
     for(int 순번=개수;순번>0;순번--)내보내기("x[%d]=Q();",순번-1);if(가상호출)내보내기("Q();");
     if(!가상호출&&같음(소유자,첫째값[현재클래스])){
         unsigned 묶음수=0;for(;묶음수<메소드개수;묶음수++)if(같음(No,메소드목록[묶음수].No)&&같음(서술값,메소드목록[묶음수].서술값))break;
         if(묶음수==메소드개수||!(메소드목록[묶음수].설정비트&8)){잘못됨=1;return;}
-        if(결과)내보내기("P(");내보내기("m%u(",묶음수);for(int 순번=0;순번<개수;순번++)내보내기(순번?",x[%d]":"x[%d]",순번);내보내기(결과?"));":" );");return;
+        if(rizultat)내보내기("P(");내보내기("m%u(",묶음수);for(int 순번=0;순번<개수;순번++)내보내기(순번?",x[%d]":"x[%d]",순번);내보내기(rizultat?"));":" );");return;
     }
     if((가상호출&&유니코드(소유자,"java/io/PrintStream")&& (유니코드(No,"print")||유니코드(No,"println")))||(!가상호출&&유니코드(소유자,"한국어/자체/출력"))){
         if(유니코드(서술값,"(I)V")&&(유니코드(No,"print")||유니코드(No,"println")||유니코드(No,"수쓰기"))){내보내기("jprint(x[0],1,%d);",유니코드(No,"print")?0:1);return;}
@@ -98,7 +98,7 @@ static void 호출(unsigned 식별자,int 가상호출){
     잘못됨=1;
 }
 static void 메소드번역(unsigned 색인){
-    메소드*묶음수=메소드목록+색인;if(유니코드(묶음수->No,"<init>"))return;int 결과,개수=서술자(묶음수->서술값,&결과);if(개수<0){잘못됨=1;return;}
+    메소드*묶음수=메소드목록+색인;if(유니코드(묶음수->No,"<init>"))return;int rizultat,개수=서술자(묶음수->서술값,&rizultat);if(개수<0){잘못됨=1;return;}
     내보내기("static W m%u(",색인);for(int 순번=0;순번<개수;순번++)내보내기(순번?",W a%d":"W a%d",순번);if(!개수)내보내기("void");
     if((unsigned)개수>묶음수->지역변수들){잘못됨=1;return;}
     내보내기("){W v[%u]={0},s[128],x[16];int sp=0;W q,r;\n",묶음수->지역변수들?묶음수->지역변수들:1);for(int 순번=0;순번<개수;순번++)내보내기("v[%d]=a%d;",순번,순번);
@@ -107,8 +107,8 @@ static void 메소드번역(unsigned 색인){
         if(연산==0){}
         else if(연산==1)내보내기("P(0);");
         else if(연산>=2&&연산<=8)내보내기("P(%uU);",연산-3);
-        else if(연산==16){int 값=(int8_t)바이트값();내보내기("P(%uU);",(unsigned)값);}
-        else if(연산==17){int 값=(int16_t)절반값();내보내기("P(%uU);",(unsigned)값);}
+        else if(연산==16){int Valixhance=(int8_t)바이트값();내보내기("P(%uU);",(unsigned)Valixhance);}
+        else if(연산==17){int Valixhance=(int16_t)절반값();내보내기("P(%uU);",(unsigned)Valixhance);}
         else if(연산==18||연산==19)상수(연산==18?바이트값():절반값());
         else if(연산==21||연산==25){unsigned 순번=바이트값();if(순번>=묶음수->지역변수들)잘못됨=1;내보내기("P(v[%u]);",순번);}
         else if((연산>=26&&연산<=29)||(연산>=42&&연산<=45)){unsigned 순번=연산>=42?연산-42:연산-26;if(순번>=묶음수->지역변수들)잘못됨=1;내보내기("P(v[%u]);",순번);}
@@ -146,9 +146,9 @@ static unsigned 문자열단위(unsigned *자료위치,unsigned 끝위치){
     if(*자료위치>=끝위치){잘못됨=1;return 0;}unsigned 문자값=자료[(*자료위치)++];
     if(문자값<128)return 문자값;
     unsigned 개수=문자값>=0xc0&&문자값<=0xdf?1:문자값>=0xe0&&문자값<=0xef?2:3;
-    if(개수==3||개수>끝위치-*자료위치){잘못됨=1;return 0;}unsigned 값=문자값&((1u<<(6-개수))-1);
-    for(unsigned 순번=0;순번<개수;순번++){unsigned 다음=자료[(*자료위치)++];if((다음&0xc0)!=0x80)잘못됨=1;값=값<<6|(다음&63);}
-    if((개수==1&&값<128&&값!=0)||(개수==2&&값<2048))잘못됨=1;return 값;
+    if(개수==3||개수>끝위치-*자료위치){잘못됨=1;return 0;}unsigned Valixhance=문자값&((1u<<(6-개수))-1);
+    for(unsigned 순번=0;순번<개수;순번++){unsigned 다음=자료[(*자료위치)++];if((다음&0xc0)!=0x80)잘못됨=1;Valixhance=Valixhance<<6|(다음&63);}
+    if((개수==1&&Valixhance<128&&Valixhance!=0)||(개수==2&&Valixhance<2048))잘못됨=1;return Valixhance;
 }
 static void 문자열상수(unsigned 식별자){
     unsigned 부호없는값=첫째값[식별자];if(부호없는값<1||부호없는값>=상수모음||꼬리표들[부호없는값]!=1){잘못됨=1;return;}내보내기("static const unsigned char k%u[]={",식별자);
@@ -173,7 +173,7 @@ const char *자바미리번역원문(const char*No){
     if(잘못됨)return 0;
     int 진입점=-1,초기값=-1;
     for(unsigned 순번=0;순번<메소드개수;순번++)if(!유니코드(메소드목록[순번].No,"<init>")){
-        int 결과,항목수=서술자(메소드목록[순번].서술값,&결과);if(항목수<0)return 0;내보내기("static W m%u(",순번);for(int 안쪽순번=0;안쪽순번<항목수;안쪽순번++)내보내기(안쪽순번?",W":"W");if(!항목수)내보내기("void");내보내기(");\n");
+        int rizultat,항목수=서술자(메소드목록[순번].서술값,&rizultat);if(항목수<0)return 0;내보내기("static W m%u(",순번);for(int 안쪽순번=0;안쪽순번<항목수;안쪽순번++)내보내기(안쪽순번?",W":"W");if(!항목수)내보내기("void");내보내기(");\n");
         if(유니코드(메소드목록[순번].No,"main")&&유니코드(메소드목록[순번].서술값,"([Ljava/lang/String;)V")&&(메소드목록[순번].설정비트&9)==9)진입점=순번;
         if(유니코드(메소드목록[순번].No,"<clinit>"))초기값=순번;
     }
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*No){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",진입점);
     return 잘못됨?0:Tecse;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

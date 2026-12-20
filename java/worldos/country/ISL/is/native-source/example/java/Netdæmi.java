@@ -16,9 +16,9 @@ public class Netdæmi {
             Tengjast.TIMEOUT(700);
             byte[] skeyti = 문자.부호화("JAVA TCP is\n");
             Tengjast.úttak().Skrift(skeyti);
-            입력흐름 입력 = Tengjast.입력();
+            입력흐름 Inntak = Tengjast.Inntak();
             for (int númer = 0; númer < 문자.bæti_COUNT(skeyti); númer++) {
-                검사.참인지(입력.Lestur() == (skeyti[númer] & 255), "TCP svara 불일치");
+                검사.참인지(Inntak.Lestur() == (skeyti[númer] & 255), "TCP svara 불일치");
             }
         } finally { Tengjast.Loka(); }
         전문통로 endastöð = 전문통로.Opna(0);

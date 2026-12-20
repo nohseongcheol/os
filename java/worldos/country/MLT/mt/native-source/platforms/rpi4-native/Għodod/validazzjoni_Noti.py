@@ -24,7 +24,7 @@ def serje():
         상대경로 = 'report.json' if isem == 'boot' else isem+'/report.json'
         data = json.loads((validazzjoni_mogħdija/상대경로).read_text())
         if not data.get('passed') or data.get('kernel_sha256') != kernel_hash:
-            raise SystemExit('현재 커널에 대한 성공 기록이 필요합니다: '+상대경로)
+            raise SystemExit('현재 커널에 대한 suċċess 기록이 필요합니다: '+상대경로)
         기록들[isem] = {'passed': True, 'report': 상대경로}
     ċekk_isem = json.loads((validazzjoni_mogħdija/'naming/report.json').read_text())
     if not ċekk_isem['passed'] or not ċekk_isem['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -49,18 +49,18 @@ def serje():
     if sorted(ċekk_daqqas['resolutions']) != [[640,480],[1920,1080]]:
         raise SystemExit('두 해상도의 모서리 daqqas 조절 시험 필요')
     if not 예제검사.get('swing_example_korean_input_button_label_and_close') or 예제검사['examples_executed'] != 13:
-        raise SystemExit('Malti Swing 창을 포함한 예제 13개 시험 필요')
+        raise SystemExit('Malti Swing 창을 포함한 eżempju 13개 시험 필요')
     if sorted(ċekk_riżoluzzjoni['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
         raise SystemExit('640×480, 1280×720, 1920×1080 attwali_data 화면 시험 필요')
     if 자바검사['korean_library_sha256'] != hash_fajl(pprojetta_għerq/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 Lura_VALUE 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java 시험 Lura_VALUE 라이브러리가 바뀌었습니다.')
     for isem in ('한국어통신시험','한국어예외시험'):
         if not any(entrata_VALUE['name']==isem and entrata_VALUE.get('openjdk_output_equal') for entrata_VALUE in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+isem)
     예외들 = sorted(mogħdija.stem for mogħdija in (pprojetta_għerq/'한국어자바/Malti/자체').glob('*예외.java'))
     예외기록 = (validazzjoni_mogħdija/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for isem in 예외들:
-        if '\n'+isem+'\n' not in 예외기록: raise SystemExit('예외 iġġenera·잡기·설명 시험 필요: '+isem)
+        if '\n'+isem+'\n' not in 예외기록: raise SystemExit('예외 iġġenera·잡기·Deskrizzjoni 시험 필요: '+isem)
     명세 = json.loads((pprojetta_għerq/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != hash_fajl(pprojetta_għerq/'dist/jkoros-native-rpi4.img'):
         raise SystemExit('배포 IMAGE_VALUE hash_fajl 불일치')

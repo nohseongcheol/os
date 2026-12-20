@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* עברית 자료형은 מאקרו_ערך 별칭이 아닌 독립된 구조체다.
- * למען(住所)는 도착할 곳, 갈래는 למען מערכת_הפעלה_ערך, יחידת_נתונים(電文)은 경계 있는 통신 자료다. */
+ * למען(住所)는 도착할 곳, 갈래는 למען מערכת_הפעלה_ערך, יחידת_נתונים(電文)은 גְּבוּל 있는 תקשורת 자료다. */
 enum רשת_קבוע {
     ענן_משפחה = 2, זרם_רשת = 1, Socket_של_יחידת_נתונים = 2,
     זרם_פרוטוקול_תעבורה = 6, יחידת_נתונים_פרוטוקול = 17,
@@ -38,22 +38,22 @@ typedef char 인터넷통신주소배치검사[(offsetof(struct 인터넷통신�
 extern "C" {
 #endif
 int ליצור_משתתף(int למען_משפחה, int 통신방식, int העבר_פרוטוקול);
-int לאגד_למען(int משתתף, const struct 통신주소 *למען, 통신주소길이형 길이);
-intptr_t שלח_יחידת_נתונים_נתונים(int משתתף, const void *נתונים, size_t 개수, int קטע_נבחר_ערך, const struct 통신주소 *למען, 통신주소길이형 길이);
-intptr_t לקבל_יחידת_נתונים_נתונים(int משתתף, void *נתונים, size_t 개수, int קטע_נבחר_ערך, struct 통신주소 *למען, 통신주소길이형 *길이);
-int 통신주소읽기(int משתתף, struct 통신주소 *למען, 통신주소길이형 *길이);
-int לקשר_רשת(int משתתף, const struct 통신주소 *למען, 통신주소길이형 길이);
+int לאגד_למען(int משתתף, const struct 통신주소 *למען, 통신주소길이형 אורך);
+intptr_t שלח_יחידת_נתונים_נתונים(int משתתף, const void *נתונים, size_t 개수, int קטע_נבחר_ערך, const struct 통신주소 *למען, 통신주소길이형 אורך);
+intptr_t לקבל_יחידת_נתונים_נתונים(int משתתף, void *נתונים, size_t 개수, int קטע_נבחר_ערך, struct 통신주소 *למען, 통신주소길이형 *אורך);
+int 통신주소읽기(int משתתף, struct 통신주소 *למען, 통신주소길이형 *אורך);
+int לקשר_רשת(int משתתף, const struct 통신주소 *למען, 통신주소길이형 אורך);
 int 통신연결기다리기(int משתתף, int 대기수);
-int לקבל_חיבור_רשת(int משתתף, struct 통신주소 *למען, 통신주소길이형 *길이);
+int לקבל_חיבור_רשת(int משתתף, struct 통신주소 *למען, 통신주소길이형 *אורך);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
+int pk_connect(int fd, const struct pk_sockaddr *למען, pk_socklen_t length);
 int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_accept(int fd, struct pk_sockaddr *למען, pk_socklen_t *length);
+int pk_socket(int למען_משפחה, int type, int העבר_פרוטוקול);
+int pk_bind(int fd, const struct pk_sockaddr *למען, pk_socklen_t length);
+intptr_t pk_sendto(int fd, const void *נתונים, size_t count, int הגדרות, const struct pk_sockaddr *למען, pk_socklen_t length);
+intptr_t pk_recvfrom(int fd, void *נתונים, size_t count, int הגדרות, struct pk_sockaddr *למען, pk_socklen_t *length);
+int pk_getsockname(int fd, struct pk_sockaddr *למען, pk_socklen_t *length);
 #ifdef __cplusplus
 }
 #endif

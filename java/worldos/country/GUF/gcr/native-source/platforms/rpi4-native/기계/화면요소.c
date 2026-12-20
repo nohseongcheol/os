@@ -9,7 +9,7 @@ extern void *memset(void *,int,size_t);
 typedef struct { int 분류,부모항목,가로좌표,세로좌표,너비값,높이값,보이는지,수동배치,배치정책;unsigned 글[128],길이; } 화면요소상태;
 static 화면요소상태 요소들[4][32];
 static int 초점요소[4],사건목록[4][16];static unsigned 첫항목[4],항목수[4],부호없는결과[4],긴부호없는값[4];
-static void 사건(int 소유자,int 값){if(항목수[소유자]<16){사건목록[소유자][(첫항목[소유자]+항목수[소유자])%16]=값;항목수[소유자]++;}}
+static void 사건(int 소유자,int Valò){if(항목수[소유자]<16){사건목록[소유자][(첫항목[소유자]+항목수[소유자])%16]=Valò;항목수[소유자]++;}}
 static 화면요소상태 *요소(int 소유자,int 식별자){return 소유자>=0&&소유자<4&&식별자>0&&식별자<=32&&요소들[소유자][식별자-1].분류?&요소들[소유자][식별자-1]:0;}
 static void 사각영역(int 가로좌표,int 세로좌표,int 너비값,int 높이값,unsigned 색상){보드사각그림(가로좌표,세로좌표,너비값,높이값,색상);}
 int 화면보임(int 소유자){if(소유자<0||소유자>=4)return 0;for(int 순번=0;순번<32;순번++)if(요소들[소유자][순번].분류==1&&요소들[소유자][순번].보이는지)return 1;return 0;}
@@ -74,3 +74,11 @@ int 화면호출(int 소유자,unsigned 동작,int 식별자,int 첫째값,int �
     if(이전표시||표시됨(소유자,너비값))보드터미널(3);return 0;
 }
 int 화면글(int 소유자,int 식별자,const uint32_t *자료,unsigned 개수){화면요소상태 *너비값=요소(소유자,식별자);if(!너비값)return -9;if(개수>127)return -22;for(unsigned 순번=0;순번<개수;순번++){unsigned 글자부호=자료[순번];if(글자부호>0x10ffff||(글자부호>=0xd800&&글자부호<=0xdfff))return -22;}for(unsigned 순번=0;순번<개수;순번++)너비값->글[순번]=자료[순번];너비값->길이=개수;if(표시됨(소유자,너비값))보드터미널(3);return 0;}
+
+extern __typeof__(화면가리킴) gui_pointer __attribute__((alias("화면가리킴")));
+extern __typeof__(화면글) gui_text __attribute__((alias("화면글")));
+extern __typeof__(화면누름) gui_key __attribute__((alias("화면누름")));
+extern __typeof__(화면다시그림) gui_redraw __attribute__((alias("화면다시그림")));
+extern __typeof__(화면보임) gui_visible __attribute__((alias("화면보임")));
+extern __typeof__(화면초기화) gui_reset __attribute__((alias("화면초기화")));
+extern __typeof__(화면호출) gui_call __attribute__((alias("화면호출")));

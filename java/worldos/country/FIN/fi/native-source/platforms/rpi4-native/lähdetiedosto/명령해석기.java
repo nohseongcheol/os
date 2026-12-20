@@ -7,12 +7,12 @@ public final class 명령해석기 {
     static boolean Edellinen_rivi;
     static void 원바이트(int ARVO) { Taulu.직렬쓰기(ARVO); }
     static int lue_syöterivi() { return rivi_editori.Luku(); }
-    static boolean 나누기(int Koko) {
+    static boolean jakomerkki(int Koko) {
         int paikka = 0, 끝 = 0; tunnus_LASKE = 0;
         while (paikka < Koko) {
             while (paikka < Koko && (syöterivi[paikka] == 32 || syöterivi[paikka] == 9)) paikka++;
             if (paikka == Koko) break;
-            if (tunnus_LASKE == 16) { 단말.Kirjoitus("komento jäsentää_ARVO: 인수가 너무 많습니다\n"); return false; }
+            if (tunnus_LASKE == 16) { pääte.Kirjoitus("komento jäsentää_ARVO: 인수가 너무 많습니다\n"); return false; }
             시작점[tunnus_LASKE] = 끝; int Lainaus_ARVO = 0;
             while (paikka < Koko) {
                 int ARVO = syöterivi[paikka++];
@@ -21,7 +21,7 @@ public final class 명령해석기 {
                 if (Lainaus_ARVO == 0 && (ARVO == 39 || ARVO == 34)) { Lainaus_ARVO = ARVO; continue; }
                 tunnus_ARVO_eb540501[끝++] = ARVO;
             }
-            if (Lainaus_ARVO != 0) { 단말.Kirjoitus("komento jäsentää_ARVO: 따옴표가 닫히지 않았습니다\n"); return false; }
+            if (Lainaus_ARVO != 0) { pääte.Kirjoitus("komento jäsentää_ARVO: 따옴표가 닫히지 않았습니다\n"); return false; }
             kesto_ARVO[tunnus_LASKE] = 끝 - 시작점[tunnus_LASKE]; tunnus_LASKE++;
         }
         return true;
@@ -48,26 +48,26 @@ public final class 명령해석기 {
         }
         return 0;
     }
-    static void VIRHE(int INDEKSI) { TULOS = 1; 단말.Kirjoitus("VIRHE "); 단말.numero(INDEKSI); 단말.문자(10); }
+    static void VIRHE(int INDEKSI) { TULOS = 1; pääte.Kirjoitus("VIRHE "); pääte.numero(INDEKSI); pääte.문자(10); }
     static void Näkymä_ARVO() {
-        if (tunnus_LASKE != 2) { 단말.Kirjoitus("사용법: cat tiedoston_nimi\n"); return; }
+        if (tunnus_LASKE != 2) { pääte.Kirjoitus("사용법: cat tiedoston_nimi\n"); return; }
         int TULOS = polku_2(1); if (TULOS < 0) { VIRHE(TULOS); return; }
         int tiedoston_nimi = Muisti_Files.Avaa(0); if (tiedoston_nimi < 0) { VIRHE(tiedoston_nimi); return; }
         while (true) { int ARVO = Muisti_Files.Luku(tiedoston_nimi); if (ARVO == 256) break; if (ARVO < 0) { VIRHE(ARVO); break; } 원바이트(ARVO); }
-        Muisti_Files.Sulje(tiedoston_nimi); 단말.문자(10);
+        Muisti_Files.Sulje(tiedoston_nimi); pääte.문자(10);
     }
     static void muutos_ARVO() {
-        if (tunnus_LASKE != 2) { 단말.Kirjoitus("사용법: edit tiedoston_nimi\n"); return; }
+        if (tunnus_LASKE != 2) { pääte.Kirjoitus("사용법: edit tiedoston_nimi\n"); return; }
         int TULOS = polku_2(1); if (TULOS < 0) { VIRHE(TULOS); return; }
         muutos_nimi_kesto = kesto_ARVO[1];
         for (int Loop_INDEKSI = 0; Loop_INDEKSI < muutos_nimi_kesto; Loop_INDEKSI++) muutos_nimi[Loop_INDEKSI] = tunnus_ARVO_eb540501[시작점[1] + Loop_INDEKSI];
-        단말.Kirjoitus("EDIT: tiedoston_nimi 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
+        pääte.Kirjoitus("EDIT: tiedoston_nimi 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(maksimi 16384바이트)\n");
         int Koko = 0;
         while (true) {
-            단말.Kirjoitus("edit> "); int syöte_ARVO = lue_syöterivi();
-            if (syöte_ARVO < 0) { 단말.Kirjoitus("EDIT CANCELLED\n"); return; }
+            pääte.Kirjoitus("edit> "); int syöte_ARVO = lue_syöterivi();
+            if (syöte_ARVO < 0) { pääte.Kirjoitus("EDIT CANCELLED\n"); return; }
             if (syöte_ARVO == 1 && syöterivi[0] == '.') break;
-            if (syöte_ARVO + 1 > Muokattu_Sisällys.length - Koko) { 단말.Kirjoitus("EDIT CANCELLED: file too large\n"); return; }
+            if (syöte_ARVO + 1 > Muokattu_Sisällys.length - Koko) { pääte.Kirjoitus("EDIT CANCELLED: file too large\n"); return; }
             for (int Loop_INDEKSI = 0; Loop_INDEKSI < syöte_ARVO; Loop_INDEKSI++) Muokattu_Sisällys[Koko++] = syöterivi[Loop_INDEKSI];
             Muokattu_Sisällys[Koko++] = 10;
         }
@@ -75,7 +75,7 @@ public final class 명령해석기 {
         for (int Loop_INDEKSI = 0; Loop_INDEKSI < muutos_nimi_kesto; Loop_INDEKSI++) Muisti_Files.polku_tavu(Loop_INDEKSI, muutos_nimi[Loop_INDEKSI]);
         int tiedoston_nimi = Muisti_Files.Avaa(577); if (tiedoston_nimi < 0) { VIRHE(tiedoston_nimi); return; }
         for (int Loop_INDEKSI = 0; Loop_INDEKSI < Koko; Loop_INDEKSI++) Muisti_Files.Kirjoitus(tiedoston_nimi, Muokattu_Sisällys[Loop_INDEKSI]);
-        Muisti_Files.Sulje(tiedoston_nimi); 단말.Kirjoitus("SAVED "); 단말.numero(Koko); 단말.Kirjoitus("tavu_ARVO(주기억 tiedoston_nimi)\n");
+        Muisti_Files.Sulje(tiedoston_nimi); pääte.Kirjoitus("SAVED "); pääte.numero(Koko); pääte.Kirjoitus("tavu_ARVO(주기억 tiedoston_nimi)\n");
     }
     static int heksa_ARVO(int ARVO) {
         if (ARVO >= '0' && ARVO <= '9') return ARVO - '0';
@@ -84,42 +84,42 @@ public final class 명령해석기 {
         return -1;
     }
     static void 이진입출력(boolean 넣기) {
-        if (tunnus_LASKE != 2) { 단말.Kirjoitus("사용법: load tiedoston_nimi | hex tiedoston_nimi\n"); return; }
+        if (tunnus_LASKE != 2) { pääte.Kirjoitus("사용법: load tiedoston_nimi | hex tiedoston_nimi\n"); return; }
         int TULOS = polku_2(1); if (TULOS < 0) { VIRHE(TULOS); return; }
         if (!넣기) {
             int tiedoston_nimi = Muisti_Files.Avaa(0); if (tiedoston_nimi < 0) { VIRHE(tiedoston_nimi); return; }
-            단말.Kirjoitus("HEX BEGIN "); 단말.numero(Muisti_Files.Koko(tiedoston_nimi)); 단말.문자(10);
+            pääte.Kirjoitus("HEX BEGIN "); pääte.numero(Muisti_Files.Koko(tiedoston_nimi)); pääte.문자(10);
             int merkintä_LASKE = 0;
             while (true) {
                 int ARVO = Muisti_Files.Luku(tiedoston_nimi); if (ARVO < 0 || ARVO == 256) break;
-                단말.문자("0123456789abcdef".charAt(ARVO >> 4)); 단말.문자("0123456789abcdef".charAt(ARVO & 15));
-                if (++merkintä_LASKE % 32 == 0) 단말.문자(10);
+                pääte.문자("0123456789abcdef".charAt(ARVO >> 4)); pääte.문자("0123456789abcdef".charAt(ARVO & 15));
+                if (++merkintä_LASKE % 32 == 0) pääte.문자(10);
             }
-            if (merkintä_LASKE % 32 != 0) 단말.문자(10);
-            Muisti_Files.Sulje(tiedoston_nimi); 단말.Kirjoitus("HEX END\n"); return;
+            if (merkintä_LASKE % 32 != 0) pääte.문자(10);
+            Muisti_Files.Sulje(tiedoston_nimi); pääte.Kirjoitus("HEX END\n"); return;
         }
         muutos_nimi_kesto = kesto_ARVO[1];
         for (int Loop_INDEKSI = 0; Loop_INDEKSI < muutos_nimi_kesto; Loop_INDEKSI++) muutos_nimi[Loop_INDEKSI] = tunnus_ARVO_eb540501[시작점[1] + Loop_INDEKSI];
-        단말.Kirjoitus("LOAD: 두 자리씩 십육진수를 입력하세요. .은 보존, Ctrl-C는 취소합니다\n");
+        pääte.Kirjoitus("LOAD: 두 자리씩 십육진수를 입력하세요. .은 보존, Ctrl-C는 취소합니다\n");
         int Koko = 0;
         while (true) {
-            단말.Kirjoitus("hex> "); int syöte_ARVO = lue_syöterivi();
-            if (syöte_ARVO < 0) { 단말.Kirjoitus("LOAD CANCELLED\n"); return; }
+            pääte.Kirjoitus("hex> "); int syöte_ARVO = lue_syöterivi();
+            if (syöte_ARVO < 0) { pääte.Kirjoitus("LOAD CANCELLED\n"); return; }
             if (syöte_ARVO == 1 && syöterivi[0] == '.') break;
             int etukamera_ARVO = -1;
             for (int Loop_INDEKSI = 0; Loop_INDEKSI < syöte_ARVO; Loop_INDEKSI++) {
                 if (syöterivi[Loop_INDEKSI] == 32 || syöterivi[Loop_INDEKSI] == 9) continue;
                 int ARVO = heksa_ARVO(syöterivi[Loop_INDEKSI]);
-                if (ARVO < 0 || Koko >= Muokattu_Sisällys.length) { 단말.Kirjoitus("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
+                if (ARVO < 0 || Koko >= Muokattu_Sisällys.length) { pääte.Kirjoitus("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
                 if (etukamera_ARVO < 0) etukamera_ARVO = ARVO; else { Muokattu_Sisällys[Koko++] = etukamera_ARVO * 16 + ARVO; etukamera_ARVO = -1; }
             }
-            if (etukamera_ARVO >= 0) { 단말.Kirjoitus("LOAD CANCELLED: 한 바이트를 이루는 두 자리가 필요합니다\n"); return; }
+            if (etukamera_ARVO >= 0) { pääte.Kirjoitus("LOAD CANCELLED: 한 바이트를 이루는 두 자리가 필요합니다\n"); return; }
         }
         Muisti_Files.polku_alku(muutos_nimi_kesto);
         for (int Loop_INDEKSI = 0; Loop_INDEKSI < muutos_nimi_kesto; Loop_INDEKSI++) Muisti_Files.polku_tavu(Loop_INDEKSI, muutos_nimi[Loop_INDEKSI]);
         int tiedoston_nimi = Muisti_Files.Avaa(577); if (tiedoston_nimi < 0) { VIRHE(tiedoston_nimi); return; }
         for (int Loop_INDEKSI = 0; Loop_INDEKSI < Koko; Loop_INDEKSI++) Muisti_Files.Kirjoitus(tiedoston_nimi, Muokattu_Sisällys[Loop_INDEKSI]);
-        Muisti_Files.Sulje(tiedoston_nimi); 단말.Kirjoitus("LOADED "); 단말.numero(Koko); 단말.Kirjoitus("tavu_ARVO(주기억 tiedoston_nimi)\n");
+        Muisti_Files.Sulje(tiedoston_nimi); pääte.Kirjoitus("LOADED "); pääte.numero(Koko); pääte.Kirjoitus("tavu_ARVO(주기억 tiedoston_nimi)\n");
     }
     static int työkalut(int INDEKSI) {
         return työkalu_merkintä(INDEKSI, 1);
@@ -183,12 +183,12 @@ public final class 명령해석기 {
         Muisti_Files.Sulje(tiedoston_nimi);
     }
     static void 한글도움말() {
-        단말.Kirjoitus("F9 tai Shift+Space vaihtaa suomenkieliseen näppäimistöön.\n");
-        단말.Kirjoitus("  [FI] keyboard; [EN] ASCII\n");
-        단말.Kirjoitus("  $ → ¤\n");
-        단말.Kirjoitus("  F9: EN ↔ fi | Ctrl+Shift+V: UTF-8\n");
-        단말.Kirjoitus("  Ctrl+Shift+U: Unicode hex → Enter | Right Alt: AltGr\n");
-        단말.Kirjoitus("  help input | vi: i ... Esc :wq | Ctrl+Shift+T: + terminal\n");
+        pääte.Kirjoitus("F9 tai Shift+Space vaihtaa suomenkieliseen näppäimistöön.\n");
+        pääte.Kirjoitus("  [FI] keyboard; [EN] ASCII\n");
+        pääte.Kirjoitus("  $ → ¤\n");
+        pääte.Kirjoitus("  F9: EN ↔ fi | Ctrl+Shift+V: UTF-8\n");
+        pääte.Kirjoitus("  Ctrl+Shift+U: Unicode hex → Enter | Right Alt: AltGr\n");
+        pääte.Kirjoitus("  help input | vi: i ... Esc :wq | Ctrl+Shift+T: + terminal\n");
     }
     static int 예제경로(String Nimi) {
         int tavu_LASKE = 0;
@@ -218,35 +218,35 @@ public final class 명령해석기 {
     }
     static void näytä_ohje() {
         Järjestelmä_työkalu.näytä_ohje();
-        단말.Kirjoitus("sshd / suojattu_liittymä start|stop|status: SSH :22 (user, 장치별 salasana_ARVO)\n");
-        단말.Kirjoitus("vncd / etä_näyttö start|stop|status: VNC :5900 (장치별 salasana_ARVO)\n");
-        단말.Kirjoitus("SSH는 기존 콘솔 공유. RDP 서버는 아직 지원하지 않습니다.\n");
-        단말.Kirjoitus("help info pwd cd ls mkdir rmdir touch cp mv rm cat edit vi echo clear\n");
-        단말.Kirjoitus("wc grep head tail tee env export unset history sh source true false exit\n");
-        단말.Kirjoitus("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
-        단말.Kirjoitus("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.Kirjoitus("모서리 + 왼쪽 버튼 vetää_ARVO: komentotulkki Koko muuttaa_ARVO; terminal size: SARAKE_ARVO/RIVI_ARVO\n");
-        단말.Kirjoitus("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
-        단말.Kirjoitus("vi FILE: i to insert; Esc then :wq to save and quit\n");
-        단말.Kirjoitus("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
-        단말.Kirjoitus("run --linux FILE [ARGS]: limited static ARM64 Linux syscall ABI\n");
-        단말.Kirjoitus("javac FILE.java | java CLASS [ARGS] (jkoros Java subset, not OpenJDK)\n");
-        단말.Kirjoitus("java -jar FILE.jar | ./FILE.jar [ARGS] (JVM subset)\n");
-        단말.Kirjoitus("jaot FILE.class|FILE.jar -o FILE.elf (static Java subset to native ARM64)\n");
-        단말.Kirjoitus("cc FILE.c -o FILE.elf | ftpd start|stop|status (TCP/SLIP)\n");
-        단말.Kirjoitus("python FILE.py | python -c 'CODE' (MicroPython)\n");
-        단말.Kirjoitus("pip install NAME[==VERSION] | pip list | pip uninstall NAME\n");
-        단말.Kirjoitus("pip: MicroPython lähde_puu asentaa_ARVO; isäntä --network --pip 필요; /lib는 RAM\n");
-        단말.Kirjoitus("gui | run cpp | net test | tasks | selftest | samples\n");
-        단말.Kirjoitus("C: guest TinyCC; C++: host SDK. RAM files disappear on reboot.\n");
-        단말.Kirjoitus("/example/java /example/c /example/python: examples ready at boot\n");
-        단말.Kirjoitus("example java|c|python: restore missing examples (keeps existing files)\n");
+        pääte.Kirjoitus("sshd / suojattu_liittymä start|stop|status: SSH :22 (user, 장치별 salasana_ARVO)\n");
+        pääte.Kirjoitus("vncd / etä_näyttö start|stop|status: VNC :5900 (장치별 salasana_ARVO)\n");
+        pääte.Kirjoitus("SSH는 기존 콘솔 공유. RDP 서버는 아직 지원하지 않습니다.\n");
+        pääte.Kirjoitus("help info pwd cd ls mkdir rmdir touch cp mv rm cat edit vi echo clear\n");
+        pääte.Kirjoitus("wc grep head tail tee env export unset history sh source true false exit\n");
+        pääte.Kirjoitus("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
+        pääte.Kirjoitus("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
+        pääte.Kirjoitus("모서리 + vasen 버튼 vetää_ARVO: komentotulkki Koko muuttaa_ARVO; terminal size: SARAKE_ARVO/RIVI_ARVO\n");
+        pääte.Kirjoitus("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
+        pääte.Kirjoitus("vi FILE: i to insert; Esc then :wq to save and quit\n");
+        pääte.Kirjoitus("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
+        pääte.Kirjoitus("run --linux FILE [ARGS]: limited static ARM64 Linux syscall ABI\n");
+        pääte.Kirjoitus("javac FILE.java | java CLASS [ARGS] (jkoros Java subset, not OpenJDK)\n");
+        pääte.Kirjoitus("java -jar FILE.jar | ./FILE.jar [ARGS] (JVM subset)\n");
+        pääte.Kirjoitus("jaot FILE.class|FILE.jar -o FILE.elf (static Java subset to native ARM64)\n");
+        pääte.Kirjoitus("cc FILE.c -o FILE.elf | ftpd start|stop|status (TCP/SLIP)\n");
+        pääte.Kirjoitus("python FILE.py | python -c 'CODE' (MicroPython)\n");
+        pääte.Kirjoitus("pip install NAME[==VERSION] | pip list | pip uninstall NAME\n");
+        pääte.Kirjoitus("pip: MicroPython lähde_puu asentaa_ARVO; isäntä --network --pip 필요; /lib는 RAM\n");
+        pääte.Kirjoitus("gui | run cpp | net test | tasks | selftest | samples\n");
+        pääte.Kirjoitus("C: guest TinyCC; C++: host SDK. RAM files disappear on reboot.\n");
+        pääte.Kirjoitus("/example/java /example/c /example/python: examples ready at boot\n");
+        pääte.Kirjoitus("example java|c|python: restore missing examples (keeps existing files)\n");
         한글도움말();
     }
     static void komentotulkki(boolean 전환여부) {
-        if (전환여부 && Taulu.komentotulkki(2) != 0) { Taulu.komentotulkki(0); 단말.Kirjoitus("TERMINAL CLOSED\n"); }
+        if (전환여부 && Taulu.komentotulkki(2) != 0) { Taulu.komentotulkki(0); pääte.Kirjoitus("TERMINAL CLOSED\n"); }
         else if (Taulu.komentotulkki(1) < 0) VIRHE(-19);
-        else 단말.Kirjoitus("TERMINAL READY — fi terminal\nhelp: commands; F12: close; PgUp/PgDn: scroll\n");
+        else pääte.Kirjoitus("TERMINAL READY — fi terminal\nhelp: commands; F12: close; PgUp/PgDn: scroll\n");
     }
     static void komento() {
         if (tunnus_LASKE == 0) return;
@@ -255,11 +255,11 @@ public final class 명령해석기 {
             int 종류=같음(0,"vncd")||같음(0,"etä_näyttö")?1:0;
             int Toiminto=같음(1,"start")||같음(1,"Suorita_2")?1:같음(1,"stop")||같음(1,"Pysäytä")?0:2;
             int Tila_ARVO=Taulu.etähallinta(종류,Toiminto);
-            if(Tila_ARVO<0)VIRHE(Tila_ARVO);else 단말.Kirjoitus(Taulu.etähallinta(종류,2)>0?"RUNNING\n":"STOPPED\n");return;
+            if(Tila_ARVO<0)VIRHE(Tila_ARVO);else pääte.Kirjoitus(Taulu.etähallinta(종류,2)>0?"RUNNING\n":"STOPPED\n");return;
         }
         if (같음(0, "help") || 같음(0, "h")) { if (같음(1, "ko") || 같음(1, "input")) 한글도움말(); else näytä_ohje(); }
         else if (같음(0, "info") || 같음(0, "i")) ydin.msinfo32_exe();
-        else if (같음(0, "pwd")) { Muisti_Files.nykyinen_kirjoitus(); 단말.문자(10); }
+        else if (같음(0, "pwd")) { Muisti_Files.nykyinen_kirjoitus(); pääte.문자(10); }
         else if (같음(0, "cd")) {
             int 처리값;
             if (tunnus_LASKE == 1) { Muisti_Files.polku_alku(1); 처리값 = Muisti_Files.polku_tavu(0, '/'); } else 처리값 = tunnus_LASKE == 2 ? polku_2(1) : -22;
@@ -280,68 +280,68 @@ public final class 명령해석기 {
         else if (같음(0, "env")) liittymä_syntaksi.näyttää_ympäristö();
         else if (같음(0, "export") || 같음(0, "unset")) {
             if (tunnus_LASKE == 1) liittymä_syntaksi.näyttää_ympäristö();
-            for (int Loop_INDEKSI = 1; Loop_INDEKSI < tunnus_LASKE; Loop_INDEKSI++) { int 처리값 = liittymä_syntaksi.ympäristö_Asetukset(Loop_INDEKSI, 같음(0, "unset")); if (처리값 != 0) { TULOS = 처리값; 단말.Kirjoitus("komento jäsentää_ARVO: muuttuja_ARVO 이름이 잘못되었거나 예약된 이름이거나 ympäristö 공간이 가득 찼습니다\n"); } }
+            for (int Loop_INDEKSI = 1; Loop_INDEKSI < tunnus_LASKE; Loop_INDEKSI++) { int 처리값 = liittymä_syntaksi.ympäristö_Asetukset(Loop_INDEKSI, 같음(0, "unset")); if (처리값 != 0) { TULOS = 처리값; pääte.Kirjoitus("komento jäsentää_ARVO: muuttuja_ARVO 이름이 잘못되었거나 예약된 이름이거나 ympäristö 공간이 가득 찼습니다\n"); } }
         }
         else if (같음(0, "sh") || 같음(0, "source")) liittymä_syntaksi.Suorita_Tiedosto();
         else if (같음(0, "true")) TULOS = 0;
         else if (같음(0, "false")) TULOS = 1;
         else if (같음(0, "history")) rivi_editori.näyttää_LOG();
         else if (같음(0, "exit")) {
-            if (liittymä_syntaksi.깊이 > 0) { TULOS = tunnus_LASKE == 1 ? liittymä_syntaksi.Tila_ARVO : liittymä_Työkalut.numero_ARVO(1); if (TULOS < 0 || TULOS > 255) TULOS = 2; liittymä_syntaksi.komentosarja_lopettaa_puhelu = true; }
+            if (liittymä_syntaksi.Syvyys > 0) { TULOS = tunnus_LASKE == 1 ? liittymä_syntaksi.Tila_ARVO : liittymä_Työkalut.numero_ARVO(1); if (TULOS < 0 || TULOS > 255) TULOS = 2; liittymä_syntaksi.komentosarja_lopettaa_puhelu = true; }
             else if (Taulu.komentotulkki(2) != 0) komentotulkki(true);
-            else 단말.Kirjoitus("Use Ctrl+A then X to stop QEMU.\n");
+            else pääte.Kirjoitus("Use Ctrl+A then X to stop QEMU.\n");
         }
         else if (같음(0, "edit")) muutos_ARVO();
         else if (같음(0, "load") || 같음(0, "hex")) 이진입출력(같음(0, "load"));
         else if (같음(0, "rm")) {
-            if (tunnus_LASKE < 2) { TULOS = 2; 단말.Kirjoitus("사용법: rm tiedoston_nimi...\n"); }
+            if (tunnus_LASKE < 2) { TULOS = 2; pääte.Kirjoitus("사용법: rm tiedoston_nimi...\n"); }
             for (int Loop_INDEKSI = 1; Loop_INDEKSI < tunnus_LASKE; Loop_INDEKSI++) { int 처리값 = polku_2(Loop_INDEKSI); if (처리값 == 0) 처리값 = Muisti_Files.poistaa_merkintä_c8dbc399(); if (처리값 < 0) VIRHE(처리값); }
         }
         else if (같음(0, "echo")) {
             int alku_toimi = 같음(1, "-n") ? 2 : 1;
-            for (int 첫값 = alku_toimi; 첫값 < tunnus_LASKE; 첫값++) { if (첫값 > alku_toimi) 단말.문자(32); for (int Loop_INDEKSI = 0; Loop_INDEKSI < kesto_ARVO[첫값]; Loop_INDEKSI++) Taulu.직렬쓰기(tunnus_ARVO_eb540501[시작점[첫값] + Loop_INDEKSI]); }
-            if (alku_toimi == 1) 단말.문자(10);
+            for (int 첫값 = alku_toimi; 첫값 < tunnus_LASKE; 첫값++) { if (첫값 > alku_toimi) pääte.문자(32); for (int Loop_INDEKSI = 0; Loop_INDEKSI < kesto_ARVO[첫값]; Loop_INDEKSI++) Taulu.직렬쓰기(tunnus_ARVO_eb540501[시작점[첫값] + Loop_INDEKSI]); }
+            if (alku_toimi == 1) pääte.문자(10);
         }
-        else if (같음(0, "clear")) 단말.Kirjoitus("\u001b[2J\u001b[H");
+        else if (같음(0, "clear")) pääte.Kirjoitus("\u001b[2J\u001b[H");
         else if (같음(0, "javac") || 같음(0, "java") || 같음(0, "python") || 같음(0, "pip")) {
             int 처리값 = 같음(0, "pip") ? PYTHON_nippu() : työkalut(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); TULOS = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
-            if (처리값 != -1005 && !liittymä_syntaksi.연결중) { 단말.Kirjoitus("exit "); 단말.numero(처리값); 단말.문자(10); }
+            if (처리값 != -1005 && !liittymä_syntaksi.연결중) { pääte.Kirjoitus("exit "); pääte.numero(처리값); pääte.문자(10); }
         }
         else if (같음(0, "vi")) { int 처리값 = työkalut(13); TULOS = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
-        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = työkalut(15); TULOS = 처리값 < 0 ? 126 : 처리값; if (!liittymä_syntaksi.연결중) { 단말.Kirjoitus("exit "); 단말.numero(처리값); 단말.문자(10); } }
-        else if (같음(0, "jaot")) { int 처리값 = työkalut(16); TULOS = 처리값 < 0 ? 126 : 처리값; if (!liittymä_syntaksi.연결중) { 단말.Kirjoitus("exit "); 단말.numero(처리값); 단말.문자(10); } }
+        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = työkalut(15); TULOS = 처리값 < 0 ? 126 : 처리값; if (!liittymä_syntaksi.연결중) { pääte.Kirjoitus("exit "); pääte.numero(처리값); pääte.문자(10); } }
+        else if (같음(0, "jaot")) { int 처리값 = työkalut(16); TULOS = 처리값 < 0 ? 126 : 처리값; if (!liittymä_syntaksi.연결중) { pääte.Kirjoitus("exit "); pääte.numero(처리값); pääte.문자(10); } }
         else if (같음(0, "terminal")) {
-            if (같음(1, "size")) { int Koko = Taulu.komentotulkki(13); 단말.Kirjoitus("TERMINAL SIZE "); 단말.numero(Koko & 65535); 단말.문자('x'); 단말.numero(Koko >>> 16); 단말.문자(10); }
+            if (같음(1, "size")) { int Koko = Taulu.komentotulkki(13); pääte.Kirjoitus("TERMINAL SIZE "); pääte.numero(Koko & 65535); pääte.문자('x'); pääte.numero(Koko >>> 16); pääte.문자(10); }
             else komentotulkki(false);
         }
         else if (같음(0, "gui") || 같음(0, "v")) { Taulu.komentotulkki(9); työpöytä.Suorita_komento(); }
         else if (같음(0, "c")) ydin.testi_C();
         else if (같음(0, "tasks") || 같음(0, "t")) ydin.testi_Tasks();
-        else if (같음(0, "g")) ydin.화면();
+        else if (같음(0, "g")) ydin.kuvaruutu();
         else if (같음(0, "selftest") || 같음(0, "u")) ydin.사용자시험();
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
-            int 처리값 = Taulu.suorittaa_käyttäjä_ohjelma(0); if (처리값 == 0) 단말.Kirjoitus("ELF DEMO PASS\n"); else VIRHE(처리값);
+            int 처리값 = Taulu.suorittaa_käyttäjä_ohjelma(0); if (처리값 == 0) pääte.Kirjoitus("ELF DEMO PASS\n"); else VIRHE(처리값);
         }
-        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? työkalu_merkintä(-2, 2) : työkalut(-1); TULOS = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !liittymä_syntaksi.연결중) { 단말.Kirjoitus("exit "); 단말.numero(처리값); 단말.문자(10); } }
+        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? työkalu_merkintä(-2, 2) : työkalut(-1); TULOS = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !liittymä_syntaksi.연결중) { pääte.Kirjoitus("exit "); pääte.numero(처리값); pääte.문자(10); } }
         else if (같음(0, "n") || (같음(0, "net") && 같음(1, "test"))) ydin.testi_Verkot();
         else if (같음(0, "ftpd")) {
-            if (같음(1, "start")) { int 처리값 = Taulu.tiedostonsiirto_palvelu(1); if (처리값 < 0) VIRHE(처리값); else { 단말.Kirjoitus("FTP listening "); Järjestelmä_työkalu.kirjoitus_OSOITE(Taulu.verkko_tila(0,0)); 단말.Kirjoitus(":21 (SLIP / anonymous / RAM)\n"); } }
-            else if (같음(1, "stop")) { Taulu.tiedostonsiirto_palvelu(0); 단말.Kirjoitus("FTP stopped\n"); }
-            else 단말.Kirjoitus(Taulu.tiedostonsiirto_palvelu(2) != 0 ? "FTP running\n" : "FTP stopped; ftpd start | stop | status\n");
+            if (같음(1, "start")) { int 처리값 = Taulu.tiedostonsiirto_palvelu(1); if (처리값 < 0) VIRHE(처리값); else { pääte.Kirjoitus("FTP listening "); Järjestelmä_työkalu.kirjoitus_OSOITE(Taulu.verkko_tila(0,0)); pääte.Kirjoitus(":21 (SLIP / anonymous / RAM)\n"); } }
+            else if (같음(1, "stop")) { Taulu.tiedostonsiirto_palvelu(0); pääte.Kirjoitus("FTP stopped\n"); }
+            else pääte.Kirjoitus(Taulu.tiedostonsiirto_palvelu(2) != 0 ? "FTP running\n" : "FTP stopped; ftpd start | stop | status\n");
         }
-        else if (같음(0, "samples")) { nippu.Valmistele(); 단말.Kirjoitus("SAMPLES READY (existing files kept)\n"); }
+        else if (같음(0, "samples")) { nippu.Valmistele(); pääte.Kirjoitus("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
             int Kieli = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (tunnus_LASKE != 2 || Kieli < 0) 단말.Kirjoitus("example java|c|python: tulostuspaikka, tiedoston_nimi, 네트워크, 그래픽, Java Swing Ikkuna 예제\n");
-            else { int 처리값 = 예제꾸러미.asentaa_ARVO(Kieli); if (처리값 < 0) { VIRHE(처리값); if (처리값 == -28) 단말.Kirjoitus("RAM full: remove unused files, then retry example\n"); } else 단말.Kirjoitus("EXAMPLES READY /example (existing files kept)\n"); }
+            if (tunnus_LASKE != 2 || Kieli < 0) pääte.Kirjoitus("example java|c|python: tulostuspaikka, tiedoston_nimi, netti, 그래픽, Java Swing Ikkuna esimerkki\n");
+            else { int 처리값 = 예제꾸러미.asentaa_ARVO(Kieli); if (처리값 < 0) { VIRHE(처리값); if (처리값 == -28) pääte.Kirjoitus("RAM full: remove unused files, then retry example\n"); } else pääte.Kirjoitus("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {
             int muoto_ARVO = suoritus_muoto();
             if (muoto_ARVO == 1 || muoto_ARVO == 2) {
                 int 처리값 = työkalu_merkintä(muoto_ARVO == 1 ? -1 : 14, 0); TULOS = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
-                if (처리값 != -1005 && !liittymä_syntaksi.연결중) { 단말.Kirjoitus("exit "); 단말.numero(처리값); 단말.문자(10); }
-            } else if (muoto_ARVO == 0) { TULOS = 126; 단말.Kirjoitus("실행할 numero 없습니다: ELF 또는 JAR 머리부가 필요합니다\n"); }
-            else { TULOS = 127; 단말.Kirjoitus("Unknown command. help: commands\n"); }
+                if (처리값 != -1005 && !liittymä_syntaksi.연결중) { pääte.Kirjoitus("exit "); pääte.numero(처리값); pääte.문자(10); }
+            } else if (muoto_ARVO == 0) { TULOS = 126; pääte.Kirjoitus("실행할 numero 없습니다: ELF 또는 JAR 머리부가 필요합니다\n"); }
+            else { TULOS = 127; pääte.Kirjoitus("Unknown command. help: commands\n"); }
         }
     }
     public static void Suorita_komento() {
@@ -350,9 +350,9 @@ public final class 명령해석기 {
         näytä_ohje();
         while (true) {
             ikkuna_istunto.prosessi_ARVO_merkintä(); if (ikkuna_istunto.jatka_suoritus()) continue;
-            if (!ikkuna_istunto.이어읽기) 단말.Kirjoitus("jkoros-native> "); rivi_editori.komentorivi = true; Taulu.etä_odottaa(1); int Koko = lue_syöterivi(); Taulu.etä_odottaa(0); rivi_editori.komentorivi = false;
+            if (!ikkuna_istunto.이어읽기) pääte.Kirjoitus("jkoros-native> "); rivi_editori.komentorivi = true; Taulu.etä_odottaa(1); int Koko = lue_syöterivi(); Taulu.etä_odottaa(0); rivi_editori.komentorivi = false;
             if (Koko == -3) continue;
-            if (Koko == -2) 단말.Kirjoitus("komento jäsentää_ARVO: 명령줄이 너무 깁니다\n");
+            if (Koko == -2) pääte.Kirjoitus("komento jäsentää_ARVO: 명령줄이 너무 깁니다\n");
             if (Koko >= 0) { liittymä_syntaksi.komentosarja_lopettaa_puhelu = false; liittymä_syntaksi.Suorita_komento(syöterivi, 0, Koko, 0); } else liittymä_syntaksi.Tila_ARVO = 130;
             Taulu.lopettaa_puhelu_etä_komento(liittymä_syntaksi.Tila_ARVO);
             rivi_editori.Koko = rivi_editori.kohdistin_ARVO = rivi_editori.alku_ikkuna = 0;

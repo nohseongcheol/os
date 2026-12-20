@@ -3,7 +3,7 @@ package Republik_Indonesia.JIdnOS.Inti;
 
 import Republik_Indonesia.JIdnOS.Memori_wilayah.Memori_Manajer;
 import Republik_Indonesia.JIdnOS.Memori_wilayah.halaman_Manajer;
-import Republik_Indonesia.JIdnOS.입력.입력관리자;
+import Republik_Indonesia.JIdnOS.Masukan.입력관리자;
 import Republik_Indonesia.JIdnOS.작업.Proses_VALUE;
 import Republik_Indonesia.JIdnOS.작업.Penjadwal;
 import Republik_Indonesia.JIdnOS.panggilan_sistem.panggilan_sistem;
@@ -12,7 +12,7 @@ import Republik_Indonesia.JIdnOS.sistem_berkas.sistem_berkas;
 
 /** Java 관리 커널의 조립과 시작을 담당한다. */
 public final class Inti {
-    private final 하드웨어 Ponsel_VALUE;
+    private final perangkat_keras Ponsel_VALUE;
     private final Memori_Manajer Memori_wilayah = new Memori_Manajer(32 * 1024 * 1024);
     private final halaman_Manajer 쪽관리 = new halaman_Manajer();
     private final sistem_berkas sistem_berkas = new sistem_berkas();
@@ -21,7 +21,7 @@ public final class Inti {
     private final Proses_VALUE 첫과정;
     private final panggilan_sistem panggilan_sistem;
 
-    public Inti(하드웨어 Ponsel_VALUE) {
+    public Inti(perangkat_keras Ponsel_VALUE) {
         this.Ponsel_VALUE = Ponsel_VALUE;
         첫과정 = Penjadwal.첫과정(new 파일서술자표(sistem_berkas));
         panggilan_sistem = new panggilan_sistem(sistem_berkas, 쪽관리, Penjadwal, Ponsel_VALUE, 입력관리);

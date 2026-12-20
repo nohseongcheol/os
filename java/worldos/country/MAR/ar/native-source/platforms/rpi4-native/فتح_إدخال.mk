@@ -10,7 +10,7 @@ remote: build
 test-remote: build
 	$(PYTHON) أدوات/اتصال_بعيد_يختبر.py
 test-passwords: build
-	$(PYTHON) أدوات/암호길이시험.py
+	$(PYTHON) أدوات/اختبار_طول_كلمة_المرور.py
 .PHONY: test-genet
 test-genet:
 	mkdir -p build
@@ -20,32 +20,32 @@ build:
 	$(PYTHON) أدوات/بنية_نظام.py
 .PHONY: cosl-check cosl-dist test-relink
 cosl-check:
-	$(PYTHON) أدوات/COSL배포.py check
+	$(PYTHON) أدوات/توزيع_COSL.py check
 cosl-dist: build
 	$(PYTHON) أدوات/فتح_صورة.py --resolution $(RESOLUTION)
 test-relink:
-	$(PYTHON) أدوات/COSL배포.py bundle
-	$(PYTHON) أدوات/재연결시험.py
+	$(PYTHON) أدوات/توزيع_COSL.py bundle
+	$(PYTHON) أدوات/اختبار_إعادة_الوصل.py
 desktop: build
 	$(PYTHON) أدوات/ينفذ_أمر.py --desktop --resolution $(RESOLUTION) $(ARGS)
 test-shell: build
-	$(PYTHON) أدوات/셸시험.py
+	$(PYTHON) أدوات/اختبار_الصدفة.py
 test-windows: build
-	$(PYTHON) أدوات/창시험.py
+	$(PYTHON) أدوات/اختبار_النوافذ.py
 test-swing: build
-	$(PYTHON) أدوات/화면요소시험.py
+	$(PYTHON) أدوات/اختبار_واجهة_Swing.py
 test-stream: build
 	$(PYTHON) أدوات/يختبر_بث.py
 test-ftp: build
 	$(PYTHON) أدوات/يختبر_بروتوكول_نقل_الملفات.py
 test-elf: build
-	$(PYTHON) أدوات/실행파일시험.py
+	$(PYTHON) أدوات/اختبار_ELF.py
 test-examples: build
-	$(PYTHON) أدوات/예제시험.py
+	$(PYTHON) أدوات/اختبار_الأمثلة.py
 network: build
 	$(PYTHON) أدوات/ينفذ_أمر.py --network --resolution $(RESOLUTION) $(ARGS)
 test-coding: build
-	$(PYTHON) أدوات/코딩시험.py
+	$(PYTHON) أدوات/اختبار_البرمجة.py
 test-desktop: build
 	$(PYTHON) أدوات/يختبر_سطح_مكتب.py
 run: build
@@ -55,42 +55,42 @@ test-compiler:
 test-jvm: build
 	$(PYTHON) أدوات/يختبر_جهاز_Java_ظاهري.py
 test: build test-compiler
-	$(PYTHON) أدوات/한글입력시험.py
-	$(PYTHON) أدوات/셸시험.py
+	$(PYTHON) أدوات/اختبار_إدخال_هانغل.py
+	$(PYTHON) أدوات/اختبار_الصدفة.py
 	$(PYTHON) أدوات/يختبر_سطح_مكتب.py
-	$(PYTHON) أدوات/창시험.py
-	$(PYTHON) أدوات/화면요소시험.py
+	$(PYTHON) أدوات/اختبار_النوافذ.py
+	$(PYTHON) أدوات/اختبار_واجهة_Swing.py
 	$(PYTHON) أدوات/يختبر_بث.py
-	$(PYTHON) أدوات/코딩시험.py
+	$(PYTHON) أدوات/اختبار_البرمجة.py
 	$(PYTHON) أدوات/يختبر_جهاز_Java_ظاهري.py
-	$(PYTHON) أدوات/부팅시험.py
+	$(PYTHON) أدوات/اختبار_الإقلاع.py
 	$(PYTHON) أدوات/يختبر_يُجمع.py
 	$(PYTHON) أدوات/دقة_يختبر.py
-	$(PYTHON) أدوات/창크기시험.py
+	$(PYTHON) أدوات/اختبار_تغيير_حجم_النافذة.py
 image: build
 	$(PYTHON) أدوات/فتح_صورة.py --resolution $(RESOLUTION)
 	$(PYTHON) أدوات/تصدير_عدة_تطوير_البرامج.py
 sdk: build
 	$(PYTHON) أدوات/تصدير_عدة_تطوير_البرامج.py
 
-.PHONY: 모두 بنية_نظام ينفذ_أمر اختبارات 통신 سطح_مكتب_عرض صورة_قيمة أداة_التطوير
-모두: all
+.PHONY: بناء_الكل بنية_نظام ينفذ_أمر اختبارات الاتصالات سطح_مكتب_عرض صورة_قيمة أداة_التطوير
+بناء_الكل: all
 بنية_نظام: build
 ينفذ_أمر: run
 اختبارات: test
-통신: network
+الاتصالات: network
 سطح_مكتب_عرض: desktop
 صورة_قيمة: image
 أداة_التطوير: sdk
 
 .PHONY: test-boot test-remmina test-naming
 test-boot: build
-	$(PYTHON) أدوات/부팅시험.py
+	$(PYTHON) أدوات/اختبار_الإقلاع.py
 test-remmina: build
-	$(PYTHON) أدوات/원격한글시험.py
+	$(PYTHON) أدوات/اختبار_Remmina.py
 test-naming:
-	$(PYTHON) أدوات/명명검사.py --الرمز_البريدي_لغة
-	$(PYTHON) أدوات/직접호출검사.py
+	$(PYTHON) أدوات/فحص_الأسماء.py --الرمز_البريدي_لغة
+	$(PYTHON) أدوات/فحص_الاستدعاءات_المباشرة.py
 	$(PYTHON) أدوات/مصدر_تقييم.py
 
 .PHONY: test-pip
@@ -103,11 +103,11 @@ test-resolution: build
 
 .PHONY: test-resize
 test-resize: build
-	$(PYTHON) أدوات/창크기시험.py
+	$(PYTHON) أدوات/اختبار_تغيير_حجم_النافذة.py
 
 .PHONY: test-redraw
 test-redraw: build
-	$(PYTHON) أدوات/화면갱신시험.py
+	$(PYTHON) أدوات/اختبار_تحديث_الشاشة.py
 
 .PHONY: test-system
 test-system: build
@@ -115,7 +115,7 @@ test-system: build
 
 .PHONY: test-layers
 test-layers: build
-	$(PYTHON) أدوات/실행계층점검.py
+	$(PYTHON) أدوات/فحوص_التشغيل.py
 
 .PHONY: clean
 clean:

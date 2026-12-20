@@ -219,7 +219,13 @@
     "identifier": "ouvrir",
     "status": "proposal",
     "source": "WorldOS functional naming proposal 2026-09-13",
-    "native_review": "pending"
+    "native_review": "pending",
+    "historical_stem": "ouvrir",
+    "stem_origin": "Old French obrir, from reconstructed popular Latin *operire, a variant of Latin aperire.",
+    "references": [
+      "https://www.cnrtl.fr/etymologie/ouvrir"
+    ],
+    "etymology_review": "lexeme checked"
   },
   "output": {
     "text": "sortie",
@@ -276,11 +282,22 @@
     "native_review": "pending"
   },
   "read": {
-    "text": "lire",
-    "identifier": "lire",
+    "text": "lireOctets",
+    "identifier": "lireOctets",
     "status": "proposal",
-    "source": "WorldOS functional naming proposal 2026-09-13",
-    "native_review": "pending"
+    "source": "WorldOS function proposal 2026-12-01; naming/system-operations.tsv",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "lire",
+      "status": "proposal"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "historical_stem": "lire",
+    "stem_origin": "Latin legere",
+    "references": [
+      "https://www.cnrtl.fr/etymologie/lire"
+    ]
   },
   "reader": {
     "text": "lecteur",
@@ -416,10 +433,21 @@
     "native_review": "pending"
   },
   "write": {
-    "text": "écrire",
-    "identifier": "écrire",
+    "text": "écrireOctets",
+    "identifier": "écrireOctets",
     "status": "proposal",
-    "source": "WorldOS functional naming proposal 2026-09-13",
-    "native_review": "pending"
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "écrire",
+      "status": "proposal"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "historical_stem": "écrire",
+    "stem_origin": "Latin scribere",
+    "references": [
+      "https://www.cnrtl.fr/etymologie/%C3%A9crire"
+    ]
   }
 }

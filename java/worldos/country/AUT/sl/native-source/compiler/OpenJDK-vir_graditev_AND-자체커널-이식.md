@@ -17,13 +17,13 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 OpenJDK는 Java Datoteka 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI Poveži,
 Razred_VALUE 라이브러리의 C/C++ 구현, aplikacija_zaganjalnik, modul_VALUE graditev_IMAGE 및 ustvariti 도구를 함께 빌드한다.
 따라서 lastno AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
-공식 절차는 [OpenJDK graditev_sistem 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
+공식 절차는 [OpenJDK graditev_sistem dokumentacija](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
 
 ## vir_drevo graditev_sistem Ukaz
 
 호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ prevajalnik·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux knjižnica 빌드에는 X11·pisava_VALUE 등의
-개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
+razvoj 헤더를 준비한다. Swing/AWT의 Linux knjižnica 빌드에는 X11·pisava_VALUE 등의
+razvoj 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
 cd /home/user/jkoros
@@ -40,7 +40,7 @@ vir_drevo·graditev_sistem·부트 JDK 경로에 공백을 허용하지 않는�
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI knjižnica
-- `jkoros-openjdk-build.json`: območje_VALUE_29ee1bb7·Ukaz·vir_drevo 식별 zgoščena_vrednost_Datoteka·성공/napaka_VALUE·ABI 검사
+- `jkoros-openjdk-build.json`: območje_VALUE_29ee1bb7·Ukaz·vir_drevo 식별 zgoščena_vrednost_Datoteka·uspeh/napaka_VALUE·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 LOG_VALUE
 
 실패하면 Izhod_aplikacija 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -74,7 +74,7 @@ graditev_sistem 도구는 `build/openjdk-port/host`의 별도 Alpine x86_64 환�
 
 이 소스로 `make images`를 완료하고, 생성한 **OpenJDK 25.0.4-internal / Linux x86_64 musl**의
 java·javac Izvedi_ukaz 시험을 통과했다. 기존 prevajalnik 회귀 시험과 새 graditev_sistem POT 시험도
-총 **25개 posredovati_VALUE**했다. 공식 배포 바이너리나 Java SE 호환 인증을 받은 배포판은 아니다.
+총 **25개 posredovati_VALUE**했다. 공식 Porazdelitev 바이너리나 Java SE 호환 인증을 받은 배포판은 아니다.
 [통합 preveriti_veljavnost LOG_zapis](build/openjdk-port/verification.json)은 graditev_sistem 산출물과 Izvedi_ukaz 시험의
 java·libjvm 해시가 일치하는지도 확인한 결과다.
 
@@ -82,7 +82,7 @@ java·libjvm 해시가 일치하는지도 확인한 결과다.
 [Izvedi_ukaz 시험](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 Izvedi_ukaz 시험은 새로 빌드한 java/javac로 한글 vir_drevo, long/double, UTF-8 Datoteka,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 dejanski_podatki JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 dejanski_podatki JFrame ekran 시험을 뜻하지 않는다.
 Linux에서 한 시험이 lastno jedro_VALUE 시험으로 바뀌는 것은 아니다.
 
 ```sh
@@ -91,7 +91,7 @@ python3 compiler/test_openjdk_image.py \
 ```
 
 sprotno_element 별도 환경에서 만든 JDK는 **Linux x86_64 musl용**이다. 일반 glibc 호스트에서
-경로만 지정해 실행할 수 없으며, 준비한 musl 환경 또는 일치하는 Linux 환경이 필요하다.
+경로만 지정해 실행할 수 없으며, 준비한 musl Okolje 또는 일치하는 Linux 환경이 필요하다.
 Raspberry Pi용 ARM64 산출물이라고 표시하지 않는다.
 
 준비된 이 작업 공간에서는 Naprej_element 단축 명령으로 같은 musl 환경을 사용한다.
@@ -162,17 +162,17 @@ OpenJDK의 네이티브 VM도 operacijski_sistem ABI를 갖춘 uporabnik 프로�
 
 1. **operacijski_sistem ABI와 libc 기반**: 큰 Datoteka·naslov naslov_območje, 페이지 예약/potrjevanje_VALUE/해제와 zaščititi_VALUE spremeniti_VALUE,
    표준 Datoteka/Ura 인터페이스, NAPAKA INDEX·C 런타임·tarča sysroot를 구현한다.
-2. **dejanski_podatki 네이티브 스레드와 sinhronizirati**: pthread에 대응하는 스케줄링·TLS·뮤텍스·pogoj 변수,
+2. **dejanski_podatki 네이티브 스레드와 sinhronizirati**: pthread에 대응하는 스케줄링·TLS·뮤텍스·pogoj Spremenljivka,
    원자 postopek_VALUE·pomnilnik_podatki naročilo_VALUE·중단/깨우기, 신호/izjema 문맥과 가드 페이지를 제공한다.
-   sprotno_element vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
+   sprotno_element vi/Swing의 Vnos 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 knjižnica·TLS 또는 이식에 맞는 statičen_VALUE Poveži,
-   JVM 네이티브 simbol 해결, 영속 Datoteka 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
+   JVM 네이티브 simbol 해결, 영속 Datoteka 시스템, 일반 프로그램의 2초 Meja 재설계를 수행한다.
 4. **HotSpot OS strojna_oprema_vrata**: graditev_sistem 시스템과 `src/hotspot/os`, `os_cpu`에 lastno OS/AArch64 경계를
    구현한다. 기존 AArch64 Ukaz 생성기는 재사용할 수 있지만 OS 종속부를 구현해야 한다.
    첫 Izvedi_ukaz 목표는 `java -Xint -version`과 작은 HelloWorld다.
 5. **Razred_VALUE knjižnica·javac**: java.base의 JNI/Datoteka/네트워크/프로세스 연결과 modul_VALUE 적재를
    구현한 ZAJ_VALUE lastno jedro_VALUE 안에서 `javac Hello.java`, `java Hello`를 확인한다.
-6. **GUI와 zunanji_VALUE 네트워크**: AWT/Java2D의 okno·입력·pisava_VALUE 백엔드와 dejanski_podatki NIC/TCP/IP를
+6. **GUI와 zunanji_VALUE 네트워크**: AWT/Java2D의 okno·Vnos·pisava_VALUE 백엔드와 dejanski_podatki NIC/TCP/IP를
    이식한다. sprotno_element lastno Swing 부분집합이나 루프백 API가 OpenJDK의 구현을 대신하지 않는다.
 7. **preveriti_veljavnost**: 단계별 OS ABI 시험, OpenJDK jtreg 시험, GUI/한글/네트워크 부하 시험,
    dejanski_podatki Pi4 검증을 수행한다. 일부 시험 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.

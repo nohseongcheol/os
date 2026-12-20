@@ -137,7 +137,7 @@ ELF 호환성 검사는 실제 커널 로더의 모든 검증을 대체하지 �
 | 메모리 | VM·GC·클래스·코드 캐시의 동적 주소 공간 | 사용자 영역 16 MiB, 이미지 영역 12 MiB |
 | Dosya | 큰 `lib/modules`, 공유 라이브러리 및 자료 | RAM Dosya 하나당 16 KiB, 영속 저장 없음 |
 | Java 클래스 | OpenJDK 25 class 버전 69 | 자체 JVM은 class 45…52 부분집합 |
-| Swing | OpenJDK AWT/Java2D/JNI·글꼴·창 시스템 | 별도로 구현한 Swing API 부분집합 |
+| Swing | OpenJDK AWT/Java2D/JNI·글꼴·Pencere 시스템 | 별도로 구현한 Swing API 부분집합 |
 
 실제 ARM64 이미지의 `libjvm.so`는 19,708,720바이트, `lib/modules`는
 146,199,951바이트다. 커널의 현재 제한은
@@ -172,7 +172,7 @@ OpenJDK의 네이티브 VM도 운영체제 ABI를 갖춘 사용자 프로그램�
    첫 실행 목표는 `java -Xint -version`과 작은 HelloWorld다.
 5. **클래스 라이브러리·javac**: java.base의 JNI/Dosya/네트워크/프로세스 연결과 모듈 적재를
    구현한 뒤 자체 커널 안에서 `javac Hello.java`, `java Hello`를 확인한다.
-6. **GUI와 외부 네트워크**: AWT/Java2D의 창·입력·글꼴 백엔드와 실제 NIC/TCP/IP를
+6. **GUI와 외부 네트워크**: AWT/Java2D의 Pencere·입력·글꼴 백엔드와 실제 NIC/TCP/IP를
    이식한다. 현재 자체 Swing 부분집합이나 루프백 API가 OpenJDK의 구현을 대신하지 않는다.
 7. **검증**: 단계별 OS ABI 시험, OpenJDK jtreg 시험, GUI/한글/네트워크 부하 시험,
    실제 Pi4 검증을 수행한다. 일부 시험 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.

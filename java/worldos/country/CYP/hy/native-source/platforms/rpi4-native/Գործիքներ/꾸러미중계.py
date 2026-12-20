@@ -31,7 +31,7 @@ def վավերացնել_ուղի(Անուն, տեղադրում_ուղի=True):
     if '\\' in Անուն or any(ord(գրանշան_արժեք) < 32 or ord(գրանշան_արժեք) == 127 for գրանշան_արժեք in Անուն):
         raise ValueError('잘못된 փաթեթ Ճանապարհ 문자')
     if տեղադրում_ուղի and (len(('/lib/' + Անուն).encode()) > 63 or Անուն in ('한국어.py', 'փաթեթ.py')):
-        raise ValueError('փաթեթ Ճանապարհ 제한 또는 սկզբնադիր_արժեք դարան 충돌: ' + Անուն)
+        raise ValueError('փաթեթ Ճանապարհ Սահմանափակում 또는 սկզբնադիր_արժեք դարան 충돌: ' + Անուն)
     return Անուն
 
 
@@ -43,7 +43,7 @@ def 압축풀기(նիշք_մուտքագրում_անուն, տվյալ, Անո�
         if Ճանապարհ in 파일들:
             raise ValueError('중복 փաթեթ Ճանապարհ: ' + Ճանապարհ)
         if len(Բովանդակություն_արժեք) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + Ճանապարհ)
+            raise ValueError('파일당 16 KiB Սահմանափակում 초과: ' + Ճանապարհ)
         Բովանդակություն_արժեք.decode('utf-8')
         파일들[Ճանապարհ] = Բովանդակություն_արժեք
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def 압축풀기(նիշք_մուտքագրում_անուն, տվյալ, Անո�
         with zipfile.ZipFile(io.BytesIO(տվյալ)) as փաթեթ:
             항목들 = փաթեթ.infolist()
             if len(항목들) > 256 or sum(մուտքագրում_արժեք.file_size for մուտքագրում_արժեք in 항목들) > 1048576:
-                raise ValueError('Պահոց_արժեք արձակել_Պահեստ Չափս 제한 초과')
+                raise ValueError('Պահոց_արժեք արձակել_Պահեստ Չափս Սահմանափակում 초과')
             գործ_Ցուցակ = [մուտքագրում_արժեք for մուտքագրում_արժեք in 항목들 if մուտքագրում_արժեք.filename.endswith('.dist-info/WHEEL')]
             if len(գործ_Ցուցակ) != 1:
                 raise ValueError('wheel գործ_արժեք 명세가 필요합니다.')
@@ -83,7 +83,7 @@ def 압축풀기(նիշք_մուտքագրում_անուն, տվյալ, Անո�
                 항목수 += 1
                 전체크기 += մուտքագրում_արժեք.size
                 if 항목수 > 256 or 전체크기 > 1048576:
-                    raise ValueError('Պահոց_արժեք արձակել_Պահեստ Չափս 제한 초과')
+                    raise ValueError('Պահոց_արժեք արձակել_Պահեստ Չափս Սահմանափակում 초과')
                 վավերացնել_ուղի(մուտքագրում_արժեք.name, False)
                 부분들 = մուտքագրում_արժեք.name.split('/')
                 뿌리들.add(부분들[0])
@@ -104,10 +104,10 @@ def 압축풀기(նիշք_մուտքագրում_անուն, տվյալ, Անո�
     else:
         raise ValueError('순수 Python wheel 또는 micropython-* աղբյուր_ծառ 배포형이 필요합니다.')
     if not 파일들 or len(명세들) != 1:
-        raise ValueError('소스와 배포 메타데이터가 필요합니다.')
+        raise ValueError('소스와 Բաշխում 메타데이터가 필요합니다.')
     명세 = email.parser.Parser().parsestr(명세들[0])
     if 요청해석(명세.get('Name', ''))[0] != Անուն or 명세.get('Version') != տարբերակ_արժեք:
-        raise ValueError('배포 메타데이터의 Անուն·버전 불일치')
+        raise ValueError('Բաշխում 메타데이터의 Անուն·버전 불일치')
     if 명세.get_all('Requires-Dist') or 명세.get_all('Requires'):
         raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다. 의존성 없는 호환 꾸러미를 사용하십시오.')
     return 파일들
@@ -115,13 +115,13 @@ def 압축풀기(նիշք_մուտքագրում_անուն, տվյալ, Անո�
 
 def 웹읽기(հասցե, 한도):
     if not հասցե.startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-        raise ValueError('PyPI HTTPS 배포 주소만 허용합니다.')
+        raise ValueError('PyPI HTTPS Բաշխում 주소만 허용합니다.')
     with urllib.request.urlopen(հասցե, timeout=30) as պատասխանել:
         if not պատասխանել.geturl().startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-            raise ValueError('예상하지 않은 배포 հասցե տեղափոխել_արժեք')
+            raise ValueError('예상하지 않은 Բաշխում հասցե տեղափոխել_արժեք')
         տվյալ = պատասխանել.read(한도 + 1)
     if len(տվյալ) > 한도:
-        raise ValueError('배포 Ֆայլ Չափս 제한 초과')
+        raise ValueError('Բաշխում Ֆայլ Չափս Սահմանափակում 초과')
     return տվյալ
 
 
@@ -150,7 +150,7 @@ class 꾸러미저장소:
             մատյան_տող = json.loads(մատյան_ուղի.read_text())
             տվյալ = 배포경로.read_bytes()
             if hashlib.sha256(տվյալ).hexdigest() != մատյան_տող['sha256']:
-                raise ValueError('저장된 배포 파일의 SHA-256 불일치')
+                raise ValueError('저장된 Բաշխում 파일의 SHA-256 불일치')
         else:
             if 자신.오프라인:
                 raise ValueError('오프라인 저장소에 없는 փաթեթ: ' + 요청)
@@ -158,15 +158,15 @@ class 꾸러미저장소:
             Համակարգի_տեղեկություն = json.loads(웹읽기(հասցե, 4194304).decode())
             if Համակարգի_տեղեկություն['info'].get('requires_dist'):
                 raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다.')
-            후보 = [մուտքագրում_արժեք for մուտքագրում_արժեք in Համակարգի_տեղեկություն['urls'] if not մուտքագրում_արժեք.get('yanked') and մուտքագրում_արժեք['filename'].endswith('-none-any.whl')]
-            if not 후보 and Անուն.startswith('micropython-'):
-                후보 = [մուտքագրում_արժեք for մուտքագրում_արժեք in Համակարգի_տեղեկություն['urls'] if not մուտքագրում_արժեք.get('yanked') and մուտքագրում_արժեք['filename'].endswith('.tar.gz')]
-            if not 후보:
-                raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
-            ընտրվածք_արժեք = 후보[0]
+            թեկնածու = [մուտքագրում_արժեք for մուտքագրում_արժեք in Համակարգի_տեղեկություն['urls'] if not մուտքագրում_արժեք.get('yanked') and մուտքագրում_արժեք['filename'].endswith('-none-any.whl')]
+            if not թեկնածու and Անուն.startswith('micropython-'):
+                թեկնածու = [մուտքագրում_արժեք for մուտքագրում_արժեք in Համակարգի_տեղեկություն['urls'] if not մուտքագրում_արժեք.get('yanked') and մուտքագրում_արժեք['filename'].endswith('.tar.gz')]
+            if not թեկնածու:
+                raise ValueError('지원되는 순수 Python Բաշխում 파일이 없습니다.')
+            ընտրվածք_արժեք = թեկնածու[0]
             տվյալ = 웹읽기(ընտրվածք_արժեք['url'], 4194304)
             if hashlib.sha256(տվյալ).hexdigest() != ընտրվածք_արժեք['digests']['sha256']:
-                raise ValueError('PyPI 배포 Ֆայլ SHA-256 불일치')
+                raise ValueError('PyPI Բաշխում Ֆայլ SHA-256 불일치')
             մատյան_տող = {'name': Անուն, 'version': Համակարգի_տեղեկություն['info']['version'], 'filename': ընտրվածք_արժեք['filename'],
                     'url': ընտրվածք_արժեք['url'], 'sha256': ընտրվածք_արժեք['digests']['sha256']}
             # 검사가 끝나기 전에는 저장하지 않는다.
@@ -202,20 +202,20 @@ class 꾸러미요청(socketserver.BaseRequestHandler):
 
 
 class 꾸러미중계:
-    def __init__(자신, 접속번호=8027, Ճանապարհ=None, 오프라인=False):
-        자신.սպասարկիչ_արժեք = socketserver.TCPServer(('127.0.0.1', 접속번호), 꾸러미요청, bind_and_activate=False)
+    def __init__(자신, Հանգույցի_թիվը=8027, Ճանապարհ=None, 오프라인=False):
+        자신.սպասարկիչ_արժեք = socketserver.TCPServer(('127.0.0.1', Հանգույցի_թիվը), 꾸러미요청, bind_and_activate=False)
         자신.սպասարկիչ_արժեք.allow_reuse_address = True
         자신.սպասարկիչ_արժեք.server_bind()
         자신.սպասարկիչ_արժեք.server_activate()
         자신.սպասարկիչ_արժեք.저장소 = 꾸러미저장소(Ճանապարհ or արձակել_արմատ/'build/pip-cache', 오프라인)
-        자신.접속번호 = 자신.սպասարկիչ_արժեք.server_address[1]
+        자신.Հանգույցի_թիվը = 자신.սպասարկիչ_արժեք.server_address[1]
         자신.շղթա_արժեք = threading.Thread(target=자신.սպասարկիչ_արժեք.serve_forever, kwargs={'poll_interval': .1}, daemon=True)
 
     def __enter__(자신):
         자신.շղթա_արժեք.start()
         return 자신
 
-    def __exit__(자신, *인수):
+    def __exit__(자신, *արգումենտ):
         자신.սպասարկիչ_արժեք.shutdown()
         자신.սպասարկիչ_արժեք.server_close()
         자신.շղթա_արժեք.join(timeout=2)
@@ -226,14 +226,14 @@ def Գործարկել():
     해석기.add_argument('--port', type=int, default=8027)
     해석기.add_argument('--cache', type=Path, default=արձակել_արմատ/'build/pip-cache')
     해석기.add_argument('--offline', action='store_true')
-    해석기.add_argument('--fetch', help='կատարել_հրաման 없이 호환 배포 파일을 내려받아 검사·պահեստավորել_արժեք')
-    인수 = 해석기.parse_args()
-    if 인수.fetch:
-        տվյալ = 꾸러미저장소(인수.cache, 인수.offline).Պատրաստել(인수.fetch)
-        print('փաթեթ Պատրաստել 완료:', 인수.fetch, len(տվյալ), 'բայթ_արժեք')
+    해석기.add_argument('--fetch', help='կատարել_հրաման 없이 호환 Բաշխում 파일을 내려받아 검사·պահեստավորել_արժեք')
+    արգումենտ = 해석기.parse_args()
+    if արգումենտ.fetch:
+        տվյալ = 꾸러미저장소(արգումենտ.cache, արգումենտ.offline).Պատրաստել(արգումենտ.fetch)
+        print('փաթեթ Պատրաստել 완료:', արգումենտ.fetch, len(տվյալ), 'բայթ_արժեք')
         return
-    with 꾸러미중계(인수.port, 인수.cache, 인수.offline) as 중계:
-        print('փաթեթ 중계: 127.0.0.1:' + str(중계.접속번호), flush=True)
+    with 꾸러미중계(արգումենտ.port, արգումենտ.cache, արգումենտ.offline) as 중계:
+        print('փաթեթ 중계: 127.0.0.1:' + str(중계.Հանգույցի_թիվը), flush=True)
         try:
             중계.շղթա_արժեք.join()
         except KeyboardInterrupt:

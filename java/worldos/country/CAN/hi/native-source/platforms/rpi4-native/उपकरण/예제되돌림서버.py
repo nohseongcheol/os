@@ -14,9 +14,9 @@ class प्रतिध्वनि_सर्वर:
             def handle(자신):
                 자신.request.settimeout(5);आँकड़े=bytearray()
                 while b'\n' not in आँकड़े and len(आँकड़े)<=512:
-                    조각=자신.request.recv(512)
-                    if not 조각:return
-                    आँकड़े.extend(조각)
+                    खंडा=자신.request.recv(512)
+                    if not खंडा:return
+                    आँकड़े.extend(खंडा)
                 수신됨.append(('tcp',bytes(आँकड़े)));자신.request.sendall(आँकड़े)
         class 전문요청처리(socketserver.BaseRequestHandler):
             def handle(자신):

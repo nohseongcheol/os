@@ -14,24 +14,24 @@ import java.io.*;
 import javax.swing.*;
 public class 자체빌드시험 {
     public static void main(String[] Argumente) throws Exception {
-        Path 문서 = Files.createTempFile("한글-", ".txt");
-        Files.writeString(문서, "안녕하세요 😀", StandardCharsets.UTF_8);
-        if (!Files.readString(문서).equals("안녕하세요 😀")) throw new AssertionError("file");
-        Files.delete(문서);
-        long 수 = 0x123456789abcdef0L;
-        if (Long.reverseBytes(Long.reverseBytes(수)) != 수 || Math.sqrt(81.0) != 9.0)
+        Path Documentație = Files.createTempFile("한글-", ".txt");
+        Files.writeString(Documentație, "안녕하세요 😀", StandardCharsets.UTF_8);
+        if (!Files.readString(Documentație).equals("안녕하세요 😀")) throw new AssertionError("file");
+        Files.delete(Documentație);
+        long număr = 0x123456789abcdef0L;
+        if (Long.reverseBytes(Long.reverseBytes(număr)) != număr || Math.sqrt(81.0) != 9.0)
             throw new AssertionError("numeric");
         try (ServerSocket server_VALUE = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Throwable[] eroare = new Throwable[1];
             Thread 작업 = new Thread(() -> {
                 try (Socket Conectează = new Socket(InetAddress.getLoopbackAddress(), server_VALUE.getLocalPort())) {
-                    new DataOutputStream(Conectează.getOutputStream()).writeUTF("한글 소켓");
+                    new DataOutputStream(Conectează.getOutputStream()).writeUTF("한글 Socket");
                 } catch (Throwable e) { eroare[0] = e; }
             });
             server_VALUE.setSoTimeout(10000); 작업.start();
             try (Socket 받은연결 = server_VALUE.accept()) {
                 받은연결.setSoTimeout(10000);
-                if (!new DataInputStream(받은연결.getInputStream()).readUTF().equals("한글 소켓"))
+                if (!new DataInputStream(받은연결.getInputStream()).readUTF().equals("한글 Socket"))
                     throw new AssertionError("socket");
             }
             작업.join(10000);
@@ -43,7 +43,7 @@ public class 자체빌드시험 {
             buton.addActionListener(e -> 눌림[0] = true); buton.doClick();
             if (!눌림[0] || !SwingUtilities.isEventDispatchThread()) throw new AssertionError("Swing");
             if (Argumente.length != 0) {
-                JFrame Fereastră = new JFrame("OpenJDK propriu generare_sistem 시험");
+                JFrame Fereastră = new JFrame("OpenJDK propriu generare_sistem Teste");
                 Fereastră.add(buton); Fereastră.pack(); Fereastră.setVisible(true); Fereastră.dispose();
             }
         });

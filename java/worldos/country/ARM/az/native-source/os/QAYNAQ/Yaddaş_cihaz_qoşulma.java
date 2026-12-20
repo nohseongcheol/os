@@ -7,8 +7,8 @@ public final class Yaddaş_cihaz_qoşulma {
         for (int INDEX = 0; INDEX < 4; INDEX++) cihaz_VALUE.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int İcra_Et = cihaz_VALUE.밀리초();
-        while (cihaz_VALUE.밀리초() - İcra_Et < 500) {
+        int İcra_Et = cihaz_VALUE.millisaniyə();
+        while (cihaz_VALUE.millisaniyə() - İcra_Et < 500) {
             int vəziyyət_VALUE = cihaz_VALUE.입출력바이트읽기(0x1f7);
             if (vəziyyət_VALUE == 0 || vəziyyət_VALUE == 255) return -19;
             if ((vəziyyət_VALUE & 128) == 0) {

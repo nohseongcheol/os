@@ -10,7 +10,7 @@ public final class Kartelë {
         FileInputStream Stream_VALUE = new FileInputStream(Emër);
         try {
             byte[] 임시 = new byte[16384]; int 수 = 0, VALUE;
-            while ((VALUE = Stream_VALUE.read()) != -1) { if (수 == 임시.length) throw new I_O_përjashtim("Kartelë Madhësi 제한"); 임시[수++] = (byte)VALUE; }
+            while ((VALUE = Stream_VALUE.read()) != -1) { if (수 == 임시.length) throw new I_O_përjashtim("Kartelë Madhësi Limiti"); 임시[수++] = (byte)VALUE; }
             byte[] llogaritje = new byte[수]; System.arraycopy(임시, 0, llogaritje, 0, 수); return llogaritje;
         } finally { Stream_VALUE.close(); }
         } catch (java.io.IOException GABIM) { throw CONVERT_përjashtim.I_O(GABIM); }

@@ -15,9 +15,9 @@ public final class 단말 {
         for (int INDEX = 0; INDEX < Matn.length(); INDEX++) {
             int VALUE = Matn.charAt(INDEX);
             if (VALUE >= 0xd800 && VALUE <= 0xdbff && INDEX + 1 < Matn.length()) {
-                int 아래 = Matn.charAt(INDEX + 1);
-                if (아래 >= 0xdc00 && 아래 <= 0xdfff) {
-                    VALUE = 0x10000 + ((VALUE - 0xd800) << 10) + 아래 - 0xdc00; INDEX++;
+                int Pastda = Matn.charAt(INDEX + 1);
+                if (Pastda >= 0xdc00 && Pastda <= 0xdfff) {
+                    VALUE = 0x10000 + ((VALUE - 0xd800) << 10) + Pastda - 0xdc00; INDEX++;
                 }
             }
             if (VALUE >= 0xd800 && VALUE <= 0xdfff) VALUE = 0xfffd;

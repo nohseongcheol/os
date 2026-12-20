@@ -61,11 +61,11 @@ public final class jezgro {
         verifikovati(obaveza_SUM[1] == 155 && obaveza_SUM[2] == 265, 23);
         단말.쓰기("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int vertikala_pozicija, int 너비, int 높이, int 색) {
-        for (int 세로좌표 = vertikala_pozicija; 세로좌표 < vertikala_pozicija + 높이; 세로좌표++)
-            for (int x_koordinata = 가로; x_koordinata < 가로 + 너비; x_koordinata++) Tabla.화면점(x_koordinata, 세로좌표, 색);
+    static void 사각형(int 가로, int vertikala_pozicija, int Širina, int Visina, int Boja) {
+        for (int 세로좌표 = vertikala_pozicija; 세로좌표 < vertikala_pozicija + Visina; 세로좌표++)
+            for (int x_koordinata = 가로; x_koordinata < 가로 + Širina; x_koordinata++) Tabla.화면점(x_koordinata, 세로좌표, Boja);
     }
-    static void 화면() {
+    static void Ekran() {
         if (Tabla.화면준비() == 0) { 단말.쓰기("FRAMEBUFFER unavailable\n"); return; }
         사각형(0, 0, Tabla.화면너비(), Tabla.화면높이(), 0x302018);
         사각형(40, 40, 560, 400, 0xefe8e2);
@@ -115,7 +115,7 @@ public final class jezgro {
         계산시험();
         씨시험();
         작업시험();
-        화면();
+        Ekran();
         사용자시험();
         통신시험();
         단말.쓰기("NATIVE READY\n");

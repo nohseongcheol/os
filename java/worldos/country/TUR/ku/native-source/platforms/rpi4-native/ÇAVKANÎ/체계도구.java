@@ -5,32 +5,32 @@ public final class 체계도구 {
     static boolean 같음(int 번호, String 말) { return 명령해석기.같음(번호, 말); }
     static int 개수() { return 명령해석기.토큰수; }
     static void 실패(String 안내) { 명령해석기.결과=2; 단말.Binivîse(안내); 단말.문자(10); }
-    static void Çewtî(int 값) { 명령해석기.Çewtî(값); }
-    static void 수항목(String Nav, int 값) { 단말.Binivîse(Nav); 단말.수(값); 단말.문자(10); }
+    static void Çewtî(int Nirx) { 명령해석기.Çewtî(Nirx); }
+    static void 수항목(String Nav, int Nirx) { 단말.Binivîse(Nav); 단말.수(Nirx); 단말.문자(10); }
     static int 숫자(int 번호, int 한도) {
-        if (번호>=개수() || 명령해석기.길이[번호]==0) return -1;
-        int 값=0;
-        for (int 순번=0; 순번<명령해석기.길이[번호]; 순번++) {
+        if (번호>=개수() || 명령해석기.dirêjahî[번호]==0) return -1;
+        int Nirx=0;
+        for (int 순번=0; 순번<명령해석기.dirêjahî[번호]; 순번++) {
             int 글자=명령해석기.토큰[명령해석기.시작점[번호]+순번]-'0';
-            if (글자<0 || 글자>9 || 값>(한도-글자)/10) return -1;
-            값=값*10+글자;
+            if (글자<0 || 글자>9 || Nirx>(한도-글자)/10) return -1;
+            Nirx=Nirx*10+글자;
         }
-        return 값<=한도?값:-1;
+        return Nirx<=한도?Nirx:-1;
     }
     static boolean 주소읽기(int 번호) {
         if (번호>=개수()) return false;
-        int 값=0, 덩이=0, 숫자수=0, 점수=0;
-        for (int 순번=0; 순번<명령해석기.길이[번호]; 순번++) {
+        int Nirx=0, 덩이=0, 숫자수=0, 점수=0;
+        for (int 순번=0; 순번<명령해석기.dirêjahî[번호]; 순번++) {
             int 글자=명령해석기.토큰[명령해석기.시작점[번호]+순번];
-            if (글자=='.') { if (숫자수==0 || ++점수>3) return false; 값=(값<<8)|덩이; 덩이=숫자수=0; }
+            if (글자=='.') { if (숫자수==0 || ++점수>3) return false; Nirx=(Nirx<<8)|덩이; 덩이=숫자수=0; }
             else { if (글자<'0' || 글자>'9' || ++숫자수>3) return false; 덩이=덩이*10+글자-'0'; if(덩이>255)return false; }
         }
         if (점수!=3 || 숫자수==0) return false;
-        주소값=(값<<8)|덩이; return true;
+        주소값=(Nirx<<8)|덩이; return true;
     }
-    static void 주소쓰기(int 값) {
-        단말.수((값>>>24)&255); 단말.문자('.'); 단말.수((값>>>16)&255); 단말.문자('.');
-        단말.수((값>>>8)&255); 단말.문자('.'); 단말.수(값&255);
+    static void 주소쓰기(int Nirx) {
+        단말.수((Nirx>>>24)&255); 단말.문자('.'); 단말.수((Nirx>>>16)&255); 단말.문자('.');
+        단말.수((Nirx>>>8)&255); 단말.문자('.'); 단말.수(Nirx&255);
     }
     static void 망보기() {
         단말.Binivîse(보드.망상태(20,0)!=0?"en0: ":"sl0: "); 단말.Binivîse(보드.망상태(3,0)!=0?"UP":"DOWN");
@@ -87,7 +87,7 @@ public final class 체계도구 {
         for(int 자리=1;자리<개수();자리++) {
             if(같음(자리,"-c")){횟수=숫자(++자리,100);if(횟수<1){실패("ping: -c 1..100");return;}}
             else if(같음(자리,"-W")){제한=숫자(++자리,10);if(제한<1){실패("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(대상<0)대상=자리;else{실패("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(대상<0)대상=자리;else{실패("사용법: ping [-c 횟수] [-W sanîye] IPv4");return;}
         }
         if(대상<0 || !주소읽기(대상)){실패("ping: an IPv4 address is required (DNS is not configured)");return;}
         int 주소=주소값, 보낸수=0, 받은수=0, 누적=0, 최솟값=100000, 최댓값=0;
@@ -134,7 +134,7 @@ public final class 체계도구 {
     }
     static void 저장보기() {
         int 칸수=0, 자료수=0;
-        for(int 번호=0;번호<기억파일.파일수;번호++)if(기억파일.이름길이[번호]>0 || 기억파일.참조수[번호]>0){칸수++;자료수+=기억파일.길이[번호];}
+        for(int 번호=0;번호<기억파일.파일수;번호++)if(기억파일.이름길이[번호]>0 || 기억파일.참조수[번호]>0){칸수++;자료수+=기억파일.dirêjahî[번호];}
         단말.Binivîse("Filesystem Total Reserved Available Data Files Mount\nramfs ");단말.수(기억파일.파일수*16384);단말.문자(' ');단말.수(칸수*16384);단말.문자(' ');단말.수((기억파일.파일수-칸수)*16384);단말.문자(' ');단말.수(자료수);단말.문자(' ');단말.수(칸수);단말.문자('/');단말.수(기억파일.파일수);단말.Binivîse(" /\nBytes; each occupied slot reserves 16384 bytes. RAM only, not persistent disk.\n");
     }
     static void 현황보기() {
@@ -153,7 +153,7 @@ public final class 체계도구 {
     }
     static void 도움말() {
         단말.Binivîse("--- Network / system commands ---\n");
-        for(int 번호=0;번호<12;번호++){단말.Binivîse(표준말(번호));단말.Binivîse(" / ");단말.Binivîse(관리명령.말(번호));단말.Binivîse(" : ");단말.Binivîse(관리명령.설명(번호));단말.문자(10);}
+        for(int 번호=0;번호<12;번호++){단말.Binivîse(표준말(번호));단말.Binivîse(" / ");단말.Binivîse(관리명령.말(번호));단말.Binivîse(" : ");단말.Binivîse(관리명령.Danasîn(번호));단말.문자(10);}
         단말.Binivîse("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.Binivîse("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.Binivîse("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

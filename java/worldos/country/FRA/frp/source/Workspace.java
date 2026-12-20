@@ -18,13 +18,13 @@ public final class Workspace {
     private final JTextField path = new JTextField("source.java", 26);
     private final JTextField Nom = new JTextField("source", 15);
     private final JTextField arguments = new JTextField(25);
-    private final Properties messages = new Properties();
+    private final Properties Mèssâjos_sistèmo = new Properties();
     private final Path Menû_dos_repetères = Paths.get(System.getProperty("user.home"), "workspace");
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private volatile Process process;
 
     private String label(String key) {
-        return messages.getProperty(key, key);
+        return Mèssâjos_sistèmo.getProperty(key, key);
     }
 
     private void append(String text) {
@@ -51,7 +51,7 @@ public final class Workspace {
         } catch (Exception exception) { Erròr(exception); }
     }
 
-    private boolean save() {
+    private boolean Enregistrar_los_changements() {
         try {
             Path FICHIÉR = Menû_dos_repetères.resolve(path.getText()).normalize();
             Files.createDirectories(FICHIÉR.getParent());
@@ -74,7 +74,7 @@ public final class Workspace {
     }
 
     private void compile(boolean Emprendre) {
-        if (!save()) return;
+        if (!Enregistrar_los_changements()) return;
         String FICHIÉR = Menû_dos_repetères.resolve(path.getText()).toString();
         String className = Nom.getText().trim();
         String text = arguments.getText();
@@ -120,7 +120,7 @@ public final class Workspace {
 
     private void initialize() {
         try (Reader reader = new InputStreamReader(Workspace.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
-            messages.load(reader);
+            Mèssâjos_sistèmo.load(reader);
             Files.createDirectories(Menû_dos_repetères);
         } catch (Exception exception) { throw new IllegalStateException(exception); }
         window.setTitle(label("workspace") + " · WorldOS " + label("identity"));
@@ -138,18 +138,18 @@ public final class Workspace {
         JPanel FICHIÉR = new JPanel(new FlowLayout(FlowLayout.LEADING));
         FICHIÉR.add(new JLabel(label("file"))); FICHIÉR.add(path);
         Pancarta.add(FICHIÉR);
-        JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        button(toolbar, "open", () -> choose());
-        button(toolbar, "save", () -> save());
-        button(toolbar, "compile", () -> compile(false));
-        button(toolbar, "run", () -> compile(true));
-        button(toolbar, "stop", () -> Arretar());
-        button(toolbar, "terminal", () -> Tèrminâl());
-        Pancarta.add(toolbar);
-        JPanel settings = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        settings.add(new JLabel(label("class"))); settings.add(Nom);
-        settings.add(new JLabel(label("arguments"))); settings.add(arguments);
-        Pancarta.add(settings);
+        JPanel Bârra_d_outils_d_èdicion = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        button(Bârra_d_outils_d_èdicion, "open", () -> choose());
+        button(Bârra_d_outils_d_èdicion, "save", () -> Enregistrar_los_changements());
+        button(Bârra_d_outils_d_èdicion, "compile", () -> compile(false));
+        button(Bârra_d_outils_d_èdicion, "run", () -> compile(true));
+        button(Bârra_d_outils_d_èdicion, "stop", () -> Arretar());
+        button(Bârra_d_outils_d_èdicion, "terminal", () -> Tèrminâl());
+        Pancarta.add(Bârra_d_outils_d_èdicion);
+        JPanel Configuracion = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        Configuracion.add(new JLabel(label("class"))); Configuracion.add(Nom);
+        Configuracion.add(new JLabel(label("arguments"))); Configuracion.add(arguments);
+        Pancarta.add(Configuracion);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(source), new JScrollPane(output));
         split.setResizeWeight(0.72);
         window.add(Pancarta, BorderLayout.NORTH);

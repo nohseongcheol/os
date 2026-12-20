@@ -6,7 +6,7 @@ build/계산: 미리번역.sh $(wildcard 자바도구/*) 실행지원.s 리눅�
 	sh 미리번역.sh --target linux --entry 계산.시작 -o $@ 예제/계산.java
 
 test: all
-	$(PYTHON) -m unittest discover -s 시험 -p 'test_*.py' -v
+	$(PYTHON) -m unittest discover -s Pruebanan -p 'test_*.py' -v
 
 openjdk-build-local:
 	$(PYTHON) openjdk_local.py build

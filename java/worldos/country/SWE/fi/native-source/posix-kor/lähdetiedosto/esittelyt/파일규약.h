@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define avata_Tiedosto open
-#define Luo_Tiedosto creat
-#define lukea_Tiedosto_data read
-#define kirjoitus_Tiedosto_data write
-#define Sulje_Tiedosto close
-#define hae_Tiedosto lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define poistaa_Tiedosto_merkintä_nimi unlink
-#define ryhmä_Tiedosto_kesto ftruncate
-#define vahvistaa_muutokset_Files fsync
-#define lukea_Tiedosto_tila fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int avata_Tiedosto(const char *Tiedosto_merkintä_nimi, int avata_Asetukset, ...);
+int Luo_Tiedosto(const char *Tiedosto_merkintä_nimi, mode_t 허가);
+ssize_t lukea_Tiedosto_data(int 파일서술자, void *data, size_t tavu_LASKE);
+ssize_t kirjoitus_Tiedosto_data(int 파일서술자, const void *data, size_t tavu_LASKE);
+int Sulje_Tiedosto(int 파일서술자);
+off_t hae_Tiedosto(int 파일서술자, off_t SIIRTYMÄ_ARVO, int aloite_juuri);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int poistaa_Tiedosto_merkintä_nimi(const char *Tiedosto_merkintä_nimi);
+int ryhmä_Tiedosto_kesto(int 파일서술자, off_t tavu_LASKE);
+int vahvistaa_muutokset_Files(int 파일서술자);
+int lukea_Tiedosto_tila(int 파일서술자, struct stat *Tila_ARVO);
+int 파일서술자제어(int 파일서술자, int komento, ...);
+#ifdef __cplusplus
+}
+#endif
 #define vain_luku_ARVO O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define luku_ja_kirjoitus O_RDWR

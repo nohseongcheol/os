@@ -38,5 +38,140 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "이름": "enkarna",
+      "하나": "nabo",
+      "언어": "ɔl",
+      "초": "Sekunde",
+      "test_낱말": "test_o_róréí",
+      "test_언어": "test_ɔl",
+      "단어": "o_róréí",
+      "색": "e_múá",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "단어": [
+      "o-róréí",
+      "wikt-fr/40087846/0"
+    ],
+    "색": [
+      "e-múá",
+      "wikt-fr/40002451/0"
+    ],
+    "언어": [
+      "ɔl",
+      "plm/28462860/mas-000"
+    ],
+    "이름": [
+      "enkarna",
+      "wikt/name"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "초": [
+      "Sekunde",
+      "cldr/date-field-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "nabo",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-fr/40087846/0": {
+      "entry": "mot",
+      "role": "단어",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40087846"
+    },
+    "wikt-fr/40002451/0": {
+      "entry": "couleur",
+      "role": "색",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40002451"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_o_róréí",
+      "subject_role": "단어",
+      "attestation": [
+        "o-róréí",
+        "wikt-fr/40087846/0"
+      ],
+      "sources": {
+        "wikt-fr/40087846/0": {
+          "entry": "mot",
+          "role": "단어",
+          "translation_section": 0,
+          "url": "https://fr.wiktionary.org/w/index.php?oldid=40087846"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_ɔl",
+      "subject_role": "언어",
+      "attestation": [
+        "ɔl",
+        "plm/28462860/mas-000"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    }
   }
 }

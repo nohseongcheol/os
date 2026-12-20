@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int liigutama_ametikoht(int INDEX, int 거리, int Project_juur) {
+    public int liigutama_ametikoht(int INDEX, int kaugus, int Project_juur) {
         서술자 kirje_VALUE = 서술자들.get(Integer.valueOf(INDEX));
         if (kirje_VALUE == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = taust_VALUE + 거리;
+        int 새위치 = taust_VALUE + kaugus;
         if (새위치 < 0) {
             return -22;
         }

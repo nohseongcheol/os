@@ -33,14 +33,14 @@ run stress 9000
 
 - `hello`: 독립 Java ELF 실행과 ǹdịnezie_datà CPU ikikere_valuu `ring 3`, 인수 출력.
 - `netcheck`: pọọt_valuu 중복, 잘못된 ebenjìaka_valuu/nrụaka/ogologo_valuu, 비차단 받기와 시간 초과 nkwàdo_eziokwū.
-- `udp`: IPv4 àdreèsì·ebemwèga_valuu pọọt_valuu·한 Mkpụrụokwu_valuu 메시지를 받아 UDP로 보내고 같은 응답을 nkwàdo_eziokwū. `UDP ECHO PASS`, `Exit: 0`이면 성공.
+- `udp`: IPv4 àdreèsì·ebemwèga_valuu pọọt_valuu·한 Mkpụrụokwu_valuu 메시지를 받아 UDP로 보내고 같은 응답을 nkwàdo_eziokwū. `UDP ECHO PASS`, `Exit: 0`이면 Ọ́_gàrà_ǹkè_ọ́má.
 - `stress`: usu `10.0.2.2`의 지정 창구와 1,023/1,024바이트 데이터그램을 24회 왕복. 수신 memmenwè_valuu 경계를 여러 번 지난다.
 
 `make run`/`run-gui`는 `-netdev user,id=net0 -device rtl8139,netdev=net0`을 사용한다. 현재 주소는 게스트 `10.0.2.15/24`, ụzọmbànye_valuu `10.0.2.2`로 고정돼 있다. QEMU òjìàrụ 네트워크의 usu òhèrè_ndebà 주소를 사용한 예제다. 다른 네트워크 설정에는 맞춰 수정해야 하며 자동 DHCP는 없다. NIC 없이 실행하려면 `make -C os run NET_ARGS='-net none'`을 사용한다. 이때 app_f5044b9b 실행은 되지만 UDP 열기는 `-19`로 실패한다.
 
 ## 새 Java app_f5044b9b 추가
 
-`예제/내프로그램.java`를 다음 형식으로 만든다. 진입점은 인수 없는 `static int` 또는 `static void` 함수다. 인수는 òjìàrụ API로 조회한다.
+`예제/내프로그램.java`를 Òsòtè 형식으로 만든다. 진입점은 인수 없는 `static int` 또는 `static void` 함수다. 인수는 òjìàrụ API로 조회한다.
 
 ```java
 public final class 내프로그램 {
@@ -81,7 +81,7 @@ python3 compiler/컴파일러.py --target user --entry 인사.Bido \
 
 ## òjìàrụ 네트워크 API
 
-선언은 `선언/òjìàrụ.java`에 있다. `zìga_datà`/`자료받기`의 `int[]` ihe_njìmebe 한 개는 baịtị_valuu 하나(0~255)를 나타낸다. 한 데이터그램의 최대 datà 길이는 1,024바이트다.
+선언은 `선언/òjìàrụ.java`에 있다. `zìga_datà`/`자료받기`의 `int[]` ihe_njìmebe 한 개는 baịtị_valuu otu(0~255)를 나타낸다. 한 데이터그램의 최대 datà 길이는 1,024바이트다.
 
 ```java
 int ebenjìaka_valuu = òjìàrụ.mepee_Netwọọkụ(0); // 0: 임시 otù_ebe_ọgba UDP pọọt_valuu 자동 ebenhọrọ_valuu
@@ -96,7 +96,7 @@ int 받은길이 = òjìàrụ.자료받기(ebenjìaka_valuu, datà, 1500);
 
 | 반환값 | 의미 |
 | --- | --- |
-| 0 이상 | ebenjìaka_valuu·ùsòrò_valuu_ndebà ogologo_valuu·성공 등 해당 함수의 결과 |
+| 0 이상 | ebenjìaka_valuu·ùsòrò_valuu_ndebà ogologo_valuu·Ọ́_gàrà_ǹkè_ọ́má 등 해당 함수의 결과 |
 | -5 | njìarụ_valuu zìga_valuu ọdịdà_valuu |
 | -9 | 잘못되었거나 닫힌 통신 ebenjìaka_valuu |
 | -11 | 비차단 받기에서 도착한 datà 없음 |
@@ -147,7 +147,7 @@ Faịlụ API는 `òjìàrụ.파일읽기(int[] Aha, int[] datà)`와 `òjìàr
 
 - 한 번에 한 프로그램만 실행하며 완료 후 셸로 돌아온다. 백그라운드 mee_nnyemiwu, 파이프, 프로세스 간 통신은 없다. mee_nnyemiwu 파일은 커널의 Wepụta_ọzi 전용 JKAP 묶음에서 적재한다. datà 파일에는 주기억 파일체계와 전용 IDE 보존 형식이 있다.
 - òjìàrụ 가상 àdreèsì `0x04000000..0x043fffff`를 물리 8~12MiB에 연결한다. mee_nnyemiwu 영상은 앞 2MiB, 인수는 `0x04300000`부터, 스택은 영역 끝에서 시작한다. mkpụrụobī_kọmpùta_valuu identity 페이지는 supervisor 전용이다.
-- 실행마다 4MiB òjìàrụ 영역을 비우고 Faịlụ 구역을 복사해 BSS·MKPOKỌTA_valuu 영역을 초기화한다. òjìàrụ GC는 없지만 pụọ_app 후 다음 mee_nnyemiwu 때 영역을 재사용한다. 인수는 공백으로 분리한 최대 16개이며 따옴표/이스케이프 파싱은 없다.
+- 실행마다 4MiB òjìàrụ 영역을 비우고 Faịlụ 구역을 복사해 BSS·MKPOKỌTA_valuu 영역을 초기화한다. òjìàrụ GC는 없지만 pụọ_app 후 Òsòtè mee_nnyemiwu 때 영역을 재사용한다. 인수는 공백으로 분리한 최대 16개이며 따옴표/이스케이프 파싱은 없다.
 - òjìàrụ 페이지의 코드/datà 분리 Wepụta_ọzi 전용 Mwube, NX, 스택 guard, ASLR은 아직 없다. 커널과 òjìàrụ memọrị_datà·ngwaike_pọọt ikikere_valuu 경계를 구현한 초기판이지 보안 인증된 샌드박스는 아니다.
 - PIT 100Hz로 약 3초 mee_nnyemiwu 상한을 두며 시간 초과는 `Exit: 124`다. òjìàrụ CPU 예외는 `128 + 예외 indèks`(페이지 mmejọ 142, 특권 위반 141), Java MKPOKỌTA_valuu/계산 오류는 101~105다. mkpụrụobī_kọmpùta_valuu 오류까지 복구하는 구조는 아니다.
 - 네트워크는 PCI bus 0/function 0의 RTL8139, adịmgbanwò_valuu IPv4, ARP, UDP만 지원한다. NIC는 폴링하고 송신은 동기식이다. IPv4 단편 재조립·TCP·DNS·DHCP·IPv6·HTTP·TLS·일반 `java.net`은 미지원이다. IPv4 UDP 검사합 0은 규약에 따라 허용하고, 그 외 UDP/IP 검사합과 길이는 검증한다.

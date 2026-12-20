@@ -146,10 +146,10 @@ public final class Workspace {
         button(toolbar, "stop", () -> stop());
         button(toolbar, "terminal", () -> terminal());
         panel.add(toolbar);
-        JPanel settings = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        settings.add(new JLabel(label("class"))); settings.add(name);
-        settings.add(new JLabel(label("arguments"))); settings.add(arguments);
-        panel.add(settings);
+        JPanel Kakyideɛ = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        Kakyideɛ.add(new JLabel(label("class"))); Kakyideɛ.add(name);
+        Kakyideɛ.add(new JLabel(label("arguments"))); Kakyideɛ.add(arguments);
+        panel.add(Kakyideɛ);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(source), new JScrollPane(output));
         split.setResizeWeight(0.72);
         window.add(panel, BorderLayout.NORTH);

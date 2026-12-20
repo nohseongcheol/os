@@ -26,8 +26,8 @@ def повезати_крајња_тачка(항목들):
         raise ValueError('RAM file limit: 8 files including the default Hello.java')
     ИСХОД = bytearray(struct.pack('<4sI', b'JKJF', len(파일들)))
     ИСХОД.extend(bytes(72 * len(파일들)))
-    for 수, (Назив, подаци) in enumerate(파일들):
-        struct.pack_into('<64sII', ИСХОД, 8 + 수 * 72, Назив, len(ИСХОД), len(подаци))
+    for број, (Назив, подаци) in enumerate(파일들):
+        struct.pack_into('<64sII', ИСХОД, 8 + број * 72, Назив, len(ИСХОД), len(подаци))
         ИСХОД.extend(подаци)
     return bytes(ИСХОД)
 

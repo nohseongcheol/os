@@ -6,8 +6,8 @@ from დისტანციური_პარამეტრები import 
 
 
 def შექმნა_დისტანციური(პროეცირება_ფესვი, 번역기, არქივი_ხელსაწყო, პარამეტრები, შესრულება_ბრძანება):
-    출력 = პროეცირება_ფესვი / 'build/remote'
-    출력.mkdir(exist_ok=True)
+    გამოტანა = პროეცირება_ფესვი / 'build/remote'
+    გამოტანა.mkdir(exist_ok=True)
     მომზადება(პროეცირება_ფესვი)
     უსაფრთხო_გარემო = პროეცირება_ფესვი / 'vendor/libassh/src'
     პაროლი_მნიშვნელობა = პროეცირება_ფესვი / 'vendor/bearssl'
@@ -19,22 +19,22 @@ def შექმნა_დისტანციური(პროეცირ�
     원본들 += [უსაფრთხო_გარემო / (სახელი + '.c') for სახელი in (
         'ecc_weierstrass', 'cipher_builtin_aes', 'cipher_builtin_arc4', 'cipher_builtin_chachapoly',
         'mac_builtin', 'compress_none', 'cipher_none', 'mac_none', 'sign_none', 'key_none')]
-    인수 = პარამეტრები + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
-                    '-I', პროეცირება_ფესვი / 'დისტანციური_მნიშვნელობა', '-I', 출력, '-I', უსაფრთხო_გარემო,
+    არგუმენტები = პარამეტრები + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
+                    '-I', პროეცირება_ფესვი / 'დისტანციური_მნიშვნელობა', '-I', გამოტანა, '-I', უსაფრთხო_გარემო,
                     '-I', პაროლი_მნიშვნელობა / 'inc', '-I', პაროლი_მნიშვნელობა / 'src', '-isystem', '/usr/include/newlib']
-    def 묶기(სახელი, მდებარეობა_სია, 접두):
+    def 묶기(სახელი, მდებარეობა_სია, წინსართი):
         목적들 = []
         for გეზი in მდებარეობა_სია:
-            მიმართულება_მნიშვნელობა = 출력 / (접두 + გეზი.stem + '.o')
-            შესრულება_ბრძანება([번역기] + 인수 + ['-c', გეზი, '-o', მიმართულება_მნიშვნელობა])
+            მიმართულება_მნიშვნელობა = გამოტანა / (წინსართი + გეზი.stem + '.o')
+            შესრულება_ბრძანება([번역기] + არგუმენტები + ['-c', გეზი, '-o', მიმართულება_მნიშვნელობა])
             목적들.append(მიმართულება_მნიშვნელობა)
-        with tempfile.TemporaryDirectory(dir=str(출력)) as 임시:
+        with tempfile.TemporaryDirectory(dir=str(გამოტანა)) as 임시:
             ჯგუფი_მნიშვნელობა = Path(임시) / სახელი
             შესრულება_ბრძანება([არქივი_ხელსაწყო, 'rcs', ჯგუფი_მნიშვნელობა] + 목적들)
-            ჯგუფი_მნიშვნელობა.replace(출력 / სახელი)
-        return 출력 / სახელი
+            ჯგუფი_მნიშვნელობა.replace(გამოტანა / სახელი)
+        return გამოტანა / სახელი
     묶기('libassh.a', 원본들, 'assh-')
-    (출력 / 'libassh-build.json').write_text(json.dumps({
+    (გამოტანა / 'libassh-build.json').write_text(json.dumps({
         'sources': [str(გეზი.relative_to(პროეცირება_ფესვი)) for გეზი in 원본들],
         'flags': list(map(str, პარამეტრები)), 'license': 'LGPL-2.1-or-later',
     }, ensure_ascii=False, indent=2) + '\n')

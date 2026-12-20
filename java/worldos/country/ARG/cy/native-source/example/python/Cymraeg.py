@@ -1,4 +1,4 @@
-"""자체 커널의 Ffeil·통신·화면 호출과 Cymraeg eithriad. 표준 이름은 이 연결부에서만 쓴다."""
+"""자체 커널의 Ffeil·Cyfathrebu·Sgrin 호출과 Cymraeg eithriad. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as system_weithredu
 import sys as amser_rhedeg_iaith_gyffredin
 
@@ -13,10 +13,10 @@ cyfanrif = int
 다시시도오류 = 11
 
 class system_gwall(OSError):
-    def __init__(자신, INDEX, 설명="system_weithredu 작업에 실패했습니다."):
-        super().__init__(INDEX, 설명)
+    def __init__(자신, INDEX, Disgrifiad="system_weithredu 작업에 실패했습니다."):
+        super().__init__(INDEX, Disgrifiad)
         자신.INDEX = INDEX
-        자신.설명 = 설명
+        자신.Disgrifiad = Disgrifiad
 
 def 운영호출(SWYDDOGAETH_VALUE, *인수):
     try:
@@ -64,4 +64,4 @@ def 화면크기():
 def 그림기다리기():
     return 운영호출(system_weithredu.wait_key)
 
-밀리초 = system_weithredu.ticks_ms
+milieiliad = system_weithredu.ticks_ms

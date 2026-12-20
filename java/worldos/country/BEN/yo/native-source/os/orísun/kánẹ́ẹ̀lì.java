@@ -25,7 +25,7 @@ public final class kánẹ́ẹ̀lì {
     public static void Rọ́ọ̀nù() {
         문자단말.gbaradì();
         문자단말.Kọ("JKOROS NATIVE JAVA\n");
-        문자단말.Kọ("자바 기계어 kánẹ́ẹ̀lì_iye Rọ́ọ̀nù\n");
+        문자단말.Kọ("Java 기계어 kánẹ́ẹ̀lì_iye Rọ́ọ̀nù\n");
         if (ohun_èlò_iye.부팅표식() != 0x2badb002) {
             문자단말.Kọ("BAD MULTIBOOT MAGIC\n");
             ohun_èlò_iye.정지();

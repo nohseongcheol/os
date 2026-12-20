@@ -24,7 +24,7 @@ def క్రియేట్_నెట్_వర్క్(మూలం_పథం
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        అమలు_చేయి_ఆదేశం([ఆర్కైవ్_ఉపకరణం, 'rcs', 새라이브러리] + గమ్యం_ఫైల్_లు)
-        새라이브러리.replace(లైబ్రరీ)
+        కొత్త_లైబ్రరీ=Path(임시경로)/'libnetwork.a'
+        అమలు_చేయి_ఆదేశం([ఆర్కైవ్_ఉపకరణం, 'rcs', కొత్త_లైబ్రరీ] + గమ్యం_ఫైల్_లు)
+        కొత్త_లైబ్రరీ.replace(లైబ్రరీ)
     return లైబ్రరీ

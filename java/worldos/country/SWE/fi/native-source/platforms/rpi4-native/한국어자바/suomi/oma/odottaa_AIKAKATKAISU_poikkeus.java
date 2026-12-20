@@ -4,6 +4,6 @@ package suomi.oma;
 /** 한국어로 esittely·던지기·잡기를 할 numero 있는 odottaa_AIKAKATKAISU_poikkeus. */
 public class odottaa_AIKAKATKAISU_poikkeus extends I_O_poikkeus {
     public odottaa_AIKAKATKAISU_poikkeus() { super(); }
-    public odottaa_AIKAKATKAISU_poikkeus(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public odottaa_AIKAKATKAISU_poikkeus(String Kuvaus) { super(Kuvaus); }
+    public String Kuvaus() { return getMessage(); }
 }

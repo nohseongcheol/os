@@ -92,7 +92,7 @@ QEMU 실행기가 전달하는 수정 파일은 사용자 자료의 시스템 �
 
 `make test-korean`은 별도 시험 자료 이미지에서 실제 VNC 키 입력으로 Swing과 xterm에 `한글 입력`을 조합하고, UTF-8 파일 저장 결과를 확인한다. 결과와 화면 캡처는 `build/verification/korean*`에 저장한다.
 
-설정 근거: [Fcitx의 XIM·로케일 안내](https://fcitx-im.org/wiki/Input_method_related_environment_variables/en), [xterm의 글꼴·입력기 옵션](https://invisible-island.net/xterm/manpage/xterm.html).
+Kakyideɛ 근거: [Fcitx의 XIM·로케일 안내](https://fcitx-im.org/wiki/Input_method_related_environment_variables/en), [xterm의 글꼴·입력기 옵션](https://invisible-island.net/xterm/manpage/xterm.html).
 
 ## 시스템과 사용자 환경 분리
 
@@ -106,7 +106,7 @@ USB(ext4, JKDATA): /user  → 실행 중 /home/user
         └── work/        OverlayFS 작업 영역
 ```
 
-시스템 기본 파일은 읽기 전용이다. `sudo apk add 프로그램`으로 설치한 파일, 패키지 데이터베이스, `/etc` 설정, 기존 파일의 삭제 정보도 사용자 폴더의 OverlayFS 변경분에 들어간다. 따라서 일반 사용자 파일과 사용자 설치 프로그램을 함께 옮길 수 있다. `/run`, `/tmp`, `/dev/shm`은 일시 자료다.
+시스템 기본 파일은 읽기 전용이다. `sudo apk add 프로그램`으로 설치한 파일, 패키지 데이터베이스, `/etc` Kakyideɛ, 기존 파일의 삭제 정보도 사용자 폴더의 OverlayFS 변경분에 들어간다. 따라서 일반 사용자 파일과 사용자 설치 프로그램을 함께 옮길 수 있다. `/run`, `/tmp`, `/dev/shm`은 일시 자료다.
 
 **이동 조건:** 양쪽의 시스템 이미지 `base-id`, ARM64 아키텍처, 사용자 경로 `/home/user`, UID 1000이 같아야 한다. 부팅 시 이미지 식별자를 검사하며 다르면 해당 변경분을 임의로 적용하지 않는다. 이 버전은 서로 다른 시스템 버전 사이의 자동 마이그레이션을 제공하지 않는다.
 

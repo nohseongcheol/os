@@ -15,8 +15,8 @@ def starten():
     Development_Kit = Path(__file__).resolve().parent
     uitvoer = argument_MATRIX.output.resolve()
     uitvoer.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix='jkoros-sdk-', dir=str(uitvoer.parent)) as 작업경로:
-        doelbestand, uitvoerbaar_bestand = Path(작업경로) / 'program.o', Path(작업경로) / 'program.elf'
+    with tempfile.TemporaryDirectory(prefix='jkoros-sdk-', dir=str(uitvoer.parent)) as werkpad:
+        doelbestand, uitvoerbaar_bestand = Path(werkpad) / 'program.o', Path(werkpad) / 'program.elf'
         informatie_C_Taal = argument_MATRIX.source.suffix == '.c'
         compiler_hulpmiddel = os.environ.get('ARM64_CC', 'clang') if informatie_C_Taal else os.environ.get('ARM64_CXX', 'clang++')
         Taal = ['-std=c11'] if informatie_C_Taal else ['-std=c++11', '-fno-exceptions', '-fno-rtti']

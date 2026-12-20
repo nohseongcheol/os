@@ -95,7 +95,7 @@ public final class 실행파일적재기 {
 
     private int 정수읽기(byte[] 자료, int 위치) {
         if (위치 < 0 || 위치 > 자료.length - 4) {
-            throw new IllegalArgumentException("ELF 정수 범위를 벗어났습니다.");
+            throw new IllegalArgumentException("ELF integer 범위를 벗어났습니다.");
         }
         return (자료[위치] & 0xff)
                 | ((자료[위치 + 1] & 0xff) << 8)
@@ -105,7 +105,7 @@ public final class 실행파일적재기 {
 
     private int 짧은정수읽기(byte[] 자료, int 위치) {
         if (위치 < 0 || 위치 > 자료.length - 2) {
-            throw new IllegalArgumentException("ELF 짧은 정수 범위를 벗어났습니다.");
+            throw new IllegalArgumentException("ELF 짧은 integer 범위를 벗어났습니다.");
         }
         return (자료[위치] & 0xff) | ((자료[위치 + 1] & 0xff) << 8);
     }

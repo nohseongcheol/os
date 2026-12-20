@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import Latvija.JLvaOS.atmiņa_reģions.기억공간관리자;
 import Latvija.JLvaOS.atmiņa_reģions.쪽관리자;
-import Latvija.JLvaOS.입력.입력사건;
+import Latvija.JLvaOS.Ievade.입력사건;
 import Latvija.JLvaOS.작업.Process_VALUE;
 import Latvija.JLvaOS.체계호출.체계호출;
 import Latvija.JLvaOS.failu_sistēma.izpildāms_fails_ielādētājs;
@@ -19,7 +19,7 @@ import Latvija.JLvaOS.tīkls_kopa.tīkls_Rīki;
 import Latvija.JLvaOS.tīkls_kopa.tīkla_slānis;
 import Latvija.JLvaOS.ierīce_VALUE.Pulkstenis;
 import Latvija.JLvaOS.서술자.uzdevums_Statuss_segments;
-import Latvija.JLvaOS.화면.rakstzīme_rādīt;
+import Latvija.JLvaOS.ekrāns.rakstzīme_rādīt;
 import Latvija.JLvaOS.failu_sistēma.primārais_nodalījums_tabula;
 
 public final class 전체시험 {
@@ -126,7 +126,7 @@ public final class 전체시험 {
         verificēt(kodols_VALUE.체계호출().Fails_vadība(kodols_VALUE.첫과정(), 서술자, 2, 1) == 0, "Izpildīt_komanda 시 Aizvērt Uzstādījumi");
         verificēt(kodols_VALUE.체계호출().Izpildīt_komanda(kodols_VALUE.첫과정(), dati, new String[] {"시험", "값"}, new String[] {"Valodas=Latviešu"}) == 0, "ELF Izpildīt_komanda IMAGE_VALUE 적재");
         verificēt(kodols_VALUE.첫과정().실행시작주소() == 0x04001000, "Izpildīt_komanda Palaist adrese 반영");
-        verificēt(kodols_VALUE.첫과정().실행인자().length == 2 && kodols_VALUE.첫과정().환경값().length == 1, "Izpildīt_komanda 인자와 환경");
+        verificēt(kodols_VALUE.첫과정().실행인자().length == 2 && kodols_VALUE.첫과정().환경값().length == 1, "Izpildīt_komanda 인자와 Vide");
         verificēt(!kodols_VALUE.첫과정().파일서술자().informācijas_tehnoloģija_atvērt(서술자), "Izpildīt_komanda 시 서술자 Aizvērt");
         verificēt(kodols_VALUE.쪽관리().바이트읽기(kodols_VALUE.첫과정().adrese_telpa(), 0x04002000) == 0, "빈 dati sadaļa_VALUE nulle_operands 초기화");
     }
@@ -142,7 +142,7 @@ public final class 전체시험 {
 
     private static void 하드웨어시험(호스트하드웨어 ierīce_VALUE) {
         ierīce_VALUE.rakstīšana_ports_byte(0x3f8, 0xab);
-        verificēt(ierīce_VALUE.포트바이트읽기(0x3f8) == 0xab, "포트 ievadizvade 경계");
+        verificēt(ierīce_VALUE.포트바이트읽기(0x3f8) == 0xab, "포트 ievadizvade robeža");
         verificēt(ierīce_VALUE.직렬기록().contains("JLvaOS"), "직렬 LOG_RECORD");
     }
 
@@ -193,7 +193,7 @@ public final class 전체시험 {
 
         tīkla_slānis slānis_VALUE = new tīkla_slānis();
         int[] RECEIVED_COUNT = new int[1];
-        slānis_VALUE.reģistrs_lietotājs_dati_vienība(7, (dati, Palaist, 길이) -> RECEIVED_COUNT[0]++);
+        slānis_VALUE.reģistrs_lietotājs_dati_vienība(7, (dati, Palaist, garums) -> RECEIVED_COUNT[0]++);
         byte[] kadrs_INDEX = new byte[14 + 20 + 8];
         kadrs_INDEX[12] = 0x08;
         kadrs_INDEX[13] = 0x00;
@@ -207,9 +207,9 @@ public final class 전체시험 {
     }
 
     private static void 화면과시계시험() {
-        rakstzīme_rādīt 화면 = new rakstzīme_rādīt();
-        화면.Izvade("가나\n다");
-        verificēt(화면.문자(0, 0) == '가' && 화면.문자(0, 1) == '다', "문자 화면 Izvade");
+        rakstzīme_rādīt ekrāns = new rakstzīme_rādīt();
+        ekrāns.Izvade("가나\n다");
+        verificēt(ekrāns.문자(0, 0) == '가' && ekrāns.문자(0, 1) == '다', "문자 ekrāns Izvade");
         Pulkstenis Pulkstenis = new Pulkstenis(100);
         for (int INDEX = 0; INDEX < 10; INDEX++) {
             Pulkstenis.tikšķis_VALUE();

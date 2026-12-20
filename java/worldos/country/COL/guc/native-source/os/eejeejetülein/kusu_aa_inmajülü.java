@@ -52,10 +52,10 @@ public final class kusu_aa_inmajülü {
         int 시작 = serulaalü_ajutuu.밀리초();
         while ((serulaalü_ajutuu.입출력정수읽기(jamakua_iparülein_outtülee) & 0x2000) == 0)
             if (serulaalü_ajutuu.밀리초() - 시작 > 100) return -110;
-        int 크기 = akaliaa_ajutuu < 60 ? 60 : akaliaa_ajutuu;
-        for (int ee_iyatialujuna = 0; ee_iyatialujuna < 크기; ee_iyatialujuna++)
+        int Ajaꞌapüin = akaliaa_ajutuu < 60 ? 60 : akaliaa_ajutuu;
+        for (int ee_iyatialujuna = 0; ee_iyatialujuna < Ajaꞌapüin; ee_iyatialujuna++)
             serulaalü_ajutuu.기억쓰기(serulaalü_ajutuu.통신기억() + 12288 + ee_iyatialujuna, ee_iyatialujuna < akaliaa_ajutuu ? atijaaya[ee_iyatialujuna] : 0);
-        serulaalü_ajutuu.입출력정수쓰기(jamakua_iparülein_outtülee, 크기 | 0x00080000);
+        serulaalü_ajutuu.입출력정수쓰기(jamakua_iparülein_outtülee, Ajaꞌapüin | 0x00080000);
         시작 = serulaalü_ajutuu.밀리초();
         while ((serulaalü_ajutuu.입출력정수읽기(jamakua_iparülein_outtülee) & 0xe0008000) == 0)
             if (serulaalü_ajutuu.밀리초() - 시작 > 100) return -110;
@@ -74,19 +74,19 @@ public final class kusu_aa_inmajülü {
         }
         if ((serulaalü_ajutuu.입출력바이트읽기(입출력기준주소 + 0x37) & 1) != 0) return 0;
         int 머리 = serulaalü_ajutuu.통신기억() + 수신위치;
-        int jamakua_iparülein_ajutuu = 실행관리.짧은수(머리), 크기 = 실행관리.짧은수(머리 + 2);
-        if (크기 == 0xfff0) return 0; // DMA 진행 중
-        if (크기 < 4 || 크기 > 1518) {
+        int jamakua_iparülein_ajutuu = 실행관리.짧은수(머리), Ajaꞌapüin = 실행관리.짧은수(머리 + 2);
+        if (Ajaꞌapüin == 0xfff0) return 0; // DMA 진행 중
+        if (Ajaꞌapüin < 4 || Ajaꞌapüin > 1518) {
             오류수++;
             if (!재설정()) 입출력기준주소 = 0;
             return 0;
         }
-        int akaliaa_ajutuu = 크기 - 4;
+        int akaliaa_ajutuu = Ajaꞌapüin - 4;
         if ((jamakua_iparülein_ajutuu & 1) != 0) {
             for (int ee_iyatialujuna = 0; ee_iyatialujuna < akaliaa_ajutuu; ee_iyatialujuna++) atijaaya[ee_iyatialujuna] = serulaalü_ajutuu.기억읽기(머리 + 4 + ee_iyatialujuna);
             수신수++;
         } else { akaliaa_ajutuu = 0; 오류수++; }
-        수신위치 = (수신위치 + 크기 + 4 + 3) & ~3;
+        수신위치 = (수신위치 + Ajaꞌapüin + 4 + 3) & ~3;
         수신위치 &= 8191;
         serulaalü_ajutuu.입출력짧은수쓰기(입출력기준주소 + 0x38, (수신위치 - 16) & 65535);
         serulaalü_ajutuu.입출력짧은수쓰기(입출력기준주소 + 0x3e, 0x000f);

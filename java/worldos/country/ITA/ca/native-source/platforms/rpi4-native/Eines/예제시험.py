@@ -16,7 +16,7 @@ from 예제되돌림서버 import eco_Servidors
 from Executa_ordre import Project_rel
 
 
-def test_언어(Idioma,eco_servidor_introducció,mesura_dades):
+def test_Idioma(Idioma,eco_servidor_introducció,mesura_dades):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));transferència_de_fitxers_número_de_port=임시자원.getsockname()[1]
     Procés=subprocess.Popen(['python3',str(Project_rel/'Eines/Executa_ordre.py'),'--desktop','--network','--port','0','--ftp-port',str(transferència_de_fitxers_número_de_port)],
@@ -107,13 +107,13 @@ def test_언어(Idioma,eco_servidor_introducció,mesura_dades):
         elif Idioma=='c':
             for Nom,전달값,예상결과 in [('Sortida','', 'C Sortida: 안녕하세요 😀'),('Fitxer','',예상파일),
                     ('네트워크',' '+str(eco_servidor_introducció.UDP_port),'C 네트워크 verificar: UDP 한글')]:
-                Executa_ordre('cc '+Nom+'예제.c -o Executa_ordre','Compiled native ARM64 ELF:')
+                Executa_ordre('cc '+Nom+'exemple.c -o Executa_ordre','Compiled native ARM64 ELF:')
                 Executa_ordre('./Executa_ordre'+전달값,예상결과)
             Executa_ordre('cc ExempleDibuix.c -o Executa_ordre','Compiled native ARM64 ELF:');gràfics_ordre='./Executa_ordre'
         else:
             for Nom,전달값,예상결과 in [('Sortida','','PYTHON Sortida: 안녕하세요 😀'),('Fitxer','',예상파일),
                     ('네트워크',' '+str(eco_servidor_introducció.UDP_port),'PYTHON 네트워크 verificar: UDP 한글')]:
-                Executa_ordre('python '+Nom+'예제.py'+전달값,예상결과)
+                Executa_ordre('python '+Nom+'exemple.py'+전달값,예상결과)
             gràfics_ordre='python ExempleDibuix.py'
         Inici_dibuix=Inici_DESPLAÇAMENT(gràfics_ordre)
         SMS=rebre_correu('그림을 확인한 ENRERE_VALOR Enter를 누르세요.\r\n'.encode(),Inici_dibuix)
@@ -130,7 +130,7 @@ def test_언어(Idioma,eco_servidor_introducció,mesura_dades):
         assert 'exit 0' in rebre_correu(b'jkoros-native> ',Inici_dibuix)
         if Idioma=='java':
             Inici_finestra=Inici_DESPLAÇAMENT('java ExempleFinestra')
-            rebre_correu('GUI 예제 Prepara: ExempleFinestra'.encode(),Inici_finestra)
+            rebre_correu('GUI exemple Prepara: ExempleFinestra'.encode(),Inici_finestra)
             def clic_VALOR(가로,Vertical_càrrec):
                 for Botó in (1,0):client.sendall(struct.pack('>BBHH',5,Botó,가로,Vertical_càrrec))
             time.sleep(.3)
@@ -176,7 +176,7 @@ def Executa_2():
     try:
         with eco_Servidors() as eco_servidor_introducció:
             for Idioma in ('java','c','python'):
-                test_언어(Idioma,eco_servidor_introducció,mesura_dades);validació_informe['languages'].append(Idioma)
+                test_Idioma(Idioma,eco_servidor_introducció,mesura_dades);validació_informe['languages'].append(Idioma)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert eco_servidor_introducció.수신됨==[(Categoria_VALOR,dades.encode()) for Categoria_VALOR,dades in 예상결과],eco_servidor_introducció.수신됨
             validació_informe['host_network_payloads']=[{'protocol':Categoria_VALOR,'text':dades.decode()} for Categoria_VALOR,dades in eco_servidor_introducció.수신됨]

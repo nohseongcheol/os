@@ -72,11 +72,11 @@ def Орындау_2():
             қоршам('echo recovered | wc -c','10\n')
             қоршам("python -c 'import jkoros; print(jkoros.read("+'"/작업/бағдарлама_f5044b9b.txt"'+"))'",'456','exit 0')
             қоршам('cd /; javac Hello.java','Compiled:','exit 0')
-            қоршам('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Файл('/작업/자바.txt')
+            қоршам('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Файл('/작업/Java.txt')
             қоршам('cd 작업; echo "echo script > 실행결과" > Команда.sh; echo "false || echo recovered >> 실행결과" >> Команда.sh; sh Команда.sh')
             assert Файл('실행결과')==b'script\nrecovered\n'
             қоршам('rm 실행결과; echo "exit 7" > Шығу_бағдарлама.sh; sh Шығу_бағдарлама.sh; echo $?','7\n')
-            қоршам('rm Шығу_бағдарлама.sh Команда.sh бағдарлама_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            қоршам('rm Шығу_бағдарлама.sh Команда.sh бағдарлама_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             тексерім_есеп['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             қоршам('echo history-proof','history-proof')
             НӘТИЖЕ=жіберу(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert НӘТИЖЕ.count('history-proof')>=2, НӘТИЖЕ

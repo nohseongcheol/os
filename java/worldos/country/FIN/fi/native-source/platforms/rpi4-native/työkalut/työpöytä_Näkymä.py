@@ -20,9 +20,9 @@ from local_input import create
 def VERTAA_ARVO(vastake_ARVO, Koko):
     data = bytearray()
     while len(data) < Koko:
-        조각 = vastake_ARVO.recv(Koko - len(data))
-        if not 조각: raise EOFError()
-        data.extend(조각)
+        fragmentti = vastake_ARVO.recv(Koko - len(data))
+        if not fragmentti: raise EOFError()
+        data.extend(fragmentti)
     return bytes(data)
 
 
@@ -127,7 +127,7 @@ class YHDISTÄ_työpöytä:
         이전단추=0
         try:
             palvelin_ARVO.connect(str(polku_2))
-            # alkutila 협상은 순서대로 끝낸다. 이후 tulostuspaikka 가닥만 클라이언트에 쓴다.
+            # alkutila 협상은 순서대로 끝낸다. Jälkeen tulostuspaikka 가닥만 클라이언트에 쓴다.
             asiakas.sendall(VERTAA_ARVO(palvelin_ARVO,12))
             versionumero=VERTAA_ARVO(asiakas,12)
             if versionumero not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
@@ -153,10 +153,10 @@ class YHDISTÄ_työpöytä:
                             if Piilotettu_ARVO:asiakas.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             asiakas.sendall(bytes([alue_ARVO])+머리)
                             for _ in range(merkintä_LASKE):
-                                suorakulmio=VERTAA_ARVO(palvelin_ARVO,12);가로,toimiala_toimi,폭,높이,koodaus_ARVO=struct.unpack('>HHHHi',suorakulmio)
+                                suorakulmio=VERTAA_ARVO(palvelin_ARVO,12);가로,toimiala_toimi,폭,korkeus,koodaus_ARVO=struct.unpack('>HHHHi',suorakulmio)
                                 if koodaus_ARVO!=0:raise ValueError('unexpected framebuffer encoding: '+str(koodaus_ARVO))
                                 asiakas.sendall(suorakulmio)
-                                남음=폭*높이*화소바이트
+                                남음=폭*korkeus*화소바이트
                                 while 남음:
                                     data=VERTAA_ARVO(palvelin_ARVO,min(남음,65536));asiakas.sendall(data);남음-=len(data)
                         elif alue_ARVO==1:
@@ -208,7 +208,7 @@ class YHDISTÄ_työpöytä:
                     if merkintä_LASKE>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(merkintä_LASKE)+'i',VERTAA_ARVO(asiakas,merkintä_LASKE*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 oletusarvo Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 kuvaruutu 중계는 oletusarvo Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     leipäteksti=struct.pack('>BHi',0,1,0)
                 elif alue_ARVO in (3,150): leipäteksti=VERTAA_ARVO(asiakas,9)
                 elif alue_ARVO==248:

@@ -16,7 +16,7 @@ from 예제되돌림서버 import 되돌림서버
 from 실행 import 기준
 
 
-def test_언어(Тил,되돌림서버항목,결과자료):
+def test_Тил(Тил,되돌림서버항목,결과자료):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));파일전송접속번호=임시자원.getsockname()[1]
     실행과정=subprocess.Popen(['python3',str(기준/'도구/실행.py'),'--desktop','--network','--port','0','--ftp-port',str(파일전송접속번호)],
@@ -77,7 +77,7 @@ def test_언어(Тил,되돌림서버항목,결과자료):
         받은수=bytearray();파일전송접속.retrbinary('RETR 함께.txt',받은수.extend);assert 받은수==내용자료;파일전송접속.delete('함께.txt')
         # No installation command: every language and the manual exist at boot.
         목록보내기=셸('ls /example')
-        assert all(이름 in 목록보내기 for 이름 in ('java/','c/','python/','README.md')),목록보내기
+        assert all(Номи in 목록보내기 for Номи in ('java/','c/','python/','README.md')),목록보내기
         if Тил=='java':
             꾸러미명세=json.loads((기준/'build/examples/manifest.json').read_text())
             for 경로,진입점 in 꾸러미명세.items():
@@ -98,22 +98,22 @@ def test_언어(Тил,되돌림서버항목,결과자료):
         assert '출력예제' in 셸('ls /example/'+Тил)
         셸('cd /example/'+Тил)
         이름표={'java':'JAVA','c':'C','python':'PYTHON'}[Тил]
-        예상파일=이름표+' 파일: 한글 자료 😀\n'
+        예상파일=이름표+' Файл: 한글 자료 😀\n'
         if Тил=='java':
             실행('javac 출력예제.java','Compiled:');실행('java 출력예제','JAVA 출력: 안녕하세요 😀')
             실행('javac 파일예제.java','Compiled:');실행('java 파일예제',예상파일)
             실행('java 네트워크예제 {} {}'.format(되돌림서버항목.연결접속번호,되돌림서버항목.전문접속번호),'JAVA 네트워크 확인: TCP UDP 한글')
             그림명령='java 그래픽예제'
         elif Тил=='c':
-            for 이름,전달값,예상결과 in [('출력','', 'C 출력: 안녕하세요 😀'),('파일','',예상파일),
+            for Номи,전달값,예상결과 in [('출력','', 'C 출력: 안녕하세요 😀'),('Файл','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.전문접속번호),'C 네트워크 확인: UDP 한글')]:
-                실행('cc '+이름+'예제.c -o 실행','Compiled native ARM64 ELF:')
+                실행('cc '+Номи+'예제.c -o 실행','Compiled native ARM64 ELF:')
                 실행('./실행'+전달값,예상결과)
             실행('cc 그래픽예제.c -o 실행','Compiled native ARM64 ELF:');그림명령='./실행'
         else:
-            for 이름,전달값,예상결과 in [('출력','','PYTHON 출력: 안녕하세요 😀'),('파일','',예상파일),
+            for Номи,전달값,예상결과 in [('출력','','PYTHON 출력: 안녕하세요 😀'),('Файл','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.전문접속번호),'PYTHON 네트워크 확인: UDP 한글')]:
-                실행('python '+이름+'예제.py'+전달값,예상결과)
+                실행('python '+Номи+'예제.py'+전달값,예상결과)
             그림명령='python 그래픽예제.py'
         그림시작=시작위치(그림명령)
         글=수신하기('그림을 확인한 뒤 Enter를 누르세요.\r\n'.encode(),그림시작)
@@ -176,7 +176,7 @@ def 시작():
     try:
         with 되돌림서버() as 되돌림서버항목:
             for Тил in ('java','c','python'):
-                test_언어(Тил,되돌림서버항목,결과자료);검증기록['languages'].append(Тил)
+                test_Тил(Тил,되돌림서버항목,결과자료);검증기록['languages'].append(Тил)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert 되돌림서버항목.수신됨==[(분류,자료.encode()) for 분류,자료 in 예상결과],되돌림서버항목.수신됨
             검증기록['host_network_payloads']=[{'protocol':분류,'text':자료.decode()} for 분류,자료 in 되돌림서버항목.수신됨]

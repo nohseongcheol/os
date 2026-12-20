@@ -16,9 +16,9 @@ class 되돌림시험서버:
                 with კავშირი_e05f319b:
                     კავშირი_e05f319b.settimeout(5); მონაცემები = bytearray()
                     while b'\n' not in მონაცემები:
-                        조각 = კავშირი_e05f319b.recv(512)
-                        if not 조각: raise RuntimeError('TCP EOF before request')
-                        მონაცემები.extend(조각)
+                        ფარჩა = კავშირი_e05f319b.recv(512)
+                        if not ფარჩა: raise RuntimeError('TCP EOF before request')
+                        მონაცემები.extend(ფარჩა)
                     자신.수신됨['tcp'] = bytes(მონაცემები); კავშირი_e05f319b.sendall(მონაცემები)
             except Exception as 보조항목: 자신.오류들.append(str(보조항목))
         def 전문제어():

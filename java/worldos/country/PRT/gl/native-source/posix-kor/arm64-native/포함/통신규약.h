@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* Galego 자료형은 macro_VALOR 별칭이 아닌 독립된 구조체다.
- * ENDEREZO(住所)는 도착할 곳, 갈래는 ENDEREZO sistema_operativo_VALOR, 전문(電文)은 경계 있는 통신 자료다. */
+ * ENDEREZO(住所)는 도착할 곳, 갈래는 ENDEREZO sistema_operativo_VALOR, 전문(電文)은 fronteira 있는 comunicación 자료다. */
 enum Rede_constante {
     nube_Familia = 2, fluxo_Rede = 1, 전문통신 = 2,
     fluxo_protocolo_de_transporte = 6, 전문전송규약 = 17,
@@ -46,14 +46,14 @@ int CONECTAR_Rede(int extremo, const struct 통신주소 *ENDEREZO, 통신주소
 int 통신연결기다리기(int extremo, int Agardando_CONTAR);
 int aceptar_conexión_de_rede(int extremo, struct 통신주소 *ENDEREZO, 통신주소길이형 *duración_VALOR);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_connect(int fd, const struct pk_sockaddr *ENDEREZO, pk_socklen_t duración_VALOR);
+int pk_listen(int fd, int Agardando_CONTAR);
+int pk_accept(int fd, struct pk_sockaddr *ENDEREZO, pk_socklen_t *duración_VALOR);
+int pk_socket(int ENDEREZO_Familia, int type, int Transferir_protocolo);
+int pk_bind(int fd, const struct pk_sockaddr *ENDEREZO, pk_socklen_t duración_VALOR);
+intptr_t pk_sendto(int fd, const void *datos, size_t byte_CONTAR, int Configuración, const struct pk_sockaddr *ENDEREZO, pk_socklen_t duración_VALOR);
+intptr_t pk_recvfrom(int fd, void *datos, size_t byte_CONTAR, int Configuración, struct pk_sockaddr *ENDEREZO, pk_socklen_t *duración_VALOR);
+int pk_getsockname(int fd, struct pk_sockaddr *ENDEREZO, pk_socklen_t *duración_VALOR);
 #ifdef __cplusplus
 }
 #endif

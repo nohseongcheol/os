@@ -37,7 +37,7 @@ public final class Yaddaş_Fayllar {
         Cığır[INDEX] = VALUE; return 0;
     }
     static int FIND_daxiletmə() {
-        for (int fayl_INDEX = 0; fayl_INDEX < fayl_COUNT; fayl_INDEX++) if (이름길이[fayl_INDEX] > 0 && 이름길이[fayl_INDEX] == 정규길이 && 접두(Ad, fayl_INDEX * 64, 이름길이[fayl_INDEX], 정규, 정규길이)) return fayl_INDEX;
+        for (int fayl_INDEX = 0; fayl_INDEX < fayl_COUNT; fayl_INDEX++) if (이름길이[fayl_INDEX] > 0 && 이름길이[fayl_INDEX] == 정규길이 && Prefiks(Ad, fayl_INDEX * 64, 이름길이[fayl_INDEX], 정규, 정규길이)) return fayl_INDEX;
         return -1;
     }
     public static int Aç(int 플래그) {
@@ -86,11 +86,11 @@ public final class Yaddaş_Fayllar {
         if (uzunluq_VALUE[FAYL] < yerinə_qoymaq[slot_daxiletmə]) uzunluq_VALUE[FAYL] = yerinə_qoymaq[slot_daxiletmə];
         return 1;
     }
-    public static int axtarmaq_yerinə_qoymaq(int 서술자, int 거리, int Project_kök) {
+    public static int axtarmaq_yerinə_qoymaq(int 서술자, int ara, int Project_kök) {
         int slot_daxiletmə = yoxlamaq(서술자);
         if (slot_daxiletmə < 0) return -9;
-        if (Project_kök < 0 || Project_kök > 2 || 거리 < -16384 || 거리 > 16384) return -22;
-        int 새위치 = 거리 + (Project_kök == 0 ? 0 : Project_kök == 1 ? yerinə_qoymaq[slot_daxiletmə] : uzunluq_VALUE[hədəf[slot_daxiletmə]]);
+        if (Project_kök < 0 || Project_kök > 2 || ara < -16384 || ara > 16384) return -22;
+        int 새위치 = ara + (Project_kök == 0 ? 0 : Project_kök == 1 ? yerinə_qoymaq[slot_daxiletmə] : uzunluq_VALUE[hədəf[slot_daxiletmə]]);
         if (새위치 < 0 || 새위치 > 16384) return -22;
         yerinə_qoymaq[slot_daxiletmə] = 새위치; return 새위치;
     }
@@ -133,7 +133,7 @@ public final class Yaddaş_Fayllar {
     public static int 공개파일크기(int INDEX) { return INDEX >= 0 && INDEX < fayl_COUNT ? uzunluq_VALUE[INDEX] : -22; }
     static int[] 정규 = new int[64], 현재 = new int[64], kataloq_ad = new int[16 * 64], kataloq_uzunluq = new int[16];
     static int 정규길이, 현재길이;
-    static boolean 접두(int[] 이름들, int İcra_Et, int yol_VALUE, int[] ön_VALUE, int aparıcı_yol) {
+    static boolean Prefiks(int[] 이름들, int İcra_Et, int yol_VALUE, int[] ön_VALUE, int aparıcı_yol) {
         if (yol_VALUE < aparıcı_yol) return false;
         for (int Loop_INDEX = 0; Loop_INDEX < aparıcı_yol; Loop_INDEX++) if (이름들[İcra_Et + Loop_INDEX] != ön_VALUE[Loop_INDEX]) return false;
         return true;
@@ -160,7 +160,7 @@ public final class Yaddaş_Fayllar {
     }
     static int FIND_kataloq(int daxiletmə_COUNT) {
         if (daxiletmə_COUNT == 0) return 0;
-        for (int Loop_INDEX = 1; Loop_INDEX < 16; Loop_INDEX++) if (kataloq_uzunluq[Loop_INDEX] == daxiletmə_COUNT && 접두(kataloq_ad, Loop_INDEX * 64, daxiletmə_COUNT, 정규, daxiletmə_COUNT)) return Loop_INDEX;
+        for (int Loop_INDEX = 1; Loop_INDEX < 16; Loop_INDEX++) if (kataloq_uzunluq[Loop_INDEX] == daxiletmə_COUNT && Prefiks(kataloq_ad, Loop_INDEX * 64, daxiletmə_COUNT, 정규, daxiletmə_COUNT)) return Loop_INDEX;
         return -1;
     }
     static int 부모확인() {
@@ -189,12 +189,12 @@ public final class Yaddaş_Fayllar {
     public static int silmək_kataloq() {
         int 처리값 = normallaşdırmaq_VALUE(); if (처리값 < 0) return 처리값;
         int 폴더번호 = FIND_kataloq(정규길이); if (폴더번호 < 0) return -2; if (폴더번호 == 0) return -16;
-        if (현재길이 == 정규길이 && 접두(현재, 0, 현재길이, 정규, 정규길이)) return -16;
+        if (현재길이 == 정규길이 && Prefiks(현재, 0, 현재길이, 정규, 정규길이)) return -16;
         for (int Loop_INDEX = 0; Loop_INDEX < fayl_COUNT; Loop_INDEX++) {
-            if (이름길이[Loop_INDEX] > 정규길이 && 접두(Ad, Loop_INDEX * 64, 이름길이[Loop_INDEX], 정규, 정규길이) && Ad[Loop_INDEX * 64 + 정규길이] == '/') return -39;
+            if (이름길이[Loop_INDEX] > 정규길이 && Prefiks(Ad, Loop_INDEX * 64, 이름길이[Loop_INDEX], 정규, 정규길이) && Ad[Loop_INDEX * 64 + 정규길이] == '/') return -39;
         }
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) {
-            if (kataloq_uzunluq[Loop_INDEX] > 정규길이 && 접두(kataloq_ad, Loop_INDEX * 64, kataloq_uzunluq[Loop_INDEX], 정규, 정규길이) && kataloq_ad[Loop_INDEX * 64 + 정규길이] == '/') return -39;
+            if (kataloq_uzunluq[Loop_INDEX] > 정규길이 && Prefiks(kataloq_ad, Loop_INDEX * 64, kataloq_uzunluq[Loop_INDEX], 정규, 정규길이) && kataloq_ad[Loop_INDEX * 64 + 정규길이] == '/') return -39;
         }
         kataloq_uzunluq[폴더번호] = 0; return 0;
     }
@@ -208,7 +208,7 @@ public final class Yaddaş_Fayllar {
         이름길이[원본번호] = 정규길이; for (int Loop_INDEX = 0; Loop_INDEX < 정규길이; Loop_INDEX++) Ad[원본번호 * 64 + Loop_INDEX] = 정규[Loop_INDEX]; return 0;
     }
     static int daxiletmə_Başla(int[] verilənlər_ARRAY, int 시작점, int daxiletmə_COUNT) {
-        if (!접두(verilənlər_ARRAY, 시작점, daxiletmə_COUNT, 정규, 정규길이)) return -1;
+        if (!Prefiks(verilənlər_ARRAY, 시작점, daxiletmə_COUNT, 정규, 정규길이)) return -1;
         int Başla_yerinə_qoymaq = 정규길이;
         if (Başla_yerinə_qoymaq > 0) { if (daxiletmə_COUNT <= Başla_yerinə_qoymaq || verilənlər_ARRAY[시작점 + Başla_yerinə_qoymaq] != '/') return -1; Başla_yerinə_qoymaq++; }
         if (daxiletmə_COUNT <= Başla_yerinə_qoymaq) return -1;

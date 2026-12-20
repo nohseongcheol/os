@@ -238,3 +238,28 @@ kone_Word työkalu_GUI_SMS(kone_Word tunniste_ARVO,kone_Word MATRIISI_ARVO,kone_
     for(kone_Word 순번=0;순번<kohde_LASKE;순번++){unsigned merkkikoodaus=원본주소[순번+1];if(merkkikoodaus>=0xd800&&merkkikoodaus<=0xdbff&&순번+1<kohde_LASKE){unsigned 낮은값=원본주소[++순번+1];if(낮은값<0xdc00||낮은값>0xdfff)return (uint32_t)-22;merkkikoodaus=0x10000+((merkkikoodaus-0xd800)<<10)+낮은값-0xdc00;}if(merkintä_LASKE==127)return (uint32_t)-22;data[merkintä_LASKE++]=merkkikoodaus;}
     return (uint32_t)사용자호출(21,tunniste_ARVO,(kone_Word)data,merkintä_LASKE,0,0,0);
 }
+
+extern __typeof__(työkalu_GUI) tool_gui __attribute__((alias("työkalu_GUI")));
+extern __typeof__(työkalu_GUI_SMS) tool_gui_text __attribute__((alias("työkalu_GUI_SMS")));
+extern __typeof__(työkalu_Sulje) tool_close __attribute__((alias("työkalu_Sulje")));
+extern __typeof__(työkalu_UDP_avata) tool_udp_open __attribute__((alias("työkalu_UDP_avata")));
+extern __typeof__(työkalu_UDP_lähettää) tool_udp_send __attribute__((alias("työkalu_UDP_lähettää")));
+extern __typeof__(työkalu_UDP_lähettää_OSOITE) tool_udp_send_address __attribute__((alias("työkalu_UDP_lähettää_OSOITE")));
+extern __typeof__(työkalu_UDP_portti) tool_udp_port __attribute__((alias("työkalu_UDP_portti")));
+extern __typeof__(työkalu_YHDISTÄ) tool_connect __attribute__((alias("työkalu_YHDISTÄ")));
+extern __typeof__(työkalu_argumentti) tool_argument __attribute__((alias("työkalu_argumentti")));
+extern __typeof__(työkalu_avata) tool_open __attribute__((alias("työkalu_avata")));
+extern __typeof__(työkalu_grafiikka_odottaa) tool_graphics_wait __attribute__((alias("työkalu_grafiikka_odottaa")));
+extern __typeof__(työkalu_kirjoitus) tool_write __attribute__((alias("työkalu_kirjoitus")));
+extern __typeof__(työkalu_kirjoitus_tavu) tool_write_byte __attribute__((alias("työkalu_kirjoitus_tavu")));
+extern __typeof__(työkalu_lukea) tool_read __attribute__((alias("työkalu_lukea")));
+extern __typeof__(työkalu_lukea_tavu) tool_read_byte __attribute__((alias("työkalu_lukea_tavu")));
+extern __typeof__(työkalu_merkki) tool_character __attribute__((alias("työkalu_merkki")));
+extern __typeof__(työkalu_suorakulmio) tool_rectangle __attribute__((alias("työkalu_suorakulmio")));
+extern __typeof__(työkalu_virta) tool_stream __attribute__((alias("työkalu_virta")));
+extern __typeof__(도구밀리초) tool_millis __attribute__((alias("도구밀리초")));
+extern __typeof__(도구분류) tool_kind __attribute__((alias("도구분류")));
+extern __typeof__(도구인수개수) tool_argc __attribute__((alias("도구인수개수")));
+extern __typeof__(도구전문받기) tool_udp_recv __attribute__((alias("도구전문받기")));
+extern __typeof__(도구출력) tool_print __attribute__((alias("도구출력")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

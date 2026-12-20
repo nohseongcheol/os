@@ -34,7 +34,7 @@ def Create_uživatel_Space(kořen_cesta, úložiště_cesta, C_kompilátor, 시�
         Třída_cesta = Path(작업경로)
         Provést_příkaz(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', Třída_cesta, '-sourcepath', Třída_cesta, '-d', Třída_cesta] +
-            [data_pozice for data_pozice in sorted((úložiště_cesta / 'os/uživatelský_prostor/자바').glob('*.java')) if data_pozice.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [data_pozice for data_pozice in sorted((úložiště_cesta / 'os/uživatelský_prostor/Java').glob('*.java')) if data_pozice.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         Provést_příkaz(['sh', úložiště_cesta / 'compiler/미리번역.sh', '--entry', 'nástroj_položka.Spustit_2',
              '--profile', 'user', '--heap-words', '1048576', '-o', výstup / 'java-tools.c'] + sorted(Třída_cesta.glob('*.class')))
     압축해제경로 = kořen_cesta / 'vendor/uzlib'

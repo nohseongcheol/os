@@ -100,14 +100,14 @@ public final class Memória_fájlrendszer {
         }
     }
 
-    static void 예제(String Fájl, String Tartalom_ÉRTÉK) {
+    static void példa(String Fájl, String Tartalom_ÉRTÉK) {
         for (int szám = 0; szám < 64; szám++) Név[szám] = szám < Fájl.length() ? Fájl.charAt(szám) : 0;
         for (int szám = 0; szám < Tartalom_ÉRTÉK.length(); szám++) szerkeszt_ÉRTÉK[szám] = Tartalom_ÉRTÉK.charAt(szám);
         tár_ÉRTÉK(Név, Fájl.length(), szerkeszt_ÉRTÉK, Tartalom_ÉRTÉK.length());
     }
 
     static void Előkészítés() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        példa("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int Csoport_ÉRTÉK = mobil_ÉRTÉK.자바파일묶음(), Méret = mobil_ÉRTÉK.자바파일묶음크기();
         if (Méret < 8 || végrehajtás_kezelő.szám(Csoport_ÉRTÉK) != 0x464a4b4a) { SMS_Terminál.Írás("올바르지 않은 Java Fájl Csoport_ÉRTÉK\n"); return; }
         int cikk_DARAB = végrehajtás_kezelő.szám(Csoport_ÉRTÉK + 4);

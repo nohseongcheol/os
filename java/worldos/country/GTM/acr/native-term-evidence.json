@@ -38,5 +38,90 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "넷째": "ukaj",
+      "다섯째": "uroʼ",
+      "둘": "kaʼibʼ",
+      "둘째": "ukaʼm",
+      "셋째": "urox",
+      "첫째": "nabʼe",
+      "하나": "jun",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "넷째": [
+      "ukaj",
+      "number-tables/achi.htm"
+    ],
+    "다섯째": [
+      "uroʼ",
+      "number-tables/achi.htm"
+    ],
+    "둘": [
+      "kaʼibʼ",
+      "number-tables/achi.htm"
+    ],
+    "둘째": [
+      "ukaʼm",
+      "number-tables/achi.htm"
+    ],
+    "셋째": [
+      "urox",
+      "number-tables/achi.htm"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "nabʼe",
+      "number-tables/achi.htm"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "jun",
+      "number-tables/achi.htm"
+    ]
+  },
+  "dictionary_sources": {
+    "number-tables/achi.htm": {
+      "language": "Achi",
+      "sha256": "8e0731549bfcadcd145194f18dc77fbe73cdffc75e801bbcb0c9879cd7751e9b",
+      "url": "https://www.omniglot.com/language/numbers/achi.htm"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
   }
 }

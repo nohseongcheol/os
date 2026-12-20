@@ -73,3 +73,24 @@ int32_t जावाप्रवाह_पॉर्ट(int32_t संचिक�
 int32_t जावाप्रवाह_समकक्ष(int32_t संचिका_हाताळा){int आयटम_संख्या=बाह्य_संख्या(संचिका_हाताळा);return आयटम_संख्या<0?जावापरतप्रवाह_समकक्ष(संचिका_हाताळा):(int32_t)समकक्ष_पोर्ट_नंबर(आयटम_संख्या);}
 int32_t जावाप्रवाह_पत्ता(int32_t संचिका_हाताळा){return बाह्य_संख्या(संचिका_हाताळा)<0?0x7f000001:दुहेरी_घटनाग्राहक[संचिका_हाताळा-32]?0:संचारजाळे_राज्य_वाचा(0,0);}
 int32_t जावाप्रवाह_मिटवा(int32_t संचिका_हाताळा){int आयटम_संख्या=बाह्य_संख्या(संचिका_हाताळा);if(आयटम_संख्या>=0){संचारजाळे_मिटवा(आयटम_संख्या);बाह्य[संचिका_हाताळा-32]=0;}if(संचिका_हाताळा>=40&&संचिका_हाताळा<56)कोणतेही_पत्ता[संचिका_हाताळा-32]=दुहेरी_घटनाग्राहक[संचिका_हाताळा-32]=0;return जावापरतप्रवाह_मिटवा(संचिका_हाताळा);}
+
+extern __typeof__(जावाजाळे_दूरस्_थ) jnet_remote __attribute__((alias("जावाजाळे_दूरस्_थ")));
+extern __typeof__(जावाजाळे_पत्ता) jnet_address __attribute__((alias("जावाजाळे_पत्ता")));
+extern __typeof__(जावाजाळे_पाठवा) jnet_send __attribute__((alias("जावाजाळे_पाठवा")));
+extern __typeof__(जावाजाळे_पॉर्ट) jnet_port __attribute__((alias("जावाजाळे_पॉर्ट")));
+extern __typeof__(जावाजाळे_बाइंड_करा) jnet_bind __attribute__((alias("जावाजाळे_बाइंड_करा")));
+extern __typeof__(जावाजाळे_मिटवा) jnet_close __attribute__((alias("जावाजाळे_मिटवा")));
+extern __typeof__(जावाजाळे_संचारद्वार) jnet_socket __attribute__((alias("जावाजाळे_संचारद्वार")));
+extern __typeof__(जावाजाळे_समकक्ष) jnet_peer __attribute__((alias("जावाजाळे_समकक्ष")));
+extern __typeof__(जावाजाळे_स्वीकार) jnet_recv __attribute__((alias("जावाजाळे_स्वीकार")));
+extern __typeof__(जावाप्रवाह_ऐका) jstream_listen __attribute__((alias("जावाप्रवाह_ऐका")));
+extern __typeof__(जावाप्रवाह_कनेक्ट) jstream_connect __attribute__((alias("जावाप्रवाह_कनेक्ट")));
+extern __typeof__(जावाप्रवाह_तयार_करा) jstream_create __attribute__((alias("जावाप्रवाह_तयार_करा")));
+extern __typeof__(जावाप्रवाह_पत्ता) jstream_address __attribute__((alias("जावाप्रवाह_पत्ता")));
+extern __typeof__(जावाप्रवाह_पॉर्ट) jstream_port __attribute__((alias("जावाप्रवाह_पॉर्ट")));
+extern __typeof__(जावाप्रवाह_बाइंड_करा) jstream_bind __attribute__((alias("जावाप्रवाह_बाइंड_करा")));
+extern __typeof__(जावाप्रवाह_मिटवा) jstream_close __attribute__((alias("जावाप्रवाह_मिटवा")));
+extern __typeof__(जावाप्रवाह_लिहा) jstream_write __attribute__((alias("जावाप्रवाह_लिहा")));
+extern __typeof__(जावाप्रवाह_वाचा) jstream_read __attribute__((alias("जावाप्रवाह_वाचा")));
+extern __typeof__(जावाप्रवाह_समकक्ष) jstream_peer __attribute__((alias("जावाप्रवाह_समकक्ष")));
+extern __typeof__(जावाप्रवाह_स्वीकारा) jstream_accept __attribute__((alias("जावाप्रवाह_स्वीकारा")));

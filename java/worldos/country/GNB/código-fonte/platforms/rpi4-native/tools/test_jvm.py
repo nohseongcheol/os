@@ -9,6 +9,6 @@ if __name__ == '__main__':
     app_Launcher.run_module('teste_JVM', run_name='__main__', alter_sys=True)
 else:
     implementação = PEGAR_VALOR.import_module('teste_JVM')
-    mapeamento_VALOR = {'message': 'aviso_SMS', 's': 'cadeia_dados', 'actual': 'real_RC', 'match': '일치', 'payload': 'carga_dados', 'cases': 'caso_de_teste', 'fixture': 'teste_dados', 'main': 'iniciar', 'ROOT': 'ação_raiz', 'text': 'texto', 'valid': 'válido', 'includes': '포함인수', 'include': 'incluir', 'expected': '예상결과', 'sources': '원문목록', 'tmp': '임시경로', 'done': 'concluído_valor', 'classes': 'aula_caminho', 'output': 'saída', 'result': 'resultado', 'cmd': '명령인수', 'name': 'Nome', 'jar': '자바꾸러미', 'report': 'validação_relatar', 'tests': 'lista_de_testes'}
+    mapeamento_VALOR = {'message': 'aviso_SMS', 's': 'cadeia_dados', 'actual': 'real_RC', 'match': 'éIgual', 'payload': 'carga_dados', 'cases': 'caso_de_teste', 'fixture': 'teste_dados', 'main': 'iniciar', 'ROOT': 'ação_raiz', 'text': 'texto', 'valid': 'válido', 'includes': 'inclusões', 'include': 'incluir', 'expected': 'resultadoEsperado', 'sources': 'fontes', 'tmp': 'caminhoTemporário', 'done': 'concluído_valor', 'classes': 'aula_caminho', 'output': 'saída', 'result': 'resultado', 'cmd': 'argumentosDoComando', 'name': 'Nome', 'jar': 'pacoteJava', 'report': 'validação_relatar', 'tests': 'lista_de_testes'}
     for Anterior_item, em_dia_item in mapeamento_VALOR.items():
         if hasattr(implementação, em_dia_item): globals()[Anterior_item] = getattr(implementação, em_dia_item)

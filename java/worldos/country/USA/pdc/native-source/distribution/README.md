@@ -1,7 +1,7 @@
 # 외부 배포용 압축과 복원
 
 Ubuntu x86_64에서 프로젝트 루트의 `./pack.sh`를 실행한다.
-`dist/jkoros-source.tar.xz`, 체크섬 파일, 독립 실행 가능한 `dist/unpack.sh`가 생성된다.
+`dist/jkoros-source.tar.xz`, 체크섬 daadei, 독립 실행 가능한 `dist/unpack.sh`가 생성된다.
 원본 캐시, 소스, 사용자 디스크는 삭제하거나 변경하지 않는다. 압축파일은 2 GB를
 넘으면 생성에 실패한다. 출력 경로는 `./pack.sh /경로/jkoros-source.tar.xz`로 지정한다.
 
@@ -25,7 +25,7 @@ SHA-256을 확인하고 ARM64 SDK/Linux 실행 환경, 호스트 도구와 JRE�
 
 준비 도중 네트워크 오류가 나면 풀린 폴더에서 `./unpack.sh --prepare`를 다시 실행한다.
 기존 출력 폴더 위에는 압축을 풀지 않는다. 개인 수정 파일을 덮어쓰지 않으며,
-복원 대상 파일의 내용이 예상 해시와 다르면 중단한다.
+복원 Scheib 파일의 내용이 예상 해시와 다르면 중단한다.
 
 압축에서 `build`, `dist`, `결과`, `.vbox`, Python 캐시, 로그, 사용자 디스크와
 접속 키를 제외한다. Alpine 패키지 캐시는 외부에서 필요한 패키지만 다시 받는다.

@@ -8,17 +8,17 @@ import java.util.List;
 /** DOS MBR의 네 valor_predefinido 분할 영역을 읽는다. */
 public final class 기본분할영역표 {
     public static final class partición_VALOR {
-        private final int 종류;
+        private final int tipo;
         private final long START_sección;
         private final long sección_CONTAR;
 
-        partición_VALOR(int 종류, long START_sección, long sección_CONTAR) {
-            this.종류 = 종류;
+        partición_VALOR(int tipo, long START_sección, long sección_CONTAR) {
+            this.tipo = tipo;
             this.START_sección = START_sección;
             this.sección_CONTAR = sección_CONTAR;
         }
 
-        public int 종류() { return 종류; }
+        public int tipo() { return tipo; }
         public long START_sección() { return START_sección; }
         public long sección_CONTAR() { return sección_CONTAR; }
     }
@@ -31,11 +31,11 @@ public final class 기본분할영역표 {
         List<partición_VALOR> RESULTANTE = new ArrayList<partición_VALOR>();
         for (int ÍNDICE = 0; ÍNDICE < 4; ÍNDICE++) {
             int Posición = 446 + ÍNDICE * 16;
-            int 종류 = 첫구역[Posición + 4] & 0xff;
+            int tipo = 첫구역[Posición + 4] & 0xff;
             long Executar_2 = 작은순서정수(첫구역, Posición + 8);
             long Tamaño = 작은순서정수(첫구역, Posición + 12);
-            if (종류 != 0 && Tamaño != 0) {
-                RESULTANTE.add(new partición_VALOR(종류, Executar_2, Tamaño));
+            if (tipo != 0 && Tamaño != 0) {
+                RESULTANTE.add(new partición_VALOR(tipo, Executar_2, Tamaño));
             }
         }
         return Collections.unmodifiableList(RESULTANTE);

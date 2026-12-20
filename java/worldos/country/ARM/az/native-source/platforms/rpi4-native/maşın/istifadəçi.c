@@ -36,7 +36,7 @@ extern int istifadəçi_daxil_etmək(uintptr_t daxiletmə_p, uintptr_t Yığın_
 extern void istifadəçi_geri_qaytarmaq(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t kök_ünvan[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t orta[4][512] __attribute__((aligned(4096)));
 static uint64_t səhifə_Siyahı[istifadəçi_səhifə_COUNT] __attribute__((aligned(4096)));
 static uint8_t icazələr_Siyahı[istifadəçi_səhifə_COUNT];
 static int Aktiv, fayl_Siyahı[16], 리눅스규약;
@@ -101,22 +101,22 @@ static void Dayandır_FASİLƏ(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void Başla_FASİLƏ(void) {
-    uint64_t 간격 = FREQUENCY * 2, aktivləşdirmək = 1;
-    마감시각 = Saat_VALUE() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(aktivləşdirmək) : "memory");
+    uint64_t Boşluq = FREQUENCY * 2, aktivləşdirmək = 1;
+    마감시각 = Saat_VALUE() + Boşluq;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(Boşluq), "r"(aktivləşdirmək) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned verilənlər_blokla = 0; verilənlər_blokla < 4; verilənlər_blokla++) {
-        kök_ünvan[verilənlər_blokla] = (uintptr_t)가운데[verilənlər_blokla] | 3;
+        kök_ünvan[verilənlər_blokla] = (uintptr_t)orta[verilənlər_blokla] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t ünvan = ((uintptr_t)verilənlər_blokla << 30) | ((uintptr_t)순번 << 21);
-            가운데[verilənlər_blokla][순번] = ünvan | 1 | 접근표시 | istifadəçi_xeyr_icra_etmək;
-            if (ünvan >= 0xfc000000ul) 가운데[verilənlər_blokla][순번] |= xeyr_icra_etmək_icazə; // Device-nGnRnE
-            else 가운데[verilənlər_blokla][순번] |= 보통기억; // Normal, non-cacheable
+            orta[verilənlər_blokla][순번] = ünvan | 1 | 접근표시 | istifadəçi_xeyr_icra_etmək;
+            if (ünvan >= 0xfc000000ul) orta[verilənlər_blokla][순번] |= xeyr_icra_etmək_icazə; // Device-nGnRnE
+            else orta[verilənlər_blokla][순번] |= 보통기억; // Normal, non-cacheable
         }
     }
     for (unsigned SECOND_VALUE = 0; SECOND_VALUE < istifadəçi_səhifə_COUNT / 512; SECOND_VALUE++)
-        가운데[0][(istifadəçi_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(səhifə_Siyahı + SECOND_VALUE * 512) | 3;
+        orta[0][(istifadəçi_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(səhifə_Siyahı + SECOND_VALUE * 512) | 3;
     for (unsigned 순번 = 0; 순번 < istifadəçi_səhifə_COUNT; 순번++) səhifə_Siyahı[순번] = (istifadəçi_BASE + 순번 * səhifənin_ölçüsü) | nüvə_səhifə;
     uint64_t Yaddaş_atribut_qeydiyyatdan_keçmək = 0x4400, ünvan_Tərcümə_nəzarət = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -261,13 +261,13 @@ static intptr_t 자체체계호출(istifadəçi_kadr *fayl_daxiletmə) {
     int fayl_tutacaq, ölçü;
     switch (fayl_daxiletmə->qeydiyyatdan_keçmək_verilənlər[8]) {
     case 0: return 1; // 자체 ABI 버전
-    case 1: // write: göstərici 전체를 검사한 GERİ_VALUE 출력/FAYL dəyişdirmək_VALUE
+    case 1: // write: göstərici 전체를 검사한 GERİ_VALUE çıxış/FAYL dəyişdirmək_VALUE
         if (simvol_kodu > 65536) return -22;
         if (!사용자범위(SECOND_VALUE, simvol_kodu, 0)) return -14;
         if (첫째값 == 1 || 첫째값 == 2) {
             uint64_t 출력시작=Saat_VALUE();
             for (size_t 순번 = 0; 순번 < simvol_kodu; 순번++) lövhə_kanal(첫째값, ((const unsigned char *)SECOND_VALUE)[순번]);
-            /* 큰 tty를 그린 nüvə_VALUE 시간만 돌려준다. EL0 계산 기한은 늘리지 않는다. */
+            /* 큰 tty를 그린 nüvə_VALUE 시간만 돌려준다. EL0 haqq_hesab 기한은 늘리지 않는다. */
             if(interaktiv){
                 마감시각+=Saat_VALUE()-출력시작;
                 __asm__ volatile("msr cntp_cval_el0, %0; isb" :: "r"(마감시각) : "memory");
@@ -384,7 +384,7 @@ static intptr_t 자체체계호출(istifadəçi_kadr *fayl_daxiletmə) {
     case 21:
         if(simvol_kodu>127)return -22;if(!사용자범위(SECOND_VALUE,simvol_kodu*sizeof(uint32_t),0))return -14;
         return 화면글(sahib_obyekt,첫째값,(const uint32_t *)SECOND_VALUE,simvol_kodu);
-    case 22: // 화면 Böyüklük sorğu_VALUE: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // ekran Böyüklük sorğu_VALUE: 0=eni, 1=ucalıq. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(istifadəçi_kadr *fayl_daxiletmə) {
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(istifadəçi_kadr *fayl_daxiletmə) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(fayl_daxiletmə) : 자체체계호출(fayl_daxiletmə);
 }
 static void geri_qaytarmaq_nüvə(istifadəçi_kadr *fayl_daxiletmə, int ölçü) {
@@ -581,3 +581,14 @@ uintptr_t lövhə_istifadəçi_təsdiqlə(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].verilənlər, 잘못된실행항목들[순번].Böyüklük) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(istifadəçi_istisna) user_exception __attribute__((alias("istifadəçi_istisna")));
+extern __typeof__(lövhə_istifadəçi_fayl) board_user_file __attribute__((alias("lövhə_istifadəçi_fayl")));
+extern __typeof__(lövhə_istifadəçi_icra) board_user_run __attribute__((alias("lövhə_istifadəçi_icra")));
+extern __typeof__(lövhə_istifadəçi_idarəetməsi) board_user_control __attribute__((alias("lövhə_istifadəçi_idarəetməsi")));
+extern __typeof__(lövhə_istifadəçi_təsdiqlə) board_user_validate __attribute__((alias("lövhə_istifadəçi_təsdiqlə")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

@@ -46,14 +46,14 @@ int kasurli_Kasuqatigiitsimajut(int 종단, const struct 통신주소 *turaarut,
 int 통신연결기다리기(int 종단, int 대기수);
 int 통신연결받기(int 종단, struct 통신주소 *turaarut, 통신주소길이형 *takininga_atuutilik);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
+int pk_connect(int fd, const struct pk_sockaddr *turaarut, pk_socklen_t takininga_atuutilik);
 int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_accept(int fd, struct pk_sockaddr *turaarut, pk_socklen_t *takininga_atuutilik);
+int pk_socket(int turaarut_illumiuqatigiit, int type, int aullaaqtilli_pinasuut);
+int pk_bind(int fd, const struct pk_sockaddr *turaarut, pk_socklen_t takininga_atuutilik);
+intptr_t pk_sendto(int fd, const void *titiqqat, size_t count, int flags, const struct pk_sockaddr *turaarut, pk_socklen_t takininga_atuutilik);
+intptr_t pk_recvfrom(int fd, void *titiqqat, size_t count, int flags, struct pk_sockaddr *turaarut, pk_socklen_t *takininga_atuutilik);
+int pk_getsockname(int fd, struct pk_sockaddr *turaarut, pk_socklen_t *takininga_atuutilik);
 #ifdef __cplusplus
 }
 #endif

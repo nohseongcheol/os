@@ -52,16 +52,16 @@ public final class Penjadwal {
     }
 
     public int 자식기다리기(Proses_VALUE induk_VALUE, int turunan_pengidentifikasi, boolean 기다리지않음) {
-        for (Proses_VALUE 후보 : Daftar_Proses.values()) {
-            if (후보.induk_pengidentifikasi() != induk_VALUE.pengidentifikasi_VALUE()) {
+        for (Proses_VALUE aspiran : Daftar_Proses.values()) {
+            if (aspiran.induk_pengidentifikasi() != induk_VALUE.pengidentifikasi_VALUE()) {
                 continue;
             }
-            if (turunan_pengidentifikasi > 0 && 후보.pengidentifikasi_VALUE() != turunan_pengidentifikasi) {
+            if (turunan_pengidentifikasi > 0 && aspiran.pengidentifikasi_VALUE() != turunan_pengidentifikasi) {
                 continue;
             }
-            if (후보.Status_VALUE() == Proses_Status.Keluar_apl) {
-                int hasil = (후보.Keluar_CODE() & 0xff) << 8;
-                Daftar_Proses.remove(Integer.valueOf(후보.pengidentifikasi_VALUE()));
+            if (aspiran.Status_VALUE() == Proses_Status.Keluar_apl) {
+                int hasil = (aspiran.Keluar_CODE() & 0xff) << 8;
+                Daftar_Proses.remove(Integer.valueOf(aspiran.pengidentifikasi_VALUE()));
                 return hasil;
             }
             return 기다리지않음 ? 0 : -11;

@@ -8,7 +8,7 @@ with tempfile.TemporaryDirectory(prefix='jkoros-packet-test-') as 임시:
     डाइरेक्टरी_मान = Path(임시)
     경계 = डाइरेक्टरी_मान / '시험장치.java'
     경계.write_text('''
-class मोबाइल_मान { static int 시각; static int 밀리초() { return 시각++; } static void 잠시양보() {} }
+class मोबाइल_मान { static int 시각; static int मिली_सेकेन्ड() { return 시각++; } static void 잠시양보() {} }
 class पाठ_टर्मिनल { static void लेख्नुहोस्(String मान) {} static void 수쓰기(int मान) {} }
 class सञ्जाल_चालक {
     static int 입출력기준주소 = 1, 송신수, 수신수;

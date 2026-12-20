@@ -13,7 +13,7 @@ import time
 from 사용자통신시험 import 가상기계, 위치
 
 
-def 편집(기계, Linnya, 내용, 저장=True):
+def Kyusa(기계, Linnya, 내용, Seevinga=True):
     Tandika = len(기계.기록)
     기계.직렬.sendall(('edit ' + Linnya + '\n').encode())
     기계.기다림('...> ', Tandika)
@@ -23,9 +23,9 @@ def 편집(기계, Linnya, 내용, 저장=True):
         기계.직렬.sendall((줄 + '\n').encode())
         기계.기다림('...> ', Tandika)
     Tandika = len(기계.기록)
-    기계.직렬.sendall(b'.save\n' if 저장 else b'.cancel\n')
+    기계.직렬.sendall(b'.save\n' if Seevinga else b'.cancel\n')
     KIGENDERWA = 기계.기다림('jkoros> ', Tandika)
-    assert ('Saved:' if 저장 else 'Cancelled; original preserved') in KIGENDERWA, KIGENDERWA
+    assert ('Saved:' if Seevinga else 'Cancelled; original preserved') in KIGENDERWA, KIGENDERWA
 
 
 def 파일주소():
@@ -94,7 +94,7 @@ def 실행시험(종류):
   System.out.println(extra);
  }
 }'''
-        편집(기계, 'Calc.java', 내용)
+        Kyusa(기계, 'Calc.java', 내용)
         기계.Mulimu('javac Calc.java', ['Compiled: Calc.class', 'Exit: 0'])
         기대 = ['720', '21', '0', 'true', 'false', 'true', '-2147483648', 'guest', '5', '2',
                 'sum=21', '12xfalse', 'logic=true', 'b', 'letter=b', '20']
@@ -109,8 +109,8 @@ def 실행시험(종류):
             assert 실제.splitlines() == 기대, 실제
             KIGENDERWA['class_sha256'] = hashlib.sha256(자료).hexdigest()
             KIGENDERWA['openjdk_output'] = 실제
-        # 실패한 편집/컴파일은 기존 class를 보존한다.
-        편집(기계, 'Calc.java', 'not Java at all', 저장=False)
+        # 실패한 Kyusa/컴파일은 기존 class를 보존한다.
+        Kyusa(기계, 'Calc.java', 'not Java at all', Seevinga=False)
         기계.Mulimu('javac Calc.java', ['Compiled:', 'Exit: 0'])
         for 잘못 in [
             'public class Calc { public static void main(String[] args) { int x = ; } }',
@@ -123,7 +123,7 @@ def 실행시험(종류):
             'public class Calc { public static void main(String[] args) { if (true) int x = 3; } }',
             'public class Calc { public static void main(String[] args) { int x = 010; } }',
         ]:
-            편집(기계, 'Calc.java', 잘못)
+            Kyusa(기계, 'Calc.java', 잘못)
             기계.Mulimu('javac Calc.java', ['javac error:', 'Exit: 1'])
             기계.Mulimu('java Calc 6 guest', ['\r\n720\r\n', 'Exit: 0'])
         # 반복 실행은 사용자 힙/프레임을 매번 초기화한다.
@@ -131,17 +131,17 @@ def 실행시험(종류):
             기계.Mulimu('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         기계.Mulimu('java Calc nope guest', ['NumberFormatException', 'Exit: 1'])
         기계.Mulimu('java Calc 6', ['ArrayIndexOutOfBoundsException', 'Exit: 1'])
-        편집(기계, 'Calc.java', '''public class Calc {
+        Kyusa(기계, 'Calc.java', '''public class Calc {
  public static void main(String[] args) { while (true) { } }
 }''')
         기계.Mulimu('javac Calc.java', ['Compiled:', 'Exit: 0'])
         기계.Mulimu('java Calc', ['instruction limit', 'Exit: 1'])
         기계.Mulimu('run hello after-java', ['USER MODE ring 3', 'after-java', 'Exit: 0'])
-        편집(기계, 'Bad.class', 'garbage')
+        Kyusa(기계, 'Bad.class', 'garbage')
         기계.Mulimu('java Bad', ['JVM error:', 'Exit: 1'])
         기계.Mulimu('rm Bad.class', ['Removed'])
         기계.Mulimu('java Bad', ['cannot read class: -2'])
-        # 편집 입력의 넘친 부분을 잘라서 저장하지 않는다.
+        # Kyusa 입력의 넘친 부분을 잘라서 저장하지 않는다.
         Tandika = len(기계.기록)
         기계.직렬.sendall(b'edit Hello.java\n')
         기계.기다림('...> ', Tandika)
@@ -150,9 +150,9 @@ def 실행시험(종류):
         기계.기다림('...> ', Tandika)
         기계.Mulimu('.save', ['Too much input; original preserved'])
         기계.Mulimu('javac Hello.java', ['Compiled:', 'Exit: 0'])
-        편집(기계, 'Full.java', 'public class Full { public static void main(String[] args) {} }')
+        Kyusa(기계, 'Full.java', 'public class Full { public static void main(String[] args) {} }')
         for 수 in range(3):
-            편집(기계, 'f' + str(수), 'occupied')
+            Kyusa(기계, 'f' + str(수), 'occupied')
         기계.Mulimu('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
         기계.Mulimu('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in 기계.기록.decode('utf-8', 'replace')
@@ -236,7 +236,7 @@ def 적재시험():
             경로 = 폴더 / (Linnya + '.class'); 경로.write_bytes(자료)
             항목.append(Linnya + '.class=' + str(경로))
         묶음 = 폴더 / 'build/java-files.bin'
-        subprocess.run([sys.executable, str(위치 / '도구/자바파일묶기.py'), '-o', str(묶음)] + 항목, check=True)
+        subprocess.run([sys.executable, str(위치 / 'Ebikozesebwa/자바파일묶기.py'), '-o', str(묶음)] + 항목, check=True)
         subprocess.run(['as', '--32', '-o', str(폴더 / 'user.o'), str(위치 / '부팅/사용자.s')], cwd=str(폴더), check=True)
         커널 = 폴더 / 'kernel.elf'
         subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/배치.ld'), '-o', str(커널),

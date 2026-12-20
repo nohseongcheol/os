@@ -8,75 +8,75 @@ import java.util.*;
 /** 독립 국가판의 의존성 검사·복원·گڏ_ڪريو_سسٽم·실행을 맡는 مهمان Java اوزار. */
 public final class 국가실행기 {
     static final class 자료해석기 {
-        final String ماخذ; int 위치;
+        final String ماخذ; int بيهڪ;
         자료해석기(String متن) { ماخذ = متن; }
-        void 빈칸() { while (위치 < ماخذ.length() && Character.isWhitespace(ماخذ.charAt(위치))) 위치++; }
+        void 빈칸() { while (بيهڪ < ماخذ.length() && Character.isWhitespace(ماخذ.charAt(بيهڪ))) بيهڪ++; }
         Object 읽기() {
-            빈칸(); char ڪريڪٽر_قدر = ماخذ.charAt(위치++);
+            빈칸(); char ڪريڪٽر_قدر = ماخذ.charAt(بيهڪ++);
             if (ڪريڪٽر_قدر == '{') {
-                Map<String,Object> 결과 = new LinkedHashMap<>(); 빈칸();
-                if (ماخذ.charAt(위치) == '}') { 위치++; return 결과; }
+                Map<String,Object> نتيجو = new LinkedHashMap<>(); 빈칸();
+                if (ماخذ.charAt(بيهڪ) == '}') { بيهڪ++; return نتيجو; }
                 while (true) {
-                    String نالو = (String)읽기(); 빈칸(); if (ماخذ.charAt(위치++) != ':') throw new IllegalArgumentException("ڪوائف حد_مقرر_ڪرڻ_وارو_قدر نقص");
-                    결과.put(نالو, 읽기()); 빈칸(); char حد_مقرر_ڪرڻ_وارو_قدر = ماخذ.charAt(위치++);
-                    if (حد_مقرر_ڪرڻ_وارو_قدر == '}') return 결과; if (حد_مقرر_ڪرڻ_وارو_قدر != ',') throw new IllegalArgumentException("ڪوائف حد_مقرر_ڪرڻ_وارو_قدر نقص");
+                    String نالو = (String)읽기(); 빈칸(); if (ماخذ.charAt(بيهڪ++) != ':') throw new IllegalArgumentException("ڪوائف حد_مقرر_ڪرڻ_وارو_قدر نقص");
+                    نتيجو.put(نالو, 읽기()); 빈칸(); char حد_مقرر_ڪرڻ_وارو_قدر = ماخذ.charAt(بيهڪ++);
+                    if (حد_مقرر_ڪرڻ_وارو_قدر == '}') return نتيجو; if (حد_مقرر_ڪرڻ_وارو_قدر != ',') throw new IllegalArgumentException("ڪوائف حد_مقرر_ڪرڻ_وارو_قدر نقص");
                 }
             }
             if (ڪريڪٽر_قدر == '[') {
-                List<Object> 결과 = new ArrayList<>(); 빈칸();
-                if (ماخذ.charAt(위치) == ']') { 위치++; return 결과; }
+                List<Object> نتيجو = new ArrayList<>(); 빈칸();
+                if (ماخذ.charAt(بيهڪ) == ']') { بيهڪ++; return نتيجو; }
                 while (true) {
-                    결과.add(읽기()); 빈칸(); char حد_مقرر_ڪرڻ_وارو_قدر = ماخذ.charAt(위치++);
-                    if (حد_مقرر_ڪرڻ_وارو_قدر == ']') return 결과; if (حد_مقرر_ڪرڻ_وارو_قدر != ',') throw new IllegalArgumentException("ڪوائف حد_مقرر_ڪرڻ_وارو_قدر نقص");
+                    نتيجو.add(읽기()); 빈칸(); char حد_مقرر_ڪرڻ_وارو_قدر = ماخذ.charAt(بيهڪ++);
+                    if (حد_مقرر_ڪرڻ_وارو_قدر == ']') return نتيجو; if (حد_مقرر_ڪرڻ_وارو_قدر != ',') throw new IllegalArgumentException("ڪوائف حد_مقرر_ڪرڻ_وارو_قدر نقص");
                 }
             }
             if (ڪريڪٽر_قدر == '"') {
-                StringBuilder 결과 = new StringBuilder();
+                StringBuilder نتيجو = new StringBuilder();
                 while (true) {
-                    char 다음 = ماخذ.charAt(위치++); if (다음 == '"') return 결과.toString();
-                    if (다음 == '\\') {
-                        다음 = ماخذ.charAt(위치++);
-                        if (다음 == 'u') { 결과.append((char)Integer.parseInt(ماخذ.substring(위치, 위치 + 4),16)); 위치 += 4; continue; }
-                        if (다음 == 'n') 다음 = '\n'; else if (다음 == 'r') 다음 = '\r'; else if (다음 == 't') 다음 = '\t';
-                        else if (다음 == 'b') 다음 = '\b'; else if (다음 == 'f') 다음 = '\f';
-                        else if (다음 != '"' && 다음 != '\\' && 다음 != '/') throw new IllegalArgumentException("문자 이스케이프 نقص");
+                    char اڳيان_هلو = ماخذ.charAt(بيهڪ++); if (اڳيان_هلو == '"') return نتيجو.toString();
+                    if (اڳيان_هلو == '\\') {
+                        اڳيان_هلو = ماخذ.charAt(بيهڪ++);
+                        if (اڳيان_هلو == 'u') { نتيجو.append((char)Integer.parseInt(ماخذ.substring(بيهڪ, بيهڪ + 4),16)); بيهڪ += 4; continue; }
+                        if (اڳيان_هلو == 'n') اڳيان_هلو = '\n'; else if (اڳيان_هلو == 'r') اڳيان_هلو = '\r'; else if (اڳيان_هلو == 't') اڳيان_هلو = '\t';
+                        else if (اڳيان_هلو == 'b') اڳيان_هلو = '\b'; else if (اڳيان_هلو == 'f') اڳيان_هلو = '\f';
+                        else if (اڳيان_هلو != '"' && اڳيان_هلو != '\\' && اڳيان_هلو != '/') throw new IllegalArgumentException("문자 이스케이프 نقص");
                     }
-                    결과.append(다음);
+                    نتيجو.append(اڳيان_هلو);
                 }
             }
-            int هلائڻ = 위치 - 1;
-            while (위치 < ماخذ.length() && ",]} \t\r\n".indexOf(ماخذ.charAt(위치)) < 0) 위치++;
-            String قدر = ماخذ.substring(هلائڻ, 위치);
+            int هلائڻ = بيهڪ - 1;
+            while (بيهڪ < ماخذ.length() && ",]} \t\r\n".indexOf(ماخذ.charAt(بيهڪ)) < 0) بيهڪ++;
+            String قدر = ماخذ.substring(هلائڻ, بيهڪ);
             if (قدر.equals("true")) return Boolean.TRUE; if (قدر.equals("false")) return Boolean.FALSE; if (قدر.equals("null")) return null;
             return Double.valueOf(قدر);
         }
     }
     static String هيش_فائل(Path راههه) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] ڪوائف = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(راههه)) { for (int لمبائي_قدر; (لمبائي_قدر = 입력.read(ڪوائف)) >= 0;) 계산.update(ڪوائف,0,لمبائي_قدر); }
+        try (InputStream اِن_پُٽ = Files.newInputStream(راههه)) { for (int لمبائي_قدر; (لمبائي_قدر = اِن_پُٽ.read(ڪوائف)) >= 0;) 계산.update(ڪوائف,0,لمبائي_قدر); }
         return هيش_متن(계산.digest());
     }
     static String هيش_متن(byte[] ڪوائف) {
         StringBuilder متن = new StringBuilder(); for (byte قدر : ڪوائف) متن.append(String.format(Locale.ROOT,"%02x",قدر & 255)); return متن.toString();
     }
     static Path 내부경로(Path 기준, String نالو) {
-        Path 결과 = 기준.resolve(نالو).normalize();
-        if (نالو.isEmpty() || Paths.get(نالو).isAbsolute() || !결과.startsWith(기준) || نالو.indexOf('\\') >= 0)
+        Path نتيجو = 기준.resolve(نالو).normalize();
+        if (نالو.isEmpty() || Paths.get(نالو).isAbsolute() || !نتيجو.startsWith(기준) || نالو.indexOf('\\') >= 0)
             throw new IllegalArgumentException("범위를 벗어난 راههه: " + نالو);
         for (Path 부분 : Paths.get(نالو)) if (부분.toString().equals("..")) throw new IllegalArgumentException("상위 راههه 금지: " + نالو);
-        for (Path 현재 = 결과; 현재 != null && 현재.startsWith(기준); 현재 = 현재.getParent())
+        for (Path 현재 = نتيجو; 현재 != null && 현재.startsWith(기준); 현재 = 현재.getParent())
             if (Files.isSymbolicLink(현재)) throw new IllegalArgumentException("의존성 경로의 링크 금지: " + نالو);
-        return 결과;
+        return نتيجو;
     }
     static String 명령출력(List<String> حڪم) throws Exception {
         Process عمل_قدر = new ProcessBuilder(حڪم).redirectError(ProcessBuilder.Redirect.INHERIT).start();
-        String 결과 = new String(عمل_قدر.getInputStream().readAllBytes(),StandardCharsets.UTF_8);
-        if (عمل_قدر.waitFor() != 0) throw new IOException("حڪم ناڪامي_قدر: " + حڪم.get(0)); return 결과;
+        String نتيجو = new String(عمل_قدر.getInputStream().readAllBytes(),StandardCharsets.UTF_8);
+        if (عمل_قدر.waitFor() != 0) throw new IOException("حڪم ناڪامي_قدر: " + حڪم.get(0)); return نتيجو;
     }
     static void ٻاهر_ڪڍڻ(Path محفوظ_قدر, Path منزل_مقصود_قدر) throws Exception {
         for (String نالو : 명령출력(Arrays.asList("tar","-tzf",محفوظ_قدر.toString())).split("\n")) 내부경로(منزل_مقصود_قدر, نالو);
         for (String لڪير : 명령출력(Arrays.asList("tar","-tvzf",محفوظ_قدر.toString())).split("\n"))
-            if (!لڪير.isEmpty() && لڪير.charAt(0) != '-' && لڪير.charAt(0) != 'd') throw new IOException("외부 링크 또는 특수 파일을 포함한 의존성");
+            if (!لڪير.isEmpty() && لڪير.charAt(0) != '-' && لڪير.charAt(0) != 'd') throw new IOException("외부 링크 또는 خاص 파일을 포함한 의존성");
         Files.createDirectories(منزل_مقصود_قدر);
         int حالت_قدر = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",محفوظ_قدر.toString(),"-C",منزل_مقصود_قدر.toString()).inheritIO().start().waitFor();
         if (حالت_قدر != 0) throw new IOException("의존성 محفوظ_قدر جاري_ڪريو_ذخيرو ناڪامي_قدر");
@@ -90,7 +90,7 @@ public final class 국가실행기 {
     public static void main(String[] 인수) throws Exception {
         if (인수.length < 1) throw new IllegalArgumentException("build, run, desktop, image, check, test-system 중 동작을 지정하세요");
         String عمل = 인수[0];
-        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(عمل)) throw new IllegalArgumentException("알 수 없는 عمل");
+        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(عمل)) throw new IllegalArgumentException("알 عَدَدُ 없는 عمل");
         Path 기준 = Paths.get(System.getProperty("worldos.edition.root")).toAbsolutePath().normalize();
         Map<String,Object> سيٽنگون = (Map<String,Object>)new 자료해석기(Files.readString(기준.resolve("native.json"),StandardCharsets.UTF_8)).읽기();
         Path ماخذ_شجرو = 내부경로(기준,(String)سيٽنگون.get("source")), ڪرنل_قدر = 내부경로(ماخذ_شجرو,(String)سيٽنگون.get("native"));

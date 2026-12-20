@@ -54,9 +54,9 @@ def 빈접속번호():
 def Jalan():
     penghurai_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     penghurai_48ee4b1b.add_argument('--host-only', action='store_true')
-    인수 = penghurai_48ee4b1b.parse_args()
+    Argumen = penghurai_48ee4b1b.parse_args()
     cek_hos()
-    if 인수.host_only:
+    if Argumen.host_only:
         return
     ukuran_laluan = projek_akar/'build/verification/pip'
     ukuran_laluan.mkdir(parents=True, exist_ok=True)
@@ -69,7 +69,7 @@ def Jalan():
     실물기록 = json.loads((Storan_laluan/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Nama, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import tambah\n', '검증꾸러미/계산.py': 'def tambah(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'VALUE=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         data = ujian_roda(Nama, 파일들)
@@ -92,9 +92,9 @@ def Jalan():
             if time.monotonic() > 끝 or Proses.poll() is not None:
                 raise AssertionError('게스트 balas 없음: '+Kandungan_VALUE.decode('utf-8','replace'))
             for pemasukan_VALUE, _ in 선택기.select(.1):
-                조각 = pemasukan_VALUE.fileobj.read(4096)
-                Kandungan_VALUE.extend(조각)
-                대화기록.extend(조각)
+                serpih = pemasukan_VALUE.fileobj.read(4096)
+                Kandungan_VALUE.extend(serpih)
+                대화기록.extend(serpih)
         return Kandungan_VALUE.decode('utf-8', 'replace').replace('\r\n','\n')
     def cangkerang(Perintah, tayang_VALUE=b'jkoros-native> '):
         Proses.stdin.write(Perintah.encode()+b'\n')
@@ -120,7 +120,7 @@ def Jalan():
         laksanakan_perintah('python -m pip list', 'micropython-bisect 3.3.3')
         laksanakan_perintah('pip install micropython-bisect==3.3.3 --port '+str(nombor_port), '이미 설치됨:')
         laksanakan_perintah('pip install jkoros-fixture==1.0 --port '+str(nombor_port), 'pasang_VALUE 완료: jkoros-fixture')
-        laksanakan_perintah('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        laksanakan_perintah('python -c \'from 검증꾸러미 import tambah; print(tambah(20,22))\'', '\n42\n')
         laksanakan_perintah('pip install jkoros-syntax==1.0 --port '+str(nombor_port), 'pakej RALAT:', 1)
         laksanakan_perintah('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 RALAT 보존")\'', '구문 RALAT 보존')
         Upload_Fail('공간시험.py', (projek_akar/'ujian/PYTHON/pakej_ruang_nama_ujian.py').read_bytes())

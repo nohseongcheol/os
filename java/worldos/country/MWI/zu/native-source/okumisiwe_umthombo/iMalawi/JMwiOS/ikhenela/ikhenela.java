@@ -3,7 +3,7 @@ package iMalawi.JMwiOS.ikhenela;
 
 import iMalawi.JMwiOS.기억공간.inkumbulo_imeneja;
 import iMalawi.JMwiOS.기억공간.ikhasi_imeneja;
-import iMalawi.JMwiOS.입력.입력관리자;
+import iMalawi.JMwiOS.Umfakela.입력관리자;
 import iMalawi.JMwiOS.작업.Inqubo_inani;
 import iMalawi.JMwiOS.작업.배정기;
 import iMalawi.JMwiOS.체계호출.체계호출;

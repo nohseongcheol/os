@@ -24,12 +24,12 @@ def 묶기(항목들):
         파일들.append((Izina.encode('ascii'), amakurushingiro))
     if len(이름들) > 8:
         raise ValueError('RAM file limit: 8 files including the default Hello.java')
-    결과 = bytearray(struct.pack('<4sI', b'JKJF', len(파일들)))
-    결과.extend(bytes(72 * len(파일들)))
+    Igisubizo = bytearray(struct.pack('<4sI', b'JKJF', len(파일들)))
+    Igisubizo.extend(bytes(72 * len(파일들)))
     for 수, (Izina, amakurushingiro) in enumerate(파일들):
-        struct.pack_into('<64sII', 결과, 8 + 수 * 72, Izina, len(결과), len(amakurushingiro))
-        결과.extend(amakurushingiro)
-    return bytes(결과)
+        struct.pack_into('<64sII', Igisubizo, 8 + 수 * 72, Izina, len(Igisubizo), len(amakurushingiro))
+        Igisubizo.extend(amakurushingiro)
+    return bytes(Igisubizo)
 
 
 if __name__ == '__main__':

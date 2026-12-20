@@ -4,6 +4,6 @@ package Cymraeg.자체;
 /** 한국어로 선언·던지기·잡기를 할 수 있는 aros_TIMEOUT_eithriad. */
 public class aros_TIMEOUT_eithriad extends I_O_eithriad {
     public aros_TIMEOUT_eithriad() { super(); }
-    public aros_TIMEOUT_eithriad(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public aros_TIMEOUT_eithriad(String Disgrifiad) { super(Disgrifiad); }
+    public String Disgrifiad() { return getMessage(); }
 }

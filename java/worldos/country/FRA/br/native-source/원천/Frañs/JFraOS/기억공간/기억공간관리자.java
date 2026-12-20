@@ -50,12 +50,12 @@ public final class 기억공간관리자 {
         throw new OutOfMemoryError("물리 기억공간이 부족합니다.");
     }
 
-    public synchronized void 해제(int 주소) {
-        Integer 크기객체 = 사용영역.remove(Integer.valueOf(주소));
+    public synchronized void 해제(int Chomlec_h) {
+        Integer 크기객체 = 사용영역.remove(Integer.valueOf(Chomlec_h));
         if (크기객체 == null) {
             throw new IllegalArgumentException("할당되지 않은 주소입니다.");
         }
-        int Seveniñ_2 = 주소;
+        int Seveniñ_2 = Chomlec_h;
         int Ment = 크기객체.intValue();
         Map.Entry<Integer, Integer> 앞 = 빈영역.lowerEntry(Integer.valueOf(Seveniñ_2));
         if (앞 != null && 앞.getKey().intValue() + 앞.getValue().intValue() == Seveniñ_2) {
@@ -71,14 +71,14 @@ public final class 기억공간관리자 {
         빈영역.put(Integer.valueOf(Seveniñ_2), Integer.valueOf(Ment));
     }
 
-    public synchronized byte 바이트읽기(int 주소) {
-        범위확인(주소, 1);
-        return 기억공간[주소];
+    public synchronized byte 바이트읽기(int Chomlec_h) {
+        범위확인(Chomlec_h, 1);
+        return 기억공간[Chomlec_h];
     }
 
-    public synchronized void 바이트쓰기(int 주소, byte 값) {
-        범위확인(주소, 1);
-        기억공간[주소] = 값;
+    public synchronized void 바이트쓰기(int Chomlec_h, byte Talvoud) {
+        범위확인(Chomlec_h, 1);
+        기억공간[Chomlec_h] = Talvoud;
     }
 
     public synchronized int 전체크기() {
@@ -93,8 +93,8 @@ public final class 기억공간관리자 {
         return 합계;
     }
 
-    private void 범위확인(int 주소, int Ment) {
-        if (주소 < 0 || Ment < 0 || 주소 > 기억공간.length - Ment) {
+    private void 범위확인(int Chomlec_h, int Ment) {
+        if (Chomlec_h < 0 || Ment < 0 || Chomlec_h > 기억공간.length - Ment) {
             throw new IndexOutOfBoundsException("기억공간 범위를 벗어났습니다.");
         }
     }

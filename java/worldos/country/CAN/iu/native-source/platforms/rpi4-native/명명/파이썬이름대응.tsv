@@ -3467,7 +3467,7 @@ ini	titikutaak	이전이름	한국어이름
 도구/예제시험.py	15	EchoServers	되돌림서버
 도구/예제시험.py	16	run	실행
 도구/예제시험.py	16	ROOT	기준
-도구/예제시험.py	19	test_language	test_언어
+도구/예제시험.py	19	test_language	test_ᐅᖃᐅᓰᑦ
 도구/예제시험.py	19	language	pilirijjutinut_uqausiq
 도구/예제시험.py	19	echo	되돌림서버항목
 도구/예제시험.py	19	out	결과자료
@@ -3813,7 +3813,7 @@ ini	titikutaak	이전이름	한국어이름
 도구/예제시험.py	158	EchoServers	되돌림서버
 도구/예제시험.py	158	echo	되돌림서버항목
 도구/예제시험.py	159	language	pilirijjutinut_uqausiq
-도구/예제시험.py	160	test_language	test_언어
+도구/예제시험.py	160	test_language	test_ᐅᖃᐅᓰᑦ
 도구/예제시험.py	160	language	pilirijjutinut_uqausiq
 도구/예제시험.py	160	echo	되돌림서버항목
 도구/예제시험.py	160	out	결과자료
@@ -4276,7 +4276,7 @@ ini	titikutaak	이전이름	한국어이름
 도구/한글입력시험.py	21	self	자신
 도구/한글입력시험.py	21	press	글쇠누르기
 도구/한글입력시험.py	21	key	누름값
-도구/한글입력시험.py	23	test_words	test_낱말
+도구/한글입력시험.py	23	test_words	test_ᐅᖃᐅᓯᖅ
 도구/한글입력시험.py	23	self	자신
 도구/한글입력시험.py	24	keys	누름열
 도구/한글입력시험.py	24	expected	예상결과

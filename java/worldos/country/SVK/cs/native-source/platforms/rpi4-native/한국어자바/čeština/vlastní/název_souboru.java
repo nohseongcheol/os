@@ -10,7 +10,7 @@ public final class název_souboru {
         FileInputStream tok_HODNOTA = new FileInputStream(Název);
         try {
             byte[] 임시 = new byte[16384]; int číslo = 0, HODNOTA;
-            while ((HODNOTA = tok_HODNOTA.read()) != -1) { if (číslo == 임시.length) throw new vstup_a_výstup_výjimka("název_souboru Velikost 제한"); 임시[číslo++] = (byte)HODNOTA; }
+            while ((HODNOTA = tok_HODNOTA.read()) != -1) { if (číslo == 임시.length) throw new vstup_a_výstup_výjimka("název_souboru Velikost Limit"); 임시[číslo++] = (byte)HODNOTA; }
             byte[] VÝSLEDEK = new byte[číslo]; System.arraycopy(임시, 0, VÝSLEDEK, 0, číslo); return VÝSLEDEK;
         } finally { tok_HODNOTA.close(); }
         } catch (java.io.IOException chyba) { throw CONVERT_výjimka.vstup_a_výstup(chyba); }

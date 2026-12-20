@@ -7,8 +7,8 @@ public final class tugas_status_segmen {
     private int 영번쌓임주소;
     private int 입출력허용표위치 = 104;
 
-    public void 특권쌓임공간설정(int 조각, int e_mel) {
-        영번쌓임조각 = 조각;
+    public void 특권쌓임공간설정(int serpih, int e_mel) {
+        영번쌓임조각 = serpih;
         영번쌓임주소 = e_mel;
     }
 

@@ -11,3 +11,5 @@ int gumagamit_Start(int 전달값) {
 }
 void *memset(void *data_posisyon, int VALUE, size_t pagpasok_COUNT) { unsigned char *patutunguhan_data = data_posisyon; while (pagpasok_COUNT--) *patutunguhan_data++ = VALUE; return data_posisyon; }
 void *memcpy(void *patutunguhan_data, const void *string_data, size_t pagpasok_COUNT) { unsigned char *첫째값 = patutunguhan_data; const unsigned char *SECOND_VALUE = string_data; while (pagpasok_COUNT--) *첫째값++ = *SECOND_VALUE++; return patutunguhan_data; }
+
+extern __typeof__(gumagamit_Start) user_start __attribute__((alias("gumagamit_Start")));

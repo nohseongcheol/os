@@ -11,8 +11,8 @@ static const char *경로인수(mp_obj_t 값) {
     for (size_t 순번 = 0; 순번 < 개수; 순번++) if (!경로[순번]) mp_raise_OSError(MP_EINVAL);
     return 경로;
 }
-static mp_obj_t 파일읽기(mp_obj_t 이름) {
-    intptr_t 파일기술자 = 결과검사(사용자호출(3, (uintptr_t)경로인수(이름), 0, 0, 0, 0, 0));
+static mp_obj_t 파일읽기(mp_obj_t lina) {
+    intptr_t 파일기술자 = 결과검사(사용자호출(3, (uintptr_t)경로인수(lina), 0, 0, 0, 0, 0));
     // Allocate before opening would need a maximum-sized buffer. Protect fd across allocation failure.
     nlr_buf_t 비지역복귀;
     if (nlr_push(&비지역복귀) == 0) {
@@ -35,8 +35,8 @@ static mp_obj_t 표준입력읽기(mp_obj_t 한도) {
     자료.len=개수; return mp_obj_new_bytes_from_vstr(&자료);
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(표준입력읽기객체, 표준입력읽기);
-static mp_obj_t 파일쓰기(mp_obj_t 이름, mp_obj_t 내용) {
-    const char *경로 = 경로인수(이름);
+static mp_obj_t 파일쓰기(mp_obj_t lina, mp_obj_t 내용) {
+    const char *경로 = 경로인수(lina);
     mp_buffer_info_t 자료; mp_get_buffer_raise(내용, &자료, MP_BUFFER_READ);
     if (자료.len > 16384) mp_raise_OSError(MP_EFBIG);
     intptr_t 파일기술자 = 결과검사(사용자호출(3, (uintptr_t)경로, 577, 0, 0, 0, 0));
@@ -44,7 +44,7 @@ static mp_obj_t 파일쓰기(mp_obj_t 이름, mp_obj_t 내용) {
     사용자호출(4, 파일기술자, 0, 0, 0, 0, 0); return mp_obj_new_int(결과검사(항목수));
 }
 static MP_DEFINE_CONST_FUN_OBJ_2(파일쓰기객체, 파일쓰기);
-static mp_obj_t 파일지우기(mp_obj_t 이름) { 결과검사(사용자호출(11, (uintptr_t)경로인수(이름), 0, 0, 0, 0, 0)); return mp_const_none; }
+static mp_obj_t 파일지우기(mp_obj_t lina) { 결과검사(사용자호출(11, (uintptr_t)경로인수(lina), 0, 0, 0, 0, 0)); return mp_const_none; }
 static MP_DEFINE_CONST_FUN_OBJ_1(파일지우기객체, 파일지우기);
 static mp_obj_t 사각형그리기(size_t 개수, const mp_obj_t *인수배열) {
     (void)개수; unsigned 첫째값[5]; for (unsigned 순번 = 0; 순번 < 5; 순번++) 첫째값[순번] = mp_obj_get_int(인수배열[순번]);
@@ -77,18 +77,18 @@ static mp_obj_t 전문전송(mp_obj_t 파일기술자, mp_obj_t 접속번호, mp
 }
 static MP_DEFINE_CONST_FUN_OBJ_3(전문전송객체, 전문전송);
 static uint32_t 인터넷주소읽기(mp_obj_t 값) {
-    size_t 길이; const char *글=mp_obj_str_get_data(값,&길이);
+    size_t ukulu; const char *글=mp_obj_str_get_data(값,&ukulu);
     unsigned 현재위치=0; uint32_t 주소=0;
     for(unsigned 부분=0;부분<4;부분++) {
         unsigned 값=0,숫자수=0;
-        while(현재위치<길이&&글[현재위치]>='0'&&글[현재위치]<='9') {
+        while(현재위치<ukulu&&글[현재위치]>='0'&&글[현재위치]<='9') {
             값=값*10+글[현재위치++]-'0'; if(++숫자수>3||값>255)mp_raise_OSError(MP_EINVAL);
         }
         if(!숫자수)mp_raise_OSError(MP_EINVAL);
         주소=주소<<8|값;
-        if(부분<3&&(현재위치>=길이||글[현재위치++]!='.'))mp_raise_OSError(MP_EINVAL);
+        if(부분<3&&(현재위치>=ukulu||글[현재위치++]!='.'))mp_raise_OSError(MP_EINVAL);
     }
-    if(현재위치!=길이)mp_raise_OSError(MP_EINVAL);
+    if(현재위치!=ukulu)mp_raise_OSError(MP_EINVAL);
     return 주소;
 }
 static mp_obj_t 전문주소전송(size_t 항목수, const mp_obj_t *인수배열) {
@@ -121,9 +121,9 @@ static mp_obj_t 흐름연결(mp_obj_t 종단,mp_obj_t 주소글,mp_obj_t 번호)
 }
 static MP_DEFINE_CONST_FUN_OBJ_3(흐름연결객체,흐름연결);
 static mp_obj_t 흐름읽기(mp_obj_t 종단,mp_obj_t 한도) {
-    int 길이=mp_obj_get_int(한도); if(길이<1||길이>512)mp_raise_OSError(MP_EINVAL);
+    int ukulu=mp_obj_get_int(한도); if(ukulu<1||ukulu>512)mp_raise_OSError(MP_EINVAL);
     unsigned char 자료[512];
-    intptr_t 개수=결과검사(사용자호출(2,mp_obj_get_int(종단),(uintptr_t)자료,길이,0,0,0));
+    intptr_t 개수=결과검사(사용자호출(2,mp_obj_get_int(종단),(uintptr_t)자료,ukulu,0,0,0));
     return mp_obj_new_bytes(자료,개수);
 }
 static MP_DEFINE_CONST_FUN_OBJ_2(흐름읽기객체,흐름읽기);
@@ -136,16 +136,16 @@ static mp_obj_t 잠시기다리기(mp_obj_t 시간) {
     결과검사(사용자호출(17,mp_obj_get_int(시간),0,0,0,0,0)); return mp_const_none;
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(기다림객체,잠시기다리기);
-static mp_obj_t 항목종류(mp_obj_t 이름) {
-    return mp_obj_new_int(결과검사(사용자호출(18,(uintptr_t)경로인수(이름),0,0,0,0,0)));
+static mp_obj_t 항목종류(mp_obj_t lina) {
+    return mp_obj_new_int(결과검사(사용자호출(18,(uintptr_t)경로인수(lina),0,0,0,0,0)));
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(항목종류객체,항목종류);
-static mp_obj_t 폴더만들기(mp_obj_t 이름) {
-    결과검사(사용자호출(18,(uintptr_t)경로인수(이름),1,0,0,0,0)); return mp_const_none;
+static mp_obj_t 폴더만들기(mp_obj_t lina) {
+    결과검사(사용자호출(18,(uintptr_t)경로인수(lina),1,0,0,0,0)); return mp_const_none;
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(폴더만들기객체,폴더만들기);
-static mp_obj_t 폴더지우기(mp_obj_t 이름) {
-    결과검사(사용자호출(18,(uintptr_t)경로인수(이름),2,0,0,0,0)); return mp_const_none;
+static mp_obj_t 폴더지우기(mp_obj_t lina) {
+    결과검사(사용자호출(18,(uintptr_t)경로인수(lina),2,0,0,0,0)); return mp_const_none;
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(폴더지우기객체,폴더지우기);
 static const mp_rom_map_elem_t 모듈이름목록[] = {

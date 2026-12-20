@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""실제 raspi4b 부팅, UART 입력, 재실행, framebuffer 픽셀을 검사한다."""
+"""실제 raspi4b 부팅, UART Okufakwako, 재실행, framebuffer 픽셀을 검사한다."""
 import hashlib
 import json
 from pathlib import Path
@@ -87,9 +87,9 @@ def 시작():
                 실행과정.stdin.write(줄.encode('utf-8') + b'\n'); 실행과정.stdin.flush()
                 표시까지받기(안내문, 변위)
                 return bytes(대화기록[변위:])
-            def 편집(이름, 내용, 취소=False):
-                들어가기('edit ' + 이름, b'edit> ')
-                for 줄 in 내용.splitlines(): 들어가기(줄, b'edit> ')
+            def Hlela(ibizo, Okungaphakathi, 취소=False):
+                들어가기('edit ' + ibizo, b'edit> ')
+                for 줄 in Okungaphakathi.splitlines(): 들어가기(줄, b'edit> ')
                 if 취소:
                     변위 = len(대화기록)
                     실행과정.stdin.write(b'\x03'); 실행과정.stdin.flush()
@@ -97,13 +97,13 @@ def 시작():
                     assert b'EDIT CANCELLED' in 대화기록[변위:]
                 else:
                     assert b'SAVED' in 들어가기('.', b'jkoros-native> ')
-            def 올리기(이름, 자료):
+            def 올리기(ibizo, 자료):
                 assert len(자료) <= 16384
-                들어가기('load ' + 이름, b'hex> ')
+                들어가기('load ' + ibizo, b'hex> ')
                 for 순번 in range(0, len(자료), 64): 들어가기(자료[순번:순번+64].hex(), b'hex> ')
                 assert b'LOADED' in 들어가기('.', b'jkoros-native> ')
-            def 내려받기(이름):
-                응답자료 = 셸('hex ' + 이름, ['HEX BEGIN', 'HEX END'])
+            def Dawunilowuda(ibizo):
+                응답자료 = 셸('hex ' + ibizo, ['HEX BEGIN', 'HEX END'])
                 일치 = re.search(rb'HEX BEGIN (\d+)\r?\n(.*?)HEX END', 응답자료, re.S)
                 자료 = bytes.fromhex(''.join(일치.group(2).decode('ascii').split()))
                 assert len(자료) == int(일치.group(1)); return 자료
@@ -112,20 +112,20 @@ def 시작():
             셸('javac Hello.java', ['Compiled: Hello.class', 'exit 0'])
             셸('java Hello "한글 인수 😀"', ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 인수 😀', 'exit 0'])
             셸('python --version', ['MicroPython 1.24.1', 'exit 0'])
-            셸('python hello.py', ['squares: [0, 1, 4, 9, 16, 25]', '한글 파일', 'exit 0'])
-            셸('cat python.txt', ['한글 파일'])
+            셸('python hello.py', ['squares: [0, 1, 4, 9, 16, 25]', '한글 Ifayili', 'exit 0'])
+            셸('cat python.txt', ['한글 Ifayili'])
             # The guest-produced .class must also pass the independent OpenJDK verifier.
-            자바클래스 = 출력결과 / 'Hello.class'; 자바클래스.write_bytes(내려받기('Hello.class'))
+            자바클래스 = 출력결과 / 'Hello.class'; 자바클래스.write_bytes(Dawunilowuda('Hello.class'))
             예상결과 = subprocess.check_output(['java', '-Xverify:all', '-cp', str(출력결과), 'Hello', '한글 인수 😀']).decode('utf-8')
             assert 예상결과.splitlines() == ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 인수 😀'], 예상결과
-            편집('인사.java', 'public class 인사 { public static void main(String[] args) { int 값 = 7; System.out.println("한글=" + 값); } }')
+            Hlela('인사.java', 'public class 인사 { public static void main(String[] args) { int Ivelu = 7; System.out.println("한글=" + Ivelu); } }')
             셸('javac 인사.java', ['Compiled: 인사.class', 'exit 0'])
             셸('java 인사', ['한글=7', 'exit 0'])
-            (출력결과 / '인사.class').write_bytes(내려받기('인사.class'))
+            (출력결과 / '인사.class').write_bytes(Dawunilowuda('인사.class'))
             assert subprocess.check_output(['java', '-Xverify:all', '-cp', str(출력결과), '인사']).decode().strip() == '한글=7'
-            편집('Hello.java', 'broken', 취소=True)
+            Hlela('Hello.java', 'broken', 취소=True)
             셸('javac Hello.java', ['Compiled:', 'exit 0'])
-            편집('Broken.java', 'public class Broken { public static void main(String[] a) { int x = ; } }')
+            Hlela('Broken.java', 'public class Broken { public static void main(String[] a) { int x = ; } }')
             셸('javac Broken.java', ['javac error:', 'exit 1'])
             올리기('Broken.java', b'public class Broken { /*\xc0\xaf*/ }')
             셸('javac Broken.java', ['invalid UTF-8', 'exit 1'])
@@ -136,7 +136,7 @@ def 시작():
             올리기('Imported.class', (출력결과 / 'Imported.class').read_bytes())
             셸('java Imported', ['HOST CLASS 한글 😀', '81', 'exit 0'])
             셸('rm Imported.class', [])
-            편집('Loop.java', 'public class Loop { public static void main(String[] a) { while (true) {} } }')
+            Hlela('Loop.java', 'public class Loop { public static void main(String[] a) { while (true) {} } }')
             셸('javac Loop.java', ['Compiled:', 'exit 0'])
             응답자료 = 셸('java Loop', ['exit '])
             assert b'instruction limit' in 응답자료 or b'exit -1004' in 응답자료
@@ -170,21 +170,21 @@ jkoros.udp_close(a)
 jkoros.udp_close(b)
 print('PY GC UNICODE MPZ CLASS UDP OK')
 """
-            편집('checks.py', 파이썬검사)
+            Hlela('checks.py', 파이썬검사)
             셸('python checks.py', ['PY EXCEPTION OK', 'PY GC UNICODE MPZ CLASS UDP OK', 'exit 0'])
             셸('rm checks.py', [])
-            편집('helper.py', 'value = 321')
+            Hlela('helper.py', 'value = 321')
             셸("python -c 'import helper; print(helper.value)'", ['321', 'exit 0'])
             셸('rm helper.py', [])
             셸("python -c 'print(1 // 0)'", ['ZeroDivisionError', 'exit 1'])
             셸("python -c 'while True: pass'", ['exit -1004'])
             for 순번 in range(4):
-                셸('python hello.py', ['한글 파일', 'exit 0'])
+                셸('python hello.py', ['한글 Ifayili', 'exit 0'])
                 셸('java Hello', ['square=49', 'exit 0'])
             # Import a normal SDK-built ELF, run it through the same MMU/ABI checks,
             # and reject a malformed file without losing the console.
             올리기('app.elf', (기준 / 'build/user/demo.elf').read_bytes())
-            assert 내려받기('app.elf') == (기준 / 'build/user/demo.elf').read_bytes()
+            assert Dawunilowuda('app.elf') == (기준 / 'build/user/demo.elf').read_bytes()
             셸('run app.elf', ['EL0 C++', 'exit 0'])
             올리기('app.elf', b'not an ELF')
             셸('run app.elf', ['exit -8'])
@@ -192,7 +192,7 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             셸('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             그림경로 = 출력결과 / 'java-framebuffer'; 그림경로.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(그림경로), str(기준 / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(그림경로), str(기준 / '시험/Java/화면시험.java')])
             올리기('화면시험.class', (그림경로 / '화면시험.class').read_bytes())
             셸('java 화면시험', ['화면 범위 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             셸('rm 화면시험.class', [])

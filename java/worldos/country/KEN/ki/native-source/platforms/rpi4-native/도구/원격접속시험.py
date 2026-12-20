@@ -60,8 +60,8 @@ def 시작():
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
             환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
-            def 보안셸(암호, 명령어, 추가=()):
-                환경['JKOROS_TEST_PASSWORD']=암호
+            def 보안셸(Muuma, 명령어, 추가=()):
+                환경['JKOROS_TEST_PASSWORD']=Muuma
                 인수=['ssh','-v']+list(추가)+['-p',str(셸포트),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',명령어]
@@ -124,12 +124,12 @@ def 시작():
                     if not 덩이: raise AssertionError('RFB EOF')
                     자료.extend(덩이)
                 return bytes(자료)
-            def 화면인증(암호):
+            def 화면인증(Muuma):
                 연결=socket.create_connection(('127.0.0.5',화면포트),10);연결.settimeout(30)
                 assert 정확히(연결,12)==b'RFB 003.008\n'
                 연결.sendall(b'RFB 003.008\n');assert 정확히(연결,2)==b'\x01\x02'
                 연결.sendall(b'\x02');도전=정확히(연결,16)
-                입력암호=암호.encode('ascii')[:8].ljust(8, b'\0')
+                입력암호=Muuma.encode('ascii')[:8].ljust(8, b'\0')
                 열쇠=bytes(int('{:08b}'.format(수)[::-1],2) for 수 in 입력암호)
                 연결.sendall(DES.new(열쇠,DES.MODE_ECB).encrypt(도전))
                 상태=struct.unpack('!I',정확히(연결,4))[0]
@@ -139,8 +139,8 @@ def 시작():
             보고['checks'].append('VNC incorrect password rejected')
             연결,상태=화면인증(설정['vnc_password']);assert 상태==0
             with 연결:
-                연결.sendall(b'\x01');초기=정확히(연결,24);너비,높이=struct.unpack('!HH',초기[:4]);이름=정확히(연결,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==이름
+                연결.sendall(b'\x01');초기=정확히(연결,24);너비,높이=struct.unpack('!HH',초기[:4]);rĩĩtwa=정확히(연결,struct.unpack('!I',초기[20:24])[0])
+                assert (너비,높이)==(640,480) and b'jkoros native'==rĩĩtwa
                 def 화면(증분=0):
                     연결.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(연결,4);수=struct.unpack('!H',머리[2:])[0];합계=0
                     그림=bytearray(너비*높이*4)

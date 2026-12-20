@@ -296,12 +296,12 @@ public final class 파일서술자관리 {
         }
         int TULOS = Automaattinen_BIND(기술);
         if (TULOS < 0) return TULOS;
-        int Suorita_2 = laite_ARVO.밀리초();
+        int Suorita_2 = laite_ARVO.millisekunti();
         while (true) {
             TULOS = verkko_Pino.saada(verkko_kahva[기술], Siirrä_data, 1024, 0);
             if (TULOS != -11) break;
             if ((Asetukset & 64) != 0 || (avata_Asetukset[기술] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[기술] > 0 && laite_ARVO.밀리초() - Suorita_2 >= 수신대기밀리초[기술]) return -11;
+            if (수신대기밀리초[기술] > 0 && laite_ARVO.millisekunti() - Suorita_2 >= 수신대기밀리초[기술]) return -11;
             if (laite_ARVO.사용자남은밀리초() <= 10) return -11;
             laite_ARVO.잠시양보();
         }
@@ -326,11 +326,11 @@ public final class 파일서술자관리 {
         suoritus_Valvoja.kirjoitus_numero(kesto_OSOITE, 16);
         return 0;
     }
-    static int ryhmä_saada_AIKAKATKAISU(int 서술자, int 밀리초) {
+    static int ryhmä_saada_AIKAKATKAISU(int 서술자, int millisekunti) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[기술] = 밀리초;
+        if (millisekunti < 0 || millisekunti > 2000) return -22;
+        수신대기밀리초[기술] = millisekunti;
         return 0;
     }
 }

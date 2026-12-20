@@ -35,7 +35,7 @@ def সঞ্চালন():
     ফ_ন্ট_ডাটা = (기준 / 'vendor/terminal-font.bin').read_bytes()
     if len(ফ_ন্ট_ডাটা) != 65616 * 32 or hashlib.sha256(ফ_ন্ট_ডাটা).hexdigest() != ফ_ন্ট_তথ্য['sha256']:
         raise SystemExit('টাৰ্মিনেল ফ_ন্ট_মান মাপ/SHA256 불일치')
-    ৰপ্তানি_কৰক_তালিকা = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.নিৰ্গম', 'jshell_input': '셸입출력.입력', 'java_task': 'কাৰ্ণেল.작업', 'jfs_path_start': 'মেম_ৰি_ফাইলসমূহ.পথ_আৰম্ভ',
+    ৰপ্তানি_কৰক_তালিকা = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.নিৰ্গম', 'jshell_input': '셸입출력.ইনপুট', 'java_task': 'কাৰ্ণেল.작업', 'jfs_path_start': 'মেম_ৰি_ফাইলসমূহ.পথ_আৰম্ভ',
                'jfs_path_byte': 'মেম_ৰি_ফাইলসমূহ.পথ_বাইট', 'jfs_open': 'মেম_ৰি_ফাইলসমূহ.খোলো',
                'jfs_read': 'মেম_ৰি_ফাইলসমূহ.পড়া', 'jfs_write': 'মেম_ৰি_ফাইলসমূহ.লিখা',
                'jfs_seek': 'মেম_ৰি_ফাইলসমূহ.ছীক_স্থান_সলনি_কৰক', 'jfs_close': 'মেম_ৰি_ফাইলসমূহ.বন্ধ_কৰক',
@@ -58,7 +58,7 @@ def সঞ্চালন():
         if প্ৰতীক_মান.startswith('jstream_') or প্ৰতীক_মান.startswith('jnet_') and প্ৰতীক_মান not in ('jnet_put', 'jnet_get'):
             ৰপ্তানি_কৰক_তালিকা[প্ৰতীক_মান.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = ৰপ্তানি_কৰক_তালিকা.pop(প্ৰতীক_মান)
     예제들 = ['public final class বাণ্ডল { public static void প্ৰস্তুত_কৰক() {']
-    for পথ in sorted((기준 / '예제').iterdir()):
+    for পথ in sorted((기준 / 'উদাহৰণসমূহ').iterdir()):
         if পথ.is_file():
             예제들.append('명령해석기.স্থিৰ_ফাইল(%s, %s);' %
                 (json.dumps(পথ.name), json.dumps(পথ.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def সঞ্চালন():
         শ্ৰেণী_পথ = Path(작업경로)
         নিষ্পাদন_আদেশ(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', শ্ৰেণী_পথ, '-sourcepath', শ্ৰেণী_পথ, '-d', শ্ৰেণী_পথ] + sorted((기준 / 'উৎস').glob('*.java')) + [বিল্ড_পথ / 'বাণ্ডল.java', বিল্ড_পথ / '예제꾸러미.java'])
-        # নথিপত্ৰ·শ্বেল·উইণ্ড 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # নথিপত্ৰ·শ্বেল·উইণ্ড 세션·통신과 Java ইস্ক্ৰিন 합성 배열을 모두 수용한다.
         যুক্তি_শৃঙ্খলা = ['sh', 저장소 / 'compiler/미리번역.sh', '--entry', 'কাৰ্ণেল.সঞ্চালন', '--heap-words', '1048576', '-o', বিল্ড_পথ / 'kernel-java.c']
         for প্ৰতীক_মান, পদ্ধতি_প্রবিষ্ট in sorted(ৰপ্তানি_কৰক_তালিকা.items()):
             যুক্তি_শৃঙ্খলা += ['--export', প্ৰতীক_মান + '=' + পদ্ধতি_প্রবিষ্ট]

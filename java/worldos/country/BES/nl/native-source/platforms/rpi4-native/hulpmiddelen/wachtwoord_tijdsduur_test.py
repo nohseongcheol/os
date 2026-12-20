@@ -8,7 +8,7 @@ import re
 import subprocess
 import tempfile
 from extern_Instellingen import Bereid_voor
-from COSL배포 import doel_naam, bibliotheek
+from COSLDistributie import doel_naam, bibliotheek
 
 Taken_wortel = Path(__file__).resolve().parents[1]
 
@@ -17,11 +17,11 @@ def starten():
     tekstuitvoer = Taken_wortel / 'build/verification/password-length'
     tekstuitvoer.mkdir(parents=True, exist_ok=True)
     persoonlijke_instellingen = Taken_wortel / 'build/remote/access.json'
-    원래설정 = persoonlijke_instellingen.read_bytes()
+    oorspronkelijkeInstellingen = persoonlijke_instellingen.read_bytes()
     Rapport_WAARDE = {'passed': False, 'checks': [], 'physical_board_tested': False}
     try:
-        with tempfile.TemporaryDirectory(prefix='jkoros-password-') as 임시:
-            test_werkgebied = Path(임시)
+        with tempfile.TemporaryDirectory(prefix='jkoros-password-') as tijdelijkeWaarde:
+            test_werkgebied = Path(tijdelijkeWaarde)
             Instellingen_pad = test_werkgebied / 'build/remote'
             Instellingen_pad.mkdir(parents=True)
             Instellingen_Bestand = Instellingen_pad / 'access.json'
@@ -30,12 +30,12 @@ def starten():
                 Instellingen_Bestand.chmod(0o600)
             def bevestigen_Instellingen(Shell, scherm):
                 schrijven_Instellingen({'user': 'user', 'ssh_password': Shell, 'vnc_password': scherm})
-                원본 = Instellingen_Bestand.read_bytes()
+                origineel = Instellingen_Bestand.read_bytes()
                 Bereid_voor(test_werkgebied)
-                assert Instellingen_Bestand.read_bytes() == 원본, 'Settings were rewritten'
+                assert Instellingen_Bestand.read_bytes() == origineel, 'Settings were rewritten'
                 kop_WAARDE = (Instellingen_pad / 'Profiel.h').read_text()
-                일치 = re.search(r'scherm_wachtwoord\[\] = \{([^}]+)\}', kop_WAARDE)
-                assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
+                isGelijk = re.search(r'scherm_wachtwoord\[\] = \{([^}]+)\}', kop_WAARDE)
+                assert isGelijk and len(isGelijk.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (Instellingen_pad / 'Profiel.h').stat().st_mode & 0o777 == 0o600
             for Shell, scherm in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
@@ -67,16 +67,16 @@ def starten():
                 resultaat = tekstuitvoer / Naam
                 resultaat.mkdir(exist_ok=True)
                 with (resultaat / 'build.log').open('wb') as LOG_RECORD:
-                    목적들 = []
-                    for 원본 in sorted((Taken_wortel / 'extern_WAARDE_28edcfa1').glob('*.c')):
-                        doel_WAARDE = test_werkgebied / (원본.stem + '.o')
+                    bestemmingen = []
+                    for origineel in sorted((Taken_wortel / 'extern_WAARDE_28edcfa1').glob('*.c')):
+                        doel_WAARDE = test_werkgebied / (origineel.stem + '.o')
                         Uitvoeren_opdracht([compiler_hulpmiddel] + Instellingen + ['-std=c11', '-DNDEBUG', '-ffunction-sections', '-fdata-sections',
                              '-I', Instellingen_pad, '-I', Taken_wortel / 'extern_WAARDE_28edcfa1', '-I', Taken_wortel / 'vendor/libassh/src',
                              '-I', Taken_wortel / 'vendor/bearssl/inc', '-I', Taken_wortel / 'vendor/bearssl/src',
-                             '-isystem', '/usr/include/newlib', '-c', 원본, '-o', doel_WAARDE], LOG_RECORD)
-                        목적들.append(doel_WAARDE)
+                             '-isystem', '/usr/include/newlib', '-c', origineel, '-o', doel_WAARDE], LOG_RECORD)
+                        bestemmingen.append(doel_WAARDE)
                     extern_bundel = test_werkgebied / 'libremote.a'
-                    Uitvoeren_opdracht([Archief_hulpmiddel, 'rcs', extern_bundel] + 목적들, LOG_RECORD)
+                    Uitvoeren_opdracht([Archief_hulpmiddel, 'rcs', extern_bundel] + bestemmingen, LOG_RECORD)
                     Uitvoeren_opdracht([connector, '--gc-sections', '-T', Taken_wortel / 'machineopstart/koppelindeling.ld', '-o', test_werkgebied / 'kernel.elf'] +
                          [Taken_wortel / 'build' / (Naam + '.o') for Naam in doel_naam] + ['--start-group'] +
                          [extern_bundel if pad == 'remote/libremote.a' else Taken_wortel / 'build' / pad for pad in bibliotheek] + ['--end-group'], LOG_RECORD)
@@ -90,7 +90,7 @@ def starten():
                 Rapport_WAARDE['checks'].append(Naam + ': actual OpenSSH authentication/exec and VNC authentication/framebuffer/input passed; wrong passwords rejected')
         Rapport_WAARDE['passed'] = True
     finally:
-        Rapport_WAARDE['personal_settings_unchanged'] = persoonlijke_instellingen.read_bytes() == 원래설정
+        Rapport_WAARDE['personal_settings_unchanged'] = persoonlijke_instellingen.read_bytes() == oorspronkelijkeInstellingen
         if not Rapport_WAARDE['personal_settings_unchanged']:
             Rapport_WAARDE['passed'] = False
         Rapport_WAARDE['kernel_sha256'] = hashlib.sha256((Taken_wortel / 'build/kernel8.img').read_bytes()).hexdigest()

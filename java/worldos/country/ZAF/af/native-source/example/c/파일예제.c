@@ -8,6 +8,6 @@ int main(void) {
     char 읽은글[128]={0};int lengte_VALUE=파일자료읽기(Lêer,읽은글,sizeof(읽은글)-1);
     sluit_lêer(Lêer);
     if(lengte_VALUE!=sizeof(data)-1)return 4;
-    for(int 수=0;수<lengte_VALUE;수++)if(data[수]!=읽은글[수])return 5;
+    for(int aantal=0;aantal<lengte_VALUE;aantal++)if(data[aantal]!=읽은글[aantal])return 5;
     return Afvoer(읽은글);
 }

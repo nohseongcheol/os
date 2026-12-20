@@ -110,8 +110,8 @@ public final class hononga_Pūwhakatika {
         pehu_uara = rahi; 다시();
     }
     static int 탈출읽기() {
-        int 시작점 = papa.밀리초();
-        while (papa.밀리초() - 시작점 < 80) { int paita_raraunga = papa.직렬읽기(); if (paita_raraunga >= 0) return paita_raraunga; papa.YIELD_PTM(); }
+        int 시작점 = papa.hēkonamano();
+        while (papa.hēkonamano() - 시작점 < 80) { int paita_raraunga = papa.직렬읽기(); if (paita_raraunga >= 0) return paita_raraunga; papa.YIELD_PTM(); }
         return -1;
     }
     static void 탈출() {

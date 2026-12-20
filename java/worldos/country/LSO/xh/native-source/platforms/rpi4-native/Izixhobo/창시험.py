@@ -34,7 +34,7 @@ def Phumeza():
             기다리기(b'jkoros-native> ',0)
             isiniki_myalelo('terminal');isibambi_umcimbi(.3)
             isiniki_myalelo('mkdir first; cd first; export NAME=one')
-            thumela('vi 첫째.py\n'.encode(),b'NORMAL')
+            thumela('vi okokuqala.py\n'.encode(),b'NORMAL')
             thumela('i값 = 21\nprint(ixabiso * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             phela_Ukulinganisa=time.monotonic()+3
@@ -42,22 +42,22 @@ def Phumeza():
             thumela(isinqumleli_ixabiso(1),b'TERMINAL FOCUS 2');isibambi_umcimbi(.2)
             assert b'/\r\n' in isiniki_myalelo('pwd')
             isiniki_myalelo('export NAME=two')
-            thumela('vi 둘째.txt\n'.encode(),b'NORMAL')
+            thumela('vi okwesibini.txt\n'.encode(),b'NORMAL')
             thumela('i두 번째 i_window\n'.encode(),b'INSERT')
             thumela(cofa_iqhosha(180,12),b'TERMINAL FOCUS 1');isibambi_umcimbi(.2)
             umyalelo_imo();thumela(b':wq\r')
             assert b'one:/first' in isiniki_myalelo('echo "$NAME:$PWD"')
-            assert 'ixabiso = 21\r\nprint(ixabiso * 2)'.encode() in isiniki_myalelo('cat 첫째.py')
-            결과=isiniki_myalelo('python 첫째.py');assert b'42\r\n' in 결과,결과
+            assert 'ixabiso = 21\r\nprint(ixabiso * 2)'.encode() in isiniki_myalelo('cat okokuqala.py')
+            결과=isiniki_myalelo('python okokuqala.py');assert b'42\r\n' in 결과,결과
             # Close the first shell with its actual title-bar X; second editor resumes.
             thumela(cofa_iqhosha(560,63),b'TERMINAL FOCUS 2');isibambi_umcimbi(.2)
             umyalelo_imo();thumela(b':wq\r')
             assert b'two:/' in isiniki_myalelo('echo "$NAME:$PWD"')
-            assert '두 번째 i_window'.encode() in isiniki_myalelo('cat 둘째.txt')
+            assert '두 번째 i_window'.encode() in isiniki_myalelo('cat okwesibini.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            thumela('vi 둘째.txt\n'.encode(),b'NORMAL');thumela(b'xu',b'NORMAL')
+            thumela('vi okwesibini.txt\n'.encode(),b'NORMAL');thumela(b'xu',b'NORMAL')
             thumela(b'iX',b'INSERT');umyalelo_imo();thumela(b':q\r',b'Unsaved')
-            thumela(b':q!\r');assert '두 번째 i_window'.encode() in isiniki_myalelo('cat 둘째.txt')
+            thumela(b':q!\r');assert '두 번째 i_window'.encode() in isiniki_myalelo('cat okwesibini.txt')
             thumela(isinqumleli_ixabiso(1),b'TERMINAL FOCUS 1');isibambi_umcimbi(.2)
             thumela(isinqumleli_ixabiso(1),b'TERMINAL FOCUS 3');isibambi_umcimbi(.2)
             thumela(isinqumleli_ixabiso(1),b'TERMINAL FOCUS 4');isibambi_umcimbi(.2)

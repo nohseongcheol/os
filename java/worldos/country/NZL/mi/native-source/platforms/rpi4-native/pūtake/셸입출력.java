@@ -7,7 +7,7 @@ public final class 셸입출력 {
     static int rahunga_uara;
     static boolean Tuku_pāhekoheko = true;
     public static int 대화가능() { return Tuku_pāhekoheko && 입력파일 < 3 && kōnae_huaputa < 3 && !파이프입력 && !파이프출력 ? 1 : 0; }
-    public static int 출력(int hongere_uara, int uara) {
+    public static int huaputa(int hongere_uara, int uara) {
         if (hongere_uara != 1) return 0;
         if (kōnae_huaputa >= 3) { int 처리값 = Pūmahara_Ngā_Kōnae.Tuhia(kōnae_huaputa, uara); if (처리값 < 0) rahunga_uara = 처리값; return 1; }
         if (!파이프출력) return 0;
@@ -15,7 +15,7 @@ public final class 셸입출력 {
         else 출력자료[출력길이++] = uara;
         return 1;
     }
-    public static int 입력() {
+    public static int kōkuhunga() {
         if (입력파일 >= 3) { int 처리값 = Pūmahara_Ngā_Kōnae.Pānuitia(입력파일); return 처리값 == 256 ? -2 : 처리값; }
         if (파이프입력) return 입력위치 < 입력길이 ? 입력자료[입력위치++] : -2;
         return -3; // UART로 Whakamua_uara

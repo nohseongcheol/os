@@ -32,7 +32,7 @@ static intptr_t 리눅스체계호출(lietotājs_kadrs *Fails_ievade) {
     case 113: {                           /* clock_gettime, MONOTONIC only */
         if (Fails_ievade->reģistrs_dati[0] != 1) return -22;
         if (!lietotājs_diapazons(Fails_ievade->reģistrs_dati[1], 16, 1)) return -14;
-        uint64_t 밀리초 = 보드밀리초(), VALUE[2] = {밀리초 / 1000, (밀리초 % 1000) * 1000000};
+        uint64_t milisekunde = 보드밀리초(), VALUE[2] = {milisekunde / 1000, (milisekunde % 1000) * 1000000};
         memcpy((void *)Fails_ievade->reģistrs_dati[1], VALUE, sizeof(VALUE)); return 0;
     }
     case 172:                             /* getpid */

@@ -38,5 +38,210 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "글쇠판": "kiibɔd",
+      "둘": "abien",
+      "밀리초": "millisɛkɛn",
+      "언어": "kasa",
+      "이름": "edin",
+      "초": "s",
+      "하나": "baako",
+      "화소": "pixel",
+      "계산": "akontabuo",
+      "나누기": "kyɛ_mu",
+      "나라": "ɔman",
+      "더하기": "plas",
+      "도움": "mboa",
+      "동작": "adeyɛ",
+      "빼기": "te_firi_mu",
+      "사각형": "fasene",
+      "소유자": "wura",
+      "조건": "su",
+      "첫째": "a_ɛ_di_kane",
+      "폴더": "faale_folda",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_kasa"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "계산": [
+      "akontabuo",
+      "wikt-native/Akan"
+    ],
+    "글쇠판": [
+      "kiibɔd",
+      "cldr/keyboard"
+    ],
+    "나누기": [
+      "kyɛ mu",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "ɔman",
+      "wikt-native/Akan"
+    ],
+    "더하기": [
+      "plas",
+      "cldr/annotation-➕"
+    ],
+    "도움": [
+      "mboa",
+      "wikt-native/Akan"
+    ],
+    "동작": [
+      "adeyɛ",
+      "wikt-native/Akan"
+    ],
+    "둘": [
+      "abien",
+      "wikt/two"
+    ],
+    "밀리초": [
+      "millisɛkɛn",
+      "cldr/duration-millisecond"
+    ],
+    "빼기": [
+      "te firi mu",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "fasene",
+      "wikt-native/Akan"
+    ],
+    "소유자": [
+      "wura",
+      "wikt-native/Akan"
+    ],
+    "언어": [
+      "kasa",
+      "wikt/language"
+    ],
+    "이름": [
+      "edin",
+      "wikt/name"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "조건": [
+      "su",
+      "wikt-native/Akan"
+    ],
+    "첫째": [
+      "a-ɛ-di-kane",
+      "cldr/rbnf-spellout-ordinal-1"
+    ],
+    "초": [
+      "s",
+      "cldr/duration-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "폴더": [
+      "faale folda",
+      "cldr/annotation-📁"
+    ],
+    "하나": [
+      "baako",
+      "wikt/one"
+    ],
+    "화소": [
+      "pixel",
+      "cldr/graphics-pixel"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Akan/akontabuo": {
+      "url": "https://en.wiktionary.org/wiki/akontabuo#Akan",
+      "language": "ak"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/Akan/ɔman": {
+      "url": "https://en.wiktionary.org/wiki/%C9%94man#Akan",
+      "language": "ak"
+    },
+    "wikt-native/Akan/mboa": {
+      "url": "https://en.wiktionary.org/wiki/mboa#Akan",
+      "language": "ak"
+    },
+    "wikt-native/Akan/adeyɛ": {
+      "url": "https://en.wiktionary.org/wiki/adey%C9%9B#Akan",
+      "language": "ak"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Akan/fasene": {
+      "url": "https://en.wiktionary.org/wiki/fasene#Akan",
+      "language": "ak"
+    },
+    "wikt-native/Akan/wura": {
+      "url": "https://en.wiktionary.org/wiki/wura#Akan",
+      "language": "ak"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Akan/su": {
+      "url": "https://en.wiktionary.org/wiki/su#Akan",
+      "language": "ak"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_kasa",
+      "subject_role": "언어",
+      "attestation": [
+        "kasa",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

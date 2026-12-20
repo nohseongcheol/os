@@ -102,18 +102,18 @@ def testi_Kieli(Kieli,päivitys_palvelin_merkintä,KR_data):
         if Kieli=='java':
             Suorita_komento('javac Tulostusesimerkki.java','Compiled:');Suorita_komento('java Tulostusesimerkki','JAVA tulostuspaikka: 안녕하세요 😀')
             Suorita_komento('javac Tiedostoesimerkki.java','Compiled:');Suorita_komento('java Tiedostoesimerkki',예상파일)
-            Suorita_komento('java Verkkoesimerkki {} {}'.format(päivitys_palvelin_merkintä.TCP_portti,päivitys_palvelin_merkintä.UDP_portti),'JAVA 네트워크 tarkistaa: TCP UDP 한글')
+            Suorita_komento('java Verkkoesimerkki {} {}'.format(päivitys_palvelin_merkintä.TCP_portti,päivitys_palvelin_merkintä.UDP_portti),'JAVA netti tarkistaa: TCP UDP 한글')
             grafiikka_komento='java Piirtoesimerkki'
         elif Kieli=='c':
             for Nimi,전달값,예상결과 in [('tulostuspaikka','', 'C tulostuspaikka: 안녕하세요 😀'),('tiedoston_nimi','',예상파일),
-                    ('네트워크',' '+str(päivitys_palvelin_merkintä.UDP_portti),'C 네트워크 tarkistaa: UDP 한글')]:
-                Suorita_komento('cc '+Nimi+'예제.c -o Suorita_komento','Compiled native ARM64 ELF:')
+                    ('netti',' '+str(päivitys_palvelin_merkintä.UDP_portti),'C netti tarkistaa: UDP 한글')]:
+                Suorita_komento('cc '+Nimi+'esimerkki.c -o Suorita_komento','Compiled native ARM64 ELF:')
                 Suorita_komento('./Suorita_komento'+전달값,예상결과)
             Suorita_komento('cc Piirtoesimerkki.c -o Suorita_komento','Compiled native ARM64 ELF:');grafiikka_komento='./Suorita_komento'
         else:
             for Nimi,전달값,예상결과 in [('tulostuspaikka','','PYTHON tulostuspaikka: 안녕하세요 😀'),('tiedoston_nimi','',예상파일),
-                    ('네트워크',' '+str(päivitys_palvelin_merkintä.UDP_portti),'PYTHON 네트워크 tarkistaa: UDP 한글')]:
-                Suorita_komento('python '+Nimi+'예제.py'+전달값,예상결과)
+                    ('netti',' '+str(päivitys_palvelin_merkintä.UDP_portti),'PYTHON netti tarkistaa: UDP 한글')]:
+                Suorita_komento('python '+Nimi+'esimerkki.py'+전달값,예상결과)
             grafiikka_komento='python Piirtoesimerkki.py'
         alku_piirustus=alku_SIIRTYMÄ(grafiikka_komento)
         teksti=saada_sanoma('그림을 확인한 BACK_ARVO Enter를 누르세요.\r\n'.encode(),alku_piirustus)
@@ -130,7 +130,7 @@ def testi_Kieli(Kieli,päivitys_palvelin_merkintä,KR_data):
         assert 'exit 0' in saada_sanoma(b'jkoros-native> ',alku_piirustus)
         if Kieli=='java':
             alku_ikkuna=alku_SIIRTYMÄ('java Ikkunaesimerkki')
-            saada_sanoma('GUI 예제 Valmistele: Ikkunaesimerkki'.encode(),alku_ikkuna)
+            saada_sanoma('GUI esimerkki Valmistele: Ikkunaesimerkki'.encode(),alku_ikkuna)
             def osoittaa_ARVO(가로,toimiala_toimi):
                 for painike in (1,0):asiakas.sendall(struct.pack('>BBHH',5,painike,가로,toimiala_toimi))
             time.sleep(.3)

@@ -73,10 +73,10 @@ class 통신다리:
     def 실행틀(자신, makunshi_Tarin_bayani):
         자신.kimiyar_bayanai_mai_jira[1] += struct.pack('!I', len(makunshi_Tarin_bayani)) + makunshi_Tarin_bayani
 
-    def 전문추적(자신, 방향, makunshi_Tarin_bayani):
+    def 전문추적(자신, jiha, makunshi_Tarin_bayani):
         if not 자신.ɗauka or len(makunshi_Tarin_bayani)<20: return
         Sassautawa_Daraja=(makunshi_Tarin_bayani[0]&15)*4
-        Mashigar_bayanai_Daraja={'time':time.monotonic(),'direction':방향,'bytes':len(makunshi_Tarin_bayani),'protocol':makunshi_Tarin_bayani[9]}
+        Mashigar_bayanai_Daraja={'time':time.monotonic(),'direction':jiha,'bytes':len(makunshi_Tarin_bayani),'protocol':makunshi_Tarin_bayani[9]}
         if makunshi_Tarin_bayani[9]==6 and len(makunshi_Tarin_bayani)>=Sassautawa_Daraja+20:
             원본자료,Zangon_ƙarshe_Tarin_bayani_imel,순서번호,확인번호,saiti_Sabis_ɗin_Gusar_da_Tarin_Bayanan_Bayan_Bango,taga=struct.unpack_from('!HHIIHH',makunshi_Tarin_bayani,Sassautawa_Daraja)
             Mashigar_bayanai_Daraja.update(source=원본자료,destination=Zangon_ƙarshe_Tarin_bayani_imel,seq=순서번호,ack=확인번호,flags=saiti_Sabis_ɗin_Gusar_da_Tarin_Bayanan_Bayan_Bango&255,window=taga,

@@ -85,11 +85,11 @@ void 원격화면살피기(void){
     if(출력수||타일자리<타일수)return;
     if(단계==1&&입력수>=12){if(memcmp(입력,"RFB 003.008\n",12)){닫기();return;}소비(12);const unsigned char 인증방식[]={1,2};내보내기(인증방식,2);단계=2;return;}
     if(단계==2&&입력수){if(입력[0]!=2||원격난수(도전,16)){닫기();return;}소비(1);내보내기(도전,16);단계=3;return;}
-    if(단계==3&&입력수>=16){unsigned char 열쇠[8],정답[16];br_des_ct_cbcenc_keys 암호;
+    if(단계==3&&입력수>=16){unsigned char 열쇠[8],정답[16];br_des_ct_cbcenc_keys Password;
         for(unsigned 순번=0;순번<8;순번++){unsigned 값=화면암호[순번],뒤집음=0;for(unsigned 안쪽순번=0;안쪽순번<8;안쪽순번++){뒤집음=(뒤집음<<1)|(값&1);값>>=1;}열쇠[순번]=뒤집음;}
-        br_des_ct_cbcenc_init(&암호,열쇠,8);memcpy(정답,도전,16);
-        for(unsigned 순번=0;순번<16;순번+=8){unsigned char 벡터[8]={0};br_des_ct_cbcenc_run(&암호,벡터,정답+순번,8);memset(벡터,0,8);}
-        unsigned 차이=0;for(unsigned 순번=0;순번<16;순번++)차이|=정답[순번]^입력[순번];소비(16);memset(&암호,0,sizeof(암호));memset(열쇠,0,8);memset(정답,0,16);memset(도전,0,16);
+        br_des_ct_cbcenc_init(&Password,열쇠,8);memcpy(정답,도전,16);
+        for(unsigned 순번=0;순번<16;순번+=8){unsigned char 벡터[8]={0};br_des_ct_cbcenc_run(&Password,벡터,정답+순번,8);memset(벡터,0,8);}
+        unsigned 차이=0;for(unsigned 순번=0;순번<16;순번++)차이|=정답[순번]^입력[순번];소비(16);memset(&Password,0,sizeof(Password));memset(열쇠,0,8);memset(정답,0,16);memset(도전,0,16);
         쓰기32(출력,차이?1:0);출력수=4;보낸수=0;
         if(차이){쓰기32(출력+4,19);memcpy(출력+8,"Authentication fail",19);출력수=27;닫을예정=1;}else 단계=4;return;}
     if(단계==4&&입력수){소비(1);너비=보드화면너비();높이=보드화면높이();if(!너비||!높이||너비>1920||높이>1080){닫기();return;}

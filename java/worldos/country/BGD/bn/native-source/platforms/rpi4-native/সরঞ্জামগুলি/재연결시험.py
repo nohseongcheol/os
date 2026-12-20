@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배포 자료만으로 LGPL 재연결과 수정한 TinyCC의 প্রকৃত_ডাটা 게스트 실행을 검사한다."""
+"""বিতরণ 자료만으로 LGPL 재연결과 수정한 TinyCC의 প্রকৃত_ডাটা 게스트 실행을 검사한다."""
 import argparse
 import hashlib
 import json

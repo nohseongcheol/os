@@ -46,14 +46,14 @@ int ялгау_Челтәр(int 종단, const struct 통신주소 *адрес, �
 int 통신연결기다리기(int 종단, int 대기수);
 int кабул_итү_челтәр_аша_тоташу(int 종단, struct 통신주소 *адрес, 통신주소길이형 *озынлык_VALUE);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
+int pk_connect(int fd, const struct pk_sockaddr *адрес, pk_socklen_t озынлык_VALUE);
 int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_accept(int fd, struct pk_sockaddr *адрес, pk_socklen_t *озынлык_VALUE);
+int pk_socket(int адрес_Гаилә, int type, int күчерү_протокол);
+int pk_bind(int fd, const struct pk_sockaddr *адрес, pk_socklen_t озынлык_VALUE);
+intptr_t pk_sendto(int fd, const void *мәгълүмат, size_t байт_COUNT, int Caylaw, const struct pk_sockaddr *адрес, pk_socklen_t озынлык_VALUE);
+intptr_t pk_recvfrom(int fd, void *мәгълүмат, size_t байт_COUNT, int Caylaw, struct pk_sockaddr *адрес, pk_socklen_t *озынлык_VALUE);
+int pk_getsockname(int fd, struct pk_sockaddr *адрес, pk_socklen_t *озынлык_VALUE);
 #ifdef __cplusplus
 }
 #endif

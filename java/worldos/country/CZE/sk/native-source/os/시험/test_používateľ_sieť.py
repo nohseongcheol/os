@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""skutočný_údaje ring 3 ELF/hostiteľ UDP 왕복/chrániť_VALUE chyba/čas_VALUE 제한/잘못된 ELF를 검증한다."""
+"""skutočný_údaje ring 3 ELF/hostiteľ UDP 왕복/chrániť_VALUE chyba/čas_VALUE Ohraničenie/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -47,8 +47,8 @@ class virtuálny_počítač:
             self.Zatvoriť()
             raise
 
-    def stav_čakania(self, 문구, Spustiť_2=0, 제한=15):
-        끝 = time.monotonic() + 제한
+    def stav_čakania(self, 문구, Spustiť_2=0, Ohraničenie=15):
+        끝 = time.monotonic() + Ohraničenie
         while time.monotonic() < 끝:
             if 문구.encode() in self.LOG_RECORD[Spustiť_2:]:
                 return self.LOG_RECORD[Spustiť_2:].decode('utf-8', 'replace')
@@ -220,7 +220,7 @@ def Vykonať_príkaz():
                     počítač_5eb260fa.Príkaz('run ' + Názov, ['Exit: ' + str(Stav_VALUE)])
                     počítač_5eb260fa.Príkaz('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 KR['protection'] = počítač_5eb260fa.LOG_RECORD.decode()
-                print('PASS: používateľ Pamäť_údaje/hardvér_port 격리, 잘못된 ukazovateľ/ELF, CPU výnimka, 무한 šprint_VALUE 제한', flush=True)
+                print('PASS: používateľ Pamäť_údaje/hardvér_port 격리, 잘못된 ukazovateľ/ELF, CPU výnimka, 무한 šprint_VALUE Ohraničenie', flush=True)
             finally:
                 (Pozícia / 'build/Ochrana_test-last.log').write_bytes(počítač_5eb260fa.LOG_RECORD)
                 počítač_5eb260fa.Zatvoriť()

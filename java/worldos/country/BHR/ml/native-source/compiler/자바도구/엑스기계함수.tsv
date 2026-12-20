@@ -15,7 +15,7 @@ kernel	입출력짧은수읽기	(I)I	rt_in16
 kernel	തയ്യാറാക്കുക_ഉപയോക്താവ്_പ്രോഗ്രാം	()V	rt_user_setup
 kernel	ഉപയോക്താവ്_മായ്ക്കുക_ഉള്ളടക്കങ്ങള്	()V	rt_user_clear
 kernel	റണ്_ഉപയോക്താവ്_പ്രോഗ്രാം	(II)I	rt_enter_user
-kernel	밀리초	()I	rt_millis
+kernel	മില്ലിസെക്കൻഡ്	()I	rt_millis
 kernel	사용자남은밀리초	()I	rt_user_remaining
 kernel	നിര്_വ്വഹണക്ഷമമായ_ഫയല്_ബണ്ടിൽ	()I	rt_app_blob
 kernel	നിര്_വ്വഹണക്ഷമമായ_ഫയല്_ബണ്ടിൽ_വലുപ്പം_ക്രമീകരിക്കുക	()I	rt_app_blob_size

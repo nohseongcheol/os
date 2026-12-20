@@ -21,11 +21,11 @@ int main(int 인수개수, char **i_agumenti_Uhlu) {
     qiniseka(i_BIND_ikheli(종단점, (struct sockaddr *)&endaweni_umklamo, sizeof endaweni_umklamo) == 0);
     qiniseka(통신주소읽기(종단점, (struct sockaddr *)&endaweni_umklamo, &ubude_inani) == 0 && ntohs(endaweni_umklamo.sin_port) >= 49152);
     qiniseka(i_BIND_ikheli(종단점, (struct sockaddr *)&endaweni_umklamo, sizeof endaweni_umklamo) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    qiniseka(bind(둘째, (struct sockaddr *)&endaweni_umklamo, sizeof endaweni_umklamo) == -1 && errno == EADDRINUSE);
-    qiniseka(close(둘째) == 0);
-    둘째 = dup(종단점);
-    qiniseka(close(종단점) == 0); 종단점 = 둘째;
+    int okwesibili = socket(AF_INET, SOCK_DGRAM, 0);
+    qiniseka(bind(okwesibili, (struct sockaddr *)&endaweni_umklamo, sizeof endaweni_umklamo) == -1 && errno == EADDRINUSE);
+    qiniseka(close(okwesibili) == 0);
+    okwesibili = dup(종단점);
+    qiniseka(close(종단점) == 0); 종단점 = okwesibili;
     untanga_inani.sin_family = AF_INET; untanga_inani.sin_port = 망차례짧은수(접속번호);
     qiniseka(zawula_iNethiwekhi_ikheli(AF_INET, "10.0.2.2", &untanga_inani.sin_addr) == 1);
     struct timeval 대기 = {0, 200000};

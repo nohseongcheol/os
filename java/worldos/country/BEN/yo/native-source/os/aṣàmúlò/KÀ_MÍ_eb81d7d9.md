@@ -32,8 +32,8 @@ run stress 9000
 ```
 
 - `hello`: 독립 Java ELF 실행과 gangan_détà CPU Ìyànda_iye `ring 3`, 인수 출력.
-- `netcheck`: ojú_iye 중복, 잘못된 èkù_iye/ìtọ́ka/gígùn_iye, 비차단 받기와 시간 초과 ridájú.
-- `udp`: IPv4 àdírẹ́ẹ̀sì·èbúté_iye ojú_iye·한 Ọ̀rọ̀_iye 메시지를 받아 UDP로 보내고 같은 응답을 ridájú. `UDP ECHO PASS`, `Exit: 0`이면 성공.
+- `netcheck`: ojú_iye 중복, 잘못된 èkù_iye/ìtọ́ka/gígùn_iye, 비차단 받기와 ìgbà 초과 ridájú.
+- `udp`: IPv4 àdírẹ́ẹ̀sì·èbúté_iye ojú_iye·한 Ọ̀rọ̀_iye 메시지를 받아 UDP로 보내고 같은 응답을 ridájú. `UDP ECHO PASS`, `Exit: 0`이면 Àṣeyọrí.
 - `stress`: olùpèsè `10.0.2.2`의 지정 창구와 1,023/1,024바이트 데이터그램을 24회 왕복. 수신 ṣetúnṣe_iye 경계를 여러 번 지난다.
 
 `make run`/`run-gui`는 `-netdev user,id=net0 -device rtl8139,netdev=net0`을 사용한다. 현재 주소는 게스트 `10.0.2.15/24`, ẹnu_odi_iye `10.0.2.2`로 고정돼 있다. QEMU aṣàmúlò 네트워크의 olùpèsè wáyè_sí_ìgbéwọlé 주소를 사용한 예제다. 다른 네트워크 설정에는 맞춰 수정해야 하며 자동 DHCP는 없다. NIC 없이 실행하려면 `make -C os run NET_ARGS='-net none'`을 사용한다. 이때 àtòjọ_ètò_f5044b9b 실행은 되지만 UDP 열기는 `-19`로 실패한다.
@@ -81,7 +81,7 @@ python3 compiler/컴파일러.py --target user --entry 인사.Rọ́ọ̀nù \
 
 ## aṣàmúlò 네트워크 API
 
-선언은 `선언/aṣàmúlò.java`에 있다. `í_meèlì_détà`/`자료받기`의 `int[]` wúnrẹ̀n_ìdá_ìpìlẹ̀ 한 개는 báìtì_iye 하나(0~255)를 나타낸다. 한 데이터그램의 최대 détà 길이는 1,024바이트다.
+선언은 `선언/aṣàmúlò.java`에 있다. `í_meèlì_détà`/`자료받기`의 `int[]` wúnrẹ̀n_ìdá_ìpìlẹ̀ 한 개는 báìtì_iye ọ̀kan(0~255)를 나타낸다. 한 데이터그램의 최대 détà 길이는 1,024바이트다.
 
 ```java
 int èkù_iye = aṣàmúlò.ṣí_Alásopọ̀(0); // 0: 임시 agbègbè_sàkání UDP ojú_iye 자동 ẹ̀yàn_iye
@@ -96,19 +96,19 @@ gangan_détà 프로그램에서는 Ṣi·í_meèlì·받기의 음수 반환값
 
 | 반환값 | 의미 |
 | --- | --- |
-| 0 이상 | èkù_iye·Ìlànà_iye_ìgbéwọlé gígùn_iye·성공 등 해당 함수의 결과 |
+| 0 이상 | èkù_iye·Ìlànà_iye_ìgbéwọlé gígùn_iye·Àṣeyọrí 등 해당 함수의 결과 |
 | -5 | ohun_èlò_iye í_meèlì_iye ìkùnà_iye |
 | -9 | 잘못되었거나 닫힌 통신 èkù_iye |
 | -11 | 비차단 받기에서 도착한 détà 없음 |
 | -14 | aṣàmúlò ìtọ́ka/ÀRÉÈ_iye ní_ṣókí àṣìṣe |
 | -19 | àtìlẹ́yìn_iye NIC 없음 |
-| -22 | ojú_iye/대기 시간/인수 iye àṣìṣe |
+| -22 | ojú_iye/대기 ìgbà/인수 iye àṣìṣe |
 | -24 | 열린 Alásopọ̀_ojú 4개 한도 |
 | -38 | 알 수 없는 시스템 호출 |
 | -90 | détà 또는 수신 ÀRÉÈ_iye Ìwọ̀n 문제 |
 | -98 | agbègbè_sàkání ojú_iye wá_atọ̀ka_àkóónú 중복 |
 | -101 | 지원하지 않는 èbúté_iye àdírẹ́ẹ̀sì |
-| -110 | ARP·ohun_èlò_iye·수신 시간 초과 |
+| -110 | ARP·ohun_èlò_iye·수신 ìgbà 초과 |
 
 IP 주소는 상위 바이트부터 표기한 32비트 값이다. `10.0.2.2`는 `0x0a000202`이다. 주소를 반환하는 함수는 pípàrokò_iye 있는 Java `int`의 bíìtì_iye 패턴을 사용하므로 상위 비트가 1인 정상 IP 주소가 음수로 보일 수 있다. 단순히 모든 API 반환값의 부호를 오류로 판단하면 안 된다.
 
@@ -118,7 +118,7 @@ IP 주소는 상위 바이트부터 표기한 32비트 값이다. `10.0.2.2`는 
 ṣẹ́ẹ̀lì run → JKAP에서 ELF ìfọwọ́síìwé·적재 → ring 3 aṣàmúlò àtòjọ_ètò_f5044b9b
                                  ↓ int 0x80
                       ìtọ́ka 검사 → Java kánẹ́ẹ̀lì_iye API → RTL8139/UDP
-                                 ↓ jáde_àtòjọ_ètò·예외·시간 초과
+                                 ↓ jáde_àtòjọ_ètò·예외·ìgbà 초과
                                 ṣẹ́ẹ̀lì 복귀
 ```
 
@@ -149,7 +149,7 @@ Fáìlì API는 `aṣàmúlò.파일읽기(int[] Orúkọ, int[] détà)`와 `a�
 - aṣàmúlò 가상 àdírẹ́ẹ̀sì `0x04000000..0x043fffff`를 물리 8~12MiB에 연결한다. ṣiṣẹ́_àṣẹ 영상은 앞 2MiB, 인수는 `0x04300000`부터, 스택은 영역 끝에서 시작한다. kánẹ́ẹ̀lì_iye identity 페이지는 supervisor 전용이다.
 - 실행마다 4MiB aṣàmúlò 영역을 비우고 Fáìlì 구역을 복사해 BSS·ÀRÉÈ_iye 영역을 초기화한다. aṣàmúlò GC는 없지만 jáde_àtòjọ_ètò 후 다음 ṣiṣẹ́_àṣẹ 때 영역을 재사용한다. 인수는 공백으로 분리한 최대 16개이며 따옴표/이스케이프 파싱은 없다.
 - aṣàmúlò 페이지의 코드/détà 분리 Kàá 전용 Àwọn_ààtò, NX, 스택 guard, ASLR은 아직 없다. 커널과 aṣàmúlò ibi_ìpamọ́_détà·ohun_èlò_alárídìmú_ojú Ìyànda_iye 경계를 구현한 초기판이지 보안 인증된 샌드박스는 아니다.
-- PIT 100Hz로 약 3초 ṣiṣẹ́_àṣẹ 상한을 두며 시간 초과는 `Exit: 124`다. aṣàmúlò CPU 예외는 `128 + 예외 wá_atọ̀ka_àkóónú`(페이지 àṣìṣe 142, 특권 위반 141), Java ÀRÉÈ_iye/계산 오류는 101~105다. kánẹ́ẹ̀lì_iye 오류까지 복구하는 구조는 아니다.
+- PIT 100Hz로 약 3초 ṣiṣẹ́_àṣẹ 상한을 두며 ìgbà 초과는 `Exit: 124`다. aṣàmúlò CPU 예외는 `128 + 예외 wá_atọ̀ka_àkóónú`(페이지 àṣìṣe 142, 특권 위반 141), Java ÀRÉÈ_iye/계산 오류는 101~105다. kánẹ́ẹ̀lì_iye 오류까지 복구하는 구조는 아니다.
 - 네트워크는 PCI bus 0/function 0의 RTL8139, ìdágún_iye IPv4, ARP, UDP만 지원한다. NIC는 폴링하고 송신은 동기식이다. IPv4 단편 재조립·TCP·DNS·DHCP·IPv6·HTTP·TLS·일반 `java.net`은 미지원이다. IPv4 UDP 검사합 0은 규약에 따라 허용하고, 그 외 UDP/IP 검사합과 길이는 검증한다.
 - aṣàmúlò ṣiṣẹ́_àṣẹ·네트워크·dáàbòbò_iye 경계 전체 시험은 QEMU에서 수행했다. VirtualBox에서도 `make vbox`로 부팅과 `run hello vbox`의 ring 3 ṣiṣẹ́_àṣẹ·정상 종료를 확인했다. VirtualBox PCnet/E1000용 드라이버는 없어 그 환경의 네트워크는 지원하지 않는다.
 

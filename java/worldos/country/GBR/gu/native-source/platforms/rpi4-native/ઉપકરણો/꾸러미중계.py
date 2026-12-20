@@ -63,7 +63,7 @@ def 압축풀기(ફાઇલ_પ્રવેશ_નામ, ડેટા, ના
                 પથ = પ્રવેશ_મૂલ્ય.filename.rstrip('/')
                 માન્ય_કરો_પાથ(પથ, False)
                 if (પ્રવેશ_મૂલ્ય.external_attr >> 16) & 0o170000 == 0o120000:
-                    raise ValueError('심볼릭 링크는 설치할 수 없습니다.')
+                    raise ValueError('심볼릭 링크는 설치할 નંબર 없습니다.')
                 if પ્રવેશ_મૂલ્ય.filename.endswith('/'):
                     continue
                 if '.dist-info/' in પથ:

@@ -13,7 +13,7 @@ def serje():
     출력결과 = pprojetta_għerq / 'build/verification/jvm'
     klassi_mogħdija = 출력결과 / 'classes'; klassi_mogħdija.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = pprojetta_għerq / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((pprojetta_għerq / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((pprojetta_għerq / '시험/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(klassi_mogħdija)] + [str(string_data) for string_data in 원문목록])
     시험목록 = [('객체시험', ['Sfond_VALUE', 'fergħa_VALUE', '계산가능']), ('예외시험', []), ('모음시험', []),
              ('가닥시험', ['kontatur_VALUE', 'attività_azzjoni', 'fil_VALUE']), ('한글시험', []), ('통신시험', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('vvalida.꾸러미시험', []), ('진입호환시험', [])]
@@ -27,7 +27,7 @@ def serje():
             명령인수 = ['python3', str(pprojetta_għerq / 'Għodod/eżegwixxa_fajl.py'), str(klassi_mogħdija / (isem.replace('.', '/') + '.class'))]
             if '.' in isem: 명령인수 += ['--class-name', isem]
             for 포함항목 in 포함인수: 명령인수 += ['--include', str(klassi_mogħdija / (포함항목 + '.class'))]
-            if isem == '한글소스': 명령인수[2] = str(pprojetta_għerq / '시험/자바/한글소스.java')
+            if isem == '한글소스': 명령인수[2] = str(pprojetta_għerq / '시험/Java/한글소스.java')
             완료량 = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             attwali_miżura = 완료량.stdout.decode('utf-8').replace('\r\n', '\n')
             (출력결과 / (isem + '.log')).write_text(attwali_miżura, encoding='utf-8')

@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 단일 사용자 과정의 파일서술자와 열린 파일 기술을 분리한다. 호출 번호는 POSIX ABI 문서에 기록한다. */
+/** 단일 사용자 과정의 파일서술자와 열린 eʼelyaaígíí 기술을 분리한다. 호출 번호는 POSIX ABI 문서에 기록한다. */
 public final class 파일서술자관리 {
     static final int 서술자한도 = 32;
     static final int 읽기쓰기 = 2, 만들기 = 64, 독점생성 = 128, 비우기 = 512;
@@ -48,50 +48,50 @@ public final class 파일서술자관리 {
         }
         return 0;
     }
-    // C 경로는 NUL 끝 바이트 문자열이다. 루트의 한 이름만 지원한다.
+    // C 경로는 NUL 끝 łaʼííłké 문자열이다. 루트의 한 이름만 지원한다.
     static int 경로읽기(int 주소) {
         if (!실행관리.범위(주소, 1)) return -14;
         int 위치 = 장치.기억읽기(주소) == '/' ? 1 : 0;
-        for (int 길이 = 0; 길이 < 64; 길이++) {
-            if (!실행관리.범위(주소 + 위치 + 길이, 1)) return -14;
-            int 값 = 장치.기억읽기(주소 + 위치 + 길이);
-            경로이름[길이] = 값;
-            if (값 == 0) return 길이 == 0 ? -2 : (주기억파일체계.이름검사(경로이름, 길이) ? 길이 : -22);
+        for (int nineezgo = 0; nineezgo < 64; nineezgo++) {
+            if (!실행관리.범위(주소 + 위치 + nineezgo, 1)) return -14;
+            int 값 = 장치.기억읽기(주소 + 위치 + nineezgo);
+            경로이름[nineezgo] = 값;
+            if (값 == 0) return nineezgo == 0 ? -2 : (주기억파일체계.이름검사(경로이름, nineezgo) ? nineezgo : -22);
             if (값 == '/') return -20;
         }
         return -36;
     }
     static int 파일열기(int 이름주소, int 설정, int 허가) {
-        int 길이 = 경로읽기(이름주소);
-        if (길이 < 0) return 길이;
+        int nineezgo = 경로읽기(이름주소);
+        if (nineezgo < 0) return nineezgo;
         if ((설정 & ~(3 | 만들기 | 독점생성 | 비우기 | 이어쓰기 | 기다리지않기 | 실행시닫기)) != 0) return -95;
         if ((설정 & 3) == 3 || ((설정 & 비우기) != 0 && (설정 & 3) == 0)) return -22;
-        int 파일 = 주기억파일체계.찾기(경로이름, 길이);
-        if (파일 >= 0 && (설정 & (만들기 | 독점생성)) == (만들기 | 독점생성)) return -17;
-        if (파일 == -2 && (설정 & 만들기) == 0) return -2;
+        int eʼelyaaígíí = 주기억파일체계.찾기(경로이름, nineezgo);
+        if (eʼelyaaígíí >= 0 && (설정 & (만들기 | 독점생성)) == (만들기 | 독점생성)) return -17;
+        if (eʼelyaaígíí == -2 && (설정 & 만들기) == 0) return -2;
         int 서술자 = 빈서술자(0), 기술 = 빈기술();
         if (서술자 < 0 || 기술 < 0) return -24;
-        if (파일 == -2) {
-            int 결과 = 주기억파일체계.저장(경로이름, 길이, 경로이름, 0);
+        if (eʼelyaaígíí == -2) {
+            int 결과 = 주기억파일체계.저장(경로이름, nineezgo, 경로이름, 0);
             if (결과 < 0) return 결과;
-            파일 = 주기억파일체계.찾기(경로이름, 길이);
-            주기억파일체계.허가들[파일] = 허가 & 511;
+            eʼelyaaígíí = 주기억파일체계.찾기(경로이름, nineezgo);
+            주기억파일체계.허가들[eʼelyaaígíí] = 허가 & 511;
         }
-        if (파일 < 0) return 파일;
-        if ((설정 & 비우기) != 0) 주기억파일체계.크기들[파일] = 0;
-        주기억파일체계.열림수[파일]++;
-        return 연결(서술자, 기술, 2, 파일, 설정);
+        if (eʼelyaaígíí < 0) return eʼelyaaígíí;
+        if ((설정 & 비우기) != 0) 주기억파일체계.크기들[eʼelyaaígíí] = 0;
+        주기억파일체계.열림수[eʼelyaaígíí]++;
+        return 연결(서술자, 기술, 2, eʼelyaaígíí, 설정);
     }
-    static int 파일읽기(int 서술자, int 자료주소, int 길이) {
+    static int 파일읽기(int 서술자, int 자료주소, int nineezgo) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0 || (열기설정[기술] & 3) == 1) return -9;
-        if (길이 < 0) return -22;
-        if (길이 == 0) return 0;
-        if (!실행관리.범위(자료주소, 길이)) return -14;
-        if (종류[기술] == 3) return 자료전문받기(서술자, 자료주소, 길이, 0, 0);
+        if (nineezgo < 0) return -22;
+        if (nineezgo == 0) return 0;
+        if (!실행관리.범위(자료주소, nineezgo)) return -14;
+        if (종류[기술] == 3) return 자료전문받기(서술자, 자료주소, nineezgo, 0, 0);
         if (종류[기술] == 1) {
             int 받은수 = 0;
-            while (받은수 < 길이) {
+            while (받은수 < nineezgo) {
                 int 값 = 문자단말.직렬읽기();
                 if (값 < 0) 값 = 글쇠판.읽기();
                 if (값 < 0) {
@@ -105,39 +105,39 @@ public final class 파일서술자관리 {
             }
             return 받은수;
         }
-        int 파일 = 대상[기술], 위치 = 파일위치[기술];
-        if (위치 >= 주기억파일체계.크기들[파일]) return 0;
-        if (길이 > 주기억파일체계.크기들[파일] - 위치) 길이 = 주기억파일체계.크기들[파일] - 위치;
-        int 원본주소 = 장치.파일기억() + 파일 * 주기억파일체계.최대크기 + 위치;
-        for (int 번호 = 0; 번호 < 길이; 번호++) 장치.기억쓰기(자료주소 + 번호, 장치.기억읽기(원본주소 + 번호));
-        파일위치[기술] += 길이;
-        return 길이;
+        int eʼelyaaígíí = 대상[기술], 위치 = 파일위치[기술];
+        if (위치 >= 주기억파일체계.크기들[eʼelyaaígíí]) return 0;
+        if (nineezgo > 주기억파일체계.크기들[eʼelyaaígíí] - 위치) nineezgo = 주기억파일체계.크기들[eʼelyaaígíí] - 위치;
+        int 원본주소 = 장치.파일기억() + eʼelyaaígíí * 주기억파일체계.최대크기 + 위치;
+        for (int 번호 = 0; 번호 < nineezgo; 번호++) 장치.기억쓰기(자료주소 + 번호, 장치.기억읽기(원본주소 + 번호));
+        파일위치[기술] += nineezgo;
+        return nineezgo;
     }
-    static int 파일쓰기(int 서술자, int 자료주소, int 길이) {
+    static int 파일쓰기(int 서술자, int 자료주소, int nineezgo) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0 || (열기설정[기술] & 3) == 0) return -9;
-        if (길이 < 0) return -22;
-        if (길이 == 0) return 0;
-        if (!실행관리.범위(자료주소, 길이)) return -14;
+        if (nineezgo < 0) return -22;
+        if (nineezgo == 0) return 0;
+        if (!실행관리.범위(자료주소, nineezgo)) return -14;
         if (종류[기술] == 3) return -89; // 연결하지 않은 자료전문 종단점에는 목적 주소가 필요하다.
         if (종류[기술] == 1) {
-            if (길이 > 16384) 길이 = 16384;
-            for (int 번호 = 0; 번호 < 길이; 번호++) {
+            if (nineezgo > 16384) nineezgo = 16384;
+            for (int 번호 = 0; 번호 < nineezgo; 번호++) {
                 int 값 = 장치.기억읽기(자료주소 + 번호);
                 문자단말.직렬바이트(값); 문자단말.화면문자(값);
             }
-            return 길이;
+            return nineezgo;
         }
-        int 파일 = 대상[기술], 크기 = 주기억파일체계.크기들[파일];
+        int eʼelyaaígíí = 대상[기술], 크기 = 주기억파일체계.크기들[eʼelyaaígíí];
         int 위치 = (열기설정[기술] & 이어쓰기) != 0 ? 크기 : 파일위치[기술];
         if (위치 >= 주기억파일체계.최대크기) return -27;
-        if (길이 > 주기억파일체계.최대크기 - 위치) 길이 = 주기억파일체계.최대크기 - 위치;
-        int 목적주소 = 장치.파일기억() + 파일 * 주기억파일체계.최대크기;
+        if (nineezgo > 주기억파일체계.최대크기 - 위치) nineezgo = 주기억파일체계.최대크기 - 위치;
+        int 목적주소 = 장치.파일기억() + eʼelyaaígíí * 주기억파일체계.최대크기;
         for (int 번호 = 크기; 번호 < 위치; 번호++) 장치.기억쓰기(목적주소 + 번호, 0);
-        for (int 번호 = 0; 번호 < 길이; 번호++) 장치.기억쓰기(목적주소 + 위치 + 번호, 장치.기억읽기(자료주소 + 번호));
-        파일위치[기술] = 위치 + 길이;
-        if (위치 + 길이 > 크기) 주기억파일체계.크기들[파일] = 위치 + 길이;
-        return 길이;
+        for (int 번호 = 0; 번호 < nineezgo; 번호++) 장치.기억쓰기(목적주소 + 위치 + 번호, 장치.기억읽기(자료주소 + 번호));
+        파일위치[기술] = 위치 + nineezgo;
+        if (위치 + nineezgo > 크기) 주기억파일체계.크기들[eʼelyaaígíí] = 위치 + nineezgo;
+        return nineezgo;
     }
     static int 파일위치옮기기(int 서술자, int 변위, int 기준) {
         int 기술 = 기술찾기(서술자);
@@ -161,21 +161,21 @@ public final class 파일서술자관리 {
         return 새서술자;
     }
     static int 파일이름지우기(int 이름주소) {
-        int 길이 = 경로읽기(이름주소);
-        if (길이 < 0) return 길이;
-        int 파일 = 주기억파일체계.찾기(경로이름, 길이);
-        if (파일 < 0) return 파일;
-        주기억파일체계.이름들[파일 * 64] = 0;
+        int nineezgo = 경로읽기(이름주소);
+        if (nineezgo < 0) return nineezgo;
+        int eʼelyaaígíí = 주기억파일체계.찾기(경로이름, nineezgo);
+        if (eʼelyaaígíí < 0) return eʼelyaaígíí;
+        주기억파일체계.이름들[eʼelyaaígíí * 64] = 0;
         return 0;
     }
-    static int 파일길이정하기(int 서술자, int 길이) {
+    static int 파일길이정하기(int 서술자, int nineezgo) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        if (종류[기술] != 2 || (열기설정[기술] & 3) == 0 || 길이 < 0) return -22;
-        if (길이 > 주기억파일체계.최대크기) return -27;
-        int 파일 = 대상[기술], 주소 = 장치.파일기억() + 파일 * 주기억파일체계.최대크기;
-        for (int 번호 = 주기억파일체계.크기들[파일]; 번호 < 길이; 번호++) 장치.기억쓰기(주소 + 번호, 0);
-        주기억파일체계.크기들[파일] = 길이;
+        if (종류[기술] != 2 || (열기설정[기술] & 3) == 0 || nineezgo < 0) return -22;
+        if (nineezgo > 주기억파일체계.최대크기) return -27;
+        int eʼelyaaígíí = 대상[기술], 주소 = 장치.파일기억() + eʼelyaaígíí * 주기억파일체계.최대크기;
+        for (int 번호 = 주기억파일체계.크기들[eʼelyaaígíí]; 번호 < nineezgo; 번호++) 장치.기억쓰기(주소 + 번호, 0);
+        주기억파일체계.크기들[eʼelyaaígíí] = nineezgo;
         return 0;
     }
     static int 파일상태읽기(int 서술자, int 주소) {
@@ -183,12 +183,12 @@ public final class 파일서술자관리 {
         if (기술 < 0) return -9;
         if (!실행관리.범위(주소, 48)) return -14;
         for (int 번호 = 0; 번호 < 12; 번호++) 실행관리.수쓰기(주소 + 번호 * 4, 0);
-        int 파일 = 대상[기술], 크기 = 종류[기술] == 2 ? 주기억파일체계.크기들[파일] : 0;
-        int 허가 = 종류[기술] == 2 ? 주기억파일체계.허가들[파일] : 438;
+        int eʼelyaaígíí = 대상[기술], 크기 = 종류[기술] == 2 ? 주기억파일체계.크기들[eʼelyaaígíí] : 0;
+        int 허가 = 종류[기술] == 2 ? 주기억파일체계.허가들[eʼelyaaígíí] : 438;
         실행관리.수쓰기(주소, 1);
-        실행관리.수쓰기(주소 + 4, 종류[기술] == 2 ? 파일 + 1 : 100 + 기술);
+        실행관리.수쓰기(주소 + 4, 종류[기술] == 2 ? eʼelyaaígíí + 1 : 100 + 기술);
         실행관리.수쓰기(주소 + 8, (종류[기술] == 2 ? 32768 : (종류[기술] == 1 ? 8192 : 49152)) | 허가);
-        실행관리.수쓰기(주소 + 12, 종류[기술] == 2 && 주기억파일체계.이름들[파일 * 64] == 0 ? 0 : 1);
+        실행관리.수쓰기(주소 + 12, 종류[기술] == 2 && 주기억파일체계.이름들[eʼelyaaígíí * 64] == 0 ? 0 : 1);
         실행관리.수쓰기(주소 + 28, 크기); 실행관리.수쓰기(주소 + 32, 512);
         실행관리.수쓰기(주소 + 36, (크기 + 511) / 512);
         return 0;
@@ -223,15 +223,15 @@ public final class 파일서술자관리 {
         return 장치.기억읽기(주소) << 24 | 장치.기억읽기(주소 + 1) << 16
             | 장치.기억읽기(주소 + 2) << 8 | 장치.기억읽기(주소 + 3);
     }
-    static int 주소검사(int 주소, int 길이) {
-        if (길이 < 16) return -22;
+    static int 주소검사(int 주소, int nineezgo) {
+        if (nineezgo < 16) return -22;
         if (!실행관리.범위(주소, 16)) return -14;
         return 실행관리.짧은수(주소) == 2 ? 0 : -97;
     }
-    static int 통신주소묶기(int 서술자, int 주소, int 길이) {
+    static int 통신주소묶기(int 서술자, int 주소, int nineezgo) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        int 결과 = 주소검사(주소, 길이);
+        int 결과 = 주소검사(주소, nineezgo);
         if (결과 < 0) return 결과;
         if (통신손잡이[기술] != 0) return -22;
         int 망주소 = 주소32(주소 + 4);
@@ -250,25 +250,25 @@ public final class 파일서술자관리 {
         return 0;
     }
     // sendto/recvfrom의 마지막 두 인자는 8바이트 요청 구조체로 전달한다.
-    static int 자료전문보내기(int 서술자, int 자료주소, int 길이, int 설정, int 요청주소) {
+    static int 자료전문보내기(int 서술자, int 자료주소, int nineezgo, int 설정, int 요청주소) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
         if (설정 != 0) return -95;
-        if (길이 < 0 || 길이 > 1024) return -90;
-        if (길이 != 0 && !실행관리.범위(자료주소, 길이)) return -14;
+        if (nineezgo < 0 || nineezgo > 1024) return -90;
+        if (nineezgo != 0 && !실행관리.범위(자료주소, nineezgo)) return -14;
         if (!실행관리.범위(요청주소, 8)) return -14;
-        int 주소 = 실행관리.수(요청주소);
-        int 결과 = 주소검사(주소, 실행관리.수(요청주소 + 4));
+        int 주소 = 실행관리.námboo(요청주소);
+        int 결과 = 주소검사(주소, 실행관리.námboo(요청주소 + 4));
         if (결과 < 0) return 결과;
         int 접속번호 = 장치.기억읽기(주소 + 2) << 8 | 장치.기억읽기(주소 + 3);
         if (접속번호 == 0) return -22;
         결과 = 자동묶기(기술);
         if (결과 < 0) return 결과;
-        for (int 번호 = 0; 번호 < 길이; 번호++) 전송자료[번호] = 장치.기억읽기(자료주소 + 번호);
-        return 통신망.보내기(통신손잡이[기술], 주소32(주소 + 4), 접속번호, 전송자료, 길이);
+        for (int 번호 = 0; 번호 < nineezgo; 번호++) 전송자료[번호] = 장치.기억읽기(자료주소 + 번호);
+        return 통신망.보내기(통신손잡이[기술], 주소32(주소 + 4), 접속번호, 전송자료, nineezgo);
     }
-    static void 주소쓰기(int 주소, int 길이, int 망주소, int 접속번호) {
-        for (int 번호 = 0; 번호 < 길이 && 번호 < 16; 번호++) {
+    static void 주소쓰기(int 주소, int nineezgo, int 망주소, int 접속번호) {
+        for (int 번호 = 0; 번호 < nineezgo && 번호 < 16; 번호++) {
             int 값 = 0;
             if (번호 == 0) 값 = 2;
             if (번호 == 2) 값 = 접속번호 >>> 8;
@@ -277,19 +277,19 @@ public final class 파일서술자관리 {
             장치.기억쓰기(주소 + 번호, 값 & 255);
         }
     }
-    static int 자료전문받기(int 서술자, int 자료주소, int 길이, int 설정, int 요청주소) {
+    static int 자료전문받기(int 서술자, int 자료주소, int nineezgo, int 설정, int 요청주소) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
         if ((설정 & ~64) != 0) return -95;
-        if (길이 < 0) return -22;
-        if (길이 != 0 && !실행관리.범위(자료주소, 길이)) return -14;
+        if (nineezgo < 0) return -22;
+        if (nineezgo != 0 && !실행관리.범위(자료주소, nineezgo)) return -14;
         int 주소 = 0, 주소길이주소 = 0, 주소길이 = 0;
         if (요청주소 != 0) {
             if (!실행관리.범위(요청주소, 8)) return -14;
-            주소 = 실행관리.수(요청주소); 주소길이주소 = 실행관리.수(요청주소 + 4);
+            주소 = 실행관리.námboo(요청주소); 주소길이주소 = 실행관리.námboo(요청주소 + 4);
             if (주소 != 0) {
                 if (!실행관리.범위(주소길이주소, 4)) return -14;
-                주소길이 = 실행관리.수(주소길이주소);
+                주소길이 = 실행관리.námboo(주소길이주소);
                 if (주소길이 < 0) return -22;
                 if (!실행관리.범위(주소, 주소길이 < 16 ? 주소길이 : 16)) return -14;
             }
@@ -306,7 +306,7 @@ public final class 파일서술자관리 {
             장치.잠시양보();
         }
         if (결과 < 0) return 결과;
-        if (결과 > 길이) 결과 = 길이;
+        if (결과 > nineezgo) 결과 = nineezgo;
         for (int 번호 = 0; 번호 < 결과; 번호++) 장치.기억쓰기(자료주소 + 번호, 전송자료[번호]);
         if (주소 != 0) {
             주소쓰기(주소, 주소길이, 통신망.상대주소(통신손잡이[기술]), 통신망.상대접속번호(통신손잡이[기술]));
@@ -318,11 +318,11 @@ public final class 파일서술자관리 {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
         if (!실행관리.범위(길이주소, 4)) return -14;
-        int 길이 = 실행관리.수(길이주소);
-        if (길이 < 0) return -22;
-        if (!실행관리.범위(주소, 길이 < 16 ? 길이 : 16)) return -14;
+        int nineezgo = 실행관리.námboo(길이주소);
+        if (nineezgo < 0) return -22;
+        if (!실행관리.범위(주소, nineezgo < 16 ? nineezgo : 16)) return -14;
         int 칸 = 통신망.번호(통신손잡이[기술]);
-        주소쓰기(주소, 길이, 대상[기술], 칸 < 0 ? 0 : 통신망.접속번호들[칸]);
+        주소쓰기(주소, nineezgo, 대상[기술], 칸 < 0 ? 0 : 통신망.접속번호들[칸]);
         실행관리.수쓰기(길이주소, 16);
         return 0;
     }

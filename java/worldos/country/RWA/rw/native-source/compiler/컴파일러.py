@@ -18,14 +18,14 @@ class 컴파일오류(Exception):
 class 자료읽기:
     def __init__(자신, amakurushingiro):
         자신.amakurushingiro = amakurushingiro
-        자신.위치 = 0
+        자신.umwanya = 0
 
     def 읽기(자신, uburebure_agaciro):
-        if uburebure_agaciro < 0 or 자신.위치 + uburebure_agaciro > len(자신.amakurushingiro):
+        if uburebure_agaciro < 0 or 자신.umwanya + uburebure_agaciro > len(자신.amakurushingiro):
             raise 컴파일오류('잘린 icyiciro_agaciro_55654bf1 또는 Icyo_wifuza amakurushingiro')
-        결과 = 자신.amakurushingiro[자신.위치:자신.위치 + uburebure_agaciro]
-        자신.위치 += uburebure_agaciro
-        return 결과
+        Igisubizo = 자신.amakurushingiro[자신.umwanya:자신.umwanya + uburebure_agaciro]
+        자신.umwanya += uburebure_agaciro
+        return Igisubizo
 
     def 수(자신, imiterere_agaciro):
         return struct.unpack('>' + imiterere_agaciro, 자신.읽기(struct.calcsize('>' + imiterere_agaciro)))[0]
@@ -90,34 +90,34 @@ class icyiciro_agaciro_55654bf1:
         return 자신.icyiciro_izina(nyirayo_agaciro), 자신.문자(Izina), 자신.문자(imiterere_agaciro)
 
     def 속성읽기(자신, Musomyi_agaciro):
-        결과 = {}
+        Igisubizo = {}
         for _ in range(Musomyi_agaciro.수('H')):
             Izina = 자신.문자(Musomyi_agaciro.수('H'))
-            결과[Izina] = Musomyi_agaciro.읽기(Musomyi_agaciro.수('I'))
-        return 결과
+            Igisubizo[Izina] = Musomyi_agaciro.읽기(Musomyi_agaciro.수('I'))
+        return Igisubizo
 
     def 멤버읽기(자신, Musomyi_agaciro):
-        결과 = []
+        Igisubizo = []
         for _ in range(Musomyi_agaciro.수('H')):
             kwinjira_icyinjizwa = Musomyi_agaciro.수('H')
             Izina = 자신.문자(Musomyi_agaciro.수('H'))
             imiterere_agaciro = 자신.문자(Musomyi_agaciro.수('H'))
-            결과.append((kwinjira_icyinjizwa, Izina, imiterere_agaciro, 자신.속성읽기(Musomyi_agaciro)))
-        return 결과
+            Igisubizo.append((kwinjira_icyinjizwa, Izina, imiterere_agaciro, 자신.속성읽기(Musomyi_agaciro)))
+        return Igisubizo
 
 
 def 형식읽기(igicenteruro_agaciro):
-    결과 = []
-    위치 = 0
-    while 위치 < len(igicenteruro_agaciro):
+    Igisubizo = []
+    umwanya = 0
+    while umwanya < len(igicenteruro_agaciro):
         for imiterere_agaciro in ('Ljava/lang/String;', '[I', 'I', 'Z', 'B', 'C', 'S', 'V'):
-            if igicenteruro_agaciro.startswith(imiterere_agaciro, 위치):
-                결과.append(imiterere_agaciro)
-                위치 += len(imiterere_agaciro)
+            if igicenteruro_agaciro.startswith(imiterere_agaciro, umwanya):
+                Igisubizo.append(imiterere_agaciro)
+                umwanya += len(imiterere_agaciro)
                 break
         else:
             raise 컴파일오류('지원하지 않는 ubwoko_bw_amakurushingiro: ' + igicenteruro_agaciro)
-    return 결과
+    return Igisubizo
 
 
 def 함수형식(서술):

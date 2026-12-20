@@ -7,7 +7,7 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 
 ## jenga_chanzo 경로의 kitenganishi_thamani_d8ba4873
 
-| lengo | 입력과 결과 | tekeleza_amri sharti |
+| lengo | 입력과 tokeo | tekeleza_amri sharti |
 |---|---|---|
 | `linux`, `kernel`, `user` | 제한된 Java → 자체 x86 AOT → ELF32 | 해당 CPU·자체 ABI |
 | `arm64.py` | 제한된 Java class → freestanding C → AArch64 | 자체 ARM64 kiini_thamani_0611a8a8/mtumiaji ABI |
@@ -17,13 +17,13 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 OpenJDK는 Java faili 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI UNGANISHA,
 tabaka_thamani_55654bf1 라이브러리의 C/C++ 구현, programu_droo_ya_programu, moduli_thamani jenga_picha 및 생성 도구를 함께 빌드한다.
 따라서 자체 AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
-공식 절차는 [OpenJDK jenga_mfumo 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
+공식 절차는 [OpenJDK jenga_mfumo Nyaraka](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
 
 ## chanzo_mti jenga_mfumo amri
 
 호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ 컴파일러·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux maktaba 빌드에는 X11·fonti_thamani 등의
-개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
+khuendelea 헤더를 준비한다. Swing/AWT의 Linux maktaba 빌드에는 X11·fonti_thamani 등의
+khuendelea 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
 cd /home/user/jkoros
@@ -40,7 +40,7 @@ chanzo_mti·jenga_mfumo·부트 JDK 경로에 공백을 허용하지 않는다. 
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI maktaba
-- `jkoros-openjdk-build.json`: hatua_thamani·amri·chanzo_mti 식별 kali_faili·성공/kushindwa_thamani·ABI 검사
+- `jkoros-openjdk-build.json`: hatua_thamani·amri·chanzo_mti 식별 kali_faili·mafanikio/kushindwa_thamani·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 batli_thamani
 
 실패하면 toka_programu 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -79,7 +79,7 @@ java·javac tekeleza_amri 시험을 통과했다. 기존 컴파일러 회귀 시
 java·libjvm 해시가 일치하는지도 확인한 결과다.
 
 [jenga_mfumo batli_REKODI](build/openjdk-port/linux-x86_64/jkoros-openjdk-build.json)의 `passed`와
-[tekeleza_amri 시험](build/openjdk-port/smoke/report.json)을 각각 확인한다.
+[tekeleza_amri Majaribio](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 tekeleza_amri 시험은 새로 빌드한 java/javac로 한글 chanzo_mti, long/double, UTF-8 faili,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
 `window_tested: false`인 결과는 halisi_data JFrame 화면 시험을 뜻하지 않는다.
@@ -94,7 +94,7 @@ python3 compiler/test_openjdk_image.py \
 경로만 지정해 실행할 수 없으며, 준비한 musl 환경 또는 일치하는 Linux 환경이 필요하다.
 Raspberry Pi용 ARM64 산출물이라고 표시하지 않는다.
 
-준비된 이 작업 공간에서는 다음 단축 명령으로 같은 musl 환경을 사용한다.
+준비된 이 작업 공간에서는 Mbele 단축 명령으로 같은 musl 환경을 사용한다.
 mtumiaji·마운트·PID 네임스페이스를 허용하는 호스트에서 실행하며, `build`는 앞의 고정 chanzo_mti/전용 환경을 재사용한다. 마운트는 새 네임스페이스 안에서만 생성되고 종료하면 사라진다. 네임스페이스를 사용할 수 없으면 `openjdk_local.py --proot build` 형식의 느린 대체 경로가 있다.
 
 ```sh
@@ -174,12 +174,12 @@ OpenJDK의 네이티브 VM도 mfumo_endeshi ABI를 갖춘 mtumiaji 프로그램�
    구현한 Nyuma_thamani 자체 kiini_thamani_0611a8a8 안에서 `javac Hello.java`, `java Hello`를 확인한다.
 6. **GUI와 외부 네트워크**: AWT/Java2D의 dirisha·입력·fonti_thamani 백엔드와 halisi_data NIC/TCP/IP를
    이식한다. 현재 자체 Swing 부분집합이나 루프백 API가 OpenJDK의 구현을 대신하지 않는다.
-7. **hakikisha**: 단계별 OS ABI 시험, OpenJDK jtreg 시험, GUI/한글/네트워크 부하 시험,
-   halisi_data Pi4 검증을 수행한다. 일부 시험 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.
+7. **hakikisha**: 단계별 OS ABI Majaribio, OpenJDK jtreg Majaribio, GUI/한글/네트워크 부하 Majaribio,
+   halisi_data Pi4 검증을 수행한다. 일부 Majaribio 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.
 
 근거가 되는 OpenJDK msimbo_thamani:
 [POSIX kumbukumbu_data·OS 구현](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/posix/os_posix.cpp),
-[Linux AArch64 OS 경계](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
+[Linux AArch64 OS mpaka](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
 [Linux 스레드·신호·kumbukumbu_data Mchakato_thamani_ingizo](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/linux/os_linux.cpp).
 
 자체 Java AOT 자체를 OpenJDK의 Java msimbo_thamani 전체를 처리하도록 확장하는 경로도 별도 개발이다.

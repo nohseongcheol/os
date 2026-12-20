@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_ᐅᖃᐅᓯᖅ	functional-proposal
+test_언어	test_ᐅᖃᐅᓰᑦ	functional-proposal
 가닥	aqqusiqtarvik_atuutilik	functional-proposal
 가닥객체	aqqusiqtarvik_kisu	functional-proposal
 가닥대상	aqqusiqtarvik_turaagaq	functional-proposal
@@ -14,6 +16,7 @@ original	localized	status
 가상주소	saqqijaanganngittuq_turaarut	functional-proposal
 가상표시장치	saqqijaanganngittuq_saqqijaarli	functional-proposal
 가상호출	saqqijaanganngittuq_Uqaalaniq	functional-proposal
+가운데	ᕿᑎᖅ	functional-proposal
 가지	avalangajuq_atuutilik	functional-proposal
 감시	qarasaujaup_saqqijaarutinga_atuutilik	functional-proposal
 감시경로	qarasaujaup_saqqijaarutinga_aqqut	functional-proposal
@@ -142,6 +145,7 @@ original	localized	status
 넘침	tatattuq_atuutilik	functional-proposal
 넘침여부	tatattuq	functional-proposal
 누르기	naqilli_tikkuagaq	functional-proposal
+단어	ᐅᖃᐅᓯᖅ	functional-proposal
 단위	atauttimiittut_atuutilik	functional-proposal
 단추	tikkuagaq	functional-proposal
 닫기	matuli	functional-proposal
@@ -151,6 +155,7 @@ original	localized	status
 대화	ilaliujjarvilik_piliriaq	functional-proposal
 대화허용	Pijunnaqtilli_ilaliujjarvilik	functional-proposal
 대화형	ilaliujjarvilik	functional-proposal
+덧셈	ᑲᑎᑎᕆᓂᖅ	functional-proposal
 도구글자	sanajjut_immikkuuqtuq	functional-proposal
 도구닫기	sanajjut_matuli	functional-proposal
 도구바이트쓰기	sanajjut_titiraq_byte	functional-proposal
@@ -169,6 +174,7 @@ original	localized	status
 되돌림길이	utiqtilli_takininga	functional-proposal
 되돌림자료	utiqtilli_titiqqat	functional-proposal
 되돌림저장	pigiarvissaq	functional-proposal
+둘	ᒪᕐᕉᒃ	functional-proposal
 뒤	Utimut_atuutilik	functional-proposal
 뒤길이	Utimut_atuutilik_takininga	functional-proposal
 뒤형	Utimut_atuutilik_qanuittuuninga	functional-proposal
@@ -350,6 +356,7 @@ original	localized	status
 상태설정	attiqsimaniit_qanuilinganiq	functional-proposal
 상태열	qanuilinganiq_utaqqivik	functional-proposal
 상태포트	qanuilinganiq_kapputigaq	functional-proposal
+색	ᐊᒥᐊᑦ	functional-proposal
 서버	ikiaqqitittivik_atuutilik	functional-proposal
 서버연결접속번호	ikiaqqitittivik_ingirrania_aulataup_kapputigaq	functional-proposal
 서버원문	ikiaqqitittivik_pivviujuq	functional-proposal
@@ -358,6 +365,7 @@ original	localized	status
 선택사항	Qanuqtuurutit	functional-proposal
 설치	ilili_atuutilik	functional-proposal
 설치경로	ilisiniq_aqqut	functional-proposal
+셋째	ᐱᖓᓱᑦ	functional-proposal
 셸	piqujijjutiliriji	functional-proposal
 셸문법	piqujijjutiliriji_syntax	functional-proposal
 셸암호	piqujijjutiliriji_isirut	functional-proposal
@@ -370,6 +378,7 @@ original	localized	status
 속성이름	piuluqqutit_atiq	functional-proposal
 손잡이	nuuttarut_atuutilik	functional-proposal
 송신	nassiutili_atuutilik	functional-proposal
+수	ᓈᓴᐅᑦ	functional-proposal
 수16	naasaut_16	functional-proposal
 수32	naasaut_32	functional-proposal
 수동배치	namminiq_kamagilugu_ilinganinga	functional-proposal
@@ -531,6 +540,7 @@ original	localized	status
 자료형	titiqqat_qanuittut	functional-proposal
 자르기	nakalli_atuutilik	functional-proposal
 자리값	nalunaiqsimavik_atuutilik	functional-proposal
+자바	Java	functional-proposal
 자식	surusiq_atuutilik	functional-proposal
 자식공간	surusiq_SPACEBAR	functional-proposal
 자식요소	atavilik	functional-proposal
@@ -728,6 +738,7 @@ original	localized	status
 틀명령	avalu_maligialiit	functional-proposal
 틀처리	Pivallianiq_avalu	functional-proposal
 틀초기화	aturunnaqsili_avalu	functional-proposal
+파이썬	Python	functional-proposal
 파일	ini	functional-proposal
 파일객체열기	matuirli_ini_kisu	functional-proposal
 파일기술자	ini_nuuttarut	functional-proposal
@@ -795,6 +806,7 @@ original	localized	status
 필드	kisumuungavik_atuutilik	functional-proposal
 필드상수	kisumuungavik_surragunnangittuq	functional-proposal
 필드이름	kisumuungaviup_atinga	functional-proposal
+하나	ᐊᑕᐅᓯᖅ	functional-proposal
 한국	ᑲᓇᑕᒥ	functional-proposal
 할일	sujassaq_sugiarut	functional-proposal
 함수	sugiakkannirut_atuutilik	functional-proposal

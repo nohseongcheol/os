@@ -1,20 +1,31 @@
-#include "../명명/기계연결이름.h"
+#include "../adlandırma/makineBağlantıAdları.h"
 /* Small native runtime for jaot's explicitly checked static Java subset. */
-#include "호출.h"
+#include "çağrıYap.h"
 #include "Dosya_ABI.h"
 typedef unsigned long makine_Word;
-static makine_Word dinamik_bellek[8192];static unsigned 사용량;
-void 자바실패(void){const char metin[]="AOT runtime error\n";yazma_Dosya_veri(2,metin,sizeof(metin)-1);사용자호출(6,1,0,0,0,0,0);for(;;){}}
-void 자바쌓기(makine_Word *yığın_belleği,int *깊이,makine_Word değer){if(*깊이<0||*깊이>=128)자바실패();yığın_belleği[(*깊이)++]=değer;}
-makine_Word 자바꺼내기(makine_Word *yığın_belleği,int *깊이){if(*깊이<=0||*깊이>128)자바실패();return yığın_belleği[--*깊이];}
-makine_Word 자바배열(int öğe_BAĞ_DEĞ_SAY){if(öğe_BAĞ_DEĞ_SAY<0||(unsigned)öğe_BAĞ_DEĞ_SAY+1>8192-사용량)자바실패();makine_Word*veri_konum=dinamik_bellek+사용량;사용량+=öğe_BAĞ_DEĞ_SAY+1;veri_konum[0]=öğe_BAĞ_DEĞ_SAY;return (makine_Word)veri_konum;}
-makine_Word *자바색인(makine_Word nesne_Başvuru,int öğe_BAĞ_DEĞ_SAY){makine_Word*veri_konum=(makine_Word*)nesne_Başvuru;if(!veri_konum||öğe_BAĞ_DEĞ_SAY<0||(makine_Word)öğe_BAĞ_DEĞ_SAY>=veri_konum[0])자바실패();return veri_konum+öğe_BAĞ_DEĞ_SAY+1;}
-int 자바길이(makine_Word nesne_Başvuru){if(!nesne_Başvuru)자바실패();return *(makine_Word*)nesne_Başvuru;}
-int 자바나누기(int x_koordinatı,int Y_koordinat,int 나머지){if(!Y_koordinat)자바실패();if(x_koordinatı==(-2147483647-1)&&Y_koordinat==-1)return 나머지?0:x_koordinatı;return 나머지?x_koordinatı%Y_koordinat:x_koordinatı/Y_koordinat;}
-static unsigned süre_değer(const char*dize_veri){unsigned öğe_BAĞ_DEĞ_SAY=0;if(!dize_veri)자바실패();while(dize_veri[öğe_BAĞ_DEĞ_SAY])öğe_BAĞ_DEĞ_SAY++;return öğe_BAĞ_DEĞ_SAY;}
-void 자바출력(makine_Word veri_konum,int 수치,int 줄바꿈){
-    if(수치){char SANİYE_değer[16];unsigned öğe_BAĞ_DEĞ_SAY=0;int değer=(int)veri_konum;unsigned 부호없는값=değer<0?0-(unsigned)değer:değer;do{SANİYE_değer[öğe_BAĞ_DEĞ_SAY++]='0'+부호없는값%10;부호없는값/=10;}while(부호없는값);if(değer<0)SANİYE_değer[öğe_BAĞ_DEĞ_SAY++]='-';while(öğe_BAĞ_DEĞ_SAY)yazma_Dosya_veri(1,SANİYE_değer+--öğe_BAĞ_DEĞ_SAY,1);}
-    else{const char*dize_veri=veri_konum?(const char*)veri_konum:"null";yazma_Dosya_veri(1,dize_veri,süre_değer(dize_veri));}if(줄바꿈)yazma_Dosya_veri(1,"\n",1);
+static makine_Word dinamik_bellek[8192];static unsigned kullanılanKapasite;
+void javaBaşarısızlığı(void){const char metin[]="AOT runtime error\n";yazma_Dosya_veri(2,metin,sizeof(metin)-1);kullanıcıÇağrısı(6,1,0,0,0,0,0);for(;;){}}
+void javaYığınınaEkle(makine_Word *yığın_belleği,int *derinlikDeğeri,makine_Word değer){if(*derinlikDeğeri<0||*derinlikDeğeri>=128)javaBaşarısızlığı();yığın_belleği[(*derinlikDeğeri)++]=değer;}
+makine_Word javaYığınındanÇıkar(makine_Word *yığın_belleği,int *derinlikDeğeri){if(*derinlikDeğeri<=0||*derinlikDeğeri>128)javaBaşarısızlığı();return yığın_belleği[--*derinlikDeğeri];}
+makine_Word javaDizisi(int öğe_BAĞ_DEĞ_SAY){if(öğe_BAĞ_DEĞ_SAY<0||(unsigned)öğe_BAĞ_DEĞ_SAY+1>8192-kullanılanKapasite)javaBaşarısızlığı();makine_Word*veri_konum=dinamik_bellek+kullanılanKapasite;kullanılanKapasite+=öğe_BAĞ_DEĞ_SAY+1;veri_konum[0]=öğe_BAĞ_DEĞ_SAY;return (makine_Word)veri_konum;}
+makine_Word *javaDizini(makine_Word nesne_Başvuru,int öğe_BAĞ_DEĞ_SAY){makine_Word*veri_konum=(makine_Word*)nesne_Başvuru;if(!veri_konum||öğe_BAĞ_DEĞ_SAY<0||(makine_Word)öğe_BAĞ_DEĞ_SAY>=veri_konum[0])javaBaşarısızlığı();return veri_konum+öğe_BAĞ_DEĞ_SAY+1;}
+int javaUzunluğu(makine_Word nesne_Başvuru){if(!nesne_Başvuru)javaBaşarısızlığı();return *(makine_Word*)nesne_Başvuru;}
+int javaBöl(int x_koordinatı,int Y_koordinat,int kalanDeğeri){if(!Y_koordinat)javaBaşarısızlığı();if(x_koordinatı==(-2147483647-1)&&Y_koordinat==-1)return kalanDeğeri?0:x_koordinatı;return kalanDeğeri?x_koordinatı%Y_koordinat:x_koordinatı/Y_koordinat;}
+static unsigned süre_değer(const char*dize_veri){unsigned öğe_BAĞ_DEĞ_SAY=0;if(!dize_veri)javaBaşarısızlığı();while(dize_veri[öğe_BAĞ_DEĞ_SAY])öğe_BAĞ_DEĞ_SAY++;return öğe_BAĞ_DEĞ_SAY;}
+void javaYazdır(makine_Word veri_konum,int sayısalDeğer,int satırSonu){
+    if(sayısalDeğer){char SANİYE_değer[16];unsigned öğe_BAĞ_DEĞ_SAY=0;int değer=(int)veri_konum;unsigned işaretsizDeğer=değer<0?0-(unsigned)değer:değer;do{SANİYE_değer[öğe_BAĞ_DEĞ_SAY++]='0'+işaretsizDeğer%10;işaretsizDeğer/=10;}while(işaretsizDeğer);if(değer<0)SANİYE_değer[öğe_BAĞ_DEĞ_SAY++]='-';while(öğe_BAĞ_DEĞ_SAY)yazma_Dosya_veri(1,SANİYE_değer+--öğe_BAĞ_DEĞ_SAY,1);}
+    else{const char*dize_veri=veri_konum?(const char*)veri_konum:"null";yazma_Dosya_veri(1,dize_veri,süre_değer(dize_veri));}if(satırSonu)yazma_Dosya_veri(1,"\n",1);
 }
-makine_Word 자바파일쓰기(makine_Word yol,makine_Word değer){const char*dize_veri=(const char*)değer;unsigned öğe_BAĞ_DEĞ_SAY=süre_değer(dize_veri);int dosya_tanıtıcısı=açık_Dosya((const char*)yol,sadece_yazılabilir_değer|없으면만들기|kesmek_içindekiler,0600);if(dosya_tanıtıcısı<0)자바실패();int 반환값=yazma_Dosya_veri(dosya_tanıtıcısı,dize_veri,öğe_BAĞ_DEĞ_SAY);Kapat_Dosya(dosya_tanıtıcısı);if(반환값!=(int)öğe_BAĞ_DEĞ_SAY)자바실패();return 0;}
-makine_Word 자바파일읽기(makine_Word yol){int dosya_tanıtıcısı=açık_Dosya((const char*)yol,salt_okunur_değer,0);if(dosya_tanıtıcısı<0)자바실패();int öğe_BAĞ_DEĞ_SAY=dosya_boyutu(dosya_tanıtıcısı);if(öğe_BAĞ_DEĞ_SAY<0||öğe_BAĞ_DEĞ_SAY>16384||(unsigned)(öğe_BAĞ_DEĞ_SAY+8)/8>8192-사용량)자바실패();char*veri_konum=(char*)(dinamik_bellek+사용량);사용량+=(öğe_BAĞ_DEĞ_SAY+8)/8;int 반환값=파일자료읽기(dosya_tanıtıcısı,veri_konum,öğe_BAĞ_DEĞ_SAY);Kapat_Dosya(dosya_tanıtıcısı);if(반환값!=öğe_BAĞ_DEĞ_SAY)자바실패();veri_konum[öğe_BAĞ_DEĞ_SAY]=0;return (makine_Word)veri_konum;}
+makine_Word javaDosyayaYaz(makine_Word yol,makine_Word değer){const char*dize_veri=(const char*)değer;unsigned öğe_BAĞ_DEĞ_SAY=süre_değer(dize_veri);int dosya_tanıtıcısı=açık_Dosya((const char*)yol,sadece_yazılabilir_değer|YoksaOluştur|kesmek_içindekiler,0600);if(dosya_tanıtıcısı<0)javaBaşarısızlığı();int dönenDeğer=yazma_Dosya_veri(dosya_tanıtıcısı,dize_veri,öğe_BAĞ_DEĞ_SAY);Kapat_Dosya(dosya_tanıtıcısı);if(dönenDeğer!=(int)öğe_BAĞ_DEĞ_SAY)javaBaşarısızlığı();return 0;}
+makine_Word javaDosyadanOku(makine_Word yol){int dosya_tanıtıcısı=açık_Dosya((const char*)yol,salt_okunur_değer,0);if(dosya_tanıtıcısı<0)javaBaşarısızlığı();int öğe_BAĞ_DEĞ_SAY=dosya_boyutu(dosya_tanıtıcısı);if(öğe_BAĞ_DEĞ_SAY<0||öğe_BAĞ_DEĞ_SAY>16384||(unsigned)(öğe_BAĞ_DEĞ_SAY+8)/8>8192-kullanılanKapasite)javaBaşarısızlığı();char*veri_konum=(char*)(dinamik_bellek+kullanılanKapasite);kullanılanKapasite+=(öğe_BAĞ_DEĞ_SAY+8)/8;int dönenDeğer=dosyaVerisiniOku(dosya_tanıtıcısı,veri_konum,öğe_BAĞ_DEĞ_SAY);Kapat_Dosya(dosya_tanıtıcısı);if(dönenDeğer!=öğe_BAĞ_DEĞ_SAY)javaBaşarısızlığı();veri_konum[öğe_BAĞ_DEĞ_SAY]=0;return (makine_Word)veri_konum;}
+
+extern __typeof__(javaUzunluğu) jlength __attribute__((alias("javaUzunluğu")));
+extern __typeof__(javaYığınındanÇıkar) jpop __attribute__((alias("javaYığınındanÇıkar")));
+extern __typeof__(javaBöl) jdivide __attribute__((alias("javaBöl")));
+extern __typeof__(javaDizisi) jarray __attribute__((alias("javaDizisi")));
+extern __typeof__(javaDizini) jindex __attribute__((alias("javaDizini")));
+extern __typeof__(javaBaşarısızlığı) jfail __attribute__((alias("javaBaşarısızlığı")));
+extern __typeof__(javaYığınınaEkle) jpush __attribute__((alias("javaYığınınaEkle")));
+extern __typeof__(javaYazdır) jprint __attribute__((alias("javaYazdır")));
+extern __typeof__(javaDosyayaYaz) jfwrite __attribute__((alias("javaDosyayaYaz")));
+extern __typeof__(javaDosyadanOku) jfread __attribute__((alias("javaDosyadanOku")));

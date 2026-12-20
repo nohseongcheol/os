@@ -329,11 +329,20 @@
     "native_review": "pending"
   },
   "source": {
-    "text": "source",
-    "identifier": "source",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Ngièn-sṳ́-mâ",
+    "identifier": "Ngièn_sṳ́_mâ",
+    "status": "proposal",
+    "source": "Wikidata Q128751",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "source",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://www.wikidata.org/wiki/Special:PermanentLink/2556558987"
+    ]
   },
   "split": {
     "text": "split",

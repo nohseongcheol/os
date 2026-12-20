@@ -3,7 +3,7 @@ package Keeniyaa.JKenOS.핵심;
 
 import Keeniyaa.JKenOS.기억공간.기억공간관리자;
 import Keeniyaa.JKenOS.기억공간.쪽관리자;
-import Keeniyaa.JKenOS.입력.입력관리자;
+import Keeniyaa.JKenOS.Naqa.입력관리자;
 import Keeniyaa.JKenOS.작업.과정;
 import Keeniyaa.JKenOS.작업.배정기;
 import Keeniyaa.JKenOS.체계호출.체계호출;

@@ -20,14 +20,14 @@ class 자료읽기:
         자신.자료 = 자료
         자신.Positschoon = 0
 
-    def Lesen(자신, 길이):
-        if 길이 < 0 or 자신.Positschoon + 길이 > len(자신.자료):
+    def Lesen(자신, Längd):
+        if Längd < 0 or 자신.Positschoon + Längd > len(자신.자료):
             raise 컴파일오류('잘린 클래스 또는 Order 자료')
-        결과 = 자신.자료[자신.Positschoon:자신.Positschoon + 길이]
-        자신.Positschoon += 길이
+        결과 = 자신.자료[자신.Positschoon:자신.Positschoon + Längd]
+        자신.Positschoon += Längd
         return 결과
 
-    def 수(자신, 형식):
+    def Nummer(자신, 형식):
         return struct.unpack('>' + 형식, 자신.Lesen(struct.calcsize('>' + 형식)))[0]
 
 
@@ -41,36 +41,36 @@ class 클래스:
     def __init__(자신, PADD):
         자신.PADD = PADD
         읽개 = 자료읽기(PADD.read_bytes())
-        if 읽개.수('I') != 0xcafebabe:
+        if 읽개.Nummer('I') != 0xcafebabe:
             raise 컴파일오류('Java 클래스 표식이 아님')
         읽개.Lesen(4)
-        개수 = 읽개.수('H')
+        개수 = 읽개.Nummer('H')
         자신.상수 = [None] * 개수
         번호 = 1
         while 번호 < 개수:
-            종류 = 읽개.수('B')
+            종류 = 읽개.Nummer('B')
             if 종류 == 1:
-                값 = 수정유티에프해독(읽개.Lesen(읽개.수('H')))
+                Wert = 수정유티에프해독(읽개.Lesen(읽개.Nummer('H')))
             elif 종류 == 3:
-                값 = 읽개.수('i')
+                Wert = 읽개.Nummer('i')
             elif 종류 == 4:
-                값 = 읽개.Lesen(4)
+                Wert = 읽개.Lesen(4)
             elif 종류 in (5, 6):
-                값 = 읽개.Lesen(8)
+                Wert = 읽개.Lesen(8)
             elif 종류 in (7, 8, 16):
-                값 = 읽개.수('H')
+                Wert = 읽개.Nummer('H')
             elif 종류 in (9, 10, 11, 12, 18):
-                값 = (읽개.수('H'), 읽개.수('H'))
+                Wert = (읽개.Nummer('H'), 읽개.Nummer('H'))
             elif 종류 == 15:
-                값 = (읽개.수('B'), 읽개.수('H'))
+                Wert = (읽개.Nummer('B'), 읽개.Nummer('H'))
             else:
                 raise 컴파일오류('지원하지 않는 상수 종류: {}'.format(종류))
-            자신.상수[번호] = (종류, 값)
+            자신.상수[번호] = (종류, Wert)
             번호 += 2 if 종류 in (5, 6) else 1
-        자신.접근 = 읽개.수('H')
-        자신.Naam = 자신.클래스명(읽개.수('H'))
-        부모 = 읽개.수('H')
-        if 자신.클래스명(부모) != 'java/lang/Object' or 읽개.수('H') != 0:
+        자신.접근 = 읽개.Nummer('H')
+        자신.Naam = 자신.클래스명(읽개.Nummer('H'))
+        부모 = 읽개.Nummer('H')
+        if 자신.클래스명(부모) != 'java/lang/Object' or 읽개.Nummer('H') != 0:
             raise 컴파일오류(자신.Naam + ': 상속 및 인터페이스는 아직 지원하지 않음')
         자신.필드 = 자신.멤버읽기(읽개)
         자신.함수 = 자신.멤버읽기(읽개)
@@ -91,17 +91,17 @@ class 클래스:
 
     def 속성읽기(자신, 읽개):
         결과 = {}
-        for _ in range(읽개.수('H')):
-            Naam = 자신.문자(읽개.수('H'))
-            결과[Naam] = 읽개.Lesen(읽개.수('I'))
+        for _ in range(읽개.Nummer('H')):
+            Naam = 자신.문자(읽개.Nummer('H'))
+            결과[Naam] = 읽개.Lesen(읽개.Nummer('I'))
         return 결과
 
     def 멤버읽기(자신, 읽개):
         결과 = []
-        for _ in range(읽개.수('H')):
-            접근 = 읽개.수('H')
-            Naam = 자신.문자(읽개.수('H'))
-            형식 = 자신.문자(읽개.수('H'))
+        for _ in range(읽개.Nummer('H')):
+            접근 = 읽개.Nummer('H')
+            Naam = 자신.문자(읽개.Nummer('H'))
+            형식 = 자신.문자(읽개.Nummer('H'))
             결과.append((접근, Naam, 형식, 자신.속성읽기(읽개)))
         return 결과
 
@@ -129,7 +129,7 @@ def 함수형식(서술):
     return Argumenten, 반환
 
 
-def 기호(종류, *부분):
+def Teken(종류, *부분):
     Born = '\x00'.join(부분).encode('utf-8')
     return 'j_{}_{}'.format(종류, hashlib.sha256(Born).hexdigest()[:24])
 
@@ -143,7 +143,7 @@ def 실행(Argumenten=None):
     해석기.add_argument('--bundle-runtime', help='실행 파일과 함께 제공할 같은 CPU/OS용 JDK/JRE 디렉터리')
     해석기.add_argument('--cc', default='cc', help='OpenJDK 실행기/소스 빌드의 C 컴파일러')
     해석기.add_argument('--cxx', help='openjdk-build의 C++ 컴파일러')
-    해석기.add_argument('--jobs', type=int, default=2, help='openjdk-build의 빌드 작업 수')
+    해석기.add_argument('--jobs', type=int, default=2, help='openjdk-build의 빌드 작업 Nummer')
     해석기.add_argument('--openjdk-target', help='공식 OpenJDK 교차 빌드 대상 (예: aarch64-linux-gnu)')
     해석기.add_argument('--sysroot', help='교차 빌드 대상의 libc/헤더/라이브러리 루트')
     해석기.add_argument('--configure-arg', action='append', default=[], help='공식 configure에 전달할 옵션; --configure-arg=--옵션 형식')

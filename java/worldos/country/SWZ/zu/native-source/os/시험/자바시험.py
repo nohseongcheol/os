@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from 사용자통신시험 import utalagu_umshini, 위치
+from 사용자통신시험 import utalagu_umshini, Isimo
 
 
 def hlela_inani(umshini, Igama, Okuqukethwe_inani, Store_inani=True):
@@ -29,7 +29,7 @@ def hlela_inani(umshini, Igama, Okuqukethwe_inani, Store_inani=True):
 
 
 def ifayela_ikheli():
-    결과 = subprocess.check_output(['nm', '-n', str(위치 / 'build/kernel.elf')], universal_newlines=True)
+    결과 = subprocess.check_output(['nm', '-n', str(Isimo / 'build/kernel.elf')], universal_newlines=True)
     for umugqa in 결과.splitlines():
         if umugqa.endswith(' ram_files'):
             return int(umugqa.split()[0], 16)
@@ -49,7 +49,7 @@ def isivakashi_ifayela(umshini, isikhala_inani, Ubungako, Indlela_2):
 
 
 def 실행시험(종류):
-    umshini = utalagu_umshini(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, iNethiwekhi_inani=False)
+    umshini = utalagu_umshini(Isimo / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, iNethiwekhi_inani=False)
     결과 = {}
     try:
         umshini.Umlayelo('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
@@ -236,11 +236,11 @@ def 적재시험():
             Indlela_2 = umkhombandlela_inani / (Igama + '.class'); Indlela_2.write_bytes(imininingwane)
             okufakwayo_inani.append(Igama + '.class=' + str(Indlela_2))
         iqoqo_inani = umkhombandlela_inani / 'build/java-files.bin'
-        subprocess.run([sys.executable, str(위치 / 'Amathuluzi/자바파일묶기.py'), '-o', str(iqoqo_inani)] + okufakwayo_inani, check=True)
-        subprocess.run(['as', '--32', '-o', str(umkhombandlela_inani / 'user.o'), str(위치 / '부팅/umsebenzisi.s')], cwd=str(umkhombandlela_inani), check=True)
+        subprocess.run([sys.executable, str(Isimo / 'Amathuluzi/자바파일묶기.py'), '-o', str(iqoqo_inani)] + okufakwayo_inani, check=True)
+        subprocess.run(['as', '--32', '-o', str(umkhombandlela_inani / 'user.o'), str(Isimo / '부팅/umsebenzisi.s')], cwd=str(umkhombandlela_inani), check=True)
         ikhenela_inani = umkhombandlela_inani / 'kernel.elf'
-        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/xhuma_I_layout.ld'), '-o', str(ikhenela_inani),
-                        str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(umkhombandlela_inani / 'user.o'), str(위치 / 'build/apps.o')], check=True)
+        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(Isimo / '부팅/xhuma_I_layout.ld'), '-o', str(ikhenela_inani),
+                        str(Isimo / 'build/boot.o'), str(Isimo / 'build/java.o'), str(umkhombandlela_inani / 'user.o'), str(Isimo / 'build/apps.o')], check=True)
         umshini = utalagu_umshini(ikhenela_inani, iNethiwekhi_inani=False)
         try:
             umshini.Umlayelo('java Imported guest', ['from OpenJDK: 12', '\r\nu\r\n', '한글', 'Exit: 0'])
@@ -261,4 +261,4 @@ if __name__ == '__main__':
     인수 = zawula_inani.parse_args()
     결과 = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
     결과['import'] = 적재시험()
-    (위치 / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')
+    (Isimo / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')

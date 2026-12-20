@@ -2,7 +2,7 @@
 /** COM1 직렬 출력과 VGA 80x25 문자 화면. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class SMS_Terminal {
     static int felt_oppføring = 0;
-    static int 색 = 7;
+    static int farge = 7;
 
     static void Klargjer() {
         mobil_VALUE.입출력바이트쓰기(0x3f9, 0);
@@ -24,7 +24,7 @@ public final class SMS_Terminal {
     static void 지우기() {
         for (int INDEX = 0; INDEX < 2000; INDEX++) {
             mobil_VALUE.skrive_Minne(0xb8000 + INDEX * 2, 32);
-            mobil_VALUE.skrive_Minne(0xb8001 + INDEX * 2, 색);
+            mobil_VALUE.skrive_Minne(0xb8001 + INDEX * 2, farge);
         }
         felt_oppføring = 0;
         markør_VALUE();
@@ -48,7 +48,7 @@ public final class SMS_Terminal {
             }
         } else {
             mobil_VALUE.skrive_Minne(0xb8000 + felt_oppføring * 2, VALUE < 128 ? VALUE : '?');
-            mobil_VALUE.skrive_Minne(0xb8001 + felt_oppføring * 2, 색);
+            mobil_VALUE.skrive_Minne(0xb8001 + felt_oppføring * 2, farge);
             felt_oppføring++;
         }
         if (felt_oppføring >= 2000) {
@@ -56,7 +56,7 @@ public final class SMS_Terminal {
                 mobil_VALUE.skrive_Minne(0xb8000 + INDEX, mobil_VALUE.기억읽기(0xb80a0 + INDEX));
             for (int INDEX = 1920; INDEX < 2000; INDEX++) {
                 mobil_VALUE.skrive_Minne(0xb8000 + INDEX * 2, 32);
-                mobil_VALUE.skrive_Minne(0xb8001 + INDEX * 2, 색);
+                mobil_VALUE.skrive_Minne(0xb8001 + INDEX * 2, farge);
             }
             felt_oppføring = 1920;
         }

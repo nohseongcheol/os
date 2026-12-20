@@ -52,16 +52,16 @@ public final class Planlaşdırıcı {
     }
 
     public int 자식기다리기(Proses_VALUE 부모, int uşaq_identifikator, boolean 기다리지않음) {
-        for (Proses_VALUE 후보 : Proses_Siyahısı.values()) {
-            if (후보.부모식별자() != 부모.identifikator_VALUE()) {
+        for (Proses_VALUE namizəd : Proses_Siyahısı.values()) {
+            if (namizəd.부모식별자() != 부모.identifikator_VALUE()) {
                 continue;
             }
-            if (uşaq_identifikator > 0 && 후보.identifikator_VALUE() != uşaq_identifikator) {
+            if (uşaq_identifikator > 0 && namizəd.identifikator_VALUE() != uşaq_identifikator) {
                 continue;
             }
-            if (후보.vəziyyət_VALUE() == Proses_vəziyyət.Çıxış_proqram) {
-                int ölçü = (후보.Çıxış_kod() & 0xff) << 8;
-                Proses_Siyahısı.remove(Integer.valueOf(후보.identifikator_VALUE()));
+            if (namizəd.vəziyyət_VALUE() == Proses_vəziyyət.Çıxış_proqram) {
+                int ölçü = (namizəd.Çıxış_kod() & 0xff) << 8;
+                Proses_Siyahısı.remove(Integer.valueOf(namizəd.identifikator_VALUE()));
                 return ölçü;
             }
             return 기다리지않음 ? 0 : -11;

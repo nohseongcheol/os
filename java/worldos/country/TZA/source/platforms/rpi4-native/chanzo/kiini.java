@@ -52,33 +52,33 @@ public final class kiini {
         kazi_mpangilio = 0; kazi_kosa = 0;
         작업횟수[1] = 0; 작업횟수[2] = 0;
         thibitisha(보드.unda_kazi(1) == 0 && 보드.unda_kazi(2) == 0, 20);
-        int 회전 = 0;
+        int mzunguko = 0;
         while (보드.kazi_hali(1) != 0 || 보드.kazi_hali(2) != 0) {
             보드.ahirisha_CPU();
-            thibitisha(++회전 < 100, 21);
+            thibitisha(++mzunguko < 100, 21);
         }
         thibitisha(작업횟수[1] == 10 && 작업횟수[2] == 10 && kazi_mpangilio == 20 && kazi_kosa == 0, 22);
         thibitisha(작업합[1] == 155 && 작업합[2] == 265, 23);
         단말.andika("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int 세로, int 너비, int 높이, int 색) {
-        for (int Kitufe_cha_Y_kiratibu = 세로; Kitufe_cha_Y_kiratibu < 세로 + 높이; Kitufe_cha_Y_kiratibu++)
-            for (int jira_x = 가로; jira_x < 가로 + 너비; jira_x++) 보드.화면점(jira_x, Kitufe_cha_Y_kiratibu, 색);
+    static void mstatili(int 가로, int 세로, int upana, int Urefu, int rangi) {
+        for (int Kitufe_cha_Y_kiratibu = 세로; Kitufe_cha_Y_kiratibu < 세로 + Urefu; Kitufe_cha_Y_kiratibu++)
+            for (int jira_x = 가로; jira_x < 가로 + upana; jira_x++) 보드.화면점(jira_x, Kitufe_cha_Y_kiratibu, rangi);
     }
     static void 화면() {
         if (보드.화면준비() == 0) { 단말.andika("FRAMEBUFFER unavailable\n"); return; }
-        사각형(0, 0, 보드.화면너비(), 보드.화면높이(), 0x302018);
-        사각형(40, 40, 560, 400, 0xefe8e2);
-        사각형(40, 40, 560, 40, 0x905020);
-        사각형(60, 110, 240, 140, 0x90b050);
-        사각형(320, 110, 260, 140, 0xd0a040);
-        사각형(60, 290, 520, 120, 0xd8d0c8);
+        mstatili(0, 0, 보드.화면너비(), 보드.화면높이(), 0x302018);
+        mstatili(40, 40, 560, 400, 0xefe8e2);
+        mstatili(40, 40, 560, 40, 0x905020);
+        mstatili(60, 110, 240, 140, 0x90b050);
+        mstatili(320, 110, 260, 140, 0xd0a040);
+        mstatili(60, 290, 520, 120, 0xd8d0c8);
         단말.andika("FRAMEBUFFER PASS "); 단말.수(보드.화면너비()); 단말.문자('x');
         단말.수(보드.화면높이()); 단말.andika(" RGB32 (drawing only)\n");
     }
     static void 씨시험() {
-        int 결과 = 보드.씨플러스시험();
-        thibitisha(결과 == 0, 100 + 결과);
+        int tokeo = 보드.씨플러스시험();
+        thibitisha(tokeo == 0, 100 + tokeo);
         단말.andika("C++ POSIX-KOR PASS direct Java RAM file API\n");
     }
     static void 사용자시험() {
@@ -91,17 +91,17 @@ public final class kiini {
         int[] 예상 = new int[]{-1001, -1001, -1002, -1001, -1003, -1004, -1001, -1002};
         for (int kielezo = 0; kielezo < 예상.length; kielezo++) {
             단말.andika("USER CHECK "); 단말.수(kielezo); 단말.문자(10);
-            int 결과 = 보드.endesha_mtumiaji_programu(kielezo + 1);
-            if (결과 != 예상[kielezo]) { 단말.andika("USER RESULT "); 단말.수(결과); 단말.문자(10); }
-            thibitisha(결과 == 예상[kielezo], 210 + kielezo);
+            int tokeo = 보드.endesha_mtumiaji_programu(kielezo + 1);
+            if (tokeo != 예상[kielezo]) { 단말.andika("USER RESULT "); 단말.수(tokeo); 단말.문자(10); }
+            thibitisha(tokeo == 예상[kielezo], 210 + kielezo);
         }
         thibitisha(보드.endesha_mtumiaji_programu(0) == 0, 220);
         단말.andika("USER PROTECTION PASS kernel/text/MMIO/stack/NX/privilege/timer; kernel recovered\n");
     }
     static void 통신시험() {
-        int 결과 = 보드.endesha_mtumiaji_programu(9);
-        if (결과 != 0) { 단말.andika("UDP RESULT "); 단말.수(결과); 단말.문자(10); }
-        thibitisha(결과 == 0, 230);
+        int tokeo = 보드.endesha_mtumiaji_programu(9);
+        if (tokeo != 0) { 단말.andika("UDP RESULT "); 단말.수(tokeo); 단말.문자(10); }
+        thibitisha(tokeo == 0, 230);
     }
     static void msinfo32_exe() {
         단말.andika("Own Java AOT kernel / AArch64 EL1 / Raspberry Pi 4\n");

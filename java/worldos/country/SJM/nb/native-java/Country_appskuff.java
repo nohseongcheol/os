@@ -52,9 +52,9 @@ public final class Country_appskuff {
         }
     }
     static String hash_Fil(Path Sti) throws Exception {
-        MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] data = new byte[1024 * 1024];
-        try (InputStream inndata_VERDI = Files.newInputStream(Sti)) { for (int lengde_VERDI; (lengde_VERDI = inndata_VERDI.read(data)) >= 0;) 계산.update(data,0,lengde_VERDI); }
-        return hash_SMS(계산.digest());
+        MessageDigest regning = MessageDigest.getInstance("SHA-256"); byte[] data = new byte[1024 * 1024];
+        try (InputStream inndata_VERDI = Files.newInputStream(Sti)) { for (int lengde_VERDI; (lengde_VERDI = inndata_VERDI.read(data)) >= 0;) regning.update(data,0,lengde_VERDI); }
+        return hash_SMS(regning.digest());
     }
     static String hash_SMS(byte[] data) {
         StringBuilder Tekst = new StringBuilder(); for (byte VERDI : data) Tekst.append(String.format(Locale.ROOT,"%02x",VERDI & 255)); return Tekst.toString();
@@ -76,7 +76,7 @@ public final class Country_appskuff {
     static void pakke_ut(Path Arkiv_VERDI, Path mål_VERDI) throws Exception {
         for (String Navn : kommando_produksjon(Arrays.asList("tar","-tzf",Arkiv_VERDI.toString())).split("\n")) intern_bane(mål_VERDI, Navn);
         for (String Linje : kommando_produksjon(Arrays.asList("tar","-tvzf",Arkiv_VERDI.toString())).split("\n"))
-            if (!Linje.isEmpty() && Linje.charAt(0) != '-' && Linje.charAt(0) != 'd') throw new IOException("ekstern_VERDI 링크 또는 특수 파일을 포함한 의존성");
+            if (!Linje.isEmpty() && Linje.charAt(0) != '-' && Linje.charAt(0) != 'd') throw new IOException("ekstern_VERDI 링크 또는 Spesiell 파일을 포함한 의존성");
         Files.createDirectories(mål_VERDI);
         int status_VERDI = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",Arkiv_VERDI.toString(),"-C",mål_VERDI.toString()).inheritIO().start().waitFor();
         if (status_VERDI != 0) throw new IOException("의존성 Arkiv_VERDI frigi_lager feil_VERDI");
@@ -122,10 +122,10 @@ public final class Country_appskuff {
             }
             miljø.put("QEMU_AARCH64",app_appskuff.toString());
         }
-        MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
-        for (String Navn : 소유파일들) { 계산.update(Navn.getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(intern_bane(kilde_tre,Navn))); }
-        계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
-        String kilde_hash = hash_SMS(계산.digest()); Path bygg_tusj = kjerne_VERDI.resolve("build/worldos-source.sha256");
+        MessageDigest regning = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
+        for (String Navn : 소유파일들) { regning.update(Navn.getBytes(StandardCharsets.UTF_8)); regning.update(Files.readAllBytes(intern_bane(kilde_tre,Navn))); }
+        regning.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); regning.update(Files.readAllBytes(ipConfig));
+        String kilde_hash = hash_SMS(regning.digest()); Path bygg_tusj = kjerne_VERDI.resolve("build/worldos-source.sha256");
         if (Handling.equals("build") || !Files.isRegularFile(bygg_tusj) || !Files.readString(bygg_tusj).trim().equals(kilde_hash)) {
             호출(kjerne_VERDI,intern_bane(kjerne_VERDI,(String)Innstillinger.get("builder")),Collections.emptyList(),miljø);
             Files.writeString(bygg_tusj,kilde_hash + "\n");

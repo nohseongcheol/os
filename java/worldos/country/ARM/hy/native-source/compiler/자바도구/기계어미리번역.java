@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java դաս_արժեք 파일에서 독립 ARM64 커널용 C 원문을 만든다. հոստ JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Թարգմանություն_սխալ extends RuntimeException {
-        Թարգմանություն_սխալ(String 설명) { super(설명); }
+        Թարգմանություն_սխալ(String Նկարագրություն) { super(Նկարագրություն); }
     }
     static final class տվյալ_Ընթերցիչ {
         final byte[] տվյալ;
@@ -56,8 +56,8 @@ public final class 기계어미리번역 {
             Ընթերցիչ_արժեք.Ընթերցում(4);
             int 개수 = Ընթերցիչ_արժեք.두바이트(); 상수종류 = new int[개수]; հաստատուն_տվյալ = new Object[개수];
             for (int 순번 = 1; 순번 < 개수; 순번++) {
-                int 종류 = Ընթերցիչ_արժեք.한바이트(); 상수종류[순번] = 종류;
-                switch (종류) {
+                int տեսակ = Ընթերցիչ_արժեք.한바이트(); 상수종류[순번] = տեսակ;
+                switch (տեսակ) {
                     case 1:
                         int տեւողություն_արժեք = Ընթերցիչ_արժեք.두바이트();
                         byte[] գրանշան_պահնակ = Ընթերցիչ_արժեք.Ընթերցում(տեւողություն_արժեք), 길이붙인자료 = new byte[տեւողություն_արժեք + 2];
@@ -71,7 +71,7 @@ public final class 기계어미리번역 {
                     case 9: case 10: case 11: case 12: case 18:
                         հաստատուն_տվյալ[순번] = new int[]{Ընթերցիչ_արժեք.두바이트(), Ընթերցիչ_արժեք.두바이트()}; break;
                     case 15: հաստատուն_տվյալ[순번] = new int[]{Ընթերցիչ_արժեք.한바이트(), Ընթերցիչ_արժեք.두바이트()}; break;
-                    default: throw new Թարգմանություն_սխալ("지원하지 않는 հաստատուն_արժեք 종류: " + 종류);
+                    default: throw new Թարգմանություն_սխալ("지원하지 않는 հաստատուն_արժեք տեսակ: " + տեսակ);
                 }
             }
             Ընթերցիչ_արժեք.두바이트(); Անուն = դաս_անուն(Ընթերցիչ_արժեք.두바이트());
@@ -112,14 +112,14 @@ public final class 기계어미리번역 {
         }
     }
     static final class 함수형식 {
-        final List<String> 인수 = new ArrayList<>();
+        final List<String> արգումենտ = new ArrayList<>();
         final String վերադարձնել_չափ;
         함수형식(String 서술) {
             if (!서술.startsWith("(")) throw new Թարգմանություն_սխալ("ՖՈՒՆԿՑԻԱ_արժեք 서술 Սխալ: " + 서술);
             int 끝 = 서술.indexOf(')'); if (끝 < 0) throw new Թարգմանություն_սխալ("ՖՈՒՆԿՑԻԱ_արժեք 서술 Սխալ: " + 서술);
-            인수.addAll(형식읽기(서술.substring(1, 끝)));
+            արգումենտ.addAll(형식읽기(서술.substring(1, 끝)));
             List<String> 반환들 = 형식읽기(서술.substring(끝 + 1));
-            if (인수.contains("V") || 반환들.size() != 1) throw new Թարգմանություն_սխալ("ՖՈՒՆԿՑԻԱ_արժեք 서술 Սխալ: " + 서술);
+            if (արգումենտ.contains("V") || 반환들.size() != 1) throw new Թարգմանություն_սխալ("ՖՈՒՆԿՑԻԱ_արժեք 서술 Սխալ: " + 서술);
             վերադարձնել_չափ = 반환들.get(0);
         }
     }
@@ -134,10 +134,10 @@ public final class 기계어미리번역 {
         }
         return չափ;
     }
-    static String նշան(String 종류, String... 부분들) {
+    static String նշան(String տեսակ, String... 부분들) {
         try {
             byte[] պատահական_տվյալներ_նիշք = MessageDigest.getInstance("SHA-256").digest(String.join("\0", 부분들).getBytes(StandardCharsets.UTF_8));
-            StringBuilder Տեքստ = new StringBuilder("j_" + 종류 + "_");
+            StringBuilder Տեքստ = new StringBuilder("j_" + տեսակ + "_");
             for (int 순번 = 0; 순번 < 12; 순번++) Տեքստ.append(String.format(Locale.ROOT, "%02x", պատահական_տվյալներ_նիշք[순번] & 255));
             return Տեքստ.toString();
         } catch (Exception Սխալ) { throw new Թարգմանություն_սխալ(Սխալ.toString()); }
@@ -181,11 +181,11 @@ public final class 기계어미리번역 {
         throw new Թարգմանություն_սխալ("정수와 տող_արժեք_6ca8363c 상수만 Աջակցում_արժեք");
     }
     String 함수원형(եղանակ_Տեղեկատուներ Տեղեկատուներ) {
-        List<String> 인수들 = new ArrayList<>(); int 개수 = new 함수형식(Տեղեկատուներ.서술).인수.size();
+        List<String> 인수들 = new ArrayList<>(); int 개수 = new 함수형식(Տեղեկատուներ.서술).արգումենտ.size();
         for (int 순번 = 0; 순번 < 개수; 순번++) 인수들.add("word a" + 순번);
         return "static word " + նշան("method", Տեղեկատուներ.부분들()) + "(" + (개수 == 0 ? "void" : String.join(", ", 인수들)) + ")";
     }
-    void կտրոն_տեղային(int դասիչ, int 지역변수수) { if (դասիչ < 0 || դասիչ >= 지역변수수) throw new Թարգմանություն_սխալ("տեղային_շրջանակ 변수 դասիչ հոլովակ Սխալ"); }
+    void կտրոն_տեղային(int դասիչ, int 지역변수수) { if (դասիչ < 0 || դասիչ >= 지역변수수) throw new Թարգմանություն_սխալ("տեղային_շրջանակ Փոփոխական դասիչ հոլովակ Սխալ"); }
     void 분기넣기(List<String> Ելք, Set<Integer> ճյուղ_Ցուցակ, int Դիրք, int 이동량, String պայման) {
         int նպատակակետ_արժեք = Դիրք + 이동량; ճյուղ_Ցուցակ.add(նպատակակետ_արժեք);
         Ելք.add((պայման == null ? "" : "if (" + պայման + ") ") + "goto b" + նպատակակետ_արժեք + ";");
@@ -195,11 +195,11 @@ public final class 기계어미리번역 {
         տվյալ_Ընթերցիչ Ընթերցիչ_արժեք = new տվյալ_Ընթերցիչ(본문자료); int 쌓임깊이 = Ընթերցիչ_արժեք.두바이트(), 지역변수수 = Ընթերցիչ_արժեք.두바이트();
         տվյալ_Ընթերցիչ հրաման_տվյալ = new տվյալ_Ընթերցիչ(Ընթերցիչ_արժեք.Ընթերցում(Ընթերցիչ_արժեք.네바이트()));
         if (Ընթերցիչ_արժեք.두바이트() != 0) throw new Թարգմանություն_սխալ("try/catch/finally 미지원");
-        함수형식 ձեւաչափ_արժեք = new 함수형식(ՖՈՒՆԿՑԻԱ_արժեք.서술); if (지역변수수 < ձեւաչափ_արժեք.인수.size()) throw new Թարգմանություն_սխալ("매개변수보다 적은 տեղային_շրջանակ 변수");
+        함수형식 ձեւաչափ_արժեք = new 함수형식(ՖՈՒՆԿՑԻԱ_արժեք.서술); if (지역변수수 < ձեւաչափ_արժեք.արգումենտ.size()) throw new Թարգմանություն_սխալ("매개변수보다 적은 տեղային_շրջանակ Փոփոխական");
         դաս_տվյալ դաս_արժեք = 클래스들.get(ՖՈՒՆԿՑԻԱ_արժեք.տնօրինող_արժեք);
         List<String> Ելք = new ArrayList<>(); Ելք.add(함수원형(ՖՈՒՆԿՑԻԱ_արժեք) + " {");
         Ելք.add("word s[" + Math.max(쌓임깊이, 1) + "], l[" + Math.max(지역변수수, 1) + "] = {0}, a,b,c,d; size_t sp = 0;");
-        for (int 순번 = 0; 순번 < ձեւաչափ_արժեք.인수.size(); 순번++) Ելք.add("l[" + 순번 + "] = a" + 순번 + ";");
+        for (int 순번 = 0; 순번 < ձեւաչափ_արժեք.արգումենտ.size(); 순번++) Ելք.add("l[" + 순번 + "] = a" + 순번 + ";");
         Set<Integer> 경계들 = new HashSet<>(), ճյուղ_Ցուցակ = new HashSet<>();
         String[] 비교들 = {"==", "!=", "<", ">=", ">", "<=", "==", "!="};
         while (հրաման_տվյալ.Դիրք < հրաման_տվյալ.տվյալ.length) {
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (հրաման_տվյալ.Դիրք % 4 != 0) հրաման_տվյալ.한바이트();
                 int սկզբնադիր_արժեք = հրաման_տվյալ.네바이트(); Ելք.add("a = POP();");
                 if (Հրահանգ == 170) {
-                    int 아래 = հրաման_տվյալ.네바이트(), 위 = հրաման_տվյալ.네바이트(); long 개수 = (long)위 - 아래 + 1;
+                    int Ներքեւում = հրաման_տվյալ.네바이트(), Վեր = հրաման_տվյալ.네바이트(); long 개수 = (long)Վեր - Ներքեւում + 1;
                     if (개수 < 1 || 개수 > (հրաման_տվյալ.տվյալ.length - հրաման_տվյալ.Դիրք) / 4) throw new Թարգմանություն_սխալ("switch հոլովակ Սխալ");
-                    for (long արժեք = 아래; արժեք <= 위; արժեք++) 분기넣기(Ելք, ճյուղ_Ցուցակ, Դիրք, հրաման_տվյալ.네바이트(), "(int32_t)a == (" + արժեք + ")");
+                    for (long արժեք = Ներքեւում; արժեք <= Վեր; արժեք++) 분기넣기(Ելք, ճյուղ_Ցուցակ, Դիրք, հրաման_տվյալ.네바이트(), "(int32_t)a == (" + արժեք + ")");
                 } else {
                     int 개수 = հրաման_տվյալ.네바이트(), 앞값 = 0;
                     if (개수 < 0 || 개수 > (հրաման_տվյալ.տվյալ.length - հրաման_տվյալ.Դիրք) / 8) throw new Թարգմանություն_սխալ("switch Չափս Սխալ");
@@ -261,7 +261,7 @@ public final class 기계어미리번역 {
                 Ելք.add(Հրահանգ == 178 ? "PUSH(" + դաշտ_արժեք + ");" : դաշտ_արժեք + " = POP();");
             } else if (Հրահանգ == 184) {
                 եղանակ_Տեղեկատուներ Տեղեկատուներ = դաս_արժեք.Տեղեկատուներ(հրաման_տվյալ.두바이트()); if (!함수들.containsKey(Տեղեկատուներ)) throw new Թարգմանություն_սխալ("알 수 없는 ՖՈՒՆԿՑԻԱ_արժեք");
-                함수형식 호출형식 = new 함수형식(Տեղեկատուներ.서술); int 개수 = 호출형식.인수.size();
+                함수형식 호출형식 = new 함수형식(Տեղեկատուներ.서술); int 개수 = 호출형식.արգումենտ.size();
                 Ելք.add(նշան("init", Տեղեկատուներ.տնօրինող_արժեք) + "();"); Ելք.add("if(sp < " + 개수 + ") kernel_panic(\"call stack underflow\"); sp -= " + 개수 + ";");
                 List<String> 호출인수 = new ArrayList<>(); for (int 순번 = 0; 순번 < 개수; 순번++) 호출인수.add("s[sp + " + 순번 + "]");
                 Ելք.add("a = " + նշան("method", Տեղեկատուներ.부분들()) + "(" + String.join(",", 호출인수) + ");");
@@ -295,10 +295,10 @@ public final class 기계어미리번역 {
         }
         if (ընտրվածք_արժեք == null || (함수들.get(ընտրվածք_արժեք).մատչել_մուտքագրում & 0x100) != 0) throw new Թարգմանություն_սխալ("내보낼 함수가 없음 또는 native ՖՈՒՆԿՑԻԱ_արժեք");
         함수형식 ձեւաչափ_արժեք = new 함수형식(ընտրվածք_արժեք.서술);
-        if ((진입점여부 && !ձեւաչափ_արժեք.인수.isEmpty()) || !Arrays.asList("V", "I").contains(ձեւաչափ_արժեք.վերադարձնել_չափ)) throw new Թարգմանություն_սխալ("մուտքագրում_կետ_արժեք 또는 C 경계 ձեւաչափ_արժեք Սխալ");
+        if ((진입점여부 && !ձեւաչափ_արժեք.արգումենտ.isEmpty()) || !Arrays.asList("V", "I").contains(ձեւաչափ_արժեք.վերադարձնել_չափ)) throw new Թարգմանություն_սխալ("մուտքագրում_կետ_արժեք 또는 C սահման ձեւաչափ_արժեք Սխալ");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
-        for (int 순번 = 0; 순번 < ձեւաչափ_արժեք.인수.size(); 순번++) {
-            if (!ձեւաչափ_արժեք.인수.get(순번).equals("I")) throw new Թարգմանություն_սխալ("C 경계는 int 인수만 Աջակցում_արժեք");
+        for (int 순번 = 0; 순번 < ձեւաչափ_արժեք.արգումենտ.size(); 순번++) {
+            if (!ձեւաչափ_արժեք.արգումենտ.get(순번).equals("I")) throw new Թարգմանություն_սխալ("C 경계는 int 인수만 Աջակցում_արժեք");
             인수들.add("int32_t a" + 순번); 호출인수.add("(uint32_t)a" + 순번);
         }
         return (ձեւաչափ_արժեք.վերադարձնել_չափ.equals("V") ? "void " : "int32_t ") + կապ_նշան + "(" + (인수들.isEmpty() ? "void" : String.join(",", 인수들)) + ") { " + նշան("init", ընտրվածք_արժեք.տնօրինող_արժեք) + "(); " + (ձեւաչափ_արժեք.վերադարձնել_չափ.equals("V") ? "" : "return (int32_t)") + նշան("method", ընտրվածք_արժեք.부분들()) + "(" + String.join(",", 호출인수) + "); }";
@@ -310,7 +310,7 @@ public final class 기계어미리번역 {
             if ((տվյալ.մատչել_մուտքագրում & 0x100) != 0) {
                 String Միացնել = 기계함수들.get(Տեղեկատուներ.Անուն + Տեղեկատուներ.서술);
                 if (!Տեղեկատուներ.տնօրինող_արժեք.equals(մեքենա_դաս) || Միացնել == null) throw new Թարգմանություն_սխալ("허용되지 않은 native ՖՈՒՆԿՑԻԱ_արժեք: " + Տեղեկատուներ.Անուն);
-                int 개수 = new 함수형식(Տեղեկատուներ.서술).인수.size(); List<String> 인수들 = new ArrayList<>();
+                int 개수 = new 함수형식(Տեղեկատուներ.서술).արգումենտ.size(); List<String> 인수들 = new ArrayList<>();
                 for (int 순번 = 0; 순번 < 개수; 순번++) 인수들.add("a" + 순번);
                 선언들.add("extern word " + Միացնել + "(" + (개수 == 0 ? "void" : String.join(",", Collections.nCopies(개수, "word"))) + ");");
                 몸체들.add(함수원형(Տեղեկատուներ) + " { return " + Միացնել + "(" + String.join(",", 인수들) + "); }");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = 토막식.matcher(ԱՂԲՅՈՒՐ); StringBuffer չափ = new StringBuffer();
         while (찾개.find()) {
-            String Անուն = 찾개.group(), 새이름 = Անուն;
+            String Անուն = 찾개.group(), Նոր_անուն = Անուն;
             if (!Անուն.startsWith("//") && !Անուն.startsWith("/*") && !Անուն.startsWith("\"") && !Անուն.startsWith("'") && !공개이름.contains(Անուն)) {
-                새이름 = անուն_աղյուսակ.getOrDefault(Անուն, Անուն);
-                if (Անուն.matches("a[0-9]+")) 새이름 = "인수" + Անուն.substring(1);
-                if (Անուն.matches("b[0-9]+")) 새이름 = "ճյուղ" + Անուն.substring(1);
+                Նոր_անուն = անուն_աղյուսակ.getOrDefault(Անուն, Անուն);
+                if (Անուն.matches("a[0-9]+")) Նոր_անուն = "արգումենտ" + Անուն.substring(1);
+                if (Անուն.matches("b[0-9]+")) Նոր_անուն = "ճյուղ" + Անուն.substring(1);
                 if (범용표기) {
                     StringBuilder 표기 = new StringBuilder();
-                    for (char գրանշան_արժեք : 새이름.toCharArray()) 표기.append(գրանշան_արժեք < 128 ? Character.toString(գրանշան_արժեք) : String.format(Locale.ROOT, "\\u%04x", (int)գրանշան_արժեք));
-                    새이름 = 표기.toString();
+                    for (char գրանշան_արժեք : Նոր_անուն.toCharArray()) 표기.append(գրանշան_արժեք < 128 ? Character.toString(գրանշան_արժեք) : String.format(Locale.ROOT, "\\u%04x", (int)գրանշան_արժեք));
+                    Նոր_անուն = 표기.toString();
                 }
             }
-            찾개.appendReplacement(չափ, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(չափ, Matcher.quoteReplacement(Նոր_անուն));
         }
         찾개.appendTail(չափ); return չափ.toString();
     }
@@ -376,9 +376,9 @@ public final class 기계어미리번역 {
         տվյալ_Ընթերցիչ Ընթերցիչ_արժեք = new տվյալ_Ընթերցիչ(հիմնական_գրվածք); Ընթերցիչ_արժեք.두바이트(); int 지역수 = Ընթերցիչ_արժեք.두바이트();
         տվյալ_Ընթերցիչ հրաման_տվյալ = new տվյալ_Ընթերցիչ(Ընթերցիչ_արժեք.Ընթերցում(Ընթերցիչ_արժեք.네바이트()));
         if (Ընթերցիչ_արժեք.두바이트() != 0) throw new Թարգմանություն_սխալ("try/catch/finally 미지원");
-        함수형식 ձեւաչափ_արժեք = new 함수형식(ՖՈՒՆԿՑԻԱ_արժեք.서술); if (지역수 < ձեւաչափ_արժեք.인수.size()) throw new Թարգմանություն_սխալ("매개변수보다 적은 տեղային_շրջանակ 변수");
+        함수형식 ձեւաչափ_արժեք = new 함수형식(ՖՈՒՆԿՑԻԱ_արժեք.서술); if (지역수 < ձեւաչափ_արժեք.արգումենտ.size()) throw new Թարգմանություն_սխալ("매개변수보다 적은 տեղային_շրջանակ Փոփոխական");
         Collections.addAll(կապ,".text",".globl " + 표식,".type " + 표식 + ", @function",표식 + ":","pushl %ebp","movl %esp, %ebp","subl $" + 지역수 * 4 + ", %esp");
-        for (int 순번 = 0; 순번 < ձեւաչափ_արժեք.인수.size(); 순번++) Collections.addAll(կապ,"movl " + (8 + 4 * (ձեւաչափ_արժեք.인수.size() - 순번 - 1)) + "(%ebp), %eax","movl %eax, -" + (4 * (순번 + 1)) + "(%ebp)");
+        for (int 순번 = 0; 순번 < ձեւաչափ_արժեք.արգումենտ.size(); 순번++) Collections.addAll(կապ,"movl " + (8 + 4 * (ձեւաչափ_արժեք.արգումենտ.size() - 순번 - 1)) + "(%ebp), %eax","movl %eax, -" + (4 * (순번 + 1)) + "(%ebp)");
         դաս_տվյալ դաս_արժեք = 클래스들.get(ՖՈՒՆԿՑԻԱ_արժեք.տնօրինող_արժեք); Set<Integer> 경계들 = new HashSet<>(), ճյուղ_Ցուցակ = new HashSet<>();
         String[] 비교들 = {"je","jne","jl","jge","jg","jle","je","jne"};
         while (հրաման_տվյալ.Դիրք < հրաման_տվյալ.տվյալ.length) {
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (Հրահանգ == 170 || Հրահանգ == 171) {
                 while (հրաման_տվյալ.Դիրք % 4 != 0) հրաման_տվյալ.한바이트();
                 int սկզբնադիր_արժեք = Դիրք + հրաման_տվյալ.네바이트(); ճյուղ_Ցուցակ.add(սկզբնադիր_արժեք); կապ.add("popl %eax");
-                int 개수, 아래 = 0;
-                if (Հրահանգ == 170) { 아래 = հրաման_տվյալ.네바이트(); int 위 = հրաման_տվյալ.네바이트(); long տեւողություն_արժեք = (long)위 - 아래 + 1; if (տեւողություն_արժեք < 1 || տեւողություն_արժեք > (հրաման_տվյալ.տվյալ.length - հրաման_տվյալ.Դիրք) / 4) throw new Թարգմանություն_սխալ("switch հոլովակ Սխալ"); 개수 = (int)տեւողություն_արժեք; }
+                int 개수, Ներքեւում = 0;
+                if (Հրահանգ == 170) { Ներքեւում = հրաման_տվյալ.네바이트(); int Վեր = հրաման_տվյալ.네바이트(); long տեւողություն_արժեք = (long)Վեր - Ներքեւում + 1; if (տեւողություն_արժեք < 1 || տեւողություն_արժեք > (հրաման_տվյալ.տվյալ.length - հրաման_տվյալ.Դիրք) / 4) throw new Թարգմանություն_սխալ("switch հոլովակ Սխալ"); 개수 = (int)տեւողություն_արժեք; }
                 else { 개수 = հրաման_տվյալ.네바이트(); if (개수 < 0 || 개수 > (հրաման_տվյալ.տվյալ.length - հրաման_տվյալ.Դիրք) / 8) throw new Թարգմանություն_սխալ("switch Չափս Սխալ"); }
                 for (int 순번 = 0; 순번 < 개수; 순번++) {
-                    int արժեք = Հրահանգ == 170 ? 아래 + 순번 : հրաման_տվյալ.네바이트(), նպատակակետ_արժեք = Դիրք + հրաման_տվյալ.네바이트(); ճյուղ_Ցուցակ.add(նպատակակետ_արժեք);
+                    int արժեք = Հրահանգ == 170 ? Ներքեւում + 순번 : հրաման_տվյալ.네바이트(), նպատակակետ_արժեք = Դիրք + հրաման_տվյալ.네바이트(); ճյուղ_Ցուցակ.add(նպատակակետ_արժեք);
                     Collections.addAll(կապ,"cmpl $" + արժեք + ", %eax","je " + 표식 + "_b" + նպատակակետ_արժեք);
                 }
                 կապ.add("jmp " + 표식 + "_b" + սկզբնադիր_արժեք);
@@ -435,7 +435,7 @@ public final class 기계어미리번역 {
             } else if (Հրահանգ == 184) {
                 եղանակ_Տեղեկատուներ Տեղեկատուներ = դաս_արժեք.Տեղեկատուներ(հրաման_տվյալ.두바이트()); if (!함수들.containsKey(Տեղեկատուներ)) throw new Թարգմանություն_սխալ("알 수 없는 ՖՈՒՆԿՑԻԱ_արժեք");
                 함수형식 호출형식 = new 함수형식(Տեղեկատուներ.서술); Collections.addAll(կապ,"call " + նշան("init",Տեղեկատուներ.տնօրինող_արժեք),"call " + նշան("method",Տեղեկատուներ.부분들()));
-                if (!호출형식.인수.isEmpty()) կապ.add("addl $" + 호출형식.인수.size() * 4 + ", %esp");
+                if (!호출형식.արգումենտ.isEmpty()) կապ.add("addl $" + 호출형식.արգումենտ.size() * 4 + ", %esp");
                 if (!호출형식.վերադարձնել_չափ.equals("V")) կապ.add("pushl %eax");
             } else if (Հրահանգ == 182) {
                 եղանակ_Տեղեկատուներ Տեղեկատուներ = դաս_արժեք.Տեղեկատուներ(հրաման_տվյալ.두바이트());
@@ -508,10 +508,10 @@ public final class 기계어미리번역 {
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",դաս_ուղի.toString(),"-sourcepath",դաս_ուղի.toString(),"-d",դաս_ուղի.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int 원문수 = 0;
-            for (Path 입력 : 입력들) {
-                if (Ելք.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new Թարգմանություն_սխալ("Ելք 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); 원문수++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path Մուտք : 입력들) {
+                if (Ելք.toAbsolutePath().normalize().equals(Մուտք.toAbsolutePath().normalize())) throw new Թարգմանություն_սխալ("Ելք 파일과 입력이 같음");
+                if (Մուտք.toString().endsWith(".java")) { 자바명령.add(Մուտք.toString()); 원문수++; }
+                else if (Մուտք.toString().endsWith(".class")) 바이트코드.add(Մուտք);
                 else throw new Թարգմանություն_սխալ(".java 또는 .class만 Աջակցում_արժեք");
             }
             if (원문수 > 0) կատարել_գործիք(자바명령);
@@ -535,29 +535,29 @@ public final class 기계어미리번역 {
             Files.writeString(Paths.get(Ելք + ".s"),조립,StandardCharsets.UTF_8);
             List<String> նշան_տվյալ = new ArrayList<>(), սկզբնական_տվյալներ = new ArrayList<>();
             for (եղանակ_Տեղեկատուներ Տեղեկատուներ : 변환.함수들.keySet()) նշան_տվյալ.add(տվյալ_տող(նշան("method",Տեղեկատուներ.부분들())) + ":" + տվյալ_տող(Տեղեկատուներ.տնօրինող_արժեք + "." + Տեղեկատուներ.Անուն + Տեղեկատուներ.서술));
-            for (Path 입력 : 입력들) {
-                byte[] պատահական_տվյալներ_նիշք = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder Տեքստ = new StringBuilder(); for (byte արժեք : պատահական_տվյալներ_նիշք) Տեքստ.append(String.format(Locale.ROOT,"%02x",արժեք & 255));
-                սկզբնական_տվյալներ.add(տվյալ_տող(입력.toAbsolutePath().toString()) + ":" + տվյալ_տող(Տեքստ.toString()));
+            for (Path Մուտք : 입력들) {
+                byte[] պատահական_տվյալներ_նիշք = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(Մուտք)); StringBuilder Տեքստ = new StringBuilder(); for (byte արժեք : պատահական_տվյալներ_նիշք) Տեքստ.append(String.format(Locale.ROOT,"%02x",արժեք & 255));
+                սկզբնական_տվյալներ.add(տվյալ_տող(Մուտք.toAbsolutePath().toString()) + ":" + տվյալ_տող(Տեքստ.toString()));
             }
             Files.writeString(Paths.get(Ելք + ".json"),"{\"target\":" + տվյալ_տող(թիրախ) + ",\"entry\":" + տվյալ_տող(մուտքագրում_կետ) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",նշան_տվյալ) + "},\"sources\":{" + String.join(",",սկզբնական_տվյալներ) + "}}\n",StandardCharsets.UTF_8);
         } finally {
             try (java.util.stream.Stream<Path> ուղի_Ցուցակ = Files.walk(임시)) { for (Path Ճանապարհ : (Iterable<Path>)ուղի_Ցուցակ.sorted(Comparator.reverseOrder())::iterator) Files.deleteIfExists(Ճանապարհ); }
         }
     }
-    public static void main(String[] 인수) {
+    public static void main(String[] արգումենտ) {
         try {
             String մուտքագրում_կետ = null, թիրախ = "kernel", 엑스대상 = null; Path 출력경로 = null; int 낱말수 = 262144; boolean 범용표기 = false;
             List<String> 내보냄 = new ArrayList<>(); List<Path> ուղի_Ցուցակ = new ArrayList<>();
-            for (int 순번 = 0; 순번 < 인수.length; 순번++) {
-                String արժեք = 인수[순번];
+            for (int 순번 = 0; 순번 < արգումենտ.length; 순번++) {
+                String արժեք = արգումենտ[순번];
                 switch (արժեք) {
-                    case "--target": 엑스대상 = 인수[++순번]; break;
+                    case "--target": 엑스대상 = արգումենտ[++순번]; break;
                     case "--help": case "-h": System.out.println("사용법: --entry դաս_արժեք.ՖՈՒՆԿՑԻԱ_արժեք -o Ելք [--target linux|kernel|user] [--profile kernel|user] [--export նշան=դաս_արժեք.ՖՈՒՆԿՑԻԱ_արժեք] 클래스파일 또는 Java원문"); return;
-                    case "--entry": մուտքագրում_կետ = 인수[++순번]; break;
-                    case "--profile": թիրախ = 인수[++순번]; break;
-                    case "--heap-words": 낱말수 = Integer.parseInt(인수[++순번]); break;
-                    case "--export": 내보냄.add(인수[++순번]); break;
-                    case "-o": 출력경로 = Paths.get(인수[++순번]); break;
+                    case "--entry": մուտքագրում_կետ = արգումենտ[++순번]; break;
+                    case "--profile": թիրախ = արգումենտ[++순번]; break;
+                    case "--heap-words": 낱말수 = Integer.parseInt(արգումենտ[++순번]); break;
+                    case "--export": 내보냄.add(արգումենտ[++순번]); break;
+                    case "-o": 출력경로 = Paths.get(արգումենտ[++순번]); break;
                     case "--ucn": 범용표기 = true; break;
                     default: if (արժեք.startsWith("-")) throw new Թարգմանություն_սխալ("알 수 없는 옵션: " + արժեք); ուղի_Ցուցակ.add(Paths.get(արժեք));
                 }

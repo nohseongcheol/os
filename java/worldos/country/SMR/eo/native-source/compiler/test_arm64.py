@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """ARM64 C 후단의 Java 의미를 OpenJDK 실행 결과와 비교한다.
 
-실제 ARM64 ABI/장치 부팅 시험은 platforms/rpi4-native/tools/test_boot.py에 있다.
+실제 ARM64 ABI/aparato 부팅 시험은 platforms/rpi4-native/tools/test_boot.py에 있다.
 """
 from pathlib import Path
 import subprocess
 import tempfile
 import unittest
 from arm64 import ARM64
-from 컴파일러 import 클래스, 컴파일오류
+from tradukilo import 클래스, 컴파일오류
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = r'''
@@ -119,8 +119,8 @@ class BackendTest(unittest.TestCase):
         with self.assertRaises(컴파일오류):
             ARM64(classes, 'user').generate('Sample.entry', [])
         self.path = self.path / 'user'; self.path.mkdir()
-        classes = self.compile_java('final class 사용자 { static native int 도구번호(); } '
-            'public final class Sample { public static int entry() { return 사용자.도구번호(); } }')
+        classes = self.compile_java('final class Uzanto { static native int 도구번호(); } '
+            'public final class Sample { public static int entry() { return Uzanto.도구번호(); } }')
         ARM64(classes, 'user').generate('Sample.entry', [])
         with self.assertRaises(컴파일오류):
             ARM64(classes, 'kernel').generate('Sample.entry', [])

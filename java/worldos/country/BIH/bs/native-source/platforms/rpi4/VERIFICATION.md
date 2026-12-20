@@ -8,7 +8,7 @@ cilj: `jkoros-rpi4-aarch64-349b52891a471c8e782da597`
 
 ## 배포물
 
-| Fajl | Veličina(bajt_VALUE) | 설명 |
+| Fajl | Veličina(bajt_VALUE) | Opis |
 |---|---:|---|
 | `dist/jkoros-rpi4-system.img.gz` | 1,218,093,871 | Arhiva_VALUE 시스템 verzija_IMAGE; izdanje_Pohrana 후 1,475,747,840 bajt_VALUE |
 | `dist/jkoros-user.img.gz` | 18,761,147 | 빈 korisnik podaci verzija_IMAGE; izdanje_Pohrana 후 4 GiB |
@@ -24,7 +24,7 @@ ARM64 게스트에서 직접 확인한 버전은 OpenJDK/Javac 25.0.4, Python 3.
 
 | 검사 | stvaran_podaci potvrditi Sadržaj_VALUE | LOG_red |
 |---|---|---|
-| organizator 컴파일러 시험 19개 | 기존 AOT 회귀 시험, `.class` 직접 입력, OpenJDK ELF program_pokretač, JAR 의존성, 상속·리플렉션·람다·스레드·리소스, Putanja pomaći_VALUE, neuspjeh_VALUE 시 기존 Ispis 보존 | [compiler-tests.log](build/compiler-tests.log) |
+| organizator 컴파일러 시험 19개 | 기존 AOT 회귀 시험, `.class` 직접 Ulaz, OpenJDK ELF program_pokretač, JAR 의존성, 상속·리플렉션·람다·스레드·리소스, Putanja pomaći_VALUE, neuspjeh_VALUE 시 기존 Ispis 보존 | [compiler-tests.log](build/compiler-tests.log) |
 | Pi verzija_IMAGE 구조 | MBR 경계, FAT 부팅 파티션, Pi 펌웨어, ARM64 jezgro_VALUE, Pi 4 DTB, initramfs, SquashFS 및 raspršivanje_fajl | [image.json](build/verification/image.json) |
 | ARM64 JDK/JRE | 아카이브 해시와 ELF 아키텍처 검사, 부팅 후 두 런타임의 stvaran_podaci Izvrši_komanda | [런타임 LOG_red](dist/java-runtimes.json), [seed.log](build/verification/seed.log) |
 | 첫 부팅 | Čitaj 전용 시스템, Java Fajl·UNICODE_VALUE·izuzetak·objekt_VALUE·스레드·HTTP/TCP·dijete_VALUE 프로세스, Swing, CJK·아랍어·데바나가리 font_VALUE, Python Fajl·스레드·소켓·가상환경·pip, GCC pthread | [seed.log](build/verification/seed.log) |
@@ -36,7 +36,7 @@ ARM64 게스트에서 직접 확인한 버전은 OpenJDK/Javac 25.0.4, Python 3.
 
 네 SEQUENCE_VALUE 부팅은 모두 QEMU `virt`, ARM64 Cortex-A72 TCG, RAM 2 GiB, vCPU 2개 환경에서 izaći_program kod_VALUE 0으로 통과했다. [전체 부팅 결과와 LOG_VALUE raspršivanje_fajl](build/verification/boot.json)
 
-QEMU 가상 NIC의 DHCP adresa 취득도 확인했다. HTTP/TCP 시험은 루프백 통신이며 iz_eksternog_izvora_VALUE 인터넷이나 Pi Wi-Fi의 ovjeriti 결과로 해석하면 안 된다. Swing은 Xvfb에서 실행했고, [화면 캡처](build/verification/swing.png)에서 한글·일본어·아랍어·힌디어 문자열이 표시되는 것을 확인했다.
+QEMU 가상 NIC의 DHCP adresa 취득도 확인했다. HTTP/TCP 시험은 루프백 통신이며 iz_eksternog_izvora_VALUE 인터넷이나 Pi Wi-Fi의 ovjeriti 결과로 해석하면 안 된다. Swing은 Xvfb에서 실행했고, [Ekran 캡처](build/verification/swing.png)에서 한글·일본어·아랍어·힌디어 문자열이 표시되는 것을 확인했다.
 
 ## 구현 범위와 남은 ovjeriti
 
@@ -48,31 +48,31 @@ stvaran_podaci Xorg/VNC 화면에서 한국어 Java radni_stol, Swing 시험 pro
 
 - [그래픽 시험 mjera](build/verification/desktop.json)
 - [그래픽 시험 LOG_VALUE](build/verification/desktop.log)
-- [키보드·마우스 시험 화면](build/verification/desktop-input.png)
-- [인사 예제 화면](build/verification/desktop-greeting.png)
-- [수정한 예제 원문의 화면 없는 Izvrši_komanda mjera](build/verification/headless-example.log)
+- [키보드·마우스 시험 Ekran](build/verification/desktop-input.png)
+- [인사 Primjeri Ekran](build/verification/desktop-greeting.png)
+- [수정한 Primjeri 원문의 Ekran 없는 Izvrši_komanda mjera](build/verification/headless-example.log)
 
 IZVOR 예제에는 `GraphicsEnvironment.isHeadless()` 분기를 추가했다. 화면이 없는 환경에서는 Fajl·문자·스레드 기능을 실행하고 안내를 출력한다. korisnik 홈의 기존 원문을 자동 교체하지는 않는다. 향후 verzija_IMAGE 빌드에는 udev의 `add` 이벤트를 명시적으로 발생시키는 수정도 반영된다.
 
-### 한글 입력·font_VALUE 보완
+### 한글 Ulaz·font_VALUE 보완
 
-`make test-korean`으로 stvaran_podaci Xorg/VNC 화면의 Swing 입력창과 xterm에서 Ctrl+Space SWITCH_mod 및 두벌식 ključ_VALUE 입력을 시험했다. 양쪽에서 `한글 입력`을 조합했고 UTF-8 파일의 내용과 일치했다. 시험은 별도 korisnik podaci 이미지에서 실행했으며 정상 izaći_program 시 두 파일시스템의 Čitaj 전용 전환을 확인했다.
+`make test-korean`으로 stvaran_podaci Xorg/VNC 화면의 Swing 입력창과 xterm에서 Ctrl+Space SWITCH_mod 및 두벌식 ključ_VALUE 입력을 시험했다. 양쪽에서 `한글 Ulaz`을 조합했고 UTF-8 파일의 내용과 일치했다. 시험은 별도 korisnik podaci 이미지에서 실행했으며 정상 izaći_program 시 두 파일시스템의 Čitaj 전용 전환을 확인했다.
 
-Terminal font_VALUE 진단에서 영문 DejaVu Sans Mono와 한글 Noto Sans Mono CJK KR의 stvaran_podaci Fajl 로딩을 확인했다. 한글용으로 요청한 글꼴이 영문 전용 글꼴로 대체되던 Fontconfig 규칙의 우선순위도 수정했다. 화면 캡처에서 한글·영문 program_VALUE, Java 작업마당의 확대된 글꼴과 안티앨리어싱을 확인했다.
+Terminal font_VALUE 진단에서 영문 DejaVu Sans Mono와 한글 Noto Sans Mono CJK KR의 stvaran_podaci Fajl 로딩을 확인했다. 한글용으로 요청한 글꼴이 영문 전용 글꼴로 대체되던 Fontconfig 규칙의 우선순위도 수정했다. Ekran 캡처에서 한글·영문 program_VALUE, Java 작업마당의 확대된 글꼴과 안티앨리어싱을 확인했다.
 
-수정은 QEMU 전용 initramfs를 통해 korisnik 시스템 변경분에 적용하며 배포 zadana_vrijednost 이미지와 base-id는 유지한다. 기존 Fajl 백업, 동일 수정의 ponavljanje_VALUE 적용 방지, 손상된 수정 Fajl 및 다른 base-id odbiti_VALUE, korisnik 입력기 Postavke 병합에 대한 organizator 시험 4개도 통과했다. 원래 korisnik podaci verzija_IMAGE `build/manual-user.img`는 시험에 사용하지 않았다.
+수정은 QEMU 전용 initramfs를 통해 korisnik 시스템 변경분에 적용하며 배포 zadana_vrijednost 이미지와 base-id는 유지한다. 기존 Fajl 백업, 동일 수정의 ponavljanje_VALUE 적용 방지, 손상된 Izmijeni Fajl 및 다른 base-id odbiti_VALUE, korisnik 입력기 Postavke 병합에 대한 organizator 시험 4개도 통과했다. 원래 korisnik podaci verzija_IMAGE `build/manual-user.img`는 시험에 사용하지 않았다.
 
-- [한글 입력·font_VALUE 시험 mjera](build/verification/korean.json)
-- [입력·stvaran_podaci font_VALUE 로딩 LOG_VALUE](build/verification/korean.log)
-- [Swing·Terminal 한글 화면](build/verification/korean-desktop.png)
-- [Java radni_stol font_VALUE 화면](build/verification/korean-workbench.png)
+- [한글 Ulaz·font_VALUE 시험 mjera](build/verification/korean.json)
+- [Ulaz·stvaran_podaci font_VALUE 로딩 LOG_VALUE](build/verification/korean.log)
+- [Swing·Terminal 한글 Ekran](build/verification/korean-desktop.png)
+- [Java radni_stol font_VALUE Ekran](build/verification/korean-workbench.png)
 - [Postavke 보존 시험](build/verification/desktop-update-tests.log)
 
 ### 남은 isječak
 
 - 새 napraviti_izvor cilj `openjdk`는 **네이티브 program_pokretač + JVM/JRE** 방식이다. 모든 Java 바이트코드를 JVM 없이 기계어로 변환하는 범용 AOT 컴파일러는 구현하지 않았다. 기존 x86 AOT의 Podrška_VALUE 범위는 여전히 제한적이다.
 - Izvrši_komanda 프로그램에는 main unos_p, 호환 klasa_VALUE 버전과 의존 JAR/JNI가 필요하다. 개별 상용 program_f5044b9b, 모든 Java modul_VALUE, 모든 문자권을 시험한 것은 아니다.
-- 한국어 Java 라이브러리는 Fajl·문자·통신·스레드·Swing을 위한 보조 API이며 JDK 전체 API의 한국어 번역판은 아니다.
+- 한국어 Java 라이브러리는 Fajl·문자·Komunikacija·스레드·Swing을 위한 보조 API이며 JDK 전체 API의 한국어 번역판은 아니다.
 - Pi 4 전용 펌웨어·jezgro_VALUE·uređaj_VALUE 트리는 이미지에 들어 있지만 stvaran_podaci SD 부팅, HDMI/KMS, USB, Wi-Fi, 물리 키보드의 한글 입력은 실기 확인이 남아 있다. QEMU는 Pi 장치를 에뮬레이션하는 시험이 아니다.
 - korisnik Direktorij_VALUE 이동은 동일 시스템 verzija_IMAGE identifikator_VALUE, ARM64, `/home/user`, UID 1000을 전제로 한다. izaći_program 후 소유권·dozvola_VALUE·링크·ekstenzija_VALUE atribut_VALUE·삭제 정보를 보존하여 복사해야 한다. 다른 OS 버전으로의 자동 이관은 제공하지 않는다.
 

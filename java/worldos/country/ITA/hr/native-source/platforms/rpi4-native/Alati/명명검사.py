@@ -22,7 +22,7 @@ def Pokreni():
     가변매개함수 = set()
     나무들 = {}
     공용번역기들 = [spremište_korijen/'compiler/kompilator.py', spremište_korijen/'compiler/기계어미리번역.py']
-    for PUTANJA in list((akcija_korijen/'Alati').glob('*.py')) + list((akcija_korijen/'예제').rglob('*.py')) + 공용번역기들:
+    for PUTANJA in list((akcija_korijen/'Alati').glob('*.py')) + list((akcija_korijen/'Primjeri').rglob('*.py')) + 공용번역기들:
         if PUTANJA.name.endswith(('이름반영.py', '이름분석.py')): continue
         Datoteka_COUNT += 1
         나무 = ast.parse(PUTANJA.read_text()); 나무들[PUTANJA] = 나무
@@ -52,9 +52,9 @@ def Pokreni():
         이전, redovno_artikl, Proces_VALUE_unos = red.split('\t')
         if not (akcija_korijen/redovno_artikl).is_file(): 실패들.append('pomicati_se_VALUE Datoteka 없음: '+redovno_artikl)
         if Proces_VALUE_unos == '호환진입점유지' and not (akcija_korijen/이전).is_file(): 실패들.append('호환 unos_p 없음: '+이전)
-    예제 = (akcija_korijen.parents[1]/'example/java/PrimjerMreže.java').read_text()
+    Primjeri = (akcija_korijen.parents[1]/'example/java/PrimjerMreže.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in Primjeri: 실패들.append('sustav 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for PUTANJA in sorted((akcija_korijen.parents[1]/'example/java').glob('*.java')):
@@ -69,14 +69,14 @@ def Pokreni():
             실패들.append(Ime+': hrvatski 직접 구현에 표준 objekt_VALUE 래퍼가 남았습니다.')
     시언어예제 = (akcija_korijen.parents[1]/'example/c/PrimjerMreže.c').read_text()
     for Ime in ('AF_INET', 'SOCK_DGRAM', 'IPPROTO_UDP', 'pk_sockaddr', 'sin_family', 'sin_port', 'sin_addr', 's_addr'):
-        if Ime in 시언어예제: 실패들.append('C 통신 예제에 남은 표준 Ime: '+Ime)
+        if Ime in 시언어예제: 실패들.append('C komuniciranje 예제에 남은 표준 Ime: '+Ime)
     파이썬예제 = (akcija_korijen.parents[1]/'example/python/PrimjerMreže.py').read_text()
-    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python 통신 예제에 남은 표준 iznimka 직접 uporaba_VALUE')
+    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python komuniciranje 예제에 남은 표준 iznimka 직접 uporaba_VALUE')
     머리 = (akcija_korijen.parents[1]/'posix-kor/arm64-native/포함/통신규약.h').read_text()
     for Ime in ('oblak_linija', 'datogramska_utičnica', 'datogram_protokol', '통신주소', '인터넷통신주소', 'Create_sudionik', 'slati_datogram_podaci'):
         if re.search(r'^#define\s+'+Ime+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 makro_VALUE uporaba_VALUE: '+Ime)
     자바파일수 = 0
-    for korijen_VALUE in ('IZVOR', 'korisnik/자바', '한국어자바'):
+    for korijen_VALUE in ('IZVOR', 'korisnik/Java', '한국어자바'):
         for PUTANJA in (akcija_korijen/korijen_VALUE).rglob('*.java'):
             자바파일수 += 1
             IZVOR = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', PUTANJA.read_text())
@@ -112,6 +112,6 @@ def Pokreni():
     odredište_VALUE = akcija_korijen/'build/verification/naming'; odredište_VALUE.mkdir(parents=True, exist_ok=True)
     (odredište_VALUE/'report.json').write_text(json.dumps(LOG_zapis, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: hrvatski deklaracija·Datoteka PUTANJA·호환 unos_p·통신 예제')
+    print('PASS: hrvatski deklaracija·Datoteka PUTANJA·호환 unos_p·komuniciranje Primjeri')
 
 if __name__ == '__main__': Pokreni()

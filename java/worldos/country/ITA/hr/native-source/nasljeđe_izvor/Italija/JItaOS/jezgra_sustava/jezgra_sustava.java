@@ -3,7 +3,7 @@ package Italija.JItaOS.jezgra_sustava;
 
 import Italija.JItaOS.Memorija_regije.Memorija_Upravitelj;
 import Italija.JItaOS.Memorija_regije.dojaviti_Upravitelj;
-import Italija.JItaOS.입력.입력관리자;
+import Italija.JItaOS.Unos.입력관리자;
 import Italija.JItaOS.작업.Proces_VALUE;
 import Italija.JItaOS.작업.Alat_za_zakazivanje;
 import Italija.JItaOS.체계호출.체계호출;
@@ -12,7 +12,7 @@ import Italija.JItaOS.datotečni_sustav.datotečni_sustav;
 
 /** Java 관리 커널의 조립과 시작을 담당한다. */
 public final class jezgra_sustava {
-    private final 하드웨어 uređaj_VALUE;
+    private final hardver uređaj_VALUE;
     private final Memorija_Upravitelj Memorija_regije = new Memorija_Upravitelj(32 * 1024 * 1024);
     private final dojaviti_Upravitelj 쪽관리 = new dojaviti_Upravitelj();
     private final datotečni_sustav datotečni_sustav = new datotečni_sustav();
@@ -21,7 +21,7 @@ public final class jezgra_sustava {
     private final Proces_VALUE 첫과정;
     private final 체계호출 체계호출;
 
-    public jezgra_sustava(하드웨어 uređaj_VALUE) {
+    public jezgra_sustava(hardver uređaj_VALUE) {
         this.uređaj_VALUE = uređaj_VALUE;
         첫과정 = Alat_za_zakazivanje.첫과정(new 파일서술자표(datotečni_sustav));
         체계호출 = new 체계호출(datotečni_sustav, 쪽관리, Alat_za_zakazivanje, uređaj_VALUE, 입력관리);

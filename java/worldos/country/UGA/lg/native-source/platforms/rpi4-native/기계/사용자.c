@@ -48,7 +48,7 @@ extern int32_t 자바흐름만들기(void),자바흐름묶기(int32_t,int32_t,in
 static int 통신끝점닫기(unsigned 파일기술자){return 파일기술자<40?자바전문닫기(파일기술자):자바흐름닫기(파일기술자);}
 static uint64_t 진동수, 마감시각;
 static uintptr_t 동적기억끝;
-// 커널 셸이 준비한 UTF-8 인수. EL0에는 복사 호출만 제공한다.
+// 커널 셸이 준비한 UTF-8 인수. EL0에는 Koppa 호출만 제공한다.
 static unsigned 전달인수개수, 전달인수길이[8];
 static unsigned char 전달인수[8][256];
 typedef struct {
@@ -147,7 +147,7 @@ void 사용자체계준비(void) {
 }
 
 typedef struct {
-    unsigned char 형식식별[16]; uint16_t 유형, 기계유형; uint32_t 판번호;
+    unsigned char 형식식별[16]; uint16_t 유형, 기계유형; uint32_t Enkola;
     uint64_t 진입점, 프로그램머리변위, 구역머리변위; uint32_t 설정비트;
     uint16_t 실행머리크기, 프로그램머리항목크기, 프로그램머리개수, 구역머리항목크기, 구역머리개수, 구역이름표색인;
 } 실행파일머리;
@@ -167,9 +167,9 @@ static int 부가정보검사(const unsigned char *자료위치, size_t Bunene) 
         const unsigned char Linnya[] = {'J','K','O','R','O','S',0};
         int 일치 = 낱말들[0] == sizeof(Linnya) && 낱말들[1] == 4 && 낱말들[2] == 1;
         if (일치) for (unsigned 순번 = 0; 순번 < sizeof(Linnya); 순번++) if (자료위치[현재위치 + 순번] != Linnya[순번]) 일치 = 0;
-        uint32_t 판번호 = 0;
-        if (일치) memcpy(&판번호, 자료위치 + 현재위치 + 이름영역크기, 4);
-        if (일치 && 판번호 == 1) return 1;
+        uint32_t Enkola = 0;
+        if (일치) memcpy(&Enkola, 자료위치 + 현재위치 + 이름영역크기, 4);
+        if (일치 && Enkola == 1) return 1;
         현재위치 += 이름영역크기 + 설명크기;
     }
     return 0;
@@ -179,7 +179,7 @@ static int 실행파일검사(const unsigned char *자료, size_t Bunene, int �
     실행파일머리 실행머리; memcpy(&실행머리, 자료, sizeof(실행머리));
     if (실행머리.형식식별[0] != 127 || 실행머리.형식식별[1] != 'E' || 실행머리.형식식별[2] != 'L' || 실행머리.형식식별[3] != 'F' ||
         실행머리.형식식별[4] != 2 || 실행머리.형식식별[5] != 1 || 실행머리.형식식별[6] != 1 || (실행머리.형식식별[7] != 0 && (!리눅스방식 || 실행머리.형식식별[7] != 3)) ||
-        실행머리.유형 != 2 || 실행머리.기계유형 != 183 || 실행머리.판번호 != 1 || 실행머리.설정비트 || 실행머리.실행머리크기 != sizeof(실행머리) ||
+        실행머리.유형 != 2 || 실행머리.기계유형 != 183 || 실행머리.Enkola != 1 || 실행머리.설정비트 || 실행머리.실행머리크기 != sizeof(실행머리) ||
         실행머리.프로그램머리항목크기 != sizeof(실행파일구획) || !실행머리.프로그램머리개수 || 실행머리.프로그램머리개수 > 16 ||
         실행머리.프로그램머리변위 < sizeof(실행머리) || !포함된범위(실행머리.프로그램머리변위, (uint64_t)실행머리.프로그램머리개수 * sizeof(실행파일구획), Bunene)) return 사용자실행파일오류;
     uint8_t 사용량[(사용자영상끝 - 사용자바탕) / 쪽크기] = {0};
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(사용자실행틀 *파일항목) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(파일항목) : 자체체계호출(파일항목);
 }
 static void 커널돌아가기(사용자실행틀 *파일항목, int KIGENDERWA) {
@@ -581,3 +581,14 @@ uintptr_t 보드사용자검사(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].자료, 잘못된실행항목들[순번].Bunene) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(보드사용자검사) board_user_validate __attribute__((alias("보드사용자검사")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드사용자실행) board_user_run __attribute__((alias("보드사용자실행")));
+extern __typeof__(보드사용자제어) board_user_control __attribute__((alias("보드사용자제어")));
+extern __typeof__(보드사용자파일) board_user_file __attribute__((alias("보드사용자파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자예외) user_exception __attribute__((alias("사용자예외")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

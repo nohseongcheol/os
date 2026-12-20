@@ -26,7 +26,7 @@ def 점검():
             raise SystemExit('COSL הפצה_ערך עצירה: 이전 GPL מרוחק_ערך 구현이 מקור_עץ 트리에 남아 있습니다: ' + שם)
     קווי_ערך = (לשקף_בסיס / 'רשת_רמז/קווי_רשת.c').read_text()
     if 'BSD-2-Clause AND BSD-4-Clause' not in קווי_ערך or 'SPDX-License-Identifier: GPL' in קווי_ערך:
-        raise SystemExit('COSL הפצה_ערך עצירה: BSD GENET 구현·고지 ודא_אמת 필요')
+        raise SystemExit('COSL הפצה_ערך עצירה: BSD GENET מִימוּשׁ·고지 ודא_אמת 필요')
     for שם in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
         if not (מאגר_בסיס / שם).is_file():
             raise SystemExit('COSL הפצה_ערך 고지 없음: ' + שם)
@@ -35,7 +35,7 @@ def 점검():
         raise SystemExit('COSL הפצה_ערך עצירה: 커널에 이전 GPL סיסמה_ערך/SSH 심볼이 남아 있습니다. נסה_שנית_ערך 빌드하세요.')
     for שם in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
         if not re.search(r'\b' + שם + r'$', סימן_ערך, re.M):
-            raise SystemExit('COSL 대체 구현 누락: ' + שם)
+            raise SystemExit('COSL 대체 מִימוּשׁ 누락: ' + שם)
     with tempfile.TemporaryDirectory(dir=str(לשקף_בסיס / 'build')) as 임시:
         תמונה_ערך = Path(임시) / 'kernel.img'
         subprocess.check_call(['aarch64-linux-gnu-objcopy', '-O', 'binary', str(לשקף_בסיס / 'build/kernel.elf'), str(תמונה_ערך)])

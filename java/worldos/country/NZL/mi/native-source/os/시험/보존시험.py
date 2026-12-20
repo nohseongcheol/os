@@ -36,8 +36,8 @@ def kawe_tono():
             mīhini.Kati()
         mīhini = mariko_mīhini(tūranga / 'build/kernel.iso', 'iso', 저장매체=pāpāhotanga_uara)
         try:
-            출력 = mīhini.tono('cat note.txt', ['generation-two'])
-            assert 'unsynced-three' not in 출력
+            huaputa = mīhini.tono('cat note.txt', ['generation-two'])
+            assert 'unsynced-three' not in huaputa
             mīhini.tono('cat stored.txt', ['saved-from-C'])
             mēhua['restore'] = mīhini.LOG_RECORD.decode('utf-8', 'replace')
         finally:

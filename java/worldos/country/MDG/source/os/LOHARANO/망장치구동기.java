@@ -6,8 +6,8 @@ public final class 망장치구동기 {
     static int[] 장치주소 = new int[6];
     static int 송신수 = 0, 수신수 = 0, 오류수 = 0;
 
-    static int 설정읽기(int 장치번호, int 위치) {
-        장치.입출력정수쓰기(0xcf8, 0x80000000 | (장치번호 << 11) | 위치);
+    static int 설정읽기(int 장치번호, int petraka) {
+        장치.입출력정수쓰기(0xcf8, 0x80000000 | (장치번호 << 11) | petraka);
         return 장치.입출력정수읽기(0xcfc);
     }
 
@@ -45,16 +45,16 @@ public final class 망장치구동기 {
         return true;
     }
 
-    static int 보내기(int[] 자료, int 길이) {
+    static int 보내기(int[] 자료, int halavana) {
         if (입출력기준주소 == 0) return -19;
-        if (길이 < 14 || 길이 > 1514) return -90;
+        if (halavana < 14 || halavana > 1514) return -90;
         int 상태포트 = 입출력기준주소 + 0x10 + 송신칸 * 4;
         int Alefaso = 장치.밀리초();
         while ((장치.입출력정수읽기(상태포트) & 0x2000) == 0)
             if (장치.밀리초() - Alefaso > 100) return -110;
-        int Habe = 길이 < 60 ? 60 : 길이;
+        int Habe = halavana < 60 ? 60 : halavana;
         for (int 번호 = 0; 번호 < Habe; 번호++)
-            장치.기억쓰기(장치.통신기억() + 12288 + 번호, 번호 < 길이 ? 자료[번호] : 0);
+            장치.기억쓰기(장치.통신기억() + 12288 + 번호, 번호 < halavana ? 자료[번호] : 0);
         장치.입출력정수쓰기(상태포트, Habe | 0x00080000);
         Alefaso = 장치.밀리초();
         while ((장치.입출력정수읽기(상태포트) & 0xe0008000) == 0)
@@ -62,7 +62,7 @@ public final class 망장치구동기 {
         if ((장치.입출력정수읽기(상태포트) & 0x8000) == 0) { 오류수++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;
-        return 길이;
+        return halavana;
     }
 
     static int 받기(int[] 자료) {
@@ -81,15 +81,15 @@ public final class 망장치구동기 {
             if (!재설정()) 입출력기준주소 = 0;
             return 0;
         }
-        int 길이 = Habe - 4;
+        int halavana = Habe - 4;
         if ((상태 & 1) != 0) {
-            for (int 번호 = 0; 번호 < 길이; 번호++) 자료[번호] = 장치.기억읽기(머리 + 4 + 번호);
+            for (int 번호 = 0; 번호 < halavana; 번호++) 자료[번호] = 장치.기억읽기(머리 + 4 + 번호);
             수신수++;
-        } else { 길이 = 0; 오류수++; }
+        } else { halavana = 0; 오류수++; }
         수신위치 = (수신위치 + Habe + 4 + 3) & ~3;
         수신위치 &= 8191;
         장치.입출력짧은수쓰기(입출력기준주소 + 0x38, (수신위치 - 16) & 65535);
         장치.입출력짧은수쓰기(입출력기준주소 + 0x3e, 0x000f);
-        return 길이;
+        return halavana;
     }
 }

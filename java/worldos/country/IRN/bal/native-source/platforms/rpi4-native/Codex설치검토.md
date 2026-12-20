@@ -61,7 +61,7 @@ SSH/VNC를 위한 암호 라이브러리를 넣은 상태도 HTTPS 구현 완료
 - COSL 상업 조건을 유지하려면 새로 도입하는 런타임/통신 라이브러리의 라이선스와
   Codex 배포 버전의 제3자 고지를 검토한다. 외부 구성요소를 일괄 COSL로 재라이선스하지 않는다.
 
-## 공식 문서
+## 공식 نوشتانک
 
 - [Codex CLI 설치 및 동작](https://learn.chatgpt.com/docs/codex/cli): 표준 Linux/macOS 독립 설치 경로와 프로젝트 파일·명령 작업.
 - [인증](https://learn.chatgpt.com/docs/auth): ChatGPT/API 인증, 헤드리스 장치의 `codex login --device-auth`, HTTPS 인증서 설정.

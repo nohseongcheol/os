@@ -18,13 +18,13 @@ public final class IRQ_manager {
         gestore_elenco[INDICE] = null;
     }
 
-    public int distribuire_VALORE(int INDICE, int 저장된쌓임주소) {
+    public int distribuire_VALORE(int INDICE, int indirizzoSalvatoDellaPila) {
         verificare_numero(INDICE);
         if (!attivo) {
-            return 저장된쌓임주소;
+            return indirizzoSalvatoDellaPila;
         }
         IRQ_gestore gestore = gestore_elenco[INDICE];
-        return gestore == null ? 저장된쌓임주소 : gestore.Processi_VALORE_voce(저장된쌓임주소);
+        return gestore == null ? indirizzoSalvatoDellaPila : gestore.Processi_VALORE_voce(indirizzoSalvatoDellaPila);
     }
 
     public void abilitare() {
@@ -39,7 +39,7 @@ public final class IRQ_manager {
         return attivo;
     }
 
-    public void 모두해제() {
+    public void liberaTutto() {
         Arrays.fill(gestore_elenco, null);
     }
 

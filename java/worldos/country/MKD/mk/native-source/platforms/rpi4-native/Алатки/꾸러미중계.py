@@ -158,12 +158,12 @@ class пакет_склад:
             msinfo32_exe = json.loads(웹읽기(адреса, 4194304).decode())
             if msinfo32_exe['info'].get('requires_dist'):
                 raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다.')
-            후보 = [внес_VALUE for внес_VALUE in msinfo32_exe['urls'] if not внес_VALUE.get('yanked') and внес_VALUE['filename'].endswith('-none-any.whl')]
-            if not 후보 and Име.startswith('micropython-'):
-                후보 = [внес_VALUE for внес_VALUE in msinfo32_exe['urls'] if not внес_VALUE.get('yanked') and внес_VALUE['filename'].endswith('.tar.gz')]
-            if not 후보:
+            кандидат = [внес_VALUE for внес_VALUE in msinfo32_exe['urls'] if not внес_VALUE.get('yanked') and внес_VALUE['filename'].endswith('-none-any.whl')]
+            if not кандидат and Име.startswith('micropython-'):
+                кандидат = [внес_VALUE for внес_VALUE in msinfo32_exe['urls'] if not внес_VALUE.get('yanked') and внес_VALUE['filename'].endswith('.tar.gz')]
+            if not кандидат:
                 raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
-            селекција_VALUE = 후보[0]
+            селекција_VALUE = кандидат[0]
             податоци = 웹읽기(селекција_VALUE['url'], 4194304)
             if hashlib.sha256(податоци).hexdigest() != селекција_VALUE['digests']['sha256']:
                 raise ValueError('PyPI 배포 Датотека SHA-256 불일치')
@@ -185,10 +185,10 @@ class пакет_Барање_на_HTTP(socketserver.BaseRequestHandler):
         try:
             Барање_на_HTTP = bytearray()
             while b'\n' not in Барање_на_HTTP and len(Барање_на_HTTP) < 100:
-                조각 = 자신.request.recv(100 - len(Барање_на_HTTP))
-                if not 조각:
+                одломка = 자신.request.recv(100 - len(Барање_на_HTTP))
+                if not одломка:
                     return
-                Барање_на_HTTP.extend(조각)
+                Барање_на_HTTP.extend(одломка)
             if not Барање_на_HTTP.endswith(b'\n') or Барање_на_HTTP.count(b'\n') != 1:
                 raise ValueError('잘못된 пакет Барање_на_HTTP')
             одговори = 자신.server.склад_корен.Подготви(Барање_на_HTTP[:-1].decode('ascii'))

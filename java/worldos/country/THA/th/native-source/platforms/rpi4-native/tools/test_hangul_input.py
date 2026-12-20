@@ -9,6 +9,6 @@ if __name__ == '__main__':
     แอป_ลิ้นชักแอป.run_module('한글입력시험', run_name='__main__', alter_sys=True)
 else:
     구현 = 가져오기.import_module('한글입력시험')
-    การแมป_ค่า = {'expected': '예상결과', 'Keyboard': 'คีย์บอร์ด', 'press': 'กด_คีย์', 'self': '자신', 'test_modes_repeat_and_commit': 'test_전환반복확정', 'keys': '누름열', 'test_paste_and_unicode': 'test_붙이기유니코드', 'data': 'ข้อมูล', 'key': '누름값', 'send': 'ส่ง', 'test_words': 'test_낱말', 'InputTests': '한글입력시험', 'test_backspace': 'test_앞글자지우기', 'symbol': 'สัญลักษณ์_ค่า', 'char': 'ข้อมูลอักขระ', 'type': 'ชนิด_ประเภท'}
+    การแมป_ค่า = {'expected': '예상결과', 'Keyboard': 'คีย์บอร์ด', 'press': 'กด_คีย์', 'self': '자신', 'test_modes_repeat_and_commit': 'test_전환반복확정', 'keys': '누름열', 'test_paste_and_unicode': 'test_붙이기유니코드', 'data': 'ข้อมูล', 'key': '누름값', 'send': 'ส่ง', 'test_words': 'test_คํา', 'InputTests': '한글입력시험', 'test_backspace': 'test_앞글자지우기', 'symbol': 'สัญลักษณ์_ค่า', 'char': 'ข้อมูลอักขระ', 'type': 'ชนิด_ประเภท'}
     for 이전, ปัจจุบัน_รายการ in การแมป_ค่า.items():
         if hasattr(구현, ปัจจุบัน_รายการ): globals()[이전] = getattr(구현, ปัจจุบัน_รายการ)

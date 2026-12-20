@@ -1,15 +1,15 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 같은 RAM VFS와 표준 입출력을 쓰는 셸 내장 도구. */
+/** 같은 RAM VFS와 표준 입출력을 쓰는 셸 내장 Ferramientes. */
 public final class 셸도구 {
     static int[] 자료 = new int[16384];
     static int 입력파일 = -1;
-    static int 파일열기(int 인수번호, int 처리방식) {
+    static int Abrir_un_ficheru(int 인수번호, int 처리방식) {
         int 처리값 = 명령해석기.Camín(인수번호); return 처리값 < 0 ? 처리값 : 기억파일.Abrir(처리방식);
     }
     static boolean 입력준비(int 인수번호) {
         입력파일 = -1;
         if (인수번호 < 명령해석기.토큰수) {
-            입력파일 = 파일열기(인수번호, 0);
+            입력파일 = Abrir_un_ficheru(인수번호, 0);
             if (입력파일 < 0) { 명령해석기.Fallu(입력파일); return false; }
         }
         return true;
@@ -18,12 +18,12 @@ public final class 셸도구 {
         if (입력파일 >= 3) return 기억파일.Llectura(입력파일);
         while (true) {
             int 바이트값 = 보드.직렬읽기(); if (바이트값 == -2 || 바이트값 == 4) return 256;
-            if (바이트값 == 3) { 명령해석기.결과 = 130; return 256; }
+            if (바이트값 == 3) { 명령해석기.resultáu = 130; return 256; }
             if (바이트값 >= 0) return 바이트값; 보드.양보();
         }
     }
     static void Zarrar() { if (입력파일 >= 3) 기억파일.Zarrar(입력파일); 입력파일 = -1; }
-    static void 보기() {
+    static void Ver() {
         int 마지막자리 = 명령해석기.토큰수 == 1 ? 2 : 명령해석기.토큰수;
         for (int 인수번호 = 1; 인수번호 < 마지막자리; 인수번호++) {
             if (!입력준비(인수번호)) continue;
@@ -32,7 +32,7 @@ public final class 셸도구 {
         }
     }
     static void 파일일(String 동작번호) {
-        if (명령해석기.토큰수 != 2) { 명령해석기.결과 = 2; 단말.Escritura("사용법: mkdir/rmdir/touch Ficheru\n"); return; }
+        if (명령해석기.토큰수 != 2) { 명령해석기.resultáu = 2; 단말.Escritura("사용법: mkdir/rmdir/touch Ficheru\n"); return; }
         int 처리값 = 명령해석기.Camín(1);
         if (처리값 >= 0) {
             if (동작번호.charAt(0) == 'm') 처리값 = 기억파일.폴더만들기();
@@ -41,12 +41,12 @@ public final class 셸도구 {
         }
         if (처리값 < 0) 명령해석기.Fallu(처리값);
     }
-    static void 복사(boolean 이동여부) {
-        if (명령해석기.토큰수 != 3) { 명령해석기.결과 = 2; 단말.Escritura("사용법: cp/mv 원본 목적지 (Ficheru)\n"); return; }
+    static void Copiar(boolean 이동여부) {
+        if (명령해석기.토큰수 != 3) { 명령해석기.resultáu = 2; 단말.Escritura("사용법: cp/mv 원본 목적지 (Ficheru)\n"); return; }
         int 처리값 = 명령해석기.Camín(1); if (처리값 >= 0) 처리값 = 기억파일.정규화();
         if (처리값 < 0) { 명령해석기.Fallu(처리값); return; }
         int 원본번호 = 기억파일.찾기(); if (원본번호 < 0) { 명령해석기.Fallu(-2); return; }
-        int 항목수 = 기억파일.길이[원본번호]; for (int 반복자리 = 0; 반복자리 < 항목수; 반복자리++) 자료[반복자리] = 기억파일.자료읽기(원본번호, 반복자리);
+        int 항목수 = 기억파일.llonxitú[원본번호]; for (int 반복자리 = 0; 반복자리 < 항목수; 반복자리++) 자료[반복자리] = 기억파일.자료읽기(원본번호, 반복자리);
         처리값 = 명령해석기.Camín(2); if (처리값 >= 0) 처리값 = 기억파일.정규화();
         if (처리값 < 0) { 명령해석기.Fallu(처리값); return; }
         if (기억파일.찾기() == 원본번호) { if (!이동여부) 명령해석기.Fallu(-22); return; }
@@ -57,12 +57,12 @@ public final class 셸도구 {
     }
     static int 숫자(int 인수번호) {
         if (인수번호 >= 명령해석기.토큰수) return -1;
-        int 항목수 = 0; for (int 반복자리 = 0; 반복자리 < 명령해석기.길이[인수번호]; 반복자리++) { int 문자값 = 명령해석기.토큰[명령해석기.시작점[인수번호] + 반복자리]; if (문자값 < '0' || 문자값 > '9' || 항목수 > 10000) return -1; 항목수 = 항목수 * 10 + 문자값 - '0'; } return 항목수;
+        int 항목수 = 0; for (int 반복자리 = 0; 반복자리 < 명령해석기.llonxitú[인수번호]; 반복자리++) { int 문자값 = 명령해석기.토큰[명령해석기.시작점[인수번호] + 반복자리]; if (문자값 < '0' || 문자값 > '9' || 항목수 > 10000) return -1; 항목수 = 항목수 * 10 + 문자값 - '0'; } return 항목수;
     }
     static void 세기() {
         int 인수번호 = 1, 선택번호 = 0;
         if (명령해석기.같음(1, "-c") || 명령해석기.같음(1, "-l") || 명령해석기.같음(1, "-w")) { 선택번호 = 명령해석기.같음(1, "-c") ? 1 : 명령해석기.같음(1, "-l") ? 2 : 3; 인수번호++; }
-        if (명령해석기.토큰수 > 인수번호 + 1) { 명령해석기.결과 = 2; 단말.Escritura("사용법: wc [-c|-l|-w] [Ficheru]\n"); return; }
+        if (명령해석기.토큰수 > 인수번호 + 1) { 명령해석기.resultáu = 2; 단말.Escritura("사용법: wc [-c|-l|-w] [Ficheru]\n"); return; }
         if (!입력준비(인수번호)) return;
         int 바이트수 = 0, 줄수 = 0, 낱말수 = 0, 바이트값; boolean 낱말 = false;
         while ((바이트값 = Llectura()) >= 0 && 바이트값 != 256) { 바이트수++; if (바이트값 == 10) 줄수++; boolean 빈칸여부 = 바이트값 == 32 || 바이트값 >= 9 && 바이트값 <= 13; if (!빈칸여부 && !낱말) 낱말수++; 낱말 = !빈칸여부; }
@@ -71,15 +71,15 @@ public final class 셸도구 {
         else { 단말.수(줄수); 단말.문자(' '); 단말.수(낱말수); 단말.문자(' '); 단말.수(바이트수); } 단말.문자(10);
     }
     static void 찾기() {
-        if (명령해석기.토큰수 < 2 || 명령해석기.토큰수 > 3) { 명령해석기.결과 = 2; 단말.Escritura("사용법: grep 찾을문구 [Ficheru]\n"); return; }
+        if (명령해석기.토큰수 < 2 || 명령해석기.토큰수 > 3) { 명령해석기.resultáu = 2; 단말.Escritura("사용법: grep 찾을문구 [Ficheru]\n"); return; }
         if (!입력준비(2)) return;
         int 항목수 = 0, 바이트값, 일치수 = 0;
         while (true) {
             바이트값 = Llectura();
             if (바이트값 == 10 || 바이트값 == 256 || 바이트값 < 0) {
                 boolean 찾은여부 = false;
-                for (int 반복자리 = 0; 반복자리 <= 항목수 - 명령해석기.길이[1]; 반복자리++) {
-                    boolean 같은여부 = true; for (int 안쪽자리 = 0; 안쪽자리 < 명령해석기.길이[1]; 안쪽자리++) if (자료[반복자리 + 안쪽자리] != 명령해석기.토큰[명령해석기.시작점[1] + 안쪽자리]) 같은여부 = false;
+                for (int 반복자리 = 0; 반복자리 <= 항목수 - 명령해석기.llonxitú[1]; 반복자리++) {
+                    boolean 같은여부 = true; for (int 안쪽자리 = 0; 안쪽자리 < 명령해석기.llonxitú[1]; 안쪽자리++) if (자료[반복자리 + 안쪽자리] != 명령해석기.토큰[명령해석기.시작점[1] + 안쪽자리]) 같은여부 = false;
                     if (같은여부) 찾은여부 = true;
                 }
                 if (찾은여부 && (항목수 > 0 || 바이트값 == 10)) { for (int 반복자리 = 0; 반복자리 < 항목수; 반복자리++) 보드.직렬쓰기(자료[반복자리]); 단말.문자(10); 일치수++; }
@@ -87,12 +87,12 @@ public final class 셸도구 {
             } else if (항목수 < 자료.length) 자료[항목수++] = 바이트값;
             else { 명령해석기.Fallu(-28); Zarrar(); return; }
         }
-        Zarrar(); if (바이트값 < 0) 명령해석기.Fallu(바이트값); else if (명령해석기.결과 == 0) 명령해석기.결과 = 일치수 == 0 ? 1 : 0;
+        Zarrar(); if (바이트값 < 0) 명령해석기.Fallu(바이트값); else if (명령해석기.resultáu == 0) 명령해석기.resultáu = 일치수 == 0 ? 1 : 0;
     }
     static void 머리(boolean 뒤쪽자리) {
         int 인수번호 = 1, 줄수 = 10;
         if (명령해석기.같음(1, "-n")) { 줄수 = 숫자(2); 인수번호 = 3; }
-        if (줄수 < 0 || 명령해석기.토큰수 > 인수번호 + 1) { 명령해석기.결과 = 2; 단말.Escritura("사용법: head/tail [-n 줄수] [Ficheru]\n"); return; }
+        if (줄수 < 0 || 명령해석기.토큰수 > 인수번호 + 1) { 명령해석기.resultáu = 2; 단말.Escritura("사용법: head/tail [-n 줄수] [Ficheru]\n"); return; }
         if (!입력준비(인수번호)) return;
         int 항목수 = 0, 바이트값;
         while ((바이트값 = Llectura()) != 256 && 바이트값 >= 0) { if (항목수 == 자료.length) { 명령해석기.Fallu(-28); Zarrar(); return; } 자료[항목수++] = 바이트값; }
@@ -105,8 +105,8 @@ public final class 셸도구 {
     }
     static void 함께쓰기() {
         boolean 덧붙임여부 = 명령해석기.같음(1, "-a"); int 인수번호 = 덧붙임여부 ? 2 : 1;
-        if (명령해석기.토큰수 != 인수번호 + 1) { 명령해석기.결과 = 2; 단말.Escritura("사용법: tee [-a] Ficheru\n"); return; }
-        int 열린파일번호 = 파일열기(인수번호, 덧붙임여부 ? 1089 : 577); if (열린파일번호 < 0) { 명령해석기.Fallu(열린파일번호); return; }
+        if (명령해석기.토큰수 != 인수번호 + 1) { 명령해석기.resultáu = 2; 단말.Escritura("사용법: tee [-a] Ficheru\n"); return; }
+        int 열린파일번호 = Abrir_un_ficheru(인수번호, 덧붙임여부 ? 1089 : 577); if (열린파일번호 < 0) { 명령해석기.Fallu(열린파일번호); return; }
         입력파일 = -1; int 바이트값;
         while ((바이트값 = Llectura()) != 256 && 바이트값 >= 0) { int 처리값 = 기억파일.Escritura(열린파일번호, 바이트값); if (처리값 < 0) { 명령해석기.Fallu(처리값); break; } 보드.직렬쓰기(바이트값); }
         기억파일.Zarrar(열린파일번호);

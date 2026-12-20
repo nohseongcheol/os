@@ -176,20 +176,20 @@ računalnik_Word orodje_UDP_odprto(računalnik_Word številka_vrat) {
     if (stanje_VALUE < 0) { orodje_Zapri(Datoteka_ročica); return (uint32_t)stanje_VALUE; }
     return Datoteka_ročica;
 }
-računalnik_Word orodje_UDP_poslati(računalnik_Word Datoteka_ročica, računalnik_Word številka_vrat, računalnik_Word ARRAY_VALUE, računalnik_Word 길이) {
+računalnik_Word orodje_UDP_poslati(računalnik_Word Datoteka_ročica, računalnik_Word številka_vrat, računalnik_Word ARRAY_VALUE, računalnik_Word dolžina) {
     const računalnik_Word *원본주소 = (const računalnik_Word *)ARRAY_VALUE; unsigned char podatki[512];
-    if (길이 > 512 || 길이 > 원본주소[0]) return (uint32_t)-90;
-    for (računalnik_Word 순번 = 0; 순번 < 길이; 순번++) podatki[순번] = 원본주소[순번 + 1];
+    if (dolžina > 512 || dolžina > 원본주소[0]) return (uint32_t)-90;
+    for (računalnik_Word 순번 = 0; 순번 < dolžina; 순번++) podatki[순번] = 원본주소[순번 + 1];
     struct 자바주소 첫째값 = UDP_naslov(številka_vrat);
-    return (uint32_t)사용자호출(34, Datoteka_ročica, (računalnik_Word)podatki, 길이, 0, (računalnik_Word)&첫째값, sizeof(첫째값));
+    return (uint32_t)사용자호출(34, Datoteka_ročica, (računalnik_Word)podatki, dolžina, 0, (računalnik_Word)&첫째값, sizeof(첫째값));
 }
 static uint32_t 바이트순서뒤집기(uint32_t element_COUNT) { return (element_COUNT>>24)|((element_COUNT>>8)&0xff00)|((element_COUNT<<8)&0xff0000)|(element_COUNT<<24); }
-računalnik_Word orodje_UDP_poslati_naslov(računalnik_Word Datoteka_ročica, računalnik_Word naslov, računalnik_Word številka_vrat, računalnik_Word ARRAY_VALUE, računalnik_Word 길이) {
+računalnik_Word orodje_UDP_poslati_naslov(računalnik_Word Datoteka_ročica, računalnik_Word naslov, računalnik_Word številka_vrat, računalnik_Word ARRAY_VALUE, računalnik_Word dolžina) {
     const računalnik_Word *원본주소 = (const računalnik_Word *)ARRAY_VALUE; unsigned char podatki[512];
-    if (길이 > 512 || 길이 > 원본주소[0]) return (uint32_t)-90;
-    for (računalnik_Word 순번 = 0; 순번 < 길이; 순번++) podatki[순번] = 원본주소[순번 + 1];
+    if (dolžina > 512 || dolžina > 원본주소[0]) return (uint32_t)-90;
+    for (računalnik_Word 순번 = 0; 순번 < dolžina; 순번++) podatki[순번] = 원본주소[순번 + 1];
     struct 자바주소 첫째값 = UDP_naslov(številka_vrat); 첫째값.naslov = 바이트순서뒤집기(naslov);
-    return (uint32_t)사용자호출(34, Datoteka_ročica, (računalnik_Word)podatki, 길이, 0, (računalnik_Word)&첫째값, sizeof(첫째값));
+    return (uint32_t)사용자호출(34, Datoteka_ročica, (računalnik_Word)podatki, dolžina, 0, (računalnik_Word)&첫째값, sizeof(첫째값));
 }
 računalnik_Word orodje_POVEŽI(računalnik_Word Datoteka_ročica, računalnik_Word naslov, računalnik_Word številka_vrat) {
     struct 자바주소 첫째값 = UDP_naslov(številka_vrat); 첫째값.naslov = 바이트순서뒤집기(naslov);
@@ -238,3 +238,28 @@ računalnik_Word orodje_grafični_uporabniški_vmesnik_SMS(računalnik_Word iden
     for(računalnik_Word 순번=0;순번<element_COUNT;순번++){unsigned kodiranje_znakov=원본주소[순번+1];if(kodiranje_znakov>=0xd800&&kodiranje_znakov<=0xdbff&&순번+1<element_COUNT){unsigned 낮은값=원본주소[++순번+1];if(낮은값<0xdc00||낮은값>0xdfff)return (uint32_t)-22;kodiranje_znakov=0x10000+((kodiranje_znakov-0xd800)<<10)+낮은값-0xdc00;}if(vnos_COUNT==127)return (uint32_t)-22;podatki[vnos_COUNT++]=kodiranje_znakov;}
     return (uint32_t)사용자호출(21,identifikator_VALUE,(računalnik_Word)podatki,vnos_COUNT,0,0,0);
 }
+
+extern __typeof__(orodje_POVEŽI) tool_connect __attribute__((alias("orodje_POVEŽI")));
+extern __typeof__(orodje_UDP_odprto) tool_udp_open __attribute__((alias("orodje_UDP_odprto")));
+extern __typeof__(orodje_UDP_poslati) tool_udp_send __attribute__((alias("orodje_UDP_poslati")));
+extern __typeof__(orodje_UDP_poslati_naslov) tool_udp_send_address __attribute__((alias("orodje_UDP_poslati_naslov")));
+extern __typeof__(orodje_UDP_vrata) tool_udp_port __attribute__((alias("orodje_UDP_vrata")));
+extern __typeof__(orodje_Zapri) tool_close __attribute__((alias("orodje_Zapri")));
+extern __typeof__(orodje_argument) tool_argument __attribute__((alias("orodje_argument")));
+extern __typeof__(orodje_grafični_elementi_počakaj) tool_graphics_wait __attribute__((alias("orodje_grafični_elementi_počakaj")));
+extern __typeof__(orodje_grafični_uporabniški_vmesnik) tool_gui __attribute__((alias("orodje_grafični_uporabniški_vmesnik")));
+extern __typeof__(orodje_grafični_uporabniški_vmesnik_SMS) tool_gui_text __attribute__((alias("orodje_grafični_uporabniški_vmesnik_SMS")));
+extern __typeof__(orodje_odprto) tool_open __attribute__((alias("orodje_odprto")));
+extern __typeof__(orodje_pisati) tool_write __attribute__((alias("orodje_pisati")));
+extern __typeof__(orodje_pisati_bajt) tool_write_byte __attribute__((alias("orodje_pisati_bajt")));
+extern __typeof__(orodje_pravokotnik) tool_rectangle __attribute__((alias("orodje_pravokotnik")));
+extern __typeof__(orodje_tok) tool_stream __attribute__((alias("orodje_tok")));
+extern __typeof__(orodje_znak) tool_character __attribute__((alias("orodje_znak")));
+extern __typeof__(도구밀리초) tool_millis __attribute__((alias("도구밀리초")));
+extern __typeof__(도구바이트읽기) tool_read_byte __attribute__((alias("도구바이트읽기")));
+extern __typeof__(도구분류) tool_kind __attribute__((alias("도구분류")));
+extern __typeof__(도구인수개수) tool_argc __attribute__((alias("도구인수개수")));
+extern __typeof__(도구읽기) tool_read __attribute__((alias("도구읽기")));
+extern __typeof__(도구전문받기) tool_udp_recv __attribute__((alias("도구전문받기")));
+extern __typeof__(도구출력) tool_print __attribute__((alias("도구출력")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

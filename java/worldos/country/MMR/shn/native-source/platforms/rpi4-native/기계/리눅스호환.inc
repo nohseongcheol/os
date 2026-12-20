@@ -32,8 +32,8 @@ static intptr_t 리눅스체계호출(사용자실행틀 *파일항목) {
     case 113: {                           /* clock_gettime, MONOTONIC only */
         if (파일항목->저장기값[0] != 1) return -22;
         if (!사용자범위(파일항목->저장기값[1], 16, 1)) return -14;
-        uint64_t 밀리초 = 보드밀리초(), 값[2] = {밀리초 / 1000, (밀리초 % 1000) * 1000000};
-        memcpy((void *)파일항목->저장기값[1], 값, sizeof(값)); return 0;
+        uint64_t မီႇလီႇၸႅၵ်ႉၵၢၼ်ႉ = 보드밀리초(), ၶေႃႈၶၼ်[2] = {မီႇလီႇၸႅၵ်ႉၵၢၼ်ႉ / 1000, (မီႇလီႇၸႅၵ်ႉၵၢၼ်ႉ % 1000) * 1000000};
+        memcpy((void *)파일항목->저장기값[1], ၶေႃႈၶၼ်, sizeof(ၶေႃႈၶၼ်)); return 0;
     }
     case 172:                             /* getpid */
     case 178: return 소유자 + 1;            /* gettid: one native thread */

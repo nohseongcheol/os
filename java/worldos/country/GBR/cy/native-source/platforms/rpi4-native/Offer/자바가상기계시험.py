@@ -13,7 +13,7 @@ def Gweithredu_2():
     출력결과 = prosiect_gwraidd / 'build/verification/jvm'
     Dosbarth_llwybr = 출력결과 / 'classes'; Dosbarth_llwybr.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = prosiect_gwraidd / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((prosiect_gwraidd / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((prosiect_gwraidd / '시험/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(Dosbarth_llwybr)] + [str(testun_data) for testun_data in 원문목록])
     시험목록 = [('객체시험', ['Cefndir_VALUE', 'cangen_VALUE', '계산가능']), ('예외시험', []), ('모음시험', []),
              ('가닥시험', ['rhifydd_VALUE', 'tasg_gweithred', 'edefyn_VALUE']), ('한글시험', []), ('통신시험', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('dilysu_5fb2b747.꾸러미시험', []), ('진입호환시험', [])]
@@ -27,7 +27,7 @@ def Gweithredu_2():
             명령인수 = ['python3', str(prosiect_gwraidd / 'Offer/Gweithredu_ffeil.py'), str(Dosbarth_llwybr / (Enw.replace('.', '/') + '.class'))]
             if '.' in Enw: 명령인수 += ['--class-name', Enw]
             for 포함항목 in 포함인수: 명령인수 += ['--include', str(Dosbarth_llwybr / (포함항목 + '.class'))]
-            if Enw == '한글소스': 명령인수[2] = str(prosiect_gwraidd / '시험/자바/한글소스.java')
+            if Enw == '한글소스': 명령인수[2] = str(prosiect_gwraidd / '시험/Java/한글소스.java')
             완료량 = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             go_iawn_mesur = 완료량.stdout.decode('utf-8').replace('\r\n', '\n')
             (출력결과 / (Enw + '.log')).write_text(go_iawn_mesur, encoding='utf-8')

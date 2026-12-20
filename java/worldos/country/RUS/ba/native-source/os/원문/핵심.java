@@ -2,9 +2,9 @@
 /** 실제 부팅 후 호출되는 Java 진입점. JVM과 호스트 운영체제에 의존하지 않는다. */
 public final class 핵심 {
     static int 합계(int 끝) {
-        int 합 = 0;
-        for (int 번호 = 1; 번호 <= 끝; 번호++) 합 += 번호;
-        return 합;
+        int нәтижә = 0;
+        for (int 번호 = 1; 번호 <= 끝; 번호++) нәтижә += 번호;
+        return нәтижә;
     }
 
     static boolean 시험() {
@@ -25,17 +25,17 @@ public final class 핵심 {
     public static void 시작() {
         문자단말.준비();
         문자단말.쓰기("JKOROS NATIVE JAVA\n");
-        문자단말.쓰기("자바 기계어 커널 시작\n");
-        if (장치.부팅표식() != 0x2badb002) {
+        문자단말.쓰기("Java 기계어 커널 시작\n");
+        if (ҡоролма.부팅표식() != 0x2badb002) {
             문자단말.쓰기("BAD MULTIBOOT MAGIC\n");
-            장치.정지();
+            ҡоролма.정지();
         }
-        if (!시험()) 장치.정지();
+        if (!시험()) ҡоролма.정지();
         if (기억공간.위쪽기억크기() < 15360) {
             문자단말.쓰기("At least 16 MiB RAM required\n");
-            장치.정지();
+            ҡоролма.정지();
         }
-        장치.사용자준비();
+        ҡоролма.사용자준비();
         문자단말.쓰기("USER ELF: ring 3 / paging / int 0x80\n");
         망장치구동기.준비();
         통신망.과정정리();

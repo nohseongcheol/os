@@ -4,7 +4,7 @@ package 한국어.자체;
 public final class 문자 {
     public static int 바이트수(byte[] 자료) { return 자료.length; }
     private 문자() {}
-    public static int 길이(String 글) { return 글.length(); }
+    public static int sák(String 글) { return 글.length(); }
     public static boolean 같음(String 앞, String 뒤) { return 앞 == null ? 뒤 == null : 앞.equals(뒤); }
     public static String 붙이기(String 앞, String 뒤) { return 앞.concat(뒤); }
     public static String 자르기(String 글, int 시작, int 끝) { return 글.substring(시작, 끝); }

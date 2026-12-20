@@ -13,7 +13,7 @@ def Zaženi():
     출력결과 = pobuda_koren / 'build/verification/jvm'
     Razred_pot = 출력결과 / 'classes'; Razred_pot.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = pobuda_koren / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((pobuda_koren / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((pobuda_koren / '시험/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(Razred_pot)] + [str(niz_podatki) for niz_podatki in 원문목록])
     preskusiti_Seznam = [('객체시험', ['Ozadje_VALUE', 'veja_VALUE', '계산가능']), ('예외시험', []), ('Zbirka_preskusiti', []),
              ('가닥시험', ['števec_VALUE', 'opravek_akcija', 'nit_VALUE']), ('한글시험', []), ('preskusiti_Uporaba_omrežij', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('preveriti_veljavnost.preskusiti_sveženj', []), ('vnos_združljivost_preskusiti', [])]
@@ -27,7 +27,7 @@ def Zaženi():
             명령인수 = ['python3', str(pobuda_koren / 'Orodja/Izvedi_Datoteka.py'), str(Razred_pot / (Ime.replace('.', '/') + '.class'))]
             if '.' in Ime: 명령인수 += ['--class-name', Ime]
             for vključevati in 포함인수: 명령인수 += ['--include', str(Razred_pot / (vključevati + '.class'))]
-            if Ime == '한글소스': 명령인수[2] = str(pobuda_koren / '시험/자바/한글소스.java')
+            if Ime == '한글소스': 명령인수[2] = str(pobuda_koren / '시험/Java/한글소스.java')
             Dokončano_znesek = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             dejanski_KR = Dokončano_znesek.stdout.decode('utf-8').replace('\r\n', '\n')
             (출력결과 / (Ime + '.log')).write_text(dejanski_KR, encoding='utf-8')

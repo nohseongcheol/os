@@ -29,7 +29,7 @@ Linux 실행판의 esasy Gurallar, OpenJDK 보조 Gurallar 및 외부 배포 gor
 이 sözlük 근거를 특정 중세 문헌의 최초 출현이나 공인 전산 번역으로 확대하지 않는다.
 공인 표준 Terjime_gor·국어사 전문 감수를 마쳤다는 뜻도 아니다.
 
-| 기능 | 채택한 Ad | 이유 |
+| 기능 | 채택한 Ad | sebäp |
 |---|---|---|
 | TCP Socket | birikme | 상대와 연결되어 tertip_baha 있는 바이트를 주고받음 |
 | ServerSocket | 수신창구 | 새 연결이 들어오는 접점 |
@@ -37,14 +37,14 @@ Linux 실행판의 esasy Gurallar, OpenJDK 보조 Gurallar 및 외부 배포 gor
 | InputStream / OutputStream | 입력흐름 / 출력흐름 | 들어오고 나가는 바이트의 tertip_baha |
 | heap / stack | 동적기억공간 / Desse_Ammar | bölüp_aýyr_Ammar 방식과 쌓고 꺼내는 구조 |
 | thread / keyboard | 작업가닥 / klawiatura | 이어지는 실행과 글쇠의 ARRAY_baha |
-| exception / timeout | 예외 / 대기시간초과예외 | 정상 처리에서 벗어남과 그 구체적 이유 |
+| exception / timeout | 예외 / 대기시간초과예외 | 정상 처리에서 벗어남과 그 구체적 sebäp |
 
 ## 경로와 대응표
 
 | 구현 | 한국어 Ýol |
 |---|---|
 | ýadro_baha·gabyjak·Faýl dereje_baha | `Çeşme/*.java` |
-| ulanyjy JVM | `ulanyjy/자바/자바가상기계.java` |
+| ulanyjy JVM | `ulanyjy/Java/자바가상기계.java` |
 | ARM64 kompýuter Birikme | `kompýuter/*.c`, `부팅/` |
 | TCP·UDP·FTP | `Tor_Desse/Tor_Desse.c`, `Tor_Desse/faýl_geçir.c` |
 | C 번역기 이식 | `시언어번역기/` |
@@ -138,7 +138,7 @@ ASCII 파일명과 Python의 영어 선언 위치를 기록한다.
 기존 호환 진입점에는 영어 이름이 남아 있다. 따라서 전체 저장소가
 예약어 외 100% 한국어라고 판정하지 않는다.
 `Gurallar/명명검사.py --시언어`는 işjeň ARM64 소스의 선언, C 의미 분석,
-x86 Java 커널과 공용 번역기의 자체 선언, Java 예제 전체 tanaýjy_baha,
+x86 Java 커널과 공용 번역기의 자체 선언, Java mysal 전체 tanaýjy_baha,
 ARM64 Python 예제와 직접 GUI/가닥에 표준 래퍼가 없는지를 별도로 검사한다.
 
 ## 현재 기능을 기준으로 보완한 Ad
@@ -164,7 +164,7 @@ Faýl 이름은 주된 기능을 나타내고, FUNCTION_baha 이름은 행동을
 추가로 보존한 C·POSIX/lwIP/libassh 이름의 이유는
 [규격이름근거.json](규격이름근거.json)에 기록한다.
 `시언어번역기/번역기.c`는 TinyCC 외부 원문을 포함하는 Birikme 파일로 자체 선언이 없어서
-C 자체 선언 분석에서는 제외한다. hakyky_maglumat ýadro_baha 빌드에서는 계속 컴파일한다.
+C 자체 선언 분석에서는 제외한다. hakyky_maglumat ýadro_baha 빌드에서는 Dowam_et 컴파일한다.
 
 ### 말의 뿌리와 새로운 복합 Ad
 

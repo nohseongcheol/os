@@ -20,10 +20,10 @@ ndërtoj_sistem pritës: Linux, Python 3.6 이상, JDK 11 이상(`javac --releas
 cd /home/user/jkoros/compiler
 make
 ./build/계산
-echo $?                  # 0이면 예제 시험 성공
+echo $?                  # 0이면 ibret 시험 sukses
 
 python3 컴파일러.py --target linux --entry 계산.Ekzekuto \
-    -o build/계산 예제/계산.java
+    -o build/계산 ibret/계산.java
 
 make test
 ```
@@ -50,14 +50,14 @@ Java 파일은 필요한 클래스들을 한꺼번에 전달한다. 출력 옆�
 - `int`, `boolean`, `byte`, `short`, `char`의 32비트 계산 및 TYPE_VALUE CONVERT_VALUE.
 - statik_VALUE 필드와 statik_VALUE FUNCTION_VALUE, 매개변수·반환값, 재귀, 클래스별 지연 초기화와 filloj Cikël_VALUE.
 - 조건문, 반복문, 단락 평가, 삼항식, numër_i_plotë `switch`, 넓은 lokal_fushë 변수 인덱스.
-- 덧셈·뺄셈·곱셈·나눗셈·나머지·bit_VALUE 연산과 lëviz_VALUE. Java의 오버플로 및 `MIN_VALUE / -1` 동작을 유지한다.
+- shto·뺄셈·곱셈·나눗셈·나머지·bit_VALUE 연산과 lëviz_VALUE. Java의 오버플로 및 `MIN_VALUE / -1` 동작을 유지한다.
 - `int[]` gjeneroj·초기값 0·gjatësi_VALUE·Leximi·Shkrimi·Referencë 비교. 256KiB 고정 ARRAY_VALUE 영역, 널/shkrim_i_poshtëm_VALUE/Madhësi/공간 검사.
 - varg_VALUE 리터럴과 `String` Referencë, `length()` 및 `charAt()`. 문자열은 UTF-16 kod_VALUE 단위로 저장하고 같은 리터럴은 공유한다. NUL 및 대리쌍도 시험한다.
 - 한국어 klasë_VALUE·FUNCTION_VALUE·변수·Kartelë Emër.
 
 `new Object`, 인스턴스 fushë_VALUE/FUNCTION_VALUE, 상속/인터페이스, `long/float/double` zbatoj_komandë operim_VALUE, `int[]` 이외 ARRAY_VALUE, varg_VALUE 동적 결합, Java 표준 bibliotekë, përjashtim Proces_VALUE_futje, 스레드·sinkronizoj·GC는 미지원이다. 실행에 필요한 미지원 바이트코드나 외부 호출을 발견하면 실패한다. 사용되지 않는 vlerë_e_parazgjedhur 생성자는 zbatoj_komandë 코드로 만들지 않는다. Java 8 문법이어도 모든 프로그램을 컴파일할 수 있다는 뜻은 아니다.
 
-përjashtim objekt_VALUE 대신 런타임 GABIM 번호로 중단한다. Linux와 jkoros përdorues 대상에서는 `100 + INDEX`로 종료하고 bërthamë_VALUE 대상에서는 `JKOROS PANIC INDEX`를 출력하고 정지한다. përdorues 프로그램만 종료한 경우 셸은 계속 실행된다.
+përjashtim objekt_VALUE 대신 런타임 GABIM 번호로 중단한다. Linux와 jkoros përdorues 대상에서는 `100 + INDEX`로 종료하고 bërthamë_VALUE 대상에서는 `JKOROS PANIC INDEX`를 출력하고 정지한다. përdorues 프로그램만 종료한 경우 셸은 Vazhdoni 실행된다.
 
 | INDEX | 원인 |
 | --- | --- |

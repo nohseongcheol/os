@@ -5,7 +5,7 @@ public final class 파일서술자관리 {
     static final int citire_scriere_fanion = 2, crea_intrare = 64, 독점생성 = 128, goli_TOC = 512;
     static final int 이어쓰기 = 1024, 기다리지않기 = 2048, 실행시닫기 = 524288;
     static int[] crea_handle = new int[서술자한도], 서술자설정 = new int[서술자한도];
-    static int[] 종류 = new int[서술자한도], țintă = new int[서술자한도];
+    static int[] tipar = new int[서술자한도], țintă = new int[서술자한도];
     static int[] Fișier_poziție = new int[서술자한도], crea_Setări = new int[서술자한도], referință_COUNT = new int[서술자한도];
     static int[] rețea_handle = new int[서술자한도], 수신대기밀리초 = new int[서술자한도];
     static int[] cale_nume = new int[64], Transfer_date = new int[1024];
@@ -24,7 +24,7 @@ public final class 파일서술자관리 {
     }
     static int Conectează(int 서술자, int 기술, int 파일종류, int Fișier_țintă, int Setări) {
         crea_handle[서술자] = 기술 + 1; 서술자설정[서술자] = (Setări & 실행시닫기) != 0 ? 1 : 0;
-        종류[기술] = 파일종류; țintă[기술] = Fișier_țintă; referință_COUNT[기술] = 1;
+        tipar[기술] = 파일종류; țintă[기술] = Fișier_țintă; referință_COUNT[기술] = 1;
         crea_Setări[기술] = Setări & (3 | 이어쓰기 | 기다리지않기); Fișier_poziție[기술] = 0;
         rețea_handle[기술] = 0; 수신대기밀리초[기술] = 0;
         return 서술자;
@@ -42,9 +42,9 @@ public final class 파일서술자관리 {
         crea_handle[서술자] = 0; 서술자설정[서술자] = 0;
         referință_COUNT[기술]--;
         if (referință_COUNT[기술] == 0) {
-            if (종류[기술] == 2) Memorie_sistem_de_fișiere.crea_COUNT[țintă[기술]]--;
-            if (종류[기술] == 3 && rețea_handle[기술] != 0) rețea_Teanc.Închide(rețea_handle[기술]);
-            종류[기술] = 0;
+            if (tipar[기술] == 2) Memorie_sistem_de_fișiere.crea_COUNT[țintă[기술]]--;
+            if (tipar[기술] == 3 && rețea_handle[기술] != 0) rețea_Teanc.Închide(rețea_handle[기술]);
+            tipar[기술] = 0;
         }
         return 0;
     }
@@ -88,8 +88,8 @@ public final class 파일서술자관리 {
         if (lungime_VALUE < 0) return -22;
         if (lungime_VALUE == 0) return 0;
         if (!실행관리.clip(date_adresa, lungime_VALUE)) return -14;
-        if (종류[기술] == 3) return primi_diagramă_informații_date(서술자, date_adresa, lungime_VALUE, 0, 0);
-        if (종류[기술] == 1) {
+        if (tipar[기술] == 3) return primi_diagramă_informații_date(서술자, date_adresa, lungime_VALUE, 0, 0);
+        if (tipar[기술] == 1) {
             int RECEIVED_COUNT = 0;
             while (RECEIVED_COUNT < lungime_VALUE) {
                 int VALUE = SMS_Terminal.직렬읽기();
@@ -119,8 +119,8 @@ public final class 파일서술자관리 {
         if (lungime_VALUE < 0) return -22;
         if (lungime_VALUE == 0) return 0;
         if (!실행관리.clip(date_adresa, lungime_VALUE)) return -14;
-        if (종류[기술] == 3) return -89; // 연결하지 않은 자료전문 종단점에는 destinație_VALUE 주소가 필요하다.
-        if (종류[기술] == 1) {
+        if (tipar[기술] == 3) return -89; // 연결하지 않은 자료전문 종단점에는 destinație_VALUE 주소가 필요하다.
+        if (tipar[기술] == 1) {
             if (lungime_VALUE > 16384) lungime_VALUE = 16384;
             for (int INDEX = 0; INDEX < lungime_VALUE; INDEX++) {
                 int VALUE = mobil_VALUE.기억읽기(date_adresa + INDEX);
@@ -142,7 +142,7 @@ public final class 파일서술자관리 {
     static int căuta_Fișier(int 서술자, int OFFSET_VALUE, int Project_rădăcină) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        if (종류[기술] != 2) return -29;
+        if (tipar[기술] != 2) return -29;
         if (Project_rădăcină < 0 || Project_rădăcină > 2) return -22;
         int tapet_VALUE = Project_rădăcină == 0 ? 0 : (Project_rădăcină == 1 ? Fișier_poziție[기술] : Memorie_sistem_de_fișiere.dimensiona_Listă[țintă[기술]]);
         if (OFFSET_VALUE > 0 && tapet_VALUE > 2147483647 - OFFSET_VALUE) return -75;
@@ -171,7 +171,7 @@ public final class 파일서술자관리 {
     static int set_Fișier_lungime(int 서술자, int lungime_VALUE) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        if (종류[기술] != 2 || (crea_Setări[기술] & 3) == 0 || lungime_VALUE < 0) return -22;
+        if (tipar[기술] != 2 || (crea_Setări[기술] & 3) == 0 || lungime_VALUE < 0) return -22;
         if (lungime_VALUE > Memorie_sistem_de_fișiere.최대크기) return -27;
         int Fișier = țintă[기술], adresa = mobil_VALUE.Fișier_Memorie() + Fișier * Memorie_sistem_de_fișiere.최대크기;
         for (int INDEX = Memorie_sistem_de_fișiere.dimensiona_Listă[Fișier]; INDEX < lungime_VALUE; INDEX++) mobil_VALUE.scriere_Memorie(adresa + INDEX, 0);
@@ -183,12 +183,12 @@ public final class 파일서술자관리 {
         if (기술 < 0) return -9;
         if (!실행관리.clip(adresa, 48)) return -14;
         for (int INDEX = 0; INDEX < 12; INDEX++) 실행관리.수쓰기(adresa + INDEX * 4, 0);
-        int Fișier = țintă[기술], Mărime = 종류[기술] == 2 ? Memorie_sistem_de_fișiere.dimensiona_Listă[Fișier] : 0;
-        int 허가 = 종류[기술] == 2 ? Memorie_sistem_de_fișiere.허가들[Fișier] : 438;
+        int Fișier = țintă[기술], Mărime = tipar[기술] == 2 ? Memorie_sistem_de_fișiere.dimensiona_Listă[Fișier] : 0;
+        int 허가 = tipar[기술] == 2 ? Memorie_sistem_de_fișiere.허가들[Fișier] : 438;
         실행관리.수쓰기(adresa, 1);
-        실행관리.수쓰기(adresa + 4, 종류[기술] == 2 ? Fișier + 1 : 100 + 기술);
-        실행관리.수쓰기(adresa + 8, (종류[기술] == 2 ? 32768 : (종류[기술] == 1 ? 8192 : 49152)) | 허가);
-        실행관리.수쓰기(adresa + 12, 종류[기술] == 2 && Memorie_sistem_de_fișiere.이름들[Fișier * 64] == 0 ? 0 : 1);
+        실행관리.수쓰기(adresa + 4, tipar[기술] == 2 ? Fișier + 1 : 100 + 기술);
+        실행관리.수쓰기(adresa + 8, (tipar[기술] == 2 ? 32768 : (tipar[기술] == 1 ? 8192 : 49152)) | 허가);
+        실행관리.수쓰기(adresa + 12, tipar[기술] == 2 && Memorie_sistem_de_fișiere.이름들[Fișier * 64] == 0 ? 0 : 1);
         실행관리.수쓰기(adresa + 28, Mărime); 실행관리.수쓰기(adresa + 32, 512);
         실행관리.수쓰기(adresa + 36, (Mărime + 511) / 512);
         return 0;
@@ -217,7 +217,7 @@ public final class 파일서술자관리 {
     static int 종단점기술(int 서술자) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        return 종류[기술] == 3 ? 기술 : -88;
+        return tipar[기술] == 3 ? 기술 : -88;
     }
     static int adresa_32(int adresa) {
         return mobil_VALUE.기억읽기(adresa) << 24 | mobil_VALUE.기억읽기(adresa + 1) << 16
@@ -257,8 +257,8 @@ public final class 파일서술자관리 {
         if (lungime_VALUE < 0 || lungime_VALUE > 1024) return -90;
         if (lungime_VALUE != 0 && !실행관리.clip(date_adresa, lungime_VALUE)) return -14;
         if (!실행관리.clip(요청주소, 8)) return -14;
-        int adresa = 실행관리.수(요청주소);
-        int KR = verifica_adresa(adresa, 실행관리.수(요청주소 + 4));
+        int adresa = 실행관리.număr(요청주소);
+        int KR = verifica_adresa(adresa, 실행관리.număr(요청주소 + 4));
         if (KR < 0) return KR;
         int număr_port = mobil_VALUE.기억읽기(adresa + 2) << 8 | mobil_VALUE.기억읽기(adresa + 3);
         if (număr_port == 0) return -22;
@@ -286,22 +286,22 @@ public final class 파일서술자관리 {
         int adresa = 0, adresa_lungime_adresa = 0, adresa_lungime = 0;
         if (요청주소 != 0) {
             if (!실행관리.clip(요청주소, 8)) return -14;
-            adresa = 실행관리.수(요청주소); adresa_lungime_adresa = 실행관리.수(요청주소 + 4);
+            adresa = 실행관리.număr(요청주소); adresa_lungime_adresa = 실행관리.număr(요청주소 + 4);
             if (adresa != 0) {
                 if (!실행관리.clip(adresa_lungime_adresa, 4)) return -14;
-                adresa_lungime = 실행관리.수(adresa_lungime_adresa);
+                adresa_lungime = 실행관리.număr(adresa_lungime_adresa);
                 if (adresa_lungime < 0) return -22;
                 if (!실행관리.clip(adresa, adresa_lungime < 16 ? adresa_lungime : 16)) return -14;
             }
         }
         int KR = Auto_BIND(기술);
         if (KR < 0) return KR;
-        int Pornește = mobil_VALUE.밀리초();
+        int Pornește = mobil_VALUE.milisecundă();
         while (true) {
             KR = rețea_Teanc.primi(rețea_handle[기술], Transfer_date, 1024, 0);
             if (KR != -11) break;
             if ((Setări & 64) != 0 || (crea_Setări[기술] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[기술] > 0 && mobil_VALUE.밀리초() - Pornește >= 수신대기밀리초[기술]) return -11;
+            if (수신대기밀리초[기술] > 0 && mobil_VALUE.milisecundă() - Pornește >= 수신대기밀리초[기술]) return -11;
             if (mobil_VALUE.사용자남은밀리초() <= 10) return -11;
             mobil_VALUE.잠시양보();
         }
@@ -318,7 +318,7 @@ public final class 파일서술자관리 {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
         if (!실행관리.clip(lungime_adresa, 4)) return -14;
-        int lungime_VALUE = 실행관리.수(lungime_adresa);
+        int lungime_VALUE = 실행관리.număr(lungime_adresa);
         if (lungime_VALUE < 0) return -22;
         if (!실행관리.clip(adresa, lungime_VALUE < 16 ? lungime_VALUE : 16)) return -14;
         int 칸 = rețea_Teanc.INDEX(rețea_handle[기술]);
@@ -326,11 +326,11 @@ public final class 파일서술자관리 {
         실행관리.수쓰기(lungime_adresa, 16);
         return 0;
     }
-    static int set_primi_TIMEOUT(int 서술자, int 밀리초) {
+    static int set_primi_TIMEOUT(int 서술자, int milisecundă) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[기술] = 밀리초;
+        if (milisecundă < 0 || milisecundă > 2000) return -22;
+        수신대기밀리초[기술] = milisecundă;
         return 0;
     }
 }

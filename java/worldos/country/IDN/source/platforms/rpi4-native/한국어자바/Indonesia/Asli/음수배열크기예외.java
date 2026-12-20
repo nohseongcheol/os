@@ -4,6 +4,6 @@ package Indonesia.Asli;
 /** 한국어로 deklarasi_4f4f026b·던지기·잡기를 할 수 있는 음수배열크기예외. */
 public class 음수배열크기예외 extends java.lang.NegativeArraySizeException {
     public 음수배열크기예외() { super(); }
-    public 음수배열크기예외(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public 음수배열크기예외(String Deskripsi) { super(Deskripsi); }
+    public String Deskripsi() { return getMessage(); }
 }

@@ -38,5 +38,135 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "خٱتا",
+      "이름": "نوم",
+      "크기": "ٱندازاْ",
+      "파일": "جانیا",
+      "도구": "ٱڤزارٱل",
+      "취소": "ٱنجومشیڤستن",
+      "파일명": "نوم_جانیا",
+      "값": "ٱرزایشت",
+      "설명": "تۉزی",
+      "암호": "رازیناْ_گوڌٱشتن",
+      "언어": "زڤون",
+      "판번호": "نوسقاْ",
+      "나라": "ولات",
+      "초": "ثانیه",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_زڤون"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "ٱرزایشت",
+      "mw/redirect-value"
+    ],
+    "나라": [
+      "ولات",
+      "wikt-native/Bakhtiari",
+      {
+        "entry_language": "Bakhtiari",
+        "form": "ولاية",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "도구": [
+      "ٱڤزارٱل",
+      "mw/toolbox"
+    ],
+    "설명": [
+      "تۉزی",
+      "mw/listfiles_description"
+    ],
+    "암호": [
+      "رازیناْ گوڌٱشتن",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "زڤون",
+      "mw/pagelang-language"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "초": [
+      "ثانیه",
+      "cldr/date-field-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "نوسقاْ",
+      "mw/version-software-version"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Bakhtiari/ولات": {
+      "url": "https://en.wiktionary.org/wiki/%D9%88%D9%84%D8%A7%D8%AA#Bakhtiari",
+      "language": "bqi"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_زڤون",
+      "subject_role": "언어",
+      "attestation": [
+        "زڤون",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

@@ -30,16 +30,16 @@ def dirisa():
         sethalo_bogorogelo = bogorogelo_Boleng/'sethalo_Boleng.o'
         subprocess.check_call(['clang', '-std=c11', '-O2', '-c', str(bogorogelo_Boleng/'sethalo_Boleng.c'), '-o', str(sethalo_bogorogelo)])
         subprocess.check_call(Taelo+[str(sethalo_bogorogelo), 'build/terminal-font.S', '-o', str(bogorogelo_Boleng/'화면갱신시험')], cwd=str(기준))
-        결과 = subprocess.check_output([str(bogorogelo_Boleng/'화면갱신시험')], timeout=30).decode()
-        (bogorogelo_Boleng/'netefatsa_5fb2b747.log').write_text(결과)
-        맞음 = re.search(r'([\d.]+) ms/move; (\d+) framebuffer writes/move', 결과)
-        assert 맞음 and 'PASS:' in 결과, 결과
+        botso = subprocess.check_output([str(bogorogelo_Boleng/'화면갱신시험')], timeout=30).decode()
+        (bogorogelo_Boleng/'netefatsa_5fb2b747.log').write_text(botso)
+        맞음 = re.search(r'([\d.]+) ms/move; (\d+) framebuffer writes/move', botso)
+        assert 맞음 and 'PASS:' in botso, botso
         rekota_mola.update(passed=True, move_count=80, resize_count=40, window_count=4,
                    host_cpu_ms_per_move=float(맞음[1]), mean_framebuffer_writes_per_move=int(맞음[2]),
                    full_redraw_reference_equal=True, untouched_outside_damage=True,
                    unchanged_pixels_not_written=True, repeated_position_not_repainted=True,
                    padded_stride_preserved=True)
-        print(결과, end='')
+        print(botso, end='')
     finally:
         (bogorogelo_Boleng/'report.json').write_text(json.dumps(rekota_mola, ensure_ascii=False, indent=2)+'\n')
 

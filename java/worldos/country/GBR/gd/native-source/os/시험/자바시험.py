@@ -48,8 +48,8 @@ def aoigh_faidhle(inneal, slot_VALUE, atharraich_am_meud, Slighe):
     raise AssertionError('guest file export failed')
 
 
-def 실행시험(종류):
-    inneal = mas_fhìor_inneal(suidhich / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, lìonra_VALUE=False)
+def 실행시험(clò):
+    inneal = mas_fhìor_inneal(suidhich / ('build/kernel.elf' if clò == 'elf' else 'build/kernel.iso'), clò, lìonra_VALUE=False)
     tomhas = {}
     try:
         inneal.àithne('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
@@ -98,8 +98,8 @@ def 실행시험(종류):
         inneal.àithne('javac Calc.java', ['Compiled: Calc.class', 'Exit: 0'])
         기대 = ['720', '21', '0', 'true', 'false', 'true', '-2147483648', 'guest', '5', '2',
                 'sum=21', '12xfalse', 'logic=true', 'b', 'letter=b', '20']
-        출력 = inneal.àithne('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
-        tomhas['guest_output'] = 출력
+        às_chur = inneal.àithne('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
+        tomhas['guest_output'] = às_chur
         cur_a_steach_Liosta = inneal.àithne('ls', ['Calc.class'])
         atharraich_am_meud = int(re.search(r'Calc\.class\s+(\d+) bytes', cur_a_steach_Liosta).group(1))
         with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as eòlaire_VALUE:
@@ -157,7 +157,7 @@ def 실행시험(종류):
         inneal.àithne('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in inneal.LOG_ràgh.decode('utf-8', 'replace')
         tomhas['serial'] = inneal.LOG_ràgh.decode('utf-8', 'replace')
-        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
+        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(clò))
         return tomhas
     finally:
         inneal.dùin()
@@ -178,15 +178,15 @@ def 주코드(dàta):
         return VALUE
     문자들 = {}
     for 수 in range(1, 짧()):
-        종류 = dàta[suidhich_VALUE]
+        clò = dàta[suidhich_VALUE]
         suidhich_VALUE += 1
-        if 종류 == 1:
+        if clò == 1:
             faid_VALUE = 짧()
             문자들[수] = dàta[suidhich_VALUE:suidhich_VALUE + faid_VALUE]
             suidhich_VALUE += faid_VALUE
-        elif 종류 in (7, 8): suidhich_VALUE += 2
-        elif 종류 in (3, 9, 10, 12): suidhich_VALUE += 4
-        else: raise AssertionError(종류)
+        elif clò in (7, 8): suidhich_VALUE += 2
+        elif clò in (3, 9, 10, 12): suidhich_VALUE += 4
+        else: raise AssertionError(clò)
     suidhich_VALUE += 6
     nì_COUNT = 짧()
     suidhich_VALUE += nì_COUNT * 2
@@ -258,7 +258,7 @@ def 적재시험():
 if __name__ == '__main__':
     해석 = argparse.ArgumentParser()
     해석.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
-    인수 = 해석.parse_args()
-    tomhas = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
+    Argamaidean = 해석.parse_args()
+    tomhas = {clò: 실행시험(clò) for clò in (('elf', 'iso') if Argamaidean.boot == 'both' else (Argamaidean.boot,))}
     tomhas['import'] = 적재시험()
     (suidhich / 'build/자바시험.json').write_text(json.dumps(tomhas, ensure_ascii=False, indent=2) + '\n')

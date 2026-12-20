@@ -28,13 +28,55 @@
 extern uintptr_t 보드밀리초(void);
 extern uintptr_t 보드글자쓰기(uintptr_t);
 static struct assh_context_s *문맥;
-static struct assh_session_s *접속;
-static struct assh_channel_s *통로;
-static int 듣는곳=-1,상대=-1,인증됨,셸시작됨,명령형,끝상태=-1,닫을예정,시작오류,셸대기중;
-static uintptr_t 접속시각,재접속시각,닫는시각;
-static unsigned char 입력줄[8192],출력줄[65536];
-static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
+#define 원격세션수 4
+typedef struct {
+    struct assh_session_s *값접속;
+    struct assh_channel_s *값통로;
+    int 값상대,값인증됨,값셸시작됨,값명령형,값끝상태,값닫을예정,사용자번호,입력끝;
+    uintptr_t 값접속시각,값재접속시각,값닫는시각;
+    unsigned char 값입력줄[8192],값출력줄[65536];
+    unsigned 값입력앞,값입력수,값출력앞,값출력수,값이전출력,세대;
+} 원격세션;
+static 원격세션 연결들[원격세션수];
+static 원격세션 *처리연결;
+static int 듣는곳=-1,시작오류,셸대기중,실행자리=-1,준비됨;
+static unsigned 실행세대;
+static int 실행사용자;
+static unsigned char 화면입력[8192];
+static unsigned 화면입력앞,화면입력수;
+#define 접속 (처리연결->값접속)
+#define 통로 (처리연결->값통로)
+#define 상대 (처리연결->값상대)
+#define 인증됨 (처리연결->값인증됨)
+#define 셸시작됨 (처리연결->값셸시작됨)
+#define 명령형 (처리연결->값명령형)
+#define 끝상태 (처리연결->값끝상태)
+#define 닫을예정 (처리연결->값닫을예정)
+#define 접속시각 (처리연결->값접속시각)
+#define 재접속시각 (처리연결->값재접속시각)
+#define 닫는시각 (처리연결->값닫는시각)
+#define 입력줄 (처리연결->값입력줄)
+#define 출력줄 (처리연결->값출력줄)
+#define 입력앞 (처리연결->값입력앞)
+#define 입력수 (처리연결->값입력수)
+#define 출력앞 (처리연결->값출력앞)
+#define 출력수 (처리연결->값출력수)
+#define 이전출력 (처리연결->값이전출력)
+/* 셸 실행 문맥과 프로토콜 처리 문맥을 분리한다. poll 중에는 바꾸지 않는다. */
+int 원격활성(void){return 실행자리>=0;}
+int 원격사용자(void){return 실행자리>=0?실행사용자:0;}
+static int 다음세션(void){
+    if(!셸대기중)return 실행자리+1;
+    for(unsigned 순번=1;순번<=원격세션수;순번++){
+        unsigned 자리=(실행자리+순번)%원격세션수;
+        원격세션 *항목=&연결들[자리];
+        if(항목->값셸시작됨&&!항목->값닫을예정&&항목->값입력수)return 자리+1;
+    }
+    return 0;
+}
+int 원격전환대기(void){return 셸대기중&&실행자리>=0&&연결들[실행자리].세대!=실행세대?1:다음세션()!=실행자리+1;}
 static void 진단(const char *말,unsigned 값) {
+    if(원격활성())return;
     while(*말)보드글자쓰기(*말++);
     char 숫자[12];unsigned 수=0;do{숫자[수++]='0'+값%10;값/=10;}while(값);
     while(수)보드글자쓰기(숫자[--수]);보드글자쓰기(10);
@@ -60,22 +102,32 @@ static void 연결닫기(void) {
     if(접속)assh_session_release(접속);접속=0;
     if(상대>=0)통신닫기(상대);상대=-1;명령형=0;끝상태=-1;닫을예정=0;
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
+    처리연결->입력끝=0;
 }
-int 원격입력넣기(const unsigned char *자료,unsigned 수) {
+static int 셸입력넣기(const unsigned char *자료,unsigned 수) {
     if(수>sizeof(입력줄)-입력수)return -11;
     for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=자료[순번];return 수;
 }
+int 원격입력넣기(const unsigned char *자료,unsigned 수) {
+    if(수>sizeof(화면입력)-화면입력수)return -11;
+    for(unsigned 순번=0;순번<수;순번++)화면입력[(화면입력앞+화면입력수++)%sizeof(화면입력)]=자료[순번];return 수;
+}
 int 원격입력(void) {
-    if(!입력수)return -1;int 글자=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return 글자;
+    if(실행자리<0){if(!화면입력수)return -1;int 글자=화면입력[화면입력앞];화면입력앞=(화면입력앞+1)%sizeof(화면입력);화면입력수--;return 글자;}
+    원격세션 *항목=&연결들[실행자리];
+    if(항목->세대!=실행세대||!항목->값셸시작됨||항목->값닫을예정)return 4;
+    if(!항목->값입력수)return 항목->입력끝?4:-1;
+    int 글자=항목->값입력줄[항목->값입력앞];항목->값입력앞=(항목->값입력앞+1)%sizeof(항목->값입력줄);항목->값입력수--;return 글자;
 }
-void 원격출력(unsigned char 글자) {
-    if(!셸시작됨||닫을예정)return;
-    unsigned 덧붙임=글자==10&&이전출력!=13;
-    if(출력수+1+덧붙임>sizeof(출력줄)){닫을예정=2;return;}
-    if(덧붙임)출력줄[(출력앞+출력수++)%sizeof(출력줄)]=13;
-    출력줄[(출력앞+출력수++)%sizeof(출력줄)]=글자;이전출력=글자;
+static void 셸출력(원격세션 *항목,unsigned char 글자) {
+    if(!항목->값셸시작됨||항목->값닫을예정)return;
+    unsigned 덧붙임=글자==10&&항목->값이전출력!=13;
+    if(항목->값출력수+1+덧붙임>sizeof(항목->값출력줄)){항목->값닫을예정=2;return;}
+    if(덧붙임)항목->값출력줄[(항목->값출력앞+항목->값출력수++)%sizeof(항목->값출력줄)]=13;
+    항목->값출력줄[(항목->값출력앞+항목->값출력수++)%sizeof(항목->값출력줄)]=글자;항목->값이전출력=글자;
 }
-uintptr_t 보드원격명령끝(uintptr_t 상태){if(셸시작됨&&명령형)끝상태=(int)상태;return 0;}
+void 원격출력(unsigned char 글자) {if(실행자리>=0&&연결들[실행자리].세대==실행세대)셸출력(&연결들[실행자리],글자);}
+uintptr_t 보드원격명령끝(uintptr_t 상태){if(실행자리>=0){원격세션 *항목=&연결들[실행자리];if(항목->세대==실행세대&&항목->값셸시작됨&&항목->값명령형)항목->값끝상태=(int)상태;}return 0;}
 uintptr_t 보드원격대기(uintptr_t 상태){셸대기중=상태!=0;return 0;}
 static int 셸준비(void) {
     if(듣는곳>=0)return 0;
@@ -102,12 +154,28 @@ static int 셸준비(void) {
     if(결과<0){통신닫기(창구);return 결과;}듣는곳=창구;return 0;
 }
 uintptr_t 보드원격제어(uintptr_t 종류,uintptr_t 동작) {
+    if(종류==2){
+        if(동작==0)return 실행자리+1;
+        if(동작==1)return 원격사용자();
+        if(동작==2)return 다음세션();
+        if(동작>=100&&동작<=100+원격세션수){실행자리=(int)동작-101;실행세대=실행자리>=0?연결들[실행자리].세대:0;실행사용자=실행자리>=0?연결들[실행자리].사용자번호:0;return 0;}
+        if(동작==3)return 실행자리>=0?연결들[실행자리].세대:0;
+        if(동작==4){if(실행자리>=0&&연결들[실행자리].세대==실행세대)연결들[실행자리].값끝상태=0;return 0;}
+        if(동작>=256&&동작<512){unsigned 번호=(동작-256)/32;return 번호<셸계정수?(unsigned char)셸계정이름[번호][(동작-256)%32]:0;}
+        if(동작>=512&&동작<516){원격세션 *항목=&연결들[동작-512];return 항목->값인증됨&&!항목->값닫을예정?항목->사용자번호:0;}
+        if(동작>=32&&동작<64){int 번호=원격사용자();return 번호>0?(unsigned char)셸계정이름[번호-1][동작-32]:0;}
+        return (uint32_t)-22;
+    }
+    if(원격활성()&&동작!=2)return (uint32_t)-13;
     if(종류==1)return(uint32_t)원격화면제어(동작);
-    if(동작==0){연결닫기();if(듣는곳>=0)통신닫기(듣는곳);듣는곳=-1;return 0;}
+    if(동작==0){원격세션 *이전=처리연결;for(unsigned 순번=0;순번<원격세션수;순번++){처리연결=&연결들[순번];연결닫기();}처리연결=이전;if(듣는곳>=0)통신닫기(듣는곳);듣는곳=-1;return 0;}
     if(동작==1){시작오류=셸준비();return(uint32_t)시작오류;}
     return(uint32_t)(듣는곳>=0?1:시작오류);
 }
-void 원격준비(void){시작오류=셸준비();원격화면제어(1);}
+void 원격준비(void){
+    if(!준비됨){for(unsigned 순번=0;순번<원격세션수;순번++){연결들[순번].값상대=-1;연결들[순번].값끝상태=-1;}준비됨=1;}
+    시작오류=셸준비();원격화면제어(1);
+}
 static int 같은말(const struct assh_cbuffer_s *자료,const char *말) {
     size_t 길이=strlen(말);return 자료->size==길이&&!memcmp(자료->data,말,길이);
 }
@@ -128,7 +196,7 @@ static void 요청처리(struct assh_event_request_s *사건) {
         if(셸시작됨&&사건->rq_data.size==16)사건->reply=ASSH_CONNECTION_REPLY_SUCCESS;
         return;
     }
-    if(셸시작됨||!셸대기중)return;
+    if(셸시작됨)return;
     const unsigned char *명령=0;unsigned 길이=0;
     if(같은말(&사건->type,"exec")) {
         if(사건->rq_data.size<4)return;
@@ -139,18 +207,16 @@ static void 요청처리(struct assh_event_request_s *사건) {
         명령형=1;
     }else if(!같은말(&사건->type,"shell")||사건->rq_data.size)return;
     if(sizeof(입력줄)-입력수<길이+2)return;
-    if(명령형&&웹사용(웹현재창())){웹제어(16,웹현재창(),0);웹화면새로();}
     const unsigned char 지움=21,끝=13;
-    원격입력넣기(&지움,1);if(길이)원격입력넣기(명령,길이);원격입력넣기(&끝,1);
+    셸입력넣기(&지움,1);if(길이)셸입력넣기(명령,길이);셸입력넣기(&끝,1);
     셸시작됨=1;사건->reply=ASSH_CONNECTION_REPLY_SUCCESS;
-    if(!명령형){const char *안내="\r\njkoros SSH: shared native console; Ctrl-D disconnects.\r\n";while(*안내)원격출력(*안내++);}
+    if(!명령형){const char *안내="\r\njkoros SSH: private native session; Ctrl-D disconnects.\r\n";while(*안내)셸출력(처리연결,*안내++);}
 }
-void 원격살피기(void) {
-    원격화면살피기();
+static void 연결살피기(void) {
     if(듣는곳<0)return;
     uintptr_t 지금=보드밀리초();
     if(상대<0){if(지금<재접속시각)return;상대=망연결받기(듣는곳);if(상대<0)return;
-        접속시각=지금;assh_status_t 오류=assh_session_create(문맥,&접속);
+        처리연결->세대++;처리연결->사용자번호=0;접속시각=지금;assh_status_t 오류=assh_session_create(문맥,&접속);
         if(오류){접속=0;진단("SSH session error ",오류);연결닫기();return;}}
     if((!인증됨&&지금-접속시각>30000)||닫을예정==2||(닫을예정&&지금>=닫는시각)){연결닫기();return;}
     if(통로&&셸시작됨&&!닫을예정) {
@@ -187,16 +253,19 @@ void 원격살피기(void) {
             break;
         case ASSH_EVENT_USERAUTH_SERVER_PASSWORD: {
             struct assh_event_userauth_server_password_s *자료=&사건.userauth_server.password;
-            if(같은말(&자료->username,"user")&&자료->password.size<=256&&!자료->new_password.size) {
+            if(자료->password.size<=256&&!자료->new_password.size) {
                 unsigned char 요약[32];원격요약(자료->password.data,자료->password.size,요약);
-                unsigned 차이=0;for(unsigned 순번=0;순번<32;순번++)차이|=요약[순번]^셸암호요약[순번];memset(요약,0,32);
-                if(!차이)자료->result=ASSH_SERVER_PWSTATUS_SUCCESS;
+                for(unsigned 번호=0;번호<셸계정수;번호++){
+                    unsigned 차이=0;for(unsigned 순번=0;순번<32;순번++)차이|=요약[순번]^셸계정요약[번호][순번];
+                    if(같은말(&자료->username,셸계정이름[번호])&&!차이){자료->result=ASSH_SERVER_PWSTATUS_SUCCESS;처리연결->사용자번호=번호+1;}
+                }
+                memset(요약,0,32);
             }break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_SUCCESS: 인증됨=1;break;
         case ASSH_EVENT_CHANNEL_OPEN: {
             struct assh_event_channel_open_s *자료=&사건.connection.channel_open;
-            if(인증됨&&!통로&&셸대기중&&같은말(&자료->type,"session")&&!자료->rq_data.size) {
+            if(인증됨&&!통로&&같은말(&자료->type,"session")&&!자료->rq_data.size) {
                 자료->reply=ASSH_CONNECTION_REPLY_SUCCESS;자료->pkt_size=4096;
                 자료->win_size=-1;통로=자료->ch;
             }break;
@@ -206,12 +275,11 @@ void 원격살피기(void) {
             struct assh_event_channel_data_s *자료=&사건.connection.channel_data;
             if(!셸시작됨||자료->ch!=통로||자료->ext){끊기=1;break;}
             unsigned 수=자료->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
-            for(unsigned 순번=0;순번<수;순번++)if(자료->data.data[순번]==4){끝상태=0;수=순번;자료->transferred=자료->data.size;break;}
-            원격입력넣기(자료->data.data,수);if(!자료->transferred)자료->transferred=수;
+            셸입력넣기(자료->data.data,수);if(!자료->transferred)자료->transferred=수;
             if(!수&&끝상태<0)쉬기=1;
             break;
         }
-        case ASSH_EVENT_CHANNEL_EOF: break; /* stdin EOF does not close stdout. */
+        case ASSH_EVENT_CHANNEL_EOF: 처리연결->입력끝=1;break; /* stdin EOF does not close stdout. */
         case ASSH_EVENT_CHANNEL_CLOSE:
         case ASSH_EVENT_CHANNEL_ABORT: 통로=0;셸시작됨=0;닫을예정=1;닫는시각=지금+1000;break;
         case ASSH_EVENT_SESSION_ERROR: 인증됨=셸시작됨=0;진단("SSH error ",사건.session.error.code);끊기=1;break;
@@ -221,4 +289,12 @@ void 원격살피기(void) {
         assh_event_done(접속,&사건,오류);
         if(끊기){연결닫기();return;}if(쉬기)return;
     }
+}
+
+void 원격살피기(void){
+    원격화면살피기();
+    for(unsigned 자리=0;자리<원격세션수;자리++){처리연결=&연결들[자리];연결살피기();}
+    int 가득참=듣는곳>=0;for(unsigned 자리=0;자리<원격세션수;자리++)if(연결들[자리].값상대<0)가득참=0;
+    if(가득참){int 여분=망연결받기(듣는곳);if(여분>=0)통신닫기(여분);}
+    처리연결=0;
 }

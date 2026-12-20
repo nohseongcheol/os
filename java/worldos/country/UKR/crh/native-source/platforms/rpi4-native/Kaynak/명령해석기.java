@@ -121,7 +121,7 @@ public final class 명령해석기 {
         for (int 반복자리 = 0; 반복자리 < Boyut; 반복자리++) 기억파일.Yazma(Dosya, 편집내용[반복자리]);
         기억파일.Qapat(Dosya); 단말.Yazma("LOADED "); 단말.수(Boyut); 단말.Yazma("바이트(주기억 Dosya)\n");
     }
-    static int 도구(int 번호) {
+    static int Алетлер(int 번호) {
         return 도구시작(번호, 1);
     }
     static int 도구시작(int 번호, int Çaptır) {
@@ -218,8 +218,8 @@ public final class 명령해석기 {
     }
     static void 도움말() {
         체계도구.도움말();
-        단말.Yazma("sshd / 보안셸 start|stop|status: SSH :22 (user, 장치별 암호)\n");
-        단말.Yazma("vncd / 원격화면 start|stop|status: VNC :5900 (장치별 암호)\n");
+        단말.Yazma("sshd / 보안셸 start|stop|status: SSH :22 (user, 장치별 Пароль)\n");
+        단말.Yazma("vncd / 원격화면 start|stop|status: VNC :5900 (장치별 Пароль)\n");
         단말.Yazma("SSH는 기존 콘솔 공유. RDP 서버는 아직 지원하지 않습니다.\n");
         단말.Yazma("help info pwd cd ls mkdir rmdir touch cp mv rm cat edit vi echo clear\n");
         단말.Yazma("wc grep head tail tee env export unset history sh source true false exit\n");
@@ -304,12 +304,12 @@ public final class 명령해석기 {
         }
         else if (같음(0, "clear")) 단말.Yazma("\u001b[2J\u001b[H");
         else if (같음(0, "javac") || 같음(0, "java") || 같음(0, "python") || 같음(0, "pip")) {
-            int 처리값 = 같음(0, "pip") ? 파이썬꾸러미() : 도구(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
+            int 처리값 = 같음(0, "pip") ? 파이썬꾸러미() : Алетлер(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
             if (처리값 != -1005 && !셸문법.연결중) { 단말.Yazma("exit "); 단말.수(처리값); 단말.문자(10); }
         }
-        else if (같음(0, "vi")) { int 처리값 = 도구(13); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
-        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = 도구(15); 결과 = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.Yazma("exit "); 단말.수(처리값); 단말.문자(10); } }
-        else if (같음(0, "jaot")) { int 처리값 = 도구(16); 결과 = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.Yazma("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "vi")) { int 처리값 = Алетлер(13); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
+        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = Алетлер(15); 결과 = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.Yazma("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "jaot")) { int 처리값 = Алетлер(16); 결과 = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.Yazma("exit "); 단말.수(처리값); 단말.문자(10); } }
         else if (같음(0, "terminal")) {
             if (같음(1, "size")) { int Boyut = 보드.터미널(13); 단말.Yazma("TERMINAL SIZE "); 단말.수(Boyut & 65535); 단말.문자('x'); 단말.수(Boyut >>> 16); 단말.문자(10); }
             else 터미널(false);
@@ -322,7 +322,7 @@ public final class 명령해석기 {
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = 보드.사용자실행(0); if (처리값 == 0) 단말.Yazma("ELF DEMO PASS\n"); else Hata(처리값);
         }
-        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? 도구시작(-2, 2) : 도구(-1); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !셸문법.연결중) { 단말.Yazma("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? 도구시작(-2, 2) : Алетлер(-1); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !셸문법.연결중) { 단말.Yazma("exit "); 단말.수(처리값); 단말.문자(10); } }
         else if (같음(0, "n") || (같음(0, "net") && 같음(1, "test"))) 핵심.통신시험();
         else if (같음(0, "ftpd")) {
             if (같음(1, "start")) { int 처리값 = 보드.파일전송서비스(1); if (처리값 < 0) Hata(처리값); else { 단말.Yazma("FTP listening "); 체계도구.주소쓰기(보드.망상태(0,0)); 단말.Yazma(":21 (SLIP / anonymous / RAM)\n"); } }
@@ -331,9 +331,9 @@ public final class 명령해석기 {
         }
         else if (같음(0, "samples")) { 꾸러미.준비(); 단말.Yazma("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
-            int 언어 = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (토큰수 != 2 || 언어 < 0) 단말.Yazma("example java|c|python: 출력, Dosya, 네트워크, 그래픽, Java Swing 창 예제\n");
-            else { int 처리값 = 예제꾸러미.설치(언어); if (처리값 < 0) { Hata(처리값); if (처리값 == -28) 단말.Yazma("RAM full: remove unused files, then retry example\n"); } else 단말.Yazma("EXAMPLES READY /example (existing files kept)\n"); }
+            int Тиль = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
+            if (토큰수 != 2 || Тиль < 0) 단말.Yazma("example java|c|python: 출력, Dosya, 네트워크, 그래픽, Java Swing Pencere 예제\n");
+            else { int 처리값 = 예제꾸러미.설치(Тиль); if (처리값 < 0) { Hata(처리값); if (처리값 == -28) 단말.Yazma("RAM full: remove unused files, then retry example\n"); } else 단말.Yazma("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {
             int 형식 = 실행형식();
@@ -346,7 +346,7 @@ public final class 명령해석기 {
     }
     public static void 실행() {
         꾸러미.준비();
-        for (int 언어 = 0; 언어 < 3; 언어++) { int 처리값 = 예제꾸러미.설치(언어); if (처리값 < 0) Hata(처리값); }
+        for (int Тиль = 0; Тиль < 3; Тиль++) { int 처리값 = 예제꾸러미.설치(Тиль); if (처리값 < 0) Hata(처리값); }
         도움말();
         while (true) {
             창세션.처리(); if (창세션.재개()) continue;

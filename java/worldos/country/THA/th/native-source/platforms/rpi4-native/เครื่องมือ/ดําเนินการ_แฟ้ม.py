@@ -30,7 +30,7 @@ def เรียกใช้งาน():
     if ประเภท_ค่า not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         ตัวแยกวิเคราะห์.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(อาร์กิวเมนต์_อาร์เรย์.arguments) > 7 or any(len(สตริง_ข้อมูล.encode('utf-8')) > 255 or '\n' in สตริง_ข้อมูล or '\r' in สตริง_ข้อมูล for สตริง_ข้อมูล in อาร์กิวเมนต์_อาร์เรย์.arguments):
-        ตัวแยกวิเคราะห์.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        ตัวแยกวิเคราะห์.error('인수는 ค่ามากสุด 7개, 각각 UTF-8 255바이트 이하입니다.')
     ตัวเลือก = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if อาร์กิวเมนต์_อาร์เรย์.vnc: ตัวเลือก += ['-vnc', อาร์กิวเมนต์_อาร์เรย์.vnc]
     โพรเซส = subprocess.Popen(คําสั่ง() + ตัวเลือก, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -64,7 +64,7 @@ def เรียกใช้งาน():
         แฟ้ม_รายการ = [(개수, ปลายทาง_ข้อมูล) for 개수, ปลายทาง_ข้อมูล in แฟ้ม_รายการ if 개수 != ชื่อ] + [(ชื่อ, ข้อมูล)]
         for อัปโหลด_ชื่อ, อัปโหลด_ข้อมูล in แฟ้ม_รายการ:
             if len(อัปโหลด_ข้อมูล) > 16384 or len(อัปโหลด_ชื่อ.encode('utf-8')) > 63 or '\n' in อัปโหลด_ชื่อ or '\r' in อัปโหลด_ชื่อ:
-                raise ValueError('ผนวก_รายการ 파일의 ชื่อ/ขนาด 제한 초과: ' + อัปโหลด_ชื่อ)
+                raise ValueError('ผนวก_รายการ 파일의 ชื่อ/ขนาด ขีดจํากัด 초과: ' + อัปโหลด_ชื่อ)
             ส่ง('load ' + shlex.quote(อัปโหลด_ชื่อ), b'hex> ')
             for 순번 in range(0, len(อัปโหลด_ข้อมูล), 64): ส่ง(อัปโหลด_ข้อมูล[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in ส่ง('.'): raise RuntimeError('upload failed: ' + อัปโหลด_ชื่อ)

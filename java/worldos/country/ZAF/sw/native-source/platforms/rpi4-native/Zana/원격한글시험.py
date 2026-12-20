@@ -66,10 +66,10 @@ def endesha():
             while time.monotonic()<마감시각:
                 찾은결과=subprocess.run(['xdotool','search','--onlyvisible','--name','JKOROS_KOREAN_TEST'],env=환경,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
                 if 찾은결과.returncode==0:
-                    후보=찾은결과.stdout.splitlines()[-1].decode()
+                    mwaniaji=찾은결과.stdout.splitlines()[-1].decode()
                     time.sleep(.5)
-                    Lengwa=subprocess.run(['xdotool','windowfocus','--sync',후보],env=환경,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
-                    if Lengwa.returncode==0:dirisha=후보;break
+                    Lengwa=subprocess.run(['xdotool','windowfocus','--sync',mwaniaji],env=환경,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+                    if Lengwa.returncode==0:dirisha=mwaniaji;break
                 time.sleep(.1)
             assert dirisha,'Remmina window not found'
             # Click the VNC surface, away from its toolbar and title bar.
@@ -116,10 +116,10 @@ def endesha():
             화상기다리기('remmina-resized.png',[
                 ((mwambaa_kichwa[0]+447,mwambaa_kichwa[1]+279),(39,49,64)),((가로,세로),(24,32,48))])
             if shutil.which('dpkg-query'):
-                판번호=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
+                Toleo=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
             else:
-                판번호=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
-            uhakikishi_ripoti.update(passed=True,display=환경['DISPLAY'],remmina_version=판번호,
+                Toleo=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
+            uhakikishi_ripoti.update(passed=True,display=환경['DISPLAY'],remmina_version=Toleo,
                 checks=['actual Remmina VNC client, isolated X display and D-Bus',
                         'English ASCII keys -> F9 -> Korean composition -> English',
                         'Shift+Space toggles with compound vowels/final splitting',

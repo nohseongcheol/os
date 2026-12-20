@@ -11,7 +11,7 @@ dobrá_zboží vlastní 커널에는 공식 Codex CLI를 그대로 instalovat_HO
 
 | položka_HODNOTA | dobrá_zboží 소스에서 확인한 Stav_HODNOTA | 직접 실행을 위한 작업 |
 |---|---|---|
-| Provést_příkaz název_souboru | `počítač/uživatelský_prostor.c`: AArch64 ET_EXEC만, PT_INTERP/PT_DYNAMIC/PT_TLS odmítnout_HODNOTA, 업로드 Provést_příkaz 버퍼 16384바이트 | cílová_úroveň 바이너리에 맞는 ELF 적재·재배치·Provést_příkaz inicializovat, Paměť_data/název_souboru 제한 přípona_HODNOTA |
+| Provést_příkaz název_souboru | `počítač/uživatelský_prostor.c`: AArch64 ET_EXEC만, PT_INTERP/PT_DYNAMIC/PT_TLS odmítnout_HODNOTA, 업로드 Provést_příkaz 버퍼 16384바이트 | cílová_úroveň 바이너리에 맞는 ELF 적재·재배치·Provést_příkaz inicializovat, Paměť_data/název_souboru Limit přípona_HODNOTA |
 | Linux ABI | `počítač/리눅스호환.inc`: read/write/openat/brk 등 제한된 번호만 Proces_HODNOTA_položka, 나머지는 ENOSYS | libc/런타임에 필요한 시스템 호출을 추가하거나 vlastní ABI용 런타임 이식 |
 | 프로세스·스레드 | 일반 fork/clone/execve, pthread/futex, 시그널, mmap, poll/epoll 계열이 미완성 | 비동기 I/O·스레드·dítě_HODNOTA příkaz Provést_příkaz·Konec_program/Zrušit_operace 기능 |
 | název_souboru | `zdrojový_soubor/Paměť_Files.java`: RAM název_souboru 64개, 파일당 16 KiB, 비영속 | 큰 Provést_příkaz název_souboru·프로젝트·Nastavení·세션을 위한 영속 VFS, název_souboru oprávnění_HODNOTA·cesta_2·디렉터리 přípona_HODNOTA |
@@ -31,13 +31,13 @@ SSH/VNC를 위한 heslo_HODNOTA 라이브러리를 넣은 상태도 HTTPS implem
 
 1. **vlastní 커널에 공식 CLI 직접 이식**
    영속 Store_HODNOTA/VFS와 uživatelský_prostor Paměť_data, 프로세스·스레드·I/O, libc/런타임, DNS/HTTPS,
-   interpret_příkazů·oprávnění_HODNOTA 체계를 갖춘다. 이후 cílová_úroveň 버전의 의존성을 조사하여 크로스 BLD_Systém·이식한다.
+   interpret_příkazů·oprávnění_HODNOTA 체계를 갖춘다. Vpravo cílová_úroveň 버전의 의존성을 조사하여 크로스 BLD_Systém·이식한다.
    Linux 커널을 반드시 탑재할 필요는 없지만, 공식 Linux 바이너리를 그대로 쓸 경우
-   그 바이너리가 사용하는 Linux ABI까지 호환해야 한다. 큰 operační_systém 개발 과제다.
+   그 바이너리가 사용하는 Linux ABI까지 호환해야 한다. 큰 operační_systém vývoj 과제다.
 
 2. **externí_HODNOTA hostit Codex와 vlastní jádro_HODNOTA Připojit — 첫 구현으로 권장**
    Linux PC에서 공식 CLI 또는 app-server를 실행하고 jkoros에는 전용 uživatelský_prostor příkaz/화면을 만든다.
-   호스트의 인증된 연결과 게스트 název_souboru Čtení·수정·업로드·příkaz Provést_příkaz 어댑터가 필요하다.
+   호스트의 인증된 연결과 게스트 název_souboru Čtení·Změnit·업로드·příkaz Provést_příkaz 어댑터가 필요하다.
    기존 SSH/TCP 경로를 활용할 číslo 있으나, název_souboru 동기화나 Codex 전용 어댑터는 dobrá_zboží 구현되어 있지 않다.
    호스트에서 수행한 빌드와 게스트에서 수행한 Provést_příkaz 결과를 명확히 구분한다.
    이 구성은 vlastní 커널을 유지하지만, 공식 CLI 자체는 externí_HODNOTA 호스트에서 실행된다.
@@ -54,19 +54,19 @@ SSH/VNC를 위한 heslo_HODNOTA 라이브러리를 넣은 상태도 HTTPS implem
 
 ## 단계별 완료 akce_kořen
 
-- 직접 이식: `--version` Spustit_2 → 인증/HTTPS → název_souboru Čtení·수정 → dítě_HODNOTA příkaz Provést_příkaz →
-  interaktivní vstup_HODNOTA/스트리밍 → oprávnění_HODNOTA 제한·Zrušit_operace → 재부팅 후 Nastavení/세션 보존을 각각 skutečný_data 게스트에서 확인한다.
+- 직접 이식: `--version` Spustit_2 → 인증/HTTPS → název_souboru Čtení·Změnit → dítě_HODNOTA příkaz Provést_příkaz →
+  interaktivní vstup_HODNOTA/스트리밍 → oprávnění_HODNOTA Limit·Zrušit_operace → 재부팅 후 Nastavení/세션 보존을 각각 skutečný_data 게스트에서 확인한다.
 - hostit Připojit: 게스트에서 žádost vstup_HODNOTA → hostit Codex Proces_HODNOTA_položka → 게스트 název_souboru změnit_HODNOTA ověřit →
   게스트 javac/cc Provést_příkaz → VÝSLEDEK 표시를 처음부터 끝까지 검증한다.
 - COSL 상업 조건을 유지하려면 새로 도입하는 런타임/komunikace 라이브러리의 라이선스와
   Codex distribuce_HODNOTA 버전의 제3자 고지를 검토한다. externí_HODNOTA 구성요소를 일괄 COSL로 재라이선스하지 않는다.
 
-## 공식 문서
+## 공식 Dokumentace
 
 - [Codex CLI instalovat_HODNOTA 및 Akce](https://learn.chatgpt.com/docs/codex/cli): 표준 Linux/macOS 독립 instalovat_HODNOTA 경로와 프로젝트 název_souboru·příkaz 작업.
 - [인증](https://learn.chatgpt.com/docs/auth): ChatGPT/API 인증, 헤드리스 장치의 `codex login --device-auth`, HTTPS 인증서 Nastavení.
 - [샌드박스](https://learn.chatgpt.com/docs/sandboxing): 운영체제별 집행 metoda_MODE, Linux의 bubblewrap 및 uživatelský_prostor 네임스페이스 požadavek_HODNOTA 사항.
 - [공개 구성요소](https://learn.chatgpt.com/docs/open-source): CLI/SDK/app-server의 공개 zdroj_strom 위치와 비공개 구성요소 oddělovač_HODNOTA_d8ba4873.
 
-공식 문서에는 jkoros를 vzpěra_HODNOTA 대상으로 명시한 내용이 없다. 위 implementace cesta_2·개발 순서는
+공식 문서에는 jkoros를 vzpěra_HODNOTA 대상으로 명시한 내용이 없다. Nahoře implementace cesta_2·vývoj 순서는
 dobrá_zboží 소스와 požadavek_HODNOTA 기능을 대조한 기술적 판단이다.

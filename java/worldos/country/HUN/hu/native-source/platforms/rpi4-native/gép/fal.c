@@ -16,8 +16,18 @@ static volatile uint32_t postaláda_adat[64] __attribute__((aligned(16)));
 static unsigned 화면준비됨;
 static uint32_t 팔기억킬로바이트;
 
-void *memset(void *adat_pozíció, int kódpont, size_t cikk_DARAB) { unsigned char *Tovább_Ofszet = adat_pozíció; while (cikk_DARAB--) *Tovább_Ofszet++ = kódpont; return adat_pozíció; }
-void *memcpy(void *cél_adat, const void *sztring_adat, size_t cikk_DARAB) { unsigned char *첫째값 = cél_adat; const unsigned char *MPERC_ÉRTÉK = sztring_adat; while (cikk_DARAB--) *첫째값++ = *MPERC_ÉRTÉK++; return cél_adat; }
+void *memóriaBájtjainakKitöltése(void *célCím, int kitöltőÉrték, size_t bájtokSzáma) {
+    for (size_t bájtIndex = 0; bájtIndex < bájtokSzáma; ++bájtIndex) {
+        ((unsigned char *)célCím)[bájtIndex] = (unsigned char)kitöltőÉrték;
+    }
+    return célCím;
+}
+void *memóriaBájtjainakMásolása(void *célCím, const void *forrásCím, size_t bájtokSzáma) {
+    for (size_t bájtIndex = 0; bájtIndex < bájtokSzáma; ++bájtIndex) {
+        ((unsigned char *)célCím)[bájtIndex] = ((const unsigned char *)forrásCím)[bájtIndex];
+    }
+    return célCím;
+}
 
 static int postaláda(void) {
     uint32_t kérés = (uint32_t)(uintptr_t)postaláda_adat | 8;
@@ -66,7 +76,7 @@ gép_szó 보드원시글자읽기(void) {
     return ÉRTÉK & 255;
 }
 gép_szó 보드글자읽기(void) {
-    network_poll();
+    통신망살피기();
     static unsigned 꾸러미안쪽,사용량; static unsigned char csomag_adat[6];
     if(Terminál_Függő())return (uint32_t)-4096;
     if(adatfolyamok){int32_t kódpont=자바셸입력();if(kódpont!=-3)return (uint32_t)kódpont;}
@@ -88,8 +98,8 @@ gép_szó fal_Állj(gép_szó Állapot_ÉRTÉK) {
     직렬글출력("\r\nHALTED "); 직렬열여섯진출력(Állapot_ÉRTÉK); 직렬글출력("\r\n");
     for (;;) __asm__ volatile("wfe");
 }
-void 커널중단(const char *까닭) __attribute__((noreturn));
-void 커널중단(const char *까닭) { 직렬글출력("\r\nPANIC: "); 직렬글출력(까닭); fal_Állj(1); __builtin_unreachable(); }
+void 커널중단(const char *ok) __attribute__((noreturn));
+void 커널중단(const char *ok) { 직렬글출력("\r\nPANIC: "); 직렬글출력(ok); fal_Állj(1); __builtin_unreachable(); }
 void fal_kivétel(gép_szó kivétel_Állapot, gép_szó parancs_pozíció, gép_szó alaptalan_CÍM) {
     직렬글출력("\r\nEXCEPTION ESR="); 직렬열여섯진출력(kivétel_Állapot);
     직렬글출력(" PC="); 직렬열여섯진출력(parancs_pozíció); 직렬글출력(" FAR="); 직렬열여섯진출력(alaptalan_CÍM);
@@ -118,11 +128,11 @@ void 보드준비(void) {
     postaláda_adat[0] = 36; postaláda_adat[1] = 0; postaláda_adat[2] = 0x38002; postaláda_adat[3] = 12;
     postaláda_adat[4] = 0; postaláda_adat[5] = 2; postaláda_adat[6] = 48000000; postaláda_adat[7] = 0; postaláda_adat[8] = 0;
     int Óra_kifogástalan = postaláda();
-    uint32_t 속도 = Óra_kifogástalan && postaláda_adat[6] >= 1843200 ? postaláda_adat[6] : 48000000;
+    uint32_t sebesség = Óra_kifogástalan && postaláda_adat[6] >= 1843200 ? postaláda_adat[6] : 48000000;
     postaláda_adat[0]=32; postaláda_adat[1]=0; postaláda_adat[2]=0x10005; postaláda_adat[3]=8; postaláda_adat[4]=0;
     postaláda_adat[5]=postaláda_adat[6]=postaláda_adat[7]=0;
     if (postaláda() && postaláda_adat[4]==0x80000008u) 팔기억킬로바이트=postaláda_adat[6]/1024;
-    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)속도 * 4 + 57600) / 115200);
+    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)sebesség * 4 + 57600) / 115200);
     gép_jegyzék(직렬장치 + 0x44) = 0x7ff;
     gép_jegyzék(직렬장치 + 0x24) = 육십사배나눔수 / 64;
     gép_jegyzék(직렬장치 + 0x28) = 육십사배나눔수 % 64;
@@ -132,15 +142,15 @@ void 보드준비(void) {
     기억장벽();
     직렬글출력("JKOROS AARCH64 BARE METAL\r\n");
     사용자체계준비();
-    network_init();
+    Előkészítés_hálózat();
 }
-gép_szó fal_FTP(gép_szó Művelet) { return (uint32_t)ftp_control((int)Művelet); }
+gép_szó fal_FTP(gép_szó Művelet) { return (uint32_t)fájlátvitel_vezérlő((int)Művelet); }
 gép_szó fal_hálózat_állapot(gép_szó bejegyzés_ÉRTÉK, gép_szó INDEX) { return 망상태읽기(bejegyzés_ÉRTÉK, INDEX); }
 gép_szó fal_hálózat_Gépház(gép_szó Művelet, gép_szó CÍM, gép_szó maszk_ÉRTÉK, gép_szó átjáró_ÉRTÉK) { return (uint32_t)망설정하기(Művelet, CÍM, maszk_ÉRTÉK, átjáró_ÉRTÉK); }
 gép_szó fal_küld_válasz(gép_szó CÍM, gép_szó rendel_ÉRTÉK) { return (uint32_t)START_válasz_teszt(CÍM, rendel_ÉRTÉK); }
 gép_szó 보드응답읽기(gép_szó bejegyzés_ÉRTÉK) { return (uint32_t)응답시험읽기(bejegyzés_ÉRTÉK); }
 gép_szó 보드전원끄기(void) {
-    ftp_control(0);
+    fájlátvitel_vezérlő(0);
     for (unsigned INDEX=0; INDEX<32; INDEX++) bezár_hálózat(INDEX);
     for (unsigned INDEX=0; INDEX<4; INDEX++) fal_egyéni_vezérlőelem(32+INDEX);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -177,7 +187,7 @@ gép_szó 보드화면기억공간(void) {
         0
     };
     for (size_t 순번 = 0; 순번 < sizeof(kérés)/4; 순번++) postaláda_adat[순번] = kérés[순번];
-    // 위 메시지의 tényleges_adat 길이를 használ_ÉRTÉK: 태그 hozzáfűz_bejegyzés 시 hossz_ÉRTÉK 불일치를 방지한다.
+    // Felülre 메시지의 tényleges_adat 길이를 használ_ÉRTÉK: 태그 hozzáfűz_bejegyzés 시 hossz_ÉRTÉK 불일치를 방지한다.
     postaláda_adat[0] = sizeof(kérés);
     if (!postaláda()) return 0;
     const unsigned 응답들[] = {4, 9, 14, 18, 22, 27, 32};
@@ -207,7 +217,7 @@ static int aktuális_teendő;
 extern void kontextusváltás(környezet *, környezet *);
 extern void 자바작업(int32_t);
 gép_szó fal_HOZAM(void) {
-    network_poll();
+    통신망살피기();
     int Előző_cikk = aktuális_teendő, Tovább_cikk = (Előző_cikk + 1) % 3;
     while (Tovább_cikk != Előző_cikk && !informatikai_részleg_Futás[Tovább_cikk]) Tovább_cikk = (Tovább_cikk + 1) % 3;
     if (Tovább_cikk != Előző_cikk) {
@@ -227,7 +237,7 @@ static void teendő_rendszerindítás(void) {
 }
 gép_szó fal_teendő_készít(gép_szó azonosító_ÉRTÉK) {
     if (azonosító_ÉRTÉK < 1 || azonosító_ÉRTÉK > 2 || informatikai_részleg_Futás[azonosító_ÉRTÉK]) return (uint32_t)-1;
-    memset(&작업문맥들[azonosító_ÉRTÉK], 0, sizeof(környezet));
+    memóriaBájtjainakKitöltése(&작업문맥들[azonosító_ÉRTÉK], 0, sizeof(környezet));
     *(uint64_t *)쌓임공간들[azonosító_ÉRTÉK - 1] = 0x6b6f726f7373746bull;
     작업문맥들[azonosító_ÉRTÉK].저장값[11] = (uintptr_t)teendő_rendszerindítás;
     작업문맥들[azonosító_ÉRTÉK].저장값[12] = (uintptr_t)(쌓임공간들[azonosító_ÉRTÉK - 1] + sizeof(쌓임공간들[0]));
@@ -248,3 +258,22 @@ gép_szó fal_lekérdez_Rendszer(gép_szó bejegyzés_ÉRTÉK, gép_szó INDEX) 
     return 0;
 }
 int *pk_errno_location(void) { static int 오류들[3]; return &오류들[aktuális_teendő]; }
+
+extern __typeof__(fal_Csatorna) board_channel __attribute__((alias("fal_Csatorna")));
+extern __typeof__(fal_FTP) board_ftp __attribute__((alias("fal_FTP")));
+extern __typeof__(fal_HOZAM) board_yield __attribute__((alias("fal_HOZAM")));
+extern __typeof__(fal_adatfolyamok) board_streams __attribute__((alias("fal_adatfolyamok")));
+extern __typeof__(fal_kivétel) board_exception __attribute__((alias("fal_kivétel")));
+extern __typeof__(fal_teendő_készít) board_task_create __attribute__((alias("fal_teendő_készít")));
+extern __typeof__(fal_teendő_Állapot) board_task_state __attribute__((alias("fal_teendő_Állapot")));
+extern __typeof__(fal_Állj) board_stop __attribute__((alias("fal_Állj")));
+extern __typeof__(보드글자쓰기) board_putc __attribute__((alias("보드글자쓰기")));
+extern __typeof__(보드글자읽기) board_getc __attribute__((alias("보드글자읽기")));
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));
+extern __typeof__(보드예외수준) board_el __attribute__((alias("보드예외수준")));
+extern __typeof__(보드원시글자읽기) board_raw_getc __attribute__((alias("보드원시글자읽기")));
+extern __typeof__(보드준비) board_init __attribute__((alias("보드준비")));
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));
+extern __typeof__(memóriaBájtjainakKitöltése) memset __attribute__((alias("memóriaBájtjainakKitöltése")));
+extern __typeof__(memóriaBájtjainakMásolása) memcpy __attribute__((alias("memóriaBájtjainakMásolása")));

@@ -43,7 +43,7 @@ def पाळो_दिवचो_आदेश():
                 यंत्र.आदेश('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 यंत्र.आदेश('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 मेजप[종류] = यंत्र.LOG_नोंद.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX फायल/공유 स्थिती/삭제 수명/नामो राखचें_मोल/UDP/표준 입력/기존 Java', flush=True)
+                print('PASS:', 종류, 'POSIX फायल/공유 स्थिती/삭제 수명/नामो राखचें_मोल/UDP/표준 आदान/기존 Java', flush=True)
             finally:
                 यंत्र.शेवट()
         assert b'posix-udp' in RECEIVED_डेटा and b'truncate' in RECEIVED_डेटा and b'' in RECEIVED_डेटा

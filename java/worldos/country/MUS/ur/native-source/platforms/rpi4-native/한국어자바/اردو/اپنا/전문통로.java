@@ -24,8 +24,8 @@ public final class 전문통로 {
         } catch (java.io.IOException غلطی) { throw 예외변환.ان_پٹ_آؤٹ_پٹ(غلطی); }
         catch (RuntimeException غلطی) { throw 예외변환.نفاذ_کریں_حکم(غلطی); }
     }
-    public void ٹائم_آؤٹ(int 밀리초) throws ان_پٹ_آؤٹ_پٹ_استثنا {
-        try { 통신.ٹائم_آؤٹ(표준종단, 밀리초);
+    public void ٹائم_آؤٹ(int ملی_سیکنڈ) throws ان_پٹ_آؤٹ_پٹ_استثنا {
+        try { 통신.ٹائم_آؤٹ(표준종단, ملی_سیکنڈ);
         } catch (java.io.IOException غلطی) { throw 예외변환.ان_پٹ_آؤٹ_پٹ(غلطی); }
         catch (RuntimeException غلطی) { throw 예외변환.نفاذ_کریں_حکم(غلطی); }
     }

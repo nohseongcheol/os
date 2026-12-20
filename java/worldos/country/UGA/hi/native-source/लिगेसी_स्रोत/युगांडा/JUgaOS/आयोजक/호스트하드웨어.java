@@ -3,10 +3,10 @@ package युगांडा.JUgaOS.आयोजक;
 
 import java.util.HashMap;
 import java.util.Map;
-import युगांडा.JUgaOS.कर्नेल.하드웨어;
+import युगांडा.JUgaOS.कर्नेल.हार्डवेयर;
 
-/** 일반 JVM에서 관리 커널을 결정적으로 시험하는 하드웨어 대역이다. */
-public final class 호스트하드웨어 implements 하드웨어 {
+/** 일반 JVM에서 관리 커널을 결정적으로 시험하는 हार्डवेयर 대역이다. */
+public final class 호스트하드웨어 implements हार्डवेयर {
     private final Map<Integer, Integer> 포트값 = new HashMap<Integer, Integer>();
     private final StringBuilder 직렬기록 = new StringBuilder();
 

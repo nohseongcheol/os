@@ -8,8 +8,8 @@ import Soome.JFinOS.failisüsteem.실행파일적재기;
 import Soome.JFinOS.failisüsteem.failisüsteem;
 import Soome.JFinOS.failisüsteem.Fail_teave;
 import Soome.JFinOS.tuum.하드웨어;
-import Soome.JFinOS.입력.입력관리자;
-import Soome.JFinOS.입력.입력사건;
+import Soome.JFinOS.Sisend.입력관리자;
+import Soome.JFinOS.Sisend.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {
@@ -54,7 +54,7 @@ public final class 체계호출 {
                 return 0;
             }
             입력사건 Sündmus = 입력관리.Edasi_sündmus();
-            if (Sündmus == null || Sündmus.sündmuse_liik() != 입력사건.종류.Võti_rikkis) {
+            if (Sündmus == null || Sündmus.sündmuse_liik() != 입력사건.tüüp.Võti_rikkis) {
                 return -11;
             }
             saama_sihtkoht[0] = (byte) Sündmus.첫째값();
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return tähtaja_piires_Joonis.파일서술자().Suletud(서술자);
     }
 
-    public int liigutama_ametikoht(Joonis_VALUE tähtaja_piires_Joonis, int 서술자, int 거리, int Project_juur) {
-        return tähtaja_piires_Joonis.파일서술자().liigutama_ametikoht(서술자, 거리, Project_juur);
+    public int liigutama_ametikoht(Joonis_VALUE tähtaja_piires_Joonis, int 서술자, int kaugus, int Project_juur) {
+        return tähtaja_piires_Joonis.파일서술자().liigutama_ametikoht(서술자, kaugus, Project_juur);
     }
 
     public int 서술자복제(Joonis_VALUE tähtaja_piires_Joonis, int 서술자) {
@@ -207,14 +207,14 @@ public final class 체계호출 {
         return Täida_käsk(tähtaja_piires_Joonis, 실행파일, new String[0], new String[0]);
     }
 
-    public int Täida_käsk(Joonis_VALUE tähtaja_piires_Joonis, byte[] 실행파일, String[] parameeter_argument, String[] 환경) {
+    public int Täida_käsk(Joonis_VALUE tähtaja_piires_Joonis, byte[] 실행파일, String[] parameeter_argument, String[] keskkond) {
         실행파일적재기.pilt pilt_VALUE;
         try {
             pilt_VALUE = laadur.검사(실행파일);
         } catch (IllegalArgumentException VIGA) {
             return -8;
         }
-        if (parameeter_argument == null || 환경 == null || parameeter_argument.length > 16 || 환경.length > 16) {
+        if (parameeter_argument == null || keskkond == null || parameeter_argument.length > 16 || keskkond.length > 16) {
             return -7;
         }
         for (실행파일적재기.jaotis_VALUE jaotis_VALUE : pilt_VALUE.구역들()) {
@@ -233,11 +233,11 @@ public final class 체계호출 {
                 }
             }
             for (int INDEX = 0; INDEX < jaotis_VALUE.Suurus(); INDEX++) {
-                byte VALUE = jaotis_VALUE.종류() == 8 ? 0 : 실행파일[jaotis_VALUE.Fail_ametikoht() + INDEX];
+                byte VALUE = jaotis_VALUE.tüüp() == 8 ? 0 : 실행파일[jaotis_VALUE.Fail_ametikoht() + INDEX];
                 쪽관리.kirjutamine_bait_VALUE(tähtaja_piires_Joonis.ADDRESS_ruum(), jaotis_VALUE.ADDRESS() + INDEX, VALUE);
             }
         }
-        tähtaja_piires_Joonis.실행문맥설정(pilt_VALUE.START_ADDRESS(), parameeter_argument, 환경);
+        tähtaja_piires_Joonis.실행문맥설정(pilt_VALUE.START_ADDRESS(), parameeter_argument, keskkond);
         tähtaja_piires_Joonis.파일서술자().실행시닫기();
         return 0;
     }

@@ -8,35 +8,35 @@ import java.util.*;
 /** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */
 public final class 국가실행기 {
     static final class 자료해석기 {
-        final String 원문; int 위치;
+        final String 원문; int baab;
         자료해석기(String 글) { 원문 = 글; }
-        void 빈칸() { while (위치 < 원문.length() && Character.isWhitespace(원문.charAt(위치))) 위치++; }
+        void 빈칸() { while (baab < 원문.length() && Character.isWhitespace(원문.charAt(baab))) baab++; }
         Object 읽기() {
-            빈칸(); char 글자 = 원문.charAt(위치++);
+            빈칸(); char 글자 = 원문.charAt(baab++);
             if (글자 == '{') {
                 Map<String,Object> 결과 = new LinkedHashMap<>(); 빈칸();
-                if (원문.charAt(위치) == '}') { 위치++; return 결과; }
+                if (원문.charAt(baab) == '}') { baab++; return 결과; }
                 while (true) {
-                    String 이름 = (String)읽기(); 빈칸(); if (원문.charAt(위치++) != ':') throw new IllegalArgumentException("자료 구분 오류");
-                    결과.put(이름, 읽기()); 빈칸(); char 구분 = 원문.charAt(위치++);
+                    String 이름 = (String)읽기(); 빈칸(); if (원문.charAt(baab++) != ':') throw new IllegalArgumentException("자료 구분 오류");
+                    결과.put(이름, 읽기()); 빈칸(); char 구분 = 원문.charAt(baab++);
                     if (구분 == '}') return 결과; if (구분 != ',') throw new IllegalArgumentException("자료 구분 오류");
                 }
             }
             if (글자 == '[') {
                 List<Object> 결과 = new ArrayList<>(); 빈칸();
-                if (원문.charAt(위치) == ']') { 위치++; return 결과; }
+                if (원문.charAt(baab) == ']') { baab++; return 결과; }
                 while (true) {
-                    결과.add(읽기()); 빈칸(); char 구분 = 원문.charAt(위치++);
+                    결과.add(읽기()); 빈칸(); char 구분 = 원문.charAt(baab++);
                     if (구분 == ']') return 결과; if (구분 != ',') throw new IllegalArgumentException("자료 구분 오류");
                 }
             }
             if (글자 == '"') {
                 StringBuilder 결과 = new StringBuilder();
                 while (true) {
-                    char 다음 = 원문.charAt(위치++); if (다음 == '"') return 결과.toString();
+                    char 다음 = 원문.charAt(baab++); if (다음 == '"') return 결과.toString();
                     if (다음 == '\\') {
-                        다음 = 원문.charAt(위치++);
-                        if (다음 == 'u') { 결과.append((char)Integer.parseInt(원문.substring(위치, 위치 + 4),16)); 위치 += 4; continue; }
+                        다음 = 원문.charAt(baab++);
+                        if (다음 == 'u') { 결과.append((char)Integer.parseInt(원문.substring(baab, baab + 4),16)); baab += 4; continue; }
                         if (다음 == 'n') 다음 = '\n'; else if (다음 == 'r') 다음 = '\r'; else if (다음 == 't') 다음 = '\t';
                         else if (다음 == 'b') 다음 = '\b'; else if (다음 == 'f') 다음 = '\f';
                         else if (다음 != '"' && 다음 != '\\' && 다음 != '/') throw new IllegalArgumentException("문자 이스케이프 오류");
@@ -44,9 +44,9 @@ public final class 국가실행기 {
                     결과.append(다음);
                 }
             }
-            int 시작 = 위치 - 1;
-            while (위치 < 원문.length() && ",]} \t\r\n".indexOf(원문.charAt(위치)) < 0) 위치++;
-            String 값 = 원문.substring(시작, 위치);
+            int 시작 = baab - 1;
+            while (baab < 원문.length() && ",]} \t\r\n".indexOf(원문.charAt(baab)) < 0) baab++;
+            String 값 = 원문.substring(시작, baab);
             if (값.equals("true")) return Boolean.TRUE; if (값.equals("false")) return Boolean.FALSE; if (값.equals("null")) return null;
             return Double.valueOf(값);
         }

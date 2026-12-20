@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[고리개수][պահնակ_չափափոխել];
     unsigned char ուղարկել[고리개수][պահնակ_չափափոխել];
     uint16_t 소비, 생산;
-    int 물리주소, Պատրաստել, 속도;
+    int 물리주소, Պատրաստել, արագություն;
     uint32_t 집계[5];
     uintptr_t հաստատել_Հաջորդը_միավոր;
 } լարային_արժեք __attribute__((aligned(64)));
@@ -191,8 +191,8 @@ int 유선장치있음(void) {
 err_t Պատրաստել_լարային_Ցանց(struct netif *սարք_արժեք) {
     unsigned char հասցե[6];
     if (!유선장치있음() || !տախտակ_մեքենա_հասցե(հասցե) || (հասցե[0] & 1)) return ERR_IF;
-    unsigned 합 = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) 합 |= հասցե[순번];
-    if (!합) return ERR_IF;
+    unsigned գումար = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) գումար |= հասցե[순번];
+    if (!գումար) return ERR_IF;
     memset(&լարային_արժեք, 0, sizeof(լարային_արժեք));
     유선저장기(GENET_INTRL2_CPU_SET_MASK) = UINT32_MAX;
     유선저장기(GENET_RX_DMA_CTRL) = 유선저장기(GENET_TX_DMA_CTRL) = 0;
@@ -228,20 +228,20 @@ err_t Պատրաստել_լարային_Ցանց(struct netif *սարք_արժե
 }
 void 유선망살피기(struct netif *սարք_արժեք) {
     if (!լարային_արժեք.Պատրաստել) return;
-    uintptr_t 지금 = 보드밀리초();
-    if (지금 >= լարային_արժեք.հաստատել_Հաջորդը_միավոր) {
-        լարային_արժեք.հաստատել_Հաջորդը_միավոր = 지금 + 500;
+    uintptr_t Հիմա = 보드밀리초();
+    if (Հիմա >= լարային_արժեք.հաստատել_Հաջորդը_միավոր) {
+        լարային_արժեք.հաստատել_Հաջորդը_միավոր = Հիմա + 500;
         물리읽기(BRGPHY_MII_BMSR);
         int վիճակ_արժեք = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned եղանակ_կերպ = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = եղանակ_կերպ == 7 ? 1000 : եղանակ_կերպ == 5 ? 100 : եղանակ_կերպ == 2 ? 10 : 0;
-        լարային_արժեք.속도 = վիճակ_արժեք >= 0 && (վիճակ_արժեք & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (լարային_արժեք.속도) {
+        int արագություն = եղանակ_կերպ == 7 ? 1000 : եղանակ_կերպ == 5 ? 100 : եղանակ_կերպ == 2 ? 10 : 0;
+        լարային_արժեք.արագություն = վիճակ_արժեք >= 0 && (վիճակ_արժեք & BRGPHY_BMSR_LINK) ? արագություն : 0;
+        if (լարային_արժեք.արագություն) {
             uint32_t Նախընտրանքներ = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Նախընտրանքներ &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Նախընտրանքներ | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Նախընտրանքներ = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Նախընտրանքներ | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Նախընտրանքներ | (արագություն == 1000 ? GENET_UMAC_CMD_SPEED_1000 : արագություն == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(սարք_արժեք)) netif_set_link_up(սարք_արժեք);
         } else if (netif_is_link_up(սարք_արժեք)) netif_set_link_down(սարք_արժեք);
     }
@@ -253,8 +253,8 @@ void 유선망살피기(struct netif *սարք_արժեք) {
         համաժամել();
         uint32_t վիճակ_արժեք = 유선저장기(GENET_RX_DESC_STATUS(դիրք_դասիչ));
         unsigned տեւողություն_արժեք = (վիճակ_արժեք & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((վիճակ_արժեք & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || տեւողություն_արժեք < 16 || տեւողություն_արժեք > 1538) լարային_արժեք.집계[4]++;
+        uint32_t սահման = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((վիճակ_արժեք & (սահման | GENET_RX_DESC_STATUS_RX_ERROR)) != սահման || տեւողություն_արժեք < 16 || տեւողություն_արժեք > 1538) լարային_արժեք.집계[4]++;
         else {
             Մաքուր_շտեմ(լարային_արժեք.받기[դիրք_դասիչ], տեւողություն_արժեք, 1);
             struct pbuf *տվյալ = pbuf_alloc(PBUF_RAW, տեւողություն_արժեք - 2, PBUF_POOL);
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *սարք_արժեք) {
     }
 }
 uint32_t 유선망집계(unsigned մուտքագրում_արժեք) {
-    return մուտքագրում_արժեք < 5 ? լարային_արժեք.집계[մուտքագրում_արժեք] : մուտքագրում_արժեք == 5 ? լարային_արժեք.속도 : մուտքագրում_արժեք == 6 ? լարային_արժեք.Պատրաստել : 0;
+    return մուտքագրում_արժեք < 5 ? լարային_արժեք.집계[մուտքագրում_արժեք] : մուտքագրում_արժեք == 5 ? լարային_արժեք.արագություն : մուտքագրում_արժեք == 6 ? լարային_արժեք.Պատրաստել : 0;
 }

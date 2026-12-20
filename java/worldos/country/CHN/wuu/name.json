@@ -147,11 +147,20 @@
     "native_review": "pending"
   },
   "file": {
-    "text": "file",
-    "identifier": "file",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "计算机文件",
+    "identifier": "计算机文件",
+    "status": "proposal",
+    "source": "Wikidata Q82753",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "file",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://www.wikidata.org/wiki/Special:PermanentLink/2581043520"
+    ]
   },
   "initialize": {
     "text": "initialize",
@@ -329,11 +338,20 @@
     "native_review": "pending"
   },
   "source": {
-    "text": "source",
-    "identifier": "source",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "源代码",
+    "identifier": "源代码",
+    "status": "proposal",
+    "source": "Wikidata Q128751",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "source",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://www.wikidata.org/wiki/Special:PermanentLink/2556558987"
+    ]
   },
   "split": {
     "text": "split",

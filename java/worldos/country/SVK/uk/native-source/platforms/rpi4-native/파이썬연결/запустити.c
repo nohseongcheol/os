@@ -19,8 +19,8 @@ static mp_obj_t відкрито_Файл_об_єкт(size_t 개수, const mp_ob
 }
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, відкрито_Файл_об_єкт);
 
-mp_uint_t mp_hal_stdout_tx_strn(const char *текст, size_t 길이) {
-    intptr_t результат = 사용자호출(1, 1, (uintptr_t)текст, 길이, 0, 0, 0);
+mp_uint_t mp_hal_stdout_tx_strn(const char *текст, size_t довжина_або_відстань) {
+    intptr_t результат = 사용자호출(1, 1, (uintptr_t)текст, довжина_або_відстань, 0, 0, 0);
     return результат < 0 ? 0 : результат;
 }
 void mp_hal_stdout_tx_str(const char *рядок_дані) { mp_hal_stdout_tx_strn(рядок_дані, strlen(рядок_дані)); }
@@ -33,8 +33,8 @@ void nlr_jump_fail(void *значення) {
 void abort(void) { nlr_jump_fail(NULL); }
 void gc_collect(void) { gc_collect_start(); gc_helper_collect_regs_and_stack(); gc_collect_end(); }
 mp_import_stat_t mp_import_stat(const char *шлях) {
-    intptr_t 종류 = 사용자호출(18, (uintptr_t)шлях, 0, 0, 0, 0, 0);
-    return 종류 == 2 ? MP_IMPORT_STAT_DIR : 종류 == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
+    intptr_t тип = 사용자호출(18, (uintptr_t)шлях, 0, 0, 0, 0, 0);
+    return тип == 2 ? MP_IMPORT_STAT_DIR : тип == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
 }
 mp_lexer_t *mp_lexer_new_from_file(qstr Файл_запис_ім_я) {
     intptr_t Файл_маркер = 사용자호출(3, (uintptr_t)qstr_str(Файл_запис_ім_я), 0, 0, 0, 0, 0);
@@ -92,3 +92,5 @@ int користувач_ПУСК(int 미사용값) {
     }
     mp_deinit(); return Стан_значення;
 }
+
+extern __typeof__(користувач_ПУСК) user_start __attribute__((alias("користувач_ПУСК")));

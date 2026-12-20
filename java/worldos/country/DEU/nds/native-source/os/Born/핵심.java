@@ -25,7 +25,7 @@ public final class 핵심 {
     public static void Starte() {
         문자단말.준비();
         문자단말.Schrieven("JKOROS NATIVE JAVA\n");
-        문자단말.Schrieven("자바 기계어 커널 Starte\n");
+        문자단말.Schrieven("Java 기계어 커널 Starte\n");
         if (장치.부팅표식() != 0x2badb002) {
             문자단말.Schrieven("BAD MULTIBOOT MAGIC\n");
             장치.정지();

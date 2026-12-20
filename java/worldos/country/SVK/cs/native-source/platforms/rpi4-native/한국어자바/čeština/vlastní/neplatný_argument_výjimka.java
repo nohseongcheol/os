@@ -4,6 +4,6 @@ package čeština.vlastní;
 /** 한국어로 deklarace_4f4f026b·던지기·잡기를 할 číslo 있는 neplatný_argument_výjimka. */
 public class neplatný_argument_výjimka extends java.lang.IllegalArgumentException {
     public neplatný_argument_výjimka() { super(); }
-    public neplatný_argument_výjimka(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public neplatný_argument_výjimka(String Popis) { super(Popis); }
+    public String Popis() { return getMessage(); }
 }

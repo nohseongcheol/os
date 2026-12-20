@@ -9,6 +9,6 @@ if __name__ == '__main__':
     app_Launcher.run_module('eco_acessório', run_name='__main__', alter_sys=True)
 else:
     implementação = PEGAR_VALOR.import_module('eco_acessório')
-    mapeamento_VALOR = {'data': 'dados', 'e': '보조항목', 'connection': 'conexão_e05f319b', 'f': 'Arquivo_entrada', 'peer': 'par_VALOR', 'self': '자신', 'udp': 'datagrama_visual', 't': 'Terminal_entrada', 'tcp': 'conexão_visual', 'EchoFixture': 'eco_acessório', 'args': 'argumento_MATRIZ', 'chunk': 'fragmento_VALOR'}
+    mapeamento_VALOR = {'data': 'dados', 'e': 'entradaAuxiliar', 'connection': 'conexão_e05f319b', 'f': 'Arquivo_entrada', 'peer': 'par_VALOR', 'self': 'valorPróprioDaInstância', 'udp': 'datagrama_visual', 't': 'Terminal_entrada', 'tcp': 'conexão_visual', 'EchoFixture': 'eco_acessório', 'args': 'argumento_MATRIZ', 'chunk': 'fragmento_VALOR'}
     for Anterior_item, em_dia_item in mapeamento_VALOR.items():
         if hasattr(implementação, em_dia_item): globals()[Anterior_item] = getattr(implementação, em_dia_item)

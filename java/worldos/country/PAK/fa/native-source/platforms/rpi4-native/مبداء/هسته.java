@@ -8,7 +8,7 @@ public final class هسته {
     static int 난수씨 = 17;
 
     static void تأیید_صحت(boolean شرط, int فهرست) {
-        if (!شرط) { 단말.نوشتن("FAIL "); 단말.수(فهرست); تخته_ای.توقف(فهرست); }
+        if (!شرط) { ترمینال.نوشتن("FAIL "); ترمینال.수(فهرست); تخته_ای.توقف(فهرست); }
     }
     static int شعبه(int مقدار) {
         switch (مقدار) { case -100: return 7; case 2: return 9; case 1000: return 11; default: return 3; }
@@ -33,7 +33,7 @@ public final class هسته {
         String متن = "한글 😀";
         تأیید_صحت(متن.length() == 5 && متن.charAt(0) == '한' && متن.charAt(3) == 0xd83d, 8);
         تأیید_صحت(تخته_ای.پردازشگر_مجوز_سطح() == 1, 9);
-        단말.نوشتن("JAVA AOT PASS int32/ref64/array/string/switch EL1\n");
+        ترمینال.نوشتن("JAVA AOT PASS int32/ref64/array/string/switch EL1\n");
     }
     public static void 작업(int فهرست) {
         // تعلیق_پردازشگر 전후 محلی_محدوده 변수가 보존되는지 검사: 각 작업은 독립된 دستگاه 스택을 쓴다.
@@ -52,73 +52,73 @@ public final class هسته {
         کار_ترتیب = 0; کار_خطا = 0;
         작업횟수[1] = 0; 작업횟수[2] = 0;
         تأیید_صحت(تخته_ای.ایجاد_کار(1) == 0 && تخته_ای.ایجاد_کار(2) == 0, 20);
-        int 회전 = 0;
+        int چرخش = 0;
         while (تخته_ای.کار_وضعیت(1) != 0 || تخته_ای.کار_وضعیت(2) != 0) {
             تخته_ای.تعلیق_پردازشگر();
-            تأیید_صحت(++회전 < 100, 21);
+            تأیید_صحت(++چرخش < 100, 21);
         }
         تأیید_صحت(작업횟수[1] == 10 && 작업횟수[2] == 10 && کار_ترتیب == 20 && کار_خطا == 0, 22);
         تأیید_صحت(작업합[1] == 155 && 작업합[2] == 265, 23);
-        단말.نوشتن("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
+        ترمینال.نوشتن("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int عمودی_مرتب_کردن, int 너비, int 높이, int 색) {
-        for (int دکمه_Y_مختصات = عمودی_مرتب_کردن; دکمه_Y_مختصات < عمودی_مرتب_کردن + 높이; دکمه_Y_مختصات++)
-            for (int مختصات_x = 가로; مختصات_x < 가로 + 너비; مختصات_x++) تخته_ای.화면점(مختصات_x, دکمه_Y_مختصات, 색);
+    static void مستطیل(int 가로, int عمودی_مرتب_کردن, int عرض, int بلندی, int رنگ) {
+        for (int دکمه_Y_مختصات = عمودی_مرتب_کردن; دکمه_Y_مختصات < عمودی_مرتب_کردن + بلندی; دکمه_Y_مختصات++)
+            for (int مختصات_x = 가로; مختصات_x < 가로 + عرض; مختصات_x++) تخته_ای.화면점(مختصات_x, دکمه_Y_مختصات, رنگ);
     }
-    static void 화면() {
-        if (تخته_ای.화면준비() == 0) { 단말.نوشتن("FRAMEBUFFER unavailable\n"); return; }
-        사각형(0, 0, تخته_ای.화면너비(), تخته_ای.화면높이(), 0x302018);
-        사각형(40, 40, 560, 400, 0xefe8e2);
-        사각형(40, 40, 560, 40, 0x905020);
-        사각형(60, 110, 240, 140, 0x90b050);
-        사각형(320, 110, 260, 140, 0xd0a040);
-        사각형(60, 290, 520, 120, 0xd8d0c8);
-        단말.نوشتن("FRAMEBUFFER PASS "); 단말.수(تخته_ای.화면너비()); 단말.문자('x');
-        단말.수(تخته_ای.화면높이()); 단말.نوشتن(" RGB32 (drawing only)\n");
+    static void اکران() {
+        if (تخته_ای.화면준비() == 0) { ترمینال.نوشتن("FRAMEBUFFER unavailable\n"); return; }
+        مستطیل(0, 0, تخته_ای.화면너비(), تخته_ای.화면높이(), 0x302018);
+        مستطیل(40, 40, 560, 400, 0xefe8e2);
+        مستطیل(40, 40, 560, 40, 0x905020);
+        مستطیل(60, 110, 240, 140, 0x90b050);
+        مستطیل(320, 110, 260, 140, 0xd0a040);
+        مستطیل(60, 290, 520, 120, 0xd8d0c8);
+        ترمینال.نوشتن("FRAMEBUFFER PASS "); ترمینال.수(تخته_ای.화면너비()); ترمینال.문자('x');
+        ترمینال.수(تخته_ای.화면높이()); ترمینال.نوشتن(" RGB32 (drawing only)\n");
     }
     static void 씨시험() {
         int سنجش = تخته_ای.씨플러스시험();
         تأیید_صحت(سنجش == 0, 100 + سنجش);
-        단말.نوشتن("C++ POSIX-KOR PASS direct Java RAM file API\n");
+        ترمینال.نوشتن("C++ POSIX-KOR PASS direct Java RAM file API\n");
     }
     static void 사용자시험() {
         تأیید_صحت(تخته_ای.بررسی_کاربر_برنامه() == 0, 200);
-        단말.نوشتن("ELF64 REJECT PASS malformed / ABI / bounds / W^X\n");
+        ترمینال.نوشتن("ELF64 REJECT PASS malformed / ABI / bounds / W^X\n");
         int 처음결과 = تخته_ای.اجرا_کاربر_برنامه(0);
-        if (처음결과 != 0) { 단말.نوشتن("USER DEMO RESULT "); 단말.수(처음결과); 단말.문자(10); }
+        if (처음결과 != 0) { ترمینال.نوشتن("USER DEMO RESULT "); ترمینال.수(처음결과); ترمینال.문자(10); }
         تأیید_صحت(처음결과 == 0, 201);
-        단말.نوشتن("EL0 C++ PASS constructors / RAII / file / heap / syscall pointers\n");
+        ترمینال.نوشتن("EL0 C++ PASS constructors / RAII / file / heap / syscall pointers\n");
         int[] 예상 = new int[]{-1001, -1001, -1002, -1001, -1003, -1004, -1001, -1002};
         for (int فهرست = 0; فهرست < 예상.length; فهرست++) {
-            단말.نوشتن("USER CHECK "); 단말.수(فهرست); 단말.문자(10);
+            ترمینال.نوشتن("USER CHECK "); ترمینال.수(فهرست); ترمینال.문자(10);
             int سنجش = تخته_ای.اجرا_کاربر_برنامه(فهرست + 1);
-            if (سنجش != 예상[فهرست]) { 단말.نوشتن("USER RESULT "); 단말.수(سنجش); 단말.문자(10); }
+            if (سنجش != 예상[فهرست]) { ترمینال.نوشتن("USER RESULT "); ترمینال.수(سنجش); ترمینال.문자(10); }
             تأیید_صحت(سنجش == 예상[فهرست], 210 + فهرست);
         }
         تأیید_صحت(تخته_ای.اجرا_کاربر_برنامه(0) == 0, 220);
-        단말.نوشتن("USER PROTECTION PASS kernel/text/MMIO/stack/NX/privilege/timer; kernel recovered\n");
+        ترمینال.نوشتن("USER PROTECTION PASS kernel/text/MMIO/stack/NX/privilege/timer; kernel recovered\n");
     }
     static void 통신시험() {
         int سنجش = تخته_ای.اجرا_کاربر_برنامه(9);
-        if (سنجش != 0) { 단말.نوشتن("UDP RESULT "); 단말.수(سنجش); 단말.문자(10); }
+        if (سنجش != 0) { ترمینال.نوشتن("UDP RESULT "); ترمینال.수(سنجش); ترمینال.문자(10); }
         تأیید_صحت(سنجش == 0, 230);
     }
     static void اطلاعات_سیستم() {
-        단말.نوشتن("Own Java AOT kernel / AArch64 EL1 / Raspberry Pi 4\n");
-        단말.نوشتن("No Linux kernel. Java subset + MicroPython; no full OpenJDK/CPython/Swing.\n");
-        단말.نوشتن("EL0 ELF64 / MMU / W^X / SVC ABI v1 / 2-second user deadline\n");
-        단말.نوشتن("IPv4 TCP/UDP: lwIP over auxiliary UART SLIP; guest FTP. No GENET/Wi-Fi/DNS/TLS yet.\n");
-        단말.نوشتن("Guest TinyCC and static-subset jaot. No SD filesystem or full OpenJDK/pthread.\n");
+        ترمینال.نوشتن("Own Java AOT kernel / AArch64 EL1 / Raspberry Pi 4\n");
+        ترمینال.نوشتن("No Linux kernel. Java subset + MicroPython; no full OpenJDK/CPython/Swing.\n");
+        ترمینال.نوشتن("EL0 ELF64 / MMU / W^X / SVC ABI v1 / 2-second user deadline\n");
+        ترمینال.نوشتن("IPv4 TCP/UDP: lwIP over auxiliary UART SLIP; guest FTP. No GENET/Wi-Fi/DNS/TLS yet.\n");
+        ترمینال.نوشتن("Guest TinyCC and static-subset jaot. No SD filesystem or full OpenJDK/pthread.\n");
     }
     public static void اجرا_2() {
-        단말.نوشتن("WorldOS fa · سلام · 😀\n");
+        ترمینال.نوشتن("WorldOS fa · سلام · 😀\n");
         계산시험();
         씨시험();
         작업시험();
-        화면();
+        اکران();
         사용자시험();
         통신시험();
-        단말.نوشتن("NATIVE READY\n");
+        ترمینال.نوشتن("NATIVE READY\n");
         명령해석기.اجرا_فرمان();
     }
 }

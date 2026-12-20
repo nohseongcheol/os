@@ -31,7 +31,7 @@ def validēt_ceļš(Nosaukums, instalēšana_ceļš=True):
     if '\\' in Nosaukums or any(ord(rakstzīme_VALUE) < 32 or ord(rakstzīme_VALUE) == 127 for rakstzīme_VALUE in Nosaukums):
         raise ValueError('잘못된 saistīt CEĻŠ 문자')
     if instalēšana_ceļš and (len(('/lib/' + Nosaukums).encode()) > 63 or Nosaukums in ('Latviešu.py', 'saistīt.py')):
-        raise ValueError('saistīt CEĻŠ 제한 또는 noklusējuma_vērtība bibliotēka 충돌: ' + Nosaukums)
+        raise ValueError('saistīt CEĻŠ Robeža 또는 noklusējuma_vērtība bibliotēka 충돌: ' + Nosaukums)
     return Nosaukums
 
 
@@ -43,7 +43,7 @@ def atspiest(Fails_ievade_nosaukums, dati, Nosaukums, versija_VALUE):
         if CEĻŠ in 파일들:
             raise ValueError('중복 saistīt CEĻŠ: ' + CEĻŠ)
         if len(Saturs_VALUE) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + CEĻŠ)
+            raise ValueError('파일당 16 KiB Robeža 초과: ' + CEĻŠ)
         Saturs_VALUE.decode('utf-8')
         파일들[CEĻŠ] = Saturs_VALUE
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def atspiest(Fails_ievade_nosaukums, dati, Nosaukums, versija_VALUE):
         with zipfile.ZipFile(io.BytesIO(dati)) as saistīt:
             항목들 = saistīt.infolist()
             if len(항목들) > 256 or sum(ievade_VALUE.file_size for ievade_VALUE in 항목들) > 1048576:
-                raise ValueError('Arhīvs_VALUE izlaist_Krātuve Izmērs 제한 초과')
+                raise ValueError('Arhīvs_VALUE izlaist_Krātuve Izmērs Robeža 초과')
             līgums_Saraksts = [ievade_VALUE for ievade_VALUE in 항목들 if ievade_VALUE.filename.endswith('.dist-info/WHEEL')]
             if len(līgums_Saraksts) != 1:
                 raise ValueError('wheel līguma_vērtība 명세가 필요합니다.')
@@ -83,7 +83,7 @@ def atspiest(Fails_ievade_nosaukums, dati, Nosaukums, versija_VALUE):
                 ievade_COUNT += 1
                 kopsumma_mainīt_izmērus += ievade_VALUE.size
                 if ievade_COUNT > 256 or kopsumma_mainīt_izmērus > 1048576:
-                    raise ValueError('Arhīvs_VALUE izlaist_Krātuve Izmērs 제한 초과')
+                    raise ValueError('Arhīvs_VALUE izlaist_Krātuve Izmērs Robeža 초과')
                 validēt_ceļš(ievade_VALUE.name, False)
                 부분들 = ievade_VALUE.name.split('/')
                 뿌리들.add(부분들[0])
@@ -121,7 +121,7 @@ def 웹읽기(adrese, 한도):
             raise ValueError('예상하지 않은 sadale_VALUE adrese pārvietot_VALUE')
         dati = atbilde.read(한도 + 1)
     if len(dati) > 한도:
-        raise ValueError('sadale_VALUE Fails Izmērs 제한 초과')
+        raise ValueError('sadale_VALUE Fails Izmērs Robeža 초과')
     return dati
 
 

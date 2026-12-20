@@ -3,23 +3,23 @@
 public final class 명령해석기 {
     static int[] 줄 = new int[4096], 토큰 = new int[4096], 시작점 = new int[32], 길이 = new int[32];
     static int[] 편집내용 = new int[16384], 편집이름 = new int[63];
-    static int 토큰수, 편집이름길이, 결과;
+    static int 토큰수, 편집이름길이, autkoms;
     static boolean 앞줄;
-    static void 원바이트(int 값) { 보드.직렬쓰기(값); }
+    static void 원바이트(int Waerd) { 보드.직렬쓰기(Waerd); }
     static int 줄읽기() { return 줄편집.Laeze(); }
     static boolean 나누기(int Gruutde) {
-        int 위치 = 0, 끝 = 0; 토큰수 = 0;
-        while (위치 < Gruutde) {
-            while (위치 < Gruutde && (줄[위치] == 32 || 줄[위치] == 9)) 위치++;
-            if (위치 == Gruutde) break;
+        int Posisie = 0, 끝 = 0; 토큰수 = 0;
+        while (Posisie < Gruutde) {
+            while (Posisie < Gruutde && (줄[Posisie] == 32 || 줄[Posisie] == 9)) Posisie++;
+            if (Posisie == Gruutde) break;
             if (토큰수 == 16) { 단말.Sjrieve("명령 해석: 인수가 너무 많습니다\n"); return false; }
             시작점[토큰수] = 끝; int 인용 = 0;
-            while (위치 < Gruutde) {
-                int 값 = 줄[위치++];
-                if (인용 == 0 && (값 == 32 || 값 == 9)) break;
-                if (값 == 인용) { 인용 = 0; continue; }
-                if (인용 == 0 && (값 == 39 || 값 == 34)) { 인용 = 값; continue; }
-                토큰[끝++] = 값;
+            while (Posisie < Gruutde) {
+                int Waerd = 줄[Posisie++];
+                if (인용 == 0 && (Waerd == 32 || Waerd == 9)) break;
+                if (Waerd == 인용) { 인용 = 0; continue; }
+                if (인용 == 0 && (Waerd == 39 || Waerd == 34)) { 인용 = Waerd; continue; }
+                토큰[끝++] = Waerd;
             }
             if (인용 != 0) { 단말.Sjrieve("명령 해석: 따옴표가 닫히지 않았습니다\n"); return false; }
             길이[토큰수] = 끝 - 시작점[토큰수]; 토큰수++;
@@ -34,31 +34,31 @@ public final class 명령해석기 {
             if (문자값>=0xd800 && 문자값<=0xdbff && 순번+1<말.length()) 문자값=0x10000+((문자값-0xd800)<<10)+말.charAt(++순번)-0xdc00;
             int 바이트수=문자값<128?1:문자값<2048?2:문자값<65536?3:4;
             for (int 차례=바이트수-1; 차례>=0; 차례--) {
-                int 값=바이트수==1?문자값:차례==바이트수-1?(바이트수==2?0xc0:바이트수==3?0xe0:0xf0)|(문자값>>(6*차례)):0x80|((문자값>>(6*차례))&63);
-                if (자리>=길이[번호] || 토큰[시작점[번호]+자리++]!=값) return false;
+                int Waerd=바이트수==1?문자값:차례==바이트수-1?(바이트수==2?0xc0:바이트수==3?0xe0:0xf0)|(문자값>>(6*차례)):0x80|((문자값>>(6*차례))&63);
+                if (자리>=길이[번호] || 토큰[시작점[번호]+자리++]!=Waerd) return false;
             }
         }
         return 자리==길이[번호];
     }
     static int Paad(int 번호) {
         if (번호 >= 토큰수) return -22;
-        int 결과 = 기억파일.경로시작(길이[번호]); if (결과 < 0) return 결과;
+        int autkoms = 기억파일.경로시작(길이[번호]); if (autkoms < 0) return autkoms;
         for (int 반복자리 = 0; 반복자리 < 길이[번호]; 반복자리++) {
-            결과 = 기억파일.경로바이트(반복자리, 토큰[시작점[번호] + 반복자리]); if (결과 < 0) return 결과;
+            autkoms = 기억파일.경로바이트(반복자리, 토큰[시작점[번호] + 반복자리]); if (autkoms < 0) return autkoms;
         }
         return 0;
     }
-    static void Faeler(int 번호) { 결과 = 1; 단말.Sjrieve("Faeler "); 단말.수(번호); 단말.문자(10); }
+    static void Faeler(int 번호) { autkoms = 1; 단말.Sjrieve("Faeler "); 단말.nómmer(번호); 단말.문자(10); }
     static void 보기() {
         if (토큰수 != 2) { 단말.Sjrieve("사용법: cat Besjtandj\n"); return; }
-        int 결과 = Paad(1); if (결과 < 0) { Faeler(결과); return; }
+        int autkoms = Paad(1); if (autkoms < 0) { Faeler(autkoms); return; }
         int Besjtandj = 기억파일.Äöpene(0); if (Besjtandj < 0) { Faeler(Besjtandj); return; }
-        while (true) { int 값 = 기억파일.Laeze(Besjtandj); if (값 == 256) break; if (값 < 0) { Faeler(값); break; } 원바이트(값); }
+        while (true) { int Waerd = 기억파일.Laeze(Besjtandj); if (Waerd == 256) break; if (Waerd < 0) { Faeler(Waerd); break; } 원바이트(Waerd); }
         기억파일.Sjloete(Besjtandj); 단말.문자(10);
     }
     static void 편집() {
         if (토큰수 != 2) { 단말.Sjrieve("사용법: edit Besjtandj\n"); return; }
-        int 결과 = Paad(1); if (결과 < 0) { Faeler(결과); return; }
+        int autkoms = Paad(1); if (autkoms < 0) { Faeler(autkoms); return; }
         편집이름길이 = 길이[1];
         for (int 반복자리 = 0; 반복자리 < 편집이름길이; 반복자리++) 편집이름[반복자리] = 토큰[시작점[1] + 반복자리];
         단말.Sjrieve("EDIT: Besjtandj 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
@@ -75,24 +75,24 @@ public final class 명령해석기 {
         for (int 반복자리 = 0; 반복자리 < 편집이름길이; 반복자리++) 기억파일.경로바이트(반복자리, 편집이름[반복자리]);
         int Besjtandj = 기억파일.Äöpene(577); if (Besjtandj < 0) { Faeler(Besjtandj); return; }
         for (int 반복자리 = 0; 반복자리 < Gruutde; 반복자리++) 기억파일.Sjrieve(Besjtandj, 편집내용[반복자리]);
-        기억파일.Sjloete(Besjtandj); 단말.Sjrieve("SAVED "); 단말.수(Gruutde); 단말.Sjrieve("바이트(주기억 Besjtandj)\n");
+        기억파일.Sjloete(Besjtandj); 단말.Sjrieve("SAVED "); 단말.nómmer(Gruutde); 단말.Sjrieve("바이트(주기억 Besjtandj)\n");
     }
-    static int 십육(int 값) {
-        if (값 >= '0' && 값 <= '9') return 값 - '0';
-        if (값 >= 'a' && 값 <= 'f') return 값 - 'a' + 10;
-        if (값 >= 'A' && 값 <= 'F') return 값 - 'A' + 10;
+    static int 십육(int Waerd) {
+        if (Waerd >= '0' && Waerd <= '9') return Waerd - '0';
+        if (Waerd >= 'a' && Waerd <= 'f') return Waerd - 'a' + 10;
+        if (Waerd >= 'A' && Waerd <= 'F') return Waerd - 'A' + 10;
         return -1;
     }
     static void 이진입출력(boolean 넣기) {
         if (토큰수 != 2) { 단말.Sjrieve("사용법: load Besjtandj | hex Besjtandj\n"); return; }
-        int 결과 = Paad(1); if (결과 < 0) { Faeler(결과); return; }
+        int autkoms = Paad(1); if (autkoms < 0) { Faeler(autkoms); return; }
         if (!넣기) {
             int Besjtandj = 기억파일.Äöpene(0); if (Besjtandj < 0) { Faeler(Besjtandj); return; }
-            단말.Sjrieve("HEX BEGIN "); 단말.수(기억파일.Gruutde(Besjtandj)); 단말.문자(10);
+            단말.Sjrieve("HEX BEGIN "); 단말.nómmer(기억파일.Gruutde(Besjtandj)); 단말.문자(10);
             int 항목수 = 0;
             while (true) {
-                int 값 = 기억파일.Laeze(Besjtandj); if (값 < 0 || 값 == 256) break;
-                단말.문자("0123456789abcdef".charAt(값 >> 4)); 단말.문자("0123456789abcdef".charAt(값 & 15));
+                int Waerd = 기억파일.Laeze(Besjtandj); if (Waerd < 0 || Waerd == 256) break;
+                단말.문자("0123456789abcdef".charAt(Waerd >> 4)); 단말.문자("0123456789abcdef".charAt(Waerd & 15));
                 if (++항목수 % 32 == 0) 단말.문자(10);
             }
             if (항목수 % 32 != 0) 단말.문자(10);
@@ -109,9 +109,9 @@ public final class 명령해석기 {
             int 앞 = -1;
             for (int 반복자리 = 0; 반복자리 < 입력; 반복자리++) {
                 if (줄[반복자리] == 32 || 줄[반복자리] == 9) continue;
-                int 값 = 십육(줄[반복자리]);
-                if (값 < 0 || Gruutde >= 편집내용.length) { 단말.Sjrieve("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
-                if (앞 < 0) 앞 = 값; else { 편집내용[Gruutde++] = 앞 * 16 + 값; 앞 = -1; }
+                int Waerd = 십육(줄[반복자리]);
+                if (Waerd < 0 || Gruutde >= 편집내용.length) { 단말.Sjrieve("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
+                if (앞 < 0) 앞 = Waerd; else { 편집내용[Gruutde++] = 앞 * 16 + Waerd; 앞 = -1; }
             }
             if (앞 >= 0) { 단말.Sjrieve("LOAD CANCELLED: 한 바이트를 이루는 두 자리가 필요합니다\n"); return; }
         }
@@ -119,9 +119,9 @@ public final class 명령해석기 {
         for (int 반복자리 = 0; 반복자리 < 편집이름길이; 반복자리++) 기억파일.경로바이트(반복자리, 편집이름[반복자리]);
         int Besjtandj = 기억파일.Äöpene(577); if (Besjtandj < 0) { Faeler(Besjtandj); return; }
         for (int 반복자리 = 0; 반복자리 < Gruutde; 반복자리++) 기억파일.Sjrieve(Besjtandj, 편집내용[반복자리]);
-        기억파일.Sjloete(Besjtandj); 단말.Sjrieve("LOADED "); 단말.수(Gruutde); 단말.Sjrieve("바이트(주기억 Besjtandj)\n");
+        기억파일.Sjloete(Besjtandj); 단말.Sjrieve("LOADED "); 단말.nómmer(Gruutde); 단말.Sjrieve("바이트(주기억 Besjtandj)\n");
     }
-    static int 도구(int 번호) {
+    static int Gereidsjapskis(int 번호) {
         return 도구시작(번호, 1);
     }
     static int 도구시작(int 번호, int Oetveure) {
@@ -164,7 +164,7 @@ public final class 명령해석기 {
         for (int 반복자리 = 0; 반복자리 < 인수.length(); 반복자리++) 보드.인수바이트(0, 반복자리, 인수.charAt(반복자리));
         return 보드.사용자실행(번호);
     }
-    static void 글바이트(int Besjtandj, int 값) { 기억파일.Sjrieve(Besjtandj, 값); }
+    static void 글바이트(int Besjtandj, int Waerd) { 기억파일.Sjrieve(Besjtandj, Waerd); }
     static void 정적파일(String Naam, String 내용) {
         // 꾸러미 파일명은 ASCII. Besjtandj 내용은 UTF-8로 저장한다.
         기억파일.경로시작(Naam.length());
@@ -175,9 +175,9 @@ public final class 명령해석기 {
             if (문자값 >= 0xd800 && 문자값 <= 0xdbff && 반복자리 + 1 < 내용.length()) 문자값 = 0x10000 + ((문자값 - 0xd800) << 10) + 내용.charAt(++반복자리) - 0xdc00;
             if (문자값 < 128) 글바이트(Besjtandj, 문자값);
             else {
-                int 수 = 문자값 < 2048 ? 2 : 문자값 < 65536 ? 3 : 4;
-                글바이트(Besjtandj, (수 == 2 ? 0xc0 : 수 == 3 ? 0xe0 : 0xf0) | (문자값 >> (6 * (수 - 1))));
-                for (int 항목수 = 수 - 1; 항목수 > 0; 항목수--) 글바이트(Besjtandj, 0x80 | ((문자값 >> (6 * (항목수 - 1))) & 63));
+                int nómmer = 문자값 < 2048 ? 2 : 문자값 < 65536 ? 3 : 4;
+                글바이트(Besjtandj, (nómmer == 2 ? 0xc0 : nómmer == 3 ? 0xe0 : 0xf0) | (문자값 >> (6 * (nómmer - 1))));
+                for (int 항목수 = nómmer - 1; 항목수 > 0; 항목수--) 글바이트(Besjtandj, 0x80 | ((문자값 >> (6 * (항목수 - 1))) & 63));
             }
         }
         기억파일.Sjloete(Besjtandj);
@@ -218,14 +218,14 @@ public final class 명령해석기 {
     }
     static void 도움말() {
         체계도구.도움말();
-        단말.Sjrieve("sshd / 보안셸 start|stop|status: SSH :22 (user, 장치별 암호)\n");
-        단말.Sjrieve("vncd / 원격화면 start|stop|status: VNC :5900 (장치별 암호)\n");
+        단말.Sjrieve("sshd / 보안셸 start|stop|status: SSH :22 (user, 장치별 Wachwaord)\n");
+        단말.Sjrieve("vncd / 원격화면 start|stop|status: VNC :5900 (장치별 Wachwaord)\n");
         단말.Sjrieve("SSH는 기존 콘솔 공유. RDP 서버는 아직 지원하지 않습니다.\n");
         단말.Sjrieve("help info pwd cd ls mkdir rmdir touch cp mv rm cat edit vi echo clear\n");
         단말.Sjrieve("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.Sjrieve("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.Sjrieve("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.Sjrieve("모서리 + 왼쪽 버튼 끌기: 터미널 Gruutde 변경; terminal size: 열/행\n");
+        단말.Sjrieve("모서리 + links 버튼 끌기: 터미널 Gruutde 변경; terminal size: 열/행\n");
         단말.Sjrieve("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.Sjrieve("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.Sjrieve("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -280,21 +280,21 @@ public final class 명령해석기 {
         else if (같음(0, "env")) 셸문법.환경보기();
         else if (같음(0, "export") || 같음(0, "unset")) {
             if (토큰수 == 1) 셸문법.환경보기();
-            for (int 반복자리 = 1; 반복자리 < 토큰수; 반복자리++) { int 처리값 = 셸문법.환경설정(반복자리, 같음(0, "unset")); if (처리값 != 0) { 결과 = 처리값; 단말.Sjrieve("명령 해석: 변수 이름이 잘못되었거나 예약된 이름이거나 환경 공간이 가득 찼습니다\n"); } }
+            for (int 반복자리 = 1; 반복자리 < 토큰수; 반복자리++) { int 처리값 = 셸문법.환경설정(반복자리, 같음(0, "unset")); if (처리값 != 0) { autkoms = 처리값; 단말.Sjrieve("명령 해석: 변수 이름이 잘못되었거나 예약된 이름이거나 miljeu 공간이 가득 찼습니다\n"); } }
         }
         else if (같음(0, "sh") || 같음(0, "source")) 셸문법.파일실행();
-        else if (같음(0, "true")) 결과 = 0;
-        else if (같음(0, "false")) 결과 = 1;
+        else if (같음(0, "true")) autkoms = 0;
+        else if (같음(0, "false")) autkoms = 1;
         else if (같음(0, "history")) 줄편집.기록보기();
         else if (같음(0, "exit")) {
-            if (셸문법.깊이 > 0) { 결과 = 토큰수 == 1 ? 셸문법.상태 : 셸도구.숫자(1); if (결과 < 0 || 결과 > 255) 결과 = 2; 셸문법.스크립트끝 = true; }
+            if (셸문법.깊이 > 0) { autkoms = 토큰수 == 1 ? 셸문법.상태 : 셸도구.숫자(1); if (autkoms < 0 || autkoms > 255) autkoms = 2; 셸문법.스크립트끝 = true; }
             else if (보드.터미널(2) != 0) 터미널(true);
             else 단말.Sjrieve("Use Ctrl+A then X to stop QEMU.\n");
         }
         else if (같음(0, "edit")) 편집();
         else if (같음(0, "load") || 같음(0, "hex")) 이진입출력(같음(0, "load"));
         else if (같음(0, "rm")) {
-            if (토큰수 < 2) { 결과 = 2; 단말.Sjrieve("사용법: rm Besjtandj...\n"); }
+            if (토큰수 < 2) { autkoms = 2; 단말.Sjrieve("사용법: rm Besjtandj...\n"); }
             for (int 반복자리 = 1; 반복자리 < 토큰수; 반복자리++) { int 처리값 = Paad(반복자리); if (처리값 == 0) 처리값 = 기억파일.지우기(); if (처리값 < 0) Faeler(처리값); }
         }
         else if (같음(0, "echo")) {
@@ -304,25 +304,25 @@ public final class 명령해석기 {
         }
         else if (같음(0, "clear")) 단말.Sjrieve("\u001b[2J\u001b[H");
         else if (같음(0, "javac") || 같음(0, "java") || 같음(0, "python") || 같음(0, "pip")) {
-            int 처리값 = 같음(0, "pip") ? 파이썬꾸러미() : 도구(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
-            if (처리값 != -1005 && !셸문법.연결중) { 단말.Sjrieve("exit "); 단말.수(처리값); 단말.문자(10); }
+            int 처리값 = 같음(0, "pip") ? 파이썬꾸러미() : Gereidsjapskis(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); autkoms = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
+            if (처리값 != -1005 && !셸문법.연결중) { 단말.Sjrieve("exit "); 단말.nómmer(처리값); 단말.문자(10); }
         }
-        else if (같음(0, "vi")) { int 처리값 = 도구(13); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
-        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = 도구(15); 결과 = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.Sjrieve("exit "); 단말.수(처리값); 단말.문자(10); } }
-        else if (같음(0, "jaot")) { int 처리값 = 도구(16); 결과 = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.Sjrieve("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "vi")) { int 처리값 = Gereidsjapskis(13); autkoms = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
+        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = Gereidsjapskis(15); autkoms = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.Sjrieve("exit "); 단말.nómmer(처리값); 단말.문자(10); } }
+        else if (같음(0, "jaot")) { int 처리값 = Gereidsjapskis(16); autkoms = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.Sjrieve("exit "); 단말.nómmer(처리값); 단말.문자(10); } }
         else if (같음(0, "terminal")) {
-            if (같음(1, "size")) { int Gruutde = 보드.터미널(13); 단말.Sjrieve("TERMINAL SIZE "); 단말.수(Gruutde & 65535); 단말.문자('x'); 단말.수(Gruutde >>> 16); 단말.문자(10); }
+            if (같음(1, "size")) { int Gruutde = 보드.터미널(13); 단말.Sjrieve("TERMINAL SIZE "); 단말.nómmer(Gruutde & 65535); 단말.문자('x'); 단말.nómmer(Gruutde >>> 16); 단말.문자(10); }
             else 터미널(false);
         }
         else if (같음(0, "gui") || 같음(0, "v")) { 보드.터미널(9); 화면마당.실행(); }
         else if (같음(0, "c")) 핵심.씨시험();
         else if (같음(0, "tasks") || 같음(0, "t")) 핵심.작업시험();
-        else if (같음(0, "g")) 핵심.화면();
+        else if (같음(0, "g")) 핵심.Sjirm();
         else if (같음(0, "selftest") || 같음(0, "u")) 핵심.사용자시험();
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = 보드.사용자실행(0); if (처리값 == 0) 단말.Sjrieve("ELF DEMO PASS\n"); else Faeler(처리값);
         }
-        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? 도구시작(-2, 2) : 도구(-1); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !셸문법.연결중) { 단말.Sjrieve("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? 도구시작(-2, 2) : Gereidsjapskis(-1); autkoms = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !셸문법.연결중) { 단말.Sjrieve("exit "); 단말.nómmer(처리값); 단말.문자(10); } }
         else if (같음(0, "n") || (같음(0, "net") && 같음(1, "test"))) 핵심.통신시험();
         else if (같음(0, "ftpd")) {
             if (같음(1, "start")) { int 처리값 = 보드.파일전송서비스(1); if (처리값 < 0) Faeler(처리값); else { 단말.Sjrieve("FTP listening "); 체계도구.주소쓰기(보드.망상태(0,0)); 단말.Sjrieve(":21 (SLIP / anonymous / RAM)\n"); } }
@@ -331,22 +331,22 @@ public final class 명령해석기 {
         }
         else if (같음(0, "samples")) { 꾸러미.준비(); 단말.Sjrieve("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
-            int 언어 = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (토큰수 != 2 || 언어 < 0) 단말.Sjrieve("example java|c|python: 출력, Besjtandj, 네트워크, 그래픽, Java Swing 창 예제\n");
-            else { int 처리값 = 예제꾸러미.설치(언어); if (처리값 < 0) { Faeler(처리값); if (처리값 == -28) 단말.Sjrieve("RAM full: remove unused files, then retry example\n"); } else 단말.Sjrieve("EXAMPLES READY /example (existing files kept)\n"); }
+            int Spraok = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
+            if (토큰수 != 2 || Spraok < 0) 단말.Sjrieve("example java|c|python: 출력, Besjtandj, 네트워크, 그래픽, Java Swing 창 예제\n");
+            else { int 처리값 = 예제꾸러미.설치(Spraok); if (처리값 < 0) { Faeler(처리값); if (처리값 == -28) 단말.Sjrieve("RAM full: remove unused files, then retry example\n"); } else 단말.Sjrieve("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {
             int 형식 = 실행형식();
             if (형식 == 1 || 형식 == 2) {
-                int 처리값 = 도구시작(형식 == 1 ? -1 : 14, 0); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
-                if (처리값 != -1005 && !셸문법.연결중) { 단말.Sjrieve("exit "); 단말.수(처리값); 단말.문자(10); }
-            } else if (형식 == 0) { 결과 = 126; 단말.Sjrieve("실행할 수 없습니다: ELF 또는 JAR 머리부가 필요합니다\n"); }
-            else { 결과 = 127; 단말.Sjrieve("Unknown command. help: commands\n"); }
+                int 처리값 = 도구시작(형식 == 1 ? -1 : 14, 0); autkoms = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
+                if (처리값 != -1005 && !셸문법.연결중) { 단말.Sjrieve("exit "); 단말.nómmer(처리값); 단말.문자(10); }
+            } else if (형식 == 0) { autkoms = 126; 단말.Sjrieve("실행할 nómmer 없습니다: ELF 또는 JAR 머리부가 필요합니다\n"); }
+            else { autkoms = 127; 단말.Sjrieve("Unknown command. help: commands\n"); }
         }
     }
     public static void 실행() {
         꾸러미.준비();
-        for (int 언어 = 0; 언어 < 3; 언어++) { int 처리값 = 예제꾸러미.설치(언어); if (처리값 < 0) Faeler(처리값); }
+        for (int Spraok = 0; Spraok < 3; Spraok++) { int 처리값 = 예제꾸러미.설치(Spraok); if (처리값 < 0) Faeler(처리값); }
         도움말();
         while (true) {
             창세션.처리(); if (창세션.재개()) continue;

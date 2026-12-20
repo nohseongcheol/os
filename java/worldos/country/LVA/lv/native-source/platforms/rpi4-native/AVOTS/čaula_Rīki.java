@@ -46,7 +46,7 @@ public final class čaula_Rīki {
         int 처리값 = 명령해석기.CEĻŠ(1); if (처리값 >= 0) 처리값 = atmiņa_Faili.normalizēt_VALUE();
         if (처리값 < 0) { 명령해석기.Kļūda(처리값); return; }
         int 원본번호 = atmiņa_Faili.FIND_ievade(); if (원본번호 < 0) { 명령해석기.Kļūda(-2); return; }
-        int ievade_COUNT = atmiņa_Faili.길이[원본번호]; for (int Loop_INDEX = 0; Loop_INDEX < ievade_COUNT; Loop_INDEX++) dati[Loop_INDEX] = atmiņa_Faili.자료읽기(원본번호, Loop_INDEX);
+        int ievade_COUNT = atmiņa_Faili.garums[원본번호]; for (int Loop_INDEX = 0; Loop_INDEX < ievade_COUNT; Loop_INDEX++) dati[Loop_INDEX] = atmiņa_Faili.자료읽기(원본번호, Loop_INDEX);
         처리값 = 명령해석기.CEĻŠ(2); if (처리값 >= 0) 처리값 = atmiņa_Faili.normalizēt_VALUE();
         if (처리값 < 0) { 명령해석기.Kļūda(처리값); return; }
         if (atmiņa_Faili.FIND_ievade() == 원본번호) { if (!이동여부) 명령해석기.Kļūda(-22); return; }
@@ -57,7 +57,7 @@ public final class čaula_Rīki {
     }
     static int cipars_VALUE(int arg_INDEX) {
         if (arg_INDEX >= 명령해석기.daļiņa_COUNT) return -1;
-        int ievade_COUNT = 0; for (int Loop_INDEX = 0; Loop_INDEX < 명령해석기.길이[arg_INDEX]; Loop_INDEX++) { int koda_punkts = 명령해석기.daļiņa_VALUE[명령해석기.시작점[arg_INDEX] + Loop_INDEX]; if (koda_punkts < '0' || koda_punkts > '9' || ievade_COUNT > 10000) return -1; ievade_COUNT = ievade_COUNT * 10 + koda_punkts - '0'; } return ievade_COUNT;
+        int ievade_COUNT = 0; for (int Loop_INDEX = 0; Loop_INDEX < 명령해석기.garums[arg_INDEX]; Loop_INDEX++) { int koda_punkts = 명령해석기.daļiņa_VALUE[명령해석기.시작점[arg_INDEX] + Loop_INDEX]; if (koda_punkts < '0' || koda_punkts > '9' || ievade_COUNT > 10000) return -1; ievade_COUNT = ievade_COUNT * 10 + koda_punkts - '0'; } return ievade_COUNT;
     }
     static void 세기() {
         int arg_INDEX = 1, 선택번호 = 0;
@@ -78,8 +78,8 @@ public final class čaula_Rīki {
             byte_dati = Lasīt();
             if (byte_dati == 10 || byte_dati == 256 || byte_dati < 0) {
                 boolean 찾은여부 = false;
-                for (int Loop_INDEX = 0; Loop_INDEX <= ievade_COUNT - 명령해석기.길이[1]; Loop_INDEX++) {
-                    boolean 같은여부 = true; for (int iekšējais_amats = 0; iekšējais_amats < 명령해석기.길이[1]; iekšējais_amats++) if (dati[Loop_INDEX + iekšējais_amats] != 명령해석기.daļiņa_VALUE[명령해석기.시작점[1] + iekšējais_amats]) 같은여부 = false;
+                for (int Loop_INDEX = 0; Loop_INDEX <= ievade_COUNT - 명령해석기.garums[1]; Loop_INDEX++) {
+                    boolean 같은여부 = true; for (int iekšējais_amats = 0; iekšējais_amats < 명령해석기.garums[1]; iekšējais_amats++) if (dati[Loop_INDEX + iekšējais_amats] != 명령해석기.daļiņa_VALUE[명령해석기.시작점[1] + iekšējais_amats]) 같은여부 = false;
                     if (같은여부) 찾은여부 = true;
                 }
                 if (찾은여부 && (ievade_COUNT > 0 || byte_dati == 10)) { for (int Loop_INDEX = 0; Loop_INDEX < ievade_COUNT; Loop_INDEX++) Panelis.직렬쓰기(dati[Loop_INDEX]); 단말.문자(10); 일치수++; }

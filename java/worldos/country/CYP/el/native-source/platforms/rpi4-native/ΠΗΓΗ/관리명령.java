@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (Ευρετήριο==10) return "τερματισμός";
         return "βοήθεια";
     }
-    static String 설명(int Ευρετήριο) {
+    static String Περιγραφή(int Ευρετήριο) {
         if (Ευρετήριο==0) return "IPv4 settings: address, netmask, gateway";
         if (Ευρετήριο==1) return "IPv4 interface and route tools";
         if (Ευρετήριο==2) return "ICMP echo and round-trip time";

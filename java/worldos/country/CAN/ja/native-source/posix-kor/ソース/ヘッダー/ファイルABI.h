@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define ファイル開放 open
-#define ファイル作成 creat
-#define ファイルデータ読取 read
-#define ファイルデータ書込 write
-#define ファイル閉鎖 close
-#define ファイル位置移動 lseek
-#define 複製ファイル記述子 dup
-#define 複製ファイル記述子位置 dup2
-#define ファイル入口名前除去 unlink
-#define ファイル長さ設定 ftruncate
-#define 確定ファイル記憶装置 fsync
-#define ファイル状態読取 fstat
-#define 制御ファイル記述子 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int ファイル開放(const char *ファイル入口名前, int 設定値開放, ...);
+int ファイル作成(const char *ファイル入口名前, mode_t 許可許可権);
+ssize_t ファイルデータ読取(int ファイル記述子, void *データ, size_t バイト個数);
+ssize_t ファイルデータ書込(int ファイル記述子, const void *データ, size_t バイト個数);
+int ファイル閉鎖(int ファイル記述子);
+off_t ファイル位置移動(int ファイル記述子, off_t 変位量値, int 計画根);
+int 複製ファイル記述子(int ファイル記述子);
+int 複製ファイル記述子位置(int ファイル記述子, int 新規記述子);
+int ファイル入口名前除去(const char *ファイル入口名前);
+int ファイル長さ設定(int ファイル記述子, off_t バイト個数);
+int 確定ファイル記憶装置(int ファイル記述子);
+int ファイル状態読取(int ファイル記述子, struct stat *状況値);
+int 制御ファイル記述子(int ファイル記述子, int 命令, ...);
+#ifdef __cplusplus
+}
+#endif
 #define 専用値読取 O_RDONLY
 #define 専用値書込 O_WRONLY
 #define 読取書込 O_RDWR

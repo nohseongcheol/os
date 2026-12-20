@@ -16,8 +16,8 @@ def Ажиллуулах():
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('--sdk', type=Path, default=기준.parent / 'rpi4/build/rootfs')
     인수 = 해석기.parse_args()
-    출력 = 기준 / 'build/verification/cosl-relink'
-    출력.mkdir(parents=True, exist_ok=True)
+    Хариу = 기준 / 'build/verification/cosl-relink'
+    Хариу.mkdir(parents=True, exist_ok=True)
     тайлан_утга_ddf2aaf3 = {'passed': False, 'physical_board_tested': False, 'checks': [],
           'kernel_sha256': hashlib.sha256((기준 / 'build/kernel8.img').read_bytes()).hexdigest()}
     try:
@@ -30,7 +30,7 @@ def Ажиллуулах():
                 бүлэг_утга.extractall(str(ЗАМ))
             ЭХ = ЗАМ / 'jkoros-native-relink'
             def 재연결(Нэр, 인수들):
-                with (출력 / Нэр).open('wb') as бичих_мөр_6e8b375a:
+                with (Хариу / Нэр).open('wb') as бичих_мөр_6e8b375a:
                     subprocess.run(['python3', 'relink.py'] + 인수들, cwd=str(ЭХ),
                                    stdout=бичих_мөр_6e8b375a, stderr=subprocess.STDOUT, check=True, timeout=180)
             재연결('original.log', ['--verify'])
@@ -38,9 +38,9 @@ def Ажиллуулах():
             # Only the extracted test copy is modified. The actual vendored source stays unchanged.
             번역기 = ЭХ / 'vendor/tinycc/libtcc.c'
             үндсэн_бичвэр = 번역기.read_text()
-            위치 = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
-            assert үндсэн_бичвэр.count(위치) == 1
-            번역기.write_text(үндсэн_бичвэр.replace(위치, 위치 + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
+            Байрлал = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
+            assert үндсэн_бичвэр.count(Байрлал) == 1
+            번역기.write_text(үндсэн_бичвэр.replace(Байрлал, Байрлал + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
             재연결('modified-tinycc.log', ['--tinycc', '--sdk', str(인수.sdk.resolve()),
                                          '--libassh-archive', 'build/relinked/libassh.a'])
             зураг_утга = ЭХ / 'build/relinked/kernel8.img'
@@ -76,10 +76,10 @@ def Ажиллуулах():
                 for 자리 in range(0, len(시험), 64):
                     илгээх(시험[자리:자리+64].hex(), b'hex> ')
                 assert b'LOADED' in илгээх('.')
-                결과 = илгээх('cc /relink.c -o /relink')
-                assert b'Compiled native ARM64 ELF' in 결과, 결과
-                결과 = илгээх('run /relink')
-                assert b'LGPL_RELINKED_TINYCC_2026' in 결과 and b'exit 0' in 결과, 결과
+                дүн = илгээх('cc /relink.c -o /relink')
+                assert b'Compiled native ARM64 ELF' in дүн, дүн
+                дүн = илгээх('run /relink')
+                assert b'LGPL_RELINKED_TINYCC_2026' in дүн and b'exit 0' in дүн, дүн
                 тайлан_утга_ddf2aaf3['checks'].append('Booted modified kernel; guest cc compiled source requiring new macro; resulting ELF executed')
             finally:
                 сонгосон_хэсэг_утга.close()
@@ -90,11 +90,11 @@ def Ажиллуулах():
                     except subprocess.TimeoutExpired:
                         үйл_явц_утга.kill()
                         үйл_явц_утга.wait()
-                (출력 / 'guest.log').write_bytes(бичих_мөр_6e8b375a)
+                (Хариу / 'guest.log').write_bytes(бичих_мөр_6e8b375a)
         тайлан_утга_ddf2aaf3['passed'] = True
         print(json.dumps(тайлан_утга_ddf2aaf3, ensure_ascii=False, indent=2))
     finally:
-        (출력 / 'report.json').write_text(json.dumps(тайлан_утга_ddf2aaf3, ensure_ascii=False, indent=2) + '\n')
+        (Хариу / 'report.json').write_text(json.dumps(тайлан_утга_ddf2aaf3, ensure_ascii=False, indent=2) + '\n')
 
 
 if __name__ == '__main__':

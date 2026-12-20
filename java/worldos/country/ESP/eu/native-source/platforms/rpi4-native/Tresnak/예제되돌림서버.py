@@ -20,7 +20,7 @@ class atzeko_planoko_eguneratze_Zerbitzariak:
                 수신됨.append(('tcp',bytes(datuak)));자신.request.sendall(datuak)
         class 전문요청처리(socketserver.BaseRequestHandler):
             def handle(자신):
-                datuak,소켓=자신.request;수신됨.append(('udp',datuak));소켓.sendto(datuak,자신.client_address)
+                datuak,Socket_a=자신.request;수신됨.append(('udp',datuak));Socket_a.sendto(datuak,자신.client_address)
         자신.konexio_kontrol=socketserver.ThreadingTCPServer(('127.0.0.1',TCP_ataka),helduleku_konexio_eskaera)
         try:자신.전문제어=socketserver.ThreadingUDPServer(('127.0.0.1',UDP_ataka),전문요청처리)
         except Exception:자신.konexio_kontrol.server_close();raise

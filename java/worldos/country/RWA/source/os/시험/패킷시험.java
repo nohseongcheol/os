@@ -6,11 +6,11 @@ public final class 패킷시험 {
     static int 횟수 = 0;
     static void gusuzuma(boolean agaciro) { if (!agaciro) throw new AssertionError("case " + 횟수); 횟수++; }
     static int 검사합(int[] agaciro, int ihuriro, int uburebure_agaciro, int 초기) {
-        int 합 = 초기;
-        for (int umugerekashakiro = 0; umugerekashakiro < uburebure_agaciro; umugerekashakiro++) 합 += agaciro[ihuriro + umugerekashakiro] << ((umugerekashakiro & 1) == 0 ? 8 : 0);
-        합 = (합 & 65535) + (합 >>> 16);
-        합 = (합 & 65535) + (합 >>> 16);
-        return ~합 & 65535;
+        int Igiteranyo = 초기;
+        for (int umugerekashakiro = 0; umugerekashakiro < uburebure_agaciro; umugerekashakiro++) Igiteranyo += agaciro[ihuriro + umugerekashakiro] << ((umugerekashakiro & 1) == 0 ? 8 : 0);
+        Igiteranyo = (Igiteranyo & 65535) + (Igiteranyo >>> 16);
+        Igiteranyo = (Igiteranyo & 65535) + (Igiteranyo >>> 16);
+        return ~Igiteranyo & 65535;
     }
     static void Gutegura(int uburebure_agaciro) {
         Urusobemiyoboro_Ikirundo.과정정리();
@@ -31,8 +31,8 @@ public final class 패킷시험 {
         Urusobemiyoboro_Ikirundo.넣기16(ikadiri_umugerekashakiro, 24, 0); Urusobemiyoboro_Ikirundo.넣기16(ikadiri_umugerekashakiro, 40, 0);
         Urusobemiyoboro_Ikirundo.넣기16(ikadiri_umugerekashakiro, 24, 검사합(ikadiri_umugerekashakiro, 14, 20, 0));
         int 초기 = Urusobemiyoboro_Ikirundo.가상머리합(Urusobemiyoboro_Ikirundo.umubare_wuzuye_32(ikadiri_umugerekashakiro, 26), Urusobemiyoboro_Ikirundo.내주소, uburebure_agaciro + 8);
-        int 합 = 검사합(ikadiri_umugerekashakiro, 34, uburebure_agaciro + 8, 초기);
-        Urusobemiyoboro_Ikirundo.넣기16(ikadiri_umugerekashakiro, 40, 합 == 0 ? 65535 : 합);
+        int Igiteranyo = 검사합(ikadiri_umugerekashakiro, 34, uburebure_agaciro + 8, 초기);
+        Urusobemiyoboro_Ikirundo.넣기16(ikadiri_umugerekashakiro, 40, Igiteranyo == 0 ? 65535 : Igiteranyo);
     }
     static void 거부(int uburebure_agaciro) { Urusobemiyoboro_Ikirundo.Inzira_ikadiri(uburebure_agaciro); gusuzuma(Urusobemiyoboro_Ikirundo.받은길이[0] == -1); }
     public static void main(String[] 인수) {
@@ -56,9 +56,9 @@ public final class 패킷시험 {
         Gutegura(2); Urusobemiyoboro_Ikirundo.입력틀[0] ^= 1; 거부(44);
         Gutegura(2); Urusobemiyoboro_Ikirundo.입력틀[23] = 6; 검사합넣기(2); 거부(44);
         Gutegura(2); Urusobemiyoboro_Ikirundo.넣기16(Urusobemiyoboro_Ikirundo.입력틀, 40, 0); Urusobemiyoboro_Ikirundo.Inzira_ikadiri(44); gusuzuma(Urusobemiyoboro_Ikirundo.받은길이[0] == 2);
-        int[] 결과 = new int[4];
-        gusuzuma(Urusobemiyoboro_Ikirundo.받기(3, 결과, 1, 0) == -90);
-        gusuzuma(Urusobemiyoboro_Ikirundo.받기(3, 결과, 4, 0) == -11);
+        int[] Igisubizo = new int[4];
+        gusuzuma(Urusobemiyoboro_Ikirundo.받기(3, Igisubizo, 1, 0) == -90);
+        gusuzuma(Urusobemiyoboro_Ikirundo.받기(3, Igisubizo, 4, 0) == -11);
         Gutegura(2); Urusobemiyoboro_Ikirundo.Inzira_ikadiri(44); int kureka_agaciro = Urusobemiyoboro_Ikirundo.폐기수;
         Urusobemiyoboro_Ikirundo.Inzira_ikadiri(44); gusuzuma(Urusobemiyoboro_Ikirundo.폐기수 == kureka_agaciro + 1);
         Urusobemiyoboro_Ikirundo.과정정리(); gusuzuma(Urusobemiyoboro_Ikirundo.Gufungura(5000) == 3);

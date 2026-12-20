@@ -6,11 +6,11 @@ import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
 
-/** engos FAT 읽기 계층과 같은 읽기 전용 파일 저장소의 관리 모델이다. */
+/** engos FAT 읽기 계층과 같은 읽기 전용 archìviu 저장소의 관리 모델이다. */
 public final class 파일체계 {
     static final class 열린파일 {
         final byte[] 자료;
-        int 위치;
+        int logu;
         int 참조수 = 1;
 
         열린파일(byte[] 자료) {
@@ -36,7 +36,7 @@ public final class 파일체계 {
         return 파일들.containsKey(정규이름(Nùmene));
     }
 
-    public 파일정보 정보(String Nùmene) {
+    public 파일정보 informatzione(String Nùmene) {
         byte[] 자료 = 파일들.get(정규이름(Nùmene));
         if (자료 == null) {
             return null;
@@ -46,9 +46,9 @@ public final class 파일체계 {
 
     private String 정규이름(String Nùmene) {
         if (Nùmene == null) {
-            throw new NullPointerException("파일 이름이 없습니다.");
+            throw new NullPointerException("archìviu 이름이 없습니다.");
         }
-        String 결과 = Nùmene.startsWith("/") ? Nùmene.substring(1) : Nùmene;
-        return 결과.toUpperCase(Locale.ROOT);
+        String efetu = Nùmene.startsWith("/") ? Nùmene.substring(1) : Nùmene;
+        return efetu.toUpperCase(Locale.ROOT);
     }
 }

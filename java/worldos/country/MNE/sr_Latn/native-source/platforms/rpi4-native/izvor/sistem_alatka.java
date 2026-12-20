@@ -74,9 +74,9 @@ public final class sistem_alatka {
         }
         단말.쓰기("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
-    static boolean stanje_čekanja(int 밀리초) {
-        int koristiti=Tabla.밀리초();
-        while(Tabla.밀리초()-koristiti<밀리초) {
+    static boolean stanje_čekanja(int milisekunda) {
+        int koristiti=Tabla.milisekunda();
+        while(Tabla.milisekunda()-koristiti<milisekunda) {
             if(셸입출력.대화가능()!=0){int znak_VALUE=Tabla.직렬읽기();if(znak_VALUE==3 || znak_VALUE=='q' || znak_VALUE=='Q' || znak_VALUE==27 || znak_VALUE==-4096)return false;}
             Tabla.YIELD_CPU();
         }
@@ -87,7 +87,7 @@ public final class sistem_alatka {
         for(int indeks_pozicije=1;indeks_pozicije<stavka_COUNT();indeks_pozicije++) {
             if(같음(indeks_pozicije,"-c")){횟수=cifra_VALUE(++indeks_pozicije,100);if(횟수<1){otkazivanje_VALUE("ping: -c 1..100");return;}}
             else if(같음(indeks_pozicije,"-W")){제한=cifra_VALUE(++indeks_pozicije,10);if(제한<1){otkazivanje_VALUE("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(cilj<0)cilj=indeks_pozicije;else{otkazivanje_VALUE("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(cilj<0)cilj=indeks_pozicije;else{otkazivanje_VALUE("사용법: ping [-c 횟수] [-W sekunda] IPv4");return;}
         }
         if(cilj<0 || !주소읽기(cilj)){otkazivanje_VALUE("ping: an IPv4 address is required (DNS is not configured)");return;}
         int adresa=adresa_VALUE, 보낸수=0, RECEIVED_COUNT=0, 누적=0, 최솟값=100000, 최댓값=0;
@@ -96,8 +96,8 @@ public final class sistem_alatka {
         for(int poručiti_VALUE=1;poručiti_VALUE<=횟수 && 계속;poručiti_VALUE++) {
             int 처리값=Tabla.poslati_odgovor(adresa,poručiti_VALUE);
             if(처리값<0){greška(처리값);break;}보낸수++;
-            int koristiti=Tabla.밀리초();
-            while(Tabla.응답읽기(0)==-11 && Tabla.밀리초()-koristiti<제한)if(!stanje_čekanja(1)){계속=false;break;}
+            int koristiti=Tabla.milisekunda();
+            while(Tabla.응답읽기(0)==-11 && Tabla.milisekunda()-koristiti<제한)if(!stanje_čekanja(1)){계속=false;break;}
             if(!계속)break;
             if(Tabla.응답읽기(0)==0){
                 int TIME_VALUE=Tabla.응답읽기(1);RECEIVED_COUNT++;누적+=TIME_VALUE;if(TIME_VALUE<최솟값)최솟값=TIME_VALUE;if(TIME_VALUE>최댓값)최댓값=TIME_VALUE;
@@ -109,7 +109,7 @@ public final class sistem_alatka {
         if(RECEIVED_COUNT>0){단말.쓰기("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/RECEIVED_COUNT);단말.문자('/');단말.수(최댓값);단말.쓰기(" ms\n");}
         명령해석기.KR=계속?(RECEIVED_COUNT==0?1:0):130;
     }
-    static void emisija_Aktivnost() { 단말.쓰기("up ");단말.수(Tabla.밀리초()/1000);단말.쓰기(" seconds\n"); }
+    static void emisija_Aktivnost() { 단말.쓰기("up ");단말.수(Tabla.milisekunda()/1000);단말.쓰기(" seconds\n"); }
     static void emisija_Memorija() {
         수항목("ARM RAM KiB (firmware): ",Tabla.upit_sistem(0,0));
         수항목("Kernel image+BSS+stack KiB: ",Tabla.upit_sistem(1,0));
@@ -123,7 +123,7 @@ public final class sistem_alatka {
     }
     static void emisija_Tasks() {
         단말.쓰기("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.쓰기("1 - RUN - - ");단말.수(Tabla.밀리초());단말.쓰기(" kernel/shell\n");
+        단말.쓰기("1 - RUN - - ");단말.수(Tabla.milisekunda());단말.쓰기(" kernel/shell\n");
         for(int INDEX=1;INDEX<3;INDEX++)if(Tabla.obaveza_Status(INDEX)>0){단말.수(INDEX+1);단말.쓰기(" - READY 64 - - kernel-task\n");}
         for(int INDEX=0;INDEX<4;INDEX++){
             int Status_VALUE=Tabla.upit_sistem(20,INDEX);if(Status_VALUE==0)continue;
@@ -153,7 +153,7 @@ public final class sistem_alatka {
     }
     static void emisija_pomoć_na_mreži() {
         단말.쓰기("--- Network / system commands ---\n");
-        for(int INDEX=0;INDEX<12;INDEX++){단말.쓰기(표준말(INDEX));단말.쓰기(" / ");단말.쓰기(관리명령.Word_SMS(INDEX));단말.쓰기(" : ");단말.쓰기(관리명령.설명(INDEX));단말.문자(10);}
+        for(int INDEX=0;INDEX<12;INDEX++){단말.쓰기(표준말(INDEX));단말.쓰기(" / ");단말.쓰기(관리명령.Word_SMS(INDEX));단말.쓰기(" : ");단말.쓰기(관리명령.Opis(INDEX));단말.문자(10);}
         단말.쓰기("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.쓰기("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.쓰기("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

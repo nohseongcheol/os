@@ -110,14 +110,14 @@ def koristiti():
             ljuska('javac -version', ['subset compiler; not OpenJDK', 'exit 0'])
             ljuska('java -version', ['not OpenJDK', 'exit 0'])
             ljuska('javac Hello.java', ['Compiled: Hello.class', 'exit 0'])
-            ljuska('java Hello "한글 인수 😀"', ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 인수 😀', 'exit 0'])
+            ljuska('java Hello "한글 Argumenti 😀"', ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 Argumenti 😀', 'exit 0'])
             ljuska('python --version', ['MicroPython 1.24.1', 'exit 0'])
             ljuska('python hello.py', ['squares: [0, 1, 4, 9, 16, 25]', '한글 Datoteka', 'exit 0'])
             ljuska('cat python.txt', ['한글 Datoteka'])
             # The guest-produced .class must also pass the independent OpenJDK verifier.
             자바클래스 = 출력결과 / 'Hello.class'; 자바클래스.write_bytes(preuzmi('Hello.class'))
-            예상결과 = subprocess.check_output(['java', '-Xverify:all', '-cp', str(출력결과), 'Hello', '한글 인수 😀']).decode('utf-8')
-            assert 예상결과.splitlines() == ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 인수 😀'], 예상결과
+            예상결과 = subprocess.check_output(['java', '-Xverify:all', '-cp', str(출력결과), 'Hello', '한글 Argumenti 😀']).decode('utf-8')
+            assert 예상결과.splitlines() == ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 Argumenti 😀'], 예상결과
             Uredi_VALUE('인사.java', 'public class 인사 { public static void main(String[] args) { int VALUE = 7; System.out.println("한글=" + VALUE); } }')
             ljuska('javac 인사.java', ['Compiled: 인사.class', 'exit 0'])
             ljuska('java 인사', ['한글=7', 'exit 0'])
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             ljuska('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             crtež_putanja = 출력결과 / 'java-framebuffer'; crtež_putanja.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(radnja_koren / 'dist/jkoros-native-korean.jar'), '-d', str(crtež_putanja), str(radnja_koren / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(radnja_koren / 'dist/jkoros-native-korean.jar'), '-d', str(crtež_putanja), str(radnja_koren / '시험/Java/화면시험.java')])
             Otprema_Datoteke('화면시험.class', (crtež_putanja / '화면시험.class').read_bytes())
-            ljuska('java 화면시험', ['화면 klip odbaciti_VALUE_e3ecc00b', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            ljuska('java 화면시험', ['Ekran klip odbaciti_VALUE_e3ecc00b', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             ljuska('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as klijent:
                 klijent.settimeout(10)

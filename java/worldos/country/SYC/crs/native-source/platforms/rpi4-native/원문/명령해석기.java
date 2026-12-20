@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.쓰기("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.쓰기("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.쓰기("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.쓰기("모서리 + 왼쪽 버튼 끌기: 터미널 크기 변경; terminal size: 열/행\n");
+        단말.쓰기("모서리 + gos 버튼 끌기: 터미널 크기 변경; terminal size: 열/행\n");
         단말.쓰기("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.쓰기("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.쓰기("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");

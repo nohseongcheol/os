@@ -1,4 +1,4 @@
-"""اصلي_ڪوائف ELF تعميل_ڪرڻ_حڪم + OpenJDK 결과 대조. 임시 시험 자료만 생성한다."""
+"""اصلي_ڪوائف ELF تعميل_ڪرڻ_حڪم + OpenJDK نتيجو 대조. 임시 시험 자료만 생성한다."""
 from pathlib import Path
 import subprocess
 import sys
@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.ڊائريڪٽري_قدر = Path(self.임시.name)
 
-    def گڏ_ڪريو_ماخذ(self, ماخذ, 추가=None, 성공=True, هدف='linux', 내보냄=None):
+    def گڏ_ڪريو_ماخذ(self, ماخذ, 추가=None, ڪاميابي=True, هدف='linux', 내보냄=None):
         راههه_فهرست = []
         for نالو, مواد_قدر in dict({'시험': ماخذ}, **(추가 or {})).items():
             راههه = self.ڊائريڪٽري_قدر / (نالو + '.java')
@@ -22,14 +22,14 @@ class 네이티브시험(unittest.TestCase):
             راههه_فهرست.append(str(راههه))
         حڪم = [sys.executable, str(컴파일러), '--target', هدف, '--entry', '시험.هلائڻ', '-o', str(self.ڊائريڪٽري_قدر / 'native')]
         if 내보냄 is not None: حڪم += ['--export', 내보냄]
-        결과 = subprocess.run(حڪم + راههه_فهرست,
+        نتيجو = subprocess.run(حڪم + راههه_فهرست,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
-            self.assertEqual(결과.returncode, 0, 결과.stderr.decode('utf-8'))
+        if ڪاميابي:
+            self.assertEqual(نتيجو.returncode, 0, نتيجو.stderr.decode('utf-8'))
         else:
-            self.assertNotEqual(결과.returncode, 0)
-            self.assertIn('گڏ_ڪريو_ماخذ نقص'.encode(), 결과.stderr)
-        return 결과
+            self.assertNotEqual(نتيجو.returncode, 0)
+            self.assertIn('گڏ_ڪريو_ماخذ نقص'.encode(), نتيجو.stderr)
+        return نتيجو
 
     def 실행결과(self):
         return subprocess.run([str(self.ڊائريڪٽري_قدر / 'native')], timeout=5).returncode
@@ -52,14 +52,14 @@ class 네이티브시험(unittest.TestCase):
                     + (가 << 나) + (가 >> 나) + (가 >>> 나);
             }
             public static int هلائڻ() {
-                int 합 = 7;
+                int جوڙ = 7;
                 int قدر = 12345;
                 for (int ابتدائي = -65; ابتدائي <= 65; ابتدائي++) {
                     قدر = قدر * 1664525 + 1013904223;
-                    합 = 합 * 31 + 섞기(قدر, ابتدائي);
-                    합 += (byte)قدر + (short)قدر + (char)قدر;
+                    جوڙ = جوڙ * 31 + 섞기(قدر, ابتدائي);
+                    جوڙ += (byte)قدر + (short)قدر + (char)قدر;
                 }
-                return (합 & 0x7fffffff) % 251;
+                return (جوڙ & 0x7fffffff) % 251;
             }
         }''')
 
@@ -67,11 +67,11 @@ class 네이티브시험(unittest.TestCase):
         self.자바대조('''public class 시험 {
             static int[] قدر = {0, 1, -1, 7, -7, 2147483647, -2147483648};
             public static int هلائڻ() {
-                int 합 = 13;
+                int جوڙ = 13;
                 for (int 가 = 0; 가 < قدر.length; 가++)
                     for (int 나 = 1; 나 < قدر.length; 나++)
-                        합 = 합 * 31 + قدر[가] / قدر[나] + قدر[가] % قدر[나];
-                return (합 & 0x7fffffff) % 251;
+                        جوڙ = جوڙ * 31 + قدر[가] / قدر[나] + قدر[가] % قدر[나];
+                return (جوڙ & 0x7fffffff) % 251;
             }
         }''')
 
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         선언 = '\n'.join('int قدر{} = {};'.format(ابتدائي, ابتدائي) for ابتدائي in range(270))
         덧셈 = '+'.join('قدر{}'.format(ابتدائي) for ابتدائي in range(270))
         self.자바대조('public class 시험 { public static int هلائڻ() {' + 선언 +
-                    'قدر_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'قدر269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,19 +163,19 @@ class 네이티브시험(unittest.TestCase):
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
-                self.گڏ_ڪريو_ماخذ('public class 시험 { ' + 몸체 + ' }', 성공=False)
+                self.گڏ_ڪريو_ماخذ('public class 시험 { ' + 몸체 + ' }', ڪاميابي=False)
 
     def test_실패시기존출력보존(self):
-        출력 = self.ڊائريڪٽري_قدر / 'native'
-        출력.write_bytes(b'original-output')
-        self.گڏ_ڪريو_ماخذ('public class 시험 { public static int هلائڻ() { return missing; } }', 성공=False)
-        self.assertEqual(출력.read_bytes(), b'original-output')
+        آئوٽ_پٽ = self.ڊائريڪٽري_قدر / 'native'
+        آئوٽ_پٽ.write_bytes(b'original-output')
+        self.گڏ_ڪريو_ماخذ('public class 시험 { public static int هلائڻ() { return missing; } }', ڪاميابي=False)
+        self.assertEqual(آئوٽ_پٽ.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
         self.گڏ_ڪريو_ماخذ('public class 시험 { public static int هلائڻ() { return 37; } }')
         self.assertEqual((self.ڊائريڪٽري_قدر / 'native').read_bytes()[:5], b'\x7fELF\x01')
-        표 = subprocess.check_output(['readelf', '-l', str(self.ڊائريڪٽري_قدر / 'native')])
-        self.assertNotIn(b'INTERP', 표)
+        تختي = subprocess.check_output(['readelf', '-l', str(self.ڊائريڪٽري_قدر / 'native')])
+        self.assertNotIn(b'INTERP', تختي)
         self.assertEqual(self.실행결과(), 37)
 
     def test_사용자ELF와ABI분리(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.ڊائريڪٽري_قدر / 'native')]))
         # صارف ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.گڏ_ڪريو_ماخذ('public class 시험 { public static int هلائڻ() { return آلو_قدر.포트읽기(1); } }',
-                    {'آلو_قدر': 'public class آلو_قدر { public static native int 포트읽기(int قدر); }'}, 성공=False, هدف='user')
+                    {'آلو_قدر': 'public class آلو_قدر { public static native int 포트읽기(int قدر); }'}, ڪاميابي=False, هدف='user')
 
     def test_내보내기검증(self):
         ماخذ = 'public class 시험 { public static int هلائڻ() { return 0; } static int 호출(int قدر) { return قدر; } }'
         self.گڏ_ڪريو_ماخذ(ماخذ, هدف='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.ڊائريڪٽري_قدر / 'native')]))
-        self.گڏ_ڪريو_ماخذ(ماخذ, 성공=False, 내보냄='bad;name=시험.호출')
-        self.گڏ_ڪريو_ماخذ(ماخذ, 성공=False, 내보냄='missing=시험.없음')
+        self.گڏ_ڪريو_ماخذ(ماخذ, ڪاميابي=False, 내보냄='bad;name=시험.호출')
+        self.گڏ_ڪريو_ماخذ(ماخذ, ڪاميابي=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

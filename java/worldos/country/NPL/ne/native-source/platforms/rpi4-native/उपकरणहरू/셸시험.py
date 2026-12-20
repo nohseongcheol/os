@@ -72,11 +72,11 @@ def चलाउनुहोस्():
             शेल('echo recovered | wc -c','10\n')
             शेल("python -c 'import jkoros; print(jkoros.read("+'"/작업/अनुप्रयोग_f5044b9b.txt"'+"))'",'456','exit 0')
             शेल('cd /; javac Hello.java','Compiled:','exit 0')
-            शेल('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in फाइल('/작업/자바.txt')
+            शेल('java Hello > /작업/जावा.txt'); assert '안녕하세요'.encode() in फाइल('/작업/जावा.txt')
             शेल('cd 작업; echo "echo script > 실행결과" > आदेश.sh; echo "false || echo recovered >> 실행결과" >> आदेश.sh; sh आदेश.sh')
             assert फाइल('실행결과')==b'script\nrecovered\n'
             शेल('rm 실행결과; echo "exit 7" > बाहिर_जानुहोस्_अनुप्रयोग.sh; sh बाहिर_जानुहोस्_अनुप्रयोग.sh; echo $?','7\n')
-            शेल('rm बाहिर_जानुहोस्_अनुप्रयोग.sh आदेश.sh अनुप्रयोग_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            शेल('rm बाहिर_जानुहोस्_अनुप्रयोग.sh आदेश.sh अनुप्रयोग_f5044b9b.txt जावा.txt 인사.txt; cd /; rmdir 작업')
             वैधानिकता_रिपोर्ट['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             शेल('echo history-proof','history-proof')
             मापन=पठाउनुहोस्(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert मापन.count('history-proof')>=2, मापन

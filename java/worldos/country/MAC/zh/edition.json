@@ -52,7 +52,7 @@
     "port": "端口号",
     "position": "位置",
     "process": "进程",
-    "read": "读取",
+    "read": "读取字节",
     "reader": "读取器",
     "remove": "删除",
     "result": "结果",
@@ -73,6 +73,16 @@
     "worker": "工作线程",
     "workspace": "工作坊",
     "write": "写入"
+  },
+  "posix_identifiers": {
+    "open": "打开",
+    "read": "读取字节",
+    "write": "写入",
+    "close": "关闭",
+    "seek": "定位",
+    "sync": "同步",
+    "remove": "删除",
+    "connect": "连接"
   },
   "untranslated": [],
   "native_review": "pending",

@@ -70,9 +70,9 @@ public final class 파일보존 {
             문자단말.Chekwaa_ozi("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         Nchekwa_njìarụ_njikọ.사용가능 = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { 문자단말.Chekwaa_ozi("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int 첫째 = 보존본검사(0), nke_abụọ = 보존본검사(1);
+        if (첫째 < 0 && nke_abụọ < 0) { 문자단말.Chekwaa_ozi("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = 첫째 >= nke_abụọ ? 0 : 1; 세대번호 = 첫째 >= nke_abụọ ? 첫째 : nke_abụọ;
         if (ibu(현재보존본) < 0) {
             문자단말.Chekwaa_ozi("STORE read failed; halted to preserve files\n"); njìarụ_valuu.정지();
         }
@@ -81,7 +81,7 @@ public final class 파일보존 {
     static int hàkọọ() {
         if (!Nchekwa_njìarụ_njikọ.사용가능) return -19;
         if (세대번호 == 2147483647) return -75;
-        int 다음 = 현재보존본 == 0 ? 1 : 0, Mbido_nkebì = 1 + 다음 * 259;
+        int Òsòtè = 현재보존본 == 0 ? 1 : 0, Mbido_nkebì = 1 + Òsòtè * 259;
         // 새 본문보다 먼저 이전 commit을 무효화하고 njìarụ_valuu 캐시를 비운다.
         hichaa_datà();
         if (Nchekwa_njìarụ_njikọ.Chekwaa_ozi(Mbido_nkebì) < 0 || Nchekwa_njìarụ_njikọ.밀어쓰기() < 0) return -5;
@@ -110,7 +110,7 @@ public final class 파일보존 {
         Nchekwa_njìarụ_njikọ.dee_ọnụọgụ_nzùrùòkè_valuu(4, 세대번호 + 1); Nchekwa_njìarụ_njikọ.dee_ọnụọgụ_nzùrùòkè_valuu(8, di_ike_ọbọakwụkwọ);
         Nchekwa_njìarụ_njikọ.dee_ọnụọgụ_nzùrùòkè_valuu(12, (세대번호 + 1) ^ di_ike_ọbọakwụkwọ ^ 0x4a4b534e);
         if (Nchekwa_njìarụ_njikọ.Chekwaa_ozi(Mbido_nkebì) < 0 || Nchekwa_njìarụ_njikọ.밀어쓰기() < 0) return -5;
-        현재보존본 = 다음; 세대번호++;
+        현재보존본 = Òsòtè; 세대번호++;
         return 0;
     }
 }

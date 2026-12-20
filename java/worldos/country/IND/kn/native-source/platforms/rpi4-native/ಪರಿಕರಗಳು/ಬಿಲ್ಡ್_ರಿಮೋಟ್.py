@@ -19,14 +19,14 @@ def ರಚಿಸು_ರಿಮೋಟ್(ಬಿಂಬಿಸು_ಮೂಲ, 번역�
     원본들 += [ಸುರಕ್ಷಿತ_ಶೆಲ್ / (ಹೆಸರು + '.c') for ಹೆಸರು in (
         'ecc_weierstrass', 'cipher_builtin_aes', 'cipher_builtin_arc4', 'cipher_builtin_chachapoly',
         'mac_builtin', 'compress_none', 'cipher_none', 'mac_none', 'sign_none', 'key_none')]
-    인수 = ಸಿದ್ಧತೆಗಳು + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
+    ಆರ್ಗ್ಯುಮೆಂಟುಗಳು = ಸಿದ್ಧತೆಗಳು + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', ಬಿಂಬಿಸು_ಮೂಲ / 'ರಿಮೋಟ್_ಮೌಲ್ಯ', '-I', ಔಟ್_ಪುಟ್, '-I', ಸುರಕ್ಷಿತ_ಶೆಲ್,
                     '-I', ಪಾಸ್_ವರ್ಡ್_ಮೌಲ್ಯ / 'inc', '-I', ಪಾಸ್_ವರ್ಡ್_ಮೌಲ್ಯ / 'src', '-isystem', '/usr/include/newlib']
     def 묶기(ಹೆಸರು, ಹಾದಿ_ಪಟ್ಟಿ, 접두):
         목적들 = []
         for ಮಾರ್ಗ in ಹಾದಿ_ಪಟ್ಟಿ:
             ಗಮ್ಯಸ್ಥಾನ_ಮೌಲ್ಯ = ಔಟ್_ಪುಟ್ / (접두 + ಮಾರ್ಗ.stem + '.o')
-            ಪೂರೈಸು_ಆದೇಶ([번역기] + 인수 + ['-c', ಮಾರ್ಗ, '-o', ಗಮ್ಯಸ್ಥಾನ_ಮೌಲ್ಯ])
+            ಪೂರೈಸು_ಆದೇಶ([번역기] + ಆರ್ಗ್ಯುಮೆಂಟುಗಳು + ['-c', ಮಾರ್ಗ, '-o', ಗಮ್ಯಸ್ಥಾನ_ಮೌಲ್ಯ])
             목적들.append(ಗಮ್ಯಸ್ಥಾನ_ಮೌಲ್ಯ)
         with tempfile.TemporaryDirectory(dir=str(ಔಟ್_ಪುಟ್)) as 임시:
             ಸಮೂಹ_ಮೌಲ್ಯ = Path(임시) / ಹೆಸರು

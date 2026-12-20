@@ -35,7 +35,7 @@ def Rith_2():
     clófhoireann_sonraí = (teilgean_fréamh / 'vendor/terminal-font.bin').read_bytes()
     if len(clófhoireann_sonraí) != 65616 * 32 or hashlib.sha256(clófhoireann_sonraí).hexdigest() != clófhoireann_faisnéis['sha256']:
         raise SystemExit('Teirminéal clófhoireann_VALUE Méid/SHA256 불일치')
-    easportáil_tábla = {'jshell_interactive': '셸입출력.teicneolaíocht_faisnéise_idirghníomhach', 'jshell_output': '셸입출력.Aschur', 'jshell_input': '셸입출력.입력', 'java_task': 'eithne.작업', 'jfs_path_start': 'Cuimhne_Comhaid.cosán_Start',
+    easportáil_tábla = {'jshell_interactive': '셸입출력.teicneolaíocht_faisnéise_idirghníomhach', 'jshell_output': '셸입출력.Aschur', 'jshell_input': '셸입출력.ionchur', 'java_task': 'eithne.작업', 'jfs_path_start': 'Cuimhne_Comhaid.cosán_Start',
                'jfs_path_byte': 'Cuimhne_Comhaid.cosán_beart', 'jfs_open': 'Cuimhne_Comhaid.Oscail',
                'jfs_read': 'Cuimhne_Comhaid.Léigh', 'jfs_write': 'Cuimhne_Comhaid.Scríobh',
                'jfs_seek': 'Cuimhne_Comhaid.lorg_suíomh', 'jfs_close': 'Cuimhne_Comhaid.Dún',
@@ -58,7 +58,7 @@ def Rith_2():
         if siombail_VALUE.startswith('jstream_') or siombail_VALUE.startswith('jnet_') and siombail_VALUE not in ('jnet_put', 'jnet_get'):
             easportáil_tábla[siombail_VALUE.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = easportáil_tábla.pop(siombail_VALUE)
     예제들 = ['public final class beart { public static void Ullmhaigh() {']
-    for CONAIR in sorted((teilgean_fréamh / '예제').iterdir()):
+    for CONAIR in sorted((teilgean_fréamh / 'sampla').iterdir()):
         if CONAIR.is_file():
             예제들.append('명령해석기.statach_comhad(%s, %s);' %
                 (json.dumps(CONAIR.name), json.dumps(CONAIR.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def Rith_2():
         aicme_cosán = Path(작업경로)
         Rith_ordú(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', aicme_cosán, '-sourcepath', aicme_cosán, '-d', aicme_cosán] + sorted((teilgean_fréamh / 'FOINSE').glob('*.java')) + [tóg_cosán / 'beart.java', tóg_cosán / '예제꾸러미.java'])
-        # Comhad·blaosc·fuinneog 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # Comhad·blaosc·fuinneog 세션·통신과 Java scáileán 합성 배열을 모두 수용한다.
         argóint_ARRAY = ['sh', 저장소 / 'compiler/미리번역.sh', '--entry', 'eithne.Rith_2', '--heap-words', '1048576', '-o', tóg_cosán / 'kernel-java.c']
         for siombail_VALUE, modh_iontráil in sorted(easportáil_tábla.items()):
             argóint_ARRAY += ['--export', siombail_VALUE + '=' + modh_iontráil]
@@ -91,7 +91,7 @@ def Rith_2():
             (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], teilgean_fréamh / 'meaisín/úsáideoir.c', 'user.o'),
             (시언어번역기, [], teilgean_fréamh / '부팅/iontráil_pointe_VALUE.S', 'entry.o'),
             (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 포직스경로 / 'Nasc.c', 'posix.o'),
-            (시플플번역기, ['-std=c++11', '-fno-exceptions', '-fno-rtti', '-Wall', '-Wextra', '-Werror'], teilgean_fréamh / '시험/comhad_Glaonna.cpp', 'cpp.o')]
+            (시플플번역기, ['-std=c++11', '-fno-exceptions', '-fno-rtti', '-Wall', '-Wextra', '-Werror'], teilgean_fréamh / 'Tástálacha/comhad_Glaonna.cpp', 'cpp.o')]
     for 번역기, 추가영역, 원본자료, 출력결과 in 빌드작업:
         원본설정 = [comhad_iontráil for comhad_iontráil in 설정비트 if comhad_iontráil != '-mgeneral-regs-only'] if 원본자료.suffix == '.S' else 설정비트
         Rith_ordú([번역기] + 원본설정 + 추가영역 + 포함인수 + ['-c', 원본자료, '-o', tóg_cosán / 출력결과])

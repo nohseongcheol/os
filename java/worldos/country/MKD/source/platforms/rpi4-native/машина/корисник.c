@@ -36,7 +36,7 @@ extern int корисник_внеси(uintptr_t внес_поен, uintptr_t К
 extern void 사용자복귀(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t корен_адреса[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t средина[4][512] __attribute__((aligned(4096)));
 static uint64_t страница_Список[корисник_страница_COUNT] __attribute__((aligned(4096)));
 static uint8_t Дозволи_Список[корисник_страница_COUNT];
 static int Активен, датотека_Список[16], 리눅스규약;
@@ -101,22 +101,22 @@ static void Стоп_TIMEOUT(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void Start_TIMEOUT(void) {
-    uint64_t 간격 = FREQUENCY * 2, вклучи = 1;
-    마감시각 = Часовник_VALUE() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(вклучи) : "memory");
+    uint64_t Растојание = FREQUENCY * 2, вклучи = 1;
+    마감시각 = Часовник_VALUE() + Растојание;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(Растојание), "r"(вклучи) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned податоци_блокирај = 0; податоци_блокирај < 4; податоци_блокирај++) {
-        корен_адреса[податоци_блокирај] = (uintptr_t)가운데[податоци_блокирај] | 3;
+        корен_адреса[податоци_блокирај] = (uintptr_t)средина[податоци_блокирај] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t адреса = ((uintptr_t)податоци_блокирај << 30) | ((uintptr_t)순번 << 21);
-            가운데[податоци_блокирај][순번] = адреса | 1 | 접근표시 | корисник_не_Изврши;
-            if (адреса >= 0xfc000000ul) 가운데[податоци_блокирај][순번] |= не_Изврши_дозвола; // Device-nGnRnE
-            else 가운데[податоци_блокирај][순번] |= 보통기억; // Normal, non-cacheable
+            средина[податоци_блокирај][순번] = адреса | 1 | 접근표시 | корисник_не_Изврши;
+            if (адреса >= 0xfc000000ul) средина[податоци_блокирај][순번] |= не_Изврши_дозвола; // Device-nGnRnE
+            else средина[податоци_блокирај][순번] |= 보통기억; // Normal, non-cacheable
         }
     }
     for (unsigned SECOND_VALUE = 0; SECOND_VALUE < корисник_страница_COUNT / 512; SECOND_VALUE++)
-        가운데[0][(корисник_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(страница_Список + SECOND_VALUE * 512) | 3;
+        средина[0][(корисник_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(страница_Список + SECOND_VALUE * 512) | 3;
     for (unsigned 순번 = 0; 순번 < корисник_страница_COUNT; 순번++) страница_Список[순번] = (корисник_BASE + 순번 * големина_на_страницата) | јадро_страница;
     uint64_t Меморија_атрибут_регистрирај = 0x4400, адреса_Превод_контрола = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -261,13 +261,13 @@ static intptr_t 자체체계호출(корисник_врами *датотека
     int датотека_рачка, мерка;
     switch (датотека_внес->регистрирај_податоци[8]) {
     case 0: return 1; // 자체 ABI 버전
-    case 1: // write: покажувач 전체를 검사한 Назад_VALUE 출력/Датотека измени_VALUE
+    case 1: // write: покажувач 전체를 검사한 Назад_VALUE излезен_податок/Датотека измени_VALUE
         if (кодна_точка > 65536) return -22;
         if (!사용자범위(SECOND_VALUE, кодна_точка, 0)) return -14;
         if (첫째값 == 1 || 첫째값 == 2) {
             uint64_t 출력시작=Часовник_VALUE();
             for (size_t 순번 = 0; 순번 < кодна_точка; 순번++) табла_канал(첫째값, ((const unsigned char *)SECOND_VALUE)[순번]);
-            /* 큰 tty를 그린 јадро_VALUE 시간만 돌려준다. EL0 계산 기한은 늘리지 않는다. */
+            /* 큰 tty를 그린 јадро_VALUE 시간만 돌려준다. EL0 калкулација 기한은 늘리지 않는다. */
             if(интерактивен){
                 마감시각+=Часовник_VALUE()-출력시작;
                 __asm__ volatile("msr cntp_cval_el0, %0; isb" :: "r"(마감시각) : "memory");
@@ -363,7 +363,7 @@ static intptr_t 자체체계호출(корисник_врами *датотека
         мерка=(int32_t)보드글자읽기();
         if(мерка==-4096)return мерка;
         Start_TIMEOUT();return мерка<0?-11:мерка;
-    case 17: { // 유한한 협력 почекај_VALUE: 통신 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
+    case 17: { // 유한한 협력 почекај_VALUE: комуникација 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
         if (첫째값 > 100) return -22;
         uint64_t крај_TIME = Часовник_VALUE() + FREQUENCY * 첫째값 / 1000;
         do { 통신망살피기(); 파일전송살피기(); __asm__ volatile("yield"); } while (Часовник_VALUE() < крај_TIME);
@@ -384,7 +384,7 @@ static intptr_t 자체체계호출(корисник_врами *датотека
     case 21:
         if(кодна_точка>127)return -22;if(!사용자범위(SECOND_VALUE,кодна_точка*sizeof(uint32_t),0))return -14;
         return 화면글(сопственик_објект,첫째값,(const uint32_t *)SECOND_VALUE,кодна_точка);
-    case 22: // 화면 Големина прашалник_VALUE: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // екра́н Големина прашалник_VALUE: 0=ширина, 1=висина. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(корисник_врами *датотека
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(корисник_врами *датотека_внес) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(датотека_внес) : 자체체계호출(датотека_внес);
 }
 static void 커널돌아가기(корисник_врами *датотека_внес, int мерка) {
@@ -581,3 +581,14 @@ uintptr_t табла_корисник_потврди(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].податоци, 잘못된실행항목들[순번].Големина) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(корисник_исклучок) user_exception __attribute__((alias("корисник_исклучок")));
+extern __typeof__(табла_корисник_датотека) board_user_file __attribute__((alias("табла_корисник_датотека")));
+extern __typeof__(табла_корисник_изврши) board_user_run __attribute__((alias("табла_корисник_изврши")));
+extern __typeof__(табла_корисник_потврди) board_user_validate __attribute__((alias("табла_корисник_потврди")));
+extern __typeof__(табла_корисничка_контрола) board_user_control __attribute__((alias("табла_корисничка_контрола")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

@@ -37,10 +37,10 @@ public final class 문자 {
         for (int Loop_INDEX = 0; Loop_INDEX < paita_uara.length;) {
             int waehere_pūāhua = paita_uara[Loop_INDEX++] & 255, 수 = waehere_pūāhua < 128 ? 0 : waehere_pūāhua >= 194 && waehere_pūāhua < 224 ? 1 : waehere_pūāhua >= 224 && waehere_pūāhua < 240 ? 2 : waehere_pūāhua >= 240 && waehere_pūāhua <= 244 ? 3 : -1;
             if (수 < 0 || paita_uara.length - Loop_INDEX < 수) throw new 잘못된인수예외("잘못된 UTF-8");
-            int 최소 = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
+            int mōkito = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
             if (수 > 0) waehere_pūāhua &= (1 << (6 - 수)) - 1;
             for (int hono_roto_tūranga = 0; hono_roto_tūranga < 수; hono_roto_tūranga++) { int Hoki_uara = paita_uara[Loop_INDEX++] & 255; if ((Hoki_uara & 192) != 128) throw new 잘못된인수예외("잘못된 UTF-8"); waehere_pūāhua = waehere_pūāhua << 6 | Hoki_uara & 63; }
-            if (waehere_pūāhua < 최소 || waehere_pūāhua > 0x10ffff || waehere_pūāhua >= 0xd800 && waehere_pūāhua <= 0xdfff) throw new 잘못된인수예외("잘못된 UTF-8");
+            if (waehere_pūāhua < mōkito || waehere_pūāhua > 0x10ffff || waehere_pūāhua >= 0xd800 && waehere_pūāhua <= 0xdfff) throw new 잘못된인수예외("잘못된 UTF-8");
             if (waehere_pūāhua < 65536) mēhua.append((char)waehere_pūāhua);
             else { waehere_pūāhua -= 65536; mēhua.append((char)(0xd800 | waehere_pūāhua >> 10)); mēhua.append((char)(0xdc00 | waehere_pūāhua & 1023)); }
         }

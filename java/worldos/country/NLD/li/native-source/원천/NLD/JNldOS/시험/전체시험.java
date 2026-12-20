@@ -19,7 +19,7 @@ import NLD.JNldOS.통신망.통신망도구;
 import NLD.JNldOS.통신망.통신망계층;
 import NLD.JNldOS.장치.시계;
 import NLD.JNldOS.서술자.작업상태구역;
-import NLD.JNldOS.화면.문자화면;
+import NLD.JNldOS.Sjirm.문자화면;
 import NLD.JNldOS.파일체계.기본분할영역표;
 
 public final class 전체시험 {
@@ -79,7 +79,7 @@ public final class 전체시험 {
         byte[] 받을곳 = new byte[내용.length];
         확인(호출.Laeze(부모, 서술자, 받을곳, 받을곳.length) == 내용.length, "Besjtandj Laeze");
         확인(Arrays.equals(내용, 받을곳), "Besjtandj 내용");
-        확인(호출.위치옮기기(부모, 서술자, 0, 체계호출.찾기시작) == 0, "Besjtandj 위치 이동");
+        확인(호출.위치옮기기(부모, 서술자, 0, 체계호출.찾기시작) == 0, "Besjtandj Posisie 이동");
 
         int 복제서술자 = 호출.서술자복제(부모, 서술자);
         확인(복제서술자 >= 0, "서술자 복제");
@@ -97,7 +97,7 @@ public final class 전체시험 {
         확인(호출.자식기다리기(부모, 자식.식별자(), false) == (7 << 8), "자식 종료 기다리기");
         확인(호출.접근가능("시험", 1) == -13, "실행 권한 거부");
         확인(호출.사용자식별자() == 0 && 호출.무리식별자() == 0, "사용자와 무리 식별자");
-        확인("/".equals(호출.현재작업목록(2)) && 호출.작업목록바꾸기("/") == 0, "현재 작업 목록");
+        확인("/".equals(호출.현재작업목록(2)) && 호출.작업목록바꾸기("/") == 0, "현재 작업 lies");
         확인(호출.단말인가(부모, 1), "표준 출력 단말");
         확인("JNldOS".equals(호출.체계정보().체계이름()), "체계 정보");
     }
@@ -124,9 +124,9 @@ public final class 전체시험 {
         확인(영상.구역들().size() == 1 && 영상.구역들().get(0).종류() == 8, "ELF 빈 자료 구역");
         int 서술자 = 커널.체계호출().Äöpene(커널.첫과정(), "시험", 체계호출.읽기만);
         확인(커널.체계호출().파일제어(커널.첫과정(), 서술자, 2, 1) == 0, "실행 시 Sjloete Insjtèllinge");
-        확인(커널.체계호출().실행(커널.첫과정(), 자료, new String[] {"시험", "값"}, new String[] {"언어=한국어"}) == 0, "ELF 실행 영상 적재");
+        확인(커널.체계호출().실행(커널.첫과정(), 자료, new String[] {"시험", "값"}, new String[] {"Spraok=한국어"}) == 0, "ELF 실행 영상 적재");
         확인(커널.첫과정().실행시작주소() == 0x04001000, "실행 Oetveure 주소 반영");
-        확인(커널.첫과정().실행인자().length == 2 && 커널.첫과정().환경값().length == 1, "실행 인자와 환경");
+        확인(커널.첫과정().실행인자().length == 2 && 커널.첫과정().환경값().length == 1, "실행 인자와 miljeu");
         확인(!커널.첫과정().파일서술자().열려있음(서술자), "실행 시 서술자 Sjloete");
         확인(커널.쪽관리().바이트읽기(커널.첫과정().주소공간(), 0x04002000) == 0, "빈 자료 구역 영 초기화");
     }
@@ -207,9 +207,9 @@ public final class 전체시험 {
     }
 
     private static void 화면과시계시험() {
-        문자화면 화면 = new 문자화면();
-        화면.출력("가나\n다");
-        확인(화면.문자(0, 0) == '가' && 화면.문자(0, 1) == '다', "문자 화면 출력");
+        문자화면 Sjirm = new 문자화면();
+        Sjirm.출력("가나\n다");
+        확인(Sjirm.문자(0, 0) == '가' && Sjirm.문자(0, 1) == '다', "문자 Sjirm 출력");
         시계 시계 = new 시계(100);
         for (int 번호 = 0; 번호 < 10; 번호++) {
             시계.틱();
@@ -217,16 +217,16 @@ public final class 전체시험 {
         확인(시계.지난밀리초() == 100, "시계 틱 변환");
     }
 
-    private static void 정수쓰기(byte[] 자료, int 위치, int 값) {
-        자료[위치] = (byte) 값;
-        자료[위치 + 1] = (byte) (값 >>> 8);
-        자료[위치 + 2] = (byte) (값 >>> 16);
-        자료[위치 + 3] = (byte) (값 >>> 24);
+    private static void 정수쓰기(byte[] 자료, int Posisie, int Waerd) {
+        자료[Posisie] = (byte) Waerd;
+        자료[Posisie + 1] = (byte) (Waerd >>> 8);
+        자료[Posisie + 2] = (byte) (Waerd >>> 16);
+        자료[Posisie + 3] = (byte) (Waerd >>> 24);
     }
 
-    private static void 짧은정수쓰기(byte[] 자료, int 위치, int 값) {
-        자료[위치] = (byte) 값;
-        자료[위치 + 1] = (byte) (값 >>> 8);
+    private static void 짧은정수쓰기(byte[] 자료, int Posisie, int Waerd) {
+        자료[Posisie] = (byte) Waerd;
+        자료[Posisie + 1] = (byte) (Waerd >>> 8);
     }
 
     private static void 확인(boolean 조건, String Naam) {

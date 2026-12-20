@@ -2,7 +2,7 @@
 #define yerel_C_standart_GÇ_Başlık
 #include <stddef.h>
 #include <stdarg.h>
-typedef struct { int dosya_tanıtıcısı, hata, 사용량; } FILE;
+typedef struct { int dosya_tanıtıcısı, hata, kullanılanKapasite; } FILE;
 extern FILE *stdout, *stderr;
 #define EOF (-1)
 #define SEEK_SET 0

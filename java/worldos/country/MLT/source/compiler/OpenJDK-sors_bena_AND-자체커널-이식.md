@@ -40,7 +40,7 @@ sors_siġra·bena_sistema·부트 JDK 경로에 공백을 허용하지 않는다
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI librerija
-- `jkoros-openjdk-build.json`: palk_VALUE·kmand·sors_siġra 식별 hash_fajl·성공/żball_VALUE·ABI 검사
+- `jkoros-openjdk-build.json`: palk_VALUE·kmand·sors_siġra 식별 hash_fajl·suċċess/żball_VALUE·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 LOG_VALUE
 
 실패하면 Ħruġ_programm 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아

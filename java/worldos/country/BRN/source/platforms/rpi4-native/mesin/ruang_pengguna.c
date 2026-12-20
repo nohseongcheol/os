@@ -36,7 +36,7 @@ extern int pengguna_masuk(uintptr_t titik_permulaan, uintptr_t ingatan_tindanan,
 extern void pengguna_kembalikan(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t akar_e_mel[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t pusat[4][512] __attribute__((aligned(4096)));
 static uint64_t halaman_Senarai[pengguna_halaman_COUNT] __attribute__((aligned(4096)));
 static uint8_t Keizinan_Senarai[pengguna_halaman_COUNT];
 static int Ada, fail_Senarai[16], 리눅스규약;
@@ -48,7 +48,7 @@ extern int32_t 자바흐름만들기(void),자바흐름묶기(int32_t,int32_t,in
 static int 통신끝점닫기(unsigned fail_pemegang){return fail_pemegang<40?자바전문닫기(fail_pemegang):자바흐름닫기(fail_pemegang);}
 static uint64_t FREQUENCY, 마감시각;
 static uintptr_t timbunan_tamat;
-// kernel_VALUE 셸이 준비한 UTF-8 인수. EL0에는 tika_VALUE 호출만 제공한다.
+// kernel_VALUE 셸이 준비한 UTF-8 Argumen. EL0에는 tika_VALUE 호출만 제공한다.
 static unsigned 전달인수개수, 전달인수길이[8];
 static unsigned char 전달인수[8][256];
 typedef struct {
@@ -101,22 +101,22 @@ static void Henti_TIMEOUT(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void Mula_TIMEOUT(void) {
-    uint64_t 간격 = FREQUENCY * 2, mendayakan = 1;
-    마감시각 = Jam_VALUE() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(mendayakan) : "memory");
+    uint64_t Jarak = FREQUENCY * 2, mendayakan = 1;
+    마감시각 = Jam_VALUE() + Jarak;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(Jarak), "r"(mendayakan) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned blok_data = 0; blok_data < 4; blok_data++) {
-        akar_e_mel[blok_data] = (uintptr_t)가운데[blok_data] | 3;
+        akar_e_mel[blok_data] = (uintptr_t)pusat[blok_data] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t e_mel = ((uintptr_t)blok_data << 30) | ((uintptr_t)순번 << 21);
-            가운데[blok_data][순번] = e_mel | 1 | capai_penanda | pengguna_tidak_laksanakan;
-            if (e_mel >= 0xfc000000ul) 가운데[blok_data][순번] |= tidak_laksanakan_keizinan; // Device-nGnRnE
-            else 가운데[blok_data][순번] |= 보통기억; // Normal, non-cacheable
+            pusat[blok_data][순번] = e_mel | 1 | capai_penanda | pengguna_tidak_laksanakan;
+            if (e_mel >= 0xfc000000ul) pusat[blok_data][순번] |= tidak_laksanakan_keizinan; // Device-nGnRnE
+            else pusat[blok_data][순번] |= 보통기억; // Normal, non-cacheable
         }
     }
     for (unsigned SECOND_VALUE = 0; SECOND_VALUE < pengguna_halaman_COUNT / 512; SECOND_VALUE++)
-        가운데[0][(pengguna_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(halaman_Senarai + SECOND_VALUE * 512) | 3;
+        pusat[0][(pengguna_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(halaman_Senarai + SECOND_VALUE * 512) | 3;
     for (unsigned 순번 = 0; 순번 < pengguna_halaman_COUNT; 순번++) halaman_Senarai[순번] = (pengguna_BASE + 순번 * saiz_halaman) | kernel_halaman;
     uint64_t Memori_atribut_daftar = 0x4400, e_mel_Terjemahan_kawalan = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -261,7 +261,7 @@ static intptr_t asal_sistem_CALL(pengguna_bingkai *fail_pemasukan) {
     int fail_pemegang, ukuran;
     switch (fail_pemasukan->daftar_data[8]) {
     case 0: return 1; // Asli ABI 버전
-    case 1: // write: penuding 전체를 검사한 BACK_VALUE 출력/Fail ubah_VALUE
+    case 1: // write: penuding 전체를 검사한 BACK_VALUE output/Fail ubah_VALUE
         if (titik_kod > 65536) return -22;
         if (!pengguna_julat(SECOND_VALUE, titik_kod, 0)) return -14;
         if (첫째값 == 1 || 첫째값 == 2) {
@@ -363,7 +363,7 @@ static intptr_t asal_sistem_CALL(pengguna_bingkai *fail_pemasukan) {
         ukuran=(int32_t)보드글자읽기();
         if(ukuran==-4096)return ukuran;
         Mula_TIMEOUT();return ukuran<0?-11:ukuran;
-    case 17: { // 유한한 협력 tunggu_VALUE: 통신 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
+    case 17: { // 유한한 협력 tunggu_VALUE: komunikasi 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
         if (첫째값 > 100) return -22;
         uint64_t tamat_TIME = Jam_VALUE() + FREQUENCY * 첫째값 / 1000;
         do { 통신망살피기(); 파일전송살피기(); __asm__ volatile("yield"); } while (Jam_VALUE() < tamat_TIME);
@@ -384,7 +384,7 @@ static intptr_t asal_sistem_CALL(pengguna_bingkai *fail_pemasukan) {
     case 21:
         if(titik_kod>127)return -22;if(!pengguna_julat(SECOND_VALUE,titik_kod*sizeof(uint32_t),0))return -14;
         return 화면글(pemilik_objek,첫째값,(const uint32_t *)SECOND_VALUE,titik_kod);
-    case 22: // 화면 Saiz pertanyaan_VALUE: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // skrin Saiz pertanyaan_VALUE: 0=lebar, 1=tinggi. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t asal_sistem_CALL(pengguna_bingkai *fail_pemasukan) {
 }
 #include "리눅스호환.inc"
 static intptr_t panggilan_sistem(pengguna_bingkai *fail_pemasukan) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(fail_pemasukan) : asal_sistem_CALL(fail_pemasukan);
 }
 static void kembalikan_kernel(pengguna_bingkai *fail_pemasukan, int ukuran) {
@@ -581,3 +581,14 @@ uintptr_t Papan_pengguna_sahkan(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].data, 잘못된실행항목들[순번].Saiz) != pengguna_fail_boleh_laku_ralat) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(Papan_kawalan_pengguna) board_user_control __attribute__((alias("Papan_kawalan_pengguna")));
+extern __typeof__(Papan_pengguna_fail) board_user_file __attribute__((alias("Papan_pengguna_fail")));
+extern __typeof__(Papan_pengguna_jalankan) board_user_run __attribute__((alias("Papan_pengguna_jalankan")));
+extern __typeof__(Papan_pengguna_sahkan) board_user_validate __attribute__((alias("Papan_pengguna_sahkan")));
+extern __typeof__(pengguna_pengecualian) user_exception __attribute__((alias("pengguna_pengecualian")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

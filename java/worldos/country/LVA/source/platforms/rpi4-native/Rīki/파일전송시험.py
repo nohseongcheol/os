@@ -84,7 +84,7 @@ def Palaist():
             Teksts = čaula('./인사.jar 세상')
             assert 'JAR Izpildīt_komanda: 세상' in Teksts and 'exit 0' in Teksts, Teksts
             validācija_ziņot['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct dati { int numurs; double 비율; };\nint SUM_VALUE(int n) { return n ? n + SUM_VALUE(n-1) : 0; }\nint main(void) { struct dati VALUE = {SUM_VALUE(10), 1.25}; if (VALUE.numurs != 55 || VALUE.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = atvērt_Fails("cc.txt", 읽고쓰기 | 없으면만들기 | apraut_Satura_rādītājs, 0600); if (문서 < 0) return 1; rakstīšana_Fails_dati(문서, 인사, sizeof(인사)-1); Aizvērt_Fails(문서); rakstīšana_Fails_dati(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct dati { int numurs; double 비율; };\nint SUM_VALUE(int n) { return n ? n + SUM_VALUE(n-1) : 0; }\nint main(void) { struct dati VALUE = {SUM_VALUE(10), 1.25}; if (VALUE.numurs != 55 || VALUE.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int dokumentācija = atvērt_Fails("cc.txt", 읽고쓰기 | 없으면만들기 | apraut_Satura_rādītājs, 0600); if (dokumentācija < 0) return 1; rakstīšana_Fails_dati(dokumentācija, 인사, sizeof(인사)-1); Aizvērt_Fails(dokumentācija); rakstīšana_Fails_dati(1, 인사, sizeof(인사)-1); return 0; }\n'
             faila_pārsūtīšana_paziņa.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             Teksts = čaula('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in Teksts and 'exit 0' in Teksts, Teksts
             Teksts = čaula('run 한글.elf'); assert 'CC NATIVE PASS' in Teksts and 'exit 0' in Teksts, Teksts
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] AVOTS = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<AVOTS.length;i++) if (Savienoties.getInputStream().read() != (AVOTS[i]&255)) throw new RuntimeException("TCP mismatch");
  Savienoties.close();
- DatagramSocket dalībnieks = Latviešu.savs.통신.Atvērt(0); Latviešu.savs.통신.NOILGUMS(dalībnieks, 500);
- Latviešu.savs.통신.sūtīt(dalībnieks, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!Latviešu.savs.통신.saņemt(dalībnieks).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket dalībnieks = Latviešu.savs.sakars.Atvērt(0); Latviešu.savs.sakars.NOILGUMS(dalībnieks, 500);
+ Latviešu.savs.sakars.sūtīt(dalībnieks, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!Latviešu.savs.sakars.saņemt(dalībnieks).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  dalībnieks.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(Project_sakne/'build/java-library/classes'),'-d',str(mērs_dati),str(NET_avots)])

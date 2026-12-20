@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[Loop_COUNT][byffer_newid_maint];
     unsigned char anfon[Loop_COUNT][byffer_newid_maint];
     uint16_t 소비, 생산;
-    int 물리주소, Paratoi, 속도;
+    int 물리주소, Paratoi, buanedd;
     uint32_t 집계[5];
     uintptr_t dilysu_Nesaf_eitem;
 } wedi_i_wifro_VALUE __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *dyfais_VALUE) {
         물리읽기(BRGPHY_MII_BMSR);
         int cyflwr_VALUE = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned dull_MODE = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = dull_MODE == 7 ? 1000 : dull_MODE == 5 ? 100 : dull_MODE == 2 ? 10 : 0;
-        wedi_i_wifro_VALUE.속도 = cyflwr_VALUE >= 0 && (cyflwr_VALUE & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (wedi_i_wifro_VALUE.속도) {
+        int buanedd = dull_MODE == 7 ? 1000 : dull_MODE == 5 ? 100 : dull_MODE == 2 ? 10 : 0;
+        wedi_i_wifro_VALUE.buanedd = cyflwr_VALUE >= 0 && (cyflwr_VALUE & BRGPHY_BMSR_LINK) ? buanedd : 0;
+        if (wedi_i_wifro_VALUE.buanedd) {
             uint32_t Gosodiadau = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Gosodiadau &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Gosodiadau | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Gosodiadau = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Gosodiadau | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Gosodiadau | (buanedd == 1000 ? GENET_UMAC_CMD_SPEED_1000 : buanedd == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(dyfais_VALUE)) netif_set_link_up(dyfais_VALUE);
         } else if (netif_is_link_up(dyfais_VALUE)) netif_set_link_down(dyfais_VALUE);
     }
@@ -253,8 +253,8 @@ void 유선망살피기(struct netif *dyfais_VALUE) {
         cysoni();
         uint32_t cyflwr_VALUE = 유선저장기(GENET_RX_DESC_STATUS(safle_INDEX));
         unsigned hyd_VALUE = (cyflwr_VALUE & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((cyflwr_VALUE & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || hyd_VALUE < 16 || hyd_VALUE > 1538) wedi_i_wifro_VALUE.집계[4]++;
+        uint32_t ffin = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((cyflwr_VALUE & (ffin | GENET_RX_DESC_STATUS_RX_ERROR)) != ffin || hyd_VALUE < 16 || hyd_VALUE > 1538) wedi_i_wifro_VALUE.집계[4]++;
         else {
             Glân_storfa(wedi_i_wifro_VALUE.받기[safle_INDEX], hyd_VALUE, 1);
             struct pbuf *data = pbuf_alloc(PBUF_RAW, hyd_VALUE - 2, PBUF_POOL);
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *dyfais_VALUE) {
     }
 }
 uint32_t 유선망집계(unsigned cofnod_VALUE) {
-    return cofnod_VALUE < 5 ? wedi_i_wifro_VALUE.집계[cofnod_VALUE] : cofnod_VALUE == 5 ? wedi_i_wifro_VALUE.속도 : cofnod_VALUE == 6 ? wedi_i_wifro_VALUE.Paratoi : 0;
+    return cofnod_VALUE < 5 ? wedi_i_wifro_VALUE.집계[cofnod_VALUE] : cofnod_VALUE == 5 ? wedi_i_wifro_VALUE.buanedd : cofnod_VALUE == 6 ? wedi_i_wifro_VALUE.Paratoi : 0;
 }

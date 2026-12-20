@@ -74,12 +74,12 @@ public final class 체계호출 {
         return Mannària;
     }
 
-    public int 닫기(과정 현재과정, int 서술자) {
-        return 현재과정.파일서술자().닫기(서술자);
+    public int Serra(과정 현재과정, int 서술자) {
+        return 현재과정.파일서술자().Serra(서술자);
     }
 
-    public int 위치옮기기(과정 현재과정, int 서술자, int 거리, int 기준) {
-        return 현재과정.파일서술자().위치옮기기(서술자, 거리, 기준);
+    public int 위치옮기기(과정 현재과정, int 서술자, int distàntzia, int 기준) {
+        return 현재과정.파일서술자().위치옮기기(서술자, distàntzia, 기준);
     }
 
     public int 서술자복제(과정 현재과정, int 서술자) {
@@ -91,11 +91,11 @@ public final class 체계호출 {
     }
 
     public int 접근가능(String Nùmene, int 방식) {
-        파일정보 정보 = 파일체계.정보(Nùmene);
-        if (정보 == null) {
+        파일정보 informatzione = 파일체계.informatzione(Nùmene);
+        if (informatzione == null) {
             return -2;
         }
-        if ((방식 & 1) != 0 && (정보.형태() & 0111) == 0) {
+        if ((방식 & 1) != 0 && (informatzione.형태() & 0111) == 0) {
             return -13;
         }
         if ((방식 & 2) != 0) {
@@ -118,7 +118,7 @@ public final class 체계호출 {
     public int 유효무리식별자() { return 0; }
 
     public int 파일동기화(과정 현재과정, int 서술자) {
-        return 현재과정.파일서술자().정보(서술자) == null ? -9 : 0;
+        return 현재과정.파일서술자().informatzione(서술자) == null ? -9 : 0;
     }
 
     public void 모두동기화() {
@@ -126,8 +126,8 @@ public final class 체계호출 {
     }
 
     public boolean 단말인가(과정 현재과정, int 서술자) {
-        파일정보 정보 = 현재과정.파일서술자().정보(서술자);
-        return 정보 != null && (정보.형태() & 0170000) == 0020000;
+        파일정보 informatzione = 현재과정.파일서술자().informatzione(서술자);
+        return informatzione != null && (informatzione.형태() & 0170000) == 0020000;
     }
 
     public int 파일제어(과정 현재과정, int 서술자, int 명령, int 인자) {
@@ -141,7 +141,7 @@ public final class 체계호출 {
             return 현재과정.파일서술자().실행시닫기설정(서술자, (인자 & 1) != 0);
         }
         if (명령 == 3) {
-            return 현재과정.파일서술자().정보(서술자) == null ? -9 : 읽기만;
+            return 현재과정.파일서술자().informatzione(서술자) == null ? -9 : 읽기만;
         }
         if (명령 == 4) {
             return 인자 == 읽기만 ? 0 : -30;
@@ -154,7 +154,7 @@ public final class 체계호출 {
     }
 
     public 파일정보 서술자정보(과정 현재과정, int 서술자) {
-        return 현재과정.파일서술자().정보(서술자);
+        return 현재과정.파일서술자().informatzione(서술자);
     }
 
     public 체계정보 체계정보() {
@@ -162,7 +162,7 @@ public final class 체계호출 {
     }
 
     public 파일정보 파일정보(String Nùmene) {
-        return 파일체계.정보(Nùmene);
+        return 파일체계.informatzione(Nùmene);
     }
 
     public 과정 과정복제(과정 부모) {
@@ -188,7 +188,7 @@ public final class 체계호출 {
                 int 주소 = 번호 * 쪽관리자.쪽크기;
                 try {
                     쪽관리.바이트읽기(현재과정.주소공간(), 주소);
-                } catch (IllegalStateException 오류) {
+                } catch (IllegalStateException Faddina) {
                     쪽관리.쪽연결(현재과정.주소공간(), 주소, true);
                 }
             }
@@ -199,8 +199,8 @@ public final class 체계호출 {
 
     public int 프로그램끝늘리기(과정 현재과정, int 증가량) {
         int 이전끝 = 현재과정.프로그램끝();
-        int 결과 = 프로그램끝(현재과정, 이전끝 + 증가량);
-        return 결과 < 0 ? 결과 : 이전끝;
+        int efetu = 프로그램끝(현재과정, 이전끝 + 증가량);
+        return efetu < 0 ? efetu : 이전끝;
     }
 
     public int 실행(과정 현재과정, byte[] 실행파일) {
@@ -211,7 +211,7 @@ public final class 체계호출 {
         실행파일적재기.실행영상 영상;
         try {
             영상 = 적재기.검사(실행파일);
-        } catch (IllegalArgumentException 오류) {
+        } catch (IllegalArgumentException Faddina) {
             return -8;
         }
         if (인자 == null || 환경 == null || 인자.length > 16 || 환경.length > 16) {
@@ -228,13 +228,13 @@ public final class 체계호출 {
                 try {
                     쪽관리.바이트읽기(현재과정.주소공간(), 주소);
                     쪽관리.범위개인쓰기(현재과정.주소공간(), 주소, 쪽관리자.쪽크기);
-                } catch (IllegalStateException 오류) {
+                } catch (IllegalStateException Faddina) {
                     쪽관리.쪽연결(현재과정.주소공간(), 주소, true);
                 }
             }
             for (int 번호 = 0; 번호 < 구역.Mannària(); 번호++) {
-                byte 값 = 구역.종류() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
-                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.주소() + 번호, 값);
+                byte Valore = 구역.종류() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
+                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.주소() + 번호, Valore);
             }
         }
         현재과정.실행문맥설정(영상.시작주소(), 인자, 환경);

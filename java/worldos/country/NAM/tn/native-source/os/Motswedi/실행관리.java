@@ -35,13 +35,13 @@ public final class 실행관리 {
         }
     }
 
-    static int batla_tsenyo(int[] 입력, int dirisa, int boleele_Boleng) {
+    static int batla_tsenyo(int[] Tsenya, int dirisa, int boleele_Boleng) {
         if (boleele_Boleng <= 0 || boleele_Boleng >= 16) return 0;
         for (int tshupane = 0; tshupane < 묶음개수(); tshupane++) {
             int tsenyo_Boleng = mobaele_Boleng.실행묶음() + 8 + tshupane * 24;
             boolean 같음 = mobaele_Boleng.기억읽기(tsenyo_Boleng + boleele_Boleng) == 0;
             for (int Letshwao_Boleng = 0; Letshwao_Boleng < boleele_Boleng; Letshwao_Boleng++)
-                if (입력[dirisa + Letshwao_Boleng] != mobaele_Boleng.기억읽기(tsenyo_Boleng + Letshwao_Boleng)) 같음 = false;
+                if (Tsenya[dirisa + Letshwao_Boleng] != mobaele_Boleng.기억읽기(tsenyo_Boleng + Letshwao_Boleng)) 같음 = false;
             if (같음) return tsenyo_Boleng;
         }
         return 0;
@@ -58,63 +58,63 @@ public final class 실행관리 {
         if (개수 == 0 || 개수 > 16 || 표위치 < 52 || 표위치 > boleele_Boleng - 개수 * 32) return -8;
         boolean 실행가능 = false;
         for (int tshupane = 0; tshupane < 개수; tshupane++) {
-            int 표 = faele + 표위치 + tshupane * 32;
-            int 종류 = 수(표);
+            int Tafole = faele + 표위치 + tshupane * 32;
+            int 종류 = 수(Tafole);
             if (종류 == 2 || 종류 == 3) return -8; // 동적 Golaganya/해석기 미지원
             if (종류 != 1) continue;
-            int 위치 = 수(표 + 4), aterese = 수(표 + 8), faele_lekanya = 수(표 + 16), memori_lekanya = 수(표 + 20);
-            int tlhamalatsa_Boleng = 수(표 + 28);
+            int felo = 수(Tafole + 4), aterese = 수(Tafole + 8), faele_lekanya = 수(Tafole + 16), memori_lekanya = 수(Tafole + 20);
+            int tlhamalatsa_Boleng = 수(Tafole + 28);
             if (aterese < simolola_modirisi_Tiriso || aterese >= Setshwantsho_kgaola_aterese || memori_lekanya < 0 || memori_lekanya > Setshwantsho_kgaola_aterese - aterese
-                || faele_lekanya < 0 || faele_lekanya > memori_lekanya || 위치 < 0 || (faele_lekanya > 0 && 위치 > boleele_Boleng - faele_lekanya)
+                || faele_lekanya < 0 || faele_lekanya > memori_lekanya || felo < 0 || (faele_lekanya > 0 && felo > boleele_Boleng - faele_lekanya)
                 || (tlhamalatsa_Boleng != 0 && (tlhamalatsa_Boleng < 0 || (tlhamalatsa_Boleng & (tlhamalatsa_Boleng - 1)) != 0
-                    || ((aterese - 위치) & (tlhamalatsa_Boleng - 1)) != 0))) return -8;
+                    || ((aterese - felo) & (tlhamalatsa_Boleng - 1)) != 0))) return -8;
             for (int 앞 = 0; 앞 < tshupane; 앞++) {
                 int 이전 = faele + 표위치 + 앞 * 32;
                 if (수(이전) == 1 && memori_lekanya > 0 && 수(이전 + 20) > 0
                     && aterese < 수(이전 + 8) + 수(이전 + 20) && 수(이전 + 8) < aterese + memori_lekanya) return -8;
             }
-            if ((수(표 + 24) & 1) != 0 && tsenyo_ntlha_Boleng >= aterese && tsenyo_ntlha_Boleng - aterese < faele_lekanya) 실행가능 = true;
+            if ((수(Tafole + 24) & 1) != 0 && tsenyo_ntlha_Boleng >= aterese && tsenyo_ntlha_Boleng - aterese < faele_lekanya) 실행가능 = true;
         }
         return 실행가능 ? tsenyo_ntlha_Boleng : -8;
     }
 
-    static int diragatsa_Taelo(int[] 입력, int dirisa, int boleele_Boleng) {
-        while (dirisa < boleele_Boleng && 입력[dirisa] == ' ') dirisa++;
+    static int diragatsa_Taelo(int[] Tsenya, int dirisa, int boleele_Boleng) {
+        while (dirisa < boleele_Boleng && Tsenya[dirisa] == ' ') dirisa++;
         int 끝 = dirisa;
-        while (끝 < boleele_Boleng && 입력[끝] != ' ') 끝++;
-        int tsenyo_Boleng = batla_tsenyo(입력, dirisa, 끝 - dirisa);
+        while (끝 < boleele_Boleng && Tsenya[끝] != ' ') 끝++;
+        int tsenyo_Boleng = batla_tsenyo(Tsenya, dirisa, 끝 - dirisa);
         if (tsenyo_Boleng == 0) return -2;
-        int 위치 = 수(tsenyo_Boleng + 16), lekanya = 수(tsenyo_Boleng + 20);
-        if (위치 < 8 + 묶음개수() * 24 || lekanya < 52 || 위치 > mobaele_Boleng.실행묶음크기() - lekanya) return -8;
-        int faele = mobaele_Boleng.실행묶음() + 위치;
+        int felo = 수(tsenyo_Boleng + 16), lekanya = 수(tsenyo_Boleng + 20);
+        if (felo < 8 + 묶음개수() * 24 || lekanya < 52 || felo > mobaele_Boleng.실행묶음크기() - lekanya) return -8;
+        int faele = mobaele_Boleng.실행묶음() + felo;
         int tsenyo_ntlha_Boleng = netefatsa_5fb2b747(faele, lekanya);
         if (tsenyo_ntlha_Boleng < 0) return tsenyo_ntlha_Boleng;
         mobaele_Boleng.modirisi_phimola_TOC();
         int 표위치 = 수(faele + 28), 개수 = 짧은수(faele + 44);
         for (int tshupane = 0; tshupane < 개수; tshupane++) {
-            int 표 = faele + 표위치 + tshupane * 32;
-            if (수(표) != 1) continue;
-            int 원본 = faele + 수(표 + 4), bogorogelo_Boleng = 수(표 + 8), faele_lekanya = 수(표 + 16);
+            int Tafole = faele + 표위치 + tshupane * 32;
+            if (수(Tafole) != 1) continue;
+            int 원본 = faele + 수(Tafole + 4), bogorogelo_Boleng = 수(Tafole + 8), faele_lekanya = 수(Tafole + 16);
             for (int baete_Boleng = 0; baete_Boleng < faele_lekanya; baete_Boleng++) mobaele_Boleng.kwala_memori(bogorogelo_Boleng + baete_Boleng, mobaele_Boleng.기억읽기(원본 + baete_Boleng));
         }
         인수수 = 0;
         int Store_Boleng = Thulaganyo_simolola;
         while (끝 < boleele_Boleng) {
-            while (끝 < boleele_Boleng && 입력[끝] == ' ') 끝++;
+            while (끝 < boleele_Boleng && Tsenya[끝] == ' ') 끝++;
             if (끝 == boleele_Boleng) break;
             if (인수수 == Thulaganyo_aterese_841f6346.length) return -22;
             dirisa = 끝;
-            while (끝 < boleele_Boleng && 입력[끝] != ' ') 끝++;
+            while (끝 < boleele_Boleng && Tsenya[끝] != ' ') 끝++;
             Thulaganyo_aterese_841f6346[인수수++] = Store_Boleng;
             수쓰기(Store_Boleng, 끝 - dirisa);
-            for (int Letshwao_Boleng = dirisa; Letshwao_Boleng < 끝; Letshwao_Boleng++) 수쓰기(Store_Boleng + 4 + (Letshwao_Boleng - dirisa) * 4, 입력[Letshwao_Boleng]);
+            for (int Letshwao_Boleng = dirisa; Letshwao_Boleng < 끝; Letshwao_Boleng++) 수쓰기(Store_Boleng + 4 + (Letshwao_Boleng - dirisa) * 4, Tsenya[Letshwao_Boleng]);
             Store_Boleng += 4 + (끝 - dirisa) * 4;
         }
         Neteweke_kokoanyodinepe.과정정리();
         파일서술자관리.simolola_Thulaganyo();
-        int 결과 = mobaele_Boleng.dirisa_modirisi_Tiriso(tsenyo_ntlha_Boleng, modirisi_kgaola - 16);
+        int botso = mobaele_Boleng.dirisa_modirisi_Tiriso(tsenyo_ntlha_Boleng, modirisi_kgaola - 16);
         파일서술자관리.과정정리();
         Neteweke_kokoanyodinepe.과정정리();
-        return 결과;
+        return botso;
     }
 }

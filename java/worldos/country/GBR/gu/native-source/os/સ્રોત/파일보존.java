@@ -70,9 +70,9 @@ public final class 파일보존 {
             પાઠ_ટર્મિનલ.લખો("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         સંગ્રહ_ડિવાઇસ_કનેક્શન.ઇન્ટરમિટેંટ_ઉપલબ્ધ = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { પાઠ_ટર્મિનલ.લખો("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int પહેલું = 보존본검사(0), બીજું = 보존본검사(1);
+        if (પહેલું < 0 && બીજું < 0) { પાઠ_ટર્મિનલ.લખો("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = પહેલું >= બીજું ? 0 : 1; 세대번호 = પહેલું >= બીજું ? પહેલું : બીજું;
         if (લાવો(현재보존본) < 0) {
             પાઠ_ટર્મિનલ.લખો("STORE read failed; halted to preserve files\n"); ડિવાઇસ_મૂલ્ય.정지();
         }

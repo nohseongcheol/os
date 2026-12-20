@@ -28,8 +28,8 @@ def সঞ্চালন():
             def লিখক_ছেটিংছ(ডাটা):
                 ছেটিংছ_ফাইল.write_text(json.dumps(ডাটা, ensure_ascii=False) + '\n')
                 ছেটিংছ_ফাইল.chmod(0o600)
-            def প্ৰমাণিত_কৰক_ছেটিংছ(শ্বেল, 화면):
-                লিখক_ছেটিংছ({'user': 'user', 'ssh_password': শ্বেল, 'vnc_password': 화면})
+            def প্ৰমাণিত_কৰক_ছেটিংছ(শ্বেল, ইস্ক্ৰিন):
+                লিখক_ছেটিংছ({'user': 'user', 'ssh_password': শ্বেল, 'vnc_password': ইস্ক্ৰিন})
                 원본 = ছেটিংছ_ফাইল.read_bytes()
                 প্ৰস্তুত_কৰক(시험터)
                 assert ছেটিংছ_ফাইল.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def সঞ্চালন():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (ছেটিংছ_পথ / 'প্ৰ_ফাইল.h').stat().st_mode & 0o777 == 0o600
-            for শ্বেল, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for শ্বেল, ইস্ক্ৰিন in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                প্ৰমাণিত_কৰক_ছেটিংছ(শ্বেল, 화면)
+                প্ৰমাণিত_কৰক_ছেটিংছ(শ্বেল, ইস্ক্ৰিন)
             ৰিপ_ৰ্ট_মান['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for পৰিবৰ্তন_কৰক_মান, প্রবিষ্ট_মান in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -58,12 +58,12 @@ def সঞ্চালন():
             번역기 = os.environ.get('ARM64_CC', 'clang')
             সংযোজক = os.environ.get('ARM64_LD', 'aarch64-linux-gnu-ld')
             অভিলেখাগাৰ_সঁজুলি = os.environ.get('ARM64_AR', 'aarch64-linux-gnu-ar')
-            def নিষ্পাদন_আদেশ(인수, লগ_শাৰী):
-                subprocess.run(list(map(str, 인수)), cwd=str(기준), stdout=লগ_শাৰী,
+            def নিষ্পাদন_আদেশ(তৰ্কসমূহ, লগ_শাৰী):
+                subprocess.run(list(map(str, তৰ্কসমূহ)), cwd=str(기준), stdout=লগ_শাৰী,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for নাম, শ্বেল, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for নাম, শ্বেল, ইস্ক্ৰিন in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + নাম, flush=True)
-                প্ৰমাণিত_কৰক_ছেটিংছ(শ্বেল, 화면)
+                প্ৰমাণিত_কৰক_ছেটিংছ(শ্বেল, ইস্ক্ৰিন)
                 পৰিমাপ = নিৰ্গম / নাম
                 পৰিমাপ.mkdir(exist_ok=True)
                 with (পৰিমাপ / 'build.log').open('wb') as লগ_শাৰী:

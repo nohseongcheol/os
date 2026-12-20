@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import Soome.JFinOS.Mälu_regioon.기억공간관리자;
 import Soome.JFinOS.Mälu_regioon.쪽관리자;
-import Soome.JFinOS.입력.입력사건;
+import Soome.JFinOS.Sisend.입력사건;
 import Soome.JFinOS.작업.Joonis_VALUE;
 import Soome.JFinOS.체계호출.체계호출;
 import Soome.JFinOS.failisüsteem.실행파일적재기;
@@ -121,12 +121,12 @@ public final class 전체시험 {
 
         실행파일적재기.pilt pilt_VALUE = new 실행파일적재기().검사(andmed);
         kinnitama(pilt_VALUE.START_ADDRESS() == 0x04001000, "ELF Käivita_2 ADDRESS");
-        kinnitama(pilt_VALUE.구역들().size() == 1 && pilt_VALUE.구역들().get(0).종류() == 8, "ELF 빈 andmed jaotis_VALUE");
+        kinnitama(pilt_VALUE.구역들().size() == 1 && pilt_VALUE.구역들().get(0).tüüp() == 8, "ELF 빈 andmed jaotis_VALUE");
         int 서술자 = tuum_VALUE.체계호출().Ava(tuum_VALUE.첫과정(), "시험", 체계호출.kirjutuskaitstud_lipp);
         kinnitama(tuum_VALUE.체계호출().Fail_meede(tuum_VALUE.첫과정(), 서술자, 2, 1) == 0, "Täida_käsk 시 Suletud Seaded");
         kinnitama(tuum_VALUE.체계호출().Täida_käsk(tuum_VALUE.첫과정(), andmed, new String[] {"시험", "값"}, new String[] {"Keeled=Eesti"}) == 0, "ELF Täida_käsk pilt_VALUE 적재");
         kinnitama(tuum_VALUE.첫과정().실행시작주소() == 0x04001000, "Täida_käsk Käivita_2 ADDRESS 반영");
-        kinnitama(tuum_VALUE.첫과정().실행인자().length == 2 && tuum_VALUE.첫과정().환경값().length == 1, "Täida_käsk 인자와 환경");
+        kinnitama(tuum_VALUE.첫과정().실행인자().length == 2 && tuum_VALUE.첫과정().환경값().length == 1, "Täida_käsk 인자와 keskkond");
         kinnitama(!tuum_VALUE.첫과정().파일서술자().infotehnoloogia_avama(서술자), "Täida_käsk 시 서술자 Suletud");
         kinnitama(tuum_VALUE.쪽관리().바이트읽기(tuum_VALUE.첫과정().ADDRESS_ruum(), 0x04002000) == 0, "빈 andmed jaotis_VALUE null_operand 초기화");
     }
@@ -136,13 +136,13 @@ public final class 전체시험 {
         tuum_VALUE.입력관리().쥐이동(3, -2);
         입력사건 첫사건 = tuum_VALUE.입력관리().Edasi_sündmus();
         입력사건 SECOND_sündmus = tuum_VALUE.입력관리().Edasi_sündmus();
-        kinnitama(첫사건.sündmuse_liik() == 입력사건.종류.Võti_rikkis, "자판 Sündmus");
+        kinnitama(첫사건.sündmuse_liik() == 입력사건.tüüp.Võti_rikkis, "자판 Sündmus");
         kinnitama(SECOND_sündmus.첫째값() == 3 && SECOND_sündmus.SECOND_VALUE() == -2, "쥐 liigutama_VALUE Sündmus");
     }
 
     private static void 하드웨어시험(호스트하드웨어 seade_VALUE) {
         seade_VALUE.kirjutamine_port_bait(0x3f8, 0xab);
-        kinnitama(seade_VALUE.포트바이트읽기(0x3f8) == 0xab, "포트 I_O 경계");
+        kinnitama(seade_VALUE.포트바이트읽기(0x3f8) == 0xab, "포트 I_O piir");
         kinnitama(seade_VALUE.직렬기록().contains("JFinOS"), "직렬 LOG_kirje");
     }
 
@@ -193,7 +193,7 @@ public final class 전체시험 {
 
         võrgukiht kiht_VALUE = new võrgukiht();
         int[] RECEIVED_COUNT = new int[1];
-        kiht_VALUE.register_kasutaja_andmed_ühik(7, (andmed, Käivita_2, 길이) -> RECEIVED_COUNT[0]++);
+        kiht_VALUE.register_kasutaja_andmed_ühik(7, (andmed, Käivita_2, pikkus) -> RECEIVED_COUNT[0]++);
         byte[] raam_INDEX = new byte[14 + 20 + 8];
         raam_INDEX[12] = 0x08;
         raam_INDEX[13] = 0x00;

@@ -30,7 +30,7 @@ def నడుపుము():
     if వర్గం_మూల్యం not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         పార్సర్.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(కారకం_శ్రేణి.arguments) > 7 or any(len(అక్షరసరం_డేటా.encode('utf-8')) > 255 or '\n' in అక్షరసరం_డేటా or '\r' in అక్షరసరం_డేటా for అక్షరసరం_డేటా in కారకం_శ్రేణి.arguments):
-        పార్సర్.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        పార్సర్.error('인수는 గరిష్ఠం 7개, 각각 UTF-8 255바이트 이하입니다.')
     ఐచ్ఛికాలు = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if కారకం_శ్రేణి.vnc: ఐచ్ఛికాలు += ['-vnc', కారకం_శ్రేణి.vnc]
     క్రమణం = subprocess.Popen(ఆదేశము() + ఐచ్ఛికాలు, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)

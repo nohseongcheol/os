@@ -15,7 +15,7 @@ kernel	입출력짧은수읽기	(I)I	rt_in16
 kernel	Pripremi_korisnik_program	()V	rt_user_setup
 kernel	korisnik_obrisati_Sadržaj	()V	rt_user_clear
 kernel	koristiti_korisnik_program	(II)I	rt_enter_user
-kernel	밀리초	()I	rt_millis
+kernel	milisekunda	()I	rt_millis
 kernel	사용자남은밀리초	()I	rt_user_remaining
 kernel	실행묶음	()I	rt_app_blob
 kernel	실행묶음크기	()I	rt_app_blob_size
@@ -30,7 +30,7 @@ user	파일서술자닫기	(I)I	us_fd_close
 user	izvršavanje_skladište_datoteka	(I)I	us_fd_sync
 user	쓰기	(Ljava/lang/String;)I	us_write
 user	인수개수	()I	us_argc
-user	인수	(I)Ljava/lang/String;	us_argv
+user	Argumenti	(I)Ljava/lang/String;	us_argv
 user	otvoren_Mreža	(I)I	us_open
 user	poslati_podaci	(III[II)I	us_send
 user	primiti_podaci	(I[II)I	us_recv

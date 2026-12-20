@@ -41,13 +41,13 @@ jkoros> run netcheck
 jkoros> run udp 10.0.2.2 9000 hello
 ```
 
-마지막 명령의 응답을 받으려면 호스트의 별도 터미널에서 `python3 /home/user/jkoros/os/도구/자료되돌리기.py --port 9000`을 먼저 실행한다. 상세 API, akumajiaa_f5044b9b 추가, ejepüsee 공간과 제한은 [ka_yataayakalü 실행·네트워크 PAASHAJE_ERAN_eb81d7d9](ka_yataayakalü/PAASHAJE_ERAN_eb81d7d9.md)에 있다.
+마지막 명령의 응답을 받으려면 호스트의 별도 터미널에서 `python3 /home/user/jkoros/os/A_yataayaapala/자료되돌리기.py --port 9000`을 먼저 실행한다. 상세 API, akumajiaa_f5044b9b 추가, ejepüsee 공간과 제한은 [ka_yataayakalü 실행·네트워크 PAASHAJE_ERAN_eb81d7d9](ka_yataayakalü/PAASHAJE_ERAN_eb81d7d9.md)에 있다.
 
 부팅 확인 문구:
 
 ```text
 JKOROS NATIVE JAVA
-자바 기계어 keetnerü_ajutuu 시작
+Java 기계어 keetnerü_ajutuu 시작
 JAVA SELFTEST PASS
 USER ELF: ring 3 / paging / int 0x80
 help | info | mem | alloc | free N | echo TEXT | clear | test | halt
@@ -65,16 +65,16 @@ jkoros>
 - akaliaa_ajutuu 128의 aluwataaya 입력 버퍼, 넘침 방지, CR/LF 처리.
 - `help`, `info`, `mem`, `alloc`, `free N`, `echo TEXT`, `clear`, `test`, `halt`.
 - 4KiB 작업 alüjalee_ajutuu 8개의 할당·반환·재사용과 중복 반환 방지.
-- Java matüriisü_ajutuu 256KiB 영역의 크기·첨자 검사와 런타임 ajachitia 중단.
+- Java matüriisü_ajutuu 256KiB 영역의 Ajaꞌapüin·첨자 검사와 런타임 ajachitia 중단.
 - 읽기 전용 JKAP 실행 akotchijuushi_ajutuu, ELF32 alüjalee_ajutuu/ekeroliaa_o_uchikanain 검증, ka_yataayakalü akua_ipaa_ajutuu_a83655ea·인수·aju_itaa_akumajiaa 코드.
 - keetnerü_ajutuu/ka_yataayakalü 페이지 권한 분리, TSS, IDT, PIT 100Hz, ka_yataayakalü CPU 예외 처리 및 실행 시간 상한.
 - PCI RTL8139 폴링 드라이버, ARP, jimatüsü_ajutuu IPv4, UDP 검사합·송수신·대기 제한.
 
-`mem`의 Upper memory는 Multiboot의 1MiB 위쪽 연속 메모리 크기(KiB)이며, 전체 메모리 지도 분석이나 자유 물리 메모리 수치가 아니다. `alloc`은 이미 확보한 waneepiasü matüriisü_ajutuu 안의 작업 alüjalee_ajutuu 번호를 반환한다. 일반 물리 ee_iyalaaya_ajutuu 할당, ejepüsee 공간 또는 ka_yataayakalü 과정 메모리 관리가 아니다.
+`mem`의 Upper memory는 Multiboot의 1MiB 위쪽 연속 메모리 Ajaꞌapüin(KiB)이며, 전체 메모리 지도 분석이나 자유 물리 메모리 수치가 아니다. `alloc`은 이미 확보한 waneepiasü matüriisü_ajutuu 안의 작업 alüjalee_ajutuu 번호를 반환한다. 일반 물리 ee_iyalaaya_ajutuu 할당, ejepüsee 공간 또는 ka_yataayakalü 과정 메모리 관리가 아니다.
 
 ## 명시적인 한계
 
-이 커널은 **ka_yataayakalü 프로그램을 한 번에 하나 실행하는 초기 keetnerü_ajutuu**이다. PIT IRQ0만 사용하며 키보드와 NIC는 폴링한다. ka_yataayakalü CPU 예외는 해당 프로그램을 끝내고 셸로 복귀시키지만 keetnerü_ajutuu 예외는 중단한다. 실행 시간은 약 3초로 제한한다. 완전한 선점 다중 과정 스케줄러, FAT/ext 등 일반 디스크 a_yatawaajiraaya_anaajaalaairua, TCP·DNS·DHCP·IPv6·HTTP, 전체 POSIX, 일반 객체 모델/GC는 아직 없다. 전용 IDE anaajaalaa 보존과 POSIX anaajaalaa/UDP 일부 기능은 구현했다. JVM은 RAM 파일의 단일 클래스를 실행 시 적재하며 일반 ClassLoader나 JAR 로딩은 지원하지 않는다. 네이티브 실행 파일은 akompiraajaa_a_yatawaajiraaya 시 읽기 전용 묶음에 넣으며, 일반 Linux ELF를 실행하는 환경이 아니다. 기존 `../apaaluushi_eejeejetülein/`의 JVM 관리 keetnerü_ajutuu 전체를 이식한 것도 아니다.
+이 커널은 **ka_yataayakalü 프로그램을 한 번에 wane 실행하는 초기 keetnerü_ajutuu**이다. PIT IRQ0만 사용하며 키보드와 NIC는 폴링한다. ka_yataayakalü CPU 예외는 해당 프로그램을 끝내고 셸로 복귀시키지만 keetnerü_ajutuu 예외는 중단한다. 실행 시간은 약 3초로 제한한다. 완전한 선점 다중 과정 스케줄러, FAT/ext 등 일반 디스크 a_yatawaajiraaya_anaajaalaairua, TCP·DNS·DHCP·IPv6·HTTP, 전체 POSIX, 일반 객체 모델/GC는 아직 없다. 전용 IDE anaajaalaa 보존과 POSIX anaajaalaa/UDP 일부 기능은 구현했다. JVM은 RAM 파일의 단일 클래스를 실행 시 적재하며 일반 ClassLoader나 JAR 로딩은 지원하지 않는다. 네이티브 실행 파일은 akompiraajaa_a_yatawaajiraaya 시 읽기 전용 묶음에 넣으며, 일반 Linux ELF를 실행하는 환경이 아니다. 기존 `../apaaluushi_eejeejetülein/`의 JVM 관리 keetnerü_ajutuu 전체를 이식한 것도 아니다.
 
 Java 식별자는 한국어다. 직렬 출력은 이 프로젝트의 한글(BMP 문자)을 UTF-8로 표시한다. VGA는 ajutuu_aneekuushitüjülia ASCII 글꼴만 사용하므로 한글 자리에 `?`가 나온다. aluwataaya 입력도 현재 ASCII만 지원하며 한글 ashajiaakua_ipa_ajutuu·입력기 및 보조 평면 문자 출력은 후속 작업이다. `test`는 작은 배열을 새로 할당하고 GC가 없으므로 무한 반복하지 않는다.
 
@@ -84,7 +84,7 @@ Java 식별자는 한국어다. 직렬 출력은 이 프로젝트의 한글(BMP 
 
 - ELF 직접 부팅 및 GRUB ISO 부팅.
 - Java 자체 시험과 UTF-8 직렬 문구.
-- aluwataaya 도움말·정보·메모리·출력·ajachitia 입력·화면 지우기.
+- aluwataaya Akaaliijiaa·정보·메모리·출력·ajachitia 입력·화면 지우기.
 - 작업 alüjalee_ajutuu 8개 할당, 부족 처리, 반환/중복 반환/재할당.
 - 직렬 줄바꿈·백스페이스·긴 입력 처리.
 - QEMU PS/2 ajüttia_ajutuu 입력으로 `info` 실행, `halt` 정지.

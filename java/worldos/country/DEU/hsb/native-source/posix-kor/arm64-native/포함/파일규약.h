@@ -19,13 +19,13 @@ int pk_unlink(const char *path);
 int pk_ftruncate(int fd, 파일위치형 size);
 int pk_fsync(int fd);
 int pk_size(int fd);
-int 파일열기(const char *경로, int 방식, ...);
+int Dataju_wočinić(const char *경로, int 방식, ...);
 입출력결과형 파일자료읽기(int Dataja, void *자료, size_t 개수);
 입출력결과형 파일자료쓰기(int Dataja, const void *자료, size_t 개수);
 int 파일닫기(int Dataja);
-파일위치형 파일위치옮기기(int Dataja, 파일위치형 거리, int 기준);
+파일위치형 파일위치옮기기(int Dataja, 파일위치형 Zdalenosć, int 기준);
 int 파일이름지우기(const char *경로);
-int 파일길이정하기(int Dataja, 파일위치형 크기);
+int 파일길이정하기(int Dataja, 파일위치형 wulkosć_byte);
 int 파일저장확정(int Dataja);
 int 파일크기(int Dataja);
 #ifdef __cplusplus

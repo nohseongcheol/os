@@ -17,10 +17,10 @@ from 실행 import 명령
 from local_input import create
 
 
-def 정확한값(소켓, 크기):
+def 정확한값(소켓, سائز):
     자료 = bytearray()
-    while len(자료) < 크기:
-        조각 = 소켓.recv(크기 - len(자료))
+    while len(자료) < سائز:
+        조각 = 소켓.recv(سائز - len(자료))
         if not 조각: raise EOFError()
         자료.extend(조각)
     return bytes(자료)
@@ -129,14 +129,14 @@ class 바탕화면연결:
             서버.connect(str(경로))
             # 초기 협상은 순서대로 끝낸다. 이후 출력 가닥만 클라이언트에 쓴다.
             접속자.sendall(정확한값(서버,12))
-            판번호=정확한값(접속자,12)
-            if 판번호 not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
-            서버.sendall(판번호)
+            وَرژَن=정확한값(접속자,12)
+            if وَرژَن not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
+            서버.sendall(وَرژَن)
             개수=정확한값(서버,1);접속자.sendall(개수+정확한값(서버,개수[0]))
             보호정책=정확한값(접속자,1)
             if 보호정책!=b'\x01': raise ValueError('unexpected security type')
             서버.sendall(보호정책)
-            if 판번호==b'RFB 003.008\n':접속자.sendall(정확한값(서버,4))
+            if وَرژَن==b'RFB 003.008\n':접속자.sendall(정확한값(서버,4))
             서버.sendall(정확한값(접속자,1))
             초기값=정확한값(서버,24)
             접속자.sendall(초기값+정확한값(서버,struct.unpack('>I',초기값[20:])[0]))

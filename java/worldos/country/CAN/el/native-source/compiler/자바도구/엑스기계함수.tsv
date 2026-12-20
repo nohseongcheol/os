@@ -15,7 +15,7 @@ kernel	입출력짧은수읽기	(I)I	rt_in16
 kernel	Προετοίμασε_χρήστης_εφαρμογή	()V	rt_user_setup
 kernel	χρήστης_εκκαθαρίζω_Περιεχόμενα	()V	rt_user_clear
 kernel	εκτελώ_χρήστης_εφαρμογή	(II)I	rt_enter_user
-kernel	밀리초	()I	rt_millis
+kernel	χιλιοστό_του_δευτερολέπτου	()I	rt_millis
 kernel	사용자남은밀리초	()I	rt_user_remaining
 kernel	εκτελέσιμο_πακέτο	()I	rt_app_blob
 kernel	εκτελέσιμο_πακέτο_αλλάζω_μέγεθος	()I	rt_app_blob_size

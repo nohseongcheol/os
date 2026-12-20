@@ -30,10 +30,10 @@ public final class 기본분할영역표 {
         }
         List<karolo_ya_tisiki_boleng> 결과 = new ArrayList<karolo_ya_tisiki_boleng>();
         for (int lokela = 0; lokela < 4; lokela++) {
-            int 위치 = 446 + lokela * 16;
-            int 종류 = 첫구역[위치 + 4] & 0xff;
-            long Diriša = 작은순서정수(첫구역, 위치 + 8);
-            long Bogolo = 작은순서정수(첫구역, 위치 + 12);
+            int Boemo = 446 + lokela * 16;
+            int 종류 = 첫구역[Boemo + 4] & 0xff;
+            long Diriša = 작은순서정수(첫구역, Boemo + 8);
+            long Bogolo = 작은순서정수(첫구역, Boemo + 12);
             if (종류 != 0 && Bogolo != 0) {
                 결과.add(new karolo_ya_tisiki_boleng(종류, Diriša, Bogolo));
             }
@@ -41,11 +41,11 @@ public final class 기본분할영역표 {
         return Collections.unmodifiableList(결과);
     }
 
-    private long 작은순서정수(byte[] data, int 위치) {
-        return (data[위치] & 0xffL)
-                | ((data[위치 + 1] & 0xffL) << 8)
-                | ((data[위치 + 2] & 0xffL) << 16)
-                | ((data[위치 + 3] & 0xffL) << 24);
+    private long 작은순서정수(byte[] data, int Boemo) {
+        return (data[Boemo] & 0xffL)
+                | ((data[Boemo + 1] & 0xffL) << 8)
+                | ((data[Boemo + 2] & 0xffL) << 16)
+                | ((data[Boemo + 3] & 0xffL) << 24);
     }
 }
 

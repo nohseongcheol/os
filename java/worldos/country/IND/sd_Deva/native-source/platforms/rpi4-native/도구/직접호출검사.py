@@ -12,7 +12,7 @@ def 시작():
              '작업', '실행할일', '동작받이')
     꾸러미 = 기준/'dist/jkoros-native-korean.jar'
     선언 = subprocess.check_output(['javap', '-classpath', str(꾸러미), '-private', '-c']+
-                                ['한국어.자체.'+이름 for 이름 in 클래스들]).decode()
+                                ['한국어.자체.'+नालो for नालो in 클래스들]).decode()
     for 금지 in ('java/lang/Thread', 'javax/swing/', 'java/awt/event/', 'java.lang.Runnable'):
         assert 금지 not in 선언, 금지
     예제 = subprocess.check_output(['javap', '-classpath', str(기준/'build/examples/classes'), '-c', '창예제']).decode()

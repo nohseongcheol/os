@@ -129,14 +129,14 @@ class Birikme_iş_stoly:
             serwer_baha.connect(str(Ýol))
             # 초기 협상은 순서대로 끝낸다. 이후 출력 가닥만 클라이언트에 쓴다.
             müşderi.sendall(정확한값(serwer_baha,12))
-            판번호=정확한값(müşderi,12)
-            if 판번호 not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
-            serwer_baha.sendall(판번호)
+            Wersiýa=정확한값(müşderi,12)
+            if Wersiýa not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
+            serwer_baha.sendall(Wersiýa)
             개수=정확한값(serwer_baha,1);müşderi.sendall(개수+정확한값(serwer_baha,개수[0]))
             Gorag=정확한값(müşderi,1)
             if Gorag!=b'\x01': raise ValueError('unexpected security type')
             serwer_baha.sendall(Gorag)
-            if 판번호==b'RFB 003.008\n':müşderi.sendall(정확한값(serwer_baha,4))
+            if Wersiýa==b'RFB 003.008\n':müşderi.sendall(정확한값(serwer_baha,4))
             serwer_baha.sendall(정확한값(müşderi,1))
             초기값=정확한값(serwer_baha,24)
             müşderi.sendall(초기값+정확한값(serwer_baha,struct.unpack('>I',초기값[20:])[0]))
@@ -153,10 +153,10 @@ class Birikme_iş_stoly:
                             if gizlin_baha:müşderi.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             müşderi.sendall(bytes([kategoriýa_baha])+머리)
                             for _ in range(항목수):
-                                사각형=정확한값(serwer_baha,12);가로,세로,폭,높이,kodlaşdyrma_baha=struct.unpack('>HHHHi',사각형)
+                                gönüburçluk=정확한값(serwer_baha,12);가로,세로,폭,beýiklik,kodlaşdyrma_baha=struct.unpack('>HHHHi',gönüburçluk)
                                 if kodlaşdyrma_baha!=0:raise ValueError('unexpected framebuffer encoding: '+str(kodlaşdyrma_baha))
-                                müşderi.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                müşderi.sendall(gönüburçluk)
+                                남음=폭*beýiklik*화소바이트
                                 while 남음:
                                     maglumat=정확한값(serwer_baha,min(남음,65536));müşderi.sendall(maglumat);남음-=len(maglumat)
                         elif kategoriýa_baha==1:

@@ -78,8 +78,8 @@ public final class 체계호출 {
         return aktuális_folyamat.파일서술자().Bezárás(서술자);
     }
 
-    public int áthelyez_pozíció(folyamat_ÉRTÉK aktuális_folyamat, int 서술자, int 거리, int teendő_gyök) {
-        return aktuális_folyamat.파일서술자().áthelyez_pozíció(서술자, 거리, teendő_gyök);
+    public int áthelyez_pozíció(folyamat_ÉRTÉK aktuális_folyamat, int 서술자, int táv, int teendő_gyök) {
+        return aktuális_folyamat.파일서술자().áthelyez_pozíció(서술자, táv, teendő_gyök);
     }
 
     public int 서술자복제(folyamat_ÉRTÉK aktuális_folyamat, int 서술자) {

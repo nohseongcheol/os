@@ -4,6 +4,6 @@ package Latviešu.savs;
 /** 한국어로 deklarācija·던지기·잡기를 할 numurs 있는 파일없음예외. */
 public class 파일없음예외 extends ievadizvade_izņēmums {
     public 파일없음예외() { super(); }
-    public 파일없음예외(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public 파일없음예외(String Apraksts) { super(Apraksts); }
+    public String Apraksts() { return getMessage(); }
 }

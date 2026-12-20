@@ -36,7 +36,7 @@ extern int felhasználó_megad(uintptr_t belépési_pont, uintptr_t Sor_tár, ui
 extern void felhasználó_visszaküld(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t gyök_CÍM[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t középpont[4][512] __attribute__((aligned(4096)));
 static uint64_t lap_Lista[felhasználó_lap_DARAB] __attribute__((aligned(4096)));
 static uint8_t Engedélyek_Lista[felhasználó_lap_DARAB];
 static int Aktív, fájllista[16], 리눅스규약;
@@ -101,22 +101,22 @@ static void Állj_IDŐTÚLLÉPÉS(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void START_IDŐTÚLLÉPÉS(void) {
-    uint64_t 간격 = GYAKORISÁG * 2, bekapcsol = 1;
-    határidő_IDŐ = Óra_ÉRTÉK() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(bekapcsol) : "memory");
+    uint64_t Távolság = GYAKORISÁG * 2, bekapcsol = 1;
+    határidő_IDŐ = Óra_ÉRTÉK() + Távolság;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(Távolság), "r"(bekapcsol) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned adatblokk = 0; adatblokk < 4; adatblokk++) {
-        gyök_CÍM[adatblokk] = (uintptr_t)가운데[adatblokk] | 3;
+        gyök_CÍM[adatblokk] = (uintptr_t)középpont[adatblokk] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t CÍM = ((uintptr_t)adatblokk << 30) | ((uintptr_t)순번 << 21);
-            가운데[adatblokk][순번] = CÍM | 1 | hozzáfér_jelölő | felhasználó_nem_végrehajt;
-            if (CÍM >= 0xfc000000ul) 가운데[adatblokk][순번] |= nem_végrehajt_engedély; // Device-nGnRnE
-            else 가운데[adatblokk][순번] |= normál_Memória; // Normal, non-cacheable
+            középpont[adatblokk][순번] = CÍM | 1 | hozzáfér_jelölő | felhasználó_nem_végrehajt;
+            if (CÍM >= 0xfc000000ul) középpont[adatblokk][순번] |= nem_végrehajt_engedély; // Device-nGnRnE
+            else középpont[adatblokk][순번] |= normál_Memória; // Normal, non-cacheable
         }
     }
     for (unsigned MPERC_ÉRTÉK = 0; MPERC_ÉRTÉK < felhasználó_lap_DARAB / 512; MPERC_ÉRTÉK++)
-        가운데[0][(felhasználó_ALAP >> 21) + MPERC_ÉRTÉK] = (uintptr_t)(lap_Lista + MPERC_ÉRTÉK * 512) | 3;
+        középpont[0][(felhasználó_ALAP >> 21) + MPERC_ÉRTÉK] = (uintptr_t)(lap_Lista + MPERC_ÉRTÉK * 512) | 3;
     for (unsigned 순번 = 0; 순번 < felhasználó_lap_DARAB; 순번++) lap_Lista[순번] = (felhasználó_ALAP + 순번 * oldalméret) | kernel_lap;
     uint64_t Memória_attribútum_jegyzék = 0x4400, CÍM_Fordítás_vezérlő = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -267,7 +267,7 @@ static intptr_t natív_Rendszer_hív(felhasználó_doboz *Fájl_bejegyzés) {
         if (첫째값 == 1 || 첫째값 == 2) {
             uint64_t START_kimenet=Óra_ÉRTÉK();
             for (size_t 순번 = 0; 순번 < kódpont; 순번++) fal_Csatorna(첫째값, ((const unsigned char *)MPERC_ÉRTÉK)[순번]);
-            /* 큰 tty를 그린 kernel_ÉRTÉK 시간만 돌려준다. EL0 계산 기한은 늘리지 않는다. */
+            /* 큰 tty를 그린 kernel_ÉRTÉK 시간만 돌려준다. EL0 kalkuláció 기한은 늘리지 않는다. */
             if(interaktív){
                 határidő_IDŐ+=Óra_ÉRTÉK()-START_kimenet;
                 __asm__ volatile("msr cntp_cval_el0, %0; isb" :: "r"(határidő_IDŐ) : "memory");
@@ -384,7 +384,7 @@ static intptr_t natív_Rendszer_hív(felhasználó_doboz *Fájl_bejegyzés) {
     case 21:
         if(kódpont>127)return -22;if(!felhasználó_tartomány(MPERC_ÉRTÉK,kódpont*sizeof(uint32_t),0))return -14;
         return 화면글(tulajdonos_objektum,첫째값,(const uint32_t *)MPERC_ÉRTÉK,kódpont);
-    case 22: // 화면 Méret lekérdez_ÉRTÉK: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // képernyő Méret lekérdez_ÉRTÉK: 0=szélesség, 1=magasság. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t natív_Rendszer_hív(felhasználó_doboz *Fájl_bejegyzés) {
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(felhasználó_doboz *Fájl_bejegyzés) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(Fájl_bejegyzés) : natív_Rendszer_hív(Fájl_bejegyzés);
 }
 static void visszaküld_kernel(felhasználó_doboz *Fájl_bejegyzés, int KR) {
@@ -581,3 +581,14 @@ uintptr_t fal_felhasználó_ellenőriz(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].adat, 잘못된실행항목들[순번].Méret) != felhasználó_végrehajtható_hiba) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(alkalmazáskivétel) user_exception __attribute__((alias("alkalmazáskivétel")));
+extern __typeof__(fal_egyéni_vezérlőelem) board_user_control __attribute__((alias("fal_egyéni_vezérlőelem")));
+extern __typeof__(fal_felhasználó_Fájl) board_user_file __attribute__((alias("fal_felhasználó_Fájl")));
+extern __typeof__(fal_felhasználó_ellenőriz) board_user_validate __attribute__((alias("fal_felhasználó_ellenőriz")));
+extern __typeof__(fal_felhasználó_futtat) board_user_run __attribute__((alias("fal_felhasználó_futtat")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

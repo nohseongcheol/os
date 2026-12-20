@@ -8,7 +8,7 @@ import Svedia.JSweOS.기억공간.쪽관리자;
 import Svedia.JSweOS.입력.입력사건;
 import Svedia.JSweOS.작업.과정;
 import Svedia.JSweOS.체계호출.체계호출;
-import Svedia.JSweOS.파일체계.실행파일적재기;
+import Svedia.JSweOS.Systema_de_files.실행파일적재기;
 import Svedia.JSweOS.핵심.핵심;
 import Svedia.JSweOS.호스트.호스트하드웨어;
 import Svedia.JSweOS.개입중단.개입중단관리자;
@@ -19,8 +19,8 @@ import Svedia.JSweOS.통신망.통신망도구;
 import Svedia.JSweOS.통신망.통신망계층;
 import Svedia.JSweOS.장치.시계;
 import Svedia.JSweOS.서술자.작업상태구역;
-import Svedia.JSweOS.화면.문자화면;
-import Svedia.JSweOS.파일체계.기본분할영역표;
+import Svedia.JSweOS.Screen.문자화면;
+import Svedia.JSweOS.Systema_de_files.기본분할영역표;
 
 public final class 전체시험 {
     private static int 통과수;
@@ -64,22 +64,22 @@ public final class 전체시험 {
         관리자.바이트쓰기(부모공간, 0x1010, (byte) 7);
         쪽관리자.주소공간 자식공간 = 관리자.쓰기시복사복제(부모공간);
         관리자.바이트쓰기(자식공간, 0x1010, (byte) 9);
-        확인(관리자.바이트읽기(부모공간, 0x1010) == 7, "Scribe 시 복사 부모 격리");
-        확인(관리자.바이트읽기(자식공간, 0x1010) == 9, "Scribe 시 복사 자식 Scribe");
+        확인(관리자.바이트읽기(부모공간, 0x1010) == 7, "Scribe 시 Copiar 부모 격리");
+        확인(관리자.바이트읽기(자식공간, 0x1010) == 9, "Scribe 시 Copiar 자식 Scribe");
     }
 
     private static void 파일과과정시험(핵심 커널) {
         byte[] 내용 = "안녕하세요".getBytes(StandardCharsets.UTF_8);
-        커널.파일체계().파일추가("시험", 내용);
+        커널.Systema_de_files().파일추가("시험", 내용);
         과정 부모 = 커널.첫과정();
         체계호출 호출 = 커널.체계호출();
         int 서술자 = 호출.Aperir(부모, "/시험", 체계호출.읽기만);
-        확인(서술자 >= 3, "파일 Aperir");
+        확인(서술자 >= 3, "File Aperir");
 
         byte[] 받을곳 = new byte[내용.length];
-        확인(호출.Lege(부모, 서술자, 받을곳, 받을곳.length) == 내용.length, "파일 Lege");
-        확인(Arrays.equals(내용, 받을곳), "파일 내용");
-        확인(호출.위치옮기기(부모, 서술자, 0, 체계호출.찾기시작) == 0, "파일 위치 이동");
+        확인(호출.Lege(부모, 서술자, 받을곳, 받을곳.length) == 내용.length, "File Lege");
+        확인(Arrays.equals(내용, 받을곳), "File 내용");
+        확인(호출.위치옮기기(부모, 서술자, 0, 체계호출.찾기시작) == 0, "File 위치 이동");
 
         int 복제서술자 = 호출.서술자복제(부모, 서술자);
         확인(복제서술자 >= 0, "서술자 복제");
@@ -99,7 +99,7 @@ public final class 전체시험 {
         확인(호출.사용자식별자() == 0 && 호출.무리식별자() == 0, "사용자와 무리 식별자");
         확인("/".equals(호출.현재작업목록(2)) && 호출.작업목록바꾸기("/") == 0, "현재 작업 목록");
         확인(호출.단말인가(부모, 1), "표준 Exito 단말");
-        확인("JSweOS".equals(호출.체계정보().체계이름()), "체계 정보");
+        확인("JSweOS".equals(호출.체계정보().체계이름()), "systema_de_operation information");
     }
 
     private static void 실행파일시험(핵심 커널) {
@@ -121,10 +121,10 @@ public final class 전체시험 {
 
         실행파일적재기.실행영상 영상 = new 실행파일적재기().검사(자료);
         확인(영상.시작주소() == 0x04001000, "ELF Exeque 주소");
-        확인(영상.구역들().size() == 1 && 영상.구역들().get(0).종류() == 8, "ELF 빈 자료 구역");
+        확인(영상.구역들().size() == 1 && 영상.구역들().get(0).typo() == 8, "ELF 빈 자료 구역");
         int 서술자 = 커널.체계호출().Aperir(커널.첫과정(), "시험", 체계호출.읽기만);
-        확인(커널.체계호출().파일제어(커널.첫과정(), 서술자, 2, 1) == 0, "실행 시 Clauder 설정");
-        확인(커널.체계호출().실행(커널.첫과정(), 자료, new String[] {"시험", "값"}, new String[] {"언어=한국어"}) == 0, "ELF 실행 영상 적재");
+        확인(커널.체계호출().파일제어(커널.첫과정(), 서술자, 2, 1) == 0, "실행 시 Clauder Configuration");
+        확인(커널.체계호출().실행(커널.첫과정(), 자료, new String[] {"시험", "값"}, new String[] {"Lingua=한국어"}) == 0, "ELF 실행 영상 적재");
         확인(커널.첫과정().실행시작주소() == 0x04001000, "실행 Exeque 주소 반영");
         확인(커널.첫과정().실행인자().length == 2 && 커널.첫과정().환경값().length == 1, "실행 인자와 환경");
         확인(!커널.첫과정().파일서술자().열려있음(서술자), "실행 시 서술자 Clauder");
@@ -136,13 +136,13 @@ public final class 전체시험 {
         커널.입력관리().쥐이동(3, -2);
         입력사건 첫사건 = 커널.입력관리().다음사건();
         입력사건 둘째사건 = 커널.입력관리().다음사건();
-        확인(첫사건.사건종류() == 입력사건.종류.키누름, "자판 사건");
+        확인(첫사건.사건종류() == 입력사건.typo.키누름, "자판 사건");
         확인(둘째사건.첫째값() == 3 && 둘째사건.둘째값() == -2, "쥐 이동 사건");
     }
 
     private static void 하드웨어시험(호스트하드웨어 장치) {
         장치.포트바이트쓰기(0x3f8, 0xab);
-        확인(장치.포트바이트읽기(0x3f8) == 0xab, "포트 입출력 경계");
+        확인(장치.포트바이트읽기(0x3f8) == 0xab, "포트 입출력 frontiera");
         확인(장치.직렬기록().contains("JSweOS"), "직렬 기록");
     }
 
@@ -173,7 +173,7 @@ public final class 전체시험 {
 
         주변장치연결관리자 주변장치 = new 주변장치연결관리자();
         주변장치.발견(new 주변장치연결관리자.장치(0x1022, 0x2000, 0xc000, 11));
-        확인(주변장치.찾기(0x1022, 0x2000) != null, "주변 장치 찾기");
+        확인(주변장치.Cercar(0x1022, 0x2000) != null, "주변 장치 Cercar");
 
         byte[] 이더넷틀 = new byte[34];
         이더넷틀[12] = 0x08;
@@ -193,7 +193,7 @@ public final class 전체시험 {
 
         통신망계층 계층 = new 통신망계층();
         int[] 받은수 = new int[1];
-        계층.사용자자료단위등록(7, (자료, Exeque, 길이) -> 받은수[0]++);
+        계층.사용자자료단위등록(7, (자료, Exeque, longitude) -> 받은수[0]++);
         byte[] 틀 = new byte[14 + 20 + 8];
         틀[12] = 0x08;
         틀[13] = 0x00;
@@ -207,26 +207,26 @@ public final class 전체시험 {
     }
 
     private static void 화면과시계시험() {
-        문자화면 화면 = new 문자화면();
-        화면.Exito("가나\n다");
-        확인(화면.문자(0, 0) == '가' && 화면.문자(0, 1) == '다', "문자 화면 Exito");
+        문자화면 Screen = new 문자화면();
+        Screen.Exito("가나\n다");
+        확인(Screen.문자(0, 0) == '가' && Screen.문자(0, 1) == '다', "문자 Screen Exito");
         시계 시계 = new 시계(100);
         for (int 번호 = 0; 번호 < 10; 번호++) {
             시계.틱();
         }
-        확인(시계.지난밀리초() == 100, "시계 틱 변환");
+        확인(시계.지난밀리초() == 100, "시계 틱 Converter");
     }
 
-    private static void 정수쓰기(byte[] 자료, int 위치, int 값) {
-        자료[위치] = (byte) 값;
-        자료[위치 + 1] = (byte) (값 >>> 8);
-        자료[위치 + 2] = (byte) (값 >>> 16);
-        자료[위치 + 3] = (byte) (값 >>> 24);
+    private static void 정수쓰기(byte[] 자료, int 위치, int Valor) {
+        자료[위치] = (byte) Valor;
+        자료[위치 + 1] = (byte) (Valor >>> 8);
+        자료[위치 + 2] = (byte) (Valor >>> 16);
+        자료[위치 + 3] = (byte) (Valor >>> 24);
     }
 
-    private static void 짧은정수쓰기(byte[] 자료, int 위치, int 값) {
-        자료[위치] = (byte) 값;
-        자료[위치 + 1] = (byte) (값 >>> 8);
+    private static void 짧은정수쓰기(byte[] 자료, int 위치, int Valor) {
+        자료[위치] = (byte) Valor;
+        자료[위치 + 1] = (byte) (Valor >>> 8);
     }
 
     private static void 확인(boolean 조건, String Nomine) {

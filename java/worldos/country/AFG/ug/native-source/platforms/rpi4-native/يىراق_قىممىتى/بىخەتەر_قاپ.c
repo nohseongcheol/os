@@ -31,15 +31,15 @@ static struct assh_session_s *ئۇلىنىش_e05f319b;
 static struct assh_channel_s *قانال_كىرگۈزۈش;
 static int 듣는곳=-1,باراۋەرلىك_قىممىتى=-1,인증됨,셸시작됨,بۇيرۇق_تىپ,تاماملىماق_ھالەت=-1,닫을예정,قوزغىتىش_خاتالىق,셸대기중;
 static uintptr_t 접속시각,재접속시각,닫는시각;
-static unsigned char 입력줄[8192],출력줄[65536];
+static unsigned char قۇر_كىرگۈز[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *سۆز_تېكست,unsigned قىممىتى) {
     while(*سۆز_تېكست)보드글자쓰기(*سۆز_تېكست++);
-    char خانا_قىممىتى[12];unsigned 수=0;do{خانا_قىممىتى[수++]='0'+قىممىتى%10;قىممىتى/=10;}while(قىممىتى);
-    while(수)보드글자쓰기(خانا_قىممىتى[--수]);보드글자쓰기(10);
+    char خانا_قىممىتى[12];unsigned سان=0;do{خانا_قىممىتى[سان++]='0'+قىممىتى%10;قىممىتى/=10;}while(قىممىتى);
+    while(سان)보드글자쓰기(خانا_قىممىتى[--سان]);보드글자쓰기(10);
 }
-static assh_status_t تەييارلىماق_ساقلىغۇچ(void *مەلۇمات,void **ئادرېس,size_t چوڭلۇقى,enum assh_alloc_type_e 종류) {
-    (void)مەلۇمات;(void)종류;
+static assh_status_t تەييارلىماق_ساقلىغۇچ(void *مەلۇمات,void **ئادرېس,size_t چوڭلۇقى,enum assh_alloc_type_e تۈر) {
+    (void)مەلۇمات;(void)تۈر;
     if(!چوڭلۇقى){تارقىتىش_يىراق(*ئادرېس);*ئادرېس=0;return ASSH_OK;}
     void *새주소=원격재할당(*ئادرېس,چوڭلۇقى);
     if(!새주소)return ASSH_ERR_MEM;*ئادرېس=새주소;return ASSH_OK;
@@ -48,8 +48,8 @@ static assh_status_t 난수준비(struct assh_context_s *مەلۇمات,const st
     (void)مەلۇمات;(void)ئۇرۇق_قىممىتى;unsigned char 시험[32];int ئۆلچەم=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
     return ئۆلچەم?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *مەلۇمات,uint8_t *ئۆلچەم,size_t ئۇزۇنلۇق_قىممىتى,uint_fast8_t 종류) {
-    (void)مەلۇمات;(void)종류;if(ئۇزۇنلۇق_قىممىتى>65536)return ASSH_ERR_CRYPTO;
+static assh_status_t 난수받기(struct assh_context_s *مەلۇمات,uint8_t *ئۆلچەم,size_t ئۇزۇنلۇق_قىممىتى,uint_fast8_t تۈر) {
+    (void)مەلۇمات;(void)تۈر;if(ئۇزۇنلۇق_قىممىتى>65536)return ASSH_ERR_CRYPTO;
     return 원격난수(ئۆلچەم,ئۇزۇنلۇق_قىممىتى)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *مەلۇمات){(void)مەلۇمات;}
@@ -60,12 +60,12 @@ static void ئاياغ_ئۇلىنىش(void) {
     if(باراۋەرلىك_قىممىتى>=0)ئاياغ_تور(باراۋەرلىك_قىممىتى);باراۋەرلىك_قىممىتى=-1;بۇيرۇق_تىپ=0;تاماملىماق_ھالەت=-1;닫을예정=0;
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
-int 원격입력넣기(const unsigned char *مەلۇمات,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=مەلۇمات[순번];return 수;
+int 원격입력넣기(const unsigned char *مەلۇمات,unsigned سان) {
+    if(سان>sizeof(قۇر_كىرگۈز)-입력수)return -11;
+    for(unsigned 순번=0;순번<سان;순번++)قۇر_كىرگۈز[(입력앞+입력수++)%sizeof(قۇر_كىرگۈز)]=مەلۇمات[순번];return سان;
 }
 int 원격입력(void) {
-    if(!입력수)return -1;int ھەرپ_بەلگە_قىممىتى=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return ھەرپ_بەلگە_قىممىتى;
+    if(!입력수)return -1;int ھەرپ_بەلگە_قىممىتى=قۇر_كىرگۈز[입력앞];입력앞=(입력앞+1)%sizeof(قۇر_كىرگۈز);입력수--;return ھەرپ_بەلگە_قىممىتى;
 }
 void 원격출력(unsigned char ھەرپ_بەلگە_قىممىتى) {
     if(!셸시작됨||닫을예정)return;
@@ -100,8 +100,8 @@ static int تەييارلىماق_قاپ(void) {
     int ئۆلچەم=망주소묶기(ئېغىز_قىممىتى,0,22);if(!ئۆلچەم)ئۆلچەم=연결기다리기(ئېغىز_قىممىتى);
     if(ئۆلچەم<0){ئاياغ_تور(ئېغىز_قىممىتى);return ئۆلچەم;}듣는곳=ئېغىز_قىممىتى;return 0;
 }
-uintptr_t سۇپا_سايىلەش(uintptr_t 종류,uintptr_t مەشغۇلات) {
-    if(종류==1)return(uint32_t)كونترول_يىراق_كۆرسەتكۈچ(مەشغۇلات);
+uintptr_t سۇپا_سايىلەش(uintptr_t تۈر,uintptr_t مەشغۇلات) {
+    if(تۈر==1)return(uint32_t)كونترول_يىراق_كۆرسەتكۈچ(مەشغۇلات);
     if(مەشغۇلات==0){ئاياغ_ئۇلىنىش();if(듣는곳>=0)ئاياغ_تور(듣는곳);듣는곳=-1;return 0;}
     if(مەشغۇلات==1){قوزغىتىش_خاتالىق=تەييارلىماق_قاپ();return(uint32_t)قوزغىتىش_خاتالىق;}
     return(uint32_t)(듣는곳>=0?1:قوزغىتىش_خاتالىق);
@@ -137,7 +137,7 @@ static void 요청처리(struct assh_event_request_s *ھادىسە) {
         for(unsigned 순번=0;순번<ئۇزۇنلۇق_قىممىتى;순번++)if(!بۇيرۇق[순번])return;
         بۇيرۇق_تىپ=1;
     }else if(!같은말(&ھادىسە->type,"shell")||ھادىسە->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<ئۇزۇنلۇق_قىممىتى+2)return;
+    if(sizeof(قۇر_كىرگۈز)-입력수<ئۇزۇنلۇق_قىممىتى+2)return;
     const unsigned char 지움=21,끝=13;
     원격입력넣기(&지움,1);if(ئۇزۇنلۇق_قىممىتى)원격입력넣기(بۇيرۇق,ئۇزۇنلۇق_قىممىتى);원격입력넣기(&끝,1);
     셸시작됨=1;ھادىسە->reply=ASSH_CONNECTION_REPLY_SUCCESS;
@@ -146,37 +146,37 @@ static void 요청처리(struct assh_event_request_s *ھادىسە) {
 void 원격살피기(void) {
     원격화면살피기();
     if(듣는곳<0)return;
-    uintptr_t 지금=보드밀리초();
-    if(باراۋەرلىك_قىممىتى<0){if(지금<재접속시각)return;باراۋەرلىك_قىممىتى=망연결받기(듣는곳);if(باراۋەرلىك_قىممىتى<0)return;
-        접속시각=지금;assh_status_t خاتالىق=assh_session_create(كونتېكست_قىممىتى,&ئۇلىنىش_e05f319b);
+    uintptr_t دەرھال=보드밀리초();
+    if(باراۋەرلىك_قىممىتى<0){if(دەرھال<재접속시각)return;باراۋەرلىك_قىممىتى=망연결받기(듣는곳);if(باراۋەرلىك_قىممىتى<0)return;
+        접속시각=دەرھال;assh_status_t خاتالىق=assh_session_create(كونتېكست_قىممىتى,&ئۇلىنىش_e05f319b);
         if(خاتالىق){ئۇلىنىش_e05f319b=0;진단("SSH session error ",خاتالىق);ئاياغ_ئۇلىنىش();return;}}
-    if((!인증됨&&지금-접속시각>30000)||닫을예정==2||(닫을예정&&지금>=닫는시각)){ئاياغ_ئۇلىنىش();return;}
+    if((!인증됨&&دەرھال-접속시각>30000)||닫을예정==2||(닫을예정&&دەرھال>=닫는시각)){ئاياغ_ئۇلىنىش();return;}
     if(قانال_كىرگۈزۈش&&셸시작됨&&!닫을예정) {
-        if(출력수){size_t 수=sizeof(출력줄)-출력앞;if(수>출력수)수=출력수;if(수>2048)수=2048;
-            assh_status_t خاتالىق=assh_channel_data(قانال_كىرگۈزۈش,출력줄+출력앞,&수);
-            if(!خاتالىق){출력앞=(출력앞+수)%sizeof(출력줄);출력수-=수;}
+        if(출력수){size_t سان=sizeof(출력줄)-출력앞;if(سان>출력수)سان=출력수;if(سان>2048)سان=2048;
+            assh_status_t خاتالىق=assh_channel_data(قانال_كىرگۈزۈش,출력줄+출력앞,&سان);
+            if(!خاتالىق){출력앞=(출력앞+سان)%sizeof(출력줄);출력수-=سان;}
             else if(خاتالىق!=ASSH_NO_DATA){ئاياغ_ئۇلىنىش();return;}
         }
         if(تاماملىماق_ھالەت>=0&&!출력수){unsigned char ھالەت_قىممىتى[4];assh_store_u32(ھالەت_قىممىتى,(uint32_t)تاماملىماق_ھالەت);
             if(assh_request(ئۇلىنىش_e05f319b,قانال_كىرگۈزۈش,"exit-status",11,ھالەت_قىممىتى,4,0)||assh_channel_eof(قانال_كىرگۈزۈش)||assh_channel_close(قانال_كىرگۈزۈش)) {ئاياغ_ئۇلىنىش();return;}
-            닫을예정=1;닫는시각=지금+3000;
+            닫을예정=1;닫는시각=دەرھال+3000;
         }
     }
     for(unsigned 차례=0;차례<16;차례++) {
         struct assh_event_s ھادىسە;
-        if(!assh_event_get(ئۇلىنىش_e05f319b,&ھادىسە,지금/1000)){ئاياغ_ئۇلىنىش();return;}
+        if(!assh_event_get(ئۇلىنىش_e05f319b,&ھادىسە,دەرھال/1000)){ئاياغ_ئۇلىنىش();return;}
         assh_status_t خاتالىق=ASSH_OK;int 쉬기=0,끊기=0;
         switch(ھادىسە.id) {
         case ASSH_EVENT_READ: {
-            int 수=통신읽기(باراۋەرلىك_قىممىتى,ھادىسە.transport.read.buf.data,ھادىسە.transport.read.buf.size);
-            if(수>0)ھادىسە.transport.read.transferred=수;
-            else if(수==-11)쉬기=1;else 끊기=1;
+            int سان=통신읽기(باراۋەرلىك_قىممىتى,ھادىسە.transport.read.buf.data,ھادىسە.transport.read.buf.size);
+            if(سان>0)ھادىسە.transport.read.transferred=سان;
+            else if(سان==-11)쉬기=1;else 끊기=1;
             break;
         }
         case ASSH_EVENT_WRITE: {
-            int 수=통신쓰기(باراۋەرلىك_قىممىتى,ھادىسە.transport.write.buf.data,ھادىسە.transport.write.buf.size);
-            if(수>0)ھادىسە.transport.write.transferred=수;
-            else if(수==-11)쉬기=1;else 끊기=1;
+            int سان=통신쓰기(باراۋەرلىك_قىممىتى,ھادىسە.transport.write.buf.data,ھادىسە.transport.write.buf.size);
+            if(سان>0)ھادىسە.transport.write.transferred=سان;
+            else if(سان==-11)쉬기=1;else 끊기=1;
             break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_METHODS:
@@ -203,15 +203,15 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *مەلۇمات=&ھادىسە.connection.channel_data;
             if(!셸시작됨||مەلۇمات->ch!=قانال_كىرگۈزۈش||مەلۇمات->ext){끊기=1;break;}
-            unsigned 수=مەلۇمات->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
-            for(unsigned 순번=0;순번<수;순번++)if(مەلۇمات->data.data[순번]==4){تاماملىماق_ھالەت=0;수=순번;مەلۇمات->transferred=مەلۇمات->data.size;break;}
-            원격입력넣기(مەلۇمات->data.data,수);if(!مەلۇمات->transferred)مەلۇمات->transferred=수;
-            if(!수&&تاماملىماق_ھالەت<0)쉬기=1;
+            unsigned سان=مەلۇمات->data.size;if(سان>sizeof(قۇر_كىرگۈز)-입력수)سان=sizeof(قۇر_كىرگۈز)-입력수;
+            for(unsigned 순번=0;순번<سان;순번++)if(مەلۇمات->data.data[순번]==4){تاماملىماق_ھالەت=0;سان=순번;مەلۇمات->transferred=مەلۇمات->data.size;break;}
+            원격입력넣기(مەلۇمات->data.data,سان);if(!مەلۇمات->transferred)مەلۇمات->transferred=سان;
+            if(!سان&&تاماملىماق_ھالەت<0)쉬기=1;
             break;
         }
         case ASSH_EVENT_CHANNEL_EOF: break; /* stdin EOF does not close stdout. */
         case ASSH_EVENT_CHANNEL_CLOSE:
-        case ASSH_EVENT_CHANNEL_ABORT: قانال_كىرگۈزۈش=0;셸시작됨=0;닫을예정=1;닫는시각=지금+1000;break;
+        case ASSH_EVENT_CHANNEL_ABORT: قانال_كىرگۈزۈش=0;셸시작됨=0;닫을예정=1;닫는시각=دەرھال+1000;break;
         case ASSH_EVENT_SESSION_ERROR: 인증됨=셸시작됨=0;진단("SSH error ",ھادىسە.session.error.code);끊기=1;break;
         case ASSH_EVENT_DISCONNECT: 끊기=1;break;
         default: break;

@@ -92,3 +92,5 @@ int umsebenzisi_qala(int 미사용값) {
     }
     mp_deinit(); return isimo_inani;
 }
+
+extern __typeof__(umsebenzisi_qala) user_start __attribute__((alias("umsebenzisi_qala")));

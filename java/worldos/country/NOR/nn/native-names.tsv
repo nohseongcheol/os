@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_Ord	functional-proposal
+test_언어	test_Språk	functional-proposal
 가닥	tråd_VALUE	functional-proposal
 가닥객체	tråd_objekt	functional-proposal
 가닥대상	tråd_mål	functional-proposal
@@ -20,13 +22,16 @@ original	localized	status
 가상주소	virtuell_adresse	functional-proposal
 가상표시장치	virtuell_vise	functional-proposal
 가상호출	virtuell_CALL	functional-proposal
+가운데	midt	functional-proposal
 가져오기	TAKE_VALUE	functional-proposal
 가지	grein_VALUE	functional-proposal
+간격	Mellomrom	functional-proposal
 감시	skjerm_VALUE	functional-proposal
 감시경로	skjerm_bane	functional-proposal
 값	VALUE	functional-proposal
 값269	VALUE_269	functional-proposal
 값길이	VALUE_lengd	functional-proposal
+개발	utvikling	functional-proposal
 개수	vare_COUNT	functional-proposal
 개인설정	personlege_innstillingar	functional-proposal
 개인쪽	privat_side	functional-proposal
@@ -36,6 +41,7 @@ original	localized	status
 객체	objekt_VALUE	functional-proposal
 객체참조	objekt_Oppslagsverk	functional-proposal
 갱신	oppdatere	functional-proposal
+거리	avstand	functional-proposal
 거부	avvise_VALUE	functional-proposal
 거짓	FALSE_VALUE	functional-proposal
 검사수	sjekk_COUNT	functional-proposal
@@ -57,6 +63,7 @@ original	localized	status
 결과자료	forretningsmål_data	functional-proposal
 겹	overlegg_VALUE	functional-proposal
 겹찾기	Søk_duplikat	functional-proposal
+경계	grense	functional-proposal
 경로	STIGE	functional-proposal
 경로검사	sjekk_bane	functional-proposal
 경로길이	bane_lengd	functional-proposal
@@ -106,6 +113,7 @@ original	localized	status
 구역크기	del_endre_storleik	functional-proposal
 구역표위치	del_tabell_plassere	functional-proposal
 구역항목크기	del_oppføring_endre_storleik	functional-proposal
+구현	gjennomføring	functional-proposal
 구획	segment_VALUE	functional-proposal
 구획파일	partisjon_fil	functional-proposal
 권한	løyve_VALUE	functional-proposal
@@ -131,6 +139,7 @@ original	localized	status
 글바이트	SMS_byte	functional-proposal
 글보내기	sende_SMS	functional-proposal
 글상자	tekstboks	functional-proposal
+글쇠	tast	functional-proposal
 글쇠기호	tast_symbol	functional-proposal
 글쇠넣기	feed_tast	functional-proposal
 글쇠누르기	trykkje_tast	functional-proposal
@@ -193,6 +202,8 @@ original	localized	status
 길이주소	lengd_ADDRESS	functional-proposal
 길이포인터	lengd_peikar	functional-proposal
 깃발	flagg_VALUE	functional-proposal
+깊이	Djupn	functional-proposal
+까닭	opphav	functional-proposal
 꺼내기	POP_VALUE	functional-proposal
 꼬리	side_VALUE_906127f7	functional-proposal
 꼬리표들	Merke_Liste	functional-proposal
@@ -215,6 +226,8 @@ original	localized	status
 끝주소	avslutte_ADDRESS	functional-proposal
 끼워넣기	Set_inn	functional-proposal
 나눔	divisjon_forretningsmål	functional-proposal
+나라	land	functional-proposal
+나중에	Seinare	functional-proposal
 내려받기	laste_ned	functional-proposal
 내보낼함수	eksportere_metode	functional-proposal
 내부값	lokal	functional-proposal
@@ -222,12 +235,16 @@ original	localized	status
 내용길이	Innhald_lengd	functional-proposal
 내용시작	Innhald_START	functional-proposal
 내용자료	nyttelast_data	functional-proposal
+너비	breidd	functional-proposal
 넘침	overflyt_VALUE	functional-proposal
 넘침여부	overflyt	functional-proposal
+넷째	fjerde	functional-proposal
+높이	høgd	functional-proposal
 누르기	klikk_knapp	functional-proposal
 누름	trykkje_VALUE	functional-proposal
 다리	bru_VALUE	functional-proposal
 다리형	bru_TYPE	functional-proposal
+다섯째	femte	functional-proposal
 다음	Neste_vare	functional-proposal
 다음가닥	Neste_tråd	functional-proposal
 다음과정	Neste_Prosess	functional-proposal
@@ -262,6 +279,7 @@ original	localized	status
 대화가능	informasjonsteknologi_interaktiv	functional-proposal
 대화허용	Tillat_interaktiv	functional-proposal
 대화형	interaktiv	functional-proposal
+덧셈	addisjon	functional-proposal
 도구	Verktøy	functional-proposal
 도구글자	verktøy_teikn	functional-proposal
 도구닫기	verktøy_Lukk	functional-proposal
@@ -287,6 +305,8 @@ original	localized	status
 되돌림변경	angre_Endringar	functional-proposal
 되돌림자료	angre_data	functional-proposal
 되돌림저장	kontrollpunkt	functional-proposal
+둘	to	functional-proposal
+둘째	andre	functional-proposal
 둘째값	SECOND_VALUE	functional-proposal
 둘째글자	SECOND_teikn	functional-proposal
 둘째사건	SECOND_hending	functional-proposal
@@ -301,9 +321,11 @@ original	localized	status
 들어가기	skrive_inn	functional-proposal
 등록	registrere_oppføring	functional-proposal
 따옴표	Sitat	functional-proposal
+뜻	tyding	functional-proposal
 라이브러리	bibliotek	functional-proposal
 라이선스검토	lisens_omtale	functional-proposal
 로그	LOG_VALUE	functional-proposal
+마감	tidsfrist	functional-proposal
 마디	node_VALUE	functional-proposal
 마디이름	node_namn	functional-proposal
 마련	tildele_VALUE	functional-proposal
@@ -410,6 +432,7 @@ original	localized	status
 문자자료	teikn_buffer	functional-proposal
 문자화면	teikn_vise	functional-proposal
 문장	uttrykk_VALUE	functional-proposal
+밀리초	millisekund	functional-proposal
 밀어올리기	rulle	functional-proposal
 밑	BASE_VALUE	functional-proposal
 바꾸기	REPLACE_VALUE	functional-proposal
@@ -445,6 +468,7 @@ original	localized	status
 받음	godta_kontakt	functional-proposal
 방송	kringkasting_VALUE	functional-proposal
 방식	metode_MODE	functional-proposal
+방향	lei	functional-proposal
 배열	ARRAY_VALUE	functional-proposal
 배열길이	ARRAY_lengd	functional-proposal
 배열돌려주기	levere_tilbake_ARRAY	functional-proposal
@@ -462,6 +486,7 @@ original	localized	status
 배치정책	Oppsett_policy	functional-proposal
 배치조건	Oppsett_tilstand	functional-proposal
 배치참조	Oppsett_Oppslagsverk	functional-proposal
+배포	Fordeling	functional-proposal
 번역	TRANSLATE_kjelde	functional-proposal
 번역단위	Omsetjing_leksjon	functional-proposal
 번역오류	Omsetjing_feil	functional-proposal
@@ -574,6 +599,7 @@ original	localized	status
 빌드하기	bygg	functional-proposal
 뿌리	rot_VALUE	functional-proposal
 뿌리주소	rot_ADDRESS	functional-proposal
+사각형	rektangel	functional-proposal
 사건	Hending	functional-proposal
 사건들	Hendingar_Liste	functional-proposal
 사건목록	hending_Liste	functional-proposal
@@ -648,7 +674,10 @@ original	localized	status
 상태예외	status_unntak	functional-proposal
 상태포트	merkje_port	functional-proposal
 상호통신망등록	registrere_IP	functional-proposal
+새라이브러리	Nytt_bibliotek	functional-proposal
 새번호	Nytt_nummer	functional-proposal
+새이름	Nytt_namn	functional-proposal
+색	farge	functional-proposal
 색인	LOOKUP_INDEX	functional-proposal
 생성	generere	functional-proposal
 서버	tenar_VALUE	functional-proposal
@@ -661,6 +690,7 @@ original	localized	status
 선택	merkt_område_VALUE	functional-proposal
 선택기	veljar_a916db4e	functional-proposal
 선택사항	Alternativ	functional-proposal
+설명	Skildring	functional-proposal
 설정	Innstillingar	functional-proposal
 설정값	Innstillingar_VALUE	functional-proposal
 설정경로	Innstillingar_bane	functional-proposal
@@ -671,10 +701,12 @@ original	localized	status
 설정확인	stadfeste_Innstillingar	functional-proposal
 설치	installere_VALUE	functional-proposal
 설치경로	installasjon_bane	functional-proposal
+성공	suksess	functional-proposal
 세로	vertikalvising_plassere	functional-proposal
 세로이동	vertikalvising	functional-proposal
 세로좌표	Y_koordinat	functional-proposal
 셈통	teljar_VALUE	functional-proposal
+셋째	tredje	functional-proposal
 셸	grensesnitt	functional-proposal
 셸과터미널	grensesnitt_AND_Terminal	functional-proposal
 셸대기중	grensesnitt_Ventar	functional-proposal
@@ -690,6 +722,8 @@ original	localized	status
 소유	eigar_VALUE	functional-proposal
 소유자	eigar_objekt	functional-proposal
 소유종	eigar	functional-proposal
+소켓	Socket	functional-proposal
+속도	hastigheit	functional-proposal
 속성	attributt_VALUE	functional-proposal
 속성값	attributt_data	functional-proposal
 속성들	attributt	functional-proposal
@@ -705,7 +739,9 @@ original	localized	status
 수동연결	manuell_kontakt	functional-proposal
 수동연결준비	Klargjer_manuell_kontakt	functional-proposal
 수들	COUNT_Liste	functional-proposal
+수량	kvantum	functional-proposal
 수문자	siffer_teikn	functional-proposal
+수정	Endra	functional-proposal
 순서	rekkjefølgje_VALUE	functional-proposal
 순서들	rekkjefølgje_Liste	functional-proposal
 순환	Syklus_VALUE	functional-proposal
@@ -773,6 +809,7 @@ original	localized	status
 쓰기위치	skrive_plassere	functional-proposal
 씨앗	startverdi_VALUE	functional-proposal
 씨앗상태	startverdi_status	functional-proposal
+아래	Nedst	functional-proposal
 아이피	IP_adresse	functional-proposal
 안내	Viktig_eb81d7d9	functional-proposal
 안내문	spørsmål	functional-proposal
@@ -836,6 +873,7 @@ original	localized	status
 예외종	unntak_time	functional-proposal
 예외참조	unntak_Oppslagsverk	functional-proposal
 예외처리	handtak_unntak	functional-proposal
+예제	Døme	functional-proposal
 오류	FEIL	functional-proposal
 오류값	feilkode	functional-proposal
 오류번호	feilnummer	functional-proposal
@@ -855,8 +893,10 @@ original	localized	status
 외부접속안내	ekstern_kontakt_guide	functional-proposal
 외부참조	ekstern_Oppslagsverk	functional-proposal
 왼	LEFT_VALUE	functional-proposal
+왼쪽	venstre	functional-proposal
 요소	element_VALUE	functional-proposal
 요약	samandrag_VALUE	functional-proposal
+용량	kapasitet	functional-proposal
 우편자료	postboks_data	functional-proposal
 우편함	postboks	functional-proposal
 우편함주소	postboks_ADDRESS	functional-proposal
@@ -890,6 +930,7 @@ original	localized	status
 원소형식	komponent	functional-proposal
 원천	eldre_kjelde	functional-proposal
 원천파일	eldre_kjelde_Filer	functional-proposal
+위	Øvst	functional-proposal
 위쪽기억크기	UPPER_Minne_endre_storleik	functional-proposal
 위치	Posisjon	functional-proposal
 위치값	plassere_VALUE	functional-proposal
@@ -904,6 +945,7 @@ original	localized	status
 유형	TYPE_kategori	functional-proposal
 유효무리식별자	effektiv_gruppe_identifikator	functional-proposal
 유효사용자식별자	effektiv_UID	functional-proposal
+음수	Negativ	functional-proposal
 응답	svare	functional-proposal
 응답크기	svare_endre_storleik	functional-proposal
 이더넷등록	registrere_Ethernet	functional-proposal
@@ -932,6 +974,8 @@ original	localized	status
 이름형식	namn_format	functional-proposal
 이미지	bygg_IMAGE	functional-proposal
 이용허락파일	lisens	functional-proposal
+이유	grunn	functional-proposal
+이후	Etter	functional-proposal
 인수	Argument	functional-proposal
 인수기억	argument_Minne	functional-proposal
 인수목록	argument_Liste	functional-proposal
@@ -959,6 +1003,8 @@ original	localized	status
 읽기작업	Lesar	functional-proposal
 읽기전용	skriveverna_VALUE	functional-proposal
 읽기전용값	skriveverna_CODE	functional-proposal
+입력	Inndata	functional-proposal
+입력줄	Inndatalinje	functional-proposal
 입력칸	SMS_felt	functional-proposal
 입출력	I_U	functional-proposal
 입출력예외	I_U_unntak	functional-proposal
@@ -984,6 +1030,7 @@ original	localized	status
 자리	plassere_INDEX	functional-proposal
 자리값	INDEX_VALUE	functional-proposal
 자릿값	siffer	functional-proposal
+자바	Programmeringsspråket_Java	functional-proposal
 자식	underordna_VALUE	functional-proposal
 자식공간	underordna_område	functional-proposal
 자식식별자	underordna_identifikator	functional-proposal
@@ -1052,6 +1099,7 @@ original	localized	status
 접근	tilgang_oppføring	functional-proposal
 접근값	tilgang_VALUE	functional-proposal
 접근권한	løyve	functional-proposal
+접두	Førefeste	functional-proposal
 접면수	grensesnitt_COUNT	functional-proposal
 접속	kontakt_e05f319b	functional-proposal
 접속번호	portnummer	functional-proposal
@@ -1068,6 +1116,7 @@ original	localized	status
 정수읽기	dele_opp_heiltal	functional-proposal
 정수저장	Store_heiltal	functional-proposal
 정수형	heiltal_TYPE	functional-proposal
+정의	definisjon	functional-proposal
 정적	statisk_VALUE	functional-proposal
 정적원문	statisk_kjelde	functional-proposal
 정적파일	statisk_fil	functional-proposal
@@ -1085,6 +1134,7 @@ original	localized	status
 제어연결	styring	functional-proposal
 제어열처리	handtak_styring_SEQUENCE	functional-proposal
 제이코로스	JNorOS	functional-proposal
+제한	Avgrensing	functional-proposal
 제한시간	tidsgrense	functional-proposal
 조건	tilstand	functional-proposal
 조회	spørjing_VALUE	functional-proposal
@@ -1200,15 +1250,19 @@ original	localized	status
 처리	Prosess_VALUE_oppføring	functional-proposal
 처리방식	Prosess_MODE	functional-proposal
 첨자	senka_skrift_VALUE	functional-proposal
+첫째	første	functional-proposal
 체계	operativsystem_VALUE	functional-proposal
 체계도구	system_verktøy	functional-proposal
 체계이름	system_namn	functional-proposal
 체계정보	system_Detaljar	functional-proposal
 체계조회	spørjing_system	functional-proposal
+초	sekund	functional-proposal
 초기화	starte	functional-proposal
 초점	Fokus	functional-proposal
 초점요소	Fokus_f7e69dab	functional-proposal
 최근	nyaste_VALUE	functional-proposal
+최대	maksimum	functional-proposal
+최소	minimum	functional-proposal
 추적기록	spor_LOG	functional-proposal
 출력	Utdata	functional-proposal
 출력파일	utdatafil	functional-proposal
@@ -1232,6 +1286,7 @@ original	localized	status
 커널해시	kjerne_hash	functional-proposal
 커서	markør_VALUE	functional-proposal
 컴파일	byggje_kjelde	functional-proposal
+컴파일러	kompilator	functional-proposal
 코드	CODE_VALUE	functional-proposal
 코드길이	CODE_lengd	functional-proposal
 코드상수	CODE_konstant	functional-proposal
@@ -1285,6 +1340,7 @@ original	localized	status
 통과수	sende_COUNT	functional-proposal
 통로	kanal_oppføring	functional-proposal
 통로번호	kanal	functional-proposal
+통신	kommunikasjon	functional-proposal
 통신기억	Nettverk_Minne	functional-proposal
 통신다리	Nettverk_bru	functional-proposal
 통신다리항목	Nettverk_bru_oppføring	functional-proposal
@@ -1312,6 +1368,7 @@ original	localized	status
 통신종단점만들기	Opprett_endepunkt	functional-proposal
 통신주소묶기	BIND_ADDRESS	functional-proposal
 통신창구	Nettverk_port	functional-proposal
+특수	Spesiell	functional-proposal
 특수문자	spesialteikn	functional-proposal
 틀	rute_INDEX	functional-proposal
 틀명령	rute_instruksjon	functional-proposal
@@ -1373,6 +1430,7 @@ original	localized	status
 파일호출	fil_Samtalar	functional-proposal
 파일흐름호출	fil_Stream_CALL	functional-proposal
 판	versjon_VALUE	functional-proposal
+판번호	Versjon	functional-proposal
 판이름	versjon_namn	functional-proposal
 패턴	mønster_VALUE	functional-proposal
 편집	redigere_VALUE	functional-proposal
@@ -1423,10 +1481,13 @@ original	localized	status
 프로그램머리크기	app_hode_endre_storleik	functional-proposal
 프로그램머리항목크기	app_hode_oppføring_endre_storleik	functional-proposal
 프로그램실행	køyre_app	functional-proposal
+플래그	Flagg	functional-proposal
 필드	felt_VALUE_0f39cf1c	functional-proposal
 필드상수	felt_konstant	functional-proposal
 필드수	felt_COUNT_7de3ee76	functional-proposal
 필드이름	feltnamn	functional-proposal
+하나	éin	functional-proposal
+하드웨어	maskinvare	functional-proposal
 한국	Noreg	functional-proposal
 할당	tildele_Lagring	functional-proposal
 할당마당	tildeling_Arena	functional-proposal
@@ -1517,6 +1578,7 @@ original	localized	status
 확인합	kontroll_kontrollsum	functional-proposal
 확장	filtype_VALUE	functional-proposal
 확장오류	filtype_feil	functional-proposal
+환경	Omgivnadar	functional-proposal
 활동시각	Aktivitet	functional-proposal
 활성	aktiv	functional-proposal
 활성인가	informasjonsteknologi_aktiv	functional-proposal

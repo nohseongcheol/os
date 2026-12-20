@@ -2,7 +2,7 @@ PYTHON ?= python3
 QEMU ?= qemu-system-i386
 AS ?= as
 LD ?= ld
-SOURCES := $(sort $(wildcard 원문/*.java))
+SOURCES := $(sort $(wildcard Lakkadda_maddaa/*.java))
 COMPILER := ../compiler/미리번역.sh
 COMPILER_SOURCES := $(wildcard ../compiler/자바도구/*)
 IP_CONFIG_TOOL := ../platforms/rpi4-native/tools/ip_config.py
@@ -23,14 +23,14 @@ build:
 	mkdir -p build
 
 build/java.o: $(SOURCES) $(COMPILER) $(COMPILER_SOURCES) ../compiler/실행지원.s FORCE | build
-	$(PYTHON) $(IP_CONFIG_TOOL) --root .. --java 원문/통신망.java build/network-source/통신망.java
-	sh $(COMPILER) --target kernel --entry 핵심.시작 --export kernel_dispatch=체계호출.처리 -o $@ $(filter-out 원문/통신망.java,$(SOURCES)) build/network-source/통신망.java
+	$(PYTHON) $(IP_CONFIG_TOOL) --root .. --java Lakkadda_maddaa/통신망.java build/network-source/통신망.java
+	sh $(COMPILER) --target kernel --entry 핵심.시작 --export kernel_dispatch=체계호출.처리 -o $@ $(filter-out Lakkadda_maddaa/통신망.java,$(SOURCES)) build/network-source/통신망.java
 
 build/boot.o: 부팅/진입.s | build
 	$(AS) --32 -o $@ $<
 
-build/java-files.bin: FORCE 도구/자바파일묶기.py | build
-	$(PYTHON) 도구/자바파일묶기.py -o $@ $(JAVA_FILES)
+build/java-files.bin: FORCE Meeshaalee/자바파일묶기.py | build
+	$(PYTHON) Meeshaalee/자바파일묶기.py -o $@ $(JAVA_FILES)
 
 build/user.o: 부팅/사용자.s build/java-files.bin | build
 	$(AS) --32 -o $@ $<
@@ -56,8 +56,8 @@ $(POSIX_OBJECTS): build/posix-ready
 
 apps: $(USER_OBJECTS) $(POSIX_OBJECTS)
 
-build/apps.bin: $(USER_OBJECTS) $(POSIX_OBJECTS) 사용자/프로그램.mk 도구/묶기.py
-	$(PYTHON) 도구/묶기.py -o $@ $(foreach app,$(APP_NAMES) $(POSIX_NAMES),$(app)=build/apps/$(app).elf)
+build/apps.bin: $(USER_OBJECTS) $(POSIX_OBJECTS) 사용자/프로그램.mk Meeshaalee/묶기.py
+	$(PYTHON) Meeshaalee/묶기.py -o $@ $(foreach app,$(APP_NAMES) $(POSIX_NAMES),$(app)=build/apps/$(app).elf)
 
 build/apps.o: build/apps.bin 부팅/실행묶음.s
 	$(AS) --32 -o $@ 부팅/실행묶음.s
@@ -81,8 +81,8 @@ run-gui: build/kernel.iso
 	$(QEMU) -m 64M -cdrom $< $(NET_ARGS) $(STORE_ARGS) -serial stdio -no-reboot
 
 .PHONY: run-store
-build/files.img: 도구/저장매체만들기.py | build
-	$(PYTHON) 도구/저장매체만들기.py $@
+build/files.img: Meeshaalee/저장매체만들기.py | build
+	$(PYTHON) Meeshaalee/저장매체만들기.py $@
 run-store: build/files.img
 	$(MAKE) run STORE_ARGS='-drive file=build/files.img,format=raw,if=ide,index=0'
 

@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** 디스크 sgrìobh 없이 동작하는 작은 직렬/PS2 명령해석기. */
 public final class 명령해석기 {
-    static int[] 입력 = new int[128];
+    static int[] Innteart = new int[128];
     static int faid_VALUE = 0;
     static boolean 앞줄복귀 = false;
     static boolean loidhne_taomadh = false;
@@ -9,8 +9,8 @@ public final class 명령해석기 {
     static boolean àithne(String Ainm) {
         if (faid_VALUE < Ainm.length()) return false;
         for (int INDEX = 0; INDEX < Ainm.length(); INDEX++)
-            if (입력[INDEX] != Ainm.charAt(INDEX)) return false;
-        return faid_VALUE == Ainm.length() || 입력[Ainm.length()] == ' ';
+            if (Innteart[INDEX] != Ainm.charAt(INDEX)) return false;
+        return faid_VALUE == Ainm.length() || Innteart[Ainm.length()] == ' ';
     }
 
     static void show_cuideachadh() {
@@ -28,17 +28,17 @@ public final class 명령해석기 {
             SMS_tèirmineal.sgrìobh("Sync: "); SMS_tèirmineal.수쓰기(tomhas); SMS_tèirmineal.문자(10);
         }
         else if (àithne("ls")) cuimhne_siostam_fhaidhlichean.cur_a_steach_Liosta();
-        else if (àithne("edit")) cuimhne_siostam_fhaidhlichean.àithne(입력, 4, faid_VALUE, 0);
-        else if (àithne("cat")) cuimhne_siostam_fhaidhlichean.àithne(입력, 3, faid_VALUE, 1);
-        else if (àithne("rm")) cuimhne_siostam_fhaidhlichean.àithne(입력, 2, faid_VALUE, 2);
+        else if (àithne("edit")) cuimhne_siostam_fhaidhlichean.àithne(Innteart, 4, faid_VALUE, 0);
+        else if (àithne("cat")) cuimhne_siostam_fhaidhlichean.àithne(Innteart, 3, faid_VALUE, 1);
+        else if (àithne("rm")) cuimhne_siostam_fhaidhlichean.àithne(Innteart, 2, faid_VALUE, 2);
         else if (àithne("java") || àithne("javac")) {
-            int tomhas = 실행관리.gnìomhaich_àithne(입력, 0, faid_VALUE);
+            int tomhas = 실행관리.gnìomhaich_àithne(Innteart, 0, faid_VALUE);
             SMS_tèirmineal.sgrìobh("Exit: "); SMS_tèirmineal.수쓰기(tomhas); SMS_tèirmineal.문자(10);
         }
         else if (àithne("apps")) 실행관리.cur_a_steach_Liosta();
         else if (àithne("net")) lìonra_stac.cor_VALUE();
         else if (àithne("run")) {
-            int tomhas = 실행관리.gnìomhaich_àithne(입력, 3, faid_VALUE);
+            int tomhas = 실행관리.gnìomhaich_àithne(Innteart, 3, faid_VALUE);
             SMS_tèirmineal.sgrìobh("Exit: "); SMS_tèirmineal.수쓰기(tomhas); SMS_tèirmineal.sgrìobh("\n");
         } else if (àithne("info")) {
             SMS_tèirmineal.sgrìobh("JKOROS: Java AOT / x86 32-bit / embedded subset JVM / polling kernel\n");
@@ -51,11 +51,11 @@ public final class 명령해석기 {
             int INDEX = 기억공간.sònraich_stòras();
             SMS_tèirmineal.sgrìobh("earrann_VALUE INDEX: "); SMS_tèirmineal.수쓰기(INDEX); SMS_tèirmineal.sgrìobh("\n");
         } else if (àithne("free")) {
-            if (faid_VALUE == 6 && 입력[4] == ' ' && 입력[5] >= '0' && 입력[5] <= '7') {
-                SMS_tèirmineal.sgrìobh(기억공간.return_tomhas(입력[5] - '0') ? "반환됨\n" : "할당되지 않은 earrann_VALUE\n");
+            if (faid_VALUE == 6 && Innteart[4] == ' ' && Innteart[5] >= '0' && Innteart[5] <= '7') {
+                SMS_tèirmineal.sgrìobh(기억공간.return_tomhas(Innteart[5] - '0') ? "반환됨\n" : "할당되지 않은 earrann_VALUE\n");
             } else SMS_tèirmineal.sgrìobh("사용법: free 0..7\n");
         } else if (àithne("echo")) {
-            for (int INDEX = 5; INDEX < faid_VALUE; INDEX++) SMS_tèirmineal.문자(입력[INDEX]);
+            for (int INDEX = 5; INDEX < faid_VALUE; INDEX++) SMS_tèirmineal.문자(Innteart[INDEX]);
             SMS_tèirmineal.문자(10);
         } else if (àithne("clear")) SMS_tèirmineal.지우기();
         else if (àithne("test")) eitean.시험();
@@ -70,7 +70,7 @@ public final class 명령해석기 {
         앞줄복귀 = VALUE == 13;
         if (VALUE == 10 || VALUE == 13) {
             SMS_tèirmineal.문자(10);
-            if (cuimhne_siostam_fhaidhlichean.편집중) cuimhne_siostam_fhaidhlichean.편집줄(입력, faid_VALUE, loidhne_taomadh);
+            if (cuimhne_siostam_fhaidhlichean.편집중) cuimhne_siostam_fhaidhlichean.편집줄(Innteart, faid_VALUE, loidhne_taomadh);
             else Pròiseas_VALUE_cur_a_steach();
             faid_VALUE = 0;
             loidhne_taomadh = false;
@@ -81,8 +81,8 @@ public final class 명령해석기 {
                 SMS_tèirmineal.직렬바이트(8); SMS_tèirmineal.직렬바이트(32); SMS_tèirmineal.직렬바이트(8);
                 SMS_tèirmineal.화면문자(8);
             }
-        } else if (VALUE >= 32 && VALUE < 127 && faid_VALUE < 입력.length) {
-            입력[faid_VALUE++] = VALUE;
+        } else if (VALUE >= 32 && VALUE < 127 && faid_VALUE < Innteart.length) {
+            Innteart[faid_VALUE++] = VALUE;
             SMS_tèirmineal.문자(VALUE);
         } else if (VALUE >= 32 && VALUE < 127) loidhne_taomadh = true;
     }

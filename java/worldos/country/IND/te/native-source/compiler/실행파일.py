@@ -86,7 +86,7 @@ def క్రియేట్_ప్రవేశం(args):
         for i, p in enumerate(inputs + dependencies):
             if p.is_dir():
                 if p == output.parent or p in output.parents:
-                    raise 컴파일오류('అవుట్పుట్ 디렉터리를 포함한 입력 디렉터리는 사용할 수 없음')
+                    raise 컴파일오류('అవుట్పుట్ 디렉터리를 포함한 ఎగుబడి 디렉터리는 사용할 수 없음')
                 dest = lib / ('dependency-' + str(i))
                 shutil.copytree(str(p), str(dest), symlinks=False)
                 paths.append(str(dest.relative_to(app)))
@@ -106,7 +106,7 @@ def క్రియేట్_ప్రవేశం(args):
                 shutil.copy2(str(p), str(dest))
                 paths.append(str(dest.relative_to(app)))
             else:
-                raise 컴파일오류('మద్దతు_మూల్యం 입력: .java, .class, .jar, తరగతి_మూల్యం/리소스 디렉터리')
+                raise 컴파일오류('మద్దతు_మూల్యం ఎగుబడి: .java, .class, .jar, తరగతి_మూల్యం/리소스 디렉터리')
             if p.is_file():
                 digests[str(p)] = hashlib.sha256(p.read_bytes()).hexdigest()
         if sources:

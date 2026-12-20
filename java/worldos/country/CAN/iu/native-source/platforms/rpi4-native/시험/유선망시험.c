@@ -23,12 +23,12 @@ int 보드기계주소(unsigned char *turaarut){const unsigned char atuutilik[]=
 void netif_set_link_up(struct netif *sunakkutaaq_atuutilik){sunakkutaaq_atuutilik->flags|=NETIF_FLAG_LINK_UP;}
 void netif_set_link_down(struct netif *sunakkutaaq_atuutilik){sunakkutaaq_atuutilik->flags&=~NETIF_FLAG_LINK_UP;}
 err_t etharp_output(struct netif *sunakkutaaq_atuutilik,struct pbuf *전문,const ip4_addr_t *turaarut){(void)sunakkutaaq_atuutilik;(void)전문;(void)turaarut;return ERR_OK;}
-struct pbuf *pbuf_alloc(pbuf_layer qaliriit_nalunaiqsimavik,u16_t 수,pbuf_type 종류){
-    (void)qaliriit_nalunaiqsimavik;(void)종류;struct pbuf *titiqqat=calloc(1,sizeof(*titiqqat)+수);assert(titiqqat);titiqqat->payload=titiqqat+1;titiqqat->len=titiqqat->tot_len=수;return titiqqat;
+struct pbuf *pbuf_alloc(pbuf_layer qaliriit_nalunaiqsimavik,u16_t ᓈᓴᐅᑦ,pbuf_type 종류){
+    (void)qaliriit_nalunaiqsimavik;(void)종류;struct pbuf *titiqqat=calloc(1,sizeof(*titiqqat)+ᓈᓴᐅᑦ);assert(titiqqat);titiqqat->payload=titiqqat+1;titiqqat->len=titiqqat->tot_len=ᓈᓴᐅᑦ;return titiqqat;
 }
 u8_t pbuf_free(struct pbuf *titiqqat){free(titiqqat);return 1;}
-err_t pbuf_take(struct pbuf *titiqqat,const void *원본,u16_t 수){assert(수<=titiqqat->len);memcpy(titiqqat->payload,원본,수);return ERR_OK;}
-u16_t pbuf_copy_partial(const struct pbuf *titiqqat,void *namunngarvik_atuutilik,u16_t 수,u16_t 시작){assert(시작+수<=titiqqat->len);memcpy(namunngarvik_atuutilik,(char*)titiqqat->payload+시작,수);return 수;}
+err_t pbuf_take(struct pbuf *titiqqat,const void *원본,u16_t ᓈᓴᐅᑦ){assert(ᓈᓴᐅᑦ<=titiqqat->len);memcpy(titiqqat->payload,원본,ᓈᓴᐅᑦ);return ERR_OK;}
+u16_t pbuf_copy_partial(const struct pbuf *titiqqat,void *namunngarvik_atuutilik,u16_t ᓈᓴᐅᑦ,u16_t 시작){assert(시작+ᓈᓴᐅᑦ<=titiqqat->len);memcpy(namunngarvik_atuutilik,(char*)titiqqat->payload+시작,ᓈᓴᐅᑦ);return ᓈᓴᐅᑦ;}
 static err_t 받음(struct pbuf *titiqqat,struct netif *sunakkutaaq_atuutilik){(void)sunakkutaaq_atuutilik;assert(titiqqat->len==60);assert(((unsigned char*)titiqqat->payload)[0]==0x42);들어온수++;pbuf_free(titiqqat);return ERR_OK;}
 int main(void){
     struct netif sunakkutaaq_atuutilik;memset(&sunakkutaaq_atuutilik,0,sizeof(sunakkutaaq_atuutilik));sunakkutaaq_atuutilik.input=받음;
@@ -52,3 +52,5 @@ int main(void){
     물리작동=0;assert(물리전송(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));

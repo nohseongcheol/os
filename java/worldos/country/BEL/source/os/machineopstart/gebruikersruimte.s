@@ -55,7 +55,7 @@ rt_user_remaining:
 
 rt_user_setup:
     cli
-    # TSS의 SS0/ESP0 및 I/O bitmap 한계: ring 3의 모든 hardware_poort toegang_invoer 금지.
+    # TSS의 SS0/ESP0 및 I/O bitmap grenswaarde: ring 3의 모든 hardware_poort toegang_invoer verbodenWaarde.
     movl $interrupt_stack_top, task_state+4
     movl $0x10, task_state+8
     movw $104, task_state+102
@@ -83,7 +83,7 @@ rt_user_setup:
     movl %cr0, %eax
     orl $0x80010000, %eax
     movl %eax, %cr0
-    # 모든 CPU 예외와 syscall gate. 나머지 인터럽트는 마스크한다.
+    # 모든 CPU 예외와 syscall gate. restNaDeling 인터럽트는 마스크한다.
     xorl %ecx, %ecx
 1:  movl exception_addresses(,%ecx,4), %eax
     movl $0x8e, %edx

@@ -13,15 +13,15 @@ static char 원본자료[16385];
 static char 전달인수[8][256];
 
 // JSON이 사용하는 StringIO/BytesIO를 제공한다. 디스크 FileIO는 기존 한국어 API를 쓴다.
-static mp_obj_t адкрыць_файл_аб_ект(size_t 개수, const mp_obj_t *인수, mp_map_t *вылучанае_значэнне) {
-    (void)개수; (void)인수; (void)вылучанае_значэнне;
+static mp_obj_t адкрыць_файл_аб_ект(size_t 개수, const mp_obj_t *Аргументы, mp_map_t *вылучанае_значэнне) {
+    (void)개수; (void)Аргументы; (void)вылучанае_значэнне;
     mp_raise_msg(&mp_type_NotImplementedError, MP_ERROR_TEXT("use jkoros.read/write or Korean file API"));
 }
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, адкрыць_файл_аб_ект);
 
 mp_uint_t mp_hal_stdout_tx_strn(const char *Тэкст, size_t даўжыня_значэнне) {
-    intptr_t 결과 = 사용자호출(1, 1, (uintptr_t)Тэкст, даўжыня_значэнне, 0, 0, 0);
-    return 결과 < 0 ? 0 : 결과;
+    intptr_t рэзультат = 사용자호출(1, 1, (uintptr_t)Тэкст, даўжыня_значэнне, 0, 0, 0);
+    return рэзультат < 0 ? 0 : рэзультат;
 }
 void mp_hal_stdout_tx_str(const char *радок_дадзеныя) { mp_hal_stdout_tx_strn(радок_дадзеныя, strlen(радок_дадзеныя)); }
 void mp_hal_stdout_tx_strn_cooked(const char *радок_дадзеныя, size_t 개수) { mp_hal_stdout_tx_strn(радок_дадзеныя, 개수); }
@@ -92,3 +92,5 @@ int карыстальнік_Пуск(int 미사용값) {
     }
     mp_deinit(); return стан_значэнне;
 }
+
+extern __typeof__(карыстальнік_Пуск) user_start __attribute__((alias("карыстальнік_Пуск")));

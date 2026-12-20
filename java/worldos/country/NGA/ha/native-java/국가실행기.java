@@ -33,15 +33,15 @@ public final class 국가실행기 {
             if (Harafi_Daraja == '"') {
                 StringBuilder 결과 = new StringBuilder();
                 while (true) {
-                    char 다음 = tushe.charAt(위치++); if (다음 == '"') return 결과.toString();
-                    if (다음 == '\\') {
-                        다음 = tushe.charAt(위치++);
-                        if (다음 == 'u') { 결과.append((char)Integer.parseInt(tushe.substring(위치, 위치 + 4),16)); 위치 += 4; continue; }
-                        if (다음 == 'n') 다음 = '\n'; else if (다음 == 'r') 다음 = '\r'; else if (다음 == 't') 다음 = '\t';
-                        else if (다음 == 'b') 다음 = '\b'; else if (다음 == 'f') 다음 = '\f';
-                        else if (다음 != '"' && 다음 != '\\' && 다음 != '/') throw new IllegalArgumentException("문자 이스케이프 Kuskure");
+                    char Na_gaba = tushe.charAt(위치++); if (Na_gaba == '"') return 결과.toString();
+                    if (Na_gaba == '\\') {
+                        Na_gaba = tushe.charAt(위치++);
+                        if (Na_gaba == 'u') { 결과.append((char)Integer.parseInt(tushe.substring(위치, 위치 + 4),16)); 위치 += 4; continue; }
+                        if (Na_gaba == 'n') Na_gaba = '\n'; else if (Na_gaba == 'r') Na_gaba = '\r'; else if (Na_gaba == 't') Na_gaba = '\t';
+                        else if (Na_gaba == 'b') Na_gaba = '\b'; else if (Na_gaba == 'f') Na_gaba = '\f';
+                        else if (Na_gaba != '"' && Na_gaba != '\\' && Na_gaba != '/') throw new IllegalArgumentException("문자 이스케이프 Kuskure");
                     }
-                    결과.append(다음);
+                    결과.append(Na_gaba);
                 }
             }
             int Tafiyar_da = 위치 - 1;

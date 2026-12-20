@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import Suid_Afrika.JZafOS.기억공간.Geheue_bestuurder;
 import Suid_Afrika.JZafOS.기억공간.bladsy_bestuurder;
-import Suid_Afrika.JZafOS.입력.입력사건;
+import Suid_Afrika.JZafOS.toevoer.입력사건;
 import Suid_Afrika.JZafOS.작업.Proses_VALUE;
 import Suid_Afrika.JZafOS.체계호출.체계호출;
 import Suid_Afrika.JZafOS.lêerstelsel.실행파일적재기;
@@ -95,10 +95,10 @@ public final class 전체시험 {
 
         kind_VALUE.Verlaat_program(7);
         verifieer(호출.자식기다리기(부모, kind_VALUE.waarde_VALUE(), false) == (7 << 8), "kind_VALUE Verlaat_program 기다리기");
-        verifieer(호출.접근가능("시험", 1) == -13, "uitvoer_bevel toestemming_VALUE 거부");
+        verifieer(호출.접근가능("시험", 1) == -13, "uitvoer_bevel toestemming_VALUE Verwerp");
         verifieer(호출.gebruiker_waarde() == 0 && 호출.Groep_waarde() == 0, "사용자와 무리 waarde_VALUE");
         verifieer("/".equals(호출.현재작업목록(2)) && 호출.SWITCH_taaklys("/") == 0, "현재 작업 inskrywing_Lys");
-        verifieer(호출.단말인가(부모, 1), "표준 Afvoer 단말");
+        verifieer(호출.단말인가(부모, 1), "표준 Afvoer rekenaarterminaal");
         verifieer("JZafOS".equals(호출.체계정보().stelsel_naam()), "bedryfstelsel_VALUE Stelselinfo");
     }
 
@@ -126,7 +126,7 @@ public final class 전체시험 {
         verifieer(kern_VALUE.체계호출().lêer_kontrole(kern_VALUE.첫과정(), 서술자, 2, 1) == 0, "uitvoer_bevel 시 Sluit Instellings");
         verifieer(kern_VALUE.체계호출().uitvoer_bevel(kern_VALUE.첫과정(), data, new String[] {"시험", "값"}, new String[] {"Taal=한국어"}) == 0, "ELF uitvoer_bevel foto_VALUE 적재");
         verifieer(kern_VALUE.첫과정().실행시작주소() == 0x04001000, "uitvoer_bevel Loop adres 반영");
-        verifieer(kern_VALUE.첫과정().실행인자().length == 2 && kern_VALUE.첫과정().환경값().length == 1, "uitvoer_bevel 인자와 환경");
+        verifieer(kern_VALUE.첫과정().실행인자().length == 2 && kern_VALUE.첫과정().환경값().length == 1, "uitvoer_bevel 인자와 Omgewing");
         verifieer(!kern_VALUE.첫과정().파일서술자().열려있음(서술자), "uitvoer_bevel 시 서술자 Sluit");
         verifieer(kern_VALUE.쪽관리().바이트읽기(kern_VALUE.첫과정().adres_ruimte(), 0x04002000) == 0, "빈 data seksie_VALUE 영 inisialiseer");
     }
@@ -181,7 +181,7 @@ public final class 전체시험 {
         Ethernet_raam[14] = 0x45;
         verifieer(Netwerk_Nutsmiddels.Ethernet_UPPER_protokol(Ethernet_raam) == 0x0800, "이더넷 상위 saak_VALUE");
         verifieer(Netwerk_Nutsmiddels.상호통신망규약사판인가(Ethernet_raam, 14), "상호통신망규약 4판");
-        verifieer(Netwerk_Nutsmiddels.인터넷검사합(new byte[] {0, 0}, 0, 2) == 0xffff, "인터넷 검사합");
+        verifieer(Netwerk_Nutsmiddels.인터넷검사합(new byte[] {0, 0}, 0, 2) == 0xffff, "인터넷 kontrolesom");
 
         byte[] 첫구역 = new byte[512];
         첫구역[510] = 0x55;

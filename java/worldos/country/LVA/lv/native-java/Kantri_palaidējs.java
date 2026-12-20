@@ -53,7 +53,7 @@ public final class Kantri_palaidējs {
     }
     static String jaukšana_Fails(Path CEĻŠ) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] dati = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(CEĻŠ)) { for (int 길이; (길이 = 입력.read(dati)) >= 0;) 계산.update(dati,0,길이); }
+        try (InputStream Ievade = Files.newInputStream(CEĻŠ)) { for (int garums; (garums = Ievade.read(dati)) >= 0;) 계산.update(dati,0,garums); }
         return jaukšana_SMS(계산.digest());
     }
     static String jaukšana_SMS(byte[] dati) {
@@ -76,14 +76,14 @@ public final class Kantri_palaidējs {
     static void izvilkt(Path Arhīvs_VALUE, Path mērķis_VALUE) throws Exception {
         for (String Nosaukums : komanda_ražojums(Arrays.asList("tar","-tzf",Arhīvs_VALUE.toString())).split("\n")) iekšējs_ceļš(mērķis_VALUE, Nosaukums);
         for (String Līniju : komanda_ražojums(Arrays.asList("tar","-tvzf",Arhīvs_VALUE.toString())).split("\n"))
-            if (!Līniju.isEmpty() && Līniju.charAt(0) != '-' && Līniju.charAt(0) != 'd') throw new IOException("ārējs_VALUE 링크 또는 특수 파일을 포함한 의존성");
+            if (!Līniju.isEmpty() && Līniju.charAt(0) != '-' && Līniju.charAt(0) != 'd') throw new IOException("ārējs_VALUE 링크 또는 Speciālie 파일을 포함한 의존성");
         Files.createDirectories(mērķis_VALUE);
         int Statuss_VALUE = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",Arhīvs_VALUE.toString(),"-C",mērķis_VALUE.toString()).inheritIO().start().waitFor();
         if (Statuss_VALUE != 0) throw new IOException("의존성 Arhīvs_VALUE izlaist_Krātuve kļūme_VALUE");
     }
-    static void 호출(Path 작업경로, Path Rīki, List<String> Parametri, Map<String,String> 환경) throws Exception {
+    static void 호출(Path 작업경로, Path Rīki, List<String> Parametri, Map<String,String> Vide) throws Exception {
         List<String> Komanda = new ArrayList<>(Arrays.asList("python3", Rīki.toString())); Komanda.addAll(Parametri);
-        ProcessBuilder Izpildīt_komanda = new ProcessBuilder(Komanda).directory(작업경로.toFile()).inheritIO(); Izpildīt_komanda.environment().putAll(환경);
+        ProcessBuilder Izpildīt_komanda = new ProcessBuilder(Komanda).directory(작업경로.toFile()).inheritIO(); Izpildīt_komanda.environment().putAll(Vide);
         int Statuss_VALUE = Izpildīt_komanda.start().waitFor(); if (Statuss_VALUE != 0) throw new IOException("Rīki kļūme_VALUE: " + Rīki + " (" + Statuss_VALUE + ")");
     }
     @SuppressWarnings("unchecked")
@@ -104,40 +104,40 @@ public final class Kantri_palaidējs {
         if (!jaukšana_Fails(Arhīvs_VALUE).equals(기대해시)) throw new IOException("의존성 SHA-256 불일치");
         Path marķieris_VALUE = avots_koks.resolve(".vendor-sha256");
         if (!Files.isRegularFile(marķieris_VALUE) || !Files.readString(marķieris_VALUE).trim().equals(기대해시)) { izvilkt(Arhīvs_VALUE, avots_koks); Files.writeString(marķieris_VALUE,기대해시 + "\n"); }
-        Map<String,String> 환경 = new HashMap<>(System.getenv());
+        Map<String,String> Vide = new HashMap<>(System.getenv());
         Path ipConfig = null;
-        if (환경.containsKey("IP_CONFIG")) ipConfig = Paths.get(환경.get("IP_CONFIG")).toAbsolutePath().normalize();
+        if (Vide.containsKey("IP_CONFIG")) ipConfig = Paths.get(Vide.get("IP_CONFIG")).toAbsolutePath().normalize();
         else for (Path parent = Project_sakne; parent != null; parent = parent.getParent()) {
             if (Files.isRegularFile(parent.resolve("ip.conf"))) { ipConfig = parent.resolve("ip.conf"); break; }
         }
         if (ipConfig == null) ipConfig = avots_koks.resolve("ip.conf");
         if (!Files.isRegularFile(ipConfig)) throw new IOException("Missing ip.conf: " + ipConfig);
-        환경.put("IP_CONFIG", ipConfig.toString());
-        if (Arrays.asList("run","desktop","test-system").contains(Darbība) && !환경.containsKey("QEMU_AARCH64")) {
+        Vide.put("IP_CONFIG", ipConfig.toString());
+        if (Arrays.asList("run","desktop","test-system").contains(Darbība) && !Vide.containsKey("QEMU_AARCH64")) {
             Path programma_palaidējs = resurss_VALUE.resolve("host/qemu"), palaidējs_marķieris = resurss_VALUE.resolve("host/.qemu-sha256");
             String palaidējs_jaukšana = (String)Uzstādījumi.get("qemu_sha256");
             if (!Files.isRegularFile(programma_palaidējs) || !Files.isRegularFile(palaidējs_marķieris) || !Files.readString(palaidējs_marķieris).trim().equals(palaidējs_jaukšana)) {
                 Path palaidējs_Arhīvs = resurss_VALUE.resolve("qemu-host.tar.gz"); if (!jaukšana_Fails(palaidējs_Arhīvs).equals(palaidējs_jaukšana)) throw new IOException("QEMU SHA-256 불일치");
                 izvilkt(palaidējs_Arhīvs,resurss_VALUE.resolve("host")); Files.writeString(palaidējs_marķieris,palaidējs_jaukšana + "\n");
             }
-            환경.put("QEMU_AARCH64",programma_palaidējs.toString());
+            Vide.put("QEMU_AARCH64",programma_palaidējs.toString());
         }
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
         for (String Nosaukums : 소유파일들) { 계산.update(Nosaukums.getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(iekšējs_ceļš(avots_koks,Nosaukums))); }
         계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
         String avots_jaukšana = jaukšana_SMS(계산.digest()); Path būvējums_marķieris = kodols_VALUE.resolve("build/worldos-source.sha256");
         if (Darbība.equals("build") || !Files.isRegularFile(būvējums_marķieris) || !Files.readString(būvējums_marķieris).trim().equals(avots_jaukšana)) {
-            호출(kodols_VALUE,iekšējs_ceļš(kodols_VALUE,(String)Uzstādījumi.get("builder")),Collections.emptyList(),환경);
+            호출(kodols_VALUE,iekšējs_ceļš(kodols_VALUE,(String)Uzstādījumi.get("builder")),Collections.emptyList(),Vide);
             Files.writeString(būvējums_marķieris,avots_jaukšana + "\n");
         }
         List<String> 추가인수 = new ArrayList<>(Arrays.asList(Parametri).subList(1,Parametri.length));
         if (Darbība.equals("run") || Darbība.equals("desktop")) {
             if (Darbība.equals("desktop")) 추가인수.add(0,"--desktop");
-            호출(kodols_VALUE,iekšējs_ceļš(kodols_VALUE,(String)Uzstādījumi.get("runner")),추가인수,환경);
-        } else if (Darbība.equals("image")) 호출(kodols_VALUE,iekšējs_ceļš(kodols_VALUE,(String)Uzstādījumi.get("image_builder")),추가인수,환경);
+            호출(kodols_VALUE,iekšējs_ceļš(kodols_VALUE,(String)Uzstādījumi.get("runner")),추가인수,Vide);
+        } else if (Darbība.equals("image")) 호출(kodols_VALUE,iekšējs_ceļš(kodols_VALUE,(String)Uzstādījumi.get("image_builder")),추가인수,Vide);
         else if (Darbība.equals("test-system")) {
             추가인수.add(0,Project_sakne.toString()); 추가인수.add(0,"--edition");
-            호출(kodols_VALUE,iekšējs_ceļš(kodols_VALUE,(String)Uzstādījumi.get("system_tester")),추가인수,환경);
+            호출(kodols_VALUE,iekšējs_ceļš(kodols_VALUE,(String)Uzstādījumi.get("system_tester")),추가인수,Vide);
         }
     }
 }

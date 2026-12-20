@@ -8,14 +8,14 @@ static unsigned 기록수;
 void 원격글쇠확정(void){memset(&조합,0,sizeof(조합));기록수=0;}
 void 원격글쇠초기화(void){제어=윗글쇠=한글=0;원격글쇠확정();}
 static void 글넣기(unsigned 값){
-    unsigned char 글[4];unsigned 수;
-    if(값<128){글[0]=값;수=1;}else if(값<2048){글[0]=0xc0|(값>>6);글[1]=0x80|(값&63);수=2;}
-    else if(값<65536){글[0]=0xe0|(값>>12);글[1]=0x80|((값>>6)&63);글[2]=0x80|(값&63);수=3;}
-    else{글[0]=0xf0|(값>>18);글[1]=0x80|((값>>12)&63);글[2]=0x80|((값>>6)&63);글[3]=0x80|(값&63);수=4;}
-    원격입력넣기(글,수);
+    unsigned char teks[4];unsigned earroo;
+    if(값<128){teks[0]=값;earroo=1;}else if(값<2048){teks[0]=0xc0|(값>>6);teks[1]=0x80|(값&63);earroo=2;}
+    else if(값<65536){teks[0]=0xe0|(값>>12);teks[1]=0x80|((값>>6)&63);teks[2]=0x80|(값&63);earroo=3;}
+    else{teks[0]=0xf0|(값>>18);teks[1]=0x80|((값>>12)&63);teks[2]=0x80|((값>>6)&63);teks[3]=0x80|(값&63);earroo=4;}
+    원격입력넣기(teks,earroo);
 }
-static int 찾기(const unsigned *목록,unsigned 수,unsigned 값){for(unsigned 순번=0;순번<수;순번++)if(목록[순번]==값)return 순번;return -1;}
-static unsigned 겹찾기(const unsigned 표[][3],unsigned 수,unsigned 가,unsigned 나){for(unsigned 순번=0;순번<수;순번++)if(표[순번][0]==가&&표[순번][1]==나)return 표[순번][2];return 0;}
+static int 찾기(const unsigned *목록,unsigned earroo,unsigned 값){for(unsigned 순번=0;순번<earroo;순번++)if(목록[순번]==값)return 순번;return -1;}
+static unsigned 겹찾기(const unsigned 표[][3],unsigned earroo,unsigned 가,unsigned 나){for(unsigned 순번=0;순번<earroo;순번++)if(표[순번][0]==가&&표[순번][1]==나)return 표[순번][2];return 0;}
 static unsigned 조합글(void){
     if(조합.첫&&조합.가운데)return 0xac00+(찾기(첫소리목록,19,조합.첫)*21+찾기(가운뎃소리목록,21,조합.가운데))*28+(조합.끝?찾기(끝소리목록,28,조합.끝):0);
     return 조합.첫?조합.첫:조합.가운데;
@@ -45,7 +45,7 @@ void 원격글쇠(unsigned 기호,int 누름){
     if(기호==0xffc6||기호==0xff31||(기호==32&&윗글쇠&&!제어)){
         원격글쇠확정();한글=!한글;unsigned char 사건[]={30,3,한글,0,0,0,0};원격입력넣기(사건,7);return;
     }
-    if(기호==0xff08&&한글&&!제어&&기록수){조합=기록[--기록수];글넣기(127);unsigned 글=조합글();if(글)글넣기(글);return;}
+    if(기호==0xff08&&한글&&!제어&&기록수){조합=기록[--기록수];글넣기(127);unsigned teks=조합글();if(teks)글넣기(teks);return;}
     if(한글&&!제어&&기호<128&&한글넣기(기호))return;
     원격글쇠확정();
     if((제어&&윗글쇠&&(기호=='t'||기호=='T'))||기호==0xffc3||기호==0xffc9){unsigned char 사건[]={30,2,기호==0xffc3?2:기호==0xffc9?3:1,0,0,0,0};원격입력넣기(사건,7);return;}

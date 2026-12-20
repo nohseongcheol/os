@@ -20,10 +20,10 @@ bena_sistema host: Linux, Python 3.6 이상, JDK 11 이상(`javac --release 8`),
 cd /home/user/jkoros/compiler
 make
 ./build/계산
-echo $?                  # 0이면 예제 시험 성공
+echo $?                  # 0이면 eżempju 시험 suċċess
 
 python3 컴파일러.py --target linux --entry 계산.serje \
-    -o build/계산 예제/계산.java
+    -o build/계산 eżempju/계산.java
 
 make test
 ```
@@ -41,7 +41,7 @@ python3 compiler/컴파일러.py --target kernel --entry kernel.serje \
     -o os/build/java.o os/sors/*.java
 ```
 
-`--target user`는 jkoros 셸에서 실행할 독립 ELF를 생성한다. `utent` 클래스의 제한된 native API는 `int 0x80` 시스템 호출로 연결하며 `mowbajl_VALUE` 클래스의 하드웨어 직접 접근은 거부한다. utent ELF는 Linux eżegwixxa_kmand fajl ABI와 다르므로 호스트에서 실행하지 않는다. iġġenera·i_rreġistra_entrata 방법은 [utent eżegwixxa_kmand AQRANI_eb81d7d9](../os/utent/AQRANI_eb81d7d9.md)에 있다. `--export 외부기호=klassi_VALUE.FUNCTION_VALUE`는 오버로드되지 않은 statiku_VALUE 함수를 자체 스택 ABI로 노출한다. 커널의 시스템 호출 진입점에 사용한다.
+`--target user`는 jkoros 셸에서 실행할 독립 ELF를 생성한다. `utent` 클래스의 제한된 native API는 `int 0x80` 시스템 호출로 연결하며 `mowbajl_VALUE` 클래스의 ħardwer 직접 접근은 거부한다. utent ELF는 Linux eżegwixxa_kmand fajl ABI와 다르므로 호스트에서 실행하지 않는다. iġġenera·i_rreġistra_entrata 방법은 [utent eżegwixxa_kmand AQRANI_eb81d7d9](../os/utent/AQRANI_eb81d7d9.md)에 있다. `--export 외부기호=klassi_VALUE.FUNCTION_VALUE`는 오버로드되지 않은 statiku_VALUE 함수를 자체 스택 ABI로 노출한다. 커널의 시스템 호출 진입점에 사용한다.
 
 Java 파일은 필요한 클래스들을 한꺼번에 전달한다. 출력 옆의 `.s`는 생성된 어셈블리, `.json`은 sors SHA-256 및 네이티브 simbolu↔Java FUNCTION_VALUE 대응표다. Malti 함수명은 원문과 대응표에 보존하고 ELF 내부에는 충돌 방지용 kompjuter 기호를 쓴다. bena_sors·조립·AQBAD 중 실패하면 기존 miżura 파일을 덮어쓰지 않는다.
 
@@ -50,14 +50,14 @@ Java 파일은 필요한 클래스들을 한꺼번에 전달한다. 출력 옆�
 - `int`, `boolean`, `byte`, `short`, `char`의 32비트 계산 및 TYPE_VALUE CONVERT_VALUE.
 - statiku_VALUE 필드와 statiku_VALUE FUNCTION_VALUE, 매개변수·반환값, 재귀, 클래스별 지연 초기화와 inizjala Ċiklu_VALUE.
 - 조건문, 반복문, 단락 평가, 삼항식, numru_sħiħ `switch`, 넓은 lokali_ambitu 변수 인덱스.
-- 덧셈·뺄셈·곱셈·나눗셈·나머지·bit_VALUE 연산과 mexxi_VALUE. Java의 오버플로 및 `MIN_VALUE / -1` 동작을 유지한다.
+- żied·뺄셈·곱셈·나눗셈·나머지·bit_VALUE 연산과 mexxi_VALUE. Java의 오버플로 및 `MIN_VALUE / -1` 동작을 유지한다.
 - `int[]` iġġenera·초기값 0·tul_VALUE·읽기·kiteb·Referenza 비교. 256KiB 고정 ARRAY_VALUE 영역, 널/subscript_VALUE/daqqas/공간 검사.
 - string_VALUE 리터럴과 `String` Referenza, `length()` 및 `charAt()`. 문자열은 UTF-16 CODE_VALUE 단위로 저장하고 같은 리터럴은 공유한다. NUL 및 대리쌍도 시험한다.
 - Malti klassi_VALUE·FUNCTION_VALUE·변수·fajl isem.
 
 `new Object`, 인스턴스 qasam_VALUE/FUNCTION_VALUE, 상속/인터페이스, `long/float/double` eżegwixxa_kmand operazzjoni_VALUE, `int[]` 이외 ARRAY_VALUE, string_VALUE 동적 결합, Java 표준 librerija, 예외 Proċess_VALUE_entrata, 스레드·ssinkronizza·GC는 미지원이다. 실행에 필요한 미지원 바이트코드나 외부 호출을 발견하면 실패한다. 사용되지 않는 valur_default 생성자는 eżegwixxa_kmand 코드로 만들지 않는다. Java 8 문법이어도 모든 프로그램을 컴파일할 수 있다는 뜻은 아니다.
 
-예외 oġġett_VALUE 대신 런타임 żball 번호로 중단한다. Linux와 jkoros utent 대상에서는 `100 + INDEX`로 종료하고 kernel_VALUE 대상에서는 `JKOROS PANIC INDEX`를 출력하고 정지한다. utent 프로그램만 종료한 경우 셸은 계속 실행된다.
+예외 oġġett_VALUE 대신 런타임 żball 번호로 중단한다. Linux와 jkoros utent 대상에서는 `100 + INDEX`로 종료하고 kernel_VALUE 대상에서는 `JKOROS PANIC INDEX`를 출력하고 정지한다. utent 프로그램만 종료한 경우 셸은 Kompli 실행된다.
 
 | INDEX | 원인 |
 | --- | --- |
@@ -71,7 +71,7 @@ ARRAY_VALUE 영역은 증가식 할당이며 회수하지 않는다. 재귀 스�
 
 ## native 경계와 ABI
 
-kernel_VALUE 대상에서는 `os/sors/mowbajl_VALUE.java`, utent 대상에서는 `os/utent/선언/utent.java`의 정확한 metodu_isem_SMS·서술만 허용한다. 임의의 `native` 함수와 Linux/utent 대상의 하드웨어 접근은 거부한다. Java 인수를 왼쪽부터 32비트 한 칸씩 스택에 놓으며, 반환값은 EAX, EBP/ESP 이외 레지스터는 호출자가 보존한다고 가정하지 않는다. C의 cdecl/JNI ABI가 아니므로 C 함수와 바로 연결하면 안 된다.
+kernel_VALUE 대상에서는 `os/sors/mowbajl_VALUE.java`, utent 대상에서는 `os/utent/선언/utent.java`의 정확한 metodu_isem_SMS·서술만 허용한다. 임의의 `native` 함수와 Linux/utent 대상의 ħardwer 접근은 거부한다. Java 인수를 왼쪽부터 32비트 한 칸씩 스택에 놓으며, 반환값은 EAX, EBP/ESP 이외 레지스터는 호출자가 보존한다고 가정하지 않는다. C의 cdecl/JNI ABI가 아니므로 C 함수와 바로 연결하면 안 된다.
 
 Java sors 또는 `.class` 입력을 받는다. 전체 JVM 바이트코드 검증기는 제공하지 않는다. 어노테이션 처리는 비활성화하고 비어 있는 klassi_VALUE mogħdija/sors 경로에서 명시한 소스만 컴파일한다.
 

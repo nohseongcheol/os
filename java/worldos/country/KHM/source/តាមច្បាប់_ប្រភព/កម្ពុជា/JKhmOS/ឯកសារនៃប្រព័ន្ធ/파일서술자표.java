@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int ផ្លាស់ទី_កំណត់ទីតាំង(int សន្ទស្សន៏, int 거리, int បញ្ចាំង_ឬស) {
+    public int ផ្លាស់ទី_កំណត់ទីតាំង(int សន្ទស្សន៏, int ចម្ងាយ, int បញ្ចាំង_ឬស) {
         서술자 ការបញ្ចូល_តំលៃ = 서술자들.get(Integer.valueOf(សន្ទស្សន៏));
         if (ការបញ្ចូល_តំលៃ == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = គំរូដែសថប_តំលៃ + 거리;
+        int 새위치 = គំរូដែសថប_តំលៃ + ចម្ងាយ;
         if (새위치 < 0) {
             return -22;
         }

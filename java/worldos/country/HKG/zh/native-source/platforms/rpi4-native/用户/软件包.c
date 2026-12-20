@@ -94,3 +94,7 @@ int JAR打开(const char *文件条目名称) {
     int 结果=属性数据(逻辑,已使用容量,&条目分存在判断);if(结果)return 结果;
     return 条目分存在判断?0:-8;
 }
+
+extern __typeof__(JAR主操作) jar_main __attribute__((alias("JAR主操作")));
+extern __typeof__(JAR打开) jar_open __attribute__((alias("JAR打开")));
+extern __typeof__(JAR读取) jar_read __attribute__((alias("JAR读取")));

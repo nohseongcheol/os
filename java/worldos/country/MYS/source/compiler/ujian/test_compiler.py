@@ -5,7 +5,7 @@ import sys
 import tempfile
 import unittest
 
-컴파일러 = Path(__file__).resolve().parents[1] / '컴파일러.py'
+Pengkompil = Path(__file__).resolve().parents[1] / 'Pengkompil.py'
 
 
 class ujian_asal(unittest.TestCase):
@@ -14,17 +14,17 @@ class ujian_asal(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.direktori_VALUE = Path(self.임시.name)
 
-    def bina_sumber(self, SUMBER, Tambah_pemasukan=None, 성공=True, sasaran='linux', 내보냄=None):
+    def bina_sumber(self, SUMBER, Tambah_pemasukan=None, Berjaya=True, sasaran='linux', 내보냄=None):
         laluan_Senarai = []
         for Nama, Kandungan_VALUE in dict({'ujian': SUMBER}, **(Tambah_pemasukan or {})).items():
             LALUAN = self.direktori_VALUE / (Nama + '.java')
             LALUAN.write_text(Kandungan_VALUE, encoding='utf-8')
             laluan_Senarai.append(str(LALUAN))
-        Perintah = [sys.executable, str(컴파일러), '--target', sasaran, '--entry', 'ujian.Jalan', '-o', str(self.direktori_VALUE / 'native')]
+        Perintah = [sys.executable, str(Pengkompil), '--target', sasaran, '--entry', 'ujian.Jalan', '-o', str(self.direktori_VALUE / 'native')]
         if 내보냄 is not None: Perintah += ['--export', 내보냄]
         ukuran = subprocess.run(Perintah + laluan_Senarai,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if Berjaya:
             self.assertEqual(ukuran.returncode, 0, ukuran.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(ukuran.returncode, 0)
@@ -37,7 +37,7 @@ class ujian_asal(unittest.TestCase):
     def 자바대조(self, SUMBER, Tambah_pemasukan=None):
         self.bina_sumber(SUMBER, Tambah_pemasukan)
         (self.direktori_VALUE / 'hos.java').write_text(
-            'public class hos { public static void main(String[] 인수) { System.exit(ujian.Jalan()); } }', encoding='utf-8')
+            'public class hos { public static void main(String[] Argumen) { System.exit(ujian.Jalan()); } }', encoding='utf-8')
         subprocess.run(['javac', '-encoding', 'UTF-8', '-d', str(self.direktori_VALUE)] +
                        [str(LALUAN) for LALUAN in self.direktori_VALUE.glob('*.java')], check=True, timeout=30)
         기대 = subprocess.run(['java', '-cp', str(self.direktori_VALUE), 'hos'], timeout=5).returncode
@@ -131,9 +131,9 @@ class ujian_asal(unittest.TestCase):
 
     def test_wide지역변수(self):
         pengisytiharan_4f4f026b = '\n'.join('int VALUE{} = {};'.format(INDEX, INDEX) for INDEX in range(270))
-        덧셈 = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
+        penambahan = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
         self.자바대조('public class ujian { public static int Jalan() {' + pengisytiharan_4f4f026b +
-                    'VALUE_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'VALUE269 += 300; return (' + penambahan + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,13 +163,13 @@ class ujian_asal(unittest.TestCase):
         ]
         for isi_VALUE_c6cb974f in 경우들:
             with self.subTest(isi_VALUE_c6cb974f=isi_VALUE_c6cb974f):
-                self.bina_sumber('public class ujian { ' + isi_VALUE_c6cb974f + ' }', 성공=False)
+                self.bina_sumber('public class ujian { ' + isi_VALUE_c6cb974f + ' }', Berjaya=False)
 
     def test_실패시기존출력보존(self):
-        출력 = self.direktori_VALUE / 'native'
-        출력.write_bytes(b'original-output')
-        self.bina_sumber('public class ujian { public static int Jalan() { return missing; } }', 성공=False)
-        self.assertEqual(출력.read_bytes(), b'original-output')
+        output = self.direktori_VALUE / 'native'
+        output.write_bytes(b'original-output')
+        self.bina_sumber('public class ujian { public static int Jalan() { return missing; } }', Berjaya=False)
+        self.assertEqual(output.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
         self.bina_sumber('public class ujian { public static int Jalan() { return 37; } }')
@@ -188,15 +188,20 @@ class ujian_asal(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.direktori_VALUE / 'native')]))
         # ruang_pengguna ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.bina_sumber('public class ujian { public static int Jalan() { return peranti_VALUE.포트읽기(1); } }',
-                    {'peranti_VALUE': 'public class peranti_VALUE { public static native int 포트읽기(int VALUE); }'}, 성공=False, sasaran='user')
+                    {'peranti_VALUE': 'public class peranti_VALUE { public static native int 포트읽기(int VALUE); }'}, Berjaya=False, sasaran='user')
 
     def ujian_Eksport_pensahihan(self):
         SUMBER = 'public class ujian { public static int Jalan() { return 0; } static int 호출(int VALUE) { return VALUE; } }'
         self.bina_sumber(SUMBER, sasaran='kernel', 내보냄='kernel_dispatch=ujian.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.direktori_VALUE / 'native')]))
-        self.bina_sumber(SUMBER, 성공=False, 내보냄='bad;name=ujian.호출')
-        self.bina_sumber(SUMBER, 성공=False, 내보냄='missing=ujian.없음')
+        self.bina_sumber(SUMBER, Berjaya=False, 내보냄='bad;name=ujian.호출')
+        self.bina_sumber(SUMBER, Berjaya=False, 내보냄='missing=ujian.없음')
 
+
+
+ujian_asal.test_ujian_Eksport_pensahihan = ujian_asal.ujian_Eksport_pensahihan
+ujian_asal.test_ujian_pengawalan_Kitaran = ujian_asal.ujian_pengawalan_Kitaran
+ujian_asal.test_ujian_tukar_AND_rekursi = ujian_asal.ujian_tukar_AND_rekursi
 
 if __name__ == '__main__':
     unittest.main()

@@ -21,7 +21,7 @@ public final class ડિવાઇસ_મૂલ્ય {
     public static native void તૈયાર_કરો_ઉપયોગકર્તા_એપ્લિકેશન();
     public static native void 사용자비우기();
     public static native int ચલાવો_ઉપયોગકર્તા_એપ્લિકેશન(int પ્રવેશ_સરનામું, int 스택주소);
-    public static native int 밀리초();
+    public static native int મિલિસેકન્ડ();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

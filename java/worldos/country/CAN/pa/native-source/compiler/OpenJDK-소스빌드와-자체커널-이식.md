@@ -17,13 +17,13 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 OpenJDK는 Java ਫਾਇਲ 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI ਕੁਨੈਕਸ਼ਨ_ਕਰੋ,
 ਸ੍ਰੇਣੀ_ਕੀਮਤ 라이브러리의 C/C++ 구현, ਐਪਲੀਕੇਸ਼_ਐਪ_ਡ੍ਰਾਅਰ, ਮੌਡਿਉਲ_ਕੀਮਤ ਬਿਲਡ_ਤਸਵੀਰ 및 ਜਨਰੇਟ_ਕਰੋ 도구를 함께 빌드한다.
 따라서 자체 AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
-공식 절차는 [OpenJDK ਬਿਲਡ_ਪਰਬੰਧ 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
+공식 절차는 [OpenJDK ਬਿਲਡ_ਪਰਬੰਧ ਡੌਕੂਮੈਂਟ](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
 
 ## ਸਰੋਤ_ਟ੍ਰੀ ਬਿਲਡ_ਪਰਬੰਧ ਕਮਾਂਡ
 
 호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ 컴파일러·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux ਪੁਸਤਕਾਲਾ 빌드에는 X11·ਫੌਂਟ_ਕੀਮਤ 등의
-개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
+ਵਿਕਾਸ 헤더를 준비한다. Swing/AWT의 Linux ਪੁਸਤਕਾਲਾ 빌드에는 X11·ਫੌਂਟ_ਕੀਮਤ 등의
+ਵਿਕਾਸ 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
 cd /home/user/jkoros
@@ -82,7 +82,7 @@ java·libjvm 해시가 일치하는지도 확인한 결과다.
 [ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼ 시험](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼ 시험은 새로 빌드한 java/javac로 한글 ਸਰੋਤ_ਟ੍ਰੀ, long/double, UTF-8 ਫਾਇਲ,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 ਅਸਲ_ਸਮੱਗਰੀ JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 ਅਸਲ_ਸਮੱਗਰੀ JFrame ਸਕਰੀਨ 시험을 뜻하지 않는다.
 Linux에서 한 시험이 자체 ਪੱਕੇ_ਹੋਣਾ_ਕੀਮਤ 시험으로 바뀌는 것은 아니다.
 
 ```sh
@@ -179,7 +179,7 @@ OpenJDK의 네이티브 VM도 ਸਿਸਟਮ_ਚਲਾਉਣਾ ABI를 갖춘 �
 
 근거가 되는 OpenJDK 코드:
 [POSIX ਮੈਮਰੀ_ਸਮੱਗਰੀ·OS 구현](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/posix/os_posix.cpp),
-[Linux AArch64 OS 경계](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
+[Linux AArch64 OS ਸੀਂ](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
 [Linux 스레드·신호·ਮੈਮਰੀ_ਸਮੱਗਰੀ ਕਾਰਵਾਈ_ਕੀਮਤ_ਦਾਖਲਾ](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/linux/os_linux.cpp).
 
 자체 Java AOT 자체를 OpenJDK의 Java 코드 전체를 처리하도록 확장하는 경로도 별도 개발이다.

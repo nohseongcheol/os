@@ -28,8 +28,8 @@ def ચલાવો_2():
             def લખો_સેટિંગ્સ(ડેટા):
                 સેટિંગ્સ_ફાઇલ.write_text(json.dumps(ડેટા, ensure_ascii=False) + '\n')
                 સેટિંગ્સ_ફાઇલ.chmod(0o600)
-            def ચકાસવું_સેટિંગ્સ(શેલ, 화면):
-                લખો_સેટિંગ્સ({'user': 'user', 'ssh_password': શેલ, 'vnc_password': 화면})
+            def ચકાસવું_સેટિંગ્સ(શેલ, સ્ક્રીન):
+                લખો_સેટિંગ્સ({'user': 'user', 'ssh_password': શેલ, 'vnc_password': સ્ક્રીન})
                 원본 = સેટિંગ્સ_ફાઇલ.read_bytes()
                 તૈયાર_કરો(시험터)
                 assert સેટિંગ્સ_ફાઇલ.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def ચલાવો_2():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (સેટિંગ્સ_પાથ / 'પ્રોફાઇલ.h').stat().st_mode & 0o777 == 0o600
-            for શેલ, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for શેલ, સ્ક્રીન in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                ચકાસવું_સેટિંગ્સ(શેલ, 화면)
+                ચકાસવું_સેટિંગ્સ(શેલ, સ્ક્રીન)
             અહેવાલ_મૂલ્ય['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for પરિવર્તન_કરો_મૂલ્ય, પ્રવેશ_મૂલ્ય in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,9 +61,9 @@ def ચલાવો_2():
             def અમલ_કરો_આદેશ(દલીલો, લૉગ_પંક્તિ):
                 subprocess.run(list(map(str, દલીલો)), cwd=str(પ્રોજેક્ટ_રૂટ), stdout=લૉગ_પંક્તિ,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for નામ, શેલ, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for નામ, શેલ, સ્ક્રીન in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + નામ, flush=True)
-                ચકાસવું_સેટિંગ્સ(શેલ, 화면)
+                ચકાસવું_સેટિંગ્સ(શેલ, સ્ક્રીન)
                 પરિમાણ = આઉટપુટ / નામ
                 પરિમાણ.mkdir(exist_ok=True)
                 with (પરિમાણ / 'build.log').open('wb') as લૉગ_પંક્તિ:

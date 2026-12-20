@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 자체 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 Кіріс·RAM 되돌림을 자체 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -46,9 +46,9 @@ def чек_орналастыру():
 
 
 def 빈접속번호():
-    with socket.socket() as 소켓:
-        소켓.bind(('127.0.0.1', 0))
-        return 소켓.getsockname()[1]
+    with socket.socket() as Сокет:
+        Сокет.bind(('127.0.0.1', 0))
+        return Сокет.getsockname()[1]
 
 
 def Орындау_2():
@@ -62,14 +62,14 @@ def Орындау_2():
     өлшем_жол.mkdir(parents=True, exist_ok=True)
     Жад_жол = өлшем_жол/'cache'
     Жад_жол.mkdir(exist_ok=True)
-    # нақты_деректер PyPI 배포 Файл. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
+    # нақты_деректер PyPI Үлестірім Файл. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
     жинау_репозиторий(жоба_түбір/'build/pip-cache').Дайындау('micropython-bisect==3.3.3')
     for 꼬리 in ('.archive', '.json'):
         shutil.copyfile(str(жоба_түбір/'build/pip-cache'/('micropython-bisect==3.3.3'+꼬리)), str(Жад_жол/('micropython-bisect==3.3.3'+꼬리)))
     실물기록 = json.loads((Жад_жол/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Аты, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import плюс\n', '검증꾸러미/계산.py': 'def плюс(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'мән=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         деректер = 시험휠(Аты, 파일들)
@@ -113,17 +113,17 @@ def Орындау_2():
     try:
         기다리기()
         орындау_пәрмен('pip --help', 'MicroPython көз_дарақ 설치기')
-        Жүктеп_салу_Файлдар('오류시험.py', (жоба_түбір/'시험/파이썬/한국어오류시험.py').read_bytes())
+        Жүктеп_салу_Файлдар('오류시험.py', (жоба_түбір/'시험/Python/한국어오류시험.py').read_bytes())
         орындау_пәрмен('python 오류시험.py', '한국어 Файл ерекшелік тексеру')
         орындау_пәрмен('pip install micropython-bisect==3.3.3 --port '+str(порт_нөмірі), 'орнату_мән 완료: micropython-bisect 3.3.3')
         орындау_пәрмен('python -c \'from bisect import insort as 순서대로넣기; мән=[1,5]; 순서대로넣기(мән,3); print(мән)\'', '[1, 3, 5]')
         орындау_пәрмен('python -m pip list', 'micropython-bisect 3.3.3')
         орындау_пәрмен('pip install micropython-bisect==3.3.3 --port '+str(порт_нөмірі), '이미 설치됨:')
         орындау_пәрмен('pip install jkoros-fixture==1.0 --port '+str(порт_нөмірі), 'орнату_мән 완료: jkoros-fixture')
-        орындау_пәрмен('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        орындау_пәрмен('python -c \'from 검증꾸러미 import плюс; print(плюс(20,22))\'', '\n42\n')
         орындау_пәрмен('pip install jkoros-syntax==1.0 --port '+str(порт_нөмірі), 'жинау Қате:', 1)
         орындау_пәрмен('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 Қате 보존")\'', '구문 Қате 보존')
-        Жүктеп_салу_Файлдар('공간시험.py', (жоба_түбір/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        Жүктеп_салу_Файлдар('공간시험.py', (жоба_түбір/'시험/Python/꾸러미공간시험.py').read_bytes())
         орындау_пәрмен('python 공간시험.py '+str(порт_нөмірі), 'жинау мекенжай_аумақ 부족 қайтару_көпір тексеру')
         орындау_пәрмен('pip uninstall jkoros-fixture', 'жою_енгізу 완료: jkoros-fixture')
         орындау_пәрмен('pip uninstall micropython-bisect', 'жою_енгізу 완료: micropython-bisect')

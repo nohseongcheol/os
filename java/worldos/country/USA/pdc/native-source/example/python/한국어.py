@@ -1,4 +1,4 @@
-"""자체 커널의 파일·통신·화면 호출과 한국어 예외. 표준 이름은 이 연결부에서만 쓴다."""
+"""자체 커널의 daadei·통신·화면 호출과 한국어 예외. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as 운영체제
 import sys as 실행환경
 
@@ -21,8 +21,8 @@ class 운영체제오류(OSError):
 def 운영호출(함수, *인수):
     try:
         return 함수(*인수)
-    except OSError as 오류:
-        번호 = 오류.args[0] if 오류.args else 0
+    except OSError as Mischteek:
+        번호 = Mischteek.args[0] if Mischteek.args else 0
         raise 운영체제오류(번호)
 
 def 글부호화(글):
@@ -31,14 +31,14 @@ def 글부호화(글):
 def 글해독(자료):
     return 자료.decode("utf-8")
 
-def 파일읽기(이름):
-    return 운영호출(운영체제.read, 이름)
+def 파일읽기(Naame):
+    return 운영호출(운영체제.read, Naame)
 
-def 파일쓰기(이름, 자료):
-    return 운영호출(운영체제.write, 이름, 자료)
+def 파일쓰기(Naame, 자료):
+    return 운영호출(운영체제.write, Naame, 자료)
 
-def 파일지우기(이름):
-    return 운영호출(운영체제.remove, 이름)
+def 파일지우기(Naame):
+    return 운영호출(운영체제.remove, Naame)
 
 def 전문통신열기(접속번호):
     return 운영호출(운영체제.udp_open, 접속번호)

@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import Isi_Zulu.자바.*;
+import Isi_Zulu.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -31,10 +31,10 @@ public class 통합시험 {
         qiniseka(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("qinisekisa"); }
         catch (IOException 예외) { qiniseka(예외.getMessage().equals("qinisekisa"), "EXCEPTION"); }
-        AtomicInteger 합 = new AtomicInteger();
-        Thread uhlu_lwemilayezo_inani = 작업.Sebenzisa("한글 uhlu_lwemilayezo_inani", () -> 합.set(123));
+        AtomicInteger Inani = new AtomicInteger();
+        Thread uhlu_lwemilayezo_inani = 작업.Sebenzisa("한글 uhlu_lwemilayezo_inani", () -> Inani.set(123));
         작업.기다리기(uhlu_lwemilayezo_inani);
-        qiniseka(합.get() == 123, "THREAD");
+        qiniseka(Inani.get() == 123, "THREAD");
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
         try (ServerSocket Iseva_inani = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> phendula = 일꾼.submit(() -> {
@@ -47,7 +47,7 @@ public class 통합시험 {
                     소켓.getOutputStream().write(umzimba_wombhalo);
                 } catch (IOException Iphutha) { throw new UncheckedIOException(Iphutha); }
             });
-            qiniseka(통신.가져오기(URI.create("http://127.0.0.1:" + Iseva_inani.getLocalPort()), Duration.ofSeconds(30)).body().equals(Itekisi), "HTTP_TCP");
+            qiniseka(Ukuxoxisana.가져오기(URI.create("http://127.0.0.1:" + Iseva_inani.getLocalPort()), Duration.ofSeconds(30)).body().equals(Itekisi), "HTTP_TCP");
             phendula.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         qiniseka(new ProcessBuilder("/bin/echo", "Inqubo_inani").start().waitFor() == 0, "PROCESS");

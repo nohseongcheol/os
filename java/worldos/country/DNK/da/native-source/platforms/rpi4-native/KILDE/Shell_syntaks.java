@@ -1,10 +1,10 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** 제한된 interaktiv Shell 문법. 파이프는 순차 Udfør_kommando, 환경은 같은 셸에서 공유한다. */
 public final class Shell_syntaks {
-    static int[] KILDE = new int[4 * 4096], 종류 = new int[4 * 128], Kør_2 = new int[4 * 128], 끝 = new int[4 * 128];
+    static int[] KILDE = new int[4 * 4096], art = new int[4 * 128], Kør_2 = new int[4 * 128], 끝 = new int[4 * 128];
     static int[] variabel_navn = new int[16 * 32], variabel_data = new int[16 * 256], 이름길이 = new int[16], VÆRDI_varighed = new int[16];
     static int[] script_VÆRDI = new int[4 * 16384];
-    static int status_VÆRDI, 깊이, 쓴수;
+    static int status_VÆRDI, Dybde, 쓴수;
     static boolean 연결중, script_afslutte_et_opkald, udvidelse_fejl;
     static boolean navn_tegn(int tegnkode) { return tegnkode >= 'a' && tegnkode <= 'z' || tegnkode >= 'A' && tegnkode <= 'Z' || tegnkode == '_' || tegnkode >= 128; }
     static boolean 이름뒤(int tegnkode) { return navn_tegn(tegnkode) || tegnkode >= '0' && tegnkode <= '9'; }
@@ -39,24 +39,24 @@ public final class Shell_syntaks {
                     if (수치) { fejl("번호를 지정한 Fil 서술자 I_O 전환은 지원하지 않습니다"); return -1; }
                 }
             }
-            종류[specialtegn + i_alt_TÆL] = 자료종류; Kør_2[specialtegn + i_alt_TÆL] = START_placere; 끝[specialtegn + i_alt_TÆL] = aktuel_INDEKS; i_alt_TÆL++;
+            art[specialtegn + i_alt_TÆL] = 자료종류; Kør_2[specialtegn + i_alt_TÆL] = START_placere; 끝[specialtegn + i_alt_TÆL] = aktuel_INDEKS; i_alt_TÆL++;
         }
         boolean 낱말 = false;
         for (int Loop_INDEKS = 0; Loop_INDEKS < i_alt_TÆL; Loop_INDEKS++) {
-            int 임시값 = 종류[specialtegn + Loop_INDEKS];
+            int 임시값 = art[specialtegn + Loop_INDEKS];
             if (임시값 == 0) 낱말 = true;
-            else if (임시값 >= 5) { if (++Loop_INDEKS == i_alt_TÆL || 종류[specialtegn + Loop_INDEKS] != 0) { fejl("I_O 전환에 Fil 이름이 필요합니다"); return -1; } }
+            else if (임시값 >= 5) { if (++Loop_INDEKS == i_alt_TÆL || art[specialtegn + Loop_INDEKS] != 0) { fejl("I_O 전환에 Fil 이름이 필요합니다"); return -1; } }
             else { if (!낱말 || Loop_INDEKS == i_alt_TÆL - 1 && 임시값 != 1) { fejl("명령이 빠졌습니다"); return -1; } 낱말 = false; }
         }
-        if (i_alt_TÆL > 0 && !낱말 && 종류[specialtegn + i_alt_TÆL - 1] != 1) { fejl("명령이 빠졌습니다"); return -1; }
+        if (i_alt_TÆL > 0 && !낱말 && art[specialtegn + i_alt_TÆL - 1] != 1) { fejl("명령이 빠졌습니다"); return -1; }
         return i_alt_TÆL;
     }
     static boolean område_sms(int[] data_MATRIX, int lokal_START, int post_TÆL_8f7753a1, String tegn_placere) {
         if (post_TÆL_8f7753a1 != tegn_placere.length()) return false; for (int Loop_INDEKS = 0; Loop_INDEKS < post_TÆL_8f7753a1; Loop_INDEKS++) if (data_MATRIX[lokal_START + Loop_INDEKS] != tegn_placere.charAt(Loop_INDEKS)) return false; return true;
     }
     static void 넣기(int byte_data) {
-        if (쓴수 >= 명령해석기.token_VÆRDI.length) { if (!udvidelse_fejl) fejl("변수를 펼친 명령이 너무 깁니다"); udvidelse_fejl = true; return; }
-        명령해석기.token_VÆRDI[쓴수++] = byte_data;
+        if (쓴수 >= skal.token_VÆRDI.length) { if (!udvidelse_fejl) fejl("변수를 펼친 명령이 너무 깁니다"); udvidelse_fejl = true; return; }
+        skal.token_VÆRDI[쓴수++] = byte_data;
     }
     static void variabel_VÆRDI(int[] data_MATRIX, int START_placere, int post_TÆL_8f7753a1) {
         if (område_sms(data_MATRIX, START_placere, post_TÆL_8f7753a1, "PWD")) { 넣기('/'); for (int Loop_INDEKS = 0; Loop_INDEKS < Hukommelse_Filer.aktuel_varighed; Loop_INDEKS++) 넣기(Hukommelse_Filer.aktuel_vare[Loop_INDEKS]); return; }
@@ -92,24 +92,24 @@ public final class Shell_syntaks {
         return !udvidelse_fejl;
     }
     static int miljø_Indstillinger(int argument_INDEKS, boolean fjerne) {
-        int lokal_START = 명령해석기.시작점[argument_INDEKS], afslutte_et_opkald_placere = lokal_START + 명령해석기.varighed_VÆRDI[argument_INDEKS], 같음자리 = lokal_START;
-        while (같음자리 < afslutte_et_opkald_placere && 명령해석기.token_VÆRDI[같음자리] != '=') 같음자리++;
+        int lokal_START = skal.시작점[argument_INDEKS], afslutte_et_opkald_placere = lokal_START + skal.varighed_VÆRDI[argument_INDEKS], 같음자리 = lokal_START;
+        while (같음자리 < afslutte_et_opkald_placere && skal.token_VÆRDI[같음자리] != '=') 같음자리++;
         int post_TÆL_8f7753a1 = 같음자리 - lokal_START;
-        if (post_TÆL_8f7753a1 < 1 || post_TÆL_8f7753a1 > 31 || !navn_tegn(명령해석기.token_VÆRDI[lokal_START]) || !fjerne && 같음자리 == afslutte_et_opkald_placere || afslutte_et_opkald_placere - 같음자리 - 1 > 255) return 2;
-        for (int Loop_INDEKS = lokal_START; Loop_INDEKS < 같음자리; Loop_INDEKS++) if (!이름뒤(명령해석기.token_VÆRDI[Loop_INDEKS])) return 2;
-        if (område_sms(명령해석기.token_VÆRDI, lokal_START, post_TÆL_8f7753a1, "PWD") || område_sms(명령해석기.token_VÆRDI, lokal_START, post_TÆL_8f7753a1, "HOME")) return 2;
+        if (post_TÆL_8f7753a1 < 1 || post_TÆL_8f7753a1 > 31 || !navn_tegn(skal.token_VÆRDI[lokal_START]) || !fjerne && 같음자리 == afslutte_et_opkald_placere || afslutte_et_opkald_placere - 같음자리 - 1 > 255) return 2;
+        for (int Loop_INDEKS = lokal_START; Loop_INDEKS < 같음자리; Loop_INDEKS++) if (!이름뒤(skal.token_VÆRDI[Loop_INDEKS])) return 2;
+        if (område_sms(skal.token_VÆRDI, lokal_START, post_TÆL_8f7753a1, "PWD") || område_sms(skal.token_VÆRDI, lokal_START, post_TÆL_8f7753a1, "HOME")) return 2;
         int 찾은여부 = -1, 빈여부 = -1;
         for (int Loop_INDEKS = 0; Loop_INDEKS < 16; Loop_INDEKS++) {
             if (이름길이[Loop_INDEKS] == 0) 빈여부 = Loop_INDEKS;
             if (이름길이[Loop_INDEKS] != post_TÆL_8f7753a1) continue;
-            boolean SAMMENLIGN = true; for (int indre_placere = 0; indre_placere < post_TÆL_8f7753a1; indre_placere++) if (variabel_navn[Loop_INDEKS * 32 + indre_placere] != 명령해석기.token_VÆRDI[lokal_START + indre_placere]) SAMMENLIGN = false;
+            boolean SAMMENLIGN = true; for (int indre_placere = 0; indre_placere < post_TÆL_8f7753a1; indre_placere++) if (variabel_navn[Loop_INDEKS * 32 + indre_placere] != skal.token_VÆRDI[lokal_START + indre_placere]) SAMMENLIGN = false;
             if (SAMMENLIGN) 찾은여부 = Loop_INDEKS;
         }
         if (fjerne) { if (찾은여부 >= 0) 이름길이[찾은여부] = 0; return 0; }
         if (찾은여부 < 0) 찾은여부 = 빈여부; if (찾은여부 < 0) return 1;
         이름길이[찾은여부] = post_TÆL_8f7753a1; VÆRDI_varighed[찾은여부] = afslutte_et_opkald_placere - 같음자리 - 1;
-        for (int Loop_INDEKS = 0; Loop_INDEKS < post_TÆL_8f7753a1; Loop_INDEKS++) variabel_navn[찾은여부 * 32 + Loop_INDEKS] = 명령해석기.token_VÆRDI[lokal_START + Loop_INDEKS];
-        for (int Loop_INDEKS = 같음자리 + 1; Loop_INDEKS < afslutte_et_opkald_placere; Loop_INDEKS++) variabel_data[찾은여부 * 256 + Loop_INDEKS - 같음자리 - 1] = 명령해석기.token_VÆRDI[Loop_INDEKS];
+        for (int Loop_INDEKS = 0; Loop_INDEKS < post_TÆL_8f7753a1; Loop_INDEKS++) variabel_navn[찾은여부 * 32 + Loop_INDEKS] = skal.token_VÆRDI[lokal_START + Loop_INDEKS];
+        for (int Loop_INDEKS = 같음자리 + 1; Loop_INDEKS < afslutte_et_opkald_placere; Loop_INDEKS++) variabel_data[찾은여부 * 256 + Loop_INDEKS - 같음자리 - 1] = skal.token_VÆRDI[Loop_INDEKS];
         return 0;
     }
     static void vise_miljø() {
@@ -126,54 +126,54 @@ public final class Shell_syntaks {
         int 읽는자리 = 0, 조건성립 = 1;
         while (읽는자리 < i_alt_TÆL) {
             int gruppe_afslutte_et_opkald = 읽는자리;
-            while (gruppe_afslutte_et_opkald < i_alt_TÆL && (종류[중첩깊이 * 128 + gruppe_afslutte_et_opkald] == 0 || 종류[중첩깊이 * 128 + gruppe_afslutte_et_opkald] >= 4)) gruppe_afslutte_et_opkald++;
+            while (gruppe_afslutte_et_opkald < i_alt_TÆL && (art[중첩깊이 * 128 + gruppe_afslutte_et_opkald] == 0 || art[중첩깊이 * 128 + gruppe_afslutte_et_opkald] >= 4)) gruppe_afslutte_et_opkald++;
             boolean Udfør_cc685ae5 = 조건성립 == 1 || 조건성립 == 2 && status_VÆRDI == 0 || 조건성립 == 3 && status_VÆRDI != 0;
             if (Udfør_cc685ae5) {
                 boolean Forrige_vare_INDEKS = false;
                 while (읽는자리 < gruppe_afslutte_et_opkald) {
-                    int Næste_placere = 읽는자리; while (Næste_placere < gruppe_afslutte_et_opkald && 종류[중첩깊이 * 128 + Næste_placere] != 4) Næste_placere++;
+                    int Næste_placere = 읽는자리; while (Næste_placere < gruppe_afslutte_et_opkald && art[중첩깊이 * 128 + Næste_placere] != 4) Næste_placere++;
                     boolean Forbind_strøm = Næste_placere < gruppe_afslutte_et_opkald; int input_side = -1, produktoutput_side = -1, 출력방식 = 0;
-                    명령해석기.token_TÆL = 0; 쓴수 = 0; udvidelse_fejl = false;
+                    skal.token_TÆL = 0; 쓴수 = 0; udvidelse_fejl = false;
                     for (int Loop_INDEKS = 읽는자리; Loop_INDEKS < Næste_placere; Loop_INDEKS++) {
-                        int 자료종류 = 종류[중첩깊이 * 128 + Loop_INDEKS];
+                        int 자료종류 = art[중첩깊이 * 128 + Loop_INDEKS];
                         if (자료종류 >= 5) { if (자료종류 == 7) { if (input_side >= 0) { fejl("input_VÆRDI 전환이 겹쳤습니다"); return; } input_side = ++Loop_INDEKS; } else { if (produktoutput_side >= 0) { fejl("Udgang 전환이 겹쳤습니다"); return; } produktoutput_side = ++Loop_INDEKS; 출력방식 = 자료종류; } continue; }
-                        if (명령해석기.token_TÆL == 32) { fejl("인수가 너무 많습니다"); return; }
-                        int argument_INDEKS = 명령해석기.token_TÆL++; 명령해석기.시작점[argument_INDEKS] = 쓴수;
+                        if (skal.token_TÆL == 32) { fejl("인수가 너무 많습니다"); return; }
+                        int argument_INDEKS = skal.token_TÆL++; skal.시작점[argument_INDEKS] = 쓴수;
                         if (!Ord_VÆRDI(Loop_INDEKS, 중첩깊이)) return;
-                        명령해석기.varighed_VÆRDI[argument_INDEKS] = 쓴수 - 명령해석기.시작점[argument_INDEKS];
+                        skal.varighed_VÆRDI[argument_INDEKS] = 쓴수 - skal.시작점[argument_INDEKS];
                     }
                     연결중 = Forrige_vare_INDEKS || Forbind_strøm || input_side >= 0 || produktoutput_side >= 0;
-                    if (연결중 && (명령해석기.같음(0, "vi") || 명령해석기.같음(0, "edit") || 명령해석기.같음(0, "load") || 명령해석기.같음(0, "gui") || 명령해석기.같음(0, "terminal") || 명령해석기.같음(0, "sh") || 명령해석기.같음(0, "source"))) { fejl("interaktiv 명령과 Kommando 파일은 I_O 전환이나 strøm_VÆRDI 연결에 쓸 tal 없습니다"); return; }
+                    if (연결중 && (skal.같음(0, "vi") || skal.같음(0, "edit") || skal.같음(0, "load") || skal.같음(0, "gui") || skal.같음(0, "terminal") || skal.같음(0, "sh") || skal.같음(0, "source"))) { fejl("interaktiv 명령과 Kommando 파일은 I_O 전환이나 strøm_VÆRDI 연결에 쓸 tal 없습니다"); return; }
                     셸입출력.Kør_2(Forrige_vare_INDEKS, Forbind_strøm);
                     for (int 입출력바꿈 = 0; 입출력바꿈 < 2; 입출력바꿈++) {
                         int post_placere_206f1c6d = 입출력바꿈 == 0 ? input_side : produktoutput_side; if (post_placere_206f1c6d < 0) continue;
                         int START_placere = 쓴수; if (!Ord_VÆRDI(post_placere_206f1c6d, 중첩깊이)) { 셸입출력.끝(); return; }
                         int 처리값 = Hukommelse_Filer.sti_START(쓴수 - START_placere);
-                        for (int indre_placere = START_placere; 처리값 >= 0 && indre_placere < 쓴수; indre_placere++) 처리값 = Hukommelse_Filer.sti_byte(indre_placere - START_placere, 명령해석기.token_VÆRDI[indre_placere]);
+                        for (int indre_placere = START_placere; 처리값 >= 0 && indre_placere < 쓴수; indre_placere++) 처리값 = Hukommelse_Filer.sti_byte(indre_placere - START_placere, skal.token_VÆRDI[indre_placere]);
                         if (처리값 >= 0) 처리값 = Hukommelse_Filer.Åbn(입출력바꿈 == 0 ? 0 : 출력방식 == 6 ? 1089 : 577);
-                        if (처리값 < 0) { 셸입출력.끝(); 명령해석기.fejl(처리값); status_VÆRDI = 1; return; }
+                        if (처리값 < 0) { 셸입출력.끝(); skal.fejl(처리값); status_VÆRDI = 1; return; }
                         if (입출력바꿈 == 0) 셸입출력.inputfil = 처리값; else 셸입출력.outputfil = 처리값;
                     }
                     셸입출력.Tillad_interaktiv = 중첩깊이 == 0 && 읽는자리 == 0 && Næste_placere == i_alt_TÆL;
-                    깊이 = 중첩깊이; 명령해석기.KR = 0; Tavle.입출력전환(1);
-                    명령해석기.Kommando();
+                    Dybde = 중첩깊이; skal.KR = 0; Tavle.입출력전환(1);
+                    skal.Kommando();
                     Tavle.Terminal(3);
-                    int 반환값 = 명령해석기.KR, strøm_fejl = 셸입출력.fejl_VÆRDI;
+                    int 반환값 = skal.KR, strøm_fejl = 셸입출력.fejl_VÆRDI;
                     셸입출력.끝(); 연결중 = false;
                     status_VÆRDI = strøm_fejl < 0 ? 1 : 반환값;
-                    if (strøm_fejl < 0) { 명령해석기.fejl(strøm_fejl); return; }
+                    if (strøm_fejl < 0) { skal.fejl(strøm_fejl); return; }
                     if (script_afslutte_et_opkald || 반환값 == -1005) return;
                     Forrige_vare_INDEKS = true; 읽는자리 = Næste_placere + 1;
                 }
             }
-            if (gruppe_afslutte_et_opkald < i_alt_TÆL) 조건성립 = 종류[중첩깊이 * 128 + gruppe_afslutte_et_opkald];
+            if (gruppe_afslutte_et_opkald < i_alt_TÆL) 조건성립 = art[중첩깊이 * 128 + gruppe_afslutte_et_opkald];
             읽는자리 = gruppe_afslutte_et_opkald + 1;
         }
     }
     static void Udfør_fil() {
-        if (명령해석기.token_TÆL != 2 || 깊이 >= 3) { 명령해석기.KR = 2; 단말.Skrive("사용법: sh Fil (indlejring_VÆRDI 깊이 <= 3)\n"); return; }
-        int 중첩깊이 = 깊이 + 1, 처리값 = 명령해석기.Sti(1); if (처리값 >= 0) 처리값 = Hukommelse_Filer.Åbn(0);
-        if (처리값 < 0) { 명령해석기.fejl(처리값); return; }
+        if (skal.token_TÆL != 2 || Dybde >= 3) { skal.KR = 2; 단말.Skrive("사용법: sh Fil (indlejring_VÆRDI Dybde <= 3)\n"); return; }
+        int 중첩깊이 = Dybde + 1, 처리값 = skal.Sti(1); if (처리값 >= 0) 처리값 = Hukommelse_Filer.Åbn(0);
+        if (처리값 < 0) { skal.fejl(처리값); return; }
         int post_TÆL_8f7753a1 = 0, byte_data;
         while ((byte_data = Hukommelse_Filer.Læse(처리값)) != 256 && byte_data >= 0 && post_TÆL_8f7753a1 < 16384) script_VÆRDI[중첩깊이 * 16384 + post_TÆL_8f7753a1++] = byte_data;
         Hukommelse_Filer.Luk(처리값); Tavle.입출력전환(0);
@@ -182,6 +182,6 @@ public final class Shell_syntaks {
             int gyldig_varighed = afslutte_et_opkald_placere - 읽는자리; if (gyldig_varighed > 0 && script_VÆRDI[중첩깊이 * 16384 + afslutte_et_opkald_placere - 1] == 13) gyldig_varighed--;
             Udfør_kommando(script_VÆRDI, 중첩깊이 * 16384 + 읽는자리, gyldig_varighed, 중첩깊이); 읽는자리 = afslutte_et_opkald_placere + 1;
         }
-        명령해석기.KR = status_VÆRDI; script_afslutte_et_opkald = false; 깊이 = 중첩깊이 - 1;
+        skal.KR = status_VÆRDI; script_afslutte_et_opkald = false; Dybde = 중첩깊이 - 1;
     }
 }

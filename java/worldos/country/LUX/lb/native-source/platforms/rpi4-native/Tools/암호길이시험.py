@@ -28,8 +28,8 @@ def Laf():
             def schreiwen_Astellungen(Daten):
                 Astellungen_Fichier.write_text(json.dumps(Daten, ensure_ascii=False) + '\n')
                 Astellungen_Fichier.chmod(0o600)
-            def verifizéieren_Astellungen(Shell, 화면):
-                schreiwen_Astellungen({'user': 'user', 'ssh_password': Shell, 'vnc_password': 화면})
+            def verifizéieren_Astellungen(Shell, Ecran):
+                schreiwen_Astellungen({'user': 'user', 'ssh_password': Shell, 'vnc_password': Ecran})
                 원본 = Astellungen_Fichier.read_bytes()
                 Préparéieren(시험터)
                 assert Astellungen_Fichier.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def Laf():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (Astellungen_Wee / 'Profil.h').stat().st_mode & 0o777 == 0o600
-            for Shell, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for Shell, Ecran in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                verifizéieren_Astellungen(Shell, 화면)
+                verifizéieren_Astellungen(Shell, Ecran)
             mellen_VALUE['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for änneren_VALUE, Agab_VALUE in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,9 +61,9 @@ def Laf():
             def ausféieren_Befeel(인수, LOG_Rei):
                 subprocess.run(list(map(str, 인수)), cwd=str(projezéieren_Racinn), stdout=LOG_Rei,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for Numm, Shell, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for Numm, Shell, Ecran in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + Numm, flush=True)
-                verifizéieren_Astellungen(Shell, 화면)
+                verifizéieren_Astellungen(Shell, Ecran)
                 Mooss = 출력 / Numm
                 Mooss.mkdir(exist_ok=True)
                 with (Mooss / 'build.log').open('wb') as LOG_Rei:

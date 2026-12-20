@@ -18,3 +18,14 @@ void 자바출력(računar_Word podaci_pozicija,int 수치,int 줄바꿈){
 }
 računar_Word 자바파일쓰기(računar_Word putanja,računar_Word VALUE){const char*niska_podaci=(const char*)VALUE;unsigned stavka_COUNT=길이(niska_podaci);int Datoteka_pokazivač=otvoren_Datoteka((const char*)putanja,쓰기전용|없으면만들기|내용비우기,0600);if(Datoteka_pokazivač<0)자바실패();int 반환값=파일자료쓰기(Datoteka_pokazivač,niska_podaci,stavka_COUNT);Zatvori_Datoteka(Datoteka_pokazivač);if(반환값!=(int)stavka_COUNT)자바실패();return 0;}
 računar_Word 자바파일읽기(računar_Word putanja){int Datoteka_pokazivač=otvoren_Datoteka((const char*)putanja,samo_za_čitanje_VALUE,0);if(Datoteka_pokazivač<0)자바실패();int stavka_COUNT=veličina_datoteke(Datoteka_pokazivač);if(stavka_COUNT<0||stavka_COUNT>16384||(unsigned)(stavka_COUNT+8)/8>8192-사용량)자바실패();char*podaci_pozicija=(char*)(동적기억공간+사용량);사용량+=(stavka_COUNT+8)/8;int 반환값=파일자료읽기(Datoteka_pokazivač,podaci_pozicija,stavka_COUNT);Zatvori_Datoteka(Datoteka_pokazivač);if(반환값!=stavka_COUNT)자바실패();podaci_pozicija[stavka_COUNT]=0;return (računar_Word)podaci_pozicija;}
+
+extern __typeof__(자바길이) jlength __attribute__((alias("자바길이")));
+extern __typeof__(자바꺼내기) jpop __attribute__((alias("자바꺼내기")));
+extern __typeof__(자바나누기) jdivide __attribute__((alias("자바나누기")));
+extern __typeof__(자바배열) jarray __attribute__((alias("자바배열")));
+extern __typeof__(자바색인) jindex __attribute__((alias("자바색인")));
+extern __typeof__(자바실패) jfail __attribute__((alias("자바실패")));
+extern __typeof__(자바쌓기) jpush __attribute__((alias("자바쌓기")));
+extern __typeof__(자바출력) jprint __attribute__((alias("자바출력")));
+extern __typeof__(자바파일쓰기) jfwrite __attribute__((alias("자바파일쓰기")));
+extern __typeof__(자바파일읽기) jfread __attribute__((alias("자바파일읽기")));

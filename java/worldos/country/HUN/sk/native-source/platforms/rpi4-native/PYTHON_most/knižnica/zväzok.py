@@ -25,7 +25,7 @@ def zapísať_LOG(Cesta, údaje):
 
 def skontrolovať_cesta(Cesta):
     if not isinstance(Cesta, str) or not Cesta.endswith(".py"):
-        raise ValueError("Python 소스만 설치할 수 있습니다.")
+        raise ValueError("Python 소스만 설치할 číslo 있습니다.")
     if any(부분 in ("", ".", "..") or 부분.startswith(".") for 부분 in Cesta.split("/")):
         raise ValueError("허용하지 않는 zväzok Cesta")
     if "\\" in Cesta or any(ord(znak_VALUE) < 32 or ord(znak_VALUE) == 127 for znak_VALUE in Cesta):
@@ -148,8 +148,8 @@ def inštalovať_VALUE(požiadavka, číslo_portu):
     try:
         for Cesta, údaje in 파일들.items():
             부분들 = Cesta.split("/")
-            for 수 in range(2, len(부분들)):
-                Adresár_VALUE = "/".join(부분들[:수])
+            for číslo in range(2, len(부분들)):
+                Adresár_VALUE = "/".join(부분들[:číslo])
                 종류 = operačný_systém.path_kind(Adresár_VALUE)
                 if 종류 == 0:
                     operačný_systém.mkdir(Adresár_VALUE)

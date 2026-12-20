@@ -13,7 +13,7 @@ def 리눅스예제(ମାପ_ଡାଟା):
         subprocess.check_call(['clang', '--target=aarch64-linux-gnu', '-mcpu=cortex-a72',
             '-ffreestanding', '-fno-builtin', '-fno-stack-protector', '-fno-pic',
             '-fno-unwind-tables', '-fno-asynchronous-unwind-tables', '-O2',
-            '-c', str(ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/'예제/리눅스ABI'/원본자료), '-o', str(ମାପ_ଡାଟା/ନାମ)])
+            '-c', str(ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/'ଉଦାହରଣଗୁଡ଼ିକ/리눅스ABI'/원본자료), '-o', str(ମାପ_ଡାଟା/ନାମ)])
     실행가능파일 = ମାପ_ଡାଟା/'리눅스인사'
     subprocess.check_call(['aarch64-linux-gnu-ld', '-static', '-z', 'max-page-size=4096',
         '-Ttext-segment=0x02000000', '-s', '-o', str(실행가능파일), str(ମାପ_ଡାଟା/'start.o'), str(ମାପ_ଡାଟା/'hello.o')])

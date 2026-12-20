@@ -22,10 +22,10 @@ def Ekzekuto():
     analizues_48ee4b1b=argparse.ArgumentParser();analizues_48ee4b1b.add_argument('--edition',type=Path);analizues_48ee4b1b.add_argument('--output',type=Path);analizues_48ee4b1b.add_argument('--poweroff-only',action='store_true');Argumente=analizues_48ee4b1b.parse_args()
     Project_rrënjë=Path(__file__).resolve().parents[1];Rregullime={};emër_tabelë={}
     if Argumente.edition:
-        나라=Argumente.edition.resolve();Rregullime=json.loads((나라/'native.json').read_text());emër_tabelë=Rregullime['identifiers'];Project_rrënjë=나라/Rregullime['source']/Rregullime['native']
+        vis=Argumente.edition.resolve();Rregullime=json.loads((vis/'native.json').read_text());emër_tabelë=Rregullime['identifiers'];Project_rrënjë=vis/Rregullime['source']/Rregullime['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        pritës=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(vis/'native-edition.py'),'check'])
+        pritës=vis/'host/qemu'
         if pritës.is_file():os.environ['QEMU_AARCH64']=str(pritës)
     Mjete=Project_rrënjë/Path(Rregullime.get('runner','Mjete/zbatoj_komandë.py')).parent
     sys.path.insert(0,str(Mjete))
@@ -54,8 +54,8 @@ def Ekzekuto():
         with urë_TYPE(numri_i_portës,kap=True,i_ftuar_email=ipTestText('10.0.2.20'),pritës_email='127.0.0.2') as urë_VALUE:
             Proces_VALUE=subprocess.Popen(Komanda()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(kontroll_shteg)]+urë_VALUE.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             CHOOSE_njësi=selectors.DefaultSelector();CHOOSE_njësi.register(Proces_VALUE.stdout,selectors.EVENT_READ)
-            def 받기(shfaq_VALUE,Ekzekuto=0,제한=45):
-                끝=time.monotonic()+제한
+            def 받기(shfaq_VALUE,Ekzekuto=0,Limiti=45):
+                끝=time.monotonic()+Limiti
                 while shfaq_VALUE not in LOG_RECORD[Ekzekuto:]:
                     if time.monotonic()>끝 or Proces_VALUE.poll() is not None:raise AssertionError('Missing '+repr(shfaq_VALUE)+'\n'+LOG_RECORD[Ekzekuto:].decode('utf-8','replace'))
                     for tast_VALUE,_ in CHOOSE_njësi.select(.1):

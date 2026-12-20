@@ -21,7 +21,7 @@ public final class уред_VALUE {
     public static native void Подготви_корисник_програма();
     public static native void корисник_исчисти_Содржина();
     public static native int изврши_корисник_програма(int внес_адреса, int 스택주소);
-    public static native int 밀리초();
+    public static native int милисекунда();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

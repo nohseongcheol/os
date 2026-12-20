@@ -6,7 +6,7 @@
 #include <stdint.h>
 extern const unsigned char *시언어출력(size_t *);
 extern const char *자바미리번역원문(const char *);
-typedef struct { unsigned char Identifikateur_VALUE[16];uint16_t TYPE_Kategorie,Computer_TYPE;uint32_t 판번호;uint64_t Agab_Punkt,App_En_tête_OFFSET,Beräich_En_tête_OFFSET;uint32_t 설정비트;uint16_t d_Gréisst_veränneren,App_En_tête_d_Gréisst_veränneren,App_En_tête_COUNT,Beräich_En_tête_d_Gréisst_veränneren,Beräich_En_tête_COUNT,Beräich_Numm_Tabell; } En_tête_VALUE;
+typedef struct { unsigned char Identifikateur_VALUE[16];uint16_t TYPE_Kategorie,Computer_TYPE;uint32_t Versioun;uint64_t Agab_Punkt,App_En_tête_OFFSET,Beräich_En_tête_OFFSET;uint32_t 설정비트;uint16_t d_Gréisst_veränneren,App_En_tête_d_Gréisst_veränneren,App_En_tête_COUNT,Beräich_En_tête_d_Gréisst_veränneren,Beräich_En_tête_COUNT,Beräich_Numm_Tabell; } En_tête_VALUE;
 typedef struct {uint32_t TYPE_Kategorie,설정비트;uint64_t OFFSET_VALUE,Adress,물리주소,파일영역크기,기억영역크기,맞춤;} Segment_VALUE;
 static unsigned char Bild[16384];
 static int publizéieren_Agab(const char *Numm){

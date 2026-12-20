@@ -3,12 +3,12 @@ package Moçambique.JMozOS.tela;
 
 import java.util.Arrays;
 
-/** VGA 문자 방식과 같은 80x25 문자 tela 모형이다. */
+/** VGA Caracteres 방식과 같은 80x25 Caracteres tela 모형이다. */
 public final class caractere_visor {
-    public static final int 너비 = 80;
+    public static final int valorDaLargura = 80;
     public static final int altura_VALOR = 25;
-    private final char[] 문자들 = new char[너비 * altura_VALOR];
-    private int 가로;
+    private final char[] valoresDeCaracteres = new char[valorDaLargura * altura_VALOR];
+    private int posiçãoHorizontal;
     private int Vertical_cargo;
 
     public caractere_visor() {
@@ -17,15 +17,15 @@ public final class caractere_visor {
 
     public void saídaTexto(String Conteúdo_VALOR) {
         for (int ÍNDICE = 0; ÍNDICE < Conteúdo_VALOR.length(); ÍNDICE++) {
-            char 문자 = Conteúdo_VALOR.charAt(ÍNDICE);
-            if (문자 == '\n') {
-                가로 = 0;
+            char Caracteres = Conteúdo_VALOR.charAt(ÍNDICE);
+            if (Caracteres == '\n') {
+                posiçãoHorizontal = 0;
                 Vertical_cargo++;
             } else {
-                imprimir_caractere(가로++, Vertical_cargo, 문자);
+                imprimir_caractere(posiçãoHorizontal++, Vertical_cargo, Caracteres);
             }
-            if (가로 >= 너비) {
-                가로 = 0;
+            if (posiçãoHorizontal >= valorDaLargura) {
+                posiçãoHorizontal = 0;
                 Vertical_cargo++;
             }
             if (Vertical_cargo >= altura_VALOR) {
@@ -34,30 +34,30 @@ public final class caractere_visor {
         }
     }
 
-    public char 문자(int 가로, int Vertical_cargo) {
-        verificar_cargo(가로, Vertical_cargo);
-        return 문자들[Vertical_cargo * 너비 + 가로];
+    public char Caracteres(int posiçãoHorizontal, int Vertical_cargo) {
+        verificar_cargo(posiçãoHorizontal, Vertical_cargo);
+        return valoresDeCaracteres[Vertical_cargo * valorDaLargura + posiçãoHorizontal];
     }
 
     public void apagar_entrada() {
-        Arrays.fill(문자들, ' ');
-        가로 = 0;
+        Arrays.fill(valoresDeCaracteres, ' ');
+        posiçãoHorizontal = 0;
         Vertical_cargo = 0;
     }
 
-    private void imprimir_caractere(int 가로, int Vertical_cargo, char 문자) {
-        verificar_cargo(가로, Vertical_cargo);
-        문자들[Vertical_cargo * 너비 + 가로] = 문자;
+    private void imprimir_caractere(int posiçãoHorizontal, int Vertical_cargo, char Caracteres) {
+        verificar_cargo(posiçãoHorizontal, Vertical_cargo);
+        valoresDeCaracteres[Vertical_cargo * valorDaLargura + posiçãoHorizontal] = Caracteres;
     }
 
     private void Scroll_up() {
-        System.arraycopy(문자들, 너비, 문자들, 0, 너비 * (altura_VALOR - 1));
-        Arrays.fill(문자들, 너비 * (altura_VALOR - 1), 문자들.length, ' ');
+        System.arraycopy(valoresDeCaracteres, valorDaLargura, valoresDeCaracteres, 0, valorDaLargura * (altura_VALOR - 1));
+        Arrays.fill(valoresDeCaracteres, valorDaLargura * (altura_VALOR - 1), valoresDeCaracteres.length, ' ');
         Vertical_cargo = altura_VALOR - 1;
     }
 
-    private void verificar_cargo(int 가로, int Vertical_cargo) {
-        if (가로 < 0 || 가로 >= 너비 || Vertical_cargo < 0 || Vertical_cargo >= altura_VALOR) {
+    private void verificar_cargo(int posiçãoHorizontal, int Vertical_cargo) {
+        if (posiçãoHorizontal < 0 || posiçãoHorizontal >= valorDaLargura || Vertical_cargo < 0 || Vertical_cargo >= altura_VALOR) {
             throw new IllegalArgumentException("tela 위치가 올바르지 않습니다.");
         }
     }

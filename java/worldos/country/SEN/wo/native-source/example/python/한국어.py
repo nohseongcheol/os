@@ -13,10 +13,10 @@ lëmm = int
 다시시도오류 = 11
 
 class kureel_njumte(OSError):
-    def __init__(자신, àlluwa_tur, 설명="doxalukaay 작업에 실패했습니다."):
-        super().__init__(àlluwa_tur, 설명)
+    def __init__(자신, àlluwa_tur, Faramfacce="doxalukaay 작업에 실패했습니다."):
+        super().__init__(àlluwa_tur, Faramfacce)
         자신.àlluwa_tur = àlluwa_tur
-        자신.설명 = 설명
+        자신.Faramfacce = Faramfacce
 
 def 운영호출(liëey_xëyma, *인수):
     try:

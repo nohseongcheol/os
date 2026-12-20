@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java Třída_HODNOTA 파일에서 독립 ARM64 커널용 C 원문을 만든다. hostit JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class převod_chyba extends RuntimeException {
-        převod_chyba(String 설명) { super(설명); }
+        převod_chyba(String Popis) { super(Popis); }
     }
     static final class data_Čtenář {
         final byte[] data;
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (příkaz_data.pozice % 4 != 0) příkaz_data.한바이트();
                 int výchozí_hodnota = příkaz_data.네바이트(); výstupní_pozice.add("a = POP();");
                 if (příkaz == 170) {
-                    int 아래 = příkaz_data.네바이트(), 위 = příkaz_data.네바이트(); long zboží_POČET = (long)위 - 아래 + 1;
+                    int Dole = příkaz_data.네바이트(), Nahoře = příkaz_data.네바이트(); long zboží_POČET = (long)Nahoře - Dole + 1;
                     if (zboží_POČET < 1 || zboží_POČET > (příkaz_data.data.length - příkaz_data.pozice) / 4) throw new převod_chyba("switch oříznout chyba");
-                    for (long HODNOTA = 아래; HODNOTA <= 위; HODNOTA++) 분기넣기(výstupní_pozice, větev_Seznam, pozice, příkaz_data.네바이트(), "(int32_t)a == (" + HODNOTA + ")");
+                    for (long HODNOTA = Dole; HODNOTA <= Nahoře; HODNOTA++) 분기넣기(výstupní_pozice, větev_Seznam, pozice, příkaz_data.네바이트(), "(int32_t)a == (" + HODNOTA + ")");
                 } else {
                     int zboží_POČET = příkaz_data.네바이트(), přední_fotoaparát_data = 0;
                     if (zboží_POČET < 0 || zboží_POČET > (příkaz_data.data.length - příkaz_data.pozice) / 8) throw new převod_chyba("switch Velikost chyba");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern blok_dat_výraz = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = blok_dat_výraz.matcher(zdrojový_soubor); StringBuffer VÝSLEDEK = new StringBuffer();
         while (찾개.find()) {
-            String Název = 찾개.group(), 새이름 = Název;
+            String Název = 찾개.group(), Nový_název = Název;
             if (!Název.startsWith("//") && !Název.startsWith("/*") && !Název.startsWith("\"") && !Název.startsWith("'") && !공개이름.contains(Název)) {
-                새이름 = název_tabulka.getOrDefault(Název, Název);
-                if (Název.matches("a[0-9]+")) 새이름 = "argumenty" + Název.substring(1);
-                if (Název.matches("b[0-9]+")) 새이름 = "větev" + Název.substring(1);
+                Nový_název = název_tabulka.getOrDefault(Název, Název);
+                if (Název.matches("a[0-9]+")) Nový_název = "argumenty" + Název.substring(1);
+                if (Název.matches("b[0-9]+")) Nový_název = "větev" + Název.substring(1);
                 if (범용표기) {
                     StringBuilder notace_HODNOTA = new StringBuilder();
-                    for (char znak_HODNOTA : 새이름.toCharArray()) notace_HODNOTA.append(znak_HODNOTA < 128 ? Character.toString(znak_HODNOTA) : String.format(Locale.ROOT, "\\u%04x", (int)znak_HODNOTA));
-                    새이름 = notace_HODNOTA.toString();
+                    for (char znak_HODNOTA : Nový_název.toCharArray()) notace_HODNOTA.append(znak_HODNOTA < 128 ? Character.toString(znak_HODNOTA) : String.format(Locale.ROOT, "\\u%04x", (int)znak_HODNOTA));
+                    Nový_název = notace_HODNOTA.toString();
                 }
             }
-            찾개.appendReplacement(VÝSLEDEK, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(VÝSLEDEK, Matcher.quoteReplacement(Nový_název));
         }
         찾개.appendTail(VÝSLEDEK); return VÝSLEDEK.toString();
     }
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (příkaz == 170 || příkaz == 171) {
                 while (příkaz_data.pozice % 4 != 0) příkaz_data.한바이트();
                 int výchozí_hodnota = pozice + příkaz_data.네바이트(); větev_Seznam.add(výchozí_hodnota); vstupní_řádek.add("popl %eax");
-                int zboží_POČET, 아래 = 0;
-                if (příkaz == 170) { 아래 = příkaz_data.네바이트(); int 위 = příkaz_data.네바이트(); long délka_HODNOTA = (long)위 - 아래 + 1; if (délka_HODNOTA < 1 || délka_HODNOTA > (příkaz_data.data.length - příkaz_data.pozice) / 4) throw new převod_chyba("switch oříznout chyba"); zboží_POČET = (int)délka_HODNOTA; }
+                int zboží_POČET, Dole = 0;
+                if (příkaz == 170) { Dole = příkaz_data.네바이트(); int Nahoře = příkaz_data.네바이트(); long délka_HODNOTA = (long)Nahoře - Dole + 1; if (délka_HODNOTA < 1 || délka_HODNOTA > (příkaz_data.data.length - příkaz_data.pozice) / 4) throw new převod_chyba("switch oříznout chyba"); zboží_POČET = (int)délka_HODNOTA; }
                 else { zboží_POČET = příkaz_data.네바이트(); if (zboží_POČET < 0 || zboží_POČET > (příkaz_data.data.length - příkaz_data.pozice) / 8) throw new převod_chyba("switch Velikost chyba"); }
                 for (int 순번 = 0; 순번 < zboží_POČET; 순번++) {
-                    int HODNOTA = příkaz == 170 ? 아래 + 순번 : příkaz_data.네바이트(), cíl_HODNOTA = pozice + příkaz_data.네바이트(); větev_Seznam.add(cíl_HODNOTA);
+                    int HODNOTA = příkaz == 170 ? Dole + 순번 : příkaz_data.네바이트(), cíl_HODNOTA = pozice + příkaz_data.네바이트(); větev_Seznam.add(cíl_HODNOTA);
                     Collections.addAll(vstupní_řádek,"cmpl $" + HODNOTA + ", %eax","je " + značka_HODNOTA_7e8f90bd + "_b" + cíl_HODNOTA);
                 }
                 vstupní_řádek.add("jmp " + značka_HODNOTA_7e8f90bd + "_b" + výchozí_hodnota);
@@ -524,7 +524,7 @@ public final class 기계어미리번역 {
             List<String> Připojit = new ArrayList<>(Arrays.asList("ld","-m","elf_i386"));
             if (cílová_úroveň.equals("kernel")) Připojit.add("-r");
             else {
-                Provést_nástroj(Arrays.asList("as","--32","-o",임시.resolve("start.o").toString(),nástroj_pozice.resolve(cílová_úroveň.equals("user") ? "START_uživatel_program.s" : "리눅스시작.s").toString()));
+                Provést_nástroj(Arrays.asList("as","--32","-o",임시.resolve("start.o").toString(),nástroj_pozice.resolve(cílová_úroveň.equals("user") ? "START_uživatel_program.s" : "VstupníBodProcesuLinux.s").toString()));
                 Collections.addAll(Připojit,"-e","_start",임시.resolve("start.o").toString());
                 if (cílová_úroveň.equals("user")) Collections.addAll(Připojit,"-T",nástroj_pozice.resolve("uživatel_Odkaz_Navigace.ld").toString());
             }

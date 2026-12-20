@@ -107,13 +107,13 @@ def test_Język(Język,echo_serwer_wpis,KR_dane):
         elif Język=='c':
             for Nazwa,전달값,예상결과 in [('pozycja_wyjścia','', 'C pozycja_wyjścia: 안녕하세요 😀'),('nazwa_pliku','',예상파일),
                     ('네트워크',' '+str(echo_serwer_wpis.UDP_port),'C 네트워크 확인: UDP 한글')]:
-                Wykonaj_polecenie('cc '+Nazwa+'예제.c -o Wykonaj_polecenie','Compiled native ARM64 ELF:')
+                Wykonaj_polecenie('cc '+Nazwa+'przykład.c -o Wykonaj_polecenie','Compiled native ARM64 ELF:')
                 Wykonaj_polecenie('./Wykonaj_polecenie'+전달값,예상결과)
             Wykonaj_polecenie('cc PrzykładRysunku.c -o Wykonaj_polecenie','Compiled native ARM64 ELF:');grafika_polecenie='./Wykonaj_polecenie'
         else:
             for Nazwa,전달값,예상결과 in [('pozycja_wyjścia','','PYTHON pozycja_wyjścia: 안녕하세요 😀'),('nazwa_pliku','',예상파일),
                     ('네트워크',' '+str(echo_serwer_wpis.UDP_port),'PYTHON 네트워크 확인: UDP 한글')]:
-                Wykonaj_polecenie('python '+Nazwa+'예제.py'+전달값,예상결과)
+                Wykonaj_polecenie('python '+Nazwa+'przykład.py'+전달값,예상결과)
             grafika_polecenie='python PrzykładRysunku.py'
         START_rysunek=START_przesunąć(grafika_polecenie)
         tekst=odbierać_e_mail('그림을 확인한 BACK_WARTOŚĆ Enter를 누르세요.\r\n'.encode(),START_rysunek)
@@ -130,7 +130,7 @@ def test_Język(Język,echo_serwer_wpis,KR_dane):
         assert 'exit 0' in odbierać_e_mail(b'jkoros-native> ',START_rysunek)
         if Język=='java':
             START_okno=START_przesunąć('java PrzykładOkna')
-            odbierać_e_mail('GUI 예제 Przygotuj: PrzykładOkna'.encode(),START_okno)
+            odbierać_e_mail('GUI przykład Przygotuj: PrzykładOkna'.encode(),START_okno)
             def klikać_WARTOŚĆ(가로,gałąź_stanowisko):
                 for przycisk in (1,0):klient.sendall(struct.pack('>BBHH',5,przycisk,가로,gałąź_stanowisko))
             time.sleep(.3)

@@ -25,7 +25,7 @@ public final class ፍረ {
     public static void ኣኺድ() {
         문자단말.ኣዳልው();
         문자단말.ጸሓፍ("JKOROS NATIVE JAVA\n");
-        문자단말.ጸሓፍ("자바 기계어 ፍረ_ዋጋ ኣኺድ\n");
+        문자단말.ጸሓፍ("Java 기계어 ፍረ_ዋጋ ኣኺድ\n");
         if (መሳርሒ_ዋጋ.부팅표식() != 0x2badb002) {
             문자단말.ጸሓፍ("BAD MULTIBOOT MAGIC\n");
             መሳርሒ_ዋጋ.정지();

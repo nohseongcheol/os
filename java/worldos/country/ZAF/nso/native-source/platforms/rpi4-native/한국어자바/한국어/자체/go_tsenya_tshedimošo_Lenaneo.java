@@ -4,7 +4,7 @@ import java.util.ArrayList;
 /** go_tsenya_tshedimošo_Lenaneo(目錄): 순서가 있는 항목의 모음. 이 판은 molokoloko_boleng 목록을 제공한다. */
 public final class go_tsenya_tshedimošo_Lenaneo {
     private final ArrayList<String> go_tsenya_tshedimošo_boleng = new ArrayList<String>();
-    public void 더하기(String boleng) { go_tsenya_tshedimošo_boleng.add(boleng); }
+    public void leswao_le_legolo_la_hlakanya(String boleng) { go_tsenya_tshedimošo_boleng.add(boleng); }
     public String Bala(int thulaganyo_boleng) { return go_tsenya_tshedimošo_boleng.get(thulaganyo_boleng); }
     public String fetola_boleng(int thulaganyo_boleng, String boleng) { return go_tsenya_tshedimošo_boleng.set(thulaganyo_boleng, boleng); }
     public String 지우기(int thulaganyo_boleng) { return go_tsenya_tshedimošo_boleng.remove(thulaganyo_boleng); }

@@ -5,7 +5,7 @@ import sys
 import tempfile
 import unittest
 
-컴파일러 = Path(__file__).resolve().parents[1] / '컴파일러.py'
+Compilador = Path(__file__).resolve().parents[1] / 'Compilador.py'
 
 
 class 네이티브시험(unittest.TestCase):
@@ -14,17 +14,17 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.directorio_VALOR = Path(self.임시.name)
 
-    def compilar_fonte(self, FONTE, Anexar_introdución=None, 성공=True, obxectivo_VALOR='linux', 내보냄=None):
+    def compilar_fonte(self, FONTE, Anexar_introdución=None, éxito=True, obxectivo_VALOR='linux', 내보냄=None):
         camiño_Lista = []
         for Nome, Contido_VALOR in dict({'시험': FONTE}, **(Anexar_introdución or {})).items():
             CAMIÑO = self.directorio_VALOR / (Nome + '.java')
             CAMIÑO.write_text(Contido_VALOR, encoding='utf-8')
             camiño_Lista.append(str(CAMIÑO))
-        Orde = [sys.executable, str(컴파일러), '--target', obxectivo_VALOR, '--entry', '시험.Executar_2', '-o', str(self.directorio_VALOR / 'native')]
+        Orde = [sys.executable, str(Compilador), '--target', obxectivo_VALOR, '--entry', '시험.Executar_2', '-o', str(self.directorio_VALOR / 'native')]
         if 내보냄 is not None: Orde += ['--export', 내보냄]
         RESULTANTE = subprocess.run(Orde + camiño_Lista,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if éxito:
             self.assertEqual(RESULTANTE.returncode, 0, RESULTANTE.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(RESULTANTE.returncode, 0)
@@ -42,7 +42,7 @@ class 네이티브시험(unittest.TestCase):
                        [str(CAMIÑO) for CAMIÑO in self.directorio_VALOR.glob('*.java')], check=True, timeout=30)
         기대 = subprocess.run(['java', '-cp', str(self.directorio_VALOR), 'hospedar'], timeout=5).returncode
         real_datos = self.실행결과()
-        self.assertGreaterEqual(real_datos, 0, '신호로 종료됨 (샌드박스의 32비트 syscall 제한 여부 verificar)')
+        self.assertGreaterEqual(real_datos, 0, '신호로 종료됨 (샌드박스의 32비트 syscall Límite 여부 verificar)')
         self.assertEqual(real_datos, 기대)
 
     def test_정수연산과이동(self):
@@ -131,9 +131,9 @@ class 네이티브시험(unittest.TestCase):
 
     def test_wide지역변수(self):
         declaración = '\n'.join('int VALOR{} = {};'.format(ÍNDICE, ÍNDICE) for ÍNDICE in range(270))
-        덧셈 = '+'.join('VALOR{}'.format(ÍNDICE) for ÍNDICE in range(270))
+        adición = '+'.join('VALOR{}'.format(ÍNDICE) for ÍNDICE in range(270))
         self.자바대조('public class 시험 { public static int Executar_2() {' + declaración +
-                    'VALOR_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'VALOR269 += 300; return (' + adición + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for corpo_VALOR in 경우들:
             with self.subTest(corpo_VALOR=corpo_VALOR):
-                self.compilar_fonte('public class 시험 { ' + corpo_VALOR + ' }', 성공=False)
+                self.compilar_fonte('public class 시험 { ' + corpo_VALOR + ' }', éxito=False)
 
     def test_실패시기존출력보존(self):
         Saída = self.directorio_VALOR / 'native'
         Saída.write_bytes(b'original-output')
-        self.compilar_fonte('public class 시험 { public static int Executar_2() { return missing; } }', 성공=False)
+        self.compilar_fonte('public class 시험 { public static int Executar_2() { return missing; } }', éxito=False)
         self.assertEqual(Saída.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.directorio_VALOR / 'native')]))
         # usuario ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.compilar_fonte('public class 시험 { public static int Executar_2() { return dispositivo_VALOR.포트읽기(1); } }',
-                    {'dispositivo_VALOR': 'public class dispositivo_VALOR { public static native int 포트읽기(int VALOR); }'}, 성공=False, obxectivo_VALOR='user')
+                    {'dispositivo_VALOR': 'public class dispositivo_VALOR { public static native int 포트읽기(int VALOR); }'}, éxito=False, obxectivo_VALOR='user')
 
     def test_내보내기검증(self):
         FONTE = 'public class 시험 { public static int Executar_2() { return 0; } static int 호출(int VALOR) { return VALOR; } }'
         self.compilar_fonte(FONTE, obxectivo_VALOR='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.directorio_VALOR / 'native')]))
-        self.compilar_fonte(FONTE, 성공=False, 내보냄='bad;name=시험.호출')
-        self.compilar_fonte(FONTE, 성공=False, 내보냄='missing=시험.없음')
+        self.compilar_fonte(FONTE, éxito=False, 내보냄='bad;name=시험.호출')
+        self.compilar_fonte(FONTE, éxito=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

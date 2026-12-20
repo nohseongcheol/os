@@ -1,4 +1,4 @@
-/* skutečný_data 화면 메모리와 기존 C 호출 규약만 연결한다. 합성 구현은 zdrojový_soubor/화면합성.java. */
+/* skutečný_data obrazovka 메모리와 기존 C 호출 규약만 연결한다. 합성 구현은 zdrojový_soubor/화면합성.java. */
 #include "../명명/기계연결이름.h"
 #include "화면정보.h"
 static volatile uint32_t *화소들;
@@ -9,8 +9,8 @@ extern int 자바그림범위(int,int,int,int),자바그림범위값(int),자바
 uintptr_t 보드표시화소읽기(uintptr_t 가로,uintptr_t Svislá_pozice){
     return 화소들&&가로<화면너비&&Svislá_pozice<화면높이?화소들[Svislá_pozice*화면줄낱말수+가로]:0;
 }
-void 보드표시화소쓰기(uintptr_t 가로,uintptr_t Svislá_pozice,uintptr_t 색){
-    if(화소들&&가로<화면너비&&Svislá_pozice<화면높이)화소들[Svislá_pozice*화면줄낱말수+가로]=(uint32_t)색;
+void 보드표시화소쓰기(uintptr_t 가로,uintptr_t Svislá_pozice,uintptr_t barva){
+    if(화소들&&가로<화면너비&&Svislá_pozice<화면높이)화소들[Svislá_pozice*화면줄낱말수+가로]=(uint32_t)barva;
 }
 void Panel_Připravit_kreslení(volatile uint32_t *data,unsigned 폭,unsigned délka_HODNOTA,unsigned řádkování_HODNOTA){
     화소들=data;화면너비=폭;화면높이=délka_HODNOTA;화면줄낱말수=řádkování_HODNOTA/4;자바그림준비((int)폭,(int)délka_HODNOTA);
@@ -25,6 +25,10 @@ int 보드그림범위(int *가로,int *Svislá_pozice,int *폭,int *délka_HODN
 }
 int Panel_START_kreslení(int 가로,int Svislá_pozice,int 폭,int délka_HODNOTA){return 자바그림시작(가로,Svislá_pozice,폭,délka_HODNOTA);}
 void Panel_Dokončit_kreslení(void){자바그림마침();}
-uintptr_t Panel_pixel(uintptr_t 가로,uintptr_t Svislá_pozice,uintptr_t 색){return (unsigned)자바그림화소((int)가로,(int)Svislá_pozice,(int)색);}
-void Panel_obdélník_výplň(int 가로,int Svislá_pozice,int 폭,int délka_HODNOTA,uint32_t 색){자바사각그림(가로,Svislá_pozice,폭,délka_HODNOTA,(int)색);}
+uintptr_t Panel_pixel(uintptr_t 가로,uintptr_t Svislá_pozice,uintptr_t barva){return (unsigned)자바그림화소((int)가로,(int)Svislá_pozice,(int)barva);}
+void Panel_obdélník_výplň(int 가로,int Svislá_pozice,int 폭,int délka_HODNOTA,uint32_t barva){자바사각그림(가로,Svislá_pozice,폭,délka_HODNOTA,(int)barva);}
 void Panel_ukazatel(int 가로,int Svislá_pozice,unsigned tvar_HODNOTA){자바포인터(가로,Svislá_pozice,(int)tvar_HODNOTA);}
+
+extern __typeof__(Panel_pixel) board_pixel __attribute__((alias("Panel_pixel")));
+extern __typeof__(보드표시화소쓰기) board_framebuffer_write __attribute__((alias("보드표시화소쓰기")));
+extern __typeof__(보드표시화소읽기) board_framebuffer_read __attribute__((alias("보드표시화소읽기")));

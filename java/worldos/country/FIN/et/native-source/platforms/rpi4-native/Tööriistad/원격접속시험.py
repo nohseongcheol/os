@@ -49,8 +49,8 @@ def Käivita_2():
                     LOG_kirje.extend(andmed)
             lõim_VALUE = threading.Thread(target=수집, daemon=True)
             lõim_VALUE.start()
-            def ooteolek(Word_SMS, 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def ooteolek(Word_SMS, 처음=0, Piirväärtus=60):
+                끝 = time.monotonic() + Piirväärtus
                 while Word_SMS not in LOG_kirje[처음:]:
                     if time.monotonic()>끝 or Joonis_VALUE.poll() is not None:
                         raise AssertionError('Missing '+repr(Word_SMS)+'\n'+LOG_kirje[처음:].decode('utf-8','replace'))
@@ -59,14 +59,14 @@ def Käivita_2():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            keskkond = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def turvaline_kest(parool_VALUE, 명령어, Lisa_kirje=()):
-                환경['JKOROS_TEST_PASSWORD']=parool_VALUE
+                keskkond['JKOROS_TEST_PASSWORD']=parool_VALUE
                 Argumendid=['ssh','-v']+list(Lisa_kirje)+['-p',str(kest_port),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',명령어]
                 TULEMUS=subprocess.run(Argumendid,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                                    env=keskkond,start_new_session=True,timeout=50)
                 return TULEMUS
             TULEMUS=turvaline_kest('!' + Seaded['ssh_password'], 'echo SHOULD_NOT_RUN')
             (Väljund/'ssh-rejected.log').write_bytes(TULEMUS.stderr)
@@ -98,7 +98,7 @@ def Käivita_2():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(kest_port),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            대화=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            대화=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=keskkond,start_new_session=True,bufsize=0)
             transkriptsioon=bytearray();valim_VALUE=selectors.DefaultSelector();valim_VALUE.register(대화.stdout,selectors.EVENT_READ)
             def 대화읽기(saade_VALUE):
                 tähtaeg_VALUE=time.monotonic()+30
@@ -139,22 +139,22 @@ def Käivita_2():
             aruanne_VALUE['checks'].append('VNC incorrect password rejected')
             Ühendu,Olek_VALUE=화면인증(Seaded['vnc_password']);assert Olek_VALUE==0
             with Ühendu:
-                Ühendu.sendall(b'\x01');lähteolek=정확히(Ühendu,24);너비,높이=struct.unpack('!HH',lähteolek[:4]);Nimi_2=정확히(Ühendu,struct.unpack('!I',lähteolek[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Nimi_2
+                Ühendu.sendall(b'\x01');lähteolek=정확히(Ühendu,24);laius,kõrgus=struct.unpack('!HH',lähteolek[:4]);Nimi_2=정확히(Ühendu,struct.unpack('!I',lähteolek[20:24])[0])
+                assert (laius,kõrgus)==(640,480) and b'jkoros native'==Nimi_2
                 def 화면(samm_samm=0):
-                    Ühendu.sendall(struct.pack('!BBHHHH',3,samm_samm,0,0,너비,높이));머리=정확히(Ühendu,4);number=struct.unpack('!H',머리[2:])[0];kokku_VALUE=0
-                    joonis_VALUE=bytearray(너비*높이*4)
+                    Ühendu.sendall(struct.pack('!BBHHHH',3,samm_samm,0,0,laius,kõrgus));머리=정확히(Ühendu,4);number=struct.unpack('!H',머리[2:])[0];kokku_VALUE=0
+                    joonis_VALUE=bytearray(laius*kõrgus*4)
                     for _ in range(number):
-                        가로좌표,세로좌표,영역너비,영역높이,meetod_MODE=struct.unpack('!HHHHi',정확히(Ühendu,12));assert meetod_MODE==0 and 가로좌표+영역너비<=너비 and 세로좌표+영역높이<=높이
+                        가로좌표,세로좌표,영역너비,영역높이,meetod_MODE=struct.unpack('!HHHHi',정확히(Ühendu,12));assert meetod_MODE==0 and 가로좌표+영역너비<=laius and 세로좌표+영역높이<=kõrgus
                         piksel=정확히(Ühendu,영역너비*영역높이*4);kokku_VALUE+=len(piksel)
-                        for Joon in range(영역높이):joonis_VALUE[((세로좌표+Joon)*너비+가로좌표)*4:((세로좌표+Joon)*너비+가로좌표+영역너비)*4]=piksel[Joon*영역너비*4:(Joon+1)*영역너비*4]
+                        for Joon in range(영역높이):joonis_VALUE[((세로좌표+Joon)*laius+가로좌표)*4:((세로좌표+Joon)*laius+가로좌표+영역너비)*4]=piksel[Joon*영역너비*4:(Joon+1)*영역너비*4]
                     if not samm_samm:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(joonis_VALUE),'raw','BGRX').save(str(Väljund/'native-vnc.png'))
+                        Image.frombytes('RGB',(laius,kõrgus),bytes(joonis_VALUE),'raw','BGRX').save(str(Väljund/'native-vnc.png'))
                     return number,kokku_VALUE
-                number,kokku_VALUE=화면();assert number>0 and kokku_VALUE==너비*높이*4
+                number,kokku_VALUE=화면();assert number>0 and kokku_VALUE==laius*kõrgus*4
                 aruanne_VALUE['checks'].append('Native framebuffer RFB full update {} bytes'.format(kokku_VALUE))
-                number,kokku_VALUE=화면(1);assert kokku_VALUE<너비*높이*4
+                number,kokku_VALUE=화면(1);assert kokku_VALUE<laius*kõrgus*4
                 aruanne_VALUE['checks'].append('RFB incremental update')
                 처음=len(LOG_kirje)
                 for märk_VALUE in 'echo VNC_NATIVE_PASS\r':

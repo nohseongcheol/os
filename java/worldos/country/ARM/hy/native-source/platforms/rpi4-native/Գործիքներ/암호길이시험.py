@@ -28,8 +28,8 @@ def Գործարկել():
             def գրել_Կարգավորումներ(տվյալ):
                 Կարգավորումներ_նիշք.write_text(json.dumps(տվյալ, ensure_ascii=False) + '\n')
                 Կարգավորումներ_նիշք.chmod(0o600)
-            def հաստատել_Կարգավորումներ(խեցի, 화면):
-                գրել_Կարգավորումներ({'user': 'user', 'ssh_password': խեցի, 'vnc_password': 화면})
+            def հաստատել_Կարգավորումներ(խեցի, էկրան):
+                գրել_Կարգավորումներ({'user': 'user', 'ssh_password': խեցի, 'vnc_password': էկրան})
                 원본 = Կարգավորումներ_նիշք.read_bytes()
                 Պատրաստել(시험터)
                 assert Կարգավորումներ_նիշք.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def Գործարկել():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (Կարգավորումներ_ուղի / 'Հատկագիր.h').stat().st_mode & 0o777 == 0o600
-            for խեցի, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for խեցի, էկրան in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                հաստատել_Կարգավորումներ(խեցի, 화면)
+                հաստատել_Կարգավորումներ(խեցի, էկրան)
             զեկույց_արժեք['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for փոխել_արժեք, մուտքագրում_արժեք in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -58,12 +58,12 @@ def Գործարկել():
             번역기 = os.environ.get('ARM64_CC', 'clang')
             Կապակցիչ = os.environ.get('ARM64_LD', 'aarch64-linux-gnu-ld')
             Պահոց_գործիք = os.environ.get('ARM64_AR', 'aarch64-linux-gnu-ar')
-            def կատարել_հրաման(인수, մատյան_տող):
-                subprocess.run(list(map(str, 인수)), cwd=str(արձակել_արմատ), stdout=մատյան_տող,
+            def կատարել_հրաման(արգումենտ, մատյան_տող):
+                subprocess.run(list(map(str, արգումենտ)), cwd=str(արձակել_արմատ), stdout=մատյան_տող,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for Անուն, խեցի, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for Անուն, խեցի, էկրան in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + Անուն, flush=True)
-                հաստատել_Կարգավորումներ(խեցի, 화면)
+                հաստատել_Կարգավորումներ(խեցի, էկրան)
                 չափ = Ելք / Անուն
                 չափ.mkdir(exist_ok=True)
                 with (չափ / 'build.log').open('wb') as մատյան_տող:

@@ -46,14 +46,14 @@ int kếtNốiMạng(int điểmCuối, const struct ĐịaChỉỔCắmMạng *
 int chờKếtNốiMạngCho(int điểmCuối, int sốLượngĐangĐợi);
 int chấpNhậnKếtNốiMạng(int điểmCuối, struct ĐịaChỉỔCắmMạng *địaChỉ, kiểuĐộDàiĐịaChỉỔCắmMạng *độDài);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_connect(int bộMôTảTệp, const struct pk_sockaddr *địaChỉ, pk_socklen_t độDài);
+int pk_listen(int bộMôTảTệp, int sốLượngĐangĐợi);
+int pk_accept(int bộMôTảTệp, struct pk_sockaddr *địaChỉ, pk_socklen_t *độDài);
+int pk_socket(int họĐịaChỉ, int chếĐộTruyềnThông, int giaoThứcChuyểnGiao);
+int pk_bind(int bộMôTảTệp, const struct pk_sockaddr *địaChỉ, pk_socklen_t độDài);
+intptr_t pk_sendto(int bộMôTảTệp, const void *DữLiệu, size_t sốLượngByte, int cácThiếtLập, const struct pk_sockaddr *địaChỉ, pk_socklen_t độDài);
+intptr_t pk_recvfrom(int bộMôTảTệp, void *DữLiệu, size_t sốLượngByte, int cácThiếtLập, struct pk_sockaddr *địaChỉ, pk_socklen_t *độDài);
+int pk_getsockname(int bộMôTảTệp, struct pk_sockaddr *địaChỉ, pk_socklen_t *độDài);
 #ifdef __cplusplus
 }
 #endif

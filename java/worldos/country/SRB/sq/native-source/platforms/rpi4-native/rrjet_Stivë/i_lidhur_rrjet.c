@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[Loop_COUNT][ndërmemorie_ndryshoj_përmasat];
     unsigned char dërgoj[Loop_COUNT][ndërmemorie_ndryshoj_përmasat];
     uint16_t 소비, 생산;
-    int 물리주소, Përgatit, 속도;
+    int 물리주소, Përgatit, shpejtësi;
     uint32_t 집계[5];
     uintptr_t verifikoj_Tjetër_njësi;
 } i_lidhur_VALUE __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *pajisje_VALUE) {
         물리읽기(BRGPHY_MII_BMSR);
         int status_VALUE = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned metoda_MODE = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = metoda_MODE == 7 ? 1000 : metoda_MODE == 5 ? 100 : metoda_MODE == 2 ? 10 : 0;
-        i_lidhur_VALUE.속도 = status_VALUE >= 0 && (status_VALUE & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (i_lidhur_VALUE.속도) {
+        int shpejtësi = metoda_MODE == 7 ? 1000 : metoda_MODE == 5 ? 100 : metoda_MODE == 2 ? 10 : 0;
+        i_lidhur_VALUE.shpejtësi = status_VALUE >= 0 && (status_VALUE & BRGPHY_BMSR_LINK) ? shpejtësi : 0;
+        if (i_lidhur_VALUE.shpejtësi) {
             uint32_t Rregullime = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Rregullime &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Rregullime | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Rregullime = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Rregullime | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Rregullime | (shpejtësi == 1000 ? GENET_UMAC_CMD_SPEED_1000 : shpejtësi == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(pajisje_VALUE)) netif_set_link_up(pajisje_VALUE);
         } else if (netif_is_link_up(pajisje_VALUE)) netif_set_link_down(pajisje_VALUE);
     }
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *pajisje_VALUE) {
     }
 }
 uint32_t 유선망집계(unsigned futje_VALUE) {
-    return futje_VALUE < 5 ? i_lidhur_VALUE.집계[futje_VALUE] : futje_VALUE == 5 ? i_lidhur_VALUE.속도 : futje_VALUE == 6 ? i_lidhur_VALUE.Përgatit : 0;
+    return futje_VALUE < 5 ? i_lidhur_VALUE.집계[futje_VALUE] : futje_VALUE == 5 ? i_lidhur_VALUE.shpejtësi : futje_VALUE == 6 ? i_lidhur_VALUE.Përgatit : 0;
 }

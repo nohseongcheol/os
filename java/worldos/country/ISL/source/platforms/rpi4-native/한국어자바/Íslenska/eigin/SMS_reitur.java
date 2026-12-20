@@ -2,7 +2,7 @@
 package Íslenska.eigin;
 /** eigin JVM이 직접 생성하고 그리는 Íslenska 화면 eining_VALUE. */
 public final class SMS_reitur extends 화면구성요소 {
-    public SMS_reitur(String Texti, int 가로, int Lóðrétt_staða, int 폭, int 높이) {
+    public SMS_reitur(String Texti, int 가로, int Lóðrétt_staða, int 폭, int hæð) {
         throw new staða_undantekning("eigin JVM의 Íslenska 화면 eining_VALUE skapa 기능이 필요합니다.");
     }
 }

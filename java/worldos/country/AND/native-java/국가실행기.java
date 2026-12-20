@@ -52,9 +52,9 @@ public final class 국가실행기 {
         }
     }
     static String hash_arxiu(Path Camí) throws Exception {
-        MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] dades = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(Camí)) { for (int durada_VALOR; (durada_VALOR = 입력.read(dades)) >= 0;) 계산.update(dades,0,durada_VALOR); }
-        return hash_SMS(계산.digest());
+        MessageDigest càlcul = MessageDigest.getInstance("SHA-256"); byte[] dades = new byte[1024 * 1024];
+        try (InputStream Entrada = Files.newInputStream(Camí)) { for (int durada_VALOR; (durada_VALOR = Entrada.read(dades)) >= 0;) càlcul.update(dades,0,durada_VALOR); }
+        return hash_SMS(càlcul.digest());
     }
     static String hash_SMS(byte[] dades) {
         StringBuilder SMS = new StringBuilder(); for (byte VALOR : dades) SMS.append(String.format(Locale.ROOT,"%02x",VALOR & 255)); return SMS.toString();
@@ -76,20 +76,20 @@ public final class 국가실행기 {
     static void extreure(Path Arxiu_VALOR, Path destinació_VALOR) throws Exception {
         for (String Nom : 명령출력(Arrays.asList("tar","-tzf",Arxiu_VALOR.toString())).split("\n")) intern_camí(destinació_VALOR, Nom);
         for (String línia : 명령출력(Arrays.asList("tar","-tvzf",Arxiu_VALOR.toString())).split("\n"))
-            if (!línia.isEmpty() && línia.charAt(0) != '-' && línia.charAt(0) != 'd') throw new IOException("extern_VALOR 링크 또는 특수 파일을 포함한 의존성");
+            if (!línia.isEmpty() && línia.charAt(0) != '-' && línia.charAt(0) != 'd') throw new IOException("extern_VALOR 링크 또는 Especial 파일을 포함한 의존성");
         Files.createDirectories(destinació_VALOR);
         int Estat_VALOR = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",Arxiu_VALOR.toString(),"-C",destinació_VALOR.toString()).inheritIO().start().waitFor();
         if (Estat_VALOR != 0) throw new IOException("의존성 Arxiu_VALOR versió_Emmagatzematge error_VALOR");
     }
-    static void 호출(Path 작업경로, Path Eines, List<String> 인수, Map<String,String> entorn) throws Exception {
-        List<String> Ordre = new ArrayList<>(Arrays.asList("python3", Eines.toString())); Ordre.addAll(인수);
+    static void 호출(Path 작업경로, Path Eines, List<String> argument, Map<String,String> entorn) throws Exception {
+        List<String> Ordre = new ArrayList<>(Arrays.asList("python3", Eines.toString())); Ordre.addAll(argument);
         ProcessBuilder Executa_ordre = new ProcessBuilder(Ordre).directory(작업경로.toFile()).inheritIO(); Executa_ordre.environment().putAll(entorn);
         int Estat_VALOR = Executa_ordre.start().waitFor(); if (Estat_VALOR != 0) throw new IOException("Eines error_VALOR: " + Eines + " (" + Estat_VALOR + ")");
     }
     @SuppressWarnings("unchecked")
-    public static void main(String[] 인수) throws Exception {
-        if (인수.length < 1) throw new IllegalArgumentException("build, run, desktop, image, check, test-system 중 동작을 지정하세요");
-        String Acció = 인수[0];
+    public static void main(String[] argument) throws Exception {
+        if (argument.length < 1) throw new IllegalArgumentException("build, run, desktop, image, check, test-system 중 동작을 지정하세요");
+        String Acció = argument[0];
         if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(Acció)) throw new IllegalArgumentException("알 수 없는 Acció");
         Path Project_rel = Paths.get(System.getProperty("worldos.edition.root")).toAbsolutePath().normalize();
         Map<String,Object> Ajusts = (Map<String,Object>)new dades_analitzador(Files.readString(Project_rel.resolve("native.json"),StandardCharsets.UTF_8)).Lectura();
@@ -122,15 +122,15 @@ public final class 국가실행기 {
             }
             entorn.put("QEMU_AARCH64",programa_iniciador.toString());
         }
-        MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
-        for (String Nom : 소유파일들) { 계산.update(Nom.getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(intern_camí(font_arbre,Nom))); }
-        계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
-        String font_hash = hash_SMS(계산.digest()); Path 빌드표식 = nucli_VALOR.resolve("build/worldos-source.sha256");
+        MessageDigest càlcul = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
+        for (String Nom : 소유파일들) { càlcul.update(Nom.getBytes(StandardCharsets.UTF_8)); càlcul.update(Files.readAllBytes(intern_camí(font_arbre,Nom))); }
+        càlcul.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); càlcul.update(Files.readAllBytes(ipConfig));
+        String font_hash = hash_SMS(càlcul.digest()); Path 빌드표식 = nucli_VALOR.resolve("build/worldos-source.sha256");
         if (Acció.equals("build") || !Files.isRegularFile(빌드표식) || !Files.readString(빌드표식).trim().equals(font_hash)) {
             호출(nucli_VALOR,intern_camí(nucli_VALOR,(String)Ajusts.get("builder")),Collections.emptyList(),entorn);
             Files.writeString(빌드표식,font_hash + "\n");
         }
-        List<String> 추가인수 = new ArrayList<>(Arrays.asList(인수).subList(1,인수.length));
+        List<String> 추가인수 = new ArrayList<>(Arrays.asList(argument).subList(1,argument.length));
         if (Acció.equals("run") || Acció.equals("desktop")) {
             if (Acció.equals("desktop")) 추가인수.add(0,"--desktop");
             호출(nucli_VALOR,intern_camí(nucli_VALOR,(String)Ajusts.get("runner")),추가인수,entorn);

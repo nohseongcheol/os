@@ -127,3 +127,5 @@ int sprintf(char*dữLiệuKếtQuả,const char*mụcTệp,...){va_list giáTr�
 int vfprintf(FILE*giáTrịLuồng,const char*mụcTệp,va_list giáTrịĐầuTiên){char giáTrịThứHai[2048];int sốLượngPhầnMục=vsnprintf(giáTrịThứHai,sizeof(giáTrịThứHai),mụcTệp,giáTrịĐầuTiên);if(sốLượngPhầnMục>2047)sốLượngPhầnMục=2047;return fwrite(giáTrịThứHai,1,sốLượngPhầnMục,giáTrịLuồng)==(size_t)sốLượngPhầnMục?sốLượngPhầnMục:-1;}
 int fprintf(FILE*giáTrịLuồng,const char*mụcTệp,...){va_list giáTrịĐầuTiên;va_start(giáTrịĐầuTiên,mụcTệp);int giáTrịĐãTrảVề=vfprintf(giáTrịLuồng,mụcTệp,giáTrịĐầuTiên);va_end(giáTrịĐầuTiên);return giáTrịĐãTrảVề;}
 int printf(const char*mụcTệp,...){va_list giáTrịĐầuTiên;va_start(giáTrịĐầuTiên,mụcTệp);int giáTrịĐãTrảVề=vfprintf(stdout,mụcTệp,giáTrịĐầuTiên);va_end(giáTrịĐầuTiên);return giáTrịĐãTrảVề;}
+
+extern __typeof__(đầuRaC) cc_output __attribute__((alias("đầuRaC")));

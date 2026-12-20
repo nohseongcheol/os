@@ -16,7 +16,7 @@ int 화면보임(int propietari_objecte){if(propietari_objecte<0||propietari_obj
 void 화면초기화(int propietari_objecte){memset(요소들[propietari_objecte],0,sizeof(요소들[propietari_objecte]));introducció_COMPT[propietari_objecte]=첫항목[propietari_objecte]=Prioritaris[propietari_objecte]=긴부호없는값[propietari_objecte]=0;}
 static void Posició(int propietari_objecte,giny_Estat *너비값,int *X_coordenada,int *Y_coordenada){*X_coordenada=너비값->X_coordenada;*Y_coordenada=너비값->Y_coordenada;int dades_càrrec=너비값->부모항목;for(int element_COMPT=0;dades_càrrec&&element_COMPT<32;element_COMPT++){giny_Estat *위쪽=element_VALOR(propietari_objecte,dades_càrrec);if(!위쪽)break;*X_coordenada+=위쪽->X_coordenada;*Y_coordenada+=위쪽->Y_coordenada+(위쪽->Categoria_VALOR==1?30:0);dades_càrrec=위쪽->부모항목;}}
 static int 표시됨(int propietari_objecte,giny_Estat *너비값){for(int element_COMPT=0;element_COMPT<32;element_COMPT++){if(!너비값->보이는지)return 0;if(너비값->Categoria_VALOR==1)return 1;너비값=element_VALOR(propietari_objecte,너비값->부모항목);if(!너비값)return 0;}return 0;}
-static void SMS(int X_coordenada,int Y_coordenada,giny_Estat *너비값,int 최대값,unsigned 색상,unsigned 배경색){int 현재위치=0;for(unsigned 순번=0;순번<너비값->durada_VALOR;순번++){unsigned caràcter_codificació=너비값->SMS[순번],너비=caràcter_codificació>=256?16:8;if(현재위치+(int)너비>최대값)break;터미널글자그림(X_coordenada+현재위치,Y_coordenada,caràcter_codificació,색상,배경색);현재위치+=너비;}}
+static void SMS(int X_coordenada,int Y_coordenada,giny_Estat *너비값,int 최대값,unsigned 색상,unsigned 배경색){int 현재위치=0;for(unsigned 순번=0;순번<너비값->durada_VALOR;순번++){unsigned caràcter_codificació=너비값->SMS[순번],amplada=caràcter_codificació>=256?16:8;if(현재위치+(int)amplada>최대값)break;터미널글자그림(X_coordenada+현재위치,Y_coordenada,caràcter_codificació,색상,배경색);현재위치+=amplada;}}
 void 화면다시그림(int propietari_objecte){
     if(!화면보임(propietari_objecte))return;
     for(int processament_comanda=1;processament_comanda<=5;processament_comanda++)for(int 순번=0;순번<32;순번++){
@@ -64,7 +64,7 @@ int 화면호출(int propietari_objecte,unsigned Acció,int identificador_VALOR,
     if(!너비값)return -9;
     int 이전표시=표시됨(propietari_objecte,너비값);
     if(Acció==1){int 바탕너비=보드화면너비(),바탕높이=보드화면높이();if(첫째값<0||SEGON_VALOR<0||codi_de_caràcter<1||destinació_dades<1||첫째값>바탕너비||SEGON_VALOR>바탕높이||codi_de_caràcter>바탕너비-첫째값||destinació_dades>바탕높이-SEGON_VALOR)return -22;너비값->X_coordenada=첫째값;너비값->Y_coordenada=SEGON_VALOR;너비값->너비값=codi_de_caràcter;너비값->높이값=destinació_dades;너비값->manual_disseny=1;}
-    else if(Acció==2){giny_Estat *element_secundari=element_VALOR(propietari_objecte,첫째값);if(!element_secundari||element_secundari==너비값||element_secundari->Categoria_VALOR==1)return -22;int dades_càrrec=identificador_VALOR;for(int 깊이=0;dades_càrrec&&깊이<32;깊이++){if(dades_càrrec==첫째값)return -22;giny_Estat *위쪽=element_VALOR(propietari_objecte,dades_càrrec);dades_càrrec=위쪽?위쪽->부모항목:0;}element_secundari->부모항목=identificador_VALOR;if(!element_secundari->manual_disseny){int 형제요소=0;for(int 순번=0;순번<32;순번++)if(&요소들[propietari_objecte][순번]!=element_secundari&&요소들[propietari_objecte][순번].부모항목==identificador_VALOR)형제요소++;element_secundari->Y_coordenada=16+형제요소*36;}}
+    else if(Acció==2){giny_Estat *element_secundari=element_VALOR(propietari_objecte,첫째값);if(!element_secundari||element_secundari==너비값||element_secundari->Categoria_VALOR==1)return -22;int dades_càrrec=identificador_VALOR;for(int Profunditat=0;dades_càrrec&&Profunditat<32;Profunditat++){if(dades_càrrec==첫째값)return -22;giny_Estat *위쪽=element_VALOR(propietari_objecte,dades_càrrec);dades_càrrec=위쪽?위쪽->부모항목:0;}element_secundari->부모항목=identificador_VALOR;if(!element_secundari->manual_disseny){int 형제요소=0;for(int 순번=0;순번<32;순번++)if(&요소들[propietari_objecte][순번]!=element_secundari&&요소들[propietari_objecte][순번].부모항목==identificador_VALOR)형제요소++;element_secundari->Y_coordenada=16+형제요소*36;}}
     else if(Acció==3)너비값->보이는지=첫째값!=0;
     else if(Acció==4)너비값->보이는지=0;
     else if(Acció==7)너비값->disseny_norma=첫째값;
@@ -74,3 +74,11 @@ int 화면호출(int propietari_objecte,unsigned Acció,int identificador_VALOR,
     if(이전표시||표시됨(propietari_objecte,너비값))Tauler_Terminal(3);return 0;
 }
 int 화면글(int propietari_objecte,int identificador_VALOR,const uint32_t *dades,unsigned element_COMPT){giny_Estat *너비값=element_VALOR(propietari_objecte,identificador_VALOR);if(!너비값)return -9;if(element_COMPT>127)return -22;for(unsigned 순번=0;순번<element_COMPT;순번++){unsigned caràcter_codificació=dades[순번];if(caràcter_codificació>0x10ffff||(caràcter_codificació>=0xd800&&caràcter_codificació<=0xdfff))return -22;}for(unsigned 순번=0;순번<element_COMPT;순번++)너비값->SMS[순번]=dades[순번];너비값->durada_VALOR=element_COMPT;if(표시됨(propietari_objecte,너비값))Tauler_Terminal(3);return 0;}
+
+extern __typeof__(화면가리킴) gui_pointer __attribute__((alias("화면가리킴")));
+extern __typeof__(화면글) gui_text __attribute__((alias("화면글")));
+extern __typeof__(화면누름) gui_key __attribute__((alias("화면누름")));
+extern __typeof__(화면다시그림) gui_redraw __attribute__((alias("화면다시그림")));
+extern __typeof__(화면보임) gui_visible __attribute__((alias("화면보임")));
+extern __typeof__(화면초기화) gui_reset __attribute__((alias("화면초기화")));
+extern __typeof__(화면호출) gui_call __attribute__((alias("화면호출")));

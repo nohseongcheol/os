@@ -45,12 +45,12 @@ static assh_status_t Baakanya_memori(void *tshedimosetso,void **aterese,size_t l
     if(!새주소)return ASSH_ERR_MEM;*aterese=새주소;return ASSH_OK;
 }
 static assh_status_t 난수준비(struct assh_context_s *tshedimosetso,const struct assh_buffer_s *peo_Boleng) {
-    (void)tshedimosetso;(void)peo_Boleng;unsigned char 시험[32];int 결과=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
-    return 결과?ASSH_ERR_CRYPTO:ASSH_OK;
+    (void)tshedimosetso;(void)peo_Boleng;unsigned char 시험[32];int botso=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
+    return botso?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *tshedimosetso,uint8_t *결과,size_t boleele_Boleng,uint_fast8_t 종류) {
+static assh_status_t 난수받기(struct assh_context_s *tshedimosetso,uint8_t *botso,size_t boleele_Boleng,uint_fast8_t 종류) {
     (void)tshedimosetso;(void)종류;if(boleele_Boleng>65536)return ASSH_ERR_CRYPTO;
-    return 원격난수(결과,boleele_Boleng)?ASSH_ERR_CRYPTO:ASSH_OK;
+    return 원격난수(botso,boleele_Boleng)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *tshedimosetso){(void)tshedimosetso;}
 static const struct assh_prng_s 난수기={난수준비,난수받기,난수끝};
@@ -97,8 +97,8 @@ static int Baakanya_setlhalosataelo(void) {
         if(phoso){진단("SSH init error ",phoso);assh_context_release(bokao_Boleng);bokao_Boleng=0;return -5;}
     }
     int gorogisetsa_Boleng=통신끝점만들기(1);if(gorogisetsa_Boleng<0)return gorogisetsa_Boleng;통신주소재사용(gorogisetsa_Boleng);
-    int 결과=망주소묶기(gorogisetsa_Boleng,0,22);if(!결과)결과=연결기다리기(gorogisetsa_Boleng);
-    if(결과<0){tswala_Neteweke(gorogisetsa_Boleng);return 결과;}듣는곳=gorogisetsa_Boleng;return 0;
+    int botso=망주소묶기(gorogisetsa_Boleng,0,22);if(!botso)botso=연결기다리기(gorogisetsa_Boleng);
+    if(botso<0){tswala_Neteweke(gorogisetsa_Boleng);return botso;}듣는곳=gorogisetsa_Boleng;return 0;
 }
 uintptr_t 보드원격제어(uintptr_t 종류,uintptr_t tiro) {
     if(종류==1)return(uint32_t)taolo_kgakala_bontsha(tiro);

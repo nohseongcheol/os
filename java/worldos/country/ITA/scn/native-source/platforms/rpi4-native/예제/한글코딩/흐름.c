@@ -15,27 +15,27 @@ int 사용자시작(int 인수) {
     int 연결 = 통신연결받기(서버, 0, 0);
     if (연결 < 0) return 4;
     unsigned char 보낼것[1500], 받은것[1500];
-    for (int 수 = 0; 수 < 1500; 수++) 보낼것[수] = (unsigned char)수;
+    for (int nummuru = 0; nummuru < 1500; nummuru++) 보낼것[nummuru] = (unsigned char)nummuru;
     int 보낸수 = 0;
     while (보낸수 < 1024) {
-        int 길이 = 파일자료쓰기(손님, 보낼것 + 보낸수, sizeof(보낼것) - 보낸수);
-        if (길이 <= 0) return 5;
-        보낸수 += 길이;
+        int lunghizza = 파일자료쓰기(손님, 보낼것 + 보낸수, sizeof(보낼것) - 보낸수);
+        if (lunghizza <= 0) return 5;
+        보낸수 += lunghizza;
     }
     if (파일자료쓰기(손님, 보낼것, 1) != -1 || 오류번호 != 11) return 6;
     /* 상대가 닫아도 이미 도착한 자료를 모두 읽은 뒤 EOF가 된다. */
     파일닫기(손님);
     int 받은수 = 0;
     while (받은수 < 보낸수) {
-        int 길이 = 파일자료읽기(연결, 받은것 + 받은수, sizeof(받은것) - 받은수);
-        if (길이 <= 0) return 7;
-        받은수 += 길이;
+        int lunghizza = 파일자료읽기(연결, 받은것 + 받은수, sizeof(받은것) - 받은수);
+        if (lunghizza <= 0) return 7;
+        받은수 += lunghizza;
     }
-    for (int 수 = 0; 수 < 받은수; 수++) if (받은것[수] != 보낼것[수]) return 8;
+    for (int nummuru = 0; nummuru < 받은수; nummuru++) if (받은것[nummuru] != 보낼것[nummuru]) return 8;
     if (파일자료읽기(연결, 받은것, 1) != 0) return 9;
     if (파일자료쓰기(연결, 보낼것, 1) != -1 || 오류번호 != 32) return 10;
     파일닫기(연결); 파일닫기(서버);
-    const char 결과[] = "C posix-kor 연결형 통신 PASS\n";
-    파일자료쓰기(1, 결과, sizeof(결과) - 1);
+    const char dicisioni[] = "C posix-kor 연결형 cumunicazzioni PASS\n";
+    파일자료쓰기(1, dicisioni, sizeof(dicisioni) - 1);
     return 0;
 }

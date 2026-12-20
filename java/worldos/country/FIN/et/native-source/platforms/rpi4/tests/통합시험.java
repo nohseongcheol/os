@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import Eesti.자바.*;
+import Eesti.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -38,16 +38,16 @@ public class 통합시험 {
         ExecutorService töötaja_VALUE = Executors.newSingleThreadExecutor();
         try (ServerSocket server_VALUE = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> vastus = töötaja_VALUE.submit(() -> {
-                try (Socket 소켓 = server_VALUE.accept()) {
-                    BufferedReader Lugemine = new BufferedReader(new InputStreamReader(소켓.getInputStream()));
+                try (Socket Pesa = server_VALUE.accept()) {
+                    BufferedReader Lugemine = new BufferedReader(new InputStreamReader(Pesa.getInputStream()));
                     String Joon;
                     while ((Joon = Lugemine.readLine()) != null && !Joon.isEmpty()) {}
                     byte[] sisu_SMS = 문자.kodeerima(Tekst);
-                    소켓.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + sisu_SMS.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
-                    소켓.getOutputStream().write(sisu_SMS);
+                    Pesa.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + sisu_SMS.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
+                    Pesa.getOutputStream().write(sisu_SMS);
                 } catch (IOException VIGA) { throw new UncheckedIOException(VIGA); }
             });
-            kinnitama(통신.TAKE_VALUE(URI.create("http://127.0.0.1:" + server_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(Tekst), "HTTP_TCP");
+            kinnitama(Suhtlemine.TAKE_VALUE(URI.create("http://127.0.0.1:" + server_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(Tekst), "HTTP_TCP");
             vastus.get(30, TimeUnit.SECONDS);
         } finally { töötaja_VALUE.shutdownNow(); }
         kinnitama(new ProcessBuilder("/bin/echo", "Joonis_VALUE").start().waitFor() == 0, "PROCESS");

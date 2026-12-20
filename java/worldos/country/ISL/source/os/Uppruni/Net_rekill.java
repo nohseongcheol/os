@@ -31,9 +31,9 @@ public final class Net_rekill {
 
     static boolean Endurstilla_VALUE() {
         tæki_VALUE.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int Keyra_2 = tæki_VALUE.밀리초();
+        int Keyra_2 = tæki_VALUE.millisekúnda();
         while ((tæki_VALUE.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (tæki_VALUE.밀리초() - Keyra_2 > 100) return false;
+            if (tæki_VALUE.millisekúnda() - Keyra_2 > 100) return false;
         수신위치 = 0; 송신칸 = 0;
         tæki_VALUE.입출력정수쓰기(입출력기준주소 + 0x30, tæki_VALUE.Net_Minni());
         for (int INDEX = 0; INDEX < 4; INDEX++) tæki_VALUE.입출력정수쓰기(입출력기준주소 + 0x20 + INDEX * 4, tæki_VALUE.Net_Minni() + 12288);
@@ -49,16 +49,16 @@ public final class Net_rekill {
         if (입출력기준주소 == 0) return -19;
         if (lengd_VALUE < 14 || lengd_VALUE > 1514) return -90;
         int staða_gátt = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int Keyra_2 = tæki_VALUE.밀리초();
+        int Keyra_2 = tæki_VALUE.millisekúnda();
         while ((tæki_VALUE.입출력정수읽기(staða_gátt) & 0x2000) == 0)
-            if (tæki_VALUE.밀리초() - Keyra_2 > 100) return -110;
+            if (tæki_VALUE.millisekúnda() - Keyra_2 > 100) return -110;
         int Stærð = lengd_VALUE < 60 ? 60 : lengd_VALUE;
         for (int INDEX = 0; INDEX < Stærð; INDEX++)
             tæki_VALUE.skrifa_Minni(tæki_VALUE.Net_Minni() + 12288 + INDEX, INDEX < lengd_VALUE ? gögn[INDEX] : 0);
         tæki_VALUE.입출력정수쓰기(staða_gátt, Stærð | 0x00080000);
-        Keyra_2 = tæki_VALUE.밀리초();
+        Keyra_2 = tæki_VALUE.millisekúnda();
         while ((tæki_VALUE.입출력정수읽기(staða_gátt) & 0xe0008000) == 0)
-            if (tæki_VALUE.밀리초() - Keyra_2 > 100) return -110;
+            if (tæki_VALUE.millisekúnda() - Keyra_2 > 100) return -110;
         if ((tæki_VALUE.입출력정수읽기(staða_gátt) & 0x8000) == 0) { villa_COUNT++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;

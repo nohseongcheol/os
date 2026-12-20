@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(SMS):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', SMS):
         raise argparse.ArgumentTypeError('rezolucija_VALUE format_VALUE: 1920x1080')
-    너비, 높이 = map(int, SMS.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('Podrška_VALUE klip: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    Širina, Visina = map(int, SMS.split('x'))
+    if not (640 <= Širina <= 1920 and 480 <= Visina <= 1080):
+        raise argparse.ArgumentTypeError('Podrška_VALUE klip: Širina 640~1920, Visina 480~1080')
+    return Širina, Visina
 
 
 def komanda(rezolucija_VALUE=(640, 480)):
@@ -61,17 +61,17 @@ def komanda(rezolucija_VALUE=(640, 480)):
     지원목록 = subprocess.check_output(poster_VALUE + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = 해상도읽기('{}x{}'.format(*rezolucija_VALUE))
+    Širina, Visina = 해상도읽기('{}x{}'.format(*rezolucija_VALUE))
     return poster_VALUE + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
-                   '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
+                   '-global', 'bcm2835-fb.xres=' + str(Širina),
+                   '-global', 'bcm2835-fb.yres=' + str(Visina), '-kernel',
                    str(radnja_koren / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
 
 def koristiti():
     analizator = argparse.ArgumentParser(description='자체 Java Pi4 jezgro_VALUE. 직렬 셸은 Ctrl+A X, --desktop은 Ctrl+C로 Izađi_program.')
     analizator.add_argument('--display', default='none', help='none 또는 gtk/sdl (host Podrška_VALUE 필요)')
-    analizator.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 화면 promeniti_veličinu. 예: 1920x1080; podrazumevana_vrednost 640x480')
+    analizator.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 Ekran promeniti_veličinu. 예: 1920x1080; podrazumevana_vrednost 640x480')
     analizator.add_argument('--vnc', help='예: 127.0.0.1:2 → VNC 포트 5902. Ključ_VALUE 입력은 UART 터미널에서 합니다.')
     analizator.add_argument('--desktop', action='store_true', help='VNC 키보드/한글 입력을 UART로 연결하고 GUI 터미널을 엽니다.')
     analizator.add_argument('--port', type=int, default=5902, help='--desktop의 localhost VNC 포트')

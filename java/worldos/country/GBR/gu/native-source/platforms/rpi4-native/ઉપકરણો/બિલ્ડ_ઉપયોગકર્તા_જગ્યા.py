@@ -34,7 +34,7 @@ def બનાવો_ઉપયોગકર્તા_જગ્યા(રૂટ_પ
         વર્ગ_પાથ = Path(작업경로)
         અમલ_કરો_આદેશ(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', વર્ગ_પાથ, '-sourcepath', વર્ગ_પાથ, '-d', વર્ગ_પાથ] +
-            [ડેટા_સ્થિતિ for ડેટા_સ્થિતિ in sorted((저장소경로 / 'os/ઉપયોગકર્તા/자바').glob('*.java')) if ડેટા_સ્થિતિ.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [ડેટા_સ્થિતિ for ડેટા_સ્થિતિ in sorted((저장소경로 / 'os/ઉપયોગકર્તા/જાવા').glob('*.java')) if ડેટા_સ્થિતિ.name != '자바가상기계.java'] + sorted((원본자료 / 'જાવા').glob('*.java')))
         અમલ_કરો_આદેશ(['sh', 저장소경로 / 'compiler/미리번역.sh', '--entry', 'ઉપકરણ_પ્રવેશ.ચલાવો_2',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(વર્ગ_પાથ.glob('*.class')))
     압축해제경로 = રૂટ_પાથ / 'vendor/uzlib'

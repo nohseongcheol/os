@@ -101,9 +101,9 @@ static void थांबचें_कालबाह्य(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void Start_कालबाह्य(void) {
-    uint64_t 간격 = FREQUENCY * 2, सक्षम_करचें = 1;
-    마감시각 = घडयाळ_मोल() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(सक्षम_करचें) : "memory");
+    uint64_t अवकाश = FREQUENCY * 2, सक्षम_करचें = 1;
+    마감시각 = घडयाळ_मोल() + अवकाश;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(अवकाश), "r"(सक्षम_करचें) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned डेटा_आडावचें = 0; डेटा_आडावचें < 4; डेटा_आडावचें++) {
@@ -363,7 +363,7 @@ static intptr_t 자체체계호출(उपेगकर्तो_फ्रेम *
         मेजप=(int32_t)보드글자읽기();
         if(मेजप==-4096)return मेजप;
         Start_कालबाह्य();return मेजप<0?-11:मेजप;
-    case 17: { // 유한한 협력 대기: 통신 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
+    case 17: { // 유한한 협력 대기: दळणवळण 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
         if (첫째값 > 100) return -22;
         uint64_t सोपोवचें_TIME = घडयाळ_मोल() + FREQUENCY * 첫째값 / 1000;
         do { 통신망살피기(); 파일전송살피기(); __asm__ volatile("yield"); } while (घडयाळ_मोल() < सोपोवचें_TIME);
@@ -384,7 +384,7 @@ static intptr_t 자체체계호출(उपेगकर्तो_फ्रेम *
     case 21:
         if(वर्ण_कोड>127)return -22;if(!사용자범위(SECOND_मोल,वर्ण_कोड*sizeof(uint32_t),0))return -14;
         return 화면글(धनी_ऑब्जॅक्ट,첫째값,(const uint32_t *)SECOND_मोल,वर्ण_कोड);
-    case 22: // 화면 आवाठ क्वॅरी_मोल: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // 화면 आवाठ क्वॅरी_मोल: 0=रुंदाय, 1=उंचाय. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(उपेगकर्तो_फ्रेम *
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(उपेगकर्तो_फ्रेम *फायल_प्रवेश) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(फायल_प्रवेश) : 자체체계호출(फायल_प्रवेश);
 }
 static void return_कर्नेल(उपेगकर्तो_फ्रेम *फायल_प्रवेश, int मेजप) {
@@ -581,3 +581,14 @@ uintptr_t बोर्ड_उपेगकर्तो_पुनर्तपा�
         if (사용자실행파일검사(잘못된실행항목들[순번].डेटा, 잘못된실행항목들[순번].आवाठ) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(बोर्ड_उपेगकर्तो_चलोवप) board_user_run __attribute__((alias("बोर्ड_उपेगकर्तो_चलोवप")));
+extern __typeof__(बोर्ड_उपेगकर्तो_नियंत्रण) board_user_control __attribute__((alias("बोर्ड_उपेगकर्तो_नियंत्रण")));
+extern __typeof__(बोर्ड_उपेगकर्तो_पुनर्तपासणी_करची) board_user_validate __attribute__((alias("बोर्ड_उपेगकर्तो_पुनर्तपासणी_करची")));
+extern __typeof__(बोर्ड_उपेगकर्तो_फायल) board_user_file __attribute__((alias("बोर्ड_उपेगकर्तो_फायल")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자예외) user_exception __attribute__((alias("사용자예외")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

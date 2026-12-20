@@ -35,13 +35,13 @@ public final class 실행관리 {
         }
     }
 
-    static int FIND_cofnod(int[] 입력, int Gweithredu_2, int hyd_VALUE) {
+    static int FIND_cofnod(int[] mewnbwn, int Gweithredu_2, int hyd_VALUE) {
         if (hyd_VALUE <= 0 || hyd_VALUE >= 16) return 0;
         for (int INDEX = 0; INDEX < Grŵp_COUNT(); INDEX++) {
             int cofnod_VALUE = dyfais_VALUE.실행묶음() + 8 + INDEX * 24;
             boolean 같음 = dyfais_VALUE.기억읽기(cofnod_VALUE + hyd_VALUE) == 0;
             for (int nod_VALUE = 0; nod_VALUE < hyd_VALUE; nod_VALUE++)
-                if (입력[Gweithredu_2 + nod_VALUE] != dyfais_VALUE.기억읽기(cofnod_VALUE + nod_VALUE)) 같음 = false;
+                if (mewnbwn[Gweithredu_2 + nod_VALUE] != dyfais_VALUE.기억읽기(cofnod_VALUE + nod_VALUE)) 같음 = false;
             if (같음) return cofnod_VALUE;
         }
         return 0;
@@ -78,11 +78,11 @@ public final class 실행관리 {
         return 실행가능 ? cofnod_p_VALUE : -8;
     }
 
-    static int Gweithredu_gorchymyn(int[] 입력, int Gweithredu_2, int hyd_VALUE) {
-        while (Gweithredu_2 < hyd_VALUE && 입력[Gweithredu_2] == ' ') Gweithredu_2++;
+    static int Gweithredu_gorchymyn(int[] mewnbwn, int Gweithredu_2, int hyd_VALUE) {
+        while (Gweithredu_2 < hyd_VALUE && mewnbwn[Gweithredu_2] == ' ') Gweithredu_2++;
         int 끝 = Gweithredu_2;
-        while (끝 < hyd_VALUE && 입력[끝] != ' ') 끝++;
-        int cofnod_VALUE = FIND_cofnod(입력, Gweithredu_2, 끝 - Gweithredu_2);
+        while (끝 < hyd_VALUE && mewnbwn[끝] != ' ') 끝++;
+        int cofnod_VALUE = FIND_cofnod(mewnbwn, Gweithredu_2, 끝 - Gweithredu_2);
         if (cofnod_VALUE == 0) return -2;
         int safle = 수(cofnod_VALUE + 16), Maint = 수(cofnod_VALUE + 20);
         if (safle < 8 + Grŵp_COUNT() * 24 || Maint < 52 || safle > dyfais_VALUE.실행묶음크기() - Maint) return -8;
@@ -100,14 +100,14 @@ public final class 실행관리 {
         arg_COUNT = 0;
         int Store_VALUE = arg_START;
         while (끝 < hyd_VALUE) {
-            while (끝 < hyd_VALUE && 입력[끝] == ' ') 끝++;
+            while (끝 < hyd_VALUE && mewnbwn[끝] == ' ') 끝++;
             if (끝 == hyd_VALUE) break;
             if (arg_COUNT == arg_ADDRESS.length) return -22;
             Gweithredu_2 = 끝;
-            while (끝 < hyd_VALUE && 입력[끝] != ' ') 끝++;
+            while (끝 < hyd_VALUE && mewnbwn[끝] != ' ') 끝++;
             arg_ADDRESS[arg_COUNT++] = Store_VALUE;
             수쓰기(Store_VALUE, 끝 - Gweithredu_2);
-            for (int nod_VALUE = Gweithredu_2; nod_VALUE < 끝; nod_VALUE++) 수쓰기(Store_VALUE + 4 + (nod_VALUE - Gweithredu_2) * 4, 입력[nod_VALUE]);
+            for (int nod_VALUE = Gweithredu_2; nod_VALUE < 끝; nod_VALUE++) 수쓰기(Store_VALUE + 4 + (nod_VALUE - Gweithredu_2) * 4, mewnbwn[nod_VALUE]);
             Store_VALUE += 4 + (끝 - Gweithredu_2) * 4;
         }
         Rhwydwaith_pentwr.Glân_Proses();

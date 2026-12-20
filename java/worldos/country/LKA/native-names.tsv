@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_බණ	functional-proposal
+test_언어	test_භාෂාව	functional-proposal
 가닥	පොට_අගය	functional-proposal
 가닥객체	පොට_වස්තුව	functional-proposal
 가닥대상	පොට_ඉලක්කය	functional-proposal
@@ -18,11 +20,13 @@ original	localized	status
 가상표시장치	අතථ්_ය_සංදර්ශකය	functional-proposal
 가상호출	අතථ්_ය_ඇමතුම	functional-proposal
 가지	ශාඛාව_අගය	functional-proposal
+간격	ඉඩ_තැබීම	functional-proposal
 감시	මොනිටරය_අගය	functional-proposal
 감시경로	මොනිටරය_පෙත	functional-proposal
 값	අගය	functional-proposal
 값269	අගය_269	functional-proposal
 값길이	අගය_දිග	functional-proposal
+개발	සංවර්ධනය	functional-proposal
 개인설정	පෞද්ගලික_සිටුවම්	functional-proposal
 개인쪽	පෞද්ගලික_පිටුව	functional-proposal
 개인쪽만들기	සාදන්න_පෞද්ගලික_පිටුව	functional-proposal
@@ -53,6 +57,7 @@ original	localized	status
 경로이름	පෙත_නම	functional-proposal
 경로인수	පෙත_විස්තාරකය	functional-proposal
 경로확인	වලංගු_කරන්න_පෙත	functional-proposal
+계속	ඉදිරියට	functional-proposal
 계승	ක්_රමාරෝපිත	functional-proposal
 계층	ස්තරය_අගය	functional-proposal
 고객	සේවාලාභීයා_අගය	functional-proposal
@@ -158,6 +163,8 @@ original	localized	status
 길이주소	දිග_යොමුව	functional-proposal
 길이포인터	දිග_පොයින්ටරය	functional-proposal
 깃발	සලකුණ_අගය	functional-proposal
+깊이	ගැඹුර	functional-proposal
+까닭	මුල	functional-proposal
 꺼내기	තැපැල්_කාර්යාලීය_ප්_රොටෝකෝලය_අගය	functional-proposal
 꼬리	වාලය_අගය	functional-proposal
 꼬리표들	ටැග_ලැයිස්තුව	functional-proposal
@@ -169,6 +176,8 @@ original	localized	status
 끝점	නිමා_කරන්න_ලකුණ	functional-proposal
 끝주소	නිමා_කරන්න_යොමුව	functional-proposal
 끼워넣기	ඇතුළු_කරන්න	functional-proposal
+나누기	බෙදීම	functional-proposal
+나라	රට	functional-proposal
 내려받기	බාගන්න	functional-proposal
 내보낼함수	නිර්යාත_කරන්න_ක්_රමය	functional-proposal
 내부값	ස්ව	functional-proposal
@@ -176,12 +185,17 @@ original	localized	status
 내용길이	අන්තර්ගතය_දිග	functional-proposal
 내용시작	අන්තර්ගතය_ඇරඹුම	functional-proposal
 내용자료	ගෙවීම්_භාරය_දත්ත	functional-proposal
+너비	පළල	functional-proposal
 넘침	පිටාරය_අගය	functional-proposal
 넘침여부	පිටාරය	functional-proposal
+넷째	සතරවැනි	functional-proposal
+높이	උස	functional-proposal
 누르기	ක්ලික්_කරන්න_බොත්තම	functional-proposal
 다리	පාලම_අගය	functional-proposal
 다리형	පාලම_ටයිප්_කරන්න	functional-proposal
+다섯째	පස්වෙනි	functional-proposal
 단계	අදියර_අගය	functional-proposal
+단어	බණ	functional-proposal
 단위	ඒකක_අගය	functional-proposal
 단추	බොත්තම	functional-proposal
 닫기	වසන්න	functional-proposal
@@ -193,6 +207,7 @@ original	localized	status
 대화	අන්තර්ක්_රියාකාරී_සැසිය	functional-proposal
 대화허용	ඉඩ_දෙන්න_අන්තර්ක්_රියාකාරී	functional-proposal
 대화형	අන්තර්ක්_රියාකාරී	functional-proposal
+더하기	ධන	functional-proposal
 도구	මෙවලම්	functional-proposal
 도구글자	මෙවලම_අනුලකුණ	functional-proposal
 도구닫기	මෙවලම_වසන්න	functional-proposal
@@ -215,6 +230,8 @@ original	localized	status
 되돌림변경	පසුගමනය_වෙනස්කම්	functional-proposal
 되돌림자료	පසුගමනය_දත්ත	functional-proposal
 되돌림저장	මාර්ග_බාධකය	functional-proposal
+둘	දෙක	functional-proposal
+둘째	දෙවැනි	functional-proposal
 뒤	ආපසු_අගය	functional-proposal
 뒤길이	ආපසු_අගය_දිග	functional-proposal
 뒤형	ආපසු_අගය_ටයිප්_කරන්න	functional-proposal
@@ -311,6 +328,7 @@ original	localized	status
 문자자료	අනුලකුණ_බෆරය	functional-proposal
 문자화면	අනුලකුණ_සංදර්ශකය	functional-proposal
 문장	ප්_රකාශය_අගය	functional-proposal
+밀리초	මිලිතත්පර	functional-proposal
 밀어올리기	අනුචලනය_කරන්න	functional-proposal
 바꾸기	ප්_රතිස්ථාපනය_කරන්න_අගය	functional-proposal
 바로가기	කෙටිමඟ_අගය	functional-proposal
@@ -328,6 +346,7 @@ original	localized	status
 받음	පිළිගන්න_සබැඳුම	functional-proposal
 방송	විකාශනය_අගය	functional-proposal
 방식	ක්_රමය_ප්_රකාරය	functional-proposal
+방향	අත	functional-proposal
 배열	ආරා_ව_අගය	functional-proposal
 배열길이	ආරා_ව_දිග	functional-proposal
 배열만들기	විබෙදන්න_ආරා_ව	functional-proposal
@@ -399,6 +418,7 @@ original	localized	status
 빌드	තැනුම_පද්ධතිය	functional-proposal
 빌드경로	තැනුම_පෙත	functional-proposal
 빌드하기	තැනුම	functional-proposal
+빼기	ඍණ	functional-proposal
 사건	සිදුවීම	functional-proposal
 사건들	අවස්ථා_ලැයිස්තුව	functional-proposal
 사건목록	සිද්ධිය_ලැයිස්තුව	functional-proposal
@@ -457,6 +477,9 @@ original	localized	status
 상태열	තත්වය_පෙළගැස්ම	functional-proposal
 상태포트	තත්වය_තොට	functional-proposal
 상호통신망등록	ලියාපදිංචිය_අන්තර්ජාල_ප්_රොටොකෝලය	functional-proposal
+새라이브러리	නව_පුස්තකාලය	functional-proposal
+새이름	නව_නම	functional-proposal
+색	පාට	functional-proposal
 서버	සේවාදායකය_අගය	functional-proposal
 서버연결접속번호	සේවාදායකය_දහර_තොට	functional-proposal
 서버원문	සේවාදායකය_මූලය	functional-proposal
@@ -464,6 +487,7 @@ original	localized	status
 선택	තේරීම_අගය	functional-proposal
 선택기	වරකය_a916db4e	functional-proposal
 선택사항	අභිරුචි	functional-proposal
+설명	විස්තරය	functional-proposal
 설정	සැකසුම්	functional-proposal
 설정값	පසුතල_අගය	functional-proposal
 설정경로	පසුතල_පෙත	functional-proposal
@@ -476,6 +500,7 @@ original	localized	status
 설치경로	ස්ථාපනය_පෙත	functional-proposal
 세로이동	සිරස්	functional-proposal
 셈통	ගණකය_අගය	functional-proposal
+셋째	තුන්වැනි	functional-proposal
 셸	කවචය	functional-proposal
 셸도구	කවචය_මෙවලම්	functional-proposal
 셸문법	කවචය_වාග්_රීතිය	functional-proposal
@@ -494,12 +519,14 @@ original	localized	status
 손님	අමුත්තා_අගය	functional-proposal
 손잡이	හසුරුව_අගය	functional-proposal
 송신	ඊමේල්_අගය	functional-proposal
+수	අංක	functional-proposal
 수16	පූර්ණාංකය_16	functional-proposal
 수32	පූර්ණාංකය_32	functional-proposal
 수동배치	හස්තීය_සැකැස්ම	functional-proposal
 수동연결	හස්තීය_සබැඳුම	functional-proposal
 수동연결준비	පිළියෙල_කරන්න_හස්තීය_සබැඳුම	functional-proposal
 수문자	සංඛ්_යාංකය_අනුලකුණ	functional-proposal
+수정	විකරණය_කරන්න	functional-proposal
 순서	අනුපිළිවෙළ_අගය	functional-proposal
 순서들	අනුපිළිවෙළ_ලැයිස්තුව	functional-proposal
 순환	චක්_රය_අගය	functional-proposal
@@ -510,6 +537,7 @@ original	localized	status
 스크립트끝	විධානාවලිය_නිමා_කරන්න	functional-proposal
 스택명령	කැටිය_උපදෙස	functional-proposal
 슬롯	විවරය_අගය	functional-proposal
+시간	කල	functional-proposal
 시계	ඝටිකා_ව	functional-proposal
 시계값	ඝටිකා_ව_අගය	functional-proposal
 시계객체	ඝටිකා_ව_වස්තුව	functional-proposal
@@ -556,6 +584,7 @@ original	localized	status
 쓰기32	ලියන්න_32	functional-proposal
 씨앗	බීජනය_අගය	functional-proposal
 씨앗상태	බීජනය_තත්වය	functional-proposal
+아래	පහළ	functional-proposal
 아이피	IP_යොමුව	functional-proposal
 안내	README_ගොනුව_eb81d7d9	functional-proposal
 안내문	ප්_රේරකය	functional-proposal
@@ -594,14 +623,17 @@ original	localized	status
 영상	අනුරුව_අගය	functional-proposal
 영상끝	අනුරුව_නිමා_කරන්න_යොමුව	functional-proposal
 영상만들기	සාදන්න_අනුරුව	functional-proposal
+예제	උදාහරණය	functional-proposal
 오류	දෝෂය	functional-proposal
 오류값	දොස්_කේතය	functional-proposal
 오류참조	දොස_පරිශීලනය	functional-proposal
+오른쪽	දකුණ	functional-proposal
 올리기	උඩුගත_කරන්න_ගොනු	functional-proposal
 올릴이름	උඩුගත_කරන්න_නම	functional-proposal
 올릴자료	උඩුගත_කරන්න_දත්ත	functional-proposal
 완충공간	බෆරය_ගබඩාව	functional-proposal
 완충크기	බෆරය_ප්_රමාණනය	functional-proposal
+왼쪽	වම	functional-proposal
 요소	මූලාංගය_අගය	functional-proposal
 요약	සාරාංශය_අගය	functional-proposal
 우편자료	තැපැල්_පෙට්ටිය_දත්ත	functional-proposal
@@ -634,6 +666,7 @@ original	localized	status
 원소형식	සංරචකය	functional-proposal
 원천	පැවත_එන_මූලය	functional-proposal
 원천파일	පැවත_එන_මූලය_ගොනු	functional-proposal
+위	ඉහළ	functional-proposal
 위치	පිහිටීම	functional-proposal
 윗글쇠	SHIFT_යතුර	functional-proposal
 유니코드	යුනිකෝඩ්_අගය	functional-proposal
@@ -687,6 +720,8 @@ original	localized	status
 읽기쓰기	කියවීම්_ලිවීම්_සලකුණ	functional-proposal
 읽기작업	පාඨක	functional-proposal
 읽기전용	කියවීම්_පමණි_අගය	functional-proposal
+입력	ආදානය	functional-proposal
+입력줄	ආදාන_රේඛාව	functional-proposal
 입력칸	පෙළ_ක්ෂේත්_රය	functional-proposal
 입출력	ආදාන_ප්_රතිදාන	functional-proposal
 잇기	සබැඳිය_අගය	functional-proposal
@@ -708,6 +743,7 @@ original	localized	status
 자르기	කපන්න_අගය	functional-proposal
 자리값	සූචිය_අගය	functional-proposal
 자릿값	සංඛ්_යාංකය	functional-proposal
+자바	ජාවා	functional-proposal
 자식	දරුවා_අගය	functional-proposal
 자식공간	දරුවා_ස්ථානය	functional-proposal
 자식식별자	දරුවා_හඳුන්වනය	functional-proposal
@@ -762,6 +798,7 @@ original	localized	status
 접근	ප්_රවේශය_පිවිසුම	functional-proposal
 접근값	ප්_රවේශය_අගය	functional-proposal
 접근권한	අවසර	functional-proposal
+접두	උපසර්ගය	functional-proposal
 접속	සබැඳුම_e05f319b	functional-proposal
 접속설정	පැතිකඩ	functional-proposal
 접속자	සේවාලාභීයා	functional-proposal
@@ -840,6 +877,7 @@ original	localized	status
 줄쓰기	ලියන්න_පේළිය	functional-proposal
 줄편집	පේළිය_සකසනය	functional-proposal
 중지	නවතන්න	functional-proposal
+지금	දැන්	functional-proposal
 지난기록	ඉතිහාසය	functional-proposal
 지역	ස්ව_විෂය_පථය	functional-proposal
 지역값	ස්ව_අගය	functional-proposal
@@ -883,17 +921,22 @@ original	localized	status
 찾기끝	සොයන්න_පිවිසුම_නිමා_කරන්න	functional-proposal
 찾기시작	සෙවීම_ඇරඹුම	functional-proposal
 채널	නාලිකාව_අගය	functional-proposal
+채움	පිරවීම	functional-proposal
 처리	ක්_රියාවලිය_අගය_පිවිසුම	functional-proposal
 처리방식	ක්_රියාවලිය_ප්_රකාරය	functional-proposal
 첨자	යටිලකුණ_අගය	functional-proposal
+첫째	පළමු	functional-proposal
 체계	මෙහෙයුම්_පද්ධතිය_අගය	functional-proposal
 체계도구	පද්ධතිය_මෙවලම	functional-proposal
 체계이름	පද්ධතිය_නම	functional-proposal
 체계조회	විමසුම_පද්ධතිය	functional-proposal
+초	තත්පර	functional-proposal
 초기화	මුලපුරන්න	functional-proposal
 초점	නාභිය	functional-proposal
 초점요소	අවධානය_යොමු_කළ	functional-proposal
 최근	මෑතකාලීන_අගය	functional-proposal
+최대	උපරිම	functional-proposal
+최소	අවම	functional-proposal
 출력파일	ප්_රතිදාන_ගොනුව	functional-proposal
 취소	එපා_මෙහෙයුම	functional-proposal
 층	ස්තරය_සූචිය	functional-proposal
@@ -945,6 +988,7 @@ original	localized	status
 통과	පාස්පත_අගය	functional-proposal
 통로	නාලිකාව_පිවිසුම	functional-proposal
 통로번호	නාලිකාව	functional-proposal
+통신	සන්නිවේදනය	functional-proposal
 통신기억	ජාලය_මතකය	functional-proposal
 통신다리	ජාලය_පාලම	functional-proposal
 통신다리항목	ජාලය_පාලම_පිවිසුම	functional-proposal
@@ -970,6 +1014,7 @@ original	localized	status
 통신제어블록	සම්ප්_රේෂණය_පාලකය_අවහිර_කරන්න	functional-proposal
 통신주소묶기	බඳින්න_යොමුව	functional-proposal
 통신창구	ජාලය_තොට	functional-proposal
+특수	විශේෂ	functional-proposal
 특수문자	විශේෂ_අනුලකුණ	functional-proposal
 틀	රාමුව_සූචිය	functional-proposal
 틀명령	රාමුව_උපදෙස	functional-proposal
@@ -977,6 +1022,7 @@ original	localized	status
 틀처리	ක්_රියාවලිය_රාමුව	functional-proposal
 틀초기화	මුලපුරන්න_රාමුව	functional-proposal
 틀함수	රාමුව_ක්_රමය	functional-proposal
+파이썬	පයිතන්	functional-proposal
 파일	ගොනු	functional-proposal
 파일객체열기	සාදන්න_ගොනුව_වස්තුව	functional-proposal
 파일기술자	ගොනුව_හසුරුව	functional-proposal
@@ -1018,6 +1064,7 @@ original	localized	status
 파일항목	ගොනුව_පිවිසුම	functional-proposal
 파일흐름호출	ගොනුව_දහර_ඇමතුම	functional-proposal
 판	අනුවාදය_අගය	functional-proposal
+판번호	අනුවාදය	functional-proposal
 판이름	අනුවාදය_නම	functional-proposal
 패턴	රටාව_අගය	functional-proposal
 편집	සකසන්න_අගය	functional-proposal
@@ -1042,6 +1089,7 @@ original	localized	status
 폴더이름	නාමාවලිය_නම	functional-proposal
 폴더지우기	ඉවත්_කරන්න_නාමාවලිය	functional-proposal
 폴더찾기	සොයන්න_නාමාවලිය	functional-proposal
+표	වගුව	functional-proposal
 표검사	චෙක්පත_වගුව	functional-proposal
 표시	දර්ශනය_අගය	functional-proposal
 표시장치	සංදර්ශකය	functional-proposal
@@ -1057,9 +1105,11 @@ original	localized	status
 프로그램머리크기	යෙදු_ශීර්ෂය_ප්_රමාණනය	functional-proposal
 프로그램머리항목크기	යෙදු_ශීර්ෂය_පිවිසුම_ප්_රමාණනය	functional-proposal
 프로그램실행	ධාවනය_කරන්න_යෙදු	functional-proposal
+플래그	කොඩි	functional-proposal
 필드	ක්_ෂේත්_රය_අගය	functional-proposal
 필드상수	ක්_ෂේත්_රය_නියතය	functional-proposal
 필드이름	ක්ෂේත්_ර_නාමය	functional-proposal
+하나	එක	functional-proposal
 한국	ශ්_රී_ලංකාව	functional-proposal
 할당	විබෙදන්න_ගබඩාව	functional-proposal
 할일	කාර්යය_ක්_රියාව	functional-proposal
@@ -1080,6 +1130,7 @@ original	localized	status
 함수찾기	සොයන්න_ක්_රමය	functional-proposal
 함수형	ක්_රමය_ටයිප්_කරන්න	functional-proposal
 함수호출	ඇමතුම_ක්_රමය	functional-proposal
+합	එකතුව	functional-proposal
 항목	පිවිසුම_අගය	functional-proposal
 항목시작	පිවිසුම_ඇරඹුම	functional-proposal
 항목참조	පිවිසුම_පරිශීලනය	functional-proposal
@@ -1107,6 +1158,7 @@ original	localized	status
 호스트시작	ධාරකය_ඇරඹුම	functional-proposal
 호스트주소	ධාරකය_යොමුව	functional-proposal
 호출틀	රාමුව	functional-proposal
+화면	තිරය	functional-proposal
 화면갈무리	තිර_ඇමිණුම	functional-proposal
 화면마당	වැඩතලය	functional-proposal
 화면요소	විජෙට්ටුව	functional-proposal

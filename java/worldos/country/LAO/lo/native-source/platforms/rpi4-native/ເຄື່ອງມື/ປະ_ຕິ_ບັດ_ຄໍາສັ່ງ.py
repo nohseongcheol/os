@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(ຂໍ້ຄວາມ):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', ຂໍ້ຄວາມ):
         raise argparse.ArgumentTypeError('ຄວາມລະອຽດ_ຄ່າ ຮູບແບບ_ຄ່າ_d1a42ea5: 1920x1080')
-    너비, 높이 = map(int, ຂໍ້ຄວາມ.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('ການຮອງຮັບ_ຄ່າ ຄ_ລິບ: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    ຄວາມກວ້າງ, ຄວາມສຸງ = map(int, ຂໍ້ຄວາມ.split('x'))
+    if not (640 <= ຄວາມກວ້າງ <= 1920 and 480 <= ຄວາມສຸງ <= 1080):
+        raise argparse.ArgumentTypeError('ການຮອງຮັບ_ຄ່າ ຄ_ລິບ: ຄວາມກວ້າງ 640~1920, ຄວາມສຸງ 480~1080')
+    return ຄວາມກວ້າງ, ຄວາມສຸງ
 
 
 def ຄໍາສັ່ງ_1f12b8e2(ຄວາມລະອຽດ_ຄ່າ=(640, 480)):
@@ -61,17 +61,17 @@ def ຄໍາສັ່ງ_1f12b8e2(ຄວາມລະອຽດ_ຄ່າ=(640, 4
     지원목록 = subprocess.check_output(ພື້ນຫຼັງ_ຄ່າ + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = 해상도읽기('{}x{}'.format(*ຄວາມລະອຽດ_ຄ່າ))
+    ຄວາມກວ້າງ, ຄວາມສຸງ = 해상도읽기('{}x{}'.format(*ຄວາມລະອຽດ_ຄ່າ))
     return ພື້ນຫຼັງ_ຄ່າ + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
-                   '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
+                   '-global', 'bcm2835-fb.xres=' + str(ຄວາມກວ້າງ),
+                   '-global', 'bcm2835-fb.yres=' + str(ຄວາມສຸງ), '-kernel',
                    str(ໂຄງ_ການ_ເລກຮາກ / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
 
 def ແລ່ນ():
     ຕົວແຍກວິເຄາະ = argparse.ArgumentParser(description='자체 Java Pi4 ແກນກາງ_ຄ່າ. 직렬 셸은 Ctrl+A X, --desktop은 Ctrl+C로 ອອກ_ແອັບ.')
     ຕົວແຍກວິເຄາະ.add_argument('--display', default='none', help='none 또는 gtk/sdl (ໂຮສ ການຮອງຮັບ_ຄ່າ 필요)')
-    ຕົວແຍກວິເຄາະ.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 화면 ຂະ_ຫນາດ. 예: 1920x1080; ຄ່າທີ່ກໍານົດໄວ້ແລ້ວ 640x480')
+    ຕົວແຍກວິເຄາະ.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 ຫນ້າຈໍ ຂະ_ຫນາດ. 예: 1920x1080; ຄ່າທີ່ກໍານົດໄວ້ແລ້ວ 640x480')
     ຕົວແຍກວິເຄາະ.add_argument('--vnc', help='예: 127.0.0.1:2 → VNC 포트 5902. ກະແຈ_ຄ່າ 입력은 UART 터미널에서 합니다.')
     ຕົວແຍກວິເຄາະ.add_argument('--desktop', action='store_true', help='VNC 키보드/한글 입력을 UART로 연결하고 GUI 터미널을 엽니다.')
     ຕົວແຍກວິເຄາະ.add_argument('--port', type=int, default=5902, help='--desktop의 localhost VNC 포트')

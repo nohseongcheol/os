@@ -41,10 +41,10 @@ public final class SystemCalls {
     public static DatagramSocket datagram(int Porto) throws SocketException {
         return new DatagramSocket(Porto);
     }
-    public static Thread thread(Runnable action) {
-        Thread thread = new Thread(action);
-        thread.start();
-        return thread;
+    public static Thread Filo(Runnable action) {
+        Thread Filo = new Thread(action);
+        Filo.start();
+        return Filo;
     }
     public static Process Executa(List<String> Commando) throws IOException {
         return new ProcessBuilder(Commando).start();

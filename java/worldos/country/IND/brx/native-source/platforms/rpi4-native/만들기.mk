@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) 도구/개발꾸러미내보내기.py
 
-.PHONY: 모두 빌드 실행 시험 통신 바탕화면 영상 개발꾸러미
+.PHONY: 모두 빌드 실행 시험 फोनांजाब 바탕화면 영상 개발꾸러미
 모두: all
 빌드: build
 실행: run
 시험: test
-통신: network
+फोनांजाब: network
 바탕화면: desktop
 영상: image
 개발꾸러미: sdk

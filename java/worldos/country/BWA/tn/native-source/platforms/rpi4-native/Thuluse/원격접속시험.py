@@ -65,35 +65,35 @@ def dirisa():
                 인수=['ssh','-v']+list(추가)+['-p',str(setlhalosataelo_gorogisetsa),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',taelo_Boleng]
-                결과=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                botso=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                                     env=환경,start_new_session=True,timeout=50)
-                return 결과
-            결과=sireletsegile_setlhalosataelo('!' + Diseting['ssh_password'], 'echo SHOULD_NOT_RUN')
-            (출력/'ssh-rejected.log').write_bytes(결과.stderr)
-            assert 결과.returncode!=0 and b'Permission denied' in 결과.stderr and b'SHOULD_NOT_RUN' not in rekota_mola, 결과.stderr
+                return botso
+            botso=sireletsegile_setlhalosataelo('!' + Diseting['ssh_password'], 'echo SHOULD_NOT_RUN')
+            (출력/'ssh-rejected.log').write_bytes(botso.stderr)
+            assert botso.returncode!=0 and b'Permission denied' in botso.stderr and b'SHOULD_NOT_RUN' not in rekota_mola, botso.stderr
             pego_Boleng['checks'].append('SSH incorrect password rejected')
             time.sleep(.5)
-            결과=sireletsegile_setlhalosataelo(Diseting['ssh_password'], 'echo SSH_NATIVE_PASS')
-            (출력/'ssh.log').write_bytes(결과.stderr)
-            (출력/'ssh-output.txt').write_bytes(결과.stdout)
-            assert 결과.returncode==0 and b'SSH_NATIVE_PASS' in 결과.stdout, (결과.returncode,결과.stdout,결과.stderr)
+            botso=sireletsegile_setlhalosataelo(Diseting['ssh_password'], 'echo SSH_NATIVE_PASS')
+            (출력/'ssh.log').write_bytes(botso.stderr)
+            (출력/'ssh-output.txt').write_bytes(botso.stdout)
+            assert botso.returncode==0 and b'SSH_NATIVE_PASS' in botso.stdout, (botso.returncode,botso.stdout,botso.stderr)
             pego_Boleng['checks'].append('OpenSSH password authentication and native shell exec')
-            assert b'cipher: aes128-ctr MAC: hmac-sha2-256' in 결과.stderr, 결과.stderr
+            assert b'cipher: aes128-ctr MAC: hmac-sha2-256' in botso.stderr, botso.stderr
             pego_Boleng['checks'].append('Negotiated allowlisted AES-CTR / HMAC-SHA256')
             print('SSH authentication / exec PASS',flush=True)
             time.sleep(.3)
-            결과=sireletsegile_setlhalosataelo(Diseting['ssh_password'], 'cd /example/java; java 출력예제; cd /')
-            assert 결과.returncode==0 and 'JAVA 출력: 안녕하세요 😀'.encode() in 결과.stdout,결과.stdout
+            botso=sireletsegile_setlhalosataelo(Diseting['ssh_password'], 'cd /example/java; java 출력예제; cd /')
+            assert botso.returncode==0 and 'JAVA 출력: 안녕하세요 😀'.encode() in botso.stdout,botso.stdout
             pego_Boleng['checks'].append('SSH executes EL0 Java example with UTF-8 output')
             time.sleep(.3)
-            결과=sireletsegile_setlhalosataelo(Diseting['ssh_password'], 'missing_remote_command')
-            assert 결과.returncode==127,결과.returncode
+            botso=sireletsegile_setlhalosataelo(Diseting['ssh_password'], 'missing_remote_command')
+            assert botso.returncode==127,botso.returncode
             pego_Boleng['checks'].append('SSH nonzero command exit status')
             time.sleep(.3)
-            결과=sireletsegile_setlhalosataelo(Diseting['ssh_password'], 'cat /example/java/창예제.java', ('-o', 'RekeyLimit=1K'))
-            (출력/'ssh-rekey.log').write_bytes(결과.stderr)
-            assert 결과.returncode==0 and 'class 창예제'.encode() in 결과.stdout, (결과.returncode,결과.stdout,결과.stderr)
-            assert 결과.stderr.count(b'SSH2_MSG_NEWKEYS received')>=2, 결과.stderr
+            botso=sireletsegile_setlhalosataelo(Diseting['ssh_password'], 'cat /example/java/창예제.java', ('-o', 'RekeyLimit=1K'))
+            (출력/'ssh-rekey.log').write_bytes(botso.stderr)
+            assert botso.returncode==0 and 'class 창예제'.encode() in botso.stdout, (botso.returncode,botso.stdout,botso.stderr)
+            assert botso.stderr.count(b'SSH2_MSG_NEWKEYS received')>=2, botso.stderr
             pego_Boleng['checks'].append('OpenSSH rekey during native command output')
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(setlhalosataelo_gorogisetsa),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
@@ -139,22 +139,22 @@ def dirisa():
             pego_Boleng['checks'].append('VNC incorrect password rejected')
             Golaganya,kemo_Boleng=화면인증(Diseting['vnc_password']);assert kemo_Boleng==0
             with Golaganya:
-                Golaganya.sendall(b'\x01');초기=정확히(Golaganya,24);너비,높이=struct.unpack('!HH',초기[:4]);leina=정확히(Golaganya,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==leina
+                Golaganya.sendall(b'\x01');초기=정확히(Golaganya,24);Bophara,Bogodimo=struct.unpack('!HH',초기[:4]);leina=정확히(Golaganya,struct.unpack('!I',초기[20:24])[0])
+                assert (Bophara,Bogodimo)==(640,480) and b'jkoros native'==leina
                 def 화면(증분=0):
-                    Golaganya.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(Golaganya,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    sethalo_Boleng=bytearray(너비*높이*4)
+                    Golaganya.sendall(struct.pack('!BBHHHH',3,증분,0,0,Bophara,Bogodimo));머리=정확히(Golaganya,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    sethalo_Boleng=bytearray(Bophara*Bogodimo*4)
                     for _ in range(수):
-                        kgokagano_ya_x,세로좌표,영역너비,영역높이,mokgwa_mokgwa=struct.unpack('!HHHHi',정확히(Golaganya,12));assert mokgwa_mokgwa==0 and kgokagano_ya_x+영역너비<=너비 and 세로좌표+영역높이<=높이
+                        kgokagano_ya_x,세로좌표,영역너비,영역높이,mokgwa_mokgwa=struct.unpack('!HHHHi',정확히(Golaganya,12));assert mokgwa_mokgwa==0 and kgokagano_ya_x+영역너비<=Bophara and 세로좌표+영역높이<=Bogodimo
                         phele=정확히(Golaganya,영역너비*영역높이*4);합계+=len(phele)
-                        for Mola in range(영역높이):sethalo_Boleng[((세로좌표+Mola)*너비+kgokagano_ya_x)*4:((세로좌표+Mola)*너비+kgokagano_ya_x+영역너비)*4]=phele[Mola*영역너비*4:(Mola+1)*영역너비*4]
+                        for Mola in range(영역높이):sethalo_Boleng[((세로좌표+Mola)*Bophara+kgokagano_ya_x)*4:((세로좌표+Mola)*Bophara+kgokagano_ya_x+영역너비)*4]=phele[Mola*영역너비*4:(Mola+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(sethalo_Boleng),'raw','BGRX').save(str(출력/'native-vnc.png'))
+                        Image.frombytes('RGB',(Bophara,Bogodimo),bytes(sethalo_Boleng),'raw','BGRX').save(str(출력/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=화면();assert 수>0 and 합계==Bophara*Bogodimo*4
                 pego_Boleng['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=화면(1);assert 합계<Bophara*Bogodimo*4
                 pego_Boleng['checks'].append('RFB incremental update')
                 처음=len(rekota_mola)
                 for Letshwao_Boleng in 'echo VNC_NATIVE_PASS\r':

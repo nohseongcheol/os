@@ -5,33 +5,33 @@
 static int κωδικός_σφάλματος;
 int *pk_errno_location(void) { return &κωδικός_σφάλματος; }
 static intptr_t 결과검사(intptr_t μέτρηση) { if (μέτρηση < 0) { κωδικός_σφάλματος = -μέτρηση; return -1; } return μέτρηση; }
-int pk_open(const char *path, int flags, ...) { return 결과검사(사용자호출(3, (uintptr_t)path, flags, 0, 0, 0, 0)); }
-입출력결과형 pk_read(int fd, void *p, size_t n) { return 결과검사(사용자호출(2, fd, (uintptr_t)p, n, 0, 0, 0)); }
-입출력결과형 pk_write(int fd, const void *p, size_t n) { return 결과검사(사용자호출(1, fd, (uintptr_t)p, n, 0, 0, 0)); }
+int pk_open(const char *ΔΙΑΔΡΟΜΗ, int ανοίγω_Ρυθμίσεις, ...) { return 결과검사(사용자호출(3, (uintptr_t)ΔΙΑΔΡΟΜΗ, ανοίγω_Ρυθμίσεις, 0, 0, 0, 0)); }
+입출력결과형 pk_read(int fd, void *δεδομένα_θέση, size_t n) { return 결과검사(사용자호출(2, fd, (uintptr_t)δεδομένα_θέση, n, 0, 0, 0)); }
+입출력결과형 pk_write(int fd, const void *δεδομένα_θέση, size_t n) { return 결과검사(사용자호출(1, fd, (uintptr_t)δεδομένα_θέση, n, 0, 0, 0)); }
 int pk_close(int fd) { return 결과검사(사용자호출(4, fd, 0, 0, 0, 0, 0)); }
-Αρχείο_Υπέρθεση_Τύπος pk_lseek(int fd, Αρχείο_Υπέρθεση_Τύπος offset, int origin) { return 결과검사(사용자호출(5, fd, offset, origin, 0, 0, 0)); }
-int pk_unlink(const char *path) { return 결과검사(사용자호출(11, (uintptr_t)path, 0, 0, 0, 0, 0)); }
-int pk_ftruncate(int fd, Αρχείο_Υπέρθεση_Τύπος size) { return 결과검사(사용자호출(10, fd, size, 0, 0, 0, 0)); }
+Αρχείο_Υπέρθεση_Τύπος pk_lseek(int fd, Αρχείο_Υπέρθεση_Τύπος Υπέρθεση_τιμή, int αναζητώ_προέλευση) { return 결과검사(사용자호출(5, fd, Υπέρθεση_τιμή, αναζητώ_προέλευση, 0, 0, 0)); }
+int pk_unlink(const char *ΔΙΑΔΡΟΜΗ) { return 결과검사(사용자호출(11, (uintptr_t)ΔΙΑΔΡΟΜΗ, 0, 0, 0, 0, 0)); }
+int pk_ftruncate(int fd, Αρχείο_Υπέρθεση_Τύπος Μέγεθος) { return 결과검사(사용자호출(10, fd, Μέγεθος, 0, 0, 0, 0)); }
 int pk_fsync(int fd) { return 결과검사(사용자호출(12, fd, 0, 0, 0, 0, 0)); }
 int pk_size(int fd) { return 결과검사(사용자호출(9, fd, 0, 0, 0, 0, 0)); }
-int pk_socket(int domain, int type, int protocol) { return 결과검사(사용자호출(32, domain, type, protocol, 0, 0, 0)); }
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return 결과검사(사용자호출(33, fd, (uintptr_t)address, length, 0, 0, 0));
+int pk_socket(int διεύθυνση_παιδικά, int type, int Μεταφορά_πρωτόκολλο) { return 결과검사(사용자호출(32, διεύθυνση_παιδικά, type, Μεταφορά_πρωτόκολλο, 0, 0, 0)); }
+int pk_bind(int fd, const struct pk_sockaddr *διεύθυνση, pk_socklen_t διάρκεια_τιμή) {
+    return 결과검사(사용자호출(33, fd, (uintptr_t)διεύθυνση, διάρκεια_τιμή, 0, 0, 0));
 }
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return 결과검사(사용자호출(34, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, length));
+intptr_t pk_sendto(int fd, const void *δεδομένα, size_t count, int Ρυθμίσεις, const struct pk_sockaddr *διεύθυνση, pk_socklen_t διάρκεια_τιμή) {
+    return 결과검사(사용자호출(34, fd, (uintptr_t)δεδομένα, count, Ρυθμίσεις, (uintptr_t)διεύθυνση, διάρκεια_τιμή));
 }
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return 결과검사(사용자호출(35, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, (uintptr_t)length));
+intptr_t pk_recvfrom(int fd, void *δεδομένα, size_t count, int Ρυθμίσεις, struct pk_sockaddr *διεύθυνση, pk_socklen_t *διάρκεια_τιμή) {
+    return 결과검사(사용자호출(35, fd, (uintptr_t)δεδομένα, count, Ρυθμίσεις, (uintptr_t)διεύθυνση, (uintptr_t)διάρκεια_τιμή));
 }
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return 결과검사(사용자호출(36, fd, (uintptr_t)address, (uintptr_t)length, 0, 0, 0));
+int pk_getsockname(int fd, struct pk_sockaddr *διεύθυνση, pk_socklen_t *διάρκεια_τιμή) {
+    return 결과검사(사용자호출(36, fd, (uintptr_t)διεύθυνση, (uintptr_t)διάρκεια_τιμή, 0, 0, 0));
 }
-int pk_connect(int fd,const struct pk_sockaddr *address,pk_socklen_t length){return 결과검사(사용자호출(37,fd,(uintptr_t)address,length,0,0,0));}
+int pk_connect(int fd,const struct pk_sockaddr *διεύθυνση,pk_socklen_t διάρκεια_τιμή){return 결과검사(사용자호출(37,fd,(uintptr_t)διεύθυνση,διάρκεια_τιμή,0,0,0));}
 int pk_listen(int fd,int backlog){return 결과검사(사용자호출(38,fd,backlog,0,0,0,0));}
-int pk_accept(int fd,struct pk_sockaddr *address,pk_socklen_t *length){return 결과검사(사용자호출(39,fd,(uintptr_t)address,(uintptr_t)length,0,0,0));}
+int pk_accept(int fd,struct pk_sockaddr *διεύθυνση,pk_socklen_t *διάρκεια_τιμή){return 결과검사(사용자호출(39,fd,(uintptr_t)διεύθυνση,(uintptr_t)διάρκεια_τιμή,0,0,0));}
 
-/* ελληνικά 공개 함수의 πραγματικός_δεδομένα EL0 구현. 구조체는 SVC에서 παρουσία_τιμή·검증한다. */
+/* ελληνικά 공개 함수의 πραγματικός_δεδομένα EL0 υλοποίηση. 구조체는 SVC에서 παρουσία_τιμή·검증한다. */
 int ανοίγω_τελικό_σημείο(int διεύθυνση_παιδικά,int 통신방식,int Μεταφορά_πρωτόκολλο) {
     return 결과검사(사용자호출(32,διεύθυνση_παιδικά,통신방식,Μεταφορά_πρωτόκολλο,0,0,0));
 }
@@ -62,7 +62,7 @@ int ανοίγω_Αρχείο(const char *ΔΙΑΔΡΟΜΗ,int μέθοδος_λ
 입출력결과형 파일자료읽기(int Αρχείο,void *δεδομένα,size_t 개수) { return 결과검사(사용자호출(2,Αρχείο,(uintptr_t)δεδομένα,개수,0,0,0)); }
 입출력결과형 εγγράφω_Αρχείο_δεδομένα(int Αρχείο,const void *δεδομένα,size_t 개수) { return 결과검사(사용자호출(1,Αρχείο,(uintptr_t)δεδομένα,개수,0,0,0)); }
 int κλείνω_Αρχείο(int Αρχείο) { return 결과검사(사용자호출(4,Αρχείο,0,0,0,0,0)); }
-Αρχείο_Υπέρθεση_Τύπος αναζητώ_Αρχείο(int Αρχείο,Αρχείο_Υπέρθεση_Τύπος 거리,int έργο_ρίζα) { return 결과검사(사용자호출(5,Αρχείο,거리,έργο_ρίζα,0,0,0)); }
+Αρχείο_Υπέρθεση_Τύπος αναζητώ_Αρχείο(int Αρχείο,Αρχείο_Υπέρθεση_Τύπος απομάκρυνση,int έργο_ρίζα) { return 결과검사(사용자호출(5,Αρχείο,απομάκρυνση,έργο_ρίζα,0,0,0)); }
 int καταργώ_Αρχείο_καταχώρηση_όνομα(const char *ΔΙΑΔΡΟΜΗ) { return 결과검사(사용자호출(11,(uintptr_t)ΔΙΑΔΡΟΜΗ,0,0,0,0,0)); }
 int σύνολο_Αρχείο_διάρκεια(int Αρχείο,Αρχείο_Υπέρθεση_Τύπος Μέγεθος) { return 결과검사(사용자호출(10,Αρχείο,Μέγεθος,0,0,0,0)); }
 int δέσμευση_Αρχεία(int Αρχείο) { return 결과검사(사용자호출(12,Αρχείο,0,0,0,0,0)); }

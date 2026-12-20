@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define buɗe_Fayil open
-#define ƙirƙíra_Fayil creat
-#define 파일자료읽기 read
-#define Rubuta_Fayil_Tarin_bayani write
-#define Rufe_Fayil close
-#define binciko_Fayil lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define Cire_Fayil_Mashigar_bayanai_Suna unlink
-#define zubi_Fayil_Tsawo ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int buɗe_Fayil(const char *Fayil_Mashigar_bayanai_Suna, int buɗe_Saituna, ...);
+int ƙirƙíra_Fayil(const char *Fayil_Mashigar_bayanai_Suna, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *Tarin_bayani, size_t 바이트수);
+ssize_t Rubuta_Fayil_Tarin_bayani(int 파일서술자, const void *Tarin_bayani, size_t 바이트수);
+int Rufe_Fayil(int 파일서술자);
+off_t binciko_Fayil(int 파일서술자, off_t Sassautawa_Daraja, int 기준);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int Cire_Fayil_Mashigar_bayanai_Suna(const char *Fayil_Mashigar_bayanai_Suna);
+int zubi_Fayil_Tsawo(int 파일서술자, off_t 바이트수);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *Matsayi_Daraja);
+int 파일서술자제어(int 파일서술자, int Umarni, ...);
+#ifdef __cplusplus
+}
+#endif
 #define karanta_kawai_Daraja O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define Rubutuwa_karantuwa O_RDWR

@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) Tresnak/개발꾸러미내보내기.py
 
-.PHONY: 모두 eraiki_sistema exekutatu_komando 시험 통신 mahaigain_ikusi irudi_balio 개발꾸러미
+.PHONY: 모두 eraiki_sistema exekutatu_komando 시험 Komunikazioa mahaigain_ikusi irudi_balio 개발꾸러미
 모두: all
 eraiki_sistema: build
 exekutatu_komando: run
 시험: test
-통신: network
+Komunikazioa: network
 mahaigain_ikusi: desktop
 irudi_balio: image
 개발꾸러미: sdk

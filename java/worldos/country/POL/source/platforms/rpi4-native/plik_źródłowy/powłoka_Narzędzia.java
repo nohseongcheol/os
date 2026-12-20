@@ -32,7 +32,7 @@ public final class powłoka_Narzędzia {
         }
     }
     static void Plik_sprawa(String akcja_identyfikator) {
-        if (polecenie_interpreter.token_ILE_LICZB != 2) { polecenie_interpreter.WYNIK = 2; 단말.Zapis("사용법: mkdir/rmdir/touch nazwa_pliku\n"); return; }
+        if (polecenie_interpreter.token_ILE_LICZB != 2) { polecenie_interpreter.WYNIK = 2; terminal.Zapis("사용법: mkdir/rmdir/touch nazwa_pliku\n"); return; }
         int 처리값 = polecenie_interpreter.ścieżka_2(1);
         if (처리값 >= 0) {
             if (akcja_identyfikator.charAt(0) == 'm') 처리값 = Pamięć_Files.Twórca_Katalog();
@@ -42,7 +42,7 @@ public final class powłoka_Narzędzia {
         if (처리값 < 0) polecenie_interpreter.błąd(처리값);
     }
     static void kopiować_WARTOŚĆ(boolean 이동여부) {
-        if (polecenie_interpreter.token_ILE_LICZB != 3) { polecenie_interpreter.WYNIK = 2; 단말.Zapis("사용법: cp/mv 원본 cel_uczestnik (nazwa_pliku)\n"); return; }
+        if (polecenie_interpreter.token_ILE_LICZB != 3) { polecenie_interpreter.WYNIK = 2; terminal.Zapis("사용법: cp/mv 원본 cel_uczestnik (nazwa_pliku)\n"); return; }
         int 처리값 = polecenie_interpreter.ścieżka_2(1); if (처리값 >= 0) 처리값 = Pamięć_Files.normalizować_WARTOŚĆ();
         if (처리값 < 0) { polecenie_interpreter.błąd(처리값); return; }
         int 원본번호 = Pamięć_Files.ZNAJDŹ_wpis(); if (원본번호 < 0) { polecenie_interpreter.błąd(-2); return; }
@@ -62,16 +62,16 @@ public final class powłoka_Narzędzia {
     static void 세기() {
         int argument_INDEKS = 1, 선택번호 = 0;
         if (polecenie_interpreter.같음(1, "-c") || polecenie_interpreter.같음(1, "-l") || polecenie_interpreter.같음(1, "-w")) { 선택번호 = polecenie_interpreter.같음(1, "-c") ? 1 : polecenie_interpreter.같음(1, "-l") ? 2 : 3; argument_INDEKS++; }
-        if (polecenie_interpreter.token_ILE_LICZB > argument_INDEKS + 1) { polecenie_interpreter.WYNIK = 2; 단말.Zapis("사용법: wc [-c|-l|-w] [nazwa_pliku]\n"); return; }
+        if (polecenie_interpreter.token_ILE_LICZB > argument_INDEKS + 1) { polecenie_interpreter.WYNIK = 2; terminal.Zapis("사용법: wc [-c|-l|-w] [nazwa_pliku]\n"); return; }
         if (!Przygotuj_wejście(argument_INDEKS)) return;
         int bajt_ILE_LICZB = 0, 줄수 = 0, 낱말수 = 0, bajt_dane; boolean 낱말 = false;
         while ((bajt_dane = Odczyt()) >= 0 && bajt_dane != 256) { bajt_ILE_LICZB++; if (bajt_dane == 10) 줄수++; boolean SPACJA = bajt_dane == 32 || bajt_dane >= 9 && bajt_dane <= 13; if (!SPACJA && !낱말) 낱말수++; 낱말 = !SPACJA; }
         Zamknięte(); if (bajt_dane < 0) { polecenie_interpreter.błąd(bajt_dane); return; }
-        if (선택번호 != 0) 단말.identyfikator(선택번호 == 1 ? bajt_ILE_LICZB : 선택번호 == 2 ? 줄수 : 낱말수);
-        else { 단말.identyfikator(줄수); 단말.문자(' '); 단말.identyfikator(낱말수); 단말.문자(' '); 단말.identyfikator(bajt_ILE_LICZB); } 단말.문자(10);
+        if (선택번호 != 0) terminal.identyfikator(선택번호 == 1 ? bajt_ILE_LICZB : 선택번호 == 2 ? 줄수 : 낱말수);
+        else { terminal.identyfikator(줄수); terminal.문자(' '); terminal.identyfikator(낱말수); terminal.문자(' '); terminal.identyfikator(bajt_ILE_LICZB); } terminal.문자(10);
     }
     static void ZNAJDŹ_wpis() {
-        if (polecenie_interpreter.token_ILE_LICZB < 2 || polecenie_interpreter.token_ILE_LICZB > 3) { polecenie_interpreter.WYNIK = 2; 단말.Zapis("사용법: grep 찾을문구 [nazwa_pliku]\n"); return; }
+        if (polecenie_interpreter.token_ILE_LICZB < 2 || polecenie_interpreter.token_ILE_LICZB > 3) { polecenie_interpreter.WYNIK = 2; terminal.Zapis("사용법: grep 찾을문구 [nazwa_pliku]\n"); return; }
         if (!Przygotuj_wejście(2)) return;
         int wpis_ILE_LICZB = 0, bajt_dane, 일치수 = 0;
         while (true) {
@@ -82,7 +82,7 @@ public final class powłoka_Narzędzia {
                     boolean 같은여부 = true; for (int wewnętrzne_stanowisko = 0; wewnętrzne_stanowisko < polecenie_interpreter.długość_WARTOŚĆ[1]; wewnętrzne_stanowisko++) if (dane[Loop_INDEKS + wewnętrzne_stanowisko] != polecenie_interpreter.token_WARTOŚĆ[polecenie_interpreter.시작점[1] + wewnętrzne_stanowisko]) 같은여부 = false;
                     if (같은여부) 찾은여부 = true;
                 }
-                if (찾은여부 && (wpis_ILE_LICZB > 0 || bajt_dane == 10)) { for (int Loop_INDEKS = 0; Loop_INDEKS < wpis_ILE_LICZB; Loop_INDEKS++) Tablica.직렬쓰기(dane[Loop_INDEKS]); 단말.문자(10); 일치수++; }
+                if (찾은여부 && (wpis_ILE_LICZB > 0 || bajt_dane == 10)) { for (int Loop_INDEKS = 0; Loop_INDEKS < wpis_ILE_LICZB; Loop_INDEKS++) Tablica.직렬쓰기(dane[Loop_INDEKS]); terminal.문자(10); 일치수++; }
                 wpis_ILE_LICZB = 0; if (bajt_dane != 10) break;
             } else if (wpis_ILE_LICZB < dane.length) dane[wpis_ILE_LICZB++] = bajt_dane;
             else { polecenie_interpreter.błąd(-28); Zamknięte(); return; }
@@ -92,7 +92,7 @@ public final class powłoka_Narzędzia {
     static void 머리(boolean 뒤쪽자리) {
         int argument_INDEKS = 1, 줄수 = 10;
         if (polecenie_interpreter.같음(1, "-n")) { 줄수 = cyfra_WARTOŚĆ(2); argument_INDEKS = 3; }
-        if (줄수 < 0 || polecenie_interpreter.token_ILE_LICZB > argument_INDEKS + 1) { polecenie_interpreter.WYNIK = 2; 단말.Zapis("사용법: head/tail [-n 줄수] [nazwa_pliku]\n"); return; }
+        if (줄수 < 0 || polecenie_interpreter.token_ILE_LICZB > argument_INDEKS + 1) { polecenie_interpreter.WYNIK = 2; terminal.Zapis("사용법: head/tail [-n 줄수] [nazwa_pliku]\n"); return; }
         if (!Przygotuj_wejście(argument_INDEKS)) return;
         int wpis_ILE_LICZB = 0, bajt_dane;
         while ((bajt_dane = Odczyt()) != 256 && bajt_dane >= 0) { if (wpis_ILE_LICZB == dane.length) { polecenie_interpreter.błąd(-28); Zamknięte(); return; } dane[wpis_ILE_LICZB++] = bajt_dane; }
@@ -105,7 +105,7 @@ public final class powłoka_Narzędzia {
     }
     static void zapis_Razem() {
         boolean dołączać = polecenie_interpreter.같음(1, "-a"); int argument_INDEKS = dołączać ? 2 : 1;
-        if (polecenie_interpreter.token_ILE_LICZB != argument_INDEKS + 1) { polecenie_interpreter.WYNIK = 2; 단말.Zapis("사용법: tee [-a] nazwa_pliku\n"); return; }
+        if (polecenie_interpreter.token_ILE_LICZB != argument_INDEKS + 1) { polecenie_interpreter.WYNIK = 2; terminal.Zapis("사용법: tee [-a] nazwa_pliku\n"); return; }
         int 열린파일번호 = otwarty_Plik(argument_INDEKS, dołączać ? 1089 : 577); if (열린파일번호 < 0) { polecenie_interpreter.błąd(열린파일번호); return; }
         plik_wejściowy = -1; int bajt_dane;
         while ((bajt_dane = Odczyt()) != 256 && bajt_dane >= 0) { int 처리값 = Pamięć_Files.Zapis(열린파일번호, bajt_dane); if (처리값 < 0) { polecenie_interpreter.błąd(처리값); break; } Tablica.직렬쓰기(bajt_dane); }

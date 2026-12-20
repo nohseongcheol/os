@@ -31,8 +31,8 @@ public final class 통신 {
         } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
         catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
     }
-    public static void 대기시간(DatagramSocket 종단, int 밀리초) throws 입출력예외 {
-        try { 종단.setSoTimeout(밀리초);
+    public static void 대기시간(DatagramSocket 종단, int millisɛkɛn) throws 입출력예외 {
+        try { 종단.setSoTimeout(millisɛkɛn);
         } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
         catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
     }

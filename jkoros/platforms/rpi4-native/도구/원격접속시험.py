@@ -108,7 +108,7 @@ def 시작():
                         조각=항목.fileobj.read(4096)
                         if 조각:대화기록.extend(조각)
             try:
-                대화읽기(b'shared native console')
+                대화읽기(b'private native session')
                 대화.stdin.write(b'echo SSH_INTERACTIVE_PASS\r');대화.stdin.flush();대화읽기(b'\r\nSSH_INTERACTIVE_PASS\r\n')
                 대화.stdin.write(b'\x04');대화.stdin.flush();나머지,오류=대화.communicate(timeout=15)
                 assert 대화.returncode==0 and b'PTY allocation request failed' not in 오류,(대화.returncode,오류)

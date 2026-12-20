@@ -22,15 +22,15 @@ public final class 되돌림망 {
     }
     static int 임시창구() {
         for (int 시도 = 0; 시도 < 16; 시도++) {
-            int 후보 = Áfram_endastöð++;
+            int frambjóðandi = Áfram_endastöð++;
             if (Áfram_endastöð > 65535) Áfram_endastöð = 49152;
-            if (!겹침(후보)) return 후보;
+            if (!겹침(frambjóðandi)) return frambjóðandi;
         }
         return -98;
     }
-    public static int stofna_færsla(int 영역, int 종류, int samningsvirði) {
+    public static int stofna_færsla(int 영역, int stíll, int samningsvirði) {
         if (영역 != 2) return -97;
-        if (종류 != 2 || (samningsvirði != 0 && samningsvirði != 17)) return -93;
+        if (stíll != 2 || (samningsvirði != 0 && samningsvirði != 17)) return -93;
         for (int rauf_færsla = 0; rauf_færsla < 8; rauf_færsla++) if (사용[rauf_færsla] == 0) {
             사용[rauf_færsla] = 1; gátt_VALUE[rauf_færsla] = 0; slóð[rauf_færsla] = 0; myndavél_að_framan_VALUE[rauf_færsla] = 0; vara_COUNT[rauf_færsla] = 0; RECEIVED_gátt[rauf_færsla] = 0;
             return rauf_færsla + 32;
@@ -63,7 +63,7 @@ public final class 되돌림망 {
             if (NIÐURSTAÐA < 0) return NIÐURSTAÐA;
         }
         int endastaður_VALUE = -1;
-        for (int 후보 = 0; 후보 < 8; 후보++) if (사용[후보] != 0 && gátt_VALUE[후보] == endastöð_tengisnúmer) endastaður_VALUE = 후보;
+        for (int frambjóðandi = 0; frambjóðandi < 8; frambjóðandi++) if (사용[frambjóðandi] != 0 && gátt_VALUE[frambjóðandi] == endastöð_tengisnúmer) endastaður_VALUE = frambjóðandi;
         if (endastaður_VALUE < 0) return -111;
         if (vara_COUNT[endastaður_VALUE] == 4) return -11;
         int staða_INDEX = endastaður_VALUE * 4 + (myndavél_að_framan_VALUE[endastaður_VALUE] + vara_COUNT[endastaður_VALUE]) % 4;

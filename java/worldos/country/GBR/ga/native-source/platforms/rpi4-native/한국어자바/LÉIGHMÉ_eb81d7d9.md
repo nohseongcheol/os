@@ -1,7 +1,7 @@
-# Gaeilge Java 통신·I_O·eisceacht API
+# Gaeilge Java cumarsáid·I_O·eisceacht API
 
 패키지는 `Gaeilge.자체`다. óstach `javac --release 8`로 컴파일한 class를
-자체 ARM64 커널의 JVM에서 실행한다. 통신·Comhad·eisceacht API는 OpenJDK와 대조한다. 아래의 직접 구현한 화면·작업 snáithe_VALUE API는 자체 JVM 전용이다.
+자체 ARM64 커널의 JVM에서 실행한다. cumarsáid·Comhad·eisceacht API는 OpenJDK와 대조한다. 아래의 직접 구현한 scáileán·작업 snáithe_VALUE API는 자체 JVM 전용이다.
 기존 표준 Java leabharlann 전체의 Gaeilge 번역판은 아니다.
 
 ```java
@@ -13,10 +13,10 @@ public class Líonra {
         try {
             Nasc.TIMEOUT(700);
             Nasc.Aschur().Scríobh(문자.부호화("안녕하세요\n"));
-            입력흐름 입력 = Nasc.입력();
-            Aschur.수쓰기(입력.Léigh());
+            입력흐름 ionchur = Nasc.ionchur();
+            Aschur.수쓰기(ionchur.Léigh());
         } catch (대기시간초과예외 ERREÁID) {
-            Aschur.scríobh_líne(ERREÁID.설명());
+            Aschur.scríobh_líne(ERREÁID.Tuairisc());
         } finally {
             Nasc.Dún();
         }
@@ -31,13 +31,13 @@ public class Líonra {
 
 | aicme_VALUE | Gaeilge 호출 |
 |---|---|
-| nasc | `Oscail(ADDRESS, uimhir_phoirt)`, `입력()`, `Aschur()`, `TIMEOUT(밀리초)`, `uimhir_phoirt()`, `logánta_uimhir_phoirt()`, `연결됨()`, `닫힘()`, `Dún()` |
+| nasc | `Oscail(ADDRESS, uimhir_phoirt)`, `ionchur()`, `Aschur()`, `TIMEOUT(밀리초)`, `uimhir_phoirt()`, `logánta_uimhir_phoirt()`, `연결됨()`, `닫힘()`, `Dún()` |
 | 수신창구 | `Oscail(uimhir_phoirt)`, `받기()`, `uimhir_phoirt()`, `TIMEOUT(밀리초)`, `닫힘()`, `Dún()` |
 | 입력흐름 | `Léigh()`, `Léigh(byte[])`, `Léigh(byte[], Rith_2, fad_VALUE)`, `Dún()` |
 | 출력흐름 | `Scríobh(int)`, `Scríobh(byte[])`, `Scríobh(byte[], Rith_2, fad_VALUE)`, `내보내기()`, `Dún()` |
 | 전문통로 | `Oscail(uimhir_phoirt)`, `seol(ADDRESS, uimhir_phoirt, Téacs)`, `받기()`, `TIMEOUT(밀리초)`, `uimhir_phoirt()`, `닫힘()`, `Dún()` |
-| 연결통신 | `Oscail(...)`, `수신열기(...)`는 위 Gaeilge 객체를 return_tomhas |
-| 검사 | `참인지(coinníoll, 까닭)` |
+| 연결통신 | `Oscail(...)`, `수신열기(...)`는 Ag_barr Gaeilge 객체를 return_tomhas |
+| 검사 | `참인지(coinníoll, réasún)` |
 
 TCP 입력은 한 번에 요청한 모든 바이트가 도착한다고 가정하지 않는다.
 `Léigh()`의 Comhad 끝은 -1, ARRAY_VALUE 읽기의 반환값은 iarbhír_sonraí 읽은 길이다.
@@ -45,20 +45,20 @@ TCP 입력은 한 번에 요청한 모든 바이트가 도착한다고 가정하
 UDP 전문은 현재 자체 커널에서 512바이트까지 받으며, 주소는 digit_VALUE IPv4를 사용한다.
 `localhost` 루프백 외의 Ainm 풀이(DNS)는 자체 커널에 아직 없다.
 
-기존 `연결통신.Nasc/듣기/받기`, `통신.Oscail/seol/받기`는 표준 Java 객체를
+기존 `연결통신.Nasc/듣기/받기`, `cumarsáid.Oscail/seol/받기`는 표준 Java 객체를
 사용하던 코드와의 연결용이다. 새 코드는 `nasc`, `수신창구`, `전문통로`를 쓴다.
 
 ## Gaeilge eisceacht
 
-모든 아래 클래스는 luach_réamhshocraithe 생성자, `새예외("설명")` 형태의 teaghrán_VALUE 생성자와
-`설명()`을 제공한다. iarbhír_sonraí giniúint 문법은 `new 대기시간초과예외("기다림 끝")`이다.
+모든 Ag_bun 클래스는 luach_réamhshocraithe 생성자, `새예외("Tuairisc")` 형태의 teaghrán_VALUE 생성자와
+`Tuairisc()`을 제공한다. iarbhír_sonraí giniúint 문법은 `new 대기시간초과예외("기다림 끝")`이다.
 
 | Gaeilge eisceacht | 상위 aicme_VALUE / 용도 |
 |---|---|
 | eisceacht | `java.lang.Exception`, 직접 던지는 일반 검사 eisceacht |
 | 실행예외 | `java.lang.RuntimeException` |
-| I_O_eisceacht | `java.io.IOException`, Gaeilge Comhad·통신 API의 검사 eisceacht |
-| 대기시간초과예외 | `I_O_eisceacht`, 통신 TIMEOUT 초과 |
+| I_O_eisceacht | `java.io.IOException`, Gaeilge Comhad·cumarsáid API의 검사 eisceacht |
+| 대기시간초과예외 | `I_O_eisceacht`, cumarsáid TIMEOUT 초과 |
 | ADDRESS_LOOKUP_eisceacht | `I_O_eisceacht`, ADDRESS fíoraigh teip_VALUE |
 | 파일없음예외 | `I_O_eisceacht`, Comhad Oscail teip_VALUE |
 | 통신예외 | `I_O_eisceacht`, 표준 SocketException CONVERT_VALUE |
@@ -75,10 +75,10 @@ UDP 전문은 현재 자체 커널에서 512바이트까지 받으며, 주소는
 | snáithe_staid_eisceacht | `java.lang.IllegalThreadStateException` |
 | 대기중단예외 | `java.lang.InterruptedException`, `작업.기다리기`의 대기 중단 |
 
-`eisceacht`와 `실행예외`는 모든 Gaeilge 예외의 공통 부모가 아니다. 위 상속 관계를
-사용하며, Comhad·통신 전체를 잡으려면 `catch (I_O_eisceacht ERREÁID)`를 쓴다.
+`eisceacht`와 `실행예외`는 모든 Gaeilge 예외의 공통 부모가 아니다. Ag_barr 상속 관계를
+사용하며, Comhad·cumarsáid 전체를 잡으려면 `catch (I_O_eisceacht ERREÁID)`를 쓴다.
 Gaeilge API가 표준 I_O 오류를 Gaeilge 예외로 변환한다.
-기존 Gaeilge 통신 호출에서 `SocketTimeoutException`을 잡던 코드는
+기존 Gaeilge cumarsáid 호출에서 `SocketTimeoutException`을 잡던 코드는
 `대기시간초과예외`를 잡도록 옮긴다. 표준 `java.net`을 직접 사용하는 코드의
 eisceacht 유형은 기존 Java 규약을 따른다.
 일반 Java 연산이 자동으로 던지는 표준 예외까지 이름을 바꾸지는 않는다.
@@ -92,7 +92,7 @@ eisceacht 유형은 기존 Java 규약을 따른다.
 cd /home/user/jkoros/platforms/rpi4-native
 make tóg_córas
 javac --release 8 -encoding UTF-8 -cp dist/jkoros-native-korean.jar \
-  -d build/한국어사용 시험/자바/한국어통신시험.java
+  -d build/한국어사용 Tástálacha/Java/한국어통신시험.java
 python3 Uirlisí/Rith_comhad.py build/한국어사용/한국어통신시험.class
 make test-jvm
 ```
@@ -101,17 +101,17 @@ make test-jvm
 aicme_VALUE 경로로 사용한다. foinse_crann 묶음은 `dist/jkoros-native-korean-sources.zip`이다.
 게스트의 제한형 `javac`는 Gaeilge 예외의 `throws` 선언과 그 import를 인식한다.
 자체 JVM의 Thread.interrupt 동작을 새로 구현한 것은 아니다.
-try/catch·oibiacht_VALUE·소켓 예제 전체의 foinse_crann 컴파일은 óstach javac를 사용한다.
+try/catch·oibiacht_VALUE·Soicéad sampla 전체의 foinse_crann 컴파일은 óstach javac를 사용한다.
 `/example/java/파일예제.java`는 게스트 javac로도 컴파일할 수 있다.
 
 iarbhír_sonraí TCP/UDP 예제는 [네트워크예제.java](../../../example/java/네트워크예제.java),
 Rith_ordú 절차는 [example LÉIGHMÉ_eb81d7d9](../../../example/README.md),
 foinse_crann 명명 원칙은 [명명 LÉIGHMÉ_eb81d7d9](../명명/LÉIGHMÉ_eb81d7d9.md)에 있다.
 
-## Swing fuinneog 예제
+## Swing fuinneog sampla
 
 `/example/java/창예제.java`와 컴파일된 `.class`가 부팅 시 준비된다.
-`cd /example/java` Ar_aghaidh_mír `java 창예제`로 연다. Ainm 입력, 인사하기 버튼,
+`cd /example/java` Ar_aghaidh_mír `java 창예제`로 연다. Ainm ionchur, 인사하기 버튼,
 인사말과 cliceáil_VALUE 횟수 athnuaigh, X 닫기를 지원한다.
 
 | 기능 | Gaeilge 직접 API |
@@ -119,17 +119,17 @@ foinse_crann 명명 원칙은 [명명 LÉIGHMÉ_eb81d7d9](../명명/LÉIGHMÉ_eb
 | Runnable / run | `실행할일.Rith()` |
 | ActionListener / actionPerformed | `동작받이.동작받기(동작알림 알림)` |
 | ActionEvent | `동작알림.ordú_SMS()`, `ócáid_foinse()`, `INDEX()` |
-| JFrame | `fuinneog(fuinneog_Teideal, 폭, 높이)`, `cuir_le_eilimint(화면구성요소)`, `seó_fuinneog()`, `Dún()`, `보이는가()` |
-| JButton | `cnaipe(Téacs, 가로, Ingearach_suíomh, 폭, 높이, 받이)`, `동작맡기기(받이)` |
+| JFrame | `fuinneog(fuinneog_Teideal, 폭, airde)`, `cuir_le_eilimint(화면구성요소)`, `seó_fuinneog()`, `Dún()`, `보이는가()` |
+| JButton | `cnaipe(Téacs, 가로, Ingearach_suíomh, 폭, airde, 받이)`, `동작맡기기(받이)` |
 | JLabel / JTextField | `Lipéad(...)`, `réimse_téacs(...)` |
-| 공통 화면 eilimint_VALUE | `화면구성요소.글읽기()`, `scríobh_SMS(Téacs)`, `자리정하기(가로, Ingearach_suíomh, 폭, 높이)` |
+| 공통 scáileán eilimint_VALUE | `화면구성요소.글읽기()`, `scríobh_SMS(Téacs)`, `자리정하기(가로, Ingearach_suíomh, 폭, airde)` |
 | SwingUtilities.invokeLater | `ócáid_scuaine.나중에실행(실행할일)`, `사건처리중인가()` |
 | Thread | `작업가닥(실행할일)`, `Start_tasc()`, `기다리기()`, `살아있는가()`, `YIELD_tasc()` |
 | 명령행 | `Rith_2()`, `실행인수.mír_COUNT()`, `실행인수.Téacs(순번)` |
 
-위 클래스들은 `JButton`·`Thread` 등의 객체를 만들거나 보관하지 않는다.
+Ag_barr 클래스들은 `JButton`·`Thread` 등의 객체를 만들거나 보관하지 않는다.
 자체 JVM의 `한국어화면호출`, `Próiseas_snáithe`가 Gaeilge aicme_VALUE·modh_VALUE·서술자를
-해석해 화면 요소와 Rith_ordú 가닥을 직접 만든다. Gníomh 알림도 자체 객체이며
+해석해 scáileán 요소와 Rith_ordú 가닥을 직접 만든다. Gníomh 알림도 자체 객체이며
 콜백으로 `Rith`와 `동작받기`를 직접 찾는다. 표준 Swing/Thread를
 사용하는 기존 프로그램의 Rith_ordú 경로는 별도로 남아 있다.
 
@@ -137,7 +137,7 @@ Java 소스의 `native` 선언은 자체 JVM에 구현한 계약이다. 생성�
 이 계약이 없는 óstach JVM에서 무동작 객체가 생기지 않도록 하는 diúltaigh_VALUE 경로다.
 자체 JVM은 생성자를 직접 처리한다. 일반 OpenJDK에서는 이 직접 구현 API를
 실행할 수 없다. óstach javac로 컴파일한 Siar_VALUE 자체 JVM에서 실행한다.
-`StringUtilities`라는 표준 Swing 클래스는 없으며, 화면 큐 기능은 `SwingUtilities`에 해당한다.
+`StringUtilities`라는 표준 Swing 클래스는 없으며, scáileán 큐 기능은 `SwingUtilities`에 해당한다.
 
 ```java
 import Gaeilge.자체.*;
@@ -152,9 +152,9 @@ public class 가닥예제 implements 실행할일 {
 
 `example/java`의 다섯 소스는 예약어·리터럴 외 식별자를 한국어로 작성한다.
 ARRAY_VALUE Argóintí 대신 `실행인수`, 길이는 `문자.beart_COUNT`를 사용한다.
-표준 Java의 `main(String[])`도 계속 지원한다. 둘 다 정의되어 있으면
+표준 Java의 `main(String[])`도 계속 지원한다. dó 다 정의되어 있으면
 자체 실행기는 Argóintí 없는 `Rith_2()`을 우선한다.
-기존 Gaeilge 화면 래퍼의 표준 `Component`/`Runnable`/`ActionListener` 인수와
+기존 Gaeilge scáileán 래퍼의 표준 `Component`/`Runnable`/`ActionListener` 인수와
 `작업.Rith_2(Runnable)`을 사용하던 코드는 새 Gaeilge 계약으로 수정하고 재컴파일한다.
 이는 전체 AWT/Swing·Thread API Tacaíocht_VALUE 또는 모든 JDK 소스의 번역을 뜻하지 않는다.
 

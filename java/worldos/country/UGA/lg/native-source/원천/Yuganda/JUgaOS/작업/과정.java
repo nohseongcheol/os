@@ -2,7 +2,7 @@
 package Yuganda.JUgaOS.작업;
 
 import Yuganda.JUgaOS.기억공간.쪽관리자;
-import Yuganda.JUgaOS.파일체계.파일서술자표;
+import Yuganda.JUgaOS.Sisitemu_ya_fayiro.파일서술자표;
 
 public final class 과정 {
     private final int 식별자;

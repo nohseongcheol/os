@@ -61,7 +61,7 @@ public final class 명령해석기 {
         int KR = Sti(1); if (KR < 0) { feil(KR); return; }
         Rediger_navn_lengde = lengde_VERDI[1];
         for (int Loop_INDEKS = 0; Loop_INDEKS < Rediger_navn_lengde; Loop_INDEKS++) Rediger_navn[Loop_INDEKS] = token_VERDI[시작점[1] + Loop_INDEKS];
-        단말.Skriv("EDIT: Fil 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
+        단말.Skriv("EDIT: Fil 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(maksimum 16384바이트)\n");
         int Størrelse = 0;
         while (true) {
             단말.Skriv("edit> "); int inndata_VERDI = 줄읽기();
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.Skriv("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.Skriv("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.Skriv("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.Skriv("모서리 + 왼쪽 버튼 dra_VERDI: Terminal Størrelse endre_VERDI; terminal size: spalte_VERDI/RAD_VERDI\n");
+        단말.Skriv("모서리 + venstre 버튼 dra_VERDI: Terminal Størrelse endre_VERDI; terminal size: spalte_VERDI/RAD_VERDI\n");
         단말.Skriv("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.Skriv("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.Skriv("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -287,7 +287,7 @@ public final class 명령해석기 {
         else if (같음(0, "false")) KR = 1;
         else if (같음(0, "history")) linje_Redaktør.vise_LOG();
         else if (같음(0, "exit")) {
-            if (Shell_syntaks.깊이 > 0) { KR = token_ANTALL == 1 ? Shell_syntaks.status_VERDI : Shell_Verktøy.siffer_VERDI(1); if (KR < 0 || KR > 255) KR = 2; Shell_syntaks.skript_avslutte_en_samtale = true; }
+            if (Shell_syntaks.Dybde > 0) { KR = token_ANTALL == 1 ? Shell_syntaks.status_VERDI : Shell_Verktøy.siffer_VERDI(1); if (KR < 0 || KR > 255) KR = 2; Shell_syntaks.skript_avslutte_en_samtale = true; }
             else if (Tavle.Terminal(2) != 0) Terminal(true);
             else 단말.Skriv("Use Ctrl+A then X to stop QEMU.\n");
         }
@@ -332,7 +332,7 @@ public final class 명령해석기 {
         else if (같음(0, "samples")) { bunt.Forbered(); 단말.Skriv("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
             int Språk = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (token_ANTALL != 2 || Språk < 0) 단말.Skriv("example java|c|python: Utgang, Fil, 네트워크, 그래픽, Java Swing Vindu 예제\n");
+            if (token_ANTALL != 2 || Språk < 0) 단말.Skriv("example java|c|python: Utgang, Fil, 네트워크, 그래픽, Java Swing Vindu Eksempler\n");
             else { int 처리값 = 예제꾸러미.installer_VERDI(Språk); if (처리값 < 0) { feil(처리값); if (처리값 == -28) 단말.Skriv("RAM full: remove unused files, then retry example\n"); } else 단말.Skriv("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {

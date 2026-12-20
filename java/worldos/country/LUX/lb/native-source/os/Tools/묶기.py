@@ -11,7 +11,7 @@ def 묶기():
     analyséieren_VALUE.add_argument('files', nargs='+', help='Numm=ELF경로')
     인자 = analyséieren_VALUE.parse_args()
     if len(인자.files) > 32:
-        analyséieren_VALUE.error('App_f5044b9b 최대 32개')
+        analyséieren_VALUE.error('App_f5044b9b Maximum 32개')
     항목들 = []
     이름들 = set()
     for Agab_VALUE in 인자.files:

@@ -1655,8 +1655,8 @@ Verktøy/한글입력.py	13	VOWELS	겹가운뎃소리
 Verktøy/한글입력.py	15	FINALS	겹끝소리
 Verktøy/한글입력.py	18	SPLIT	끝소리가르기
 Verktøy/한글입력.py	18	value	VERDI
-Verktøy/한글입력.py	18	pair	한쌍
-Verktøy/한글입력.py	18	pair	한쌍
+Verktøy/한글입력.py	18	pair	par
+Verktøy/한글입력.py	18	pair	par
 Verktøy/한글입력.py	18	value	VERDI
 Verktøy/한글입력.py	18	FINALS	겹끝소리
 Verktøy/한글입력.py	21	Hangul	한글조합
@@ -1751,7 +1751,7 @@ Verktøy/한글입력.py	59	final	끝소리
 Verktøy/한글입력.py	59	char	tegndata
 Verktøy/한글입력.py	60	history	Logg
 Verktøy/한글입력.py	61	final	끝소리
-Verktøy/한글입력.py	62	left	왼쪽
+Verktøy/한글입력.py	62	left	venstre
 Verktøy/한글입력.py	62	right	HØYRE
 Verktøy/한글입력.py	62	SPLIT	끝소리가르기
 Verktøy/한글입력.py	62	final	끝소리
@@ -1760,7 +1760,7 @@ Verktøy/한글입력.py	63	self	자신
 Verktøy/한글입력.py	63	state	status_KODE
 Verktøy/한글입력.py	63	initial	첫소리
 Verktøy/한글입력.py	63	vowel	가운뎃소리
-Verktøy/한글입력.py	63	left	왼쪽
+Verktøy/한글입력.py	63	left	venstre
 Verktøy/한글입력.py	64	committed	확정글
 Verktøy/한글입력.py	64	self	자신
 Verktøy/한글입력.py	64	text	Tekst
@@ -2073,7 +2073,7 @@ Verktøy/bro_3de4fe3a.py	60	packet	pakke_data
 Verktøy/bro_3de4fe3a.py	60	packet	pakke_data
 Verktøy/bro_3de4fe3a.py	62	trace_packet	spor_pakke
 Verktøy/bro_3de4fe3a.py	62	self	자신
-Verktøy/bro_3de4fe3a.py	62	direction	방향
+Verktøy/bro_3de4fe3a.py	62	direction	Retning
 Verktøy/bro_3de4fe3a.py	62	packet	pakke_data
 Verktøy/bro_3de4fe3a.py	63	self	자신
 Verktøy/bro_3de4fe3a.py	63	capture	hente
@@ -2081,7 +2081,7 @@ Verktøy/bro_3de4fe3a.py	63	packet	pakke_data
 Verktøy/bro_3de4fe3a.py	64	offset	FORSKYVNING_VERDI
 Verktøy/bro_3de4fe3a.py	64	packet	pakke_data
 Verktøy/bro_3de4fe3a.py	65	item	oppføring_VERDI
-Verktøy/bro_3de4fe3a.py	65	direction	방향
+Verktøy/bro_3de4fe3a.py	65	direction	Retning
 Verktøy/bro_3de4fe3a.py	65	packet	pakke_data
 Verktøy/bro_3de4fe3a.py	65	packet	pakke_data
 Verktøy/bro_3de4fe3a.py	66	packet	pakke_data
@@ -4276,7 +4276,7 @@ Verktøy/한글입력시험.py	21	keys	누름열
 Verktøy/한글입력시험.py	21	self	자신
 Verktøy/한글입력시험.py	21	press	글쇠누르기
 Verktøy/한글입력시험.py	21	key	누름값
-Verktøy/한글입력시험.py	23	test_words	test_낱말
+Verktøy/한글입력시험.py	23	test_words	test_Ord
 Verktøy/한글입력시험.py	23	self	자신
 Verktøy/한글입력시험.py	24	keys	누름열
 Verktøy/한글입력시험.py	24	expected	예상결과

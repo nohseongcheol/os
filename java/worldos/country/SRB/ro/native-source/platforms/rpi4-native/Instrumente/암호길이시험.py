@@ -28,8 +28,8 @@ def Pornește():
             def scriere_Setări(date):
                 Setări_Fișier.write_text(json.dumps(date, ensure_ascii=False) + '\n')
                 Setări_Fișier.chmod(0o600)
-            def verifica_Setări(shell, 화면):
-                scriere_Setări({'user': 'user', 'ssh_password': shell, 'vnc_password': 화면})
+            def verifica_Setări(shell, ecran):
+                scriere_Setări({'user': 'user', 'ssh_password': shell, 'vnc_password': ecran})
                 원본 = Setări_Fișier.read_bytes()
                 Pregătiți(시험터)
                 assert Setări_Fișier.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def Pornește():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (Setări_cale / 'Profil.h').stat().st_mode & 0o777 == 0o600
-            for shell, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for shell, ecran in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                verifica_Setări(shell, 화면)
+                verifica_Setări(shell, ecran)
             raport_VALUE['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for schimba_VALUE, intrare_VALUE in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,9 +61,9 @@ def Pornește():
             def executa_comandă(Argumente, LOG_RECORD):
                 subprocess.run(list(map(str, Argumente)), cwd=str(Project_rădăcină), stdout=LOG_RECORD,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for Nume, shell, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for Nume, shell, ecran in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + Nume, flush=True)
-                verifica_Setări(shell, 화면)
+                verifica_Setări(shell, ecran)
                 KR = Rezultat / Nume
                 KR.mkdir(exist_ok=True)
                 with (KR / 'build.log').open('wb') as LOG_RECORD:

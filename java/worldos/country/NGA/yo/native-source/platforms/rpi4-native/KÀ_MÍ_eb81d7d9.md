@@ -18,7 +18,7 @@ ELF는 확장자가 아닌 gangan_détà ṣiṣẹ́_àṣẹ 형식으로 검�
 
 GUI와 네트워크는 `python3 Àwọn_irinṣẹ́/ṣiṣẹ́_àṣẹ.py --desktop --network`로 함께 사용한다. Java·C·Python의 한국어 예제 13개는 [jkoros/example](../../example/README.md)에 있으며, **게스트 부팅 시 `/example/java`, `/example/c`, `/example/python`에 자동으로 준비된다.** `example java|c|python`으로 지운 예제를 복원할 수 있다. Remmina에서 **F9/Shift+Space/한·영 bọ́tìnnì_iye**로 `[EN]`↔`[KO]` 두벌식을 전환한다(`help ko`). `make test-examples`는 같은 GUI VM에서 FTP·gangan_détà TCP/UDP·Fáìlì báìtì_iye·그래픽 픽셀을 검증한다.
 
-게스트에서 `cd /example/java` 후 `java 창예제`로 한국어 Swing 예제를 실행한다. 터미널 모서리에 마우스를 대고 **왼쪽 버튼으로 끌면 크기가 바뀐다**. `terminal size`는 현재 ìlà_òró_iye·ìlà_ìbú_iye 수를 보여 준다.
+게스트에서 `cd /example/java` 후 `java 창예제`로 한국어 Swing 예제를 실행한다. 터미널 모서리에 마우스를 대고 **òsì 버튼으로 끌면 크기가 바뀐다**. `terminal size`는 현재 ìlà_òró_iye·ìlà_ìbú_iye 수를 보여 준다.
 
 ## 현재 àtìlẹ́yìn_iye ní_ṣókí
 
@@ -32,7 +32,7 @@ GUI와 네트워크는 `python3 Àwọn_irinṣẹ́/ṣiṣẹ́_àṣẹ.py --
 | C/AOT ṣàkójọ_ìtumò_èdè_kọ̀ǹpútà_orísun | 게스트 TinyCC 및 ìdágún_iye Java 부분집합 `jaot` → 자체 ARM64 ELF | 전체 libc·모든 Java ọ̀wọ́_iye AOT |
 | C++ | 독립 ELF64를 EL0에서 ṣiṣẹ́_àṣẹ; ìdágún_iye 생성자, RAII 소멸자, FP/SIMD, 한국어 Fáìlì/루프백 호출 | libc/libstdc++, STL, C++ 예외·RTTI·동적 Darapọ̀ |
 | aṣàmúlò dáàbòbò_iye | 4 KiB 페이지, 코드 RX/détà RW·NX, kánẹ́ẹ̀lì_iye·MMIO 차단, guard page, 잘못된 ìtọ́ka 검사 | 다중 aṣàmúlò Ìyànda_iye, 일반 프로세스/스레드 스케줄러 |
-| ṣiṣẹ́_àṣẹ 시간 제한 | GIC-400 타이머로 무한 àṣetúnṣe_iye jáde_àtòjọ_ètò; ìjọṣepọ̀ 입력 대기는 기한 sọdọ̀tun, 터미널별 EL0 àtòjọ_ètò_f5044b9b 중단·재개 | 일반적인 선점형 다중작업. 긴 kánẹ́ẹ̀lì_iye 호출 도중에는 종료가 지연될 수 있음 |
+| ṣiṣẹ́_àṣẹ ìgbà 제한 | GIC-400 타이머로 무한 àṣetúnṣe_iye jáde_àtòjọ_ètò; ìjọṣepọ̀ 입력 대기는 기한 sọdọ̀tun, 터미널별 EL0 àtòjọ_ètò_f5044b9b 중단·재개 | 일반적인 선점형 다중작업. 긴 kánẹ́ẹ̀lì_iye 호출 도중에는 종료가 지연될 수 있음 |
 | Fáìlì | Java RAM Fáìlì 64개 × 16384바이트, 루트를 포함한 디렉터리 16개, ọ̀gbà_iye/절대 ọ̀nà 63바이트, 서술자 16개 | Ìyànda_iye, 디스크/SD 영속 Store_iye |
 | 네트워크 | lwIP IPv4 TCP/UDP/ARP/ICMP, SLIP, GENET/PHY·DHCP 구현, 게스트 FTP·SSH·VNC | GENET 실물 ìfọwọ́síìwé, Wi-Fi, DNS, 일반 TLS 소켓, RDP |
 | GUI | 최대 네 터미널 wínńdò, ẹ̀yàn_iye·gbé_iye·X Ti, 한글 ìrísí_lẹ́tà_iye, Swing 부분집합; 게스트 VNC 화면·입력·두벌식 | 실물 USB 입력, 전체 AWT/Swing·Java2D·wínńdò 관리 정책 |
@@ -41,7 +41,7 @@ GUI와 네트워크는 `python3 Àwọn_irinṣẹ́/ṣiṣẹ́_àṣẹ.py --
 
 ṣiṣẹ́_àṣẹ 버튼 화면은 5×7 영문 글꼴을 쓰며, 터미널 창은 Noto CJK/DejaVu에서 생성한 한글·Unicode 비트맵 글꼴을 쓴다. UART와 gangan_détà 프레임버퍼의 한글 표시를 시험한다. 루프백은 동일 kánẹ́ẹ̀lì_iye 내부의 전문 전달이며 IP 패킷을 Ethernet으로 내보내는 드라이버가 아니다. 바깥 IPv4는 lwIP TCP/UDP 스택으로 보조 UART SLIP 경로를 사용한다. `python3 Àwọn_irinṣẹ́/ṣiṣẹ́_àṣẹ.py --network`로 QEMU NAT를 연결하고 `ftpd start`로 서비스를 시작한다.
 
-Java의 정확한 API·문법·ṣiṣẹ́_àṣẹ 제한과 한국어 사용법은 [자체 JVM과 한국어 ibi_ìpamọ́](자바실행환경.md)에 정리했다. ọ̀wọ́_iye Fáìlì/JAR 배포는 [한국어자바](한국어자바) 소스에서 재현한다. 기존 Linux판 `한국어.자바`와 별도인 `한국어.자체` 패키지다.
+Java의 정확한 API·문법·ṣiṣẹ́_àṣẹ 제한과 한국어 사용법은 [자체 JVM과 한국어 ibi_ìpamọ́](자바실행환경.md)에 정리했다. ọ̀wọ́_iye Fáìlì/JAR 배포는 [한국어자바](한국어자바) 소스에서 재현한다. 기존 Linux판 `한국어.Java`와 별도인 `한국어.자체` 패키지다.
 
 **vi·여러 wínńdò·Swing·한글 Java/Python/C/C++·posix-kor 예제는 [한글 개발 매뉴얼](개발안내.md)에 정리했다.**
 
@@ -91,7 +91,7 @@ gui
 public class 인사 { public static void main(String[] args) { int iye = 7; System.out.println("한글=" + iye); } }
 ```
 
-그다음 단독 `.` 줄로 저장하고 `javac 인사.java`, `java 인사`를 실행한다. 편집기는 기존 파일에 커서를 이동하는 방식이 아니라 전체 교체 방식이다. paá_rẹ́_ìmú_ṣiṣẹ́·잘못된 16진수·용량 초과는 원본을 보존한다. 줄은 4096바이트, 파일은 16384바이트, ṣiṣẹ́_àṣẹ 인수는 최대 8개·각각 UTF-8 255바이트다. 일반 Àṣẹ 인수는 최대 32개다. 따옴표·백슬래시·ṣẹ́ẹ̀lì 변수·파이프·리다이렉션 범위는 [ṣẹ́ẹ̀lì 설명](셸과터미널.md)을 참고한다.
+그다음 단독 `.` 줄로 저장하고 `javac 인사.java`, `java 인사`를 실행한다. 편집기는 기존 파일에 커서를 이동하는 방식이 아니라 전체 교체 방식이다. paá_rẹ́_ìmú_ṣiṣẹ́·잘못된 16진수·용량 초과는 원본을 보존한다. 줄은 4096바이트, 파일은 16384바이트, ṣiṣẹ́_àṣẹ 인수는 최대 8개·각각 UTF-8 255바이트다. 일반 Àṣẹ 인수는 최대 32개다. 따옴표·백슬래시·ṣẹ́ẹ̀lì 변수·파이프·리다이렉션 범위는 [ṣẹ́ẹ̀lì Ìjúwe](셸과터미널.md)을 참고한다.
 
 GUI 터미널은 다음과 같이 실행하고 Remmina에서 **VNC**, àdírẹ́ẹ̀sì **127.0.0.1:5902**로 연결한다. 키보드·한글 Unicode 입력·명시적 lẹ_iye·ṣiṣẹ́_àṣẹ 버튼의 마우스 클릭을 QEMU 도구가 UART에 전달한다.
 
@@ -194,7 +194,7 @@ RAM 파일은 재부팅 시 사라진다. `파일저장확정`은 -1과 ENOSYS�
 - ṣẹ́ẹ̀lì ṣàtúnṣe_iye·paá_rẹ́_ìmú_ṣiṣẹ́·16진수 업로드/다운로드·aṣàmúlò ELF 실행과 잘못된 ELF 거부.
 - 게스트 Java → OpenJDK `-Xverify:all`, OpenJDK → 게스트 JVM 교차 ṣiṣẹ́_àṣẹ, 한글 ọ̀wọ́_iye·변수·fáìlì_orúkọ_SMS.
 - 여러 wínńdò·vi Store_iye·ṣàtúnṣe_iye·되돌림·aṣàmúlò ipò_iye 중단/재개, Swing 한글 입력·이벤트·X Ti, 연결형 루프백, C/C++ 한글 SDK 예제.
-- MicroPython Unicode·큰 nọ́ńbà_odindi·ọ̀wọ́_iye·GC àṣetúnṣe_iye·Fáìlì import·예외·Fáìlì·UDP 왕복·시간 초과 후 복귀.
+- MicroPython Unicode·큰 nọ́ńbà_odindi·ọ̀wọ́_iye·GC àṣetúnṣe_iye·Fáìlì import·예외·Fáìlì·UDP 왕복·ìgbà 초과 후 복귀.
 - GUI ẹ̀yàn_iye gbé_iye, C++/UDP/Java/MicroPython 버튼 ṣiṣẹ́_àṣẹ, 콘솔 복귀 및 gangan_détà 프레임버퍼 픽셀/ìrísí_lẹ́tà_iye.
 - 디렉터리·변수·kání·Fáìlì Àṣẹ·ìlànà_ìṣe_léréfèé_iye·순차 파이프·리다이렉션·용량 초과 ràpadà_ipò, Python stdin/EOF와 Java/Python stdout.
 - Àṣẹ àkọsílẹ̀_ìṣe_ìlà_ìbú·긴 한글 입력 ṣàtúnṣe_iye·완성·터미널 스크롤, 그래픽 àtòjọ_ètò_f5044b9b jáde_àtòjọ_ètò 후 wínńdò 복원, gangan_détà VNC Unicode bọ́tìnnì_iye·lẹ_iye·마우스.
@@ -203,7 +203,7 @@ RAM 파일은 재부팅 시 사라진다. `파일저장확정`은 -1과 ENOSYS�
 
 ## Java와 Python의 정확한 ní_ṣókí
 
-자체 `javac`는 버전 49 `.class`를 생성하며 JVM은 àtìlẹ́yìn_iye 명령으로 구성된 버전 45–52 클래스를 실행한다. ìdágún_iye ÀKÀNṢEFỌMÚLÀ_iye·재귀·int/boolean/char/String·kání/àṣetúnṣe_iye·fọ́nrán_iye 결합과 일부 Fáìlì 스트림을 지원한다. UTF-8 문자열과 문자 리터럴, ASCII 및 현대 한글 음절/조합 자모 식별자를 처리한다. Unicode Àfidámọ̀_iye 전체 표·Unicode orísun_ètò_afigijúwe 이스케이프는 구현하지 않았다. 게스트 orísun_ètò_afigijúwe 컴파일러는 일반 nǹkan_iye·예외·Thread 구문을 아직 컴파일하지 못한다. olùpèsè `javac --release 8`로 만든 àtìlẹ́yìn_iye 부분집합 클래스는 자체 JVM 0.4의 nǹkan_iye·예외·Thread·UDP와 한국어 API를 사용할 수 있다. Swing은 문서화한 자체 API 부분집합을 제공하며 JAR 로더는 제공하지만 전체 AWT/Swing·JDK 표준 라이브러리는 없다. 정확한 범위는 [자체 JVM 설명](자바실행환경.md)이 기준이다. 상세 Èdè 범위는 [공유 Java Àwọn_irinṣẹ́ 설명](../../문서/자바개발환경.md)을 참고하되, 그 문서의 x86 ṣẹ́ẹ̀lì/Store_iye/실행시간과 이 ARM64 판의 차이에 유의한다.
+자체 `javac`는 버전 49 `.class`를 생성하며 JVM은 àtìlẹ́yìn_iye 명령으로 구성된 버전 45–52 클래스를 실행한다. ìdágún_iye ÀKÀNṢEFỌMÚLÀ_iye·재귀·int/boolean/char/String·kání/àṣetúnṣe_iye·fọ́nrán_iye 결합과 일부 Fáìlì 스트림을 지원한다. UTF-8 문자열과 문자 리터럴, ASCII 및 현대 한글 음절/조합 자모 식별자를 처리한다. Unicode Àfidámọ̀_iye 전체 표·Unicode orísun_ètò_afigijúwe 이스케이프는 구현하지 않았다. 게스트 orísun_ètò_afigijúwe 컴파일러는 일반 nǹkan_iye·예외·Thread 구문을 아직 컴파일하지 못한다. olùpèsè `javac --release 8`로 만든 àtìlẹ́yìn_iye 부분집합 클래스는 자체 JVM 0.4의 nǹkan_iye·예외·Thread·UDP와 한국어 API를 사용할 수 있다. Swing은 문서화한 자체 API 부분집합을 제공하며 JAR 로더는 제공하지만 전체 AWT/Swing·JDK 표준 라이브러리는 없다. 정확한 범위는 [자체 JVM Ìjúwe](자바실행환경.md)이 기준이다. 상세 Èdè 범위는 [공유 Java Àwọn_irinṣẹ́ Ìjúwe](../../문서/자바개발환경.md)을 참고하되, 그 문서의 x86 ṣẹ́ẹ̀lì/Store_iye/실행시간과 이 ARM64 판의 차이에 유의한다.
 
 MicroPython은 공식 **1.24.1 orísun_ètò_afigijúwe**를 자체 AArch64 EL0/SVC 대상으로 빌드했다. Python 문법의 ÀKÀNṢEFỌMÚLÀ_iye·ọ̀wọ́_iye·예외·리스트/àtumọ̀èdè·Unicode·GC·가변 정밀도 정수를 제공한다. 현재 구성은 nọ́ńbà_odindi 빌드로 `float`, `complex`, `math`가 없으며 CPython 전체 표준 ibi_ìpamọ́, pip, subprocess, threading, 일반 socket과 àdáwọ̀ `open()` Fáìlì 객체는 제공하지 않는다. `python FILE.py` 및 `-c` 실행만 제공하며 REPL은 아직 없다. 각 실행의 nǹkan_iye·모듈은 jáde_àtòjọ_ètò 시 회수되고 RAM 파일만 다음 실행에 남는다.
 
@@ -255,7 +255,7 @@ ohun_èlò_alárídìmú_iye 및 ABI 참고: [BCM2711 èròjà](https://datashee
 
 C 네트워크 API는 `struct 인터넷통신주소`, enum 상수와 gangan_détà 한국어 함수로
 구현한다. àtòpọ̀_bọ́tìnnì_ẹ̀bùrú_iye 별칭을 사용하지 않으며 이전 pk_* ABI도 유지한다.
-Python 예제는 `ètò_àṣìṣe`, `àṣìṣe.wá_atọ̀ka_àkóónú`, `àṣìṣe.설명`을 사용한다.
+Python 예제는 `ètò_àṣìṣe`, `àṣìṣe.wá_atọ̀ka_àkóónú`, `àṣìṣe.Ìjúwe`을 사용한다.
 
 `python3 Àwọn_irinṣẹ́/ṣiṣẹ́_àṣẹ.py --desktop --network --pip`로 시작하면 게스트에서
 `pip install micropython-bisect==3.3.3`을 사용할 수 있다. 현재는 olùpèsè 중계를
@@ -275,5 +275,5 @@ Python 예제는 `ètò_àṣìṣe`, `àṣìṣe.wá_atọ̀ka_àkóónú`, `�
 [한국어 Java API](한국어자바/KÀ_MÍ_eb81d7d9.md)를 본다.
 
 터미널 gbé_iye·Ìwọ̀n 변경은 바뀐 영역만 합성하고 달라진 화소만 표시한다.
-[화면 sọdọ̀tun 설명](자바실행환경.md#터미널-부분-sọdọ̀tun),
+[화면 sọdọ̀tun Ìjúwe](자바실행환경.md#터미널-부분-sọdọ̀tun),
 [부분 sọdọ̀tun 검사](build/verification/redraw/report.json)를 참고한다.

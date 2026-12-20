@@ -35,7 +35,7 @@ def သုံးစွဲသူနေရာလပ်ဖန်တီး(အမြ
         စက်မောင်း(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', အတန်းလမ်းကြောင်း, '-sourcepath', အတန်းလမ်းကြောင်း, '-d', အတန်းလမ်းကြောင်း] +
             [ဒေတာနေရာ for ဒေတာနေရာ in sorted((저장소경로 / 'os/သုံးစွဲသူ/Java').glob('*.java')) if ဒေတာနေရာ.name != 'Javaစက်တု.java'] + sorted((မူရင်းဒေတာ / 'Java').glob('*.java')))
-        စက်မောင်း(['sh', 저장소경로 / 'compiler/미리번역.sh', '--entry', 'ကိရိယာတစ်ခုအချက်.လုပ်ဆောင်',
+        စက်မောင်း(['sh', 저장소경로 / 'compiler/ကြိုတင်ပြုစု.sh', '--entry', 'ကိရိယာတစ်ခုအချက်.လုပ်ဆောင်',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(အတန်းလမ်းကြောင်း.glob('*.class')))
     압축해제경로 = အမြစ်လမ်းကြောင်း / 'vendor/uzlib'
     for လမ်း, အမည် in [(출력결과 / 'java-tools.c', 'java-tools.o'), (မူရင်းဒေတာ / 'Javaတံတား.c', 'java-link.o'),
@@ -52,7 +52,7 @@ def သုံးစွဲသူနေရာလပ်ဖန်တီး(အမြ
     စာသား, ဒေတာ = 적재구획[:2]
     အမိန့်လိပ်စာ = struct.unpack_from('<Q', မှန်ကန်, စာသား + 16)[0]
     ဒေတာလိပ်စာ = struct.unpack_from('<Q', မှန်ကန်, ဒေတာ + 16)[0]
-    호출규약 = မှန်ကန်.index(b'JKOROS\0')
+    ခေါ်ယူပုံစံ = မှန်ကန်.index(b'JKOROS\0')
     ကိစ္စစမ်းသပ် = [('empty', b''), ('short', မှန်ကန်[:63])]
     수정사항 = [('magic', 0, 'B', 0), ('elf32', 4, 'B', 1), ('endian', 5, 'B', 2),
                ('machine', 18, 'H', 62), ('shared', 16, 'H', 3),
@@ -60,8 +60,8 @@ def သုံးစွဲသူနေရာလပ်ဖန်တီး(အမြ
                ('unaligned-entry', 24, 'Q', အမိန့်လိပ်စာ + 1), ('data-entry', 24, 'Q', ဒေတာလိပ်စာ),
                ('outside-file', စာသား + 32, 'Q', len(မှန်ကန်) + 1), ('short-memory', စာသား + 40, 'Q', 1),
                ('kernel-address', စာသား + 16, 'Q', 0x80000), ('memory-overflow', စာသား + 40, 'Q', 2**64 - 1),
-               ('writable-code', စာသား + 4, 'I', 7), ('missing-abi', 호출규약, 'B', ord('X')),
-               ('wrong-abi', 호출규약 + 8, 'I', 2), ('dynamic', စာသား, 'I', 2),
+               ('writable-code', စာသား + 4, 'I', 7), ('missing-abi', ခေါ်ယူပုံစံ, 'B', ord('X')),
+               ('wrong-abi', ခေါ်ယူပုံစံ + 8, 'I', 2), ('dynamic', စာသား, 'I', 2),
                ('unaligned-load', စာသား + 16, 'Q', အမိန့်လိပ်စာ + 8),
                ('overlap', ဒေတာ + 16, 'Q', အမိန့်လိပ်စာ)]
     for အမည်, အရွေ့တန်ဖိုး, ဒေတာပုံစံ, တန်ဖိုး in 수정사항:

@@ -56,4 +56,4 @@ user	통신받기	(I[II)I	tool_udp_recv
 user	Inethiwekhi_iphothi	(I)I	tool_udp_port
 user	밀리초	()I	tool_millis
 user	그림대기	()I	tool_graphics_wait
-user	사각형	(IIIII)I	tool_rectangle
+user	uxande	(IIIII)I	tool_rectangle

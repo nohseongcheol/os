@@ -4,7 +4,7 @@
 
 자체 ARM64 판의 `ipconfig`/`ip`, `ping`, `ps`/`top`, `free`/`df`, `poweroff`와 한국어 명령은 [네트워크·Betribssystem_VALUE Befeel LIESMECH_eb81d7d9](platforms/rpi4-native/네트워크와체계명령.md)를 참고한다. 새 커널을 부팅한 Zeréck_VALUE `help system`으로 볼 수 있다.
 
-Raspberry Pi 4 **자체 Java ARM64 Kernel_VALUE**은 [자체 Pi4 LIESMECH_eb81d7d9](platforms/rpi4-native/LIESMECH_eb81d7d9.md)에 있다. Linux 없이 부팅하며 GUI Terminal·vi, 자체 JVM의 Swing 일부 API, TCP/UDP·FTP, 게스트 TinyCC·MicroPython, C/C++의 posix-kor 호출을 제공한다. [한국어 Java 통신·예외 API](platforms/rpi4-native/한국어자바/LIESMECH_eb81d7d9.md)와 [한국어 Quell_Bamstruktur 명명](platforms/rpi4-native/명명/LIESMECH_eb81d7d9.md)을 지원한다. [자체 SSH·VNC 및 GENET 드라이버](platforms/rpi4-native/외부접속안내.md)를 포함하며, 네트워크는 QEMU의 UART SLIP 경로로 검증했다. aktuell_Daten Pi 4 GENET 동작은 미검증이고, USB 입력·영속 저장과 전체 OpenJDK·Swing은 아직 Support_VALUE Clip 밖이다.
+Raspberry Pi 4 **자체 Java ARM64 Kernel_VALUE**은 [자체 Pi4 LIESMECH_eb81d7d9](platforms/rpi4-native/LIESMECH_eb81d7d9.md)에 있다. Linux 없이 부팅하며 GUI Terminal·vi, 자체 JVM의 Swing 일부 API, TCP/UDP·FTP, 게스트 TinyCC·MicroPython, C/C++의 posix-kor 호출을 제공한다. [한국어 Java Kommunikatioun·예외 API](platforms/rpi4-native/한국어자바/LIESMECH_eb81d7d9.md)와 [한국어 Quell_Bamstruktur 명명](platforms/rpi4-native/명명/LIESMECH_eb81d7d9.md)을 지원한다. [자체 SSH·VNC 및 GENET 드라이버](platforms/rpi4-native/외부접속안내.md)를 포함하며, 네트워크는 QEMU의 UART SLIP 경로로 검증했다. aktuell_Daten Pi 4 GENET 동작은 미검증이고, USB 입력·영속 저장과 전체 OpenJDK·Swing은 아직 Support_VALUE Clip 밖이다.
 
 Raspberry Pi 4용 Linux·OpenJDK 실행판과 Benotzer 환경 verréckelen_VALUE 기능은 [라즈베리파이 실행판](platforms/rpi4/README.md)에 있다. aktuell_Daten ARM64 JDK/JRE와 시스템·Benotzer Build_Bild Build_System 경로를 제공한다. 기존 자체 x86 커널과는 별도 ausféieren_Befeel 기반이다. 일반 Java `.class`/JAR의 ausféieren_Befeel Fichier 생성은 [OpenJDK ausféieren_Befeel Fichier](compiler/OpenJDK-실행파일.md), 한국어 API는 [한국어 Java Bibliothéik](한국어자바/LIESMECH_eb81d7d9.md)를 참고한다.
 
@@ -12,7 +12,7 @@ Raspberry Pi 4용 Linux·OpenJDK 실행판과 Benotzer 환경 verréckelen_VALUE
 
 ## 현재 구현
 
-아래 목록은 기존 `al_Quell/`의 JVM 관리 커널에 대한 것이다. aktuell_Daten 네이티브 커널의 범위는 `os/LIESMECH_eb81d7d9.md`에서 별도로 설명한다.
+Ënnen 목록은 기존 `al_Quell/`의 JVM 관리 커널에 대한 것이다. aktuell_Daten 네이티브 커널의 범위는 `os/LIESMECH_eb81d7d9.md`에서 별도로 설명한다.
 
 - alignéieren_VALUE 할당과 해제를 지원하는 기억공간 Manager_VALUE
 - Adress 공간, Säit_VALUE Verbannen, schreiwen 시 Instanz_VALUE(COW)
@@ -31,10 +31,10 @@ Raspberry Pi 4용 Linux·OpenJDK 실행판과 Benotzer 환경 verréckelen_VALUE
 
 ```sh
 cd /home/user/jkoros
-make                 # 네이티브 계산 예제 + Java Kernel_VALUE ELF
+make                 # 네이티브 계산 Beispill + Java Kernel_VALUE ELF
 make iso             # os/build/kernel.iso
 make run             # QEMU 직렬 단말; help 입력 (종료는 Ctrl+A, X)
-make run-gui         # ISO를 QEMU 화면/PS2 키보드로 ausféieren_Befeel
+make run-gui         # ISO를 QEMU Ecran/PS2 키보드로 ausféieren_Befeel
 make vbox            # 전용 VirtualBox VM 자동 generéieren·ausféieren_Befeel (GUI)
 make vbox-status     # VirtualBox Status_VALUE·ISO·직렬 LOG_Rei Wee verifizéieren
 make test-vbox       # VirtualBox App_App_Beräich Status_VALUE Prozess_VALUE_Agab 시험 (aktuell_Daten VM änneren_VALUE 없음)
@@ -45,7 +45,7 @@ make test-java       # 게스트 javac/JVM + OpenJDK 양방향 교차 ausféiere
 make posix-kor       # 한국어 C 헤더와 aktuell_Daten Kernel_VALUE 호출 Bibliothéik
 make test-posix      # Fichier/UDP/Store_VALUE/Java Fichier I_O 시험
 make -C os run-store # 전용 Store_VALUE 매체로 QEMU 부팅
-make legacy-test     # 아래 기존 JVM 관리 커널의 47개 시험
+make legacy-test     # Ënnen 기존 JVM 관리 커널의 47개 시험
 ```
 
 `compiler/`는 호스트의 `javac`를 문법·TYPE_VALUE 검사 전단으로 사용하고 자체 바이트코드→x86 변환기로 ELF32 기계어를 만든다. 빌드할 때는 JDK가 필요하지만 생성된 커널과 ELF는 외부 JVM 없이 실행된다. 전체 Java, Objet_VALUE 모델, 표준 라이브러리와 기존 관리 Kernel_VALUE 전체의 AOT 변환은 아직 지원하지 않는다. 자세한 Support_VALUE 문법과 명령은 [컴파일러 LIESMECH_eb81d7d9](compiler/LIESMECH_eb81d7d9.md), aktuell_Daten 부팅 기능과 한계는 [네이티브 Betribssystem LIESMECH_eb81d7d9](os/LIESMECH_eb81d7d9.md)를 참고한다.

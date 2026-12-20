@@ -48,7 +48,7 @@ def 시작():
             명령방식();보내기(b':wq\r')
             assert b'one:/first' in 셸('echo "$NAME:$PWD"')
             assert '값 = 21\r\nprint(값 * 2)'.encode() in 셸('cat 첫째.py')
-            결과=셸('python 첫째.py');assert b'42\r\n' in 결과,결과
+            फलु=셸('python 첫째.py');assert b'42\r\n' in फलु,फलु
             # Close the first shell with its actual title-bar X; second editor resumes.
             보내기(누르기(560,63),b'TERMINAL FOCUS 2');사건처리(.2)
             명령방식();보내기(b':wq\r')

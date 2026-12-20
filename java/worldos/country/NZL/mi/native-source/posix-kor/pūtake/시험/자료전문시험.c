@@ -21,11 +21,11 @@ int main(int 인수개수, char **tohenga_Rārangi) {
     manatoko(BIND_ADDRESS(종단점, (struct sockaddr *)&paetata_whānuitanga, sizeof paetata_whānuitanga) == 0);
     manatoko(통신주소읽기(종단점, (struct sockaddr *)&paetata_whānuitanga, &roa_uara) == 0 && ntohs(paetata_whānuitanga.sin_port) >= 49152);
     manatoko(BIND_ADDRESS(종단점, (struct sockaddr *)&paetata_whānuitanga, sizeof paetata_whānuitanga) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    manatoko(bind(둘째, (struct sockaddr *)&paetata_whānuitanga, sizeof paetata_whānuitanga) == -1 && errno == EADDRINUSE);
-    manatoko(close(둘째) == 0);
-    둘째 = dup(종단점);
-    manatoko(close(종단점) == 0); 종단점 = 둘째;
+    int tuarua = socket(AF_INET, SOCK_DGRAM, 0);
+    manatoko(bind(tuarua, (struct sockaddr *)&paetata_whānuitanga, sizeof paetata_whānuitanga) == -1 && errno == EADDRINUSE);
+    manatoko(close(tuarua) == 0);
+    tuarua = dup(종단점);
+    manatoko(close(종단점) == 0); 종단점 = tuarua;
     hoa_uara.sin_family = AF_INET; hoa_uara.sin_port = 망차례짧은수(접속번호);
     manatoko(poroporo_whatunga_ADDRESS(AF_INET, "10.0.2.2", &hoa_uara.sin_addr) == 1);
     struct timeval 대기 = {0, 200000};

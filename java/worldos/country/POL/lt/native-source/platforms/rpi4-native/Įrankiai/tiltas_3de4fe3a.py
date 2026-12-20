@@ -73,10 +73,10 @@ class tiltas_3de4fe3a:
     def 실행틀(자신, paketas_duomenys):
         자신.informacinės_technologijos_laukiama[1] += struct.pack('!I', len(paketas_duomenys)) + paketas_duomenys
 
-    def sekti_paketas(자신, 방향, paketas_duomenys):
+    def sekti_paketas(자신, Kryptis, paketas_duomenys):
         if not 자신.įrašyti or len(paketas_duomenys)<20: return
         OFFSET_VALUE=(paketas_duomenys[0]&15)*4
-        įrašas_VALUE={'time':time.monotonic(),'direction':방향,'bytes':len(paketas_duomenys),'protocol':paketas_duomenys[9]}
+        įrašas_VALUE={'time':time.monotonic(),'direction':Kryptis,'bytes':len(paketas_duomenys),'protocol':paketas_duomenys[9]}
         if paketas_duomenys[9]==6 and len(paketas_duomenys)>=OFFSET_VALUE+20:
             원본자료,vieta_duomenys_ADDRESS,tvarka_numeris,확인번호,konfigūracija_foninio_intelektualiojo_perdavimo_tarnyba,Langas=struct.unpack_from('!HHIIHH',paketas_duomenys,OFFSET_VALUE)
             įrašas_VALUE.update(source=원본자료,destination=vieta_duomenys_ADDRESS,seq=tvarka_numeris,ack=확인번호,flags=konfigūracija_foninio_intelektualiojo_perdavimo_tarnyba&255,window=Langas,

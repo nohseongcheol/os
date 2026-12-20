@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (wá_atọ̀ka_àkóónú==10) return "poweroff";
         return "help";
     }
-    static String 설명(int wá_atọ̀ka_àkóónú) {
+    static String Ìjúwe(int wá_atọ̀ka_àkóónú) {
         if (wá_atọ̀ka_àkóónú==0) return "IPv4 settings: address, netmask, gateway";
         if (wá_atọ̀ka_àkóónú==1) return "IPv4 interface and route tools";
         if (wá_atọ̀ka_àkóónú==2) return "ICMP echo and round-trip time";

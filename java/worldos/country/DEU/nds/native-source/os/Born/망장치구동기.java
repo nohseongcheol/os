@@ -31,9 +31,9 @@ public final class 망장치구동기 {
 
     static boolean 재설정() {
         장치.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int Starte = 장치.밀리초();
+        int Starte = 장치.Millisekunnen();
         while ((장치.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (장치.밀리초() - Starte > 100) return false;
+            if (장치.Millisekunnen() - Starte > 100) return false;
         수신위치 = 0; 송신칸 = 0;
         장치.입출력정수쓰기(입출력기준주소 + 0x30, 장치.통신기억());
         for (int 번호 = 0; 번호 < 4; 번호++) 장치.입출력정수쓰기(입출력기준주소 + 0x20 + 번호 * 4, 장치.통신기억() + 12288);
@@ -45,24 +45,24 @@ public final class 망장치구동기 {
         return true;
     }
 
-    static int 보내기(int[] 자료, int 길이) {
+    static int 보내기(int[] 자료, int Längd) {
         if (입출력기준주소 == 0) return -19;
-        if (길이 < 14 || 길이 > 1514) return -90;
+        if (Längd < 14 || Längd > 1514) return -90;
         int 상태포트 = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int Starte = 장치.밀리초();
+        int Starte = 장치.Millisekunnen();
         while ((장치.입출력정수읽기(상태포트) & 0x2000) == 0)
-            if (장치.밀리초() - Starte > 100) return -110;
-        int Gröte = 길이 < 60 ? 60 : 길이;
+            if (장치.Millisekunnen() - Starte > 100) return -110;
+        int Gröte = Längd < 60 ? 60 : Längd;
         for (int 번호 = 0; 번호 < Gröte; 번호++)
-            장치.기억쓰기(장치.통신기억() + 12288 + 번호, 번호 < 길이 ? 자료[번호] : 0);
+            장치.기억쓰기(장치.통신기억() + 12288 + 번호, 번호 < Längd ? 자료[번호] : 0);
         장치.입출력정수쓰기(상태포트, Gröte | 0x00080000);
-        Starte = 장치.밀리초();
+        Starte = 장치.Millisekunnen();
         while ((장치.입출력정수읽기(상태포트) & 0xe0008000) == 0)
-            if (장치.밀리초() - Starte > 100) return -110;
+            if (장치.Millisekunnen() - Starte > 100) return -110;
         if ((장치.입출력정수읽기(상태포트) & 0x8000) == 0) { 오류수++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;
-        return 길이;
+        return Längd;
     }
 
     static int 받기(int[] 자료) {
@@ -81,15 +81,15 @@ public final class 망장치구동기 {
             if (!재설정()) 입출력기준주소 = 0;
             return 0;
         }
-        int 길이 = Gröte - 4;
+        int Längd = Gröte - 4;
         if ((상태 & 1) != 0) {
-            for (int 번호 = 0; 번호 < 길이; 번호++) 자료[번호] = 장치.기억읽기(머리 + 4 + 번호);
+            for (int 번호 = 0; 번호 < Längd; 번호++) 자료[번호] = 장치.기억읽기(머리 + 4 + 번호);
             수신수++;
-        } else { 길이 = 0; 오류수++; }
+        } else { Längd = 0; 오류수++; }
         수신위치 = (수신위치 + Gröte + 4 + 3) & ~3;
         수신위치 &= 8191;
         장치.입출력짧은수쓰기(입출력기준주소 + 0x38, (수신위치 - 16) & 65535);
         장치.입출력짧은수쓰기(입출력기준주소 + 0x3e, 0x000f);
-        return 길이;
+        return Längd;
     }
 }

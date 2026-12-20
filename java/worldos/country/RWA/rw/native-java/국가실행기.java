@@ -8,75 +8,75 @@ import java.util.*;
 /** 독립 국가판의 의존성 검사·복원·gusohora_sisitemu·실행을 맡는 gucumbikira Java Ibikoresho. */
 public final class 국가실행기 {
     static final class 자료해석기 {
-        final String Inkomoko; int 위치;
+        final String Inkomoko; int umwanya;
         자료해석기(String Umwandiko) { Inkomoko = Umwandiko; }
-        void 빈칸() { while (위치 < Inkomoko.length() && Character.isWhitespace(Inkomoko.charAt(위치))) 위치++; }
+        void 빈칸() { while (umwanya < Inkomoko.length() && Character.isWhitespace(Inkomoko.charAt(umwanya))) umwanya++; }
         Object 읽기() {
-            빈칸(); char inyuguti_agaciro = Inkomoko.charAt(위치++);
+            빈칸(); char inyuguti_agaciro = Inkomoko.charAt(umwanya++);
             if (inyuguti_agaciro == '{') {
-                Map<String,Object> 결과 = new LinkedHashMap<>(); 빈칸();
-                if (Inkomoko.charAt(위치) == '}') { 위치++; return 결과; }
+                Map<String,Object> Igisubizo = new LinkedHashMap<>(); 빈칸();
+                if (Inkomoko.charAt(umwanya) == '}') { umwanya++; return Igisubizo; }
                 while (true) {
-                    String Izina = (String)읽기(); 빈칸(); if (Inkomoko.charAt(위치++) != ':') throw new IllegalArgumentException("amakurushingiro mutandukanya_agaciro_d8ba4873 IKOSA");
-                    결과.put(Izina, 읽기()); 빈칸(); char mutandukanya_agaciro_d8ba4873 = Inkomoko.charAt(위치++);
-                    if (mutandukanya_agaciro_d8ba4873 == '}') return 결과; if (mutandukanya_agaciro_d8ba4873 != ',') throw new IllegalArgumentException("amakurushingiro mutandukanya_agaciro_d8ba4873 IKOSA");
+                    String Izina = (String)읽기(); 빈칸(); if (Inkomoko.charAt(umwanya++) != ':') throw new IllegalArgumentException("amakurushingiro mutandukanya_agaciro_d8ba4873 IKOSA");
+                    Igisubizo.put(Izina, 읽기()); 빈칸(); char mutandukanya_agaciro_d8ba4873 = Inkomoko.charAt(umwanya++);
+                    if (mutandukanya_agaciro_d8ba4873 == '}') return Igisubizo; if (mutandukanya_agaciro_d8ba4873 != ',') throw new IllegalArgumentException("amakurushingiro mutandukanya_agaciro_d8ba4873 IKOSA");
                 }
             }
             if (inyuguti_agaciro == '[') {
-                List<Object> 결과 = new ArrayList<>(); 빈칸();
-                if (Inkomoko.charAt(위치) == ']') { 위치++; return 결과; }
+                List<Object> Igisubizo = new ArrayList<>(); 빈칸();
+                if (Inkomoko.charAt(umwanya) == ']') { umwanya++; return Igisubizo; }
                 while (true) {
-                    결과.add(읽기()); 빈칸(); char mutandukanya_agaciro_d8ba4873 = Inkomoko.charAt(위치++);
-                    if (mutandukanya_agaciro_d8ba4873 == ']') return 결과; if (mutandukanya_agaciro_d8ba4873 != ',') throw new IllegalArgumentException("amakurushingiro mutandukanya_agaciro_d8ba4873 IKOSA");
+                    Igisubizo.add(읽기()); 빈칸(); char mutandukanya_agaciro_d8ba4873 = Inkomoko.charAt(umwanya++);
+                    if (mutandukanya_agaciro_d8ba4873 == ']') return Igisubizo; if (mutandukanya_agaciro_d8ba4873 != ',') throw new IllegalArgumentException("amakurushingiro mutandukanya_agaciro_d8ba4873 IKOSA");
                 }
             }
             if (inyuguti_agaciro == '"') {
-                StringBuilder 결과 = new StringBuilder();
+                StringBuilder Igisubizo = new StringBuilder();
                 while (true) {
-                    char 다음 = Inkomoko.charAt(위치++); if (다음 == '"') return 결과.toString();
+                    char 다음 = Inkomoko.charAt(umwanya++); if (다음 == '"') return Igisubizo.toString();
                     if (다음 == '\\') {
-                        다음 = Inkomoko.charAt(위치++);
-                        if (다음 == 'u') { 결과.append((char)Integer.parseInt(Inkomoko.substring(위치, 위치 + 4),16)); 위치 += 4; continue; }
+                        다음 = Inkomoko.charAt(umwanya++);
+                        if (다음 == 'u') { Igisubizo.append((char)Integer.parseInt(Inkomoko.substring(umwanya, umwanya + 4),16)); umwanya += 4; continue; }
                         if (다음 == 'n') 다음 = '\n'; else if (다음 == 'r') 다음 = '\r'; else if (다음 == 't') 다음 = '\t';
                         else if (다음 == 'b') 다음 = '\b'; else if (다음 == 'f') 다음 = '\f';
                         else if (다음 != '"' && 다음 != '\\' && 다음 != '/') throw new IllegalArgumentException("문자 이스케이프 IKOSA");
                     }
-                    결과.append(다음);
+                    Igisubizo.append(다음);
                 }
             }
-            int ihuriro = 위치 - 1;
-            while (위치 < Inkomoko.length() && ",]} \t\r\n".indexOf(Inkomoko.charAt(위치)) < 0) 위치++;
-            String agaciro = Inkomoko.substring(ihuriro, 위치);
+            int ihuriro = umwanya - 1;
+            while (umwanya < Inkomoko.length() && ",]} \t\r\n".indexOf(Inkomoko.charAt(umwanya)) < 0) umwanya++;
+            String agaciro = Inkomoko.substring(ihuriro, umwanya);
             if (agaciro.equals("true")) return Boolean.TRUE; if (agaciro.equals("false")) return Boolean.FALSE; if (agaciro.equals("null")) return null;
             return Double.valueOf(agaciro);
         }
     }
     static String hashi_dosiye(Path Inzira) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] amakurushingiro = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(Inzira)) { for (int uburebure_agaciro; (uburebure_agaciro = 입력.read(amakurushingiro)) >= 0;) 계산.update(amakurushingiro,0,uburebure_agaciro); }
+        try (InputStream Iyinjiza = Files.newInputStream(Inzira)) { for (int uburebure_agaciro; (uburebure_agaciro = Iyinjiza.read(amakurushingiro)) >= 0;) 계산.update(amakurushingiro,0,uburebure_agaciro); }
         return hashi_SMS(계산.digest());
     }
     static String hashi_SMS(byte[] amakurushingiro) {
         StringBuilder Umwandiko = new StringBuilder(); for (byte agaciro : amakurushingiro) Umwandiko.append(String.format(Locale.ROOT,"%02x",agaciro & 255)); return Umwandiko.toString();
     }
     static Path 내부경로(Path 기준, String Izina) {
-        Path 결과 = 기준.resolve(Izina).normalize();
-        if (Izina.isEmpty() || Paths.get(Izina).isAbsolute() || !결과.startsWith(기준) || Izina.indexOf('\\') >= 0)
+        Path Igisubizo = 기준.resolve(Izina).normalize();
+        if (Izina.isEmpty() || Paths.get(Izina).isAbsolute() || !Igisubizo.startsWith(기준) || Izina.indexOf('\\') >= 0)
             throw new IllegalArgumentException("범위를 벗어난 Inzira: " + Izina);
         for (Path 부분 : Paths.get(Izina)) if (부분.toString().equals("..")) throw new IllegalArgumentException("상위 Inzira 금지: " + Izina);
-        for (Path 현재 = 결과; 현재 != null && 현재.startsWith(기준); 현재 = 현재.getParent())
+        for (Path 현재 = Igisubizo; 현재 != null && 현재.startsWith(기준); 현재 = 현재.getParent())
             if (Files.isSymbolicLink(현재)) throw new IllegalArgumentException("의존성 경로의 링크 금지: " + Izina);
-        return 결과;
+        return Igisubizo;
     }
     static String 명령출력(List<String> Icyo_wifuza) throws Exception {
         Process Inzira_agaciro = new ProcessBuilder(Icyo_wifuza).redirectError(ProcessBuilder.Redirect.INHERIT).start();
-        String 결과 = new String(Inzira_agaciro.getInputStream().readAllBytes(),StandardCharsets.UTF_8);
-        if (Inzira_agaciro.waitFor() != 0) throw new IOException("Icyo_wifuza kudakora_agaciro: " + Icyo_wifuza.get(0)); return 결과;
+        String Igisubizo = new String(Inzira_agaciro.getInputStream().readAllBytes(),StandardCharsets.UTF_8);
+        if (Inzira_agaciro.waitFor() != 0) throw new IOException("Icyo_wifuza kudakora_agaciro: " + Icyo_wifuza.get(0)); return Igisubizo;
     }
     static void kuvanamo(Path gushyingura_agaciro, Path aho_ijya_agaciro) throws Exception {
         for (String Izina : 명령출력(Arrays.asList("tar","-tzf",gushyingura_agaciro.toString())).split("\n")) 내부경로(aho_ijya_agaciro, Izina);
         for (String umurongo : 명령출력(Arrays.asList("tar","-tvzf",gushyingura_agaciro.toString())).split("\n"))
-            if (!umurongo.isEmpty() && umurongo.charAt(0) != '-' && umurongo.charAt(0) != 'd') throw new IOException("외부 링크 또는 특수 파일을 포함한 의존성");
+            if (!umurongo.isEmpty() && umurongo.charAt(0) != '-' && umurongo.charAt(0) != 'd') throw new IOException("외부 링크 또는 Bidasanzwe 파일을 포함한 의존성");
         Files.createDirectories(aho_ijya_agaciro);
         int imimerere_agaciro = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",gushyingura_agaciro.toString(),"-C",aho_ijya_agaciro.toString()).inheritIO().start().waitFor();
         if (imimerere_agaciro != 0) throw new IOException("의존성 gushyingura_agaciro kurekura_Ububiko kudakora_agaciro");

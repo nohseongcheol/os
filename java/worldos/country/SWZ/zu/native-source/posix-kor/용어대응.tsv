@@ -27,7 +27,7 @@ ntohl	idivayisi_ukuhleleka_inamba	umsebenzi_inani	32비트 값을 yenza_umyalo �
 errno	오류번호	변수	실패한 C 호출의 양수 Iphutha thola_inkomba	errno.h
 fd	파일서술자	변수	Inqubo_inani 안의 열린 대상을 식별하는 inamba	ifayela_i_I_O.c
 count	바이트수	변수	imininingwane 전송량의 단위가 바이트임을 드러낸다	ifayela_i_I_O.c
-offset	I_ofisethi_inani	변수	기준 위치에 더할 ukubhala_ngokufihla_inani 있는 거리	ifayela_i_I_O.c
+offset	I_ofisethi_inani	변수	기준 위치에 더할 ukubhala_ngokufihla_inani 있는 ibanga	ifayela_i_I_O.c
 flags	vula_Amasethingi	변수	Ihele ungeno_okufakwayo 방식과 Vula Isenzo	ifayela_i_I_O.c
 mode	허가	변수	생성 파일에 기록할 허가 ibhithi_inani	ifayela_i_I_O.c
 timeout	수신대기밀리초	변수	수신 대기 시간의 단위를 명시한다	파일서술자관리.java

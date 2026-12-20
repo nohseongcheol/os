@@ -5,10 +5,10 @@ import java.util.Arrays;
 
 /** IDT의 Java 관리 측 처리기 등록과 분배를 담당한다. */
 public final class IRQ_Upravitelj {
-    private final 개입중단처리기[] 처리기들 = new 개입중단처리기[256];
+    private final prekidač[] 처리기들 = new prekidač[256];
     private boolean Aktivan;
 
-    public void registar_unos(int INDEX, 개입중단처리기 처리기) {
+    public void registar_unos(int INDEX, prekidač 처리기) {
         번호확인(INDEX);
         처리기들[INDEX] = 처리기;
     }
@@ -23,7 +23,7 @@ public final class IRQ_Upravitelj {
         if (!Aktivan) {
             return 저장된쌓임주소;
         }
-        개입중단처리기 처리기 = 처리기들[INDEX];
+        prekidač 처리기 = 처리기들[INDEX];
         return 처리기 == null ? 저장된쌓임주소 : 처리기.Proces_VALUE_unos(저장된쌓임주소);
     }
 

@@ -35,8 +35,8 @@ static unsigned char 입력줄[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *ናይ_ቃል_ጸወታ_ጽሑፍ,unsigned ዋጋ) {
     while(*ናይ_ቃል_ጸወታ_ጽሑፍ)보드글자쓰기(*ናይ_ቃል_ጸወታ_ጽሑፍ++);
-    char ኣሃዝ_ዋጋ[12];unsigned 수=0;do{ኣሃዝ_ዋጋ[수++]='0'+ዋጋ%10;ዋጋ/=10;}while(ዋጋ);
-    while(수)보드글자쓰기(ኣሃዝ_ዋጋ[--수]);보드글자쓰기(10);
+    char ኣሃዝ_ዋጋ[12];unsigned ቁጽሪ=0;do{ኣሃዝ_ዋጋ[ቁጽሪ++]='0'+ዋጋ%10;ዋጋ/=10;}while(ዋጋ);
+    while(ቁጽሪ)보드글자쓰기(ኣሃዝ_ዋጋ[--ቁጽሪ]);보드글자쓰기(10);
 }
 static assh_status_t ኣዳልው_ማህደር_ዝኽረት(void *ሓበሬታ,void **ኣድራሻ,size_t መጠን,enum assh_alloc_type_e 종류) {
     (void)ሓበሬታ;(void)종류;
@@ -60,9 +60,9 @@ static void ዕጸው_ርክብ(void) {
     if(መዘና_ዋጋ>=0)ዕጸው_ማሕበራዊ_ኔትወርክ(መዘና_ዋጋ);መዘና_ዋጋ=-1;ትእዛዝ_ዓይነት=0;ኣቑም_ደረጃ=-1;닫을예정=0;
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
-int 원격입력넣기(const unsigned char *ሓበሬታ,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=ሓበሬታ[순번];return 수;
+int 원격입력넣기(const unsigned char *ሓበሬታ,unsigned ቁጽሪ) {
+    if(ቁጽሪ>sizeof(입력줄)-입력수)return -11;
+    for(unsigned 순번=0;순번<ቁጽሪ;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=ሓበሬታ[순번];return ቁጽሪ;
 }
 int 원격입력(void) {
     if(!입력수)return -1;int ፊደል_ዋጋ=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return ፊደል_ዋጋ;
@@ -152,9 +152,9 @@ void 원격살피기(void) {
         if(ጌጋ){ርክብ_e05f319b=0;진단("SSH session error ",ጌጋ);ዕጸው_ርክብ();return;}}
     if((!인증됨&&지금-접속시각>30000)||닫을예정==2||(닫을예정&&지금>=닫는시각)){ዕጸው_ርክብ();return;}
     if(ጣብያ_ምእታው&&셸시작됨&&!닫을예정) {
-        if(출력수){size_t 수=sizeof(출력줄)-출력앞;if(수>출력수)수=출력수;if(수>2048)수=2048;
-            assh_status_t ጌጋ=assh_channel_data(ጣብያ_ምእታው,출력줄+출력앞,&수);
-            if(!ጌጋ){출력앞=(출력앞+수)%sizeof(출력줄);출력수-=수;}
+        if(출력수){size_t ቁጽሪ=sizeof(출력줄)-출력앞;if(ቁጽሪ>출력수)ቁጽሪ=출력수;if(ቁጽሪ>2048)ቁጽሪ=2048;
+            assh_status_t ጌጋ=assh_channel_data(ጣብያ_ምእታው,출력줄+출력앞,&ቁጽሪ);
+            if(!ጌጋ){출력앞=(출력앞+ቁጽሪ)%sizeof(출력줄);출력수-=ቁጽሪ;}
             else if(ጌጋ!=ASSH_NO_DATA){ዕጸው_ርክብ();return;}
         }
         if(ኣቑም_ደረጃ>=0&&!출력수){unsigned char ደረጃ_ዋጋ[4];assh_store_u32(ደረጃ_ዋጋ,(uint32_t)ኣቑም_ደረጃ);
@@ -168,15 +168,15 @@ void 원격살피기(void) {
         assh_status_t ጌጋ=ASSH_OK;int 쉬기=0,끊기=0;
         switch(ፍጻመ.id) {
         case ASSH_EVENT_READ: {
-            int 수=통신읽기(መዘና_ዋጋ,ፍጻመ.transport.read.buf.data,ፍጻመ.transport.read.buf.size);
-            if(수>0)ፍጻመ.transport.read.transferred=수;
-            else if(수==-11)쉬기=1;else 끊기=1;
+            int ቁጽሪ=통신읽기(መዘና_ዋጋ,ፍጻመ.transport.read.buf.data,ፍጻመ.transport.read.buf.size);
+            if(ቁጽሪ>0)ፍጻመ.transport.read.transferred=ቁጽሪ;
+            else if(ቁጽሪ==-11)쉬기=1;else 끊기=1;
             break;
         }
         case ASSH_EVENT_WRITE: {
-            int 수=통신쓰기(መዘና_ዋጋ,ፍጻመ.transport.write.buf.data,ፍጻመ.transport.write.buf.size);
-            if(수>0)ፍጻመ.transport.write.transferred=수;
-            else if(수==-11)쉬기=1;else 끊기=1;
+            int ቁጽሪ=통신쓰기(መዘና_ዋጋ,ፍጻመ.transport.write.buf.data,ፍጻመ.transport.write.buf.size);
+            if(ቁጽሪ>0)ፍጻመ.transport.write.transferred=ቁጽሪ;
+            else if(ቁጽሪ==-11)쉬기=1;else 끊기=1;
             break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_METHODS:
@@ -203,10 +203,10 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *ሓበሬታ=&ፍጻመ.connection.channel_data;
             if(!셸시작됨||ሓበሬታ->ch!=ጣብያ_ምእታው||ሓበሬታ->ext){끊기=1;break;}
-            unsigned 수=ሓበሬታ->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
-            for(unsigned 순번=0;순번<수;순번++)if(ሓበሬታ->data.data[순번]==4){ኣቑም_ደረጃ=0;수=순번;ሓበሬታ->transferred=ሓበሬታ->data.size;break;}
-            원격입력넣기(ሓበሬታ->data.data,수);if(!ሓበሬታ->transferred)ሓበሬታ->transferred=수;
-            if(!수&&ኣቑም_ደረጃ<0)쉬기=1;
+            unsigned ቁጽሪ=ሓበሬታ->data.size;if(ቁጽሪ>sizeof(입력줄)-입력수)ቁጽሪ=sizeof(입력줄)-입력수;
+            for(unsigned 순번=0;순번<ቁጽሪ;순번++)if(ሓበሬታ->data.data[순번]==4){ኣቑም_ደረጃ=0;ቁጽሪ=순번;ሓበሬታ->transferred=ሓበሬታ->data.size;break;}
+            원격입력넣기(ሓበሬታ->data.data,ቁጽሪ);if(!ሓበሬታ->transferred)ሓበሬታ->transferred=ቁጽሪ;
+            if(!ቁጽሪ&&ኣቑም_ደረጃ<0)쉬기=1;
             break;
         }
         case ASSH_EVENT_CHANNEL_EOF: break; /* stdin EOF does not close stdout. */

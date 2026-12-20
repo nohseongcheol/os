@@ -31,7 +31,7 @@ def შემოწმება_მდებარეობა_f98b46e1(სა�
     if '\\' in სახელი or any(ord(სიმბოლო_მნიშვნელობა_068c2631) < 32 or ord(სიმბოლო_მნიშვნელობა_068c2631) == 127 for სიმბოლო_მნიშვნელობა_068c2631 in სახელი):
         raise ValueError('잘못된 შეკვრა გეზი 문자')
     if ინსტალაცია_მდებარეობა and (len(('/lib/' + სახელი).encode()) > 63 or სახელი in ('한국어.py', 'შეკვრა.py')):
-        raise ValueError('შეკვრა გეზი 제한 또는 ნაგულისხმევი_მნიშვნელობა ბიბლიოთეკა 충돌: ' + სახელი)
+        raise ValueError('შეკვრა გეზი ზღვარი 또는 ნაგულისხმევი_მნიშვნელობა ბიბლიოთეკა 충돌: ' + სახელი)
     return სახელი
 
 
@@ -43,7 +43,7 @@ def 압축풀기(ფაილი_შენატანი_სახელი, �
         if გეზი in 파일들:
             raise ValueError('중복 შეკვრა გეზი: ' + გეზი)
         if len(შიგთავსი_მნიშვნელობა) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + გეზი)
+            raise ValueError('파일당 16 KiB ზღვარი 초과: ' + გეზი)
         შიგთავსი_მნიშვნელობა.decode('utf-8')
         파일들[გეზი] = შიგთავსი_მნიშვნელობა
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def 압축풀기(ფაილი_შენატანი_სახელი, �
         with zipfile.ZipFile(io.BytesIO(მონაცემები)) as შეკვრა:
             항목들 = შეკვრა.infolist()
             if len(항목들) > 256 or sum(შენატანი_მნიშვნელობა.file_size for შენატანი_მნიშვნელობა in 항목들) > 1048576:
-                raise ValueError('არქივი_მნიშვნელობა რელიზი_საცავი ზომა 제한 초과')
+                raise ValueError('არქივი_მნიშვნელობა რელიზი_საცავი ზომა ზღვარი 초과')
             დავალება_სია = [შენატანი_მნიშვნელობა for შენატანი_მნიშვნელობა in 항목들 if შენატანი_მნიშვნელობა.filename.endswith('.dist-info/WHEEL')]
             if len(დავალება_სია) != 1:
                 raise ValueError('wheel დავალება_მნიშვნელობა 명세가 필요합니다.')
@@ -83,7 +83,7 @@ def 압축풀기(ფაილი_შენატანი_სახელი, �
                 항목수 += 1
                 전체크기 += შენატანი_მნიშვნელობა.size
                 if 항목수 > 256 or 전체크기 > 1048576:
-                    raise ValueError('არქივი_მნიშვნელობა რელიზი_საცავი ზომა 제한 초과')
+                    raise ValueError('არქივი_მნიშვნელობა რელიზი_საცავი ზომა ზღვარი 초과')
                 შემოწმება_მდებარეობა_f98b46e1(შენატანი_მნიშვნელობა.name, False)
                 부분들 = შენატანი_მნიშვნელობა.name.split('/')
                 뿌리들.add(부분들[0])
@@ -104,10 +104,10 @@ def 압축풀기(ფაილი_შენატანი_სახელი, �
     else:
         raise ValueError('순수 Python wheel 또는 micropython-* წყარო_ხე 배포형이 필요합니다.')
     if not 파일들 or len(명세들) != 1:
-        raise ValueError('소스와 배포 메타데이터가 필요합니다.')
+        raise ValueError('소스와 განაწილება 메타데이터가 필요합니다.')
     명세 = email.parser.Parser().parsestr(명세들[0])
     if 요청해석(명세.get('Name', ''))[0] != სახელი or 명세.get('Version') != ვერსია_მნიშვნელობა:
-        raise ValueError('배포 메타데이터의 სახელი·버전 불일치')
+        raise ValueError('განაწილება 메타데이터의 სახელი·버전 불일치')
     if 명세.get_all('Requires-Dist') or 명세.get_all('Requires'):
         raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다. 의존성 없는 호환 꾸러미를 사용하십시오.')
     return 파일들
@@ -115,13 +115,13 @@ def 압축풀기(ფაილი_შენატანი_სახელი, �
 
 def 웹읽기(მისამართი, 한도):
     if not მისამართი.startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-        raise ValueError('PyPI HTTPS 배포 주소만 허용합니다.')
+        raise ValueError('PyPI HTTPS განაწილება 주소만 허용합니다.')
     with urllib.request.urlopen(მისამართი, timeout=30) as პასუხი:
         if not პასუხი.geturl().startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-            raise ValueError('예상하지 않은 배포 მისამართი გადატანა_მნიშვნელობა')
+            raise ValueError('예상하지 않은 განაწილება მისამართი გადატანა_მნიშვნელობა')
         მონაცემები = პასუხი.read(한도 + 1)
     if len(მონაცემები) > 한도:
-        raise ValueError('배포 ფაილი ზომა 제한 초과')
+        raise ValueError('განაწილება ფაილი ზომა ზღვარი 초과')
     return მონაცემები
 
 
@@ -150,7 +150,7 @@ class 꾸러미저장소:
             ჟურნალი_ჩაწერა = json.loads(ჟურნალი_მდებარეობა.read_text())
             მონაცემები = 배포경로.read_bytes()
             if hashlib.sha256(მონაცემები).hexdigest() != ჟურნალი_ჩაწერა['sha256']:
-                raise ValueError('저장된 배포 파일의 SHA-256 불일치')
+                raise ValueError('저장된 განაწილება 파일의 SHA-256 불일치')
         else:
             if 자신.오프라인:
                 raise ValueError('오프라인 저장소에 없는 შეკვრა: ' + 요청)
@@ -162,11 +162,11 @@ class 꾸러미저장소:
             if not 후보 and სახელი.startswith('micropython-'):
                 후보 = [შენატანი_მნიშვნელობა for შენატანი_მნიშვნელობა in სისტემის_ინფორმაცია['urls'] if not შენატანი_მნიშვნელობა.get('yanked') and შენატანი_მნიშვნელობა['filename'].endswith('.tar.gz')]
             if not 후보:
-                raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
+                raise ValueError('지원되는 순수 Python განაწილება 파일이 없습니다.')
             მონიშნული_ობიექტი_მნიშვნელობა = 후보[0]
             მონაცემები = 웹읽기(მონიშნული_ობიექტი_მნიშვნელობა['url'], 4194304)
             if hashlib.sha256(მონაცემები).hexdigest() != მონიშნული_ობიექტი_მნიშვნელობა['digests']['sha256']:
-                raise ValueError('PyPI 배포 ფაილი SHA-256 불일치')
+                raise ValueError('PyPI განაწილება ფაილი SHA-256 불일치')
             ჟურნალი_ჩაწერა = {'name': სახელი, 'version': სისტემის_ინფორმაცია['info']['version'], 'filename': მონიშნული_ობიექტი_მნიშვნელობა['filename'],
                     'url': მონიშნული_ობიექტი_მნიშვნელობა['url'], 'sha256': მონიშნული_ობიექტი_მნიშვნელობა['digests']['sha256']}
             # 검사가 끝나기 전에는 저장하지 않는다.
@@ -185,10 +185,10 @@ class 꾸러미요청(socketserver.BaseRequestHandler):
         try:
             요청 = bytearray()
             while b'\n' not in 요청 and len(요청) < 100:
-                조각 = 자신.request.recv(100 - len(요청))
-                if not 조각:
+                ფარჩა = 자신.request.recv(100 - len(요청))
+                if not ფარჩა:
                     return
-                요청.extend(조각)
+                요청.extend(ფარჩა)
             if not 요청.endswith(b'\n') or 요청.count(b'\n') != 1:
                 raise ValueError('잘못된 შეკვრა 요청')
             პასუხი = 자신.server.저장소.მომზადება(요청[:-1].decode('ascii'))
@@ -202,20 +202,20 @@ class 꾸러미요청(socketserver.BaseRequestHandler):
 
 
 class 꾸러미중계:
-    def __init__(자신, 접속번호=8027, გეზი=None, 오프라인=False):
-        자신.სერვერი_მნიშვნელობა = socketserver.TCPServer(('127.0.0.1', 접속번호), 꾸러미요청, bind_and_activate=False)
+    def __init__(자신, პორტის_ნომერი=8027, გეზი=None, 오프라인=False):
+        자신.სერვერი_მნიშვნელობა = socketserver.TCPServer(('127.0.0.1', პორტის_ნომერი), 꾸러미요청, bind_and_activate=False)
         자신.სერვერი_მნიშვნელობა.allow_reuse_address = True
         자신.სერვერი_მნიშვნელობა.server_bind()
         자신.სერვერი_მნიშვნელობა.server_activate()
         자신.სერვერი_მნიშვნელობა.저장소 = 꾸러미저장소(გეზი or პროეცირება_ფესვი/'build/pip-cache', 오프라인)
-        자신.접속번호 = 자신.სერვერი_მნიშვნელობა.server_address[1]
+        자신.პორტის_ნომერი = 자신.სერვერი_მნიშვნელობა.server_address[1]
         자신.თემა_მნიშვნელობა = threading.Thread(target=자신.სერვერი_მნიშვნელობა.serve_forever, kwargs={'poll_interval': .1}, daemon=True)
 
     def __enter__(자신):
         자신.თემა_მნიშვნელობა.start()
         return 자신
 
-    def __exit__(자신, *인수):
+    def __exit__(자신, *არგუმენტები):
         자신.სერვერი_მნიშვნელობა.shutdown()
         자신.სერვერი_მნიშვნელობა.server_close()
         자신.თემა_მნიშვნელობა.join(timeout=2)
@@ -226,14 +226,14 @@ def გაშვება():
     해석기.add_argument('--port', type=int, default=8027)
     해석기.add_argument('--cache', type=Path, default=პროეცირება_ფესვი/'build/pip-cache')
     해석기.add_argument('--offline', action='store_true')
-    해석기.add_argument('--fetch', help='შესრულება_ბრძანება 없이 호환 배포 파일을 내려받아 검사·შენახვა_მნიშვნელობა')
-    인수 = 해석기.parse_args()
-    if 인수.fetch:
-        მონაცემები = 꾸러미저장소(인수.cache, 인수.offline).მომზადება(인수.fetch)
-        print('შეკვრა მომზადება 완료:', 인수.fetch, len(მონაცემები), 'ბაიტი_მნიშვნელობა')
+    해석기.add_argument('--fetch', help='შესრულება_ბრძანება 없이 호환 განაწილება 파일을 내려받아 검사·შენახვა_მნიშვნელობა')
+    არგუმენტები = 해석기.parse_args()
+    if არგუმენტები.fetch:
+        მონაცემები = 꾸러미저장소(არგუმენტები.cache, არგუმენტები.offline).მომზადება(არგუმენტები.fetch)
+        print('შეკვრა მომზადება 완료:', არგუმენტები.fetch, len(მონაცემები), 'ბაიტი_მნიშვნელობა')
         return
-    with 꾸러미중계(인수.port, 인수.cache, 인수.offline) as 중계:
-        print('შეკვრა 중계: 127.0.0.1:' + str(중계.접속번호), flush=True)
+    with 꾸러미중계(არგუმენტები.port, არგუმენტები.cache, არგუმენტები.offline) as 중계:
+        print('შეკვრა 중계: 127.0.0.1:' + str(중계.პორტის_ნომერი), flush=True)
         try:
             중계.თემა_მნიშვნელობა.join()
         except KeyboardInterrupt:

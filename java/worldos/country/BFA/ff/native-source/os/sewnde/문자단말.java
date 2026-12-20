@@ -1,8 +1,8 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** COM1 직렬 출력과 VGA 80x25 문자 화면. 한글은 직렬 단말에 UTF-8로 출력한다. */
+/** COM1 직렬 출력과 VGA 80x25 문자 peewnoowo. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class 문자단말 {
     static int 칸 = 0;
-    static int 색 = 7;
+    static int bagol = 7;
 
     static void Heblu() {
         kaɓirgal_njaru.입출력바이트쓰기(0x3f9, 0);
@@ -24,7 +24,7 @@ public final class 문자단말 {
     static void 지우기() {
         for (int joopirdu = 0; joopirdu < 2000; joopirdu++) {
             kaɓirgal_njaru.winndude_teskordu(0xb8000 + joopirdu * 2, 32);
-            kaɓirgal_njaru.winndude_teskordu(0xb8001 + joopirdu * 2, 색);
+            kaɓirgal_njaru.winndude_teskordu(0xb8001 + joopirdu * 2, bagol);
         }
         칸 = 0;
         kirseer_njaru();
@@ -48,7 +48,7 @@ public final class 문자단말 {
             }
         } else {
             kaɓirgal_njaru.winndude_teskordu(0xb8000 + 칸 * 2, njaru < 128 ? njaru : '?');
-            kaɓirgal_njaru.winndude_teskordu(0xb8001 + 칸 * 2, 색);
+            kaɓirgal_njaru.winndude_teskordu(0xb8001 + 칸 * 2, bagol);
             칸++;
         }
         if (칸 >= 2000) {
@@ -56,7 +56,7 @@ public final class 문자단말 {
                 kaɓirgal_njaru.winndude_teskordu(0xb8000 + joopirdu, kaɓirgal_njaru.기억읽기(0xb80a0 + joopirdu));
             for (int joopirdu = 1920; joopirdu < 2000; joopirdu++) {
                 kaɓirgal_njaru.winndude_teskordu(0xb8000 + joopirdu * 2, 32);
-                kaɓirgal_njaru.winndude_teskordu(0xb8001 + joopirdu * 2, 색);
+                kaɓirgal_njaru.winndude_teskordu(0xb8001 + joopirdu * 2, bagol);
             }
             칸 = 1920;
         }

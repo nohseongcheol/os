@@ -11,15 +11,15 @@
 #define kullanıcı_yürütülebilir_hata (-8)
 #define kullanıcı_veri_hata (-1001)
 #define kullanıcı_yürütme_hata (-1002)
-#define 사용자잘못된명령 (-1003)
+#define kullanıcıGeçersizKomutu (-1003)
 #define kullanıcı_ZAMANAŞIMI (-1004)
-#define 사용자중단됨 (-1005)
-typedef struct { uint64_t yazmaç_veri[31], komut_konum, Durum_KOD, Yığın_ADRES; } kullanıcı_kare;
-void 사용자체계준비(void);
+#define kullanıcıKesintisi (-1005)
+typedef struct { uint64_t yazmaç_veri[31], komut_konum, Durum_KOD, yığınİşaretçisi; } kullanıcı_kare;
+void kullanıcıSisteminiBaşlat(void);
 int kullanıcı_özel_durumu(kullanıcı_kare *, unsigned);
-int 사용자실행파일검사(const unsigned char *, size_t);
+int kullanıcıELFiniDoğrula(const unsigned char *, size_t);
 uintptr_t Pano_kullanıcı_çalıştırma(uintptr_t);
 uintptr_t Pano_kullanıcı_doğrulamak(void);
 uintptr_t Pano_kullanıcı_kontrolü(uintptr_t);
-uint32_t 사용자상태읽기(unsigned, unsigned);
+uint32_t kullanıcıDurumunuOku(unsigned, unsigned);
 #endif

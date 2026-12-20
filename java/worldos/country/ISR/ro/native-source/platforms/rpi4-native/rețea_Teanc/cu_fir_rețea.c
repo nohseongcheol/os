@@ -82,7 +82,7 @@ static struct {
     unsigned char primi[Loop_COUNT][dimensiune_zonă_tampon];
     unsigned char trimite[Loop_COUNT][dimensiune_zonă_tampon];
     uint16_t consum_VALUE, 생산;
-    int 물리주소, Pregătiți, 속도;
+    int 물리주소, Pregătiți, viteză;
     uint32_t Statistică_VALUE[5];
     uintptr_t verifica_Următorul_element;
 } cu_fir_VALUE __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *mobil_VALUE) {
         물리읽기(BRGPHY_MII_BMSR);
         int Stare_VALUE = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned metodă_mod = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = metodă_mod == 7 ? 1000 : metodă_mod == 5 ? 100 : metodă_mod == 2 ? 10 : 0;
-        cu_fir_VALUE.속도 = Stare_VALUE >= 0 && (Stare_VALUE & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (cu_fir_VALUE.속도) {
+        int viteză = metodă_mod == 7 ? 1000 : metodă_mod == 5 ? 100 : metodă_mod == 2 ? 10 : 0;
+        cu_fir_VALUE.viteză = Stare_VALUE >= 0 && (Stare_VALUE & BRGPHY_BMSR_LINK) ? viteză : 0;
+        if (cu_fir_VALUE.viteză) {
             uint32_t Setări = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Setări &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Setări | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Setări = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Setări | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Setări | (viteză == 1000 ? GENET_UMAC_CMD_SPEED_1000 : viteză == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(mobil_VALUE)) netif_set_link_up(mobil_VALUE);
         } else if (netif_is_link_up(mobil_VALUE)) netif_set_link_down(mobil_VALUE);
     }
@@ -253,8 +253,8 @@ void 유선망살피기(struct netif *mobil_VALUE) {
         sincroniz();
         uint32_t Stare_VALUE = 유선저장기(GENET_RX_DESC_STATUS(index_de_poziție));
         unsigned lungime_VALUE = (Stare_VALUE & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((Stare_VALUE & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || lungime_VALUE < 16 || lungime_VALUE > 1538) cu_fir_VALUE.Statistică_VALUE[4]++;
+        uint32_t frontieră = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((Stare_VALUE & (frontieră | GENET_RX_DESC_STATUS_RX_ERROR)) != frontieră || lungime_VALUE < 16 || lungime_VALUE > 1538) cu_fir_VALUE.Statistică_VALUE[4]++;
         else {
             CLEAN_cache(cu_fir_VALUE.primi[index_de_poziție], lungime_VALUE, 1);
             struct pbuf *date = pbuf_alloc(PBUF_RAW, lungime_VALUE - 2, PBUF_POOL);
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *mobil_VALUE) {
     }
 }
 uint32_t cu_fir_rețea_Statistică(unsigned intrare_VALUE) {
-    return intrare_VALUE < 5 ? cu_fir_VALUE.Statistică_VALUE[intrare_VALUE] : intrare_VALUE == 5 ? cu_fir_VALUE.속도 : intrare_VALUE == 6 ? cu_fir_VALUE.Pregătiți : 0;
+    return intrare_VALUE < 5 ? cu_fir_VALUE.Statistică_VALUE[intrare_VALUE] : intrare_VALUE == 5 ? cu_fir_VALUE.viteză : intrare_VALUE == 6 ? cu_fir_VALUE.Pregătiți : 0;
 }

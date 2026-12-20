@@ -20,7 +20,7 @@ class 되돌림서버:
                 수신됨.append(('tcp',bytes(sonraí)));자신.request.sendall(sonraí)
         class 전문요청처리(socketserver.BaseRequestHandler):
             def handle(자신):
-                sonraí,소켓=자신.request;수신됨.append(('udp',sonraí));소켓.sendto(sonraí,자신.client_address)
+                sonraí,Soicéad=자신.request;수신됨.append(('udp',sonraí));Soicéad.sendto(sonraí,자신.client_address)
         자신.nasc_rialú=socketserver.ThreadingTCPServer(('127.0.0.1',TCP_port),hanla_nasc_iarratas_HTTP)
         try:자신.전문제어=socketserver.ThreadingUDPServer(('127.0.0.1',UDP_port),전문요청처리)
         except Exception:자신.nasc_rialú.server_close();raise

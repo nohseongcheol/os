@@ -38,5 +38,205 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Мурахасшиву",
+      "파일": "Сурат",
+      "도구": "Ярагъ",
+      "취소": "Дукьан_дан",
+      "값": "КӀулшиву",
+      "둘": "кӏива",
+      "색": "ранг",
+      "암호": "Махъ",
+      "언어": "маз",
+      "왼쪽": "кияхсса",
+      "이름": "цӏа",
+      "하나": "ца",
+      "까닭": "багьан",
+      "넷째": "мукьулчинмур",
+      "다섯째": "ххюлчинмур",
+      "단어": "махъ",
+      "셋째": "шамулчинмур",
+      "수": "нумир",
+      "시간": "замана",
+      "첫째": "цалчинмур",
+      "test_낱말": "test_махъ",
+      "test_언어": "test_маз",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "КӀулшиву",
+      "mw/redirect-value"
+    ],
+    "까닭": [
+      "багьан",
+      "plm/28592122/lbe-000"
+    ],
+    "넷째": [
+      "мукьулчинмур",
+      "number-tables/lak.htm"
+    ],
+    "다섯째": [
+      "ххюлчинмур",
+      "number-tables/lak.htm"
+    ],
+    "단어": [
+      "махъ",
+      "plm/27961480/lbe-000"
+    ],
+    "도구": [
+      "Ярагъ",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "кӏива",
+      "wikt/two"
+    ],
+    "색": [
+      "ранг",
+      "wd/Q1075"
+    ],
+    "셋째": [
+      "шамулчинмур",
+      "number-tables/lak.htm"
+    ],
+    "수": [
+      "нумир",
+      "plm/37301377/lbe-000"
+    ],
+    "시간": [
+      "замана",
+      "plm/28534963/lbe-000"
+    ],
+    "암호": [
+      "Махъ",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "маз",
+      "wd/Q34770"
+    ],
+    "왼쪽": [
+      "кияхсса",
+      "panlex/207/lbe-000/200"
+    ],
+    "이름": [
+      "цӏа",
+      "wikt/name"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "цалчинмур",
+      "number-tables/lak.htm"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ца",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "number-tables/lak.htm": {
+      "language": "Lak",
+      "sha256": "6f489d4a76a195669f5ace25adcb06349bdcedc83dd21b7e02256e14dd0711a1",
+      "url": "https://www.omniglot.com/language/numbers/lak.htm"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_махъ",
+      "subject_role": "단어",
+      "attestation": [
+        "махъ",
+        "plm/27961480/lbe-000"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_маз",
+      "subject_role": "언어",
+      "attestation": [
+        "маз",
+        "wd/Q34770"
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        }
+      }
+    }
   }
 }

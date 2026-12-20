@@ -6,10 +6,10 @@ final class 예외변환 {
     private 예외변환() {}
     public static увод_вывад_выключэнне увод_вывад(java.io.IOException ПАМЫЛКА) {
         if (ПАМЫЛКА instanceof увод_вывад_выключэнне) return (увод_вывад_выключэнне)ПАМЫЛКА;
-        if (ПАМЫЛКА instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("통신 대기시간을 넘었습니다.");
+        if (ПАМЫЛКА instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("Камунікацыі 대기시간을 넘었습니다.");
         if (ПАМЫЛКА instanceof java.net.UnknownHostException) return new 주소확인예외("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (ПАМЫЛКА instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 слупок_значэнне 수 없습니다.");
-        if (ПАМЫЛКА instanceof java.net.SocketException) return new 통신예외("통신 Злучыцца 작업 няўдача_значэнне: " + ПАМЫЛКА.getMessage());
+        if (ПАМЫЛКА instanceof java.net.SocketException) return new 통신예외("Камунікацыі Злучыцца 작업 няўдача_значэнне: " + ПАМЫЛКА.getMessage());
         return new увод_вывад_выключэнне("увод_вывад 작업 няўдача_значэнне: " + ПАМЫЛКА.getMessage());
     }
     public static RuntimeException выканаць_каманда(RuntimeException ПАМЫЛКА) {

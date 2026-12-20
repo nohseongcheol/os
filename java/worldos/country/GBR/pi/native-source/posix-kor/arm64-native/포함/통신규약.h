@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* 한국어 자료형은 매크로 별칭이 아닌 독립된 구조체다.
- * 주소(住所)는 도착할 곳, 갈래는 주소 체계, 전문(電文)은 경계 있는 통신 자료다. */
+ * 주소(住所)는 도착할 곳, 갈래는 주소 체계, 전문(電文)은 velā 있는 통신 자료다. */
 enum 통신상수 {
     인터넷주소갈래 = 2, 흐름통신 = 1, 전문통신 = 2,
     흐름전송규약 = 6, 전문전송규약 = 17,

@@ -127,7 +127,7 @@ class KAPCSOLAT_Asztal:
         이전단추=0
         try:
             kiszolgáló_ÉRTÉK.connect(str(ÚTVONAL))
-            # kiinduló_állapot 협상은 순서대로 끝낸다. 이후 Kimenet 가닥만 클라이언트에 쓴다.
+            # kiinduló_állapot 협상은 순서대로 끝낸다. Utána Kimenet 가닥만 클라이언트에 쓴다.
             kliens.sendall(AZONOS_ÉRTÉK(kiszolgáló_ÉRTÉK,12))
             verziószám=AZONOS_ÉRTÉK(kliens,12)
             if verziószám not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
@@ -153,10 +153,10 @@ class KAPCSOLAT_Asztal:
                             if Rejtett_ÉRTÉK:kliens.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             kliens.sendall(bytes([terület_ÉRTÉK])+머리)
                             for _ in range(bejegyzés_DARAB):
-                                téglalap=AZONOS_ÉRTÉK(kiszolgáló_ÉRTÉK,12);가로,szektor_pozíció,폭,높이,kódolás_ÉRTÉK=struct.unpack('>HHHHi',téglalap)
+                                téglalap=AZONOS_ÉRTÉK(kiszolgáló_ÉRTÉK,12);가로,szektor_pozíció,폭,magasság,kódolás_ÉRTÉK=struct.unpack('>HHHHi',téglalap)
                                 if kódolás_ÉRTÉK!=0:raise ValueError('unexpected framebuffer encoding: '+str(kódolás_ÉRTÉK))
                                 kliens.sendall(téglalap)
-                                남음=폭*높이*화소바이트
+                                남음=폭*magasság*화소바이트
                                 while 남음:
                                     adat=AZONOS_ÉRTÉK(kiszolgáló_ÉRTÉK,min(남음,65536));kliens.sendall(adat);남음-=len(adat)
                         elif terület_ÉRTÉK==1:
@@ -208,7 +208,7 @@ class KAPCSOLAT_Asztal:
                     if bejegyzés_DARAB>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(bejegyzés_DARAB)+'i',AZONOS_ÉRTÉK(kliens,bejegyzés_DARAB*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 alapértelmezett_érték Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 képernyő 중계는 alapértelmezett_érték Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     törzsszöveg=struct.pack('>BHi',0,1,0)
                 elif terület_ÉRTÉK in (3,150): törzsszöveg=AZONOS_ÉRTÉK(kliens,9)
                 elif terület_ÉRTÉK==248:

@@ -18,13 +18,13 @@ class 실행오류(RuntimeError):
     pass
 
 
-def అమలు_చేయి_షెల్_ఆదేశం(인수):
-    환경 = dict(os.environ, LC_ALL='C')
-    ప్రమాణం = subprocess.run([str(మూల్యం) for మూల్యం in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+def అమలు_చేయి_షెల్_ఆదేశం(వాదనలు):
+    పరిసరం = dict(os.environ, LC_ALL='C')
+    ప్రమాణం = subprocess.run([str(మూల్యం) for మూల్యం in వాదనలు], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                         env=పరిసరం, timeout=180)
     విషయం_మూల్యం = ప్రమాణం.stdout.decode('utf-8', 'replace')
     if ప్రమాణం.returncode:
-        raise 실행오류('ఆదేశము వైఫల్యం_మూల్యం: ' + ' '.join(str(మూల్యం) for మూల్యం in 인수) + '\n' + విషయం_మూల్యం[-10000:])
+        raise 실행오류('ఆదేశము వైఫల్యం_మూల్యం: ' + ' '.join(str(మూల్యం) for మూల్యం in వాదనలు) + '\n' + విషయం_మూల్యం[-10000:])
     return విషయం_మూల్యం
 
 

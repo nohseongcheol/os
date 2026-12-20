@@ -160,7 +160,7 @@ def 실행시험(종류):
         print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
         return 결과
     finally:
-        기계.닫기()
+        기계.fɛ̄d()
 
 
 def 주코드(자료):
@@ -252,7 +252,7 @@ def 적재시험():
             print('PASS: OpenJDK -> guest class loading, int arrays, UTF-8, malformed classes')
             return 기계.기록.decode('utf-8', 'replace')
         finally:
-            기계.닫기()
+            기계.fɛ̄d()
 
 
 if __name__ == '__main__':

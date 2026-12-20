@@ -13,9 +13,9 @@ import time
 from 사용자통신시험 import 가상기계, 위치
 
 
-def anaataa_ajutuu(기계, 이름, alu_ujatüü_ajutuu, 저장=True):
+def anaataa_ajutuu(기계, anülia, alu_ujatüü_ajutuu, 저장=True):
     시작 = len(기계.aa_innachikimaajatü_aparatsee)
-    기계.직렬.sendall(('edit ' + 이름 + '\n').encode())
+    기계.직렬.sendall(('edit ' + anülia + '\n').encode())
     기계.기다림('...> ', 시작)
     for liinia in alu_ujatüü_ajutuu.splitlines():
         assert len(liinia) <= 128
@@ -36,13 +36,13 @@ def anaajaalaa_ejepüsee():
     raise AssertionError('ram_files symbol missing')
 
 
-def 게스트파일(기계, 슬롯, 크기, wopu_a_ttaaleemüin):
+def 게스트파일(기계, 슬롯, Ajaꞌapüin, wopu_a_ttaaleemüin):
     # 시험 VM의 메모리에서 실제 생성한 파일을 읽어 독립 OpenJDK로 검증한다.
     ejepüsee = anaajaalaa_ejepüsee() + 슬롯 * 16384
-    기계.anajia_ajutuu.sendall(('pmemsave 0x{:x} {} "{}"\n'.format(ejepüsee, 크기, wopu_a_ttaaleemüin)).encode())
+    기계.anajia_ajutuu.sendall(('pmemsave 0x{:x} {} "{}"\n'.format(ejepüsee, Ajaꞌapüin, wopu_a_ttaaleemüin)).encode())
     끝 = time.monotonic() + 5
     while time.monotonic() < 끝:
-        if wopu_a_ttaaleemüin.exists() and wopu_a_ttaaleemüin.stat().st_size == 크기:
+        if wopu_a_ttaaleemüin.exists() and wopu_a_ttaaleemüin.stat().st_size == Ajaꞌapüin:
             return wopu_a_ttaaleemüin.read_bytes()
         time.sleep(0.03)
     raise AssertionError('guest file export failed')
@@ -101,10 +101,10 @@ def 실행시험(종류):
         출력 = 기계.aluwataaya('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
         결과['guest_output'] = 출력
         목록 = 기계.aluwataaya('ls', ['Calc.class'])
-        크기 = int(re.search(r'Calc\.class\s+(\d+) bytes', 목록).group(1))
+        Ajaꞌapüin = int(re.search(r'Calc\.class\s+(\d+) bytes', 목록).group(1))
         with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as anaajaalee_ajutuu:
             wopu_a_ttaaleemüin = Path(anaajaalee_ajutuu) / 'Calc.class'
-            atijaaya = 게스트파일(기계, 3, 크기, wopu_a_ttaaleemüin)
+            atijaaya = 게스트파일(기계, 3, Ajaꞌapüin, wopu_a_ttaaleemüin)
             실제 = subprocess.check_output(['java', '-Xverify:all', '-cp', anaajaalee_ajutuu, 'Calc', '6', 'guest'], universal_newlines=True)
             assert 실제.splitlines() == 기대, 실제
             결과['class_sha256'] = hashlib.sha256(atijaaya).hexdigest()
@@ -193,14 +193,14 @@ def 주코드(atijaaya):
     assert 짧() == 0
     for 수 in range(짧()):
         짧()
-        이름 = 짧()
+        anülia = 짧()
         짧()
         for 수 in range(짧()):
             anaajaalaakua_ipa_ajutuu = 짧()
-            크기 = 정()
-            if 문자들[이름] == b'main' and 문자들[anaajaalaakua_ipa_ajutuu] == b'Code':
+            Ajaꞌapüin = 정()
+            if 문자들[anülia] == b'main' and 문자들[anaajaalaakua_ipa_ajutuu] == b'Code':
                 return 위치값 + 8, struct.unpack_from('>I', atijaaya, 위치값 + 4)[0]
-            위치값 += 크기
+            위치값 += Ajaꞌapüin
     raise AssertionError('main Code missing')
 
 
@@ -229,14 +229,14 @@ def 적재시험():
         atijaaya[코드:코드 + 3] = b'\xa7\x00\x01'; atijaaya[코드 + akaliaa_ajutuu - 1] = 177; 변형['BadJump'] = atijaaya
         atijaaya = bytearray(원본); atijaaya[코드:코드 + akaliaa_ajutuu] = bytes(akaliaa_ajutuu)
         atijaaya[코드] = 87; atijaaya[코드 + akaliaa_ajutuu - 1] = 177; 변형['BadStack'] = atijaaya
-        # 이름 검사를 통과시켜 실제 실행 중의 스택 오류까지 검사한다.
+        # anülia 검사를 통과시켜 실제 실행 중의 스택 오류까지 검사한다.
         변형['BadStack'] = 변형['BadStack'].replace(b'Imported', b'BadStack')
         ekeroliaa_ajutuu = ['Imported.class=' + str(anaajaalee_ajutuu / 'Imported.class'), 'Imported.java=' + str(eejeejetülein)]
-        for 이름, atijaaya in 변형.items():
-            wopu_a_ttaaleemüin = anaajaalee_ajutuu / (이름 + '.class'); wopu_a_ttaaleemüin.write_bytes(atijaaya)
-            ekeroliaa_ajutuu.append(이름 + '.class=' + str(wopu_a_ttaaleemüin))
+        for anülia, atijaaya in 변형.items():
+            wopu_a_ttaaleemüin = anaajaalee_ajutuu / (anülia + '.class'); wopu_a_ttaaleemüin.write_bytes(atijaaya)
+            ekeroliaa_ajutuu.append(anülia + '.class=' + str(wopu_a_ttaaleemüin))
         akotchijuushi_ajutuu = anaajaalee_ajutuu / 'build/java-files.bin'
-        subprocess.run([sys.executable, str(위치 / '도구/자바파일묶기.py'), '-o', str(akotchijuushi_ajutuu)] + ekeroliaa_ajutuu, check=True)
+        subprocess.run([sys.executable, str(위치 / 'A_yataayaapala/자바파일묶기.py'), '-o', str(akotchijuushi_ajutuu)] + ekeroliaa_ajutuu, check=True)
         subprocess.run(['as', '--32', '-o', str(anaajaalee_ajutuu / 'user.o'), str(위치 / '부팅/ka_yataayakalü.s')], cwd=str(anaajaalee_ajutuu), check=True)
         keetnerü_ajutuu = anaajaalee_ajutuu / 'kernel.elf'
         subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/wopu_akumajiakuai_pa.ld'), '-o', str(keetnerü_ajutuu),
@@ -245,9 +245,9 @@ def 적재시험():
         try:
             기계.aluwataaya('java Imported guest', ['from OpenJDK: 12', '\r\nu\r\n', '한글', 'Exit: 0'])
             기계.aluwataaya('cat Imported.java', ['int[] values = new int[3]'])
-            for 이름, 문구 in [('BadMagic', 'not a class file'), ('BadVer', 'supported class versions'),
+            for anülia, 문구 in [('BadMagic', 'not a class file'), ('BadVer', 'supported class versions'),
                                  ('BadPool', 'constant pool limit'), ('BadJump', 'invalid branch target'), ('BadStack', 'operand stack underflow')]:
-                기계.aluwataaya('java ' + 이름, [문구, 'Exit: 1'])
+                기계.aluwataaya('java ' + anülia, [문구, 'Exit: 1'])
                 기계.aluwataaya('java Imported again', ['from OpenJDK: 12', 'Exit: 0'])
             print('PASS: OpenJDK -> guest class loading, int arrays, UTF-8, malformed classes')
             return 기계.aa_innachikimaajatü_aparatsee.decode('utf-8', 'replace')

@@ -56,13 +56,13 @@ public final class Memoria_sistema_de_ficheiros {
             : "임시 Ficheiro 8칸, 파일당 16384바이트; 다시 시작하면 사라짐\n");
     }
 
-    static void Orde(int[] 입력, int Executar_2, int duración_VALOR, int Acción) {
-        while (Executar_2 < duración_VALOR && 입력[Executar_2] == ' ') Executar_2++;
+    static void Orde(int[] Entrada, int Executar_2, int duración_VALOR, int Acción) {
+        while (Executar_2 < duración_VALOR && Entrada[Executar_2] == ' ') Executar_2++;
         int 끝 = duración_VALOR;
-        while (끝 > Executar_2 && 입력[끝 - 1] == ' ') 끝--;
+        while (끝 > Executar_2 && Entrada[끝 - 1] == ' ') 끝--;
         int 수 = 끝 - Executar_2;
         if (수 < 1 || 수 > 63) { SMS_Terminal.Escritura("올바르지 않은 Ficheiro Nome\n"); return; }
-        for (int 칸 = 0; 칸 < 64; 칸++) Nome[칸] = 칸 < 수 ? 입력[Executar_2 + 칸] : 0;
+        for (int 칸 = 0; 칸 < 64; 칸++) Nome[칸] = 칸 < 수 ? Entrada[Executar_2 + 칸] : 0;
         int ÍNDICE = Busca_introdución(Nome, 수);
         if (ÍNDICE == -22) { SMS_Terminal.Escritura("올바르지 않은 Ficheiro Nome\n"); return; }
         if (Acción == 0) {
@@ -76,16 +76,16 @@ public final class Memoria_sistema_de_ficheiros {
         } else { 이름들[ÍNDICE * 64] = 0; 크기들[ÍNDICE] = 0; SMS_Terminal.Escritura("파일을 지웠습니다\n"); }
     }
 
-    static boolean Tecnoloxía_da_información_TI_EXACTO(int[] 입력, int duración_VALOR, String 문구) {
+    static boolean Tecnoloxía_da_información_TI_EXACTO(int[] Entrada, int duración_VALOR, String 문구) {
         if (duración_VALOR != 문구.length()) return false;
-        for (int 칸 = 0; 칸 < duración_VALOR; 칸++) if (입력[칸] != 문구.charAt(칸)) return false;
+        for (int 칸 = 0; 칸 < duración_VALOR; 칸++) if (Entrada[칸] != 문구.charAt(칸)) return false;
         return true;
     }
 
-    static void Edición_liña(int[] 입력, int duración_VALOR, boolean 줄넘침) {
-        if (Tecnoloxía_da_información_TI_EXACTO(입력, duración_VALOR, ".cancel")) {
+    static void Edición_liña(int[] Entrada, int duración_VALOR, boolean 줄넘침) {
+        if (Tecnoloxía_da_información_TI_EXACTO(Entrada, duración_VALOR, ".cancel")) {
             편집중 = false; SMS_Terminal.Escritura("취소했습니다. 원래 파일은 그대로입니다\n");
-        } else if (Tecnoloxía_da_información_TI_EXACTO(입력, duración_VALOR, ".save")) {
+        } else if (Tecnoloxía_da_información_TI_EXACTO(Entrada, duración_VALOR, ".save")) {
             편집중 = false;
             if (넘침) { SMS_Terminal.Escritura("입력이 너무 깁니다. 원래 파일은 그대로입니다\n"); return; }
             int 수 = 0;
@@ -95,19 +95,19 @@ public final class Memoria_sistema_de_ficheiros {
             SMS_Terminal.수쓰기(RESULTANTE); SMS_Terminal.문자(10);
         } else if (줄넘침 || duración_VALOR + 1 > 최대크기 - 편집크기) 넘침 = true;
         else {
-            for (int 수 = 0; 수 < duración_VALOR; 수++) editar_VALOR[편집크기++] = 입력[수];
+            for (int 수 = 0; 수 < duración_VALOR; 수++) editar_VALOR[편집크기++] = Entrada[수];
             editar_VALOR[편집크기++] = 10;
         }
     }
 
-    static void 예제(String Ficheiro, String Contido_VALOR) {
+    static void exemplo(String Ficheiro, String Contido_VALOR) {
         for (int 수 = 0; 수 < 64; 수++) Nome[수] = 수 < Ficheiro.length() ? Ficheiro.charAt(수) : 0;
         for (int 수 = 0; 수 < Contido_VALOR.length(); 수++) editar_VALOR[수] = Contido_VALOR.charAt(수);
         Store_VALOR(Nome, Ficheiro.length(), editar_VALOR, Contido_VALOR.length());
     }
 
     static void 준비() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        exemplo("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int Grupo_VALOR = dispositivo_VALOR.자바파일묶음(), Tamaño = dispositivo_VALOR.자바파일묶음크기();
         if (Tamaño < 8 || 실행관리.수(Grupo_VALOR) != 0x464a4b4a) { SMS_Terminal.Escritura("올바르지 않은 Java Ficheiro Grupo_VALOR\n"); return; }
         int elemento_CONTAR = 실행관리.수(Grupo_VALOR + 4);

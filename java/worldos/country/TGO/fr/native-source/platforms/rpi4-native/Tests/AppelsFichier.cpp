@@ -30,3 +30,7 @@ extern "C" uintptr_t testProgrammesCpp(void) {
     if (ouvrirFichier("../valeurProhibé", lireValeurSeulement) != -1) return 19;
     return 0;
 }
+
+extern "C" {
+extern __typeof__(testProgrammesCpp) cpp_test __attribute__((alias("testProgrammesCpp")));
+}

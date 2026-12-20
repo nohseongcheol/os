@@ -13,11 +13,11 @@ int main(int 인수수,char **인수) {
     anwani.namba_ya_kituo=망차례짧은수(kituo_thamani);anwani.Anwani_tovuti.anwani_thamani=Mtandao_namba_kamili(0x0a000202);
     const char 전문[]="C UDP Swahili (macrolanguage)";
     if(자료전문보내기(종단,전문,sizeof(전문)-1,0,(struct 통신주소 *)&anwani,sizeof(anwani))!=sizeof(전문)-1)return 5;
-    char jibu[512];unsigned endesha=밀리초();int 받은수;
+    char jibu[512];unsigned endesha=millisekunde();int 받은수;
     do {
         받은수=자료전문받기(종단,jibu,sizeof(jibu),0,0,0);
         if(받은수<0&&오류번호!=다시시도오류)return 6;
-    } while(받은수<0&&(unsigned)(밀리초()-endesha)<700);
+    } while(받은수<0&&(unsigned)(millisekunde()-endesha)<700);
     funga_faili(종단);if(받은수!=sizeof(전문)-1)return 7;
     for(int 수=0;수<받은수;수++)if(전문[수]!=jibu[수])return 8;
     return 출력("C 네트워크 thibitisha: UDP Swahili (macrolanguage)\n");

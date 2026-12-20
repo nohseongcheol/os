@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** x86 명령과 물리 ADDRESS 접근만 담당하는 컴파일러의 제한된 native 경계. */
+/** x86 명령과 물리 ADDRESS 접근만 담당하는 컴파일러의 제한된 native riba. */
 public final class įrenginys_VALUE {
     public static native int Failas_atmintis();
     public static native int 자바파일묶음();
@@ -21,7 +21,7 @@ public final class įrenginys_VALUE {
     public static native void Parengti_naudotojas_programa();
     public static native void naudotojas_apmokėti_Turinys();
     public static native int vykdyti_naudotojas_programa(int įrašas_ADDRESS, int operandas_eilė_ADDRESS);
-    public static native int 밀리초();
+    public static native int milisekundė();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

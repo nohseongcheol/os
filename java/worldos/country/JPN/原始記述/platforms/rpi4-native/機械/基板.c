@@ -16,8 +16,18 @@ static volatile uint32_t 受信箱データ[64] __attribute__((aligned(16)));
 static unsigned 画面準備済み;
 static uint32_t ARM記憶キビバイト単位;
 
-void *memset(void *データ位置, int 文字コード, size_t 項目個数) { unsigned char *次回変位量 = データ位置; while (項目個数--) *次回変位量++ = 文字コード; return データ位置; }
-void *memcpy(void *宛先データ, const void *文字列データ, size_t 項目個数) { unsigned char *先頭位置値 = 宛先データ; const unsigned char *第二値 = 文字列データ; while (項目個数--) *先頭位置値++ = *第二値++; return 宛先データ; }
+void *メモリを指定値で埋める(void *書込先, int 埋める値, size_t バイト数) {
+    for (size_t バイト位置 = 0; バイト位置 < バイト数; ++バイト位置) {
+        ((unsigned char *)書込先)[バイト位置] = (unsigned char)埋める値;
+    }
+    return 書込先;
+}
+void *メモリのバイト列を複写する(void *書込先, const void *読取元, size_t バイト数) {
+    for (size_t バイト位置 = 0; バイト位置 < バイト数; ++バイト位置) {
+        ((unsigned char *)書込先)[バイト位置] = ((const unsigned char *)読取元)[バイト位置];
+    }
+    return 書込先;
+}
 
 static int 受信箱(void) {
     uint32_t 要求 = (uint32_t)(uintptr_t)受信箱データ | 8;
@@ -66,7 +76,7 @@ static unsigned UART前回;
     return 値 & 255;
 }
 機械語 基板文字取得(void) {
-    network_poll();
+    通信網調査();
     static unsigned 入力側パケット,使用済み容積; static unsigned char パケットデータ[6];
     if(端末未処理())return (uint32_t)-4096;
     if(ストリーム群){int32_t 文字コード=Java対話器入力();if(文字コード!=-3)return (uint32_t)文字コード;}
@@ -132,15 +142,15 @@ void 基板初期化処理(void) {
     記憶障壁();
     行出力UART("JKOROS AARCH64 BARE METAL\r\n");
     利用者システム初期化処理();
-    network_init();
+    通信網用意();
 }
-機械語 基板FTP(機械語 動作) { return (uint32_t)ftp_control((int)動作); }
+機械語 基板FTP(機械語 動作) { return (uint32_t)ファイル転送制御((int)動作); }
 機械語 基板通信網状態(機械語 入口値, 機械語 番号) { return 通信網状態読取(入口値, 番号); }
 機械語 基板通信網設定値(機械語 動作, 機械語 番地, 機械語 マスク値, 機械語 中継門値) { return (uint32_t)通信網構成(動作, 番地, マスク値, 中継門値); }
 機械語 基板送信応答(機械語 番地, 機械語 順序値) { return (uint32_t)応答試験開始処理(番地, 順序値); }
 機械語 基板読取応答(機械語 入口値) { return (uint32_t)応答試験読取(入口値); }
 機械語 基板電源停止側(void) {
-    ftp_control(0);
+    ファイル転送制御(0);
     for (unsigned 番号=0; 番号<32; 番号++) 通信網閉鎖(番号);
     for (unsigned 番号=0; 番号<4; 番号++) 基板利用者制御(32+番号);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -207,7 +217,7 @@ static int 現在作業;
 extern void 文脈切替(文脈 *, 文脈 *);
 extern void Java作業(int32_t);
 機械語 基板実行権譲渡(void) {
-    network_poll();
+    通信網調査();
     int 前回項目 = 現在作業, 次回項目 = (前回項目 + 1) % 3;
     while (次回項目 != 前回項目 && !判定稼働状態[次回項目]) 次回項目 = (次回項目 + 1) % 3;
     if (次回項目 != 前回項目) {
@@ -227,7 +237,7 @@ static void 作業起動手順(void) {
 }
 機械語 基板作業作成(機械語 識別子値) {
     if (識別子値 < 1 || 識別子値 > 2 || 判定稼働状態[識別子値]) return (uint32_t)-1;
-    memset(&文脈一覧[識別子値], 0, sizeof(文脈));
+    メモリを指定値で埋める(&文脈一覧[識別子値], 0, sizeof(文脈));
     *(uint64_t *)スタック群[識別子値 - 1] = 0x6b6f726f7373746bull;
     文脈一覧[識別子値].保存済み[11] = (uintptr_t)作業起動手順;
     文脈一覧[識別子値].保存済み[12] = (uintptr_t)(スタック群[識別子値 - 1] + sizeof(スタック群[0]));
@@ -248,3 +258,22 @@ extern unsigned char スタック上端[];
     return 0;
 }
 int *pk_errno_location(void) { static int エラー一覧[3]; return &エラー一覧[現在作業]; }
+
+extern __typeof__(中核致命停止) kernel_panic __attribute__((alias("中核致命停止")));
+extern __typeof__(基板FTP) board_ftp __attribute__((alias("基板FTP")));
+extern __typeof__(基板ストリーム群) board_streams __attribute__((alias("基板ストリーム群")));
+extern __typeof__(基板チャネル) board_channel __attribute__((alias("基板チャネル")));
+extern __typeof__(基板作業作成) board_task_create __attribute__((alias("基板作業作成")));
+extern __typeof__(基板作業状況) board_task_state __attribute__((alias("基板作業状況")));
+extern __typeof__(基板例外) board_exception __attribute__((alias("基板例外")));
+extern __typeof__(基板停止) board_stop __attribute__((alias("基板停止")));
+extern __typeof__(基板初期化処理) board_init __attribute__((alias("基板初期化処理")));
+extern __typeof__(基板実行権譲渡) board_yield __attribute__((alias("基板実行権譲渡")));
+extern __typeof__(基板描画領域) board_framebuffer __attribute__((alias("基板描画領域")));
+extern __typeof__(基板文字出力) board_putc __attribute__((alias("基板文字出力")));
+extern __typeof__(基板文字取得) board_getc __attribute__((alias("基板文字取得")));
+extern __typeof__(基板現行例外水準) board_el __attribute__((alias("基板現行例外水準")));
+extern __typeof__(基板生文字取得) board_raw_getc __attribute__((alias("基板生文字取得")));
+extern __typeof__(基板経過ミリ秒) board_millis __attribute__((alias("基板経過ミリ秒")));
+extern __typeof__(メモリを指定値で埋める) memset __attribute__((alias("メモリを指定値で埋める")));
+extern __typeof__(メモリのバイト列を複写する) memcpy __attribute__((alias("メモリのバイト列を複写する")));

@@ -2,6 +2,6 @@
 #define 자체예제규약머리
 #include <파일규약.h>
 #include <화면규약.h>
-static int 글길이(const char *texto) { int 길이=0;while(texto[길이])길이++;return 길이; }
-static int Exito(const char *texto) { int 길이=글길이(texto);return 파일자료쓰기(1,texto,길이)==길이?0:1; }
+static int 글길이(const char *texto) { int longitude=0;while(texto[longitude])longitude++;return longitude; }
+static int Exito(const char *texto) { int longitude=글길이(texto);return 파일자료쓰기(1,texto,longitude)==longitude?0:1; }
 #endif

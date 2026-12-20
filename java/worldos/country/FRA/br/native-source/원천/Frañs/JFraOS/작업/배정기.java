@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Queue;
 import Frañs.JFraOS.기억공간.쪽관리자;
-import Frañs.JFraOS.파일체계.파일서술자표;
+import Frañs.JFraOS.Reizhiad_restroù.파일서술자표;
 
 /** 과정 식별자와 라운드로빈 준비 대기열을 관리한다. */
 public final class 배정기 {
@@ -41,11 +41,11 @@ public final class 배정기 {
     public 과정 다음과정() {
         int 검사수 = 준비대기열.size();
         for (int 번호 = 0; 번호 < 검사수; 번호++) {
-            과정 다음 = 준비대기열.poll();
-            if (다음 != null && (다음.상태() == 과정상태.준비 || 다음.상태() == 과정상태.실행)) {
-                다음.상태설정(과정상태.실행);
-                준비대기열.offer(다음);
-                return 다음;
+            과정 War_lerc_h = 준비대기열.poll();
+            if (War_lerc_h != null && (War_lerc_h.Stad() == 과정상태.준비 || War_lerc_h.Stad() == 과정상태.실행)) {
+                War_lerc_h.상태설정(과정상태.실행);
+                준비대기열.offer(War_lerc_h);
+                return War_lerc_h;
             }
         }
         return null;
@@ -59,10 +59,10 @@ public final class 배정기 {
             if (자식식별자 > 0 && 후보.식별자() != 자식식별자) {
                 continue;
             }
-            if (후보.상태() == 과정상태.종료) {
-                int 결과 = (후보.종료값() & 0xff) << 8;
+            if (후보.Stad() == 과정상태.종료) {
+                int disoc_h = (후보.종료값() & 0xff) << 8;
                 과정들.remove(Integer.valueOf(후보.식별자()));
-                return 결과;
+                return disoc_h;
             }
             return 기다리지않음 ? 0 : -11;
         }

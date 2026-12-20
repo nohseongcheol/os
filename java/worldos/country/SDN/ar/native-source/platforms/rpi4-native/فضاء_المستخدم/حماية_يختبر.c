@@ -1,4 +1,4 @@
-#include "호출.h"
+#include "استدعاء.h"
 extern void _start(void);
 int بدء_مستخدم_تطبيق(int فئة_قيمة) {
     switch (فئة_قيمة) {

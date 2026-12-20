@@ -20,7 +20,7 @@ Raspberry Pi 4용 Linux·OpenJDK 실행판과 ulanyjy 환경 ýerini_üýtget_ba
 - 과정별 Faýl 서술자, open/read/seek/dup/close
 - ELF32 식별 및 bölüm_baha_366e0bfa 검사
 - 키보드·마우스 입력 waka 대기열
-- 직렬 단말과 네이티브 하드웨어 경계
+- 직렬 단말과 네이티브 apparat_üpjünçiligi 경계
 - 관리 ýadro_baha 전체 자동 시험
 
 세부 대응 범위와 아직 필요한 네이티브 연결은 [기능 대응표](문서/기능대응.md)에 기록한다.
@@ -31,7 +31,7 @@ Raspberry Pi 4용 Linux·OpenJDK 실행판과 ulanyjy 환경 ýerini_üýtget_ba
 
 ```sh
 cd /home/user/jkoros
-make                 # 네이티브 계산 예제 + Java ýadro_baha ELF
+make                 # 네이티브 계산 mysal + Java ýadro_baha ELF
 make iso             # os/build/kernel.iso
 make run             # QEMU 직렬 단말; help 입력 (종료는 Ctrl+A, X)
 make run-gui         # ISO를 QEMU 화면/PS2 키보드로 ýerine_ýetir_buýruk

@@ -20,7 +20,7 @@ def laksanakan_perintah():
     바꿀선언 = {UNIQUE_VALUE:nama_jadual[pemasukan_VALUE['Nama']] for UNIQUE_VALUE,pemasukan_VALUE in pengisytiharan_jadual.items()
                 if pemasukan_VALUE['Nama'] in nama_jadual and pemasukan_VALUE['Nama'] not in SD}
     hubungan_jadual = {pemasukan_VALUE['Nama']:nama_jadual[pemasukan_VALUE['Nama']] for pemasukan_VALUE in pengisytiharan_jadual.values()
-              if pemasukan_VALUE.get('Sambung')==4 and pemasukan_VALUE['종류'] in (8,9)
+              if pemasukan_VALUE.get('Sambung')==4 and pemasukan_VALUE['jenis'] in (8,9)
               and pemasukan_VALUE['Nama'] in nama_jadual and pemasukan_VALUE['Nama'] not in SD}
     # jana AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Sambung 이름만 유지한다.
     머리 = ['/* Melayu sumber_pepohon 이름과 기존 mesin Sambung kes_VALUE. 자동 jana: 명명/시언어이름.json */',
@@ -46,7 +46,7 @@ def laksanakan_perintah():
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')
     makro_VALUE = {pemasukan_VALUE['Nama']:nama_jadual[pemasukan_VALUE['Nama']] for pemasukan_VALUE in pengisytiharan_jadual.values()
-              if pemasukan_VALUE['종류']==501 and pemasukan_VALUE['Nama'] in nama_jadual and pemasukan_VALUE['Nama'] not in SD}
+              if pemasukan_VALUE['jenis']==501 and pemasukan_VALUE['Nama'] in nama_jadual and pemasukan_VALUE['Nama'] not in SD}
     for LALUAN in sorted({Path(pemasukan_VALUE['Fail']) for pemasukan_VALUE in pengisytiharan_jadual.values()}):
         baris_Senarai = LALUAN.read_text().splitlines(True); 이어짐 = False
         for INDEX,baris in enumerate(baris_Senarai):

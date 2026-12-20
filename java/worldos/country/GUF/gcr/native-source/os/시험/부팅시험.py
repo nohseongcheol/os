@@ -14,9 +14,9 @@ import time
 def 기다리기(검사, 설명, 제한=15):
     끝 = time.monotonic() + 제한
     while time.monotonic() < 끝:
-        결과 = 검사()
-        if 결과:
-            return 결과
+        rézilta = 검사()
+        if rézilta:
+            return rézilta
         time.sleep(0.05)
     raise AssertionError('시간 초과: ' + 설명)
 
@@ -67,7 +67,7 @@ def 시험(종류):
 
             기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
             assert b'JAVA SELFTEST PASS' in 기록
-            assert '자바 기계어 커널 시작'.encode() in 기록
+            assert 'Java 기계어 커널 시작'.encode() in 기록
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')
@@ -108,5 +108,5 @@ def 시험(종류):
 
 
 if __name__ == '__main__':
-    결과 = {종류: 시험(종류) for 종류 in ('elf', 'iso')}
-    (위치 / 'build/부팅시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    rézilta = {종류: 시험(종류) for 종류 in ('elf', 'iso')}
+    (위치 / 'build/부팅시험.json').write_text(json.dumps(rézilta, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

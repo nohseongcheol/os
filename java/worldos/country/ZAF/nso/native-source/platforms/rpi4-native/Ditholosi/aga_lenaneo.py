@@ -35,7 +35,7 @@ def Diriša():
     fonte_data = (기준 / 'vendor/terminal-font.bin').read_bytes()
     if len(fonte_data) != 65616 * 32 or hashlib.sha256(fonte_data).hexdigest() != fonte_tshedimošo['sha256']:
         raise SystemExit('터미널 fonte_boleng Bogolo/SHA256 불일치')
-    Iša_tafola = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.입력', 'java_task': 'khenele.작업', 'jfs_path_start': 'memori_Difaele.tsela_Thomišo',
+    Iša_tafola = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.Tlaleletšo', 'java_task': 'khenele.작업', 'jfs_path_start': 'memori_Difaele.tsela_Thomišo',
                'jfs_path_byte': 'memori_Difaele.tsela_paete', 'jfs_open': 'memori_Difaele.Bula',
                'jfs_read': 'memori_Difaele.Bala', 'jfs_write': 'memori_Difaele.Ngwala',
                'jfs_seek': 'memori_Difaele.옮기기', 'jfs_close': 'memori_Difaele.Tswalela',
@@ -58,7 +58,7 @@ def Diriša():
         if leswao_boleng.startswith('jstream_') or leswao_boleng.startswith('jnet_') and leswao_boleng not in ('jnet_put', 'jnet_get'):
             Iša_tafola[leswao_boleng.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = Iša_tafola.pop(leswao_boleng)
     예제들 = ['public final class sehlopha { public static void Lokišetša() {']
-    for Tsejana in sorted((기준 / '예제').iterdir()):
+    for Tsejana in sorted((기준 / 'Mohlala').iterdir()):
         if Tsejana.is_file():
             예제들.append('명령해석기.ya_go_se_fetoge_faele(%s, %s);' %
                 (json.dumps(Tsejana.name), json.dumps(Tsejana.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def Diriša():
         legoro_tsela = Path(작업경로)
         phethagatša_taelo(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', legoro_tsela, '-sourcepath', legoro_tsela, '-d', legoro_tsela] + sorted((기준 / 'mohlodi').glob('*.java')) + [aga_tsela / 'sehlopha.java', aga_tsela / '예제꾸러미.java'])
-        # Faele·šele·lefastere 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # Faele·šele·lefastere 세션·통신과 Java Sekirini 합성 배열을 모두 수용한다.
         akumente_arei = ['sh', 저장소 / 'compiler/미리번역.sh', '--entry', 'khenele.Diriša', '--heap-words', '1048576', '-o', aga_tsela / 'kernel-java.c']
         for leswao_boleng, mokgwa_go_tsenya_tshedimošo in sorted(Iša_tafola.items()):
             akumente_arei += ['--export', leswao_boleng + '=' + mokgwa_go_tsenya_tshedimošo]

@@ -4,7 +4,7 @@ heap_used	동적기억사용량
 new_array	maglaan_ARRAY
 checked	tseke_ARRAY_INDEX
 length	get_ARRAY_haba
-divide	나누기
+divide	divide
 remainder	나머지여부
 arithmetic_shift	부호유지옮기기
 count	item_COUNT

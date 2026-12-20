@@ -15,7 +15,7 @@ gako_diseinu = dict(zip('rRseEfaqQtTdwWczxvgkoiOjpuPhynbml',
 겹끝소리 = {('ㄱ','ㅅ'):'ㄳ',('ㄴ','ㅈ'):'ㄵ',('ㄴ','ㅎ'):'ㄶ',
           ('ㄹ','ㄱ'):'ㄺ',('ㄹ','ㅁ'):'ㄻ',('ㄹ','ㅂ'):'ㄼ',('ㄹ','ㅅ'):'ㄽ',
           ('ㄹ','ㅌ'):'ㄾ',('ㄹ','ㅍ'):'ㄿ',('ㄹ','ㅎ'):'ㅀ',('ㅂ','ㅅ'):'ㅄ'}
-끝소리가르기 = {balio: 한쌍 for 한쌍,balio in 겹끝소리.items()}
+끝소리가르기 = {balio: biko for biko,balio in 겹끝소리.items()}
 
 
 class 한글조합:
@@ -59,8 +59,8 @@ class 한글조합:
                 첫소리,가운뎃소리,끝소리 = karaktere_datuak,'',''
                 Historia = [('','','')]
         elif 끝소리:
-            왼쪽,ESKUIN = 끝소리가르기.get(끝소리, ('',끝소리))
-            자신.Egoera_KODE = 첫소리,가운뎃소리,왼쪽
+            ezker,ESKUIN = 끝소리가르기.get(끝소리, ('',끝소리))
+            자신.Egoera_KODE = 첫소리,가운뎃소리,ezker
             확정글 = 자신.Testua()
             첫소리,가운뎃소리,끝소리 = ESKUIN,karaktere_datuak,''
             Historia = [('','',''),(ESKUIN,'','')]

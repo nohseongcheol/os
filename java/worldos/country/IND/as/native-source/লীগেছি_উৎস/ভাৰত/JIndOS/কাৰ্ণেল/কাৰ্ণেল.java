@@ -3,7 +3,7 @@ package ভাৰত.JIndOS.কাৰ্ণেল;
 
 import ভাৰত.JIndOS.기억공간.মেম_ৰি_মেনেজাৰ;
 import ভাৰত.JIndOS.기억공간.পৃষ্ঠা_মেনেজাৰ;
-import ভাৰত.JIndOS.입력.입력관리자;
+import ভাৰত.JIndOS.ইনপুট.입력관리자;
 import ভাৰত.JIndOS.작업.প্ৰক্ৰিয়া_মান;
 import ভাৰত.JIndOS.작업.অনুসূচক;
 import ভাৰত.JIndOS.체계호출.체계호출;

@@ -6,7 +6,7 @@
 #include <stdint.h>
 extern const unsigned char *시언어출력(size_t *);
 extern const char *자바미리번역원문(const char *);
-typedef struct { unsigned char күрсәткеч_VALUE[16];uint16_t TYPE_категория,машина_TYPE;uint32_t 판번호;uint64_t кертү_балл,кушымта_Башлама_OFFSET,өлеш_Башлама_OFFSET;uint32_t 설정비트;uint16_t үлчәмен_үзгәртү,кушымта_Башлама_үлчәмен_үзгәртү,кушымта_Башлама_COUNT,өлеш_Башлама_үлчәмен_үзгәртү,өлеш_Башлама_COUNT,өлеш_исем_таблица; } Башлама_VALUE;
+typedef struct { unsigned char күрсәткеч_VALUE[16];uint16_t TYPE_категория,машина_TYPE;uint32_t Юрама;uint64_t кертү_балл,кушымта_Башлама_OFFSET,өлеш_Башлама_OFFSET;uint32_t 설정비트;uint16_t үлчәмен_үзгәртү,кушымта_Башлама_үлчәмен_үзгәртү,кушымта_Башлама_COUNT,өлеш_Башлама_үлчәмен_үзгәртү,өлеш_Башлама_COUNT,өлеш_исем_таблица; } Башлама_VALUE;
 typedef struct {uint32_t TYPE_категория,설정비트;uint64_t OFFSET_VALUE,адрес,물리주소,파일영역크기,기억영역크기,맞춤;} өлеш_VALUE_32e9301f;
 static unsigned char IMAGE[16384];
 static int нәшер_итү_кертү(const char *исем){

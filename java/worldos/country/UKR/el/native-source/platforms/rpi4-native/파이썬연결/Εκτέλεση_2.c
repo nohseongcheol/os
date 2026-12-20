@@ -92,3 +92,5 @@ int χρήστης_αρχή(int 미사용값) {
     }
     mp_deinit(); return Κατάσταση_τιμή;
 }
+
+extern __typeof__(χρήστης_αρχή) user_start __attribute__((alias("χρήστης_αρχή")));

@@ -11,14 +11,14 @@ import time
 Pozícia = Path(__file__).resolve().parents[1]
 
 
-def 기다리기(검사, 설명, 제한=15):
-    끝 = time.monotonic() + 제한
+def 기다리기(검사, Popis, Ohraničenie=15):
+    끝 = time.monotonic() + Ohraničenie
     while time.monotonic() < 끝:
         KR = 검사()
         if KR:
             return KR
         time.sleep(0.05)
-    raise AssertionError('čas_VALUE 초과: ' + 설명)
+    raise AssertionError('čas_VALUE 초과: ' + Popis)
 
 
 def 시험(종류):
@@ -67,7 +67,7 @@ def 시험(종류):
 
             기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
             assert b'JAVA SELFTEST PASS' in LOG_RECORD
-            assert '자바 기계어 jadro_VALUE Spustiť_2'.encode() in LOG_RECORD
+            assert 'Java 기계어 jadro_VALUE Spustiť_2'.encode() in LOG_RECORD
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')
@@ -81,7 +81,7 @@ def 시험(종류):
             명령시험('alloc\n', 'sekcia_VALUE INDEX: 3')
             명령시험('free 0\n', '반환됨')
             명령시험('test\n', 'JAVA SELFTEST PASS')
-            명령시험('unknown\n', '알 수 없는 명령입니다')
+            명령시험('unknown\n', '알 číslo 없는 명령입니다')
             명령시험('clear\n', 'jkoros> ')
 
             # GUI 자판과 동일한 PS/2 장치를 통해 명령을 주입한다.

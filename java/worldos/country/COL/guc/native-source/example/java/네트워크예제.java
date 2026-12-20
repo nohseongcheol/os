@@ -10,7 +10,7 @@ import 한국어.자체.입출력예외;
 
 public class 네트워크예제 {
     public static void 시작() throws 입출력예외 {
-        // epiajatü: python3 도구/예제되돌림.py --tcp-port 9000 --udp-port 9001
+        // epiajatü: python3 A_yataayaapala/예제되돌림.py --tcp-port 9000 --udp-port 9001
         epe_ipajia a_ataa = epe_ipajia.열기("10.0.2.2", 문자.akatajaa_waneepiasü(실행인수.글(0)));
         try {
             a_ataa.대기시간(700);

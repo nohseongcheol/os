@@ -3,8 +3,8 @@ QEMU ?= qemu-system-i386
 AS ?= as
 LD ?= ld
 SOURCES := $(sort $(wildcard broncode/*.java))
-COMPILER := ../compiler/미리번역.sh
-COMPILER_SOURCES := $(wildcard ../compiler/자바도구/*)
+COMPILER := ../compiler/voorafVertaald.sh
+COMPILER_SOURCES := $(wildcard ../compiler/JavaHulpmiddelen/*)
 IP_CONFIG_TOOL := ../platforms/rpi4-native/tools/ip_config.py
 NET_ARGS ?= -netdev user,id=net0,$(shell $(PYTHON) $(IP_CONFIG_TOOL) --root .. --qemu) -device rtl8139,netdev=net0
 JAVA_FILES ?=
@@ -29,8 +29,8 @@ build/java.o: $(SOURCES) $(COMPILER) $(COMPILER_SOURCES) ../compiler/CLR_steun.s
 build/boot.o: machineopstart/beginpunt_WAARDE.s | build
 	$(AS) --32 -o $@ $<
 
-build/java-files.bin: FORCE hulpmiddelen/자바파일묶기.py | build
-	$(PYTHON) hulpmiddelen/자바파일묶기.py -o $@ $(JAVA_FILES)
+build/java-files.bin: FORCE hulpmiddelen/bundelJavaBestanden.py | build
+	$(PYTHON) hulpmiddelen/bundelJavaBestanden.py -o $@ $(JAVA_FILES)
 
 build/user.o: machineopstart/gebruikersruimte.s build/java-files.bin | build
 	$(AS) --32 -o $@ $<
@@ -46,10 +46,10 @@ $(foreach app,$(APP_NAMES),$(eval $(call APP_RULE,$(app))))
 build/posix-ready: FORCE
 	$(MAKE) -C ../posix-kor
 	mkdir -p build/apps
-	cp -u ../posix-kor/build/파일규약시험.elf build/apps/posixcheck.elf
+	cp -u ../posix-kor/build/BestandsABITest.elf build/apps/posixcheck.elf
 	cp -u ../posix-kor/build/datagram_test.elf build/apps/posixudp.elf
 	cp -u ../posix-kor/build/STDIN_test.elf build/apps/posixinput.elf
-	cp -u ../posix-kor/build/파일보존시험.elf build/apps/posixstore.elf
+	cp -u ../posix-kor/build/TestVoorBestandsbehoud.elf build/apps/posixstore.elf
 
 $(POSIX_OBJECTS): build/posix-ready
 	@test -f $@
@@ -95,23 +95,23 @@ vbox-status:
 test: build/kernel.iso
 	$(MAKE) -C ../posix-kor test-tools
 	$(PYTHON) tests/pakket_test.py
-	$(PYTHON) tests/부팅시험.py
+	$(PYTHON) tests/testOpstarten.py
 	$(PYTHON) tests/test_gebruiker_net.py
-	$(PYTHON) tests/자바시험.py
-	$(PYTHON) tests/자바파일시험.py
+	$(PYTHON) tests/testJava.py
+	$(PYTHON) tests/JavaBestandstest.py
 	$(PYTHON) tests/taak_test.py
-	$(PYTHON) tests/보존시험.py
+	$(PYTHON) tests/Bewaartest.py
 
 .PHONY: test-posix
 test-posix: build/kernel.iso
 	$(MAKE) -C ../posix-kor test-tools
 	$(PYTHON) tests/taak_test.py
-	$(PYTHON) tests/보존시험.py
-	$(PYTHON) tests/자바파일시험.py
+	$(PYTHON) tests/Bewaartest.py
+	$(PYTHON) tests/JavaBestandstest.py
 
 test-java: build/kernel.iso
-	$(PYTHON) tests/자바시험.py
-	$(PYTHON) tests/자바파일시험.py
+	$(PYTHON) tests/testJava.py
+	$(PYTHON) tests/JavaBestandstest.py
 
 test-network: build/kernel.iso
 	$(PYTHON) tests/test_gebruiker_net.py

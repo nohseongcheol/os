@@ -31,7 +31,7 @@ def ověřit_cesta(Název, instalace_cesta=True):
     if '\\' in Název or any(ord(znak_HODNOTA) < 32 or ord(znak_HODNOTA) == 127 for znak_HODNOTA in Název):
         raise ValueError('잘못된 sada cesta_2 문자')
     if instalace_cesta and (len(('/lib/' + Název).encode()) > 63 or Název in ('čeština.py', 'sada.py')):
-        raise ValueError('sada cesta_2 제한 또는 výchozí_hodnota knihovna 충돌: ' + Název)
+        raise ValueError('sada cesta_2 Limit 또는 výchozí_hodnota knihovna 충돌: ' + Název)
     return Název
 
 
@@ -43,7 +43,7 @@ def dekomprimovat(Soubor_položka_název, data, Název, verze_HODNOTA):
         if cesta_2 in 파일들:
             raise ValueError('중복 sada cesta_2: ' + cesta_2)
         if len(Obsah_HODNOTA) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + cesta_2)
+            raise ValueError('파일당 16 KiB Limit 초과: ' + cesta_2)
         Obsah_HODNOTA.decode('utf-8')
         파일들[cesta_2] = Obsah_HODNOTA
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def dekomprimovat(Soubor_položka_název, data, Název, verze_HODNOTA):
         with zipfile.ZipFile(io.BytesIO(data)) as sada:
             항목들 = sada.infolist()
             if len(항목들) > 256 or sum(položka_HODNOTA.file_size for položka_HODNOTA in 항목들) > 1048576:
-                raise ValueError('Archiv_HODNOTA verze_Storage Velikost 제한 초과')
+                raise ValueError('Archiv_HODNOTA verze_Storage Velikost Limit 초과')
             případ_Seznam = [položka_HODNOTA for položka_HODNOTA in 항목들 if položka_HODNOTA.filename.endswith('.dist-info/WHEEL')]
             if len(případ_Seznam) != 1:
                 raise ValueError('wheel hodnota_smlouvy 명세가 필요합니다.')
@@ -83,7 +83,7 @@ def dekomprimovat(Soubor_položka_název, data, Název, verze_HODNOTA):
                 položka_POČET += 1
                 celkem_změnit_velikost += položka_HODNOTA.size
                 if položka_POČET > 256 or celkem_změnit_velikost > 1048576:
-                    raise ValueError('Archiv_HODNOTA verze_Storage Velikost 제한 초과')
+                    raise ValueError('Archiv_HODNOTA verze_Storage Velikost Limit 초과')
                 ověřit_cesta(položka_HODNOTA.name, False)
                 부분들 = položka_HODNOTA.name.split('/')
                 뿌리들.add(부분들[0])
@@ -121,7 +121,7 @@ def 웹읽기(Adresa, 한도):
             raise ValueError('예상하지 않은 distribuce_HODNOTA Adresa přesunout_HODNOTA')
         data = odezva.read(한도 + 1)
     if len(data) > 한도:
-        raise ValueError('distribuce_HODNOTA název_souboru Velikost 제한 초과')
+        raise ValueError('distribuce_HODNOTA název_souboru Velikost Limit 초과')
     return data
 
 
@@ -158,12 +158,12 @@ class sada_úložiště:
             Informace_o_systému = json.loads(웹읽기(Adresa, 4194304).decode())
             if Informace_o_systému['info'].get('requires_dist'):
                 raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다.')
-            후보 = [položka_HODNOTA for položka_HODNOTA in Informace_o_systému['urls'] if not položka_HODNOTA.get('yanked') and položka_HODNOTA['filename'].endswith('-none-any.whl')]
-            if not 후보 and Název.startswith('micropython-'):
-                후보 = [položka_HODNOTA for položka_HODNOTA in Informace_o_systému['urls'] if not položka_HODNOTA.get('yanked') and položka_HODNOTA['filename'].endswith('.tar.gz')]
-            if not 후보:
+            kandidát = [položka_HODNOTA for položka_HODNOTA in Informace_o_systému['urls'] if not položka_HODNOTA.get('yanked') and položka_HODNOTA['filename'].endswith('-none-any.whl')]
+            if not kandidát and Název.startswith('micropython-'):
+                kandidát = [položka_HODNOTA for položka_HODNOTA in Informace_o_systému['urls'] if not položka_HODNOTA.get('yanked') and položka_HODNOTA['filename'].endswith('.tar.gz')]
+            if not kandidát:
                 raise ValueError('지원되는 순수 Python distribuce_HODNOTA 파일이 없습니다.')
-            výběr_HODNOTA = 후보[0]
+            výběr_HODNOTA = kandidát[0]
             data = 웹읽기(výběr_HODNOTA['url'], 4194304)
             if hashlib.sha256(data).hexdigest() != výběr_HODNOTA['digests']['sha256']:
                 raise ValueError('PyPI distribuce_HODNOTA název_souboru SHA-256 불일치')

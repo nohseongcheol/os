@@ -7,8 +7,8 @@ public final class saugojimo_įrenginys_ryšys {
         for (int INDEX = 0; INDEX < 4; INDEX++) įrenginys_VALUE.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int Paleisti = įrenginys_VALUE.밀리초();
-        while (įrenginys_VALUE.밀리초() - Paleisti < 500) {
+        int Paleisti = įrenginys_VALUE.milisekundė();
+        while (įrenginys_VALUE.milisekundė() - Paleisti < 500) {
             int Būsena_VALUE = įrenginys_VALUE.입출력바이트읽기(0x1f7);
             if (Būsena_VALUE == 0 || Būsena_VALUE == 255) return -19;
             if ((Būsena_VALUE & 128) == 0) {

@@ -38,8 +38,8 @@ static void 진단(const char *വാക്ക്_ലിഖിതം,unsigned �
     char അക്കം_മൂല്യം[12];unsigned 수=0;do{അക്കം_മൂല്യം[수++]='0'+മൂല്യം%10;മൂല്യം/=10;}while(മൂല്യം);
     while(수)보드글자쓰기(അക്കം_മൂല്യം[--수]);보드글자쓰기(10);
 }
-static assh_status_t തയ്യാറാക്കുക_മെമ്മറി(void *ഡാറ്റാ,void **ഇമെയിൽ,size_t വലിപ്പം,enum assh_alloc_type_e 종류) {
-    (void)ഡാറ്റാ;(void)종류;
+static assh_status_t തയ്യാറാക്കുക_മെമ്മറി(void *ഡാറ്റാ,void **ഇമെയിൽ,size_t വലിപ്പം,enum assh_alloc_type_e ഗണം) {
+    (void)ഡാറ്റാ;(void)ഗണം;
     if(!വലിപ്പം){റിലീസ്_വിദൂര(*ഇമെയിൽ);*ഇമെയിൽ=0;return ASSH_OK;}
     void *새주소=원격재할당(*ഇമെയിൽ,വലിപ്പം);
     if(!새주소)return ASSH_ERR_MEM;*ഇമെയിൽ=새주소;return ASSH_OK;
@@ -48,8 +48,8 @@ static assh_status_t 난수준비(struct assh_context_s *ഡാറ്റാ,cons
     (void)ഡാറ്റാ;(void)സീഡ്_മൂല്യം;unsigned char 시험[32];int അളവ്=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
     return അളവ്?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *ഡാറ്റാ,uint8_t *അളവ്,size_t ദൈര്_ഘ്യം_മൂല്യം,uint_fast8_t 종류) {
-    (void)ഡാറ്റാ;(void)종류;if(ദൈര്_ഘ്യം_മൂല്യം>65536)return ASSH_ERR_CRYPTO;
+static assh_status_t 난수받기(struct assh_context_s *ഡാറ്റാ,uint8_t *അളവ്,size_t ദൈര്_ഘ്യം_മൂല്യം,uint_fast8_t ഗണം) {
+    (void)ഡാറ്റാ;(void)ഗണം;if(ദൈര്_ഘ്യം_മൂല്യം>65536)return ASSH_ERR_CRYPTO;
     return 원격난수(അളവ്,ദൈര്_ഘ്യം_മൂല്യം)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *ഡാറ്റാ){(void)ഡാറ്റാ;}
@@ -100,8 +100,8 @@ static int തയ്യാറാക്കുക_ഷെല്(void) {
     int അളവ്=망주소묶기(പോര്_ട്ട്_മൂല്യം,0,22);if(!അളവ്)അളവ്=연결기다리기(പോര്_ട്ട്_മൂല്യം);
     if(അളവ്<0){അടയ്ക്കുക_നെറ്റ്_വർക്ക്(പോര്_ട്ട്_മൂല്യം);return അളവ്;}ശ്രവിക്കൽ_അവസാനബിന്ദു=പോര്_ട്ട്_മൂല്യം;return 0;
 }
-uintptr_t ബോർഡ്_ഷാഡോയിംഗ്(uintptr_t 종류,uintptr_t നടപടി) {
-    if(종류==1)return(uint32_t)നിയന്ത്രണം_വിദൂര_പ്രദര്_ശനം(നടപടി);
+uintptr_t ബോർഡ്_ഷാഡോയിംഗ്(uintptr_t ഗണം,uintptr_t നടപടി) {
+    if(ഗണം==1)return(uint32_t)നിയന്ത്രണം_വിദൂര_പ്രദര്_ശനം(നടപടി);
     if(നടപടി==0){അടയ്ക്കുക_കണക്ഷൻ();if(ശ്രവിക്കൽ_അവസാനബിന്ദു>=0)അടയ്ക്കുക_നെറ്റ്_വർക്ക്(ശ്രവിക്കൽ_അവസാനബിന്ദു);ശ്രവിക്കൽ_അവസാനബിന്ദു=-1;return 0;}
     if(നടപടി==1){ബൂട്ട്_തെറ്റ്=തയ്യാറാക്കുക_ഷെല്();return(uint32_t)ബൂട്ട്_തെറ്റ്;}
     return(uint32_t)(ശ്രവിക്കൽ_അവസാനബിന്ദു>=0?1:ബൂട്ട്_തെറ്റ്);

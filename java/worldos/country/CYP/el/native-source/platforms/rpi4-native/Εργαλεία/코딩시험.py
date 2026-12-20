@@ -25,9 +25,9 @@ def Εκτέλεση_2():
             εκτελώ_εντολή('korean-'+뒷부분,εκτελέσιμο,[],'posix-kor 호출')
         εκτελέσιμο=μέτρηση_δεδομένα/'ροή_τιμή.elf'
         subprocess.check_call(['python3',str(κιτ_ανάπτυξης_λογισμικού/'compile.py'),str(κιτ_ανάπτυξης_λογισμικού/'examples/ροή_τιμή.c'),'-o',str(εκτελέσιμο)])
-        εκτελώ_εντολή('c-stream-queues',εκτελέσιμο,[],'C posix-kor 연결형 통신 PASS')
-        εκτελώ_εντολή('korean-python',έργο_ρίζα/'예제/한글코딩/인사.py',['--include',str(έργο_ρίζα/'예제/한글코딩/ελληνικά.py')],'안녕하세요 누리')
-        εκτελώ_εντολή('guest-korean-javac',έργο_ρίζα/'예제/한글코딩/인사.java',[],'안녕하세요 · σύνολο_τιμή=42')
+        εκτελώ_εντολή('c-stream-queues',εκτελέσιμο,[],'C posix-kor 연결형 συνεννόηση PASS')
+        εκτελώ_εντολή('korean-python',έργο_ρίζα/'παράδειγμα/한글코딩/인사.py',['--include',str(έργο_ρίζα/'παράδειγμα/한글코딩/ελληνικά.py')],'안녕하세요 누리')
+        εκτελώ_εντολή('guest-korean-javac',έργο_ρίζα/'παράδειγμα/한글코딩/인사.java',[],'안녕하세요 · σύνολο_τιμή=42')
         επικύρωση_έκθεση['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(μέτρηση_δεδομένα/'report.json').write_text(json.dumps(επικύρωση_έκθεση,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':Εκτέλεση_2()

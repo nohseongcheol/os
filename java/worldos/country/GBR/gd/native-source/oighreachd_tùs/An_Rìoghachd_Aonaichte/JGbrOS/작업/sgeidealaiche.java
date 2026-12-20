@@ -52,16 +52,16 @@ public final class sgeidealaiche {
     }
 
     public int 자식기다리기(Pròiseas_VALUE 부모, int duine_cloinne_aithnichear, boolean 기다리지않음) {
-        for (Pròiseas_VALUE 후보 : pròiseasan_mar_liostaichean.values()) {
-            if (후보.부모식별자() != 부모.aithnichear_VALUE()) {
+        for (Pròiseas_VALUE tagraiche : pròiseasan_mar_liostaichean.values()) {
+            if (tagraiche.부모식별자() != 부모.aithnichear_VALUE()) {
                 continue;
             }
-            if (duine_cloinne_aithnichear > 0 && 후보.aithnichear_VALUE() != duine_cloinne_aithnichear) {
+            if (duine_cloinne_aithnichear > 0 && tagraiche.aithnichear_VALUE() != duine_cloinne_aithnichear) {
                 continue;
             }
-            if (후보.cor_VALUE() == Pròiseas_cor.fàg_ap) {
-                int tomhas = (후보.fàg_CODE() & 0xff) << 8;
-                pròiseasan_mar_liostaichean.remove(Integer.valueOf(후보.aithnichear_VALUE()));
+            if (tagraiche.cor_VALUE() == Pròiseas_cor.fàg_ap) {
+                int tomhas = (tagraiche.fàg_CODE() & 0xff) << 8;
+                pròiseasan_mar_liostaichean.remove(Integer.valueOf(tagraiche.aithnichear_VALUE()));
                 return tomhas;
             }
             return 기다리지않음 ? 0 : -11;

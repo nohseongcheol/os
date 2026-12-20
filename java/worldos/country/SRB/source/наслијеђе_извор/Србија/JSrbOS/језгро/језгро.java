@@ -3,7 +3,7 @@ package Србија.JSrbOS.језгро;
 
 import Србија.JSrbOS.기억공간.Меморија_менаџер;
 import Србија.JSrbOS.기억공간.страница_менаџер;
-import Србија.JSrbOS.입력.입력관리자;
+import Србија.JSrbOS.Унос.입력관리자;
 import Србија.JSrbOS.작업.Процес_вриједност;
 import Србија.JSrbOS.작업.Планер;
 import Србија.JSrbOS.체계호출.체계호출;

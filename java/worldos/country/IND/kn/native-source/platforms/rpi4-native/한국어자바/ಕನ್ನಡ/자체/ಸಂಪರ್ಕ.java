@@ -21,15 +21,15 @@ public final class ಸಂಪರ್ಕ {
         } catch (java.io.IOException ದೋಷ) { throw 예외변환.ಇನ್_ಪುಟ್_ಔಟ್_ಪುಟ್(ದೋಷ); }
         catch (RuntimeException ದೋಷ) { throw 예외변환.ಪೂರೈಸು_ಆದೇಶ(ದೋಷ); }
     }
-    public void 대기시간(int 밀리초) throws ಇನ್_ಪುಟ್_ಔಟ್_ಪುಟ್_ವಿನಾಯಿತಿ {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void 대기시간(int ಮಿಲಿಸೆಕೆಂಡ್) throws ಇನ್_ಪುಟ್_ಔಟ್_ಪುಟ್_ವಿನಾಯಿತಿ {
+        try { 표준연결.setSoTimeout(ಮಿಲಿಸೆಕೆಂಡ್);
         } catch (java.io.IOException ದೋಷ) { throw 예외변환.ಇನ್_ಪುಟ್_ಔಟ್_ಪುಟ್(ದೋಷ); }
         catch (RuntimeException ದೋಷ) { throw 예외변환.ಪೂರೈಸು_ಆದೇಶ(ದೋಷ); }
     }
     public int ಪೋರ್ಟ್_ಸಂಖ್ಯೆ() { return 표준연결.getPort(); }
     public int ಸ್ಥಳೀಯ_ಪೋರ್ಟ್_ಸಂಖ್ಯೆ() { return 표준연결.getLocalPort(); }
     public boolean 닫힘() { return 표준연결.isClosed(); }
-    public boolean 연결됨() { return 표준연결.isConnected(); }
+    public boolean ಸಂಪರ್ಕಿತಗೊಂಡಿದೆ() { return 표준연결.isConnected(); }
     public void ಮುಚ್ಚು() throws ಇನ್_ಪುಟ್_ಔಟ್_ಪುಟ್_ವಿನಾಯಿತಿ {
         try { 표준연결.close();
         } catch (java.io.IOException ದೋಷ) { throw 예외변환.ಇನ್_ಪುಟ್_ಔಟ್_ಪುಟ್(ದೋಷ); }

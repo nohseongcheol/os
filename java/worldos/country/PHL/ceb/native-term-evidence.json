@@ -38,5 +38,454 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Mga_setting",
+      "오류": "Sayop",
+      "파일": "Payl",
+      "도구": "Galamiton",
+      "취소": "I_way_bili",
+      "가운데": "tunga",
+      "까닭": "kawsa",
+      "너비": "gilapdon",
+      "덧셈": "pagdugang",
+      "둘": "duha",
+      "둘째": "ikaduha",
+      "밀리초": "ka_millisecond",
+      "바이트": "ka_byte",
+      "비트": "ka_bit",
+      "색": "kolor",
+      "암호": "Pasword",
+      "언어": "pinulongan",
+      "오른쪽": "tuo",
+      "왼쪽": "wala",
+      "이름": "ngalan",
+      "이유": "rason",
+      "차이": "iban",
+      "첫째": "una",
+      "초": "ka_segundo",
+      "크기": "gidak_on",
+      "하나": "usa",
+      "합": "tingob",
+      "화소": "ka_pixel",
+      "기계": "makina",
+      "높이": "gitas_on",
+      "다섯째": "kinto",
+      "단계": "entablado",
+      "단어": "pulong",
+      "성공": "kadaogan",
+      "셋째": "ikatulo",
+      "예제": "model",
+      "정보": "balita",
+      "정의": "depinisyon",
+      "환경": "kalikopan",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_pulong",
+      "test_언어": "test_pinulongan"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "tunga",
+      "wikt/middle",
+      {
+        "entry_language_code": "ceb",
+        "form": "*təŋaq",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ],
+    "기계": [
+      "makina",
+      "wikt-native/Cebuano",
+      {
+        "entry_language": "Cebuano",
+        "form": "máquina",
+        "language": "es",
+        "relation": "borrowed"
+      }
+    ],
+    "까닭": [
+      "kawsa",
+      "wikt/cause"
+    ],
+    "너비": [
+      "gilapdon",
+      "wikt/width"
+    ],
+    "높이": [
+      "gitas-on",
+      "wikt-native/Cebuano"
+    ],
+    "다섯째": [
+      "kinto",
+      "wikt-native/Cebuano",
+      {
+        "entry_language": "Cebuano",
+        "form": "quinto",
+        "language": "es",
+        "relation": "borrowed"
+      }
+    ],
+    "단계": [
+      "entablado",
+      "wikt-native/Cebuano",
+      {
+        "entry_language": "Cebuano",
+        "form": "entablado",
+        "language": "es",
+        "relation": "borrowed"
+      }
+    ],
+    "단어": [
+      "pulong",
+      "wikt-native/Cebuano"
+    ],
+    "덧셈": [
+      "pagdugang",
+      "wikt/addition"
+    ],
+    "도구": [
+      "Galamiton",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "duha",
+      "wikt/two",
+      {
+        "entry_language": "Cebuano",
+        "form": "*duha",
+        "language": "phi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "ikaduha",
+      "wikt/second"
+    ],
+    "밀리초": [
+      "ka millisecond",
+      "cldr/duration-millisecond"
+    ],
+    "바이트": [
+      "ka byte",
+      "cldr/digital-byte"
+    ],
+    "비트": [
+      "ka bit",
+      "cldr/digital-bit"
+    ],
+    "색": [
+      "kolor",
+      "wd/Q1075",
+      {
+        "entry_language": "Cebuano",
+        "form": "color",
+        "language": "es",
+        "relation": "borrowed"
+      }
+    ],
+    "성공": [
+      "kadaogan",
+      "wikt-native/Cebuano"
+    ],
+    "셋째": [
+      "ikatulo",
+      "plm/28612062/ceb-000"
+    ],
+    "암호": [
+      "Pasword",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "pinulongan",
+      "wd/Q34770"
+    ],
+    "예제": [
+      "model",
+      "wikt-native/Cebuano",
+      {
+        "entry_language": "Cebuano",
+        "form": "model",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "오른쪽": [
+      "tuo",
+      "wikt/right",
+      {
+        "entry_language_code": "ceb",
+        "form": "*tuqu",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "wala",
+      "wikt/left"
+    ],
+    "이름": [
+      "ngalan",
+      "wikt/name",
+      {
+        "entry_language": "Cebuano",
+        "form": "*ŋajan",
+        "language": "phi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "이유": [
+      "rason",
+      "wikt/reason",
+      {
+        "entry_language_code": "ceb",
+        "form": "razón",
+        "language": "es",
+        "relation": "borrowed"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정보": [
+      "balita",
+      "wikt-native/Cebuano",
+      {
+        "entry_language": "Cebuano",
+        "form": "berita",
+        "language": "ms",
+        "relation": "borrowed"
+      }
+    ],
+    "정의": [
+      "depinisyon",
+      "wikt-native/Cebuano",
+      {
+        "entry_language": "Cebuano",
+        "form": "definición",
+        "language": "es",
+        "relation": "borrowed"
+      }
+    ],
+    "차이": [
+      "iban",
+      "wikt/difference",
+      {
+        "entry_language_code": "ceb",
+        "form": "*ibah",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ],
+    "첫째": [
+      "una",
+      "wikt/first",
+      {
+        "entry_language_code": "ceb",
+        "form": "*unah",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "ka segundo",
+      "cldr/duration-second"
+    ],
+    "크기": [
+      "gidak-on",
+      "wikt/size"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "usa",
+      "wikt/one"
+    ],
+    "합": [
+      "tingob",
+      "wikt/sum"
+    ],
+    "화소": [
+      "ka pixel",
+      "cldr/graphics-pixel"
+    ],
+    "환경": [
+      "kalikopan",
+      "wikt-native/Cebuano"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Cebuano/makina": {
+      "url": "https://en.wiktionary.org/wiki/makina#Cebuano",
+      "language": "ceb"
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "wikt/width": {
+      "url": "https://en.wiktionary.org/wiki/width#English"
+    },
+    "wikt-native/Cebuano/gitas-on": {
+      "url": "https://en.wiktionary.org/wiki/gitas-on#Cebuano",
+      "language": "ceb"
+    },
+    "wikt-native/Cebuano/kinto": {
+      "url": "https://en.wiktionary.org/wiki/kinto#Cebuano",
+      "language": "ceb"
+    },
+    "wikt-native/Cebuano/entablado": {
+      "url": "https://en.wiktionary.org/wiki/entablado#Cebuano",
+      "language": "ceb"
+    },
+    "wikt-native/Cebuano/pulong": {
+      "url": "https://en.wiktionary.org/wiki/pulong#Cebuano",
+      "language": "ceb"
+    },
+    "wikt/addition": {
+      "url": "https://en.wiktionary.org/wiki/addition#English"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt-native/Cebuano/kadaogan": {
+      "url": "https://en.wiktionary.org/wiki/kadaogan#Cebuano",
+      "language": "ceb"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "wikt-native/Cebuano/model": {
+      "url": "https://en.wiktionary.org/wiki/model#Cebuano",
+      "language": "ceb"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "wikt/reason": {
+      "url": "https://en.wiktionary.org/wiki/reason#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Cebuano/balita": {
+      "url": "https://en.wiktionary.org/wiki/balita#Cebuano",
+      "language": "ceb"
+    },
+    "wikt-native/Cebuano/depinisyon": {
+      "url": "https://en.wiktionary.org/wiki/depinisyon#Cebuano",
+      "language": "ceb"
+    },
+    "wikt/difference": {
+      "url": "https://en.wiktionary.org/wiki/difference#English"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wikt/size": {
+      "url": "https://en.wiktionary.org/wiki/size#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/sum": {
+      "url": "https://en.wiktionary.org/wiki/sum#English"
+    },
+    "wikt-native/Cebuano/kalikopan": {
+      "url": "https://en.wiktionary.org/wiki/kalikopan#Cebuano",
+      "language": "ceb"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_pulong",
+      "subject_role": "단어",
+      "attestation": [
+        "pulong",
+        "wikt-native/Cebuano"
+      ],
+      "sources": {
+        "wikt-native/Cebuano/pulong": {
+          "url": "https://en.wiktionary.org/wiki/pulong#Cebuano",
+          "language": "ceb"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_pinulongan",
+      "subject_role": "언어",
+      "attestation": [
+        "pinulongan",
+        "wd/Q34770"
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        }
+      }
+    }
   }
 }

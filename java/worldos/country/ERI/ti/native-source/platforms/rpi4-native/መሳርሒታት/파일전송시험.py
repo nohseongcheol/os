@@ -84,7 +84,7 @@ def ኣኺድ():
             ጽሑፍ = ሽፋን('./인사.jar 세상')
             assert 'JAR ተግብር_ትእዛዝ: 세상' in ጽሑፍ and 'exit 0' in ጽሑፍ, ጽሑፍ
             ምርግጋፅ_ጸብጻብ['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct ሓበሬታ { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct ሓበሬታ ዋጋ = {합(10), 1.25}; if (ዋጋ.수 != 55 || ዋጋ.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = ክፈት_ፋይል("cc.txt", ኣንብብ_ጽሓፍ | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; ጸሓፍ_ፋይል_ሓበሬታ(문서, 인사, sizeof(인사)-1); ዕጸው_ፋይል(문서); ጸሓፍ_ፋይል_ሓበሬታ(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct ሓበሬታ { int ቁጽሪ; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct ሓበሬታ ዋጋ = {합(10), 1.25}; if (ዋጋ.ቁጽሪ != 55 || ዋጋ.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = ክፈት_ፋይል("cc.txt", ኣንብብ_ጽሓፍ | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; ጸሓፍ_ፋይል_ሓበሬታ(문서, 인사, sizeof(인사)-1); ዕጸው_ፋይል(문서); ጸሓፍ_ፋይል_ሓበሬታ(1, 인사, sizeof(인사)-1); return 0; }\n'
             ፋይል_ምስጋር_ርክብ.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             ጽሑፍ = ሽፋን('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in ጽሑፍ and 'exit 0' in ጽሑፍ, ጽሑፍ
             ጽሑፍ = ሽፋን('run 한글.elf'); assert 'CC NATIVE PASS' in ጽሑፍ and 'exit 0' in ጽሑፍ, ጽሑፍ
@@ -104,7 +104,7 @@ def ኣኺድ():
             assert 'LINUX ELF FILE IO' in ሽፋን('cat linux.txt')
             ፋይል_ምስጋር_ርክብ.delete('리눅스인사');ፋይል_ምስጋር_ርክብ.delete('linux.txt')
             ፋይል_ምስጋር_ርክብ.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in ሽፋን('./거짓.elf');ፋይል_ምስጋር_ርክብ.delete('거짓.elf')
+            assert '실행할 ቁጽሪ 없습니다:' in ሽፋን('./거짓.elf');ፋይል_ምስጋር_ርክብ.delete('거짓.elf')
             ምርግጋፅ_ጸብጻብ['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as 되돌림서버항목:
                 통신원문 = 결과자료/'바깥통신.java'
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             ጽሑፍ=수신하기();assert 'INBOUND TCP UDP PASS' in ጽሑፍ and 'exit 0' in ጽሑፍ,ጽሑፍ
             ምርግጋፅ_ጸብጻብ['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             ፋይል_ምስጋር_ርክብ.delete('서버시험.class')
-            명령열 = 'public class 빛 { public static void main(String[] 인수) throws Exception { int 합 = 0; int 수 = 1; while (수 <= 10) { 합 = 합 + 수; 수 = 수 + 1; } ትግርኛ.자체.출력.수쓰기(합); ትግርኛ.자체.ፋይል.ጸሓፍ("aot.txt", "한글 AOT ፋይል 😀"); ትግርኛ.자체.출력.ጸሓፍ_መስመር(ትግርኛ.자체.ፋይል.읽기("aot.txt")); } }'
+            명령열 = 'public class 빛 { public static void main(String[] 인수) throws Exception { int 합 = 0; int ቁጽሪ = 1; while (ቁጽሪ <= 10) { 합 = 합 + ቁጽሪ; ቁጽሪ = ቁጽሪ + 1; } ትግርኛ.자체.출력.수쓰기(합); ትግርኛ.자체.ፋይል.ጸሓፍ("aot.txt", "한글 AOT ፋይል 😀"); ትግርኛ.자체.출력.ጸሓፍ_መስመር(ትግርኛ.자체.ፋይል.읽기("aot.txt")); } }'
             ፋይል_ምስጋር_ርክብ.storbinary('STOR 빛.java', io.BytesIO(명령열.encode()))
             ጽሑፍ = ሽፋን('javac 빛.java'); assert 'exit 0' in ጽሑፍ and 'Compiled:' in ጽሑፍ, ጽሑፍ
             ጽሑፍ = ሽፋን('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in ጽሑፍ and 'exit 0' in ጽሑፍ, ጽሑፍ

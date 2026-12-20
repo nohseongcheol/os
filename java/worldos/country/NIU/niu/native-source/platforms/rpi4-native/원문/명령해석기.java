@@ -121,7 +121,7 @@ public final class 명령해석기 {
         for (int 반복자리 = 0; 반복자리 < 크기; 반복자리++) 기억파일.쓰기(파일, 편집내용[반복자리]);
         기억파일.닫기(파일); 단말.쓰기("LOADED "); 단말.수(크기); 단말.쓰기("바이트(주기억 파일)\n");
     }
-    static int 도구(int 번호) {
+    static int Gahua(int 번호) {
         return 도구시작(번호, 1);
     }
     static int 도구시작(int 번호, int 시작) {
@@ -165,10 +165,10 @@ public final class 명령해석기 {
         return 보드.사용자실행(번호);
     }
     static void 글바이트(int 파일, int 값) { 기억파일.쓰기(파일, 값); }
-    static void 정적파일(String 이름, String 내용) {
+    static void 정적파일(String higoa, String 내용) {
         // 꾸러미 파일명은 ASCII. 파일 내용은 UTF-8로 저장한다.
-        기억파일.경로시작(이름.length());
-        for (int 반복자리 = 0; 반복자리 < 이름.length(); 반복자리++) 기억파일.경로바이트(반복자리, 이름.charAt(반복자리));
+        기억파일.경로시작(higoa.length());
+        for (int 반복자리 = 0; 반복자리 < higoa.length(); 반복자리++) 기억파일.경로바이트(반복자리, higoa.charAt(반복자리));
         int 파일 = 기억파일.열기(193); if (파일 < 0) return;
         for (int 반복자리 = 0; 반복자리 < 내용.length(); 반복자리++) {
             int 문자값 = 내용.charAt(반복자리);
@@ -190,25 +190,25 @@ public final class 명령해석기 {
         단말.쓰기("  Ctrl+Shift+U: Unicode hex → Enter | Right Alt: AltGr\n");
         단말.쓰기("  help input | vi: i ... Esc :wq | Ctrl+Shift+T: + terminal\n");
     }
-    static int 예제경로(String 이름) {
+    static int 예제경로(String higoa) {
         int 바이트수 = 0;
-        for (int 반복자리 = 0; 반복자리 < 이름.length(); 반복자리++) { int 문자값 = 이름.charAt(반복자리); if (문자값 >= 0xd800 && 문자값 <= 0xdfff) return -22; 바이트수 += 문자값 < 128 ? 1 : 문자값 < 2048 ? 2 : 3; }
+        for (int 반복자리 = 0; 반복자리 < higoa.length(); 반복자리++) { int 문자값 = higoa.charAt(반복자리); if (문자값 >= 0xd800 && 문자값 <= 0xdfff) return -22; 바이트수 += 문자값 < 128 ? 1 : 문자값 < 2048 ? 2 : 3; }
         int 처리값 = 기억파일.경로시작(바이트수); if (처리값 < 0) return 처리값;
         int 자리 = 0;
-        for (int 반복자리 = 0; 반복자리 < 이름.length(); 반복자리++) {
-            int 문자값 = 이름.charAt(반복자리);
+        for (int 반복자리 = 0; 반복자리 < higoa.length(); 반복자리++) {
+            int 문자값 = higoa.charAt(반복자리);
             if (문자값 < 128) 기억파일.경로바이트(자리++, 문자값);
             else if (문자값 < 2048) { 기억파일.경로바이트(자리++, 0xc0 | (문자값 >> 6)); 기억파일.경로바이트(자리++, 0x80 | (문자값 & 63)); }
             else { 기억파일.경로바이트(자리++, 0xe0 | (문자값 >> 12)); 기억파일.경로바이트(자리++, 0x80 | ((문자값 >> 6) & 63)); 기억파일.경로바이트(자리++, 0x80 | (문자값 & 63)); }
         }
         return 0;
     }
-    static int 예제폴더(String 이름) {
-        int 처리값 = 예제경로(이름); if (처리값 < 0) return 처리값;
+    static int 예제폴더(String higoa) {
+        int 처리값 = 예제경로(higoa); if (처리값 < 0) return 처리값;
         처리값 = 기억파일.폴더만들기(); return 처리값 == -17 ? 0 : 처리값;
     }
-    static int 예제파일(String 이름, String 자료) {
-        int 처리값 = 예제경로(이름); if (처리값 < 0) return 처리값;
+    static int 예제파일(String higoa, String 자료) {
+        int 처리값 = 예제경로(higoa); if (처리값 < 0) return 처리값;
         int 파일 = 기억파일.열기(193); if (파일 == -17) return 0; if (파일 < 0) return 파일;
         for (int 반복자리 = 0; 반복자리 < 자료.length(); 반복자리 += 2) {
             처리값 = 기억파일.쓰기(파일, 십육(자료.charAt(반복자리)) * 16 + 십육(자료.charAt(반복자리 + 1)));
@@ -218,8 +218,8 @@ public final class 명령해석기 {
     }
     static void 도움말() {
         체계도구.도움말();
-        단말.쓰기("sshd / 보안셸 start|stop|status: SSH :22 (user, 장치별 암호)\n");
-        단말.쓰기("vncd / 원격화면 start|stop|status: VNC :5900 (장치별 암호)\n");
+        단말.쓰기("sshd / 보안셸 start|stop|status: SSH :22 (user, 장치별 Kupu_fufu)\n");
+        단말.쓰기("vncd / 원격화면 start|stop|status: VNC :5900 (장치별 Kupu_fufu)\n");
         단말.쓰기("SSH는 기존 콘솔 공유. RDP 서버는 아직 지원하지 않습니다.\n");
         단말.쓰기("help info pwd cd ls mkdir rmdir touch cp mv rm cat edit vi echo clear\n");
         단말.쓰기("wc grep head tail tee env export unset history sh source true false exit\n");
@@ -304,12 +304,12 @@ public final class 명령해석기 {
         }
         else if (같음(0, "clear")) 단말.쓰기("\u001b[2J\u001b[H");
         else if (같음(0, "javac") || 같음(0, "java") || 같음(0, "python") || 같음(0, "pip")) {
-            int 처리값 = 같음(0, "pip") ? 파이썬꾸러미() : 도구(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
+            int 처리값 = 같음(0, "pip") ? 파이썬꾸러미() : Gahua(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
             if (처리값 != -1005 && !셸문법.연결중) { 단말.쓰기("exit "); 단말.수(처리값); 단말.문자(10); }
         }
-        else if (같음(0, "vi")) { int 처리값 = 도구(13); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
-        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = 도구(15); 결과 = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.쓰기("exit "); 단말.수(처리값); 단말.문자(10); } }
-        else if (같음(0, "jaot")) { int 처리값 = 도구(16); 결과 = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.쓰기("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "vi")) { int 처리값 = Gahua(13); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
+        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = Gahua(15); 결과 = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.쓰기("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "jaot")) { int 처리값 = Gahua(16); 결과 = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.쓰기("exit "); 단말.수(처리값); 단말.문자(10); } }
         else if (같음(0, "terminal")) {
             if (같음(1, "size")) { int 크기 = 보드.터미널(13); 단말.쓰기("TERMINAL SIZE "); 단말.수(크기 & 65535); 단말.문자('x'); 단말.수(크기 >>> 16); 단말.문자(10); }
             else 터미널(false);
@@ -322,7 +322,7 @@ public final class 명령해석기 {
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = 보드.사용자실행(0); if (처리값 == 0) 단말.쓰기("ELF DEMO PASS\n"); else 오류(처리값);
         }
-        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? 도구시작(-2, 2) : 도구(-1); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !셸문법.연결중) { 단말.쓰기("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? 도구시작(-2, 2) : Gahua(-1); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !셸문법.연결중) { 단말.쓰기("exit "); 단말.수(처리값); 단말.문자(10); } }
         else if (같음(0, "n") || (같음(0, "net") && 같음(1, "test"))) 핵심.통신시험();
         else if (같음(0, "ftpd")) {
             if (같음(1, "start")) { int 처리값 = 보드.파일전송서비스(1); if (처리값 < 0) 오류(처리값); else { 단말.쓰기("FTP listening "); 체계도구.주소쓰기(보드.망상태(0,0)); 단말.쓰기(":21 (SLIP / anonymous / RAM)\n"); } }

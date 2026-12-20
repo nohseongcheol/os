@@ -11,17 +11,17 @@ import time
 অবস্থান = Path(__file__).resolve().parents[1]
 
 
-def 기다리기(검사, 설명, 제한=15):
+def 기다리기(검사, বিবরণ, 제한=15):
     끝 = time.monotonic() + 제한
     while time.monotonic() < 끝:
         পরিমাপ = 검사()
         if পরিমাপ:
             return পরিমাপ
         time.sleep(0.05)
-    raise AssertionError('সময়_মান 초과: ' + 설명)
+    raise AssertionError('সময়_মান 초과: ' + বিবরণ)
 
 
-def 시험(종류):
+def 시험(জিনিস):
     with tempfile.TemporaryDirectory(prefix='jkoros-boot-test-') as 임시:
         임시 = Path(임시)
         직렬경로 = 임시 / 'serial.sock'
@@ -29,7 +29,7 @@ def 시험(종류):
         আদেশ = ['qemu-system-i386', '-m', '64M', '-display', 'none', '-no-reboot',
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(মনিটর_পথ) + ',server,nowait']
-        আদেশ += ['-kernel', str(অবস্থান / 'build/kernel.elf')] if 종류 == 'elf' else [
+        আদেশ += ['-kernel', str(অবস্থান / 'build/kernel.elf')] if জিনিস == 'elf' else [
             '-cdrom', str(অবস্থান / 'build/kernel.iso'), '-boot', 'd']
         # 직렬 클라이언트가 연결되기 전에 출력이 유실되지 않도록 CPU를 일시 정지한다.
         আদেশ += ['-S']
@@ -59,15 +59,15 @@ def 시험(종류):
                     raise AssertionError('QEMU 비정상 প্রস্থান_অ্যাপ: ' + str(প্রসেসর_মান.returncode))
                 return স্ট্রিং_মান.encode('utf-8') in লগ_সারি[চালনা:]
 
-            def 명령시험(입력, 기대):
+            def 명령시험(ইনপুট, 기대):
                 চালনা = len(লগ_সারি)
-                직렬.sendall(입력.encode('ascii'))
+                직렬.sendall(ইনপুট.encode('ascii'))
                 기다리기(lambda: 포함(기대, চালনা), 기대)
                 기다리기(lambda: 포함('jkoros> ', চালনা), 'আদেশ 후 프롬프트')
 
-            기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
+            기다리기(lambda: 포함('READY'), জিনিস + ' 부팅')
             assert b'JAVA SELFTEST PASS' in লগ_সারি
-            assert '자바 기계어 কারনেল_মান চালনা'.encode() in লগ_সারি
+            assert 'জাভা 기계어 কারনেল_মান চালনা'.encode() in লগ_সারি
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')
@@ -89,12 +89,12 @@ def 시험(종류):
             for কী_মান in ('i', 'n', 'f', 'o', 'ret'):
                 মনিটর_মান.sendall(('sendkey ' + কী_মান + ' 30\n').encode())
                 time.sleep(0.09)
-            기다리기(lambda: 포함('embedded subset JVM / polling kernel', চালনা), 'PS/2 info 입력')
+            기다리기(lambda: 포함('embedded subset JVM / polling kernel', চালনা), 'PS/2 info ইনপুট')
             명령시험('echo ' + 'a' * 150 + '\n', 'a' * 123)
             직렬.sendall(b'halt\n')
             기다리기(lambda: 포함('HALTED'), '정지 আদেশ')
             assert b'PANIC' not in লগ_সারি and b'SELFTEST FAIL' not in লগ_সারি
-            print('PASS: {} 부팅, Java নিজ 시험, 직렬 আদেশ, PS/2 입력, বন্টন_করা_স্টোরেজ/반환, 정지'.format(종류))
+            print('PASS: {} 부팅, Java নিজ 시험, 직렬 আদেশ, PS/2 ইনপুট, বন্টন_করা_স্টোরেজ/반환, 정지'.format(জিনিস))
             return লগ_সারি.decode('utf-8', 'replace')
         finally:
             직렬.close()
@@ -108,5 +108,5 @@ def 시험(종류):
 
 
 if __name__ == '__main__':
-    পরিমাপ = {종류: 시험(종류) for 종류 in ('elf', 'iso')}
+    পরিমাপ = {জিনিস: 시험(জিনিস) for জিনিস in ('elf', 'iso')}
     (অবস্থান / 'build/부팅시험.json').write_text(json.dumps(পরিমাপ, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

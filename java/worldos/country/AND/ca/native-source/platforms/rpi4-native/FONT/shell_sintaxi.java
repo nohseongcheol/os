@@ -4,11 +4,11 @@ public final class shell_sintaxi {
     static int[] FONT = new int[4 * 4096], 종류 = new int[4 * 128], Executa_2 = new int[4 * 128], 끝 = new int[4 * 128];
     static int[] 변수이름 = new int[16 * 32], 변수값 = new int[16 * 256], 이름길이 = new int[16], VALOR_durada = new int[16];
     static int[] script_VALOR = new int[4 * 16384];
-    static int Estat_VALOR, 깊이, 쓴수;
+    static int Estat_VALOR, Profunditat, 쓴수;
     static boolean 연결중, script_finalitzar, extensió_error;
     static boolean nom_caràcter(int codi_de_caràcter) { return codi_de_caràcter >= 'a' && codi_de_caràcter <= 'z' || codi_de_caràcter >= 'A' && codi_de_caràcter <= 'Z' || codi_de_caràcter == '_' || codi_de_caràcter >= 128; }
     static boolean 이름뒤(int codi_de_caràcter) { return nom_caràcter(codi_de_caràcter) || codi_de_caràcter >= '0' && codi_de_caràcter <= '9'; }
-    static void s_ha_produït_un_error(String SMS) { Tauler.입출력전환(0); 단말.Escriptura("Ordre analitzar_VALOR: "); 단말.Escriptura(SMS); 단말.문자(10); Estat_VALOR = 2; }
+    static void s_ha_produït_un_error(String SMS) { Tauler.입출력전환(0); terminal.Escriptura("Ordre analitzar_VALOR: "); terminal.Escriptura(SMS); terminal.문자(10); Estat_VALOR = 2; }
     static int Lectura(int introducció_COMPT, int 중첩깊이) {
         int 현재자리 = 0, total_COMPT = 0, BASE_càrrec = 중첩깊이 * 4096, caràcter_especial = 중첩깊이 * 128;
         while (현재자리 < introducció_COMPT) {
@@ -55,10 +55,10 @@ public final class shell_sintaxi {
         if (introducció_COMPT != caràcter_càrrec.length()) return false; for (int Loop_INDEX = 0; Loop_INDEX < introducció_COMPT; Loop_INDEX++) if (dades_MATRIU[local_Inici + Loop_INDEX] != caràcter_càrrec.charAt(Loop_INDEX)) return false; return true;
     }
     static void 넣기(int byte_dades) {
-        if (쓴수 >= 명령해석기.testimoni_VALOR.length) { if (!extensió_error) s_ha_produït_un_error("변수를 펼친 명령이 너무 깁니다"); extensió_error = true; return; }
-        명령해석기.testimoni_VALOR[쓴수++] = byte_dades;
+        if (쓴수 >= consola.testimoni_VALOR.length) { if (!extensió_error) s_ha_produït_un_error("변수를 펼친 명령이 너무 깁니다"); extensió_error = true; return; }
+        consola.testimoni_VALOR[쓴수++] = byte_dades;
     }
-    static void 변수(int[] dades_MATRIU, int Inici_càrrec, int introducció_COMPT) {
+    static void Variable(int[] dades_MATRIU, int Inici_càrrec, int introducció_COMPT) {
         if (interval_SMS(dades_MATRIU, Inici_càrrec, introducció_COMPT, "PWD")) { 넣기('/'); for (int Loop_INDEX = 0; Loop_INDEX < Memòria_Fitxers.현재길이; Loop_INDEX++) 넣기(Memòria_Fitxers.현재[Loop_INDEX]); return; }
         if (interval_SMS(dades_MATRIU, Inici_càrrec, introducció_COMPT, "HOME")) { 넣기('/'); return; }
         if (interval_SMS(dades_MATRIU, Inici_càrrec, introducció_COMPT, "?")) {
@@ -85,38 +85,38 @@ public final class shell_sintaxi {
                 else while (tancar_cursor < finalitzar_càrrec && 이름뒤(FONT[BASE_càrrec + tancar_cursor])) tancar_cursor++;
                 if (중괄호자리 && (tancar_cursor == finalitzar_càrrec || FONT[BASE_càrrec + tancar_cursor] != '}')) { s_ha_produït_un_error("변수의 중괄호가 닫히지 않았습니다"); return false; }
                 if (tancar_cursor == 처음자리 && !중괄호자리) { 넣기('$'); continue; }
-                변수(FONT, BASE_càrrec + 처음자리, tancar_cursor - 처음자리); if (중괄호자리) tancar_cursor++; continue;
+                Variable(FONT, BASE_càrrec + 처음자리, tancar_cursor - 처음자리); if (중괄호자리) tancar_cursor++; continue;
             }
             넣기(codi_de_caràcter);
         }
         return !extensió_error;
     }
     static int entorn_Configuració(int arg_INDEX, boolean suprimir) {
-        int local_Inici = 명령해석기.시작점[arg_INDEX], finalitzar_càrrec = local_Inici + 명령해석기.durada_VALOR[arg_INDEX], 같음자리 = local_Inici;
-        while (같음자리 < finalitzar_càrrec && 명령해석기.testimoni_VALOR[같음자리] != '=') 같음자리++;
+        int local_Inici = consola.시작점[arg_INDEX], finalitzar_càrrec = local_Inici + consola.durada_VALOR[arg_INDEX], 같음자리 = local_Inici;
+        while (같음자리 < finalitzar_càrrec && consola.testimoni_VALOR[같음자리] != '=') 같음자리++;
         int introducció_COMPT = 같음자리 - local_Inici;
-        if (introducció_COMPT < 1 || introducció_COMPT > 31 || !nom_caràcter(명령해석기.testimoni_VALOR[local_Inici]) || !suprimir && 같음자리 == finalitzar_càrrec || finalitzar_càrrec - 같음자리 - 1 > 255) return 2;
-        for (int Loop_INDEX = local_Inici; Loop_INDEX < 같음자리; Loop_INDEX++) if (!이름뒤(명령해석기.testimoni_VALOR[Loop_INDEX])) return 2;
-        if (interval_SMS(명령해석기.testimoni_VALOR, local_Inici, introducció_COMPT, "PWD") || interval_SMS(명령해석기.testimoni_VALOR, local_Inici, introducció_COMPT, "HOME")) return 2;
+        if (introducció_COMPT < 1 || introducció_COMPT > 31 || !nom_caràcter(consola.testimoni_VALOR[local_Inici]) || !suprimir && 같음자리 == finalitzar_càrrec || finalitzar_càrrec - 같음자리 - 1 > 255) return 2;
+        for (int Loop_INDEX = local_Inici; Loop_INDEX < 같음자리; Loop_INDEX++) if (!이름뒤(consola.testimoni_VALOR[Loop_INDEX])) return 2;
+        if (interval_SMS(consola.testimoni_VALOR, local_Inici, introducció_COMPT, "PWD") || interval_SMS(consola.testimoni_VALOR, local_Inici, introducció_COMPT, "HOME")) return 2;
         int 찾은여부 = -1, 빈여부 = -1;
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) {
             if (이름길이[Loop_INDEX] == 0) 빈여부 = Loop_INDEX;
             if (이름길이[Loop_INDEX] != introducció_COMPT) continue;
-            boolean COINCIDEIX = true; for (int interna_càrrec = 0; interna_càrrec < introducció_COMPT; interna_càrrec++) if (변수이름[Loop_INDEX * 32 + interna_càrrec] != 명령해석기.testimoni_VALOR[local_Inici + interna_càrrec]) COINCIDEIX = false;
+            boolean COINCIDEIX = true; for (int interna_càrrec = 0; interna_càrrec < introducció_COMPT; interna_càrrec++) if (변수이름[Loop_INDEX * 32 + interna_càrrec] != consola.testimoni_VALOR[local_Inici + interna_càrrec]) COINCIDEIX = false;
             if (COINCIDEIX) 찾은여부 = Loop_INDEX;
         }
         if (suprimir) { if (찾은여부 >= 0) 이름길이[찾은여부] = 0; return 0; }
         if (찾은여부 < 0) 찾은여부 = 빈여부; if (찾은여부 < 0) return 1;
         이름길이[찾은여부] = introducció_COMPT; VALOR_durada[찾은여부] = finalitzar_càrrec - 같음자리 - 1;
-        for (int Loop_INDEX = 0; Loop_INDEX < introducció_COMPT; Loop_INDEX++) 변수이름[찾은여부 * 32 + Loop_INDEX] = 명령해석기.testimoni_VALOR[local_Inici + Loop_INDEX];
-        for (int Loop_INDEX = 같음자리 + 1; Loop_INDEX < finalitzar_càrrec; Loop_INDEX++) 변수값[찾은여부 * 256 + Loop_INDEX - 같음자리 - 1] = 명령해석기.testimoni_VALOR[Loop_INDEX];
+        for (int Loop_INDEX = 0; Loop_INDEX < introducció_COMPT; Loop_INDEX++) 변수이름[찾은여부 * 32 + Loop_INDEX] = consola.testimoni_VALOR[local_Inici + Loop_INDEX];
+        for (int Loop_INDEX = 같음자리 + 1; Loop_INDEX < finalitzar_càrrec; Loop_INDEX++) 변수값[찾은여부 * 256 + Loop_INDEX - 같음자리 - 1] = consola.testimoni_VALOR[Loop_INDEX];
         return 0;
     }
     static void mostrar_entorn() {
-        단말.Escriptura("HOME=/\nPWD="); Memòria_Fitxers.현재쓰기(); 단말.문자(10);
+        terminal.Escriptura("HOME=/\nPWD="); Memòria_Fitxers.현재쓰기(); terminal.문자(10);
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) if (이름길이[Loop_INDEX] > 0) {
-            for (int interna_càrrec = 0; interna_càrrec < 이름길이[Loop_INDEX]; interna_càrrec++) Tauler.직렬쓰기(변수이름[Loop_INDEX * 32 + interna_càrrec]); 단말.문자('=');
-            for (int interna_càrrec = 0; interna_càrrec < VALOR_durada[Loop_INDEX]; interna_càrrec++) Tauler.직렬쓰기(변수값[Loop_INDEX * 256 + interna_càrrec]); 단말.문자(10);
+            for (int interna_càrrec = 0; interna_càrrec < 이름길이[Loop_INDEX]; interna_càrrec++) Tauler.직렬쓰기(변수이름[Loop_INDEX * 32 + interna_càrrec]); terminal.문자('=');
+            for (int interna_càrrec = 0; interna_càrrec < VALOR_durada[Loop_INDEX]; interna_càrrec++) Tauler.직렬쓰기(변수값[Loop_INDEX * 256 + interna_càrrec]); terminal.문자(10);
         }
     }
     static void Executa_ordre(int[] dades_MATRIU, int 시작변위, int introducció_COMPT, int 중첩깊이) {
@@ -133,35 +133,35 @@ public final class shell_sintaxi {
                 while (tancar_cursor < Grup_finalitzar) {
                     int Següent_càrrec = tancar_cursor; while (Següent_càrrec < Grup_finalitzar && 종류[중첩깊이 * 128 + Següent_càrrec] != 4) Següent_càrrec++;
                     boolean CONNECTA_flux = Següent_càrrec < Grup_finalitzar; int 입력쪽 = -1, 출력쪽 = -1, 출력방식 = 0;
-                    명령해석기.testimoni_COMPT = 0; 쓴수 = 0; extensió_error = false;
+                    consola.testimoni_COMPT = 0; 쓴수 = 0; extensió_error = false;
                     for (int Loop_INDEX = tancar_cursor; Loop_INDEX < Següent_càrrec; Loop_INDEX++) {
                         int 자료종류 = 종류[중첩깊이 * 128 + Loop_INDEX];
-                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { s_ha_produït_un_error("입력 전환이 겹쳤습니다"); return; } 입력쪽 = ++Loop_INDEX; } else { if (출력쪽 >= 0) { s_ha_produït_un_error("Sortida 전환이 겹쳤습니다"); return; } 출력쪽 = ++Loop_INDEX; 출력방식 = 자료종류; } continue; }
-                        if (명령해석기.testimoni_COMPT == 32) { s_ha_produït_un_error("인수가 너무 많습니다"); return; }
-                        int arg_INDEX = 명령해석기.testimoni_COMPT++; 명령해석기.시작점[arg_INDEX] = 쓴수;
+                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { s_ha_produït_un_error("Entrada 전환이 겹쳤습니다"); return; } 입력쪽 = ++Loop_INDEX; } else { if (출력쪽 >= 0) { s_ha_produït_un_error("Sortida 전환이 겹쳤습니다"); return; } 출력쪽 = ++Loop_INDEX; 출력방식 = 자료종류; } continue; }
+                        if (consola.testimoni_COMPT == 32) { s_ha_produït_un_error("인수가 너무 많습니다"); return; }
+                        int arg_INDEX = consola.testimoni_COMPT++; consola.시작점[arg_INDEX] = 쓴수;
                         if (!Word_VALOR(Loop_INDEX, 중첩깊이)) return;
-                        명령해석기.durada_VALOR[arg_INDEX] = 쓴수 - 명령해석기.시작점[arg_INDEX];
+                        consola.durada_VALOR[arg_INDEX] = 쓴수 - consola.시작점[arg_INDEX];
                     }
                     연결중 = 이전자리 || CONNECTA_flux || 입력쪽 >= 0 || 출력쪽 >= 0;
-                    if (연결중 && (명령해석기.같음(0, "vi") || 명령해석기.같음(0, "edit") || 명령해석기.같음(0, "load") || 명령해석기.같음(0, "gui") || 명령해석기.같음(0, "terminal") || 명령해석기.같음(0, "sh") || 명령해석기.같음(0, "source"))) { s_ha_produït_un_error("interactiu 명령과 Ordre 파일은 E_S 전환이나 flux_VALOR 연결에 쓸 수 없습니다"); return; }
+                    if (연결중 && (consola.같음(0, "vi") || consola.같음(0, "edit") || consola.같음(0, "load") || consola.같음(0, "gui") || consola.같음(0, "terminal") || consola.같음(0, "sh") || consola.같음(0, "source"))) { s_ha_produït_un_error("interactiu 명령과 Ordre 파일은 E_S 전환이나 flux_VALOR 연결에 쓸 수 없습니다"); return; }
                     셸입출력.Executa_2(이전자리, CONNECTA_flux);
                     for (int 입출력바꿈 = 0; 입출력바꿈 < 2; 입출력바꿈++) {
                         int introducció_càrrec = 입출력바꿈 == 0 ? 입력쪽 : 출력쪽; if (introducció_càrrec < 0) continue;
                         int Inici_càrrec = 쓴수; if (!Word_VALOR(introducció_càrrec, 중첩깊이)) { 셸입출력.끝(); return; }
                         int 처리값 = Memòria_Fitxers.camí_Inici(쓴수 - Inici_càrrec);
-                        for (int interna_càrrec = Inici_càrrec; 처리값 >= 0 && interna_càrrec < 쓴수; interna_càrrec++) 처리값 = Memòria_Fitxers.camí_byte(interna_càrrec - Inici_càrrec, 명령해석기.testimoni_VALOR[interna_càrrec]);
+                        for (int interna_càrrec = Inici_càrrec; 처리값 >= 0 && interna_càrrec < 쓴수; interna_càrrec++) 처리값 = Memòria_Fitxers.camí_byte(interna_càrrec - Inici_càrrec, consola.testimoni_VALOR[interna_càrrec]);
                         if (처리값 >= 0) 처리값 = Memòria_Fitxers.Obre(입출력바꿈 == 0 ? 0 : 출력방식 == 6 ? 1089 : 577);
-                        if (처리값 < 0) { 셸입출력.끝(); 명령해석기.s_ha_produït_un_error(처리값); Estat_VALOR = 1; return; }
-                        if (입출력바꿈 == 0) 셸입출력.fitxer_d_entrada = 처리값; else 셸입출력.출력파일 = 처리값;
+                        if (처리값 < 0) { 셸입출력.끝(); consola.s_ha_produït_un_error(처리값); Estat_VALOR = 1; return; }
+                        if (입출력바꿈 == 0) 셸입출력.fitxer_d_entrada = 처리값; else 셸입출력.Fitxer_de_sortida = 처리값;
                     }
                     셸입출력.Permet_interactiu = 중첩깊이 == 0 && tancar_cursor == 0 && Següent_càrrec == total_COMPT;
-                    깊이 = 중첩깊이; 명령해석기.RESULTAT = 0; Tauler.입출력전환(1);
-                    명령해석기.Ordre();
+                    Profunditat = 중첩깊이; consola.RESULTAT = 0; Tauler.입출력전환(1);
+                    consola.Ordre();
                     Tauler.Terminal(3);
-                    int 반환값 = 명령해석기.RESULTAT, flux_error = 셸입출력.error_VALOR;
+                    int 반환값 = consola.RESULTAT, flux_error = 셸입출력.error_VALOR;
                     셸입출력.끝(); 연결중 = false;
                     Estat_VALOR = flux_error < 0 ? 1 : 반환값;
-                    if (flux_error < 0) { 명령해석기.s_ha_produït_un_error(flux_error); return; }
+                    if (flux_error < 0) { consola.s_ha_produït_un_error(flux_error); return; }
                     if (script_finalitzar || 반환값 == -1005) return;
                     이전자리 = true; tancar_cursor = Següent_càrrec + 1;
                 }
@@ -171,9 +171,9 @@ public final class shell_sintaxi {
         }
     }
     static void Executa_arxiu() {
-        if (명령해석기.testimoni_COMPT != 2 || 깊이 >= 3) { 명령해석기.RESULTAT = 2; 단말.Escriptura("사용법: sh Fitxer (imbricació_VALOR 깊이 <= 3)\n"); return; }
-        int 중첩깊이 = 깊이 + 1, 처리값 = 명령해석기.Camí(1); if (처리값 >= 0) 처리값 = Memòria_Fitxers.Obre(0);
-        if (처리값 < 0) { 명령해석기.s_ha_produït_un_error(처리값); return; }
+        if (consola.testimoni_COMPT != 2 || Profunditat >= 3) { consola.RESULTAT = 2; terminal.Escriptura("사용법: sh Fitxer (imbricació_VALOR Profunditat <= 3)\n"); return; }
+        int 중첩깊이 = Profunditat + 1, 처리값 = consola.Camí(1); if (처리값 >= 0) 처리값 = Memòria_Fitxers.Obre(0);
+        if (처리값 < 0) { consola.s_ha_produït_un_error(처리값); return; }
         int introducció_COMPT = 0, byte_dades;
         while ((byte_dades = Memòria_Fitxers.Lectura(처리값)) != 256 && byte_dades >= 0 && introducció_COMPT < 16384) script_VALOR[중첩깊이 * 16384 + introducció_COMPT++] = byte_dades;
         Memòria_Fitxers.Tanca(처리값); Tauler.입출력전환(0);
@@ -182,6 +182,6 @@ public final class shell_sintaxi {
             int 유효길이 = finalitzar_càrrec - tancar_cursor; if (유효길이 > 0 && script_VALOR[중첩깊이 * 16384 + finalitzar_càrrec - 1] == 13) 유효길이--;
             Executa_ordre(script_VALOR, 중첩깊이 * 16384 + tancar_cursor, 유효길이, 중첩깊이); tancar_cursor = finalitzar_càrrec + 1;
         }
-        명령해석기.RESULTAT = Estat_VALOR; script_finalitzar = false; 깊이 = 중첩깊이 - 1;
+        consola.RESULTAT = Estat_VALOR; script_finalitzar = false; Profunditat = 중첩깊이 - 1;
     }
 }

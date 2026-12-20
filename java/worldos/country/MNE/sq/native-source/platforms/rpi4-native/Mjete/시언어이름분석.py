@@ -43,7 +43,7 @@ def pozicioni_INDEX(futje_VALUE):
 def zbatoj_komandë():
     LOOKUP_INDEX = gjeneroj(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # 번역기.c는 자체 deklarata 없이 TinyCC 외부 단일 Përkthe_burim 단위만 포함한다.
-    # 외부 선언을 자체 이름으로 세지 않으며, aktual_të_dhëna 빌드에서는 계속 컴파일한다.
+    # 외부 선언을 자체 이름으로 세지 않으며, aktual_të_dhëna 빌드에서는 Vazhdoni 컴파일한다.
     소유파일 = {str(POZICIONI.resolve()) for POZICIONI in Project_rrënjë.rglob('*') if POZICIONI.suffix in ('.c','.h','.cpp','.inc')
               and not set(POZICIONI.relative_to(Project_rrënjë).parts)&{'build','dist','vendor','__pycache__'}
               and POZICIONI.relative_to(Project_rrënjë).as_posix() != '시언어번역기/번역기.c'}

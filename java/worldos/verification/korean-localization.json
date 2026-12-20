@@ -1,0 +1,189 @@
+{
+  "date": "2026-12-14",
+  "before_native_edition_metadata": {
+    "editions": 1389,
+    "languages": 775,
+    "territories": 205
+  },
+  "after_audited_native_sources": {
+    "editions": 1389,
+    "languages": 775,
+    "territories": 205
+  },
+  "after_hosted_non_korean_editions_with_hangul_names": {
+    "editions": 0,
+    "languages": 0,
+    "territories": 0
+  },
+  "hosted_non_korean_editions_examined": 1571,
+  "native_non_korean_editions_examined": 1818,
+  "native_total": 1827,
+  "hosted_total": 1578,
+  "explicit_korean_language_outside_KOR": [
+    "country/PRK",
+    "country/BRA/ko",
+    "country/CAN/ko",
+    "country/CHN/ko",
+    "country/JPN/ko",
+    "country/PRK/ko",
+    "country/USA/ko"
+  ],
+  "changed_native_editions": {
+    "editions": 668,
+    "languages": 288,
+    "territories": 176
+  },
+  "edition_role_additions": 11143,
+  "launcher_role_edits": 2511,
+  "path_rename_operations": 40920,
+  "decrease_in_registered_korean_names_counted_per_edition": 7716,
+  "native_path_coverage": {
+    "my": {
+      "examined": 3,
+      "with_korean_filenames_or_folders": 0
+    },
+    "pt": {
+      "examined": 24,
+      "with_korean_filenames_or_folders": 0
+    },
+    "it": {
+      "examined": 18,
+      "with_korean_filenames_or_folders": 0
+    },
+    "ru": {
+      "examined": 26,
+      "with_korean_filenames_or_folders": 0
+    }
+  },
+  "native_editions_without_any_hangul_name_after": 429,
+  "unassigned_languages": [
+    "country/ATA",
+    "country/BVT",
+    "country/HMD",
+    "country/SGS",
+    "country/ATA/und",
+    "country/HMD/und"
+  ],
+  "native_edit_lexeme_notes": [
+    "ar",
+    "bg",
+    "cs",
+    "de",
+    "el",
+    "en",
+    "fa",
+    "fi",
+    "ga",
+    "he",
+    "hi",
+    "hr",
+    "hu",
+    "id",
+    "it",
+    "ko",
+    "my",
+    "nl",
+    "pap",
+    "pl",
+    "pt",
+    "ro",
+    "ru",
+    "sv",
+    "sw",
+    "tr",
+    "uk"
+  ],
+  "verification": {
+    "owned_files": {
+      "editions": 668,
+      "files_checked": 350621
+    },
+    "changed_editions": {
+      "editions": 668,
+      "distinct_launchers_compiled": 284,
+      "distinct_managed_suites_with_47_assertions": 589,
+      "distinct_virtualbox_suites_passed": 290,
+      "editions_with_zero_hangul_in_launcher": 225
+    },
+    "unit_tests": {
+      "tests": 64,
+      "native/tests": 9
+    },
+    "production_native_boots": {
+      "MMR": {
+        "source_sha256": "2960c815c2279d243e6db77772b8b68fcfeeea8ca977ee5b8c062b5fe7a72e1c",
+        "launcher_sha256": "ebecb710560d698d2afa338a9a83c1699eff7df5f70b95d27e37fea2ccc4b3bd",
+        "kernel_sha256": "d4e329140318a20963216d1cc40c6baa95ee1a18bcb3ebd57d760de34c2764ae",
+        "booted": true,
+        "locale_sample_utf8_file_roundtrip": true,
+        "localized_guest_javac_java": true,
+        "localized_guest_python": true,
+        "localized_guest_c": true
+      },
+      "PRT": {
+        "source_sha256": "29212763a762c48aa0d7ed2d15ffcc68e5e586904f30e3ed42ebe8875a87ebf3",
+        "launcher_sha256": "7820504ccbc70a2703f6bc5b23529350a7570777f03f77efb381559d547b3853",
+        "kernel_sha256": "fa7e8f0eb604674bef0f7ee03d47eed18882469d3978f7af25c888b08db7eee3",
+        "booted": true,
+        "locale_sample_utf8_file_roundtrip": true,
+        "localized_guest_javac_java": true,
+        "localized_guest_python": true,
+        "localized_guest_c": true
+      },
+      "ITA": {
+        "source_sha256": "b6957cdd51c7818a5c29a14f4c094d07a3a1aa400b73cbe74df8846cb696c73a",
+        "launcher_sha256": "02bac46c2edec979619470f1fe2905105237bf60c3ec40b654d4df6890ca61cf",
+        "kernel_sha256": "94674f78abc4e4a3d8ab0d2439e8b15fbd5be3d1f17c8bb14271bef03c4883b8",
+        "booted": true,
+        "locale_sample_utf8_file_roundtrip": true,
+        "localized_guest_javac_java": true,
+        "localized_guest_python": true,
+        "localized_guest_c": true
+      },
+      "RUS": {
+        "source_sha256": "4fdae93ae996decae2dd8895bab28a413bfa51788a8d2169bf13942d36a89752",
+        "launcher_sha256": "40324a3fa28167c3ce639a4a62429a905bdc681b23c1bd9867cc45580c7b03b0",
+        "kernel_sha256": "611c00602fbb2c8504b18df55d438f9f4044eb1eacd86badd37101d74ca21618",
+        "booted": true,
+        "locale_sample_utf8_file_roundtrip": true,
+        "localized_guest_javac_java": true,
+        "localized_guest_python": true,
+        "localized_guest_c": true
+      }
+    },
+    "machine_entries": {
+      "editions": 1827,
+      "compatibility_exports": 231785,
+      "distinct_board_objects": 243,
+      "function_address_pairs": 4015
+    },
+    "posix": {
+      "editions": 1827,
+      "translation_units": 7308,
+      "distinct_compilations": 1268,
+      "failures": []
+    },
+    "hosted_packages": {
+      "countries": 249,
+      "editions": 1578,
+      "isolated_jars": 1578,
+      "native_headers_compiled": 1578,
+      "distinct_headers_compiled": 357,
+      "generated_files_verified": 19282
+    },
+    "fresh_generation_and_x86_arm_cross_compilation": [
+      "PRT/pt",
+      "ITA/it",
+      "RUS/ru",
+      "MMR/my",
+      "IRL/ga",
+      "ABW/pap",
+      "GRC/el"
+    ]
+  },
+  "before_inventory": "korean-names-before.tsv",
+  "after_inventory": "korean-names-after.tsv",
+  "edition_changes": "korean-name-changes.tsv",
+  "terminology": "../naming/native-role-evidence.md",
+  "scope": "Tracked source in the working editions. Korean-language editions retain Korean. Source and path counts do not certify natural language usage or every etymology."
+}

@@ -28,3 +28,7 @@ void 基板終了処理描画中(void){Java描画終端位置();}
 uintptr_t 基板画素(uintptr_t 水平位置,uintptr_t 垂直位置,uintptr_t 色値){return (unsigned)Java描画画素((int)水平位置,(int)垂直位置,(int)色値);}
 void 基板矩形塗潰し(int 水平位置,int 垂直位置,int 幅跨域,int 長さ,uint32_t 色値){Java描画矩形(水平位置,垂直位置,幅跨域,長さ,(int)色値);}
 void 基板ポインタ(int 水平位置,int 垂直位置,unsigned 形状値){Java描画ポインタ(水平位置,垂直位置,(int)形状値);}
+
+extern __typeof__(基板描画領域書込) board_framebuffer_write __attribute__((alias("基板描画領域書込")));
+extern __typeof__(基板描画領域読取) board_framebuffer_read __attribute__((alias("基板描画領域読取")));
+extern __typeof__(基板画素) board_pixel __attribute__((alias("基板画素")));

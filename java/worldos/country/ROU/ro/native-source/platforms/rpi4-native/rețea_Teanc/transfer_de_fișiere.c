@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == replică_dimensiona) { replică_dimensiona = 응답전송량 = 0; if (ieșire_program) deconecta(); }
 }
+
+extern __typeof__(transfer_de_fișiere_control) ftp_control __attribute__((alias("transfer_de_fișiere_control")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

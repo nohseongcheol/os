@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import Bouvetøya.JBvtOS.기억공간.기억공간관리자;
 import Bouvetøya.JBvtOS.기억공간.쪽관리자;
-import Bouvetøya.JBvtOS.입력.입력사건;
+import Bouvetøya.JBvtOS.inndata.입력사건;
 import Bouvetøya.JBvtOS.작업.과정;
 import Bouvetøya.JBvtOS.체계호출.체계호출;
 import Bouvetøya.JBvtOS.파일체계.실행파일적재기;
@@ -124,7 +124,7 @@ public final class 전체시험 {
         확인(영상.구역들().size() == 1 && 영상.구역들().get(0).종류() == 8, "ELF 빈 자료 구역");
         int 서술자 = 커널.체계호출().열기(커널.첫과정(), "시험", 체계호출.읽기만);
         확인(커널.체계호출().파일제어(커널.첫과정(), 서술자, 2, 1) == 0, "실행 시 Lukk 설정");
-        확인(커널.체계호출().실행(커널.첫과정(), 자료, new String[] {"시험", "값"}, new String[] {"언어=한국어"}) == 0, "ELF 실행 영상 적재");
+        확인(커널.체계호출().실행(커널.첫과정(), 자료, new String[] {"시험", "값"}, new String[] {"språk=한국어"}) == 0, "ELF 실행 영상 적재");
         확인(커널.첫과정().실행시작주소() == 0x04001000, "실행 시작 주소 반영");
         확인(커널.첫과정().실행인자().length == 2 && 커널.첫과정().환경값().length == 1, "실행 인자와 환경");
         확인(!커널.첫과정().파일서술자().열려있음(서술자), "실행 시 서술자 Lukk");
@@ -181,7 +181,7 @@ public final class 전체시험 {
         이더넷틀[14] = 0x45;
         확인(통신망도구.이더넷상위규약(이더넷틀) == 0x0800, "이더넷 상위 규약");
         확인(통신망도구.상호통신망규약사판인가(이더넷틀, 14), "상호통신망규약 4판");
-        확인(통신망도구.인터넷검사합(new byte[] {0, 0}, 0, 2) == 0xffff, "인터넷 검사합");
+        확인(통신망도구.인터넷검사합(new byte[] {0, 0}, 0, 2) == 0xffff, "인터넷 sjekksum");
 
         byte[] 첫구역 = new byte[512];
         첫구역[510] = 0x55;
@@ -229,11 +229,11 @@ public final class 전체시험 {
         자료[위치 + 1] = (byte) (값 >>> 8);
     }
 
-    private static void 확인(boolean 조건, String 이름) {
+    private static void 확인(boolean 조건, String navn) {
         if (!조건) {
-            throw new AssertionError("실패: " + 이름);
+            throw new AssertionError("실패: " + navn);
         }
         통과수++;
-        System.out.println("통과: " + 이름);
+        System.out.println("통과: " + navn);
     }
 }

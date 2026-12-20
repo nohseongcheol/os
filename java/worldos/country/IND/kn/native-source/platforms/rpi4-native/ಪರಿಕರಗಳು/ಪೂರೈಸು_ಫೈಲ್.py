@@ -30,7 +30,7 @@ def ಚಲಾಯಿಸು_2():
     if ವರ್ಗ_ಮೌಲ್ಯ not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         ಪಾರ್ಸರ್.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(ವಾದ_ಅರೇ.arguments) > 7 or any(len(ಸ್ಟ್ರಿಂಗ್_ಡೇಟಾ.encode('utf-8')) > 255 or '\n' in ಸ್ಟ್ರಿಂಗ್_ಡೇಟಾ or '\r' in ಸ್ಟ್ರಿಂಗ್_ಡೇಟಾ for ಸ್ಟ್ರಿಂಗ್_ಡೇಟಾ in ವಾದ_ಅರೇ.arguments):
-        ಪಾರ್ಸರ್.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        ಪಾರ್ಸರ್.error('인수는 ಗರಿಷ್ಟ 7개, 각각 UTF-8 255바이트 이하입니다.')
     ಆಯ್ಕೆಗಳು = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if ವಾದ_ಅರೇ.vnc: ಆಯ್ಕೆಗಳು += ['-vnc', ವಾದ_ಅರೇ.vnc]
     ಪ್ರಕ್ರಿಯೆ = subprocess.Popen(ಆಜ್ಞೆ() + ಆಯ್ಕೆಗಳು, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)

@@ -13,11 +13,11 @@ int main(int argumen_COUNT,char **argumen) {
     surel.nomor_port=망차례짧은수(port_VALUE);surel.Alamat_internet.surel_VALUE=jaringan_bilangan_bulat(0x0a000202);
     const char 전문[]="C UDP Indonesian";
     if(자료전문보내기(peserta,전문,sizeof(전문)-1,0,(struct 통신주소 *)&surel,sizeof(surel))!=sizeof(전문)-1)return 5;
-    char balas[512];unsigned jalankan=밀리초();int RECEIVED_COUNT;
+    char balas[512];unsigned jalankan=milidetik();int RECEIVED_COUNT;
     do {
         RECEIVED_COUNT=자료전문받기(peserta,balas,sizeof(balas),0,0,0);
         if(RECEIVED_COUNT<0&&nomor_kesalahan!=다시시도오류)return 6;
-    } while(RECEIVED_COUNT<0&&(unsigned)(밀리초()-jalankan)<700);
+    } while(RECEIVED_COUNT<0&&(unsigned)(milidetik()-jalankan)<700);
     Tutup_file(peserta);if(RECEIVED_COUNT!=sizeof(전문)-1)return 7;
     for(int 수=0;수<RECEIVED_COUNT;수++)if(전문[수]!=balas[수])return 8;
     return keluaranTeks("C 네트워크 periksa: UDP Indonesian\n");

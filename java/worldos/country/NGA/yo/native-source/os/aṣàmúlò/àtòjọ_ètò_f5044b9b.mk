@@ -1,8 +1,8 @@
 # 이름은 셸에서 사용하는 ASCII Fáìlì Orúkọ, Java ọ̀wọ́_iye/함수는 한국어다.
 APP_NAMES := hello udp netcheck stress javac java
-APP_SOURCE_javac := aṣàmúlò/자바/자바도구.java aṣàmúlò/자바/자바컴파일러.java aṣàmúlò/자바/문자이름규칙.java
+APP_SOURCE_javac := aṣàmúlò/Java/자바도구.java aṣàmúlò/Java/자바컴파일러.java aṣàmúlò/Java/문자이름규칙.java
 APP_ENTRY_javac := 자바컴파일러.Rọ́ọ̀nù
-APP_SOURCE_java := aṣàmúlò/자바/자바도구.java aṣàmúlò/자바/자바가상기계.java
+APP_SOURCE_java := aṣàmúlò/Java/자바도구.java aṣàmúlò/Java/자바가상기계.java
 APP_ENTRY_java := 자바가상기계.Rọ́ọ̀nù
 APP_SOURCE_hello := aṣàmúlò/예제/인사.java
 APP_ENTRY_hello := 인사.Rọ́ọ̀nù

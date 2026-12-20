@@ -38,5 +38,788 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "창": "Purnea",
+      "도구": "Usteyes",
+      "취소": "Rinoncî",
+      "파일명": "No_do_fitchî",
+      "가운데": "mitan",
+      "값": "Valixhance",
+      "글쇠판": "taprece",
+      "기계": "machene",
+      "넷째": "cwatrinme",
+      "도움": "aidance",
+      "둘": "deus",
+      "마감": "dierin_djoû",
+      "목록": "lisse",
+      "색": "coleur",
+      "설명": "Discrijhaedje",
+      "암호": "Sicret",
+      "언어": "lingaedje",
+      "오른쪽": "droete",
+      "왼쪽": "hintche",
+      "첫째": "prumî",
+      "초": "sigonde",
+      "판번호": "Modêye",
+      "하나": "onk",
+      "행": "roye",
+      "화면": "waitroûle",
+      "화소": "picsel",
+      "간격": "Espåçmint",
+      "결과": "rizultat",
+      "글꼴": "Fonte",
+      "나라": "payis",
+      "너비": "Lårdjeur",
+      "높이": "Hôteur",
+      "다섯째": "cénkinme",
+      "단어": "mot",
+      "단위": "Unité",
+      "둘째": "deujhinme",
+      "명령줄": "Roye_di_comande",
+      "모드": "Môde",
+      "바꾸기": "Replaecî",
+      "셋째": "troezinme",
+      "속도": "abeyisté",
+      "수": "limero",
+      "시간": "tins",
+      "여백": "Mådje",
+      "예제": "egzimpe",
+      "위치": "Eplaeçmint",
+      "접두": "betchete",
+      "정보": "infôrmåcion",
+      "지금": "Asteure",
+      "채움": "Rimpli",
+      "파일체계": "Sistinme_di_fitchîs",
+      "패턴": "Patron",
+      "프로그램": "programe_éndjolike",
+      "확장": "cawete",
+      "활성": "En_alaedje",
+      "test_낱말": "test_mot",
+      "test_언어": "test_lingaedje",
+      "거리": "trote",
+      "나눗셈": "divizion",
+      "덧셈": "acdicion",
+      "서버": "lodjoe",
+      "운영체제": "sistinme_d_operance",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "mitan",
+      "wikt/middle"
+    ],
+    "간격": [
+      "Espåçmint",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "값": [
+      "Valixhance",
+      "mw/redirect-value"
+    ],
+    "거리": [
+      "trote",
+      "wikt-fr/40097202/0"
+    ],
+    "결과": [
+      "rizultat",
+      "plm/28493536/wln-000"
+    ],
+    "글꼴": [
+      "Fonte",
+      "ui/gtk/ad2dbca791c67614"
+    ],
+    "글쇠판": [
+      "taprece",
+      "wd/Q250"
+    ],
+    "기계": [
+      "machene",
+      "wikt/machine",
+      {
+        "entry_language": "Walloon",
+        "form": "machine",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "나눗셈": [
+      "divizion",
+      "wikt-fr/40102092/2"
+    ],
+    "나라": [
+      "payis",
+      "wikt-native/Walloon"
+    ],
+    "너비": [
+      "Lårdjeur",
+      "ui/gtk/35b93ae761a78831"
+    ],
+    "넷째": [
+      "cwatrinme",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "Hôteur",
+      "ui/gtk/60ccd6be51c892a8"
+    ],
+    "다섯째": [
+      "cénkinme",
+      "wikt-native/Walloon"
+    ],
+    "단어": [
+      "mot",
+      "wikt-native/Walloon",
+      {
+        "entry_language": "Walloon",
+        "form": "muttum",
+        "language": "la-lat",
+        "relation": "inherited"
+      }
+    ],
+    "단위": [
+      "Unité",
+      "ui/gtk/05ba1407caa14510"
+    ],
+    "덧셈": [
+      "acdicion",
+      "wikt-fr/40082885/1"
+    ],
+    "도구": [
+      "Usteyes",
+      "mw/toolbox"
+    ],
+    "도움": [
+      "aidance",
+      "wikt/help"
+    ],
+    "동작": [
+      "Accion",
+      "ui/gtk/31c4e9becb1436f8"
+    ],
+    "둘": [
+      "deus",
+      "wikt/two",
+      {
+        "entry_language": "Walloon",
+        "form": "deus",
+        "language": "fro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "deujhinme",
+      "number-tables/walloon.htm"
+    ],
+    "마감": [
+      "dierin djoû",
+      "wikt/deadline"
+    ],
+    "명령줄": [
+      "Roye di comande",
+      "ui/gtk/0e4d38536d49d9ad"
+    ],
+    "모드": [
+      "Môde",
+      "ui/gtk/c91eb97a6a5ea42f"
+    ],
+    "목록": [
+      "lisse",
+      "wikt/list"
+    ],
+    "바꾸기": [
+      "Replaecî",
+      "ui/gtk/51c7679061863427"
+    ],
+    "색": [
+      "coleur",
+      "wd/Q1075"
+    ],
+    "서버": [
+      "lodjoe",
+      "wikt-fr/39921280/1"
+    ],
+    "설명": [
+      "Discrijhaedje",
+      "mw/listfiles_description"
+    ],
+    "설정": [
+      "Apontiaedjes",
+      "ui/gtk/2762d4edf524f1a9"
+    ],
+    "셋째": [
+      "troezinme",
+      "number-tables/walloon.htm"
+    ],
+    "속도": [
+      "abeyisté",
+      "plm/27943520/wln-000"
+    ],
+    "수": [
+      "limero",
+      "plm/37301377/wln-000"
+    ],
+    "시간": [
+      "tins",
+      "plm/27951667/wln-000",
+      {
+        "entry_language_code": "wa",
+        "form": "tens",
+        "language": "fro",
+        "relation": "inherited"
+      }
+    ],
+    "암호": [
+      "Sicret",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "lingaedje",
+      "wikt/language"
+    ],
+    "여백": [
+      "Mådje",
+      "ui/gtk/dfc52eff96d05161"
+    ],
+    "연결": [
+      "Raloyî",
+      "ui/nautilus/bfdc4be015b68425"
+    ],
+    "열기": [
+      "Drovi",
+      "ui/nautilus/762bb841546f6657"
+    ],
+    "예제": [
+      "egzimpe",
+      "wikt-native/Walloon"
+    ],
+    "오른쪽": [
+      "droete",
+      "panlex/207/wln-000/199"
+    ],
+    "왼쪽": [
+      "hintche",
+      "panlex/207/wln-000/200"
+    ],
+    "운영체제": [
+      "sistinme d’operance",
+      "wikt-fr/39960505/1"
+    ],
+    "위치": [
+      "Eplaeçmint",
+      "ui/gtk/0b99c5b0c00a3636"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "betchete",
+      "wikt-native/Walloon"
+    ],
+    "정보": [
+      "infôrmåcion",
+      "wikt-native/Walloon"
+    ],
+    "중지": [
+      "Åwe",
+      "ui/nautilus/4efdc7308a32ade8"
+    ],
+    "지금": [
+      "Asteure",
+      "ui/gtk/14b30289393fb03b"
+    ],
+    "채움": [
+      "Rimpli",
+      "ui/gtk/fa54b9a80dc68ae8"
+    ],
+    "첫째": [
+      "prumî",
+      "wikt/first"
+    ],
+    "초": [
+      "sigonde",
+      "wd/Q11574"
+    ],
+    "크기": [
+      "Grandeu",
+      "ui/gtk/00d9ea57eea249ec"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일": [
+      "Fitchî",
+      "ui/gtk/ba8235817b8cc2e5"
+    ],
+    "파일명": [
+      "No do fitchî",
+      "ui/gtk/3eb40d60cd9638a5"
+    ],
+    "파일체계": [
+      "Sistinme di fitchîs",
+      "ui/gtk/beed4b8dd9c53e3d"
+    ],
+    "판번호": [
+      "Modêye",
+      "mw/version-software-version"
+    ],
+    "패턴": [
+      "Patron",
+      "ui/gtk/1c2b451e803c1111"
+    ],
+    "프로그램": [
+      "programe éndjolike",
+      "plm/28241194/wln-000"
+    ],
+    "하나": [
+      "onk",
+      "wikt/one",
+      {
+        "entry_language": "Walloon",
+        "form": "ūnus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "행": [
+      "roye",
+      "wikt/row"
+    ],
+    "화면": [
+      "waitroûle",
+      "wikt/screen"
+    ],
+    "화소": [
+      "picsel",
+      "wd/Q355198"
+    ],
+    "확장": [
+      "cawete",
+      "wikt-native/Walloon"
+    ],
+    "활성": [
+      "En alaedje",
+      "ui/gtk/bf46653e269a7507"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-fr/40097202/0": {
+      "entry": "distance",
+      "role": "거리",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40097202"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "ui/gtk/ad2dbca791c67614": {
+      "component": "po",
+      "context": "",
+      "korean": "글꼴",
+      "msgid": "Font",
+      "roles": [
+        "글꼴"
+      ]
+    },
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-fr/40102092/2": {
+      "entry": "division",
+      "role": "나눗셈",
+      "translation_section": 2,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40102092"
+    },
+    "wikt-native/Walloon/payis": {
+      "url": "https://en.wiktionary.org/wiki/payis#Walloon",
+      "language": "wa"
+    },
+    "ui/gtk/35b93ae761a78831": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "너비",
+      "msgid": "Width",
+      "roles": [
+        "너비"
+      ]
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "ui/gtk/60ccd6be51c892a8": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "높이",
+      "msgid": "Height",
+      "roles": [
+        "높이"
+      ]
+    },
+    "wikt-native/Walloon/cénkinme": {
+      "url": "https://en.wiktionary.org/wiki/c%C3%A9nkinme#Walloon",
+      "language": "wa"
+    },
+    "wikt-native/Walloon/mot": {
+      "url": "https://en.wiktionary.org/wiki/mot#Walloon",
+      "language": "wa"
+    },
+    "ui/gtk/05ba1407caa14510": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "단위",
+      "msgid": "Unit",
+      "roles": [
+        "단위"
+      ]
+    },
+    "wikt-fr/40082885/1": {
+      "entry": "addition",
+      "role": "덧셈",
+      "translation_section": 1,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40082885"
+    },
+    "wikt/help": {
+      "url": "https://en.wiktionary.org/wiki/help#English"
+    },
+    "ui/gtk/31c4e9becb1436f8": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "동작",
+      "msgid": "Action",
+      "roles": [
+        "동작"
+      ]
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "number-tables/walloon.htm": {
+      "language": "Walloon",
+      "sha256": "46e258bc0ceea0523c86847a826030f0185e2b9eb4095e8c67a7715bf0737a71",
+      "url": "https://www.omniglot.com/language/numbers/walloon.htm"
+    },
+    "wikt/deadline": {
+      "url": "https://en.wiktionary.org/wiki/deadline#English"
+    },
+    "ui/gtk/0e4d38536d49d9ad": {
+      "component": "po",
+      "context": "",
+      "korean": "명령행",
+      "msgid": "Command Line",
+      "roles": [
+        "명령줄"
+      ]
+    },
+    "ui/gtk/c91eb97a6a5ea42f": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "모드",
+      "msgid": "Mode",
+      "roles": [
+        "모드"
+      ]
+    },
+    "wikt/list": {
+      "url": "https://en.wiktionary.org/wiki/list#English"
+    },
+    "ui/gtk/51c7679061863427": {
+      "component": "po",
+      "context": "",
+      "korean": "바꾸기(_R)",
+      "msgid": "_Replace",
+      "roles": [
+        "바꾸기"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt-fr/39921280/1": {
+      "entry": "serveur",
+      "role": "서버",
+      "translation_section": 1,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39921280"
+    },
+    "ui/gtk/2762d4edf524f1a9": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "설정",
+      "msgid": "Settings",
+      "roles": [
+        "설정"
+      ]
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "ui/gtk/dfc52eff96d05161": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "여백",
+      "msgid": "Margin",
+      "roles": [
+        "여백"
+      ]
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/bfdc4be015b68425": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_C)",
+      "msgid": "_Connect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/nautilus/762bb841546f6657": {
+      "component": "po",
+      "context": "",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt-native/Walloon/egzimpe": {
+      "url": "https://en.wiktionary.org/wiki/egzimpe#Walloon",
+      "language": "wa"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt-fr/39960505/1": {
+      "entry": "système d’exploitation",
+      "role": "운영체제",
+      "translation_section": 1,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39960505"
+    },
+    "ui/gtk/0b99c5b0c00a3636": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "위치",
+      "msgid": "Position",
+      "roles": [
+        "위치"
+      ]
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Walloon/betchete": {
+      "url": "https://en.wiktionary.org/wiki/betchete#Walloon",
+      "language": "wa"
+    },
+    "wikt-native/Walloon/infôrmåcion": {
+      "url": "https://en.wiktionary.org/wiki/inf%C3%B4rm%C3%A5cion#Walloon",
+      "language": "wa"
+    },
+    "ui/nautilus/4efdc7308a32ade8": {
+      "component": "po",
+      "context": "",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "ui/gtk/14b30289393fb03b": {
+      "component": "po",
+      "context": "",
+      "korean": "지금(_N)",
+      "msgid": "_Now",
+      "roles": [
+        "지금"
+      ]
+    },
+    "ui/gtk/fa54b9a80dc68ae8": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "채움",
+      "msgid": "Fill",
+      "roles": [
+        "채움"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "ui/gtk/00d9ea57eea249ec": {
+      "component": "po",
+      "context": "",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "ui/gtk/ba8235817b8cc2e5": {
+      "component": "po",
+      "context": "",
+      "korean": "파일",
+      "msgid": "File",
+      "roles": [
+        "파일"
+      ]
+    },
+    "ui/gtk/3eb40d60cd9638a5": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "파일 이름",
+      "msgid": "Filename",
+      "roles": [
+        "파일명"
+      ]
+    },
+    "ui/gtk/beed4b8dd9c53e3d": {
+      "component": "po",
+      "context": "",
+      "korean": "파일시스템",
+      "msgid": "File System",
+      "roles": [
+        "파일체계"
+      ]
+    },
+    "ui/gtk/1c2b451e803c1111": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "패턴",
+      "msgid": "Pattern",
+      "roles": [
+        "패턴"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/row": {
+      "url": "https://en.wiktionary.org/wiki/row#English"
+    },
+    "wikt/screen": {
+      "url": "https://en.wiktionary.org/wiki/screen#English"
+    },
+    "wd/Q355198": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q355198.json",
+      "revision": 2576862428
+    },
+    "wikt-native/Walloon/cawete": {
+      "url": "https://en.wiktionary.org/wiki/cawete#Walloon",
+      "language": "wa"
+    },
+    "ui/gtk/bf46653e269a7507": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "활성",
+      "msgid": "Active",
+      "roles": [
+        "활성"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_mot",
+      "subject_role": "단어",
+      "attestation": [
+        "mot",
+        "wikt-native/Walloon",
+        {
+          "entry_language": "Walloon",
+          "form": "muttum",
+          "language": "la-lat",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Walloon/mot": {
+          "url": "https://en.wiktionary.org/wiki/mot#Walloon",
+          "language": "wa"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_lingaedje",
+      "subject_role": "언어",
+      "attestation": [
+        "lingaedje",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

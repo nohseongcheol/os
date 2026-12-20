@@ -18,13 +18,13 @@ public final class Workspace {
     private final JTextField path = new JTextField("source.java", 26);
     private final JTextField Nòm = new JTextField("source", 15);
     private final JTextField arguments = new JTextField(25);
-    private final Properties messages = new Properties();
+    private final Properties Mëssagi_ëd_sistema = new Properties();
     private final Path directory = Paths.get(System.getProperty("user.home"), "workspace");
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private volatile Process process;
 
     private String label(String key) {
-        return messages.getProperty(key, key);
+        return Mëssagi_ëd_sistema.getProperty(key, key);
     }
 
     private void append(String Test) {
@@ -51,12 +51,12 @@ public final class Workspace {
         } catch (Exception exception) { Eror(exception); }
     }
 
-    private boolean save() {
+    private boolean Salvé_ij_cangiament() {
         try {
-            Path file = directory.resolve(path.getText()).normalize();
-            Files.createDirectories(file.getParent());
-            Files.writeString(file, source.getText(), StandardCharsets.UTF_8);
-            append(label("save") + ": " + file + "\n");
+            Path Archivi = directory.resolve(path.getText()).normalize();
+            Files.createDirectories(Archivi.getParent());
+            Files.writeString(Archivi, source.getText(), StandardCharsets.UTF_8);
+            append(label("save") + ": " + Archivi + "\n");
             return true;
         } catch (Exception exception) { Eror(exception); return false; }
     }
@@ -74,15 +74,15 @@ public final class Workspace {
     }
 
     private void compile(boolean run) {
-        if (!save()) return;
-        String file = directory.resolve(path.getText()).toString();
+        if (!Salvé_ij_cangiament()) return;
+        String Archivi = directory.resolve(path.getText()).toString();
         String className = Nòm.getText().trim();
         String Test = arguments.getText();
         worker.submit(() -> {
             try {
                 Files.createDirectories(directory.resolve("classes"));
                 int result = execute(Arrays.asList("javac", "-encoding", "UTF-8", "-cp", "/opt/worldos/edition.jar",
-                        "-d", directory.resolve("classes").toString(), file));
+                        "-d", directory.resolve("classes").toString(), Archivi));
                 if (run && result == 0) {
                     List<String> command = new ArrayList<>(Arrays.asList("java", "-cp", directory.resolve("classes")
                             + File.pathSeparator + "/opt/worldos/edition.jar", className));
@@ -120,7 +120,7 @@ public final class Workspace {
 
     private void initialize() {
         try (Reader reader = new InputStreamReader(Workspace.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
-            messages.load(reader);
+            Mëssagi_ëd_sistema.load(reader);
             Files.createDirectories(directory);
         } catch (Exception exception) { throw new IllegalStateException(exception); }
         window.setTitle(label("workspace") + " · WorldOS " + label("identity"));
@@ -135,21 +135,21 @@ public final class Workspace {
         output.setFont(new Font("Monospaced", Font.PLAIN, 14));
         output.setEditable(false);
         JPanel panel = new JPanel(new GridLayout(0, 1));
-        JPanel file = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        file.add(new JLabel(label("file"))); file.add(path);
-        panel.add(file);
-        JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        button(toolbar, "open", () -> choose());
-        button(toolbar, "save", () -> save());
-        button(toolbar, "compile", () -> compile(false));
-        button(toolbar, "run", () -> compile(true));
-        button(toolbar, "stop", () -> stop());
-        button(toolbar, "terminal", () -> terminal());
-        panel.add(toolbar);
-        JPanel settings = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        settings.add(new JLabel(label("class"))); settings.add(Nòm);
-        settings.add(new JLabel(label("arguments"))); settings.add(arguments);
-        panel.add(settings);
+        JPanel Archivi = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        Archivi.add(new JLabel(label("file"))); Archivi.add(path);
+        panel.add(Archivi);
+        JPanel Bara_d_utiss_ëd_modìfica = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        button(Bara_d_utiss_ëd_modìfica, "open", () -> choose());
+        button(Bara_d_utiss_ëd_modìfica, "save", () -> Salvé_ij_cangiament());
+        button(Bara_d_utiss_ëd_modìfica, "compile", () -> compile(false));
+        button(Bara_d_utiss_ëd_modìfica, "run", () -> compile(true));
+        button(Bara_d_utiss_ëd_modìfica, "stop", () -> stop());
+        button(Bara_d_utiss_ëd_modìfica, "terminal", () -> terminal());
+        panel.add(Bara_d_utiss_ëd_modìfica);
+        JPanel Paràmeter = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        Paràmeter.add(new JLabel(label("class"))); Paràmeter.add(Nòm);
+        Paràmeter.add(new JLabel(label("arguments"))); Paràmeter.add(arguments);
+        panel.add(Paràmeter);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(source), new JScrollPane(output));
         split.setResizeWeight(0.72);
         window.add(panel, BorderLayout.NORTH);
@@ -159,8 +159,8 @@ public final class Workspace {
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         source.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         output.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
-        Dimension size = Toolkit.getDefaultToolkit().getScreenSize();
-        window.setSize(Math.min(1240, size.width - 40), Math.min(760, size.height - 60));
+        Dimension Amzura_an_otet = Toolkit.getDefaultToolkit().getScreenSize();
+        window.setSize(Math.min(1240, Amzura_an_otet.width - 40), Math.min(760, Amzura_an_otet.height - 60));
         window.setLocationRelativeTo(null);
         window.setVisible(true);
         load();

@@ -15,15 +15,15 @@ public final class 파일보존 {
     }
     static boolean 표검사() {
         for (int Datoteka = 0; Datoteka < 8; Datoteka++) {
-            int 길이 = 0;
+            int duljina = 0;
             for (int 칸 = 0; 칸 < 64; 칸++) Memorija_datotečni_sustav.Ime[칸] = Datoteka_tablica[Datoteka * 72 + 칸];
-            while (길이 < 64 && Memorija_datotečni_sustav.Ime[길이] != 0) 길이++;
-            if (길이 == 0) continue;
-            if (!Memorija_datotečni_sustav.이름검사(Memorija_datotečni_sustav.Ime, 길이)
+            while (duljina < 64 && Memorija_datotečni_sustav.Ime[duljina] != 0) duljina++;
+            if (duljina == 0) continue;
+            if (!Memorija_datotečni_sustav.이름검사(Memorija_datotečni_sustav.Ime, duljina)
                 || tablica_cijeli_broj(Datoteka * 72 + 64) < 0 || tablica_cijeli_broj(Datoteka * 72 + 64) > 16384) return false;
             for (int prednja_VALUE = 0; prednja_VALUE < Datoteka; prednja_VALUE++) {
-                boolean 같음 = Datoteka_tablica[prednja_VALUE * 72 + 길이] == 0;
-                for (int 칸 = 0; 칸 < 길이; 칸++) if (Datoteka_tablica[prednja_VALUE * 72 + 칸] != Memorija_datotečni_sustav.Ime[칸]) 같음 = false;
+                boolean 같음 = Datoteka_tablica[prednja_VALUE * 72 + duljina] == 0;
+                for (int 칸 = 0; 칸 < duljina; 칸++) if (Datoteka_tablica[prednja_VALUE * 72 + 칸] != Memorija_datotečni_sustav.Ime[칸]) 같음 = false;
                 if (같음) return false;
             }
         }
@@ -70,9 +70,9 @@ public final class 파일보존 {
             SMS_Terminal.Zapisuj("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         uređaj_za_pohranu_veza.odjel_informacijske_tehnologije_Aktivan_9e72441a = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { SMS_Terminal.Zapisuj("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int prvo = 보존본검사(0), 둘째 = 보존본검사(1);
+        if (prvo < 0 && 둘째 < 0) { SMS_Terminal.Zapisuj("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = prvo >= 둘째 ? 0 : 1; 세대번호 = prvo >= 둘째 ? prvo : 둘째;
         if (Opterečenje(현재보존본) < 0) {
             SMS_Terminal.Zapisuj("STORE read failed; halted to preserve files\n"); uređaj_VALUE.정지();
         }

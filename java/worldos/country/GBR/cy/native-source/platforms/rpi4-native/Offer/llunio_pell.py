@@ -22,10 +22,10 @@ def Creu_pell(prosiect_gwraidd, 번역기, Archif_offeryn, Gosodiadau, Gweithred
     인수 = Gosodiadau + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', prosiect_gwraidd / 'pell_VALUE', '-I', Allbwn, '-I', diogel_cragen,
                     '-I', cyfrinair_VALUE / 'inc', '-I', cyfrinair_VALUE / 'src', '-isystem', '/usr/include/newlib']
-    def 묶기(Enw, llwybr_Rhestr, 접두):
+    def 묶기(Enw, llwybr_Rhestr, Rhagddodiad):
         목적들 = []
         for LLWYBR in llwybr_Rhestr:
-            cyrchfan_VALUE = Allbwn / (접두 + LLWYBR.stem + '.o')
+            cyrchfan_VALUE = Allbwn / (Rhagddodiad + LLWYBR.stem + '.o')
             Gweithredu_gorchymyn([번역기] + 인수 + ['-c', LLWYBR, '-o', cyrchfan_VALUE])
             목적들.append(cyrchfan_VALUE)
         with tempfile.TemporaryDirectory(dir=str(Allbwn)) as 임시:

@@ -1,4 +1,4 @@
-"""독립된 بومی ABI ELF64와 로더 رد_کردن_مقدار 시험 자료를 만든다."""
+"""독립된 بومی ABI ELF64와 로더 رد_کردن_مقدار آزمونها 자료를 만든다."""
 import struct
 import tempfile
 from pathlib import Path
@@ -29,12 +29,12 @@ def ایجاد_کاربر_فضا(جذر_مسیر, مخزن_مسیر, 시언어�
         اجرا_فرمان([연결편집기, '-T', 원본자료 / 'پیوند_پیمایش.ld', '-z', 'max-page-size=4096', '-o', 출력결과 / (نام + '.elf'),
              출력결과 / 'start.o', 출력결과 / 'runtime.o', 출력결과 / (نام + '.o'), ساخت_مسیر / 'libposix-kor-user.a'])
     자바라이브러리만들기(جذر_مسیر, اجرا_فرمان)
-    # 기존 بومی Java 컴파일러/JVM을 별도의 EL0 ELF로 재사용한다.
+    # 기존 بومی Java ترجمیسال/JVM을 별도의 EL0 ELF로 재사용한다.
     with tempfile.TemporaryDirectory(prefix='java-tools-', dir=str(ساخت_مسیر)) as 작업경로:
         کلاس_مسیر = Path(작업경로)
         اجرا_فرمان(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', کلاس_مسیر, '-sourcepath', کلاس_مسیر, '-d', کلاس_مسیر] +
-            [داده_ها_مرتب_کردن for داده_ها_مرتب_کردن in sorted((مخزن_مسیر / 'os/کاربر/자바').glob('*.java')) if داده_ها_مرتب_کردن.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [داده_ها_مرتب_کردن for داده_ها_مرتب_کردن in sorted((مخزن_مسیر / 'os/کاربر/جاوا').glob('*.java')) if داده_ها_مرتب_کردن.name != '자바가상기계.java'] + sorted((원본자료 / 'جاوا').glob('*.java')))
         اجرا_فرمان(['sh', مخزن_مسیر / 'compiler/미리번역.sh', '--entry', 'ابزار_ورودی.اجرا_2',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(کلاس_مسیر.glob('*.class')))
     압축해제경로 = جذر_مسیر / 'vendor/uzlib'

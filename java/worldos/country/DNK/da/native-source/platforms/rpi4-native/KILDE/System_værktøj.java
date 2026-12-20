@@ -2,16 +2,16 @@
 /** faktisk_data kerne_VÆRDI 상태를 읽는 IPv4·ICMP·작업·Hukommelse_VÆRDI·RAM lager_rod 관리 Kommando. */
 public final class System_værktøj {
     static int mail_VÆRDI;
-    static boolean 같음(int INDEKS, String Ord_sms) { return 명령해석기.같음(INDEKS, Ord_sms); }
-    static int vare_TÆL() { return 명령해석기.token_TÆL; }
-    static void fejl_VÆRDI(String Vigtigt_eb81d7d9) { 명령해석기.KR=2; 단말.Skrive(Vigtigt_eb81d7d9); 단말.문자(10); }
-    static void fejl(int VÆRDI) { 명령해석기.fejl(VÆRDI); }
+    static boolean 같음(int INDEKS, String Ord_sms) { return skal.같음(INDEKS, Ord_sms); }
+    static int vare_TÆL() { return skal.token_TÆL; }
+    static void fejl_VÆRDI(String Vigtigt_eb81d7d9) { skal.KR=2; 단말.Skrive(Vigtigt_eb81d7d9); 단말.문자(10); }
+    static void fejl(int VÆRDI) { skal.fejl(VÆRDI); }
     static void tal_post(String Navn, int VÆRDI) { 단말.Skrive(Navn); 단말.tal(VÆRDI); 단말.문자(10); }
     static int ciffer_VÆRDI(int INDEKS, int 한도) {
-        if (INDEKS>=vare_TÆL() || 명령해석기.varighed_VÆRDI[INDEKS]==0) return -1;
+        if (INDEKS>=vare_TÆL() || skal.varighed_VÆRDI[INDEKS]==0) return -1;
         int VÆRDI=0;
-        for (int 순번=0; 순번<명령해석기.varighed_VÆRDI[INDEKS]; 순번++) {
-            int tegn_VÆRDI=명령해석기.token_VÆRDI[명령해석기.시작점[INDEKS]+순번]-'0';
+        for (int 순번=0; 순번<skal.varighed_VÆRDI[INDEKS]; 순번++) {
+            int tegn_VÆRDI=skal.token_VÆRDI[skal.시작점[INDEKS]+순번]-'0';
             if (tegn_VÆRDI<0 || tegn_VÆRDI>9 || VÆRDI>(한도-tegn_VÆRDI)/10) return -1;
             VÆRDI=VÆRDI*10+tegn_VÆRDI;
         }
@@ -20,8 +20,8 @@ public final class System_værktøj {
     static boolean 주소읽기(int INDEKS) {
         if (INDEKS>=vare_TÆL()) return false;
         int VÆRDI=0, del_VÆRDI=0, ciffer_TÆL=0, pege_TÆL=0;
-        for (int 순번=0; 순번<명령해석기.varighed_VÆRDI[INDEKS]; 순번++) {
-            int tegn_VÆRDI=명령해석기.token_VÆRDI[명령해석기.시작점[INDEKS]+순번];
+        for (int 순번=0; 순번<skal.varighed_VÆRDI[INDEKS]; 순번++) {
+            int tegn_VÆRDI=skal.token_VÆRDI[skal.시작점[INDEKS]+순번];
             if (tegn_VÆRDI=='.') { if (ciffer_TÆL==0 || ++pege_TÆL>3) return false; VÆRDI=(VÆRDI<<8)|del_VÆRDI; del_VÆRDI=ciffer_TÆL=0; }
             else { if (tegn_VÆRDI<'0' || tegn_VÆRDI>'9' || ++ciffer_TÆL>3) return false; del_VÆRDI=del_VÆRDI*10+tegn_VÆRDI-'0'; if(del_VÆRDI>255)return false; }
         }
@@ -74,42 +74,42 @@ public final class System_værktøj {
         }
         단말.Skrive("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
-    static boolean ventetilstand(int 밀리초) {
-        int Kør_2=Tavle.밀리초();
-        while(Tavle.밀리초()-Kør_2<밀리초) {
+    static boolean ventetilstand(int millisekund) {
+        int Kør_2=Tavle.millisekund();
+        while(Tavle.millisekund()-Kør_2<millisekund) {
             if(셸입출력.it_interaktiv()!=0){int tegn_VÆRDI=Tavle.직렬읽기();if(tegn_VÆRDI==3 || tegn_VÆRDI=='q' || tegn_VÆRDI=='Q' || tegn_VÆRDI==27 || tegn_VÆRDI==-4096)return false;}
             Tavle.AFKAST_CPU();
         }
         return true;
     }
     static void test_svar() {
-        int gentagelse_TÆL=4, 제한=1000, mål=-1;
+        int gentagelse_TÆL=4, Begrænsning=1000, mål=-1;
         for(int positionsindeks=1;positionsindeks<vare_TÆL();positionsindeks++) {
             if(같음(positionsindeks,"-c")){gentagelse_TÆL=ciffer_VÆRDI(++positionsindeks,100);if(gentagelse_TÆL<1){fejl_VÆRDI("ping: -c 1..100");return;}}
-            else if(같음(positionsindeks,"-W")){제한=ciffer_VÆRDI(++positionsindeks,10);if(제한<1){fejl_VÆRDI("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(mål<0)mål=positionsindeks;else{fejl_VÆRDI("사용법: ping [-c gentagelse_TÆL] [-W 초] IPv4");return;}
+            else if(같음(positionsindeks,"-W")){Begrænsning=ciffer_VÆRDI(++positionsindeks,10);if(Begrænsning<1){fejl_VÆRDI("ping: -W 1..10 seconds");return;}Begrænsning*=1000;}
+            else if(mål<0)mål=positionsindeks;else{fejl_VÆRDI("사용법: ping [-c gentagelse_TÆL] [-W sekund] IPv4");return;}
         }
         if(mål<0 || !주소읽기(mål)){fejl_VÆRDI("ping: an IPv4 address is required (DNS is not configured)");return;}
         int mail=mail_VÆRDI, 보낸수=0, MODTAGET_VED_UDLØB_TÆL=0, 누적=0, 최솟값=100000, 최댓값=0;
         단말.Skrive("PING ");skrive_mail(mail);단말.Skrive(" 32 ICMP bytes\n");
-        boolean 계속=true;
-        for(int ordre_VÆRDI=1;ordre_VÆRDI<=gentagelse_TÆL && 계속;ordre_VÆRDI++) {
+        boolean Fortsæt=true;
+        for(int ordre_VÆRDI=1;ordre_VÆRDI<=gentagelse_TÆL && Fortsæt;ordre_VÆRDI++) {
             int 처리값=Tavle.maile_svar(mail,ordre_VÆRDI);
             if(처리값<0){fejl(처리값);break;}보낸수++;
-            int Kør_2=Tavle.밀리초();
-            while(Tavle.응답읽기(0)==-11 && Tavle.밀리초()-Kør_2<제한)if(!ventetilstand(1)){계속=false;break;}
-            if(!계속)break;
+            int Kør_2=Tavle.millisekund();
+            while(Tavle.응답읽기(0)==-11 && Tavle.millisekund()-Kør_2<Begrænsning)if(!ventetilstand(1)){Fortsæt=false;break;}
+            if(!Fortsæt)break;
             if(Tavle.응답읽기(0)==0){
                 int TID_VÆRDI=Tavle.응답읽기(1);MODTAGET_VED_UDLØB_TÆL++;누적+=TID_VÆRDI;if(TID_VÆRDI<최솟값)최솟값=TID_VÆRDI;if(TID_VÆRDI>최댓값)최댓값=TID_VÆRDI;
                 단말.Skrive("32 bytes from ");skrive_mail(mail);단말.Skrive(" seq=");단말.tal(ordre_VÆRDI);단말.Skrive(" ttl=");단말.tal(Tavle.응답읽기(2));단말.Skrive(" time=");단말.tal(TID_VÆRDI);단말.Skrive(" ms\n");
             }else{단말.Skrive("Request timeout seq=");단말.tal(ordre_VÆRDI);단말.문자(10);}
-            if(ordre_VÆRDI<gentagelse_TÆL)계속=ventetilstand(200);
+            if(ordre_VÆRDI<gentagelse_TÆL)Fortsæt=ventetilstand(200);
         }
         단말.tal(보낸수);단말.Skrive(" transmitted, ");단말.tal(MODTAGET_VED_UDLØB_TÆL);단말.Skrive(" received, ");단말.tal(보낸수==0?100:(보낸수-MODTAGET_VED_UDLØB_TÆL)*100/보낸수);단말.Skrive("% packet loss\n");
         if(MODTAGET_VED_UDLØB_TÆL>0){단말.Skrive("rtt min/avg/max = ");단말.tal(최솟값);단말.문자('/');단말.tal(누적/MODTAGET_VED_UDLØB_TÆL);단말.문자('/');단말.tal(최댓값);단말.Skrive(" ms\n");}
-        명령해석기.KR=계속?(MODTAGET_VED_UDLØB_TÆL==0?1:0):130;
+        skal.KR=Fortsæt?(MODTAGET_VED_UDLØB_TÆL==0?1:0):130;
     }
-    static void vise_Aktivitet() { 단말.Skrive("up ");단말.tal(Tavle.밀리초()/1000);단말.Skrive(" seconds\n"); }
+    static void vise_Aktivitet() { 단말.Skrive("up ");단말.tal(Tavle.millisekund()/1000);단말.Skrive(" seconds\n"); }
     static void vise_Hukommelse() {
         tal_post("ARM RAM KiB (firmware): ",Tavle.forespørge_System(0,0));
         tal_post("Kernel image+BSS+stack KiB: ",Tavle.forespørge_System(1,0));
@@ -123,7 +123,7 @@ public final class System_værktøj {
     }
     static void vise_Tasks() {
         단말.Skrive("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.Skrive("1 - RUN - - ");단말.tal(Tavle.밀리초());단말.Skrive(" kernel/shell\n");
+        단말.Skrive("1 - RUN - - ");단말.tal(Tavle.millisekund());단말.Skrive(" kernel/shell\n");
         for(int INDEKS=1;INDEKS<3;INDEKS++)if(Tavle.job_status(INDEKS)>0){단말.tal(INDEKS+1);단말.Skrive(" - READY 64 - - kernel-task\n");}
         for(int INDEKS=0;INDEKS<4;INDEKS++){
             int status_VÆRDI=Tavle.forespørge_System(20,INDEKS);if(status_VÆRDI==0)continue;
@@ -153,7 +153,7 @@ public final class System_værktøj {
     }
     static void vise_hjælp() {
         단말.Skrive("--- Network / system commands ---\n");
-        for(int INDEKS=0;INDEKS<12;INDEKS++){단말.Skrive(Standard_Ord(INDEKS));단말.Skrive(" / ");단말.Skrive(관리명령.Ord_sms(INDEKS));단말.Skrive(" : ");단말.Skrive(관리명령.설명(INDEKS));단말.문자(10);}
+        for(int INDEKS=0;INDEKS<12;INDEKS++){단말.Skrive(Standard_Ord(INDEKS));단말.Skrive(" / ");단말.Skrive(관리명령.Ord_sms(INDEKS));단말.Skrive(" : ");단말.Skrive(관리명령.Beskrivelse(INDEKS));단말.문자(10);}
         단말.Skrive("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.Skrive("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.Skrive("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");
@@ -163,7 +163,7 @@ public final class System_værktøj {
         for(int INDEKS=0;INDEKS<12;INDEKS++)if(같음(0,Standard_Ord(INDEKS)) || 같음(0,관리명령.Ord_sms(INDEKS)))Kommando=INDEKS;
         if(같음(0,"ifconfig"))Kommando=0;if(같음(0,"ss"))Kommando=4;
         if(Kommando<0)return false;
-        if(Kommando==11){if(같음(1,"net") || 같음(1,"system"))vise_hjælp();else if(같음(1,"ko") || 같음(1,"input"))명령해석기.한글도움말();else 명령해석기.vise_hjælp();return true;}
+        if(Kommando==11){if(같음(1,"net") || 같음(1,"system"))vise_hjælp();else if(같음(1,"ko") || 같음(1,"input"))skal.한글도움말();else skal.vise_hjælp();return true;}
         if(Kommando==0 || Kommando==1)netværk_kommando(Kommando==1);
         else if(Kommando==2)test_svar();
         else if(Kommando==6)vise_status_bf9821b5();

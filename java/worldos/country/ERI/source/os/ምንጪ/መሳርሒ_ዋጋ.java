@@ -21,7 +21,7 @@ public final class መሳርሒ_ዋጋ {
     public static native void ኣዳልው_ተጠቃሚ_መተግበሪ();
     public static native void ተጠቃሚ_ኣልግስ_ትሕዝቶታት();
     public static native int ኣኺድ_ተጠቃሚ_መተግበሪ(int ምእታው_ኣድራሻ, int 스택주소);
-    public static native int 밀리초();
+    public static native int ሚሊሴኮንድ();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

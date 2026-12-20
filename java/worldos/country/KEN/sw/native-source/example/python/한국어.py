@@ -13,10 +13,10 @@ namba_kamili = int
 다시시도오류 = 11
 
 class mfumo_kosa(OSError):
-    def __init__(자신, kielezo, 설명="mfumo_endeshi 작업에 실패했습니다."):
-        super().__init__(kielezo, 설명)
+    def __init__(자신, kielezo, Maelezo="mfumo_endeshi 작업에 실패했습니다."):
+        super().__init__(kielezo, Maelezo)
         자신.kielezo = kielezo
-        자신.설명 = 설명
+        자신.Maelezo = Maelezo
 
 def 운영호출(KITENDAKAZI_thamani, *인수):
     try:
@@ -64,4 +64,4 @@ def 화면크기():
 def 그림기다리기():
     return 운영호출(mfumo_endeshi.wait_key)
 
-밀리초 = mfumo_endeshi.ticks_ms
+millisekunde = mfumo_endeshi.ticks_ms

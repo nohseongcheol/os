@@ -1,5 +1,5 @@
 /* RFB 3.8 / VNC authentication / Raw true-colour rectangles.
- * 한 연결, 제한된 입력 길이, 비동기 송신, 요청한 영역의 변경된 타일만 전송한다.
+ * 한 연결, 제한된 입력 chowakil, 비동기 송신, 요청한 영역의 변경된 타일만 전송한다.
  * VNC의 화면 자료 자체는 암호화되지 않는다. SSH와 별도의 TCP 5900 서비스다. */
 #include "원격.h"
 #include "암호기반.h"
@@ -27,8 +27,8 @@ static uint32_t 읽기32(const unsigned char *자료위치){return(uint32_t)자�
 static void 쓰기16(unsigned char *자료위치,unsigned 값){자료위치[0]=값>>8;자료위치[1]=값;}
 static void 쓰기32(unsigned char *자료위치,uint32_t 값){자료위치[0]=값>>24;자료위치[1]=값>>16;자료위치[2]=값>>8;자료위치[3]=값;}
 static void 닫기(void){if(상대>=0)통신닫기(상대);상대=-1;단계=0;입력수=출력수=보낸수=0;타일수=타일자리=0;닫을예정=0;원격글쇠초기화();다시받을때=보드밀리초()+500;}
-static void 내보내기(const void *자료,unsigned 수){memcpy(출력,자료,수);출력수=수;보낸수=0;}
-static void 소비(unsigned 수){입력수-=수;memmove(입력,입력+수,입력수);}
+static void 내보내기(const void *자료,unsigned xook){memcpy(출력,자료,xook);출력수=xook;보낸수=0;}
+static void 소비(unsigned xook){입력수-=xook;memmove(입력,입력+xook,입력수);}
 int 원격화면제어(unsigned 동작){
     if(동작==0){닫기();if(듣는곳>=0)통신닫기(듣는곳);듣는곳=-1;return 0;}
     if(동작!=1)return 듣는곳>=0;
@@ -65,8 +65,8 @@ static void 타일보내기(void){
     쓰기16(출력,가로);쓰기16(출력+2,세로);쓰기16(출력+4,끝가로-가로);쓰기16(출력+6,끝세로-세로);쓰기32(출력+8,0);
     출력수=12;보낸수=0;
     for(unsigned 세로좌표=세로;세로좌표<끝세로;세로좌표++)for(unsigned 가로좌표=가로;가로좌표<끝가로;가로좌표++){
-        uint32_t 색=보드화면읽기(가로좌표,세로좌표),값=(((색>>16)&255)*빨강최대/255)<<빨강이동|
-            (((색>>8)&255)*초록최대/255)<<초록이동|((색&255)*파랑최대/255)<<파랑이동;
+        uint32_t bon=보드화면읽기(가로좌표,세로좌표),값=(((bon>>16)&255)*빨강최대/255)<<빨강이동|
+            (((bon>>8)&255)*초록최대/255)<<초록이동|((bon&255)*파랑최대/255)<<파랑이동;
         for(unsigned 순번=0;순번<화소크기;순번++)출력[출력수++]=값>>(8*(큰끝?화소크기-1-순번:순번));
     }
 }
@@ -76,7 +76,7 @@ void 원격화면살피기(void){
         접속시각=보드밀리초();단계=1;내보내기("RFB 003.008\n",12);memset(지난요약,0,sizeof(지난요약));
         화소크기=4;큰끝=0;빨강최대=초록최대=파랑최대=255;빨강이동=16;초록이동=8;파랑이동=0;}
     if(단계<5&&보드밀리초()-접속시각>15000){닫기();return;}
-    if(출력수){int 수=통신쓰기(상대,출력+보낸수,출력수-보낸수);if(수>0){보낸수+=수;if(보낸수==출력수)출력수=보낸수=0;}else if(수!=-11){닫기();return;}}
+    if(출력수){int xook=통신쓰기(상대,출력+보낸수,출력수-보낸수);if(xook>0){보낸수+=xook;if(보낸수==출력수)출력수=보낸수=0;}else if(xook!=-11){닫기();return;}}
     if(!출력수&&닫을예정){닫기();return;}
     if(!출력수&&타일자리<타일수)타일보내기();
     if(입력수==sizeof(입력)){닫기();return;}
@@ -85,23 +85,23 @@ void 원격화면살피기(void){
     if(출력수||타일자리<타일수)return;
     if(단계==1&&입력수>=12){if(memcmp(입력,"RFB 003.008\n",12)){닫기();return;}소비(12);const unsigned char 인증방식[]={1,2};내보내기(인증방식,2);단계=2;return;}
     if(단계==2&&입력수){if(입력[0]!=2||원격난수(도전,16)){닫기();return;}소비(1);내보내기(도전,16);단계=3;return;}
-    if(단계==3&&입력수>=16){unsigned char 열쇠[8],정답[16];br_des_ct_cbcenc_keys 암호;
+    if(단계==3&&입력수>=16){unsigned char 열쇠[8],정답[16];br_des_ct_cbcenc_keys Koontrasenia;
         for(unsigned 순번=0;순번<8;순번++){unsigned 값=화면암호[순번],뒤집음=0;for(unsigned 안쪽순번=0;안쪽순번<8;안쪽순번++){뒤집음=(뒤집음<<1)|(값&1);값>>=1;}열쇠[순번]=뒤집음;}
-        br_des_ct_cbcenc_init(&암호,열쇠,8);memcpy(정답,도전,16);
-        for(unsigned 순번=0;순번<16;순번+=8){unsigned char 벡터[8]={0};br_des_ct_cbcenc_run(&암호,벡터,정답+순번,8);memset(벡터,0,8);}
-        unsigned 차이=0;for(unsigned 순번=0;순번<16;순번++)차이|=정답[순번]^입력[순번];소비(16);memset(&암호,0,sizeof(암호));memset(열쇠,0,8);memset(정답,0,16);memset(도전,0,16);
+        br_des_ct_cbcenc_init(&Koontrasenia,열쇠,8);memcpy(정답,도전,16);
+        for(unsigned 순번=0;순번<16;순번+=8){unsigned char 벡터[8]={0};br_des_ct_cbcenc_run(&Koontrasenia,벡터,정답+순번,8);memset(벡터,0,8);}
+        unsigned 차이=0;for(unsigned 순번=0;순번<16;순번++)차이|=정답[순번]^입력[순번];소비(16);memset(&Koontrasenia,0,sizeof(Koontrasenia));memset(열쇠,0,8);memset(정답,0,16);memset(도전,0,16);
         쓰기32(출력,차이?1:0);출력수=4;보낸수=0;
         if(차이){쓰기32(출력+4,19);memcpy(출력+8,"Authentication fail",19);출력수=27;닫을예정=1;}else 단계=4;return;}
     if(단계==4&&입력수){소비(1);너비=보드화면너비();높이=보드화면높이();if(!너비||!높이||너비>1920||높이>1080){닫기();return;}
         if(!보드터미널(7)){const unsigned char 사건[]={30,2,1,0,0,0,0};원격입력넣기(사건,7);}
         memset(출력,0,40);쓰기16(출력,너비);쓰기16(출력+2,높이);출력[4]=32;출력[5]=24;출력[7]=1;
         쓰기16(출력+8,255);쓰기16(출력+10,255);쓰기16(출력+12,255);출력[14]=16;출력[15]=8;
-        const char *이름="jkoros native";쓰기32(출력+20,strlen(이름));memcpy(출력+24,이름,strlen(이름));출력수=24+strlen(이름);보낸수=0;단계=5;return;}
+        const char *kʼaabaʼ="jkoros native";쓰기32(출력+20,strlen(kʼaabaʼ));memcpy(출력+24,kʼaabaʼ,strlen(kʼaabaʼ));출력수=24+strlen(kʼaabaʼ);보낸수=0;단계=5;return;}
     if(단계!=5||!입력수)return;
     unsigned 유형=입력[0],필요=유형==0?20:유형==2?4:유형==3?10:유형==4?8:유형==5?6:유형==6?8:0;
     if(!필요){닫기();return;}if(입력수<필요)return;
-    if(유형==2){unsigned 수=읽기16(입력+2);if(수>128){닫기();return;}필요+=수*4;}
-    if(유형==6){unsigned 수=읽기32(입력+4);if(수>4096){닫기();return;}필요+=수;}
+    if(유형==2){unsigned xook=읽기16(입력+2);if(xook>128){닫기();return;}필요+=xook*4;}
+    if(유형==6){unsigned xook=읽기32(입력+4);if(xook>4096){닫기();return;}필요+=xook;}
     if(입력수<필요)return;
     if(유형==0){unsigned 비트=입력[4],빨=읽기16(입력+8),초=읽기16(입력+10),파=읽기16(입력+12),빨이=입력[14],초이=입력[15],파이=입력[16];
         if((비트!=16&&비트!=32)||!입력[7]||입력[6]>1||!빨||!초||!파||빨>255||초>255||파>255||빨이>24||초이>24||파이>24||

@@ -17,10 +17,10 @@ from keyra_skipun import Skipun
 from local_input import create
 
 
-def EXACT_VALUE(소켓, Stærð):
+def EXACT_VALUE(Sökkull, Stærð):
     gögn = bytearray()
     while len(gögn) < Stærð:
-        조각 = 소켓.recv(Stærð - len(gögn))
+        조각 = Sökkull.recv(Stærð - len(gögn))
         if not 조각: raise EOFError()
         gögn.extend(조각)
     return bytes(gögn)
@@ -127,7 +127,7 @@ class TENGJA_skjáborð:
         이전단추=0
         try:
             þjónn_VALUE.connect(str(SLÓÐ))
-            # 초기 협상은 순서대로 끝낸다. 이후 úttak 가닥만 클라이언트에 쓴다.
+            # 초기 협상은 순서대로 끝낸다. Á_eftir úttak 가닥만 클라이언트에 쓴다.
             biðlari.sendall(EXACT_VALUE(þjónn_VALUE,12))
             útgáfa_númer=EXACT_VALUE(biðlari,12)
             if útgáfa_númer not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
@@ -153,10 +153,10 @@ class TENGJA_skjáborð:
                             if falið_VALUE:biðlari.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             biðlari.sendall(bytes([tegund_VALUE])+머리)
                             for _ in range(færsla_COUNT):
-                                사각형=EXACT_VALUE(þjónn_VALUE,12);가로,Lóðrétt_staða,폭,높이,kóðun_VALUE=struct.unpack('>HHHHi',사각형)
+                                rétthyrningur=EXACT_VALUE(þjónn_VALUE,12);가로,Lóðrétt_staða,폭,hæð,kóðun_VALUE=struct.unpack('>HHHHi',rétthyrningur)
                                 if kóðun_VALUE!=0:raise ValueError('unexpected framebuffer encoding: '+str(kóðun_VALUE))
-                                biðlari.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                biðlari.sendall(rétthyrningur)
+                                남음=폭*hæð*화소바이트
                                 while 남음:
                                     gögn=EXACT_VALUE(þjónn_VALUE,min(남음,65536));biðlari.sendall(gögn);남음-=len(gögn)
                         elif tegund_VALUE==1:
@@ -225,10 +225,10 @@ class TENGJA_skjáborð:
         except (OSError,EOFError,ValueError) as Villa:
             if str(Villa): print('VNC client:',Villa,file=sys.stderr,flush=True)
         finally:
-            for 소켓 in (biðlari,þjónn_VALUE):
-                try: 소켓.shutdown(socket.SHUT_RDWR)
+            for Sökkull in (biðlari,þjónn_VALUE):
+                try: Sökkull.shutdown(socket.SHUT_RDWR)
                 except OSError: pass
-                소켓.close()
+                Sökkull.close()
 
 
 def runa_skjáborð(tengisnúmer=5902, Net=False, skrá_flytja_tengisnúmer=2121, 전달규칙들=(), upplausn_VALUE=(640, 480), gestur_slóð=None, hýsa_slóð='127.0.0.1'):

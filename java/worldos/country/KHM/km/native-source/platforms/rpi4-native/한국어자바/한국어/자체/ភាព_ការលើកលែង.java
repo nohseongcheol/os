@@ -4,6 +4,6 @@ package 한국어.자체;
 /** 한국어로 ការប្រកាស·던지기·잡기를 할 수 있는 ភាព_ការលើកលែង. */
 public class ភាព_ការលើកលែង extends java.lang.IllegalStateException {
     public ភាព_ការលើកលែង() { super(); }
-    public ភាព_ការលើកលែង(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public ភាព_ការលើកលែង(String ការពិពណ៌នា) { super(ការពិពណ៌នា); }
+    public String ការពិពណ៌នា() { return getMessage(); }
 }

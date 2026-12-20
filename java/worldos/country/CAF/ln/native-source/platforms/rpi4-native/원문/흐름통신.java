@@ -18,7 +18,7 @@ public final class 흐름통신 {
         if (사용중(접속번호)) return -98; 창구[반복자리] = 접속번호; 묶임[반복자리] = 1; 상태[반복자리] = 2; return 0;
     }
     public static int 듣기(int 열린파일번호, int 연결대기한도) { int 반복자리 = 확인(열린파일번호); if (반복자리 < 0) return -9; if (상태[반복자리] != 2 || 연결대기한도 < 1) return -22; 상태[반복자리] = 3; return 0; }
-    public static int 연결(int 열린파일번호, int 통신주소, int 접속번호) {
+    public static int Konekte(int 열린파일번호, int 통신주소, int 접속번호) {
         int 반복자리 = 확인(열린파일번호); if (반복자리 < 0) return -9; if (통신주소 != 0x7f000001) return -101;
         if (접속번호 < 1 || 접속번호 > 65535 || 상태[반복자리] > 2) return -22;
         int 수신쪽 = -1; for (int 안쪽자리 = 0; 안쪽자리 < 16; 안쪽자리++) if (상태[안쪽자리] == 3 && 창구[안쪽자리] == 접속번호) 수신쪽 = 안쪽자리;

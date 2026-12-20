@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java klasa_VALUE 파일에서 독립 ARM64 커널용 C 원문을 만든다. organizator JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Prevođenje_greška extends RuntimeException {
-        Prevođenje_greška(String 설명) { super(설명); }
+        Prevođenje_greška(String Opis) { super(Opis); }
     }
     static final class podaci_Čitač {
         final byte[] podaci;
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (komanda_podaci.Pozicija % 4 != 0) komanda_podaci.한바이트();
                 int zadana_vrijednost = komanda_podaci.네바이트(); Ispis.add("a = POP();");
                 if (Naredba == 170) {
-                    int 아래 = komanda_podaci.네바이트(), 위 = komanda_podaci.네바이트(); long stavka_COUNT = (long)위 - 아래 + 1;
+                    int Dno = komanda_podaci.네바이트(), Vrh = komanda_podaci.네바이트(); long stavka_COUNT = (long)Vrh - Dno + 1;
                     if (stavka_COUNT < 1 || stavka_COUNT > (komanda_podaci.podaci.length - komanda_podaci.Pozicija) / 4) throw new Prevođenje_greška("switch isječak GRESKA");
-                    for (long VALUE = 아래; VALUE <= 위; VALUE++) 분기넣기(Ispis, ogranak_spisak, Pozicija, komanda_podaci.네바이트(), "(int32_t)a == (" + VALUE + ")");
+                    for (long VALUE = Dno; VALUE <= Vrh; VALUE++) 분기넣기(Ispis, ogranak_spisak, Pozicija, komanda_podaci.네바이트(), "(int32_t)a == (" + VALUE + ")");
                 } else {
                     int stavka_COUNT = komanda_podaci.네바이트(), 앞값 = 0;
                     if (stavka_COUNT < 0 || stavka_COUNT > (komanda_podaci.podaci.length - komanda_podaci.Pozicija) / 8) throw new Prevođenje_greška("switch Veličina GRESKA");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = 토막식.matcher(IZVOR); StringBuffer mjera = new StringBuffer();
         while (찾개.find()) {
-            String Naziv = 찾개.group(), 새이름 = Naziv;
+            String Naziv = 찾개.group(), Novi_naziv = Naziv;
             if (!Naziv.startsWith("//") && !Naziv.startsWith("/*") && !Naziv.startsWith("\"") && !Naziv.startsWith("'") && !공개이름.contains(Naziv)) {
-                새이름 = naziv_tabela.getOrDefault(Naziv, Naziv);
-                if (Naziv.matches("a[0-9]+")) 새이름 = "Argumenti" + Naziv.substring(1);
-                if (Naziv.matches("b[0-9]+")) 새이름 = "ogranak" + Naziv.substring(1);
+                Novi_naziv = naziv_tabela.getOrDefault(Naziv, Naziv);
+                if (Naziv.matches("a[0-9]+")) Novi_naziv = "Argumenti" + Naziv.substring(1);
+                if (Naziv.matches("b[0-9]+")) Novi_naziv = "ogranak" + Naziv.substring(1);
                 if (범용표기) {
                     StringBuilder 표기 = new StringBuilder();
-                    for (char znak_VALUE : 새이름.toCharArray()) 표기.append(znak_VALUE < 128 ? Character.toString(znak_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)znak_VALUE));
-                    새이름 = 표기.toString();
+                    for (char znak_VALUE : Novi_naziv.toCharArray()) 표기.append(znak_VALUE < 128 ? Character.toString(znak_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)znak_VALUE));
+                    Novi_naziv = 표기.toString();
                 }
             }
-            찾개.appendReplacement(mjera, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(mjera, Matcher.quoteReplacement(Novi_naziv));
         }
         찾개.appendTail(mjera); return mjera.toString();
     }
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (Naredba == 170 || Naredba == 171) {
                 while (komanda_podaci.Pozicija % 4 != 0) komanda_podaci.한바이트();
                 int zadana_vrijednost = Pozicija + komanda_podaci.네바이트(); ogranak_spisak.add(zadana_vrijednost); Linija.add("popl %eax");
-                int stavka_COUNT, 아래 = 0;
-                if (Naredba == 170) { 아래 = komanda_podaci.네바이트(); int 위 = komanda_podaci.네바이트(); long dužina_VALUE = (long)위 - 아래 + 1; if (dužina_VALUE < 1 || dužina_VALUE > (komanda_podaci.podaci.length - komanda_podaci.Pozicija) / 4) throw new Prevođenje_greška("switch isječak GRESKA"); stavka_COUNT = (int)dužina_VALUE; }
+                int stavka_COUNT, Dno = 0;
+                if (Naredba == 170) { Dno = komanda_podaci.네바이트(); int Vrh = komanda_podaci.네바이트(); long dužina_VALUE = (long)Vrh - Dno + 1; if (dužina_VALUE < 1 || dužina_VALUE > (komanda_podaci.podaci.length - komanda_podaci.Pozicija) / 4) throw new Prevođenje_greška("switch isječak GRESKA"); stavka_COUNT = (int)dužina_VALUE; }
                 else { stavka_COUNT = komanda_podaci.네바이트(); if (stavka_COUNT < 0 || stavka_COUNT > (komanda_podaci.podaci.length - komanda_podaci.Pozicija) / 8) throw new Prevođenje_greška("switch Veličina GRESKA"); }
                 for (int 순번 = 0; 순번 < stavka_COUNT; 순번++) {
-                    int VALUE = Naredba == 170 ? 아래 + 순번 : komanda_podaci.네바이트(), odredište_VALUE = Pozicija + komanda_podaci.네바이트(); ogranak_spisak.add(odredište_VALUE);
+                    int VALUE = Naredba == 170 ? Dno + 순번 : komanda_podaci.네바이트(), odredište_VALUE = Pozicija + komanda_podaci.네바이트(); ogranak_spisak.add(odredište_VALUE);
                     Collections.addAll(Linija,"cmpl $" + VALUE + ", %eax","je " + 표식 + "_b" + odredište_VALUE);
                 }
                 Linija.add("jmp " + 표식 + "_b" + zadana_vrijednost);
@@ -508,10 +508,10 @@ public final class 기계어미리번역 {
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",klasa_put.toString(),"-sourcepath",klasa_put.toString(),"-d",klasa_put.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int izvor_COUNT = 0;
-            for (Path 입력 : 입력들) {
-                if (Ispis.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new Prevođenje_greška("Ispis 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); izvor_COUNT++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path Ulaz : 입력들) {
+                if (Ispis.toAbsolutePath().normalize().equals(Ulaz.toAbsolutePath().normalize())) throw new Prevođenje_greška("Ispis 파일과 입력이 같음");
+                if (Ulaz.toString().endsWith(".java")) { 자바명령.add(Ulaz.toString()); izvor_COUNT++; }
+                else if (Ulaz.toString().endsWith(".class")) 바이트코드.add(Ulaz);
                 else throw new Prevođenje_greška(".java 또는 .class만 Podrška_VALUE");
             }
             if (izvor_COUNT > 0) Izvrši_alatka(자바명령);
@@ -535,9 +535,9 @@ public final class 기계어미리번역 {
             Files.writeString(Paths.get(Ispis + ".s"),조립,StandardCharsets.UTF_8);
             List<String> simbol_podaci = new ArrayList<>(), izvorni_podaci = new ArrayList<>();
             for (metoda_Reference Reference : CONVERT_VALUE.함수들.keySet()) simbol_podaci.add(podaci_string(simbol("method",Reference.부분들())) + ":" + podaci_string(Reference.vlasnik_VALUE + "." + Reference.Naziv + Reference.서술));
-            for (Path 입력 : 입력들) {
-                byte[] raspršivanje_fajl = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder Tekst = new StringBuilder(); for (byte VALUE : raspršivanje_fajl) Tekst.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
-                izvorni_podaci.add(podaci_string(입력.toAbsolutePath().toString()) + ":" + podaci_string(Tekst.toString()));
+            for (Path Ulaz : 입력들) {
+                byte[] raspršivanje_fajl = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(Ulaz)); StringBuilder Tekst = new StringBuilder(); for (byte VALUE : raspršivanje_fajl) Tekst.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
+                izvorni_podaci.add(podaci_string(Ulaz.toAbsolutePath().toString()) + ":" + podaci_string(Tekst.toString()));
             }
             Files.writeString(Paths.get(Ispis + ".json"),"{\"target\":" + podaci_string(cilj) + ",\"entry\":" + podaci_string(unos_p) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",simbol_podaci) + "},\"sources\":{" + String.join(",",izvorni_podaci) + "}}\n",StandardCharsets.UTF_8);
         } finally {

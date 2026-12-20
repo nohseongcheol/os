@@ -30,7 +30,7 @@ def Ажиллуулах():
     if ангилал_утга not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         인수해석기.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(аргумент_олонлог.arguments) > 7 or any(len(мөр_өгөгдөл.encode('utf-8')) > 255 or '\n' in мөр_өгөгдөл or '\r' in мөр_өгөгдөл for мөр_өгөгдөл in аргумент_олонлог.arguments):
-        인수해석기.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        인수해석기.error('인수는 Хамгийн_их 7개, 각각 UTF-8 255바이트 이하입니다.')
     Сонголтууд = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if аргумент_олонлог.vnc: Сонголтууд += ['-vnc', аргумент_олонлог.vnc]
     үйл_явц = subprocess.Popen(Тушаал() + Сонголтууд, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -64,7 +64,7 @@ def Ажиллуулах():
         файл_Жагсаалт = [(개수, товлосон_газар_өгөгдөл) for 개수, товлосон_газар_өгөгдөл in файл_Жагсаалт if 개수 != Нэр] + [(Нэр, өгөгдөл)]
         for байршуулах_нэр, байршуулах_өгөгдөл in файл_Жагсаалт:
             if len(байршуулах_өгөгдөл) > 16384 or len(байршуулах_нэр.encode('utf-8')) > 63 or '\n' in байршуулах_нэр or '\r' in байршуулах_нэр:
-                raise ValueError('추가 파일의 Нэр/Хэмжээ 제한 초과: ' + байршуулах_нэр)
+                raise ValueError('추가 파일의 Нэр/Хэмжээ Хязгаарлалт 초과: ' + байршуулах_нэр)
             илгээх('load ' + shlex.quote(байршуулах_нэр), b'hex> ')
             for 순번 in range(0, len(байршуулах_өгөгдөл), 64): илгээх(байршуулах_өгөгдөл[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in илгээх('.'): raise RuntimeError('upload failed: ' + байршуулах_нэр)

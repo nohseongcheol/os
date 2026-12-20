@@ -38,5 +38,104 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "화소": "pisɛl",
+      "넷째": "nnantaja",
+      "다섯째": "nnʊntaja",
+      "둘": "ɩnyɩʊ",
+      "둘째": "nnyɩʊtaja",
+      "셋째": "nriutaja",
+      "첫째": "nsǝbaka",
+      "초": "gɩpi",
+      "하나": "nɖən",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "넷째": [
+      "nnantaja",
+      "number-tables/anii.htm"
+    ],
+    "다섯째": [
+      "nnʊntaja",
+      "number-tables/anii.htm"
+    ],
+    "둘": [
+      "ɩnyɩʊ",
+      "number-tables/anii.htm"
+    ],
+    "둘째": [
+      "nnyɩʊtaja",
+      "number-tables/anii.htm"
+    ],
+    "셋째": [
+      "nriutaja",
+      "number-tables/anii.htm"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "nsǝbaka",
+      "number-tables/anii.htm"
+    ],
+    "초": [
+      "gɩpi",
+      "cldr/date-field-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "nɖən",
+      "number-tables/anii.htm"
+    ],
+    "화소": [
+      "pisɛl",
+      "cldr/graphics-pixel"
+    ]
+  },
+  "dictionary_sources": {
+    "number-tables/anii.htm": {
+      "language": "Anii",
+      "sha256": "ffd27160896c4556fcc289e82dd3273f3ca0cc7fb62c2ca3eb1cde22aec7ec40",
+      "url": "https://www.omniglot.com/language/numbers/anii.htm"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
   }
 }

@@ -4,5 +4,5 @@ package Íslenska.eigin;
 public abstract class 화면구성요소 {
     public native String 글읽기();
     public native void skrifa_SMS(String Texti);
-    public native void 자리정하기(int 가로, int Lóðrétt_staða, int 폭, int 높이);
+    public native void 자리정하기(int 가로, int Lóðrétt_staða, int 폭, int hæð);
 }

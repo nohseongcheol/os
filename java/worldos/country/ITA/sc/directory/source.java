@@ -5,9 +5,9 @@ import java.nio.file.*;
 
 public class source {
     public static void main(String[] arguments) throws Exception {
-        Path file = Path.of("Testu.txt");
-        Files.writeString(file, "Hello from WorldOS!\n");
-        System.out.print(Files.readString(file));
+        Path Archìviu = Path.of("Testu.txt");
+        Files.writeString(Archìviu, "Hello from WorldOS!\n");
+        System.out.print(Files.readString(Archìviu));
         SwingUtilities.invokeLater(() -> {
             JFrame window = new JFrame("WorldOS · OpenJDK · Swing");
             JButton button = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");

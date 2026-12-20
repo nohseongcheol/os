@@ -43,8 +43,8 @@ def запустити():
                 if time.monotonic() > завершити_виклик_Зміщена_копія or Процеси.poll() is not None:
                     raise AssertionError('UART timeout/exit: ' + дані.decode('utf-8', 'replace'))
                 for 누름값, _ in селектор.select(.1):
-                    조각 = 누름값.fileobj.read(4096)
-                    if 조각: дані.extend(조각); транскрипт.extend(조각)
+                    фрагмент = 누름값.fileobj.read(4096)
+                    if фрагмент: дані.extend(фрагмент); транскрипт.extend(фрагмент)
                 if b'PANIC:' in дані or b'FAIL ' in дані: raise AssertionError(дані)
             return дані.decode('utf-8', 'replace').replace('\r\n', '\n')
         def оболонка(рядок_введення):
@@ -84,7 +84,7 @@ def запустити():
             текст = оболонка('./인사.jar 세상')
             assert 'JAR Виконати_команда: 세상' in текст and 'exit 0' in текст, текст
             перевірка_звіт['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct дані { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct дані значення = {합(10), 1.25}; if (значення.수 != 55 || значення.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = відкрито_Файл("cc.txt", 읽고쓰기 | 없으면만들기 | скорочувати_Зміст, 0600); if (문서 < 0) return 1; записування_Файл_дані(문서, 인사, sizeof(인사)-1); Закрити_Файл(문서); записування_Файл_дані(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct дані { int числівник; double 비율; };\nint сума(int n) { return n ? n + сума(n-1) : 0; }\nint main(void) { struct дані значення = {сума(10), 1.25}; if (значення.числівник != 55 || значення.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int Документація = відкрито_Файл("cc.txt", 읽고쓰기 | 없으면만들기 | скорочувати_Зміст, 0600); if (Документація < 0) return 1; записування_Файл_дані(Документація, 인사, sizeof(인사)-1); Закрити_Файл(Документація); записування_Файл_дані(1, 인사, sizeof(인사)-1); return 0; }\n'
             передавання_файлу_зв_язок.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             текст = оболонка('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in текст and 'exit 0' in текст, текст
             текст = оболонка('run 한글.elf'); assert 'CC NATIVE PASS' in текст and 'exit 0' in текст, текст
@@ -103,8 +103,8 @@ def запустити():
             текст=оболонка('run --linux 리눅스인사 한글인수');assert 예상결과+'exit 0' in текст,текст
             assert 'LINUX ELF FILE IO' in оболонка('cat linux.txt')
             передавання_файлу_зв_язок.delete('리눅스인사');передавання_файлу_зв_язок.delete('linux.txt')
-            передавання_файлу_зв_язок.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in оболонка('./거짓.elf');передавання_файлу_зв_язок.delete('거짓.elf')
+            передавання_файлу_зв_язок.storbinary('STOR Хиба.elf',io.BytesIO(b'plain text'))
+            assert '실행할 числівник 없습니다:' in оболонка('./Хиба.elf');передавання_файлу_зв_язок.delete('Хиба.elf')
             перевірка_звіт['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as відлуння_сервер_запис:
                 통신원문 = КР_дані/'바깥통신.java'
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] вихіднийКод = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<вихіднийКод.length;i++) if (З_єднання.getInputStream().read() != (вихіднийКод[i]&255)) throw new RuntimeException("TCP mismatch");
  З_єднання.close();
- DatagramSocket учасник = українська.своє.통신.Відкрити(0); українська.своє.통신.대기시간(учасник, 500);
- українська.своє.통신.надсилати(учасник, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!українська.своє.통신.отримувати(учасник).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket учасник = українська.своє.комунікація.Відкрити(0); українська.своє.комунікація.대기시간(учасник, 500);
+ українська.своє.комунікація.надсилати(учасник, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!українська.своє.комунікація.отримувати(учасник).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  учасник.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(Дії_корінь/'build/java-library/classes'),'-d',str(КР_дані),str(통신원문)])
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             текст=отримувати_повідомлення();assert 'INBOUND TCP UDP PASS' in текст and 'exit 0' in текст,текст
             перевірка_звіт['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             передавання_файлу_зв_язок.delete('서버시험.class')
-            명령열 = 'public class 빛 { public static void main(String[] аргументи) throws Exception { int 합 = 0; int 수 = 1; while (수 <= 10) { 합 = 합 + 수; 수 = 수 + 1; } українська.своє.Вивід.수쓰기(합); українська.своє.файл.Запис("aot.txt", "한글 AOT файл 😀"); українська.своє.Вивід.записування_рядок(українська.своє.файл.Читання("aot.txt")); } }'
+            명령열 = 'public class 빛 { public static void main(String[] аргументи) throws Exception { int сума = 0; int числівник = 1; while (числівник <= 10) { сума = сума + числівник; числівник = числівник + 1; } українська.своє.Вивід.수쓰기(сума); українська.своє.файл.Запис("aot.txt", "한글 AOT файл 😀"); українська.своє.Вивід.записування_рядок(українська.своє.файл.Читання("aot.txt")); } }'
             передавання_файлу_зв_язок.storbinary('STOR 빛.java', io.BytesIO(명령열.encode()))
             текст = оболонка('javac 빛.java'); assert 'exit 0' in текст and 'Compiled:' in текст, текст
             текст = оболонка('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in текст and 'exit 0' in текст, текст
@@ -169,9 +169,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             정적원문=КР_дані/'정적시험.java'
             정적원문.write_text('''public class 정적시험 {
  static int Дії_корінь = 3;
- static int 합(int n) { return n == 0 ? 0 : n + 합(n-1); }
+ static int сума(int n) { return n == 0 ? 0 : n + сума(n-1); }
  public static void main(String[] аргументи) {
-  int[] значення = new int[] {Дії_корінь, 합(10)};
+  int[] значення = new int[] {Дії_корінь, сума(10)};
   System.out.println(значення[0] + значення[1]); System.out.println(аргументи[0]);
  }
 }''',encoding='utf-8')
@@ -191,8 +191,8 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             print('PASS native ARM64 TCP/FTP upload, download, Unicode, failed overwrite preservation')
         finally:
             for 누름값,_ in селектор.select(0):
-                조각=누름값.fileobj.read(65536)
-                if 조각: транскрипт.extend(조각)
+                фрагмент=누름값.fileobj.read(65536)
+                if фрагмент: транскрипт.extend(фрагмент)
             міст.Пауза_подія.set()
             Процеси.terminate()
             try: Процеси.wait(timeout=5)

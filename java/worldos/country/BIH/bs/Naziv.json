@@ -7,25 +7,43 @@
     "native_review": "pending"
   },
   "address": {
-    "text": "address",
-    "identifier": "address",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "mrežnaAdresa",
+    "identifier": "mrežnaAdresa",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "address",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "api": {
-    "text": "SystemCalls",
-    "identifier": "SystemCalls",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "SistemskeOperacije",
+    "identifier": "SistemskeOperacije",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/system-operations.tsv",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "SystemCalls",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "append": {
-    "text": "append",
-    "identifier": "append",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "dodajNaKraj",
+    "identifier": "dodajNaKraj",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "append",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "arguments": {
     "text": "Argumenti",
@@ -35,25 +53,46 @@
     "native_review": "pending"
   },
   "button": {
-    "text": "button",
-    "identifier": "button",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "dugme",
+    "identifier": "dugme",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "button",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "choose": {
-    "text": "choose",
-    "identifier": "choose",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Izaberite datoteku",
+    "identifier": "Izaberite_datoteku",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / resources/lib/ooui/i18n/bs.json / ooui-selectfile-button-select",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "choose",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "chooser": {
-    "text": "chooser",
-    "identifier": "chooser",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "biračDatoteka",
+    "identifier": "biračDatoteka",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "chooser",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "class": {
     "text": "klasa",
@@ -77,11 +116,17 @@
     "native_review": "pending"
   },
   "compile": {
-    "text": "compile",
-    "identifier": "compile",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "prevediIzvorniKod",
+    "identifier": "prevediIzvorniKod",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "compile",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "connect": {
     "text": "_Spoji se",
@@ -91,25 +136,46 @@
     "native_review": "pending"
   },
   "current": {
-    "text": "current",
-    "identifier": "current",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "trenutniProces",
+    "identifier": "trenutniProces",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "current",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "data": {
-    "text": "data",
-    "identifier": "data",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "podaci",
+    "identifier": "podaci",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/bs.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "data",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "datagram": {
-    "text": "datagram",
-    "identifier": "datagram",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "otvoriDatagramskuUtičnicu",
+    "identifier": "otvoriDatagramskuUtičnicu",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "datagram",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "directory": {
     "text": "Direktorij",
@@ -126,18 +192,33 @@
     "native_review": "pending"
   },
   "event": {
-    "text": "event",
-    "identifier": "event",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "događaj",
+    "identifier": "događaj",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "event",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "exception": {
-    "text": "exception",
-    "identifier": "exception",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "izuzetak",
+    "identifier": "izuzetak",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/bs.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "exception",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "execute": {
     "text": "Izvrši",
@@ -154,11 +235,20 @@
     "native_review": "pending"
   },
   "initialize": {
-    "text": "initialize",
-    "identifier": "initialize",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "inicijalizirati",
+    "identifier": "inicijalizirati",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/bs.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "initialize",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "key": {
     "text": "Ključ",
@@ -189,11 +279,17 @@
     "native_review": "pending"
   },
   "messages": {
-    "text": "messages",
-    "identifier": "messages",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "poruke",
+    "identifier": "poruke",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "messages",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "mode": {
     "text": "Režim",
@@ -231,11 +327,17 @@
     "native_review": "pending"
   },
   "parser": {
-    "text": "parser",
-    "identifier": "parser",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "analizatorArgumenata",
+    "identifier": "analizatorArgumenata",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "parser",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "path": {
     "text": "Putanja",
@@ -245,11 +347,17 @@
     "native_review": "pending"
   },
   "port": {
-    "text": "port",
-    "identifier": "port",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "brojPorta",
+    "identifier": "brojPorta",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "port",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "position": {
     "text": "Pozicija",
@@ -259,11 +367,20 @@
     "native_review": "pending"
   },
   "process": {
-    "text": "process",
-    "identifier": "process",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "proces",
+    "identifier": "proces",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/bs.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "process",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "read": {
     "text": "_Čitaj",
@@ -273,11 +390,17 @@
     "native_review": "pending"
   },
   "reader": {
-    "text": "reader",
-    "identifier": "reader",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "čitačRedova",
+    "identifier": "čitačRedova",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "reader",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "remove": {
     "text": "Ukloni",
@@ -287,11 +410,17 @@
     "native_review": "pending"
   },
   "result": {
-    "text": "result",
-    "identifier": "result",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "izlazniStatus",
+    "identifier": "izlazniStatus",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "result",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "run": {
     "text": "_Pokreni",
@@ -308,11 +437,17 @@
     "native_review": "pending"
   },
   "seek": {
-    "text": "seek",
-    "identifier": "seek",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "postaviPoložajUDatoteci",
+    "identifier": "postaviPoložajUDatoteci",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/system-operations.tsv",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "seek",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "settings": {
     "text": "_Postavke",
@@ -336,11 +471,17 @@
     "native_review": "pending"
   },
   "split": {
-    "text": "split",
-    "identifier": "split",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "podijeljenoOkno",
+    "identifier": "podijeljenoOkno",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "split",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "stop": {
     "text": "_Zaustavi",
@@ -350,18 +491,30 @@
     "native_review": "pending"
   },
   "sync": {
-    "text": "sync",
-    "identifier": "sync",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "sinhronizirajDatoteku",
+    "identifier": "sinhronizirajDatoteku",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/system-operations.tsv",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "sync",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "terminal": {
-    "text": "terminal",
-    "identifier": "terminal",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "komandniTerminal",
+    "identifier": "komandniTerminal",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "terminal",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "text": {
     "text": "Tekst",
@@ -371,11 +524,17 @@
     "native_review": "pending"
   },
   "thread": {
-    "text": "thread",
-    "identifier": "thread",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "pokreniNit",
+    "identifier": "pokreniNit",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "thread",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "toolbar": {
     "text": "_Alatna traka",
@@ -385,25 +544,46 @@
     "native_review": "pending"
   },
   "window": {
-    "text": "window",
-    "identifier": "window",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "prozor",
+    "identifier": "prozor",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/bs.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "window",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "worker": {
-    "text": "worker",
-    "identifier": "worker",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "pozadinskiRadnik",
+    "identifier": "pozadinskiRadnik",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "worker",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "workspace": {
-    "text": "Workspace",
-    "identifier": "Workspace",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ProgramerskaRadionica",
+    "identifier": "ProgramerskaRadionica",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/system-operations.tsv",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "Workspace",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "write": {
     "text": "_Piši",

@@ -4,11 +4,11 @@ import java.awt.*;
 import java.awt.event.*;
 
 public class grafica_input_test {
-    private static boolean tasto_input, 누름;
+    private static boolean tasto_input, pressioneDelTasto;
     private static JFrame Finestra;
 
     private static void verificare() {
-        if (tasto_input && 누름) {
+        if (tasto_input && pressioneDelTasto) {
             System.out.println("JKOROS_VNC_INPUT_PASS");
             Finestra.dispose();
             try {
@@ -45,7 +45,7 @@ public class grafica_input_test {
         SwingUtilities.invokeAndWait(() -> {
             Finestra = new JFrame("QEMU 키보드·마우스 prove");
             JButton pulsante = new JButton("한글 schermata · 이 단추를 누르고 K를 input_VALORE");
-            pulsante.addActionListener(Evento -> { 누름 = true; verificare(); });
+            pulsante.addActionListener(Evento -> { pressioneDelTasto = true; verificare(); });
             Finestra.getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
                     .put(KeyStroke.getKeyStroke('k'), "키시험");
             Finestra.getRootPane().getActionMap().put("키시험", new AbstractAction() {

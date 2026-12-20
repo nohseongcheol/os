@@ -11,7 +11,7 @@ void 보드그림준비(volatile uint32_t *datos, unsigned 폭, unsigned duraci�
 int 보드그림범위(int *가로, int *Vertical_cargo, int *폭, int *duración_VALOR);
 int 보드그림시작(int 가로, int Vertical_cargo, int 폭, int duración_VALOR);
 void 보드그림마침(void);
-void 보드사각그림(int 가로, int Vertical_cargo, int 폭, int duración_VALOR, uint32_t 색);
+void 보드사각그림(int 가로, int Vertical_cargo, int 폭, int duración_VALOR, uint32_t cor);
 /* real_datos mostrar_VALOR 메모리에 기록한 píxel 수. punteiro 갱신은 제외한다. */
 uint64_t 보드그림기록수(void);
 uint32_t 보드화면읽기(unsigned 가로, unsigned Vertical_cargo);

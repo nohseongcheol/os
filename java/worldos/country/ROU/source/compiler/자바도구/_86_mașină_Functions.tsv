@@ -15,7 +15,7 @@ kernel	입출력짧은수읽기	(I)I	rt_in16
 kernel	Pregătiți_utilizator_program	()V	rt_user_setup
 kernel	utilizator_goli_TOC	()V	rt_user_clear
 kernel	rula_utilizator_program	(II)I	rt_enter_user
-kernel	밀리초	()I	rt_millis
+kernel	milisecundă	()I	rt_millis
 kernel	사용자남은밀리초	()I	rt_user_remaining
 kernel	실행묶음	()I	rt_app_blob
 kernel	실행묶음크기	()I	rt_app_blob_size

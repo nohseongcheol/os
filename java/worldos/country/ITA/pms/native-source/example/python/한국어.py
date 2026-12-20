@@ -1,22 +1,22 @@
-"""자체 커널의 파일·통신·화면 호출과 한국어 예외. 표준 이름은 이 연결부에서만 쓴다."""
+"""자체 커널의 Archivi·comunicassion·화면 호출과 한국어 예외. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as 운영체제
 import sys as 실행환경
 
-def 출력(*값, 사이=" ", 끝="\n", **기존인수):
+def 출력(*Valor, 사이=" ", 끝="\n", **기존인수):
     # 기존 print의 sep/end 인수도 연결부에서 호환한다.
     if "sep" not in 기존인수: 기존인수["sep"] = 사이
     if "end" not in 기존인수: 기존인수["end"] = 끝
-    print(*값, **기존인수)
+    print(*Valor, **기존인수)
 
-정수 = int
+nùmer_antregh = int
 명령인수 = 실행환경.argv
 다시시도오류 = 11
 
 class 운영체제오류(OSError):
-    def __init__(자신, 번호, 설명="운영체제 작업에 실패했습니다."):
-        super().__init__(번호, 설명)
+    def __init__(자신, 번호, Descrission="운영체제 작업에 실패했습니다."):
+        super().__init__(번호, Descrission)
         자신.번호 = 번호
-        자신.설명 = 설명
+        자신.Descrission = Descrission
 
 def 운영호출(함수, *인수):
     try:

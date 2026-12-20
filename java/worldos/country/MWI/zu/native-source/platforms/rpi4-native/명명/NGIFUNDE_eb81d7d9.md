@@ -16,12 +16,12 @@ Linux 실행판의 singatha Amathuluzi, OpenJDK 보조 Amathuluzi 및 외부 배
   순번·임시 산술값처럼 여러 역할에 재사용되는 변수는 `순번`, `첫째값`, `둘째값`으로 구별한다.
 - 이름이 같아도 외부 구조체의 필드와 자체 변수는 별도로 분석한다.
 
-`umgudu_okufakwayo(通路)`는 이동이나 교류가 이루어지는 길이라는 기존 의미를 통신 연결에
+`umgudu_okufakwayo(通路)`는 이동이나 교류가 이루어지는 길이라는 기존 의미를 Ukuxoxisana 연결에
 적용했다. `intuba_inani(窓口)`의 주고받는 접점이라는 의미를 연결을 받는 곳에 적용했다.
 이는 국립국어원 한국어기초사전의 [umgudu_okufakwayo](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=49310),
 [intuba_inani](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=24898)의 뜻에 근거한다.
 
-`전문(電文)`은 전보에 담는 글이라는 기존 통신 어휘에서 가져와, UDP 자료의
+`전문(電文)`은 전보에 담는 글이라는 기존 Ukuxoxisana 어휘에서 가져와, UDP 자료의
 경계가 보존된다는 특징을 드러내는 데 쓴다. 근거는
 [한국어기초사전 전문](https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=74335)이다.
 `Stream_inani`, `uhlu_lwemilayezo_inani`, `쌓임`은 우리말의 움직임·이어짐·쌓이는 모양을 빌린 표현이다.
@@ -33,7 +33,7 @@ Linux 실행판의 singatha Amathuluzi, OpenJDK 보조 Amathuluzi 및 외부 배
 |---|---|---|
 | TCP Socket | uxhumano | 상대와 연결되어 ukuhleleka_inani 있는 바이트를 주고받음 |
 | ServerSocket | 수신창구 | 새 연결이 들어오는 접점 |
-| DatagramSocket | 전문통로 | 각 자료의 경계를 보존하는 통신 |
+| DatagramSocket | 전문통로 | 각 자료의 경계를 보존하는 Ukuxoxisana |
 | InputStream / OutputStream | 입력흐름 / 출력흐름 | 들어오고 나가는 바이트의 ukuhleleka_inani |
 | heap / stack | 동적기억공간 / Isitaki_Indawo_yokugcina | abela_Indawo_yokugcina 방식과 쌓고 꺼내는 구조 |
 | thread / keyboard | 작업가닥 / ikhibhodi | 이어지는 실행과 글쇠의 AMALUNGU_AFANAYO_inani |
@@ -44,7 +44,7 @@ Linux 실행판의 singatha Amathuluzi, OpenJDK 보조 Amathuluzi 및 외부 배
 | 구현 | Isi_Zulu Indlela_2 |
 |---|---|
 | ikhenela_inani·isihumushi_miyalelo·Ihele ugqinsi_inani | `umthombo/*.java` |
-| umsebenzisi JVM | `umsebenzisi/자바/자바가상기계.java` |
+| umsebenzisi JVM | `umsebenzisi/Java/자바가상기계.java` |
 | ARM64 umshini Xhumanisa | `umshini/*.c`, `부팅/` |
 | TCP·UDP·FTP | `iNethiwekhi_Isitaki/iNethiwekhi_Isitaki.c`, `iNethiwekhi_Isitaki/ifayela_dlulisa.c` |
 | C 번역기 이식 | `시언어번역기/` |
@@ -68,7 +68,7 @@ Indlela_2 이동은 Ihele 대응표를 함께 본다. 기존 `tools/*.py`는 Isi
 표준 javac는 uchunge_inani 리터럴에 `java.lang.String`, uchunge_inani 결합에 `StringBuilder`
 같은 이름을 생성한다. 이들은 Isi_Zulu 소스에서도 바이트코드에 남을 수 있다.
 기존 표준 class를 실행하는 JVM의 대응 uchunge_inani, 아직 표준 라이브러리를 쓰는
-통신·Ihele 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
+Ukuxoxisana·Ihele 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
 서술자·재정의·native 연결이 달라져 호환성이 깨진다.
 
 C 표준 umsebenzi_inani·inamba_thayipha·POSIX ABI, CPU bhalisa_inani Igama, 어셈블리 Umlayelo, 링커 절 Igama,
@@ -95,7 +95,7 @@ python3 Amathuluzi/yenza_umyalo.py --desktop --network
 `Amathuluzi/*이름반영.py`는 guqula_inani 전 umthombo_isihlahla·분석표를 필요로 하는 일회성 이행 도구다.
 이미 변경된 소스에 다시 적용하여 대응표를 덮어쓰지 않는다.
 
-## C 통신 구조체와 Python Iphutha
+## C Ukuxoxisana 구조체와 Python Iphutha
 
 C 통신에서 `갈래`는 ikheli 체계를 구분하고 `접속번호`는 port, `ikheli_inani`은
 IPv4 주소의 32비트 값을 나타낸다. `전문전송규약`은 앞서 설명한 전문(電文)과
@@ -113,7 +113,7 @@ Isi_Zulu 구조체는 `#define` 치환이나 inkundla_indawana_inani 별칭이 �
 표준 구조체와 같은 16바이트 배치를 선언하며 ikhenela_inani SVC에서 ibhayithi_inani 복사로
 검사한다. `통신종단점만들기`·`자료전문보내기`와 Ihele 함수는 ngaguquki_inani 라이브러리에
 ulwazi_ngokwenzekile_imininingwane Isi_Zulu 이름의 umsebenzi_inani 심볼을 갖는다. 기존 pk_* 심볼도 유지한다.
-이전 코드에서 Isi_Zulu 통신 함수에 pk_sockaddr*를 전달했다면 Isi_Zulu 구조체로
+이전 코드에서 Isi_Zulu Ukuxoxisana 함수에 pk_sockaddr*를 전달했다면 Isi_Zulu 구조체로
 옮기거나, 표준 구조체와 pk_* 함수의 짝을 유지한다.
 
 Python의 `isistimu_iphutha`는 OSError의 Isi_Zulu 하위 클래스이며 연결부에서
@@ -138,7 +138,7 @@ ASCII 파일명과 Python의 영어 선언 위치를 기록한다.
 기존 호환 진입점에는 영어 이름이 남아 있다. 따라서 전체 저장소가
 예약어 외 100% 한국어라고 판정하지 않는다.
 `Amathuluzi/명명검사.py --시언어`는 kuyasebenza ARM64 소스의 선언, C 의미 분석,
-x86 Java 커널과 공용 번역기의 자체 선언, Java 예제 전체 isivezi_inani,
+x86 Java 커널과 공용 번역기의 자체 선언, Java umzekelo 전체 isivezi_inani,
 ARM64 Python 예제와 직접 GUI/가닥에 표준 래퍼가 없는지를 별도로 검사한다.
 
 ## 현재 기능을 기준으로 보완한 Igama
@@ -164,7 +164,7 @@ Ihele 이름은 주된 기능을 나타내고, umsebenzi_inani 이름은 행동�
 추가로 보존한 C·POSIX/lwIP/libassh 이름의 이유는
 [규격이름근거.json](규격이름근거.json)에 기록한다.
 `시언어번역기/번역기.c`는 TinyCC 외부 원문을 포함하는 Xhumanisa 파일로 자체 선언이 없어서
-C 자체 선언 분석에서는 제외한다. ulwazi_ngokwenzekile_imininingwane ikhenela_inani 빌드에서는 계속 컴파일한다.
+C 자체 선언 분석에서는 제외한다. ulwazi_ngokwenzekile_imininingwane ikhenela_inani 빌드에서는 Qhubeka 컴파일한다.
 
 ### 말의 뿌리와 새로운 복합 Igama
 

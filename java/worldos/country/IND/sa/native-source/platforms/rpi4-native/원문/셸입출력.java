@@ -4,15 +4,15 @@ public final class 셸입출력 {
     static int[] 입력자료 = new int[16384], 출력자료 = new int[16384];
     static int 입력길이, 입력위치, 출력길이, 입력파일 = -1, 출력파일 = -1;
     static boolean 파이프입력, 파이프출력;
-    static int 실패;
+    static int असिद्धि;
     static boolean 대화허용 = true;
     public static int 대화가능() { return 대화허용 && 입력파일 < 3 && 출력파일 < 3 && !파이프입력 && !파이프출력 ? 1 : 0; }
-    public static int 출력(int 채널, int 값) {
+    public static int 출력(int 채널, int मूल्यम्) {
         if (채널 != 1) return 0;
-        if (출력파일 >= 3) { int 처리값 = 기억파일.쓰기(출력파일, 값); if (처리값 < 0) 실패 = 처리값; return 1; }
+        if (출력파일 >= 3) { int 처리값 = 기억파일.쓰기(출력파일, मूल्यम्); if (처리값 < 0) असिद्धि = 처리값; return 1; }
         if (!파이프출력) return 0;
-        if (출력길이 == 출력자료.length) 실패 = -28;
-        else 출력자료[출력길이++] = 값;
+        if (출력길이 == 출력자료.length) असिद्धि = -28;
+        else 출력자료[출력길이++] = मूल्यम्;
         return 1;
     }
     public static int 입력() {
@@ -22,7 +22,7 @@ public final class 셸입출력 {
     }
     static void 시작(boolean 앞파이프, boolean 뒤파이프) {
         파이프입력 = 앞파이프; 파이프출력 = 뒤파이프;
-        입력위치 = 0; 출력길이 = 0; 입력파일 = -1; 출력파일 = -1; 실패 = 0;
+        입력위치 = 0; 출력길이 = 0; 입력파일 = -1; 출력파일 = -1; असिद्धि = 0;
     }
     static void 끝() {
         보드.입출력전환(0);

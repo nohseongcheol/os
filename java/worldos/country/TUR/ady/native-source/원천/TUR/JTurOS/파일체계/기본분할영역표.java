@@ -8,17 +8,17 @@ import java.util.List;
 /** DOS MBR의 네 기본 분할 영역을 읽는다. */
 public final class 기본분할영역표 {
     public static final class 분할영역 {
-        private final int 종류;
+        private final int лӏакъо;
         private final long 시작구역;
         private final long 구역수;
 
-        분할영역(int 종류, long 시작구역, long 구역수) {
-            this.종류 = 종류;
+        분할영역(int лӏакъо, long 시작구역, long 구역수) {
+            this.лӏакъо = лӏакъо;
             this.시작구역 = 시작구역;
             this.구역수 = 구역수;
         }
 
-        public int 종류() { return 종류; }
+        public int лӏакъо() { return лӏакъо; }
         public long 시작구역() { return 시작구역; }
         public long 구역수() { return 구역수; }
     }
@@ -30,22 +30,22 @@ public final class 기본분할영역표 {
         }
         List<분할영역> 결과 = new ArrayList<분할영역>();
         for (int 번호 = 0; 번호 < 4; 번호++) {
-            int 위치 = 446 + 번호 * 16;
-            int 종류 = 첫구역[위치 + 4] & 0xff;
-            long 시작 = 작은순서정수(첫구역, 위치 + 8);
-            long 크기 = 작은순서정수(첫구역, 위치 + 12);
-            if (종류 != 0 && 크기 != 0) {
-                결과.add(new 분할영역(종류, 시작, 크기));
+            int еры = 446 + 번호 * 16;
+            int лӏакъо = 첫구역[еры + 4] & 0xff;
+            long 시작 = 작은순서정수(첫구역, еры + 8);
+            long Инагъэр = 작은순서정수(첫구역, еры + 12);
+            if (лӏакъо != 0 && Инагъэр != 0) {
+                결과.add(new 분할영역(лӏакъо, 시작, Инагъэр));
             }
         }
         return Collections.unmodifiableList(결과);
     }
 
-    private long 작은순서정수(byte[] 자료, int 위치) {
-        return (자료[위치] & 0xffL)
-                | ((자료[위치 + 1] & 0xffL) << 8)
-                | ((자료[위치 + 2] & 0xffL) << 16)
-                | ((자료[위치 + 3] & 0xffL) << 24);
+    private long 작은순서정수(byte[] 자료, int еры) {
+        return (자료[еры] & 0xffL)
+                | ((자료[еры + 1] & 0xffL) << 8)
+                | ((자료[еры + 2] & 0xffL) << 16)
+                | ((자료[еры + 3] & 0xffL) << 24);
     }
 }
 

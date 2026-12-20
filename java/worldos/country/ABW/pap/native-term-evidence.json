@@ -6,7 +6,16 @@
     "WorldOS native/terms.py (current implementation roles)"
   ],
   "review": "Native-speaker review pending; proposals are not official standard terminology.",
-  "lexical_evidence": [],
+  "lexical_evidence": [
+    {
+      "lexeme": "herment",
+      "role": "directory of system tools in the Aruba edition",
+      "reference": "https://ojs.ual.es/ojs/index.php/KASP/article/download/10341/8454/39452#page=9",
+      "verified": "historical linguistic study",
+      "historical_etymology": "A study of Papiamento sound changes traces herment to Spanish herramienta following De Almeida. The Aruba edition uses the plural Hermentnan.",
+      "compound_status": "modern function-based project proposal"
+    }
+  ],
   "thread_example": {
     "name": "작업가닥",
     "meaning": "An independently scheduled execution sequence; current kernel schedules cooperatively.",
@@ -38,5 +47,399 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "문서": "Documentonan",
+      "설정": "Konfigurashon",
+      "시험": "Pruebanan",
+      "오류": "Eror",
+      "파일": "Fail",
+      "가상기계들": "VMnan",
+      "가상상자": "ManehoDiVirtualBox",
+      "가상상자실행": "EhecutaCuVirtualBox",
+      "가짜상자": "VirtualBoxDiPrueba",
+      "도구": "Hermentnan",
+      "등록목록": "lesaListaDiVMnanRegistra",
+      "명령실행": "ehecutaInstruccion",
+      "읽은값": "balorLesa",
+      "취소": "Cancela",
+      "가운데": "mei",
+      "값": "Balor",
+      "길이": "largura",
+      "높이": "altura",
+      "둘": "dos",
+      "비트": "bit",
+      "색": "koló",
+      "암호": "Kontraseña",
+      "언어": "lenga",
+      "이름": "nomber",
+      "초": "sekònde",
+      "하나": "unu",
+      "거리": "distansha",
+      "결과": "resultado",
+      "글": "teksto",
+      "기계": "mashin",
+      "까닭": "kousa",
+      "나라": "pais",
+      "넷째": "di_kuater",
+      "다섯째": "di_sinku",
+      "단어": "palabra",
+      "단위": "unidat",
+      "둘째": "di_dos",
+      "량": "kantidat",
+      "셋째": "di_tres",
+      "시간": "tempu",
+      "아이피": "IP_adrès",
+      "위치": "logá",
+      "정보": "informashon",
+      "첫째": "di_promer",
+      "크기": "dimenshon",
+      "통신": "komunikashon",
+      "test_낱말": "test_palabra",
+      "test_언어": "test_lenga",
+      "성공": "èksito",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz",
+    "regional_usage": [
+      "https://www.gobierno.aw/registracion-pa-prueba-di-naturalisacion",
+      "https://www.gobierno.aw/sueldo-app-awo-disponibel-den-cuater-idioma",
+      "https://www.gobierno.aw/cambia-revoca-of-cancela-clase-di-marca",
+      "https://www.gobierno.aw/departamento-di-legislacion-y-asunto-huridico-dwjz-0",
+      "https://www.gobierno.aw/importacion-di-mercancia-ora-di-biaha",
+      "https://www.gobierno.aw/lista-di-candidato"
+    ]
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "mei",
+      "wikt/middle"
+    ],
+    "값": [
+      "Balor",
+      "mw/redirect-value"
+    ],
+    "거리": [
+      "distansha",
+      "plm/28595845/pap-000"
+    ],
+    "결과": [
+      "resultado",
+      "plm/126756/pap-000"
+    ],
+    "글": [
+      "teksto",
+      "plm/31729424/pap-000"
+    ],
+    "기계": [
+      "mashin",
+      "wikt-native/Papiamentu",
+      {
+        "entry_language": "Papiamentu",
+        "form": "machine",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "길이": [
+      "largura",
+      "wd/P2043"
+    ],
+    "까닭": [
+      "kousa",
+      "plm/28592122/pap-000"
+    ],
+    "나라": [
+      "pais",
+      "wikt-native/Papiamentu"
+    ],
+    "넷째": [
+      "di kuater",
+      "number-tables/papiamento.htm"
+    ],
+    "높이": [
+      "altura",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "di sinku",
+      "number-tables/papiamento.htm"
+    ],
+    "단어": [
+      "palabra",
+      "wikt-native/Papiamentu",
+      {
+        "entry_language": "Papiamentu",
+        "form": "palabra",
+        "language": "es",
+        "relation": "derived"
+      }
+    ],
+    "단위": [
+      "unidat",
+      "plm/129876/pap-000",
+      {
+        "entry_language_code": "pap",
+        "form": "unidad",
+        "language": "es",
+        "relation": "derived"
+      }
+    ],
+    "둘": [
+      "dos",
+      "wikt/two"
+    ],
+    "둘째": [
+      "di dos",
+      "number-tables/papiamento.htm"
+    ],
+    "량": [
+      "kantidat",
+      "plm/28558354/pap-000"
+    ],
+    "비트": [
+      "bit",
+      "wd/Q8805"
+    ],
+    "색": [
+      "koló",
+      "wd/Q1075"
+    ],
+    "성공": [
+      "èksito",
+      "wikt-fr/39320838/0"
+    ],
+    "셋째": [
+      "di tres",
+      "number-tables/papiamento.htm"
+    ],
+    "시간": [
+      "tempu",
+      "plm/28502418/pap-000"
+    ],
+    "아이피": [
+      "IP adrès",
+      "plm/28077299/pap-000"
+    ],
+    "암호": [
+      "Kontraseña",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "lenga",
+      "wd/Q34770",
+      {
+        "entry_language": "Papiamentu",
+        "form": "lengua",
+        "language": "es",
+        "relation": "derived"
+      }
+    ],
+    "위치": [
+      "logá",
+      "wikt-native/Papiamentu"
+    ],
+    "이름": [
+      "nomber",
+      "wd/Q82799"
+    ],
+    "자바": [
+      "Java",
+      "wd/Q251"
+    ],
+    "정보": [
+      "informashon",
+      "wikt-native/Papiamentu",
+      {
+        "entry_language": "Papiamentu",
+        "form": "información",
+        "language": "es",
+        "relation": "derived"
+      }
+    ],
+    "첫째": [
+      "di promer",
+      "number-tables/papiamento.htm"
+    ],
+    "초": [
+      "sekònde",
+      "wd/Q11574"
+    ],
+    "크기": [
+      "dimenshon",
+      "plm/31724774/pap-000"
+    ],
+    "통신": [
+      "komunikashon",
+      "plm/31728877/pap-000"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "unu",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt-native/Papiamentu/mashin": {
+      "url": "https://en.wiktionary.org/wiki/mashin#Papiamentu",
+      "language": "pap"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wd/P2043": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2043.json",
+      "revision": 2581058780
+    },
+    "wikt-native/Papiamentu/pais": {
+      "url": "https://en.wiktionary.org/wiki/pais#Papiamentu",
+      "language": "pap"
+    },
+    "number-tables/papiamento.htm": {
+      "language": "Papiamento",
+      "sha256": "effaff475540826bc70cca43ce2656fbdc59a4a4d6ee1e0d30a4f4962266d60e",
+      "url": "https://www.omniglot.com/language/numbers/papiamento.htm"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt-native/Papiamentu/palabra": {
+      "url": "https://en.wiktionary.org/wiki/palabra#Papiamentu",
+      "language": "pap"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wd/Q8805": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q8805.json",
+      "revision": 2576960840
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt-fr/39320838/0": {
+      "entry": "succès",
+      "role": "성공",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39320838"
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "wikt-native/Papiamentu/logá": {
+      "url": "https://en.wiktionary.org/wiki/log%C3%A1#Papiamentu",
+      "language": "pap"
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "wd/Q251": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q251.json",
+      "revision": 2582093256
+    },
+    "wikt-native/Papiamentu/informashon": {
+      "url": "https://en.wiktionary.org/wiki/informashon#Papiamentu",
+      "language": "pap"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_palabra",
+      "subject_role": "단어",
+      "attestation": [
+        "palabra",
+        "wikt-native/Papiamentu",
+        {
+          "entry_language": "Papiamentu",
+          "form": "palabra",
+          "language": "es",
+          "relation": "derived"
+        }
+      ],
+      "sources": {
+        "wikt-native/Papiamentu/palabra": {
+          "url": "https://en.wiktionary.org/wiki/palabra#Papiamentu",
+          "language": "pap"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_lenga",
+      "subject_role": "언어",
+      "attestation": [
+        "lenga",
+        "wd/Q34770",
+        {
+          "entry_language": "Papiamentu",
+          "form": "lengua",
+          "language": "es",
+          "relation": "derived"
+        }
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

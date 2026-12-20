@@ -3,7 +3,7 @@ package Թուրքիա.JTurOS.միջուկ;
 
 import Թուրքիա.JTurOS.기억공간.Հիշողություն_կառավարիչ;
 import Թուրքիա.JTurOS.기억공간.էջ_կառավարիչ;
-import Թուրքիա.JTurOS.입력.입력관리자;
+import Թուրքիա.JTurOS.Մուտք.입력관리자;
 import Թուրքիա.JTurOS.작업.Ընթացք_արժեք;
 import Թուրքիա.JTurOS.작업.Ծրագրող;
 import Թուրքիա.JTurOS.체계호출.체계호출;

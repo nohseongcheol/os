@@ -66,7 +66,7 @@ static unsigned 직렬이전글자;
     return VALUE & 255;
 }
 машина_Word 보드글자읽기(void) {
-    network_poll();
+    통신망살피기();
     static unsigned 꾸러미안쪽,사용량; static unsigned char 꾸러미자료[6];
     if(Терминал_көтүчән())return (uint32_t)-4096;
     if(흐름목록){int32_t символ_коды=자바셸입력();if(символ_коды!=-3)return (uint32_t)символ_коды;}
@@ -132,15 +132,15 @@ void 보드준비(void) {
     기억장벽();
     직렬글출력("JKOROS AARCH64 BARE METAL\r\n");
     사용자체계준비();
-    network_init();
+    Әзерләү_Челтәр();
 }
-машина_Word такта_FTP(машина_Word Гамәл) { return (uint32_t)ftp_control((int)Гамәл); }
+машина_Word такта_FTP(машина_Word Гамәл) { return (uint32_t)файл_күчерү_идарә((int)Гамәл); }
 машина_Word такта_Челтәр_халәт(машина_Word кертү_VALUE, машина_Word INDEX) { return 망상태읽기(кертү_VALUE, INDEX); }
 машина_Word такта_Челтәр_Параметрлар(машина_Word Гамәл, машина_Word адрес, машина_Word үрнәк_VALUE, машина_Word шлюз_VALUE) { return (uint32_t)көйләү_Челтәр(Гамәл, адрес, үрнәк_VALUE, шлюз_VALUE); }
 машина_Word 보드응답보내기(машина_Word адрес, машина_Word тәртипкә_салу_VALUE) { return (uint32_t)응답시험시작(адрес, тәртипкә_салу_VALUE); }
 машина_Word 보드응답읽기(машина_Word кертү_VALUE) { return (uint32_t)응답시험읽기(кертү_VALUE); }
 машина_Word 보드전원끄기(void) {
-    ftp_control(0);
+    файл_күчерү_идарә(0);
     for (unsigned INDEX=0; INDEX<32; INDEX++) чик_Челтәр(INDEX);
     for (unsigned INDEX=0; INDEX<4; INDEX++) такта_кулланучының_идарә_элементы(32+INDEX);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -177,7 +177,7 @@ void 보드준비(void) {
         0
     };
     for (size_t 순번 = 0; 순번 < sizeof(요청)/4; 순번++) почта_әрҗәсе_мәгълүмат[순번] = 요청[순번];
-    // 위 메시지의 фактик_мәгълүмат 길이를 사용: 태그 추가 시 озынлык_VALUE 불일치를 방지한다.
+    // Өске_кырый_буенча 메시지의 фактик_мәгълүмат 길이를 사용: 태그 추가 시 озынлык_VALUE 불일치를 방지한다.
     почта_әрҗәсе_мәгълүмат[0] = sizeof(요청);
     if (!почта_әрҗәсе()) return 0;
     const unsigned 응답들[] = {4, 9, 14, 18, 22, 27, 32};
@@ -207,7 +207,7 @@ static int 현재작업;
 extern void Контекст_SWITCH(Контекст *, Контекст *);
 extern void 자바작업(int32_t);
 машина_Word такта_YIELD(void) {
-    network_poll();
+    통신망살피기();
     int 이전 = 현재작업, Киләсе_элемент = (이전 + 1) % 3;
     while (Киләсе_элемент != 이전 && !실행중[Киләсе_элемент]) Киләсе_элемент = (Киләсе_элемент + 1) % 3;
     if (Киләсе_элемент != 이전) {
@@ -248,3 +248,20 @@ extern unsigned char 커널쌓임공간끝[];
     return 0;
 }
 int *pk_errno_location(void) { static int 오류들[3]; return &오류들[현재작업]; }
+
+extern __typeof__(такта_FTP) board_ftp __attribute__((alias("такта_FTP")));
+extern __typeof__(такта_YIELD) board_yield __attribute__((alias("такта_YIELD")));
+extern __typeof__(такта_канал) board_channel __attribute__((alias("такта_канал")));
+extern __typeof__(такта_мәсьәлә_Төзү) board_task_create __attribute__((alias("такта_мәсьәлә_Төзү")));
+extern __typeof__(такта_мәсьәлә_халәт) board_task_state __attribute__((alias("такта_мәсьәлә_халәт")));
+extern __typeof__(такта_туктату) board_stop __attribute__((alias("такта_туктату")));
+extern __typeof__(보드글자쓰기) board_putc __attribute__((alias("보드글자쓰기")));
+extern __typeof__(보드글자읽기) board_getc __attribute__((alias("보드글자읽기")));
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));
+extern __typeof__(보드예외) board_exception __attribute__((alias("보드예외")));
+extern __typeof__(보드예외수준) board_el __attribute__((alias("보드예외수준")));
+extern __typeof__(보드원시글자읽기) board_raw_getc __attribute__((alias("보드원시글자읽기")));
+extern __typeof__(보드준비) board_init __attribute__((alias("보드준비")));
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(보드흐름설정) board_streams __attribute__((alias("보드흐름설정")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

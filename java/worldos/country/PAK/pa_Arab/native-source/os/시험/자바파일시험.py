@@ -9,10 +9,10 @@ from 사용자통신시험 import مجازی_مشین, 위치
 from 자바시험 import تدوین_قدر, مہمان_فائل
 
 def نفاذ_کرو_حکم():
-    결과 = {}
+    نَتِیجَہ = {}
     ماخذ = (위치.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
-    for 종류 in ('elf', 'iso'):
-        مشین = مجازی_مشین(위치 / ('build/kernel.' + 종류), 종류, نیٹ_ورک_قدر=False)
+    for قسم in ('elf', 'iso'):
+        مشین = مجازی_مشین(위치 / ('build/kernel.' + قسم), قسم, نیٹ_ورک_قدر=False)
         try:
             تدوین_قدر(مشین, 'FileDemo.java', ماخذ)
             مشین.حکم('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
@@ -38,11 +38,11 @@ public class FileDemo {
             مشین.حکم('javac FileDemo.java', ['Exit: 0'])
             مشین.حکم('java FileDemo', ['FileNotFoundException', 'Exit: 1'])
             مشین.حکم('run hello recovered', ['Exit: 0'])
-            결과[종류] = مشین.لاگ_صف.decode('utf-8', 'replace')
+            نَتِیجَہ[قسم] = مشین.لاگ_صف.decode('utf-8', 'replace')
         finally:
             مشین.بند_کرو()
-        print('PASS:', 종류, '게스트 Java فائل 생성/이어쓰기/بائٹ_قدر/EOF/닫힘/ناکامی_قدر/OpenJDK 교차 نفاذ_کرو_حکم', flush=True)
-    (위치 / 'build/자바파일시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+        print('PASS:', قسم, '게스트 Java فائل 생성/이어쓰기/بائٹ_قدر/EOF/닫힘/ناکامی_قدر/OpenJDK 교차 نفاذ_کرو_حکم', flush=True)
+    (위치 / 'build/자바파일시험.json').write_text(json.dumps(نَتِیجَہ, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':
     نفاذ_کرو_حکم()

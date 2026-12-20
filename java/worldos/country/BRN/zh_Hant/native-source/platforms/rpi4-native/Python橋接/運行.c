@@ -92,3 +92,5 @@ int 用戶開始(int 未使用) {
     }
     mp_deinit(); return 狀態值;
 }
+
+extern __typeof__(用戶開始) user_start __attribute__((alias("用戶開始")));

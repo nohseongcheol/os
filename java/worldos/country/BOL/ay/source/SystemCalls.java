@@ -14,20 +14,20 @@ public final class SystemCalls {
     public static RandomAccessFile open(String path, String mode) throws IOException {
         return new RandomAccessFile(path, mode);
     }
-    public static int read(RandomAccessFile file, byte[] data) throws IOException {
-        return file.read(data);
+    public static int read(RandomAccessFile Q_ipi, byte[] data) throws IOException {
+        return Q_ipi.read(data);
     }
-    public static void write(RandomAccessFile file, byte[] data) throws IOException {
-        file.write(data);
+    public static void write(RandomAccessFile Q_ipi, byte[] data) throws IOException {
+        Q_ipi.write(data);
     }
-    public static void seek(RandomAccessFile file, long position) throws IOException {
-        file.seek(position);
+    public static void seek(RandomAccessFile Q_ipi, long position) throws IOException {
+        Q_ipi.seek(position);
     }
-    public static void sync(RandomAccessFile file) throws IOException {
-        file.getFD().sync();
+    public static void sync(RandomAccessFile Q_ipi) throws IOException {
+        Q_ipi.getFD().sync();
     }
-    public static void close(RandomAccessFile file) throws IOException {
-        file.close();
+    public static void close(RandomAccessFile Q_ipi) throws IOException {
+        Q_ipi.close();
     }
     public static void remove(String path) throws IOException {
         Files.delete(Paths.get(path));

@@ -5,14 +5,14 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
-from 사용자통신시험 import seka_motšhine, 위치
+from 사용자통신시험 import seka_motšhine, felo
 from 자바시험 import Tseleganya_Boleng, moeng_faele
 
 def diragatsa_Taelo():
-    결과 = {}
-    Motswedi = (위치.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
+    botso = {}
+    Motswedi = (felo.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
     for 종류 in ('elf', 'iso'):
-        motšhine = seka_motšhine(위치 / ('build/kernel.' + 종류), 종류, Neteweke_Boleng=False)
+        motšhine = seka_motšhine(felo / ('build/kernel.' + 종류), 종류, Neteweke_Boleng=False)
         try:
             Tseleganya_Boleng(motšhine, 'FileDemo.java', Motswedi)
             motšhine.Taelo('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
@@ -38,11 +38,11 @@ public class FileDemo {
             motšhine.Taelo('javac FileDemo.java', ['Exit: 0'])
             motšhine.Taelo('java FileDemo', ['FileNotFoundException', 'Exit: 1'])
             motšhine.Taelo('run hello recovered', ['Exit: 0'])
-            결과[종류] = motšhine.rekota_mola.decode('utf-8', 'replace')
+            botso[종류] = motšhine.rekota_mola.decode('utf-8', 'replace')
         finally:
             motšhine.tswala()
         print('PASS:', 종류, '게스트 Java faele 생성/이어쓰기/baete_Boleng/EOF/닫힘/palelo_Boleng/OpenJDK 교차 diragatsa_Taelo', flush=True)
-    (위치 / 'build/자바파일시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+    (felo / 'build/자바파일시험.json').write_text(json.dumps(botso, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':
     diragatsa_Taelo()

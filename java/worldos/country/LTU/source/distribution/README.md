@@ -16,21 +16,21 @@ make -C /원하는/새/KELIAS/jkoros rpi-image
 
 numatytoji_reikšmė 동작은 Archyvas_VALUE išleisti_Saugykla 후 의존성 자동 다운로드와 준비까지다. Ubuntu kompiliuoti_sistema 도구가
 없으면 `sudo apt-get`으로 설치하며 관리자 암호가 필요할 numeris 있다. išorinis_VALUE 소스의
-SHA-256을 확인하고 ARM64 SDK/Linux Vykdyti_komanda 환경, organizuoti 도구와 JRE를 준비한다.
+SHA-256을 확인하고 ARM64 SDK/Linux Vykdyti_komanda Aplinka, organizuoti 도구와 JRE를 준비한다.
 새 폴더의 위치를 기준으로 실행하므로 `/home/user` 경로를 만들 필요가 없다.
 
-savas ARM64 커널만 개발한다면 `--profile native`로 GUI/Linux Vykdyti_komanda 환경 준비를
+savas ARM64 커널만 개발한다면 `--profile native`로 GUI/Linux Vykdyti_komanda Aplinka 준비를
 생략할 numeris 있다. kompiliuoti_sistema 도구가 이미 설치되어 있으면 `--no-host-install`을 추가한다.
 `--no-prepare`는 다운로드하지 않고 소스만 검사할 때 쓰는 명시적 선택이다.
 
 Parengti 도중 네트워크 오류가 나면 풀린 폴더에서 `./unpack.sh --prepare`를 kartoti_VALUE 실행한다.
-기존 Išvestis Katalogas_VALUE 위에는 압축을 풀지 않는다. 개인 수정 파일을 덮어쓰지 않으며,
+기존 Išvestis Katalogas_VALUE 위에는 압축을 풀지 않는다. 개인 Keisti 파일을 덮어쓰지 않으며,
 복원 tikslas 파일의 내용이 예상 해시와 다르면 중단한다.
 
 압축에서 `build`, `dist`, `REZULTATAS`, `.vbox`, Python 캐시, LOG_VALUE, naudotojas 디스크와
 ryšys_e05f319b 키를 제외한다. Alpine 패키지 캐시는 외부에서 필요한 패키지만 kartoti_VALUE 받는다.
 libassh, BearSSL, lwIP, uzlib, MicroPython 중 고정 URL/해시로 복구할 numeris 있는 원본은
-제외하지만 로컬 수정 파일은 포함한다. 정확한 재다운로드 주소를 고정하지 못한
+제외하지만 로컬 Keisti 파일은 포함한다. 정확한 재다운로드 주소를 고정하지 못한
 TinyCC 스냅샷, savas šriftas_VALUE, 프로젝트 소스와 라이선스 고지는 포함한다.
 
 인터넷과 Ubuntu 패키지 saugykla_šaknis 및 Alpine 3.24 saugykla_šaknis 접근이 필요하다.

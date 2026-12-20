@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""faktisk_data ring 3 ELF/vært UDP 왕복/beskytte_VÆRDI fejl/TID_VÆRDI 제한/잘못된 ELF를 검증한다."""
+"""faktisk_data ring 3 ELF/vært UDP 왕복/beskytte_VÆRDI fejl/TID_VÆRDI Begrænsning/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -16,7 +16,7 @@ Placering = Path(__file__).resolve().parents[1]
 
 
 class VM:
-    def __init__(self, Sti, 종류='elf', netværk_VÆRDI=True, Lager_medie=None):
+    def __init__(self, Sti, art='elf', netværk_VÆRDI=True, Lager_medie=None):
         self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
         mappe_VÆRDI = Path(self.임시.name)
         self.LOG_post = bytearray()
@@ -27,7 +27,7 @@ class VM:
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(monitor_sti) + ',server,nowait']
         Kommando += ['-netdev', 'user,id=net0', '-device', 'rtl8139,netdev=net0'] if netværk_VÆRDI else ['-net', 'none']
-        Kommando += ['-kernel', str(Sti)] if 종류 == 'elf' else ['-cdrom', str(Sti), '-boot', 'd']
+        Kommando += ['-kernel', str(Sti)] if art == 'elf' else ['-cdrom', str(Sti), '-boot', 'd']
         if Lager_medie is not None:
             Kommando += ['-drive', 'file=' + str(Lager_medie) + ',format=raw,if=ide,index=0']
         self.Proces_VÆRDI = subprocess.Popen(Kommando, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -47,8 +47,8 @@ class VM:
             self.Luk()
             raise
 
-    def ventetilstand(self, 문구, Kør_2=0, 제한=15):
-        끝 = time.monotonic() + 제한
+    def ventetilstand(self, 문구, Kør_2=0, Begrænsning=15):
+        끝 = time.monotonic() + Begrænsning
         while time.monotonic() < 끝:
             if 문구.encode() in self.LOG_post[Kør_2:]:
                 return self.LOG_post[Kør_2:].decode('utf-8', 'replace')
@@ -184,8 +184,8 @@ def Udfør_kommando():
     arbejder_VÆRDI = threading.Thread(target=ekko_svar, daemon=True)
     arbejder_VÆRDI.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            maskine = VM(Placering / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+        for art in ('elf', 'iso'):
+            maskine = VM(Placering / ('build/kernel.elf' if art == 'elf' else 'build/kernel.iso'), art)
             try:
                 maskine.Kommando('apps', ['hello', 'udp', 'netcheck', 'stress'])
                 maskine.Kommando('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
@@ -198,8 +198,8 @@ def Udfør_kommando():
                 maskine.Kommando('run stress {}'.format(port_VÆRDI), ['UDP STRESS PASS', 'Exit: 0'])
                 maskine.Kommando('run udp 10.0.2.2 {} drop-me'.format(port_VÆRDI), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 maskine.Kommando('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                KR[종류] = maskine.LOG_post.decode('utf-8', 'replace')
-                print('PASS: {} bruger ELF/ring 3/Argumenter/UDP vært 왕복/TID_VÆRDI 초과/Shell 복귀'.format(종류), flush=True)
+                KR[art] = maskine.LOG_post.decode('utf-8', 'replace')
+                print('PASS: {} bruger ELF/ring 3/Argumenter/UDP vært 왕복/TID_VÆRDI 초과/Shell 복귀'.format(art), flush=True)
             finally:
                 try: maskine.Kommando('net', [])
                 except Exception: pass
@@ -220,7 +220,7 @@ def Udfør_kommando():
                     maskine.Kommando('run ' + Navn, ['Exit: ' + str(status_VÆRDI)])
                     maskine.Kommando('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 KR['protection'] = maskine.LOG_post.decode()
-                print('PASS: bruger Hukommelse_data/hardware_port 격리, 잘못된 markør/ELF, CPU undtagelse, 무한 sprint_VÆRDI 제한', flush=True)
+                print('PASS: bruger Hukommelse_data/hardware_port 격리, 잘못된 markør/ELF, CPU undtagelse, 무한 sprint_VÆRDI Begrænsning', flush=True)
             finally:
                 (Placering / 'build/Beskyttelse_test-last.log').write_bytes(maskine.LOG_post)
                 maskine.Luk()

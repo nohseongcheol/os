@@ -30,7 +30,7 @@ def ચલાવો_2():
     if શ્રેણી_મૂલ્ય not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         인수해석기.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(દલીલ_અરે.arguments) > 7 or any(len(સ્ટ્રિંગ_ડેટા.encode('utf-8')) > 255 or '\n' in સ્ટ્રિંગ_ડેટા or '\r' in સ્ટ્રિંગ_ડેટા for સ્ટ્રિંગ_ડેટા in દલીલ_અરે.arguments):
-        인수해석기.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        인수해석기.error('인수는 મહત્તમ 7개, 각각 UTF-8 255바이트 이하입니다.')
     વિકલ્પો = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if દલીલ_અરે.vnc: વિકલ્પો += ['-vnc', દલીલ_અરે.vnc]
     પ્રક્રિયા = subprocess.Popen(આદેશ() + વિકલ્પો, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)

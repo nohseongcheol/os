@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
-from 컴파일러 import kesalahan_kompilasi
+from kompilator import kesalahan_kompilasi
 
 Tugas_akar = Path(__file__).resolve().parent
 

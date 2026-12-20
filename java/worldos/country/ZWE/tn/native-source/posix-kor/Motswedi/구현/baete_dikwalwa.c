@@ -23,7 +23,7 @@ void *memset(void *bogorogelo_Boleng, int Boleng, size_t 바이트수) {
 }
 int putchar(int 문자) { unsigned char Boleng = 문자; return write(1, &Boleng, 1) == 1 ? Boleng : EOF; }
 int puts(const char *dikwalwa_Boleng) {
-    size_t boleele_Boleng = strlen(dikwalwa_Boleng), 위치 = 0;
-    while (위치 < boleele_Boleng) { ssize_t 결과 = write(1, dikwalwa_Boleng + 위치, boleele_Boleng - 위치); if (결과 <= 0) return EOF; 위치 += 결과; }
+    size_t boleele_Boleng = strlen(dikwalwa_Boleng), felo = 0;
+    while (felo < boleele_Boleng) { ssize_t botso = write(1, dikwalwa_Boleng + felo, boleele_Boleng - felo); if (botso <= 0) return EOF; felo += botso; }
     return putchar('\n') == EOF ? EOF : 0;
 }

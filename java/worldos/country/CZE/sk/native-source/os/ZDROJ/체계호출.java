@@ -5,7 +5,7 @@ public final class 체계호출 {
 
     static int pole_dĺžka(int adresa) {
         if (!실행관리.klip(adresa, 4)) return -14;
-        int dĺžka_VALUE = 실행관리.수(adresa);
+        int dĺžka_VALUE = 실행관리.číslo(adresa);
         if (dĺžka_VALUE < 0 || dĺžka_VALUE > (실행관리.používateľ_ukončiť_hovor - adresa - 4) / 4) return -14;
         return dĺžka_VALUE;
     }
@@ -38,7 +38,7 @@ public final class 체계호출 {
             int dĺžka_VALUE = pole_dĺžka(가);
             if (dĺžka_VALUE < 0) return dĺžka_VALUE;
             if (dĺžka_VALUE > 4096) return -90;
-            for (int znak_VALUE = 0; znak_VALUE < dĺžka_VALUE; znak_VALUE++) SMS_Terminál.문자(실행관리.수(가 + 4 + znak_VALUE * 4) & 65535);
+            for (int znak_VALUE = 0; znak_VALUE < dĺžka_VALUE; znak_VALUE++) SMS_Terminál.문자(실행관리.číslo(가 + 4 + znak_VALUE * 4) & 65535);
             return dĺžka_VALUE;
         }
         if (INDEX == 2) return 실행관리.argument_COUNT;
@@ -48,7 +48,7 @@ public final class 체계호출 {
             int dĺžka_VALUE = pole_dĺžka(라);
             if (dĺžka_VALUE < 0) return dĺžka_VALUE;
             if (마 < 0 || 마 > dĺžka_VALUE || 마 > 1024) return -90;
-            for (int Pozícia = 0; Pozícia < 마; Pozícia++) 임시자료[Pozícia] = 실행관리.수(라 + 4 + Pozícia * 4) & 255;
+            for (int Pozícia = 0; Pozícia < 마; Pozícia++) 임시자료[Pozícia] = 실행관리.číslo(라 + 4 + Pozícia * 4) & 255;
             return sieť_Vrstvy.odoslať(가, SECOND_operand, 다, 임시자료, 마);
         }
         if (INDEX == 12) {
@@ -72,8 +72,8 @@ public final class 체계호출 {
             if (názov_zmeniť_veľkosť < 0 || údaje_zmeniť_veľkosť < 0) return -14;
             if (názov_zmeniť_veľkosť < 1 || názov_zmeniť_veľkosť > 64) return -22;
             int dĺžka_VALUE = 0;
-            while (dĺžka_VALUE < názov_zmeniť_veľkosť && 실행관리.수(가 + 4 + dĺžka_VALUE * 4) != 0) {
-                Pamäť_systém_súborov.Názov[dĺžka_VALUE] = 실행관리.수(가 + 4 + dĺžka_VALUE * 4);
+            while (dĺžka_VALUE < názov_zmeniť_veľkosť && 실행관리.číslo(가 + 4 + dĺžka_VALUE * 4) != 0) {
+                Pamäť_systém_súborov.Názov[dĺžka_VALUE] = 실행관리.číslo(가 + 4 + dĺžka_VALUE * 4);
                 dĺžka_VALUE++;
             }
             if (!Pamäť_systém_súborov.skontrolovať_názov(Pamäť_systém_súborov.Názov, dĺžka_VALUE)) return -22;
@@ -83,12 +83,12 @@ public final class 체계호출 {
                 int Veľkosť = Pamäť_systém_súborov.zmeniť_veľkosť_Zoznam[Súbor];
                 if (Veľkosť > údaje_zmeniť_veľkosť) return -90;
                 int adresa = telefón_VALUE.Súbor_Pamäť() + Súbor * Pamäť_systém_súborov.최대크기;
-                for (int 수 = 0; 수 < Veľkosť; 수++) 실행관리.수쓰기(SECOND_operand + 4 + 수 * 4, telefón_VALUE.기억읽기(adresa + 수));
+                for (int číslo = 0; číslo < Veľkosť; číslo++) 실행관리.수쓰기(SECOND_operand + 4 + číslo * 4, telefón_VALUE.기억읽기(adresa + číslo));
                 return Veľkosť;
             }
             if (다 < 0 || 다 > údaje_zmeniť_veľkosť) return -22;
             if (다 > Pamäť_systém_súborov.최대크기) return -90;
-            for (int 수 = 0; 수 < 다; 수++) Pamäť_systém_súborov.úprava_VALUE[수] = 실행관리.수(SECOND_operand + 4 + 수 * 4) & 255;
+            for (int číslo = 0; číslo < 다; číslo++) Pamäť_systém_súborov.úprava_VALUE[číslo] = 실행관리.číslo(SECOND_operand + 4 + číslo * 4) & 255;
             return Pamäť_systém_súborov.Store_VALUE(Pamäť_systém_súborov.Názov, dĺžka_VALUE, Pamäť_systém_súborov.úprava_VALUE, 다);
         }
         return -38;

@@ -38,5 +38,80 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "넷째": "štarto",
+      "다섯째": "pančto",
+      "둘": "duj",
+      "둘째": "dujto",
+      "하나": "jek",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "넷째": [
+      "štarto",
+      "number-tables/sinteromani.htm"
+    ],
+    "다섯째": [
+      "pančto",
+      "number-tables/sinteromani.htm"
+    ],
+    "둘": [
+      "duj",
+      "number-tables/sinteromani.htm"
+    ],
+    "둘째": [
+      "dujto",
+      "number-tables/sinteromani.htm"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "jek",
+      "number-tables/sinteromani.htm"
+    ]
+  },
+  "dictionary_sources": {
+    "number-tables/sinteromani.htm": {
+      "language": "Sinte Romani",
+      "sha256": "d4912ddbd1885c51e405556b7585be3de89c73acdc8f7231593e31baa178fddd",
+      "url": "https://www.omniglot.com/language/numbers/sinteromani.htm"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
   }
 }

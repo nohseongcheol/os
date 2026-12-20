@@ -68,7 +68,7 @@ class inkqubo_idrowa_yosetyenziso:
         self.Igama, self.imethodi_imo, self.Umyalelo = Igama, imethodi_imo, Umyalelo
         self.보관 = self.뿌리 / '.vbox'
         if not re.fullmatch(r'[\w .()-]{1,80}', Igama) or Igama in ('.', '..'):
-            raise 실행오류('VM 이름은 문자·inani_ixabiso·공백·밑줄·괄호·마침표·하이픈만 사용할 수 있습니다.')
+            raise 실행오류('VM 이름은 문자·inani_ixabiso·공백·밑줄·괄호·마침표·하이픈만 사용할 inamba 있습니다.')
         if imethodi_imo not in ('gui', 'headless'): raise 실행오류('VBOX_TYPE은 gui 또는 headless여야 합니다.')
 
     def INDLELA(self, untanga_ixabiso):
@@ -103,8 +103,8 @@ class inkqubo_idrowa_yosetyenziso:
         if imo_ixabiso['uuid'] not in 등록됨:
             raise 실행오류('관리 VM이 등록되어 있지 않습니다. 기존 .vbox/machines 안의 VM 등록을 복구하세요. 새 VM으로 덮어쓰지 않습니다.')
         i_msinfo32_exe = uphawu_ixabiso(self.Umyalelo(['VBoxManage', 'showvminfo', imo_ixabiso['uuid'], '--machinereadable']))
-        위치 = Path(i_msinfo32_exe.get('CfgFile', '')).resolve()
-        if self.INDLELA('machines').resolve() not in 위치.parents or i_msinfo32_exe.get('UUID') != imo_ixabiso['uuid']:
+        Indawo = Path(i_msinfo32_exe.get('CfgFile', '')).resolve()
+        if self.INDLELA('machines').resolve() not in Indawo.parents or i_msinfo32_exe.get('UUID') != imo_ixabiso['uuid']:
             raise 실행오류('이 프로젝트의 VM Imimiselo INDLELA/UUID와 일치하지 않아 변경하지 않습니다.')
         표식 = self.Umyalelo(['VBoxManage', 'getextradata', imo_ixabiso['uuid'], 'JKOROS/Owner']).strip()
         if 표식 != 'Value: ' + imo_ixabiso['owner']:
@@ -220,7 +220,7 @@ def Phumeza():
         return
     if shutil.which('VBoxManage') is None: raise 실행오류('VBoxManage가 없습니다. VirtualBox 설치를 확인하세요.')
     if sys.platform.startswith('linux') and not Path('/dev/vboxdrv').exists():
-        raise 실행오류('/dev/vboxdrv에 접근할 수 없습니다. umsingathi 드라이버 또는 샌드박스 권한을 확인하세요. 자동 재설치/imvume_ixabiso 변경은 하지 않습니다.')
+        raise 실행오류('/dev/vboxdrv에 접근할 inamba 없습니다. umsingathi 드라이버 또는 샌드박스 권한을 확인하세요. 자동 재설치/imvume_ixabiso 변경은 하지 않습니다.')
     os.umask(0o077)
     ukwenza_umyalelo.INDLELA('lock').parent.mkdir(parents=True, exist_ok=True)
     with ukwenza_umyalelo.INDLELA('lock').open('a') as 잠금:

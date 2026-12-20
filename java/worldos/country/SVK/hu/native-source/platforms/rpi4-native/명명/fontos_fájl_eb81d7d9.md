@@ -1,7 +1,7 @@
 # saját 커널과 번역기의 magyar Név
 
 대상은 `platforms/rpi4-native`의 saját Java kernel_ÉRTÉK, felhasználó JVM, C gép Kapcsolódás,
-TCP/UDP·FTP, C fordítóprogram_eszköz 이식부, MicroPython 이식부, épít_Rendszer·végrehajt_parancs·시험 도구다.
+TCP/UDP·FTP, C fordítóprogram_eszköz 이식부, MicroPython 이식부, épít_Rendszer·végrehajt_parancs·Tesztek 도구다.
 `golang/worldos/Country_ÉRTÉK/KOR/FORRÁS`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
 x86 Java 커널과 공용 x86·ARM64 미리 번역기의 saját 선언도 명명 검사에 포함한다.
 Linux 실행판의 gazda Eszközök, OpenJDK 보조 Eszközök 및 külső_ÉRTÉK elosztás_ÉRTÉK forrás_fa 전체를
@@ -41,15 +41,15 @@ Linux 실행판의 gazda Eszközök, OpenJDK 보조 Eszközök 및 külső_ÉRT�
 
 ## 경로와 대응표
 
-| 구현 | magyar ÚTVONAL |
+| végrehajtás | magyar ÚTVONAL |
 |---|---|
 | kernel_ÉRTÉK·felület·Fájl réteg_ÉRTÉK | `FORRÁS/*.java` |
-| felhasználó JVM | `felhasználó/자바/자바가상기계.java` |
+| felhasználó JVM | `felhasználó/Java/자바가상기계.java` |
 | ARM64 gép Kapcsolódás | `gép/*.c`, `부팅/` |
 | TCP·UDP·FTP | `hálózat_Sor/hálózat_Sor.c`, `hálózat_Sor/fájlátvitel.c` |
 | C fordítóprogram_eszköz 이식 | `C_fordítóprogram/` |
 | MicroPython 이식 | `PYTHON_híd/` |
-| épít_Rendszer·végrehajt_parancs·시험 | `Eszközök/`, `készít_bejegyzés.mk` |
+| épít_Rendszer·végrehajt_parancs·Tesztek | `Eszközök/`, `készít_bejegyzés.mk` |
 | Java felhasználó API | `한국어자바/magyar/saját/` |
 
 [fájlnév_leképezés.tsv](fájlnév_leképezés.tsv), [자바이름대응.tsv](자바이름대응.tsv),
@@ -61,8 +61,8 @@ Előző_cikk 이름과 바뀐 이름이 있다. C/Java 대응표의 Fájl·위�
 ## 보존하는 SD Név
 
 `public`, `class`, `int`는 예약어다. `String`, `main`, 배열의 `length`는 예약어가 아니다.
-aktuális_cikk 다섯 Java 예제는 `Futtatás()`·`실행인수`·magyar 화면/szál_ÉRTÉK API를 사용해
-예약어·리터럴 외의 식별자를 한국어로 작성한다. 화면/가닥은 표준 객체를
+aktuális_cikk 다섯 Java 예제는 `Futtatás()`·`실행인수`·magyar képernyő/szál_ÉRTÉK API를 사용해
+예약어·리터럴 외의 식별자를 한국어로 작성한다. képernyő/가닥은 표준 객체를
 감싸지 않고 saját JVM에 직접 구현했다. 자세한 계약은 [magyar Java API](../한국어자바/fontos_fájl_eb81d7d9.md)를 본다.
 
 표준 javac는 sztring_ÉRTÉK 리터럴에 `java.lang.String`, sztring_ÉRTÉK 결합에 `StringBuilder`
@@ -86,7 +86,7 @@ külső_ÉRTÉK 원본은 `vendor/`에서 이용허락·해시와 함께 관리�
 cd /home/user/jkoros/platforms/rpi4-native
 python3 Eszközök/명명검사.py
 make épít_Rendszer
-make 시험
+make Tesztek
 make test-examples test-ftp test-elf
 python3 Eszközök/végrehajt_parancs.py --desktop --network
 ```
@@ -101,7 +101,7 @@ C 통신에서 `갈래`는 CÍM 체계를 구분하고 `portszám`는 port, `CÍ
 IPv4 주소의 32비트 값을 나타낸다. `datagram_protokoll`은 앞서 설명한 datagram(電文)과
 szerződés_értéke(規約)을 결합해 UDP의 기능을 드러낸 프로젝트 이름이다.
 
-| 표준 표현 | magyar 직접 구현 |
+| 표준 표현 | magyar 직접 végrehajtás |
 |---|---|
 | AF_INET / SOCK_DGRAM / IPPROTO_UDP | enum의 háló_Család / datagram_szoftvercsatorna / datagram_protokoll |
 | struct pk_sockaddr_in | struct háló_szoftvercsatorna_CÍM |
@@ -138,7 +138,7 @@ ASCII 파일명과 Python의 영어 bevallás 위치를 기록한다.
 기존 호환 진입점에는 영어 이름이 남아 있다. 따라서 전체 저장소가
 예약어 외 100% 한국어라고 판정하지 않는다.
 `Eszközök/명명검사.py --C_Nyelv`는 Aktív ARM64 소스의 bevallás, C 의미 Elemzés_ÉRTÉK,
-x86 Java 커널과 공용 번역기의 saját bevallás, Java 예제 전체 azonosító_ÉRTÉK,
+x86 Java 커널과 공용 번역기의 saját bevallás, Java példa 전체 azonosító_ÉRTÉK,
 ARM64 Python 예제와 직접 GUI/가닥에 표준 래퍼가 없는지를 별도로 검사한다.
 
 ## aktuális_cikk 기능을 기준으로 보완한 Név
@@ -150,13 +150,13 @@ Fájl 이름은 주된 기능을 나타내고, FÜGGVÉNY_ÉRTÉK 이름은 행�
 
 | Előző_cikk Név | 적용한 Név | aktuális_cikk 기능 |
 |---|---|---|
-| `arm64.py`의 구현 | `compiler/자바도구/기계어미리번역.java` | Java 바이트코드를 독립 실행용 C 원문으로 미리 FORDÍTÁS_forrás |
+| `arm64.py`의 végrehajtás | `compiler/자바도구/기계어미리번역.java` | Java 바이트코드를 독립 실행용 C 원문으로 미리 FORDÍTÁS_forrás |
 | `ARM64`, `generate` | `gép_KÓD_fordítóprogram`, `generálás` | FORDÍTÁS_forrás 상태를 담는 객체와 C FORRÁS generálás 행동 |
 | `prototype`, `method` | `함수원형`, `metódus_törzs` | 함수의 formáz_ÉRTÉK 선언과 tényleges_adat Parancs FORRÁS |
 | `profile`, `heap_words` | `végrehajtás_cél`, `halommemória_szó_DARAB` | kernel_ÉRTÉK·felhasználó 구분과 kioszt_tár Memória_ÉRTÉK 공간의 gép 낱말 szám |
 | `pc`, `op` | `parancs_pozíció`, `명령번호` | 바이트코드에서의 위치와 수행할 명령의 INDEX |
 | `x`, `y`, `w`, `h` | `x_koordináta`, `Y_koordináta`, `영역너비`, `영역높이` | távoli_ÉRTÉK 화면의 위치와 직사각형 Méret |
-| `p`, `n`, `i`, `j` | `adat_pozíció`, `ÉRTÉK`, `순번`, `안쪽순번` | távoli_ÉRTÉK 화면 adat·számjegy_ÉRTÉK·futam_ÉRTÉK helyzetindex; 파일별 기능을 확인해 적용 |
+| `p`, `n`, `i`, `j` | `adat_pozíció`, `ÉRTÉK`, `순번`, `안쪽순번` | távoli_ÉRTÉK képernyő adat·számjegy_ÉRTÉK·futam_ÉRTÉK helyzetindex; 파일별 기능을 확인해 적용 |
 | `aot_heap_info`, `__stack_top` | `AOT_Memória_KERES`, `커널쌓임공간끝` | gép Kapcsolódás 규약을 유지하면서 saját 소스에서 사용하는 Név |
 | `앞캐리지` | `앞줄복귀` | 앞서 받은 문자가 줄복귀였는지 기억하여 중복 줄바꿈을 막음 |
 
@@ -164,7 +164,7 @@ Fájl 이름은 주된 기능을 나타내고, FÜGGVÉNY_ÉRTÉK 이름은 행�
 추가로 보존한 C·POSIX/lwIP/libassh 이름의 이유는
 [Standard_név_evidence.json](Standard_név_evidence.json)에 기록한다.
 `C_fordítóprogram/fordítóprogram_eszköz.c`는 TinyCC külső_ÉRTÉK 원문을 포함하는 Kapcsolódás 파일로 saját 선언이 없어서
-C saját bevallás 분석에서는 제외한다. tényleges_adat kernel_ÉRTÉK 빌드에서는 계속 컴파일한다.
+C saját bevallás 분석에서는 제외한다. tényleges_adat kernel_ÉRTÉK 빌드에서는 Folytatás 컴파일한다.
 
 ### 말의 뿌리와 새로운 복합 Név
 
@@ -189,6 +189,6 @@ szótár 근거는 국립국어원 한국어기초사전의
 sztring_ÉRTÉK, C 표준 FÜGGVÉNY_ÉRTÉK, `java_entry` 같은 공개 Kapcsolódás 이름은 바꾸지 않는다.
 
 셸의 사용법·문법 HIBA·Fájl 및 Memória_ÉRTÉK CÍM_régió 안내도 한국어로 보완했다.
-`READY`, `PASS`, `HEX BEGIN`처럼 시험·Fájl átvisz_ÉRTÉK 도구가 읽는 jelölő_ÉRTÉK,
-명령행 옵션과 기존 명령어, JVM tanóra_ÉRTÉK Név·Fájl formáz_ÉRTÉK·mobil_ÉRTÉK 이름은 호환 표기로 남는다.
+`READY`, `PASS`, `HEX BEGIN`처럼 Tesztek·Fájl átvisz_ÉRTÉK 도구가 읽는 jelölő_ÉRTÉK,
+명령행 옵션과 기존 utasítás, JVM tanóra_ÉRTÉK Név·Fájl formáz_ÉRTÉK·mobil_ÉRTÉK 이름은 호환 표기로 남는다.
 x86 VGA 문자 화면은 한글을 표시하지 못하므로 magyar 문구는 UTF-8 직렬 단말에서 확인한다.

@@ -16,9 +16,9 @@ class 되돌림시험서버:
                 with conexiune_e05f319b:
                     conexiune_e05f319b.settimeout(5); date = bytearray()
                     while b'\n' not in date:
-                        조각 = conexiune_e05f319b.recv(512)
-                        if not 조각: raise RuntimeError('TCP EOF before request')
-                        date.extend(조각)
+                        crâmpei = conexiune_e05f319b.recv(512)
+                        if not crâmpei: raise RuntimeError('TCP EOF before request')
+                        date.extend(crâmpei)
                     자신.수신됨['tcp'] = bytes(date); conexiune_e05f319b.sendall(date)
             except Exception as 보조항목: 자신.오류들.append(str(보조항목))
         def diagramă_informații_control():

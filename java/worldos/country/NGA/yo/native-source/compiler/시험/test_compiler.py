@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.àkójọpọ̀_fáìlì_iye = Path(self.임시.name)
 
-    def ṣàkójọ_ìtumò_èdè_kọ̀ǹpútà_orísun(self, orísun, 추가=None, 성공=True, àfojúsùn='linux', 내보냄=None):
+    def ṣàkójọ_ìtumò_èdè_kọ̀ǹpútà_orísun(self, orísun, 추가=None, Àṣeyọrí=True, àfojúsùn='linux', 내보냄=None):
         ọ̀nà_Àtòkọ = []
         for Orúkọ, Àkóónú_iye in dict({'시험': orísun}, **(추가 or {})).items():
             ọ̀nà = self.àkójọpọ̀_fáìlì_iye / (Orúkọ + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: Àṣẹ += ['--export', 내보냄]
         결과 = subprocess.run(Àṣẹ + ọ̀nà_Àtòkọ,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if Àṣeyọrí:
             self.assertEqual(결과.returncode, 0, 결과.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(결과.returncode, 0)
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         선언 = '\n'.join('int iye{} = {};'.format(wá_atọ̀ka_àkóónú, wá_atọ̀ka_àkóónú) for wá_atọ̀ka_àkóónú in range(270))
         덧셈 = '+'.join('iye{}'.format(wá_atọ̀ka_àkóónú) for wá_atọ̀ka_àkóónú in range(270))
         self.자바대조('public class 시험 { public static int Rọ́ọ̀nù() {' + 선언 +
-                    'iye_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'iye269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
-                self.ṣàkójọ_ìtumò_èdè_kọ̀ǹpútà_orísun('public class 시험 { ' + 몸체 + ' }', 성공=False)
+                self.ṣàkójọ_ìtumò_èdè_kọ̀ǹpútà_orísun('public class 시험 { ' + 몸체 + ' }', Àṣeyọrí=False)
 
     def test_실패시기존출력보존(self):
         출력 = self.àkójọpọ̀_fáìlì_iye / 'native'
         출력.write_bytes(b'original-output')
-        self.ṣàkójọ_ìtumò_èdè_kọ̀ǹpútà_orísun('public class 시험 { public static int Rọ́ọ̀nù() { return missing; } }', 성공=False)
+        self.ṣàkójọ_ìtumò_èdè_kọ̀ǹpútà_orísun('public class 시험 { public static int Rọ́ọ̀nù() { return missing; } }', Àṣeyọrí=False)
         self.assertEqual(출력.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.àkójọpọ̀_fáìlì_iye / 'native')]))
         # aṣàmúlò ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.ṣàkójọ_ìtumò_èdè_kọ̀ǹpútà_orísun('public class 시험 { public static int Rọ́ọ̀nù() { return ohun_èlò_iye.포트읽기(1); } }',
-                    {'ohun_èlò_iye': 'public class ohun_èlò_iye { public static native int 포트읽기(int iye); }'}, 성공=False, àfojúsùn='user')
+                    {'ohun_èlò_iye': 'public class ohun_èlò_iye { public static native int 포트읽기(int iye); }'}, Àṣeyọrí=False, àfojúsùn='user')
 
     def test_내보내기검증(self):
         orísun = 'public class 시험 { public static int Rọ́ọ̀nù() { return 0; } static int 호출(int iye) { return iye; } }'
         self.ṣàkójọ_ìtumò_èdè_kọ̀ǹpútà_orísun(orísun, àfojúsùn='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.àkójọpọ̀_fáìlì_iye / 'native')]))
-        self.ṣàkójọ_ìtumò_èdè_kọ̀ǹpútà_orísun(orísun, 성공=False, 내보냄='bad;name=시험.호출')
-        self.ṣàkójọ_ìtumò_èdè_kọ̀ǹpútà_orísun(orísun, 성공=False, 내보냄='missing=시험.없음')
+        self.ṣàkójọ_ìtumò_èdè_kọ̀ǹpútà_orísun(orísun, Àṣeyọrí=False, 내보냄='bad;name=시험.호출')
+        self.ṣàkójọ_ìtumò_èdè_kọ̀ǹpútà_orísun(orísun, Àṣeyọrí=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

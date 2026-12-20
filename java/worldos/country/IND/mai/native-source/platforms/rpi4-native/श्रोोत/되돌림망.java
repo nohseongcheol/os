@@ -6,11 +6,11 @@
 public final class 되돌림망 {
     static int[] 사용 = new int[8];
     static int[] 창구 = new int[8];
-    static int[] 주소 = new int[8];
+    static int[] पता = new int[8];
     static int[] 앞 = new int[8];
     static int[] 개수 = new int[8];
     static int[] 받은창구 = new int[8];
-    static int[] 길이 = new int[32];
+    static int[] लंबाई = new int[32];
     static int[] 보낸창구 = new int[32];
     static int[] 자료 = new int[32 * 512];
     static int[] 전달 = new int[512];
@@ -32,7 +32,7 @@ public final class 되돌림망 {
         if (영역 != 2) return -97;
         if (종류 != 2 || (규약 != 0 && 규약 != 17)) return -93;
         for (int 칸 = 0; 칸 < 8; 칸++) if (사용[칸] == 0) {
-            사용[칸] = 1; 창구[칸] = 0; 주소[칸] = 0; 앞[칸] = 0; 개수[칸] = 0; 받은창구[칸] = 0;
+            사용[칸] = 1; 창구[칸] = 0; पता[칸] = 0; 앞[칸] = 0; 개수[칸] = 0; 받은창구[칸] = 0;
             return 칸 + 32;
         }
         return -24;
@@ -45,11 +45,11 @@ public final class 되돌림망 {
         if (창구번호 == 0) 창구번호 = 임시창구();
         if (창구번호 < 0) return 창구번호;
         if (겹침(창구번호)) return -98;
-        창구[칸] = 창구번호; 주소[칸] = 망주소; return 0;
+        창구[칸] = 창구번호; पता[칸] = 망주소; return 0;
     }
-    public static int 자료넣기(int 번호, int 값) {
+    public static int 자료넣기(int 번호, int मूल्य) {
         if (번호 < 0 || 번호 >= 512) return -22;
-        전달[번호] = 값 & 255; return 0;
+        전달[번호] = मूल्य & 255; return 0;
     }
     public static int 자료읽기(int 번호) { return 번호 >= 0 && 번호 < 512 ? 전달[번호] : -22; }
     public static int 보내기(int 번호, int 망주소, int 창구번호, int आकार) {
@@ -59,8 +59,8 @@ public final class 되돌림망 {
         if (창구번호 < 1 || 창구번호 > 65535) return -22;
         if (आकार < 0 || आकार > 512) return -90;
         if (창구[칸] == 0) {
-            int 결과 = 묶기(번호, 0x7f000001, 0);
-            if (결과 < 0) return 결과;
+            int नतीजा = 묶기(번호, 0x7f000001, 0);
+            if (नतीजा < 0) return नतीजा;
         }
         int 목적 = -1;
         for (int 후보 = 0; 후보 < 8; 후보++) if (사용[후보] != 0 && 창구[후보] == 창구번호) 목적 = 후보;
@@ -68,7 +68,7 @@ public final class 되돌림망 {
         if (개수[목적] == 4) return -11;
         int 자리 = 목적 * 4 + (앞[목적] + 개수[목적]) % 4;
         for (int 바이트 = 0; 바이트 < आकार; 바이트++) 자료[자리 * 512 + 바이트] = 전달[바이트];
-        길이[자리] = आकार; 보낸창구[자리] = 창구[칸]; 개수[목적]++;
+        लंबाई[자리] = आकार; 보낸창구[자리] = 창구[칸]; 개수[목적]++;
         return आकार;
     }
     public static int 받기(int 번호, int 용량) {
@@ -77,13 +77,13 @@ public final class 되돌림망 {
         if (용량 < 0 || 용량 > 512) return -22;
         if (개수[칸] == 0) return -11;
         int 자리 = 칸 * 4 + 앞[칸];
-        int आकार = 길이[자리] < 용량 ? 길이[자리] : 용량;
+        int आकार = लंबाई[자리] < 용량 ? लंबाई[자리] : 용량;
         for (int 바이트 = 0; 바이트 < आकार; 바이트++) 전달[바이트] = 자료[자리 * 512 + 바이트];
         받은창구[칸] = 보낸창구[자리]; 앞[칸] = (앞[칸] + 1) % 4; 개수[칸]--;
         return आकार;
     }
     public static int 창구읽기(int 번호) { int 칸 = 확인(번호); return 칸 < 0 ? -9 : 창구[칸]; }
-    public static int 주소읽기(int 번호) { int 칸 = 확인(번호); return 칸 < 0 ? -9 : 주소[칸]; }
+    public static int 주소읽기(int 번호) { int 칸 = 확인(번호); return 칸 < 0 ? -9 : पता[칸]; }
     public static int 보낸곳(int 번호) { int 칸 = 확인(번호); return 칸 < 0 ? -9 : 받은창구[칸]; }
     public static int बन्न_करू(int 번호) {
         int 칸 = 확인(번호); if (칸 < 0) return -9;

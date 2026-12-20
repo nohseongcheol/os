@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""jkoros 전용 VirtualBox 실행기. 기존 VM/디스크/저장 상태는 삭제하지 않는다."""
+"""jkoros 전용 VirtualBox 실행기. 기존 VM/디스크/Kira 상태는 삭제하지 않는다."""
 import argparse
 import fcntl
 import hashlib
@@ -91,7 +91,7 @@ class 실행기:
             if str(uuid.UUID(상태[이름])) != 상태[이름]: raise 실행오류('잘못된 VM 식별자')
         return 상태
 
-    def 저장(self, 상태):
+    def Kira(self, 상태):
         목적 = self.경로('state.json')
         with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=str(self.보관), delete=False) as 파일:
             json.dump(상태, 파일, ensure_ascii=False, indent=2)
@@ -105,7 +105,7 @@ class 실행기:
         정보 = 속성(self.명령(['VBoxManage', 'showvminfo', 상태['uuid'], '--machinereadable']))
         위치 = Path(정보.get('CfgFile', '')).resolve()
         if self.경로('machines').resolve() not in 위치.parents or 정보.get('UUID') != 상태['uuid']:
-            raise 실행오류('이 프로젝트의 VM 설정 경로/UUID와 일치하지 않아 변경하지 않습니다.')
+            raise 실행오류('이 프로젝트의 VM Mipango 경로/UUID와 일치하지 않아 변경하지 않습니다.')
         표식 = self.명령(['VBoxManage', 'getextradata', 상태['uuid'], 'JKOROS/Owner']).strip()
         if 표식 != 'Value: ' + 상태['owner']:
             if 복구 and 상태.get('pending') and 표식 == 'No value set!':
@@ -143,7 +143,7 @@ class 실행기:
                 return self.상태보기()
             self.매체검사(상태, 정보)
             if 현재 in ('saved', 'paused'):
-                print('기존 {} 상태를 재개합니다. ISO를 재빌드하거나 저장 상태를 버리지 않습니다.'.format(현재))
+                print('기존 {} 상태를 재개합니다. ISO를 재빌드하거나 Kira 상태를 버리지 않습니다.'.format(현재))
                 if 현재 == 'paused':
                     self.명령(['VBoxManage', 'controlvm', 상태['uuid'], 'resume'])
                 else:
@@ -161,7 +161,7 @@ class 실행기:
         elif self.이름 in 등록됨.values():
             raise 실행오류('같은 이름의 다른 VM이 있습니다. 변경하지 않습니다. 다른 VBOX_NAME을 지정하세요.')
 
-        # 저장/실행 중인 VM에 대해 make iso를 선행하지 않는다.
+        # Kira/실행 중인 VM에 대해 make iso를 선행하지 않는다.
         print(self.명령(['make', '-C', str(self.뿌리 / 'os'), 'iso']), end='')
         원본 = self.뿌리 / 'os/build/kernel.iso'
         if not 원본.is_file() or 원본.stat().st_size == 0: raise 실행오류('부팅 ISO가 생성되지 않았습니다.')
@@ -177,7 +177,7 @@ class 실행기:
 
         if 상태 is None:
             상태 = {'version': 1, 'name': self.이름, 'uuid': str(uuid.uuid4()), 'owner': str(uuid.uuid4()), 'pending': True, 'media': []}
-            self.저장(상태)
+            self.Kira(상태)
         if 정보 is None:
             self.명령(['VBoxManage', 'createvm', '--name', 상태['name'], '--uuid', 상태['uuid'],
                       '--ostype', 'Other', '--basefolder', str(self.경로('machines')), '--register'])
@@ -192,7 +192,7 @@ class 실행기:
         상태['serial_log'] = 'logs/serial-' + str(uuid.uuid4()) + '.log'
         로그 = self.경로(상태['serial_log'])
         로그.parent.mkdir(exist_ok=True)
-        self.저장(상태)
+        self.Kira(상태)
         self.명령(['VBoxManage', 'modifyvm', 상태['uuid'], '--memory', '64', '--cpus', '1', '--vram', '16',
                   '--firmware', 'bios', '--chipset', 'piix3', '--ioapic', 'off',
                   '--boot1', 'dvd', '--boot2', 'none', '--boot3', 'none', '--boot4', 'none', '--nic1', 'none',
@@ -203,7 +203,7 @@ class 실행기:
         self.명령(['VBoxManage', 'storageattach', 상태['uuid'], '--storagectl', 'JKOROS IDE', '--port', '0',
                   '--device', '0', '--type', 'dvddrive', '--medium', str(목적)])
         상태['pending'] = False
-        self.저장(상태)
+        self.Kira(상태)
         self.명령(['VBoxManage', 'startvm', 상태['uuid'], '--type', self.방식])
         print('전용 VM을 실행했습니다. 가상 하드디스크는 생성하지 않았습니다.')
         return self.상태보기()

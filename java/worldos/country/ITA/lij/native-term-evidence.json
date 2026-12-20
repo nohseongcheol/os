@@ -38,5 +38,428 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Inpostaçioìn",
+      "오류": "Erô",
+      "이름": "Nómme",
+      "크기": "Dimensción",
+      "도구": "Struménti",
+      "취소": "Scancélla",
+      "파일명": "Nómme_do_file",
+      "값": "Valô",
+      "글쇠판": "tastea",
+      "높이": "altéssa",
+      "다섯째": "quìnto",
+      "둘": "dui",
+      "밀리초": "millisegondo",
+      "색": "cô",
+      "설명": "Descriçión",
+      "암호": "Paròlla_segrétta",
+      "언어": "Léngoa",
+      "접두": "Prefìsso",
+      "초": "segondo",
+      "판번호": "Versción",
+      "하나": "ûn",
+      "나누기": "divixon",
+      "넷째": "quàrto",
+      "단어": "paròlla",
+      "더하기": "addiçion",
+      "둘째": "segóndo",
+      "빼기": "sottraçion",
+      "셋째": "tèrso",
+      "첫째": "prìmmo",
+      "폴더": "cartella_pe_documenti",
+      "test_낱말": "test_paròlla",
+      "test_언어": "test_Léngoa",
+      "계속": "Vanni_avanti",
+      "길이": "Longhixe",
+      "내려받기": "Descarrega",
+      "다음": "Avanti",
+      "닫기": "Særa",
+      "도움말": "Aggiutto",
+      "뒤로": "Inderê",
+      "성공": "Operaçion_arriescia",
+      "자바": "Java",
+      "저장": "Alluga",
+      "지우기": "Scancella",
+      "찾기": "Çerca",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Valô",
+      "mw/redirect-value"
+    ],
+    "계속": [
+      "Vanni avanti",
+      "commonvoice/lij/pages/contribute/common.ftl#continue"
+    ],
+    "글쇠판": [
+      "tastea",
+      "cldr/keyboard"
+    ],
+    "길이": [
+      "Longhixe",
+      "commonvoice/lij/pages/guidelines.ftl#adding-sentences-subheader-length"
+    ],
+    "나누기": [
+      "divixon",
+      "cldr/annotation-➗"
+    ],
+    "내려받기": [
+      "Descarrega",
+      "commonvoice/lij/pages/datasets.ftl#download"
+    ],
+    "넷째": [
+      "quàrto",
+      "wikt-native/Ligurian",
+      {
+        "entry_language": "Ligurian",
+        "form": "quartus",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "높이": [
+      "altéssa",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "quìnto",
+      "wikt/fifth",
+      {
+        "entry_language": "Ligurian",
+        "form": "quīntus",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "다음": [
+      "Avanti",
+      "commonvoice/lij/pages/demo.ftl#card-button-next"
+    ],
+    "단어": [
+      "paròlla",
+      "plm/27961480/lij-000",
+      {
+        "entry_language_code": "lij",
+        "form": "*paraula",
+        "language": "la-vul",
+        "relation": "inherited"
+      }
+    ],
+    "닫기": [
+      "Særa",
+      "commonvoice/lij/pages/common.ftl#close"
+    ],
+    "더하기": [
+      "addiçion",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "Struménti",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "Aggiutto",
+      "commonvoice/lij/pages/common.ftl#help"
+    ],
+    "둘": [
+      "dui",
+      "wikt/two"
+    ],
+    "둘째": [
+      "segóndo",
+      "wikt-native/Ligurian",
+      {
+        "entry_language": "Ligurian",
+        "form": "secundus",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "뒤로": [
+      "Inderê",
+      "commonvoice/lij/pages/demo.ftl#card-button-back"
+    ],
+    "밀리초": [
+      "millisegondo",
+      "cldr/duration-millisecond"
+    ],
+    "빼기": [
+      "sottraçion",
+      "cldr/annotation-➖"
+    ],
+    "색": [
+      "cô",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Descriçión",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "Operaçion arriescia",
+      "commonvoice/lij/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "tèrso",
+      "wikt-native/Ligurian",
+      {
+        "entry_language": "Ligurian",
+        "form": "tertius",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "암호": [
+      "Paròlla segrétta",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Léngoa",
+      "mw/pagelang-language"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Alluga",
+      "commonvoice/lij/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "접두": [
+      "Prefìsso",
+      "mw/interwiki-prefix-label"
+    ],
+    "지우기": [
+      "Scancella",
+      "commonvoice/lij/pages/common.ftl#delete"
+    ],
+    "찾기": [
+      "Çerca",
+      "commonvoice/lij/pages/common.ftl#searchbox-default-aria-label"
+    ],
+    "첫째": [
+      "prìmmo",
+      "wikt-native/Ligurian",
+      {
+        "entry_language": "Ligurian",
+        "form": "prīmus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "segondo",
+      "cldr/duration-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Nómme do file",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "Versción",
+      "mw/version-software-version"
+    ],
+    "폴더": [
+      "cartella pe documenti",
+      "cldr/annotation-📁"
+    ],
+    "하나": [
+      "ûn",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/lij/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lij/pages/contribute/common.ftl"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "commonvoice/lij/pages/guidelines.ftl#adding-sentences-subheader-length": {
+      "key": "adding-sentences-subheader-length",
+      "english": "Length",
+      "korean": "길이",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lij/pages/guidelines.ftl"
+    },
+    "commonvoice/lij/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lij/pages/datasets.ftl"
+    },
+    "wikt-native/Ligurian/quàrto": {
+      "url": "https://en.wiktionary.org/wiki/qu%C3%A0rto#Ligurian",
+      "language": "lij"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "commonvoice/lij/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lij/pages/demo.ftl"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "commonvoice/lij/pages/common.ftl#close": {
+      "key": "close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lij/pages/common.ftl"
+    },
+    "commonvoice/lij/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lij/pages/common.ftl"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Ligurian/segóndo": {
+      "url": "https://en.wiktionary.org/wiki/seg%C3%B3ndo#Ligurian",
+      "language": "lij"
+    },
+    "commonvoice/lij/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lij/pages/demo.ftl"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "commonvoice/lij/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lij/pages/contribute/common.ftl"
+    },
+    "wikt-native/Ligurian/tèrso": {
+      "url": "https://en.wiktionary.org/wiki/t%C3%A8rso#Ligurian",
+      "language": "lij"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/lij/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lij/pages/profile/info.ftl"
+    },
+    "commonvoice/lij/pages/common.ftl#delete": {
+      "key": "delete",
+      "english": "Delete",
+      "korean": "삭제",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lij/pages/common.ftl"
+    },
+    "commonvoice/lij/pages/common.ftl#searchbox-default-aria-label": {
+      "key": "searchbox-default-aria-label",
+      "english": "Search",
+      "korean": "검색",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lij/pages/common.ftl"
+    },
+    "wikt-native/Ligurian/prìmmo": {
+      "url": "https://en.wiktionary.org/wiki/pr%C3%ACmmo#Ligurian",
+      "language": "lij"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_paròlla",
+      "subject_role": "단어",
+      "attestation": [
+        "paròlla",
+        "plm/27961480/lij-000",
+        {
+          "entry_language_code": "lij",
+          "form": "*paraula",
+          "language": "la-vul",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Léngoa",
+      "subject_role": "언어",
+      "attestation": [
+        "Léngoa",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

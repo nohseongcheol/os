@@ -9,7 +9,7 @@ import subprocess
 проект_корен = Path(__file__).resolve().parents[1]
 
 def Стартиране():
-    източник_Файлове = ['시험/화면갱신.c', 'машина/화면그림.c', 'машина/Терминал.c', 'машина/изпълним_модул.c']
+    източник_Файлове = ['Тестове/화면갱신.c', 'машина/화면그림.c', 'машина/Терминал.c', 'машина/изпълним_модул.c']
     검증원문들 = източник_Файлове + ['ИЗТОЧНИК/화면합성.java', 'ИЗТОЧНИК/Табло.java', '../../compiler/자바도구/기계어미리번역.java']
     местоназначение_стойност = проект_корен/'build/verification/redraw'; местоназначение_стойност.mkdir(parents=True, exist_ok=True)
     регистрирам_запис = {'passed': False, 'test_environment': 'host CPU, Java AOT framebuffer composition and native terminal/widgets with memory framebuffer',

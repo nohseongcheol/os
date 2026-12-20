@@ -11,14 +11,14 @@ import time
 ตําแหน่ง = Path(__file__).resolve().parents[1]
 
 
-def 기다리기(검사, 설명, 제한=15):
-    끝 = time.monotonic() + 제한
+def 기다리기(검사, คําอธิบาย, ขีดจํากัด=15):
+    끝 = time.monotonic() + ขีดจํากัด
     while time.monotonic() < 끝:
         ผลลัพธ์ = 검사()
         if ผลลัพธ์:
             return ผลลัพธ์
         time.sleep(0.05)
-    raise AssertionError('ค่าเวลา 초과: ' + 설명)
+    raise AssertionError('ค่าเวลา 초과: ' + คําอธิบาย)
 
 
 def 시험(종류):
@@ -42,7 +42,7 @@ def 시험(종류):
                 if กระบวนการ_ค่า.poll() is not None:
                     raise AssertionError(กระบวนการ_ค่า.stderr.read().decode('utf-8', 'replace'))
                 return 직렬경로.exists() and จอภาพ_พาธ.exists()
-            기다리기(소켓준비, 'QEMU 소켓')
+            기다리기(소켓준비, 'QEMU ซ็อกเก็ต')
             직렬.connect(str(직렬경로))
             จอภาพ_ค่า.connect(str(จอภาพ_พาธ))
             직렬.setblocking(False)
@@ -59,15 +59,15 @@ def 시험(종류):
                     raise AssertionError('QEMU 비정상 ออก_แอป: ' + str(กระบวนการ_ค่า.returncode))
                 return สตริง_ค่า.encode('utf-8') in บันทึก_สถิติ[เรียกใช้งาน:]
 
-            def 명령시험(입력, 기대):
+            def 명령시험(ป้อนค่า, 기대):
                 เรียกใช้งาน = len(บันทึก_สถิติ)
-                직렬.sendall(입력.encode('ascii'))
+                직렬.sendall(ป้อนค่า.encode('ascii'))
                 기다리기(lambda: 포함(기대, เรียกใช้งาน), 기대)
                 기다리기(lambda: 포함('jkoros> ', เรียกใช้งาน), 'คําสั่ง 후 프롬프트')
 
             기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
             assert b'JAVA SELFTEST PASS' in บันทึก_สถิติ
-            assert '자바 기계어 เคอร์เนล_ค่า เรียกใช้งาน'.encode() in บันทึก_สถิติ
+            assert 'ภาษาจาวา 기계어 เคอร์เนล_ค่า เรียกใช้งาน'.encode() in บันทึก_สถิติ
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')
@@ -89,12 +89,12 @@ def 시험(종류):
             for คีย์_ค่า in ('i', 'n', 'f', 'o', 'ret'):
                 จอภาพ_ค่า.sendall(('sendkey ' + คีย์_ค่า + ' 30\n').encode())
                 time.sleep(0.09)
-            기다리기(lambda: 포함('embedded subset JVM / polling kernel', เรียกใช้งาน), 'PS/2 info 입력')
+            기다리기(lambda: 포함('embedded subset JVM / polling kernel', เรียกใช้งาน), 'PS/2 info ป้อนค่า')
             명령시험('echo ' + 'a' * 150 + '\n', 'a' * 123)
             직렬.sendall(b'halt\n')
             기다리기(lambda: 포함('HALTED'), '정지 คําสั่ง')
             assert b'PANIC' not in บันทึก_สถิติ and b'SELFTEST FAIL' not in บันทึก_สถิติ
-            print('PASS: {} 부팅, Java เอง 시험, 직렬 คําสั่ง, PS/2 입력, จัดสรร_ที่เก็บ/ส่งคืน_เมตริก, 정지'.format(종류))
+            print('PASS: {} 부팅, Java เอง 시험, 직렬 คําสั่ง, PS/2 ป้อนค่า, จัดสรร_ที่เก็บ/ส่งคืน_เมตริก, 정지'.format(종류))
             return บันทึก_สถิติ.decode('utf-8', 'replace')
         finally:
             직렬.close()

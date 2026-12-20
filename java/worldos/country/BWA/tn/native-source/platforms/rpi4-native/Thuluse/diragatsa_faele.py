@@ -30,7 +30,7 @@ def dirisa():
     if setlhopha_Boleng_4b6d6445 not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         인수해석기.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(Thulaganyo_setlhopha.arguments) > 7 or any(len(dikwalwa_tshedimosetso.encode('utf-8')) > 255 or '\n' in dikwalwa_tshedimosetso or '\r' in dikwalwa_tshedimosetso for dikwalwa_tshedimosetso in Thulaganyo_setlhopha.arguments):
-        인수해석기.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        인수해석기.error('인수는 Bogolo 7개, 각각 UTF-8 255바이트 이하입니다.')
     Diitlhophelwa = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if Thulaganyo_setlhopha.vnc: Diitlhophelwa += ['-vnc', Thulaganyo_setlhopha.vnc]
     Thulaganyo = subprocess.Popen(Taelo() + Diitlhophelwa, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)

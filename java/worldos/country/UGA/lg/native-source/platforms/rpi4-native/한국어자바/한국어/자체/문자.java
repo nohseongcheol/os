@@ -1,6 +1,6 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package 한국어.자체;
-/** 문자(文字), 부호(符號): UTF-8 바이트와 UTF-16 문자열의 변환. 정규화/조합 입력기는 별개다. */
+/** 문자(文字), 부호(符號): UTF-8 바이트와 UTF-16 문자열의 Fuula. 정규화/조합 입력기는 별개다. */
 public final class 문자 {
     public static int 바이트수(byte[] 자료) { return 자료.length; }
     private 문자() {}

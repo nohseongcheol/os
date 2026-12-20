@@ -5,12 +5,12 @@ import tempfile
 import unittest
 import uuid
 
-Definition_värde = importlib.util.spec_from_file_location('jkoros_vbox', str(Path(__file__).resolve().parents[1] / '가상상자.py'))
+Definition_värde = importlib.util.spec_from_file_location('jkoros_vbox', str(Path(__file__).resolve().parents[1] / 'VirtualBoxHanterare.py'))
 modul_värde = importlib.util.module_from_spec(Definition_värde)
 Definition_värde.loader.exec_module(modul_värde)
 
 
-class 가짜상자:
+class VirtualBoxAttrapp:
     def __init__(self, rot_värde):
         self.rot_värde = rot_värde
         self.명령들 = []
@@ -57,7 +57,7 @@ class test_köra(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.rot_värde = Path(self.임시.name)
         (self.rot_värde / '.vbox').mkdir()
-        self.상자 = 가짜상자(self.rot_värde)
+        self.상자 = VirtualBoxAttrapp(self.rot_värde)
         self.köra_kommando = modul_värde.app_Startbild(self.rot_värde, 'jkoros operating system', kommando=self.상자)
 
     def Skapa_post(self):

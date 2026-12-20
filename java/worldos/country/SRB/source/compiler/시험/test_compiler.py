@@ -5,7 +5,7 @@ import sys
 import tempfile
 import unittest
 
-컴파일러 = Path(__file__).resolve().parents[1] / '컴파일러.py'
+Компајлер = Path(__file__).resolve().parents[1] / 'Компајлер.py'
 
 
 class 네이티브시험(unittest.TestCase):
@@ -14,17 +14,17 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.именик_вриједност = Path(self.임시.name)
 
-    def направити_извор(self, ИЗВОР, додати_унос=None, 성공=True, циљ='linux', 내보냄=None):
+    def направити_извор(self, ИЗВОР, додати_унос=None, Успех=True, циљ='linux', 내보냄=None):
         пут_Листа = []
         for Назив, Садржај_вриједност in dict({'시험': ИЗВОР}, **(додати_унос or {})).items():
             ПУТАЊА = self.именик_вриједност / (Назив + '.java')
             ПУТАЊА.write_text(Садржај_вриједност, encoding='utf-8')
             пут_Листа.append(str(ПУТАЊА))
-        Наредба = [sys.executable, str(컴파일러), '--target', циљ, '--entry', '시험.Покрени', '-o', str(self.именик_вриједност / 'native')]
+        Наредба = [sys.executable, str(Компајлер), '--target', циљ, '--entry', '시험.Покрени', '-o', str(self.именик_вриједност / 'native')]
         if 내보냄 is not None: Наредба += ['--export', 내보냄]
         ИСХОД = subprocess.run(Наредба + пут_Листа,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if Успех:
             self.assertEqual(ИСХОД.returncode, 0, ИСХОД.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(ИСХОД.returncode, 0)
@@ -52,14 +52,14 @@ class 네이티브시험(unittest.TestCase):
                     + (가 << 나) + (가 >> 나) + (가 >>> 나);
             }
             public static int Покрени() {
-                int 합 = 7;
+                int Збир = 7;
                 int вриједност = 12345;
                 for (int индекс = -65; индекс <= 65; индекс++) {
                     вриједност = вриједност * 1664525 + 1013904223;
-                    합 = 합 * 31 + 섞기(вриједност, индекс);
-                    합 += (byte)вриједност + (short)вриједност + (char)вриједност;
+                    Збир = Збир * 31 + 섞기(вриједност, индекс);
+                    Збир += (byte)вриједност + (short)вриједност + (char)вриједност;
                 }
-                return (합 & 0x7fffffff) % 251;
+                return (Збир & 0x7fffffff) % 251;
             }
         }''')
 
@@ -67,11 +67,11 @@ class 네이티브시험(unittest.TestCase):
         self.자바대조('''public class 시험 {
             static int[] вриједност = {0, 1, -1, 7, -7, 2147483647, -2147483648};
             public static int Покрени() {
-                int 합 = 13;
+                int Збир = 13;
                 for (int 가 = 0; 가 < вриједност.length; 가++)
                     for (int 나 = 1; 나 < вриједност.length; 나++)
-                        합 = 합 * 31 + вриједност[가] / вриједност[나] + вриједност[가] % вриједност[나];
-                return (합 & 0x7fffffff) % 251;
+                        Збир = Збир * 31 + вриједност[가] / вриједност[나] + вриједност[가] % вриједност[나];
+                return (Збир & 0x7fffffff) % 251;
             }
         }''')
 
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         декларација = '\n'.join('int вриједност{} = {};'.format(индекс, индекс) for индекс in range(270))
         덧셈 = '+'.join('вриједност{}'.format(индекс) for индекс in range(270))
         self.자바대조('public class 시험 { public static int Покрени() {' + декларација +
-                    'вриједност_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'вриједност269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for тело_вриједност in 경우들:
             with self.subTest(тело_вриједност=тело_вриједност):
-                self.направити_извор('public class 시험 { ' + тело_вриједност + ' }', 성공=False)
+                self.направити_извор('public class 시험 { ' + тело_вриједност + ' }', Успех=False)
 
     def test_실패시기존출력보존(self):
         Излаз = self.именик_вриједност / 'native'
         Излаз.write_bytes(b'original-output')
-        self.направити_извор('public class 시험 { public static int Покрени() { return missing; } }', 성공=False)
+        self.направити_извор('public class 시험 { public static int Покрени() { return missing; } }', Успех=False)
         self.assertEqual(Излаз.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.именик_вриједност / 'native')]))
         # корисник ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.направити_извор('public class 시험 { public static int Покрени() { return уређај_вриједност.포트읽기(1); } }',
-                    {'уређај_вриједност': 'public class уређај_вриједност { public static native int 포트읽기(int вриједност); }'}, 성공=False, циљ='user')
+                    {'уређај_вриједност': 'public class уређај_вриједност { public static native int 포트읽기(int вриједност); }'}, Успех=False, циљ='user')
 
     def test_내보내기검증(self):
         ИЗВОР = 'public class 시험 { public static int Покрени() { return 0; } static int 호출(int вриједност) { return вриједност; } }'
         self.направити_извор(ИЗВОР, циљ='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.именик_вриједност / 'native')]))
-        self.направити_извор(ИЗВОР, 성공=False, 내보냄='bad;name=시험.호출')
-        self.направити_извор(ИЗВОР, 성공=False, 내보냄='missing=시험.없음')
+        self.направити_извор(ИЗВОР, Успех=False, 내보냄='bad;name=시험.호출')
+        self.направити_извор(ИЗВОР, Успех=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

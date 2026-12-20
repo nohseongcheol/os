@@ -19,9 +19,9 @@ class 실행오류(RuntimeError):
 
 
 def نفاذ_کریں_شیل_حکم(دلائل):
-    환경 = dict(os.environ, LC_ALL='C')
+    ماحول = dict(os.environ, LC_ALL='C')
     پیمائش = subprocess.run([str(قدر) for قدر in دلائل], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+                         env=ماحول, timeout=180)
     مشمول_قدر = پیمائش.stdout.decode('utf-8', 'replace')
     if پیمائش.returncode:
         raise 실행오류('حکم ناکامی_قدر: ' + ' '.join(str(قدر) for قدر in دلائل) + '\n' + مشمول_قدر[-10000:])

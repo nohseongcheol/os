@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 프레임버퍼 위의 작은 Izpildīt_komanda 화면. 입력은 UART의 TAB/ENTER/Q를 사용한다.
+/** 프레임버퍼 위의 작은 Izpildīt_komanda ekrāns. 입력은 UART의 TAB/ENTER/Q를 사용한다.
  * savs 5x7 영문 글꼴의 제한된 UI이며 Swing, USB HID, 한글 입력기는 아니다.
  */
 public final class dators {
@@ -17,7 +17,7 @@ public final class dators {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int cipars_VALUE(int rakstzīme_VALUE) { return rakstzīme_VALUE <= '9' ? rakstzīme_VALUE - '0' : rakstzīme_VALUE - 'A' + 10; }
-    static void Teksts(int 가로, int vertikāle_amats, String Saturs_VALUE, int 색) {
+    static void Teksts(int 가로, int vertikāle_amats, String Saturs_VALUE, int krāsa) {
         for (int rakstzīme_VALUE = 0; rakstzīme_VALUE < Saturs_VALUE.length(); rakstzīme_VALUE++) {
             int 찾음 = -1;
             for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == Saturs_VALUE.charAt(rakstzīme_VALUE)) 찾음 = 후보;
@@ -26,7 +26,7 @@ public final class dators {
                 int Novietojums = 찾음 * 14 + ROW_VALUE * 2;
                 int bit_VALUE = cipars_VALUE(모양들.charAt(Novietojums)) * 16 + cipars_VALUE(모양들.charAt(Novietojums + 1));
                 for (int COLUMN_VALUE = 0; COLUMN_VALUE < 5; COLUMN_VALUE++) if ((bit_VALUE & (16 >> COLUMN_VALUE)) != 0)
-                    kodols.taisnstūris(가로 + rakstzīme_VALUE * 12 + COLUMN_VALUE * 2, vertikāle_amats + ROW_VALUE * 2, 2, 2, 색);
+                    kodols.taisnstūris(가로 + rakstzīme_VALUE * 12 + COLUMN_VALUE * 2, vertikāle_amats + ROW_VALUE * 2, 2, 2, krāsa);
             }
         }
     }
@@ -50,16 +50,16 @@ public final class dators {
         그리기(atlase_VALUE, Statuss_VALUE);
         단말.Rakstīt("GUI READY: UART TAB selects, ENTER runs, Q exits\n");
         while (true) {
-            int 입력 = Panelis.직렬읽기();
-            if (입력 < 0) { Panelis.YIELD_apstrādātājs(); continue; }
-            if (입력 == 10 && 앞줄) { 앞줄 = false; continue; }
-            앞줄 = 입력 == 13;
-            if (입력 >= '1' && 입력 <= '5') { atlase_VALUE = 입력 - '1'; 입력 = 13; }
-            if (입력 == 't' || 입력 == 'T') { 명령해석기.Terminālis(false); return; }
-            if (입력 == 'q' || 입력 == 'Q' || 입력 == 27) break;
-            if (입력 == 9 || 입력 == 'j') {
+            int Ievade = Panelis.직렬읽기();
+            if (Ievade < 0) { Panelis.YIELD_apstrādātājs(); continue; }
+            if (Ievade == 10 && 앞줄) { 앞줄 = false; continue; }
+            앞줄 = Ievade == 13;
+            if (Ievade >= '1' && Ievade <= '5') { atlase_VALUE = Ievade - '1'; Ievade = 13; }
+            if (Ievade == 't' || Ievade == 'T') { 명령해석기.Terminālis(false); return; }
+            if (Ievade == 'q' || Ievade == 'Q' || Ievade == 27) break;
+            if (Ievade == 9 || Ievade == 'j') {
                 atlase_VALUE = (atlase_VALUE + 1) % 5; 그리기(atlase_VALUE, Statuss_VALUE); 단말.Rakstīt("GUI FOCUS "); 단말.numurs(atlase_VALUE); 단말.문자(10);
-            } else if (입력 == 13 || 입력 == 10) {
+            } else if (Ievade == 13 || Ievade == 10) {
                 if (atlase_VALUE == 4) { 명령해석기.Terminālis(false); return; }
                 int mērs;
                 if (atlase_VALUE < 2) mērs = Panelis.virkne_lietotājs_programma(atlase_VALUE == 0 ? 0 : 9);
@@ -72,7 +72,7 @@ public final class dators {
                 단말.Rakstīt("GUI ACTION "); 단말.numurs(atlase_VALUE); 단말.Rakstīt(" RESULT "); 단말.numurs(mērs); 단말.문자(10);
             }
         }
-        kodols.화면();
+        kodols.ekrāns();
         단말.Rakstīt("GUI EXIT\n");
     }
 }

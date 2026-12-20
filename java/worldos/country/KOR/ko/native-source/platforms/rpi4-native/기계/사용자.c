@@ -2,8 +2,8 @@
 #include "화면정보.h"
 // EL0 실행 기계 계층. 파일 자료/정책은 기존 AOT Java 커널에 위임한다.
 #include "사용자.h"
-#include "파일규약.h"
-#include "통신규약.h"
+#include "파일호출규약.h"
+#include "통신호출규약.h"
 #include "../통신망/통신망.h"
 extern int32_t 자바전문원격주소(int32_t), 자바흐름주소(int32_t);
 #define 기계저장기(첫째값) (*(volatile uint32_t *)(uintptr_t)(첫째값))
@@ -278,7 +278,7 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
             size_t 개수=문자값>512?512:문자값;for(size_t 순번=0;순번<개수;순번++)자바전문넣기(순번,((const unsigned char *)둘째값)[순번]);return 자바흐름쓰기(첫째값,개수);
         }
         파일기술자 = 대응파일기술자(첫째값); if (파일기술자 < 0) return -9;
-        return 커널결과(pk_write(파일기술자, (const void *)둘째값, 문자값));
+        return 커널결과(체계파일쓰기(파일기술자, (const void *)둘째값, 문자값));
     case 2:
         if (문자값 > 65536) return -22;
         if (!사용자범위(둘째값, 문자값, 1)) return -14;
@@ -294,12 +294,12 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
             결과=자바흐름읽기(첫째값,문자값>512?512:문자값);if(결과>0)for(int 순번=0;순번<결과;순번++)((unsigned char *)둘째값)[순번]=자바전문얻기(순번);return 결과;
         }
         파일기술자 = 대응파일기술자(첫째값); if (파일기술자 < 0) return -9;
-        return 커널결과(pk_read(파일기술자, (void *)둘째값, 문자값));
+        return 커널결과(체계파일읽기(파일기술자, (void *)둘째값, 문자값));
     case 3:
         결과 = 경로복사(첫째값, 경로); if (결과) return 결과;
         if (둘째값 > 0x7ff) return -22;
         for (unsigned 순번 = 0; 순번 < 16; 순번++) if (파일목록[순번] < 0) {
-            파일기술자 = pk_open(경로, (int)둘째값, 0600);
+            파일기술자 = 체계파일열기(경로, (int)둘째값, 0600);
             if (파일기술자 < 0) return -오류번호;
             파일목록[순번] = 파일기술자; return 순번 + 3;
         }
@@ -307,12 +307,12 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
     case 4:
         if (통신끝점소유(첫째값)) { 결과 = 통신끝점닫기(첫째값); if (!결과) 통신끝점들[첫째값 - 32] = 0; return 결과; }
         파일기술자 = 대응파일기술자(첫째값); if (파일기술자 < 0) return -9;
-        결과 = pk_close(파일기술자); if (!결과) 파일목록[첫째값 - 3] = -1;
+        결과 = 체계파일닫기(파일기술자); if (!결과) 파일목록[첫째값 - 3] = -1;
         return 커널결과(결과);
     case 5:
         파일기술자 = 대응파일기술자(첫째값); if (파일기술자 < 0) return -9;
         if (문자값 > 2) return -22;
-        return 커널결과(pk_lseek(파일기술자, (int64_t)둘째값, 문자값));
+        return 커널결과(체계파일위치옮기기(파일기술자, (int64_t)둘째값, 문자값));
     case 7: return 보드밀리초();
     case 8: { // brk: 별도 사용자 RW/NX 힙, 새로 노출되는 페이지는 0으로 초기화
         if (!첫째값) return 동적기억끝;
@@ -332,13 +332,13 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
         동적기억끝 = 첫째값; 변환표맞추기(); return 첫째값;
     }
     case 9:
-        파일기술자 = 대응파일기술자(첫째값); return 파일기술자 < 0 ? -9 : 커널결과(pk_size(파일기술자));
+        파일기술자 = 대응파일기술자(첫째값); return 파일기술자 < 0 ? -9 : 커널결과(체계파일크기읽기(파일기술자));
     case 10:
-        파일기술자 = 대응파일기술자(첫째값); return 파일기술자 < 0 ? -9 : 커널결과(pk_ftruncate(파일기술자, (int64_t)둘째값));
+        파일기술자 = 대응파일기술자(첫째값); return 파일기술자 < 0 ? -9 : 커널결과(체계파일길이정하기(파일기술자, (int64_t)둘째값));
     case 11:
-        결과 = 경로복사(첫째값, 경로); return 결과 ? 결과 : 커널결과(pk_unlink(경로));
+        결과 = 경로복사(첫째값, 경로); return 결과 ? 결과 : 커널결과(체계파일이름지우기(경로));
     case 12:
-        파일기술자 = 대응파일기술자(첫째값); return 파일기술자 < 0 ? -9 : 커널결과(pk_fsync(파일기술자));
+        파일기술자 = 대응파일기술자(첫째값); return 파일기술자 < 0 ? -9 : 커널결과(체계파일저장확정(파일기술자));
     case 13: { // 그래픽 기초 API: 사용자 포인터로 MMIO/framebuffer를 직접 노출하지 않음
         uintptr_t 너비값 = 파일항목->저장기값[3], 높이값 = 파일항목->저장기값[4];
         if (!보드화면기억공간()) return -19;
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(사용자실행틀 *파일항목) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(파일항목) : 자체체계호출(파일항목);
 }
 static void 커널돌아가기(사용자실행틀 *파일항목, int 결과) {
@@ -493,7 +493,7 @@ static int 프로그램마치기(int 결과){
         for(unsigned 순번=0;순번<사용자쪽수;순번++)if(권한목록[순번])memcpy((unsigned char *)상태갈무리(소유자)+순번*쪽크기,(void *)(사용자바탕+순번*쪽크기),쪽크기);
     }else{
         저장값[소유자].멈춤상태=0;화면초기화(소유자);
-        for(unsigned 순번=0;순번<16;순번++)if(파일목록[순번]>=0)pk_close(파일목록[순번]);
+        for(unsigned 순번=0;순번<16;순번++)if(파일목록[순번]>=0)체계파일닫기(파일목록[순번]);
         for(unsigned 순번=0;순번<24;순번++)if(통신끝점들[순번])통신끝점닫기(순번+32);
     }
     for(unsigned 순번=0;순번<사용자쪽수;순번++){쪽목록[순번]=0;권한목록[순번]=0;}변환표맞추기();return 결과;
@@ -501,7 +501,7 @@ static int 프로그램마치기(int 결과){
 uintptr_t 보드사용자제어(uintptr_t 동작){
     unsigned 자리=동작&15;if(자리>=4||활성)return (uint32_t)-22;
     저장된작업 *문자열값=&저장값[자리];
-    if(동작>=32){if(문자열값->멈춤상태){for(unsigned 순번=0;순번<16;순번++)if(문자열값->파일목록[순번]>=0)pk_close(문자열값->파일목록[순번]);for(unsigned 순번=0;순번<24;순번++)if(문자열값->통신끝점들[순번])통신끝점닫기(순번+32);}문자열값->멈춤상태=0;화면초기화(자리);return 0;}
+    if(동작>=32){if(문자열값->멈춤상태){for(unsigned 순번=0;순번<16;순번++)if(문자열값->파일목록[순번]>=0)체계파일닫기(문자열값->파일목록[순번]);for(unsigned 순번=0;순번<24;순번++)if(문자열값->통신끝점들[순번])통신끝점닫기(순번+32);}문자열값->멈춤상태=0;화면초기화(자리);return 0;}
     if(동작>=16)return 문자열값->멈춤상태;
     if(!문자열값->멈춤상태)return (uint32_t)-22;
     소유자=자리;대화형=문자열값->대화형;리눅스규약=문자열값->리눅스규약;동적기억끝=문자열값->동적기억공간;전달인수개수=문자열값->인수개수;
@@ -566,11 +566,11 @@ uintptr_t 보드사용자실행(uintptr_t 색인) {
 static uintptr_t 파일실행(int 리눅스방식) {
     static unsigned char 실행영상[16384];
     if (활성 || !전달인수개수) return (uint32_t)-22;
-    int 파일기술자 = pk_open((const char *)전달인수[0], 읽기전용, 0);
+    int 파일기술자 = 체계파일열기((const char *)전달인수[0], 읽기전용, 0);
     if (파일기술자 < 0) return (uint32_t)-오류번호;
-    int 크기 = pk_size(파일기술자);
-    if (크기 < 0 || (unsigned)크기 > sizeof(실행영상)) { pk_close(파일기술자); return (uint32_t)-27; }
-    int 받은수 = pk_read(파일기술자, 실행영상, 크기); pk_close(파일기술자);
+    int 크기 = 체계파일크기읽기(파일기술자);
+    if (크기 < 0 || (unsigned)크기 > sizeof(실행영상)) { 체계파일닫기(파일기술자); return (uint32_t)-27; }
+    int 받은수 = 체계파일읽기(파일기술자, 실행영상, 크기); 체계파일닫기(파일기술자);
     if (받은수 != 크기) return (uint32_t)-5;
     return (uint32_t)프로그램실행(실행영상, 크기, 0, 리눅스방식, "");
 }
@@ -581,3 +581,14 @@ uintptr_t 보드사용자검사(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].자료, 잘못된실행항목들[순번].크기) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(보드사용자검사) board_user_validate __attribute__((alias("보드사용자검사")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드사용자실행) board_user_run __attribute__((alias("보드사용자실행")));
+extern __typeof__(보드사용자제어) board_user_control __attribute__((alias("보드사용자제어")));
+extern __typeof__(보드사용자파일) board_user_file __attribute__((alias("보드사용자파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자예외) user_exception __attribute__((alias("사용자예외")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

@@ -42,9 +42,9 @@ class gauti_Stream:
         자신.남은자료 = b""
         자신.Paleisti = operacinė_sistema.ticks_ms()
 
-    def 정확히읽기(자신, 길이):
+    def 정확히읽기(자신, ilgis):
         duomenys = bytearray()
-        while len(duomenys) < 길이:
+        while len(duomenys) < ilgis:
             if operacinė_sistema.ticks_ms() - 자신.Paleisti > 90000:
                 raise ValueError("paketas 중계 atsakyti TIME_VALUE 초과")
             if not 자신.남은자료:
@@ -57,7 +57,7 @@ class gauti_Stream:
                     continue
                 if not 자신.남은자료:
                     raise ValueError("paketas 전송이 중간에 끝났습니다.")
-            prekė_COUNT = min(길이 - len(duomenys), len(자신.남은자료))
+            prekė_COUNT = min(ilgis - len(duomenys), len(자신.남은자료))
             duomenys.extend(자신.남은자료[:prekė_COUNT])
             자신.남은자료 = 자신.남은자료[prekė_COUNT:]
             operacinė_sistema.sleep_ms(0)
@@ -95,10 +95,10 @@ def atsisiųsti(užklausa, prievado_numeris):
         머리 = Stream_VALUE.정확히읽기(8)
         if 머리[:4] != b"JKP1":
             raise ValueError("paketas perduoti_VALUE_630ba093 sutarties_vertė 불일치")
-        길이 = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
-        if 길이 > 8192:
+        ilgis = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
+        if ilgis > 8192:
             raise ValueError("paketas 명세가 너무 큽니다.")
-        명세 = json.loads(Stream_VALUE.정확히읽기(길이).decode())
+        명세 = json.loads(Stream_VALUE.정확히읽기(ilgis).decode())
         if "error" in 명세:
             raise ValueError(명세["error"])
         if not 1 <= len(명세["files"]) <= 16:

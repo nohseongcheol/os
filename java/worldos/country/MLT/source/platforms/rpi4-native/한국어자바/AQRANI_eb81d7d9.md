@@ -1,7 +1,7 @@
-# Malti Java 통신·I_O·예외 API
+# Malti Java komunikazzjoni·I_O·예외 API
 
 패키지는 `Malti.자체`다. host `javac --release 8`로 컴파일한 class를
-자체 ARM64 커널의 JVM에서 실행한다. 통신·fajl·예외 API는 OpenJDK와 대조한다. 아래의 직접 구현한 화면·작업 fil_VALUE API는 자체 JVM 전용이다.
+자체 ARM64 커널의 JVM에서 실행한다. komunikazzjoni·fajl·예외 API는 OpenJDK와 대조한다. 아래의 직접 구현한 화면·작업 fil_VALUE API는 자체 JVM 전용이다.
 기존 표준 Java librerija 전체의 Malti 번역판은 아니다.
 
 ```java
@@ -16,7 +16,7 @@ public class netwerk {
             입력흐름 입력 = AQBAD.입력();
             출력.수쓰기(입력.읽기());
         } catch (대기시간초과예외 żball) {
-            출력.kiteb_linja(żball.설명());
+            출력.kiteb_linja(żball.Deskrizzjoni());
         } finally {
             AQBAD.agħlaq();
         }
@@ -31,13 +31,13 @@ utent 예제에서 직접 호출할 필요가 없다. `try/catch/throws` 등 Jav
 
 | klassi_VALUE | Malti 호출 |
 |---|---|
-| konnessjoni | `fetaħ(ADDRESS, 접속번호)`, `입력()`, `출력()`, `TIMEOUT(밀리초)`, `접속번호()`, `지역접속번호()`, `연결됨()`, `닫힘()`, `agħlaq()` |
-| 수신창구 | `fetaħ(접속번호)`, `받기()`, `접속번호()`, `TIMEOUT(밀리초)`, `닫힘()`, `agħlaq()` |
+| konnessjoni | `fetaħ(ADDRESS, 접속번호)`, `입력()`, `출력()`, `TIMEOUT(millisekonda)`, `접속번호()`, `지역접속번호()`, `연결됨()`, `닫힘()`, `agħlaq()` |
+| 수신창구 | `fetaħ(접속번호)`, `받기()`, `접속번호()`, `TIMEOUT(millisekonda)`, `닫힘()`, `agħlaq()` |
 | 입력흐름 | `읽기()`, `읽기(byte[])`, `읽기(byte[], serje, tul_VALUE)`, `agħlaq()` |
 | 출력흐름 | `kiteb(int)`, `kiteb(byte[])`, `kiteb(byte[], serje, tul_VALUE)`, `내보내기()`, `agħlaq()` |
-| 전문통로 | `fetaħ(접속번호)`, `bagħat(ADDRESS, 접속번호, SMS)`, `받기()`, `TIMEOUT(밀리초)`, `접속번호()`, `닫힘()`, `agħlaq()` |
+| 전문통로 | `fetaħ(접속번호)`, `bagħat(ADDRESS, 접속번호, SMS)`, `받기()`, `TIMEOUT(millisekonda)`, `접속번호()`, `닫힘()`, `agħlaq()` |
 | 연결통신 | `fetaħ(...)`, `수신열기(...)`는 위 Malti 객체를 반환 |
-| 검사 | `참인지(kondizzjoni, 까닭)` |
+| 검사 | `참인지(kondizzjoni, kaġun)` |
 
 TCP 입력은 한 번에 요청한 모든 바이트가 도착한다고 가정하지 않는다.
 `읽기()`의 fajl 끝은 -1, ARRAY_VALUE 읽기의 반환값은 attwali_data 읽은 길이다.
@@ -45,20 +45,20 @@ TCP 입력은 한 번에 요청한 모든 바이트가 도착한다고 가정하
 UDP 전문은 현재 자체 커널에서 512바이트까지 받으며, 주소는 ċifra_VALUE IPv4를 사용한다.
 `localhost` 루프백 외의 isem 풀이(DNS)는 자체 커널에 아직 없다.
 
-기존 `연결통신.AQBAD/듣기/받기`, `통신.fetaħ/bagħat/받기`는 표준 Java 객체를
+기존 `연결통신.AQBAD/듣기/받기`, `komunikazzjoni.fetaħ/bagħat/받기`는 표준 Java 객체를
 사용하던 코드와의 연결용이다. 새 코드는 `konnessjoni`, `수신창구`, `전문통로`를 쓴다.
 
 ## Malti 예외
 
-모든 아래 클래스는 valur_default 생성자, `새예외("설명")` 형태의 string_VALUE 생성자와
-`설명()`을 제공한다. attwali_data iġġenera 문법은 `new 대기시간초과예외("기다림 끝")`이다.
+모든 아래 클래스는 valur_default 생성자, `새예외("Deskrizzjoni")` 형태의 string_VALUE 생성자와
+`Deskrizzjoni()`을 제공한다. attwali_data iġġenera 문법은 `new 대기시간초과예외("기다림 끝")`이다.
 
 | Malti 예외 | 상위 klassi_VALUE / 용도 |
 |---|---|
 | 예외 | `java.lang.Exception`, 직접 던지는 일반 검사 예외 |
 | 실행예외 | `java.lang.RuntimeException` |
-| 입출력예외 | `java.io.IOException`, Malti fajl·통신 API의 검사 예외 |
-| 대기시간초과예외 | `입출력예외`, 통신 TIMEOUT 초과 |
+| 입출력예외 | `java.io.IOException`, Malti fajl·komunikazzjoni API의 검사 예외 |
+| 대기시간초과예외 | `입출력예외`, komunikazzjoni TIMEOUT 초과 |
 | 주소확인예외 | `입출력예외`, ADDRESS vverifika żball_VALUE |
 | 파일없음예외 | `입출력예외`, fajl fetaħ żball_VALUE |
 | 통신예외 | `입출력예외`, 표준 SocketException CONVERT_VALUE |
@@ -76,9 +76,9 @@ UDP 전문은 현재 자체 커널에서 512바이트까지 받으며, 주소는
 | 대기중단예외 | `java.lang.InterruptedException`, `작업.기다리기`의 대기 중단 |
 
 `예외`와 `실행예외`는 모든 Malti 예외의 공통 부모가 아니다. 위 상속 관계를
-사용하며, fajl·통신 전체를 잡으려면 `catch (입출력예외 żball)`를 쓴다.
+사용하며, fajl·komunikazzjoni 전체를 잡으려면 `catch (입출력예외 żball)`를 쓴다.
 Malti API가 표준 I_O 오류를 Malti 예외로 변환한다.
-기존 Malti 통신 호출에서 `SocketTimeoutException`을 잡던 코드는
+기존 Malti komunikazzjoni 호출에서 `SocketTimeoutException`을 잡던 코드는
 `대기시간초과예외`를 잡도록 옮긴다. 표준 `java.net`을 직접 사용하는 코드의
 예외 유형은 기존 Java 규약을 따른다.
 일반 Java 연산이 자동으로 던지는 표준 예외까지 이름을 바꾸지는 않는다.
@@ -92,7 +92,7 @@ Malti API가 표준 I_O 오류를 Malti 예외로 변환한다.
 cd /home/user/jkoros/platforms/rpi4-native
 make bena_sistema
 javac --release 8 -encoding UTF-8 -cp dist/jkoros-native-korean.jar \
-  -d build/한국어사용 시험/자바/한국어통신시험.java
+  -d build/한국어사용 시험/Java/한국어통신시험.java
 python3 Għodod/eżegwixxa_fajl.py build/한국어사용/한국어통신시험.class
 make test-jvm
 ```
@@ -101,14 +101,14 @@ make test-jvm
 klassi_VALUE 경로로 사용한다. sors_siġra 묶음은 `dist/jkoros-native-korean-sources.zip`이다.
 게스트의 제한형 `javac`는 Malti 예외의 `throws` 선언과 그 import를 인식한다.
 자체 JVM의 Thread.interrupt 동작을 새로 구현한 것은 아니다.
-try/catch·oġġett_VALUE·소켓 예제 전체의 sors_siġra 컴파일은 host javac를 사용한다.
+try/catch·oġġett_VALUE·소켓 eżempju 전체의 sors_siġra 컴파일은 host javac를 사용한다.
 `/example/java/파일예제.java`는 게스트 javac로도 컴파일할 수 있다.
 
 attwali_data TCP/UDP 예제는 [네트워크예제.java](../../../example/java/네트워크예제.java),
 eżegwixxa_kmand 절차는 [example AQRANI_eb81d7d9](../../../example/README.md),
 sors_siġra 명명 원칙은 [명명 AQRANI_eb81d7d9](../명명/AQRANI_eb81d7d9.md)에 있다.
 
-## Swing tieqa 예제
+## Swing tieqa eżempju
 
 `/example/java/창예제.java`와 컴파일된 `.class`가 부팅 시 준비된다.
 `cd /example/java` Li_Jmiss_element `java 창예제`로 연다. isem 입력, 인사하기 버튼,
@@ -152,7 +152,7 @@ public class 가닥예제 implements 실행할일 {
 
 `example/java`의 다섯 소스는 예약어·리터럴 외 식별자를 한국어로 작성한다.
 ARRAY_VALUE 인수 대신 `실행인수`, 길이는 `문자.byte_COUNT`를 사용한다.
-표준 Java의 `main(String[])`도 계속 지원한다. 둘 다 정의되어 있으면
+표준 Java의 `main(String[])`도 Kompli 지원한다. tnejn 다 정의되어 있으면
 자체 실행기는 인수 없는 `serje()`을 우선한다.
 기존 Malti 화면 래퍼의 표준 `Component`/`Runnable`/`ActionListener` 인수와
 `작업.serje(Runnable)`을 사용하던 코드는 새 Malti 계약으로 수정하고 재컴파일한다.

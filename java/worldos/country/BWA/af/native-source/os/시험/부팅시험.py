@@ -11,14 +11,14 @@ import time
 Posisie = Path(__file__).resolve().parents[1]
 
 
-def 기다리기(검사, 설명, 제한=15):
-    끝 = time.monotonic() + 제한
+def 기다리기(검사, Beskrywing, Limiet=15):
+    끝 = time.monotonic() + Limiet
     while time.monotonic() < 끝:
         maatreël = 검사()
         if maatreël:
             return maatreël
         time.sleep(0.05)
-    raise AssertionError('tyd_VALUE 초과: ' + 설명)
+    raise AssertionError('tyd_VALUE 초과: ' + Beskrywing)
 
 
 def 시험(종류):
@@ -42,7 +42,7 @@ def 시험(종류):
                 if Proses_VALUE.poll() is not None:
                     raise AssertionError(Proses_VALUE.stderr.read().decode('utf-8', 'replace'))
                 return 직렬경로.exists() and monitor_pad.exists()
-            기다리기(소켓준비, 'QEMU 소켓')
+            기다리기(소켓준비, 'QEMU Sok')
             직렬.connect(str(직렬경로))
             monitor_VALUE.connect(str(monitor_pad))
             직렬.setblocking(False)
@@ -59,15 +59,15 @@ def 시험(종류):
                     raise AssertionError('QEMU 비정상 Verlaat_program: ' + str(Proses_VALUE.returncode))
                 return string_VALUE.encode('utf-8') in LOG_ry[Loop:]
 
-            def 명령시험(입력, 기대):
+            def 명령시험(toevoer, 기대):
                 Loop = len(LOG_ry)
-                직렬.sendall(입력.encode('ascii'))
+                직렬.sendall(toevoer.encode('ascii'))
                 기다리기(lambda: 포함(기대, Loop), 기대)
                 기다리기(lambda: 포함('jkoros> ', Loop), 'Opdrag 후 프롬프트')
 
             기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
             assert b'JAVA SELFTEST PASS' in LOG_ry
-            assert '자바 기계어 kern_VALUE Loop'.encode() in LOG_ry
+            assert 'Java 기계어 kern_VALUE Loop'.encode() in LOG_ry
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')
@@ -81,7 +81,7 @@ def 시험(종류):
             명령시험('alloc\n', 'seksie_VALUE INDEX: 3')
             명령시험('free 0\n', '반환됨')
             명령시험('test\n', 'JAVA SELFTEST PASS')
-            명령시험('unknown\n', '알 수 없는 명령입니다')
+            명령시험('unknown\n', '알 aantal 없는 명령입니다')
             명령시험('clear\n', 'jkoros> ')
 
             # GUI 자판과 동일한 PS/2 장치를 통해 명령을 주입한다.
@@ -89,12 +89,12 @@ def 시험(종류):
             for Sleutel_VALUE in ('i', 'n', 'f', 'o', 'ret'):
                 monitor_VALUE.sendall(('sendkey ' + Sleutel_VALUE + ' 30\n').encode())
                 time.sleep(0.09)
-            기다리기(lambda: 포함('embedded subset JVM / polling kernel', Loop), 'PS/2 info 입력')
+            기다리기(lambda: 포함('embedded subset JVM / polling kernel', Loop), 'PS/2 info toevoer')
             명령시험('echo ' + 'a' * 150 + '\n', 'a' * 123)
             직렬.sendall(b'halt\n')
             기다리기(lambda: 포함('HALTED'), '정지 Opdrag')
             assert b'PANIC' not in LOG_ry and b'SELFTEST FAIL' not in LOG_ry
-            print('PASS: {} 부팅, Java 자체 시험, 직렬 Opdrag, PS/2 입력, toewys_Berging/teruggee_maatreël, 정지'.format(종류))
+            print('PASS: {} 부팅, Java 자체 시험, 직렬 Opdrag, PS/2 toevoer, toewys_Berging/teruggee_maatreël, 정지'.format(종류))
             return LOG_ry.decode('utf-8', 'replace')
         finally:
             직렬.close()

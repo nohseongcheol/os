@@ -2,7 +2,7 @@
 #include <string.h>
 #include "두벌식표.h"
 static unsigned dolandyryş_baha,SHIFT_klawişasy,한글;
-typedef struct {unsigned 첫,가운데,끝;} 조합상태;
+typedef struct {unsigned 첫,orta,끝;} 조합상태;
 static 조합상태 조합,hasaba_alyş_setir[16];
 static unsigned 기록수;
 void 원격글쇠확정(void){memset(&조합,0,sizeof(조합));기록수=0;}
@@ -17,8 +17,8 @@ static void 글넣기(unsigned baha){
 static int tap_girizmeklik(const unsigned *girizmeklik_Sanaw,unsigned 수,unsigned baha){for(unsigned 순번=0;순번<수;순번++)if(girizmeklik_Sanaw[순번]==baha)return 순번;return -1;}
 static unsigned 겹찾기(const unsigned 표[][3],unsigned 수,unsigned 가,unsigned 나){for(unsigned 순번=0;순번<수;순번++)if(표[순번][0]==가&&표[순번][1]==나)return 표[순번][2];return 0;}
 static unsigned 조합글(void){
-    if(조합.첫&&조합.가운데)return 0xac00+(tap_girizmeklik(첫소리목록,19,조합.첫)*21+tap_girizmeklik(가운뎃소리목록,21,조합.가운데))*28+(조합.끝?tap_girizmeklik(끝소리목록,28,조합.끝):0);
-    return 조합.첫?조합.첫:조합.가운데;
+    if(조합.첫&&조합.orta)return 0xac00+(tap_girizmeklik(첫소리목록,19,조합.첫)*21+tap_girizmeklik(가운뎃소리목록,21,조합.orta))*28+(조합.끝?tap_girizmeklik(끝소리목록,28,조합.끝):0);
+    return 조합.첫?조합.첫:조합.orta;
 }
 static int 한글넣기(unsigned 글쇠){
     unsigned 자모=0;for(unsigned 순번=0;순번<sizeof(açar_Ýerleşiş)/sizeof(açar_Ýerleşiş[0]);순번++)if(açar_Ýerleşiş[순번][0]==글쇠)자모=açar_Ýerleşiş[순번][1];
@@ -26,16 +26,16 @@ static int 한글넣기(unsigned 글쇠){
     unsigned 이전=조합글(),확정=0;조합상태 전=조합;
     if(기록수<16)hasaba_alyş_setir[기록수++]=전;
     if(tap_girizmeklik(첫소리목록,19,자모)>=0){
-        if(조합.첫&&조합.가운데&&!조합.끝&&tap_girizmeklik(끝소리목록,28,자모)>=0)조합.끝=자모;
+        if(조합.첫&&조합.orta&&!조합.끝&&tap_girizmeklik(끝소리목록,28,자모)>=0)조합.끝=자모;
         else{unsigned ýokarky_gatlak_baha=겹찾기(겹끝소리,11,조합.끝,자모);if(조합.끝&&ýokarky_gatlak_baha)조합.끝=ýokarky_gatlak_baha;
             else{확정=이전;원격글쇠확정();조합.첫=자모;기록수=1;memset(hasaba_alyş_setir,0,sizeof(조합상태));}}
     }else if(조합.끝){
-        unsigned 왼쪽=0,오른쪽=조합.끝;for(unsigned 순번=0;순번<11;순번++)if(겹끝소리[순번][2]==조합.끝){왼쪽=겹끝소리[순번][0];오른쪽=겹끝소리[순번][1];break;}
-        조합.끝=왼쪽;확정=조합글();원격글쇠확정();조합.첫=오른쪽;조합.가운데=자모;기록수=2;
-        memset(hasaba_alyş_setir,0,2*sizeof(조합상태));hasaba_alyş_setir[1].첫=오른쪽;
-    }else if(조합.가운데){unsigned ýokarky_gatlak_baha=겹찾기(겹가운뎃소리,7,조합.가운데,자모);
-        if(ýokarky_gatlak_baha)조합.가운데=ýokarky_gatlak_baha;else{확정=이전;원격글쇠확정();조합.가운데=자모;기록수=1;memset(hasaba_alyş_setir,0,sizeof(조합상태));}
-    }else 조합.가운데=자모;
+        unsigned çep=0,sag=조합.끝;for(unsigned 순번=0;순번<11;순번++)if(겹끝소리[순번][2]==조합.끝){çep=겹끝소리[순번][0];sag=겹끝소리[순번][1];break;}
+        조합.끝=çep;확정=조합글();원격글쇠확정();조합.첫=sag;조합.orta=자모;기록수=2;
+        memset(hasaba_alyş_setir,0,2*sizeof(조합상태));hasaba_alyş_setir[1].첫=sag;
+    }else if(조합.orta){unsigned ýokarky_gatlak_baha=겹찾기(겹가운뎃소리,7,조합.orta,자모);
+        if(ýokarky_gatlak_baha)조합.orta=ýokarky_gatlak_baha;else{확정=이전;원격글쇠확정();조합.orta=자모;기록수=1;memset(hasaba_alyş_setir,0,sizeof(조합상태));}
+    }else 조합.orta=자모;
     if(이전)글넣기(127);if(확정)글넣기(확정);unsigned 지금=조합글();if(지금)글넣기(지금);return 1;
 }
 void 원격글쇠(unsigned nyşan,int 누름){

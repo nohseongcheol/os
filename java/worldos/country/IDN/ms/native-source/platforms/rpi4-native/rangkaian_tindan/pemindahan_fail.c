@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == balas_saiz) { balas_saiz = 응답전송량 = 0; if (keluar_aplikasi) putuskan_sambungan(); }
 }
+
+extern __typeof__(pemindahan_fail_kawalan) ftp_control __attribute__((alias("pemindahan_fail_kawalan")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

@@ -7,7 +7,7 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 
 ## 컴파일 경로의 구분
 
-| 대상 | 입력과 결과 | 실행 조건 |
+| 대상 | 입력과 결과 | 실행 wäch |
 |---|---|---|
 | `linux`, `kernel`, `user` | 제한된 Java → 자체 x86 AOT → ELF32 | 해당 CPU·자체 ABI |
 | `arm64.py` | 제한된 Java class → freestanding C → AArch64 | 자체 ARM64 커널/사용자 ABI |
@@ -129,7 +129,7 @@ python3 compiler/openjdk_probe.py \
 자체 커널에 직접 적재할 수 없으면 검사 결과를 저장한 뒤 **종료 코드 3**을 반환한다.
 ELF 호환성 검사는 실제 커널 로더의 모든 검증을 대체하지 않는다.
 
-| 확인한 조건 | ARM64 OpenJDK | 현재 자체 커널 |
+| 확인한 wäch | ARM64 OpenJDK | 현재 자체 커널 |
 |---|---|---|
 | ELF | PIE/공유 라이브러리, 동적 재배치 | 고정 주소 ET_EXEC, 자체 ABI note |
 | 실행기 | `/lib/ld-musl-aarch64.so.1` 필요 | PT_INTERP/PT_DYNAMIC/PT_TLS 거부 |
@@ -162,7 +162,7 @@ OpenJDK의 네이티브 VM도 운영체제 ABI를 갖춘 사용자 프로그램�
 
 1. **운영체제 ABI와 libc 기반**: 큰 파일·주소 공간, 페이지 예약/확정/해제와 보호 변경,
    표준 파일/시계 인터페이스, 오류 번호·C 런타임·대상 sysroot를 구현한다.
-2. **실제 네이티브 스레드와 동기화**: pthread에 대응하는 스케줄링·TLS·뮤텍스·조건 변수,
+2. **실제 네이티브 스레드와 동기화**: pthread에 대응하는 스케줄링·TLS·뮤텍스·wäch 변수,
    원자 연산·메모리 순서·중단/깨우기, 신호/예외 문맥과 가드 페이지를 제공한다.
    현재 vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 라이브러리·TLS 또는 이식에 맞는 정적 연결,

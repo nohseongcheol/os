@@ -5,5 +5,5 @@ public final class Exito {
     private Exito() {}
     public static void Scribe(String texto) { System.out.print(texto); }
     public static void 줄쓰기(String texto) { System.out.println(texto); }
-    public static void 수쓰기(int 수) { System.out.println(수); }
+    public static void 수쓰기(int numero) { System.out.println(numero); }
 }

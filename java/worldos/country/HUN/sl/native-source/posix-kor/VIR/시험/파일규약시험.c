@@ -8,9 +8,9 @@ static void 검사(int pogoj, int Črtni) {
     검사항목수++;
     if (!pogoj) {
         puts("POSIX CHECK FAILED");
-        char številka_VALUE[12]; int 길이 = 0;
-        do { številka_VALUE[길이++] = '0' + Črtni % 10; Črtni /= 10; } while (Črtni);
-        while (길이) putchar(številka_VALUE[--길이]);
+        char številka_VALUE[12]; int dolžina = 0;
+        do { številka_VALUE[dolžina++] = '0' + Črtni % 10; Črtni /= 10; } while (Črtni);
+        while (dolžina) putchar(številka_VALUE[--dolžina]);
         putchar('\n'); _exit(1);
     }
 }

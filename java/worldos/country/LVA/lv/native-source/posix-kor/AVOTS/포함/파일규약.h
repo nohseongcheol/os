@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define atvērt_Fails open
-#define atvērt_Fails_e47823fb creat
-#define 파일자료읽기 read
-#define rakstīšana_Fails_dati write
-#define Aizvērt_Fails close
-#define meklēt_Fails lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define noņemt_Fails_ievade_nosaukums unlink
-#define 파일길이정하기 ftruncate
-#define izpilde_failu_krātuve fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int atvērt_Fails(const char *Fails_ievade_nosaukums, int atvērt_Iestatījumi, ...);
+int atvērt_Fails_e47823fb(const char *Fails_ievade_nosaukums, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *dati, size_t byte_COUNT);
+ssize_t rakstīšana_Fails_dati(int 파일서술자, const void *dati, size_t byte_COUNT);
+int Aizvērt_Fails(int 파일서술자);
+off_t meklēt_Fails(int 파일서술자, off_t Nobīde_VALUE, int Project_sakne);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int noņemt_Fails_ievade_nosaukums(const char *Fails_ievade_nosaukums);
+int 파일길이정하기(int 파일서술자, off_t byte_COUNT);
+int izpilde_failu_krātuve(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *Statuss_VALUE);
+int 파일서술자제어(int 파일서술자, int Komanda, ...);
+#ifdef __cplusplus
+}
+#endif
 #define tikai_lasāms_VALUE O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define 읽고쓰기 O_RDWR

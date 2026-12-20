@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** COM1 직렬 출력과 VGA 80x25 문자 화면. 한글은 직렬 단말에 UTF-8로 출력한다. */
+/** COM1 직렬 출력과 VGA 80x25 문자 skrinit. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class 문자단말 {
     static int 칸 = 0;
     static int 색 = 7;

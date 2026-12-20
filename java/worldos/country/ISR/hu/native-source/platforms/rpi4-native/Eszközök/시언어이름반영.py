@@ -25,7 +25,7 @@ def végrehajt_parancs():
     # generálás AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Kapcsolódás 이름만 유지한다.
     머리 = ['/* magyar forrás_fa 이름과 기존 gép Kapcsolódás szerződés_értéke. 자동 generálás: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
-    머리 += ['#define '+새이름+' '+옛이름 for 옛이름,새이름 in sorted(ismerős_tábla.items())]
+    머리 += ['#define '+Új_név+' '+옛이름 for 옛이름,Új_név in sorted(ismerős_tábla.items())]
     머리 += ['#endif','']
     (teendő_gyök/'명명/기계연결이름.h').write_text('\n'.join(머리))
     Módosítások_Lista = defaultdict(dict)
@@ -36,12 +36,12 @@ def végrehajt_parancs():
     mellőz_ÉRTÉK = []
     for Fájl,módosítás_ÉRTÉK in Módosítások_Lista.items():
         ÚTVONAL = Path(Fájl); 원본 = ÚTVONAL.read_bytes(); adat = 원본
-        for Ofszet_ÉRTÉK,(옛이름,새이름) in sorted(módosítás_ÉRTÉK.items(),reverse=True):
+        for Ofszet_ÉRTÉK,(옛이름,Új_név) in sorted(módosítás_ÉRTÉK.items(),reverse=True):
             끝 = Ofszet_ÉRTÉK+len(옛이름.encode())
             if 원본[Ofszet_ÉRTÉK:끝] != 옛이름.encode():
                 mellőz_ÉRTÉK.append((str(ÚTVONAL.relative_to(teendő_gyök)),Ofszet_ÉRTÉK,옛이름));continue
-            adat = adat[:Ofszet_ÉRTÉK]+새이름.encode()+adat[끝:]
-            LOG_REKORD.append('{}\t{}\t{}\t{}'.format(ÚTVONAL.relative_to(teendő_gyök),Ofszet_ÉRTÉK,옛이름,새이름))
+            adat = adat[:Ofszet_ÉRTÉK]+Új_név.encode()+adat[끝:]
+            LOG_REKORD.append('{}\t{}\t{}\t{}'.format(ÚTVONAL.relative_to(teendő_gyök),Ofszet_ÉRTÉK,옛이름,Új_név))
         ÚTVONAL.write_bytes(adat)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')

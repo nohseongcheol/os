@@ -14,22 +14,22 @@ public final class SystemCalls {
     public static RandomAccessFile open(String path, String mode) throws IOException {
         return new RandomAccessFile(path, mode);
     }
-    public static int read(RandomAccessFile file, byte[] data) throws IOException {
-        return file.read(data);
+    public static int read(RandomAccessFile ፈይል, byte[] data) throws IOException {
+        return ፈይል.read(data);
     }
-    public static void write(RandomAccessFile file, byte[] data) throws IOException {
-        file.write(data);
+    public static void write(RandomAccessFile ፈይል, byte[] data) throws IOException {
+        ፈይል.write(data);
     }
-    public static void seek(RandomAccessFile file, long position) throws IOException {
-        file.seek(position);
+    public static void seek(RandomAccessFile ፈይል, long position) throws IOException {
+        ፈይል.seek(position);
     }
-    public static void sync(RandomAccessFile file) throws IOException {
-        file.getFD().sync();
+    public static void sync(RandomAccessFile ፈይል) throws IOException {
+        ፈይል.getFD().sync();
     }
-    public static void close(RandomAccessFile file) throws IOException {
-        file.close();
+    public static void close(RandomAccessFile ፈይል) throws IOException {
+        ፈይል.close();
     }
-    public static void remove(String path) throws IOException {
+    public static void ፋይል_ምሳሖ(String path) throws IOException {
         Files.delete(Paths.get(path));
     }
     public static long size(String path) throws IOException {

@@ -90,9 +90,9 @@ public final class kumbukumbu_mfumo_ya_mafaili {
             if (ziada_thamani) { 문자단말.andika("입력이 너무 깁니다. 원래 파일은 그대로입니다\n"); return; }
             int 수 = 0;
             while (수 < 64 && Jina[수] != 0) 수++;
-            int 결과 = Store_thamani(Jina, 수, hariri_thamani, hariri_panga_ukubwa);
-            문자단말.andika(결과 >= 0 ? "보존한 baiti_thamani 수: " : "보존 kushindwa_thamani: ");
-            문자단말.수쓰기(결과); 문자단말.문자(10);
+            int tokeo = Store_thamani(Jina, 수, hariri_thamani, hariri_panga_ukubwa);
+            문자단말.andika(tokeo >= 0 ? "보존한 baiti_thamani 수: " : "보존 kushindwa_thamani: ");
+            문자단말.수쓰기(tokeo); 문자단말.문자(10);
         } else if (laini_ziada || urefu_thamani + 1 > 최대크기 - hariri_panga_ukubwa) ziada_thamani = true;
         else {
             for (int 수 = 0; 수 < urefu_thamani; 수++) hariri_thamani[hariri_panga_ukubwa++] = 입력[수];
@@ -100,14 +100,14 @@ public final class kumbukumbu_mfumo_ya_mafaili {
         }
     }
 
-    static void 예제(String faili, String maudhui_thamani) {
+    static void mifano(String faili, String maudhui_thamani) {
         for (int 수 = 0; 수 < 64; 수++) Jina[수] = 수 < faili.length() ? faili.charAt(수) : 0;
         for (int 수 = 0; 수 < maudhui_thamani.length(); 수++) hariri_thamani[수] = maudhui_thamani.charAt(수);
         Store_thamani(Jina, faili.length(), hariri_thamani, maudhui_thamani.length());
     }
 
     static void Andaa() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        mifano("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int Kikundi_thamani = kifaa_thamani.자바파일묶음(), panga_ukubwa = kifaa_thamani.자바파일묶음크기();
         if (panga_ukubwa < 8 || 실행관리.수(Kikundi_thamani) != 0x464a4b4a) { 문자단말.andika("올바르지 않은 Java faili Kikundi_thamani\n"); return; }
         int 개수 = 실행관리.수(Kikundi_thamani + 4);

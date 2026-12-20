@@ -19,13 +19,13 @@ import time
 
 
 def నడుపుము():
-    పార్సర్_48ee4b1b=argparse.ArgumentParser();పార్సర్_48ee4b1b.add_argument('--edition',type=Path);పార్సర్_48ee4b1b.add_argument('--output',type=Path);పార్సర్_48ee4b1b.add_argument('--poweroff-only',action='store_true');인수=పార్సర్_48ee4b1b.parse_args()
+    పార్సర్_48ee4b1b=argparse.ArgumentParser();పార్సర్_48ee4b1b.add_argument('--edition',type=Path);పార్సర్_48ee4b1b.add_argument('--output',type=Path);పార్సర్_48ee4b1b.add_argument('--poweroff-only',action='store_true');వాదనలు=పార్సర్_48ee4b1b.parse_args()
     ప్రొజెక్ట్_మూలం=Path(__file__).resolve().parents[1];అమరికలు={};పేరు_పట్టిక={}
-    if 인수.edition:
-        나라=인수.edition.resolve();అమరికలు=json.loads((나라/'native.json').read_text());పేరు_పట్టిక=అమరికలు['identifiers'];ప్రొజెక్ట్_మూలం=나라/అమరికలు['source']/అమరికలు['native']
+    if వాదనలు.edition:
+        దేశము=వాదనలు.edition.resolve();అమరికలు=json.loads((దేశము/'native.json').read_text());పేరు_పట్టిక=అమరికలు['identifiers'];ప్రొజెక్ట్_మూలం=దేశము/అమరికలు['source']/అమరికలు['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        హోస్ట్=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(దేశము/'native-edition.py'),'check'])
+        హోస్ట్=దేశము/'host/qemu'
         if హోస్ట్.is_file():os.environ['QEMU_AARCH64']=str(హోస్ట్)
     ఉపకరణాలు=ప్రొజెక్ట్_మూలం/Path(అమరికలు.get('runner','ఉపకరణాలు/అమలు_చేయి_ఆదేశం.py')).parent
     sys.path.insert(0,str(ఉపకరణాలు))
@@ -43,7 +43,7 @@ def నడుపుము():
                '10.0.2.2':ipSettings['GATEWAY'],'255.255.255.0':ipSettings['NETMASK']}
     def ipTestText(text):
         return re.sub(r'10\.0\.2\.(?:254|15|20|21|0|2)(?![0-9])|255\.255\.255\.0',lambda match:ipTestMap[match.group()],text)
-    అవుట్పుట్=인수.output or ప్రొజెక్ట్_మూలం/'build/verification/system-tools';అవుట్పుట్.mkdir(parents=True,exist_ok=True)
+    అవుట్పుట్=వాదనలు.output or ప్రొజెక్ట్_మూలం/'build/verification/system-tools';అవుట్పుట్.mkdir(parents=True,exist_ok=True)
     నివేదిక_మూల్యం={'passed':False,'country':అమరికలు.get('country','jkoros'),'linux_loaded':False,'kernel_sha256':hashlib.sha256((ప్రొజెక్ట్_మూలం/'build/kernel8.img').read_bytes()).hexdigest(),'checks':[]}
     లాగ్_వరుస=bytearray();차례=[0]
     with tempfile.TemporaryDirectory(prefix='native-system-') as 임시:
@@ -77,7 +77,7 @@ def నడుపుము():
                 return ప్రత్యుత్తరం_ఇవ్వు
             try:
                 받기(b'jkoros-native> ')
-                if not 인수.poweroff_only:
+                if not వాదనలు.poweroff_only:
                     సహాయం_మూల్యం=సరిచూడు('help system','ipconfig','ping','ps','top','df','poweroff')
                     for 별칭 in మారుపేరు_మూల్యం.values():assert 별칭 in సహాయం_మూల్యం,(별칭,సహాయం_మూల్యం)
                     సరిచూడు(మారుపేరు_మూల్యం['help']+' system','Network / system')
@@ -123,7 +123,7 @@ def నడుపుము():
                 with socket.socket(socket.AF_UNIX) as నియంత్రణ_మూల్యం:
                     నియంత్రణ_మూల్యం.settimeout(15);నియంత్రణ_మూల్యం.connect(str(నియంత్రణ_పథం));ధార_మూల్యం=నియంత్రణ_మూల్యం.makefile('rwb');json.loads(ధార_మూల్యం.readline());ధార_మూల్యం.write(b'{"execute":"qmp_capabilities"}\n');ధార_మూల్యం.flush()
                     while 'return' not in json.loads(ధార_మూల్యం.readline()):pass
-                    పంపు((('poweroff' if 인수.poweroff_only else మారుపేరు_మూల్యం['poweroff'])+'\n').encode())
+                    పంపు((('poweroff' if వాదనలు.poweroff_only else మారుపేరు_మూల్యం['poweroff'])+'\n').encode())
                     while True:
                         ఈవెంట్=json.loads(ధార_మూల్యం.readline())
                         if ఈవెంట్.get('event')=='SHUTDOWN':break
@@ -131,7 +131,7 @@ def నడుపుము():
                     assert విధానం_మూల్యం.wait(timeout=15)==0
                     నివేదిక_మూల్యం['shutdown']=ఈవెంట్;నివేదిక_మూల్యం['checks'].append('guest poweroff causes QEMU SHUTDOWN and clean process exit')
                 నివేదిక_మూల్యం['network_trace']=బ్రిడ్జ్_మూల్యం.జాడ_లాగ్
-                assert 인수.poweroff_only or any(ప్రవేశం_మూల్యం['protocol']==1 and ప్రవేశం_మూల్యం['direction']=='from_guest' for ప్రవేశం_మూల్యం in బ్రిడ్జ్_మూల్యం.జాడ_లాగ్)
+                assert వాదనలు.poweroff_only or any(ప్రవేశం_మూల్యం['protocol']==1 and ప్రవేశం_మూల్యం['direction']=='from_guest' for ప్రవేశం_మూల్యం in బ్రిడ్జ్_మూల్యం.జాడ_లాగ్)
                 నివేదిక_మూల్యం['passed']=True
             finally:
                 if విధానం_మూల్యం.poll() is None:os.killpg(విధానం_మూల్యం.pid,signal.SIGTERM)

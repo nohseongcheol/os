@@ -23,6 +23,6 @@ Auni_thamani: `unda_faili`, `파일자료읽기`, `andika_faili_data`, `funga_fa
 lwIP TCP/UDP와 QEMU UART SLIP 연결을 사용한다. halisi_data Pi 4 GENET 드라이버는 미지원이다.
 소켓도 halisi_data KITENDAKAZI_thamani `funga_faili`로 닫는다.
 
-[사용법·구조·한계](../../platforms/rpi4-native/README.md), [mtumiaji ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ faili 예제](../../platforms/rpi4-native/mtumiaji/파일예제.cpp), [UDP 루프백 예제](../../platforms/rpi4-native/mtumiaji/통신예제.cpp), [기존 kiini_thamani_0611a8a8 내부 호출 시험](../../platforms/rpi4-native/시험/파일호출.cpp)을 참고한다.
+[사용법·구조·한계](../../platforms/rpi4-native/README.md), [mtumiaji ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ faili mifano](../../platforms/rpi4-native/mtumiaji/파일예제.cpp), [UDP 루프백 mifano](../../platforms/rpi4-native/mtumiaji/통신예제.cpp), [기존 kiini_thamani_0611a8a8 내부 호출 Majaribio](../../platforms/rpi4-native/Majaribio/파일호출.cpp)을 참고한다.
 
-C11/C++11의 한글 kitambulishi_thamani·헤더 사용, SDK jenga_mfumo, ELF 업로드·tekeleza_amri, kosa/부분 I_T 처리는 [한글 개발 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 통신 예제](../../platforms/rpi4-native/예제/한글코딩/Stream_thamani.c)도 제공한다.
+C11/C++11의 한글 kitambulishi_thamani·헤더 사용, SDK jenga_mfumo, ELF 업로드·tekeleza_amri, kosa/부분 I_T 처리는 [한글 khuendelea 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 통신 mifano](../../platforms/rpi4-native/mifano/한글코딩/Stream_thamani.c)도 제공한다.

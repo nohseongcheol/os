@@ -12,7 +12,7 @@ import Tanzania.JTzaOS.mfumo_ya_mafaili.mfumo_ya_mafaili;
 
 /** Java 관리 커널의 조립과 시작을 담당한다. */
 public final class kiini {
-    private final 하드웨어 kifaa_thamani;
+    private final maunzi_ngumu kifaa_thamani;
     private final kumbukumbu_msimamizi 기억공간 = new kumbukumbu_msimamizi(32 * 1024 * 1024);
     private final ukurasa_msimamizi 쪽관리 = new ukurasa_msimamizi();
     private final mfumo_ya_mafaili mfumo_ya_mafaili = new mfumo_ya_mafaili();
@@ -21,7 +21,7 @@ public final class kiini {
     private final Mchakato_thamani 첫과정;
     private final 체계호출 체계호출;
 
-    public kiini(하드웨어 kifaa_thamani) {
+    public kiini(maunzi_ngumu kifaa_thamani) {
         this.kifaa_thamani = kifaa_thamani;
         첫과정 = 배정기.첫과정(new 파일서술자표(mfumo_ya_mafaili));
         체계호출 = new 체계호출(mfumo_ya_mafaili, 쪽관리, 배정기, kifaa_thamani, 입력관리);

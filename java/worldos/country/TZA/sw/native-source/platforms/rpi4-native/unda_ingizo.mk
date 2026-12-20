@@ -14,7 +14,7 @@ test-passwords: build
 .PHONY: test-genet
 test-genet:
 	mkdir -p build
-	clang -std=c11 -Wall -Wextra -Werror -idirafter Mtandao_Mpororo -I vendor/lwip/src/include 시험/유선망시험.c -o build/genet-mock-test
+	clang -std=c11 -Wall -Wextra -Werror -idirafter Mtandao_Mpororo -I vendor/lwip/src/include Majaribio/유선망시험.c -o build/genet-mock-test
 	build/genet-mock-test
 build:
 	$(PYTHON) Zana/jenga_mfumo.py
@@ -73,11 +73,11 @@ image: build
 sdk: build
 	$(PYTHON) Zana/hamisha_SDK.py
 
-.PHONY: 모두 jenga_mfumo tekeleza_amri 시험 통신 Eneo_kazi_Onesha picha_thamani 개발꾸러미
+.PHONY: 모두 jenga_mfumo tekeleza_amri Majaribio 통신 Eneo_kazi_Onesha picha_thamani 개발꾸러미
 모두: all
 jenga_mfumo: build
 tekeleza_amri: run
-시험: test
+Majaribio: test
 통신: network
 Eneo_kazi_Onesha: desktop
 picha_thamani: image

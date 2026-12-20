@@ -23,12 +23,12 @@ int bord_masjien_adres(unsigned char *adres){const unsigned char VALUE[]={2,1,2,
 void netif_set_link_up(struct netif *mobiel_VALUE){mobiel_VALUE->flags|=NETIF_FLAG_LINK_UP;}
 void netif_set_link_down(struct netif *mobiel_VALUE){mobiel_VALUE->flags&=~NETIF_FLAG_LINK_UP;}
 err_t etharp_output(struct netif *mobiel_VALUE,struct pbuf *전문,const ip4_addr_t *adres){(void)mobiel_VALUE;(void)전문;(void)adres;return ERR_OK;}
-struct pbuf *pbuf_alloc(pbuf_layer laag_INDEX,u16_t 수,pbuf_type 종류){
-    (void)laag_INDEX;(void)종류;struct pbuf *data=calloc(1,sizeof(*data)+수);assert(data);data->payload=data+1;data->len=data->tot_len=수;return data;
+struct pbuf *pbuf_alloc(pbuf_layer laag_INDEX,u16_t aantal,pbuf_type 종류){
+    (void)laag_INDEX;(void)종류;struct pbuf *data=calloc(1,sizeof(*data)+aantal);assert(data);data->payload=data+1;data->len=data->tot_len=aantal;return data;
 }
 u8_t pbuf_free(struct pbuf *data){free(data);return 1;}
-err_t pbuf_take(struct pbuf *data,const void *원본,u16_t 수){assert(수<=data->len);memcpy(data->payload,원본,수);return ERR_OK;}
-u16_t pbuf_copy_partial(const struct pbuf *data,void *bestemming_VALUE,u16_t 수,u16_t Loop){assert(Loop+수<=data->len);memcpy(bestemming_VALUE,(char*)data->payload+Loop,수);return 수;}
+err_t pbuf_take(struct pbuf *data,const void *원본,u16_t aantal){assert(aantal<=data->len);memcpy(data->payload,원본,aantal);return ERR_OK;}
+u16_t pbuf_copy_partial(const struct pbuf *data,void *bestemming_VALUE,u16_t aantal,u16_t Loop){assert(Loop+aantal<=data->len);memcpy(bestemming_VALUE,(char*)data->payload+Loop,aantal);return aantal;}
 static err_t aanvaar_verbinding(struct pbuf *data,struct netif *mobiel_VALUE){(void)mobiel_VALUE;assert(data->len==60);assert(((unsigned char*)data->payload)[0]==0x42);Inkomend_COUNT++;pbuf_free(data);return ERR_OK;}
 int main(void){
     struct netif mobiel_VALUE;memset(&mobiel_VALUE,0,sizeof(mobiel_VALUE));mobiel_VALUE.input=aanvaar_verbinding;
@@ -38,7 +38,7 @@ int main(void){
     assert(Maak_gereed_bedraad_Netwerk(&mobiel_VALUE)==ERR_OK);assert(bedraad_VALUE.물리주소==1);
     assert(유선저장기(GENET_RX_DMA_CTRL)==0x20001&&유선저장기(GENET_TX_DMA_CTRL)==0x20001);
     assert(유선저장기(0x80c)==0x02010203&&유선저장기(0x810)==0x0405);
-    유선망살피기(&mobiel_VALUE);assert(netif_is_link_up(&mobiel_VALUE));assert(bedraad_VALUE.속도==1000);
+    유선망살피기(&mobiel_VALUE);assert(netif_is_link_up(&mobiel_VALUE));assert(bedraad_VALUE.vaart==1000);
     bedraad_VALUE.생산=bedraad_VALUE.소비=65534;유선저장기(GENET_TX_DMA_CONS_INDEX(16))=65534;
     struct pbuf *전문=pbuf_alloc(PBUF_RAW,40,PBUF_RAM);memset(전문->payload,0x42,40);
     for(unsigned 순번=0;순번<3;순번++){assert(전문보내기(&mobiel_VALUE,전문)==ERR_OK);유선저장기(GENET_TX_DMA_CONS_INDEX(16))=bedraad_VALUE.생산;}
@@ -52,3 +52,5 @@ int main(void){
     물리작동=0;assert(물리전송(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));

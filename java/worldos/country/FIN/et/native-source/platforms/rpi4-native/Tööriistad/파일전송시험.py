@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] ALLIKAS = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<ALLIKAS.length;i++) if (Ühendu.getInputStream().read() != (ALLIKAS[i]&255)) throw new RuntimeException("TCP mismatch");
  Ühendu.close();
- DatagramSocket osaleja = Eesti.oma.통신.Ava(0); Eesti.oma.통신.TIMEOUT(osaleja, 500);
- Eesti.oma.통신.saatma(osaleja, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!Eesti.oma.통신.saama(osaleja).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket osaleja = Eesti.oma.Suhtlemine.Ava(0); Eesti.oma.Suhtlemine.TIMEOUT(osaleja, 500);
+ Eesti.oma.Suhtlemine.saatma(osaleja, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!Eesti.oma.Suhtlemine.saama(osaleja).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  osaleja.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(Project_juur/'build/java-library/classes'),'-d',str(näitaja_andmed),str(NET_lähe)])

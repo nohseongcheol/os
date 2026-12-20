@@ -12,7 +12,7 @@ ssize_t write(int Dosya_tanımlayıcı, const void *veri, size_t bayt_BAĞ_DEĞ_
 int close(int Dosya_tanımlayıcı);
 off_t lseek(int Dosya_tanımlayıcı, off_t Ofset_değer, int işlem_kök);
 int dup(int Dosya_tanımlayıcı);
-int dup2(int Dosya_tanımlayıcı, int 새서술자);
+int dup2(int Dosya_tanımlayıcı, int yeniTanımlayıcı);
 int unlink(const char *Dosya_girdi_ad);
 int ftruncate(int Dosya_tanımlayıcı, off_t bayt_BAĞ_DEĞ_SAY);
 int fsync(int Dosya_tanımlayıcı);

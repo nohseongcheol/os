@@ -51,5 +51,869 @@
     "etymology_review": "pending",
     "whole_roles": 1759,
     "pending_roles": 1860
+  },
+  "residual_names": {
+    "global_roles": {
+      "가운데": "keskkoht",
+      "개발": "areng",
+      "거리": "kaugus",
+      "경계": "piir",
+      "길이": "pikkus",
+      "까닭": "alus",
+      "너비": "laius",
+      "넷째": "neljas",
+      "높이": "kõrgus",
+      "다섯째": "viies",
+      "덧셈": "liitmine",
+      "둘": "kaks",
+      "둘째": "teine",
+      "밀리초": "millisekund",
+      "색": "värvus",
+      "설명": "Kirjeldus",
+      "성공": "edu",
+      "셋째": "kolmas",
+      "속도": "kiirus",
+      "왼쪽": "vasak",
+      "이유": "põhjus",
+      "접두": "Eesliide",
+      "차이": "vahe",
+      "첫째": "esimene",
+      "초": "sekund",
+      "하나": "üks",
+      "한쌍": "paar",
+      "간격": "Vaheruum",
+      "나누기": "jagamine",
+      "방향": "suund",
+      "빼기": "lahutamine",
+      "예제": "Näited",
+      "종류": "tüüp",
+      "환경": "keskkond",
+      "후보": "kandidaat",
+      "깊이": "Sügavus",
+      "나중에": "Hiljem",
+      "변수": "Muutuja",
+      "새라이브러리": "Uus_teek",
+      "새이름": "Uus_nimi",
+      "소켓": "Pesa",
+      "수정": "Muuda",
+      "아래": "Alaservaga_tasa",
+      "위": "Ülaservaga_tasa",
+      "음수": "Negatiivne",
+      "이후": "Pärast",
+      "입력": "Sisend",
+      "입력줄": "Sisestusrida",
+      "자바": "Java",
+      "제한": "Piirväärtus",
+      "최대": "Maksimum",
+      "최소": "Miinimum",
+      "통신": "Suhtlemine",
+      "플래그": "Lipud",
+      "test_낱말": "test_Sõna",
+      "test_언어": "test_Keel"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "keskkoht",
+      "wikt/middle"
+    ],
+    "간격": [
+      "Vaheruum",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "개발": [
+      "areng",
+      "wikt/development"
+    ],
+    "거리": [
+      "kaugus",
+      "wikt/distance"
+    ],
+    "검사합": [
+      "kontrollsumma",
+      "wikt/checksum"
+    ],
+    "경계": [
+      "piir",
+      "wikt/boundary"
+    ],
+    "글쇠판": [
+      "klaviatuur",
+      "cldr/keyboard",
+      {
+        "entry_language_code": "et",
+        "form": "Klaviatur",
+        "language": "de",
+        "relation": "borrowed"
+      }
+    ],
+    "기호": [
+      "sümbol",
+      "wikt/symbol"
+    ],
+    "길이": [
+      "pikkus",
+      "wd/P2043"
+    ],
+    "깊이": [
+      "Sügavus",
+      "ui/libreoffice/dbef70447901f730"
+    ],
+    "까닭": [
+      "alus",
+      "wikt/cause"
+    ],
+    "나누기": [
+      "jagamine",
+      "cldr/annotation-➗"
+    ],
+    "나중에": [
+      "Hiljem",
+      "ui/libreoffice/fd798b6e034b7a70"
+    ],
+    "너비": [
+      "laius",
+      "wd/P2049"
+    ],
+    "넷째": [
+      "neljas",
+      "wikt/fourth",
+      {
+        "entry_language": "Estonian",
+        "form": "*neljänci",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "높이": [
+      "kõrgus",
+      "wikt/height",
+      {
+        "entry_language_code": "et",
+        "form": "*korkëduc",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "다섯째": [
+      "viies",
+      "wikt/fifth",
+      {
+        "entry_language": "Estonian",
+        "form": "*viidenci",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "단추": [
+      "nupp",
+      "wikt/button",
+      {
+        "entry_language_code": "et",
+        "form": "knopp",
+        "language": "sv",
+        "relation": "derived"
+      }
+    ],
+    "대상": [
+      "siht",
+      "ui/libreoffice/449782fd8055d2a5"
+    ],
+    "덧셈": [
+      "liitmine",
+      "wikt/addition"
+    ],
+    "도구": [
+      "Tööriistad",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "kaks",
+      "wikt/two",
+      {
+        "entry_language": "Estonian",
+        "form": "*kakci",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "teine",
+      "wikt/second",
+      {
+        "entry_language": "Estonian",
+        "form": "*toinën",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "밀리초": [
+      "millisekund",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "suund",
+      "wikt-native/Estonian",
+      {
+        "entry_language": "Estonian",
+        "form": "suunta",
+        "language": "fi",
+        "relation": "borrowed"
+      }
+    ],
+    "변수": [
+      "Muutuja",
+      "ui/libreoffice/f610103f1760dc15"
+    ],
+    "빼기": [
+      "lahutamine",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "ristkülik",
+      "wikt/rectangle"
+    ],
+    "새라이브러리": [
+      "Uus teek",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "Uus nimi",
+      "ui/libreoffice/4db13c920910af6d"
+    ],
+    "색": [
+      "värvus",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Kirjeldus",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "edu",
+      "wikt/success"
+    ],
+    "셋째": [
+      "kolmas",
+      "wikt/third",
+      {
+        "entry_language": "Estonian",
+        "form": "*kolmanci",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "소켓": [
+      "Pesa",
+      "ui/libreoffice/c195335caddc066e"
+    ],
+    "속도": [
+      "kiirus",
+      "wikt/speed"
+    ],
+    "수정": [
+      "Muuda",
+      "ui/libreoffice/c9c4ca6370b242f4"
+    ],
+    "아래": [
+      "Alaservaga tasa",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "연결": [
+      "Ühendu",
+      "ui/gtk/4785f10a2c018e65"
+    ],
+    "열기": [
+      "Ava",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "예제": [
+      "Näited",
+      "ui/nautilus/9538a137951cd508"
+    ],
+    "왼쪽": [
+      "vasak",
+      "wikt/left",
+      {
+        "entry_language_code": "et",
+        "form": "*vasën",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "위": [
+      "Ülaservaga tasa",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "음수": [
+      "Negatiivne",
+      "ui/libreoffice/c2742fbd8c63866e"
+    ],
+    "이유": [
+      "põhjus",
+      "wikt/reason"
+    ],
+    "이후": [
+      "Pärast",
+      "ui/libreoffice/b47c51753ad55bac"
+    ],
+    "입력": [
+      "Sisend",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "입력줄": [
+      "Sisestusrida",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자료": [
+      "andmed",
+      "wikt/data"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "Eesliide",
+      "mw/interwiki-prefix-label"
+    ],
+    "정수": [
+      "täisarv",
+      "wd/Q12503"
+    ],
+    "제한": [
+      "Piirväärtus",
+      "ui/libreoffice/407d857343cd6c8e"
+    ],
+    "종류": [
+      "tüüp",
+      "wikt-native/Estonian",
+      {
+        "entry_language": "Estonian",
+        "form": "Typ",
+        "language": "de",
+        "relation": "derived"
+      }
+    ],
+    "중지": [
+      "Peata",
+      "ui/gtk/6ffda5fd75fe43e2"
+    ],
+    "차이": [
+      "vahe",
+      "wikt/difference"
+    ],
+    "창": [
+      "aken",
+      "wikt/window",
+      {
+        "entry_language_code": "et",
+        "form": "*akkuna",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "첫째": [
+      "esimene",
+      "wikt/first",
+      {
+        "entry_language": "Estonian",
+        "form": "*encimeinen",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "sekund",
+      "cldr/duration-second"
+    ],
+    "최대": [
+      "Maksimum",
+      "ui/libreoffice/d9b6bb85e0bebf57"
+    ],
+    "최소": [
+      "Miinimum",
+      "ui/libreoffice/5ff2eba703adde53"
+    ],
+    "컴파일러": [
+      "kompilaator",
+      "wikt/compiler"
+    ],
+    "통신": [
+      "Suhtlemine",
+      "ui/libreoffice/38d789ae55867e43"
+    ],
+    "플래그": [
+      "Lipud",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "하나": [
+      "üks",
+      "wikt/one",
+      {
+        "entry_language": "Estonian",
+        "form": "*ükci",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "한쌍": [
+      "paar",
+      "wikt/pair"
+    ],
+    "호스트": [
+      "host",
+      "ui/libreoffice/0d95b52504a64ea2"
+    ],
+    "화소": [
+      "piksel",
+      "cldr/graphics-pixel"
+    ],
+    "환경": [
+      "keskkond",
+      "wikt-native/Estonian"
+    ],
+    "활성": [
+      "Aktiivne",
+      "ui/gtk/bf46653e269a7507"
+    ],
+    "후보": [
+      "kandidaat",
+      "wikt-native/Estonian"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "wikt/checksum": {
+      "url": "https://en.wiktionary.org/wiki/checksum#English"
+    },
+    "wikt/boundary": {
+      "url": "https://en.wiktionary.org/wiki/boundary#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/symbol": {
+      "url": "https://en.wiktionary.org/wiki/symbol#English"
+    },
+    "wd/P2043": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2043.json",
+      "revision": 2581058780
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/dbef70447901f730": {
+      "component": "svx",
+      "context": "docking3deffects|depthft",
+      "korean": "깊이(_D)",
+      "msgid": "_Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "ui/libreoffice/fd798b6e034b7a70": {
+      "component": "dbaccess",
+      "context": "migrationwarndialog|later",
+      "korean": "나중에(_L)",
+      "msgid": "_Later",
+      "roles": [
+        "나중에"
+      ]
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt/height": {
+      "url": "https://en.wiktionary.org/wiki/height#English"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt/button": {
+      "url": "https://en.wiktionary.org/wiki/button#English"
+    },
+    "ui/libreoffice/449782fd8055d2a5": {
+      "component": "sc",
+      "context": "SC_OPCODE_FORECAST_ETS_ADD",
+      "korean": "대상",
+      "msgid": "Target",
+      "roles": [
+        "대상"
+      ]
+    },
+    "wikt/addition": {
+      "url": "https://en.wiktionary.org/wiki/addition#English"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "wikt-native/Estonian/suund": {
+      "url": "https://en.wiktionary.org/wiki/suund#Estonian",
+      "language": "et"
+    },
+    "ui/libreoffice/f610103f1760dc15": {
+      "component": "basctl",
+      "context": "dockingwatch|RID_STR_WATCHVARIABLE",
+      "korean": "변수",
+      "msgid": "Variable",
+      "roles": [
+        "변수"
+      ]
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/4db13c920910af6d": {
+      "component": "sc",
+      "context": "movecopysheet|newNameLabel",
+      "korean": "새 이름(_N)",
+      "msgid": "New _name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "ui/libreoffice/c195335caddc066e": {
+      "component": "dbaccess",
+      "context": "generalspecialjdbcdetailspage|socketLabel",
+      "korean": "소켓:",
+      "msgid": "Socket:",
+      "roles": [
+        "소켓"
+      ]
+    },
+    "wikt/speed": {
+      "url": "https://en.wiktionary.org/wiki/speed#English"
+    },
+    "ui/libreoffice/c9c4ca6370b242f4": {
+      "component": "svx",
+      "context": "chinesedictionary|modify",
+      "korean": "수정(_M)",
+      "msgid": "_Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/gtk/4785f10a2c018e65": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_N)",
+      "msgid": "Co_nnect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/9538a137951cd508": {
+      "component": "po",
+      "context": "",
+      "korean": "예제: ",
+      "msgid": "Examples: ",
+      "roles": [
+        "예제"
+      ]
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/libreoffice/c2742fbd8c63866e": {
+      "component": "sfx2",
+      "context": "editdurationdialog|negative",
+      "korean": "음수(_N)",
+      "msgid": "_Negative",
+      "roles": [
+        "음수"
+      ]
+    },
+    "wikt/reason": {
+      "url": "https://en.wiktionary.org/wiki/reason#English"
+    },
+    "ui/libreoffice/b47c51753ad55bac": {
+      "component": "cui",
+      "context": "numberingoptionspage|suffixft",
+      "korean": "이후:",
+      "msgid": "After:",
+      "roles": [
+        "이후"
+      ]
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "wikt/data": {
+      "url": "https://en.wiktionary.org/wiki/data#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "ui/libreoffice/407d857343cd6c8e": {
+      "component": "dbaccess",
+      "context": "querypropertiesdialog|limit-label",
+      "korean": "제한:",
+      "msgid": "Limit:",
+      "roles": [
+        "제한"
+      ]
+    },
+    "wikt-native/Estonian/tüüp": {
+      "url": "https://en.wiktionary.org/wiki/t%C3%BC%C3%BCp#Estonian",
+      "language": "et"
+    },
+    "ui/gtk/6ffda5fd75fe43e2": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "wikt/difference": {
+      "url": "https://en.wiktionary.org/wiki/difference#English"
+    },
+    "wikt/window": {
+      "url": "https://en.wiktionary.org/wiki/window#English"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "ui/libreoffice/d9b6bb85e0bebf57": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최대",
+      "msgid": "Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "ui/libreoffice/5ff2eba703adde53": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최소",
+      "msgid": "Minimum",
+      "roles": [
+        "최소"
+      ]
+    },
+    "wikt/compiler": {
+      "url": "https://en.wiktionary.org/wiki/compiler#English"
+    },
+    "ui/libreoffice/38d789ae55867e43": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_COMMUNICATION",
+      "korean": "통신",
+      "msgid": "Communication",
+      "roles": [
+        "통신"
+      ]
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "ui/libreoffice/0d95b52504a64ea2": {
+      "component": "svtools",
+      "context": "STR_SVT_HOST",
+      "korean": "호스트",
+      "msgid": "host",
+      "roles": [
+        "호스트"
+      ]
+    },
+    "wikt-native/Estonian/keskkond": {
+      "url": "https://en.wiktionary.org/wiki/keskkond#Estonian",
+      "language": "et"
+    },
+    "ui/gtk/bf46653e269a7507": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "활성",
+      "msgid": "Active",
+      "roles": [
+        "활성"
+      ]
+    },
+    "wikt-native/Estonian/kandidaat": {
+      "url": "https://en.wiktionary.org/wiki/kandidaat#Estonian",
+      "language": "et"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_Sõna",
+      "subject_role": "단어",
+      "attestation": [
+        "Sõna",
+        "ui/libreoffice/a87ce2a1f348c0e8"
+      ],
+      "sources": {
+        "ui/libreoffice": {
+          "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+          "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+        },
+        "ui/libreoffice/a87ce2a1f348c0e8": {
+          "component": "cui",
+          "context": "editdictionarydialog|word_label",
+          "korean": "단어(_W)",
+          "msgid": "_Word",
+          "roles": [
+            "단어"
+          ]
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Keel",
+      "subject_role": "언어",
+      "attestation": [
+        "Keel",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

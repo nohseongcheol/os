@@ -11,11 +11,13 @@ int erabiltzaile_HASI(int 미사용값){
 void *memset(void*datuak_kargu,int karaktere_kode,size_t elementu_ZENBATU){unsigned char*helburu_datuak=datuak_kargu;while(elementu_ZENBATU--)*helburu_datuak++=karaktere_kode;return datuak_kargu;}
 void *memcpy(void*helburu_datuak,const void*kate_datuak,size_t elementu_ZENBATU){unsigned char*첫째값=helburu_datuak;const unsigned char*SEGUNDOA_balio=kate_datuak;while(elementu_ZENBATU--)*첫째값++=*SEGUNDOA_balio++;return helburu_datuak;}
 /* 게스트 ELF는 16 KiB 이하: 두 이름이 같은 SVC 본문을 복제하지 않게 한다. */
-__attribute__((noinline)) int pk_rectangle(unsigned X_koordenatu,unsigned Y_koordenatu,unsigned 너비,unsigned 높이,unsigned 색상){return 화면사각형(X_koordenatu,Y_koordenatu,너비,높이,색상);}
+__attribute__((noinline)) int pk_rectangle(unsigned X_koordenatu,unsigned Y_koordenatu,unsigned zabalera,unsigned altuera,unsigned 색상){return 화면사각형(X_koordenatu,Y_koordenatu,zabalera,altuera,색상);}
 __attribute__((noinline)) unsigned pk_ticks_ms(void){return 사용자호출(7,0,0,0,0,0,0);}
 __attribute__((noinline)) int pk_graphics_wait(void){return 화면키기다리기();}
-int 네모그리기(unsigned 가로,unsigned Bertikala_kargu,unsigned 너비,unsigned 높이,unsigned 색상){return pk_rectangle(가로,Bertikala_kargu,너비,높이,색상);}
-unsigned 밀리초(void){return pk_ticks_ms();}
+int 네모그리기(unsigned 가로,unsigned Bertikala_kargu,unsigned zabalera,unsigned altuera,unsigned 색상){return pk_rectangle(가로,Bertikala_kargu,zabalera,altuera,색상);}
+unsigned milisegundo(void){return pk_ticks_ms();}
 int 그림기다리기(void){return pk_graphics_wait();}
 int 화면너비(void){return 화면너비읽기();}
 int 화면높이(void){return 화면높이읽기();}
+
+extern __typeof__(erabiltzaile_HASI) user_start __attribute__((alias("erabiltzaile_HASI")));

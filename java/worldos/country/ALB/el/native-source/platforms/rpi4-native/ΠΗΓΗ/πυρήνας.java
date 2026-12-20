@@ -8,7 +8,7 @@ public final class πυρήνας {
     static int τυχαίος_φύτρο = 17;
 
     static void επαληθεύω(boolean πάθηση, int Ευρετήριο) {
-        if (!πάθηση) { 단말.Εγγραφή("FAIL "); 단말.수(Ευρετήριο); Πίνακας.Στοπ(Ευρετήριο); }
+        if (!πάθηση) { τερματικό.Εγγραφή("FAIL "); τερματικό.αριθμός(Ευρετήριο); Πίνακας.Στοπ(Ευρετήριο); }
     }
     static int κλάδος(int τιμή) {
         switch (τιμή) { case -100: return 7; case 2: return 9; case 1000: return 11; default: return 3; }
@@ -33,7 +33,7 @@ public final class πυρήνας {
         String Κείμενο = "한글 😀";
         επαληθεύω(Κείμενο.length() == 5 && Κείμενο.charAt(0) == '한' && Κείμενο.charAt(3) == 0xd83d, 8);
         επαληθεύω(Πίνακας.κεντρική_μονάδα_επεξεργασίας_δικαίωμα_επίπεδο() == 1, 9);
-        단말.Εγγραφή("JAVA AOT PASS int32/ref64/array/string/switch EL1\n");
+        τερματικό.Εγγραφή("JAVA AOT PASS int32/ref64/array/string/switch EL1\n");
     }
     public static void 작업(int Ευρετήριο) {
         // Απόδοση_εκτελών_την_επεξεργασία 전후 τοπικός_Πεδίο 변수가 보존되는지 검사: 각 작업은 독립된 υπολογιστής_5eb260fa 스택을 쓴다.
@@ -59,66 +59,66 @@ public final class πυρήνας {
         }
         επαληθεύω(작업횟수[1] == 10 && 작업횟수[2] == 10 && εργασία_σειρά == 20 && εργασία_σφάλμα == 0, 22);
         επαληθεύω(εργασία_Διαχείριση_ενημερώσεων_λογισμικού[1] == 155 && εργασία_Διαχείριση_ενημερώσεων_λογισμικού[2] == 265, 23);
-        단말.Εγγραφή("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
+        τερματικό.Εγγραφή("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void ορθογώνιο(int 가로, int τομέας_θέση, int 너비, int ύψος_τιμή, int 색) {
+    static void ορθογώνιο(int 가로, int τομέας_θέση, int πλάτος, int ύψος_τιμή, int χρώμα) {
         for (int κουμπί_Y_συντονισμός = τομέας_θέση; κουμπί_Y_συντονισμός < τομέας_θέση + ύψος_τιμή; κουμπί_Y_συντονισμός++)
-            for (int συντεταγμένη_x = 가로; συντεταγμένη_x < 가로 + 너비; συντεταγμένη_x++) Πίνακας.화면점(συντεταγμένη_x, κουμπί_Y_συντονισμός, 색);
+            for (int συντεταγμένη_x = 가로; συντεταγμένη_x < 가로 + πλάτος; συντεταγμένη_x++) Πίνακας.화면점(συντεταγμένη_x, κουμπί_Y_συντονισμός, χρώμα);
     }
     static void 화면() {
-        if (Πίνακας.화면준비() == 0) { 단말.Εγγραφή("FRAMEBUFFER unavailable\n"); return; }
+        if (Πίνακας.화면준비() == 0) { τερματικό.Εγγραφή("FRAMEBUFFER unavailable\n"); return; }
         ορθογώνιο(0, 0, Πίνακας.화면너비(), Πίνακας.화면높이(), 0x302018);
         ορθογώνιο(40, 40, 560, 400, 0xefe8e2);
         ορθογώνιο(40, 40, 560, 40, 0x905020);
         ορθογώνιο(60, 110, 240, 140, 0x90b050);
         ορθογώνιο(320, 110, 260, 140, 0xd0a040);
         ορθογώνιο(60, 290, 520, 120, 0xd8d0c8);
-        단말.Εγγραφή("FRAMEBUFFER PASS "); 단말.수(Πίνακας.화면너비()); 단말.문자('x');
-        단말.수(Πίνακας.화면높이()); 단말.Εγγραφή(" RGB32 (drawing only)\n");
+        τερματικό.Εγγραφή("FRAMEBUFFER PASS "); τερματικό.αριθμός(Πίνακας.화면너비()); τερματικό.문자('x');
+        τερματικό.αριθμός(Πίνακας.화면높이()); τερματικό.Εγγραφή(" RGB32 (drawing only)\n");
     }
     static void δοκιμή_Ταχυδρομικός_κώδικας() {
         int μέτρηση = Πίνακας.씨플러스시험();
         επαληθεύω(μέτρηση == 0, 100 + μέτρηση);
-        단말.Εγγραφή("C++ POSIX-KOR PASS direct Java RAM file API\n");
+        τερματικό.Εγγραφή("C++ POSIX-KOR PASS direct Java RAM file API\n");
     }
     static void 사용자시험() {
         επαληθεύω(Πίνακας.ελέγχω_χρήστης_εφαρμογή() == 0, 200);
-        단말.Εγγραφή("ELF64 REJECT PASS malformed / ABI / bounds / W^X\n");
+        τερματικό.Εγγραφή("ELF64 REJECT PASS malformed / ABI / bounds / W^X\n");
         int 처음결과 = Πίνακας.εκτελώ_χρήστης_εφαρμογή(0);
-        if (처음결과 != 0) { 단말.Εγγραφή("USER DEMO RESULT "); 단말.수(처음결과); 단말.문자(10); }
+        if (처음결과 != 0) { τερματικό.Εγγραφή("USER DEMO RESULT "); τερματικό.αριθμός(처음결과); τερματικό.문자(10); }
         επαληθεύω(처음결과 == 0, 201);
-        단말.Εγγραφή("EL0 C++ PASS constructors / RAII / file / heap / syscall pointers\n");
+        τερματικό.Εγγραφή("EL0 C++ PASS constructors / RAII / file / heap / syscall pointers\n");
         int[] 예상 = new int[]{-1001, -1001, -1002, -1001, -1003, -1004, -1001, -1002};
         for (int Ευρετήριο = 0; Ευρετήριο < 예상.length; Ευρετήριο++) {
-            단말.Εγγραφή("USER CHECK "); 단말.수(Ευρετήριο); 단말.문자(10);
+            τερματικό.Εγγραφή("USER CHECK "); τερματικό.αριθμός(Ευρετήριο); τερματικό.문자(10);
             int μέτρηση = Πίνακας.εκτελώ_χρήστης_εφαρμογή(Ευρετήριο + 1);
-            if (μέτρηση != 예상[Ευρετήριο]) { 단말.Εγγραφή("USER RESULT "); 단말.수(μέτρηση); 단말.문자(10); }
+            if (μέτρηση != 예상[Ευρετήριο]) { τερματικό.Εγγραφή("USER RESULT "); τερματικό.αριθμός(μέτρηση); τερματικό.문자(10); }
             επαληθεύω(μέτρηση == 예상[Ευρετήριο], 210 + Ευρετήριο);
         }
         επαληθεύω(Πίνακας.εκτελώ_χρήστης_εφαρμογή(0) == 0, 220);
-        단말.Εγγραφή("USER PROTECTION PASS kernel/text/MMIO/stack/NX/privilege/timer; kernel recovered\n");
+        τερματικό.Εγγραφή("USER PROTECTION PASS kernel/text/MMIO/stack/NX/privilege/timer; kernel recovered\n");
     }
     static void δοκιμή_Δικτύωση() {
         int μέτρηση = Πίνακας.εκτελώ_χρήστης_εφαρμογή(9);
-        if (μέτρηση != 0) { 단말.Εγγραφή("UDP RESULT "); 단말.수(μέτρηση); 단말.문자(10); }
+        if (μέτρηση != 0) { τερματικό.Εγγραφή("UDP RESULT "); τερματικό.αριθμός(μέτρηση); τερματικό.문자(10); }
         επαληθεύω(μέτρηση == 0, 230);
     }
     static void Πληροφορίες_συστήματος() {
-        단말.Εγγραφή("Own Java AOT kernel / AArch64 EL1 / Raspberry Pi 4\n");
-        단말.Εγγραφή("No Linux kernel. Java subset + MicroPython; no full OpenJDK/CPython/Swing.\n");
-        단말.Εγγραφή("EL0 ELF64 / MMU / W^X / SVC ABI v1 / 2-second user deadline\n");
-        단말.Εγγραφή("IPv4 TCP/UDP: lwIP over auxiliary UART SLIP; guest FTP. No GENET/Wi-Fi/DNS/TLS yet.\n");
-        단말.Εγγραφή("Guest TinyCC and static-subset jaot. No SD filesystem or full OpenJDK/pthread.\n");
+        τερματικό.Εγγραφή("Own Java AOT kernel / AArch64 EL1 / Raspberry Pi 4\n");
+        τερματικό.Εγγραφή("No Linux kernel. Java subset + MicroPython; no full OpenJDK/CPython/Swing.\n");
+        τερματικό.Εγγραφή("EL0 ELF64 / MMU / W^X / SVC ABI v1 / 2-second user deadline\n");
+        τερματικό.Εγγραφή("IPv4 TCP/UDP: lwIP over auxiliary UART SLIP; guest FTP. No GENET/Wi-Fi/DNS/TLS yet.\n");
+        τερματικό.Εγγραφή("Guest TinyCC and static-subset jaot. No SD filesystem or full OpenJDK/pthread.\n");
     }
     public static void Εκτέλεση_2() {
-        단말.Εγγραφή("WorldOS el · Γεια σας · 😀\n");
+        τερματικό.Εγγραφή("WorldOS el · Γεια σας · 😀\n");
         계산시험();
         δοκιμή_Ταχυδρομικός_κώδικας();
         작업시험();
         화면();
         사용자시험();
         δοκιμή_Δικτύωση();
-        단말.Εγγραφή("NATIVE READY\n");
+        τερματικό.Εγγραφή("NATIVE READY\n");
         명령해석기.εκτελώ_εντολή();
     }
 }

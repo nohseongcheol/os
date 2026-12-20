@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int להעביר_עמדה(int מדד, int 거리, int לשקף_בסיס) {
+    public int להעביר_עמדה(int מדד, int מֶרְחָק, int לשקף_בסיס) {
         서술자 ערך_ערך = 서술자들.get(Integer.valueOf(מדד));
         if (ערך_ערך == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = טפט_ערך + 거리;
+        int 새위치 = טפט_ערך + מֶרְחָק;
         if (새위치 < 0) {
             return -22;
         }

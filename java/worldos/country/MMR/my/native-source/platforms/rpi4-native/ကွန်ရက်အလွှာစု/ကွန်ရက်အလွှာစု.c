@@ -1,4 +1,4 @@
-#include "../명명/စက်ချိတ်အမည်များ.h"
+#include "../အမည်ပေးခြင်း/စက်ချိတ်အမည်များ.h"
 /* lwIP runs in the bare-metal kernel. The second UART transports RFC 1055 SLIP. */
 #include "ကွန်ရက်အလွှာစု.h"
 #include "string.h"
@@ -11,7 +11,7 @@
 #include "lwip/raw.h"
 #include "lwip/inet_chksum.h"
 #include "../အဝေးတန်ဖိုး/အဝေးတန်ဖိုး.h"
-#include "유선망.h"
+#include "ကြိုးသုံးကွန်ရက်.h"
 #include "netif/ethernet.h"
 #include "lwip/dhcp.h"
 #define စက်အမြန်မှတ်ကွက်(ပထမတန်ဖိုး) (*(volatile uint32_t *)(uintptr_t)(ပထမတန်ဖိုး))
@@ -309,3 +309,20 @@ int 응답시험읽기(unsigned အချက်တန်ဖိုး) {
     통신망살피기();
     return အချက်တန်ဖိုး == 0 ? 응답상태 : အချက်တန်ဖိုး == 1 ? (int)응답시간 : အချက်တန်ဖိုး == 2 ? (int)응답차례 : -22;
 }
+
+extern __typeof__(ကွန်ရက်ဆက်သွယ်ပေါက်ကိန်း) net_port __attribute__((alias("ကွန်ရက်ဆက်သွယ်ပေါက်ကိန်း")));
+extern __typeof__(ကွန်ရက်ပိတ်) net_close __attribute__((alias("ကွန်ရက်ပိတ်")));
+extern __typeof__(ကွန်ရက်ပေါက်အဆုံးမှတ်ဖန်တီး) net_socket __attribute__((alias("ကွန်ရက်ပေါက်အဆုံးမှတ်ဖန်တီး")));
+extern __typeof__(တစ်ဖက်ဆက်သွယ်ပေါက်အမှတ်) net_peer_port __attribute__((alias("တစ်ဖက်ဆက်သွယ်ပေါက်အမှတ်")));
+extern __typeof__(ဒေတာစာပို့) net_sendto __attribute__((alias("ဒေတာစာပို့")));
+extern __typeof__(ဒေတာစာလက်ခံရယူ) net_recvfrom __attribute__((alias("ဒေတာစာလက်ခံရယူ")));
+extern __typeof__(망연결받기) net_accept __attribute__((alias("망연결받기")));
+extern __typeof__(망연결하기) net_connect __attribute__((alias("망연결하기")));
+extern __typeof__(망주소묶기) net_bind __attribute__((alias("망주소묶기")));
+extern __typeof__(상대통신주소) net_peer_address __attribute__((alias("상대통신주소")));
+extern __typeof__(연결기다리기) net_listen __attribute__((alias("연결기다리기")));
+extern __typeof__(통신망살피기) network_poll __attribute__((alias("통신망살피기")));
+extern __typeof__(통신망준비) network_init __attribute__((alias("통신망준비")));
+extern __typeof__(통신쓰기) net_write __attribute__((alias("통신쓰기")));
+extern __typeof__(통신읽기) net_read __attribute__((alias("통신읽기")));
+extern __typeof__(통신주소재사용) net_reuse __attribute__((alias("통신주소재사용")));

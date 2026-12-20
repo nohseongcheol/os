@@ -64,7 +64,7 @@ class 수신흐름:
         return bytes(dàta)
 
 
-def luchdadh_a_nuas(요청, 접속번호):
+def luchdadh_a_nuas(요청, Àireamh_a_phuirt):
     if len(요청) > 96 or any(caractar_VALUE not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-=" for caractar_VALUE in 요청):
         raise ValueError("사용법: pip install Ainm 또는 Ainm==버전")
     종단 = siostam_obrachaidh.tcp_open()
@@ -72,7 +72,7 @@ def luchdadh_a_nuas(요청, 접속번호):
         ruith = siostam_obrachaidh.ticks_ms()
         while True:
             try:
-                siostam_obrachaidh.tcp_connect(종단, "10.0.2.2", 접속번호)
+                siostam_obrachaidh.tcp_connect(종단, "10.0.2.2", Àireamh_a_phuirt)
                 break
             except OSError as Mearachd:
                 if Mearachd.args[0] not in (11, 115) or siostam_obrachaidh.ticks_ms() - ruith > 5000:
@@ -122,9 +122,9 @@ def luchdadh_a_nuas(요청, 접속번호):
         siostam_obrachaidh.udp_close(종단)
 
 
-def stàlaich_VALUE(요청, 접속번호):
+def stàlaich_VALUE(요청, Àireamh_a_phuirt):
     print("trusgan luchdadh_a_nuas:", 요청)
-    명세, 파일들 = luchdadh_a_nuas(요청, 접속번호)
+    명세, 파일들 = luchdadh_a_nuas(요청, Àireamh_a_phuirt)
     cur_a_steach_Liosta = 목록읽기()
     Ainm = 명세["name"]
     if Ainm in cur_a_steach_Liosta:
@@ -150,11 +150,11 @@ def stàlaich_VALUE(요청, 접속번호):
             부분들 = Slighe.split("/")
             for 수 in range(2, len(부분들)):
                 eòlaire_VALUE = "/".join(부분들[:수])
-                종류 = siostam_obrachaidh.path_kind(eòlaire_VALUE)
-                if 종류 == 0:
+                clò = siostam_obrachaidh.path_kind(eòlaire_VALUE)
+                if clò == 0:
                     siostam_obrachaidh.mkdir(eòlaire_VALUE)
                     만든폴더.append(eòlaire_VALUE)
-                elif 종류 != 2:
+                elif clò != 2:
                     raise ValueError("eòlaire_VALUE 경로에 파일이 있습니다: " + eòlaire_VALUE)
             만든파일.append(Slighe)
             sgrìobh_LOG(Slighe, dàta)
@@ -187,19 +187,19 @@ def thoir_air_falbh_cur_a_steach(Ainm):
     print("thoir_air_falbh_cur_a_steach 완료:", Ainm)
 
 
-def ruith(인수):
-    접속번호 = 8027
-    if len(인수) >= 2 and 인수[-2] == "--port":
-        접속번호 = int(인수[-1])
-        인수 = 인수[:-2]
-    if 인수 == ["list"]:
+def ruith(Argamaidean):
+    Àireamh_a_phuirt = 8027
+    if len(Argamaidean) >= 2 and Argamaidean[-2] == "--port":
+        Àireamh_a_phuirt = int(Argamaidean[-1])
+        Argamaidean = Argamaidean[:-2]
+    if Argamaidean == ["list"]:
         for Ainm, msinfo32_exe in 목록읽기().items():
             print(Ainm, msinfo32_exe["version"])
-    elif len(인수) == 2 and 인수[0] == "install":
-        stàlaich_VALUE(인수[1], 접속번호)
-    elif len(인수) == 2 and 인수[0] == "uninstall":
-        thoir_air_falbh_cur_a_steach(인수[1])
-    elif not 인수 or 인수 in (["--help"], ["--version"]):
+    elif len(Argamaidean) == 2 and Argamaidean[0] == "install":
+        stàlaich_VALUE(Argamaidean[1], Àireamh_a_phuirt)
+    elif len(Argamaidean) == 2 and Argamaidean[0] == "uninstall":
+        thoir_air_falbh_cur_a_steach(Argamaidean[1])
+    elif not Argamaidean or Argamaidean in (["--help"], ["--version"]):
         print("jkoros pip 1 / MicroPython tùs_craobh 설치기 (PyPA pip 전체가 아님)")
         print("pip install Ainm[==버전] [--port 8027] | pip list | pip uninstall Ainm")
         print("òstair: innealan/gnìomhaich_àithne.py --network --pip; /lib는 재부팅 때 사라지는 RAM입니다.")

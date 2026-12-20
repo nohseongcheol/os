@@ -9,7 +9,7 @@ from 사용자통신시험 import مجازی_مشین
 위치 = Path(__file__).resolve().parents[1]
 
 def نفاذ_کرو_حکم():
-    결과 = {}
+    نَتِیجَہ = {}
     سرور_قدر = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     سرور_قدر.bind(('127.0.0.1', 0))
     سرور_قدر.settimeout(0.1)
@@ -27,8 +27,8 @@ def نفاذ_کرو_حکم():
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            مشین = مجازی_مشین(위치 / ('build/kernel.' + 종류), 종류)
+        for قسم in ('elf', 'iso'):
+            مشین = مجازی_مشین(위치 / ('build/kernel.' + قسم), قسم)
             try:
                 for تکرار_قدر in range(2):
                     مشین.حکم('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
@@ -42,15 +42,15 @@ def نفاذ_کرو_حکم():
                 مشین.حکم('javac Hello.java', ['Exit: 0'])
                 مشین.حکم('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 مشین.حکم('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                결과[종류] = مشین.لاگ_صف.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX فائل/공유 위치/삭제 수명/پتا حفاظت_کرو_قدر/UDP/표준 입력/기존 Java', flush=True)
+                نَتِیجَہ[قسم] = مشین.لاگ_صف.decode('utf-8', 'replace')
+                print('PASS:', قسم, 'POSIX فائل/공유 위치/삭제 수명/پتا حفاظت_کرو_قدر/UDP/표준 입력/기존 Java', flush=True)
             finally:
                 مشین.بند_کرو()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료
     finally:
         끝냄.set(); 일꾼.join(timeout=2); سرور_قدر.close()
-    결과['host_datagrams'] = [کوائف.decode() for کوائف in 받은자료]
-    (위치 / 'build/규약시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+    نَتِیجَہ['host_datagrams'] = [کوائف.decode() for کوائف in 받은자료]
+    (위치 / 'build/규약시험.json').write_text(json.dumps(نَتِیجَہ, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':
     نفاذ_کرو_حکم()

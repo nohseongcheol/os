@@ -20,8 +20,8 @@ public final class saama_port {
         catch (RuntimeException VIGA) { throw CONVERT_erand.Täida_käsk(VIGA); }
     }
     public int pordinumber() { return 표준창구.getLocalPort(); }
-    public void TIMEOUT(int 밀리초) throws I_O_erand {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void TIMEOUT(int millisekund) throws I_O_erand {
+        try { 표준창구.setSoTimeout(millisekund);
         } catch (java.io.IOException VIGA) { throw CONVERT_erand.I_O(VIGA); }
         catch (RuntimeException VIGA) { throw CONVERT_erand.Täida_käsk(VIGA); }
     }

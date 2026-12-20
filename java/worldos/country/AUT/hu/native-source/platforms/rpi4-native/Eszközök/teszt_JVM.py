@@ -13,7 +13,7 @@ def Futtatás():
     kimenet = teendő_gyök / 'build/verification/jvm'
     tanóra_útvonal = kimenet / 'classes'; tanóra_útvonal.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = teendő_gyök / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((teendő_gyök / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((teendő_gyök / 'Tesztek/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(tanóra_útvonal)] + [str(sztring_adat) for sztring_adat in 원문목록])
     teszt_Lista = [('객체시험', ['Háttér_ÉRTÉK', 'ág_ÉRTÉK', '계산가능']), ('예외시험', []), ('sokaság_teszt', []),
              ('가닥시험', ['számláló_ÉRTÉK', 'teendő_Action', 'szál_ÉRTÉK']), ('한글시험', []), ('teszt_hálózat', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('ellenőriz.teszt_köteg', []), ('bejegyzés_kompatibilitás_teszt', [])]
@@ -27,7 +27,7 @@ def Futtatás():
             명령인수 = ['python3', str(teendő_gyök / 'Eszközök/végrehajt_Fájl.py'), str(tanóra_útvonal / (Név.replace('.', '/') + '.class'))]
             if '.' in Név: 명령인수 += ['--class-name', Név]
             for tartalmaz in 포함인수: 명령인수 += ['--include', str(tanóra_útvonal / (tartalmaz + '.class'))]
-            if Név == '한글소스': 명령인수[2] = str(teendő_gyök / '시험/자바/한글소스.java')
+            if Név == '한글소스': 명령인수[2] = str(teendő_gyök / 'Tesztek/Java/한글소스.java')
             Kész_összeg = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             tényleges_KR = Kész_összeg.stdout.decode('utf-8').replace('\r\n', '\n')
             (kimenet / (Név + '.log')).write_text(tényleges_KR, encoding='utf-8')

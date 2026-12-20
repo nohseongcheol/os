@@ -54,8 +54,8 @@ def เรียกใช้งาน():
         with บริดจ์_ชนิด(หมายเลขพอร์ต,จับ=True,ผู้เยี่ยมชม_อีเมล=ipTestText('10.0.2.20'),โฮสต์_อีเมล='127.0.0.2') as บริดจ์_ค่า:
             กระบวนการ_ค่า=subprocess.Popen(คําสั่ง()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(ควบคุม_พาธ)]+บริดจ์_ค่า.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             เลือก_รายการ=selectors.DefaultSelector();เลือก_รายการ.register(กระบวนการ_ค่า.stdout,selectors.EVENT_READ)
-            def รับ(แสดง_ค่า,เรียกใช้งาน=0,제한=45):
-                끝=time.monotonic()+제한
+            def รับ(แสดง_ค่า,เรียกใช้งาน=0,ขีดจํากัด=45):
+                끝=time.monotonic()+ขีดจํากัด
                 while แสดง_ค่า not in บันทึก_สถิติ[เรียกใช้งาน:]:
                     if time.monotonic()>끝 or กระบวนการ_ค่า.poll() is not None:raise AssertionError('Missing '+repr(แสดง_ค่า)+'\n'+บันทึก_สถิติ[เรียกใช้งาน:].decode('utf-8','replace'))
                     for คีย์_ค่า,_ in เลือก_รายการ.select(.1):

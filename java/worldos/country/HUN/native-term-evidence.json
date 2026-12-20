@@ -6,7 +6,16 @@
     "WorldOS native/terms.py (current implementation roles)"
   ],
   "review": "Native-speaker review pending; proposals are not official standard terminology.",
-  "lexical_evidence": [],
+  "lexical_evidence": [
+    {
+      "lexeme": "parancs",
+      "role": "run an external command",
+      "reference": "https://uesz.nytud.hu/index.html?uuid=c6c245c1-7c44-1014-a8d2-ae24c20aeb7e",
+      "verified": "dictionary etymology",
+      "historical_etymology": "ÚESz identifies the noun as a back-formation from parancsol, a verb borrowed from Slavic.",
+      "compound_status": "modern function-based project proposal"
+    }
+  ],
   "thread_example": {
     "name": "작업가닥",
     "meaning": "An independently scheduled execution sequence; current kernel schedules cooperatively.",
@@ -51,5 +60,876 @@
     "etymology_review": "pending",
     "whole_roles": 2096,
     "pending_roles": 1522
+  },
+  "residual_names": {
+    "global_roles": {
+      "가상상자": "VirtualBoxKezelő",
+      "가상상자실행": "IndításVirtualBoxszal",
+      "가짜상자": "VirtualBoxTesztpéldány",
+      "등록목록": "regisztráltGépekListájánakBeolvasása",
+      "리눅스시작": "LinuxFolyamatBelépésiPont",
+      "문서": "Dokumentáció",
+      "시험": "Tesztek",
+      "읽은값": "olvasottÉrték",
+      "가운데": "középpont",
+      "개발": "fejlesztés",
+      "거리": "táv",
+      "구현": "végrehajtás",
+      "까닭": "ok",
+      "너비": "szélesség",
+      "넷째": "negyedik",
+      "높이": "magasság",
+      "다섯째": "ötödik",
+      "단말": "terminál",
+      "덧셈": "összeadás",
+      "둘": "kettő",
+      "둘째": "második",
+      "명령어": "utasítás",
+      "명령해석기": "keretprogram",
+      "밀리초": "ezredmásodperc",
+      "색": "szín",
+      "설명": "Leírás",
+      "성공": "eredmény",
+      "셋째": "harmadik",
+      "속도": "sebesség",
+      "예제": "példa",
+      "왼쪽": "bal",
+      "접두": "Előtag",
+      "첫째": "első",
+      "초": "másodperc",
+      "최대": "maximum",
+      "하나": "egy",
+      "한쌍": "pár",
+      "화면": "képernyő",
+      "간격": "Távolság",
+      "계산": "kalkuláció",
+      "나누기": "osztás",
+      "더하기": "plusz",
+      "방향": "Irány",
+      "빼기": "mínusz",
+      "연결됨": "Kapcsolódva",
+      "웹": "Web",
+      "주소범위": "Címtartomány",
+      "플래그": "Jelzők",
+      "후보": "jelölt",
+      "깊이": "Mélység",
+      "나중에": "Később",
+      "새라이브러리": "Új_programkönyvtár",
+      "새이름": "Új_név",
+      "수정": "Módosítás",
+      "아래": "Alulra",
+      "위": "Felülre",
+      "음수": "Negatív",
+      "이후": "Utána",
+      "자바": "Java",
+      "제한": "Korlát",
+      "최소": "Minimum",
+      "특수": "Különleges",
+      "test_낱말": "test_ige",
+      "계속": "Folytatás",
+      "뒤로": "Vissza"
+    },
+    "launcher_local_roles": {
+      "기대해시": "vártKivonat",
+      "부분": "útvonalElem",
+      "빈칸": "üresKarakterekÁtugrása",
+      "소유파일들": "kiadásFájljai",
+      "작업경로": "munkakönyvtár",
+      "추가인수": "továbbiArgumentumok",
+      "호출": "eszközFuttatása"
+    },
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "középpont",
+      "wikt/middle"
+    ],
+    "간격": [
+      "Távolság",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "개발": [
+      "fejlesztés",
+      "wikt/development"
+    ],
+    "거리": [
+      "táv",
+      "wikt/distance"
+    ],
+    "계산": [
+      "kalkuláció",
+      "wikt-native/Hungarian",
+      {
+        "entry_language": "Hungarian",
+        "form": "calculation",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "계속": [
+      "Folytatás",
+      "commonvoice/hu/pages/contribute/common.ftl#continue"
+    ],
+    "구현": [
+      "végrehajtás",
+      "wikt/implementation"
+    ],
+    "글쇠판": [
+      "billentyűzet",
+      "cldr/keyboard"
+    ],
+    "기계": [
+      "gép",
+      "wikt/machine"
+    ],
+    "기호": [
+      "szimbólum",
+      "wikt/symbol"
+    ],
+    "깊이": [
+      "Mélység",
+      "ui/libreoffice/dbef70447901f730"
+    ],
+    "까닭": [
+      "ok",
+      "wikt/cause",
+      {
+        "entry_language": "Hungarian",
+        "form": "-",
+        "language": "trk",
+        "relation": "derived"
+      }
+    ],
+    "나누기": [
+      "osztás",
+      "cldr/annotation-➗"
+    ],
+    "나중에": [
+      "Később",
+      "ui/libreoffice/fd798b6e034b7a70"
+    ],
+    "너비": [
+      "szélesség",
+      "wd/P2049"
+    ],
+    "넷째": [
+      "negyedik",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "magasság",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "ötödik",
+      "wikt/fifth"
+    ],
+    "단말": [
+      "terminál",
+      "wikt/terminal",
+      {
+        "entry_language_code": "hu",
+        "form": "terminal",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "닫기": [
+      "Bezárás",
+      "ui/gtk/5aed754f0aa692e2"
+    ],
+    "더하기": [
+      "plusz",
+      "cldr/annotation-➕"
+    ],
+    "덧셈": [
+      "összeadás",
+      "wikt/addition"
+    ],
+    "도구": [
+      "Eszközök",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "kettő",
+      "wikt/two",
+      {
+        "entry_language_code": "hu",
+        "form": "*-k",
+        "language": "urj-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "második",
+      "wikt/second"
+    ],
+    "뒤로": [
+      "Vissza",
+      "commonvoice/hu/pages/demo.ftl#card-button-back"
+    ],
+    "마침": [
+      "Befejezés",
+      "ui/libreoffice/7fd4c35f8df13346"
+    ],
+    "명령어": [
+      "utasítás",
+      "wikt/instruction"
+    ],
+    "명령해석기": [
+      "keretprogram",
+      "wikt/shell"
+    ],
+    "밀리초": [
+      "ezredmásodperc",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "Irány",
+      "ui/gtk/60041dd87409b06f"
+    ],
+    "빼기": [
+      "mínusz",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "téglalap",
+      "wikt/rectangle"
+    ],
+    "새라이브러리": [
+      "Új programkönyvtár",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "Új név",
+      "ui/libreoffice/4db13c920910af6d"
+    ],
+    "색": [
+      "szín",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Leírás",
+      "mw/listfiles_description"
+    ],
+    "설정": [
+      "Beállítások",
+      "ui/gtk/2762d4edf524f1a9"
+    ],
+    "성공": [
+      "eredmény",
+      "wikt/success"
+    ],
+    "셋째": [
+      "harmadik",
+      "wikt/third"
+    ],
+    "속도": [
+      "sebesség",
+      "wikt/speed"
+    ],
+    "수정": [
+      "Módosítás",
+      "ui/libreoffice/c9c4ca6370b242f4"
+    ],
+    "아래": [
+      "Alulra",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "언어": [
+      "Nyelv",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "hu",
+        "form": "*ńälmä",
+        "language": "fiu-pro",
+        "relation": "inherited"
+      }
+    ],
+    "연결": [
+      "Kapcsolódás",
+      "ui/gtk/4785f10a2c018e65"
+    ],
+    "연결됨": [
+      "Kapcsolódva",
+      "ui/gtk/f357a636d8d50424"
+    ],
+    "열기": [
+      "Megnyitás",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "예제": [
+      "példa",
+      "wikt/example",
+      {
+        "entry_language_code": "hu",
+        "form": "bilde",
+        "language": "gmh",
+        "relation": "derived"
+      }
+    ],
+    "왼쪽": [
+      "bal",
+      "wikt/left"
+    ],
+    "웹": [
+      "Web",
+      "ui/gnome-builder/fc37207c12ba0519"
+    ],
+    "위": [
+      "Felülre",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "음수": [
+      "Negatív",
+      "ui/libreoffice/c2742fbd8c63866e"
+    ],
+    "이후": [
+      "Utána",
+      "ui/libreoffice/b47c51753ad55bac"
+    ],
+    "인수": [
+      "Argumentumok",
+      "ui/glib/ba23e6e8b44596bf"
+    ],
+    "자료": [
+      "adat",
+      "wikt/data"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "Előtag",
+      "mw/interwiki-prefix-label"
+    ],
+    "정수": [
+      "egész szám",
+      "wd/Q12503"
+    ],
+    "제한": [
+      "Korlát",
+      "ui/libreoffice/407d857343cd6c8e"
+    ],
+    "주소범위": [
+      "Címtartomány",
+      "ui/gnome-builder/4b263fde009f481f"
+    ],
+    "중지": [
+      "Leállítás",
+      "ui/gtk/6ffda5fd75fe43e2"
+    ],
+    "첫째": [
+      "első",
+      "wikt/first"
+    ],
+    "초": [
+      "másodperc",
+      "cldr/duration-second"
+    ],
+    "최대": [
+      "maximum",
+      "wikt/maximum"
+    ],
+    "최소": [
+      "Minimum",
+      "ui/libreoffice/5ff2eba703adde53"
+    ],
+    "터미널": [
+      "Terminál",
+      "ui/gnome-builder/e996a4f0adf18a4c",
+      {
+        "entry_language_code": "hu",
+        "form": "terminal",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "통신": [
+      "kommunikáció",
+      "wikt-native/Hungarian",
+      {
+        "entry_language": "Hungarian",
+        "form": "communication",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "특수": [
+      "Különleges",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "플래그": [
+      "Jelzők",
+      "ui/gtk/c2bab480a2dd1121"
+    ],
+    "하나": [
+      "egy",
+      "wikt/one"
+    ],
+    "한쌍": [
+      "pár",
+      "wikt/pair",
+      {
+        "entry_language_code": "hu",
+        "form": "Paar",
+        "language": "de",
+        "relation": "derived"
+      }
+    ],
+    "화면": [
+      "képernyő",
+      "wikt/screen"
+    ],
+    "화소": [
+      "képpont",
+      "cldr/graphics-pixel"
+    ],
+    "활성": [
+      "Aktív",
+      "ui/gtk/bf46653e269a7507",
+      {
+        "entry_language_code": "hu",
+        "form": "aktiv",
+        "language": "de",
+        "relation": "derived"
+      }
+    ],
+    "후보": [
+      "jelölt",
+      "wikt-native/Hungarian"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "wikt-native/Hungarian/kalkuláció": {
+      "url": "https://en.wiktionary.org/wiki/kalkul%C3%A1ci%C3%B3#Hungarian",
+      "language": "hu"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "commonvoice/hu/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/hu/pages/contribute/common.ftl"
+    },
+    "wikt/implementation": {
+      "url": "https://en.wiktionary.org/wiki/implementation#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "wikt/symbol": {
+      "url": "https://en.wiktionary.org/wiki/symbol#English"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/dbef70447901f730": {
+      "component": "svx",
+      "context": "docking3deffects|depthft",
+      "korean": "깊이(_D)",
+      "msgid": "_Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "ui/libreoffice/fd798b6e034b7a70": {
+      "component": "dbaccess",
+      "context": "migrationwarndialog|later",
+      "korean": "나중에(_L)",
+      "msgid": "_Later",
+      "roles": [
+        "나중에"
+      ]
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt/terminal": {
+      "url": "https://en.wiktionary.org/wiki/terminal#English"
+    },
+    "ui/gtk/5aed754f0aa692e2": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기",
+      "msgid": "Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "wikt/addition": {
+      "url": "https://en.wiktionary.org/wiki/addition#English"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/hu/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/hu/pages/demo.ftl"
+    },
+    "ui/libreoffice/7fd4c35f8df13346": {
+      "component": "svx",
+      "context": "RID_SVXSTR_RECOVERYONLY_FINISH",
+      "korean": "마침(~F)",
+      "msgid": "~Finish",
+      "roles": [
+        "마침"
+      ]
+    },
+    "wikt/instruction": {
+      "url": "https://en.wiktionary.org/wiki/instruction#English"
+    },
+    "wikt/shell": {
+      "url": "https://en.wiktionary.org/wiki/shell#English"
+    },
+    "ui/gtk/60041dd87409b06f": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/4db13c920910af6d": {
+      "component": "sc",
+      "context": "movecopysheet|newNameLabel",
+      "korean": "새 이름(_N)",
+      "msgid": "New _name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/gtk/2762d4edf524f1a9": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "설정",
+      "msgid": "Settings",
+      "roles": [
+        "설정"
+      ]
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt/speed": {
+      "url": "https://en.wiktionary.org/wiki/speed#English"
+    },
+    "ui/libreoffice/c9c4ca6370b242f4": {
+      "component": "svx",
+      "context": "chinesedictionary|modify",
+      "korean": "수정(_M)",
+      "msgid": "_Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/gtk/4785f10a2c018e65": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_N)",
+      "msgid": "Co_nnect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/gtk/f357a636d8d50424": {
+      "component": "po",
+      "context": "",
+      "korean": "연결됨",
+      "msgid": "Connected",
+      "roles": [
+        "연결됨"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt/example": {
+      "url": "https://en.wiktionary.org/wiki/example#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "ui/gnome-builder": {
+      "sha256": "4687b93c47cd1e33665a2dc503790b6213ee827872fc004d978d14bcbfa9b495",
+      "url": "https://download.gnome.org/sources/gnome-builder/47/gnome-builder-47.2.tar.xz"
+    },
+    "ui/gnome-builder/fc37207c12ba0519": {
+      "component": "po",
+      "context": "",
+      "korean": "웹",
+      "msgid": "Web",
+      "roles": [
+        "웹"
+      ]
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/libreoffice/c2742fbd8c63866e": {
+      "component": "sfx2",
+      "context": "editdurationdialog|negative",
+      "korean": "음수(_N)",
+      "msgid": "_Negative",
+      "roles": [
+        "음수"
+      ]
+    },
+    "ui/libreoffice/b47c51753ad55bac": {
+      "component": "cui",
+      "context": "numberingoptionspage|suffixft",
+      "korean": "이후:",
+      "msgid": "After:",
+      "roles": [
+        "이후"
+      ]
+    },
+    "ui/glib": {
+      "sha256": "05c2031f9bdf6b5aba7a06ca84f0b4aced28b19bf1b50c6ab25cc675277cbc3f",
+      "url": "https://download.gnome.org/sources/glib/2.82/glib-2.82.5.tar.xz"
+    },
+    "ui/glib/ba23e6e8b44596bf": {
+      "component": "po",
+      "context": "",
+      "korean": "인수:\n",
+      "msgid": "Arguments:\n",
+      "roles": [
+        "인수"
+      ]
+    },
+    "wikt/data": {
+      "url": "https://en.wiktionary.org/wiki/data#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "ui/libreoffice/407d857343cd6c8e": {
+      "component": "dbaccess",
+      "context": "querypropertiesdialog|limit-label",
+      "korean": "제한:",
+      "msgid": "Limit:",
+      "roles": [
+        "제한"
+      ]
+    },
+    "ui/gnome-builder/4b263fde009f481f": {
+      "component": "po",
+      "context": "",
+      "korean": "주소 범위",
+      "msgid": "Address Range",
+      "roles": [
+        "주소범위"
+      ]
+    },
+    "ui/gtk/6ffda5fd75fe43e2": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wikt/maximum": {
+      "url": "https://en.wiktionary.org/wiki/maximum#English"
+    },
+    "ui/libreoffice/5ff2eba703adde53": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최소",
+      "msgid": "Minimum",
+      "roles": [
+        "최소"
+      ]
+    },
+    "ui/gnome-builder/e996a4f0adf18a4c": {
+      "component": "po",
+      "context": "",
+      "korean": "터미널",
+      "msgid": "Terminal",
+      "roles": [
+        "터미널"
+      ]
+    },
+    "wikt-native/Hungarian/kommunikáció": {
+      "url": "https://en.wiktionary.org/wiki/kommunik%C3%A1ci%C3%B3#Hungarian",
+      "language": "hu"
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "ui/gtk/c2bab480a2dd1121": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "wikt/screen": {
+      "url": "https://en.wiktionary.org/wiki/screen#English"
+    },
+    "ui/gtk/bf46653e269a7507": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "활성",
+      "msgid": "Active",
+      "roles": [
+        "활성"
+      ]
+    },
+    "wikt-native/Hungarian/jelölt": {
+      "url": "https://en.wiktionary.org/wiki/jel%C3%B6lt#Hungarian",
+      "language": "hu"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ige",
+      "subject_role": "단어",
+      "attestation": [
+        "ige",
+        "wikt-native/Hungarian"
+      ],
+      "sources": {
+        "wikt-native/Hungarian/ige": {
+          "url": "https://en.wiktionary.org/wiki/ige#Hungarian",
+          "language": "hu"
+        }
+      }
+    }
   }
 }

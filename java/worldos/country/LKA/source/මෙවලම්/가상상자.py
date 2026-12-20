@@ -68,7 +68,7 @@ class යෙදු_යෙදුම්_ලාච්චුව:
         self.නම, self.ක්_රමය_ප්_රකාරය, self.විධානය = නම, ක්_රමය_ප්_රකාරය, විධානය
         self.보관 = self.뿌리 / '.vbox'
         if not re.fullmatch(r'[\w .()-]{1,80}', නම) or නම in ('.', '..'):
-            raise 실행오류('VM 이름은 문자·සංඛ්_යාංකය_අගය·공백·밑줄·괄호·마침표·하이픈만 사용할 수 있습니다.')
+            raise 실행오류('VM 이름은 문자·සංඛ්_යාංකය_අගය·공백·밑줄·괄호·마침표·하이픈만 사용할 අංක 있습니다.')
         if ක්_රමය_ප්_රකාරය not in ('gui', 'headless'): raise 실행오류('VBOX_TYPE은 gui 또는 headless여야 합니다.')
 
     def මාර්_ගය(self, සමානයා_අගය):
@@ -220,7 +220,7 @@ def ක්_රියාත්මක_කරන්න_2():
         return
     if shutil.which('VBoxManage') is None: raise 실행오류('VBoxManage가 없습니다. VirtualBox 설치를 확인하세요.')
     if sys.platform.startswith('linux') and not Path('/dev/vboxdrv').exists():
-        raise 실행오류('/dev/vboxdrv에 접근할 수 없습니다. ධාරකය 드라이버 또는 샌드박스 권한을 확인하세요. 자동 재설치/අවසරය_අගය 변경은 하지 않습니다.')
+        raise 실행오류('/dev/vboxdrv에 접근할 අංක 없습니다. ධාරකය 드라이버 또는 샌드박스 권한을 확인하세요. 자동 재설치/අවසරය_අගය 변경은 하지 않습니다.')
     os.umask(0o077)
     ක්_රියාත්මක_කරන්න_විධානය.මාර්_ගය('lock').parent.mkdir(parents=True, exist_ok=True)
     with ක්_රියාත්මක_කරන්න_විධානය.මාර්_ගය('lock').open('a') as 잠금:

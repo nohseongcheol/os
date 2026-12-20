@@ -150,11 +150,11 @@ def quraşdır_VALUE(HTTP_sorğusu, 접속번호):
             부분들 = Cığır.split("/")
             for 수 in range(2, len(부분들)):
                 kataloq_VALUE = "/".join(부분들[:수])
-                종류 = əməliyyat_sistemi.path_kind(kataloq_VALUE)
-                if 종류 == 0:
+                tip = əməliyyat_sistemi.path_kind(kataloq_VALUE)
+                if tip == 0:
                     əməliyyat_sistemi.mkdir(kataloq_VALUE)
                     만든폴더.append(kataloq_VALUE)
-                elif 종류 != 2:
+                elif tip != 2:
                     raise ValueError("kataloq_VALUE 경로에 파일이 있습니다: " + kataloq_VALUE)
             만든파일.append(Cığır)
             yazmaq_LOG(Cığır, verilənlər)

@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define उगडचें_फायल open
-#define निर्माण_करचें_फायल creat
-#define 파일자료읽기 read
-#define बरोवचें_फायल_डेटा write
-#define शेवट_फायल close
-#define सोद_फायल lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define काडचें_फायल_प्रवेश_नांव unlink
-#define संच_फायल_लांबाय ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int उगडचें_फायल(const char *फायल_प्रवेश_नांव, int उगडचें_मांडावळी, ...);
+int निर्माण_करचें_फायल(const char *फायल_प्रवेश_नांव, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *डेटा, size_t बायट_COUNT);
+ssize_t बरोवचें_फायल_डेटा(int 파일서술자, const void *डेटा, size_t बायट_COUNT);
+int शेवट_फायल(int 파일서술자);
+off_t सोद_फायल(int 파일서술자, off_t ऑफसॅट_मोल, int प्रॉजॅक्ट_रूट);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int काडचें_फायल_प्रवेश_नांव(const char *फायल_प्रवेश_नांव);
+int संच_फायल_लांबाय(int 파일서술자, off_t बायट_COUNT);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *स्थिती_मोल_e10195a1);
+int 파일서술자제어(int 파일서술자, int आदेश, ...);
+#ifdef __cplusplus
+}
+#endif
 #define फकत_वाचचें_मोल O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define वाचन_बरप O_RDWR

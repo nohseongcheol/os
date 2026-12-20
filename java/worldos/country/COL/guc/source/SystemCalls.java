@@ -11,42 +11,42 @@ import java.util.*;
 /** Local-language Java entry points into the real JDK/Linux implementation. */
 public final class SystemCalls {
     private SystemCalls() { }
-    public static RandomAccessFile open(String path, String mode) throws IOException {
-        return new RandomAccessFile(path, mode);
+    public static RandomAccessFile open(String wopu_a_ttaaleemüin, String mode) throws IOException {
+        return new RandomAccessFile(wopu_a_ttaaleemüin, mode);
     }
-    public static int read(RandomAccessFile file, byte[] data) throws IOException {
-        return file.read(data);
+    public static int read(RandomAccessFile anaajaalaa, byte[] atijaaya) throws IOException {
+        return anaajaalaa.read(atijaaya);
     }
-    public static void write(RandomAccessFile file, byte[] data) throws IOException {
-        file.write(data);
+    public static void ashajaa(RandomAccessFile anaajaalaa, byte[] atijaaya) throws IOException {
+        anaajaalaa.write(atijaaya);
     }
-    public static void seek(RandomAccessFile file, long position) throws IOException {
-        file.seek(position);
+    public static void seek(RandomAccessFile anaajaalaa, long position) throws IOException {
+        anaajaalaa.seek(position);
     }
-    public static void sync(RandomAccessFile file) throws IOException {
-        file.getFD().sync();
+    public static void sync(RandomAccessFile anaajaalaa) throws IOException {
+        anaajaalaa.getFD().sync();
     }
-    public static void close(RandomAccessFile file) throws IOException {
-        file.close();
+    public static void asürülaa(RandomAccessFile anaajaalaa) throws IOException {
+        anaajaalaa.close();
     }
-    public static void remove(String path) throws IOException {
-        Files.delete(Paths.get(path));
+    public static void remove(String wopu_a_ttaaleemüin) throws IOException {
+        Files.delete(Paths.get(wopu_a_ttaaleemüin));
     }
-    public static long size(String path) throws IOException {
-        return Files.size(Paths.get(path));
+    public static long size(String wopu_a_ttaaleemüin) throws IOException {
+        return Files.size(Paths.get(wopu_a_ttaaleemüin));
     }
-    public static Socket connect(String address, int port) throws IOException {
+    public static Socket a_ataa(String address, int port) throws IOException {
         return new Socket(address, port);
     }
     public static DatagramSocket datagram(int port) throws SocketException {
         return new DatagramSocket(port);
     }
-    public static Thread thread(Runnable action) {
-        Thread thread = new Thread(action);
+    public static Thread thread(Runnable aa_inra_awai) {
+        Thread thread = new Thread(aa_inra_awai);
         thread.start();
         return thread;
     }
-    public static Process execute(List<String> command) throws IOException {
-        return new ProcessBuilder(command).start();
+    public static Process execute(List<String> aluwataaya) throws IOException {
+        return new ProcessBuilder(aluwataaya).start();
     }
 }

@@ -20,7 +20,7 @@ def ṣiṣẹ́_àṣẹ():
     바꿀선언 = {Ọ̀TỌ̀_iye:orúkọ_atọ́ka[ìgbéwọlé_iye['Orúkọ']] for Ọ̀TỌ̀_iye,ìgbéwọlé_iye in 선언표.items()
                 if ìgbéwọlé_iye['Orúkọ'] in orúkọ_atọ́ka and ìgbéwọlé_iye['Orúkọ'] not in SD}
     Ìsomọ́_atọ́ka = {ìgbéwọlé_iye['Orúkọ']:orúkọ_atọ́ka[ìgbéwọlé_iye['Orúkọ']] for ìgbéwọlé_iye in 선언표.values()
-              if ìgbéwọlé_iye.get('Darapọ̀')==4 and ìgbéwọlé_iye['종류'] in (8,9)
+              if ìgbéwọlé_iye.get('Darapọ̀')==4 and ìgbéwọlé_iye['ẹka'] in (8,9)
               and ìgbéwọlé_iye['Orúkọ'] in orúkọ_atọ́ka and ìgbéwọlé_iye['Orúkọ'] not in SD}
     # 생성 AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Darapọ̀ 이름만 유지한다.
     머리 = ['/* 한국어 orísun_ètò_afigijúwe 이름과 기존 maṣíìnì Darapọ̀ iṣẹ́_iye. 자동 생성: 명명/시언어이름.json */',
@@ -46,7 +46,7 @@ def ṣiṣẹ́_àṣẹ():
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')
     àtòpọ̀_bọ́tìnnì_ẹ̀bùrú_iye = {ìgbéwọlé_iye['Orúkọ']:orúkọ_atọ́ka[ìgbéwọlé_iye['Orúkọ']] for ìgbéwọlé_iye in 선언표.values()
-              if ìgbéwọlé_iye['종류']==501 and ìgbéwọlé_iye['Orúkọ'] in orúkọ_atọ́ka and ìgbéwọlé_iye['Orúkọ'] not in SD}
+              if ìgbéwọlé_iye['ẹka']==501 and ìgbéwọlé_iye['Orúkọ'] in orúkọ_atọ́ka and ìgbéwọlé_iye['Orúkọ'] not in SD}
     for ọ̀nà in sorted({Path(ìgbéwọlé_iye['Fáìlì']) for ìgbéwọlé_iye in 선언표.values()}):
         ìlà_Àtòkọ = ọ̀nà.read_text().splitlines(True); 이어짐 = False
         for wá_atọ̀ka_àkóónú,ìlà in enumerate(ìlà_Àtòkọ):

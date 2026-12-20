@@ -2,7 +2,7 @@
 #define 자체사용자호출머리
 #include <stdint.h>
 #include <stddef.h>
-// JKOROS ABI v1: x8=호출 indeks, x0..x5=인수, x0=결과/음수 Hata. Linux ABI 아님.
+// JKOROS ABI v1: x8=호출 indeks, x0..x5=인수, x0=netije/음수 Hata. Linux ABI 아님.
 static inline intptr_t 사용자호출(uintptr_t indeks, uintptr_t 가, uintptr_t 나, uintptr_t 다,
                                 uintptr_t 라, uintptr_t 마, uintptr_t 바) {
     register uintptr_t 저장기영 __asm__("x0") = 가;
@@ -22,11 +22,11 @@ static inline intptr_t ulanyjy_ýat_tamamla(uintptr_t 끝) { return 사용자호
 static inline intptr_t 화면너비읽기(void) { return 사용자호출(22, 0, 0, 0, 0, 0, 0); }
 static inline intptr_t 화면높이읽기(void) { return 사용자호출(22, 1, 0, 0, 0, 0, 0); }
 static inline intptr_t 화면키기다리기(void) {
-    intptr_t 결과 = 사용자호출(16, 0, 0, 0, 0, 0, 0);
-    if (결과 < 0) return 결과;
-    do { 결과 = 사용자호출(16, 1, 0, 0, 0, 0, 0); } while (결과 == -11);
+    intptr_t netije = 사용자호출(16, 0, 0, 0, 0, 0, 0);
+    if (netije < 0) return netije;
+    do { netije = 사용자호출(16, 1, 0, 0, 0, 0, 0); } while (netije == -11);
     사용자호출(16, 2, 0, 0, 0, 0, 0);
-    return 결과;
+    return netije;
 }
 static inline intptr_t 사용자인수개수(void) { return 사용자호출(15, UINTPTR_MAX, 0, 0, 0, 0, 0); }
 static inline intptr_t ulanyjy_argument(unsigned indeks, char *Mazmun_baha, size_t Ululyk) {

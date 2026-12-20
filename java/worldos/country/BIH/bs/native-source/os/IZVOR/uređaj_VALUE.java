@@ -21,7 +21,7 @@ public final class uređaj_VALUE {
     public static native void Pripremiti_korisnik_program();
     public static native void korisnik_obrisati_TOC();
     public static native int niz_korisnik_program(int unos_adresa, int operand_snop_adresa);
-    public static native int 밀리초();
+    public static native int milisekunda();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

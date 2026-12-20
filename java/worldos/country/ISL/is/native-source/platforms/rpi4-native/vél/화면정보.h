@@ -11,7 +11,7 @@ void bretti_Undirbúa_teikning(volatile uint32_t *gögn, unsigned 폭, unsigned 
 int 보드그림범위(int *가로, int *Lóðrétt_staða, int *폭, int *lengd_VALUE);
 int bretti_Opna_teikning(int 가로, int Lóðrétt_staða, int 폭, int lengd_VALUE);
 void bretti_Ljúka_teikning(void);
-void 보드사각그림(int 가로, int Lóðrétt_staða, int 폭, int lengd_VALUE, uint32_t 색);
+void 보드사각그림(int 가로, int Lóðrétt_staða, int 폭, int lengd_VALUE, uint32_t litur);
 /* raun_gögn sýna_VALUE 메모리에 기록한 díll númer. bendill 갱신은 제외한다. */
 uint64_t bretti_teikning_COUNT(void);
 uint32_t 보드화면읽기(unsigned 가로, unsigned Lóðrétt_staða);

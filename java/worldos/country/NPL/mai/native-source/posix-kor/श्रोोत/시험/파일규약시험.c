@@ -8,9 +8,9 @@ static void 검사(int 조건, int 줄) {
     검사항목수++;
     if (!조건) {
         puts("POSIX CHECK FAILED");
-        char 숫자[12]; int 길이 = 0;
-        do { 숫자[길이++] = '0' + 줄 % 10; 줄 /= 10; } while (줄);
-        while (길이) putchar(숫자[--길이]);
+        char 숫자[12]; int लंबाई = 0;
+        do { 숫자[लंबाई++] = '0' + 줄 % 10; 줄 /= 10; } while (줄);
+        while (लंबाई) putchar(숫자[--लंबाई]);
         putchar('\n'); _exit(1);
     }
 }
@@ -85,12 +85,12 @@ int main(int 인수개수, char **인수목록) {
     확인(fstat(1, &상태) == 0 && S_ISCHR(상태.st_mode));
     확인(socket(AF_INET, SOCK_STREAM, 0) == -1 && errno == EPROTONOSUPPORT);
     확인(socket(99, SOCK_DGRAM, 0) == -1 && errno == EAFNOSUPPORT);
-    struct in_addr 주소; char 주소글[16];
-    확인(inet_pton(AF_INET, "10.0.2.2", &주소) == 1 && ntohl(주소.s_addr) == 0x0a000202U);
-    확인(inet_ntop(AF_INET, &주소, 주소글, sizeof 주소글) == 주소글 && strcmp(주소글, "10.0.2.2") == 0);
-    확인(inet_pton(AF_INET, "256.0.0.1", &주소) == 0 && ntohl(주소.s_addr) == 0x0a000202U);
-    확인(inet_pton(AF_INET, "01.0.0.1", &주소) == 0);
-    확인(inet_ntop(AF_INET, &주소, 주소글, 3) == NULL && errno == ENOSPC);
+    struct in_addr पता; char 주소글[16];
+    확인(inet_pton(AF_INET, "10.0.2.2", &पता) == 1 && ntohl(पता.s_addr) == 0x0a000202U);
+    확인(inet_ntop(AF_INET, &पता, 주소글, sizeof 주소글) == 주소글 && strcmp(주소글, "10.0.2.2") == 0);
+    확인(inet_pton(AF_INET, "256.0.0.1", &पता) == 0 && ntohl(पता.s_addr) == 0x0a000202U);
+    확인(inet_pton(AF_INET, "01.0.0.1", &पता) == 0);
+    확인(inet_ntop(AF_INET, &पता, 주소글, 3) == NULL && errno == ENOSPC);
     확인(ntohs(htons(12345)) == 12345 && ntohl(htonl(0x89abcdef)) == 0x89abcdef);
     int 보관[8], 개수 = 0; char नाम[] = "slot0";
     for (int 번호 = 0; 번호 < 8; 번호++) {

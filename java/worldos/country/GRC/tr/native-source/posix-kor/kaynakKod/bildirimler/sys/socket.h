@@ -10,7 +10,7 @@ struct sockaddr { sa_family_t sa_family; char sa_data[14]; };
 #define MSG_DONTWAIT 64
 #define SOL_SOCKET 1
 #define SO_RCVTIMEO 20
-int socket(int 주소체계, int ağ_Tip, int 규약번호);
+int socket(int adreslemeDüzeni, int ağ_Tip, int sözleşmeNumarası);
 int bind(int Dosya_tanımlayıcı, const struct sockaddr *ADRES, socklen_t ADRES_süre);
 ssize_t sendto(int Dosya_tanımlayıcı, const void *veri, size_t bayt_BAĞ_DEĞ_SAY, int Ayarlar,
                const struct sockaddr *ADRES, socklen_t ADRES_süre);

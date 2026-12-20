@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 첫 네트워크 slānis_VALUE: 단일 kodols_VALUE 안의 IPv4/UDP 루프백 nodot_VALUE_630ba093.
+/** 첫 datortīkls slānis_VALUE: 단일 kodols_VALUE 안의 IPv4/UDP 루프백 nodot_VALUE_630ba093.
  * ārējs_VALUE IP는 ENETUNREACH. Ethernet/IP 패킷 드라이버를 대신한다고 표시하지 않는다.
  * beigt_zvanu_p 8개, 끝점당 datogramma 4개, 전문당 512바이트. 모든 호출은 비차단이다.
  */
@@ -10,7 +10,7 @@ public final class atgriezeniskā_cilpa_tīkls {
     static int[] priekšējā_VALUE = new int[8];
     static int[] krājums_COUNT = new int[8];
     static int[] RECEIVED_ports = new int[8];
-    static int[] 길이 = new int[32];
+    static int[] garums = new int[32];
     static int[] 보낸창구 = new int[32];
     static int[] dati = new int[32 * 512];
     static int[] pārsūtīt_VALUE = new int[512];
@@ -68,7 +68,7 @@ public final class atgriezeniskā_cilpa_tīkls {
         if (krājums_COUNT[mērķis_VALUE] == 4) return -11;
         int pozīcijas_indekss = mērķis_VALUE * 4 + (priekšējā_VALUE[mērķis_VALUE] + krājums_COUNT[mērķis_VALUE]) % 4;
         for (int byte_VALUE = 0; byte_VALUE < Izmērs; byte_VALUE++) dati[pozīcijas_indekss * 512 + byte_VALUE] = pārsūtīt_VALUE[byte_VALUE];
-        길이[pozīcijas_indekss] = Izmērs; 보낸창구[pozīcijas_indekss] = ports_VALUE[칸]; krājums_COUNT[mērķis_VALUE]++;
+        garums[pozīcijas_indekss] = Izmērs; 보낸창구[pozīcijas_indekss] = ports_VALUE[칸]; krājums_COUNT[mērķis_VALUE]++;
         return Izmērs;
     }
     public static int saņemt(int INDEX, int noslodze_VALUE) {
@@ -77,7 +77,7 @@ public final class atgriezeniskā_cilpa_tīkls {
         if (noslodze_VALUE < 0 || noslodze_VALUE > 512) return -22;
         if (krājums_COUNT[칸] == 0) return -11;
         int pozīcijas_indekss = 칸 * 4 + priekšējā_VALUE[칸];
-        int Izmērs = 길이[pozīcijas_indekss] < noslodze_VALUE ? 길이[pozīcijas_indekss] : noslodze_VALUE;
+        int Izmērs = garums[pozīcijas_indekss] < noslodze_VALUE ? garums[pozīcijas_indekss] : noslodze_VALUE;
         for (int byte_VALUE = 0; byte_VALUE < Izmērs; byte_VALUE++) pārsūtīt_VALUE[byte_VALUE] = dati[pozīcijas_indekss * 512 + byte_VALUE];
         RECEIVED_ports[칸] = 보낸창구[pozīcijas_indekss]; priekšējā_VALUE[칸] = (priekšējā_VALUE[칸] + 1) % 4; krājums_COUNT[칸]--;
         return Izmērs;

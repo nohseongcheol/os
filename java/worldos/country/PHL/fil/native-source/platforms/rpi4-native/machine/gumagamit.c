@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(gumagamit_frame *file_pagpasok) {
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(gumagamit_frame *file_pagpasok) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(file_pagpasok) : 자체체계호출(file_pagpasok);
 }
 static void 커널돌아가기(gumagamit_frame *file_pagpasok, int sukat) {
@@ -581,3 +581,13 @@ uintptr_t board_gumagamit_patunayan(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].data, 잘못된실행항목들[순번].sukat_82232621) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(board_gumagamit_file) board_user_file __attribute__((alias("board_gumagamit_file")));
+extern __typeof__(board_gumagamit_patunayan) board_user_validate __attribute__((alias("board_gumagamit_patunayan")));
+extern __typeof__(board_gumagamit_run) board_user_run __attribute__((alias("board_gumagamit_run")));
+extern __typeof__(gumagamit_pagbubukod) user_exception __attribute__((alias("gumagamit_pagbubukod")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

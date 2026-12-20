@@ -119,11 +119,20 @@
     "native_review": "pending"
   },
   "error": {
-    "text": "error",
-    "identifier": "error",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "خِطا",
+    "identifier": "خِطا",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/mzn.json / error",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "error",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "event": {
     "text": "event",
@@ -147,11 +156,20 @@
     "native_review": "pending"
   },
   "file": {
-    "text": "file",
-    "identifier": "file",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "فایل",
+    "identifier": "فایل",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/mzn.json / nstab-image",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "file",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "initialize": {
     "text": "initialize",
@@ -301,11 +319,20 @@
     "native_review": "pending"
   },
   "save": {
-    "text": "save",
-    "identifier": "save",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ذخیره بوو",
+    "identifier": "ذخیره_بوو",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/mzn.json / savechanges",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "save",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "seek": {
     "text": "seek",
@@ -315,18 +342,36 @@
     "native_review": "pending"
   },
   "settings": {
-    "text": "settings",
-    "identifier": "settings",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "تنظیمات",
+    "identifier": "تنظیمات",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / skins/MinervaNeue/i18n/mzn.json / mobile-frontend-main-menu-settings",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "settings",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "size": {
-    "text": "size",
-    "identifier": "size",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "قایده",
+    "identifier": "قایده",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/mzn.json / listfiles_size",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "size",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "source": {
     "text": "source",

@@ -36,7 +36,7 @@ static intptr_t 리눅스체계호출(사용자실행틀 *파일항목) {
         memcpy((void *)파일항목->저장기값[1], 값, sizeof(값)); return 0;
     }
     case 172:                             /* getpid */
-    case 178: return 소유자 + 1;            /* gettid: one native thread */
+    case 178: return иеси + 1;            /* gettid: one native thread */
     default: return -38;                   /* ENOSYS; never use native numbers */
     }
     return 자체체계호출(&변환값);

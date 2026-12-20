@@ -19,17 +19,17 @@ class 실행오류(RuntimeError):
 
 
 def иҷро_кардан_восит_фармон(인수):
-    환경 = dict(os.environ, LC_ALL='C')
-    결과 = subprocess.run([str(қимат) for қимат in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
-    Мӯҳтаво_қимат = 결과.stdout.decode('utf-8', 'replace')
-    if 결과.returncode:
+    Муҳит = dict(os.environ, LC_ALL='C')
+    натиҷа = subprocess.run([str(қимат) for қимат in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                         env=Муҳит, timeout=180)
+    Мӯҳтаво_қимат = натиҷа.stdout.decode('utf-8', 'replace')
+    if натиҷа.returncode:
         raise 실행오류('фармон нокомӣ_қимат: ' + ' '.join(str(қимат) for қимат in 인수) + '\n' + Мӯҳтаво_қимат[-10000:])
     return Мӯҳтаво_қимат
 
 
 def сифат_қимат(Мӯҳтаво_қимат):
-    결과 = {}
+    натиҷа = {}
     for хат in Мӯҳтаво_қимат.splitlines():
         if '=' not in хат:
             continue
@@ -43,16 +43,16 @@ def сифат_қимат(Мӯҳтаво_қимат):
                 if 끝 == len(қимат): қимат = 읽은값
             except ValueError:
                 raise 실행오류('VirtualBox сифат_қимат формат_қимат Хато: ' + хат)
-        결과[Ном] = қимат
-    return 결과
+        натиҷа[Ном] = қимат
+    return натиҷа
 
 
 def 등록목록(Мӯҳтаво_қимат):
-    결과 = {}
+    натиҷа = {}
     for хат in Мӯҳтаво_қимат.splitlines():
         일치 = re.fullmatch(r'"(.*)" \{([0-9a-fA-F-]{36})\}', хат)
-        if 일치: 결과[일치.group(2).lower()] = 일치.group(1)
-    return 결과
+        if 일치: натиҷа[일치.group(2).lower()] = 일치.group(1)
+    return натиҷа
 
 
 def 검사합(масир):
@@ -74,12 +74,12 @@ class барнома_панели_барномаҳо:
     def масир(self, ҳамсон_қимат):
         if Path(ҳамсон_қимат).is_absolute() or '..' in Path(ҳамсон_қимат).parts:
             raise 실행오류('잘못된 관리 масир: ' + str(ҳамсон_қимат))
-        결과 = self.보관
+        натиҷа = self.보관
         for 부분 in ['.vbox'] + list(Path(ҳамсон_қимат).parts):
-            if 부분 == '.vbox': 결과 = self.보관
-            else: 결과 = 결과 / 부분
-            if 결과.is_symlink(): raise 실행오류('ПАЙВАСТ 경로는 사용하지 않습니다: ' + str(결과))
-        return 결과
+            if 부분 == '.vbox': натиҷа = self.보관
+            else: натиҷа = натиҷа / 부분
+            if натиҷа.is_symlink(): raise 실행오류('ПАЙВАСТ 경로는 사용하지 않습니다: ' + str(натиҷа))
+        return натиҷа
 
     def Хондан(self):
         масир = self.масир('state.json')
@@ -103,8 +103,8 @@ class барнома_панели_барномаҳо:
         if вазъият_қимат['uuid'] not in 등록됨:
             raise 실행오류('관리 VM이 등록되어 있지 않습니다. 기존 .vbox/machines 안의 VM 등록을 복구하세요. 새 VM으로 덮어쓰지 않습니다.')
         Маълумоти_система = сифат_қимат(self.фармон(['VBoxManage', 'showvminfo', вазъият_қимат['uuid'], '--machinereadable']))
-        위치 = Path(Маълумоти_система.get('CfgFile', '')).resolve()
-        if self.масир('machines').resolve() not in 위치.parents or Маълумоти_система.get('UUID') != вазъият_қимат['uuid']:
+        макон = Path(Маълумоти_система.get('CfgFile', '')).resolve()
+        if self.масир('machines').resolve() not in макон.parents or Маълумоти_система.get('UUID') != вазъият_қимат['uuid']:
             raise 실행오류('이 프로젝트의 VM Танзимот масир/UUID와 일치하지 않아 변경하지 않습니다.')
         표식 = self.фармон(['VBoxManage', 'getextradata', вазъият_қимат['uuid'], 'JKOROS/Owner']).strip()
         if 표식 != 'Value: ' + вазъият_қимат['owner']:

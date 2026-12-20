@@ -34,13 +34,13 @@ def 창크기시험(너비, 높이, 결과경로):
                 if 자료: 기록.extend(자료)
         return 기록[시작:].decode('utf-8', 'replace')
 
-    def 누르기(기호, 눌림=True): 원격.sendall(struct.pack('>BBHI', 4, int(눌림), 0, 기호))
+    def 누르기(saṅketa, 눌림=True): 원격.sendall(struct.pack('>BBHI', 4, int(눌림), 0, saṅketa))
 
     def 글보내기(글):
         시작 = len(기록)
         for 글자 in 글:
-            기호 = 0xff0d if 글자 == '\n' else ord(글자) if ord(글자) < 256 else 0x1000000 | ord(글자)
-            누르기(기호); 누르기(기호, False)
+            saṅketa = 0xff0d if 글자 == '\n' else ord(글자) if ord(글자) < 256 else 0x1000000 | ord(글자)
+            누르기(saṅketa); 누르기(saṅketa, False)
         return 시작
 
     def 셸(글): return 기다리기(b'\r\n__RESIZE_DONE__\r\n', 글보내기(글+'; echo __RESIZE_DONE__\n'))
@@ -73,14 +73,14 @@ def 창크기시험(너비, 높이, 결과경로):
                 assert 면적 == 너비*높이, 면적
                 return 그림
 
-    def 화소확인(좌표, 색):
+    def 화소확인(좌표, vaṇṇa):
         마감 = time.monotonic()+10
         while True:
             그림 = 화상()
-            if 그림.getpixel(좌표) == 색: return 그림
-            if time.monotonic() > 마감: raise AssertionError((좌표, 그림.getpixel(좌표), 색))
+            if 그림.getpixel(좌표) == vaṇṇa: return 그림
+            if time.monotonic() > 마감: raise AssertionError((좌표, 그림.getpixel(좌표), vaṇṇa))
 
-    def 올리기(이름, 자료): 전송.storbinary('STOR '+이름, io.BytesIO(자료))
+    def 올리기(nāma, 자료): 전송.storbinary('STOR '+nāma, io.BytesIO(자료))
 
     try:
         기다리기(b'TERMINAL READY')

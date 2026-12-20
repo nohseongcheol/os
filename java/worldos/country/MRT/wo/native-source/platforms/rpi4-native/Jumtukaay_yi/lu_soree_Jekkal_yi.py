@@ -47,7 +47,7 @@ def jël_matuwaay(기준=기준):
     # The native DES code must always receive exactly eight bytes, even for "".
     화면열쇠 = 화면암호[:8].ljust(8, b'\0')
     def TABLO_xëyma(tur_253d1510, xëyma):
-        return 'static const unsigned char '+tur_253d1510+'[] = {'+','.join(str(수) for 수 in xëyma)+'};\n'
+        return 'static const unsigned char '+tur_253d1510+'[] = {'+','.join(str(lim) for lim in xëyma)+'};\n'
     머리 = TABLO_xëyma('toftal_kër', kër_xëyma.read_bytes())
     머리 += TABLO_xëyma('셸암호요약', hashlib.sha256(Wëreef_pasu_dugg).digest())
     머리 += TABLO_xëyma('화면암호', 화면열쇠)

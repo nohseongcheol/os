@@ -19,8 +19,8 @@ static mp_obj_t odprto_Datoteka_predmet(size_t element_COUNT, const mp_obj_t *Ar
 }
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, odprto_Datoteka_predmet);
 
-mp_uint_t mp_hal_stdout_tx_strn(const char *Besedilo, size_t 길이) {
-    intptr_t REZULTAT = 사용자호출(1, 1, (uintptr_t)Besedilo, 길이, 0, 0, 0);
+mp_uint_t mp_hal_stdout_tx_strn(const char *Besedilo, size_t dolžina) {
+    intptr_t REZULTAT = 사용자호출(1, 1, (uintptr_t)Besedilo, dolžina, 0, 0, 0);
     return REZULTAT < 0 ? 0 : REZULTAT;
 }
 void mp_hal_stdout_tx_str(const char *niz_podatki) { mp_hal_stdout_tx_strn(niz_podatki, strlen(niz_podatki)); }
@@ -33,8 +33,8 @@ void nlr_jump_fail(void *VALUE) {
 void abort(void) { nlr_jump_fail(NULL); }
 void gc_collect(void) { gc_collect_start(); gc_helper_collect_regs_and_stack(); gc_collect_end(); }
 mp_import_stat_t mp_import_stat(const char *POT) {
-    intptr_t 종류 = 사용자호출(18, (uintptr_t)POT, 0, 0, 0, 0, 0);
-    return 종류 == 2 ? MP_IMPORT_STAT_DIR : 종류 == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
+    intptr_t vrsta = 사용자호출(18, (uintptr_t)POT, 0, 0, 0, 0, 0);
+    return vrsta == 2 ? MP_IMPORT_STAT_DIR : vrsta == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
 }
 mp_lexer_t *mp_lexer_new_from_file(qstr Datoteka_vnos_ime) {
     intptr_t Datoteka_ročica = 사용자호출(3, (uintptr_t)qstr_str(Datoteka_vnos_ime), 0, 0, 0, 0, 0);
@@ -92,3 +92,5 @@ int uporabnik_Start(int 미사용값) {
     }
     mp_deinit(); return stanje_VALUE;
 }
+
+extern __typeof__(uporabnik_Start) user_start __attribute__((alias("uporabnik_Start")));

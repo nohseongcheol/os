@@ -49,8 +49,8 @@ def Pokreni():
                     LOG_zapis.extend(podaci)
             nit_VALUE = threading.Thread(target=수집, daemon=True)
             nit_VALUE.start()
-            def stanje_čekanja(Word_SMS, 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def stanje_čekanja(Word_SMS, 처음=0, Ograničenje=60):
+                끝 = time.monotonic() + Ograničenje
                 while Word_SMS not in LOG_zapis[처음:]:
                     if time.monotonic()>끝 or Proces_VALUE.poll() is not None:
                         raise AssertionError('Missing '+repr(Word_SMS)+'\n'+LOG_zapis[처음:].decode('utf-8','replace'))
@@ -117,10 +117,10 @@ def Pokreni():
                 odabir_VALUE.close()
                 if 대화.poll() is None:대화.kill();대화.wait()
             izvješće_VALUE['checks'].append('SSH interactive terminal request, command, Ctrl-D disconnect')
-            def 정확히(Spoji_se, 수):
+            def 정확히(Spoji_se, broj):
                 podaci=bytearray()
-                while len(podaci)<수:
-                    blok_VALUE=Spoji_se.recv(수-len(podaci))
+                while len(podaci)<broj:
+                    blok_VALUE=Spoji_se.recv(broj-len(podaci))
                     if not blok_VALUE: raise AssertionError('RFB EOF')
                     podaci.extend(blok_VALUE)
                 return bytes(podaci)
@@ -130,7 +130,7 @@ def Pokreni():
                 Spoji_se.sendall(b'RFB 003.008\n');assert 정확히(Spoji_se,2)==b'\x01\x02'
                 Spoji_se.sendall(b'\x02');test_VALUE=정확히(Spoji_se,16)
                 입력암호=lozinka_VALUE.encode('ascii')[:8].ljust(8, b'\0')
-                열쇠=bytes(int('{:08b}'.format(수)[::-1],2) for 수 in 입력암호)
+                열쇠=bytes(int('{:08b}'.format(broj)[::-1],2) for broj in 입력암호)
                 Spoji_se.sendall(DES.new(열쇠,DES.MODE_ECB).encrypt(test_VALUE))
                 Stanje_VALUE=struct.unpack('!I',정확히(Spoji_se,4))[0]
                 return Spoji_se,Stanje_VALUE
@@ -139,22 +139,22 @@ def Pokreni():
             izvješće_VALUE['checks'].append('VNC incorrect password rejected')
             Spoji_se,Stanje_VALUE=화면인증(Postavke['vnc_password']);assert Stanje_VALUE==0
             with Spoji_se:
-                Spoji_se.sendall(b'\x01');početno_stanje=정확히(Spoji_se,24);너비,높이=struct.unpack('!HH',početno_stanje[:4]);Ime=정확히(Spoji_se,struct.unpack('!I',početno_stanje[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Ime
-                def 화면(inkrement_korak=0):
-                    Spoji_se.sendall(struct.pack('!BBHHHH',3,inkrement_korak,0,0,너비,높이));머리=정확히(Spoji_se,4);수=struct.unpack('!H',머리[2:])[0];ukupni_zbroj_VALUE=0
-                    crtež_VALUE=bytearray(너비*높이*4)
-                    for _ in range(수):
-                        koordinata_x,세로좌표,영역너비,영역높이,postupak_MODE=struct.unpack('!HHHHi',정확히(Spoji_se,12));assert postupak_MODE==0 and koordinata_x+영역너비<=너비 and 세로좌표+영역높이<=높이
+                Spoji_se.sendall(b'\x01');početno_stanje=정확히(Spoji_se,24);širina,visina=struct.unpack('!HH',početno_stanje[:4]);Ime=정확히(Spoji_se,struct.unpack('!I',početno_stanje[20:24])[0])
+                assert (širina,visina)==(640,480) and b'jkoros native'==Ime
+                def Zaslon(inkrement_korak=0):
+                    Spoji_se.sendall(struct.pack('!BBHHHH',3,inkrement_korak,0,0,širina,visina));머리=정확히(Spoji_se,4);broj=struct.unpack('!H',머리[2:])[0];ukupni_zbroj_VALUE=0
+                    crtež_VALUE=bytearray(širina*visina*4)
+                    for _ in range(broj):
+                        koordinata_x,세로좌표,영역너비,영역높이,postupak_MODE=struct.unpack('!HHHHi',정확히(Spoji_se,12));assert postupak_MODE==0 and koordinata_x+영역너비<=širina and 세로좌표+영역높이<=visina
                         slikovni_element=정확히(Spoji_se,영역너비*영역높이*4);ukupni_zbroj_VALUE+=len(slikovni_element)
-                        for red in range(영역높이):crtež_VALUE[((세로좌표+red)*너비+koordinata_x)*4:((세로좌표+red)*너비+koordinata_x+영역너비)*4]=slikovni_element[red*영역너비*4:(red+1)*영역너비*4]
+                        for red in range(영역높이):crtež_VALUE[((세로좌표+red)*širina+koordinata_x)*4:((세로좌표+red)*širina+koordinata_x+영역너비)*4]=slikovni_element[red*영역너비*4:(red+1)*영역너비*4]
                     if not inkrement_korak:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(crtež_VALUE),'raw','BGRX').save(str(Izlaz/'native-vnc.png'))
-                    return 수,ukupni_zbroj_VALUE
-                수,ukupni_zbroj_VALUE=화면();assert 수>0 and ukupni_zbroj_VALUE==너비*높이*4
+                        Image.frombytes('RGB',(širina,visina),bytes(crtež_VALUE),'raw','BGRX').save(str(Izlaz/'native-vnc.png'))
+                    return broj,ukupni_zbroj_VALUE
+                broj,ukupni_zbroj_VALUE=Zaslon();assert broj>0 and ukupni_zbroj_VALUE==širina*visina*4
                 izvješće_VALUE['checks'].append('Native framebuffer RFB full update {} bytes'.format(ukupni_zbroj_VALUE))
-                수,ukupni_zbroj_VALUE=화면(1);assert ukupni_zbroj_VALUE<너비*높이*4
+                broj,ukupni_zbroj_VALUE=Zaslon(1);assert ukupni_zbroj_VALUE<širina*visina*4
                 izvješće_VALUE['checks'].append('RFB incremental update')
                 처음=len(LOG_zapis)
                 for znak_VALUE in 'echo VNC_NATIVE_PASS\r':

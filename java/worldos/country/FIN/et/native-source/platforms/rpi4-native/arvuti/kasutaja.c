@@ -36,7 +36,7 @@ extern int kasutaja_sisestama(uintptr_t kirje_p, uintptr_t Virn_salvesti, uintpt
 extern void kasutaja_tagasi_saatma(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t juur_ADDRESS[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t keskkoht[4][512] __attribute__((aligned(4096)));
 static uint64_t leht_Loend[kasutaja_leht_COUNT] __attribute__((aligned(4096)));
 static uint8_t Õigused_Loend[kasutaja_leht_COUNT];
 static int Aktiivne, Fail_Loend[16], 리눅스규약;
@@ -101,22 +101,22 @@ static void Peata_TIMEOUT(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void START_TIMEOUT(void) {
-    uint64_t 간격 = sagedus * 2, lubama = 1;
-    tähtaeg_Aeg = Kell_VALUE() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(lubama) : "memory");
+    uint64_t Vaheruum = sagedus * 2, lubama = 1;
+    tähtaeg_Aeg = Kell_VALUE() + Vaheruum;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(Vaheruum), "r"(lubama) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned andmeplokk = 0; andmeplokk < 4; andmeplokk++) {
-        juur_ADDRESS[andmeplokk] = (uintptr_t)가운데[andmeplokk] | 3;
+        juur_ADDRESS[andmeplokk] = (uintptr_t)keskkoht[andmeplokk] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t ADDRESS = ((uintptr_t)andmeplokk << 30) | ((uintptr_t)순번 << 21);
-            가운데[andmeplokk][순번] = ADDRESS | 1 | pöördus_marker | kasutaja_Ei_Täida;
-            if (ADDRESS >= 0xfc000000ul) 가운데[andmeplokk][순번] |= Ei_Täida_luba; // Device-nGnRnE
-            else 가운데[andmeplokk][순번] |= 보통기억; // Normal, non-cacheable
+            keskkoht[andmeplokk][순번] = ADDRESS | 1 | pöördus_marker | kasutaja_Ei_Täida;
+            if (ADDRESS >= 0xfc000000ul) keskkoht[andmeplokk][순번] |= Ei_Täida_luba; // Device-nGnRnE
+            else keskkoht[andmeplokk][순번] |= 보통기억; // Normal, non-cacheable
         }
     }
     for (unsigned SECOND_VALUE = 0; SECOND_VALUE < kasutaja_leht_COUNT / 512; SECOND_VALUE++)
-        가운데[0][(kasutaja_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(leht_Loend + SECOND_VALUE * 512) | 3;
+        keskkoht[0][(kasutaja_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(leht_Loend + SECOND_VALUE * 512) | 3;
     for (unsigned 순번 = 0; 순번 < kasutaja_leht_COUNT; 순번++) leht_Loend[순번] = (kasutaja_BASE + 순번 * lehekülje_suurus) | tuum_leht;
     uint64_t Mälu_atribuut_register = 0x4400, ADDRESS_Tõlkimine_meede = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -235,9 +235,9 @@ static int eksemplar_tee(uintptr_t ADDRESS, char *RADA) {
 static intptr_t tuum_näitaja(intptr_t TULEMUS) { return TULEMUS < 0 ? -tõrke_number : TULEMUS; }
 static int 대응파일기술자(uint64_t Fail_pide) { return Fail_pide >= 3 && Fail_pide < 19 ? Fail_Loend[Fail_pide - 3] : -1; }
 static int 통신끝점소유(uint64_t Fail_pide) { return Fail_pide >= 32 && Fail_pide < 56 && 통신끝점들[Fail_pide - 32]; }
-static int 주소입력(uintptr_t 가리킴값, size_t 길이, struct pk_sockaddr_in *ADDRESS) {
-    if (길이 != sizeof(*ADDRESS)) return -22;
-    if (!kasutaja_vahemik(가리킴값, 길이, 0)) return -14;
+static int 주소입력(uintptr_t 가리킴값, size_t pikkus, struct pk_sockaddr_in *ADDRESS) {
+    if (pikkus != sizeof(*ADDRESS)) return -22;
+    if (!kasutaja_vahemik(가리킴값, pikkus, 0)) return -14;
     memcpy(ADDRESS, (const void *)가리킴값, sizeof(*ADDRESS));
     return ADDRESS->sin_family == AF_INET ? 0 : -97;
 }
@@ -252,7 +252,7 @@ static void ADDRESS_toodang(uintptr_t 가리킴값, uintptr_t 길이포인터, p
     struct pk_sockaddr_in VALUE; memset(&VALUE, 0, sizeof(VALUE));
     VALUE.sin_family = AF_INET; VALUE.sin_port = pk_htons(pordinumber); VALUE.sin_addr.s_addr = pk_htonl(ADDRESS);
     if (puhver_võimsus) memcpy((void *)가리킴값, &VALUE, puhver_võimsus);
-    pk_socklen_t 길이 = sizeof(VALUE); memcpy((void *)길이포인터, &길이, sizeof(길이));
+    pk_socklen_t pikkus = sizeof(VALUE); memcpy((void *)길이포인터, &pikkus, sizeof(pikkus));
 }
 extern uintptr_t Tahvel_Kanal(uintptr_t, uintptr_t);
 static intptr_t 자체체계호출(kasutaja_raam *Fail_kirje) {
@@ -348,7 +348,7 @@ static intptr_t 자체체계호출(kasutaja_raam *Fail_kirje) {
         return 0;
     }
     case 14: return (int32_t)보드글자읽기();
-    case 15: // args(-1,0,0)=kaup_COUNT; args(index,buffer,capacity)=UTF-8 길이
+    case 15: // args(-1,0,0)=kaup_COUNT; args(index,buffer,capacity)=UTF-8 pikkus
         if (첫째값 == UINTPTR_MAX) return 전달인수개수;
         if (첫째값 >= 전달인수개수) return -22;
         if (koodipunkt <= 전달인수길이[첫째값]) return -36;
@@ -363,7 +363,7 @@ static intptr_t 자체체계호출(kasutaja_raam *Fail_kirje) {
         TULEMUS=(int32_t)보드글자읽기();
         if(TULEMUS==-4096)return TULEMUS;
         START_TIMEOUT();return TULEMUS<0?-11:TULEMUS;
-    case 17: { // 유한한 협력 Oota_VALUE: 통신 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
+    case 17: { // 유한한 협력 Oota_VALUE: Suhtlemine 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
         if (첫째값 > 100) return -22;
         uint64_t lõpeta_kõne_Aeg = Kell_VALUE() + sagedus * 첫째값 / 1000;
         do { 통신망살피기(); 파일전송살피기(); __asm__ volatile("yield"); } while (Kell_VALUE() < lõpeta_kõne_Aeg);
@@ -372,9 +372,9 @@ static intptr_t 자체체계호출(kasutaja_raam *Fail_kirje) {
     case 18: { // kind(0), mkdir(1), rmdir(2); VFS가 경로와 ema_VALUE·빈 폴더를 검사한다.
         if (SECOND_VALUE > 2) return -22;
         TULEMUS = eksemplar_tee(첫째값, RADA); if (TULEMUS) return TULEMUS;
-        unsigned 길이 = 0; while (RADA[길이]) 길이++;
-        TULEMUS = 자바경로시작(길이); if (TULEMUS < 0) return TULEMUS;
-        for (unsigned 순번 = 0; 순번 < 길이; 순번++) 자바경로바이트(순번, (unsigned char)RADA[순번]);
+        unsigned pikkus = 0; while (RADA[pikkus]) pikkus++;
+        TULEMUS = 자바경로시작(pikkus); if (TULEMUS < 0) return TULEMUS;
+        for (unsigned 순번 = 0; 순번 < pikkus; 순번++) 자바경로바이트(순번, (unsigned char)RADA[순번]);
         return SECOND_VALUE == 0 ? 자바항목종류() : SECOND_VALUE == 1 ? 자바폴더만들기() : 자바폴더지우기();
     }
     case 20:
@@ -384,7 +384,7 @@ static intptr_t 자체체계호출(kasutaja_raam *Fail_kirje) {
     case 21:
         if(koodipunkt>127)return -22;if(!kasutaja_vahemik(SECOND_VALUE,koodipunkt*sizeof(uint32_t),0))return -14;
         return 화면글(omanik_objekt,첫째값,(const uint32_t *)SECOND_VALUE,koodipunkt);
-    case 22: // 화면 Suurus päring_VALUE: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // 화면 Suurus päring_VALUE: 0=laius, 1=kõrgus. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(kasutaja_raam *Fail_kirje) {
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(kasutaja_raam *Fail_kirje) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(Fail_kirje) : 자체체계호출(Fail_kirje);
 }
 static void tagasi_saatma_tuum(kasutaja_raam *Fail_kirje, int TULEMUS) {
@@ -581,3 +581,14 @@ uintptr_t Tahvel_kasutaja_valideerima(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].andmed, 잘못된실행항목들[순번].Suurus) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(Tahvel_kasutaja_Fail) board_user_file __attribute__((alias("Tahvel_kasutaja_Fail")));
+extern __typeof__(Tahvel_kasutaja_sari) board_user_run __attribute__((alias("Tahvel_kasutaja_sari")));
+extern __typeof__(Tahvel_kasutaja_valideerima) board_user_validate __attribute__((alias("Tahvel_kasutaja_valideerima")));
+extern __typeof__(Tahvel_kasutusjuhtelement) board_user_control __attribute__((alias("Tahvel_kasutusjuhtelement")));
+extern __typeof__(kasutajaerand) user_exception __attribute__((alias("kasutajaerand")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

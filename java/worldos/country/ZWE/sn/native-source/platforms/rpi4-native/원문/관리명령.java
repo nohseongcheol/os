@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (번호==10) return "dzima";
         return "rubatsiro";
     }
-    static String 설명(int 번호) {
+    static String Mutsananguro(int 번호) {
         if (번호==0) return "IPv4 settings: address, netmask, gateway";
         if (번호==1) return "IPv4 interface and route tools";
         if (번호==2) return "ICMP echo and round-trip time";

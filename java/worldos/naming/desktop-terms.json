@@ -1,0 +1,6200 @@
+{
+  "gtk": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz",
+  "languages": {
+    "ab": {
+      "action": [
+        "Аҟаҵара",
+        "po/ab.po#Action"
+      ],
+      "file": [
+        "Афаил",
+        "po/ab.po#File"
+      ],
+      "label": [
+        "Ахҵара",
+        "po-properties/ab.po#Label"
+      ],
+      "name": [
+        "Ахьӡ",
+        "po/ab.po#Name"
+      ],
+      "open": [
+        "Аартра",
+        "po/ab.po#_Open"
+      ],
+      "save": [
+        "Аиқәырхара",
+        "po/ab.po#_Save"
+      ],
+      "size": [
+        "Ашәага",
+        "po/ab.po#Size"
+      ],
+      "text": [
+        "Атекст",
+        "po-properties/ab.po#Text"
+      ],
+      "window": [
+        "Аԥенџьыр",
+        "po-properties/ab.po#Window"
+      ]
+    },
+    "af": {
+      "action": [
+        "Aksie",
+        "po/af.po#Action"
+      ],
+      "choose": [
+        "Kies 'n lêer",
+        "po/af.po#Select a File"
+      ],
+      "file": [
+        "Lêer",
+        "po/af.po#File"
+      ],
+      "label": [
+        "Etiket",
+        "po-properties/af.po#Label"
+      ],
+      "name": [
+        "Naam",
+        "po/af.po#Name"
+      ],
+      "path": [
+        "Pad",
+        "po/af.po#Path"
+      ],
+      "port": [
+        "sagtewarepoort",
+        "Q858321"
+      ],
+      "save": [
+        "Stoor",
+        "po/af.po#_Save"
+      ],
+      "size": [
+        "Grootte",
+        "po/af.po#Size"
+      ],
+      "source": [
+        "bronkode",
+        "Q128751"
+      ],
+      "text": [
+        "Teks",
+        "po-properties/af.po#Text"
+      ],
+      "thread": [
+        "Liggewigproses",
+        "Q213092"
+      ]
+    },
+    "am": {
+      "label": [
+        "መለያ",
+        "po-properties/am.po#Label"
+      ],
+      "size": [
+        "መጠን",
+        "po/am.po#Size"
+      ],
+      "text": [
+        "ጽሑፍ",
+        "po-properties/am.po#Text"
+      ]
+    },
+    "an": {
+      "choose": [
+        "Seleccionar un fichero",
+        "po/an.po#Select a File"
+      ],
+      "file": [
+        "Fichero",
+        "po/an.po#File"
+      ],
+      "label": [
+        "Etiqueta",
+        "po-properties/an.po#Label"
+      ],
+      "name": [
+        "Nombre",
+        "po/an.po#Name"
+      ],
+      "size": [
+        "Grandaria",
+        "po/an.po#Size"
+      ],
+      "text": [
+        "Texto",
+        "po-properties/an.po#Text"
+      ]
+    },
+    "ar": {
+      "action": [
+        "إجراء",
+        "po/ar.po#Action"
+      ],
+      "address": [
+        "عنوان الشبكة",
+        "Q4418000"
+      ],
+      "choose": [
+        "اختر ملفًا",
+        "po/ar.po#Select a File"
+      ],
+      "chooser": [
+        "نافذة انتقاء الملف",
+        "Q2923097"
+      ],
+      "command": [
+        "أمر",
+        "Q1079196"
+      ],
+      "directory": [
+        "مجلد",
+        "Q201456"
+      ],
+      "event": [
+        "معالجة الأحداث في الجافا",
+        "Q3291944"
+      ],
+      "file": [
+        "ملف",
+        "po/ar.po#File"
+      ],
+      "label": [
+        "عنوان",
+        "po-properties/ar.po#Label"
+      ],
+      "name": [
+        "الاسم",
+        "po/ar.po#Name"
+      ],
+      "open": [
+        "افتح",
+        "po/ar.po#_Open"
+      ],
+      "panel": [
+        "لوح",
+        "Q7130810"
+      ],
+      "port": [
+        "منفذ حاسوب",
+        "Q858321"
+      ],
+      "process": [
+        "معالجة",
+        "Q205663"
+      ],
+      "result": [
+        "حالة الانتهاء",
+        "Q2553232"
+      ],
+      "save": [
+        "احفظ",
+        "po/ar.po#_Save"
+      ],
+      "size": [
+        "الحجم",
+        "po/ar.po#Size"
+      ],
+      "source": [
+        "نص برمجي مصدري",
+        "Q128751"
+      ],
+      "terminal": [
+        "محاكي طرفية",
+        "Q1071233"
+      ],
+      "text": [
+        "النص",
+        "po-properties/ar.po#Text"
+      ],
+      "thread": [
+        "خيط",
+        "Q213092"
+      ],
+      "toolbar": [
+        "شريط الأدوات",
+        "Q371434"
+      ],
+      "window": [
+        "نافذة",
+        "po-properties/ar.po#Window"
+      ],
+      "workspace": [
+        "بيئة تطوير متكاملة",
+        "Q13741"
+      ]
+    },
+    "ary": {
+      "file": [
+        "فيشي",
+        "Q82753"
+      ],
+      "source": [
+        "كود مصدري",
+        "Q128751"
+      ]
+    },
+    "as": {
+      "action": [
+        "কাৰ্য্য",
+        "po/as.po#Action"
+      ],
+      "choose": [
+        "এখন ফাইল বাছি লওক",
+        "po/as.po#Select a File"
+      ],
+      "file": [
+        "ফাইল",
+        "po/as.po#File"
+      ],
+      "label": [
+        "লেবেল",
+        "po-properties/as.po#Label"
+      ],
+      "name": [
+        "নাম",
+        "po/as.po#Name"
+      ],
+      "open": [
+        "খোলক",
+        "po/as.po#_Open"
+      ],
+      "path": [
+        "পথ",
+        "po/as.po#Path"
+      ],
+      "save": [
+        "সংৰক্ষণ কৰক",
+        "po/as.po#_Save"
+      ],
+      "size": [
+        "আয়তন",
+        "po/as.po#Size"
+      ],
+      "source": [
+        "উৎস ক’ড",
+        "Q128751"
+      ],
+      "text": [
+        "লিখনি",
+        "po-properties/as.po#Text"
+      ],
+      "window": [
+        "সংযোগ পথ",
+        "po-properties/as.po#Window"
+      ]
+    },
+    "ast": {
+      "file": [
+        "Ficheru",
+        "po/ast.po#File"
+      ],
+      "label": [
+        "Etiqueta",
+        "po-properties/ast.po#Label"
+      ],
+      "name": [
+        "Nome",
+        "po/ast.po#Name"
+      ],
+      "size": [
+        "Tamañu",
+        "po/ast.po#Size"
+      ],
+      "source": [
+        "códigu fonte",
+        "Q128751"
+      ],
+      "text": [
+        "Testu",
+        "po-properties/ast.po#Text"
+      ],
+      "window": [
+        "Ventana",
+        "po-properties/ast.po#Window"
+      ],
+      "workspace": [
+        "Entornos de desarrollu integraos",
+        "Q13741"
+      ]
+    },
+    "az": {
+      "directory": [
+        "Qovluq",
+        "Q201456"
+      ],
+      "file": [
+        "fayl",
+        "Q82753"
+      ],
+      "label": [
+        "Etiket",
+        "po-properties/az.po#Label"
+      ],
+      "name": [
+        "Ad",
+        "po/az.po#Name"
+      ],
+      "size": [
+        "Böyüklük",
+        "po/az.po#Size"
+      ],
+      "source": [
+        "Mənbə kodu",
+        "Q128751"
+      ],
+      "text": [
+        "Mətn",
+        "po-properties/az.po#Text"
+      ],
+      "window": [
+        "Qeyri-aktiv pəncərə",
+        "Q835016"
+      ],
+      "workspace": [
+        "İnteqrasiya olunmuş inkişaf mühiti",
+        "Q13741"
+      ]
+    },
+    "be": {
+      "action": [
+        "Дзеянне",
+        "po/be.po#Action"
+      ],
+      "choose": [
+        "Выбраць файл",
+        "po/be.po#Select a File"
+      ],
+      "chooser": [
+        "Віджэт выбару файла",
+        "po/be.po#File Chooser Widget"
+      ],
+      "directory": [
+        "каталог",
+        "Q201456"
+      ],
+      "file": [
+        "Файл",
+        "po/be.po#File"
+      ],
+      "label": [
+        "Адмеціна",
+        "po-properties/be.po#Label"
+      ],
+      "name": [
+        "Назва",
+        "po/be.po#Name"
+      ],
+      "open": [
+        "Адкрыць",
+        "po/be.po#_Open"
+      ],
+      "path": [
+        "Шлях",
+        "po/be.po#Path"
+      ],
+      "save": [
+        "Захаваць",
+        "po/be.po#_Save"
+      ],
+      "size": [
+        "Памер",
+        "po/be.po#Size"
+      ],
+      "source": [
+        "крынічны код",
+        "Q128751"
+      ],
+      "text": [
+        "Тэкст",
+        "po-properties/be.po#Text"
+      ],
+      "window": [
+        "Акно",
+        "po-properties/be.po#Window"
+      ],
+      "workspace": [
+        "інтэграванае асяроддзе распрацоўкі",
+        "Q13741"
+      ]
+    },
+    "bg": {
+      "action": [
+        "Действие",
+        "po/bg.po#Action"
+      ],
+      "choose": [
+        "Избор на файл",
+        "po/bg.po#Select a File"
+      ],
+      "chooser": [
+        "Графичен обект за избор на файлове",
+        "po/bg.po#File Chooser Widget"
+      ],
+      "file": [
+        "Файл",
+        "po/bg.po#File"
+      ],
+      "label": [
+        "Етикет",
+        "po-properties/bg.po#Label"
+      ],
+      "name": [
+        "Име",
+        "po/bg.po#Name"
+      ],
+      "open": [
+        "Отваряне",
+        "po/bg.po#_Open"
+      ],
+      "path": [
+        "Път",
+        "po/bg.po#Path"
+      ],
+      "port": [
+        "хардуерен порт",
+        "Q858321"
+      ],
+      "process": [
+        "Процес",
+        "Q205663"
+      ],
+      "save": [
+        "Запазване",
+        "po/bg.po#_Save"
+      ],
+      "size": [
+        "Размер",
+        "po/bg.po#Size"
+      ],
+      "source": [
+        "Изходен код",
+        "Q128751"
+      ],
+      "terminal": [
+        "Терминален емулатор",
+        "Q1071233"
+      ],
+      "text": [
+        "Текст",
+        "po-properties/bg.po#Text"
+      ],
+      "window": [
+        "Прозорец",
+        "po-properties/bg.po#Window"
+      ],
+      "workspace": [
+        "Интегрирана среда за разработка",
+        "Q13741"
+      ]
+    },
+    "bn": {
+      "address": [
+        "নেটওয়ার্ক ঠিকানা",
+        "Q4418000"
+      ],
+      "choose": [
+        "একটি ফাইল নির্বাচন",
+        "po/bn.po#Select a File"
+      ],
+      "directory": [
+        "ডিরেক্টরি",
+        "Q201456"
+      ],
+      "file": [
+        "ফাইল",
+        "po/bn.po#File"
+      ],
+      "label": [
+        "লেবেল",
+        "po-properties/bn.po#Label"
+      ],
+      "name": [
+        "নাম",
+        "po/bn.po#Name"
+      ],
+      "size": [
+        "আকার",
+        "po/bn.po#Size"
+      ],
+      "source": [
+        "উৎস কোড",
+        "Q128751"
+      ],
+      "terminal": [
+        "টার্মিনাল ইমুলেটর",
+        "Q1071233"
+      ],
+      "text": [
+        "টেক্সট",
+        "po-properties/bn.po#Text"
+      ],
+      "window": [
+        "উইন্ডো",
+        "po-properties/bn.po#Window"
+      ],
+      "workspace": [
+        "ইনটিগ্রেটেড ডেভলপমেন্ট ইনভাইরনমেন্ট",
+        "Q13741"
+      ]
+    },
+    "br": {
+      "action": [
+        "Gwered",
+        "po/br.po#Action"
+      ],
+      "choose": [
+        "Diuzañ ur restr",
+        "po/br.po#Select a File"
+      ],
+      "file": [
+        "Restr",
+        "po/br.po#File"
+      ],
+      "label": [
+        "Skritellig",
+        "po-properties/br.po#Label"
+      ],
+      "name": [
+        "Anv",
+        "po/br.po#Name"
+      ],
+      "open": [
+        "Digeriñ",
+        "po/br.po#_Open"
+      ],
+      "path": [
+        "Treug",
+        "po/br.po#Path"
+      ],
+      "save": [
+        "Enrollañ",
+        "po/br.po#_Save"
+      ],
+      "size": [
+        "Ment",
+        "po/br.po#Size"
+      ],
+      "text": [
+        "Testenn",
+        "po-properties/br.po#Text"
+      ],
+      "window": [
+        "Prenestr",
+        "po-properties/br.po#Window"
+      ]
+    },
+    "bs": {
+      "action": [
+        "Radnja",
+        "po/bs.po#Action"
+      ],
+      "choose": [
+        "Izaberite datoteku",
+        "po/bs.po#Select a File"
+      ],
+      "directory": [
+        "direktorij",
+        "Q201456"
+      ],
+      "file": [
+        "Datoteka",
+        "po/bs.po#File"
+      ],
+      "label": [
+        "Oznaka",
+        "po-properties/bs.po#Label"
+      ],
+      "open": [
+        "Otvori",
+        "po/bs.po#_Open"
+      ],
+      "save": [
+        "Spremi",
+        "po/bs.po#_Save"
+      ],
+      "source": [
+        "izvorni kod",
+        "Q128751"
+      ],
+      "text": [
+        "Tekst",
+        "po-properties/bs.po#Text"
+      ],
+      "window": [
+        "Prozor",
+        "po-properties/bs.po#Window"
+      ]
+    },
+    "ca": {
+      "action": [
+        "Acció",
+        "po/ca.po#Action"
+      ],
+      "address": [
+        "direcció de xarxa",
+        "Q4418000"
+      ],
+      "button": [
+        "botó",
+        "Q1335171"
+      ],
+      "choose": [
+        "Seleccioneu un fitxer",
+        "po/ca.po#Select a File"
+      ],
+      "chooser": [
+        "Giny de selecció de fitxers",
+        "po/ca.po#File Chooser Widget"
+      ],
+      "command": [
+        "ordre",
+        "Q1079196"
+      ],
+      "directory": [
+        "directori",
+        "Q201456"
+      ],
+      "event": [
+        "esdeveniment",
+        "Q3291944"
+      ],
+      "file": [
+        "Fitxer",
+        "po/ca.po#File"
+      ],
+      "label": [
+        "Etiqueta",
+        "po-properties/ca.po#Label"
+      ],
+      "name": [
+        "Nom",
+        "po/ca.po#Name"
+      ],
+      "open": [
+        "Obre",
+        "po/ca.po#_Open"
+      ],
+      "panel": [
+        "tauler",
+        "Q7130810"
+      ],
+      "path": [
+        "Camí",
+        "po/ca.po#Path"
+      ],
+      "process": [
+        "procés informàtic",
+        "Q205663"
+      ],
+      "save": [
+        "Desa",
+        "po/ca.po#_Save"
+      ],
+      "size": [
+        "Mida",
+        "po/ca.po#Size"
+      ],
+      "source": [
+        "codi font",
+        "Q128751"
+      ],
+      "terminal": [
+        "emulador de terminal",
+        "Q1071233"
+      ],
+      "thread": [
+        "fil d'execució",
+        "Q213092"
+      ],
+      "toolbar": [
+        "barra d'eines",
+        "Q371434"
+      ],
+      "window": [
+        "Finestra",
+        "po-properties/ca.po#Window"
+      ],
+      "workspace": [
+        "entorn integrat de desenvolupament",
+        "Q13741"
+      ]
+    },
+    "ckb": {
+      "action": [
+        "کردار",
+        "po/ckb.po#Action"
+      ],
+      "file": [
+        "پەڕگە",
+        "po/ckb.po#File"
+      ],
+      "name": [
+        "ناو",
+        "po/ckb.po#Name"
+      ],
+      "open": [
+        "ـبیکەرەوە",
+        "po/ckb.po#_Open"
+      ],
+      "path": [
+        "ڕیڕەو",
+        "po/ckb.po#Path"
+      ],
+      "size": [
+        "قەبارە",
+        "po/ckb.po#Size"
+      ],
+      "source": [
+        "کۆدی سەرچاوە",
+        "Q128751"
+      ],
+      "workspace": [
+        "ئای دی ئی",
+        "Q13741"
+      ]
+    },
+    "crh": {
+      "choose": [
+        "Bir Dosye Sayla",
+        "po/crh.po#Select a File"
+      ],
+      "file": [
+        "Dosye",
+        "po/crh.po#File"
+      ],
+      "label": [
+        "Etiket",
+        "po-properties/crh.po#Label"
+      ],
+      "name": [
+        "İsim",
+        "po/crh.po#Name"
+      ],
+      "size": [
+        "Ölçü",
+        "po/crh.po#Size"
+      ],
+      "text": [
+        "Metin",
+        "po-properties/crh.po#Text"
+      ],
+      "window": [
+        "Pencere",
+        "po-properties/crh.po#Window"
+      ]
+    },
+    "cs": {
+      "action": [
+        "Akce",
+        "po/cs.po#Action"
+      ],
+      "address": [
+        "síťová adresa",
+        "Q4418000"
+      ],
+      "button": [
+        "tlačítko",
+        "Q1335171"
+      ],
+      "choose": [
+        "Vyberte soubor",
+        "po/cs.po#Select a File"
+      ],
+      "chooser": [
+        "Widget pro výběr souboru",
+        "po/cs.po#File Chooser Widget"
+      ],
+      "command": [
+        "příkaz",
+        "Q1079196"
+      ],
+      "directory": [
+        "adresář",
+        "Q201456"
+      ],
+      "file": [
+        "Soubor",
+        "po/cs.po#File"
+      ],
+      "label": [
+        "Popis",
+        "po-properties/cs.po#Label"
+      ],
+      "name": [
+        "Název",
+        "po/cs.po#Name"
+      ],
+      "open": [
+        "Otevřít",
+        "po/cs.po#_Open"
+      ],
+      "path": [
+        "Cesta",
+        "po/cs.po#Path"
+      ],
+      "port": [
+        "síťový port",
+        "Q858321"
+      ],
+      "process": [
+        "proces",
+        "Q205663"
+      ],
+      "save": [
+        "Uložit",
+        "po/cs.po#_Save"
+      ],
+      "size": [
+        "Velikost",
+        "po/cs.po#Size"
+      ],
+      "source": [
+        "zdrojový kód",
+        "Q128751"
+      ],
+      "terminal": [
+        "emulátor terminálu",
+        "Q1071233"
+      ],
+      "thread": [
+        "vlákno",
+        "Q213092"
+      ],
+      "toolbar": [
+        "Panel nástrojů",
+        "Q371434"
+      ],
+      "window": [
+        "Okno",
+        "po-properties/cs.po#Window"
+      ],
+      "workspace": [
+        "vývojové prostředí",
+        "Q13741"
+      ]
+    },
+    "cv": {
+      "file": [
+        "файл",
+        "Q82753"
+      ]
+    },
+    "cy": {
+      "file": [
+        "Ffeil",
+        "po/cy.po#File"
+      ],
+      "name": [
+        "Enw",
+        "po/cy.po#Name"
+      ],
+      "size": [
+        "Maint",
+        "po/cy.po#Size"
+      ],
+      "source": [
+        "Cod ffynhonnell",
+        "Q128751"
+      ],
+      "text": [
+        "Testun",
+        "po-properties/cy.po#Text"
+      ]
+    },
+    "da": {
+      "action": [
+        "Handling",
+        "po/da.po#Action"
+      ],
+      "choose": [
+        "Vælg en fil",
+        "po/da.po#Select a File"
+      ],
+      "chooser": [
+        "Filvælgerkontrol",
+        "po/da.po#File Chooser Widget"
+      ],
+      "command": [
+        "kommando",
+        "Q1079196"
+      ],
+      "directory": [
+        "mappe",
+        "Q201456"
+      ],
+      "file": [
+        "Fil",
+        "po/da.po#File"
+      ],
+      "label": [
+        "Etiket",
+        "po-properties/da.po#Label"
+      ],
+      "name": [
+        "Navn",
+        "po/da.po#Name"
+      ],
+      "open": [
+        "Åbn",
+        "po/da.po#_Open"
+      ],
+      "path": [
+        "Sti",
+        "po/da.po#Path"
+      ],
+      "port": [
+        "Ip-port",
+        "Q858321"
+      ],
+      "process": [
+        "proces",
+        "Q205663"
+      ],
+      "save": [
+        "Gem",
+        "po/da.po#_Save"
+      ],
+      "size": [
+        "Størrelse",
+        "po/da.po#Size"
+      ],
+      "source": [
+        "kildekode",
+        "Q128751"
+      ],
+      "text": [
+        "Tekst",
+        "po-properties/da.po#Text"
+      ],
+      "thread": [
+        "Tråd",
+        "Q213092"
+      ],
+      "toolbar": [
+        "værktøjslinje",
+        "Q371434"
+      ],
+      "window": [
+        "Vindue",
+        "po-properties/da.po#Window"
+      ],
+      "workspace": [
+        "integreret udviklingsmiljø",
+        "Q13741"
+      ]
+    },
+    "de": {
+      "action": [
+        "Aktion",
+        "po/de.po#Action"
+      ],
+      "address": [
+        "Netzwerkadresse",
+        "Q4418000"
+      ],
+      "button": [
+        "Schaltfläche",
+        "Q1335171"
+      ],
+      "choose": [
+        "Datei auswählen",
+        "po/de.po#Select a File"
+      ],
+      "chooser": [
+        "Dateiauswähler-Widget",
+        "po/de.po#File Chooser Widget"
+      ],
+      "command": [
+        "Befehl",
+        "Q1079196"
+      ],
+      "event": [
+        "Ereignis",
+        "Q3291944"
+      ],
+      "file": [
+        "Datei",
+        "po/de.po#File"
+      ],
+      "label": [
+        "Beschriftung",
+        "po-properties/de.po#Label"
+      ],
+      "open": [
+        "Öffnen",
+        "po/de.po#_Open"
+      ],
+      "path": [
+        "Pfad",
+        "po/de.po#Path"
+      ],
+      "process": [
+        "Prozess",
+        "Q205663"
+      ],
+      "result": [
+        "Return Code",
+        "Q2553232"
+      ],
+      "save": [
+        "Speichern",
+        "po/de.po#_Save"
+      ],
+      "size": [
+        "Größe",
+        "po/de.po#Size"
+      ],
+      "source": [
+        "Quelltext",
+        "Q128751"
+      ],
+      "terminal": [
+        "Terminalemulation",
+        "Q1071233"
+      ],
+      "toolbar": [
+        "Symbolleiste",
+        "Q371434"
+      ],
+      "window": [
+        "Fenster",
+        "po-properties/de.po#Window"
+      ],
+      "workspace": [
+        "IDE",
+        "Q13741"
+      ]
+    },
+    "dz": {
+      "file": [
+        "ཡིག་སྣོད།",
+        "po/dz.po#File"
+      ],
+      "label": [
+        "ཁ་ཡིག",
+        "po-properties/dz.po#Label"
+      ],
+      "name": [
+        "མིང༌།",
+        "po/dz.po#Name"
+      ],
+      "size": [
+        "ཚད།",
+        "po/dz.po#Size"
+      ],
+      "text": [
+        "ཚིག་ཡིག",
+        "po-properties/dz.po#Text"
+      ]
+    },
+    "el": {
+      "action": [
+        "Ενέργεια",
+        "po/el.po#Action"
+      ],
+      "choose": [
+        "Επιλέξτε ένα αρχείο",
+        "po/el.po#Select a File"
+      ],
+      "command": [
+        "εντολή",
+        "Q1079196"
+      ],
+      "directory": [
+        "Κατάλογος",
+        "Q201456"
+      ],
+      "file": [
+        "Αρχείο",
+        "po/el.po#File"
+      ],
+      "label": [
+        "Ετικέτα",
+        "po-properties/el.po#Label"
+      ],
+      "name": [
+        "Όνομα",
+        "po/el.po#Name"
+      ],
+      "open": [
+        "Άνοιγμα",
+        "po/el.po#_Open"
+      ],
+      "path": [
+        "Διαδρομή",
+        "po/el.po#Path"
+      ],
+      "port": [
+        "θύρα",
+        "Q858321"
+      ],
+      "process": [
+        "Διεργασία",
+        "Q205663"
+      ],
+      "save": [
+        "Αποθήκευση",
+        "po/el.po#_Save"
+      ],
+      "size": [
+        "Μέγεθος",
+        "po/el.po#Size"
+      ],
+      "source": [
+        "πηγαίος κώδικας",
+        "Q128751"
+      ],
+      "terminal": [
+        "εξομοιωτής τερματικού",
+        "Q1071233"
+      ],
+      "text": [
+        "Κείμενο",
+        "po-properties/el.po#Text"
+      ],
+      "thread": [
+        "Νήμα",
+        "Q213092"
+      ],
+      "window": [
+        "Παράθυρο",
+        "po-properties/el.po#Window"
+      ],
+      "workspace": [
+        "ολοκληρωμένο περιβάλλον ανάπτυξης",
+        "Q13741"
+      ]
+    },
+    "eo": {
+      "action": [
+        "Ago",
+        "po/eo.po#Action"
+      ],
+      "address": [
+        "retadreso",
+        "Q4418000"
+      ],
+      "button": [
+        "butono",
+        "Q1335171"
+      ],
+      "choose": [
+        "Elekti dosieron",
+        "po/eo.po#Select a File"
+      ],
+      "chooser": [
+        "Fenestraĵo por dosierelektilo",
+        "po/eo.po#File Chooser Widget"
+      ],
+      "command": [
+        "komando",
+        "Q1079196"
+      ],
+      "directory": [
+        "dosierujo",
+        "Q201456"
+      ],
+      "event": [
+        "evento",
+        "Q3291944"
+      ],
+      "file": [
+        "Dosiero",
+        "po/eo.po#File"
+      ],
+      "label": [
+        "Etikedo",
+        "po-properties/eo.po#Label"
+      ],
+      "name": [
+        "Nomo",
+        "po/eo.po#Name"
+      ],
+      "open": [
+        "Malfermi",
+        "po/eo.po#_Open"
+      ],
+      "path": [
+        "Vojo",
+        "po/eo.po#Path"
+      ],
+      "port": [
+        "pordo",
+        "Q858321"
+      ],
+      "process": [
+        "komputila procezo",
+        "Q205663"
+      ],
+      "result": [
+        "elirstato",
+        "Q2553232"
+      ],
+      "save": [
+        "Konservi",
+        "po/eo.po#_Save"
+      ],
+      "size": [
+        "Grando",
+        "po/eo.po#Size"
+      ],
+      "source": [
+        "fontkodo",
+        "Q128751"
+      ],
+      "terminal": [
+        "termalimitilo",
+        "Q1071233"
+      ],
+      "text": [
+        "Teksto",
+        "po-properties/eo.po#Text"
+      ],
+      "thread": [
+        "fadeno",
+        "Q213092"
+      ],
+      "toolbar": [
+        "ilobreto",
+        "Q371434"
+      ],
+      "window": [
+        "Fenestro",
+        "po-properties/eo.po#Window"
+      ],
+      "workspace": [
+        "programada medio",
+        "Q13741"
+      ]
+    },
+    "es": {
+      "action": [
+        "Acción",
+        "po/es.po#Action"
+      ],
+      "address": [
+        "dirección de red",
+        "Q4418000"
+      ],
+      "button": [
+        "botón",
+        "Q1335171"
+      ],
+      "choose": [
+        "Seleccionar un archivo",
+        "po/es.po#Select a File"
+      ],
+      "chooser": [
+        "Widget de selector de archivos",
+        "po/es.po#File Chooser Widget"
+      ],
+      "command": [
+        "comando",
+        "Q1079196"
+      ],
+      "directory": [
+        "directorio",
+        "Q201456"
+      ],
+      "file": [
+        "Archivo",
+        "po/es.po#File"
+      ],
+      "label": [
+        "Etiqueta",
+        "po-properties/es.po#Label"
+      ],
+      "name": [
+        "Nombre",
+        "po/es.po#Name"
+      ],
+      "open": [
+        "Abrir",
+        "po/es.po#_Open"
+      ],
+      "path": [
+        "Ruta",
+        "po/es.po#Path"
+      ],
+      "port": [
+        "puerto",
+        "Q858321"
+      ],
+      "process": [
+        "proceso",
+        "Q205663"
+      ],
+      "result": [
+        "Estado de salida",
+        "Q2553232"
+      ],
+      "save": [
+        "Guardar",
+        "po/es.po#_Save"
+      ],
+      "size": [
+        "Tamaño",
+        "po/es.po#Size"
+      ],
+      "source": [
+        "código fuente",
+        "Q128751"
+      ],
+      "terminal": [
+        "emulador de terminal",
+        "Q1071233"
+      ],
+      "text": [
+        "Texto",
+        "po-properties/es.po#Text"
+      ],
+      "thread": [
+        "Hilo de ejecución",
+        "Q213092"
+      ],
+      "toolbar": [
+        "barra de herramientas",
+        "Q371434"
+      ],
+      "window": [
+        "Ventana",
+        "po-properties/es.po#Window"
+      ],
+      "workspace": [
+        "entorno de desarrollo integrado",
+        "Q13741"
+      ]
+    },
+    "et": {
+      "button": [
+        "graafiline nupp",
+        "Q1335171"
+      ],
+      "choose": [
+        "Faili valimine",
+        "po/et.po#Select a File"
+      ],
+      "command": [
+        "käsk",
+        "Q1079196"
+      ],
+      "directory": [
+        "kaust",
+        "Q201456"
+      ],
+      "file": [
+        "Fail",
+        "po/et.po#File"
+      ],
+      "label": [
+        "Silt",
+        "po-properties/et.po#Label"
+      ],
+      "name": [
+        "Nimi",
+        "po/et.po#Name"
+      ],
+      "open": [
+        "Ava",
+        "po/et.po#_Open"
+      ],
+      "save": [
+        "Salvesta",
+        "po/et.po#_Save"
+      ],
+      "size": [
+        "Suurus",
+        "po/et.po#Size"
+      ],
+      "source": [
+        "lähtekood",
+        "Q128751"
+      ],
+      "text": [
+        "Tekst",
+        "po-properties/et.po#Text"
+      ],
+      "thread": [
+        "Lõim",
+        "Q213092"
+      ],
+      "window": [
+        "Aken",
+        "po-properties/et.po#Window"
+      ],
+      "workspace": [
+        "Integreeritud programmeerimiskeskkond",
+        "Q13741"
+      ]
+    },
+    "eu": {
+      "action": [
+        "Ekintza",
+        "po/eu.po#Action"
+      ],
+      "choose": [
+        "Hautatu fitxategia",
+        "po/eu.po#Select a File"
+      ],
+      "chooser": [
+        "Fitxategi-aukeratzailearen trepeta",
+        "po/eu.po#File Chooser Widget"
+      ],
+      "directory": [
+        "Direktorio",
+        "Q201456"
+      ],
+      "file": [
+        "Fitxategia",
+        "po/eu.po#File"
+      ],
+      "label": [
+        "Etiketa",
+        "po-properties/eu.po#Label"
+      ],
+      "name": [
+        "Izena",
+        "po/eu.po#Name"
+      ],
+      "open": [
+        "Ireki",
+        "po/eu.po#_Open"
+      ],
+      "path": [
+        "Bide-izena",
+        "po/eu.po#Path"
+      ],
+      "port": [
+        "ataka",
+        "Q858321"
+      ],
+      "process": [
+        "Prozesu",
+        "Q205663"
+      ],
+      "save": [
+        "Gorde",
+        "po/eu.po#_Save"
+      ],
+      "size": [
+        "Tamaina",
+        "po/eu.po#Size"
+      ],
+      "source": [
+        "iturburu kode",
+        "Q128751"
+      ],
+      "text": [
+        "Testua",
+        "po-properties/eu.po#Text"
+      ],
+      "toolbar": [
+        "lanabes-barra",
+        "Q371434"
+      ],
+      "window": [
+        "Leihoa",
+        "po-properties/eu.po#Window"
+      ],
+      "workspace": [
+        "Garapen-ingurune integratu",
+        "Q13741"
+      ]
+    },
+    "ext": {
+      "source": [
+        "coigo-huenti",
+        "Q128751"
+      ]
+    },
+    "fa": {
+      "action": [
+        "کنش",
+        "po/fa.po#Action"
+      ],
+      "address": [
+        "نشانی شبکه",
+        "Q4418000"
+      ],
+      "choose": [
+        "یک پرونده انتخاب کنید",
+        "po/fa.po#Select a File"
+      ],
+      "chooser": [
+        "ابزارک گزینشگر پرونده",
+        "po/fa.po#File Chooser Widget"
+      ],
+      "command": [
+        "فرمان",
+        "Q1079196"
+      ],
+      "directory": [
+        "پوشه",
+        "Q201456"
+      ],
+      "event": [
+        "رویداد",
+        "Q3291944"
+      ],
+      "file": [
+        "پرونده",
+        "po/fa.po#File"
+      ],
+      "label": [
+        "برچسب",
+        "po-properties/fa.po#Label"
+      ],
+      "name": [
+        "نام",
+        "po/fa.po#Name"
+      ],
+      "open": [
+        "گشودن",
+        "po/fa.po#_Open"
+      ],
+      "path": [
+        "مسیر",
+        "po/fa.po#Path"
+      ],
+      "port": [
+        "درگاه",
+        "Q858321"
+      ],
+      "process": [
+        "فرآیند",
+        "Q205663"
+      ],
+      "save": [
+        "ذخیره",
+        "po/fa.po#_Save"
+      ],
+      "size": [
+        "اندازه",
+        "po/fa.po#Size"
+      ],
+      "source": [
+        "کد منبع",
+        "Q128751"
+      ],
+      "terminal": [
+        "شبیه ساز پایانه",
+        "Q1071233"
+      ],
+      "text": [
+        "متن",
+        "po-properties/fa.po#Text"
+      ],
+      "thread": [
+        "الگوریتم‌های چندریسمانی",
+        "Q213092"
+      ],
+      "toolbar": [
+        "نوار ابزار",
+        "Q371434"
+      ],
+      "window": [
+        "پنجره",
+        "po-properties/fa.po#Window"
+      ],
+      "workspace": [
+        "محیط یکپارچه توسعه نرم‌افزار",
+        "Q13741"
+      ]
+    },
+    "fi": {
+      "action": [
+        "Toiminto",
+        "po/fi.po#Action"
+      ],
+      "button": [
+        "button",
+        "Q1335171"
+      ],
+      "choose": [
+        "Valitse tiedosto",
+        "po/fi.po#Select a File"
+      ],
+      "directory": [
+        "hakemisto",
+        "Q201456"
+      ],
+      "file": [
+        "Tiedosto",
+        "po/fi.po#File"
+      ],
+      "label": [
+        "Nimiö",
+        "po-properties/fi.po#Label"
+      ],
+      "name": [
+        "Nimi",
+        "po/fi.po#Name"
+      ],
+      "open": [
+        "Avaa",
+        "po/fi.po#_Open"
+      ],
+      "path": [
+        "Polku",
+        "po/fi.po#Path"
+      ],
+      "port": [
+        "portti",
+        "Q858321"
+      ],
+      "process": [
+        "prosessi",
+        "Q205663"
+      ],
+      "save": [
+        "Tallenna",
+        "po/fi.po#_Save"
+      ],
+      "size": [
+        "Koko",
+        "po/fi.po#Size"
+      ],
+      "source": [
+        "lähdekoodi",
+        "Q128751"
+      ],
+      "terminal": [
+        "Pääte-emulaattori",
+        "Q1071233"
+      ],
+      "text": [
+        "Teksti",
+        "po-properties/fi.po#Text"
+      ],
+      "thread": [
+        "säie",
+        "Q213092"
+      ],
+      "window": [
+        "Ikkuna",
+        "po-properties/fi.po#Window"
+      ],
+      "workspace": [
+        "ohjelmointiympäristö",
+        "Q13741"
+      ]
+    },
+    "fr": {
+      "button": [
+        "bouton",
+        "Q1335171"
+      ],
+      "choose": [
+        "Sélectionner un fichier",
+        "po/fr.po#Select a File"
+      ],
+      "chooser": [
+        "Composant du sélecteur de fichiers",
+        "po/fr.po#File Chooser Widget"
+      ],
+      "command": [
+        "commande informatique",
+        "Q1079196"
+      ],
+      "directory": [
+        "répertoire",
+        "Q201456"
+      ],
+      "event": [
+        "événement",
+        "Q3291944"
+      ],
+      "file": [
+        "Fichier",
+        "po/fr.po#File"
+      ],
+      "label": [
+        "Étiquette",
+        "po-properties/fr.po#Label"
+      ],
+      "name": [
+        "Nom",
+        "po/fr.po#Name"
+      ],
+      "open": [
+        "Ouvrir",
+        "po/fr.po#_Open"
+      ],
+      "path": [
+        "Chemin",
+        "po/fr.po#Path"
+      ],
+      "process": [
+        "processus",
+        "Q205663"
+      ],
+      "save": [
+        "Enregistrer",
+        "po/fr.po#_Save"
+      ],
+      "size": [
+        "Taille",
+        "po/fr.po#Size"
+      ],
+      "source": [
+        "code source",
+        "Q128751"
+      ],
+      "terminal": [
+        "émulateur de terminal",
+        "Q1071233"
+      ],
+      "text": [
+        "Texte",
+        "po-properties/fr.po#Text"
+      ],
+      "toolbar": [
+        "barre d'outils",
+        "Q371434"
+      ],
+      "window": [
+        "Fenêtre",
+        "po-properties/fr.po#Window"
+      ],
+      "workspace": [
+        "environnement de développement intégré",
+        "Q13741"
+      ]
+    },
+    "fur": {
+      "action": [
+        "Azion",
+        "po/fur.po#Action"
+      ],
+      "choose": [
+        "Selezione un file",
+        "po/fur.po#Select a File"
+      ],
+      "chooser": [
+        "Widget seletôr file",
+        "po/fur.po#File Chooser Widget"
+      ],
+      "label": [
+        "Etichete",
+        "po-properties/fur.po#Label"
+      ],
+      "name": [
+        "Non",
+        "po/fur.po#Name"
+      ],
+      "open": [
+        "Vierç",
+        "po/fur.po#_Open"
+      ],
+      "path": [
+        "Percors",
+        "po/fur.po#Path"
+      ],
+      "save": [
+        "Salve",
+        "po/fur.po#_Save"
+      ],
+      "size": [
+        "Dimension",
+        "po/fur.po#Size"
+      ],
+      "text": [
+        "Test",
+        "po-properties/fur.po#Text"
+      ],
+      "window": [
+        "Barcon",
+        "po-properties/fur.po#Window"
+      ]
+    },
+    "fy": {
+      "file": [
+        "triem",
+        "Q82753"
+      ],
+      "port": [
+        "poarte",
+        "Q858321"
+      ]
+    },
+    "ga": {
+      "address": [
+        "seoladh líonra",
+        "Q4418000"
+      ],
+      "choose": [
+        "Roghnaigh Comhad",
+        "po/ga.po#Select a File"
+      ],
+      "command": [
+        "ordú",
+        "Q1079196"
+      ],
+      "directory": [
+        "eolaire",
+        "Q201456"
+      ],
+      "file": [
+        "Comhad",
+        "po/ga.po#File"
+      ],
+      "label": [
+        "Leibéil",
+        "po-properties/ga.po#Label"
+      ],
+      "name": [
+        "Ainm",
+        "po/ga.po#Name"
+      ],
+      "open": [
+        "Oscail",
+        "po/ga.po#_Open"
+      ],
+      "process": [
+        "próiseas",
+        "Q205663"
+      ],
+      "source": [
+        "cód foinseach",
+        "Q128751"
+      ],
+      "text": [
+        "Téacs",
+        "po-properties/ga.po#Text"
+      ],
+      "window": [
+        "Fuinneog",
+        "po-properties/ga.po#Window"
+      ]
+    },
+    "gd": {
+      "action": [
+        "Gnìomh",
+        "po/gd.po#Action"
+      ],
+      "choose": [
+        "Tagh faidhle",
+        "po/gd.po#Select a File"
+      ],
+      "file": [
+        "Faidhle",
+        "po/gd.po#File"
+      ],
+      "label": [
+        "Leubail",
+        "po-properties/gd.po#Label"
+      ],
+      "name": [
+        "Ainm",
+        "po/gd.po#Name"
+      ],
+      "open": [
+        "Fosgail",
+        "po/gd.po#_Open"
+      ],
+      "path": [
+        "Slighe",
+        "po/gd.po#Path"
+      ],
+      "save": [
+        "Sàbhail",
+        "po/gd.po#_Save"
+      ],
+      "size": [
+        "Meud",
+        "po/gd.po#Size"
+      ],
+      "text": [
+        "Teacsa",
+        "po-properties/gd.po#Text"
+      ],
+      "window": [
+        "Uinneag",
+        "po-properties/gd.po#Window"
+      ]
+    },
+    "gl": {
+      "action": [
+        "Acción",
+        "po/gl.po#Action"
+      ],
+      "address": [
+        "enderezo de rede",
+        "Q4418000"
+      ],
+      "choose": [
+        "Seleccionar un ficheiro",
+        "po/gl.po#Select a File"
+      ],
+      "chooser": [
+        "Trebello do Selector de ficheiros",
+        "po/gl.po#File Chooser Widget"
+      ],
+      "command": [
+        "comando informático",
+        "Q1079196"
+      ],
+      "directory": [
+        "directorio",
+        "Q201456"
+      ],
+      "file": [
+        "Ficheiro",
+        "po/gl.po#File"
+      ],
+      "label": [
+        "Etiqueta",
+        "po-properties/gl.po#Label"
+      ],
+      "name": [
+        "Nome",
+        "po/gl.po#Name"
+      ],
+      "open": [
+        "Abrir",
+        "po/gl.po#_Open"
+      ],
+      "path": [
+        "Ruta",
+        "po/gl.po#Path"
+      ],
+      "process": [
+        "proceso",
+        "Q205663"
+      ],
+      "save": [
+        "Gardar",
+        "po/gl.po#_Save"
+      ],
+      "size": [
+        "Tamaño",
+        "po/gl.po#Size"
+      ],
+      "source": [
+        "código fonte",
+        "Q128751"
+      ],
+      "text": [
+        "Texto",
+        "po-properties/gl.po#Text"
+      ],
+      "window": [
+        "Xanela",
+        "po-properties/gl.po#Window"
+      ],
+      "workspace": [
+        "contorna de desenvolvemento integrado",
+        "Q13741"
+      ]
+    },
+    "gu": {
+      "action": [
+        "ક્રિયા",
+        "po/gu.po#Action"
+      ],
+      "choose": [
+        "ફાઈલ પસંદ કરો",
+        "po/gu.po#Select a File"
+      ],
+      "file": [
+        "ફાઈલ",
+        "po/gu.po#File"
+      ],
+      "label": [
+        "લેબલ",
+        "po-properties/gu.po#Label"
+      ],
+      "name": [
+        "નામ",
+        "po/gu.po#Name"
+      ],
+      "open": [
+        "ખોલો",
+        "po/gu.po#_Open"
+      ],
+      "path": [
+        "પાથ",
+        "po/gu.po#Path"
+      ],
+      "save": [
+        "સંગ્રહ કરો",
+        "po/gu.po#_Save"
+      ],
+      "size": [
+        "માપ",
+        "po/gu.po#Size"
+      ],
+      "text": [
+        "લખાણ",
+        "po-properties/gu.po#Text"
+      ],
+      "window": [
+        "વિન્ડો",
+        "po-properties/gu.po#Window"
+      ]
+    },
+    "ha": {
+      "file": [
+        "shafin komfuta",
+        "Q82753"
+      ]
+    },
+    "hak": {
+      "source": [
+        "Ngièn-sṳ́-mâ",
+        "Q128751"
+      ]
+    },
+    "he": {
+      "action": [
+        "פעולה",
+        "po/he.po#Action"
+      ],
+      "address": [
+        "כתובת רשת",
+        "Q4418000"
+      ],
+      "button": [
+        "כפתור גרפי",
+        "Q1335171"
+      ],
+      "choose": [
+        "בחירת קובץ",
+        "po/he.po#Select a File"
+      ],
+      "chooser": [
+        "וידג׳ט בורר קבצים",
+        "po/he.po#File Chooser Widget"
+      ],
+      "command": [
+        "פקודה",
+        "Q1079196"
+      ],
+      "directory": [
+        "תיקיית קבצים",
+        "Q201456"
+      ],
+      "file": [
+        "קובץ",
+        "po/he.po#File"
+      ],
+      "name": [
+        "שם",
+        "po/he.po#Name"
+      ],
+      "open": [
+        "פתיחה",
+        "po/he.po#_Open"
+      ],
+      "path": [
+        "נתיב",
+        "po/he.po#Path"
+      ],
+      "port": [
+        "פורט",
+        "Q858321"
+      ],
+      "process": [
+        "תהליך",
+        "Q205663"
+      ],
+      "result": [
+        "ערך יציאה",
+        "Q2553232"
+      ],
+      "save": [
+        "שמירה",
+        "po/he.po#_Save"
+      ],
+      "size": [
+        "גודל",
+        "po/he.po#Size"
+      ],
+      "source": [
+        "קוד מקור",
+        "Q128751"
+      ],
+      "terminal": [
+        "מדמה מסוף",
+        "Q1071233"
+      ],
+      "thread": [
+        "תהליכון",
+        "Q213092"
+      ],
+      "toolbar": [
+        "סרגל כלים",
+        "Q371434"
+      ],
+      "window": [
+        "חלון",
+        "Q835016"
+      ],
+      "workspace": [
+        "סביבת פיתוח משולבת",
+        "Q13741"
+      ]
+    },
+    "hi": {
+      "action": [
+        "क्रिया",
+        "po/hi.po#Action"
+      ],
+      "choose": [
+        "एक फ़ाइल चुनें",
+        "po/hi.po#Select a File"
+      ],
+      "directory": [
+        "फोल्डर",
+        "Q201456"
+      ],
+      "file": [
+        "फ़ाइल",
+        "po/hi.po#File"
+      ],
+      "label": [
+        "लेबल",
+        "po-properties/hi.po#Label"
+      ],
+      "name": [
+        "नाम",
+        "po/hi.po#Name"
+      ],
+      "open": [
+        "खोलें",
+        "po/hi.po#_Open"
+      ],
+      "path": [
+        "पथ",
+        "po/hi.po#Path"
+      ],
+      "process": [
+        "प्रक्रिया",
+        "Q205663"
+      ],
+      "save": [
+        "सहेजें",
+        "po/hi.po#_Save"
+      ],
+      "size": [
+        "आकार",
+        "po/hi.po#Size"
+      ],
+      "source": [
+        "मूल कोड",
+        "Q128751"
+      ],
+      "text": [
+        "पाठ",
+        "po-properties/hi.po#Text"
+      ],
+      "window": [
+        "विंडो",
+        "po-properties/hi.po#Window"
+      ],
+      "workspace": [
+        "एकीकृत विकास परिवेश",
+        "Q13741"
+      ]
+    },
+    "hr": {
+      "action": [
+        "Radnja",
+        "po/hr.po#Action"
+      ],
+      "choose": [
+        "Odaberi datoteku",
+        "po/hr.po#Select a File"
+      ],
+      "chooser": [
+        "Widget odabiratelja datoteke",
+        "po/hr.po#File Chooser Widget"
+      ],
+      "command": [
+        "naredba",
+        "Q1079196"
+      ],
+      "directory": [
+        "direktorij",
+        "Q201456"
+      ],
+      "file": [
+        "Datoteka",
+        "po/hr.po#File"
+      ],
+      "label": [
+        "Oznaka",
+        "po-properties/hr.po#Label"
+      ],
+      "name": [
+        "Naziv",
+        "po/hr.po#Name"
+      ],
+      "open": [
+        "Otvori",
+        "po/hr.po#_Open"
+      ],
+      "path": [
+        "Putanja",
+        "po/hr.po#Path"
+      ],
+      "port": [
+        "mrežni priključak",
+        "Q858321"
+      ],
+      "process": [
+        "Proces",
+        "Q205663"
+      ],
+      "save": [
+        "Spremi",
+        "po/hr.po#_Save"
+      ],
+      "size": [
+        "Veličina",
+        "po/hr.po#Size"
+      ],
+      "source": [
+        "izvorni kod",
+        "Q128751"
+      ],
+      "text": [
+        "Tekst",
+        "po-properties/hr.po#Text"
+      ],
+      "window": [
+        "Prozor",
+        "po-properties/hr.po#Window"
+      ]
+    },
+    "hu": {
+      "action": [
+        "Művelet",
+        "po/hu.po#Action"
+      ],
+      "address": [
+        "hálózati cím",
+        "Q4418000"
+      ],
+      "choose": [
+        "Válasszon ki egy fájlt",
+        "po/hu.po#Select a File"
+      ],
+      "chooser": [
+        "Fájlválasztó felületi elem",
+        "po/hu.po#File Chooser Widget"
+      ],
+      "command": [
+        "parancs",
+        "Q1079196"
+      ],
+      "directory": [
+        "könyvtár",
+        "Q201456"
+      ],
+      "event": [
+        "esemény",
+        "Q3291944"
+      ],
+      "file": [
+        "Fájl",
+        "po/hu.po#File"
+      ],
+      "label": [
+        "Címke",
+        "po-properties/hu.po#Label"
+      ],
+      "name": [
+        "Név",
+        "po/hu.po#Name"
+      ],
+      "open": [
+        "Megnyitás",
+        "po/hu.po#_Open"
+      ],
+      "path": [
+        "Útvonal",
+        "po/hu.po#Path"
+      ],
+      "process": [
+        "folyamat",
+        "Q205663"
+      ],
+      "save": [
+        "Mentés",
+        "po/hu.po#_Save"
+      ],
+      "size": [
+        "Méret",
+        "po/hu.po#Size"
+      ],
+      "source": [
+        "forráskód",
+        "Q128751"
+      ],
+      "terminal": [
+        "terminálemulátor",
+        "Q1071233"
+      ],
+      "text": [
+        "Szöveg",
+        "po-properties/hu.po#Text"
+      ],
+      "thread": [
+        "szál",
+        "Q213092"
+      ],
+      "window": [
+        "Ablak",
+        "po-properties/hu.po#Window"
+      ],
+      "workspace": [
+        "integrált fejlesztői környezet",
+        "Q13741"
+      ]
+    },
+    "hy": {
+      "file": [
+        "Ֆայլ",
+        "po/hy.po#File"
+      ],
+      "label": [
+        "Պիտակ",
+        "po-properties/hy.po#Label"
+      ],
+      "name": [
+        "Անվանում",
+        "po/hy.po#Name"
+      ],
+      "size": [
+        "Չափս",
+        "po/hy.po#Size"
+      ],
+      "source": [
+        "Ելակետային կոդ",
+        "Q128751"
+      ],
+      "text": [
+        "Տեքստ",
+        "po-properties/hy.po#Text"
+      ],
+      "window": [
+        "Պատուհան",
+        "po-properties/hy.po#Window"
+      ],
+      "workspace": [
+        "զարգացման ինտեգրված միջավայր",
+        "Q13741"
+      ]
+    },
+    "ia": {
+      "choose": [
+        "Seliger un file",
+        "po/ia.po#Select a File"
+      ],
+      "directory": [
+        "Directorio",
+        "Q201456"
+      ],
+      "file": [
+        "file",
+        "Q82753"
+      ],
+      "name": [
+        "Nomine",
+        "po/ia.po#Name"
+      ],
+      "process": [
+        "Processo",
+        "Q205663"
+      ],
+      "size": [
+        "Dimension",
+        "po/ia.po#Size"
+      ],
+      "thread": [
+        "Filo",
+        "Q213092"
+      ]
+    },
+    "id": {
+      "action": [
+        "Aksi",
+        "po/id.po#Action"
+      ],
+      "button": [
+        "tombol perintah",
+        "Q1335171"
+      ],
+      "choose": [
+        "Pilih Berkas",
+        "po/id.po#Select a File"
+      ],
+      "chooser": [
+        "Widget Pemilih Berkas",
+        "po/id.po#File Chooser Widget"
+      ],
+      "command": [
+        "perintah",
+        "Q1079196"
+      ],
+      "directory": [
+        "Direktori",
+        "Q201456"
+      ],
+      "file": [
+        "Berkas",
+        "po/id.po#File"
+      ],
+      "name": [
+        "Nama",
+        "po/id.po#Name"
+      ],
+      "open": [
+        "Buka",
+        "po/id.po#_Open"
+      ],
+      "port": [
+        "porta",
+        "Q858321"
+      ],
+      "process": [
+        "Proses",
+        "Q205663"
+      ],
+      "save": [
+        "Simpan",
+        "po/id.po#_Save"
+      ],
+      "size": [
+        "Ukuran",
+        "po/id.po#Size"
+      ],
+      "source": [
+        "kode sumber",
+        "Q128751"
+      ],
+      "terminal": [
+        "emulator terminal",
+        "Q1071233"
+      ],
+      "text": [
+        "Teks",
+        "po-properties/id.po#Text"
+      ],
+      "thread": [
+        "Utas",
+        "Q213092"
+      ],
+      "toolbar": [
+        "bilah alat",
+        "Q371434"
+      ],
+      "window": [
+        "Jendela",
+        "po-properties/id.po#Window"
+      ],
+      "workspace": [
+        "Lingkungan pengembangan terpadu",
+        "Q13741"
+      ]
+    },
+    "ie": {
+      "label": [
+        "Etiquette",
+        "po-properties/ie.po#Label"
+      ],
+      "name": [
+        "Nómine",
+        "po/ie.po#Name"
+      ],
+      "open": [
+        "Aperter",
+        "po/ie.po#_Open"
+      ],
+      "path": [
+        "Rute",
+        "po/ie.po#Path"
+      ],
+      "save": [
+        "Gardar",
+        "po/ie.po#_Save"
+      ],
+      "size": [
+        "Grandore",
+        "po/ie.po#Size"
+      ],
+      "text": [
+        "Textu",
+        "po-properties/ie.po#Text"
+      ],
+      "window": [
+        "Fenestre",
+        "po-properties/ie.po#Window"
+      ]
+    },
+    "ig": {
+      "file": [
+        "orfor",
+        "Q82753"
+      ]
+    },
+    "ilo": {
+      "source": [
+        "Taudan a kodigo",
+        "Q128751"
+      ]
+    },
+    "io": {
+      "button": [
+        "butono",
+        "Q1335171"
+      ],
+      "file": [
+        "Dokumento",
+        "po/io.po#File"
+      ],
+      "name": [
+        "Nomo",
+        "po/io.po#Name"
+      ],
+      "size": [
+        "Grandeso",
+        "po/io.po#Size"
+      ],
+      "source": [
+        "Fontokodexo",
+        "Q128751"
+      ],
+      "workspace": [
+        "Integrigita programala environmento",
+        "Q13741"
+      ]
+    },
+    "is": {
+      "action": [
+        "Aðgerð",
+        "po/is.po#Action"
+      ],
+      "directory": [
+        "Mappa",
+        "Q201456"
+      ],
+      "file": [
+        "tölvuskrá",
+        "Q82753"
+      ],
+      "label": [
+        "Skýring",
+        "po-properties/is.po#Label"
+      ],
+      "name": [
+        "Heiti",
+        "po/is.po#Name"
+      ],
+      "process": [
+        "ferli",
+        "Q205663"
+      ],
+      "size": [
+        "Stærð",
+        "po/is.po#Size"
+      ],
+      "text": [
+        "Texti",
+        "po-properties/is.po#Text"
+      ],
+      "thread": [
+        "Þráður",
+        "Q213092"
+      ],
+      "window": [
+        "Gluggi",
+        "Q835016"
+      ]
+    },
+    "it": {
+      "action": [
+        "Azione",
+        "po/it.po#Action"
+      ],
+      "address": [
+        "indirizzo di rete",
+        "Q4418000"
+      ],
+      "button": [
+        "command button",
+        "Q1335171"
+      ],
+      "choose": [
+        "Selezionare un file",
+        "po/it.po#Select a File"
+      ],
+      "chooser": [
+        "Widget scelta file",
+        "po/it.po#File Chooser Widget"
+      ],
+      "command": [
+        "comando",
+        "Q1079196"
+      ],
+      "directory": [
+        "cartella",
+        "Q201456"
+      ],
+      "event": [
+        "evento computazionale",
+        "Q3291944"
+      ],
+      "file": [
+        "file",
+        "Q82753"
+      ],
+      "label": [
+        "Etichetta",
+        "po-properties/it.po#Label"
+      ],
+      "name": [
+        "Nome",
+        "po/it.po#Name"
+      ],
+      "open": [
+        "Apri",
+        "po/it.po#_Open"
+      ],
+      "path": [
+        "Percorso",
+        "po/it.po#Path"
+      ],
+      "port": [
+        "porta",
+        "Q858321"
+      ],
+      "process": [
+        "processo",
+        "Q205663"
+      ],
+      "result": [
+        "Valore di uscita",
+        "Q2553232"
+      ],
+      "save": [
+        "Salva",
+        "po/it.po#_Save"
+      ],
+      "size": [
+        "Dimensione",
+        "po/it.po#Size"
+      ],
+      "source": [
+        "codice sorgente",
+        "Q128751"
+      ],
+      "terminal": [
+        "terminale virtuale",
+        "Q1071233"
+      ],
+      "text": [
+        "Testo",
+        "po-properties/it.po#Text"
+      ],
+      "toolbar": [
+        "barra degli strumenti",
+        "Q371434"
+      ],
+      "window": [
+        "Finestra",
+        "po-properties/it.po#Window"
+      ],
+      "workspace": [
+        "ambiente di sviluppo integrato",
+        "Q13741"
+      ]
+    },
+    "ja": {
+      "action": [
+        "アクション",
+        "po/ja.po#Action"
+      ],
+      "address": [
+        "ネットワークのアドレス",
+        "Q4418000"
+      ],
+      "button": [
+        "ボタン",
+        "Q1335171"
+      ],
+      "choose": [
+        "ファイルを選択",
+        "po/ja.po#Select a File"
+      ],
+      "chooser": [
+        "ファイルダイアログ",
+        "Q2923097"
+      ],
+      "command": [
+        "コマンド",
+        "Q1079196"
+      ],
+      "directory": [
+        "ディレクトリ",
+        "Q201456"
+      ],
+      "file": [
+        "ファイル",
+        "po/ja.po#File"
+      ],
+      "label": [
+        "ラベル",
+        "po-properties/ja.po#Label"
+      ],
+      "name": [
+        "名前",
+        "po/ja.po#Name"
+      ],
+      "open": [
+        "開く",
+        "po/ja.po#_Open"
+      ],
+      "path": [
+        "パス",
+        "po/ja.po#Path"
+      ],
+      "port": [
+        "ポート",
+        "Q858321"
+      ],
+      "process": [
+        "プロセス",
+        "Q205663"
+      ],
+      "result": [
+        "終了ステータス",
+        "Q2553232"
+      ],
+      "save": [
+        "保存",
+        "po/ja.po#_Save"
+      ],
+      "size": [
+        "サイズ",
+        "po/ja.po#Size"
+      ],
+      "source": [
+        "ソースコード",
+        "Q128751"
+      ],
+      "terminal": [
+        "端末エミュレータ",
+        "Q1071233"
+      ],
+      "text": [
+        "ラベル",
+        "po-properties/ja.po#Text"
+      ],
+      "thread": [
+        "スレッド",
+        "Q213092"
+      ],
+      "toolbar": [
+        "ツールバー",
+        "Q371434"
+      ],
+      "window": [
+        "ウィンドウの種別",
+        "po-properties/ja.po#Window"
+      ],
+      "workspace": [
+        "統合開発環境",
+        "Q13741"
+      ]
+    },
+    "ka": {
+      "action": [
+        "ქმედება",
+        "po/ka.po#Action"
+      ],
+      "choose": [
+        "ფაილის არჩევა",
+        "po/ka.po#Select a File"
+      ],
+      "chooser": [
+        "ფაილის ამრჩევი ვიჯეტი",
+        "po/ka.po#File Chooser Widget"
+      ],
+      "file": [
+        "ფაილი",
+        "po/ka.po#File"
+      ],
+      "label": [
+        "ჭდე",
+        "po-properties/ka.po#Label"
+      ],
+      "name": [
+        "სახელი",
+        "po/ka.po#Name"
+      ],
+      "open": [
+        "გახსნა",
+        "po/ka.po#_Open"
+      ],
+      "path": [
+        "კონტური",
+        "po/ka.po#Path"
+      ],
+      "save": [
+        "შენახვა",
+        "po/ka.po#_Save"
+      ],
+      "size": [
+        "ზომა",
+        "po/ka.po#Size"
+      ],
+      "text": [
+        "ტექსტი",
+        "po-properties/ka.po#Text"
+      ],
+      "window": [
+        "ფანჯარა",
+        "po-properties/ka.po#Window"
+      ],
+      "workspace": [
+        "ინტეგრირებული პროექტირების გარემო",
+        "Q13741"
+      ]
+    },
+    "kaa": {
+      "source": [
+        "derek kodı",
+        "Q128751"
+      ]
+    },
+    "kab": {
+      "action": [
+        "Tigawt",
+        "po/kab.po#Action"
+      ],
+      "choose": [
+        "Fren afaylu",
+        "po/kab.po#Select a File"
+      ],
+      "chooser": [
+        "Awiǧit n umafran n yifuyla",
+        "po/kab.po#File Chooser Widget"
+      ],
+      "file": [
+        "Afaylu",
+        "po/kab.po#File"
+      ],
+      "label": [
+        "Aglam",
+        "po-properties/kab.po#Label"
+      ],
+      "name": [
+        "Isem",
+        "po/kab.po#Name"
+      ],
+      "open": [
+        "Ldi",
+        "po/kab.po#_Open"
+      ],
+      "path": [
+        "Abrid",
+        "po/kab.po#Path"
+      ],
+      "save": [
+        "Sekles",
+        "po/kab.po#_Save"
+      ],
+      "size": [
+        "Teɣzi",
+        "po/kab.po#Size"
+      ],
+      "source": [
+        "tangalt taɣbalut",
+        "Q128751"
+      ],
+      "text": [
+        "Aḍris",
+        "po-properties/kab.po#Text"
+      ],
+      "window": [
+        "Asfaylu",
+        "po-properties/kab.po#Window"
+      ]
+    },
+    "kg": {
+      "file": [
+        "kilala",
+        "po/kg.po#File"
+      ],
+      "name": [
+        "nkumbu",
+        "po/kg.po#Name"
+      ],
+      "size": [
+        "deezolo",
+        "po/kg.po#Size"
+      ],
+      "window": [
+        "nela",
+        "po-properties/kg.po#Window"
+      ]
+    },
+    "kk": {
+      "action": [
+        "Әрекет",
+        "po/kk.po#Action"
+      ],
+      "button": [
+        "батырма",
+        "Q1335171"
+      ],
+      "choose": [
+        "Файлды таңдаңыз",
+        "po/kk.po#Select a File"
+      ],
+      "chooser": [
+        "Файл таңдау виджеті",
+        "po/kk.po#File Chooser Widget"
+      ],
+      "command": [
+        "Команда",
+        "Q1079196"
+      ],
+      "file": [
+        "Файл",
+        "po/kk.po#File"
+      ],
+      "label": [
+        "Белгісі",
+        "po-properties/kk.po#Label"
+      ],
+      "name": [
+        "Аты",
+        "po/kk.po#Name"
+      ],
+      "open": [
+        "Ашу",
+        "po/kk.po#_Open"
+      ],
+      "path": [
+        "Жолы",
+        "po/kk.po#Path"
+      ],
+      "port": [
+        "компьютер порты",
+        "Q858321"
+      ],
+      "save": [
+        "Сақтау",
+        "po/kk.po#_Save"
+      ],
+      "size": [
+        "Өлшемі",
+        "po/kk.po#Size"
+      ],
+      "source": [
+        "Программа басылмасы",
+        "Q128751"
+      ],
+      "text": [
+        "Мәтін",
+        "po-properties/kk.po#Text"
+      ],
+      "toolbar": [
+        "Құралдар тақтасы",
+        "Q371434"
+      ],
+      "window": [
+        "Терезе",
+        "po-properties/kk.po#Window"
+      ],
+      "workspace": [
+        "Біріктірілген өңдеу ортасы",
+        "Q13741"
+      ]
+    },
+    "kk_Arab": {
+      "port": [
+        "كومپيۋتەر پورتى",
+        "Q858321"
+      ],
+      "source": [
+        "پروگرامما باسىلماسى",
+        "Q128751"
+      ],
+      "window": [
+        "تەرەزە",
+        "Q835016"
+      ]
+    },
+    "km": {
+      "choose": [
+        "ជ្រើស​ឯកសារ",
+        "po/km.po#Select a File"
+      ],
+      "file": [
+        "ឯកសារ",
+        "po/km.po#File"
+      ],
+      "label": [
+        "ស្លាក",
+        "po-properties/km.po#Label"
+      ],
+      "name": [
+        "ឈ្មោះ",
+        "po/km.po#Name"
+      ],
+      "size": [
+        "ទំហំ",
+        "po/km.po#Size"
+      ],
+      "text": [
+        "អត្ថបទ",
+        "po-properties/km.po#Text"
+      ],
+      "window": [
+        "បង្អួច",
+        "po-properties/km.po#Window"
+      ],
+      "workspace": [
+        "កម្មវិធីអភិវឌ្ឍន៍ចម្រុះ",
+        "Q13741"
+      ]
+    },
+    "kn": {
+      "action": [
+        "ಕ್ರಿಯೆ",
+        "po/kn.po#Action"
+      ],
+      "choose": [
+        "ಒಂದು ಕಡತವನ್ನು ಆರಿಸು",
+        "po/kn.po#Select a File"
+      ],
+      "file": [
+        "ಕಡತ",
+        "po/kn.po#File"
+      ],
+      "label": [
+        "ಲೇಬಲ್",
+        "po-properties/kn.po#Label"
+      ],
+      "name": [
+        "ಹೆಸರು",
+        "po/kn.po#Name"
+      ],
+      "open": [
+        "ತೆರೆ",
+        "po/kn.po#_Open"
+      ],
+      "path": [
+        "ಮಾರ್ಗ",
+        "po/kn.po#Path"
+      ],
+      "process": [
+        "ಪ್ರಕ್ರಿಯೆ",
+        "Q205663"
+      ],
+      "save": [
+        "ಉಳಿಸು",
+        "po/kn.po#_Save"
+      ],
+      "size": [
+        "ಗಾತ್ರ",
+        "po/kn.po#Size"
+      ],
+      "source": [
+        "ಆಕರ ಸಂಕೇತ",
+        "Q128751"
+      ]
+    },
+    "ko": {
+      "action": [
+        "동작",
+        "po/ko.po#Action"
+      ],
+      "address": [
+        "네트워크 주소",
+        "Q4418000"
+      ],
+      "button": [
+        "버튼",
+        "Q1335171"
+      ],
+      "choose": [
+        "파일을 선택하십시오",
+        "po/ko.po#Select a File"
+      ],
+      "chooser": [
+        "파일 선택 위젯",
+        "po/ko.po#File Chooser Widget"
+      ],
+      "command": [
+        "명령어",
+        "Q1079196"
+      ],
+      "directory": [
+        "디렉터리",
+        "Q201456"
+      ],
+      "event": [
+        "이벤트",
+        "Q3291944"
+      ],
+      "file": [
+        "파일",
+        "po/ko.po#File"
+      ],
+      "label": [
+        "레이블",
+        "po-properties/ko.po#Label"
+      ],
+      "name": [
+        "이름",
+        "po/ko.po#Name"
+      ],
+      "open": [
+        "열기",
+        "po/ko.po#_Open"
+      ],
+      "path": [
+        "경로",
+        "po/ko.po#Path"
+      ],
+      "port": [
+        "TCP 및 UDP 포트",
+        "Q858321"
+      ],
+      "process": [
+        "프로세스",
+        "Q205663"
+      ],
+      "result": [
+        "종료 상태",
+        "Q2553232"
+      ],
+      "save": [
+        "저장",
+        "po/ko.po#_Save"
+      ],
+      "size": [
+        "크기",
+        "po/ko.po#Size"
+      ],
+      "source": [
+        "소스 코드",
+        "Q128751"
+      ],
+      "terminal": [
+        "단말 에뮬레이터",
+        "Q1071233"
+      ],
+      "text": [
+        "텍스트",
+        "po-properties/ko.po#Text"
+      ],
+      "thread": [
+        "스레드",
+        "Q213092"
+      ],
+      "toolbar": [
+        "도구 모음",
+        "Q371434"
+      ],
+      "window": [
+        "창",
+        "po-properties/ko.po#Window"
+      ],
+      "workspace": [
+        "통합 개발 환경",
+        "Q13741"
+      ]
+    },
+    "ku": {
+      "directory": [
+        "Peldank",
+        "Q201456"
+      ],
+      "file": [
+        "Pel",
+        "po/ku.po#File"
+      ],
+      "name": [
+        "Nav",
+        "po/ku.po#Name"
+      ],
+      "size": [
+        "Mezinahî",
+        "po/ku.po#Size"
+      ],
+      "text": [
+        "Nivîs",
+        "po-properties/ku.po#Text"
+      ]
+    },
+    "ku_Arab": {
+      "directory": [
+        "پەلدانک",
+        "Q201456"
+      ]
+    },
+    "kv": {
+      "file": [
+        "Файл",
+        "Q82753"
+      ]
+    },
+    "ky": {
+      "file": [
+        "Файл",
+        "po/ky.po#File"
+      ],
+      "label": [
+        "Белги",
+        "po-properties/ky.po#Label"
+      ],
+      "name": [
+        "Ат",
+        "po/ky.po#Name"
+      ],
+      "size": [
+        "Өлчөм",
+        "po/ky.po#Size"
+      ],
+      "source": [
+        "Баштапкы код",
+        "Q128751"
+      ],
+      "window": [
+        "Терезе",
+        "Q835016"
+      ]
+    },
+    "la": {
+      "file": [
+        "tabularium informaticum",
+        "Q82753"
+      ],
+      "window": [
+        "fenestra",
+        "Q835016"
+      ]
+    },
+    "lb": {
+      "source": [
+        "Quelltext",
+        "Q128751"
+      ],
+      "window": [
+        "Fënster",
+        "Q835016"
+      ]
+    },
+    "lg": {
+      "name": [
+        "Linnya",
+        "po/lg.po#Name"
+      ],
+      "open": [
+        "Bikkula",
+        "po/lg.po#_Open"
+      ],
+      "size": [
+        "Bunene",
+        "po/lg.po#Size"
+      ]
+    },
+    "li": {
+      "size": [
+        "Aafmaeting",
+        "po/li.po#Size"
+      ],
+      "text": [
+        "Teks",
+        "po-properties/li.po#Text"
+      ]
+    },
+    "lmo": {
+      "file": [
+        "file",
+        "Q82753"
+      ],
+      "path": [
+        "percors",
+        "Q817765"
+      ],
+      "port": [
+        "porta",
+        "Q858321"
+      ]
+    },
+    "ln": {
+      "file": [
+        "kásá",
+        "Q82753"
+      ]
+    },
+    "lo": {
+      "workspace": [
+        "ສິ່ງແວດລ້ອມສໍາລັບການພັດທະນາແບບຮວບຮວມ",
+        "Q13741"
+      ]
+    },
+    "lt": {
+      "action": [
+        "Veiksmas",
+        "po/lt.po#Action"
+      ],
+      "choose": [
+        "Pasirinkite failą",
+        "po/lt.po#Select a File"
+      ],
+      "chooser": [
+        "Failų pasirinkimo valdiklis",
+        "po/lt.po#File Chooser Widget"
+      ],
+      "directory": [
+        "direktorija",
+        "Q201456"
+      ],
+      "file": [
+        "Failas",
+        "po/lt.po#File"
+      ],
+      "label": [
+        "Žymė",
+        "po-properties/lt.po#Label"
+      ],
+      "name": [
+        "Pavadinimas",
+        "po/lt.po#Name"
+      ],
+      "open": [
+        "Atverti",
+        "po/lt.po#_Open"
+      ],
+      "path": [
+        "Kelias",
+        "po/lt.po#Path"
+      ],
+      "port": [
+        "prievadas",
+        "Q858321"
+      ],
+      "process": [
+        "Procesas",
+        "Q205663"
+      ],
+      "save": [
+        "Įrašyti",
+        "po/lt.po#_Save"
+      ],
+      "size": [
+        "Dydis",
+        "po/lt.po#Size"
+      ],
+      "source": [
+        "pirminis programos tekstas",
+        "Q128751"
+      ],
+      "text": [
+        "Tekstas",
+        "po-properties/lt.po#Text"
+      ],
+      "thread": [
+        "gija",
+        "Q213092"
+      ],
+      "window": [
+        "Langas",
+        "po-properties/lt.po#Window"
+      ],
+      "workspace": [
+        "integruota kūrimo aplinka",
+        "Q13741"
+      ]
+    },
+    "lv": {
+      "action": [
+        "Darbība",
+        "po/lv.po#Action"
+      ],
+      "choose": [
+        "Izvēlieties datni",
+        "po/lv.po#Select a File"
+      ],
+      "chooser": [
+        "Datņu izvēlētāja logdaļa",
+        "po/lv.po#File Chooser Widget"
+      ],
+      "file": [
+        "Datne",
+        "po/lv.po#File"
+      ],
+      "label": [
+        "Iezīme",
+        "po-properties/lv.po#Label"
+      ],
+      "name": [
+        "Nosaukums",
+        "po/lv.po#Name"
+      ],
+      "open": [
+        "Atvērt",
+        "po/lv.po#_Open"
+      ],
+      "path": [
+        "Ceļš",
+        "po/lv.po#Path"
+      ],
+      "save": [
+        "Saglabāt",
+        "po/lv.po#_Save"
+      ],
+      "size": [
+        "Izmērs",
+        "po/lv.po#Size"
+      ],
+      "source": [
+        "pirmkods",
+        "Q128751"
+      ],
+      "text": [
+        "Teksts",
+        "po-properties/lv.po#Text"
+      ],
+      "window": [
+        "Logs",
+        "po-properties/lv.po#Window"
+      ],
+      "workspace": [
+        "integrēta izstrādes vide",
+        "Q13741"
+      ]
+    },
+    "lzh": {
+      "file": [
+        "電腦文件",
+        "Q82753"
+      ],
+      "terminal": [
+        "擬終端器",
+        "Q1071233"
+      ]
+    },
+    "mai": {
+      "file": [
+        "फाइल",
+        "po/mai.po#File"
+      ],
+      "label": [
+        "लेबल",
+        "po-properties/mai.po#Label"
+      ],
+      "name": [
+        "नाम",
+        "po/mai.po#Name"
+      ],
+      "size": [
+        "आकार",
+        "po/mai.po#Size"
+      ],
+      "text": [
+        "पाठ",
+        "po-properties/mai.po#Text"
+      ],
+      "window": [
+        "विंडो",
+        "po-properties/mai.po#Window"
+      ]
+    },
+    "mg": {
+      "file": [
+        "rakitra",
+        "Q82753"
+      ]
+    },
+    "mi": {
+      "name": [
+        "Ingoa",
+        "po/mi.po#Name"
+      ],
+      "size": [
+        "Rahi",
+        "po/mi.po#Size"
+      ],
+      "source": [
+        "waehere",
+        "Q128751"
+      ],
+      "toolbar": [
+        "paeutauta",
+        "Q371434"
+      ]
+    },
+    "mk": {
+      "address": [
+        "мрежна адреса",
+        "Q4418000"
+      ],
+      "command": [
+        "наредба",
+        "Q1079196"
+      ],
+      "directory": [
+        "папка",
+        "Q201456"
+      ],
+      "event": [
+        "настан",
+        "Q3291944"
+      ],
+      "file": [
+        "Датотека",
+        "po/mk.po#File"
+      ],
+      "label": [
+        "Ознака",
+        "po-properties/mk.po#Label"
+      ],
+      "name": [
+        "Име",
+        "po/mk.po#Name"
+      ],
+      "port": [
+        "порта",
+        "Q858321"
+      ],
+      "process": [
+        "процес",
+        "Q205663"
+      ],
+      "size": [
+        "Големина",
+        "po/mk.po#Size"
+      ],
+      "source": [
+        "изворен код",
+        "Q128751"
+      ],
+      "text": [
+        "Текст",
+        "po-properties/mk.po#Text"
+      ]
+    },
+    "ml": {
+      "choose": [
+        "ഒരു ഫയല്‍ തെരഞ്ഞെടുക്കുക",
+        "po/ml.po#Select a File"
+      ],
+      "file": [
+        "ഫയല്‍",
+        "po/ml.po#File"
+      ],
+      "label": [
+        "ലേബല്‍",
+        "po-properties/ml.po#Label"
+      ],
+      "name": [
+        "പേരു്",
+        "po/ml.po#Name"
+      ],
+      "size": [
+        "വലിപ്പം",
+        "po/ml.po#Size"
+      ],
+      "text": [
+        "ടെക്സ്റ്റ്",
+        "po-properties/ml.po#Text"
+      ],
+      "thread": [
+        "ത്രെഡ്ഡിങ്",
+        "Q213092"
+      ],
+      "window": [
+        "ജാലകം",
+        "po-properties/ml.po#Window"
+      ],
+      "workspace": [
+        "ഇന്റഗ്രേറ്റഡ് ഡെവലപ്മെന്റ് എൺവയൺമെന്റ്",
+        "Q13741"
+      ]
+    },
+    "mn": {
+      "event": [
+        "Events",
+        "Q3291944"
+      ],
+      "label": [
+        "Бичээс",
+        "po-properties/mn.po#Label"
+      ],
+      "name": [
+        "Нэр",
+        "po/mn.po#Name"
+      ],
+      "process": [
+        "процесс",
+        "Q205663"
+      ],
+      "size": [
+        "Хэмжээ",
+        "po/mn.po#Size"
+      ],
+      "source": [
+        "Эх код",
+        "Q128751"
+      ],
+      "text": [
+        "Текст",
+        "po-properties/mn.po#Text"
+      ]
+    },
+    "mnw": {
+      "source": [
+        "ကုဒ်",
+        "Q128751"
+      ]
+    },
+    "mr": {
+      "action": [
+        "कृती",
+        "po/mr.po#Action"
+      ],
+      "choose": [
+        "फाइल निवडा",
+        "po/mr.po#Select a File"
+      ],
+      "file": [
+        "फाइल",
+        "po/mr.po#File"
+      ],
+      "label": [
+        "लेबल",
+        "po-properties/mr.po#Label"
+      ],
+      "name": [
+        "नाव",
+        "po/mr.po#Name"
+      ],
+      "open": [
+        "उघडा",
+        "po/mr.po#_Open"
+      ],
+      "path": [
+        "मार्ग",
+        "po/mr.po#Path"
+      ],
+      "save": [
+        "साठवा",
+        "po/mr.po#_Save"
+      ],
+      "size": [
+        "आकार",
+        "po/mr.po#Size"
+      ],
+      "text": [
+        "लिखाण",
+        "po-properties/mr.po#Text"
+      ],
+      "window": [
+        "चौकट",
+        "po-properties/mr.po#Window"
+      ]
+    },
+    "ms": {
+      "action": [
+        "Tindakan",
+        "po/ms.po#Action"
+      ],
+      "choose": [
+        "Pilih satu Fail",
+        "po/ms.po#Select a File"
+      ],
+      "directory": [
+        "Direktori",
+        "Q201456"
+      ],
+      "file": [
+        "Fail",
+        "po/ms.po#File"
+      ],
+      "name": [
+        "Nama",
+        "po/ms.po#Name"
+      ],
+      "open": [
+        "Buka",
+        "po/ms.po#_Open"
+      ],
+      "path": [
+        "Laluan",
+        "po/ms.po#Path"
+      ],
+      "process": [
+        "proses",
+        "Q205663"
+      ],
+      "save": [
+        "Simpan",
+        "po/ms.po#_Save"
+      ],
+      "size": [
+        "Saiz",
+        "po/ms.po#Size"
+      ],
+      "source": [
+        "kod sumber",
+        "Q128751"
+      ],
+      "text": [
+        "Teks",
+        "po-properties/ms.po#Text"
+      ],
+      "toolbar": [
+        "Bar alatan",
+        "Q371434"
+      ],
+      "window": [
+        "Tetingkap",
+        "po-properties/ms.po#Window"
+      ],
+      "workspace": [
+        "Persekitaran pembangunan bersepadu",
+        "Q13741"
+      ]
+    },
+    "ms_Arab": {
+      "port": [
+        "ڤورت",
+        "Q858321"
+      ],
+      "process": [
+        "ڤروسيس",
+        "Q205663"
+      ],
+      "source": [
+        "کود سومبر",
+        "Q128751"
+      ],
+      "window": [
+        "تتيڠکڤ",
+        "Q835016"
+      ]
+    },
+    "my": {
+      "file": [
+        "ဖိုင်",
+        "po/my.po#File"
+      ],
+      "label": [
+        "အမှတ်တံဆိပ်",
+        "po-properties/my.po#Label"
+      ],
+      "name": [
+        "အမည်",
+        "po/my.po#Name"
+      ],
+      "size": [
+        "အရွယ်အစား",
+        "po/my.po#Size"
+      ],
+      "source": [
+        "ဆို့စ်ကုတ်ဒ်",
+        "Q128751"
+      ],
+      "text": [
+        "စာသား",
+        "po-properties/my.po#Text"
+      ],
+      "window": [
+        "၀င်းဒိုး",
+        "po-properties/my.po#Window"
+      ]
+    },
+    "nan": {
+      "source": [
+        "Goân-sú-bé",
+        "Q128751"
+      ],
+      "workspace": [
+        "Chi̍p-sêng khai-hoat khoân-kéng",
+        "Q13741"
+      ]
+    },
+    "nb": {
+      "action": [
+        "Handling",
+        "po/nb.po#Action"
+      ],
+      "button": [
+        "knapp",
+        "Q1335171"
+      ],
+      "choose": [
+        "Velg en fil",
+        "po/nb.po#Select a File"
+      ],
+      "chooser": [
+        "Filvelgerkomponent",
+        "po/nb.po#File Chooser Widget"
+      ],
+      "command": [
+        "kommando",
+        "Q1079196"
+      ],
+      "directory": [
+        "mappe",
+        "Q201456"
+      ],
+      "file": [
+        "Fil",
+        "po/nb.po#File"
+      ],
+      "label": [
+        "Etikett",
+        "po-properties/nb.po#Label"
+      ],
+      "name": [
+        "Navn",
+        "po/nb.po#Name"
+      ],
+      "open": [
+        "Åpne",
+        "po/nb.po#_Open"
+      ],
+      "path": [
+        "Sti",
+        "po/nb.po#Path"
+      ],
+      "process": [
+        "prosess",
+        "Q205663"
+      ],
+      "save": [
+        "Lagre",
+        "po/nb.po#_Save"
+      ],
+      "size": [
+        "Størrelse",
+        "po/nb.po#Size"
+      ],
+      "source": [
+        "kildekode",
+        "Q128751"
+      ],
+      "terminal": [
+        "terminalemulator",
+        "Q1071233"
+      ],
+      "text": [
+        "Tekst",
+        "po-properties/nb.po#Text"
+      ],
+      "thread": [
+        "Tråd",
+        "Q213092"
+      ],
+      "toolbar": [
+        "verktøylinje",
+        "Q371434"
+      ],
+      "window": [
+        "Vindu",
+        "po-properties/nb.po#Window"
+      ],
+      "workspace": [
+        "integrert utviklingsmiljø",
+        "Q13741"
+      ]
+    },
+    "nds": {
+      "file": [
+        "Datei",
+        "po/nds.po#File"
+      ],
+      "label": [
+        "Beschriften",
+        "po-properties/nds.po#Label"
+      ],
+      "name": [
+        "Naam",
+        "po/nds.po#Name"
+      ],
+      "size": [
+        "Gröte",
+        "po/nds.po#Size"
+      ],
+      "window": [
+        "Finster",
+        "po-properties/nds.po#Window"
+      ]
+    },
+    "ne": {
+      "action": [
+        "क्रिया",
+        "po/ne.po#Action"
+      ],
+      "choose": [
+        "एउटा फाइल चयन गर्नुहोस्",
+        "po/ne.po#Select a File"
+      ],
+      "file": [
+        "फाइल",
+        "po/ne.po#File"
+      ],
+      "name": [
+        "नाम",
+        "po/ne.po#Name"
+      ],
+      "open": [
+        "खोल्नुहोस्",
+        "po/ne.po#_Open"
+      ],
+      "path": [
+        "पाथ",
+        "po/ne.po#Path"
+      ],
+      "save": [
+        "बचत",
+        "po/ne.po#_Save"
+      ],
+      "size": [
+        "साइज",
+        "po/ne.po#Size"
+      ],
+      "text": [
+        "पाठ",
+        "po-properties/ne.po#Text"
+      ],
+      "window": [
+        "सन्झ्याल",
+        "po-properties/ne.po#Window"
+      ]
+    },
+    "nl": {
+      "action": [
+        "Actie",
+        "po/nl.po#Action"
+      ],
+      "address": [
+        "netwerkadres",
+        "Q4418000"
+      ],
+      "button": [
+        "button",
+        "Q1335171"
+      ],
+      "choose": [
+        "Bestand selecteren",
+        "po/nl.po#Select a File"
+      ],
+      "chooser": [
+        "Bestandselectiewidget",
+        "po/nl.po#File Chooser Widget"
+      ],
+      "command": [
+        "commando",
+        "Q1079196"
+      ],
+      "event": [
+        "voorval",
+        "Q3291944"
+      ],
+      "file": [
+        "Bestand",
+        "po/nl.po#File"
+      ],
+      "name": [
+        "Naam",
+        "po/nl.po#Name"
+      ],
+      "open": [
+        "Openen",
+        "po/nl.po#_Open"
+      ],
+      "path": [
+        "Pad",
+        "po/nl.po#Path"
+      ],
+      "port": [
+        "poort",
+        "Q858321"
+      ],
+      "process": [
+        "computerproces",
+        "Q205663"
+      ],
+      "save": [
+        "Opslaan",
+        "po/nl.po#_Save"
+      ],
+      "size": [
+        "Grootte",
+        "po/nl.po#Size"
+      ],
+      "source": [
+        "broncode",
+        "Q128751"
+      ],
+      "terminal": [
+        "Terminalemulator",
+        "Q1071233"
+      ],
+      "text": [
+        "Tekst",
+        "po-properties/nl.po#Text"
+      ],
+      "toolbar": [
+        "werkbalk",
+        "Q371434"
+      ],
+      "window": [
+        "Venster",
+        "po-properties/nl.po#Window"
+      ]
+    },
+    "nn": {
+      "choose": [
+        "Vel ei fil",
+        "po/nn.po#Select a File"
+      ],
+      "directory": [
+        "mappe",
+        "Q201456"
+      ],
+      "file": [
+        "Fil",
+        "po/nn.po#File"
+      ],
+      "label": [
+        "Merkelapp",
+        "po-properties/nn.po#Label"
+      ],
+      "name": [
+        "Namn",
+        "po/nn.po#Name"
+      ],
+      "process": [
+        "programvareprosess",
+        "Q205663"
+      ],
+      "size": [
+        "Storleik",
+        "po/nn.po#Size"
+      ],
+      "source": [
+        "kjeldekode",
+        "Q128751"
+      ],
+      "terminal": [
+        "terminalemulator",
+        "Q1071233"
+      ],
+      "text": [
+        "Tekst",
+        "po-properties/nn.po#Text"
+      ]
+    },
+    "nso": {
+      "label": [
+        "Leswao",
+        "po-properties/nso.po#Label"
+      ],
+      "name": [
+        "Leina",
+        "po/nso.po#Name"
+      ],
+      "size": [
+        "Bogolo",
+        "po/nso.po#Size"
+      ],
+      "text": [
+        "Sengwalwa",
+        "po-properties/nso.po#Text"
+      ]
+    },
+    "oc": {
+      "action": [
+        "Accion",
+        "po/oc.po#Action"
+      ],
+      "choose": [
+        "Seleccionar un fichièr",
+        "po/oc.po#Select a File"
+      ],
+      "file": [
+        "Fichièr",
+        "po/oc.po#File"
+      ],
+      "label": [
+        "Etiqueta",
+        "po-properties/oc.po#Label"
+      ],
+      "name": [
+        "Nom",
+        "po/oc.po#Name"
+      ],
+      "open": [
+        "Dobrir",
+        "po/oc.po#_Open"
+      ],
+      "path": [
+        "Camin",
+        "po/oc.po#Path"
+      ],
+      "save": [
+        "Enregistrar",
+        "po/oc.po#_Save"
+      ],
+      "size": [
+        "Talha",
+        "po/oc.po#Size"
+      ],
+      "text": [
+        "Tèxte",
+        "po-properties/oc.po#Text"
+      ],
+      "window": [
+        "Fenèstra",
+        "po-properties/oc.po#Window"
+      ],
+      "workspace": [
+        "environament de desvolopament integrat",
+        "Q13741"
+      ]
+    },
+    "or": {
+      "choose": [
+        "ଗୋଟିଏ ଫାଇଲ ବାଛନ୍ତୁ",
+        "po/or.po#Select a File"
+      ],
+      "file": [
+        "ଫାଇଲ",
+        "po/or.po#File"
+      ],
+      "label": [
+        "ସୂଚକ",
+        "po-properties/or.po#Label"
+      ],
+      "name": [
+        "ନାମ",
+        "po/or.po#Name"
+      ],
+      "size": [
+        "ଆକାର",
+        "po/or.po#Size"
+      ],
+      "text": [
+        "ପାଠ୍ଯ",
+        "po-properties/or.po#Text"
+      ],
+      "window": [
+        "ୱିଣ୍ଡୋ",
+        "po-properties/or.po#Window"
+      ]
+    },
+    "os": {
+      "process": [
+        "процесс",
+        "Q205663"
+      ]
+    },
+    "pa": {
+      "action": [
+        "ਕਾਰਵਾਈ",
+        "po/pa.po#Action"
+      ],
+      "choose": [
+        "ਫਾਇਲ ਚੁਣੋ",
+        "po/pa.po#Select a File"
+      ],
+      "chooser": [
+        "ਫ਼ਾਇਲ ਚੋਣਕਾਰ ਵਿਜੈਟ",
+        "po/pa.po#File Chooser Widget"
+      ],
+      "file": [
+        "ਫਾਇਲ",
+        "po/pa.po#File"
+      ],
+      "label": [
+        "ਲੇਬਲ",
+        "po-properties/pa.po#Label"
+      ],
+      "name": [
+        "ਨਾਂ",
+        "po/pa.po#Name"
+      ],
+      "open": [
+        "ਖੋਲ੍ਹੋ",
+        "po/pa.po#_Open"
+      ],
+      "path": [
+        "ਮਾਰਗ",
+        "po/pa.po#Path"
+      ],
+      "save": [
+        "ਸੰਭਾਲੋ",
+        "po/pa.po#_Save"
+      ],
+      "size": [
+        "ਅਕਾਰ",
+        "po/pa.po#Size"
+      ],
+      "text": [
+        "ਪਾਠ",
+        "po-properties/pa.po#Text"
+      ],
+      "window": [
+        "ਵਿੰਡੋ",
+        "po-properties/pa.po#Window"
+      ]
+    },
+    "pam": {
+      "file": [
+        "simpan",
+        "Q82753"
+      ]
+    },
+    "pdc": {
+      "command": [
+        "Befehl",
+        "Q1079196"
+      ],
+      "file": [
+        "daadei",
+        "Q82753"
+      ]
+    },
+    "pfl": {
+      "source": [
+        "Kwälldegschd",
+        "Q128751"
+      ]
+    },
+    "pl": {
+      "action": [
+        "Działanie",
+        "po/pl.po#Action"
+      ],
+      "address": [
+        "adres sieciowy",
+        "Q4418000"
+      ],
+      "button": [
+        "przycisk",
+        "Q1335171"
+      ],
+      "choose": [
+        "Wybór pliku",
+        "po/pl.po#Select a File"
+      ],
+      "chooser": [
+        "Widżet okna wyboru pliku",
+        "po/pl.po#File Chooser Widget"
+      ],
+      "command": [
+        "polecenie",
+        "Q1079196"
+      ],
+      "directory": [
+        "katalog",
+        "Q201456"
+      ],
+      "event": [
+        "zdarzenie",
+        "Q3291944"
+      ],
+      "file": [
+        "Plik",
+        "po/pl.po#File"
+      ],
+      "label": [
+        "Etykieta",
+        "po-properties/pl.po#Label"
+      ],
+      "name": [
+        "Nazwa",
+        "po/pl.po#Name"
+      ],
+      "open": [
+        "Otwórz",
+        "po/pl.po#_Open"
+      ],
+      "path": [
+        "Ścieżka",
+        "po/pl.po#Path"
+      ],
+      "port": [
+        "port protokołu",
+        "Q858321"
+      ],
+      "process": [
+        "proces",
+        "Q205663"
+      ],
+      "save": [
+        "Zapisz",
+        "po/pl.po#_Save"
+      ],
+      "size": [
+        "Rozmiar",
+        "po/pl.po#Size"
+      ],
+      "source": [
+        "kod źródłowy",
+        "Q128751"
+      ],
+      "terminal": [
+        "emulator terminalu",
+        "Q1071233"
+      ],
+      "text": [
+        "Tekst",
+        "po-properties/pl.po#Text"
+      ],
+      "thread": [
+        "Wątek",
+        "Q213092"
+      ],
+      "toolbar": [
+        "pasek narzędzi",
+        "Q371434"
+      ],
+      "window": [
+        "Okno",
+        "po-properties/pl.po#Window"
+      ],
+      "workspace": [
+        "zintegrowane środowisko programistyczne",
+        "Q13741"
+      ]
+    },
+    "ps": {
+      "file": [
+        "دوتنه",
+        "po/ps.po#File"
+      ],
+      "label": [
+        "نښکه",
+        "po-properties/ps.po#Label"
+      ],
+      "name": [
+        "نوم",
+        "po/ps.po#Name"
+      ],
+      "size": [
+        "کچ",
+        "po/ps.po#Size"
+      ],
+      "text": [
+        "ليکنه",
+        "po-properties/ps.po#Text"
+      ],
+      "window": [
+        "کړکۍ",
+        "po-properties/ps.po#Window"
+      ]
+    },
+    "pt": {
+      "action": [
+        "Ação",
+        "po/pt.po#Action"
+      ],
+      "address": [
+        "endereço de rede",
+        "Q4418000"
+      ],
+      "button": [
+        "botão",
+        "Q1335171"
+      ],
+      "choose": [
+        "Selecionar um ficheiro",
+        "po/pt.po#Select a File"
+      ],
+      "chooser": [
+        "Widget seletor de ficheiros",
+        "po/pt.po#File Chooser Widget"
+      ],
+      "command": [
+        "comando",
+        "Q1079196"
+      ],
+      "directory": [
+        "diretório",
+        "Q201456"
+      ],
+      "event": [
+        "evento",
+        "Q3291944"
+      ],
+      "file": [
+        "Ficheiro",
+        "po/pt.po#File"
+      ],
+      "label": [
+        "Rótulo",
+        "po-properties/pt.po#Label"
+      ],
+      "name": [
+        "Nome",
+        "po/pt.po#Name"
+      ],
+      "open": [
+        "Abrir",
+        "po/pt.po#_Open"
+      ],
+      "path": [
+        "Caminho",
+        "po/pt.po#Path"
+      ],
+      "port": [
+        "porta",
+        "Q858321"
+      ],
+      "process": [
+        "processo",
+        "Q205663"
+      ],
+      "save": [
+        "Gravar",
+        "po/pt.po#_Save"
+      ],
+      "size": [
+        "Tamanho",
+        "po/pt.po#Size"
+      ],
+      "source": [
+        "código fonte",
+        "Q128751"
+      ],
+      "text": [
+        "Texto",
+        "po-properties/pt.po#Text"
+      ],
+      "toolbar": [
+        "barra de ferramentas",
+        "Q371434"
+      ],
+      "window": [
+        "Janela",
+        "po-properties/pt.po#Window"
+      ],
+      "workspace": [
+        "ambiente de desenvolvimento integrado",
+        "Q13741"
+      ]
+    },
+    "qu": {
+      "file": [
+        "antañiqiq khipu",
+        "Q82753"
+      ],
+      "port": [
+        "yaykuna",
+        "Q858321"
+      ],
+      "source": [
+        "Pukyu qillqa",
+        "Q128751"
+      ]
+    },
+    "ro": {
+      "action": [
+        "Acțiune",
+        "po/ro.po#Action"
+      ],
+      "button": [
+        "button",
+        "Q1335171"
+      ],
+      "choose": [
+        "Selectați un fișier",
+        "po/ro.po#Select a File"
+      ],
+      "chooser": [
+        "Widget Selector de fișiere",
+        "po/ro.po#File Chooser Widget"
+      ],
+      "command": [
+        "comandă",
+        "Q1079196"
+      ],
+      "directory": [
+        "director",
+        "Q201456"
+      ],
+      "file": [
+        "Fișier",
+        "po/ro.po#File"
+      ],
+      "label": [
+        "Etichetă",
+        "po-properties/ro.po#Label"
+      ],
+      "name": [
+        "Nume",
+        "po/ro.po#Name"
+      ],
+      "open": [
+        "Deschide",
+        "po/ro.po#_Open"
+      ],
+      "path": [
+        "Cale",
+        "po/ro.po#Path"
+      ],
+      "process": [
+        "proces",
+        "Q205663"
+      ],
+      "save": [
+        "Salvează",
+        "po/ro.po#_Save"
+      ],
+      "size": [
+        "Dimensiune",
+        "po/ro.po#Size"
+      ],
+      "source": [
+        "cod sursă",
+        "Q128751"
+      ],
+      "window": [
+        "Fereastră",
+        "po-properties/ro.po#Window"
+      ],
+      "workspace": [
+        "mediu de dezvoltare",
+        "Q13741"
+      ]
+    },
+    "ru": {
+      "action": [
+        "Действие",
+        "po/ru.po#Action"
+      ],
+      "address": [
+        "сетевой адрес",
+        "Q4418000"
+      ],
+      "button": [
+        "кнопка",
+        "Q1335171"
+      ],
+      "choose": [
+        "Выберите файл",
+        "po/ru.po#Select a File"
+      ],
+      "chooser": [
+        "Виджет Выбора Файлов",
+        "po/ru.po#File Chooser Widget"
+      ],
+      "command": [
+        "команда",
+        "Q1079196"
+      ],
+      "directory": [
+        "каталог",
+        "Q201456"
+      ],
+      "event": [
+        "событие",
+        "Q3291944"
+      ],
+      "file": [
+        "Файл",
+        "po/ru.po#File"
+      ],
+      "label": [
+        "Метка",
+        "po-properties/ru.po#Label"
+      ],
+      "name": [
+        "Имя",
+        "po/ru.po#Name"
+      ],
+      "open": [
+        "Открыть",
+        "po/ru.po#_Open"
+      ],
+      "path": [
+        "Путь",
+        "po/ru.po#Path"
+      ],
+      "port": [
+        "порт",
+        "Q858321"
+      ],
+      "process": [
+        "процесс",
+        "Q205663"
+      ],
+      "result": [
+        "Код ответа",
+        "Q2553232"
+      ],
+      "save": [
+        "Сохранить",
+        "po/ru.po#_Save"
+      ],
+      "size": [
+        "Размер",
+        "po/ru.po#Size"
+      ],
+      "source": [
+        "исходный код",
+        "Q128751"
+      ],
+      "terminal": [
+        "эмулятор терминала",
+        "Q1071233"
+      ],
+      "text": [
+        "Текст",
+        "po-properties/ru.po#Text"
+      ],
+      "thread": [
+        "поток выполнения",
+        "Q213092"
+      ],
+      "toolbar": [
+        "Панель инструментов",
+        "Q371434"
+      ],
+      "window": [
+        "Окно",
+        "po-properties/ru.po#Window"
+      ],
+      "workspace": [
+        "интегрированная среда разработки",
+        "Q13741"
+      ]
+    },
+    "rw": {
+      "label": [
+        "Akayobozi",
+        "po-properties/rw.po#Label"
+      ],
+      "name": [
+        "izina",
+        "po/rw.po#Name"
+      ],
+      "size": [
+        "Ingano",
+        "po/rw.po#Size"
+      ],
+      "text": [
+        "Amagambo",
+        "po-properties/rw.po#Text"
+      ]
+    },
+    "sa": {
+      "process": [
+        "प्रक्रिया",
+        "Q205663"
+      ]
+    },
+    "sah": {
+      "file": [
+        "билэ",
+        "Q82753"
+      ]
+    },
+    "sc": {
+      "file": [
+        "archìviu",
+        "Q82753"
+      ]
+    },
+    "se": {
+      "file": [
+        "fiila",
+        "Q82753"
+      ],
+      "source": [
+        "gáldokoda",
+        "Q128751"
+      ]
+    },
+    "shn": {
+      "source": [
+        "မၢႆၶူတ်ႉငဝ်ႈငႃႇ",
+        "Q128751"
+      ]
+    },
+    "si": {
+      "file": [
+        "ගොනුව",
+        "po/si.po#File"
+      ],
+      "label": [
+        "ලේබලය",
+        "po-properties/si.po#Label"
+      ],
+      "name": [
+        "නම",
+        "po/si.po#Name"
+      ],
+      "size": [
+        "ප්‍රමාණය",
+        "po/si.po#Size"
+      ],
+      "text": [
+        "පෙළ",
+        "po-properties/si.po#Text"
+      ]
+    },
+    "sk": {
+      "action": [
+        "Akcia",
+        "po/sk.po#Action"
+      ],
+      "button": [
+        "tlačidlo",
+        "Q1335171"
+      ],
+      "choose": [
+        "Výber súboru",
+        "po/sk.po#Select a File"
+      ],
+      "directory": [
+        "Adresár",
+        "Q201456"
+      ],
+      "file": [
+        "Súbor",
+        "po/sk.po#File"
+      ],
+      "label": [
+        "Označenie",
+        "po-properties/sk.po#Label"
+      ],
+      "name": [
+        "Názov",
+        "po/sk.po#Name"
+      ],
+      "open": [
+        "Otvoriť",
+        "po/sk.po#_Open"
+      ],
+      "path": [
+        "Cesta",
+        "po/sk.po#Path"
+      ],
+      "process": [
+        "Proces",
+        "Q205663"
+      ],
+      "save": [
+        "Uložiť",
+        "po/sk.po#_Save"
+      ],
+      "size": [
+        "Veľkosť",
+        "po/sk.po#Size"
+      ],
+      "source": [
+        "zdrojový kód",
+        "Q128751"
+      ],
+      "window": [
+        "Okno",
+        "po-properties/sk.po#Window"
+      ],
+      "workspace": [
+        "Vývojové prostredie",
+        "Q13741"
+      ]
+    },
+    "sl": {
+      "action": [
+        "Dejanje",
+        "po/sl.po#Action"
+      ],
+      "address": [
+        "omrežni naslov",
+        "Q4418000"
+      ],
+      "button": [
+        "grafični gumb",
+        "Q1335171"
+      ],
+      "choose": [
+        "Izberite datoteko",
+        "po/sl.po#Select a File"
+      ],
+      "chooser": [
+        "Okno izbirnika datotek",
+        "po/sl.po#File Chooser Widget"
+      ],
+      "command": [
+        "ukaz",
+        "Q1079196"
+      ],
+      "directory": [
+        "imenik",
+        "Q201456"
+      ],
+      "event": [
+        "dogodek",
+        "Q3291944"
+      ],
+      "file": [
+        "Datoteka",
+        "po/sl.po#File"
+      ],
+      "label": [
+        "Oznaka",
+        "po-properties/sl.po#Label"
+      ],
+      "name": [
+        "Ime",
+        "po/sl.po#Name"
+      ],
+      "open": [
+        "Odpri",
+        "po/sl.po#_Open"
+      ],
+      "path": [
+        "Pot",
+        "po/sl.po#Path"
+      ],
+      "port": [
+        "vrata",
+        "Q858321"
+      ],
+      "process": [
+        "proces",
+        "Q205663"
+      ],
+      "save": [
+        "Shrani",
+        "po/sl.po#_Save"
+      ],
+      "size": [
+        "Velikost",
+        "po/sl.po#Size"
+      ],
+      "source": [
+        "izvorna koda",
+        "Q128751"
+      ],
+      "terminal": [
+        "emulator terminala",
+        "Q1071233"
+      ],
+      "text": [
+        "Besedilo",
+        "po-properties/sl.po#Text"
+      ],
+      "thread": [
+        "nit",
+        "Q213092"
+      ],
+      "toolbar": [
+        "orodna vrstica",
+        "Q371434"
+      ],
+      "window": [
+        "Okno",
+        "po-properties/sl.po#Window"
+      ],
+      "workspace": [
+        "celovito razvojno okolje",
+        "Q13741"
+      ]
+    },
+    "sma": {
+      "file": [
+        "fijle",
+        "Q82753"
+      ]
+    },
+    "smj": {
+      "file": [
+        "fijlla",
+        "Q82753"
+      ]
+    },
+    "smn": {
+      "file": [
+        "tiätuvuárkká",
+        "Q82753"
+      ],
+      "source": [
+        "käldeekoodi",
+        "Q128751"
+      ]
+    },
+    "sms": {
+      "file": [
+        "teâttõs",
+        "Q82753"
+      ],
+      "process": [
+        "proseʹss",
+        "Q205663"
+      ],
+      "source": [
+        "käivvkoodd",
+        "Q128751"
+      ]
+    },
+    "sn": {
+      "file": [
+        "fayera re kombiyuta",
+        "Q82753"
+      ]
+    },
+    "sq": {
+      "address": [
+        "Adresa e rrjetit",
+        "Q4418000"
+      ],
+      "button": [
+        "pulla",
+        "Q1335171"
+      ],
+      "directory": [
+        "Kartoteka",
+        "Q201456"
+      ],
+      "file": [
+        "skeda",
+        "Q82753"
+      ],
+      "label": [
+        "Etiketa",
+        "po-properties/sq.po#Label"
+      ],
+      "name": [
+        "Emri",
+        "po/sq.po#Name"
+      ],
+      "size": [
+        "Madhësia",
+        "po/sq.po#Size"
+      ],
+      "source": [
+        "kodi burimor",
+        "Q128751"
+      ],
+      "text": [
+        "Teksti",
+        "po-properties/sq.po#Text"
+      ],
+      "thread": [
+        "Fijet",
+        "Q213092"
+      ],
+      "window": [
+        "Dritarja",
+        "po-properties/sq.po#Window"
+      ]
+    },
+    "sr": {
+      "action": [
+        "Радња",
+        "po/sr.po#Action"
+      ],
+      "choose": [
+        "Изаберите датотеку",
+        "po/sr.po#Select a File"
+      ],
+      "chooser": [
+        "Елемент бирача датотека",
+        "po/sr.po#File Chooser Widget"
+      ],
+      "command": [
+        "наредба",
+        "Q1079196"
+      ],
+      "directory": [
+        "директоријум",
+        "Q201456"
+      ],
+      "file": [
+        "Датотека",
+        "po/sr.po#File"
+      ],
+      "label": [
+        "Натпис",
+        "po-properties/sr.po#Label"
+      ],
+      "name": [
+        "Назив",
+        "po/sr.po#Name"
+      ],
+      "open": [
+        "Отвори",
+        "po/sr.po#_Open"
+      ],
+      "path": [
+        "Путања",
+        "po/sr.po#Path"
+      ],
+      "port": [
+        "рачунарски порт",
+        "Q858321"
+      ],
+      "process": [
+        "процес",
+        "Q205663"
+      ],
+      "save": [
+        "Сачувај",
+        "po/sr.po#_Save"
+      ],
+      "size": [
+        "Величина",
+        "po/sr.po#Size"
+      ],
+      "source": [
+        "изворни код",
+        "Q128751"
+      ],
+      "text": [
+        "Текст",
+        "po-properties/sr.po#Text"
+      ],
+      "thread": [
+        "Нит",
+        "Q213092"
+      ],
+      "window": [
+        "Прозор",
+        "po-properties/sr.po#Window"
+      ],
+      "workspace": [
+        "интегрисано развојно окружење",
+        "Q13741"
+      ]
+    },
+    "sr_Latn": {
+      "action": [
+        "Radnja",
+        "po/sr@latin.po#Action"
+      ],
+      "choose": [
+        "Izaberite datoteku",
+        "po/sr@latin.po#Select a File"
+      ],
+      "file": [
+        "Datoteka",
+        "po/sr@latin.po#File"
+      ],
+      "label": [
+        "Natpis",
+        "po-properties/sr@latin.po#Label"
+      ],
+      "name": [
+        "Naziv",
+        "po/sr@latin.po#Name"
+      ],
+      "open": [
+        "Otvori",
+        "po/sr@latin.po#_Open"
+      ],
+      "path": [
+        "Putanja",
+        "po/sr@latin.po#Path"
+      ],
+      "save": [
+        "Sačuvaj",
+        "po/sr@latin.po#_Save"
+      ],
+      "size": [
+        "Veličina",
+        "po/sr@latin.po#Size"
+      ],
+      "text": [
+        "Tekst",
+        "po-properties/sr@latin.po#Text"
+      ],
+      "window": [
+        "Prozor",
+        "po-properties/sr@latin.po#Window"
+      ]
+    },
+    "sv": {
+      "action": [
+        "Åtgärd",
+        "po/sv.po#Action"
+      ],
+      "address": [
+        "nätverksadress",
+        "Q4418000"
+      ],
+      "button": [
+        "knapp",
+        "Q1335171"
+      ],
+      "choose": [
+        "Välj en fil",
+        "po/sv.po#Select a File"
+      ],
+      "chooser": [
+        "Filväljarkomponent",
+        "po/sv.po#File Chooser Widget"
+      ],
+      "command": [
+        "kommando",
+        "Q1079196"
+      ],
+      "directory": [
+        "Katalog",
+        "Q201456"
+      ],
+      "event": [
+        "händelse",
+        "Q3291944"
+      ],
+      "file": [
+        "Fil",
+        "po/sv.po#File"
+      ],
+      "label": [
+        "Etikett",
+        "po-properties/sv.po#Label"
+      ],
+      "name": [
+        "Namn",
+        "po/sv.po#Name"
+      ],
+      "open": [
+        "Öppna",
+        "po/sv.po#_Open"
+      ],
+      "path": [
+        "Sökväg",
+        "po/sv.po#Path"
+      ],
+      "save": [
+        "Spara",
+        "po/sv.po#_Save"
+      ],
+      "size": [
+        "Storlek",
+        "po/sv.po#Size"
+      ],
+      "source": [
+        "källkod",
+        "Q128751"
+      ],
+      "terminal": [
+        "terminalemulator",
+        "Q1071233"
+      ],
+      "thread": [
+        "tråd",
+        "Q213092"
+      ],
+      "toolbar": [
+        "verktygsfält",
+        "Q371434"
+      ],
+      "window": [
+        "Fönster",
+        "po-properties/sv.po#Window"
+      ],
+      "workspace": [
+        "Integrerad utvecklingsmiljö",
+        "Q13741"
+      ]
+    },
+    "sw": {
+      "button": [
+        "kitufe",
+        "Q1335171"
+      ],
+      "directory": [
+        "Kabrasha",
+        "Q201456"
+      ],
+      "file": [
+        "jalada",
+        "Q82753"
+      ],
+      "source": [
+        "Msimbo chanzo",
+        "Q128751"
+      ]
+    },
+    "ta": {
+      "action": [
+        "செயல்",
+        "po/ta.po#Action"
+      ],
+      "choose": [
+        "ஒரு கோப்பினை தேர்ந்தெடுக்கவும்",
+        "po/ta.po#Select a File"
+      ],
+      "directory": [
+        "அடைவு",
+        "Q201456"
+      ],
+      "file": [
+        "கோப்பு",
+        "po/ta.po#File"
+      ],
+      "label": [
+        "அடையாளம்",
+        "po-properties/ta.po#Label"
+      ],
+      "name": [
+        "பெயர்",
+        "po/ta.po#Name"
+      ],
+      "open": [
+        "திற",
+        "po/ta.po#_Open"
+      ],
+      "path": [
+        "பாதை",
+        "po/ta.po#Path"
+      ],
+      "process": [
+        "செயலாக்கம்",
+        "Q205663"
+      ],
+      "save": [
+        "சேமி",
+        "po/ta.po#_Save"
+      ],
+      "size": [
+        "அளவு",
+        "po/ta.po#Size"
+      ],
+      "text": [
+        "உரை",
+        "po-properties/ta.po#Text"
+      ],
+      "toolbar": [
+        "கருவிப்பட்டை",
+        "Q371434"
+      ],
+      "window": [
+        "சாளரம்",
+        "po-properties/ta.po#Window"
+      ],
+      "workspace": [
+        "ஒருங்கிணை விருத்திச் சூழல்",
+        "Q13741"
+      ]
+    },
+    "te": {
+      "action": [
+        "చర్య",
+        "po/te.po#Action"
+      ],
+      "choose": [
+        "ఒక ఫైలుని ఎంచుకొను",
+        "po/te.po#Select a File"
+      ],
+      "command": [
+        "కమాండ్",
+        "Q1079196"
+      ],
+      "file": [
+        "ఫైలు",
+        "po/te.po#File"
+      ],
+      "label": [
+        "లేబుల్",
+        "po-properties/te.po#Label"
+      ],
+      "name": [
+        "పేరు",
+        "po/te.po#Name"
+      ],
+      "open": [
+        "తెరువు",
+        "po/te.po#_Open"
+      ],
+      "path": [
+        "పాత్",
+        "po/te.po#Path"
+      ],
+      "port": [
+        "వాడరేవు",
+        "Q858321"
+      ],
+      "process": [
+        "process anedi computer lo oka perticular pani jaragadam",
+        "Q205663"
+      ],
+      "save": [
+        "భద్రపరుచు",
+        "po/te.po#_Save"
+      ],
+      "size": [
+        "పరిమాణం",
+        "po/te.po#Size"
+      ],
+      "text": [
+        "పాఠము",
+        "po-properties/te.po#Text"
+      ],
+      "window": [
+        "విండో",
+        "po-properties/te.po#Window"
+      ],
+      "workspace": [
+        "ఇంటిగ్రేటెడ్ డెవలప్‌మెంట్ ఎన్విరాన్‌మెంట్",
+        "Q13741"
+      ]
+    },
+    "tg": {
+      "action": [
+        "Амал",
+        "po/tg.po#Action"
+      ],
+      "choose": [
+        "Интихоб кардани файл",
+        "po/tg.po#Select a File"
+      ],
+      "command": [
+        "Амр",
+        "Q1079196"
+      ],
+      "file": [
+        "Файл",
+        "po/tg.po#File"
+      ],
+      "label": [
+        "Барчасп",
+        "po-properties/tg.po#Label"
+      ],
+      "name": [
+        "Ном",
+        "po/tg.po#Name"
+      ],
+      "open": [
+        "Кушодан",
+        "po/tg.po#_Open"
+      ],
+      "path": [
+        "Масир",
+        "po/tg.po#Path"
+      ],
+      "save": [
+        "Захир кардан",
+        "po/tg.po#_Save"
+      ],
+      "size": [
+        "Андоза",
+        "po/tg.po#Size"
+      ],
+      "source": [
+        "Коди манбаъ",
+        "Q128751"
+      ],
+      "text": [
+        "Матн",
+        "po-properties/tg.po#Text"
+      ],
+      "window": [
+        "Равзана",
+        "po-properties/tg.po#Window"
+      ]
+    },
+    "th": {
+      "action": [
+        "การกระทำ",
+        "po/th.po#Action"
+      ],
+      "choose": [
+        "เลือกแฟ้ม",
+        "po/th.po#Select a File"
+      ],
+      "command": [
+        "คำสั่ง",
+        "Q1079196"
+      ],
+      "directory": [
+        "โฟลเดอร์",
+        "Q201456"
+      ],
+      "event": [
+        "เหตุการณ์",
+        "Q3291944"
+      ],
+      "file": [
+        "แฟ้ม",
+        "po/th.po#File"
+      ],
+      "label": [
+        "ฉลาก",
+        "po-properties/th.po#Label"
+      ],
+      "name": [
+        "ชื่อ",
+        "po/th.po#Name"
+      ],
+      "open": [
+        "เปิด",
+        "po/th.po#_Open"
+      ],
+      "path": [
+        "พาธ",
+        "po/th.po#Path"
+      ],
+      "save": [
+        "บันทึก",
+        "po/th.po#_Save"
+      ],
+      "size": [
+        "ขนาด",
+        "po/th.po#Size"
+      ],
+      "source": [
+        "รหัสต้นฉบับ",
+        "Q128751"
+      ],
+      "terminal": [
+        "โปรแกรมเลียนแบบเทอร์มินัล",
+        "Q1071233"
+      ],
+      "thread": [
+        "เทร็ด",
+        "Q213092"
+      ],
+      "workspace": [
+        "สิ่งแวดล้อมสำหรับการพัฒนาแบบเบ็ดเสร็จ",
+        "Q13741"
+      ]
+    },
+    "tk": {
+      "name": [
+        "Ad",
+        "po/tk.po#Name"
+      ],
+      "size": [
+        "Ululyk",
+        "po/tk.po#Size"
+      ]
+    },
+    "tr": {
+      "action": [
+        "Eylem",
+        "po/tr.po#Action"
+      ],
+      "choose": [
+        "Bir Dosya Seç",
+        "po/tr.po#Select a File"
+      ],
+      "chooser": [
+        "Dosya Seçici Parçacığı",
+        "po/tr.po#File Chooser Widget"
+      ],
+      "command": [
+        "komut",
+        "Q1079196"
+      ],
+      "directory": [
+        "dizin",
+        "Q201456"
+      ],
+      "file": [
+        "Dosya",
+        "po/tr.po#File"
+      ],
+      "label": [
+        "Etiket",
+        "po-properties/tr.po#Label"
+      ],
+      "name": [
+        "Ad",
+        "po/tr.po#Name"
+      ],
+      "open": [
+        "Aç",
+        "po/tr.po#_Open"
+      ],
+      "path": [
+        "Yol",
+        "po/tr.po#Path"
+      ],
+      "process": [
+        "İşlem",
+        "Q205663"
+      ],
+      "save": [
+        "Kaydet",
+        "po/tr.po#_Save"
+      ],
+      "size": [
+        "Boyut",
+        "po/tr.po#Size"
+      ],
+      "source": [
+        "kaynak kodu",
+        "Q128751"
+      ],
+      "terminal": [
+        "Terminal emülatörü",
+        "Q1071233"
+      ],
+      "text": [
+        "Metin",
+        "po-properties/tr.po#Text"
+      ],
+      "thread": [
+        "İş Parçacığı",
+        "Q213092"
+      ],
+      "window": [
+        "Pencere",
+        "po-properties/tr.po#Window"
+      ],
+      "workspace": [
+        "Tümleşik geliştirme ortamı",
+        "Q13741"
+      ]
+    },
+    "tt": {
+      "address": [
+        "челтәр адресы",
+        "Q4418000"
+      ],
+      "file": [
+        "файл",
+        "Q82753"
+      ],
+      "label": [
+        "Yazma",
+        "po-properties/tt.po#Label"
+      ],
+      "name": [
+        "İsem",
+        "po/tt.po#Name"
+      ],
+      "process": [
+        "процесс",
+        "Q205663"
+      ],
+      "size": [
+        "Olılıq",
+        "po/tt.po#Size"
+      ],
+      "source": [
+        "чыганак код",
+        "Q128751"
+      ],
+      "text": [
+        "Mäten",
+        "po-properties/tt.po#Text"
+      ],
+      "toolbar": [
+        "кораллар паниле",
+        "Q371434"
+      ],
+      "window": [
+        "тәрәзә",
+        "Q835016"
+      ]
+    },
+    "tum": {
+      "source": [
+        "Khodi Yakudanga",
+        "Q128751"
+      ]
+    },
+    "udm": {
+      "source": [
+        "ошмес",
+        "Q128751"
+      ]
+    },
+    "ug": {
+      "choose": [
+        "بىر ھۆججەت تاللاڭ",
+        "po/ug.po#Select a File"
+      ],
+      "file": [
+        "ھۆججەت",
+        "po/ug.po#File"
+      ],
+      "label": [
+        "ئەن",
+        "po-properties/ug.po#Label"
+      ],
+      "name": [
+        "ئاتى",
+        "po/ug.po#Name"
+      ],
+      "size": [
+        "چوڭلۇقى",
+        "po/ug.po#Size"
+      ],
+      "text": [
+        "تېكىست",
+        "po-properties/ug.po#Text"
+      ],
+      "window": [
+        "كۆزنەك",
+        "po-properties/ug.po#Window"
+      ]
+    },
+    "uk": {
+      "action": [
+        "Дія",
+        "po/uk.po#Action"
+      ],
+      "address": [
+        "мережева адреса",
+        "Q4418000"
+      ],
+      "button": [
+        "кнопка",
+        "Q1335171"
+      ],
+      "choose": [
+        "Виберіть файл",
+        "po/uk.po#Select a File"
+      ],
+      "chooser": [
+        "Віджет вибору файлів",
+        "po/uk.po#File Chooser Widget"
+      ],
+      "command": [
+        "команда",
+        "Q1079196"
+      ],
+      "directory": [
+        "каталог",
+        "Q201456"
+      ],
+      "event": [
+        "подія",
+        "Q3291944"
+      ],
+      "file": [
+        "Файл",
+        "po/uk.po#File"
+      ],
+      "label": [
+        "Позначка",
+        "po-properties/uk.po#Label"
+      ],
+      "name": [
+        "Назва",
+        "po/uk.po#Name"
+      ],
+      "open": [
+        "Відкрити",
+        "po/uk.po#_Open"
+      ],
+      "panel": [
+        "Панель екрана",
+        "Q7130810"
+      ],
+      "path": [
+        "Шлях",
+        "po/uk.po#Path"
+      ],
+      "port": [
+        "порт протоколу",
+        "Q858321"
+      ],
+      "process": [
+        "процес",
+        "Q205663"
+      ],
+      "result": [
+        "Статус завершення",
+        "Q2553232"
+      ],
+      "save": [
+        "Зберегти",
+        "po/uk.po#_Save"
+      ],
+      "size": [
+        "Розмір",
+        "po/uk.po#Size"
+      ],
+      "source": [
+        "сирцевий код",
+        "Q128751"
+      ],
+      "terminal": [
+        "емулятор термінала",
+        "Q1071233"
+      ],
+      "text": [
+        "Текст",
+        "po-properties/uk.po#Text"
+      ],
+      "thread": [
+        "Ниті у Windows",
+        "Q213092"
+      ],
+      "toolbar": [
+        "Панель інструментів",
+        "Q371434"
+      ],
+      "window": [
+        "Вікно",
+        "po-properties/uk.po#Window"
+      ],
+      "workspace": [
+        "інтегроване середовище розробки",
+        "Q13741"
+      ]
+    },
+    "ur": {
+      "file": [
+        "فائل",
+        "Q82753"
+      ],
+      "name": [
+        "نام",
+        "po/ur.po#Name"
+      ],
+      "process": [
+        "عملیت",
+        "Q205663"
+      ],
+      "source": [
+        "سورس کوڈ",
+        "Q128751"
+      ]
+    },
+    "uz": {
+      "directory": [
+        "katalog",
+        "Q201456"
+      ],
+      "file": [
+        "Fayl",
+        "po/uz.po#File"
+      ],
+      "name": [
+        "Nomi",
+        "po/uz.po#Name"
+      ],
+      "size": [
+        "Oʻlchami",
+        "po/uz.po#Size"
+      ],
+      "text": [
+        "Matn",
+        "po-properties/uz.po#Text"
+      ],
+      "workspace": [
+        "Integrallashgan tahrirlash muhiti",
+        "Q13741"
+      ]
+    },
+    "uz_Cyrl": {
+      "file": [
+        "Файл",
+        "po/uz@cyrillic.po#File"
+      ],
+      "name": [
+        "Номи",
+        "po/uz@cyrillic.po#Name"
+      ],
+      "size": [
+        "Ўлчами",
+        "po/uz@cyrillic.po#Size"
+      ],
+      "text": [
+        "Матн",
+        "po-properties/uz@cyrillic.po#Text"
+      ]
+    },
+    "vec": {
+      "file": [
+        "file",
+        "Q82753"
+      ],
+      "source": [
+        "Codexe sorzente",
+        "Q128751"
+      ]
+    },
+    "vi": {
+      "action": [
+        "Hoạt động",
+        "po/vi.po#Action"
+      ],
+      "address": [
+        "địa chỉ mạng",
+        "Q4418000"
+      ],
+      "button": [
+        "nút đồ họa",
+        "Q1335171"
+      ],
+      "choose": [
+        "Chọn tập tin",
+        "po/vi.po#Select a File"
+      ],
+      "command": [
+        "mệnh lệnh",
+        "Q1079196"
+      ],
+      "directory": [
+        "thư mục",
+        "Q201456"
+      ],
+      "file": [
+        "Tập tin",
+        "po/vi.po#File"
+      ],
+      "label": [
+        "Nhãn",
+        "po-properties/vi.po#Label"
+      ],
+      "name": [
+        "Tên",
+        "po/vi.po#Name"
+      ],
+      "open": [
+        "Mở",
+        "po/vi.po#_Open"
+      ],
+      "path": [
+        "Đường dẫn",
+        "po/vi.po#Path"
+      ],
+      "process": [
+        "tiến trình",
+        "Q205663"
+      ],
+      "save": [
+        "Lưu",
+        "po/vi.po#_Save"
+      ],
+      "size": [
+        "Kích thước",
+        "po/vi.po#Size"
+      ],
+      "source": [
+        "mã nguồn",
+        "Q128751"
+      ],
+      "text": [
+        "Văn bản",
+        "po-properties/vi.po#Text"
+      ],
+      "window": [
+        "Cửa sổ",
+        "po-properties/vi.po#Window"
+      ],
+      "workspace": [
+        "môi trường phát triển tích hợp",
+        "Q13741"
+      ]
+    },
+    "wa": {
+      "file": [
+        "Fitchî",
+        "po/wa.po#File"
+      ],
+      "label": [
+        "Etikete",
+        "po-properties/wa.po#Label"
+      ],
+      "name": [
+        "No",
+        "po/wa.po#Name"
+      ],
+      "size": [
+        "Grandeu",
+        "po/wa.po#Size"
+      ],
+      "text": [
+        "Tecse",
+        "po-properties/wa.po#Text"
+      ],
+      "window": [
+        "Purnea",
+        "Q835016"
+      ]
+    },
+    "war": {
+      "file": [
+        "paypay",
+        "Q82753"
+      ]
+    },
+    "wo": {
+      "file": [
+        "dencukaay",
+        "Q82753"
+      ]
+    },
+    "wuu": {
+      "file": [
+        "计算机文件",
+        "Q82753"
+      ],
+      "source": [
+        "源代码",
+        "Q128751"
+      ]
+    },
+    "xh": {
+      "label": [
+        "Ilebhile",
+        "po-properties/xh.po#Label"
+      ],
+      "name": [
+        "Igama",
+        "po/xh.po#Name"
+      ],
+      "size": [
+        "Ubungakanani",
+        "po/xh.po#Size"
+      ],
+      "text": [
+        "Umbhalo",
+        "po-properties/xh.po#Text"
+      ]
+    },
+    "yi": {
+      "file": [
+        "קאמפיוטער טעקע",
+        "Q82753"
+      ],
+      "label": [
+        "עטיקעט",
+        "po-properties/yi.po#Label"
+      ],
+      "size": [
+        "גרײס",
+        "po/yi.po#Size"
+      ],
+      "text": [
+        "טעקסט",
+        "po-properties/yi.po#Text"
+      ]
+    },
+    "yue": {
+      "directory": [
+        "檔案目錄",
+        "Q201456"
+      ],
+      "event": [
+        "事件",
+        "Q3291944"
+      ],
+      "file": [
+        "電腦檔案",
+        "Q82753"
+      ],
+      "source": [
+        "原始碼",
+        "Q128751"
+      ],
+      "window": [
+        "視窗",
+        "Q835016"
+      ],
+      "workspace": [
+        "整合開發環境",
+        "Q13741"
+      ]
+    },
+    "zh": {
+      "address": [
+        "網路位址",
+        "Q4418000"
+      ],
+      "button": [
+        "按钮",
+        "Q1335171"
+      ],
+      "chooser": [
+        "文件对话框",
+        "Q2923097"
+      ],
+      "command": [
+        "指令",
+        "Q1079196"
+      ],
+      "directory": [
+        "目录",
+        "Q201456"
+      ],
+      "event": [
+        "事件處理器",
+        "Q3291944"
+      ],
+      "file": [
+        "電腦檔案",
+        "Q82753"
+      ],
+      "path": [
+        "地址",
+        "Q817765"
+      ],
+      "port": [
+        "通訊埠",
+        "Q858321"
+      ],
+      "process": [
+        "行程",
+        "Q205663"
+      ],
+      "result": [
+        "退出状态",
+        "Q2553232"
+      ],
+      "source": [
+        "源代码",
+        "Q128751"
+      ],
+      "terminal": [
+        "虚拟终端",
+        "Q1071233"
+      ],
+      "thread": [
+        "线程",
+        "Q213092"
+      ],
+      "toolbar": [
+        "工具栏",
+        "Q371434"
+      ],
+      "window": [
+        "視窗",
+        "Q835016"
+      ],
+      "workspace": [
+        "集成开发环境",
+        "Q13741"
+      ]
+    },
+    "zh_Hant": {
+      "action": [
+        "動作",
+        "po/zh_TW.po#Action"
+      ],
+      "address": [
+        "網路位址",
+        "Q4418000"
+      ],
+      "button": [
+        "按鈕",
+        "Q1335171"
+      ],
+      "choose": [
+        "選取檔案",
+        "po/zh_TW.po#Select a File"
+      ],
+      "chooser": [
+        "檔案選擇元件",
+        "po/zh_TW.po#File Chooser Widget"
+      ],
+      "command": [
+        "命令",
+        "Q1079196"
+      ],
+      "directory": [
+        "目錄",
+        "Q201456"
+      ],
+      "event": [
+        "事件",
+        "Q3291944"
+      ],
+      "file": [
+        "檔案",
+        "po/zh_TW.po#File"
+      ],
+      "label": [
+        "標籤",
+        "po-properties/zh_TW.po#Label"
+      ],
+      "name": [
+        "名稱",
+        "po/zh_TW.po#Name"
+      ],
+      "open": [
+        "開啟",
+        "po/zh_TW.po#_Open"
+      ],
+      "path": [
+        "路徑",
+        "po/zh_TW.po#Path"
+      ],
+      "port": [
+        "通訊埠",
+        "Q858321"
+      ],
+      "result": [
+        "退出狀態",
+        "Q2553232"
+      ],
+      "save": [
+        "儲存",
+        "po/zh_TW.po#_Save"
+      ],
+      "size": [
+        "大小",
+        "po/zh_TW.po#Size"
+      ],
+      "source": [
+        "原始碼",
+        "Q128751"
+      ],
+      "terminal": [
+        "虛擬終端",
+        "Q1071233"
+      ],
+      "text": [
+        "文字",
+        "po-properties/zh_TW.po#Text"
+      ],
+      "thread": [
+        "線程",
+        "Q213092"
+      ],
+      "window": [
+        "視窗",
+        "po-properties/zh_TW.po#Window"
+      ],
+      "workspace": [
+        "整合開發環境",
+        "Q13741"
+      ]
+    },
+    "zu": {
+      "source": [
+        "Umkitizo",
+        "Q128751"
+      ]
+    }
+  },
+  "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+  "wikidata_revisions": {
+    "Q1071233": 2546122797,
+    "Q1079196": 2574330700,
+    "Q128751": 2556558987,
+    "Q1335171": 2550157064,
+    "Q13741": 2548213893,
+    "Q201456": 2566836789,
+    "Q205663": 2568150156,
+    "Q213092": 2551737862,
+    "Q2553232": 2538891925,
+    "Q2923097": 2382785272,
+    "Q3291944": 2492628487,
+    "Q371434": 2539558199,
+    "Q4418000": 2581338073,
+    "Q7130810": 2379617099,
+    "Q817765": 2562979029,
+    "Q82753": 2581043520,
+    "Q835016": 2581981986,
+    "Q858321": 2557549423
+  }
+}

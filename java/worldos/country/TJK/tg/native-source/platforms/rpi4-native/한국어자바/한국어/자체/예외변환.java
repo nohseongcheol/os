@@ -6,10 +6,10 @@ final class 예외변환 {
     private 예외변환() {}
     public static 입출력예외 вуруд_хуруҷ(java.io.IOException Хато) {
         if (Хато instanceof 입출력예외) return (입출력예외)Хато;
-        if (Хато instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("통신 대기시간을 넘었습니다.");
+        if (Хато instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("Алоқа 대기시간을 넘었습니다.");
         if (Хато instanceof java.net.UnknownHostException) return new 주소확인예외("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (Хато instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 сутун_қимат 수 없습니다.");
-        if (Хато instanceof java.net.SocketException) return new 통신예외("통신 ПАЙВАСТ 작업 нокомӣ_қимат: " + Хато.getMessage());
+        if (Хато instanceof java.net.SocketException) return new 통신예외("Алоқа ПАЙВАСТ 작업 нокомӣ_қимат: " + Хато.getMessage());
         return new 입출력예외("вуруд_хуруҷ 작업 нокомӣ_қимат: " + Хато.getMessage());
     }
     public static RuntimeException иҷро_кардан_фармон(RuntimeException Хато) {

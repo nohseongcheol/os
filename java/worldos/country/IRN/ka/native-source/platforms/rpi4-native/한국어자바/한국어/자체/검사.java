@@ -4,7 +4,7 @@ package 한국어.자체;
 /** 검사(檢査): შესრულება_ბრძანება 예제와 시험에서 기대한 조건을 확인한다. */
 public final class 검사 {
     private 검사() {}
-    public static void 참인지(boolean პირობა, String 까닭) {
-        if (!პირობა) throw new 잘못된인수예외(까닭);
+    public static void 참인지(boolean პირობა, String მიზეზი) {
+        if (!პირობა) throw new 잘못된인수예외(მიზეზი);
     }
 }

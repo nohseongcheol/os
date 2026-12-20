@@ -24,7 +24,7 @@ def Create_Reseau(Racinn_Wee, 시언어번역기, Archiv_Tool, 설정비트, aus
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        ausféieren_Befeel([Archiv_Tool, 'rcs', 새라이브러리] + Zil_Fichieren)
-        새라이브러리.replace(Bibliothéik)
+        Nei_Bibliothéik=Path(임시경로)/'libnetwork.a'
+        ausféieren_Befeel([Archiv_Tool, 'rcs', Nei_Bibliothéik] + Zil_Fichieren)
+        Nei_Bibliothéik.replace(Bibliothéik)
     return Bibliothéik

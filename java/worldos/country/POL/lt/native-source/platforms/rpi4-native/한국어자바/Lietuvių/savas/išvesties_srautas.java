@@ -15,8 +15,8 @@ public final class išvesties_srautas {
         } catch (java.io.IOException KLAIDA) { throw CONVERT_išimtis.Į_I(KLAIDA); }
         catch (RuntimeException KLAIDA) { throw CONVERT_išimtis.Vykdyti_komanda(KLAIDA); }
     }
-    public void Rašymas(byte[] duomenys, int Paleisti, int 길이) throws Į_I_išimtis {
-        try { 표준흐름.write(duomenys, Paleisti, 길이);
+    public void Rašymas(byte[] duomenys, int Paleisti, int ilgis) throws Į_I_išimtis {
+        try { 표준흐름.write(duomenys, Paleisti, ilgis);
         } catch (java.io.IOException KLAIDA) { throw CONVERT_išimtis.Į_I(KLAIDA); }
         catch (RuntimeException KLAIDA) { throw CONVERT_išimtis.Vykdyti_komanda(KLAIDA); }
     }

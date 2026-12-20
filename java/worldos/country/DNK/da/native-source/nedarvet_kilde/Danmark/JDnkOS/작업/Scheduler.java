@@ -52,16 +52,16 @@ public final class Scheduler {
     }
 
     public int 자식기다리기(Proces_VÆRDI overordnet_VÆRDI, int barn_identifikator, boolean 기다리지않음) {
-        for (Proces_VÆRDI 후보 : Procesliste.values()) {
-            if (후보.overordnet_identifikator() != overordnet_VÆRDI.identifikator_VÆRDI()) {
+        for (Proces_VÆRDI emne : Procesliste.values()) {
+            if (emne.overordnet_identifikator() != overordnet_VÆRDI.identifikator_VÆRDI()) {
                 continue;
             }
-            if (barn_identifikator > 0 && 후보.identifikator_VÆRDI() != barn_identifikator) {
+            if (barn_identifikator > 0 && emne.identifikator_VÆRDI() != barn_identifikator) {
                 continue;
             }
-            if (후보.status_VÆRDI() == Proces_status.Afslut_app) {
-                int KR = (후보.Afslut_KODE() & 0xff) << 8;
-                Procesliste.remove(Integer.valueOf(후보.identifikator_VÆRDI()));
+            if (emne.status_VÆRDI() == Proces_status.Afslut_app) {
+                int KR = (emne.Afslut_KODE() & 0xff) << 8;
+                Procesliste.remove(Integer.valueOf(emne.identifikator_VÆRDI()));
                 return KR;
             }
             return 기다리지않음 ? 0 : -11;

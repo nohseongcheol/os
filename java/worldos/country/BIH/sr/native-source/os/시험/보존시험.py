@@ -9,13 +9,13 @@ import tempfile
 from 사용자통신시험 import 가상기계
 
 Положај = Path(__file__).resolve().parents[1]
-명세 = importlib.util.spec_from_file_location('매체도구', Положај / '도구/저장매체만들기.py')
+명세 = importlib.util.spec_from_file_location('매체도구', Положај / 'Алати/저장매체만들기.py')
 매체도구 = importlib.util.module_from_spec(명세)
 명세.loader.exec_module(매체도구)
 
-def 편집(기계, 내용):
+def Уреди(기계, Садржај):
     Покрени = len(기계.기록)
-    기계.직렬.sendall(('edit note.txt\n' + 내용 + '\n.save\n').encode())
+    기계.직렬.sendall(('edit note.txt\n' + Садржај + '\n.save\n').encode())
     return 기계.기다림('jkoros> ', Покрени)
 
 def 실행():
@@ -26,11 +26,11 @@ def 실행():
         기계 = 가상기계(Положај / 'build/kernel.elf', 저장매체=매체)
         try:
             기계.Наредба('run posixstore', ['POSIX FSYNC PASS', 'Exit: 0'])
-            편집(기계, 'generation-one')
+            Уреди(기계, 'generation-one')
             기계.Наредба('sync', ['Sync: 0'])
-            편집(기계, 'generation-two')
+            Уреди(기계, 'generation-two')
             기계.Наредба('sync', ['Sync: 0'])
-            편집(기계, 'unsynced-three')
+            Уреди(기계, 'unsynced-three')
             ИСХОД['save'] = 기계.기록.decode('utf-8', 'replace')
         finally:
             기계.Затворен()
@@ -42,11 +42,11 @@ def 실행():
             ИСХОД['restore'] = 기계.기록.decode('utf-8', 'replace')
         finally:
             기계.Затворен()
-        자료 = bytearray(매체.read_bytes())
-        세대들 = [struct.unpack_from('<I', 자료, (1 + 번호 * 259) * 512 + 4)[0] for 번호 in (0, 1)]
+        податак = bytearray(매체.read_bytes())
+        세대들 = [struct.unpack_from('<I', податак, (1 + 번호 * 259) * 512 + 4)[0] for 번호 in (0, 1)]
         최신 = 0 if 세대들[0] > 세대들[1] else 1
-        자료[(1 + 최신 * 259 + 3) * 512] ^= 1
-        매체.write_bytes(자료)
+        податак[(1 + 최신 * 259 + 3) * 512] ^= 1
+        매체.write_bytes(податак)
         기계 = 가상기계(Положај / 'build/kernel.elf', 저장매체=매체)
         try:
             기계.Наредба('cat note.txt', ['generation-one'])

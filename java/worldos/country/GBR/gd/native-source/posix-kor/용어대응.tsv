@@ -1,4 +1,4 @@
-기존이름또는개념	한국어이름	종류	기능에따른뜻	적용위치
+기존이름또는개념	한국어이름	clò	기능에따른뜻	적용위치
 open	fosgail_faidhle	FUNCTION_VALUE	이름으로 파일을 열어 서술자를 얻는다	파일규약.h
 creat	Create_faidhle	FUNCTION_VALUE	sgrìobh 전용 gin 또는 susbaint_VALUE glan_susbaint	파일규약.h
 read	파일자료읽기	FUNCTION_VALUE	열린 대상에서 baidht_VALUE 자료를 읽는다	파일규약.h
@@ -9,7 +9,7 @@ dup	파일서술자복제	FUNCTION_VALUE	같은 열린 faidhle 상태를 가리�
 dup2	파일서술자지정복제	FUNCTION_VALUE	지정한 서술자 번호에 열린 상태를 연결한다	파일규약.h
 unlink	thoir_air_falbh_faidhle_cur_a_steach_ainm	FUNCTION_VALUE	Ainm 연결을 없애고 열린 자료의 수명은 유지한다	파일규약.h
 ftruncate	seata_faidhle_faid	FUNCTION_VALUE	열린 파일의 baidht_VALUE 길이를 정한다	파일규약.h
-fstat	파일상태읽기	FUNCTION_VALUE	열린 대상의 종류 atharraich_am_meud 링크 수 등을 읽는다	파일규약.h
+fstat	파일상태읽기	FUNCTION_VALUE	열린 대상의 clò atharraich_am_meud 링크 수 등을 읽는다	파일규약.h
 fsync	파일저장확정	FUNCTION_VALUE	Store_VALUE 매체에 현재 faidhle 상태를 반영한다	파일규약.h
 fcntl	파일서술자제어	FUNCTION_VALUE	서술자별 설정과 공유 fosgail 설정을 다룬다	파일규약.h
 socket	통신종단점만들기	FUNCTION_VALUE	자료전문을 주고받을 논리적 끝점을 만든다	통신규약.h
@@ -24,16 +24,16 @@ htons	망차례짧은수	FUNCTION_VALUE	16비트 값을 망의 baidht_VALUE 차�
 htonl	lìonra_àireamh_shlàn	FUNCTION_VALUE	32비트 값을 망의 baidht_VALUE 차례로 바꾼다	통신규약.h
 ntohs	장치차례짧은수	FUNCTION_VALUE	16비트 값을 gnìomhaich_àithne 장치의 baidht_VALUE 차례로 바꾼다	통신규약.h
 ntohl	uidheam_òrdugh_àireamh_shlàn	FUNCTION_VALUE	32비트 값을 gnìomhaich_àithne 장치의 baidht_VALUE 차례로 바꾼다	통신규약.h
-errno	오류번호	변수	실패한 C 호출의 양수 Mearachd INDEX	errno.h
-fd	파일서술자	변수	Pròiseas_VALUE 안의 열린 대상을 식별하는 àireamh_shlàn	faidhle_I_O.c
-count	baidht_COUNT	변수	dàta 전송량의 단위가 바이트임을 드러낸다	faidhle_I_O.c
-offset	OFFSET_VALUE	변수	tilg_freumh 위치에 더할 còdachadh_VALUE 있는 거리	faidhle_I_O.c
-flags	fosgail_roghainnean	변수	faidhle inntrigeadh_cur_a_steach 방식과 fosgail Gnìomh	faidhle_I_O.c
-mode	허가	변수	gin 파일에 기록할 허가 biot_VALUE	faidhle_I_O.c
-timeout	수신대기밀리초	변수	수신 fuirich_VALUE 시간의 단위를 명시한다	파일서술자관리.java
-창구들	접속번호들	변수	UDP 종단점에 배정한 번호들	lìonra_stac.java
-통신장치.포트	lìonra_dràibhear.입출력기준주소	변수	NIC의 CPU I_O ADDRESS 공간 tilg_freumh	lìonra_dràibhear.java
-generation	세대번호	변수	성공한 Store_VALUE 시점의 òrdugh_VALUE	파일보존.java
+errno	오류번호	Caochladair	실패한 C 호출의 양수 Mearachd INDEX	errno.h
+fd	파일서술자	Caochladair	Pròiseas_VALUE 안의 열린 대상을 식별하는 àireamh_shlàn	faidhle_I_O.c
+count	baidht_COUNT	Caochladair	dàta 전송량의 단위가 바이트임을 드러낸다	faidhle_I_O.c
+offset	OFFSET_VALUE	Caochladair	tilg_freumh 위치에 더할 còdachadh_VALUE 있는 eadar_dhealachadh	faidhle_I_O.c
+flags	fosgail_roghainnean	Caochladair	faidhle inntrigeadh_cur_a_steach 방식과 fosgail Gnìomh	faidhle_I_O.c
+mode	허가	Caochladair	gin 파일에 기록할 허가 biot_VALUE	faidhle_I_O.c
+timeout	수신대기밀리초	Caochladair	수신 fuirich_VALUE 시간의 단위를 명시한다	파일서술자관리.java
+창구들	접속번호들	Caochladair	UDP 종단점에 배정한 번호들	lìonra_stac.java
+통신장치.포트	lìonra_dràibhear.입출력기준주소	Caochladair	NIC의 CPU I_O ADDRESS 공간 tilg_freumh	lìonra_dràibhear.java
+generation	세대번호	Caochladair	성공한 Store_VALUE 시점의 òrdugh_VALUE	파일보존.java
 포트읽기	입출력바이트읽기	FUNCTION_VALUE	CPU I_O 주소에서 한 바이트를 읽는다	uidheam_VALUE.java
 포트쓰기	입출력바이트쓰기	FUNCTION_VALUE	CPU I_O 주소에 한 바이트를 쓴다	uidheam_VALUE.java
 포트정수읽기	입출력정수읽기	FUNCTION_VALUE	CPU I_O 주소에서 32비트를 읽는다	uidheam_VALUE.java

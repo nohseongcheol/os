@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] manba = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<manba.length;i++) if (Ulanish.getInputStream().read() != (manba[i]&255)) throw new RuntimeException("TCP mismatch");
  Ulanish.close();
- DatagramSocket 종단 = 한국어.자체.통신.Ochish(0); 한국어.자체.통신.TANAFFUS(종단, 500);
- 한국어.자체.통신.yuborish(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!한국어.자체.통신.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket 종단 = 한국어.자체.Aloqa.Ochish(0); 한국어.자체.Aloqa.TANAFFUS(종단, 500);
+ 한국어.자체.Aloqa.yuborish(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!한국어.자체.Aloqa.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  종단.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(Project_ildiz/'build/java-library/classes'),'-d',str(o_lchov_ma_lumotlar),str(통신원문)])

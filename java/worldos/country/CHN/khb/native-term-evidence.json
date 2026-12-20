@@ -38,5 +38,216 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "개발": "ᦂᦱᧃᦉᦱᧂᧉᦶᦎᧂᧈ",
+      "둘": "ᦉᦸᧂ",
+      "바이트": "ᦢᦺ",
+      "언어": "ᦘᦱᦉᦱ",
+      "이름": "ᦋᦹᧈ",
+      "하나": "ᦓᦹᧂᧈ",
+      "나라": "ᦕᦵᦑᧆ",
+      "단어": "ᦅᧄ",
+      "색": "ᦉᦲ",
+      "test_낱말": "test_ᦅᧄ",
+      "test_언어": "test_ᦘᦱᦉᦱ",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "개발": [
+      "ᦂᦱᧃᦉᦱᧂᧉᦶᦎᧂᧈ",
+      "wikt/development"
+    ],
+    "나라": [
+      "ᦕᦵᦑᧆ",
+      "wikt-native/Lü",
+      {
+        "entry_language": "Lü",
+        "form": "प्रदेश",
+        "language": "sa",
+        "relation": "learned borrowing"
+      }
+    ],
+    "단어": [
+      "ᦅᧄ",
+      "wikt-native/Lü",
+      {
+        "entry_language": "Lü",
+        "form": "*ɡamᴬ⁴",
+        "language": "tai-swe-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘": [
+      "ᦉᦸᧂ",
+      "wikt/two",
+      {
+        "entry_language_code": "khb",
+        "form": "*soːŋᴬ",
+        "language": "tai-pro",
+        "relation": "inherited"
+      }
+    ],
+    "바이트": [
+      "ᦢᦺ",
+      "wikt/byte"
+    ],
+    "색": [
+      "ᦉᦲ",
+      "wikt-native/Lü"
+    ],
+    "언어": [
+      "ᦘᦱᦉᦱ",
+      "wikt/language",
+      {
+        "entry_language": "Lü",
+        "form": "भाषा",
+        "language": "sa",
+        "relation": "derived"
+      }
+    ],
+    "이름": [
+      "ᦋᦹᧈ",
+      "wikt/name",
+      {
+        "entry_language": "Lü",
+        "form": "*ɟɤːᴮ",
+        "language": "tai-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ᦓᦹᧂᧈ",
+      "wikt/one",
+      {
+        "entry_language_code": "khb",
+        "form": "*nɯːŋᴮ",
+        "language": "tai-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt-native/Lü/ᦕᦵᦑᧆ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%A6%95%E1%A6%B5%E1%A6%91%E1%A7%86#L%C3%BC",
+      "language": "khb"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Lü/ᦅᧄ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%A6%85%E1%A7%84#L%C3%BC",
+      "language": "khb"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/byte": {
+      "url": "https://en.wiktionary.org/wiki/byte#English"
+    },
+    "wikt-native/Lü/ᦉᦲ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%A6%89%E1%A6%B2#L%C3%BC",
+      "language": "khb"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ᦅᧄ",
+      "subject_role": "단어",
+      "attestation": [
+        "ᦅᧄ",
+        "wikt-native/Lü",
+        {
+          "entry_language": "Lü",
+          "form": "*ɡamᴬ⁴",
+          "language": "tai-swe-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Lü/ᦅᧄ": {
+          "url": "https://en.wiktionary.org/wiki/%E1%A6%85%E1%A7%84#L%C3%BC",
+          "language": "khb"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_ᦘᦱᦉᦱ",
+      "subject_role": "언어",
+      "attestation": [
+        "ᦘᦱᦉᦱ",
+        "wikt/language",
+        {
+          "entry_language": "Lü",
+          "form": "भाषा",
+          "language": "sa",
+          "relation": "derived"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

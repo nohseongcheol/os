@@ -8,26 +8,26 @@ import struct
 def 묶기():
     해석 = argparse.ArgumentParser()
     해석.add_argument('-o', required=True)
-    해석.add_argument('files', nargs='+', help='이름=ELF경로')
+    해석.add_argument('files', nargs='+', help='geral=ELF경로')
     인자 = 해석.parse_args()
     if len(인자.files) > 32:
         해석.error('프로그램 최대 32개')
     항목들 = []
     이름들 = set()
     for 항목 in 인자.files:
-        이름, 경로 = 항목.split('=', 1)
-        if not re.fullmatch('[a-z][a-z0-9_-]{0,14}', 이름) or 이름 in 이름들:
-            해석.error('실행 이름이 잘못되었거나 중복됨: ' + 이름)
-        이름들.add(이름)
+        geral, 경로 = 항목.split('=', 1)
+        if not re.fullmatch('[a-z][a-z0-9_-]{0,14}', geral) or geral in 이름들:
+            해석.error('실행 이름이 잘못되었거나 중복됨: ' + geral)
+        이름들.add(geral)
         자료 = Path(경로).read_bytes()
         if len(자료) > 2 * 1024 * 1024:
             해석.error('실행 파일이 너무 큼')
-        항목들.append((이름.encode(), 자료))
+        항목들.append((geral.encode(), 자료))
     결과 = bytearray(8 + 24 * len(항목들))
     struct.pack_into('<II', 결과, 0, 0x50414b4a, len(항목들))
-    for 번호, (이름, 자료) in enumerate(항목들):
+    for 번호, (geral, 자료) in enumerate(항목들):
         결과.extend(bytes((-len(결과)) % 16))
-        struct.pack_into('<16sII', 결과, 8 + 번호 * 24, 이름, len(결과), len(자료))
+        struct.pack_into('<16sII', 결과, 8 + 번호 * 24, geral, len(결과), len(자료))
         결과.extend(자료)
     Path(인자.o).write_bytes(결과)
 

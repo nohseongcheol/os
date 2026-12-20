@@ -1,13 +1,13 @@
 #include "예제규약.h"
 int main(void) {
-    const char 자료[]="C 파일: zgh 😀\n";
-    int 파일=파일열기("c.txt",읽고쓰기|없으면만들기|내용비우기,0600);
-    if(파일<0)return 1;
-    if(파일자료쓰기(파일,자료,sizeof(자료)-1)!=sizeof(자료)-1)return 2;
-    if(파일위치옮기기(파일,0,처음기준)!=0)return 3;
-    char 읽은글[128]={0};int 길이=파일자료읽기(파일,읽은글,sizeof(읽은글)-1);
-    파일닫기(파일);
-    if(길이!=sizeof(자료)-1)return 4;
-    for(int 수=0;수<길이;수++)if(자료[수]!=읽은글[수])return 5;
+    const char 자료[]="C ⴰⴼⴰⵢⵍⵓ: zgh 😀\n";
+    int ⴰⴼⴰⵢⵍⵓ=파일열기("c.txt",읽고쓰기|없으면만들기|내용비우기,0600);
+    if(ⴰⴼⴰⵢⵍⵓ<0)return 1;
+    if(파일자료쓰기(ⴰⴼⴰⵢⵍⵓ,자료,sizeof(자료)-1)!=sizeof(자료)-1)return 2;
+    if(파일위치옮기기(ⴰⴼⴰⵢⵍⵓ,0,처음기준)!=0)return 3;
+    char 읽은글[128]={0};int ⵜⵉⵖⵣⵉ=파일자료읽기(ⴰⴼⴰⵢⵍⵓ,읽은글,sizeof(읽은글)-1);
+    파일닫기(ⴰⴼⴰⵢⵍⵓ);
+    if(ⵜⵉⵖⵣⵉ!=sizeof(자료)-1)return 4;
+    for(int 수=0;수<ⵜⵉⵖⵣⵉ;수++)if(자료[수]!=읽은글[수])return 5;
     return 출력(읽은글);
 }

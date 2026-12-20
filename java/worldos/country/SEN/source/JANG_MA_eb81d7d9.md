@@ -2,7 +2,7 @@
 
 현재 자체 ARM64 배포판은 [LICENSE](LICENSE)의 COSL 상업 조건을 유지한다. 제3자 라이선스의 권리는 별도로 보장하며, 배포 시 Cosaan_tëralinuy_pàcc·재연결 자료를 포함하는 절차는 [COSL 배포 JANG_MA_eb81d7d9](platforms/rpi4-native/COSL배포안내.md)에 있다.
 
-자체 ARM64 판의 `ipconfig`/`ip`, `ping`, `ps`/`top`, `free`/`df`, `poweroff`와 한국어 명령은 [네트워크·doxalukaay_xëyma ndigel JANG_MA_eb81d7d9](platforms/rpi4-native/네트워크와체계명령.md)를 참고한다. 새 커널을 부팅한 woñeeku_xëyma `help system`으로 볼 수 있다.
+자체 ARM64 판의 `ipconfig`/`ip`, `ping`, `ps`/`top`, `free`/`df`, `poweroff`와 한국어 명령은 [네트워크·doxalukaay_xëyma ndigel JANG_MA_eb81d7d9](platforms/rpi4-native/네트워크와체계명령.md)를 참고한다. 새 커널을 부팅한 woñeeku_xëyma `help system`으로 볼 lim 있다.
 
 Raspberry Pi 4 **자체 Java ARM64 xoox_xëyma**은 [자체 Pi4 JANG_MA_eb81d7d9](platforms/rpi4-native/JANG_MA_eb81d7d9.md)에 있다. Linux 없이 부팅하며 GUI 터미널·vi, 자체 JVM의 Swing 일부 API, TCP/UDP·FTP, 게스트 TinyCC·MicroPython, C/C++의 posix-kor 호출을 제공한다. [한국어 Java 통신·예외 API](platforms/rpi4-native/한국어자바/JANG_MA_eb81d7d9.md)와 [한국어 Cosaan_tëralinuy_pàcc 명명](platforms/rpi4-native/명명/JANG_MA_eb81d7d9.md)을 지원한다. [자체 SSH·VNC 및 GENET 드라이버](platforms/rpi4-native/외부접속안내.md)를 포함하며, 네트워크는 QEMU의 UART SLIP 경로로 검증했다. liteew_mbir Pi 4 GENET 동작은 미검증이고, USB 입력·영속 저장과 전체 OpenJDK·Swing은 아직 Ndimbal_xëyma kilip 밖이다.
 
@@ -50,9 +50,9 @@ make legacy-test     # 아래 기존 JVM 관리 커널의 47개 시험
 
 `compiler/`는 호스트의 `javac`를 문법·xeet_xëyma 검사 전단으로 사용하고 자체 바이트코드→x86 변환기로 ELF32 기계어를 만든다. 빌드할 때는 JDK가 필요하지만 생성된 커널과 ELF는 외부 JVM 없이 실행된다. 전체 Java, yëf_xëyma 모델, 표준 라이브러리와 기존 관리 xoox_xëyma 전체의 AOT 변환은 아직 지원하지 않는다. 자세한 Ndimbal_xëyma 문법과 명령은 [컴파일러 JANG_MA_eb81d7d9](compiler/JANG_MA_eb81d7d9.md), liteew_mbir 부팅 기능과 한계는 [네이티브 doxalukaay JANG_MA_eb81d7d9](os/JANG_MA_eb81d7d9.md)를 참고한다.
 
-네이티브 셸에 자체 제한형 `javac`와 `java`를 추가했다. `edit Demo.java`로 소스를 입력하고 `.save`로 저장한 woñeeku_xëyma `javac Demo.java`, `java Demo`로 **게스트 내부에서 컴파일하고 def_ndigel**할 수 있다. xayma_bi_teew 예제는 `javac Hello.java`, `java Hello`다. 파일은 RAM에서 동작하며, 전용 Store_xëyma 매체를 연결하면 `sync`로 재부팅 후에도 보존할 수 있다. **OpenJDK/JDK 전체 이식은 아니며**, 단일 maas_xëyma·Soppeekoodi_xëyma liëey_xëyma·lëmm·araf_yu_bennoo_xëyma·anam/반복문과 일부 표준 호출을 지원한다. Ndimbal_xëyma kilip, 외부 bara_denc 적재와 시험은 [Java 개발 환경 JANG_MA_eb81d7d9](문서/자바개발환경.md)에 있다.
+네이티브 셸에 자체 제한형 `javac`와 `java`를 추가했다. `edit Demo.java`로 소스를 입력하고 `.save`로 저장한 woñeeku_xëyma `javac Demo.java`, `java Demo`로 **게스트 내부에서 컴파일하고 def_ndigel**할 lim 있다. xayma_bi_teew 예제는 `javac Hello.java`, `java Hello`다. 파일은 RAM에서 동작하며, 전용 Store_xëyma 매체를 연결하면 `sync`로 재부팅 후에도 보존할 lim 있다. **OpenJDK/JDK 전체 이식은 아니며**, 단일 maas_xëyma·Soppeekoodi_xëyma liëey_xëyma·lëmm·araf_yu_bennoo_xëyma·anam/반복문과 일부 표준 호출을 지원한다. Ndimbal_xëyma kilip, 외부 bara_denc 적재와 시험은 [Java 개발 환경 JANG_MA_eb81d7d9](문서/자바개발환경.md)에 있다.
 
-네이티브 셸에서 `apps`, `run hello first second`, `net`, `run netcheck`를 사용할 수 있다. 독립 ELF를 ring 3에 적재하고 `int 0x80` 호출을 통해 출력·인수·UDP 네트워크를 제공한다. 별도 dalal 터미널에서 `python3 os/Jumtukaay_yi/자료되돌리기.py --port 9000`을 실행한 woñeeku_xëyma 게스트에서 `run udp 10.0.2.2 9000 hello`로 liteew_mbir 왕복을 확인한다. 새 jëfekaay_f5044b9b bindu_dugal_xabaar, API 및 제한은 [kiy_jariñoo_internet def_ndigel·네트워크 JANG_MA_eb81d7d9](os/kiy_jariñoo_internet/JANG_MA_eb81d7d9.md)를 참고한다. 현재 QEMU RTL8139·Soppeekoodi_xëyma IPv4·UDP 전용이며 TCP/DNS는 미지원이며, 전용 IDE Store_xëyma 형식과 POSIX bara_denc/UDP 일부 기능을 추가했다.
+네이티브 셸에서 `apps`, `run hello first second`, `net`, `run netcheck`를 사용할 lim 있다. 독립 ELF를 ring 3에 적재하고 `int 0x80` 호출을 통해 출력·인수·UDP 네트워크를 제공한다. 별도 dalal 터미널에서 `python3 os/Jumtukaay_yi/자료되돌리기.py --port 9000`을 실행한 woñeeku_xëyma 게스트에서 `run udp 10.0.2.2 9000 hello`로 liteew_mbir 왕복을 확인한다. 새 jëfekaay_f5044b9b bindu_dugal_xabaar, API 및 제한은 [kiy_jariñoo_internet def_ndigel·네트워크 JANG_MA_eb81d7d9](os/kiy_jariñoo_internet/JANG_MA_eb81d7d9.md)를 참고한다. 현재 QEMU RTL8139·Soppeekoodi_xëyma IPv4·UDP 전용이며 TCP/DNS는 미지원이며, 전용 IDE Store_xëyma 형식과 POSIX bara_denc/UDP 일부 기능을 추가했다.
 
 `make vbox`는 `jkoros operating system` 전용 VM을 만들고 디스크 없이 ISO로 부팅한다. def_ndigel 중이면 유지하고, Store_xëyma·일시정지 상태이면 재개하며, 꺼져 있을 때만 새 ISO를 빌드해 연결한다. VirtualBox에서 부팅과 셸의 kiy_jariñoo_internet jëfekaay_f5044b9b 실행을 확인했다. 다만 현재 VirtualBox용 네트워크 드라이버는 없어 네트워크 장치를 비활성화한다. UDP 시험에는 `make run`을 사용한다. 상태별 동작과 새 tabax_kureel 반영 방법은 [VirtualBox def_ndigel JANG_MA_eb81d7d9](문서/가상상자실행.md)에 있다.
 

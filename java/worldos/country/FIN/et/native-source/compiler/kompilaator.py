@@ -20,11 +20,11 @@ class 자료읽기:
         자신.andmed = andmed
         자신.Asukoht = 0
 
-    def Lugemine(자신, 길이):
-        if 길이 < 0 or 자신.Asukoht + 길이 > len(자신.andmed):
+    def Lugemine(자신, pikkus):
+        if pikkus < 0 or 자신.Asukoht + pikkus > len(자신.andmed):
             raise kompileerimistõrge('잘린 tund_VALUE 또는 Käsk andmed')
-        TULEMUS = 자신.andmed[자신.Asukoht:자신.Asukoht + 길이]
-        자신.Asukoht += 길이
+        TULEMUS = 자신.andmed[자신.Asukoht:자신.Asukoht + pikkus]
+        자신.Asukoht += pikkus
         return TULEMUS
 
     def number(자신, vorming_VALUE):
@@ -48,25 +48,25 @@ class tund_VALUE:
         자신.konstant_VALUE = [None] * kaup_COUNT
         INDEX = 1
         while INDEX < kaup_COUNT:
-            종류 = Reader_VALUE.number('B')
-            if 종류 == 1:
+            tüüp = Reader_VALUE.number('B')
+            if tüüp == 1:
                 VALUE = 수정유티에프해독(Reader_VALUE.Lugemine(Reader_VALUE.number('H')))
-            elif 종류 == 3:
+            elif tüüp == 3:
                 VALUE = Reader_VALUE.number('i')
-            elif 종류 == 4:
+            elif tüüp == 4:
                 VALUE = Reader_VALUE.Lugemine(4)
-            elif 종류 in (5, 6):
+            elif tüüp in (5, 6):
                 VALUE = Reader_VALUE.Lugemine(8)
-            elif 종류 in (7, 8, 16):
+            elif tüüp in (7, 8, 16):
                 VALUE = Reader_VALUE.number('H')
-            elif 종류 in (9, 10, 11, 12, 18):
+            elif tüüp in (9, 10, 11, 12, 18):
                 VALUE = (Reader_VALUE.number('H'), Reader_VALUE.number('H'))
-            elif 종류 == 15:
+            elif tüüp == 15:
                 VALUE = (Reader_VALUE.number('B'), Reader_VALUE.number('H'))
             else:
-                raise kompileerimistõrge('지원하지 않는 konstant_VALUE 종류: {}'.format(종류))
-            자신.konstant_VALUE[INDEX] = (종류, VALUE)
-            INDEX += 2 if 종류 in (5, 6) else 1
+                raise kompileerimistõrge('지원하지 않는 konstant_VALUE tüüp: {}'.format(tüüp))
+            자신.konstant_VALUE[INDEX] = (tüüp, VALUE)
+            INDEX += 2 if tüüp in (5, 6) else 1
         자신.pöördus_kirje = Reader_VALUE.number('H')
         자신.Nimi_2 = 자신.klassinimi(Reader_VALUE.number('H'))
         ema_VALUE = Reader_VALUE.number('H')
@@ -129,9 +129,9 @@ def 함수형식(서술):
     return Argumendid, tagasi_saatma_näitaja
 
 
-def sümbol(종류, *부분):
+def sümbol(tüüp, *부분):
     ALLIKAS = '\x00'.join(부분).encode('utf-8')
-    return 'j_{}_{}'.format(종류, hashlib.sha256(ALLIKAS).hexdigest()[:24])
+    return 'j_{}_{}'.format(tüüp, hashlib.sha256(ALLIKAS).hexdigest()[:24])
 
 
 # CPU 경계는 이 클래스와 정확한 FUNCTION_VALUE 서술에 대해서만 허용한다.

@@ -127,7 +127,7 @@ def 실행시험(종류):
             masin.ndigel('javac Calc.java', ['javac error:', 'Exit: 1'])
             masin.ndigel('java Calc 6 guest', ['\r\n720\r\n', 'Exit: 0'])
         # baamtu_xëyma 실행은 kiy_jariñoo_internet 힙/프레임을 매번 초기화한다.
-        for 수 in range(12):
+        for lim in range(12):
             masin.ndigel('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         masin.ndigel('java Calc nope guest', ['NumberFormatException', 'Exit: 1'])
         masin.ndigel('java Calc 6', ['ArrayIndexOutOfBoundsException', 'Exit: 1'])
@@ -151,8 +151,8 @@ def 실행시험(종류):
         masin.ndigel('.save', ['Too much input; original preserved'])
         masin.ndigel('javac Hello.java', ['Compiled:', 'Exit: 0'])
         soppi_xëyma(masin, 'Full.java', 'public class Full { public static void main(String[] args) {} }')
-        for 수 in range(3):
-            soppi_xëyma(masin, 'f' + str(수), 'occupied')
+        for lim in range(3):
+            soppi_xëyma(masin, 'f' + str(lim), 'occupied')
         masin.ndigel('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
         masin.ndigel('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in masin.làq_Dënk.decode('utf-8', 'replace')
@@ -177,12 +177,12 @@ def 주코드(mbir):
         위치값 += 4
         return xëyma
     문자들 = {}
-    for 수 in range(1, 짧()):
+    for lim in range(1, 짧()):
         종류 = mbir[위치값]
         위치값 += 1
         if 종류 == 1:
             diir_xëyma = 짧()
-            문자들[수] = mbir[위치값:위치값 + diir_xëyma]
+            문자들[lim] = mbir[위치값:위치값 + diir_xëyma]
             위치값 += diir_xëyma
         elif 종류 in (7, 8): 위치값 += 2
         elif 종류 in (3, 9, 10, 12): 위치값 += 4
@@ -191,11 +191,11 @@ def 주코드(mbir):
     개수 = 짧()
     위치값 += 개수 * 2
     assert 짧() == 0
-    for 수 in range(짧()):
+    for lim in range(짧()):
         짧()
         tur_253d1510 = 짧()
         짧()
-        for 수 in range(짧()):
+        for lim in range(짧()):
             jagle_xëyma = 짧()
             tolluwaay = 정()
             if 문자들[tur_253d1510] == b'main' and 문자들[jagle_xëyma] == b'Code':

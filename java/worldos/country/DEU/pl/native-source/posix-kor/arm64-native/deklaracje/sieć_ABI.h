@@ -46,14 +46,14 @@ int POŁĄCZ_sieć(int uczestnik, const struct gniazdo_ADRES *Adres, gniazdo_ADR
 int 통신연결기다리기(int uczestnik, int Czekam_ILE_LICZB);
 int akceptować_połączenie_sieciowe(int uczestnik, struct gniazdo_ADRES *Adres, gniazdo_ADRES_długość_TYP *długość_WARTOŚĆ);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_connect(int Plik_deskryptor, const struct pk_sockaddr *Adres, pk_socklen_t długość_WARTOŚĆ);
+int pk_listen(int Plik_deskryptor, int Czekam_ILE_LICZB);
+int pk_accept(int Plik_deskryptor, struct pk_sockaddr *Adres, pk_socklen_t *długość_WARTOŚĆ);
+int pk_socket(int ADRES_Rodzina, int komunikacja_tryb, int transfer_protokół);
+int pk_bind(int Plik_deskryptor, const struct pk_sockaddr *Adres, pk_socklen_t długość_WARTOŚĆ);
+intptr_t pk_sendto(int Plik_deskryptor, const void *dane, size_t bajt_ILE_LICZB, int Ustawienia, const struct pk_sockaddr *Adres, pk_socklen_t długość_WARTOŚĆ);
+intptr_t pk_recvfrom(int Plik_deskryptor, void *dane, size_t bajt_ILE_LICZB, int Ustawienia, struct pk_sockaddr *Adres, pk_socklen_t *długość_WARTOŚĆ);
+int pk_getsockname(int Plik_deskryptor, struct pk_sockaddr *Adres, pk_socklen_t *długość_WARTOŚĆ);
 #ifdef __cplusplus
 }
 #endif

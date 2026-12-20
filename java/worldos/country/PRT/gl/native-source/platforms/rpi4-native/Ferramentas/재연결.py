@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배포 묶음에서 libassh/TinyCC를 교체하고 자체 커널을 다시 연결한다."""
+"""Distribución 묶음에서 libassh/TinyCC를 교체하고 자체 커널을 다시 연결한다."""
 import argparse
 import hashlib
 import json
@@ -19,7 +19,7 @@ def executar_comando(Word_SMS):
 def Executar_2():
     analizador_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     analizador_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 verificar')
-    analizador_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
+    analizador_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 Modificar·컴파일한 libassh.a 사용')
     analizador_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     analizador_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     Argumentos = analizador_48ee4b1b.parse_args()
@@ -50,15 +50,15 @@ def Executar_2():
     if Argumentos.tinycc:
         if not Argumentos.sdk:
             analizador_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = Argumentos.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        desenvolvemento = Argumentos.sdk.resolve()
+        산술 = sorted((desenvolvemento / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (desenvolvemento / 'usr/include/stdio.h').is_file():
             analizador_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [selección_VALOR for selección_VALOR in Configuración if selección_VALOR != '-mgeneral-regs-only']
         destino_VALOR = 새묶음 / '번역기.o'
         executar_comando([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', Project_raíz / '시언어번역기', '-I', Project_raíz / 'vendor/tinycc', '-I', Project_raíz / 'usuario',
-             '-I', compilar_sistema / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', Project_raíz / '시언어번역기/번역기.c', '-o', destino_VALOR])
+             '-I', compilar_sistema / 'ccompiler', '-isystem', desenvolvemento / 'usr/include', '-c', Project_raíz / '시언어번역기/번역기.c', '-o', destino_VALOR])
         executar_comando([Conector, '--gc-sections', '-T', Project_raíz / 'usuario/Ligar_deseño.ld', '-z', 'max-page-size=4096',
              '-o', compilar_sistema / 'user/cc.elf', compilar_sistema / 'user/start.o', compilar_sistema / 'user/runtime.o', destino_VALOR] +
              [compilar_sistema / 'ccompiler' / (Nome + '.o') for Nome in ('실행지원', 'Executar_2', '미리번역', 'devolver_ponte')] +

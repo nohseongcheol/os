@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 네 터미널의 dop stand_VALUE. Lêer 저장소는 공유하고 Pad/변수/LOG_ry/입력은 분리한다. */
+/** 네 터미널의 dop stand_VALUE. Lêer 저장소는 공유하고 Pad/Veranderlike/LOG_ry/입력은 분리한다. */
 public final class venster_sessie {
     static int[] 보관 = new int[4 * 30000], Maak_gereed = new int[4];
     static int 현재, Posisie;
@@ -29,13 +29,13 @@ public final class venster_sessie {
         int Volgende_plaas = (사건번호 & 15) - 1; if (Volgende_plaas < 0) Volgende_plaas = 0;
         if (Maak_gereed[Volgende_plaas] == 0) for (int lus_INDEX = 0; lus_INDEX < 30000; lus_INDEX++) 보관[Volgende_plaas * 30000 + lus_INDEX] = 0;
         현재 = Volgende_plaas; soek_plaas(현재, false); bord.Terminaal(100 + 현재); 이어읽기 = true;
-        단말.Skryf("\nTERMINAL FOCUS "); 단말.수(현재 + 1); 단말.문자(10);
+        rekenaarterminaal.Skryf("\nTERMINAL FOCUS "); rekenaarterminaal.aantal(현재 + 1); rekenaarterminaal.문자(10);
     }
     static boolean 재개() {
         if (bord.kontrole_gebruiker_program(16 + 현재) == 0) return false;
         셸입출력.toelaat_interaktief = true; 셸입출력.Loop(false, false); bord.입출력전환(1);
         int 처리값 = bord.kontrole_gebruiker_program(현재); 셸입출력.끝();
-        if (처리값 != -1005) { 이어읽기 = false; dop_sintaksis.stand_VALUE = 처리값 < 0 ? 126 : 처리값; 단말.Skryf("exit "); 단말.수(처리값); 단말.문자(10); bord.Terminaal(3); }
+        if (처리값 != -1005) { 이어읽기 = false; dop_sintaksis.stand_VALUE = 처리값 < 0 ? 126 : 처리값; rekenaarterminaal.Skryf("exit "); rekenaarterminaal.aantal(처리값); rekenaarterminaal.문자(10); bord.Terminaal(3); }
         return true;
     }
 }

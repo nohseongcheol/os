@@ -43,7 +43,7 @@ def indeks_položaja(unos_VALUE):
 def Izvrši_naredba():
     LOOKUP_INDEX = generirati(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # kompilator_alat.c는 vlastiti deklaracija 없이 TinyCC vanjski_VALUE 단일 prevesti_izvor 단위만 포함한다.
-    # vanjski_VALUE 선언을 vlastiti 이름으로 세지 않으며, stvaran_podaci 빌드에서는 계속 컴파일한다.
+    # vanjski_VALUE 선언을 vlastiti 이름으로 세지 않으며, stvaran_podaci 빌드에서는 Nastavi 컴파일한다.
     소유파일 = {str(PUTANJA.resolve()) for PUTANJA in akcija_korijen.rglob('*') if PUTANJA.suffix in ('.c','.h','.cpp','.inc')
               and not set(PUTANJA.relative_to(akcija_korijen).parts)&{'build','dist','vendor','__pycache__'}
               and PUTANJA.relative_to(akcija_korijen).as_posix() != 'C_kompilator/kompilator_alat.c'}
@@ -63,7 +63,7 @@ def Izvrši_naredba():
             Argumenti += ['-I'+str(akcija_korijen/'PYTHON_most'),'-I'+str(akcija_korijen/'build/micropython-1.24.1'),'-I'+str(akcija_korijen/'build/python'),'-isystem','/usr/include/newlib']
         if 'udaljeno_VALUE' in PUTANJA.parts:
             Argumenti += ['-isystem', '/usr/include/newlib']
-        if '배포' in PUTANJA.parts: Argumenti += ['-D__JKOROS__=1']
+        if 'Raspodjela' in PUTANJA.parts: Argumenti += ['-D__JKOROS__=1']
         if PUTANJA.name=='komplet.c': Argumenti += ['-I'+str(akcija_korijen/'vendor/uzlib'),'-DUZLIB_CONF_PARANOID_CHECKS=1']
         Grupa_VALUE = (C_izvor.c_char_p*len(Argumenti))(*[unos_VALUE.encode() for unos_VALUE in Argumenti])
         Prevođenje_lekcija = analiza_VALUE(LOOKUP_INDEX,str(PUTANJA).encode(),Grupa_VALUE,len(Argumenti),None,0,1)

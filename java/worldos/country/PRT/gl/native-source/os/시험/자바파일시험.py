@@ -11,8 +11,8 @@ from 자바시험 import editar_VALOR, convidado_Ficheiro
 def executar_comando():
     RESULTANTE = {}
     FONTE = (Posición.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
-    for 종류 in ('elf', 'iso'):
-        máquina = máquina_virtual(Posición / ('build/kernel.' + 종류), 종류, Rede_VALOR=False)
+    for tipo in ('elf', 'iso'):
+        máquina = máquina_virtual(Posición / ('build/kernel.' + tipo), tipo, Rede_VALOR=False)
         try:
             editar_VALOR(máquina, 'FileDemo.java', FONTE)
             máquina.Orde('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
@@ -38,10 +38,10 @@ public class FileDemo {
             máquina.Orde('javac FileDemo.java', ['Exit: 0'])
             máquina.Orde('java FileDemo', ['FileNotFoundException', 'Exit: 1'])
             máquina.Orde('run hello recovered', ['Exit: 0'])
-            RESULTANTE[종류] = máquina.LOG_fila.decode('utf-8', 'replace')
+            RESULTANTE[tipo] = máquina.LOG_fila.decode('utf-8', 'replace')
         finally:
             máquina.Pechar()
-        print('PASS:', 종류, '게스트 Java Ficheiro xerar/이어쓰기/byte_VALOR/EOF/닫힘/erro_VALOR/OpenJDK 교차 executar_comando', flush=True)
+        print('PASS:', tipo, '게스트 Java Ficheiro xerar/이어쓰기/byte_VALOR/EOF/닫힘/erro_VALOR/OpenJDK 교차 executar_comando', flush=True)
     (Posición / 'build/자바파일시험.json').write_text(json.dumps(RESULTANTE, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':

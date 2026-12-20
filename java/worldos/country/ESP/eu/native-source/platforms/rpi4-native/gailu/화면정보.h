@@ -11,7 +11,7 @@ void 보드그림준비(volatile uint32_t *datuak, unsigned 폭, unsigned luzera
 int 보드그림범위(int *가로, int *Bertikala_kargu, int *폭, int *luzera_balio);
 int 보드그림시작(int 가로, int Bertikala_kargu, int 폭, int luzera_balio);
 void 보드그림마침(void);
-void 보드사각그림(int 가로, int Bertikala_kargu, int 폭, int luzera_balio, uint32_t 색);
+void 보드사각그림(int 가로, int Bertikala_kargu, int 폭, int luzera_balio, uint32_t kolore);
 /* benetako_datuak erakutsi_balio 메모리에 기록한 pixel 수. erakusle 갱신은 제외한다. */
 uint64_t 보드그림기록수(void);
 uint32_t 보드화면읽기(unsigned 가로, unsigned Bertikala_kargu);

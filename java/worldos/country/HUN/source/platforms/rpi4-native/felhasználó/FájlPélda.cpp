@@ -17,13 +17,13 @@ extern "C" int START_felhasználó_app(int) {
     double lebegőpontos_szám_ÉRTÉK = lebegőpontos_szám_beültet * 2.0 + 0.5;
     if (사용자호출(0, 0, 0, 0, 0, 0, 0) != 1 || lebegőpontos_szám_ÉRTÉK != 3.0) return 16;
     static const char Tartalom_ÉRTÉK[] = "EL0 C++ → posix-kor → Java Fájl · 안녕하세요 😀\n";
-    char 읽은값[sizeof(Tartalom_ÉRTÉK)] = {};
+    char olvasottÉrték[sizeof(Tartalom_ÉRTÉK)] = {};
     {
         Automatikus_Fájl Fájl("felhasználó.txt");
         int INDEX = Fájl.서술자();
         if (INDEX < 0 || ír_Fájl_adat(INDEX, Tartalom_ÉRTÉK, sizeof(Tartalom_ÉRTÉK)) != sizeof(Tartalom_ÉRTÉK)) return 2;
-        if (keres_Fájl(INDEX, 0, 처음기준) || 파일자료읽기(INDEX, 읽은값, sizeof(읽은값)) != sizeof(읽은값)) return 3;
-        for (unsigned 순번 = 0; 순번 < sizeof(Tartalom_ÉRTÉK); 순번++) if (읽은값[순번] != Tartalom_ÉRTÉK[순번]) return 4;
+        if (keres_Fájl(INDEX, 0, 처음기준) || 파일자료읽기(INDEX, olvasottÉrték, sizeof(olvasottÉrték)) != sizeof(olvasottÉrték)) return 3;
+        for (unsigned 순번 = 0; 순번 < sizeof(Tartalom_ÉRTÉK); 순번++) if (olvasottÉrték[순번] != Tartalom_ÉRTÉK[순번]) return 4;
     }
     if (소멸횟수 != 1) return 5;
     if (ír_Fájl_adat(1, Tartalom_ÉRTÉK, sizeof(Tartalom_ÉRTÉK) - 1) != sizeof(Tartalom_ÉRTÉK) - 1) return 6;

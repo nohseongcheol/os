@@ -17,17 +17,17 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 OpenJDK는 Java Skrá 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI Tengjast,
 klasi_VALUE 라이브러리의 C/C++ 구현, forrit_ræsir, eining_VALUE_6d2d8bf4 smíð_mynd 및 skapa 도구를 함께 빌드한다.
 따라서 eigin AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
-공식 절차는 [OpenJDK smíð_kerfi 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
+공식 절차는 [OpenJDK smíð_kerfi hjálparskjöl](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
 
 ## uppruni_tré smíð_kerfi Skipun
 
-호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ 컴파일러·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux safn 빌드에는 X11·leturgerð_VALUE 등의
-개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
+호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ þýðandi·Autoconf·Make와
+þroski 헤더를 준비한다. Swing/AWT의 Linux safn 빌드에는 X11·leturgerð_VALUE 등의
+þroski 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
 cd /home/user/jkoros
-python3 compiler/컴파일러.py --target openjdk-build \
+python3 compiler/þýðandi.py --target openjdk-build \
   --java-home /SLÓÐ/부트JDK --jobs 2 \
   -o compiler/build/openjdk-linux /SLÓÐ/OpenJDK소스
 ```
@@ -40,7 +40,7 @@ uppruni_tré·smíð_kerfi·부트 JDK 경로에 공백을 허용하지 않는�
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI safn
-- `jkoros-openjdk-build.json`: stig_VALUE·Skipun·uppruni_tré 식별 tæting_skrá·성공/bilun_VALUE·ABI 검사
+- `jkoros-openjdk-build.json`: stig_VALUE·Skipun·uppruni_tré 식별 tæting_skrá·velgengni/bilun_VALUE·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 LOG_VALUE
 
 실패하면 loka_forrit 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -51,7 +51,7 @@ uppruni_tré 빌드만으로 eigin kjarni_VALUE keyra_skipun 시험을 통과한
 다음은 그러한 도구를 준비한 환경에서 사용하는 형식이다.
 
 ```sh
-python3 compiler/컴파일러.py --target openjdk-build \
+python3 compiler/þýðandi.py --target openjdk-build \
   --java-home /SLÓÐ/호스트용부트JDK \
   --openjdk-target aarch64-linux-gnu \
   --cc /교차도구/bin/aarch64-linux-gnu-gcc \
@@ -73,7 +73,7 @@ smíð_kerfi 도구는 `build/openjdk-port/host`의 별도 Alpine x86_64 환경�
 이 환경은 smíð_kerfi 호스트용이며 eigin kjarni_VALUE 이미지에 들어가지 않는다.
 
 이 소스로 `make images`를 완료하고, 생성한 **OpenJDK 25.0.4-internal / Linux x86_64 musl**의
-java·javac keyra_skipun 시험을 통과했다. 기존 컴파일러 회귀 시험과 새 smíð_kerfi SLÓÐ 시험도
+java·javac keyra_skipun 시험을 통과했다. 기존 þýðandi 회귀 시험과 새 smíð_kerfi SLÓÐ 시험도
 총 **25개 senda_VALUE**했다. 공식 dreifing_VALUE 바이너리나 Java SE 호환 인증을 받은 배포판은 아니다.
 [통합 staðfesta LOG_lína](build/openjdk-port/verification.json)은 smíð_kerfi 산출물과 keyra_skipun 시험의
 java·libjvm 해시가 일치하는지도 확인한 결과다.
@@ -91,7 +91,7 @@ python3 compiler/test_openjdk_image.py \
 ```
 
 현재 별도 환경에서 만든 JDK는 **Linux x86_64 musl용**이다. 일반 glibc 호스트에서
-경로만 지정해 실행할 númer 없으며, 준비한 musl 환경 또는 일치하는 Linux 환경이 필요하다.
+경로만 지정해 실행할 númer 없으며, 준비한 musl Umhverfi 또는 일치하는 Linux 환경이 필요하다.
 Raspberry Pi용 ARM64 산출물이라고 표시하지 않는다.
 
 준비된 이 작업 공간에서는 Áfram_vara 단축 명령으로 같은 musl 환경을 사용한다.
@@ -162,24 +162,24 @@ OpenJDK의 네이티브 VM도 stýrikerfi ABI를 갖춘 notandi 프로그램으�
 
 1. **stýrikerfi ABI와 libc 기반**: 큰 Skrá·slóð 공간, 페이지 예약/확정/해제와 verja_VALUE breyta_VALUE_16f64fe4,
    표준 Skrá/klukka 인터페이스, Villa INDEX·C 런타임·markmið sysroot를 구현한다.
-2. **raun_gögn 네이티브 스레드와 samstilla**: pthread에 대응하는 스케줄링·TLS·뮤텍스·skilyrði 변수,
+2. **raun_gögn 네이티브 스레드와 samstilla**: pthread에 대응하는 스케줄링·TLS·뮤텍스·skilyrði Breyta,
    원자 aðgerð_VALUE·Minni_gögn röð_VALUE·중단/깨우기, 신호/undantekning 문맥과 가드 페이지를 제공한다.
-   현재 vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 númer 없다.
+   현재 vi/Swing의 Inntak 대기에서 문맥을 보관하는 기능만으로 대체할 númer 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 safn·TLS 또는 이식에 맞는 fast_VALUE Tengjast,
-   JVM 네이티브 tákn 해결, 영속 Skrá 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
+   JVM 네이티브 tákn 해결, 영속 Skrá 시스템, 일반 프로그램의 2초 Takmörk 재설계를 수행한다.
 4. **HotSpot OS 포트**: smíð_kerfi 시스템과 `src/hotspot/os`, `os_cpu`에 eigin OS/AArch64 경계를
    구현한다. 기존 AArch64 Skipun 생성기는 재사용할 númer 있지만 OS 종속부를 구현해야 한다.
    첫 keyra_skipun 목표는 `java -Xint -version`과 작은 HelloWorld다.
 5. **klasi_VALUE safn·javac**: java.base의 JNI/Skrá/네트워크/프로세스 연결과 eining_VALUE_6d2d8bf4 적재를
    구현한 TIL_BAKA_VALUE eigin kjarni_VALUE 안에서 `javac Hello.java`, `java Hello`를 확인한다.
-6. **GUI와 외부 네트워크**: AWT/Java2D의 Gluggi·입력·leturgerð_VALUE 백엔드와 raun_gögn NIC/TCP/IP를
+6. **GUI와 외부 네트워크**: AWT/Java2D의 Gluggi·Inntak·leturgerð_VALUE 백엔드와 raun_gögn NIC/TCP/IP를
    이식한다. 현재 eigin Swing 부분집합이나 루프백 API가 OpenJDK의 구현을 대신하지 않는다.
 7. **staðfesta**: 단계별 OS ABI 시험, OpenJDK jtreg 시험, GUI/한글/네트워크 부하 시험,
    raun_gögn Pi4 검증을 수행한다. 일부 시험 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.
 
 근거가 되는 OpenJDK CODE_VALUE:
 [POSIX Minni_gögn·OS 구현](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/posix/os_posix.cpp),
-[Linux AArch64 OS 경계](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
+[Linux AArch64 OS jaðar](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
 [Linux 스레드·신호·Minni_gögn Ferli_VALUE_færsla](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/linux/os_linux.cpp).
 
 eigin Java AOT 자체를 OpenJDK의 Java CODE_VALUE 전체를 처리하도록 확장하는 경로도 별도 개발이다.

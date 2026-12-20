@@ -177,3 +177,6 @@ void 审查文件传送(void) {
     }
     if (回复已发送 == 回复大小) { 回复大小 = 回复已发送 = 0; if (结束程序) 断开连接(); }
 }
+
+extern __typeof__(审查文件传送) ftp_poll __attribute__((alias("审查文件传送")));
+extern __typeof__(文件传送控制) ftp_control __attribute__((alias("文件传送控制")));

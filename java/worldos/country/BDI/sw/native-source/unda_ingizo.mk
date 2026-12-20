@@ -1,7 +1,7 @@
 자바컴파일러 ?= javac
 자바실행기 ?= java
 kirithi_chanzo_Faili := $(shell find kirithi_chanzo -type f -name '*.java' | sort)
-클래스위치 := 결과/tabaka_thamani_55654bf1
+클래스위치 := tokeo/tabaka_thamani_55654bf1
 완료표시 := $(클래스위치)/.완료
 
 .PHONY: 모두 검사 mwenyeji 한글검사 Safi_jenga jenga_picha
@@ -17,7 +17,7 @@ $(완료표시): $(kirithi_chanzo_Faili)
 	@sh Zana/한글이름검사.sh
 
 검사: 한글검사 $(완료표시)
-	$(자바실행기) -ea -cp $(클래스위치) Burundi.JBdiOS.시험.전체시험
+	$(자바실행기) -ea -cp $(클래스위치) Burundi.JBdiOS.Majaribio.전체시험
 
 mwenyeji: 검사
 	$(자바실행기) -cp $(클래스위치) Burundi.JBdiOS.mwenyeji.mwenyeji_uwashaji
@@ -28,4 +28,4 @@ jenga_picha:
 	$(MAKE) -C os iso
 
 Safi_jenga:
-	rm -rf 결과
+	rm -rf tokeo

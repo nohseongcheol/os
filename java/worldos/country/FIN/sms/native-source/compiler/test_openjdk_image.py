@@ -18,15 +18,15 @@ public class 자체빌드시험 {
         Files.writeString(문서, "안녕하세요 😀", StandardCharsets.UTF_8);
         if (!Files.readString(문서).equals("안녕하세요 😀")) throw new AssertionError("file");
         Files.delete(문서);
-        long 수 = 0x123456789abcdef0L;
-        if (Long.reverseBytes(Long.reverseBytes(수)) != 수 || Math.sqrt(81.0) != 9.0)
+        long nââmar = 0x123456789abcdef0L;
+        if (Long.reverseBytes(Long.reverseBytes(nââmar)) != nââmar || Math.sqrt(81.0) != 9.0)
             throw new AssertionError("numeric");
         try (ServerSocket 서버 = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
-            Throwable[] 오류 = new Throwable[1];
+            Throwable[] Vââʹǩǩ = new Throwable[1];
             Thread 작업 = new Thread(() -> {
                 try (Socket 연결 = new Socket(InetAddress.getLoopbackAddress(), 서버.getLocalPort())) {
                     new DataOutputStream(연결.getOutputStream()).writeUTF("한글 소켓");
-                } catch (Throwable e) { 오류[0] = e; }
+                } catch (Throwable e) { Vââʹǩǩ[0] = e; }
             });
             서버.setSoTimeout(10000); 작업.start();
             try (Socket 받은연결 = 서버.accept()) {
@@ -35,7 +35,7 @@ public class 자체빌드시험 {
                     throw new AssertionError("socket");
             }
             작업.join(10000);
-            if (작업.isAlive() || 오류[0] != null) throw new AssertionError("thread", 오류[0]);
+            if (작업.isAlive() || Vââʹǩǩ[0] != null) throw new AssertionError("thread", Vââʹǩǩ[0]);
         }
         SwingUtilities.invokeAndWait(() -> {
             boolean[] 눌림 = {false};

@@ -28,12 +28,12 @@ static void 사각영역(unsigned koordinat_x,unsigned 세로좌표,unsigned 너
 }
 void Terminal_glyph(unsigned koordinat_x,unsigned 세로좌표,unsigned kodiċi_tal_karattru,unsigned 전경색,unsigned 배경색){
     unsigned 너비=넓은글자(kodiċi_tal_karattru)*8;if(kodiċi_tal_karattru==0xffffffffu)return;
-    int 왼쪽=koordinat_x,위쪽=세로좌표,폭=너비,tul_VALUE=16;
-    if(!보드그림범위(&왼쪽,&위쪽,&폭,&tul_VALUE))return;
-    if(kodiċi_tal_karattru==' '){보드사각그림(왼쪽,위쪽,폭,tul_VALUE,배경색);return;}
+    int xellug=koordinat_x,위쪽=세로좌표,폭=너비,tul_VALUE=16;
+    if(!보드그림범위(&xellug,&위쪽,&폭,&tul_VALUE))return;
+    if(kodiċi_tal_karattru==' '){보드사각그림(xellug,위쪽,폭,tul_VALUE,배경색);return;}
     unsigned LOOKUP_INDEX=kodiċi_tal_karattru<65536?kodiċi_tal_karattru:kodiċi_tal_karattru>=0x1f600&&kodiċi_tal_karattru<0x1f650?65536+kodiċi_tal_karattru-0x1f600:0xfffd;
     const unsigned char *font_VALUE=Terminal_font+LOOKUP_INDEX*32;
-    for(int linja=위쪽;linja<위쪽+tul_VALUE;linja++){unsigned 비트들=font_VALUE[(linja-세로좌표)*2]*256+font_VALUE[(linja-세로좌표)*2+1];for(int slott_entrata=왼쪽;slott_entrata<왼쪽+폭;slott_entrata++)bord_pel(slott_entrata,linja,(비트들&(0x8000>>(slott_entrata-koordinat_x)))?전경색:배경색);}
+    for(int linja=위쪽;linja<위쪽+tul_VALUE;linja++){unsigned 비트들=font_VALUE[(linja-세로좌표)*2]*256+font_VALUE[(linja-세로좌표)*2+1];for(int slott_entrata=xellug;slott_entrata<xellug+폭;slott_entrata++)bord_pel(slott_entrata,linja,(비트들&(0x8000>>(slott_entrata-koordinat_x)))?전경색:배경색);}
 }
 static void isem_tabella(unsigned koordinat_x,unsigned 세로좌표,const char *string_data,unsigned 전경색,unsigned 배경색){while(*string_data){unsigned kodiċi_tal_karattru=(unsigned char)*string_data++, 남은수=0;if(kodiċi_tal_karattru>=0xc0){남은수=kodiċi_tal_karattru<0xe0?1:kodiċi_tal_karattru<0xf0?2:3;kodiċi_tal_karattru&=(1u<<(6-남은수))-1;while(남은수--&&*string_data)kodiċi_tal_karattru=(kodiċi_tal_karattru<<6)|((unsigned char)*string_data++&63);}Terminal_glyph(koordinat_x,세로좌표,kodiċi_tal_karattru,전경색,배경색);koordinat_x+=넓은글자(kodiċi_tal_karattru)*8;}}
 static unsigned 첫항목(void){return Terminal_entrata->맨위;}
@@ -90,15 +90,15 @@ static void 영역그리기(int 가로,int Vertikali_pożizzjoni,int 폭,int tul
 static void 다시그리기(void){영역그리기(0,0,보드화면너비(),보드화면높이());}
 /* 서로 겹치지 않는 새 tieqa 영역과 이전 자리의 네 띠를 복구한다. */
 static void 창자리그리기(int 가로,int Vertikali_pożizzjoni,int 폭,int tul_VALUE,Terminal_d413d4bc *tieqa){
-    int 왼쪽=가로>(int)tieqa->koordinat_x?가로:(int)tieqa->koordinat_x;
+    int xellug=가로>(int)tieqa->koordinat_x?가로:(int)tieqa->koordinat_x;
     int 위쪽=Vertikali_pożizzjoni>(int)tieqa->세로좌표?Vertikali_pożizzjoni:(int)tieqa->세로좌표;
     int RIGHT=가로+폭<(int)(tieqa->koordinat_x+tieqa->너비)?가로+폭:(int)(tieqa->koordinat_x+tieqa->너비);
     int 아래쪽=Vertikali_pożizzjoni+tul_VALUE<(int)(tieqa->세로좌표+tieqa->높이)?Vertikali_pożizzjoni+tul_VALUE:(int)(tieqa->세로좌표+tieqa->높이);
     영역그리기(tieqa->koordinat_x,tieqa->세로좌표,tieqa->너비,tieqa->높이);
-    if(왼쪽>=RIGHT||위쪽>=아래쪽){영역그리기(가로,Vertikali_pożizzjoni,폭,tul_VALUE);return;}
+    if(xellug>=RIGHT||위쪽>=아래쪽){영역그리기(가로,Vertikali_pożizzjoni,폭,tul_VALUE);return;}
     영역그리기(가로,Vertikali_pożizzjoni,폭,위쪽-Vertikali_pożizzjoni);
     영역그리기(가로,아래쪽,폭,Vertikali_pożizzjoni+tul_VALUE-아래쪽);
-    영역그리기(가로,위쪽,왼쪽-가로,아래쪽-위쪽);
+    영역그리기(가로,위쪽,xellug-가로,아래쪽-위쪽);
     영역그리기(RIGHT,위쪽,가로+폭-RIGHT,아래쪽-위쪽);
 }
 static void 초점알리기(void){대기중=(대기중&~15u)|(unsigned)(Fokus+1)|0x10000;}
@@ -174,18 +174,18 @@ static int 가리킨창(int 가로,int Vertikali_pożizzjoni) {
 }
 static int 모서리찾기(int identifikatur_VALUE,int 가로,int Vertikali_pożizzjoni) {
     if(identifikatur_VALUE<0)return 0;Terminal_d413d4bc *tieqa=&Windows_Lista[identifikatur_VALUE];
-    int 왼쪽=가로<(int)tieqa->koordinat_x+8,RIGHT=가로>=(int)(tieqa->koordinat_x+tieqa->너비)-8;
+    int xellug=가로<(int)tieqa->koordinat_x+8,RIGHT=가로>=(int)(tieqa->koordinat_x+tieqa->너비)-8;
     int 위쪽=Vertikali_pożizzjoni<(int)tieqa->세로좌표+8,아래쪽=Vertikali_pożizzjoni>=(int)(tieqa->세로좌표+tieqa->높이)-8;
-    return (왼쪽||RIGHT)&&(위쪽||아래쪽)?1+RIGHT+아래쪽*2:0;
+    return (xellug||RIGHT)&&(위쪽||아래쪽)?1+RIGHT+아래쪽*2:0;
 }
 static int separatur_VALUE(int VALUE,int 최소,int 최대){return VALUE<최소?최소:VALUE>최대?최대:VALUE;}
 static void mexxi_rridimensjona(int 가로,int Vertikali_pożizzjoni) {
-    Terminal_d413d4bc *tieqa=&Windows_Lista[rridimensjona_dreggja];int 왼쪽=처음가로,위쪽=처음세로,RIGHT=처음가로+처음너비,아래쪽=처음세로+처음높이;
-    if(잡은모서리==1||잡은모서리==3)왼쪽=separatur_VALUE(처음가로+가로-잡은가로,0,RIGHT-360);
-    else RIGHT=separatur_VALUE(처음가로+처음너비+가로-잡은가로,왼쪽+360,보드화면너비());
+    Terminal_d413d4bc *tieqa=&Windows_Lista[rridimensjona_dreggja];int xellug=처음가로,위쪽=처음세로,RIGHT=처음가로+처음너비,아래쪽=처음세로+처음높이;
+    if(잡은모서리==1||잡은모서리==3)xellug=separatur_VALUE(처음가로+가로-잡은가로,0,RIGHT-360);
+    else RIGHT=separatur_VALUE(처음가로+처음너비+가로-잡은가로,xellug+360,보드화면너비());
     if(잡은모서리<=2)위쪽=separatur_VALUE(처음세로+Vertikali_pożizzjoni-잡은세로,34,아래쪽-216);
     else 아래쪽=separatur_VALUE(처음세로+처음높이+Vertikali_pożizzjoni-잡은세로,위쪽+216,보드화면높이());
-    unsigned COLUMNS=(RIGHT-왼쪽-24)/8,ROW_COUNT=(아래쪽-위쪽-56)/16;
+    unsigned COLUMNS=(RIGHT-xellug-24)/8,ROW_COUNT=(아래쪽-위쪽-56)/16;
     if(tieqa->COLUMNS!=COLUMNS||tieqa->ROW_COUNT!=ROW_COUNT){
         tieqa->크기바뀜=1;tieqa->COLUMNS=COLUMNS;tieqa->ROW_COUNT=ROW_COUNT;
         if(tieqa->COLUMN_pożizzjoni>=COLUMNS)tieqa->COLUMN_pożizzjoni=COLUMNS-1;
@@ -194,8 +194,8 @@ static void mexxi_rridimensjona(int 가로,int Vertikali_pożizzjoni) {
         if(tieqa->skrollja>한도)tieqa->skrollja=한도;
     }
     int 옛가로=tieqa->koordinat_x,옛세로=tieqa->세로좌표,옛폭=tieqa->너비,옛길이=tieqa->높이;
-    if(옛가로==왼쪽&&옛세로==위쪽&&옛폭==RIGHT-왼쪽&&옛길이==아래쪽-위쪽)return;
-    tieqa->koordinat_x=왼쪽;tieqa->세로좌표=위쪽;tieqa->너비=RIGHT-왼쪽;tieqa->높이=아래쪽-위쪽;
+    if(옛가로==xellug&&옛세로==위쪽&&옛폭==RIGHT-xellug&&옛길이==아래쪽-위쪽)return;
+    tieqa->koordinat_x=xellug;tieqa->세로좌표=위쪽;tieqa->너비=RIGHT-xellug;tieqa->높이=아래쪽-위쪽;
     창자리그리기(옛가로,옛세로,옛폭,옛길이,tieqa);
 }
 void Terminal_pointer(unsigned Li_Jmiss_element,int koordinat_x,int 세로좌표){
@@ -251,3 +251,11 @@ kompjuter_Word bord_Terminal(kompjuter_Word azzjoni){
     if(azzjoni==3){다시그리기();return 0;}Terminal_entrata=&Windows_Lista[출력결과];if(!Terminal_entrata->살아있음)return 0;
     if(azzjoni==4)neħħa_TOC();if(azzjoni==5||azzjoni==6){unsigned 이전=단추들;Terminal_pointer(azzjoni==5?8:16,0,0);단추들=이전;}return 1;
 }
+
+extern __typeof__(Terminal_byte) terminal_byte __attribute__((alias("Terminal_byte")));
+extern __typeof__(Terminal_glyph) terminal_glyph __attribute__((alias("Terminal_glyph")));
+extern __typeof__(Terminal_pendenti) terminal_pending __attribute__((alias("Terminal_pendenti")));
+extern __typeof__(Terminal_pointer) terminal_pointer __attribute__((alias("Terminal_pointer")));
+extern __typeof__(bord_Terminal) board_terminal __attribute__((alias("bord_Terminal")));
+extern __typeof__(터미널바로가기키) terminal_hotkey __attribute__((alias("터미널바로가기키")));
+extern __typeof__(터미널입력방식) terminal_input_mode __attribute__((alias("터미널입력방식")));

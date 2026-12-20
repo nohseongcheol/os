@@ -11,7 +11,7 @@ extern const unsigned char Terminal_pisava[];
 #define Zgodovina_linija_COUNT 160
 typedef struct {
     uint32_t 글자칸들[Zgodovina_linija_COUNT][최대열수]; uint8_t 모양들[Zgodovina_linija_COUNT][최대열수];
-    unsigned 너비,višina_VALUE,COLUMNS,ROW_COUNT,크기바뀜;
+    unsigned širina,višina_VALUE,COLUMNS,ROW_COUNT,크기바뀜;
     unsigned 살아있음,koordinata_x,세로좌표,ROW_položaj,COLUMN_položaj,맨위,drseti,전경색,배경색,탈출상태,parameter_VALUE[4],parameter_INDEX,저장행,저장열;
     unsigned 부호없는결과,긴부호없는값,SMALL_VALUE,대체화면,가리개보임;
 } Terminal_d413d4bc;
@@ -27,13 +27,13 @@ static void 사각영역(unsigned koordinata_x,unsigned 세로좌표,unsigned �
     Tabla_pravokotnik_polnilo(koordinata_x,세로좌표,너비값,높이값,색상);
 }
 void Terminal_glif(unsigned koordinata_x,unsigned 세로좌표,unsigned koda_znaka,unsigned 전경색,unsigned 배경색){
-    unsigned 너비=širok_znak(koda_znaka)*8;if(koda_znaka==0xffffffffu)return;
-    int 왼쪽=koordinata_x,위쪽=세로좌표,폭=너비,길이=16;
-    if(!보드그림범위(&왼쪽,&위쪽,&폭,&길이))return;
-    if(koda_znaka==' '){Tabla_pravokotnik_polnilo(왼쪽,위쪽,폭,길이,배경색);return;}
+    unsigned širina=širok_znak(koda_znaka)*8;if(koda_znaka==0xffffffffu)return;
+    int levi=koordinata_x,위쪽=세로좌표,폭=širina,dolžina=16;
+    if(!보드그림범위(&levi,&위쪽,&폭,&dolžina))return;
+    if(koda_znaka==' '){Tabla_pravokotnik_polnilo(levi,위쪽,폭,dolžina,배경색);return;}
     unsigned LOOKUP_INDEX=koda_znaka<65536?koda_znaka:koda_znaka>=0x1f600&&koda_znaka<0x1f650?65536+koda_znaka-0x1f600:0xfffd;
     const unsigned char *pisava_VALUE=Terminal_pisava+LOOKUP_INDEX*32;
-    for(int Črtni=위쪽;Črtni<위쪽+길이;Črtni++){unsigned storitev_Background_Intelligent_Transfer_Service_Seznam=pisava_VALUE[(Črtni-세로좌표)*2]*256+pisava_VALUE[(Črtni-세로좌표)*2+1];for(int 칸=왼쪽;칸<왼쪽+폭;칸++)Tabla_slikovna_pika(칸,Črtni,(storitev_Background_Intelligent_Transfer_Service_Seznam&(0x8000>>(칸-koordinata_x)))?전경색:배경색);}
+    for(int Črtni=위쪽;Črtni<위쪽+dolžina;Črtni++){unsigned storitev_Background_Intelligent_Transfer_Service_Seznam=pisava_VALUE[(Črtni-세로좌표)*2]*256+pisava_VALUE[(Črtni-세로좌표)*2+1];for(int 칸=levi;칸<levi+폭;칸++)Tabla_slikovna_pika(칸,Črtni,(storitev_Background_Intelligent_Transfer_Service_Seznam&(0x8000>>(칸-koordinata_x)))?전경색:배경색);}
 }
 static void ime_tabela(unsigned koordinata_x,unsigned 세로좌표,const char *niz_podatki,unsigned 전경색,unsigned 배경색){while(*niz_podatki){unsigned koda_znaka=(unsigned char)*niz_podatki++, 남은수=0;if(koda_znaka>=0xc0){남은수=koda_znaka<0xe0?1:koda_znaka<0xf0?2:3;koda_znaka&=(1u<<(6-남은수))-1;while(남은수--&&*niz_podatki)koda_znaka=(koda_znaka<<6)|((unsigned char)*niz_podatki++&63);}Terminal_glif(koordinata_x,세로좌표,koda_znaka,전경색,배경색);koordinata_x+=širok_znak(koda_znaka)*8;}}
 static unsigned 첫항목(void){return Terminal_vnos->맨위;}
@@ -48,9 +48,9 @@ static void znak_manjka_VALUE(int oddaja_okno){if(!보이는지()||Terminal_vnos
     if(!oddaja_okno||!Terminal_vnos->가리개보임)그리기(Terminal_vnos->ROW_položaj,Terminal_vnos->COLUMN_položaj);else 사각영역(Terminal_vnos->koordinata_x+12+Terminal_vnos->COLUMN_položaj*8,Terminal_vnos->세로좌표+36+(Terminal_vnos->ROW_položaj-Terminal_vnos->맨위)*16+14,8,2,색상들[Terminal_vnos->전경색]);}
 static void vsebina_VALUE(void){
     사각영역(Terminal_vnos->koordinata_x+12,Terminal_vnos->세로좌표+36,Terminal_vnos->COLUMNS*8,Terminal_vnos->ROW_COUNT*16,색상들[0]);
-    int 가로=Terminal_vnos->koordinata_x+12,Navpično_položaj=Terminal_vnos->세로좌표+36,폭=Terminal_vnos->COLUMNS*8,길이=Terminal_vnos->ROW_COUNT*16;
-    if(보드그림범위(&가로,&Navpično_položaj,&폭,&길이)){
-    unsigned 첫줄=(Navpično_položaj-Terminal_vnos->세로좌표-36)/16,끝줄=(Navpično_položaj+길이-Terminal_vnos->세로좌표-36+15)/16;
+    int 가로=Terminal_vnos->koordinata_x+12,Navpično_položaj=Terminal_vnos->세로좌표+36,폭=Terminal_vnos->COLUMNS*8,dolžina=Terminal_vnos->ROW_COUNT*16;
+    if(보드그림범위(&가로,&Navpično_položaj,&폭,&dolžina)){
+    unsigned 첫줄=(Navpično_položaj-Terminal_vnos->세로좌표-36)/16,끝줄=(Navpično_položaj+dolžina-Terminal_vnos->세로좌표-36+15)/16;
     unsigned 첫칸=(가로-Terminal_vnos->koordinata_x-12)/8,끝칸=(가로+폭-Terminal_vnos->koordinata_x-12+7)/8;
     if(첫칸)첫칸--; /* 잘림 경계 왼쪽에서 시작한 두 칸 글자도 그린다. */
     for(unsigned 반환값=첫줄;반환값<끝줄;반환값++)for(unsigned koda_znaka=첫칸;koda_znaka<끝칸;koda_znaka++){
@@ -59,18 +59,18 @@ static void vsebina_VALUE(void){
         if((znak_VALUE==0||znak_VALUE==' ')&&(niz_podatki>>4)==0)continue;
         Terminal_glif(Terminal_vnos->koordinata_x+12+koda_znaka*8,Terminal_vnos->세로좌표+36+반환값*16,znak_VALUE?znak_VALUE:' ',색상들[niz_podatki&15],색상들[niz_podatki>>4]);
     }}
-    ime_tabela(Terminal_vnos->koordinata_x+12,Terminal_vnos->세로좌표+Terminal_vnos->višina_VALUE-18,Terminal_vnos->drseti?"PgDn: recent output":Terminal_vnos->너비>=500?"F6: next | Corner + left drag: resize":"Corner + left drag: resize",0xece8e2,0x403127);znak_manjka_VALUE(1);
+    ime_tabela(Terminal_vnos->koordinata_x+12,Terminal_vnos->세로좌표+Terminal_vnos->višina_VALUE-18,Terminal_vnos->drseti?"PgDn: recent output":Terminal_vnos->širina>=500?"F6: next | Corner + left drag: resize":"Corner + left drag: resize",0xece8e2,0x403127);znak_manjka_VALUE(1);
 }
 static void 실행틀(int identifikator_VALUE){
     Terminal_vnos=&Windows_Seznam[identifikator_VALUE];
-    int 가로=Terminal_vnos->koordinata_x,Navpično_položaj=Terminal_vnos->세로좌표,폭=Terminal_vnos->너비,길이=Terminal_vnos->višina_VALUE;
-    if(!보드그림범위(&가로,&Navpično_položaj,&폭,&길이))return;
-    사각영역(Terminal_vnos->koordinata_x,Terminal_vnos->세로좌표,Terminal_vnos->너비,Terminal_vnos->višina_VALUE,0x403127);
-    unsigned 색상=identifikator_VALUE==Fokus?0x905020:0x604438;사각영역(Terminal_vnos->koordinata_x,Terminal_vnos->세로좌표,Terminal_vnos->너비,30,색상);
+    int 가로=Terminal_vnos->koordinata_x,Navpično_položaj=Terminal_vnos->세로좌표,폭=Terminal_vnos->širina,dolžina=Terminal_vnos->višina_VALUE;
+    if(!보드그림범위(&가로,&Navpično_položaj,&폭,&dolžina))return;
+    사각영역(Terminal_vnos->koordinata_x,Terminal_vnos->세로좌표,Terminal_vnos->širina,Terminal_vnos->višina_VALUE,0x403127);
+    unsigned 색상=identifikator_VALUE==Fokus?0x905020:0x604438;사각영역(Terminal_vnos->koordinata_x,Terminal_vnos->세로좌표,Terminal_vnos->širina,30,색상);
     ime_tabela(Terminal_vnos->koordinata_x+12,Terminal_vnos->세로좌표+7,"JKOROS Terminal",0xffffff,색상);
     char 수치[2]={(char)('1'+identifikator_VALUE),0};ime_tabela(Terminal_vnos->koordinata_x+148,Terminal_vnos->세로좌표+7,수치,0xffffff,색상);
-    ime_tabela(Terminal_vnos->koordinata_x+240,Terminal_vnos->세로좌표+7,Terminal_vnos->너비>=500?(한글입력?"[SL] F9 / Shift+Space":"[EN] F9 / Shift+Space"):(한글입력?"[SL]":"[EN]"),0xffffff,색상);
-    사각영역(Terminal_vnos->koordinata_x+Terminal_vnos->너비-32,Terminal_vnos->세로좌표+4,26,22,0x5555b8);ime_tabela(Terminal_vnos->koordinata_x+Terminal_vnos->너비-24,Terminal_vnos->세로좌표+7,"X",0xffffff,0x5555b8);
+    ime_tabela(Terminal_vnos->koordinata_x+240,Terminal_vnos->세로좌표+7,Terminal_vnos->širina>=500?(한글입력?"[SL] F9 / Shift+Space":"[EN] F9 / Shift+Space"):(한글입력?"[SL]":"[EN]"),0xffffff,색상);
+    사각영역(Terminal_vnos->koordinata_x+Terminal_vnos->širina-32,Terminal_vnos->세로좌표+4,26,22,0x5555b8);ime_tabela(Terminal_vnos->koordinata_x+Terminal_vnos->širina-24,Terminal_vnos->세로좌표+7,"X",0xffffff,0x5555b8);
     vsebina_VALUE();
 }
 static void risati_prizor(void){
@@ -80,25 +80,25 @@ static void risati_prizor(void){
     if(!vnos_COUNT)ime_tabela(140,210,"Click + New terminal to start",0xede9df,0x302018);
     for(int 순번=0;순번<vnos_COUNT;순번++)실행틀(naročilo_VALUE[순번]);화면다시그림(Fokus);Terminal_vnos=&Windows_Seznam[출력결과];
 }
-static void Slikar_območje(int 가로,int Navpično_položaj,int 폭,int 길이){
-    if(!namizje_Pogled||!보드그림범위(&가로,&Navpično_položaj,&폭,&길이))return;
-    for(int Črtni=Navpično_položaj;Črtni<Navpično_položaj+길이;Črtni+=32){
-        int pas_višina=Navpično_položaj+길이-Črtni;if(pas_višina>32)pas_višina=32;
+static void Slikar_območje(int 가로,int Navpično_položaj,int 폭,int dolžina){
+    if(!namizje_Pogled||!보드그림범위(&가로,&Navpično_položaj,&폭,&dolžina))return;
+    for(int Črtni=Navpično_položaj;Črtni<Navpično_položaj+dolžina;Črtni+=32){
+        int pas_višina=Navpično_položaj+dolžina-Črtni;if(pas_višina>32)pas_višina=32;
         if(Tabla_Start_risba(가로,Črtni,폭,pas_višina)){risati_prizor();Tabla_konec_risba();}
     }
 }
 static void 다시그리기(void){Slikar_območje(0,0,보드화면너비(),보드화면높이());}
 /* 서로 겹치지 않는 새 okno 영역과 이전 자리의 네 띠를 복구한다. */
-static void 창자리그리기(int 가로,int Navpično_položaj,int 폭,int 길이,Terminal_d413d4bc *okno){
-    int 왼쪽=가로>(int)okno->koordinata_x?가로:(int)okno->koordinata_x;
+static void 창자리그리기(int 가로,int Navpično_položaj,int 폭,int dolžina,Terminal_d413d4bc *okno){
+    int levi=가로>(int)okno->koordinata_x?가로:(int)okno->koordinata_x;
     int 위쪽=Navpično_položaj>(int)okno->세로좌표?Navpično_položaj:(int)okno->세로좌표;
-    int RIGHT=가로+폭<(int)(okno->koordinata_x+okno->너비)?가로+폭:(int)(okno->koordinata_x+okno->너비);
-    int 아래쪽=Navpično_položaj+길이<(int)(okno->세로좌표+okno->višina_VALUE)?Navpično_položaj+길이:(int)(okno->세로좌표+okno->višina_VALUE);
-    Slikar_območje(okno->koordinata_x,okno->세로좌표,okno->너비,okno->višina_VALUE);
-    if(왼쪽>=RIGHT||위쪽>=아래쪽){Slikar_območje(가로,Navpično_položaj,폭,길이);return;}
+    int RIGHT=가로+폭<(int)(okno->koordinata_x+okno->širina)?가로+폭:(int)(okno->koordinata_x+okno->širina);
+    int 아래쪽=Navpično_položaj+dolžina<(int)(okno->세로좌표+okno->višina_VALUE)?Navpično_položaj+dolžina:(int)(okno->세로좌표+okno->višina_VALUE);
+    Slikar_območje(okno->koordinata_x,okno->세로좌표,okno->širina,okno->višina_VALUE);
+    if(levi>=RIGHT||위쪽>=아래쪽){Slikar_območje(가로,Navpično_položaj,폭,dolžina);return;}
     Slikar_območje(가로,Navpično_položaj,폭,위쪽-Navpično_položaj);
-    Slikar_območje(가로,아래쪽,폭,Navpično_položaj+길이-아래쪽);
-    Slikar_območje(가로,위쪽,왼쪽-가로,아래쪽-위쪽);
+    Slikar_območje(가로,아래쪽,폭,Navpično_položaj+dolžina-아래쪽);
+    Slikar_območje(가로,위쪽,levi-가로,아래쪽-위쪽);
     Slikar_območje(RIGHT,위쪽,가로+폭-RIGHT,아래쪽-위쪽);
 }
 static void signal_Fokus(void){informacijska_tehnologija_čakajoče=(informacijska_tehnologija_čakajoče&~15u)|(unsigned)(Fokus+1)|0x10000;}
@@ -107,7 +107,7 @@ void 터미널입력방식(unsigned 한글여부){
     /* Update title bars only: a mode switch must not erase an EL0 drawing. */
     if(Fokus>=0){
         Terminal_d413d4bc *okno_vnos=&Windows_Seznam[Fokus];
-        ime_tabela(okno_vnos->koordinata_x+240,okno_vnos->세로좌표+7,okno_vnos->너비>=500?(한글입력?"[SL] F9 / Shift+Space":"[EN] F9 / Shift+Space"):(한글입력?"[SL]":"[EN]"),0xffffff,0x905020);
+        ime_tabela(okno_vnos->koordinata_x+240,okno_vnos->세로좌표+7,okno_vnos->širina>=500?(한글입력?"[SL] F9 / Shift+Space":"[EN] F9 / Shift+Space"):(한글입력?"[SL]":"[EN]"),0xffffff,0x905020);
     }
 }
 static void 앞으로올리기(int identifikator_VALUE){if(identifikator_VALUE<0||identifikator_VALUE>=4||!Windows_Seznam[identifikator_VALUE].살아있음)return;int sprotno_položaj=0;while(sprotno_položaj<vnos_COUNT&&naročilo_VALUE[sprotno_položaj]!=identifikator_VALUE)sprotno_položaj++;for(;sprotno_položaj+1<vnos_COUNT;sprotno_položaj++)naročilo_VALUE[sprotno_položaj]=naročilo_VALUE[sprotno_položaj+1];naročilo_VALUE[vnos_COUNT-1]=identifikator_VALUE;Fokus=identifikator_VALUE;signal_Fokus();다시그리기();}
@@ -115,7 +115,7 @@ static void 빈칸채우기(unsigned ROW_položaj){for(unsigned koda_znaka=0;kod
 static void počistiti_Vsebina(void){Terminal_vnos->ROW_položaj=Terminal_vnos->COLUMN_položaj=Terminal_vnos->맨위=Terminal_vnos->drseti=0;for(unsigned 반환값=0;반환값<Zgodovina_linija_COUNT;반환값++)빈칸채우기(반환값);if(보이는지())vsebina_VALUE();}
 static int Ustvari_vnos(void){
     if(!보드화면기억공간())return -19;int identifikator_VALUE=0;while(identifikator_VALUE<4&&Windows_Seznam[identifikator_VALUE].살아있음)identifikator_VALUE++;if(identifikator_VALUE==4)return -28;
-    namizje_Pogled=1;Terminal_vnos=&Windows_Seznam[identifikator_VALUE];memset(Terminal_vnos,0,sizeof(*Terminal_vnos));Terminal_vnos->살아있음=1;Terminal_vnos->너비=568;Terminal_vnos->višina_VALUE=360;Terminal_vnos->COLUMNS=68;Terminal_vnos->ROW_COUNT=19;Terminal_vnos->koordinata_x=12+identifikator_VALUE*16;Terminal_vnos->세로좌표=48+identifikator_VALUE*18;Terminal_vnos->전경색=7;Terminal_vnos->가리개보임=1;
+    namizje_Pogled=1;Terminal_vnos=&Windows_Seznam[identifikator_VALUE];memset(Terminal_vnos,0,sizeof(*Terminal_vnos));Terminal_vnos->살아있음=1;Terminal_vnos->širina=568;Terminal_vnos->višina_VALUE=360;Terminal_vnos->COLUMNS=68;Terminal_vnos->ROW_COUNT=19;Terminal_vnos->koordinata_x=12+identifikator_VALUE*16;Terminal_vnos->세로좌표=48+identifikator_VALUE*18;Terminal_vnos->전경색=7;Terminal_vnos->가리개보임=1;
     for(unsigned 반환값=0;반환값<Zgodovina_linija_COUNT;반환값++)빈칸채우기(반환값);naročilo_VALUE[vnos_COUNT++]=identifikator_VALUE;Fokus=identifikator_VALUE;informacijska_tehnologija_čakajoče|=1u<<(4+identifikator_VALUE);signal_Fokus();다시그리기();return identifikator_VALUE+1;
 }
 static void Zapri_okno(int identifikator_VALUE){
@@ -169,23 +169,23 @@ static int 가리킨창(int 가로,int Navpično_položaj) {
     for(int SEQUENCE_VALUE=vnos_COUNT-1;SEQUENCE_VALUE>=0;SEQUENCE_VALUE--){
         int identifikator_VALUE=naročilo_VALUE[SEQUENCE_VALUE];Terminal_d413d4bc *okno=&Windows_Seznam[identifikator_VALUE];
         if(가로>=(int)okno->koordinata_x&&Navpično_položaj>=(int)okno->세로좌표&&
-           가로<(int)(okno->koordinata_x+okno->너비)&&Navpično_položaj<(int)(okno->세로좌표+okno->višina_VALUE))return identifikator_VALUE;
+           가로<(int)(okno->koordinata_x+okno->širina)&&Navpično_položaj<(int)(okno->세로좌표+okno->višina_VALUE))return identifikator_VALUE;
     }return -1;
 }
 static int 모서리찾기(int identifikator_VALUE,int 가로,int Navpično_položaj) {
     if(identifikator_VALUE<0)return 0;Terminal_d413d4bc *okno=&Windows_Seznam[identifikator_VALUE];
-    int 왼쪽=가로<(int)okno->koordinata_x+8,RIGHT=가로>=(int)(okno->koordinata_x+okno->너비)-8;
+    int levi=가로<(int)okno->koordinata_x+8,RIGHT=가로>=(int)(okno->koordinata_x+okno->širina)-8;
     int 위쪽=Navpično_položaj<(int)okno->세로좌표+8,아래쪽=Navpično_položaj>=(int)(okno->세로좌표+okno->višina_VALUE)-8;
-    return (왼쪽||RIGHT)&&(위쪽||아래쪽)?1+RIGHT+아래쪽*2:0;
+    return (levi||RIGHT)&&(위쪽||아래쪽)?1+RIGHT+아래쪽*2:0;
 }
-static int ločilo_VALUE(int VALUE,int 최소,int 최대){return VALUE<최소?최소:VALUE>최대?최대:VALUE;}
+static int ločilo_VALUE(int VALUE,int Minimum,int Maximum){return VALUE<Minimum?Minimum:VALUE>Maximum?Maximum:VALUE;}
 static void premikati_spreminjati_velikost(int 가로,int Navpično_položaj) {
-    Terminal_d413d4bc *okno=&Windows_Seznam[spreminjati_velikost_povleči];int 왼쪽=처음가로,위쪽=처음세로,RIGHT=처음가로+처음너비,아래쪽=처음세로+처음높이;
-    if(잡은모서리==1||잡은모서리==3)왼쪽=ločilo_VALUE(처음가로+가로-잡은가로,0,RIGHT-360);
-    else RIGHT=ločilo_VALUE(처음가로+처음너비+가로-잡은가로,왼쪽+360,보드화면너비());
+    Terminal_d413d4bc *okno=&Windows_Seznam[spreminjati_velikost_povleči];int levi=처음가로,위쪽=처음세로,RIGHT=처음가로+처음너비,아래쪽=처음세로+처음높이;
+    if(잡은모서리==1||잡은모서리==3)levi=ločilo_VALUE(처음가로+가로-잡은가로,0,RIGHT-360);
+    else RIGHT=ločilo_VALUE(처음가로+처음너비+가로-잡은가로,levi+360,보드화면너비());
     if(잡은모서리<=2)위쪽=ločilo_VALUE(처음세로+Navpično_položaj-잡은세로,34,아래쪽-216);
     else 아래쪽=ločilo_VALUE(처음세로+처음높이+Navpično_položaj-잡은세로,위쪽+216,보드화면높이());
-    unsigned COLUMNS=(RIGHT-왼쪽-24)/8,ROW_COUNT=(아래쪽-위쪽-56)/16;
+    unsigned COLUMNS=(RIGHT-levi-24)/8,ROW_COUNT=(아래쪽-위쪽-56)/16;
     if(okno->COLUMNS!=COLUMNS||okno->ROW_COUNT!=ROW_COUNT){
         okno->크기바뀜=1;okno->COLUMNS=COLUMNS;okno->ROW_COUNT=ROW_COUNT;
         if(okno->COLUMN_položaj>=COLUMNS)okno->COLUMN_položaj=COLUMNS-1;
@@ -193,9 +193,9 @@ static void premikati_spreminjati_velikost(int 가로,int Navpično_položaj) {
         unsigned 한도=okno->맨위;if(한도>Zgodovina_linija_COUNT-ROW_COUNT)한도=Zgodovina_linija_COUNT-ROW_COUNT;
         if(okno->drseti>한도)okno->drseti=한도;
     }
-    int 옛가로=okno->koordinata_x,옛세로=okno->세로좌표,옛폭=okno->너비,옛길이=okno->višina_VALUE;
-    if(옛가로==왼쪽&&옛세로==위쪽&&옛폭==RIGHT-왼쪽&&옛길이==아래쪽-위쪽)return;
-    okno->koordinata_x=왼쪽;okno->세로좌표=위쪽;okno->너비=RIGHT-왼쪽;okno->višina_VALUE=아래쪽-위쪽;
+    int 옛가로=okno->koordinata_x,옛세로=okno->세로좌표,옛폭=okno->širina,옛길이=okno->višina_VALUE;
+    if(옛가로==levi&&옛세로==위쪽&&옛폭==RIGHT-levi&&옛길이==아래쪽-위쪽)return;
+    okno->koordinata_x=levi;okno->세로좌표=위쪽;okno->širina=RIGHT-levi;okno->višina_VALUE=아래쪽-위쪽;
     창자리그리기(옛가로,옛세로,옛폭,옛길이,okno);
 }
 void Terminal_kazalec(unsigned Naprej_element,int koordinata_x,int 세로좌표){
@@ -211,9 +211,9 @@ void Terminal_kazalec(unsigned Naprej_element,int koordinata_x,int 세로좌표)
     if(povleči_VALUE>=0){
         Terminal_d413d4bc *okno=&Windows_Seznam[povleči_VALUE];
         int 옛가로=okno->koordinata_x,옛세로=okno->세로좌표;
-        okno->koordinata_x=ločilo_VALUE(koordinata_x-povleči_X,0,보드화면너비()-okno->너비);
+        okno->koordinata_x=ločilo_VALUE(koordinata_x-povleči_X,0,보드화면너비()-okno->širina);
         okno->세로좌표=ločilo_VALUE(세로좌표-povleči_Y,34,보드화면높이()-okno->višina_VALUE);
-        if(옛가로!=(int)okno->koordinata_x||옛세로!=(int)okno->세로좌표)창자리그리기(옛가로,옛세로,okno->너비,okno->višina_VALUE,okno);
+        if(옛가로!=(int)okno->koordinata_x||옛세로!=(int)okno->세로좌표)창자리그리기(옛가로,옛세로,okno->širina,okno->višina_VALUE,okno);
         return;
     }
     extern int 화면덮음(int,int,int);
@@ -223,14 +223,14 @@ void Terminal_kazalec(unsigned Naprej_element,int koordinata_x,int 세로좌표)
     if(눌림&1){
         if(모서리){
             Terminal_d413d4bc *okno=&Windows_Seznam[identifikator_VALUE];spreminjati_velikost_povleči=identifikator_VALUE;잡은모서리=모서리;잡은가로=koordinata_x;잡은세로=세로좌표;
-            처음가로=okno->koordinata_x;처음세로=okno->세로좌표;처음너비=okno->너비;처음높이=okno->višina_VALUE;
+            처음가로=okno->koordinata_x;처음세로=okno->세로좌표;처음너비=okno->širina;처음높이=okno->višina_VALUE;
             if(identifikator_VALUE!=Fokus)앞으로올리기(identifikator_VALUE);return;
         }
         if(세로좌표<32&&koordinata_x>=6&&koordinata_x<142){Ustvari_vnos();return;}
         if(세로좌표<32&&koordinata_x>=154&&koordinata_x<602){앞으로올리기((koordinata_x-154)/112);return;}
         if(identifikator_VALUE>=0){
             Terminal_d413d4bc *okno=&Windows_Seznam[identifikator_VALUE];
-            if(세로좌표<(int)okno->세로좌표+30&&koordinata_x>=(int)(okno->koordinata_x+okno->너비)-32){Zapri_okno(identifikator_VALUE);return;}
+            if(세로좌표<(int)okno->세로좌표+30&&koordinata_x>=(int)(okno->koordinata_x+okno->širina)-32){Zapri_okno(identifikator_VALUE);return;}
             if(identifikator_VALUE!=Fokus)앞으로올리기(identifikator_VALUE);
             if(세로좌표<(int)okno->세로좌표+30){povleči_VALUE=identifikator_VALUE;povleči_X=koordinata_x-okno->koordinata_x;povleči_Y=세로좌표-okno->세로좌표;}return;
         }
@@ -251,3 +251,11 @@ računalnik_Word Tabla_Terminal(računalnik_Word Dejanje){
     if(Dejanje==3){다시그리기();return 0;}Terminal_vnos=&Windows_Seznam[출력결과];if(!Terminal_vnos->살아있음)return 0;
     if(Dejanje==4)počistiti_Vsebina();if(Dejanje==5||Dejanje==6){unsigned 이전=단추들;Terminal_kazalec(Dejanje==5?8:16,0,0);단추들=이전;}return 1;
 }
+
+extern __typeof__(Tabla_Terminal) board_terminal __attribute__((alias("Tabla_Terminal")));
+extern __typeof__(Terminal_bajt) terminal_byte __attribute__((alias("Terminal_bajt")));
+extern __typeof__(Terminal_glif) terminal_glyph __attribute__((alias("Terminal_glif")));
+extern __typeof__(Terminal_kazalec) terminal_pointer __attribute__((alias("Terminal_kazalec")));
+extern __typeof__(Terminal_čakajoče) terminal_pending __attribute__((alias("Terminal_čakajoče")));
+extern __typeof__(터미널바로가기키) terminal_hotkey __attribute__((alias("터미널바로가기키")));
+extern __typeof__(터미널입력방식) terminal_input_mode __attribute__((alias("터미널입력방식")));

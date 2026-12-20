@@ -9,17 +9,17 @@ from pathlib import Path
 구현 = 씨.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
 class dikwalwa_Boleng(씨.Structure): _fields_ = [('tshedimosetso',씨.c_void_p),('bontsha_Boleng',씨.c_uint)]
 class khesara_Boleng(씨.Structure): _fields_ = [('종류',씨.c_uint),('보조',씨.c_int),('tshedimosetso',씨.c_void_p*3)]
-class 위치(씨.Structure): _fields_ = [('tshedimosetso',씨.c_void_p*2),('Baya_ka_Tekatekanyo_Boleng',씨.c_uint)]
+class felo(씨.Structure): _fields_ = [('tshedimosetso',씨.c_void_p*2),('Baya_ka_Tekatekanyo_Boleng',씨.c_uint)]
 def TIRISO_Boleng(leina, 반환, *인수):
     tsenyo_Boleng = getattr(구현, leina); tsenyo_Boleng.restype = 반환; tsenyo_Boleng.argtypes = list(인수); return tsenyo_Boleng
 글얻기 = TIRISO_Boleng('clang_getCString',씨.c_char_p,dikwalwa_Boleng)
 ntsha_SMS = TIRISO_Boleng('clang_disposeString',None,dikwalwa_Boleng)
 def SMS(Boleng):
-    결과 = (글얻기(Boleng) or b'').decode('utf-8'); ntsha_SMS(Boleng); return 결과
+    botso = (글얻기(Boleng) or b'').decode('utf-8'); ntsha_SMS(Boleng); return botso
 이름얻기 = TIRISO_Boleng('clang_getCursorSpelling',dikwalwa_Boleng,khesara_Boleng)
 참조얻기 = TIRISO_Boleng('clang_getCursorReferenced',khesara_Boleng,khesara_Boleng)
-위치얻기 = TIRISO_Boleng('clang_getCursorLocation',위치,khesara_Boleng)
-파일위치 = TIRISO_Boleng('clang_getFileLocation',None,위치,씨.POINTER(씨.c_void_p),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint))
+위치얻기 = TIRISO_Boleng('clang_getCursorLocation',felo,khesara_Boleng)
+파일위치 = TIRISO_Boleng('clang_getFileLocation',None,felo,씨.POINTER(씨.c_void_p),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint))
 faele_tsenyo_leina = TIRISO_Boleng('clang_getFileName',dikwalwa_Boleng,씨.c_void_p)
 TLHOMOLOGA_leina = TIRISO_Boleng('clang_getCursorUSR',dikwalwa_Boleng,khesara_Boleng)
 연결종류 = TIRISO_Boleng('clang_getCursorLinkage',씨.c_uint,khesara_Boleng)
@@ -43,7 +43,7 @@ def 자리(tsenyo_Boleng):
 def diragatsa_Taelo():
     색인 = 생성(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # 번역기.c는 자체 선언 없이 TinyCC 외부 단일 Ranola_Motswedi 단위만 포함한다.
-    # 외부 선언을 자체 이름으로 세지 않으며, tota_tshedimosetso 빌드에서는 계속 컴파일한다.
+    # 외부 선언을 자체 이름으로 세지 않으며, tota_tshedimosetso 빌드에서는 Tswelela 컴파일한다.
     소유파일 = {str(tsela.resolve()) for tsela in 기준.rglob('*') if tsela.suffix in ('.c','.h','.cpp','.inc')
               and not set(tsela.relative_to(기준).parts)&{'build','dist','vendor','__pycache__'}
               and tsela.relative_to(기준).as_posix() != '시언어번역기/번역기.c'}

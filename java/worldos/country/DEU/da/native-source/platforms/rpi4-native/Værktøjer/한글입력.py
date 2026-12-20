@@ -15,7 +15,7 @@ tast_Layout = dict(zip('rRseEfaqQtTdwWczxvgkoiOjpuPhynbml',
 겹끝소리 = {('ㄱ','ㅅ'):'ㄳ',('ㄴ','ㅈ'):'ㄵ',('ㄴ','ㅎ'):'ㄶ',
           ('ㄹ','ㄱ'):'ㄺ',('ㄹ','ㅁ'):'ㄻ',('ㄹ','ㅂ'):'ㄼ',('ㄹ','ㅅ'):'ㄽ',
           ('ㄹ','ㅌ'):'ㄾ',('ㄹ','ㅍ'):'ㄿ',('ㄹ','ㅎ'):'ㅀ',('ㅂ','ㅅ'):'ㅄ'}
-끝소리가르기 = {VÆRDI: 한쌍 for 한쌍,VÆRDI in 겹끝소리.items()}
+끝소리가르기 = {VÆRDI: par for par,VÆRDI in 겹끝소리.items()}
 
 
 class 한글조합:
@@ -59,8 +59,8 @@ class 한글조합:
                 첫소리,가운뎃소리,끝소리 = tegndata,'',''
                 Historik = [('','','')]
         elif 끝소리:
-            왼쪽,HØJRE = 끝소리가르기.get(끝소리, ('',끝소리))
-            자신.status_KODE = 첫소리,가운뎃소리,왼쪽
+            venstre,HØJRE = 끝소리가르기.get(끝소리, ('',끝소리))
+            자신.status_KODE = 첫소리,가운뎃소리,venstre
             확정글 = 자신.Tekst()
             첫소리,가운뎃소리,끝소리 = HØJRE,tegndata,''
             Historik = [('','',''),(HØJRE,'','')]

@@ -23,6 +23,6 @@ Svenska·표준 구조체는 16바이트 ABI 배치를 공유하지만 서로 �
 lwIP TCP/UDP와 QEMU UART SLIP 연결을 사용한다. verklig_data Pi 4 GENET 드라이버는 미지원이다.
 소켓도 verklig_data FUNKTION_värde `Stäng_fil`로 닫는다.
 
-[사용법·arkitektur·한계](../../platforms/rpi4-native/README.md), [användarutrymme ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ filnamn 예제](../../platforms/rpi4-native/användarutrymme/Filexempel.cpp), [UDP 루프백 예제](../../platforms/rpi4-native/användarutrymme/통신예제.cpp), [기존 kärna_värde 내부 호출 tester](../../platforms/rpi4-native/tester/fil_Samtal.cpp)을 참고한다.
+[사용법·arkitektur·한계](../../platforms/rpi4-native/README.md), [användarutrymme ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ filnamn exempel](../../platforms/rpi4-native/användarutrymme/Filexempel.cpp), [UDP 루프백 exempel](../../platforms/rpi4-native/användarutrymme/통신예제.cpp), [기존 kärna_värde 내부 호출 tester](../../platforms/rpi4-native/tester/fil_Samtal.cpp)을 참고한다.
 
-C11/C++11의 한글 identifierare_värde·헤더 använda_värde, SDK version_System, ELF 업로드·köra_kommando, fel/부분 indata_utleverans 처리는 [한글 utveckling 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 kommunikation 예제](../../platforms/rpi4-native/예제/한글코딩/flöde_värde.c)도 제공한다.
+C11/C++11의 한글 identifierare_värde·헤더 använda_värde, SDK version_System, ELF 업로드·köra_kommando, fel/부분 indata_utleverans 처리는 [한글 utveckling 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 kommunikation exempel](../../platforms/rpi4-native/exempel/한글코딩/flöde_värde.c)도 제공한다.

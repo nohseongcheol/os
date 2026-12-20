@@ -37,10 +37,10 @@ public final class 문자 {
         for (int Loop_INDEX = 0; Loop_INDEX < beit_VALUE.length;) {
             int cod_nod = beit_VALUE[Loop_INDEX++] & 255, 수 = cod_nod < 128 ? 0 : cod_nod >= 194 && cod_nod < 224 ? 1 : cod_nod >= 224 && cod_nod < 240 ? 2 : cod_nod >= 240 && cod_nod <= 244 ? 3 : -1;
             if (수 < 0 || beit_VALUE.length - Loop_INDEX < 수) throw new annilys_arg_eithriad("잘못된 UTF-8");
-            int 최소 = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
+            int isafswm = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
             if (수 > 0) cod_nod &= (1 << (6 - 수)) - 1;
             for (int uno_mewnol_safle = 0; uno_mewnol_safle < 수; uno_mewnol_safle++) { int BACK_VALUE = beit_VALUE[Loop_INDEX++] & 255; if ((BACK_VALUE & 192) != 128) throw new annilys_arg_eithriad("잘못된 UTF-8"); cod_nod = cod_nod << 6 | BACK_VALUE & 63; }
-            if (cod_nod < 최소 || cod_nod > 0x10ffff || cod_nod >= 0xd800 && cod_nod <= 0xdfff) throw new annilys_arg_eithriad("잘못된 UTF-8");
+            if (cod_nod < isafswm || cod_nod > 0x10ffff || cod_nod >= 0xd800 && cod_nod <= 0xdfff) throw new annilys_arg_eithriad("잘못된 UTF-8");
             if (cod_nod < 65536) mesur.append((char)cod_nod);
             else { cod_nod -= 65536; mesur.append((char)(0xd800 | cod_nod >> 10)); mesur.append((char)(0xdc00 | cod_nod & 1023)); }
         }

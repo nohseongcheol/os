@@ -19,12 +19,12 @@ public final class 기억공간관리자 {
         빈영역.put(Integer.valueOf(4096), Integer.valueOf(전체크기 - 4096));
     }
 
-    public synchronized int 할당(int 크기) {
-        return 정렬할당(크기, 1);
+    public synchronized int 할당(int Bajlip) {
+        return 정렬할당(Bajlip, 1);
     }
 
-    public synchronized int 정렬할당(int 크기, int 정렬) {
-        if (크기 <= 0 || 정렬 <= 0 || (정렬 & (정렬 - 1)) != 0) {
+    public synchronized int 정렬할당(int Bajlip, int 정렬) {
+        if (Bajlip <= 0 || 정렬 <= 0 || (정렬 & (정렬 - 1)) != 0) {
             throw new IllegalArgumentException("크기와 정렬이 올바르지 않습니다.");
         }
         for (Map.Entry<Integer, Integer> 항목 : 빈영역.entrySet()) {
@@ -32,7 +32,7 @@ public final class 기억공간관리자 {
             int 영역크기 = 항목.getValue().intValue();
             int 정렬시작 = (시작 + 정렬 - 1) & -정렬;
             int 앞크기 = 정렬시작 - 시작;
-            int 끝크기 = 영역크기 - 앞크기 - 크기;
+            int 끝크기 = 영역크기 - 앞크기 - Bajlip;
             if (끝크기 < 0) {
                 continue;
             }
@@ -41,10 +41,10 @@ public final class 기억공간관리자 {
                 빈영역.put(Integer.valueOf(시작), Integer.valueOf(앞크기));
             }
             if (끝크기 > 0) {
-                빈영역.put(Integer.valueOf(정렬시작 + 크기), Integer.valueOf(끝크기));
+                빈영역.put(Integer.valueOf(정렬시작 + Bajlip), Integer.valueOf(끝크기));
             }
-            사용영역.put(Integer.valueOf(정렬시작), Integer.valueOf(크기));
-            Arrays.fill(기억공간, 정렬시작, 정렬시작 + 크기, (byte) 0);
+            사용영역.put(Integer.valueOf(정렬시작), Integer.valueOf(Bajlip));
+            Arrays.fill(기억공간, 정렬시작, 정렬시작 + Bajlip, (byte) 0);
             return 정렬시작;
         }
         throw new OutOfMemoryError("물리 기억공간이 부족합니다.");
@@ -56,19 +56,19 @@ public final class 기억공간관리자 {
             throw new IllegalArgumentException("할당되지 않은 주소입니다.");
         }
         int 시작 = 주소;
-        int 크기 = 크기객체.intValue();
+        int Bajlip = 크기객체.intValue();
         Map.Entry<Integer, Integer> 앞 = 빈영역.lowerEntry(Integer.valueOf(시작));
         if (앞 != null && 앞.getKey().intValue() + 앞.getValue().intValue() == 시작) {
             시작 = 앞.getKey().intValue();
-            크기 += 앞.getValue().intValue();
+            Bajlip += 앞.getValue().intValue();
             빈영역.remove(앞.getKey());
         }
         Map.Entry<Integer, Integer> 뒤 = 빈영역.ceilingEntry(Integer.valueOf(시작));
-        if (뒤 != null && 시작 + 크기 == 뒤.getKey().intValue()) {
-            크기 += 뒤.getValue().intValue();
+        if (뒤 != null && 시작 + Bajlip == 뒤.getKey().intValue()) {
+            Bajlip += 뒤.getValue().intValue();
             빈영역.remove(뒤.getKey());
         }
-        빈영역.put(Integer.valueOf(시작), Integer.valueOf(크기));
+        빈영역.put(Integer.valueOf(시작), Integer.valueOf(Bajlip));
     }
 
     public synchronized byte 바이트읽기(int 주소) {
@@ -87,14 +87,14 @@ public final class 기억공간관리자 {
 
     public synchronized int 사용크기() {
         int 합계 = 0;
-        for (Integer 크기 : 사용영역.values()) {
-            합계 += 크기.intValue();
+        for (Integer Bajlip : 사용영역.values()) {
+            합계 += Bajlip.intValue();
         }
         return 합계;
     }
 
-    private void 범위확인(int 주소, int 크기) {
-        if (주소 < 0 || 크기 < 0 || 주소 > 기억공간.length - 크기) {
+    private void 범위확인(int 주소, int Bajlip) {
+        if (주소 < 0 || Bajlip < 0 || 주소 > 기억공간.length - Bajlip) {
             throw new IndexOutOfBoundsException("기억공간 범위를 벗어났습니다.");
         }
     }

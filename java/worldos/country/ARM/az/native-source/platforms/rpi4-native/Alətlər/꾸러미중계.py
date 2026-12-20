@@ -158,12 +158,12 @@ class paket_anbar:
             msinfo32_exe = json.loads(웹읽기(ünvan, 4194304).decode())
             if msinfo32_exe['info'].get('requires_dist'):
                 raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다.')
-            후보 = [daxiletmə_VALUE for daxiletmə_VALUE in msinfo32_exe['urls'] if not daxiletmə_VALUE.get('yanked') and daxiletmə_VALUE['filename'].endswith('-none-any.whl')]
-            if not 후보 and Ad.startswith('micropython-'):
-                후보 = [daxiletmə_VALUE for daxiletmə_VALUE in msinfo32_exe['urls'] if not daxiletmə_VALUE.get('yanked') and daxiletmə_VALUE['filename'].endswith('.tar.gz')]
-            if not 후보:
+            namizəd = [daxiletmə_VALUE for daxiletmə_VALUE in msinfo32_exe['urls'] if not daxiletmə_VALUE.get('yanked') and daxiletmə_VALUE['filename'].endswith('-none-any.whl')]
+            if not namizəd and Ad.startswith('micropython-'):
+                namizəd = [daxiletmə_VALUE for daxiletmə_VALUE in msinfo32_exe['urls'] if not daxiletmə_VALUE.get('yanked') and daxiletmə_VALUE['filename'].endswith('.tar.gz')]
+            if not namizəd:
                 raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
-            seçilmiş_sahə_VALUE = 후보[0]
+            seçilmiş_sahə_VALUE = namizəd[0]
             verilənlər = 웹읽기(seçilmiş_sahə_VALUE['url'], 4194304)
             if hashlib.sha256(verilənlər).hexdigest() != seçilmiş_sahə_VALUE['digests']['sha256']:
                 raise ValueError('PyPI 배포 FAYL SHA-256 불일치')

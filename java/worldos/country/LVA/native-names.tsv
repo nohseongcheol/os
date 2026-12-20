@@ -1,6 +1,8 @@
 original	localized	status
 _난수파일들	nejaušs_Faili	functional-proposal
 c문자열	C_virkne	functional-proposal
+test_낱말	test_vārds	functional-proposal
+test_언어	test_Valoda	functional-proposal
 가닥	saruna_VALUE	functional-proposal
 가닥객체	saruna_objekts	functional-proposal
 가닥대상	saruna_mērķis	functional-proposal
@@ -20,12 +22,15 @@ c문자열	C_virkne	functional-proposal
 가림값	bitmaska	functional-proposal
 가상기계	VM	functional-proposal
 가상주소	virtuālā_adrese	functional-proposal
+가운데	vidus	functional-proposal
 가져오기	TAKE_VALUE	functional-proposal
 가지	zars_VALUE	functional-proposal
+간격	Atstarpe	functional-proposal
 감시	monitors_VALUE	functional-proposal
 감시경로	monitors_ceļš	functional-proposal
 값	VALUE	functional-proposal
 값269	VALUE_269	functional-proposal
+개발	attīstība	functional-proposal
 개발꾸러미	programmizstrādes_komplekts	functional-proposal
 개발꾸러미내보내기	eksportēt_SDK	functional-proposal
 개발꾸러미번역	SDK_kompilēt	functional-proposal
@@ -38,6 +43,7 @@ c문자열	C_virkne	functional-proposal
 객체	objekts_VALUE	functional-proposal
 객체참조	objekts_Uzziņas	functional-proposal
 갱신	atsvaidzināt	functional-proposal
+거리	atstatums	functional-proposal
 거부	noraidīt_VALUE	functional-proposal
 거짓	FALSE_VALUE	functional-proposal
 검사수	čeks_COUNT	functional-proposal
@@ -59,6 +65,7 @@ c문자열	C_virkne	functional-proposal
 결과자료	mērs_dati	functional-proposal
 겹	pārklājums_VALUE	functional-proposal
 겹찾기	FIND_dublikāts	functional-proposal
+경계	robeža	functional-proposal
 경로	CEĻŠ	functional-proposal
 경로검사	čeks_ceļš	functional-proposal
 경로들	ceļš_Saraksts	functional-proposal
@@ -70,6 +77,7 @@ c문자열	C_virkne	functional-proposal
 경로이름	ceļš_nosaukums	functional-proposal
 경로인수	ceļš_arg	functional-proposal
 경로확인	validēt_ceļš	functional-proposal
+계속	Turpināt	functional-proposal
 계승	faktoriāls	functional-proposal
 계층	slānis_VALUE	functional-proposal
 고객	klients_VALUE	functional-proposal
@@ -203,7 +211,10 @@ c문자열	C_virkne	functional-proposal
 기호	simbols	functional-proposal
 기호자료	simbols_dati	functional-proposal
 길	ceļš_VALUE	functional-proposal
+길이	garums	functional-proposal
 깃발	atzīmēt_ar_karodziņu_VALUE	functional-proposal
+깊이	Dziļums	functional-proposal
+까닭	iemesls	functional-proposal
 꺼내기	POP_VALUE	functional-proposal
 꼬리표들	atzīmes_Saraksts	functional-proposal
 꾸러미	saistīt	functional-proposal
@@ -227,8 +238,11 @@ c문자열	C_virkne	functional-proposal
 끝표시	beigt_zvanu_marķieris	functional-proposal
 끼워넣기	ievietot	functional-proposal
 나	SECOND_operands	functional-proposal
+나누기	dalīt	functional-proposal
 나눔	nodaļa_mērs	functional-proposal
+나눗셈	dalīšana	functional-proposal
 나라	Kantri_VALUE	functional-proposal
+나중에	Vēlāk	functional-proposal
 나형	SECOND_operands_TYPE	functional-proposal
 난수기	nejaušs_ģenerētājs	functional-proposal
 난수끝	nejaušs_beigt_zvanu	functional-proposal
@@ -242,12 +256,16 @@ c문자열	C_virkne	functional-proposal
 내용비우기	apraut_Satura_rādītājs	functional-proposal
 내용시작	Saturs_Sākt	functional-proposal
 내용자료	vērtums_dati	functional-proposal
+너비	platums	functional-proposal
 넓은글자	paplašināta_rakstzīme	functional-proposal
 넘침	pārpilde_VALUE	functional-proposal
 넘침여부	pārpilde	functional-proposal
 네모그리기	zīmēt_taisnstūris	functional-proposal
+네트워크	datortīkls	functional-proposal
 네트워크예제	TīklaPiemērs	functional-proposal
+넷째	ceturtais	functional-proposal
 논리곱	AND	functional-proposal
+높이	augstums	functional-proposal
 누르기	klikšķis_poga	functional-proposal
 누름	nospiest_VALUE	functional-proposal
 다른매체	Citi_datu_nesējs	functional-proposal
@@ -255,6 +273,7 @@ c문자열	C_virkne	functional-proposal
 다른항목	Citi_ievade	functional-proposal
 다리	tilts_VALUE	functional-proposal
 다리형	tilts_TYPE	functional-proposal
+다섯째	piektais	functional-proposal
 다시	mēģināt_vēlreiz_VALUE	functional-proposal
 다음	Tālāk_krājums	functional-proposal
 다음가닥	Tālāk_saruna	functional-proposal
@@ -291,9 +310,11 @@ c문자열	C_virkne	functional-proposal
 대응	kartēšana_VALUE	functional-proposal
 대입	piešķire_VALUE	functional-proposal
 대화기록	transkripcija	functional-proposal
+더하기	pluszīme	functional-proposal
 덧붙이기	Pievienot_VALUE	functional-proposal
 덧붙임	Pievienot_MODE	functional-proposal
 덧붙임여부	Pievienot	functional-proposal
+덧셈	saskaitīšana	functional-proposal
 덩이	porcija_VALUE	functional-proposal
 도구	Rīki	functional-proposal
 도구글자	rīks_rakstzīme	functional-proposal
@@ -337,6 +358,8 @@ c문자열	C_virkne	functional-proposal
 되돌림저장	kontrolpunkts	functional-proposal
 되돌림주소	atgriezeniskās_cilpas_adrese	functional-proposal
 되보내기	atbalss_atbilde	functional-proposal
+둘	divi	functional-proposal
+둘째	otrais	functional-proposal
 둘째값	SECOND_VALUE	functional-proposal
 둘째글자	SECOND_rakstzīme	functional-proposal
 둘째사건	SECOND_notikums	functional-proposal
@@ -344,6 +367,7 @@ c문자열	C_virkne	functional-proposal
 둘째형식	SECOND_formāts	functional-proposal
 둘째화면	SECOND_GUI	functional-proposal
 뒤	ATPAKAĻ_VALUE	functional-proposal
+뒤로	Atpakaļ	functional-proposal
 뒤형	ATPAKAĻ_VALUE_TYPE	functional-proposal
 듣기	klausīties_dalībnieks	functional-proposal
 듣는곳	Klausīšanās_dalībnieks	functional-proposal
@@ -352,6 +376,7 @@ c문자열	C_virkne	functional-proposal
 들어온연결	Ienākošs_paziņa	functional-proposal
 등록	reģistrs_ievade	functional-proposal
 따옴표	Citāts	functional-proposal
+뜻	nozīme	functional-proposal
 라이브러리	bibliotēka	functional-proposal
 라이선스검토	licence_atsauksme	functional-proposal
 량	daudzums_VALUE	functional-proposal
@@ -453,6 +478,7 @@ c문자열	C_virkne	functional-proposal
 묶인주소	robeža_adrese	functional-proposal
 묶임	informācijas_tehnoloģija_robeža	functional-proposal
 문맥	konteksts_VALUE	functional-proposal
+문서	dokumentācija	functional-proposal
 문자값	koda_punkts	functional-proposal
 문자단말	SMS_Terminālis	functional-proposal
 문자부호	rakstzīmju_kopa	functional-proposal
@@ -472,6 +498,7 @@ c문자열	C_virkne	functional-proposal
 미리번역기억조회	AOT_atmiņa_LOOKUP	functional-proposal
 미리번역실행	AOT_CLR	functional-proposal
 미리번역원문	AOT_avots	functional-proposal
+밀리초	milisekunde	functional-proposal
 밑	BASE_VALUE	functional-proposal
 바깥전문보내기	sūtīt_ārējs_datogramma	functional-proposal
 바꾸기	REPLACE_VALUE	functional-proposal
@@ -511,6 +538,7 @@ c문자열	C_virkne	functional-proposal
 받음	akceptēt_paziņa	functional-proposal
 방송	apraide_VALUE	functional-proposal
 방식	metode_MODE	functional-proposal
+방향	Virziens	functional-proposal
 배열	ARRAY_VALUE	functional-proposal
 배열돌려주기	atdot_ARRAY	functional-proposal
 배열만들기	piešķirt_ARRAY	functional-proposal
@@ -644,6 +672,7 @@ c문자열	C_virkne	functional-proposal
 빌드경로	būvējums_ceļš	functional-proposal
 빌드표식	būvējums_marķieris	functional-proposal
 빌드하기	būvējums	functional-proposal
+빼기	mīnuss	functional-proposal
 뿌리	sakne_VALUE	functional-proposal
 뿌리주소	sakne_adrese	functional-proposal
 사각그림	taisnstūris_aizpildīt	functional-proposal
@@ -735,7 +764,10 @@ c문자열	C_virkne	functional-proposal
 상호통신망규약사판인가	informācijas_tehnoloģija_RCN_4_protokols	functional-proposal
 상호통신망등록	reģistrs_IP	functional-proposal
 상호통신망받기	saņemt_mākonis_pakete	functional-proposal
+새라이브러리	Jauna_bibliotēka	functional-proposal
 새번호	Jauns_numurs	functional-proposal
+새이름	Jauns_nosaukums	functional-proposal
+색	krāsa	functional-proposal
 색인	LOOKUP_INDEX	functional-proposal
 생성	ģenerēt	functional-proposal
 서버	serveris_VALUE	functional-proposal
@@ -749,6 +781,7 @@ c문자열	C_virkne	functional-proposal
 선택	atlase_VALUE	functional-proposal
 선택기	atlasītājs_a916db4e	functional-proposal
 선택사항	Opcijas	functional-proposal
+설명	Apraksts	functional-proposal
 설정	Uzstādījumi	functional-proposal
 설정값	Iestatījumi_VALUE	functional-proposal
 설정경로	Iestatījumi_ceļš	functional-proposal
@@ -760,9 +793,11 @@ c문자열	C_virkne	functional-proposal
 설정확인	verificēt_Iestatījumi	functional-proposal
 설치	instalēt_VALUE	functional-proposal
 설치경로	instalēšana_ceļš	functional-proposal
+성공	veiksme	functional-proposal
 세로	vertikāle_amats	functional-proposal
 세로이동	vertikāle	functional-proposal
 셈통	skaitītājs_VALUE	functional-proposal
+셋째	trešais	functional-proposal
 셸	čaula	functional-proposal
 셸과터미널	čaula_AND_Terminālis	functional-proposal
 셸대기중	čaula_Gaidu	functional-proposal
@@ -780,6 +815,8 @@ c문자열	C_virkne	functional-proposal
 소유자	īpašnieks_objekts	functional-proposal
 소유종	īpašnieks	functional-proposal
 소유표식	Īpašumtiesības_marķieris	functional-proposal
+소켓	Ligzda	functional-proposal
+속도	temps	functional-proposal
 속성	atribūts_VALUE	functional-proposal
 속성값	atribūts_dati	functional-proposal
 속성들	atribūti	functional-proposal
@@ -812,6 +849,7 @@ c문자열	C_virkne	functional-proposal
 수신흐름	saņemt_Stream	functional-proposal
 수쓰기	rakstīšana_numurs	functional-proposal
 수용량	buferis_noslodze	functional-proposal
+수정	Modificēt	functional-proposal
 수항목	numurs_ievade	functional-proposal
 순서	secība_VALUE	functional-proposal
 순서들	secība_Saraksts	functional-proposal
@@ -912,6 +950,7 @@ c문자열	C_virkne	functional-proposal
 씨	C_avots	functional-proposal
 씨앗	sākotnējā_vērtība	functional-proposal
 씨앗상태	dēstīt_Statuss	functional-proposal
+아래	Apakšā	functional-proposal
 아이피	IP_adrese	functional-proposal
 안내	fails_Lasi_mani_eb81d7d9	functional-proposal
 안내문	uzvedne	functional-proposal
@@ -957,6 +996,7 @@ c문자열	C_virkne	functional-proposal
 연결끊기	atvienot	functional-proposal
 연결다리	tilts	functional-proposal
 연결닫기	Aizvērt_paziņa	functional-proposal
+연결됨	Savienots	functional-proposal
 연결요청처리	turis_paziņa_pieprasījums	functional-proposal
 연결장치	paziņa_ierīce	functional-proposal
 연결접속번호	TCP_ports	functional-proposal
@@ -998,6 +1038,7 @@ c문자열	C_virkne	functional-proposal
 예외종	izņēmums_klase	functional-proposal
 예외참조	izņēmums_Uzziņas	functional-proposal
 예외처리	turis_izņēmums	functional-proposal
+예제	piemērs	functional-proposal
 오류	Kļūda	functional-proposal
 오류값	kļūdas_kods	functional-proposal
 오류번호	kļūdas_numurs	functional-proposal
@@ -1023,6 +1064,7 @@ c문자열	C_virkne	functional-proposal
 외부접속안내	ārējs_paziņa_ceļvedis	functional-proposal
 외부참조	ārējs_Uzziņas	functional-proposal
 왼	LEFT_VALUE	functional-proposal
+왼쪽	kreiss	functional-proposal
 요구	prasība_VALUE	functional-proposal
 요소	elements_VALUE	functional-proposal
 요약	kopsavilkums_VALUE	functional-proposal
@@ -1070,6 +1112,8 @@ c문자열	C_virkne	functional-proposal
 원소형식	komponents	functional-proposal
 원천	mantots_avots	functional-proposal
 원천파일	mantots_avots_Faili	functional-proposal
+웹	Tīmeklis	functional-proposal
+위	Augšā	functional-proposal
 위쪽기억크기	UPPER_atmiņa_mainīt_izmērus	functional-proposal
 위치	Novietojums	functional-proposal
 위치값	amats_VALUE	functional-proposal
@@ -1085,6 +1129,7 @@ c문자열	C_virkne	functional-proposal
 유형	TYPE_joma	functional-proposal
 유효무리식별자	efektīvs_Grupa_identifikators	functional-proposal
 유효사용자식별자	efektīvs_UID	functional-proposal
+음수	Negatīvs	functional-proposal
 응답	atbilde	functional-proposal
 응답끝점	atbilde_dalībnieks	functional-proposal
 응답보내기	sūtīt_atbilde	functional-proposal
@@ -1122,7 +1167,9 @@ c문자열	C_virkne	functional-proposal
 이름형식	nosaukums_formāts	functional-proposal
 이미지	būvējums_IMAGE	functional-proposal
 이용허락파일	licence	functional-proposal
+이유	cēlonis	functional-proposal
 이파일대응	faila_kartēšana	functional-proposal
+이후	Pēc	functional-proposal
 인수	Parametri	functional-proposal
 인수기억	arg_atmiņa	functional-proposal
 인수목록	arg_Saraksts	functional-proposal
@@ -1151,6 +1198,8 @@ c문자열	C_virkne	functional-proposal
 읽기전용	tikai_lasāms_VALUE	functional-proposal
 읽기전용값	tikai_lasāms_CODE	functional-proposal
 임시파일	pagaidu_fails	functional-proposal
+입력	Ievade	functional-proposal
+입력줄	Ievades_rinda	functional-proposal
 입력칸	teksta_lauks	functional-proposal
 입력파일	ievades_fails	functional-proposal
 입력흐름	ievades_straume	functional-proposal
@@ -1183,6 +1232,7 @@ c문자열	C_virkne	functional-proposal
 자리	pozīcijas_indekss	functional-proposal
 자리값	INDEX_VALUE	functional-proposal
 자릿값	cipars	functional-proposal
+자바	Java	functional-proposal
 자식	bērns_VALUE	functional-proposal
 자식공간	bērns_telpa	functional-proposal
 자식식별자	bērns_identifikators	functional-proposal
@@ -1281,6 +1331,7 @@ c문자열	C_virkne	functional-proposal
 접근값	piekļūt_VALUE	functional-proposal
 접근권한	atļaujas	functional-proposal
 접근표시	piekļūt_marķieris	functional-proposal
+접두	priedēklis	functional-proposal
 접면수	interfeiss_COUNT	functional-proposal
 접속	paziņa_e05f319b	functional-proposal
 접속번호	porta_numurs	functional-proposal
@@ -1299,6 +1350,7 @@ c문자열	C_virkne	functional-proposal
 정수저장	Store_vesels_skaitlis	functional-proposal
 정수형	vesels_skaitlis_TYPE	functional-proposal
 정의	definīcija_VALUE	functional-proposal
+정적	Statisks	functional-proposal
 정확	informācijas_tehnoloģija_EXACT	functional-proposal
 정확한값	EXACT_VALUE	functional-proposal
 제거	noņemt_ievade	functional-proposal
@@ -1313,6 +1365,7 @@ c문자열	C_virkne	functional-proposal
 제어연결	vadība	functional-proposal
 제어열처리	turis_vadība_SEQUENCE	functional-proposal
 제이코로스	JLvaOS	functional-proposal
+제한	Robeža	functional-proposal
 제한시간	laika_ierobežojums	functional-proposal
 조건	nosacījums	functional-proposal
 조합	salikums_VALUE	functional-proposal
@@ -1351,6 +1404,7 @@ c문자열	C_virkne	functional-proposal
 주소글	adrese_SMS	functional-proposal
 주소문자	adrese_rakstzīme	functional-proposal
 주소바이트	adrese_byte	functional-proposal
+주소범위	Adrešu_apgabals	functional-proposal
 주소변환제어	adrese_Tulkošana_vadība	functional-proposal
 주소설정	kopa_adrese	functional-proposal
 주소쓰기	rakstīšana_adrese	functional-proposal
@@ -1451,11 +1505,13 @@ c문자열	C_virkne	functional-proposal
 처리차례	apstrāde_secība	functional-proposal
 처리한도	budžets	functional-proposal
 첨자	apakšraksts_VALUE	functional-proposal
+첫째	pirmais	functional-proposal
 체계	operētājsistēma_VALUE	functional-proposal
 체계도구	sistēma_rīks	functional-proposal
 체계이름	sistēma_nosaukums	functional-proposal
 체계정보	sistēma_Detalizēti	functional-proposal
 체계조회	vaicāt_sistēma	functional-proposal
+초	sekunde	functional-proposal
 초기	sākumstāvoklis	functional-proposal
 초점	Fokuss	functional-proposal
 초점알리기	signāls_Fokuss	functional-proposal
@@ -1463,6 +1519,8 @@ c문자열	C_virkne	functional-proposal
 총량	kopsumma_noslodze	functional-proposal
 총수	kopsumma_COUNT	functional-proposal
 최근	pēdējās_VALUE	functional-proposal
+최대	Maksimums	functional-proposal
+최소	Minimums	functional-proposal
 추가	Pievienot_ievade	functional-proposal
 추적기록	trasēšanas_žurnāls	functional-proposal
 출력	Izvade	functional-proposal
@@ -1551,6 +1609,7 @@ c문자열	C_virkne	functional-proposal
 통과수	padot_COUNT	functional-proposal
 통로	Kanāls_ievade	functional-proposal
 통로번호	Kanāls	functional-proposal
+통신	sakars	functional-proposal
 통신기억	tīkls_atmiņa	functional-proposal
 통신다리	tilts_3de4fe3a	functional-proposal
 통신다리항목	tilts_ievade	functional-proposal
@@ -1580,6 +1639,7 @@ c문자열	C_virkne	functional-proposal
 통신종단점만들기	atvērt_dalībnieks	functional-proposal
 통신주소묶기	BIND_adrese	functional-proposal
 통신창구	tīkls_ports	functional-proposal
+특수	Speciālie	functional-proposal
 특수문자	speciālā_rakstzīme	functional-proposal
 틀	kadrs_INDEX	functional-proposal
 틀스택	kadrs_kopa	functional-proposal
@@ -1706,13 +1766,17 @@ c문자열	C_virkne	functional-proposal
 프로그램머리크기	programma_galvene_mainīt_izmērus	functional-proposal
 프로그램머리항목크기	programma_galvene_ievade_mainīt_izmērus	functional-proposal
 프로그램실행	virkne_programma	functional-proposal
+플래그	Karogi	functional-proposal
 필드	lauka_vērtība	functional-proposal
 필드상수	lauks_konstante	functional-proposal
 필드수	lauks_COUNT	functional-proposal
 필드이름	lauka_nosaukums	functional-proposal
+하나	viens	functional-proposal
+하드웨어	aparatūra	functional-proposal
 한국	Latvija	functional-proposal
 한국어	Latviešu	functional-proposal
 한단계실행	Izpildīt_solis	functional-proposal
+한쌍	pāris	functional-proposal
 할당	piešķirt_Krātuve	functional-proposal
 할당마당	iedalīšana_Arēna	functional-proposal
 할일	uzdevums_darbība	functional-proposal
@@ -1788,6 +1852,7 @@ c문자열	C_virkne	functional-proposal
 호스트시작	viesot_palaišana	functional-proposal
 호스트주소	viesot_adrese	functional-proposal
 호출틀	kadrs	functional-proposal
+화면	ekrāns	functional-proposal
 화면갈무리	ekrānuzņēmums	functional-proposal
 화면마당	dators	functional-proposal
 화면요소	logrīks	functional-proposal
@@ -1807,6 +1872,7 @@ c문자열	C_virkne	functional-proposal
 확장	paplašinājums_VALUE	functional-proposal
 확장오류	paplašinājums_kļūda	functional-proposal
 확정	izpilde_VALUE	functional-proposal
+환경	Vide	functional-proposal
 활동시각	darbība	functional-proposal
 활성	Aktīvs	functional-proposal
 활성인가	informācijas_tehnoloģija_Aktīvs	functional-proposal

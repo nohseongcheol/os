@@ -28,8 +28,8 @@ def ਚਲਾਓ_2():
             def ਲਿੱਖੋ_ਸੈਟਿੰਗਾਂ(ਸਮੱਗਰੀ):
                 ਸੈਟਿੰਗਾਂ_ਲਿਖਤ_ਪੱਤਰ.write_text(json.dumps(ਸਮੱਗਰੀ, ensure_ascii=False) + '\n')
                 ਸੈਟਿੰਗਾਂ_ਲਿਖਤ_ਪੱਤਰ.chmod(0o600)
-            def ਤਸਦੀਕ_ਸੈਟਿੰਗਾਂ(ਸ਼ੈਲ, 화면):
-                ਲਿੱਖੋ_ਸੈਟਿੰਗਾਂ({'user': 'user', 'ssh_password': ਸ਼ੈਲ, 'vnc_password': 화면})
+            def ਤਸਦੀਕ_ਸੈਟਿੰਗਾਂ(ਸ਼ੈਲ, ਸਕਰੀਨ):
+                ਲਿੱਖੋ_ਸੈਟਿੰਗਾਂ({'user': 'user', 'ssh_password': ਸ਼ੈਲ, 'vnc_password': ਸਕਰੀਨ})
                 원본 = ਸੈਟਿੰਗਾਂ_ਲਿਖਤ_ਪੱਤਰ.read_bytes()
                 ਤਿਆਰ_ਕਰੋ(시험터)
                 assert ਸੈਟਿੰਗਾਂ_ਲਿਖਤ_ਪੱਤਰ.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def ਚਲਾਓ_2():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (ਸੈਟਿੰਗਾਂ_ਰਸਤਾ / 'ਪ੍ਰੋਫਾਈਲ.h').stat().st_mode & 0o777 == 0o600
-            for ਸ਼ੈਲ, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for ਸ਼ੈਲ, ਸਕਰੀਨ in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                ਤਸਦੀਕ_ਸੈਟਿੰਗਾਂ(ਸ਼ੈਲ, 화면)
+                ਤਸਦੀਕ_ਸੈਟਿੰਗਾਂ(ਸ਼ੈਲ, ਸਕਰੀਨ)
             ਵਿਵਰਨ_ਕੀਮਤ['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for ਬਦਲੋ_ਕੀਮਤ, ਦਾਖਲਾ_ਕੀਮਤ in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,9 +61,9 @@ def ਚਲਾਓ_2():
             def ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼(ਆਰਗੂਮੈਂਟ, ਲੌਗ_ਕਤਾਰ):
                 subprocess.run(list(map(str, ਆਰਗੂਮੈਂਟ)), cwd=str(ਪ੍ਰੋਜੈਕਟ_ਰੂਟ), stdout=ਲੌਗ_ਕਤਾਰ,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for ਨਾਂ, ਸ਼ੈਲ, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for ਨਾਂ, ਸ਼ੈਲ, ਸਕਰੀਨ in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + ਨਾਂ, flush=True)
-                ਤਸਦੀਕ_ਸੈਟਿੰਗਾਂ(ਸ਼ੈਲ, 화면)
+                ਤਸਦੀਕ_ਸੈਟਿੰਗਾਂ(ਸ਼ੈਲ, ਸਕਰੀਨ)
                 ਮਾਪ = ਆਉਟਪੁੱਟ / ਨਾਂ
                 ਮਾਪ.mkdir(exist_ok=True)
                 with (ਮਾਪ / 'build.log').open('wb') as ਲੌਗ_ਕਤਾਰ:

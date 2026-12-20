@@ -27,8 +27,8 @@ def ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ():
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            ମେସିନ୍ = ବାସ୍ତବ_ମେସିନ୍(ଅବସ୍ଥାନ / ('build/kernel.' + 종류), 종류)
+        for ଲେଖ in ('elf', 'iso'):
+            ମେସିନ୍ = ବାସ୍ତବ_ମେସିନ୍(ଅବସ୍ଥାନ / ('build/kernel.' + ଲେଖ), ଲେଖ)
             try:
                 for ବାରମ୍ବାର_ମୂଲ୍ୟ in range(2):
                     ମେସିନ୍.ନିର୍ଦ୍ଦେଶ('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
@@ -42,8 +42,8 @@ def ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ():
                 ମେସିନ୍.ନିର୍ଦ୍ଦେଶ('javac Hello.java', ['Exit: 0'])
                 ମେସିନ୍.ନିର୍ଦ୍ଦେଶ('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 ମେସିନ୍.ନିର୍ଦ୍ଦେଶ('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                ମାପ[종류] = ମେସିନ୍.ଲଗ୍_ଧାଡ଼ି.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX ଫାଇଲ/공유 ଅବସ୍ଥାନ/삭제 수명/ଠିକଣା ପ୍ରତିରୋଧ_ମୂଲ୍ୟ/UDP/표준 입력/기존 Java', flush=True)
+                ମାପ[ଲେଖ] = ମେସିନ୍.ଲଗ୍_ଧାଡ଼ି.decode('utf-8', 'replace')
+                print('PASS:', ଲେଖ, 'POSIX ଫାଇଲ/공유 ଅବସ୍ଥାନ/삭제 수명/ଠିକଣା ପ୍ରତିରୋଧ_ମୂଲ୍ୟ/UDP/표준 ଇନପୁଟ/기존 Java', flush=True)
             finally:
                 ମେସିନ୍.ବନ୍ଦ_କରନ୍ତୁ()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료

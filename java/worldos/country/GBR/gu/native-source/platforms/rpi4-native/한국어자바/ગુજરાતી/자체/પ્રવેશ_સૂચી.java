@@ -4,7 +4,7 @@ import java.util.ArrayList;
 /** પ્રવેશ_સૂચી(目錄): 순서가 있는 항목의 모음. 이 판은 સ્ટ્રિંગ_મૂલ્ય 목록을 제공한다. */
 public final class પ્રવેશ_સૂચી {
     private final ArrayList<String> પ્રવેશ_મૂલ્ય = new ArrayList<String>();
-    public void 더하기(String મૂલ્ય) { પ્રવેશ_મૂલ્ય.add(મૂલ્ય); }
+    public void વત્તા(String મૂલ્ય) { પ્રવેશ_મૂલ્ય.add(મૂલ્ય); }
     public String વાંચો(int ક્રમ_મૂલ્ય) { return પ્રવેશ_મૂલ્ય.get(ક્રમ_મૂલ્ય); }
     public String બદલો_મૂલ્ય(int ક્રમ_મૂલ્ય, String મૂલ્ય) { return પ્રવેશ_મૂલ્ય.set(ક્રમ_મૂલ્ય, મૂલ્ય); }
     public String 지우기(int ક્રમ_મૂલ્ય) { return પ્રવેશ_મૂલ્ય.remove(ક્રમ_મૂલ્ય); }

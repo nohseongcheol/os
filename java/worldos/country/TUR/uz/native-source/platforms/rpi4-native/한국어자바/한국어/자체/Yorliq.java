@@ -2,7 +2,7 @@
 package 한국어.자체;
 /** 자체 JVM이 직접 생성하고 그리는 한국어 화면 element_VALUE. */
 public final class Yorliq extends 화면구성요소 {
-    public Yorliq(String Matn, int 가로, int Vertikal_holat, int 폭, int 높이) {
+    public Yorliq(String Matn, int 가로, int Vertikal_holat, int 폭, int balandlik) {
         throw new holat_istisno("자체 JVM의 한국어 화면 element_VALUE generatsiiyalash 기능이 필요합니다.");
     }
 }

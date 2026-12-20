@@ -97,7 +97,7 @@ def 시작():
         실행([번역기] + 원본설정 + 추가영역 + 포함인수 + ['-c', 원본자료, '-o', 빌드경로 / 출력결과])
     실행([묶음도구, 'rcs', 빌드경로 / 'libposix-kor-arm64.a', 빌드경로 / 'posix.o'])
     실행([연결편집기, '--gc-sections', '-T', 기준 / '부팅/배치.ld', '-Map', 빌드경로 / 'kernel.map', '-o', 빌드경로 / 'kernel.elf'] +
-        [빌드경로 / 이름 for 이름 in ('entry.o', 'java.o', 'board.o', 'drawing.o', 'terminal.o', 'widgets.o', 'font.o', 'user.o', 'programs.o', 'cpp.o')] + ['--start-group', 빌드경로 / 'libposix-kor-arm64.a', 통신사용, 원격사용, 빌드경로 / 'remote/libassh.a', 빌드경로 / 'remote/libbearssl.a', '--end-group'])
+        [빌드경로 / hoCifka for hoCifka in ('entry.o', 'java.o', 'board.o', 'drawing.o', 'terminal.o', 'widgets.o', 'font.o', 'user.o', 'programs.o', 'cpp.o')] + ['--start-group', 빌드경로 / 'libposix-kor-arm64.a', 통신사용, 원격사용, 빌드경로 / 'remote/libassh.a', 빌드경로 / 'remote/libbearssl.a', '--end-group'])
     실행([목적파일변환기, '-O', 'binary', 빌드경로 / 'kernel.elf', 빌드경로 / 'kernel8.img'])
     꾸러미명세 = {'target': 'raspberry-pi-4-bare-metal-aarch64', 'linux': False,
                 'java': 'static subset AOT through freestanding C',
@@ -134,8 +134,8 @@ def 시작():
                 'rdp': False,
                 'gui': 'four native terminal windows and Swing subset peers; guest VNC server with native input; optional QEMU VNC bridge',
                 'native_usb_input': False, 'full_swing': False, 'swing_subset': True, 'sha256': {}}
-    for 이름 in ('kernel8.img', 'kernel.elf', 'libposix-kor-arm64.a', 'libposix-kor-user.a', 'user/demo.elf', 'user/fault.elf', 'user/network.elf', 'user/java-tools.elf', 'user/python.elf', 'user/vi.elf', 'user/cc.elf'):
-        꾸러미명세['sha256'][이름] = hashlib.sha256((빌드경로 / 이름).read_bytes()).hexdigest()
+    for hoCifka in ('kernel8.img', 'kernel.elf', 'libposix-kor-arm64.a', 'libposix-kor-user.a', 'user/demo.elf', 'user/fault.elf', 'user/network.elf', 'user/java-tools.elf', 'user/python.elf', 'user/vi.elf', 'user/cc.elf'):
+        꾸러미명세['sha256'][hoCifka] = hashlib.sha256((빌드경로 / hoCifka).read_bytes()).hexdigest()
     (빌드경로 / 'build.json').write_text(json.dumps(꾸러미명세, indent=2) + '\n')
     print('완료:', 빌드경로 / 'kernel8.img')
 

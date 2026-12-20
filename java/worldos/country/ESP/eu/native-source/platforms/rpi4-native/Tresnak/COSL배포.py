@@ -23,16 +23,16 @@ def hash_fitxategi(Bide_izena):
 def 점검():
     for Izena in ('vendor/wolfssh', 'vendor/wolfssl', 'urruneko_balio/user_settings.h'):
         if (Project_erro / Izena).exists():
-            raise SystemExit('COSL 배포 Gelditu: 이전 GPL urruneko_balio 구현이 iturburu_zuhaitz 트리에 남아 있습니다: ' + Izena)
+            raise SystemExit('COSL Banaketa Gelditu: 이전 GPL urruneko_balio 구현이 iturburu_zuhaitz 트리에 남아 있습니다: ' + Izena)
     haridun_balio = (Project_erro / 'sare_pila/haridun_sare.c').read_text()
     if 'BSD-2-Clause AND BSD-4-Clause' not in haridun_balio or 'SPDX-License-Identifier: GPL' in haridun_balio:
-        raise SystemExit('COSL 배포 Gelditu: BSD GENET 구현·고지 egiaztatu 필요')
+        raise SystemExit('COSL Banaketa Gelditu: BSD GENET 구현·고지 egiaztatu 필요')
     for Izena in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
         if not (biltegi_erro / Izena).is_file():
-            raise SystemExit('COSL 배포 고지 없음: ' + Izena)
+            raise SystemExit('COSL Banaketa 고지 없음: ' + Izena)
     ikur_balio = subprocess.check_output(['aarch64-linux-gnu-nm', str(Project_erro / 'build/kernel.elf')]).decode()
     if re.search(r'\b(?:wolfSSH_|wolfSSL_|wc_[A-Z])\w*', ikur_balio):
-        raise SystemExit('COSL 배포 Gelditu: 커널에 이전 GPL pasahitz_balio/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
+        raise SystemExit('COSL Banaketa Gelditu: 커널에 이전 GPL pasahitz_balio/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
     for Izena in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
         if not re.search(r'\b' + Izena + r'$', ikur_balio, re.M):
             raise SystemExit('COSL 대체 구현 누락: ' + Izena)
@@ -53,8 +53,8 @@ def 점검():
 
 def lotu_amaiera_puntu():
     txosten_balio = 점검()
-    배포 = Project_erro / 'dist'
-    배포.mkdir(exist_ok=True)
+    Banaketa = Project_erro / 'dist'
+    Banaketa.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='cosl-', dir=str(Project_erro / 'build')) as 임시:
         talde_balio = Path(임시) / 'jkoros-native-relink'
         talde_balio.mkdir()
@@ -129,13 +129,13 @@ This is a relink kit for one device image. Objects contain the same embedded dev
 key as that image. Keep personal development images and build/remote credentials
 out of public source uploads; provision appropriate images for recipients.
 ''')
-        helburu_balio = 배포 / 'jkoros-native-relink.tar.gz'
+        helburu_balio = Banaketa / 'jkoros-native-relink.tar.gz'
         임시압축 = Path(임시) / helburu_balio.name
         with tarfile.open(str(임시압축), 'w:gz') as artxibo_balio:
             artxibo_balio.add(str(talde_balio), arcname=talde_balio.name)
         임시압축.replace(helburu_balio)
     txosten_balio['relink_archive_sha256'] = hash_fitxategi(helburu_balio)
-    (배포 / 'cosl-distribution.json').write_text(json.dumps(txosten_balio, ensure_ascii=False, indent=2) + '\n')
+    (Banaketa / 'cosl-distribution.json').write_text(json.dumps(txosten_balio, ensure_ascii=False, indent=2) + '\n')
     return helburu_balio
 
 

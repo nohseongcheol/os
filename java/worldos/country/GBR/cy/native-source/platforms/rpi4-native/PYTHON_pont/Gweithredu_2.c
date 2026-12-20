@@ -92,3 +92,5 @@ int defnyddiwr_START(int 미사용값) {
     }
     mp_deinit(); return cyflwr_VALUE;
 }
+
+extern __typeof__(defnyddiwr_START) user_start __attribute__((alias("defnyddiwr_START")));

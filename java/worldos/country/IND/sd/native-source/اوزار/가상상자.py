@@ -20,16 +20,16 @@ class 실행오류(RuntimeError):
 
 def تعميل_ڪرڻ_شيل_حڪم(인수):
     환경 = dict(os.environ, LC_ALL='C')
-    결과 = subprocess.run([str(قدر) for قدر in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    نتيجو = subprocess.run([str(قدر) for قدر in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                          env=환경, timeout=180)
-    مواد_قدر = 결과.stdout.decode('utf-8', 'replace')
-    if 결과.returncode:
+    مواد_قدر = نتيجو.stdout.decode('utf-8', 'replace')
+    if نتيجو.returncode:
         raise 실행오류('حڪم ناڪامي_قدر: ' + ' '.join(str(قدر) for قدر in 인수) + '\n' + مواد_قدر[-10000:])
     return مواد_قدر
 
 
 def منسوب_ڪرڻ_قدر(مواد_قدر):
-    결과 = {}
+    نتيجو = {}
     for لڪير in مواد_قدر.splitlines():
         if '=' not in لڪير:
             continue
@@ -43,16 +43,16 @@ def منسوب_ڪرڻ_قدر(مواد_قدر):
                 if 끝 == len(قدر): قدر = 읽은값
             except ValueError:
                 raise 실행오류('VirtualBox منسوب_ڪرڻ_قدر وضع_قدر نقص: ' + لڪير)
-        결과[نالو] = قدر
-    return 결과
+        نتيجو[نالو] = قدر
+    return نتيجو
 
 
 def 등록목록(مواد_قدر):
-    결과 = {}
+    نتيجو = {}
     for لڪير in مواد_قدر.splitlines():
         일치 = re.fullmatch(r'"(.*)" \{([0-9a-fA-F-]{36})\}', لڪير)
-        if 일치: 결과[일치.group(2).lower()] = 일치.group(1)
-    return 결과
+        if 일치: نتيجو[일치.group(2).lower()] = 일치.group(1)
+    return نتيجو
 
 
 def 검사합(راههه):
@@ -68,18 +68,18 @@ class ائپ_ائپ_ڊرائر:
         self.نالو, self.طريقو_موڊ, self.حڪم = نالو, طريقو_موڊ, حڪم
         self.보관 = self.뿌리 / '.vbox'
         if not re.fullmatch(r'[\w .()-]{1,80}', نالو) or نالو in ('.', '..'):
-            raise 실행오류('VM 이름은 문자·ڊجٽ_قدر·공백·밑줄·괄호·마침표·하이픈만 사용할 수 있습니다.')
+            raise 실행오류('VM 이름은 문자·ڊجٽ_قدر·공백·밑줄·괄호·마침표·하이픈만 사용할 عَدَدُ 있습니다.')
         if طريقو_موڊ not in ('gui', 'headless'): raise 실행오류('VBOX_TYPE은 gui 또는 headless여야 합니다.')
 
     def راههه(self, همعصر_قدر):
         if Path(همعصر_قدر).is_absolute() or '..' in Path(همعصر_قدر).parts:
             raise 실행오류('잘못된 관리 راههه: ' + str(همعصر_قدر))
-        결과 = self.보관
+        نتيجو = self.보관
         for 부분 in ['.vbox'] + list(Path(همعصر_قدر).parts):
-            if 부분 == '.vbox': 결과 = self.보관
-            else: 결과 = 결과 / 부분
-            if 결과.is_symlink(): raise 실행오류('ڪنيڪٽ 경로는 사용하지 않습니다: ' + str(결과))
-        return 결과
+            if 부분 == '.vbox': نتيجو = self.보관
+            else: نتيجو = نتيجو / 부분
+            if نتيجو.is_symlink(): raise 실행오류('ڪنيڪٽ 경로는 사용하지 않습니다: ' + str(نتيجو))
+        return نتيجو
 
     def 읽기(self):
         راههه = self.راههه('state.json')
@@ -103,8 +103,8 @@ class ائپ_ائپ_ڊرائر:
         if حالت_قدر['uuid'] not in 등록됨:
             raise 실행오류('관리 VM이 등록되어 있지 않습니다. 기존 .vbox/machines 안의 VM 등록을 복구하세요. 새 VM으로 덮어쓰지 않습니다.')
         سسٽم_معلومات = منسوب_ڪرڻ_قدر(self.حڪم(['VBoxManage', 'showvminfo', حالت_قدر['uuid'], '--machinereadable']))
-        위치 = Path(سسٽم_معلومات.get('CfgFile', '')).resolve()
-        if self.راههه('machines').resolve() not in 위치.parents or سسٽم_معلومات.get('UUID') != حالت_قدر['uuid']:
+        بيهڪ = Path(سسٽم_معلومات.get('CfgFile', '')).resolve()
+        if self.راههه('machines').resolve() not in بيهڪ.parents or سسٽم_معلومات.get('UUID') != حالت_قدر['uuid']:
             raise 실행오류('이 프로젝트의 VM سيٽنگون راههه/UUID와 일치하지 않아 변경하지 않습니다.')
         표식 = self.حڪم(['VBoxManage', 'getextradata', حالت_قدر['uuid'], 'JKOROS/Owner']).strip()
         if 표식 != 'Value: ' + حالت_قدر['owner']:
@@ -220,7 +220,7 @@ def هلائڻ():
         return
     if shutil.which('VBoxManage') is None: raise 실행오류('VBoxManage가 없습니다. VirtualBox 설치를 확인하세요.')
     if sys.platform.startswith('linux') and not Path('/dev/vboxdrv').exists():
-        raise 실행오류('/dev/vboxdrv에 접근할 수 없습니다. مهمان 드라이버 또는 샌드박스 권한을 확인하세요. 자동 재설치/اجازت_قدر 변경은 하지 않습니다.')
+        raise 실행오류('/dev/vboxdrv에 접근할 عَدَدُ 없습니다. مهمان 드라이버 또는 샌드박스 권한을 확인하세요. 자동 재설치/اجازت_قدر 변경은 하지 않습니다.')
     os.umask(0o077)
     تعميل_ڪرڻ_حڪم.راههه('lock').parent.mkdir(parents=True, exist_ok=True)
     with تعميل_ڪرڻ_حڪم.راههه('lock').open('a') as 잠금:

@@ -25,7 +25,7 @@ def zapisivanje_LOG(PUTANJA, podaci):
 
 def 경로검사(PUTANJA):
     if not isinstance(PUTANJA, str) or not PUTANJA.endswith(".py"):
-        raise ValueError("Python 소스만 설치할 수 있습니다.")
+        raise ValueError("Python 소스만 설치할 broj 있습니다.")
     if any(부분 in ("", ".", "..") or 부분.startswith(".") for 부분 in PUTANJA.split("/")):
         raise ValueError("허용하지 않는 komplet PUTANJA")
     if "\\" in PUTANJA or any(ord(znak_VALUE) < 32 or ord(znak_VALUE) == 127 for znak_VALUE in PUTANJA):
@@ -42,9 +42,9 @@ class primiti_tok:
         자신.남은자료 = b""
         자신.Pokreni = operacijski_sustav.ticks_ms()
 
-    def 정확히읽기(자신, 길이):
+    def 정확히읽기(자신, duljina):
         podaci = bytearray()
-        while len(podaci) < 길이:
+        while len(podaci) < duljina:
             if operacijski_sustav.ticks_ms() - 자신.Pokreni > 90000:
                 raise ValueError("komplet 중계 odgovor TIME_VALUE 초과")
             if not 자신.남은자료:
@@ -57,7 +57,7 @@ class primiti_tok:
                     continue
                 if not 자신.남은자료:
                     raise ValueError("komplet 전송이 중간에 끝났습니다.")
-            artikl_COUNT = min(길이 - len(podaci), len(자신.남은자료))
+            artikl_COUNT = min(duljina - len(podaci), len(자신.남은자료))
             podaci.extend(자신.남은자료[:artikl_COUNT])
             자신.남은자료 = 자신.남은자료[artikl_COUNT:]
             operacijski_sustav.sleep_ms(0)
@@ -95,10 +95,10 @@ def preuzmi(zahtjev, broj_priključka):
         머리 = tok_VALUE.정확히읽기(8)
         if 머리[:4] != b"JKP1":
             raise ValueError("komplet Prijenos_VALUE slučaj_VALUE 불일치")
-        길이 = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
-        if 길이 > 8192:
+        duljina = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
+        if duljina > 8192:
             raise ValueError("komplet 명세가 너무 큽니다.")
-        명세 = json.loads(tok_VALUE.정확히읽기(길이).decode())
+        명세 = json.loads(tok_VALUE.정확히읽기(duljina).decode())
         if "error" in 명세:
             raise ValueError(명세["error"])
         if not 1 <= len(명세["files"]) <= 16:
@@ -148,8 +148,8 @@ def instaliraj_VALUE(zahtjev, broj_priključka):
     try:
         for PUTANJA, podaci in 파일들.items():
             부분들 = PUTANJA.split("/")
-            for 수 in range(2, len(부분들)):
-                imenik_VALUE = "/".join(부분들[:수])
+            for broj in range(2, len(부분들)):
+                imenik_VALUE = "/".join(부분들[:broj])
                 종류 = operacijski_sustav.path_kind(imenik_VALUE)
                 if 종류 == 0:
                     operacijski_sustav.mkdir(imenik_VALUE)

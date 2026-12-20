@@ -124,7 +124,7 @@ static void compilare_metodă(unsigned LOOKUP_INDEX){
         else if(operație_VALUE==108||operație_VALUE==112)내보내기("q=Q();r=Q();P((unsigned)jdivide((int)r,(int)q,%d));",operație_VALUE==112);
         else if(operație_VALUE==116)내보내기("P(0U-(unsigned)Q());");
         else if(operație_VALUE==122)내보내기("q=Q();r=Q();P((unsigned)((int)r>>((unsigned)q&31)));");
-        else if(operație_VALUE==132){unsigned 순번=byte_date();int 차이=(int8_t)byte_date();if(순번>=grup_dimensiona->지역변수들)sisteme_de_informații_nul=1;내보내기("v[%u]=(unsigned)v[%u]+%uU;",순번,순번,(unsigned)차이);}
+        else if(operație_VALUE==132){unsigned 순번=byte_date();int diferență=(int8_t)byte_date();if(순번>=grup_dimensiona->지역변수들)sisteme_de_informații_nul=1;내보내기("v[%u]=(unsigned)v[%u]+%uU;",순번,순번,(unsigned)diferență);}
         else if(operație_VALUE>=145&&operație_VALUE<=147)내보내기("P((unsigned)(%s)Q());",operație_VALUE==145?"signed char":operație_VALUE==146?"unsigned short":"short");
         else if(operație_VALUE>=153&&operație_VALUE<=166){int țintă=(int)comandă_poziție+(int16_t)절반값();const char*Comparație_VALUE[]={"==","!=","<",">=",">","<="};if(țintă<0||țintă>=(int)grup_dimensiona->Mărime){sisteme_de_informații_nul=1;break;}if(operație_VALUE<159)내보내기("if((int)Q()%s0)goto L%d;",Comparație_VALUE[operație_VALUE-153],țintă);else if(operație_VALUE<165)내보내기("q=Q();r=Q();if((int)r%s(int)q)goto L%d;",Comparație_VALUE[operație_VALUE-159],țintă);else 내보내기("q=Q();r=Q();if(r%sq)goto L%d;",operație_VALUE==165?"==":"!=",țintă);}
         else if(operație_VALUE==167){int țintă=(int)comandă_poziție+(int16_t)절반값();if(țintă<0||țintă>=(int)grup_dimensiona->Mărime)sisteme_de_informații_nul=1;내보내기("goto L%d;",țintă);}
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Nume){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",intrare_p);
     return sisteme_de_informații_nul?0:SMS;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

@@ -77,18 +77,18 @@ static mp_obj_t UDP_slati(mp_obj_t Datoteka_ustroj, mp_obj_t broj_priključka, m
 }
 static MP_DEFINE_CONST_FUN_OBJ_3(UDP_slati_OBJ, UDP_slati);
 static uint32_t 인터넷주소읽기(mp_obj_t VALUE) {
-    size_t 길이; const char *Tekst=mp_obj_str_get_data(VALUE,&길이);
+    size_t duljina; const char *Tekst=mp_obj_str_get_data(VALUE,&duljina);
     unsigned redovno_položaj=0; uint32_t adresa=0;
     for(unsigned 부분=0;부분<4;부분++) {
         unsigned VALUE=0,znamenka_COUNT=0;
-        while(redovno_položaj<길이&&Tekst[redovno_položaj]>='0'&&Tekst[redovno_položaj]<='9') {
+        while(redovno_položaj<duljina&&Tekst[redovno_položaj]>='0'&&Tekst[redovno_položaj]<='9') {
             VALUE=VALUE*10+Tekst[redovno_položaj++]-'0'; if(++znamenka_COUNT>3||VALUE>255)mp_raise_OSError(MP_EINVAL);
         }
         if(!znamenka_COUNT)mp_raise_OSError(MP_EINVAL);
         adresa=adresa<<8|VALUE;
-        if(부분<3&&(redovno_položaj>=길이||Tekst[redovno_položaj++]!='.'))mp_raise_OSError(MP_EINVAL);
+        if(부분<3&&(redovno_položaj>=duljina||Tekst[redovno_položaj++]!='.'))mp_raise_OSError(MP_EINVAL);
     }
-    if(redovno_položaj!=길이)mp_raise_OSError(MP_EINVAL);
+    if(redovno_položaj!=duljina)mp_raise_OSError(MP_EINVAL);
     return adresa;
 }
 static mp_obj_t 전문주소전송(size_t unos_COUNT, const mp_obj_t *argument_ARRAY) {
@@ -121,9 +121,9 @@ static mp_obj_t CONNECT_tok(mp_obj_t sudionik,mp_obj_t adresa_SMS,mp_obj_t INDEX
 }
 static MP_DEFINE_CONST_FUN_OBJ_3(tok_Poveznik_objekt,CONNECT_tok);
 static mp_obj_t 흐름읽기(mp_obj_t sudionik,mp_obj_t 한도) {
-    int 길이=mp_obj_get_int(한도); if(길이<1||길이>512)mp_raise_OSError(MP_EINVAL);
+    int duljina=mp_obj_get_int(한도); if(duljina<1||duljina>512)mp_raise_OSError(MP_EINVAL);
     unsigned char podaci[512];
-    intptr_t artikl_COUNT=결과검사(사용자호출(2,mp_obj_get_int(sudionik),(uintptr_t)podaci,길이,0,0,0));
+    intptr_t artikl_COUNT=결과검사(사용자호출(2,mp_obj_get_int(sudionik),(uintptr_t)podaci,duljina,0,0,0));
     return mp_obj_new_bytes(podaci,artikl_COUNT);
 }
 static MP_DEFINE_CONST_FUN_OBJ_2(tok_Čitač_objekt,흐름읽기);

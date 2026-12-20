@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tényleges_adat RFB 클라이언트로 QEMU 창의 한글/Kulcs_ÉRTÉK/클립보드/마우스와 화면 전송을 검사한다."""
+"""tényleges_adat RFB 클라이언트로 QEMU 창의 한글/Kulcs_ÉRTÉK/클립보드/마우스와 képernyő 전송을 검사한다."""
 import hashlib
 import json
 import re

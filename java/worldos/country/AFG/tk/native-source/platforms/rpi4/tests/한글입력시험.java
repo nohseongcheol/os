@@ -19,11 +19,11 @@ public class 한글입력시험 {
             README_eb81d7d9.setFont(şrift_baha.deriveFont(16f)); 입력.setFont(şrift_baha);
             입력.enableInputMethods(true);
             입력.addActionListener(waka -> {
-                String 결과 = 입력.getText().trim();
+                String netije = 입력.getText().trim();
                 try {
-                    Files.writeString(Path.of(System.getProperty("user.home"), "한글입력검증.txt"), 결과, StandardCharsets.UTF_8);
+                    Files.writeString(Path.of(System.getProperty("user.home"), "한글입력검증.txt"), netije, StandardCharsets.UTF_8);
                 } catch (Exception Hata) { throw new RuntimeException(Hata); }
-                System.out.println("JKOROS_HANGUL_RESULT " + Base64.getEncoder().encodeToString(결과.getBytes(StandardCharsets.UTF_8)));
+                System.out.println("JKOROS_HANGUL_RESULT " + Base64.getEncoder().encodeToString(netije.getBytes(StandardCharsets.UTF_8)));
             });
             wersiýa_baha.add(README_eb81d7d9, BorderLayout.NORTH); wersiýa_baha.add(입력, BorderLayout.CENTER);
             penjire.add(wersiýa_baha); penjire.setSize(850, 230); penjire.setLocation(100, 100);

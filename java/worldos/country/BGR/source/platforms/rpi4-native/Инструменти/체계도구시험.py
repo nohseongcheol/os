@@ -54,8 +54,8 @@ def Стартиране():
         with мост_Тип(номер_на_порт,заснемам=True,гост_адрес=ipTestText('10.0.2.20'),хост_адрес='127.0.0.2') as мост_стойност:
             Процес_стойност=subprocess.Popen(Команда()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(контрол_път)]+мост_стойност.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             избирам_артикул=selectors.DefaultSelector();избирам_артикул.register(Процес_стойност.stdout,selectors.EVENT_READ)
-            def получавам(показвам_стойност,Стартиране=0,제한=45):
-                끝=time.monotonic()+제한
+            def получавам(показвам_стойност,Стартиране=0,Ограничение=45):
+                끝=time.monotonic()+Ограничение
                 while показвам_стойност not in регистрирам_запис[Стартиране:]:
                     if time.monotonic()>끝 or Процес_стойност.poll() is not None:raise AssertionError('Missing '+repr(показвам_стойност)+'\n'+регистрирам_запис[Стартиране:].decode('utf-8','replace'))
                     for Ключ_стойност,_ in избирам_артикул.select(.1):

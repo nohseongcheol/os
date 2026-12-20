@@ -38,5 +38,153 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Liké_siésiélè_moun",
+      "오류": "Sa_to_fouanlè",
+      "이름": "Douman",
+      "크기": "Sounzoulè",
+      "파일": "Floua",
+      "도구": "Liké_moun",
+      "취소": "Nan_yé_i_koun",
+      "파일명": "Floua_douman",
+      "값": "I_noun_ndè",
+      "설명": "Klé_kè_ôti",
+      "암호": "Mot_de_passi",
+      "오른쪽": "famà",
+      "왼쪽": "bɛ̂",
+      "넷째": "nnan_su",
+      "다섯째": "nnun_su",
+      "둘": "nnyɔn",
+      "둘째": "nnyɔn_su",
+      "셋째": "nsan_su",
+      "첫째": "kun_su_ou_klikli",
+      "자바": "Java",
+      "파이썬": "Python",
+      "계속": "Yo_lele",
+      "성공": "Like_i_yolɛ_ye_kpa"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "I noun ndè",
+      "mw/redirect-value"
+    ],
+    "계속": [
+      "Yo lele",
+      "commonvoice/bci/pages/contribute/common.ftl#continue"
+    ],
+    "넷째": [
+      "nnan su",
+      "number-tables/baoule.htm"
+    ],
+    "다섯째": [
+      "nnun su",
+      "number-tables/baoule.htm"
+    ],
+    "도구": [
+      "Liké moun",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "nnyɔn",
+      "number-tables/baoule.htm"
+    ],
+    "둘째": [
+      "nnyɔn su",
+      "number-tables/baoule.htm"
+    ],
+    "설명": [
+      "Klé kè ôti",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "Like i yolɛ ye kpa",
+      "commonvoice/bci/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "nsan su",
+      "number-tables/baoule.htm"
+    ],
+    "암호": [
+      "Mot de passi",
+      "mw/userlogin-yourpassword"
+    ],
+    "오른쪽": [
+      "famà",
+      "panlex/207/bci-000/199"
+    ],
+    "왼쪽": [
+      "bɛ̂",
+      "panlex/207/bci-000/200"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "kun su ou klikli",
+      "number-tables/baoule.htm"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/bci/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/bci/pages/contribute/common.ftl"
+    },
+    "number-tables/baoule.htm": {
+      "language": "Baoulé",
+      "sha256": "83e6bbc3c782fe040392c01e77090c0dd4a6faff9dc01087fa12ea09725bed60",
+      "url": "https://www.omniglot.com/language/numbers/baoule.htm"
+    },
+    "commonvoice/bci/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/bci/pages/contribute/common.ftl"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
   }
 }

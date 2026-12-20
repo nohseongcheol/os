@@ -50,15 +50,15 @@ def Жүргүзүү():
     if 인수.tinycc:
         if not 인수.sdk:
             해석기.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = 인수.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        өнүгүү = 인수.sdk.resolve()
+        산술 = sorted((өнүгүү / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (өнүгүү / 'usr/include/stdio.h').is_file():
             해석기.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [белгилөө_маани for белгилөө_маани in Орнотуулар if белгилөө_маани != '-mgeneral-regs-only']
         көздөө_жайы_маани = 새묶음 / '번역기.o'
         аткаруу_буйрук([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', 기준 / '시언어번역기', '-I', 기준 / 'vendor/tinycc', '-I', 기준 / 'колдонуучу',
-             '-I', курам_тутум / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', 기준 / '시언어번역기/번역기.c', '-o', көздөө_жайы_маани])
+             '-I', курам_тутум / 'ccompiler', '-isystem', өнүгүү / 'usr/include', '-c', 기준 / '시언어번역기/번역기.c', '-o', көздөө_жайы_маани])
         аткаруу_буйрук([туташтыргыч, '--gc-sections', '-T', 기준 / 'колдонуучу/Шилтеме_түзүлүш.ld', '-z', 'max-page-size=4096',
              '-o', курам_тутум / 'user/cc.elf', курам_тутум / 'user/start.o', курам_тутум / 'user/runtime.o', көздөө_жайы_маани] +
              [курам_тутум / 'ccompiler' / (Аты + '.o') for Аты in ('кадимки_тилдин_аткаруу_убагы_Колдоо', 'Жүргүзүү', '미리번역', '되돌림')] +

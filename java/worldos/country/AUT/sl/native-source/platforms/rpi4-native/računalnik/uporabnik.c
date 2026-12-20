@@ -36,7 +36,7 @@ extern int uporabnik_vnesti(uintptr_t vnos_p, uintptr_t Sklad_Senzor_prostora, u
 extern void uporabnik_vrni(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t koren_naslov[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t sredina[4][512] __attribute__((aligned(4096)));
 static uint64_t stran_Seznam[uporabnik_stran_COUNT] __attribute__((aligned(4096)));
 static uint8_t Dovoljenja_Seznam[uporabnik_stran_COUNT];
 static int Dejaven, Datoteka_Seznam[16], 리눅스규약;
@@ -101,22 +101,22 @@ static void Stop_TIMEOUT(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void Start_TIMEOUT(void) {
-    uint64_t 간격 = FREQUENCY * 2, vklopiti = 1;
-    rok_čas = Ura_VALUE() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(vklopiti) : "memory");
+    uint64_t Razmik = FREQUENCY * 2, vklopiti = 1;
+    rok_čas = Ura_VALUE() + Razmik;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(Razmik), "r"(vklopiti) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned blok_podatkov = 0; blok_podatkov < 4; blok_podatkov++) {
-        koren_naslov[blok_podatkov] = (uintptr_t)가운데[blok_podatkov] | 3;
+        koren_naslov[blok_podatkov] = (uintptr_t)sredina[blok_podatkov] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t naslov = ((uintptr_t)blok_podatkov << 30) | ((uintptr_t)순번 << 21);
-            가운데[blok_podatkov][순번] = naslov | 1 | dostop_oznaka | uporabnik_ne_Izvedi;
-            if (naslov >= 0xfc000000ul) 가운데[blok_podatkov][순번] |= ne_Izvedi_dovoljenje; // Device-nGnRnE
-            else 가운데[blok_podatkov][순번] |= 보통기억; // Normal, non-cacheable
+            sredina[blok_podatkov][순번] = naslov | 1 | dostop_oznaka | uporabnik_ne_Izvedi;
+            if (naslov >= 0xfc000000ul) sredina[blok_podatkov][순번] |= ne_Izvedi_dovoljenje; // Device-nGnRnE
+            else sredina[blok_podatkov][순번] |= 보통기억; // Normal, non-cacheable
         }
     }
     for (unsigned SECOND_VALUE = 0; SECOND_VALUE < uporabnik_stran_COUNT / 512; SECOND_VALUE++)
-        가운데[0][(uporabnik_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(stran_Seznam + SECOND_VALUE * 512) | 3;
+        sredina[0][(uporabnik_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(stran_Seznam + SECOND_VALUE * 512) | 3;
     for (unsigned 순번 = 0; 순번 < uporabnik_stran_COUNT; 순번++) stran_Seznam[순번] = (uporabnik_BASE + 순번 * velikost_strani) | jedro_stran;
     uint64_t pomnilnik_atribut_register = 0x4400, naslov_Prevod_nadzor = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -235,9 +235,9 @@ static int kopirati_pot(uintptr_t naslov, char *POT) {
 static intptr_t jedro_KR(intptr_t REZULTAT) { return REZULTAT < 0 ? -številka_napake : REZULTAT; }
 static int 대응파일기술자(uint64_t Datoteka_ročica) { return Datoteka_ročica >= 3 && Datoteka_ročica < 19 ? Datoteka_Seznam[Datoteka_ročica - 3] : -1; }
 static int vtičnica_končna_točka_lastnik(uint64_t Datoteka_ročica) { return Datoteka_ročica >= 32 && Datoteka_ročica < 56 && 통신끝점들[Datoteka_ročica - 32]; }
-static int 주소입력(uintptr_t 가리킴값, size_t 길이, struct pk_sockaddr_in *naslov) {
-    if (길이 != sizeof(*naslov)) return -22;
-    if (!uporabnik_obseg(가리킴값, 길이, 0)) return -14;
+static int 주소입력(uintptr_t 가리킴값, size_t dolžina, struct pk_sockaddr_in *naslov) {
+    if (dolžina != sizeof(*naslov)) return -22;
+    if (!uporabnik_obseg(가리킴값, dolžina, 0)) return -14;
     memcpy(naslov, (const void *)가리킴값, sizeof(*naslov));
     return naslov->sin_family == AF_INET ? 0 : -97;
 }
@@ -252,7 +252,7 @@ static void 주소출력(uintptr_t 가리킴값, uintptr_t 길이포인터, pk_s
     struct pk_sockaddr_in VALUE; memset(&VALUE, 0, sizeof(VALUE));
     VALUE.sin_family = AF_INET; VALUE.sin_port = pk_htons(številka_vrat); VALUE.sin_addr.s_addr = pk_htonl(naslov);
     if (medpomnilnik_zmogljivost) memcpy((void *)가리킴값, &VALUE, medpomnilnik_zmogljivost);
-    pk_socklen_t 길이 = sizeof(VALUE); memcpy((void *)길이포인터, &길이, sizeof(길이));
+    pk_socklen_t dolžina = sizeof(VALUE); memcpy((void *)길이포인터, &dolžina, sizeof(dolžina));
 }
 extern uintptr_t Tabla_Kanal(uintptr_t, uintptr_t);
 static intptr_t 자체체계호출(uporabnik_okvir *Datoteka_vnos) {
@@ -348,7 +348,7 @@ static intptr_t 자체체계호출(uporabnik_okvir *Datoteka_vnos) {
         return 0;
     }
     case 14: return (int32_t)보드글자읽기();
-    case 15: // args(-1,0,0)=element_COUNT; args(index,buffer,capacity)=UTF-8 길이
+    case 15: // args(-1,0,0)=element_COUNT; args(index,buffer,capacity)=UTF-8 dolžina
         if (첫째값 == UINTPTR_MAX) return 전달인수개수;
         if (첫째값 >= 전달인수개수) return -22;
         if (koda_znaka <= 전달인수길이[첫째값]) return -36;
@@ -363,7 +363,7 @@ static intptr_t 자체체계호출(uporabnik_okvir *Datoteka_vnos) {
         REZULTAT=(int32_t)보드글자읽기();
         if(REZULTAT==-4096)return REZULTAT;
         Start_TIMEOUT();return REZULTAT<0?-11:REZULTAT;
-    case 17: { // 유한한 협력 počakaj_VALUE: 통신 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
+    case 17: { // 유한한 협력 počakaj_VALUE: Komunikacija 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
         if (첫째값 > 100) return -22;
         uint64_t končati_klic_čas = Ura_VALUE() + FREQUENCY * 첫째값 / 1000;
         do { 통신망살피기(); 파일전송살피기(); __asm__ volatile("yield"); } while (Ura_VALUE() < končati_klic_čas);
@@ -372,9 +372,9 @@ static intptr_t 자체체계호출(uporabnik_okvir *Datoteka_vnos) {
     case 18: { // kind(0), mkdir(1), rmdir(2); VFS가 경로와 nadrejen_VALUE·빈 폴더를 검사한다.
         if (SECOND_VALUE > 2) return -22;
         REZULTAT = kopirati_pot(첫째값, POT); if (REZULTAT) return REZULTAT;
-        unsigned 길이 = 0; while (POT[길이]) 길이++;
-        REZULTAT = 자바경로시작(길이); if (REZULTAT < 0) return REZULTAT;
-        for (unsigned 순번 = 0; 순번 < 길이; 순번++) 자바경로바이트(순번, (unsigned char)POT[순번]);
+        unsigned dolžina = 0; while (POT[dolžina]) dolžina++;
+        REZULTAT = 자바경로시작(dolžina); if (REZULTAT < 0) return REZULTAT;
+        for (unsigned 순번 = 0; 순번 < dolžina; 순번++) 자바경로바이트(순번, (unsigned char)POT[순번]);
         return SECOND_VALUE == 0 ? 자바항목종류() : SECOND_VALUE == 1 ? 자바폴더만들기() : 자바폴더지우기();
     }
     case 20:
@@ -384,7 +384,7 @@ static intptr_t 자체체계호출(uporabnik_okvir *Datoteka_vnos) {
     case 21:
         if(koda_znaka>127)return -22;if(!uporabnik_obseg(SECOND_VALUE,koda_znaka*sizeof(uint32_t),0))return -14;
         return 화면글(lastnik_predmet,첫째값,(const uint32_t *)SECOND_VALUE,koda_znaka);
-    case 22: // 화면 Velikost poizvedba_VALUE: 0=너비, 1=višina_VALUE. 사용자에게 주소를 노출하지 않는다.
+    case 22: // ekran Velikost poizvedba_VALUE: 0=širina, 1=višina_VALUE. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(uporabnik_okvir *Datoteka_vnos) {
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(uporabnik_okvir *Datoteka_vnos) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(Datoteka_vnos) : 자체체계호출(Datoteka_vnos);
 }
 static void vrni_jedro(uporabnik_okvir *Datoteka_vnos, int REZULTAT) {
@@ -581,3 +581,14 @@ uintptr_t Tabla_uporabnik_preveriti_veljavnost(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].podatki, 잘못된실행항목들[순번].Velikost) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(Tabla_uporabnik_Datoteka) board_user_file __attribute__((alias("Tabla_uporabnik_Datoteka")));
+extern __typeof__(Tabla_uporabnik_izvajati) board_user_run __attribute__((alias("Tabla_uporabnik_izvajati")));
+extern __typeof__(Tabla_uporabnik_preveriti_veljavnost) board_user_validate __attribute__((alias("Tabla_uporabnik_preveriti_veljavnost")));
+extern __typeof__(Tabla_uporabniški_kontrolnik) board_user_control __attribute__((alias("Tabla_uporabniški_kontrolnik")));
+extern __typeof__(izjema_uporabniškega_načina) user_exception __attribute__((alias("izjema_uporabniškega_načina")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

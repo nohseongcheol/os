@@ -11,7 +11,7 @@ def 묶기():
     해석.add_argument('files', nargs='+', help='ناو=ELF경로')
     인자 = 해석.parse_args()
     if len(인자.files) > 32:
-        해석.error('بەرنامە_f5044b9b 최대 32개')
+        해석.error('بەرنامە_f5044b9b زۆرترین 32개')
     항목들 = []
     이름들 = set()
     for تێنووسین_نرخ in 인자.files:
@@ -23,13 +23,13 @@ def 묶기():
         if len(دەیتا) > 2 * 1024 * 1024:
             해석.error('جێبەجێکردن_فەرمان 파일이 너무 큼')
         항목들.append((ناو.encode(), دەیتا))
-    결과 = bytearray(8 + 24 * len(항목들))
-    struct.pack_into('<II', 결과, 0, 0x50414b4a, len(항목들))
+    ئەنجام = bytearray(8 + 24 * len(항목들))
+    struct.pack_into('<II', ئەنجام, 0, 0x50414b4a, len(항목들))
     for پێرست, (ناو, دەیتا) in enumerate(항목들):
-        결과.extend(bytes((-len(결과)) % 16))
-        struct.pack_into('<16sII', 결과, 8 + پێرست * 24, ناو, len(결과), len(دەیتا))
-        결과.extend(دەیتا)
-    Path(인자.o).write_bytes(결과)
+        ئەنجام.extend(bytes((-len(ئەنجام)) % 16))
+        struct.pack_into('<16sII', ئەنجام, 8 + پێرست * 24, ناو, len(ئەنجام), len(دەیتا))
+        ئەنجام.extend(دەیتا)
+    Path(인자.o).write_bytes(ئەنجام)
 
 if __name__ == '__main__':
     묶기()

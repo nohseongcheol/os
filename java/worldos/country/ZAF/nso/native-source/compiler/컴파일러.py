@@ -18,13 +18,13 @@ class 컴파일오류(Exception):
 class 자료읽기:
     def __init__(자신, data):
         자신.data = data
-        자신.위치 = 0
+        자신.Boemo = 0
 
     def Bala(자신, botelele_boleng):
-        if botelele_boleng < 0 or 자신.위치 + botelele_boleng > len(자신.data):
+        if botelele_boleng < 0 or 자신.Boemo + botelele_boleng > len(자신.data):
             raise 컴파일오류('잘린 legoro_boleng_55654bf1 또는 Taelo data')
-        결과 = 자신.data[자신.위치:자신.위치 + botelele_boleng]
-        자신.위치 += botelele_boleng
+        결과 = 자신.data[자신.Boemo:자신.Boemo + botelele_boleng]
+        자신.Boemo += botelele_boleng
         return 결과
 
     def 수(자신, fomete_boleng):
@@ -108,12 +108,12 @@ class legoro_boleng_55654bf1:
 
 def 형식읽기(molokoloko_boleng):
     결과 = []
-    위치 = 0
-    while 위치 < len(molokoloko_boleng):
+    Boemo = 0
+    while Boemo < len(molokoloko_boleng):
         for fomete_boleng in ('Ljava/lang/String;', '[I', 'I', 'Z', 'B', 'C', 'S', 'V'):
-            if molokoloko_boleng.startswith(fomete_boleng, 위치):
+            if molokoloko_boleng.startswith(fomete_boleng, Boemo):
                 결과.append(fomete_boleng)
-                위치 += len(fomete_boleng)
+                Boemo += len(fomete_boleng)
                 break
         else:
             raise 컴파일오류('지원하지 않는 mohuta_wa_data: ' + molokoloko_boleng)

@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_kəlmə	functional-proposal
+test_언어	test_Dil	functional-proposal
 가닥	axın_VALUE_5b72a632	functional-proposal
 가닥객체	axın_obyekt	functional-proposal
 가닥대상	axın_hədəf	functional-proposal
@@ -20,13 +22,16 @@ original	localized	status
 가상주소	virtual_ünvan	functional-proposal
 가상표시장치	virtual_displey	functional-proposal
 가상호출	virtual_CALL	functional-proposal
+가운데	orta	functional-proposal
 가져오기	TAKE_VALUE	functional-proposal
 가지	qol_VALUE	functional-proposal
+간격	Boşluq	functional-proposal
 감시	monitor_VALUE	functional-proposal
 감시경로	monitor_yol	functional-proposal
 값	VALUE	functional-proposal
 값269	VALUE_269	functional-proposal
 값길이	VALUE_uzunluq	functional-proposal
+개발	inkişaf	functional-proposal
 개발꾸러미내보내기	ixrac_etmək_SDK	functional-proposal
 개발꾸러미번역	SDK_qurmaq	functional-proposal
 개수	element_COUNT	functional-proposal
@@ -38,6 +43,7 @@ original	localized	status
 객체	obyekt_VALUE	functional-proposal
 객체참조	obyekt_İstinad	functional-proposal
 갱신	təzələmək	functional-proposal
+거리	ara	functional-proposal
 거짓	FALSE_VALUE	functional-proposal
 검사수	çek_COUNT	functional-proposal
 검사식	çek_ifadə	functional-proposal
@@ -67,6 +73,7 @@ original	localized	status
 경로이름	yol_ad	functional-proposal
 경로인수	yol_arqument	functional-proposal
 경로확인	təsdiqlə_yol	functional-proposal
+계산	haqq_hesab	functional-proposal
 계승	faktorial	functional-proposal
 계층	lay_VALUE	functional-proposal
 고객	müştəri_VALUE	functional-proposal
@@ -192,6 +199,7 @@ original	localized	status
 길이주소	uzunluq_ünvan	functional-proposal
 길이포인터	uzunluq_göstərici	functional-proposal
 깃발	bayraq_VALUE	functional-proposal
+까닭	səbəb	functional-proposal
 꺼내기	POP_VALUE	functional-proposal
 꼬리	quyruq_VALUE	functional-proposal
 꼬리표들	Teqlər_Siyahı	functional-proposal
@@ -213,7 +221,10 @@ original	localized	status
 끝점	bitirmək_p	functional-proposal
 끝주소	bitirmək_ünvan	functional-proposal
 끼워넣기	əlavə_etmək	functional-proposal
+나누기	qalın_bölmə_işarəsi	functional-proposal
 나눔	bölmə_ölçü	functional-proposal
+나눗셈	bölmə	functional-proposal
+나라	ölkə	functional-proposal
 내려받기	yüklə	functional-proposal
 내보낼함수	ixrac_etmək_metod	functional-proposal
 내부값	lokal	functional-proposal
@@ -221,12 +232,16 @@ original	localized	status
 내용길이	Məzmun_uzunluq	functional-proposal
 내용시작	Məzmun_Başla	functional-proposal
 내용자료	faydalı_yük_verilənlər	functional-proposal
+너비	eni	functional-proposal
 넘침	dolub_daşma_VALUE	functional-proposal
 넘침여부	dolub_daşma	functional-proposal
+넷째	dördüncü	functional-proposal
+높이	ucalıq	functional-proposal
 누르기	klikləmə_düymə	functional-proposal
 누름	bas_VALUE	functional-proposal
 다리	körpü_VALUE	functional-proposal
 다리형	körpü_TYPE	functional-proposal
+다섯째	beşinci	functional-proposal
 다음	Sonrakı_element	functional-proposal
 다음가닥	Sonrakı_axın	functional-proposal
 다음과정	Sonrakı_Proses	functional-proposal
@@ -257,6 +272,7 @@ original	localized	status
 대화	interaktiv_seans	functional-proposal
 대화허용	İcazə_ver_interaktiv	functional-proposal
 대화형	interaktiv	functional-proposal
+더하기	qalın_üstəgəl_işarəsi	functional-proposal
 도구	Alətlər	functional-proposal
 도구글자	alət_simvol	functional-proposal
 도구닫기	alət_bağlamaq	functional-proposal
@@ -287,6 +303,8 @@ original	localized	status
 되돌림자료	qaytarmaq_verilənlər	functional-proposal
 되돌림저장	nəzarət_nöqtəsi	functional-proposal
 되돌림주소	qapalı_ünvan	functional-proposal
+둘	iki	functional-proposal
+둘째	ikinci	functional-proposal
 둘째값	SECOND_VALUE	functional-proposal
 둘째글자	SECOND_simvol	functional-proposal
 둘째사건	SECOND_hadisə	functional-proposal
@@ -301,6 +319,7 @@ original	localized	status
 들어온연결	Daxil_olan_qoşulma	functional-proposal
 등록	qeydiyyatdan_keçmək_daxiletmə	functional-proposal
 따옴표	Dırnaqarası	functional-proposal
+뜻	anlam	functional-proposal
 라이브러리	kitabxana	functional-proposal
 라이선스검토	lisenziya_rəy	functional-proposal
 로그	LOG_VALUE	functional-proposal
@@ -404,6 +423,7 @@ original	localized	status
 문자자료	simvol_bufer	functional-proposal
 문자화면	simvol_displey	functional-proposal
 문장	bəyanat_VALUE	functional-proposal
+밀리초	millisaniyə	functional-proposal
 밀어올리기	sürüşdürmək	functional-proposal
 밑	BASE_VALUE	functional-proposal
 바꾸기	REPLACE_VALUE	functional-proposal
@@ -439,6 +459,7 @@ original	localized	status
 받음	qəbul_et_qoşulma	functional-proposal
 방송	yayım_VALUE	functional-proposal
 방식	metod_MODE	functional-proposal
+방향	istiqamət	functional-proposal
 배열	ARRAY_VALUE	functional-proposal
 배열길이	ARRAY_uzunluq	functional-proposal
 배열돌려주기	geri_qaytarmaq_ARRAY	functional-proposal
@@ -549,8 +570,10 @@ original	localized	status
 빌드	qurmaq_sistem	functional-proposal
 빌드경로	qurmaq_yol	functional-proposal
 빌드하기	qurmaq	functional-proposal
+빼기	qalın_çıxma_işarəsi	functional-proposal
 뿌리	kök_VALUE	functional-proposal
 뿌리주소	kök_ünvan	functional-proposal
+사각형	düzbucaq	functional-proposal
 사건	hadisə	functional-proposal
 사건들	Hadisələr_Siyahı	functional-proposal
 사건목록	hadisə_Siyahı	functional-proposal
@@ -623,6 +646,8 @@ original	localized	status
 상태예외	vəziyyət_istisna	functional-proposal
 상태포트	vəziyyət_port	functional-proposal
 상호통신망등록	qeydiyyatdan_keçmək_IP	functional-proposal
+새라이브러리	Yeni_Kitabxana	functional-proposal
+색	rəng	functional-proposal
 색인	LOOKUP_INDEX	functional-proposal
 생성	yarat	functional-proposal
 서버	server_VALUE	functional-proposal
@@ -635,6 +660,7 @@ original	localized	status
 선택	seçilmiş_sahə_VALUE	functional-proposal
 선택기	seçici_a916db4e	functional-proposal
 선택사항	Seçimlər	functional-proposal
+설명	İzah	functional-proposal
 설정	Sazlama	functional-proposal
 설정값	Parametrlər_VALUE	functional-proposal
 설정경로	Parametrlər_yol	functional-proposal
@@ -646,10 +672,12 @@ original	localized	status
 설정확인	yoxlamaq_Parametrlər	functional-proposal
 설치	quraşdır_VALUE	functional-proposal
 설치경로	quraşdırma_yol	functional-proposal
+성공	uğur	functional-proposal
 세로	Şaquli_yerinə_qoymaq	functional-proposal
 세로이동	Şaquli	functional-proposal
 세로좌표	Y_koordinat	functional-proposal
 셈통	sayğac_VALUE	functional-proposal
+셋째	üçüncü	functional-proposal
 셸	örtük	functional-proposal
 셸과터미널	örtük_AND_Terminal	functional-proposal
 셸대기중	örtük_Gözləyir	functional-proposal
@@ -665,6 +693,7 @@ original	localized	status
 소유	sahib_VALUE	functional-proposal
 소유자	sahib_obyekt	functional-proposal
 소유종	sahib	functional-proposal
+속도	sürət	functional-proposal
 속성	atribut_VALUE	functional-proposal
 속성값	atribut_verilənlər	functional-proposal
 속성들	atributlar	functional-proposal
@@ -680,6 +709,7 @@ original	localized	status
 수동연결	əl_ilə_qoşulma	functional-proposal
 수동연결준비	Hazırla_əl_ilə_qoşulma	functional-proposal
 수들	COUNT_Siyahı	functional-proposal
+수량	kəmiyyət	functional-proposal
 수문자	rəqəm_simvol	functional-proposal
 순서	ardıcıllıq_VALUE	functional-proposal
 순서들	ardıcıllıq_Siyahı	functional-proposal
@@ -813,6 +843,7 @@ original	localized	status
 예외종	istisna_Sinif	functional-proposal
 예외참조	istisna_İstinad	functional-proposal
 예외처리	tutacaq_istisna	functional-proposal
+예제	illüstrasiya	functional-proposal
 오류	XƏTA	functional-proposal
 오류값	səhvin_kodu	functional-proposal
 오류수	səhv_COUNT	functional-proposal
@@ -828,6 +859,7 @@ original	localized	status
 외부원문	mənbə_istiqaməti	functional-proposal
 외부참조	xarici_istinad	functional-proposal
 왼	LEFT_VALUE	functional-proposal
+왼쪽	sol	functional-proposal
 요소	element_VALUE	functional-proposal
 요약	xülasə_VALUE	functional-proposal
 요청	HTTP_sorğusu	functional-proposal
@@ -939,6 +971,7 @@ original	localized	status
 읽기작업	oxucu	functional-proposal
 읽기전용	yalnız_oxunan_VALUE	functional-proposal
 읽기전용값	yalnız_oxunan_kod	functional-proposal
+입력	giriş	functional-proposal
 입력칸	SMS_sahə	functional-proposal
 입출력	giriş_çıxış	functional-proposal
 입출력예외	giriş_çıxış_istisna	functional-proposal
@@ -966,6 +999,7 @@ original	localized	status
 자리	yerinə_qoymaq_INDEX	functional-proposal
 자리값	INDEX_VALUE	functional-proposal
 자릿값	rəqəm	functional-proposal
+자바	Java	functional-proposal
 자식	uşaq_VALUE	functional-proposal
 자식공간	uşaq_məkan	functional-proposal
 자식식별자	uşaq_identifikator	functional-proposal
@@ -1038,6 +1072,7 @@ original	localized	status
 접근	müraciət_daxiletmə	functional-proposal
 접근값	müraciət_VALUE	functional-proposal
 접근권한	icazələr	functional-proposal
+접두	Prefiks	functional-proposal
 접면수	interfeys_COUNT	functional-proposal
 접속	qoşulma_e05f319b	functional-proposal
 접속설정	Profil	functional-proposal
@@ -1077,6 +1112,7 @@ original	localized	status
 종료	Çıxış_proqram	functional-proposal
 종료값	Çıxış_kod	functional-proposal
 종료정책	siyasət	functional-proposal
+종류	tip	functional-proposal
 종상태	Sinif_Tərif_vəziyyət	functional-proposal
 종수	Sinif_Tərif_COUNT	functional-proposal
 종이름	Sinif_Tərif_ad	functional-proposal
@@ -1162,6 +1198,7 @@ original	localized	status
 쪽크기	səhifənin_ölçüsü	functional-proposal
 쪽표	səhifə_cədvəl	functional-proposal
 차례	SEQUENCE_VALUE	functional-proposal
+차이	fərq	functional-proposal
 참	TRUE_VALUE	functional-proposal
 참조	İstinad	functional-proposal
 참조수	İstinad_COUNT	functional-proposal
@@ -1189,15 +1226,18 @@ original	localized	status
 처리	Proses_VALUE_daxiletmə	functional-proposal
 처리방식	Proses_MODE	functional-proposal
 첨자	aşağı_indeks_VALUE	functional-proposal
+첫째	birinci	functional-proposal
 체계	əməliyyat_sistemi_VALUE	functional-proposal
 체계도구	sistem_alət	functional-proposal
 체계이름	sistem_ad	functional-proposal
 체계조회	sorğu_sistem	functional-proposal
+초	saniyə	functional-proposal
 초기화	ilkin_qiymət_vermək	functional-proposal
 초점	Fokus	functional-proposal
 초점요소	Fokuslanmış	functional-proposal
 최근	son_VALUE	functional-proposal
 추적기록	iz_LOG	functional-proposal
+출력	çıxış	functional-proposal
 출력파일	Çıxan_fayl	functional-proposal
 취소	imtina_etmək_əməliyyat	functional-proposal
 층	lay_INDEX	functional-proposal
@@ -1408,7 +1448,10 @@ original	localized	status
 필드상수	sahə_sabit	functional-proposal
 필드수	sahə_COUNT	functional-proposal
 필드이름	sahənin_adı	functional-proposal
+하나	bir	functional-proposal
+하드웨어	aparat_təminatı	functional-proposal
 한국	Ermənistan	functional-proposal
+한쌍	cüt	functional-proposal
 할당	ayırmaq_Yaddaş	functional-proposal
 할당마당	ayırma_Arena	functional-proposal
 할일	tapşırıq_aktiv	functional-proposal
@@ -1468,6 +1511,7 @@ original	localized	status
 호스트시작	host_yükləmə	functional-proposal
 호스트주소	host_ünvan	functional-proposal
 호출틀	kadr	functional-proposal
+화면	ekran	functional-proposal
 화면갈무리	ekran_şəkli	functional-proposal
 화면마당	iş_masası	functional-proposal
 화면요소	vidget	functional-proposal
@@ -1482,10 +1526,12 @@ original	localized	status
 확인	yoxlamaq	functional-proposal
 확장	genişlənmə_VALUE	functional-proposal
 확장오류	genişlənmə_səhv	functional-proposal
+환경	mühit	functional-proposal
 활동시각	Fəaliyyət	functional-proposal
 활성	Aktiv	functional-proposal
 활성화	aktivləşdirmək	functional-proposal
 회전	fırlatma_COUNT	functional-proposal
+후보	namizəd	functional-proposal
 흐름	axın_VALUE	functional-proposal
 흐름쓰기	yazmaq_axın	functional-proposal
 흐름쓰기객체	axın_Yazıçı_obyekt	functional-proposal

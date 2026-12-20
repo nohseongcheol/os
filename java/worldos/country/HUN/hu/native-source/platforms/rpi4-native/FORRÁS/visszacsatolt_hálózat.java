@@ -22,9 +22,9 @@ public final class visszacsatolt_hálózat {
     }
     static int 임시창구() {
         for (int 시도 = 0; 시도 < 16; 시도++) {
-            int 후보 = Tovább_végpont++;
+            int jelölt = Tovább_végpont++;
             if (Tovább_végpont > 65535) Tovább_végpont = 49152;
-            if (!겹침(후보)) return 후보;
+            if (!겹침(jelölt)) return jelölt;
         }
         return -98;
     }
@@ -63,7 +63,7 @@ public final class visszacsatolt_hálózat {
             if (KR < 0) return KR;
         }
         int cél_ÉRTÉK = -1;
-        for (int 후보 = 0; 후보 < 8; 후보++) if (használ_ÉRTÉK[후보] != 0 && port_ÉRTÉK[후보] == végpont_portszám) cél_ÉRTÉK = 후보;
+        for (int jelölt = 0; jelölt < 8; jelölt++) if (használ_ÉRTÉK[jelölt] != 0 && port_ÉRTÉK[jelölt] == végpont_portszám) cél_ÉRTÉK = jelölt;
         if (cél_ÉRTÉK < 0) return -111;
         if (cikk_DARAB[cél_ÉRTÉK] == 4) return -11;
         int helyzetindex = cél_ÉRTÉK * 4 + (elülső_kamera_ÉRTÉK[cél_ÉRTÉK] + cikk_DARAB[cél_ÉRTÉK]) % 4;

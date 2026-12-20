@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java clas_VALUE 파일에서 독립 ARM64 커널용 C 원문을 만든다. òstair JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class eadar_theangachadh_mearachd extends RuntimeException {
-        eadar_theangachadh_mearachd(String 설명) { super(설명); }
+        eadar_theangachadh_mearachd(String Tuairisgeul) { super(Tuairisgeul); }
     }
     static final class dàta_Leughadair {
         final byte[] dàta;
@@ -56,8 +56,8 @@ public final class 기계어미리번역 {
             Leughadair_VALUE.읽기(4);
             int nì_COUNT = Leughadair_VALUE.두바이트(); 상수종류 = new int[nì_COUNT]; cunbhalachan_dàta = new Object[nì_COUNT];
             for (int 순번 = 1; 순번 < nì_COUNT; 순번++) {
-                int 종류 = Leughadair_VALUE.한바이트(); 상수종류[순번] = 종류;
-                switch (종류) {
+                int clò = Leughadair_VALUE.한바이트(); 상수종류[순번] = clò;
+                switch (clò) {
                     case 1:
                         int faid_VALUE = Leughadair_VALUE.두바이트();
                         byte[] caractar_bufair = Leughadair_VALUE.읽기(faid_VALUE), 길이붙인자료 = new byte[faid_VALUE + 2];
@@ -71,7 +71,7 @@ public final class 기계어미리번역 {
                     case 9: case 10: case 11: case 12: case 18:
                         cunbhalachan_dàta[순번] = new int[]{Leughadair_VALUE.두바이트(), Leughadair_VALUE.두바이트()}; break;
                     case 15: cunbhalachan_dàta[순번] = new int[]{Leughadair_VALUE.한바이트(), Leughadair_VALUE.두바이트()}; break;
-                    default: throw new eadar_theangachadh_mearachd("지원하지 않는 cunbhalachan_VALUE 종류: " + 종류);
+                    default: throw new eadar_theangachadh_mearachd("지원하지 않는 cunbhalachan_VALUE clò: " + clò);
                 }
             }
             Leughadair_VALUE.두바이트(); Ainm = clas_ainm(Leughadair_VALUE.두바이트());
@@ -112,14 +112,14 @@ public final class 기계어미리번역 {
         }
     }
     static final class 함수형식 {
-        final List<String> 인수 = new ArrayList<>();
+        final List<String> Argamaidean = new ArrayList<>();
         final String return_tomhas;
         함수형식(String 서술) {
             if (!서술.startsWith("(")) throw new eadar_theangachadh_mearachd("FUNCTION_VALUE 서술 Mearachd: " + 서술);
             int 끝 = 서술.indexOf(')'); if (끝 < 0) throw new eadar_theangachadh_mearachd("FUNCTION_VALUE 서술 Mearachd: " + 서술);
-            인수.addAll(형식읽기(서술.substring(1, 끝)));
+            Argamaidean.addAll(형식읽기(서술.substring(1, 끝)));
             List<String> 반환들 = 형식읽기(서술.substring(끝 + 1));
-            if (인수.contains("V") || 반환들.size() != 1) throw new eadar_theangachadh_mearachd("FUNCTION_VALUE 서술 Mearachd: " + 서술);
+            if (Argamaidean.contains("V") || 반환들.size() != 1) throw new eadar_theangachadh_mearachd("FUNCTION_VALUE 서술 Mearachd: " + 서술);
             return_tomhas = 반환들.get(0);
         }
     }
@@ -134,10 +134,10 @@ public final class 기계어미리번역 {
         }
         return tomhas;
     }
-    static String samhla(String 종류, String... 부분들) {
+    static String samhla(String clò, String... 부분들) {
         try {
             byte[] hais_faidhle = MessageDigest.getInstance("SHA-256").digest(String.join("\0", 부분들).getBytes(StandardCharsets.UTF_8));
-            StringBuilder SMS = new StringBuilder("j_" + 종류 + "_");
+            StringBuilder SMS = new StringBuilder("j_" + clò + "_");
             for (int 순번 = 0; 순번 < 12; 순번++) SMS.append(String.format(Locale.ROOT, "%02x", hais_faidhle[순번] & 255));
             return SMS.toString();
         } catch (Exception Mearachd) { throw new eadar_theangachadh_mearachd(Mearachd.toString()); }
@@ -181,111 +181,111 @@ public final class 기계어미리번역 {
         throw new eadar_theangachadh_mearachd("정수와 sreang_VALUE 상수만 taic_VALUE");
     }
     String 함수원형(dòigh_fiosrachadh fiosrachadh) {
-        List<String> 인수들 = new ArrayList<>(); int nì_COUNT = new 함수형식(fiosrachadh.서술).인수.size();
+        List<String> 인수들 = new ArrayList<>(); int nì_COUNT = new 함수형식(fiosrachadh.서술).Argamaidean.size();
         for (int 순번 = 0; 순번 < nì_COUNT; 순번++) 인수들.add("word a" + 순번);
         return "static word " + samhla("method", fiosrachadh.부분들()) + "(" + (nì_COUNT == 0 ? "void" : String.join(", ", 인수들)) + ")";
     }
-    void seic_ionadail(int INDEX, int 지역변수수) { if (INDEX < 0 || INDEX >= 지역변수수) throw new eadar_theangachadh_mearachd("ionadail_sgòp 변수 INDEX cliop Mearachd"); }
-    void 분기넣기(List<String> 출력, Set<Integer> meur_Liosta, int suidhich, int 이동량, String cumha) {
+    void seic_ionadail(int INDEX, int 지역변수수) { if (INDEX < 0 || INDEX >= 지역변수수) throw new eadar_theangachadh_mearachd("ionadail_sgòp Caochladair INDEX cliop Mearachd"); }
+    void 분기넣기(List<String> às_chur, Set<Integer> meur_Liosta, int suidhich, int 이동량, String cumha) {
         int ceann_uidhe_VALUE = suidhich + 이동량; meur_Liosta.add(ceann_uidhe_VALUE);
-        출력.add((cumha == null ? "" : "if (" + cumha + ") ") + "goto b" + ceann_uidhe_VALUE + ";");
+        às_chur.add((cumha == null ? "" : "if (" + cumha + ") ") + "goto b" + ceann_uidhe_VALUE + ";");
     }
     String 함수본문(dòigh_fiosrachadh FUNCTION_VALUE, ball_dàta dàta) {
         byte[] 본문자료 = dàta.buadh_VALUE.get("Code"); if (본문자료 == null) throw new eadar_theangachadh_mearachd("FUNCTION_VALUE 몸체가 없음: " + FUNCTION_VALUE.Ainm);
         dàta_Leughadair Leughadair_VALUE = new dàta_Leughadair(본문자료); int 쌓임깊이 = Leughadair_VALUE.두바이트(), 지역변수수 = Leughadair_VALUE.두바이트();
         dàta_Leughadair àithne_dàta = new dàta_Leughadair(Leughadair_VALUE.읽기(Leughadair_VALUE.네바이트()));
         if (Leughadair_VALUE.두바이트() != 0) throw new eadar_theangachadh_mearachd("try/catch/finally 미지원");
-        함수형식 fòrmat_VALUE = new 함수형식(FUNCTION_VALUE.서술); if (지역변수수 < fòrmat_VALUE.인수.size()) throw new eadar_theangachadh_mearachd("매개변수보다 적은 ionadail_sgòp 변수");
+        함수형식 fòrmat_VALUE = new 함수형식(FUNCTION_VALUE.서술); if (지역변수수 < fòrmat_VALUE.Argamaidean.size()) throw new eadar_theangachadh_mearachd("매개변수보다 적은 ionadail_sgòp Caochladair");
         clas_dàta clas_VALUE = 클래스들.get(FUNCTION_VALUE.sealbhadair_VALUE);
-        List<String> 출력 = new ArrayList<>(); 출력.add(함수원형(FUNCTION_VALUE) + " {");
-        출력.add("word s[" + Math.max(쌓임깊이, 1) + "], l[" + Math.max(지역변수수, 1) + "] = {0}, a,b,c,d; size_t sp = 0;");
-        for (int 순번 = 0; 순번 < fòrmat_VALUE.인수.size(); 순번++) 출력.add("l[" + 순번 + "] = a" + 순번 + ";");
+        List<String> às_chur = new ArrayList<>(); às_chur.add(함수원형(FUNCTION_VALUE) + " {");
+        às_chur.add("word s[" + Math.max(쌓임깊이, 1) + "], l[" + Math.max(지역변수수, 1) + "] = {0}, a,b,c,d; size_t sp = 0;");
+        for (int 순번 = 0; 순번 < fòrmat_VALUE.Argamaidean.size(); 순번++) às_chur.add("l[" + 순번 + "] = a" + 순번 + ";");
         Set<Integer> 경계들 = new HashSet<>(), meur_Liosta = new HashSet<>();
         String[] 비교들 = {"==", "!=", "<", ">=", ">", "<=", "==", "!="};
         while (àithne_dàta.suidhich < àithne_dàta.dàta.length) {
-            int suidhich = àithne_dàta.suidhich, àithne = àithne_dàta.한바이트(); 경계들.add(suidhich); 출력.add("b" + suidhich + ":;");
+            int suidhich = àithne_dàta.suidhich, àithne = àithne_dàta.한바이트(); 경계들.add(suidhich); às_chur.add("b" + suidhich + ":;");
             if (àithne == 0) continue;
-            if (àithne == 1) 출력.add("PUSH(0);");
-            else if (àithne >= 2 && àithne <= 8) 출력.add("PUSH((uint32_t)(" + (àithne - 3) + "));");
-            else if (àithne == 16 || àithne == 17) 출력.add("PUSH((uint32_t)(" + (àithne == 16 ? àithne_dàta.부호한바이트() : àithne_dàta.부호두바이트()) + "));");
-            else if (àithne == 18 || àithne == 19) 출력.add("PUSH(" + cunbhalachan_eas_preisean(clas_VALUE, àithne == 18 ? àithne_dàta.한바이트() : àithne_dàta.두바이트()) + ");");
+            if (àithne == 1) às_chur.add("PUSH(0);");
+            else if (àithne >= 2 && àithne <= 8) às_chur.add("PUSH((uint32_t)(" + (àithne - 3) + "));");
+            else if (àithne == 16 || àithne == 17) às_chur.add("PUSH((uint32_t)(" + (àithne == 16 ? àithne_dàta.부호한바이트() : àithne_dàta.부호두바이트()) + "));");
+            else if (àithne == 18 || àithne == 19) às_chur.add("PUSH(" + cunbhalachan_eas_preisean(clas_VALUE, àithne == 18 ? àithne_dàta.한바이트() : àithne_dàta.두바이트()) + ");");
             else if (àithne == 21 || àithne == 25 || (àithne >= 26 && àithne <= 29) || (àithne >= 42 && àithne <= 45)) {
                 int INDEX = àithne == 21 || àithne == 25 ? àithne_dàta.한바이트() : àithne - (àithne <= 29 ? 26 : 42);
-                seic_ionadail(INDEX, 지역변수수); 출력.add("PUSH(l[" + INDEX + "]);");
+                seic_ionadail(INDEX, 지역변수수); às_chur.add("PUSH(l[" + INDEX + "]);");
             } else if (àithne == 54 || àithne == 58 || (àithne >= 59 && àithne <= 62) || (àithne >= 75 && àithne <= 78)) {
                 int INDEX = àithne == 54 || àithne == 58 ? àithne_dàta.한바이트() : àithne - (àithne <= 62 ? 59 : 75);
-                seic_ionadail(INDEX, 지역변수수); 출력.add("l[" + INDEX + "] = POP();");
-            } else if (àithne == 46) 출력.add("b = POP(); a = POP(); PUSH(*checked(a,(int32_t)b));");
-            else if (àithne == 79) 출력.add("c = POP(); b = POP(); a = POP(); *checked(a,(int32_t)b) = (uint32_t)c;");
-            else if (àithne == 87 || àithne == 88) 출력.add(àithne == 87 ? "(void)POP();" : "(void)POP(); (void)POP();");
+                seic_ionadail(INDEX, 지역변수수); às_chur.add("l[" + INDEX + "] = POP();");
+            } else if (àithne == 46) às_chur.add("b = POP(); a = POP(); PUSH(*checked(a,(int32_t)b));");
+            else if (àithne == 79) às_chur.add("c = POP(); b = POP(); a = POP(); *checked(a,(int32_t)b) = (uint32_t)c;");
+            else if (àithne == 87 || àithne == 88) às_chur.add(àithne == 87 ? "(void)POP();" : "(void)POP(); (void)POP();");
             else if (àithne >= 89 && àithne <= 95) {
                 int[] 개수들 = {1,2,3,2,3,4,2}; String[] òrdugh_Liosta = {"aa","aba","acba","baba","bacba","badcba","ab"};
-                for (int 순번 = 0; 순번 < 개수들[àithne - 89]; 순번++) 출력.add("abcd".charAt(순번) + " = POP();");
-                for (char VALUE : òrdugh_Liosta[àithne - 89].toCharArray()) 출력.add("PUSH(" + VALUE + ");");
+                for (int 순번 = 0; 순번 < 개수들[àithne - 89]; 순번++) às_chur.add("abcd".charAt(순번) + " = POP();");
+                for (char VALUE : òrdugh_Liosta[àithne - 89].toCharArray()) às_chur.add("PUSH(" + VALUE + ");");
             } else if (àithne == 96 || àithne == 100 || àithne == 104 || àithne == 126 || àithne == 128 || àithne == 130) {
                 String obrachadh_VALUE = àithne == 96 ? "+" : àithne == 100 ? "-" : àithne == 104 ? "*" : àithne == 126 ? "&" : àithne == 128 ? "|" : "^";
-                출력.add("b = POP(); a = POP(); PUSH((uint32_t)a " + obrachadh_VALUE + " (uint32_t)b);");
-            } else if (àithne == 108 || àithne == 112) 출력.add("b = POP(); a = POP(); PUSH(divide(a,b," + (àithne == 112 ? 1 : 0) + "));");
-            else if (àithne == 116) 출력.add("a = POP(); PUSH(0u-(uint32_t)a);");
+                às_chur.add("b = POP(); a = POP(); PUSH((uint32_t)a " + obrachadh_VALUE + " (uint32_t)b);");
+            } else if (àithne == 108 || àithne == 112) às_chur.add("b = POP(); a = POP(); PUSH(divide(a,b," + (àithne == 112 ? 1 : 0) + "));");
+            else if (àithne == 116) às_chur.add("a = POP(); PUSH(0u-(uint32_t)a);");
             else if (àithne == 120 || àithne == 122 || àithne == 124) {
-                출력.add("b = POP(); a = POP();"); 출력.add("PUSH(" + (àithne == 122 ? "arithmetic_shift(a,b)" : "(uint32_t)a " + (àithne == 120 ? "<<" : ">>") + " ((uint32_t)b & 31)") + ");");
+                às_chur.add("b = POP(); a = POP();"); às_chur.add("PUSH(" + (àithne == 122 ? "arithmetic_shift(a,b)" : "(uint32_t)a " + (àithne == 120 ? "<<" : ">>") + " ((uint32_t)b & 31)") + ");");
             } else if (àithne == 132) {
                 int INDEX = àithne_dàta.한바이트(), 증가량 = àithne_dàta.부호한바이트(); seic_ionadail(INDEX, 지역변수수);
-                출력.add("l[" + INDEX + "] = (uint32_t)l[" + INDEX + "] + (uint32_t)(" + 증가량 + ");");
-            } else if (àithne >= 145 && àithne <= 147) 출력.add("a = POP(); PUSH((uint32_t)(" + (àithne == 145 ? "int8_t" : àithne == 146 ? "uint16_t" : "int16_t") + ")a);");
+                às_chur.add("l[" + INDEX + "] = (uint32_t)l[" + INDEX + "] + (uint32_t)(" + 증가량 + ");");
+            } else if (àithne >= 145 && àithne <= 147) às_chur.add("a = POP(); PUSH((uint32_t)(" + (àithne == 145 ? "int8_t" : àithne == 146 ? "uint16_t" : "int16_t") + ")a);");
             else if (àithne >= 153 && àithne <= 158) {
-                출력.add("a = POP();"); 분기넣기(출력, meur_Liosta, suidhich, àithne_dàta.부호두바이트(), "(int32_t)a " + 비교들[àithne - 153] + " 0");
+                às_chur.add("a = POP();"); 분기넣기(às_chur, meur_Liosta, suidhich, àithne_dàta.부호두바이트(), "(int32_t)a " + 비교들[àithne - 153] + " 0");
             } else if (àithne >= 159 && àithne <= 166) {
-                출력.add("b = POP(); a = POP();"); 분기넣기(출력, meur_Liosta, suidhich, àithne_dàta.부호두바이트(), àithne >= 165 ? "a " + 비교들[àithne - 159] + " b" : "(int32_t)a " + 비교들[àithne - 159] + " (int32_t)b");
-            } else if (àithne == 167 || àithne == 200) 분기넣기(출력, meur_Liosta, suidhich, àithne == 167 ? àithne_dàta.부호두바이트() : àithne_dàta.네바이트(), null);
+                às_chur.add("b = POP(); a = POP();"); 분기넣기(às_chur, meur_Liosta, suidhich, àithne_dàta.부호두바이트(), àithne >= 165 ? "a " + 비교들[àithne - 159] + " b" : "(int32_t)a " + 비교들[àithne - 159] + " (int32_t)b");
+            } else if (àithne == 167 || àithne == 200) 분기넣기(às_chur, meur_Liosta, suidhich, àithne == 167 ? àithne_dàta.부호두바이트() : àithne_dàta.네바이트(), null);
             else if (àithne == 170 || àithne == 171) {
                 while (àithne_dàta.suidhich % 4 != 0) àithne_dàta.한바이트();
-                int luach_bunaiteach = àithne_dàta.네바이트(); 출력.add("a = POP();");
+                int luach_bunaiteach = àithne_dàta.네바이트(); às_chur.add("a = POP();");
                 if (àithne == 170) {
-                    int 아래 = àithne_dàta.네바이트(), 위 = àithne_dàta.네바이트(); long nì_COUNT = (long)위 - 아래 + 1;
+                    int Bonn = àithne_dàta.네바이트(), Bàrr = àithne_dàta.네바이트(); long nì_COUNT = (long)Bàrr - Bonn + 1;
                     if (nì_COUNT < 1 || nì_COUNT > (àithne_dàta.dàta.length - àithne_dàta.suidhich) / 4) throw new eadar_theangachadh_mearachd("switch cliop Mearachd");
-                    for (long VALUE = 아래; VALUE <= 위; VALUE++) 분기넣기(출력, meur_Liosta, suidhich, àithne_dàta.네바이트(), "(int32_t)a == (" + VALUE + ")");
+                    for (long VALUE = Bonn; VALUE <= Bàrr; VALUE++) 분기넣기(às_chur, meur_Liosta, suidhich, àithne_dàta.네바이트(), "(int32_t)a == (" + VALUE + ")");
                 } else {
                     int nì_COUNT = àithne_dàta.네바이트(), 앞값 = 0;
                     if (nì_COUNT < 0 || nì_COUNT > (àithne_dàta.dàta.length - àithne_dàta.suidhich) / 8) throw new eadar_theangachadh_mearachd("switch atharraich_am_meud Mearachd");
                     for (int 순번 = 0; 순번 < nì_COUNT; 순번++) {
                         int VALUE = àithne_dàta.네바이트(); if (순번 > 0 && VALUE <= 앞값) throw new eadar_theangachadh_mearachd("switch òrdugh_VALUE Mearachd"); 앞값 = VALUE;
-                        분기넣기(출력, meur_Liosta, suidhich, àithne_dàta.네바이트(), "(int32_t)a == (" + VALUE + ")");
+                        분기넣기(às_chur, meur_Liosta, suidhich, àithne_dàta.네바이트(), "(int32_t)a == (" + VALUE + ")");
                     }
                 }
-                분기넣기(출력, meur_Liosta, suidhich, luach_bunaiteach, null);
-            } else if (àithne == 172 || àithne == 176 || àithne == 177) 출력.add("return " + (àithne == 177 ? "0" : "POP()") + ";");
+                분기넣기(às_chur, meur_Liosta, suidhich, luach_bunaiteach, null);
+            } else if (àithne == 172 || àithne == 176 || àithne == 177) às_chur.add("return " + (àithne == 177 ? "0" : "POP()") + ";");
             else if (àithne == 178 || àithne == 179) {
                 dòigh_fiosrachadh fiosrachadh = clas_VALUE.fiosrachadh(àithne_dàta.두바이트()); if (!필드들.containsKey(fiosrachadh)) throw new eadar_theangachadh_mearachd("알 수 없는 raon_VALUE");
-                출력.add(samhla("init", fiosrachadh.sealbhadair_VALUE) + "();"); String raon_VALUE = samhla("field", fiosrachadh.부분들());
-                출력.add(àithne == 178 ? "PUSH(" + raon_VALUE + ");" : raon_VALUE + " = POP();");
+                às_chur.add(samhla("init", fiosrachadh.sealbhadair_VALUE) + "();"); String raon_VALUE = samhla("field", fiosrachadh.부분들());
+                às_chur.add(àithne == 178 ? "PUSH(" + raon_VALUE + ");" : raon_VALUE + " = POP();");
             } else if (àithne == 184) {
                 dòigh_fiosrachadh fiosrachadh = clas_VALUE.fiosrachadh(àithne_dàta.두바이트()); if (!함수들.containsKey(fiosrachadh)) throw new eadar_theangachadh_mearachd("알 수 없는 FUNCTION_VALUE");
-                함수형식 호출형식 = new 함수형식(fiosrachadh.서술); int nì_COUNT = 호출형식.인수.size();
-                출력.add(samhla("init", fiosrachadh.sealbhadair_VALUE) + "();"); 출력.add("if(sp < " + nì_COUNT + ") kernel_panic(\"call stack underflow\"); sp -= " + nì_COUNT + ";");
+                함수형식 호출형식 = new 함수형식(fiosrachadh.서술); int nì_COUNT = 호출형식.Argamaidean.size();
+                às_chur.add(samhla("init", fiosrachadh.sealbhadair_VALUE) + "();"); às_chur.add("if(sp < " + nì_COUNT + ") kernel_panic(\"call stack underflow\"); sp -= " + nì_COUNT + ";");
                 List<String> 호출인수 = new ArrayList<>(); for (int 순번 = 0; 순번 < nì_COUNT; 순번++) 호출인수.add("s[sp + " + 순번 + "]");
-                출력.add("a = " + samhla("method", fiosrachadh.부분들()) + "(" + String.join(",", 호출인수) + ");");
-                if (!호출형식.return_tomhas.equals("V")) 출력.add("PUSH(a);");
+                às_chur.add("a = " + samhla("method", fiosrachadh.부분들()) + "(" + String.join(",", 호출인수) + ");");
+                if (!호출형식.return_tomhas.equals("V")) às_chur.add("PUSH(a);");
             } else if (àithne == 182) {
                 dòigh_fiosrachadh fiosrachadh = clas_VALUE.fiosrachadh(àithne_dàta.두바이트());
-                if (fiosrachadh.equals(new dòigh_fiosrachadh("java/lang/String", "length", "()I"))) 출력.add("a = POP(); PUSH(length(a));");
-                else if (fiosrachadh.equals(new dòigh_fiosrachadh("java/lang/String", "charAt", "(I)C"))) 출력.add("b = POP(); a = POP(); PUSH(*checked(a,(int32_t)b));");
+                if (fiosrachadh.equals(new dòigh_fiosrachadh("java/lang/String", "length", "()I"))) às_chur.add("a = POP(); PUSH(length(a));");
+                else if (fiosrachadh.equals(new dòigh_fiosrachadh("java/lang/String", "charAt", "(I)C"))) às_chur.add("b = POP(); a = POP(); PUSH(*checked(a,(int32_t)b));");
                 else throw new eadar_theangachadh_mearachd("가상 FUNCTION_VALUE 호출 미지원");
             } else if (àithne == 188) {
-                if (àithne_dàta.한바이트() != 10) throw new eadar_theangachadh_mearachd("new int[]만 taic_VALUE"); 출력.add("a = POP(); PUSH(new_array((int32_t)a));");
-            } else if (àithne == 190) 출력.add("a = POP(); PUSH(length(a));");
+                if (àithne_dàta.한바이트() != 10) throw new eadar_theangachadh_mearachd("new int[]만 taic_VALUE"); às_chur.add("a = POP(); PUSH(new_array((int32_t)a));");
+            } else if (àithne == 190) às_chur.add("a = POP(); PUSH(length(a));");
             else if (àithne == 196) {
                 int leudachan_VALUE = àithne_dàta.한바이트(), INDEX = àithne_dàta.두바이트(); seic_ionadail(INDEX, 지역변수수);
-                if (leudachan_VALUE == 21 || leudachan_VALUE == 25) 출력.add("PUSH(l[" + INDEX + "]);");
-                else if (leudachan_VALUE == 54 || leudachan_VALUE == 58) 출력.add("l[" + INDEX + "] = POP();");
-                else if (leudachan_VALUE == 132) 출력.add("l[" + INDEX + "] = (uint32_t)l[" + INDEX + "] + (uint32_t)(" + àithne_dàta.부호두바이트() + ");");
+                if (leudachan_VALUE == 21 || leudachan_VALUE == 25) às_chur.add("PUSH(l[" + INDEX + "]);");
+                else if (leudachan_VALUE == 54 || leudachan_VALUE == 58) às_chur.add("l[" + INDEX + "] = POP();");
+                else if (leudachan_VALUE == 132) às_chur.add("l[" + INDEX + "] = (uint32_t)l[" + INDEX + "] + (uint32_t)(" + àithne_dàta.부호두바이트() + ");");
                 else throw new eadar_theangachadh_mearachd("미지원 wide àithne");
             } else if (àithne == 198 || àithne == 199) {
-                출력.add("a = POP();"); 분기넣기(출력, meur_Liosta, suidhich, àithne_dàta.부호두바이트(), "a " + (àithne == 198 ? "==" : "!=") + " 0");
+                às_chur.add("a = POP();"); 분기넣기(às_chur, meur_Liosta, suidhich, àithne_dàta.부호두바이트(), "a " + (àithne == 198 ? "==" : "!=") + " 0");
             } else throw new eadar_theangachadh_mearachd(FUNCTION_VALUE.sealbhadair_VALUE + "." + FUNCTION_VALUE.Ainm + ", baidht_VALUE " + suidhich + ": 미지원 àithne " + àithne);
         }
         if (!경계들.containsAll(meur_Liosta)) throw new eadar_theangachadh_mearachd("àithne 경계가 아닌 곳으로 meur");
-        출력.add("kernel_panic(\"method fell through\"); }"); return String.join("\n", 출력);
+        às_chur.add("kernel_panic(\"method fell through\"); }"); return String.join("\n", às_chur);
     }
     String às_phortaich_dòigh(String ceangal_samhla, String targaid, boolean 진입점여부) {
         int suidhich_INDEX = targaid.lastIndexOf('.'); if (suidhich_INDEX < 0 || !ceangal_samhla.matches("[A-Za-z_][A-Za-z0-9_]*")) throw new eadar_theangachadh_mearachd("내보내기 지정 Mearachd");
@@ -295,10 +295,10 @@ public final class 기계어미리번역 {
         }
         if (taghadh_VALUE == null || (함수들.get(taghadh_VALUE).inntrigeadh_cur_a_steach & 0x100) != 0) throw new eadar_theangachadh_mearachd("내보낼 함수가 없음 또는 native FUNCTION_VALUE");
         함수형식 fòrmat_VALUE = new 함수형식(taghadh_VALUE.서술);
-        if ((진입점여부 && !fòrmat_VALUE.인수.isEmpty()) || !Arrays.asList("V", "I").contains(fòrmat_VALUE.return_tomhas)) throw new eadar_theangachadh_mearachd("cur_a_steach_puing_VALUE 또는 C 경계 fòrmat_VALUE Mearachd");
+        if ((진입점여부 && !fòrmat_VALUE.Argamaidean.isEmpty()) || !Arrays.asList("V", "I").contains(fòrmat_VALUE.return_tomhas)) throw new eadar_theangachadh_mearachd("cur_a_steach_puing_VALUE 또는 C 경계 fòrmat_VALUE Mearachd");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
-        for (int 순번 = 0; 순번 < fòrmat_VALUE.인수.size(); 순번++) {
-            if (!fòrmat_VALUE.인수.get(순번).equals("I")) throw new eadar_theangachadh_mearachd("C 경계는 int 인수만 taic_VALUE");
+        for (int 순번 = 0; 순번 < fòrmat_VALUE.Argamaidean.size(); 순번++) {
+            if (!fòrmat_VALUE.Argamaidean.get(순번).equals("I")) throw new eadar_theangachadh_mearachd("C 경계는 int 인수만 taic_VALUE");
             인수들.add("int32_t a" + 순번); 호출인수.add("(uint32_t)a" + 순번);
         }
         return (fòrmat_VALUE.return_tomhas.equals("V") ? "void " : "int32_t ") + ceangal_samhla + "(" + (인수들.isEmpty() ? "void" : String.join(",", 인수들)) + ") { " + samhla("init", taghadh_VALUE.sealbhadair_VALUE) + "(); " + (fòrmat_VALUE.return_tomhas.equals("V") ? "" : "return (int32_t)") + samhla("method", taghadh_VALUE.부분들()) + "(" + String.join(",", 호출인수) + "); }";
@@ -310,7 +310,7 @@ public final class 기계어미리번역 {
             if ((dàta.inntrigeadh_cur_a_steach & 0x100) != 0) {
                 String CONNECT = 기계함수들.get(fiosrachadh.Ainm + fiosrachadh.서술);
                 if (!fiosrachadh.sealbhadair_VALUE.equals(inneal_clas) || CONNECT == null) throw new eadar_theangachadh_mearachd("허용되지 않은 native FUNCTION_VALUE: " + fiosrachadh.Ainm);
-                int nì_COUNT = new 함수형식(fiosrachadh.서술).인수.size(); List<String> 인수들 = new ArrayList<>();
+                int nì_COUNT = new 함수형식(fiosrachadh.서술).Argamaidean.size(); List<String> 인수들 = new ArrayList<>();
                 for (int 순번 = 0; 순번 < nì_COUNT; 순번++) 인수들.add("a" + 순번);
                 선언들.add("extern word " + CONNECT + "(" + (nì_COUNT == 0 ? "void" : String.join(",", Collections.nCopies(nì_COUNT, "word"))) + ");");
                 몸체들.add(함수원형(fiosrachadh) + " { return " + CONNECT + "(" + String.join(",", 인수들) + "); }");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = 토막식.matcher(tùs); StringBuffer tomhas = new StringBuffer();
         while (찾개.find()) {
-            String Ainm = 찾개.group(), 새이름 = Ainm;
+            String Ainm = 찾개.group(), Ainm_ùr = Ainm;
             if (!Ainm.startsWith("//") && !Ainm.startsWith("/*") && !Ainm.startsWith("\"") && !Ainm.startsWith("'") && !공개이름.contains(Ainm)) {
-                새이름 = ainm_clàr.getOrDefault(Ainm, Ainm);
-                if (Ainm.matches("a[0-9]+")) 새이름 = "인수" + Ainm.substring(1);
-                if (Ainm.matches("b[0-9]+")) 새이름 = "meur" + Ainm.substring(1);
+                Ainm_ùr = ainm_clàr.getOrDefault(Ainm, Ainm);
+                if (Ainm.matches("a[0-9]+")) Ainm_ùr = "Argamaidean" + Ainm.substring(1);
+                if (Ainm.matches("b[0-9]+")) Ainm_ùr = "meur" + Ainm.substring(1);
                 if (범용표기) {
-                    StringBuilder 표기 = new StringBuilder();
-                    for (char caractar_VALUE : 새이름.toCharArray()) 표기.append(caractar_VALUE < 128 ? Character.toString(caractar_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)caractar_VALUE));
-                    새이름 = 표기.toString();
+                    StringBuilder comharrachadh = new StringBuilder();
+                    for (char caractar_VALUE : Ainm_ùr.toCharArray()) comharrachadh.append(caractar_VALUE < 128 ? Character.toString(caractar_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)caractar_VALUE));
+                    Ainm_ùr = comharrachadh.toString();
                 }
             }
-            찾개.appendReplacement(tomhas, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(tomhas, Matcher.quoteReplacement(Ainm_ùr));
         }
         찾개.appendTail(tomhas); return tomhas.toString();
     }
@@ -376,9 +376,9 @@ public final class 기계어미리번역 {
         dàta_Leughadair Leughadair_VALUE = new dàta_Leughadair(bodhaig_an_teacsa); Leughadair_VALUE.두바이트(); int ionadail_COUNT = Leughadair_VALUE.두바이트();
         dàta_Leughadair àithne_dàta = new dàta_Leughadair(Leughadair_VALUE.읽기(Leughadair_VALUE.네바이트()));
         if (Leughadair_VALUE.두바이트() != 0) throw new eadar_theangachadh_mearachd("try/catch/finally 미지원");
-        함수형식 fòrmat_VALUE = new 함수형식(FUNCTION_VALUE.서술); if (ionadail_COUNT < fòrmat_VALUE.인수.size()) throw new eadar_theangachadh_mearachd("매개변수보다 적은 ionadail_sgòp 변수");
+        함수형식 fòrmat_VALUE = new 함수형식(FUNCTION_VALUE.서술); if (ionadail_COUNT < fòrmat_VALUE.Argamaidean.size()) throw new eadar_theangachadh_mearachd("매개변수보다 적은 ionadail_sgòp Caochladair");
         Collections.addAll(loidhne,".text",".globl " + 표식,".type " + 표식 + ", @function",표식 + ":","pushl %ebp","movl %esp, %ebp","subl $" + ionadail_COUNT * 4 + ", %esp");
-        for (int 순번 = 0; 순번 < fòrmat_VALUE.인수.size(); 순번++) Collections.addAll(loidhne,"movl " + (8 + 4 * (fòrmat_VALUE.인수.size() - 순번 - 1)) + "(%ebp), %eax","movl %eax, -" + (4 * (순번 + 1)) + "(%ebp)");
+        for (int 순번 = 0; 순번 < fòrmat_VALUE.Argamaidean.size(); 순번++) Collections.addAll(loidhne,"movl " + (8 + 4 * (fòrmat_VALUE.Argamaidean.size() - 순번 - 1)) + "(%ebp), %eax","movl %eax, -" + (4 * (순번 + 1)) + "(%ebp)");
         clas_dàta clas_VALUE = 클래스들.get(FUNCTION_VALUE.sealbhadair_VALUE); Set<Integer> 경계들 = new HashSet<>(), meur_Liosta = new HashSet<>();
         String[] 비교들 = {"je","jne","jl","jge","jg","jle","je","jne"};
         while (àithne_dàta.suidhich < àithne_dàta.dàta.length) {
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (àithne == 170 || àithne == 171) {
                 while (àithne_dàta.suidhich % 4 != 0) àithne_dàta.한바이트();
                 int luach_bunaiteach = suidhich + àithne_dàta.네바이트(); meur_Liosta.add(luach_bunaiteach); loidhne.add("popl %eax");
-                int nì_COUNT, 아래 = 0;
-                if (àithne == 170) { 아래 = àithne_dàta.네바이트(); int 위 = àithne_dàta.네바이트(); long faid_VALUE = (long)위 - 아래 + 1; if (faid_VALUE < 1 || faid_VALUE > (àithne_dàta.dàta.length - àithne_dàta.suidhich) / 4) throw new eadar_theangachadh_mearachd("switch cliop Mearachd"); nì_COUNT = (int)faid_VALUE; }
+                int nì_COUNT, Bonn = 0;
+                if (àithne == 170) { Bonn = àithne_dàta.네바이트(); int Bàrr = àithne_dàta.네바이트(); long faid_VALUE = (long)Bàrr - Bonn + 1; if (faid_VALUE < 1 || faid_VALUE > (àithne_dàta.dàta.length - àithne_dàta.suidhich) / 4) throw new eadar_theangachadh_mearachd("switch cliop Mearachd"); nì_COUNT = (int)faid_VALUE; }
                 else { nì_COUNT = àithne_dàta.네바이트(); if (nì_COUNT < 0 || nì_COUNT > (àithne_dàta.dàta.length - àithne_dàta.suidhich) / 8) throw new eadar_theangachadh_mearachd("switch atharraich_am_meud Mearachd"); }
                 for (int 순번 = 0; 순번 < nì_COUNT; 순번++) {
-                    int VALUE = àithne == 170 ? 아래 + 순번 : àithne_dàta.네바이트(), ceann_uidhe_VALUE = suidhich + àithne_dàta.네바이트(); meur_Liosta.add(ceann_uidhe_VALUE);
+                    int VALUE = àithne == 170 ? Bonn + 순번 : àithne_dàta.네바이트(), ceann_uidhe_VALUE = suidhich + àithne_dàta.네바이트(); meur_Liosta.add(ceann_uidhe_VALUE);
                     Collections.addAll(loidhne,"cmpl $" + VALUE + ", %eax","je " + 표식 + "_b" + ceann_uidhe_VALUE);
                 }
                 loidhne.add("jmp " + 표식 + "_b" + luach_bunaiteach);
@@ -435,7 +435,7 @@ public final class 기계어미리번역 {
             } else if (àithne == 184) {
                 dòigh_fiosrachadh fiosrachadh = clas_VALUE.fiosrachadh(àithne_dàta.두바이트()); if (!함수들.containsKey(fiosrachadh)) throw new eadar_theangachadh_mearachd("알 수 없는 FUNCTION_VALUE");
                 함수형식 호출형식 = new 함수형식(fiosrachadh.서술); Collections.addAll(loidhne,"call " + samhla("init",fiosrachadh.sealbhadair_VALUE),"call " + samhla("method",fiosrachadh.부분들()));
-                if (!호출형식.인수.isEmpty()) loidhne.add("addl $" + 호출형식.인수.size() * 4 + ", %esp");
+                if (!호출형식.Argamaidean.isEmpty()) loidhne.add("addl $" + 호출형식.Argamaidean.size() * 4 + ", %esp");
                 if (!호출형식.return_tomhas.equals("V")) loidhne.add("pushl %eax");
             } else if (àithne == 182) {
                 dòigh_fiosrachadh fiosrachadh = clas_VALUE.fiosrachadh(àithne_dàta.두바이트());
@@ -503,15 +503,15 @@ public final class 기계어미리번역 {
         if (new ProcessBuilder(àithne).inheritIO().start().waitFor() != 0) throw new eadar_theangachadh_mearachd("tog_tùs Mearachd: " + àithne.get(0));
     }
     static String dàta_sreang(String SMS) { return "\"" + SMS.replace("\\","\\\\").replace("\"","\\\"").replace("\n","\\n").replace("\r","\\r").replace("\t","\\t") + "\""; }
-    static void 엑스번역(List<Path> 입력들, String targaid, String cur_a_steach_puing, List<String> 내보냄, Path 출력, Path goireas_VALUE) throws Exception {
+    static void 엑스번역(List<Path> 입력들, String targaid, String cur_a_steach_puing, List<String> 내보냄, Path às_chur, Path goireas_VALUE) throws Exception {
         Path 임시 = Files.createTempDirectory("jkoros-java-x86-"), clas_slighe = 임시.resolve("classes"); Files.createDirectory(clas_slighe);
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",clas_slighe.toString(),"-sourcepath",clas_slighe.toString(),"-d",clas_slighe.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int tùs_COUNT = 0;
-            for (Path 입력 : 입력들) {
-                if (출력.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new eadar_theangachadh_mearachd("출력 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); tùs_COUNT++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path Innteart : 입력들) {
+                if (às_chur.toAbsolutePath().normalize().equals(Innteart.toAbsolutePath().normalize())) throw new eadar_theangachadh_mearachd("às_chur 파일과 입력이 같음");
+                if (Innteart.toString().endsWith(".java")) { 자바명령.add(Innteart.toString()); tùs_COUNT++; }
+                else if (Innteart.toString().endsWith(".class")) 바이트코드.add(Innteart);
                 else throw new eadar_theangachadh_mearachd(".java 또는 .class만 taic_VALUE");
             }
             if (tùs_COUNT > 0) gnìomhaich_inneal(자바명령);
@@ -529,35 +529,35 @@ public final class 기계어미리번역 {
                 if (targaid.equals("user")) Collections.addAll(CONNECT,"-T",inneal_suidhich.resolve("cleachdaiche_ceangal_co_dhealbhachd.ld").toString());
             }
             Collections.addAll(CONNECT,"-o",임시.resolve("result").toString(),임시.resolve("program.o").toString(),임시.resolve("runtime.o").toString()); gnìomhaich_inneal(CONNECT);
-            출력 = 출력.toAbsolutePath(); Files.createDirectories(출력.getParent()); Path foillsich_VALUE = Files.createTempFile(출력.getParent(),".elf-",".tmp");
-            try { Files.copy(임시.resolve("result"),foillsich_VALUE,StandardCopyOption.REPLACE_EXISTING); Files.move(foillsich_VALUE,출력,StandardCopyOption.REPLACE_EXISTING); } finally { Files.deleteIfExists(foillsich_VALUE); }
-            Files.setPosixFilePermissions(출력,java.nio.file.attribute.PosixFilePermissions.fromString(targaid.equals("linux") ? "rwxr-xr-x" : "rw-r--r--"));
-            Files.writeString(Paths.get(출력 + ".s"),조립,StandardCharsets.UTF_8);
+            às_chur = às_chur.toAbsolutePath(); Files.createDirectories(às_chur.getParent()); Path foillsich_VALUE = Files.createTempFile(às_chur.getParent(),".elf-",".tmp");
+            try { Files.copy(임시.resolve("result"),foillsich_VALUE,StandardCopyOption.REPLACE_EXISTING); Files.move(foillsich_VALUE,às_chur,StandardCopyOption.REPLACE_EXISTING); } finally { Files.deleteIfExists(foillsich_VALUE); }
+            Files.setPosixFilePermissions(às_chur,java.nio.file.attribute.PosixFilePermissions.fromString(targaid.equals("linux") ? "rwxr-xr-x" : "rw-r--r--"));
+            Files.writeString(Paths.get(às_chur + ".s"),조립,StandardCharsets.UTF_8);
             List<String> samhla_dàta = new ArrayList<>(), tùs_dàta = new ArrayList<>();
             for (dòigh_fiosrachadh fiosrachadh : CONVERT_VALUE.함수들.keySet()) samhla_dàta.add(dàta_sreang(samhla("method",fiosrachadh.부분들())) + ":" + dàta_sreang(fiosrachadh.sealbhadair_VALUE + "." + fiosrachadh.Ainm + fiosrachadh.서술));
-            for (Path 입력 : 입력들) {
-                byte[] hais_faidhle = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder SMS = new StringBuilder(); for (byte VALUE : hais_faidhle) SMS.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
-                tùs_dàta.add(dàta_sreang(입력.toAbsolutePath().toString()) + ":" + dàta_sreang(SMS.toString()));
+            for (Path Innteart : 입력들) {
+                byte[] hais_faidhle = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(Innteart)); StringBuilder SMS = new StringBuilder(); for (byte VALUE : hais_faidhle) SMS.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
+                tùs_dàta.add(dàta_sreang(Innteart.toAbsolutePath().toString()) + ":" + dàta_sreang(SMS.toString()));
             }
-            Files.writeString(Paths.get(출력 + ".json"),"{\"target\":" + dàta_sreang(targaid) + ",\"entry\":" + dàta_sreang(cur_a_steach_puing) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",samhla_dàta) + "},\"sources\":{" + String.join(",",tùs_dàta) + "}}\n",StandardCharsets.UTF_8);
+            Files.writeString(Paths.get(às_chur + ".json"),"{\"target\":" + dàta_sreang(targaid) + ",\"entry\":" + dàta_sreang(cur_a_steach_puing) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",samhla_dàta) + "},\"sources\":{" + String.join(",",tùs_dàta) + "}}\n",StandardCharsets.UTF_8);
         } finally {
             try (java.util.stream.Stream<Path> slighe_Liosta = Files.walk(임시)) { for (Path Slighe : (Iterable<Path>)slighe_Liosta.sorted(Comparator.reverseOrder())::iterator) Files.deleteIfExists(Slighe); }
         }
     }
-    public static void main(String[] 인수) {
+    public static void main(String[] Argamaidean) {
         try {
             String cur_a_steach_puing = null, targaid = "kernel", 엑스대상 = null; Path 출력경로 = null; int 낱말수 = 262144; boolean 범용표기 = false;
             List<String> 내보냄 = new ArrayList<>(); List<Path> slighe_Liosta = new ArrayList<>();
-            for (int 순번 = 0; 순번 < 인수.length; 순번++) {
-                String VALUE = 인수[순번];
+            for (int 순번 = 0; 순번 < Argamaidean.length; 순번++) {
+                String VALUE = Argamaidean[순번];
                 switch (VALUE) {
-                    case "--target": 엑스대상 = 인수[++순번]; break;
-                    case "--help": case "-h": System.out.println("사용법: --entry clas_VALUE.FUNCTION_VALUE -o 출력 [--target linux|kernel|user] [--profile kernel|user] [--export samhla=clas_VALUE.FUNCTION_VALUE] 클래스파일 또는 Java원문"); return;
-                    case "--entry": cur_a_steach_puing = 인수[++순번]; break;
-                    case "--profile": targaid = 인수[++순번]; break;
-                    case "--heap-words": 낱말수 = Integer.parseInt(인수[++순번]); break;
-                    case "--export": 내보냄.add(인수[++순번]); break;
-                    case "-o": 출력경로 = Paths.get(인수[++순번]); break;
+                    case "--target": 엑스대상 = Argamaidean[++순번]; break;
+                    case "--help": case "-h": System.out.println("사용법: --entry clas_VALUE.FUNCTION_VALUE -o às_chur [--target linux|kernel|user] [--profile kernel|user] [--export samhla=clas_VALUE.FUNCTION_VALUE] 클래스파일 또는 Java원문"); return;
+                    case "--entry": cur_a_steach_puing = Argamaidean[++순번]; break;
+                    case "--profile": targaid = Argamaidean[++순번]; break;
+                    case "--heap-words": 낱말수 = Integer.parseInt(Argamaidean[++순번]); break;
+                    case "--export": 내보냄.add(Argamaidean[++순번]); break;
+                    case "-o": 출력경로 = Paths.get(Argamaidean[++순번]); break;
                     case "--ucn": 범용표기 = true; break;
                     default: if (VALUE.startsWith("-")) throw new eadar_theangachadh_mearachd("알 수 없는 옵션: " + VALUE); slighe_Liosta.add(Paths.get(VALUE));
                 }

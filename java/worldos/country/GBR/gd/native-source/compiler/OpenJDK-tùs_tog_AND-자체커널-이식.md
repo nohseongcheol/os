@@ -22,8 +22,8 @@ clas_VALUE 라이브러리의 C/C++ 구현, ap_drathair_nan_aplacaid, mòideal_V
 ## tùs_craobh tog_siostam àithne
 
 호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ 컴파일러·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux leabhar_lann 빌드에는 X11·cruth_clò_VALUE 등의
-개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
+adhartas 헤더를 준비한다. Swing/AWT의 Linux leabhar_lann 빌드에는 X11·cruth_clò_VALUE 등의
+adhartas 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
 cd /home/user/jkoros
@@ -40,7 +40,7 @@ tùs_craobh·tog_siostam·부트 JDK 경로에 공백을 허용하지 않는다.
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI leabhar_lann
-- `jkoros-openjdk-build.json`: stèidse_VALUE·àithne·tùs_craobh 식별 hais_faidhle·성공/fàilligeadh_VALUE·ABI 검사
+- `jkoros-openjdk-build.json`: stèidse_VALUE·àithne·tùs_craobh 식별 hais_faidhle·sonas/fàilligeadh_VALUE·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 LOG_VALUE
 
 실패하면 fàg_ap 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -74,7 +74,7 @@ tog_siostam 도구는 `build/openjdk-port/host`의 별도 Alpine x86_64 환경�
 
 이 소스로 `make images`를 완료하고, 생성한 **OpenJDK 25.0.4-internal / Linux x86_64 musl**의
 java·javac gnìomhaich_àithne 시험을 통과했다. 기존 컴파일러 회귀 시험과 새 tog_siostam Slighe 시험도
-총 **25개 sìn_air_adhart_VALUE**했다. 공식 배포 바이너리나 Java SE 호환 인증을 받은 배포판은 아니다.
+총 **25개 sìn_air_adhart_VALUE**했다. 공식 Sgaoileadh 바이너리나 Java SE 호환 인증을 받은 배포판은 아니다.
 [통합 dearbh_5fb2b747 LOG_ràgh](build/openjdk-port/verification.json)은 tog_siostam 산출물과 gnìomhaich_àithne 시험의
 java·libjvm 해시가 일치하는지도 확인한 결과다.
 
@@ -82,7 +82,7 @@ java·libjvm 해시가 일치하는지도 확인한 결과다.
 [gnìomhaich_àithne 시험](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 gnìomhaich_àithne 시험은 새로 빌드한 java/javac로 한글 tùs_craobh, long/double, UTF-8 faidhle,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 dearbh_dàta JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 dearbh_dàta JFrame sgàilean 시험을 뜻하지 않는다.
 Linux에서 한 시험이 자체 eitean_VALUE 시험으로 바뀌는 것은 아니다.
 
 ```sh
@@ -91,7 +91,7 @@ python3 compiler/test_openjdk_image.py \
 ```
 
 현재 별도 환경에서 만든 JDK는 **Linux x86_64 musl용**이다. 일반 glibc 호스트에서
-경로만 지정해 실행할 수 없으며, 준비한 musl 환경 또는 일치하는 Linux 환경이 필요하다.
+경로만 지정해 실행할 수 없으며, 준비한 musl àrainneachd 또는 일치하는 Linux 환경이 필요하다.
 Raspberry Pi용 ARM64 산출물이라고 표시하지 않는다.
 
 준비된 이 작업 공간에서는 air_adhart_nì 단축 명령으로 같은 musl 환경을 사용한다.
@@ -132,7 +132,7 @@ ELF 호환성 검사는 dearbh_dàta eitean_VALUE 로더의 모든 검증을 대
 | 확인한 cumha | ARM64 OpenJDK | 현재 자체 eitean_VALUE |
 |---|---|---|
 | ELF | PIE/공유 leabhar_lann, 동적 재배치 | 고정 ADDRESS ET_EXEC, 자체 ABI note |
-| ap_drathair_nan_aplacaid | `/lib/ld-musl-aarch64.so.1` 필요 | PT_INTERP/PT_DYNAMIC/PT_TLS 거부 |
+| ap_drathair_nan_aplacaid | `/lib/ld-musl-aarch64.so.1` 필요 | PT_INTERP/PT_DYNAMIC/PT_TLS Diùlt |
 | 네이티브 VM | pthread, mmap/mprotect, signal, dlopen 등 호출 | 일부 faidhle·루프백·GUI SVC와 협력식 세션 |
 | cuimhne_dàta | VM·GC·clas_VALUE·CODE_VALUE 캐시의 동적 ADDRESS 공간 | cleachdaiche 영역 16 MiB, tog_IMAGE 영역 12 MiB |
 | faidhle | 큰 `lib/modules`, 공유 leabhar_lann 및 dàta | RAM faidhle 하나당 16 KiB, 영속 Store_VALUE 없음 |
@@ -162,17 +162,17 @@ OpenJDK의 네이티브 VM도 siostam_obrachaidh ABI를 갖춘 cleachdaiche 프�
 
 1. **siostam_obrachaidh ABI와 libc 기반**: 큰 faidhle·ADDRESS 공간, 페이지 예약/확정/해제와 dìon_VALUE atharraich_VALUE,
    표준 faidhle/cleoc 인터페이스, Mearachd INDEX·C 런타임·targaid sysroot를 구현한다.
-2. **dearbh_dàta 네이티브 스레드와 sioncronaich**: pthread에 대응하는 스케줄링·TLS·뮤텍스·cumha 변수,
+2. **dearbh_dàta 네이티브 스레드와 sioncronaich**: pthread에 대응하는 스케줄링·TLS·뮤텍스·cumha Caochladair,
    원자 obrachadh_VALUE·cuimhne_dàta òrdugh_VALUE·중단/깨우기, 신호/예외 문맥과 가드 페이지를 제공한다.
-   현재 vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
+   현재 vi/Swing의 Innteart 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 leabhar_lann·TLS 또는 이식에 맞는 stadaigeach_VALUE CONNECT,
-   JVM 네이티브 samhla 해결, 영속 faidhle 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
+   JVM 네이티브 samhla 해결, 영속 faidhle 시스템, 일반 프로그램의 2초 Crìoch 재설계를 수행한다.
 4. **HotSpot OS 포트**: tog_siostam 시스템과 `src/hotspot/os`, `os_cpu`에 자체 OS/AArch64 경계를
    구현한다. 기존 AArch64 àithne 생성기는 재사용할 수 있지만 OS 종속부를 구현해야 한다.
    첫 gnìomhaich_àithne 목표는 `java -Xint -version`과 작은 HelloWorld다.
 5. **clas_VALUE leabhar_lann·javac**: java.base의 JNI/faidhle/네트워크/프로세스 연결과 mòideal_VALUE 적재를
    구현한 Air_ais_VALUE 자체 eitean_VALUE 안에서 `javac Hello.java`, `java Hello`를 확인한다.
-6. **GUI와 외부 네트워크**: AWT/Java2D의 uinneag·입력·cruth_clò_VALUE 백엔드와 dearbh_dàta NIC/TCP/IP를
+6. **GUI와 외부 네트워크**: AWT/Java2D의 uinneag·Innteart·cruth_clò_VALUE 백엔드와 dearbh_dàta NIC/TCP/IP를
    이식한다. 현재 자체 Swing 부분집합이나 루프백 API가 OpenJDK의 구현을 대신하지 않는다.
 7. **dearbh_5fb2b747**: 단계별 OS ABI 시험, OpenJDK jtreg 시험, GUI/한글/네트워크 부하 시험,
    dearbh_dàta Pi4 검증을 수행한다. 일부 시험 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.

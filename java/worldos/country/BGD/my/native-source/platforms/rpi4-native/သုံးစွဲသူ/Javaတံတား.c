@@ -1,4 +1,4 @@
-#include "../명명/စက်ချိတ်အမည်များ.h"
+#include "../အမည်ပေးခြင်း/စက်ချိတ်အမည်များ.h"
 // AOT 슬롯은 uintptr_t. Java 도구의 ဖိုင်/အထွက်/인수는 အားလုံးတည်ဆောက် EL0 SVC를 거친다.
 #include "ခေါ်လုပ်.h"
 #include "java-resources.h"
@@ -238,3 +238,28 @@ static uint32_t ပြောင်းပြန်ဘိုက်အစဉ်(uin
     for(စက်စကားလုံး အစဉ်အမှတ်=0;အစဉ်အမှတ်<အရေအတွက်;အစဉ်အမှတ်++){unsigned အက္ခရာကုဒ်သွင်းစနစ်=မူရင်းလိပ်စာ[အစဉ်အမှတ်+1];if(အက္ခရာကုဒ်သွင်းစနစ်>=0xd800&&အက္ခရာကုဒ်သွင်းစနစ်<=0xdbff&&အစဉ်အမှတ်+1<အရေအတွက်){unsigned နိမ့်တန်ဖိုး=မူရင်းလိပ်စာ[++အစဉ်အမှတ်+1];if(နိမ့်တန်ဖိုး<0xdc00||နိမ့်တန်ဖိုး>0xdfff)return (uint32_t)-22;အက္ခရာကုဒ်သွင်းစနစ်=0x10000+((အက္ခရာကုဒ်သွင်းစနစ်-0xd800)<<10)+နိမ့်တန်ဖိုး-0xdc00;}if(အချက်အရေအတွက်==127)return (uint32_t)-22;ဒေတာ[အချက်အရေအတွက်++]=အက္ခရာကုဒ်သွင်းစနစ်;}
     return (uint32_t)သုံးစွဲသူခေါ်လုပ်(21,သတ်မှတ်နံပါတ်တန်ဖိုး,(စက်စကားလုံး)ဒေတာ,အချက်အရေအတွက်,0,0,0);
 }
+
+extern __typeof__(ကိရိယာတစ်ခုUDPဆက်သွယ်ပေါက်) tool_udp_port __attribute__((alias("ကိရိယာတစ်ခုUDPဆက်သွယ်ပေါက်")));
+extern __typeof__(ကိရိယာတစ်ခုUDPပို့) tool_udp_send __attribute__((alias("ကိရိယာတစ်ခုUDPပို့")));
+extern __typeof__(ကိရိယာတစ်ခုUDPပို့လိပ်စာ) tool_udp_send_address __attribute__((alias("ကိရိယာတစ်ခုUDPပို့လိပ်စာ")));
+extern __typeof__(ကိရိယာတစ်ခုUDPဖွင့်) tool_udp_open __attribute__((alias("ကိရိယာတစ်ခုUDPဖွင့်")));
+extern __typeof__(ကိရိယာတစ်ခုချိတ်ဆက်) tool_connect __attribute__((alias("ကိရိယာတစ်ခုချိတ်ဆက်")));
+extern __typeof__(ကိရိယာတစ်ခုစတုဂံ) tool_rectangle __attribute__((alias("ကိရိယာတစ်ခုစတုဂံ")));
+extern __typeof__(ကိရိယာတစ်ခုစီးကြောင်း) tool_stream __attribute__((alias("ကိရိယာတစ်ခုစီးကြောင်း")));
+extern __typeof__(ကိရိယာတစ်ခုထုတ်) tool_print __attribute__((alias("ကိရိယာတစ်ခုထုတ်")));
+extern __typeof__(ကိရိယာတစ်ခုပိတ်) tool_close __attribute__((alias("ကိရိယာတစ်ခုပိတ်")));
+extern __typeof__(ကိရိယာတစ်ခုပေးအချက်) tool_argument __attribute__((alias("ကိရိယာတစ်ခုပေးအချက်")));
+extern __typeof__(ကိရိယာတစ်ခုဖတ်) tool_read __attribute__((alias("ကိရိယာတစ်ခုဖတ်")));
+extern __typeof__(ကိရိယာတစ်ခုဖတ်ဘိုက်) tool_read_byte __attribute__((alias("ကိရိယာတစ်ခုဖတ်ဘိုက်")));
+extern __typeof__(ကိရိယာတစ်ခုဖွင့်) tool_open __attribute__((alias("ကိရိယာတစ်ခုဖွင့်")));
+extern __typeof__(ကိရိယာတစ်ခုရုပ်ပုံစောင့်) tool_graphics_wait __attribute__((alias("ကိရိယာတစ်ခုရုပ်ပုံစောင့်")));
+extern __typeof__(ကိရိယာတစ်ခုရေး) tool_write __attribute__((alias("ကိရိယာတစ်ခုရေး")));
+extern __typeof__(ကိရိယာတစ်ခုရေးဘိုက်) tool_write_byte __attribute__((alias("ကိရိယာတစ်ခုရေးဘိုက်")));
+extern __typeof__(ကိရိယာတစ်ခုအက္ခရာ) tool_character __attribute__((alias("ကိရိယာတစ်ခုအက္ခရာ")));
+extern __typeof__(ကိရိယာတစ်ခုအမျိုးအစား) tool_kind __attribute__((alias("ကိရိယာတစ်ခုအမျိုးအစား")));
+extern __typeof__(도구밀리초) tool_millis __attribute__((alias("도구밀리초")));
+extern __typeof__(도구인수개수) tool_argc __attribute__((alias("도구인수개수")));
+extern __typeof__(도구전문받기) tool_udp_recv __attribute__((alias("도구전문받기")));
+extern __typeof__(도구화면) tool_gui __attribute__((alias("도구화면")));
+extern __typeof__(도구화면글) tool_gui_text __attribute__((alias("도구화면글")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

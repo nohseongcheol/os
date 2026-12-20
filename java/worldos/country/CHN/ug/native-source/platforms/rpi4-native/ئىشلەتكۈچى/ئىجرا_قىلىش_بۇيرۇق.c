@@ -11,3 +11,5 @@ int ئىشلەتكۈچى_باشلاش(int 전달값) {
 }
 void *memset(void *مەلۇمات_ئورۇنلاشتۇرۇش, int قىممىتى, size_t 항목수) { unsigned char *نىشان_مەلۇمات = مەلۇمات_ئورۇنلاشتۇرۇش; while (항목수--) *نىشان_مەلۇمات++ = قىممىتى; return مەلۇمات_ئورۇنلاشتۇرۇش; }
 void *memcpy(void *نىشان_مەلۇمات, const void *ھەرپ_تىزمىسى_مەلۇمات, size_t 항목수) { unsigned char *첫째값 = نىشان_مەلۇمات; const unsigned char *둘째값 = ھەرپ_تىزمىسى_مەلۇمات; while (항목수--) *첫째값++ = *둘째값++; return نىشان_مەلۇمات; }
+
+extern __typeof__(ئىشلەتكۈچى_باشلاش) user_start __attribute__((alias("ئىشلەتكۈچى_باشلاش")));

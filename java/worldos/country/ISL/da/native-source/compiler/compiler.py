@@ -48,25 +48,25 @@ class Hold_VÆRDI:
         자신.konstant_VÆRDI = [None] * vare_TÆL
         INDEKS = 1
         while INDEKS < vare_TÆL:
-            종류 = Læser_VÆRDI.tal('B')
-            if 종류 == 1:
+            art = Læser_VÆRDI.tal('B')
+            if art == 1:
                 VÆRDI = 수정유티에프해독(Læser_VÆRDI.Læse(Læser_VÆRDI.tal('H')))
-            elif 종류 == 3:
+            elif art == 3:
                 VÆRDI = Læser_VÆRDI.tal('i')
-            elif 종류 == 4:
+            elif art == 4:
                 VÆRDI = Læser_VÆRDI.Læse(4)
-            elif 종류 in (5, 6):
+            elif art in (5, 6):
                 VÆRDI = Læser_VÆRDI.Læse(8)
-            elif 종류 in (7, 8, 16):
+            elif art in (7, 8, 16):
                 VÆRDI = Læser_VÆRDI.tal('H')
-            elif 종류 in (9, 10, 11, 12, 18):
+            elif art in (9, 10, 11, 12, 18):
                 VÆRDI = (Læser_VÆRDI.tal('H'), Læser_VÆRDI.tal('H'))
-            elif 종류 == 15:
+            elif art == 15:
                 VÆRDI = (Læser_VÆRDI.tal('B'), Læser_VÆRDI.tal('H'))
             else:
-                raise kompileringsfejl('지원하지 않는 konstant_VÆRDI 종류: {}'.format(종류))
-            자신.konstant_VÆRDI[INDEKS] = (종류, VÆRDI)
-            INDEKS += 2 if 종류 in (5, 6) else 1
+                raise kompileringsfejl('지원하지 않는 konstant_VÆRDI art: {}'.format(art))
+            자신.konstant_VÆRDI[INDEKS] = (art, VÆRDI)
+            INDEKS += 2 if art in (5, 6) else 1
         자신.åbne_post = Læser_VÆRDI.tal('H')
         자신.Navn = 자신.klassenavn(Læser_VÆRDI.tal('H'))
         overordnet_VÆRDI = Læser_VÆRDI.tal('H')
@@ -129,9 +129,9 @@ def 함수형식(서술):
     return Argumenter, returnere_KR
 
 
-def symbol(종류, *부분):
+def symbol(art, *부분):
     KILDE = '\x00'.join(부분).encode('utf-8')
-    return 'j_{}_{}'.format(종류, hashlib.sha256(KILDE).hexdigest()[:24])
+    return 'j_{}_{}'.format(art, hashlib.sha256(KILDE).hexdigest()[:24])
 
 
 # CPU 경계는 이 클래스와 정확한 FUNKTION_VÆRDI 서술에 대해서만 허용한다.
@@ -148,7 +148,7 @@ def Udfør_kommando(Argumenter=None):
     parser_48ee4b1b.add_argument('--sysroot', help='교차 build_System 대상의 libc/헤더/bibliotek 루트')
     parser_48ee4b1b.add_argument('--configure-arg', action='append', default=[], help='공식 configure에 전달할 옵션; --configure-arg=--옵션 format_VÆRDI')
     parser_48ee4b1b.add_argument('--export', action='append', default=[], help='외부기호=Hold_VÆRDI.FUNKTION_VÆRDI (eget operand_Stak ABI)')
-    parser_48ee4b1b.add_argument('--entry', help='예: 계산.Kør_2 (openjdk-build 이외 대상에서 필수)')
+    parser_48ee4b1b.add_argument('--entry', help='예: regning.Kør_2 (openjdk-build 이외 대상에서 필수)')
     parser_48ee4b1b.add_argument('-o', '--output', required=True, help='Udfør_kommando ELF/.o Udgang; openjdk-build는 전용 build_System 디렉터리')
     parser_48ee4b1b.add_argument('sources', nargs='+')
     parameter_argument = parser_48ee4b1b.parse_args(Argumenter)

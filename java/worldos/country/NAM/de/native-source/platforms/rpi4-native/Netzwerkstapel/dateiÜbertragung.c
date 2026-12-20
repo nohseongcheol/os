@@ -177,3 +177,6 @@ void dateiÜbertragungUntersuchen(void) {
     }
     if (antwortGesendet == antwortGröße) { antwortGröße = antwortGesendet = 0; if (aufhörenProgramm) trennen(); }
 }
+
+extern __typeof__(dateiÜbertragungSteuerung) ftp_control __attribute__((alias("dateiÜbertragungSteuerung")));
+extern __typeof__(dateiÜbertragungUntersuchen) ftp_poll __attribute__((alias("dateiÜbertragungUntersuchen")));

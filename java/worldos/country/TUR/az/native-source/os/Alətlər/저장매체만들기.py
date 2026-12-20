@@ -5,11 +5,11 @@ from pathlib import Path
 import struct
 
 def yarat_daxiletmə(Cığır):
-    with Path(Cığır).open('xb') as 출력:
+    with Path(Cığır).open('xb') as çıxış:
         머리 = bytearray(512)
         struct.pack_into('<8sII', 머리, 0, b'JKSTORE1', 2048, 0x3153464a)
-        출력.write(머리)
-        출력.truncate(2048 * 512)
+        çıxış.write(머리)
+        çıxış.truncate(2048 * 512)
 
 if __name__ == '__main__':
     parser_48ee4b1b = argparse.ArgumentParser(description=__doc__)

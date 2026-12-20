@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.ଡିରେକ୍ଟୋରୀ_ମୂଲ୍ୟ = Path(self.임시.name)
 
-    def ସଙ୍କଳନ_ଉତ୍ସ(self, ଉତ୍ସ, 추가=None, 성공=True, ଲକ୍ଷ୍ୟସ୍ଥଳ='linux', 내보냄=None):
+    def ସଙ୍କଳନ_ଉତ୍ସ(self, ଉତ୍ସ, 추가=None, ଜୟ=True, ଲକ୍ଷ୍ୟସ୍ଥଳ='linux', 내보냄=None):
         ପଥ_ତାଲିକା = []
         for ନାମ, ବିଷୟ_ମୂଲ୍ୟ in dict({'시험': ଉତ୍ସ}, **(추가 or {})).items():
             ପଥ = self.ଡିରେକ୍ଟୋରୀ_ମୂଲ୍ୟ / (ନାମ + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: ନିର୍ଦ୍ଦେଶ += ['--export', 내보냄]
         ମାପ = subprocess.run(ନିର୍ଦ୍ଦେଶ + ପଥ_ତାଲିକା,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if ଜୟ:
             self.assertEqual(ମାପ.returncode, 0, ମାପ.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(ମାପ.returncode, 0)
@@ -37,7 +37,7 @@ class 네이티브시험(unittest.TestCase):
     def 자바대조(self, ଉତ୍ସ, 추가=None):
         self.ସଙ୍କଳନ_ଉତ୍ସ(ଉତ୍ସ, 추가)
         (self.ଡିରେକ୍ଟୋରୀ_ମୂଲ୍ୟ / 'ଆୟୋଜକ.java').write_text(
-            'public class ଆୟୋଜକ { public static void main(String[] 인수) { System.exit(시험.ଚଳାନ୍ତୁ()); } }', encoding='utf-8')
+            'public class ଆୟୋଜକ { public static void main(String[] ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ) { System.exit(시험.ଚଳାନ୍ତୁ()); } }', encoding='utf-8')
         subprocess.run(['javac', '-encoding', 'UTF-8', '-d', str(self.ଡିରେକ୍ଟୋରୀ_ମୂଲ୍ୟ)] +
                        [str(ପଥ) for ପଥ in self.ଡିରେକ୍ଟୋରୀ_ମୂଲ୍ୟ.glob('*.java')], check=True, timeout=30)
         기대 = subprocess.run(['java', '-cp', str(self.ଡିରେକ୍ଟୋରୀ_ମୂଲ୍ୟ), 'ଆୟୋଜକ'], timeout=5).returncode
@@ -52,14 +52,14 @@ class 네이티브시험(unittest.TestCase):
                     + (가 << 나) + (가 >> 나) + (가 >>> 나);
             }
             public static int ଚଳାନ୍ତୁ() {
-                int 합 = 7;
+                int ସମଷ୍ଟି = 7;
                 int ମୂଲ୍ୟ = 12345;
                 for (int ଅନୁକ୍ରମଣିକା = -65; ଅନୁକ୍ରମଣିକା <= 65; ଅନୁକ୍ରମଣିକା++) {
                     ମୂଲ୍ୟ = ମୂଲ୍ୟ * 1664525 + 1013904223;
-                    합 = 합 * 31 + 섞기(ମୂଲ୍ୟ, ଅନୁକ୍ରମଣିକା);
-                    합 += (byte)ମୂଲ୍ୟ + (short)ମୂଲ୍ୟ + (char)ମୂଲ୍ୟ;
+                    ସମଷ୍ଟି = ସମଷ୍ଟି * 31 + 섞기(ମୂଲ୍ୟ, ଅନୁକ୍ରମଣିକା);
+                    ସମଷ୍ଟି += (byte)ମୂଲ୍ୟ + (short)ମୂଲ୍ୟ + (char)ମୂଲ୍ୟ;
                 }
-                return (합 & 0x7fffffff) % 251;
+                return (ସମଷ୍ଟି & 0x7fffffff) % 251;
             }
         }''')
 
@@ -67,11 +67,11 @@ class 네이티브시험(unittest.TestCase):
         self.자바대조('''public class 시험 {
             static int[] ମୂଲ୍ୟ = {0, 1, -1, 7, -7, 2147483647, -2147483648};
             public static int ଚଳାନ୍ତୁ() {
-                int 합 = 13;
+                int ସମଷ୍ଟି = 13;
                 for (int 가 = 0; 가 < ମୂଲ୍ୟ.length; 가++)
                     for (int 나 = 1; 나 < ମୂଲ୍ୟ.length; 나++)
-                        합 = 합 * 31 + ମୂଲ୍ୟ[가] / ମୂଲ୍ୟ[나] + ମୂଲ୍ୟ[가] % ମୂଲ୍ୟ[나];
-                return (합 & 0x7fffffff) % 251;
+                        ସମଷ୍ଟି = ସମଷ୍ଟି * 31 + ମୂଲ୍ୟ[가] / ମୂଲ୍ୟ[나] + ମୂଲ୍ୟ[가] % ମୂଲ୍ୟ[나];
+                return (ସମଷ୍ଟି & 0x7fffffff) % 251;
             }
         }''')
 
@@ -131,9 +131,9 @@ class 네이티브시험(unittest.TestCase):
 
     def test_wide지역변수(self):
         선언 = '\n'.join('int ମୂଲ୍ୟ{} = {};'.format(ଅନୁକ୍ରମଣିକା, ଅନୁକ୍ରମଣିକା) for ଅନୁକ୍ରମଣିକା in range(270))
-        덧셈 = '+'.join('ମୂଲ୍ୟ{}'.format(ଅନୁକ୍ରମଣିକା) for ଅନୁକ୍ରମଣିକା in range(270))
+        ମିଶାଣ = '+'.join('ମୂଲ୍ୟ{}'.format(ଅନୁକ୍ରମଣିକା) for ଅନୁକ୍ରମଣିକା in range(270))
         self.자바대조('public class 시험 { public static int ଚଳାନ୍ତୁ() {' + 선언 +
-                    'ମୂଲ୍ୟ_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'ମୂଲ୍ୟ269 += 300; return (' + ମିଶାଣ + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for ଅବୟବ_ମୂଲ୍ୟ in 경우들:
             with self.subTest(ଅବୟବ_ମୂଲ୍ୟ=ଅବୟବ_ମୂଲ୍ୟ):
-                self.ସଙ୍କଳନ_ଉତ୍ସ('public class 시험 { ' + ଅବୟବ_ମୂଲ୍ୟ + ' }', 성공=False)
+                self.ସଙ୍କଳନ_ଉତ୍ସ('public class 시험 { ' + ଅବୟବ_ମୂଲ୍ୟ + ' }', ଜୟ=False)
 
     def test_실패시기존출력보존(self):
         ନିର୍ଗମ = self.ଡିରେକ୍ଟୋରୀ_ମୂଲ୍ୟ / 'native'
         ନିର୍ଗମ.write_bytes(b'original-output')
-        self.ସଙ୍କଳନ_ଉତ୍ସ('public class 시험 { public static int ଚଳାନ୍ତୁ() { return missing; } }', 성공=False)
+        self.ସଙ୍କଳନ_ଉତ୍ସ('public class 시험 { public static int ଚଳାନ୍ତୁ() { return missing; } }', ଜୟ=False)
         self.assertEqual(ନିର୍ଗମ.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.ଡିରେକ୍ଟୋରୀ_ମୂଲ୍ୟ / 'native')]))
         # ଉପଭୋକ୍ତା ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.ସଙ୍କଳନ_ଉତ୍ସ('public class 시험 { public static int ଚଳାନ୍ତୁ() { return ଡିଭାଇସ_ମୂଲ୍ୟ.포트읽기(1); } }',
-                    {'ଡିଭାଇସ_ମୂଲ୍ୟ': 'public class ଡିଭାଇସ_ମୂଲ୍ୟ { public static native int 포트읽기(int ମୂଲ୍ୟ); }'}, 성공=False, ଲକ୍ଷ୍ୟସ୍ଥଳ='user')
+                    {'ଡିଭାଇସ_ମୂଲ୍ୟ': 'public class ଡିଭାଇସ_ମୂଲ୍ୟ { public static native int 포트읽기(int ମୂଲ୍ୟ); }'}, ଜୟ=False, ଲକ୍ଷ୍ୟସ୍ଥଳ='user')
 
     def test_내보내기검증(self):
         ଉତ୍ସ = 'public class 시험 { public static int ଚଳାନ୍ତୁ() { return 0; } static int 호출(int ମୂଲ୍ୟ) { return ମୂଲ୍ୟ; } }'
         self.ସଙ୍କଳନ_ଉତ୍ସ(ଉତ୍ସ, ଲକ୍ଷ୍ୟସ୍ଥଳ='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.ଡିରେକ୍ଟୋରୀ_ମୂଲ୍ୟ / 'native')]))
-        self.ସଙ୍କଳନ_ଉତ୍ସ(ଉତ୍ସ, 성공=False, 내보냄='bad;name=시험.호출')
-        self.ସଙ୍କଳନ_ଉତ୍ସ(ଉତ୍ସ, 성공=False, 내보냄='missing=시험.없음')
+        self.ସଙ୍କଳନ_ଉତ୍ସ(ଉତ୍ସ, ଜୟ=False, 내보냄='bad;name=시험.호출')
+        self.ସଙ୍କଳନ_ଉତ୍ସ(ଉତ୍ସ, ଜୟ=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

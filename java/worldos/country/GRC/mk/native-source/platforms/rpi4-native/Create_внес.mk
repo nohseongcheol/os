@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) Алатки/извези_SDK.py
 
-.PHONY: 모두 верзија_систем Изврши_наредба 시험 통신 десктоп_Приказ IMAGE_VALUE 개발꾸러미
+.PHONY: 모두 верзија_систем Изврши_наредба 시험 комуникација десктоп_Приказ IMAGE_VALUE 개발꾸러미
 모두: all
 верзија_систем: build
 Изврши_наредба: run
 시험: test
-통신: network
+комуникација: network
 десктоп_Приказ: desktop
 IMAGE_VALUE: image
 개발꾸러미: sdk

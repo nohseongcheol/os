@@ -14,10 +14,10 @@ import java.io.*;
 import javax.swing.*;
 public class natív_épít_teszt {
     public static void main(String[] Argumentumok) throws Exception {
-        Path 문서 = Files.createTempFile("한글-", ".txt");
-        Files.writeString(문서, "안녕하세요 😀", StandardCharsets.UTF_8);
-        if (!Files.readString(문서).equals("안녕하세요 😀")) throw new AssertionError("file");
-        Files.delete(문서);
+        Path Dokumentáció = Files.createTempFile("한글-", ".txt");
+        Files.writeString(Dokumentáció, "안녕하세요 😀", StandardCharsets.UTF_8);
+        if (!Files.readString(Dokumentáció).equals("안녕하세요 😀")) throw new AssertionError("file");
+        Files.delete(Dokumentáció);
         long szám = 0x123456789abcdef0L;
         if (Long.reverseBytes(Long.reverseBytes(szám)) != szám || Math.sqrt(81.0) != 9.0)
             throw new AssertionError("numeric");
@@ -43,7 +43,7 @@ public class natív_épít_teszt {
             gomb.addActionListener(e -> 눌림[0] = true); gomb.doClick();
             if (!눌림[0] || !SwingUtilities.isEventDispatchThread()) throw new AssertionError("Swing");
             if (Argumentumok.length != 0) {
-                JFrame Ablak = new JFrame("OpenJDK saját épít_Rendszer 시험");
+                JFrame Ablak = new JFrame("OpenJDK saját épít_Rendszer Tesztek");
                 Ablak.add(gomb); Ablak.pack(); Ablak.setVisible(true); Ablak.dispose();
             }
         });

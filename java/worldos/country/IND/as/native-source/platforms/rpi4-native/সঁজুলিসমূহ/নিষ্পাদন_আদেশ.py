@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(টেক্সট):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', টেক্সট):
         raise argparse.ArgumentTypeError('প্রতিচ্ছায়া_মান সজ্জা_মান: 1920x1080')
-    너비, 높이 = map(int, টেক্সট.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('সমর্থন_মান ক্লিপ: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    পথালি, উচ্চতা = map(int, টেক্সট.split('x'))
+    if not (640 <= পথালি <= 1920 and 480 <= উচ্চতা <= 1080):
+        raise argparse.ArgumentTypeError('সমর্থন_মান ক্লিপ: পথালি 640~1920, উচ্চতা 480~1080')
+    return পথালি, উচ্চতা
 
 
 def কমান্ড(প্রতিচ্ছায়া_মান=(640, 480)):
@@ -61,17 +61,17 @@ def কমান্ড(প্রতিচ্ছায়া_মান=(640, 480)
     지원목록 = subprocess.check_output(পটভূমি_মান + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = 해상도읽기('{}x{}'.format(*প্রতিচ্ছায়া_মান))
+    পথালি, উচ্চতা = 해상도읽기('{}x{}'.format(*প্রতিচ্ছায়া_মান))
     return পটভূমি_মান + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
-                   '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
+                   '-global', 'bcm2835-fb.xres=' + str(পথালি),
+                   '-global', 'bcm2835-fb.yres=' + str(উচ্চতা), '-kernel',
                    str(기준 / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
 
 def সঞ্চালন():
     인수해석기 = argparse.ArgumentParser(description='자체 Java Pi4 কাৰ্ণেল_মান. 직렬 셸은 Ctrl+A X, --desktop은 Ctrl+C로 প্ৰস্থান_এপ্প্.')
     인수해석기.add_argument('--display', default='none', help='none 또는 gtk/sdl (হ_ষ্ট সমর্থন_মান 필요)')
-    인수해석기.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 화면 মাপ. 예: 1920x1080; ডিফ_ল্ট_মান 640x480')
+    인수해석기.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 ইস্ক্ৰিন মাপ. 예: 1920x1080; ডিফ_ল্ট_মান 640x480')
     인수해석기.add_argument('--vnc', help='예: 127.0.0.1:2 → VNC 포트 5902. কী_মান 입력은 UART 터미널에서 합니다.')
     인수해석기.add_argument('--desktop', action='store_true', help='VNC 키보드/한글 입력을 UART로 연결하고 GUI 터미널을 엽니다.')
     인수해석기.add_argument('--port', type=int, default=5902, help='--desktop의 localhost VNC 포트')

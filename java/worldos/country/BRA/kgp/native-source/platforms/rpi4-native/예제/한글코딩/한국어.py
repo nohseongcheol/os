@@ -7,7 +7,7 @@ import jkoros as 운영체제
 입력읽기 = 운영체제.stdin
 네모그리기 = 운영체제.rect
 그림기다리기 = 운영체제.wait_key
-밀리초 = 운영체제.ticks_ms
+mĩrisigũnu = 운영체제.ticks_ms
 전문통신열기 = 운영체제.udp_open
 전문보내기 = 운영체제.udp_send
 바깥전문보내기 = 운영체제.udp_sendto

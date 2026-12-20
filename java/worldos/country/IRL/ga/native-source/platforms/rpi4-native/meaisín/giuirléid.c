@@ -16,7 +16,7 @@ int 화면보임(int úinéir_oibiacht){if(úinéir_oibiacht<0||úinéir_oibiach
 void 화면초기화(int úinéir_oibiacht){memset(요소들[úinéir_oibiacht],0,sizeof(요소들[úinéir_oibiacht]));iontráil_COUNT[úinéir_oibiacht]=첫항목[úinéir_oibiacht]=Fócasaithe[úinéir_oibiacht]=긴부호없는값[úinéir_oibiacht]=0;}
 static void suíomh(int úinéir_oibiacht,giuirléid_staid *너비값,int *x_chomhordanáid,int *세로좌표){*x_chomhordanáid=너비값->x_chomhordanáid;*세로좌표=너비값->세로좌표;int sonraí_suíomh=너비값->부모항목;for(int mír_COUNT=0;sonraí_suíomh&&mír_COUNT<32;mír_COUNT++){giuirléid_staid *위쪽=eilimint_VALUE(úinéir_oibiacht,sonraí_suíomh);if(!위쪽)break;*x_chomhordanáid+=위쪽->x_chomhordanáid;*세로좌표+=위쪽->세로좌표+(위쪽->catagóir_VALUE==1?30:0);sonraí_suíomh=위쪽->부모항목;}}
 static int 표시됨(int úinéir_oibiacht,giuirléid_staid *너비값){for(int mír_COUNT=0;mír_COUNT<32;mír_COUNT++){if(!너비값->보이는지)return 0;if(너비값->catagóir_VALUE==1)return 1;너비값=eilimint_VALUE(úinéir_oibiacht,너비값->부모항목);if(!너비값)return 0;}return 0;}
-static void Téacs(int x_chomhordanáid,int 세로좌표,giuirléid_staid *너비값,int 최대값,unsigned 색상,unsigned 배경색){int 현재위치=0;for(unsigned 순번=0;순번<너비값->fad_VALUE;순번++){unsigned carachtar_ionchódú=너비값->Téacs[순번],너비=carachtar_ionchódú>=256?16:8;if(현재위치+(int)너비>최대값)break;Teirminéal_glif(x_chomhordanáid+현재위치,세로좌표,carachtar_ionchódú,색상,배경색);현재위치+=너비;}}
+static void Téacs(int x_chomhordanáid,int 세로좌표,giuirléid_staid *너비값,int 최대값,unsigned 색상,unsigned 배경색){int 현재위치=0;for(unsigned 순번=0;순번<너비값->fad_VALUE;순번++){unsigned carachtar_ionchódú=너비값->Téacs[순번],leithead=carachtar_ionchódú>=256?16:8;if(현재위치+(int)leithead>최대값)break;Teirminéal_glif(x_chomhordanáid+현재위치,세로좌표,carachtar_ionchódú,색상,배경색);현재위치+=leithead;}}
 void 화면다시그림(int úinéir_oibiacht){
     if(!화면보임(úinéir_oibiacht))return;
     for(int 처리차례=1;처리차례<=5;처리차례++)for(int 순번=0;순번<32;순번++){
@@ -64,7 +64,7 @@ int 화면호출(int úinéir_oibiacht,unsigned Gníomh,int aitheantóir_VALUE,i
     if(!너비값)return -9;
     int 이전표시=표시됨(úinéir_oibiacht,너비값);
     if(Gníomh==1){int 바탕너비=보드화면너비(),바탕높이=보드화면높이();if(첫째값<0||SECOND_VALUE<0||pointe_cóid<1||sprioc_sonraí<1||첫째값>바탕너비||SECOND_VALUE>바탕높이||pointe_cóid>바탕너비-첫째값||sprioc_sonraí>바탕높이-SECOND_VALUE)return -22;너비값->x_chomhordanáid=첫째값;너비값->세로좌표=SECOND_VALUE;너비값->너비값=pointe_cóid;너비값->높이값=sprioc_sonraí;너비값->láimhe_dáileadh=1;}
-    else if(Gníomh==2){giuirléid_staid *maceilimint=eilimint_VALUE(úinéir_oibiacht,첫째값);if(!maceilimint||maceilimint==너비값||maceilimint->catagóir_VALUE==1)return -22;int sonraí_suíomh=aitheantóir_VALUE;for(int 깊이=0;sonraí_suíomh&&깊이<32;깊이++){if(sonraí_suíomh==첫째값)return -22;giuirléid_staid *위쪽=eilimint_VALUE(úinéir_oibiacht,sonraí_suíomh);sonraí_suíomh=위쪽?위쪽->부모항목:0;}maceilimint->부모항목=aitheantóir_VALUE;if(!maceilimint->láimhe_dáileadh){int 형제요소=0;for(int 순번=0;순번<32;순번++)if(&요소들[úinéir_oibiacht][순번]!=maceilimint&&요소들[úinéir_oibiacht][순번].부모항목==aitheantóir_VALUE)형제요소++;maceilimint->세로좌표=16+형제요소*36;}}
+    else if(Gníomh==2){giuirléid_staid *maceilimint=eilimint_VALUE(úinéir_oibiacht,첫째값);if(!maceilimint||maceilimint==너비값||maceilimint->catagóir_VALUE==1)return -22;int sonraí_suíomh=aitheantóir_VALUE;for(int Doimhneacht=0;sonraí_suíomh&&Doimhneacht<32;Doimhneacht++){if(sonraí_suíomh==첫째값)return -22;giuirléid_staid *위쪽=eilimint_VALUE(úinéir_oibiacht,sonraí_suíomh);sonraí_suíomh=위쪽?위쪽->부모항목:0;}maceilimint->부모항목=aitheantóir_VALUE;if(!maceilimint->láimhe_dáileadh){int 형제요소=0;for(int 순번=0;순번<32;순번++)if(&요소들[úinéir_oibiacht][순번]!=maceilimint&&요소들[úinéir_oibiacht][순번].부모항목==aitheantóir_VALUE)형제요소++;maceilimint->세로좌표=16+형제요소*36;}}
     else if(Gníomh==3)너비값->보이는지=첫째값!=0;
     else if(Gníomh==4)너비값->보이는지=0;
     else if(Gníomh==7)너비값->dáileadh_polasaí=첫째값;
@@ -74,3 +74,11 @@ int 화면호출(int úinéir_oibiacht,unsigned Gníomh,int aitheantóir_VALUE,i
     if(이전표시||표시됨(úinéir_oibiacht,너비값))clár_Teirminéal(3);return 0;
 }
 int 화면글(int úinéir_oibiacht,int aitheantóir_VALUE,const uint32_t *sonraí,unsigned mír_COUNT){giuirléid_staid *너비값=eilimint_VALUE(úinéir_oibiacht,aitheantóir_VALUE);if(!너비값)return -9;if(mír_COUNT>127)return -22;for(unsigned 순번=0;순번<mír_COUNT;순번++){unsigned carachtar_ionchódú=sonraí[순번];if(carachtar_ionchódú>0x10ffff||(carachtar_ionchódú>=0xd800&&carachtar_ionchódú<=0xdfff))return -22;}for(unsigned 순번=0;순번<mír_COUNT;순번++)너비값->Téacs[순번]=sonraí[순번];너비값->fad_VALUE=mír_COUNT;if(표시됨(úinéir_oibiacht,너비값))clár_Teirminéal(3);return 0;}
+
+extern __typeof__(화면가리킴) gui_pointer __attribute__((alias("화면가리킴")));
+extern __typeof__(화면글) gui_text __attribute__((alias("화면글")));
+extern __typeof__(화면누름) gui_key __attribute__((alias("화면누름")));
+extern __typeof__(화면다시그림) gui_redraw __attribute__((alias("화면다시그림")));
+extern __typeof__(화면보임) gui_visible __attribute__((alias("화면보임")));
+extern __typeof__(화면초기화) gui_reset __attribute__((alias("화면초기화")));
+extern __typeof__(화면호출) gui_call __attribute__((alias("화면호출")));

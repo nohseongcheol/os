@@ -13,20 +13,20 @@ static char 원본자료[16385];
 static char 전달인수[8][256];
 
 // JSON이 사용하는 StringIO/BytesIO를 제공한다. 디스크 FileIO는 기존 한국어 API를 쓴다.
-static mp_obj_t 파일객체열기(size_t 개수, const mp_obj_t *Argumentoj, mp_map_t *선택) {
-    (void)개수; (void)Argumentoj; (void)선택;
+static mp_obj_t 파일객체열기(size_t 개수, const mp_obj_t *Argumentoj, mp_map_t *Elekto) {
+    (void)개수; (void)Argumentoj; (void)Elekto;
     mp_raise_msg(&mp_type_NotImplementedError, MP_ERROR_TEXT("use jkoros.read/write or Korean file API"));
 }
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, 파일객체열기);
 
-mp_uint_t mp_hal_stdout_tx_strn(const char *Teksto, size_t 길이) {
-    intptr_t 결과 = 사용자호출(1, 1, (uintptr_t)Teksto, 길이, 0, 0, 0);
-    return 결과 < 0 ? 0 : 결과;
+mp_uint_t mp_hal_stdout_tx_strn(const char *Teksto, size_t longo) {
+    intptr_t rezulto = 사용자호출(1, 1, (uintptr_t)Teksto, longo, 0, 0, 0);
+    return rezulto < 0 ? 0 : rezulto;
 }
 void mp_hal_stdout_tx_str(const char *문자열값) { mp_hal_stdout_tx_strn(문자열값, strlen(문자열값)); }
 void mp_hal_stdout_tx_strn_cooked(const char *문자열값, size_t 개수) { mp_hal_stdout_tx_strn(문자열값, 개수); }
-void nlr_jump_fail(void *값) {
-    (void)값;
+void nlr_jump_fail(void *Valoro) {
+    (void)Valoro;
     mp_hal_stdout_tx_str("MicroPython fatal exception\n");
     사용자호출(6, 1, 0, 0, 0, 0, 0); for (;;) {}
 }
@@ -73,7 +73,7 @@ int 사용자진입연결(int 미사용값) {
     }
     // argv[0] is script name or -c; subsequent arguments follow it.
     for (int 순번 = 0; 순번 < 항목수; 순번++) mp_obj_list_append(MP_OBJ_FROM_PTR(&MP_STATE_VM(mp_sys_argv_obj)), mp_obj_new_str(전달인수[순번], strlen(전달인수[순번])));
-    int 상태 = 0; nlr_buf_t 비지역복귀;
+    int Stato = 0; nlr_buf_t 비지역복귀;
     if (nlr_push(&비지역복귀) == 0) {
         mp_lexer_t *낱말해석기 = !strcmp(전달인수[0], "-c")
             ? mp_lexer_new_from_str_len(MP_QSTR__lt_stdin_gt_, 전달인수[1], strlen(전달인수[1]), 0)
@@ -86,9 +86,11 @@ int 사용자진입연결(int 미사용값) {
     } else {
         mp_obj_t 예외 = MP_OBJ_FROM_PTR(비지역복귀.ret_val);
         if (mp_obj_is_subclass_fast(MP_OBJ_FROM_PTR(mp_obj_get_type(예외)), MP_OBJ_FROM_PTR(&mp_type_SystemExit))) {
-            mp_obj_t 값 = mp_obj_exception_get_value(예외);
-            상태 = 값 == mp_const_none ? 0 : mp_obj_is_int(값) ? mp_obj_get_int(값) : 1;
-        } else { mp_obj_print_exception(&mp_plat_print, 예외); 상태 = 1; }
+            mp_obj_t Valoro = mp_obj_exception_get_value(예외);
+            Stato = Valoro == mp_const_none ? 0 : mp_obj_is_int(Valoro) ? mp_obj_get_int(Valoro) : 1;
+        } else { mp_obj_print_exception(&mp_plat_print, 예외); Stato = 1; }
     }
-    mp_deinit(); return 상태;
+    mp_deinit(); return Stato;
 }
+
+extern __typeof__(사용자진입연결) user_start __attribute__((alias("사용자진입연결")));

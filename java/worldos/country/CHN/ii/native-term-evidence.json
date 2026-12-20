@@ -38,5 +38,157 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "둘": "ꑍ",
+      "언어": "ꉙ",
+      "하나": "ꋍ",
+      "계층": "ꄅ",
+      "단어": "ꅇ",
+      "이름": "ꂓ",
+      "초": "ꄮꈉꇅ",
+      "test_낱말": "test_ꅇ",
+      "test_언어": "test_ꉙ",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "계층": [
+      "ꄅ",
+      "wikt-native/Nuosu"
+    ],
+    "단어": [
+      "ꅇ",
+      "wikt-native/Nuosu"
+    ],
+    "둘": [
+      "ꑍ",
+      "wikt/two",
+      {
+        "entry_language": "Nuosu",
+        "form": "*ni²",
+        "language": "tbq-lob-pro",
+        "relation": "inherited"
+      }
+    ],
+    "언어": [
+      "ꉙ",
+      "wikt/language"
+    ],
+    "이름": [
+      "ꂓ",
+      "wikt-native/Nuosu"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "초": [
+      "ꄮꈉꇅ",
+      "cldr/date-field-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ꋍ",
+      "wikt/one",
+      {
+        "entry_language": "Nuosu",
+        "form": "*C-tik",
+        "language": "tbq-lob-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Nuosu/ꄅ": {
+      "url": "https://en.wiktionary.org/wiki/%EA%84%85#Nuosu",
+      "language": "ii"
+    },
+    "wikt-native/Nuosu/ꅇ": {
+      "url": "https://en.wiktionary.org/wiki/%EA%85%87#Nuosu",
+      "language": "ii"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt-native/Nuosu/ꂓ": {
+      "url": "https://en.wiktionary.org/wiki/%EA%82%93#Nuosu",
+      "language": "ii"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ꅇ",
+      "subject_role": "단어",
+      "attestation": [
+        "ꅇ",
+        "wikt-native/Nuosu"
+      ],
+      "sources": {
+        "wikt-native/Nuosu/ꅇ": {
+          "url": "https://en.wiktionary.org/wiki/%EA%85%87#Nuosu",
+          "language": "ii"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_ꉙ",
+      "subject_role": "언어",
+      "attestation": [
+        "ꉙ",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

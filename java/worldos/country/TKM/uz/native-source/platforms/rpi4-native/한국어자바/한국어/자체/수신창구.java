@@ -20,8 +20,8 @@ public final class 수신창구 {
         catch (RuntimeException Xato) { throw CONVERT_istisno.bajarmoq_buyruq(Xato); }
     }
     public int 접속번호() { return 표준창구.getLocalPort(); }
-    public void TANAFFUS(int 밀리초) throws I_O_istisno {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void TANAFFUS(int millisoniya) throws I_O_istisno {
+        try { 표준창구.setSoTimeout(millisoniya);
         } catch (java.io.IOException Xato) { throw CONVERT_istisno.I_O(Xato); }
         catch (RuntimeException Xato) { throw CONVERT_istisno.bajarmoq_buyruq(Xato); }
     }

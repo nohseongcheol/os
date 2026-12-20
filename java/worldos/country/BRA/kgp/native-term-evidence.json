@@ -38,5 +38,126 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "둘": "régre",
+      "밀리초": "mĩrisigũnu",
+      "비트": "bit_ag",
+      "언어": "vĩ",
+      "오른쪽": "pɛ̃ŋ_ya",
+      "왼쪽": "yakãɲ",
+      "초": "sigũnu",
+      "하나": "pir",
+      "화소": "pixel",
+      "test_언어": "test_vĩ",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "둘": [
+      "régre",
+      "wikt/two"
+    ],
+    "밀리초": [
+      "mĩrisigũnu",
+      "cldr/duration-millisecond"
+    ],
+    "비트": [
+      "bit ag",
+      "cldr/digital-bit"
+    ],
+    "언어": [
+      "vĩ",
+      "wikt/language"
+    ],
+    "오른쪽": [
+      "-pɛ̃ŋ-ya",
+      "panlex/207/kgp-000/199"
+    ],
+    "왼쪽": [
+      "-yakãɲ",
+      "panlex/207/kgp-000/200"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "초": [
+      "sigũnu",
+      "cldr/duration-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "pir",
+      "panlex/207/kgp-000/22"
+    ],
+    "화소": [
+      "pixel",
+      "cldr/graphics-pixel"
+    ]
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_vĩ",
+      "subject_role": "언어",
+      "attestation": [
+        "vĩ",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
+  },
+  "dictionary_sources": {
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
   }
 }

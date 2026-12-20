@@ -13,10 +13,10 @@ def 출력(*valuu, nkewa=" ", 끝="\n", **기존인수):
 다시시도오류 = 11
 
 class sistèm_mmejọ(OSError):
-    def __init__(자신, indèks, 설명="OS 작업에 실패했습니다."):
-        super().__init__(indèks, 설명)
+    def __init__(자신, indèks, Nkówá="OS 작업에 실패했습니다."):
+        super().__init__(indèks, Nkówá)
         자신.indèks = indèks
-        자신.설명 = 설명
+        자신.Nkówá = Nkówá
 
 def 운영호출(ọrụ_valuu, *인수):
     try:

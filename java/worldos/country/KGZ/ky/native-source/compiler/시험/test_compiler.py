@@ -1,4 +1,4 @@
-"""актуалдуу_берилмелер ELF аткаруу_буйрук + OpenJDK 결과 대조. 임시 시험 자료만 생성한다."""
+"""актуалдуу_берилмелер ELF аткаруу_буйрук + OpenJDK натыйжа 대조. 임시 시험 자료만 생성한다."""
 from pathlib import Path
 import subprocess
 import sys
@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.каталог_маани = Path(self.임시.name)
 
-    def тургузуу_башат(self, Булак, 추가=None, 성공=True, максат='linux', 내보냄=None):
+    def тургузуу_башат(self, Булак, 추가=None, ийгилик=True, максат='linux', 내보냄=None):
         жол_Тизме = []
         for Аты, Мазмун_маани in dict({'시험': Булак}, **(추가 or {})).items():
             ЖОЛ = self.каталог_маани / (Аты + '.java')
@@ -22,14 +22,14 @@ class 네이티브시험(unittest.TestCase):
             жол_Тизме.append(str(ЖОЛ))
         Команда = [sys.executable, str(컴파일러), '--target', максат, '--entry', '시험.Жүргүзүү', '-o', str(self.каталог_маани / 'native')]
         if 내보냄 is not None: Команда += ['--export', 내보냄]
-        결과 = subprocess.run(Команда + жол_Тизме,
+        натыйжа = subprocess.run(Команда + жол_Тизме,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
-            self.assertEqual(결과.returncode, 0, 결과.stderr.decode('utf-8'))
+        if ийгилик:
+            self.assertEqual(натыйжа.returncode, 0, натыйжа.stderr.decode('utf-8'))
         else:
-            self.assertNotEqual(결과.returncode, 0)
-            self.assertIn('тургузуу_башат Ката'.encode(), 결과.stderr)
-        return 결과
+            self.assertNotEqual(натыйжа.returncode, 0)
+            self.assertIn('тургузуу_башат Ката'.encode(), натыйжа.stderr)
+        return натыйжа
 
     def 실행결과(self):
         return subprocess.run([str(self.каталог_маани / 'native')], timeout=5).returncode
@@ -131,9 +131,9 @@ class 네이티브시험(unittest.TestCase):
 
     def test_wide지역변수(self):
         선언 = '\n'.join('int маани{} = {};'.format(индекс, индекс) for индекс in range(270))
-        덧셈 = '+'.join('маани{}'.format(индекс) for индекс in range(270))
+        кошумчалоо = '+'.join('маани{}'.format(индекс) for индекс in range(270))
         self.자바대조('public class 시험 { public static int Жүргүзүү() {' + 선언 +
-                    'маани_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'маани269 += 300; return (' + кошумчалоо + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
-                self.тургузуу_башат('public class 시험 { ' + 몸체 + ' }', 성공=False)
+                self.тургузуу_башат('public class 시험 { ' + 몸체 + ' }', ийгилик=False)
 
     def test_실패시기존출력보존(self):
         Чыгыш = self.каталог_маани / 'native'
         Чыгыш.write_bytes(b'original-output')
-        self.тургузуу_башат('public class 시험 { public static int Жүргүзүү() { return missing; } }', 성공=False)
+        self.тургузуу_башат('public class 시험 { public static int Жүргүзүү() { return missing; } }', ийгилик=False)
         self.assertEqual(Чыгыш.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.каталог_маани / 'native')]))
         # колдонуучу ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.тургузуу_башат('public class 시험 { public static int Жүргүзүү() { return түзмөк_маани.포트읽기(1); } }',
-                    {'түзмөк_маани': 'public class түзмөк_маани { public static native int 포트읽기(int маани); }'}, 성공=False, максат='user')
+                    {'түзмөк_маани': 'public class түзмөк_маани { public static native int 포트읽기(int маани); }'}, ийгилик=False, максат='user')
 
     def test_내보내기검증(self):
         Булак = 'public class 시험 { public static int Жүргүзүү() { return 0; } static int 호출(int маани) { return маани; } }'
         self.тургузуу_башат(Булак, максат='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.каталог_маани / 'native')]))
-        self.тургузуу_башат(Булак, 성공=False, 내보냄='bad;name=시험.호출')
-        self.тургузуу_башат(Булак, 성공=False, 내보냄='missing=시험.없음')
+        self.тургузуу_башат(Булак, ийгилик=False, 내보냄='bad;name=시험.호출')
+        self.тургузуу_башат(Булак, ийгилик=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

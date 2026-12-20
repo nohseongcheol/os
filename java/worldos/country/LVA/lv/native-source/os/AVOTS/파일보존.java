@@ -15,15 +15,15 @@ public final class 파일보존 {
     }
     static boolean čeks_tabula() {
         for (int Fails = 0; Fails < 8; Fails++) {
-            int 길이 = 0;
+            int garums = 0;
             for (int 칸 = 0; 칸 < 64; 칸++) atmiņa_failu_sistēma.Nosaukums[칸] = Fails_tabula[Fails * 72 + 칸];
-            while (길이 < 64 && atmiņa_failu_sistēma.Nosaukums[길이] != 0) 길이++;
-            if (길이 == 0) continue;
-            if (!atmiņa_failu_sistēma.čeks_nosaukums(atmiņa_failu_sistēma.Nosaukums, 길이)
+            while (garums < 64 && atmiņa_failu_sistēma.Nosaukums[garums] != 0) garums++;
+            if (garums == 0) continue;
+            if (!atmiņa_failu_sistēma.čeks_nosaukums(atmiņa_failu_sistēma.Nosaukums, garums)
                 || tabula_vesels_skaitlis(Fails * 72 + 64) < 0 || tabula_vesels_skaitlis(Fails * 72 + 64) > 16384) return false;
             for (int priekšējā_VALUE = 0; priekšējā_VALUE < Fails; priekšējā_VALUE++) {
-                boolean 같음 = Fails_tabula[priekšējā_VALUE * 72 + 길이] == 0;
-                for (int 칸 = 0; 칸 < 길이; 칸++) if (Fails_tabula[priekšējā_VALUE * 72 + 칸] != atmiņa_failu_sistēma.Nosaukums[칸]) 같음 = false;
+                boolean 같음 = Fails_tabula[priekšējā_VALUE * 72 + garums] == 0;
+                for (int 칸 = 0; 칸 < garums; 칸++) if (Fails_tabula[priekšējā_VALUE * 72 + 칸] != atmiņa_failu_sistēma.Nosaukums[칸]) 같음 = false;
                 if (같음) return false;
             }
         }
@@ -70,9 +70,9 @@ public final class 파일보존 {
             SMS_Terminālis.Rakstīt("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         atmiņas_ierīce_paziņa.informācijas_tehnoloģija_Aktīvs_9e72441a = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { SMS_Terminālis.Rakstīt("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int pirmais = 보존본검사(0), otrais = 보존본검사(1);
+        if (pirmais < 0 && otrais < 0) { SMS_Terminālis.Rakstīt("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = pirmais >= otrais ? 0 : 1; 세대번호 = pirmais >= otrais ? pirmais : otrais;
         if (Noslodze(현재보존본) < 0) {
             SMS_Terminālis.Rakstīt("STORE read failed; halted to preserve files\n"); ierīce_VALUE.정지();
         }

@@ -24,7 +24,7 @@ def kurema_Urusobemiyoboro_48d29d6d(기준경로, 시언어번역기, gushyingur
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        gukora_ibwiriza([gushyingura_igikoresho, 'rcs', 새라이브러리] + aho_ijya_Dosiye)
-        새라이브러리.replace(isomero)
+        Isomero_rishya=Path(임시경로)/'libnetwork.a'
+        gukora_ibwiriza([gushyingura_igikoresho, 'rcs', Isomero_rishya] + aho_ijya_Dosiye)
+        Isomero_rishya.replace(isomero)
     return isomero

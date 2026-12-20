@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* Latviešu 자료형은 makro_VALUE 별칭이 아닌 독립된 구조체다.
- * adrese(住所)는 도착할 곳, 갈래는 adrese operētājsistēma_VALUE, datogramma(電文)은 경계 있는 통신 자료다. */
+ * adrese(住所)는 도착할 곳, 갈래는 adrese operētājsistēma_VALUE, datogramma(電文)은 robeža 있는 sakars 자료다. */
 enum tīkls_konstante {
     mākonis_saime = 2, Stream_tīkls = 1, datogrammas_ligzda = 2,
     Stream_transporta_protokols = 6, datogramma_protokols = 17,
@@ -38,22 +38,22 @@ typedef char 인터넷통신주소배치검사[(offsetof(struct 인터넷통신�
 extern "C" {
 #endif
 int atvērt_dalībnieks(int adrese_saime, int 통신방식, int nodot_protokols);
-int BIND_adrese(int dalībnieks, const struct 통신주소 *adrese, 통신주소길이형 길이);
-intptr_t sūtīt_datogramma_dati(int dalībnieks, const void *dati, size_t krājums_COUNT, int atlase_VALUE, const struct 통신주소 *adrese, 통신주소길이형 길이);
-intptr_t saņemt_datogramma_dati(int dalībnieks, void *dati, size_t krājums_COUNT, int atlase_VALUE, struct 통신주소 *adrese, 통신주소길이형 *길이);
-int 통신주소읽기(int dalībnieks, struct 통신주소 *adrese, 통신주소길이형 *길이);
-int saziņa_tīkls(int dalībnieks, const struct 통신주소 *adrese, 통신주소길이형 길이);
+int BIND_adrese(int dalībnieks, const struct 통신주소 *adrese, 통신주소길이형 garums);
+intptr_t sūtīt_datogramma_dati(int dalībnieks, const void *dati, size_t krājums_COUNT, int atlase_VALUE, const struct 통신주소 *adrese, 통신주소길이형 garums);
+intptr_t saņemt_datogramma_dati(int dalībnieks, void *dati, size_t krājums_COUNT, int atlase_VALUE, struct 통신주소 *adrese, 통신주소길이형 *garums);
+int 통신주소읽기(int dalībnieks, struct 통신주소 *adrese, 통신주소길이형 *garums);
+int saziņa_tīkls(int dalībnieks, const struct 통신주소 *adrese, 통신주소길이형 garums);
 int 통신연결기다리기(int dalībnieks, int Gaidu_COUNT);
-int akceptēt_tīkla_savienojums(int dalībnieks, struct 통신주소 *adrese, 통신주소길이형 *길이);
+int akceptēt_tīkla_savienojums(int dalībnieks, struct 통신주소 *adrese, 통신주소길이형 *garums);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_connect(int fd, const struct pk_sockaddr *adrese, pk_socklen_t length);
+int pk_listen(int fd, int Gaidu_COUNT);
+int pk_accept(int fd, struct pk_sockaddr *adrese, pk_socklen_t *length);
+int pk_socket(int adrese_saime, int type, int nodot_protokols);
+int pk_bind(int fd, const struct pk_sockaddr *adrese, pk_socklen_t length);
+intptr_t pk_sendto(int fd, const void *dati, size_t byte_COUNT, int Uzstādījumi, const struct pk_sockaddr *adrese, pk_socklen_t length);
+intptr_t pk_recvfrom(int fd, void *dati, size_t byte_COUNT, int Uzstādījumi, struct pk_sockaddr *adrese, pk_socklen_t *length);
+int pk_getsockname(int fd, struct pk_sockaddr *adrese, pk_socklen_t *length);
 #ifdef __cplusplus
 }
 #endif

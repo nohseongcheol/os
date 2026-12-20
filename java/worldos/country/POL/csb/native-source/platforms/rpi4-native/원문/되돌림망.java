@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 첫 네트워크 계층: 단일 커널 안의 IPv4/UDP 루프백 전송.
+/** 첫 네트워크 szëchta: 단일 커널 안의 IPv4/UDP 루프백 전송.
  * 외부 IP는 ENETUNREACH. Ethernet/IP 패킷 드라이버를 대신한다고 표시하지 않는다.
  * 끝점 8개, 끝점당 전문 4개, 전문당 512바이트. 모든 호출은 비차단이다.
  */
@@ -47,9 +47,9 @@ public final class 되돌림망 {
         if (겹침(창구번호)) return -98;
         창구[칸] = 창구번호; 주소[칸] = 망주소; return 0;
     }
-    public static int 자료넣기(int 번호, int 값) {
+    public static int 자료넣기(int 번호, int Wôrtnota) {
         if (번호 < 0 || 번호 >= 512) return -22;
-        전달[번호] = 값 & 255; return 0;
+        전달[번호] = Wôrtnota & 255; return 0;
     }
     public static int 자료읽기(int 번호) { return 번호 >= 0 && 번호 < 512 ? 전달[번호] : -22; }
     public static int 보내기(int 번호, int 망주소, int 창구번호, int 크기) {

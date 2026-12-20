@@ -38,5 +38,173 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "둘": "ክልኤቱ",
+      "둘째": "ካልእ",
+      "언어": "ልሳን",
+      "오른쪽": "የመን",
+      "왼쪽": "ጸጋም",
+      "이름": "ስም",
+      "첫째": "ቀዳሚ",
+      "하나": "አሐዱ",
+      "동작": "ግብር",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_ልሳን"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "동작": [
+      "ግብር",
+      "wikt-native/Ge'ez"
+    ],
+    "둘": [
+      "ክልኤቱ",
+      "wikt/two",
+      {
+        "entry_language": "Ge'ez",
+        "form": "*kilʾ-",
+        "language": "sem-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "ካልእ",
+      "wikt/second"
+    ],
+    "언어": [
+      "ልሳን",
+      "wikt/language",
+      {
+        "entry_language_code": "gez",
+        "form": "*lišān-",
+        "language": "sem-pro",
+        "relation": "inherited"
+      }
+    ],
+    "오른쪽": [
+      "የመን",
+      "panlex/207/gez-000/199"
+    ],
+    "왼쪽": [
+      "ጸጋም",
+      "panlex/207/gez-000/200"
+    ],
+    "이름": [
+      "ስም",
+      "panlex/207/gez-000/207",
+      {
+        "entry_language": "Ge'ez",
+        "form": "*šim-",
+        "language": "sem-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "ቀዳሚ",
+      "wikt/first"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "አሐዱ",
+      "wikt/one",
+      {
+        "entry_language": "Ge'ez",
+        "form": "*ʾaḥad-",
+        "language": "sem-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Ge'ez/ግብር": {
+      "url": "https://en.wiktionary.org/wiki/%E1%8C%8D%E1%89%A5%E1%88%AD#Ge%27ez",
+      "language": "gez"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_ልሳን",
+      "subject_role": "언어",
+      "attestation": [
+        "ልሳን",
+        "wikt/language",
+        {
+          "entry_language_code": "gez",
+          "form": "*lišān-",
+          "language": "sem-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

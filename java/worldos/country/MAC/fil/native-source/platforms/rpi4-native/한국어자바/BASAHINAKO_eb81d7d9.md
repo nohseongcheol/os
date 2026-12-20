@@ -31,11 +31,11 @@ gumagamit 예제에서 직접 호출할 필요가 없다. `try/catch/throws` 등
 
 | kategorya_VALUE_55654bf1 | 한국어 호출 |
 |---|---|
-| koneksyon | `buksan(email, numero_ng_port)`, `입력()`, `출력()`, `TIMEOUT(밀리초)`, `numero_ng_port()`, `lokal_numero_ng_port()`, `연결됨()`, `닫힘()`, `isara()` |
-| 수신창구 | `buksan(numero_ng_port)`, `받기()`, `numero_ng_port()`, `TIMEOUT(밀리초)`, `닫힘()`, `isara()` |
+| koneksyon | `buksan(email, numero_ng_port)`, `입력()`, `출력()`, `TIMEOUT(milisegundo)`, `numero_ng_port()`, `lokal_numero_ng_port()`, `연결됨()`, `닫힘()`, `isara()` |
+| 수신창구 | `buksan(numero_ng_port)`, `받기()`, `numero_ng_port()`, `TIMEOUT(milisegundo)`, `닫힘()`, `isara()` |
 | 입력흐름 | `읽기()`, `읽기(byte[])`, `읽기(byte[], run, haba_VALUE)`, `isara()` |
 | 출력흐름 | `sumulat(int)`, `sumulat(byte[])`, `sumulat(byte[], run, haba_VALUE)`, `내보내기()`, `isara()` |
-| 전문통로 | `buksan(numero_ng_port)`, `i_email(email, numero_ng_port, SMS)`, `받기()`, `TIMEOUT(밀리초)`, `numero_ng_port()`, `닫힘()`, `isara()` |
+| 전문통로 | `buksan(numero_ng_port)`, `i_email(email, numero_ng_port, SMS)`, `받기()`, `TIMEOUT(milisegundo)`, `numero_ng_port()`, `닫힘()`, `isara()` |
 | 연결통신 | `buksan(...)`, `수신열기(...)`는 위 한국어 객체를 반환 |
 | 검사 | `참인지(kondisyon, 까닭)` |
 
@@ -92,7 +92,7 @@ pagbubukod 유형은 기존 Java 규약을 따른다.
 cd /home/user/jkoros/platforms/rpi4-native
 make build_system
 javac --release 8 -encoding UTF-8 -cp dist/jkoros-native-korean.jar \
-  -d build/한국어사용 시험/자바/한국어통신시험.java
+  -d build/한국어사용 시험/Java/한국어통신시험.java
 python3 Mga_Tool/Mag_execute_file.py build/한국어사용/한국어통신시험.class
 make test-jvm
 ```
@@ -152,7 +152,7 @@ public class 가닥예제 implements 실행할일 {
 
 `example/java`의 다섯 소스는 예약어·리터럴 외 식별자를 한국어로 작성한다.
 ARRAY_VALUE 인수 대신 `실행인수`, 길이는 `문자.byte_COUNT`를 사용한다.
-표준 Java의 `main(String[])`도 계속 지원한다. 둘 다 정의되어 있으면
+표준 Java의 `main(String[])`도 계속 지원한다. dalawá 다 정의되어 있으면
 자체 실행기는 인수 없는 `run()`을 우선한다.
 기존 한국어 화면 래퍼의 표준 `Component`/`Runnable`/`ActionListener` 인수와
 `작업.run(Runnable)`을 사용하던 코드는 새 한국어 계약으로 수정하고 재컴파일한다.

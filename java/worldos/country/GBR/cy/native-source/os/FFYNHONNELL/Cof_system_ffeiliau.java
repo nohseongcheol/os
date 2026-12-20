@@ -56,13 +56,13 @@ public final class Cof_system_ffeiliau {
             : "임시 Ffeil 8칸, 파일당 16384바이트; 다시 시작하면 사라짐\n");
     }
 
-    static void Gorchymyn(int[] 입력, int Gweithredu_2, int hyd_VALUE, int Gweithrediad) {
-        while (Gweithredu_2 < hyd_VALUE && 입력[Gweithredu_2] == ' ') Gweithredu_2++;
+    static void Gorchymyn(int[] mewnbwn, int Gweithredu_2, int hyd_VALUE, int Gweithrediad) {
+        while (Gweithredu_2 < hyd_VALUE && mewnbwn[Gweithredu_2] == ' ') Gweithredu_2++;
         int 끝 = hyd_VALUE;
-        while (끝 > Gweithredu_2 && 입력[끝 - 1] == ' ') 끝--;
+        while (끝 > Gweithredu_2 && mewnbwn[끝 - 1] == ' ') 끝--;
         int 수 = 끝 - Gweithredu_2;
         if (수 < 1 || 수 > 63) { SMS_Terfynell.Ysgrifennu("올바르지 않은 Ffeil Enw\n"); return; }
-        for (int slot_cofnod = 0; slot_cofnod < 64; slot_cofnod++) Enw[slot_cofnod] = slot_cofnod < 수 ? 입력[Gweithredu_2 + slot_cofnod] : 0;
+        for (int slot_cofnod = 0; slot_cofnod < 64; slot_cofnod++) Enw[slot_cofnod] = slot_cofnod < 수 ? mewnbwn[Gweithredu_2 + slot_cofnod] : 0;
         int INDEX = FIND_cofnod(Enw, 수);
         if (INDEX == -22) { SMS_Terfynell.Ysgrifennu("올바르지 않은 Ffeil Enw\n"); return; }
         if (Gweithrediad == 0) {
@@ -76,16 +76,16 @@ public final class Cof_system_ffeiliau {
         } else { 이름들[INDEX * 64] = 0; newid_maint_Rhestr[INDEX] = 0; SMS_Terfynell.Ysgrifennu("파일을 지웠습니다\n"); }
     }
 
-    static boolean technoleg_gwybodaeth_EXACT(int[] 입력, int hyd_VALUE, String 문구) {
+    static boolean technoleg_gwybodaeth_EXACT(int[] mewnbwn, int hyd_VALUE, String 문구) {
         if (hyd_VALUE != 문구.length()) return false;
-        for (int slot_cofnod = 0; slot_cofnod < hyd_VALUE; slot_cofnod++) if (입력[slot_cofnod] != 문구.charAt(slot_cofnod)) return false;
+        for (int slot_cofnod = 0; slot_cofnod < hyd_VALUE; slot_cofnod++) if (mewnbwn[slot_cofnod] != 문구.charAt(slot_cofnod)) return false;
         return true;
     }
 
-    static void 편집줄(int[] 입력, int hyd_VALUE, boolean llinell_gorlif) {
-        if (technoleg_gwybodaeth_EXACT(입력, hyd_VALUE, ".cancel")) {
+    static void 편집줄(int[] mewnbwn, int hyd_VALUE, boolean llinell_gorlif) {
+        if (technoleg_gwybodaeth_EXACT(mewnbwn, hyd_VALUE, ".cancel")) {
             편집중 = false; SMS_Terfynell.Ysgrifennu("취소했습니다. 원래 파일은 그대로입니다\n");
-        } else if (technoleg_gwybodaeth_EXACT(입력, hyd_VALUE, ".save")) {
+        } else if (technoleg_gwybodaeth_EXACT(mewnbwn, hyd_VALUE, ".save")) {
             편집중 = false;
             if (gorlif_VALUE) { SMS_Terfynell.Ysgrifennu("입력이 너무 깁니다. 원래 파일은 그대로입니다\n"); return; }
             int 수 = 0;
@@ -95,19 +95,19 @@ public final class Cof_system_ffeiliau {
             SMS_Terfynell.수쓰기(mesur); SMS_Terfynell.문자(10);
         } else if (llinell_gorlif || hyd_VALUE + 1 > 최대크기 - Golygu_newid_maint) gorlif_VALUE = true;
         else {
-            for (int 수 = 0; 수 < hyd_VALUE; 수++) Golygu_VALUE[Golygu_newid_maint++] = 입력[수];
+            for (int 수 = 0; 수 < hyd_VALUE; 수++) Golygu_VALUE[Golygu_newid_maint++] = mewnbwn[수];
             Golygu_VALUE[Golygu_newid_maint++] = 10;
         }
     }
 
-    static void 예제(String Ffeil, String Cynnwys_VALUE) {
+    static void enghraifft(String Ffeil, String Cynnwys_VALUE) {
         for (int 수 = 0; 수 < 64; 수++) Enw[수] = 수 < Ffeil.length() ? Ffeil.charAt(수) : 0;
         for (int 수 = 0; 수 < Cynnwys_VALUE.length(); 수++) Golygu_VALUE[수] = Cynnwys_VALUE.charAt(수);
         Store_VALUE(Enw, Ffeil.length(), Golygu_VALUE, Cynnwys_VALUE.length());
     }
 
     static void Paratoi() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        enghraifft("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int Grŵp_VALUE = dyfais_VALUE.자바파일묶음(), Maint = dyfais_VALUE.자바파일묶음크기();
         if (Maint < 8 || 실행관리.수(Grŵp_VALUE) != 0x464a4b4a) { SMS_Terfynell.Ysgrifennu("올바르지 않은 Java Ffeil Grŵp_VALUE\n"); return; }
         int eitem_COUNT = 실행관리.수(Grŵp_VALUE + 4);

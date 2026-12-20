@@ -51,7 +51,7 @@ class 통신다리:
         자신.접속자들 = [None, None]
         자신.대기중 = [bytearray(), bytearray()]
         자신.이더넷자료 = bytearray(); 자신.직렬전문 = bytearray(); 자신.탈출됨 = 자신.잘못됨 = False
-        자신.멈춤사건 = threading.Event(); 자신.오류 = None
+        자신.멈춤사건 = threading.Event(); 자신.Pantja = None
         자신.커널수신틀수 = 자신.커널발신틀수 = 0
         자신.작업가닥 = threading.Thread(target=자신.순환, daemon=True)
         자신.작업가닥.start()
@@ -152,7 +152,7 @@ class 통신다리:
                 if any(len(둘째값) > 1024 * 1024 for 둘째값 in 자신.대기중):
                     raise RuntimeError('SLIP bridge queue exhausted')
         except Exception as 보조항목:
-            if not 자신.멈춤사건.is_set(): 자신.오류 = str(보조항목)
+            if not 자신.멈춤사건.is_set(): 자신.Pantja = str(보조항목)
 
     def 닫기(자신):
         자신.멈춤사건.set(); 자신.작업가닥.join(timeout=2)

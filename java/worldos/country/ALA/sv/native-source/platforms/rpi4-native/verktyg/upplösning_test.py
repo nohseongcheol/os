@@ -15,10 +15,10 @@ from Dator_vy import EXAKT_värde
 from köra_kommando import åtgärd_rot
 
 
-def upplösning_test(너비, 높이, KR_väg):
+def upplösning_test(bredd, höjd, KR_väg):
     with socket.socket() as 임시:
         임시.bind(('127.0.0.1', 0)); portnummer = 임시.getsockname()[1]
-    storlek_SMS = '{}x{}'.format(너비, 높이)
+    storlek_SMS = '{}x{}'.format(bredd, höjd)
     Process_värde = subprocess.Popen(['python3', str(åtgärd_rot/'verktyg/köra_kommando.py'), '--desktop', '--network', '--port', '0',
         '--ftp-port', str(portnummer), '--resolution', storlek_SMS], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
     väljare_a916db4e = selectors.DefaultSelector(); väljare_a916db4e.register(Process_värde.stdout, selectors.EVENT_READ)
@@ -51,8 +51,8 @@ def upplösning_test(너비, 높이, KR_väg):
 
     def bitmapp_BILD():
         # 비증분 요청의 모든 사각형을 합친다. 각 화소의 stride도 verklig_data 너비를 쓴다.
-        fjärr_värde.sendall(struct.pack('>BBHHHH', 3, 0, 0, 0, 너비, 높이))
-        ritning_värde = Image.new('RGB', (너비, 높이)); yta_värde = 0
+        fjärr_värde.sendall(struct.pack('>BBHHHH', 3, 0, 0, 0, bredd, höjd))
+        ritning_värde = Image.new('RGB', (bredd, höjd)); yta_värde = 0
         while True:
             variant_värde = EXAKT_värde(fjärr_värde, 1)[0]
             if variant_värde == 2: continue
@@ -62,19 +62,19 @@ def upplösning_test(너비, 높이, KR_väg):
             objekt_ANTAL = struct.unpack('>H', EXAKT_värde(fjärr_värde, 3)[1:])[0]
             for _ in range(objekt_ANTAL):
                 가로, bransch_placera, 폭, längd_värde, kodning_värde = struct.unpack('>HHHHi', EXAKT_värde(fjärr_värde, 12))
-                assert kodning_värde == 0 and 가로+폭 <= 너비 and bransch_placera+längd_värde <= 높이
+                assert kodning_värde == 0 and 가로+폭 <= bredd and bransch_placera+längd_värde <= höjd
                 ritning_värde.paste(Image.frombytes('RGB', (폭, längd_värde), EXAKT_värde(fjärr_värde, 폭*längd_värde*4), 'raw', 'BGRX'), (가로, bransch_placera))
                 yta_värde += 폭*längd_värde
             if yta_värde:
-                assert yta_värde == 너비*높이, yta_värde
+                assert yta_värde == bredd*höjd, yta_värde
                 return ritning_värde
 
-    def check_bildpunkt(koordinat_värde, 색):
+    def check_bildpunkt(koordinat_värde, färg):
         måldatum_värde = time.monotonic()+10
         while True:
             ritning_värde = bitmapp_BILD()
-            if ritning_värde.getpixel(koordinat_värde) == 색: return ritning_värde
-            if time.monotonic() > måldatum_värde: raise AssertionError((koordinat_värde, ritning_värde.getpixel(koordinat_värde), 색))
+            if ritning_värde.getpixel(koordinat_värde) == färg: return ritning_värde
+            if time.monotonic() > måldatum_värde: raise AssertionError((koordinat_värde, ritning_värde.getpixel(koordinat_värde), färg))
 
     def Upload_Filer(Namn, data): Överför_värde.storbinary('STOR '+Namn, io.BytesIO(data))
 
@@ -87,99 +87,99 @@ def upplösning_test(너비, 높이, KR_väg):
         assert EXAKT_värde(fjärr_värde, 12) == b'RFB 003.008\n'; fjärr_värde.sendall(b'RFB 003.008\n')
         assert 1 in EXAKT_värde(fjärr_värde, EXAKT_värde(fjärr_värde, 1)[0]); fjärr_värde.sendall(b'\x01')
         assert EXAKT_värde(fjärr_värde, 4) == b'\0'*4; fjärr_värde.sendall(b'\x01')
-        starttillstånd = EXAKT_värde(fjärr_värde, 24); assert struct.unpack('>HH', starttillstånd[:4]) == (너비, 높이)
+        starttillstånd = EXAKT_värde(fjärr_värde, 24); assert struct.unpack('>HH', starttillstånd[:4]) == (bredd, höjd)
         EXAKT_värde(fjärr_värde, struct.unpack('>I', starttillstånd[20:])[0])
         fjärr_värde.sendall(b'\0\0\0\0'+struct.pack('>BBBBHHHBBB3x', 32, 24, 0, 1, 255, 255, 255, 16, 8, 0))
         fjärr_värde.sendall(struct.pack('>BBHi', 2, 0, 1, 0))
-        check_bildpunkt((너비-1, 높이-1), (24, 32, 48))
+        check_bildpunkt((bredd-1, höjd-1), (24, 32, 48))
         # skärmbild HÖGER 아래까지 이동한다. Föregående_objekt 640×480 gräns_värde 밖에서 X를 누른다.
-        가리키기(40, 60, 1); 가리키기(너비-568+28, 높이-360+12, 1); 가리키기(너비-568+28, 높이-360+12, 0)
-        check_bildpunkt((너비-568, 높이-360), (32, 80, 144))
-        Kör = len(LOG_POST); klick_värde(너비-20, 높이-345); 기다리기(b'TERMINAL FOCUS 1', Kör)
-        check_bildpunkt((너비-568, 높이-360), (24, 32, 48))
+        가리키기(40, 60, 1); 가리키기(bredd-568+28, höjd-360+12, 1); 가리키기(bredd-568+28, höjd-360+12, 0)
+        check_bildpunkt((bredd-568, höjd-360), (32, 80, 144))
+        Kör = len(LOG_POST); klick_värde(bredd-20, höjd-345); 기다리기(b'TERMINAL FOCUS 1', Kör)
+        check_bildpunkt((bredd-568, höjd-360), (24, 32, 48))
         Kör = len(LOG_POST); klick_värde(80, 16); 기다리기(b'TERMINAL FOCUS 1', Kör)
         Shell('ftpd start')
         Överför_värde = ftplib.FTP(); Överför_värde.encoding = 'utf-8'; Överför_värde.connect('127.0.0.1', portnummer, timeout=20); Överför_värde.login()
-        # C gräns_värde 검사는 32비트 unsigned 음수 KONVERTERA_värde·klipp 밖·빈 사각형을 포함한다.
+        # C gräns_värde 검사는 32비트 unsigned Negativ KONVERTERA_värde·klipp 밖·빈 사각형을 포함한다.
         källfil = '''#include <화면규약.h>
 #include <파일규약.h>
 int main(void) {
-    unsigned 너비=화면너비(), 높이=화면높이();
-    if(너비!=WIDTH || 높이!=HEIGHT) return 1;
-    if(Rita_rektangel(너비,높이,0,0,0)) return 2;
-    if(Rita_rektangel(너비,높이-1,1,1,0)!=-22) return 3;
-    if(Rita_rektangel(너비-1,높이,1,1,0)!=-22) return 4;
+    unsigned bredd=화면너비(), höjd=화면높이();
+    if(bredd!=WIDTH || höjd!=HEIGHT) return 1;
+    if(Rita_rektangel(bredd,höjd,0,0,0)) return 2;
+    if(Rita_rektangel(bredd,höjd-1,1,1,0)!=-22) return 3;
+    if(Rita_rektangel(bredd-1,höjd,1,1,0)!=-22) return 4;
     if(Rita_rektangel(-1,0,1,1,0)!=-22) return 5;
     if(Rita_rektangel(0,0,-1,1,0)!=-22) return 6;
-    if(Rita_rektangel(너비-1,높이-1,1,1,0x332211)) return 7;
+    if(Rita_rektangel(bredd-1,höjd-1,1,1,0x332211)) return 7;
     skriva_fil_data(1,"C RESOLUTION PASS\\n",18);
     그림기다리기(); return 0;
 }
-'''.replace('WIDTH', str(너비)).replace('HEIGHT', str(높이))
+'''.replace('WIDTH', str(bredd)).replace('HEIGHT', str(höjd))
         Upload_Filer('test_skärmbild.c', källfil.encode())
         assert 'exit 0' in Shell('cc /test_skärmbild.c -o /test_skärmbild')
         기다리기(b'C RESOLUTION PASS', skicka_SMS('run /test_skärmbild\n'))
-        check_bildpunkt((너비-1, 높이-1), (17, 34, 51))
+        check_bildpunkt((bredd-1, höjd-1), (17, 34, 51))
         기다리기(b'jkoros-native> ', skicka_SMS('q'))
         källfil = '''from Svenska import skärmbild_storlek, Rita_rektangel, 그림기다리기, utmatningsposition, systemfel
-너비, 높이 = skärmbild_storlek()
-assert (너비, 높이) == (WIDTH, HEIGHT)
+bredd, höjd = skärmbild_storlek()
+assert (bredd, höjd) == (WIDTH, HEIGHT)
 try:
-    Rita_rektangel(너비, 높이-1, 1, 1, 0)
+    Rita_rektangel(bredd, höjd-1, 1, 1, 0)
     raise AssertionError("boundary")
 except systemfel as fel:
     assert fel.INDEX == 22
-Rita_rektangel(너비-1, 높이-1, 1, 1, 0x665544)
+Rita_rektangel(bredd-1, höjd-1, 1, 1, 0x665544)
 utmatningsposition("PYTHON RESOLUTION PASS")
 그림기다리기()
-'''.replace('WIDTH', str(너비)).replace('HEIGHT', str(높이))
+'''.replace('WIDTH', str(bredd)).replace('HEIGHT', str(höjd))
         Upload_Filer('test_skärmbild.py', källfil.encode())
         기다리기(b'PYTHON RESOLUTION PASS', skicka_SMS('python /test_skärmbild.py\n'))
-        check_bildpunkt((너비-1, 높이-1), (68, 85, 102))
+        check_bildpunkt((bredd-1, höjd-1), (68, 85, 102))
         기다리기(b'jkoros-native> ', skicka_SMS('q'))
         källfil = '''import Svenska.eget.*;
 public class upplösning_test {
     public static void main(String[] argument) {
-        int 너비=skärmbild.너비(), 높이=skärmbild.높이();
-        if (너비!=WIDTH || 높이!=HEIGHT) throw new status_fel("Storlek");
-        try { skärmbild.rektangel(너비,높이-1,1,1,0); throw new status_fel("klipp"); }
+        int bredd=skärmbild.bredd(), höjd=skärmbild.höjd();
+        if (bredd!=WIDTH || höjd!=HEIGHT) throw new status_fel("Storlek");
+        try { skärmbild.rektangel(bredd,höjd-1,1,1,0); throw new status_fel("klipp"); }
         catch (ogiltig_argument_fel fel) { }
         skärmbild.radera_post(0x302018);
-        skärmbild.rektangel(너비-1,높이-1,1,1,0x998877);
+        skärmbild.rektangel(bredd-1,höjd-1,1,1,0x998877);
         System.out.println("JAVA RESOLUTION PASS");
         skärmbild.기다리기();
     }
 }
-'''.replace('WIDTH', str(너비)).replace('HEIGHT', str(높이))
+'''.replace('WIDTH', str(bredd)).replace('HEIGHT', str(höjd))
         # fel_31f743d2 처리는 värd javac 결과를 eget JVM에 올려 검사한다.
         gräns_källa = KR_väg/'해상도경계시험.java'
         gräns_källa.write_text(källfil.replace('class upplösning_test', 'class 해상도경계시험'))
         subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(åtgärd_rot/'dist/jkoros-native-korean.jar'), '-d', str(KR_väg), str(gräns_källa)])
         Upload_Filer('해상도경계시험.class', (KR_väg/'해상도경계시험.class').read_bytes())
         기다리기(b'JAVA RESOLUTION PASS', skicka_SMS('java 해상도경계시험\n'))
-        check_bildpunkt((너비-1, 높이-1), (119, 136, 153))
+        check_bildpunkt((bredd-1, höjd-1), (119, 136, 153))
         기다리기(b'jkoros-native> ', skicka_SMS('q'))
         # 게스트 javac의 stöd_värde 문법으로 Storlek fråga_värde·radera_post·다섯 argument 그리기를 컴파일한다.
         källfil = '''public class upplösning_test {
     public static void main(String[] argument) {
-        int 너비=Svenska.eget.skärmbild.너비();
-        int 높이=Svenska.eget.skärmbild.높이();
-        if (너비!=WIDTH || 높이!=HEIGHT) return;
+        int bredd=Svenska.eget.skärmbild.bredd();
+        int höjd=Svenska.eget.skärmbild.höjd();
+        if (bredd!=WIDTH || höjd!=HEIGHT) return;
         Svenska.eget.skärmbild.radera_post(3153944);
-        Svenska.eget.skärmbild.rektangel(너비-1,높이-1,1,1,10061943);
+        Svenska.eget.skärmbild.rektangel(bredd-1,höjd-1,1,1,10061943);
         Svenska.eget.utmatningsposition.skriva_rad("JAVA RESOLUTION PASS");
         Svenska.eget.skärmbild.기다리기();
     }
 }
-'''.replace('WIDTH', str(너비)).replace('HEIGHT', str(높이))
+'''.replace('WIDTH', str(bredd)).replace('HEIGHT', str(höjd))
         Upload_Filer('upplösning_test.java', källfil.encode())
         RESULTAT = Shell('javac upplösning_test.java'); assert 'exit 0' in RESULTAT, RESULTAT
         기다리기(b'JAVA RESOLUTION PASS', skicka_SMS('java upplösning_test\n'))
-        check_bildpunkt((너비-1, 높이-1), (119, 136, 153))
+        check_bildpunkt((bredd-1, höjd-1), (119, 136, 153))
         기다리기(b'jkoros-native> ', skicka_SMS('q'))
         Upload_Filer('Swing_test.class', (KR_väg/'Swing_test.class').read_bytes())
         기다리기(b'SWING READY', skicka_SMS('java Swing_test\n'))
-        가로, bransch_placera = (너비-400)//2, (높이-280)//2
+        가로, bransch_placera = (bredd-400)//2, (höjd-280)//2
         ritning_värde = check_bildpunkt((가로, bransch_placera), (32, 80, 144))
         ritning_värde.save(str(KR_väg/(storlek_SMS+'.png')))
         Kör = len(LOG_POST); klick_värde(가로+80, bransch_placera+155)
@@ -205,9 +205,9 @@ def Kör():
         for ogiltig_värde in ('0x0', '639x480', '1920x1081', '1921x1080', '1920*1080'):
             RESULTAT = subprocess.run(['python3', str(åtgärd_rot/'verktyg/köra_kommando.py'), '--resolution', ogiltig_värde], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             assert RESULTAT.returncode == 2 and b'--resolution' in RESULTAT.stderr
-        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(KR_väg), str(åtgärd_rot/'tester/자바/Swing_test.java')])
-        for 너비, 높이 in ((1920,1080), (1280,720), (640,480)):
-            upplösning_test(너비, 높이, KR_väg); LOG_POST['resolutions'].append([너비, 높이])
+        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(KR_väg), str(åtgärd_rot/'tester/Java/Swing_test.java')])
+        for bredd, höjd in ((1920,1080), (1280,720), (640,480)):
+            upplösning_test(bredd, höjd, KR_väg); LOG_POST['resolutions'].append([bredd, höjd])
         LOG_POST.update(passed=True, linux_loaded=False, physical_board_tested=False,
             checks=['RFB actual geometry and full-frame RGB32 pixels', 'terminal drag and close at bottom right',
                     'guest cc/javac and Python: Korean size API, last pixel, rejected out-of-bounds drawing',

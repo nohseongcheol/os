@@ -38,5 +38,259 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "སྒྲིག_བཀོད",
+      "오류": "ནོར_འཁྲུལ",
+      "크기": "ཆེ_ཆུང",
+      "파일": "ཡིག_ཆ",
+      "도구": "ལག_ཆའི_སྒམ",
+      "취소": "རྩིས_མེད",
+      "파일명": "ཡིག_ཆའི_མིང",
+      "거리": "ཐག",
+      "동작": "ལས",
+      "둘": "གཉིས",
+      "모양": "དབྱིབས",
+      "비트": "གནས",
+      "언어": "སྐད",
+      "오른쪽": "གཡས",
+      "왼쪽": "གཡོན",
+      "이름": "མིང",
+      "하나": "གཅིག",
+      "기호": "རྟགས",
+      "까닭": "རྒྱུ",
+      "단어": "ཚིག",
+      "뜻": "དོན",
+      "색": "མདོག",
+      "통신": "བརྡ",
+      "확장": "སྲིད",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_ཚིག",
+      "test_언어": "test_སྐད"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "거리": [
+      "ཐག",
+      "wikt/distance"
+    ],
+    "기호": [
+      "རྟགས",
+      "wikt-native/Tibetan"
+    ],
+    "까닭": [
+      "རྒྱུ",
+      "wikt-native/Tibetan"
+    ],
+    "단어": [
+      "ཚིག",
+      "plm/27961480/bod-000"
+    ],
+    "동작": [
+      "ལས",
+      "wikt/action"
+    ],
+    "둘": [
+      "གཉིས",
+      "wikt/two",
+      {
+        "entry_language": "Tibetan",
+        "form": "*kV-ni-s",
+        "language": "sit-pro",
+        "relation": "inherited"
+      }
+    ],
+    "뜻": [
+      "དོན",
+      "wikt-native/Tibetan"
+    ],
+    "모양": [
+      "དབྱིབས",
+      "wikt/shape"
+    ],
+    "비트": [
+      "གནས",
+      "wikt/bit",
+      {
+        "entry_language_code": "bo",
+        "form": "*na",
+        "language": "sit-pro",
+        "relation": "inherited"
+      }
+    ],
+    "색": [
+      "མདོག",
+      "wikt-native/Tibetan"
+    ],
+    "언어": [
+      "སྐད",
+      "wikt/language"
+    ],
+    "오른쪽": [
+      "གཡས",
+      "wikt/right"
+    ],
+    "왼쪽": [
+      "གཡོན",
+      "wikt/left"
+    ],
+    "이름": [
+      "མིང",
+      "wikt/name",
+      {
+        "entry_language_code": "bo",
+        "form": "*r-meŋ",
+        "language": "sit-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "통신": [
+      "བརྡ",
+      "wikt-native/Tibetan"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "གཅིག",
+      "wikt/one",
+      {
+        "entry_language": "Tibetan",
+        "form": "*kV-tek",
+        "language": "sit-pro",
+        "relation": "inherited"
+      }
+    ],
+    "확장": [
+      "སྲིད",
+      "wikt-native/Tibetan"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "wikt-native/Tibetan/རྟགས": {
+      "url": "https://en.wiktionary.org/wiki/%E0%BD%A2%E0%BE%9F%E0%BD%82%E0%BD%A6#Tibetan",
+      "language": "bo"
+    },
+    "wikt-native/Tibetan/རྒྱུ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%BD%A2%E0%BE%92%E0%BE%B1%E0%BD%B4#Tibetan",
+      "language": "bo"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt/action": {
+      "url": "https://en.wiktionary.org/wiki/action#English"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Tibetan/དོན": {
+      "url": "https://en.wiktionary.org/wiki/%E0%BD%91%E0%BD%BC%E0%BD%93#Tibetan",
+      "language": "bo"
+    },
+    "wikt/shape": {
+      "url": "https://en.wiktionary.org/wiki/shape#English"
+    },
+    "wikt/bit": {
+      "url": "https://en.wiktionary.org/wiki/bit#English"
+    },
+    "wikt-native/Tibetan/མདོག": {
+      "url": "https://en.wiktionary.org/wiki/%E0%BD%98%E0%BD%91%E0%BD%BC%E0%BD%82#Tibetan",
+      "language": "bo"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Tibetan/བརྡ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%BD%96%E0%BD%A2%E0%BE%A1#Tibetan",
+      "language": "bo"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt-native/Tibetan/སྲིད": {
+      "url": "https://en.wiktionary.org/wiki/%E0%BD%A6%E0%BE%B2%E0%BD%B2%E0%BD%91#Tibetan",
+      "language": "bo"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ཚིག",
+      "subject_role": "단어",
+      "attestation": [
+        "ཚིག",
+        "plm/27961480/bod-000"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_སྐད",
+      "subject_role": "언어",
+      "attestation": [
+        "སྐད",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

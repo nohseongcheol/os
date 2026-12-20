@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""실제 QEMU/VNC에서 화면 크기·경계·창 이동·Swing·언어별 그리기를 검사한다."""
+"""실제 QEMU/VNC에서 𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮 크기·경계·창 이동·Swing·언어별 그리기를 검사한다."""
 import ftplib
 import hashlib
 import io
@@ -92,7 +92,7 @@ def 해상도시험(너비, 높이, 결과경로):
         원격.sendall(b'\0\0\0\0'+struct.pack('>BBBBHHHBBB3x', 32, 24, 0, 1, 255, 255, 255, 16, 8, 0))
         원격.sendall(struct.pack('>BBHi', 2, 0, 1, 0))
         화소확인((너비-1, 높이-1), (24, 32, 48))
-        # 화면 오른쪽 아래까지 이동한다. 이전 640×480 경계 밖에서 X를 누른다.
+        # 𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮 오른쪽 아래까지 이동한다. 이전 640×480 경계 밖에서 X를 누른다.
         가리키기(40, 60, 1); 가리키기(너비-568+28, 높이-360+12, 1); 가리키기(너비-568+28, 높이-360+12, 0)
         화소확인((너비-568, 높이-360), (32, 80, 144))
         시작 = len(기록); 클릭(너비-20, 높이-345); 기다리기(b'TERMINAL FOCUS 1', 시작)
@@ -140,14 +140,14 @@ except 운영체제오류 as 오류:
         원문 = '''import 한국어.자체.*;
 public class 해상도시험 {
     public static void main(String[] 인수) {
-        int 너비=화면.너비(), 높이=화면.높이();
+        int 너비=𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮.너비(), 높이=𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮.높이();
         if (너비!=WIDTH || 높이!=HEIGHT) throw new 상태예외("크기");
-        try { 화면.사각형(너비,높이-1,1,1,0); throw new 상태예외("범위"); }
+        try { 𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮.사각형(너비,높이-1,1,1,0); throw new 상태예외("범위"); }
         catch (잘못된인수예외 오류) { }
-        화면.지우기(0x302018);
-        화면.사각형(너비-1,높이-1,1,1,0x998877);
+        𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮.지우기(0x302018);
+        𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮.사각형(너비-1,높이-1,1,1,0x998877);
         System.out.println("JAVA RESOLUTION PASS");
-        화면.기다리기();
+        𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮.기다리기();
     }
 }
 '''.replace('WIDTH', str(너비)).replace('HEIGHT', str(높이))
@@ -162,13 +162,13 @@ public class 해상도시험 {
         # 게스트 javac의 지원 문법으로 크기 조회·지우기·다섯 인수 그리기를 컴파일한다.
         원문 = '''public class 해상도시험 {
     public static void main(String[] 인수) {
-        int 너비=한국어.자체.화면.너비();
-        int 높이=한국어.자체.화면.높이();
+        int 너비=한국어.자체.𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮.너비();
+        int 높이=한국어.자체.𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮.높이();
         if (너비!=WIDTH || 높이!=HEIGHT) return;
-        한국어.자체.화면.지우기(3153944);
-        한국어.자체.화면.사각형(너비-1,높이-1,1,1,10061943);
+        한국어.자체.𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮.지우기(3153944);
+        한국어.자체.𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮.사각형(너비-1,높이-1,1,1,10061943);
         한국어.자체.출력.줄쓰기("JAVA RESOLUTION PASS");
-        한국어.자체.화면.기다리기();
+        한국어.자체.𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮.기다리기();
     }
 }
 '''.replace('WIDTH', str(너비)).replace('HEIGHT', str(높이))
@@ -205,7 +205,7 @@ def 시작():
         for 잘못된값 in ('0x0', '639x480', '1920x1081', '1921x1080', '1920*1080'):
             결과 = subprocess.run(['python3', str(기준/'도구/실행.py'), '--resolution', 잘못된값], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             assert 결과.returncode == 2 and b'--resolution' in 결과.stderr
-        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(결과경로), str(기준/'시험/자바/스윙시험.java')])
+        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(결과경로), str(기준/'시험/Java/스윙시험.java')])
         for 너비, 높이 in ((1920,1080), (1280,720), (640,480)):
             해상도시험(너비, 높이, 결과경로); 기록['resolutions'].append([너비, 높이])
         기록.update(passed=True, linux_loaded=False, physical_board_tested=False,

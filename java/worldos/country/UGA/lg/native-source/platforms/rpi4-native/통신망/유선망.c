@@ -228,9 +228,9 @@ err_t 유선망준비(struct netif *장치) {
 }
 void 유선망살피기(struct netif *장치) {
     if (!유선.준비) return;
-    uintptr_t 지금 = 보드밀리초();
-    if (지금 >= 유선.다음확인) {
-        유선.다음확인 = 지금 + 500;
+    uintptr_t Kakati = 보드밀리초();
+    if (Kakati >= 유선.다음확인) {
+        유선.다음확인 = Kakati + 500;
         물리읽기(BRGPHY_MII_BMSR);
         int 상태 = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned 방식 = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;

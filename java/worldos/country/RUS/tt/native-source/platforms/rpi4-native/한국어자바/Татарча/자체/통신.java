@@ -31,8 +31,8 @@ public final class 통신 {
         } catch (java.io.IOException Хата) { throw 예외변환.К_Ч(Хата); }
         catch (RuntimeException Хата) { throw 예외변환.үтәргә_команда(Хата); }
     }
-    public static void КӨТҮВАКЫТЫЧЫГУ(DatagramSocket 종단, int 밀리초) throws 입출력예외 {
-        try { 종단.setSoTimeout(밀리초);
+    public static void КӨТҮВАКЫТЫЧЫГУ(DatagramSocket 종단, int миллисекунд) throws 입출력예외 {
+        try { 종단.setSoTimeout(миллисекунд);
         } catch (java.io.IOException Хата) { throw 예외변환.К_Ч(Хата); }
         catch (RuntimeException Хата) { throw 예외변환.үтәргә_команда(Хата); }
     }

@@ -37,9 +37,9 @@ public final class əlavə_qurğu_şin_menecer {
     }
 
     public cihaz_VALUE FIND_daxiletmə(int təchizatçı_identifikator, int cihaz_identifikator) {
-        for (cihaz_VALUE 후보 : Cihazlar_Siyahı) {
-            if (후보.təchizatçı_identifikator == təchizatçı_identifikator && 후보.cihaz_identifikator == cihaz_identifikator) {
-                return 후보;
+        for (cihaz_VALUE namizəd : Cihazlar_Siyahı) {
+            if (namizəd.təchizatçı_identifikator == təchizatçı_identifikator && namizəd.cihaz_identifikator == cihaz_identifikator) {
+                return namizəd;
             }
         }
         return null;

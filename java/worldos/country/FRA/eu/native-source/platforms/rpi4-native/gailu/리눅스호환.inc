@@ -32,7 +32,7 @@ static intptr_t 리눅스체계호출(erabiltzaile_marko *fitxategi_sarrera) {
     case 113: {                           /* clock_gettime, MONOTONIC only */
         if (fitxategi_sarrera->izena_eman_datuak[0] != 1) return -22;
         if (!erabiltzaile_barruti(fitxategi_sarrera->izena_eman_datuak[1], 16, 1)) return -14;
-        uint64_t 밀리초 = 보드밀리초(), balio[2] = {밀리초 / 1000, (밀리초 % 1000) * 1000000};
+        uint64_t milisegundo = 보드밀리초(), balio[2] = {milisegundo / 1000, (milisegundo % 1000) * 1000000};
         memcpy((void *)fitxategi_sarrera->izena_eman_datuak[1], balio, sizeof(balio)); return 0;
     }
     case 172:                             /* getpid */

@@ -40,7 +40,7 @@ Quell_Bamstruktur·Build_System·부트 JDK 경로에 공백을 허용하지 않
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI Bibliothéik
-- `jkoros-openjdk-build.json`: Phas_VALUE·Befeel·Quell_Bamstruktur 식별 Hash_Fichier·성공/Feeler_VALUE·ABI 검사
+- `jkoros-openjdk-build.json`: Phas_VALUE·Befeel·Quell_Bamstruktur 식별 Hash_Fichier·Erfolleg/Feeler_VALUE·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 LOG_VALUE
 
 실패하면 Schluss_App 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -82,7 +82,7 @@ java·libjvm 해시가 일치하는지도 확인한 결과다.
 [ausféieren_Befeel 시험](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 ausféieren_Befeel 시험은 새로 빌드한 java/javac로 한글 Quell_Bamstruktur, long/double, UTF-8 Fichier,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 aktuell_Daten JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 aktuell_Daten JFrame Ecran 시험을 뜻하지 않는다.
 Linux에서 한 시험이 자체 Kernel_VALUE 시험으로 바뀌는 것은 아니다.
 
 ```sh

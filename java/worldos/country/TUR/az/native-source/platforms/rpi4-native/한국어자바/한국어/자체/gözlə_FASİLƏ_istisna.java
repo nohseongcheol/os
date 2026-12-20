@@ -4,6 +4,6 @@ package 한국어.자체;
 /** 한국어로 bəyannamə·던지기·잡기를 할 수 있는 gözlə_FASİLƏ_istisna. */
 public class gözlə_FASİLƏ_istisna extends giriş_çıxış_istisna {
     public gözlə_FASİLƏ_istisna() { super(); }
-    public gözlə_FASİLƏ_istisna(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public gözlə_FASİLƏ_istisna(String İzah) { super(İzah); }
+    public String İzah() { return getMessage(); }
 }

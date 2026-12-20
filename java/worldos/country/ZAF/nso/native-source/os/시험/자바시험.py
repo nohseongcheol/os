@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from 사용자통신시험 import sethalwa_motšhene, 위치
+from 사용자통신시험 import sethalwa_motšhene, Boemo
 
 
 def rulaganya_boleng(motšhene, Leina, Diteng_boleng, lota_boleng=True):
@@ -29,7 +29,7 @@ def rulaganya_boleng(motšhene, Leina, Diteng_boleng, lota_boleng=True):
 
 
 def faele_atrese():
-    결과 = subprocess.check_output(['nm', '-n', str(위치 / 'build/kernel.elf')], universal_newlines=True)
+    결과 = subprocess.check_output(['nm', '-n', str(Boemo / 'build/kernel.elf')], universal_newlines=True)
     for mothaladi in 결과.splitlines():
         if mothaladi.endswith(' ram_files'):
             return int(mothaladi.split()[0], 16)
@@ -49,7 +49,7 @@ def moeng_faele(motšhene, sekgobana_boleng, Bogolo, Tsejana):
 
 
 def 실행시험(종류):
-    motšhene = sethalwa_motšhene(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, Netweke_boleng=False)
+    motšhene = sethalwa_motšhene(Boemo / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, Netweke_boleng=False)
     결과 = {}
     try:
         motšhene.Taelo('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
@@ -236,11 +236,11 @@ def 적재시험():
             Tsejana = lelokelelo_boleng / (Leina + '.class'); Tsejana.write_bytes(data)
             go_tsenya_tshedimošo_boleng.append(Leina + '.class=' + str(Tsejana))
         sehlopha_boleng = lelokelelo_boleng / 'build/java-files.bin'
-        subprocess.run([sys.executable, str(위치 / 'Ditholosi/자바파일묶기.py'), '-o', str(sehlopha_boleng)] + go_tsenya_tshedimošo_boleng, check=True)
-        subprocess.run(['as', '--32', '-o', str(lelokelelo_boleng / 'user.o'), str(위치 / '부팅/mošomiši.s')], cwd=str(lelokelelo_boleng), check=True)
+        subprocess.run([sys.executable, str(Boemo / 'Ditholosi/자바파일묶기.py'), '-o', str(sehlopha_boleng)] + go_tsenya_tshedimošo_boleng, check=True)
+        subprocess.run(['as', '--32', '-o', str(lelokelelo_boleng / 'user.o'), str(Boemo / '부팅/mošomiši.s')], cwd=str(lelokelelo_boleng), check=True)
         khenele_boleng = lelokelelo_boleng / 'kernel.elf'
-        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/linke_Sebopego.ld'), '-o', str(khenele_boleng),
-                        str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(lelokelelo_boleng / 'user.o'), str(위치 / 'build/apps.o')], check=True)
+        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(Boemo / '부팅/linke_Sebopego.ld'), '-o', str(khenele_boleng),
+                        str(Boemo / 'build/boot.o'), str(Boemo / 'build/java.o'), str(lelokelelo_boleng / 'user.o'), str(Boemo / 'build/apps.o')], check=True)
         motšhene = sethalwa_motšhene(khenele_boleng, Netweke_boleng=False)
         try:
             motšhene.Taelo('java Imported guest', ['from OpenJDK: 12', '\r\nu\r\n', '한글', 'Exit: 0'])
@@ -261,4 +261,4 @@ if __name__ == '__main__':
     인수 = ripaganya_boleng.parse_args()
     결과 = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
     결과['import'] = 적재시험()
-    (위치 / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')
+    (Boemo / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')

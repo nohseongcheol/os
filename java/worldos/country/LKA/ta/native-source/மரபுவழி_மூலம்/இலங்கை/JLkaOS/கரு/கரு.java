@@ -3,7 +3,7 @@ package இலங்கை.JLkaOS.கரு;
 
 import இலங்கை.JLkaOS.기억공간.நினைவகம்_மேலாளர்;
 import இலங்கை.JLkaOS.기억공간.பக்கம்_மேலாளர்;
-import இலங்கை.JLkaOS.입력.입력관리자;
+import இலங்கை.JLkaOS.உள்ளீடு.입력관리자;
 import இலங்கை.JLkaOS.작업.செயலகம்_மதிப்பு;
 import இலங்கை.JLkaOS.작업.திட்டமிடுநர்;
 import இலங்கை.JLkaOS.체계호출.체계호출;

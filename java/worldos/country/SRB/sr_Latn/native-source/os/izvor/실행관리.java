@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 읽기 전용 Izvrši_komanda 묶음의 ELF32 potvrditi, 인수 Napred_VALUE, 한 번에 한 korisnik Proces_VALUE Izvrši_komanda. */
+/** 읽기 전용 Izvrši_komanda 묶음의 ELF32 potvrditi, Argumenti Napred_VALUE, 한 번에 한 korisnik Proces_VALUE Izvrši_komanda. */
 public final class 실행관리 {
     static final int START_korisnik_program = 0x04000000;
     static final int korisnik_završiti_razgovor = 0x04400000;

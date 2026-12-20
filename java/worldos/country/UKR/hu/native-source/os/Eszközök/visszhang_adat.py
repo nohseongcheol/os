@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""gazda 루프백 주소에만 바인딩하는 UDP 시험 kiszolgáló_ÉRTÉK. Ctrl+C로 종료한다."""
+"""gazda 루프백 주소에만 바인딩하는 UDP Tesztek kiszolgáló_ÉRTÉK. Ctrl+C로 종료한다."""
 import argparse
 import socket
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""עצמי 커널의 מעטפת, 프로세스 קלט_פלט, Unicode GUI 터미널을 בפועל_נתונים raspi4b에서 시험."""
+"""עצמי 커널의 מעטפת, 프로세스 קלט_פלט, Unicode GUI 터미널을 בפועל_נתונים raspi4b에서 בדיקות."""
 import hashlib
 import json
 from pathlib import Path
@@ -72,11 +72,11 @@ def הפעלה():
             מעטפת('echo recovered | wc -c','10\n')
             מעטפת("python -c 'import jkoros; print(jkoros.read("+'"/작업/תוכנית_f5044b9b.txt"'+"))'",'456','exit 0')
             מעטפת('cd /; javac Hello.java','Compiled:','exit 0')
-            מעטפת('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in קובץ('/작업/자바.txt')
+            מעטפת('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in קובץ('/작업/Java.txt')
             מעטפת('cd 작업; echo "echo script > 실행결과" > פקודה.sh; echo "false || echo recovered >> 실행결과" >> פקודה.sh; sh פקודה.sh')
             assert קובץ('실행결과')==b'script\nrecovered\n'
             מעטפת('rm 실행결과; echo "exit 7" > יציאה_תוכנית.sh; sh יציאה_תוכנית.sh; echo $?','7\n')
-            מעטפת('rm יציאה_תוכנית.sh פקודה.sh תוכנית_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            מעטפת('rm יציאה_תוכנית.sh פקודה.sh תוכנית_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             אימות_דוח['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             מעטפת('echo history-proof','history-proof')
             תוצאה=שלח(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert תוצאה.count('history-proof')>=2, תוצאה

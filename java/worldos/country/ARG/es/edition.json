@@ -52,7 +52,7 @@
     "port": "númeroPuerto",
     "position": "posición",
     "process": "proceso",
-    "read": "leer",
+    "read": "leerBytes",
     "reader": "lector",
     "remove": "eliminar",
     "result": "resultado",
@@ -72,7 +72,17 @@
     "window": "ventana",
     "worker": "hiloTrabajo",
     "workspace": "Taller",
-    "write": "escribir"
+    "write": "escribirOctetos"
+  },
+  "posix_identifiers": {
+    "open": "abrir",
+    "read": "leerBytes",
+    "write": "escribirOctetos",
+    "close": "cerrar",
+    "seek": "posicionar",
+    "sync": "sincronizar",
+    "remove": "eliminar",
+    "connect": "conectar"
   },
   "untranslated": [],
   "native_review": "pending",

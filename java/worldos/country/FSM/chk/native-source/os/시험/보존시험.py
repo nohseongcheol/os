@@ -13,9 +13,9 @@ from 사용자통신시험 import 가상기계
 매체도구 = importlib.util.module_from_spec(명세)
 명세.loader.exec_module(매체도구)
 
-def 편집(기계, 내용):
+def 편집(기계, masou):
     시작 = len(기계.기록)
-    기계.직렬.sendall(('edit note.txt\n' + 내용 + '\n.save\n').encode())
+    기계.직렬.sendall(('edit note.txt\n' + masou + '\n.save\n').encode())
     return 기계.기다림('jkoros> ', 시작)
 
 def 실행():

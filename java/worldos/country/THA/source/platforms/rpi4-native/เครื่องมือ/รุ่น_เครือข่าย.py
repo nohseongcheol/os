@@ -24,7 +24,7 @@ def เปิด_เครือข่าย_48d29d6d(ราก_พาธ, 시�
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(ผลผลิต)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        ดําเนินการ_คําสั่ง([เก็บถาวร_เครื่องมือ, 'rcs', 새라이브러리] + ปลายทาง_ไฟล์)
-        새라이브러리.replace(ไลบรารี)
+        ไลบรารีใหม่=Path(임시경로)/'libnetwork.a'
+        ดําเนินการ_คําสั่ง([เก็บถาวร_เครื่องมือ, 'rcs', ไลบรารีใหม่] + ปลายทาง_ไฟล์)
+        ไลบรารีใหม่.replace(ไลบรารี)
     return ไลบรารี

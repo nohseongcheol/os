@@ -28,12 +28,12 @@ def Loop():
         자바꾸러미.writestr('META-INF/MANIFEST.MF', 'Manifest-Version: 1.0\r\nMain-Class: 꾸러미시험\r\n\r\n')
         자바꾸러미.write(str(maatreël_data/'꾸러미시험.class'), '꾸러미시험.class')
     with socket.socket() as 임시자원:
-        임시자원.bind(('127.0.0.1', 0)); 접속번호 = 임시자원.getsockname()[1]
+        임시자원.bind(('127.0.0.1', 0)); Poortnommer = 임시자원.getsockname()[1]
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1', 0)); bediener_Stream_ombou = 임시자원.getsockname()[1]
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as 임시자원:
         임시자원.bind(('127.0.0.1', 0)); 서버전문접속번호 = 임시자원.getsockname()[1]
-    with Netwerk_brug(접속번호, ['tcp:{}:9300'.format(bediener_Stream_ombou), 'udp:{}:9301'.format(서버전문접속번호)], lê_vas=True) as brug:
+    with Netwerk_brug(Poortnommer, ['tcp:{}:9300'.format(bediener_Stream_ombou), 'udp:{}:9301'.format(서버전문접속번호)], lê_vas=True) as brug:
         Proses = subprocess.Popen(Opdrag() + ['-display', 'none', '-monitor', 'none', '-serial', 'stdio'] + brug.전달인수(),
                                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
         selekteerder = selectors.DefaultSelector(); selekteerder.register(Proses.stdout, selectors.EVENT_READ)
@@ -51,7 +51,7 @@ def Loop():
             Proses.stdin.write(lyn.encode() + b'\n'); Proses.stdin.flush(); return 수신하기()
         try:
             수신하기(); assert 'FTP listening' in dop('ftpd start')
-            lêer_oordra_verbinding = ftplib.FTP(); lêer_oordra_verbinding.encoding = 'utf-8'; lêer_oordra_verbinding.connect('127.0.0.1', 접속번호, timeout=20); lêer_oordra_verbinding.login()
+            lêer_oordra_verbinding = ftplib.FTP(); lêer_oordra_verbinding.encoding = 'utf-8'; lêer_oordra_verbinding.connect('127.0.0.1', Poortnommer, timeout=20); lêer_oordra_verbinding.login()
             lading_data = bytes(range(256)) * 32
             lêer_oordra_verbinding.storbinary('STOR binary.dat', io.BytesIO(lading_data))
             maatreël = bytearray(); lêer_oordra_verbinding.retrbinary('RETR binary.dat', maatreël.extend)
@@ -84,7 +84,7 @@ def Loop():
             Teks = dop('./인사.jar 세상')
             assert 'JAR uitvoer_bevel: 세상' in Teks and 'exit 0' in Teks, Teks
             validering_verslag['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct data { int 수; double 비율; };\nint SUM_VALUE(int n) { return n ? n + SUM_VALUE(n-1) : 0; }\nint main(void) { struct data VALUE = {SUM_VALUE(10), 1.25}; if (VALUE.수 != 55 || VALUE.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = skep_lêer("cc.txt", lees_skryf | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; skryf_lêer_data(문서, 인사, sizeof(인사)-1); sluit_lêer(문서); skryf_lêer_data(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct data { int aantal; double 비율; };\nint SUM_VALUE(int n) { return n ? n + SUM_VALUE(n-1) : 0; }\nint main(void) { struct data VALUE = {SUM_VALUE(10), 1.25}; if (VALUE.aantal != 55 || VALUE.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = skep_lêer("cc.txt", lees_skryf | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; skryf_lêer_data(문서, 인사, sizeof(인사)-1); sluit_lêer(문서); skryf_lêer_data(1, 인사, sizeof(인사)-1); return 0; }\n'
             lêer_oordra_verbinding.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             Teks = dop('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in Teks and 'exit 0' in Teks, Teks
             Teks = dop('run 한글.elf'); assert 'CC NATIVE PASS' in Teks and 'exit 0' in Teks, Teks
@@ -104,7 +104,7 @@ def Loop():
             assert 'LINUX ELF FILE IO' in dop('cat linux.txt')
             lêer_oordra_verbinding.delete('리눅스인사');lêer_oordra_verbinding.delete('linux.txt')
             lêer_oordra_verbinding.storbinary('STOR FALSE_VALUE.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in dop('./FALSE_VALUE.elf');lêer_oordra_verbinding.delete('FALSE_VALUE.elf')
+            assert '실행할 aantal 없습니다:' in dop('./FALSE_VALUE.elf');lêer_oordra_verbinding.delete('FALSE_VALUE.elf')
             validering_verslag['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as 되돌림서버항목:
                 통신원문 = maatreël_data/'바깥통신.java'
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] Bron = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<Bron.length;i++) if (Koppel.getInputStream().read() != (Bron[i]&255)) throw new RuntimeException("TCP mismatch");
  Koppel.close();
- DatagramSocket 종단 = 한국어.자체.통신.skep(0); 한국어.자체.통신.UITTELLING(종단, 500);
- 한국어.자체.통신.e_pos(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!한국어.자체.통신.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket 종단 = 한국어.자체.Kommunikasie.skep(0); 한국어.자체.Kommunikasie.UITTELLING(종단, 500);
+ 한국어.자체.Kommunikasie.e_pos(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!한국어.자체.Kommunikasie.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  종단.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(Project_wortel/'build/java-library/classes'),'-d',str(maatreël_data),str(통신원문)])
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             Teks=수신하기();assert 'INBOUND TCP UDP PASS' in Teks and 'exit 0' in Teks,Teks
             validering_verslag['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             lêer_oordra_verbinding.delete('서버시험.class')
-            instruksie_SEQUENCE = 'public class 빛 { public static void main(String[] 인수) throws Exception { int SUM_VALUE = 0; int 수 = 1; while (수 <= 10) { SUM_VALUE = SUM_VALUE + 수; 수 = 수 + 1; } 한국어.자체.Afvoer.수쓰기(SUM_VALUE); 한국어.자체.Lêer.Skryf("aot.txt", "한글 AOT Lêer 😀"); 한국어.자체.Afvoer.skryf_lyn(한국어.자체.Lêer.Lees("aot.txt")); } }'
+            instruksie_SEQUENCE = 'public class 빛 { public static void main(String[] 인수) throws Exception { int SUM_VALUE = 0; int aantal = 1; while (aantal <= 10) { SUM_VALUE = SUM_VALUE + aantal; aantal = aantal + 1; } 한국어.자체.Afvoer.수쓰기(SUM_VALUE); 한국어.자체.Lêer.Skryf("aot.txt", "한글 AOT Lêer 😀"); 한국어.자체.Afvoer.skryf_lyn(한국어.자체.Lêer.Lees("aot.txt")); } }'
             lêer_oordra_verbinding.storbinary('STOR 빛.java', io.BytesIO(instruksie_SEQUENCE.encode()))
             Teks = dop('javac 빛.java'); assert 'exit 0' in Teks and 'Compiled:' in Teks, Teks
             Teks = dop('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in Teks and 'exit 0' in Teks, Teks

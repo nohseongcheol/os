@@ -9,6 +9,6 @@ if __name__ == '__main__':
     program_Launcher.run_module('한글입력', run_name='__main__', alter_sys=True)
 else:
     implementace = VZÍT_HODNOTA.import_module('한글입력')
-    대응 = {'old': 'Předchozí_zboží', 'backspace': '앞글자지우기', 'committed': '확정글', 'KEYS': 'Klíč_Navigace', 'self': '자신', 'FINALS': '겹끝소리', 'VOWELS': '겹가운뎃소리', 'INITIAL': '첫소리목록', 'initial': '첫소리', 'commit': 'zápis_složení', 'feed': 'novinky_Klíč', 'vowel': '가운뎃소리', 'Hangul': '한글조합', 'SPLIT': '끝소리가르기', 'final': '끝소리', 'key': '누름값', 'send': 'poslat', 'left': '왼쪽', 'FINAL': '끝소리목록', 'history': 'Historie', 'pair': '한쌍', 'char': 'textová_data', 'VOWEL': '가운뎃소리목록', 'right': 'právo', 'value': 'HODNOTA', 'text': 'text'}
+    대응 = {'old': 'Předchozí_zboží', 'backspace': '앞글자지우기', 'committed': '확정글', 'KEYS': 'Klíč_Navigace', 'self': '자신', 'FINALS': '겹끝소리', 'VOWELS': '겹가운뎃소리', 'INITIAL': '첫소리목록', 'initial': '첫소리', 'commit': 'zápis_složení', 'feed': 'novinky_Klíč', 'vowel': '가운뎃소리', 'Hangul': '한글조합', 'SPLIT': '끝소리가르기', 'final': '끝소리', 'key': '누름값', 'send': 'poslat', 'left': 'levý', 'FINAL': '끝소리목록', 'history': 'Historie', 'pair': 'pár', 'char': 'textová_data', 'VOWEL': '가운뎃소리목록', 'right': 'právo', 'value': 'HODNOTA', 'text': 'text'}
     for Předchozí_zboží, dobrá_zboží in 대응.items():
         if hasattr(implementace, dobrá_zboží): globals()[Předchozí_zboží] = getattr(implementace, dobrá_zboží)

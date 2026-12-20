@@ -51,5 +51,314 @@
     "etymology_review": "pending",
     "whole_roles": 1073,
     "pending_roles": 2582
+  },
+  "residual_names": {
+    "global_roles": {
+      "둘": "ክልተ",
+      "밀리초": "ሚሊሴኮንድ",
+      "설명": "መግለጺ",
+      "위치": "ኣቀማምጣ",
+      "첫째": "ቀዳማይ",
+      "초": "ሴኮንድ",
+      "하나": "ሓደ",
+      "나누기": "ምምቃል",
+      "나라": "ዓዲ",
+      "더하기": "ምድማር",
+      "빼기": "ምጉዳል",
+      "수": "ቁጽሪ",
+      "시간": "ግዜ",
+      "test_낱말": "test_ቃል",
+      "test_언어": "test_ቋንቋ",
+      "계속": "ቀጽል",
+      "넷째": "ኣርባዕተ",
+      "다섯째": "ሓሙሽት",
+      "뒤로": "ተመለስ",
+      "새라이브러리": "ሓዱሽ_ቤተ_መጻሕፍቲ",
+      "성공": "ዕዉት",
+      "셋째": "ሰለስተ",
+      "자바": "Java",
+      "파이썬": "Python",
+      "판번호": "ሕታም"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "ዋጋ",
+      "ui/libreoffice/7755e521cc79c909"
+    ],
+    "계속": [
+      "ቀጽል",
+      "commonvoice/ti/pages/contribute/common.ftl#continue"
+    ],
+    "나누기": [
+      "ምምቃል",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "ዓዲ",
+      "wikt-native/Tigrinya"
+    ],
+    "넷째": [
+      "ኣርባዕተ",
+      "number-tables/tigrinya.htm"
+    ],
+    "다섯째": [
+      "ሓሙሽት",
+      "number-tables/tigrinya.htm"
+    ],
+    "더하기": [
+      "ምድማር",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "መሳርሒታት",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "ክልተ",
+      "wikt/two",
+      {
+        "entry_language": "Tigrinya",
+        "form": "*kilʾ-",
+        "language": "sem-pro",
+        "relation": "inherited"
+      }
+    ],
+    "뒤로": [
+      "ተመለስ",
+      "commonvoice/ti/pages/demo.ftl#card-button-back"
+    ],
+    "밀리초": [
+      "ሚሊሴኮንድ",
+      "cldr/duration-millisecond"
+    ],
+    "빼기": [
+      "ምጉዳል",
+      "cldr/annotation-➖"
+    ],
+    "새라이브러리": [
+      "ሓዱሽ ቤተ-መጻሕፍቲ",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "설명": [
+      "መግለጺ",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "ዕዉት",
+      "commonvoice/ti/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "ሰለስተ",
+      "number-tables/tigrinya.htm"
+    ],
+    "수": [
+      "ቁጽሪ",
+      "plm/37301377/tir-000"
+    ],
+    "시간": [
+      "ግዜ",
+      "plm/37301444/tir-000"
+    ],
+    "언어": [
+      "ቋንቋ",
+      "mw/pagelang-language"
+    ],
+    "열기": [
+      "ክፈት",
+      "ui/libreoffice/a8b14ed880b7831a"
+    ],
+    "위치": [
+      "ኣቀማምጣ",
+      "wikt/position"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "ቀዳማይ",
+      "wikt/first"
+    ],
+    "초": [
+      "ሴኮንድ",
+      "cldr/duration-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일": [
+      "ፋይል",
+      "wikt/file"
+    ],
+    "판번호": [
+      "ሕታም",
+      "commonvoice/ti/pages/datasets.ftl#dataset-version"
+    ],
+    "하나": [
+      "ሓደ",
+      "wikt/one",
+      {
+        "entry_language": "Tigrinya",
+        "form": "*ʾaḥad-",
+        "language": "sem-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/7755e521cc79c909": {
+      "component": "sfx2",
+      "context": "custominfopage|value",
+      "korean": "값",
+      "msgid": "Value",
+      "roles": [
+        "값"
+      ]
+    },
+    "commonvoice/ti/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ti/pages/contribute/common.ftl"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/Tigrinya/ዓዲ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%8B%93%E1%8B%B2#Tigrinya",
+      "language": "ti"
+    },
+    "number-tables/tigrinya.htm": {
+      "language": "Tigrinya",
+      "sha256": "9ea3898260e18c1c60e894fdd2e5a1547697159af45c3c4462f96c542815f224",
+      "url": "https://www.omniglot.com/language/numbers/tigrinya.htm"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "commonvoice/ti/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ti/pages/demo.ftl"
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "commonvoice/ti/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ti/pages/contribute/common.ftl"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "ui/libreoffice/a8b14ed880b7831a": {
+      "component": "dbaccess",
+      "context": "generalpagewizard|openDatabase",
+      "korean": "열기",
+      "msgid": "Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt/position": {
+      "url": "https://en.wiktionary.org/wiki/position#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/file": {
+      "url": "https://en.wiktionary.org/wiki/file#English"
+    },
+    "commonvoice/ti/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ti/pages/datasets.ftl"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ቃል",
+      "subject_role": "단어",
+      "attestation": [
+        "ቃል",
+        "wikt-native/Tigrinya"
+      ],
+      "sources": {
+        "wikt-native/Tigrinya/ቃል": {
+          "url": "https://en.wiktionary.org/wiki/%E1%89%83%E1%88%8D#Tigrinya",
+          "language": "ti"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_ቋንቋ",
+      "subject_role": "언어",
+      "attestation": [
+        "ቋንቋ",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

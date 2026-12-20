@@ -3,7 +3,7 @@ package ELesotho.JLsoOS.ikheneli;
 
 import ELesotho.JLsoOS.기억공간.imemori_umphathi;
 import ELesotho.JLsoOS.기억공간.ikhasi_umphathi;
-import ELesotho.JLsoOS.입력.입력관리자;
+import ELesotho.JLsoOS.Igalelo.입력관리자;
 import ELesotho.JLsoOS.작업.Inkqubo_ixabiso;
 import ELesotho.JLsoOS.작업.배정기;
 import ELesotho.JLsoOS.체계호출.체계호출;

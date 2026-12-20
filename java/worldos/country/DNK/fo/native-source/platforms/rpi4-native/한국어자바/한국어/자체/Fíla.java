@@ -9,9 +9,9 @@ public final class Fíla {
         try {
         FileInputStream 흐름 = new FileInputStream(Navn);
         try {
-            byte[] 임시 = new byte[16384]; int 수 = 0, 값;
-            while ((값 = 흐름.read()) != -1) { if (수 == 임시.length) throw new 입출력예외("Fíla Stødd 제한"); 임시[수++] = (byte)값; }
-            byte[] 결과 = new byte[수]; System.arraycopy(임시, 0, 결과, 0, 수); return 결과;
+            byte[] 임시 = new byte[16384]; int tal = 0, Virði;
+            while ((Virði = 흐름.read()) != -1) { if (tal == 임시.length) throw new 입출력예외("Fíla Stødd 제한"); 임시[tal++] = (byte)Virði; }
+            byte[] úrslit = new byte[tal]; System.arraycopy(임시, 0, úrslit, 0, tal); return úrslit;
         } finally { 흐름.close(); }
         } catch (java.io.IOException Brek) { throw 예외변환.입출력(Brek); }
         catch (RuntimeException Brek) { throw 예외변환.실행(Brek); }

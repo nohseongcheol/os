@@ -3,14 +3,14 @@ package Città_del_Vaticano.JVatOS.cellulare_VALORE;
 
 /** PIT 계층이 올리는 틱과 선점 시점을 관리한다. */
 public final class clock {
-    private final int 초당틱;
+    private final int impulsiAlSecondo;
     private long conteggio;
 
-    public clock(int 초당틱) {
-        if (초당틱 <= 0) {
+    public clock(int impulsiAlSecondo) {
+        if (impulsiAlSecondo <= 0) {
             throw new IllegalArgumentException("초당 tick_VALORE 수가 올바르지 않습니다.");
         }
-        this.초당틱 = 초당틱;
+        this.impulsiAlSecondo = impulsiAlSecondo;
     }
 
     public long tick_VALORE() {
@@ -21,8 +21,8 @@ public final class clock {
         return conteggio;
     }
 
-    public long 지난밀리초() {
-        return conteggio * 1000L / 초당틱;
+    public long millisecondiTrascorsi() {
+        return conteggio * 1000L / impulsiAlSecondo;
     }
 }
 

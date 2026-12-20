@@ -17,7 +17,7 @@ public final class host_hardware implements hardware_VALORE {
     }
 
     @Override
-    public int 포트바이트읽기(int hardware_numero_di_porta) {
+    public int leggiByteDallaPorta(int hardware_numero_di_porta) {
         Integer VALORE = hardware_porta_VALORE.get(Integer.valueOf(hardware_numero_di_porta));
         return VALORE == null ? 0 : VALORE.intValue();
     }
@@ -28,7 +28,7 @@ public final class host_hardware implements hardware_VALORE {
     }
 
     @Override
-    public void 중앙처리장치멈춤() {
+    public void arrestaProcessore() {
         // host 시험에서는 Avanti_articolo 사건을 기다리지 않고 즉시 반환한다.
     }
 

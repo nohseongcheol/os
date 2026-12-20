@@ -38,5 +38,117 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "색": "ddoel",
+      "나라": "fiuliuy",
+      "넷째": "xa_faay",
+      "다섯째": "xa_lima",
+      "둘": "ruwé",
+      "둘째": "xa_ruwé",
+      "셋째": "xa_sulu",
+      "첫째": "xa_se",
+      "하나": "se",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "나라": [
+      "fiuliuy",
+      "wikt-native/Ulithian",
+      {
+        "entry_language": "Ulithian",
+        "form": "*Solo",
+        "language": "poz-mic-pro",
+        "relation": "inherited"
+      }
+    ],
+    "넷째": [
+      "xa-faay",
+      "number-tables/ulithian.htm"
+    ],
+    "다섯째": [
+      "xa-lima",
+      "number-tables/ulithian.htm"
+    ],
+    "둘": [
+      "ruwé",
+      "number-tables/ulithian.htm"
+    ],
+    "둘째": [
+      "xa-ruwé",
+      "number-tables/ulithian.htm"
+    ],
+    "색": [
+      "ddoel",
+      "wikt/color"
+    ],
+    "셋째": [
+      "xa-sulu",
+      "number-tables/ulithian.htm"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "xa-se",
+      "number-tables/ulithian.htm"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "se",
+      "number-tables/ulithian.htm"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Ulithian/fiuliuy": {
+      "url": "https://en.wiktionary.org/wiki/fiuliuy#Ulithian",
+      "language": "uli"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "number-tables/ulithian.htm": {
+      "language": "Ulithian",
+      "sha256": "2960a9d074465ad492b07314e11ce67fbc738cd19ff17b46bf43701bc96b1f8b",
+      "url": "https://www.omniglot.com/language/numbers/ulithian.htm"
+    },
+    "wikt/color": {
+      "url": "https://en.wiktionary.org/wiki/color#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
   }
 }

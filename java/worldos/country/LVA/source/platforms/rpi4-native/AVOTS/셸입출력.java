@@ -15,7 +15,7 @@ public final class 셸입출력 {
         else ražojums_dati[출력길이++] = VALUE;
         return 1;
     }
-    public static int 입력() {
+    public static int Ievade() {
         if (ievades_fails >= 3) { int 처리값 = atmiņa_Faili.Lasīt(ievades_fails); return 처리값 == 256 ? -2 : 처리값; }
         if (파이프입력) return 입력위치 < 입력길이 ? 입력자료[입력위치++] : -2;
         return -3; // UART로 pārsūtīt_VALUE

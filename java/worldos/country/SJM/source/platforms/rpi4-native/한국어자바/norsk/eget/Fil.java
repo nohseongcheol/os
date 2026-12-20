@@ -10,7 +10,7 @@ public final class Fil {
         FileInputStream strøm_VERDI = new FileInputStream(Navn);
         try {
             byte[] 임시 = new byte[16384]; int nummer = 0, VERDI;
-            while ((VERDI = strøm_VERDI.read()) != -1) { if (nummer == 임시.length) throw new I_U_unntak("Fil Størrelse 제한"); 임시[nummer++] = (byte)VERDI; }
+            while ((VERDI = strøm_VERDI.read()) != -1) { if (nummer == 임시.length) throw new I_U_unntak("Fil Størrelse Grense"); 임시[nummer++] = (byte)VERDI; }
             byte[] KR = new byte[nummer]; System.arraycopy(임시, 0, KR, 0, nummer); return KR;
         } finally { strøm_VERDI.close(); }
         } catch (java.io.IOException feil) { throw KONVERTER_unntak.I_U(feil); }

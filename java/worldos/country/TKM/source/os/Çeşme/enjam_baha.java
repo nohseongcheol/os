@@ -21,7 +21,7 @@ public final class enjam_baha {
     public static native void Taýýarla_ulanyjy_programma();
     public static native void ulanyjy_arassala_TOC();
     public static native int işe_goýber_ulanyjy_programma(int girizmeklik_salgy, int 스택주소);
-    public static native int 밀리초();
+    public static native int millisekunt();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

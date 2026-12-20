@@ -45,12 +45,12 @@ static assh_status_t Taýýarla_ýat(void *maglumat,void **salgy,size_t Ululyk,e
     if(!새주소)return ASSH_ERR_MEM;*salgy=새주소;return ASSH_OK;
 }
 static assh_status_t 난수준비(struct assh_context_s *maglumat,const struct assh_buffer_s *deslapky_baha_baha) {
-    (void)maglumat;(void)deslapky_baha_baha;unsigned char 시험[32];int 결과=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
-    return 결과?ASSH_ERR_CRYPTO:ASSH_OK;
+    (void)maglumat;(void)deslapky_baha_baha;unsigned char 시험[32];int netije=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
+    return netije?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *maglumat,uint8_t *결과,size_t dowamlylyk_baha,uint_fast8_t 종류) {
+static assh_status_t 난수받기(struct assh_context_s *maglumat,uint8_t *netije,size_t dowamlylyk_baha,uint_fast8_t 종류) {
     (void)maglumat;(void)종류;if(dowamlylyk_baha>65536)return ASSH_ERR_CRYPTO;
-    return 원격난수(결과,dowamlylyk_baha)?ASSH_ERR_CRYPTO:ASSH_OK;
+    return 원격난수(netije,dowamlylyk_baha)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *maglumat){(void)maglumat;}
 static const struct assh_prng_s 난수기={난수준비,난수받기,난수끝};
@@ -97,8 +97,8 @@ static int Taýýarla_gabyjak(void) {
         if(Hata){진단("SSH init error ",Hata);assh_context_release(Kontekst_baha);Kontekst_baha=0;return -5;}
     }
     int port_baha=통신끝점만들기(1);if(port_baha<0)return port_baha;통신주소재사용(port_baha);
-    int 결과=망주소묶기(port_baha,0,22);if(!결과)결과=연결기다리기(port_baha);
-    if(결과<0){ýap_Tor(port_baha);return 결과;}듣는곳=port_baha;return 0;
+    int netije=망주소묶기(port_baha,0,22);if(!netije)netije=연결기다리기(port_baha);
+    if(netije<0){ýap_Tor(port_baha);return netije;}듣는곳=port_baha;return 0;
 }
 uintptr_t 보드원격제어(uintptr_t 종류,uintptr_t iş) {
     if(종류==1)return(uint32_t)dolandyryş_uzakdan_ekran(iş);

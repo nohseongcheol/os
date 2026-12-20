@@ -20,8 +20,8 @@ public final class รับ_แปลง {
         catch (RuntimeException ข้อผิดพลาด) { throw แปลง_ข้อยกเว้น.ดําเนินการ_คําสั่ง(ข้อผิดพลาด); }
     }
     public int หมายเลขพอร์ต() { return 표준창구.getLocalPort(); }
-    public void 대기시간(int 밀리초) throws รับเข้า_ส่งออก_ข้อยกเว้น {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void 대기시간(int มิลลิวินาที) throws รับเข้า_ส่งออก_ข้อยกเว้น {
+        try { 표준창구.setSoTimeout(มิลลิวินาที);
         } catch (java.io.IOException ข้อผิดพลาด) { throw แปลง_ข้อยกเว้น.รับเข้า_ส่งออก(ข้อผิดพลาด); }
         catch (RuntimeException ข้อผิดพลาด) { throw แปลง_ข้อยกเว้น.ดําเนินการ_คําสั่ง(ข้อผิดพลาด); }
     }

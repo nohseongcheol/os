@@ -9,7 +9,7 @@ import Indonesia.Asli.실행할일;
 import Indonesia.Asli.동작받이;
 import Indonesia.Asli.동작알림;
 
-/** Asli 커널의 Swing Jendela: Indonesian 입력 → tombol → baca_saya_eb81d7d9 teks refresh. */
+/** Asli 커널의 Swing Jendela: Indonesian Masukan → tombol → baca_saya_eb81d7d9 teks refresh. */
 public class ContohJendela implements 실행할일, 동작받이 {
     private Jendela 인사창;
     private bidang_teks nama_bidang;
@@ -26,7 +26,7 @@ public class ContohJendela implements 실행할일, 동작받이 {
         인사창.tambah_elemen(인사말);
         인사창.tambah_elemen(new Nama("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.show_jendela();
-        keluaranTeks.tulis_baris("GUI 예제 Siapkan: ContohJendela");
+        keluaranTeks.tulis_baris("GUI misal Siapkan: ContohJendela");
     }
 
     public void 인사하기() {

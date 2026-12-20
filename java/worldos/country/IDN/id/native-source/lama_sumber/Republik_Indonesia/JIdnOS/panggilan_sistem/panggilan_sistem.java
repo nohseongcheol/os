@@ -7,9 +7,9 @@ import Republik_Indonesia.JIdnOS.작업.Penjadwal;
 import Republik_Indonesia.JIdnOS.sistem_berkas.실행파일적재기;
 import Republik_Indonesia.JIdnOS.sistem_berkas.sistem_berkas;
 import Republik_Indonesia.JIdnOS.sistem_berkas.file_info;
-import Republik_Indonesia.JIdnOS.Inti.하드웨어;
-import Republik_Indonesia.JIdnOS.입력.입력관리자;
-import Republik_Indonesia.JIdnOS.입력.입력사건;
+import Republik_Indonesia.JIdnOS.Inti.perangkat_keras;
+import Republik_Indonesia.JIdnOS.Masukan.입력관리자;
+import Republik_Indonesia.JIdnOS.Masukan.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class panggilan_sistem {
@@ -22,10 +22,10 @@ public final class panggilan_sistem {
     private final halaman_Manajer 쪽관리;
     private final Penjadwal Penjadwal;
     private final 실행파일적재기 적재기 = new 실행파일적재기();
-    private final 하드웨어 Ponsel_VALUE;
+    private final perangkat_keras Ponsel_VALUE;
     private final 입력관리자 입력관리;
 
-    public panggilan_sistem(sistem_berkas sistem_berkas, halaman_Manajer 쪽관리, Penjadwal Penjadwal, 하드웨어 Ponsel_VALUE, 입력관리자 입력관리) {
+    public panggilan_sistem(sistem_berkas sistem_berkas, halaman_Manajer 쪽관리, Penjadwal Penjadwal, perangkat_keras Ponsel_VALUE, 입력관리자 입력관리) {
         this.sistem_berkas = sistem_berkas;
         this.쪽관리 = 쪽관리;
         this.Penjadwal = Penjadwal;
@@ -78,8 +78,8 @@ public final class panggilan_sistem {
         return saat_ini_Proses.파일서술자().Tutup(서술자);
     }
 
-    public int gerak_posisi(Proses_VALUE saat_ini_Proses, int 서술자, int 거리, int Tugas_akar) {
-        return saat_ini_Proses.파일서술자().gerak_posisi(서술자, 거리, Tugas_akar);
+    public int gerak_posisi(Proses_VALUE saat_ini_Proses, int 서술자, int jarak, int Tugas_akar) {
+        return saat_ini_Proses.파일서술자().gerak_posisi(서술자, jarak, Tugas_akar);
     }
 
     public int 서술자복제(Proses_VALUE saat_ini_Proses, int 서술자) {

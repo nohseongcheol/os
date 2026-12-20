@@ -57,3 +57,6 @@ int main(void){
     printf("PASS: 80 moves, 40 resizes, 4 overlapping windows; %.3f ms/move; %llu framebuffer writes/move\n",bewegungZeit*1000/80,(unsigned long long)(bewegenProtokolldatei/80));
     return 0;
 }
+
+extern __typeof__(betriebskernNotstopp) kernel_panic __attribute__((alias("betriebskernNotstopp")));
+extern __typeof__(platineBildpuffer) board_framebuffer __attribute__((alias("platineBildpuffer")));

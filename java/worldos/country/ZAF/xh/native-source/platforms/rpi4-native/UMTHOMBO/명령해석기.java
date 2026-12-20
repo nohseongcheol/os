@@ -7,15 +7,15 @@ public final class 명령해석기 {
     static boolean 앞줄;
     static void 원바이트(int ixabiso) { 보드.직렬쓰기(ixabiso); }
     static int 줄읽기() { return umgca_Umhleli.Funda(); }
-    static boolean 나누기(int Ubukhulu) {
-        int 위치 = 0, 끝 = 0; 토큰수 = 0;
-        while (위치 < Ubukhulu) {
-            while (위치 < Ubukhulu && (umgca[위치] == 32 || umgca[위치] == 9)) 위치++;
-            if (위치 == Ubukhulu) break;
+    static boolean uphawu_lolwahlulo_olungqindilili(int Ubukhulu) {
+        int Indawo = 0, 끝 = 0; 토큰수 = 0;
+        while (Indawo < Ubukhulu) {
+            while (Indawo < Ubukhulu && (umgca[Indawo] == 32 || umgca[Indawo] == 9)) Indawo++;
+            if (Indawo == Ubukhulu) break;
             if (토큰수 == 16) { 단말.Bhala("Umyalelo ingcaciso_yegama_ixabiso: 인수가 너무 많습니다\n"); return false; }
             시작점[토큰수] = 끝; int 인용 = 0;
-            while (위치 < Ubukhulu) {
-                int ixabiso = umgca[위치++];
+            while (Indawo < Ubukhulu) {
+                int ixabiso = umgca[Indawo++];
                 if (인용 == 0 && (ixabiso == 32 || ixabiso == 9)) break;
                 if (ixabiso == 인용) { 인용 = 0; continue; }
                 if (인용 == 0 && (ixabiso == 39 || ixabiso == 34)) { 인용 = ixabiso; continue; }
@@ -48,7 +48,7 @@ public final class 명령해석기 {
         }
         return 0;
     }
-    static void Impazamo(int indeksa) { 결과 = 1; 단말.Bhala("Impazamo "); 단말.수(indeksa); 단말.문자(10); }
+    static void Impazamo(int indeksa) { 결과 = 1; 단말.Bhala("Impazamo "); 단말.inamba(indeksa); 단말.문자(10); }
     static void bona_ixabiso() {
         if (토큰수 != 2) { 단말.Bhala("사용법: cat iFayili\n"); return; }
         int 결과 = INDLELA(1); if (결과 < 0) { Impazamo(결과); return; }
@@ -61,21 +61,21 @@ public final class 명령해석기 {
         int 결과 = INDLELA(1); if (결과 < 0) { Impazamo(결과); return; }
         hlela_igama_ubude = ubude_ixabiso[1];
         for (int iluphu_indeksa = 0; iluphu_indeksa < hlela_igama_ubude; iluphu_indeksa++) hlela_igama[iluphu_indeksa] = ithokeni_ixabiso[시작점[1] + iluphu_indeksa];
-        단말.Bhala("EDIT: iFayili 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
+        단말.Bhala("EDIT: iFayili 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(Okona_kuninzi 16384바이트)\n");
         int Ubukhulu = 0;
         while (true) {
-            단말.Bhala("edit> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Bhala("EDIT CANCELLED\n"); return; }
-            if (입력 == 1 && umgca[0] == '.') break;
-            if (입력 + 1 > 편집내용.length - Ubukhulu) { 단말.Bhala("EDIT CANCELLED: file too large\n"); return; }
-            for (int iluphu_indeksa = 0; iluphu_indeksa < 입력; iluphu_indeksa++) 편집내용[Ubukhulu++] = umgca[iluphu_indeksa];
+            단말.Bhala("edit> "); int Igalelo = 줄읽기();
+            if (Igalelo < 0) { 단말.Bhala("EDIT CANCELLED\n"); return; }
+            if (Igalelo == 1 && umgca[0] == '.') break;
+            if (Igalelo + 1 > 편집내용.length - Ubukhulu) { 단말.Bhala("EDIT CANCELLED: file too large\n"); return; }
+            for (int iluphu_indeksa = 0; iluphu_indeksa < Igalelo; iluphu_indeksa++) 편집내용[Ubukhulu++] = umgca[iluphu_indeksa];
             편집내용[Ubukhulu++] = 10;
         }
         imemori_Iifayile.indlela_qala(hlela_igama_ubude);
         for (int iluphu_indeksa = 0; iluphu_indeksa < hlela_igama_ubude; iluphu_indeksa++) imemori_Iifayile.indlela_ibhayithi(iluphu_indeksa, hlela_igama[iluphu_indeksa]);
         int iFayili = imemori_Iifayile.Vula(577); if (iFayili < 0) { Impazamo(iFayili); return; }
         for (int iluphu_indeksa = 0; iluphu_indeksa < Ubukhulu; iluphu_indeksa++) imemori_Iifayile.Bhala(iFayili, 편집내용[iluphu_indeksa]);
-        imemori_Iifayile.Vala(iFayili); 단말.Bhala("SAVED "); 단말.수(Ubukhulu); 단말.Bhala("ibhayithi_ixabiso(주기억 iFayili)\n");
+        imemori_Iifayile.Vala(iFayili); 단말.Bhala("SAVED "); 단말.inamba(Ubukhulu); 단말.Bhala("ibhayithi_ixabiso(주기억 iFayili)\n");
     }
     static int 십육(int ixabiso) {
         if (ixabiso >= '0' && ixabiso <= '9') return ixabiso - '0';
@@ -88,7 +88,7 @@ public final class 명령해석기 {
         int 결과 = INDLELA(1); if (결과 < 0) { Impazamo(결과); return; }
         if (!넣기) {
             int iFayili = imemori_Iifayile.Vula(0); if (iFayili < 0) { Impazamo(iFayili); return; }
-            단말.Bhala("HEX BEGIN "); 단말.수(imemori_Iifayile.Ubukhulu(iFayili)); 단말.문자(10);
+            단말.Bhala("HEX BEGIN "); 단말.inamba(imemori_Iifayile.Ubukhulu(iFayili)); 단말.문자(10);
             int 항목수 = 0;
             while (true) {
                 int ixabiso = imemori_Iifayile.Funda(iFayili); if (ixabiso < 0 || ixabiso == 256) break;
@@ -103,11 +103,11 @@ public final class 명령해석기 {
         단말.Bhala("LOAD: 두 자리씩 십육진수를 입력하세요. .은 보존, Ctrl-C는 취소합니다\n");
         int Ubukhulu = 0;
         while (true) {
-            단말.Bhala("hex> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Bhala("LOAD CANCELLED\n"); return; }
-            if (입력 == 1 && umgca[0] == '.') break;
+            단말.Bhala("hex> "); int Igalelo = 줄읽기();
+            if (Igalelo < 0) { 단말.Bhala("LOAD CANCELLED\n"); return; }
+            if (Igalelo == 1 && umgca[0] == '.') break;
             int 앞 = -1;
-            for (int iluphu_indeksa = 0; iluphu_indeksa < 입력; iluphu_indeksa++) {
+            for (int iluphu_indeksa = 0; iluphu_indeksa < Igalelo; iluphu_indeksa++) {
                 if (umgca[iluphu_indeksa] == 32 || umgca[iluphu_indeksa] == 9) continue;
                 int ixabiso = 십육(umgca[iluphu_indeksa]);
                 if (ixabiso < 0 || Ubukhulu >= 편집내용.length) { 단말.Bhala("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
@@ -119,7 +119,7 @@ public final class 명령해석기 {
         for (int iluphu_indeksa = 0; iluphu_indeksa < hlela_igama_ubude; iluphu_indeksa++) imemori_Iifayile.indlela_ibhayithi(iluphu_indeksa, hlela_igama[iluphu_indeksa]);
         int iFayili = imemori_Iifayile.Vula(577); if (iFayili < 0) { Impazamo(iFayili); return; }
         for (int iluphu_indeksa = 0; iluphu_indeksa < Ubukhulu; iluphu_indeksa++) imemori_Iifayile.Bhala(iFayili, 편집내용[iluphu_indeksa]);
-        imemori_Iifayile.Vala(iFayili); 단말.Bhala("LOADED "); 단말.수(Ubukhulu); 단말.Bhala("ibhayithi_ixabiso(주기억 iFayili)\n");
+        imemori_Iifayile.Vala(iFayili); 단말.Bhala("LOADED "); 단말.inamba(Ubukhulu); 단말.Bhala("ibhayithi_ixabiso(주기억 iFayili)\n");
     }
     static int Izixhobo(int indeksa) {
         return isixhobo_sokutayipha_ufako_nkcukacha(indeksa, 1);
@@ -175,9 +175,9 @@ public final class 명령해석기 {
             if (ikhowudi_yekharakhtha >= 0xd800 && ikhowudi_yekharakhtha <= 0xdbff && iluphu_indeksa + 1 < Isiqulatho_ixabiso.length()) ikhowudi_yekharakhtha = 0x10000 + ((ikhowudi_yekharakhtha - 0xd800) << 10) + Isiqulatho_ixabiso.charAt(++iluphu_indeksa) - 0xdc00;
             if (ikhowudi_yekharakhtha < 128) I_SMS_ibhayithi(iFayili, ikhowudi_yekharakhtha);
             else {
-                int 수 = ikhowudi_yekharakhtha < 2048 ? 2 : ikhowudi_yekharakhtha < 65536 ? 3 : 4;
-                I_SMS_ibhayithi(iFayili, (수 == 2 ? 0xc0 : 수 == 3 ? 0xe0 : 0xf0) | (ikhowudi_yekharakhtha >> (6 * (수 - 1))));
-                for (int 항목수 = 수 - 1; 항목수 > 0; 항목수--) I_SMS_ibhayithi(iFayili, 0x80 | ((ikhowudi_yekharakhtha >> (6 * (항목수 - 1))) & 63));
+                int inamba = ikhowudi_yekharakhtha < 2048 ? 2 : ikhowudi_yekharakhtha < 65536 ? 3 : 4;
+                I_SMS_ibhayithi(iFayili, (inamba == 2 ? 0xc0 : inamba == 3 ? 0xe0 : 0xf0) | (ikhowudi_yekharakhtha >> (6 * (inamba - 1))));
+                for (int 항목수 = inamba - 1; 항목수 > 0; 항목수--) I_SMS_ibhayithi(iFayili, 0x80 | ((ikhowudi_yekharakhtha >> (6 * (항목수 - 1))) & 63));
             }
         }
         imemori_Iifayile.Vala(iFayili);
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.Bhala("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.Bhala("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.Bhala("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.Bhala("모서리 + 왼쪽 버튼 tsala_ixabiso: i_Terminal Ubukhulu tshintsha_ixabiso; terminal size: ikholam_ixabiso/umqolo_ixabiso\n");
+        단말.Bhala("모서리 + Ekhohlo 버튼 tsala_ixabiso: i_Terminal Ubukhulu tshintsha_ixabiso; terminal size: ikholam_ixabiso/umqolo_ixabiso\n");
         단말.Bhala("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.Bhala("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.Bhala("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -252,10 +252,10 @@ public final class 명령해석기 {
         if (토큰수 == 0) return;
         if (inkqubo_isixhobo_sokutayipha.ukwenza_umyalelo()) return;
         if (같음(0,"sshd") || 같음(0,"ikhuselekile_isiniki_myalelo") || 같음(0,"vncd") || 같음(0,"kude_bonisa")) {
-            int 종류=같음(0,"vncd")||같음(0,"kude_bonisa")?1:0;
+            int udidi=같음(0,"vncd")||같음(0,"kude_bonisa")?1:0;
             int Intshukumo=같음(1,"start")||같음(1,"Phumeza")?1:같음(1,"stop")||같음(1,"Yima")?0:2;
-            int imo_ixabiso=보드.ukusitha(종류,Intshukumo);
-            if(imo_ixabiso<0)Impazamo(imo_ixabiso);else 단말.Bhala(보드.ukusitha(종류,2)>0?"RUNNING\n":"STOPPED\n");return;
+            int imo_ixabiso=보드.ukusitha(udidi,Intshukumo);
+            if(imo_ixabiso<0)Impazamo(imo_ixabiso);else 단말.Bhala(보드.ukusitha(udidi,2)>0?"RUNNING\n":"STOPPED\n");return;
         }
         if (같음(0, "help") || 같음(0, "h")) { if (같음(1, "ko") || 같음(1, "input")) 한글도움말(); else bonisa_uncedo(); }
         else if (같음(0, "info") || 같음(0, "i")) ikheneli.i_msinfo32_exe();
@@ -287,7 +287,7 @@ public final class 명령해석기 {
         else if (같음(0, "false")) 결과 = 1;
         else if (같음(0, "history")) umgca_Umhleli.bonisa_ilog();
         else if (같음(0, "exit")) {
-            if (isiniki_myalelo_ukuma_kwezivakalisi.깊이 > 0) { 결과 = 토큰수 == 1 ? isiniki_myalelo_ukuma_kwezivakalisi.imo_ixabiso : isiniki_myalelo_Izixhobo.inani_ixabiso(1); if (결과 < 0 || 결과 > 255) 결과 = 2; isiniki_myalelo_ukuma_kwezivakalisi.iskripthi_phela = true; }
+            if (isiniki_myalelo_ukuma_kwezivakalisi.Ubunzulu > 0) { 결과 = 토큰수 == 1 ? isiniki_myalelo_ukuma_kwezivakalisi.imo_ixabiso : isiniki_myalelo_Izixhobo.inani_ixabiso(1); if (결과 < 0 || 결과 > 255) 결과 = 2; isiniki_myalelo_ukuma_kwezivakalisi.iskripthi_phela = true; }
             else if (보드.i_Terminal(2) != 0) i_Terminal(true);
             else 단말.Bhala("Use Ctrl+A then X to stop QEMU.\n");
         }
@@ -305,24 +305,24 @@ public final class 명령해석기 {
         else if (같음(0, "clear")) 단말.Bhala("\u001b[2J\u001b[H");
         else if (같음(0, "javac") || 같음(0, "java") || 같음(0, "python") || 같음(0, "pip")) {
             int 처리값 = 같음(0, "pip") ? 파이썬꾸러미() : Izixhobo(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
-            if (처리값 != -1005 && !isiniki_myalelo_ukuma_kwezivakalisi.연결중) { 단말.Bhala("exit "); 단말.수(처리값); 단말.문자(10); }
+            if (처리값 != -1005 && !isiniki_myalelo_ukuma_kwezivakalisi.연결중) { 단말.Bhala("exit "); 단말.inamba(처리값); 단말.문자(10); }
         }
         else if (같음(0, "vi")) { int 처리값 = Izixhobo(13); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
-        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = Izixhobo(15); 결과 = 처리값 < 0 ? 126 : 처리값; if (!isiniki_myalelo_ukuma_kwezivakalisi.연결중) { 단말.Bhala("exit "); 단말.수(처리값); 단말.문자(10); } }
-        else if (같음(0, "jaot")) { int 처리값 = Izixhobo(16); 결과 = 처리값 < 0 ? 126 : 처리값; if (!isiniki_myalelo_ukuma_kwezivakalisi.연결중) { 단말.Bhala("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = Izixhobo(15); 결과 = 처리값 < 0 ? 126 : 처리값; if (!isiniki_myalelo_ukuma_kwezivakalisi.연결중) { 단말.Bhala("exit "); 단말.inamba(처리값); 단말.문자(10); } }
+        else if (같음(0, "jaot")) { int 처리값 = Izixhobo(16); 결과 = 처리값 < 0 ? 126 : 처리값; if (!isiniki_myalelo_ukuma_kwezivakalisi.연결중) { 단말.Bhala("exit "); 단말.inamba(처리값); 단말.문자(10); } }
         else if (같음(0, "terminal")) {
-            if (같음(1, "size")) { int Ubukhulu = 보드.i_Terminal(13); 단말.Bhala("TERMINAL SIZE "); 단말.수(Ubukhulu & 65535); 단말.문자('x'); 단말.수(Ubukhulu >>> 16); 단말.문자(10); }
+            if (같음(1, "size")) { int Ubukhulu = 보드.i_Terminal(13); 단말.Bhala("TERMINAL SIZE "); 단말.inamba(Ubukhulu & 65535); 단말.문자('x'); 단말.inamba(Ubukhulu >>> 16); 단말.문자(10); }
             else i_Terminal(false);
         }
         else if (같음(0, "gui") || 같음(0, "v")) { 보드.i_Terminal(9); idesktophu.ukwenza_umyalelo(); }
         else if (같음(0, "c")) ikheneli.씨시험();
         else if (같음(0, "tasks") || 같음(0, "t")) ikheneli.작업시험();
-        else if (같음(0, "g")) ikheneli.화면();
+        else if (같음(0, "g")) ikheneli.Iskrini();
         else if (같음(0, "selftest") || 같음(0, "u")) ikheneli.사용자시험();
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = 보드.i_run_umsebenzisi_inkqubo(0); if (처리값 == 0) 단말.Bhala("ELF DEMO PASS\n"); else Impazamo(처리값);
         }
-        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? isixhobo_sokutayipha_ufako_nkcukacha(-2, 2) : Izixhobo(-1); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !isiniki_myalelo_ukuma_kwezivakalisi.연결중) { 단말.Bhala("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? isixhobo_sokutayipha_ufako_nkcukacha(-2, 2) : Izixhobo(-1); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !isiniki_myalelo_ukuma_kwezivakalisi.연결중) { 단말.Bhala("exit "); 단말.inamba(처리값); 단말.문자(10); } }
         else if (같음(0, "n") || (같음(0, "net") && 같음(1, "test"))) ikheneli.통신시험();
         else if (같음(0, "ftpd")) {
             if (같음(1, "start")) { int 처리값 = 보드.ifayile_gqithisela_isevisi(1); if (처리값 < 0) Impazamo(처리값); else { 단말.Bhala("FTP listening "); inkqubo_isixhobo_sokutayipha.bhala_idilesi(보드.Inethiwekhi_imo(0,0)); 단말.Bhala(":21 (SLIP / anonymous / RAM)\n"); } }
@@ -332,15 +332,15 @@ public final class 명령해석기 {
         else if (같음(0, "samples")) { umqulu.lungisa(); 단말.Bhala("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
             int Ulwimi = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (토큰수 != 2 || Ulwimi < 0) 단말.Bhala("example java|c|python: 출력, iFayili, 네트워크, 그래픽, Java Swing i_window 예제\n");
+            if (토큰수 != 2 || Ulwimi < 0) 단말.Bhala("example java|c|python: 출력, iFayili, 네트워크, 그래픽, Java Swing i_window umzekelo\n");
             else { int 처리값 = 예제꾸러미.fakela_ixabiso(Ulwimi); if (처리값 < 0) { Impazamo(처리값); if (처리값 == -28) 단말.Bhala("RAM full: remove unused files, then retry example\n"); } else 단말.Bhala("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {
             int fomatha_ixabiso = 실행형식();
             if (fomatha_ixabiso == 1 || fomatha_ixabiso == 2) {
                 int 처리값 = isixhobo_sokutayipha_ufako_nkcukacha(fomatha_ixabiso == 1 ? -1 : 14, 0); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
-                if (처리값 != -1005 && !isiniki_myalelo_ukuma_kwezivakalisi.연결중) { 단말.Bhala("exit "); 단말.수(처리값); 단말.문자(10); }
-            } else if (fomatha_ixabiso == 0) { 결과 = 126; 단말.Bhala("실행할 수 없습니다: ELF 또는 JAR 머리부가 필요합니다\n"); }
+                if (처리값 != -1005 && !isiniki_myalelo_ukuma_kwezivakalisi.연결중) { 단말.Bhala("exit "); 단말.inamba(처리값); 단말.문자(10); }
+            } else if (fomatha_ixabiso == 0) { 결과 = 126; 단말.Bhala("실행할 inamba 없습니다: ELF 또는 JAR 머리부가 필요합니다\n"); }
             else { 결과 = 127; 단말.Bhala("Unknown command. help: commands\n"); }
         }
     }

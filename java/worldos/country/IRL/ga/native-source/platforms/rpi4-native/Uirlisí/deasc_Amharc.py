@@ -17,10 +17,10 @@ from Rith_ordú import Ordú
 from local_input import create
 
 
-def EXACT_VALUE(소켓, Méid):
+def EXACT_VALUE(Soicéad, Méid):
     sonraí = bytearray()
     while len(sonraí) < Méid:
-        조각 = 소켓.recv(Méid - len(sonraí))
+        조각 = Soicéad.recv(Méid - len(sonraí))
         if not 조각: raise EOFError()
         sonraí.extend(조각)
     return bytes(sonraí)
@@ -96,11 +96,11 @@ class méarchlár:
 
 class nasc_deasc:
     def __init__(자신, Próiseas):
-        자신.Próiseas=Próiseas; 자신.잠금=threading.Lock(); 자신.준비완료=False; 자신.Teirminéal=False; 자신.시작화면=False; 자신.닫힘=False
+        자신.Próiseas=Próiseas; 자신.Cuir_Faoi_Ghlas=threading.Lock(); 자신.준비완료=False; 자신.Teirminéal=False; 자신.시작화면=False; 자신.닫힘=False
 
     def seol(자신, sonraí):
         if not sonraí or 자신.닫힘: return
-        with 자신.잠금:
+        with 자신.Cuir_Faoi_Ghlas:
             try: 자신.Próiseas.stdin.write(sonraí); 자신.Próiseas.stdin.flush()
             except (BrokenPipeError, ValueError): pass
 
@@ -127,7 +127,7 @@ class nasc_deasc:
         이전단추=0
         try:
             freastalaí_VALUE.connect(str(CONAIR))
-            # 초기 협상은 순서대로 끝낸다. 이후 Aschur 가닥만 클라이언트에 쓴다.
+            # 초기 협상은 순서대로 끝낸다. Tar_éis Aschur 가닥만 클라이언트에 쓴다.
             cliant.sendall(EXACT_VALUE(freastalaí_VALUE,12))
             uimhir_an_leagain=EXACT_VALUE(cliant,12)
             if uimhir_an_leagain not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
@@ -153,10 +153,10 @@ class nasc_deasc:
                             if folaithe_VALUE:cliant.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             cliant.sendall(bytes([catagóir_VALUE])+머리)
                             for _ in range(iontráil_COUNT):
-                                사각형=EXACT_VALUE(freastalaí_VALUE,12);가로,Ingearach_suíomh,폭,높이,ionchódú_VALUE=struct.unpack('>HHHHi',사각형)
+                                dronuilleog=EXACT_VALUE(freastalaí_VALUE,12);가로,Ingearach_suíomh,폭,airde,ionchódú_VALUE=struct.unpack('>HHHHi',dronuilleog)
                                 if ionchódú_VALUE!=0:raise ValueError('unexpected framebuffer encoding: '+str(ionchódú_VALUE))
-                                cliant.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                cliant.sendall(dronuilleog)
+                                남음=폭*airde*화소바이트
                                 while 남음:
                                     sonraí=EXACT_VALUE(freastalaí_VALUE,min(남음,65536));cliant.sendall(sonraí);남음-=len(sonraí)
                         elif catagóir_VALUE==1:
@@ -208,7 +208,7 @@ class nasc_deasc:
                     if iontráil_COUNT>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(iontráil_COUNT)+'i',EXACT_VALUE(cliant,iontráil_COUNT*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 luach_réamhshocraithe Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 scáileán 중계는 luach_réamhshocraithe Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     corpthéacs=struct.pack('>BHi',0,1,0)
                 elif catagóir_VALUE in (3,150): corpthéacs=EXACT_VALUE(cliant,9)
                 elif catagóir_VALUE==248:
@@ -225,10 +225,10 @@ class nasc_deasc:
         except (OSError,EOFError,ValueError) as ERREÁID:
             if str(ERREÁID): print('VNC client:',ERREÁID,file=sys.stderr,flush=True)
         finally:
-            for 소켓 in (cliant,freastalaí_VALUE):
-                try: 소켓.shutdown(socket.SHUT_RDWR)
+            for Soicéad in (cliant,freastalaí_VALUE):
+                try: Soicéad.shutdown(socket.SHUT_RDWR)
                 except OSError: pass
-                소켓.close()
+                Soicéad.close()
 
 
 def rith_deasc(uimhir_phoirt=5902, Líonra=False, comhad_traschur_uimhir_phoirt=2121, 전달규칙들=(), taifeach_VALUE=(640, 480), aoi_ADDRESS=None, óstach_ADDRESS='127.0.0.1'):

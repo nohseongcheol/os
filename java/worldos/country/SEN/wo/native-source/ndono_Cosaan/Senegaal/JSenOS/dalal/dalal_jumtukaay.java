@@ -29,7 +29,7 @@ public final class dalal_jumtukaay implements jumtukaay_xëyma {
 
     @Override
     public void 중앙처리장치멈춤() {
-        // dalal 시험에서는 다음 사건을 기다리지 않고 즉시 반환한다.
+        // dalal 시험에서는 Bi_ci_topp 사건을 기다리지 않고 즉시 반환한다.
     }
 
     public String 직렬기록() {

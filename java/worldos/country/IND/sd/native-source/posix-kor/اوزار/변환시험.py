@@ -10,14 +10,14 @@ const char *فائل_داخلا_نالو = "한글 \\" اسٽرنگ_قدر";
 char ڪريڪٽر_قدر = '가';
 int 파일열기_횟수 = 1;
 '''
-출력 = 변환(ماخذ)
-assert '#include <파일규약.h>' in 출력
-assert '#include "통신규약.h"' in 출력
-assert '// ٺاھيو_فائل 라는 주석' in 출력
-assert '/* 자료이름 */' in 출력
-assert '"한글 \\" اسٽرنگ_قدر"' in 출력
-assert "'가'" in 출력
-assert '\\ud30c\\uc77c\\uc774\\ub984' in 출력
-assert '파일열기_횟수' not in 출력
-assert 변환(출력) == 출력
+آئوٽ_پٽ = 변환(ماخذ)
+assert '#include <파일규약.h>' in آئوٽ_پٽ
+assert '#include "통신규약.h"' in آئوٽ_پٽ
+assert '// ٺاھيو_فائل 라는 주석' in آئوٽ_پٽ
+assert '/* 자료이름 */' in آئوٽ_پٽ
+assert '"한글 \\" اسٽرنگ_قدر"' in آئوٽ_پٽ
+assert "'가'" in آئوٽ_پٽ
+assert '\\ud30c\\uc77c\\uc774\\ub984' in آئوٽ_پٽ
+assert '파일열기_횟수' not in آئوٽ_پٽ
+assert 변환(آئوٽ_پٽ) == آئوٽ_پٽ
 print('PASS: 한국어 سڃاڻپ_ڪندڙ_قدر 변환/اسٽرنگ_قدر·주석·راههه 보존')

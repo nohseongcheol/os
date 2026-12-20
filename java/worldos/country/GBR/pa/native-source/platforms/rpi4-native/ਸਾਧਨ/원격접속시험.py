@@ -139,22 +139,22 @@ def ਚਲਾਓ_2():
             ਵਿਵਰਨ_ਕੀਮਤ['checks'].append('VNC incorrect password rejected')
             ਕੁਨੈਕਸ਼ਨ_ਕਰੋ,ਸਥਿਤੀ_ਕੀਮਤ=화면인증(ਸੈਟਿੰਗ['vnc_password']);assert ਸਥਿਤੀ_ਕੀਮਤ==0
             with ਕੁਨੈਕਸ਼ਨ_ਕਰੋ:
-                ਕੁਨੈਕਸ਼ਨ_ਕਰੋ.sendall(b'\x01');초기=정확히(ਕੁਨੈਕਸ਼ਨ_ਕਰੋ,24);너비,높이=struct.unpack('!HH',초기[:4]);ਨਾਂ=정확히(ਕੁਨੈਕਸ਼ਨ_ਕਰੋ,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==ਨਾਂ
-                def 화면(증분=0):
-                    ਕੁਨੈਕਸ਼ਨ_ਕਰੋ.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(ਕੁਨੈਕਸ਼ਨ_ਕਰੋ,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    ਚਿੱਤਰ_ਬਨਾਉਣਾ_ਕੀਮਤ=bytearray(너비*높이*4)
+                ਕੁਨੈਕਸ਼ਨ_ਕਰੋ.sendall(b'\x01');초기=정확히(ਕੁਨੈਕਸ਼ਨ_ਕਰੋ,24);ਚੌੜਾਈ,ਉਚਾਈ=struct.unpack('!HH',초기[:4]);ਨਾਂ=정확히(ਕੁਨੈਕਸ਼ਨ_ਕਰੋ,struct.unpack('!I',초기[20:24])[0])
+                assert (ਚੌੜਾਈ,ਉਚਾਈ)==(640,480) and b'jkoros native'==ਨਾਂ
+                def ਸਕਰੀਨ(증분=0):
+                    ਕੁਨੈਕਸ਼ਨ_ਕਰੋ.sendall(struct.pack('!BBHHHH',3,증분,0,0,ਚੌੜਾਈ,ਉਚਾਈ));머리=정확히(ਕੁਨੈਕਸ਼ਨ_ਕਰੋ,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    ਚਿੱਤਰ_ਬਨਾਉਣਾ_ਕੀਮਤ=bytearray(ਚੌੜਾਈ*ਉਚਾਈ*4)
                     for _ in range(수):
-                        x_ਕੌਔਰਡੀਨੇਟ,세로좌표,영역너비,영역높이,ਮੈਥਡ_ਮੋਡ=struct.unpack('!HHHHi',정확히(ਕੁਨੈਕਸ਼ਨ_ਕਰੋ,12));assert ਮੈਥਡ_ਮੋਡ==0 and x_ਕੌਔਰਡੀਨੇਟ+영역너비<=너비 and 세로좌표+영역높이<=높이
+                        x_ਕੌਔਰਡੀਨੇਟ,세로좌표,영역너비,영역높이,ਮੈਥਡ_ਮੋਡ=struct.unpack('!HHHHi',정확히(ਕੁਨੈਕਸ਼ਨ_ਕਰੋ,12));assert ਮੈਥਡ_ਮੋਡ==0 and x_ਕੌਔਰਡੀਨੇਟ+영역너비<=ਚੌੜਾਈ and 세로좌표+영역높이<=ਉਚਾਈ
                         ਬਿੰਦੂ=정확히(ਕੁਨੈਕਸ਼ਨ_ਕਰੋ,영역너비*영역높이*4);합계+=len(ਬਿੰਦੂ)
-                        for ਲਾਈਨ in range(영역높이):ਚਿੱਤਰ_ਬਨਾਉਣਾ_ਕੀਮਤ[((세로좌표+ਲਾਈਨ)*너비+x_ਕੌਔਰਡੀਨੇਟ)*4:((세로좌표+ਲਾਈਨ)*너비+x_ਕੌਔਰਡੀਨੇਟ+영역너비)*4]=ਬਿੰਦੂ[ਲਾਈਨ*영역너비*4:(ਲਾਈਨ+1)*영역너비*4]
+                        for ਲਾਈਨ in range(영역높이):ਚਿੱਤਰ_ਬਨਾਉਣਾ_ਕੀਮਤ[((세로좌표+ਲਾਈਨ)*ਚੌੜਾਈ+x_ਕੌਔਰਡੀਨੇਟ)*4:((세로좌표+ਲਾਈਨ)*ਚੌੜਾਈ+x_ਕੌਔਰਡੀਨੇਟ+영역너비)*4]=ਬਿੰਦੂ[ਲਾਈਨ*영역너비*4:(ਲਾਈਨ+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(ਚਿੱਤਰ_ਬਨਾਉਣਾ_ਕੀਮਤ),'raw','BGRX').save(str(ਆਉਟਪੁੱਟ/'native-vnc.png'))
+                        Image.frombytes('RGB',(ਚੌੜਾਈ,ਉਚਾਈ),bytes(ਚਿੱਤਰ_ਬਨਾਉਣਾ_ਕੀਮਤ),'raw','BGRX').save(str(ਆਉਟਪੁੱਟ/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=ਸਕਰੀਨ();assert 수>0 and 합계==ਚੌੜਾਈ*ਉਚਾਈ*4
                 ਵਿਵਰਨ_ਕੀਮਤ['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=ਸਕਰੀਨ(1);assert 합계<ਚੌੜਾਈ*ਉਚਾਈ*4
                 ਵਿਵਰਨ_ਕੀਮਤ['checks'].append('RFB incremental update')
                 처음=len(ਲੌਗ_ਕਤਾਰ)
                 for ਵਰਣ_ਕੀਮਤ in 'echo VNC_NATIVE_PASS\r':

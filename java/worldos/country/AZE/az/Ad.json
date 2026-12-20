@@ -7,53 +7,98 @@
     "native_review": "pending"
   },
   "address": {
-    "text": "address",
-    "identifier": "address",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "şəbəkəÜnvanı",
+    "identifier": "şəbəkəÜnvanı",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "address",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "api": {
-    "text": "SystemCalls",
-    "identifier": "SystemCalls",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "proqramİnterfeysi",
+    "identifier": "proqramİnterfeysi",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "SystemCalls",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "append": {
-    "text": "append",
-    "identifier": "append",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "çıxışaƏlavəEt",
+    "identifier": "çıxışaƏlavəEt",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "append",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "arguments": {
-    "text": "arguments",
-    "identifier": "arguments",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "proqramArqumentləri",
+    "identifier": "proqramArqumentləri",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "arguments",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "button": {
-    "text": "button",
-    "identifier": "button",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "idarəetməDüyməsi",
+    "identifier": "idarəetməDüyməsi",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "button",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "choose": {
-    "text": "choose",
-    "identifier": "choose",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Fayl seç",
+    "identifier": "Fayl_seç",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / resources/lib/ooui/i18n/az.json / ooui-selectfile-button-select",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "choose",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "chooser": {
-    "text": "chooser",
-    "identifier": "chooser",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "faylSeçimiPəncərəsi",
+    "identifier": "faylSeçimiPəncərəsi",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "chooser",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "class": {
     "text": "Sinif",
@@ -77,11 +122,17 @@
     "native_review": "pending"
   },
   "compile": {
-    "text": "compile",
-    "identifier": "compile",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "mənbəKoduKompilyasiyaEt",
+    "identifier": "mənbəKoduKompilyasiyaEt",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "compile",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "connect": {
     "text": "_Bağlan",
@@ -91,25 +142,46 @@
     "native_review": "pending"
   },
   "current": {
-    "text": "current",
-    "identifier": "current",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "cariProses",
+    "identifier": "cariProses",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "current",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "data": {
-    "text": "data",
-    "identifier": "data",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "verilənlər",
+    "identifier": "verilənlər",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/az.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "data",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "datagram": {
-    "text": "datagram",
-    "identifier": "datagram",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "dataqramSoketi",
+    "identifier": "dataqramSoketi",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "datagram",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "directory": {
     "text": "Cərgə",
@@ -126,25 +198,46 @@
     "native_review": "pending"
   },
   "event": {
-    "text": "event",
-    "identifier": "event",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "interfeysHadisəsi",
+    "identifier": "interfeysHadisəsi",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "event",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "exception": {
-    "text": "exception",
-    "identifier": "exception",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "istisna",
+    "identifier": "istisna",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/az.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "exception",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "execute": {
-    "text": "execute",
-    "identifier": "execute",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "prosesiİcraEt",
+    "identifier": "prosesiİcraEt",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "execute",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "file": {
     "text": "FAYL",
@@ -154,11 +247,17 @@
     "native_review": "pending"
   },
   "initialize": {
-    "text": "initialize",
-    "identifier": "initialize",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "işSahəsiniHazırla",
+    "identifier": "işSahəsiniHazırla",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "initialize",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "key": {
     "text": "Açar",
@@ -189,11 +288,20 @@
     "native_review": "pending"
   },
   "messages": {
-    "text": "messages",
-    "identifier": "messages",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Sistem məlumatları",
+    "identifier": "Sistem_məlumatları",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/az.json / allmessages",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "messages",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "mode": {
     "text": "Mod",
@@ -217,25 +325,43 @@
     "native_review": "pending"
   },
   "output": {
-    "text": "output",
-    "identifier": "output",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "proqramÇıxışı",
+    "identifier": "proqramÇıxışı",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "output",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "panel": {
-    "text": "panel",
-    "identifier": "panel",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "idarəetməPaneli",
+    "identifier": "idarəetməPaneli",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "panel",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "parser": {
-    "text": "parser",
-    "identifier": "parser",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "arqumentTəhlilçisi",
+    "identifier": "arqumentTəhlilçisi",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "parser",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "path": {
     "text": "Cığır",
@@ -252,18 +378,33 @@
     "native_review": "pending"
   },
   "position": {
-    "text": "position",
-    "identifier": "position",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "fayldakıMövqe",
+    "identifier": "fayldakıMövqe",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "position",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "process": {
-    "text": "process",
-    "identifier": "process",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Proses",
+    "identifier": "Proses",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/az.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "process",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "read": {
     "text": "_Oxuma",
@@ -273,11 +414,17 @@
     "native_review": "pending"
   },
   "reader": {
-    "text": "reader",
-    "identifier": "reader",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "simvolOxuyucusu",
+    "identifier": "simvolOxuyucusu",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "reader",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "remove": {
     "text": "Çıxart",
@@ -287,11 +434,17 @@
     "native_review": "pending"
   },
   "result": {
-    "text": "result",
-    "identifier": "result",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "çıxışKodu",
+    "identifier": "çıxışKodu",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "result",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "run": {
     "text": "_İcra Et",
@@ -308,11 +461,17 @@
     "native_review": "pending"
   },
   "seek": {
-    "text": "seek",
-    "identifier": "seek",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "faylMövqeyiniDəyiş",
+    "identifier": "faylMövqeyiniDəyiş",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "seek",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "settings": {
     "text": "_Sazlama",
@@ -336,11 +495,17 @@
     "native_review": "pending"
   },
   "split": {
-    "text": "split",
-    "identifier": "split",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "bölünmüşGörünüş",
+    "identifier": "bölünmüşGörünüş",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "split",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "stop": {
     "text": "_Dayan",
@@ -350,18 +515,30 @@
     "native_review": "pending"
   },
   "sync": {
-    "text": "sync",
-    "identifier": "sync",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "yazınıDiskəKöçür",
+    "identifier": "yazınıDiskəKöçür",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "sync",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "terminal": {
-    "text": "terminal",
-    "identifier": "terminal",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "əmrTerminalı",
+    "identifier": "əmrTerminalı",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "terminal",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "text": {
     "text": "Mətn",
@@ -371,11 +548,17 @@
     "native_review": "pending"
   },
   "thread": {
-    "text": "thread",
-    "identifier": "thread",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "icraAxını",
+    "identifier": "icraAxını",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "thread",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "toolbar": {
     "text": "_Vasitə Çubuğu",
@@ -385,25 +568,49 @@
     "native_review": "pending"
   },
   "window": {
-    "text": "window",
-    "identifier": "window",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "pəncərə",
+    "identifier": "pəncərə",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/az.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "window",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "worker": {
-    "text": "worker",
-    "identifier": "worker",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "işçiAxın",
+    "identifier": "işçiAxın",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "worker",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "workspace": {
-    "text": "Workspace",
-    "identifier": "Workspace",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "İnteqrasiya olunmuş inkişaf mühiti",
+    "identifier": "İnteqrasiya_olunmuş_inkişaf_mühiti",
+    "status": "proposal",
+    "source": "Wikidata Q13741",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "Workspace",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://www.wikidata.org/wiki/Special:PermanentLink/2548213893"
+    ]
   },
   "write": {
     "text": "_Yazma",

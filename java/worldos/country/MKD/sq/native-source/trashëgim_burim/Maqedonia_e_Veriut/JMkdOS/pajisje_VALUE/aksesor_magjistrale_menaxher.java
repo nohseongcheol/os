@@ -37,9 +37,9 @@ public final class aksesor_magjistrale_menaxher {
     }
 
     public pajisje_VALUE FIND_futje(int shitës_identifikues, int pajisje_identifikues) {
-        for (pajisje_VALUE 후보 : Pajisjet_Listë) {
-            if (후보.shitës_identifikues == shitës_identifikues && 후보.pajisje_identifikues == pajisje_identifikues) {
-                return 후보;
+        for (pajisje_VALUE kandidat : Pajisjet_Listë) {
+            if (kandidat.shitës_identifikues == shitës_identifikues && kandidat.pajisje_identifikues == pajisje_identifikues) {
+                return kandidat;
             }
         }
         return null;

@@ -74,9 +74,9 @@ public final class pūnaha_utauta {
         }
         단말.Tuhia("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
-    static boolean 기다림(int 밀리초) {
-        int whakahaere=papa.밀리초();
-        while(papa.밀리초()-whakahaere<밀리초) {
+    static boolean 기다림(int hēkonamano) {
+        int whakahaere=papa.hēkonamano();
+        while(papa.hēkonamano()-whakahaere<hēkonamano) {
             if(셸입출력.대화가능()!=0){int pūāhua_uara=papa.직렬읽기();if(pūāhua_uara==3 || pūāhua_uara=='q' || pūāhua_uara=='Q' || pūāhua_uara==27 || pūāhua_uara==-4096)return false;}
             papa.YIELD_PTM();
         }
@@ -87,7 +87,7 @@ public final class pūnaha_utauta {
         for(int tūranga_INDEX=1;tūranga_INDEX<tuemi_COUNT();tūranga_INDEX++) {
             if(같음(tūranga_INDEX,"-c")){횟수=mati_uara(++tūranga_INDEX,100);if(횟수<1){rahunga_uara("ping: -c 1..100");return;}}
             else if(같음(tūranga_INDEX,"-W")){제한=mati_uara(++tūranga_INDEX,10);if(제한<1){rahunga_uara("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(ūnga<0)ūnga=tūranga_INDEX;else{rahunga_uara("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(ūnga<0)ūnga=tūranga_INDEX;else{rahunga_uara("사용법: ping [-c 횟수] [-W hēkona] IPv4");return;}
         }
         if(ūnga<0 || !주소읽기(ūnga)){rahunga_uara("ping: an IPv4 address is required (DNS is not configured)");return;}
         int ADDRESS=ADDRESS_uara, 보낸수=0, RECEIVED_COUNT=0, 누적=0, 최솟값=100000, 최댓값=0;
@@ -96,8 +96,8 @@ public final class pūnaha_utauta {
         for(int whakaraupapa_uara=1;whakaraupapa_uara<=횟수 && 계속;whakaraupapa_uara++) {
             int 처리값=papa.응답보내기(ADDRESS,whakaraupapa_uara);
             if(처리값<0){Pōhēhē(처리값);break;}보낸수++;
-            int whakahaere=papa.밀리초();
-            while(papa.응답읽기(0)==-11 && papa.밀리초()-whakahaere<제한)if(!기다림(1)){계속=false;break;}
+            int whakahaere=papa.hēkonamano();
+            while(papa.응답읽기(0)==-11 && papa.hēkonamano()-whakahaere<제한)if(!기다림(1)){계속=false;break;}
             if(!계속)break;
             if(papa.응답읽기(0)==0){
                 int TIME_uara=papa.응답읽기(1);RECEIVED_COUNT++;누적+=TIME_uara;if(TIME_uara<최솟값)최솟값=TIME_uara;if(TIME_uara>최댓값)최댓값=TIME_uara;
@@ -109,7 +109,7 @@ public final class pūnaha_utauta {
         if(RECEIVED_COUNT>0){단말.Tuhia("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/RECEIVED_COUNT);단말.문자('/');단말.수(최댓값);단말.Tuhia(" ms\n");}
         명령해석기.mēhua=계속?(RECEIVED_COUNT==0?1:0):130;
     }
-    static void whakaatu_Ngohe() { 단말.Tuhia("up ");단말.수(papa.밀리초()/1000);단말.Tuhia(" seconds\n"); }
+    static void whakaatu_Ngohe() { 단말.Tuhia("up ");단말.수(papa.hēkonamano()/1000);단말.Tuhia(" seconds\n"); }
     static void whakaatu_Pūmahara() {
         수항목("ARM RAM KiB (firmware): ",papa.uiui_pūnaha(0,0));
         수항목("Kernel image+BSS+stack KiB: ",papa.uiui_pūnaha(1,0));
@@ -123,7 +123,7 @@ public final class pūnaha_utauta {
     }
     static void whakaatu_Tasks() {
         단말.Tuhia("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.Tuhia("1 - RUN - - ");단말.수(papa.밀리초());단말.Tuhia(" kernel/shell\n");
+        단말.Tuhia("1 - RUN - - ");단말.수(papa.hēkonamano());단말.Tuhia(" kernel/shell\n");
         for(int INDEX=1;INDEX<3;INDEX++)if(papa.tūmahi_tūnga(INDEX)>0){단말.수(INDEX+1);단말.Tuhia(" - READY 64 - - kernel-task\n");}
         for(int INDEX=0;INDEX<4;INDEX++){
             int tūnga_uara=papa.uiui_pūnaha(20,INDEX);if(tūnga_uara==0)continue;
@@ -153,7 +153,7 @@ public final class pūnaha_utauta {
     }
     static void whakaatu_āwhina() {
         단말.Tuhia("--- Network / system commands ---\n");
-        for(int INDEX=0;INDEX<12;INDEX++){단말.Tuhia(표준말(INDEX));단말.Tuhia(" / ");단말.Tuhia(관리명령.Word_TEXT(INDEX));단말.Tuhia(" : ");단말.Tuhia(관리명령.설명(INDEX));단말.문자(10);}
+        for(int INDEX=0;INDEX<12;INDEX++){단말.Tuhia(표준말(INDEX));단말.Tuhia(" / ");단말.Tuhia(관리명령.Word_TEXT(INDEX));단말.Tuhia(" : ");단말.Tuhia(관리명령.Whakaaturanga(INDEX));단말.문자(10);}
         단말.Tuhia("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.Tuhia("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.Tuhia("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

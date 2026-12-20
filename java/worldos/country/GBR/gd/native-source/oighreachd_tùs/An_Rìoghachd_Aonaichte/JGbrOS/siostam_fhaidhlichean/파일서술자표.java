@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int gluais_suidhich(int INDEX, int 거리, int tilg_freumh) {
+    public int gluais_suidhich(int INDEX, int eadar_dhealachadh, int tilg_freumh) {
         서술자 cur_a_steach_VALUE = 서술자들.get(Integer.valueOf(INDEX));
         if (cur_a_steach_VALUE == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = cùlaibh_VALUE + 거리;
+        int 새위치 = cùlaibh_VALUE + eadar_dhealachadh;
         if (새위치 < 0) {
             return -22;
         }

@@ -8,7 +8,7 @@ struct 초기화시험 { 초기화시험() { 초기화값 = 초기화씨 + 1; } 
 class emiiwa_akua_ipalü_anaajaalaa {
     int ee_iyatialujuna;
 public:
-    explicit emiiwa_akua_ipalü_anaajaalaa(const char *이름) : ee_iyatialujuna(파일열기(이름, 읽고쓰기 | 없으면만들기 | 내용비우기, 0600)) {}
+    explicit emiiwa_akua_ipalü_anaajaalaa(const char *anülia) : ee_iyatialujuna(파일열기(anülia, 읽고쓰기 | 없으면만들기 | 내용비우기, 0600)) {}
     ~emiiwa_akua_ipalü_anaajaalaa() { if (ee_iyatialujuna >= 0) asürülaa_anaajaalaa(ee_iyatialujuna); 소멸횟수++; }
     int 서술자() const { return ee_iyatialujuna; }
 };

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 Vykdyti_komanda, triktis_VALUE/ištekliai_VALUE 경계 시험."""
+"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 Vykdyti_komanda, triktis_VALUE/ištekliai_VALUE riba 시험."""
 import argparse
 import hashlib
 import json
@@ -181,9 +181,9 @@ def 주코드(duomenys):
         종류 = duomenys[padėtis_VALUE]
         padėtis_VALUE += 1
         if 종류 == 1:
-            길이 = 짧()
-            문자들[numeris] = duomenys[padėtis_VALUE:padėtis_VALUE + 길이]
-            padėtis_VALUE += 길이
+            ilgis = 짧()
+            문자들[numeris] = duomenys[padėtis_VALUE:padėtis_VALUE + ilgis]
+            padėtis_VALUE += ilgis
         elif 종류 in (7, 8): padėtis_VALUE += 2
         elif 종류 in (3, 9, 10, 12): padėtis_VALUE += 4
         else: raise AssertionError(종류)
@@ -220,15 +220,15 @@ def 적재시험():
 }''')
         subprocess.run(['javac', '--release', '8', '-encoding', 'UTF-8', str(ŠALTINIS)], check=True)
         원본 = (Katalogas_VALUE / 'Imported.class').read_bytes()
-        CODE_VALUE, 길이 = 주코드(원본)
+        CODE_VALUE, ilgis = 주코드(원본)
         variantas_VALUE = {}
         duomenys = bytearray(원본); duomenys[0] = 0; variantas_VALUE['BadMagic'] = duomenys
         duomenys = bytearray(원본); duomenys[7] = 61; variantas_VALUE['BadVer'] = duomenys
         duomenys = bytearray(원본); duomenys[8:10] = b'\xff\xff'; variantas_VALUE['BadPool'] = duomenys
-        duomenys = bytearray(원본); duomenys[CODE_VALUE:CODE_VALUE + 길이] = bytes(길이)
-        duomenys[CODE_VALUE:CODE_VALUE + 3] = b'\xa7\x00\x01'; duomenys[CODE_VALUE + 길이 - 1] = 177; variantas_VALUE['BadJump'] = duomenys
-        duomenys = bytearray(원본); duomenys[CODE_VALUE:CODE_VALUE + 길이] = bytes(길이)
-        duomenys[CODE_VALUE] = 87; duomenys[CODE_VALUE + 길이 - 1] = 177; variantas_VALUE['BadStack'] = duomenys
+        duomenys = bytearray(원본); duomenys[CODE_VALUE:CODE_VALUE + ilgis] = bytes(ilgis)
+        duomenys[CODE_VALUE:CODE_VALUE + 3] = b'\xa7\x00\x01'; duomenys[CODE_VALUE + ilgis - 1] = 177; variantas_VALUE['BadJump'] = duomenys
+        duomenys = bytearray(원본); duomenys[CODE_VALUE:CODE_VALUE + ilgis] = bytes(ilgis)
+        duomenys[CODE_VALUE] = 87; duomenys[CODE_VALUE + ilgis - 1] = 177; variantas_VALUE['BadStack'] = duomenys
         # Pavadinimas_2 검사를 통과시켜 faktinis_duomenys Vykdyti_komanda 중의 operandas_eilė 오류까지 검사한다.
         variantas_VALUE['BadStack'] = variantas_VALUE['BadStack'].replace(b'Imported', b'BadStack')
         įrašas_VALUE = ['Imported.class=' + str(Katalogas_VALUE / 'Imported.class'), 'Imported.java=' + str(ŠALTINIS)]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배포 묶음에서 libassh/TinyCC를 교체하고 자체 커널을 다시 연결한다."""
+"""دابەشکردن 묶음에서 libassh/TinyCC를 교체하고 자체 커널을 다시 연결한다."""
 import argparse
 import hashlib
 import json
@@ -19,7 +19,7 @@ def جێبەجێکردن_فەرمان(وشە_دەق):
 def ڕادان():
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 سەلماندن')
-    해석기.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
+    해석기.add_argument('--libassh-archive', type=Path, help='별도로 دەستکاریکردن·컴파일한 libassh.a 사용')
     해석기.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     해석기.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     인수 = 해석기.parse_args()
@@ -50,15 +50,15 @@ def ڕادان():
     if 인수.tinycc:
         if not 인수.sdk:
             해석기.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = 인수.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        ئاواکردنەوە = 인수.sdk.resolve()
+        산술 = sorted((ئاواکردنەوە / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (ئاواکردنەوە / 'usr/include/stdio.h').is_file():
             해석기.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [بژاردە_نرخ for بژاردە_نرخ in ڕێكبەندەكان if بژاردە_نرخ != '-mgeneral-regs-only']
         جێمەبەست_نرخ = 새묶음 / '번역기.o'
         جێبەجێکردن_فەرمان([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', 기준 / '시언어번역기', '-I', 기준 / 'vendor/tinycc', '-I', 기준 / 'بەکارهێنەر',
-             '-I', دروستکراو_سیستم / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', 기준 / '시언어번역기/번역기.c', '-o', جێمەبەست_نرخ])
+             '-I', دروستکراو_سیستم / 'ccompiler', '-isystem', ئاواکردنەوە / 'usr/include', '-c', 기준 / '시언어번역기/번역기.c', '-o', جێمەبەست_نرخ])
         جێبەجێکردن_فەرمان([لکێنەر, '--gc-sections', '-T', 기준 / 'بەکارهێنەر/لینك_ڕیزبەست.ld', '-z', 'max-page-size=4096',
              '-o', دروستکراو_سیستم / 'user/cc.elf', دروستکراو_سیستم / 'user/start.o', دروستکراو_سیستم / 'user/runtime.o', جێمەبەست_نرخ] +
              [دروستکراو_سیستم / 'ccompiler' / (ناو + '.o') for ناو in ('ڕەنتایمی_زمانی_هاوبەش_پشتیوانی', 'ڕادان', '미리번역', '되돌림')] +

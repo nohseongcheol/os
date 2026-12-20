@@ -62,7 +62,7 @@ public final class 명령해석기 {
         else if (ትእዛዝ("halt")) {
             문자단말.ጸሓፍ("HALTED\n");
             መሳርሒ_ዋጋ.정지();
-        } else 문자단말.ጸሓፍ("알 수 없는 명령입니다. help를 입력하세요.\n");
+        } else 문자단말.ጸሓፍ("알 ቁጽሪ 없는 명령입니다. help를 입력하세요.\n");
     }
 
     static void 받아쓰기(int ዋጋ) {

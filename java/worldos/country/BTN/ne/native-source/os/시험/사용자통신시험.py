@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""वास्तविक_लगत ring 3 ELF/होस्ट UDP 왕복/सुरक्षित_गर्नुहोस्_मान त्रुटि/시간 제한/잘못된 ELF를 검증한다."""
+"""वास्तविक_लगत ring 3 ELF/होस्ट UDP 왕복/सुरक्षित_गर्नुहोस्_मान त्रुटि/समय 제한/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -36,7 +36,7 @@ class अवास्तविक_मेशिन:
             while not (직렬경로.exists() and मनिटर_बाटो.exists()):
                 if self.प्रक्रिया_मान.poll() is not None:
                     raise AssertionError(self.प्रक्रिया_मान.stderr.read().decode())
-                if time.monotonic() > 끝: raise AssertionError('QEMU चलाउनुहोस् 시간 초과')
+                if time.monotonic() > 끝: raise AssertionError('QEMU चलाउनुहोस् समय 초과')
                 time.sleep(0.03)
             self.직렬.connect(str(직렬경로))
             self.मनिटर_मान.connect(str(मनिटर_बाटो))
@@ -199,7 +199,7 @@ def कार्यान्वयन_गर्नुहोस्_आदेश()
                 मेशिन.आदेश('run udp 10.0.2.2 {} drop-me'.format(पोर्ट_मान), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 मेशिन.आदेश('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 मापन[종류] = मेशिन.लग_रेकर्ड.decode('utf-8', 'replace')
-                print('PASS: {} प्रयोगकर्ता ELF/ring 3/तर्क/UDP होस्ट 왕복/시간 초과/शेल 복귀'.format(종류), flush=True)
+                print('PASS: {} प्रयोगकर्ता ELF/ring 3/तर्क/UDP होस्ट 왕복/समय 초과/शेल 복귀'.format(종류), flush=True)
             finally:
                 try: मेशिन.आदेश('net', [])
                 except Exception: pass

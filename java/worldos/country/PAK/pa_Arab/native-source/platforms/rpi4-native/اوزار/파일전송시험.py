@@ -54,8 +54,8 @@ def چلاؤ():
             فائل_منتقلی_کنکشن = ftplib.FTP(); فائل_منتقلی_کنکشن.encoding = 'utf-8'; فائل_منتقلی_کنکشن.connect('127.0.0.1', 접속번호, timeout=20); فائل_منتقلی_کنکشن.login()
             پے_لوڈ_کوائف = bytes(range(256)) * 32
             فائل_منتقلی_کنکشن.storbinary('STOR binary.dat', io.BytesIO(پے_لوڈ_کوائف))
-            결과 = bytearray(); فائل_منتقلی_کنکشن.retrbinary('RETR binary.dat', 결과.extend)
-            assert 결과 == پے_لوڈ_کوائف; assert فائل_منتقلی_کنکشن.size('binary.dat') == len(پے_لوڈ_کوائف)
+            نَتِیجَہ = bytearray(); فائل_منتقلی_کنکشن.retrbinary('RETR binary.dat', نَتِیجَہ.extend)
+            assert نَتِیجَہ == پے_لوڈ_کوائف; assert فائل_منتقلی_کنکشن.size('binary.dat') == len(پے_لوڈ_کوائف)
             جواز_دہی_رپورٹ['checks'].append('real TCP PASV binary STOR/RETR and SIZE, 8192 bytes including SLIP escapes')
             فائل_منتقلی_کنکشن.storbinary('STOR 한글.txt', io.BytesIO('안녕하세요 😀\n'.encode()))
             assert '안녕하세요 😀' in شیل('cat 한글.txt')
@@ -65,17 +65,17 @@ def چلاؤ():
             try: فائل_منتقلی_کنکشن.storbinary('STOR binary.dat', io.BytesIO(b'x' * 16385))
             except ftplib.error_perm as 보조항목: assert str(보조항목).startswith('552'), str(보조항목)
             else: raise AssertionError('oversized upload accepted')
-            결과 = bytearray(); فائل_منتقلی_کنکشن.retrbinary('RETR binary.dat', 결과.extend); assert 결과 == پے_لوڈ_کوائف
+            نَتِیجَہ = bytearray(); فائل_منتقلی_کنکشن.retrbinary('RETR binary.dat', نَتِیجَہ.extend); assert نَتِیجَہ == پے_لوڈ_کوائف
             جواز_دہی_رپورٹ['checks'].append('oversized replacement rejected; previous file preserved')
             with فائل_منتقلی_کنکشن.transfercmd('STOR pending.txt') as اپ_لوڈ_کرو_فائلاں:
                 # A control command must not change the active upload's destination.
                 assert فائل_منتقلی_کنکشن.size('binary.dat') == len(پے_لوڈ_کوائف)
                 اپ_لوڈ_کرو_فائلاں.sendall(b'UPLOAD TARGET PRESERVED')
             assert فائل_منتقلی_کنکشن.voidresp().startswith('226')
-            결과 = bytearray(); فائل_منتقلی_کنکشن.retrbinary('RETR pending.txt', 결과.extend)
-            assert 결과 == b'UPLOAD TARGET PRESERVED'
-            결과 = bytearray(); فائل_منتقلی_کنکشن.retrbinary('RETR binary.dat', 결과.extend)
-            assert 결과 == پے_لوڈ_کوائف
+            نَتِیجَہ = bytearray(); فائل_منتقلی_کنکشن.retrbinary('RETR pending.txt', نَتِیجَہ.extend)
+            assert نَتِیجَہ == b'UPLOAD TARGET PRESERVED'
+            نَتِیجَہ = bytearray(); فائل_منتقلی_کنکشن.retrbinary('RETR binary.dat', نَتِیجَہ.extend)
+            assert نَتِیجَہ == پے_لوڈ_کوائف
             فائل_منتقلی_کنکشن.delete('pending.txt')
             جواز_دہی_رپورٹ['checks'].append('interleaved SIZE cannot change the active STOR destination')
             فائل_منتقلی_کنکشن.storbinary('STOR 인사.jar', io.BytesIO(محفوظہ.getvalue()))

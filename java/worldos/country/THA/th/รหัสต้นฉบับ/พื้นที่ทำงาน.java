@@ -34,8 +34,8 @@ public final class พื้นที่ทำงาน {
         });
     }
 
-    private void ข้อผิดพลาด(Exception exception) {
-        append(ฉลาก("error") + ": " + exception.toString() + "\n");
+    private void ข้อผิดพลาด(Exception ข้อยกเว้น) {
+        append(ฉลาก("error") + ": " + ข้อยกเว้น.toString() + "\n");
     }
 
     private void ปุ่ม(JPanel พาเนล, String คีย์, Runnable การกระทำ) {
@@ -48,7 +48,7 @@ public final class พื้นที่ทำงาน {
         try {
             รหัสต้นฉบับ.setText(Files.readString(ไดเรกทอรี.resolve(เส้นทาง.getText()), StandardCharsets.UTF_8));
             รหัสต้นฉบับ.setCaretPosition(0);
-        } catch (Exception exception) { ข้อผิดพลาด(exception); }
+        } catch (Exception ข้อยกเว้น) { ข้อผิดพลาด(ข้อยกเว้น); }
     }
 
     private boolean บันทึก() {
@@ -58,7 +58,7 @@ public final class พื้นที่ทำงาน {
             Files.writeString(แฟ้ม, รหัสต้นฉบับ.getText(), StandardCharsets.UTF_8);
             append(ฉลาก("save") + ": " + แฟ้ม + "\n");
             return true;
-        } catch (Exception exception) { ข้อผิดพลาด(exception); return false; }
+        } catch (Exception ข้อยกเว้น) { ข้อผิดพลาด(ข้อยกเว้น); return false; }
     }
 
     private int เรียกทำงาน(List<String> คำสั่ง) throws Exception {
@@ -92,7 +92,7 @@ public final class พื้นที่ทำงาน {
                     while (ตัวแยกอาร์กิวเมนต์.nextToken() != StreamTokenizer.TT_EOF) คำสั่ง.add(ตัวแยกอาร์กิวเมนต์.sval);
                     เรียกทำงาน(คำสั่ง);
                 }
-            } catch (Exception exception) { ข้อผิดพลาด(exception); }
+            } catch (Exception ข้อยกเว้น) { ข้อผิดพลาด(ข้อยกเว้น); }
         });
     }
 
@@ -107,10 +107,10 @@ public final class พื้นที่ทำงาน {
     private void เทอร์มินัล() {
         try { new ProcessBuilder("xterm", "-fa", "monospace", "-fs", "12", "-e", "/bin/sh")
                 .directory(ไดเรกทอรี.toFile()).start(); }
-        catch (Exception exception) { ข้อผิดพลาด(exception); }
+        catch (Exception ข้อยกเว้น) { ข้อผิดพลาด(ข้อยกเว้น); }
     }
 
-    private void choose() {
+    private void เลือกไฟล์() {
         JFileChooser chooser = new JFileChooser(ไดเรกทอรี.toFile());
         if (chooser.showOpenDialog(หน้าต่าง) == JFileChooser.APPROVE_OPTION) {
             เส้นทาง.setText(chooser.getSelectedFile().getAbsolutePath());
@@ -122,7 +122,7 @@ public final class พื้นที่ทำงาน {
         try (Reader ตัวอ่านข้อความ = new InputStreamReader(พื้นที่ทำงาน.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
             ข้อความแจ้ง.load(ตัวอ่านข้อความ);
             Files.createDirectories(ไดเรกทอรี);
-        } catch (Exception exception) { throw new IllegalStateException(exception); }
+        } catch (Exception ข้อยกเว้น) { throw new IllegalStateException(ข้อยกเว้น); }
         หน้าต่าง.setTitle(ฉลาก("workspace") + " · WorldOS " + ฉลาก("identity"));
         หน้าต่าง.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
         หน้าต่าง.addWindowListener(new WindowAdapter() {
@@ -139,7 +139,7 @@ public final class พื้นที่ทำงาน {
         แฟ้ม.add(new JLabel(ฉลาก("file"))); แฟ้ม.add(เส้นทาง);
         พาเนล.add(แฟ้ม);
         JPanel แถบเครื่องมือ = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        ปุ่ม(แถบเครื่องมือ, "open", () -> choose());
+        ปุ่ม(แถบเครื่องมือ, "open", () -> เลือกไฟล์());
         ปุ่ม(แถบเครื่องมือ, "save", () -> บันทึก());
         ปุ่ม(แถบเครื่องมือ, "compile", () -> คอมไพล์(false));
         ปุ่ม(แถบเครื่องมือ, "run", () -> คอมไพล์(true));

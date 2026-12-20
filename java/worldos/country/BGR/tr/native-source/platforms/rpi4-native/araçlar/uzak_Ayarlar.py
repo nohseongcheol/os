@@ -40,19 +40,19 @@ def Hazırlan(işlem_kök=işlem_kök):
     if len(kabuk_parola) > 256:
         raise SystemExit('access.json: ssh_password가 SSH 서버의 UTF-8 256바이트 상한을 넘습니다.')
     try:
-        화면암호 = veri['vnc_password'].encode('ascii')
+        ekranParolası = veri['vnc_password'].encode('ascii')
     except UnicodeEncodeError:
         raise SystemExit('access.json: vnc_password는 VNC 클라이언트 호환을 위해 ASCII 문자로 작성하세요. süre_değer 제한은 없습니다.')
     # RFB 3.8 VNC Authentication (RFC 6143, 7.2.2): truncate or zero-pad.
     # The native DES code must always receive exactly eight bytes, even for "".
-    화면열쇠 = 화면암호[:8].ljust(8, b'\0')
+    ekranTuşu = ekranParolası[:8].ljust(8, b'\0')
     def DİZİ_değer(İsim, değer):
-        return 'static const unsigned char '+İsim+'[] = {'+','.join(str(수) for 수 in değer)+'};\n'
-    머리 = DİZİ_değer('cihaz_tuş', tuş_değer.read_bytes())
-    머리 += DİZİ_değer('kabuk_parola_özet', hashlib.sha256(kabuk_parola).digest())
-    머리 += DİZİ_değer('화면암호', 화면열쇠)
+        return 'static const unsigned char '+İsim+'[] = {'+','.join(str(sayı) for sayı in değer)+'};\n'
+    başDeğeri = DİZİ_değer('cihaz_tuş', tuş_değer.read_bytes())
+    başDeğeri += DİZİ_değer('kabuk_parola_özet', hashlib.sha256(kabuk_parola).digest())
+    başDeğeri += DİZİ_değer('ekranParolası', ekranTuşu)
     oluşturmak = yol / 'Profil.h'
-    oluşturmak.write_text(머리)
+    oluşturmak.write_text(başDeğeri)
     os.chmod(str(oluşturmak), 0o600)
     return veri
 
@@ -65,4 +65,4 @@ if __name__ == '__main__':
     if bağımsız_değişkenler.Eylem == 'show':
         print(json.dumps(veri, ensure_ascii=False, indent=2))
     else:
-        print('장치별 uzak_değer cxn_e05f319b Ayarlar 준비됨. parola_değer doğrulamak: python3 araçlar/uzak_Ayarlar.py show')
+        print('장치별 uzak_değer cxn_e05f319b Ayarlar hazırlandıMı. parola_değer doğrulamak: python3 araçlar/uzak_Ayarlar.py show')

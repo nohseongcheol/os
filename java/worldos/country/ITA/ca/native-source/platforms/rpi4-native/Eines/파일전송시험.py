@@ -21,7 +21,7 @@ def Executa_2():
               'kernel_sha256': hashlib.sha256((Project_rel / 'build/kernel8.img').read_bytes()).hexdigest()}
     대화기록 = bytearray()
     자바원문 = mesura_dades / '꾸러미시험.java'
-    자바원문.write_text('public class 꾸러미시험 { public static void main(String[] 인수) throws Exception { Català.propi.Sortida.escriure_línia("JAR Executa_ordre: " + 인수[0]); Català.propi.Fitxer.Escriptura("jar.txt", "propi nucli_VALOR Fitxer"); Català.propi.Sortida.escriure_línia(Català.propi.Fitxer.Lectura("jar.txt")); } }', encoding='utf-8')
+    자바원문.write_text('public class 꾸러미시험 { public static void main(String[] argument) throws Exception { Català.propi.Sortida.escriure_línia("JAR Executa_ordre: " + argument[0]); Català.propi.Fitxer.Escriptura("jar.txt", "propi nucli_VALOR Fitxer"); Català.propi.Sortida.escriure_línia(Català.propi.Fitxer.Lectura("jar.txt")); } }', encoding='utf-8')
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(Project_rel/'build/java-library/classes'), '-d', str(mesura_dades), str(자바원문)])
     Arxiu = io.BytesIO()
     with zipfile.ZipFile(Arxiu, 'w', zipfile.ZIP_DEFLATED) as 자바꾸러미:
@@ -84,7 +84,7 @@ def Executa_2():
             SMS = shell('./인사.jar 세상')
             assert 'JAR Executa_ordre: 세상' in SMS and 'exit 0' in SMS, SMS
             validació_informe['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct dades { int 수; double 비율; };\nint SUMA_VALOR(int n) { return n ? n + SUMA_VALOR(n-1) : 0; }\nint main(void) { struct dades VALOR = {SUMA_VALOR(10), 1.25}; if (VALOR.수 != 55 || VALOR.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = crear_arxiu("cc.txt", lectura_escriptura | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; escriure_arxiu_dades(문서, 인사, sizeof(인사)-1); Tanca_arxiu(문서); escriure_arxiu_dades(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct dades { int 수; double 비율; };\nint SUMA_VALOR(int n) { return n ? n + SUMA_VALOR(n-1) : 0; }\nint main(void) { struct dades VALOR = {SUMA_VALOR(10), 1.25}; if (VALOR.수 != 55 || VALOR.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int documentació = crear_arxiu("cc.txt", lectura_escriptura | 없으면만들기 | 내용비우기, 0600); if (documentació < 0) return 1; escriure_arxiu_dades(documentació, 인사, sizeof(인사)-1); Tanca_arxiu(documentació); escriure_arxiu_dades(1, 인사, sizeof(인사)-1); return 0; }\n'
             transferència_de_fitxers_connexió.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             SMS = shell('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in SMS and 'exit 0' in SMS, SMS
             SMS = shell('run 한글.elf'); assert 'CC NATIVE PASS' in SMS and 'exit 0' in SMS, SMS
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] FONT = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<FONT.length;i++) if (Connecta.getInputStream().read() != (FONT[i]&255)) throw new RuntimeException("TCP mismatch");
  Connecta.close();
- DatagramSocket extrem = Català.propi.통신.Obre(0); Català.propi.통신.TIMEOUT(extrem, 500);
- Català.propi.통신.enviar(extrem, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!Català.propi.통신.rebre(extrem).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket extrem = Català.propi.comunicació.Obre(0); Català.propi.comunicació.TIMEOUT(extrem, 500);
+ Català.propi.comunicació.enviar(extrem, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!Català.propi.comunicació.rebre(extrem).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  extrem.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(Project_rel/'build/java-library/classes'),'-d',str(mesura_dades),str(통신원문)])
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             SMS=rebre_correu();assert 'INBOUND TCP UDP PASS' in SMS and 'exit 0' in SMS,SMS
             validació_informe['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             transferència_de_fitxers_connexió.delete('서버시험.class')
-            instrucció_SEQÜÈNCIA = 'public class 빛 { public static void main(String[] 인수) throws Exception { int SUMA_VALOR = 0; int 수 = 1; while (수 <= 10) { SUMA_VALOR = SUMA_VALOR + 수; 수 = 수 + 1; } Català.propi.Sortida.수쓰기(SUMA_VALOR); Català.propi.Fitxer.Escriptura("aot.txt", "한글 AOT Fitxer 😀"); Català.propi.Sortida.escriure_línia(Català.propi.Fitxer.Lectura("aot.txt")); } }'
+            instrucció_SEQÜÈNCIA = 'public class 빛 { public static void main(String[] argument) throws Exception { int SUMA_VALOR = 0; int 수 = 1; while (수 <= 10) { SUMA_VALOR = SUMA_VALOR + 수; 수 = 수 + 1; } Català.propi.Sortida.수쓰기(SUMA_VALOR); Català.propi.Fitxer.Escriptura("aot.txt", "한글 AOT Fitxer 😀"); Català.propi.Sortida.escriure_línia(Català.propi.Fitxer.Lectura("aot.txt")); } }'
             transferència_de_fitxers_connexió.storbinary('STOR 빛.java', io.BytesIO(instrucció_SEQÜÈNCIA.encode()))
             SMS = shell('javac 빛.java'); assert 'exit 0' in SMS and 'Compiled:' in SMS, SMS
             SMS = shell('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in SMS and 'exit 0' in SMS, SMS
@@ -170,9 +170,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             estàtic_font.write_text('''public class 정적시험 {
  static int Project_rel = 3;
  static int SUMA_VALOR(int n) { return n == 0 ? 0 : n + SUMA_VALOR(n-1); }
- public static void main(String[] 인수) {
+ public static void main(String[] argument) {
   int[] VALOR = new int[] {Project_rel, SUMA_VALOR(10)};
-  System.out.println(VALOR[0] + VALOR[1]); System.out.println(인수[0]);
+  System.out.println(VALOR[0] + VALOR[1]); System.out.println(argument[0]);
  }
 }''',encoding='utf-8')
             subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-d',str(mesura_dades),str(estàtic_font)])

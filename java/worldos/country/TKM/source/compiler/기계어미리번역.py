@@ -22,8 +22,8 @@ class 기계어번역기:
             if 범용문자표기: buýruk.append('--ucn')
             for 지정 in 내보내기목록: buýruk.extend(['--export', 지정])
             buýruk.extend(str(Ýol) for Ýol in 자신.ýol_Sanaw)
-            결과 = subprocess.run(buýruk, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-            if 결과.returncode: raise 컴파일오류(결과.stderr.decode('utf-8', 'replace'))
+            netije = subprocess.run(buýruk, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            if netije.returncode: raise 컴파일오류(netije.stderr.decode('utf-8', 'replace'))
             return 결과경로.read_text()
 
 def Bitir():

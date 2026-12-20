@@ -20,9 +20,9 @@ from local_input import create
 def 정확한값(सॉकेट_मान, आकार):
     आँकड़े = bytearray()
     while len(आँकड़े) < आकार:
-        조각 = सॉकेट_मान.recv(आकार - len(आँकड़े))
-        if not 조각: raise EOFError()
-        आँकड़े.extend(조각)
+        खंडा = सॉकेट_मान.recv(आकार - len(आँकड़े))
+        if not खंडा: raise EOFError()
+        आँकड़े.extend(खंडा)
     return bytes(आँकड़े)
 
 
@@ -153,10 +153,10 @@ class कनेक्ट_डेस्कटॉप:
                             if छुपा_हुआ_मान:क्लायंट.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             क्लायंट.sendall(bytes([श्रेणी_मान])+머리)
                             for _ in range(항목수):
-                                रेक्_टेंगल=정확한값(서버,12);가로,अनुलंब_पद,폭,높이,एन्कोडिंग_मान=struct.unpack('>HHHHi',रेक्_टेंगल)
+                                रेक्_टेंगल=정확한값(서버,12);가로,अनुलंब_पद,폭,ऊँचाई,एन्कोडिंग_मान=struct.unpack('>HHHHi',रेक्_टेंगल)
                                 if एन्कोडिंग_मान!=0:raise ValueError('unexpected framebuffer encoding: '+str(एन्कोडिंग_मान))
                                 क्लायंट.sendall(रेक्_टेंगल)
-                                남음=폭*높이*화소바이트
+                                남음=폭*ऊँचाई*화소바이트
                                 while 남음:
                                     आँकड़े=정확한값(서버,min(남음,65536));क्लायंट.sendall(आँकड़े);남음-=len(आँकड़े)
                         elif श्रेणी_मान==1:
@@ -191,10 +191,10 @@ class कनेक्ट_डेस्कटॉप:
                     else: 자신.भेजें(bytes([30,1,단추들,x_निर्देशांक&255,x_निर्देशांक>>8,세로좌표&255,세로좌표>>8]))
                     continue
                 if श्रेणी_मान==6:
-                    मुख्य_पाठ=정확한값(क्लायंट,7); 길이=struct.unpack('>i',मुख्य_पाठ[3:])[0]
-                    if abs(길이)>65536: raise ValueError('clipboard too large')
-                    पाठ=정확한값(क्लायंट,abs(길이))
-                    if 길이>=0:
+                    मुख्य_पाठ=정확한값(क्लायंट,7); लंबाई=struct.unpack('>i',मुख्य_पाठ[3:])[0]
+                    if abs(लंबाई)>65536: raise ValueError('clipboard too large')
+                    पाठ=정확한값(क्लायंट,abs(लंबाई))
+                    if लंबाई>=0:
                         try: कीबोर्ड_एन्ट्री.क्लिपबोर्ड_मान=पाठ.decode('utf-8').encode('utf-8')
                         except UnicodeDecodeError: कीबोर्ड_एन्ट्री.क्लिपबोर्ड_मान=पाठ.decode('latin-1').encode('utf-8')
                         कीबोर्ड_एन्ट्री.क्लिपबोर्ड_मान=कीबोर्ड_एन्ट्री.क्लिपबोर्ड_मान[:65536].decode('utf-8','ignore').encode('utf-8')
@@ -208,7 +208,7 @@ class कनेक्ट_डेस्कटॉप:
                     if 항목수>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(항목수)+'i',정확한값(क्लायंट,항목수*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 डिफ़ॉल्ट_मान Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 स्क्रीन 중계는 डिफ़ॉल्ट_मान Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     मुख्य_पाठ=struct.pack('>BHi',0,1,0)
                 elif श्रेणी_मान in (3,150): मुख्य_पाठ=정확한값(क्लायंट,9)
                 elif श्रेणी_मान==248:

@@ -309,3 +309,20 @@ int प्रतिसाद_चाचणी_वाचा(unsigned प्रव�
     तपासा_संचारजाळे();
     return प्रविष्टी_मूल्य == 0 ? प्रतिसाद_राज्य : प्रविष्टी_मूल्य == 1 ? (int)प्रतिसाद_वेळ : प्रविष्टी_मूल्य == 2 ? (int)प्रतिसाद_क्रम : -22;
 }
+
+extern __typeof__(जाळे_ऐका) net_listen __attribute__((alias("जाळे_ऐका")));
+extern __typeof__(जाळे_कनेक्ट) net_connect __attribute__((alias("जाळे_कनेक्ट")));
+extern __typeof__(जाळे_बाइंड_करा) net_bind __attribute__((alias("जाळे_बाइंड_करा")));
+extern __typeof__(जाळे_लिहा) net_write __attribute__((alias("जाळे_लिहा")));
+extern __typeof__(जाळे_वाचा) net_read __attribute__((alias("जाळे_वाचा")));
+extern __typeof__(जाळे_समकक्ष_पत्ता) net_peer_address __attribute__((alias("जाळे_समकक्ष_पत्ता")));
+extern __typeof__(जाळे_स्वीकारा) net_accept __attribute__((alias("जाळे_स्वीकारा")));
+extern __typeof__(तपासा_संचारजाळे) network_poll __attribute__((alias("तपासा_संचारजाळे")));
+extern __typeof__(तयार_करणे_संचारजाळे) network_init __attribute__((alias("तयार_करणे_संचारजाळे")));
+extern __typeof__(पुनर्वापर_संचारद्वार_पत्ता) net_reuse __attribute__((alias("पुनर्वापर_संचारद्वार_पत्ता")));
+extern __typeof__(संचारजाळे_पोर्ट_नंबर) net_port __attribute__((alias("संचारजाळे_पोर्ट_नंबर")));
+extern __typeof__(संचारजाळे_मिटवा) net_close __attribute__((alias("संचारजाळे_मिटवा")));
+extern __typeof__(संचारद्वार_संचारटोक_तयार_करा) net_socket __attribute__((alias("संचारद्वार_संचारटोक_तयार_करा")));
+extern __typeof__(समकक्ष_पोर्ट_नंबर) net_peer_port __attribute__((alias("समकक्ष_पोर्ट_नंबर")));
+extern __typeof__(स्वतंत्रसंदेश_पाठवा) net_sendto __attribute__((alias("स्वतंत्रसंदेश_पाठवा")));
+extern __typeof__(स्वतंत्रसंदेश_स्वीकारा) net_recvfrom __attribute__((alias("स्वतंत्रसंदेश_स्वीकारा")));

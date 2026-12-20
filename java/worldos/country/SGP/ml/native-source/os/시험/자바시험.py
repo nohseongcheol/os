@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 നടപ്പാക്കുക_കമാന്_ഡ്, പരാജയം_മൂല്യം/ഉറവിടം_മൂല്യം 경계 시험."""
+"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 നടപ്പാക്കുക_കമാന്_ഡ്, പരാജയം_മൂല്യം/ഉറവിടം_മൂല്യം അതിർത്തി 시험."""
 import argparse
 import hashlib
 import json
@@ -48,8 +48,8 @@ def അതിഥി_ഫയല്(മെഷീൻ, സ്ലോട്ട്_മ�
     raise AssertionError('guest file export failed')
 
 
-def പരിശോധന_പ്രവര്_ത്തനം(종류):
-    മെഷീൻ = അയഥാര്_ഥ_മെഷീൻ(സ്ഥാനം / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, നെറ്റ്_വർക്ക്_മൂല്യം=False)
+def പരിശോധന_പ്രവര്_ത്തനം(ഗണം):
+    മെഷീൻ = അയഥാര്_ഥ_മെഷീൻ(സ്ഥാനം / ('build/kernel.elf' if ഗണം == 'elf' else 'build/kernel.iso'), ഗണം, നെറ്റ്_വർക്ക്_മൂല്യം=False)
     അളവ് = {}
     try:
         മെഷീൻ.ആജ്ഞ('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
@@ -157,7 +157,7 @@ def പരിശോധന_പ്രവര്_ത്തനം(종류):
         മെഷീൻ.ആജ്ഞ('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in മെഷീൻ.ലോഗ്_രേഖ.decode('utf-8', 'replace')
         അളവ്['serial'] = മെഷീൻ.ലോഗ്_രേഖ.decode('utf-8', 'replace')
-        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
+        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(ഗണം))
         return അളവ്
     finally:
         മെഷീൻ.അടയ്ക്കു()
@@ -178,15 +178,15 @@ def 주코드(ഡാറ്റാ):
         return മൂല്യം
     문자들 = {}
     for 수 in range(1, 짧()):
-        종류 = ഡാറ്റാ[പദവി_മൂല്യം]
+        ഗണം = ഡാറ്റാ[പദവി_മൂല്യം]
         പദവി_മൂല്യം += 1
-        if 종류 == 1:
+        if ഗണം == 1:
             ദൈര്_ഘ്യം_മൂല്യം = 짧()
             문자들[수] = ഡാറ്റാ[പദവി_മൂല്യം:പദവി_മൂല്യം + ദൈര്_ഘ്യം_മൂല്യം]
             പദവി_മൂല്യം += ദൈര്_ഘ്യം_മൂല്യം
-        elif 종류 in (7, 8): പദവി_മൂല്യം += 2
-        elif 종류 in (3, 9, 10, 12): പദവി_മൂല്യം += 4
-        else: raise AssertionError(종류)
+        elif ഗണം in (7, 8): പദവി_മൂല്യം += 2
+        elif ഗണം in (3, 9, 10, 12): പദവി_മൂല്യം += 4
+        else: raise AssertionError(ഗണം)
     പദവി_മൂല്യം += 6
     개수 = 짧()
     പദവി_മൂല്യം += 개수 * 2
@@ -259,6 +259,6 @@ if __name__ == '__main__':
     പാര്_സ്_ചെയ്യുക_മൂല്യം = argparse.ArgumentParser()
     പാര്_സ്_ചെയ്യുക_മൂല്യം.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
     인수 = പാര്_സ്_ചെയ്യുക_മൂല്യം.parse_args()
-    അളവ് = {종류: പരിശോധന_പ്രവര്_ത്തനം(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
+    അളവ് = {ഗണം: പരിശോധന_പ്രവര്_ത്തനം(ഗണം) for ഗണം in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
     അളവ്['import'] = 적재시험()
     (സ്ഥാനം / 'build/자바시험.json').write_text(json.dumps(അളവ്, ensure_ascii=False, indent=2) + '\n')

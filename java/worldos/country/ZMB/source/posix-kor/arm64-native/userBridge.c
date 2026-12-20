@@ -5,31 +5,31 @@
 static int errorCode;
 int *pk_errno_location(void) { return &errorCode; }
 static intptr_t checked(intptr_t result) { if (result < 0) { errorCode = -result; return -1; } return result; }
-int pk_open(const char *path, int flags, ...) { return checked(userInvoke(3, (uintptr_t)path, flags, 0, 0, 0, 0)); }
-ioResultType pk_read(int fd, void *p, size_t n) { return checked(userInvoke(2, fd, (uintptr_t)p, n, 0, 0, 0)); }
-ioResultType pk_write(int fd, const void *p, size_t n) { return checked(userInvoke(1, fd, (uintptr_t)p, n, 0, 0, 0)); }
-int pk_close(int fd) { return checked(userInvoke(4, fd, 0, 0, 0, 0, 0)); }
-fileOffsetType pk_lseek(int fd, fileOffsetType offset, int origin) { return checked(userInvoke(5, fd, offset, origin, 0, 0, 0)); }
+int pk_open(const char *path, int openSettings, ...) { return checked(userInvoke(3, (uintptr_t)path, openSettings, 0, 0, 0, 0)); }
+ioResultType pk_read(int fileDescriptor, void *dataPosition, size_t n) { return checked(userInvoke(2, fileDescriptor, (uintptr_t)dataPosition, n, 0, 0, 0)); }
+ioResultType pk_write(int fileDescriptor, const void *dataPosition, size_t n) { return checked(userInvoke(1, fileDescriptor, (uintptr_t)dataPosition, n, 0, 0, 0)); }
+int pk_close(int fileDescriptor) { return checked(userInvoke(4, fileDescriptor, 0, 0, 0, 0, 0)); }
+fileOffsetType pk_lseek(int fileDescriptor, fileOffsetType offsetValue, int seekOrigin) { return checked(userInvoke(5, fileDescriptor, offsetValue, seekOrigin, 0, 0, 0)); }
 int pk_unlink(const char *path) { return checked(userInvoke(11, (uintptr_t)path, 0, 0, 0, 0, 0)); }
-int pk_ftruncate(int fd, fileOffsetType size) { return checked(userInvoke(10, fd, size, 0, 0, 0, 0)); }
-int pk_fsync(int fd) { return checked(userInvoke(12, fd, 0, 0, 0, 0, 0)); }
-int pk_size(int fd) { return checked(userInvoke(9, fd, 0, 0, 0, 0, 0)); }
-int pk_socket(int domain, int type, int protocol) { return checked(userInvoke(32, domain, type, protocol, 0, 0, 0)); }
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return checked(userInvoke(33, fd, (uintptr_t)address, length, 0, 0, 0));
+int pk_ftruncate(int fileDescriptor, fileOffsetType size) { return checked(userInvoke(10, fileDescriptor, size, 0, 0, 0, 0)); }
+int pk_fsync(int fileDescriptor) { return checked(userInvoke(12, fileDescriptor, 0, 0, 0, 0, 0)); }
+int pk_size(int fileDescriptor) { return checked(userInvoke(9, fileDescriptor, 0, 0, 0, 0, 0)); }
+int pk_socket(int addressFamily, int communicationMode, int transferProtocol) { return checked(userInvoke(32, addressFamily, communicationMode, transferProtocol, 0, 0, 0)); }
+int pk_bind(int fileDescriptor, const struct pk_sockaddr *address, pk_socklen_t lengthValue) {
+    return checked(userInvoke(33, fileDescriptor, (uintptr_t)address, lengthValue, 0, 0, 0));
 }
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return checked(userInvoke(34, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, length));
+intptr_t pk_sendto(int fileDescriptor, const void *data, size_t byteCount, int settings, const struct pk_sockaddr *address, pk_socklen_t lengthValue) {
+    return checked(userInvoke(34, fileDescriptor, (uintptr_t)data, byteCount, settings, (uintptr_t)address, lengthValue));
 }
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return checked(userInvoke(35, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, (uintptr_t)length));
+intptr_t pk_recvfrom(int fileDescriptor, void *data, size_t byteCount, int settings, struct pk_sockaddr *address, pk_socklen_t *lengthValue) {
+    return checked(userInvoke(35, fileDescriptor, (uintptr_t)data, byteCount, settings, (uintptr_t)address, (uintptr_t)lengthValue));
 }
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return checked(userInvoke(36, fd, (uintptr_t)address, (uintptr_t)length, 0, 0, 0));
+int pk_getsockname(int fileDescriptor, struct pk_sockaddr *address, pk_socklen_t *lengthValue) {
+    return checked(userInvoke(36, fileDescriptor, (uintptr_t)address, (uintptr_t)lengthValue, 0, 0, 0));
 }
-int pk_connect(int fd,const struct pk_sockaddr *address,pk_socklen_t length){return checked(userInvoke(37,fd,(uintptr_t)address,length,0,0,0));}
-int pk_listen(int fd,int backlog){return checked(userInvoke(38,fd,backlog,0,0,0,0));}
-int pk_accept(int fd,struct pk_sockaddr *address,pk_socklen_t *length){return checked(userInvoke(39,fd,(uintptr_t)address,(uintptr_t)length,0,0,0));}
+int pk_connect(int fileDescriptor,const struct pk_sockaddr *address,pk_socklen_t lengthValue){return checked(userInvoke(37,fileDescriptor,(uintptr_t)address,lengthValue,0,0,0));}
+int pk_listen(int fileDescriptor,int waitingCount){return checked(userInvoke(38,fileDescriptor,waitingCount,0,0,0,0));}
+int pk_accept(int fileDescriptor,struct pk_sockaddr *address,pk_socklen_t *lengthValue){return checked(userInvoke(39,fileDescriptor,(uintptr_t)address,(uintptr_t)lengthValue,0,0,0));}
 
 /* English 공개 함수의 actualData EL0 implementation. 구조체는 SVC에서 copyValue·검증한다. */
 int createEndpoint(int addressFamily,int communicationMode,int transferProtocol) {

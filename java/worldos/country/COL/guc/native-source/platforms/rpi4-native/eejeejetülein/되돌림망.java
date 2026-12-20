@@ -52,12 +52,12 @@ public final class 되돌림망 {
         전달[ee_iyatialujuna] = ajutuu & 255; return 0;
     }
     public static int 자료읽기(int ee_iyatialujuna) { return ee_iyatialujuna >= 0 && ee_iyatialujuna < 512 ? 전달[ee_iyatialujuna] : -22; }
-    public static int ajütaa(int ee_iyatialujuna, int kusu_ejepüsee, int 창구번호, int 크기) {
+    public static int ajütaa(int ee_iyatialujuna, int kusu_ejepüsee, int 창구번호, int Ajaꞌapüin) {
         int 칸 = 확인(ee_iyatialujuna);
         if (칸 < 0) return -9;
         if (kusu_ejepüsee != 0x7f000001) return -101;
         if (창구번호 < 1 || 창구번호 > 65535) return -22;
-        if (크기 < 0 || 크기 > 512) return -90;
+        if (Ajaꞌapüin < 0 || Ajaꞌapüin > 512) return -90;
         if (outtülee_ajutuu[칸] == 0) {
             int 결과 = 묶기(ee_iyatialujuna, 0x7f000001, 0);
             if (결과 < 0) return 결과;
@@ -67,9 +67,9 @@ public final class 되돌림망 {
         if (jalamüinjatü_ajutuu < 0) return -111;
         if (개수[jalamüinjatü_ajutuu] == 4) return -11;
         int 자리 = jalamüinjatü_ajutuu * 4 + (앞[jalamüinjatü_ajutuu] + 개수[jalamüinjatü_ajutuu]) % 4;
-        for (int waai_ajutuu = 0; waai_ajutuu < 크기; waai_ajutuu++) atijaaya[자리 * 512 + waai_ajutuu] = 전달[waai_ajutuu];
-        akaliaa_ajutuu[자리] = 크기; 보낸창구[자리] = outtülee_ajutuu[칸]; 개수[jalamüinjatü_ajutuu]++;
-        return 크기;
+        for (int waai_ajutuu = 0; waai_ajutuu < Ajaꞌapüin; waai_ajutuu++) atijaaya[자리 * 512 + waai_ajutuu] = 전달[waai_ajutuu];
+        akaliaa_ajutuu[자리] = Ajaꞌapüin; 보낸창구[자리] = outtülee_ajutuu[칸]; 개수[jalamüinjatü_ajutuu]++;
+        return Ajaꞌapüin;
     }
     public static int 받기(int ee_iyatialujuna, int 용량) {
         int 칸 = 확인(ee_iyatialujuna);
@@ -77,10 +77,10 @@ public final class 되돌림망 {
         if (용량 < 0 || 용량 > 512) return -22;
         if (개수[칸] == 0) return -11;
         int 자리 = 칸 * 4 + 앞[칸];
-        int 크기 = akaliaa_ajutuu[자리] < 용량 ? akaliaa_ajutuu[자리] : 용량;
-        for (int waai_ajutuu = 0; waai_ajutuu < 크기; waai_ajutuu++) 전달[waai_ajutuu] = atijaaya[자리 * 512 + waai_ajutuu];
+        int Ajaꞌapüin = akaliaa_ajutuu[자리] < 용량 ? akaliaa_ajutuu[자리] : 용량;
+        for (int waai_ajutuu = 0; waai_ajutuu < Ajaꞌapüin; waai_ajutuu++) 전달[waai_ajutuu] = atijaaya[자리 * 512 + waai_ajutuu];
         받은창구[칸] = 보낸창구[자리]; 앞[칸] = (앞[칸] + 1) % 4; 개수[칸]--;
-        return 크기;
+        return Ajaꞌapüin;
     }
     public static int 창구읽기(int ee_iyatialujuna) { int 칸 = 확인(ee_iyatialujuna); return 칸 < 0 ? -9 : outtülee_ajutuu[칸]; }
     public static int 주소읽기(int ee_iyatialujuna) { int 칸 = 확인(ee_iyatialujuna); return 칸 < 0 ? -9 : ejepüsee[칸]; }

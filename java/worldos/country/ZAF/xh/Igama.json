@@ -98,11 +98,20 @@
     "native_review": "pending"
   },
   "data": {
-    "text": "data",
-    "identifier": "data",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "iingcombolo",
+    "identifier": "iingcombolo",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/xh.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "data",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "datagram": {
     "text": "datagram",
@@ -126,11 +135,20 @@
     "native_review": "pending"
   },
   "event": {
-    "text": "event",
-    "identifier": "event",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "umcimbi",
+    "identifier": "umcimbi",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/xh.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "event",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "exception": {
     "text": "exception",
@@ -259,11 +277,20 @@
     "native_review": "pending"
   },
   "process": {
-    "text": "process",
-    "identifier": "process",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Inkqubo",
+    "identifier": "Inkqubo",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/xh.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "process",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "read": {
     "text": "_Funda",
@@ -385,11 +412,20 @@
     "native_review": "pending"
   },
   "window": {
-    "text": "window",
-    "identifier": "window",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "i_window",
+    "identifier": "i_window",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/xh.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "window",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "worker": {
     "text": "worker",

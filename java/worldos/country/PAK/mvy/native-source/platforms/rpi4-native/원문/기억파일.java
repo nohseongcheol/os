@@ -25,18 +25,18 @@ public final class 기억파일 {
         내용[칸] = (내용[칸] & ~(255 << 이동)) | ((값 & 255) << 이동);
     }
 
-    public static int 경로시작(int 크기) {
+    public static int 경로시작(int سائز) {
         경로길이 = 0;
-        if (크기 < 1 || 크기 > 63) return -36;
-        경로길이 = 크기;
-        for (int 반복자리 = 0; 반복자리 < 크기; 반복자리++) 경로[반복자리] = 0;
+        if (سائز < 1 || سائز > 63) return -36;
+        경로길이 = سائز;
+        for (int 반복자리 = 0; 반복자리 < سائز; 반복자리++) 경로[반복자리] = 0;
         return 0;
     }
     public static int 경로바이트(int 번호, int 값) {
         if (번호 < 0 || 번호 >= 경로길이 || 값 < 1 || 값 > 255) return -22;
         경로[번호] = 값; return 0;
     }
-    static int 찾기() {
+    static int بِلاڑہ() {
         for (int 파일번호 = 0; 파일번호 < 파일수; 파일번호++) if (이름길이[파일번호] > 0 && 이름길이[파일번호] == 정규길이 && 접두(이름, 파일번호 * 64, 이름길이[파일번호], 정규, 정규길이)) return 파일번호;
         return -1;
     }
@@ -47,7 +47,7 @@ public final class 기억파일 {
         int 결과 = 정규화(); if (결과 < 0) return 결과;
         if (폴더찾기(정규길이) >= 0) return -21;
         결과 = 부모확인(); if (결과 < 0) return 결과;
-        int 파일 = 찾기();
+        int 파일 = بِلاڑہ();
         if (파일 >= 0 && (플래그 & 0xc0) == 0xc0) return -17;
         if (파일 < 0 && (플래그 & 0x40) == 0) return -2;
         int 서술자 = -1;
@@ -94,28 +94,28 @@ public final class 기억파일 {
         if (새위치 < 0 || 새위치 > 16384) return -22;
         위치[칸] = 새위치; return 새위치;
     }
-    public static int 닫기(int 서술자) {
+    public static int بندکرہ(int 서술자) {
         int 칸 = 확인(서술자);
         if (칸 < 0) return -9;
         참조수[대상[칸]]--; 사용[칸] = 0; return 0;
     }
-    public static int 크기(int 서술자) {
+    public static int سائز(int 서술자) {
         int 칸 = 확인(서술자); return 칸 < 0 ? -9 : 길이[대상[칸]];
     }
-    public static int 길이정하기(int 서술자, int 크기) {
+    public static int 길이정하기(int 서술자, int سائز) {
         int 칸 = 확인(서술자);
         if (칸 < 0 || (방식[칸] & 3) == 0) return -9;
-        if (크기 < 0 || 크기 > 16384) return -22;
+        if (سائز < 0 || سائز > 16384) return -22;
         int 파일 = 대상[칸];
-        while (길이[파일] < 크기) 자료쓰기(파일, 길이[파일]++, 0);
-        길이[파일] = 크기; return 0;
+        while (길이[파일] < سائز) 자료쓰기(파일, 길이[파일]++, 0);
+        길이[파일] = سائز; return 0;
     }
     public static int 지우기() {
         if (경로길이 == 0) return -22;
         int 결과 = 정규화(); if (결과 < 0) return 결과;
         if (폴더찾기(정규길이) >= 0) return -21;
         결과 = 부모확인(); if (결과 < 0) return 결과;
-        int 파일 = 찾기();
+        int 파일 = بِلاڑہ();
         if (파일 < 0) return -2;
         이름길이[파일] = 0; return 0; // 열려 있는 파일은 마지막 close까지 유지
     }
@@ -169,7 +169,7 @@ public final class 기억파일 {
     }
     public static int 폴더만들기() {
         int 처리값 = 정규화(); if (처리값 < 0) return 처리값;
-        if (폴더찾기(정규길이) >= 0 || 찾기() >= 0) return -17;
+        if (폴더찾기(정규길이) >= 0 || بِلاڑہ() >= 0) return -17;
         처리값 = 부모확인(); if (처리값 < 0) return 처리값;
         for (int 반복자리 = 1; 반복자리 < 16; 반복자리++) if (폴더길이[반복자리] == 0) {
             폴더길이[반복자리] = 정규길이; for (int 안쪽자리 = 0; 안쪽자리 < 정규길이; 안쪽자리++) 폴더이름[반복자리 * 64 + 안쪽자리] = 정규[안쪽자리]; return 0;
@@ -179,7 +179,7 @@ public final class 기억파일 {
     public static int 항목종류() {
         int 처리값 = 정규화(); if (처리값 < 0) return 처리값;
         if (폴더찾기(정규길이) >= 0) return 2;
-        return 찾기() >= 0 ? 1 : 0;
+        return بِلاڑہ() >= 0 ? 1 : 0;
     }
     public static int 폴더이동() {
         int 처리값 = 정규화(); if (처리값 < 0) return 처리값;
@@ -203,7 +203,7 @@ public final class 기억파일 {
         int 처리값 = 정규화(); if (처리값 < 0) return 처리값;
         if (폴더찾기(정규길이) >= 0) return -21;
         처리값 = 부모확인(); if (처리값 < 0) return 처리값;
-        int 이전값 = 찾기(); if (이전값 == 원본번호) return 0;
+        int 이전값 = بِلاڑہ(); if (이전값 == 원본번호) return 0;
         if (이전값 >= 0) 이름길이[이전값] = 0;
         이름길이[원본번호] = 정규길이; for (int 반복자리 = 0; 반복자리 < 정규길이; 반복자리++) 이름[원본번호 * 64 + 반복자리] = 정규[반복자리]; return 0;
     }
@@ -218,7 +218,7 @@ public final class 기억파일 {
     static void 현재쓰기() { 단말.문자('/'); for (int 반복자리 = 0; 반복자리 < 현재길이; 반복자리++) 보드.직렬쓰기(현재[반복자리]); }
     static int 경로목록() {
         int 처리값 = 정규화(); if (처리값 < 0) return 처리값;
-        int 파일대상 = 찾기();
+        int 파일대상 = بِلاڑہ();
         if (파일대상 >= 0) { for (int 반복자리 = 0; 반복자리 < 정규길이; 반복자리++) 보드.직렬쓰기(정규[반복자리]); 단말.쓰기("  "); 단말.수(길이[파일대상]); 단말.쓰기("바이트(주기억 파일)\n"); return 0; }
         if (폴더찾기(정규길이) < 0) return -2;
         for (int 뒷값 = 1; 뒷값 < 16; 뒷값++) if (폴더길이[뒷값] > 0) {

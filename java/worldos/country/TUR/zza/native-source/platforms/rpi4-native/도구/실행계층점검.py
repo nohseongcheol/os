@@ -66,10 +66,10 @@ public class 수신점검 {
  }
 }''',
     }
-    for 이름, 원문 in 원문들.items():
-        (출력 / (이름 + '.java')).write_text(원문, encoding='utf-8')
+    for name, 원문 in 원문들.items():
+        (출력 / (name + '.java')).write_text(원문, encoding='utf-8')
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(출력)] +
-                          [str(출력 / (이름 + '.java')) for 이름 in 원문들])
+                          [str(출력 / (name + '.java')) for name in 원문들])
     기록 = bytearray()
     def 빈접속번호(유형=socket.SOCK_STREAM):
         with socket.socket(socket.AF_INET, 유형) as 탐색:
@@ -143,8 +143,8 @@ public class 수신점검 {
                     전송.encoding = 'utf-8'
                     전송.connect('127.0.0.4', 파일접속번호, timeout=20)
                     전송.login()
-                    for 이름 in 원문들:
-                        전송.storbinary('STOR ' + 이름 + '.class', io.BytesIO((출력 / (이름 + '.class')).read_bytes()))
+                    for name in 원문들:
+                        전송.storbinary('STOR ' + name + '.class', io.BytesIO((출력 / (name + '.class')).read_bytes()))
                 처음 = len(기록)
                 보내기('java 권한점검\n'.encode())
                 받기(b'EL0_PROBE_READY\r\n', 처음)
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(기록)
                 보내기('java 창예제\n'.encode())
-                받기('GUI 예제 준비: 창예제\r\n'.encode(), 처음)
+                받기('GUI orneg 준비: 창예제\r\n'.encode(), 처음)
                 처음 = len(기록)
                 보내기(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

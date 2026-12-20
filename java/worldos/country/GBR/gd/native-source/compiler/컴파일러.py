@@ -48,25 +48,25 @@ class clas_VALUE:
         자신.cunbhalachan_VALUE = [None] * nì_COUNT
         INDEX = 1
         while INDEX < nì_COUNT:
-            종류 = Leughadair_VALUE.수('B')
-            if 종류 == 1:
+            clò = Leughadair_VALUE.수('B')
+            if clò == 1:
                 VALUE = 수정유티에프해독(Leughadair_VALUE.읽기(Leughadair_VALUE.수('H')))
-            elif 종류 == 3:
+            elif clò == 3:
                 VALUE = Leughadair_VALUE.수('i')
-            elif 종류 == 4:
+            elif clò == 4:
                 VALUE = Leughadair_VALUE.읽기(4)
-            elif 종류 in (5, 6):
+            elif clò in (5, 6):
                 VALUE = Leughadair_VALUE.읽기(8)
-            elif 종류 in (7, 8, 16):
+            elif clò in (7, 8, 16):
                 VALUE = Leughadair_VALUE.수('H')
-            elif 종류 in (9, 10, 11, 12, 18):
+            elif clò in (9, 10, 11, 12, 18):
                 VALUE = (Leughadair_VALUE.수('H'), Leughadair_VALUE.수('H'))
-            elif 종류 == 15:
+            elif clò == 15:
                 VALUE = (Leughadair_VALUE.수('B'), Leughadair_VALUE.수('H'))
             else:
-                raise 컴파일오류('지원하지 않는 cunbhalachan_VALUE 종류: {}'.format(종류))
-            자신.cunbhalachan_VALUE[INDEX] = (종류, VALUE)
-            INDEX += 2 if 종류 in (5, 6) else 1
+                raise 컴파일오류('지원하지 않는 cunbhalachan_VALUE clò: {}'.format(clò))
+            자신.cunbhalachan_VALUE[INDEX] = (clò, VALUE)
+            INDEX += 2 if clò in (5, 6) else 1
         자신.inntrigeadh_cur_a_steach = Leughadair_VALUE.수('H')
         자신.Ainm = 자신.clas_ainm(Leughadair_VALUE.수('H'))
         부모 = Leughadair_VALUE.수('H')
@@ -121,21 +121,21 @@ def 형식읽기(sreang_VALUE):
 
 
 def 함수형식(서술):
-    인수, return_tomhas = 서술[1:].split(')')
-    인수 = 형식읽기(인수)
+    Argamaidean, return_tomhas = 서술[1:].split(')')
+    Argamaidean = 형식읽기(Argamaidean)
     return_TYPE = 형식읽기(return_tomhas)
-    if 'V' in 인수 or len(return_TYPE) != 1:
+    if 'V' in Argamaidean or len(return_TYPE) != 1:
         raise 컴파일오류('FUNCTION_VALUE 서술 fòrmat_VALUE Mearachd: ' + 서술)
-    return 인수, return_tomhas
+    return Argamaidean, return_tomhas
 
 
-def samhla(종류, *부분):
+def samhla(clò, *부분):
     tùs = '\x00'.join(부분).encode('utf-8')
-    return 'j_{}_{}'.format(종류, hashlib.sha256(tùs).hexdigest()[:24])
+    return 'j_{}_{}'.format(clò, hashlib.sha256(tùs).hexdigest()[:24])
 
 
 # CPU 경계는 이 클래스와 정확한 FUNCTION_VALUE 서술에 대해서만 허용한다.
-def gnìomhaich_àithne(인수=None):
+def gnìomhaich_àithne(Argamaidean=None):
     해석기 = argparse.ArgumentParser(description='자체 Java AOT, OpenJDK 앱 포장 또는 공식 OpenJDK tùs_craobh tog_siostam')
     해석기.add_argument('--target', choices=['linux', 'kernel', 'user', 'openjdk', 'openjdk-build'], default='linux')
     해석기.add_argument('--classpath', action='append', default=[], help='openjdk 대상의 추가 JAR/clas_VALUE 디렉터리')
@@ -149,9 +149,9 @@ def gnìomhaich_àithne(인수=None):
     해석기.add_argument('--configure-arg', action='append', default=[], help='공식 configure에 전달할 옵션; --configure-arg=--옵션 fòrmat_VALUE')
     해석기.add_argument('--export', action='append', default=[], help='외부기호=clas_VALUE.FUNCTION_VALUE (자체 스택 ABI)')
     해석기.add_argument('--entry', help='예: 계산.ruith (openjdk-build 이외 대상에서 필수)')
-    해석기.add_argument('-o', '--output', required=True, help='gnìomhaich_àithne ELF/.o 출력; openjdk-build는 전용 tog_siostam 디렉터리')
+    해석기.add_argument('-o', '--output', required=True, help='gnìomhaich_àithne ELF/.o às_chur; openjdk-build는 전용 tog_siostam 디렉터리')
     해석기.add_argument('sources', nargs='+')
-    인자 = 해석기.parse_args(인수)
+    인자 = 해석기.parse_args(Argamaidean)
     if 인자.target == 'openjdk-build':
         if len(인자.sources) != 1 or not 인자.java_home or 인자.entry or 인자.export or 인자.classpath or 인자.bundle_runtime:
             raise 컴파일오류('openjdk-build: OpenJDK tùs_craobh 디렉터리 하나와 --java-home 부트 JDK, -o tog_siostam 디렉터리를 지정하세요')

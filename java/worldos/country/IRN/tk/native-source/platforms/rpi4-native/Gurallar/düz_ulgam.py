@@ -58,7 +58,7 @@ def Bitir():
         if nyşan_baha.startswith('jstream_') or nyşan_baha.startswith('jnet_') and nyşan_baha not in ('jnet_put', 'jnet_get'):
             eksport_et_tablisa[nyşan_baha.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = eksport_et_tablisa.pop(nyşan_baha)
     예제들 = ['public final class toplum { public static void Taýýarla() {']
-    for Ýol in sorted((기준 / '예제').iterdir()):
+    for Ýol in sorted((기준 / 'mysal').iterdir()):
         if Ýol.is_file():
             예제들.append('명령해석기.statiki_faýl(%s, %s);' %
                 (json.dumps(Ýol.name), json.dumps(Ýol.read_text(encoding='utf-8'), ensure_ascii=True)))

@@ -73,10 +73,10 @@ class Reseau_Bréck:
     def 실행틀(자신, Pak_Daten):
         자신.대기중[1] += struct.pack('!I', len(Pak_Daten)) + Pak_Daten
 
-    def 전문추적(자신, 방향, Pak_Daten):
+    def 전문추적(자신, Richtung, Pak_Daten):
         if not 자신.ophuelen or len(Pak_Daten)<20: return
         OFFSET_VALUE=(Pak_Daten[0]&15)*4
-        Agab_VALUE={'time':time.monotonic(),'direction':방향,'bytes':len(Pak_Daten),'protocol':Pak_Daten[9]}
+        Agab_VALUE={'time':time.monotonic(),'direction':Richtung,'bytes':len(Pak_Daten),'protocol':Pak_Daten[9]}
         if Pak_Daten[9]==6 and len(Pak_Daten)>=OFFSET_VALUE+20:
             원본자료,Zil_Daten_Adress,순서번호,확인번호,설정비트,Fënster=struct.unpack_from('!HHIIHH',Pak_Daten,OFFSET_VALUE)
             Agab_VALUE.update(source=원본자료,destination=Zil_Daten_Adress,seq=순서번호,ack=확인번호,flags=설정비트&255,window=Fënster,

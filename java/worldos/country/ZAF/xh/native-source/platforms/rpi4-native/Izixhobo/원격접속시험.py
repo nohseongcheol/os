@@ -117,10 +117,10 @@ def Phumeza():
                 ukukhetha_ixabiso.close()
                 if esebenzisana_nomsebenzi_iseshoni.poll() is None:esebenzisana_nomsebenzi_iseshoni.kill();esebenzisana_nomsebenzi_iseshoni.wait()
             ingxelo_ixabiso_ddf2aaf3['checks'].append('SSH interactive terminal request, command, Ctrl-D disconnect')
-            def 정확히(Nxulumanisa, 수):
+            def 정확히(Nxulumanisa, inamba):
                 iingcombolo=bytearray()
-                while len(iingcombolo)<수:
-                    덩이=Nxulumanisa.recv(수-len(iingcombolo))
+                while len(iingcombolo)<inamba:
+                    덩이=Nxulumanisa.recv(inamba-len(iingcombolo))
                     if not 덩이: raise AssertionError('RFB EOF')
                     iingcombolo.extend(덩이)
                 return bytes(iingcombolo)
@@ -130,7 +130,7 @@ def Phumeza():
                 Nxulumanisa.sendall(b'RFB 003.008\n');assert 정확히(Nxulumanisa,2)==b'\x01\x02'
                 Nxulumanisa.sendall(b'\x02');umngeni_ixabiso=정확히(Nxulumanisa,16)
                 입력암호=iphaswedi_ixabiso.encode('ascii')[:8].ljust(8, b'\0')
-                열쇠=bytes(int('{:08b}'.format(수)[::-1],2) for 수 in 입력암호)
+                열쇠=bytes(int('{:08b}'.format(inamba)[::-1],2) for inamba in 입력암호)
                 Nxulumanisa.sendall(DES.new(열쇠,DES.MODE_ECB).encrypt(umngeni_ixabiso))
                 imo_ixabiso=struct.unpack('!I',정확히(Nxulumanisa,4))[0]
                 return Nxulumanisa,imo_ixabiso
@@ -139,22 +139,22 @@ def Phumeza():
             ingxelo_ixabiso_ddf2aaf3['checks'].append('VNC incorrect password rejected')
             Nxulumanisa,imo_ixabiso=화면인증(Imimiselo['vnc_password']);assert imo_ixabiso==0
             with Nxulumanisa:
-                Nxulumanisa.sendall(b'\x01');초기=정확히(Nxulumanisa,24);너비,높이=struct.unpack('!HH',초기[:4]);Igama=정확히(Nxulumanisa,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Igama
-                def 화면(증분=0):
-                    Nxulumanisa.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(Nxulumanisa,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    umzobo_ixabiso=bytearray(너비*높이*4)
-                    for _ in range(수):
-                        isilungelelanisi_x,세로좌표,영역너비,영역높이,imethodi_imo=struct.unpack('!HHHHi',정확히(Nxulumanisa,12));assert imethodi_imo==0 and isilungelelanisi_x+영역너비<=너비 and 세로좌표+영역높이<=높이
+                Nxulumanisa.sendall(b'\x01');초기=정확히(Nxulumanisa,24);Ububanzi,Umphakamo=struct.unpack('!HH',초기[:4]);Igama=정확히(Nxulumanisa,struct.unpack('!I',초기[20:24])[0])
+                assert (Ububanzi,Umphakamo)==(640,480) and b'jkoros native'==Igama
+                def Iskrini(증분=0):
+                    Nxulumanisa.sendall(struct.pack('!BBHHHH',3,증분,0,0,Ububanzi,Umphakamo));머리=정확히(Nxulumanisa,4);inamba=struct.unpack('!H',머리[2:])[0];합계=0
+                    umzobo_ixabiso=bytearray(Ububanzi*Umphakamo*4)
+                    for _ in range(inamba):
+                        isilungelelanisi_x,세로좌표,영역너비,영역높이,imethodi_imo=struct.unpack('!HHHHi',정확히(Nxulumanisa,12));assert imethodi_imo==0 and isilungelelanisi_x+영역너비<=Ububanzi and 세로좌표+영역높이<=Umphakamo
                         i_pel=정확히(Nxulumanisa,영역너비*영역높이*4);합계+=len(i_pel)
-                        for umgca in range(영역높이):umzobo_ixabiso[((세로좌표+umgca)*너비+isilungelelanisi_x)*4:((세로좌표+umgca)*너비+isilungelelanisi_x+영역너비)*4]=i_pel[umgca*영역너비*4:(umgca+1)*영역너비*4]
+                        for umgca in range(영역높이):umzobo_ixabiso[((세로좌표+umgca)*Ububanzi+isilungelelanisi_x)*4:((세로좌표+umgca)*Ububanzi+isilungelelanisi_x+영역너비)*4]=i_pel[umgca*영역너비*4:(umgca+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(umzobo_ixabiso),'raw','BGRX').save(str(출력/'native-vnc.png'))
-                    return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                        Image.frombytes('RGB',(Ububanzi,Umphakamo),bytes(umzobo_ixabiso),'raw','BGRX').save(str(출력/'native-vnc.png'))
+                    return inamba,합계
+                inamba,합계=Iskrini();assert inamba>0 and 합계==Ububanzi*Umphakamo*4
                 ingxelo_ixabiso_ddf2aaf3['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                inamba,합계=Iskrini(1);assert 합계<Ububanzi*Umphakamo*4
                 ingxelo_ixabiso_ddf2aaf3['checks'].append('RFB incremental update')
                 처음=len(ilog_umqolo)
                 for ikharakhtha_ixabiso in 'echo VNC_NATIVE_PASS\r':

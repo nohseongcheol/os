@@ -8,36 +8,36 @@ import java.util.Map;
 
 /** engos FAT Чтение 계층과 같은 Чтение 전용 файл 저장소의 관리 모델이다. */
 public final class файловая_система {
-    static final class 열린파일 {
+    static final class открытыйФайл {
         final byte[] данные;
         int позиция;
         int ссылка_СЧЁТ = 1;
 
-        열린파일(byte[] данные) {
+        открытыйФайл(byte[] данные) {
             this.данные = данные;
         }
     }
 
-    private final Map<String, byte[]> 파일들 = new LinkedHashMap<String, byte[]>();
+    private final Map<String, byte[]> файловыеЗаписи = new LinkedHashMap<String, byte[]>();
 
     public void добавить_файл(String Название, byte[] данные) {
-        파일들.put(каноническое_имя(Название), Arrays.copyOf(данные, данные.length));
+        файловыеЗаписи.put(каноническое_имя(Название), Arrays.copyOf(данные, данные.length));
     }
 
-    열린파일 Открыть(String Название) {
-        byte[] данные = 파일들.get(каноническое_имя(Название));
+    открытыйФайл Открыть(String Название) {
+        byte[] данные = файловыеЗаписи.get(каноническое_имя(Название));
         if (данные == null) {
             return null;
         }
-        return new 열린파일(данные);
+        return new открытыйФайл(данные);
     }
 
-    public boolean 존재함(String Название) {
-        return 파일들.containsKey(каноническое_имя(Название));
+    public boolean значениеСуществует(String Название) {
+        return файловыеЗаписи.containsKey(каноническое_имя(Название));
     }
 
     public файл_сведения msinfo32_exe(String Название) {
-        byte[] данные = 파일들.get(каноническое_имя(Название));
+        byte[] данные = файловыеЗаписи.get(каноническое_имя(Название));
         if (данные == null) {
             return null;
         }

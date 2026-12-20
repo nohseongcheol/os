@@ -3,7 +3,7 @@ package Madžarska.JHunOS.jedro;
 
 import Madžarska.JHunOS.pomnilnik_območje.pomnilnik_Upravitelj;
 import Madžarska.JHunOS.pomnilnik_območje.stran_Upravitelj;
-import Madžarska.JHunOS.입력.입력관리자;
+import Madžarska.JHunOS.Vnos.입력관리자;
 import Madžarska.JHunOS.작업.Proces_VALUE;
 import Madžarska.JHunOS.작업.Načrtovalec;
 import Madžarska.JHunOS.체계호출.체계호출;

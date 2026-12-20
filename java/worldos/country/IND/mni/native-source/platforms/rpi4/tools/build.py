@@ -119,7 +119,7 @@ def configure():
             target.symlink_to('../bin/busybox')
     run('make', '-C', PROJECT / '한국어자바')
     copy(PROJECT / '한국어자바/build/한국어자바.jar', 'opt/jkoros/lib/한국어자바.jar')
-    examples = PROJECT / '한국어자바/예제'
+    examples = PROJECT / '한국어자바/খুদম'
     for source in examples.rglob('*'):
         if source.is_file():
             copy(source, Path('etc/skel/workspace') / source.relative_to(examples))
@@ -142,7 +142,7 @@ def configure():
     for name in ['packages.lock.json', 'sources.lock.json']:
         copy(ROOT / 'build' / name, 'opt/jkoros/' + name)
     h = hashlib.sha256((ROOT / 'build/packages.lock.json').read_bytes())
-    for folder in [ROOT / 'runtime', ROOT / 'tools', PROJECT / 'compiler', PROJECT / '한국어자바/원문']:
+    for folder in [ROOT / 'runtime', ROOT / 'tools', PROJECT / 'compiler', PROJECT / '한국어자바/হৌরকফম_কোদ']:
         for source in sorted(folder.rglob('*')):
             if source.is_file() and source.suffix in ('.py', '.c', '.s', '.java', '.ld') or source.is_file() and folder == ROOT / 'runtime':
                 h.update(str(source.relative_to(PROJECT)).encode())

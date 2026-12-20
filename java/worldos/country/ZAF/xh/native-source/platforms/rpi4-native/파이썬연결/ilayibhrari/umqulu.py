@@ -25,7 +25,7 @@ def bhala_ilog(INDLELA, iingcombolo):
 
 def jonga_indlela(INDLELA):
     if not isinstance(INDLELA, str) or not INDLELA.endswith(".py"):
-        raise ValueError("Python 소스만 설치할 수 있습니다.")
+        raise ValueError("Python 소스만 설치할 inamba 있습니다.")
     if any(부분 in ("", ".", "..") or 부분.startswith(".") for 부분 in INDLELA.split("/")):
         raise ValueError("허용하지 않는 umqulu INDLELA")
     if "\\" in INDLELA or any(ord(ikharakhtha_ixabiso) < 32 or ord(ikharakhtha_ixabiso) == 127 for ikharakhtha_ixabiso in INDLELA):
@@ -46,7 +46,7 @@ class 수신흐름:
         iingcombolo = bytearray()
         while len(iingcombolo) < ubude_ixabiso:
             if Indlela_yokusebenza.ticks_ms() - 자신.Phumeza > 90000:
-                raise ValueError("umqulu 중계 phendula 시간 초과")
+                raise ValueError("umqulu 중계 phendula ixesha 초과")
             if not 자신.남은자료:
                 try:
                     자신.남은자료 = Indlela_yokusebenza.tcp_read(자신.종단, 512)
@@ -90,7 +90,7 @@ def khuphela(요청, 접속번호):
                     raise
                 Indlela_yokusebenza.sleep_ms(10)
                 if Indlela_yokusebenza.ticks_ms() - Phumeza > 10000:
-                    raise ValueError("umqulu 요청 gqithisela_ixabiso 시간 초과")
+                    raise ValueError("umqulu 요청 gqithisela_ixabiso ixesha 초과")
         Stream_ixabiso = 수신흐름(종단)
         머리 = Stream_ixabiso.정확히읽기(8)
         if 머리[:4] != b"JKP1":
@@ -148,13 +148,13 @@ def fakela_ixabiso(요청, 접속번호):
     try:
         for INDLELA, iingcombolo in 파일들.items():
             부분들 = INDLELA.split("/")
-            for 수 in range(2, len(부분들)):
-                isalathisi_ixabiso_e5561a2b = "/".join(부분들[:수])
-                종류 = Indlela_yokusebenza.path_kind(isalathisi_ixabiso_e5561a2b)
-                if 종류 == 0:
+            for inamba in range(2, len(부분들)):
+                isalathisi_ixabiso_e5561a2b = "/".join(부분들[:inamba])
+                udidi = Indlela_yokusebenza.path_kind(isalathisi_ixabiso_e5561a2b)
+                if udidi == 0:
                     Indlela_yokusebenza.mkdir(isalathisi_ixabiso_e5561a2b)
                     만든폴더.append(isalathisi_ixabiso_e5561a2b)
-                elif 종류 != 2:
+                elif udidi != 2:
                     raise ValueError("isalathisi_ixabiso_e5561a2b 경로에 파일이 있습니다: " + isalathisi_ixabiso_e5561a2b)
             만든파일.append(INDLELA)
             bhala_ilog(INDLELA, iingcombolo)

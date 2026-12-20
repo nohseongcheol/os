@@ -16,7 +16,7 @@ from 예제되돌림서버 import 되돌림서버
 from 실행 import 기준
 
 
-def test_언어(pilirijjutinut_uqausiq,되돌림서버항목,결과자료):
+def test_ᐅᖃᐅᓰᑦ(pilirijjutinut_uqausiq,되돌림서버항목,결과자료):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));파일전송접속번호=임시자원.getsockname()[1]
     Pivallianiq=subprocess.Popen(['python3',str(기준/'도구/실행.py'),'--desktop','--network','--port','0','--ftp-port',str(파일전송접속번호)],
@@ -176,7 +176,7 @@ def 시작():
     try:
         with 되돌림서버() as 되돌림서버항목:
             for pilirijjutinut_uqausiq in ('java','c','python'):
-                test_언어(pilirijjutinut_uqausiq,되돌림서버항목,결과자료);naammannirainiq_unikkaaq['languages'].append(pilirijjutinut_uqausiq)
+                test_ᐅᖃᐅᓰᑦ(pilirijjutinut_uqausiq,되돌림서버항목,결과자료);naammannirainiq_unikkaaq['languages'].append(pilirijjutinut_uqausiq)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert 되돌림서버항목.수신됨==[(Ataqatigiivvik_atuutilik,titiqqat.encode()) for Ataqatigiivvik_atuutilik,titiqqat in 예상결과],되돌림서버항목.수신됨
             naammannirainiq_unikkaaq['host_network_payloads']=[{'protocol':Ataqatigiivvik_atuutilik,'text':titiqqat.decode()} for Ataqatigiivvik_atuutilik,titiqqat in 되돌림서버항목.수신됨]

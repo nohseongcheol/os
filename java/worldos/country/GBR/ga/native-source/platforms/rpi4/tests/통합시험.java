@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import Gaeilge.자바.*;
+import Gaeilge.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -38,16 +38,16 @@ public class 통합시험 {
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
         try (ServerSocket freastalaí_VALUE = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> freagair = 일꾼.submit(() -> {
-                try (Socket 소켓 = freastalaí_VALUE.accept()) {
-                    BufferedReader Léigh = new BufferedReader(new InputStreamReader(소켓.getInputStream()));
+                try (Socket Soicéad = freastalaí_VALUE.accept()) {
+                    BufferedReader Léigh = new BufferedReader(new InputStreamReader(Soicéad.getInputStream()));
                     String Líne;
                     while ((Líne = Léigh.readLine()) != null && !Líne.isEmpty()) {}
                     byte[] corpthéacs = 문자.부호화(Téacs);
-                    소켓.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + corpthéacs.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
-                    소켓.getOutputStream().write(corpthéacs);
+                    Soicéad.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + corpthéacs.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
+                    Soicéad.getOutputStream().write(corpthéacs);
                 } catch (IOException ERREÁID) { throw new UncheckedIOException(ERREÁID); }
             });
-            fíoraigh(통신.TAKE_VALUE(URI.create("http://127.0.0.1:" + freastalaí_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(Téacs), "HTTP_TCP");
+            fíoraigh(cumarsáid.TAKE_VALUE(URI.create("http://127.0.0.1:" + freastalaí_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(Téacs), "HTTP_TCP");
             freagair.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         fíoraigh(new ProcessBuilder("/bin/echo", "Próiseas_VALUE").start().waitFor() == 0, "PROCESS");
@@ -58,7 +58,7 @@ public class 통합시험 {
                 fíoraigh(clófhoireann_VALUE.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea bosca_téacs = new JTextArea(Téacs);
                 bosca_téacs.setFont(clófhoireann_VALUE);
-                JFrame fuinneog = 화면.fuinneog("그래픽 bailíochtaigh", bosca_téacs, 800, 240);
+                JFrame fuinneog = scáileán.fuinneog("그래픽 bailíochtaigh", bosca_téacs, 800, 240);
                 BufferedImage líníocht_VALUE = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = líníocht_VALUE.createGraphics();
                 fuinneog.paint(붓); 붓.dispose();

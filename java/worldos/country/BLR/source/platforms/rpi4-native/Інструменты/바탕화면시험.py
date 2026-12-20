@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""фактычны_дадзеныя RFB 클라이언트로 QEMU 창의 한글/клавіша_значэнне/클립보드/마우스와 화면 전송을 검사한다."""
+"""фактычны_дадзеныя RFB 클라이언트로 QEMU 창의 한글/клавіша_значэнне/클립보드/마우스와 экран 전송을 검사한다."""
 import hashlib
 import json
 import re
@@ -61,7 +61,7 @@ def Выканаць():
             까지('한글 읽'.encode(),Зрух_значэнне); 까지(b'jkoros-native> ',Зрух_значэнне)
             Зрух_значэнне=len(대화기록); 글자입력('help ko\n')
             까지('한/영 клавіша_значэнне, Shift+Space 또는 F9'.encode(),Зрух_значэнне); 까지(b'jkoros-native> ',Зрух_значэнне)
-            Зрух_значэнне=len(대화기록); 글자입력('clear\necho "VNC 한글 입력 😀"\n'); 까지('VNC 한글 입력 😀\r\n'.encode(),Зрух_значэнне)
+            Зрух_значэнне=len(대화기록); 글자입력('clear\necho "VNC 한글 Увод 😀"\n'); 까지('VNC 한글 Увод 😀\r\n'.encode(),Зрух_значэнне)
             Зрух_значэнне=len(대화기록); 누름값(0xffe3); 누름값(ord('u')); 누름값(ord('u'),False); 누름값(0xffe3,False); 글자입력('echo CONTROL_OK\n'); 까지(b'\r\nCONTROL_OK\r\n',Зрух_значэнне)
             # A shared clipboard is not a paste command. Require explicit Ctrl+Shift+V.
             буфер_абмену_значэнне='echo "уставіць_значэнне 완료"\n'.encode(); Зрух_значэнне=len(대화기록)

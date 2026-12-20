@@ -74,3 +74,11 @@ int 화면호출(int 소유자,unsigned 동작,int 식별자,int 첫째값,int �
     if(이전표시||표시됨(소유자,너비값))보드터미널(3);return 0;
 }
 int 화면글(int 소유자,int 식별자,const uint32_t *자료,unsigned 개수){화면요소상태 *너비값=요소(소유자,식별자);if(!너비값)return -9;if(개수>127)return -22;for(unsigned 순번=0;순번<개수;순번++){unsigned 글자부호=자료[순번];if(글자부호>0x10ffff||(글자부호>=0xd800&&글자부호<=0xdfff))return -22;}for(unsigned 순번=0;순번<개수;순번++)너비값->Bigambo[순번]=자료[순번];너비값->길이=개수;if(표시됨(소유자,너비값))보드터미널(3);return 0;}
+
+extern __typeof__(화면가리킴) gui_pointer __attribute__((alias("화면가리킴")));
+extern __typeof__(화면글) gui_text __attribute__((alias("화면글")));
+extern __typeof__(화면누름) gui_key __attribute__((alias("화면누름")));
+extern __typeof__(화면다시그림) gui_redraw __attribute__((alias("화면다시그림")));
+extern __typeof__(화면보임) gui_visible __attribute__((alias("화면보임")));
+extern __typeof__(화면초기화) gui_reset __attribute__((alias("화면초기화")));
+extern __typeof__(화면호출) gui_call __attribute__((alias("화면호출")));

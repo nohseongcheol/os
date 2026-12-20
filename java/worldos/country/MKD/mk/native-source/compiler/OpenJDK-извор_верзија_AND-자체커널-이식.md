@@ -17,13 +17,13 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 OpenJDK는 Java Датотека 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI Врзи_се,
 класа_VALUE 라이브러리의 C/C++ 구현, програма_стартувач, модул_VALUE верзија_IMAGE 및 генерира 도구를 함께 빌드한다.
 따라서 자체 AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
-공식 절차는 [OpenJDK верзија_систем 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
+공식 절차는 [OpenJDK верзија_систем документација](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
 
 ## извор_дрво верзија_систем Команда
 
 호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ 컴파일러·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux библиотека 빌드에는 X11·фонт_VALUE 등의
-개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
+развој 헤더를 준비한다. Swing/AWT의 Linux библиотека 빌드에는 X11·фонт_VALUE 등의
+развој 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
 cd /home/user/jkoros
@@ -40,7 +40,7 @@ python3 compiler/컴파일러.py --target openjdk-build \
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI библиотека
-- `jkoros-openjdk-build.json`: фаза_VALUE·Команда·извор_дрво 식별 хаш_датотека·성공/неуспех_VALUE·ABI 검사
+- `jkoros-openjdk-build.json`: фаза_VALUE·Команда·извор_дрво 식별 хаш_датотека·успех/неуспех_VALUE·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 LOG_VALUE
 
 실패하면 Излез_програма 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -82,7 +82,7 @@ java·libjvm 해시가 일치하는지도 확인한 결과다.
 [Изврши_наредба 시험](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 Изврши_наредба 시험은 새로 빌드한 java/javac로 한글 извор_дрво, long/double, UTF-8 Датотека,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 реален_податоци JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 реален_податоци JFrame екра́н 시험을 뜻하지 않는다.
 Linux에서 한 시험이 자체 јадро_VALUE 시험으로 바뀌는 것은 아니다.
 
 ```sh
@@ -164,7 +164,7 @@ OpenJDK의 네이티브 VM도 оперативен_систем ABI를 갖춘 к
    표준 Датотека/Часовник 인터페이스, ГРЕШКА INDEX·C 런타임·цел sysroot를 구현한다.
 2. **реален_податоци 네이티브 스레드와 синхронизирај**: pthread에 대응하는 스케줄링·TLS·뮤텍스·услов 변수,
    원자 операција_VALUE·Меморија_податоци редослед_VALUE·중단/깨우기, 신호/исклучок 문맥과 가드 페이지를 제공한다.
-   현재 vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
+   현재 vi/Swing의 внос 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 библиотека·TLS 또는 이식에 맞는 статичен_VALUE Врзи_се,
    JVM 네이티브 симбол 해결, 영속 Датотека 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
 4. **HotSpot OS 포트**: верзија_систем 시스템과 `src/hotspot/os`, `os_cpu`에 자체 OS/AArch64 경계를
@@ -172,7 +172,7 @@ OpenJDK의 네이티브 VM도 оперативен_систем ABI를 갖춘 к
    첫 Изврши_наредба 목표는 `java -Xint -version`과 작은 HelloWorld다.
 5. **класа_VALUE библиотека·javac**: java.base의 JNI/Датотека/네트워크/프로세스 연결과 модул_VALUE 적재를
    구현한 Назад_VALUE 자체 јадро_VALUE 안에서 `javac Hello.java`, `java Hello`를 확인한다.
-6. **GUI와 외부 네트워크**: AWT/Java2D의 прозорец·입력·фонт_VALUE 백엔드와 реален_податоци NIC/TCP/IP를
+6. **GUI와 외부 네트워크**: AWT/Java2D의 прозорец·внос·фонт_VALUE 백엔드와 реален_податоци NIC/TCP/IP를
    이식한다. 현재 자체 Swing 부분집합이나 루프백 API가 OpenJDK의 구현을 대신하지 않는다.
 7. **потврди**: 단계별 OS ABI 시험, OpenJDK jtreg 시험, GUI/한글/네트워크 부하 시험,
    реален_податоци Pi4 검증을 수행한다. 일부 시험 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.

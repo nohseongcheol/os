@@ -4,32 +4,32 @@ package 한국어.자체;
 /** 전문(電文)·통로(通路): 경계를 가진 UDP 자료를 주고받는 종단. */
 public final class 전문통로 {
     private final java.net.DatagramSocket 표준종단;
-    private 전문통로(int 접속번호) throws 입출력예외 {
-        try { 표준종단 = 통신.Wočinić(접속번호);
+    private 전문통로(int Portowe_čisło) throws 입출력예외 {
+        try { 표준종단 = Komunikacija.Wočinić(Portowe_čisło);
         } catch (java.io.IOException Zmylk) { throw 예외변환.입출력(Zmylk); }
         catch (RuntimeException Zmylk) { throw 예외변환.실행(Zmylk); }
     }
-    public static 전문통로 Wočinić(int 접속번호) throws 입출력예외 {
-        try { return new 전문통로(접속번호);
+    public static 전문통로 Wočinić(int Portowe_čisło) throws 입출력예외 {
+        try { return new 전문통로(Portowe_čisło);
         } catch (java.io.IOException Zmylk) { throw 예외변환.입출력(Zmylk); }
         catch (RuntimeException Zmylk) { throw 예외변환.실행(Zmylk); }
     }
-    public void 보내기(String 주소, int 접속번호, String 자료) throws 입출력예외 {
-        try { 통신.보내기(표준종단, 주소, 접속번호, 자료);
+    public void Pósłać(String Adresa, int Portowe_čisło, String 자료) throws 입출력예외 {
+        try { Komunikacija.Pósłać(표준종단, Adresa, Portowe_čisło, 자료);
         } catch (java.io.IOException Zmylk) { throw 예외변환.입출력(Zmylk); }
         catch (RuntimeException Zmylk) { throw 예외변환.실행(Zmylk); }
     }
     public String 받기() throws 입출력예외 {
-        try { return 통신.받기(표준종단);
+        try { return Komunikacija.받기(표준종단);
         } catch (java.io.IOException Zmylk) { throw 예외변환.입출력(Zmylk); }
         catch (RuntimeException Zmylk) { throw 예외변환.실행(Zmylk); }
     }
-    public void 대기시간(int 밀리초) throws 입출력예외 {
-        try { 통신.대기시간(표준종단, 밀리초);
+    public void 대기시간(int milisekunda) throws 입출력예외 {
+        try { Komunikacija.대기시간(표준종단, milisekunda);
         } catch (java.io.IOException Zmylk) { throw 예외변환.입출력(Zmylk); }
         catch (RuntimeException Zmylk) { throw 예외변환.실행(Zmylk); }
     }
-    public int 접속번호() { return 표준종단.getLocalPort(); }
+    public int Portowe_čisło() { return 표준종단.getLocalPort(); }
     public boolean 닫힘() { return 표준종단.isClosed(); }
-    public void 닫기() { 통신.닫기(표준종단); }
+    public void Začinić() { Komunikacija.Začinić(표준종단); }
 }

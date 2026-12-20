@@ -66,7 +66,7 @@ gailu_Word 보드원시글자읽기(void) {
     return balio & 255;
 }
 gailu_Word 보드글자읽기(void) {
-    network_poll();
+    통신망살피기();
     static unsigned 꾸러미안쪽,사용량; static unsigned char pakete_datuak[6];
     if(Terminal_zain())return (uint32_t)-4096;
     if(Korronteak){int32_t karaktere_kode=자바셸입력();if(karaktere_kode!=-3)return (uint32_t)karaktere_kode;}
@@ -88,8 +88,8 @@ gailu_Word arbel_Stop(gailu_Word Egoera_balio) {
     직렬글출력("\r\nHALTED "); 직렬열여섯진출력(Egoera_balio); 직렬글출력("\r\n");
     for (;;) __asm__ volatile("wfe");
 }
-void 커널중단(const char *까닭) __attribute__((noreturn));
-void 커널중단(const char *까닭) { 직렬글출력("\r\nPANIC: "); 직렬글출력(까닭); arbel_Stop(1); __builtin_unreachable(); }
+void 커널중단(const char *kausa) __attribute__((noreturn));
+void 커널중단(const char *kausa) { 직렬글출력("\r\nPANIC: "); 직렬글출력(kausa); arbel_Stop(1); __builtin_unreachable(); }
 void arbel_salbuespen(gailu_Word salbuespen_Egoera, gailu_Word komando_kargu, gailu_Word baliogabe_helbide) {
     직렬글출력("\r\nEXCEPTION ESR="); 직렬열여섯진출력(salbuespen_Egoera);
     직렬글출력(" PC="); 직렬열여섯진출력(komando_kargu); 직렬글출력(" FAR="); 직렬열여섯진출력(baliogabe_helbide);
@@ -118,11 +118,11 @@ void 보드준비(void) {
     postontzi_datuak[0] = 36; postontzi_datuak[1] = 0; postontzi_datuak[2] = 0x38002; postontzi_datuak[3] = 12;
     postontzi_datuak[4] = 0; postontzi_datuak[5] = 2; postontzi_datuak[6] = 48000000; postontzi_datuak[7] = 0; postontzi_datuak[8] = 0;
     int 시계정상 = postontzi();
-    uint32_t 속도 = 시계정상 && postontzi_datuak[6] >= 1843200 ? postontzi_datuak[6] : 48000000;
+    uint32_t abiadura = 시계정상 && postontzi_datuak[6] >= 1843200 ? postontzi_datuak[6] : 48000000;
     postontzi_datuak[0]=32; postontzi_datuak[1]=0; postontzi_datuak[2]=0x10005; postontzi_datuak[3]=8; postontzi_datuak[4]=0;
     postontzi_datuak[5]=postontzi_datuak[6]=postontzi_datuak[7]=0;
     if (postontzi() && postontzi_datuak[4]==0x80000008u) 팔기억킬로바이트=postontzi_datuak[6]/1024;
-    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)속도 * 4 + 57600) / 115200);
+    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)abiadura * 4 + 57600) / 115200);
     gailu_izena_eman(직렬장치 + 0x44) = 0x7ff;
     gailu_izena_eman(직렬장치 + 0x24) = 육십사배나눔수 / 64;
     gailu_izena_eman(직렬장치 + 0x28) = 육십사배나눔수 % 64;
@@ -132,15 +132,15 @@ void 보드준비(void) {
     기억장벽();
     직렬글출력("JKOROS AARCH64 BARE METAL\r\n");
     사용자체계준비();
-    network_init();
+    통신망준비();
 }
-gailu_Word arbel_FTP(gailu_Word Ekintza) { return (uint32_t)ftp_control((int)Ekintza); }
+gailu_Word arbel_FTP(gailu_Word Ekintza) { return (uint32_t)fitxategi_transferitu_kontrol((int)Ekintza); }
 gailu_Word arbel_sare_egoera(gailu_Word sarrera_balio, gailu_Word INDIZE) { return 망상태읽기(sarrera_balio, INDIZE); }
 gailu_Word arbel_sare_Ezarpenak(gailu_Word Ekintza, gailu_Word helbide, gailu_Word maskara_balio, gailu_Word atebide_balio) { return (uint32_t)konfiguratu_sare(Ekintza, helbide, maskara_balio, atebide_balio); }
 gailu_Word arbel_bidali_erantzun(gailu_Word helbide, gailu_Word ordena_balio) { return (uint32_t)응답시험시작(helbide, ordena_balio); }
 gailu_Word 보드응답읽기(gailu_Word sarrera_balio) { return (uint32_t)응답시험읽기(sarrera_balio); }
 gailu_Word 보드전원끄기(void) {
-    ftp_control(0);
+    fitxategi_transferitu_kontrol(0);
     for (unsigned INDIZE=0; INDIZE<32; INDIZE++) itxi_sare(INDIZE);
     for (unsigned INDIZE=0; INDIZE<4; INDIZE++) arbel_erabiltzaile_kontrola(32+INDIZE);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -177,7 +177,7 @@ gailu_Word 보드화면기억공간(void) {
         0
     };
     for (size_t 순번 = 0; 순번 < sizeof(eskaera)/4; 순번++) postontzi_datuak[순번] = eskaera[순번];
-    // 위 메시지의 benetako_datuak 길이를 사용: 태그 Erantsi_sarrera 시 luzera_balio 불일치를 방지한다.
+    // Goian 메시지의 benetako_datuak 길이를 사용: 태그 Erantsi_sarrera 시 luzera_balio 불일치를 방지한다.
     postontzi_datuak[0] = sizeof(eskaera);
     if (!postontzi()) return 0;
     const unsigned 응답들[] = {4, 9, 14, 18, 22, 27, 32};
@@ -207,7 +207,7 @@ static int 현재작업;
 extern void 작업문맥바꾸기(작업문맥 *, 작업문맥 *);
 extern void 자바작업(int32_t);
 gailu_Word arbel_YIELD(void) {
-    network_poll();
+    통신망살피기();
     int 이전 = 현재작업, Hurrengoa_elementu = (이전 + 1) % 3;
     while (Hurrengoa_elementu != 이전 && !informatika_Korrika_egitea[Hurrengoa_elementu]) Hurrengoa_elementu = (Hurrengoa_elementu + 1) % 3;
     if (Hurrengoa_elementu != 이전) {
@@ -248,3 +248,20 @@ gailu_Word arbel_kontsulta_sistema(gailu_Word sarrera_balio, gailu_Word INDIZE) 
     return 0;
 }
 int *pk_errno_location(void) { static int 오류들[3]; return &오류들[현재작업]; }
+
+extern __typeof__(arbel_FTP) board_ftp __attribute__((alias("arbel_FTP")));
+extern __typeof__(arbel_Korronteak) board_streams __attribute__((alias("arbel_Korronteak")));
+extern __typeof__(arbel_Stop) board_stop __attribute__((alias("arbel_Stop")));
+extern __typeof__(arbel_YIELD) board_yield __attribute__((alias("arbel_YIELD")));
+extern __typeof__(arbel_ataza_Egoera) board_task_state __attribute__((alias("arbel_ataza_Egoera")));
+extern __typeof__(arbel_ataza_sortu) board_task_create __attribute__((alias("arbel_ataza_sortu")));
+extern __typeof__(arbel_kanal) board_channel __attribute__((alias("arbel_kanal")));
+extern __typeof__(arbel_salbuespen) board_exception __attribute__((alias("arbel_salbuespen")));
+extern __typeof__(보드글자쓰기) board_putc __attribute__((alias("보드글자쓰기")));
+extern __typeof__(보드글자읽기) board_getc __attribute__((alias("보드글자읽기")));
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));
+extern __typeof__(보드예외수준) board_el __attribute__((alias("보드예외수준")));
+extern __typeof__(보드원시글자읽기) board_raw_getc __attribute__((alias("보드원시글자읽기")));
+extern __typeof__(보드준비) board_init __attribute__((alias("보드준비")));
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

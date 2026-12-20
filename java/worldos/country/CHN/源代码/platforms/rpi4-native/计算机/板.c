@@ -16,8 +16,18 @@ static volatile uint32_t 邮箱数据[64] __attribute__((aligned(16)));
 static unsigned 屏幕就绪;
 static uint32_t ARM内存千二进制字节单位;
 
-void *memset(void *数据位置, int 字符代码, size_t 项目个数) { unsigned char *下一偏移 = 数据位置; while (项目个数--) *下一偏移++ = 字符代码; return 数据位置; }
-void *memcpy(void *目的地址数据, const void *字符串数据, size_t 项目个数) { unsigned char *首位值 = 目的地址数据; const unsigned char *第二值 = 字符串数据; while (项目个数--) *首位值++ = *第二值++; return 目的地址数据; }
+void *逐字节填充内存(void *目标地址, int 填充值, size_t 字节数) {
+    for (size_t 字节下标 = 0; 字节下标 < 字节数; ++字节下标) {
+        ((unsigned char *)目标地址)[字节下标] = (unsigned char)填充值;
+    }
+    return 目标地址;
+}
+void *复制内存字节(void *目标地址, const void *来源地址, size_t 字节数) {
+    for (size_t 字节下标 = 0; 字节下标 < 字节数; ++字节下标) {
+        ((unsigned char *)目标地址)[字节下标] = ((const unsigned char *)来源地址)[字节下标];
+    }
+    return 目标地址;
+}
 
 static int 邮箱(void) {
     uint32_t 申请 = (uint32_t)(uintptr_t)邮箱数据 | 8;
@@ -66,7 +76,7 @@ static unsigned UART上一个;
     return 值 & 255;
 }
 计算机机器字 板取字符(void) {
-    network_poll();
+    审查网络();
     static unsigned 输入侧数据包,已使用容量; static unsigned char 数据包数据[6];
     if(终端待处理())return (uint32_t)-4096;
     if(数据流集){int32_t 字符代码=Java交互壳输入();if(字符代码!=-3)return (uint32_t)字符代码;}
@@ -132,15 +142,15 @@ void 板初始化操作(void) {
     内存屏障();
     输出行UART("JKOROS AARCH64 BARE METAL\r\n");
     用户系统初始化操作();
-    network_init();
+    准备网络();
 }
-计算机机器字 板FTP(计算机机器字 动作) { return (uint32_t)ftp_control((int)动作); }
+计算机机器字 板FTP(计算机机器字 动作) { return (uint32_t)文件传送控制((int)动作); }
 计算机机器字 板网络运行状态(计算机机器字 条目值, 计算机机器字 编号) { return 读取网络运行状态(条目值, 编号); }
 计算机机器字 板网络设置(计算机机器字 动作, 计算机机器字 地址, 计算机机器字 掩码值, 计算机机器字 网关值) { return (uint32_t)设定配置网络(动作, 地址, 掩码值, 网关值); }
 计算机机器字 板发送响应(计算机机器字 地址, 计算机机器字 排序值) { return (uint32_t)开始响应测试(地址, 排序值); }
 计算机机器字 板读取响应(计算机机器字 条目值) { return (uint32_t)读取响应测试(条目值); }
 计算机机器字 板电源关闭侧(void) {
-    ftp_control(0);
+    文件传送控制(0);
     for (unsigned 编号=0; 编号<32; 编号++) 关闭网络(编号);
     for (unsigned 编号=0; 编号<4; 编号++) 板用户控制(32+编号);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -207,7 +217,7 @@ static int 当前任务;
 extern void 上下文切换(上下文 *, 上下文 *);
 extern void Java任务(int32_t);
 计算机机器字 板挂起(void) {
-    network_poll();
+    审查网络();
     int 上一个项目 = 当前任务, 下一项目 = (上一个项目 + 1) % 3;
     while (下一项目 != 上一个项目 && !是否运行中[下一项目]) 下一项目 = (下一项目 + 1) % 3;
     if (下一项目 != 上一个项目) {
@@ -227,7 +237,7 @@ static void 任务引导(void) {
 }
 计算机机器字 板任务创建(计算机机器字 标识符值) {
     if (标识符值 < 1 || 标识符值 > 2 || 是否运行中[标识符值]) return (uint32_t)-1;
-    memset(&上下文列[标识符值], 0, sizeof(上下文));
+    逐字节填充内存(&上下文列[标识符值], 0, sizeof(上下文));
     *(uint64_t *)栈集[标识符值 - 1] = 0x6b6f726f7373746bull;
     上下文列[标识符值].已保存[11] = (uintptr_t)任务引导;
     上下文列[标识符值].已保存[12] = (uintptr_t)(栈集[标识符值 - 1] + sizeof(栈集[0]));
@@ -248,3 +258,22 @@ extern unsigned char 栈顶端[];
     return 0;
 }
 int *pk_errno_location(void) { static int 错误列[3]; return &错误列[当前任务]; }
+
+extern __typeof__(内核致命停止) kernel_panic __attribute__((alias("内核致命停止")));
+extern __typeof__(板FTP) board_ftp __attribute__((alias("板FTP")));
+extern __typeof__(板任务创建) board_task_create __attribute__((alias("板任务创建")));
+extern __typeof__(板任务状态) board_task_state __attribute__((alias("板任务状态")));
+extern __typeof__(板信道) board_channel __attribute__((alias("板信道")));
+extern __typeof__(板停止) board_stop __attribute__((alias("板停止")));
+extern __typeof__(板写字符) board_putc __attribute__((alias("板写字符")));
+extern __typeof__(板初始化操作) board_init __attribute__((alias("板初始化操作")));
+extern __typeof__(板原始数据取字符) board_raw_getc __attribute__((alias("板原始数据取字符")));
+extern __typeof__(板取字符) board_getc __attribute__((alias("板取字符")));
+extern __typeof__(板帧缓冲) board_framebuffer __attribute__((alias("板帧缓冲")));
+extern __typeof__(板异常) board_exception __attribute__((alias("板异常")));
+extern __typeof__(板当前异常级别) board_el __attribute__((alias("板当前异常级别")));
+extern __typeof__(板挂起) board_yield __attribute__((alias("板挂起")));
+extern __typeof__(板数据流集) board_streams __attribute__((alias("板数据流集")));
+extern __typeof__(板经过毫秒) board_millis __attribute__((alias("板经过毫秒")));
+extern __typeof__(逐字节填充内存) memset __attribute__((alias("逐字节填充内存")));
+extern __typeof__(复制内存字节) memcpy __attribute__((alias("复制内存字节")));

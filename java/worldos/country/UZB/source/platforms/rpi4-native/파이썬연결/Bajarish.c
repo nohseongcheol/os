@@ -33,8 +33,8 @@ void nlr_jump_fail(void *VALUE) {
 void abort(void) { nlr_jump_fail(NULL); }
 void gc_collect(void) { gc_collect_start(); gc_helper_collect_regs_and_stack(); gc_collect_end(); }
 mp_import_stat_t mp_import_stat(const char *yo_l) {
-    intptr_t 종류 = 사용자호출(18, (uintptr_t)yo_l, 0, 0, 0, 0, 0);
-    return 종류 == 2 ? MP_IMPORT_STAT_DIR : 종류 == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
+    intptr_t jins = 사용자호출(18, (uintptr_t)yo_l, 0, 0, 0, 0, 0);
+    return jins == 2 ? MP_IMPORT_STAT_DIR : jins == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
 }
 mp_lexer_t *mp_lexer_new_from_file(qstr fayl_kiritish_nom) {
     intptr_t fayl_deskriptor = 사용자호출(3, (uintptr_t)qstr_str(fayl_kiritish_nom), 0, 0, 0, 0, 0);
@@ -92,3 +92,5 @@ int foydalanuvchi_Start(int 미사용값) {
     }
     mp_deinit(); return holat_VALUE_e10195a1;
 }
+
+extern __typeof__(foydalanuvchi_Start) user_start __attribute__((alias("foydalanuvchi_Start")));

@@ -23,7 +23,7 @@ int main(int 인수수,char **인수) {
     if(호출(63,문서,(long)읽은글,sizeof(Àkóónú_iye)-1,0)!=sizeof(Àkóónú_iye)-1)return 8;
     for(unsigned 순번=0;순번<sizeof(Àkóónú_iye);순번++)if(Àkóónú_iye[순번]!=읽은글[순번])return 9;
     if(호출(57,문서,0,0,0))return 10;
-    long 시간[2];if(호출(113,1,(long)시간,0,0) || 시간[1]<0 || 시간[1]>=1000000000)return 11;
+    long ìgbà[2];if(호출(113,1,(long)ìgbà,0,0) || ìgbà[1]<0 || ìgbà[1]>=1000000000)return 11;
     if(!출력("LINUX ARM64 ELF PASS\n") || !출력(인수[1]) || !출력("\n"))return 12;
     return 0;
 }

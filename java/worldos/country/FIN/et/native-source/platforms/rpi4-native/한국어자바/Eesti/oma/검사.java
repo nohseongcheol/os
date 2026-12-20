@@ -4,7 +4,7 @@ package Eesti.oma;
 /** 검사(檢査): Täida_käsk 예제와 시험에서 기대한 조건을 확인한다. */
 public final class 검사 {
     private 검사() {}
-    public static void 참인지(boolean tingimus, String 까닭) {
-        if (!tingimus) throw new kehtetu_argument_erand(까닭);
+    public static void 참인지(boolean tingimus, String alus) {
+        if (!tingimus) throw new kehtetu_argument_erand(alus);
     }
 }

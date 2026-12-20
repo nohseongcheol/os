@@ -8,13 +8,13 @@
 #include <stdarg.h>
 #include <string.h>
 #include <stdint.h>
-static unsigned char andmed[16384];static unsigned 길이,tähtaja_piires_ametikoht;static int infotehnoloogia_kehtetu;
+static unsigned char andmed[16384];static unsigned pikkus,tähtaja_piires_ametikoht;static int infotehnoloogia_kehtetu;
 static unsigned Sildid_Loend[512],첫째값[512],SECOND_VALUE[512],konstant_kaust,tähtaja_piires_tund;
 static char Tekst[65536];static unsigned Teksti_suurus;
 typedef struct {unsigned konfiguratsioon_Taustal_töötav_intelligentne_edastusteenus,Nimi_2,서술값,명령열,Suurus,지역변수들,Virn_salvesti;} meetod_kirje;
 static meetod_kirje 메소드목록[64];static unsigned 메소드개수;
 static unsigned väljanimi[64],필드서술[64],väli_konstant[64],필드개수;
-static unsigned TAKE_VALUE(unsigned kaup_COUNT){if(tähtaja_piires_ametikoht>길이||kaup_COUNT>길이-tähtaja_piires_ametikoht){infotehnoloogia_kehtetu=1;return 0;}unsigned andmed_ametikoht=tähtaja_piires_ametikoht;tähtaja_piires_ametikoht+=kaup_COUNT;return andmed_ametikoht;}
+static unsigned TAKE_VALUE(unsigned kaup_COUNT){if(tähtaja_piires_ametikoht>pikkus||kaup_COUNT>pikkus-tähtaja_piires_ametikoht){infotehnoloogia_kehtetu=1;return 0;}unsigned andmed_ametikoht=tähtaja_piires_ametikoht;tähtaja_piires_ametikoht+=kaup_COUNT;return andmed_ametikoht;}
 static unsigned bait_andmed(void){unsigned andmed_ametikoht=TAKE_VALUE(1);return infotehnoloogia_kehtetu?0:andmed[andmed_ametikoht];}
 static unsigned 절반값(void){unsigned 가로좌표=bait_andmed();return 가로좌표<<8|bait_andmed();}
 static uint32_t 가득참(void){uint32_t 가로좌표=절반값();return 가로좌표<<16|절반값();}
@@ -61,7 +61,7 @@ static int 해석하기(void){
         meetod_kirje*Rühm_suurust_muutma=메소드목록+순번;Rühm_suurust_muutma->konfiguratsioon_Taustal_töötav_intelligentne_edastusteenus=절반값();Rühm_suurust_muutma->Nimi_2=절반값();Rühm_suurust_muutma->서술값=절반값();unsigned kirje_COUNT=절반값();
         for(unsigned 안쪽순번=0;안쪽순번<kirje_COUNT&&!infotehnoloogia_kehtetu;안쪽순번++){
             unsigned Nimi_2=절반값(),Suurus=가득참(),Käivita_2=tähtaja_piires_ametikoht;
-            if(Suurus>길이-tähtaja_piires_ametikoht)return -1;
+            if(Suurus>pikkus-tähtaja_piires_ametikoht)return -1;
             if(UNICODE_VALUE(Nimi_2,"Code")){
                 Rühm_suurust_muutma->Virn_salvesti=절반값();Rühm_suurust_muutma->지역변수들=절반값();Rühm_suurust_muutma->Suurus=가득참();Rühm_suurust_muutma->명령열=TAKE_VALUE(Rühm_suurust_muutma->Suurus);
                 if(Rühm_suurust_muutma->Virn_salvesti>128||Rühm_suurust_muutma->지역변수들>128||Rühm_suurust_muutma->Suurus>8192||절반값())return -1;füüsilised_andmed();
@@ -70,7 +70,7 @@ static int 해석하기(void){
         }
         if(!UNICODE_VALUE(Rühm_suurust_muutma->Nimi_2,"<init>")&&(!(Rühm_suurust_muutma->konfiguratsioon_Taustal_töötav_intelligentne_edastusteenus&8)||(Rühm_suurust_muutma->konfiguratsioon_Taustal_töötav_intelligentne_edastusteenus&(0x100|0x20))||!Rühm_suurust_muutma->Suurus))return -1;
     }
-    füüsilised_andmed();return infotehnoloogia_kehtetu||tähtaja_piires_ametikoht!=길이?-1:0;
+    füüsilised_andmed();return infotehnoloogia_kehtetu||tähtaja_piires_ametikoht!=pikkus?-1:0;
 }
 static void konstant_VALUE(unsigned identifikaator_VALUE){
     if(!identifikaator_VALUE||identifikaator_VALUE>=konstant_kaust){infotehnoloogia_kehtetu=1;return;}
@@ -102,8 +102,8 @@ static void kompileerima_meetod(unsigned LOOKUP_INDEX){
     내보내기("static W m%u(",LOOKUP_INDEX);for(int 순번=0;순번<kaup_COUNT;순번++)내보내기(순번?",W a%d":"W a%d",순번);if(!kaup_COUNT)내보내기("void");
     if((unsigned)kaup_COUNT>Rühm_suurust_muutma->지역변수들){infotehnoloogia_kehtetu=1;return;}
     내보내기("){W v[%u]={0},s[128],x[16];int sp=0;W q,r;\n",Rühm_suurust_muutma->지역변수들?Rühm_suurust_muutma->지역변수들:1);for(int 순번=0;순번<kaup_COUNT;순번++)내보내기("v[%d]=a%d;",순번,순번);
-    unsigned 저장값=길이;길이=Rühm_suurust_muutma->명령열+Rühm_suurust_muutma->Suurus;tähtaja_piires_ametikoht=Rühm_suurust_muutma->명령열;
-    while(tähtaja_piires_ametikoht<길이&&!infotehnoloogia_kehtetu){unsigned käsk_ametikoht=tähtaja_piires_ametikoht-Rühm_suurust_muutma->명령열,lõikus_VALUE=bait_andmed();내보내기("L%u:;",käsk_ametikoht);
+    unsigned 저장값=pikkus;pikkus=Rühm_suurust_muutma->명령열+Rühm_suurust_muutma->Suurus;tähtaja_piires_ametikoht=Rühm_suurust_muutma->명령열;
+    while(tähtaja_piires_ametikoht<pikkus&&!infotehnoloogia_kehtetu){unsigned käsk_ametikoht=tähtaja_piires_ametikoht-Rühm_suurust_muutma->명령열,lõikus_VALUE=bait_andmed();내보내기("L%u:;",käsk_ametikoht);
         if(lõikus_VALUE==0){}
         else if(lõikus_VALUE==1)내보내기("P(0);");
         else if(lõikus_VALUE>=2&&lõikus_VALUE<=8)내보내기("P(%uU);",lõikus_VALUE-3);
@@ -124,7 +124,7 @@ static void kompileerima_meetod(unsigned LOOKUP_INDEX){
         else if(lõikus_VALUE==108||lõikus_VALUE==112)내보내기("q=Q();r=Q();P((unsigned)jdivide((int)r,(int)q,%d));",lõikus_VALUE==112);
         else if(lõikus_VALUE==116)내보내기("P(0U-(unsigned)Q());");
         else if(lõikus_VALUE==122)내보내기("q=Q();r=Q();P((unsigned)((int)r>>((unsigned)q&31)));");
-        else if(lõikus_VALUE==132){unsigned 순번=bait_andmed();int 차이=(int8_t)bait_andmed();if(순번>=Rühm_suurust_muutma->지역변수들)infotehnoloogia_kehtetu=1;내보내기("v[%u]=(unsigned)v[%u]+%uU;",순번,순번,(unsigned)차이);}
+        else if(lõikus_VALUE==132){unsigned 순번=bait_andmed();int vahe=(int8_t)bait_andmed();if(순번>=Rühm_suurust_muutma->지역변수들)infotehnoloogia_kehtetu=1;내보내기("v[%u]=(unsigned)v[%u]+%uU;",순번,순번,(unsigned)vahe);}
         else if(lõikus_VALUE>=145&&lõikus_VALUE<=147)내보내기("P((unsigned)(%s)Q());",lõikus_VALUE==145?"signed char":lõikus_VALUE==146?"unsigned short":"short");
         else if(lõikus_VALUE>=153&&lõikus_VALUE<=166){int siht=(int)käsk_ametikoht+(int16_t)절반값();const char*Võrdlus_VALUE[]={"==","!=","<",">=",">","<="};if(siht<0||siht>=(int)Rühm_suurust_muutma->Suurus){infotehnoloogia_kehtetu=1;break;}if(lõikus_VALUE<159)내보내기("if((int)Q()%s0)goto L%d;",Võrdlus_VALUE[lõikus_VALUE-153],siht);else if(lõikus_VALUE<165)내보내기("q=Q();r=Q();if((int)r%s(int)q)goto L%d;",Võrdlus_VALUE[lõikus_VALUE-159],siht);else 내보내기("q=Q();r=Q();if(r%sq)goto L%d;",lõikus_VALUE==165?"==":"!=",siht);}
         else if(lõikus_VALUE==167){int siht=(int)käsk_ametikoht+(int16_t)절반값();if(siht<0||siht>=(int)Rühm_suurust_muutma->Suurus)infotehnoloogia_kehtetu=1;내보내기("goto L%d;",siht);}
@@ -140,7 +140,7 @@ static void kompileerima_meetod(unsigned LOOKUP_INDEX){
         if(infotehnoloogia_kehtetu)printf("jaot: method %u bytecode %u at %u unsupported or malformed\n",LOOKUP_INDEX,lõikus_VALUE,käsk_ametikoht);
         내보내기("\n");
     }
-    길이=저장값;내보내기("jfail();return 0;}\n");
+    pikkus=저장값;내보내기("jfail();return 0;}\n");
 }
 static unsigned string_ühik(unsigned *andmed_ametikoht,unsigned lõpeta_kõne_nihe){
     if(*andmed_ametikoht>=lõpeta_kõne_nihe){infotehnoloogia_kehtetu=1;return 0;}unsigned koodipunkt=andmed[(*andmed_ametikoht)++];
@@ -165,8 +165,8 @@ const char *자바미리번역원문(const char*Nimi_2){
     size_t kaup_COUNT=strlen(Nimi_2);
     if(kaup_COUNT>4&&!strcmp(Nimi_2+kaup_COUNT-4,".jar")){
         if(꾸러미열기(Nimi_2)<0){printf("jaot: invalid JAR/Main-Class\n");return 0;}char RADA[256];const char*kirje_meetod=꾸러미진입클래스();kaup_COUNT=strlen(kirje_meetod);if(kaup_COUNT+6>=sizeof(RADA))return 0;
-        for(unsigned 순번=0;순번<kaup_COUNT;순번++)RADA[순번]=kirje_meetod[순번]=='.'?'/':kirje_meetod[순번];strcpy(RADA+kaup_COUNT,".class");int kirje_COUNT=꾸러미읽기(RADA,andmed,sizeof(andmed));if(kirje_COUNT<0)return 0;길이=kirje_COUNT;
-    }else{intptr_t Fail_pide=사용자호출(3,(uintptr_t)Nimi_2,0,0,0,0,0);if(Fail_pide<0)return 0;intptr_t kirje_COUNT=사용자호출(9,Fail_pide,0,0,0,0,0);if(kirje_COUNT<0||kirje_COUNT>sizeof(andmed)){사용자호출(4,Fail_pide,0,0,0,0,0);return 0;}intptr_t RECEIVED_COUNT=사용자호출(2,Fail_pide,(uintptr_t)andmed,kirje_COUNT,0,0,0);사용자호출(4,Fail_pide,0,0,0,0,0);if(RECEIVED_COUNT!=kirje_COUNT)return 0;길이=kirje_COUNT;}
+        for(unsigned 순번=0;순번<kaup_COUNT;순번++)RADA[순번]=kirje_meetod[순번]=='.'?'/':kirje_meetod[순번];strcpy(RADA+kaup_COUNT,".class");int kirje_COUNT=꾸러미읽기(RADA,andmed,sizeof(andmed));if(kirje_COUNT<0)return 0;pikkus=kirje_COUNT;
+    }else{intptr_t Fail_pide=사용자호출(3,(uintptr_t)Nimi_2,0,0,0,0,0);if(Fail_pide<0)return 0;intptr_t kirje_COUNT=사용자호출(9,Fail_pide,0,0,0,0,0);if(kirje_COUNT<0||kirje_COUNT>sizeof(andmed)){사용자호출(4,Fail_pide,0,0,0,0,0);return 0;}intptr_t RECEIVED_COUNT=사용자호출(2,Fail_pide,(uintptr_t)andmed,kirje_COUNT,0,0,0);사용자호출(4,Fail_pide,0,0,0,0,0);if(RECEIVED_COUNT!=kirje_COUNT)return 0;pikkus=kirje_COUNT;}
     if(해석하기()<0){printf("jaot: requires static Java 8 int/reference subset without exceptions\n");return 0;}
     내보내기("typedef unsigned long W; extern void jfail(void);extern void jpush(W*,int*,W);extern W jpop(W*,int*);extern W jarray(int);extern W*jindex(W,int);extern int jlength(W),jdivide(int,int,int);extern void jprint(W,int,int);extern W jfread(W),jfwrite(W,W);static W fields[64];\n#define P(x) jpush(s,&sp,(W)(x))\n#define Q() jpop(s,&sp)\n");
     for(unsigned 순번=1;순번<konstant_kaust&&!infotehnoloogia_kehtetu;순번++)if(Sildid_Loend[순번]==8)string_konstant(순번);
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Nimi_2){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",kirje_p);
     return infotehnoloogia_kehtetu?0:Tekst;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

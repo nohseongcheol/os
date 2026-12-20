@@ -19,3 +19,5 @@ unsigned 밀리초(void){return pk_ticks_ms();}
 int 그림기다리기(void){return pk_graphics_wait();}
 int 화면너비(void){return 화면너비읽기();}
 int 화면높이(void){return 화면높이읽기();}
+
+extern __typeof__(kuutoro_huɓɓude) user_start __attribute__((alias("kuutoro_huɓɓude")));

@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 네 터미널의 셸 Stav_VALUE. Súbor 저장소는 공유하고 Cesta/변수/LOG_RECORD/입력은 분리한다. */
+/** 네 터미널의 셸 Stav_VALUE. Súbor 저장소는 공유하고 Cesta/Premenné/LOG_RECORD/입력은 분리한다. */
 public final class okno_relácia {
     static int[] 보관 = new int[4 * 30000], Pripraviť = new int[4];
     static int v_termíne_splatnosti_položka, Pozícia;
@@ -29,13 +29,13 @@ public final class okno_relácia {
         int Ďalej_pozícia = (사건번호 & 15) - 1; if (Ďalej_pozícia < 0) Ďalej_pozícia = 0;
         if (Pripraviť[Ďalej_pozícia] == 0) for (int Loop_INDEX = 0; Loop_INDEX < 30000; Loop_INDEX++) 보관[Ďalej_pozícia * 30000 + Loop_INDEX] = 0;
         v_termíne_splatnosti_položka = Ďalej_pozícia; hľadať_pozícia(v_termíne_splatnosti_položka, false); Panel.Terminál(100 + v_termíne_splatnosti_položka); 이어읽기 = true;
-        단말.Zápis("\nTERMINAL FOCUS "); 단말.수(v_termíne_splatnosti_položka + 1); 단말.문자(10);
+        단말.Zápis("\nTERMINAL FOCUS "); 단말.číslo(v_termíne_splatnosti_položka + 1); 단말.문자(10);
     }
     static boolean 재개() {
         if (Panel.riadenie_používateľ_program(16 + v_termíne_splatnosti_položka) == 0) return false;
         셸입출력.Povoliť_interaktívny = true; 셸입출력.Spustiť_2(false, false); Panel.입출력전환(1);
         int 처리값 = Panel.riadenie_používateľ_program(v_termíne_splatnosti_položka); 셸입출력.끝();
-        if (처리값 != -1005) { 이어읽기 = false; 셸문법.Stav_VALUE = 처리값 < 0 ? 126 : 처리값; 단말.Zápis("exit "); 단말.수(처리값); 단말.문자(10); Panel.Terminál(3); }
+        if (처리값 != -1005) { 이어읽기 = false; 셸문법.Stav_VALUE = 처리값 < 0 ? 126 : 처리값; 단말.Zápis("exit "); 단말.číslo(처리값); 단말.문자(10); Panel.Terminál(3); }
         return true;
     }
 }

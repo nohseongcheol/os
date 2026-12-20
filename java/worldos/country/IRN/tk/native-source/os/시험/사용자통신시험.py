@@ -63,11 +63,11 @@ class hyýaly_kompýuter:
     def buýruk(self, setir_baha_6ca8363c, 기대):
         Bitir = len(self.hasaba_alyş_setir)
         self.직렬.sendall((setir_baha_6ca8363c + '\n').encode())
-        결과 = self.기다림('jkoros> ', Bitir)
+        netije = self.기다림('jkoros> ', Bitir)
         for 문구 in 기대:
-            assert 문구 in 결과, (setir_baha_6ca8363c, 문구, 결과)
-        assert 'PANIC' not in 결과, 결과
-        return 결과
+            assert 문구 in netije, (setir_baha_6ca8363c, 문구, netije)
+        assert 'PANIC' not in netije, netije
+        return netije
 
     def Ýap(self):
         self.직렬.close()
@@ -168,7 +168,7 @@ def 보호커널(katalog_baha):
 
 
 def ýerine_ýetir_buýruk():
-    결과 = {}
+    netije = {}
     serwer_baha = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     serwer_baha.bind(('127.0.0.1', 0))
     serwer_baha.settimeout(0.1)
@@ -198,7 +198,7 @@ def ýerine_ýetir_buýruk():
                 kompýuter.buýruk('run stress {}'.format(port_baha), ['UDP STRESS PASS', 'Exit: 0'])
                 kompýuter.buýruk('run udp 10.0.2.2 {} drop-me'.format(port_baha), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 kompýuter.buýruk('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                결과[종류] = kompýuter.hasaba_alyş_setir.decode('utf-8', 'replace')
+                netije[종류] = kompýuter.hasaba_alyş_setir.decode('utf-8', 'replace')
                 print('PASS: {} ulanyjy ELF/ring 3/인수/UDP esasy 왕복/시간 초과/gabyjak 복귀'.format(종류), flush=True)
             finally:
                 try: kompýuter.buýruk('net', [])
@@ -210,7 +210,7 @@ def ýerine_ýetir_buýruk():
             kompýuter.buýruk('net', ['NET unavailable'])
             kompýuter.buýruk('run udp 10.0.2.2 9 hello', ['UDP OPEN FAILED', 'Exit: 3'])
             kompýuter.buýruk('run hello', ['USER MODE ring 3', 'Exit: 0'])
-            결과['no_nic'] = kompýuter.hasaba_alyş_setir.decode()
+            netije['no_nic'] = kompýuter.hasaba_alyş_setir.decode()
         finally: kompýuter.Ýap()
         with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as 임시:
             kompýuter = hyýaly_kompýuter(보호커널(Path(임시)), Tor_baha=False)
@@ -219,7 +219,7 @@ def ýerine_ýetir_buýruk():
                                    ('spin', 124), ('badelf', -8), ('badentry', -8), ('badtable', -8), ('badsize', -8)]:
                     kompýuter.buýruk('run ' + Ad, ['Exit: ' + str(ýagdaý_baha)])
                     kompýuter.buýruk('run hello', ['USER MODE ring 3', 'Exit: 0'])
-                결과['protection'] = kompýuter.hasaba_alyş_setir.decode()
+                netije['protection'] = kompýuter.hasaba_alyş_setir.decode()
                 print('PASS: ulanyjy ýat_maglumat/포트 격리, 잘못된 görkeziji/ELF, CPU 예외, 무한 iterasiýa_baha 제한', flush=True)
             finally:
                 (위치 / 'build/보호시험-last.log').write_bytes(kompýuter.hasaba_alyş_setir)
@@ -228,8 +228,8 @@ def ýerine_ýetir_buýruk():
         çyk_programma.set()
         일꾼.join(timeout=2)
         serwer_baha.close()
-    결과['host_udp_received'] = [{'length': len(maglumat), 'sha256': hashlib.sha256(maglumat).hexdigest()} for maglumat in 받은것]
-    (위치 / 'build/사용자통신시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    netije['host_udp_received'] = [{'length': len(maglumat), 'sha256': hashlib.sha256(maglumat).hexdigest()} for maglumat in 받은것]
+    (위치 / 'build/사용자통신시험.json').write_text(json.dumps(netije, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

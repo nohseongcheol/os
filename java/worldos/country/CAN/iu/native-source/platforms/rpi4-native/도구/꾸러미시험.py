@@ -70,7 +70,7 @@ def 시작():
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for atiq, 파일들 in (
             ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
-            ('jkoros-space', {'space%d.py' % 수: 'atuutilik=1\n' for 수 in range(4)}),
+            ('jkoros-space', {'space%d.py' % ᓈᓴᐅᑦ: 'atuutilik=1\n' for ᓈᓴᐅᑦ in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         titiqqat = 시험휠(atiq, 파일들)
         (저장경로/(atiq+'==1.0.archive')).write_bytes(titiqqat)
@@ -113,7 +113,7 @@ def 시작():
     try:
         기다리기()
         실행('pip --help', 'MicroPython pivviujuq_attavigiit 설치기')
-        올리기('오류시험.py', (기준/'시험/파이썬/한국어오류시험.py').read_bytes())
+        올리기('오류시험.py', (기준/'시험/Python/한국어오류시험.py').read_bytes())
         실행('python 오류시험.py', '한국어 ini 예외 nalunairli_1aacb54c')
         실행('pip install micropython-bisect==3.3.3 --port '+str(접속번호), 'ilili_atuutilik 완료: micropython-bisect 3.3.3')
         실행('python -c \'from bisect import insort as 순서대로넣기; atuutilik=[1,5]; 순서대로넣기(atuutilik,3); print(atuutilik)\'', '[1, 3, 5]')
@@ -123,7 +123,7 @@ def 시작():
         실행('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
         실행('pip install jkoros-syntax==1.0 --port '+str(접속번호), '꾸러미 tammarniq:', 1)
         실행('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 tammarniq 보존")\'', '구문 tammarniq 보존')
-        올리기('공간시험.py', (기준/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        올리기('공간시험.py', (기준/'시험/Python/꾸러미공간시험.py').read_bytes())
         실행('python 공간시험.py '+str(접속번호), '꾸러미 공간 부족 되돌림 nalunairli_1aacb54c')
         실행('pip uninstall jkoros-fixture', 'sanirvalli_Iliniku 완료: jkoros-fixture')
         실행('pip uninstall micropython-bisect', 'sanirvalli_Iliniku 완료: micropython-bisect')

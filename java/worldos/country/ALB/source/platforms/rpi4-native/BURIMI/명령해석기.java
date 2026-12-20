@@ -7,7 +7,7 @@ public final class 명령해석기 {
     static boolean 앞줄;
     static void 원바이트(int VALUE) { panel.직렬쓰기(VALUE); }
     static int 줄읽기() { return linjë_Redaktori.Leximi(); }
-    static boolean 나누기(int Madhësi) {
+    static boolean shenja_e_pjesëtimit_e_trashë(int Madhësi) {
         int Pozicioni = 0, 끝 = 0; kodi_COUNT = 0;
         while (Pozicioni < Madhësi) {
             while (Pozicioni < Madhësi && (linjë[Pozicioni] == 32 || linjë[Pozicioni] == 9)) Pozicioni++;
@@ -61,14 +61,14 @@ public final class 명령해석기 {
         int llogaritje = POZICIONI(1); if (llogaritje < 0) { GABIM(llogaritje); return; }
         redaktim_emër_gjatësi = gjatësi_VALUE[1];
         for (int Loop_INDEX = 0; Loop_INDEX < redaktim_emër_gjatësi; Loop_INDEX++) redaktim_emër[Loop_INDEX] = kodi_VALUE[시작점[1] + Loop_INDEX];
-        단말.Shkrimi("EDIT: Kartelë 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
+        단말.Shkrimi("EDIT: Kartelë 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(Maksimum 16384바이트)\n");
         int Madhësi = 0;
         while (true) {
-            단말.Shkrimi("edit> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Shkrimi("EDIT CANCELLED\n"); return; }
-            if (입력 == 1 && linjë[0] == '.') break;
-            if (입력 + 1 > 편집내용.length - Madhësi) { 단말.Shkrimi("EDIT CANCELLED: file too large\n"); return; }
-            for (int Loop_INDEX = 0; Loop_INDEX < 입력; Loop_INDEX++) 편집내용[Madhësi++] = linjë[Loop_INDEX];
+            단말.Shkrimi("edit> "); int Hyrje = 줄읽기();
+            if (Hyrje < 0) { 단말.Shkrimi("EDIT CANCELLED\n"); return; }
+            if (Hyrje == 1 && linjë[0] == '.') break;
+            if (Hyrje + 1 > 편집내용.length - Madhësi) { 단말.Shkrimi("EDIT CANCELLED: file too large\n"); return; }
+            for (int Loop_INDEX = 0; Loop_INDEX < Hyrje; Loop_INDEX++) 편집내용[Madhësi++] = linjë[Loop_INDEX];
             편집내용[Madhësi++] = 10;
         }
         Memorie_Skedarët.shteg_nis(redaktim_emër_gjatësi);
@@ -103,11 +103,11 @@ public final class 명령해석기 {
         단말.Shkrimi("LOAD: 두 자리씩 십육진수를 입력하세요. .은 보존, Ctrl-C는 취소합니다\n");
         int Madhësi = 0;
         while (true) {
-            단말.Shkrimi("hex> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Shkrimi("LOAD CANCELLED\n"); return; }
-            if (입력 == 1 && linjë[0] == '.') break;
+            단말.Shkrimi("hex> "); int Hyrje = 줄읽기();
+            if (Hyrje < 0) { 단말.Shkrimi("LOAD CANCELLED\n"); return; }
+            if (Hyrje == 1 && linjë[0] == '.') break;
             int e_përparme_VALUE = -1;
-            for (int Loop_INDEX = 0; Loop_INDEX < 입력; Loop_INDEX++) {
+            for (int Loop_INDEX = 0; Loop_INDEX < Hyrje; Loop_INDEX++) {
                 if (linjë[Loop_INDEX] == 32 || linjë[Loop_INDEX] == 9) continue;
                 int VALUE = hekzadecimal_VALUE(linjë[Loop_INDEX]);
                 if (VALUE < 0 || Madhësi >= 편집내용.length) { 단말.Shkrimi("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.Shkrimi("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.Shkrimi("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.Shkrimi("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.Shkrimi("모서리 + 왼쪽 버튼 zvarrit_VALUE: Terminali Madhësi ndryshoj_VALUE; terminal size: COLUMN_VALUE/ROW_VALUE\n");
+        단말.Shkrimi("모서리 + majtë 버튼 zvarrit_VALUE: Terminali Madhësi ndryshoj_VALUE; terminal size: COLUMN_VALUE/ROW_VALUE\n");
         단말.Shkrimi("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.Shkrimi("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.Shkrimi("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -280,14 +280,14 @@ public final class 명령해석기 {
         else if (같음(0, "env")) pasues_sintaksë.환경보기();
         else if (같음(0, "export") || 같음(0, "unset")) {
             if (kodi_COUNT == 1) pasues_sintaksë.환경보기();
-            for (int Loop_INDEX = 1; Loop_INDEX < kodi_COUNT; Loop_INDEX++) { int 처리값 = pasues_sintaksë.환경설정(Loop_INDEX, 같음(0, "unset")); if (처리값 != 0) { llogaritje = 처리값; 단말.Shkrimi("Komanda analizoj_VALUE: 변수 이름이 잘못되었거나 예약된 이름이거나 환경 공간이 가득 찼습니다\n"); } }
+            for (int Loop_INDEX = 1; Loop_INDEX < kodi_COUNT; Loop_INDEX++) { int 처리값 = pasues_sintaksë.환경설정(Loop_INDEX, 같음(0, "unset")); if (처리값 != 0) { llogaritje = 처리값; 단말.Shkrimi("Komanda analizoj_VALUE: 변수 이름이 잘못되었거나 예약된 이름이거나 ajër 공간이 가득 찼습니다\n"); } }
         }
         else if (같음(0, "sh") || 같음(0, "source")) pasues_sintaksë.zbatoj_skedar();
         else if (같음(0, "true")) llogaritje = 0;
         else if (같음(0, "false")) llogaritje = 1;
         else if (같음(0, "history")) linjë_Redaktori.shfaq_LOG();
         else if (같음(0, "exit")) {
-            if (pasues_sintaksë.깊이 > 0) { llogaritje = kodi_COUNT == 1 ? pasues_sintaksë.status_VALUE : pasues_Mjete.shifër_VALUE(1); if (llogaritje < 0 || llogaritje > 255) llogaritje = 2; pasues_sintaksë.skript_mbaroj = true; }
+            if (pasues_sintaksë.Thellësia > 0) { llogaritje = kodi_COUNT == 1 ? pasues_sintaksë.status_VALUE : pasues_Mjete.shifër_VALUE(1); if (llogaritje < 0 || llogaritje > 255) llogaritje = 2; pasues_sintaksë.skript_mbaroj = true; }
             else if (panel.Terminali(2) != 0) Terminali(true);
             else 단말.Shkrimi("Use Ctrl+A then X to stop QEMU.\n");
         }
@@ -317,7 +317,7 @@ public final class 명령해석기 {
         else if (같음(0, "gui") || 같음(0, "v")) { panel.Terminali(9); desktop.zbatoj_komandë(); }
         else if (같음(0, "c")) bërthamë.씨시험();
         else if (같음(0, "tasks") || 같음(0, "t")) bërthamë.작업시험();
-        else if (같음(0, "g")) bërthamë.화면();
+        else if (같음(0, "g")) bërthamë.ekran();
         else if (같음(0, "selftest") || 같음(0, "u")) bërthamë.사용자시험();
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = panel.varg_përdorues_program(0); if (처리값 == 0) 단말.Shkrimi("ELF DEMO PASS\n"); else GABIM(처리값);
@@ -332,7 +332,7 @@ public final class 명령해석기 {
         else if (같음(0, "samples")) { grupoj.Përgatit(); 단말.Shkrimi("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
             int Gjuha = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (kodi_COUNT != 2 || Gjuha < 0) 단말.Shkrimi("example java|c|python: 출력, Kartelë, 네트워크, 그래픽, Java Swing Dritare 예제\n");
+            if (kodi_COUNT != 2 || Gjuha < 0) 단말.Shkrimi("example java|c|python: 출력, Kartelë, 네트워크, 그래픽, Java Swing Dritare ibret\n");
             else { int 처리값 = 예제꾸러미.instaloj_VALUE(Gjuha); if (처리값 < 0) { GABIM(처리값); if (처리값 == -28) 단말.Shkrimi("RAM full: remove unused files, then retry example\n"); } else 단말.Shkrimi("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {

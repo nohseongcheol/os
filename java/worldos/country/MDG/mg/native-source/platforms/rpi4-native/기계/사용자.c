@@ -1,6 +1,6 @@
 #include "../명명/기계연결이름.h"
 #include "화면정보.h"
-// EL0 실행 기계 계층. Rakitra 자료/정책은 기존 AOT Java 커널에 위임한다.
+// EL0 실행 기계 herotra. Rakitra 자료/정책은 기존 AOT Java 커널에 위임한다.
 #include "사용자.h"
 #include "파일규약.h"
 #include "통신규약.h"
@@ -58,12 +58,12 @@ typedef struct {
     unsigned char 실수저장상태[528] __attribute__((aligned(16)));
 } 저장된작업;
 static 저장된작업 저장값[4];
-static int 소유자,대화형;
+static int Tompony,대화형;
 static uint32_t 사용자번호[4], 사용자시작시각[4], 사용자누적시각[4], 사용자실행시각[4], 다음사용자번호=10;
 static unsigned char 사용자명령이름[4][288];
 uint32_t 사용자상태읽기(unsigned 항목, unsigned 번호) {
     unsigned 자리=번호&3;
-    int 상태=(활성 && 소유자==(int)자리) ? 1 : 저장값[자리].멈춤상태 ? 2 : 0;
+    int 상태=(활성 && Tompony==(int)자리) ? 1 : 저장값[자리].멈춤상태 ? 2 : 0;
     if (항목==0) return 상태;
     if (!상태) return 0;
     if (항목==1) return 사용자번호[자리];
@@ -139,7 +139,7 @@ void 사용자체계준비(void) {
     기계저장기(가로채기중앙처리기 + 4) = 0xff;
     기계저장기(가로채기중앙처리기 + 8) = 0;
     // Security 확장이 없는 GICv2는 Secure 뷰로 보인다. Group1 enable과
-    // AckCtl을 함께 설정해야 IRQ 30을 IAR에서 정상 확인할 수 있다.
+    // AckCtl을 함께 설정해야 IRQ 30을 IAR에서 정상 확인할 nomerao 있다.
     int 보호정책 = (기계저장기(가로채기분배기 + 4) & (1u << 10)) != 0;
     기계저장기(가로채기분배기) = 보호정책 ? 1 : 3;
     기계저장기(가로채기중앙처리기) = 보호정책 ? 1 : 7;
@@ -147,7 +147,7 @@ void 사용자체계준비(void) {
 }
 
 typedef struct {
-    unsigned char 형식식별[16]; uint16_t 유형, 기계유형; uint32_t 판번호;
+    unsigned char 형식식별[16]; uint16_t 유형, 기계유형; uint32_t Versiona;
     uint64_t 진입점, 프로그램머리변위, 구역머리변위; uint32_t 설정비트;
     uint16_t 실행머리크기, 프로그램머리항목크기, 프로그램머리개수, 구역머리항목크기, 구역머리개수, 구역이름표색인;
 } 실행파일머리;
@@ -167,9 +167,9 @@ static int 부가정보검사(const unsigned char *자료위치, size_t Habe) {
         const unsigned char Anarana[] = {'J','K','O','R','O','S',0};
         int 일치 = 낱말들[0] == sizeof(Anarana) && 낱말들[1] == 4 && 낱말들[2] == 1;
         if (일치) for (unsigned 순번 = 0; 순번 < sizeof(Anarana); 순번++) if (자료위치[현재위치 + 순번] != Anarana[순번]) 일치 = 0;
-        uint32_t 판번호 = 0;
-        if (일치) memcpy(&판번호, 자료위치 + 현재위치 + 이름영역크기, 4);
-        if (일치 && 판번호 == 1) return 1;
+        uint32_t Versiona = 0;
+        if (일치) memcpy(&Versiona, 자료위치 + 현재위치 + 이름영역크기, 4);
+        if (일치 && Versiona == 1) return 1;
         현재위치 += 이름영역크기 + 설명크기;
     }
     return 0;
@@ -179,7 +179,7 @@ static int 실행파일검사(const unsigned char *자료, size_t Habe, int 리�
     실행파일머리 실행머리; memcpy(&실행머리, 자료, sizeof(실행머리));
     if (실행머리.형식식별[0] != 127 || 실행머리.형식식별[1] != 'E' || 실행머리.형식식별[2] != 'L' || 실행머리.형식식별[3] != 'F' ||
         실행머리.형식식별[4] != 2 || 실행머리.형식식별[5] != 1 || 실행머리.형식식별[6] != 1 || (실행머리.형식식별[7] != 0 && (!리눅스방식 || 실행머리.형식식별[7] != 3)) ||
-        실행머리.유형 != 2 || 실행머리.기계유형 != 183 || 실행머리.판번호 != 1 || 실행머리.설정비트 || 실행머리.실행머리크기 != sizeof(실행머리) ||
+        실행머리.유형 != 2 || 실행머리.기계유형 != 183 || 실행머리.Versiona != 1 || 실행머리.설정비트 || 실행머리.실행머리크기 != sizeof(실행머리) ||
         실행머리.프로그램머리항목크기 != sizeof(실행파일구획) || !실행머리.프로그램머리개수 || 실행머리.프로그램머리개수 > 16 ||
         실행머리.프로그램머리변위 < sizeof(실행머리) || !포함된범위(실행머리.프로그램머리변위, (uint64_t)실행머리.프로그램머리개수 * sizeof(실행파일구획), Habe)) return 사용자실행파일오류;
     uint8_t 사용량[(사용자영상끝 - 사용자바탕) / 쪽크기] = {0};
@@ -232,12 +232,12 @@ static int 경로복사(uintptr_t 주소, char *LALANA) {
     }
     return -36;
 }
-static intptr_t 커널결과(intptr_t 결과) { return 결과 < 0 ? -오류번호 : 결과; }
+static intptr_t 커널결과(intptr_t vokatra) { return vokatra < 0 ? -오류번호 : vokatra; }
 static int 대응파일기술자(uint64_t 파일기술자) { return 파일기술자 >= 3 && 파일기술자 < 19 ? 파일목록[파일기술자 - 3] : -1; }
 static int 통신끝점소유(uint64_t 파일기술자) { return 파일기술자 >= 32 && 파일기술자 < 56 && 통신끝점들[파일기술자 - 32]; }
-static int 주소입력(uintptr_t 가리킴값, size_t 길이, struct pk_sockaddr_in *주소) {
-    if (길이 != sizeof(*주소)) return -22;
-    if (!사용자범위(가리킴값, 길이, 0)) return -14;
+static int 주소입력(uintptr_t 가리킴값, size_t halavana, struct pk_sockaddr_in *주소) {
+    if (halavana != sizeof(*주소)) return -22;
+    if (!사용자범위(가리킴값, halavana, 0)) return -14;
     memcpy(주소, (const void *)가리킴값, sizeof(*주소));
     return 주소->sin_family == AF_INET ? 0 : -97;
 }
@@ -249,16 +249,16 @@ static int 주소출력검사(uintptr_t 가리킴값, uintptr_t 길이포인터,
     return 0;
 }
 static void 주소출력(uintptr_t 가리킴값, uintptr_t 길이포인터, pk_socklen_t 수용량, int 주소, int 접속번호) {
-    struct pk_sockaddr_in 값; memset(&값, 0, sizeof(값));
-    값.sin_family = AF_INET; 값.sin_port = pk_htons(접속번호); 값.sin_addr.s_addr = pk_htonl(주소);
-    if (수용량) memcpy((void *)가리킴값, &값, 수용량);
-    pk_socklen_t 길이 = sizeof(값); memcpy((void *)길이포인터, &길이, sizeof(길이));
+    struct pk_sockaddr_in Sanda; memset(&Sanda, 0, sizeof(Sanda));
+    Sanda.sin_family = AF_INET; Sanda.sin_port = pk_htons(접속번호); Sanda.sin_addr.s_addr = pk_htonl(주소);
+    if (수용량) memcpy((void *)가리킴값, &Sanda, 수용량);
+    pk_socklen_t halavana = sizeof(Sanda); memcpy((void *)길이포인터, &halavana, sizeof(halavana));
 }
 extern uintptr_t 보드통로(uintptr_t, uintptr_t);
 static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
     uintptr_t 첫째값 = 파일항목->저장기값[0], 둘째값 = 파일항목->저장기값[1], 문자값 = 파일항목->저장기값[2];
     char LALANA[65];
-    int 파일기술자, 결과;
+    int 파일기술자, vokatra;
     switch (파일항목->저장기값[8]) {
     case 0: return 1; // 자체 ABI 버전
     case 1: // write: 포인터 전체를 검사한 뒤 출력/Rakitra 변경
@@ -291,12 +291,12 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
             return 개수 ? (intptr_t)개수 : (문자값 ? -11 : 0);
         }
         if(첫째값>=40&&통신끝점소유(첫째값)){
-            결과=자바흐름읽기(첫째값,문자값>512?512:문자값);if(결과>0)for(int 순번=0;순번<결과;순번++)((unsigned char *)둘째값)[순번]=자바전문얻기(순번);return 결과;
+            vokatra=자바흐름읽기(첫째값,문자값>512?512:문자값);if(vokatra>0)for(int 순번=0;순번<vokatra;순번++)((unsigned char *)둘째값)[순번]=자바전문얻기(순번);return vokatra;
         }
         파일기술자 = 대응파일기술자(첫째값); if (파일기술자 < 0) return -9;
         return 커널결과(pk_read(파일기술자, (void *)둘째값, 문자값));
     case 3:
-        결과 = 경로복사(첫째값, LALANA); if (결과) return 결과;
+        vokatra = 경로복사(첫째값, LALANA); if (vokatra) return vokatra;
         if (둘째값 > 0x7ff) return -22;
         for (unsigned 순번 = 0; 순번 < 16; 순번++) if (파일목록[순번] < 0) {
             파일기술자 = pk_open(LALANA, (int)둘째값, 0600);
@@ -305,10 +305,10 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
         }
         return -24;
     case 4:
-        if (통신끝점소유(첫째값)) { 결과 = 통신끝점닫기(첫째값); if (!결과) 통신끝점들[첫째값 - 32] = 0; return 결과; }
+        if (통신끝점소유(첫째값)) { vokatra = 통신끝점닫기(첫째값); if (!vokatra) 통신끝점들[첫째값 - 32] = 0; return vokatra; }
         파일기술자 = 대응파일기술자(첫째값); if (파일기술자 < 0) return -9;
-        결과 = pk_close(파일기술자); if (!결과) 파일목록[첫째값 - 3] = -1;
-        return 커널결과(결과);
+        vokatra = pk_close(파일기술자); if (!vokatra) 파일목록[첫째값 - 3] = -1;
+        return 커널결과(vokatra);
     case 5:
         파일기술자 = 대응파일기술자(첫째값); if (파일기술자 < 0) return -9;
         if (문자값 > 2) return -22;
@@ -336,7 +336,7 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
     case 10:
         파일기술자 = 대응파일기술자(첫째값); return 파일기술자 < 0 ? -9 : 커널결과(pk_ftruncate(파일기술자, (int64_t)둘째값));
     case 11:
-        결과 = 경로복사(첫째값, LALANA); return 결과 ? 결과 : 커널결과(pk_unlink(LALANA));
+        vokatra = 경로복사(첫째값, LALANA); return vokatra ? vokatra : 커널결과(pk_unlink(LALANA));
     case 12:
         파일기술자 = 대응파일기술자(첫째값); return 파일기술자 < 0 ? -9 : 커널결과(pk_fsync(파일기술자));
     case 13: { // 그래픽 기초 API: 사용자 포인터로 MMIO/framebuffer를 직접 노출하지 않음
@@ -348,7 +348,7 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
         return 0;
     }
     case 14: return (int32_t)보드글자읽기();
-    case 15: // args(-1,0,0)=개수; args(index,buffer,capacity)=UTF-8 길이
+    case 15: // args(-1,0,0)=개수; args(index,buffer,capacity)=UTF-8 halavana
         if (첫째값 == UINTPTR_MAX) return 전달인수개수;
         if (첫째값 >= 전달인수개수) return -22;
         if (문자값 <= 전달인수길이[첫째값]) return -36;
@@ -360,9 +360,9 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
         if(첫째값==2){대화형=0;return 0;}
         if(첫째값==3)return 보드터미널(13);
         if(첫째값!=1||!대화형)return -22;
-        결과=(int32_t)보드글자읽기();
-        if(결과==-4096)return 결과;
-        시간제한시작();return 결과<0?-11:결과;
+        vokatra=(int32_t)보드글자읽기();
+        if(vokatra==-4096)return vokatra;
+        시간제한시작();return vokatra<0?-11:vokatra;
     case 17: { // 유한한 협력 대기: 통신 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
         if (첫째값 > 100) return -22;
         uint64_t 끝시각 = 시계값() + 진동수 * 첫째값 / 1000;
@@ -371,34 +371,34 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
     }
     case 18: { // kind(0), mkdir(1), rmdir(2); VFS가 경로와 부모·빈 폴더를 검사한다.
         if (둘째값 > 2) return -22;
-        결과 = 경로복사(첫째값, LALANA); if (결과) return 결과;
-        unsigned 길이 = 0; while (LALANA[길이]) 길이++;
-        결과 = 자바경로시작(길이); if (결과 < 0) return 결과;
-        for (unsigned 순번 = 0; 순번 < 길이; 순번++) 자바경로바이트(순번, (unsigned char)LALANA[순번]);
+        vokatra = 경로복사(첫째값, LALANA); if (vokatra) return vokatra;
+        unsigned halavana = 0; while (LALANA[halavana]) halavana++;
+        vokatra = 자바경로시작(halavana); if (vokatra < 0) return vokatra;
+        for (unsigned 순번 = 0; 순번 < halavana; 순번++) 자바경로바이트(순번, (unsigned char)LALANA[순번]);
         return 둘째값 == 0 ? 자바항목종류() : 둘째값 == 1 ? 자바폴더만들기() : 자바폴더지우기();
     }
     case 20:
-        if(첫째값==5){int 글자=(int32_t)보드글자읽기();if(글자==-4096)return 글자;if(글자>=0)화면누름(소유자,글자);시간제한시작();}
+        if(첫째값==5){int 글자=(int32_t)보드글자읽기();if(글자==-4096)return 글자;if(글자>=0)화면누름(Tompony,글자);시간제한시작();}
         if(첫째값==3&&문자값){if(!자바셸대화형())return -95;대화형=1;보드터미널(300);}
-        return 화면호출(소유자,첫째값,둘째값,문자값,파일항목->저장기값[3],파일항목->저장기값[4],파일항목->저장기값[5]);
+        return 화면호출(Tompony,첫째값,둘째값,문자값,파일항목->저장기값[3],파일항목->저장기값[4],파일항목->저장기값[5]);
     case 21:
         if(문자값>127)return -22;if(!사용자범위(둘째값,문자값*sizeof(uint32_t),0))return -14;
-        return 화면글(소유자,첫째값,(const uint32_t *)둘째값,문자값);
-    case 22: // 화면 Habe 조회: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+        return 화면글(Tompony,첫째값,(const uint32_t *)둘째값,문자값);
+    case 22: // 화면 Habe 조회: 0=halalahana, 1=높이. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
     case 32:
         if (첫째값 != AF_INET) return -97;
-        if(둘째값==SOCK_STREAM&&(문자값==0||문자값==6))결과=자바흐름만들기();
-        else if(둘째값==SOCK_DGRAM&&(문자값==0||문자값==IPPROTO_UDP))결과=자바전문만들기(첫째값,둘째값,문자값);
+        if(둘째값==SOCK_STREAM&&(문자값==0||문자값==6))vokatra=자바흐름만들기();
+        else if(둘째값==SOCK_DGRAM&&(문자값==0||문자값==IPPROTO_UDP))vokatra=자바전문만들기(첫째값,둘째값,문자값);
         else return -93;
-        if (결과 >= 32 && 결과 < 56) 통신끝점들[결과 - 32] = 1;
-        return 결과;
+        if (vokatra >= 32 && vokatra < 56) 통신끝점들[vokatra - 32] = 1;
+        return vokatra;
     case 33: {
         if (!통신끝점소유(첫째값)) return -9;
         struct pk_sockaddr_in 주소;
-        결과 = 주소입력(둘째값, 문자값, &주소); if (결과) return 결과;
+        vokatra = 주소입력(둘째값, 문자값, &주소); if (vokatra) return vokatra;
         return 첫째값>=40?자바흐름묶기(첫째값,pk_htonl(주소.sin_addr.s_addr),pk_htons(주소.sin_port)):자바전문묶기(첫째값, pk_htonl(주소.sin_addr.s_addr), pk_htons(주소.sin_port));
     }
     case 34: {
@@ -408,7 +408,7 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
         if (문자값 > 512) return -90;
         if (문자값 && !사용자범위(둘째값, 문자값, 0)) return -14;
         struct pk_sockaddr_in 주소;
-        결과 = 주소입력(파일항목->저장기값[4], 파일항목->저장기값[5], &주소); if (결과) return 결과;
+        vokatra = 주소입력(파일항목->저장기값[4], 파일항목->저장기값[5], &주소); if (vokatra) return vokatra;
         for (unsigned 순번 = 0; 순번 < 문자값; 순번++) 자바전문넣기(순번, ((const unsigned char *)둘째값)[순번]);
         return 자바전문보내기(첫째값, pk_htonl(주소.sin_addr.s_addr), pk_htons(주소.sin_port), 문자값);
     }
@@ -419,39 +419,39 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
         if (문자값 > 512) return -90;
         if (문자값 && !사용자범위(둘째값, 문자값, 1)) return -14;
         pk_socklen_t 수용량 = 0;
-        if (파일항목->저장기값[4]) { 결과 = 주소출력검사(파일항목->저장기값[4], 파일항목->저장기값[5], &수용량); if (결과) return 결과; }
-        결과 = 자바전문받기(첫째값, 문자값); if (결과 < 0) return 결과;
-        for (int 순번 = 0; 순번 < 결과; 순번++) ((unsigned char *)둘째값)[순번] = 자바전문얻기(순번);
+        if (파일항목->저장기값[4]) { vokatra = 주소출력검사(파일항목->저장기값[4], 파일항목->저장기값[5], &수용량); if (vokatra) return vokatra; }
+        vokatra = 자바전문받기(첫째값, 문자값); if (vokatra < 0) return vokatra;
+        for (int 순번 = 0; 순번 < vokatra; 순번++) ((unsigned char *)둘째값)[순번] = 자바전문얻기(순번);
         if (파일항목->저장기값[4]) 주소출력(파일항목->저장기값[4], 파일항목->저장기값[5], 수용량, 자바전문원격주소(첫째값), 자바전문상대(첫째값));
-        return 결과;
+        return vokatra;
     }
     case 36: {
         if (!통신끝점소유(첫째값)) return -9;
         pk_socklen_t 수용량;
-        결과 = 주소출력검사(둘째값, 문자값, &수용량); if (결과) return 결과;
+        vokatra = 주소출력검사(둘째값, 문자값, &수용량); if (vokatra) return vokatra;
         주소출력(둘째값,문자값,수용량,첫째값>=40?자바흐름주소(첫째값):자바전문주소(첫째값),첫째값>=40?자바흐름접속번호(첫째값):자바전문접속번호(첫째값)); return 0;
     }
     case 37: {
         if(첫째값<40||!통신끝점소유(첫째값))return -9;struct pk_sockaddr_in 주소;
-        결과=주소입력(둘째값,문자값,&주소);if(결과)return 결과;
+        vokatra=주소입력(둘째값,문자값,&주소);if(vokatra)return vokatra;
         return 자바흐름연결(첫째값,pk_htonl(주소.sin_addr.s_addr),pk_htons(주소.sin_port));
     }
     case 38: return 첫째값>=40&&통신끝점소유(첫째값)?자바흐름듣기(첫째값,둘째값):-9;
     case 39:
         if(첫째값<40||!통신끝점소유(첫째값))return -9;
-        if(둘째값||문자값)return -95;결과=자바흐름연결받기(첫째값);if(결과>=40&&결과<56)통신끝점들[결과-32]=1;return 결과;
+        if(둘째값||문자값)return -95;vokatra=자바흐름연결받기(첫째값);if(vokatra>=40&&vokatra<56)통신끝점들[vokatra-32]=1;return vokatra;
     case 40: return 첫째값>=40&&통신끝점소유(첫째값)?자바흐름상대(첫째값):-9;
     default: return -38; // 미지원 기능을 성공으로 가장하지 않음
     }
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(사용자실행틀 *파일항목) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(파일항목) : 자체체계호출(파일항목);
 }
-static void 커널돌아가기(사용자실행틀 *파일항목, int 결과) {
+static void 커널돌아가기(사용자실행틀 *파일항목, int vokatra) {
     시간제한멈춤();
-    파일항목->저장기값[0] = (uint64_t)(int64_t)결과;
+    파일항목->저장기값[0] = (uint64_t)(int64_t)vokatra;
     파일항목->명령위치 = (uintptr_t)사용자복귀;
     파일항목->상태값 = 0x3c5; // EL1h, DAIF masked
 }
@@ -469,11 +469,11 @@ int 사용자예외(사용자실행틀 *파일항목, unsigned 가로채기) {
     if (예외분류 == 0x15 && (예외상태 & 0xffff) == 0) {
         if (리눅스규약 ? 파일항목->저장기값[8] == 93 || 파일항목->저장기값[8] == 94 : 파일항목->저장기값[8] == 6) 커널돌아가기(파일항목, (int)(파일항목->저장기값[0] & 255));
         else {
-            intptr_t 결과=체계호출(파일항목);
-            if(결과==-4096&&대화형){
-                저장값[소유자].실행틀=*파일항목;저장값[소유자].실행틀.명령위치-=4;
-                사용자실수보관(저장값[소유자].실수저장상태);커널돌아가기(파일항목,사용자중단됨);
-            }else 파일항목->저장기값[0]=(uint64_t)결과;
+            intptr_t vokatra=체계호출(파일항목);
+            if(vokatra==-4096&&대화형){
+                저장값[Tompony].실행틀=*파일항목;저장값[Tompony].실행틀.명령위치-=4;
+                사용자실수보관(저장값[Tompony].실수저장상태);커널돌아가기(파일항목,사용자중단됨);
+            }else 파일항목->저장기값[0]=(uint64_t)vokatra;
         }
     } else 커널돌아가기(파일항목, 예외분류 == 0x24 ? 사용자자료오류 : 예외분류 == 0x20 ? 사용자실행오류 : 사용자잘못된명령);
     return 1;
@@ -483,20 +483,20 @@ int 사용자예외(사용자실행틀 *파일항목, unsigned 가로채기) {
 typedef struct { const unsigned char *자료; size_t Habe; unsigned 전달값; } 실행항목;
 #include "programs.h"
 static void *상태갈무리(unsigned 자리){return (void *)(0x04000000ul+자리*(사용자끝-사용자바탕));}
-static int 프로그램마치기(int 결과){
-    사용자누적시각[소유자]+=(uint32_t)보드밀리초()-사용자실행시각[소유자];
+static int 프로그램마치기(int vokatra){
+    사용자누적시각[Tompony]+=(uint32_t)보드밀리초()-사용자실행시각[Tompony];
     시간제한멈춤();활성=0;
-    if(결과==사용자중단됨){
-        저장된작업 *문자열값=&저장값[소유자];문자열값->멈춤상태=1;문자열값->대화형=대화형;문자열값->리눅스규약=리눅스규약;문자열값->동적기억공간=동적기억끝;문자열값->인수개수=전달인수개수;
+    if(vokatra==사용자중단됨){
+        저장된작업 *문자열값=&저장값[Tompony];문자열값->멈춤상태=1;문자열값->대화형=대화형;문자열값->리눅스규약=리눅스규약;문자열값->동적기억공간=동적기억끝;문자열값->인수개수=전달인수개수;
         memcpy(문자열값->권한목록,권한목록,sizeof(권한목록));memcpy(문자열값->파일목록,파일목록,sizeof(파일목록));memcpy(문자열값->통신끝점들,통신끝점들,sizeof(통신끝점들));
         memcpy(문자열값->인수배열,전달인수,sizeof(전달인수));memcpy(문자열값->인수길이,전달인수길이,sizeof(전달인수길이));
-        for(unsigned 순번=0;순번<사용자쪽수;순번++)if(권한목록[순번])memcpy((unsigned char *)상태갈무리(소유자)+순번*쪽크기,(void *)(사용자바탕+순번*쪽크기),쪽크기);
+        for(unsigned 순번=0;순번<사용자쪽수;순번++)if(권한목록[순번])memcpy((unsigned char *)상태갈무리(Tompony)+순번*쪽크기,(void *)(사용자바탕+순번*쪽크기),쪽크기);
     }else{
-        저장값[소유자].멈춤상태=0;화면초기화(소유자);
+        저장값[Tompony].멈춤상태=0;화면초기화(Tompony);
         for(unsigned 순번=0;순번<16;순번++)if(파일목록[순번]>=0)pk_close(파일목록[순번]);
         for(unsigned 순번=0;순번<24;순번++)if(통신끝점들[순번])통신끝점닫기(순번+32);
     }
-    for(unsigned 순번=0;순번<사용자쪽수;순번++){쪽목록[순번]=0;권한목록[순번]=0;}변환표맞추기();return 결과;
+    for(unsigned 순번=0;순번<사용자쪽수;순번++){쪽목록[순번]=0;권한목록[순번]=0;}변환표맞추기();return vokatra;
 }
 uintptr_t 보드사용자제어(uintptr_t Asa){
     unsigned 자리=Asa&15;if(자리>=4||활성)return (uint32_t)-22;
@@ -504,7 +504,7 @@ uintptr_t 보드사용자제어(uintptr_t Asa){
     if(Asa>=32){if(문자열값->멈춤상태){for(unsigned 순번=0;순번<16;순번++)if(문자열값->파일목록[순번]>=0)pk_close(문자열값->파일목록[순번]);for(unsigned 순번=0;순번<24;순번++)if(문자열값->통신끝점들[순번])통신끝점닫기(순번+32);}문자열값->멈춤상태=0;화면초기화(자리);return 0;}
     if(Asa>=16)return 문자열값->멈춤상태;
     if(!문자열값->멈춤상태)return (uint32_t)-22;
-    소유자=자리;대화형=문자열값->대화형;리눅스규약=문자열값->리눅스규약;동적기억끝=문자열값->동적기억공간;전달인수개수=문자열값->인수개수;
+    Tompony=자리;대화형=문자열값->대화형;리눅스규약=문자열값->리눅스규약;동적기억끝=문자열값->동적기억공간;전달인수개수=문자열값->인수개수;
     memcpy(파일목록,문자열값->파일목록,sizeof(파일목록));memcpy(통신끝점들,문자열값->통신끝점들,sizeof(통신끝점들));memcpy(전달인수,문자열값->인수배열,sizeof(전달인수));memcpy(전달인수길이,문자열값->인수길이,sizeof(전달인수길이));
     for(unsigned 순번=0;순번<사용자쪽수;순번++)쪽목록[순번]=(사용자바탕+순번*쪽크기)|커널쪽;변환표맞추기();
     memset((void *)사용자바탕,0,사용자끝-사용자바탕);
@@ -512,23 +512,23 @@ uintptr_t 보드사용자제어(uintptr_t Asa){
     memcpy(권한목록,문자열값->권한목록,sizeof(권한목록));
     for(unsigned 순번=0;순번<사용자쪽수;순번++){unsigned 자료위치=권한목록[순번];쪽목록[순번]=자료위치?(사용자바탕+순번*쪽크기)|(자료위치==3?사용자읽고쓰기:자료위치==5?사용자읽고실행:사용자읽기전용):0;}
     변환표맞추기();__asm__ volatile("ic iallu; dsb sy; isb" ::: "memory");활성=1;문자열값->멈춤상태=0;시간제한시작();
-    사용자실행시각[소유자]=보드밀리초();
+    사용자실행시각[Tompony]=보드밀리초();
     return (uint32_t)프로그램마치기(사용자재개(&문자열값->실행틀,문자열값->실수저장상태));
 }
 static int 프로그램실행(const unsigned char *자료, size_t Habe, unsigned 전달값, int 리눅스방식, const char *Anarana) {
     if (활성) return -16;
-    소유자=보드터미널(11);if(소유자<0||소유자>3||저장값[소유자].멈춤상태)return -16;대화형=0;
+    Tompony=보드터미널(11);if(Tompony<0||Tompony>3||저장값[Tompony].멈춤상태)return -16;대화형=0;
     int 유효함 = 실행파일검사(자료, Habe, 리눅스방식); if (유효함) return 유효함;
     리눅스규약 = 리눅스방식;
     unsigned 이름자리=0;
-    while (*Anarana && 이름자리<31) 사용자명령이름[소유자][이름자리++]=(unsigned char)*Anarana++;
+    while (*Anarana && 이름자리<31) 사용자명령이름[Tompony][이름자리++]=(unsigned char)*Anarana++;
     if (전달인수개수 && 전달인수길이[0]) {
-        if (이름자리) 사용자명령이름[소유자][이름자리++]=' ';
-        for (unsigned 자리=0; 자리<전달인수길이[0]; 자리++) 사용자명령이름[소유자][이름자리++]=전달인수[0][자리];
+        if (이름자리) 사용자명령이름[Tompony][이름자리++]=' ';
+        for (unsigned 자리=0; 자리<전달인수길이[0]; 자리++) 사용자명령이름[Tompony][이름자리++]=전달인수[0][자리];
     }
-    사용자명령이름[소유자][이름자리]=0; 사용자번호[소유자]=다음사용자번호++;
+    사용자명령이름[Tompony][이름자리]=0; 사용자번호[Tompony]=다음사용자번호++;
     if (다음사용자번호>0x7fffffffu) 다음사용자번호=10;
-    사용자시작시각[소유자]=보드밀리초(); 사용자누적시각[소유자]=0;
+    사용자시작시각[Tompony]=보드밀리초(); 사용자누적시각[Tompony]=0;
     for (unsigned 순번 = 0; 순번 < 사용자쪽수; 순번++) 쪽목록[순번] = (사용자바탕 + 순번 * 쪽크기) | 커널쪽;
     변환표맞추기();
     memset((void *)사용자바탕, 0, 사용자끝 - 사용자바탕);
@@ -554,9 +554,9 @@ static int 프로그램실행(const unsigned char *자료, size_t Habe, unsigned
     memset(통신끝점들, 0, sizeof(통신끝점들));
     동적기억끝 = 사용자영상끝;
     활성 = 1; 시간제한시작();
-    사용자실행시각[소유자]=보드밀리초();
-    int 결과 = 사용자진입(실행머리.진입점, 초기쌓임공간, 전달값);
-    return 프로그램마치기(결과);
+    사용자실행시각[Tompony]=보드밀리초();
+    int vokatra = 사용자진입(실행머리.진입점, 초기쌓임공간, 전달값);
+    return 프로그램마치기(vokatra);
 }
 uintptr_t 보드사용자실행(uintptr_t 색인) {
     if (색인 >= sizeof(실행항목들) / sizeof(실행항목들[0])) return (uint32_t)-22;
@@ -581,3 +581,14 @@ uintptr_t 보드사용자검사(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].자료, 잘못된실행항목들[순번].Habe) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(보드사용자검사) board_user_validate __attribute__((alias("보드사용자검사")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드사용자실행) board_user_run __attribute__((alias("보드사용자실행")));
+extern __typeof__(보드사용자제어) board_user_control __attribute__((alias("보드사용자제어")));
+extern __typeof__(보드사용자파일) board_user_file __attribute__((alias("보드사용자파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자예외) user_exception __attribute__((alias("사용자예외")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

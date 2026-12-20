@@ -14,8 +14,8 @@ struct sockaddr_in {
 #define INADDR_ANY 0U
 #define INADDR_LOOPBACK 0x7f000001U
 #define IPPROTO_UDP 17
-uint16_t htons(uint16_t 값);
-uint16_t ntohs(uint16_t 값);
-uint32_t htonl(uint32_t 값);
-uint32_t ntohl(uint32_t 값);
+uint16_t htons(uint16_t Käänang_of_dateinööm);
+uint16_t ntohs(uint16_t Käänang_of_dateinööm);
+uint32_t htonl(uint32_t Käänang_of_dateinööm);
+uint32_t ntohl(uint32_t Käänang_of_dateinööm);
 #endif

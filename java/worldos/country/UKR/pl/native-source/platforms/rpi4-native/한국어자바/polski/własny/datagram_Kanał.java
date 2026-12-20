@@ -24,8 +24,8 @@ public final class datagram_Kanał {
         } catch (java.io.IOException błąd) { throw KONWERTUJ_wyjątek.We_Wy(błąd); }
         catch (RuntimeException błąd) { throw KONWERTUJ_wyjątek.Wykonaj_polecenie(błąd); }
     }
-    public void TIMEOUT(int 밀리초) throws We_Wy_wyjątek {
-        try { komunikacja.TIMEOUT(Standard_uczestnik, 밀리초);
+    public void TIMEOUT(int milisekunda) throws We_Wy_wyjątek {
+        try { komunikacja.TIMEOUT(Standard_uczestnik, milisekunda);
         } catch (java.io.IOException błąd) { throw KONWERTUJ_wyjątek.We_Wy(błąd); }
         catch (RuntimeException błąd) { throw KONWERTUJ_wyjątek.Wykonaj_polecenie(błąd); }
     }

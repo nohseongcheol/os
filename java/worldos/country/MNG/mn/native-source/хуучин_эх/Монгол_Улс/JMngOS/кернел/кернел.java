@@ -3,7 +3,7 @@ package Монгол_Улс.JMngOS.кернел;
 
 import Монгол_Улс.JMngOS.기억공간.санах_ой_менежер;
 import Монгол_Улс.JMngOS.기억공간.хуудас_менежер;
-import Монгол_Улс.JMngOS.입력.입력관리자;
+import Монгол_Улс.JMngOS.Оролт.입력관리자;
 import Монгол_Улс.JMngOS.작업.үйл_явц_утга;
 import Монгол_Улс.JMngOS.작업.배정기;
 import Монгол_Улс.JMngOS.체계호출.체계호출;

@@ -38,5 +38,462 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Impostatziones",
+      "오류": "Faddina",
+      "파일": "archìviu",
+      "도구": "Ainas",
+      "취소": "Burra",
+      "파일명": "Nùmene_file",
+      "값": "Valore",
+      "글쇠판": "tecladu",
+      "까닭": "càusa",
+      "덧셈": "additzione",
+      "둘": "duos",
+      "밀리초": "millisegundu",
+      "비트": "bit",
+      "사각형": "retàngulu",
+      "설명": "Descritzione",
+      "암호": "Password",
+      "언어": "Limba",
+      "첫째": "primmu",
+      "초": "segundu",
+      "판번호": "Versione",
+      "하나": "unu",
+      "화소": "pixel",
+      "거리": "distàntzia",
+      "결과": "efetu",
+      "나누기": "divisione",
+      "나라": "colònia",
+      "단어": "paràula",
+      "뜻": "significu",
+      "량": "mesura",
+      "빼기": "sutratzione",
+      "색": "cabori",
+      "셋째": "su_de_tres",
+      "수": "numeru",
+      "시간": "tempus",
+      "위치": "logu",
+      "점": "puntu",
+      "정보": "informatzione",
+      "폴더": "cartella_de_documentos",
+      "test_낱말": "test_paràula",
+      "test_언어": "test_Limba",
+      "계속": "Sighi",
+      "길이": "Longària",
+      "내려받기": "Iscàrriga",
+      "다음": "Imbeniente",
+      "닫기": "Serra",
+      "도움말": "Agiudu",
+      "뒤로": "Antepostu",
+      "성공": "successu",
+      "자바": "Java",
+      "저장": "Sarva",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Valore",
+      "mw/redirect-value"
+    ],
+    "거리": [
+      "distàntzia",
+      "plm/31724736/srd-000"
+    ],
+    "결과": [
+      "efetu",
+      "plm/31705364/srd-000"
+    ],
+    "계속": [
+      "Sighi",
+      "commonvoice/sc/pages/contribute/common.ftl#continue"
+    ],
+    "글쇠판": [
+      "tecladu",
+      "cldr/keyboard"
+    ],
+    "길이": [
+      "Longària",
+      "commonvoice/sc/pages/guidelines.ftl#adding-sentences-subheader-length"
+    ],
+    "까닭": [
+      "càusa",
+      "wikt/cause"
+    ],
+    "나누기": [
+      "divisione",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "colònia",
+      "plm/31737765/srd-000"
+    ],
+    "내려받기": [
+      "Iscàrriga",
+      "commonvoice/sc/pages/datasets.ftl#download"
+    ],
+    "다음": [
+      "Imbeniente",
+      "commonvoice/sc/pages/demo.ftl#card-button-next"
+    ],
+    "단어": [
+      "paràula",
+      "wikt-native/Sardinian",
+      {
+        "entry_language": "Sardinian",
+        "form": "-",
+        "language": "la-lat",
+        "relation": "inherited"
+      }
+    ],
+    "닫기": [
+      "Serra",
+      "commonvoice/sc/pages/profile/info.ftl#profile-close"
+    ],
+    "덧셈": [
+      "additzione",
+      "wikt/addition"
+    ],
+    "도구": [
+      "Ainas",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "Agiudu",
+      "commonvoice/sc/pages/common.ftl#help"
+    ],
+    "둘": [
+      "duos",
+      "wikt/two",
+      {
+        "entry_language": "Sardinian",
+        "form": "duōs",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "뒤로": [
+      "Antepostu",
+      "commonvoice/sc/pages/demo.ftl#card-button-back"
+    ],
+    "뜻": [
+      "significu",
+      "plm/31727688/srd-000"
+    ],
+    "량": [
+      "mesura",
+      "plm/31716964/srd-000"
+    ],
+    "밀리초": [
+      "millisegundu",
+      "cldr/duration-millisecond"
+    ],
+    "비트": [
+      "bit",
+      "cldr/digital-bit"
+    ],
+    "빼기": [
+      "sutratzione",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "retàngulu",
+      "wikt/rectangle"
+    ],
+    "색": [
+      "cabori",
+      "plm/27869143/srd-000"
+    ],
+    "설명": [
+      "Descritzione",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "successu",
+      "wikt-fr/39320838/0"
+    ],
+    "셋째": [
+      "su de tres",
+      "plm/28612062/srd-000"
+    ],
+    "수": [
+      "numeru",
+      "plm/37301377/srd-000"
+    ],
+    "시간": [
+      "tempus",
+      "plm/28534963/srd-000",
+      {
+        "entry_language_code": "sc",
+        "form": "tempus",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "암호": [
+      "Password",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Limba",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "sc",
+        "form": "lingua",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "위치": [
+      "logu",
+      "plm/28568461/srd-000",
+      {
+        "entry_language_code": "sc",
+        "form": "locus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Sarva",
+      "commonvoice/sc/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "점": [
+      "puntu",
+      "plm/28485656/srd-000"
+    ],
+    "정보": [
+      "informatzione",
+      "plm/31730394/srd-000"
+    ],
+    "첫째": [
+      "primmu",
+      "wikt/first"
+    ],
+    "초": [
+      "segundu",
+      "cldr/duration-second"
+    ],
+    "크기": [
+      "Mannària",
+      "commonvoice/sc/pages/datasets.ftl#size"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일": [
+      "archìviu",
+      "wikt/file"
+    ],
+    "판번호": [
+      "Versione",
+      "mw/version-software-version"
+    ],
+    "폴더": [
+      "cartella de documentos",
+      "cldr/annotation-📁"
+    ],
+    "하나": [
+      "unu",
+      "wikt/one",
+      {
+        "entry_language": "Sardinian",
+        "form": "ūnus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "화소": [
+      "pixel",
+      "cldr/graphics-pixel"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "commonvoice/sc/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sc/pages/contribute/common.ftl"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "commonvoice/sc/pages/guidelines.ftl#adding-sentences-subheader-length": {
+      "key": "adding-sentences-subheader-length",
+      "english": "Length",
+      "korean": "길이",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sc/pages/guidelines.ftl"
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "commonvoice/sc/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sc/pages/datasets.ftl"
+    },
+    "commonvoice/sc/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sc/pages/demo.ftl"
+    },
+    "wikt-native/Sardinian/paràula": {
+      "url": "https://en.wiktionary.org/wiki/par%C3%A0ula#Sardinian",
+      "language": "sc"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "commonvoice/sc/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sc/pages/profile/info.ftl"
+    },
+    "wikt/addition": {
+      "url": "https://en.wiktionary.org/wiki/addition#English"
+    },
+    "commonvoice/sc/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sc/pages/common.ftl"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "commonvoice/sc/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sc/pages/demo.ftl"
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wikt-fr/39320838/0": {
+      "entry": "succès",
+      "role": "성공",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39320838"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/sc/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sc/pages/profile/info.ftl"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "commonvoice/sc/pages/datasets.ftl#size": {
+      "key": "size",
+      "english": "Size",
+      "korean": "크기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sc/pages/datasets.ftl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/file": {
+      "url": "https://en.wiktionary.org/wiki/file#English"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_paràula",
+      "subject_role": "단어",
+      "attestation": [
+        "paràula",
+        "wikt-native/Sardinian",
+        {
+          "entry_language": "Sardinian",
+          "form": "-",
+          "language": "la-lat",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Sardinian/paràula": {
+          "url": "https://en.wiktionary.org/wiki/par%C3%A0ula#Sardinian",
+          "language": "sc"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Limba",
+      "subject_role": "언어",
+      "attestation": [
+        "Limba",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "sc",
+          "form": "lingua",
+          "language": "la",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

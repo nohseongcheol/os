@@ -25,9 +25,9 @@ def Suorita_2():
             Suorita_komento('korean-'+뒷부분,suoritettava_tiedosto,[],'posix-kor 호출')
         suoritettava_tiedosto=KR_data/'virta_ARVO.elf'
         subprocess.check_call(['python3',str(ohjelmankehityspaketti/'compile.py'),str(ohjelmankehityspaketti/'examples/virta_ARVO.c'),'-o',str(suoritettava_tiedosto)])
-        Suorita_komento('c-stream-queues',suoritettava_tiedosto,[],'C posix-kor 연결형 통신 PASS')
-        Suorita_komento('korean-python',aloite_juuri/'예제/한글코딩/인사.py',['--include',str(aloite_juuri/'예제/한글코딩/suomi.py')],'안녕하세요 누리')
-        Suorita_komento('guest-korean-javac',aloite_juuri/'예제/한글코딩/인사.java',[],'안녕하세요 · summa_ARVO=42')
+        Suorita_komento('c-stream-queues',suoritettava_tiedosto,[],'C posix-kor 연결형 kommunikaatio PASS')
+        Suorita_komento('korean-python',aloite_juuri/'esimerkki/한글코딩/인사.py',['--include',str(aloite_juuri/'esimerkki/한글코딩/suomi.py')],'안녕하세요 누리')
+        Suorita_komento('guest-korean-javac',aloite_juuri/'esimerkki/한글코딩/인사.java',[],'안녕하세요 · summa_ARVO=42')
         vahvistus_raportti['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(KR_data/'report.json').write_text(json.dumps(vahvistus_raportti,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':Suorita_2()

@@ -19,13 +19,13 @@ import time
 
 
 def ಚಲಾಯಿಸು_2():
-    ಪಾರ್ಸರ್_48ee4b1b=argparse.ArgumentParser();ಪಾರ್ಸರ್_48ee4b1b.add_argument('--edition',type=Path);ಪಾರ್ಸರ್_48ee4b1b.add_argument('--output',type=Path);ಪಾರ್ಸರ್_48ee4b1b.add_argument('--poweroff-only',action='store_true');인수=ಪಾರ್ಸರ್_48ee4b1b.parse_args()
+    ಪಾರ್ಸರ್_48ee4b1b=argparse.ArgumentParser();ಪಾರ್ಸರ್_48ee4b1b.add_argument('--edition',type=Path);ಪಾರ್ಸರ್_48ee4b1b.add_argument('--output',type=Path);ಪಾರ್ಸರ್_48ee4b1b.add_argument('--poweroff-only',action='store_true');ಆರ್ಗ್ಯುಮೆಂಟುಗಳು=ಪಾರ್ಸರ್_48ee4b1b.parse_args()
     ಬಿಂಬಿಸು_ಮೂಲ=Path(__file__).resolve().parents[1];ಸಿದ್ಧತೆಗಳು={};ಹೆಸರು_ಕೋಷ್ಟಕ={}
-    if 인수.edition:
-        나라=인수.edition.resolve();ಸಿದ್ಧತೆಗಳು=json.loads((나라/'native.json').read_text());ಹೆಸರು_ಕೋಷ್ಟಕ=ಸಿದ್ಧತೆಗಳು['identifiers'];ಬಿಂಬಿಸು_ಮೂಲ=나라/ಸಿದ್ಧತೆಗಳು['source']/ಸಿದ್ಧತೆಗಳು['native']
+    if ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.edition:
+        ದೇಶ=ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.edition.resolve();ಸಿದ್ಧತೆಗಳು=json.loads((ದೇಶ/'native.json').read_text());ಹೆಸರು_ಕೋಷ್ಟಕ=ಸಿದ್ಧತೆಗಳು['identifiers'];ಬಿಂಬಿಸು_ಮೂಲ=ದೇಶ/ಸಿದ್ಧತೆಗಳು['source']/ಸಿದ್ಧತೆಗಳು['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        ಹೋಸ್ಟ್=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(ದೇಶ/'native-edition.py'),'check'])
+        ಹೋಸ್ಟ್=ದೇಶ/'host/qemu'
         if ಹೋಸ್ಟ್.is_file():os.environ['QEMU_AARCH64']=str(ಹೋಸ್ಟ್)
     ಪರಿಕರಗಳು=ಬಿಂಬಿಸು_ಮೂಲ/Path(ಸಿದ್ಧತೆಗಳು.get('runner','ಪರಿಕರಗಳು/ಪೂರೈಸು_ಆದೇಶ.py')).parent
     sys.path.insert(0,str(ಪರಿಕರಗಳು))
@@ -43,7 +43,7 @@ def ಚಲಾಯಿಸು_2():
                '10.0.2.2':ipSettings['GATEWAY'],'255.255.255.0':ipSettings['NETMASK']}
     def ipTestText(text):
         return re.sub(r'10\.0\.2\.(?:254|15|20|21|0|2)(?![0-9])|255\.255\.255\.0',lambda match:ipTestMap[match.group()],text)
-    ಔಟ್_ಪುಟ್=인수.output or ಬಿಂಬಿಸು_ಮೂಲ/'build/verification/system-tools';ಔಟ್_ಪುಟ್.mkdir(parents=True,exist_ok=True)
+    ಔಟ್_ಪುಟ್=ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.output or ಬಿಂಬಿಸು_ಮೂಲ/'build/verification/system-tools';ಔಟ್_ಪುಟ್.mkdir(parents=True,exist_ok=True)
     ವರದಿ_ಮೌಲ್ಯ={'passed':False,'country':ಸಿದ್ಧತೆಗಳು.get('country','jkoros'),'linux_loaded':False,'kernel_sha256':hashlib.sha256((ಬಿಂಬಿಸು_ಮೂಲ/'build/kernel8.img').read_bytes()).hexdigest(),'checks':[]}
     ಲಾಗ್_ದಾಖಲೆ=bytearray();차례=[0]
     with tempfile.TemporaryDirectory(prefix='native-system-') as 임시:
@@ -77,7 +77,7 @@ def ಚಲಾಯಿಸು_2():
                 return ಪ್ರತ್ಯುತ್ತರ
             try:
                 받기(b'jkoros-native> ')
-                if not 인수.poweroff_only:
+                if not ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.poweroff_only:
                     ಸಹಾಯ_ಮೌಲ್ಯ=ಖಚಿತಪಡಿಸಿಕೊಳ್ಳು('help system','ipconfig','ping','ps','top','df','poweroff')
                     for 별칭 in ಆಲಿಯಾಸ್_ಮೌಲ್ಯ.values():assert 별칭 in ಸಹಾಯ_ಮೌಲ್ಯ,(별칭,ಸಹಾಯ_ಮೌಲ್ಯ)
                     ಖಚಿತಪಡಿಸಿಕೊಳ್ಳು(ಆಲಿಯಾಸ್_ಮೌಲ್ಯ['help']+' system','Network / system')
@@ -123,7 +123,7 @@ def ಚಲಾಯಿಸು_2():
                 with socket.socket(socket.AF_UNIX) as ನಿಯಂತ್ರಣ_ಮೌಲ್ಯ:
                     ನಿಯಂತ್ರಣ_ಮೌಲ್ಯ.settimeout(15);ನಿಯಂತ್ರಣ_ಮೌಲ್ಯ.connect(str(ನಿಯಂತ್ರಣ_ಹಾದಿ));ಸ್ಟ್ರೀಮ್_ಮೌಲ್ಯ=ನಿಯಂತ್ರಣ_ಮೌಲ್ಯ.makefile('rwb');json.loads(ಸ್ಟ್ರೀಮ್_ಮೌಲ್ಯ.readline());ಸ್ಟ್ರೀಮ್_ಮೌಲ್ಯ.write(b'{"execute":"qmp_capabilities"}\n');ಸ್ಟ್ರೀಮ್_ಮೌಲ್ಯ.flush()
                     while 'return' not in json.loads(ಸ್ಟ್ರೀಮ್_ಮೌಲ್ಯ.readline()):pass
-                    ಕಳುಹಿಸಿ((('poweroff' if 인수.poweroff_only else ಆಲಿಯಾಸ್_ಮೌಲ್ಯ['poweroff'])+'\n').encode())
+                    ಕಳುಹಿಸಿ((('poweroff' if ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.poweroff_only else ಆಲಿಯಾಸ್_ಮೌಲ್ಯ['poweroff'])+'\n').encode())
                     while True:
                         ಸಂಗತಿ=json.loads(ಸ್ಟ್ರೀಮ್_ಮೌಲ್ಯ.readline())
                         if ಸಂಗತಿ.get('event')=='SHUTDOWN':break
@@ -131,7 +131,7 @@ def ಚಲಾಯಿಸು_2():
                     assert ಪ್ರಕ್ರಿಯೆ_ಮೌಲ್ಯ.wait(timeout=15)==0
                     ವರದಿ_ಮೌಲ್ಯ['shutdown']=ಸಂಗತಿ;ವರದಿ_ಮೌಲ್ಯ['checks'].append('guest poweroff causes QEMU SHUTDOWN and clean process exit')
                 ವರದಿ_ಮೌಲ್ಯ['network_trace']=ಸೇತುವೆ_ಮೌಲ್ಯ.ಟ್ರೇಸ್_ಲಾಗ್
-                assert 인수.poweroff_only or any(ನಮೂದು_ಮೌಲ್ಯ['protocol']==1 and ನಮೂದು_ಮೌಲ್ಯ['direction']=='from_guest' for ನಮೂದು_ಮೌಲ್ಯ in ಸೇತುವೆ_ಮೌಲ್ಯ.ಟ್ರೇಸ್_ಲಾಗ್)
+                assert ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.poweroff_only or any(ನಮೂದು_ಮೌಲ್ಯ['protocol']==1 and ನಮೂದು_ಮೌಲ್ಯ['direction']=='from_guest' for ನಮೂದು_ಮೌಲ್ಯ in ಸೇತುವೆ_ಮೌಲ್ಯ.ಟ್ರೇಸ್_ಲಾಗ್)
                 ವರದಿ_ಮೌಲ್ಯ['passed']=True
             finally:
                 if ಪ್ರಕ್ರಿಯೆ_ಮೌಲ್ಯ.poll() is None:os.killpg(ಪ್ರಕ್ರಿಯೆ_ಮೌಲ್ಯ.pid,signal.SIGTERM)

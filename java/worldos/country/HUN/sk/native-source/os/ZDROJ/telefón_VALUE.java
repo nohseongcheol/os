@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** x86 명령과 물리 adresa 접근만 담당하는 컴파일러의 제한된 native 경계. */
+/** x86 명령과 물리 adresa 접근만 담당하는 컴파일러의 제한된 native hranica. */
 public final class telefón_VALUE {
     public static native int Súbor_Pamäť();
     public static native int 자바파일묶음();
@@ -21,7 +21,7 @@ public final class telefón_VALUE {
     public static native void Pripraviť_používateľ_program();
     public static native void používateľ_vymazať_Obsah();
     public static native int spustiť_používateľ_program(int položka_adresa, int operand_Vrstvy_adresa);
-    public static native int 밀리초();
+    public static native int milisekunda();
     public static native int 사용자남은밀리초();
     public static native int spustiteľný_súbor_zväzok();
     public static native int spustiteľný_súbor_zväzok_zmeniť_veľkosť();

@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[고리개수][isigcini_lwazi_sethutyana_isayizi];
     unsigned char thumela[고리개수][isigcini_lwazi_sethutyana_isayizi];
     uint16_t 소비, 생산;
-    int 물리주소, lungisa, 속도;
+    int 물리주소, lungisa, amendu;
     uint32_t 집계[5];
     uintptr_t 다음확인;
 } eqhagamshelweyo_ixabiso __attribute__((aligned(64)));
@@ -148,7 +148,7 @@ static int 물리준비(void) {
 static void lungisa_iluphu(unsigned Ngasemva_ixabiso) {
     /* Default queue layout from FreeBSD gen_init_{rx,tx}ring. */
     unsigned iluphu_ixabiso = Ngasemva_ixabiso + 0xc00 + GENET_DMA_RING_SIZE * 고리번호;
-    for (unsigned 위치 = 0; 위치 <= 0x30; 위치 += 4) 유선저장기(iluphu_ixabiso + 위치) = 0;
+    for (unsigned Indawo = 0; Indawo <= 0x30; Indawo += 4) 유선저장기(iluphu_ixabiso + Indawo) = 0;
     유선저장기(iluphu_ixabiso + 0x10) = (고리개수 << 16) | isigcini_lwazi_sethutyana_isayizi;
     유선저장기(iluphu_ixabiso + 0x1c) = 고리개수 * GENET_DMA_DESC_SIZE / 4 - 1;
     if (Ngasemva_ixabiso == GENET_RX_BASE) 유선저장기(iluphu_ixabiso + 0x28) = (5 << 16) | (고리개수 >> 4);
@@ -191,8 +191,8 @@ int 유선장치있음(void) {
 err_t lungisa_eqhagamshelweyo_Inethiwekhi(struct netif *isixhobo_ixabiso) {
     unsigned char idilesi[6];
     if (!유선장치있음() || !보드기계주소(idilesi) || (idilesi[0] & 1)) return ERR_IF;
-    unsigned 합 = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) 합 |= idilesi[순번];
-    if (!합) return ERR_IF;
+    unsigned Isixa_esipheleleyo = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) Isixa_esipheleleyo |= idilesi[순번];
+    if (!Isixa_esipheleleyo) return ERR_IF;
     memset(&eqhagamshelweyo_ixabiso, 0, sizeof(eqhagamshelweyo_ixabiso));
     유선저장기(GENET_INTRL2_CPU_SET_MASK) = UINT32_MAX;
     유선저장기(GENET_RX_DMA_CTRL) = 유선저장기(GENET_TX_DMA_CTRL) = 0;
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *isixhobo_ixabiso) {
         물리읽기(BRGPHY_MII_BMSR);
         int imo_ixabiso = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned imethodi_imo = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = imethodi_imo == 7 ? 1000 : imethodi_imo == 5 ? 100 : imethodi_imo == 2 ? 10 : 0;
-        eqhagamshelweyo_ixabiso.속도 = imo_ixabiso >= 0 && (imo_ixabiso & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (eqhagamshelweyo_ixabiso.속도) {
+        int amendu = imethodi_imo == 7 ? 1000 : imethodi_imo == 5 ? 100 : imethodi_imo == 2 ? 10 : 0;
+        eqhagamshelweyo_ixabiso.amendu = imo_ixabiso >= 0 && (imo_ixabiso & BRGPHY_BMSR_LINK) ? amendu : 0;
+        if (eqhagamshelweyo_ixabiso.amendu) {
             uint32_t Imimiselo = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Imimiselo &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Imimiselo | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Imimiselo = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Imimiselo | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Imimiselo | (amendu == 1000 ? GENET_UMAC_CMD_SPEED_1000 : amendu == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(isixhobo_ixabiso)) netif_set_link_up(isixhobo_ixabiso);
         } else if (netif_is_link_up(isixhobo_ixabiso)) netif_set_link_down(isixhobo_ixabiso);
     }
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *isixhobo_ixabiso) {
     }
 }
 uint32_t 유선망집계(unsigned ufako_nkcukacha_ixabiso) {
-    return ufako_nkcukacha_ixabiso < 5 ? eqhagamshelweyo_ixabiso.집계[ufako_nkcukacha_ixabiso] : ufako_nkcukacha_ixabiso == 5 ? eqhagamshelweyo_ixabiso.속도 : ufako_nkcukacha_ixabiso == 6 ? eqhagamshelweyo_ixabiso.lungisa : 0;
+    return ufako_nkcukacha_ixabiso < 5 ? eqhagamshelweyo_ixabiso.집계[ufako_nkcukacha_ixabiso] : ufako_nkcukacha_ixabiso == 5 ? eqhagamshelweyo_ixabiso.amendu : ufako_nkcukacha_ixabiso == 6 ? eqhagamshelweyo_ixabiso.lungisa : 0;
 }

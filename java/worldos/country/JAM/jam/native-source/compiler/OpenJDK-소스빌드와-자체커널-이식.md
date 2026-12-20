@@ -141,8 +141,8 @@ ELF 호환성 검사는 실제 커널 로더의 모든 검증을 대체하지 �
 
 실제 ARM64 이미지의 `libjvm.so`는 19,708,720바이트, `lib/modules`는
 146,199,951바이트다. 커널의 현재 제한은
-[ELF 로더](../platforms/rpi4-native/기계/사용자.c),
-[주소 공간 정의](../platforms/rpi4-native/기계/사용자.h),
+[ELF 로더](../platforms/rpi4-native/mashiin/사용자.c),
+[주소 공간 definishan](../platforms/rpi4-native/mashiin/사용자.h),
 [RAM 파일 구현](../platforms/rpi4-native/원문/기억파일.java),
 [사용자 ABI](../platforms/rpi4-native/USER-ABI.md)에서 확인할 수 있다.
 큰 내장 프로그램을 커널에 묶는 기존 경로는 RAM 파일 업로드 제한을 피하지만,
@@ -161,7 +161,7 @@ OpenJDK의 네이티브 VM도 운영체제 ABI를 갖춘 사용자 프로그램�
 이미 구현되었다는 목록은 아니다.
 
 1. **운영체제 ABI와 libc 기반**: 큰 파일·주소 공간, 페이지 예약/확정/해제와 보호 변경,
-   표준 파일/시계 인터페이스, 오류 번호·C 런타임·대상 sysroot를 구현한다.
+   표준 파일/시계 인터페이스, Era 번호·C 런타임·대상 sysroot를 구현한다.
 2. **실제 네이티브 스레드와 동기화**: pthread에 대응하는 스케줄링·TLS·뮤텍스·조건 변수,
    원자 연산·메모리 순서·중단/깨우기, 신호/예외 문맥과 가드 페이지를 제공한다.
    현재 vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.

@@ -6,12 +6,12 @@ import json
 from pathlib import Path
 
 teendő_gyök = Path(__file__).resolve().parents[1]
-구현 = C_forrás.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
+végrehajtás = C_forrás.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
 class sztring_ÉRTÉK(C_forrás.Structure): _fields_ = [('adat',C_forrás.c_void_p),('bemutató_ÉRTÉK',C_forrás.c_uint)]
 class kurzor_ÉRTÉK(C_forrás.Structure): _fields_ = [('Altípus_ÉRTÉK',C_forrás.c_uint),('보조',C_forrás.c_int),('adat',C_forrás.c_void_p*3)]
 class Pozíció(C_forrás.Structure): _fields_ = [('adat',C_forrás.c_void_p*2),('Ofszet_ÉRTÉK',C_forrás.c_uint)]
 def FÜGGVÉNY_ÉRTÉK(Név, visszaküld_KR, *Argumentumok):
-    bejegyzés_ÉRTÉK = getattr(구현, Név); bejegyzés_ÉRTÉK.restype = visszaküld_KR; bejegyzés_ÉRTÉK.argtypes = list(Argumentumok); return bejegyzés_ÉRTÉK
+    bejegyzés_ÉRTÉK = getattr(végrehajtás, Név); bejegyzés_ÉRTÉK.restype = visszaküld_KR; bejegyzés_ÉRTÉK.argtypes = list(Argumentumok); return bejegyzés_ÉRTÉK
 áthúz_SMS = FÜGGVÉNY_ÉRTÉK('clang_getCString',C_forrás.c_char_p,sztring_ÉRTÉK)
 kiad_SMS = FÜGGVÉNY_ÉRTÉK('clang_disposeString',None,sztring_ÉRTÉK)
 def Szöveg(ÉRTÉK):
@@ -43,7 +43,7 @@ def helyzetindex(bejegyzés_ÉRTÉK):
 def végrehajt_parancs():
     KERES_INDEX = generálás(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # fordítóprogram_eszköz.c는 saját bevallás 없이 TinyCC külső_ÉRTÉK 단일 FORDÍTÁS_forrás 단위만 포함한다.
-    # külső_ÉRTÉK 선언을 saját 이름으로 세지 않으며, tényleges_adat 빌드에서는 계속 컴파일한다.
+    # külső_ÉRTÉK 선언을 saját 이름으로 세지 않으며, tényleges_adat 빌드에서는 Folytatás 컴파일한다.
     소유파일 = {str(ÚTVONAL.resolve()) for ÚTVONAL in teendő_gyök.rglob('*') if ÚTVONAL.suffix in ('.c','.h','.cpp','.inc')
               and not set(ÚTVONAL.relative_to(teendő_gyök).parts)&{'build','dist','vendor','__pycache__'}
               and ÚTVONAL.relative_to(teendő_gyök).as_posix() != 'C_fordítóprogram/fordítóprogram_eszköz.c'}

@@ -29,21 +29,21 @@ def koristiti():
             else:
                 뿌리파일계층=radnja_koren.parent/'rpi4/build/rootfs'
                 server_VALUE=['qemu-aarch64','-L',str(뿌리파일계층),str(뿌리파일계층/'usr/bin/Xvfb')]
-            def koristiti(argument_niz,환경=None,**imenovani_argument):
+            def koristiti(argument_niz,Okruženje=None,**imenovani_argument):
                 LOG_snimi=(KR_podaci/('process-%d.log'%len(기록들))).open('wb');기록들.append(LOG_snimi)
-                podaci_pozicija=subprocess.Popen(argument_niz,env=환경,stdout=LOG_snimi,stderr=subprocess.STDOUT,**imenovani_argument)
+                podaci_pozicija=subprocess.Popen(argument_niz,env=Okruženje,stdout=LOG_snimi,stderr=subprocess.STDOUT,**imenovani_argument)
                 실행과정들.append(podaci_pozicija);return podaci_pozicija
-            환경=dict(os.environ)
-            for ime in ('DISPLAY','WAYLAND_DISPLAY','DBUS_SESSION_BUS_ADDRESS','XAUTHORITY'):환경.pop(ime,None)
-            환경.update(GTK_IM_MODULE='gtk-im-context-simple',NO_AT_BRIDGE='1',
+            Okruženje=dict(os.environ)
+            for ime in ('DISPLAY','WAYLAND_DISPLAY','DBUS_SESSION_BUS_ADDRESS','XAUTHORITY'):Okruženje.pop(ime,None)
+            Okruženje.update(GTK_IM_MODULE='gtk-im-context-simple',NO_AT_BRIDGE='1',
                 XDG_CONFIG_HOME=str(작업경로/'config'),XDG_DATA_HOME=str(작업경로/'data'),XDG_CACHE_HOME=str(작업경로/'cache'))
             수치=next(stavka_COUNT for stavka_COUNT in range(80,200) if not Path('/tmp/.X11-unix/X'+str(stavka_COUNT)).exists() and not Path('/tmp/.X%d-lock'%stavka_COUNT).exists())
-            환경['DISPLAY']=':'+str(수치)
-            ekran=koristiti(server_VALUE+[환경['DISPLAY'],'-screen','0','1024x768x24','-nolisten','tcp','-ac','-noreset','-extension','GLX'],환경=환경)
+            Okruženje['DISPLAY']=':'+str(수치)
+            ekran=koristiti(server_VALUE+[Okruženje['DISPLAY'],'-screen','0','1024x768x24','-nolisten','tcp','-ac','-noreset','-extension','GLX'],Okruženje=Okruženje)
             krajnji_rok_TIME=time.monotonic()+30
             while True:
                 assert ekran.poll() is None and time.monotonic()<krajnji_rok_TIME,'Xvfb failed; see process-0.log'
-                준비완료=subprocess.run(['xdotool','getdisplaygeometry'],env=환경,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                준비완료=subprocess.run(['xdotool','getdisplaygeometry'],env=Okruženje,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
                 if 준비완료.returncode==0:break
                 time.sleep(.1)
             gost=subprocess.Popen(['python3',str(radnja_koren/'Alatke/Izvrši_komanda.py'),'--desktop','--port','0'],
@@ -60,15 +60,15 @@ def koristiti():
             broj_porta=int(re.search(rb'DESKTOP VNC 127.0.0.1:(\d+)',직렬입출력).group(1))
             Profil=작업경로/'test.remmina'
             Profil.write_text('[remmina]\nname=JKOROS_KOREAN_TEST\nprotocol=VNC\nserver=127.0.0.1:%d\nviewmode=1\nquality=9\ncolordepth=32\nscale=0\nviewonly=0\n'%broj_porta)
-            koristiti(['dbus-run-session','--','remmina','-c',str(Profil)],환경=환경,start_new_session=True)
-            def 가상입력도구(*argument_niz):return subprocess.check_output(['xdotool']+list(argument_niz),env=환경,stderr=subprocess.STDOUT)
+            koristiti(['dbus-run-session','--','remmina','-c',str(Profil)],Okruženje=Okruženje,start_new_session=True)
+            def 가상입력도구(*argument_niz):return subprocess.check_output(['xdotool']+list(argument_niz),env=Okruženje,stderr=subprocess.STDOUT)
             krajnji_rok_TIME=time.monotonic()+60;prozor=None
             while time.monotonic()<krajnji_rok_TIME:
-                SEARCH_KR=subprocess.run(['xdotool','search','--onlyvisible','--name','JKOROS_KOREAN_TEST'],env=환경,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
+                SEARCH_KR=subprocess.run(['xdotool','search','--onlyvisible','--name','JKOROS_KOREAN_TEST'],env=Okruženje,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
                 if SEARCH_KR.returncode==0:
                     후보=SEARCH_KR.stdout.splitlines()[-1].decode()
                     time.sleep(.5)
-                    U_fokusu=subprocess.run(['xdotool','windowfocus','--sync',후보],env=환경,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+                    U_fokusu=subprocess.run(['xdotool','windowfocus','--sync',후보],env=Okruženje,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
                     if U_fokusu.returncode==0:prozor=후보;break
                 time.sleep(.1)
             assert prozor,'Remmina window not found'
@@ -85,10 +85,10 @@ def koristiti():
             기다리기('한/nula_operand Ključ_VALUE, Shift+Space 또는 F9'.encode(),Pomak_VALUE);기다리기(b'jkoros-native> ',Pomak_VALUE)
             Pomak_VALUE=len(직렬입출력);글자입력('echo ');누름값('F9');글자입력('gksrmf dlfr')
             기다리기('읽'.encode(),Pomak_VALUE)
-            subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',prozor,str(KR_podaci/'remmina-korean.png')])
+            subprocess.check_call(['import','-display',Okruženje['DISPLAY'],'-window',prozor,str(KR_podaci/'remmina-korean.png')])
             누름값('F9','Return')
             기다리기(b'jkoros-native> ',Pomak_VALUE)
-            # stvarni_podaci Remmina의 화면 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
+            # stvarni_podaci Remmina의 Ekran 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
             from PIL import Image
             crtež_VALUE=Image.open(str(KR_podaci/'remmina-korean.png')).convert('RGB')
             naslovna_traka=None
@@ -101,7 +101,7 @@ def koristiti():
             def 화상기다리기(ime,점들):
                 krajnji_rok_VALUE=time.monotonic()+15
                 while True:
-                    subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',prozor,str(KR_podaci/ime)])
+                    subprocess.check_call(['import','-display',Okruženje['DISPLAY'],'-window',prozor,str(KR_podaci/ime)])
                     raster_IMAGE=Image.open(str(KR_podaci/ime)).convert('RGB')
                     if all(raster_IMAGE.getpixel(pozicija)==빛 for pozicija,빛 in 점들):return
                     assert time.monotonic()<krajnji_rok_VALUE,'Remmina framebuffer did not settle: '+ime
@@ -118,8 +118,8 @@ def koristiti():
             if shutil.which('dpkg-query'):
                 broj_verzije=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
             else:
-                broj_verzije=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
-            provera_valjanosti_izveštaj.update(passed=True,display=환경['DISPLAY'],remmina_version=broj_verzije,
+                broj_verzije=subprocess.check_output(['remmina','--version'],env=Okruženje,stderr=subprocess.STDOUT).decode('utf-8','replace')
+            provera_valjanosti_izveštaj.update(passed=True,display=Okruženje['DISPLAY'],remmina_version=broj_verzije,
                 checks=['actual Remmina VNC client, isolated X display and D-Bus',
                         'English ASCII keys -> F9 -> Korean composition -> English',
                         'Shift+Space toggles with compound vowels/final splitting',
@@ -127,9 +127,9 @@ def koristiti():
                         'actual Remmina left-button corner resize changes grid to 53x14'])
             print('PASS: actual Remmina F9/Shift+Space Korean input and help',flush=True)
         finally:
-            if not provera_valjanosti_izveštaj['passed'] and '환경' in locals() and 환경.get('DISPLAY','').startswith(':'):
+            if not provera_valjanosti_izveštaj['passed'] and 'Okruženje' in locals() and Okruženje.get('DISPLAY','').startswith(':'):
                 try:
-                    subprocess.run(['import','-display',환경['DISPLAY'],'-window','root',str(KR_podaci/'failure.png')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10)
+                    subprocess.run(['import','-display',Okruženje['DISPLAY'],'-window','root',str(KR_podaci/'failure.png')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10)
                 except (OSError,subprocess.TimeoutExpired):pass
             for podaci_pozicija in reversed(실행과정들):
                 if podaci_pozicija.poll() is None:

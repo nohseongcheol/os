@@ -24,8 +24,8 @@ public final class 전문통로 {
         } catch (java.io.IOException ᎦᎵᏓᏍᏔᏅ) { throw 예외변환.I_O(ᎦᎵᏓᏍᏔᏅ); }
         catch (RuntimeException ᎦᎵᏓᏍᏔᏅ) { throw 예외변환.ᎠᎴᏅᏗᏱ_ᎤᏁᏤᎸᎩ(ᎦᎵᏓᏍᏔᏅ); }
     }
-    public void 대기시간(int 밀리초) throws 입출력예외 {
-        try { 통신.대기시간(표준종단, 밀리초);
+    public void 대기시간(int ᏌᏉ_ᎢᏯᎦᎨᎵᏁᎢ_ᎠᏎᏢ) throws 입출력예외 {
+        try { 통신.대기시간(표준종단, ᏌᏉ_ᎢᏯᎦᎨᎵᏁᎢ_ᎠᏎᏢ);
         } catch (java.io.IOException ᎦᎵᏓᏍᏔᏅ) { throw 예외변환.I_O(ᎦᎵᏓᏍᏔᏅ); }
         catch (RuntimeException ᎦᎵᏓᏍᏔᏅ) { throw 예외변환.ᎠᎴᏅᏗᏱ_ᎤᏁᏤᎸᎩ(ᎦᎵᏓᏍᏔᏅ); }
     }

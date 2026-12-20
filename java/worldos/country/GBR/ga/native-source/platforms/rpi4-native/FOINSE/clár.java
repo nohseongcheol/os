@@ -1,8 +1,8 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** ARM64 meaisín 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
+/** ARM64 meaisín teorainn. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class clár {
     public static native int 표시화소읽기(int 가로, int Ingearach_suíomh);
-    public static native void scríobh_taispeáin_picteilín(int 가로, int Ingearach_suíomh, int 색);
+    public static native void scríobh_taispeáin_picteilín(int 가로, int Ingearach_suíomh, int dath);
     public static native int scáthú(int 종류, int Gníomh);
     public static native void cuir_deireadh_le_cianda_ordú(int staid_VALUE);
     public static native void 원격대기(int staid_VALUE);
@@ -13,7 +13,7 @@ public final class clár {
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int Ingearach_suíomh, int 색);
+    public static native void 화면점(int 가로, int Ingearach_suíomh, int dath);
     public static native void YIELD_CPU();
     public static native int Create_tasc(int INDEX);
     public static native int tasc_staid(int INDEX);

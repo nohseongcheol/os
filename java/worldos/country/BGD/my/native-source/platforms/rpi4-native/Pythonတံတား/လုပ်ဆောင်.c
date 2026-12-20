@@ -1,4 +1,4 @@
-#include "../명명/စက်ချိတ်အမည်များ.h"
+#include "../အမည်ပေးခြင်း/စက်ချိတ်အမည်များ.h"
 #include <string.h>
 #include "py/builtin.h"
 #include "py/compile.h"
@@ -92,3 +92,5 @@ int သုံးစွဲသူစတင်(int 미사용값) {
     }
     mp_deinit(); return အခြေအနေတန်ဖိုး;
 }
+
+extern __typeof__(သုံးစွဲသူစတင်) user_start __attribute__((alias("သုံးစွဲသူစတင်")));

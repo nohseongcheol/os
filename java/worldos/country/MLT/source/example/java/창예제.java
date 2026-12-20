@@ -26,7 +26,7 @@ public class 창예제 implements 실행할일, 동작받이 {
         인사창.żied_element(인사말);
         인사창.żied_element(new tikketta("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.wera_tieqa();
-        출력.kiteb_linja("GUI 예제 Ħejji: 창예제");
+        출력.kiteb_linja("GUI eżempju Ħejji: 창예제");
     }
 
     public void 인사하기() {

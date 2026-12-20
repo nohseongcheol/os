@@ -4,6 +4,6 @@ package اردو.اپنا;
 /** 한국어로 선언·던지기·잡기를 할 수 있는 문자열범위예외. */
 public class 문자열범위예외 extends 범위예외 {
     public 문자열범위예외() { super(); }
-    public 문자열범위예외(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public 문자열범위예외(String وضاحت) { super(وضاحت); }
+    public String وضاحت() { return getMessage(); }
 }

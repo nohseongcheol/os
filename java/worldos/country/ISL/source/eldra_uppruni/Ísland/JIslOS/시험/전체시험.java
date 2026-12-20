@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import Ísland.JIslOS.기억공간.Minni_stjórnandi;
 import Ísland.JIslOS.기억공간.síða_stjórnandi;
-import Ísland.JIslOS.입력.입력사건;
+import Ísland.JIslOS.Inntak.입력사건;
 import Ísland.JIslOS.작업.Ferli_VALUE;
 import Ísland.JIslOS.체계호출.체계호출;
 import Ísland.JIslOS.skrárkerfi.실행파일적재기;
@@ -121,12 +121,12 @@ public final class 전체시험 {
 
         실행파일적재기.mynd mynd_VALUE = new 실행파일적재기().검사(gögn);
         sannprófa(mynd_VALUE.Opna_slóð() == 0x04001000, "ELF Keyra_2 slóð");
-        sannprófa(mynd_VALUE.구역들().size() == 1 && mynd_VALUE.구역들().get(0).종류() == 8, "ELF 빈 gögn hluti_VALUE");
+        sannprófa(mynd_VALUE.구역들().size() == 1 && mynd_VALUE.구역들().get(0).stíll() == 8, "ELF 빈 gögn hluti_VALUE");
         int 서술자 = kjarni_VALUE.체계호출().Opna(kjarni_VALUE.첫과정(), "시험", 체계호출.skrifvarið_flagg);
         sannprófa(kjarni_VALUE.체계호출().skrá_stýring(kjarni_VALUE.첫과정(), 서술자, 2, 1) == 0, "keyra_skipun 시 Loka Stillingar");
         sannprófa(kjarni_VALUE.체계호출().keyra_skipun(kjarni_VALUE.첫과정(), gögn, new String[] {"시험", "값"}, new String[] {"Tungumál=Íslenska"}) == 0, "ELF keyra_skipun mynd_VALUE 적재");
         sannprófa(kjarni_VALUE.첫과정().실행시작주소() == 0x04001000, "keyra_skipun Keyra_2 slóð 반영");
-        sannprófa(kjarni_VALUE.첫과정().실행인자().length == 2 && kjarni_VALUE.첫과정().환경값().length == 1, "keyra_skipun 인자와 환경");
+        sannprófa(kjarni_VALUE.첫과정().실행인자().length == 2 && kjarni_VALUE.첫과정().환경값().length == 1, "keyra_skipun 인자와 Umhverfi");
         sannprófa(!kjarni_VALUE.첫과정().파일서술자().upplýsingatækni_opið(서술자), "keyra_skipun 시 서술자 Loka");
         sannprófa(kjarni_VALUE.쪽관리().바이트읽기(kjarni_VALUE.첫과정().slóð_svæði(), 0x04002000) == 0, "빈 gögn hluti_VALUE 영 frumstilla");
     }
@@ -136,13 +136,13 @@ public final class 전체시험 {
         kjarni_VALUE.입력관리().쥐이동(3, -2);
         입력사건 첫사건 = kjarni_VALUE.입력관리().Áfram_atvik();
         입력사건 SECOND_atvik = kjarni_VALUE.입력관리().Áfram_atvik();
-        sannprófa(첫사건.사건종류() == 입력사건.종류.키누름, "자판 atvik");
+        sannprófa(첫사건.사건종류() == 입력사건.stíll.키누름, "자판 atvik");
         sannprófa(SECOND_atvik.첫째값() == 3 && SECOND_atvik.SECOND_VALUE() == -2, "쥐 færa_VALUE atvik");
     }
 
     private static void 하드웨어시험(호스트하드웨어 tæki_VALUE) {
         tæki_VALUE.skrifa_gátt_bæti(0x3f8, 0xab);
-        sannprófa(tæki_VALUE.포트바이트읽기(0x3f8) == 0xab, "포트 I_Ú 경계");
+        sannprófa(tæki_VALUE.포트바이트읽기(0x3f8) == 0xab, "포트 I_Ú jaðar");
         sannprófa(tæki_VALUE.직렬기록().contains("JIslOS"), "직렬 LOG_lína");
     }
 

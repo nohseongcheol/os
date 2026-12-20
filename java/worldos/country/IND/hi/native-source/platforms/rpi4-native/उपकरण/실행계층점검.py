@@ -27,7 +27,7 @@ def चलाएँ():
         'अनुमति_जाँचें': '''public class अनुमति_जाँचें {
  public static void main(String[] तर्क) {
   System.out.println("EL0_PROBE_READY");
-  int 수 = 0; while (true) { 수++; }
+  int संख्या = 0; while (true) { संख्या++; }
  }
 }''',
         'नेटवर्क_जाँचें': '''import java.net.*;
@@ -93,9 +93,9 @@ public class 수신점검 {
                     if time.monotonic() > 끝 or प्रक्रिया_मान.poll() is not None:
                         raise AssertionError('Missing ' + repr(शो_मान) + '\n' + लॉग_रिकॉर्ड[처음:].decode('utf-8', 'replace'))
                     for कुंजी_मान, _ in चुनें_आइटम.select(.05):
-                        조각 = कुंजी_मान.fileobj.read(65536)
-                        if 조각:
-                            लॉग_रिकॉर्ड.extend(조각)
+                        खंडा = कुंजी_मान.fileobj.read(65536)
+                        if खंडा:
+                            लॉग_रिकॉर्ड.extend(खंडा)
                 return लॉग_रिकॉर्ड[처음:].decode('utf-8', 'replace').replace('\r\n', '\n')
             def भेजें(आँकड़े):
                 प्रक्रिया_मान.stdin.write(आँकड़े)
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(लॉग_रिकॉर्ड)
                 भेजें('java खिड़कीउदाहरण\n'.encode())
-                받기('GUI 예제 준비: खिड़कीउदाहरण\r\n'.encode(), 처음)
+                받기('GUI उदाहरण 준비: खिड़कीउदाहरण\r\n'.encode(), 처음)
                 처음 = len(लॉग_रिकॉर्ड)
                 भेजें(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

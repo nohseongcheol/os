@@ -9,7 +9,7 @@ import java.util.TreeMap;
 public final class ذاكرة_مدير {
     private final byte[] ذاكرة_منطقة;
     private final TreeMap<Integer, Integer> فارغ_منطقة = new TreeMap<Integer, Integer>();
-    private final TreeMap<Integer, Integer> 사용영역 = new TreeMap<Integer, Integer>();
+    private final TreeMap<Integer, Integer> المنطقة_المستعملة = new TreeMap<Integer, Integer>();
 
     public ذاكرة_مدير(int إجمالي_يغير_الحجم) {
         if (إجمالي_يغير_الحجم < 8192) {
@@ -20,38 +20,38 @@ public final class ذاكرة_مدير {
     }
 
     public synchronized int يخصص_تخزين(int حجم) {
-        return 정렬할당(حجم, 1);
+        return تخصيص_مع_المحاذاة(حجم, 1);
     }
 
-    public synchronized int 정렬할당(int حجم, int يحاذي_قيمة) {
+    public synchronized int تخصيص_مع_المحاذاة(int حجم, int يحاذي_قيمة) {
         if (حجم <= 0 || يحاذي_قيمة <= 0 || (يحاذي_قيمة & (يحاذي_قيمة - 1)) != 0) {
             throw new IllegalArgumentException("크기와 정렬이 올바르지 않습니다.");
         }
         for (Map.Entry<Integer, Integer> إدخال_قيمة_962f286b : فارغ_منطقة.entrySet()) {
             int تشغيل = إدخال_قيمة_962f286b.getKey().intValue();
             int منطقة_يغير_الحجم = إدخال_قيمة_962f286b.getValue().intValue();
-            int 정렬시작 = (تشغيل + يحاذي_قيمة - 1) & -يحاذي_قيمة;
-            int الكاميرا_الأمامية_قيمة_يغير_الحجم = 정렬시작 - تشغيل;
-            int 끝크기 = منطقة_يغير_الحجم - الكاميرا_الأمامية_قيمة_يغير_الحجم - حجم;
-            if (끝크기 < 0) {
+            int بداية_محاذاة = (تشغيل + يحاذي_قيمة - 1) & -يحاذي_قيمة;
+            int الكاميرا_الأمامية_قيمة_يغير_الحجم = بداية_محاذاة - تشغيل;
+            int الحجم_النهائي = منطقة_يغير_الحجم - الكاميرا_الأمامية_قيمة_يغير_الحجم - حجم;
+            if (الحجم_النهائي < 0) {
                 continue;
             }
             فارغ_منطقة.remove(Integer.valueOf(تشغيل));
             if (الكاميرا_الأمامية_قيمة_يغير_الحجم > 0) {
                 فارغ_منطقة.put(Integer.valueOf(تشغيل), Integer.valueOf(الكاميرا_الأمامية_قيمة_يغير_الحجم));
             }
-            if (끝크기 > 0) {
-                فارغ_منطقة.put(Integer.valueOf(정렬시작 + حجم), Integer.valueOf(끝크기));
+            if (الحجم_النهائي > 0) {
+                فارغ_منطقة.put(Integer.valueOf(بداية_محاذاة + حجم), Integer.valueOf(الحجم_النهائي));
             }
-            사용영역.put(Integer.valueOf(정렬시작), Integer.valueOf(حجم));
-            Arrays.fill(ذاكرة_منطقة, 정렬시작, 정렬시작 + حجم, (byte) 0);
-            return 정렬시작;
+            المنطقة_المستعملة.put(Integer.valueOf(بداية_محاذاة), Integer.valueOf(حجم));
+            Arrays.fill(ذاكرة_منطقة, بداية_محاذاة, بداية_محاذاة + حجم, (byte) 0);
+            return بداية_محاذاة;
         }
         throw new OutOfMemoryError("물리 기억공간이 부족합니다.");
     }
 
     public synchronized void إصدار_تخزين(int عنوان) {
-        Integer يغير_الحجم_عنصر = 사용영역.remove(Integer.valueOf(عنوان));
+        Integer يغير_الحجم_عنصر = المنطقة_المستعملة.remove(Integer.valueOf(عنوان));
         if (يغير_الحجم_عنصر == null) {
             throw new IllegalArgumentException("할당되지 않은 주소입니다.");
         }
@@ -85,9 +85,9 @@ public final class ذاكرة_مدير {
         return ذاكرة_منطقة.length;
     }
 
-    public synchronized int 사용크기() {
+    public synchronized int الحجم_المستعمل() {
         int إجمالي_قيمة = 0;
-        for (Integer حجم : 사용영역.values()) {
+        for (Integer حجم : المنطقة_المستعملة.values()) {
             إجمالي_قيمة += حجم.intValue();
         }
         return إجمالي_قيمة;

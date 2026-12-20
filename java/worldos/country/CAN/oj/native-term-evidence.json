@@ -38,5 +38,120 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "넷째": "ᐁᐦᑯᓃᐎᓐᒃ",
+      "다섯째": "ᐁᐦᑯᓈᓇᓂᓐᒃ",
+      "둘": "ᓃᔥ",
+      "둘째": "ᐁᐦᑯᓃᔑᓐᒃ",
+      "셋째": "ᐁᐦᑯᓂᐦᓯᓐᒃ",
+      "자바": "Java",
+      "첫째": "ᓂᐦᑕᒻ",
+      "파이썬": "Python",
+      "하나": "ᐯᔑᒃ"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "넷째": [
+      "ᐁᐦᑯᓃᐎᓐᒃ",
+      "community/oj/넷째"
+    ],
+    "다섯째": [
+      "ᐁᐦᑯᓈᓇᓂᓐᒃ",
+      "community/oj/다섯째"
+    ],
+    "둘": [
+      "ᓃᔥ",
+      "community/oj/둘"
+    ],
+    "둘째": [
+      "ᐁᐦᑯᓃᔑᓐᒃ",
+      "community/oj/둘째"
+    ],
+    "셋째": [
+      "ᐁᐦᑯᓂᐦᓯᓐᒃ",
+      "community/oj/셋째"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "ᓂᐦᑕᒻ",
+      "community/oj/첫째"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ᐯᔑᒃ",
+      "community/oj/하나"
+    ]
+  },
+  "dictionary_sources": {
+    "community/oj/넷째": {
+      "language": "oj",
+      "spelling": "ᐁᐦᑯᓃᐎᓐᒃ",
+      "url": "https://www.omniglot.com/language/numbers/ojibwe.htm"
+    },
+    "community/oj/다섯째": {
+      "language": "oj",
+      "spelling": "ᐁᐦᑯᓈᓇᓂᓐᒃ",
+      "url": "https://www.omniglot.com/language/numbers/ojibwe.htm"
+    },
+    "community/oj/둘": {
+      "language": "oj",
+      "spelling": "ᓃᔥ",
+      "url": "https://www.omniglot.com/language/numbers/ojibwe.htm"
+    },
+    "community/oj/둘째": {
+      "language": "oj",
+      "spelling": "ᐁᐦᑯᓃᔑᓐᒃ",
+      "url": "https://www.omniglot.com/language/numbers/ojibwe.htm"
+    },
+    "community/oj/셋째": {
+      "language": "oj",
+      "spelling": "ᐁᐦᑯᓂᐦᓯᓐᒃ",
+      "url": "https://www.omniglot.com/language/numbers/ojibwe.htm"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "community/oj/첫째": {
+      "language": "oj",
+      "spelling": "ᓂᐦᑕᒻ",
+      "url": "https://www.omniglot.com/language/numbers/ojibwe.htm"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "community/oj/하나": {
+      "language": "oj",
+      "spelling": "ᐯᔑᒃ",
+      "url": "https://www.omniglot.com/language/numbers/ojibwe.htm"
+    }
   }
 }

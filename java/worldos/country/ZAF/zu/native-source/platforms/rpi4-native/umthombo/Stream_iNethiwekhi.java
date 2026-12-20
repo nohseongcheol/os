@@ -3,7 +3,7 @@
 public final class Stream_iNethiwekhi {
     static int[] isimo_inani = new int[16], intuba_inani = new int[16], 짝 = new int[16], untanga_intuba = new int[16], 대기 = new int[16], 묶임 = new int[16];
     static int[] 앞 = new int[16], 수 = new int[16], imininingwane = new int[16 * 1024];
-    static int 다음 = 50000;
+    static int Okulandelayo = 50000;
     static int qiniseka(int 열린파일번호) { return 열린파일번호 >= 40 && 열린파일번호 < 56 && isimo_inani[열린파일번호 - 40] != 0 ? 열린파일번호 - 40 : -1; }
     static boolean 사용중(int 접속번호) { for (int iluphu_thola_inkomba = 0; iluphu_thola_inkomba < 16; iluphu_thola_inkomba++) if (isimo_inani[iluphu_thola_inkomba] != 0 && 묶임[iluphu_thola_inkomba] != 0 && intuba_inani[iluphu_thola_inkomba] == 접속번호) return true; return false; }
     public static int yakha_okufakwayo() {
@@ -14,7 +14,7 @@ public final class Stream_iNethiwekhi {
         int iluphu_thola_inkomba = qiniseka(열린파일번호); if (iluphu_thola_inkomba < 0) return -9;
         if (통신주소 != 0 && 통신주소 != 0x7f000001) return -99;
         if (isimo_inani[iluphu_thola_inkomba] != 1 || 접속번호 < 0 || 접속번호 > 65535) return -22;
-        if (접속번호 == 0) { do { 접속번호 = 다음++; if (다음 > 65535) 다음 = 50000; } while (사용중(접속번호)); }
+        if (접속번호 == 0) { do { 접속번호 = Okulandelayo++; if (Okulandelayo > 65535) Okulandelayo = 50000; } while (사용중(접속번호)); }
         if (사용중(접속번호)) return -98; intuba_inani[iluphu_thola_inkomba] = 접속번호; 묶임[iluphu_thola_inkomba] = 1; isimo_inani[iluphu_thola_inkomba] = 2; return 0;
     }
     public static int 듣기(int 열린파일번호, int 연결대기한도) { int iluphu_thola_inkomba = qiniseka(열린파일번호); if (iluphu_thola_inkomba < 0) return -9; if (isimo_inani[iluphu_thola_inkomba] != 2 || 연결대기한도 < 1) return -22; isimo_inani[iluphu_thola_inkomba] = 3; return 0; }

@@ -103,7 +103,7 @@ def ኣኺድ():
                 while True:
                     subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',መስኮት,str(결과자료/ሽም)])
                     ቢትማፕ_ምስሊ=Image.open(str(결과자료/ሽም)).convert('RGB')
-                    if all(ቢትማፕ_ምስሊ.getpixel(위치)==빛 for 위치,빛 in 점들):return
+                    if all(ቢትማፕ_ምስሊ.getpixel(ኣቀማምጣ)==빛 for ኣቀማምጣ,빛 in 점들):return
                     assert time.monotonic()<마감,'Remmina framebuffer did not settle: '+ሽም
                     time.sleep(.1)
             화상기다리기('remmina-resize-cursor.png',[
@@ -116,10 +116,10 @@ def ኣኺድ():
             화상기다리기('remmina-resized.png',[
                 ((ናይ_ኣርእስቲ_ሽራጥ[0]+447,ናይ_ኣርእስቲ_ሽራጥ[1]+279),(39,49,64)),((가로,세로),(24,32,48))])
             if shutil.which('dpkg-query'):
-                판번호=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
+                ሕታም=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
             else:
-                판번호=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
-            ምርግጋፅ_ጸብጻብ.update(passed=True,display=환경['DISPLAY'],remmina_version=판번호,
+                ሕታም=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
+            ምርግጋፅ_ጸብጻብ.update(passed=True,display=환경['DISPLAY'],remmina_version=ሕታም,
                 checks=['actual Remmina VNC client, isolated X display and D-Bus',
                         'English ASCII keys -> F9 -> Korean composition -> English',
                         'Shift+Space toggles with compound vowels/final splitting',

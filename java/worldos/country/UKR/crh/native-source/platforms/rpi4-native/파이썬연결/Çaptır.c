@@ -92,3 +92,5 @@ int 사용자진입연결(int 미사용값) {
     }
     mp_deinit(); return 상태;
 }
+
+extern __typeof__(사용자진입연결) user_start __attribute__((alias("사용자진입연결")));

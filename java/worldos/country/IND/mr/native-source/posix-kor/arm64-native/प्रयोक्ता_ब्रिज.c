@@ -5,31 +5,31 @@
 static int त्रुटी_कोड;
 int *pk_errno_location(void) { return &त्रुटी_कोड; }
 static intptr_t पडताळलेले(intptr_t मोजमाप) { if (मोजमाप < 0) { त्रुटी_कोड = -मोजमाप; return -1; } return मोजमाप; }
-int pk_open(const char *path, int flags, ...) { return पडताळलेले(प्रयोक्ता_आवाहन(3, (uintptr_t)path, flags, 0, 0, 0, 0)); }
-आदानप्रदान_मोजमाप_टाइप_करा pk_read(int fd, void *p, size_t n) { return पडताळलेले(प्रयोक्ता_आवाहन(2, fd, (uintptr_t)p, n, 0, 0, 0)); }
-आदानप्रदान_मोजमाप_टाइप_करा pk_write(int fd, const void *p, size_t n) { return पडताळलेले(प्रयोक्ता_आवाहन(1, fd, (uintptr_t)p, n, 0, 0, 0)); }
-int pk_close(int fd) { return पडताळलेले(प्रयोक्ता_आवाहन(4, fd, 0, 0, 0, 0, 0)); }
-संचिका_ऑफसेट_टाइप_करा pk_lseek(int fd, संचिका_ऑफसेट_टाइप_करा offset, int origin) { return पडताळलेले(प्रयोक्ता_आवाहन(5, fd, offset, origin, 0, 0, 0)); }
-int pk_unlink(const char *path) { return पडताळलेले(प्रयोक्ता_आवाहन(11, (uintptr_t)path, 0, 0, 0, 0, 0)); }
-int pk_ftruncate(int fd, संचिका_ऑफसेट_टाइप_करा size) { return पडताळलेले(प्रयोक्ता_आवाहन(10, fd, size, 0, 0, 0, 0)); }
-int pk_fsync(int fd) { return पडताळलेले(प्रयोक्ता_आवाहन(12, fd, 0, 0, 0, 0, 0)); }
-int pk_size(int fd) { return पडताळलेले(प्रयोक्ता_आवाहन(9, fd, 0, 0, 0, 0, 0)); }
-int pk_socket(int domain, int type, int protocol) { return पडताळलेले(प्रयोक्ता_आवाहन(32, domain, type, protocol, 0, 0, 0)); }
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return पडताळलेले(प्रयोक्ता_आवाहन(33, fd, (uintptr_t)address, length, 0, 0, 0));
+int pk_open(const char *मार्ग, int सेटिंग्ज_उघडा, ...) { return पडताळलेले(प्रयोक्ता_आवाहन(3, (uintptr_t)मार्ग, सेटिंग्ज_उघडा, 0, 0, 0, 0)); }
+आदानप्रदान_मोजमाप_टाइप_करा pk_read(int संचिका_विवरणक, void *डेटा_स्थान, size_t n) { return पडताळलेले(प्रयोक्ता_आवाहन(2, संचिका_विवरणक, (uintptr_t)डेटा_स्थान, n, 0, 0, 0)); }
+आदानप्रदान_मोजमाप_टाइप_करा pk_write(int संचिका_विवरणक, const void *डेटा_स्थान, size_t n) { return पडताळलेले(प्रयोक्ता_आवाहन(1, संचिका_विवरणक, (uintptr_t)डेटा_स्थान, n, 0, 0, 0)); }
+int pk_close(int संचिका_विवरणक) { return पडताळलेले(प्रयोक्ता_आवाहन(4, संचिका_विवरणक, 0, 0, 0, 0, 0)); }
+संचिका_ऑफसेट_टाइप_करा pk_lseek(int संचिका_विवरणक, संचिका_ऑफसेट_टाइप_करा ऑफसेट_मूल्य, int शोधा_उगम) { return पडताळलेले(प्रयोक्ता_आवाहन(5, संचिका_विवरणक, ऑफसेट_मूल्य, शोधा_उगम, 0, 0, 0)); }
+int pk_unlink(const char *मार्ग) { return पडताळलेले(प्रयोक्ता_आवाहन(11, (uintptr_t)मार्ग, 0, 0, 0, 0, 0)); }
+int pk_ftruncate(int संचिका_विवरणक, संचिका_ऑफसेट_टाइप_करा आकार) { return पडताळलेले(प्रयोक्ता_आवाहन(10, संचिका_विवरणक, आकार, 0, 0, 0, 0)); }
+int pk_fsync(int संचिका_विवरणक) { return पडताळलेले(प्रयोक्ता_आवाहन(12, संचिका_विवरणक, 0, 0, 0, 0, 0)); }
+int pk_size(int संचिका_विवरणक) { return पडताळलेले(प्रयोक्ता_आवाहन(9, संचिका_विवरणक, 0, 0, 0, 0, 0)); }
+int pk_socket(int पत्ता_कुटुंब, int संचार_मोड, int स्थानांतर_प्रोटोकॉल) { return पडताळलेले(प्रयोक्ता_आवाहन(32, पत्ता_कुटुंब, संचार_मोड, स्थानांतर_प्रोटोकॉल, 0, 0, 0)); }
+int pk_bind(int संचिका_विवरणक, const struct pk_sockaddr *पत्ता, pk_socklen_t लांबी_मूल्य) {
+    return पडताळलेले(प्रयोक्ता_आवाहन(33, संचिका_विवरणक, (uintptr_t)पत्ता, लांबी_मूल्य, 0, 0, 0));
 }
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return पडताळलेले(प्रयोक्ता_आवाहन(34, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, length));
+intptr_t pk_sendto(int संचिका_विवरणक, const void *डेटा, size_t बाइट_संख्या, int संयोजना, const struct pk_sockaddr *पत्ता, pk_socklen_t लांबी_मूल्य) {
+    return पडताळलेले(प्रयोक्ता_आवाहन(34, संचिका_विवरणक, (uintptr_t)डेटा, बाइट_संख्या, संयोजना, (uintptr_t)पत्ता, लांबी_मूल्य));
 }
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return पडताळलेले(प्रयोक्ता_आवाहन(35, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, (uintptr_t)length));
+intptr_t pk_recvfrom(int संचिका_विवरणक, void *डेटा, size_t बाइट_संख्या, int संयोजना, struct pk_sockaddr *पत्ता, pk_socklen_t *लांबी_मूल्य) {
+    return पडताळलेले(प्रयोक्ता_आवाहन(35, संचिका_विवरणक, (uintptr_t)डेटा, बाइट_संख्या, संयोजना, (uintptr_t)पत्ता, (uintptr_t)लांबी_मूल्य));
 }
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return पडताळलेले(प्रयोक्ता_आवाहन(36, fd, (uintptr_t)address, (uintptr_t)length, 0, 0, 0));
+int pk_getsockname(int संचिका_विवरणक, struct pk_sockaddr *पत्ता, pk_socklen_t *लांबी_मूल्य) {
+    return पडताळलेले(प्रयोक्ता_आवाहन(36, संचिका_विवरणक, (uintptr_t)पत्ता, (uintptr_t)लांबी_मूल्य, 0, 0, 0));
 }
-int pk_connect(int fd,const struct pk_sockaddr *address,pk_socklen_t length){return पडताळलेले(प्रयोक्ता_आवाहन(37,fd,(uintptr_t)address,length,0,0,0));}
-int pk_listen(int fd,int backlog){return पडताळलेले(प्रयोक्ता_आवाहन(38,fd,backlog,0,0,0,0));}
-int pk_accept(int fd,struct pk_sockaddr *address,pk_socklen_t *length){return पडताळलेले(प्रयोक्ता_आवाहन(39,fd,(uintptr_t)address,(uintptr_t)length,0,0,0));}
+int pk_connect(int संचिका_विवरणक,const struct pk_sockaddr *पत्ता,pk_socklen_t लांबी_मूल्य){return पडताळलेले(प्रयोक्ता_आवाहन(37,संचिका_विवरणक,(uintptr_t)पत्ता,लांबी_मूल्य,0,0,0));}
+int pk_listen(int संचिका_विवरणक,int प्रतीक्षारत_संख्या){return पडताळलेले(प्रयोक्ता_आवाहन(38,संचिका_विवरणक,प्रतीक्षारत_संख्या,0,0,0,0));}
+int pk_accept(int संचिका_विवरणक,struct pk_sockaddr *पत्ता,pk_socklen_t *लांबी_मूल्य){return पडताळलेले(प्रयोक्ता_आवाहन(39,संचिका_विवरणक,(uintptr_t)पत्ता,(uintptr_t)लांबी_मूल्य,0,0,0));}
 
 /* मराठी 공개 함수의 वास्तविक_डेटा EL0 अंमलबजावणी. 구조체는 SVC에서 इन्स्टन्स_मूल्य·검증한다. */
 int संचारटोक_तयार_करा(int पत्ता_कुटुंब,int संचार_मोड,int स्थानांतर_प्रोटोकॉल) {

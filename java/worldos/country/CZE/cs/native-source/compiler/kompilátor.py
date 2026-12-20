@@ -148,7 +148,7 @@ def Provést_příkaz(argumenty=None):
     analyzátor_48ee4b1b.add_argument('--sysroot', help='교차 BLD_Systém 대상의 libc/헤더/knihovna 루트')
     analyzátor_48ee4b1b.add_argument('--configure-arg', action='append', default=[], help='공식 configure에 전달할 옵션; --configure-arg=--옵션 formát_HODNOTA')
     analyzátor_48ee4b1b.add_argument('--export', action='append', default=[], help='외부기호=Třída_HODNOTA.funkce_HODNOTA (vlastní operand_Štos ABI)')
-    analyzátor_48ee4b1b.add_argument('--entry', help='예: 계산.Spustit_2 (openjdk-build 이외 대상에서 필수)')
+    analyzátor_48ee4b1b.add_argument('--entry', help='예: kalkulace.Spustit_2 (openjdk-build 이외 대상에서 필수)')
     analyzátor_48ee4b1b.add_argument('-o', '--output', required=True, help='Provést_příkaz ELF/.o výstupní_pozice; openjdk-build는 전용 BLD_Systém 디렉터리')
     analyzátor_48ee4b1b.add_argument('sources', nargs='+')
     parametr_argument = analyzátor_48ee4b1b.parse_args(argumenty)

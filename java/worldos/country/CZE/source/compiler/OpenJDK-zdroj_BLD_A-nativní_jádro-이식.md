@@ -17,13 +17,13 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 OpenJDK는 Java název_souboru 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI Připojit,
 Třída_HODNOTA 라이브러리의 C/C++ implementace, program_Launcher, modul_HODNOTA BLD_image 및 generovat 도구를 함께 빌드한다.
 따라서 vlastní AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
-공식 절차는 [OpenJDK BLD_Systém 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
+공식 절차는 [OpenJDK BLD_Systém Dokumentace](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
 
 ## zdroj_strom BLD_Systém příkaz
 
 호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ kompilátor·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux knihovna 빌드에는 X11·písmo_HODNOTA 등의
-개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
+vývoj 헤더를 준비한다. Swing/AWT의 Linux knihovna 빌드에는 X11·písmo_HODNOTA 등의
+vývoj 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
 cd /home/user/jkoros
@@ -40,7 +40,7 @@ zdroj_strom·BLD_Systém·부트 JDK 경로에 공백을 허용하지 않는다.
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI knihovna
-- `jkoros-openjdk-build.json`: fáze_HODNOTA·příkaz·zdroj_strom 식별 hodnota_hash_Soubor·성공/selhání_HODNOTA·ABI 검사
+- `jkoros-openjdk-build.json`: fáze_HODNOTA·příkaz·zdroj_strom 식별 hodnota_hash_Soubor·úspěch/selhání_HODNOTA·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 LOGZ_HODNOTA
 
 실패하면 Konec_program 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -82,7 +82,7 @@ java·libjvm 해시가 일치하는지도 확인한 결과다.
 [Provést_příkaz zkoušky](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 Provést_příkaz 시험은 새로 빌드한 java/javac로 한글 zdroj_strom, long/double, UTF-8 název_souboru,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 skutečný_data JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 skutečný_data JFrame obrazovka 시험을 뜻하지 않는다.
 Linux에서 한 시험이 vlastní jádro_HODNOTA 시험으로 바뀌는 것은 아니다.
 
 ```sh
@@ -166,7 +166,7 @@ OpenJDK의 네이티브 VM도 operační_systém ABI를 갖춘 uživatelský_pro
    원자 operace_HODNOTA·Paměť_data pořadí_HODNOTA·중단/깨우기, 신호/výjimka 문맥과 가드 페이지를 제공한다.
    dobrá_zboží vi/Swing의 vstup_HODNOTA 대기에서 문맥을 보관하는 기능만으로 대체할 číslo 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 knihovna·TLS 또는 이식에 맞는 statický_HODNOTA Připojit,
-   JVM 네이티브 symbol 해결, 영속 název_souboru 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
+   JVM 네이티브 symbol 해결, 영속 název_souboru 시스템, 일반 프로그램의 2초 Limit 재설계를 수행한다.
 4. **HotSpot OS hardware_port**: BLD_Systém 시스템과 `src/hotspot/os`, `os_cpu`에 vlastní OS/AArch64 경계를
    구현한다. 기존 AArch64 příkaz 생성기는 재사용할 číslo 있지만 OS 종속부를 구현해야 한다.
    첫 Provést_příkaz 목표는 `java -Xint -version`과 작은 HelloWorld다.

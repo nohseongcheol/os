@@ -13,7 +13,7 @@ def Paleisti():
     išeiga = Project_šaknis / 'build/verification/jvm'
     klasė_kelias = išeiga / 'classes'; klasė_kelias.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = Project_šaknis / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((Project_šaknis / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((Project_šaknis / '시험/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(klasė_kelias)] + [str(eilutė_duomenys) for eilutė_duomenys in 원문목록])
     시험목록 = [('객체시험', ['Fonas_VALUE', 'šaka_VALUE', '계산가능']), ('예외시험', []), ('모음시험', []),
              ('가닥시험', ['skaitiklis_VALUE', 'užduotis_gavinys', 'gija_VALUE']), ('한글시험', []), ('통신시험', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('tikrinti.꾸러미시험', []), ('진입호환시험', [])]
@@ -27,7 +27,7 @@ def Paleisti():
             명령인수 = ['python3', str(Project_šaknis / 'Įrankiai/Vykdyti_Failas.py'), str(klasė_kelias / (Pavadinimas_2.replace('.', '/') + '.class'))]
             if '.' in Pavadinimas_2: 명령인수 += ['--class-name', Pavadinimas_2]
             for apimti in 포함인수: 명령인수 += ['--include', str(klasė_kelias / (apimti + '.class'))]
-            if Pavadinimas_2 == '한글소스': 명령인수[2] = str(Project_šaknis / '시험/자바/한글소스.java')
+            if Pavadinimas_2 == '한글소스': 명령인수[2] = str(Project_šaknis / '시험/Java/한글소스.java')
             baigta_suma = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             faktinis_KR = baigta_suma.stdout.decode('utf-8').replace('\r\n', '\n')
             (išeiga / (Pavadinimas_2 + '.log')).write_text(faktinis_KR, encoding='utf-8')

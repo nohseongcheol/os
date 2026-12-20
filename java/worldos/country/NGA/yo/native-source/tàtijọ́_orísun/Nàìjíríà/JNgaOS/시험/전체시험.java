@@ -121,7 +121,7 @@ public final class 전체시험 {
 
         실행파일적재기.àwòrán àwòrán_iye = new 실행파일적재기().검사(détà);
         ridájú(àwòrán_iye.bẹ̀rẹ̀_àdírẹ́ẹ̀sì() == 0x04001000, "ELF Rọ́ọ̀nù àdírẹ́ẹ̀sì");
-        ridájú(àwòrán_iye.구역들().size() == 1 && àwòrán_iye.구역들().get(0).종류() == 8, "ELF 빈 détà abala_iye");
+        ridájú(àwòrán_iye.구역들().size() == 1 && àwòrán_iye.구역들().get(0).ẹka() == 8, "ELF 빈 détà abala_iye");
         int 서술자 = kánẹ́ẹ̀lì_iye.체계호출().Ṣi(kánẹ́ẹ̀lì_iye.첫과정(), "시험", 체계호출.kàn_kàá_ipe_àkíyèsí_sí);
         ridájú(kánẹ́ẹ̀lì_iye.체계호출().fáìlì_ìdarí(kánẹ́ẹ̀lì_iye.첫과정(), 서술자, 2, 1) == 0, "ṣiṣẹ́_àṣẹ 시 Ti Àwọn_ààtò");
         ridájú(kánẹ́ẹ̀lì_iye.체계호출().ṣiṣẹ́_àṣẹ(kánẹ́ẹ̀lì_iye.첫과정(), détà, new String[] {"시험", "값"}, new String[] {"Èdè=한국어"}) == 0, "ELF ṣiṣẹ́_àṣẹ àwòrán_iye 적재");
@@ -136,7 +136,7 @@ public final class 전체시험 {
         kánẹ́ẹ̀lì_iye.입력관리().쥐이동(3, -2);
         입력사건 첫사건 = kánẹ́ẹ̀lì_iye.입력관리().다음사건();
         입력사건 둘째사건 = kánẹ́ẹ̀lì_iye.입력관리().다음사건();
-        ridájú(첫사건.사건종류() == 입력사건.종류.키누름, "자판 ìgbéṣẹ̀");
+        ridájú(첫사건.사건종류() == 입력사건.ẹka.키누름, "자판 ìgbéṣẹ̀");
         ridájú(둘째사건.첫째값() == 3 && 둘째사건.둘째값() == -2, "쥐 gbé_iye ìgbéṣẹ̀");
     }
 

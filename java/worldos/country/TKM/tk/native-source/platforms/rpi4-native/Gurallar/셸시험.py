@@ -32,9 +32,9 @@ def Bitir():
         def iber(maglumat, 확인표시=b'jkoros-native> '):
             Proses.stdin.write(maglumat); Proses.stdin.flush(); return 수신하기(확인표시)
         def gabyjak(setir, *예상결과):
-            결과=iber(setir.encode()+b'\n')
-            for baha in 예상결과: assert baha in 결과, (setir,baha,결과)
-            return 결과
+            netije=iber(setir.encode()+b'\n')
+            for baha in 예상결과: assert baha in netije, (setir,baha,netije)
+            return netije
         def Faýl(Ad):
             Metin=gabyjak('hex '+Ad,'HEX BEGIN','HEX END'); 찾은결과=re.search(r'HEX BEGIN (\d+)\n(.*?)HEX END',Metin,re.S)
             maglumat=bytes.fromhex(''.join(찾은결과.group(2).split())); assert len(maglumat)==int(찾은결과.group(1)); return maglumat
@@ -72,20 +72,20 @@ def Bitir():
             gabyjak('echo recovered | wc -c','10\n')
             gabyjak("python -c 'import jkoros; print(jkoros.read("+'"/작업/programma_f5044b9b.txt"'+"))'",'456','exit 0')
             gabyjak('cd /; javac Hello.java','Compiled:','exit 0')
-            gabyjak('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Faýl('/작업/자바.txt')
+            gabyjak('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Faýl('/작업/Java.txt')
             gabyjak('cd 작업; echo "echo script > 실행결과" > buýruk.sh; echo "false || echo recovered >> 실행결과" >> buýruk.sh; sh buýruk.sh')
             assert Faýl('실행결과')==b'script\nrecovered\n'
             gabyjak('rm 실행결과; echo "exit 7" > çyk_programma.sh; sh çyk_programma.sh; echo $?','7\n')
-            gabyjak('rm çyk_programma.sh buýruk.sh programma_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            gabyjak('rm çyk_programma.sh buýruk.sh programma_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             barlag_hasabat['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             gabyjak('echo history-proof','history-proof')
-            결과=iber(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert 결과.count('history-proof')>=2, 결과
+            netije=iber(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert netije.count('history-proof')>=2, netije
             iber(b'echo eraseX\x7f\n',b'\r\nerase\r\njkoros-native> ')
-            결과=iber(b'echo ac\x1b[Db\n',b'\r\nabc\r\njkoros-native> '); assert '\nabc\n' in 결과, 결과
-            결과=iber(b'ec\tcomplete\n',b'\r\ncomplete\r\njkoros-native> '); assert '\ncomplete\n' in 결과,결과
-            결과=iber('echo 한글X'.encode()+b'\x7f\n', '\r\n한글\r\njkoros-native> '.encode()); assert '\n한글\n' in 결과,결과
+            netije=iber(b'echo ac\x1b[Db\n',b'\r\nabc\r\njkoros-native> '); assert '\nabc\n' in netije, netije
+            netije=iber(b'ec\tcomplete\n',b'\r\ncomplete\r\njkoros-native> '); assert '\ncomplete\n' in netije,netije
+            netije=iber('echo 한글X'.encode()+b'\x7f\n', '\r\n한글\r\njkoros-native> '.encode()); assert '\n한글\n' in netije,netije
             긴글='한글'*50
-            결과=iber(('echo '+긴글+'X').encode()+b'\x7f\x01\x05\n', ('\r\n'+긴글+'\r\njkoros-native> ').encode()); assert '\n'+긴글+'\n' in 결과
+            netije=iber(('echo '+긴글+'X').encode()+b'\x7f\x01\x05\n', ('\r\n'+긴글+'\r\njkoros-native> ').encode()); assert '\n'+긴글+'\n' in netije
             gabyjak('terminal','TERMINAL READY')
             gabyjak('clear')
             gabyjak('echo "한글 터미널 ABC xyz 012 😀"','한글 터미널 ABC xyz 012 😀')
@@ -117,7 +117,7 @@ def Bitir():
                     for 순번 in range(27): gabyjak('echo scroll-'+str(순번),'scroll-'+str(순번))
                     iber(b'\x1b[5~\x1b[6~\n')
                     호출('screendump',{'filename':str(출력결과/'terminal-scroll.png'),'format':'png'})
-                    결과=iber(b'\x1b[24~\n',b'jkoros-native> '); assert 'TERMINAL CLOSED' in 결과,결과
+                    netije=iber(b'\x1b[24~\n',b'jkoros-native> '); assert 'TERMINAL CLOSED' in netije,netije
                     gabyjak('rm visible.txt')
                     호출('quit')
             Proses.wait(timeout=5)

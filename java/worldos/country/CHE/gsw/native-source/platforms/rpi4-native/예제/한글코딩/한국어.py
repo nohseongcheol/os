@@ -1,4 +1,4 @@
-"""자체 커널 MicroPython에서 사용하는 한글 함수 이름."""
+"""자체 커널 MicroPython에서 사용하는 한글 함수 Name."""
 import jkoros as 운영체제
 출력 = print
 파일읽기 = 운영체제.read
@@ -7,7 +7,7 @@ import jkoros as 운영체제
 입력읽기 = 운영체제.stdin
 네모그리기 = 운영체제.rect
 그림기다리기 = 운영체제.wait_key
-밀리초 = 운영체제.ticks_ms
+Millisekunde = 운영체제.ticks_ms
 전문통신열기 = 운영체제.udp_open
 전문보내기 = 운영체제.udp_send
 바깥전문보내기 = 운영체제.udp_sendto

@@ -38,5 +38,640 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Туруоруулар",
+      "오류": "Алҕас",
+      "이름": "Аата",
+      "크기": "Кээмэйэ",
+      "파일": "билэ",
+      "도구": "Сэп_сэбиргэл",
+      "취소": "Салҕаама",
+      "파일명": "Билэ_аата",
+      "가운데": "орто",
+      "값": "Суолтата",
+      "글쇠판": "клавиатура",
+      "기계": "массыына",
+      "넷째": "төрдүс",
+      "다섯째": "бэһис",
+      "둘": "икки",
+      "둘째": "иккис",
+      "밀리초": "миллисөкүүндэ",
+      "바이트": "баайт",
+      "비트": "биит",
+      "설명": "Быһаарыыта",
+      "셋째": "үһүс",
+      "암호": "Аһарык",
+      "언어": "Омугун_тыла",
+      "오른쪽": "уҥа",
+      "왼쪽": "хаҥас",
+      "첫째": "биирис",
+      "초": "сөкүүндэ",
+      "하나": "биир",
+      "거리": "ыраах",
+      "경계": "кыраныысса",
+      "계층": "дьапталҕа",
+      "규칙": "сиэр",
+      "그림": "уруһуй",
+      "길이": "уста",
+      "까닭": "сылтах",
+      "높이": "үрдүк",
+      "단어": "тыл",
+      "대상": "сыал",
+      "량": "ахсаан",
+      "방향": "хайысха",
+      "색": "өҥ",
+      "소유자": "бас_билээччи",
+      "속도": "түргэнэ",
+      "수": "чыыһыла",
+      "시간": "бириэмэ",
+      "예제": "холобур",
+      "위치": "миэстэ",
+      "현황": "статус",
+      "test_낱말": "test_тыл",
+      "test_언어": "test_Омугун_тыла",
+      "계속": "Салгыы",
+      "내려받기": "Хачайдааһын",
+      "너비": "кэтитэ",
+      "닫기": "Сап",
+      "도움말": "Көмө",
+      "뒤로": "Төттөрү",
+      "성공": "Бэлэм_буолла",
+      "자바": "Java",
+      "저장": "Бигэргэт",
+      "파이썬": "Python",
+      "판번호": "Версия"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "орто",
+      "wikt/middle",
+      {
+        "entry_language_code": "sah",
+        "form": "*or-",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "값": [
+      "Суолтата",
+      "mw/redirect-value"
+    ],
+    "거리": [
+      "ыраах",
+      "plm/28595845/sah-000",
+      {
+        "entry_language_code": "sah",
+        "form": "*ïrak",
+        "language": "trk-pro",
+        "relation": "derived"
+      }
+    ],
+    "경계": [
+      "кыраныысса",
+      "wikt-native/Yakut",
+      {
+        "entry_language": "Yakut",
+        "form": "граница",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "계속": [
+      "Салгыы",
+      "commonvoice/sah/pages/contribute/common.ftl#continue"
+    ],
+    "계층": [
+      "дьапталҕа",
+      "wikt-native/Yakut"
+    ],
+    "규칙": [
+      "сиэр",
+      "wikt-native/Yakut"
+    ],
+    "그림": [
+      "уруһуй",
+      "wikt-native/Yakut",
+      {
+        "entry_language": "Yakut",
+        "form": "рисунок",
+        "language": "ru",
+        "relation": "derived"
+      }
+    ],
+    "글쇠판": [
+      "клавиатура",
+      "wd/Q250",
+      {
+        "entry_language_code": "sah",
+        "form": "клавиатура",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "기계": [
+      "массыына",
+      "wikt/machine",
+      {
+        "entry_language": "Yakut",
+        "form": "маши́на",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "길이": [
+      "уста",
+      "plm/28197344/sah-000"
+    ],
+    "까닭": [
+      "сылтах",
+      "plm/28592122/sah-000"
+    ],
+    "내려받기": [
+      "Хачайдааһын",
+      "commonvoice/sah/pages/datasets.ftl#download"
+    ],
+    "너비": [
+      "кэтитэ",
+      "wikt-fr/39815583/0"
+    ],
+    "넷째": [
+      "төрдүс",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "үрдүк",
+      "wikt-native/Yakut",
+      {
+        "entry_language": "Yakut",
+        "form": "*ür-",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "다섯째": [
+      "бэһис",
+      "wikt/fifth"
+    ],
+    "단어": [
+      "тыл",
+      "wikt-native/Yakut",
+      {
+        "entry_language": "Yakut",
+        "form": "*til",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "닫기": [
+      "Сап",
+      "commonvoice/sah/pages/profile/info.ftl#profile-close"
+    ],
+    "대상": [
+      "сыал",
+      "wikt-native/Yakut",
+      {
+        "entry_language": "Yakut",
+        "form": "цель",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "도구": [
+      "Сэп-сэбиргэл",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "Көмө",
+      "commonvoice/sah/pages/common.ftl#help"
+    ],
+    "둘": [
+      "икки",
+      "wikt/two",
+      {
+        "entry_language": "Yakut",
+        "form": "*ẹk(k)i",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "иккис",
+      "wikt/second"
+    ],
+    "뒤로": [
+      "Төттөрү",
+      "commonvoice/sah/pages/demo.ftl#card-button-back"
+    ],
+    "량": [
+      "ахсаан",
+      "plm/28558354/sah-000"
+    ],
+    "밀리초": [
+      "миллисөкүүндэ",
+      "cldr/duration-millisecond"
+    ],
+    "바이트": [
+      "баайт",
+      "cldr/digital-byte",
+      {
+        "entry_language": "Yakut",
+        "form": "байт",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "방향": [
+      "хайысха",
+      "wikt-native/Yakut"
+    ],
+    "비트": [
+      "биит",
+      "cldr/digital-bit",
+      {
+        "entry_language_code": "sah",
+        "form": "бит",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "색": [
+      "өҥ",
+      "wikt-native/Yakut",
+      {
+        "entry_language": "Yakut",
+        "form": "*öŋ",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "설명": [
+      "Быһаарыыта",
+      "mw/listfiles_description"
+    ],
+    "설정": [
+      "Туруоруулар",
+      "commonvoice/sah/pages/profile/info.ftl#settings"
+    ],
+    "성공": [
+      "Бэлэм буолла",
+      "commonvoice/sah/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "үһүс",
+      "wikt/third"
+    ],
+    "소유자": [
+      "бас билээччи",
+      "plm/28532598/sah-000"
+    ],
+    "속도": [
+      "түргэнэ",
+      "plm/28602793/sah-000"
+    ],
+    "수": [
+      "чыыһыла",
+      "plm/37301377/sah-000",
+      {
+        "entry_language_code": "sah",
+        "form": "число",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "시간": [
+      "бириэмэ",
+      "plm/28534963/sah-000"
+    ],
+    "암호": [
+      "Аһарык",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Омугун тыла",
+      "mw/pagelang-language"
+    ],
+    "예제": [
+      "холобур",
+      "wikt-native/Yakut"
+    ],
+    "오른쪽": [
+      "уҥа",
+      "wikt/right",
+      {
+        "entry_language_code": "sah",
+        "form": "*oŋ",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "хаҥас",
+      "wikt/left",
+      {
+        "entry_language_code": "sah",
+        "form": "-",
+        "language": "xgn",
+        "relation": "borrowed"
+      }
+    ],
+    "위치": [
+      "миэстэ",
+      "plm/28568461/sah-000",
+      {
+        "entry_language_code": "sah",
+        "form": "место",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Бигэргэт",
+      "commonvoice/sah/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "첫째": [
+      "биирис",
+      "wikt/first",
+      {
+        "entry_language": "Yakut",
+        "form": "*bīr-i-nč(i)",
+        "language": "trk-cmn-pro",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "сөкүүндэ",
+      "cldr/duration-second",
+      {
+        "entry_language_code": "sah",
+        "form": "секунда",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Билэ аата",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "Версия",
+      "commonvoice/sah/pages/datasets.ftl#dataset-version"
+    ],
+    "하나": [
+      "биир",
+      "wikt/one",
+      {
+        "entry_language": "Yakut",
+        "form": "*bīr",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "현황": [
+      "статус",
+      "wikt-native/Yakut",
+      {
+        "entry_language": "Yakut",
+        "form": "статус",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt-native/Yakut/кыраныысса": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BA%D1%8B%D1%80%D0%B0%D0%BD%D1%8B%D1%8B%D1%81%D1%81%D0%B0#Yakut",
+      "language": "sah"
+    },
+    "commonvoice/sah/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sah/pages/contribute/common.ftl"
+    },
+    "wikt-native/Yakut/дьапталҕа": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B4%D1%8C%D0%B0%D0%BF%D1%82%D0%B0%D0%BB%D2%95%D0%B0#Yakut",
+      "language": "sah"
+    },
+    "wikt-native/Yakut/сиэр": {
+      "url": "https://en.wiktionary.org/wiki/%D1%81%D0%B8%D1%8D%D1%80#Yakut",
+      "language": "sah"
+    },
+    "wikt-native/Yakut/уруһуй": {
+      "url": "https://en.wiktionary.org/wiki/%D1%83%D1%80%D1%83%D2%BB%D1%83%D0%B9#Yakut",
+      "language": "sah"
+    },
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "commonvoice/sah/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sah/pages/datasets.ftl"
+    },
+    "wikt-fr/39815583/0": {
+      "entry": "largeur",
+      "role": "너비",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39815583"
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt-native/Yakut/үрдүк": {
+      "url": "https://en.wiktionary.org/wiki/%D2%AF%D1%80%D0%B4%D2%AF%D0%BA#Yakut",
+      "language": "sah"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt-native/Yakut/тыл": {
+      "url": "https://en.wiktionary.org/wiki/%D1%82%D1%8B%D0%BB#Yakut",
+      "language": "sah"
+    },
+    "commonvoice/sah/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sah/pages/profile/info.ftl"
+    },
+    "wikt-native/Yakut/сыал": {
+      "url": "https://en.wiktionary.org/wiki/%D1%81%D1%8B%D0%B0%D0%BB#Yakut",
+      "language": "sah"
+    },
+    "commonvoice/sah/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sah/pages/common.ftl"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/sah/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sah/pages/demo.ftl"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/Yakut/хайысха": {
+      "url": "https://en.wiktionary.org/wiki/%D1%85%D0%B0%D0%B9%D1%8B%D1%81%D1%85%D0%B0#Yakut",
+      "language": "sah"
+    },
+    "wikt-native/Yakut/өҥ": {
+      "url": "https://en.wiktionary.org/wiki/%D3%A9%D2%A5#Yakut",
+      "language": "sah"
+    },
+    "commonvoice/sah/pages/profile/info.ftl#settings": {
+      "key": "settings",
+      "english": "Settings",
+      "korean": "설정",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sah/pages/profile/info.ftl"
+    },
+    "commonvoice/sah/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sah/pages/contribute/common.ftl"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt-native/Yakut/холобур": {
+      "url": "https://en.wiktionary.org/wiki/%D1%85%D0%BE%D0%BB%D0%BE%D0%B1%D1%83%D1%80#Yakut",
+      "language": "sah"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/sah/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sah/pages/profile/info.ftl"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "commonvoice/sah/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sah/pages/datasets.ftl"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt-native/Yakut/статус": {
+      "url": "https://en.wiktionary.org/wiki/%D1%81%D1%82%D0%B0%D1%82%D1%83%D1%81#Yakut",
+      "language": "sah"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_тыл",
+      "subject_role": "단어",
+      "attestation": [
+        "тыл",
+        "wikt-native/Yakut",
+        {
+          "entry_language": "Yakut",
+          "form": "*til",
+          "language": "trk-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Yakut/тыл": {
+          "url": "https://en.wiktionary.org/wiki/%D1%82%D1%8B%D0%BB#Yakut",
+          "language": "sah"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Омугун_тыла",
+      "subject_role": "언어",
+      "attestation": [
+        "Омугун тыла",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

@@ -15,7 +15,7 @@ def KITENDAKAZI_thamani(Jina, 반환, *인수):
 pata_SMS = KITENDAKAZI_thamani('clang_getCString',씨.c_char_p,tungo_thamani)
 toleo_SMS = KITENDAKAZI_thamani('clang_disposeString',None,tungo_thamani)
 def SMS(thamani):
-    결과 = (pata_SMS(thamani) or b'').decode('utf-8'); toleo_SMS(thamani); return 결과
+    tokeo = (pata_SMS(thamani) or b'').decode('utf-8'); toleo_SMS(thamani); return tokeo
 pata_jina = KITENDAKAZI_thamani('clang_getCursorSpelling',tungo_thamani,kielekezi_thamani)
 pata_Marejeleo = KITENDAKAZI_thamani('clang_getCursorReferenced',kielekezi_thamani,kielekezi_thamani)
 위치얻기 = KITENDAKAZI_thamani('clang_getCursorLocation',위치,kielekezi_thamani)
@@ -43,7 +43,7 @@ def 자리(ingizo_thamani):
 def tekeleza_amri():
     색인 = 생성(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # 번역기.c는 자체 tamko 없이 TinyCC 외부 단일 Tafsiri_chanzo 단위만 포함한다.
-    # 외부 선언을 자체 이름으로 세지 않으며, halisi_data 빌드에서는 계속 컴파일한다.
+    # 외부 선언을 자체 이름으로 세지 않으며, halisi_data 빌드에서는 Endelea 컴파일한다.
     소유파일 = {str(njia.resolve()) for njia in 기준.rglob('*') if njia.suffix in ('.c','.h','.cpp','.inc')
               and not set(njia.relative_to(기준).parts)&{'build','dist','vendor','__pycache__'}
               and njia.relative_to(기준).as_posix() != '시언어번역기/번역기.c'}

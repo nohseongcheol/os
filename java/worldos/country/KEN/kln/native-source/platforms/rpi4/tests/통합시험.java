@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -21,9 +21,9 @@ public class 통합시험 {
     }
     public static void main(String[] 인수) throws Exception {
         String 글 = "한글 日本語 العربية हिन्दी 😀";
-        Path 저장 = Path.of(System.getProperty("user.home"), "검증자료.txt");
-        파일.쓰기(저장, 글);
-        확인(파일.읽기(저장).equals(글), "UTF8_FILE");
+        Path konoor = Path.of(System.getProperty("user.home"), "검증자료.txt");
+        파일.쓰기(konoor, 글);
+        확인(파일.읽기(konoor).equals(글), "UTF8_FILE");
         확인(문자.코드포인트수("한😀") == 2, "UNICODE");
         확인(문자.정규화("\u1100\u1161").equals("가"), "NORMALIZATION");
         값 객체 = new 자식();
@@ -58,7 +58,7 @@ public class 통합시험 {
                 확인(글꼴.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea 글상자 = new JTextArea(글);
                 글상자.setFont(글꼴);
-                JFrame 창 = 화면.창("그래픽 검증", 글상자, 800, 240);
+                JFrame 창 = skrinit.창("그래픽 검증", 글상자, 800, 240);
                 BufferedImage 그림 = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = 그림.createGraphics();
                 창.paint(붓); 붓.dispose();

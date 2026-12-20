@@ -87,8 +87,8 @@ public class modtage_check {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             VÆLG_vare = selectors.DefaultSelector()
             VÆLG_vare.register(Proces_VÆRDI.stdout, selectors.EVENT_READ)
-            def modtage(vise_VÆRDI=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def modtage(vise_VÆRDI=b'jkoros-native> ', 처음=0, Begrænsning=60):
+                끝 = time.monotonic() + Begrænsning
                 while vise_VÆRDI not in LOG_post[처음:]:
                     if time.monotonic() > 끝 or Proces_VÆRDI.poll() is not None:
                         raise AssertionError('Missing ' + repr(vise_VÆRDI) + '\n' + LOG_post[처음:].decode('utf-8', 'replace'))
@@ -164,7 +164,7 @@ public class modtage_check {
                     assert 'OUTBOUND_TCP_UDP_PASS' in Tekst and 'exit 0' in Tekst, Tekst
                     assert peer_VÆRDI.수신됨 == {'tcp': 'TCP 한글\n'.encode(), 'udp': 'UDP 한글'.encode()}, peer_VÆRDI.수신됨
                     assert not peer_VÆRDI.오류들, peer_VÆRDI.오류들
-                    rapport_VÆRDI['outbound_peers'] = {종류: data.decode() for 종류, data in peer_VÆRDI.수신됨.items()}
+                    rapport_VÆRDI['outbound_peers'] = {art: data.decode() for art, data in peer_VÆRDI.수신됨.items()}
                 처음 = len(LOG_post)
                 maile('java modtage_check\n'.encode())
                 modtage(b'INBOUND_READY\r\n', 처음)
@@ -184,7 +184,7 @@ public class modtage_check {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOG_post)
                 maile('java Vindueseksempel\n'.encode())
-                modtage('GUI 예제 Tilrettelæg: Vindueseksempel\r\n'.encode(), 처음)
+                modtage('GUI Eksempler Tilrettelæg: Vindueseksempel\r\n'.encode(), 처음)
                 처음 = len(LOG_post)
                 maile(bytes([30, 2, 1, 0, 0, 0, 0]))
                 modtage(처음=처음)

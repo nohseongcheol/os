@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배포 자료만으로 LGPL 재연결과 수정한 TinyCC의 go_iawn_data 게스트 실행을 검사한다."""
+"""Dosbarthiad 자료만으로 LGPL 재연결과 수정한 TinyCC의 go_iawn_data 게스트 실행을 검사한다."""
 import argparse
 import hashlib
 import json

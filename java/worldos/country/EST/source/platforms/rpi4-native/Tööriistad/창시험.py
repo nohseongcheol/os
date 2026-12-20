@@ -34,7 +34,7 @@ def Käivita_2():
             기다리기(b'jkoros-native> ',0)
             kest('terminal');pide_sündmus(.3)
             kest('mkdir first; cd first; export NAME=one')
-            saatma('vi 첫째.py\n'.encode(),b'NORMAL')
+            saatma('vi esimene.py\n'.encode(),b'NORMAL')
             saatma('i값 = 21\nprint(VALUE * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             lõpeta_kõne_nihe=time.monotonic()+3
@@ -42,22 +42,22 @@ def Käivita_2():
             saatma(otsetee_VALUE(1),b'TERMINAL FOCUS 2');pide_sündmus(.2)
             assert b'/\r\n' in kest('pwd')
             kest('export NAME=two')
-            saatma('vi 둘째.txt\n'.encode(),b'NORMAL')
+            saatma('vi teine.txt\n'.encode(),b'NORMAL')
             saatma('i두 번째 aken\n'.encode(),b'INSERT')
             saatma(klõps_nupp(180,12),b'TERMINAL FOCUS 1');pide_sündmus(.2)
             käsk_MODE();saatma(b':wq\r')
             assert b'one:/first' in kest('echo "$NAME:$PWD"')
-            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in kest('cat 첫째.py')
-            TULEMUS=kest('python 첫째.py');assert b'42\r\n' in TULEMUS,TULEMUS
+            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in kest('cat esimene.py')
+            TULEMUS=kest('python esimene.py');assert b'42\r\n' in TULEMUS,TULEMUS
             # Close the first shell with its actual title-bar X; second editor resumes.
             saatma(klõps_nupp(560,63),b'TERMINAL FOCUS 2');pide_sündmus(.2)
             käsk_MODE();saatma(b':wq\r')
             assert b'two:/' in kest('echo "$NAME:$PWD"')
-            assert '두 번째 aken'.encode() in kest('cat 둘째.txt')
+            assert '두 번째 aken'.encode() in kest('cat teine.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            saatma('vi 둘째.txt\n'.encode(),b'NORMAL');saatma(b'xu',b'NORMAL')
+            saatma('vi teine.txt\n'.encode(),b'NORMAL');saatma(b'xu',b'NORMAL')
             saatma(b'iX',b'INSERT');käsk_MODE();saatma(b':q\r',b'Unsaved')
-            saatma(b':q!\r');assert '두 번째 aken'.encode() in kest('cat 둘째.txt')
+            saatma(b':q!\r');assert '두 번째 aken'.encode() in kest('cat teine.txt')
             saatma(otsetee_VALUE(1),b'TERMINAL FOCUS 1');pide_sündmus(.2)
             saatma(otsetee_VALUE(1),b'TERMINAL FOCUS 3');pide_sündmus(.2)
             saatma(otsetee_VALUE(1),b'TERMINAL FOCUS 4');pide_sündmus(.2)

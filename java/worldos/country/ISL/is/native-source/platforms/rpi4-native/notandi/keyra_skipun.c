@@ -11,3 +11,5 @@ int notandi_Opna(int 전달값) {
 }
 void *memset(void *gögn_staða, int VALUE, size_t færsla_COUNT) { unsigned char *endastaður_gögn = gögn_staða; while (færsla_COUNT--) *endastaður_gögn++ = VALUE; return gögn_staða; }
 void *memcpy(void *endastaður_gögn, const void *strengur_gögn, size_t færsla_COUNT) { unsigned char *첫째값 = endastaður_gögn; const unsigned char *SECOND_VALUE = strengur_gögn; while (færsla_COUNT--) *첫째값++ = *SECOND_VALUE++; return endastaður_gögn; }
+
+extern __typeof__(notandi_Opna) user_start __attribute__((alias("notandi_Opna")));

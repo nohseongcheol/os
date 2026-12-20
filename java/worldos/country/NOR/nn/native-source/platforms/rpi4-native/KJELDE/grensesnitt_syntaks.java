@@ -4,7 +4,7 @@ public final class grensesnitt_syntaks {
     static int[] KJELDE = new int[4 * 4096], 종류 = new int[4 * 128], Køyr_2 = new int[4 * 128], 끝 = new int[4 * 128];
     static int[] variabel_namn = new int[16 * 32], variabel_data = new int[16 * 256], 이름길이 = new int[16], VALUE_lengd = new int[16];
     static int[] skript_VALUE = new int[4 * 16384];
-    static int status_VALUE, 깊이, 쓴수;
+    static int status_VALUE, Djupn, 쓴수;
     static boolean 연결중, skript_avslutte, filtype_feil;
     static boolean namn_teikn(int teiknkode) { return teiknkode >= 'a' && teiknkode <= 'z' || teiknkode >= 'A' && teiknkode <= 'Z' || teiknkode == '_' || teiknkode >= 128; }
     static boolean 이름뒤(int teiknkode) { return namn_teikn(teiknkode) || teiknkode >= '0' && teiknkode <= '9'; }
@@ -136,7 +136,7 @@ public final class grensesnitt_syntaks {
                     명령해석기.token_COUNT = 0; 쓴수 = 0; filtype_feil = false;
                     for (int Loop_INDEX = 읽는자리; Loop_INDEX < Neste_plassere; Loop_INDEX++) {
                         int 자료종류 = 종류[중첩깊이 * 128 + Loop_INDEX];
-                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { FEIL("입력 전환이 겹쳤습니다"); return; } 입력쪽 = ++Loop_INDEX; } else { if (출력쪽 >= 0) { FEIL("Utdata 전환이 겹쳤습니다"); return; } 출력쪽 = ++Loop_INDEX; 출력방식 = 자료종류; } continue; }
+                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { FEIL("Inndata 전환이 겹쳤습니다"); return; } 입력쪽 = ++Loop_INDEX; } else { if (출력쪽 >= 0) { FEIL("Utdata 전환이 겹쳤습니다"); return; } 출력쪽 = ++Loop_INDEX; 출력방식 = 자료종류; } continue; }
                         if (명령해석기.token_COUNT == 32) { FEIL("인수가 너무 많습니다"); return; }
                         int argument_INDEX = 명령해석기.token_COUNT++; 명령해석기.시작점[argument_INDEX] = 쓴수;
                         if (!Word_VALUE(Loop_INDEX, 중첩깊이)) return;
@@ -155,7 +155,7 @@ public final class grensesnitt_syntaks {
                         if (입출력바꿈 == 0) 셸입출력.입력파일 = 처리값; else 셸입출력.utdatafil = 처리값;
                     }
                     셸입출력.Tillat_interaktiv = 중첩깊이 == 0 && 읽는자리 == 0 && Neste_plassere == 총수;
-                    깊이 = 중첩깊이; 명령해석기.forretningsmål = 0; Tavle.입출력전환(1);
+                    Djupn = 중첩깊이; 명령해석기.forretningsmål = 0; Tavle.입출력전환(1);
                     명령해석기.Kommando();
                     Tavle.Terminal(3);
                     int 반환값 = 명령해석기.forretningsmål, Stream_feil = 셸입출력.feil_VALUE;
@@ -171,8 +171,8 @@ public final class grensesnitt_syntaks {
         }
     }
     static void Utfør_fil() {
-        if (명령해석기.token_COUNT != 2 || 깊이 >= 3) { 명령해석기.forretningsmål = 2; 단말.Skriv("사용법: sh Fil (중첩 깊이 <= 3)\n"); return; }
-        int 중첩깊이 = 깊이 + 1, 처리값 = 명령해석기.STIGE(1); if (처리값 >= 0) 처리값 = Minne_Filer.Opna(0);
+        if (명령해석기.token_COUNT != 2 || Djupn >= 3) { 명령해석기.forretningsmål = 2; 단말.Skriv("사용법: sh Fil (중첩 Djupn <= 3)\n"); return; }
+        int 중첩깊이 = Djupn + 1, 처리값 = 명령해석기.STIGE(1); if (처리값 >= 0) 처리값 = Minne_Filer.Opna(0);
         if (처리값 < 0) { 명령해석기.FEIL(처리값); return; }
         int oppføring_COUNT = 0, byte_data;
         while ((byte_data = Minne_Filer.Les(처리값)) != 256 && byte_data >= 0 && oppføring_COUNT < 16384) skript_VALUE[중첩깊이 * 16384 + oppføring_COUNT++] = byte_data;
@@ -182,6 +182,6 @@ public final class grensesnitt_syntaks {
             int 유효길이 = avslutte_plassere - 읽는자리; if (유효길이 > 0 && skript_VALUE[중첩깊이 * 16384 + avslutte_plassere - 1] == 13) 유효길이--;
             Utfør_kommando(skript_VALUE, 중첩깊이 * 16384 + 읽는자리, 유효길이, 중첩깊이); 읽는자리 = avslutte_plassere + 1;
         }
-        명령해석기.forretningsmål = status_VALUE; skript_avslutte = false; 깊이 = 중첩깊이 - 1;
+        명령해석기.forretningsmål = status_VALUE; skript_avslutte = false; Djupn = 중첩깊이 - 1;
     }
 }

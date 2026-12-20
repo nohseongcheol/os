@@ -1,4 +1,4 @@
-"""자체 커널의 Kartelë·통신·화면 호출과 한국어 përjashtim. 표준 이름은 이 연결부에서만 쓴다."""
+"""자체 커널의 Kartelë·Komunikimi·ekran 호출과 한국어 përjashtim. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as sistem_operativ
 import sys as koha_e_ekzekutimit_të_gjuhës_së_zakonshme
 
@@ -13,10 +13,10 @@ numër_i_plotë = int
 다시시도오류 = 11
 
 class sistem_gabim(OSError):
-    def __init__(자신, INDEX, 설명="sistem_operativ 작업에 실패했습니다."):
-        super().__init__(INDEX, 설명)
+    def __init__(자신, INDEX, Përshkrimi="sistem_operativ 작업에 실패했습니다."):
+        super().__init__(INDEX, Përshkrimi)
         자신.INDEX = INDEX
-        자신.설명 = 설명
+        자신.Përshkrimi = Përshkrimi
 
 def 운영호출(FUNCTION_VALUE, *Argumente):
     try:
@@ -64,4 +64,4 @@ def 화면크기():
 def 그림기다리기():
     return 운영호출(sistem_operativ.wait_key)
 
-밀리초 = sistem_operativ.ticks_ms
+milisekondë = sistem_operativ.ticks_ms

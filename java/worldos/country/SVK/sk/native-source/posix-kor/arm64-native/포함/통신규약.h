@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* Slovenský 자료형은 makro_VALUE 별칭이 아닌 독립된 구조체다.
- * adresa(住所)는 도착할 곳, 갈래는 adresa operačný_systém_VALUE, datagram(電文)은 경계 있는 통신 자료다. */
+ * adresa(住所)는 도착할 곳, 갈래는 adresa operačný_systém_VALUE, datagram(電文)은 hranica 있는 Komunikácia 자료다. */
 enum sieť_konštanta {
     cloud_séria = 2, Stream_sieť = 1, datagramový_soket = 2,
     Stream_prenosový_protokol = 6, datagram_protokol = 17,
@@ -46,14 +46,14 @@ int spojiť_sieť(int účastník, const struct soket_adresa *adresa, soket_adre
 int 통신연결기다리기(int účastník, int Čakám_COUNT);
 int prijať_sieťové_pripojenie(int účastník, struct soket_adresa *adresa, soket_adresa_dĺžka_Typ *dĺžka_VALUE);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_connect(int fd, const struct pk_sockaddr *adresa, pk_socklen_t dĺžka_VALUE);
+int pk_listen(int fd, int Čakám_COUNT);
+int pk_accept(int fd, struct pk_sockaddr *adresa, pk_socklen_t *dĺžka_VALUE);
+int pk_socket(int adresa_séria, int type, int prenos_protokol);
+int pk_bind(int fd, const struct pk_sockaddr *adresa, pk_socklen_t dĺžka_VALUE);
+intptr_t pk_sendto(int fd, const void *údaje, size_t Byte_COUNT, int Nastavenia, const struct pk_sockaddr *adresa, pk_socklen_t dĺžka_VALUE);
+intptr_t pk_recvfrom(int fd, void *údaje, size_t Byte_COUNT, int Nastavenia, struct pk_sockaddr *adresa, pk_socklen_t *dĺžka_VALUE);
+int pk_getsockname(int fd, struct pk_sockaddr *adresa, pk_socklen_t *dĺžka_VALUE);
 #ifdef __cplusplus
 }
 #endif

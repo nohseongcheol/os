@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배포 자료만으로 LGPL 재연결과 수정한 TinyCC의 stvaran_podaci 게스트 실행을 검사한다."""
+"""Raspodjela 자료만으로 LGPL 재연결과 수정한 TinyCC의 stvaran_podaci 게스트 실행을 검사한다."""
 import argparse
 import hashlib
 import json
@@ -71,10 +71,10 @@ def Pokreni():
                 return stanje_čekanja(emisija_VALUE, 처음)
             try:
                 stanje_čekanja()
-                시험 = '#include <파일규약.h>\n#if JKOROS_RELINK_TEST != 2026\n#error Modified_TinyCC_required\n#endif\nint main(void){const char s[]="LGPL_RELINKED_TINYCC_2026\\n";return zapisivanje_Datoteka_podaci(1,s,sizeof(s)-1)==sizeof(s)-1?0:1;}\n'.encode()
+                Testovi = '#include <파일규약.h>\n#if JKOROS_RELINK_TEST != 2026\n#error Modified_TinyCC_required\n#endif\nint main(void){const char s[]="LGPL_RELINKED_TINYCC_2026\\n";return zapisivanje_Datoteka_podaci(1,s,sizeof(s)-1)==sizeof(s)-1?0:1;}\n'.encode()
                 slati('load /relink.c', b'hex> ')
-                for indeks_položaja in range(0, len(시험), 64):
-                    slati(시험[indeks_položaja:indeks_položaja+64].hex(), b'hex> ')
+                for indeks_položaja in range(0, len(Testovi), 64):
+                    slati(Testovi[indeks_položaja:indeks_položaja+64].hex(), b'hex> ')
                 assert b'LOADED' in slati('.')
                 REZULTAT = slati('cc /relink.c -o /relink')
                 assert b'Compiled native ARM64 ELF' in REZULTAT, REZULTAT

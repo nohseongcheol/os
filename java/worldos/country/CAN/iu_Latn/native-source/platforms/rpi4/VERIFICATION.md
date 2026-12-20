@@ -42,7 +42,7 @@ QEMU 가상 NIC의 DHCP 주소 취득도 확인했다. HTTP/TCP 시험은 루프
 
 ### QEMU 그래픽 실행 보완
 
-터미널 전용 실행에서 `인사.java`가 Swing 창을 만들 때 발생한 `HeadlessException`을 해결하기 위해 `make run`과 `make run-console`을 추가했다. 그래픽 실행은 bochs 가상 GPU, USB 키보드·태블릿, Xorg, 로컬 VNC를 사용한다. QEMU 전용 initramfs가 필요한 드라이버를 기존 루트 파일시스템에서 로딩한다. 배포 시스템 이미지와 base-id는 변경하지 않아 기존 사용자 자료 이미지를 계속 사용할 수 있다.
+터미널 전용 실행에서 `인사.java`가 Swing 창을 만들 때 발생한 `HeadlessException`을 해결하기 위해 `make run`과 `make run-console`을 추가했다. 그래픽 실행은 bochs 가상 GPU, USB 키보드·태블릿, Xorg, 로컬 VNC를 사용한다. QEMU 전용 initramfs가 필요한 드라이버를 기존 루트 파일시스템에서 로딩한다. 배포 시스템 이미지와 base-id는 변경하지 않아 기존 사용자 자료 이미지를 계속 사용할 naahaut 있다.
 
 실제 Xorg/VNC 화면에서 한국어 Java 작업마당, Swing 시험 창, 기존 이미지의 `인사.java` 창을 표시했다. VNC를 통한 USB 마우스 클릭과 키보드 입력이 Swing 이벤트로 전달되는 것도 확인했다. 종료 시 시스템 OverlayFS와 자료 파일시스템의 읽기 전용 전환을 확인했다. 이번 시험은 Xvfb를 사용하지 않는다.
 
@@ -72,7 +72,7 @@ QEMU 가상 NIC의 DHCP 주소 취득도 확인했다. HTTP/TCP 시험은 루프
 
 - 새 컴파일 대상 `openjdk`는 **네이티브 실행기 + JVM/JRE** 방식이다. 모든 Java 바이트코드를 JVM 없이 기계어로 변환하는 범용 AOT 컴파일러는 구현하지 않았다. 기존 x86 AOT의 지원 범위는 여전히 제한적이다.
 - 실행 프로그램에는 main 진입점, 호환 클래스 버전과 의존 JAR/JNI가 필요하다. 개별 상용 프로그램, 모든 Java 모듈, 모든 문자권을 시험한 것은 아니다.
-- 한국어 Java 라이브러리는 파일·문자·통신·스레드·Swing을 위한 보조 API이며 JDK 전체 API의 한국어 번역판은 아니다.
+- 한국어 Java 라이브러리는 파일·문자·attaveqaqatigiinneq·스레드·Swing을 위한 보조 API이며 JDK 전체 API의 한국어 번역판은 아니다.
 - Pi 4 전용 펌웨어·커널·장치 트리는 이미지에 들어 있지만 실제 SD 부팅, HDMI/KMS, USB, Wi-Fi, 물리 키보드의 한글 입력은 실기 확인이 남아 있다. QEMU는 Pi 장치를 에뮬레이션하는 시험이 아니다.
 - 사용자 폴더 이동은 동일 시스템 이미지 식별자, ARM64, `/home/user`, UID 1000을 전제로 한다. 종료 후 소유권·권한·링크·확장 속성·삭제 정보를 보존하여 복사해야 한다. 다른 OS 버전으로의 자동 이관은 제공하지 않는다.
 

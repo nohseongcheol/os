@@ -11,7 +11,7 @@ def vázat_účastník():
     parsovat_HODNOTA.add_argument('files', nargs='+', help='Název=ELF경로')
     parametr_argument = parsovat_HODNOTA.parse_args()
     if len(parametr_argument.files) > 32:
-        parsovat_HODNOTA.error('program_f5044b9b 최대 32개')
+        parsovat_HODNOTA.error('program_f5044b9b maximum 32개')
     항목들 = []
     이름들 = set()
     for položka_HODNOTA in parametr_argument.files:

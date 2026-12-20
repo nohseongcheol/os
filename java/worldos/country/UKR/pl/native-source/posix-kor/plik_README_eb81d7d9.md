@@ -1,8 +1,8 @@
 # jkoros posix-kor
 
-**własny ARM64 Java 커널용 C++ Połącz**은 [arm64-native](arm64-native/plik_README_eb81d7d9.md)에 있다. jądro_WARTOŚĆ 내부 직접 nazwa_pliku 호출과 EL0 przestrzeń_użytkownika 프로그램의 nazwa_pliku/UDP 루프백 SVC 호출을 별도 라이브러리로 제공한다. 아래 i386 biblioteka 및 ARM64 Linux libc와는 wartość_docelowa·ABI가 다르다.
+**własny ARM64 Java 커널용 C++ Połącz**은 [arm64-native](arm64-native/plik_README_eb81d7d9.md)에 있다. jądro_WARTOŚĆ 내부 직접 nazwa_pliku 호출과 EL0 przestrzeń_użytkownika 프로그램의 nazwa_pliku/UDP 루프백 SVC 호출을 별도 라이브러리로 제공한다. Do_dołu i386 biblioteka 및 ARM64 Linux libc와는 wartość_docelowa·ABI가 다르다.
 
-własny jkoros 커널에서 실행되는 i386 C 라이브러리와 polski API다. host libc를 연결하지 않고 `int 0x80`으로 rzeczywisty_dane 커널의 Plik_deskryptor·단말·UDP·Store_WARTOŚĆ 계층을 호출한다. `starsze_źródło/`의 host JVM 모형과 별개다.
+własny jkoros 커널에서 실행되는 i386 C 라이브러리와 polski API다. host libc를 연결하지 않고 `int 0x80`으로 rzeczywisty_dane 커널의 Plik_deskryptor·terminal·UDP·Store_WARTOŚĆ 계층을 호출한다. `starsze_źródło/`의 host JVM 모형과 별개다.
 
 **현재는 POSIX의 일부 기능을 제공하는 호환 계층이며, POSIX 인증·전체 libc·전체 OpenJDK를 뜻하지 않는다.** implementacja 범위와 제한을 아래에 명시한다. 한국어를 먼저 적용했다. 다른 국가·언어의 번역판은 아직 만들지 않았다.
 
@@ -56,13 +56,13 @@ int main(int 인수개수, char **argument_Lista) {
 
 ## 제공하는 기능
 
-| obcinać | implementacja | bieżący_towar 제한 |
+| obcinać | implementacja | bieżący_towar Ograniczenie |
 |---|---|---|
 | nazwa_pliku | open/creat/read/write/close/lseek/unlink/ftruncate/fstat/fsync | 루트의 단일 Nazwa, ASCII 63바이트, 8개 nazwa_pliku, 파일당 16KiB |
-| deskryptor_wpis | dup/dup2, F_DUPFD/F_DUPFD_CLOEXEC/F_GETFD/F_SETFD/F_GETFL/F_SETFL | Proces_WARTOŚĆ 하나, 최대 32개; blokada_WARTOŚĆ·exec 미구현 |
+| deskryptor_wpis | dup/dup2, F_DUPFD/F_DUPFD_CLOEXEC/F_GETFD/F_SETFD/F_GETFL/F_SETFL | Proces_WARTOŚĆ jeden, maksimum 32개; blokada_WARTOŚĆ·exec 미구현 |
 | We_Wy Ustawienia | O_RDONLY/O_WRONLY/O_RDWR/O_CREAT/O_EXCL/O_TRUNC/O_APPEND/O_NONBLOCK/O_CLOEXEC | 그 밖의 비트는 ENOTSUP; rzeczywisty_dane przestrzeń_użytkownika·그룹 dostęp_wpis pozwolenie_WARTOŚĆ 검사는 없음 |
-| 표준 단말 | 0 Odczyt, 1·2 Zapis, bajt_WARTOŚĆ lekcja_WARTOŚĆ wejście_WARTOŚĆ | interpretator_poleceń Edytuj_WARTOŚĆ·termios·시그널 없음, 한글 czcionka_WARTOŚĆ/입력기 없음 |
-| UDP | socket/bind/sendto/recvfrom/getsockname, SO_RCVTIMEO | IPv4 UDP만, 묶인 uczestnik_WARTOŚĆ 4개, 전문당 1,024바이트, odbierać_WARTOŚĆ chwileczkę_WARTOŚĆ Ustawienia 최대 2초 |
+| 표준 terminal | 0 Odczyt, 1·2 Zapis, bajt_WARTOŚĆ lekcja_WARTOŚĆ wejście_WARTOŚĆ | interpretator_poleceń Edytuj_WARTOŚĆ·termios·시그널 없음, 한글 czcionka_WARTOŚĆ/입력기 없음 |
+| UDP | socket/bind/sendto/recvfrom/getsockname, SO_RCVTIMEO | IPv4 UDP만, 묶인 uczestnik_WARTOŚĆ 4개, 전문당 1,024바이트, odbierać_WARTOŚĆ chwileczkę_WARTOŚĆ Ustawienia maksimum 2초 |
 | Adres | htons/ntohs/htonl/ntohl/inet_pton/inet_ntop | IPv4 cyfra_WARTOŚĆ 주소만; DNS/IPv6 없음 |
 | 작은 C wsparcie_WARTOŚĆ | strlen/strcmp/memcpy/memset/memcmp/puts/putchar | 전체 libc·stdio FILE·malloc 없음 |
 | Store_WARTOŚĆ | JKSTORE1 전용 IDE Store_WARTOŚĆ, 두 보존본과 suma_kontrolna | FAT/ext system_plików·디렉터리·하드 링크·심볼릭 링크 없음 |
@@ -74,7 +74,7 @@ int main(int 인수개수, char **argument_Lista) {
 
 UDP는 QEMU RTL8139의 rzeczywisty_dane host 왕복을 지원한다. 짧은 odbierać_WARTOŚĆ 버퍼에는 앞부분을 복사하고 나머지 전문을 버린다. 빈 전문도 송수신한다. `SO_RCVTIMEO` 또는 비차단 수신의 dane 없음은 `EAGAIN`이다. TCP를 요청하면 `EPROTONOSUPPORT`를 반환한다. 루프백·브로드캐스트·멀티캐스트·연결형 gniazdo_WARTOŚĆ·listen/accept는 아직 없다. 기존 AOT Java UDP 손잡이는 이 POSIX 서술자와 별개이므로 서로 섞어 닫지 않는다.
 
-모든 przestrzeń_użytkownika 프로그램에는 기존 약 3초 Wykonaj_polecenie 상한이 적용된다. `errno`는 bieżący_towar 단일 Proces_WARTOŚĆ·단일 스레드 변수다. JDK 전체, Swing/AWT/JavaFX, TCP/DNS/HTTP/TLS, 스레드·GC·JIT·동적 연결은 아직 구현하지 않았다. 전체 Java SE Wykonaj_polecenie 환경을 만들려면 해당 jądro_WARTOŚĆ 기반과 런타임 이식을 계속 진행하거나 별도 Linux 기반 Wykonaj_polecenie 방식을 결정해야 한다.
+모든 przestrzeń_użytkownika 프로그램에는 기존 약 3초 Wykonaj_polecenie 상한이 적용된다. `errno`는 bieżący_towar 단일 Proces_WARTOŚĆ·단일 스레드 변수다. JDK 전체, Swing/AWT/JavaFX, TCP/DNS/HTTP/TLS, 스레드·GC·JIT·동적 연결은 아직 구현하지 않았다. 전체 Java SE Wykonaj_polecenie 환경을 만들려면 해당 jądro_WARTOŚĆ 기반과 런타임 이식을 Kontynuuj 진행하거나 별도 Linux 기반 Wykonaj_polecenie 방식을 결정해야 한다.
 
 ## Store_WARTOŚĆ 형식과 walidować
 
@@ -82,6 +82,6 @@ UDP는 QEMU RTL8139의 rzeczywisty_dane host 왕복을 지원한다. 짧은 odbi
 
 `fsync`와 `sync`는 이름이 남아 있는 모든 파일의 bieżący_towar 상태를 저장한다. 반대편 보존본을 무효화한 BACK_WARTOŚĆ nazwa_pliku 표와 자료를 쓰고 ATA 캐시 비우기를 실행한다. 마지막에 세대 번호와 FNV-1a 검사합을 가진 완료 머리를 기록하고 다시 캐시를 비운다. rozruch_maszyny 시 검사합과 표가 유효한 가장 ostatnio_WARTOŚĆ 세대를 선택한다. 검사합은 우발적인 손상을 ZNAJDŹ_wpis 위한 것이며 암호학적 무결성 검증은 아니다. rzeczywisty_dane urządzenie_WARTOŚĆ 전원 차단 시험은 하지 않았다.
 
-복원된 nazwa_pliku 목록은 rozruch_maszyny 이미지의 wartość_domyślna 예제/`JAVA_FILES` 목록을 대체한다. 새 예제를 이미지에 추가해도 기존 Store_WARTOŚĆ 매체를 연결하면 저장된 목록이 우선한다. 동기화하지 않은 변경은 재부팅 후 사라진다.
+복원된 nazwa_pliku 목록은 rozruch_maszyny 이미지의 wartość_domyślna przykład/`JAVA_FILES` 목록을 대체한다. 새 예제를 이미지에 추가해도 기존 Store_WARTOŚĆ 매체를 연결하면 저장된 목록이 우선한다. 동기화하지 않은 변경은 재부팅 후 사라진다.
 
 `make test-posix`는 polski identyfikator_WARTOŚĆ KONWERTUJ_WARTOŚĆ, ELF/ISO의 rzeczywisty_dane C ABI 호출, 공유 pozycja, 삭제된 파일의 수명, nazwa_pliku/deskryptor_wpis 고갈, wskaźnik błąd, 표준 wejście_WARTOŚĆ, UDP, `fsync`, 재부팅, 손상된 최신 보존본의 회피, 다른 형식의 nośnik_WARTOŚĆ 비변경, 게스트 Java nazwa_pliku 처리와 OpenJDK 교차 실행을 확인한다. 기록은 `os/build/sprawa_test.json`, `보존시험.json`, `자바파일시험.json`이다.

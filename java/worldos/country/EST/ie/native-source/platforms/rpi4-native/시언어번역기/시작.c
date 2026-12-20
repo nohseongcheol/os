@@ -6,10 +6,10 @@
 #include <stdint.h>
 extern const unsigned char *시언어출력(size_t *);
 extern const char *자바미리번역원문(const char *);
-typedef struct { unsigned char 식별자[16];uint16_t 유형,기계유형;uint32_t 판번호;uint64_t 진입점,프로그램머리변위,구역머리변위;uint32_t 설정비트;uint16_t 크기,프로그램머리크기,프로그램머리개수,구역머리크기,구역머리개수,구역이름표; } 머리부;
-typedef struct {uint32_t 유형,설정비트;uint64_t 변위,주소,물리주소,파일영역크기,기억영역크기,맞춤;} 구획;
+typedef struct { unsigned char 식별자[16];uint16_t 유형,기계유형;uint32_t Version;uint64_t 진입점,프로그램머리변위,구역머리변위;uint32_t 설정비트;uint16_t Grandore,프로그램머리크기,프로그램머리개수,구역머리크기,구역머리개수,구역이름표; } 머리부;
+typedef struct {uint32_t 유형,설정비트;uint64_t 변위,Adresse,물리주소,파일영역크기,기억영역크기,맞춤;} 구획;
 static unsigned char 실행영상[16384];
-static int 공개하기(const char *이름){
+static int 공개하기(const char *Nómine){
     size_t 개수;const unsigned char*원본자료=시언어출력(&개수);if(개수<sizeof(머리부))return -1;
     머리부 실행머리;memcpy(&실행머리,원본자료,sizeof(실행머리));
     if(실행머리.유형!=2||실행머리.기계유형!=183||실행머리.프로그램머리크기!=sizeof(구획)||!실행머리.프로그램머리개수||실행머리.프로그램머리개수>16||실행머리.프로그램머리변위>개수||실행머리.프로그램머리개수*sizeof(구획)>개수-실행머리.프로그램머리변위)return -1;
@@ -19,20 +19,20 @@ static int 공개하기(const char *이름){
         구획 자료위치;머리부 원본;memcpy(&원본,원본자료,sizeof(원본));memcpy(&자료위치,원본자료+원본.프로그램머리변위+순번*sizeof(자료위치),sizeof(자료위치));
         if(자료위치.변위>개수||자료위치.파일영역크기>개수-자료위치.변위||자료위치.파일영역크기>자료위치.기억영역크기)return -1;
         if(자료위치.유형==1){
-            if((자료위치.설정비트&~7u)||!(자료위치.설정비트&4)||(자료위치.설정비트&3)==3||자료위치.주소<0x02000000||자료위치.주소>0x02c00000||자료위치.기억영역크기>0x02c00000-자료위치.주소)return -1;
-            if((자료위치.설정비트&1)&&실행머리.진입점>=자료위치.주소&&실행머리.진입점-자료위치.주소<자료위치.파일영역크기&&!(실행머리.진입점&3))진입점정상=1;
-            size_t 선행값=자료위치.주소&4095,바이트들=자료위치.파일영역크기?선행값+자료위치.파일영역크기:0;
+            if((자료위치.설정비트&~7u)||!(자료위치.설정비트&4)||(자료위치.설정비트&3)==3||자료위치.Adresse<0x02000000||자료위치.Adresse>0x02c00000||자료위치.기억영역크기>0x02c00000-자료위치.Adresse)return -1;
+            if((자료위치.설정비트&1)&&실행머리.진입점>=자료위치.Adresse&&실행머리.진입점-자료위치.Adresse<자료위치.파일영역크기&&!(실행머리.진입점&3))진입점정상=1;
+            size_t 선행값=자료위치.Adresse&4095,바이트들=자료위치.파일영역크기?선행값+자료위치.파일영역크기:0;
             if(다음>sizeof(실행영상)||바이트들>sizeof(실행영상)-다음){printf("cc: ELF load data needs %u bytes; file limit is %u\n",(unsigned)(다음+바이트들),(unsigned)sizeof(실행영상));return -1;}
             if(바이트들)memcpy(실행영상+다음+선행값,원본자료+자료위치.변위,자료위치.파일영역크기);
-            자료위치.주소-=선행값;자료위치.물리주소=자료위치.주소;자료위치.기억영역크기+=선행값;자료위치.파일영역크기=바이트들;자료위치.변위=다음;자료위치.맞춤=4096;
-            for(uint64_t 쪽=자료위치.주소;쪽<자료위치.주소+자료위치.기억영역크기;쪽+=4096){unsigned 색인=(쪽-0x02000000)/4096;if(색인>=sizeof(쪽목록)||쪽목록[색인]){printf("cc: ELF load segments overlap or leave user memory\n");return -1;}쪽목록[색인]=1;}
+            자료위치.Adresse-=선행값;자료위치.물리주소=자료위치.Adresse;자료위치.기억영역크기+=선행값;자료위치.파일영역크기=바이트들;자료위치.변위=다음;자료위치.맞춤=4096;
+            for(uint64_t 쪽=자료위치.Adresse;쪽<자료위치.Adresse+자료위치.기억영역크기;쪽+=4096){unsigned 색인=(쪽-0x02000000)/4096;if(색인>=sizeof(쪽목록)||쪽목록[색인]){printf("cc: ELF load segments overlap or leave user memory\n");return -1;}쪽목록[색인]=1;}
             다음+=(바이트들+4095)&~(size_t)4095;
         }else if(자료위치.유형==4){if(자료위치.파일영역크기>4096-부가정보)return -1;memcpy(실행영상+부가정보,원본자료+자료위치.변위,자료위치.파일영역크기);자료위치.변위=부가정보;부가정보+=자료위치.파일영역크기;}
         else if(자료위치.유형!=0&&자료위치.유형!=6&&자료위치.유형!=0x6474e551)return -1;
         memcpy(실행영상+실행머리.프로그램머리변위+순번*sizeof(자료위치),&자료위치,sizeof(자료위치));
     }
     if(!진입점정상)return -1;
-    intptr_t 파일기술자=사용자호출(3,(uintptr_t)이름,577,0600,0,0,0);if(파일기술자<0){printf("cc: cannot create output file, error %d\n",(int)파일기술자);return -1;}
+    intptr_t 파일기술자=사용자호출(3,(uintptr_t)Nómine,577,0600,0,0,0);if(파일기술자<0){printf("cc: cannot create output file, error %d\n",(int)파일기술자);return -1;}
     intptr_t 쓴수=사용자호출(1,파일기술자,(uintptr_t)실행영상,다음,0,0,0);사용자호출(4,파일기술자,0,0,0,0,0);return 쓴수==(intptr_t)다음?0:-1;
 }
 int 사용자시작(int 방식){

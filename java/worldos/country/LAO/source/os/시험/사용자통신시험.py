@@ -169,18 +169,18 @@ def 보호커널(ກຸ່ມຂໍ້ມູນ_ຄ່າ):
 
 def ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ():
     ມາດຕະການ = {}
-    서버 = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    서버.bind(('127.0.0.1', 0))
-    서버.settimeout(0.1)
-    ຜອດ_ຄ່າ = 서버.getsockname()[1]
+    ເຊີຟເວີ = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    ເຊີຟເວີ.bind(('127.0.0.1', 0))
+    ເຊີຟເວີ.settimeout(0.1)
+    ຜອດ_ຄ່າ = ເຊີຟເວີ.getsockname()[1]
     받은것 = []
     ອອກ_ແອັບ = threading.Event()
     def 되보내기():
         while not ອອກ_ແອັບ.is_set():
-            try: ຂໍ້ມູນ, ລຸ້ນດຽວກັນ_ຄ່າ = 서버.recvfrom(4096)
+            try: ຂໍ້ມູນ, ລຸ້ນດຽວກັນ_ຄ່າ = ເຊີຟເວີ.recvfrom(4096)
             except socket.timeout: continue
             받은것.append(ຂໍ້ມູນ)
-            if ຂໍ້ມູນ != b'drop-me': 서버.sendto(ຂໍ້ມູນ, ລຸ້ນດຽວກັນ_ຄ່າ)
+            if ຂໍ້ມູນ != b'drop-me': ເຊີຟເວີ.sendto(ຂໍ້ມູນ, ລຸ້ນດຽວກັນ_ຄ່າ)
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
@@ -227,7 +227,7 @@ def ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ():
     finally:
         ອອກ_ແອັບ.set()
         일꾼.join(timeout=2)
-        서버.close()
+        ເຊີຟເວີ.close()
     ມາດຕະການ['host_udp_received'] = [{'length': len(ຂໍ້ມູນ), 'sha256': hashlib.sha256(ຂໍ້ມູນ).hexdigest()} for ຂໍ້ມູນ in 받은것]
     (ຈັດຕໍາແຫນ່ງ / 'build/사용자통신시험.json').write_text(json.dumps(ມາດຕະການ, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 

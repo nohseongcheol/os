@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import Espainia.JEspOS.기억공간.Memoria_kudeatzaile;
 import Espainia.JEspOS.기억공간.orri_kudeatzaile;
-import Espainia.JEspOS.입력.입력사건;
+import Espainia.JEspOS.Sarrera.입력사건;
 import Espainia.JEspOS.작업.prozesu_balio;
 import Espainia.JEspOS.체계호출.체계호출;
 import Espainia.JEspOS.fitxategi_sistema.실행파일적재기;
@@ -126,7 +126,7 @@ public final class 전체시험 {
         egiaztatu(nukleo_balio.체계호출().fitxategi_kontrol(nukleo_balio.첫과정(), 서술자, 2, 1) == 0, "exekutatu_komando 시 Itxi Ezarpenak");
         egiaztatu(nukleo_balio.체계호출().exekutatu_komando(nukleo_balio.첫과정(), datuak, new String[] {"시험", "값"}, new String[] {"Hizkuntza=Euskara"}) == 0, "ELF exekutatu_komando irudi_balio 적재");
         egiaztatu(nukleo_balio.첫과정().실행시작주소() == 0x04001000, "exekutatu_komando Exekutatu_2 helbide 반영");
-        egiaztatu(nukleo_balio.첫과정().실행인자().length == 2 && nukleo_balio.첫과정().환경값().length == 1, "exekutatu_komando 인자와 환경");
+        egiaztatu(nukleo_balio.첫과정().실행인자().length == 2 && nukleo_balio.첫과정().환경값().length == 1, "exekutatu_komando 인자와 Ingurunea");
         egiaztatu(!nukleo_balio.첫과정().파일서술자().informatika_ireki(서술자), "exekutatu_komando 시 서술자 Itxi");
         egiaztatu(nukleo_balio.쪽관리().바이트읽기(nukleo_balio.첫과정().helbide_gune(), 0x04002000) == 0, "빈 datuak sekzio_balio 영 hasieratu");
     }

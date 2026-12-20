@@ -8,22 +8,22 @@ import java.util.List;
 /** ELF32 little-endian ᎠᎴᏅᏗᏱ_ᎤᏁᏤᎸᎩ 파일의 머리부와 적재 구역을 검증한다. */
 public final class 실행파일적재기 {
     public static final class ᎤᏓᎯᏢᎢ_ᏧᎬᏩᎶᏗᏯ {
-        private final int 종류;
+        private final int ᎢᏳᏍᏗ;
         private final int ᎯᏓᏛᎥᎦ_ᏧᎬᏩᎶᏗᏯ;
         private final int ᎪᏪᎵ_ᏫᏗᎦᏅᏗ;
         private final int 파일위치;
         private final int ᎢᎩᏓ;
 
-        ᎤᏓᎯᏢᎢ_ᏧᎬᏩᎶᏗᏯ(int 종류, int ᎯᏓᏛᎥᎦ_ᏧᎬᏩᎶᏗᏯ, int ᎪᏪᎵ_ᏫᏗᎦᏅᏗ, int 파일위치, int ᎢᎩᏓ) {
-            this.종류 = 종류;
+        ᎤᏓᎯᏢᎢ_ᏧᎬᏩᎶᏗᏯ(int ᎢᏳᏍᏗ, int ᎯᏓᏛᎥᎦ_ᏧᎬᏩᎶᏗᏯ, int ᎪᏪᎵ_ᏫᏗᎦᏅᏗ, int 파일위치, int ᎢᎩᏓ) {
+            this.ᎢᏳᏍᏗ = ᎢᏳᏍᏗ;
             this.ᎯᏓᏛᎥᎦ_ᏧᎬᏩᎶᏗᏯ = ᎯᏓᏛᎥᎦ_ᏧᎬᏩᎶᏗᏯ;
             this.ᎪᏪᎵ_ᏫᏗᎦᏅᏗ = ᎪᏪᎵ_ᏫᏗᎦᏅᏗ;
             this.파일위치 = 파일위치;
             this.ᎢᎩᏓ = ᎢᎩᏓ;
         }
 
-        public int 종류() {
-            return 종류;
+        public int ᎢᏳᏍᏗ() {
+            return ᎢᏳᏍᏗ;
         }
 
         public int ᎯᏓᏛᎥᎦ_ᏧᎬᏩᎶᏗᏯ() {
@@ -80,15 +80,15 @@ public final class 실행파일적재기 {
         List<ᎤᏓᎯᏢᎢ_ᏧᎬᏩᎶᏗᏯ> 구역들 = new ArrayList<ᎤᏓᎯᏢᎢ_ᏧᎬᏩᎶᏗᏯ>();
         for (int ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ = 0; ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ < 구역수; ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ++) {
             int 위치 = 구역표위치 + ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ * ᎤᏓᎯᏢᎢ_Ꭵ_ᎧᏁᏉᎢᏍᏙᏗ_ᎢᎩᏓ;
-            int 종류 = 정수읽기(ᎦᏟᏌᏅᎯ, 위치 + 4);
+            int ᎢᏳᏍᏗ = 정수읽기(ᎦᏟᏌᏅᎯ, 위치 + 4);
             int ᎯᏓᏛᎥᎦ_ᏧᎬᏩᎶᏗᏯ = 정수읽기(ᎦᏟᏌᏅᎯ, 위치 + 8);
             int ᎪᏪᎵ_ᏫᏗᎦᏅᏗ = 정수읽기(ᎦᏟᏌᏅᎯ, 위치 + 12);
             int 파일위치 = 정수읽기(ᎦᏟᏌᏅᎯ, 위치 + 16);
             int ᎢᎩᏓ = 정수읽기(ᎦᏟᏌᏅᎯ, 위치 + 20);
-            if (ᎢᎩᏓ < 0 || (종류 != 8 && ((long) 파일위치 + ᎢᎩᏓ > ᎦᏟᏌᏅᎯ.length || 파일위치 < 0))) {
+            if (ᎢᎩᏓ < 0 || (ᎢᏳᏍᏗ != 8 && ((long) 파일위치 + ᎢᎩᏓ > ᎦᏟᏌᏅᎯ.length || 파일위치 < 0))) {
                 throw new IllegalArgumentException("ELF ᎤᏓᎯᏢᎢ_ᏧᎬᏩᎶᏗᏯ ᎦᏟᏌᏅᎯ 범위가 올바르지 않습니다.");
             }
-            구역들.add(new ᎤᏓᎯᏢᎢ_ᏧᎬᏩᎶᏗᏯ(종류, ᎯᏓᏛᎥᎦ_ᏧᎬᏩᎶᏗᏯ, ᎪᏪᎵ_ᏫᏗᎦᏅᏗ, 파일위치, ᎢᎩᏓ));
+            구역들.add(new ᎤᏓᎯᏢᎢ_ᏧᎬᏩᎶᏗᏯ(ᎢᏳᏍᏗ, ᎯᏓᏛᎥᎦ_ᏧᎬᏩᎶᏗᏯ, ᎪᏪᎵ_ᏫᏗᎦᏅᏗ, 파일위치, ᎢᎩᏓ));
         }
         return new ᎤᏓᏴᎳᏛ(ᎭᏂᎩᏍᏓ_ᎪᏪᎵ_ᏫᏗᎦᏅᏗ, 구역들);
     }

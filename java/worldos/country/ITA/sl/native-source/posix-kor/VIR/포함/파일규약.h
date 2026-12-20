@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define odprto_Datoteka open
-#define Ustvari_Datoteka creat
-#define 파일자료읽기 read
-#define pisati_Datoteka_podatki write
-#define Zapri_Datoteka close
-#define iskati_Datoteka lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define odstraniti_Datoteka_vnos_ime unlink
-#define 파일길이정하기 ftruncate
-#define potrjevanje_datotečna_shramba fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int odprto_Datoteka(const char *Datoteka_vnos_ime, int odprto_Nastavitve, ...);
+int Ustvari_Datoteka(const char *Datoteka_vnos_ime, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *podatki, size_t bajt_COUNT);
+ssize_t pisati_Datoteka_podatki(int 파일서술자, const void *podatki, size_t bajt_COUNT);
+int Zapri_Datoteka(int 파일서술자);
+off_t iskati_Datoteka(int 파일서술자, off_t odmik_VALUE, int pobuda_koren);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int odstraniti_Datoteka_vnos_ime(const char *Datoteka_vnos_ime);
+int 파일길이정하기(int 파일서술자, off_t bajt_COUNT);
+int potrjevanje_datotečna_shramba(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *stanje_VALUE);
+int 파일서술자제어(int 파일서술자, int Ukaz, ...);
+#ifdef __cplusplus
+}
+#endif
 #define samo_za_branje_VALUE O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define branje_pisanje O_RDWR

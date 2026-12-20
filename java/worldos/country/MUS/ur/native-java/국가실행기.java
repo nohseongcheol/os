@@ -81,9 +81,9 @@ public final class 국가실행기 {
         int حالت_قدر = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",محفوظ_قدر.toString(),"-C",منزل_مقصود_قدر.toString()).inheritIO().start().waitFor();
         if (حالت_قدر != 0) throw new IOException("의존성 محفوظ_قدر ریلیز_ذخیرہ ناکامی_قدر");
     }
-    static void 호출(Path 작업경로, Path ٹولز, List<String> دلائل, Map<String,String> 환경) throws Exception {
+    static void 호출(Path 작업경로, Path ٹولز, List<String> دلائل, Map<String,String> ماحول) throws Exception {
         List<String> حکم = new ArrayList<>(Arrays.asList("python3", ٹولز.toString())); حکم.addAll(دلائل);
-        ProcessBuilder نفاذ_کریں_حکم = new ProcessBuilder(حکم).directory(작업경로.toFile()).inheritIO(); نفاذ_کریں_حکم.environment().putAll(환경);
+        ProcessBuilder نفاذ_کریں_حکم = new ProcessBuilder(حکم).directory(작업경로.toFile()).inheritIO(); نفاذ_کریں_حکم.environment().putAll(ماحول);
         int حالت_قدر = نفاذ_کریں_حکم.start().waitFor(); if (حالت_قدر != 0) throw new IOException("ٹولز ناکامی_قدر: " + ٹولز + " (" + حالت_قدر + ")");
     }
     @SuppressWarnings("unchecked")
@@ -104,40 +104,40 @@ public final class 국가실행기 {
         if (!ہيش_فائل(محفوظ_قدر).equals(기대해시)) throw new IOException("의존성 SHA-256 불일치");
         Path 표식 = ماخذ_شجر.resolve(".vendor-sha256");
         if (!Files.isRegularFile(표식) || !Files.readString(표식).trim().equals(기대해시)) { اخذ_کریں(محفوظ_قدر, ماخذ_شجر); Files.writeString(표식,기대해시 + "\n"); }
-        Map<String,String> 환경 = new HashMap<>(System.getenv());
+        Map<String,String> ماحول = new HashMap<>(System.getenv());
         Path ipConfig = null;
-        if (환경.containsKey("IP_CONFIG")) ipConfig = Paths.get(환경.get("IP_CONFIG")).toAbsolutePath().normalize();
+        if (ماحول.containsKey("IP_CONFIG")) ipConfig = Paths.get(ماحول.get("IP_CONFIG")).toAbsolutePath().normalize();
         else for (Path parent = عکس_ڈالنا_روٹ; parent != null; parent = parent.getParent()) {
             if (Files.isRegularFile(parent.resolve("ip.conf"))) { ipConfig = parent.resolve("ip.conf"); break; }
         }
         if (ipConfig == null) ipConfig = ماخذ_شجر.resolve("ip.conf");
         if (!Files.isRegularFile(ipConfig)) throw new IOException("Missing ip.conf: " + ipConfig);
-        환경.put("IP_CONFIG", ipConfig.toString());
-        if (Arrays.asList("run","desktop","test-system").contains(عمل) && !환경.containsKey("QEMU_AARCH64")) {
+        ماحول.put("IP_CONFIG", ipConfig.toString());
+        if (Arrays.asList("run","desktop","test-system").contains(عمل) && !ماحول.containsKey("QEMU_AARCH64")) {
             Path ایپ_ایپ_دراز = ذریعہ_قدر.resolve("host/qemu"), 실행기표식 = ذریعہ_قدر.resolve("host/.qemu-sha256");
             String ایپ_دراز_ہيش = (String)ترتیبات.get("qemu_sha256");
             if (!Files.isRegularFile(ایپ_ایپ_دراز) || !Files.isRegularFile(실행기표식) || !Files.readString(실행기표식).trim().equals(ایپ_دراز_ہيش)) {
                 Path ایپ_دراز_محفوظ = ذریعہ_قدر.resolve("qemu-host.tar.gz"); if (!ہيش_فائل(ایپ_دراز_محفوظ).equals(ایپ_دراز_ہيش)) throw new IOException("QEMU SHA-256 불일치");
                 اخذ_کریں(ایپ_دراز_محفوظ,ذریعہ_قدر.resolve("host")); Files.writeString(실행기표식,ایپ_دراز_ہيش + "\n");
             }
-            환경.put("QEMU_AARCH64",ایپ_ایپ_دراز.toString());
+            ماحول.put("QEMU_AARCH64",ایپ_ایپ_دراز.toString());
         }
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
         for (String نام : 소유파일들) { 계산.update(نام.getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(내부경로(ماخذ_شجر,نام))); }
         계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
         String ماخذ_ہيش = ہيش_متن(계산.digest()); Path 빌드표식 = کرنیل_قدر.resolve("build/worldos-source.sha256");
         if (عمل.equals("build") || !Files.isRegularFile(빌드표식) || !Files.readString(빌드표식).trim().equals(ماخذ_ہيش)) {
-            호출(کرنیل_قدر,내부경로(کرنیل_قدر,(String)ترتیبات.get("builder")),Collections.emptyList(),환경);
+            호출(کرنیل_قدر,내부경로(کرنیل_قدر,(String)ترتیبات.get("builder")),Collections.emptyList(),ماحول);
             Files.writeString(빌드표식,ماخذ_ہيش + "\n");
         }
         List<String> 추가인수 = new ArrayList<>(Arrays.asList(دلائل).subList(1,دلائل.length));
         if (عمل.equals("run") || عمل.equals("desktop")) {
             if (عمل.equals("desktop")) 추가인수.add(0,"--desktop");
-            호출(کرنیل_قدر,내부경로(کرنیل_قدر,(String)ترتیبات.get("runner")),추가인수,환경);
-        } else if (عمل.equals("image")) 호출(کرنیل_قدر,내부경로(کرنیل_قدر,(String)ترتیبات.get("image_builder")),추가인수,환경);
+            호출(کرنیل_قدر,내부경로(کرنیل_قدر,(String)ترتیبات.get("runner")),추가인수,ماحول);
+        } else if (عمل.equals("image")) 호출(کرنیل_قدر,내부경로(کرنیل_قدر,(String)ترتیبات.get("image_builder")),추가인수,ماحول);
         else if (عمل.equals("test-system")) {
             추가인수.add(0,عکس_ڈالنا_روٹ.toString()); 추가인수.add(0,"--edition");
-            호출(کرنیل_قدر,내부경로(کرنیل_قدر,(String)ترتیبات.get("system_tester")),추가인수,환경);
+            호출(کرنیل_قدر,내부경로(کرنیل_قدر,(String)ترتیبات.get("system_tester")),추가인수,ماحول);
         }
     }
 }

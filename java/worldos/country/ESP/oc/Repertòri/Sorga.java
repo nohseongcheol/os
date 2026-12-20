@@ -9,15 +9,15 @@ public class Sorga {
         Files.writeString(Fichièr, "Hello from WorldOS!\n");
         System.out.print(Files.readString(Fichièr));
         SwingUtilities.invokeLater(() -> {
-            JFrame window = new JFrame("WorldOS · OpenJDK · Swing");
+            JFrame Fenèstra = new JFrame("WorldOS · OpenJDK · Swing");
             JButton Boton = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
             Boton.setFont(new Font("Dialog", Font.PLAIN, 24));
-            Boton.addActionListener(Eveniment -> JOptionPane.showMessageDialog(window, "Swing is running inside Linux."));
-            window.add(Boton);
-            window.setSize(720, 200);
-            window.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-            window.setLocationRelativeTo(null);
-            window.setVisible(true);
+            Boton.addActionListener(Eveniment -> JOptionPane.showMessageDialog(Fenèstra, "Swing is running inside Linux."));
+            Fenèstra.add(Boton);
+            Fenèstra.setSize(720, 200);
+            Fenèstra.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+            Fenèstra.setLocationRelativeTo(null);
+            Fenèstra.setVisible(true);
         });
     }
 }

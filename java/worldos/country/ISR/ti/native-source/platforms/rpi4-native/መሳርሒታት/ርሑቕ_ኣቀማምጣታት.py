@@ -47,7 +47,7 @@ def ኣዳልው(기준=기준):
     # The native DES code must always receive exactly eight bytes, even for "".
     화면열쇠 = 화면암호[:8].ljust(8, b'\0')
     def ተርታ_ዋጋ_ed437109(ሽም, ዋጋ):
-        return 'static const unsigned char '+ሽም+'[] = {'+','.join(str(수) for 수 in ዋጋ)+'};\n'
+        return 'static const unsigned char '+ሽም+'[] = {'+','.join(str(ቁጽሪ) for ቁጽሪ in ዋጋ)+'};\n'
     머리 = ተርታ_ዋጋ_ed437109('መሳርሒ_መፍትሕ', መፍትሕ_ዋጋ.read_bytes())
     머리 += ተርታ_ዋጋ_ed437109('셸암호요약', hashlib.sha256(ሽፋን_መሕለፊ_ቃል).digest())
     머리 += ተርታ_ዋጋ_ed437109('화면암호', 화면열쇠)

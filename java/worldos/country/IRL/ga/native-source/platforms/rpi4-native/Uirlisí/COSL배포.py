@@ -23,16 +23,16 @@ def hais_comhad(CONAIR):
 def 점검():
     for Ainm in ('vendor/wolfssh', 'vendor/wolfssl', 'cianda_VALUE/user_settings.h'):
         if (teilgean_fréamh / Ainm).exists():
-            raise SystemExit('COSL 배포 Stad: 이전 GPL cianda_VALUE 구현이 foinse_crann 트리에 남아 있습니다: ' + Ainm)
+            raise SystemExit('COSL Dáileadh Stad: 이전 GPL cianda_VALUE 구현이 foinse_crann 트리에 남아 있습니다: ' + Ainm)
     sreinge_VALUE = (teilgean_fréamh / 'Líonra_Cruach/sreinge_Líonra.c').read_text()
     if 'BSD-2-Clause AND BSD-4-Clause' not in sreinge_VALUE or 'SPDX-License-Identifier: GPL' in sreinge_VALUE:
-        raise SystemExit('COSL 배포 Stad: BSD GENET 구현·고지 fíoraigh 필요')
+        raise SystemExit('COSL Dáileadh Stad: BSD GENET 구현·고지 fíoraigh 필요')
     for Ainm in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
         if not (저장소 / Ainm).is_file():
-            raise SystemExit('COSL 배포 고지 없음: ' + Ainm)
+            raise SystemExit('COSL Dáileadh 고지 없음: ' + Ainm)
     siombail_VALUE = subprocess.check_output(['aarch64-linux-gnu-nm', str(teilgean_fréamh / 'build/kernel.elf')]).decode()
     if re.search(r'\b(?:wolfSSH_|wolfSSL_|wc_[A-Z])\w*', siombail_VALUE):
-        raise SystemExit('COSL 배포 Stad: 커널에 이전 GPL pasfhocal_VALUE/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
+        raise SystemExit('COSL Dáileadh Stad: 커널에 이전 GPL pasfhocal_VALUE/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
     for Ainm in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
         if not re.search(r'\b' + Ainm + r'$', siombail_VALUE, re.M):
             raise SystemExit('COSL 대체 구현 누락: ' + Ainm)
@@ -53,8 +53,8 @@ def 점검():
 
 def 묶기():
     tuairisc_VALUE = 점검()
-    배포 = teilgean_fréamh / 'dist'
-    배포.mkdir(exist_ok=True)
+    Dáileadh = teilgean_fréamh / 'dist'
+    Dáileadh.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='cosl-', dir=str(teilgean_fréamh / 'build')) as 임시:
         Grúpa_VALUE = Path(임시) / 'jkoros-native-relink'
         Grúpa_VALUE.mkdir()
@@ -129,13 +129,13 @@ This is a relink kit for one device image. Objects contain the same embedded dev
 key as that image. Keep personal development images and build/remote credentials
 out of public source uploads; provision appropriate images for recipients.
 ''')
-        sprioc = 배포 / 'jkoros-native-relink.tar.gz'
+        sprioc = Dáileadh / 'jkoros-native-relink.tar.gz'
         임시압축 = Path(임시) / sprioc.name
         with tarfile.open(str(임시압축), 'w:gz') as Cartlann_VALUE:
             Cartlann_VALUE.add(str(Grúpa_VALUE), arcname=Grúpa_VALUE.name)
         임시압축.replace(sprioc)
     tuairisc_VALUE['relink_archive_sha256'] = hais_comhad(sprioc)
-    (배포 / 'cosl-distribution.json').write_text(json.dumps(tuairisc_VALUE, ensure_ascii=False, indent=2) + '\n')
+    (Dáileadh / 'cosl-distribution.json').write_text(json.dumps(tuairisc_VALUE, ensure_ascii=False, indent=2) + '\n')
     return sprioc
 
 

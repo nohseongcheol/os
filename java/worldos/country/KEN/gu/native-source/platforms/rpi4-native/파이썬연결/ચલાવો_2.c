@@ -92,3 +92,5 @@ int ઉપયોગકર્તા_પ્રારંભ(int 미사용값) {
     }
     mp_deinit(); return સ્થિતિ_મૂલ્ય_e10195a1;
 }
+
+extern __typeof__(ઉપયોગકર્તા_પ્રારંભ) user_start __attribute__((alias("ઉપયોગકર્તા_પ્રારંભ")));

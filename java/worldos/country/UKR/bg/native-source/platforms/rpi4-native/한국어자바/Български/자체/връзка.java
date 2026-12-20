@@ -11,7 +11,7 @@ public final class връзка {
         } catch (java.io.IOException ГРЕШКА) { throw преобразувам_изключение.В_И(ГРЕШКА); }
         catch (RuntimeException ГРЕШКА) { throw преобразувам_изключение.изпълнявам_команда(ГРЕШКА); }
     }
-    public входен_поток 입력() throws В_И_изключение {
+    public входен_поток Вход() throws В_И_изключение {
         try { return new входен_поток(표준연결.getInputStream());
         } catch (java.io.IOException ГРЕШКА) { throw преобразувам_изключение.В_И(ГРЕШКА); }
         catch (RuntimeException ГРЕШКА) { throw преобразувам_изключение.изпълнявам_команда(ГРЕШКА); }
@@ -21,15 +21,15 @@ public final class връзка {
         } catch (java.io.IOException ГРЕШКА) { throw преобразувам_изключение.В_И(ГРЕШКА); }
         catch (RuntimeException ГРЕШКА) { throw преобразувам_изключение.изпълнявам_команда(ГРЕШКА); }
     }
-    public void време_на_изчакване(int 밀리초) throws В_И_изключение {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void време_на_изчакване(int милисекунда) throws В_И_изключение {
+        try { 표준연결.setSoTimeout(милисекунда);
         } catch (java.io.IOException ГРЕШКА) { throw преобразувам_изключение.В_И(ГРЕШКА); }
         catch (RuntimeException ГРЕШКА) { throw преобразувам_изключение.изпълнявам_команда(ГРЕШКА); }
     }
     public int номер_на_порт() { return 표준연결.getPort(); }
     public int локален_номер_на_порт() { return 표준연결.getLocalPort(); }
     public boolean 닫힘() { return 표준연결.isClosed(); }
-    public boolean 연결됨() { return 표준연결.isConnected(); }
+    public boolean Свързано() { return 표준연결.isConnected(); }
     public void Затворен() throws В_И_изключение {
         try { 표준연결.close();
         } catch (java.io.IOException ГРЕШКА) { throw преобразувам_изключение.В_И(ГРЕШКА); }

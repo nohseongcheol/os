@@ -13,7 +13,7 @@ public final class memori_Difaele {
     static int[] 참조수 = new int[파일수];
     static int[] 사용 = new int[16];
     static int[] setotwa = new int[16];
-    static int[] 위치 = new int[16];
+    static int[] felo = new int[16];
     static int[] mokgwa_mokgwa = new int[16];
     static int[] tsela = new int[64];
     static int tsela_boleele;
@@ -40,16 +40,16 @@ public final class memori_Difaele {
         for (int faele_tshupane = 0; faele_tshupane < 파일수; faele_tshupane++) if (이름길이[faele_tshupane] > 0 && 이름길이[faele_tshupane] == 정규길이 && 접두(leina, faele_tshupane * 64, 이름길이[faele_tshupane], 정규, 정규길이)) return faele_tshupane;
         return -1;
     }
-    public static int bula(int 플래그) {
-        if (tsela_boleele == 0 || (플래그 & ~0x6c3) != 0 || (플래그 & 3) == 3) return -22;
+    public static int bula(int Difolaga) {
+        if (tsela_boleele == 0 || (Difolaga & ~0x6c3) != 0 || (Difolaga & 3) == 3) return -22;
         for (int lupu_tshupane = 0; lupu_tshupane < tsela_boleele; lupu_tshupane++) if (tsela[lupu_tshupane] == 0) return -22;
-        if ((플래그 & 0x200) != 0 && (플래그 & 3) == 0) return -22;
-        int 결과 = fokotsa_ntsifatso_Boleng(); if (결과 < 0) return 결과;
+        if ((Difolaga & 0x200) != 0 && (Difolaga & 3) == 0) return -22;
+        int botso = fokotsa_ntsifatso_Boleng(); if (botso < 0) return botso;
         if (batla_Lenaneofaele(정규길이) >= 0) return -21;
-        결과 = 부모확인(); if (결과 < 0) return 결과;
+        botso = 부모확인(); if (botso < 0) return botso;
         int faele = batla_tsenyo();
-        if (faele >= 0 && (플래그 & 0xc0) == 0xc0) return -17;
-        if (faele < 0 && (플래그 & 0x40) == 0) return -2;
+        if (faele >= 0 && (Difolaga & 0xc0) == 0xc0) return -17;
+        if (faele < 0 && (Difolaga & 0x40) == 0) return -2;
         int 서술자 = -1;
         for (int lupu_tshupane = 0; lupu_tshupane < 16; lupu_tshupane++) if (사용[lupu_tshupane] == 0) { 서술자 = lupu_tshupane; break; }
         if (서술자 < 0) return -24;
@@ -60,8 +60,8 @@ public final class memori_Difaele {
             for (int lupu_tshupane = 0; lupu_tshupane < 정규길이; lupu_tshupane++) leina[faele * 64 + lupu_tshupane] = 정규[lupu_tshupane];
             boleele_Boleng[faele] = 0;
         }
-        if ((플래그 & 0x200) != 0) boleele_Boleng[faele] = 0;
-        사용[서술자] = 1; setotwa[서술자] = faele; 위치[서술자] = 0; mokgwa_mokgwa[서술자] = 플래그;
+        if ((Difolaga & 0x200) != 0) boleele_Boleng[faele] = 0;
+        사용[서술자] = 1; setotwa[서술자] = faele; felo[서술자] = 0; mokgwa_mokgwa[서술자] = Difolaga;
         참조수[faele]++;
         return 서술자 + 3;
     }
@@ -72,27 +72,27 @@ public final class memori_Difaele {
         int sebaka_tsenyo = netefatsa(서술자);
         if (sebaka_tsenyo < 0 || (mokgwa_mokgwa[sebaka_tsenyo] & 3) == 1) return -9;
         int faele = setotwa[sebaka_tsenyo];
-        if (위치[sebaka_tsenyo] >= boleele_Boleng[faele]) return 256; // EOF와 tota_tshedimosetso 0x00..0xff 구별
-        return 자료읽기(faele, 위치[sebaka_tsenyo]++);
+        if (felo[sebaka_tsenyo] >= boleele_Boleng[faele]) return 256; // EOF와 tota_tshedimosetso 0x00..0xff 구별
+        return 자료읽기(faele, felo[sebaka_tsenyo]++);
     }
     public static int kwala(int 서술자, int Boleng) {
         int sebaka_tsenyo = netefatsa(서술자);
         if (sebaka_tsenyo < 0 || (mokgwa_mokgwa[sebaka_tsenyo] & 3) == 0) return -9;
         int faele = setotwa[sebaka_tsenyo];
-        if ((mokgwa_mokgwa[sebaka_tsenyo] & 0x400) != 0) 위치[sebaka_tsenyo] = boleele_Boleng[faele];
-        if (위치[sebaka_tsenyo] >= 16384) return -28;
-        while (boleele_Boleng[faele] < 위치[sebaka_tsenyo]) kwala_tshedimosetso(faele, boleele_Boleng[faele]++, 0);
-        kwala_tshedimosetso(faele, 위치[sebaka_tsenyo]++, Boleng);
-        if (boleele_Boleng[faele] < 위치[sebaka_tsenyo]) boleele_Boleng[faele] = 위치[sebaka_tsenyo];
+        if ((mokgwa_mokgwa[sebaka_tsenyo] & 0x400) != 0) felo[sebaka_tsenyo] = boleele_Boleng[faele];
+        if (felo[sebaka_tsenyo] >= 16384) return -28;
+        while (boleele_Boleng[faele] < felo[sebaka_tsenyo]) kwala_tshedimosetso(faele, boleele_Boleng[faele]++, 0);
+        kwala_tshedimosetso(faele, felo[sebaka_tsenyo]++, Boleng);
+        if (boleele_Boleng[faele] < felo[sebaka_tsenyo]) boleele_Boleng[faele] = felo[sebaka_tsenyo];
         return 1;
     }
-    public static int 옮기기(int 서술자, int 거리, int 기준) {
+    public static int 옮기기(int 서술자, int kgala, int 기준) {
         int sebaka_tsenyo = netefatsa(서술자);
         if (sebaka_tsenyo < 0) return -9;
-        if (기준 < 0 || 기준 > 2 || 거리 < -16384 || 거리 > 16384) return -22;
-        int 새위치 = 거리 + (기준 == 0 ? 0 : 기준 == 1 ? 위치[sebaka_tsenyo] : boleele_Boleng[setotwa[sebaka_tsenyo]]);
+        if (기준 < 0 || 기준 > 2 || kgala < -16384 || kgala > 16384) return -22;
+        int 새위치 = kgala + (기준 == 0 ? 0 : 기준 == 1 ? felo[sebaka_tsenyo] : boleele_Boleng[setotwa[sebaka_tsenyo]]);
         if (새위치 < 0 || 새위치 > 16384) return -22;
-        위치[sebaka_tsenyo] = 새위치; return 새위치;
+        felo[sebaka_tsenyo] = 새위치; return 새위치;
     }
     public static int tswala(int 서술자) {
         int sebaka_tsenyo = netefatsa(서술자);
@@ -112,9 +112,9 @@ public final class memori_Difaele {
     }
     public static int 지우기() {
         if (tsela_boleele == 0) return -22;
-        int 결과 = fokotsa_ntsifatso_Boleng(); if (결과 < 0) return 결과;
+        int botso = fokotsa_ntsifatso_Boleng(); if (botso < 0) return botso;
         if (batla_Lenaneofaele(정규길이) >= 0) return -21;
-        결과 = 부모확인(); if (결과 < 0) return 결과;
+        botso = 부모확인(); if (botso < 0) return botso;
         int faele = batla_tsenyo();
         if (faele < 0) return -2;
         이름길이[faele] = 0; return 0; // 열려 있는 파일은 마지막 close까지 유지

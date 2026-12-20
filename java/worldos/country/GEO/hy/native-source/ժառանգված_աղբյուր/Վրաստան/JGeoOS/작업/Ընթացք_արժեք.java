@@ -67,10 +67,10 @@ public final class Ընթացք_արժեք {
         프로그램끝 = 새끝;
     }
 
-    public void 실행문맥설정(int Մեկնարկ_հասցե, String[] 인자, String[] 환경) {
+    public void 실행문맥설정(int Մեկնարկ_հասցե, String[] 인자, String[] Միջավայր) {
         실행시작주소 = Մեկնարկ_հասցե;
         실행인자 = 인자.clone();
-        환경값 = 환경.clone();
+        환경값 = Միջավայր.clone();
     }
 
     public int 실행시작주소() { return 실행시작주소; }

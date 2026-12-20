@@ -26,8 +26,8 @@ def jalankan():
         실행파일=KR_data/'Stream_VALUE.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/Stream_VALUE.c'),'-o',str(실행파일)])
         Jalankan_perintah('c-stream-queues',실행파일,[],'C posix-kor 연결형 komunikasi PASS')
-        Jalankan_perintah('korean-python',Tugas_akar/'예제/한글코딩/인사.py',['--include',str(Tugas_akar/'예제/한글코딩/Indonesia.py')],'안녕하세요 누리')
-        Jalankan_perintah('guest-korean-javac',Tugas_akar/'예제/한글코딩/인사.java',[],'안녕하세요 · total_VALUE=42')
+        Jalankan_perintah('korean-python',Tugas_akar/'misal/한글코딩/인사.py',['--include',str(Tugas_akar/'misal/한글코딩/Indonesia.py')],'안녕하세요 누리')
+        Jalankan_perintah('guest-korean-javac',Tugas_akar/'misal/한글코딩/인사.java',[],'안녕하세요 · total_VALUE=42')
         validasi_lapor['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(KR_data/'report.json').write_text(json.dumps(validasi_lapor,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':jalankan()

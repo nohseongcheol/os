@@ -6,10 +6,10 @@ final class CONVERT_izņēmums {
     private CONVERT_izņēmums() {}
     public static ievadizvade_izņēmums ievadizvade(java.io.IOException Kļūda) {
         if (Kļūda instanceof ievadizvade_izņēmums) return (ievadizvade_izņēmums)Kļūda;
-        if (Kļūda instanceof java.net.SocketTimeoutException) return new pagaidi_NOILGUMS_izņēmums("통신 대기시간을 넘었습니다.");
+        if (Kļūda instanceof java.net.SocketTimeoutException) return new pagaidi_NOILGUMS_izņēmums("sakars 대기시간을 넘었습니다.");
         if (Kļūda instanceof java.net.UnknownHostException) return new adrese_LOOKUP_izņēmums("주소를 확인할 numurs 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (Kļūda instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 COLUMN_VALUE numurs 없습니다.");
-        if (Kļūda instanceof java.net.SocketException) return new 통신예외("통신 Savienoties 작업 kļūme_VALUE: " + Kļūda.getMessage());
+        if (Kļūda instanceof java.net.SocketException) return new 통신예외("sakars Savienoties 작업 kļūme_VALUE: " + Kļūda.getMessage());
         return new ievadizvade_izņēmums("ievadizvade 작업 kļūme_VALUE: " + Kļūda.getMessage());
     }
     public static RuntimeException Izpildīt_komanda(RuntimeException Kļūda) {

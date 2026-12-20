@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -58,7 +58,7 @@ public class 통합시험 {
                 yoxlamaq(şrift_VALUE.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea mətn_qutusu = new JTextArea(Mətn);
                 mətn_qutusu.setFont(şrift_VALUE);
-                JFrame pəncərə = 화면.pəncərə("그래픽 təsdiqlə", mətn_qutusu, 800, 240);
+                JFrame pəncərə = ekran.pəncərə("그래픽 təsdiqlə", mətn_qutusu, 800, 240);
                 BufferedImage rəsm_VALUE = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = rəsm_VALUE.createGraphics();
                 pəncərə.paint(붓); 붓.dispose();

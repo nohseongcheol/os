@@ -22,10 +22,10 @@ def Create_vzdialený(akcia_koreň, kompilátor_nástroj, Archív_nástroj, Nast
     Argumenty = Nastavenia + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', akcia_koreň / 'vzdialený_VALUE', '-I', Výstup, '-I', 보안셸,
                     '-I', heslo_VALUE / 'inc', '-I', heslo_VALUE / 'src', '-isystem', '/usr/include/newlib']
-    def BIND_účastník(Názov, cesta_Zoznam, 접두):
+    def BIND_účastník(Názov, cesta_Zoznam, Predpona):
         목적들 = []
         for Cesta in cesta_Zoznam:
-            cieľ_VALUE = Výstup / (접두 + Cesta.stem + '.o')
+            cieľ_VALUE = Výstup / (Predpona + Cesta.stem + '.o')
             Vykonať_príkaz([kompilátor_nástroj] + Argumenty + ['-c', Cesta, '-o', cieľ_VALUE])
             목적들.append(cieľ_VALUE)
         with tempfile.TemporaryDirectory(dir=str(Výstup)) as 임시:

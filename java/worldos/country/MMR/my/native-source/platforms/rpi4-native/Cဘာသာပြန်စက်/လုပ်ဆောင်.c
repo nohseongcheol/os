@@ -1,4 +1,4 @@
-#include "../명명/စက်ချိတ်အမည်များ.h"
+#include "../အမည်ပေးခြင်း/စက်ချိတ်အမည်များ.h"
 #include "ခေါ်လုပ်.h"
 #include "libtcc.h"
 #include "stdio.h"

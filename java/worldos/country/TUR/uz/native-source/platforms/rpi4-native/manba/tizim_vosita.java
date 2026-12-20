@@ -74,9 +74,9 @@ public final class tizim_vosita {
         }
         단말.Yozish("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
-    static boolean bir_daqiqa_holat(int 밀리초) {
-        int Bajarish=yozuv_taxtasi.밀리초();
-        while(yozuv_taxtasi.밀리초()-Bajarish<밀리초) {
+    static boolean bir_daqiqa_holat(int millisoniya) {
+        int Bajarish=yozuv_taxtasi.millisoniya();
+        while(yozuv_taxtasi.millisoniya()-Bajarish<millisoniya) {
             if(셸입출력.대화가능()!=0){int belgi_VALUE=yozuv_taxtasi.직렬읽기();if(belgi_VALUE==3 || belgi_VALUE=='q' || belgi_VALUE=='Q' || belgi_VALUE==27 || belgi_VALUE==-4096)return false;}
             yozuv_taxtasi.YIELD_CPU();
         }
@@ -87,29 +87,29 @@ public final class tizim_vosita {
         for(int holat_INDEX=1;holat_INDEX<element_COUNT();holat_INDEX++) {
             if(같음(holat_INDEX,"-c")){횟수=raqam_VALUE(++holat_INDEX,100);if(횟수<1){to_xtab_qolish_VALUE("ping: -c 1..100");return;}}
             else if(같음(holat_INDEX,"-W")){제한=raqam_VALUE(++holat_INDEX,10);if(제한<1){to_xtab_qolish_VALUE("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(nishon<0)nishon=holat_INDEX;else{to_xtab_qolish_VALUE("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(nishon<0)nishon=holat_INDEX;else{to_xtab_qolish_VALUE("사용법: ping [-c 횟수] [-W soniya] IPv4");return;}
         }
         if(nishon<0 || !주소읽기(nishon)){to_xtab_qolish_VALUE("ping: an IPv4 address is required (DNS is not configured)");return;}
         int manzil=manzil_VALUE, 보낸수=0, RECEIVED_COUNT=0, 누적=0, 최솟값=100000, 최댓값=0;
         단말.Yozish("PING ");yozmoq_manzil(manzil);단말.Yozish(" 32 ICMP bytes\n");
-        boolean 계속=true;
-        for(int tartib_VALUE=1;tartib_VALUE<=횟수 && 계속;tartib_VALUE++) {
+        boolean Davom_etish=true;
+        for(int tartib_VALUE=1;tartib_VALUE<=횟수 && Davom_etish;tartib_VALUE++) {
             int 처리값=yozuv_taxtasi.응답보내기(manzil,tartib_VALUE);
             if(처리값<0){Xato(처리값);break;}보낸수++;
-            int Bajarish=yozuv_taxtasi.밀리초();
-            while(yozuv_taxtasi.응답읽기(0)==-11 && yozuv_taxtasi.밀리초()-Bajarish<제한)if(!bir_daqiqa_holat(1)){계속=false;break;}
-            if(!계속)break;
+            int Bajarish=yozuv_taxtasi.millisoniya();
+            while(yozuv_taxtasi.응답읽기(0)==-11 && yozuv_taxtasi.millisoniya()-Bajarish<제한)if(!bir_daqiqa_holat(1)){Davom_etish=false;break;}
+            if(!Davom_etish)break;
             if(yozuv_taxtasi.응답읽기(0)==0){
                 int TIME_VALUE=yozuv_taxtasi.응답읽기(1);RECEIVED_COUNT++;누적+=TIME_VALUE;if(TIME_VALUE<최솟값)최솟값=TIME_VALUE;if(TIME_VALUE>최댓값)최댓값=TIME_VALUE;
                 단말.Yozish("32 bytes from ");yozmoq_manzil(manzil);단말.Yozish(" seq=");단말.수(tartib_VALUE);단말.Yozish(" ttl=");단말.수(yozuv_taxtasi.응답읽기(2));단말.Yozish(" time=");단말.수(TIME_VALUE);단말.Yozish(" ms\n");
             }else{단말.Yozish("Request timeout seq=");단말.수(tartib_VALUE);단말.문자(10);}
-            if(tartib_VALUE<횟수)계속=bir_daqiqa_holat(200);
+            if(tartib_VALUE<횟수)Davom_etish=bir_daqiqa_holat(200);
         }
         단말.수(보낸수);단말.Yozish(" transmitted, ");단말.수(RECEIVED_COUNT);단말.Yozish(" received, ");단말.수(보낸수==0?100:(보낸수-RECEIVED_COUNT)*100/보낸수);단말.Yozish("% packet loss\n");
         if(RECEIVED_COUNT>0){단말.Yozish("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/RECEIVED_COUNT);단말.문자('/');단말.수(최댓값);단말.Yozish(" ms\n");}
-        명령해석기.o_lchov=계속?(RECEIVED_COUNT==0?1:0):130;
+        명령해석기.o_lchov=Davom_etish?(RECEIVED_COUNT==0?1:0):130;
     }
-    static void ko_rsatmoq_harakat() { 단말.Yozish("up ");단말.수(yozuv_taxtasi.밀리초()/1000);단말.Yozish(" seconds\n"); }
+    static void ko_rsatmoq_harakat() { 단말.Yozish("up ");단말.수(yozuv_taxtasi.millisoniya()/1000);단말.Yozish(" seconds\n"); }
     static void ko_rsatmoq_Xotira() {
         수항목("ARM RAM KiB (firmware): ",yozuv_taxtasi.so_rov_tizim(0,0));
         수항목("Kernel image+BSS+stack KiB: ",yozuv_taxtasi.so_rov_tizim(1,0));
@@ -123,7 +123,7 @@ public final class tizim_vosita {
     }
     static void ko_rsatmoq_Tasks() {
         단말.Yozish("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.Yozish("1 - RUN - - ");단말.수(yozuv_taxtasi.밀리초());단말.Yozish(" kernel/shell\n");
+        단말.Yozish("1 - RUN - - ");단말.수(yozuv_taxtasi.millisoniya());단말.Yozish(" kernel/shell\n");
         for(int INDEX=1;INDEX<3;INDEX++)if(yozuv_taxtasi.vazifa_holat(INDEX)>0){단말.수(INDEX+1);단말.Yozish(" - READY 64 - - kernel-task\n");}
         for(int INDEX=0;INDEX<4;INDEX++){
             int holat_VALUE_e10195a1=yozuv_taxtasi.so_rov_tizim(20,INDEX);if(holat_VALUE_e10195a1==0)continue;
@@ -153,7 +153,7 @@ public final class tizim_vosita {
     }
     static void ko_rsatmoq_yordam() {
         단말.Yozish("--- Network / system commands ---\n");
-        for(int INDEX=0;INDEX<12;INDEX++){단말.Yozish(표준말(INDEX));단말.Yozish(" / ");단말.Yozish(관리명령.Word_SMS(INDEX));단말.Yozish(" : ");단말.Yozish(관리명령.설명(INDEX));단말.문자(10);}
+        for(int INDEX=0;INDEX<12;INDEX++){단말.Yozish(표준말(INDEX));단말.Yozish(" / ");단말.Yozish(관리명령.Word_SMS(INDEX));단말.Yozish(" : ");단말.Yozish(관리명령.Taʼrif(INDEX));단말.문자(10);}
         단말.Yozish("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.Yozish("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.Yozish("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

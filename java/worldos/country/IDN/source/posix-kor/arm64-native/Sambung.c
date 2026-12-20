@@ -11,74 +11,74 @@ extern int32_t jfs_unlink(void);
 extern int32_t jfs_truncate(int32_t, int32_t);
 extern int32_t jfs_size(int32_t);
 
-static int result(int value) {
-    if (value < 0) { nomor_kesalahan = -value; return -1; }
-    return value;
+static int result(int VALUE) {
+    if (VALUE < 0) { nomor_kesalahan = -VALUE; return -1; }
+    return VALUE;
 }
-static int path_set(const char *path) {
-    if (!path) return result(-14);
-    size_t length = 0;
-    while (length < 64 && path[length]) length++;
-    if (result(jfs_path_start((int32_t)length)) < 0) return -1;
-    for (size_t i = 0; i < length; i++)
-        if (result(jfs_path_byte(i, (unsigned char)path[i])) < 0) return -1;
+static int kirimJalurKeKernel(const char *jalur) {
+    if (!jalur) return result(-14);
+    size_t panjang_VALUE = 0;
+    while (panjang_VALUE < 64 && jalur[panjang_VALUE]) panjang_VALUE++;
+    if (result(jfs_path_start((int32_t)panjang_VALUE)) < 0) return -1;
+    for (size_t subskrip_VALUE = 0; subskrip_VALUE < panjang_VALUE; subskrip_VALUE++)
+        if (result(jfs_path_byte(subskrip_VALUE, (unsigned char)jalur[subskrip_VALUE])) < 0) return -1;
     return 0;
 }
-int pk_open(const char *path, int flags, ...) {
+int buat_file(const char *jalur, int buat_Pengaturan, ...) {
     // saat_ini_item 파일에는 izin 메타데이터가 없다. 가변 mode 인수는 저장하지 않는다.
-    if (path_set(path) < 0) return -1;
-    return result(jfs_open(flags));
+    if (kirimJalurKeKernel(jalur) < 0) return -1;
+    return result(jfs_open(buat_Pengaturan));
 }
-입출력결과형 pk_read(int fd, void *buffer, size_t count) {
-    if (count > INTPTR_MAX) return result(-22);
-    if (!buffer && count) return result(-14);
-    if (!count) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
-    unsigned char *p = buffer;
-    size_t done = 0;
-    while (done < count) {
-        int value = jfs_read(fd);
-        if (value < 0) return done ? (입출력결과형)done : result(value);
-        if (value == 256) break;
-        p[done++] = value;
+입출력결과형 파일자료읽기(int fd, void *data, size_t byte_COUNT) {
+    if (byte_COUNT > INTPTR_MAX) return result(-22);
+    if (!data && byte_COUNT) return result(-14);
+    if (!byte_COUNT) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
+    unsigned char *data_posisi = data;
+    size_t Selesai_COUNT = 0;
+    while (Selesai_COUNT < byte_COUNT) {
+        int VALUE = jfs_read(fd);
+        if (VALUE < 0) return Selesai_COUNT ? (입출력결과형)Selesai_COUNT : result(VALUE);
+        if (VALUE == 256) break;
+        data_posisi[Selesai_COUNT++] = VALUE;
     }
-    return done;
+    return Selesai_COUNT;
 }
-입출력결과형 pk_write(int fd, const void *buffer, size_t count) {
-    if (count > INTPTR_MAX) return result(-22);
-    if (!buffer && count) return result(-14);
-    if (!count) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
-    const unsigned char *p = buffer;
-    size_t done = 0;
-    while (done < count) {
-        int value = jfs_write(fd, p[done]);
-        if (value < 0) return done ? (입출력결과형)done : result(value);
-        done++;
+입출력결과형 tulis_file_data(int fd, const void *data, size_t byte_COUNT) {
+    if (byte_COUNT > INTPTR_MAX) return result(-22);
+    if (!data && byte_COUNT) return result(-14);
+    if (!byte_COUNT) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
+    const unsigned char *data_posisi = data;
+    size_t Selesai_COUNT = 0;
+    while (Selesai_COUNT < byte_COUNT) {
+        int VALUE = jfs_write(fd, data_posisi[Selesai_COUNT]);
+        if (VALUE < 0) return Selesai_COUNT ? (입출력결과형)Selesai_COUNT : result(VALUE);
+        Selesai_COUNT++;
     }
-    return done;
+    return Selesai_COUNT;
 }
-int pk_close(int fd) { return result(jfs_close(fd)); }
-file_OFFSET_TYPE pk_lseek(int fd, file_OFFSET_TYPE offset, int origin) {
-    if (offset < -16384 || offset > 16384) return result(-22);
-    return result(jfs_seek(fd, (int32_t)offset, origin));
+int Tutup_file(int fd) { return result(jfs_close(fd)); }
+file_OFFSET_TYPE cari_file(int fd, file_OFFSET_TYPE OFFSET_VALUE, int origin) {
+    if (OFFSET_VALUE < -16384 || OFFSET_VALUE > 16384) return result(-22);
+    return result(jfs_seek(fd, (int32_t)OFFSET_VALUE, origin));
 }
-int pk_unlink(const char *path) { return path_set(path) < 0 ? -1 : result(jfs_unlink()); }
-int pk_ftruncate(int fd, file_OFFSET_TYPE size) {
-    if (size < 0 || size > 16384) return result(-22);
-    return result(jfs_truncate(fd, (int32_t)size));
+int hapus_file_entri_nama(const char *jalur) { return kirimJalurKeKernel(jalur) < 0 ? -1 : result(jfs_unlink()); }
+int set_file_panjang(int fd, file_OFFSET_TYPE Ukuran) {
+    if (Ukuran < 0 || Ukuran > 16384) return result(-22);
+    return result(jfs_truncate(fd, (int32_t)Ukuran));
 }
-int pk_fsync(int fd) {
+int penerapan_Files(int fd) {
     if (result(jfs_size(fd)) < 0) return -1;
     return result(-38); // ENOSYS: RAM 내용이 디스크에 저장되었다고 FALSE_VALUE 응답하지 않는다.
 }
-int pk_size(int fd) { return result(jfs_size(fd)); }
+int ukuran_file(int fd) { return result(jfs_size(fd)); }
 
 /* berkas 함수도 독립된 Indonesia fungsi_VALUE 심볼로 제공한다. */
-int buat_file(const char *jalur,int metode_MODE,...) { return pk_open(jalur,metode_MODE); }
-입출력결과형 파일자료읽기(int berkas,void *data,size_t item_COUNT) { return pk_read(berkas,data,item_COUNT); }
-입출력결과형 tulis_file_data(int berkas,const void *data,size_t item_COUNT) { return pk_write(berkas,data,item_COUNT); }
-int Tutup_file(int berkas) { return pk_close(berkas); }
-file_OFFSET_TYPE cari_file(int berkas,file_OFFSET_TYPE 거리,int Tugas_akar) { return pk_lseek(berkas,거리,Tugas_akar); }
-int hapus_file_entri_nama(const char *jalur) { return pk_unlink(jalur); }
-int set_file_panjang(int berkas,file_OFFSET_TYPE Ukuran) { return pk_ftruncate(berkas,Ukuran); }
-int penerapan_Files(int berkas) { return pk_fsync(berkas); }
-int ukuran_file(int berkas) { return pk_size(berkas); }
+int pk_open(const char *jalur,int metode_MODE,...) { return buat_file(jalur,metode_MODE); }
+입출력결과형 pk_read(int berkas,void *data,size_t item_COUNT) { return 파일자료읽기(berkas,data,item_COUNT); }
+입출력결과형 pk_write(int berkas,const void *data,size_t item_COUNT) { return tulis_file_data(berkas,data,item_COUNT); }
+int pk_close(int berkas) { return Tutup_file(berkas); }
+file_OFFSET_TYPE pk_lseek(int berkas,file_OFFSET_TYPE jarak,int Tugas_akar) { return cari_file(berkas,jarak,Tugas_akar); }
+int pk_unlink(const char *jalur) { return hapus_file_entri_nama(jalur); }
+int pk_ftruncate(int berkas,file_OFFSET_TYPE Ukuran) { return set_file_panjang(berkas,Ukuran); }
+int pk_fsync(int berkas) { return penerapan_Files(berkas); }
+int pk_size(int berkas) { return ukuran_file(berkas); }

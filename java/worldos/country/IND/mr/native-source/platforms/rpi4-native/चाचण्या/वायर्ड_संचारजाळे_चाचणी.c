@@ -52,3 +52,5 @@ int main(void){
     भौतिक_क्रिया=0;assert(भौतिक_स्थानांतर(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(बोर्ड_मिलिसेकंद) board_millis __attribute__((alias("बोर्ड_मिलिसेकंद")));

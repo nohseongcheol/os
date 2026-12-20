@@ -21,7 +21,7 @@ public final class ᎠᏂᎩᏍᎩ_ᏧᎬᏩᎶᏗᏯ {
     public static native void ᎭᏛᏅᎢᏍᏓ_ᎬᏗᏍᎩ_ᎬᏙᏗ();
     public static native void ᎬᏗᏍᎩ_ᎯᎵᎦᎵᏯ_ᏕᎦᎸᏛᎢ();
     public static native int ᎠᎢᏎᏍᏗ_ᎬᏗᏍᎩ_ᎬᏙᏗ(int Ꭵ_ᎧᏁᏉᎢᏍᏙᏗ_ᎪᏪᎵ_ᏫᏗᎦᏅᏗ, int 스택주소);
-    public static native int 밀리초();
+    public static native int ᏌᏉ_ᎢᏯᎦᎨᎵᏁᎢ_ᎠᏎᏢ();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

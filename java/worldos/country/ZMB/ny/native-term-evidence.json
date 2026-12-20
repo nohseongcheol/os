@@ -38,5 +38,348 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "도구": "zida",
+      "기계": "makina",
+      "둘": "wiri",
+      "언어": "chinenero",
+      "이름": "dzina",
+      "이유": "chifukwa",
+      "하나": "modzi",
+      "가운데": "mkati",
+      "단어": "liwu",
+      "소유자": "mwini",
+      "속도": "kuthamanga",
+      "위치": "nyota",
+      "test_낱말": "test_liwu",
+      "test_언어": "test_chinenero",
+      "계속": "kupitiliza",
+      "길이": "Utali",
+      "내려받기": "Tsitsani",
+      "다음": "kena",
+      "닫기": "Tsekani",
+      "뒤로": "Kubwerera",
+      "설정": "Zokonda",
+      "성공": "kukwanilitsa",
+      "자바": "Java",
+      "저장": "Sungani",
+      "크기": "Kukula",
+      "파이썬": "Python",
+      "판번호": "Mtundu"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "mkati",
+      "wikt-native/Chichewa",
+      {
+        "entry_language": "Chichewa",
+        "form": "*mʊ̀kàtɪ́",
+        "language": "bnt-pro",
+        "relation": "inherited"
+      }
+    ],
+    "계속": [
+      "kupitiliza",
+      "commonvoice/ny/pages/contribute/common.ftl#continue"
+    ],
+    "기계": [
+      "makina",
+      "wikt/machine"
+    ],
+    "길이": [
+      "Utali",
+      "commonvoice/ny/pages/guidelines.ftl#adding-sentences-subheader-length"
+    ],
+    "내려받기": [
+      "Tsitsani",
+      "commonvoice/ny/pages/datasets.ftl#download"
+    ],
+    "다음": [
+      "kena",
+      "commonvoice/ny/pages/demo.ftl#card-button-next"
+    ],
+    "단어": [
+      "liwu",
+      "wikt-native/Chichewa",
+      {
+        "entry_language": "Chichewa",
+        "form": "*ìjʊ́ì",
+        "language": "bnt-pro",
+        "relation": "inherited"
+      }
+    ],
+    "닫기": [
+      "Tsekani",
+      "commonvoice/ny/pages/profile/info.ftl#profile-close"
+    ],
+    "도구": [
+      "zida",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "wiri",
+      "wikt/two"
+    ],
+    "뒤로": [
+      "Kubwerera",
+      "commonvoice/ny/pages/demo.ftl#card-button-back"
+    ],
+    "설정": [
+      "Zokonda",
+      "commonvoice/ny/pages/profile/info.ftl#settings"
+    ],
+    "성공": [
+      "kukwanilitsa",
+      "commonvoice/ny/pages/contribute/common.ftl#success"
+    ],
+    "소유자": [
+      "mwini",
+      "wikt-native/Chichewa",
+      {
+        "entry_language": "Chichewa",
+        "form": "*mʊ̀jéné",
+        "language": "bnt-pro",
+        "relation": "inherited"
+      }
+    ],
+    "속도": [
+      "kuthamanga",
+      "wikt-native/Chichewa"
+    ],
+    "언어": [
+      "chinenero",
+      "wikt/language"
+    ],
+    "위치": [
+      "nyota",
+      "wikt-native/Chichewa",
+      {
+        "entry_language": "Chichewa",
+        "form": "*nyóòta",
+        "language": "bnt-pro",
+        "relation": "inherited"
+      }
+    ],
+    "이름": [
+      "dzina",
+      "wikt/name",
+      {
+        "entry_language": "Chichewa",
+        "form": "*ìjínà",
+        "language": "bnt-pro",
+        "relation": "inherited"
+      }
+    ],
+    "이유": [
+      "chifukwa",
+      "wikt/reason"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Sungani",
+      "commonvoice/ny/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "크기": [
+      "Kukula",
+      "commonvoice/ny/pages/datasets.ftl#size"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Mtundu",
+      "commonvoice/ny/pages/datasets.ftl#dataset-version"
+    ],
+    "하나": [
+      "-modzi",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Chichewa/mkati": {
+      "url": "https://en.wiktionary.org/wiki/mkati#Chichewa",
+      "language": "ny"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "commonvoice/ny/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ny/pages/contribute/common.ftl"
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "commonvoice/ny/pages/guidelines.ftl#adding-sentences-subheader-length": {
+      "key": "adding-sentences-subheader-length",
+      "english": "Length",
+      "korean": "길이",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ny/pages/guidelines.ftl"
+    },
+    "commonvoice/ny/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ny/pages/datasets.ftl"
+    },
+    "commonvoice/ny/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ny/pages/demo.ftl"
+    },
+    "wikt-native/Chichewa/liwu": {
+      "url": "https://en.wiktionary.org/wiki/liwu#Chichewa",
+      "language": "ny"
+    },
+    "commonvoice/ny/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ny/pages/profile/info.ftl"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "commonvoice/ny/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ny/pages/demo.ftl"
+    },
+    "commonvoice/ny/pages/profile/info.ftl#settings": {
+      "key": "settings",
+      "english": "Settings",
+      "korean": "설정",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ny/pages/profile/info.ftl"
+    },
+    "commonvoice/ny/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ny/pages/contribute/common.ftl"
+    },
+    "wikt-native/Chichewa/mwini": {
+      "url": "https://en.wiktionary.org/wiki/mwini#Chichewa",
+      "language": "ny"
+    },
+    "wikt-native/Chichewa/kuthamanga": {
+      "url": "https://en.wiktionary.org/wiki/kuthamanga#Chichewa",
+      "language": "ny"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt-native/Chichewa/nyota": {
+      "url": "https://en.wiktionary.org/wiki/nyota#Chichewa",
+      "language": "ny"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "wikt/reason": {
+      "url": "https://en.wiktionary.org/wiki/reason#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/ny/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ny/pages/profile/info.ftl"
+    },
+    "commonvoice/ny/pages/datasets.ftl#size": {
+      "key": "size",
+      "english": "Size",
+      "korean": "크기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ny/pages/datasets.ftl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "commonvoice/ny/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ny/pages/datasets.ftl"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_liwu",
+      "subject_role": "단어",
+      "attestation": [
+        "liwu",
+        "wikt-native/Chichewa",
+        {
+          "entry_language": "Chichewa",
+          "form": "*ìjʊ́ì",
+          "language": "bnt-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Chichewa/liwu": {
+          "url": "https://en.wiktionary.org/wiki/liwu#Chichewa",
+          "language": "ny"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_chinenero",
+      "subject_role": "언어",
+      "attestation": [
+        "chinenero",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

@@ -12,49 +12,49 @@ public final class sayfa_yönetici {
     private static final class sayfa_değer {
         private byte[] veri = new byte[sayfa_boyutu];
         private int Başvuru_BAĞ_DEĞ_SAY = 1;
-        private boolean 쓰기가능 = true;
-        private boolean 쓰기시복사;
+        private boolean yazabilirMi = true;
+        private boolean yazarkenKopyala;
     }
 
     public static final class adres_alanı {
         private final Map<Integer, sayfa_değer> sayfa_tablo = new HashMap<Integer, sayfa_değer>();
     }
 
-    public adres_alanı 새주소공간() {
+    public adres_alanı yeniAdresAlanı() {
         return new adres_alanı();
     }
 
-    public void MAP_sayfa(adres_alanı ADRES_bölge, int sanal_adres, boolean 쓰기가능) {
-        int Dizin = 쪽번호(sanal_adres);
-        sayfa_değer 새쪽 = new sayfa_değer();
-        새쪽.쓰기가능 = 쓰기가능;
-        ADRES_bölge.sayfa_tablo.put(Integer.valueOf(Dizin), 새쪽);
+    public void MAP_sayfa(adres_alanı ADRES_bölge, int sanal_adres, boolean yazabilirMi) {
+        int Dizin = sayfaNumarası(sanal_adres);
+        sayfa_değer yeniSayfa = new sayfa_değer();
+        yeniSayfa.yazabilirMi = yazabilirMi;
+        ADRES_bölge.sayfa_tablo.put(Integer.valueOf(Dizin), yeniSayfa);
     }
 
-    public adres_alanı 쓰기시복사복제(adres_alanı 원본) {
-        adres_alanı 복제본 = new adres_alanı();
-        for (Map.Entry<Integer, sayfa_değer> girdi_değer : 원본.sayfa_tablo.entrySet()) {
+    public adres_alanı yazarkenKopyalamaİleÇoğalt(adres_alanı asıl) {
+        adres_alanı çoğaltılanDeğer = new adres_alanı();
+        for (Map.Entry<Integer, sayfa_değer> girdi_değer : asıl.sayfa_tablo.entrySet()) {
             sayfa_değer Paylaşılan_sayfa = girdi_değer.getValue();
             Paylaşılan_sayfa.Başvuru_BAĞ_DEĞ_SAY++;
-            if (Paylaşılan_sayfa.쓰기가능) {
-                Paylaşılan_sayfa.쓰기가능 = false;
-                Paylaşılan_sayfa.쓰기시복사 = true;
+            if (Paylaşılan_sayfa.yazabilirMi) {
+                Paylaşılan_sayfa.yazabilirMi = false;
+                Paylaşılan_sayfa.yazarkenKopyala = true;
             }
-            복제본.sayfa_tablo.put(girdi_değer.getKey(), Paylaşılan_sayfa);
+            çoğaltılanDeğer.sayfa_tablo.put(girdi_değer.getKey(), Paylaşılan_sayfa);
         }
-        return 복제본;
+        return çoğaltılanDeğer;
     }
 
-    public byte 바이트읽기(adres_alanı ADRES_bölge, int sanal_adres) {
+    public byte baytDeğeriniOku(adres_alanı ADRES_bölge, int sanal_adres) {
         sayfa_değer hedef = BUL_sayfa(ADRES_bölge, sanal_adres);
         return hedef.veri[Math.floorMod(sanal_adres, sayfa_boyutu)];
     }
 
     public void yazma_bayt_değer(adres_alanı ADRES_bölge, int sanal_adres, byte değer) {
-        int Dizin = 쪽번호(sanal_adres);
+        int Dizin = sayfaNumarası(sanal_adres);
         sayfa_değer hedef = BUL_sayfa(ADRES_bölge, sanal_adres);
-        if (!hedef.쓰기가능) {
-            if (!hedef.쓰기시복사) {
+        if (!hedef.yazabilirMi) {
+            if (!hedef.yazarkenKopyala) {
                 throw new IllegalStateException("Okuma 전용 쪽입니다.");
             }
             hedef = açmak_Özel_sayfa(ADRES_bölge, Dizin, hedef);
@@ -67,13 +67,13 @@ public final class sayfa_yönetici {
             throw new IllegalArgumentException("크기가 음수입니다.");
         }
         int Bitiş_ADRES = Math.addExact(Start_ADRES, Boyut);
-        for (int ADRES = Start_ADRES; ADRES < Bitiş_ADRES; ADRES = (쪽번호(ADRES) + 1) * sayfa_boyutu) {
-            int Dizin = 쪽번호(ADRES);
+        for (int ADRES = Start_ADRES; ADRES < Bitiş_ADRES; ADRES = (sayfaNumarası(ADRES) + 1) * sayfa_boyutu) {
+            int Dizin = sayfaNumarası(ADRES);
             sayfa_değer hedef = BUL_sayfa(ADRES_bölge, ADRES);
-            if (hedef.쓰기시복사) {
+            if (hedef.yazarkenKopyala) {
                 açmak_Özel_sayfa(ADRES_bölge, Dizin, hedef);
             } else {
-                hedef.쓰기가능 = true;
+                hedef.yazabilirMi = true;
             }
         }
     }
@@ -87,22 +87,22 @@ public final class sayfa_yönetici {
     private sayfa_değer açmak_Özel_sayfa(adres_alanı ADRES_bölge, int Dizin, sayfa_değer Paylaşılan_sayfa) {
         sayfa_değer Özel_sayfa = new sayfa_değer();
         Özel_sayfa.veri = Arrays.copyOf(Paylaşılan_sayfa.veri, Paylaşılan_sayfa.veri.length);
-        Özel_sayfa.쓰기가능 = true;
-        Özel_sayfa.쓰기시복사 = false;
+        Özel_sayfa.yazabilirMi = true;
+        Özel_sayfa.yazarkenKopyala = false;
         Paylaşılan_sayfa.Başvuru_BAĞ_DEĞ_SAY--;
         ADRES_bölge.sayfa_tablo.put(Integer.valueOf(Dizin), Özel_sayfa);
         return Özel_sayfa;
     }
 
     private sayfa_değer BUL_sayfa(adres_alanı ADRES_bölge, int ADRES) {
-        sayfa_değer hedef = ADRES_bölge.sayfa_tablo.get(Integer.valueOf(쪽번호(ADRES)));
+        sayfa_değer hedef = ADRES_bölge.sayfa_tablo.get(Integer.valueOf(sayfaNumarası(ADRES)));
         if (hedef == null) {
             throw new IllegalStateException("연결되지 않은 가상 주소입니다.");
         }
         return hedef;
     }
 
-    private int 쪽번호(int ADRES) {
+    private int sayfaNumarası(int ADRES) {
         if (ADRES < 0) {
             throw new IllegalArgumentException("주소가 음수입니다.");
         }

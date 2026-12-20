@@ -7,14 +7,14 @@ public final class 명령해석기 {
     static boolean 앞줄;
     static void 원바이트(int ajutuu) { 보드.직렬쓰기(ajutuu); }
     static int 줄읽기() { return liinia_anaatülü.읽기(); }
-    static boolean 나누기(int 크기) {
+    static boolean 나누기(int Ajaꞌapüin) {
         int 위치 = 0, 끝 = 0; 토큰수 = 0;
-        while (위치 < 크기) {
-            while (위치 < 크기 && (liinia[위치] == 32 || liinia[위치] == 9)) 위치++;
-            if (위치 == 크기) break;
+        while (위치 < Ajaꞌapüin) {
+            while (위치 < Ajaꞌapüin && (liinia[위치] == 32 || liinia[위치] == 9)) 위치++;
+            if (위치 == Ajaꞌapüin) break;
             if (토큰수 == 16) { 단말.ashajaa("aluwataaya akatajaa_ajutuu: 인수가 너무 많습니다\n"); return false; }
             시작점[토큰수] = 끝; int 인용 = 0;
-            while (위치 < 크기) {
+            while (위치 < Ajaꞌapüin) {
                 int ajutuu = liinia[위치++];
                 if (인용 == 0 && (ajutuu == 32 || ajutuu == 9)) break;
                 if (ajutuu == 인용) { 인용 = 0; continue; }
@@ -62,20 +62,20 @@ public final class 명령해석기 {
         편집이름길이 = akaliaa_ajutuu[1];
         for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < 편집이름길이; eitawaakualü_ee_iyatialujuna++) 편집이름[eitawaakualü_ee_iyatialujuna] = 토큰[시작점[1] + eitawaakualü_ee_iyatialujuna];
         단말.ashajaa("EDIT: anaajaalaa 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
-        int 크기 = 0;
+        int Ajaꞌapüin = 0;
         while (true) {
             단말.ashajaa("edit> "); int 입력 = 줄읽기();
             if (입력 < 0) { 단말.ashajaa("EDIT CANCELLED\n"); return; }
             if (입력 == 1 && liinia[0] == '.') break;
-            if (입력 + 1 > 편집내용.length - 크기) { 단말.ashajaa("EDIT CANCELLED: file too large\n"); return; }
-            for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < 입력; eitawaakualü_ee_iyatialujuna++) 편집내용[크기++] = liinia[eitawaakualü_ee_iyatialujuna];
-            편집내용[크기++] = 10;
+            if (입력 + 1 > 편집내용.length - Ajaꞌapüin) { 단말.ashajaa("EDIT CANCELLED: file too large\n"); return; }
+            for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < 입력; eitawaakualü_ee_iyatialujuna++) 편집내용[Ajaꞌapüin++] = liinia[eitawaakualü_ee_iyatialujuna];
+            편집내용[Ajaꞌapüin++] = 10;
         }
         기억파일.wopu_a_ttaaleemüin_achuwalaa(편집이름길이);
         for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < 편집이름길이; eitawaakualü_ee_iyatialujuna++) 기억파일.wopu_a_ttaaleemüin_waai(eitawaakualü_ee_iyatialujuna, 편집이름[eitawaakualü_ee_iyatialujuna]);
         int anaajaalaa = 기억파일.열기(577); if (anaajaalaa < 0) { ajachitia(anaajaalaa); return; }
-        for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < 크기; eitawaakualü_ee_iyatialujuna++) 기억파일.ashajaa(anaajaalaa, 편집내용[eitawaakualü_ee_iyatialujuna]);
-        기억파일.asürülaa(anaajaalaa); 단말.ashajaa("SAVED "); 단말.수(크기); 단말.ashajaa("waai_ajutuu(주기억 anaajaalaa)\n");
+        for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < Ajaꞌapüin; eitawaakualü_ee_iyatialujuna++) 기억파일.ashajaa(anaajaalaa, 편집내용[eitawaakualü_ee_iyatialujuna]);
+        기억파일.asürülaa(anaajaalaa); 단말.ashajaa("SAVED "); 단말.수(Ajaꞌapüin); 단말.ashajaa("waai_ajutuu(주기억 anaajaalaa)\n");
     }
     static int 십육(int ajutuu) {
         if (ajutuu >= '0' && ajutuu <= '9') return ajutuu - '0';
@@ -88,7 +88,7 @@ public final class 명령해석기 {
         int 결과 = wopu_a_ttaaleemüin(1); if (결과 < 0) { ajachitia(결과); return; }
         if (!넣기) {
             int anaajaalaa = 기억파일.열기(0); if (anaajaalaa < 0) { ajachitia(anaajaalaa); return; }
-            단말.ashajaa("HEX BEGIN "); 단말.수(기억파일.크기(anaajaalaa)); 단말.문자(10);
+            단말.ashajaa("HEX BEGIN "); 단말.수(기억파일.Ajaꞌapüin(anaajaalaa)); 단말.문자(10);
             int 항목수 = 0;
             while (true) {
                 int ajutuu = 기억파일.읽기(anaajaalaa); if (ajutuu < 0 || ajutuu == 256) break;
@@ -101,7 +101,7 @@ public final class 명령해석기 {
         편집이름길이 = akaliaa_ajutuu[1];
         for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < 편집이름길이; eitawaakualü_ee_iyatialujuna++) 편집이름[eitawaakualü_ee_iyatialujuna] = 토큰[시작점[1] + eitawaakualü_ee_iyatialujuna];
         단말.ashajaa("LOAD: 두 자리씩 십육진수를 입력하세요. .은 보존, Ctrl-C는 취소합니다\n");
-        int 크기 = 0;
+        int Ajaꞌapüin = 0;
         while (true) {
             단말.ashajaa("hex> "); int 입력 = 줄읽기();
             if (입력 < 0) { 단말.ashajaa("LOAD CANCELLED\n"); return; }
@@ -110,18 +110,18 @@ public final class 명령해석기 {
             for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < 입력; eitawaakualü_ee_iyatialujuna++) {
                 if (liinia[eitawaakualü_ee_iyatialujuna] == 32 || liinia[eitawaakualü_ee_iyatialujuna] == 9) continue;
                 int ajutuu = 십육(liinia[eitawaakualü_ee_iyatialujuna]);
-                if (ajutuu < 0 || 크기 >= 편집내용.length) { 단말.ashajaa("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
-                if (앞 < 0) 앞 = ajutuu; else { 편집내용[크기++] = 앞 * 16 + ajutuu; 앞 = -1; }
+                if (ajutuu < 0 || Ajaꞌapüin >= 편집내용.length) { 단말.ashajaa("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
+                if (앞 < 0) 앞 = ajutuu; else { 편집내용[Ajaꞌapüin++] = 앞 * 16 + ajutuu; 앞 = -1; }
             }
             if (앞 >= 0) { 단말.ashajaa("LOAD CANCELLED: 한 바이트를 이루는 두 자리가 필요합니다\n"); return; }
         }
         기억파일.wopu_a_ttaaleemüin_achuwalaa(편집이름길이);
         for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < 편집이름길이; eitawaakualü_ee_iyatialujuna++) 기억파일.wopu_a_ttaaleemüin_waai(eitawaakualü_ee_iyatialujuna, 편집이름[eitawaakualü_ee_iyatialujuna]);
         int anaajaalaa = 기억파일.열기(577); if (anaajaalaa < 0) { ajachitia(anaajaalaa); return; }
-        for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < 크기; eitawaakualü_ee_iyatialujuna++) 기억파일.ashajaa(anaajaalaa, 편집내용[eitawaakualü_ee_iyatialujuna]);
-        기억파일.asürülaa(anaajaalaa); 단말.ashajaa("LOADED "); 단말.수(크기); 단말.ashajaa("waai_ajutuu(주기억 anaajaalaa)\n");
+        for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < Ajaꞌapüin; eitawaakualü_ee_iyatialujuna++) 기억파일.ashajaa(anaajaalaa, 편집내용[eitawaakualü_ee_iyatialujuna]);
+        기억파일.asürülaa(anaajaalaa); 단말.ashajaa("LOADED "); 단말.수(Ajaꞌapüin); 단말.ashajaa("waai_ajutuu(주기억 anaajaalaa)\n");
     }
-    static int 도구(int ee_iyatialujuna) {
+    static int A_yataayaapala(int ee_iyatialujuna) {
         return a_yataaya_ekeroliaa(ee_iyatialujuna, 1);
     }
     static int a_yataaya_ekeroliaa(int ee_iyatialujuna, int 시작) {
@@ -165,10 +165,10 @@ public final class 명령해석기 {
         return 보드.사용자실행(ee_iyatialujuna);
     }
     static void 글바이트(int anaajaalaa, int ajutuu) { 기억파일.ashajaa(anaajaalaa, ajutuu); }
-    static void jimatüsü_anaajaalaa(String 이름, String alu_ujatüü_ajutuu) {
+    static void jimatüsü_anaajaalaa(String anülia, String alu_ujatüü_ajutuu) {
         // 꾸러미 파일명은 ASCII. anaajaalaa 내용은 UTF-8로 저장한다.
-        기억파일.wopu_a_ttaaleemüin_achuwalaa(이름.length());
-        for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < 이름.length(); eitawaakualü_ee_iyatialujuna++) 기억파일.wopu_a_ttaaleemüin_waai(eitawaakualü_ee_iyatialujuna, 이름.charAt(eitawaakualü_ee_iyatialujuna));
+        기억파일.wopu_a_ttaaleemüin_achuwalaa(anülia.length());
+        for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < anülia.length(); eitawaakualü_ee_iyatialujuna++) 기억파일.wopu_a_ttaaleemüin_waai(eitawaakualü_ee_iyatialujuna, anülia.charAt(eitawaakualü_ee_iyatialujuna));
         int anaajaalaa = 기억파일.열기(193); if (anaajaalaa < 0) return;
         for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < alu_ujatüü_ajutuu.length(); eitawaakualü_ee_iyatialujuna++) {
             int 문자값 = alu_ujatüü_ajutuu.charAt(eitawaakualü_ee_iyatialujuna);
@@ -190,25 +190,25 @@ public final class 명령해석기 {
         단말.ashajaa("  Ctrl+Shift+U: Unicode hex → Enter | Right Alt: AltGr\n");
         단말.ashajaa("  help input | vi: i ... Esc :wq | Ctrl+Shift+T: + terminal\n");
     }
-    static int 예제경로(String 이름) {
+    static int 예제경로(String anülia) {
         int 바이트수 = 0;
-        for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < 이름.length(); eitawaakualü_ee_iyatialujuna++) { int 문자값 = 이름.charAt(eitawaakualü_ee_iyatialujuna); if (문자값 >= 0xd800 && 문자값 <= 0xdfff) return -22; 바이트수 += 문자값 < 128 ? 1 : 문자값 < 2048 ? 2 : 3; }
+        for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < anülia.length(); eitawaakualü_ee_iyatialujuna++) { int 문자값 = anülia.charAt(eitawaakualü_ee_iyatialujuna); if (문자값 >= 0xd800 && 문자값 <= 0xdfff) return -22; 바이트수 += 문자값 < 128 ? 1 : 문자값 < 2048 ? 2 : 3; }
         int 처리값 = 기억파일.wopu_a_ttaaleemüin_achuwalaa(바이트수); if (처리값 < 0) return 처리값;
         int 자리 = 0;
-        for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < 이름.length(); eitawaakualü_ee_iyatialujuna++) {
-            int 문자값 = 이름.charAt(eitawaakualü_ee_iyatialujuna);
+        for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < anülia.length(); eitawaakualü_ee_iyatialujuna++) {
+            int 문자값 = anülia.charAt(eitawaakualü_ee_iyatialujuna);
             if (문자값 < 128) 기억파일.wopu_a_ttaaleemüin_waai(자리++, 문자값);
             else if (문자값 < 2048) { 기억파일.wopu_a_ttaaleemüin_waai(자리++, 0xc0 | (문자값 >> 6)); 기억파일.wopu_a_ttaaleemüin_waai(자리++, 0x80 | (문자값 & 63)); }
             else { 기억파일.wopu_a_ttaaleemüin_waai(자리++, 0xe0 | (문자값 >> 12)); 기억파일.wopu_a_ttaaleemüin_waai(자리++, 0x80 | ((문자값 >> 6) & 63)); 기억파일.wopu_a_ttaaleemüin_waai(자리++, 0x80 | (문자값 & 63)); }
         }
         return 0;
     }
-    static int 예제폴더(String 이름) {
-        int 처리값 = 예제경로(이름); if (처리값 < 0) return 처리값;
+    static int 예제폴더(String anülia) {
+        int 처리값 = 예제경로(anülia); if (처리값 < 0) return 처리값;
         처리값 = 기억파일.폴더만들기(); return 처리값 == -17 ? 0 : 처리값;
     }
-    static int 예제파일(String 이름, String atijaaya) {
-        int 처리값 = 예제경로(이름); if (처리값 < 0) return 처리값;
+    static int 예제파일(String anülia, String atijaaya) {
+        int 처리값 = 예제경로(anülia); if (처리값 < 0) return 처리값;
         int anaajaalaa = 기억파일.열기(193); if (anaajaalaa == -17) return 0; if (anaajaalaa < 0) return anaajaalaa;
         for (int eitawaakualü_ee_iyatialujuna = 0; eitawaakualü_ee_iyatialujuna < atijaaya.length(); eitawaakualü_ee_iyatialujuna += 2) {
             처리값 = 기억파일.ashajaa(anaajaalaa, 십육(atijaaya.charAt(eitawaakualü_ee_iyatialujuna)) * 16 + 십육(atijaaya.charAt(eitawaakualü_ee_iyatialujuna + 1)));
@@ -216,8 +216,8 @@ public final class 명령해석기 {
         }
         return 기억파일.asürülaa(anaajaalaa);
     }
-    static void 도움말() {
-        a_yatawaajiraaya_a_yataaya.도움말();
+    static void Akaaliijiaa() {
+        a_yatawaajiraaya_a_yataaya.Akaaliijiaa();
         단말.ashajaa("sshd / 보안셸 start|stop|status: SSH :22 (user, 장치별 amoutia_ajutuu)\n");
         단말.ashajaa("vncd / 원격화면 start|stop|status: VNC :5900 (장치별 amoutia_ajutuu)\n");
         단말.ashajaa("SSH는 기존 콘솔 공유. RDP 서버는 아직 지원하지 않습니다.\n");
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.ashajaa("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.ashajaa("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.ashajaa("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.ashajaa("모서리 + 왼쪽 버튼 ajarattaa_ajutuu: 터미널 크기 변경; terminal size: sha_washa_watüsü_ajutuu/aparatsee_ajutuu\n");
+        단말.ashajaa("모서리 + epee_r̃uu 버튼 ajarattaa_ajutuu: 터미널 Ajaꞌapüin 변경; terminal size: sha_washa_watüsü_ajutuu/aparatsee_ajutuu\n");
         단말.ashajaa("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.ashajaa("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.ashajaa("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -257,7 +257,7 @@ public final class 명령해석기 {
             int jamakua_iparülein_ajutuu=보드.원격제어(종류,aa_inra_awai);
             if(jamakua_iparülein_ajutuu<0)ajachitia(jamakua_iparülein_ajutuu);else 단말.ashajaa(보드.원격제어(종류,2)>0?"RUNNING\n":"STOPPED\n");return;
         }
-        if (같음(0, "help") || 같음(0, "h")) { if (같음(1, "ko") || 같음(1, "input")) 한글도움말(); else 도움말(); }
+        if (같음(0, "help") || 같음(0, "h")) { if (같음(1, "ko") || 같음(1, "input")) 한글도움말(); else Akaaliijiaa(); }
         else if (같음(0, "info") || 같음(0, "i")) keetnerü.정보();
         else if (같음(0, "pwd")) { 기억파일.현재쓰기(); 단말.문자(10); }
         else if (같음(0, "cd")) {
@@ -304,14 +304,14 @@ public final class 명령해석기 {
         }
         else if (같음(0, "clear")) 단말.ashajaa("\u001b[2J\u001b[H");
         else if (같음(0, "javac") || 같음(0, "java") || 같음(0, "python") || 같음(0, "pip")) {
-            int 처리값 = 같음(0, "pip") ? 파이썬꾸러미() : 도구(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
+            int 처리값 = 같음(0, "pip") ? 파이썬꾸러미() : A_yataayaapala(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
             if (처리값 != -1005 && !aluwataalapu_u_anaatashajia.연결중) { 단말.ashajaa("exit "); 단말.수(처리값); 단말.문자(10); }
         }
-        else if (같음(0, "vi")) { int 처리값 = 도구(13); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
-        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = 도구(15); 결과 = 처리값 < 0 ? 126 : 처리값; if (!aluwataalapu_u_anaatashajia.연결중) { 단말.ashajaa("exit "); 단말.수(처리값); 단말.문자(10); } }
-        else if (같음(0, "jaot")) { int 처리값 = 도구(16); 결과 = 처리값 < 0 ? 126 : 처리값; if (!aluwataalapu_u_anaatashajia.연결중) { 단말.ashajaa("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "vi")) { int 처리값 = A_yataayaapala(13); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
+        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = A_yataayaapala(15); 결과 = 처리값 < 0 ? 126 : 처리값; if (!aluwataalapu_u_anaatashajia.연결중) { 단말.ashajaa("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "jaot")) { int 처리값 = A_yataayaapala(16); 결과 = 처리값 < 0 ? 126 : 처리값; if (!aluwataalapu_u_anaatashajia.연결중) { 단말.ashajaa("exit "); 단말.수(처리값); 단말.문자(10); } }
         else if (같음(0, "terminal")) {
-            if (같음(1, "size")) { int 크기 = 보드.터미널(13); 단말.ashajaa("TERMINAL SIZE "); 단말.수(크기 & 65535); 단말.문자('x'); 단말.수(크기 >>> 16); 단말.문자(10); }
+            if (같음(1, "size")) { int Ajaꞌapüin = 보드.터미널(13); 단말.ashajaa("TERMINAL SIZE "); 단말.수(Ajaꞌapüin & 65535); 단말.문자('x'); 단말.수(Ajaꞌapüin >>> 16); 단말.문자(10); }
             else 터미널(false);
         }
         else if (같음(0, "gui") || 같음(0, "v")) { 보드.터미널(9); a_yataainpalaa.실행(); }
@@ -322,7 +322,7 @@ public final class 명령해석기 {
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = 보드.사용자실행(0); if (처리값 == 0) 단말.ashajaa("ELF DEMO PASS\n"); else ajachitia(처리값);
         }
-        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? a_yataaya_ekeroliaa(-2, 2) : 도구(-1); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !aluwataalapu_u_anaatashajia.연결중) { 단말.ashajaa("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? a_yataaya_ekeroliaa(-2, 2) : A_yataayaapala(-1); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !aluwataalapu_u_anaatashajia.연결중) { 단말.ashajaa("exit "); 단말.수(처리값); 단말.문자(10); } }
         else if (같음(0, "n") || (같음(0, "net") && 같음(1, "test"))) keetnerü.통신시험();
         else if (같음(0, "ftpd")) {
             if (같음(1, "start")) { int 처리값 = 보드.anaajaalaa_alate_eraa_akaaliijiaa(1); if (처리값 < 0) ajachitia(처리값); else { 단말.ashajaa("FTP listening "); a_yatawaajiraaya_a_yataaya.ashajaa_ejepüsee(보드.kusu_jamakua_iparülein(0,0)); 단말.ashajaa(":21 (SLIP / anonymous / RAM)\n"); } }
@@ -347,15 +347,15 @@ public final class 명령해석기 {
     public static void 실행() {
         꾸러미.준비();
         for (int anüikii_komputatooralujatü = 0; anüikii_komputatooralujatü < 3; anüikii_komputatooralujatü++) { int 처리값 = 예제꾸러미.e_itawaa_ajutuu(anüikii_komputatooralujatü); if (처리값 < 0) ajachitia(처리값); }
-        도움말();
+        Akaaliijiaa();
         while (true) {
             analaaya_a_ttawo_ulu.처리(); if (analaaya_a_ttawo_ulu.재개()) continue;
-            if (!analaaya_a_ttawo_ulu.이어읽기) 단말.ashajaa("jkoros-native> "); liinia_anaatülü.liinia_aluwataayapala = true; 보드.원격대기(1); int 크기 = 줄읽기(); 보드.원격대기(0); liinia_anaatülü.liinia_aluwataayapala = false;
-            if (크기 == -3) continue;
-            if (크기 == -2) 단말.ashajaa("aluwataaya akatajaa_ajutuu: 명령줄이 너무 깁니다\n");
-            if (크기 >= 0) { aluwataalapu_u_anaatashajia.script_ajattiraa = false; aluwataalapu_u_anaatashajia.실행(liinia, 0, 크기, 0); } else aluwataalapu_u_anaatashajia.jamakua_iparülein_ajutuu = 130;
+            if (!analaaya_a_ttawo_ulu.이어읽기) 단말.ashajaa("jkoros-native> "); liinia_anaatülü.liinia_aluwataayapala = true; 보드.원격대기(1); int Ajaꞌapüin = 줄읽기(); 보드.원격대기(0); liinia_anaatülü.liinia_aluwataayapala = false;
+            if (Ajaꞌapüin == -3) continue;
+            if (Ajaꞌapüin == -2) 단말.ashajaa("aluwataaya akatajaa_ajutuu: 명령줄이 너무 깁니다\n");
+            if (Ajaꞌapüin >= 0) { aluwataalapu_u_anaatashajia.script_ajattiraa = false; aluwataalapu_u_anaatashajia.실행(liinia, 0, Ajaꞌapüin, 0); } else aluwataalapu_u_anaatashajia.jamakua_iparülein_ajutuu = 130;
             보드.원격명령끝(aluwataalapu_u_anaatashajia.jamakua_iparülein_ajutuu);
-            liinia_anaatülü.크기 = liinia_anaatülü.ee_iyatiaa_ajutuu = liinia_anaatülü.achuwalaa_analaaya = 0;
+            liinia_anaatülü.Ajaꞌapüin = liinia_anaatülü.ee_iyatiaa_ajutuu = liinia_anaatülü.achuwalaa_analaaya = 0;
         }
     }
 }

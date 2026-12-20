@@ -25,15 +25,15 @@ def Выканаць():
           'network_scope': 'QEMU guest <-> independent host TCP/UDP peers; not a public Internet or remote LAN test'}
     крыніца_Файлы = {
         'дазвол_чэк': '''public class дазвол_чэк {
- public static void main(String[] 인수) {
+ public static void main(String[] Аргументы) {
   System.out.println("EL0_PROBE_READY");
   int 수 = 0; while (true) { 수++; }
  }
 }''',
         'Сетка_чэк': '''import java.net.*;
 public class Сетка_чэк {
- public static void main(String[] 인수) throws Exception {
-  Socket Злучыцца = new Socket("10.0.2.2", Integer.parseInt(인수[0]));
+ public static void main(String[] Аргументы) throws Exception {
+  Socket Злучыцца = new Socket("10.0.2.2", Integer.parseInt(Аргументы[0]));
   Злучыцца.setSoTimeout(3000);
   byte[] Тэкст = "TCP 한글\\n".getBytes("UTF-8");
   Злучыцца.getOutputStream().write(Тэкст);
@@ -42,7 +42,7 @@ public class Сетка_чэк {
   Злучыцца.close();
   DatagramSocket 종단 = new DatagramSocket(); 종단.setSoTimeout(3000);
   Тэкст = "UDP 한글".getBytes("UTF-8");
-  종단.send(new DatagramPacket(Тэкст, Тэкст.length, InetAddress.getByName("10.0.2.2"), Integer.parseInt(인수[1])));
+  종단.send(new DatagramPacket(Тэкст, Тэкст.length, InetAddress.getByName("10.0.2.2"), Integer.parseInt(Аргументы[1])));
   byte[] адказаць = new byte[64]; DatagramPacket 전문 = new DatagramPacket(адказаць, адказаць.length);
   종단.receive(전문);
   if (전문.getLength() != Тэкст.length) throw new RuntimeException("UDP length");
@@ -53,7 +53,7 @@ public class Сетка_чэк {
 }''',
         '수신점검': '''import java.net.*;
 public class 수신점검 {
- public static void main(String[] 인수) throws Exception {
+ public static void main(String[] Аргументы) throws Exception {
   ServerSocket сервер_значэнне = new ServerSocket(9300); сервер_значэнне.setSoTimeout(5000);
   DatagramSocket 종단 = new DatagramSocket(9301); 종단.setSoTimeout(5000);
   System.out.println("INBOUND_READY");
@@ -87,8 +87,8 @@ public class 수신점검 {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             выбіраць_элемент = selectors.DefaultSelector()
             выбіраць_элемент.register(Працэс_значэнне.stdout, selectors.EVENT_READ)
-            def 받기(паказаць_значэнне=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def 받기(паказаць_значэнне=b'jkoros-native> ', 처음=0, Абмежаванне=60):
+                끝 = time.monotonic() + Абмежаванне
                 while паказаць_значэнне not in журнал_запіс[처음:]:
                     if time.monotonic() > 끝 or Працэс_значэнне.poll() is not None:
                         raise AssertionError('Missing ' + repr(паказаць_значэнне) + '\n' + журнал_запіс[처음:].decode('utf-8', 'replace'))
@@ -111,10 +111,10 @@ public class 수신점검 {
                 кіраванне_значэнне.connect(str(кіраванне_шлях))
                 паток_значэнне = кіраванне_значэнне.makefile('rwb')
                 json.loads(паток_значэнне.readline())
-                def 요청(інструкцыя_значэнне, 인수=None):
+                def 요청(інструкцыя_значэнне, Аргументы=None):
                     дадзеныя = {'execute': інструкцыя_значэнне}
-                    if 인수 is not None:
-                        дадзеныя['arguments'] = 인수
+                    if Аргументы is not None:
+                        дадзеныя['arguments'] = Аргументы
                     паток_значэнне.write((json.dumps(дадзеныя) + '\n').encode())
                     паток_значэнне.flush()
                     while True:
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(журнал_запіс)
                 адправіць('java 창예제\n'.encode())
-                받기('GUI 예제 Падрыхтаваць: 창예제\r\n'.encode(), 처음)
+                받기('GUI прыклад Падрыхтаваць: 창예제\r\n'.encode(), 처음)
                 처음 = len(журнал_запіс)
                 адправіць(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

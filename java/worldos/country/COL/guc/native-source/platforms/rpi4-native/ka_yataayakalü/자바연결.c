@@ -56,8 +56,8 @@ static int wopu_a_ttaaleemüin(기계낱말 객체참조, char 결과자료[512]
     }
     결과자료[사용량] = 0; return 사용량 ? 0 : -22;
 }
-기계낱말 도구열기(기계낱말 이름, 기계낱말 설정비트) {
-    char 자료위치[512]; int ajachitia = wopu_a_ttaaleemüin(이름, 자료위치);
+기계낱말 도구열기(기계낱말 anülia, 기계낱말 설정비트) {
+    char 자료위치[512]; int ajachitia = wopu_a_ttaaleemüin(anülia, 자료위치);
     return (uint32_t)(ajachitia ? ajachitia : 호출(3, (기계낱말)자료위치, 설정비트, 0));
 }
 기계낱말 a_yataaya_asürülaa(기계낱말 anaajaalaa_aapaaya) { return (uint32_t)호출(4, anaajaalaa_aapaaya, 0, 0); }
@@ -68,9 +68,9 @@ static int wopu_a_ttaaleemüin(기계낱말 객체참조, char 결과자료[512]
 기계낱말 a_yataaya_ashajaa_waai(기계낱말 anaajaalaa_aapaaya, 기계낱말 ajutuu) {
     unsigned char 둘째값 = ajutuu; return (uint32_t)호출(1, anaajaalaa_aapaaya, (기계낱말)&둘째값, 1);
 }
-기계낱말 도구읽기(기계낱말 이름, 기계낱말 jalamüinjatü_atijaaya_ejepüsee) {
+기계낱말 도구읽기(기계낱말 anülia, 기계낱말 jalamüinjatü_atijaaya_ejepüsee) {
     if (꾸러미사용중) {
-        char 자료위치[512]; int ajachitia = wopu_a_ttaaleemüin(이름, 자료위치); if (ajachitia) return (uint32_t)ajachitia;
+        char 자료위치[512]; int ajachitia = wopu_a_ttaaleemüin(anülia, 자료위치); if (ajachitia) return (uint32_t)ajachitia;
         unsigned 개수 = 0; while (자료위치[개수]) 개수++;
         if (개수 >= 6) for (unsigned 순번 = 0; 순번 < 개수 - 6; 순번++) if (자료위치[순번] == '.') 자료위치[순번] = '/';
         unsigned char 바이트들[16384]; 기계낱말 *목적위치 = (기계낱말 *)jalamüinjatü_atijaaya_ejepüsee;
@@ -78,36 +78,36 @@ static int wopu_a_ttaaleemüin(기계낱말 객체참조, char 결과자료[512]
         if (받은수 >= 0) { for (int 순번 = 0; 순번 < 받은수; 순번++) 목적위치[순번 + 1] = 바이트들[순번]; return 받은수; }
         if (받은수 != -2) return (uint32_t)받은수;
     }
-    int anaajaalaa_aapaaya = 꾸러미사용중 ? -2 : (int32_t)도구열기(이름, 0);
+    int anaajaalaa_aapaaya = 꾸러미사용중 ? -2 : (int32_t)도구열기(anülia, 0);
     if (anaajaalaa_aapaaya < 0) {
-        char 자료위치[512]; int ajachitia = wopu_a_ttaaleemüin(이름, 자료위치); if (ajachitia) return (uint32_t)ajachitia;
+        char 자료위치[512]; int ajachitia = wopu_a_ttaaleemüin(anülia, 자료위치); if (ajachitia) return (uint32_t)ajachitia;
         for (unsigned 순번 = 0; 순번 < sizeof(자바클래스들) / sizeof(자바클래스들[0]); 순번++) {
-            const char *다음위치 = 자바클래스들[순번].이름; unsigned 안쪽순번 = 0;
+            const char *다음위치 = 자바클래스들[순번].anülia; unsigned 안쪽순번 = 0;
             while (자료위치[안쪽순번] && 자료위치[안쪽순번] == 다음위치[안쪽순번]) 안쪽순번++;
             if (자료위치[안쪽순번] || 다음위치[안쪽순번]) continue;
             기계낱말 *목적위치 = (기계낱말 *)jalamüinjatü_atijaaya_ejepüsee;
-            if (목적위치[0] < 자바클래스들[순번].크기) return (uint32_t)-27;
-            for (안쪽순번 = 0; 안쪽순번 < 자바클래스들[순번].크기; 안쪽순번++) 목적위치[안쪽순번 + 1] = 자바클래스들[순번].atijaaya[안쪽순번];
-            return 자바클래스들[순번].크기;
+            if (목적위치[0] < 자바클래스들[순번].Ajaꞌapüin) return (uint32_t)-27;
+            for (안쪽순번 = 0; 안쪽순번 < 자바클래스들[순번].Ajaꞌapüin; 안쪽순번++) 목적위치[안쪽순번 + 1] = 자바클래스들[순번].atijaaya[안쪽순번];
+            return 자바클래스들[순번].Ajaꞌapüin;
         }
         return (uint32_t)anaajaalaa_aapaaya;
     }
     기계낱말 *첫째값 = (기계낱말 *)jalamüinjatü_atijaaya_ejepüsee;
-    intptr_t 크기 = 호출(9, anaajaalaa_aapaaya, 0, 0), 완료량 = 0;
-    if (크기 < 0 || (기계낱말)크기 > 첫째값[0]) { a_yataaya_asürülaa(anaajaalaa_aapaaya); return (uint32_t)(크기 < 0 ? 크기 : -27); }
+    intptr_t Ajaꞌapüin = 호출(9, anaajaalaa_aapaaya, 0, 0), 완료량 = 0;
+    if (Ajaꞌapüin < 0 || (기계낱말)Ajaꞌapüin > 첫째값[0]) { a_yataaya_asürülaa(anaajaalaa_aapaaya); return (uint32_t)(Ajaꞌapüin < 0 ? Ajaꞌapüin : -27); }
     unsigned char 자료덩이[256];
-    while (완료량 < 크기) {
-        intptr_t 개수 = 호출(2, anaajaalaa_aapaaya, (기계낱말)자료덩이, 크기 - 완료량 < 256 ? 크기 - 완료량 : 256);
+    while (완료량 < Ajaꞌapüin) {
+        intptr_t 개수 = 호출(2, anaajaalaa_aapaaya, (기계낱말)자료덩이, Ajaꞌapüin - 완료량 < 256 ? Ajaꞌapüin - 완료량 : 256);
         if (개수 <= 0) { a_yataaya_asürülaa(anaajaalaa_aapaaya); return (uint32_t)(개수 ? 개수 : -5); }
         for (intptr_t 순번 = 0; 순번 < 개수; 순번++) 첫째값[1 + 완료량 + 순번] = 자료덩이[순번];
         완료량 += 개수;
     }
     a_yataaya_asürülaa(anaajaalaa_aapaaya); return 완료량;
 }
-기계낱말 a_yataaya_ashajaa(기계낱말 이름, 기계낱말 원본자료, 기계낱말 항목수) {
+기계낱말 a_yataaya_ashajaa(기계낱말 anülia, 기계낱말 원본자료, 기계낱말 항목수) {
     const 기계낱말 *첫째값 = (const 기계낱말 *)원본자료;
     if (항목수 > 첫째값[0] || 항목수 > 16384) return (uint32_t)-27;
-    int anaajaalaa_aapaaya = (int32_t)도구열기(이름, 577); if (anaajaalaa_aapaaya < 0) return (uint32_t)anaajaalaa_aapaaya;
+    int anaajaalaa_aapaaya = (int32_t)도구열기(anülia, 577); if (anaajaalaa_aapaaya < 0) return (uint32_t)anaajaalaa_aapaaya;
     unsigned char 자료덩이[256]; 기계낱말 완료량 = 0;
     while (완료량 < 항목수) {
         기계낱말 개수 = 항목수 - 완료량 < 256 ? 항목수 - 완료량 : 256;
@@ -238,3 +238,28 @@ static uint32_t 바이트순서뒤집기(uint32_t 개수) { return (개수>>24)|
     for(기계낱말 순번=0;순번<개수;순번++){unsigned jeerü_atijitaalüjiaa=원본주소[순번+1];if(jeerü_atijitaalüjiaa>=0xd800&&jeerü_atijitaalüjiaa<=0xdbff&&순번+1<개수){unsigned 낮은값=원본주소[++순번+1];if(낮은값<0xdc00||낮은값>0xdfff)return (uint32_t)-22;jeerü_atijitaalüjiaa=0x10000+((jeerü_atijitaalüjiaa-0xd800)<<10)+낮은값-0xdc00;}if(항목수==127)return (uint32_t)-22;atijaaya[항목수++]=jeerü_atijitaalüjiaa;}
     return (uint32_t)사용자호출(21,식별자,(기계낱말)atijaaya,항목수,0,0,0);
 }
+
+extern __typeof__(a_yataaya_a_ataa) tool_connect __attribute__((alias("a_yataaya_a_ataa")));
+extern __typeof__(a_yataaya_ajutuu) tool_argument __attribute__((alias("a_yataaya_ajutuu")));
+extern __typeof__(a_yataaya_ashajaa) tool_write __attribute__((alias("a_yataaya_ashajaa")));
+extern __typeof__(a_yataaya_ashajaa_waai) tool_write_byte __attribute__((alias("a_yataaya_ashajaa_waai")));
+extern __typeof__(a_yataaya_asürülaa) tool_close __attribute__((alias("a_yataaya_asürülaa")));
+extern __typeof__(a_yataaya_jeerü) tool_character __attribute__((alias("a_yataaya_jeerü")));
+extern __typeof__(a_yataaya_palantüsü) tool_stream __attribute__((alias("a_yataaya_palantüsü")));
+extern __typeof__(a_yataaya_po_upünawaa_e_ruushi) tool_gui __attribute__((alias("a_yataaya_po_upünawaa_e_ruushi")));
+extern __typeof__(도구밀리초) tool_millis __attribute__((alias("도구밀리초")));
+extern __typeof__(도구바이트읽기) tool_read_byte __attribute__((alias("도구바이트읽기")));
+extern __typeof__(도구분류) tool_kind __attribute__((alias("도구분류")));
+extern __typeof__(도구사각형) tool_rectangle __attribute__((alias("도구사각형")));
+extern __typeof__(도구열기) tool_open __attribute__((alias("도구열기")));
+extern __typeof__(도구인수개수) tool_argc __attribute__((alias("도구인수개수")));
+extern __typeof__(도구읽기) tool_read __attribute__((alias("도구읽기")));
+extern __typeof__(도구전문받기) tool_udp_recv __attribute__((alias("도구전문받기")));
+extern __typeof__(도구전문보내기) tool_udp_send __attribute__((alias("도구전문보내기")));
+extern __typeof__(도구전문열기) tool_udp_open __attribute__((alias("도구전문열기")));
+extern __typeof__(도구전문접속번호) tool_udp_port __attribute__((alias("도구전문접속번호")));
+extern __typeof__(도구전문주소보내기) tool_udp_send_address __attribute__((alias("도구전문주소보내기")));
+extern __typeof__(도구출력) tool_print __attribute__((alias("도구출력")));
+extern __typeof__(도구화면글) tool_gui_text __attribute__((alias("도구화면글")));
+extern __typeof__(도구화면기다리기) tool_graphics_wait __attribute__((alias("도구화면기다리기")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

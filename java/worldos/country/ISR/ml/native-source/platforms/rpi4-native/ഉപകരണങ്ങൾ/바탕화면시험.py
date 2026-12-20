@@ -61,7 +61,7 @@ def നടപ്പിലാക്കുക():
             까지('한글 읽'.encode(),ഓഫ്_സെറ്റ്_മൂല്യം); 까지(b'jkoros-native> ',ഓഫ്_സെറ്റ്_മൂല്യം)
             ഓഫ്_സെറ്റ്_മൂല്യം=len(대화기록); 글자입력('help ko\n')
             까지('한/영 കീ_മൂല്യം, Shift+Space 또는 F9'.encode(),ഓഫ്_സെറ്റ്_മൂല്യം); 까지(b'jkoros-native> ',ഓഫ്_സെറ്റ്_മൂല്യം)
-            ഓഫ്_സെറ്റ്_മൂല്യം=len(대화기록); 글자입력('clear\necho "VNC 한글 입력 😀"\n'); 까지('VNC 한글 입력 😀\r\n'.encode(),ഓഫ്_സെറ്റ്_മൂല്യം)
+            ഓഫ്_സെറ്റ്_മൂല്യം=len(대화기록); 글자입력('clear\necho "VNC 한글 ഇന്പുട്ട് 😀"\n'); 까지('VNC 한글 ഇന്പുട്ട് 😀\r\n'.encode(),ഓഫ്_സെറ്റ്_മൂല്യം)
             ഓഫ്_സെറ്റ്_മൂല്യം=len(대화기록); 누름값(0xffe3); 누름값(ord('u')); 누름값(ord('u'),False); 누름값(0xffe3,False); 글자입력('echo CONTROL_OK\n'); 까지(b'\r\nCONTROL_OK\r\n',ഓഫ്_സെറ്റ്_മൂല്യം)
             # A shared clipboard is not a paste command. Require explicit Ctrl+Shift+V.
             പകര്_പ്പിടം_മൂല്യം='echo "ഒട്ടിക്കുക_മൂല്യം 완료"\n'.encode(); ഓഫ്_സെറ്റ്_മൂല്യം=len(대화기록)

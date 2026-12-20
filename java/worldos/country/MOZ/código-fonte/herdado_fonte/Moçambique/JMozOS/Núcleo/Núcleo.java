@@ -4,8 +4,8 @@ package Moçambique.JMozOS.Núcleo;
 import Moçambique.JMozOS.Memória_região.Memória_gerente;
 import Moçambique.JMozOS.Memória_região.Gerenciador_de_Páginas;
 import Moçambique.JMozOS.entrada_VALOR.entrada_gerente;
-import Moçambique.JMozOS.작업.Processo_VALOR;
-import Moçambique.JMozOS.작업.Agendador;
+import Moçambique.JMozOS.Tarefas.Processo_VALOR;
+import Moçambique.JMozOS.Tarefas.Agendador;
 import Moçambique.JMozOS.chamada_ao_sistema.chamada_ao_sistema;
 import Moçambique.JMozOS.sistema_de_arquivos.Arquivo_descritor_tabela;
 import Moçambique.JMozOS.sistema_de_arquivos.sistema_de_arquivos;
@@ -14,33 +14,33 @@ import Moçambique.JMozOS.sistema_de_arquivos.sistema_de_arquivos;
 public final class Núcleo {
     private final hardware_VALOR celular_VALOR;
     private final Memória_gerente Memória_região = new Memória_gerente(32 * 1024 * 1024);
-    private final Gerenciador_de_Páginas 쪽관리 = new Gerenciador_de_Páginas();
+    private final Gerenciador_de_Páginas gestãoDePáginas = new Gerenciador_de_Páginas();
     private final sistema_de_arquivos sistema_de_arquivos = new sistema_de_arquivos();
-    private final Agendador Agendador = new Agendador(쪽관리);
-    private final entrada_gerente 입력관리 = new entrada_gerente(256);
-    private final Processo_VALOR 첫과정;
+    private final Agendador Agendador = new Agendador(gestãoDePáginas);
+    private final entrada_gerente GestãoDeEntrada = new entrada_gerente(256);
+    private final Processo_VALOR primeiroProcesso;
     private final chamada_ao_sistema chamada_ao_sistema;
 
     public Núcleo(hardware_VALOR celular_VALOR) {
         this.celular_VALOR = celular_VALOR;
-        첫과정 = Agendador.첫과정(new Arquivo_descritor_tabela(sistema_de_arquivos));
-        chamada_ao_sistema = new chamada_ao_sistema(sistema_de_arquivos, 쪽관리, Agendador, celular_VALOR, 입력관리);
+        primeiroProcesso = Agendador.primeiroProcesso(new Arquivo_descritor_tabela(sistema_de_arquivos));
+        chamada_ao_sistema = new chamada_ao_sistema(sistema_de_arquivos, gestãoDePáginas, Agendador, celular_VALOR, GestãoDeEntrada);
     }
 
     public void iniciar() {
-        celular_VALOR.직렬출력("=== JMozOS 관리 kernel_VALOR ===\n");
+        celular_VALOR.saídaSérie("=== JMozOS 관리 kernel_VALOR ===\n");
     }
 
     public void Executar_etapa() {
-        celular_VALOR.중앙처리장치멈춤();
+        celular_VALOR.pararProcessador();
     }
 
     public Memória_gerente Memória_região() {
         return Memória_região;
     }
 
-    public Gerenciador_de_Páginas 쪽관리() {
-        return 쪽관리;
+    public Gerenciador_de_Páginas gestãoDePáginas() {
+        return gestãoDePáginas;
     }
 
     public sistema_de_arquivos sistema_de_arquivos() {
@@ -51,12 +51,12 @@ public final class Núcleo {
         return Agendador;
     }
 
-    public entrada_gerente 입력관리() {
-        return 입력관리;
+    public entrada_gerente GestãoDeEntrada() {
+        return GestãoDeEntrada;
     }
 
-    public Processo_VALOR 첫과정() {
-        return 첫과정;
+    public Processo_VALOR primeiroProcesso() {
+        return primeiroProcesso;
     }
 
     public chamada_ao_sistema chamada_ao_sistema() {

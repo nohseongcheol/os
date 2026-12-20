@@ -7,11 +7,11 @@ public final class 파일보존 {
     static void tloša_data() {
         for (int lokela = 0; lokela < 512; lokela++) Bobolokelo_sedirišwa_kgokaganya.karolo_data[lokela] = 0;
     }
-    static int tafola_palotlalo(int 위치) {
-        return faele_tafola[위치] | faele_tafola[위치 + 1] << 8 | faele_tafola[위치 + 2] << 16 | faele_tafola[위치 + 3] << 24;
+    static int tafola_palotlalo(int Boemo) {
+        return faele_tafola[Boemo] | faele_tafola[Boemo + 1] << 8 | faele_tafola[Boemo + 2] << 16 | faele_tafola[Boemo + 3] << 24;
     }
-    static void ngwala_tafola_palotlalo(int 위치, int boleng) {
-        for (int lokela = 0; lokela < 4; lokela++) faele_tafola[위치 + lokela] = (boleng >>> (lokela * 8)) & 255;
+    static void ngwala_tafola_palotlalo(int Boemo, int boleng) {
+        for (int lokela = 0; lokela < 4; lokela++) faele_tafola[Boemo + lokela] = (boleng >>> (lokela * 8)) & 255;
     }
     static boolean lekola_tafola() {
         for (int Faele = 0; Faele < 8; Faele++) {
@@ -81,7 +81,7 @@ public final class 파일보존 {
     static int kopanya() {
         if (!Bobolokelo_sedirišwa_kgokaganya.사용가능) return -19;
         if (세대번호 == 2147483647) return -75;
-        int 다음 = 현재보존본 == 0 ? 1 : 0, Thomišo_karolo = 1 + 다음 * 259;
+        int Latelago = 현재보존본 == 0 ? 1 : 0, Thomišo_karolo = 1 + Latelago * 259;
         // 새 본문보다 먼저 이전 commit을 무효화하고 sedirišwa_boleng 캐시를 비운다.
         tloša_data();
         if (Bobolokelo_sedirišwa_kgokaganya.Ngwala(Thomišo_karolo) < 0 || Bobolokelo_sedirišwa_kgokaganya.밀어쓰기() < 0) return -5;
@@ -97,9 +97,9 @@ public final class 파일보존 {
                 int boleng = 0;
                 if (karolo_boleng < 2) boleng = faele_tafola[karolo_boleng * 512 + sekgobana_go_tsenya_tshedimošo];
                 else {
-                    int Faele = (karolo_boleng - 2) / 32, 위치 = (karolo_boleng - 2) % 32 * 512 + sekgobana_go_tsenya_tshedimošo;
-                    if (faele_tafola[Faele * 72] != 0 && 위치 < memori_tshepedišo_ya_difaele.bogolo_Lenaneo[Faele])
-                        boleng = sedirišwa_boleng.기억읽기(sedirišwa_boleng.faele_memori() + Faele * 16384 + 위치);
+                    int Faele = (karolo_boleng - 2) / 32, Boemo = (karolo_boleng - 2) % 32 * 512 + sekgobana_go_tsenya_tshedimošo;
+                    if (faele_tafola[Faele * 72] != 0 && Boemo < memori_tshepedišo_ya_difaele.bogolo_Lenaneo[Faele])
+                        boleng = sedirišwa_boleng.기억읽기(sedirišwa_boleng.faele_memori() + Faele * 16384 + Boemo);
                 }
                 Bobolokelo_sedirišwa_kgokaganya.karolo_data[sekgobana_go_tsenya_tshedimošo] = boleng; haše_faele = 바이트해시(haše_faele, boleng);
             }
@@ -110,7 +110,7 @@ public final class 파일보존 {
         Bobolokelo_sedirišwa_kgokaganya.ngwala_palotlalo_boleng(4, 세대번호 + 1); Bobolokelo_sedirišwa_kgokaganya.ngwala_palotlalo_boleng(8, haše_faele);
         Bobolokelo_sedirišwa_kgokaganya.ngwala_palotlalo_boleng(12, (세대번호 + 1) ^ haše_faele ^ 0x4a4b534e);
         if (Bobolokelo_sedirišwa_kgokaganya.Ngwala(Thomišo_karolo) < 0 || Bobolokelo_sedirišwa_kgokaganya.밀어쓰기() < 0) return -5;
-        현재보존본 = 다음; 세대번호++;
+        현재보존본 = Latelago; 세대번호++;
         return 0;
     }
 }

@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 읽기 전용 gnìomhaich_àithne 묶음의 ELF32 dearbh_5fb2b747, 인수 sìn_air_adhart_VALUE_24592b8a, 한 번에 한 cleachdaiche Pròiseas_VALUE gnìomhaich_àithne. */
+/** 읽기 전용 gnìomhaich_àithne 묶음의 ELF32 dearbh_5fb2b747, Argamaidean sìn_air_adhart_VALUE_24592b8a, 한 번에 한 cleachdaiche Pròiseas_VALUE gnìomhaich_àithne. */
 public final class 실행관리 {
     static final int Start_cleachdaiche_ap = 0x04000000;
     static final int cleachdaiche_crìochnaich = 0x04400000;
@@ -35,13 +35,13 @@ public final class 실행관리 {
         }
     }
 
-    static int FIND_cur_a_steach(int[] 입력, int ruith, int faid_VALUE) {
+    static int FIND_cur_a_steach(int[] Innteart, int ruith, int faid_VALUE) {
         if (faid_VALUE <= 0 || faid_VALUE >= 16) return 0;
         for (int INDEX = 0; INDEX < buidheann_COUNT(); INDEX++) {
             int cur_a_steach_VALUE = uidheam_VALUE.실행묶음() + 8 + INDEX * 24;
             boolean 같음 = uidheam_VALUE.기억읽기(cur_a_steach_VALUE + faid_VALUE) == 0;
             for (int caractar_VALUE = 0; caractar_VALUE < faid_VALUE; caractar_VALUE++)
-                if (입력[ruith + caractar_VALUE] != uidheam_VALUE.기억읽기(cur_a_steach_VALUE + caractar_VALUE)) 같음 = false;
+                if (Innteart[ruith + caractar_VALUE] != uidheam_VALUE.기억읽기(cur_a_steach_VALUE + caractar_VALUE)) 같음 = false;
             if (같음) return cur_a_steach_VALUE;
         }
         return 0;
@@ -59,9 +59,9 @@ public final class 실행관리 {
         boolean 실행가능 = false;
         for (int INDEX = 0; INDEX < nì_COUNT; INDEX++) {
             int LOOKUP_clàr = faidhle + clàr_suidhich + INDEX * 32;
-            int 종류 = 수(LOOKUP_clàr);
-            if (종류 == 2 || 종류 == 3) return -8; // 동적 CONNECT/해석기 미지원
-            if (종류 != 1) continue;
+            int clò = 수(LOOKUP_clàr);
+            if (clò == 2 || clò == 3) return -8; // 동적 CONNECT/해석기 미지원
+            if (clò != 1) continue;
             int suidhich = 수(LOOKUP_clàr + 4), ADDRESS = 수(LOOKUP_clàr + 8), faidhle_atharraich_am_meud = 수(LOOKUP_clàr + 16), cuimhne_atharraich_am_meud = 수(LOOKUP_clàr + 20);
             int co_thaobhaich_VALUE = 수(LOOKUP_clàr + 28);
             if (ADDRESS < Start_cleachdaiche_ap || ADDRESS >= IMAGE_crìochnaich_ADDRESS || cuimhne_atharraich_am_meud < 0 || cuimhne_atharraich_am_meud > IMAGE_crìochnaich_ADDRESS - ADDRESS
@@ -78,11 +78,11 @@ public final class 실행관리 {
         return 실행가능 ? cur_a_steach_puing_VALUE : -8;
     }
 
-    static int gnìomhaich_àithne(int[] 입력, int ruith, int faid_VALUE) {
-        while (ruith < faid_VALUE && 입력[ruith] == ' ') ruith++;
+    static int gnìomhaich_àithne(int[] Innteart, int ruith, int faid_VALUE) {
+        while (ruith < faid_VALUE && Innteart[ruith] == ' ') ruith++;
         int 끝 = ruith;
-        while (끝 < faid_VALUE && 입력[끝] != ' ') 끝++;
-        int cur_a_steach_VALUE = FIND_cur_a_steach(입력, ruith, 끝 - ruith);
+        while (끝 < faid_VALUE && Innteart[끝] != ' ') 끝++;
+        int cur_a_steach_VALUE = FIND_cur_a_steach(Innteart, ruith, 끝 - ruith);
         if (cur_a_steach_VALUE == 0) return -2;
         int suidhich = 수(cur_a_steach_VALUE + 16), atharraich_am_meud = 수(cur_a_steach_VALUE + 20);
         if (suidhich < 8 + buidheann_COUNT() * 24 || atharraich_am_meud < 52 || suidhich > uidheam_VALUE.실행묶음크기() - atharraich_am_meud) return -8;
@@ -100,14 +100,14 @@ public final class 실행관리 {
         argamaid_COUNT = 0;
         int Store_VALUE = argamaid_Start;
         while (끝 < faid_VALUE) {
-            while (끝 < faid_VALUE && 입력[끝] == ' ') 끝++;
+            while (끝 < faid_VALUE && Innteart[끝] == ' ') 끝++;
             if (끝 == faid_VALUE) break;
             if (argamaid_COUNT == argamaid_ADDRESS.length) return -22;
             ruith = 끝;
-            while (끝 < faid_VALUE && 입력[끝] != ' ') 끝++;
+            while (끝 < faid_VALUE && Innteart[끝] != ' ') 끝++;
             argamaid_ADDRESS[argamaid_COUNT++] = Store_VALUE;
             수쓰기(Store_VALUE, 끝 - ruith);
-            for (int caractar_VALUE = ruith; caractar_VALUE < 끝; caractar_VALUE++) 수쓰기(Store_VALUE + 4 + (caractar_VALUE - ruith) * 4, 입력[caractar_VALUE]);
+            for (int caractar_VALUE = ruith; caractar_VALUE < 끝; caractar_VALUE++) 수쓰기(Store_VALUE + 4 + (caractar_VALUE - ruith) * 4, Innteart[caractar_VALUE]);
             Store_VALUE += 4 + (끝 - ruith) * 4;
         }
         lìonra_stac.CLEAN_Pròiseas();

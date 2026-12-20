@@ -22,7 +22,7 @@ python -m pip list
 pip uninstall micropython-bisect
 ```
 
-정상 Rith_ordú 결과는 `[1, 3, 5]`다. 예시 배포 파일은
+정상 Rith_ordú 결과는 `[1, 3, 5]`다. 예시 Dáileadh 파일은
 [PyPI의 micropython-bisect 3.3.3](https://pypi.org/project/micropython-bisect/3.3.3/)이며
 SHA-256은 `b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8`이다.
 `bisect`는 suiteáil_VALUE 전 내장되어 있지 않다. 내려받은 `.py`를 자체 커널의 EL0
@@ -31,7 +31,7 @@ MicroPython이 import하여 실행한다.
 ## suiteáil_VALUE 경로와 역할
 
 호스트의 [꾸러미중계.py](Uirlisí/꾸러미중계.py)는 PyPI HTTPS 다운로드, 인증서 fíoraigh,
-배포 Comhad SHA-256 검증과 Cartlann_VALUE 해제를 맡는다. 호스트에서 `setup.py`나 내려받은
+Dáileadh Comhad SHA-256 검증과 Cartlann_VALUE 해제를 맡는다. 호스트에서 `setup.py`나 내려받은
 Python 코드를 실행하지 않는다. óstach pip 설치도 필요 없다.
 중계는 `127.0.0.1:8027`에만 열리며 게스트는 QEMU NAT의 `10.0.2.2:8027`로 연결한다.
 게스트 자체에 DNS·TLS·PyPI Cartlann_VALUE leagan_Stóras 기능을 추가했다는 뜻은 아니다.
@@ -47,11 +47,11 @@ Comhad 지문을 확인하고 유지한다. 다른 버전은 bain_iontráil 후 
 수정한 파일이 발견되면 보존하고 오류를 알린다. 빈 패키지 폴더는 남을 수 있다.
 
 **`/lib`도 RAM 파일이다. 재부팅하면 설치한 패키지가 사라진다.**
-óstach `build/pip-cache`에는 배포 파일과 출처·지문이 남으므로 Ar_aghaidh_mír 부팅에서 다시
-설치할 수 있다. 버전을 지정하면 같은 배포 파일을 재사용한다.
+óstach `build/pip-cache`에는 Dáileadh 파일과 출처·지문이 남으므로 Ar_aghaidh_mír 부팅에서 다시
+설치할 수 있다. 버전을 지정하면 같은 Dáileadh 파일을 재사용한다.
 
 ```sh
-# óstach: 인터넷이 있을 때 배포 파일만 Ullmhaigh
+# óstach: 인터넷이 있을 때 Dáileadh 파일만 Ullmhaigh
 python3 Uirlisí/꾸러미중계.py --fetch micropython-bisect==3.3.3
 # Ar_aghaidh_mír Rith_ordú: PyPI Nasc 없이 캐시 사용
 python3 Uirlisí/Rith_ordú.py --network --pip --pip-offline
@@ -80,8 +80,8 @@ suiteáil_VALUE 시 문법을 검사하지만 모든 Rith_ordú 경로의 호환
 iarbhír_sonraí Raspberry Pi 4의 LAN을 통한 설치는 검증하지 않았으며 현재 중계는 QEMU용이다.
 
 MicroPython 자체의 패키지 체계와 CPython pip의 차이는
-[MicroPython 패키지 문서](https://docs.micropython.org/en/v1.24.0/reference/packages.html),
-wheel 형식은 [PyPA 배포 formáid_VALUE SD](https://packaging.python.org/en/latest/specifications/binary-distribution-format/)을 참고한다.
+[MicroPython 패키지 Doiciméadú](https://docs.micropython.org/en/v1.24.0/reference/packages.html),
+wheel 형식은 [PyPA Dáileadh formáid_VALUE SD](https://packaging.python.org/en/latest/specifications/binary-distribution-format/)을 참고한다.
 
 ```sh
 make test-pip

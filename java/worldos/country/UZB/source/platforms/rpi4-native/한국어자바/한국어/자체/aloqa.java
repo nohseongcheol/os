@@ -11,7 +11,7 @@ public final class aloqa {
         } catch (java.io.IOException Xato) { throw CONVERT_istisno.I_O(Xato); }
         catch (RuntimeException Xato) { throw CONVERT_istisno.bajarmoq_buyruq(Xato); }
     }
-    public 입력흐름 입력() throws I_O_istisno {
+    public 입력흐름 Kiritish() throws I_O_istisno {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException Xato) { throw CONVERT_istisno.I_O(Xato); }
         catch (RuntimeException Xato) { throw CONVERT_istisno.bajarmoq_buyruq(Xato); }
@@ -21,8 +21,8 @@ public final class aloqa {
         } catch (java.io.IOException Xato) { throw CONVERT_istisno.I_O(Xato); }
         catch (RuntimeException Xato) { throw CONVERT_istisno.bajarmoq_buyruq(Xato); }
     }
-    public void TANAFFUS(int 밀리초) throws I_O_istisno {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void TANAFFUS(int millisoniya) throws I_O_istisno {
+        try { 표준연결.setSoTimeout(millisoniya);
         } catch (java.io.IOException Xato) { throw CONVERT_istisno.I_O(Xato); }
         catch (RuntimeException Xato) { throw CONVERT_istisno.bajarmoq_buyruq(Xato); }
     }

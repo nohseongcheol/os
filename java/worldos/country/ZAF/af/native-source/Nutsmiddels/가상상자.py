@@ -19,9 +19,9 @@ class 실행오류(RuntimeError):
 
 
 def uitvoer_dop_bevel(인수):
-    환경 = dict(os.environ, LC_ALL='C')
+    Omgewing = dict(os.environ, LC_ALL='C')
     maatreël = subprocess.run([str(VALUE) for VALUE in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+                         env=Omgewing, timeout=180)
     Inhoud_VALUE = maatreël.stdout.decode('utf-8', 'replace')
     if maatreël.returncode:
         raise 실행오류('Opdrag faling_VALUE: ' + ' '.join(str(VALUE) for VALUE in 인수) + '\n' + Inhoud_VALUE[-10000:])
@@ -55,7 +55,7 @@ def 등록목록(Inhoud_VALUE):
     return maatreël
 
 
-def 검사합(Pad):
+def kontrolesom(Pad):
     VALUE = hashlib.sha256()
     with Pad.open('rb') as Lêer:
         for data in iter(lambda: Lêer.read(1024 * 1024), b''): VALUE.update(data)
@@ -68,7 +68,7 @@ class program_oopmaker:
         self.Naam, self.metode_MODE, self.Opdrag = Naam, metode_MODE, Opdrag
         self.보관 = self.wortel_VALUE / '.vbox'
         if not re.fullmatch(r'[\w .()-]{1,80}', Naam) or Naam in ('.', '..'):
-            raise 실행오류('VM 이름은 문자·syfer_VALUE·공백·밑줄·괄호·마침표·하이픈만 사용할 수 있습니다.')
+            raise 실행오류('VM 이름은 문자·syfer_VALUE·공백·밑줄·괄호·마침표·하이픈만 사용할 aantal 있습니다.')
         if metode_MODE not in ('gui', 'headless'): raise 실행오류('VBOX_TYPE은 gui 또는 headless여야 합니다.')
 
     def Pad(self, portuur_VALUE):
@@ -165,11 +165,11 @@ class program_oopmaker:
         print(self.Opdrag(['make', '-C', str(self.wortel_VALUE / 'os'), 'iso']), end='')
         원본 = self.wortel_VALUE / 'os/build/kernel.iso'
         if not 원본.is_file() or 원본.stat().st_size == 0: raise 실행오류('부팅 ISO가 생성되지 않았습니다.')
-        media_VALUE = 'media/kernel-' + 검사합(원본) + '.iso'
+        media_VALUE = 'media/kernel-' + kontrolesom(원본) + '.iso'
         bestemming_VALUE = self.Pad(media_VALUE)
         bestemming_VALUE.parent.mkdir(exist_ok=True)
         if bestemming_VALUE.exists():
-            if 검사합(bestemming_VALUE) != 검사합(원본): raise 실행오류('보존된 ISO가 변경되어 사용하지 않습니다: ' + str(bestemming_VALUE))
+            if kontrolesom(bestemming_VALUE) != kontrolesom(원본): raise 실행오류('보존된 ISO가 변경되어 사용하지 않습니다: ' + str(bestemming_VALUE))
         else:
             with tempfile.NamedTemporaryFile(dir=str(bestemming_VALUE.parent)) as Lêer:
                 shutil.copyfile(str(원본), Lêer.name)
@@ -220,11 +220,11 @@ def Loop():
         return
     if shutil.which('VBoxManage') is None: raise 실행오류('VBoxManage가 없습니다. VirtualBox 설치를 확인하세요.')
     if sys.platform.startswith('linux') and not Path('/dev/vboxdrv').exists():
-        raise 실행오류('/dev/vboxdrv에 접근할 수 없습니다. hou 드라이버 또는 샌드박스 권한을 확인하세요. 자동 재설치/toestemming_VALUE 변경은 하지 않습니다.')
+        raise 실행오류('/dev/vboxdrv에 접근할 aantal 없습니다. hou 드라이버 또는 샌드박스 권한을 확인하세요. 자동 재설치/toestemming_VALUE 변경은 하지 않습니다.')
     os.umask(0o077)
     uitvoer_bevel.Pad('lock').parent.mkdir(parents=True, exist_ok=True)
-    with uitvoer_bevel.Pad('lock').open('a') as 잠금:
-        try: fcntl.flock(잠금, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    with uitvoer_bevel.Pad('lock').open('a') as Grendel:
+        try: fcntl.flock(Grendel, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError: raise 실행오류('다른 jkoros VirtualBox uitvoer_bevel 작업이 진행 중입니다.')
         print(json.dumps(uitvoer_bevel.uitvoer_bevel(), ensure_ascii=False, indent=2))
 

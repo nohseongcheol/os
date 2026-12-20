@@ -9,6 +9,6 @@ if __name__ == '__main__':
     កម្មវិធី_ថត_កម្មវិធី.run_module('한글입력시험', run_name='__main__', alter_sys=True)
 else:
     구현 = 가져오기.import_module('한글입력시험')
-    대응 = {'expected': '예상결과', 'Keyboard': 'ឃីបត', 'press': '글쇠누르기', 'self': '자신', 'test_modes_repeat_and_commit': 'test_전환반복확정', 'keys': '누름열', 'test_paste_and_unicode': 'test_붙이기유니코드', 'data': 'ទិន្នន័យ', 'key': '누름값', 'send': 'ផ្ញើ', 'test_words': 'test_낱말', 'InputTests': '한글입력시험', 'test_backspace': 'test_앞글자지우기', 'symbol': 'និមិត្ត_សញ្ញា_តំលៃ', 'char': 'តួអក្សរ_ទិន្នន័យ', 'type': 'វាយបញ្ចូល_ប្រភេទ'}
+    대응 = {'expected': '예상결과', 'Keyboard': 'ឃីបត', 'press': '글쇠누르기', 'self': '자신', 'test_modes_repeat_and_commit': 'test_전환반복확정', 'keys': '누름열', 'test_paste_and_unicode': 'test_붙이기유니코드', 'data': 'ទិន្នន័យ', 'key': '누름값', 'send': 'ផ្ញើ', 'test_words': 'test_ពាក្យ', 'InputTests': '한글입력시험', 'test_backspace': 'test_앞글자지우기', 'symbol': 'និមិត្ត_សញ្ញា_តំលៃ', 'char': 'តួអក្សរ_ទិន្នន័យ', 'type': 'វាយបញ្ចូល_ប្រភេទ'}
     for 이전, 현재 in 대응.items():
         if hasattr(구현, 현재): globals()[이전] = getattr(구현, 현재)

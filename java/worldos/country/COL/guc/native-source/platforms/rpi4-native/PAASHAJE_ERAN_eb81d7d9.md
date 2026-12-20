@@ -16,9 +16,9 @@ Linux 없이 부팅하는 자체 AArch64 커널이다. Java AOT keetnerü_ajutuu
 
 ELF는 확장자가 아닌 실제 실행 형식으로 검사한다. `./인사`처럼 확장자 없이 실행하며, 제한된 Linux ARM64 jimatüsü_ajutuu ELF는 `run --linux 파일명`으로 실행한다. [ELF·Linux ABI akaaliijiaa_ajutuu 범위와 동일 바이너리 시험](실행파일규약.md).
 
-GUI와 네트워크는 `python3 도구/실행.py --desktop --network`로 함께 사용한다. Java·C·Python의 한국어 예제 13개는 [jkoros/example](../../example/README.md)에 있으며, **게스트 부팅 시 `/example/java`, `/example/c`, `/example/python`에 자동으로 준비된다.** `example java|c|python`으로 지운 예제를 복원할 수 있다. Remmina에서 **F9/Shift+Space/한·영 ajüttia_ajutuu**로 `[EN]`↔`[KO]` 두벌식을 전환한다(`help ko`). `make test-examples`는 같은 GUI VM에서 FTP·실제 TCP/UDP·anaajaalaa waai_ajutuu·그래픽 픽셀을 검증한다.
+GUI와 네트워크는 `python3 A_yataayaapala/실행.py --desktop --network`로 함께 사용한다. Java·C·Python의 한국어 예제 13개는 [jkoros/example](../../example/README.md)에 있으며, **게스트 부팅 시 `/example/java`, `/example/c`, `/example/python`에 자동으로 준비된다.** `example java|c|python`으로 지운 예제를 복원할 수 있다. Remmina에서 **F9/Shift+Space/한·영 ajüttia_ajutuu**로 `[EN]`↔`[KO]` 두벌식을 전환한다(`help ko`). `make test-examples`는 같은 GUI VM에서 FTP·실제 TCP/UDP·anaajaalaa waai_ajutuu·그래픽 픽셀을 검증한다.
 
-게스트에서 `cd /example/java` 후 `java 창예제`로 한국어 Swing 예제를 실행한다. 터미널 모서리에 마우스를 대고 **왼쪽 버튼으로 끌면 크기가 바뀐다**. `terminal size`는 현재 sha_washa_watüsü_ajutuu·aparatsee_ajutuu 수를 보여 준다.
+게스트에서 `cd /example/java` 후 `java 창예제`로 한국어 Swing 예제를 실행한다. 터미널 모서리에 마우스를 대고 **epee_r̃uu 버튼으로 끌면 크기가 바뀐다**. `terminal size`는 현재 sha_washa_watüsü_ajutuu·aparatsee_ajutuu 수를 보여 준다.
 
 ## 현재 akaaliijiaa_ajutuu külipü_ayaakuaapijana
 
@@ -26,7 +26,7 @@ GUI와 네트워크는 `python3 도구/실행.py --desktop --network`로 함께 
 |---|---|---|
 | 부팅 | Pi4 AArch64 EL1, UART, SD용 akompiraajaa_ayaakuaa, QEMU raspi4b 부팅 | 실제 Pi4 보드에서의 펌웨어 부팅 시험 |
 | Java keetnerü_ajutuu | jimatüsü_ajutuu Java 부분집합 → freestanding C → AArch64 AOT | 전체 Java 객체/예외/GC/JVM/표준 anaajaalee |
-| Java 개발 도구 | 게스트 자체 `javac`/`java`, JVM 0.4/JAR: 다중 akotchijuushi_ajutuu_55654bf1·객체·상속·예외·GC·일부 컬렉션·Thread·IPv4 Socket/UDP·Swing 일부 API, 한국어 anaajaalee. 게스트 컴파일러는 jimatüsü_ajutuu Java 부분집합 | 전체 JDK/JRE·HotSpot·Java SE·임의의 모든 JAR·AWT/Swing 전체 |
+| Java 개발 A_yataayaapala | 게스트 자체 `javac`/`java`, JVM 0.4/JAR: 다중 akotchijuushi_ajutuu_55654bf1·객체·상속·예외·GC·일부 컬렉션·Thread·IPv4 Socket/UDP·Swing 일부 API, 한국어 anaajaalee. 게스트 컴파일러는 jimatüsü_ajutuu Java 부분집합 | 전체 JDK/JRE·HotSpot·Java SE·임의의 모든 JAR·AWT/Swing 전체 |
 | Python | 실제 MicroPython 1.24.1 EL0 이식, eejeejetülein_wunu_ulia akompiraajaa_eejeejetülein/실행, akotchijuushi_ajutuu_55654bf1·예외·GC·큰 waneepiasü·Unicode·anaajaalaa·UDP/화면 a_ataa | CPython, pip, C e_irukuu_ajutuu, 부동소수점, 일반 OS/스레드/소켓 모듈, atütüjiraaya REPL |
 | aluwataalapu_u | UTF-8 anaataa_ajutuu·aa_innachikimaajatü_aparatsee·완성, 디렉터리·anaajaalaa aluwataaya, 변수·mülein·script_ajutuu, 16 KiB 순차 파이프·리다이렉션, ELF 실행 | 전체 POSIX sh/Bash, 작업 aa_inmajia_ajutuu·동시 프로세스·PTY |
 | C/AOT akompiraajaa_eejeejetülein | 게스트 TinyCC 및 jimatüsü_ajutuu Java 부분집합 `jaot` → 자체 ARM64 ELF | 전체 libc·모든 Java akotchijuushi_ajutuu_55654bf1 AOT |
@@ -39,9 +39,9 @@ GUI와 네트워크는 `python3 도구/실행.py --desktop --network`로 함께 
 | 작업 akumajia_ipa_ajutuu | keetnerü_ajutuu 작업 2개와 주 작업; JVM 내부 akumajia_ipa_ajutuu 최대 4개, start/join/yield·synchronized | pthread, SMP, Java Thread 전체 API |
 | 다국어 | UTF-16 리터럴→UTF-8 UART, 한글·일본어·아랍어·이모지, UTF-8 파일명/전문 | GUI의 일반 다국어 조판 |
 
-실행 버튼 화면은 5×7 영문 글꼴을 쓰며, 터미널 창은 Noto CJK/DejaVu에서 생성한 한글·Unicode 비트맵 글꼴을 쓴다. UART와 실제 프레임버퍼의 한글 표시를 시험한다. 루프백은 동일 keetnerü_ajutuu 내부의 전문 전달이며 IP 패킷을 Ethernet으로 내보내는 드라이버가 아니다. 바깥 IPv4는 lwIP TCP/UDP 스택으로 보조 UART SLIP 경로를 사용한다. `python3 도구/실행.py --network`로 QEMU NAT를 연결하고 `ftpd start`로 서비스를 시작한다.
+실행 버튼 화면은 5×7 영문 글꼴을 쓰며, 터미널 창은 Noto CJK/DejaVu에서 생성한 한글·Unicode 비트맵 글꼴을 쓴다. UART와 실제 프레임버퍼의 한글 표시를 시험한다. 루프백은 동일 keetnerü_ajutuu 내부의 전문 전달이며 IP 패킷을 Ethernet으로 내보내는 드라이버가 아니다. 바깥 IPv4는 lwIP TCP/UDP 스택으로 보조 UART SLIP 경로를 사용한다. `python3 A_yataayaapala/실행.py --network`로 QEMU NAT를 연결하고 `ftpd start`로 서비스를 시작한다.
 
-Java의 정확한 API·문법·실행 제한과 한국어 사용법은 [자체 JVM과 한국어 anaajaalee](자바실행환경.md)에 정리했다. akotchijuushi_ajutuu_55654bf1 anaajaalaa/JAR 배포는 [한국어자바](한국어자바) 소스에서 재현한다. 기존 Linux판 `한국어.자바`와 별도인 `한국어.자체` 패키지다.
+Java의 정확한 API·문법·실행 제한과 한국어 사용법은 [자체 JVM과 한국어 anaajaalee](자바실행환경.md)에 정리했다. akotchijuushi_ajutuu_55654bf1 anaajaalaa/JAR 배포는 [한국어자바](한국어자바) 소스에서 재현한다. 기존 Linux판 `한국어.Java`와 별도인 `한국어.자체` 패키지다.
 
 **vi·여러 analaaya·Swing·한글 Java/Python/C/C++·posix-kor 예제는 [한글 개발 매뉴얼](개발안내.md)에 정리했다.**
 
@@ -55,7 +55,7 @@ make test
 make run
 ```
 
-aju_itaa_akumajiaa: **Ctrl+A 다음 X**. 게스트 C/AOT 도구 빌드에는 `make rpi-prepare`로 준비한 ARM64 SDK 헤더와 libgcc 산술 보조 함수도 필요하다. libc나 Linux 커널을 게스트에 넣는 것은 아니다. epiajatü 도구는 JDK 11 이상, Python 3.6 이상, Clang/Clang++, AArch64 GNU binutils, Make, `libnewlib-dev` 헤더다. MicroPython은 `/usr/include/newlib` 헤더를 사용하며 다른 위치는 `NEWLIB_INCLUDE`로 지정한다. newlib 런타임을 이식·링크한 것은 아니다. 컴파일러 의미 비교에는 GCC/UBSan도 사용한다. 기존 `../rpi4/build/host`의 QEMU 11.0.3이 있으면 이용하며, 그렇지 않으면 PATH의 QEMU를 사용한다. `QEMU_AARCH64=/절대/wopu_a_ttaaleemüin/qemu-system-aarch64`로 지정할 수도 있다. `raspi4b` akaaliijiaa_ajutuu 여부를 확인한 후 실행한다.
+aju_itaa_akumajiaa: **Ctrl+A 다음 X**. 게스트 C/AOT A_yataayaapala 빌드에는 `make rpi-prepare`로 준비한 ARM64 SDK 헤더와 libgcc 산술 보조 함수도 필요하다. libc나 Linux 커널을 게스트에 넣는 것은 아니다. epiajatü 도구는 JDK 11 이상, Python 3.6 이상, Clang/Clang++, AArch64 GNU binutils, Make, `libnewlib-dev` 헤더다. MicroPython은 `/usr/include/newlib` 헤더를 사용하며 다른 위치는 `NEWLIB_INCLUDE`로 지정한다. newlib 런타임을 이식·링크한 것은 아니다. 컴파일러 의미 비교에는 GCC/UBSan도 사용한다. 기존 `../rpi4/build/host`의 QEMU 11.0.3이 있으면 이용하며, 그렇지 않으면 PATH의 QEMU를 사용한다. `QEMU_AARCH64=/절대/wopu_a_ttaaleemüin/qemu-system-aarch64`로 지정할 수도 있다. `raspi4b` akaaliijiaa_ajutuu 여부를 확인한 후 실행한다.
 
 명령은 **Enter를 눌러 실행**한다. 기존 한 jeerü_ajutuu 명령도 Enter가 필요하다.
 
@@ -97,11 +97,11 @@ GUI 터미널은 다음과 같이 실행하고 Remmina에서 **VNC**, ejepüsee 
 
 ```sh
 make desktop
-# GUI + 네트워크: python3 도구/실행.py --desktop --network
-# 다른 포트: python3 도구/실행.py --desktop --port 5903
+# GUI + 네트워크: python3 A_yataayaapala/실행.py --desktop --network
+# 다른 포트: python3 A_yataayaapala/실행.py --desktop --port 5903
 ```
 
-종료는 실행한 epiajatü 터미널에서 Ctrl+C다. 기존 `python3 도구/실행.py --vnc 127.0.0.1:2`는 화면 보기와 별도 UART 입력을 유지한다. `make run`은 일반 UART 셸이다. 실제 Pi4 USB 입력기는 아직 없으며, VNC a_ataa 도구는 QEMU 시험용이다.
+종료는 실행한 epiajatü 터미널에서 Ctrl+C다. 기존 `python3 A_yataayaapala/실행.py --vnc 127.0.0.1:2`는 화면 보기와 별도 UART 입력을 유지한다. `make run`은 일반 UART 셸이다. 실제 Pi4 USB 입력기는 아직 없으며, VNC a_ataa 도구는 QEMU 시험용이다.
 
 GUI의 다섯 버튼은 실제 C++/UDP ELF 실행, `Hello.java` akompiraajaa_eejeejetülein 후 JVM 실행, `hello.py` 실행, GUI 터미널 열기를 수행한다. 한 번에 한 프로그램이 CPU에서 실행되며 일반 실행에는 약 2초 기한이 있다. vi·Swing은 atütüjiraaya 대기에서 기한을 갱신하고 다른 터미널로 전환할 때 메모리·CPU 문맥을 보관한다. aluwataalapu_u·편집기에서 입력을 기다리는 시간에는 이 제한이 적용되지 않는다.
 
@@ -168,9 +168,9 @@ extern "C" int achuwalaa_ka_yataayakalü_akumajiaa(int) {
 
 ```sh
 cd /home/user/jkoros/platforms/rpi4-native
-python3 도구/파일실행.py build/jkoros-native-sdk/demo.elf
-python3 도구/파일실행.py 예제/Hello.java "한글 인수"
-python3 도구/파일실행.py 예제/hello.py
+python3 A_yataayaapala/파일실행.py build/jkoros-native-sdk/demo.elf
+python3 A_yataayaapala/파일실행.py 예제/Hello.java "한글 인수"
+python3 A_yataayaapala/파일실행.py 예제/hello.py
 ```
 
 이 경로는 16KiB 이하의 `.elf`, `.java`, `.class`, `.py`를 지원한다. 큰 내장 Java/MicroPython ELF 자체는 keetnerü_ajutuu 묶음에 포함되어 이 anaajaalaa 한도를 적용받지 않는다. **C++ 컴파일러는 epiajatü SDK의 Clang++**이며 게스트 내부 GCC/Clang 컴파일러는 아직 없다. SDK만으로 일반 Linux 프로그램을 실행할 수는 없다. Linux ELF, 동적 anaajaalee, PT_TLS, PT_INTERP, PT_DYNAMIC, 실행·ashajaa 겸용 세그먼트는 로더가 거부한다. 구체적인 호출 ee_iyatialujuna·ejepüsee külipü_ayaakuaapijana·오류는 [ka_yataayakalü ABI](사용자호출규약.md)를 참고한다.
@@ -179,7 +179,7 @@ RAM 파일은 재부팅 시 사라진다. `파일저장확정`은 -1과 ENOSYS�
 
 ## 검증 결과
 
-`make test-jvm`은 9개 프로그램을 OpenJDK와 실제 자체 커널에서 실행해 결과를 비교한다. `make test`에도 포함된다. 별도 `도구/부팅시험.py`는 Java 사각형 API의 실제 화면 픽셀까지 검사한다. `make test-shell`, `make test-desktop`은 새 셸과 실제 VNC 입력·한글 터미널 화면을 검사하며 `make test`에도 포함된다.
+`make test-jvm`은 9개 프로그램을 OpenJDK와 실제 자체 커널에서 실행해 결과를 비교한다. `make test`에도 포함된다. 별도 `A_yataayaapala/부팅시험.py`는 Java 사각형 API의 실제 화면 픽셀까지 검사한다. `make test-shell`, `make test-desktop`은 새 셸과 실제 VNC 입력·한글 터미널 화면을 검사하며 `make test`에도 포함된다.
 
 `make test-windows`, `make test-swing`, `make test-stream`, `make test-coding`도 제공하며 `make test`에 포함된다.
 
@@ -203,7 +203,7 @@ RAM 파일은 재부팅 시 사라진다. `파일저장확정`은 -1과 ENOSYS�
 
 ## Java와 Python의 정확한 külipü_ayaakuaapijana
 
-자체 `javac`는 버전 49 `.class`를 생성하며 JVM은 akaaliijiaa_ajutuu 명령으로 구성된 버전 45–52 클래스를 실행한다. jimatüsü_ajutuu 함수·재귀·int/boolean/char/String·mülein/a_lakaa_ajutuu·kaleena_ajutuu 결합과 일부 anaajaalaa 스트림을 지원한다. UTF-8 문자열과 문자 리터럴, ASCII 및 현대 한글 음절/조합 자모 식별자를 처리한다. Unicode 식별자 전체 표·Unicode eejeejetülein_wunu_ulia 이스케이프는 구현하지 않았다. 게스트 eejeejetülein_wunu_ulia 컴파일러는 일반 객체·예외·Thread 구문을 아직 컴파일하지 못한다. epiajatü `javac --release 8`로 만든 akaaliijiaa_ajutuu 부분집합 클래스는 자체 JVM 0.4의 객체·예외·Thread·UDP와 한국어 API를 사용할 수 있다. Swing은 문서화한 자체 API 부분집합을 제공하며 JAR 로더는 제공하지만 전체 AWT/Swing·JDK 표준 라이브러리는 없다. 정확한 범위는 [자체 JVM 설명](자바실행환경.md)이 기준이다. 상세 anüikii_komputatooralujatü 범위는 [공유 Java 도구 설명](../../문서/자바개발환경.md)을 참고하되, 그 문서의 x86 aluwataalapu_u/저장/실행시간과 이 ARM64 판의 차이에 유의한다.
+자체 `javac`는 버전 49 `.class`를 생성하며 JVM은 akaaliijiaa_ajutuu 명령으로 구성된 버전 45–52 클래스를 실행한다. jimatüsü_ajutuu 함수·재귀·int/boolean/char/String·mülein/a_lakaa_ajutuu·kaleena_ajutuu 결합과 일부 anaajaalaa 스트림을 지원한다. UTF-8 문자열과 문자 리터럴, ASCII 및 현대 한글 음절/조합 자모 식별자를 처리한다. Unicode 식별자 전체 표·Unicode eejeejetülein_wunu_ulia 이스케이프는 구현하지 않았다. 게스트 eejeejetülein_wunu_ulia 컴파일러는 일반 객체·예외·Thread 구문을 아직 컴파일하지 못한다. epiajatü `javac --release 8`로 만든 akaaliijiaa_ajutuu 부분집합 클래스는 자체 JVM 0.4의 객체·예외·Thread·UDP와 한국어 API를 사용할 수 있다. Swing은 문서화한 자체 API 부분집합을 제공하며 JAR 로더는 제공하지만 전체 AWT/Swing·JDK 표준 라이브러리는 없다. 정확한 범위는 [자체 JVM 설명](자바실행환경.md)이 기준이다. 상세 anüikii_komputatooralujatü 범위는 [공유 Java A_yataayaapala 설명](../../문서/자바개발환경.md)을 참고하되, 그 문서의 x86 aluwataalapu_u/저장/실행시간과 이 ARM64 판의 차이에 유의한다.
 
 MicroPython은 공식 **1.24.1 eejeejetülein_wunu_ulia**를 자체 AArch64 EL0/SVC 대상으로 빌드했다. Python 문법의 함수·akotchijuushi_ajutuu_55654bf1·예외·리스트/사전·Unicode·GC·가변 정밀도 정수를 제공한다. 현재 구성은 waneepiasü 빌드로 `float`, `complex`, `math`가 없으며 CPython 전체 표준 anaajaalee, pip, subprocess, threading, 일반 socket과 ajutuu_aneekuushitüjülia `open()` anaajaalaa 객체는 제공하지 않는다. `python FILE.py` 및 `-c` 실행만 제공하며 REPL은 아직 없다. 각 실행의 객체·모듈은 aju_itaa_akumajiaa 시 회수되고 RAM 파일만 다음 실행에 남는다.
 
@@ -215,7 +215,7 @@ MicroPython은 공식 **1.24.1 eejeejetülein_wunu_ulia**를 자체 AArch64 EL0/
 | `read(name)` | wanaawasü_ajutuu/절대 RAM 경로의 anaajaalaa 전체를 bytes로 읽음 |
 | `write(name, data)` | str/bytes 버퍼를 RAM 파일에 새로 저장, 쓴 waai_ajutuu 수 반환 |
 | `remove(name)` | RAM anaajaalaa 삭제 |
-| `rect(x, y, w, h, color)` | 선택한 실제 화면 크기 안의 사각형 그림; 기존 보드의 RGB32 ajutuu |
+| `rect(x, y, w, h, color)` | 선택한 실제 화면 Ajaꞌapüin 안의 사각형 그림; 기존 보드의 RGB32 ajutuu |
 | `ticks_ms()` | 부팅 후 밀리초, 32비트 순환 |
 | `udp_open(port)` | 127.0.0.1의 UDP 소켓 열기/묶기; 0은 자동 포트 |
 | `udp_send(fd, port, data)` | 루프백 jalamüinjatü_ajutuu 포트에 str/bytes 버퍼 alate_eraa_ajutuu |
@@ -244,7 +244,7 @@ jkoros.udp_close(second)
 | CPython | 해당 libc와 OS API 대상으로 이식·교차 빌드하고 anaajaalaa/Unicode/스레드/소켓 시험 |
 | OpenJDK/JRE | HotSpot OS ayaleriaa_ajutuu, GC/JIT/스레드/신호/동적 연결과 Java 네이티브 anaajaalee 이식; javac/java 실제 실행 |
 | 외부 네트워크 | 추가한 GENET/PHY·DHCP 드라이버의 실제 보드 송수신 검증, DNS·Wi-Fi |
-| GUI e_irukuu_ajutuu | USB HID, 게스트 입력기·문자 조판, Swing analaaya 크기 조절·클리핑 e_irukuu_ajutuu, 전체 AWT/Swing 이식 |
+| GUI e_irukuu_ajutuu | USB HID, 게스트 입력기·문자 조판, Swing analaaya Ajaꞌapüin 조절·클리핑 e_irukuu_ajutuu, 전체 AWT/Swing 이식 |
 
 이 표는 남은 작업이며 구현 완료 목록이 아니다. QEMU Pi4 모델에는 GENET Ethernet과 PCIe root port가 없어 외부 네트워크 드라이버는 실물 검증도 필요하다. [QEMU serulaalü_ajutuu 지원표](https://www.qemu.org/docs/master/system/arm/raspi.html)
 
@@ -257,14 +257,14 @@ C 네트워크 API는 `struct 인터넷통신주소`, enum 상수와 실제 한�
 구현한다. maaküra_ajutuu 별칭을 사용하지 않으며 이전 pk_* ABI도 유지한다.
 Python 예제는 `a_yatawaajiraaya_ajachitia`, `ajachitia.ee_iyatialujuna`, `ajachitia.설명`을 사용한다.
 
-`python3 도구/실행.py --desktop --network --pip`로 시작하면 게스트에서
+`python3 A_yataayaapala/실행.py --desktop --network --pip`로 시작하면 게스트에서
 `pip install micropython-bisect==3.3.3`을 사용할 수 있다. 현재는 epiajatü 중계를
 이용하는 제한형 MicroPython eejeejetülein_wunu_ulia 설치기이며 CPython pip·자동 의존성 해결·C 확장은
 미지원이다. 설치한 `/lib` 자료는 RAM이다. [사용법과 제한](파이썬꾸러미.md).
 
-## 화면 크기 선택
+## 화면 Ajaꞌapüin 선택
 
-`python3 도구/실행.py --desktop --network --resolution 1920x1080`으로 Full HD 화면을 사용한다. 기본값은 640×480이며 1280×720도 가능하다. 터미널 이동, Swing 가운데 wopu_akumajiakuai_pa, Java·C·Python 그리기도 실제 크기를 따른다. SD 영상은 `make image RESOLUTION=1920x1080`으로 만든다. [설정·한국어 API·검증 PAASHAJE_ERAN_eb81d7d9](화면해상도.md).
+`python3 A_yataayaapala/실행.py --desktop --network --resolution 1920x1080`으로 Full HD 화면을 사용한다. 기본값은 640×480이며 1280×720도 가능하다. 터미널 이동, Swing 가운데 wopu_akumajiakuai_pa, Java·C·Python 그리기도 실제 크기를 따른다. SD 영상은 `make image RESOLUTION=1920x1080`으로 만든다. [Apansajaa·한국어 API·검증 PAASHAJE_ERAN_eb81d7d9](화면해상도.md).
 
 ## 한국어 직접 API와 화면 ejeketüjaa
 
@@ -274,6 +274,6 @@ Python 예제는 `a_yatawaajiraaya_ajachitia`, `ajachitia.ee_iyatialujuna`, `aja
 계약과 전체 eejeejetülein_wunu_ulia 검토 범위는 [명명 PAASHAJE_ERAN_eb81d7d9](명명/PAASHAJE_ERAN_eb81d7d9.md), 사용법과 호환성 변경은
 [한국어 Java API](한국어자바/PAASHAJE_ERAN_eb81d7d9.md)를 본다.
 
-터미널 이동·크기 변경은 바뀐 영역만 합성하고 달라진 화소만 표시한다.
+터미널 이동·Ajaꞌapüin 변경은 바뀐 영역만 합성하고 달라진 화소만 표시한다.
 [화면 ejeketüjaa 설명](자바실행환경.md#터미널-부분-ejeketüjaa),
 [부분 ejeketüjaa 검사](build/verification/redraw/report.json)를 참고한다.

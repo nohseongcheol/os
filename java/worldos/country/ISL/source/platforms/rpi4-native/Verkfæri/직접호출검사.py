@@ -15,18 +15,18 @@ def Keyra_2():
                                 ['Íslenska.eigin.'+Heiti for Heiti in 클래스들]).decode()
     for 금지 in ('java/lang/Thread', 'javax/swing/', 'java/awt/event/', 'java.lang.Runnable'):
         assert 금지 not in skýrsla, 금지
-    예제 = subprocess.check_output(['javap', '-classpath', str(verk_rót/'build/examples/classes'), '-c', 'Gluggadæmi']).decode()
+    Dæmi = subprocess.check_output(['javap', '-classpath', str(verk_rót/'build/examples/classes'), '-c', 'Gluggadæmi']).decode()
     for 필수 in ('public static void Keyra_2()', 'Íslenska/eigin/atvik_biðröð.나중에실행', 'Íslenska/eigin/동작알림.skipun_SMS'):
-        assert 필수 in 예제, 필수
+        assert 필수 in Dæmi, 필수
     for 금지 in ('java/lang/Runnable', 'javax/swing/', 'java/awt/event/', 'actionPerformed', 'invokeLater'):
-        assert 금지 not in 예제, 금지
+        assert 금지 not in Dæmi, 금지
     endastaður_VALUE = verk_rót/'build/verification/naming'; endastaður_VALUE.mkdir(parents=True, exist_ok=True)
-    (endastaður_VALUE/'direct-bytecode.txt').write_text(skýrsla+'\n'+예제)
+    (endastaður_VALUE/'direct-bytecode.txt').write_text(skýrsla+'\n'+Dæmi)
     LOG_lína = {'passed': True, 'scope': 'compiled direct GUI/thread API has no standard GUI/thread object delegation',
           'kernel_sha256': hashlib.sha256((verk_rót/'build/kernel8.img').read_bytes()).hexdigest(),
           'jar_sha256': hashlib.sha256(búnt.read_bytes()).hexdigest(), 'classes': list(클래스들),
           'bytecode': 'direct-bytecode.txt', 'standard_string_compiler_contract_preserved': True}
     (endastaður_VALUE/'direct-bytecode.json').write_text(json.dumps(LOG_lína, ensure_ascii=False, indent=2)+'\n')
-    print('PASS: Íslenska 직접 GUI·þráður_VALUE 바이트코드와 예제 호출')
+    print('PASS: Íslenska 직접 GUI·þráður_VALUE 바이트코드와 Dæmi 호출')
 
 if __name__ == '__main__': Keyra_2()

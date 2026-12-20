@@ -30,7 +30,7 @@ def Pokreni():
     if oblast_VALUE not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         인수해석기.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(argument_niz.arguments) > 7 or any(len(string_podaci.encode('utf-8')) > 255 or '\n' in string_podaci or '\r' in string_podaci for string_podaci in argument_niz.arguments):
-        인수해석기.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        인수해석기.error('인수는 Maksimum 7개, 각각 UTF-8 255바이트 이하입니다.')
     Opcije = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if argument_niz.vnc: Opcije += ['-vnc', argument_niz.vnc]
     proces = subprocess.Popen(Naredba() + Opcije, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)

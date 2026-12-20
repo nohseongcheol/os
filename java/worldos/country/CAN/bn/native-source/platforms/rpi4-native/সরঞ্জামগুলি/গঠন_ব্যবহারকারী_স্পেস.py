@@ -34,7 +34,7 @@ def ক্রিয়েট_ব্যবহারকারী_স্পেস(�
         শ্রেণী_পথ = Path(작업경로)
         কার্যকর_করুন_আদেশ(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', শ্রেণী_পথ, '-sourcepath', শ্রেণী_পথ, '-d', শ্রেণী_পথ] +
-            [ডাটা_পদ for ডাটা_পদ in sorted((সংগ্রহস্থলের_পথ / 'os/ব্যবহারকারী/자바').glob('*.java')) if ডাটা_পদ.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [ডাটা_পদ for ডাটা_পদ in sorted((সংগ্রহস্থলের_পথ / 'os/ব্যবহারকারী/জাভা').glob('*.java')) if ডাটা_পদ.name != '자바가상기계.java'] + sorted((원본자료 / 'জাভা').glob('*.java')))
         কার্যকর_করুন_আদেশ(['sh', সংগ্রহস্থলের_পথ / 'compiler/미리번역.sh', '--entry', 'টুল_ভুক্তি.চালনা',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(শ্রেণী_পথ.glob('*.class')))
     압축해제경로 = মূল_পথ / 'vendor/uzlib'

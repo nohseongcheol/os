@@ -69,7 +69,7 @@ def ਚਲਾਓ_2():
     실물기록 = json.loads((ਸਟੋਰੇਜ_ਰਸਤਾ/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for ਨਾਂ, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import ਜਮ੍ਹਾਂ\n', '검증꾸러미/계산.py': 'def ਜਮ੍ਹਾਂ(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'ਕੀਮਤ=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         ਸਮੱਗਰੀ = 시험휠(ਨਾਂ, 파일들)
@@ -113,17 +113,17 @@ def ਚਲਾਓ_2():
     try:
         기다리기()
         ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼('pip --help', 'MicroPython ਸਰੋਤ_ਟ੍ਰੀ 설치기')
-        ਅਪਲੋਡ_ਕਰੋ_ਫ਼ਾਈਲਾਂ('오류시험.py', (ਪ੍ਰੋਜੈਕਟ_ਰੂਟ/'시험/파이썬/한국어오류시험.py').read_bytes())
+        ਅਪਲੋਡ_ਕਰੋ_ਫ਼ਾਈਲਾਂ('오류시험.py', (ਪ੍ਰੋਜੈਕਟ_ਰੂਟ/'시험/ਪਾਈਥਨ/한국어오류시험.py').read_bytes())
         ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼('python 오류시험.py', 'ਪੰਜਾਬੀ ਫਾਇਲ 예외 ਤਸਦੀਕ')
         ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼('pip install micropython-bisect==3.3.3 --port '+str(접속번호), 'ਸਥਾਪਿਤ_ਕਰੋ_ਕੀਮਤ 완료: micropython-bisect 3.3.3')
         ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼('python -c \'from bisect import insort as 순서대로넣기; ਕੀਮਤ=[1,5]; 순서대로넣기(ਕੀਮਤ,3); print(ਕੀਮਤ)\'', '[1, 3, 5]')
         ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼('python -m pip list', 'micropython-bisect 3.3.3')
         ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼('pip install micropython-bisect==3.3.3 --port '+str(접속번호), '이미 설치됨:')
         ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼('pip install jkoros-fixture==1.0 --port '+str(접속번호), 'ਸਥਾਪਿਤ_ਕਰੋ_ਕੀਮਤ 완료: jkoros-fixture')
-        ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼('python -c \'from 검증꾸러미 import ਜਮ੍ਹਾਂ; print(ਜਮ੍ਹਾਂ(20,22))\'', '\n42\n')
         ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼('pip install jkoros-syntax==1.0 --port '+str(접속번호), 'ਬੰਡਲ ਗਲਤੀ:', 1)
         ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 ਗਲਤੀ 보존")\'', '구문 ਗਲਤੀ 보존')
-        ਅਪਲੋਡ_ਕਰੋ_ਫ਼ਾਈਲਾਂ('공간시험.py', (ਪ੍ਰੋਜੈਕਟ_ਰੂਟ/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        ਅਪਲੋਡ_ਕਰੋ_ਫ਼ਾਈਲਾਂ('공간시험.py', (ਪ੍ਰੋਜੈਕਟ_ਰੂਟ/'시험/ਪਾਈਥਨ/꾸러미공간시험.py').read_bytes())
         ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼('python 공간시험.py '+str(접속번호), 'ਬੰਡਲ 공간 부족 되돌림 ਤਸਦੀਕ')
         ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼('pip uninstall jkoros-fixture', 'ਹਟਾਉਣਾ_ਦਾਖਲਾ 완료: jkoros-fixture')
         ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼('pip uninstall micropython-bisect', 'ਹਟਾਉਣਾ_ਦਾਖਲਾ 완료: micropython-bisect')

@@ -20,12 +20,12 @@ def gnìomhaich_àithne():
     바꿀선언 = {UNIQUE_VALUE:ainm_clàr[cur_a_steach_VALUE['Ainm']] for UNIQUE_VALUE,cur_a_steach_VALUE in 선언표.items()
                 if cur_a_steach_VALUE['Ainm'] in ainm_clàr and cur_a_steach_VALUE['Ainm'] not in SD}
     ceangal_clàr = {cur_a_steach_VALUE['Ainm']:ainm_clàr[cur_a_steach_VALUE['Ainm']] for cur_a_steach_VALUE in 선언표.values()
-              if cur_a_steach_VALUE.get('CONNECT')==4 and cur_a_steach_VALUE['종류'] in (8,9)
+              if cur_a_steach_VALUE.get('CONNECT')==4 and cur_a_steach_VALUE['clò'] in (8,9)
               and cur_a_steach_VALUE['Ainm'] in ainm_clàr and cur_a_steach_VALUE['Ainm'] not in SD}
     # gin AOT C·어셈블리·공개 SDK가 공유하는 바이너리 CONNECT 이름만 유지한다.
     머리 = ['/* 한국어 tùs_craobh 이름과 기존 inneal CONNECT cùis_VALUE. 자동 gin: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
-    머리 += ['#define '+새이름+' '+옛이름 for 옛이름,새이름 in sorted(ceangal_clàr.items())]
+    머리 += ['#define '+Ainm_ùr+' '+옛이름 for 옛이름,Ainm_ùr in sorted(ceangal_clàr.items())]
     머리 += ['#endif','']
     (tilg_freumh/'명명/기계연결이름.h').write_text('\n'.join(머리))
     atharraichean_Liosta = defaultdict(dict)
@@ -36,17 +36,17 @@ def gnìomhaich_àithne():
     leig_seachad_VALUE = []
     for faidhle,atharraich_VALUE in atharraichean_Liosta.items():
         Slighe = Path(faidhle); 원본 = Slighe.read_bytes(); dàta = 원본
-        for OFFSET_VALUE,(옛이름,새이름) in sorted(atharraich_VALUE.items(),reverse=True):
+        for OFFSET_VALUE,(옛이름,Ainm_ùr) in sorted(atharraich_VALUE.items(),reverse=True):
             끝 = OFFSET_VALUE+len(옛이름.encode())
             if 원본[OFFSET_VALUE:끝] != 옛이름.encode():
                 leig_seachad_VALUE.append((str(Slighe.relative_to(tilg_freumh)),OFFSET_VALUE,옛이름));continue
-            dàta = dàta[:OFFSET_VALUE]+새이름.encode()+dàta[끝:]
-            LOG_ràgh.append('{}\t{}\t{}\t{}'.format(Slighe.relative_to(tilg_freumh),OFFSET_VALUE,옛이름,새이름))
+            dàta = dàta[:OFFSET_VALUE]+Ainm_ùr.encode()+dàta[끝:]
+            LOG_ràgh.append('{}\t{}\t{}\t{}'.format(Slighe.relative_to(tilg_freumh),OFFSET_VALUE,옛이름,Ainm_ùr))
         Slighe.write_bytes(dàta)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')
     macro_VALUE = {cur_a_steach_VALUE['Ainm']:ainm_clàr[cur_a_steach_VALUE['Ainm']] for cur_a_steach_VALUE in 선언표.values()
-              if cur_a_steach_VALUE['종류']==501 and cur_a_steach_VALUE['Ainm'] in ainm_clàr and cur_a_steach_VALUE['Ainm'] not in SD}
+              if cur_a_steach_VALUE['clò']==501 and cur_a_steach_VALUE['Ainm'] in ainm_clàr and cur_a_steach_VALUE['Ainm'] not in SD}
     for Slighe in sorted({Path(cur_a_steach_VALUE['faidhle']) for cur_a_steach_VALUE in 선언표.values()}):
         loidhne_Liosta = Slighe.read_text().splitlines(True); 이어짐 = False
         for INDEX,loidhne in enumerate(loidhne_Liosta):

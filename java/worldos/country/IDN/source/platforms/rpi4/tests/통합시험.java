@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import Indonesia.자바.*;
+import Indonesia.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -38,13 +38,13 @@ public class 통합시험 {
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
         try (ServerSocket server_VALUE = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> balas = 일꾼.submit(() -> {
-                try (Socket 소켓 = server_VALUE.accept()) {
-                    BufferedReader Baca = new BufferedReader(new InputStreamReader(소켓.getInputStream()));
+                try (Socket Soket = server_VALUE.accept()) {
+                    BufferedReader Baca = new BufferedReader(new InputStreamReader(Soket.getInputStream()));
                     String baris_masukan;
                     while ((baris_masukan = Baca.readLine()) != null && !baris_masukan.isEmpty()) {}
                     byte[] teks_isi = 문자.부호화(teks);
-                    소켓.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + teks_isi.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
-                    소켓.getOutputStream().write(teks_isi);
+                    Soket.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + teks_isi.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
+                    Soket.getOutputStream().write(teks_isi);
                 } catch (IOException galat) { throw new UncheckedIOException(galat); }
             });
             periksa(komunikasi.TAKE_VALUE(URI.create("http://127.0.0.1:" + server_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(teks), "HTTP_TCP");
@@ -58,7 +58,7 @@ public class 통합시험 {
                 periksa(font_VALUE.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea area_teks = new JTextArea(teks);
                 area_teks.setFont(font_VALUE);
-                JFrame Jendela = 화면.Jendela("그래픽 validasi", area_teks, 800, 240);
+                JFrame Jendela = layar.Jendela("그래픽 validasi", area_teks, 800, 240);
                 BufferedImage gambar_VALUE = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = gambar_VALUE.createGraphics();
                 Jendela.paint(붓); 붓.dispose();

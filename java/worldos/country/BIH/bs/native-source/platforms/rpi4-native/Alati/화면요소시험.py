@@ -7,7 +7,7 @@ from Izvrši_komanda import projicirati_koijen,Naredba
 def Pokreni():
     odredište_VALUE_položaj=projicirati_koijen/'build/verification/swing';odredište_VALUE_položaj.mkdir(parents=True,exist_ok=True)
     klasa_put=projicirati_koijen/'build/verification/new-java';klasa_put.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(projicirati_koijen/'dist/jkoros-native-korean.jar'),'-d',str(klasa_put),str(projicirati_koijen/'시험/자바/스윙시험.java'),str(projicirati_koijen/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(projicirati_koijen/'dist/jkoros-native-korean.jar'),'-d',str(klasa_put),str(projicirati_koijen/'시험/Java/스윙시험.java'),str(projicirati_koijen/'시험/Java/한글창시험.java')])
     provjera_izvještaj={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((projicirati_koijen/'build/kernel8.img').read_bytes()).hexdigest()};LOG_red=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

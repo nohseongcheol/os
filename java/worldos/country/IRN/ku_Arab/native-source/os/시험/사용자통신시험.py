@@ -18,11 +18,11 @@ import time
 class 가상기계:
     def __init__(self, 경로, 종류='elf', 망=True, 저장매체=None):
         self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
-        폴더 = Path(self.임시.name)
+        پەلدانک = Path(self.임시.name)
         self.기록 = bytearray()
         self.직렬 = socket.socket(socket.AF_UNIX)
         self.감시 = socket.socket(socket.AF_UNIX)
-        직렬경로, 감시경로 = 폴더 / 'serial.sock', 폴더 / 'monitor.sock'
+        직렬경로, 감시경로 = پەلدانک / 'serial.sock', پەلدانک / 'monitor.sock'
         명령 = ['qemu-system-i386', '-m', '64M', '-display', 'none', '-no-reboot', '-S',
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(감시경로) + ',server,nowait']
@@ -82,7 +82,7 @@ class 가상기계:
         self.임시.cleanup()
 
 
-def 보호커널(폴더):
+def 보호커널(پەلدانک):
     사례들 = {
         'badmem': 'movl $7, 0x00100000',
         'badport': 'movw $0x3f8, %dx\noutb %al, %dx',
@@ -139,13 +139,13 @@ def 보호커널(폴더):
     }
     항목들 = ['hello=' + str(위치 / 'build/apps/hello.elf')]
     for 이름, 내용 in 사례들.items():
-        원문 = 폴더 / (이름 + '.s')
+        원문 = پەلدانک / (이름 + '.s')
         원문.write_text('.code32\n.text\n.globl _start\n_start:\n' + 내용 +
                        '\nmovl $99,%ebx\nxorl %eax,%eax\nint $0x80\n.section .note.GNU-stack,"",@progbits\n')
-        subprocess.run(['as', '--32', '-o', str(폴더 / (이름 + '.o')), str(원문)], check=True)
+        subprocess.run(['as', '--32', '-o', str(پەلدانک / (이름 + '.o')), str(원문)], check=True)
         subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치.parent / 'compiler/사용자배치.ld'),
-                        '-o', str(폴더 / (이름 + '.elf')), str(폴더 / (이름 + '.o'))], check=True)
-        항목들.append(이름 + '=' + str(폴더 / (이름 + '.elf')))
+                        '-o', str(پەلدانک / (이름 + '.elf')), str(پەلدانک / (이름 + '.o'))], check=True)
+        항목들.append(이름 + '=' + str(پەلدانک / (이름 + '.elf')))
     정상 = bytearray((위치 / 'build/apps/hello.elf').read_bytes())
     변형들 = {}
     잘못 = bytearray(정상); 잘못[0] = 0; 변형들['badelf'] = 잘못
@@ -154,16 +154,16 @@ def 보호커널(폴더):
     잘못 = bytearray(정상); 표 = struct.unpack_from('<I', 잘못, 28)[0]
     struct.pack_into('<I', 잘못, 표 + 20, 0x7fffffff); 변형들['badsize'] = 잘못
     for 이름, 자료 in 변형들.items():
-        파일 = 폴더 / (이름 + '.elf'); 파일.write_bytes(자료)
+        파일 = پەلدانک / (이름 + '.elf'); 파일.write_bytes(자료)
         항목들.append(이름 + '=' + str(파일))
-    subprocess.run([sys.executable, str(위치 / '도구/묶기.py'), '-o', str(폴더 / 'apps.bin')] + 항목들, check=True)
-    원문 = 폴더 / 'apps.s'
+    subprocess.run([sys.executable, str(위치 / '도구/묶기.py'), '-o', str(پەلدانک / 'apps.bin')] + 항목들, check=True)
+    원문 = پەلدانک / 'apps.s'
     원문.write_text('.section .rodata.apps,"a"\n.globl app_blob_start,app_blob_end\napp_blob_start:\n.incbin "' +
-                   str(폴더 / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')
-    subprocess.run(['as', '--32', '-o', str(폴더 / 'apps.o'), str(원문)], check=True)
-    커널 = 폴더 / 'kernel.elf'
+                   str(پەلدانک / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')
+    subprocess.run(['as', '--32', '-o', str(پەلدانک / 'apps.o'), str(원문)], check=True)
+    커널 = پەلدانک / 'kernel.elf'
     subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/배치.ld'), '-o', str(커널),
-                    str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(위치 / 'build/user.o'), str(폴더 / 'apps.o')], check=True)
+                    str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(위치 / 'build/user.o'), str(پەلدانک / 'apps.o')], check=True)
     return 커널
 
 

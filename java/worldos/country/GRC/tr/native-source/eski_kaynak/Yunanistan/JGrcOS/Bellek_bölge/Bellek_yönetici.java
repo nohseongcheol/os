@@ -9,7 +9,7 @@ import java.util.TreeMap;
 public final class Bellek_yönetici {
     private final byte[] Bellek_bölge;
     private final TreeMap<Integer, Integer> boş_bölge = new TreeMap<Integer, Integer>();
-    private final TreeMap<Integer, Integer> 사용영역 = new TreeMap<Integer, Integer>();
+    private final TreeMap<Integer, Integer> kullanılanBölge = new TreeMap<Integer, Integer>();
 
     public Bellek_yönetici(int toplam_boyutlandırmak) {
         if (toplam_boyutlandırmak < 8192) {
@@ -20,38 +20,38 @@ public final class Bellek_yönetici {
     }
 
     public synchronized int ayırmak_Depolama(int Boyut) {
-        return 정렬할당(Boyut, 1);
+        return hizalıBellekAyır(Boyut, 1);
     }
 
-    public synchronized int 정렬할당(int Boyut, int hizalamak_değer) {
+    public synchronized int hizalıBellekAyır(int Boyut, int hizalamak_değer) {
         if (Boyut <= 0 || hizalamak_değer <= 0 || (hizalamak_değer & (hizalamak_değer - 1)) != 0) {
             throw new IllegalArgumentException("크기와 정렬이 올바르지 않습니다.");
         }
         for (Map.Entry<Integer, Integer> girdi_değer : boş_bölge.entrySet()) {
             int çalıştır = girdi_değer.getKey().intValue();
             int bölge_boyutlandırmak = girdi_değer.getValue().intValue();
-            int 정렬시작 = (çalıştır + hizalamak_değer - 1) & -hizalamak_değer;
-            int ön_kamera_değer_boyutlandırmak = 정렬시작 - çalıştır;
-            int 끝크기 = bölge_boyutlandırmak - ön_kamera_değer_boyutlandırmak - Boyut;
-            if (끝크기 < 0) {
+            int hizalıBaşlangıç = (çalıştır + hizalamak_değer - 1) & -hizalamak_değer;
+            int ön_kamera_değer_boyutlandırmak = hizalıBaşlangıç - çalıştır;
+            int nihaiBoyut = bölge_boyutlandırmak - ön_kamera_değer_boyutlandırmak - Boyut;
+            if (nihaiBoyut < 0) {
                 continue;
             }
             boş_bölge.remove(Integer.valueOf(çalıştır));
             if (ön_kamera_değer_boyutlandırmak > 0) {
                 boş_bölge.put(Integer.valueOf(çalıştır), Integer.valueOf(ön_kamera_değer_boyutlandırmak));
             }
-            if (끝크기 > 0) {
-                boş_bölge.put(Integer.valueOf(정렬시작 + Boyut), Integer.valueOf(끝크기));
+            if (nihaiBoyut > 0) {
+                boş_bölge.put(Integer.valueOf(hizalıBaşlangıç + Boyut), Integer.valueOf(nihaiBoyut));
             }
-            사용영역.put(Integer.valueOf(정렬시작), Integer.valueOf(Boyut));
-            Arrays.fill(Bellek_bölge, 정렬시작, 정렬시작 + Boyut, (byte) 0);
-            return 정렬시작;
+            kullanılanBölge.put(Integer.valueOf(hizalıBaşlangıç), Integer.valueOf(Boyut));
+            Arrays.fill(Bellek_bölge, hizalıBaşlangıç, hizalıBaşlangıç + Boyut, (byte) 0);
+            return hizalıBaşlangıç;
         }
         throw new OutOfMemoryError("물리 기억공간이 부족합니다.");
     }
 
     public synchronized void sürüm_Depolama(int ADRES) {
-        Integer boyutlandırmak_nesne = 사용영역.remove(Integer.valueOf(ADRES));
+        Integer boyutlandırmak_nesne = kullanılanBölge.remove(Integer.valueOf(ADRES));
         if (boyutlandırmak_nesne == null) {
             throw new IllegalArgumentException("할당되지 않은 주소입니다.");
         }
@@ -71,7 +71,7 @@ public final class Bellek_yönetici {
         boş_bölge.put(Integer.valueOf(çalıştır), Integer.valueOf(Boyut));
     }
 
-    public synchronized byte 바이트읽기(int ADRES) {
+    public synchronized byte baytDeğeriniOku(int ADRES) {
         çek_aralık(ADRES, 1);
         return Bellek_bölge[ADRES];
     }
@@ -85,9 +85,9 @@ public final class Bellek_yönetici {
         return Bellek_bölge.length;
     }
 
-    public synchronized int 사용크기() {
+    public synchronized int kullanılanBoyut() {
         int toplam_değer = 0;
-        for (Integer Boyut : 사용영역.values()) {
+        for (Integer Boyut : kullanılanBölge.values()) {
             toplam_değer += Boyut.intValue();
         }
         return toplam_değer;

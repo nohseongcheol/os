@@ -3,7 +3,7 @@ package COD.JCodOS.intima;
 
 import COD.JCodOS.기억공간.ububiko_Umugenzuzi;
 import COD.JCodOS.기억공간.paji_Umugenzuzi;
-import COD.JCodOS.입력.입력관리자;
+import COD.JCodOS.Iyinjiza.입력관리자;
 import COD.JCodOS.작업.Inzira_agaciro;
 import COD.JCodOS.작업.배정기;
 import COD.JCodOS.체계호출.체계호출;

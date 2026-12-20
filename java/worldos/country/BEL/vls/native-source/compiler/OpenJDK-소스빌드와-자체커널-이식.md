@@ -7,7 +7,7 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 
 ## 컴파일 경로의 구분
 
-| 대상 | 입력과 결과 | 실행 조건 |
+| 대상 | 입력과 resultaat | 실행 조건 |
 |---|---|---|
 | `linux`, `kernel`, `user` | 제한된 Java → 자체 x86 AOT → ELF32 | 해당 CPU·자체 ABI |
 | `arm64.py` | 제한된 Java class → freestanding C → AArch64 | 자체 ARM64 커널/사용자 ABI |

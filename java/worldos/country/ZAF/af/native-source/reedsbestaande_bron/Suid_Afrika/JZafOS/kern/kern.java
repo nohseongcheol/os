@@ -3,7 +3,7 @@ package Suid_Afrika.JZafOS.kern;
 
 import Suid_Afrika.JZafOS.기억공간.Geheue_bestuurder;
 import Suid_Afrika.JZafOS.기억공간.bladsy_bestuurder;
-import Suid_Afrika.JZafOS.입력.입력관리자;
+import Suid_Afrika.JZafOS.toevoer.입력관리자;
 import Suid_Afrika.JZafOS.작업.Proses_VALUE;
 import Suid_Afrika.JZafOS.작업.Skeduleerder;
 import Suid_Afrika.JZafOS.체계호출.체계호출;

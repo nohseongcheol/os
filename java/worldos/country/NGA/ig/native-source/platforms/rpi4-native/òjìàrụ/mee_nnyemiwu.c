@@ -11,3 +11,5 @@ int òjìàrụ_Mbido(int 전달값) {
 }
 void *memset(void *자료위치, int valuu, size_t 항목수) { unsigned char *ebemwèga_datà = 자료위치; while (항목수--) *ebemwèga_datà++ = valuu; return 자료위치; }
 void *memcpy(void *ebemwèga_datà, const void *ùsòròokwū_datà, size_t 항목수) { unsigned char *첫째값 = ebemwèga_datà; const unsigned char *둘째값 = ùsòròokwū_datà; while (항목수--) *첫째값++ = *둘째값++; return ebemwèga_datà; }
+
+extern __typeof__(òjìàrụ_Mbido) user_start __attribute__((alias("òjìàrụ_Mbido")));

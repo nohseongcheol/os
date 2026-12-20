@@ -41,11 +41,11 @@ public final class 배정기 {
     public tiragalo_boleng 다음과정() {
         int 검사수 = 준비대기열.size();
         for (int lokela = 0; lokela < 검사수; lokela++) {
-            tiragalo_boleng 다음 = 준비대기열.poll();
-            if (다음 != null && (다음.boemo_boleng() == tiragalo_boemo.Lokišetša || 다음.boemo_boleng() == tiragalo_boemo.phethagatša_taelo)) {
-                다음.sehlopha_boemo(tiragalo_boemo.phethagatša_taelo);
-                준비대기열.offer(다음);
-                return 다음;
+            tiragalo_boleng Latelago = 준비대기열.poll();
+            if (Latelago != null && (Latelago.boemo_boleng() == tiragalo_boemo.Lokišetša || Latelago.boemo_boleng() == tiragalo_boemo.phethagatša_taelo)) {
+                Latelago.sehlopha_boemo(tiragalo_boemo.phethagatša_taelo);
+                준비대기열.offer(Latelago);
+                return Latelago;
             }
         }
         return null;

@@ -29,8 +29,8 @@ build/java.o: $(SOURCES) $(COMPILER) $(COMPILER_SOURCES) ../compiler/실행지�
 build/boot.o: 부팅/진입.s | build
 	$(AS) --32 -o $@ $<
 
-build/java-files.bin: FORCE 도구/자바파일묶기.py | build
-	$(PYTHON) 도구/자바파일묶기.py -o $@ $(JAVA_FILES)
+build/java-files.bin: FORCE Hermentnan/자바파일묶기.py | build
+	$(PYTHON) Hermentnan/자바파일묶기.py -o $@ $(JAVA_FILES)
 
 build/user.o: 부팅/사용자.s build/java-files.bin | build
 	$(AS) --32 -o $@ $<
@@ -56,8 +56,8 @@ $(POSIX_OBJECTS): build/posix-ready
 
 apps: $(USER_OBJECTS) $(POSIX_OBJECTS)
 
-build/apps.bin: $(USER_OBJECTS) $(POSIX_OBJECTS) 사용자/프로그램.mk 도구/묶기.py
-	$(PYTHON) 도구/묶기.py -o $@ $(foreach app,$(APP_NAMES) $(POSIX_NAMES),$(app)=build/apps/$(app).elf)
+build/apps.bin: $(USER_OBJECTS) $(POSIX_OBJECTS) 사용자/프로그램.mk Hermentnan/묶기.py
+	$(PYTHON) Hermentnan/묶기.py -o $@ $(foreach app,$(APP_NAMES) $(POSIX_NAMES),$(app)=build/apps/$(app).elf)
 
 build/apps.o: build/apps.bin 부팅/실행묶음.s
 	$(AS) --32 -o $@ 부팅/실행묶음.s
@@ -81,8 +81,8 @@ run-gui: build/kernel.iso
 	$(QEMU) -m 64M -cdrom $< $(NET_ARGS) $(STORE_ARGS) -serial stdio -no-reboot
 
 .PHONY: run-store
-build/files.img: 도구/저장매체만들기.py | build
-	$(PYTHON) 도구/저장매체만들기.py $@
+build/files.img: Hermentnan/저장매체만들기.py | build
+	$(PYTHON) Hermentnan/저장매체만들기.py $@
 run-store: build/files.img
 	$(MAKE) run STORE_ARGS='-drive file=build/files.img,format=raw,if=ide,index=0'
 
@@ -94,27 +94,27 @@ vbox-status:
 
 test: build/kernel.iso
 	$(MAKE) -C ../posix-kor test-tools
-	$(PYTHON) 시험/패킷시험.py
-	$(PYTHON) 시험/부팅시험.py
-	$(PYTHON) 시험/사용자통신시험.py
-	$(PYTHON) 시험/자바시험.py
-	$(PYTHON) 시험/자바파일시험.py
-	$(PYTHON) 시험/규약시험.py
-	$(PYTHON) 시험/보존시험.py
+	$(PYTHON) Pruebanan/패킷시험.py
+	$(PYTHON) Pruebanan/부팅시험.py
+	$(PYTHON) Pruebanan/사용자통신시험.py
+	$(PYTHON) Pruebanan/자바시험.py
+	$(PYTHON) Pruebanan/자바파일시험.py
+	$(PYTHON) Pruebanan/규약시험.py
+	$(PYTHON) Pruebanan/보존시험.py
 
 .PHONY: test-posix
 test-posix: build/kernel.iso
 	$(MAKE) -C ../posix-kor test-tools
-	$(PYTHON) 시험/규약시험.py
-	$(PYTHON) 시험/보존시험.py
-	$(PYTHON) 시험/자바파일시험.py
+	$(PYTHON) Pruebanan/규약시험.py
+	$(PYTHON) Pruebanan/보존시험.py
+	$(PYTHON) Pruebanan/자바파일시험.py
 
 test-java: build/kernel.iso
-	$(PYTHON) 시험/자바시험.py
-	$(PYTHON) 시험/자바파일시험.py
+	$(PYTHON) Pruebanan/자바시험.py
+	$(PYTHON) Pruebanan/자바파일시험.py
 
 test-network: build/kernel.iso
-	$(PYTHON) 시험/사용자통신시험.py
+	$(PYTHON) Pruebanan/사용자통신시험.py
 
 .PHONY: clean
 clean:

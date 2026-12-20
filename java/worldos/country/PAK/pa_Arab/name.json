@@ -35,11 +35,20 @@
     "native_review": "pending"
   },
   "button": {
-    "text": "button",
-    "identifier": "button",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "بٹن",
+    "identifier": "بٹن",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/pa_Arab.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "button",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "choose": {
     "text": "choose",
@@ -63,18 +72,36 @@
     "native_review": "pending"
   },
   "close": {
-    "text": "close",
-    "identifier": "close",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "بند_کرو",
+    "identifier": "بند_کرو",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/pa_Arab.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "close",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "command": {
-    "text": "command",
-    "identifier": "command",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "حکم",
+    "identifier": "حکم",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/pa_Arab.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "command",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "compile": {
     "text": "compile",
@@ -98,11 +125,20 @@
     "native_review": "pending"
   },
   "data": {
-    "text": "data",
-    "identifier": "data",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "کوائف",
+    "identifier": "کوائف",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/pa_Arab.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "data",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "datagram": {
     "text": "datagram",
@@ -119,18 +155,36 @@
     "native_review": "pending"
   },
   "error": {
-    "text": "error",
-    "identifier": "error",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "نقص",
+    "identifier": "نقص",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/pa_Arab.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "error",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "event": {
-    "text": "event",
-    "identifier": "event",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "واقعہ",
+    "identifier": "واقعہ",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/pa_Arab.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "event",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "exception": {
     "text": "exception",
@@ -147,18 +201,36 @@
     "native_review": "pending"
   },
   "file": {
-    "text": "file",
-    "identifier": "file",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "فائل",
+    "identifier": "فائل",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/pa_Arab.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "file",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "initialize": {
-    "text": "initialize",
-    "identifier": "initialize",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "آغاز_کرو",
+    "identifier": "آغاز_کرو",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/pa_Arab.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "initialize",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "key": {
     "text": "key",
@@ -238,11 +310,20 @@
     "native_review": "pending"
   },
   "path": {
-    "text": "path",
-    "identifier": "path",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "راہ",
+    "identifier": "راہ",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/pa_Arab.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "path",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "port": {
     "text": "port",
@@ -259,11 +340,20 @@
     "native_review": "pending"
   },
   "process": {
-    "text": "process",
-    "identifier": "process",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "عمل",
+    "identifier": "عمل",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/pa_Arab.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "process",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "read": {
     "text": "read",
@@ -301,11 +391,20 @@
     "native_review": "pending"
   },
   "save": {
-    "text": "save",
-    "identifier": "save",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "محفوظ_کرو",
+    "identifier": "محفوظ_کرو",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/pa_Arab.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "save",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "seek": {
     "text": "seek",
@@ -315,11 +414,20 @@
     "native_review": "pending"
   },
   "settings": {
-    "text": "settings",
-    "identifier": "settings",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "سیٹنگاں",
+    "identifier": "سیٹنگاں",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/pa_Arab.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "settings",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "size": {
     "text": "size",
@@ -343,11 +451,20 @@
     "native_review": "pending"
   },
   "stop": {
-    "text": "stop",
-    "identifier": "stop",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "روکو",
+    "identifier": "روکو",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/pa_Arab.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "stop",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "sync": {
     "text": "sync",
@@ -385,11 +502,20 @@
     "native_review": "pending"
   },
   "window": {
-    "text": "window",
-    "identifier": "window",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "کھڑکی",
+    "identifier": "کھڑکی",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/pa_Arab.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "window",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "worker": {
     "text": "worker",
@@ -406,10 +532,19 @@
     "native_review": "pending"
   },
   "write": {
-    "text": "write",
-    "identifier": "write",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "لکھو",
+    "identifier": "لکھو",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/pa_Arab.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "write",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   }
 }

@@ -35,13 +35,13 @@ public final class 실행관리 {
         }
     }
 
-    static int FIND_unos(int[] 입력, int Pokreni, int dužina_VALUE) {
+    static int FIND_unos(int[] Ulaz, int Pokreni, int dužina_VALUE) {
         if (dužina_VALUE <= 0 || dužina_VALUE >= 16) return 0;
         for (int INDEX = 0; INDEX < Grupa_COUNT(); INDEX++) {
             int unos_VALUE = uređaj_VALUE.실행묶음() + 8 + INDEX * 24;
             boolean 같음 = uređaj_VALUE.기억읽기(unos_VALUE + dužina_VALUE) == 0;
             for (int znak_VALUE = 0; znak_VALUE < dužina_VALUE; znak_VALUE++)
-                if (입력[Pokreni + znak_VALUE] != uređaj_VALUE.기억읽기(unos_VALUE + znak_VALUE)) 같음 = false;
+                if (Ulaz[Pokreni + znak_VALUE] != uređaj_VALUE.기억읽기(unos_VALUE + znak_VALUE)) 같음 = false;
             if (같음) return unos_VALUE;
         }
         return 0;
@@ -78,11 +78,11 @@ public final class 실행관리 {
         return 실행가능 ? unos_p_VALUE : -8;
     }
 
-    static int Izvrši_komanda(int[] 입력, int Pokreni, int dužina_VALUE) {
-        while (Pokreni < dužina_VALUE && 입력[Pokreni] == ' ') Pokreni++;
+    static int Izvrši_komanda(int[] Ulaz, int Pokreni, int dužina_VALUE) {
+        while (Pokreni < dužina_VALUE && Ulaz[Pokreni] == ' ') Pokreni++;
         int 끝 = Pokreni;
-        while (끝 < dužina_VALUE && 입력[끝] != ' ') 끝++;
-        int unos_VALUE = FIND_unos(입력, Pokreni, 끝 - Pokreni);
+        while (끝 < dužina_VALUE && Ulaz[끝] != ' ') 끝++;
+        int unos_VALUE = FIND_unos(Ulaz, Pokreni, 끝 - Pokreni);
         if (unos_VALUE == 0) return -2;
         int Pozicija = 수(unos_VALUE + 16), Veličina = 수(unos_VALUE + 20);
         if (Pozicija < 8 + Grupa_COUNT() * 24 || Veličina < 52 || Pozicija > uređaj_VALUE.실행묶음크기() - Veličina) return -8;
@@ -100,14 +100,14 @@ public final class 실행관리 {
         argument_COUNT = 0;
         int Store_VALUE = argument_START;
         while (끝 < dužina_VALUE) {
-            while (끝 < dužina_VALUE && 입력[끝] == ' ') 끝++;
+            while (끝 < dužina_VALUE && Ulaz[끝] == ' ') 끝++;
             if (끝 == dužina_VALUE) break;
             if (argument_COUNT == argument_adresa.length) return -22;
             Pokreni = 끝;
-            while (끝 < dužina_VALUE && 입력[끝] != ' ') 끝++;
+            while (끝 < dužina_VALUE && Ulaz[끝] != ' ') 끝++;
             argument_adresa[argument_COUNT++] = Store_VALUE;
             수쓰기(Store_VALUE, 끝 - Pokreni);
-            for (int znak_VALUE = Pokreni; znak_VALUE < 끝; znak_VALUE++) 수쓰기(Store_VALUE + 4 + (znak_VALUE - Pokreni) * 4, 입력[znak_VALUE]);
+            for (int znak_VALUE = Pokreni; znak_VALUE < 끝; znak_VALUE++) 수쓰기(Store_VALUE + 4 + (znak_VALUE - Pokreni) * 4, Ulaz[znak_VALUE]);
             Store_VALUE += 4 + (끝 - Pokreni) * 4;
         }
         Mreža_snop.CLEAN_proces();

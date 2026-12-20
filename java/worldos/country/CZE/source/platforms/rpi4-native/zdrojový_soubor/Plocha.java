@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 프레임버퍼 위의 작은 Provést_příkaz 화면. 입력은 UART의 TAB/ENTER/Q를 사용한다.
+/** 프레임버퍼 위의 작은 Provést_příkaz obrazovka. 입력은 UART의 TAB/ENTER/Q를 사용한다.
  * vlastní 5x7 영문 글꼴의 제한된 UI이며 Swing, USB HID, 한글 입력기는 아니다.
  */
 public final class Plocha {
@@ -17,16 +17,16 @@ public final class Plocha {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int číslice_HODNOTA(int znak_HODNOTA) { return znak_HODNOTA <= '9' ? znak_HODNOTA - '0' : znak_HODNOTA - 'A' + 10; }
-    static void text(int 가로, int Svislá_pozice, String Obsah_HODNOTA, int 색) {
+    static void text(int 가로, int Svislá_pozice, String Obsah_HODNOTA, int barva) {
         for (int znak_HODNOTA = 0; znak_HODNOTA < Obsah_HODNOTA.length(); znak_HODNOTA++) {
             int 찾음 = -1;
-            for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == Obsah_HODNOTA.charAt(znak_HODNOTA)) 찾음 = 후보;
+            for (int kandidát = 0; kandidát < 문자들.length(); kandidát++) if (문자들.charAt(kandidát) == Obsah_HODNOTA.charAt(znak_HODNOTA)) 찾음 = kandidát;
             if (찾음 < 0) continue;
             for (int ŘÁDEK_HODNOTA = 0; ŘÁDEK_HODNOTA < 7; ŘÁDEK_HODNOTA++) {
                 int pozice = 찾음 * 14 + ŘÁDEK_HODNOTA * 2;
                 int bit_HODNOTA = číslice_HODNOTA(모양들.charAt(pozice)) * 16 + číslice_HODNOTA(모양들.charAt(pozice + 1));
                 for (int SLOUPEC_HODNOTA = 0; SLOUPEC_HODNOTA < 5; SLOUPEC_HODNOTA++) if ((bit_HODNOTA & (16 >> SLOUPEC_HODNOTA)) != 0)
-                    jádro.obdélník(가로 + znak_HODNOTA * 12 + SLOUPEC_HODNOTA * 2, Svislá_pozice + ŘÁDEK_HODNOTA * 2, 2, 2, 색);
+                    jádro.obdélník(가로 + znak_HODNOTA * 12 + SLOUPEC_HODNOTA * 2, Svislá_pozice + ŘÁDEK_HODNOTA * 2, 2, 2, barva);
             }
         }
     }
@@ -43,12 +43,12 @@ public final class Plocha {
         text(52, 420, "TAB SELECT  ENTER RUN  Q EXIT", 0x302018);
     }
     public static void Provést_příkaz() {
-        if (Panel.화면준비() == 0) { 단말.Zápis("GUI unavailable\n"); return; }
+        if (Panel.화면준비() == 0) { terminál.Zápis("GUI unavailable\n"); return; }
         int výběr_HODNOTA = 0;
         String Stav_HODNOTA = "READY";
         boolean Předchozí_čára = příkaz_interpret.Předchozí_čára;
         그리기(výběr_HODNOTA, Stav_HODNOTA);
-        단말.Zápis("GUI READY: UART TAB selects, ENTER runs, Q exits\n");
+        terminál.Zápis("GUI READY: UART TAB selects, ENTER runs, Q exits\n");
         while (true) {
             int vstup_HODNOTA = Panel.직렬읽기();
             if (vstup_HODNOTA < 0) { Panel.YIELD_CPU(); continue; }
@@ -58,7 +58,7 @@ public final class Plocha {
             if (vstup_HODNOTA == 't' || vstup_HODNOTA == 'T') { příkaz_interpret.interpret_příkazů(false); return; }
             if (vstup_HODNOTA == 'q' || vstup_HODNOTA == 'Q' || vstup_HODNOTA == 27) break;
             if (vstup_HODNOTA == 9 || vstup_HODNOTA == 'j') {
-                výběr_HODNOTA = (výběr_HODNOTA + 1) % 5; 그리기(výběr_HODNOTA, Stav_HODNOTA); 단말.Zápis("GUI FOCUS "); 단말.číslo(výběr_HODNOTA); 단말.문자(10);
+                výběr_HODNOTA = (výběr_HODNOTA + 1) % 5; 그리기(výběr_HODNOTA, Stav_HODNOTA); terminál.Zápis("GUI FOCUS "); terminál.číslo(výběr_HODNOTA); terminál.문자(10);
             } else if (vstup_HODNOTA == 13 || vstup_HODNOTA == 10) {
                 if (výběr_HODNOTA == 4) { příkaz_interpret.interpret_příkazů(false); return; }
                 int VÝSLEDEK;
@@ -69,10 +69,10 @@ public final class Plocha {
                 } else VÝSLEDEK = příkaz_interpret.예제실행(12, "hello.py");
                 Stav_HODNOTA = VÝSLEDEK != 0 ? "PROGRAM FAILED" : výběr_HODNOTA == 0 ? "C++ FILE OK" : výběr_HODNOTA == 1 ? "UDP LOOPBACK OK" : výběr_HODNOTA == 2 ? "JAVA OK" : "MICROPYTHON OK";
                 그리기(výběr_HODNOTA, Stav_HODNOTA);
-                단말.Zápis("GUI ACTION "); 단말.číslo(výběr_HODNOTA); 단말.Zápis(" RESULT "); 단말.číslo(VÝSLEDEK); 단말.문자(10);
+                terminál.Zápis("GUI ACTION "); terminál.číslo(výběr_HODNOTA); terminál.Zápis(" RESULT "); terminál.číslo(VÝSLEDEK); terminál.문자(10);
             }
         }
-        jádro.화면();
-        단말.Zápis("GUI EXIT\n");
+        jádro.obrazovka();
+        terminál.Zápis("GUI EXIT\n");
     }
 }

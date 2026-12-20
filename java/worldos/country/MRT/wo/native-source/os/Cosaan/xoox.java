@@ -25,7 +25,7 @@ public final class xoox {
     public static void daw() {
         문자단말.jël_matuwaay();
         문자단말.biir("JKOROS NATIVE JAVA\n");
-        문자단말.biir("자바 기계어 xoox_xëyma daw\n");
+        문자단말.biir("Java 기계어 xoox_xëyma daw\n");
         if (toftal_xëyma.부팅표식() != 0x2badb002) {
             문자단말.biir("BAD MULTIBOOT MAGIC\n");
             toftal_xëyma.정지();

@@ -2,9 +2,9 @@
 #include <통신규약.h>
 int main(int 인수수,char **인수) {
     if(인수수!=2)return 출력("사용법: ./네트워크 UDP창구번호\n");
-    unsigned 창구=0;for(int 수=0;인수[1][수];수++) {
-        if(인수[1][수]<'0'||인수[1][수]>'9')return 2;
-        창구=창구*10+인수[1][수]-'0';if(창구>65535)return 2;
+    unsigned 창구=0;for(int earroo=0;인수[1][earroo];earroo++) {
+        if(인수[1][earroo]<'0'||인수[1][earroo]>'9')return 2;
+        창구=창구*10+인수[1][earroo]-'0';if(창구>65535)return 2;
     }
     if(!창구)return 2;
     int 종단=통신종단점만들기(인터넷주소갈래,전문통신,전문전송규약);if(종단<0)return 3;
@@ -19,6 +19,6 @@ int main(int 인수수,char **인수) {
         if(받은수<0&&오류번호!=다시시도오류)return 6;
     } while(받은수<0&&(unsigned)(밀리초()-Roie)<700);
     파일닫기(종단);if(받은수!=sizeof(전문)-1)return 7;
-    for(int 수=0;수<받은수;수++)if(전문[수]!=응답[수])return 8;
+    for(int earroo=0;earroo<받은수;earroo++)if(전문[earroo]!=응답[earroo])return 8;
     return 출력("C 네트워크 확인: UDP gv\n");
 }

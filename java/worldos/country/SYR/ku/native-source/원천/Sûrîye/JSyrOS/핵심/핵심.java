@@ -7,24 +7,24 @@ import Sûrîye.JSyrOS.입력.입력관리자;
 import Sûrîye.JSyrOS.작업.과정;
 import Sûrîye.JSyrOS.작업.배정기;
 import Sûrîye.JSyrOS.체계호출.체계호출;
-import Sûrîye.JSyrOS.파일체계.파일서술자표;
-import Sûrîye.JSyrOS.파일체계.파일체계;
+import Sûrîye.JSyrOS.Pergala_Pelan.파일서술자표;
+import Sûrîye.JSyrOS.Pergala_Pelan.Pergala_Pelan;
 
 /** Java 관리 커널의 조립과 시작을 담당한다. */
 public final class 핵심 {
-    private final 하드웨어 장치;
+    private final hişkalav 장치;
     private final 기억공간관리자 기억공간 = new 기억공간관리자(32 * 1024 * 1024);
     private final 쪽관리자 쪽관리 = new 쪽관리자();
-    private final 파일체계 파일체계 = new 파일체계();
+    private final Pergala_Pelan Pergala_Pelan = new Pergala_Pelan();
     private final 배정기 배정기 = new 배정기(쪽관리);
     private final 입력관리자 입력관리 = new 입력관리자(256);
     private final 과정 첫과정;
     private final 체계호출 체계호출;
 
-    public 핵심(하드웨어 장치) {
+    public 핵심(hişkalav 장치) {
         this.장치 = 장치;
-        첫과정 = 배정기.첫과정(new 파일서술자표(파일체계));
-        체계호출 = new 체계호출(파일체계, 쪽관리, 배정기, 장치, 입력관리);
+        첫과정 = 배정기.첫과정(new 파일서술자표(Pergala_Pelan));
+        체계호출 = new 체계호출(Pergala_Pelan, 쪽관리, 배정기, 장치, 입력관리);
     }
 
     public void Bimeşîne() {
@@ -43,8 +43,8 @@ public final class 핵심 {
         return 쪽관리;
     }
 
-    public 파일체계 파일체계() {
-        return 파일체계;
+    public Pergala_Pelan Pergala_Pelan() {
+        return Pergala_Pelan;
     }
 
     public 배정기 배정기() {

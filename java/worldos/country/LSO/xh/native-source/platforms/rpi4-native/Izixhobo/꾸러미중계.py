@@ -63,7 +63,7 @@ def 압축풀기(ifayile_ufako_nkcukacha_igama, iingcombolo, Igama, inguqulelo_i
                 INDLELA = ufako_nkcukacha_ixabiso.filename.rstrip('/')
                 qinisekisa_indlela(INDLELA, False)
                 if (ufako_nkcukacha_ixabiso.external_attr >> 16) & 0o170000 == 0o120000:
-                    raise ValueError('심볼릭 링크는 설치할 수 없습니다.')
+                    raise ValueError('심볼릭 링크는 설치할 inamba 없습니다.')
                 if ufako_nkcukacha_ixabiso.filename.endswith('/'):
                     continue
                 if '.dist-info/' in INDLELA:

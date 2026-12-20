@@ -31,9 +31,9 @@ public final class Mreža_drajver_uređaja {
 
     static boolean vrati_VALUE() {
         uređaj_VALUE.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int Pokreni = uređaj_VALUE.밀리초();
+        int Pokreni = uređaj_VALUE.milisekunda();
         while ((uređaj_VALUE.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (uređaj_VALUE.밀리초() - Pokreni > 100) return false;
+            if (uređaj_VALUE.milisekunda() - Pokreni > 100) return false;
         수신위치 = 0; prenositi_prostor_za_unos = 0;
         uređaj_VALUE.입출력정수쓰기(입출력기준주소 + 0x30, uređaj_VALUE.Mreža_Memorija());
         for (int INDEX = 0; INDEX < 4; INDEX++) uređaj_VALUE.입출력정수쓰기(입출력기준주소 + 0x20 + INDEX * 4, uređaj_VALUE.Mreža_Memorija() + 12288);
@@ -49,16 +49,16 @@ public final class Mreža_drajver_uređaja {
         if (입출력기준주소 == 0) return -19;
         if (dužina_VALUE < 14 || dužina_VALUE > 1514) return -90;
         int stanje_port = 입출력기준주소 + 0x10 + prenositi_prostor_za_unos * 4;
-        int Pokreni = uređaj_VALUE.밀리초();
+        int Pokreni = uređaj_VALUE.milisekunda();
         while ((uređaj_VALUE.입출력정수읽기(stanje_port) & 0x2000) == 0)
-            if (uređaj_VALUE.밀리초() - Pokreni > 100) return -110;
+            if (uređaj_VALUE.milisekunda() - Pokreni > 100) return -110;
         int Veličina = dužina_VALUE < 60 ? 60 : dužina_VALUE;
         for (int INDEX = 0; INDEX < Veličina; INDEX++)
             uređaj_VALUE.pisati_Memorija(uređaj_VALUE.Mreža_Memorija() + 12288 + INDEX, INDEX < dužina_VALUE ? podaci[INDEX] : 0);
         uređaj_VALUE.입출력정수쓰기(stanje_port, Veličina | 0x00080000);
-        Pokreni = uređaj_VALUE.밀리초();
+        Pokreni = uređaj_VALUE.milisekunda();
         while ((uređaj_VALUE.입출력정수읽기(stanje_port) & 0xe0008000) == 0)
-            if (uređaj_VALUE.밀리초() - Pokreni > 100) return -110;
+            if (uređaj_VALUE.milisekunda() - Pokreni > 100) return -110;
         if ((uređaj_VALUE.입출력정수읽기(stanje_port) & 0x8000) == 0) { greška_COUNT++; return -5; }
         prenositi_prostor_za_unos = (prenositi_prostor_za_unos + 1) & 3;
         prenositi_COUNT++;

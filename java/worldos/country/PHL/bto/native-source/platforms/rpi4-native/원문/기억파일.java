@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** RAM 파일 64개, 파일당 16384바이트, 서술자 16개. 모든 자료/정책은 Java에 있다.
  * 호출 도중 양보하지 않으므로 현재의 단일 코어 협력식 작업 사이에서 원자적이다.
- * 디스크 저장이나 POSIX 전체 구현을 뜻하지 않는다. 음수 반환은 오류 번호다.
+ * 디스크 저장이나 POSIX 전체 구현을 뜻하지 않는다. 음수 반환은 Sala 번호다.
  */
 public final class 기억파일 {
     static final int 파일수 = 64;
@@ -20,9 +20,9 @@ public final class 기억파일 {
 
     public static int 파일한도() { return 파일수; }
     static int 자료읽기(int 파일, int 자리) { return (내용[파일 * 4096 + 자리 / 4] >>> ((자리 & 3) * 8)) & 255; }
-    static void 자료쓰기(int 파일, int 자리, int 값) {
+    static void 자료쓰기(int 파일, int 자리, int Halaga) {
         int 칸 = 파일 * 4096 + 자리 / 4, 이동 = (자리 & 3) * 8;
-        내용[칸] = (내용[칸] & ~(255 << 이동)) | ((값 & 255) << 이동);
+        내용[칸] = (내용[칸] & ~(255 << 이동)) | ((Halaga & 255) << 이동);
     }
 
     public static int 경로시작(int 크기) {
@@ -32,9 +32,9 @@ public final class 기억파일 {
         for (int 반복자리 = 0; 반복자리 < 크기; 반복자리++) 경로[반복자리] = 0;
         return 0;
     }
-    public static int 경로바이트(int 번호, int 값) {
-        if (번호 < 0 || 번호 >= 경로길이 || 값 < 1 || 값 > 255) return -22;
-        경로[번호] = 값; return 0;
+    public static int 경로바이트(int 번호, int Halaga) {
+        if (번호 < 0 || 번호 >= 경로길이 || Halaga < 1 || Halaga > 255) return -22;
+        경로[번호] = Halaga; return 0;
     }
     static int 찾기() {
         for (int 파일번호 = 0; 파일번호 < 파일수; 파일번호++) if (이름길이[파일번호] > 0 && 이름길이[파일번호] == 정규길이 && 접두(이름, 파일번호 * 64, 이름길이[파일번호], 정규, 정규길이)) return 파일번호;
@@ -75,14 +75,14 @@ public final class 기억파일 {
         if (위치[칸] >= 길이[파일]) return 256; // EOF와 실제 0x00..0xff 구별
         return 자료읽기(파일, 위치[칸]++);
     }
-    public static int 쓰기(int 서술자, int 값) {
+    public static int 쓰기(int 서술자, int Halaga) {
         int 칸 = 확인(서술자);
         if (칸 < 0 || (방식[칸] & 3) == 0) return -9;
         int 파일 = 대상[칸];
         if ((방식[칸] & 0x400) != 0) 위치[칸] = 길이[파일];
         if (위치[칸] >= 16384) return -28;
         while (길이[파일] < 위치[칸]) 자료쓰기(파일, 길이[파일]++, 0);
-        자료쓰기(파일, 위치[칸]++, 값);
+        자료쓰기(파일, 위치[칸]++, Halaga);
         if (길이[파일] < 위치[칸]) 길이[파일] = 위치[칸];
         return 1;
     }

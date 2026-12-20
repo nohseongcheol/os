@@ -11,7 +11,7 @@ def BIND_dalībnieks():
     parsēt_VALUE.add_argument('files', nargs='+', help='Nosaukums=ELF경로')
     parametrs_arg = parsēt_VALUE.parse_args()
     if len(parametrs_arg.files) > 32:
-        parsēt_VALUE.error('programma_f5044b9b 최대 32개')
+        parsēt_VALUE.error('programma_f5044b9b Maksimums 32개')
     항목들 = []
     이름들 = set()
     for ievade_VALUE in parametrs_arg.files:

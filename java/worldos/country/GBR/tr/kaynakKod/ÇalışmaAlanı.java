@@ -34,8 +34,8 @@ public final class ÇalışmaAlanı {
         });
     }
 
-    private void hata(Exception exception) {
-        listenin_sonuna_ekle(Etiket("error") + ": " + exception.toString() + "\n");
+    private void hata(Exception özel_durum) {
+        listenin_sonuna_ekle(Etiket("error") + ": " + özel_durum.toString() + "\n");
     }
 
     private void düğme(JPanel Tabla, String Anahtar, Runnable Eylem) {
@@ -48,7 +48,7 @@ public final class ÇalışmaAlanı {
         try {
             kaynakKod.setText(Files.readString(dizin.resolve(yol.getText()), StandardCharsets.UTF_8));
             kaynakKod.setCaretPosition(0);
-        } catch (Exception exception) { hata(exception); }
+        } catch (Exception özel_durum) { hata(özel_durum); }
     }
 
     private boolean Kaydet() {
@@ -58,7 +58,7 @@ public final class ÇalışmaAlanı {
             Files.writeString(dosya, kaynakKod.getText(), StandardCharsets.UTF_8);
             listenin_sonuna_ekle(Etiket("save") + ": " + dosya + "\n");
             return true;
-        } catch (Exception exception) { hata(exception); return false; }
+        } catch (Exception özel_durum) { hata(özel_durum); return false; }
     }
 
     private int Çalıştır(List<String> komut) throws Exception {
@@ -92,7 +92,7 @@ public final class ÇalışmaAlanı {
                     while (bağımsızDeğişkenÇözümleyici.nextToken() != StreamTokenizer.TT_EOF) komut.add(bağımsızDeğişkenÇözümleyici.sval);
                     Çalıştır(komut);
                 }
-            } catch (Exception exception) { hata(exception); }
+            } catch (Exception özel_durum) { hata(özel_durum); }
         });
     }
 
@@ -107,13 +107,13 @@ public final class ÇalışmaAlanı {
     private void uçbirim() {
         try { new ProcessBuilder("xterm", "-fa", "monospace", "-fs", "12", "-e", "/bin/sh")
                 .directory(dizin.toFile()).start(); }
-        catch (Exception exception) { hata(exception); }
+        catch (Exception özel_durum) { hata(özel_durum); }
     }
 
     private void seç() {
-        JFileChooser chooser = new JFileChooser(dizin.toFile());
-        if (chooser.showOpenDialog(Pencere) == JFileChooser.APPROVE_OPTION) {
-            yol.setText(chooser.getSelectedFile().getAbsolutePath());
+        JFileChooser dosyaSeçici = new JFileChooser(dizin.toFile());
+        if (dosyaSeçici.showOpenDialog(Pencere) == JFileChooser.APPROVE_OPTION) {
+            yol.setText(dosyaSeçici.getSelectedFile().getAbsolutePath());
             kaynakYükle();
         }
     }
@@ -122,7 +122,7 @@ public final class ÇalışmaAlanı {
         try (Reader metinOkuyucu = new InputStreamReader(ÇalışmaAlanı.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
             iletiler.load(metinOkuyucu);
             Files.createDirectories(dizin);
-        } catch (Exception exception) { throw new IllegalStateException(exception); }
+        } catch (Exception özel_durum) { throw new IllegalStateException(özel_durum); }
         Pencere.setTitle(Etiket("workspace") + " · WorldOS " + Etiket("identity"));
         Pencere.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
         Pencere.addWindowListener(new WindowAdapter() {
@@ -150,12 +150,12 @@ public final class ÇalışmaAlanı {
         Ayarlar.add(new JLabel(Etiket("class"))); Ayarlar.add(İsim);
         Ayarlar.add(new JLabel(Etiket("arguments"))); Ayarlar.add(bağımsız_değişkenler);
         Tabla.add(Ayarlar);
-        JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(kaynakKod), new JScrollPane(metinÇıktısı));
-        split.setResizeWeight(0.72);
+        JSplitPane bölünmüşBölme = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(kaynakKod), new JScrollPane(metinÇıktısı));
+        bölünmüşBölme.setResizeWeight(0.72);
         Pencere.add(Tabla, BorderLayout.NORTH);
-        Pencere.add(split, BorderLayout.CENTER);
+        Pencere.add(bölünmüşBölme, BorderLayout.CENTER);
         Tabla.applyComponentOrientation(ComponentOrientation.getOrientation(Locale.forLanguageTag(Etiket("locale"))));
-        split.applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
+        bölünmüşBölme.applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         kaynakKod.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         metinÇıktısı.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
@@ -164,7 +164,7 @@ public final class ÇalışmaAlanı {
         Pencere.setLocationRelativeTo(null);
         Pencere.setVisible(true);
         kaynakYükle();
-        split.setDividerLocation(0.72);
+        bölünmüşBölme.setDividerLocation(0.72);
         listenin_sonuna_ekle("OpenJDK " + System.getProperty("java.version") + " · " + System.getProperty("os.name") + "\n");
         listenin_sonuna_ekle(Etiket("help") + "\n");
     }

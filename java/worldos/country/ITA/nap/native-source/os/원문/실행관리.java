@@ -14,16 +14,16 @@ public final class 실행관리 {
 
     static int 수(int 주소) { return 기억공간.정수읽기(주소); }
     static int 짧은수(int 주소) { return 장치.기억읽기(주소) | 장치.기억읽기(주소 + 1) << 8; }
-    static void 수쓰기(int 주소, int 값) {
-        for (int 번호 = 0; 번호 < 4; 번호++) 장치.기억쓰기(주소 + 번호, 값 >>> (번호 * 8));
+    static void 수쓰기(int 주소, int Valore) {
+        for (int 번호 = 0; 번호 < 4; 번호++) 장치.기억쓰기(주소 + 번호, Valore >>> (번호 * 8));
     }
 
     static int 묶음개수() {
         int 주소 = 장치.실행묶음();
-        int 크기 = 장치.실행묶음크기();
-        if (크기 < 8 || 수(주소) != 0x50414b4a) return 0;
+        int Dimenzione = 장치.실행묶음크기();
+        if (Dimenzione < 8 || 수(주소) != 0x50414b4a) return 0;
         int 개수 = 수(주소 + 4);
-        return 개수 >= 0 && 개수 <= 32 && 개수 <= (크기 - 8) / 24 ? 개수 : 0;
+        return 개수 >= 0 && 개수 <= 32 && 개수 <= (Dimenzione - 8) / 24 ? 개수 : 0;
     }
 
     static void 목록() {
@@ -84,10 +84,10 @@ public final class 실행관리 {
         while (끝 < 길이 && 입력[끝] != ' ') 끝++;
         int 항목 = 찾기(입력, 시작, 끝 - 시작);
         if (항목 == 0) return -2;
-        int 위치 = 수(항목 + 16), 크기 = 수(항목 + 20);
-        if (위치 < 8 + 묶음개수() * 24 || 크기 < 52 || 위치 > 장치.실행묶음크기() - 크기) return -8;
+        int 위치 = 수(항목 + 16), Dimenzione = 수(항목 + 20);
+        if (위치 < 8 + 묶음개수() * 24 || Dimenzione < 52 || 위치 > 장치.실행묶음크기() - Dimenzione) return -8;
         int 파일 = 장치.실행묶음() + 위치;
-        int 진입 = 검증(파일, 크기);
+        int 진입 = 검증(파일, Dimenzione);
         if (진입 < 0) return 진입;
         장치.사용자비우기();
         int 표위치 = 수(파일 + 28), 개수 = 짧은수(파일 + 44);
@@ -112,9 +112,9 @@ public final class 실행관리 {
         }
         통신망.과정정리();
         파일서술자관리.과정시작();
-        int 결과 = 장치.사용자실행(진입, 사용자끝 - 16);
+        int resultato = 장치.사용자실행(진입, 사용자끝 - 16);
         파일서술자관리.과정정리();
         통신망.과정정리();
-        return 결과;
+        return resultato;
     }
 }

@@ -38,5 +38,127 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "하나": "mosi",
+      "단어": "ondaka",
+      "둘": "vali",
+      "언어": "elimi",
+      "이름": "onduko",
+      "test_낱말": "test_ondaka",
+      "test_언어": "test_elimi",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "단어": [
+      "ondaka",
+      "wikt-native/Umbundu"
+    ],
+    "둘": [
+      "vali",
+      "number-tables/umbundu.htm"
+    ],
+    "언어": [
+      "elimi",
+      "wikt-native/Umbundu"
+    ],
+    "이름": [
+      "onduko",
+      "wikt-native/Umbundu"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "mosi",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Umbundu/ondaka": {
+      "url": "https://en.wiktionary.org/wiki/ondaka#Umbundu",
+      "language": "umb"
+    },
+    "number-tables/umbundu.htm": {
+      "language": "Umbundu",
+      "sha256": "c65d864ba509afc3c1696b44cca376e9fff6b6b3f40acab82a6e9c2f1fcc850d",
+      "url": "https://www.omniglot.com/language/numbers/umbundu.htm"
+    },
+    "wikt-native/Umbundu/elimi": {
+      "url": "https://en.wiktionary.org/wiki/elimi#Umbundu",
+      "language": "umb"
+    },
+    "wikt-native/Umbundu/onduko": {
+      "url": "https://en.wiktionary.org/wiki/onduko#Umbundu",
+      "language": "umb"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ondaka",
+      "subject_role": "단어",
+      "attestation": [
+        "ondaka",
+        "wikt-native/Umbundu"
+      ],
+      "sources": {
+        "wikt-native/Umbundu/ondaka": {
+          "url": "https://en.wiktionary.org/wiki/ondaka#Umbundu",
+          "language": "umb"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_elimi",
+      "subject_role": "언어",
+      "attestation": [
+        "elimi",
+        "wikt-native/Umbundu"
+      ],
+      "sources": {
+        "wikt-native/Umbundu/elimi": {
+          "url": "https://en.wiktionary.org/wiki/elimi#Umbundu",
+          "language": "umb"
+        }
+      }
+    }
   }
 }

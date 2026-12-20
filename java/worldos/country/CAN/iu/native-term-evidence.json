@@ -51,5 +51,151 @@
     "etymology_review": "pending",
     "whole_roles": 845,
     "pending_roles": 2811
+  },
+  "residual_names": {
+    "global_roles": {
+      "덧셈": "ᑲᑎᑎᕆᓂᖅ",
+      "색": "ᐊᒥᐊᑦ",
+      "하나": "ᐊᑕᐅᓯᖅ",
+      "단어": "ᐅᖃᐅᓯᖅ",
+      "셋째": "ᐱᖓᓱᑦ",
+      "수": "ᓈᓴᐅᑦ",
+      "test_낱말": "test_ᐅᖃᐅᓯᖅ",
+      "test_언어": "test_ᐅᖃᐅᓰᑦ",
+      "가운데": "ᕿᑎᖅ",
+      "둘": "ᒪᕐᕉᒃ",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "ᕿᑎᖅ",
+      "wikt-fr/39819629/0"
+    ],
+    "단어": [
+      "ᐅᖃᐅᓯᖅ",
+      "wikt-native/Inuktitut"
+    ],
+    "덧셈": [
+      "ᑲᑎᑎᕆᓂᖅ",
+      "wikt/addition"
+    ],
+    "둘": [
+      "ᒪᕐᕉᒃ",
+      "number-tables/inuktitut.htm"
+    ],
+    "색": [
+      "ᐊᒥᐊᑦ",
+      "wd/Q1075"
+    ],
+    "셋째": [
+      "ᐱᖓᓱᑦ",
+      "plm/28612062/iku-000"
+    ],
+    "수": [
+      "ᓈᓴᐅᑦ",
+      "plm/37301377/iku-000"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ᐊᑕᐅᓯᖅ",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-fr/39819629/0": {
+      "entry": "milieu",
+      "role": "가운데",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39819629"
+    },
+    "wikt-native/Inuktitut/ᐅᖃᐅᓯᖅ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%90%85%E1%96%83%E1%90%85%E1%93%AF%E1%96%85#Inuktitut",
+      "language": "iu"
+    },
+    "wikt/addition": {
+      "url": "https://en.wiktionary.org/wiki/addition#English"
+    },
+    "number-tables/inuktitut.htm": {
+      "language": "Inuktitut",
+      "sha256": "45deb18e4406cba40a37bf9758bf0df2f3ab1ceb296b03c3d005068c27fd2498",
+      "url": "https://www.omniglot.com/language/numbers/inuktitut.htm"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ᐅᖃᐅᓯᖅ",
+      "subject_role": "단어",
+      "attestation": [
+        "ᐅᖃᐅᓯᖅ",
+        "wikt-native/Inuktitut"
+      ],
+      "sources": {
+        "wikt-native/Inuktitut/ᐅᖃᐅᓯᖅ": {
+          "url": "https://en.wiktionary.org/wiki/%E1%90%85%E1%96%83%E1%90%85%E1%93%AF%E1%96%85#Inuktitut",
+          "language": "iu"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_ᐅᖃᐅᓰᑦ",
+      "subject_role": "언어",
+      "attestation": [
+        "ᐅᖃᐅᓰᑦ",
+        "wikt-native/Inuktitut"
+      ],
+      "sources": {
+        "wikt-native/Inuktitut/ᐅᖃᐅᓰᑦ": {
+          "url": "https://en.wiktionary.org/wiki/%E1%90%85%E1%96%83%E1%90%85%E1%93%B0%E1%91%A6#Inuktitut",
+          "language": "iu"
+        }
+      }
+    }
   }
 }

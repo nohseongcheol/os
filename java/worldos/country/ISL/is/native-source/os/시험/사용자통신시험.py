@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""raun_gögn ring 3 ELF/hýsa UDP 왕복/verja_VALUE Villa/TIME_VALUE 제한/잘못된 ELF를 검증한다."""
+"""raun_gögn ring 3 ELF/hýsa UDP 왕복/verja_VALUE Villa/TIME_VALUE Takmörk/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -16,7 +16,7 @@ Staðsetning = Path(__file__).resolve().parents[1]
 
 
 class sýndar_vél:
-    def __init__(self, SLÓÐ, 종류='elf', Net_VALUE=True, 저장매체=None):
+    def __init__(self, SLÓÐ, stíll='elf', Net_VALUE=True, 저장매체=None):
         self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
         skráasafn_VALUE = Path(self.임시.name)
         self.LOG_lína = bytearray()
@@ -27,7 +27,7 @@ class sýndar_vél:
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(skjár_slóð) + ',server,nowait']
         Skipun += ['-netdev', 'user,id=net0', '-device', 'rtl8139,netdev=net0'] if Net_VALUE else ['-net', 'none']
-        Skipun += ['-kernel', str(SLÓÐ)] if 종류 == 'elf' else ['-cdrom', str(SLÓÐ), '-boot', 'd']
+        Skipun += ['-kernel', str(SLÓÐ)] if stíll == 'elf' else ['-cdrom', str(SLÓÐ), '-boot', 'd']
         if 저장매체 is not None:
             Skipun += ['-drive', 'file=' + str(저장매체) + ',format=raw,if=ide,index=0']
         self.Ferli_VALUE = subprocess.Popen(Skipun, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -47,8 +47,8 @@ class sýndar_vél:
             self.Loka()
             raise
 
-    def Bíddu_staða(self, 문구, Keyra_2=0, 제한=15):
-        끝 = time.monotonic() + 제한
+    def Bíddu_staða(self, 문구, Keyra_2=0, Takmörk=15):
+        끝 = time.monotonic() + Takmörk
         while time.monotonic() < 끝:
             if 문구.encode() in self.LOG_lína[Keyra_2:]:
                 return self.LOG_lína[Keyra_2:].decode('utf-8', 'replace')
@@ -184,8 +184,8 @@ def keyra_skipun():
     starfskraftur_VALUE = threading.Thread(target=되보내기, daemon=True)
     starfskraftur_VALUE.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            vél = sýndar_vél(Staðsetning / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+        for stíll in ('elf', 'iso'):
+            vél = sýndar_vél(Staðsetning / ('build/kernel.elf' if stíll == 'elf' else 'build/kernel.iso'), stíll)
             try:
                 vél.Skipun('apps', ['hello', 'udp', 'netcheck', 'stress'])
                 vél.Skipun('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
@@ -198,8 +198,8 @@ def keyra_skipun():
                 vél.Skipun('run stress {}'.format(gátt_VALUE), ['UDP STRESS PASS', 'Exit: 0'])
                 vél.Skipun('run udp 10.0.2.2 {} drop-me'.format(gátt_VALUE), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 vél.Skipun('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                NIÐURSTAÐA[종류] = vél.LOG_lína.decode('utf-8', 'replace')
-                print('PASS: {} notandi ELF/ring 3/Viðföng/UDP hýsa 왕복/TIME_VALUE 초과/skel 복귀'.format(종류), flush=True)
+                NIÐURSTAÐA[stíll] = vél.LOG_lína.decode('utf-8', 'replace')
+                print('PASS: {} notandi ELF/ring 3/Viðföng/UDP hýsa 왕복/TIME_VALUE 초과/skel 복귀'.format(stíll), flush=True)
             finally:
                 try: vél.Skipun('net', [])
                 except Exception: pass
@@ -220,7 +220,7 @@ def keyra_skipun():
                     vél.Skipun('run ' + Heiti, ['Exit: ' + str(staða_VALUE_e10195a1)])
                     vél.Skipun('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 NIÐURSTAÐA['protection'] = vél.LOG_lína.decode()
-                print('PASS: notandi Minni_gögn/포트 격리, 잘못된 bendill/ELF, CPU undantekning, 무한 ítrekun_VALUE 제한', flush=True)
+                print('PASS: notandi Minni_gögn/포트 격리, 잘못된 bendill/ELF, CPU undantekning, 무한 ítrekun_VALUE Takmörk', flush=True)
             finally:
                 (Staðsetning / 'build/보호시험-last.log').write_bytes(vél.LOG_lína)
                 vél.Loka()

@@ -52,7 +52,7 @@ long double strtold(const char*Zeechefolleg_Daten,char**bëennegen_OFFSET){
     for(;;){int Zeechecode=*Zeechefolleg_Daten,Zil_Daten=Zeechecode>='0'&&Zeechecode<='9'?Zeechecode-'0':Zeechecode>='a'&&Zeechecode<='f'?Zeechecode-'a'+10:Zeechecode>='A'&&Zeechecode<='F'?Zeechecode-'A'+10:99;
         if(Zeechecode=='.'&&!소수부){소수부=1;Zeechefolleg_Daten++;continue;}if(Zil_Daten>=Hannergrond_VALUE)break;하나라도=1;Zeechefolleg_Daten++;임시값=임시값*Hannergrond_VALUE+Zil_Daten;if(소수부)skaléieren*=Hannergrond_VALUE;
     }임시값/=skaléieren;
-    if((Hannergrond_VALUE==10&&(*Zeechefolleg_Daten=='e'||*Zeechefolleg_Daten=='E'))||(Hannergrond_VALUE==16&&(*Zeechefolleg_Daten=='p'||*Zeechefolleg_Daten=='P'))){const char*Show_VALUE=Zeechefolleg_Daten++;int 빼기=0;if(*Zeechefolleg_Daten=='-'||*Zeechefolleg_Daten=='+')빼기=*Zeechefolleg_Daten++=='-';int Element_COUNT=0,Agab_COUNT=0;while(*Zeechefolleg_Daten>='0'&&*Zeechefolleg_Daten<='9'){Agab_COUNT++;if(Element_COUNT<20000)Element_COUNT=Element_COUNT*10+*Zeechefolleg_Daten-'0';Zeechefolleg_Daten++;}if(!Agab_COUNT)Zeechefolleg_Daten=Show_VALUE;else{long double Facteur=Hannergrond_VALUE==16?2:10;while(Element_COUNT-->0&&Element_COUNT<200000)임시값=빼기?임시값/Facteur:임시값*Facteur;}}
+    if((Hannergrond_VALUE==10&&(*Zeechefolleg_Daten=='e'||*Zeechefolleg_Daten=='E'))||(Hannergrond_VALUE==16&&(*Zeechefolleg_Daten=='p'||*Zeechefolleg_Daten=='P'))){const char*Show_VALUE=Zeechefolleg_Daten++;int fettgedrécktent_Minuszeechen=0;if(*Zeechefolleg_Daten=='-'||*Zeechefolleg_Daten=='+')fettgedrécktent_Minuszeechen=*Zeechefolleg_Daten++=='-';int Element_COUNT=0,Agab_COUNT=0;while(*Zeechefolleg_Daten>='0'&&*Zeechefolleg_Daten<='9'){Agab_COUNT++;if(Element_COUNT<20000)Element_COUNT=Element_COUNT*10+*Zeechefolleg_Daten-'0';Zeechefolleg_Daten++;}if(!Agab_COUNT)Zeechefolleg_Daten=Show_VALUE;else{long double Facteur=Hannergrond_VALUE==16?2:10;while(Element_COUNT-->0&&Element_COUNT<200000)임시값=fettgedrécktent_Minuszeechen?임시값/Facteur:임시값*Facteur;}}
     if(bëennegen_OFFSET)*bëennegen_OFFSET=(char*)(하나라도?Zeechefolleg_Daten:Start_OFFSET);return 음수여부?-임시값:임시값;
 }
 double strtod(const char*Zeechefolleg_Daten,char**보조항목){return (double)strtold(Zeechefolleg_Daten,보조항목);}float strtof(const char*Zeechefolleg_Daten,char**보조항목){return (float)strtold(Zeechefolleg_Daten,보조항목);}
@@ -71,7 +71,7 @@ int open(const char*Numm,int 설정비트,...){
 }
 int close(int Fichier_Handle){if(Fichier_Handle==100){출력열림=0;return 0;}if(Fichier_Handle>=128&&Fichier_Handle<152){열림[Fichier_Handle-128].사용량=0;return 0;}intptr_t 반환값=사용자호출(4,Fichier_Handle,0,0,0,0,0);if(반환값<0){Feeler=-반환값;return -1;}return 0;}
 long read(int Fichier_Handle,void*Daten,size_t Element_COUNT){
-    if(Fichier_Handle>=128&&Fichier_Handle<152&&열림[Fichier_Handle-128].사용량){int 순번=Fichier_Handle-128;const 번역기자원*반환값=&번역기자원들[열림[순번].LOOKUP_INDEX];size_t 왼쪽=반환값->d_Gréisst_veränneren-열림[순번].positionéieren;if(Element_COUNT>왼쪽)Element_COUNT=왼쪽;memcpy(Daten,반환값->Daten+열림[순번].positionéieren,Element_COUNT);열림[순번].positionéieren+=Element_COUNT;return Element_COUNT;}
+    if(Fichier_Handle>=128&&Fichier_Handle<152&&열림[Fichier_Handle-128].사용량){int 순번=Fichier_Handle-128;const 번역기자원*반환값=&번역기자원들[열림[순번].LOOKUP_INDEX];size_t lénks=반환값->d_Gréisst_veränneren-열림[순번].positionéieren;if(Element_COUNT>lénks)Element_COUNT=lénks;memcpy(Daten,반환값->Daten+열림[순번].positionéieren,Element_COUNT);열림[순번].positionéieren+=Element_COUNT;return Element_COUNT;}
     intptr_t 반환값=사용자호출(2,Fichier_Handle,(uintptr_t)Daten,Element_COUNT,0,0,0);if(반환값<0){Feeler=-반환값;return -1;}return 반환값;
 }
 long write(int Fichier_Handle,const void*Daten,size_t Element_COUNT){
@@ -99,8 +99,8 @@ int fputs(const char*Zeechefolleg_Daten,FILE*Fichier_Agab){return fwrite(Zeechef
 static void 넣기(char*Mooss_Daten,size_t 용량한도,size_t*현재위치,char Zeechecode){if(*현재위치+1<용량한도)Mooss_Daten[*현재위치]=Zeechecode;(*현재위치)++;}
 int vsnprintf(char*Mooss_Daten,size_t 용량한도,const char*Format,va_list 가변인수){
     size_t 현재위치=0;while(*Format){if(*Format!='%'){넣기(Mooss_Daten,용량한도,&현재위치,*Format++);continue;}Format++;
-        int 왼쪽=0,영값=0,대체값=0;while(*Format=='-'||*Format=='0'||*Format=='#'||*Format=='+'||*Format==' '){if(*Format=='-')왼쪽=1;if(*Format=='0')영값=1;if(*Format=='#')대체값=1;Format++;}
-        int 너비=0,정밀도=-1;if(*Format=='*'){너비=va_arg(가변인수,int);Format++;}else while(*Format>='0'&&*Format<='9')너비=너비*10+*Format++-'0';
+        int lénks=0,영값=0,대체값=0;while(*Format=='-'||*Format=='0'||*Format=='#'||*Format=='+'||*Format==' '){if(*Format=='-')lénks=1;if(*Format=='0')영값=1;if(*Format=='#')대체값=1;Format++;}
+        int Breet=0,정밀도=-1;if(*Format=='*'){Breet=va_arg(가변인수,int);Format++;}else while(*Format>='0'&&*Format<='9')Breet=Breet*10+*Format++-'0';
         if(*Format=='.'){Format++;정밀도=0;if(*Format=='*'){정밀도=va_arg(가변인수,int);Format++;}else while(*Format>='0'&&*Format<='9')정밀도=정밀도*10+*Format++-'0';}
         int 넓은글자=0;while(*Format=='l'||*Format=='z'||*Format=='t'||*Format=='j'||*Format=='h'){if(*Format!='h')넓은글자=1;Format++;}
         char TYPE_Kategorie=*Format?*Format++:0,Puffer_Späicher[80];const char*Zeechefolleg_Daten=Puffer_Späicher;size_t Element_COUNT=0;
@@ -115,11 +115,11 @@ int vsnprintf(char*Mooss_Daten,size_t 용량한도,const char*Format,va_list 가
             do{Ziffer_COUNT[사용량++]="0123456789abcdef"[VALUE%Hannergrond_VALUE];VALUE/=Hannergrond_VALUE;}while(VALUE);
             if(음수표시)Puffer_Späicher[Element_COUNT++]='-';if(TYPE_Kategorie=='p'||(대체값&&Hannergrond_VALUE==16)){Puffer_Späicher[Element_COUNT++]='0';Puffer_Späicher[Element_COUNT++]='x';}
             for(int fëllen_VALUE=(int)사용량;정밀도>fëllen_VALUE&&Element_COUNT<sizeof(Puffer_Späicher)-사용량;fëllen_VALUE++)Puffer_Späicher[Element_COUNT++]='0';
-            if(영값&&!왼쪽&&정밀도<0)while(너비>(int)(Element_COUNT+사용량)&&Element_COUNT<sizeof(Puffer_Späicher)-사용량)Puffer_Späicher[Element_COUNT++]='0';
+            if(영값&&!lénks&&정밀도<0)while(Breet>(int)(Element_COUNT+사용량)&&Element_COUNT<sizeof(Puffer_Späicher)-사용량)Puffer_Späicher[Element_COUNT++]='0';
             while(사용량)Puffer_Späicher[Element_COUNT++]=Ziffer_COUNT[--사용량];
         }else{Puffer_Späicher[0]='?';Element_COUNT=1;}
-        if(너비>4096)너비=4096;while(!왼쪽&&너비>(int)Element_COUNT){넣기(Mooss_Daten,용량한도,&현재위치,' ');너비--;}
-        for(size_t 순번=0;순번<Element_COUNT;순번++)넣기(Mooss_Daten,용량한도,&현재위치,Zeechefolleg_Daten[순번]);while(왼쪽&&너비>(int)Element_COUNT){넣기(Mooss_Daten,용량한도,&현재위치,' ');너비--;}
+        if(Breet>4096)Breet=4096;while(!lénks&&Breet>(int)Element_COUNT){넣기(Mooss_Daten,용량한도,&현재위치,' ');Breet--;}
+        for(size_t 순번=0;순번<Element_COUNT;순번++)넣기(Mooss_Daten,용량한도,&현재위치,Zeechefolleg_Daten[순번]);while(lénks&&Breet>(int)Element_COUNT){넣기(Mooss_Daten,용량한도,&현재위치,' ');Breet--;}
     }if(용량한도)Mooss_Daten[현재위치<용량한도?현재위치:용량한도-1]=0;return 현재위치;
 }
 int snprintf(char*Mooss_Daten,size_t 용량한도,const char*Fichier_Agab,...){va_list 첫째값;va_start(첫째값,Fichier_Agab);int 반환값=vsnprintf(Mooss_Daten,용량한도,Fichier_Agab,첫째값);va_end(첫째값);return 반환값;}
@@ -127,3 +127,5 @@ int sprintf(char*Mooss_Daten,const char*Fichier_Agab,...){va_list 첫째값;va_s
 int vfprintf(FILE*Stream_VALUE,const char*Fichier_Agab,va_list 첫째값){char SECOND_VALUE[2048];int Element_COUNT=vsnprintf(SECOND_VALUE,sizeof(SECOND_VALUE),Fichier_Agab,첫째값);if(Element_COUNT>2047)Element_COUNT=2047;return fwrite(SECOND_VALUE,1,Element_COUNT,Stream_VALUE)==(size_t)Element_COUNT?Element_COUNT:-1;}
 int fprintf(FILE*Stream_VALUE,const char*Fichier_Agab,...){va_list 첫째값;va_start(첫째값,Fichier_Agab);int 반환값=vfprintf(Stream_VALUE,Fichier_Agab,첫째값);va_end(첫째값);return 반환값;}
 int printf(const char*Fichier_Agab,...){va_list 첫째값;va_start(첫째값,Fichier_Agab);int 반환값=vfprintf(stdout,Fichier_Agab,첫째값);va_end(첫째값);return 반환값;}
+
+extern __typeof__(시언어출력) cc_output __attribute__((alias("시언어출력")));

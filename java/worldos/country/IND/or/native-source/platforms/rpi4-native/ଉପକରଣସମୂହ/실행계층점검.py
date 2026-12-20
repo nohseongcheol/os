@@ -25,15 +25,15 @@ def ଚଳାନ୍ତୁ():
           'network_scope': 'QEMU guest <-> independent host TCP/UDP peers; not a public Internet or remote LAN test'}
     ଉତ୍ସ_ଫାଇଲ୍_ଗୁଡିକ = {
         'ଅନୁମତି_ପରୀକ୍ଷିତ': '''public class ଅନୁମତି_ପରୀକ୍ଷିତ {
- public static void main(String[] 인수) {
+ public static void main(String[] ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ) {
   System.out.println("EL0_PROBE_READY");
   int 수 = 0; while (true) { 수++; }
  }
 }''',
         'ନେଟ୍_ୱାର୍କ୍_ପରୀକ୍ଷିତ': '''import java.net.*;
 public class ନେଟ୍_ୱାର୍କ୍_ପରୀକ୍ଷିତ {
- public static void main(String[] 인수) throws Exception {
-  Socket ସଂଯୋଗ_କରନ୍ତୁ = new Socket("10.0.2.2", Integer.parseInt(인수[0]));
+ public static void main(String[] ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ) throws Exception {
+  Socket ସଂଯୋଗ_କରନ୍ତୁ = new Socket("10.0.2.2", Integer.parseInt(ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ[0]));
   ସଂଯୋଗ_କରନ୍ତୁ.setSoTimeout(3000);
   byte[] ପାଠ୍ଯ = "TCP 한글\\n".getBytes("UTF-8");
   ସଂଯୋଗ_କରନ୍ତୁ.getOutputStream().write(ପାଠ୍ଯ);
@@ -42,7 +42,7 @@ public class ନେଟ୍_ୱାର୍କ୍_ପରୀକ୍ଷିତ {
   ସଂଯୋଗ_କରନ୍ତୁ.close();
   DatagramSocket 종단 = new DatagramSocket(); 종단.setSoTimeout(3000);
   ପାଠ୍ଯ = "UDP 한글".getBytes("UTF-8");
-  종단.send(new DatagramPacket(ପାଠ୍ଯ, ପାଠ୍ଯ.length, InetAddress.getByName("10.0.2.2"), Integer.parseInt(인수[1])));
+  종단.send(new DatagramPacket(ପାଠ୍ଯ, ପାଠ୍ଯ.length, InetAddress.getByName("10.0.2.2"), Integer.parseInt(ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ[1])));
   byte[] ପ୍ରତ୍ୟୁତ୍ତର_କରନ୍ତୁ = new byte[64]; DatagramPacket 전문 = new DatagramPacket(ପ୍ରତ୍ୟୁତ୍ତର_କରନ୍ତୁ, ପ୍ରତ୍ୟୁତ୍ତର_କରନ୍ତୁ.length);
   종단.receive(전문);
   if (전문.getLength() != ପାଠ୍ଯ.length) throw new RuntimeException("UDP length");
@@ -53,7 +53,7 @@ public class ନେଟ୍_ୱାର୍କ୍_ପରୀକ୍ଷିତ {
 }''',
         '수신점검': '''import java.net.*;
 public class 수신점검 {
- public static void main(String[] 인수) throws Exception {
+ public static void main(String[] ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ) throws Exception {
   ServerSocket ସର୍ଭର୍_ମୂଲ୍ୟ = new ServerSocket(9300); ସର୍ଭର୍_ମୂଲ୍ୟ.setSoTimeout(5000);
   DatagramSocket 종단 = new DatagramSocket(9301); 종단.setSoTimeout(5000);
   System.out.println("INBOUND_READY");
@@ -111,10 +111,10 @@ public class 수신점검 {
                 ନିୟନ୍ତ୍ରଣ_ମୂଲ୍ୟ.connect(str(ନିୟନ୍ତ୍ରଣ_ପଥ))
                 ଷ୍ଟ୍ରିମ୍_ମୂଲ୍ୟ = ନିୟନ୍ତ୍ରଣ_ମୂଲ୍ୟ.makefile('rwb')
                 json.loads(ଷ୍ଟ୍ରିମ୍_ମୂଲ୍ୟ.readline())
-                def 요청(ପରାମର୍ଶ_ମୂଲ୍ୟ, 인수=None):
+                def 요청(ପରାମର୍ଶ_ମୂଲ୍ୟ, ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ=None):
                     ଡାଟା = {'execute': ପରାମର୍ଶ_ମୂଲ୍ୟ}
-                    if 인수 is not None:
-                        ଡାଟା['arguments'] = 인수
+                    if ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ is not None:
+                        ଡାଟା['arguments'] = ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ
                     ଷ୍ଟ୍ରିମ୍_ମୂଲ୍ୟ.write((json.dumps(ଡାଟା) + '\n').encode())
                     ଷ୍ଟ୍ରିମ୍_ମୂଲ୍ୟ.flush()
                     while True:
@@ -164,7 +164,7 @@ public class 수신점검 {
                     assert 'OUTBOUND_TCP_UDP_PASS' in ପାଠ୍ଯ and 'exit 0' in ପାଠ୍ଯ, ପାଠ୍ଯ
                     assert ସମକକ୍ଷ_ମୂଲ୍ୟ.수신됨 == {'tcp': 'TCP 한글\n'.encode(), 'udp': 'UDP 한글'.encode()}, ସମକକ୍ଷ_ମୂଲ୍ୟ.수신됨
                     assert not ସମକକ୍ଷ_ମୂଲ୍ୟ.오류들, ସମକକ୍ଷ_ମୂଲ୍ୟ.오류들
-                    ରିପୋର୍ଟ_ମୂଲ୍ୟ['outbound_peers'] = {종류: ଡାଟା.decode() for 종류, ଡାଟା in ସମକକ୍ଷ_ମୂଲ୍ୟ.수신됨.items()}
+                    ରିପୋର୍ଟ_ମୂଲ୍ୟ['outbound_peers'] = {ଲେଖ: ଡାଟା.decode() for ଲେଖ, ଡାଟା in ସମକକ୍ଷ_ମୂଲ୍ୟ.수신됨.items()}
                 처음 = len(ଲଗ୍_ଧାଡ଼ି)
                 ପଠାନ୍ତୁ('java 수신점검\n'.encode())
                 받기(b'INBOUND_READY\r\n', 처음)
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(ଲଗ୍_ଧାଡ଼ି)
                 ପଠାନ୍ତୁ('java 창예제\n'.encode())
-                받기('GUI 예제 ପ୍ରସ୍ତୁତ: 창예제\r\n'.encode(), 처음)
+                받기('GUI ଉଦାହରଣଗୁଡ଼ିକ ପ୍ରସ୍ତୁତ: 창예제\r\n'.encode(), 처음)
                 처음 = len(ଲଗ୍_ଧାଡ଼ି)
                 ପଠାନ୍ତୁ(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

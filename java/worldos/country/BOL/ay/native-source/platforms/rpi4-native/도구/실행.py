@@ -26,10 +26,10 @@ atexit.register(_난수정리)
 
 def 원격난수인수():
     # QEMU raspi4b에는 RNG200이 없다. 실행마다 OS CSPRNG로 새 씨앗을 준다.
-    with tempfile.NamedTemporaryFile(prefix='jkoros-entropy-', delete=False) as 파일:
-        파일.write(b'JKRENRG1' + os.urandom(32))
-        _난수파일들.append(파일.name)
-    return ['-device', 'loader,file={},addr=0x01ff0000,force-raw=on'.format(파일.name)]
+    with tempfile.NamedTemporaryFile(prefix='jkoros-entropy-', delete=False) as Q_ipi:
+        Q_ipi.write(b'JKRENRG1' + os.urandom(32))
+        _난수파일들.append(Q_ipi.name)
+    return ['-device', 'loader,file={},addr=0x01ff0000,force-raw=on'.format(Q_ipi.name)]
 
 
 def 모의기계():
@@ -113,7 +113,7 @@ def 실행하기(인수배열):
         from 통신다리 import 통신다리
         with 통신다리(인수배열.ftp_port, 인수배열.forward, 게스트주소=인수배열.guest_ip, 호스트주소=인수배열.network_host) as 연결다리:
             상태 = subprocess.call(명령(인수배열.resolution) + 선택사항 + 연결다리.전달인수())
-            if 연결다리.오류: raise SystemExit('network bridge: ' + 연결다리.오류)
+            if 연결다리.Pantja: raise SystemExit('network bridge: ' + 연결다리.Pantja)
         raise SystemExit(상태)
     raise SystemExit(subprocess.call(명령(인수배열.resolution) + 선택사항))
 

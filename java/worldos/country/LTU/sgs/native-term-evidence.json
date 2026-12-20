@@ -38,5 +38,234 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "Klaida",
+      "크기": "Dėdloms",
+      "파일": "Abruozdielis",
+      "도구": "Rakondā",
+      "취소": "Pabengtė",
+      "파일명": "Abruozdėlė_vards",
+      "넷째": "ketvėrts",
+      "다섯째": "penkts",
+      "둘째": "ontros",
+      "색": "spalva",
+      "설명": "Aprašīms",
+      "셋째": "trets",
+      "암호": "Slaptažuodis",
+      "언어": "Kalba",
+      "정수": "svēkasės_skaitlios",
+      "첫째": "pėrms",
+      "초": "sekondė",
+      "하나": "vėins",
+      "단어": "žuodis",
+      "둘": "dvė",
+      "시간": "čiesos",
+      "정보": "infuormacėjė",
+      "test_낱말": "test_žuodis",
+      "test_언어": "test_Kalba",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "넷째": [
+      "ketvėrts",
+      "wikt/fourth"
+    ],
+    "다섯째": [
+      "penkts",
+      "wikt/fifth"
+    ],
+    "단어": [
+      "žuodis",
+      "wikt-native/Samogitian"
+    ],
+    "도구": [
+      "Rakondā",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "dvė",
+      "plm/19702156/sgs-000"
+    ],
+    "둘째": [
+      "ontros",
+      "wikt/second"
+    ],
+    "색": [
+      "spalva",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Aprašīms",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "trets",
+      "wikt/third"
+    ],
+    "시간": [
+      "čiesos",
+      "plm/28534963/sgs-000",
+      {
+        "entry_language_code": "sgs",
+        "form": "*časъ",
+        "language": "sla-pro",
+        "relation": "derived"
+      }
+    ],
+    "암호": [
+      "Slaptažuodis",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Kalba",
+      "mw/pagelang-language"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정보": [
+      "infuormacėjė",
+      "wikt-native/Samogitian"
+    ],
+    "정수": [
+      "svēkasės skaitlios",
+      "wd/Q12503"
+    ],
+    "첫째": [
+      "pėrms",
+      "wikt/first"
+    ],
+    "초": [
+      "sekondė",
+      "wd/Q11574"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "vėins",
+      "wikt/one",
+      {
+        "entry_language": "Samogitian",
+        "form": "*einas",
+        "language": "ine-bsl-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt-native/Samogitian/žuodis": {
+      "url": "https://en.wiktionary.org/wiki/%C5%BEuodis#Samogitian",
+      "language": "sgs"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Samogitian/infuormacėjė": {
+      "url": "https://en.wiktionary.org/wiki/infuormac%C4%97j%C4%97#Samogitian",
+      "language": "sgs"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_žuodis",
+      "subject_role": "단어",
+      "attestation": [
+        "žuodis",
+        "wikt-native/Samogitian"
+      ],
+      "sources": {
+        "wikt-native/Samogitian/žuodis": {
+          "url": "https://en.wiktionary.org/wiki/%C5%BEuodis#Samogitian",
+          "language": "sgs"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Kalba",
+      "subject_role": "언어",
+      "attestation": [
+        "Kalba",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

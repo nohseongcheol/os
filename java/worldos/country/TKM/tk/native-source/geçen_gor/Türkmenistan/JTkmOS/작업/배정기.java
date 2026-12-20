@@ -41,11 +41,11 @@ public final class 배정기 {
     public Proses_baha 다음과정() {
         int 검사수 = 준비대기열.size();
         for (int indeks = 0; indeks < 검사수; indeks++) {
-            Proses_baha 다음 = 준비대기열.poll();
-            if (다음 != null && (다음.ýagdaý_baha() == Proses_ýagdaý.Taýýarla || 다음.ýagdaý_baha() == Proses_ýagdaý.ýerine_ýetir_buýruk)) {
-                다음.köplük_ýagdaý(Proses_ýagdaý.ýerine_ýetir_buýruk);
-                준비대기열.offer(다음);
-                return 다음;
+            Proses_baha Indiki = 준비대기열.poll();
+            if (Indiki != null && (Indiki.ýagdaý_baha() == Proses_ýagdaý.Taýýarla || Indiki.ýagdaý_baha() == Proses_ýagdaý.ýerine_ýetir_buýruk)) {
+                Indiki.köplük_ýagdaý(Proses_ýagdaý.ýerine_ýetir_buýruk);
+                준비대기열.offer(Indiki);
+                return Indiki;
             }
         }
         return null;
@@ -60,9 +60,9 @@ public final class 배정기 {
                 continue;
             }
             if (후보.ýagdaý_baha() == Proses_ýagdaý.çyk_programma) {
-                int 결과 = (후보.종료값() & 0xff) << 8;
+                int netije = (후보.종료값() & 0xff) << 8;
                 Proses_sanawy.remove(Integer.valueOf(후보.tanaýjy_baha()));
-                return 결과;
+                return netije;
             }
             return 기다리지않음 ? 0 : -11;
         }

@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** statični_VALUE IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** statični_VALUE IPv4/ARP/UDP. Maksimum 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class Mreža_snop {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int Mreža_maska = 0xffffff00; /* ip.conf:NETMASK */
@@ -140,9 +140,9 @@ public final class Mreža_snop {
         int Dalje_stavka = (adresa & Mreža_maska) == (내주소 & Mreža_maska) ? adresa : pristupni_uređaj_VALUE;
         if (Dalje_stavka == 찾은주소) return 0;
         찾을주소 = Dalje_stavka;
-        int Pokreni = uređaj_VALUE.밀리초(), Dalje_HTTP_zahtjev = Pokreni;
-        while (uređaj_VALUE.밀리초() - Pokreni < 1000) {
-            if (uređaj_VALUE.밀리초() - Dalje_HTTP_zahtjev >= 0) { HTTP_zahtjev_adresa(Dalje_stavka); Dalje_HTTP_zahtjev += 300; }
+        int Pokreni = uređaj_VALUE.milisekunda(), Dalje_HTTP_zahtjev = Pokreni;
+        while (uređaj_VALUE.milisekunda() - Pokreni < 1000) {
+            if (uređaj_VALUE.milisekunda() - Dalje_HTTP_zahtjev >= 0) { HTTP_zahtjev_adresa(Dalje_stavka); Dalje_HTTP_zahtjev += 300; }
             potvrditi();
             if (찾은주소 == Dalje_stavka) return 0;
             uređaj_VALUE.잠시양보();
@@ -173,7 +173,7 @@ public final class Mreža_snop {
     static int 받기(int hvatište_VALUE, int[] podaci, int 용량, int 제한) {
         int prostor_za_unos_unos = INDEX(hvatište_VALUE);
         if (prostor_za_unos_unos < 0) return -9;
-        int Pokreni = uređaj_VALUE.밀리초();
+        int Pokreni = uređaj_VALUE.milisekunda();
         while (true) {
             potvrditi();
             int dužina_VALUE = RECEIVED_dužina[prostor_za_unos_unos];
@@ -184,7 +184,7 @@ public final class Mreža_snop {
                 return dužina_VALUE;
             }
             if (제한 == 0) return -11;
-            if (uređaj_VALUE.밀리초() - Pokreni >= 제한) return -110;
+            if (uređaj_VALUE.milisekunda() - Pokreni >= 제한) return -110;
             uređaj_VALUE.잠시양보();
         }
     }

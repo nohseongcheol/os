@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_ó̩ró̩gbólóhùn_kan	functional-proposal
+test_언어	test_èdè	functional-proposal
 가닥	èròjà_atẹ̀lélànà_iye	functional-proposal
 가닥객체	èròjà_atẹ̀lélànà_nǹkan	functional-proposal
 가닥대상	èròjà_atẹ̀lélànà_àfojúsùn	functional-proposal
@@ -53,6 +55,7 @@ original	localized	status
 경로이름	ọ̀nà_orúkọ	functional-proposal
 경로인수	ọ̀nà_ágúmẹ́ntì	functional-proposal
 경로확인	ìfọwọ́síìwé_ọ̀nà	functional-proposal
+계속	Tẹ̀_síwájú	functional-proposal
 계승	ìsọdipúpọ̀	functional-proposal
 계층	ìpele_iye	functional-proposal
 고객	aṣojú_iye	functional-proposal
@@ -160,6 +163,7 @@ original	localized	status
 길이주소	gígùn_àdírẹ́ẹ̀sì	functional-proposal
 길이포인터	gígùn_ìtọ́ka	functional-proposal
 깃발	ipe_àkíyèsí_sí_iye	functional-proposal
+까닭	okunfa	functional-proposal
 꺼내기	POP_iye	functional-proposal
 꼬리	ìrù_iye	functional-proposal
 꼬리표들	Ìsàmì_Àtòkọ	functional-proposal
@@ -171,6 +175,8 @@ original	localized	status
 끝점	parí_kókó	functional-proposal
 끝주소	parí_àdírẹ́ẹ̀sì	functional-proposal
 끼워넣기	ṣèfibọ̀	functional-proposal
+나누기	aami_gige_nla	functional-proposal
+나라	ilu	functional-proposal
 내려받기	gbígbà_ẹ̀dà_fáìlì	functional-proposal
 내보낼함수	ṣàgbéjáde_ìlànà	functional-proposal
 내부값	agbègbè	functional-proposal
@@ -180,9 +186,11 @@ original	localized	status
 내용자료	ojúlówó_détà_détà	functional-proposal
 넘침	rékọjá_iye	functional-proposal
 넘침여부	rékọjá	functional-proposal
+넷째	ẹkẹrin	functional-proposal
 누르기	ṣíra_tẹ_bọ́tìnnì	functional-proposal
 다리	afará_iye	functional-proposal
 다리형	afará_irú	functional-proposal
+다섯째	èkarùn	functional-proposal
 단계	ìpele_iye_29ee1bb7	functional-proposal
 단어	Ọ̀rọ̀_iye	functional-proposal
 단어값	Ọ̀rọ̀_détà	functional-proposal
@@ -197,6 +205,7 @@ original	localized	status
 대화	ìjọṣepọ̀_sáà	functional-proposal
 대화허용	Fún_Lááyè_ìjọṣepọ̀	functional-proposal
 대화형	ìjọṣepọ̀	functional-proposal
+더하기	aami_àròpọ̀_nla	functional-proposal
 도구	Àwọn_irinṣẹ́	functional-proposal
 도구글자	irinṣẹ́_ẹyọ_ọ̀rọ̀	functional-proposal
 도구닫기	irinṣẹ́_pa_dé	functional-proposal
@@ -219,8 +228,11 @@ original	localized	status
 되돌림변경	padàsẹ́yìn_Àwọn_àyípadà	functional-proposal
 되돌림자료	padàsẹ́yìn_détà	functional-proposal
 되돌림저장	ibodè	functional-proposal
+둘	èjì	functional-proposal
+둘째	kéjì	functional-proposal
 뒤	Padà_sẹ́yìn_iye	functional-proposal
 뒤길이	Padà_sẹ́yìn_iye_gígùn	functional-proposal
+뒤로	Ẹ̀yìn	functional-proposal
 뒤형	Padà_sẹ́yìn_iye_irú	functional-proposal
 들어가기	ṣàtẹ̀wọlé	functional-proposal
 등록	forúkọsílẹ̀_ìgbéwọlé	functional-proposal
@@ -334,6 +346,7 @@ original	localized	status
 받음	gbà_Ìsomọ́	functional-proposal
 방송	àtagbà_iye	functional-proposal
 방식	ìlànà_móòdù	functional-proposal
+방향	ọna	functional-proposal
 배열	ÀRÉÈ_iye	functional-proposal
 배열길이	ÀRÉÈ_gígùn	functional-proposal
 배열만들기	pín_ÀRÉÈ	functional-proposal
@@ -405,6 +418,7 @@ original	localized	status
 빌드	àtòpọ̀_ètò	functional-proposal
 빌드경로	àtòpọ̀_ọ̀nà	functional-proposal
 빌드하기	àtòpọ̀	functional-proposal
+빼기	aami_ayọkuro_nla	functional-proposal
 사건	ìgbéṣẹ̀	functional-proposal
 사건들	Ìṣẹ̀lẹ̀_Àtòkọ	functional-proposal
 사건목록	ìgbéṣẹ̀_Àtòkọ	functional-proposal
@@ -463,6 +477,7 @@ original	localized	status
 상태열	ipò_ìtòléra	functional-proposal
 상태포트	ipò_ojú	functional-proposal
 상호통신망등록	forúkọsílẹ̀_IP	functional-proposal
+색	ní_àwọ̀	functional-proposal
 서버	apèsè_iye	functional-proposal
 서버연결접속번호	apèsè_Stream_ojú	functional-proposal
 서버원문	apèsè_orísun	functional-proposal
@@ -470,6 +485,7 @@ original	localized	status
 선택	ẹ̀yàn_iye	functional-proposal
 선택기	olùyàn_a916db4e	functional-proposal
 선택사항	Àwọn_Ẹ̀yàn	functional-proposal
+설명	Ìjúwe	functional-proposal
 설정	Àwọn_ààtò	functional-proposal
 설정값	Àwọn_ààtò_iye	functional-proposal
 설정경로	Àwọn_ààtò_ọ̀nà	functional-proposal
@@ -480,8 +496,10 @@ original	localized	status
 설정확인	ridájú_Àwọn_ààtò	functional-proposal
 설치	ṣàgbékalẹ̀_iye	functional-proposal
 설치경로	ìṣàgbékalẹ̀_ọ̀nà	functional-proposal
+성공	Àṣeyọrí	functional-proposal
 세로이동	Atòlóòró	functional-proposal
 셈통	òǹkà_iye	functional-proposal
+셋째	ẹkẹta	functional-proposal
 셸	ṣẹ́ẹ̀lì	functional-proposal
 셸도구	ṣẹ́ẹ̀lì_Àwọn_irinṣẹ́	functional-proposal
 셸문법	ṣẹ́ẹ̀lì_síntáàsì	functional-proposal
@@ -516,6 +534,7 @@ original	localized	status
 스크립트끝	ìlànà_ìṣe_léréfèé_parí	functional-proposal
 스택명령	kójọ_ìtọ́sọ́nà	functional-proposal
 슬롯	ààyè_ìfàyọkàsí_iye	functional-proposal
+시간	ìgbà	functional-proposal
 시계	aago	functional-proposal
 시계값	aago_iye	functional-proposal
 시계객체	aago_nǹkan	functional-proposal
@@ -604,11 +623,13 @@ original	localized	status
 오류	àṣìṣe	functional-proposal
 오류값	kóòdù_àṣìṣe	functional-proposal
 오류참조	àṣìṣe_Ìtọ́ka	functional-proposal
+오른쪽	ɔ̀tṹ	functional-proposal
 올리기	fífi_ẹ̀dà_fáìlì_ṣọwọ́_Àwọn_fáìlì	functional-proposal
 올릴이름	fífi_ẹ̀dà_fáìlì_ṣọwọ́_orúkọ	functional-proposal
 올릴자료	fífi_ẹ̀dà_fáìlì_ṣọwọ́_détà	functional-proposal
 완충공간	àká_Ibi_ìpamọ́	functional-proposal
 완충크기	àká_ìwọn	functional-proposal
+왼쪽	òsì	functional-proposal
 요소	ìdá_ìpìlẹ̀_iye	functional-proposal
 요약	ìṣoníṣókí_iye	functional-proposal
 우편자료	àpótì_méèlì_détà	functional-proposal
@@ -713,6 +734,7 @@ original	localized	status
 자르기	gé_kúrò_iye	functional-proposal
 자리값	wá_atọ̀ka_àkóónú_iye	functional-proposal
 자릿값	díjììtì	functional-proposal
+자바	Java	functional-proposal
 자식	ọmọ_iye	functional-proposal
 자식공간	ọmọ_àlàfo	functional-proposal
 자식식별자	ọmọ_Àfidámọ̀	functional-proposal
@@ -767,6 +789,7 @@ original	localized	status
 접근	wáyè_sí_ìgbéwọlé	functional-proposal
 접근값	wáyè_sí_iye	functional-proposal
 접근권한	ìyànda	functional-proposal
+접두	afomọ_ibẹrẹ	functional-proposal
 접속	Ìsomọ́_e05f319b	functional-proposal
 접속설정	Ìrísí_Olùlò	functional-proposal
 접속자	aṣojú	functional-proposal
@@ -799,6 +822,7 @@ original	localized	status
 종가닥	ọ̀wọ́_èròjà_atẹ̀lélànà	functional-proposal
 종료	jáde_àtòjọ_ètò	functional-proposal
 종료정책	ìlànà	functional-proposal
+종류	ẹka	functional-proposal
 종상태	ọ̀wọ́_Ìsọ̀tumọ̀_ipò	functional-proposal
 종이름	ọ̀wọ́_Ìsọ̀tumọ̀_orúkọ	functional-proposal
 종적재	ki_ọ̀wọ́_Ìsọ̀tumọ̀	functional-proposal
@@ -890,10 +914,12 @@ original	localized	status
 처리	Ìlànà_iye_ìgbéwọlé	functional-proposal
 처리방식	Ìlànà_móòdù	functional-proposal
 첨자	òǹtẹ̀_ìsàlẹ̀_iye	functional-proposal
+첫째	àkọ́kọ́	functional-proposal
 체계	OS_iye	functional-proposal
 체계도구	ètò_irinṣẹ́	functional-proposal
 체계이름	ètò_orúkọ	functional-proposal
 체계조회	aṣèbéèré_ètò	functional-proposal
+초	ìṣ_àáy	functional-proposal
 초기화	pàjùbà	functional-proposal
 초점	ìdojúkọ	functional-proposal
 초점요소	Fojúsùn	functional-proposal
@@ -980,6 +1006,7 @@ original	localized	status
 틀처리	Ìlànà_férèmù	functional-proposal
 틀초기화	pàjùbà_férèmù	functional-proposal
 틀함수	férèmù_ìlànà	functional-proposal
+파이썬	Python	functional-proposal
 파일	Fáìlì	functional-proposal
 파일객체열기	ṣí_fáìlì_nǹkan	functional-proposal
 파일기술자	fáìlì_èkù	functional-proposal
@@ -1021,6 +1048,7 @@ original	localized	status
 파일항목	fáìlì_ìgbéwọlé	functional-proposal
 파일흐름호출	fáìlì_Stream_pè	functional-proposal
 판	ẹ̀yà_iye	functional-proposal
+판번호	Àtẹ̀jáde	functional-proposal
 판이름	ẹ̀yà_orúkọ	functional-proposal
 패턴	bátànì_iye	functional-proposal
 편집	ṣàtúnṣe_iye	functional-proposal
@@ -1065,6 +1093,7 @@ original	localized	status
 필드	àayè_wúnrẹ̀n_iye	functional-proposal
 필드상수	àayè_wúnrẹ̀n_aláìṣeéyípadà	functional-proposal
 필드이름	orúkọ_ààyè_wúnrẹ̀n	functional-proposal
+하나	ọ̀kan	functional-proposal
 하드웨어	ohun_èlò_alárídìmú_iye	functional-proposal
 한국	Nàìjíríà	functional-proposal
 할당	pín_Ibi_ìpamọ́	functional-proposal

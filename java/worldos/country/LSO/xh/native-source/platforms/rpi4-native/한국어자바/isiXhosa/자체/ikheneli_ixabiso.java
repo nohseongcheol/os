@@ -7,5 +7,5 @@ public final class ikheneli_ixabiso {
     public static native int 그림대기();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native int 사각형(int 가로, int 세로, int 폭, int 높이, int 색);
+    public static native int uxande(int 가로, int 세로, int 폭, int Umphakamo, int umbala);
 }

@@ -24,7 +24,7 @@ def બનાવો_નેટવર્ક_48d29d6d(રૂટ_પાથ, 시언�
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        અમલ_કરો_આદેશ([સંગ્રહ_ઉપકરણ, 'rcs', 새라이브러리] + ગંતવ્ય_ફાઇલો)
-        새라이브러리.replace(લાઇબ્રેરી)
+        નવી_લાઇબ્રેરી=Path(임시경로)/'libnetwork.a'
+        અમલ_કરો_આદેશ([સંગ્રહ_ઉપકરણ, 'rcs', નવી_લાઇબ્રેરી] + ગંતવ્ય_ફાઇલો)
+        નવી_લાઇબ્રેરી.replace(લાઇબ્રેરી)
     return લાઇબ્રેરી

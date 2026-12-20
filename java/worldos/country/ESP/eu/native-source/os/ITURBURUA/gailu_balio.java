@@ -21,7 +21,7 @@ public final class gailu_balio {
     public static native void 사용자준비();
     public static native void erabiltzaile_garbitu_Edukia();
     public static native int exekutatu_erabiltzaile_aplik(int sarrera_helbide, int 스택주소);
-    public static native int 밀리초();
+    public static native int milisegundo();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

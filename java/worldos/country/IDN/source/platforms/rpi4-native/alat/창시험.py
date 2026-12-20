@@ -34,7 +34,7 @@ def jalankan():
             기다리기(b'jkoros-native> ',0)
             shell('terminal');handel_acara(.3)
             shell('mkdir first; cd first; export NAME=one')
-            kirim('vi 첫째.py\n'.encode(),b'NORMAL')
+            kirim('vi pertama.py\n'.encode(),b'NORMAL')
             kirim('i값 = 21\nprint(VALUE * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             mengakhiri_OFFSET=time.monotonic()+3
@@ -42,22 +42,22 @@ def jalankan():
             kirim(pintasan_VALUE(1),b'TERMINAL FOCUS 2');handel_acara(.2)
             assert b'/\r\n' in shell('pwd')
             shell('export NAME=two')
-            kirim('vi 둘째.txt\n'.encode(),b'NORMAL')
+            kirim('vi kedua.txt\n'.encode(),b'NORMAL')
             kirim('i두 번째 Jendela\n'.encode(),b'INSERT')
             kirim(klik_tombol(180,12),b'TERMINAL FOCUS 1');handel_acara(.2)
             perintah_MODE();kirim(b':wq\r')
             assert b'one:/first' in shell('echo "$NAME:$PWD"')
-            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in shell('cat 첫째.py')
-            hasil=shell('python 첫째.py');assert b'42\r\n' in hasil,hasil
+            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in shell('cat pertama.py')
+            hasil=shell('python pertama.py');assert b'42\r\n' in hasil,hasil
             # Close the first shell with its actual title-bar X; second editor resumes.
             kirim(klik_tombol(560,63),b'TERMINAL FOCUS 2');handel_acara(.2)
             perintah_MODE();kirim(b':wq\r')
             assert b'two:/' in shell('echo "$NAME:$PWD"')
-            assert '두 번째 Jendela'.encode() in shell('cat 둘째.txt')
+            assert '두 번째 Jendela'.encode() in shell('cat kedua.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            kirim('vi 둘째.txt\n'.encode(),b'NORMAL');kirim(b'xu',b'NORMAL')
+            kirim('vi kedua.txt\n'.encode(),b'NORMAL');kirim(b'xu',b'NORMAL')
             kirim(b'iX',b'INSERT');perintah_MODE();kirim(b':q\r',b'Unsaved')
-            kirim(b':q!\r');assert '두 번째 Jendela'.encode() in shell('cat 둘째.txt')
+            kirim(b':q!\r');assert '두 번째 Jendela'.encode() in shell('cat kedua.txt')
             kirim(pintasan_VALUE(1),b'TERMINAL FOCUS 1');handel_acara(.2)
             kirim(pintasan_VALUE(1),b'TERMINAL FOCUS 3');handel_acara(.2)
             kirim(pintasan_VALUE(1),b'TERMINAL FOCUS 4');handel_acara(.2)

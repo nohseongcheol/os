@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_ijambo	functional-proposal
+test_언어	test_ururimi	functional-proposal
 가닥	mugenaporogaramu_agaciro	functional-proposal
 가닥객체	mugenaporogaramu_ikintu	functional-proposal
 가닥대상	mugenaporogaramu_gusimbuza_igishya	functional-proposal
@@ -18,6 +20,7 @@ original	localized	status
 가상표시장치	kidafatika_kwerekana	functional-proposal
 가상호출	kidafatika_Hamagara	functional-proposal
 가지	ishami_agaciro	functional-proposal
+간격	itandukanya	functional-proposal
 감시	mugaragaza_agaciro	functional-proposal
 감시경로	mugaragaza_inzira	functional-proposal
 값	agaciro	functional-proposal
@@ -38,6 +41,7 @@ original	localized	status
 검증자료	iyemeza_amakurushingiro	functional-proposal
 검증해시	iyemeza_hashi	functional-proposal
 게시	gutangaza_agaciro	functional-proposal
+결과	Igisubizo	functional-proposal
 겹	ingaragira_agaciro	functional-proposal
 경로	Inzira	functional-proposal
 경로검사	sheki_inzira	functional-proposal
@@ -151,6 +155,7 @@ original	localized	status
 길이주소	uburebure_aderesi	functional-proposal
 길이포인터	uburebure_mwerekana	functional-proposal
 깃발	akabendera_agaciro	functional-proposal
+깊이	Ubujyakuzimu	functional-proposal
 꺼내기	POP_agaciro	functional-proposal
 꼬리	umusago_agaciro_906127f7	functional-proposal
 꼬리표들	Ibyiciro_Urutonde	functional-proposal
@@ -163,6 +168,8 @@ original	localized	status
 끝점	kurangiza_inota	functional-proposal
 끝주소	kurangiza_aderesi	functional-proposal
 끼워넣기	kongeramo	functional-proposal
+나누기	ikimenyetso_kinini_cyo_kugabanya	functional-proposal
+나라	igihugu	functional-proposal
 내려받기	gukurura	functional-proposal
 내보낼함수	kwimura_uburyo	functional-proposal
 내부값	mu_gace	functional-proposal
@@ -170,8 +177,10 @@ original	localized	status
 내용길이	Ibirimo_uburebure	functional-proposal
 내용시작	Ibirimo_Itangira	functional-proposal
 내용자료	ibitwarwa_amakurushingiro	functional-proposal
+너비	Akarambararo	functional-proposal
 넘침	umusago_agaciro	functional-proposal
 넘침여부	umusago	functional-proposal
+높이	uburebure	functional-proposal
 누르기	gukanda_buto	functional-proposal
 단계	icyiciro_agaciro_29ee1bb7	functional-proposal
 단어	Ijambo_agaciro	functional-proposal
@@ -187,6 +196,7 @@ original	localized	status
 대화	interfacebikorana_kwihuza	functional-proposal
 대화허용	Kwemerera_interfacebikorana	functional-proposal
 대화형	interfacebikorana	functional-proposal
+더하기	ikimenyetso_kinini_cyo_guteranya	functional-proposal
 도구	Ibikoresho	functional-proposal
 도구글자	igikoresho_inyuguti	functional-proposal
 도구닫기	igikoresho_gufunga	functional-proposal
@@ -209,6 +219,7 @@ original	localized	status
 되돌림변경	kugaruraho_Ibyahinduwe	functional-proposal
 되돌림자료	kugaruraho_amakurushingiro	functional-proposal
 되돌림저장	ah_igenzura	functional-proposal
+둘	kabiri	functional-proposal
 뒤	Ikibanza_agaciro	functional-proposal
 뒤길이	Ikibanza_agaciro_uburebure	functional-proposal
 들어가기	kwandika_851ea840	functional-proposal
@@ -301,6 +312,7 @@ original	localized	status
 문자자료	inyuguti_ububiko_gateganyo	functional-proposal
 문자화면	inyuguti_kwerekana	functional-proposal
 문장	ibwiriza_agaciro	functional-proposal
+밀리초	milisegonda	functional-proposal
 밀어올리기	gutembereza	functional-proposal
 바꾸기	gusimbuza_agaciro	functional-proposal
 바로가기	ihinanzira_agaciro	functional-proposal
@@ -317,6 +329,7 @@ original	localized	status
 반복자리	gukora_mu_matsinda_umugerekashakiro	functional-proposal
 받음	kwemera_kwihuza	functional-proposal
 방식	uburyo_uburyo	functional-proposal
+방향	Icyerekezo	functional-proposal
 배열	ARRAY_agaciro	functional-proposal
 배열길이	ARRAY_uburebure	functional-proposal
 배열만들기	kugenera_ARRAY	functional-proposal
@@ -386,6 +399,7 @@ original	localized	status
 빌드	gusohora_sisitemu	functional-proposal
 빌드경로	gusohora_inzira	functional-proposal
 빌드하기	gusohora	functional-proposal
+빼기	ikimenyetso_kinini_cyo_gukuramo	functional-proposal
 사건	icyabaye	functional-proposal
 사건들	Ibikorwa_Urutonde	functional-proposal
 사건목록	icyabaye_Urutonde	functional-proposal
@@ -440,6 +454,8 @@ original	localized	status
 상태설정	itsinda_imimerere	functional-proposal
 상태열	imimerere_umurongo_utegererezwaho	functional-proposal
 상태포트	imimerere_poti	functional-proposal
+새라이브러리	Isomero_rishya	functional-proposal
+색	ibara	functional-proposal
 서버	seriveri_agaciro	functional-proposal
 서버연결접속번호	seriveri_Stream_poti	functional-proposal
 서버원문	seriveri_inkomoko	functional-proposal
@@ -447,6 +463,7 @@ original	localized	status
 선택	ihitamo_agaciro	functional-proposal
 선택기	muhitamo_a916db4e	functional-proposal
 선택사항	Amahitamo	functional-proposal
+설명	Isobanuramiterere	functional-proposal
 설정	Amagenamiterere	functional-proposal
 설정값	Amagenamiterere_agaciro	functional-proposal
 설정경로	Amagenamiterere_inzira	functional-proposal
@@ -481,6 +498,7 @@ original	localized	status
 수동연결	n_intoki_kwihuza	functional-proposal
 수동연결준비	Gutegura_n_intoki_kwihuza	functional-proposal
 수문자	umubare_inyuguti	functional-proposal
+수정	Guhindura	functional-proposal
 순서	umujyo_agaciro	functional-proposal
 순서들	umujyo_Urutonde	functional-proposal
 순환	Icyiciro_agaciro	functional-proposal
@@ -491,6 +509,7 @@ original	localized	status
 스크립트끝	sikiributi_kurangiza	functional-proposal
 스택명령	Ikirundo_ibwiriza	functional-proposal
 슬롯	umwanya_agaciro	functional-proposal
+시간	igihe	functional-proposal
 시계	isaha	functional-proposal
 시계값	isaha_agaciro	functional-proposal
 시계객체	isaha_ikintu	functional-proposal
@@ -536,6 +555,7 @@ original	localized	status
 쓰기32	kwandika_32	functional-proposal
 씨앗	amakuru_agaciro	functional-proposal
 씨앗상태	amakuru_imimerere	functional-proposal
+아래	Hasi	functional-proposal
 아이피	Aderesi_IP	functional-proposal
 안내	NSOMA_eb81d7d9	functional-proposal
 안내문	integuza	functional-proposal
@@ -573,14 +593,17 @@ original	localized	status
 영상	ishusho_agaciro	functional-proposal
 영상끝	ishusho_kurangiza_aderesi	functional-proposal
 영상만들기	kurema_ishusho	functional-proposal
+예제	Urugero	functional-proposal
 오류	IKOSA	functional-proposal
 오류값	kodi_y_ikosa	functional-proposal
 오류참조	ikosa_Indanga	functional-proposal
+오른쪽	Iburyo	functional-proposal
 올리기	gukurura_Dosiye	functional-proposal
 올릴이름	gukurura_izina	functional-proposal
 올릴자료	gukurura_amakurushingiro	functional-proposal
 완충공간	ububiko_gateganyo_Ububiko	functional-proposal
 완충크기	ububiko_gateganyo_ingano	functional-proposal
+왼쪽	Ibumoso	functional-proposal
 요소	ikintu_agaciro	functional-proposal
 우편자료	agasanduku_k_amabaruwa_amakurushingiro	functional-proposal
 우편함	agasanduku_k_amabaruwa	functional-proposal
@@ -611,6 +634,8 @@ original	localized	status
 원소형식	ikigize	functional-proposal
 원천	umurage_inkomoko	functional-proposal
 원천파일	umurage_inkomoko_Dosiye	functional-proposal
+위	Hejuru	functional-proposal
+위치	umwanya	functional-proposal
 윗글쇠	buto_SHIFT	functional-proposal
 유니코드	inikode_agaciro	functional-proposal
 유선	y_umugozi_agaciro	functional-proposal
@@ -658,6 +683,8 @@ original	localized	status
 읽기쓰기	gusoma_kwandika_akabendera	functional-proposal
 읽기작업	Musomyi	functional-proposal
 읽기전용	soma_gusa_agaciro	functional-proposal
+입력	Iyinjiza	functional-proposal
+입력줄	Umurongo_w_iyinjiza	functional-proposal
 입력칸	SMS_umwanya	functional-proposal
 입출력	I_O	functional-proposal
 잇기	Ihuza_agaciro	functional-proposal
@@ -679,6 +706,7 @@ original	localized	status
 자르기	gukata_agaciro	functional-proposal
 자리값	umugerekashakiro_agaciro	functional-proposal
 자릿값	umubare	functional-proposal
+자바	Java	functional-proposal
 자식	ishami_agaciro_b642f4b4	functional-proposal
 자식공간	ishami_akanya	functional-proposal
 자식식별자	ishami_indanga	functional-proposal
@@ -852,14 +880,18 @@ original	localized	status
 처리	Inzira_agaciro_icyinjizwa	functional-proposal
 처리방식	Inzira_uburyo	functional-proposal
 첨자	injyesi_agaciro	functional-proposal
+첫째	mbere	functional-proposal
 체계	sisitemu_ngengamikorere_agaciro	functional-proposal
 체계도구	sisitemu_igikoresho	functional-proposal
 체계이름	sisitemu_izina	functional-proposal
 체계조회	isaba_sisitemu	functional-proposal
+초	amasogonda	functional-proposal
 초기화	gutangiza	functional-proposal
 초점	Irebero	functional-proposal
 초점요소	Kihariye	functional-proposal
 최근	biheruka_agaciro	functional-proposal
+최대	Kinini	functional-proposal
+최소	Gito	functional-proposal
 출력파일	dosiye_yasohotse	functional-proposal
 취소	kureka_igikorwa	functional-proposal
 층	akugara_umugerekashakiro	functional-proposal
@@ -905,6 +937,7 @@ original	localized	status
 통	mubazi_Indanga	functional-proposal
 통로	umurongo_icyinjizwa	functional-proposal
 통로번호	umurongo_c1b5826f	functional-proposal
+통신	Itumanaho	functional-proposal
 통신기억	Urusobemiyoboro_ububiko	functional-proposal
 통신닫기	gufunga_Urusobemiyoboro	functional-proposal
 통신망	Urusobemiyoboro_Ikirundo	functional-proposal
@@ -928,6 +961,7 @@ original	localized	status
 통신제어블록	iyohereza_icunga_guheza	functional-proposal
 통신주소묶기	BIND_aderesi	functional-proposal
 통신창구	Urusobemiyoboro_poti	functional-proposal
+특수	Bidasanzwe	functional-proposal
 특수문자	ikimenyetso_kidasanzwe	functional-proposal
 틀	ikadiri_umugerekashakiro	functional-proposal
 틀명령	ikadiri_ibwiriza	functional-proposal
@@ -935,6 +969,7 @@ original	localized	status
 틀처리	Inzira_ikadiri	functional-proposal
 틀초기화	gutangiza_ikadiri	functional-proposal
 틀함수	ikadiri_uburyo	functional-proposal
+파이썬	Python	functional-proposal
 파일	Idosiye	functional-proposal
 파일객체열기	kurema_dosiye_ikintu	functional-proposal
 파일기술자	dosiye_umukondo	functional-proposal
@@ -998,6 +1033,7 @@ original	localized	status
 폴더이름	ububiko_izina	functional-proposal
 폴더지우기	gukuramo_ububiko	functional-proposal
 폴더찾기	gushaka_ububiko	functional-proposal
+표	Imbonerahamwe	functional-proposal
 표검사	sheki_imbonerahamwe	functional-proposal
 표시	kugaragaza_agaciro	functional-proposal
 표시장치	kwerekana	functional-proposal
@@ -1013,9 +1049,11 @@ original	localized	status
 프로그램머리크기	porogaramu_Umutwengaruka_ingano	functional-proposal
 프로그램머리항목크기	porogaramu_Umutwengaruka_icyinjizwa_ingano	functional-proposal
 프로그램실행	ihuriro_porogaramu	functional-proposal
+플래그	Amabendera	functional-proposal
 필드	umwanya_agaciro_0f39cf1c	functional-proposal
 필드상수	umwanya_kidahinduka	functional-proposal
 필드이름	umwanya_izina_98daa19b	functional-proposal
+하나	rimwe	functional-proposal
 한국	U_Rwanda	functional-proposal
 한국어	Ikinyarwanda	functional-proposal
 할당	kugenera_Ububiko	functional-proposal
@@ -1035,6 +1073,7 @@ original	localized	status
 함수참조	uburyo_Indanga	functional-proposal
 함수찾기	gushaka_uburyo	functional-proposal
 함수호출	Hamagara_uburyo	functional-proposal
+합	Igiteranyo	functional-proposal
 항목	icyinjizwa_agaciro	functional-proposal
 항목시작	icyinjizwa_Itangira	functional-proposal
 항목참조	icyinjizwa_Indanga	functional-proposal
@@ -1060,6 +1099,7 @@ original	localized	status
 호스트시작	gucumbikira_iyatsa	functional-proposal
 호스트주소	gucumbikira_aderesi	functional-proposal
 호출틀	ikadiri	functional-proposal
+화면	Ikirahuri	functional-proposal
 화면갈무리	guhina_mugaragaza	functional-proposal
 화면마당	biro	functional-proposal
 화면요소	wijeti	functional-proposal

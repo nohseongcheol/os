@@ -11,18 +11,18 @@ public final class врска {
         } catch (java.io.IOException ГРЕШКА) { throw CONVERT_исклучок.В_И(ГРЕШКА); }
         catch (RuntimeException ГРЕШКА) { throw CONVERT_исклучок.Изврши_наредба(ГРЕШКА); }
     }
-    public 입력흐름 입력() throws В_И_исклучок {
+    public 입력흐름 внос() throws В_И_исклучок {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException ГРЕШКА) { throw CONVERT_исклучок.В_И(ГРЕШКА); }
         catch (RuntimeException ГРЕШКА) { throw CONVERT_исклучок.Изврши_наредба(ГРЕШКА); }
     }
-    public 출력흐름 출력() throws В_И_исклучок {
+    public 출력흐름 излезен_податок() throws В_И_исклучок {
         try { return new 출력흐름(표준연결.getOutputStream());
         } catch (java.io.IOException ГРЕШКА) { throw CONVERT_исклучок.В_И(ГРЕШКА); }
         catch (RuntimeException ГРЕШКА) { throw CONVERT_исклучок.Изврши_наредба(ГРЕШКА); }
     }
-    public void TIMEOUT(int 밀리초) throws В_И_исклучок {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void TIMEOUT(int милисекунда) throws В_И_исклучок {
+        try { 표준연결.setSoTimeout(милисекунда);
         } catch (java.io.IOException ГРЕШКА) { throw CONVERT_исклучок.В_И(ГРЕШКА); }
         catch (RuntimeException ГРЕШКА) { throw CONVERT_исклучок.Изврши_наредба(ГРЕШКА); }
     }

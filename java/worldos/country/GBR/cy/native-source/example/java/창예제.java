@@ -9,7 +9,7 @@ import Cymraeg.자체.실행할일;
 import Cymraeg.자체.동작받이;
 import Cymraeg.자체.동작알림;
 
-/** 자체 커널의 Swing ffenestr: cy 입력 → botwm → GWYBODAETH_eb81d7d9 Testun adnewyddu. */
+/** 자체 커널의 Swing ffenestr: cy mewnbwn → botwm → GWYBODAETH_eb81d7d9 Testun adnewyddu. */
 public class 창예제 implements 실행할일, 동작받이 {
     private ffenestr 인사창;
     private maes_testun enw_maes;
@@ -26,7 +26,7 @@ public class 창예제 implements 실행할일, 동작받이 {
         인사창.ychwanegu_elfen(인사말);
         인사창.ychwanegu_elfen(new label("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.sioe_ffenestr();
-        Allbwn.ysgrifennu_llinell("GUI 예제 Paratoi: 창예제");
+        Allbwn.ysgrifennu_llinell("GUI enghraifft Paratoi: 창예제");
     }
 
     public void 인사하기() {

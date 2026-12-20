@@ -1,5 +1,6 @@
 original	localized	status
 c문자열	C_niska	functional-proposal
+test_언어	test_Jezik	functional-proposal
 가닥	nit_VALUE	functional-proposal
 가닥객체	nit_objekat	functional-proposal
 가닥대상	nit_cilj	functional-proposal
@@ -19,8 +20,10 @@ c문자열	C_niska	functional-proposal
 가림값	maska_bitova	functional-proposal
 가상기계	VM	functional-proposal
 가상주소	virtuelna_adresa	functional-proposal
+가운데	pupak	functional-proposal
 가져오기	TAKE_VALUE	functional-proposal
 가지	grana_VALUE	functional-proposal
+간격	Razmaci	functional-proposal
 감시	monitor_VALUE	functional-proposal
 감시경로	monitor_putanja	functional-proposal
 값	VALUE	functional-proposal
@@ -222,6 +225,7 @@ c문자열	C_niska	functional-proposal
 끝표시	završiti_razgovor_označivač	functional-proposal
 끼워넣기	Umetanje	functional-proposal
 나	SECOND_operand	functional-proposal
+나누기	crni_znak_za_deljenje	functional-proposal
 나눔	deljenje_KR	functional-proposal
 나라	Kantri_VALUE	functional-proposal
 나형	SECOND_operand_tip	functional-proposal
@@ -232,15 +236,19 @@ c문자열	C_niska	functional-proposal
 내용	Sadržaj_VALUE	functional-proposal
 내용시작	Sadržaj_START	functional-proposal
 내용자료	korisni_podaci_podaci	functional-proposal
+너비	Širina	functional-proposal
 넘침	višak_VALUE	functional-proposal
 넘침여부	višak	functional-proposal
+넷째	četvrti	functional-proposal
 논리곱	I	functional-proposal
+높이	Visina	functional-proposal
 누르기	klik_taster	functional-proposal
 누름	pritisnuti_VALUE	functional-proposal
 다른번호	Ostalo	functional-proposal
 다른항목	Ostalo_stavka	functional-proposal
 다리	most_VALUE	functional-proposal
 다리형	most_tip	functional-proposal
+다섯째	peti	functional-proposal
 다시	pokušati_ponovo_VALUE	functional-proposal
 다음	Dalje_stavka	functional-proposal
 다음가닥	Dalje_nit	functional-proposal
@@ -274,6 +282,7 @@ c문자열	C_niska	functional-proposal
 대응	mapiranje_VALUE	functional-proposal
 대입	dodela_VALUE	functional-proposal
 대화기록	transkript	functional-proposal
+더하기	crni_znak_plus	functional-proposal
 덧붙이기	dodati_VALUE	functional-proposal
 덧붙임	dodati_MODE	functional-proposal
 덧붙임여부	dodati	functional-proposal
@@ -311,6 +320,8 @@ c문자열	C_niska	functional-proposal
 되돌림저장	kontrolna_tačka	functional-proposal
 되돌림주소	adresa_za_kružni_tok_podataka	functional-proposal
 되보내기	eho_odgovor	functional-proposal
+둘	dva	functional-proposal
+둘째	drugi	functional-proposal
 둘째값	SECOND_VALUE	functional-proposal
 둘째글자	SECOND_znak	functional-proposal
 둘째사건	SECOND_događaj	functional-proposal
@@ -328,6 +339,7 @@ c문자열	C_niska	functional-proposal
 따옴표	Citat	functional-proposal
 라이브러리	biblioteka	functional-proposal
 라이선스검토	licenca_komentar	functional-proposal
+량	količina	functional-proposal
 로그	LOG_VALUE	functional-proposal
 마감	krajnji_rok_VALUE	functional-proposal
 마감시각	krajnji_rok_TIME	functional-proposal
@@ -437,6 +449,7 @@ c문자열	C_niska	functional-proposal
 문자자료	znak_bafer	functional-proposal
 문자화면	znak_ekran	functional-proposal
 문장	instrukcija_VALUE	functional-proposal
+밀리초	milisekunda	functional-proposal
 밑	BASE_VALUE	functional-proposal
 바깥전문보내기	poslati_spoljni_datagram	functional-proposal
 바꾸기	REPLACE_VALUE	functional-proposal
@@ -474,6 +487,7 @@ c문자열	C_niska	functional-proposal
 받음	prihvatiti_veza	functional-proposal
 방송	emitovati_VALUE	functional-proposal
 방식	metod_MODE	functional-proposal
+방향	Pravac	functional-proposal
 배열	niz_VALUE	functional-proposal
 배열돌려주기	vratiti_niz	functional-proposal
 배열만들기	dodeliti_niz	functional-proposal
@@ -599,6 +613,7 @@ c문자열	C_niska	functional-proposal
 빌드경로	verzija_putanja	functional-proposal
 빌드표식	verzija_označivač	functional-proposal
 빌드하기	verzija	functional-proposal
+빼기	crni_znak_minus	functional-proposal
 뿌리	koren_VALUE	functional-proposal
 뿌리주소	koren_adresa	functional-proposal
 사건	događaj	functional-proposal
@@ -680,7 +695,10 @@ c문자열	C_niska	functional-proposal
 상태포트	status_port	functional-proposal
 상호통신망등록	registar_IP	functional-proposal
 상호통신망받기	primiti_oblak_paket	functional-proposal
+새라이브러리	Nova_biblioteka	functional-proposal
 새번호	Novi_broj	functional-proposal
+새이름	Novo_ime	functional-proposal
+색	Boja	functional-proposal
 색인	LOOKUP_INDEX	functional-proposal
 생성	generisati	functional-proposal
 서버	server_VALUE	functional-proposal
@@ -694,6 +712,7 @@ c문자열	C_niska	functional-proposal
 선택	izbor_VALUE	functional-proposal
 선택기	birač_a916db4e	functional-proposal
 선택사항	Opcije	functional-proposal
+설명	Opis	functional-proposal
 설정	Postavke	functional-proposal
 설정값	Postavke_VALUE	functional-proposal
 설정경로	Postavke_putanja	functional-proposal
@@ -704,9 +723,11 @@ c문자열	C_niska	functional-proposal
 설정확인	verifikovati_Postavke	functional-proposal
 설치	instaliraj_VALUE	functional-proposal
 설치경로	instalacija_putanja	functional-proposal
+성공	Uspeh	functional-proposal
 세로	vertikala_pozicija	functional-proposal
 세로이동	vertikala	functional-proposal
 셈통	brojač_VALUE	functional-proposal
+셋째	treći	functional-proposal
 셸	ljuska	functional-proposal
 셸과터미널	ljuska_I_Terminal	functional-proposal
 셸도구	ljuska_Alatke	functional-proposal
@@ -723,6 +744,7 @@ c문자열	C_niska	functional-proposal
 소유자	vlasnik_objekat	functional-proposal
 소유종	vlasnik	functional-proposal
 소유표식	Vlasništvo_označivač	functional-proposal
+속도	brzina	functional-proposal
 속성	atribut_VALUE	functional-proposal
 속성값	atribut_podaci	functional-proposal
 속성들	karakteristike	functional-proposal
@@ -753,6 +775,7 @@ c문자열	C_niska	functional-proposal
 수신하기	primiti_poruka	functional-proposal
 수신흐름	primiti_tok	functional-proposal
 수용량	bafer_kapacitet	functional-proposal
+수정	Izmeni	functional-proposal
 순서	poručiti_VALUE	functional-proposal
 순서들	poručiti_Lista	functional-proposal
 순환	Ciklus_VALUE	functional-proposal
@@ -829,6 +852,7 @@ c문자열	C_niska	functional-proposal
 씨	C_izvor	functional-proposal
 씨앗	početna_vrednost	functional-proposal
 씨앗상태	dodati_Status	functional-proposal
+아래	Dno	functional-proposal
 아이피	IP_adresa	functional-proposal
 안내문	odziv	functional-proposal
 안내분류	pomoć_na_mreži_oblast	functional-proposal
@@ -870,6 +894,7 @@ c문자열	C_niska	functional-proposal
 연결끊기	prekinuti_vezu	functional-proposal
 연결다리	most	functional-proposal
 연결닫기	Zatvori_veza	functional-proposal
+연결됨	Povezan	functional-proposal
 연결요청처리	pokazivač_veza_zahtev	functional-proposal
 연결장치	veza_uređaj	functional-proposal
 연결접속번호	TCP_port	functional-proposal
@@ -910,6 +935,7 @@ c문자열	C_niska	functional-proposal
 예외종	izuzetak_Razred	functional-proposal
 예외참조	izuzetak_referenca	functional-proposal
 예외처리	pokazivač_izuzetak	functional-proposal
+예제	Primeri	functional-proposal
 오류	greška	functional-proposal
 오류값	kôd_greške	functional-proposal
 오류번호	broj_greške	functional-proposal
@@ -934,6 +960,7 @@ c문자열	C_niska	functional-proposal
 외부접속안내	spoljni_veza_vodič	functional-proposal
 외부참조	spoljni_referenca	functional-proposal
 왼	LEFT_VALUE	functional-proposal
+왼쪽	Levo	functional-proposal
 요구	zahtev_VALUE	functional-proposal
 요소	element_VALUE	functional-proposal
 요약	rezime_VALUE	functional-proposal
@@ -978,6 +1005,8 @@ c문자열	C_niska	functional-proposal
 원소형식	komponenta	functional-proposal
 원천	zastareo_izvor	functional-proposal
 원천파일	zastareo_izvor_Datoteke	functional-proposal
+웹	Veb	functional-proposal
+위	Vrh	functional-proposal
 위쪽기억크기	UPPER_Memorija_promeniti_veličinu	functional-proposal
 위치	pozicija	functional-proposal
 위치값	pozicija_VALUE	functional-proposal
@@ -1031,6 +1060,7 @@ c문자열	C_niska	functional-proposal
 이미지	verzija_IMAGE	functional-proposal
 이용허락파일	licenca	functional-proposal
 이파일대응	mapiranje_datoteke	functional-proposal
+인수	Argumenti	functional-proposal
 인수기억	argument_Memorija	functional-proposal
 인수목록	argument_Lista	functional-proposal
 인수바이트	argument_bajt	functional-proposal
@@ -1058,6 +1088,7 @@ c문자열	C_niska	functional-proposal
 읽기전용	samo_za_čitanje_VALUE	functional-proposal
 읽기전용값	samo_za_čitanje_kôd	functional-proposal
 임시파일	privremena_datoteka	functional-proposal
+입력줄	Linija_unosa	functional-proposal
 입력칸	tekstualno_polje	functional-proposal
 입력파일	ulazna_datoteka	functional-proposal
 입출력	U_I	functional-proposal
@@ -1088,6 +1119,7 @@ c문자열	C_niska	functional-proposal
 자리	indeks_pozicije	functional-proposal
 자리값	INDEX_VALUE	functional-proposal
 자릿값	cifra	functional-proposal
+자바	Java	functional-proposal
 자식	dete_VALUE	functional-proposal
 자식공간	dete_prostor	functional-proposal
 자식식별자	dete_identifikator	functional-proposal
@@ -1196,6 +1228,7 @@ c문자열	C_niska	functional-proposal
 정수저장	Store_ceo_broj	functional-proposal
 정수형	ceo_broj_tip	functional-proposal
 정의	Definicija_VALUE	functional-proposal
+정적	Statično	functional-proposal
 정확	informatičko_odeljenje_EXACT	functional-proposal
 정확한값	EXACT_VALUE	functional-proposal
 제거	ukloniti_stavka	functional-proposal
@@ -1246,6 +1279,7 @@ c문자열	C_niska	functional-proposal
 주소글	adresa_SMS	functional-proposal
 주소문자	adresa_znak	functional-proposal
 주소바이트	adresa_bajt	functional-proposal
+주소범위	Opseg_adresa	functional-proposal
 주소변환제어	adresa_Prevođenje_kontrola	functional-proposal
 주소설정	skup_adresa	functional-proposal
 주소요청	zahtev_adresa	functional-proposal
@@ -1336,11 +1370,13 @@ c문자열	C_niska	functional-proposal
 처리차례	obrada_poručiti	functional-proposal
 처리한도	budžet	functional-proposal
 첨자	indeksni_tekst_VALUE	functional-proposal
+첫째	prvi	functional-proposal
 체계	operativni_sistem_VALUE	functional-proposal
 체계도구	sistem_alatka	functional-proposal
 체계이름	sistem_ime	functional-proposal
 체계정보	sistem_Detalji	functional-proposal
 체계조회	upit_sistem	functional-proposal
+초	sekunda	functional-proposal
 초기	početno_stanje	functional-proposal
 초점	fokus	functional-proposal
 초점알리기	signal_fokus	functional-proposal
@@ -1348,8 +1384,11 @@ c문자열	C_niska	functional-proposal
 총량	ukupan_kapacitet	functional-proposal
 총수	ukupan_COUNT	functional-proposal
 최근	nedavno_VALUE	functional-proposal
+최대	Maksimum	functional-proposal
+최소	Minimum	functional-proposal
 추가	dodati_stavka	functional-proposal
 추적기록	evidencija_praćenja	functional-proposal
+출력	izlaz	functional-proposal
 출력파일	izlazna_datoteka	functional-proposal
 취소	Otkaži_operacija	functional-proposal
 층	sloj_INDEX	functional-proposal
@@ -1420,6 +1459,7 @@ c문자열	C_niska	functional-proposal
 통과수	prebaciti_COUNT	functional-proposal
 통로	Kanal_stavka	functional-proposal
 통로번호	Kanal	functional-proposal
+통신	komunikacija	functional-proposal
 통신기억	Mreža_Memorija	functional-proposal
 통신다리	mrežni_most	functional-proposal
 통신다리항목	mrežni_most_stavka	functional-proposal
@@ -1565,6 +1605,7 @@ c문자열	C_niska	functional-proposal
 프로그램머리크기	program_Zaglavlje_promeniti_veličinu	functional-proposal
 프로그램머리항목크기	program_Zaglavlje_stavka_promeniti_veličinu	functional-proposal
 프로그램실행	koristiti_program	functional-proposal
+플래그	Zastave	functional-proposal
 필드	vrednost_polja	functional-proposal
 필드상수	polje_konstanta	functional-proposal
 필드수	polje_COUNT	functional-proposal
@@ -1643,6 +1684,7 @@ c문자열	C_niska	functional-proposal
 호스트문자	host_znak	functional-proposal
 호스트주소	host_adresa	functional-proposal
 호출틀	kadar	functional-proposal
+화면	Ekran	functional-proposal
 화면갈무리	isečak_ekrana	functional-proposal
 화면마당	desktop	functional-proposal
 화면요소	vidžet	functional-proposal
@@ -1663,6 +1705,7 @@ c문자열	C_niska	functional-proposal
 확장오류	ekstenzija_greška	functional-proposal
 확정	izvršavanje_VALUE	functional-proposal
 확정글	izvršen	functional-proposal
+환경	Okruženje	functional-proposal
 활동시각	Aktivnost	functional-proposal
 활성	Aktivan	functional-proposal
 활성인가	informatičko_odeljenje_Aktivan	functional-proposal

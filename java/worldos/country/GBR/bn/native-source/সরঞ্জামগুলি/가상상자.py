@@ -19,9 +19,9 @@ class 실행오류(RuntimeError):
 
 
 def কার্যকর_করুন_শেল_আদেশ(আর্গুমেন্ট_তালিকা):
-    환경 = dict(os.environ, LC_ALL='C')
+    পরিবেশ = dict(os.environ, LC_ALL='C')
     পরিমাপ = subprocess.run([str(মান) for মান in আর্গুমেন্ট_তালিকা], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+                         env=পরিবেশ, timeout=180)
     সামগ্রি_মান = পরিমাপ.stdout.decode('utf-8', 'replace')
     if পরিমাপ.returncode:
         raise 실행오류('আদেশ বিফলতা_মান: ' + ' '.join(str(মান) for মান in আর্গুমেন্ট_তালিকা) + '\n' + সামগ্রি_মান[-10000:])

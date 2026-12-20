@@ -71,7 +71,7 @@ public final class 화면합성 {
             표시화소(칸, 줄, 완성그림[(줄 - 위경계) * 1920 + 칸]);
         합성중 = 0;
     }
-    public static int 화소(int 가로, int 세로, int 색) {
+    public static int pisɛl(int 가로, int 세로, int 색) {
         if (가로 < 0 || 세로 < 0 || 가로 >= 너비 || 세로 >= 높이) return 0;
         if (합성중 != 0) {
             if (가로 >= 왼경계 && 가로 < 오른경계 && 세로 >= 위경계 && 세로 < 아래경계)

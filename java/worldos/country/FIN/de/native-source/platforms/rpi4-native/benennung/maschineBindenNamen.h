@@ -1,179 +1,71 @@
 /* Deutsch quelltextBaum 이름과 기존 maschine verbinden vertragWert. 자동 generieren: benennung/cNamen.json */
 #ifndef systemnahMaschineBindenNamenKopf
 #define systemnahMaschineBindenNamenKopf
-#define platineAufrufargumenteBeginn board_args_begin
-#define platineAufrufargumenteByte board_args_byte
-#define platineKanal board_channel
-#define platineAusnahmeebene board_el
-#define platineAusnahme board_exception
-#define platineBildpuffer board_framebuffer
-#define platineFTP board_ftp
-#define platineZeichenHolen board_getc
-#define platineInitialisierungsvorgang board_init
-#define platineVergangeneMillisekunden board_millis
-#define platineBildpunkt board_pixel
-#define platineZeichenSchreiben board_putc
-#define platineRohZeichenHolen board_raw_getc
-#define platineStoppen board_stop
-#define platineDatenströme board_streams
-#define platineAufgabeErstellen board_task_create
-#define platineAufgabeStatuswert board_task_state
-#define platineTerminal board_terminal
-#define platineBenutzerSteuerung board_user_control
-#define platineBenutzerDatei board_user_file
-#define platineBenutzerLinuxDatei board_user_linux_file
-#define platineBenutzerAusführenVorgang board_user_run
-#define platineBenutzerValidieren board_user_validate
-#define platineAbgeben board_yield
-#define cAusgabe cc_output
-#define kontextUmschalten context_switch
-#define cppProgrammePrüfung cpp_test
-#define dateiÜbertragungSteuerung ftp_control
-#define dateiÜbertragungUntersuchen ftp_poll
-#define bildschirmAufrufen gui_call
-#define bildschirmDrücken gui_key
-#define bildschirmZeiger gui_pointer
-#define neuzeichnenBildschirm gui_redraw
-#define bildschirmInitialisieren gui_reset
-#define bildschirmText gui_text
-#define bildschirmSichtbar gui_visible
-#define javaVorabübersetzungQuelltext jaot_source
-#define jARHauptvorgang jar_main
-#define jARÖffnen jar_open
-#define jARLesen jar_read
-#define javaFeld jarray
-#define javaEintrag java_entry
-#define javaAufgabe java_task
-#define javaDivision jdivide
-#define javaFehlprobe jfail
-#define javaDateilesen jfread
-#define javaDateisystemEintragByte jfs_entry_byte
-#define javaDateisystemEintragAnzahl jfs_entry_count
-#define javaDateisystemEintragLänge jfs_entry_length
-#define javaDateisystemEintragGröße jfs_entry_size
-#define javaDateischreiben jfwrite
-#define javaPfadStarten jfs_path_start
-#define javaPfadByte jfs_path_byte
-#define javaErstellenVerzeichnis jfs_mkdir
-#define javaEntfernenVerzeichnis jfs_rmdir
-#define javaEintragArt jfs_kind
-#define javaIndex jindex
-#define javaLänge jlength
-#define javaRücklaufnetzAdresse jloopnet_address
-#define javaRücklaufnetzZuordnen jloopnet_bind
-#define javaRücklaufnetzSchließen jloopnet_close
-#define javaRücklaufnetzGegenstelle jloopnet_peer
-#define javaRücklaufnetzPort jloopnet_port
-#define javaRücklaufnetzEmpfangsvorgang jloopnet_recv
-#define javaRücklaufnetzSenden jloopnet_send
-#define javaRücklaufnetzNetzbuchse jloopnet_socket
-#define javaRücklaufstromAnnehmen jloopstream_accept
-#define javaRücklaufstromZuordnen jloopstream_bind
-#define javaRücklaufstromSchließen jloopstream_close
-#define javaRücklaufstromVerbinden jloopstream_connect
-#define javaRücklaufstromErstellen jloopstream_create
-#define javaRücklaufstromLauschen jloopstream_listen
-#define javaRücklaufstromGegenstelle jloopstream_peer
-#define javaRücklaufstromPort jloopstream_port
-#define javaRücklaufstromLesen jloopstream_read
-#define javaRücklaufstromSchreiben jloopstream_write
-#define javaNetzAdresse jnet_address
-#define javaNetzZuordnen jnet_bind
-#define javaNetzSchließen jnet_close
-#define javaNetzHolen jnet_get
-#define javaNetzGegenstelle jnet_peer
-#define javaNetzPort jnet_port
-#define javaNetzAblegen jnet_put
-#define javaNetzEmpfangsvorgang jnet_recv
-#define javaNetzEntfernt jnet_remote
-#define javaNetzSenden jnet_send
-#define javaNetzNetzbuchse jnet_socket
-#define javaEntstapelnWert jpop
-#define javaAusgabe jprint
-#define javaStapeln jpush
-#define javaKonsoleEingabe jshell_input
-#define javaKonsoleInteraktiv jshell_interactive
-#define javaKonsoleAusgabe jshell_output
-#define javaDatenstromAnnehmen jstream_accept
-#define javaDatenstromAdresse jstream_address
-#define javaDatenstromZuordnen jstream_bind
-#define javaDatenstromSchließen jstream_close
-#define javaDatenstromVerbinden jstream_connect
-#define javaDatenstromErstellen jstream_create
-#define javaDatenstromLauschen jstream_listen
-#define javaDatenstromGegenstelle jstream_peer
-#define javaDatenstromPort jstream_port
-#define javaDatenstromLesen jstream_read
-#define javaDatenstromSchreiben jstream_write
-#define betriebskernNotstopp kernel_panic
-#define netzAnnehmen net_accept
-#define netzZuordnen net_bind
-#define netzwerkSchließen net_close
-#define netzVerbinden net_connect
-#define netzLauschen net_listen
-#define netzGegenstelleAdresse net_peer_address
-#define gegenstellePortNummer net_peer_port
-#define netzwerkPortNummer net_port
-#define netzLesen net_read
-#define datagrammEmpfangen net_recvfrom
-#define wiederverwendenNetzbuchseAdresse net_reuse
-#define datagrammSenden net_sendto
-#define netzbuchseEndpunktErstellen net_socket
-#define netzSchreiben net_write
-#define netzwerkVorbereiten network_init
-#define netzwerkUntersuchen network_poll
-#define terminalByte terminal_byte
-#define terminalSchriftart terminal_font
-#define terminalSchriftzeichen terminal_glyph
-#define terminalTastenkürzel terminal_hotkey
-#define terminalEingabeBetriebsart terminal_input_mode
-#define terminalAusstehend terminal_pending
-#define terminalZeiger terminal_pointer
-#define werkzeugArgumentanzahl tool_argc
-#define werkzeugArgument tool_argument
-#define werkzeugZeichen tool_character
-#define werkzeugSchließen tool_close
-#define werkzeugVerbinden tool_connect
-#define werkzeugGrafikWarten tool_graphics_wait
-#define werkzeugGUI tool_gui
-#define werkzeugGUIText tool_gui_text
-#define werkzeugArt tool_kind
-#define werkzeugVergangeneMillisekunden tool_millis
-#define werkzeugÖffnen tool_open
-#define werkzeugDrucken tool_print
-#define werkzeugLesen tool_read
-#define werkzeugLesenByte tool_read_byte
-#define werkzeugRechteck tool_rectangle
-#define werkzeugDatenstrom tool_stream
-#define werkzeugUDPÖffnen tool_udp_open
-#define werkzeugUDPPort tool_udp_port
-#define werkzeugUDPEmpfangsvorgang tool_udp_recv
-#define werkzeugUDPSenden tool_udp_send
-#define werkzeugUDPSendenAdresse tool_udp_send_address
-#define werkzeugSchreiben tool_write
-#define werkzeugSchreibenByte tool_write_byte
-#define benutzerEintreten user_enter
-#define benutzerAusnahme user_exception
-#define benutzerGleitkommaSpeichern user_fp_save
-#define benutzerFortführen user_resume
-#define benutzerZurückkehren user_return
-#define benutzerStarten user_start
-#define benutzerSystemInitialisierungsvorgang user_system_init
-#define benutzerValidierenELF user_validate_elf
-#define vorabübersetzungSpeicherNachschlagen aot_heap_info
-#define StapelOberkante __stack_top
-#define platineBildpufferLesen board_framebuffer_read
-#define platineBildpufferSchreiben board_framebuffer_write
-#define javaZeichnungVorbereiten jdraw_prepare
-#define javaZeichnungEnde jdraw_end
-#define javaZeichnungRechteck jdraw_rectangle
-#define javaZeichnungZeiger jdraw_pointer
-#define javaZeichnungBreite jdraw_width
-#define javaZeichnungHöhe jdraw_height
-#define javaZeichnungAnzahlNiedrig jdraw_count_low
-#define javaZeichnungAnzahlHoch jdraw_count_high
-#define javaZeichnungBeschneiden jdraw_clip
-#define javaZeichnungBeschneidenWert jdraw_clip_value
-#define javaZeichnungBeginn jdraw_begin
-#define javaZeichnungBildpunkt jdraw_pixel
+
+#pragma redefine_extname kontextUmschalten context_switch
+
+#pragma redefine_extname javaEintrag java_entry
+#pragma redefine_extname javaAufgabe java_task
+
+#pragma redefine_extname javaDateisystemEintragByte jfs_entry_byte
+#pragma redefine_extname javaDateisystemEintragAnzahl jfs_entry_count
+#pragma redefine_extname javaDateisystemEintragLänge jfs_entry_length
+#pragma redefine_extname javaDateisystemEintragGröße jfs_entry_size
+
+#pragma redefine_extname javaPfadStarten jfs_path_start
+#pragma redefine_extname javaPfadByte jfs_path_byte
+#pragma redefine_extname javaErstellenVerzeichnis jfs_mkdir
+#pragma redefine_extname javaEntfernenVerzeichnis jfs_rmdir
+#pragma redefine_extname javaEintragArt jfs_kind
+
+#pragma redefine_extname javaRücklaufnetzAdresse jloopnet_address
+#pragma redefine_extname javaRücklaufnetzZuordnen jloopnet_bind
+#pragma redefine_extname javaRücklaufnetzSchließen jloopnet_close
+#pragma redefine_extname javaRücklaufnetzGegenstelle jloopnet_peer
+#pragma redefine_extname javaRücklaufnetzPort jloopnet_port
+#pragma redefine_extname javaRücklaufnetzEmpfangsvorgang jloopnet_recv
+#pragma redefine_extname javaRücklaufnetzSenden jloopnet_send
+#pragma redefine_extname javaRücklaufnetzNetzbuchse jloopnet_socket
+#pragma redefine_extname javaRücklaufstromAnnehmen jloopstream_accept
+#pragma redefine_extname javaRücklaufstromZuordnen jloopstream_bind
+#pragma redefine_extname javaRücklaufstromSchließen jloopstream_close
+#pragma redefine_extname javaRücklaufstromVerbinden jloopstream_connect
+#pragma redefine_extname javaRücklaufstromErstellen jloopstream_create
+#pragma redefine_extname javaRücklaufstromLauschen jloopstream_listen
+#pragma redefine_extname javaRücklaufstromGegenstelle jloopstream_peer
+#pragma redefine_extname javaRücklaufstromPort jloopstream_port
+#pragma redefine_extname javaRücklaufstromLesen jloopstream_read
+#pragma redefine_extname javaRücklaufstromSchreiben jloopstream_write
+
+#pragma redefine_extname javaNetzHolen jnet_get
+
+#pragma redefine_extname javaNetzAblegen jnet_put
+
+#pragma redefine_extname javaKonsoleEingabe jshell_input
+#pragma redefine_extname javaKonsoleInteraktiv jshell_interactive
+#pragma redefine_extname javaKonsoleAusgabe jshell_output
+
+#pragma redefine_extname terminalSchriftart terminal_font
+
+#pragma redefine_extname benutzerEintreten user_enter
+
+#pragma redefine_extname benutzerGleitkommaSpeichern user_fp_save
+#pragma redefine_extname benutzerFortführen user_resume
+#pragma redefine_extname benutzerZurückkehren user_return
+
+#pragma redefine_extname vorabübersetzungSpeicherNachschlagen aot_heap_info
+#pragma redefine_extname StapelOberkante __stack_top
+
+#pragma redefine_extname javaZeichnungVorbereiten jdraw_prepare
+#pragma redefine_extname javaZeichnungEnde jdraw_end
+#pragma redefine_extname javaZeichnungRechteck jdraw_rectangle
+#pragma redefine_extname javaZeichnungZeiger jdraw_pointer
+#pragma redefine_extname javaZeichnungBreite jdraw_width
+#pragma redefine_extname javaZeichnungHöhe jdraw_height
+#pragma redefine_extname javaZeichnungAnzahlNiedrig jdraw_count_low
+#pragma redefine_extname javaZeichnungAnzahlHoch jdraw_count_high
+#pragma redefine_extname javaZeichnungBeschneiden jdraw_clip
+#pragma redefine_extname javaZeichnungBeschneidenWert jdraw_clip_value
+#pragma redefine_extname javaZeichnungBeginn jdraw_begin
+#pragma redefine_extname javaZeichnungBildpunkt jdraw_pixel
 #endif

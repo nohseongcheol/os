@@ -44,7 +44,7 @@ Linux 실행판의 tuttarvik 도구, OpenJDK 보조 도구 및 외부 배포 piv
 | 구현 | 한국어 aqqut |
 |---|---|
 | kernel_atuutilik·piqujijjutiliriji·ini qaliriit_atuutilik | `pivviujuq/*.java` |
-| atuqtuq JVM | `atuqtuq/자바/자바가상기계.java` |
+| atuqtuq JVM | `atuqtuq/Java/자바가상기계.java` |
 | ARM64 기계 kasurli | `기계/*.c`, `부팅/` |
 | TCP·UDP·FTP | `통신망/통신망.c`, `통신망/ini_aullaaqtilli.c` |
 | C 번역기 이식 | `시언어번역기/` |
@@ -66,7 +66,7 @@ aqqut 이동은 ini 대응표를 함께 본다. 기존 `tools/*.py`는 한국어
 감싸지 않고 자체 JVM에 직접 구현했다. 자세한 계약은 [한국어 Java API](../한국어자바/README_eb81d7d9.md)를 본다.
 
 표준 javac는 qimiaq_atuutilik 리터럴에 `java.lang.String`, qimiaq_atuutilik 결합에 `StringBuilder`
-같은 이름을 생성한다. 이들은 한국어 소스에서도 바이트코드에 남을 수 있다.
+같은 이름을 생성한다. 이들은 한국어 소스에서도 바이트코드에 남을 ᓈᓴᐅᑦ 있다.
 기존 표준 class를 실행하는 JVM의 대응 qimiaq_atuutilik, 아직 표준 라이브러리를 쓰는
 통신·ini 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
 서술자·재정의·native 연결이 달라져 호환성이 깨진다.
@@ -153,7 +153,7 @@ ini 이름은 주된 기능을 나타내고, sugiakkannirut_atuutilik 이름은 
 | `arm64.py`의 구현 | `compiler/자바도구/기계어미리번역.java` | Java 바이트코드를 독립 실행용 C 원문으로 미리 번역 |
 | `ARM64`, `generate` | `기계어번역기`, `생성` | 번역 상태를 담는 객체와 C pivviujuq 생성 행동 |
 | `prototype`, `method` | `함수원형`, `함수본문` | 함수의 aaqqisurli_atuutilik 선언과 taannallarik_titiqqat piqujijjut pivviujuq |
-| `profile`, `heap_words` | `실행대상`, `동적기억낱말수` | kernel_atuutilik·atuqtuq 구분과 할당 puigujjaikkut_atuutilik 공간의 기계 낱말 수 |
+| `profile`, `heap_words` | `실행대상`, `동적기억낱말수` | kernel_atuutilik·atuqtuq 구분과 할당 puigujjaikkut_atuutilik 공간의 기계 낱말 ᓈᓴᐅᑦ |
 | `pc`, `op` | `명령위치`, `명령번호` | 바이트코드에서의 위치와 수행할 명령의 nalunaiqsimavik |
 | `x`, `y`, `w`, `h` | `가로좌표`, `세로좌표`, `영역너비`, `영역높이` | ungasittuq_atuutilik 화면의 위치와 직사각형 anininga |
 | `p`, `n`, `i`, `j` | `자료위치`, `atuutilik`, `순번`, `안쪽순번` | ungasittuq_atuutilik 화면 titiqqat·숫자·utiqtaqtuq_atuutilik 자리; 파일별 기능을 확인해 적용 |
@@ -185,7 +185,7 @@ C 자체 선언 분석에서는 제외한다. taannallarik_titiqqat kernel_atuut
 
 생성되는 C의 내부 titiqqat_qanuittut·array_atuutilik·sugiakkannirut_atuutilik·tamaani_qinirvik 변수·avalangajuq 이름도 한국어로 바꾼다.
 직접 한글 식별자를 읽지 못하는 예전 GCC를 위해 호환 API는 같은 한국어 이름을
-표준 C 범용 문자 표기로 출력한다. taannallarik_titiqqat ARM64 빌드는 Clang으로 읽을 수 있는 한글 원문을 사용한다.
+표준 C 범용 문자 표기로 출력한다. taannallarik_titiqqat ARM64 빌드는 Clang으로 읽을 ᓈᓴᐅᑦ 있는 한글 원문을 사용한다.
 qimiaq_atuutilik, C 표준 sugiakkannirut_atuutilik, `java_entry` 같은 공개 kasurli 이름은 바꾸지 않는다.
 
 셸의 사용법·문법 tammarniq·ini 및 puigujjaikkut_atuutilik 공간 안내도 한국어로 보완했다.

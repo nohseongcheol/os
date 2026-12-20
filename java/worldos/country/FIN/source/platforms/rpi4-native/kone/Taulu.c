@@ -16,8 +16,18 @@ static volatile uint32_t postilaatikko_data[64] __attribute__((aligned(16)));
 static unsigned 화면준비됨;
 static uint32_t 팔기억킬로바이트;
 
-void *memset(void *data_toimi, int merkkikoodi, size_t kohde_LASKE) { unsigned char *Seuraava_SIIRTYMÄ = data_toimi; while (kohde_LASKE--) *Seuraava_SIIRTYMÄ++ = merkkikoodi; return data_toimi; }
-void *memcpy(void *kohde_data, const void *merkkijono_data, size_t kohde_LASKE) { unsigned char *첫째값 = kohde_data; const unsigned char *SEKUNNIT_ARVO = merkkijono_data; while (kohde_LASKE--) *첫째값++ = *SEKUNNIT_ARVO++; return kohde_data; }
+void *täytäMuistinTavut(void *kohdeosoite, int täyttöarvo, size_t tavumäärä) {
+    for (size_t tavuindeksi = 0; tavuindeksi < tavumäärä; ++tavuindeksi) {
+        ((unsigned char *)kohdeosoite)[tavuindeksi] = (unsigned char)täyttöarvo;
+    }
+    return kohdeosoite;
+}
+void *kopioiMuistinTavut(void *kohdeosoite, const void *lähdeosoite, size_t tavumäärä) {
+    for (size_t tavuindeksi = 0; tavuindeksi < tavumäärä; ++tavuindeksi) {
+        ((unsigned char *)kohdeosoite)[tavuindeksi] = ((const unsigned char *)lähdeosoite)[tavuindeksi];
+    }
+    return kohdeosoite;
+}
 
 static int postilaatikko(void) {
     uint32_t pyyntö = (uint32_t)(uintptr_t)postilaatikko_data | 8;
@@ -66,7 +76,7 @@ kone_Word 보드원시글자읽기(void) {
     return ARVO & 255;
 }
 kone_Word 보드글자읽기(void) {
-    network_poll();
+    통신망살피기();
     static unsigned 꾸러미안쪽,사용량; static unsigned char paketti_data[6];
     if(Pääte_Odottaa())return (uint32_t)-4096;
     if(Viestivirrat){int32_t merkkikoodi=자바셸입력();if(merkkikoodi!=-3)return (uint32_t)merkkikoodi;}
@@ -88,8 +98,8 @@ kone_Word Taulu_Seis(kone_Word Tila_ARVO) {
     직렬글출력("\r\nHALTED "); 직렬열여섯진출력(Tila_ARVO); 직렬글출력("\r\n");
     for (;;) __asm__ volatile("wfe");
 }
-void 커널중단(const char *까닭) __attribute__((noreturn));
-void 커널중단(const char *까닭) { 직렬글출력("\r\nPANIC: "); 직렬글출력(까닭); Taulu_Seis(1); __builtin_unreachable(); }
+void 커널중단(const char *syy) __attribute__((noreturn));
+void 커널중단(const char *syy) { 직렬글출력("\r\nPANIC: "); 직렬글출력(syy); Taulu_Seis(1); __builtin_unreachable(); }
 void Taulu_poikkeus(kone_Word poikkeus_Tila, kone_Word komento_toimi, kone_Word pätemätön_OSOITE) {
     직렬글출력("\r\nEXCEPTION ESR="); 직렬열여섯진출력(poikkeus_Tila);
     직렬글출력(" PC="); 직렬열여섯진출력(komento_toimi); 직렬글출력(" FAR="); 직렬열여섯진출력(pätemätön_OSOITE);
@@ -118,11 +128,11 @@ void 보드준비(void) {
     postilaatikko_data[0] = 36; postilaatikko_data[1] = 0; postilaatikko_data[2] = 0x38002; postilaatikko_data[3] = 12;
     postilaatikko_data[4] = 0; postilaatikko_data[5] = 2; postilaatikko_data[6] = 48000000; postilaatikko_data[7] = 0; postilaatikko_data[8] = 0;
     int 시계정상 = postilaatikko();
-    uint32_t 속도 = 시계정상 && postilaatikko_data[6] >= 1843200 ? postilaatikko_data[6] : 48000000;
+    uint32_t vauhti = 시계정상 && postilaatikko_data[6] >= 1843200 ? postilaatikko_data[6] : 48000000;
     postilaatikko_data[0]=32; postilaatikko_data[1]=0; postilaatikko_data[2]=0x10005; postilaatikko_data[3]=8; postilaatikko_data[4]=0;
     postilaatikko_data[5]=postilaatikko_data[6]=postilaatikko_data[7]=0;
     if (postilaatikko() && postilaatikko_data[4]==0x80000008u) 팔기억킬로바이트=postilaatikko_data[6]/1024;
-    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)속도 * 4 + 57600) / 115200);
+    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)vauhti * 4 + 57600) / 115200);
     kone_rekisteri(직렬장치 + 0x44) = 0x7ff;
     kone_rekisteri(직렬장치 + 0x24) = 육십사배나눔수 / 64;
     kone_rekisteri(직렬장치 + 0x28) = 육십사배나눔수 % 64;
@@ -132,15 +142,15 @@ void 보드준비(void) {
     기억장벽();
     직렬글출력("JKOROS AARCH64 BARE METAL\r\n");
     사용자체계준비();
-    network_init();
+    Valmistele_verkko();
 }
-kone_Word Taulu_FTP(kone_Word Toiminto) { return (uint32_t)ftp_control((int)Toiminto); }
+kone_Word Taulu_FTP(kone_Word Toiminto) { return (uint32_t)tiedostonsiirto_ohjain((int)Toiminto); }
 kone_Word Taulu_verkko_tila(kone_Word merkintä_ARVO_962f286b, kone_Word INDEKSI) { return lukea_verkko_tila(merkintä_ARVO_962f286b, INDEKSI); }
 kone_Word Taulu_verkko_Asetukset(kone_Word Toiminto, kone_Word OSOITE, kone_Word peite_ARVO, kone_Word yhdyskäytävä_ARVO) { return (uint32_t)määrittää_verkko(Toiminto, OSOITE, peite_ARVO, yhdyskäytävä_ARVO); }
 kone_Word Taulu_lähettää_vastaus(kone_Word OSOITE, kone_Word tilata_ARVO) { return (uint32_t)alku_vastaus_testi(OSOITE, tilata_ARVO); }
 kone_Word Taulu_lukea_vastaus(kone_Word merkintä_ARVO_962f286b) { return (uint32_t)lukea_vastaus_testi(merkintä_ARVO_962f286b); }
 kone_Word 보드전원끄기(void) {
-    ftp_control(0);
+    tiedostonsiirto_ohjain(0);
     for (unsigned INDEKSI=0; INDEKSI<32; INDEKSI++) Sulje_verkko(INDEKSI);
     for (unsigned INDEKSI=0; INDEKSI<4; INDEKSI++) Taulu_käyttäjän_ohjausobjekti(32+INDEKSI);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -177,7 +187,7 @@ kone_Word 보드화면기억공간(void) {
         0
     };
     for (size_t 순번 = 0; 순번 < sizeof(pyyntö)/4; 순번++) postilaatikko_data[순번] = pyyntö[순번];
-    // 위 메시지의 todellinen_data 길이를 käyttö_ARVO: 태그 liitä_merkintä 시 kesto_ARVO 불일치를 방지한다.
+    // Ylälaita 메시지의 todellinen_data 길이를 käyttö_ARVO: 태그 liitä_merkintä 시 kesto_ARVO 불일치를 방지한다.
     postilaatikko_data[0] = sizeof(pyyntö);
     if (!postilaatikko()) return 0;
     const unsigned 응답들[] = {4, 9, 14, 18, 22, 27, 32};
@@ -207,7 +217,7 @@ static int nykyinen_tehtävä;
 extern void kontekstin_vaihto(konteksti *, konteksti *);
 extern void 자바작업(int32_t);
 kone_Word Taulu_TUOTTO(void) {
-    network_poll();
+    통신망살피기();
     int Edellinen_kohde = nykyinen_tehtävä, Seuraava_kohde = (Edellinen_kohde + 1) % 3;
     while (Seuraava_kohde != Edellinen_kohde && !tietojärjestelmät_Juoksu[Seuraava_kohde]) Seuraava_kohde = (Seuraava_kohde + 1) % 3;
     if (Seuraava_kohde != Edellinen_kohde) {
@@ -227,7 +237,7 @@ static void tehtävä_käynnistys(void) {
 }
 kone_Word Taulu_tehtävä_Luo(kone_Word tunniste_ARVO) {
     if (tunniste_ARVO < 1 || tunniste_ARVO > 2 || tietojärjestelmät_Juoksu[tunniste_ARVO]) return (uint32_t)-1;
-    memset(&작업문맥들[tunniste_ARVO], 0, sizeof(konteksti));
+    täytäMuistinTavut(&작업문맥들[tunniste_ARVO], 0, sizeof(konteksti));
     *(uint64_t *)쌓임공간들[tunniste_ARVO - 1] = 0x6b6f726f7373746bull;
     작업문맥들[tunniste_ARVO].저장값[11] = (uintptr_t)tehtävä_käynnistys;
     작업문맥들[tunniste_ARVO].저장값[12] = (uintptr_t)(쌓임공간들[tunniste_ARVO - 1] + sizeof(쌓임공간들[0]));
@@ -248,3 +258,22 @@ kone_Word Taulu_kysely_Järjestelmä(kone_Word merkintä_ARVO_962f286b, kone_Wor
     return 0;
 }
 int *pk_errno_location(void) { static int 오류들[3]; return &오류들[nykyinen_tehtävä]; }
+
+extern __typeof__(Taulu_FTP) board_ftp __attribute__((alias("Taulu_FTP")));
+extern __typeof__(Taulu_Media) board_channel __attribute__((alias("Taulu_Media")));
+extern __typeof__(Taulu_Seis) board_stop __attribute__((alias("Taulu_Seis")));
+extern __typeof__(Taulu_TUOTTO) board_yield __attribute__((alias("Taulu_TUOTTO")));
+extern __typeof__(Taulu_Viestivirrat) board_streams __attribute__((alias("Taulu_Viestivirrat")));
+extern __typeof__(Taulu_poikkeus) board_exception __attribute__((alias("Taulu_poikkeus")));
+extern __typeof__(Taulu_tehtävä_Luo) board_task_create __attribute__((alias("Taulu_tehtävä_Luo")));
+extern __typeof__(Taulu_tehtävä_Tila) board_task_state __attribute__((alias("Taulu_tehtävä_Tila")));
+extern __typeof__(보드글자쓰기) board_putc __attribute__((alias("보드글자쓰기")));
+extern __typeof__(보드글자읽기) board_getc __attribute__((alias("보드글자읽기")));
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));
+extern __typeof__(보드예외수준) board_el __attribute__((alias("보드예외수준")));
+extern __typeof__(보드원시글자읽기) board_raw_getc __attribute__((alias("보드원시글자읽기")));
+extern __typeof__(보드준비) board_init __attribute__((alias("보드준비")));
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));
+extern __typeof__(täytäMuistinTavut) memset __attribute__((alias("täytäMuistinTavut")));
+extern __typeof__(kopioiMuistinTavut) memcpy __attribute__((alias("kopioiMuistinTavut")));

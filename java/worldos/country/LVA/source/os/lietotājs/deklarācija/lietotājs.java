@@ -8,13 +8,13 @@ public final class lietotājs {
     public static native int izpilde_failu_krātuve(int 파일서술자);
     public static native int 파일읽기(int[] Nosaukums, int[] dati);
     public static native int rakstīšana_rakstzīme_VALUE(int 문자);
-    public static native int rakstīšana_Fails(int[] Nosaukums, int[] dati, int 길이);
+    public static native int rakstīšana_Fails(int[] Nosaukums, int[] dati, int garums);
     public static native int Rakstīt(String Saturs_VALUE);
     public static native int 인수개수();
     public static native String Parametri(int INDEX);
     public static native int 실행권한();
     public static native int atvērt_tīkls(int vietējs_ports);
-    public static native int sūtīt_dati(int turis_VALUE, int adrese, int mērķis_ports, int[] dati, int 길이);
+    public static native int sūtīt_dati(int turis_VALUE, int adrese, int mērķis_ports, int[] dati, int garums);
     public static native int saņemt_dati(int turis_VALUE, int[] dati, int 제한밀리초);
     public static native int Aizvērt_tīkls(int turis_VALUE);
     public static native int 내주소();

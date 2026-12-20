@@ -31,7 +31,7 @@ static struct assh_session_s *lidhje_e05f319b;
 static struct assh_channel_s *kanal_futje;
 static int 듣는곳=-1,homolog_VALUE=-1,인증됨,셸시작됨,komandë_TYPE,mbaroj_status=-1,닫을예정,nisje_gabim,pasues_Po_pres;
 static uintptr_t lidhje_Ora,재접속시각,닫는시각;
-static unsigned char 입력줄[8192],출력줄[65536];
+static unsigned char Rreshti_i_hyrjeve[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *Word_SMS,unsigned VALUE) {
     while(*Word_SMS)보드글자쓰기(*Word_SMS++);
@@ -61,11 +61,11 @@ static void mbyll_lidhje(void) {
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
 int 원격입력넣기(const unsigned char *të_dhëna,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=të_dhëna[순번];return 수;
+    if(수>sizeof(Rreshti_i_hyrjeve)-입력수)return -11;
+    for(unsigned 순번=0;순번<수;순번++)Rreshti_i_hyrjeve[(입력앞+입력수++)%sizeof(Rreshti_i_hyrjeve)]=të_dhëna[순번];return 수;
 }
 int 원격입력(void) {
-    if(!입력수)return -1;int karakter_VALUE=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return karakter_VALUE;
+    if(!입력수)return -1;int karakter_VALUE=Rreshti_i_hyrjeve[입력앞];입력앞=(입력앞+1)%sizeof(Rreshti_i_hyrjeve);입력수--;return karakter_VALUE;
 }
 void 원격출력(unsigned char karakter_VALUE) {
     if(!셸시작됨||닫을예정)return;
@@ -137,7 +137,7 @@ static void 요청처리(struct assh_event_request_s *Ngjarje) {
         for(unsigned 순번=0;순번<gjatësi_VALUE;순번++)if(!Komanda[순번])return;
         komandë_TYPE=1;
     }else if(!같은말(&Ngjarje->type,"shell")||Ngjarje->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<gjatësi_VALUE+2)return;
+    if(sizeof(Rreshti_i_hyrjeve)-입력수<gjatësi_VALUE+2)return;
     const unsigned char 지움=21,끝=13;
     원격입력넣기(&지움,1);if(gjatësi_VALUE)원격입력넣기(Komanda,gjatësi_VALUE);원격입력넣기(&끝,1);
     셸시작됨=1;Ngjarje->reply=ASSH_CONNECTION_REPLY_SUCCESS;
@@ -203,7 +203,7 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *të_dhëna=&Ngjarje.connection.channel_data;
             if(!셸시작됨||të_dhëna->ch!=kanal_futje||të_dhëna->ext){끊기=1;break;}
-            unsigned 수=të_dhëna->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
+            unsigned 수=të_dhëna->data.size;if(수>sizeof(Rreshti_i_hyrjeve)-입력수)수=sizeof(Rreshti_i_hyrjeve)-입력수;
             for(unsigned 순번=0;순번<수;순번++)if(të_dhëna->data.data[순번]==4){mbaroj_status=0;수=순번;të_dhëna->transferred=të_dhëna->data.size;break;}
             원격입력넣기(të_dhëna->data.data,수);if(!të_dhëna->transferred)të_dhëna->transferred=수;
             if(!수&&mbaroj_status<0)쉬기=1;

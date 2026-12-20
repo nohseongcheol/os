@@ -26,7 +26,7 @@ static unsigned char 송신자료[32768];
 static unsigned 송신앞자리, 송신개수;
 static uint32_t 받은전문수, 보낸전문수, RECEIVED_baidht_COUNT, 보낸바이트수, 버린전문수;
 typedef struct {
-    int TYPE_roinn_seòrsa, 수신창구, 대기중, 연결됨, faidhle_crìochnaich, Mearachd;
+    int TYPE_roinn_seòrsa, 수신창구, 대기중, Ceangailte, faidhle_crìochnaich, Mearachd;
     struct tcp_pcb *ceangal_smachd;
     struct udp_pcb *전문제어;
     unsigned 맨앞, cur_a_steach_COUNT;
@@ -86,22 +86,22 @@ static err_t 수신됨(void *부가인수, struct tcp_pcb *통신제어블록, s
 }
 static void 실패여부(void *부가인수, err_t Mearachd) { 통신끝점 *sreang_dàta = 부가인수; sreang_dàta->ceangal_smachd = 0; sreang_dàta->Mearachd = 오류번호(Mearachd); }
 static void 되부름목록(통신끝점 *sreang_dàta) { tcp_arg(sreang_dàta->ceangal_smachd, sreang_dàta); tcp_recv(sreang_dàta->ceangal_smachd, 수신됨); tcp_err(sreang_dàta->ceangal_smachd, 실패여부); }
-static err_t 연결됨(void *부가인수, struct tcp_pcb *통신제어블록, err_t Mearachd) {
-    통신끝점 *sreang_dàta = 부가인수; (void)통신제어블록; if (Mearachd) sreang_dàta->Mearachd = 오류번호(Mearachd); else sreang_dàta->연결됨 = 1; return ERR_OK;
+static err_t Ceangailte(void *부가인수, struct tcp_pcb *통신제어블록, err_t Mearachd) {
+    통신끝점 *sreang_dàta = 부가인수; (void)통신제어블록; if (Mearachd) sreang_dàta->Mearachd = 오류번호(Mearachd); else sreang_dàta->Ceangailte = 1; return ERR_OK;
 }
 static err_t 연결받음(void *부가인수, struct tcp_pcb *통신제어블록, err_t Mearachd) {
     통신끝점 *부모항목 = 부가인수; if (Mearachd) return Mearachd;
     int faidhle_làmhrachan = 예약하기(1); if (faidhle_làmhrachan < 0) return ERR_MEM;
-    통신끝점 *sreang_dàta = &통신끝점들[faidhle_làmhrachan]; sreang_dàta->ceangal_smachd = 통신제어블록; sreang_dàta->연결됨 = 1; sreang_dàta->대기중 = (int)(부모항목 - 통신끝점들);
+    통신끝점 *sreang_dàta = &통신끝점들[faidhle_làmhrachan]; sreang_dàta->ceangal_smachd = 통신제어블록; sreang_dàta->Ceangailte = 1; sreang_dàta->대기중 = (int)(부모항목 - 통신끝점들);
     sreang_dàta->seise_ADDRESS = lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(&통신제어블록->remote_ip))); sreang_dàta->상대창구번호 = 통신제어블록->remote_port;
     되부름목록(sreang_dàta); return ERR_OK;
 }
-static void 전문(void *부가인수, struct udp_pcb *통신제어블록, struct pbuf *dàta_suidhich, const ip_addr_t *ADDRESS, u16_t 접속번호) {
+static void 전문(void *부가인수, struct udp_pcb *통신제어블록, struct pbuf *dàta_suidhich, const ip_addr_t *ADDRESS, u16_t Àireamh_a_phuirt) {
     통신끝점 *sreang_dàta = 부가인수; (void)통신제어블록;
     if (sreang_dàta->cur_a_steach_COUNT < 4 && dàta_suidhich->tot_len <= 512) {
         unsigned suidhich_INDEX = (sreang_dàta->맨앞 + sreang_dàta->cur_a_steach_COUNT) % 4;
         pbuf_copy_partial(dàta_suidhich, sreang_dàta->dàta + suidhich_INDEX * 512, dàta_suidhich->tot_len, 0);
-        sreang_dàta->길이목록[suidhich_INDEX] = dàta_suidhich->tot_len; sreang_dàta->접속번호들[suidhich_INDEX] = 접속번호;
+        sreang_dàta->길이목록[suidhich_INDEX] = dàta_suidhich->tot_len; sreang_dàta->접속번호들[suidhich_INDEX] = Àireamh_a_phuirt;
         sreang_dàta->주소목록[suidhich_INDEX] = lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(ADDRESS))); sreang_dàta->cur_a_steach_COUNT++;
     }
     pbuf_free(dàta_suidhich);
@@ -115,11 +115,11 @@ int 통신끝점만들기(int TYPE_roinn_seòrsa) {
     else { sreang_dàta->전문제어 = udp_new(); if (sreang_dàta->전문제어) udp_recv(sreang_dàta->전문제어, 전문, sreang_dàta); }
     if (!sreang_dàta->ceangal_smachd && !sreang_dàta->전문제어) { sreang_dàta->TYPE_roinn_seòrsa = 0; return -12; } return faidhle_làmhrachan;
 }
-int 망주소묶기(int faidhle_làmhrachan, uint32_t ADDRESS, unsigned 접속번호) {
+int 망주소묶기(int faidhle_làmhrachan, uint32_t ADDRESS, unsigned Àireamh_a_phuirt) {
     통신끝점 *sreang_dàta = 얻기(faidhle_làmhrachan); if (!sreang_dàta) return -9;
-    if (접속번호 > 65535 || (ADDRESS && ADDRESS != lwip_ntohl(ip4_addr_get_u32(netif_ip4_addr(&ceangal_uidheam))) && ADDRESS != 0x7f000001)) return -99;
+    if (Àireamh_a_phuirt > 65535 || (ADDRESS && ADDRESS != lwip_ntohl(ip4_addr_get_u32(netif_ip4_addr(&ceangal_uidheam))) && ADDRESS != 0x7f000001)) return -99;
     ip_addr_t Seòladh_eadar_lìn; ip_addr_set_ip4_u32(&Seòladh_eadar_lìn, lwip_htonl(ADDRESS));
-    err_t 보조항목 = sreang_dàta->TYPE_roinn_seòrsa == 1 ? tcp_bind(sreang_dàta->ceangal_smachd, &Seòladh_eadar_lìn, 접속번호) : udp_bind(sreang_dàta->전문제어, &Seòladh_eadar_lìn, 접속번호); return 보조항목 ? 오류번호(보조항목) : 0;
+    err_t 보조항목 = sreang_dàta->TYPE_roinn_seòrsa == 1 ? tcp_bind(sreang_dàta->ceangal_smachd, &Seòladh_eadar_lìn, Àireamh_a_phuirt) : udp_bind(sreang_dàta->전문제어, &Seòladh_eadar_lìn, Àireamh_a_phuirt); return 보조항목 ? 오류번호(보조항목) : 0;
 }
 void 통신주소재사용(int faidhle_làmhrachan) { 통신끝점 *sreang_dàta = 얻기(faidhle_làmhrachan); if (sreang_dàta && sreang_dàta->ceangal_smachd) ip_set_option(sreang_dàta->ceangal_smachd, SOF_REUSEADDR); }
 int 연결기다리기(int faidhle_làmhrachan) {
@@ -128,15 +128,15 @@ int 연결기다리기(int faidhle_làmhrachan) {
     err_t 보조항목; struct tcp_pcb *통신제어블록 = tcp_listen_with_backlog_and_err(sreang_dàta->ceangal_smachd, 4, &보조항목);
     if (!통신제어블록) return 오류번호(보조항목); sreang_dàta->ceangal_smachd = 통신제어블록; sreang_dàta->수신창구 = 1; tcp_arg(통신제어블록, sreang_dàta); tcp_accept(통신제어블록, 연결받음); return 0;
 }
-int 망연결하기(int faidhle_làmhrachan, uint32_t ADDRESS, unsigned 접속번호) {
+int 망연결하기(int faidhle_làmhrachan, uint32_t ADDRESS, unsigned Àireamh_a_phuirt) {
     통신끝점 *sreang_dàta = 얻기(faidhle_làmhrachan); if (!sreang_dàta || sreang_dàta->TYPE_roinn_seòrsa != 1) return -9;
     if (sreang_dàta->Mearachd) return sreang_dàta->Mearachd;
-    if (sreang_dàta->연결됨) return 0;
+    if (sreang_dàta->Ceangailte) return 0;
     if (sreang_dàta->상대창구번호) return -115;
-    if (!접속번호 || 접속번호 > 65535 || !ADDRESS) return -22;
+    if (!Àireamh_a_phuirt || Àireamh_a_phuirt > 65535 || !ADDRESS) return -22;
     ip_addr_t Seòladh_eadar_lìn; ip_addr_set_ip4_u32(&Seòladh_eadar_lìn, lwip_htonl(ADDRESS));
-    sreang_dàta->seise_ADDRESS = ADDRESS; sreang_dàta->상대창구번호 = 접속번호;
-    err_t 보조항목 = tcp_connect(sreang_dàta->ceangal_smachd, &Seòladh_eadar_lìn, 접속번호, 연결됨); return 보조항목 ? 오류번호(보조항목) : -115;
+    sreang_dàta->seise_ADDRESS = ADDRESS; sreang_dàta->상대창구번호 = Àireamh_a_phuirt;
+    err_t 보조항목 = tcp_connect(sreang_dàta->ceangal_smachd, &Seòladh_eadar_lìn, Àireamh_a_phuirt, Ceangailte); return 보조항목 ? 오류번호(보조항목) : -115;
 }
 int 망연결받기(int faidhle_làmhrachan) {
     통신끝점 *sreang_dàta = 얻기(faidhle_làmhrachan); if (!sreang_dàta || !sreang_dàta->수신창구) return -22;
@@ -152,18 +152,18 @@ int 통신읽기(int faidhle_làmhrachan, void *dàta, unsigned nì_COUNT) {
 }
 int 통신쓰기(int faidhle_làmhrachan, const void *dàta, unsigned nì_COUNT) {
     통신끝점 *sreang_dàta = 얻기(faidhle_làmhrachan); if (!sreang_dàta || sreang_dàta->TYPE_roinn_seòrsa != 1) return -9;
-    if (sreang_dàta->Mearachd) return sreang_dàta->Mearachd; if (!sreang_dàta->ceangal_smachd || !sreang_dàta->연결됨) return -107;
+    if (sreang_dàta->Mearachd) return sreang_dàta->Mearachd; if (!sreang_dàta->ceangal_smachd || !sreang_dàta->Ceangailte) return -107;
     if (!nì_COUNT) return 0; if (nì_COUNT > tcp_sndbuf(sreang_dàta->ceangal_smachd)) nì_COUNT = tcp_sndbuf(sreang_dàta->ceangal_smachd);
     if (!nì_COUNT) return -11; if (nì_COUNT > 1024) nì_COUNT = 1024;
     err_t 보조항목 = tcp_write(sreang_dàta->ceangal_smachd, dàta, nì_COUNT, TCP_WRITE_FLAG_COPY); if (보조항목) return 오류번호(보조항목);
     tcp_output(sreang_dàta->ceangal_smachd); return nì_COUNT;
 }
-int 전문보내기(int faidhle_làmhrachan, const void *dàta, unsigned nì_COUNT, uint32_t ADDRESS, unsigned 접속번호) {
+int 전문보내기(int faidhle_làmhrachan, const void *dàta, unsigned nì_COUNT, uint32_t ADDRESS, unsigned Àireamh_a_phuirt) {
     통신끝점 *sreang_dàta = 얻기(faidhle_làmhrachan); if (!sreang_dàta || sreang_dàta->TYPE_roinn_seòrsa != 2) return -9;
-    if (nì_COUNT > 512) return -90; if (!접속번호 || 접속번호 > 65535) return -22;
+    if (nì_COUNT > 512) return -90; if (!Àireamh_a_phuirt || Àireamh_a_phuirt > 65535) return -22;
     struct pbuf *dàta_suidhich = pbuf_alloc(PBUF_TRANSPORT, nì_COUNT, PBUF_RAM); if (!dàta_suidhich) return -11;
     pbuf_take(dàta_suidhich, dàta, nì_COUNT); ip_addr_t Seòladh_eadar_lìn; ip_addr_set_ip4_u32(&Seòladh_eadar_lìn, lwip_htonl(ADDRESS));
-    err_t 보조항목 = udp_sendto(sreang_dàta->전문제어, dàta_suidhich, &Seòladh_eadar_lìn, 접속번호); pbuf_free(dàta_suidhich); return 보조항목 ? 오류번호(보조항목) : (int)nì_COUNT;
+    err_t 보조항목 = udp_sendto(sreang_dàta->전문제어, dàta_suidhich, &Seòladh_eadar_lìn, Àireamh_a_phuirt); pbuf_free(dàta_suidhich); return 보조항목 ? 오류번호(보조항목) : (int)nì_COUNT;
 }
 int 전문받기(int faidhle_làmhrachan, void *dàta, unsigned nì_COUNT) {
     통신끝점 *sreang_dàta = 얻기(faidhle_làmhrachan); if (!sreang_dàta || sreang_dàta->TYPE_roinn_seòrsa != 2) return -9;
@@ -233,7 +233,7 @@ uint32_t 망상태읽기(unsigned cur_a_steach_VALUE, unsigned INDEX) {
     if (cur_a_steach_VALUE == 11) return 통신접속번호(INDEX);
     if (cur_a_steach_VALUE == 12) return crìochnaich_puing->seise_ADDRESS;
     if (cur_a_steach_VALUE == 13) return crìochnaich_puing->상대창구번호;
-    if (cur_a_steach_VALUE == 14) return crìochnaich_puing->수신창구 ? 1 : crìochnaich_puing->faidhle_crìochnaich ? 3 : crìochnaich_puing->Mearachd ? 4 : crìochnaich_puing->연결됨 ? 2 : 0;
+    if (cur_a_steach_VALUE == 14) return crìochnaich_puing->수신창구 ? 1 : crìochnaich_puing->faidhle_crìochnaich ? 3 : crìochnaich_puing->Mearachd ? 4 : crìochnaich_puing->Ceangailte ? 2 : 0;
     if (cur_a_steach_VALUE == 15) return crìochnaich_puing->cur_a_steach_COUNT;
     if (cur_a_steach_VALUE == 16) {
         const ip_addr_t *ADDRESS = crìochnaich_puing->TYPE_roinn_seòrsa == 1 && crìochnaich_puing->ceangal_smachd ? &crìochnaich_puing->ceangal_smachd->local_ip :
@@ -269,8 +269,8 @@ static struct raw_pcb *응답끝점;
 static uint32_t 시험주소, 시험시각, 응답시간;
 static unsigned 시험순서, 시험식별자, 응답차례;
 static int 응답상태;
-static u8_t 응답받음(void *인수, struct raw_pcb *crìochnaich_puing, struct pbuf *dàta, const ip_addr_t *ADDRESS) {
-    (void)인수; (void)crìochnaich_puing;
+static u8_t 응답받음(void *Argamaidean, struct raw_pcb *crìochnaich_puing, struct pbuf *dàta, const ip_addr_t *ADDRESS) {
+    (void)Argamaidean; (void)crìochnaich_puing;
     unsigned char 머리[20], freagair[16];
     if (응답상태 != -11 || dàta->tot_len < 36 ||
         lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(ADDRESS))) != 시험주소 || pbuf_copy_partial(dàta, 머리, 20, 0) != 20) return 0;
@@ -309,3 +309,20 @@ int 응답시험읽기(unsigned cur_a_steach_VALUE) {
     통신망살피기();
     return cur_a_steach_VALUE == 0 ? 응답상태 : cur_a_steach_VALUE == 1 ? (int)응답시간 : cur_a_steach_VALUE == 2 ? (int)응답차례 : -22;
 }
+
+extern __typeof__(Ullaich_lìonra) network_init __attribute__((alias("Ullaich_lìonra")));
+extern __typeof__(dùin_lìonra) net_close __attribute__((alias("dùin_lìonra")));
+extern __typeof__(망연결받기) net_accept __attribute__((alias("망연결받기")));
+extern __typeof__(망연결하기) net_connect __attribute__((alias("망연결하기")));
+extern __typeof__(망주소묶기) net_bind __attribute__((alias("망주소묶기")));
+extern __typeof__(상대접속번호) net_peer_port __attribute__((alias("상대접속번호")));
+extern __typeof__(상대통신주소) net_peer_address __attribute__((alias("상대통신주소")));
+extern __typeof__(연결기다리기) net_listen __attribute__((alias("연결기다리기")));
+extern __typeof__(전문받기) net_recvfrom __attribute__((alias("전문받기")));
+extern __typeof__(전문보내기) net_sendto __attribute__((alias("전문보내기")));
+extern __typeof__(통신끝점만들기) net_socket __attribute__((alias("통신끝점만들기")));
+extern __typeof__(통신망살피기) network_poll __attribute__((alias("통신망살피기")));
+extern __typeof__(통신쓰기) net_write __attribute__((alias("통신쓰기")));
+extern __typeof__(통신읽기) net_read __attribute__((alias("통신읽기")));
+extern __typeof__(통신접속번호) net_port __attribute__((alias("통신접속번호")));
+extern __typeof__(통신주소재사용) net_reuse __attribute__((alias("통신주소재사용")));

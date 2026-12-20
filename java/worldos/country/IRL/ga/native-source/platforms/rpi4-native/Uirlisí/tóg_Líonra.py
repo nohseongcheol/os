@@ -24,7 +24,7 @@ def Create_Líonra(fréamh_cosán, 시언어번역기, Cartlann_uirlis, 설정�
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        Rith_ordú([Cartlann_uirlis, 'rcs', 새라이브러리] + sprioc_Comhaid)
-        새라이브러리.replace(leabharlann)
+        Leabharlann_Nua=Path(임시경로)/'libnetwork.a'
+        Rith_ordú([Cartlann_uirlis, 'rcs', Leabharlann_Nua] + sprioc_Comhaid)
+        Leabharlann_Nua.replace(leabharlann)
     return leabharlann

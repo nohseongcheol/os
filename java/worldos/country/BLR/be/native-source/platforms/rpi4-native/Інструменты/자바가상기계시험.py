@@ -13,7 +13,7 @@ def Выканаць():
     출력결과 = 기준 / 'build/verification/jvm'
     клас_шлях = 출력결과 / 'classes'; клас_шлях.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = 기준 / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((기준 / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((기준 / '시험/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(клас_шлях)] + [str(радок_дадзеныя) for радок_дадзеныя in 원문목록])
     시험목록 = [('객체시험', ['Фон_значэнне', 'галіна_значэнне', '계산가능']), ('예외시험', []), ('모음시험', []),
              ('가닥시험', ['лічыльнік_значэнне', 'задача_дзеянне', 'паток_значэнне_5b72a632']), ('한글시험', []), ('통신시험', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('праверыць_5fb2b747.꾸러미시험', []), ('진입호환시험', [])]
@@ -27,22 +27,22 @@ def Выканаць():
             명령인수 = ['python3', str(기준 / 'Інструменты/выканаць_файл.py'), str(клас_шлях / (Назва.replace('.', '/') + '.class'))]
             if '.' in Назва: 명령인수 += ['--class-name', Назва]
             for 포함항목 in 포함인수: 명령인수 += ['--include', str(клас_шлях / (포함항목 + '.class'))]
-            if Назва == '한글소스': 명령인수[2] = str(기준 / '시험/자바/한글소스.java')
+            if Назва == '한글소스': 명령인수[2] = str(기준 / '시험/Java/한글소스.java')
             완료량 = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             실제결과 = 완료량.stdout.decode('utf-8').replace('\r\n', '\n')
             (출력결과 / (Назва + '.log')).write_text(실제결과, encoding='utf-8')
             일치 = re.search(r"(?:^|\n)jkoros-native> java [^\n]+\n(.*?)\nexit 0\n|^java [^\n]+\n(.*?)\nexit 0\n", 실제결과, re.S)
             assert 완료량.returncode == 0 and 일치, (Назва, 실제결과)
-            결과 = next(радок_дадзеныя for радок_дадзеныя in 일치.groups() if радок_дадзеныя is not None) + '\n'
-            assert 결과 == 예상결과, (Назва, 예상결과, 결과)
+            рэзультат = next(радок_дадзеныя for радок_дадзеныя in 일치.groups() if радок_дадзеныя is not None) + '\n'
+            assert рэзультат == 예상결과, (Назва, 예상결과, рэзультат)
             праверка_справаздача['tests'].append({'name': Назва, 'passed': True, 'openjdk_output_equal': True})
             print('PASS:', Назва, flush=True)
         # 자체 JVM에 직접 연결한 한국어 паток_значэнне_5b72a632/진입점은 OpenJDK용 래퍼가 아니다.
         완료량 = subprocess.run(['python3', str(기준/'Інструменты/выканаць_файл.py'), str(клас_шлях/'한국어가닥시험.class')],
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
-        결과 = 완료량.stdout.decode('utf-8').replace('\r\n', '\n')
-        (출력결과/'한국어가닥시험.log').write_text(결과)
-        assert 완료량.returncode == 0 and '한국어 직접 паток_значэнне_5b72a632 перадаць_значэнне\n' in 결과 and '\nexit 0\n' in 결과, 결과
+        рэзультат = 완료량.stdout.decode('utf-8').replace('\r\n', '\n')
+        (출력결과/'한국어가닥시험.log').write_text(рэзультат)
+        assert 완료량.returncode == 0 and '한국어 직접 паток_значэнне_5b72a632 перадаць_значэнне\n' in рэзультат and '\nexit 0\n' in рэзультат, рэзультат
         праверка_справаздача['direct_korean_thread_and_entry'] = True
         print('PASS: 한국어 직접 паток_значэнне_5b72a632·Выкананне·Выканаць увядзенне_бал', flush=True)
         유효함 = (клас_шлях / '객체시험.class').read_bytes()

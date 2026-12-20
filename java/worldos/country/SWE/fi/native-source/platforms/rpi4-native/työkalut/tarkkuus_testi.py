@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""todellinen_data QEMU/VNC에서 화면 Koko·rajattu_alue_ARVO·Ikkuna siirrä_ARVO_83b651b8·Swing·언어별 그리기를 검사한다."""
+"""todellinen_data QEMU/VNC에서 kuvaruutu Koko·rajattu_alue_ARVO·Ikkuna siirrä_ARVO_83b651b8·Swing·언어별 그리기를 검사한다."""
 import ftplib
 import hashlib
 import io
@@ -15,10 +15,10 @@ from työpöytä_Näkymä import VERTAA_ARVO
 from Suorita_komento import aloite_juuri
 
 
-def tarkkuus_testi(너비, 높이, KR_polku):
+def tarkkuus_testi(leveys, korkeus, KR_polku):
     with socket.socket() as 임시:
         임시.bind(('127.0.0.1', 0)); portin_numero = 임시.getsockname()[1]
-    muuttaa_kokoa_SMS = '{}x{}'.format(너비, 높이)
+    muuttaa_kokoa_SMS = '{}x{}'.format(leveys, korkeus)
     prosessi_ARVO = subprocess.Popen(['python3', str(aloite_juuri/'työkalut/Suorita_komento.py'), '--desktop', '--network', '--port', '0',
         '--ftp-port', str(portin_numero), '--resolution', muuttaa_kokoa_SMS], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
     valitsin_a916db4e = selectors.DefaultSelector(); valitsin_a916db4e.register(prosessi_ARVO.stdout, selectors.EVENT_READ)
@@ -51,8 +51,8 @@ def tarkkuus_testi(너비, 높이, KR_polku):
 
     def bittikartta_KUVA():
         # 비증분 요청의 모든 사각형을 합친다. 각 화소의 stride도 todellinen_data 너비를 쓴다.
-        etä_ARVO.sendall(struct.pack('>BBHHHH', 3, 0, 0, 0, 너비, 높이))
-        piirustus_ARVO = Image.new('RGB', (너비, 높이)); alue_ARVO_9285603e = 0
+        etä_ARVO.sendall(struct.pack('>BBHHHH', 3, 0, 0, 0, leveys, korkeus))
+        piirustus_ARVO = Image.new('RGB', (leveys, korkeus)); alue_ARVO_9285603e = 0
         while True:
             종류 = VERTAA_ARVO(etä_ARVO, 1)[0]
             if 종류 == 2: continue
@@ -62,19 +62,19 @@ def tarkkuus_testi(너비, 높이, KR_polku):
             kohde_LASKE = struct.unpack('>H', VERTAA_ARVO(etä_ARVO, 3)[1:])[0]
             for _ in range(kohde_LASKE):
                 가로, toimiala_toimi, 폭, kesto_ARVO, koodaus_ARVO = struct.unpack('>HHHHi', VERTAA_ARVO(etä_ARVO, 12))
-                assert koodaus_ARVO == 0 and 가로+폭 <= 너비 and toimiala_toimi+kesto_ARVO <= 높이
+                assert koodaus_ARVO == 0 and 가로+폭 <= leveys and toimiala_toimi+kesto_ARVO <= korkeus
                 piirustus_ARVO.paste(Image.frombytes('RGB', (폭, kesto_ARVO), VERTAA_ARVO(etä_ARVO, 폭*kesto_ARVO*4), 'raw', 'BGRX'), (가로, toimiala_toimi))
                 alue_ARVO_9285603e += 폭*kesto_ARVO
             if alue_ARVO_9285603e:
-                assert alue_ARVO_9285603e == 너비*높이, alue_ARVO_9285603e
+                assert alue_ARVO_9285603e == leveys*korkeus, alue_ARVO_9285603e
                 return piirustus_ARVO
 
-    def sekki_kuvapiste(koordinaatti_ARVO, 색):
+    def sekki_kuvapiste(koordinaatti_ARVO, väri):
         määräaika_ARVO = time.monotonic()+10
         while True:
             piirustus_ARVO = bittikartta_KUVA()
-            if piirustus_ARVO.getpixel(koordinaatti_ARVO) == 색: return piirustus_ARVO
-            if time.monotonic() > määräaika_ARVO: raise AssertionError((koordinaatti_ARVO, piirustus_ARVO.getpixel(koordinaatti_ARVO), 색))
+            if piirustus_ARVO.getpixel(koordinaatti_ARVO) == väri: return piirustus_ARVO
+            if time.monotonic() > määräaika_ARVO: raise AssertionError((koordinaatti_ARVO, piirustus_ARVO.getpixel(koordinaatti_ARVO), väri))
 
     def Upload_Files(Nimi, data): Siirrä_ARVO.storbinary('STOR '+Nimi, io.BytesIO(data))
 
@@ -87,99 +87,99 @@ def tarkkuus_testi(너비, 높이, KR_polku):
         assert VERTAA_ARVO(etä_ARVO, 12) == b'RFB 003.008\n'; etä_ARVO.sendall(b'RFB 003.008\n')
         assert 1 in VERTAA_ARVO(etä_ARVO, VERTAA_ARVO(etä_ARVO, 1)[0]); etä_ARVO.sendall(b'\x01')
         assert VERTAA_ARVO(etä_ARVO, 4) == b'\0'*4; etä_ARVO.sendall(b'\x01')
-        alkutila = VERTAA_ARVO(etä_ARVO, 24); assert struct.unpack('>HH', alkutila[:4]) == (너비, 높이)
+        alkutila = VERTAA_ARVO(etä_ARVO, 24); assert struct.unpack('>HH', alkutila[:4]) == (leveys, korkeus)
         VERTAA_ARVO(etä_ARVO, struct.unpack('>I', alkutila[20:])[0])
         etä_ARVO.sendall(b'\0\0\0\0'+struct.pack('>BBBBHHHBBB3x', 32, 24, 0, 1, 255, 255, 255, 16, 8, 0))
         etä_ARVO.sendall(struct.pack('>BBHi', 2, 0, 1, 0))
-        sekki_kuvapiste((너비-1, 높이-1), (24, 32, 48))
-        # 화면 OIKEA 아래까지 이동한다. Edellinen_kohde 640×480 rajattu_alue_ARVO 밖에서 X를 누른다.
-        가리키기(40, 60, 1); 가리키기(너비-568+28, 높이-360+12, 1); 가리키기(너비-568+28, 높이-360+12, 0)
-        sekki_kuvapiste((너비-568, 높이-360), (32, 80, 144))
-        Suorita_2 = len(LOG_TIETUE); osoittaa_ARVO(너비-20, 높이-345); 기다리기(b'TERMINAL FOCUS 1', Suorita_2)
-        sekki_kuvapiste((너비-568, 높이-360), (24, 32, 48))
+        sekki_kuvapiste((leveys-1, korkeus-1), (24, 32, 48))
+        # kuvaruutu OIKEA 아래까지 이동한다. Edellinen_kohde 640×480 rajattu_alue_ARVO 밖에서 X를 누른다.
+        가리키기(40, 60, 1); 가리키기(leveys-568+28, korkeus-360+12, 1); 가리키기(leveys-568+28, korkeus-360+12, 0)
+        sekki_kuvapiste((leveys-568, korkeus-360), (32, 80, 144))
+        Suorita_2 = len(LOG_TIETUE); osoittaa_ARVO(leveys-20, korkeus-345); 기다리기(b'TERMINAL FOCUS 1', Suorita_2)
+        sekki_kuvapiste((leveys-568, korkeus-360), (24, 32, 48))
         Suorita_2 = len(LOG_TIETUE); osoittaa_ARVO(80, 16); 기다리기(b'TERMINAL FOCUS 1', Suorita_2)
         liittymä('ftpd start')
         Siirrä_ARVO = ftplib.FTP(); Siirrä_ARVO.encoding = 'utf-8'; Siirrä_ARVO.connect('127.0.0.1', portin_numero, timeout=20); Siirrä_ARVO.login()
-        # C rajattu_alue_ARVO 검사는 32비트 unsigned 음수 MUUNNA_ARVO·leikata 밖·빈 사각형을 포함한다.
+        # C rajattu_alue_ARVO 검사는 32비트 unsigned Negatiivinen MUUNNA_ARVO·leikata 밖·빈 사각형을 포함한다.
         lähdetiedosto = '''#include <화면규약.h>
 #include <파일규약.h>
 int main(void) {
-    unsigned 너비=화면너비(), 높이=화면높이();
-    if(너비!=WIDTH || 높이!=HEIGHT) return 1;
-    if(Piirrä_suorakulmio(너비,높이,0,0,0)) return 2;
-    if(Piirrä_suorakulmio(너비,높이-1,1,1,0)!=-22) return 3;
-    if(Piirrä_suorakulmio(너비-1,높이,1,1,0)!=-22) return 4;
+    unsigned leveys=화면너비(), korkeus=화면높이();
+    if(leveys!=WIDTH || korkeus!=HEIGHT) return 1;
+    if(Piirrä_suorakulmio(leveys,korkeus,0,0,0)) return 2;
+    if(Piirrä_suorakulmio(leveys,korkeus-1,1,1,0)!=-22) return 3;
+    if(Piirrä_suorakulmio(leveys-1,korkeus,1,1,0)!=-22) return 4;
     if(Piirrä_suorakulmio(-1,0,1,1,0)!=-22) return 5;
     if(Piirrä_suorakulmio(0,0,-1,1,0)!=-22) return 6;
-    if(Piirrä_suorakulmio(너비-1,높이-1,1,1,0x332211)) return 7;
+    if(Piirrä_suorakulmio(leveys-1,korkeus-1,1,1,0x332211)) return 7;
     kirjoitus_Tiedosto_data(1,"C RESOLUTION PASS\\n",18);
     그림기다리기(); return 0;
 }
-'''.replace('WIDTH', str(너비)).replace('HEIGHT', str(높이))
+'''.replace('WIDTH', str(leveys)).replace('HEIGHT', str(korkeus))
         Upload_Files('화면시험.c', lähdetiedosto.encode())
         assert 'exit 0' in liittymä('cc /화면시험.c -o /화면시험')
         기다리기(b'C RESOLUTION PASS', lähettää_tekstiviesti('run /화면시험\n'))
-        sekki_kuvapiste((너비-1, 높이-1), (17, 34, 51))
+        sekki_kuvapiste((leveys-1, korkeus-1), (17, 34, 51))
         기다리기(b'jkoros-native> ', lähettää_tekstiviesti('q'))
         lähdetiedosto = '''from suomi import 화면크기, Piirrä_suorakulmio, 그림기다리기, tulostuspaikka, järjestelmävirhe
-너비, 높이 = 화면크기()
-assert (너비, 높이) == (WIDTH, HEIGHT)
+leveys, korkeus = 화면크기()
+assert (leveys, korkeus) == (WIDTH, HEIGHT)
 try:
-    Piirrä_suorakulmio(너비, 높이-1, 1, 1, 0)
+    Piirrä_suorakulmio(leveys, korkeus-1, 1, 1, 0)
     raise AssertionError("boundary")
 except järjestelmävirhe as VIRHE:
     assert VIRHE.INDEKSI == 22
-Piirrä_suorakulmio(너비-1, 높이-1, 1, 1, 0x665544)
+Piirrä_suorakulmio(leveys-1, korkeus-1, 1, 1, 0x665544)
 tulostuspaikka("PYTHON RESOLUTION PASS")
 그림기다리기()
-'''.replace('WIDTH', str(너비)).replace('HEIGHT', str(높이))
+'''.replace('WIDTH', str(leveys)).replace('HEIGHT', str(korkeus))
         Upload_Files('화면시험.py', lähdetiedosto.encode())
         기다리기(b'PYTHON RESOLUTION PASS', lähettää_tekstiviesti('python /화면시험.py\n'))
-        sekki_kuvapiste((너비-1, 높이-1), (68, 85, 102))
+        sekki_kuvapiste((leveys-1, korkeus-1), (68, 85, 102))
         기다리기(b'jkoros-native> ', lähettää_tekstiviesti('q'))
         lähdetiedosto = '''import suomi.oma.*;
 public class tarkkuus_testi {
     public static void main(String[] argumentit) {
-        int 너비=화면.너비(), 높이=화면.높이();
-        if (너비!=WIDTH || 높이!=HEIGHT) throw new Tila_poikkeus("Koko");
-        try { 화면.suorakulmio(너비,높이-1,1,1,0); throw new Tila_poikkeus("leikata"); }
+        int leveys=kuvaruutu.leveys(), korkeus=kuvaruutu.korkeus();
+        if (leveys!=WIDTH || korkeus!=HEIGHT) throw new Tila_poikkeus("Koko");
+        try { kuvaruutu.suorakulmio(leveys,korkeus-1,1,1,0); throw new Tila_poikkeus("leikata"); }
         catch (pätemätön_argumentti_poikkeus VIRHE) { }
-        화면.poistaa_merkintä_c8dbc399(0x302018);
-        화면.suorakulmio(너비-1,높이-1,1,1,0x998877);
+        kuvaruutu.poistaa_merkintä_c8dbc399(0x302018);
+        kuvaruutu.suorakulmio(leveys-1,korkeus-1,1,1,0x998877);
         System.out.println("JAVA RESOLUTION PASS");
-        화면.기다리기();
+        kuvaruutu.기다리기();
     }
 }
-'''.replace('WIDTH', str(너비)).replace('HEIGHT', str(높이))
+'''.replace('WIDTH', str(leveys)).replace('HEIGHT', str(korkeus))
         # poikkeus 처리는 isäntä javac 결과를 oma JVM에 올려 검사한다.
         rajattu_alue_lähde = KR_polku/'해상도경계시험.java'
         rajattu_alue_lähde.write_text(lähdetiedosto.replace('class tarkkuus_testi', 'class 해상도경계시험'))
         subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(aloite_juuri/'dist/jkoros-native-korean.jar'), '-d', str(KR_polku), str(rajattu_alue_lähde)])
         Upload_Files('해상도경계시험.class', (KR_polku/'해상도경계시험.class').read_bytes())
         기다리기(b'JAVA RESOLUTION PASS', lähettää_tekstiviesti('java 해상도경계시험\n'))
-        sekki_kuvapiste((너비-1, 높이-1), (119, 136, 153))
+        sekki_kuvapiste((leveys-1, korkeus-1), (119, 136, 153))
         기다리기(b'jkoros-native> ', lähettää_tekstiviesti('q'))
         # 게스트 javac의 Tuki_ARVO 문법으로 Koko kysely_ARVO·poistaa_merkintä_c8dbc399·다섯 argumentit 그리기를 컴파일한다.
         lähdetiedosto = '''public class tarkkuus_testi {
     public static void main(String[] argumentit) {
-        int 너비=suomi.oma.화면.너비();
-        int 높이=suomi.oma.화면.높이();
-        if (너비!=WIDTH || 높이!=HEIGHT) return;
-        suomi.oma.화면.poistaa_merkintä_c8dbc399(3153944);
-        suomi.oma.화면.suorakulmio(너비-1,높이-1,1,1,10061943);
+        int leveys=suomi.oma.kuvaruutu.leveys();
+        int korkeus=suomi.oma.kuvaruutu.korkeus();
+        if (leveys!=WIDTH || korkeus!=HEIGHT) return;
+        suomi.oma.kuvaruutu.poistaa_merkintä_c8dbc399(3153944);
+        suomi.oma.kuvaruutu.suorakulmio(leveys-1,korkeus-1,1,1,10061943);
         suomi.oma.tulostuspaikka.kirjoitus_rivi("JAVA RESOLUTION PASS");
-        suomi.oma.화면.기다리기();
+        suomi.oma.kuvaruutu.기다리기();
     }
 }
-'''.replace('WIDTH', str(너비)).replace('HEIGHT', str(높이))
+'''.replace('WIDTH', str(leveys)).replace('HEIGHT', str(korkeus))
         Upload_Files('tarkkuus_testi.java', lähdetiedosto.encode())
         TULOS = liittymä('javac tarkkuus_testi.java'); assert 'exit 0' in TULOS, TULOS
         기다리기(b'JAVA RESOLUTION PASS', lähettää_tekstiviesti('java tarkkuus_testi\n'))
-        sekki_kuvapiste((너비-1, 높이-1), (119, 136, 153))
+        sekki_kuvapiste((leveys-1, korkeus-1), (119, 136, 153))
         기다리기(b'jkoros-native> ', lähettää_tekstiviesti('q'))
         Upload_Files('swing_testi.class', (KR_polku/'swing_testi.class').read_bytes())
         기다리기(b'SWING READY', lähettää_tekstiviesti('java swing_testi\n'))
-        가로, toimiala_toimi = (너비-400)//2, (높이-280)//2
+        가로, toimiala_toimi = (leveys-400)//2, (korkeus-280)//2
         piirustus_ARVO = sekki_kuvapiste((가로, toimiala_toimi), (32, 80, 144))
         piirustus_ARVO.save(str(KR_polku/(muuttaa_kokoa_SMS+'.png')))
         Suorita_2 = len(LOG_TIETUE); osoittaa_ARVO(가로+80, toimiala_toimi+155)
@@ -205,9 +205,9 @@ def Suorita_2():
         for pätemätön_ARVO in ('0x0', '639x480', '1920x1081', '1921x1080', '1920*1080'):
             TULOS = subprocess.run(['python3', str(aloite_juuri/'työkalut/Suorita_komento.py'), '--resolution', pätemätön_ARVO], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             assert TULOS.returncode == 2 and b'--resolution' in TULOS.stderr
-        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(KR_polku), str(aloite_juuri/'testit/자바/swing_testi.java')])
-        for 너비, 높이 in ((1920,1080), (1280,720), (640,480)):
-            tarkkuus_testi(너비, 높이, KR_polku); LOG_TIETUE['resolutions'].append([너비, 높이])
+        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(KR_polku), str(aloite_juuri/'testit/Java/swing_testi.java')])
+        for leveys, korkeus in ((1920,1080), (1280,720), (640,480)):
+            tarkkuus_testi(leveys, korkeus, KR_polku); LOG_TIETUE['resolutions'].append([leveys, korkeus])
         LOG_TIETUE.update(passed=True, linux_loaded=False, physical_board_tested=False,
             checks=['RFB actual geometry and full-frame RGB32 pixels', 'terminal drag and close at bottom right',
                     'guest cc/javac and Python: Korean size API, last pixel, rejected out-of-bounds drawing',

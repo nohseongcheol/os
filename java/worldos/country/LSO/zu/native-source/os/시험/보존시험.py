@@ -8,8 +8,8 @@ import struct
 import tempfile
 from 사용자통신시험 import utalagu_umshini
 
-위치 = Path(__file__).resolve().parents[1]
-명세 = importlib.util.spec_from_file_location('imidiya_ithuluzi', 위치 / 'Amathuluzi/yakha_Indawo_yokugcina_imidiya.py')
+Isimo = Path(__file__).resolve().parents[1]
+명세 = importlib.util.spec_from_file_location('imidiya_ithuluzi', Isimo / 'Amathuluzi/yakha_Indawo_yokugcina_imidiya.py')
 imidiya_ithuluzi = importlib.util.module_from_spec(명세)
 명세.loader.exec_module(imidiya_ithuluzi)
 
@@ -23,7 +23,7 @@ def yenza_umyalo():
     with tempfile.TemporaryDirectory(prefix='jkoros-store-') as 임시:
         imidiya_inani = Path(임시) / 'files.img'
         imidiya_ithuluzi.yakha_okufakwayo(imidiya_inani)
-        umshini = utalagu_umshini(위치 / 'build/kernel.elf', 저장매체=imidiya_inani)
+        umshini = utalagu_umshini(Isimo / 'build/kernel.elf', 저장매체=imidiya_inani)
         try:
             umshini.Umlayelo('run posixstore', ['POSIX FSYNC PASS', 'Exit: 0'])
             hlela_inani(umshini, 'generation-one')
@@ -34,7 +34,7 @@ def yenza_umyalo():
             결과['save'] = umshini.loga_umugqa.decode('utf-8', 'replace')
         finally:
             umshini.Vala()
-        umshini = utalagu_umshini(위치 / 'build/kernel.iso', 'iso', 저장매체=imidiya_inani)
+        umshini = utalagu_umshini(Isimo / 'build/kernel.iso', 'iso', 저장매체=imidiya_inani)
         try:
             출력 = umshini.Umlayelo('cat note.txt', ['generation-two'])
             assert 'unsynced-three' not in 출력
@@ -47,7 +47,7 @@ def yenza_umyalo():
         최신 = 0 if 세대들[0] > 세대들[1] else 1
         imininingwane[(1 + 최신 * 259 + 3) * 512] ^= 1
         imidiya_inani.write_bytes(imininingwane)
-        umshini = utalagu_umshini(위치 / 'build/kernel.elf', 저장매체=imidiya_inani)
+        umshini = utalagu_umshini(Isimo / 'build/kernel.elf', 저장매체=imidiya_inani)
         try:
             umshini.Umlayelo('cat note.txt', ['generation-one'])
             umshini.Umlayelo('cat stored.txt', ['saved-from-C'])
@@ -57,14 +57,14 @@ def yenza_umyalo():
         다른매체 = Path(임시) / 'foreign.img'
         다른매체.write_bytes(bytes([0x5a]) * (2048 * 512))
         이전 = hashlib.sha256(다른매체.read_bytes()).hexdigest()
-        umshini = utalagu_umshini(위치 / 'build/kernel.elf', 저장매체=다른매체)
+        umshini = utalagu_umshini(Isimo / 'build/kernel.elf', 저장매체=다른매체)
         try:
             umshini.Umlayelo('sync', ['Sync: -19'])
         finally:
             umshini.Vala()
         assert hashlib.sha256(다른매체.read_bytes()).hexdigest() == 이전
         결과['foreign_disk_unchanged'] = True
-    (위치 / 'build/보존시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+    (Isimo / 'build/보존시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
     print('PASS: POSIX fsync/IDE Store_inani/ISO 재부팅/검사합 buyisa_isimo/다른 imidiya_inani 비변경', flush=True)
 
 if __name__ == '__main__':

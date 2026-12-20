@@ -9,7 +9,7 @@ import Lietuvių.savas.실행할일;
 import Lietuvių.savas.동작받이;
 import Lietuvių.savas.gavinys_pranešimas;
 
-/** savas 커널의 Swing Langas: lt 입력 → mygtukas → 안내 Tekstas atnaujinti. */
+/** savas 커널의 Swing Langas: lt Įvesti → mygtukas → 안내 Tekstas atnaujinti. */
 public class LangoPavyzdys implements 실행할일, 동작받이 {
     private Langas 인사창;
     private teksto_laukas pavadinimas_laukas;
@@ -26,7 +26,7 @@ public class LangoPavyzdys implements 실행할일, 동작받이 {
         인사창.Įtraukti_elementas(인사말);
         인사창.Įtraukti_elementas(new Pavadinimas("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.laida_langas();
-        Išvestis.rašymas_eilutė("GUI 예제 Parengti: LangoPavyzdys");
+        Išvestis.rašymas_eilutė("GUI Pavyzdžiai Parengti: LangoPavyzdys");
     }
 
     public void 인사하기() {

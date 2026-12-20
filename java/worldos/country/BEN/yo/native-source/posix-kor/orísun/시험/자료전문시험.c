@@ -21,11 +21,11 @@ int main(int 인수개수, char **ágúmẹ́ntì_Àtòkọ) {
     ridájú(BIND_àdírẹ́ẹ̀sì(종단점, (struct sockaddr *)&agbègbè_sàkání, sizeof agbègbè_sàkání) == 0);
     ridájú(통신주소읽기(종단점, (struct sockaddr *)&agbègbè_sàkání, &gígùn_iye) == 0 && ntohs(agbègbè_sàkání.sin_port) >= 49152);
     ridájú(BIND_àdírẹ́ẹ̀sì(종단점, (struct sockaddr *)&agbègbè_sàkání, sizeof agbègbè_sàkání) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    ridájú(bind(둘째, (struct sockaddr *)&agbègbè_sàkání, sizeof agbègbè_sàkání) == -1 && errno == EADDRINUSE);
-    ridájú(close(둘째) == 0);
-    둘째 = dup(종단점);
-    ridájú(close(종단점) == 0); 종단점 = 둘째;
+    int kéjì = socket(AF_INET, SOCK_DGRAM, 0);
+    ridájú(bind(kéjì, (struct sockaddr *)&agbègbè_sàkání, sizeof agbègbè_sàkání) == -1 && errno == EADDRINUSE);
+    ridájú(close(kéjì) == 0);
+    kéjì = dup(종단점);
+    ridájú(close(종단점) == 0); 종단점 = kéjì;
     ọ̀gbà_iye.sin_family = AF_INET; ọ̀gbà_iye.sin_port = 망차례짧은수(접속번호);
     ridájú(ìpínsíwẹ́wẹ́_Alásopọ̀_àdírẹ́ẹ̀sì(AF_INET, "10.0.2.2", &ọ̀gbà_iye.sin_addr) == 1);
     struct timeval 대기 = {0, 200000};

@@ -5,9 +5,9 @@ OpenJDK 자체를 소스에서 만드는 기능은 [OpenJDK sumber_pepohon 빌�
 `--target openjdk`는 OpenJDK로 실행하는 네이티브 ELF 실행기와 `.app` data 폴더를 만든다. Java 바이트코드를 모두 기계어로 미리 변환하는 AOT는 아니다. objek_VALUE·상속·인터페이스·pengecualian·스레드·리플렉션·람다·표준 라이브러리는 설치된 OpenJDK가 실행하며, 필요한 코드는 JVM의 JIT가 기계어로 컴파일한다.
 
 ```sh
-python3 compiler/컴파일러.py --target openjdk --entry 예제.Main \
+python3 compiler/Pengkompil.py --target openjdk --entry contoh.Main \
   -o build/aplikasi_f5044b9b build/classes
-./build/aplikasi_f5044b9b "Mara_VALUE 인수"
+./build/aplikasi_f5044b9b "Mara_VALUE Argumen"
 ```
 
 Pi 실행판에서는 같은 도구가 `jclassc` 명령으로 설치된다.

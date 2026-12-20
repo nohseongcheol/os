@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""real_dades ring 3 ELF/allotjar UDP 왕복/protegir_VALOR s_ha_produït_un_error/Hora_VALOR 제한/잘못된 ELF를 검증한다."""
+"""real_dades ring 3 ELF/allotjar UDP 왕복/protegir_VALOR s_ha_produït_un_error/Hora_VALOR Límit/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -47,8 +47,8 @@ class màquina_virtual:
             self.Tanca()
             raise
 
-    def Espera_Estat(self, 문구, Executa_2=0, 제한=15):
-        끝 = time.monotonic() + 제한
+    def Espera_Estat(self, 문구, Executa_2=0, Límit=15):
+        끝 = time.monotonic() + Límit
         while time.monotonic() < 끝:
             if 문구.encode() in self.LOG_fila[Executa_2:]:
                 return self.LOG_fila[Executa_2:].decode('utf-8', 'replace')
@@ -199,7 +199,7 @@ def Executa_ordre():
                 màquina.Ordre('run udp 10.0.2.2 {} drop-me'.format(port_VALOR), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 màquina.Ordre('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 RESULTAT[종류] = màquina.LOG_fila.decode('utf-8', 'replace')
-                print('PASS: {} usuari ELF/ring 3/인수/UDP allotjar 왕복/Hora_VALOR 초과/shell 복귀'.format(종류), flush=True)
+                print('PASS: {} usuari ELF/ring 3/argument/UDP allotjar 왕복/Hora_VALOR 초과/shell 복귀'.format(종류), flush=True)
             finally:
                 try: màquina.Ordre('net', [])
                 except Exception: pass
@@ -220,7 +220,7 @@ def Executa_ordre():
                     màquina.Ordre('run ' + Nom, ['Exit: ' + str(Estat_VALOR)])
                     màquina.Ordre('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 RESULTAT['protection'] = màquina.LOG_fila.decode()
-                print('PASS: usuari Memòria_dades/포트 격리, 잘못된 punter/ELF, CPU excepció, 무한 esprint_VALOR 제한', flush=True)
+                print('PASS: usuari Memòria_dades/포트 격리, 잘못된 punter/ELF, CPU excepció, 무한 esprint_VALOR Límit', flush=True)
             finally:
                 (Posició / 'build/보호시험-last.log').write_bytes(màquina.LOG_fila)
                 màquina.Tanca()

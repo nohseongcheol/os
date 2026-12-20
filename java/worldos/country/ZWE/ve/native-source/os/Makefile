@@ -2,7 +2,7 @@ PYTHON ?= python3
 QEMU ?= qemu-system-i386
 AS ?= as
 LD ?= ld
-SOURCES := $(sort $(wildcard 원문/*.java))
+SOURCES := $(sort $(wildcard Khoudu_ya_tshiko/*.java))
 COMPILER := ../compiler/미리번역.sh
 COMPILER_SOURCES := $(wildcard ../compiler/자바도구/*)
 IP_CONFIG_TOOL := ../platforms/rpi4-native/tools/ip_config.py
@@ -23,8 +23,8 @@ build:
 	mkdir -p build
 
 build/java.o: $(SOURCES) $(COMPILER) $(COMPILER_SOURCES) ../compiler/실행지원.s FORCE | build
-	$(PYTHON) $(IP_CONFIG_TOOL) --root .. --java 원문/통신망.java build/network-source/통신망.java
-	sh $(COMPILER) --target kernel --entry 핵심.시작 --export kernel_dispatch=체계호출.처리 -o $@ $(filter-out 원문/통신망.java,$(SOURCES)) build/network-source/통신망.java
+	$(PYTHON) $(IP_CONFIG_TOOL) --root .. --java Khoudu_ya_tshiko/통신망.java build/network-source/통신망.java
+	sh $(COMPILER) --target kernel --entry 핵심.시작 --export kernel_dispatch=체계호출.처리 -o $@ $(filter-out Khoudu_ya_tshiko/통신망.java,$(SOURCES)) build/network-source/통신망.java
 
 build/boot.o: 부팅/진입.s | build
 	$(AS) --32 -o $@ $<

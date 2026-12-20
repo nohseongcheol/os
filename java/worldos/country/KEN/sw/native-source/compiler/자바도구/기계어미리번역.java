@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java tabaka_thamani_55654bf1 파일에서 독립 ARM64 커널용 C 원문을 만든다. mwenyeji JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Tafsiri_kosa extends RuntimeException {
-        Tafsiri_kosa(String 설명) { super(설명); }
+        Tafsiri_kosa(String Maelezo) { super(Maelezo); }
     }
     static final class data_msomaji {
         final byte[] data;
@@ -17,7 +17,7 @@ public final class 기계어미리번역 {
         data_msomaji(byte[] 입력자료) { data = 입력자료; }
         byte[] 읽기(int urefu_thamani) {
             if (urefu_thamani < 0 || urefu_thamani > data.length - 위치) throw new Tafsiri_kosa("잘린 tabaka_thamani_55654bf1 또는 amri data");
-            byte[] 결과 = Arrays.copyOfRange(data, 위치, 위치 + urefu_thamani); 위치 += urefu_thamani; return 결과;
+            byte[] tokeo = Arrays.copyOfRange(data, 위치, 위치 + urefu_thamani); 위치 += urefu_thamani; return tokeo;
         }
         int 한바이트() { if (위치 >= data.length) throw new Tafsiri_kosa("잘린 amri data"); return data[위치++] & 255; }
         int 두바이트() { return (한바이트() << 8) | 한바이트(); }
@@ -94,21 +94,21 @@ public final class 기계어미리번역 {
             return new mbinu_Marejeleo(tabaka_jina(unganisha_thamani[0]), 문자(jina_unganisha[0]), 문자(jina_unganisha[1]));
         }
         Map<String, byte[]> 속성읽기(data_msomaji msomaji_thamani) {
-            Map<String, byte[]> 결과 = new LinkedHashMap<>();
+            Map<String, byte[]> tokeo = new LinkedHashMap<>();
             int 개수 = msomaji_thamani.두바이트();
             for (int 순번 = 0; 순번 < 개수; 순번++) {
                 String sifa_jina = 문자(msomaji_thamani.두바이트()); byte[] thamani = msomaji_thamani.읽기(msomaji_thamani.네바이트());
-                if (결과.put(sifa_jina, thamani) != null) throw new Tafsiri_kosa("겹친 sifa_thamani: " + sifa_jina);
+                if (tokeo.put(sifa_jina, thamani) != null) throw new Tafsiri_kosa("겹친 sifa_thamani: " + sifa_jina);
             }
-            return 결과;
+            return tokeo;
         }
         List<mwanachama_data> 멤버읽기(data_msomaji msomaji_thamani) {
-            List<mwanachama_data> 결과 = new ArrayList<>(); int 개수 = msomaji_thamani.두바이트();
+            List<mwanachama_data> tokeo = new ArrayList<>(); int 개수 = msomaji_thamani.두바이트();
             for (int 순번 = 0; 순번 < 개수; 순번++) {
                 int fikia_ingizo = msomaji_thamani.두바이트(); String mbinu_ingizo_jina = 문자(msomaji_thamani.두바이트()), 서술 = 문자(msomaji_thamani.두바이트());
-                결과.add(new mwanachama_data(fikia_ingizo, mbinu_ingizo_jina, 서술, 속성읽기(msomaji_thamani)));
+                tokeo.add(new mwanachama_data(fikia_ingizo, mbinu_ingizo_jina, 서술, 속성읽기(msomaji_thamani)));
             }
-            return 결과;
+            return tokeo;
         }
     }
     static final class 함수형식 {
@@ -124,15 +124,15 @@ public final class 기계어미리번역 {
         }
     }
     static List<String> 형식읽기(String 서술) {
-        List<String> 결과 = new ArrayList<>();
+        List<String> tokeo = new ArrayList<>();
         String[] 허용형식 = {"Ljava/lang/String;", "[I", "I", "Z", "B", "C", "S", "V"};
         for (int 위치 = 0; 위치 < 서술.length();) {
             String uteuzi_thamani = null;
             for (String umbiza_thamani : 허용형식) if (서술.startsWith(umbiza_thamani, 위치)) { uteuzi_thamani = umbiza_thamani; break; }
             if (uteuzi_thamani == null) throw new Tafsiri_kosa("지원하지 않는 aina_ya_data: " + 서술);
-            결과.add(uteuzi_thamani); 위치 += uteuzi_thamani.length();
+            tokeo.add(uteuzi_thamani); 위치 += uteuzi_thamani.length();
         }
-        return 결과;
+        return tokeo;
     }
     static String ishara(String 종류, String... 부분들) {
         try {
@@ -295,7 +295,7 @@ public final class 기계어미리번역 {
         }
         if (uteuzi_thamani == null || (함수들.get(uteuzi_thamani).fikia_ingizo & 0x100) != 0) throw new Tafsiri_kosa("내보낼 함수가 없음 또는 native KITENDAKAZI_thamani");
         함수형식 umbiza_thamani = new 함수형식(uteuzi_thamani.서술);
-        if ((진입점여부 && !umbiza_thamani.인수.isEmpty()) || !Arrays.asList("V", "I").contains(umbiza_thamani.반환)) throw new Tafsiri_kosa("ingizo_pointi_thamani 또는 C 경계 umbiza_thamani kosa");
+        if ((진입점여부 && !umbiza_thamani.인수.isEmpty()) || !Arrays.asList("V", "I").contains(umbiza_thamani.반환)) throw new Tafsiri_kosa("ingizo_pointi_thamani 또는 C mpaka umbiza_thamani kosa");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
         for (int 순번 = 0; 순번 < umbiza_thamani.인수.size(); 순번++) {
             if (!umbiza_thamani.인수.get(순번).equals("I")) throw new Tafsiri_kosa("C 경계는 int 인수만 Auni_thamani");
@@ -347,7 +347,7 @@ public final class 기계어미리번역 {
             String[] unganisha_thamani = laini.split("\t"); jina_jedwali.put(unganisha_thamani[0], unganisha_thamani[1]);
         }
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
-        Matcher 찾개 = 토막식.matcher(chanzo); StringBuffer 결과 = new StringBuffer();
+        Matcher 찾개 = 토막식.matcher(chanzo); StringBuffer tokeo = new StringBuffer();
         while (찾개.find()) {
             String Jina = 찾개.group(), 새이름 = Jina;
             if (!Jina.startsWith("//") && !Jina.startsWith("/*") && !Jina.startsWith("\"") && !Jina.startsWith("'") && !공개이름.contains(Jina)) {
@@ -360,9 +360,9 @@ public final class 기계어미리번역 {
                     새이름 = nukuu_thamani.toString();
                 }
             }
-            찾개.appendReplacement(결과, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(tokeo, Matcher.quoteReplacement(새이름));
         }
-        찾개.appendTail(결과); return 결과.toString();
+        찾개.appendTail(tokeo); return tokeo.toString();
     }
     String Kitufe_cha_X_86_mbinu_kiini(mbinu_Marejeleo KITENDAKAZI_thamani, mwanachama_data data, Map<String,String> mashine_jedwali, String lengo) {
         String 표식 = ishara("method", KITENDAKAZI_thamani.부분들());
@@ -524,7 +524,7 @@ public final class 기계어미리번역 {
             List<String> UNGANISHA = new ArrayList<>(Arrays.asList("ld","-m","elf_i386"));
             if (lengo.equals("kernel")) UNGANISHA.add("-r");
             else {
-                tekeleza_zana(Arrays.asList("as","--32","-o",임시.resolve("start.o").toString(),도구위치.resolve(lengo.equals("user") ? "Anza_mtumiaji_programu.s" : "리눅스시작.s").toString()));
+                tekeleza_zana(Arrays.asList("as","--32","-o",임시.resolve("start.o").toString(),도구위치.resolve(lengo.equals("user") ? "Anza_mtumiaji_programu.s" : "KiingilioChaMchakatoWaLinux.s").toString()));
                 Collections.addAll(UNGANISHA,"-e","_start",임시.resolve("start.o").toString());
                 if (lengo.equals("user")) Collections.addAll(UNGANISHA,"-T",도구위치.resolve("mtumiaji_Kiungo_Muundo.ld").toString());
             }

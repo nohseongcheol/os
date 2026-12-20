@@ -7,15 +7,15 @@ import Ўзбекистон.JUzbOS.입력.입력관리자;
 import Ўзбекистон.JUzbOS.작업.과정;
 import Ўзбекистон.JUzbOS.작업.배정기;
 import Ўзбекистон.JUzbOS.체계호출.체계호출;
-import Ўзбекистон.JUzbOS.파일체계.파일서술자표;
-import Ўзбекистон.JUzbOS.파일체계.파일체계;
+import Ўзбекистон.JUzbOS.Файл_тизими.파일서술자표;
+import Ўзбекистон.JUzbOS.Файл_тизими.Файл_тизими;
 
 /** Java 관리 커널의 조립과 시작을 담당한다. */
 public final class 핵심 {
     private final 하드웨어 장치;
     private final 기억공간관리자 기억공간 = new 기억공간관리자(32 * 1024 * 1024);
     private final 쪽관리자 쪽관리 = new 쪽관리자();
-    private final 파일체계 파일체계 = new 파일체계();
+    private final Файл_тизими Файл_тизими = new Файл_тизими();
     private final 배정기 배정기 = new 배정기(쪽관리);
     private final 입력관리자 입력관리 = new 입력관리자(256);
     private final 과정 첫과정;
@@ -23,8 +23,8 @@ public final class 핵심 {
 
     public 핵심(하드웨어 장치) {
         this.장치 = 장치;
-        첫과정 = 배정기.첫과정(new 파일서술자표(파일체계));
-        체계호출 = new 체계호출(파일체계, 쪽관리, 배정기, 장치, 입력관리);
+        첫과정 = 배정기.첫과정(new 파일서술자표(Файл_тизими));
+        체계호출 = new 체계호출(Файл_тизими, 쪽관리, 배정기, 장치, 입력관리);
     }
 
     public void 시작() {
@@ -43,8 +43,8 @@ public final class 핵심 {
         return 쪽관리;
     }
 
-    public 파일체계 파일체계() {
-        return 파일체계;
+    public Файл_тизими Файл_тизими() {
+        return Файл_тизими;
     }
 
     public 배정기 배정기() {

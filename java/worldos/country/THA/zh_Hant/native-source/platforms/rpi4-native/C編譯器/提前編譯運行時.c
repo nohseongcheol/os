@@ -18,3 +18,14 @@ void Java輸出(計算機機器字 資料位置,int 數值值,int 換行){
 }
 計算機機器字 Java文件寫入(計算機機器字 路徑,計算機機器字 值){const char*字符串資料=(const char*)值;unsigned 項目個數=長度(字符串資料);int 檔案句柄=打開檔案((const char*)路徑,寫入僅用值|創建條件缺失|截斷內容,0600);if(檔案句柄<0)Java失敗();int 已返回值=寫入檔案資料(檔案句柄,字符串資料,項目個數);關閉檔案(檔案句柄);if(已返回值!=(int)項目個數)Java失敗();return 0;}
 計算機機器字 Java文件讀取(計算機機器字 路徑){int 檔案句柄=打開檔案((const char*)路徑,讀取僅用值,0);if(檔案句柄<0)Java失敗();int 項目個數=檔案大小(檔案句柄);if(項目個數<0||項目個數>16384||(unsigned)(項目個數+8)/8>8192-已使用容量)Java失敗();char*資料位置=(char*)(堆存儲裝置+已使用容量);已使用容量+=(項目個數+8)/8;int 已返回值=讀取檔案資料(檔案句柄,資料位置,項目個數);關閉檔案(檔案句柄);if(已返回值!=項目個數)Java失敗();資料位置[項目個數]=0;return (計算機機器字)資料位置;}
+
+extern __typeof__(Java壓棧) jpush __attribute__((alias("Java壓棧")));
+extern __typeof__(Java失敗) jfail __attribute__((alias("Java失敗")));
+extern __typeof__(Java彈棧值) jpop __attribute__((alias("Java彈棧值")));
+extern __typeof__(Java數組) jarray __attribute__((alias("Java數組")));
+extern __typeof__(Java文件寫入) jfwrite __attribute__((alias("Java文件寫入")));
+extern __typeof__(Java文件讀取) jfread __attribute__((alias("Java文件讀取")));
+extern __typeof__(Java索引) jindex __attribute__((alias("Java索引")));
+extern __typeof__(Java輸出) jprint __attribute__((alias("Java輸出")));
+extern __typeof__(Java長度) jlength __attribute__((alias("Java長度")));
+extern __typeof__(Java除法) jdivide __attribute__((alias("Java除法")));

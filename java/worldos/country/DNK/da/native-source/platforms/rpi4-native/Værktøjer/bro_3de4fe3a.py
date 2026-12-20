@@ -73,10 +73,10 @@ class bro_3de4fe3a:
     def udførelse_ramme(자신, pakke_data):
         자신.it_Afventer[1] += struct.pack('!I', len(pakke_data)) + pakke_data
 
-    def spor_pakke(자신, 방향, pakke_data):
+    def spor_pakke(자신, Retning, pakke_data):
         if not 자신.optage or len(pakke_data)<20: return
         FORSKYDNING_VÆRDI=(pakke_data[0]&15)*4
-        post_VÆRDI_962f286b={'time':time.monotonic(),'direction':방향,'bytes':len(pakke_data),'protocol':pakke_data[9]}
+        post_VÆRDI_962f286b={'time':time.monotonic(),'direction':Retning,'bytes':len(pakke_data),'protocol':pakke_data[9]}
         if pakke_data[9]==6 and len(pakke_data)>=FORSKYDNING_VÆRDI+20:
             원본자료,destination_data_mail,ordre_tal,확인번호,konfiguration_BITS,Vindue=struct.unpack_from('!HHIIHH',pakke_data,FORSKYDNING_VÆRDI)
             post_VÆRDI_962f286b.update(source=원본자료,destination=destination_data_mail,seq=ordre_tal,ack=확인번호,flags=konfiguration_BITS&255,window=Vindue,

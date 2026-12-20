@@ -7,7 +7,7 @@ try:
         raise AssertionError("비어 있는 전문 대기에서 예외가 필요합니다.")
     except sistema_żball as żball:
         assert żball.INDEX == 다시시도오류
-        assert żball.설명 == "sistema_operattiva 작업에 실패했습니다."
+        assert żball.Deskrizzjoni == "sistema_operattiva 작업에 실패했습니다."
         출력("Malti 전문 예외 vverifika")
 finally:
     agħlaq_netwerk(종단)

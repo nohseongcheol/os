@@ -8,13 +8,13 @@ public final class потребител {
     public static native int фиксиране_място_за_съхранение_на_файлове(int 파일서술자);
     public static native int 파일읽기(int[] Име, int[] данни);
     public static native int записване_знак_стойност(int 문자);
-    public static native int записване_Файл(int[] Име, int[] данни, int 길이);
+    public static native int записване_Файл(int[] Име, int[] данни, int дължина);
     public static native int Писане(String Съдържание_стойност);
     public static native int 인수개수();
     public static native String Параметри(int индекс);
     public static native int 실행권한();
     public static native int отварям_мрежа(int локален_порт);
-    public static native int изпращам_данни(int манипулатор_стойност, int адрес, int местоназначение_порт, int[] данни, int 길이);
+    public static native int изпращам_данни(int манипулатор_стойност, int адрес, int местоназначение_порт, int[] данни, int дължина);
     public static native int получавам_данни(int манипулатор_стойност, int[] данни, int 제한밀리초);
     public static native int затварям_мрежа(int манипулатор_стойност);
     public static native int 내주소();

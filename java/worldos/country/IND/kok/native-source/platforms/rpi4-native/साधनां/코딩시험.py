@@ -25,9 +25,9 @@ def चलोवप():
             पाळो_दिवचो_आदेश('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=मेजप_डेटा/'Stream_मोल.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/Stream_मोल.c'),'-o',str(실행파일)])
-        पाळो_दिवचो_आदेश('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        पाळो_दिवचो_आदेश('korean-python',प्रॉजॅक्ट_रूट/'예제/한글코딩/인사.py',['--include',str(प्रॉजॅक्ट_रूट/'예제/한글코딩/한국어.py')],'안녕하세요 누리')
-        पाळो_दिवचो_आदेश('guest-korean-javac',प्रॉजॅक्ट_रूट/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        पाळो_दिवचो_आदेश('c-stream-queues',실행파일,[],'C posix-kor 연결형 दळणवळण PASS')
+        पाळो_दिवचो_आदेश('korean-python',प्रॉजॅक्ट_रूट/'देख/한글코딩/인사.py',['--include',str(प्रॉजॅक्ट_रूट/'देख/한글코딩/한국어.py')],'안녕하세요 누리')
+        पाळो_दिवचो_आदेश('guest-korean-javac',प्रॉजॅक्ट_रूट/'देख/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         वैधताय_अहवाल['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(मेजप_डेटा/'report.json').write_text(json.dumps(वैधताय_अहवाल,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':चलोवप()

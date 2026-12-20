@@ -48,7 +48,7 @@ public final class 파일체계 {
         if (이름 == null) {
             throw new NullPointerException("파일 이름이 없습니다.");
         }
-        String 결과 = 이름.startsWith("/") ? 이름.substring(1) : 이름;
-        return 결과.toUpperCase(Locale.ROOT);
+        String resultaat = 이름.startsWith("/") ? 이름.substring(1) : 이름;
+        return resultaat.toUpperCase(Locale.ROOT);
     }
 }

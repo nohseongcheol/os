@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define åpen_Fil open
-#define åpne_Fil creat
-#define 파일자료읽기 read
-#define skrive_Fil_data write
-#define Lukk_Fil close
-#define søk_Fil lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define fjerne_Fil_oppføring_navn unlink
-#define sett_Fil_lengde ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int åpen_Fil(const char *Fil_oppføring_navn, int åpen_Innstillinger, ...);
+int åpne_Fil(const char *Fil_oppføring_navn, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *data, size_t byte_ANTALL);
+ssize_t skrive_Fil_data(int 파일서술자, const void *data, size_t byte_ANTALL);
+int Lukk_Fil(int 파일서술자);
+off_t søk_Fil(int 파일서술자, off_t FORSKYVNING_VERDI, int speile_rot);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int fjerne_Fil_oppføring_navn(const char *Fil_oppføring_navn);
+int sett_Fil_lengde(int 파일서술자, off_t byte_ANTALL);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *status_VERDI);
+int 파일서술자제어(int 파일서술자, int Kommando, ...);
+#ifdef __cplusplus
+}
+#endif
 #define skrivebeskyttet_VERDI O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define lese_og_skrive O_RDWR

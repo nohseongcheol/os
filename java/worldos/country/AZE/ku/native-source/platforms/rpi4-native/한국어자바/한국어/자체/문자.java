@@ -1,10 +1,10 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package 한국어.자체;
-/** 문자(文字), 부호(符號): UTF-8 바이트와 UTF-16 문자열의 변환. 정규화/조합 입력기는 별개다. */
+/** 문자(文字), 부호(符號): UTF-8 바이트와 UTF-16 문자열의 Veguherandin. 정규화/조합 입력기는 별개다. */
 public final class 문자 {
     public static int 바이트수(byte[] 자료) { return 자료.length; }
     private 문자() {}
-    public static int 길이(String Nivîs) { return Nivîs.length(); }
+    public static int dirêjahî(String Nivîs) { return Nivîs.length(); }
     public static boolean 같음(String 앞, String 뒤) { return 앞 == null ? 뒤 == null : 앞.equals(뒤); }
     public static String 붙이기(String 앞, String 뒤) { return 앞.concat(뒤); }
     public static String 자르기(String Nivîs, int Bimeşîne, int 끝) { return Nivîs.substring(Bimeşîne, 끝); }

@@ -17,7 +17,7 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 OpenJDK는 Java tiedoston_nimi 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI Yhdistä,
 Luokka_ARVO 라이브러리의 C/C++ toteutus, ohjelma_sovellusvalikko, moduuli_ARVO kääntää_KUVA 및 generoida 도구를 함께 빌드한다.
 따라서 oma AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
-공식 절차는 [OpenJDK kääntää_Järjestelmä 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
+공식 절차는 [OpenJDK kääntää_Järjestelmä Ohjeet](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
 
 ## lähde_puu kääntää_Järjestelmä komento
 
@@ -40,7 +40,7 @@ lähde_puu·kääntää_Järjestelmä·부트 JDK 경로에 공백을 허용하�
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI kirjasto
-- `jkoros-openjdk-build.json`: vaihe_ARVO·komento·lähde_puu 식별 hajautusarvo_Tiedosto·성공/virhe_ARVO·ABI 검사
+- `jkoros-openjdk-build.json`: vaihe_ARVO·komento·lähde_puu 식별 hajautusarvo_Tiedosto·menestys/virhe_ARVO·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 LOG_ARVO
 
 실패하면 Lopeta_ohjelma 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -82,7 +82,7 @@ java·libjvm 해시가 일치하는지도 확인한 결과다.
 [Suorita_komento testit](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 Suorita_komento 시험은 새로 빌드한 java/javac로 한글 lähde_puu, long/double, UTF-8 tiedoston_nimi,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 todellinen_data JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 todellinen_data JFrame kuvaruutu 시험을 뜻하지 않는다.
 Linux에서 한 시험이 oma ydin_ARVO 시험으로 바뀌는 것은 아니다.
 
 ```sh
@@ -166,15 +166,15 @@ OpenJDK의 네이티브 VM도 käyttöjärjestelmä ABI를 갖춘 käyttäjätil
    원자 leikkaus_ARVO·Muisti_data tilata_ARVO·중단/깨우기, 신호/poikkeus 문맥과 가드 페이지를 제공한다.
    nykyinen_kohde vi/Swing의 syöte_ARVO 대기에서 문맥을 보관하는 기능만으로 대체할 numero 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 kirjasto·TLS 또는 이식에 맞는 staattinen_ARVO Yhdistä,
-   JVM 네이티브 symboli 해결, 영속 tiedoston_nimi 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
+   JVM 네이티브 symboli 해결, 영속 tiedoston_nimi 시스템, 일반 프로그램의 2초 Rajattu_määrä 재설계를 수행한다.
 4. **HotSpot OS laitteisto_portti**: kääntää_Järjestelmä 시스템과 `src/hotspot/os`, `os_cpu`에 oma OS/AArch64 경계를
    구현한다. 기존 AArch64 komento 생성기는 재사용할 numero 있지만 OS 종속부를 구현해야 한다.
    첫 Suorita_komento 목표는 `java -Xint -version`과 작은 HelloWorld다.
-5. **Luokka_ARVO kirjasto·javac**: java.base의 JNI/tiedoston_nimi/네트워크/프로세스 연결과 moduuli_ARVO 적재를
+5. **Luokka_ARVO kirjasto·javac**: java.base의 JNI/tiedoston_nimi/netti/프로세스 연결과 moduuli_ARVO 적재를
    구현한 BACK_ARVO oma ydin_ARVO 안에서 `javac Hello.java`, `java Hello`를 확인한다.
-6. **GUI와 ulkoinen_ARVO 네트워크**: AWT/Java2D의 Ikkuna·syöte_ARVO·fontti_ARVO 백엔드와 todellinen_data NIC/TCP/IP를
+6. **GUI와 ulkoinen_ARVO netti**: AWT/Java2D의 Ikkuna·syöte_ARVO·fontti_ARVO 백엔드와 todellinen_data NIC/TCP/IP를
    이식한다. nykyinen_kohde oma Swing 부분집합이나 루프백 API가 OpenJDK의 구현을 대신하지 않는다.
-7. **vahvista**: 단계별 OS ABI testit, OpenJDK jtreg testit, GUI/한글/네트워크 부하 testit,
+7. **vahvista**: 단계별 OS ABI testit, OpenJDK jtreg testit, GUI/한글/netti 부하 testit,
    todellinen_data Pi4 검증을 수행한다. 일부 testit 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.
 
 근거가 되는 OpenJDK KOODI_ARVO:

@@ -16,7 +16,7 @@ int 화면보임(int nwe_ihe){if(nwe_ihe<0||nwe_ihe>=4)return 0;for(int 순번=0
 void 화면초기화(int nwe_ihe){memset(요소들[nwe_ihe],0,sizeof(요소들[nwe_ihe]));항목수[nwe_ihe]=첫항목[nwe_ihe]=Mgbadoanya_f7e69dab[nwe_ihe]=긴부호없는값[nwe_ihe]=0;}
 static void 위치(int nwe_ihe,ngwa_nkepụta_ọnọdụ *너비값,int *ngakọrịta_x,int *세로좌표){*ngakọrịta_x=너비값->ngakọrịta_x;*세로좌표=너비값->세로좌표;int 자료위치=너비값->부모항목;for(int 개수=0;자료위치&&개수<32;개수++){ngwa_nkepụta_ọnọdụ *위쪽=njìmebe_valuu(nwe_ihe,자료위치);if(!위쪽)break;*ngakọrịta_x+=위쪽->ngakọrịta_x;*세로좌표+=위쪽->세로좌표+(위쪽->otu_valuu_4b6d6445==1?30:0);자료위치=위쪽->부모항목;}}
 static int 표시됨(int nwe_ihe,ngwa_nkepụta_ọnọdụ *너비값){for(int 개수=0;개수<32;개수++){if(!너비값->보이는지)return 0;if(너비값->otu_valuu_4b6d6445==1)return 1;너비값=njìmebe_valuu(nwe_ihe,너비값->부모항목);if(!너비값)return 0;}return 0;}
-static void SMS(int ngakọrịta_x,int 세로좌표,ngwa_nkepụta_ọnọdụ *너비값,int 최대값,unsigned 색상,unsigned 배경색){int 현재위치=0;for(unsigned 순번=0;순번<너비값->ogologo_valuu;순번++){unsigned mkpụrụedemede_ntinye_koòdù=너비값->SMS[순번],너비=mkpụrụedemede_ntinye_koòdù>=256?16:8;if(현재위치+(int)너비>최대값)break;터미널글자그림(ngakọrịta_x+현재위치,세로좌표,mkpụrụedemede_ntinye_koòdù,색상,배경색);현재위치+=너비;}}
+static void SMS(int ngakọrịta_x,int 세로좌표,ngwa_nkepụta_ọnọdụ *너비값,int 최대값,unsigned 색상,unsigned 배경색){int 현재위치=0;for(unsigned 순번=0;순번<너비값->ogologo_valuu;순번++){unsigned mkpụrụedemede_ntinye_koòdù=너비값->SMS[순번],obosara=mkpụrụedemede_ntinye_koòdù>=256?16:8;if(현재위치+(int)obosara>최대값)break;터미널글자그림(ngakọrịta_x+현재위치,세로좌표,mkpụrụedemede_ntinye_koòdù,색상,배경색);현재위치+=obosara;}}
 void 화면다시그림(int nwe_ihe){
     if(!화면보임(nwe_ihe))return;
     for(int 처리차례=1;처리차례<=5;처리차례++)for(int 순번=0;순번<32;순번++){
@@ -74,3 +74,11 @@ int 화면호출(int nwe_ihe,unsigned mmèm,int ihe_nkọwapụta_valuu,int 첫�
     if(이전표시||표시됨(nwe_ihe,너비값))보드터미널(3);return 0;
 }
 int 화면글(int nwe_ihe,int ihe_nkọwapụta_valuu,const uint32_t *datà,unsigned 개수){ngwa_nkepụta_ọnọdụ *너비값=njìmebe_valuu(nwe_ihe,ihe_nkọwapụta_valuu);if(!너비값)return -9;if(개수>127)return -22;for(unsigned 순번=0;순번<개수;순번++){unsigned mkpụrụedemede_ntinye_koòdù=datà[순번];if(mkpụrụedemede_ntinye_koòdù>0x10ffff||(mkpụrụedemede_ntinye_koòdù>=0xd800&&mkpụrụedemede_ntinye_koòdù<=0xdfff))return -22;}for(unsigned 순번=0;순번<개수;순번++)너비값->SMS[순번]=datà[순번];너비값->ogologo_valuu=개수;if(표시됨(nwe_ihe,너비값))보드터미널(3);return 0;}
+
+extern __typeof__(화면가리킴) gui_pointer __attribute__((alias("화면가리킴")));
+extern __typeof__(화면글) gui_text __attribute__((alias("화면글")));
+extern __typeof__(화면누름) gui_key __attribute__((alias("화면누름")));
+extern __typeof__(화면다시그림) gui_redraw __attribute__((alias("화면다시그림")));
+extern __typeof__(화면보임) gui_visible __attribute__((alias("화면보임")));
+extern __typeof__(화면초기화) gui_reset __attribute__((alias("화면초기화")));
+extern __typeof__(화면호출) gui_call __attribute__((alias("화면호출")));

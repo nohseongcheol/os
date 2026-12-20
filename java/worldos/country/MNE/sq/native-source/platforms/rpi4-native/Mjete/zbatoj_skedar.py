@@ -30,7 +30,7 @@ def Ekzekuto():
     if kategori_VALUE not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         analizues.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(argument_ARRAY.arguments) > 7 or any(len(varg_të_dhëna.encode('utf-8')) > 255 or '\n' in varg_të_dhëna or '\r' in varg_të_dhëna for varg_të_dhëna in argument_ARRAY.arguments):
-        analizues.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        analizues.error('인수는 Maksimum 7개, 각각 UTF-8 255바이트 이하입니다.')
     Opsione = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if argument_ARRAY.vnc: Opsione += ['-vnc', argument_ARRAY.vnc]
     Proçes = subprocess.Popen(Komanda() + Opsione, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -40,8 +40,8 @@ def Ekzekuto():
         while 확인표시 not in 출력결과:
             if time.monotonic() > mbaroj_OFFSET: raise RuntimeError('UART timeout: ' + 출력결과.decode('utf-8', 'replace'))
             for 누름값, _ in përzgjedhësi.select(0.1):
-                조각 = 누름값.fileobj.read(4096)
-                if 조각: 출력결과.extend(조각)
+                thyez = 누름값.fileobj.read(4096)
+                if thyez: 출력결과.extend(thyez)
             if b'PANIC:' in 출력결과 or b'FAIL ' in 출력결과: raise RuntimeError(출력결과.decode('utf-8', 'replace'))
             if Proçes.poll() is not None: raise RuntimeError('QEMU exited: ' + 출력결과.decode('utf-8', 'replace'))
         return bytes(출력결과)
@@ -64,7 +64,7 @@ def Ekzekuto():
         skedar_Listë = [(njësi_COUNT, vendmbërritje_të_dhëna) for njësi_COUNT, vendmbërritje_të_dhëna in skedar_Listë if njësi_COUNT != Emër] + [(Emër, të_dhëna)]
         for Ngarkim_emër, Ngarkim_të_dhëna in skedar_Listë:
             if len(Ngarkim_të_dhëna) > 16384 or len(Ngarkim_emër.encode('utf-8')) > 63 or '\n' in Ngarkim_emër or '\r' in Ngarkim_emër:
-                raise ValueError('추가 파일의 Emër/Madhësi 제한 초과: ' + Ngarkim_emër)
+                raise ValueError('추가 파일의 Emër/Madhësi Limiti 초과: ' + Ngarkim_emër)
             dërgoj('load ' + shlex.quote(Ngarkim_emër), b'hex> ')
             for 순번 in range(0, len(Ngarkim_të_dhëna), 64): dërgoj(Ngarkim_të_dhëna[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in dërgoj('.'): raise RuntimeError('upload failed: ' + Ngarkim_emër)

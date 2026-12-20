@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""актуалдуу_берилмелер ring 3 ELF/кабылдоо UDP 왕복/коргоо_маани Ката/시간 제한/잘못된 ELF를 검증한다."""
+"""актуалдуу_берилмелер ring 3 ELF/кабылдоо UDP 왕복/коргоо_маани Ката/убакыт 제한/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -36,7 +36,7 @@ class виртуалдык_машина:
             while not (직렬경로.exists() and монитор_жол.exists()):
                 if self.Процесс_маани.poll() is not None:
                     raise AssertionError(self.Процесс_маани.stderr.read().decode())
-                if time.monotonic() > 끝: raise AssertionError('QEMU Жүргүзүү 시간 초과')
+                if time.monotonic() > 끝: raise AssertionError('QEMU Жүргүзүү убакыт 초과')
                 time.sleep(0.03)
             self.직렬.connect(str(직렬경로))
             self.монитор_маани.connect(str(монитор_жол))
@@ -63,11 +63,11 @@ class виртуалдык_машина:
     def Команда(self, сап_маани, 기대):
         Жүргүзүү = len(self.жазуу_катар)
         self.직렬.sendall((сап_маани + '\n').encode())
-        결과 = self.기다림('jkoros> ', Жүргүзүү)
+        натыйжа = self.기다림('jkoros> ', Жүргүзүү)
         for 문구 in 기대:
-            assert 문구 in 결과, (сап_маани, 문구, 결과)
-        assert 'PANIC' not in 결과, 결과
-        return 결과
+            assert 문구 in натыйжа, (сап_маани, 문구, натыйжа)
+        assert 'PANIC' not in натыйжа, натыйжа
+        return натыйжа
 
     def Жабуу(self):
         self.직렬.close()
@@ -168,7 +168,7 @@ def 보호커널(каталог_маани):
 
 
 def аткаруу_буйрук():
-    결과 = {}
+    натыйжа = {}
     сервер_маани = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     сервер_маани.bind(('127.0.0.1', 0))
     сервер_маани.settimeout(0.1)
@@ -198,8 +198,8 @@ def аткаруу_буйрук():
                 машина.Команда('run stress {}'.format(порт_маани), ['UDP STRESS PASS', 'Exit: 0'])
                 машина.Команда('run udp 10.0.2.2 {} drop-me'.format(порт_маани), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 машина.Команда('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                결과[종류] = машина.жазуу_катар.decode('utf-8', 'replace')
-                print('PASS: {} колдонуучу ELF/ring 3/인수/UDP кабылдоо 왕복/시간 초과/сырты 복귀'.format(종류), flush=True)
+                натыйжа[종류] = машина.жазуу_катар.decode('utf-8', 'replace')
+                print('PASS: {} колдонуучу ELF/ring 3/인수/UDP кабылдоо 왕복/убакыт 초과/сырты 복귀'.format(종류), flush=True)
             finally:
                 try: машина.Команда('net', [])
                 except Exception: pass
@@ -210,7 +210,7 @@ def аткаруу_буйрук():
             машина.Команда('net', ['NET unavailable'])
             машина.Команда('run udp 10.0.2.2 9 hello', ['UDP OPEN FAILED', 'Exit: 3'])
             машина.Команда('run hello', ['USER MODE ring 3', 'Exit: 0'])
-            결과['no_nic'] = машина.жазуу_катар.decode()
+            натыйжа['no_nic'] = машина.жазуу_катар.decode()
         finally: машина.Жабуу()
         with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as 임시:
             машина = виртуалдык_машина(보호커널(Path(임시)), Желе_маани=False)
@@ -219,7 +219,7 @@ def аткаруу_буйрук():
                                    ('spin', 124), ('badelf', -8), ('badentry', -8), ('badtable', -8), ('badsize', -8)]:
                     машина.Команда('run ' + Аты, ['Exit: ' + str(абал_маани)])
                     машина.Команда('run hello', ['USER MODE ring 3', 'Exit: 0'])
-                결과['protection'] = машина.жазуу_катар.decode()
+                натыйжа['protection'] = машина.жазуу_катар.decode()
                 print('PASS: колдонуучу эс_берилмелер/포트 격리, 잘못된 көрсөткүч/ELF, CPU 예외, 무한 итерация_маани 제한', flush=True)
             finally:
                 (Турган_жери / 'build/보호시험-last.log').write_bytes(машина.жазуу_катар)
@@ -228,8 +228,8 @@ def аткаруу_буйрук():
         Чыгуу_програм.set()
         일꾼.join(timeout=2)
         сервер_маани.close()
-    결과['host_udp_received'] = [{'length': len(берилмелер), 'sha256': hashlib.sha256(берилмелер).hexdigest()} for берилмелер in 받은것]
-    (Турган_жери / 'build/사용자통신시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    натыйжа['host_udp_received'] = [{'length': len(берилмелер), 'sha256': hashlib.sha256(берилмелер).hexdigest()} for берилмелер in 받은것]
+    (Турган_жери / 'build/사용자통신시험.json').write_text(json.dumps(натыйжа, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

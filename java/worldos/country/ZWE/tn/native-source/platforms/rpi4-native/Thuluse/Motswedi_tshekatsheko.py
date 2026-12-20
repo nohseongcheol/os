@@ -34,15 +34,15 @@ def dirisa():
                 except (SyntaxError, UnicodeError) as phoso:
                     tsenyo_Boleng['parse_error'] = str(phoso)
             rekota_mola.append(tsenyo_Boleng)
-    결과 = {'scope': 'first-party Java/C/C++/Python, entire jkoros repository',
+    botso = {'scope': 'first-party Java/C/C++/Python, entire jkoros repository',
           'excluded_directory_names': sorted(제외), 'files': rekota_mola,
           'file_count': len(rekota_mola), 'ascii_filename_count': sum(tsenyo_Boleng['ascii_filename'] for tsenyo_Boleng in rekota_mola),
           'python_files_with_ascii_declarations': sum(bool(tsenyo_Boleng.get('ascii_python_declarations')) for tsenyo_Boleng in rekota_mola),
           'all_repository_identifiers_korean': False,
           'note': '표준 Golaganya 계약과 호환 진입점도 목록에 포함한다. ASCII가 곧 결함이라는 뜻은 아니다. C 의미 분석은 naming/report.json을 본다.'}
     bogorogelo_Boleng = 기준/'build/verification/naming'; bogorogelo_Boleng.mkdir(parents=True, exist_ok=True)
-    (bogorogelo_Boleng/'source-review.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2)+'\n')
-    print('Motswedi', 결과['file_count'], '개; ASCII faele_leina_SMS', 결과['ascii_filename_count'],
-          '개; 영어 선언이 남은 Python faele', 결과['python_files_with_ascii_declarations'], '개')
+    (bogorogelo_Boleng/'source-review.json').write_text(json.dumps(botso, ensure_ascii=False, indent=2)+'\n')
+    print('Motswedi', botso['file_count'], '개; ASCII faele_leina_SMS', botso['ascii_filename_count'],
+          '개; 영어 선언이 남은 Python faele', botso['python_files_with_ascii_declarations'], '개')
 
 if __name__ == '__main__': dirisa()

@@ -16,7 +16,7 @@ build/변환완료: $(원문목록) Εργαλεία/αναγνωριστικό_
 	$(PYTHON) Εργαλεία/αναγνωριστικό_μετατροπή.py ΠΗΓΗ build/ΠΗΓΗ
 	touch $@
 build/%.o: build/변환완료
-	$(CC) $(CFLAGS) -c build/ΠΗΓΗ/구현/$*.c -o $@
+	$(CC) $(CFLAGS) -c build/ΠΗΓΗ/υλοποίηση/$*.c -o $@
 build/λειτουργικό_σύστημα_Κλήσεις.o: υπολογιστής_5eb260fa/λειτουργικό_σύστημα_Κλήσεις.s
 	mkdir -p build
 	$(AS) --32 -o $@ $<
@@ -26,7 +26,7 @@ build/αρχή_χρήστης_εφαρμογή.o: υπολογιστής_5eb260f
 build/libposix-kor.a: $(αντικείμενο_λίστα_αρχείων)
 	$(AR) rcs $@ $^
 build/%.elf: build/변환완료 build/αρχή_χρήστης_εφαρμογή.o build/libposix-kor.a ../compiler/χρήστης_συνδέω_Διάταξη.ld
-	$(CC) $(CFLAGS) -c build/ΠΗΓΗ/시험/$*.c -o build/$*.o
+	$(CC) $(CFLAGS) -c build/ΠΗΓΗ/Δοκιμές/$*.c -o build/$*.o
 	$(LD) -m elf_i386 -T ../compiler/χρήστης_συνδέω_Διάταξη.ld -o $@ build/αρχή_χρήστης_εφαρμογή.o build/$*.o build/libposix-kor.a
 test:
 	$(MAKE) -C ../os test-posix

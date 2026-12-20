@@ -1,11 +1,11 @@
 # 일반 Java 클래스의 អនុវត្ត_ពាក្យបញ្ជា ឯកសារ បង្កើត_ការបញ្ចូល
 
-OpenJDK 자체를 소스에서 만드는 기능은 [OpenJDK ប្រភព_មែកធាង 빌드와 자체 ខឺណេល_តំលៃ 이식](OpenJDK-소스빌드와-자체커널-이식.md)의 `openjdk-build` 대상이다. 아래 `openjdk` 대상은 Java 응용프로그램 포장 기능이다.
+OpenJDK 자체를 소스에서 만드는 기능은 [OpenJDK ប្រភព_មែកធាង 빌드와 자체 ខឺណេល_តំលៃ 이식](OpenJDK-소스빌드와-자체커널-이식.md)의 `openjdk-build` 대상이다. បាត `openjdk` 대상은 Java 응용프로그램 포장 기능이다.
 
 `--target openjdk`는 OpenJDK로 실행하는 네이티브 ELF 실행기와 `.app` ទិន្នន័យ 폴더를 만든다. Java 바이트코드를 모두 기계어로 미리 변환하는 AOT는 아니다. វត្ថុ_តំលៃ·상속·인터페이스·ការលើកលែង·스레드·리플렉션·람다·표준 라이브러리는 설치된 OpenJDK가 실행하며, 필요한 코드는 JVM의 JIT가 기계어로 컴파일한다.
 
 ```sh
-python3 compiler/컴파일러.py --target openjdk --entry 예제.Main \
+python3 compiler/컴파일러.py --target openjdk --entry ឧទាហរណ៍.Main \
   -o build/កម្មវិធី_f5044b9b build/classes
 ./build/កម្មវិធី_f5044b9b "បញ្ជូនបន្ត_តំលៃ អាគុយម៉ង់"
 ```

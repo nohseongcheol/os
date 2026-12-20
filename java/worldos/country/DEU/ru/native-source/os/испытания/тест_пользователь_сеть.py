@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""фактический_данные ring 3 ELF/узел UDP 왕복/защитить_ЗНАЧЕН ошибка/значение_времени 제한/잘못된 ELF를 검증한다."""
+"""фактический_данные ring 3 ELF/узел UDP 왕복/защитить_ЗНАЧЕН ошибка/значение_времени предельноеЗначение/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -17,14 +17,14 @@ import time
 
 class VM:
     def __init__(self, путь, Вид_ЗНАЧЕН='elf', сеть_ЗНАЧЕН=True, Память_средний=None):
-        self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
-        Каталог_ЗНАЧЕН = Path(self.임시.name)
+        self.временноеЗначение = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
+        Каталог_ЗНАЧЕН = Path(self.временноеЗначение.name)
         self.LOG_ЗАПИСЬ = bytearray()
-        self.직렬 = socket.socket(socket.AF_UNIX)
+        self.последовательноеЗначение = socket.socket(socket.AF_UNIX)
         self.монитор_ЗНАЧЕН = socket.socket(socket.AF_UNIX)
-        직렬경로, монитор_путь = Каталог_ЗНАЧЕН / 'serial.sock', Каталог_ЗНАЧЕН / 'monitor.sock'
+        путьПоследовательногоУстройства, монитор_путь = Каталог_ЗНАЧЕН / 'serial.sock', Каталог_ЗНАЧЕН / 'monitor.sock'
         команда = ['qemu-system-i386', '-m', '64M', '-display', 'none', '-no-reboot', '-S',
-                '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
+                '-serial', 'unix:' + str(путьПоследовательногоУстройства) + ',server,nowait',
                 '-monitor', 'unix:' + str(монитор_путь) + ',server,nowait']
         команда += ['-netdev', 'user,id=net0', '-device', 'rtl8139,netdev=net0'] if сеть_ЗНАЧЕН else ['-net', 'none']
         команда += ['-kernel', str(путь)] if Вид_ЗНАЧЕН == 'elf' else ['-cdrom', str(путь), '-boot', 'd']
@@ -32,45 +32,45 @@ class VM:
             команда += ['-drive', 'file=' + str(Память_средний) + ',format=raw,if=ide,index=0']
         self.Процесс_ЗНАЧЕН = subprocess.Popen(команда, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         try:
-            끝 = time.monotonic() + 10
-            while not (직렬경로.exists() and монитор_путь.exists()):
+            конец = time.monotonic() + 10
+            while not (путьПоследовательногоУстройства.exists() and монитор_путь.exists()):
                 if self.Процесс_ЗНАЧЕН.poll() is not None:
                     raise AssertionError(self.Процесс_ЗНАЧЕН.stderr.read().decode())
-                if time.monotonic() > 끝: raise AssertionError('QEMU запустить значение_времени 초과')
+                if time.monotonic() > конец: raise AssertionError('QEMU запустить значение_времени 초과')
                 time.sleep(0.03)
-            self.직렬.connect(str(직렬경로))
+            self.последовательноеЗначение.connect(str(путьПоследовательногоУстройства))
             self.монитор_ЗНАЧЕН.connect(str(монитор_путь))
-            self.직렬.setblocking(False)
+            self.последовательноеЗначение.setblocking(False)
             self.монитор_ЗНАЧЕН.sendall(b'cont\n')
             self.состояние_ожидания('jkoros> ')
         except BaseException:
             self.Закрыть()
             raise
 
-    def состояние_ожидания(self, 문구, запустить=0, 제한=15):
-        끝 = time.monotonic() + 제한
-        while time.monotonic() < 끝:
-            if 문구.encode() in self.LOG_ЗАПИСЬ[запустить:]:
+    def состояние_ожидания(self, текстоваяФраза, запустить=0, предельноеЗначение=15):
+        конец = time.monotonic() + предельноеЗначение
+        while time.monotonic() < конец:
+            if текстоваяФраза.encode() in self.LOG_ЗАПИСЬ[запустить:]:
                 return self.LOG_ЗАПИСЬ[запустить:].decode('utf-8', 'replace')
-            Чтение, _, _ = select.select([self.직렬], [], [], 0.1)
+            Чтение, _, _ = select.select([self.последовательноеЗначение], [], [], 0.1)
             if Чтение:
-                данные = self.직렬.recv(65536)
+                данные = self.последовательноеЗначение.recv(65536)
                 if not данные: break
                 self.LOG_ЗАПИСЬ.extend(данные)
             if self.Процесс_ЗНАЧЕН.poll() is not None: break
-        raise AssertionError('минутку_ЗНАЧЕН сбой_ЗНАЧЕН: ' + 문구 + '\n' + self.LOG_ЗАПИСЬ.decode('utf-8', 'replace'))
+        raise AssertionError('минутку_ЗНАЧЕН сбой_ЗНАЧЕН: ' + текстоваяФраза + '\n' + self.LOG_ЗАПИСЬ.decode('utf-8', 'replace'))
 
-    def команда(self, строка_ЗНАЧЕН, 기대):
+    def команда(self, строка_ЗНАЧЕН, ожидание):
         запустить = len(self.LOG_ЗАПИСЬ)
-        self.직렬.sendall((строка_ЗНАЧЕН + '\n').encode())
+        self.последовательноеЗначение.sendall((строка_ЗНАЧЕН + '\n').encode())
         результат = self.состояние_ожидания('jkoros> ', запустить)
-        for 문구 in 기대:
-            assert 문구 in результат, (строка_ЗНАЧЕН, 문구, результат)
+        for текстоваяФраза in ожидание:
+            assert текстоваяФраза in результат, (строка_ЗНАЧЕН, текстоваяФраза, результат)
         assert 'PANIC' not in результат, результат
         return результат
 
     def Закрыть(self):
-        self.직렬.close()
+        self.последовательноеЗначение.close()
         self.монитор_ЗНАЧЕН.close()
         if self.Процесс_ЗНАЧЕН.poll() is None:
             self.Процесс_ЗНАЧЕН.terminate()
@@ -79,11 +79,11 @@ class VM:
                 self.Процесс_ЗНАЧЕН.kill()
                 self.Процесс_ЗНАЧЕН.wait()
         self.Процесс_ЗНАЧЕН.communicate()
-        self.임시.cleanup()
+        self.временноеЗначение.cleanup()
 
 
-def 보호커널(Каталог_ЗНАЧЕН):
-    사례들 = {
+def защищённоеЯдро(Каталог_ЗНАЧЕН):
+    списокВариантовВыбора = {
         'badmem': 'movl $7, 0x00100000',
         'badport': 'movw $0x3f8, %dx\noutb %al, %dx',
         'spin': '1: jmp 1b',
@@ -137,26 +137,26 @@ def 보호커널(Каталог_ЗНАЧЕН):
         negative: .long -1
         ''',
     }
-    항목들 = ['hello=' + str(позиция / 'build/apps/hello.elf')]
-    for Название, контент_ЗНАЧЕН in 사례들.items():
+    списокЗаписей = ['hello=' + str(позиция / 'build/apps/hello.elf')]
+    for Название, контент_ЗНАЧЕН in списокВариантовВыбора.items():
         исходныйКод = Каталог_ЗНАЧЕН / (Название + '.s')
         исходныйКод.write_text('.code32\n.text\n.globl _start\n_start:\n' + контент_ЗНАЧЕН +
                        '\nmovl $99,%ebx\nxorl %eax,%eax\nint $0x80\n.section .note.GNU-stack,"",@progbits\n')
         subprocess.run(['as', '--32', '-o', str(Каталог_ЗНАЧЕН / (Название + '.o')), str(исходныйКод)], check=True)
         subprocess.run(['ld', '-m', 'elf_i386', '-T', str(позиция.parent / 'compiler/пользователь_канал_Макет.ld'),
                         '-o', str(Каталог_ЗНАЧЕН / (Название + '.elf')), str(Каталог_ЗНАЧЕН / (Название + '.o'))], check=True)
-        항목들.append(Название + '=' + str(Каталог_ЗНАЧЕН / (Название + '.elf')))
+        списокЗаписей.append(Название + '=' + str(Каталог_ЗНАЧЕН / (Название + '.elf')))
     ИТ_службы_обычный = bytearray((позиция / 'build/apps/hello.elf').read_bytes())
-    변형들 = {}
-    неверный_KR = bytearray(ИТ_службы_обычный); неверный_KR[0] = 0; 변형들['badelf'] = неверный_KR
-    неверный_KR = bytearray(ИТ_службы_обычный); struct.pack_into('<I', неверный_KR, 24, 0x00100000); 변형들['badentry'] = неверный_KR
-    неверный_KR = bytearray(ИТ_службы_обычный); struct.pack_into('<I', неверный_KR, 28, 0x7fffffff); 변형들['badtable'] = неверный_KR
+    списокВариантов = {}
+    неверный_KR = bytearray(ИТ_службы_обычный); неверный_KR[0] = 0; списокВариантов['badelf'] = неверный_KR
+    неверный_KR = bytearray(ИТ_службы_обычный); struct.pack_into('<I', неверный_KR, 24, 0x00100000); списокВариантов['badentry'] = неверный_KR
+    неверный_KR = bytearray(ИТ_службы_обычный); struct.pack_into('<I', неверный_KR, 28, 0x7fffffff); списокВариантов['badtable'] = неверный_KR
     неверный_KR = bytearray(ИТ_службы_обычный); таблица_подстановки = struct.unpack_from('<I', неверный_KR, 28)[0]
-    struct.pack_into('<I', неверный_KR, таблица_подстановки + 20, 0x7fffffff); 변형들['badsize'] = неверный_KR
-    for Название, данные in 변형들.items():
+    struct.pack_into('<I', неверный_KR, таблица_подстановки + 20, 0x7fffffff); списокВариантов['badsize'] = неверный_KR
+    for Название, данные in списокВариантов.items():
         файл = Каталог_ЗНАЧЕН / (Название + '.elf'); файл.write_bytes(данные)
-        항목들.append(Название + '=' + str(файл))
-    subprocess.run([sys.executable, str(позиция / 'инструменты/BIND_участник.py'), '-o', str(Каталог_ЗНАЧЕН / 'apps.bin')] + 항목들, check=True)
+        списокЗаписей.append(Название + '=' + str(файл))
+    subprocess.run([sys.executable, str(позиция / 'инструменты/BIND_участник.py'), '-o', str(Каталог_ЗНАЧЕН / 'apps.bin')] + списокЗаписей, check=True)
     исходныйКод = Каталог_ЗНАЧЕН / 'apps.s'
     исходныйКод.write_text('.section .rodata.apps,"a"\n.globl app_blob_start,app_blob_end\napp_blob_start:\n.incbin "' +
                    str(Каталог_ЗНАЧЕН / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')
@@ -167,7 +167,7 @@ def 보호커널(Каталог_ЗНАЧЕН):
     return ядро_ЗНАЧЕН
 
 
-def 실행():
+def ВыполнитьСистемнуюКоманду():
     результат = {}
     сервер_ЗНАЧЕН = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     сервер_ЗНАЧЕН.bind(('127.0.0.1', 0))
@@ -212,15 +212,15 @@ def 실행():
             компьютер_5eb260fa.команда('run hello', ['USER MODE ring 3', 'Exit: 0'])
             результат['no_nic'] = компьютер_5eb260fa.LOG_ЗАПИСЬ.decode()
         finally: компьютер_5eb260fa.Закрыть()
-        with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as 임시:
-            компьютер_5eb260fa = VM(보호커널(Path(임시)), сеть_ЗНАЧЕН=False)
+        with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as временноеЗначение:
+            компьютер_5eb260fa = VM(защищённоеЯдро(Path(временноеЗначение)), сеть_ЗНАЧЕН=False)
             try:
                 for Название, Состояние_ЗНАЧЕН in [('badmem', 142), ('badport', 141), ('badptr', 0), ('badfile', 0), ('fault', 134),
                                    ('spin', 124), ('badelf', -8), ('badentry', -8), ('badtable', -8), ('badsize', -8)]:
                     компьютер_5eb260fa.команда('run ' + Название, ['Exit: ' + str(Состояние_ЗНАЧЕН)])
                     компьютер_5eb260fa.команда('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 результат['protection'] = компьютер_5eb260fa.LOG_ЗАПИСЬ.decode()
-                print('PASS: пространство_пользователя Память_данные/аппаратный_порт 격리, 잘못된 указатель/ELF, CPU исключение, 무한 спринт_ЗНАЧЕН 제한', flush=True)
+                print('PASS: пространство_пользователя Память_данные/аппаратный_порт 격리, 잘못된 указатель/ELF, CPU исключение, 무한 спринт_ЗНАЧЕН предельноеЗначение', flush=True)
             finally:
                 (позиция / 'build/Защита_тест-last.log').write_bytes(компьютер_5eb260fa.LOG_ЗАПИСЬ)
                 компьютер_5eb260fa.Закрыть()
@@ -233,4 +233,4 @@ def 실행():
 
 
 if __name__ == '__main__':
-    실행()
+    ВыполнитьСистемнуюКоманду()

@@ -18,13 +18,13 @@ public final class Workspace {
     private final JTextField Paad = new JTextField("source.java", 26);
     private final JTextField Naam = new JTextField("source", 15);
     private final JTextField arguments = new JTextField(25);
-    private final Properties messages = new Properties();
+    private final Properties Alle_systeemberichte = new Properties();
     private final Path Map = Paths.get(System.getProperty("user.home"), "workspace");
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private volatile Process process;
 
     private String label(String key) {
-        return messages.getProperty(key, key);
+        return Alle_systeemberichte.getProperty(key, key);
     }
 
     private void append(String Teks) {
@@ -110,7 +110,7 @@ public final class Workspace {
         catch (Exception exception) { Faeler(exception); }
     }
 
-    private void choose() {
+    private void Kees_e_bestandj() {
         JFileChooser chooser = new JFileChooser(Map.toFile());
         if (chooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION) {
             Paad.setText(chooser.getSelectedFile().getAbsolutePath());
@@ -120,7 +120,7 @@ public final class Workspace {
 
     private void initialize() {
         try (Reader reader = new InputStreamReader(Workspace.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
-            messages.load(reader);
+            Alle_systeemberichte.load(reader);
             Files.createDirectories(Map);
         } catch (Exception exception) { throw new IllegalStateException(exception); }
         window.setTitle(label("workspace") + " · WorldOS " + label("identity"));
@@ -138,14 +138,14 @@ public final class Workspace {
         JPanel Besjtandj = new JPanel(new FlowLayout(FlowLayout.LEADING));
         Besjtandj.add(new JLabel(label("file"))); Besjtandj.add(Paad);
         Peniel.add(Besjtandj);
-        JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        button(toolbar, "open", () -> choose());
-        button(toolbar, "save", () -> Opsjlaon());
-        button(toolbar, "compile", () -> compile(false));
-        button(toolbar, "run", () -> compile(true));
-        button(toolbar, "stop", () -> Sjtop());
-        button(toolbar, "terminal", () -> terminal());
-        Peniel.add(toolbar);
+        JPanel Bewèrkingswèrkbalk = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        button(Bewèrkingswèrkbalk, "open", () -> Kees_e_bestandj());
+        button(Bewèrkingswèrkbalk, "save", () -> Opsjlaon());
+        button(Bewèrkingswèrkbalk, "compile", () -> compile(false));
+        button(Bewèrkingswèrkbalk, "run", () -> compile(true));
+        button(Bewèrkingswèrkbalk, "stop", () -> Sjtop());
+        button(Bewèrkingswèrkbalk, "terminal", () -> terminal());
+        Peniel.add(Bewèrkingswèrkbalk);
         JPanel Insjtèllinge = new JPanel(new FlowLayout(FlowLayout.LEADING));
         Insjtèllinge.add(new JLabel(label("class"))); Insjtèllinge.add(Naam);
         Insjtèllinge.add(new JLabel(label("arguments"))); Insjtèllinge.add(arguments);

@@ -26,7 +26,7 @@ static unsigned char lähettää_data[32768];
 static unsigned 송신앞자리, 송신개수;
 static uint32_t SAATU_HINTA_datagrammi_LASKE, 보낸전문수, SAATU_HINTA_tavu_LASKE, 보낸바이트수, 버린전문수;
 typedef struct {
-    int TYYPPI_alue, saada_portti, tietojärjestelmät_Odottaa, 연결됨, Tiedosto_lopettaa_puhelu, VIRHE;
+    int TYYPPI_alue, saada_portti, tietojärjestelmät_Odottaa, Yhdistetty, Tiedosto_lopettaa_puhelu, VIRHE;
     struct tcp_pcb *yhteys_ohjain;
     struct udp_pcb *datagrammi_ohjain;
     unsigned etukamera_merkintä, merkintä_LASKE;
@@ -86,13 +86,13 @@ static err_t 수신됨(void *부가인수, struct tcp_pcb *lähettäminen_ohjain
 }
 static void 실패여부(void *부가인수, err_t VIRHE) { vastake_päätepiste_3db661a2 *merkkijono_data = 부가인수; merkkijono_data->yhteys_ohjain = 0; merkkijono_data->VIRHE = virhenumero(VIRHE); }
 static void 되부름목록(vastake_päätepiste_3db661a2 *merkkijono_data) { tcp_arg(merkkijono_data->yhteys_ohjain, merkkijono_data); tcp_recv(merkkijono_data->yhteys_ohjain, 수신됨); tcp_err(merkkijono_data->yhteys_ohjain, 실패여부); }
-static err_t 연결됨(void *부가인수, struct tcp_pcb *lähettäminen_ohjain_Esto, err_t VIRHE) {
-    vastake_päätepiste_3db661a2 *merkkijono_data = 부가인수; (void)lähettäminen_ohjain_Esto; if (VIRHE) merkkijono_data->VIRHE = virhenumero(VIRHE); else merkkijono_data->연결됨 = 1; return ERR_OK;
+static err_t Yhdistetty(void *부가인수, struct tcp_pcb *lähettäminen_ohjain_Esto, err_t VIRHE) {
+    vastake_päätepiste_3db661a2 *merkkijono_data = 부가인수; (void)lähettäminen_ohjain_Esto; if (VIRHE) merkkijono_data->VIRHE = virhenumero(VIRHE); else merkkijono_data->Yhdistetty = 1; return ERR_OK;
 }
 static err_t 연결받음(void *부가인수, struct tcp_pcb *lähettäminen_ohjain_Esto, err_t VIRHE) {
     vastake_päätepiste_3db661a2 *pää = 부가인수; if (VIRHE) return VIRHE;
     int Tiedosto_kahva = 예약하기(1); if (Tiedosto_kahva < 0) return ERR_MEM;
-    vastake_päätepiste_3db661a2 *merkkijono_data = &통신끝점들[Tiedosto_kahva]; merkkijono_data->yhteys_ohjain = lähettäminen_ohjain_Esto; merkkijono_data->연결됨 = 1; merkkijono_data->tietojärjestelmät_Odottaa = (int)(pää - 통신끝점들);
+    vastake_päätepiste_3db661a2 *merkkijono_data = &통신끝점들[Tiedosto_kahva]; merkkijono_data->yhteys_ohjain = lähettäminen_ohjain_Esto; merkkijono_data->Yhdistetty = 1; merkkijono_data->tietojärjestelmät_Odottaa = (int)(pää - 통신끝점들);
     merkkijono_data->vertaissolmu_OSOITE = lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(&lähettäminen_ohjain_Esto->remote_ip))); merkkijono_data->vertaissolmu_päätepiste_numero = lähettäminen_ohjain_Esto->remote_port;
     되부름목록(merkkijono_data); return ERR_OK;
 }
@@ -131,12 +131,12 @@ int NET_kuunnella(int Tiedosto_kahva) {
 int NET_YHDISTÄ(int Tiedosto_kahva, uint32_t OSOITE, unsigned portin_numero) {
     vastake_päätepiste_3db661a2 *merkkijono_data = noutaa_ARVO(Tiedosto_kahva); if (!merkkijono_data || merkkijono_data->TYYPPI_alue != 1) return -9;
     if (merkkijono_data->VIRHE) return merkkijono_data->VIRHE;
-    if (merkkijono_data->연결됨) return 0;
+    if (merkkijono_data->Yhdistetty) return 0;
     if (merkkijono_data->vertaissolmu_päätepiste_numero) return -115;
     if (!portin_numero || portin_numero > 65535 || !OSOITE) return -22;
     ip_addr_t Internet_osoite; ip_addr_set_ip4_u32(&Internet_osoite, lwip_htonl(OSOITE));
     merkkijono_data->vertaissolmu_OSOITE = OSOITE; merkkijono_data->vertaissolmu_päätepiste_numero = portin_numero;
-    err_t 보조항목 = tcp_connect(merkkijono_data->yhteys_ohjain, &Internet_osoite, portin_numero, 연결됨); return 보조항목 ? virhenumero(보조항목) : -115;
+    err_t 보조항목 = tcp_connect(merkkijono_data->yhteys_ohjain, &Internet_osoite, portin_numero, Yhdistetty); return 보조항목 ? virhenumero(보조항목) : -115;
 }
 int NET_hyväksyä(int Tiedosto_kahva) {
     vastake_päätepiste_3db661a2 *merkkijono_data = noutaa_ARVO(Tiedosto_kahva); if (!merkkijono_data || !merkkijono_data->saada_portti) return -22;
@@ -152,7 +152,7 @@ int NET_lukea(int Tiedosto_kahva, void *data, unsigned kohde_LASKE) {
 }
 int NET_kirjoitus(int Tiedosto_kahva, const void *data, unsigned kohde_LASKE) {
     vastake_päätepiste_3db661a2 *merkkijono_data = noutaa_ARVO(Tiedosto_kahva); if (!merkkijono_data || merkkijono_data->TYYPPI_alue != 1) return -9;
-    if (merkkijono_data->VIRHE) return merkkijono_data->VIRHE; if (!merkkijono_data->yhteys_ohjain || !merkkijono_data->연결됨) return -107;
+    if (merkkijono_data->VIRHE) return merkkijono_data->VIRHE; if (!merkkijono_data->yhteys_ohjain || !merkkijono_data->Yhdistetty) return -107;
     if (!kohde_LASKE) return 0; if (kohde_LASKE > tcp_sndbuf(merkkijono_data->yhteys_ohjain)) kohde_LASKE = tcp_sndbuf(merkkijono_data->yhteys_ohjain);
     if (!kohde_LASKE) return -11; if (kohde_LASKE > 1024) kohde_LASKE = 1024;
     err_t 보조항목 = tcp_write(merkkijono_data->yhteys_ohjain, data, kohde_LASKE, TCP_WRITE_FLAG_COPY); if (보조항목) return virhenumero(보조항목);
@@ -233,7 +233,7 @@ uint32_t lukea_verkko_tila(unsigned merkintä_ARVO_962f286b, unsigned INDEKSI) {
     if (merkintä_ARVO_962f286b == 11) return verkko_portin_numero(INDEKSI);
     if (merkintä_ARVO_962f286b == 12) return lopettaa_puhelu_piste->vertaissolmu_OSOITE;
     if (merkintä_ARVO_962f286b == 13) return lopettaa_puhelu_piste->vertaissolmu_päätepiste_numero;
-    if (merkintä_ARVO_962f286b == 14) return lopettaa_puhelu_piste->saada_portti ? 1 : lopettaa_puhelu_piste->Tiedosto_lopettaa_puhelu ? 3 : lopettaa_puhelu_piste->VIRHE ? 4 : lopettaa_puhelu_piste->연결됨 ? 2 : 0;
+    if (merkintä_ARVO_962f286b == 14) return lopettaa_puhelu_piste->saada_portti ? 1 : lopettaa_puhelu_piste->Tiedosto_lopettaa_puhelu ? 3 : lopettaa_puhelu_piste->VIRHE ? 4 : lopettaa_puhelu_piste->Yhdistetty ? 2 : 0;
     if (merkintä_ARVO_962f286b == 15) return lopettaa_puhelu_piste->merkintä_LASKE;
     if (merkintä_ARVO_962f286b == 16) {
         const ip_addr_t *OSOITE = lopettaa_puhelu_piste->TYYPPI_alue == 1 && lopettaa_puhelu_piste->yhteys_ohjain ? &lopettaa_puhelu_piste->yhteys_ohjain->local_ip :
@@ -309,3 +309,20 @@ int lukea_vastaus_testi(unsigned merkintä_ARVO_962f286b) {
     통신망살피기();
     return merkintä_ARVO_962f286b == 0 ? vastaus_Tila : merkintä_ARVO_962f286b == 1 ? (int)vasteaika : merkintä_ARVO_962f286b == 2 ? (int)vastaus_JONO : -22;
 }
+
+extern __typeof__(Luo_vastake_päätepiste) net_socket __attribute__((alias("Luo_vastake_päätepiste")));
+extern __typeof__(NET_BIND) net_bind __attribute__((alias("NET_BIND")));
+extern __typeof__(NET_YHDISTÄ) net_connect __attribute__((alias("NET_YHDISTÄ")));
+extern __typeof__(NET_hyväksyä) net_accept __attribute__((alias("NET_hyväksyä")));
+extern __typeof__(NET_kirjoitus) net_write __attribute__((alias("NET_kirjoitus")));
+extern __typeof__(NET_kuunnella) net_listen __attribute__((alias("NET_kuunnella")));
+extern __typeof__(NET_lukea) net_read __attribute__((alias("NET_lukea")));
+extern __typeof__(NET_vertaissolmu_OSOITE) net_peer_address __attribute__((alias("NET_vertaissolmu_OSOITE")));
+extern __typeof__(Sulje_verkko) net_close __attribute__((alias("Sulje_verkko")));
+extern __typeof__(Valmistele_verkko) network_init __attribute__((alias("Valmistele_verkko")));
+extern __typeof__(lähettää_datagrammi) net_sendto __attribute__((alias("lähettää_datagrammi")));
+extern __typeof__(saada_datagrammi) net_recvfrom __attribute__((alias("saada_datagrammi")));
+extern __typeof__(verkko_portin_numero) net_port __attribute__((alias("verkko_portin_numero")));
+extern __typeof__(vertaissolmu_portin_numero) net_peer_port __attribute__((alias("vertaissolmu_portin_numero")));
+extern __typeof__(통신망살피기) network_poll __attribute__((alias("통신망살피기")));
+extern __typeof__(통신주소재사용) net_reuse __attribute__((alias("통신주소재사용")));

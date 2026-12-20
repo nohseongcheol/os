@@ -296,12 +296,12 @@ public final class Soubor_popisovač_Správce {
         }
         int VÝSLEDEK = Automaticky_vázat(popisovač_HODNOTA);
         if (VÝSLEDEK < 0) return VÝSLEDEK;
-        int Spustit_2 = mobilní_HODNOTA.밀리초();
+        int Spustit_2 = mobilní_HODNOTA.milisekunda();
         while (true) {
             VÝSLEDEK = síť_Štos.dostat(síť_úchyt[popisovač_HODNOTA], přenos_data, 1024, 0);
             if (VÝSLEDEK != -11) break;
             if ((Nastavení & 64) != 0 || (otevřít_Nastavení[popisovač_HODNOTA] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[popisovač_HODNOTA] > 0 && mobilní_HODNOTA.밀리초() - Spustit_2 >= 수신대기밀리초[popisovač_HODNOTA]) return -11;
+            if (수신대기밀리초[popisovač_HODNOTA] > 0 && mobilní_HODNOTA.milisekunda() - Spustit_2 >= 수신대기밀리초[popisovač_HODNOTA]) return -11;
             if (mobilní_HODNOTA.사용자남은밀리초() <= 10) return -11;
             mobilní_HODNOTA.잠시양보();
         }
@@ -326,11 +326,11 @@ public final class Soubor_popisovač_Správce {
         spuštění_Správce.zápis_číslo(délka_ODKAZ, 16);
         return 0;
     }
-    static int sada_dostat_TIMEOUT(int popisovač_položka, int 밀리초) {
+    static int sada_dostat_TIMEOUT(int popisovač_položka, int milisekunda) {
         int popisovač_HODNOTA = účastník_popisovač(popisovač_položka);
         if (popisovač_HODNOTA < 0) return popisovač_HODNOTA;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[popisovač_HODNOTA] = 밀리초;
+        if (milisekunda < 0 || milisekunda > 2000) return -22;
+        수신대기밀리초[popisovač_HODNOTA] = milisekunda;
         return 0;
     }
 }

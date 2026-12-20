@@ -16,7 +16,7 @@ from 예제되돌림서버 import 되돌림서버
 from gukora_ibwiriza import 기준
 
 
-def test_언어(Ururimi,되돌림서버항목,결과자료):
+def test_ururimi(Ururimi,되돌림서버항목,결과자료):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));파일전송접속번호=임시자원.getsockname()[1]
     Inzira_a7054519=subprocess.Popen(['python3',str(기준/'Ibikoresho/gukora_ibwiriza.py'),'--desktop','--network','--port','0','--ftp-port',str(파일전송접속번호)],
@@ -107,13 +107,13 @@ def test_언어(Ururimi,되돌림서버항목,결과자료):
         elif Ururimi=='c':
             for Izina,전달값,예상결과 in [('출력','', 'C 출력: 안녕하세요 😀'),('Idosiye','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.전문접속번호),'C 네트워크 gusuzuma: UDP 한글')]:
-                gukora_ibwiriza('cc '+Izina+'예제.c -o gukora_ibwiriza','Compiled native ARM64 ELF:')
+                gukora_ibwiriza('cc '+Izina+'Urugero.c -o gukora_ibwiriza','Compiled native ARM64 ELF:')
                 gukora_ibwiriza('./gukora_ibwiriza'+전달값,예상결과)
             gukora_ibwiriza('cc 그래픽예제.c -o gukora_ibwiriza','Compiled native ARM64 ELF:');그림명령='./gukora_ibwiriza'
         else:
             for Izina,전달값,예상결과 in [('출력','','PYTHON 출력: 안녕하세요 😀'),('Idosiye','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.전문접속번호),'PYTHON 네트워크 gusuzuma: UDP 한글')]:
-                gukora_ibwiriza('python '+Izina+'예제.py'+전달값,예상결과)
+                gukora_ibwiriza('python '+Izina+'Urugero.py'+전달값,예상결과)
             그림명령='python 그래픽예제.py'
         Itangira_igishushanyo=Itangira_Ofuseti(그림명령)
         Umwandiko=수신하기('그림을 확인한 Ikibanza_agaciro Enter를 누르세요.\r\n'.encode(),Itangira_igishushanyo)
@@ -130,7 +130,7 @@ def test_언어(Ururimi,되돌림서버항목,결과자료):
         assert 'exit 0' in 수신하기(b'jkoros-native> ',Itangira_igishushanyo)
         if Ururimi=='java':
             Itangira_idirishya=Itangira_Ofuseti('java 창예제')
-            수신하기('GUI 예제 Gutegura: 창예제'.encode(),Itangira_idirishya)
+            수신하기('GUI Urugero Gutegura: 창예제'.encode(),Itangira_idirishya)
             def gukanda_agaciro(가로,세로):
                 for buto in (1,0):umukiriya.sendall(struct.pack('>BBHH',5,buto,가로,세로))
             time.sleep(.3)
@@ -176,7 +176,7 @@ def ihuriro():
     try:
         with 되돌림서버() as 되돌림서버항목:
             for Ururimi in ('java','c','python'):
-                test_언어(Ururimi,되돌림서버항목,결과자료);iyemeza_raporo['languages'].append(Ururimi)
+                test_ururimi(Ururimi,되돌림서버항목,결과자료);iyemeza_raporo['languages'].append(Ururimi)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert 되돌림서버항목.수신됨==[(icyiciro_agaciro,amakurushingiro.encode()) for icyiciro_agaciro,amakurushingiro in 예상결과],되돌림서버항목.수신됨
             iyemeza_raporo['host_network_payloads']=[{'protocol':icyiciro_agaciro,'text':amakurushingiro.decode()} for icyiciro_agaciro,amakurushingiro in 되돌림서버항목.수신됨]

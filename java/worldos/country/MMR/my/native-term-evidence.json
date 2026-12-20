@@ -6,7 +6,16 @@
     "WorldOS native/terms.py (current implementation roles)"
   ],
   "review": "Native-speaker review pending; proposals are not official standard terminology.",
-  "lexical_evidence": [],
+  "lexical_evidence": [
+    {
+      "lexeme": "စက်",
+      "role": "machine-level routines",
+      "reference": "https://www.burmalibrary.org/docs21/Language/Jenny-2015-Foreign_influence_in_the_Burmese_language-en.pdf#page=7",
+      "verified": "historical linguistic study",
+      "historical_etymology": "Mathias Jenny connects Burmese cak, used for an engine or machine, with Pali cakka meaning wheel or circle.",
+      "compound_status": "modern function-based project proposal"
+    }
+  ],
   "thread_example": {
     "name": "작업가닥",
     "meaning": "An independently scheduled execution sequence; current kernel schedules cooperatively.",
@@ -59,5 +68,518 @@
   "java_prose": {
     "revision": "1812699f83db1b359c217ad68e3ce7b439619cf1c8a678f9af0c3cc438b7afee",
     "scope": "Explicit whole-sentence Java translations; other prose remains pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "COSL배포": "COSLဖြန့်ချိမှု",
+      "COSL배포안내": "COSLဖြန့်ချိရေးလမ်းညွှန်",
+      "Codex설치검토": "Codexတပ်ဆင်မှုသုံးသပ်ချက်",
+      "개발규약": "ဆော့ဖ်ဝဲရေးသားရေးခေါင်းစီးများ",
+      "개발꾸러미내보내기": "ဖွံ့ဖြိုးရေးကိရိယာစုထုတ်ယူ",
+      "개발꾸러미번역": "ဖွံ့ဖြိုးရေးကိရိယာစုဖြင့်ပြုစု",
+      "검증정리": "စစ်ဆေးချက်အနှစ်ချုပ်",
+      "규격이름근거": "စံအမည်အထောက်အထား",
+      "글쇠": "ခလုတ်နှိပ်ချက်",
+      "기계함수": "စက်အဆင့်လုပ်ဆောင်ချက်များ",
+      "기반": "အခြေခံလုပ်ငန်းများ",
+      "꾸러미중계": "အထုပ်လက်ဆင့်ကမ်း",
+      "다시연결": "ပြန်လည်ချိတ်ဆက်တည်ဆောက်ခြင်း",
+      "되돌림시험서버": "ပြန်ပို့စမ်းသပ်ဆာဗာ",
+      "두벌식표": "ကိုရီးယားနှစ်စုကီးဘုတ်ဇယား",
+      "라이선스검토": "လိုင်စင်သုံးသပ်ချက်",
+      "리눅스ABI": "Linuxဒွိစုံကြားခံစံ",
+      "리눅스시작": "Linuxလုပ်ငန်းဝင်ပေါက်",
+      "리눅스호환": "Linuxနှင့်လိုက်ဖက်မှု",
+      "명명": "အမည်ပေးခြင်း",
+      "명명검사": "အမည်ပေးပုံစစ်ဆေး",
+      "명명원칙": "အမည်ပေးစည်းမျဉ်းများ",
+      "문맥별이름": "အခြေအနေအလိုက်အမည်များ",
+      "미리번역": "ကြိုတင်ပြုစု",
+      "변환시험": "အသွင်ပြောင်းမှုစမ်းသပ်",
+      "보안셸": "လုံခြုံသောအမိန့်ခွံ",
+      "사용자진입": "အသုံးပြုသူအဆင့်ဝင်ပေါက်",
+      "사용자호출규약": "အသုံးပြုသူခေါ်ယူပုံစံ",
+      "생성이름": "ထုတ်လုပ်ထားသောအမည်များ",
+      "수거저장기": "မှတ်ဉာဏ်ပြန်သိမ်းရေးရက်ဂျစ်စတာများ",
+      "시작지원": "စတင်လည်ပတ်ရေးအထောက်အကူ",
+      "식별자변환": "သင်္ကေတအမည်ပြောင်းလဲမှု",
+      "실행계층과외부통신점검": "လည်ပတ်မှုနှင့်ပြင်ပဆက်သွယ်ရေးစစ်ဆေး",
+      "실행계층점검": "လည်ပတ်မှုအလွှာစစ်ဆေး",
+      "실행파일규약": "လုပ်ဆောင်ဖိုင်ဖွဲ့စည်းပုံစံ",
+      "암호기반": "ဝှက်စာလုပ်ငန်းအခြေခံ",
+      "엑스기계함수": "x86စက်အဆင့်လုပ်ဆောင်ချက်များ",
+      "용어대응": "ဝေါဟာရတွဲဖက်ဇယား",
+      "운영체제호출": "လည်ပတ်စနစ်ဆိုင်ရာခေါ်ယူမှုများ",
+      "원격한글시험": "အဝေးမှဟန်ဂုစာရိုက်စမ်းသပ်",
+      "유선망": "ကြိုးသုံးကွန်ရက်",
+      "유선망시험": "ကြိုးသုံးကွန်ရက်စမ်းသပ်",
+      "이식": "စနစ်သစ်သို့ပြောင်းရွှေ့ခြင်း",
+      "재연결": "အဆုံးမှတ်ပြန်ချိတ်",
+      "재연결시험": "အဆုံးမှတ်ပြန်ချိတ်မှုစမ်းသပ်",
+      "제이코로스모듈": "JKorOSမော်ဂျူး",
+      "직접호출검사": "တိုက်ရိုက်ခေါ်ယူမှုစစ်ဆေး",
+      "창크기시험": "ဝင်းဒိုးအရွယ်ပြောင်းမှုစမ်းသပ်",
+      "통신규약": "ကွန်ရက်ဒွိစုံကြားခံစံ",
+      "통신종단점": "ဆက်သွယ်ရေးအဆုံးမှတ်",
+      "파일규약": "ဖိုင်ဒွိစုံကြားခံစံ",
+      "파일규약시험": "ဖိုင်ဒွိစုံကြားခံစံစမ်းသပ်",
+      "파일보존시험": "ဖိုင်တည်မြဲမှုစမ်းသပ်",
+      "파일전송시험": "ဖိုင်ပို့လွှဲမှုစမ်းသပ်",
+      "파일호출": "ဖိုင်ဆိုင်ရာခေါ်ယူမှုများ",
+      "한국어오류시험": "ကိုရီးယားစာအမှားစမ်းသပ်",
+      "호출규약": "ခေါ်ယူပုံစံ",
+      "화면갱신": "မျက်နှာပြင်အသစ်ပြ",
+      "화면갱신시험": "မျက်နှာပြင်အသစ်ပြမှုစမ်းသပ်",
+      "화면규약": "မျက်နှာပြင်ဒွိစုံကြားခံစံ",
+      "화면요소시험": "မျက်နှာပြင်အစိတ်အပိုင်းစမ်းသပ်",
+      "넷째": "စတုတ္ထ",
+      "다섯째": "ပဉ္စမ",
+      "셋째": "တတိယ",
+      "한쌍": "ဒွေးဘော်",
+      "방향": "ဘက်",
+      "붙여넣기": "ပွားယူပါ",
+      "여백": "ဘေးမျဉ်း",
+      "지금": "ယခု",
+      "간격": "နေရာလပ်",
+      "계승": "ဖက်တိုရီရယ်",
+      "매크로": "မက်ခရို",
+      "무시": "ဂရုမစိုက်ပါ",
+      "서식": "စီစဉ်_ဖွဲ့စည်းမှု_ပုံစံ",
+      "선택사항": "ရွေးပိုင်ခွင့်များ",
+      "수정": "အထူးပြုခြင်း",
+      "줄간격": "လိုင်း_နေရာလပ်"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "အလယ်",
+      "wikt/middle"
+    ],
+    "간격": [
+      "နေရာလပ်",
+      "ui/libreoffice/e94cca7ab8b39a8e"
+    ],
+    "값": [
+      "တန်ဖိုး",
+      "mw/redirect-value"
+    ],
+    "거리": [
+      "အကွာအဝေး",
+      "wikt/distance"
+    ],
+    "계승": [
+      "ဖက်တိုရီရယ်",
+      "ui/libreoffice/311a447e7f828ad1"
+    ],
+    "기호": [
+      "သင်္ကေတ",
+      "wikt/symbol",
+      {
+        "entry_language_code": "my",
+        "form": "saṅketa",
+        "language": "pi",
+        "relation": "borrowed"
+      }
+    ],
+    "길이": [
+      "အလျား",
+      "wd/P2043"
+    ],
+    "넷째": [
+      "စတုတ္ထ",
+      "wikt/fourth",
+      {
+        "entry_language": "Burmese",
+        "form": "catuttha",
+        "language": "pi",
+        "relation": "borrowed"
+      }
+    ],
+    "다섯째": [
+      "ပဉ္စမ",
+      "wikt/fifth",
+      {
+        "entry_language": "Burmese",
+        "form": "pañcama",
+        "language": "pi",
+        "relation": "borrowed"
+      }
+    ],
+    "동작": [
+      "လှုပ်ရှားမှု",
+      "ui/gtk/31c4e9becb1436f8"
+    ],
+    "매크로": [
+      "မက်ခရို",
+      "ui/libreoffice/a823835237b3aa2f"
+    ],
+    "무시": [
+      "ဂရုမစိုက်ပါ",
+      "ui/libreoffice/e61d92fa4781193b"
+    ],
+    "방향": [
+      "ဘက်",
+      "wikt-native/Burmese",
+      {
+        "entry_language": "Burmese",
+        "form": "bhāga",
+        "language": "pi",
+        "relation": "borrowed"
+      }
+    ],
+    "붙여넣기": [
+      "ပွားယူပါ",
+      "ui/gtk/7fd9d6b85bbfe40b"
+    ],
+    "서식": [
+      "စီစဉ် ဖွဲ့စည်းမှု ပုံစံ",
+      "ui/libreoffice/74ec0397d624d287"
+    ],
+    "선택사항": [
+      "ရွေးပိုင်ခွင့်များ",
+      "ui/libreoffice/61e146fb5d30d33a"
+    ],
+    "셋째": [
+      "တတိယ",
+      "wikt/third",
+      {
+        "entry_language": "Burmese",
+        "form": "tatiya",
+        "language": "pi",
+        "relation": "borrowed"
+      }
+    ],
+    "수정": [
+      "အထူးပြုခြင်း",
+      "ui/libreoffice/c9c4ca6370b242f4"
+    ],
+    "언어": [
+      "ဘာသာစကား",
+      "mw/pagelang-language"
+    ],
+    "여백": [
+      "ဘေးမျဉ်း",
+      "ui/gtk/dfc52eff96d05161"
+    ],
+    "오른쪽": [
+      "ညာ",
+      "wikt/right"
+    ],
+    "원문": [
+      "မူရင်းကုဒ်",
+      "ui/libreoffice/406d822ed797f31f"
+    ],
+    "이름": [
+      "အမည်",
+      "wd/Q82799",
+      {
+        "entry_language": "Burmese",
+        "form": "*r-meŋ",
+        "language": "sit-pro",
+        "relation": "derived"
+      }
+    ],
+    "장치": [
+      "ကိရိယာ",
+      "wikt/device",
+      {
+        "entry_language_code": "my",
+        "form": "kiriyā",
+        "language": "pi",
+        "relation": "borrowed"
+      }
+    ],
+    "정수": [
+      "ကိန်းပြည့်",
+      "wd/Q12503"
+    ],
+    "주소": [
+      "လိပ်စာ",
+      "ui/libreoffice/8e7536b28d6052c3"
+    ],
+    "줄간격": [
+      "လိုင်း နေရာလပ်",
+      "ui/libreoffice/ad92a177b87bc511"
+    ],
+    "지금": [
+      "ယခု",
+      "ui/gtk/14b30289393fb03b"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일": [
+      "ဖိုင်",
+      "wikt/file",
+      {
+        "entry_language_code": "my",
+        "form": "file",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "파일체계": [
+      "ဖိုင်စနစ်",
+      "ui/gtk/beed4b8dd9c53e3d"
+    ],
+    "표": [
+      "ဇယား",
+      "ui/libreoffice/976fe587f6e22673"
+    ],
+    "한쌍": [
+      "ဒွေးဘော်",
+      "wikt/pair",
+      {
+        "entry_language_code": "my",
+        "form": "dvebhāva",
+        "language": "pi",
+        "relation": "borrowed"
+      }
+    ],
+    "확장": [
+      "တိုးချဲ့မှု",
+      "ui/libreoffice/106c083572856f38"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/e94cca7ab8b39a8e": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "ui/libreoffice/311a447e7f828ad1": {
+      "component": "starmath",
+      "context": "RID_FACTX_HELP",
+      "korean": "계승",
+      "msgid": "Factorial",
+      "roles": [
+        "계승"
+      ]
+    },
+    "wikt/symbol": {
+      "url": "https://en.wiktionary.org/wiki/symbol#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wd/P2043": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2043.json",
+      "revision": 2581058780
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/31c4e9becb1436f8": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "동작",
+      "msgid": "Action",
+      "roles": [
+        "동작"
+      ]
+    },
+    "ui/libreoffice/a823835237b3aa2f": {
+      "component": "sc",
+      "context": "erroralerttabpage|actionCB",
+      "korean": "매크로",
+      "msgid": "Macro",
+      "roles": [
+        "매크로"
+      ]
+    },
+    "ui/libreoffice/e61d92fa4781193b": {
+      "component": "vcl",
+      "context": "SV_BUTTONTEXT_IGNORE",
+      "korean": "무시(~I)",
+      "msgid": "~Ignore",
+      "roles": [
+        "무시"
+      ]
+    },
+    "wikt-native/Burmese/ဘက်": {
+      "url": "https://en.wiktionary.org/wiki/%E1%80%98%E1%80%80%E1%80%BA#Burmese",
+      "language": "my"
+    },
+    "ui/gtk/7fd9d6b85bbfe40b": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "붙여넣기(_P)",
+      "msgid": "_Paste",
+      "roles": [
+        "붙여넣기"
+      ]
+    },
+    "ui/libreoffice/74ec0397d624d287": {
+      "component": "sfx2",
+      "context": "STR_GID_FORMAT",
+      "korean": "서식",
+      "msgid": "Format",
+      "roles": [
+        "서식"
+      ]
+    },
+    "ui/libreoffice/61e146fb5d30d33a": {
+      "component": "sc",
+      "context": "SC_OPCODE_AGGREGATE",
+      "korean": "선택 사항",
+      "msgid": "Options",
+      "roles": [
+        "선택사항"
+      ]
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "ui/libreoffice/c9c4ca6370b242f4": {
+      "component": "svx",
+      "context": "chinesedictionary|modify",
+      "korean": "수정(_M)",
+      "msgid": "_Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/gtk/dfc52eff96d05161": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "여백",
+      "msgid": "Margin",
+      "roles": [
+        "여백"
+      ]
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "ui/libreoffice/406d822ed797f31f": {
+      "component": "svtools",
+      "context": "STR_DESCRIPTION_SOURCEFILE",
+      "korean": "원본 코드",
+      "msgid": "Source code",
+      "roles": [
+        "원문"
+      ]
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "wikt/device": {
+      "url": "https://en.wiktionary.org/wiki/device#English"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "ui/libreoffice/8e7536b28d6052c3": {
+      "component": "cui",
+      "context": "optuserpage|label1",
+      "korean": "주소",
+      "msgid": "Address",
+      "roles": [
+        "주소"
+      ]
+    },
+    "ui/libreoffice/ad92a177b87bc511": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "줄 간격",
+      "msgid": "Line spacing",
+      "roles": [
+        "줄간격"
+      ]
+    },
+    "ui/gtk/14b30289393fb03b": {
+      "component": "po",
+      "context": "",
+      "korean": "지금(_N)",
+      "msgid": "_Now",
+      "roles": [
+        "지금"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/file": {
+      "url": "https://en.wiktionary.org/wiki/file#English"
+    },
+    "ui/gtk/beed4b8dd9c53e3d": {
+      "component": "po",
+      "context": "",
+      "korean": "파일시스템",
+      "msgid": "File System",
+      "roles": [
+        "파일체계"
+      ]
+    },
+    "ui/libreoffice/976fe587f6e22673": {
+      "component": "svx",
+      "context": "RID_RSC_TABWIN_PREFIX",
+      "korean": "표",
+      "msgid": "Table",
+      "roles": [
+        "표"
+      ]
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "ui/libreoffice/106c083572856f38": {
+      "component": "desktop",
+      "context": "RID_STR_PACKAGE_BUNDLE",
+      "korean": "확장",
+      "msgid": "Extension",
+      "roles": [
+        "확장"
+      ]
+    }
   }
 }

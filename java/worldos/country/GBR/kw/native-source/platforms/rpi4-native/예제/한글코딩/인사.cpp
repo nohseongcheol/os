@@ -2,12 +2,12 @@
 class 문서관리 {
     int 번호;
 public:
-    문서관리(const char *이름) : 번호(파일열기(이름, 읽고쓰기 | 없으면만들기 | 내용비우기, 0600)) {}
+    문서관리(const char *hanow) : 번호(파일열기(hanow, 읽고쓰기 | 없으면만들기 | 내용비우기, 0600)) {}
     ~문서관리() { if (번호 >= 0) 파일닫기(번호); }
-    입출력결과형 쓰기(const char *자료, 바이트수형 크기) { return 파일자료쓰기(번호, 자료, 크기); }
+    입출력결과형 쓰기(const char *자료, 바이트수형 Myns) { return 파일자료쓰기(번호, 자료, Myns); }
 };
-extern "C" int 사용자시작(int 인수) {
-    (void)인수;
+extern "C" int 사용자시작(int oberadow) {
+    (void)oberadow;
     const char 인사말[] = "C++에서 한글 클래스와 posix-kor 호출\n";
     문서관리 문서("C++인사.txt");
     파일자료쓰기(1, 인사말, sizeof(인사말) - 1);

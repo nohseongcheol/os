@@ -24,7 +24,7 @@ def avama_võrk_48d29d6d(juur_tee, _15_kompilaator, Arhiiv_tööriist, konfigura
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(toodang)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        Täida_käsk([Arhiiv_tööriist, 'rcs', 새라이브러리] + sihtkoht_Failid)
-        새라이브러리.replace(teek)
+        Uus_teek=Path(임시경로)/'libnetwork.a'
+        Täida_käsk([Arhiiv_tööriist, 'rcs', Uus_teek] + sihtkoht_Failid)
+        Uus_teek.replace(teek)
     return teek

@@ -8,22 +8,22 @@ import java.util.List;
 /** ELF32 little-endian laksanakan_perintah 파일의 머리부와 적재 구역을 검증한다. */
 public final class 실행파일적재기 {
     public static final class seksyen_VALUE {
-        private final int 종류;
+        private final int jenis;
         private final int bendera_VALUE;
         private final int e_mel;
         private final int fail_jawatan;
         private final int Saiz;
 
-        seksyen_VALUE(int 종류, int bendera_VALUE, int e_mel, int fail_jawatan, int Saiz) {
-            this.종류 = 종류;
+        seksyen_VALUE(int jenis, int bendera_VALUE, int e_mel, int fail_jawatan, int Saiz) {
+            this.jenis = jenis;
             this.bendera_VALUE = bendera_VALUE;
             this.e_mel = e_mel;
             this.fail_jawatan = fail_jawatan;
             this.Saiz = Saiz;
         }
 
-        public int 종류() {
-            return 종류;
+        public int jenis() {
+            return jenis;
         }
 
         public int bendera_VALUE() {
@@ -80,15 +80,15 @@ public final class 실행파일적재기 {
         List<seksyen_VALUE> 구역들 = new ArrayList<seksyen_VALUE>();
         for (int INDEX = 0; INDEX < seksyen_COUNT; INDEX++) {
             int Kedudukan = seksyen_jadual_jawatan + INDEX * seksyen_pemasukan_saiz;
-            int 종류 = hurai_integer(data, Kedudukan + 4);
+            int jenis = hurai_integer(data, Kedudukan + 4);
             int bendera_VALUE = hurai_integer(data, Kedudukan + 8);
             int e_mel = hurai_integer(data, Kedudukan + 12);
             int fail_jawatan = hurai_integer(data, Kedudukan + 16);
             int Saiz = hurai_integer(data, Kedudukan + 20);
-            if (Saiz < 0 || (종류 != 8 && ((long) fail_jawatan + Saiz > data.length || fail_jawatan < 0))) {
+            if (Saiz < 0 || (jenis != 8 && ((long) fail_jawatan + Saiz > data.length || fail_jawatan < 0))) {
                 throw new IllegalArgumentException("ELF seksyen_VALUE data 범위가 올바르지 않습니다.");
             }
-            구역들.add(new seksyen_VALUE(종류, bendera_VALUE, e_mel, fail_jawatan, Saiz));
+            구역들.add(new seksyen_VALUE(jenis, bendera_VALUE, e_mel, fail_jawatan, Saiz));
         }
         return new imej(alamat_mula, 구역들);
     }

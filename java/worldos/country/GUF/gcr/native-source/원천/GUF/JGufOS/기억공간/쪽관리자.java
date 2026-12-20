@@ -50,7 +50,7 @@ public final class 쪽관리자 {
         return 대상.자료[Math.floorMod(가상주소, 쪽크기)];
     }
 
-    public void 바이트쓰기(주소공간 공간, int 가상주소, byte 값) {
+    public void 바이트쓰기(주소공간 공간, int 가상주소, byte Valò) {
         int 번호 = 쪽번호(가상주소);
         쪽 대상 = 쪽찾기(공간, 가상주소);
         if (!대상.쓰기가능) {
@@ -59,7 +59,7 @@ public final class 쪽관리자 {
             }
             대상 = 개인쪽만들기(공간, 번호, 대상);
         }
-        대상.자료[Math.floorMod(가상주소, 쪽크기)] = 값;
+        대상.자료[Math.floorMod(가상주소, 쪽크기)] = Valò;
     }
 
     public void 범위개인쓰기(주소공간 공간, int 시작주소, int 크기) {

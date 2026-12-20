@@ -129,14 +129,14 @@ class Golaganya_desekethopo:
             sefara_Boleng.connect(str(tsela))
             # 초기 협상은 순서대로 끝낸다. 이후 출력 가닥만 클라이언트에 쓴다.
             sedirelwa.sendall(정확한값(sefara_Boleng,12))
-            판번호=정확한값(sedirelwa,12)
-            if 판번호 not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
-            sefara_Boleng.sendall(판번호)
+            Thanolelo=정확한값(sedirelwa,12)
+            if Thanolelo not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
+            sefara_Boleng.sendall(Thanolelo)
             개수=정확한값(sefara_Boleng,1);sedirelwa.sendall(개수+정확한값(sefara_Boleng,개수[0]))
             tshireletso=정확한값(sedirelwa,1)
             if tshireletso!=b'\x01': raise ValueError('unexpected security type')
             sefara_Boleng.sendall(tshireletso)
-            if 판번호==b'RFB 003.008\n':sedirelwa.sendall(정확한값(sefara_Boleng,4))
+            if Thanolelo==b'RFB 003.008\n':sedirelwa.sendall(정확한값(sefara_Boleng,4))
             sefara_Boleng.sendall(정확한값(sedirelwa,1))
             초기값=정확한값(sefara_Boleng,24)
             sedirelwa.sendall(초기값+정확한값(sefara_Boleng,struct.unpack('>I',초기값[20:])[0]))
@@ -153,10 +153,10 @@ class Golaganya_desekethopo:
                             if fitlhegileng_Boleng:sedirelwa.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             sedirelwa.sendall(bytes([setlhopha_Boleng_4b6d6445])+머리)
                             for _ in range(항목수):
-                                사각형=정확한값(sefara_Boleng,12);가로,세로,폭,높이,khoutufatso_Boleng=struct.unpack('>HHHHi',사각형)
+                                사각형=정확한값(sefara_Boleng,12);가로,세로,폭,Bogodimo,khoutufatso_Boleng=struct.unpack('>HHHHi',사각형)
                                 if khoutufatso_Boleng!=0:raise ValueError('unexpected framebuffer encoding: '+str(khoutufatso_Boleng))
                                 sedirelwa.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                남음=폭*Bogodimo*화소바이트
                                 while 남음:
                                     tshedimosetso=정확한값(sefara_Boleng,min(남음,65536));sedirelwa.sendall(tshedimosetso);남음-=len(tshedimosetso)
                         elif setlhopha_Boleng_4b6d6445==1:

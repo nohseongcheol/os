@@ -150,11 +150,11 @@ def installér_VÆRDI(anmodning, portnummer):
             부분들 = Sti.split("/")
             for tal in range(2, len(부분들)):
                 mappe_VÆRDI = "/".join(부분들[:tal])
-                종류 = operativsystem.path_kind(mappe_VÆRDI)
-                if 종류 == 0:
+                art = operativsystem.path_kind(mappe_VÆRDI)
+                if art == 0:
                     operativsystem.mkdir(mappe_VÆRDI)
                     만든폴더.append(mappe_VÆRDI)
-                elif 종류 != 2:
+                elif art != 2:
                     raise ValueError("mappe_VÆRDI 경로에 파일이 있습니다: " + mappe_VÆRDI)
             만든파일.append(Sti)
             skrive_LOG(Sti, data)

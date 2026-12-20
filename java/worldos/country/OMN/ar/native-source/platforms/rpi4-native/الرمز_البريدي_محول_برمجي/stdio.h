@@ -1,8 +1,8 @@
-#ifndef 자체시언어표준입출력머리
-#define 자체시언어표준입출력머리
+#ifndef ترويسة_الإدخال_والإخراج_القياسي_بلغة_C
+#define ترويسة_الإدخال_والإخراج_القياسي_بلغة_C
 #include <stddef.h>
 #include <stdarg.h>
-typedef struct { int ملف_مؤشر, خطأ, 사용량; } FILE;
+typedef struct { int ملف_مؤشر, خطأ, السعة_المستعملة; } FILE;
 extern FILE *stdout, *stderr;
 #define EOF (-1)
 #define SEEK_SET 0

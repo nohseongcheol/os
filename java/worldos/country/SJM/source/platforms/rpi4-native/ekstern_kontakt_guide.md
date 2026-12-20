@@ -2,7 +2,7 @@
 
 대상은 `jkoros/platforms/rpi4-native`이다. Linux를 실행하지 않는다. SSH와 VNC의 TCP Koble_til·인증·Kommando Prosess_VERDI_oppføring·skjermbilde 전송은 게스트 커널에서 수행한다. QEMU는 SLIP 통신로와 NAT만 제공한다. 기존 `--desktop`의 QEMU VNC 중계와 별개의 구현이다.
 
-| 기능 | betalt_vare 구현 | bekrefte_5fb2b747 klippe |
+| 기능 | betalt_vare gjennomføring | bekrefte_5fb2b747 klippe |
 |---|---|---|
 | kabelbasert_VERDI LAN | Pi4 GENET v5, BCM54213 계열 PHY, ARP, IPv4 TCP/UDP/ICMP, DHCP | ARM64 bygg_System 및 모의 MMIO/MDIO 시험. **실물 Tavle 미검증** |
 | SSH | TCP 22, libassh 1.1 (LGPL-2.1-or-later), 장치별 ECDSA tast_VERDI, passord_VERDI 인증, interaktiv 콘솔·Kommando Utfør_kommando | faktisk_data OpenSSH 클라이언트로 QEMU 게스트에 kontakt_e05f319b |
@@ -29,9 +29,9 @@ Innstillinger 작업은 **jkoros 게스트 안이 아니라 bygg_System PC의 Li
 | oppføring_VERDI | betalt_vare Innstillinger 방법과 제약 |
 |---|---|
 | SSH bruker | `user` 한 개로 고정. `root`SEKUND_operand 임의 이름으로 로그인할 nummer 없음 |
-| SSH passord_VERDI | `access.json`의 `ssh_password`. 최소 lengde_VERDI 제한 없음. 서버의 UTF-8 256바이트 상한은 유지 |
+| SSH passord_VERDI | `access.json`의 `ssh_password`. minimum lengde_VERDI Grense 없음. 서버의 UTF-8 256바이트 상한은 유지 |
 | VNC bruker | 없음. Remmina의 bruker 이름은 비워 둠 |
-| VNC passord_VERDI | `access.json`의 `vnc_password`. ASCII 문자열이며 lengde_VERDI 제한 없음. 표준 인증에서는 frontkamera_VERDI 8바이트만 사용하고 짧으면 0으로 fyll_VERDI |
+| VNC passord_VERDI | `access.json`의 `vnc_password`. ASCII 문자열이며 lengde_VERDI Grense 없음. 표준 인증에서는 frontkamera_VERDI 8바이트만 사용하고 짧으면 0으로 fyll_VERDI |
 | 계정 관리 | 게스트 `useradd`, `passwd`, `/etc/passwd`, `/etc/ssh/sshd_config` 기반 관리 미구현 |
 | endre_VERDI 적용 | Innstillinger Fil Store_VERDI → bygg_System → 새 kjerne_VERDI/이미지로 재부팅 |
 
@@ -42,7 +42,7 @@ cd /home/user/jkoros/platforms/rpi4-native
 python3 Verktøy/ekstern_Innstillinger.py show
 ```
 
-Innstillinger 파일의 구조는 다음과 같다. 아래 암호는 format_VERDI 설명용이며 faktisk_data 암호로 사용하지 않는다.
+Innstillinger 파일의 구조는 다음과 같다. Nederst 암호는 format_VERDI 설명용이며 faktisk_data 암호로 사용하지 않는다.
 
 ```json
 {
@@ -52,7 +52,7 @@ Innstillinger 파일의 구조는 다음과 같다. 아래 암호는 format_VERD
 }
 ```
 
-SSH의 16자 최소 길이와 VNC의 정확히 8자 조건을 제거했다. 1자·4자 암호와 빈 streng_VERDI `""`도
+SSH의 16자 minimum 길이와 VNC의 정확히 8자 조건을 제거했다. 1자·4자 암호와 빈 streng_VERDI `""`도
 설정할 nummer 있다. VNC의 8자 초과 부분은 인증에 반영되지 않는다. 예를 들어 `abcdefghX`와
 `abcdefghY`는 같은 VNC 인증 키가 된다. 이는 [RFB 표준의 passord_VERDI Prosess_VERDI_oppføring](https://www.rfc-editor.org/rfc/rfc6143.html#section-7.2.2)에 따른다.
 VNC ASCII 조건과 SSH 서버의 256바이트 상한, 고정 bruker 이름은 별도 제약으로 유지한다.
@@ -97,11 +97,11 @@ bruker 이름을 바꾸는 Innstillinger 기능은 아직 없다. JSON의 `user`
 
 ```sh
 ssh -p 2222 user@127.0.0.1
-# Kommando 하나 Utfør_kommando
+# Kommando én Utfør_kommando
 ssh -p 2222 user@127.0.0.1 'ipconfig'
 ```
 
-Remmina 새 연결에서 프로토콜 **VNC**, server_VERDI `127.0.0.1:5903`, 암호는 `vnc_password` 값을 사용한다. SSH 암호와 VNC 암호는 서로 다르다. VNC는 최초 인증 후 GUI 터미널을 연다. `F9`, `Shift+Space`, 한/null_operand 키로 영어·한글을 전환한다. `Ctrl+Shift+T`는 새 Terminal, `F6`는 Vindu bytt_MODUS, `F12`는 Vindu 닫기다. Vindu vindu_Tittel 끌기와 모서리 왼쪽 버튼 끌기를 지원한다. ekstern_VERDI_28edcfa1 PC 입력기를 통해 전달한 Unicode 글쇠도 UTF-8로 입력된다. 게스트 VNC의 클립보드 전송은 아직 적용하지 않는다.
+Remmina 새 연결에서 프로토콜 **VNC**, server_VERDI `127.0.0.1:5903`, 암호는 `vnc_password` 값을 사용한다. SSH 암호와 VNC 암호는 서로 다르다. VNC는 최초 인증 후 GUI 터미널을 연다. `F9`, `Shift+Space`, 한/null_operand 키로 영어·한글을 전환한다. `Ctrl+Shift+T`는 새 Terminal, `F6`는 Vindu bytt_MODUS, `F12`는 Vindu 닫기다. Vindu vindu_Tittel 끌기와 모서리 venstre 버튼 끌기를 지원한다. ekstern_VERDI_28edcfa1 PC 입력기를 통해 전달한 Unicode 글쇠도 UTF-8로 입력된다. 게스트 VNC의 클립보드 전송은 아직 적용하지 않는다.
 
 SSH에서는 ekstern_VERDI_28edcfa1 PC의 입력기 또는 UTF-8 붙여넣기를 사용한다. betalt_vare 콘솔의 한글 두벌식 전환은 VNC tast_pennestrøk 처리에 적용된다. SSH 연결만 종료하려면 `Ctrl+D`를 사용한다. `poweroff`는 게스트 operativsystem 전체를 종료한다.
 
@@ -113,7 +113,7 @@ python3 Verktøy/Utfør_kommando.py --network --forward tcp:2223:22 --forward tc
 
 이 예에서는 SSH에 `-p 2223`, Remmina 서버에 `127.0.0.1:5904`를 사용한다.
 게스트 안에서 대기하는 maskinvare_port 22·5900은 그대로다. 이 명령에서 `--remote`까지 추가하면
-standardverdi 2222·5903 규칙도 함께 추가되므로 maskinvare_port 교체 목적이라면 위 Kommando 그대로 사용한다.
+standardverdi 2222·5903 규칙도 함께 추가되므로 maskinvare_port 교체 목적이라면 Øverst Kommando 그대로 사용한다.
 
 | kontakt_e05f319b mål | SSH 클라이언트 e_post | Remmina VNC server_VERDI |
 |---|---|---|
@@ -158,11 +158,11 @@ ping -c 3 192.168.1.1
 
 e_post endre_VERDI 전에 kontakt_e05f319b 중인 SSH/VNC/FTP와 일반 소켓을 닫는다. e_post `0.0.0.0`에 묶인 대기용 SSH/VNC 창구는 유지할 nummer 있다. e_post·Fil·게스트 app_f5044b9b installer_VERDI 자료는 betalt_vare RAM 상태이므로 재부팅 후 유지되지 않는다.
 
-**실물 Pi4 Koble_til 정보가 제공되지 않아 전원 투입·랜 케이블 송수신·ekstern_VERDI PC 접속은 확인하지 못했다.** GENET 드라이버가 추가되었다는 사실과 실물에서 작동이 검증되었다는 사실은 구분한다. `LINK DOWN`, DHCP 미할당, RNG200 이상 등이 발생하면 UART 로그와 `ipconfig` 결과로 보드별 확인이 필요하다. Wi-Fi와 USB 키보드 드라이버는 이번 구현 범위에 없다.
+**실물 Pi4 Koble_til 정보가 제공되지 않아 전원 투입·랜 케이블 송수신·ekstern_VERDI PC 접속은 확인하지 못했다.** GENET 드라이버가 추가되었다는 사실과 실물에서 작동이 검증되었다는 사실은 구분한다. `LINK DOWN`, DHCP 미할당, RNG200 이상 등이 발생하면 UART 로그와 `ipconfig` 결과로 보드별 확인이 필요하다. Wi-Fi와 USB 키보드 드라이버는 이번 gjennomføring 범위에 없다.
 
 ## 서비스 명령과 시험
 
-아래 명령은 **부팅한 jkoros Terminal**에서 실행한다. vert Linux의 `sshd`SEKUND_operand `systemctl` 명령이 아니다.
+Nederst 명령은 **부팅한 jkoros Terminal**에서 실행한다. vert Linux의 `sshd`SEKUND_operand `systemctl` 명령이 아니다.
 
 ```text
 sshd status       # sikker_Shell status_VERDI

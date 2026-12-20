@@ -4,32 +4,32 @@ package 한국어.자체;
 /** 전문(電文)·통로(通路): 경계를 가진 UDP 자료를 주고받는 종단. */
 public final class 전문통로 {
     private final java.net.DatagramSocket 표준종단;
-    private 전문통로(int 접속번호) throws 입출력예외 {
-        try { 표준종단 = 통신.열기(접속번호);
-        } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
-        catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
+    private 전문통로(int Numer_portu) throws 입출력예외 {
+        try { 표준종단 = Kōmunikacyjo.Ôtwōrz(Numer_portu);
+        } catch (java.io.IOException Feler) { throw 예외변환.입출력(Feler); }
+        catch (RuntimeException Feler) { throw 예외변환.실행(Feler); }
     }
-    public static 전문통로 열기(int 접속번호) throws 입출력예외 {
-        try { return new 전문통로(접속번호);
-        } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
-        catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
+    public static 전문통로 Ôtwōrz(int Numer_portu) throws 입출력예외 {
+        try { return new 전문통로(Numer_portu);
+        } catch (java.io.IOException Feler) { throw 예외변환.입출력(Feler); }
+        catch (RuntimeException Feler) { throw 예외변환.실행(Feler); }
     }
-    public void 보내기(String 주소, int 접속번호, String 자료) throws 입출력예외 {
-        try { 통신.보내기(표준종단, 주소, 접속번호, 자료);
-        } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
-        catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
+    public void Wyślij(String Adresa, int Numer_portu, String 자료) throws 입출력예외 {
+        try { Kōmunikacyjo.Wyślij(표준종단, Adresa, Numer_portu, 자료);
+        } catch (java.io.IOException Feler) { throw 예외변환.입출력(Feler); }
+        catch (RuntimeException Feler) { throw 예외변환.실행(Feler); }
     }
     public String 받기() throws 입출력예외 {
-        try { return 통신.받기(표준종단);
-        } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
-        catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
+        try { return Kōmunikacyjo.받기(표준종단);
+        } catch (java.io.IOException Feler) { throw 예외변환.입출력(Feler); }
+        catch (RuntimeException Feler) { throw 예외변환.실행(Feler); }
     }
-    public void 대기시간(int 밀리초) throws 입출력예외 {
-        try { 통신.대기시간(표준종단, 밀리초);
-        } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
-        catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
+    public void 대기시간(int milisekundy) throws 입출력예외 {
+        try { Kōmunikacyjo.대기시간(표준종단, milisekundy);
+        } catch (java.io.IOException Feler) { throw 예외변환.입출력(Feler); }
+        catch (RuntimeException Feler) { throw 예외변환.실행(Feler); }
     }
-    public int 접속번호() { return 표준종단.getLocalPort(); }
+    public int Numer_portu() { return 표준종단.getLocalPort(); }
     public boolean 닫힘() { return 표준종단.isClosed(); }
-    public void 닫기() { 통신.닫기(표준종단); }
+    public void Zawrzij() { Kōmunikacyjo.Zawrzij(표준종단); }
 }

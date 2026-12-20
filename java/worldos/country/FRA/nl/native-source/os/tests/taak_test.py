@@ -15,9 +15,9 @@ def Uitvoeren_opdracht():
     server_WAARDE.settimeout(0.1)
     poortnummer = server_WAARDE.getsockname()[1]
     OPBRENGST_gegevens = []
-    끝냄 = threading.Event()
+    beëindigingsstatus = threading.Event()
     def echo_reactie():
-        while not 끝냄.is_set():
+        while not beëindigingsstatus.is_set():
             try:
                 gegevens, ADRES = server_WAARDE.recvfrom(4096)
             except socket.timeout:
@@ -34,9 +34,9 @@ def Uitvoeren_opdracht():
                     machine.opdracht('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
                     machine.opdracht('run posixudp ' + str(poortnummer), ['POSIX UDP CHECK PASS', 'Exit: 0'])
                 starten = len(machine.LOG_RECORD)
-                machine.직렬.sendall(b'run posixinput\n')
+                machine.seriëleWaarde.sendall(b'run posixinput\n')
                 machine.wachtstatus('POSIX INPUT READY', starten)
-                machine.직렬.sendall(b'abcdef')
+                machine.seriëleWaarde.sendall(b'abcdef')
                 tekstuitvoer = machine.wachtstatus('jkoros> ', starten)
                 assert 'POSIX INPUT PASS' in tekstuitvoer and 'Exit: 0' in tekstuitvoer, tekstuitvoer
                 machine.opdracht('javac Hello.java', ['Exit: 0'])
@@ -48,7 +48,7 @@ def Uitvoeren_opdracht():
                 machine.Sluiten()
         assert b'posix-udp' in OPBRENGST_gegevens and b'truncate' in OPBRENGST_gegevens and b'' in OPBRENGST_gegevens
     finally:
-        끝냄.set(); werkrol_WAARDE.join(timeout=2); server_WAARDE.close()
+        beëindigingsstatus.set(); werkrol_WAARDE.join(timeout=2); server_WAARDE.close()
     resultaat['host_datagrams'] = [gegevens.decode() for gegevens in OPBRENGST_gegevens]
     (positie / 'build/taak_test.json').write_text(json.dumps(resultaat, ensure_ascii=False, indent=2))
 

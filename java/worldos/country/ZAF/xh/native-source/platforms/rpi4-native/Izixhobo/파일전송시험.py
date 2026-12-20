@@ -84,7 +84,7 @@ def Phumeza():
             Umbhalo = isiniki_myalelo('./인사.jar 세상')
             assert 'JAR ukwenza_umyalelo: 세상' in Umbhalo and 'exit 0' in Umbhalo, Umbhalo
             uqinisekiso_ingxelo['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct iingcombolo { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct iingcombolo ixabiso = {합(10), 1.25}; if (ixabiso.수 != 55 || ixabiso.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = vula_ifayile("cc.txt", funda_bhala | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; bhala_ifayile_iingcombolo(문서, 인사, sizeof(인사)-1); vala_ifayile(문서); bhala_ifayile_iingcombolo(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct iingcombolo { int inamba; double 비율; };\nint Isixa_esipheleleyo(int n) { return n ? n + Isixa_esipheleleyo(n-1) : 0; }\nint main(void) { struct iingcombolo ixabiso = {Isixa_esipheleleyo(10), 1.25}; if (ixabiso.inamba != 55 || ixabiso.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = vula_ifayile("cc.txt", funda_bhala | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; bhala_ifayile_iingcombolo(문서, 인사, sizeof(인사)-1); vala_ifayile(문서); bhala_ifayile_iingcombolo(1, 인사, sizeof(인사)-1); return 0; }\n'
             ifayile_gqithisela_uqhagamshelo.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             Umbhalo = isiniki_myalelo('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in Umbhalo and 'exit 0' in Umbhalo, Umbhalo
             Umbhalo = isiniki_myalelo('run 한글.elf'); assert 'CC NATIVE PASS' in Umbhalo and 'exit 0' in Umbhalo, Umbhalo
@@ -103,8 +103,8 @@ def Phumeza():
             Umbhalo=isiniki_myalelo('run --linux 리눅스인사 한글인수');assert 예상결과+'exit 0' in Umbhalo,Umbhalo
             assert 'LINUX ELF FILE IO' in isiniki_myalelo('cat linux.txt')
             ifayile_gqithisela_uqhagamshelo.delete('리눅스인사');ifayile_gqithisela_uqhagamshelo.delete('linux.txt')
-            ifayile_gqithisela_uqhagamshelo.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in isiniki_myalelo('./거짓.elf');ifayile_gqithisela_uqhagamshelo.delete('거짓.elf')
+            ifayile_gqithisela_uqhagamshelo.storbinary('STOR Asiyonyaniso.elf',io.BytesIO(b'plain text'))
+            assert '실행할 inamba 없습니다:' in isiniki_myalelo('./Asiyonyaniso.elf');ifayile_gqithisela_uqhagamshelo.delete('Asiyonyaniso.elf')
             uqinisekiso_ingxelo['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as 되돌림서버항목:
                 통신원문 = 결과자료/'바깥통신.java'
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] UMTHOMBO = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<UMTHOMBO.length;i++) if (Nxulumanisa.getInputStream().read() != (UMTHOMBO[i]&255)) throw new RuntimeException("TCP mismatch");
  Nxulumanisa.close();
- DatagramSocket 종단 = isiXhosa.자체.통신.Vula(0); isiXhosa.자체.통신.대기시간(종단, 500);
- isiXhosa.자체.통신.thumela(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!isiXhosa.자체.통신.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket 종단 = isiXhosa.자체.Unxibelelwano.Vula(0); isiXhosa.자체.Unxibelelwano.대기시간(종단, 500);
+ isiXhosa.자체.Unxibelelwano.thumela(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!isiXhosa.자체.Unxibelelwano.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  종단.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(기준/'build/java-library/classes'),'-d',str(결과자료),str(통신원문)])
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             Umbhalo=수신하기();assert 'INBOUND TCP UDP PASS' in Umbhalo and 'exit 0' in Umbhalo,Umbhalo
             uqinisekiso_ingxelo['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             ifayile_gqithisela_uqhagamshelo.delete('서버시험.class')
-            umyalelo_ULANDELELWANO = 'public class 빛 { public static void main(String[] 인수) throws Exception { int 합 = 0; int 수 = 1; while (수 <= 10) { 합 = 합 + 수; 수 = 수 + 1; } isiXhosa.자체.출력.수쓰기(합); isiXhosa.자체.iFayili.Bhala("aot.txt", "한글 AOT iFayili 😀"); isiXhosa.자체.출력.bhala_umgca(isiXhosa.자체.iFayili.Funda("aot.txt")); } }'
+            umyalelo_ULANDELELWANO = 'public class 빛 { public static void main(String[] 인수) throws Exception { int Isixa_esipheleleyo = 0; int inamba = 1; while (inamba <= 10) { Isixa_esipheleleyo = Isixa_esipheleleyo + inamba; inamba = inamba + 1; } isiXhosa.자체.출력.수쓰기(Isixa_esipheleleyo); isiXhosa.자체.iFayili.Bhala("aot.txt", "한글 AOT iFayili 😀"); isiXhosa.자체.출력.bhala_umgca(isiXhosa.자체.iFayili.Funda("aot.txt")); } }'
             ifayile_gqithisela_uqhagamshelo.storbinary('STOR 빛.java', io.BytesIO(umyalelo_ULANDELELWANO.encode()))
             Umbhalo = isiniki_myalelo('javac 빛.java'); assert 'exit 0' in Umbhalo and 'Compiled:' in Umbhalo, Umbhalo
             Umbhalo = isiniki_myalelo('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in Umbhalo and 'exit 0' in Umbhalo, Umbhalo
@@ -169,9 +169,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             imi_ndawonye_umthombo=결과자료/'정적시험.java'
             imi_ndawonye_umthombo.write_text('''public class 정적시험 {
  static int 기준 = 3;
- static int 합(int n) { return n == 0 ? 0 : n + 합(n-1); }
+ static int Isixa_esipheleleyo(int n) { return n == 0 ? 0 : n + Isixa_esipheleleyo(n-1); }
  public static void main(String[] 인수) {
-  int[] ixabiso = new int[] {기준, 합(10)};
+  int[] ixabiso = new int[] {기준, Isixa_esipheleleyo(10)};
   System.out.println(ixabiso[0] + ixabiso[1]); System.out.println(인수[0]);
  }
 }''',encoding='utf-8')

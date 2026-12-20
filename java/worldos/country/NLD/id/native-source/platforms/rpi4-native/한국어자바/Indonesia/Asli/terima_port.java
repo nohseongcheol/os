@@ -20,8 +20,8 @@ public final class terima_port {
         catch (RuntimeException galat) { throw CONVERT_pengecualian.Jalankan_perintah(galat); }
     }
     public int nomor_port() { return standar_port.getLocalPort(); }
-    public void TIMEOUT(int 밀리초) throws I_O_pengecualian {
-        try { standar_port.setSoTimeout(밀리초);
+    public void TIMEOUT(int milidetik) throws I_O_pengecualian {
+        try { standar_port.setSoTimeout(milidetik);
         } catch (java.io.IOException galat) { throw CONVERT_pengecualian.I_O(galat); }
         catch (RuntimeException galat) { throw CONVERT_pengecualian.Jalankan_perintah(galat); }
     }

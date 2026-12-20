@@ -30,7 +30,7 @@ def اجرا_2():
     if دسته_مقدار not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         مفسر.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(آرگومان_آرايه.arguments) > 7 or any(len(رشته_داده_ها.encode('utf-8')) > 255 or '\n' in رشته_داده_ها or '\r' in رشته_داده_ها for رشته_داده_ها in آرگومان_آرايه.arguments):
-        مفسر.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        مفسر.error('인수는 بیشینه 7개, 각각 UTF-8 255바이트 이하입니다.')
     گزینه_ها = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if آرگومان_آرايه.vnc: گزینه_ها += ['-vnc', آرگومان_آرايه.vnc]
     فرآیند = subprocess.Popen(فرمان() + گزینه_ها, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)

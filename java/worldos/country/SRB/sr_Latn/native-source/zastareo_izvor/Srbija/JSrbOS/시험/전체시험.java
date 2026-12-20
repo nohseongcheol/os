@@ -19,7 +19,7 @@ import Srbija.JSrbOS.Mreža_stek.Mreža_Alatke;
 import Srbija.JSrbOS.Mreža_stek.sloj_mreže;
 import Srbija.JSrbOS.uređaj_VALUE.Sat;
 import Srbija.JSrbOS.서술자.obaveza_Status_segment;
-import Srbija.JSrbOS.화면.znak_ekran;
+import Srbija.JSrbOS.Ekran.znak_ekran;
 import Srbija.JSrbOS.sistem_datoteka.primarna_particija_tabela;
 
 public final class 전체시험 {
@@ -98,7 +98,7 @@ public final class 전체시험 {
         verifikovati(호출.접근가능("시험", 1) == -13, "Izvrši_komanda dozvola_VALUE odbaciti_VALUE_e3ecc00b");
         verifikovati(호출.UID() == 0 && 호출.Grupa_identifikator() == 0, "사용자와 무리 identifikator_VALUE");
         verifikovati("/".equals(호출.aktuelno_lista_zadataka(2)) && 호출.SWITCH_lista_zadataka("/") == 0, "aktuelno_stavka 작업 stavka_Lista");
-        verifikovati(호출.informatičko_odeljenje_Terminal(nadređen_VALUE, 1), "표준 출력 단말");
+        verifikovati(호출.informatičko_odeljenje_Terminal(nadređen_VALUE, 1), "표준 izlaz 단말");
         verifikovati("JSrbOS".equals(호출.sistem_Detalji().sistem_ime()), "operativni_sistem_VALUE msinfo32_exe");
     }
 
@@ -126,7 +126,7 @@ public final class 전체시험 {
         verifikovati(jezgro_VALUE.체계호출().Datoteka_kontrola(jezgro_VALUE.첫과정(), 서술자, 2, 1) == 0, "Izvrši_komanda 시 Zatvori Postavke");
         verifikovati(jezgro_VALUE.체계호출().Izvrši_komanda(jezgro_VALUE.첫과정(), podaci, new String[] {"시험", "값"}, new String[] {"jezik=한국어"}) == 0, "ELF Izvrši_komanda IMAGE_VALUE 적재");
         verifikovati(jezgro_VALUE.첫과정().실행시작주소() == 0x04001000, "Izvrši_komanda koristiti adresa 반영");
-        verifikovati(jezgro_VALUE.첫과정().실행인자().length == 2 && jezgro_VALUE.첫과정().환경값().length == 1, "Izvrši_komanda 인자와 환경");
+        verifikovati(jezgro_VALUE.첫과정().실행인자().length == 2 && jezgro_VALUE.첫과정().환경값().length == 1, "Izvrši_komanda 인자와 Okruženje");
         verifikovati(!jezgro_VALUE.첫과정().파일서술자().informatičko_odeljenje_otvoren(서술자), "Izvrši_komanda 시 서술자 Zatvori");
         verifikovati(jezgro_VALUE.쪽관리().바이트읽기(jezgro_VALUE.첫과정().adresa_prostor(), 0x04002000) == 0, "빈 podaci odeljak_VALUE nula_operand 초기화");
     }
@@ -207,9 +207,9 @@ public final class 전체시험 {
     }
 
     private static void 화면과시계시험() {
-        znak_ekran 화면 = new znak_ekran();
-        화면.출력("가나\n다");
-        verifikovati(화면.문자(0, 0) == '가' && 화면.문자(0, 1) == '다', "문자 화면 출력");
+        znak_ekran Ekran = new znak_ekran();
+        Ekran.izlaz("가나\n다");
+        verifikovati(Ekran.문자(0, 0) == '가' && Ekran.문자(0, 1) == '다', "문자 Ekran izlaz");
         Sat Sat = new Sat(100);
         for (int INDEX = 0; INDEX < 10; INDEX++) {
             Sat.틱();

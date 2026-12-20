@@ -19,13 +19,13 @@ import time
 
 
 def გაშვება():
-    해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');인수=해석기.parse_args()
+    해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');არგუმენტები=해석기.parse_args()
     პროეცირება_ფესვი=Path(__file__).resolve().parents[1];პარამეტრები={};სახელი_ცხრილი={}
-    if 인수.edition:
-        나라=인수.edition.resolve();პარამეტრები=json.loads((나라/'native.json').read_text());სახელი_ცხრილი=პარამეტრები['identifiers'];პროეცირება_ფესვი=나라/პარამეტრები['source']/პარამეტრები['native']
+    if არგუმენტები.edition:
+        ქვეყანა=არგუმენტები.edition.resolve();პარამეტრები=json.loads((ქვეყანა/'native.json').read_text());სახელი_ცხრილი=პარამეტრები['identifiers'];პროეცირება_ფესვი=ქვეყანა/პარამეტრები['source']/პარამეტრები['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        მასპინძელი=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(ქვეყანა/'native-edition.py'),'check'])
+        მასპინძელი=ქვეყანა/'host/qemu'
         if მასპინძელი.is_file():os.environ['QEMU_AARCH64']=str(მასპინძელი)
     ხელსაწყოები=პროეცირება_ფესვი/Path(პარამეტრები.get('runner','ხელსაწყოები/შესრულება_ბრძანება.py')).parent
     sys.path.insert(0,str(ხელსაწყოები))
@@ -43,19 +43,19 @@ def გაშვება():
                '10.0.2.2':ipSettings['GATEWAY'],'255.255.255.0':ipSettings['NETMASK']}
     def ipTestText(text):
         return re.sub(r'10\.0\.2\.(?:254|15|20|21|0|2)(?![0-9])|255\.255\.255\.0',lambda match:ipTestMap[match.group()],text)
-    출력=인수.output or პროეცირება_ფესვი/'build/verification/system-tools';출력.mkdir(parents=True,exist_ok=True)
+    გამოტანა=არგუმენტები.output or პროეცირება_ფესვი/'build/verification/system-tools';გამოტანა.mkdir(parents=True,exist_ok=True)
     ანგარიში_მნიშვნელობა={'passed':False,'country':პარამეტრები.get('country','jkoros'),'linux_loaded':False,'kernel_sha256':hashlib.sha256((პროეცირება_ფესვი/'build/kernel8.img').read_bytes()).hexdigest(),'checks':[]}
     ჟურნალი_ჩაწერა=bytearray();차례=[0]
     with tempfile.TemporaryDirectory(prefix='native-system-') as 임시:
         მართვა_მდებარეობა=Path(임시)/'qmp.sock'
         while True:
-            with socket.socket() as ძებნა_მნიშვნელობა:ძებნა_მნიშვნელობა.bind(('127.0.0.1',0));접속번호=ძებნა_მნიშვნელობა.getsockname()[1]
-            if not 50000<=접속번호<=50007:break
-        with ხიდი_აკრეფა(접속번호,გადაღება=True,სტუმარი_მისამართი=ipTestText('10.0.2.20'),მასპინძელი_მისამართი='127.0.0.2') as ხიდი_მნიშვნელობა:
+            with socket.socket() as ძებნა_მნიშვნელობა:ძებნა_მნიშვნელობა.bind(('127.0.0.1',0));პორტის_ნომერი=ძებნა_მნიშვნელობა.getsockname()[1]
+            if not 50000<=პორტის_ნომერი<=50007:break
+        with ხიდი_აკრეფა(პორტის_ნომერი,გადაღება=True,სტუმარი_მისამართი=ipTestText('10.0.2.20'),მასპინძელი_მისამართი='127.0.0.2') as ხიდი_მნიშვნელობა:
             პროცესი_მნიშვნელობა=subprocess.Popen(ბრძანება()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(მართვა_მდებარეობა)]+ხიდი_მნიშვნელობა.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             არჩევა_ელემენტი=selectors.DefaultSelector();არჩევა_ელემენტი.register(პროცესი_მნიშვნელობა.stdout,selectors.EVENT_READ)
-            def 받기(ჩვენება_მნიშვნელობა,გაშვება=0,제한=45):
-                끝=time.monotonic()+제한
+            def 받기(ჩვენება_მნიშვნელობა,გაშვება=0,ზღვარი=45):
+                끝=time.monotonic()+ზღვარი
                 while ჩვენება_მნიშვნელობა not in ჟურნალი_ჩაწერა[გაშვება:]:
                     if time.monotonic()>끝 or პროცესი_მნიშვნელობა.poll() is not None:raise AssertionError('Missing '+repr(ჩვენება_მნიშვნელობა)+'\n'+ჟურნალი_ჩაწერა[გაშვება:].decode('utf-8','replace'))
                     for კლავიში_მნიშვნელობა,_ in არჩევა_ელემენტი.select(.1):
@@ -77,7 +77,7 @@ def გაშვება():
                 return პასუხი
             try:
                 받기(b'jkoros-native> ')
-                if not 인수.poweroff_only:
+                if not არგუმენტები.poweroff_only:
                     დახმარება_მნიშვნელობა=გადამოწმება('help system','ipconfig','ping','ps','top','df','poweroff')
                     for 별칭 in მეტსახელი_მნიშვნელობა.values():assert 별칭 in დახმარება_მნიშვნელობა,(별칭,დახმარება_მნიშვნელობა)
                     გადამოწმება(მეტსახელი_მნიშვნელობა['help']+' system','Network / system')
@@ -98,7 +98,7 @@ def გაშვება():
                     გადამოწმება(მეტსახელი_მნიშვნელობა['netstat'],'10.0.2.20:21','LISTEN');გადამოწმება('ss','LISTEN')
                     გადამოწმება('ipconfig set 10.0.2.21 255.255.255.0 10.0.2.2','შეცდომა -16')
                     with ftplib.FTP() as კლიენტი_მნიშვნელობა:
-                        კლიენტი_მნიშვნელობა.connect('127.0.0.2',접속번호,timeout=20);კლიენტი_მნიშვნელობა.login();მონაცემები=b'Network address was changed in the guest.\n'
+                        კლიენტი_მნიშვნელობა.connect('127.0.0.2',პორტის_ნომერი,timeout=20);კლიენტი_მნიშვნელობა.login();მონაცემები=b'Network address was changed in the guest.\n'
                         კლიენტი_მნიშვნელობა.storbinary('STOR net-state.txt',io.BytesIO(მონაცემები));받은자료=bytearray();კლიენტი_მნიშვნელობა.retrbinary('RETR net-state.txt',받은자료.extend);assert 받은자료==მონაცემები;კლიენტი_მნიშვნელობა.delete('net-state.txt')
                     გადამოწმება('ftpd stop','FTP stopped');გადამოწმება('ipconfig set 10.0.2.15 255.255.255.0 10.0.2.2','inet 10.0.2.15')
                     ანგარიში_მნიშვნელობა['checks'].append('IPv4 validation, real address/link/route changes, ICMP success/timeout, FTP after IP change, socket table')
@@ -123,7 +123,7 @@ def გაშვება():
                 with socket.socket(socket.AF_UNIX) as მართვა_მნიშვნელობა:
                     მართვა_მნიშვნელობა.settimeout(15);მართვა_მნიშვნელობა.connect(str(მართვა_მდებარეობა));ნაკადი_მნიშვნელობა=მართვა_მნიშვნელობა.makefile('rwb');json.loads(ნაკადი_მნიშვნელობა.readline());ნაკადი_მნიშვნელობა.write(b'{"execute":"qmp_capabilities"}\n');ნაკადი_მნიშვნელობა.flush()
                     while 'return' not in json.loads(ნაკადი_მნიშვნელობა.readline()):pass
-                    გაგზავნა((('poweroff' if 인수.poweroff_only else მეტსახელი_მნიშვნელობა['poweroff'])+'\n').encode())
+                    გაგზავნა((('poweroff' if არგუმენტები.poweroff_only else მეტსახელი_მნიშვნელობა['poweroff'])+'\n').encode())
                     while True:
                         მოვლენა=json.loads(ნაკადი_მნიშვნელობა.readline())
                         if მოვლენა.get('event')=='SHUTDOWN':break
@@ -131,13 +131,13 @@ def გაშვება():
                     assert პროცესი_მნიშვნელობა.wait(timeout=15)==0
                     ანგარიში_მნიშვნელობა['shutdown']=მოვლენა;ანგარიში_მნიშვნელობა['checks'].append('guest poweroff causes QEMU SHUTDOWN and clean process exit')
                 ანგარიში_მნიშვნელობა['network_trace']=ხიდი_მნიშვნელობა.추적기록
-                assert 인수.poweroff_only or any(შენატანი_მნიშვნელობა['protocol']==1 and შენატანი_მნიშვნელობა['direction']=='from_guest' for შენატანი_მნიშვნელობა in ხიდი_მნიშვნელობა.추적기록)
+                assert არგუმენტები.poweroff_only or any(შენატანი_მნიშვნელობა['protocol']==1 and შენატანი_მნიშვნელობა['direction']=='from_guest' for შენატანი_მნიშვნელობა in ხიდი_მნიშვნელობა.추적기록)
                 ანგარიში_მნიშვნელობა['passed']=True
             finally:
                 if პროცესი_მნიშვნელობა.poll() is None:os.killpg(პროცესი_მნიშვნელობა.pid,signal.SIGTERM)
                 try:პროცესი_მნიშვნელობა.wait(timeout=10)
                 except subprocess.TimeoutExpired:პროცესი_მნიშვნელობა.kill();პროცესი_მნიშვნელობა.wait()
-                არჩევა_ელემენტი.close();(출력/'serial.log').write_bytes(ჟურნალი_ჩაწერა);(출력/'report.json').write_text(json.dumps(ანგარიში_მნიშვნელობა,ensure_ascii=False,indent=2)+'\n')
+                არჩევა_ელემენტი.close();(გამოტანა/'serial.log').write_bytes(ჟურნალი_ჩაწერა);(გამოტანა/'report.json').write_text(json.dumps(ანგარიში_მნიშვნელობა,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({კლავიში_მნიშვნელობა:მნიშვნელობა for კლავიში_მნიშვნელობა,მნიშვნელობა in ანგარიში_მნიშვნელობა.items() if კლავიში_მნიშვნელობა!='network_trace'},ensure_ascii=False),flush=True)
 
 

@@ -11,14 +11,14 @@ import time
 pozycja = Path(__file__).resolve().parents[1]
 
 
-def 기다리기(검사, 설명, 제한=15):
-    끝 = time.monotonic() + 제한
+def 기다리기(검사, Opis, Ograniczenie=15):
+    끝 = time.monotonic() + Ograniczenie
     while time.monotonic() < 끝:
         WYNIK = 검사()
         if WYNIK:
             return WYNIK
         time.sleep(0.05)
-    raise AssertionError('wartość_czasu 초과: ' + 설명)
+    raise AssertionError('wartość_czasu 초과: ' + Opis)
 
 
 def testy(Rodzaj_WARTOŚĆ):
@@ -67,7 +67,7 @@ def testy(Rodzaj_WARTOŚĆ):
 
             기다리기(lambda: deklaracje('READY'), Rodzaj_WARTOŚĆ + ' rozruch_maszyny')
             assert b'JAVA SELFTEST PASS' in LOG_zapis
-            assert '자바 기계어 jądro_WARTOŚĆ Uruchom_2'.encode() in LOG_zapis
+            assert 'Java 기계어 jądro_WARTOŚĆ Uruchom_2'.encode() in LOG_zapis
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')

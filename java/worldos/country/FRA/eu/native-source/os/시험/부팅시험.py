@@ -11,14 +11,14 @@ import time
 Posizioa = Path(__file__).resolve().parents[1]
 
 
-def 기다리기(검사, 설명, 제한=15):
-    끝 = time.monotonic() + 제한
+def 기다리기(검사, Deskribapena, Muga=15):
+    끝 = time.monotonic() + Muga
     while time.monotonic() < 끝:
         EMAITZA = 검사()
         if EMAITZA:
             return EMAITZA
         time.sleep(0.05)
-    raise AssertionError('ordua_balio 초과: ' + 설명)
+    raise AssertionError('ordua_balio 초과: ' + Deskribapena)
 
 
 def 시험(종류):
@@ -42,7 +42,7 @@ def 시험(종류):
                 if prozesu_balio.poll() is not None:
                     raise AssertionError(prozesu_balio.stderr.read().decode('utf-8', 'replace'))
                 return 직렬경로.exists() and monitore_bide_izen.exists()
-            기다리기(소켓준비, 'QEMU 소켓')
+            기다리기(소켓준비, 'QEMU Socket_a')
             직렬.connect(str(직렬경로))
             monitore_balio.connect(str(monitore_bide_izen))
             직렬.setblocking(False)
@@ -59,15 +59,15 @@ def 시험(종류):
                     raise AssertionError('QEMU 비정상 irten_aplik: ' + str(prozesu_balio.returncode))
                 return kate_balio.encode('utf-8') in LOG_marka[Exekutatu_2:]
 
-            def 명령시험(입력, 기대):
+            def 명령시험(Sarrera, 기대):
                 Exekutatu_2 = len(LOG_marka)
-                직렬.sendall(입력.encode('ascii'))
+                직렬.sendall(Sarrera.encode('ascii'))
                 기다리기(lambda: 포함(기대, Exekutatu_2), 기대)
                 기다리기(lambda: 포함('jkoros> ', Exekutatu_2), 'Komandoa 후 프롬프트')
 
             기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
             assert b'JAVA SELFTEST PASS' in LOG_marka
-            assert '자바 기계어 nukleo_balio Exekutatu_2'.encode() in LOG_marka
+            assert 'Java 기계어 nukleo_balio Exekutatu_2'.encode() in LOG_marka
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')
@@ -89,12 +89,12 @@ def 시험(종류):
             for gako_balio in ('i', 'n', 'f', 'o', 'ret'):
                 monitore_balio.sendall(('sendkey ' + gako_balio + ' 30\n').encode())
                 time.sleep(0.09)
-            기다리기(lambda: 포함('embedded subset JVM / polling kernel', Exekutatu_2), 'PS/2 info 입력')
+            기다리기(lambda: 포함('embedded subset JVM / polling kernel', Exekutatu_2), 'PS/2 info Sarrera')
             명령시험('echo ' + 'a' * 150 + '\n', 'a' * 123)
             직렬.sendall(b'halt\n')
             기다리기(lambda: 포함('HALTED'), '정지 Komandoa')
             assert b'PANIC' not in LOG_marka and b'SELFTEST FAIL' not in LOG_marka
-            print('PASS: {} 부팅, Java 자체 시험, 직렬 Komandoa, PS/2 입력, esleitu_biltegi/itzuli_neurria, 정지'.format(종류))
+            print('PASS: {} 부팅, Java 자체 시험, 직렬 Komandoa, PS/2 Sarrera, esleitu_biltegi/itzuli_neurria, 정지'.format(종류))
             return LOG_marka.decode('utf-8', 'replace')
         finally:
             직렬.close()

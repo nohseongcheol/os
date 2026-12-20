@@ -102,10 +102,10 @@ def 실행시험(종류):
         결과['guest_output'] = 출력
         목록 = 기계.명령('ls', ['Calc.class'])
         크기 = int(re.search(r'Calc\.class\s+(\d+) bytes', 목록).group(1))
-        with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as 폴더:
-            경로 = Path(폴더) / 'Calc.class'
+        with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as 文件夹:
+            경로 = Path(文件夹) / 'Calc.class'
             자료 = 게스트파일(기계, 3, 크기, 경로)
-            실제 = subprocess.check_output(['java', '-Xverify:all', '-cp', 폴더, 'Calc', '6', 'guest'], universal_newlines=True)
+            실제 = subprocess.check_output(['java', '-Xverify:all', '-cp', 文件夹, 'Calc', '6', 'guest'], universal_newlines=True)
             assert 실제.splitlines() == 기대, 실제
             결과['class_sha256'] = hashlib.sha256(자료).hexdigest()
             결과['openjdk_output'] = 실제
@@ -206,9 +206,9 @@ def 주코드(자료):
 
 def 적재시험():
     with tempfile.TemporaryDirectory(prefix='jkoros-java-import-') as 임시:
-        폴더 = Path(임시)
-        (폴더 / 'build').mkdir()
-        원문 = 폴더 / 'Imported.java'
+        文件夹 = Path(임시)
+        (文件夹 / 'build').mkdir()
+        원문 = 文件夹 / 'Imported.java'
         원문.write_text('''public class Imported {
  public static void main(String[] args) {
   int[] values = new int[3];
@@ -219,7 +219,7 @@ def 적재시험():
  }
 }''')
         subprocess.run(['javac', '--release', '8', '-encoding', 'UTF-8', str(원문)], check=True)
-        원본 = (폴더 / 'Imported.class').read_bytes()
+        원본 = (文件夹 / 'Imported.class').read_bytes()
         코드, 길이 = 주코드(원본)
         변형 = {}
         자료 = bytearray(원본); 자료[0] = 0; 변형['BadMagic'] = 자료
@@ -231,16 +231,16 @@ def 적재시험():
         자료[코드] = 87; 자료[코드 + 길이 - 1] = 177; 변형['BadStack'] = 자료
         # 이름 검사를 통과시켜 실제 실행 중의 스택 오류까지 검사한다.
         변형['BadStack'] = 변형['BadStack'].replace(b'Imported', b'BadStack')
-        항목 = ['Imported.class=' + str(폴더 / 'Imported.class'), 'Imported.java=' + str(원문)]
+        항목 = ['Imported.class=' + str(文件夹 / 'Imported.class'), 'Imported.java=' + str(원문)]
         for 이름, 자료 in 변형.items():
-            경로 = 폴더 / (이름 + '.class'); 경로.write_bytes(자료)
+            경로 = 文件夹 / (이름 + '.class'); 경로.write_bytes(자료)
             항목.append(이름 + '.class=' + str(경로))
-        묶음 = 폴더 / 'build/java-files.bin'
+        묶음 = 文件夹 / 'build/java-files.bin'
         subprocess.run([sys.executable, str(위치 / '도구/자바파일묶기.py'), '-o', str(묶음)] + 항목, check=True)
-        subprocess.run(['as', '--32', '-o', str(폴더 / 'user.o'), str(위치 / '부팅/사용자.s')], cwd=str(폴더), check=True)
-        커널 = 폴더 / 'kernel.elf'
+        subprocess.run(['as', '--32', '-o', str(文件夹 / 'user.o'), str(위치 / '부팅/사용자.s')], cwd=str(文件夹), check=True)
+        커널 = 文件夹 / 'kernel.elf'
         subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/배치.ld'), '-o', str(커널),
-                        str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(폴더 / 'user.o'), str(위치 / 'build/apps.o')], check=True)
+                        str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(文件夹 / 'user.o'), str(위치 / 'build/apps.o')], check=True)
         기계 = 가상기계(커널, 망=False)
         try:
             기계.명령('java Imported guest', ['from OpenJDK: 12', '\r\nu\r\n', '한글', 'Exit: 0'])

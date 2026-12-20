@@ -3,7 +3,7 @@ package Norge.JNorOS.핵심;
 
 import Norge.JNorOS.기억공간.기억공간관리자;
 import Norge.JNorOS.기억공간.쪽관리자;
-import Norge.JNorOS.입력.입력관리자;
+import Norge.JNorOS.inndata.입력관리자;
 import Norge.JNorOS.작업.과정;
 import Norge.JNorOS.작업.배정기;
 import Norge.JNorOS.체계호출.체계호출;

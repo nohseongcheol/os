@@ -11,7 +11,7 @@ public final class कनॅक्शन {
         } catch (java.io.IOException चूक) { throw 예외변환.I_O(चूक); }
         catch (RuntimeException चूक) { throw 예외변환.पाळो_दिवचो_आदेश(चूक); }
     }
-    public 입력흐름 입력() throws 입출력예외 {
+    public 입력흐름 आदान() throws 입출력예외 {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException चूक) { throw 예외변환.I_O(चूक); }
         catch (RuntimeException चूक) { throw 예외변환.पाळो_दिवचो_आदेश(चूक); }
@@ -21,8 +21,8 @@ public final class कनॅक्शन {
         } catch (java.io.IOException चूक) { throw 예외변환.I_O(चूक); }
         catch (RuntimeException चूक) { throw 예외변환.पाळो_दिवचो_आदेश(चूक); }
     }
-    public void कालबाह्य(int 밀리초) throws 입출력예외 {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void कालबाह्य(int मिलीसॅकंड) throws 입출력예외 {
+        try { 표준연결.setSoTimeout(मिलीसॅकंड);
         } catch (java.io.IOException चूक) { throw 예외변환.I_O(चूक); }
         catch (RuntimeException चूक) { throw 예외변환.पाळो_दिवचो_आदेश(चूक); }
     }

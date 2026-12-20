@@ -1,4 +1,4 @@
-"""LGPL libassh와 MIT BearSSL을 각각 보존하여 재연결 가능한 정적 묶음을 만든다."""
+"""LGPL libassh와 MIT BearSSL을 각각 보존하여 재연결 가능한 Statisks 묶음을 만든다."""
 from pathlib import Path
 import json
 import tempfile
@@ -22,10 +22,10 @@ def atvērt_attāls(Project_sakne, kompilators_rīks, Arhīvs_rīks, Uzstādīju
     Parametri = Uzstādījumi + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', Project_sakne / 'attāls_VALUE', '-I', Izvade, '-I', drošs_čaula,
                     '-I', parole_VALUE / 'inc', '-I', parole_VALUE / 'src', '-isystem', '/usr/include/newlib']
-    def BIND_dalībnieks(Nosaukums, ceļš_Saraksts, 접두):
+    def BIND_dalībnieks(Nosaukums, ceļš_Saraksts, priedēklis):
         목적들 = []
         for CEĻŠ in ceļš_Saraksts:
-            mērķis_VALUE = Izvade / (접두 + CEĻŠ.stem + '.o')
+            mērķis_VALUE = Izvade / (priedēklis + CEĻŠ.stem + '.o')
             Izpildīt_komanda([kompilators_rīks] + Parametri + ['-c', CEĻŠ, '-o', mērķis_VALUE])
             목적들.append(mērķis_VALUE)
         with tempfile.TemporaryDirectory(dir=str(Izvade)) as 임시:

@@ -35,18 +35,36 @@
     "native_review": "pending"
   },
   "button": {
-    "text": "button",
-    "identifier": "button",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "butono",
+    "identifier": "butono",
+    "status": "proposal",
+    "source": "Wikidata Q1335171",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "button",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://www.wikidata.org/wiki/Special:PermanentLink/2550157064"
+    ]
   },
   "choose": {
-    "text": "choose",
-    "identifier": "choose",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Selektar dokumento",
+    "identifier": "Selektar_dokumento",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / resources/lib/ooui/i18n/io.json / ooui-selectfile-button-select",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "choose",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "chooser": {
     "text": "chooser",
@@ -119,11 +137,20 @@
     "native_review": "pending"
   },
   "error": {
-    "text": "error",
-    "identifier": "error",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Eroro",
+    "identifier": "Eroro",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/io.json / error",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "error",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "event": {
     "text": "event",
@@ -147,11 +174,20 @@
     "native_review": "pending"
   },
   "file": {
-    "text": "file",
-    "identifier": "file",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Arkivo",
+    "identifier": "Arkivo",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/io.json / nstab-image",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "file",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "initialize": {
     "text": "initialize",
@@ -189,11 +225,20 @@
     "native_review": "pending"
   },
   "messages": {
-    "text": "messages",
-    "identifier": "messages",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Omna sistemo-mesaji",
+    "identifier": "Omna_sistemo_mesaji",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/io.json / allmessages",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "messages",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "mode": {
     "text": "mode",
@@ -280,11 +325,20 @@
     "native_review": "pending"
   },
   "remove": {
-    "text": "remove",
-    "identifier": "remove",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Efacar arkivo",
+    "identifier": "Efacar_arkivo",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/io.json / filedelete-legend",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "remove",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "result": {
     "text": "result",
@@ -301,11 +355,20 @@
     "native_review": "pending"
   },
   "save": {
-    "text": "save",
-    "identifier": "save",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Konservez chanji",
+    "identifier": "Konservez_chanji",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/io.json / savechanges",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "save",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "seek": {
     "text": "seek",
@@ -315,25 +378,52 @@
     "native_review": "pending"
   },
   "settings": {
-    "text": "settings",
-    "identifier": "settings",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Parametri",
+    "identifier": "Parametri",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / skins/MinervaNeue/i18n/io.json / mobile-frontend-main-menu-settings",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "settings",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "size": {
-    "text": "size",
-    "identifier": "size",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Grandeso",
+    "identifier": "Grandeso",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/io.json / listfiles_size",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "size",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "source": {
-    "text": "source",
-    "identifier": "source",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Fontokodexo",
+    "identifier": "Fontokodexo",
+    "status": "proposal",
+    "source": "Wikidata Q128751",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "source",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://www.wikidata.org/wiki/Special:PermanentLink/2556558987"
+    ]
   },
   "split": {
     "text": "split",
@@ -364,11 +454,20 @@
     "native_review": "pending"
   },
   "text": {
-    "text": "text",
-    "identifier": "text",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Etiketo",
+    "identifier": "Etiketo",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / extensions/VisualEditor/lib/ve/i18n/io.json / visualeditor-linkcontext-label-label",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "text",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "thread": {
     "text": "thread",
@@ -399,11 +498,20 @@
     "native_review": "pending"
   },
   "workspace": {
-    "text": "Workspace",
-    "identifier": "Workspace",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Integrigita programala environmento",
+    "identifier": "Integrigita_programala_environmento",
+    "status": "proposal",
+    "source": "Wikidata Q13741",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "Workspace",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://www.wikidata.org/wiki/Special:PermanentLink/2548213893"
+    ]
   },
   "write": {
     "text": "write",

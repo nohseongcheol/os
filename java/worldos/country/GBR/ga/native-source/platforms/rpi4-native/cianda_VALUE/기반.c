@@ -37,9 +37,9 @@ int strncasecmp(const char *가,const char *나,size_t fad_VALUE){while(fad_VALU
 int strcasecmp(const char *가,const char *나){return strncasecmp(가,나,(size_t)-1);}
 char *strtok_r(char *Word_SMS,const char *teormharcóir_VALUE,char **Ar_aghaidh_mír){if(!Word_SMS)Word_SMS=*Ar_aghaidh_mír;while(*Word_SMS&&strchr(teormharcóir_VALUE,*Word_SMS))Word_SMS++;if(!*Word_SMS){*Ar_aghaidh_mír=Word_SMS;return 0;}char *처음=Word_SMS;while(*Word_SMS&&!strchr(teormharcóir_VALUE,*Word_SMS))Word_SMS++;if(*Word_SMS)*Word_SMS++=0;*Ar_aghaidh_mír=Word_SMS;return 처음;}
 unsigned long strtoul(const char *Word_SMS, char **끝, int BASE_VALUE) {
-    const char *FOINSE=Word_SMS;unsigned long VALUE=0;int 음수=0,róshreabhadh_VALUE=0;
+    const char *FOINSE=Word_SMS;unsigned long VALUE=0;int Diúltach=0,róshreabhadh_VALUE=0;
     while(*Word_SMS==' '||(*Word_SMS>=9&&*Word_SMS<=13))Word_SMS++;
-    if(*Word_SMS=='-'||*Word_SMS=='+')음수=*Word_SMS++=='-';
+    if(*Word_SMS=='-'||*Word_SMS=='+')Diúltach=*Word_SMS++=='-';
     if((BASE_VALUE==0||BASE_VALUE==16)&&Word_SMS[0]=='0'&&(Word_SMS[1]=='x'||Word_SMS[1]=='X')&&
        ((Word_SMS[2]>='0'&&Word_SMS[2]<='9')||(Word_SMS[2]>='a'&&Word_SMS[2]<='f')||(Word_SMS[2]>='A'&&Word_SMS[2]<='F'))) {BASE_VALUE=16;Word_SMS+=2;}
     if(!BASE_VALUE)BASE_VALUE=*Word_SMS=='0'?8:10;
@@ -53,7 +53,7 @@ unsigned long strtoul(const char *Word_SMS, char **끝, int BASE_VALUE) {
         if(!róshreabhadh_VALUE)VALUE=VALUE*(unsigned)BASE_VALUE+수;
     }
     if(끝)*끝=(char*)(Word_SMS==처음?FOINSE:Word_SMS);
-    return róshreabhadh_VALUE?~0ul:음수?0ul-VALUE:VALUE;
+    return róshreabhadh_VALUE?~0ul:Diúltach?0ul-VALUE:VALUE;
 }
 
 /* RNG200: BCM2711 peripheral map, health errors cause fail-closed.
@@ -69,16 +69,16 @@ void cianda_achoimre(const void *sonraí, size_t fad_VALUE, unsigned char tomhas
 }
 #define 난수저장기(suíomh) (*(volatile uint32_t*)(uintptr_t)(0xfe104000ul+(suíomh)))
 int 원격난수(unsigned char *sprioc_VALUE,unsigned fad_VALUE){
-    if(!síol_staid){volatile unsigned char *sonraí=(void*)0x01ff0000ul;const char *표식="JKRENRG1";unsigned 차이=0;
-        for(unsigned 순번=0;순번<8;순번++)차이|=sonraí[순번]^(unsigned char)표식[순번];
-        if(!차이){for(unsigned 순번=0;순번<32;순번++)모의씨앗[순번]=sonraí[8+순번];for(unsigned 순번=0;순번<40;순번++)sonraí[순번]=0;síol_staid=2;}
+    if(!síol_staid){volatile unsigned char *sonraí=(void*)0x01ff0000ul;const char *표식="JKRENRG1";unsigned difríocht=0;
+        for(unsigned 순번=0;순번<8;순번++)difríocht|=sonraí[순번]^(unsigned char)표식[순번];
+        if(!difríocht){for(unsigned 순번=0;순번<32;순번++)모의씨앗[순번]=sonraí[8+순번];for(unsigned 순번=0;순번<40;순번++)sonraí[순번]=0;síol_staid=2;}
         else {síol_staid=1;난수저장기(0)=(난수저장기(0)&~0x1fffu)|1;}
     }
-    if(síol_staid==2){while(fad_VALUE){unsigned char Ar_aghaidh_mír[32],입력[33];memcpy(입력,모의씨앗,32);입력[32]=0;cianda_achoimre(입력,33,Ar_aghaidh_mír);
-        입력[32]=1;cianda_achoimre(입력,33,모의씨앗);memset(입력,0,33);
+    if(síol_staid==2){while(fad_VALUE){unsigned char Ar_aghaidh_mír[32],ionchur[33];memcpy(ionchur,모의씨앗,32);ionchur[32]=0;cianda_achoimre(ionchur,33,Ar_aghaidh_mír);
+        ionchur[32]=1;cianda_achoimre(ionchur,33,모의씨앗);memset(ionchur,0,33);
         unsigned 수=fad_VALUE<32?fad_VALUE:32;memcpy(sprioc_VALUE,Ar_aghaidh_mír,수);memset(Ar_aghaidh_mír,0,32);sprioc_VALUE+=수;fad_VALUE-=수;}return 0;}
-    uintptr_t 제한=보드밀리초()+1000;
-    while(fad_VALUE){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>제한)return -1;
+    uintptr_t Teorainn=보드밀리초()+1000;
+    while(fad_VALUE){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>Teorainn)return -1;
         if(!(난수저장기(0x24)&255))continue;uint32_t VALUE=난수저장기(0x20);
         for(unsigned 순번=0;순번<4&&fad_VALUE;순번++,fad_VALUE--){*sprioc_VALUE++=VALUE&255;VALUE>>=8;}}
     return 0;

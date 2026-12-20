@@ -6,10 +6,10 @@ final class 예외변환 {
     private 예외변환() {}
     public static 입출력예외 ආදාන_ප්_රතිදාන(java.io.IOException දෝෂය) {
         if (දෝෂය instanceof 입출력예외) return (입출력예외)දෝෂය;
-        if (දෝෂය instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("통신 대기시간을 넘었습니다.");
-        if (දෝෂය instanceof java.net.UnknownHostException) return new 주소확인예외("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
-        if (දෝෂය instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 තීරුව_අගය 수 없습니다.");
-        if (දෝෂය instanceof java.net.SocketException) return new 통신예외("통신 සම්බන්ද_වන්න 작업 අසමත්වීම_අගය: " + දෝෂය.getMessage());
+        if (දෝෂය instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("සන්නිවේදනය 대기시간을 넘었습니다.");
+        if (දෝෂය instanceof java.net.UnknownHostException) return new 주소확인예외("주소를 확인할 අංක 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
+        if (දෝෂය instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 තීරුව_අගය අංක 없습니다.");
+        if (දෝෂය instanceof java.net.SocketException) return new 통신예외("සන්නිවේදනය සම්බන්ද_වන්න 작업 අසමත්වීම_අගය: " + දෝෂය.getMessage());
         return new 입출력예외("ආදාන_ප්_රතිදාන 작업 අසමත්වීම_අගය: " + දෝෂය.getMessage());
     }
     public static RuntimeException ක්_රියාත්මක_කරන්න_විධානය(RuntimeException දෝෂය) {

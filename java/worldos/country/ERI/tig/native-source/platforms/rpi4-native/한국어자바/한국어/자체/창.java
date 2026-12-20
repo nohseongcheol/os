@@ -7,6 +7,6 @@ public final class 창 extends 화면구성요소 {
     }
     public native void 담기(화면구성요소 요소);
     public native void 보이기();
-    public native void 닫기();
+    public native void ደብአ();
     public native boolean 보이는가();
 }

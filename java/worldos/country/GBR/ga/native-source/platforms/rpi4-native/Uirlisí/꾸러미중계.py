@@ -31,7 +31,7 @@ def bailíochtaigh_cosán(Ainm, suiteáil_cosán=True):
     if '\\' in Ainm or any(ord(carachtar_VALUE) < 32 or ord(carachtar_VALUE) == 127 for carachtar_VALUE in Ainm):
         raise ValueError('잘못된 beart CONAIR 문자')
     if suiteáil_cosán and (len(('/lib/' + Ainm).encode()) > 63 or Ainm in ('Gaeilge.py', 'beart.py')):
-        raise ValueError('beart CONAIR 제한 또는 luach_réamhshocraithe leabharlann 충돌: ' + Ainm)
+        raise ValueError('beart CONAIR Teorainn 또는 luach_réamhshocraithe leabharlann 충돌: ' + Ainm)
     return Ainm
 
 
@@ -43,7 +43,7 @@ def 압축풀기(comhad_iontráil_ainm, sonraí, Ainm, leagan_VALUE):
         if CONAIR in 파일들:
             raise ValueError('중복 beart CONAIR: ' + CONAIR)
         if len(Inneachar_VALUE) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + CONAIR)
+            raise ValueError('파일당 16 KiB Teorainn 초과: ' + CONAIR)
         Inneachar_VALUE.decode('utf-8')
         파일들[CONAIR] = Inneachar_VALUE
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def 압축풀기(comhad_iontráil_ainm, sonraí, Ainm, leagan_VALUE):
         with zipfile.ZipFile(io.BytesIO(sonraí)) as beart:
             항목들 = beart.infolist()
             if len(항목들) > 256 or sum(iontráil_VALUE.file_size for iontráil_VALUE in 항목들) > 1048576:
-                raise ValueError('Cartlann_VALUE leagan_Stóras Méid 제한 초과')
+                raise ValueError('Cartlann_VALUE leagan_Stóras Méid Teorainn 초과')
             cás_Liosta = [iontráil_VALUE for iontráil_VALUE in 항목들 if iontráil_VALUE.filename.endswith('.dist-info/WHEEL')]
             if len(cás_Liosta) != 1:
                 raise ValueError('wheel cás_VALUE 명세가 필요합니다.')
@@ -83,7 +83,7 @@ def 압축풀기(comhad_iontráil_ainm, sonraí, Ainm, leagan_VALUE):
                 iontráil_COUNT += 1
                 전체크기 += iontráil_VALUE.size
                 if iontráil_COUNT > 256 or 전체크기 > 1048576:
-                    raise ValueError('Cartlann_VALUE leagan_Stóras Méid 제한 초과')
+                    raise ValueError('Cartlann_VALUE leagan_Stóras Méid Teorainn 초과')
                 bailíochtaigh_cosán(iontráil_VALUE.name, False)
                 부분들 = iontráil_VALUE.name.split('/')
                 뿌리들.add(부분들[0])
@@ -104,10 +104,10 @@ def 압축풀기(comhad_iontráil_ainm, sonraí, Ainm, leagan_VALUE):
     else:
         raise ValueError('순수 Python wheel 또는 micropython-* foinse_crann 배포형이 필요합니다.')
     if not 파일들 or len(명세들) != 1:
-        raise ValueError('소스와 배포 메타데이터가 필요합니다.')
+        raise ValueError('소스와 Dáileadh 메타데이터가 필요합니다.')
     명세 = email.parser.Parser().parsestr(명세들[0])
     if parsáil_iarratas_HTTP(명세.get('Name', ''))[0] != Ainm or 명세.get('Version') != leagan_VALUE:
-        raise ValueError('배포 메타데이터의 Ainm·버전 불일치')
+        raise ValueError('Dáileadh 메타데이터의 Ainm·버전 불일치')
     if 명세.get_all('Requires-Dist') or 명세.get_all('Requires'):
         raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다. 의존성 없는 호환 꾸러미를 사용하십시오.')
     return 파일들
@@ -115,13 +115,13 @@ def 압축풀기(comhad_iontráil_ainm, sonraí, Ainm, leagan_VALUE):
 
 def 웹읽기(ADDRESS, 한도):
     if not ADDRESS.startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-        raise ValueError('PyPI HTTPS 배포 주소만 허용합니다.')
+        raise ValueError('PyPI HTTPS Dáileadh 주소만 허용합니다.')
     with urllib.request.urlopen(ADDRESS, timeout=30) as freagair:
         if not freagair.geturl().startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-            raise ValueError('예상하지 않은 배포 ADDRESS bog_VALUE')
+            raise ValueError('예상하지 않은 Dáileadh ADDRESS bog_VALUE')
         sonraí = freagair.read(한도 + 1)
     if len(sonraí) > 한도:
-        raise ValueError('배포 Comhad Méid 제한 초과')
+        raise ValueError('Dáileadh Comhad Méid Teorainn 초과')
     return sonraí
 
 
@@ -150,7 +150,7 @@ class 꾸러미저장소:
             LOG_ró = json.loads(LOG_cosán.read_text())
             sonraí = 배포경로.read_bytes()
             if hashlib.sha256(sonraí).hexdigest() != LOG_ró['sha256']:
-                raise ValueError('저장된 배포 파일의 SHA-256 불일치')
+                raise ValueError('저장된 Dáileadh 파일의 SHA-256 불일치')
         else:
             if 자신.teicneolaíocht_faisnéise_As_Líne:
                 raise ValueError('teicneolaíocht_faisnéise_As_Líne 저장소에 없는 beart: ' + iarratas_HTTP)
@@ -162,11 +162,11 @@ class 꾸러미저장소:
             if not 후보 and Ainm.startswith('micropython-'):
                 후보 = [iontráil_VALUE for iontráil_VALUE in msinfo32_exe['urls'] if not iontráil_VALUE.get('yanked') and iontráil_VALUE['filename'].endswith('.tar.gz')]
             if not 후보:
-                raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
+                raise ValueError('지원되는 순수 Python Dáileadh 파일이 없습니다.')
             roghnú_VALUE = 후보[0]
             sonraí = 웹읽기(roghnú_VALUE['url'], 4194304)
             if hashlib.sha256(sonraí).hexdigest() != roghnú_VALUE['digests']['sha256']:
-                raise ValueError('PyPI 배포 Comhad SHA-256 불일치')
+                raise ValueError('PyPI Dáileadh Comhad SHA-256 불일치')
             LOG_ró = {'name': Ainm, 'version': msinfo32_exe['info']['version'], 'filename': roghnú_VALUE['filename'],
                     'url': roghnú_VALUE['url'], 'sha256': roghnú_VALUE['digests']['sha256']}
             # 검사가 끝나기 전에는 저장하지 않는다.
@@ -226,7 +226,7 @@ def Rith_2():
     해석기.add_argument('--port', type=int, default=8027)
     해석기.add_argument('--cache', type=Path, default=teilgean_fréamh/'build/pip-cache')
     해석기.add_argument('--offline', action='store_true')
-    해석기.add_argument('--fetch', help='Rith_ordú 없이 호환 배포 파일을 내려받아 검사·Store_VALUE')
+    해석기.add_argument('--fetch', help='Rith_ordú 없이 호환 Dáileadh 파일을 내려받아 검사·Store_VALUE')
     Argóintí = 해석기.parse_args()
     if Argóintí.fetch:
         sonraí = 꾸러미저장소(Argóintí.cache, Argóintí.offline).Ullmhaigh(Argóintí.fetch)

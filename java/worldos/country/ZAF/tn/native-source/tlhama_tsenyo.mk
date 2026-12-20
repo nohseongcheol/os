@@ -1,7 +1,7 @@
 자바컴파일러 ?= javac
 자바실행기 ?= java
 maloba_Motswedi_Difaele := $(shell find maloba_Motswedi -type f -name '*.java' | sort)
-클래스위치 := 결과/mofuta_Boleng
+클래스위치 := botso/mofuta_Boleng
 완료표시 := $(클래스위치)/.완료
 
 .PHONY: 모두 검사 pinagare 한글검사 정리 aga_Setshwantsho
@@ -28,4 +28,4 @@ aga_Setshwantsho:
 	$(MAKE) -C os iso
 
 정리:
-	rm -rf 결과
+	rm -rf botso

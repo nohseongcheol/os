@@ -16,20 +16,20 @@ public final class hubungan {
         } catch (java.io.IOException RALAT) { throw tukar_pengecualian.I_O(RALAT); }
         catch (RuntimeException RALAT) { throw tukar_pengecualian.laksanakan_perintah(RALAT); }
     }
-    public strim_output 출력() throws I_O_pengecualian {
+    public strim_output output() throws I_O_pengecualian {
         try { return new strim_output(표준연결.getOutputStream());
         } catch (java.io.IOException RALAT) { throw tukar_pengecualian.I_O(RALAT); }
         catch (RuntimeException RALAT) { throw tukar_pengecualian.laksanakan_perintah(RALAT); }
     }
-    public void TIMEOUT(int 밀리초) throws I_O_pengecualian {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void TIMEOUT(int milisaat) throws I_O_pengecualian {
+        try { 표준연결.setSoTimeout(milisaat);
         } catch (java.io.IOException RALAT) { throw tukar_pengecualian.I_O(RALAT); }
         catch (RuntimeException RALAT) { throw tukar_pengecualian.laksanakan_perintah(RALAT); }
     }
     public int nombor_port() { return 표준연결.getPort(); }
     public int setempat_nombor_port() { return 표준연결.getLocalPort(); }
     public boolean 닫힘() { return 표준연결.isClosed(); }
-    public boolean 연결됨() { return 표준연결.isConnected(); }
+    public boolean Bersambung() { return 표준연결.isConnected(); }
     public void Tutup() throws I_O_pengecualian {
         try { 표준연결.close();
         } catch (java.io.IOException RALAT) { throw tukar_pengecualian.I_O(RALAT); }

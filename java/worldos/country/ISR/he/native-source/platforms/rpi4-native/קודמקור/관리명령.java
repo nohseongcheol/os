@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (מדד==10) return "כיבוי";
         return "עזרה";
     }
-    static String 설명(int מדד) {
+    static String תיאור(int מדד) {
         if (מדד==0) return "IPv4 settings: address, netmask, gateway";
         if (מדד==1) return "IPv4 interface and route tools";
         if (מדד==2) return "ICMP echo and round-trip time";

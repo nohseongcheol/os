@@ -20,7 +20,7 @@ tafde_yuɓɓo njaatigi: Linux, Python 3.6 이상, JDK 11 이상(`javac --release
 cd /home/user/jkoros/compiler
 make
 ./build/계산
-echo $?                  # 0이면 예제 시험 성공
+echo $?                  # 0이면 예제 시험 Moƴƴii
 
 python3 컴파일러.py --target linux --entry 계산.huutoraade \
     -o build/계산 예제/계산.java
@@ -57,7 +57,7 @@ Java 파일은 필요한 클래스들을 한꺼번에 전달한다. 출력 옆�
 
 `new Object`, 인스턴스 suudu_njaru/juɓɓol_njaru, 상속/인터페이스, `long/float/double` 실행 hiisoore_njaru, `int[]` 이외 배열, ɓoggol_njaru 동적 결합, Java 표준 defterdu, 예외 Yuɓɓo_golle_njaru_naatnugol, 스레드·sanngoɗinde·GC는 미지원이다. 실행에 필요한 미지원 바이트코드나 외부 호출을 발견하면 실패한다. 사용되지 않는 lasli_njaru 생성자는 실행 코드로 만들지 않는다. Java 8 문법이어도 모든 프로그램을 컴파일할 수 있다는 뜻은 아니다.
 
-예외 huunde_njaru 대신 런타임 juumre 번호로 중단한다. Linux와 jkoros kuutoro 대상에서는 `100 + joopirdu`로 종료하고 aaluude_njaru 대상에서는 `JKOROS PANIC joopirdu`를 출력하고 정지한다. kuutoro 프로그램만 종료한 경우 셸은 계속 실행된다.
+예외 huunde_njaru 대신 런타임 juumre 번호로 중단한다. Linux와 jkoros kuutoro 대상에서는 `100 + joopirdu`로 종료하고 aaluude_njaru 대상에서는 `JKOROS PANIC joopirdu`를 출력하고 정지한다. kuutoro 프로그램만 종료한 경우 셸은 Jokku 실행된다.
 
 | joopirdu | 원인 |
 | --- | --- |

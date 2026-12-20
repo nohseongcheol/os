@@ -3,7 +3,7 @@ package Turqi.JTurOS.bërthamë;
 
 import Turqi.JTurOS.기억공간.Memorie_menaxher;
 import Turqi.JTurOS.기억공간.faqe_menaxher;
-import Turqi.JTurOS.입력.입력관리자;
+import Turqi.JTurOS.Hyrje.입력관리자;
 import Turqi.JTurOS.작업.Proces_VALUE;
 import Turqi.JTurOS.작업.Planifikuesi;
 import Turqi.JTurOS.체계호출.체계호출;

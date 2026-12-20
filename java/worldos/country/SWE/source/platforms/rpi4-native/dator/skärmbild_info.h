@@ -11,7 +11,7 @@ void Tavla_Förbereda_ritning(volatile uint32_t *data, unsigned 폭, unsigned l�
 int 보드그림범위(int *가로, int *bransch_placera, int *폭, int *längd_värde);
 int Tavla_START_ritning(int 가로, int bransch_placera, int 폭, int längd_värde);
 void Tavla_slut_ritning(void);
-void Tavla_rektangel_Fyll(int 가로, int bransch_placera, int 폭, int längd_värde, uint32_t 색);
+void Tavla_rektangel_Fyll(int 가로, int bransch_placera, int 폭, int längd_värde, uint32_t färg);
 /* verklig_data visa_värde 메모리에 기록한 bildpunkt nummer. markör 갱신은 제외한다. */
 uint64_t Tavla_ritning_ANTAL(void);
 uint32_t Tavla_läsa_skärmbild(unsigned 가로, unsigned bransch_placera);

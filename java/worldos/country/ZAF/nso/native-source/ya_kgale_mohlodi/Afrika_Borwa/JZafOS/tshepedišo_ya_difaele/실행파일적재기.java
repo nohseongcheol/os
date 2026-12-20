@@ -79,12 +79,12 @@ public final class 실행파일적재기 {
         }
         List<karolo_boleng> 구역들 = new ArrayList<karolo_boleng>();
         for (int lokela = 0; lokela < 구역수; lokela++) {
-            int 위치 = 구역표위치 + lokela * karolo_go_tsenya_tshedimošo_bogolo;
-            int 종류 = ripaganya_palotlalo(data, 위치 + 4);
-            int folaga_boleng = ripaganya_palotlalo(data, 위치 + 8);
-            int atrese = ripaganya_palotlalo(data, 위치 + 12);
-            int 파일위치 = ripaganya_palotlalo(data, 위치 + 16);
-            int Bogolo = ripaganya_palotlalo(data, 위치 + 20);
+            int Boemo = 구역표위치 + lokela * karolo_go_tsenya_tshedimošo_bogolo;
+            int 종류 = ripaganya_palotlalo(data, Boemo + 4);
+            int folaga_boleng = ripaganya_palotlalo(data, Boemo + 8);
+            int atrese = ripaganya_palotlalo(data, Boemo + 12);
+            int 파일위치 = ripaganya_palotlalo(data, Boemo + 16);
+            int Bogolo = ripaganya_palotlalo(data, Boemo + 20);
             if (Bogolo < 0 || (종류 != 8 && ((long) 파일위치 + Bogolo > data.length || 파일위치 < 0))) {
                 throw new IllegalArgumentException("ELF karolo_boleng data 범위가 올바르지 않습니다.");
             }
@@ -93,20 +93,20 @@ public final class 실행파일적재기 {
         return new seswantšho(Thomišo_atrese, 구역들);
     }
 
-    private int ripaganya_palotlalo(byte[] data, int 위치) {
-        if (위치 < 0 || 위치 > data.length - 4) {
+    private int ripaganya_palotlalo(byte[] data, int Boemo) {
+        if (Boemo < 0 || Boemo > data.length - 4) {
             throw new IllegalArgumentException("ELF palotlalo 범위를 벗어났습니다.");
         }
-        return (data[위치] & 0xff)
-                | ((data[위치 + 1] & 0xff) << 8)
-                | ((data[위치 + 2] & 0xff) << 16)
-                | ((data[위치 + 3] & 0xff) << 24);
+        return (data[Boemo] & 0xff)
+                | ((data[Boemo + 1] & 0xff) << 8)
+                | ((data[Boemo + 2] & 0xff) << 16)
+                | ((data[Boemo + 3] & 0xff) << 24);
     }
 
-    private int 짧은정수읽기(byte[] data, int 위치) {
-        if (위치 < 0 || 위치 > data.length - 2) {
+    private int 짧은정수읽기(byte[] data, int Boemo) {
+        if (Boemo < 0 || Boemo > data.length - 2) {
             throw new IllegalArgumentException("ELF 짧은 palotlalo 범위를 벗어났습니다.");
         }
-        return (data[위치] & 0xff) | ((data[위치 + 1] & 0xff) << 8);
+        return (data[Boemo] & 0xff) | ((data[Boemo + 1] & 0xff) << 8);
     }
 }

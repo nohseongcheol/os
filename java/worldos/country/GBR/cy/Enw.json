@@ -7,53 +7,98 @@
     "native_review": "pending"
   },
   "address": {
-    "text": "address",
-    "identifier": "address",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "cyfeiriadRhwydwaith",
+    "identifier": "cyfeiriadRhwydwaith",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "address",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "api": {
-    "text": "SystemCalls",
-    "identifier": "SystemCalls",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "GweithrediadauSystem",
+    "identifier": "GweithrediadauSystem",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/system-operations.tsv",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "SystemCalls",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "append": {
-    "text": "append",
-    "identifier": "append",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ychwaneguAtYDiwedd",
+    "identifier": "ychwaneguAtYDiwedd",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "append",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "arguments": {
-    "text": "arguments",
-    "identifier": "arguments",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "dadleuonGorchymyn",
+    "identifier": "dadleuonGorchymyn",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "arguments",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "button": {
-    "text": "button",
-    "identifier": "button",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "botwm",
+    "identifier": "botwm",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "button",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "choose": {
-    "text": "choose",
-    "identifier": "choose",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Dewis ffeil",
+    "identifier": "Dewis_ffeil",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / resources/lib/ooui/i18n/cy.json / ooui-selectfile-button-select",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "choose",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "chooser": {
-    "text": "chooser",
-    "identifier": "chooser",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "dewiswrFfeiliau",
+    "identifier": "dewiswrFfeiliau",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "chooser",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "class": {
     "text": "Dosbarth",
@@ -77,39 +122,69 @@
     "native_review": "pending"
   },
   "compile": {
-    "text": "compile",
-    "identifier": "compile",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "crynhoiCodFfynhonnell",
+    "identifier": "crynhoiCodFfynhonnell",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "compile",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "connect": {
-    "text": "connect",
-    "identifier": "connect",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "cysylltu",
+    "identifier": "cysylltu",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "connect",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "current": {
-    "text": "current",
-    "identifier": "current",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "prosesGyfredol",
+    "identifier": "prosesGyfredol",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "current",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "data": {
-    "text": "data",
-    "identifier": "data",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "dataBeit",
+    "identifier": "dataBeit",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "data",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "datagram": {
-    "text": "datagram",
-    "identifier": "datagram",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "agorSocedDatagram",
+    "identifier": "agorSocedDatagram",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "datagram",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "directory": {
     "text": "Cyfeiriadur",
@@ -126,18 +201,33 @@
     "native_review": "pending"
   },
   "event": {
-    "text": "event",
-    "identifier": "event",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "digwyddiad",
+    "identifier": "digwyddiad",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "event",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "exception": {
-    "text": "exception",
-    "identifier": "exception",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "eithriad",
+    "identifier": "eithriad",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/cy.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "exception",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "execute": {
     "text": "Gweithredu",
@@ -154,11 +244,20 @@
     "native_review": "pending"
   },
   "initialize": {
-    "text": "initialize",
-    "identifier": "initialize",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ymgychwyn",
+    "identifier": "ymgychwyn",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/cy.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "initialize",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "key": {
     "text": "Allwed",
@@ -168,18 +267,33 @@
     "native_review": "pending"
   },
   "label": {
-    "text": "label",
-    "identifier": "label",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "caelLabel",
+    "identifier": "caelLabel",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "label",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "line": {
-    "text": "line",
-    "identifier": "line",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "llinell",
+    "identifier": "llinell",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/cy.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "line",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "load": {
     "text": "Llwyth",
@@ -189,11 +303,17 @@
     "native_review": "pending"
   },
   "messages": {
-    "text": "messages",
-    "identifier": "messages",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "negeseuon",
+    "identifier": "negeseuon",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "messages",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "mode": {
     "text": "Modd",
@@ -224,18 +344,30 @@
     "native_review": "pending"
   },
   "panel": {
-    "text": "panel",
-    "identifier": "panel",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "panelGolygu",
+    "identifier": "panelGolygu",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "panel",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "parser": {
-    "text": "parser",
-    "identifier": "parser",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "dosrannwrDadleuon",
+    "identifier": "dosrannwrDadleuon",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "parser",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "path": {
     "text": "LLWYBR",
@@ -252,18 +384,33 @@
     "native_review": "pending"
   },
   "position": {
-    "text": "position",
-    "identifier": "position",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "safleFfeil",
+    "identifier": "safleFfeil",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "position",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "process": {
-    "text": "process",
-    "identifier": "process",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Proses",
+    "identifier": "Proses",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/cy.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "process",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "read": {
     "text": "_Darllen",
@@ -273,11 +420,17 @@
     "native_review": "pending"
   },
   "reader": {
-    "text": "reader",
-    "identifier": "reader",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "darllenyddLlinellau",
+    "identifier": "darllenyddLlinellau",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "reader",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "remove": {
     "text": "Tynnu",
@@ -287,11 +440,17 @@
     "native_review": "pending"
   },
   "result": {
-    "text": "result",
-    "identifier": "result",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "statwsYmadael",
+    "identifier": "statwsYmadael",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "result",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "run": {
     "text": "_Gweithredu",
@@ -308,11 +467,17 @@
     "native_review": "pending"
   },
   "seek": {
-    "text": "seek",
-    "identifier": "seek",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "gosodSafleFfeil",
+    "identifier": "gosodSafleFfeil",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/system-operations.tsv",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "seek",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "settings": {
     "text": "_Gosodiadau",
@@ -336,11 +501,17 @@
     "native_review": "pending"
   },
   "split": {
-    "text": "split",
-    "identifier": "split",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "cwarelHollt",
+    "identifier": "cwarelHollt",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "split",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "stop": {
     "text": "Atal",
@@ -350,11 +521,17 @@
     "native_review": "pending"
   },
   "sync": {
-    "text": "sync",
-    "identifier": "sync",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "cydamseruFfeil",
+    "identifier": "cydamseruFfeil",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/system-operations.tsv",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "sync",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "terminal": {
     "text": "Terfynell",
@@ -371,11 +548,17 @@
     "native_review": "pending"
   },
   "thread": {
-    "text": "thread",
-    "identifier": "thread",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "cychwynEdefyn",
+    "identifier": "cychwynEdefyn",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "thread",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "toolbar": {
     "text": "Bar _Dewis",
@@ -385,25 +568,46 @@
     "native_review": "pending"
   },
   "window": {
-    "text": "window",
-    "identifier": "window",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "ffenestr",
+    "identifier": "ffenestr",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/cy.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "window",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "worker": {
-    "text": "worker",
-    "identifier": "worker",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "gweithiwrCefndir",
+    "identifier": "gweithiwrCefndir",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/workbench-roles.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "worker",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "workspace": {
-    "text": "Workspace",
-    "identifier": "Workspace",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "GweithdyRhaglennu",
+    "identifier": "GweithdyRhaglennu",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/system-operations.tsv",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "Workspace",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
   },
   "write": {
     "text": "_Ysgrifennu",

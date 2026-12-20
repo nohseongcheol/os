@@ -22,7 +22,7 @@ static int call_java(const char *jar) {
     }
     int result = 1;
     do {
-        jclass type = env->FindClass("한국어/자바/문자");
+        jclass type = env->FindClass("한국어/爪哇程式語/문자");
         if (!type || env->ExceptionCheck()) break;
         jmethodID method = env->GetStaticMethodID(type, "코드포인트수", "(Ljava/lang/String;)I");
         if (!method || env->ExceptionCheck()) break;
@@ -34,7 +34,7 @@ static int call_java(const char *jar) {
         if (!input || env->ExceptionCheck()) break;
         jint count = env->CallStaticIntMethod(type, method, input);
         if (env->ExceptionCheck()) break;
-        std::cout << "C++ → 한국어.자바.문자.코드포인트수: " << count << '\n';
+        std::cout << "C++ → 한국어.爪哇程式語.문자.코드포인트수: " << count << '\n';
         result = (count == 4) ? 0 : 1;
     } while (false);
     if (env->ExceptionCheck()) {

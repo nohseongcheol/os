@@ -17,16 +17,16 @@ public final class desktop {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int ciffer_VÆRDI(int tegn_VÆRDI) { return tegn_VÆRDI <= '9' ? tegn_VÆRDI - '0' : tegn_VÆRDI - 'A' + 10; }
-    static void Tekst(int 가로, int Lodret_placere, String Indhold_VÆRDI, int 색) {
+    static void Tekst(int 가로, int Lodret_placere, String Indhold_VÆRDI, int farve) {
         for (int tegn_VÆRDI = 0; tegn_VÆRDI < Indhold_VÆRDI.length(); tegn_VÆRDI++) {
             int 찾음 = -1;
-            for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == Indhold_VÆRDI.charAt(tegn_VÆRDI)) 찾음 = 후보;
+            for (int emne = 0; emne < 문자들.length(); emne++) if (문자들.charAt(emne) == Indhold_VÆRDI.charAt(tegn_VÆRDI)) 찾음 = emne;
             if (찾음 < 0) continue;
             for (int post_VÆRDI = 0; post_VÆRDI < 7; post_VÆRDI++) {
                 int Placering = 찾음 * 14 + post_VÆRDI * 2;
                 int bit_VÆRDI = ciffer_VÆRDI(모양들.charAt(Placering)) * 16 + ciffer_VÆRDI(모양들.charAt(Placering + 1));
                 for (int KOLONNE_VÆRDI = 0; KOLONNE_VÆRDI < 5; KOLONNE_VÆRDI++) if ((bit_VÆRDI & (16 >> KOLONNE_VÆRDI)) != 0)
-                    kerne.rektangel(가로 + tegn_VÆRDI * 12 + KOLONNE_VÆRDI * 2, Lodret_placere + post_VÆRDI * 2, 2, 2, 색);
+                    kerne.rektangel(가로 + tegn_VÆRDI * 12 + KOLONNE_VÆRDI * 2, Lodret_placere + post_VÆRDI * 2, 2, 2, farve);
             }
         }
     }
@@ -46,7 +46,7 @@ public final class desktop {
         if (Tavle.Tilrettelæg_skærmbillede() == 0) { 단말.Skrive("GUI unavailable\n"); return; }
         int markering_VÆRDI = 0;
         String status_VÆRDI = "READY";
-        boolean Forrige_linje = 명령해석기.Forrige_linje;
+        boolean Forrige_linje = skal.Forrige_linje;
         Paint_skærmbillede(markering_VÆRDI, status_VÆRDI);
         단말.Skrive("GUI READY: UART TAB selects, ENTER runs, Q exits\n");
         while (true) {
@@ -55,18 +55,18 @@ public final class desktop {
             if (input_VÆRDI == 10 && Forrige_linje) { Forrige_linje = false; continue; }
             Forrige_linje = input_VÆRDI == 13;
             if (input_VÆRDI >= '1' && input_VÆRDI <= '5') { markering_VÆRDI = input_VÆRDI - '1'; input_VÆRDI = 13; }
-            if (input_VÆRDI == 't' || input_VÆRDI == 'T') { 명령해석기.Terminal(false); return; }
+            if (input_VÆRDI == 't' || input_VÆRDI == 'T') { skal.Terminal(false); return; }
             if (input_VÆRDI == 'q' || input_VÆRDI == 'Q' || input_VÆRDI == 27) break;
             if (input_VÆRDI == 9 || input_VÆRDI == 'j') {
                 markering_VÆRDI = (markering_VÆRDI + 1) % 5; Paint_skærmbillede(markering_VÆRDI, status_VÆRDI); 단말.Skrive("GUI FOCUS "); 단말.tal(markering_VÆRDI); 단말.문자(10);
             } else if (input_VÆRDI == 13 || input_VÆRDI == 10) {
-                if (markering_VÆRDI == 4) { 명령해석기.Terminal(false); return; }
+                if (markering_VÆRDI == 4) { skal.Terminal(false); return; }
                 int KR;
                 if (markering_VÆRDI < 2) KR = Tavle.køre_bruger_app(markering_VÆRDI == 0 ? 0 : 9);
                 else if (markering_VÆRDI == 2) {
-                    KR = 명령해석기.예제실행(10, "Hello.java");
-                    if (KR == 0) KR = 명령해석기.예제실행(11, "Hello");
-                } else KR = 명령해석기.예제실행(12, "hello.py");
+                    KR = skal.예제실행(10, "Hello.java");
+                    if (KR == 0) KR = skal.예제실행(11, "Hello");
+                } else KR = skal.예제실행(12, "hello.py");
                 status_VÆRDI = KR != 0 ? "PROGRAM FAILED" : markering_VÆRDI == 0 ? "C++ FILE OK" : markering_VÆRDI == 1 ? "UDP LOOPBACK OK" : markering_VÆRDI == 2 ? "JAVA OK" : "MICROPYTHON OK";
                 Paint_skærmbillede(markering_VÆRDI, status_VÆRDI);
                 단말.Skrive("GUI ACTION "); 단말.tal(markering_VÆRDI); 단말.Skrive(" RESULT "); 단말.tal(KR); 단말.문자(10);

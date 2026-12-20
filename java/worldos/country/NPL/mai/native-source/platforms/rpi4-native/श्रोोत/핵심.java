@@ -10,26 +10,26 @@ public final class 핵심 {
     static void 확인(boolean 조건, int 번호) {
         if (!조건) { 단말.लिखू("FAIL "); 단말.수(번호); 보드.रोकू(번호); }
     }
-    static int 분기(int 값) {
-        switch (값) { case -100: return 7; case 2: return 9; case 1000: return 11; default: return 3; }
+    static int 분기(int मूल्य) {
+        switch (मूल्य) { case -100: return 7; case 2: return 9; case 1000: return 11; default: return 3; }
     }
-    static int 촘촘분기(int 값) {
-        switch (값) { case 0: return 9; case 1: return 12; case 2: return 17; case 3: return 20; default: return -1; }
+    static int 촘촘분기(int मूल्य) {
+        switch (मूल्य) { case 0: return 9; case 1: return 12; case 2: return 17; case 3: return 20; default: return -1; }
     }
-    static int[] 배열돌려주기(int[] 배열) { return 배열; }
+    static int[] 배열돌려주기(int[] सरणी) { return सरणी; }
     static void 계산시험() {
-        int 값 = 난수씨;
-        확인(값 * 7 - 값 == 102 && 값 / 3 == 5 && 값 % 3 == 2, 1);
+        int मूल्य = 난수씨;
+        확인(मूल्य * 7 - मूल्य == 102 && मूल्य / 3 == 5 && मूल्य % 3 == 2, 1);
         int 작은수 = 0x80000000, 마이너스 = -1;
         확인(작은수 / 마이너스 == 작은수 && 작은수 % 마이너스 == 0, 2);
         확인(작은수 + 작은수 == 0 && -작은수 == 작은수, 3);
-        확인((-값 >> 2) == -5 && (-값 >>> 2) == 1073741819 && (값 << 33) == 34, 4);
-        확인((byte)(값 * 16) == 16 && (short)65535 == -1 && (char)마이너스 == 65535, 5);
-        int[] 배열 = new int[5];
-        for (int 반복자리 = 0; 반복자리 < 배열.length; 반복자리++) 배열[반복자리] = 반복자리 * 값;
-        배열[2]++;
-        확인(배열돌려주기(배열) == 배열 && 배열[2] == 35 && 배열[4] == 68, 6);
-        확인(분기(값 - 117) == 7 && 분기(값 - 15) == 9 && 분기(값) == 3 && 촘촘분기(값 - 15) == 17, 7);
+        확인((-मूल्य >> 2) == -5 && (-मूल्य >>> 2) == 1073741819 && (मूल्य << 33) == 34, 4);
+        확인((byte)(मूल्य * 16) == 16 && (short)65535 == -1 && (char)마이너스 == 65535, 5);
+        int[] सरणी = new int[5];
+        for (int 반복자리 = 0; 반복자리 < सरणी.length; 반복자리++) सरणी[반복자리] = 반복자리 * मूल्य;
+        सरणी[2]++;
+        확인(배열돌려주기(सरणी) == सरणी && सरणी[2] == 35 && सरणी[4] == 68, 6);
+        확인(분기(मूल्य - 117) == 7 && 분기(मूल्य - 15) == 9 && 분기(मूल्य) == 3 && 촘촘분기(मूल्य - 15) == 17, 7);
         String पाठ = "한글 😀";
         확인(पाठ.length() == 5 && पाठ.charAt(0) == '한' && पाठ.charAt(3) == 0xd83d, 8);
         확인(보드.시피유권한() == 1, 9);
@@ -61,11 +61,11 @@ public final class 핵심 {
         확인(작업합[1] == 155 && 작업합[2] == 265, 23);
         단말.लिखू("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int 세로, int 너비, int 높이, int 색) {
-        for (int 세로좌표 = 세로; 세로좌표 < 세로 + 높이; 세로좌표++)
-            for (int 가로좌표 = 가로; 가로좌표 < 가로 + 너비; 가로좌표++) 보드.화면점(가로좌표, 세로좌표, 색);
+    static void 사각형(int 가로, int 세로, int चओड़ाइ, int उचाई, int रङ्ग) {
+        for (int 세로좌표 = 세로; 세로좌표 < 세로 + उचाई; 세로좌표++)
+            for (int 가로좌표 = 가로; 가로좌표 < 가로 + चओड़ाइ; 가로좌표++) 보드.화면점(가로좌표, 세로좌표, रङ्ग);
     }
-    static void 화면() {
+    static void स्क्रीन() {
         if (보드.화면준비() == 0) { 단말.लिखू("FRAMEBUFFER unavailable\n"); return; }
         사각형(0, 0, 보드.화면너비(), 보드.화면높이(), 0x302018);
         사각형(40, 40, 560, 400, 0xefe8e2);
@@ -77,8 +77,8 @@ public final class 핵심 {
         단말.수(보드.화면높이()); 단말.लिखू(" RGB32 (drawing only)\n");
     }
     static void 씨시험() {
-        int 결과 = 보드.씨플러스시험();
-        확인(결과 == 0, 100 + 결과);
+        int नतीजा = 보드.씨플러스시험();
+        확인(नतीजा == 0, 100 + नतीजा);
         단말.लिखू("C++ POSIX-KOR PASS direct Java RAM file API\n");
     }
     static void 사용자시험() {
@@ -91,17 +91,17 @@ public final class 핵심 {
         int[] 예상 = new int[]{-1001, -1001, -1002, -1001, -1003, -1004, -1001, -1002};
         for (int 번호 = 0; 번호 < 예상.length; 번호++) {
             단말.लिखू("USER CHECK "); 단말.수(번호); 단말.문자(10);
-            int 결과 = 보드.사용자실행(번호 + 1);
-            if (결과 != 예상[번호]) { 단말.लिखू("USER RESULT "); 단말.수(결과); 단말.문자(10); }
-            확인(결과 == 예상[번호], 210 + 번호);
+            int नतीजा = 보드.사용자실행(번호 + 1);
+            if (नतीजा != 예상[번호]) { 단말.लिखू("USER RESULT "); 단말.수(नतीजा); 단말.문자(10); }
+            확인(नतीजा == 예상[번호], 210 + 번호);
         }
         확인(보드.사용자실행(0) == 0, 220);
         단말.लिखू("USER PROTECTION PASS kernel/text/MMIO/stack/NX/privilege/timer; kernel recovered\n");
     }
     static void 통신시험() {
-        int 결과 = 보드.사용자실행(9);
-        if (결과 != 0) { 단말.लिखू("UDP RESULT "); 단말.수(결과); 단말.문자(10); }
-        확인(결과 == 0, 230);
+        int नतीजा = 보드.사용자실행(9);
+        if (नतीजा != 0) { 단말.लिखू("UDP RESULT "); 단말.수(नतीजा); 단말.문자(10); }
+        확인(नतीजा == 0, 230);
     }
     static void 정보() {
         단말.लिखू("Own Java AOT kernel / AArch64 EL1 / Raspberry Pi 4\n");
@@ -115,7 +115,7 @@ public final class 핵심 {
         계산시험();
         씨시험();
         작업시험();
-        화면();
+        स्क्रीन();
         사용자시험();
         통신시험();
         단말.लिखू("NATIVE READY\n");

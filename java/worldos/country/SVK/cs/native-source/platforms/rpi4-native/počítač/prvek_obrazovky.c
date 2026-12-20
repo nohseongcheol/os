@@ -16,7 +16,7 @@ int 화면보임(int vlastník_objekt){if(vlastník_objekt<0||vlastník_objekt>=
 void 화면초기화(int vlastník_objekt){memset(요소들[vlastník_objekt],0,sizeof(요소들[vlastník_objekt]));položka_POČET[vlastník_objekt]=첫항목[vlastník_objekt]=Prioritní[vlastník_objekt]=긴부호없는값[vlastník_objekt]=0;}
 static void pozice(int vlastník_objekt,widget_Stav *너비값,int *souřadnice_x,int *Y_souřadnice){*souřadnice_x=너비값->souřadnice_x;*Y_souřadnice=너비값->Y_souřadnice;int data_pozice=너비값->nadřazený;for(int zboží_POČET=0;data_pozice&&zboží_POČET<32;zboží_POČET++){widget_Stav *위쪽=prvek_HODNOTA(vlastník_objekt,data_pozice);if(!위쪽)break;*souřadnice_x+=위쪽->souřadnice_x;*Y_souřadnice+=위쪽->Y_souřadnice+(위쪽->oblast_HODNOTA==1?30:0);data_pozice=위쪽->nadřazený;}}
 static int 표시됨(int vlastník_objekt,widget_Stav *너비값){for(int zboží_POČET=0;zboží_POČET<32;zboží_POČET++){if(!너비값->보이는지)return 0;if(너비값->oblast_HODNOTA==1)return 1;너비값=prvek_HODNOTA(vlastník_objekt,너비값->nadřazený);if(!너비값)return 0;}return 0;}
-static void text(int souřadnice_x,int Y_souřadnice,widget_Stav *너비값,int 최대값,unsigned 색상,unsigned 배경색){int dobrá_pozice=0;for(unsigned 순번=0;순번<너비값->délka_HODNOTA;순번++){unsigned kódování_znaků=너비값->text[순번],너비=kódování_znaků>=256?16:8;if(dobrá_pozice+(int)너비>최대값)break;Terminál_piktogram(souřadnice_x+dobrá_pozice,Y_souřadnice,kódování_znaků,색상,배경색);dobrá_pozice+=너비;}}
+static void text(int souřadnice_x,int Y_souřadnice,widget_Stav *너비값,int 최대값,unsigned 색상,unsigned 배경색){int dobrá_pozice=0;for(unsigned 순번=0;순번<너비값->délka_HODNOTA;순번++){unsigned kódování_znaků=너비값->text[순번],šířka=kódování_znaků>=256?16:8;if(dobrá_pozice+(int)šířka>최대값)break;Terminál_piktogram(souřadnice_x+dobrá_pozice,Y_souřadnice,kódování_znaků,색상,배경색);dobrá_pozice+=šířka;}}
 void 화면다시그림(int vlastník_objekt){
     if(!화면보임(vlastník_objekt))return;
     for(int zpracování_pořadí=1;zpracování_pořadí<=5;zpracování_pořadí++)for(int 순번=0;순번<32;순번++){
@@ -64,7 +64,7 @@ int 화면호출(int vlastník_objekt,unsigned Akce,int identifikátor_HODNOTA,i
     if(!너비값)return -9;
     int 이전표시=표시됨(vlastník_objekt,너비값);
     if(Akce==1){int 바탕너비=보드화면너비(),Pozadí_výška=보드화면높이();if(첫째값<0||SEKUNDA_HODNOTA<0||bod_kódu<1||cíl_data<1||첫째값>바탕너비||SEKUNDA_HODNOTA>Pozadí_výška||bod_kódu>바탕너비-첫째값||cíl_data>Pozadí_výška-SEKUNDA_HODNOTA)return -22;너비값->souřadnice_x=첫째값;너비값->Y_souřadnice=SEKUNDA_HODNOTA;너비값->너비값=bod_kódu;너비값->vyžádáno_výška_HODNOTA=cíl_data;너비값->ruční_Navigace=1;}
-    else if(Akce==2){widget_Stav *podřízený=prvek_HODNOTA(vlastník_objekt,첫째값);if(!podřízený||podřízený==너비값||podřízený->oblast_HODNOTA==1)return -22;int data_pozice=identifikátor_HODNOTA;for(int 깊이=0;data_pozice&&깊이<32;깊이++){if(data_pozice==첫째값)return -22;widget_Stav *위쪽=prvek_HODNOTA(vlastník_objekt,data_pozice);data_pozice=위쪽?위쪽->nadřazený:0;}podřízený->nadřazený=identifikátor_HODNOTA;if(!podřízený->ruční_Navigace){int 형제요소=0;for(int 순번=0;순번<32;순번++)if(&요소들[vlastník_objekt][순번]!=podřízený&&요소들[vlastník_objekt][순번].nadřazený==identifikátor_HODNOTA)형제요소++;podřízený->Y_souřadnice=16+형제요소*36;}}
+    else if(Akce==2){widget_Stav *podřízený=prvek_HODNOTA(vlastník_objekt,첫째값);if(!podřízený||podřízený==너비값||podřízený->oblast_HODNOTA==1)return -22;int data_pozice=identifikátor_HODNOTA;for(int Hloubka=0;data_pozice&&Hloubka<32;Hloubka++){if(data_pozice==첫째값)return -22;widget_Stav *위쪽=prvek_HODNOTA(vlastník_objekt,data_pozice);data_pozice=위쪽?위쪽->nadřazený:0;}podřízený->nadřazený=identifikátor_HODNOTA;if(!podřízený->ruční_Navigace){int 형제요소=0;for(int 순번=0;순번<32;순번++)if(&요소들[vlastník_objekt][순번]!=podřízený&&요소들[vlastník_objekt][순번].nadřazený==identifikátor_HODNOTA)형제요소++;podřízený->Y_souřadnice=16+형제요소*36;}}
     else if(Akce==3)너비값->보이는지=첫째값!=0;
     else if(Akce==4)너비값->보이는지=0;
     else if(Akce==7)너비값->Navigace_Policy=첫째값;
@@ -74,3 +74,11 @@ int 화면호출(int vlastník_objekt,unsigned Akce,int identifikátor_HODNOTA,i
     if(이전표시||표시됨(vlastník_objekt,너비값))Panel_Terminál(3);return 0;
 }
 int 화면글(int vlastník_objekt,int identifikátor_HODNOTA,const uint32_t *data,unsigned zboží_POČET){widget_Stav *너비값=prvek_HODNOTA(vlastník_objekt,identifikátor_HODNOTA);if(!너비값)return -9;if(zboží_POČET>127)return -22;for(unsigned 순번=0;순번<zboží_POČET;순번++){unsigned kódování_znaků=data[순번];if(kódování_znaků>0x10ffff||(kódování_znaků>=0xd800&&kódování_znaků<=0xdfff))return -22;}for(unsigned 순번=0;순번<zboží_POČET;순번++)너비값->text[순번]=data[순번];너비값->délka_HODNOTA=zboží_POČET;if(표시됨(vlastník_objekt,너비값))Panel_Terminál(3);return 0;}
+
+extern __typeof__(화면가리킴) gui_pointer __attribute__((alias("화면가리킴")));
+extern __typeof__(화면글) gui_text __attribute__((alias("화면글")));
+extern __typeof__(화면누름) gui_key __attribute__((alias("화면누름")));
+extern __typeof__(화면다시그림) gui_redraw __attribute__((alias("화면다시그림")));
+extern __typeof__(화면보임) gui_visible __attribute__((alias("화면보임")));
+extern __typeof__(화면초기화) gui_reset __attribute__((alias("화면초기화")));
+extern __typeof__(화면호출) gui_call __attribute__((alias("화면호출")));

@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import SWZ.JSwzOS.기억공간.기억공간관리자;
 import SWZ.JSwzOS.기억공간.쪽관리자;
-import SWZ.JSwzOS.입력.입력사건;
+import SWZ.JSwzOS.Xinghenisiwa.입력사건;
 import SWZ.JSwzOS.작업.과정;
 import SWZ.JSwzOS.체계호출.체계호출;
 import SWZ.JSwzOS.파일체계.실행파일적재기;
@@ -69,24 +69,24 @@ public final class 전체시험 {
     }
 
     private static void 파일과과정시험(핵심 커널) {
-        byte[] 내용 = "안녕하세요".getBytes(StandardCharsets.UTF_8);
-        커널.파일체계().파일추가("시험", 내용);
+        byte[] Leswi_nga_endzeni = "안녕하세요".getBytes(StandardCharsets.UTF_8);
+        커널.파일체계().파일추가("시험", Leswi_nga_endzeni);
         과정 부모 = 커널.첫과정();
         체계호출 호출 = 커널.체계호출();
-        int 서술자 = 호출.열기(부모, "/시험", 체계호출.읽기만);
-        확인(서술자 >= 3, "파일 열기");
+        int 서술자 = 호출.Pfula(부모, "/시험", 체계호출.읽기만);
+        확인(서술자 >= 3, "Fayili Pfula");
 
-        byte[] 받을곳 = new byte[내용.length];
-        확인(호출.읽기(부모, 서술자, 받을곳, 받을곳.length) == 내용.length, "파일 읽기");
-        확인(Arrays.equals(내용, 받을곳), "파일 내용");
-        확인(호출.위치옮기기(부모, 서술자, 0, 체계호출.찾기시작) == 0, "파일 위치 이동");
+        byte[] 받을곳 = new byte[Leswi_nga_endzeni.length];
+        확인(호출.읽기(부모, 서술자, 받을곳, 받을곳.length) == Leswi_nga_endzeni.length, "Fayili 읽기");
+        확인(Arrays.equals(Leswi_nga_endzeni, 받을곳), "Fayili Leswi_nga_endzeni");
+        확인(호출.위치옮기기(부모, 서술자, 0, 체계호출.찾기시작) == 0, "Fayili Xiyimo Fambisa");
 
         int 복제서술자 = 호출.서술자복제(부모, 서술자);
         확인(복제서술자 >= 0, "서술자 복제");
         과정 자식 = 호출.과정복제(부모);
         확인(자식.식별자() != 부모.식별자(), "과정 식별자 분리");
         확인(자식.부모식별자() == 부모.식별자(), "부모 과정 식별자");
-        확인(호출.닫기(자식, 서술자) == 0 && 부모.파일서술자().열려있음(서술자), "자식 닫기 격리");
+        확인(호출.Pfala(자식, 서술자) == 0 && 부모.파일서술자().열려있음(서술자), "자식 Pfala 격리");
 
         int 이전끝 = 호출.프로그램끝늘리기(부모, 8192);
         확인(이전끝 == 0x06000000, "프로그램 끝 늘리기");
@@ -97,7 +97,7 @@ public final class 전체시험 {
         확인(호출.자식기다리기(부모, 자식.식별자(), false) == (7 << 8), "자식 종료 기다리기");
         확인(호출.접근가능("시험", 1) == -13, "실행 권한 거부");
         확인(호출.사용자식별자() == 0 && 호출.무리식별자() == 0, "사용자와 무리 식별자");
-        확인("/".equals(호출.현재작업목록(2)) && 호출.작업목록바꾸기("/") == 0, "현재 작업 목록");
+        확인("/".equals(호출.현재작업목록(2)) && 호출.작업목록바꾸기("/") == 0, "현재 작업 Nongonoko");
         확인(호출.단말인가(부모, 1), "표준 출력 단말");
         확인("JSwzOS".equals(호출.체계정보().체계이름()), "체계 정보");
     }
@@ -122,12 +122,12 @@ public final class 전체시험 {
         실행파일적재기.실행영상 영상 = new 실행파일적재기().검사(자료);
         확인(영상.시작주소() == 0x04001000, "ELF 시작 주소");
         확인(영상.구역들().size() == 1 && 영상.구역들().get(0).종류() == 8, "ELF 빈 자료 구역");
-        int 서술자 = 커널.체계호출().열기(커널.첫과정(), "시험", 체계호출.읽기만);
-        확인(커널.체계호출().파일제어(커널.첫과정(), 서술자, 2, 1) == 0, "실행 시 닫기 설정");
-        확인(커널.체계호출().실행(커널.첫과정(), 자료, new String[] {"시험", "값"}, new String[] {"언어=한국어"}) == 0, "ELF 실행 영상 적재");
+        int 서술자 = 커널.체계호출().Pfula(커널.첫과정(), "시험", 체계호출.읽기만);
+        확인(커널.체계호출().파일제어(커널.첫과정(), 서술자, 2, 1) == 0, "실행 시 Pfala Matshamelo");
+        확인(커널.체계호출().실행(커널.첫과정(), 자료, new String[] {"시험", "값"}, new String[] {"ririmi=한국어"}) == 0, "ELF 실행 영상 적재");
         확인(커널.첫과정().실행시작주소() == 0x04001000, "실행 시작 주소 반영");
         확인(커널.첫과정().실행인자().length == 2 && 커널.첫과정().환경값().length == 1, "실행 인자와 환경");
-        확인(!커널.첫과정().파일서술자().열려있음(서술자), "실행 시 서술자 닫기");
+        확인(!커널.첫과정().파일서술자().열려있음(서술자), "실행 시 서술자 Pfala");
         확인(커널.쪽관리().바이트읽기(커널.첫과정().주소공간(), 0x04002000) == 0, "빈 자료 구역 영 초기화");
     }
 
@@ -137,7 +137,7 @@ public final class 전체시험 {
         입력사건 첫사건 = 커널.입력관리().다음사건();
         입력사건 둘째사건 = 커널.입력관리().다음사건();
         확인(첫사건.사건종류() == 입력사건.종류.키누름, "자판 사건");
-        확인(둘째사건.첫째값() == 3 && 둘째사건.둘째값() == -2, "쥐 이동 사건");
+        확인(둘째사건.첫째값() == 3 && 둘째사건.둘째값() == -2, "쥐 Fambisa 사건");
     }
 
     private static void 하드웨어시험(호스트하드웨어 장치) {
@@ -149,7 +149,7 @@ public final class 전체시험 {
     private static void 개입중단과서술자시험() {
         개입중단관리자 관리자 = new 개입중단관리자();
         관리자.등록(0x21, 저장주소 -> 저장주소 + 4);
-        관리자.활성화();
+        관리자.Ku_pfulela();
         확인(관리자.분배(0x21, 100) == 104, "개입중단 분배");
         관리자.비활성화();
         확인(관리자.분배(0x21, 100) == 100, "개입중단 비활성화");
@@ -189,11 +189,11 @@ public final class 전체시험 {
         첫구역[450] = 0x0b;
         정수쓰기(첫구역, 454, 63);
         정수쓰기(첫구역, 458, 1024);
-        확인(new 기본분할영역표().읽기(첫구역).size() == 1, "기본 분할 영역표");
+        확인(new 기본분할영역표().읽기(첫구역).size() == 1, "Difoliti 분할 영역표");
 
         통신망계층 계층 = new 통신망계층();
         int[] 받은수 = new int[1];
-        계층.사용자자료단위등록(7, (자료, 시작, 길이) -> 받은수[0]++);
+        계층.사용자자료단위등록(7, (자료, 시작, Ku_leha) -> 받은수[0]++);
         byte[] 틀 = new byte[14 + 20 + 8];
         틀[12] = 0x08;
         틀[13] = 0x00;
@@ -217,23 +217,23 @@ public final class 전체시험 {
         확인(시계.지난밀리초() == 100, "시계 틱 변환");
     }
 
-    private static void 정수쓰기(byte[] 자료, int 위치, int 값) {
-        자료[위치] = (byte) 값;
-        자료[위치 + 1] = (byte) (값 >>> 8);
-        자료[위치 + 2] = (byte) (값 >>> 16);
-        자료[위치 + 3] = (byte) (값 >>> 24);
+    private static void 정수쓰기(byte[] 자료, int Xiyimo, int Ntikelo) {
+        자료[Xiyimo] = (byte) Ntikelo;
+        자료[Xiyimo + 1] = (byte) (Ntikelo >>> 8);
+        자료[Xiyimo + 2] = (byte) (Ntikelo >>> 16);
+        자료[Xiyimo + 3] = (byte) (Ntikelo >>> 24);
     }
 
-    private static void 짧은정수쓰기(byte[] 자료, int 위치, int 값) {
-        자료[위치] = (byte) 값;
-        자료[위치 + 1] = (byte) (값 >>> 8);
+    private static void 짧은정수쓰기(byte[] 자료, int Xiyimo, int Ntikelo) {
+        자료[Xiyimo] = (byte) Ntikelo;
+        자료[Xiyimo + 1] = (byte) (Ntikelo >>> 8);
     }
 
-    private static void 확인(boolean 조건, String 이름) {
+    private static void 확인(boolean 조건, String vito) {
         if (!조건) {
-            throw new AssertionError("실패: " + 이름);
+            throw new AssertionError("실패: " + vito);
         }
         통과수++;
-        System.out.println("통과: " + 이름);
+        System.out.println("통과: " + vito);
     }
 }

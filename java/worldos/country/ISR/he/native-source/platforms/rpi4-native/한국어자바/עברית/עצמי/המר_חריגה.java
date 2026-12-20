@@ -6,10 +6,10 @@ final class המר_חריגה {
     private המר_חריגה() {}
     public static קלט_פלט_חריגה קלט_פלט(java.io.IOException שגיאה) {
         if (שגיאה instanceof קלט_פלט_חריגה) return (קלט_פלט_חריגה)שגיאה;
-        if (שגיאה instanceof java.net.SocketTimeoutException) return new רק_רגע_פסק_זמן_חריגה("통신 대기시간을 넘었습니다.");
+        if (שגיאה instanceof java.net.SocketTimeoutException) return new רק_רגע_פסק_זמן_חריגה("תקשורת 대기시간을 넘었습니다.");
         if (שגיאה instanceof java.net.UnknownHostException) return new למען_חפושׂ_חריגה("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (שגיאה instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 עמודה_ערך 수 없습니다.");
-        if (שגיאה instanceof java.net.SocketException) return new 통신예외("통신 חיבור 작업 כשל_ערך: " + שגיאה.getMessage());
+        if (שגיאה instanceof java.net.SocketException) return new 통신예외("תקשורת חיבור 작업 כשל_ערך: " + שגיאה.getMessage());
         return new קלט_פלט_חריגה("קלט_פלט 작업 כשל_ערך: " + שגיאה.getMessage());
     }
     public static RuntimeException לבצע_פקודה(RuntimeException שגיאה) {

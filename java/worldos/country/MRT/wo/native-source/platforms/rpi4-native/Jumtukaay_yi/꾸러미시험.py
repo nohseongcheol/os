@@ -69,8 +69,8 @@ def daw():
     jumtukaay_làq = json.loads((Dencukaay_Yoonu_jëmale/'micropython-bisect==3.3.3.json').read_text())
     assert jumtukaay_làq['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for tur_253d1510, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
-            ('jkoros-space', {'space%d.py' % 수: 'xëyma=1\n' for 수 in range(4)}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import màndargay_yokk_bu_rëy\n', '검증꾸러미/계산.py': 'def màndargay_yokk_bu_rëy(가,나):\n return 가+나\n'}),
+            ('jkoros-space', {'space%d.py' % lim: 'xëyma=1\n' for lim in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         mbir = 시험휠(tur_253d1510, 파일들)
         (Dencukaay_Yoonu_jëmale/(tur_253d1510+'==1.0.archive')).write_bytes(mbir)
@@ -113,17 +113,17 @@ def daw():
     try:
         기다리기()
         def_ndigel('pip --help', 'MicroPython Cosaan_tëralinuy_pàcc 설치기')
-        toxalsi_Fisiye_yi('오류시험.py', (기준/'시험/파이썬/한국어오류시험.py').read_bytes())
+        toxalsi_Fisiye_yi('오류시험.py', (기준/'시험/Python/한국어오류시험.py').read_bytes())
         def_ndigel('python 오류시험.py', '한국어 bara_denc 예외 luñutu')
         def_ndigel('pip install micropython-bisect==3.3.3 --port '+str(접속번호), 'samp_xëyma 완료: micropython-bisect 3.3.3')
         def_ndigel('python -c \'from bisect import insort as 순서대로넣기; xëyma=[1,5]; 순서대로넣기(xëyma,3); print(xëyma)\'', '[1, 3, 5]')
         def_ndigel('python -m pip list', 'micropython-bisect 3.3.3')
         def_ndigel('pip install micropython-bisect==3.3.3 --port '+str(접속번호), '이미 설치됨:')
         def_ndigel('pip install jkoros-fixture==1.0 --port '+str(접속번호), 'samp_xëyma 완료: jkoros-fixture')
-        def_ndigel('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        def_ndigel('python -c \'from 검증꾸러미 import màndargay_yokk_bu_rëy; print(màndargay_yokk_bu_rëy(20,22))\'', '\n42\n')
         def_ndigel('pip install jkoros-syntax==1.0 --port '+str(접속번호), 'takku_xéewël njumte:', 1)
         def_ndigel('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 njumte 보존")\'', '구문 njumte 보존')
-        toxalsi_Fisiye_yi('공간시험.py', (기준/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        toxalsi_Fisiye_yi('공간시험.py', (기준/'시험/Python/꾸러미공간시험.py').read_bytes())
         def_ndigel('python 공간시험.py '+str(접속번호), 'takku_xéewël 공간 부족 되돌림 luñutu')
         def_ndigel('pip uninstall jkoros-fixture', 'dandal_dugal_xabaar 완료: jkoros-fixture')
         def_ndigel('pip uninstall micropython-bisect', 'dandal_dugal_xabaar 완료: micropython-bisect')

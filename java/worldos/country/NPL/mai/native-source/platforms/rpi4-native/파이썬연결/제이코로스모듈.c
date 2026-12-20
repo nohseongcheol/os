@@ -4,9 +4,9 @@
 #include "py/mperrno.h"
 #include "호출.h"
 #include "통신규약.h"
-static intptr_t 결과검사(intptr_t 결과) { if (결과 < 0) mp_raise_OSError(-결과); return 결과; }
-static const char *경로인수(mp_obj_t 값) {
-    size_t 개수; const char *पथ = mp_obj_str_get_data(값, &개수);
+static intptr_t 결과검사(intptr_t नतीजा) { if (नतीजा < 0) mp_raise_OSError(-नतीजा); return नतीजा; }
+static const char *경로인수(mp_obj_t मूल्य) {
+    size_t 개수; const char *पथ = mp_obj_str_get_data(मूल्य, &개수);
     if (!개수 || 개수 > 63) mp_raise_OSError(36 /* ENAMETOOLONG */);
     for (size_t 순번 = 0; 순번 < 개수; 순번++) if (!पथ[순번]) mp_raise_OSError(MP_EINVAL);
     return पथ;
@@ -18,10 +18,10 @@ static mp_obj_t 파일읽기(mp_obj_t नाम) {
     if (nlr_push(&비지역복귀) == 0) {
         size_t आकार = 결과검사(사용자호출(9, 파일기술자, 0, 0, 0, 0, 0));
         vstr_t 자료; vstr_init_len(&자료, आकार);
-        intptr_t 결과 = 사용자호출(2, 파일기술자, (uintptr_t)자료.buf, आकार, 0, 0, 0);
-        결과검사(결과); 자료.len = 결과;
-        mp_obj_t 값 = mp_obj_new_bytes_from_vstr(&자료);
-        nlr_pop(); 사용자호출(4, 파일기술자, 0, 0, 0, 0, 0); return 값;
+        intptr_t नतीजा = 사용자호출(2, 파일기술자, (uintptr_t)자료.buf, आकार, 0, 0, 0);
+        결과검사(नतीजा); 자료.len = नतीजा;
+        mp_obj_t मूल्य = mp_obj_new_bytes_from_vstr(&자료);
+        nlr_pop(); 사용자호출(4, 파일기술자, 0, 0, 0, 0, 0); return मूल्य;
     }
     사용자호출(4, 파일기술자, 0, 0, 0, 0, 0); nlr_jump(비지역복귀.ret_val);
 }
@@ -35,9 +35,9 @@ static mp_obj_t 표준입력읽기(mp_obj_t 한도) {
     자료.len=개수; return mp_obj_new_bytes_from_vstr(&자료);
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(표준입력읽기객체, 표준입력읽기);
-static mp_obj_t 파일쓰기(mp_obj_t नाम, mp_obj_t 내용) {
+static mp_obj_t 파일쓰기(mp_obj_t नाम, mp_obj_t विषय) {
     const char *पथ = 경로인수(नाम);
-    mp_buffer_info_t 자료; mp_get_buffer_raise(내용, &자료, MP_BUFFER_READ);
+    mp_buffer_info_t 자료; mp_get_buffer_raise(विषय, &자료, MP_BUFFER_READ);
     if (자료.len > 16384) mp_raise_OSError(MP_EFBIG);
     intptr_t 파일기술자 = 결과검사(사용자호출(3, (uintptr_t)पथ, 577, 0, 0, 0, 0));
     intptr_t 항목수 = 사용자호출(1, 파일기술자, (uintptr_t)자료.buf, 자료.len, 0, 0, 0);
@@ -64,39 +64,39 @@ static mp_obj_t 전문열기(mp_obj_t 접속번호) {
     int 자료위치 = mp_obj_get_int(접속번호); if (자료위치 < 0 || 자료위치 > 65535) mp_raise_OSError(MP_EINVAL);
     intptr_t 파일기술자 = 결과검사(사용자호출(32, AF_INET, SOCK_DGRAM, 0, 0, 0, 0));
     struct pk_sockaddr_in 첫째값 = {0}; 첫째값.sin_family = AF_INET; 첫째값.sin_port = pk_htons(자료위치); 첫째값.sin_addr.s_addr = 0;
-    intptr_t 결과 = 사용자호출(33, 파일기술자, (uintptr_t)&첫째값, sizeof(첫째값), 0, 0, 0);
-    if (결과 < 0) { 사용자호출(4, 파일기술자, 0, 0, 0, 0, 0); 결과검사(결과); }
+    intptr_t नतीजा = 사용자호출(33, 파일기술자, (uintptr_t)&첫째값, sizeof(첫째값), 0, 0, 0);
+    if (नतीजा < 0) { 사용자호출(4, 파일기술자, 0, 0, 0, 0, 0); 결과검사(नतीजा); }
     return mp_obj_new_int(파일기술자);
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(전문열기객체, 전문열기);
-static mp_obj_t 전문전송(mp_obj_t 파일기술자, mp_obj_t 접속번호, mp_obj_t 내용) {
+static mp_obj_t 전문전송(mp_obj_t 파일기술자, mp_obj_t 접속번호, mp_obj_t विषय) {
     int 자료위치 = mp_obj_get_int(접속번호); if (자료위치 < 1 || 자료위치 > 65535) mp_raise_OSError(MP_EINVAL);
-    mp_buffer_info_t 자료; mp_get_buffer_raise(내용, &자료, MP_BUFFER_READ);
+    mp_buffer_info_t 자료; mp_get_buffer_raise(विषय, &자료, MP_BUFFER_READ);
     struct pk_sockaddr_in 첫째값 = {0}; 첫째값.sin_family = AF_INET; 첫째값.sin_port = pk_htons(자료위치); 첫째값.sin_addr.s_addr = pk_htonl(0x7f000001);
     return mp_obj_new_int(결과검사(사용자호출(34, mp_obj_get_int(파일기술자), (uintptr_t)자료.buf, 자료.len, 0, (uintptr_t)&첫째값, sizeof(첫째값))));
 }
 static MP_DEFINE_CONST_FUN_OBJ_3(전문전송객체, 전문전송);
-static uint32_t 인터넷주소읽기(mp_obj_t 값) {
-    size_t 길이; const char *पाठ=mp_obj_str_get_data(값,&길이);
-    unsigned 현재위치=0; uint32_t 주소=0;
+static uint32_t 인터넷주소읽기(mp_obj_t मूल्य) {
+    size_t लंबाई; const char *पाठ=mp_obj_str_get_data(मूल्य,&लंबाई);
+    unsigned 현재위치=0; uint32_t पता=0;
     for(unsigned 부분=0;부분<4;부분++) {
-        unsigned 값=0,숫자수=0;
-        while(현재위치<길이&&पाठ[현재위치]>='0'&&पाठ[현재위치]<='9') {
-            값=값*10+पाठ[현재위치++]-'0'; if(++숫자수>3||값>255)mp_raise_OSError(MP_EINVAL);
+        unsigned मूल्य=0,숫자수=0;
+        while(현재위치<लंबाई&&पाठ[현재위치]>='0'&&पाठ[현재위치]<='9') {
+            मूल्य=मूल्य*10+पाठ[현재위치++]-'0'; if(++숫자수>3||मूल्य>255)mp_raise_OSError(MP_EINVAL);
         }
         if(!숫자수)mp_raise_OSError(MP_EINVAL);
-        주소=주소<<8|값;
-        if(부분<3&&(현재위치>=길이||पाठ[현재위치++]!='.'))mp_raise_OSError(MP_EINVAL);
+        पता=पता<<8|मूल्य;
+        if(부분<3&&(현재위치>=लंबाई||पाठ[현재위치++]!='.'))mp_raise_OSError(MP_EINVAL);
     }
-    if(현재위치!=길이)mp_raise_OSError(MP_EINVAL);
-    return 주소;
+    if(현재위치!=लंबाई)mp_raise_OSError(MP_EINVAL);
+    return पता;
 }
 static mp_obj_t 전문주소전송(size_t 항목수, const mp_obj_t *인수배열) {
-    (void)항목수; uint32_t 주소=인터넷주소읽기(인수배열[1]);
+    (void)항목수; uint32_t पता=인터넷주소읽기(인수배열[1]);
     int 접속번호=mp_obj_get_int(인수배열[2]);if(접속번호<1||접속번호>65535)mp_raise_OSError(MP_EINVAL);
     mp_buffer_info_t 자료;mp_get_buffer_raise(인수배열[3],&자료,MP_BUFFER_READ);
-    struct pk_sockaddr_in 대상={0};대상.sin_family=AF_INET;대상.sin_port=pk_htons(접속번호);대상.sin_addr.s_addr=pk_htonl(주소);
-    return mp_obj_new_int(결과검사(사용자호출(34,mp_obj_get_int(인수배열[0]),(uintptr_t)자료.buf,자료.len,0,(uintptr_t)&대상,sizeof(대상))));
+    struct pk_sockaddr_in लक्ष्य={0};लक्ष्य.sin_family=AF_INET;लक्ष्य.sin_port=pk_htons(접속번호);लक्ष्य.sin_addr.s_addr=pk_htonl(पता);
+    return mp_obj_new_int(결과검사(사용자호출(34,mp_obj_get_int(인수배열[0]),(uintptr_t)자료.buf,자료.len,0,(uintptr_t)&लक्ष्य,sizeof(लक्ष्य))));
 }
 static MP_DEFINE_CONST_FUN_OBJ_VAR_BETWEEN(전문주소전송객체,4,4,전문주소전송);
 static mp_obj_t 전문수신(mp_obj_t 파일기술자) {
@@ -114,26 +114,26 @@ static mp_obj_t 흐름열기(void) {
 static MP_DEFINE_CONST_FUN_OBJ_0(흐름열기객체,흐름열기);
 static mp_obj_t 흐름연결(mp_obj_t 종단,mp_obj_t 주소글,mp_obj_t 번호) {
     int 접속번호=mp_obj_get_int(번호); if(접속번호<1||접속번호>65535)mp_raise_OSError(MP_EINVAL);
-    struct 인터넷통신주소 주소={0}; 주소.주소갈래=인터넷주소갈래;
-    주소.접속번호=망차례짧은수(접속번호); 주소.인터넷주소.주소값=망차례정수(인터넷주소읽기(주소글));
-    결과검사(사용자호출(37,mp_obj_get_int(종단),(uintptr_t)&주소,sizeof(주소),0,0,0));
+    struct 인터넷통신주소 पता={0}; पता.주소갈래=인터넷주소갈래;
+    पता.접속번호=망차례짧은수(접속번호); पता.인터넷주소.주소값=망차례정수(인터넷주소읽기(주소글));
+    결과검사(사용자호출(37,mp_obj_get_int(종단),(uintptr_t)&पता,sizeof(पता),0,0,0));
     return mp_const_none;
 }
 static MP_DEFINE_CONST_FUN_OBJ_3(흐름연결객체,흐름연결);
 static mp_obj_t 흐름읽기(mp_obj_t 종단,mp_obj_t 한도) {
-    int 길이=mp_obj_get_int(한도); if(길이<1||길이>512)mp_raise_OSError(MP_EINVAL);
+    int लंबाई=mp_obj_get_int(한도); if(लंबाई<1||लंबाई>512)mp_raise_OSError(MP_EINVAL);
     unsigned char 자료[512];
-    intptr_t 개수=결과검사(사용자호출(2,mp_obj_get_int(종단),(uintptr_t)자료,길이,0,0,0));
+    intptr_t 개수=결과검사(사용자호출(2,mp_obj_get_int(종단),(uintptr_t)자료,लंबाई,0,0,0));
     return mp_obj_new_bytes(자료,개수);
 }
 static MP_DEFINE_CONST_FUN_OBJ_2(흐름읽기객체,흐름읽기);
-static mp_obj_t 흐름쓰기(mp_obj_t 종단,mp_obj_t 내용) {
-    mp_buffer_info_t 자료; mp_get_buffer_raise(내용,&자료,MP_BUFFER_READ);
+static mp_obj_t 흐름쓰기(mp_obj_t 종단,mp_obj_t विषय) {
+    mp_buffer_info_t 자료; mp_get_buffer_raise(विषय,&자료,MP_BUFFER_READ);
     return mp_obj_new_int(결과검사(사용자호출(1,mp_obj_get_int(종단),(uintptr_t)자료.buf,자료.len,0,0,0)));
 }
 static MP_DEFINE_CONST_FUN_OBJ_2(흐름쓰기객체,흐름쓰기);
-static mp_obj_t 잠시기다리기(mp_obj_t 시간) {
-    결과검사(사용자호출(17,mp_obj_get_int(시간),0,0,0,0,0)); return mp_const_none;
+static mp_obj_t 잠시기다리기(mp_obj_t समय) {
+    결과검사(사용자호출(17,mp_obj_get_int(समय),0,0,0,0,0)); return mp_const_none;
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(기다림객체,잠시기다리기);
 static mp_obj_t 항목종류(mp_obj_t नाम) {

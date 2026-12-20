@@ -34,7 +34,7 @@ def whakahaere():
             기다리기(b'jkoros-native> ',0)
             anga('terminal');raweke_hui(.3)
             anga('mkdir first; cd first; export NAME=one')
-            tuku('vi 첫째.py\n'.encode(),b'NORMAL')
+            tuku('vi tuatahi.py\n'.encode(),b'NORMAL')
             tuku('i값 = 21\nprint(uara * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             mutu_OFFSET=time.monotonic()+3
@@ -42,22 +42,22 @@ def whakahaere():
             tuku(pokatata_uara(1),b'TERMINAL FOCUS 2');raweke_hui(.2)
             assert b'/\r\n' in anga('pwd')
             anga('export NAME=two')
-            tuku('vi 둘째.txt\n'.encode(),b'NORMAL')
+            tuku('vi tuarua.txt\n'.encode(),b'NORMAL')
             tuku('i두 번째 matapihi\n'.encode(),b'INSERT')
             tuku(pāwhiri_pātene(180,12),b'TERMINAL FOCUS 1');raweke_hui(.2)
             tono_MODE();tuku(b':wq\r')
             assert b'one:/first' in anga('echo "$NAME:$PWD"')
-            assert 'uara = 21\r\nprint(uara * 2)'.encode() in anga('cat 첫째.py')
-            mēhua=anga('python 첫째.py');assert b'42\r\n' in mēhua,mēhua
+            assert 'uara = 21\r\nprint(uara * 2)'.encode() in anga('cat tuatahi.py')
+            mēhua=anga('python tuatahi.py');assert b'42\r\n' in mēhua,mēhua
             # Close the first shell with its actual title-bar X; second editor resumes.
             tuku(pāwhiri_pātene(560,63),b'TERMINAL FOCUS 2');raweke_hui(.2)
             tono_MODE();tuku(b':wq\r')
             assert b'two:/' in anga('echo "$NAME:$PWD"')
-            assert '두 번째 matapihi'.encode() in anga('cat 둘째.txt')
+            assert '두 번째 matapihi'.encode() in anga('cat tuarua.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            tuku('vi 둘째.txt\n'.encode(),b'NORMAL');tuku(b'xu',b'NORMAL')
+            tuku('vi tuarua.txt\n'.encode(),b'NORMAL');tuku(b'xu',b'NORMAL')
             tuku(b'iX',b'INSERT');tono_MODE();tuku(b':q\r',b'Unsaved')
-            tuku(b':q!\r');assert '두 번째 matapihi'.encode() in anga('cat 둘째.txt')
+            tuku(b':q!\r');assert '두 번째 matapihi'.encode() in anga('cat tuarua.txt')
             tuku(pokatata_uara(1),b'TERMINAL FOCUS 1');raweke_hui(.2)
             tuku(pokatata_uara(1),b'TERMINAL FOCUS 3');raweke_hui(.2)
             tuku(pokatata_uara(1),b'TERMINAL FOCUS 4');raweke_hui(.2)

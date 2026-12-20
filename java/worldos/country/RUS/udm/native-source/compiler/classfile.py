@@ -177,7 +177,7 @@ class ClassFile:
                 raise 컴파일오류('Invalid exception table')
             if catch: self.classname(catch)
         self.attributes(r)
-        if r.위치 != len(r.자료): raise 컴파일오류('Trailing Code attribute bytes')
+        if r.위치 != len(r.тодэт): raise 컴파일오류('Trailing Code attribute bytes')
         return stack, locals_, code, handlers
 
 

@@ -30,7 +30,7 @@ def চালনা():
     if বিভাগ_মান not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         পার্সার.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(যুক্তি_অ্যারে.arguments) > 7 or any(len(স্ট্রিং_ডাটা.encode('utf-8')) > 255 or '\n' in স্ট্রিং_ডাটা or '\r' in স্ট্রিং_ডাটা for স্ট্রিং_ডাটা in যুক্তি_অ্যারে.arguments):
-        পার্সার.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        পার্সার.error('인수는 সর্বোচ্চ 7개, 각각 UTF-8 255바이트 이하입니다.')
     পছন্দ = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if যুক্তি_অ্যারে.vnc: পছন্দ += ['-vnc', যুক্তি_অ্যারে.vnc]
     প্রসেস = subprocess.Popen(আদেশ() + পছন্দ, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -40,8 +40,8 @@ def চালনা():
         while 확인표시 not in 출력결과:
             if time.monotonic() > শেষ_করা_অফসেট: raise RuntimeError('UART timeout: ' + 출력결과.decode('utf-8', 'replace'))
             for 누름값, _ in নির্বাচক.select(0.1):
-                조각 = 누름값.fileobj.read(4096)
-                if 조각: 출력결과.extend(조각)
+                খণ্ড = 누름값.fileobj.read(4096)
+                if খণ্ড: 출력결과.extend(খণ্ড)
             if b'PANIC:' in 출력결과 or b'FAIL ' in 출력결과: raise RuntimeError(출력결과.decode('utf-8', 'replace'))
             if প্রসেস.poll() is not None: raise RuntimeError('QEMU exited: ' + 출력결과.decode('utf-8', 'replace'))
         return bytes(출력결과)

@@ -2,7 +2,7 @@
 /** UTF-8 bajt_VALUE 경계를 지키는 삽입/삭제, 방향키, Komanda LOG_RECORD, Tab 완성. */
 public final class linjë_Redaktori {
     static boolean rreshti_i_komandës;
-    static int[] LOG_RECORD = new int[16 * 1024], LOG_gjatësi = new int[16], Store_VALUE = new int[4096], 후보 = new int[64];
+    static int[] LOG_RECORD = new int[16 * 1024], LOG_gjatësi = new int[16], Store_VALUE = new int[4096], kandidat = new int[64];
     static int LOG_COUNT, LOG_RECORD_mbaroj, Kërkim_VALUE, 저장길이, Madhësi, kursor_VALUE, 후보수, 후보길이, nis_dritare;
     static boolean 가로보기;
     static String 명령들 = "help info pwd cd ls mkdir rmdir touch cp mv rm cat edit load hex echo clear wc grep head tail tee env export unset history sh source true false exit terminal gui vi javac java python pip jaot cc tcc ftpd sshd vncd i_sigurt_pasues në_largësi_afishim run samples example tasks selftest ipconfig ip ifconfig ping route netstat ss ps top free df uptime poweroff";
@@ -19,7 +19,7 @@ public final class linjë_Redaktori {
         if(bajt_COUNT<입력길이)return;
         for(int pozicioni_INDEX=0;pozicioni_INDEX<입력길이;pozicioni_INDEX++)if(명령후보[pozicioni_INDEX]!=명령해석기.linjë[pozicioni_INDEX])return;
         후보수++;후보길이=bajt_COUNT+1;
-        for(int pozicioni_INDEX=0;pozicioni_INDEX<bajt_COUNT;pozicioni_INDEX++)후보[pozicioni_INDEX]=명령후보[pozicioni_INDEX];후보[bajt_COUNT]=' ';
+        for(int pozicioni_INDEX=0;pozicioni_INDEX<bajt_COUNT;pozicioni_INDEX++)kandidat[pozicioni_INDEX]=명령후보[pozicioni_INDEX];kandidat[bajt_COUNT]=' ';
     }
     static int e_përparme_VALUE(int 읽는자리) { if (읽는자리 > 0) { 읽는자리--; while (읽는자리 > 0 && (명령해석기.linjë[읽는자리] & 192) == 128) 읽는자리--; } return 읽는자리; }
     static int PAS_VALUE(int 읽는자리) { if (읽는자리 < Madhësi) { 읽는자리++; while (읽는자리 < Madhësi && (명령해석기.linjë[읽는자리] & 192) == 128) 읽는자리++; } return 읽는자리; }
@@ -75,7 +75,7 @@ public final class linjë_Redaktori {
         if (futje_COUNT < 총수 || futje_COUNT > 62) return;
         for (int Loop_INDEX = 0; Loop_INDEX < 총수; Loop_INDEX++) if (të_dhëna_ARRAY[nis_pozicioni + Loop_INDEX] != 명령해석기.linjë[접두말 + Loop_INDEX]) return;
         후보수++; 후보길이 = futje_COUNT + 1;
-        for (int Loop_INDEX = 0; Loop_INDEX < futje_COUNT; Loop_INDEX++) 후보[Loop_INDEX] = të_dhëna_ARRAY[nis_pozicioni + Loop_INDEX]; 후보[futje_COUNT] = 폴더번호 ? '/' : ' ';
+        for (int Loop_INDEX = 0; Loop_INDEX < futje_COUNT; Loop_INDEX++) kandidat[Loop_INDEX] = të_dhëna_ARRAY[nis_pozicioni + Loop_INDEX]; kandidat[futje_COUNT] = 폴더번호 ? '/' : ' ';
     }
     static void 완성() {
         if (!rreshti_i_komandës || kursor_VALUE != Madhësi) return;
@@ -104,14 +104,14 @@ public final class linjë_Redaktori {
         }
         if (후보수 != 1) { panel.직렬쓰기(7); return; }
         for (int Loop_INDEX = futje_COUNT; Loop_INDEX < 후보길이 && Madhësi < 명령해석기.linjë.length - 1; Loop_INDEX++) {
-            if (후보[Loop_INDEX] == ' ' && Loop_INDEX != 후보길이 - 1) 명령해석기.linjë[Madhësi++] = '\\';
-            명령해석기.linjë[Madhësi++] = 후보[Loop_INDEX];
+            if (kandidat[Loop_INDEX] == ' ' && Loop_INDEX != 후보길이 - 1) 명령해석기.linjë[Madhësi++] = '\\';
+            명령해석기.linjë[Madhësi++] = kandidat[Loop_INDEX];
         }
         kursor_VALUE = Madhësi; 다시();
     }
     static int 탈출읽기() {
-        int 시작점 = panel.밀리초();
-        while (panel.밀리초() - 시작점 < 80) { int bajt_të_dhëna = panel.직렬읽기(); if (bajt_të_dhëna >= 0) return bajt_të_dhëna; panel.YIELD_CPU(); }
+        int 시작점 = panel.milisekondë();
+        while (panel.milisekondë() - 시작점 < 80) { int bajt_të_dhëna = panel.직렬읽기(); if (bajt_të_dhëna >= 0) return bajt_të_dhëna; panel.YIELD_CPU(); }
         return -1;
     }
     static void 탈출() {

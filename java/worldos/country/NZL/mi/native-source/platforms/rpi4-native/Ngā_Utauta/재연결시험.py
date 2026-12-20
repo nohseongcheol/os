@@ -16,8 +16,8 @@ def whakahaere():
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('--sdk', type=Path, default=whakaatu_pūtake.parent / 'rpi4/build/rootfs')
     인수 = 해석기.parse_args()
-    출력 = whakaatu_pūtake / 'build/verification/cosl-relink'
-    출력.mkdir(parents=True, exist_ok=True)
+    huaputa = whakaatu_pūtake / 'build/verification/cosl-relink'
+    huaputa.mkdir(parents=True, exist_ok=True)
     pūrongo_uara = {'passed': False, 'physical_board_tested': False, 'checks': [],
           'kernel_sha256': hashlib.sha256((whakaatu_pūtake / 'build/kernel8.img').read_bytes()).hexdigest()}
     try:
@@ -30,7 +30,7 @@ def whakahaere():
                 rōpū_uara.extractall(str(ara))
             pūtake = ara / 'jkoros-native-relink'
             def 재연결(Ingoa, 인수들):
-                with (출력 / Ingoa).open('wb') as LOG_RECORD:
+                with (huaputa / Ingoa).open('wb') as LOG_RECORD:
                     subprocess.run(['python3', 'relink.py'] + 인수들, cwd=str(pūtake),
                                    stdout=LOG_RECORD, stderr=subprocess.STDOUT, check=True, timeout=180)
             재연결('original.log', ['--verify'])
@@ -90,11 +90,11 @@ def whakahaere():
                     except subprocess.TimeoutExpired:
                         Hātepe_uara.kill()
                         Hātepe_uara.wait()
-                (출력 / 'guest.log').write_bytes(LOG_RECORD)
+                (huaputa / 'guest.log').write_bytes(LOG_RECORD)
         pūrongo_uara['passed'] = True
         print(json.dumps(pūrongo_uara, ensure_ascii=False, indent=2))
     finally:
-        (출력 / 'report.json').write_text(json.dumps(pūrongo_uara, ensure_ascii=False, indent=2) + '\n')
+        (huaputa / 'report.json').write_text(json.dumps(pūrongo_uara, ensure_ascii=False, indent=2) + '\n')
 
 
 if __name__ == '__main__':

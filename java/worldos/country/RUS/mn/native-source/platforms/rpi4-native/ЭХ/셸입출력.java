@@ -7,7 +7,7 @@ public final class 셸입출력 {
     static int гэмтэл_утга;
     static boolean Зөвшөөрөх_харилцан_хандах = true;
     public static int 대화가능() { return Зөвшөөрөх_харилцан_хандах && 입력파일 < 3 && үүссэн_файл < 3 && !파이프입력 && !파이프출력 ? 1 : 0; }
-    public static int 출력(int суваг_утга, int утга) {
+    public static int Хариу(int суваг_утга, int утга) {
         if (суваг_утга != 1) return 0;
         if (үүссэн_файл >= 3) { int 처리값 = санах_ой_Файлууд.Бичих(үүссэн_файл, утга); if (처리값 < 0) гэмтэл_утга = 처리값; return 1; }
         if (!파이프출력) return 0;
@@ -15,7 +15,7 @@ public final class 셸입출력 {
         else 출력자료[출력길이++] = утга;
         return 1;
     }
-    public static int 입력() {
+    public static int Оролт() {
         if (입력파일 >= 3) { int 처리값 = санах_ой_Файлууд.Унших(입력파일); return 처리값 == 256 ? -2 : 처리값; }
         if (파이프입력) return 입력위치 < 입력길이 ? 입력자료[입력위치++] : -2;
         return -3; // UART로 цааш_илгээх_утга

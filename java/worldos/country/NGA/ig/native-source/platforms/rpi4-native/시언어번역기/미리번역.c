@@ -34,7 +34,7 @@ static int 서술자(unsigned ihe_nkọwapụta_valuu,int*결과){
 }
 static void 속성들(void){unsigned 개수=절반값();for(unsigned 순번=0;순번<개수&&!잘못됨;순번++){절반값();unsigned Ụhara=가득참();가져오기(Ụhara);}}
 static int 해석하기(void){
-    if(가득참()!=0xcafebabe)return -1;unsigned obere_nwa_ụdị=절반값(),판번호=절반값();if(obere_nwa_ụdị||판번호<45||판번호>52)return -1;
+    if(가득참()!=0xcafebabe)return -1;unsigned obere_nwa_ụdị=절반값(),Ùdị=절반값();if(obere_nwa_ụdị||Ùdị<45||Ùdị>52)return -1;
     상수모음=절반값();if(상수모음<1||상수모음>512)return -1;
     for(unsigned 순번=1;순번<상수모음&&!잘못됨;순번++){
         nhụbaama_ndepụta[순번]=baịtị_datà();switch(nhụbaama_ndepụta[순번]){
@@ -147,7 +147,7 @@ static unsigned ùsòròokwū_ihe_ọmụmụ(unsigned *자료위치,unsigned m�
     if(koòdù_nkeakàrà<128)return koòdù_nkeakàrà;
     unsigned 개수=koòdù_nkeakàrà>=0xc0&&koòdù_nkeakàrà<=0xdf?1:koòdù_nkeakàrà>=0xe0&&koòdù_nkeakàrà<=0xef?2:3;
     if(개수==3||개수>mèdebe_Nnokwata-*자료위치){잘못됨=1;return 0;}unsigned valuu=koòdù_nkeakàrà&((1u<<(6-개수))-1);
-    for(unsigned 순번=0;순번<개수;순번++){unsigned 다음=datà[(*자료위치)++];if((다음&0xc0)!=0x80)잘못됨=1;valuu=valuu<<6|(다음&63);}
+    for(unsigned 순번=0;순번<개수;순번++){unsigned Òsòtè=datà[(*자료위치)++];if((Òsòtè&0xc0)!=0x80)잘못됨=1;valuu=valuu<<6|(Òsòtè&63);}
     if((개수==1&&valuu<128&&valuu!=0)||(개수==2&&valuu<2048))잘못됨=1;return valuu;
 }
 static void ùsòròokwū_ihendịgide(unsigned ihe_nkọwapụta_valuu){
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Aha){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",ndebà_akara);
     return 잘못됨?0:SMS;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

@@ -9,11 +9,11 @@ public final class Netweke_kgoboko {
     static int[] 받은자료 = new int[4096], 찾은장치 = new int[6];
     static int 찾을주소 = 0, 찾은주소 = 0, sešupi_boleng = 0, 폐기수 = 0;
 
-    static int palotlalo_16(int[] freime_lokela, int 위치) { return (freime_lokela[위치] << 8) | freime_lokela[위치 + 1]; }
-    static int palotlalo_32(int[] freime_lokela, int 위치) { return (palotlalo_16(freime_lokela, 위치) << 16) | palotlalo_16(freime_lokela, 위치 + 2); }
-    static void 넣기16(int[] freime_lokela, int 위치, int boleng) { freime_lokela[위치] = (boleng >>> 8) & 255; freime_lokela[위치 + 1] = boleng & 255; }
-    static void 넣기32(int[] freime_lokela, int 위치, int boleng) { 넣기16(freime_lokela, 위치, boleng >>> 16); 넣기16(freime_lokela, 위치 + 2, boleng); }
-    static int 합(int[] freime_lokela, int Diriša, int botelele_boleng, int boleng) {
+    static int palotlalo_16(int[] freime_lokela, int Boemo) { return (freime_lokela[Boemo] << 8) | freime_lokela[Boemo + 1]; }
+    static int palotlalo_32(int[] freime_lokela, int Boemo) { return (palotlalo_16(freime_lokela, Boemo) << 16) | palotlalo_16(freime_lokela, Boemo + 2); }
+    static void 넣기16(int[] freime_lokela, int Boemo, int boleng) { freime_lokela[Boemo] = (boleng >>> 8) & 255; freime_lokela[Boemo + 1] = boleng & 255; }
+    static void 넣기32(int[] freime_lokela, int Boemo, int boleng) { 넣기16(freime_lokela, Boemo, boleng >>> 16); 넣기16(freime_lokela, Boemo + 2, boleng); }
+    static int Palomoka(int[] freime_lokela, int Diriša, int botelele_boleng, int boleng) {
         for (int lokela = 0; lokela < botelele_boleng; lokela += 2)
             boleng += (freime_lokela[Diriša + lokela] << 8) | (lokela + 1 < botelele_boleng ? freime_lokela[Diriša + lokela + 1] : 0);
         while ((boleng >>> 16) != 0) boleng = (boleng & 65535) + (boleng >>> 16);
@@ -112,11 +112,11 @@ public final class Netweke_kgoboko {
         int Hlogo_botelele = (입력틀[14] & 15) * 4, 전체길이 = palotlalo_16(입력틀, 16);
         if (Hlogo_botelele < 20 || Hlogo_botelele > 60 || 전체길이 < Hlogo_botelele + 8 || 전체길이 > botelele_boleng - 14
             || (palotlalo_16(입력틀, 20) & 0x3fff) != 0 || 입력틀[23] != 17
-            || palotlalo_32(입력틀, 30) != 내주소 || 합(입력틀, 14, Hlogo_botelele, 0) != 65535) { 폐기수++; return; }
+            || palotlalo_32(입력틀, 30) != 내주소 || Palomoka(입력틀, 14, Hlogo_botelele, 0) != 65535) { 폐기수++; return; }
         int Diriša = 14 + Hlogo_botelele, data_botelele = palotlalo_16(입력틀, Diriša + 4);
         if (data_botelele < 8 || data_botelele != 전체길이 - Hlogo_botelele || data_botelele > 1032) { 폐기수++; return; }
         int 출발 = palotlalo_32(입력틀, 26);
-        if (palotlalo_16(입력틀, Diriša + 6) != 0 && 합(입력틀, Diriša, data_botelele, 가상머리합(출발, 내주소, data_botelele)) != 65535) {
+        if (palotlalo_16(입력틀, Diriša + 6) != 0 && Palomoka(입력틀, Diriša, data_botelele, 가상머리합(출발, 내주소, data_botelele)) != 65535) {
             폐기수++; return;
         }
         int boyo_boleng = palotlalo_16(입력틀, Diriša + 2);
@@ -137,14 +137,14 @@ public final class Netweke_kgoboko {
     }
     static int hwetša_atrese(int atrese) {
         if (atrese == 0 || atrese == -1 || (atrese >>> 28) >= 14 || (atrese >>> 24) == 127 || atrese == 내주소) return -101;
-        int 다음 = (atrese & Netweke_maseke) == (내주소 & Netweke_maseke) ? atrese : tsela_ya_netweke_boleng;
-        if (다음 == 찾은주소) return 0;
-        찾을주소 = 다음;
+        int Latelago = (atrese & Netweke_maseke) == (내주소 & Netweke_maseke) ? atrese : tsela_ya_netweke_boleng;
+        if (Latelago == 찾은주소) return 0;
+        찾을주소 = Latelago;
         int Diriša = sedirišwa_boleng.밀리초(), 다음요청 = Diriša;
         while (sedirišwa_boleng.밀리초() - Diriša < 1000) {
-            if (sedirišwa_boleng.밀리초() - 다음요청 >= 0) { 주소요청(다음); 다음요청 += 300; }
+            if (sedirišwa_boleng.밀리초() - 다음요청 >= 0) { 주소요청(Latelago); 다음요청 += 300; }
             kgonthiša();
-            if (찾은주소 == 다음) return 0;
+            if (찾은주소 == Latelago) return 0;
             sedirišwa_boleng.잠시양보();
         }
         return -110;
@@ -161,11 +161,11 @@ public final class Netweke_kgoboko {
         넣기16(출력틀, 18, sešupi_boleng++); 넣기16(출력틀, 20, 0x4000);
         출력틀[22] = 64; 출력틀[23] = 17; 넣기16(출력틀, 24, 0);
         넣기32(출력틀, 26, 내주소); 넣기32(출력틀, 30, atrese);
-        넣기16(출력틀, 24, ~합(출력틀, 14, 20, 0));
+        넣기16(출력틀, 24, ~Palomoka(출력틀, 14, 20, 0));
         넣기16(출력틀, 34, 접속번호들[sekgobana_go_tsenya_tshedimošo]); 넣기16(출력틀, 36, 접속번호);
         넣기16(출력틀, 38, botelele_boleng + 8); 넣기16(출력틀, 40, 0);
         for (int lokela = 0; lokela < botelele_boleng; lokela++) 출력틀[42 + lokela] = data[lokela] & 255;
-        int 검사합 = (~합(출력틀, 34, botelele_boleng + 8, 가상머리합(내주소, atrese, botelele_boleng + 8))) & 65535;
+        int 검사합 = (~Palomoka(출력틀, 34, botelele_boleng + 8, 가상머리합(내주소, atrese, botelele_boleng + 8))) & 65535;
         넣기16(출력틀, 40, 검사합 == 0 ? 65535 : 검사합);
         결과 = Netweke_teraeba.Romela(출력틀, botelele_boleng + 42);
         return 결과 < 0 ? 결과 : botelele_boleng;

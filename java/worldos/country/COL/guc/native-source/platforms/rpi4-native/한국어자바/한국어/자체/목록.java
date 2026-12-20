@@ -8,7 +8,7 @@ public final class 목록 {
     public String 읽기(int anaajiaakua_ipa_ajutuu) { return ekeroliaa_ajutuu.get(anaajiaakua_ipa_ajutuu); }
     public String 바꾸기(int anaajiaakua_ipa_ajutuu, String ajutuu) { return ekeroliaa_ajutuu.set(anaajiaakua_ipa_ajutuu, ajutuu); }
     public String 지우기(int anaajiaakua_ipa_ajutuu) { return ekeroliaa_ajutuu.remove(anaajiaakua_ipa_ajutuu); }
-    public int 크기() { return ekeroliaa_ajutuu.size(); }
+    public int Ajaꞌapüin() { return ekeroliaa_ajutuu.size(); }
     public boolean 비었는가() { return ekeroliaa_ajutuu.isEmpty(); }
     public void ama_inrüinjiraa_TA() { ekeroliaa_ajutuu.clear(); }
 }

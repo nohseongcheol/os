@@ -22,10 +22,10 @@ def Gweithredu_2():
     해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');인수=해석기.parse_args()
     prosiect_gwraidd=Path(__file__).resolve().parents[1];Gosodiadau={};enw_tabl={}
     if 인수.edition:
-        나라=인수.edition.resolve();Gosodiadau=json.loads((나라/'native.json').read_text());enw_tabl=Gosodiadau['identifiers'];prosiect_gwraidd=나라/Gosodiadau['source']/Gosodiadau['native']
+        gwlad=인수.edition.resolve();Gosodiadau=json.loads((gwlad/'native.json').read_text());enw_tabl=Gosodiadau['identifiers'];prosiect_gwraidd=gwlad/Gosodiadau['source']/Gosodiadau['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        lletya=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(gwlad/'native-edition.py'),'check'])
+        lletya=gwlad/'host/qemu'
         if lletya.is_file():os.environ['QEMU_AARCH64']=str(lletya)
     Offer=prosiect_gwraidd/Path(Gosodiadau.get('runner','Offer/Gweithredu_gorchymyn.py')).parent
     sys.path.insert(0,str(Offer))
@@ -54,8 +54,8 @@ def Gweithredu_2():
         with pont_TYPE(rhif_porth,recordio=True,gwestai_ADDRESS=ipTestText('10.0.2.20'),lletya_ADDRESS='127.0.0.2') as pont_VALUE:
             Proses_VALUE=subprocess.Popen(Gorchymyn()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(rheoli_llwybr)]+pont_VALUE.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             dewis_eitem=selectors.DefaultSelector();dewis_eitem.register(Proses_VALUE.stdout,selectors.EVENT_READ)
-            def 받기(sioe_VALUE,Gweithredu_2=0,제한=45):
-                끝=time.monotonic()+제한
+            def 받기(sioe_VALUE,Gweithredu_2=0,Terfyn=45):
+                끝=time.monotonic()+Terfyn
                 while sioe_VALUE not in LOG_rhes[Gweithredu_2:]:
                     if time.monotonic()>끝 or Proses_VALUE.poll() is not None:raise AssertionError('Missing '+repr(sioe_VALUE)+'\n'+LOG_rhes[Gweithredu_2:].decode('utf-8','replace'))
                     for bysell_VALUE,_ in dewis_eitem.select(.1):

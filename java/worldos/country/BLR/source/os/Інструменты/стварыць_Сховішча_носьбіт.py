@@ -14,5 +14,5 @@ def стварыць_увядзенне(ШЛЯХ):
 if __name__ == '__main__':
     аналізатар_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     аналізатар_48ee4b1b.add_argument('ШЛЯХ')
-    인수 = аналізатар_48ee4b1b.parse_args()
-    стварыць_увядзенне(인수.ШЛЯХ)
+    Аргументы = аналізатар_48ee4b1b.parse_args()
+    стварыць_увядзенне(Аргументы.ШЛЯХ)

@@ -38,5 +38,129 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Ndutịm",
+      "파일": "N̄wetnnịm_n̄kpọ",
+      "도구": "N̄kpọ_utom",
+      "취소": "Kpọñ",
+      "설명": "Se_ẹtịn̄de_ebana",
+      "암호": "Ukpọhọde",
+      "언어": "Usem",
+      "넷째": "ɔyɔhɔ_Akpa_Inaŋ",
+      "둘": "Iba",
+      "둘째": "Udiana_Akpa",
+      "셋째": "ɔyɔhɔ_Akpa_Ita",
+      "첫째": "Akpa",
+      "하나": "Kiet",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_Usem"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "넷째": [
+      "ɔyɔhɔ Akpa Inaŋ",
+      "number-tables/efik.htm"
+    ],
+    "도구": [
+      "N̄kpọ utom",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "Iba",
+      "number-tables/efik.htm"
+    ],
+    "둘째": [
+      "Udiana Akpa",
+      "number-tables/efik.htm"
+    ],
+    "설명": [
+      "Se ẹtịn̄de ebana",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "ɔyɔhɔ Akpa Ita",
+      "number-tables/efik.htm"
+    ],
+    "암호": [
+      "Ukpọhọde",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Usem",
+      "mw/pagelang-language"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "Akpa",
+      "number-tables/efik.htm"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "Kiet",
+      "number-tables/efik.htm"
+    ]
+  },
+  "dictionary_sources": {
+    "number-tables/efik.htm": {
+      "language": "Efik",
+      "sha256": "6e27ffedda983c82841d55d3d43b7d104d7bbd8666cca71e9d3e4a5d604a21c7",
+      "url": "https://www.omniglot.com/language/numbers/efik.htm"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_Usem",
+      "subject_role": "언어",
+      "attestation": [
+        "Usem",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

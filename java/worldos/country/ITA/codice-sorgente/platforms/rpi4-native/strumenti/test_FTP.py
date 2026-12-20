@@ -12,7 +12,7 @@ import zipfile
 from bridge_3de4fe3a import bridge_3de4fe3a
 from Esegui_comando import azione_radice, comando
 from eco_schermo_fixture import eco_schermo_fixture
-from 실행파일시험 import 리눅스예제
+from verificaEseguibileELF import esempioLinux
 
 
 def avvia():
@@ -20,21 +20,21 @@ def avvia():
     convalida_Report = {'passed': False, 'linux_loaded': False, 'checks': [],
               'kernel_sha256': hashlib.sha256((azione_radice / 'build/kernel8.img').read_bytes()).hexdigest()}
     trascrizione = bytearray()
-    자바원문 = KR_dati / 'test_aggregare.java'
-    자바원문.write_text('public class test_aggregare { public static void main(String[] argomenti) throws Exception { Italiano.nativo.uscitaTesto.scrivere_riga("JAR Esegui_comando: " + argomenti[0]); Italiano.nativo.file.Scrittura("jar.txt", "nativo kernel_VALORE file"); Italiano.nativo.uscitaTesto.scrivere_riga(Italiano.nativo.file.Lettura("jar.txt")); } }', encoding='utf-8')
-    subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(azione_radice/'build/java-library/classes'), '-d', str(KR_dati), str(자바원문)])
+    codiceSorgenteJava = KR_dati / 'test_aggregare.java'
+    codiceSorgenteJava.write_text('public class test_aggregare { public static void main(String[] argomenti) throws Exception { Italiano.nativo.uscitaTesto.scrivere_riga("JAR Esegui_comando: " + argomenti[0]); Italiano.nativo.file.Scrittura("jar.txt", "nativo kernel_VALORE file"); Italiano.nativo.uscitaTesto.scrivere_riga(Italiano.nativo.file.Lettura("jar.txt")); } }', encoding='utf-8')
+    subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(azione_radice/'build/java-library/classes'), '-d', str(KR_dati), str(codiceSorgenteJava)])
     Archivio = io.BytesIO()
-    with zipfile.ZipFile(Archivio, 'w', zipfile.ZIP_DEFLATED) as 자바꾸러미:
-        자바꾸러미.writestr('META-INF/MANIFEST.MF', 'Manifest-Version: 1.0\r\nMain-Class: test_aggregare\r\n\r\n')
-        자바꾸러미.write(str(KR_dati/'test_aggregare.class'), 'test_aggregare.class')
-    with socket.socket() as 임시자원:
-        임시자원.bind(('127.0.0.1', 0)); numero_di_porta = 임시자원.getsockname()[1]
-    with socket.socket() as 임시자원:
-        임시자원.bind(('127.0.0.1', 0)); server_Stream_porta = 임시자원.getsockname()[1]
-    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as 임시자원:
-        임시자원.bind(('127.0.0.1', 0)); server_datagramma_porta = 임시자원.getsockname()[1]
+    with zipfile.ZipFile(Archivio, 'w', zipfile.ZIP_DEFLATED) as pacchettoJava:
+        pacchettoJava.writestr('META-INF/MANIFEST.MF', 'Manifest-Version: 1.0\r\nMain-Class: test_aggregare\r\n\r\n')
+        pacchettoJava.write(str(KR_dati/'test_aggregare.class'), 'test_aggregare.class')
+    with socket.socket() as temporaneo:
+        temporaneo.bind(('127.0.0.1', 0)); numero_di_porta = temporaneo.getsockname()[1]
+    with socket.socket() as temporaneo:
+        temporaneo.bind(('127.0.0.1', 0)); server_Stream_porta = temporaneo.getsockname()[1]
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as temporaneo:
+        temporaneo.bind(('127.0.0.1', 0)); server_datagramma_porta = temporaneo.getsockname()[1]
     with bridge_3de4fe3a(numero_di_porta, ['tcp:{}:9300'.format(server_Stream_porta), 'udp:{}:9301'.format(server_datagramma_porta)], acquisire=True) as bridge:
-        Processi = subprocess.Popen(comando() + ['-display', 'none', '-monitor', 'none', '-serial', 'stdio'] + bridge.전달인수(),
+        Processi = subprocess.Popen(comando() + ['-display', 'none', '-monitor', 'none', '-serial', 'stdio'] + bridge.argomentoInoltrato(),
                                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
         selettore = selectors.DefaultSelector(); selettore.register(Processi.stdout, selectors.EVENT_READ)
         def ricevere_documento(marcatore=b'jkoros-native> ', esecuzione_TIMEOUT=60):
@@ -42,8 +42,8 @@ def avvia():
             while marcatore not in dati:
                 if time.monotonic() > chiudere_SCARTO or Processi.poll() is not None:
                     raise AssertionError('UART timeout/exit: ' + dati.decode('utf-8', 'replace'))
-                for 누름값, _ in selettore.select(.1):
-                    blocco_VALORE_652d4b53 = 누름값.fileobj.read(4096)
+                for valoreDelTastoPremuto, _ in selettore.select(.1):
+                    blocco_VALORE_652d4b53 = valoreDelTastoPremuto.fileobj.read(4096)
                     if blocco_VALORE_652d4b53: dati.extend(blocco_VALORE_652d4b53); trascrizione.extend(blocco_VALORE_652d4b53)
                 if b'PANIC:' in dati or b'FAIL ' in dati: raise AssertionError(dati)
             return dati.decode('utf-8', 'replace').replace('\r\n', '\n')
@@ -63,7 +63,7 @@ def avvia():
             assert dict(trasferimento_di_file_connessione.mlsd())['한글.txt']['size'] == str(len('안녕하세요 😀\n'.encode()))
             convalida_Report['checks'].append('UTF-8 filename and content visible in guest shell')
             try: trasferimento_di_file_connessione.storbinary('STOR binary.dat', io.BytesIO(b'x' * 16385))
-            except ftplib.error_perm as 보조항목: assert str(보조항목).startswith('552'), str(보조항목)
+            except ftplib.error_perm as voceAusiliaria: assert str(voceAusiliaria).startswith('552'), str(voceAusiliaria)
             else: raise AssertionError('oversized upload accepted')
             risultato = bytearray(); trasferimento_di_file_connessione.retrbinary('RETR binary.dat', risultato.extend); assert risultato == payload_dati
             convalida_Report['checks'].append('oversized replacement rejected; previous file preserved')
@@ -84,23 +84,23 @@ def avvia():
             testo = Shell('./messaggio_di_saluto_ae353e94.jar 세상')
             assert 'JAR Esegui_comando: 세상' in testo and 'exit 0' in testo, testo
             convalida_Report['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <File_ABI.h>\nstruct dati { int numero; double 비율; };\nint SUM_VALORE(int n) { return n ? n + SUM_VALORE(n-1) : 0; }\nint main(void) { struct dati VALORE = {SUM_VALORE(10), 1.25}; if (VALORE.numero != 55 || VALORE.비율 * 2 != 2.5) return 3; const char messaggio_di_saluto_ae353e94[] = "CC NATIVE PASS\\n"; int Guides = aperto_File("cc.txt", in_lettura_scrittura | 없으면만들기 | tagliare_Sommario, 0600); if (Guides < 0) return 1; scrivere_File_dati(Guides, messaggio_di_saluto_ae353e94, sizeof(messaggio_di_saluto_ae353e94)-1); Chiudi_File(Guides); scrivere_File_dati(1, messaggio_di_saluto_ae353e94, sizeof(messaggio_di_saluto_ae353e94)-1); return 0; }\n'
-            trasferimento_di_file_connessione.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
-            testo = Shell('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in testo and 'exit 0' in testo, testo
-            testo = Shell('run 한글.elf'); assert 'CC NATIVE PASS' in testo and 'exit 0' in testo, testo
+            datiDiOrigine = '#include <File_ABI.h>\nstruct dati { int numero; double 비율; };\nint SUM_VALORE(int n) { return n ? n + SUM_VALORE(n-1) : 0; }\nint main(void) { struct dati VALORE = {SUM_VALORE(10), 1.25}; if (VALORE.numero != 55 || VALORE.비율 * 2 != 2.5) return 3; const char messaggio_di_saluto_ae353e94[] = "CC NATIVE PASS\\n"; int Guides = aperto_File("cc.txt", in_lettura_scrittura | CreaSeAssente | tagliare_Sommario, 0600); if (Guides < 0) return 1; scrivere_File_dati(Guides, messaggio_di_saluto_ae353e94, sizeof(messaggio_di_saluto_ae353e94)-1); Chiudi_File(Guides); scrivere_File_dati(1, messaggio_di_saluto_ae353e94, sizeof(messaggio_di_saluto_ae353e94)-1); return 0; }\n'
+            trasferimento_di_file_connessione.storbinary('STOR testoInHangul.c', io.BytesIO(datiDiOrigine.encode()))
+            testo = Shell('cc testoInHangul.c -o testoInHangul.elf'); assert 'Compiled native ARM64 ELF:' in testo and 'exit 0' in testo, testo
+            testo = Shell('run testoInHangul.elf'); assert 'CC NATIVE PASS' in testo and 'exit 0' in testo, testo
             assert 'CC NATIVE PASS' in Shell('cat cc.txt')
-            eseguibile = bytearray(); trasferimento_di_file_connessione.retrbinary('RETR 한글.elf', eseguibile.extend)
+            eseguibile = bytearray(); trasferimento_di_file_connessione.retrbinary('RETR testoInHangul.elf', eseguibile.extend)
             assert eseguibile[:4] == b'\x7fELF' and eseguibile[18:20] == b'\xb7\x00'
             trasferimento_di_file_connessione.storbinary('STOR copiare_VALORE.elf', io.BytesIO(eseguibile)); testo = Shell('run copiare_VALORE.elf'); assert 'CC NATIVE PASS' in testo and 'exit 0' in testo, testo
             trasferimento_di_file_connessione.storbinary('STOR Esegui_comando', io.BytesIO(eseguibile)); testo=Shell('./Esegui_comando');assert 'CC NATIVE PASS' in testo and 'exit 0' in testo,testo
             trasferimento_di_file_connessione.storbinary('STOR Nome.txt', io.BytesIO(eseguibile)); testo=Shell('./Nome.txt');assert 'CC NATIVE PASS' in testo and 'exit 0' in testo,testo
             Shell('rm Esegui_comando Nome.txt')
             convalida_Report['checks'].append('guest TinyCC compiles UTF-8 C with recursion/struct/double and Korean POSIX; ELF64 download, re-upload and EL0 execution')
-            Shell('rm binary.dat 한글.txt 한글.c 한글.elf copiare_VALORE.elf cc.txt jar.txt')
-            리눅스파일,예상결과=리눅스예제(KR_dati/'linux-reference')
-            trasferimento_di_file_connessione.storbinary('STOR 리눅스인사',io.BytesIO(리눅스파일.read_bytes()))
+            Shell('rm binary.dat testoInHangul.txt testoInHangul.c testoInHangul.elf copiare_VALORE.elf cc.txt jar.txt')
+            fileLinux,risultatoAtteso=esempioLinux(KR_dati/'linux-reference')
+            trasferimento_di_file_connessione.storbinary('STOR 리눅스인사',io.BytesIO(fileLinux.read_bytes()))
             testo=Shell('./리눅스인사');assert 'exit -8' in testo,testo
-            testo=Shell('run --linux 리눅스인사 한글인수');assert 예상결과+'exit 0' in testo,testo
+            testo=Shell('run --linux 리눅스인사 한글인수');assert risultatoAtteso+'exit 0' in testo,testo
             assert 'LINUX ELF FILE IO' in Shell('cat linux.txt')
             trasferimento_di_file_connessione.delete('리눅스인사');trasferimento_di_file_connessione.delete('linux.txt')
             trasferimento_di_file_connessione.storbinary('STOR FALSO_VALORE.elf',io.BytesIO(b'plain text'))
@@ -124,8 +124,8 @@ public class esterno_comunicazione { public static void main(String[] args) thro
                 trasferimento_di_file_connessione.storbinary('STOR esterno_comunicazione.class', io.BytesIO((KR_dati/'esterno_comunicazione.class').read_bytes()))
                 testo = Shell('java esterno_comunicazione {} {}'.format(eco_schermo_server_voce.porta_TCP, eco_schermo_server_voce.UDP_porta))
                 assert 'EXTERNAL TCP UDP PASS' in testo and '10.0.2.2' in testo and 'exit 0' in testo, testo
-                assert eco_schermo_server_voce.수신됨 == {'tcp':'TCP 한글\n'.encode(), 'udp':'UDP 한글'.encode()}, eco_schermo_server_voce.수신됨
-                assert not eco_schermo_server_voce.오류들, eco_schermo_server_voce.오류들
+                assert eco_schermo_server_voce.giàRicevuto == {'tcp':'TCP 한글\n'.encode(), 'udp':'UDP 한글'.encode()}, eco_schermo_server_voce.giàRicevuto
+                assert not eco_schermo_server_voce.elencoDegliErrori, eco_schermo_server_voce.elencoDegliErrori
             convalida_Report['checks'].append('guest Java/Korean Socket and DatagramSocket send real IPv4 TCP/UDP to independent host peers')
             trasferimento_di_file_connessione.delete('esterno_comunicazione.class')
             server_fonte=KR_dati/'server_test.java'
@@ -148,22 +148,22 @@ public class esterno_comunicazione { public static void main(String[] args) thro
             testo=ricevere_documento();assert 'INBOUND TCP UDP PASS' in testo and 'exit 0' in testo,testo
             convalida_Report['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             trasferimento_di_file_connessione.delete('server_test.class')
-            istruzione_SEQUENZA = 'public class 빛 { public static void main(String[] argomenti) throws Exception { int SUM_VALORE = 0; int numero = 1; while (numero <= 10) { SUM_VALORE = SUM_VALORE + numero; numero = numero + 1; } Italiano.nativo.uscitaTesto.scrivere_numero(SUM_VALORE); Italiano.nativo.file.Scrittura("aot.txt", "한글 AOT file 😀"); Italiano.nativo.uscitaTesto.scrivere_riga(Italiano.nativo.file.Lettura("aot.txt")); } }'
-            trasferimento_di_file_connessione.storbinary('STOR 빛.java', io.BytesIO(istruzione_SEQUENZA.encode()))
-            testo = Shell('javac 빛.java'); assert 'exit 0' in testo and 'Compiled:' in testo, testo
-            testo = Shell('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in testo and 'exit 0' in testo, testo
-            testo = Shell('run 빛.elf'); assert '\n55\n' in testo and '한글 AOT file 😀' in testo and 'exit 0' in testo, testo
-            nativo_fd019377 = bytearray(); trasferimento_di_file_connessione.retrbinary('RETR 빛.elf', nativo_fd019377.extend)
-            testo = Shell('jaot messaggio_di_saluto_ae353e94.jar -o 빛.elf'); assert 'exit 1' in testo and 'unsupported' in testo, testo
-            보존자료 = bytearray(); trasferimento_di_file_connessione.retrbinary('RETR 빛.elf', 보존자료.extend); assert nativo_fd019377 == 보존자료
-            바이트코드 = bytearray(); trasferimento_di_file_connessione.retrbinary('RETR 빛.class', 바이트코드.extend)
-            묶인자료 = io.BytesIO()
-            with zipfile.ZipFile(묶인자료, 'w', zipfile.ZIP_DEFLATED) as 자바꾸러미:
-                자바꾸러미.writestr('META-INF/MANIFEST.MF', 'Manifest-Version: 1.0\r\nMain-Class: 빛\r\n\r\n')
-                자바꾸러미.writestr('빛.class', 바이트코드)
-            trasferimento_di_file_connessione.storbinary('STOR 빛.jar', io.BytesIO(묶인자료.getvalue()))
-            testo = Shell('jaot 빛.jar -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in testo and 'exit 0' in testo, testo
-            testo = Shell('run 빛.elf'); assert '\n55\n' in testo and '한글 AOT file 😀' in testo and 'exit 0' in testo, testo
+            istruzione_SEQUENZA = 'public class ColoreDelPixel { public static void main(String[] argomenti) throws Exception { int SUM_VALORE = 0; int numero = 1; while (numero <= 10) { SUM_VALORE = SUM_VALORE + numero; numero = numero + 1; } Italiano.nativo.uscitaTesto.scrivere_numero(SUM_VALORE); Italiano.nativo.file.Scrittura("aot.txt", "한글 AOT file 😀"); Italiano.nativo.uscitaTesto.scrivere_riga(Italiano.nativo.file.Lettura("aot.txt")); } }'
+            trasferimento_di_file_connessione.storbinary('STOR ColoreDelPixel.java', io.BytesIO(istruzione_SEQUENZA.encode()))
+            testo = Shell('javac ColoreDelPixel.java'); assert 'exit 0' in testo and 'Compiled:' in testo, testo
+            testo = Shell('jaot ColoreDelPixel.class -o ColoreDelPixel.elf'); assert 'AOT compiled native ARM64 ELF:' in testo and 'exit 0' in testo, testo
+            testo = Shell('run ColoreDelPixel.elf'); assert '\n55\n' in testo and '한글 AOT file 😀' in testo and 'exit 0' in testo, testo
+            nativo_fd019377 = bytearray(); trasferimento_di_file_connessione.retrbinary('RETR ColoreDelPixel.elf', nativo_fd019377.extend)
+            testo = Shell('jaot messaggio_di_saluto_ae353e94.jar -o ColoreDelPixel.elf'); assert 'exit 1' in testo and 'unsupported' in testo, testo
+            datiConservati = bytearray(); trasferimento_di_file_connessione.retrbinary('RETR ColoreDelPixel.elf', datiConservati.extend); assert nativo_fd019377 == datiConservati
+            istruzioniBytecode = bytearray(); trasferimento_di_file_connessione.retrbinary('RETR ColoreDelPixel.class', istruzioniBytecode.extend)
+            impacchettato = io.BytesIO()
+            with zipfile.ZipFile(impacchettato, 'w', zipfile.ZIP_DEFLATED) as pacchettoJava:
+                pacchettoJava.writestr('META-INF/MANIFEST.MF', 'Manifest-Version: 1.0\r\nMain-Class: ColoreDelPixel\r\n\r\n')
+                pacchettoJava.writestr('ColoreDelPixel.class', istruzioniBytecode)
+            trasferimento_di_file_connessione.storbinary('STOR ColoreDelPixel.jar', io.BytesIO(impacchettato.getvalue()))
+            testo = Shell('jaot ColoreDelPixel.jar -o ColoreDelPixel.elf'); assert 'AOT compiled native ARM64 ELF:' in testo and 'exit 0' in testo, testo
+            testo = Shell('run ColoreDelPixel.elf'); assert '\n55\n' in testo and '한글 AOT file 😀' in testo and 'exit 0' in testo, testo
             convalida_Report['checks'].append('guest javac -> guest jaot -> native ARM64 ELF executes arithmetic and Korean file/print intrinsics')
             convalida_Report['checks'].append('guest JAR -> native AOT ELF; unsupported bytecode rejected without overwriting previous ELF; MUTF-8 emoji')
             statico_fonte=KR_dati/'statico_test.java'
@@ -181,17 +181,17 @@ public class esterno_comunicazione { public static void main(String[] args) thro
             testo=Shell('run statico_test.elf 한글인수');assert '\n58\n한글인수\nexit 0' in testo,testo
             trasferimento_di_file_connessione.delete('statico_test.class');trasferimento_di_file_connessione.delete('statico_test.elf')
             convalida_Report['checks'].append('native AOT static initialization, recursion, arrays and Unicode arguments')
-            손상자료=bytearray(Archivio.getvalue());손상자료[14]^=1
-            trasferimento_di_file_connessione.storbinary('STOR messaggio_di_saluto_ae353e94.jar',io.BytesIO(손상자료))
+            danneggiato=bytearray(Archivio.getvalue());danneggiato[14]^=1
+            trasferimento_di_file_connessione.storbinary('STOR messaggio_di_saluto_ae353e94.jar',io.BytesIO(danneggiato))
             testo=Shell('java -jar messaggio_di_saluto_ae353e94.jar');assert 'Main-Class\nexit 1' in testo,testo
             convalida_Report['checks'].append('tampered ZIP metadata rejected by guest JAR loader')
             trasferimento_di_file_connessione.quit(); assert 'FTP stopped' in Shell('ftpd stop')
             assert not bridge.errore, bridge.errore
-            convalida_Report.update(passed=True, frames_to_guest=bridge.커널수신틀수, frames_from_guest=bridge.커널발신틀수)
+            convalida_Report.update(passed=True, frames_to_guest=bridge.tramePerIlSistemaOspite, frames_from_guest=bridge.trameDelSistemaOspite)
             print('PASS native ARM64 TCP/FTP upload, download, Unicode, failed overwrite preservation')
         finally:
-            for 누름값,_ in selettore.select(0):
-                blocco_VALORE_652d4b53=누름값.fileobj.read(65536)
+            for valoreDelTastoPremuto,_ in selettore.select(0):
+                blocco_VALORE_652d4b53=valoreDelTastoPremuto.fileobj.read(65536)
                 if blocco_VALORE_652d4b53: trascrizione.extend(blocco_VALORE_652d4b53)
             bridge.Pause_evento.set()
             Processi.terminate()
@@ -199,7 +199,7 @@ public class esterno_comunicazione { public static void main(String[] args) thro
             except subprocess.TimeoutExpired: Processi.kill(); Processi.wait()
             selettore.close(); Processi.stdin.close(); Processi.stdout.close()
             convalida_Report['bridge_error'] = bridge.errore
-            convalida_Report['frames_to_guest'] = bridge.커널수신틀수; convalida_Report['frames_from_guest'] = bridge.커널발신틀수
+            convalida_Report['frames_to_guest'] = bridge.tramePerIlSistemaOspite; convalida_Report['frames_from_guest'] = bridge.trameDelSistemaOspite
             (KR_dati/'packets.json').write_text(json.dumps(bridge.log_di_analisi,indent=2)+'\n')
             (KR_dati / 'serial.log').write_bytes(trascrizione)
             (KR_dati / 'report.json').write_text(json.dumps(convalida_Report, ensure_ascii=False, indent=2) + '\n')

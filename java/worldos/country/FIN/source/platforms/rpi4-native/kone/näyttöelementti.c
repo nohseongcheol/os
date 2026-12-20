@@ -16,7 +16,7 @@ int 화면보임(int omistaja_objekti){if(omistaja_objekti<0||omistaja_objekti>=
 void 화면초기화(int omistaja_objekti){memset(요소들[omistaja_objekti],0,sizeof(요소들[omistaja_objekti]));merkintä_LASKE[omistaja_objekti]=첫항목[omistaja_objekti]=Tärkeät[omistaja_objekti]=긴부호없는값[omistaja_objekti]=0;}
 static void paikka(int omistaja_objekti,pienoissovellus_Tila *너비값,int *x_koordinaatti,int *Y_koordinaatti){*x_koordinaatti=너비값->x_koordinaatti;*Y_koordinaatti=너비값->Y_koordinaatti;int data_toimi=너비값->pää;for(int kohde_LASKE=0;data_toimi&&kohde_LASKE<32;kohde_LASKE++){pienoissovellus_Tila *위쪽=elementti_ARVO(omistaja_objekti,data_toimi);if(!위쪽)break;*x_koordinaatti+=위쪽->x_koordinaatti;*Y_koordinaatti+=위쪽->Y_koordinaatti+(위쪽->alue_ARVO==1?30:0);data_toimi=위쪽->pää;}}
 static int 표시됨(int omistaja_objekti,pienoissovellus_Tila *너비값){for(int kohde_LASKE=0;kohde_LASKE<32;kohde_LASKE++){if(!너비값->보이는지)return 0;if(너비값->alue_ARVO==1)return 1;너비값=elementti_ARVO(omistaja_objekti,너비값->pää);if(!너비값)return 0;}return 0;}
-static void teksti(int x_koordinaatti,int Y_koordinaatti,pienoissovellus_Tila *너비값,int 최대값,unsigned 색상,unsigned 배경색){int nykyinen_toimi=0;for(unsigned 순번=0;순번<너비값->kesto_ARVO;순번++){unsigned merkkikoodaus=너비값->teksti[순번],너비=merkkikoodaus>=256?16:8;if(nykyinen_toimi+(int)너비>최대값)break;Pääte_merkki(x_koordinaatti+nykyinen_toimi,Y_koordinaatti,merkkikoodaus,색상,배경색);nykyinen_toimi+=너비;}}
+static void teksti(int x_koordinaatti,int Y_koordinaatti,pienoissovellus_Tila *너비값,int 최대값,unsigned 색상,unsigned 배경색){int nykyinen_toimi=0;for(unsigned 순번=0;순번<너비값->kesto_ARVO;순번++){unsigned merkkikoodaus=너비값->teksti[순번],leveys=merkkikoodaus>=256?16:8;if(nykyinen_toimi+(int)leveys>최대값)break;Pääte_merkki(x_koordinaatti+nykyinen_toimi,Y_koordinaatti,merkkikoodaus,색상,배경색);nykyinen_toimi+=leveys;}}
 void 화면다시그림(int omistaja_objekti){
     if(!화면보임(omistaja_objekti))return;
     for(int käsittely_tilata=1;käsittely_tilata<=5;käsittely_tilata++)for(int 순번=0;순번<32;순번++){
@@ -64,7 +64,7 @@ int 화면호출(int omistaja_objekti,unsigned Toiminto,int tunniste_ARVO,int �
     if(!너비값)return -9;
     int 이전표시=표시됨(omistaja_objekti,너비값);
     if(Toiminto==1){int 바탕너비=보드화면너비(),바탕높이=보드화면높이();if(첫째값<0||SEKUNNIT_ARVO<0||merkkikoodi<1||kohde_data<1||첫째값>바탕너비||SEKUNNIT_ARVO>바탕높이||merkkikoodi>바탕너비-첫째값||kohde_data>바탕높이-SEKUNNIT_ARVO)return -22;너비값->x_koordinaatti=첫째값;너비값->Y_koordinaatti=SEKUNNIT_ARVO;너비값->너비값=merkkikoodi;너비값->높이값=kohde_data;너비값->manuaalinen_Asettelu=1;}
-    else if(Toiminto==2){pienoissovellus_Tila *alielementti=elementti_ARVO(omistaja_objekti,첫째값);if(!alielementti||alielementti==너비값||alielementti->alue_ARVO==1)return -22;int data_toimi=tunniste_ARVO;for(int 깊이=0;data_toimi&&깊이<32;깊이++){if(data_toimi==첫째값)return -22;pienoissovellus_Tila *위쪽=elementti_ARVO(omistaja_objekti,data_toimi);data_toimi=위쪽?위쪽->pää:0;}alielementti->pää=tunniste_ARVO;if(!alielementti->manuaalinen_Asettelu){int 형제요소=0;for(int 순번=0;순번<32;순번++)if(&요소들[omistaja_objekti][순번]!=alielementti&&요소들[omistaja_objekti][순번].pää==tunniste_ARVO)형제요소++;alielementti->Y_koordinaatti=16+형제요소*36;}}
+    else if(Toiminto==2){pienoissovellus_Tila *alielementti=elementti_ARVO(omistaja_objekti,첫째값);if(!alielementti||alielementti==너비값||alielementti->alue_ARVO==1)return -22;int data_toimi=tunniste_ARVO;for(int Syvyys=0;data_toimi&&Syvyys<32;Syvyys++){if(data_toimi==첫째값)return -22;pienoissovellus_Tila *위쪽=elementti_ARVO(omistaja_objekti,data_toimi);data_toimi=위쪽?위쪽->pää:0;}alielementti->pää=tunniste_ARVO;if(!alielementti->manuaalinen_Asettelu){int 형제요소=0;for(int 순번=0;순번<32;순번++)if(&요소들[omistaja_objekti][순번]!=alielementti&&요소들[omistaja_objekti][순번].pää==tunniste_ARVO)형제요소++;alielementti->Y_koordinaatti=16+형제요소*36;}}
     else if(Toiminto==3)너비값->보이는지=첫째값!=0;
     else if(Toiminto==4)너비값->보이는지=0;
     else if(Toiminto==7)너비값->Asettelu_Käytäntö=첫째값;
@@ -74,3 +74,11 @@ int 화면호출(int omistaja_objekti,unsigned Toiminto,int tunniste_ARVO,int �
     if(이전표시||표시됨(omistaja_objekti,너비값))Taulu_Pääte(3);return 0;
 }
 int 화면글(int omistaja_objekti,int tunniste_ARVO,const uint32_t *data,unsigned kohde_LASKE){pienoissovellus_Tila *너비값=elementti_ARVO(omistaja_objekti,tunniste_ARVO);if(!너비값)return -9;if(kohde_LASKE>127)return -22;for(unsigned 순번=0;순번<kohde_LASKE;순번++){unsigned merkkikoodaus=data[순번];if(merkkikoodaus>0x10ffff||(merkkikoodaus>=0xd800&&merkkikoodaus<=0xdfff))return -22;}for(unsigned 순번=0;순번<kohde_LASKE;순번++)너비값->teksti[순번]=data[순번];너비값->kesto_ARVO=kohde_LASKE;if(표시됨(omistaja_objekti,너비값))Taulu_Pääte(3);return 0;}
+
+extern __typeof__(화면가리킴) gui_pointer __attribute__((alias("화면가리킴")));
+extern __typeof__(화면글) gui_text __attribute__((alias("화면글")));
+extern __typeof__(화면누름) gui_key __attribute__((alias("화면누름")));
+extern __typeof__(화면다시그림) gui_redraw __attribute__((alias("화면다시그림")));
+extern __typeof__(화면보임) gui_visible __attribute__((alias("화면보임")));
+extern __typeof__(화면초기화) gui_reset __attribute__((alias("화면초기화")));
+extern __typeof__(화면호출) gui_call __attribute__((alias("화면호출")));

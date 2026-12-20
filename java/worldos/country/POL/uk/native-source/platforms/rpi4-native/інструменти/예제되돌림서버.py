@@ -14,9 +14,9 @@ class відлуння_Сервери:
             def handle(자신):
                 자신.request.settimeout(5);дані=bytearray()
                 while b'\n' not in дані and len(дані)<=512:
-                    조각=자신.request.recv(512)
-                    if not 조각:return
-                    дані.extend(조각)
+                    фрагмент=자신.request.recv(512)
+                    if not фрагмент:return
+                    дані.extend(фрагмент)
                 수신됨.append(('tcp',bytes(дані)));자신.request.sendall(дані)
         class дейтаграма_маркер_запит(socketserver.BaseRequestHandler):
             def handle(자신):

@@ -6,7 +6,7 @@ import re
 
 టోకెన్_మూల్యం = re.compile(r'(?P<보존>//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|^[ \t]*#[ \t]*include[ \t]*<[^>]*>)|(?P<ఐడెంటిఫయర్_మూల్యం>[^\W\d]\w*)', re.S | re.M)
 
-def 변환(వనరు):
+def పరివర్తించు(వనరు):
     def మళ్లీ_పెట్టు_మూల్యం(일치):
         if 일치.lastgroup == '보존':
             return 일치[0]
@@ -19,13 +19,13 @@ def అమలు_చేయి_ఆదేశం():
     పార్సర్_48ee4b1b = argparse.ArgumentParser()
     పార్సర్_48ee4b1b.add_argument('원본', type=Path)
     పార్సర్_48ee4b1b.add_argument('అవుట్పుట్', type=Path)
-    인수 = పార్సర్_48ee4b1b.parse_args()
-    for దస్త్రం in sorted(인수.원본.rglob('*')):
+    వాదనలు = పార్సర్_48ee4b1b.parse_args()
+    for దస్త్రం in sorted(వాదనలు.원본.rglob('*')):
         if దస్త్రం.suffix not in ('.c', '.h'):
             continue
-        అవుట్పుట్ = 인수.అవుట్పుట్ / దస్త్రం.relative_to(인수.원본)
+        అవుట్పుట్ = వాదనలు.అవుట్పుట్ / దస్త్రం.relative_to(వాదనలు.원본)
         అవుట్పుట్.parent.mkdir(parents=True, exist_ok=True)
-        새원문 = 변환(దస్త్రం.read_text())
+        새원문 = పరివర్తించు(దస్త్రం.read_text())
         if not అవుట్పుట్.exists() or అవుట్పుట్.read_text() != 새원문:
             అవుట్పుట్.write_text(새원문)
 

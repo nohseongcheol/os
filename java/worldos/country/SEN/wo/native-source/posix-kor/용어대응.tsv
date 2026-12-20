@@ -9,7 +9,7 @@ dup	파일서술자복제	liëey_xëyma	같은 열린 bara_denc 상태를 가리
 dup2	파일서술자지정복제	liëey_xëyma	지정한 서술자 번호에 열린 상태를 연결한다	파일규약.h
 unlink	dandal_bara_denc_dugal_xabaar_tur	liëey_xëyma	tur_253d1510 연결을 없애고 열린 자료의 수명은 유지한다	파일규약.h
 ftruncate	Boole_gi_bara_denc_diir	liëey_xëyma	열린 파일의 okte_xëyma 길이를 정한다	파일규약.h
-fstat	파일상태읽기	liëey_xëyma	열린 대상의 종류 tolluwaay 링크 수 등을 읽는다	파일규약.h
+fstat	파일상태읽기	liëey_xëyma	열린 대상의 종류 tolluwaay 링크 lim 등을 읽는다	파일규약.h
 fsync	파일저장확정	liëey_xëyma	Store_xëyma 매체에 현재 bara_denc 상태를 반영한다	파일규약.h
 fcntl	파일서술자제어	liëey_xëyma	서술자별 설정과 공유 sos 설정을 다룬다	파일규약.h
 socket	통신종단점만들기	liëey_xëyma	자료전문을 주고받을 논리적 끝점을 만든다	통신규약.h

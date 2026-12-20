@@ -11,7 +11,7 @@ make desktop
 
 Remmina에서 **VNC**, OSOITE **127.0.0.1:5902**로 연결한다. komentotulkki 창은 자동으로 열린다. 연결한 VNC 창에 키를 입력하면 oma 커널의 셸로 전달된다. 종료하려면 `make desktop`을 실행한 isäntä 터미널에서 Ctrl+C를 누른다. 포트를 바꾸려면 kääntää_Järjestelmä 후 `python3 työkalut/Suorita_komento.py --desktop --port 5903`을 사용한다. 서버는 localhost에만 바인드하며 동시에 한 클라이언트가 제어한다.
 
-일반 UART 셸은 `make run`으로 시작한다. QEMU 종료는 Ctrl+A Seuraava_kohde X이다. 같은 VM의 UART에서 `terminal` 또는 F12로 GUI 터미널을 SARAKE_ARVO numero 있다. `gui` Suorita_komento 화면에서는 다섯 번째 **OPEN TERMINAL** 버튼, numero_ARVO 5 또는 T로 연다. `--vnc 127.0.0.1:2`만 사용한 기존 Suorita_komento 방식은 화면 보기용이며, VNC 키보드를 연결하려면 `--desktop`을 사용한다.
+일반 UART 셸은 `make run`으로 시작한다. QEMU 종료는 Ctrl+A Seuraava_kohde X이다. 같은 VM의 UART에서 `terminal` 또는 F12로 GUI 터미널을 SARAKE_ARVO numero 있다. `gui` Suorita_komento 화면에서는 다섯 번째 **OPEN TERMINAL** 버튼, numero_ARVO 5 또는 T로 연다. `--vnc 127.0.0.1:2`만 사용한 기존 Suorita_komento 방식은 kuvaruutu 보기용이며, VNC 키보드를 연결하려면 `--desktop`을 사용한다.
 
 FTP와 ulkoinen_ARVO 네트워크도 함께 쓰려면 `python3 työkalut/Suorita_komento.py --desktop --network`로
 실행한다. Remmina VNC는 `127.0.0.1:5902`, 게스트에서 `ftpd start` 후 FTP는
@@ -22,7 +22,7 @@ QEMU Suorita_komento 도구가 VNC 키보드/마우스를 UART 입력으로 변�
 
 ## 창과 syöte_ARVO
 
-- 640×480~1920×1080 화면에서 최대 네 개 komentotulkki Ikkuna, oletusarvo 568×360(68열 × 19행)과 viimeisimmät_ARVO 160행 보관, oletusarvo ANSI 색상·kohdistin_ARVO·poistaa_merkintä_c8dbc399 prosessi_ARVO_merkintä.
+- 640×480~1920×1080 화면에서 maksimi 네 개 komentotulkki Ikkuna, oletusarvo 568×360(68열 × 19행)과 viimeisimmät_ARVO 160행 보관, oletusarvo ANSI 색상·kohdistin_ARVO·poistaa_merkintä_c8dbc399 prosessi_ARVO_merkintä.
 - 상단 **+ New terminal** 또는 Ctrl+Shift+T로 새 창을 연다. 제목줄을 끌어 이동하고 Ikkuna/상단 버튼을 클릭하거나 F6으로 전환한다. 각 창의 작업 polku_2·muuttuja_ARVO·komento LOG_TIETUE·syöte_ARVO 중인 줄은 독립적이다.
 - UTF-8 한글·CJK·라틴 문자와 일부 이모지 비트맵 fontti_ARVO. 복잡한 문자 조판·결합 문자·양방향 linkitysasettelu·모든 Unicode 글리프를 보장하지 않는다.
 - 좌우 방향키/Home/End/Delete/Backspace로 명령을 편집하고 위아래 방향키로 viimeisimmät_ARVO 16개 명령을 찾는다. 긴 명령은 syöte_ARVO 줄을 가로로 이동해 보여 주며 `<`, `>`가 숨겨진 부분을 나타낸다.
@@ -67,9 +67,9 @@ oma 처리하면 **F9**를 사용한다. Alt 단독은 MUUTA_tila 키가 아니�
 | `head [-n N] [FILE]`, `tail [-n N] [FILE]` | etukamera_ARVO/BACK_ARVO N줄, oletusarvo 10줄 |
 | `tee [-a] FILE` | 표준 입력을 파일과 표준 출력에 LOG_TIETUE |
 | `export NAME=VALUE`, `unset NAME`, `env` | liittymä muuttuja_ARVO Asetukset·삭제·merkintä_luettelo; HOME/PWD는 Luku 전용 |
-| `sh FILE`, `source FILE` | komento 파일을 같은 liittymä 환경에서 줄별 Suorita_komento; 최대 sisäkkäistäminen_ARVO 3 |
+| `sh FILE`, `source FILE` | komento 파일을 같은 liittymä 환경에서 줄별 Suorita_komento; maksimi sisäkkäistäminen_ARVO 3 |
 | `true`, `false`, `exit [N]` | Tila_ARVO 0/1; komentosarja_ARVO 안의 exit는 nykyinen_kohde komentosarja_ARVO Lopeta_ohjelma |
-| `history`, `clear` | komento LOG_TIETUE·화면 poistaa_merkintä_c8dbc399 |
+| `history`, `clear` | komento LOG_TIETUE·kuvaruutu poistaa_merkintä_c8dbc399 |
 | `vi FILE` | EL0 vi menetelmä_tila editori: syöte_ARVO/komento tila_ARVO, UTF-8 siirrä_ARVO_83b651b8, 검색, 삭제·kopioida_ARVO·liitä_SMS_ea0cc186·되돌리기, `:w`/`:q`/`:wq` |
 | `edit FILE`, `load FILE`, `hex FILE` | 전체 Sisältö_ARVO 교체 muutos_ARVO, 16진수 업로드/kysely_ARVO; 단독 `.` 줄로 Store_ARVO |
 | `javac`, `java`, `python`, `run` | 기존 oma Java työkalut·MicroPython·EL0 C++/ELF Suorita_komento |
@@ -83,7 +83,7 @@ echo "안녕하세요" > 인사.txt
 echo "반갑습니다" >> 인사.txt
 cat < 인사.txt | grep 안녕 | tee 추림.txt | wc -l
 cp 인사.txt kopioida_ARVO.txt
-mv kopioida_ARVO.txt 새이름.txt
+mv kopioida_ARVO.txt Uusi_nimi.txt
 export Nimi=누리
 echo "$이름: ${PWD}"
 false && echo 건너뜀 || echo pelastaa_Tila
@@ -94,17 +94,17 @@ sh Suorita_komento.sh
 echo $?
 ```
 
-## 문법과 제한
+## 문법과 Rajattu_määrä
 
 작은따옴표·큰따옴표·백슬래시, `$NAME`/`${NAME}`/`$?`, Word_ARVO etukamera_ARVO `~`, syöterivi 주석 `#`, 순차 Suorita_komento `;`, ehto Suorita_komento `&&`/`||`, 파이프 `|`, syöte_ARVO `<`, 새 tulostuspaikka `>`, liitä_merkintä tulostuspaikka `>>`를 제공한다. muuttuja_ARVO 확장은 argumentit 안에서 수행하며 tarkenne_ARVO 결과를 공백으로 yrittää_uudelleen_ARVO 나누지 않는다. `export`의 값은 liittymä 안에서만 공유하며 käyttäjätila ELF의 envp/getenv 환경은 아직 없다.
 
-파이프는 각 단계를 순서대로 실행하고 최대 **16384바이트**를 Seuraava_kohde 단계로 넘긴다. 여러 프로세스가 동시에 읽고 쓰는 POSIX 파이프가 아니다. kapasiteetti_ARVO 초과는 VIRHE 28과 virhe_ARVO 상태를 반환하고 해당 실행을 중단한다. `<`는 EOF를 제공하며 `>`/`>>`는 stdout만 바꾼다. EL0 fd 2는 화면/UART로 출력된다. `2>` 등 번호를 붙인 리다이렉션은 거부한다. 일부 내장 명령의 진단은 stdout을 사용한다. 연결한 프로그램의 `exit N` 진단은 데이터에 섞이지 않도록 생략한다.
+파이프는 각 단계를 순서대로 실행하고 maksimi **16384바이트**를 Seuraava_kohde 단계로 넘긴다. 여러 프로세스가 동시에 읽고 쓰는 POSIX 파이프가 아니다. kapasiteetti_ARVO 초과는 VIRHE 28과 virhe_ARVO 상태를 반환하고 해당 실행을 중단한다. `<`는 EOF를 제공하며 `>`/`>>`는 stdout만 바꾼다. EL0 fd 2는 kuvaruutu/UART로 출력된다. `2>` 등 번호를 붙인 리다이렉션은 거부한다. 일부 내장 명령의 진단은 stdout을 사용한다. 연결한 프로그램의 `exit N` 진단은 데이터에 섞이지 않도록 생략한다.
 
 `vi`, `edit`, `load`, `gui`, `terminal`, `sh`, `source`에는 파이프와 리다이렉션을 적용할 numero 없다. 리다이렉션 파일을 열지 못하거나 파이프 용량을 초과하면 nykyinen_kohde 명령줄을 중단하며, 그 줄의 뒤쪽 `||` 명령도 실행하지 않는다. komentosarja_ARVO 파일을 입력할 때 멀티라인 Lainaus·이어 쓰기는 제공하지 않는다. `if`/`for`/`while`, funktio_ARVO, komento 치환, glob, 별칭, 백그라운드 `&`, jobs/fg/bg, 일반 프로세스·신호·PTY는 아직 없다. Bash/POSIX sh 전체 호환으로 표시하지 않는다.
 
-tiedoston_nimi 64개 × 각 16384바이트, 루트 외 디렉터리 15개, tiedoston_nimi 서술자 16개, polku_2 최대 UTF-8 63바이트다. vertaissolmu_ARVO/절대 경로와 `.`/`..`를 정규화하지만 lupa_ARVO·심볼릭 링크·마운트·디스크 영속 저장은 없다. **tiedoston_nimi·디렉터리·muuttuja_ARVO·기록의 수정 내용은 재부팅하면 사라진다.** käyttäjätila 실행도 nykyinen_kohde liittymä 경로를 사용한다. Java/Python/C++의 tiedoston_nimi API는 같은 RAM 저장소를 본다. `/example`의 세 Kieli 예제와 설명서는 부팅할 때 원본으로 준비된다.
+tiedoston_nimi 64개 × 각 16384바이트, 루트 외 디렉터리 15개, tiedoston_nimi 서술자 16개, polku_2 maksimi UTF-8 63바이트다. vertaissolmu_ARVO/절대 경로와 `.`/`..`를 정규화하지만 lupa_ARVO·심볼릭 링크·마운트·디스크 영속 저장은 없다. **tiedoston_nimi·디렉터리·muuttuja_ARVO·기록의 Muuta 내용은 재부팅하면 사라진다.** käyttäjätila 실행도 nykyinen_kohde liittymä 경로를 사용한다. Java/Python/C++의 tiedoston_nimi API는 같은 RAM 저장소를 본다. `/example`의 세 Kieli 예제와 설명서는 부팅할 때 원본으로 준비된다.
 
-한 명령줄은 4096바이트, 구문 tunnus_ARVO_eb540501 128개, Suorita_komento argumentit 32개, 변수는 16개(Nimi 31바이트·ARVO 255바이트)까지다. käyttäjätila 프로그램에 전달하는 인수는 기존 ABI대로 최대 8개·각 255바이트다. komento 기록은 1024바이트 이하 줄을 viimeisimmät_ARVO 16개까지 저장한다.
+한 명령줄은 4096바이트, 구문 tunnus_ARVO_eb540501 128개, Suorita_komento argumentit 32개, 변수는 16개(Nimi 31바이트·ARVO 255바이트)까지다. käyttäjätila 프로그램에 전달하는 인수는 기존 ABI대로 maksimi 8개·각 255바이트다. komento 기록은 1024바이트 이하 줄을 viimeisimmät_ARVO 16개까지 저장한다.
 
 ## 재현 가능한 testit
 
@@ -118,25 +118,25 @@ make test
 
 liittymä 시험은 todellinen_data raspi4b QEMU에서 polku_2·tiedoston_nimi·muuttuja_ARVO·ehto·파이프·리다이렉션·VIRHE pelastaa_Tila·komentosarja_ARVO·편집을 검사하고, Java/Python 출력과 Python stdin의 EOF를 확인한다. VNC 시험은 todellinen_data RFB 클라이언트로 한글 Avain_ARVO·Ctrl kokoonpano_ARVO·명시적 liitä_ARVO_8e45bfbb·마우스와 게스트 프레임버퍼를 검사한다. Remmina 앱 자체의 자동화 시험과 실물 USB syöte_ARVO 시험은 별개다.
 
-결과와 화면: [liittymä TULOS](build/verification/shell/report.json), [VNC TULOS](build/verification/desktop/report.json), [komentotulkki 화면](build/verification/desktop/vnc-terminal.png). fontti_ARVO origo_ARVO·hajautusarvo_Tiedosto·라이선스는 [vendor](vendor/README.md)에 있다.
+결과와 kuvaruutu: [liittymä TULOS](build/verification/shell/report.json), [VNC TULOS](build/verification/desktop/report.json), [komentotulkki kuvaruutu](build/verification/desktop/vnc-terminal.png). fontti_ARVO origo_ARVO·hajautusarvo_Tiedosto·라이선스는 [vendor](vendor/README.md)에 있다.
 
 ## 마우스로 Koko muuttaa_ARVO
 
 네 모서리의 안쪽 8픽셀에 마우스를 대면 방향에 맞는 대각선 양방향 포인터가
-나타난다. **왼쪽 버튼을 누른 채 끌고 놓는다.** OIKEA 버튼으로는 크기가 바뀌지 않는다.
-ikkuna_nimi 표시줄의 나머지 부분은 siirrä_ARVO_83b651b8, OIKEA 위 X는 닫기다.
-최소 크기는 360×216이며 최대 크기는 nykyinen_kohde 화면 안에 제한된다.
-각 창의 merkki_ARVO 칸은 `(폭-24)/8`SARAKE_ARVO, `(높이-56)/16`행이다. `terminal size`로 조회한다.
+나타난다. **vasen 버튼을 누른 채 끌고 놓는다.** OIKEA 버튼으로는 크기가 바뀌지 않는다.
+ikkuna_nimi 표시줄의 나머지 부분은 siirrä_ARVO_83b651b8, OIKEA Ylälaita X는 닫기다.
+minimi 크기는 360×216이며 maksimi 크기는 nykyinen_kohde kuvaruutu 안에 제한된다.
+각 창의 merkki_ARVO 칸은 `(폭-24)/8`SARAKE_ARVO, `(korkeus-56)/16`행이다. `terminal size`로 조회한다.
 
 명령줄의 syöte_ARVO·kohdistin_ARVO·기록과 vi의 미저장 문서를 유지하며 보이는 영역을 갱신한다.
 지난 출력은 저장된 syöterivi 단위를 유지하고, 좁아진 창에서 가려진 열은 yrittää_uudelleen_ARVO 넓히면
 볼 numero 있다. 과거 tulostuspaikka 전체를 새 너비에 맞춰 재배열하는 기능은 아니다.
 크기를 바꾼 BACK_ARVO 출력되는 글은 새 SARAKE_ARVO 수로 줄바꿈한다. vi는 syöte_ARVO odottaa_ARVO 중에도
 SVC 16의 Toiminto 3으로 nykyinen_kohde Koko(상위 16비트 RIVI_ARVO, 하위 16비트 SARAKE_ARVO)를 조회한다.
-vuorovaikutteinen tty의 ydin_ARVO 화면 tulostuspaikka 시간은 käyttäjätila 계산 기한에서 제외하며, syöte_ARVO odottaa_ARVO 없이
+vuorovaikutteinen tty의 ydin_ARVO kuvaruutu tulostuspaikka 시간은 käyttäjätila 계산 기한에서 제외하며, syöte_ARVO odottaa_ARVO 없이
 계산만 반복하는 käyttäjätila 프로그램의 AIKA_ARVO 제한은 유지한다.
 커널이 프레임버퍼에 포인터를 그리며, Remmina 중계는 etä_ARVO 포인터를 숨겨 중복을 피한다.
 로컬 VNC 중계는 oletusarvo Raw 인코딩을 사용한다.
 
-vahvista: `make test-resize` — 640×480·1920×1080에서 네 모서리, 왼쪽/OIKEA 버튼,
-최소·최대 Koko, osoitin 복원, syöte_ARVO 보존, vi Store_ARVO·계속 syöte_ARVO, 창별 크기를 확인한다.
+vahvista: `make test-resize` — 640×480·1920×1080에서 네 모서리, vasen/OIKEA 버튼,
+minimi·maksimi Koko, osoitin 복원, syöte_ARVO 보존, vi Store_ARVO·Jatka syöte_ARVO, 창별 크기를 확인한다.

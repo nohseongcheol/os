@@ -35,8 +35,8 @@ static unsigned char 입력줄[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *ಪದ_ಪಠ್ಯ,unsigned ಮೌಲ್ಯ) {
     while(*ಪದ_ಪಠ್ಯ)보드글자쓰기(*ಪದ_ಪಠ್ಯ++);
-    char ಅಂಕೆ_ಮೌಲ್ಯ[12];unsigned 수=0;do{ಅಂಕೆ_ಮೌಲ್ಯ[수++]='0'+ಮೌಲ್ಯ%10;ಮೌಲ್ಯ/=10;}while(ಮೌಲ್ಯ);
-    while(수)보드글자쓰기(ಅಂಕೆ_ಮೌಲ್ಯ[--수]);보드글자쓰기(10);
+    char ಅಂಕೆ_ಮೌಲ್ಯ[12];unsigned ಅಂಕಿ=0;do{ಅಂಕೆ_ಮೌಲ್ಯ[ಅಂಕಿ++]='0'+ಮೌಲ್ಯ%10;ಮೌಲ್ಯ/=10;}while(ಮೌಲ್ಯ);
+    while(ಅಂಕಿ)보드글자쓰기(ಅಂಕೆ_ಮೌಲ್ಯ[--ಅಂಕಿ]);보드글자쓰기(10);
 }
 static assh_status_t ಸಿದ್ಧಪಡಿಸು_ಮೆಮೊರಿ(void *ಡೇಟಾ,void **ಇಮೇಲ್,size_t ಗಾತ್ರ,enum assh_alloc_type_e 종류) {
     (void)ಡೇಟಾ;(void)종류;
@@ -60,9 +60,9 @@ static void ಮುಚ್ಚು_ಸಂಪರ್ಕ(void) {
     if(ಪೀರ್_ಮೌಲ್ಯ>=0)ಮುಚ್ಚು_ನೆಟ್_ವರ್ಕ್(ಪೀರ್_ಮೌಲ್ಯ);ಪೀರ್_ಮೌಲ್ಯ=-1;ಆದೇಶ_ಪ್ರಕಾರ=0;ಅಂತ್ಯಗೊಳಿಸು_ಸ್ಥಿತಿ=-1;닫을예정=0;
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
-int 원격입력넣기(const unsigned char *ಡೇಟಾ,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=ಡೇಟಾ[순번];return 수;
+int 원격입력넣기(const unsigned char *ಡೇಟಾ,unsigned ಅಂಕಿ) {
+    if(ಅಂಕಿ>sizeof(입력줄)-입력수)return -11;
+    for(unsigned 순번=0;순번<ಅಂಕಿ;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=ಡೇಟಾ[순번];return ಅಂಕಿ;
 }
 int 원격입력(void) {
     if(!입력수)return -1;int ಅಕ್ಷರ_ಮೌಲ್ಯ=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return ಅಕ್ಷರ_ಮೌಲ್ಯ;
@@ -152,9 +152,9 @@ void 원격살피기(void) {
         if(ದೋಷ){ಸಂಪರ್ಕ_e05f319b=0;진단("SSH session error ",ದೋಷ);ಮುಚ್ಚು_ಸಂಪರ್ಕ();return;}}
     if((!인증됨&&ಇದೀಗ_ಮೌಲ್ಯ-ಸಂಪರ್ಕ_ಸಮಯ>30000)||닫을예정==2||(닫을예정&&ಇದೀಗ_ಮೌಲ್ಯ>=닫는시각)){ಮುಚ್ಚು_ಸಂಪರ್ಕ();return;}
     if(ಚಾನಲ್_ನಮೂದು&&셸시작됨&&!닫을예정) {
-        if(출력수){size_t 수=sizeof(출력줄)-출력앞;if(수>출력수)수=출력수;if(수>2048)수=2048;
-            assh_status_t ದೋಷ=assh_channel_data(ಚಾನಲ್_ನಮೂದು,출력줄+출력앞,&수);
-            if(!ದೋಷ){출력앞=(출력앞+수)%sizeof(출력줄);출력수-=수;}
+        if(출력수){size_t ಅಂಕಿ=sizeof(출력줄)-출력앞;if(ಅಂಕಿ>출력수)ಅಂಕಿ=출력수;if(ಅಂಕಿ>2048)ಅಂಕಿ=2048;
+            assh_status_t ದೋಷ=assh_channel_data(ಚಾನಲ್_ನಮೂದು,출력줄+출력앞,&ಅಂಕಿ);
+            if(!ದೋಷ){출력앞=(출력앞+ಅಂಕಿ)%sizeof(출력줄);출력수-=ಅಂಕಿ;}
             else if(ದೋಷ!=ASSH_NO_DATA){ಮುಚ್ಚು_ಸಂಪರ್ಕ();return;}
         }
         if(ಅಂತ್ಯಗೊಳಿಸು_ಸ್ಥಿತಿ>=0&&!출력수){unsigned char ಸ್ಥಿತಿ_ಮೌಲ್ಯ[4];assh_store_u32(ಸ್ಥಿತಿ_ಮೌಲ್ಯ,(uint32_t)ಅಂತ್ಯಗೊಳಿಸು_ಸ್ಥಿತಿ);
@@ -168,15 +168,15 @@ void 원격살피기(void) {
         assh_status_t ದೋಷ=ASSH_OK;int 쉬기=0,끊기=0;
         switch(ಸಂಗತಿ.id) {
         case ASSH_EVENT_READ: {
-            int 수=통신읽기(ಪೀರ್_ಮೌಲ್ಯ,ಸಂಗತಿ.transport.read.buf.data,ಸಂಗತಿ.transport.read.buf.size);
-            if(수>0)ಸಂಗತಿ.transport.read.transferred=수;
-            else if(수==-11)쉬기=1;else 끊기=1;
+            int ಅಂಕಿ=통신읽기(ಪೀರ್_ಮೌಲ್ಯ,ಸಂಗತಿ.transport.read.buf.data,ಸಂಗತಿ.transport.read.buf.size);
+            if(ಅಂಕಿ>0)ಸಂಗತಿ.transport.read.transferred=ಅಂಕಿ;
+            else if(ಅಂಕಿ==-11)쉬기=1;else 끊기=1;
             break;
         }
         case ASSH_EVENT_WRITE: {
-            int 수=통신쓰기(ಪೀರ್_ಮೌಲ್ಯ,ಸಂಗತಿ.transport.write.buf.data,ಸಂಗತಿ.transport.write.buf.size);
-            if(수>0)ಸಂಗತಿ.transport.write.transferred=수;
-            else if(수==-11)쉬기=1;else 끊기=1;
+            int ಅಂಕಿ=통신쓰기(ಪೀರ್_ಮೌಲ್ಯ,ಸಂಗತಿ.transport.write.buf.data,ಸಂಗತಿ.transport.write.buf.size);
+            if(ಅಂಕಿ>0)ಸಂಗತಿ.transport.write.transferred=ಅಂಕಿ;
+            else if(ಅಂಕಿ==-11)쉬기=1;else 끊기=1;
             break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_METHODS:
@@ -203,10 +203,10 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *ಡೇಟಾ=&ಸಂಗತಿ.connection.channel_data;
             if(!셸시작됨||ಡೇಟಾ->ch!=ಚಾನಲ್_ನಮೂದು||ಡೇಟಾ->ext){끊기=1;break;}
-            unsigned 수=ಡೇಟಾ->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
-            for(unsigned 순번=0;순번<수;순번++)if(ಡೇಟಾ->data.data[순번]==4){ಅಂತ್ಯಗೊಳಿಸು_ಸ್ಥಿತಿ=0;수=순번;ಡೇಟಾ->transferred=ಡೇಟಾ->data.size;break;}
-            원격입력넣기(ಡೇಟಾ->data.data,수);if(!ಡೇಟಾ->transferred)ಡೇಟಾ->transferred=수;
-            if(!수&&ಅಂತ್ಯಗೊಳಿಸು_ಸ್ಥಿತಿ<0)쉬기=1;
+            unsigned ಅಂಕಿ=ಡೇಟಾ->data.size;if(ಅಂಕಿ>sizeof(입력줄)-입력수)ಅಂಕಿ=sizeof(입력줄)-입력수;
+            for(unsigned 순번=0;순번<ಅಂಕಿ;순번++)if(ಡೇಟಾ->data.data[순번]==4){ಅಂತ್ಯಗೊಳಿಸು_ಸ್ಥಿತಿ=0;ಅಂಕಿ=순번;ಡೇಟಾ->transferred=ಡೇಟಾ->data.size;break;}
+            원격입력넣기(ಡೇಟಾ->data.data,ಅಂಕಿ);if(!ಡೇಟಾ->transferred)ಡೇಟಾ->transferred=ಅಂಕಿ;
+            if(!ಅಂಕಿ&&ಅಂತ್ಯಗೊಳಿಸು_ಸ್ಥಿತಿ<0)쉬기=1;
             break;
         }
         case ASSH_EVENT_CHANNEL_EOF: break; /* stdin EOF does not close stdout. */

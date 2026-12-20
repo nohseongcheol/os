@@ -15,7 +15,7 @@ kernel	입출력짧은수읽기	(I)I	rt_in16
 kernel	Előkészítés_felhasználó_app	()V	rt_user_setup
 kernel	felhasználó_töröl_Tartalom	()V	rt_user_clear
 kernel	futtat_felhasználó_app	(II)I	rt_enter_user
-kernel	밀리초	()I	rt_millis
+kernel	ezredmásodperc	()I	rt_millis
 kernel	사용자남은밀리초	()I	rt_user_remaining
 kernel	végrehajtható_köteg	()I	rt_app_blob
 kernel	végrehajtható_köteg_méretez	()I	rt_app_blob_size

@@ -11,10 +11,10 @@ import zipfile
 Project_kök = Path(__file__).resolve().parents[1]
 
 def heş_fayl(Cığır):
-    계산 = hashlib.sha256()
+    haqq_hesab = hashlib.sha256()
     with Cığır.open('rb') as FAYL:
-        for verilənlər in iter(lambda: FAYL.read(1048576), b''): 계산.update(verilənlər)
-    return 계산.hexdigest()
+        for verilənlər in iter(lambda: FAYL.read(1048576), b''): haqq_hesab.update(verilənlər)
+    return haqq_hesab.hexdigest()
 
 def İcra_Et():
     yoxlama_yol = Project_kök/'build/verification'
@@ -24,7 +24,7 @@ def İcra_Et():
         상대경로 = 'report.json' if Ad == 'boot' else Ad+'/report.json'
         verilənlər = json.loads((yoxlama_yol/상대경로).read_text())
         if not verilənlər.get('passed') or verilənlər.get('kernel_sha256') != nüvə_heş:
-            raise SystemExit('현재 커널에 대한 성공 기록이 필요합니다: '+상대경로)
+            raise SystemExit('현재 커널에 대한 uğur 기록이 필요합니다: '+상대경로)
         기록들[Ad] = {'passed': True, 'report': 상대경로}
     çek_ad = json.loads((yoxlama_yol/'naming/report.json').read_text())
     if not çek_ad['passed'] or not çek_ad['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -32,7 +32,7 @@ def İcra_Et():
         if heş_fayl(Project_kök/Cığır) != 기대값: raise SystemExit('명명 검사 GERİ_VALUE 바뀐 C QAYNAQ: '+Cığır)
     자바검사 = json.loads((yoxlama_yol/'jvm/report.json').read_text())
     직접화면 = json.loads((yoxlama_yol/'swing/report.json').read_text())
-    if not 직접화면.get('direct_korean_gui'): raise SystemExit('한국어 직접 화면 icra_etmək_əmr 시험 필요')
+    if not 직접화면.get('direct_korean_gui'): raise SystemExit('한국어 직접 ekran icra_etmək_əmr 시험 필요')
     çek_bayt_VALUE = json.loads((yoxlama_yol/'naming/direct-bytecode.json').read_text())
     if not çek_bayt_VALUE['passed'] or çek_bayt_VALUE['jar_sha256'] != heş_fayl(Project_kök/'dist/jkoros-native-korean.jar'):
         raise SystemExit('현재 한국어 라이브러리의 직접 호출 바이트코드 yoxlamaq 필요')
@@ -49,18 +49,18 @@ def İcra_Et():
     if sorted(çek_ölçünü_dəyişmək['resolutions']) != [[640,480],[1920,1080]]:
         raise SystemExit('두 해상도의 모서리 Böyüklük 조절 시험 필요')
     if not 예제검사.get('swing_example_korean_input_button_label_and_close') or 예제검사['examples_executed'] != 13:
-        raise SystemExit('한국어 Swing 창을 포함한 예제 13개 시험 필요')
+        raise SystemExit('한국어 Swing 창을 포함한 illüstrasiya 13개 시험 필요')
     if sorted(çek_əksetmə_qabiliyyəti['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
-        raise SystemExit('640×480, 1280×720, 1920×1080 faktiki_verilənlər 화면 시험 필요')
+        raise SystemExit('640×480, 1280×720, 1920×1080 faktiki_verilənlər ekran 시험 필요')
     if 자바검사['korean_library_sha256'] != heş_fayl(Project_kök/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 GERİ_VALUE 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java 시험 GERİ_VALUE 라이브러리가 바뀌었습니다.')
     for Ad in ('한국어통신시험','한국어예외시험'):
         if not any(daxiletmə_VALUE['name']==Ad and daxiletmə_VALUE.get('openjdk_output_equal') for daxiletmə_VALUE in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+Ad)
     istisna_Siyahı = sorted(Cığır.stem for Cığır in (Project_kök/'한국어자바/한국어/자체').glob('*istisna.java'))
     istisna_LOG = (yoxlama_yol/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for Ad in istisna_Siyahı:
-        if '\n'+Ad+'\n' not in istisna_LOG: raise SystemExit('istisna yarat·잡기·설명 시험 필요: '+Ad)
+        if '\n'+Ad+'\n' not in istisna_LOG: raise SystemExit('istisna yarat·잡기·İzah 시험 필요: '+Ad)
     명세 = json.loads((Project_kök/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != heş_fayl(Project_kök/'dist/jkoros-native-rpi4.img'):
         raise SystemExit('배포 IMAGE_VALUE heş_fayl 불일치')
@@ -70,14 +70,14 @@ def İcra_Et():
         부팅설정 = paket.read('config.txt')
         for Ad, Böyüklük in zip(('width', 'height'), 명세['framebuffer_resolution']):
             if 'framebuffer_'+Ad+'='+str(Böyüklük) not in 부팅설정.decode().splitlines():
-                raise SystemExit('부팅 ZIP 화면 Sazlama 불일치')
+                raise SystemExit('부팅 ZIP ekran Sazlama 불일치')
     with tempfile.TemporaryDirectory(prefix='release-check-', dir=str(Project_kök/'build')) as 임시:
         복사본 = Path(임시)/'kernel8.img'
         subprocess.check_call(['mcopy','-i',str(Project_kök/'dist/jkoros-native-rpi4.img')+'@@1048576','::/kernel8.img',str(복사본)])
         if heş_fayl(복사본) != nüvə_heş: raise SystemExit('SD IMAGE_VALUE nüvə_VALUE 불일치')
         nümunə_Parametrlər = Path(임시)/'config.txt'
         subprocess.check_call(['mcopy','-i',str(Project_kök/'dist/jkoros-native-rpi4.img')+'@@1048576','::/config.txt',str(nümunə_Parametrlər)])
-        if nümunə_Parametrlər.read_bytes() != 부팅설정: raise SystemExit('SD 영상과 ZIP 화면 Sazlama 불일치')
+        if nümunə_Parametrlər.read_bytes() != 부팅설정: raise SystemExit('SD 영상과 ZIP ekran Sazlama 불일치')
     LOG_yaz = {'passed': True, 'verified_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
             'target': 'own Java AOT kernel, Raspberry Pi 4 ARM64', 'kernel_sha256': nüvə_heş,
             'linux_kernel_loaded': False, 'physical_board_tested': False,

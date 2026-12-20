@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""suomi 네트워크 예제용 isäntä TCP/UDP 응답기 (localhost)."""
+"""suomi netti 예제용 isäntä TCP/UDP 응답기 (localhost)."""
 import argparse
 import socketserver
 import threading
@@ -14,9 +14,9 @@ class päivitys_Palvelimet:
             def handle(자신):
                 자신.request.settimeout(5);data=bytearray()
                 while b'\n' not in data and len(data)<=512:
-                    조각=자신.request.recv(512)
-                    if not 조각:return
-                    data.extend(조각)
+                    fragmentti=자신.request.recv(512)
+                    if not fragmentti:return
+                    data.extend(fragmentti)
                 수신됨.append(('tcp',bytes(data)));자신.request.sendall(data)
         class datagrammi_kahva_pyyntö(socketserver.BaseRequestHandler):
             def handle(자신):

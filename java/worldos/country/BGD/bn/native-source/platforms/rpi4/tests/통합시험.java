@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import বাংলা.자바.*;
+import বাংলা.জাভা.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -31,10 +31,10 @@ public class 통합시험 {
         যাচাই_করা(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("বৈধ_করুন"); }
         catch (IOException ব্যতিক্রম) { যাচাই_করা(ব্যতিক্রম.getMessage().equals("বৈধ_করুন"), "EXCEPTION"); }
-        AtomicInteger 합 = new AtomicInteger();
-        Thread থ্রেড_মান = 작업.চালনা("한글 থ্রেড_মান", () -> 합.set(123));
+        AtomicInteger যোগফল = new AtomicInteger();
+        Thread থ্রেড_মান = 작업.চালনা("한글 থ্রেড_মান", () -> যোগফল.set(123));
         작업.기다리기(থ্রেড_মান);
-        যাচাই_করা(합.get() == 123, "THREAD");
+        যাচাই_করা(যোগফল.get() == 123, "THREAD");
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
         try (ServerSocket সার্ভার_মান = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> উত্তর_দিন = 일꾼.submit(() -> {
@@ -47,7 +47,7 @@ public class 통합시험 {
                     소켓.getOutputStream().write(মুখ্য_পাঠ);
                 } catch (IOException ত্রুটি) { throw new UncheckedIOException(ত্রুটি); }
             });
-            যাচাই_করা(통신.가져오기(URI.create("http://127.0.0.1:" + সার্ভার_মান.getLocalPort()), Duration.ofSeconds(30)).body().equals(পাঠ), "HTTP_TCP");
+            যাচাই_করা(যোগাযোগ.가져오기(URI.create("http://127.0.0.1:" + সার্ভার_মান.getLocalPort()), Duration.ofSeconds(30)).body().equals(পাঠ), "HTTP_TCP");
             উত্তর_দিন.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         যাচাই_করা(new ProcessBuilder("/bin/echo", "প্রসেসর_মান").start().waitFor() == 0, "PROCESS");
@@ -58,7 +58,7 @@ public class 통합시험 {
                 যাচাই_করা(হরফ_মান.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea পাঠ_এলাকা = new JTextArea(পাঠ);
                 পাঠ_এলাকা.setFont(হরফ_মান);
-                JFrame উইন্ডো = 화면.উইন্ডো("그래픽 বৈধ_করুন", পাঠ_এলাকা, 800, 240);
+                JFrame উইন্ডো = পর্দা.উইন্ডো("그래픽 বৈধ_করুন", পাঠ_এলাকা, 800, 240);
                 BufferedImage অঙ্কন_মান = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = অঙ্কন_মান.createGraphics();
                 উইন্ডো.paint(붓); 붓.dispose();

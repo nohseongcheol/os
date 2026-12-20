@@ -61,7 +61,7 @@ def Käivita_2():
             까지('한글 읽'.encode(),nihe_VALUE); 까지(b'jkoros-native> ',nihe_VALUE)
             nihe_VALUE=len(transkriptsioon); 글자입력('help ko\n')
             까지('한/null_operand Võti_VALUE, Shift+Space 또는 F9'.encode(),nihe_VALUE); 까지(b'jkoros-native> ',nihe_VALUE)
-            nihe_VALUE=len(transkriptsioon); 글자입력('clear\necho "VNC 한글 입력 😀"\n'); 까지('VNC 한글 입력 😀\r\n'.encode(),nihe_VALUE)
+            nihe_VALUE=len(transkriptsioon); 글자입력('clear\necho "VNC 한글 Sisend 😀"\n'); 까지('VNC 한글 Sisend 😀\r\n'.encode(),nihe_VALUE)
             nihe_VALUE=len(transkriptsioon); 누름값(0xffe3); 누름값(ord('u')); 누름값(ord('u'),False); 누름값(0xffe3,False); 글자입력('echo CONTROL_OK\n'); 까지(b'\r\nCONTROL_OK\r\n',nihe_VALUE)
             # A shared clipboard is not a paste command. Require explicit Ctrl+Shift+V.
             lõikelaud_VALUE='echo "kleepima_VALUE 완료"\n'.encode(); nihe_VALUE=len(transkriptsioon)

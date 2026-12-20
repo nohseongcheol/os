@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define açmaq_fayl open
-#define yarat_fayl creat
-#define 파일자료읽기 read
-#define yazmaq_fayl_verilənlər write
-#define bağlamaq_fayl close
-#define axtarmaq_fayl lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define silmək_fayl_daxiletmə_ad unlink
-#define Dəst_fayl_uzunluq ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int açmaq_fayl(const char *fayl_daxiletmə_ad, int açmaq_Parametrlər, ...);
+int yarat_fayl(const char *fayl_daxiletmə_ad, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *verilənlər, size_t bayt_COUNT);
+ssize_t yazmaq_fayl_verilənlər(int 파일서술자, const void *verilənlər, size_t bayt_COUNT);
+int bağlamaq_fayl(int 파일서술자);
+off_t axtarmaq_fayl(int 파일서술자, off_t OFFSET_VALUE, int Project_kök);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int silmək_fayl_daxiletmə_ad(const char *fayl_daxiletmə_ad);
+int Dəst_fayl_uzunluq(int 파일서술자, off_t bayt_COUNT);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *vəziyyət_VALUE);
+int 파일서술자제어(int 파일서술자, int Əmr, ...);
+#ifdef __cplusplus
+}
+#endif
 #define yalnız_oxunan_VALUE O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define oxunan_yazılan O_RDWR

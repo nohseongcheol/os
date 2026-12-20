@@ -24,19 +24,19 @@ Asli ARM64 커널만 개발한다면 `--profile native`로 GUI/Linux Jalankan_pe
 `--no-prepare`는 다운로드하지 않고 소스만 검사할 때 쓰는 명시적 선택이다.
 
 Siapkan 도중 네트워크 오류가 나면 풀린 폴더에서 `./unpack.sh --prepare`를 coba_lagi_VALUE 실행한다.
-기존 keluaranTeks Direktori_VALUE 위에는 압축을 풀지 않는다. 개인 수정 파일을 덮어쓰지 않으며,
+기존 keluaranTeks Direktori_VALUE 위에는 압축을 풀지 않는다. 개인 Ubah 파일을 덮어쓰지 않으며,
 복원 target 파일의 내용이 예상 해시와 다르면 중단한다.
 
 압축에서 `build`, `dist`, `hasil`, `.vbox`, Python 캐시, LOG_VALUE, ruang_pengguna 디스크와
 koneksi_e05f319b 키를 제외한다. Alpine 패키지 캐시는 외부에서 필요한 패키지만 coba_lagi_VALUE 받는다.
 libassh, BearSSL, lwIP, uzlib, MicroPython 중 고정 URL/해시로 복구할 수 있는 원본은
-제외하지만 로컬 수정 파일은 포함한다. 정확한 재다운로드 주소를 고정하지 못한
+제외하지만 로컬 Ubah 파일은 포함한다. 정확한 재다운로드 주소를 고정하지 못한
 TinyCC 스냅샷, Asli font_VALUE, 프로젝트 소스와 라이선스 고지는 포함한다.
 
 인터넷과 Ubuntu 패키지 repositori_akar 및 Alpine 3.24 repositori_akar 접근이 필요하다.
 Alpine 저장소의 gunakan_VALUE 가능한 패키지 버전을 받아 aktual_data 버전을 kunci_VALUE 파일에 기록한다.
 패키지 다운로드 후의 작업 폴더와 bangun 산출물은 2 GB를 넘을 수 있다.
-OpenJDK Asli 소스의 별도 실험 빌드는 기존 컴파일러 안내에 따라 소스를 준비한다.
+OpenJDK Asli 소스의 별도 실험 빌드는 기존 kompilator 안내에 따라 소스를 준비한다.
 
 `PORTABLE_DOWNLOAD_CACHE=/캐시/Direktori_VALUE`를 지정하면 SHA-256을 파일명으로 하는
 검증된 다운로드 파일을 먼저 사용한다. 캐시에 없는 항목은 자동 다운로드한다.

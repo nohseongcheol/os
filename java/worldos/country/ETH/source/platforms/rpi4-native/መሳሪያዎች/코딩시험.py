@@ -26,8 +26,8 @@ def ማስኬጃ():
         실행파일=ልኬት_ውሂብ/'ልቀቅ_እሴት.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/ልቀቅ_እሴት.c'),'-o',str(실행파일)])
         ፈጽም_ትእዛዝ('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        ፈጽም_ትእዛዝ('korean-python',አሳይ_ስር/'예제/한글코딩/인사.py',['--include',str(አሳይ_ስር/'예제/한글코딩/አማርኛ.py')],'안녕하세요 누리')
-        ፈጽም_ትእዛዝ('guest-korean-javac',አሳይ_ስር/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        ፈጽም_ትእዛዝ('korean-python',አሳይ_ስር/'ፈለግ/한글코딩/인사.py',['--include',str(አሳይ_ስር/'ፈለግ/한글코딩/አማርኛ.py')],'안녕하세요 누리')
+        ፈጽም_ትእዛዝ('guest-korean-javac',አሳይ_ስር/'ፈለግ/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         ማረጋገጥ_ዘገባ['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(ልኬት_ውሂብ/'report.json').write_text(json.dumps(ማረጋገጥ_ዘገባ,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':ማስኬጃ()

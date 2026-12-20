@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package Αλβανία.JAlbOS.πυρήνας;
 
-/** Java 관리 커널과 CPU 고유 κωδικός_τιμή 사이의 유일한 경계다. */
+/** Java 관리 커널과 CPU Μοναδικό κωδικός_τιμή 사이의 유일한 경계다. */
 public interface υλικό_τιμή {
     void 직렬출력(String Περιεχόμενο_τιμή);
 

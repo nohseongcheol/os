@@ -296,12 +296,12 @@ public final class 파일서술자관리 {
         }
         int forretningsmål = 자동묶기(기술);
         if (forretningsmål < 0) return forretningsmål;
-        int Køyr_2 = mobil_VALUE.밀리초();
+        int Køyr_2 = mobil_VALUE.millisekund();
         while (true) {
             forretningsmål = Nettverk_Stabel.받기(Nettverk_handtak[기술], Overfør_data, 1024, 0);
             if (forretningsmål != -11) break;
             if ((Innstillingar & 64) != 0 || (opne_Innstillingar[기술] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[기술] > 0 && mobil_VALUE.밀리초() - Køyr_2 >= 수신대기밀리초[기술]) return -11;
+            if (수신대기밀리초[기술] > 0 && mobil_VALUE.millisekund() - Køyr_2 >= 수신대기밀리초[기술]) return -11;
             if (mobil_VALUE.사용자남은밀리초() <= 10) return -11;
             mobil_VALUE.잠시양보();
         }
@@ -326,11 +326,11 @@ public final class 파일서술자관리 {
         실행관리.수쓰기(lengd_ADDRESS, 16);
         return 0;
     }
-    static int 수신대기정하기(int 서술자, int 밀리초) {
+    static int 수신대기정하기(int 서술자, int millisekund) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[기술] = 밀리초;
+        if (millisekund < 0 || millisekund > 2000) return -22;
+        수신대기밀리초[기술] = millisekund;
         return 0;
     }
 }

@@ -2,14 +2,14 @@
 /** 네 터미널의 setlhalosataelo kemo_Boleng. faele 저장소는 공유하고 tsela/변수/rekota_mola/입력은 분리한다. */
 public final class fensetere_nakotiriso {
     static int[] 보관 = new int[4 * 30000], Baakanya = new int[4];
-    static int ga_jaana_selwana, 위치;
+    static int ga_jaana_selwana, felo;
     static boolean 이어읽기;
     static void setlhopha_Boleng_ed437109(int[] tshedimosetso, boolean Store_Boleng) {
-        for (int lupu_tshupane = 0; lupu_tshupane < tshedimosetso.length; lupu_tshupane++) { if (Store_Boleng) 보관[위치++] = tshedimosetso[lupu_tshupane]; else tshedimosetso[lupu_tshupane] = 보관[위치++]; }
+        for (int lupu_tshupane = 0; lupu_tshupane < tshedimosetso.length; lupu_tshupane++) { if (Store_Boleng) 보관[felo++] = tshedimosetso[lupu_tshupane]; else tshedimosetso[lupu_tshupane] = 보관[felo++]; }
     }
-    static int Boleng(int tshedimosetso_Boleng, boolean 저장여부) { if (저장여부) { 보관[위치++] = tshedimosetso_Boleng; return tshedimosetso_Boleng; } return 보관[위치++]; }
+    static int Boleng(int tshedimosetso_Boleng, boolean 저장여부) { if (저장여부) { 보관[felo++] = tshedimosetso_Boleng; return tshedimosetso_Boleng; } return 보관[felo++]; }
     static void 옮기기(int 보관칸, boolean 저장여부) {
-        위치 = 보관칸 * 30000;
+        felo = 보관칸 * 30000;
         setlhopha_Boleng_ed437109(memori_Difaele.ga_jaana_selwana, 저장여부); memori_Difaele.ga_jaana_boleele = Boleng(memori_Difaele.ga_jaana_boleele, 저장여부);
         setlhopha_Boleng_ed437109(setlhalosataelo_popapolelo.변수이름, 저장여부); setlhopha_Boleng_ed437109(setlhalosataelo_popapolelo.변수값, 저장여부); setlhopha_Boleng_ed437109(setlhalosataelo_popapolelo.이름길이, 저장여부); setlhopha_Boleng_ed437109(setlhalosataelo_popapolelo.Boleng_boleele, 저장여부);
         setlhalosataelo_popapolelo.kemo_Boleng = Boleng(setlhalosataelo_popapolelo.kemo_Boleng, 저장여부);

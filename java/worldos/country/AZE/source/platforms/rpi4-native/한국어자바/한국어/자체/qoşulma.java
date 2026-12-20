@@ -11,18 +11,18 @@ public final class qoşulma {
         } catch (java.io.IOException XƏTA) { throw CONVERT_istisna.giriş_çıxış(XƏTA); }
         catch (RuntimeException XƏTA) { throw CONVERT_istisna.icra_etmək_əmr(XƏTA); }
     }
-    public 입력흐름 입력() throws giriş_çıxış_istisna {
+    public 입력흐름 giriş() throws giriş_çıxış_istisna {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException XƏTA) { throw CONVERT_istisna.giriş_çıxış(XƏTA); }
         catch (RuntimeException XƏTA) { throw CONVERT_istisna.icra_etmək_əmr(XƏTA); }
     }
-    public 출력흐름 출력() throws giriş_çıxış_istisna {
+    public 출력흐름 çıxış() throws giriş_çıxış_istisna {
         try { return new 출력흐름(표준연결.getOutputStream());
         } catch (java.io.IOException XƏTA) { throw CONVERT_istisna.giriş_çıxış(XƏTA); }
         catch (RuntimeException XƏTA) { throw CONVERT_istisna.icra_etmək_əmr(XƏTA); }
     }
-    public void FASİLƏ(int 밀리초) throws giriş_çıxış_istisna {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void FASİLƏ(int millisaniyə) throws giriş_çıxış_istisna {
+        try { 표준연결.setSoTimeout(millisaniyə);
         } catch (java.io.IOException XƏTA) { throw CONVERT_istisna.giriş_çıxış(XƏTA); }
         catch (RuntimeException XƏTA) { throw CONVERT_istisna.icra_etmək_əmr(XƏTA); }
     }

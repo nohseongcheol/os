@@ -5,18 +5,18 @@ package 한국어.자체;
 public final class 출력흐름 {
     private final java.io.OutputStream 표준흐름;
     출력흐름(java.io.OutputStream 표준흐름) { this.표준흐름 = 표준흐름; }
-    public void Пише(int 값) throws 입출력예외 {
-        try { 표준흐름.write(값);
+    public void Пише(int Вредност) throws 입출력예외 {
+        try { 표준흐름.write(Вредност);
         } catch (java.io.IOException ГРЕШКА) { throw 예외변환.입출력(ГРЕШКА); }
         catch (RuntimeException ГРЕШКА) { throw 예외변환.실행(ГРЕШКА); }
     }
-    public void Пише(byte[] 자료) throws 입출력예외 {
-        try { 표준흐름.write(자료);
+    public void Пише(byte[] податак) throws 입출력예외 {
+        try { 표준흐름.write(податак);
         } catch (java.io.IOException ГРЕШКА) { throw 예외변환.입출력(ГРЕШКА); }
         catch (RuntimeException ГРЕШКА) { throw 예외변환.실행(ГРЕШКА); }
     }
-    public void Пише(byte[] 자료, int Покрени, int 길이) throws 입출력예외 {
-        try { 표준흐름.write(자료, Покрени, 길이);
+    public void Пише(byte[] податак, int Покрени, int дужина) throws 입출력예외 {
+        try { 표준흐름.write(податак, Покрени, дужина);
         } catch (java.io.IOException ГРЕШКА) { throw 예외변환.입출력(ГРЕШКА); }
         catch (RuntimeException ГРЕШКА) { throw 예외변환.실행(ГРЕШКА); }
     }

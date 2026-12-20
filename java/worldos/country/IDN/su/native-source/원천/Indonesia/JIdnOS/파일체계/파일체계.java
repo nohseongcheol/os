@@ -6,49 +6,49 @@ import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
 
-/** engos FAT 읽기 계층과 같은 읽기 전용 파일 저장소의 관리 모델이다. */
+/** engos FAT 읽기 계층과 같은 읽기 전용 Gambar 저장소의 관리 모델이다. */
 public final class 파일체계 {
     static final class 열린파일 {
-        final byte[] 자료;
+        final byte[] data;
         int 위치;
         int 참조수 = 1;
 
-        열린파일(byte[] 자료) {
-            this.자료 = 자료;
+        열린파일(byte[] data) {
+            this.data = data;
         }
     }
 
     private final Map<String, byte[]> 파일들 = new LinkedHashMap<String, byte[]>();
 
-    public void 파일추가(String 이름, byte[] 자료) {
-        파일들.put(정규이름(이름), Arrays.copyOf(자료, 자료.length));
+    public void 파일추가(String Ngaran, byte[] data) {
+        파일들.put(정규이름(Ngaran), Arrays.copyOf(data, data.length));
     }
 
-    열린파일 열기(String 이름) {
-        byte[] 자료 = 파일들.get(정규이름(이름));
-        if (자료 == null) {
+    열린파일 열기(String Ngaran) {
+        byte[] data = 파일들.get(정규이름(Ngaran));
+        if (data == null) {
             return null;
         }
-        return new 열린파일(자료);
+        return new 열린파일(data);
     }
 
-    public boolean 존재함(String 이름) {
-        return 파일들.containsKey(정규이름(이름));
+    public boolean 존재함(String Ngaran) {
+        return 파일들.containsKey(정규이름(Ngaran));
     }
 
-    public 파일정보 정보(String 이름) {
-        byte[] 자료 = 파일들.get(정규이름(이름));
-        if (자료 == null) {
+    public 파일정보 정보(String Ngaran) {
+        byte[] data = 파일들.get(정규이름(Ngaran));
+        if (data == null) {
             return null;
         }
-        return new 파일정보(자료.length, 0100444);
+        return new 파일정보(data.length, 0100444);
     }
 
-    private String 정규이름(String 이름) {
-        if (이름 == null) {
-            throw new NullPointerException("파일 이름이 없습니다.");
+    private String 정규이름(String Ngaran) {
+        if (Ngaran == null) {
+            throw new NullPointerException("Gambar 이름이 없습니다.");
         }
-        String 결과 = 이름.startsWith("/") ? 이름.substring(1) : 이름;
+        String 결과 = Ngaran.startsWith("/") ? Ngaran.substring(1) : Ngaran;
         return 결과.toUpperCase(Locale.ROOT);
     }
 }

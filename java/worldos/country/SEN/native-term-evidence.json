@@ -51,5 +51,283 @@
     "etymology_review": "pending",
     "whole_roles": 1135,
     "pending_roles": 2520
+  },
+  "residual_names": {
+    "global_roles": {
+      "둘": "ñaar",
+      "색": "melo",
+      "설명": "Faramfacce",
+      "오른쪽": "ndɛǯoːr",
+      "왼쪽": "čammɔːɲ",
+      "초": "saa",
+      "나누기": "màndargay_xaajale_bu_rëy",
+      "나라": "réew",
+      "넷째": "neenteel",
+      "다섯째": "juroomeel",
+      "더하기": "màndargay_yokk_bu_rëy",
+      "둘째": "ňaareel",
+      "빼기": "màndargay_wàññi_bu_rëy",
+      "셋째": "ñettéélu",
+      "수": "lim",
+      "이유": "xel",
+      "하나": "been",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_baat",
+      "test_언어": "test_làmmiñ_wi",
+      "계속": "Wéyal",
+      "다음": "Bi_ci_topp",
+      "뒤로": "Bi_jiitu",
+      "성공": "Jaar_na_yoon",
+      "판번호": "Sumb"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "계속": [
+      "Wéyal",
+      "commonvoice/wo/pages/contribute/common.ftl#continue"
+    ],
+    "나누기": [
+      "màndargay xaajale bu rëy",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "réew",
+      "wikt-native/Wolof"
+    ],
+    "넷째": [
+      "neenteel",
+      "number-tables/wolof.htm"
+    ],
+    "다섯째": [
+      "juroomeel",
+      "number-tables/wolof.htm"
+    ],
+    "다음": [
+      "Bi ci topp",
+      "commonvoice/wo/pages/demo.ftl#card-button-next"
+    ],
+    "더하기": [
+      "màndargay yokk bu rëy",
+      "cldr/annotation-➕"
+    ],
+    "둘": [
+      "ñaar",
+      "wikt/two"
+    ],
+    "둘째": [
+      "ňaareel",
+      "number-tables/wolof.htm"
+    ],
+    "뒤로": [
+      "Bi jiitu",
+      "commonvoice/wo/pages/demo.ftl#card-button-back"
+    ],
+    "빼기": [
+      "màndargay wàññi bu rëy",
+      "cldr/annotation-➖"
+    ],
+    "색": [
+      "melo",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Faramfacce",
+      "mw/listfiles_description"
+    ],
+    "설정": [
+      "Jekkal yi",
+      "commonvoice/wo/pages/profile/info.ftl#settings"
+    ],
+    "성공": [
+      "Jaar na yoon",
+      "commonvoice/wo/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "ñettéélu",
+      "plm/28612062/wol-000"
+    ],
+    "수": [
+      "lim",
+      "plm/37301377/wol-000"
+    ],
+    "오른쪽": [
+      "ndɛǯoːr",
+      "panlex/207/wol-000/199"
+    ],
+    "왼쪽": [
+      "čammɔːɲ",
+      "panlex/207/wol-000/200"
+    ],
+    "이유": [
+      "xel",
+      "wikt-native/Wolof"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "초": [
+      "saa",
+      "wd/Q11574",
+      {
+        "entry_language_code": "wo",
+        "form": "سَاعَة",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Sumb",
+      "commonvoice/wo/pages/datasets.ftl#dataset-version"
+    ],
+    "하나": [
+      "been",
+      "number-tables/wolof.htm"
+    ]
+  },
+  "dictionary_sources": {
+    "commonvoice/wo/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/wo/pages/contribute/common.ftl"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/Wolof/réew": {
+      "url": "https://en.wiktionary.org/wiki/r%C3%A9ew#Wolof",
+      "language": "wo"
+    },
+    "number-tables/wolof.htm": {
+      "language": "Wolof",
+      "sha256": "98938f107d7693c40decaf4e2f8b4e98d55228c6037051bd874bd63496ea055b",
+      "url": "https://www.omniglot.com/language/numbers/wolof.htm"
+    },
+    "commonvoice/wo/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/wo/pages/demo.ftl"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "commonvoice/wo/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/wo/pages/demo.ftl"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/wo/pages/profile/info.ftl#settings": {
+      "key": "settings",
+      "english": "Settings",
+      "korean": "설정",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/wo/pages/profile/info.ftl"
+    },
+    "commonvoice/wo/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/wo/pages/contribute/common.ftl"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt-native/Wolof/xel": {
+      "url": "https://en.wiktionary.org/wiki/xel#Wolof",
+      "language": "wo"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "commonvoice/wo/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/wo/pages/datasets.ftl"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_baat",
+      "subject_role": "단어",
+      "attestation": [
+        "baat",
+        "plm/27961480/wol-000"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_làmmiñ_wi",
+      "subject_role": "언어",
+      "attestation": [
+        "làmmiñ wi",
+        "wd/Q34770"
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        }
+      }
+    }
   }
 }

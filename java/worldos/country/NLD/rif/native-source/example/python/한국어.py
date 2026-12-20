@@ -1,4 +1,4 @@
-"""자체 커널의 파일·통신·화면 호출과 한국어 예외. 표준 이름은 이 연결부에서만 쓴다."""
+"""자체 커널의 Afaylu·통신·화면 호출과 한국어 예외. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as 운영체제
 import sys as 실행환경
 
@@ -13,10 +13,10 @@ def 출력(*값, 사이=" ", 끝="\n", **기존인수):
 다시시도오류 = 11
 
 class 운영체제오류(OSError):
-    def __init__(자신, 번호, 설명="운영체제 작업에 실패했습니다."):
-        super().__init__(번호, 설명)
+    def __init__(자신, 번호, Aglam="운영체제 작업에 실패했습니다."):
+        super().__init__(번호, Aglam)
         자신.번호 = 번호
-        자신.설명 = 설명
+        자신.Aglam = Aglam
 
 def 운영호출(함수, *인수):
     try:
@@ -31,14 +31,14 @@ def 글부호화(글):
 def 글해독(자료):
     return 자료.decode("utf-8")
 
-def 파일읽기(이름):
-    return 운영호출(운영체제.read, 이름)
+def 파일읽기(Isem):
+    return 운영호출(운영체제.read, Isem)
 
-def 파일쓰기(이름, 자료):
-    return 운영호출(운영체제.write, 이름, 자료)
+def 파일쓰기(Isem, 자료):
+    return 운영호출(운영체제.write, Isem, 자료)
 
-def 파일지우기(이름):
-    return 운영호출(운영체제.remove, 이름)
+def 파일지우기(Isem):
+    return 운영호출(운영체제.remove, Isem)
 
 def 전문통신열기(접속번호):
     return 운영호출(운영체제.udp_open, 접속번호)

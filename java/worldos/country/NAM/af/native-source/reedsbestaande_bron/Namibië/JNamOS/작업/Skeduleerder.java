@@ -52,16 +52,16 @@ public final class Skeduleerder {
     }
 
     public int 자식기다리기(Proses_VALUE 부모, int kind_waarde, boolean 기다리지않음) {
-        for (Proses_VALUE 후보 : Proseslys.values()) {
-            if (후보.부모식별자() != 부모.waarde_VALUE()) {
+        for (Proses_VALUE kandidaat : Proseslys.values()) {
+            if (kandidaat.부모식별자() != 부모.waarde_VALUE()) {
                 continue;
             }
-            if (kind_waarde > 0 && 후보.waarde_VALUE() != kind_waarde) {
+            if (kind_waarde > 0 && kandidaat.waarde_VALUE() != kind_waarde) {
                 continue;
             }
-            if (후보.stand_VALUE() == Proses_stand.Verlaat_program) {
-                int maatreël = (후보.Verlaat_CODE() & 0xff) << 8;
-                Proseslys.remove(Integer.valueOf(후보.waarde_VALUE()));
+            if (kandidaat.stand_VALUE() == Proses_stand.Verlaat_program) {
+                int maatreël = (kandidaat.Verlaat_CODE() & 0xff) << 8;
+                Proseslys.remove(Integer.valueOf(kandidaat.waarde_VALUE()));
                 return maatreël;
             }
             return 기다리지않음 ? 0 : -11;

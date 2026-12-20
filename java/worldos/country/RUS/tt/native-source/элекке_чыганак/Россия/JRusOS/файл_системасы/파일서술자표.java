@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int күчерү_урнаштыру(int INDEX, int 거리, int экранга_җибәрү_тамыр) {
+    public int күчерү_урнаштыру(int INDEX, int ара, int экранга_җибәрү_тамыр) {
         서술자 кертү_VALUE = 서술자들.get(Integer.valueOf(INDEX));
         if (кертү_VALUE == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = Фон_VALUE + 거리;
+        int 새위치 = Фон_VALUE + ара;
         if (새위치 < 0) {
             return -22;
         }

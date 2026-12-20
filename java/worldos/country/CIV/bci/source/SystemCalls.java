@@ -14,25 +14,25 @@ public final class SystemCalls {
     public static RandomAccessFile open(String path, String mode) throws IOException {
         return new RandomAccessFile(path, mode);
     }
-    public static int read(RandomAccessFile file, byte[] data) throws IOException {
-        return file.read(data);
+    public static int read(RandomAccessFile Floua, byte[] data) throws IOException {
+        return Floua.read(data);
     }
-    public static void write(RandomAccessFile file, byte[] data) throws IOException {
-        file.write(data);
+    public static void write(RandomAccessFile Floua, byte[] data) throws IOException {
+        Floua.write(data);
     }
-    public static void seek(RandomAccessFile file, long position) throws IOException {
-        file.seek(position);
+    public static void seek(RandomAccessFile Floua, long position) throws IOException {
+        Floua.seek(position);
     }
-    public static void sync(RandomAccessFile file) throws IOException {
-        file.getFD().sync();
+    public static void sync(RandomAccessFile Floua) throws IOException {
+        Floua.getFD().sync();
     }
-    public static void close(RandomAccessFile file) throws IOException {
-        file.close();
+    public static void close(RandomAccessFile Floua) throws IOException {
+        Floua.close();
     }
-    public static void remove(String path) throws IOException {
+    public static void Nounnoun_floua_nga(String path) throws IOException {
         Files.delete(Paths.get(path));
     }
-    public static long size(String path) throws IOException {
+    public static long Sounzoulè(String path) throws IOException {
         return Files.size(Paths.get(path));
     }
     public static Socket connect(String address, int port) throws IOException {

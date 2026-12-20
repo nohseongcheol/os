@@ -17,17 +17,17 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 OpenJDK는 Java Fail 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI Sambung,
 Kelas_VALUE 라이브러리의 C/C++ pelaksanaan, aplikasi_pelancar, modul_VALUE bina_imej 및 jana 도구를 함께 빌드한다.
 따라서 Asli AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
-공식 절차는 [OpenJDK bina_sistem 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
+공식 절차는 [OpenJDK bina_sistem dokumentasi](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
 
 ## sumber_pepohon bina_sistem Perintah
 
-호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ 컴파일러·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux pustaka 빌드에는 X11·fon_VALUE 등의
-개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
+호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ Pengkompil·Autoconf·Make와
+perkembangan 헤더를 준비한다. Swing/AWT의 Linux pustaka 빌드에는 X11·fon_VALUE 등의
+perkembangan 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
 cd /home/user/jkoros
-python3 compiler/컴파일러.py --target openjdk-build \
+python3 compiler/Pengkompil.py --target openjdk-build \
   --java-home /LALUAN/부트JDK --jobs 2 \
   -o compiler/build/openjdk-linux /LALUAN/OpenJDK소스
 ```
@@ -40,7 +40,7 @@ sumber_pepohon·bina_sistem·부트 JDK 경로에 공백을 허용하지 않는�
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI pustaka
-- `jkoros-openjdk-build.json`: pentas_VALUE·Perintah·sumber_pepohon 식별 cincangan_fail·성공/kegagalan_VALUE·ABI 검사
+- `jkoros-openjdk-build.json`: pentas_VALUE·Perintah·sumber_pepohon 식별 cincangan_fail·Berjaya/kegagalan_VALUE·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 LOG_VALUE
 
 실패하면 Keluar_aplikasi 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -51,7 +51,7 @@ sumber_pepohon 빌드만으로 Asli kernel_VALUE laksanakan_perintah 시험을 �
 다음은 그러한 도구를 준비한 환경에서 사용하는 형식이다.
 
 ```sh
-python3 compiler/컴파일러.py --target openjdk-build \
+python3 compiler/Pengkompil.py --target openjdk-build \
   --java-home /LALUAN/호스트용부트JDK \
   --openjdk-target aarch64-linux-gnu \
   --cc /교차도구/bin/aarch64-linux-gnu-gcc \
@@ -73,7 +73,7 @@ bina_sistem 도구는 `build/openjdk-port/host`의 별도 Alpine x86_64 환경�
 이 환경은 bina_sistem 호스트용이며 Asli kernel_VALUE 이미지에 들어가지 않는다.
 
 이 소스로 `make images`를 완료하고, 생성한 **OpenJDK 25.0.4-internal / Linux x86_64 musl**의
-java·javac laksanakan_perintah 시험을 통과했다. 기존 컴파일러 회귀 시험과 새 bina_sistem LALUAN 시험도
+java·javac laksanakan_perintah 시험을 통과했다. 기존 Pengkompil 회귀 시험과 새 bina_sistem LALUAN 시험도
 총 **25개 hantar_VALUE**했다. 공식 배포 바이너리나 Java SE 호환 인증을 받은 배포판은 아니다.
 [통합 sahkan LOG_baris](build/openjdk-port/verification.json)은 bina_sistem 산출물과 laksanakan_perintah 시험의
 java·libjvm 해시가 일치하는지도 확인한 결과다.
@@ -82,7 +82,7 @@ java·libjvm 해시가 일치하는지도 확인한 결과다.
 [laksanakan_perintah ujian](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 laksanakan_perintah 시험은 새로 빌드한 java/javac로 한글 sumber_pepohon, long/double, UTF-8 Fail,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 sebenar_data JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 sebenar_data JFrame skrin 시험을 뜻하지 않는다.
 Linux에서 한 시험이 Asli kernel_VALUE 시험으로 바뀌는 것은 아니다.
 
 ```sh
@@ -179,7 +179,7 @@ OpenJDK의 네이티브 VM도 sistem_pengendalian ABI를 갖춘 ruang_pengguna �
 
 근거가 되는 OpenJDK kod_VALUE:
 [POSIX Memori_data·OS pelaksanaan](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/posix/os_posix.cpp),
-[Linux AArch64 OS 경계](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
+[Linux AArch64 OS had](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
 [Linux 스레드·신호·Memori_data Proses_VALUE_pemasukan](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/linux/os_linux.cpp).
 
 Asli Java AOT 자체를 OpenJDK의 Java kod_VALUE 전체를 처리하도록 확장하는 경로도 별도 개발이다.

@@ -31,7 +31,7 @@ def ellenőriz_útvonal(Név, telepítés_útvonal=True):
     if '\\' in Név or any(ord(karakter_ÉRTÉK) < 32 or ord(karakter_ÉRTÉK) == 127 for karakter_ÉRTÉK in Név):
         raise ValueError('잘못된 köteg ÚTVONAL 문자')
     if telepítés_útvonal and (len(('/lib/' + Név).encode()) > 63 or Név in ('magyar.py', 'köteg.py')):
-        raise ValueError('köteg ÚTVONAL 제한 또는 alapértelmezett_érték kódtár 충돌: ' + Név)
+        raise ValueError('köteg ÚTVONAL Korlát 또는 alapértelmezett_érték kódtár 충돌: ' + Név)
     return Név
 
 
@@ -43,7 +43,7 @@ def kicsomagol(Fájl_bejegyzés_név, adat, Név, verzió_ÉRTÉK):
         if ÚTVONAL in 파일들:
             raise ValueError('중복 köteg ÚTVONAL: ' + ÚTVONAL)
         if len(Tartalom_ÉRTÉK) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + ÚTVONAL)
+            raise ValueError('파일당 16 KiB Korlát 초과: ' + ÚTVONAL)
         Tartalom_ÉRTÉK.decode('utf-8')
         파일들[ÚTVONAL] = Tartalom_ÉRTÉK
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def kicsomagol(Fájl_bejegyzés_név, adat, Név, verzió_ÉRTÉK):
         with zipfile.ZipFile(io.BytesIO(adat)) as köteg:
             항목들 = köteg.infolist()
             if len(항목들) > 256 or sum(bejegyzés_ÉRTÉK.file_size for bejegyzés_ÉRTÉK in 항목들) > 1048576:
-                raise ValueError('archív_ÉRTÉK kiad_tár Méret 제한 초과')
+                raise ValueError('archív_ÉRTÉK kiad_tár Méret Korlát 초과')
             eset_Lista = [bejegyzés_ÉRTÉK for bejegyzés_ÉRTÉK in 항목들 if bejegyzés_ÉRTÉK.filename.endswith('.dist-info/WHEEL')]
             if len(eset_Lista) != 1:
                 raise ValueError('wheel szerződés_értéke 명세가 필요합니다.')
@@ -83,7 +83,7 @@ def kicsomagol(Fájl_bejegyzés_név, adat, Név, verzió_ÉRTÉK):
                 bejegyzés_DARAB += 1
                 összesen_méretez += bejegyzés_ÉRTÉK.size
                 if bejegyzés_DARAB > 256 or összesen_méretez > 1048576:
-                    raise ValueError('archív_ÉRTÉK kiad_tár Méret 제한 초과')
+                    raise ValueError('archív_ÉRTÉK kiad_tár Méret Korlát 초과')
                 ellenőriz_útvonal(bejegyzés_ÉRTÉK.name, False)
                 부분들 = bejegyzés_ÉRTÉK.name.split('/')
                 뿌리들.add(부분들[0])
@@ -121,7 +121,7 @@ def 웹읽기(CÍM, 한도):
             raise ValueError('예상하지 않은 elosztás_ÉRTÉK CÍM áthelyez_ÉRTÉK')
         adat = válasz.read(한도 + 1)
     if len(adat) > 한도:
-        raise ValueError('elosztás_ÉRTÉK Fájl Méret 제한 초과')
+        raise ValueError('elosztás_ÉRTÉK Fájl Méret Korlát 초과')
     return adat
 
 
@@ -158,12 +158,12 @@ class köteg_adattár:
             msinfo32_exe = json.loads(웹읽기(CÍM, 4194304).decode())
             if msinfo32_exe['info'].get('requires_dist'):
                 raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다.')
-            후보 = [bejegyzés_ÉRTÉK for bejegyzés_ÉRTÉK in msinfo32_exe['urls'] if not bejegyzés_ÉRTÉK.get('yanked') and bejegyzés_ÉRTÉK['filename'].endswith('-none-any.whl')]
-            if not 후보 and Név.startswith('micropython-'):
-                후보 = [bejegyzés_ÉRTÉK for bejegyzés_ÉRTÉK in msinfo32_exe['urls'] if not bejegyzés_ÉRTÉK.get('yanked') and bejegyzés_ÉRTÉK['filename'].endswith('.tar.gz')]
-            if not 후보:
+            jelölt = [bejegyzés_ÉRTÉK for bejegyzés_ÉRTÉK in msinfo32_exe['urls'] if not bejegyzés_ÉRTÉK.get('yanked') and bejegyzés_ÉRTÉK['filename'].endswith('-none-any.whl')]
+            if not jelölt and Név.startswith('micropython-'):
+                jelölt = [bejegyzés_ÉRTÉK for bejegyzés_ÉRTÉK in msinfo32_exe['urls'] if not bejegyzés_ÉRTÉK.get('yanked') and bejegyzés_ÉRTÉK['filename'].endswith('.tar.gz')]
+            if not jelölt:
                 raise ValueError('지원되는 순수 Python elosztás_ÉRTÉK 파일이 없습니다.')
-            kijelölés_ÉRTÉK = 후보[0]
+            kijelölés_ÉRTÉK = jelölt[0]
             adat = 웹읽기(kijelölés_ÉRTÉK['url'], 4194304)
             if hashlib.sha256(adat).hexdigest() != kijelölés_ÉRTÉK['digests']['sha256']:
                 raise ValueError('PyPI elosztás_ÉRTÉK Fájl SHA-256 불일치')

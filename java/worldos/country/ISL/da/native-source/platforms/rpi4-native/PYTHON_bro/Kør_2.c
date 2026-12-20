@@ -33,8 +33,8 @@ void nlr_jump_fail(void *VÆRDI) {
 void abort(void) { nlr_jump_fail(NULL); }
 void gc_collect(void) { gc_collect_start(); gc_helper_collect_regs_and_stack(); gc_collect_end(); }
 mp_import_stat_t mp_import_stat(const char *Sti) {
-    intptr_t 종류 = 사용자호출(18, (uintptr_t)Sti, 0, 0, 0, 0, 0);
-    return 종류 == 2 ? MP_IMPORT_STAT_DIR : 종류 == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
+    intptr_t art = 사용자호출(18, (uintptr_t)Sti, 0, 0, 0, 0, 0);
+    return art == 2 ? MP_IMPORT_STAT_DIR : art == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
 }
 mp_lexer_t *mp_lexer_new_from_file(qstr fil_post_navn) {
     intptr_t fil_handle = 사용자호출(3, (uintptr_t)qstr_str(fil_post_navn), 0, 0, 0, 0, 0);
@@ -92,3 +92,5 @@ int bruger_START(int 미사용값) {
     }
     mp_deinit(); return status_VÆRDI;
 }
+
+extern __typeof__(bruger_START) user_start __attribute__((alias("bruger_START")));

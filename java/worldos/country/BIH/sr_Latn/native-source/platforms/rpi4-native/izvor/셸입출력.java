@@ -7,7 +7,7 @@ public final class 셸입출력 {
     static int otkazivanje_VALUE;
     static boolean 대화허용 = true;
     public static int 대화가능() { return 대화허용 && ulazna_datoteka < 3 && izlazna_datoteka < 3 && !파이프입력 && !파이프출력 ? 1 : 0; }
-    public static int 출력(int Kanal_VALUE, int VALUE) {
+    public static int izlaz(int Kanal_VALUE, int VALUE) {
         if (Kanal_VALUE != 1) return 0;
         if (izlazna_datoteka >= 3) { int 처리값 = Memorija_Datoteke.쓰기(izlazna_datoteka, VALUE); if (처리값 < 0) otkazivanje_VALUE = 처리값; return 1; }
         if (!파이프출력) return 0;

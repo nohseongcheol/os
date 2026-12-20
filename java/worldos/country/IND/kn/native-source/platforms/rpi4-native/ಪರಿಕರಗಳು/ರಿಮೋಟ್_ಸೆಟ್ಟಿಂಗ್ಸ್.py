@@ -47,7 +47,7 @@ def ಸಿದ್ಧಪಡಿಸು(ಬಿಂಬಿಸು_ಮೂಲ=ಬಿಂಬ�
     # The native DES code must always receive exactly eight bytes, even for "".
     화면열쇠 = 화면암호[:8].ljust(8, b'\0')
     def ಅರೇ_ಮೌಲ್ಯ(ಹೆಸರು, ಮೌಲ್ಯ):
-        return 'static const unsigned char '+ಹೆಸರು+'[] = {'+','.join(str(수) for 수 in ಮೌಲ್ಯ)+'};\n'
+        return 'static const unsigned char '+ಹೆಸರು+'[] = {'+','.join(str(ಅಂಕಿ) for ಅಂಕಿ in ಮೌಲ್ಯ)+'};\n'
     머리 = ಅರೇ_ಮೌಲ್ಯ('ಸಾಧನ_ಕೀ', ಕೀ_ಮೌಲ್ಯ.read_bytes())
     머리 += ಅರೇ_ಮೌಲ್ಯ('셸암호요약', hashlib.sha256(ಶೆಲ್_ಪಾಸ್_ವರ್ಡ್).digest())
     머리 += ಅರೇ_ಮೌಲ್ಯ('화면암호', 화면열쇠)
@@ -60,9 +60,9 @@ def ಸಿದ್ಧಪಡಿಸು(ಬಿಂಬಿಸು_ಮೂಲ=ಬಿಂಬ�
 if __name__ == '__main__':
     ಪಾರ್ಸರ್_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     ಪಾರ್ಸರ್_48ee4b1b.add_argument('ಹಕ್ರಿಯೆ', choices=['show', 'prepare'], nargs='?', default='prepare')
-    인수 = ಪಾರ್ಸರ್_48ee4b1b.parse_args()
+    ಆರ್ಗ್ಯುಮೆಂಟುಗಳು = ಪಾರ್ಸರ್_48ee4b1b.parse_args()
     ಡೇಟಾ = ಸಿದ್ಧಪಡಿಸು()
-    if 인수.ಹಕ್ರಿಯೆ == 'show':
+    if ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.ಹಕ್ರಿಯೆ == 'show':
         print(json.dumps(ಡೇಟಾ, ensure_ascii=False, indent=2))
     else:
         print('장치별 ರಿಮೋಟ್_ಮೌಲ್ಯ ಸಂಪರ್ಕ_e05f319b ಸಿದ್ಧತೆಗಳು 준비됨. ಪಾಸ್_ವರ್ಡ್_ಮೌಲ್ಯ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳು: python3 ಪರಿಕರಗಳು/ರಿಮೋಟ್_ಸೆಟ್ಟಿಂಗ್ಸ್.py show')

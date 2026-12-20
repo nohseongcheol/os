@@ -137,14 +137,14 @@ public final class Hanyar_sadarwa_tara {
     }
     static int nema_imel(int imel) {
         if (imel == 0 || imel == -1 || (imel >>> 28) >= 14 || (imel >>> 24) == 127 || imel == 내주소) return -101;
-        int 다음 = (imel & Hanyar_sadarwa_Burtu) == (내주소 & Hanyar_sadarwa_Burtu) ? imel : Mashiga_Daraja;
-        if (다음 == 찾은주소) return 0;
-        찾을주소 = 다음;
-        int Tafiyar_da = na_ura_Daraja.밀리초(), 다음요청 = Tafiyar_da;
-        while (na_ura_Daraja.밀리초() - Tafiyar_da < 1000) {
-            if (na_ura_Daraja.밀리초() - 다음요청 >= 0) { 주소요청(다음); 다음요청 += 300; }
+        int Na_gaba = (imel & Hanyar_sadarwa_Burtu) == (내주소 & Hanyar_sadarwa_Burtu) ? imel : Mashiga_Daraja;
+        if (Na_gaba == 찾은주소) return 0;
+        찾을주소 = Na_gaba;
+        int Tafiyar_da = na_ura_Daraja.millisakan(), 다음요청 = Tafiyar_da;
+        while (na_ura_Daraja.millisakan() - Tafiyar_da < 1000) {
+            if (na_ura_Daraja.millisakan() - 다음요청 >= 0) { 주소요청(Na_gaba); 다음요청 += 300; }
             Tabbatar_da();
-            if (찾은주소 == 다음) return 0;
+            if (찾은주소 == Na_gaba) return 0;
             na_ura_Daraja.잠시양보();
         }
         return -110;
@@ -173,7 +173,7 @@ public final class Hanyar_sadarwa_tara {
     static int 받기(int Mariki_Daraja, int[] Tarin_bayani, int 용량, int 제한) {
         int rami_Mashigar_bayanai = Indes(Mariki_Daraja);
         if (rami_Mashigar_bayanai < 0) return -9;
-        int Tafiyar_da = na_ura_Daraja.밀리초();
+        int Tafiyar_da = na_ura_Daraja.millisakan();
         while (true) {
             Tabbatar_da();
             int Tsawo_Daraja = 받은길이[rami_Mashigar_bayanai];
@@ -184,7 +184,7 @@ public final class Hanyar_sadarwa_tara {
                 return Tsawo_Daraja;
             }
             if (제한 == 0) return -11;
-            if (na_ura_Daraja.밀리초() - Tafiyar_da >= 제한) return -110;
+            if (na_ura_Daraja.millisakan() - Tafiyar_da >= 제한) return -110;
             na_ura_Daraja.잠시양보();
         }
     }

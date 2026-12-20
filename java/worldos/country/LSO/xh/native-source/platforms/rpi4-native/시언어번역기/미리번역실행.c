@@ -5,8 +5,8 @@
 typedef unsigned long umatshini_Igama;
 static umatshini_Igama 동적기억공간[8192];static unsigned 사용량;
 void 자바실패(void){const char Umbhalo[]="AOT runtime error\n";bhala_ifayile_iingcombolo(2,Umbhalo,sizeof(Umbhalo)-1);사용자호출(6,1,0,0,0,0,0);for(;;){}}
-void 자바쌓기(umatshini_Igama *fumba_Ugcino,int *깊이,umatshini_Igama ixabiso){if(*깊이<0||*깊이>=128)자바실패();fumba_Ugcino[(*깊이)++]=ixabiso;}
-umatshini_Igama 자바꺼내기(umatshini_Igama *fumba_Ugcino,int *깊이){if(*깊이<=0||*깊이>128)자바실패();return fumba_Ugcino[--*깊이];}
+void 자바쌓기(umatshini_Igama *fumba_Ugcino,int *Ubunzulu,umatshini_Igama ixabiso){if(*Ubunzulu<0||*Ubunzulu>=128)자바실패();fumba_Ugcino[(*Ubunzulu)++]=ixabiso;}
+umatshini_Igama 자바꺼내기(umatshini_Igama *fumba_Ugcino,int *Ubunzulu){if(*Ubunzulu<=0||*Ubunzulu>128)자바실패();return fumba_Ugcino[--*Ubunzulu];}
 umatshini_Igama 자바배열(int 개수){if(개수<0||(unsigned)개수+1>8192-사용량)자바실패();umatshini_Igama*자료위치=동적기억공간+사용량;사용량+=개수+1;자료위치[0]=개수;return (umatshini_Igama)자료위치;}
 umatshini_Igama *자바색인(umatshini_Igama into_Isalathiso,int 개수){umatshini_Igama*자료위치=(umatshini_Igama*)into_Isalathiso;if(!자료위치||개수<0||(umatshini_Igama)개수>=자료위치[0])자바실패();return 자료위치+개수+1;}
 int 자바길이(umatshini_Igama into_Isalathiso){if(!into_Isalathiso)자바실패();return *(umatshini_Igama*)into_Isalathiso;}
@@ -18,3 +18,14 @@ void 자바출력(umatshini_Igama 자료위치,int 수치,int 줄바꿈){
 }
 umatshini_Igama 자바파일쓰기(umatshini_Igama INDLELA,umatshini_Igama ixabiso){const char*uluhlu_lweekharektha_iingcombolo=(const char*)ixabiso;unsigned 개수=ubude_ixabiso(uluhlu_lweekharektha_iingcombolo);int ifayile_isibambi=vula_ifayile((const char*)INDLELA,쓰기전용|없으면만들기|내용비우기,0600);if(ifayile_isibambi<0)자바실패();int 반환값=bhala_ifayile_iingcombolo(ifayile_isibambi,uluhlu_lweekharektha_iingcombolo,개수);vala_ifayile(ifayile_isibambi);if(반환값!=(int)개수)자바실패();return 0;}
 umatshini_Igama 자바파일읽기(umatshini_Igama INDLELA){int ifayile_isibambi=vula_ifayile((const char*)INDLELA,efundwayo_kuphela_ixabiso,0);if(ifayile_isibambi<0)자바실패();int 개수=ifayile_isayizi(ifayile_isibambi);if(개수<0||개수>16384||(unsigned)(개수+8)/8>8192-사용량)자바실패();char*자료위치=(char*)(동적기억공간+사용량);사용량+=(개수+8)/8;int 반환값=파일자료읽기(ifayile_isibambi,자료위치,개수);vala_ifayile(ifayile_isibambi);if(반환값!=개수)자바실패();자료위치[개수]=0;return (umatshini_Igama)자료위치;}
+
+extern __typeof__(자바길이) jlength __attribute__((alias("자바길이")));
+extern __typeof__(자바꺼내기) jpop __attribute__((alias("자바꺼내기")));
+extern __typeof__(자바나누기) jdivide __attribute__((alias("자바나누기")));
+extern __typeof__(자바배열) jarray __attribute__((alias("자바배열")));
+extern __typeof__(자바색인) jindex __attribute__((alias("자바색인")));
+extern __typeof__(자바실패) jfail __attribute__((alias("자바실패")));
+extern __typeof__(자바쌓기) jpush __attribute__((alias("자바쌓기")));
+extern __typeof__(자바출력) jprint __attribute__((alias("자바출력")));
+extern __typeof__(자바파일쓰기) jfwrite __attribute__((alias("자바파일쓰기")));
+extern __typeof__(자바파일읽기) jfread __attribute__((alias("자바파일읽기")));

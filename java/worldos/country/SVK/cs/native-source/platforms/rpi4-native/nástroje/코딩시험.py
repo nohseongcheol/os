@@ -26,8 +26,8 @@ def Spustit_2():
         spustitelný_soubor=KV_data/'tok_HODNOTA.elf'
         subprocess.check_call(['python3',str(Development_Kit/'compile.py'),str(Development_Kit/'examples/tok_HODNOTA.c'),'-o',str(spustitelný_soubor)])
         Provést_příkaz('c-stream-queues',spustitelný_soubor,[],'C posix-kor 연결형 komunikace PASS')
-        Provést_příkaz('korean-python',akce_kořen/'예제/한글코딩/인사.py',['--include',str(akce_kořen/'예제/한글코딩/čeština.py')],'안녕하세요 누리')
-        Provést_příkaz('guest-korean-javac',akce_kořen/'예제/한글코딩/인사.java',[],'안녕하세요 · celkem_HODNOTA=42')
+        Provést_příkaz('korean-python',akce_kořen/'příklad/한글코딩/인사.py',['--include',str(akce_kořen/'příklad/한글코딩/čeština.py')],'안녕하세요 누리')
+        Provést_příkaz('guest-korean-javac',akce_kořen/'příklad/한글코딩/인사.java',[],'안녕하세요 · celkem_HODNOTA=42')
         ověření_Zpráva['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(KV_data/'report.json').write_text(json.dumps(ověření_Zpráva,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':Spustit_2()

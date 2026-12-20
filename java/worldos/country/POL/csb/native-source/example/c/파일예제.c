@@ -8,6 +8,6 @@ int main(void) {
     char 읽은글[128]={0};int 길이=파일자료읽기(Lopk,읽은글,sizeof(읽은글)-1);
     파일닫기(Lopk);
     if(길이!=sizeof(자료)-1)return 4;
-    for(int 수=0;수<길이;수++)if(자료[수]!=읽은글[수])return 5;
+    for(int lëczba=0;lëczba<길이;lëczba++)if(자료[lëczba]!=읽은글[lëczba])return 5;
     return 출력(읽은글);
 }

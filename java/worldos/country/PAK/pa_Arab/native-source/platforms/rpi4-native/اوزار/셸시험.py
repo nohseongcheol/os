@@ -32,9 +32,9 @@ def چلاؤ():
         def بھیجو(کوائف, 확인표시=b'jkoros-native> '):
             عمل.stdin.write(کوائف); عمل.stdin.flush(); return 수신하기(확인표시)
         def شیل(لائن, *예상결과):
-            결과=بھیجو(لائن.encode()+b'\n')
-            for قدر in 예상결과: assert قدر in 결과, (لائن,قدر,결과)
-            return 결과
+            نَتِیجَہ=بھیجو(لائن.encode()+b'\n')
+            for قدر in 예상결과: assert قدر in نَتِیجَہ, (لائن,قدر,نَتِیجَہ)
+            return نَتِیجَہ
         def فائل(ناں):
             متن=شیل('hex '+ناں,'HEX BEGIN','HEX END'); 찾은결과=re.search(r'HEX BEGIN (\d+)\n(.*?)HEX END',متن,re.S)
             کوائف=bytes.fromhex(''.join(찾은결과.group(2).split())); assert len(کوائف)==int(찾은결과.group(1)); return کوائف
@@ -72,20 +72,20 @@ def چلاؤ():
             شیل('echo recovered | wc -c','10\n')
             شیل("python -c 'import jkoros; print(jkoros.read("+'"/작업/ایپ_f5044b9b.txt"'+"))'",'456','exit 0')
             شیل('cd /; javac Hello.java','Compiled:','exit 0')
-            شیل('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in فائل('/작업/자바.txt')
+            شیل('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in فائل('/작업/Java.txt')
             شیل('cd 작업; echo "echo script > 실행결과" > حکم.sh; echo "false || echo recovered >> 실행결과" >> حکم.sh; sh حکم.sh')
             assert فائل('실행결과')==b'script\nrecovered\n'
             شیل('rm 실행결과; echo "exit 7" > خارج_کرو_ایپ.sh; sh خارج_کرو_ایپ.sh; echo $?','7\n')
-            شیل('rm خارج_کرو_ایپ.sh حکم.sh ایپ_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            شیل('rm خارج_کرو_ایپ.sh حکم.sh ایپ_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             جواز_دہی_رپورٹ['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             شیل('echo history-proof','history-proof')
-            결과=بھیجو(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert 결과.count('history-proof')>=2, 결과
+            نَتِیجَہ=بھیجو(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert نَتِیجَہ.count('history-proof')>=2, نَتِیجَہ
             بھیجو(b'echo eraseX\x7f\n',b'\r\nerase\r\njkoros-native> ')
-            결과=بھیجو(b'echo ac\x1b[Db\n',b'\r\nabc\r\njkoros-native> '); assert '\nabc\n' in 결과, 결과
-            결과=بھیجو(b'ec\tcomplete\n',b'\r\ncomplete\r\njkoros-native> '); assert '\ncomplete\n' in 결과,결과
-            결과=بھیجو('echo 한글X'.encode()+b'\x7f\n', '\r\n한글\r\njkoros-native> '.encode()); assert '\n한글\n' in 결과,결과
+            نَتِیجَہ=بھیجو(b'echo ac\x1b[Db\n',b'\r\nabc\r\njkoros-native> '); assert '\nabc\n' in نَتِیجَہ, نَتِیجَہ
+            نَتِیجَہ=بھیجو(b'ec\tcomplete\n',b'\r\ncomplete\r\njkoros-native> '); assert '\ncomplete\n' in نَتِیجَہ,نَتِیجَہ
+            نَتِیجَہ=بھیجو('echo 한글X'.encode()+b'\x7f\n', '\r\n한글\r\njkoros-native> '.encode()); assert '\n한글\n' in نَتِیجَہ,نَتِیجَہ
             긴글='한글'*50
-            결과=بھیجو(('echo '+긴글+'X').encode()+b'\x7f\x01\x05\n', ('\r\n'+긴글+'\r\njkoros-native> ').encode()); assert '\n'+긴글+'\n' in 결과
+            نَتِیجَہ=بھیجو(('echo '+긴글+'X').encode()+b'\x7f\x01\x05\n', ('\r\n'+긴글+'\r\njkoros-native> ').encode()); assert '\n'+긴글+'\n' in نَتِیجَہ
             شیل('terminal','TERMINAL READY')
             شیل('clear')
             شیل('echo "한글 터미널 ABC xyz 012 😀"','한글 터미널 ABC xyz 012 😀')
@@ -117,7 +117,7 @@ def چلاؤ():
                     for 순번 in range(27): شیل('echo scroll-'+str(순번),'scroll-'+str(순번))
                     بھیجو(b'\x1b[5~\x1b[6~\n')
                     호출('screendump',{'filename':str(출력결과/'terminal-scroll.png'),'format':'png'})
-                    결과=بھیجو(b'\x1b[24~\n',b'jkoros-native> '); assert 'TERMINAL CLOSED' in 결과,결과
+                    نَتِیجَہ=بھیجو(b'\x1b[24~\n',b'jkoros-native> '); assert 'TERMINAL CLOSED' in نَتِیجَہ,نَتِیجَہ
                     شیل('rm visible.txt')
                     호출('quit')
             عمل.wait(timeout=5)

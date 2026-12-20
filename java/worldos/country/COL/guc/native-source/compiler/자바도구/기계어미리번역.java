@@ -27,28 +27,28 @@ public final class 기계어미리번역 {
     }
     static final class a_akaajatü_atijaaya {
         final int a_ttaaya_ekeroliaa;
-        final String 이름, 서술;
+        final String anülia, 서술;
         final Map<String, byte[]> anaajaalaakua_ipa_ajutuu;
         a_akaajatü_atijaaya(int a_ttaaya_ajutuu, String 이름값, String 서술값, Map<String, byte[]> anaajaalaakua_ipa_atijaaya) {
-            a_ttaaya_ekeroliaa = a_ttaaya_ajutuu; 이름 = 이름값; 서술 = 서술값; anaajaalaakua_ipa_ajutuu = anaajaalaakua_ipa_atijaaya;
+            a_ttaaya_ekeroliaa = a_ttaaya_ajutuu; anülia = 이름값; 서술 = 서술값; anaajaalaakua_ipa_ajutuu = anaajaalaakua_ipa_atijaaya;
         }
     }
     static final class 함수참조 implements Comparable<함수참조> {
-        final String 소유, 이름, 서술;
-        함수참조(String 소유값, String 이름값, String 서술값) { 소유 = 소유값; 이름 = 이름값; 서술 = 서술값; }
-        String[] 부분들() { return new String[]{소유, 이름, 서술}; }
+        final String 소유, anülia, 서술;
+        함수참조(String 소유값, String 이름값, String 서술값) { 소유 = 소유값; anülia = 이름값; 서술 = 서술값; }
+        String[] 부분들() { return new String[]{소유, anülia, 서술}; }
         public int compareTo(함수참조 wanaawasü_ajutuu) {
             int 비교값 = 소유.compareTo(wanaawasü_ajutuu.소유);
-            if (비교값 == 0) 비교값 = 이름.compareTo(wanaawasü_ajutuu.이름);
+            if (비교값 == 0) 비교값 = anülia.compareTo(wanaawasü_ajutuu.anülia);
             return 비교값 == 0 ? 서술.compareTo(wanaawasü_ajutuu.서술) : 비교값;
         }
         public boolean equals(Object wanaawasü_ajutuu) { return wanaawasü_ajutuu instanceof 함수참조 && compareTo((함수참조) wanaawasü_ajutuu) == 0; }
-        public int hashCode() { return Objects.hash(소유, 이름, 서술); }
+        public int hashCode() { return Objects.hash(소유, anülia, 서술); }
     }
     static final class akotchijuushi_atijaaya {
         final int[] 상수종류;
         final Object[] waneepiajutu_atijaaya;
-        final String 이름;
+        final String anülia;
         final List<a_akaajatü_atijaaya> apülajanaa_ajutuu, 함수;
         akotchijuushi_atijaaya(Path wopu_a_ttaaleemüin) throws IOException {
             atijaaya_aashaje_erülü aashaje_erülü_ajutuu = new atijaaya_aashaje_erülü(Files.readAllBytes(wopu_a_ttaaleemüin));
@@ -74,9 +74,9 @@ public final class 기계어미리번역 {
                     default: throw new 번역오류("지원하지 않는 waneepiajutu_ajutuu 종류: " + 종류);
                 }
             }
-            aashaje_erülü_ajutuu.두바이트(); 이름 = 클래스명(aashaje_erülü_ajutuu.두바이트());
+            aashaje_erülü_ajutuu.두바이트(); anülia = 클래스명(aashaje_erülü_ajutuu.두바이트());
             if (!클래스명(aashaje_erülü_ajutuu.두바이트()).equals("java/lang/Object") || aashaje_erülü_ajutuu.두바이트() != 0)
-                throw new 번역오류(이름 + ": 상속 및 인터페이스 미지원");
+                throw new 번역오류(anülia + ": 상속 및 인터페이스 미지원");
             apülajanaa_ajutuu = 멤버읽기(aashaje_erülü_ajutuu); 함수 = 멤버읽기(aashaje_erülü_ajutuu); 속성읽기(aashaje_erülü_ajutuu);
             if (aashaje_erülü_ajutuu.위치 != aashaje_erülü_ajutuu.atijaaya.length) throw new 번역오류("akotchijuushi_ajutuu_55654bf1 뒤에 남은 atijaaya");
         }
@@ -149,7 +149,7 @@ public final class 기계어미리번역 {
     final int 동적기억낱말수;
     final Path ama_anaajatü_wopu_a_ttaaleemüin;
     기계어미리번역(List<Path> 경로들, String 대상, int 낱말수, Path ama_anaajatü_ajutuu) throws IOException {
-        if ((!대상.equals("kernel") && !대상.equals("user")) || 낱말수 < 1024 || 낱말수 > 1048576) throw new 번역오류("실행 대상 또는 기억 공간 크기 ajachitia");
+        if ((!대상.equals("kernel") && !대상.equals("user")) || 낱말수 < 1024 || 낱말수 > 1048576) throw new 번역오류("실행 대상 또는 기억 공간 Ajaꞌapüin ajachitia");
         실행대상 = 대상; 동적기억낱말수 = 낱말수; ama_anaajatü_wopu_a_ttaaleemüin = ama_anaajatü_ajutuu;
         // 이 이름도 국가별 eejeejetülein_wunu_ulia 생성 시 해당 언어로 옮긴다.
         기계클래스 = 대상.equals("kernel") ? "보드" : "ka_yataayakalü";
@@ -160,16 +160,16 @@ public final class 기계어미리번역 {
         }
         for (Path wopu_a_ttaaleemüin : 경로들) {
             akotchijuushi_atijaaya atijaaya = new akotchijuushi_atijaaya(wopu_a_ttaaleemüin);
-            if (클래스들.put(atijaaya.이름, atijaaya) != null) throw new 번역오류("중복 akotchijuushi_ajutuu_55654bf1: " + atijaaya.이름);
+            if (클래스들.put(atijaaya.anülia, atijaaya) != null) throw new 번역오류("중복 akotchijuushi_ajutuu_55654bf1: " + atijaaya.anülia);
             for (a_akaajatü_atijaaya apülajanaa_ajutuu : atijaaya.apülajanaa_ajutuu) {
                 if ((apülajanaa_ajutuu.a_ttaaya_ekeroliaa & 8) == 0 || 형식읽기(apülajanaa_ajutuu.서술).equals(Collections.singletonList("V"))) throw new 번역오류("jimatüsü_ajutuu 필드만 akaaliijiaa_ajutuu");
-                if (필드들.put(new 함수참조(atijaaya.이름, apülajanaa_ajutuu.이름, apülajanaa_ajutuu.서술), apülajanaa_ajutuu) != null) throw new 번역오류("중복 apülajanaa_ajutuu");
+                if (필드들.put(new 함수참조(atijaaya.anülia, apülajanaa_ajutuu.anülia, apülajanaa_ajutuu.서술), apülajanaa_ajutuu) != null) throw new 번역오류("중복 apülajanaa_ajutuu");
             }
             for (a_akaajatü_atijaaya 함수 : atijaaya.함수) {
-                if (함수.이름.equals("<init>")) continue;
+                if (함수.anülia.equals("<init>")) continue;
                 if ((함수.a_ttaaya_ekeroliaa & 8) == 0 || (함수.a_ttaaya_ekeroliaa & (0x20 | 0x400)) != 0) throw new 번역오류("jimatüsü_ajutuu 비동기화 함수만 akaaliijiaa_ajutuu");
                 new 함수형식(함수.서술);
-                if (함수들.put(new 함수참조(atijaaya.이름, 함수.이름, 함수.서술), 함수) != null) throw new 번역오류("중복 함수");
+                if (함수들.put(new 함수참조(atijaaya.anülia, 함수.anülia, 함수.서술), 함수) != null) throw new 번역오류("중복 함수");
             }
         }
     }
@@ -191,7 +191,7 @@ public final class 기계어미리번역 {
         출력.add((mülein == null ? "" : "if (" + mülein + ") ") + "goto b" + jalamüinjatü_ajutuu + ";");
     }
     String 함수본문(함수참조 함수, a_akaajatü_atijaaya atijaaya) {
-        byte[] 본문자료 = atijaaya.anaajaalaakua_ipa_ajutuu.get("Code"); if (본문자료 == null) throw new 번역오류("함수 몸체가 없음: " + 함수.이름);
+        byte[] 본문자료 = atijaaya.anaajaalaakua_ipa_ajutuu.get("Code"); if (본문자료 == null) throw new 번역오류("함수 몸체가 없음: " + 함수.anülia);
         atijaaya_aashaje_erülü aashaje_erülü_ajutuu = new atijaaya_aashaje_erülü(본문자료); int 쌓임깊이 = aashaje_erülü_ajutuu.두바이트(), 지역변수수 = aashaje_erülü_ajutuu.두바이트();
         atijaaya_aashaje_erülü aluwataaya_atijaaya = new atijaaya_aashaje_erülü(aashaje_erülü_ajutuu.읽기(aashaje_erülü_ajutuu.네바이트()));
         if (aashaje_erülü_ajutuu.두바이트() != 0) throw new 번역오류("try/catch/finally 미지원");
@@ -247,7 +247,7 @@ public final class 기계어미리번역 {
                     for (long ajutuu = 아래; ajutuu <= 위; ajutuu++) 분기넣기(출력, 분기들, 위치, aluwataaya_atijaaya.네바이트(), "(int32_t)a == (" + ajutuu + ")");
                 } else {
                     int 개수 = aluwataaya_atijaaya.네바이트(), 앞값 = 0;
-                    if (개수 < 0 || 개수 > (aluwataaya_atijaaya.atijaaya.length - aluwataaya_atijaaya.위치) / 8) throw new 번역오류("switch 크기 ajachitia");
+                    if (개수 < 0 || 개수 > (aluwataaya_atijaaya.atijaaya.length - aluwataaya_atijaaya.위치) / 8) throw new 번역오류("switch Ajaꞌapüin ajachitia");
                     for (int 순번 = 0; 순번 < 개수; 순번++) {
                         int ajutuu = aluwataaya_atijaaya.네바이트(); if (순번 > 0 && ajutuu <= 앞값) throw new 번역오류("switch anaajiaakua_ipa_ajutuu ajachitia"); 앞값 = ajutuu;
                         분기넣기(출력, 분기들, 위치, aluwataaya_atijaaya.네바이트(), "(int32_t)a == (" + ajutuu + ")");
@@ -282,15 +282,15 @@ public final class 기계어미리번역 {
                 else throw new 번역오류("미지원 wide aluwataaya");
             } else if (aluwataaya == 198 || aluwataaya == 199) {
                 출력.add("a = POP();"); 분기넣기(출력, 분기들, 위치, aluwataaya_atijaaya.부호두바이트(), "a " + (aluwataaya == 198 ? "==" : "!=") + " 0");
-            } else throw new 번역오류(함수.소유 + "." + 함수.이름 + ", waai_ajutuu " + 위치 + ": 미지원 aluwataaya " + aluwataaya);
+            } else throw new 번역오류(함수.소유 + "." + 함수.anülia + ", waai_ajutuu " + 위치 + ": 미지원 aluwataaya " + aluwataaya);
         }
         if (!경계들.containsAll(분기들)) throw new 번역오류("aluwataaya 경계가 아닌 곳으로 분기");
         출력.add("kernel_panic(\"method fell through\"); }"); return String.join("\n", 출력);
     }
     String 내보낼함수(String 연결기호, String 대상, boolean 진입점여부) {
         int 자리 = 대상.lastIndexOf('.'); if (자리 < 0 || !연결기호.matches("[A-Za-z_][A-Za-z0-9_]*")) throw new 번역오류("내보내기 지정 ajachitia");
-        String 소유 = 대상.substring(0, 자리).replace('.', '/'), 이름 = 대상.substring(자리 + 1); 함수참조 선택 = null;
-        for (함수참조 참조 : 함수들.keySet()) if (참조.소유.equals(소유) && 참조.이름.equals(이름)) {
+        String 소유 = 대상.substring(0, 자리).replace('.', '/'), anülia = 대상.substring(자리 + 1); 함수참조 선택 = null;
+        for (함수참조 참조 : 함수들.keySet()) if (참조.소유.equals(소유) && 참조.anülia.equals(anülia)) {
             if (선택 != null) throw new 번역오류("겹친 내보내기 대상"); 선택 = 참조;
         }
         if (선택 == null || (함수들.get(선택).a_ttaaya_ekeroliaa & 0x100) != 0) throw new 번역오류("내보낼 함수가 없음 또는 native 함수");
@@ -308,8 +308,8 @@ public final class 기계어미리번역 {
         for (Map.Entry<함수참조, a_akaajatü_atijaaya> ekeroliaa_ajutuu : 함수들.entrySet()) {
             함수참조 참조 = ekeroliaa_ajutuu.getKey(); a_akaajatü_atijaaya atijaaya = ekeroliaa_ajutuu.getValue(); 선언들.add(함수원형(참조) + ";");
             if ((atijaaya.a_ttaaya_ekeroliaa & 0x100) != 0) {
-                String a_ataa = 기계함수들.get(참조.이름 + 참조.서술);
-                if (!참조.소유.equals(기계클래스) || a_ataa == null) throw new 번역오류("허용되지 않은 native 함수: " + 참조.이름);
+                String a_ataa = 기계함수들.get(참조.anülia + 참조.서술);
+                if (!참조.소유.equals(기계클래스) || a_ataa == null) throw new 번역오류("허용되지 않은 native 함수: " + 참조.anülia);
                 int 개수 = new 함수형식(참조.서술).인수.size(); List<String> 인수들 = new ArrayList<>();
                 for (int 순번 = 0; 순번 < 개수; 순번++) 인수들.add("a" + 순번);
                 선언들.add("extern word " + a_ataa + "(" + (개수 == 0 ? "void" : String.join(",", Collections.nCopies(개수, "word"))) + ");");
@@ -321,16 +321,16 @@ public final class 기계어미리번역 {
             String ajutuu = waneepiajutu_ajutuu == null ? "0" : waneepiajutu_ajutukumajiaa(클래스들.get(참조.소유), new atijaaya_aashaje_erülü(waneepiajutu_ajutuu).두바이트());
             필드선언들.add("static word " + 기호("field", 참조.부분들()) + " = " + ajutuu + ";");
         }
-        for (String 이름 : 클래스들.keySet()) {
-            String anaajaa = 기호("init", 이름), jamakua_iparülein_ajutuu = 기호("state", 이름);
+        for (String anülia : 클래스들.keySet()) {
+            String anaajaa = 기호("init", anülia), jamakua_iparülein_ajutuu = 기호("state", anülia);
             선언들.add("static void " + anaajaa + "(void);"); 필드선언들.add("static unsigned " + jamakua_iparülein_ajutuu + ";");
-            함수참조 참조 = new 함수참조(이름, "<clinit>", "()V");
+            함수참조 참조 = new 함수참조(anülia, "<clinit>", "()V");
             몸체들.add("static void " + anaajaa + "(void) { if(" + jamakua_iparülein_ajutuu + ") return; " + jamakua_iparülein_ajutuu + " = 1; " + (함수들.containsKey(참조) ? 기호("method", 참조.부분들()) + "(); " : "") + jamakua_iparülein_ajutuu + " = 2; }");
         }
         몸체들.add(내보낼함수("java_entry", ekeroliaa_o_uchikanain, true)); Set<String> 공개이름 = new HashSet<>();
         for (String 지정 : 내보내기목록) {
             int 자리 = 지정.indexOf('='); if (자리 < 1) throw new 번역오류("내보내기 지정 ajachitia");
-            String 이름 = 지정.substring(0, 자리); 공개이름.add(이름); 몸체들.add(내보낼함수(이름, 지정.substring(자리 + 1), false));
+            String anülia = 지정.substring(0, 자리); 공개이름.add(anülia); 몸체들.add(내보낼함수(anülia, 지정.substring(자리 + 1), false));
         }
         List<String> 문자열선언들 = new ArrayList<>();
         for (Map.Entry<String, String> ekeroliaa_ajutuu : 문자열들.entrySet()) {
@@ -349,11 +349,11 @@ public final class 기계어미리번역 {
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = 토막식.matcher(eejeejetülein); StringBuffer 결과 = new StringBuffer();
         while (찾개.find()) {
-            String 이름 = 찾개.group(), 새이름 = 이름;
-            if (!이름.startsWith("//") && !이름.startsWith("/*") && !이름.startsWith("\"") && !이름.startsWith("'") && !공개이름.contains(이름)) {
-                새이름 = 이름표.getOrDefault(이름, 이름);
-                if (이름.matches("a[0-9]+")) 새이름 = "인수" + 이름.substring(1);
-                if (이름.matches("b[0-9]+")) 새이름 = "분기" + 이름.substring(1);
+            String anülia = 찾개.group(), 새이름 = anülia;
+            if (!anülia.startsWith("//") && !anülia.startsWith("/*") && !anülia.startsWith("\"") && !anülia.startsWith("'") && !공개이름.contains(anülia)) {
+                새이름 = 이름표.getOrDefault(anülia, anülia);
+                if (anülia.matches("a[0-9]+")) 새이름 = "인수" + anülia.substring(1);
+                if (anülia.matches("b[0-9]+")) 새이름 = "분기" + anülia.substring(1);
                 if (범용표기) {
                     StringBuilder 표기 = new StringBuilder();
                     for (char jeerü_ajutuu : 새이름.toCharArray()) 표기.append(jeerü_ajutuu < 128 ? Character.toString(jeerü_ajutuu) : String.format(Locale.ROOT, "\\u%04x", (int)jeerü_ajutuu));
@@ -368,7 +368,7 @@ public final class 기계어미리번역 {
         String 표식 = 기호("method", 함수.부분들());
         List<String> liinia = new ArrayList<>();
         if ((atijaaya.a_ttaaya_ekeroliaa & 0x100) != 0) {
-            String a_ataa = 기계표.get(함수.이름 + 함수.서술);
+            String a_ataa = 기계표.get(함수.anülia + 함수.서술);
             if (!함수.소유.equals(대상.equals("kernel") ? "serulaalü_ajutuu" : "ka_yataayakalü") || a_ataa == null) throw new 번역오류("허용되지 않은 native 함수");
             return ".text\n" + 표식 + ":\njmp " + a_ataa;
         }
@@ -421,7 +421,7 @@ public final class 기계어미리번역 {
                 int ajutuu_aneekuushitüjülia = 위치 + aluwataaya_atijaaya.네바이트(); 분기들.add(ajutuu_aneekuushitüjülia); liinia.add("popl %eax");
                 int 개수, 아래 = 0;
                 if (aluwataaya == 170) { 아래 = aluwataaya_atijaaya.네바이트(); int 위 = aluwataaya_atijaaya.네바이트(); long akaliaa_ajutuu = (long)위 - 아래 + 1; if (akaliaa_ajutuu < 1 || akaliaa_ajutuu > (aluwataaya_atijaaya.atijaaya.length - aluwataaya_atijaaya.위치) / 4) throw new 번역오류("switch külipü_ayaakuaapijana ajachitia"); 개수 = (int)akaliaa_ajutuu; }
-                else { 개수 = aluwataaya_atijaaya.네바이트(); if (개수 < 0 || 개수 > (aluwataaya_atijaaya.atijaaya.length - aluwataaya_atijaaya.위치) / 8) throw new 번역오류("switch 크기 ajachitia"); }
+                else { 개수 = aluwataaya_atijaaya.네바이트(); if (개수 < 0 || 개수 > (aluwataaya_atijaaya.atijaaya.length - aluwataaya_atijaaya.위치) / 8) throw new 번역오류("switch Ajaꞌapüin ajachitia"); }
                 for (int 순번 = 0; 순번 < 개수; 순번++) {
                     int ajutuu = aluwataaya == 170 ? 아래 + 순번 : aluwataaya_atijaaya.네바이트(), jalamüinjatü_ajutuu = 위치 + aluwataaya_atijaaya.네바이트(); 분기들.add(jalamüinjatü_ajutuu);
                     Collections.addAll(liinia,"cmpl $" + ajutuu + ", %eax","je " + 표식 + "_b" + jalamüinjatü_ajutuu);
@@ -471,15 +471,15 @@ public final class 기계어미리번역 {
         if (ekeroliaa_o_uchikanain_ajutuu == null || (함수들.get(ekeroliaa_o_uchikanain_ajutuu).a_ttaaya_ekeroliaa & 0x100) != 0) throw new 번역오류("ekeroliaa_o_uchikanain_ajutuu 함수 akua_ipaa_ajutuu ajachitia");
         List<String> liinia = new ArrayList<>(); liinia.add(".code32");
         for (akotchijuushi_atijaaya atijaaya : 클래스들.values()) {
-            String jamakua_iparülein_ajutuu = 기호("state",atijaaya.이름), anaajaa = 기호("init",atijaaya.이름);
+            String jamakua_iparülein_ajutuu = 기호("state",atijaaya.anülia), anaajaa = 기호("init",atijaaya.anülia);
             Collections.addAll(liinia,".bss",".balign 4",jamakua_iparülein_ajutuu + ": .long 0",".text",anaajaa + ":","cmpl $0, " + jamakua_iparülein_ajutuu,"jne " + anaajaa + "_done","movl $1, " + jamakua_iparülein_ajutuu);
-            함수참조 초기화참조 = new 함수참조(atijaaya.이름,"<clinit>","()V"); if (함수들.containsKey(초기화참조)) liinia.add("call " + 기호("method",초기화참조.부분들()));
+            함수참조 초기화참조 = new 함수참조(atijaaya.anülia,"<clinit>","()V"); if (함수들.containsKey(초기화참조)) liinia.add("call " + 기호("method",초기화참조.부분들()));
             Collections.addAll(liinia,"movl $2, " + jamakua_iparülein_ajutuu,anaajaa + "_done:","ret");
             for (a_akaajatü_atijaaya apülajanaa_ajutuu : atijaaya.apülajanaa_ajutuu) {
                 byte[] waneepiajutu_ajutuu = apülajanaa_ajutuu.anaajaalaakua_ipa_ajutuu.get("ConstantValue"); String ajutuu = waneepiajutu_ajutuu == null ? "0" : 엑스상수(atijaaya,new atijaaya_aashaje_erülü(waneepiajutu_ajutuu).두바이트());
-                Collections.addAll(liinia,".data",".balign 4",기호("field",atijaaya.이름,apülajanaa_ajutuu.이름,apülajanaa_ajutuu.서술) + ": .long " + ajutuu);
+                Collections.addAll(liinia,".data",".balign 4",기호("field",atijaaya.anülia,apülajanaa_ajutuu.anülia,apülajanaa_ajutuu.서술) + ": .long " + ajutuu);
             }
-            for (a_akaajatü_atijaaya 함수 : atijaaya.함수) if (!함수.이름.equals("<init>")) liinia.add(엑스함수본문(new 함수참조(atijaaya.이름,함수.이름,함수.서술),함수,기계표,대상));
+            for (a_akaajatü_atijaaya 함수 : atijaaya.함수) if (!함수.anülia.equals("<init>")) liinia.add(엑스함수본문(new 함수참조(atijaaya.anülia,함수.anülia,함수.서술),함수,기계표,대상));
         }
         Collections.addAll(liinia,".text",".globl java_entry","java_entry:","call " + 기호("init",ekeroliaa_o_uchikanain_ajutuu.소유),"call " + 기호("method",ekeroliaa_o_uchikanain_ajutuu.부분들()));
         if (ekeroliaa_o_uchikanain_ajutuu.서술.equals("()V")) liinia.add("xorl %eax, %eax"); liinia.add("ret");
@@ -487,8 +487,8 @@ public final class 기계어미리번역 {
             int akatajülu_ajutuu = 지정.indexOf('='); if (akatajülu_ajutuu < 1) throw new 번역오류("내보내기 지정 ajachitia");
             String 외부 = 지정.substring(0,akatajülu_ajutuu), 함수 = 지정.substring(akatajülu_ajutuu + 1); int 나눔 = 함수.lastIndexOf('.');
             if (나눔 < 0 || !외부.matches("[A-Za-z_][A-Za-z0-9_]*")) throw new 번역오류("내보내기 기호 ajachitia");
-            String akotchijuushi_ajutuu_55654bf1 = 함수.substring(0,나눔).replace('.','/'), 이름 = 함수.substring(나눔 + 1); 함수참조 선택 = null;
-            for (함수참조 참조 : 함수들.keySet()) if (참조.소유.equals(akotchijuushi_ajutuu_55654bf1) && 참조.이름.equals(이름)) { if (선택 != null) throw new 번역오류("겹친 내보내기 대상"); 선택 = 참조; }
+            String akotchijuushi_ajutuu_55654bf1 = 함수.substring(0,나눔).replace('.','/'), anülia = 함수.substring(나눔 + 1); 함수참조 선택 = null;
+            for (함수참조 참조 : 함수들.keySet()) if (참조.소유.equals(akotchijuushi_ajutuu_55654bf1) && 참조.anülia.equals(anülia)) { if (선택 != null) throw new 번역오류("겹친 내보내기 대상"); 선택 = 참조; }
             if (선택 == null) throw new 번역오류("내보낼 함수가 없음");
             Collections.addAll(liinia,".text",".globl " + 외부,외부 + ":","call " + 기호("init",선택.소유),"jmp " + 기호("method",선택.부분들()));
         }
@@ -534,7 +534,7 @@ public final class 기계어미리번역 {
             Files.setPosixFilePermissions(출력,java.nio.file.attribute.PosixFilePermissions.fromString(대상.equals("linux") ? "rwxr-xr-x" : "rw-r--r--"));
             Files.writeString(Paths.get(출력 + ".s"),조립,StandardCharsets.UTF_8);
             List<String> 기호자료 = new ArrayList<>(), eejeejetülein_atijaaya = new ArrayList<>();
-            for (함수참조 참조 : 변환.함수들.keySet()) 기호자료.add(atijaaya_kaleena(기호("method",참조.부분들())) + ":" + atijaaya_kaleena(참조.소유 + "." + 참조.이름 + 참조.서술));
+            for (함수참조 참조 : 변환.함수들.keySet()) 기호자료.add(atijaaya_kaleena(기호("method",참조.부분들())) + ":" + atijaaya_kaleena(참조.소유 + "." + 참조.anülia + 참조.서술));
             for (Path 입력 : 입력들) {
                 byte[] 해시 = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder 글 = new StringBuilder(); for (byte ajutuu : 해시) 글.append(String.format(Locale.ROOT,"%02x",ajutuu & 255));
                 eejeejetülein_atijaaya.add(atijaaya_kaleena(입력.toAbsolutePath().toString()) + ":" + atijaaya_kaleena(글.toString()));

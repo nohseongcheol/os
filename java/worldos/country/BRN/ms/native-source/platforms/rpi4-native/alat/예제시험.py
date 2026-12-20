@@ -100,20 +100,20 @@ def ujian_Bahasa(Bahasa,되돌림서버항목,ukuran_data):
         nama_jadual={'java':'JAVA','c':'C','python':'PYTHON'}[Bahasa]
         예상파일=nama_jadual+' Fail: 한글 data 😀\n'
         if Bahasa=='java':
-            laksanakan_perintah('javac ContohKeluaran.java','Compiled:');laksanakan_perintah('java ContohKeluaran','JAVA 출력: 안녕하세요 😀')
+            laksanakan_perintah('javac ContohKeluaran.java','Compiled:');laksanakan_perintah('java ContohKeluaran','JAVA output: 안녕하세요 😀')
             laksanakan_perintah('javac ContohFail.java','Compiled:');laksanakan_perintah('java ContohFail',예상파일)
             laksanakan_perintah('java ContohRangkaian {} {}'.format(되돌림서버항목.TCP_port,되돌림서버항목.UDP_port),'JAVA 네트워크 tentu_sahkan: TCP UDP 한글')
             grafik_perintah='java ContohLukisan'
         elif Bahasa=='c':
-            for Nama,전달값,예상결과 in [('출력','', 'C 출력: 안녕하세요 😀'),('Fail','',예상파일),
+            for Nama,전달값,예상결과 in [('output','', 'C output: 안녕하세요 😀'),('Fail','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.UDP_port),'C 네트워크 tentu_sahkan: UDP 한글')]:
-                laksanakan_perintah('cc '+Nama+'예제.c -o laksanakan_perintah','Compiled native ARM64 ELF:')
+                laksanakan_perintah('cc '+Nama+'contoh.c -o laksanakan_perintah','Compiled native ARM64 ELF:')
                 laksanakan_perintah('./laksanakan_perintah'+전달값,예상결과)
             laksanakan_perintah('cc ContohLukisan.c -o laksanakan_perintah','Compiled native ARM64 ELF:');grafik_perintah='./laksanakan_perintah'
         else:
-            for Nama,전달값,예상결과 in [('출력','','PYTHON 출력: 안녕하세요 😀'),('Fail','',예상파일),
+            for Nama,전달값,예상결과 in [('output','','PYTHON output: 안녕하세요 😀'),('Fail','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.UDP_port),'PYTHON 네트워크 tentu_sahkan: UDP 한글')]:
-                laksanakan_perintah('python '+Nama+'예제.py'+전달값,예상결과)
+                laksanakan_perintah('python '+Nama+'contoh.py'+전달값,예상결과)
             grafik_perintah='python ContohLukisan.py'
         Mula_lukisan=Mula_Ofset(grafik_perintah)
         Teks=수신하기('그림을 확인한 BACK_VALUE Enter를 누르세요.\r\n'.encode(),Mula_lukisan)
@@ -130,7 +130,7 @@ def ujian_Bahasa(Bahasa,되돌림서버항목,ukuran_data):
         assert 'exit 0' in 수신하기(b'jkoros-native> ',Mula_lukisan)
         if Bahasa=='java':
             Mula_tetingkap=Mula_Ofset('java ContohTetingkap')
-            수신하기('GUI 예제 Sediakan: ContohTetingkap'.encode(),Mula_tetingkap)
+            수신하기('GUI contoh Sediakan: ContohTetingkap'.encode(),Mula_tetingkap)
             def klik_VALUE(가로,Menegak_jawatan):
                 for Butang in (1,0):klien.sendall(struct.pack('>BBHH',5,Butang,가로,Menegak_jawatan))
             time.sleep(.3)

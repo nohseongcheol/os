@@ -45,24 +45,24 @@ public final class 망장치구동기 {
         return true;
     }
 
-    static int 보내기(int[] 자료, int 길이) {
+    static int 보내기(int[] 자료, int longhezza) {
         if (입출력기준주소 == 0) return -19;
-        if (길이 < 14 || 길이 > 1514) return -90;
+        if (longhezza < 14 || longhezza > 1514) return -90;
         int 상태포트 = 입출력기준주소 + 0x10 + 송신칸 * 4;
         int 시작 = 장치.밀리초();
         while ((장치.입출력정수읽기(상태포트) & 0x2000) == 0)
             if (장치.밀리초() - 시작 > 100) return -110;
-        int 크기 = 길이 < 60 ? 60 : 길이;
-        for (int 번호 = 0; 번호 < 크기; 번호++)
-            장치.기억쓰기(장치.통신기억() + 12288 + 번호, 번호 < 길이 ? 자료[번호] : 0);
-        장치.입출력정수쓰기(상태포트, 크기 | 0x00080000);
+        int Grandezza_in_bait = longhezza < 60 ? 60 : longhezza;
+        for (int 번호 = 0; 번호 < Grandezza_in_bait; 번호++)
+            장치.기억쓰기(장치.통신기억() + 12288 + 번호, 번호 < longhezza ? 자료[번호] : 0);
+        장치.입출력정수쓰기(상태포트, Grandezza_in_bait | 0x00080000);
         시작 = 장치.밀리초();
         while ((장치.입출력정수읽기(상태포트) & 0xe0008000) == 0)
             if (장치.밀리초() - 시작 > 100) return -110;
         if ((장치.입출력정수읽기(상태포트) & 0x8000) == 0) { 오류수++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;
-        return 길이;
+        return longhezza;
     }
 
     static int 받기(int[] 자료) {
@@ -74,22 +74,22 @@ public final class 망장치구동기 {
         }
         if ((장치.입출력바이트읽기(입출력기준주소 + 0x37) & 1) != 0) return 0;
         int 머리 = 장치.통신기억() + 수신위치;
-        int 상태 = 실행관리.짧은수(머리), 크기 = 실행관리.짧은수(머리 + 2);
-        if (크기 == 0xfff0) return 0; // DMA 진행 중
-        if (크기 < 4 || 크기 > 1518) {
+        int 상태 = 실행관리.짧은수(머리), Grandezza_in_bait = 실행관리.짧은수(머리 + 2);
+        if (Grandezza_in_bait == 0xfff0) return 0; // DMA 진행 중
+        if (Grandezza_in_bait < 4 || Grandezza_in_bait > 1518) {
             오류수++;
             if (!재설정()) 입출력기준주소 = 0;
             return 0;
         }
-        int 길이 = 크기 - 4;
+        int longhezza = Grandezza_in_bait - 4;
         if ((상태 & 1) != 0) {
-            for (int 번호 = 0; 번호 < 길이; 번호++) 자료[번호] = 장치.기억읽기(머리 + 4 + 번호);
+            for (int 번호 = 0; 번호 < longhezza; 번호++) 자료[번호] = 장치.기억읽기(머리 + 4 + 번호);
             수신수++;
-        } else { 길이 = 0; 오류수++; }
-        수신위치 = (수신위치 + 크기 + 4 + 3) & ~3;
+        } else { longhezza = 0; 오류수++; }
+        수신위치 = (수신위치 + Grandezza_in_bait + 4 + 3) & ~3;
         수신위치 &= 8191;
         장치.입출력짧은수쓰기(입출력기준주소 + 0x38, (수신위치 - 16) & 65535);
         장치.입출력짧은수쓰기(입출력기준주소 + 0x3e, 0x000f);
-        return 길이;
+        return longhezza;
     }
 }

@@ -3,7 +3,7 @@ package U_Rwanda.JRwaOS.intima;
 
 import U_Rwanda.JRwaOS.기억공간.ububiko_Umugenzuzi;
 import U_Rwanda.JRwaOS.기억공간.paji_Umugenzuzi;
-import U_Rwanda.JRwaOS.입력.입력관리자;
+import U_Rwanda.JRwaOS.Iyinjiza.입력관리자;
 import U_Rwanda.JRwaOS.작업.Inzira_agaciro;
 import U_Rwanda.JRwaOS.작업.배정기;
 import U_Rwanda.JRwaOS.체계호출.체계호출;

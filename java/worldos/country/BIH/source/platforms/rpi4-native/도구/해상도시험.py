@@ -205,7 +205,7 @@ def 시작():
         for Неважећи_вриједност in ('0x0', '639x480', '1920x1081', '1921x1080', '1920*1080'):
             결과 = subprocess.run(['python3', str(기준/'도구/실행.py'), '--resolution', Неважећи_вриједност], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             assert 결과.returncode == 2 and b'--resolution' in 결과.stderr
-        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(결과경로), str(기준/'시험/자바/스윙시험.java')])
+        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(결과경로), str(기준/'시험/Java/스윙시험.java')])
         for 너비, 높이 in ((1920,1080), (1280,720), (640,480)):
             해상도시험(너비, 높이, 결과경로); дневник_рада_ред['resolutions'].append([너비, 높이])
         дневник_рада_ред.update(passed=True, linux_loaded=False, physical_board_tested=False,

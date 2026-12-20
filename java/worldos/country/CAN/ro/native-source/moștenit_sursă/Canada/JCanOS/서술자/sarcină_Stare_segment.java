@@ -7,8 +7,8 @@ public final class sarcină_Stare_segment {
     private int Teanc_zero_adresa;
     private int 입출력허용표위치 = 104;
 
-    public void 특권쌓임공간설정(int 조각, int adresa) {
-        Teanc_zero_bloc = 조각;
+    public void 특권쌓임공간설정(int crâmpei, int adresa) {
+        Teanc_zero_bloc = crâmpei;
         Teanc_zero_adresa = adresa;
     }
 

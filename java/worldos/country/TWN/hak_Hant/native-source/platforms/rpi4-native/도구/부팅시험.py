@@ -50,10 +50,10 @@ def 시작():
             # GTK 없는 현재 호스트에서도 VNC로 실제 GUI를 볼 수 있어야 한다.
             with socket.socket(socket.AF_UNIX) as 화면접속자:
                 화면접속자.settimeout(5); 화면접속자.connect(str(Path(작업경로) / 'vnc.sock'))
-                def 정확한값(크기):
+                def 정확한값(大細):
                     결과 = b''
-                    while len(결과) < 크기:
-                        조각 = 화면접속자.recv(크기 - len(결과))
+                    while len(결과) < 大細:
+                        조각 = 화면접속자.recv(大細 - len(결과))
                         if not 조각: raise AssertionError('VNC disconnected')
                         결과 += 조각
                     return 결과
@@ -192,7 +192,7 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             셸('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             그림경로 = 출력결과 / 'java-framebuffer'; 그림경로.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(그림경로), str(기준 / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(그림경로), str(기준 / '시험/Java/화면시험.java')])
             올리기('화면시험.class', (그림경로 / '화면시험.class').read_bytes())
             셸('java 화면시험', ['화면 범위 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             셸('rm 화면시험.class', [])

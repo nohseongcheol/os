@@ -37,9 +37,9 @@ public final class co_inneal_bus_manaidsear {
     }
 
     public uidheam_VALUE FIND_cur_a_steach(int 판매자식별자, int uidheam_aithnichear) {
-        for (uidheam_VALUE 후보 : Uidheaman_Liosta) {
-            if (후보.판매자식별자 == 판매자식별자 && 후보.uidheam_aithnichear == uidheam_aithnichear) {
-                return 후보;
+        for (uidheam_VALUE tagraiche : Uidheaman_Liosta) {
+            if (tagraiche.판매자식별자 == 판매자식별자 && tagraiche.uidheam_aithnichear == uidheam_aithnichear) {
+                return tagraiche;
             }
         }
         return null;

@@ -7,8 +7,8 @@ public final class Ammar_enjam_birikme {
         for (int indeks = 0; indeks < 4; indeks++) enjam_baha.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int Bitir = enjam_baha.밀리초();
-        while (enjam_baha.밀리초() - Bitir < 500) {
+        int Bitir = enjam_baha.millisekunt();
+        while (enjam_baha.millisekunt() - Bitir < 500) {
             int ýagdaý_baha = enjam_baha.입출력바이트읽기(0x1f7);
             if (ýagdaý_baha == 0 || ýagdaý_baha == 255) return -19;
             if ((ýagdaý_baha & 128) == 0) {
@@ -23,8 +23,8 @@ public final class Ammar_enjam_birikme {
         if (bölüm_baha_366e0bfa < 0 || bölüm_baha_366e0bfa >= 2048) return -22;
         enjam_baha.입출력바이트쓰기(0x3f6, 2); // polling; IDE IRQ 사용 안 함
         enjam_baha.입출력바이트쓰기(0x1f6, 0xe0); 잠깐기다리기();
-        int 결과 = 준비기다리기(false);
-        if (결과 < 0) return 결과;
+        int netije = 준비기다리기(false);
+        if (netije < 0) return netije;
         enjam_baha.입출력바이트쓰기(0x1f2, 1);
         enjam_baha.입출력바이트쓰기(0x1f3, bölüm_baha_366e0bfa & 255);
         enjam_baha.입출력바이트쓰기(0x1f4, (bölüm_baha_366e0bfa >>> 8) & 255);
@@ -33,8 +33,8 @@ public final class Ammar_enjam_birikme {
         return 준비기다리기(true);
     }
     static int Oka(int bölüm_baha_366e0bfa) {
-        int 결과 = 요청(bölüm_baha_366e0bfa, 0x20);
-        if (결과 < 0) return 결과;
+        int netije = 요청(bölüm_baha_366e0bfa, 0x20);
+        if (netije < 0) return netije;
         for (int indeks = 0; indeks < 256; indeks++) {
             int baha = enjam_baha.입출력짧은수읽기(0x1f0);
             bölüm_maglumat[indeks * 2] = baha & 255; bölüm_maglumat[indeks * 2 + 1] = baha >>> 8;
@@ -43,8 +43,8 @@ public final class Ammar_enjam_birikme {
     }
     static int Ýaz(int bölüm_baha_366e0bfa) {
         if (!사용가능 || bölüm_baha_366e0bfa < 1 || bölüm_baha_366e0bfa > 518) return -19;
-        int 결과 = 요청(bölüm_baha_366e0bfa, 0x30);
-        if (결과 < 0) return 결과;
+        int netije = 요청(bölüm_baha_366e0bfa, 0x30);
+        if (netije < 0) return netije;
         for (int indeks = 0; indeks < 256; indeks++)
             enjam_baha.입출력짧은수쓰기(0x1f0, bölüm_maglumat[indeks * 2] | bölüm_maglumat[indeks * 2 + 1] << 8);
         잠깐기다리기(); return 준비기다리기(false);

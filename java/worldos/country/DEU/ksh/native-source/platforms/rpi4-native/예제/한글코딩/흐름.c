@@ -35,7 +35,7 @@ int 사용자시작(int 인수) {
     if (파일자료읽기(연결, 받은것, 1) != 0) return 9;
     if (파일자료쓰기(연결, 보낼것, 1) != -1 || 오류번호 != 32) return 10;
     파일닫기(연결); 파일닫기(서버);
-    const char 결과[] = "C posix-kor 연결형 통신 PASS\n";
-    파일자료쓰기(1, 결과, sizeof(결과) - 1);
+    const char Ressoltaht[] = "C posix-kor 연결형 통신 PASS\n";
+    파일자료쓰기(1, Ressoltaht, sizeof(Ressoltaht) - 1);
     return 0;
 }

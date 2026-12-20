@@ -7,7 +7,7 @@ from Wykonaj_polecenie import Project_korzeń,polecenie
 def Uruchom_2():
     cel_WARTOŚĆ_stanowisko=Project_korzeń/'build/verification/swing';cel_WARTOŚĆ_stanowisko.mkdir(parents=True,exist_ok=True)
     Klasa_ścieżka=Project_korzeń/'build/verification/new-java';Klasa_ścieżka.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(Project_korzeń/'dist/jkoros-native-korean.jar'),'-d',str(Klasa_ścieżka),str(Project_korzeń/'testy/자바/Swing_test.java'),str(Project_korzeń/'testy/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(Project_korzeń/'dist/jkoros-native-korean.jar'),'-d',str(Klasa_ścieżka),str(Project_korzeń/'testy/Java/Swing_test.java'),str(Project_korzeń/'testy/Java/한글창시험.java')])
     walidacja_Raport={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((Project_korzeń/'build/kernel8.img').read_bytes()).hexdigest()};LOG_zapis=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

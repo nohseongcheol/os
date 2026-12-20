@@ -36,7 +36,7 @@ public final class o_zak {
         단말.Yozish("JAVA AOT PASS int32/ref64/array/string/switch EL1\n");
     }
     public static void 작업(int INDEX) {
-        // YIELD_CPU 전후 mahalliy_soha 변수가 보존되는지 검사: 각 작업은 독립된 기계 스택을 쓴다.
+        // YIELD_CPU 전후 mahalliy_soha 변수가 보존되는지 검사: 각 작업은 독립된 mashina 스택을 쓴다.
         int mahalliy_VALUE = INDEX * 100;
         for (int Loop_INDEX = 0; Loop_INDEX < 10; Loop_INDEX++) {
             if (vazifa_tartib % 2 + 1 != INDEX) vazifa_xato++;
@@ -61,18 +61,18 @@ public final class o_zak {
         tasdiqlamoq(vazifa_SUM[1] == 155 && vazifa_SUM[2] == 265, 23);
         단말.Yozish("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int Vertikal_holat, int 너비, int 높이, int 색) {
-        for (int Y_tugmasi_koordinat = Vertikal_holat; Y_tugmasi_koordinat < Vertikal_holat + 높이; Y_tugmasi_koordinat++)
-            for (int x_koordinata = 가로; x_koordinata < 가로 + 너비; x_koordinata++) yozuv_taxtasi.화면점(x_koordinata, Y_tugmasi_koordinat, 색);
+    static void toʻgʻriburchak(int 가로, int Vertikal_holat, int kenglik, int balandlik, int rang) {
+        for (int Y_tugmasi_koordinat = Vertikal_holat; Y_tugmasi_koordinat < Vertikal_holat + balandlik; Y_tugmasi_koordinat++)
+            for (int x_koordinata = 가로; x_koordinata < 가로 + kenglik; x_koordinata++) yozuv_taxtasi.화면점(x_koordinata, Y_tugmasi_koordinat, rang);
     }
     static void 화면() {
         if (yozuv_taxtasi.화면준비() == 0) { 단말.Yozish("FRAMEBUFFER unavailable\n"); return; }
-        사각형(0, 0, yozuv_taxtasi.화면너비(), yozuv_taxtasi.화면높이(), 0x302018);
-        사각형(40, 40, 560, 400, 0xefe8e2);
-        사각형(40, 40, 560, 40, 0x905020);
-        사각형(60, 110, 240, 140, 0x90b050);
-        사각형(320, 110, 260, 140, 0xd0a040);
-        사각형(60, 290, 520, 120, 0xd8d0c8);
+        toʻgʻriburchak(0, 0, yozuv_taxtasi.화면너비(), yozuv_taxtasi.화면높이(), 0x302018);
+        toʻgʻriburchak(40, 40, 560, 400, 0xefe8e2);
+        toʻgʻriburchak(40, 40, 560, 40, 0x905020);
+        toʻgʻriburchak(60, 110, 240, 140, 0x90b050);
+        toʻgʻriburchak(320, 110, 260, 140, 0xd0a040);
+        toʻgʻriburchak(60, 290, 520, 120, 0xd8d0c8);
         단말.Yozish("FRAMEBUFFER PASS "); 단말.수(yozuv_taxtasi.화면너비()); 단말.문자('x');
         단말.수(yozuv_taxtasi.화면높이()); 단말.Yozish(" RGB32 (drawing only)\n");
     }

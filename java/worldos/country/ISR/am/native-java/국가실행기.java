@@ -53,7 +53,7 @@ public final class 국가실행기 {
     }
     static String ሃሽ_ፋይል(Path መተላለፊያ) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] ውሂብ = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(መተላለፊያ)) { for (int ርዝመት_እሴት; (ርዝመት_እሴት = 입력.read(ውሂብ)) >= 0;) 계산.update(ውሂብ,0,ርዝመት_እሴት); }
+        try (InputStream ማስገቢያ = Files.newInputStream(መተላለፊያ)) { for (int ርዝመት_እሴት; (ርዝመት_እሴት = ማስገቢያ.read(ውሂብ)) >= 0;) 계산.update(ውሂብ,0,ርዝመት_እሴት); }
         return ሃሽ_ጽሁፍ(계산.digest());
     }
     static String ሃሽ_ጽሁፍ(byte[] ውሂብ) {
@@ -90,7 +90,7 @@ public final class 국가실행기 {
     public static void main(String[] 인수) throws Exception {
         if (인수.length < 1) throw new IllegalArgumentException("build, run, desktop, image, check, test-system 중 동작을 지정하세요");
         String ተግባር = 인수[0];
-        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(ተግባር)) throw new IllegalArgumentException("알 수 없는 ተግባር");
+        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(ተግባር)) throw new IllegalArgumentException("알 ቁጥር 없는 ተግባር");
         Path አሳይ_ስር = Paths.get(System.getProperty("worldos.edition.root")).toAbsolutePath().normalize();
         Map<String,Object> ማሰናጃዎች = (Map<String,Object>)new ውሂብ_አግልሎ_ማስቀመጥ(Files.readString(አሳይ_ስር.resolve("native.json"),StandardCharsets.UTF_8)).ማንበቢያ();
         Path ምንጭ_ዛፍ = 내부경로(አሳይ_ስር,(String)ማሰናጃዎች.get("source")), ዓንኳር_እሴት = 내부경로(ምንጭ_ዛፍ,(String)ማሰናጃዎች.get("native"));

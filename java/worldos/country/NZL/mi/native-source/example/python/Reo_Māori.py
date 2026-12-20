@@ -1,8 +1,8 @@
-"""자체 커널의 Kōnae·통신·화면 호출과 Reo_Māori 예외. 표준 이름은 이 연결부에서만 쓴다."""
+"""자체 커널의 Kōnae·통신·mata 호출과 Reo_Māori 예외. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as pūnaha_mahi
 import sys as wāhaere_reo_noa
 
-def 출력(*uara, whakawehe=" ", 끝="\n", **기존인수):
+def huaputa(*uara, whakawehe=" ", 끝="\n", **기존인수):
     # 기존 print의 sep/end 인수도 연결부에서 호환한다.
     if "sep" not in 기존인수: 기존인수["sep"] = whakawehe
     if "end" not in 기존인수: 기존인수["end"] = 끝
@@ -13,10 +13,10 @@ tau_tōpū = int
 다시시도오류 = 11
 
 class pūnaha_hapa(OSError):
-    def __init__(자신, INDEX, 설명="pūnaha_mahi 작업에 실패했습니다."):
-        super().__init__(INDEX, 설명)
+    def __init__(자신, INDEX, Whakaaturanga="pūnaha_mahi 작업에 실패했습니다."):
+        super().__init__(INDEX, Whakaaturanga)
         자신.INDEX = INDEX
-        자신.설명 = 설명
+        자신.Whakaaturanga = Whakaaturanga
 
 def 운영호출(TAUMAHI_uara, *인수):
     try:
@@ -64,4 +64,4 @@ def 화면크기():
 def 그림기다리기():
     return 운영호출(pūnaha_mahi.wait_key)
 
-밀리초 = pūnaha_mahi.ticks_ms
+hēkonamano = pūnaha_mahi.ticks_ms

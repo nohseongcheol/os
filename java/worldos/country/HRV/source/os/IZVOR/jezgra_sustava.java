@@ -7,16 +7,16 @@ public final class jezgra_sustava {
         return SUM_VALUE;
     }
 
-    static boolean 시험() {
+    static boolean Testovi() {
         int[] 값들 = new int[4];
         값들[2] = ukupni_zbroj_VALUE(10);
-        int 음수 = -7;
-        int 최소 = 0x80000000;
+        int Negativno = -7;
+        int Minimum = 0x80000000;
         int odjel_KR = -1;
         int INDEX = Memorija_regije.dodijeli_Pohrana();
         boolean proslijediti_VALUE = 값들[0] == 0 && 값들[2] == 55 && 값들.length == 4
-            && 음수 / 3 == -2 && 음수 % 3 == -1 && 최소 / odjel_KR == 최소
-            && 최소 % odjel_KR == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
+            && Negativno / 3 == -2 && Negativno % 3 == -1 && Minimum / odjel_KR == Minimum
+            && Minimum % odjel_KR == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
             && INDEX >= 0 && Memorija_regije.vratiti_KR(INDEX) && !Memorija_regije.vratiti_KR(INDEX);
         SMS_Terminal.Zapisuj(proslijediti_VALUE ? "JAVA SELFTEST PASS\n" : "JAVA SELFTEST FAIL\n");
         return proslijediti_VALUE;
@@ -25,12 +25,12 @@ public final class jezgra_sustava {
     public static void Pokreni() {
         SMS_Terminal.Pripremi();
         SMS_Terminal.Zapisuj("JKOROS NATIVE JAVA\n");
-        SMS_Terminal.Zapisuj("자바 기계어 jezgra_sustava_VALUE Pokreni\n");
+        SMS_Terminal.Zapisuj("Java 기계어 jezgra_sustava_VALUE Pokreni\n");
         if (uređaj_VALUE.부팅표식() != 0x2badb002) {
             SMS_Terminal.Zapisuj("BAD MULTIBOOT MAGIC\n");
             uređaj_VALUE.정지();
         }
-        if (!시험()) uređaj_VALUE.정지();
+        if (!Testovi()) uređaj_VALUE.정지();
         if (Memorija_regije.UPPER_Memorija_promijeniti_veličinu() < 15360) {
             SMS_Terminal.Zapisuj("At least 16 MiB RAM required\n");
             uređaj_VALUE.정지();

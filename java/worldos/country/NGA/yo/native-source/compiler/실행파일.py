@@ -33,7 +33,7 @@ def ọ̀wọ́_ìgbéwọlé_orúkọ(path):
         elif tag == 15:
             r.Kàá(3)
         else:
-            raise 컴파일오류('알 수 없는 aláìṣeéyípadà_iye 종류: ' + str(tag))
+            raise 컴파일오류('알 수 없는 aláìṣeéyípadà_iye ẹka: ' + str(tag))
         i += 1
     r.Kàá(2)
     try:

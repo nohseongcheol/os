@@ -87,8 +87,8 @@ public class 수신점검 {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             velje_vare = selectors.DefaultSelector()
             velje_vare.register(Prosess_VALUE.stdout, selectors.EVENT_READ)
-            def 받기(vise_VALUE_487749b8=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def 받기(vise_VALUE_487749b8=b'jkoros-native> ', 처음=0, Avgrensing=60):
+                끝 = time.monotonic() + Avgrensing
                 while vise_VALUE_487749b8 not in LOG_rad[처음:]:
                     if time.monotonic() > 끝 or Prosess_VALUE.poll() is not None:
                         raise AssertionError('Missing ' + repr(vise_VALUE_487749b8) + '\n' + LOG_rad[처음:].decode('utf-8', 'replace'))
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOG_rad)
                 sende('java 창예제\n'.encode())
-                받기('GUI 예제 Klargjer: 창예제\r\n'.encode(), 처음)
+                받기('GUI Døme Klargjer: 창예제\r\n'.encode(), 처음)
                 처음 = len(LOG_rad)
                 sende(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

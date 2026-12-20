@@ -34,7 +34,7 @@ def Ekzekuto():
             기다리기(b'jkoros-native> ',0)
             pasues('terminal');dorezë_ngjarje(.3)
             pasues('mkdir first; cd first; export NAME=one')
-            dërgoj('vi 첫째.py\n'.encode(),b'NORMAL')
+            dërgoj('vi parë.py\n'.encode(),b'NORMAL')
             dërgoj('i값 = 21\nprint(VALUE * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             mbaroj_OFFSET=time.monotonic()+3
@@ -42,22 +42,22 @@ def Ekzekuto():
             dërgoj(shkurtore_VALUE(1),b'TERMINAL FOCUS 2');dorezë_ngjarje(.2)
             assert b'/\r\n' in pasues('pwd')
             pasues('export NAME=two')
-            dërgoj('vi 둘째.txt\n'.encode(),b'NORMAL')
+            dërgoj('vi dytë.txt\n'.encode(),b'NORMAL')
             dërgoj('i두 번째 Dritare\n'.encode(),b'INSERT')
             dërgoj(klik_buton(180,12),b'TERMINAL FOCUS 1');dorezë_ngjarje(.2)
             komandë_MODE();dërgoj(b':wq\r')
             assert b'one:/first' in pasues('echo "$NAME:$PWD"')
-            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in pasues('cat 첫째.py')
-            llogaritje=pasues('python 첫째.py');assert b'42\r\n' in llogaritje,llogaritje
+            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in pasues('cat parë.py')
+            llogaritje=pasues('python parë.py');assert b'42\r\n' in llogaritje,llogaritje
             # Close the first shell with its actual title-bar X; second editor resumes.
             dërgoj(klik_buton(560,63),b'TERMINAL FOCUS 2');dorezë_ngjarje(.2)
             komandë_MODE();dërgoj(b':wq\r')
             assert b'two:/' in pasues('echo "$NAME:$PWD"')
-            assert '두 번째 Dritare'.encode() in pasues('cat 둘째.txt')
+            assert '두 번째 Dritare'.encode() in pasues('cat dytë.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            dërgoj('vi 둘째.txt\n'.encode(),b'NORMAL');dërgoj(b'xu',b'NORMAL')
+            dërgoj('vi dytë.txt\n'.encode(),b'NORMAL');dërgoj(b'xu',b'NORMAL')
             dërgoj(b'iX',b'INSERT');komandë_MODE();dërgoj(b':q\r',b'Unsaved')
-            dërgoj(b':q!\r');assert '두 번째 Dritare'.encode() in pasues('cat 둘째.txt')
+            dërgoj(b':q!\r');assert '두 번째 Dritare'.encode() in pasues('cat dytë.txt')
             dërgoj(shkurtore_VALUE(1),b'TERMINAL FOCUS 1');dorezë_ngjarje(.2)
             dërgoj(shkurtore_VALUE(1),b'TERMINAL FOCUS 3');dorezë_ngjarje(.2)
             dërgoj(shkurtore_VALUE(1),b'TERMINAL FOCUS 4');dorezë_ngjarje(.2)

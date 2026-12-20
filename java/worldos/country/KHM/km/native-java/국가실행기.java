@@ -52,9 +52,9 @@ public final class 국가실행기 {
         }
     }
     static String ហាស_ឯកសារ(Path ផ្លូវ) throws Exception {
-        MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] ទិន្នន័យ = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(ផ្លូវ)) { for (int ប្រវែង_តំលៃ; (ប្រវែង_តំលៃ = 입력.read(ទិន្នន័យ)) >= 0;) 계산.update(ទិន្នន័យ,0,ប្រវែង_តំលៃ); }
-        return ហាស_អត្ថបទ(계산.digest());
+        MessageDigest គណនា = MessageDigest.getInstance("SHA-256"); byte[] ទិន្នន័យ = new byte[1024 * 1024];
+        try (InputStream 입력 = Files.newInputStream(ផ្លូវ)) { for (int ប្រវែង_តំលៃ; (ប្រវែង_តំលៃ = 입력.read(ទិន្នន័យ)) >= 0;) គណនា.update(ទិន្នន័យ,0,ប្រវែង_តំលៃ); }
+        return ហាស_អត្ថបទ(គណនា.digest());
     }
     static String ហាស_អត្ថបទ(byte[] ទិន្នន័យ) {
         StringBuilder អត្ថបទ = new StringBuilder(); for (byte តំលៃ : ទិន្នន័យ) អត្ថបទ.append(String.format(Locale.ROOT,"%02x",តំលៃ & 255)); return អត្ថបទ.toString();
@@ -76,14 +76,14 @@ public final class 국가실행기 {
     static void ទាញចេញ(Path ប័ណ្ណសារ_តំលៃ, Path ទិសដៅ_តំលៃ) throws Exception {
         for (String ឈ្មោះ : 명령출력(Arrays.asList("tar","-tzf",ប័ណ្ណសារ_តំលៃ.toString())).split("\n")) 내부경로(ទិសដៅ_តំលៃ, ឈ្មោះ);
         for (String បន្ទាត់ : 명령출력(Arrays.asList("tar","-tvzf",ប័ណ្ណសារ_តំលៃ.toString())).split("\n"))
-            if (!បន្ទាត់.isEmpty() && បន្ទាត់.charAt(0) != '-' && បន្ទាត់.charAt(0) != 'd') throw new IOException("외부 링크 또는 특수 파일을 포함한 의존성");
+            if (!បន្ទាត់.isEmpty() && បន្ទាត់.charAt(0) != '-' && បន្ទាត់.charAt(0) != 'd') throw new IOException("외부 링크 또는 ពិសេស 파일을 포함한 의존성");
         Files.createDirectories(ទិសដៅ_តំលៃ);
         int ភាព_តំលៃ = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",ប័ណ្ណសារ_តំលៃ.toString(),"-C",ទិសដៅ_តំលៃ.toString()).inheritIO().start().waitFor();
         if (ភាព_តំលៃ != 0) throw new IOException("의존성 ប័ណ្ណសារ_តំលៃ លែង_ការផ្ទុក បរាជ័យ_តំលៃ");
     }
-    static void 호출(Path 작업경로, Path ឧបករណ៍, List<String> អាគុយម៉ង់, Map<String,String> 환경) throws Exception {
+    static void 호출(Path 작업경로, Path ឧបករណ៍, List<String> អាគុយម៉ង់, Map<String,String> បរិស្ថាន) throws Exception {
         List<String> ពាក្យ_បញ្ជា = new ArrayList<>(Arrays.asList("python3", ឧបករណ៍.toString())); ពាក្យ_បញ្ជា.addAll(អាគុយម៉ង់);
-        ProcessBuilder អនុវត្ត_ពាក្យបញ្ជា = new ProcessBuilder(ពាក្យ_បញ្ជា).directory(작업경로.toFile()).inheritIO(); អនុវត្ត_ពាក្យបញ្ជា.environment().putAll(환경);
+        ProcessBuilder អនុវត្ត_ពាក្យបញ្ជា = new ProcessBuilder(ពាក្យ_បញ្ជា).directory(작업경로.toFile()).inheritIO(); អនុវត្ត_ពាក្យបញ្ជា.environment().putAll(បរិស្ថាន);
         int ភាព_តំលៃ = អនុវត្ត_ពាក្យបញ្ជា.start().waitFor(); if (ភាព_តំលៃ != 0) throw new IOException("ឧបករណ៍ បរាជ័យ_តំលៃ: " + ឧបករណ៍ + " (" + ភាព_តំលៃ + ")");
     }
     @SuppressWarnings("unchecked")
@@ -104,40 +104,40 @@ public final class 국가실행기 {
         if (!ហាស_ឯកសារ(ប័ណ្ណសារ_តំលៃ).equals(기대해시)) throw new IOException("의존성 SHA-256 불일치");
         Path 표식 = ប្រភព_មែកធាង.resolve(".vendor-sha256");
         if (!Files.isRegularFile(표식) || !Files.readString(표식).trim().equals(기대해시)) { ទាញចេញ(ប័ណ្ណសារ_តំលៃ, ប្រភព_មែកធាង); Files.writeString(표식,기대해시 + "\n"); }
-        Map<String,String> 환경 = new HashMap<>(System.getenv());
+        Map<String,String> បរិស្ថាន = new HashMap<>(System.getenv());
         Path ipConfig = null;
-        if (환경.containsKey("IP_CONFIG")) ipConfig = Paths.get(환경.get("IP_CONFIG")).toAbsolutePath().normalize();
+        if (បរិស្ថាន.containsKey("IP_CONFIG")) ipConfig = Paths.get(បរិស្ថាន.get("IP_CONFIG")).toAbsolutePath().normalize();
         else for (Path parent = បញ្ចាំង_ឬស; parent != null; parent = parent.getParent()) {
             if (Files.isRegularFile(parent.resolve("ip.conf"))) { ipConfig = parent.resolve("ip.conf"); break; }
         }
         if (ipConfig == null) ipConfig = ប្រភព_មែកធាង.resolve("ip.conf");
         if (!Files.isRegularFile(ipConfig)) throw new IOException("Missing ip.conf: " + ipConfig);
-        환경.put("IP_CONFIG", ipConfig.toString());
-        if (Arrays.asList("run","desktop","test-system").contains(អំពើ) && !환경.containsKey("QEMU_AARCH64")) {
+        បរិស្ថាន.put("IP_CONFIG", ipConfig.toString());
+        if (Arrays.asList("run","desktop","test-system").contains(អំពើ) && !បរិស្ថាន.containsKey("QEMU_AARCH64")) {
             Path កម្មវិធី_ថត_កម្មវិធី = ធនធាន_តំលៃ.resolve("host/qemu"), 실행기표식 = ធនធាន_តំលៃ.resolve("host/.qemu-sha256");
             String ថត_កម្មវិធី_ហាស = (String)ការកំណត់.get("qemu_sha256");
             if (!Files.isRegularFile(កម្មវិធី_ថត_កម្មវិធី) || !Files.isRegularFile(실행기표식) || !Files.readString(실행기표식).trim().equals(ថត_កម្មវិធី_ហាស)) {
                 Path ថត_កម្មវិធី_ប័ណ្ណសារ = ធនធាន_តំលៃ.resolve("qemu-host.tar.gz"); if (!ហាស_ឯកសារ(ថត_កម្មវិធី_ប័ណ្ណសារ).equals(ថត_កម្មវិធី_ហាស)) throw new IOException("QEMU SHA-256 불일치");
                 ទាញចេញ(ថត_កម្មវិធី_ប័ណ្ណសារ,ធនធាន_តំលៃ.resolve("host")); Files.writeString(실행기표식,ថត_កម្មវិធី_ហាស + "\n");
             }
-            환경.put("QEMU_AARCH64",កម្មវិធី_ថត_កម្មវិធី.toString());
+            បរិស្ថាន.put("QEMU_AARCH64",កម្មវិធី_ថត_កម្មវិធី.toString());
         }
-        MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
-        for (String ឈ្មោះ : 소유파일들) { 계산.update(ឈ្មោះ.getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(내부경로(ប្រភព_មែកធាង,ឈ្មោះ))); }
-        계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
-        String ប្រភព_ហាស = ហាស_អត្ថបទ(계산.digest()); Path 빌드표식 = ខឺណេល_តំលៃ.resolve("build/worldos-source.sha256");
+        MessageDigest គណនា = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
+        for (String ឈ្មោះ : 소유파일들) { គណនា.update(ឈ្មោះ.getBytes(StandardCharsets.UTF_8)); គណនា.update(Files.readAllBytes(내부경로(ប្រភព_មែកធាង,ឈ្មោះ))); }
+        គណនា.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); គណនា.update(Files.readAllBytes(ipConfig));
+        String ប្រភព_ហាស = ហាស_អត្ថបទ(គណនា.digest()); Path 빌드표식 = ខឺណេល_តំលៃ.resolve("build/worldos-source.sha256");
         if (អំពើ.equals("build") || !Files.isRegularFile(빌드표식) || !Files.readString(빌드표식).trim().equals(ប្រភព_ហាស)) {
-            호출(ខឺណេល_តំលៃ,내부경로(ខឺណេល_តំលៃ,(String)ការកំណត់.get("builder")),Collections.emptyList(),환경);
+            호출(ខឺណេល_តំលៃ,내부경로(ខឺណេល_តំលៃ,(String)ការកំណត់.get("builder")),Collections.emptyList(),បរិស្ថាន);
             Files.writeString(빌드표식,ប្រភព_ហាស + "\n");
         }
         List<String> 추가인수 = new ArrayList<>(Arrays.asList(អាគុយម៉ង់).subList(1,អាគុយម៉ង់.length));
         if (អំពើ.equals("run") || អំពើ.equals("desktop")) {
             if (អំពើ.equals("desktop")) 추가인수.add(0,"--desktop");
-            호출(ខឺណេល_តំលៃ,내부경로(ខឺណេល_តំលៃ,(String)ការកំណត់.get("runner")),추가인수,환경);
-        } else if (អំពើ.equals("image")) 호출(ខឺណេល_តំលៃ,내부경로(ខឺណេល_តំលៃ,(String)ការកំណត់.get("image_builder")),추가인수,환경);
+            호출(ខឺណេល_តំលៃ,내부경로(ខឺណេល_តំលៃ,(String)ការកំណត់.get("runner")),추가인수,បរិស្ថាន);
+        } else if (អំពើ.equals("image")) 호출(ខឺណេល_តំលៃ,내부경로(ខឺណេល_តំលៃ,(String)ការកំណត់.get("image_builder")),추가인수,បរិស្ថាន);
         else if (អំពើ.equals("test-system")) {
             추가인수.add(0,បញ្ចាំង_ឬស.toString()); 추가인수.add(0,"--edition");
-            호출(ខឺណេល_តំលៃ,내부경로(ខឺណេល_តំលៃ,(String)ការកំណត់.get("system_tester")),추가인수,환경);
+            호출(ខឺណេល_តំលៃ,내부경로(ខឺណេល_តំលៃ,(String)ការកំណត់.get("system_tester")),추가인수,បរិស្ថាន);
         }
     }
 }

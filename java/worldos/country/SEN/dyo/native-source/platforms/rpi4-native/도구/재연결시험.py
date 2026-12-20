@@ -38,9 +38,9 @@ def 시작():
             # Only the extracted test copy is modified. The actual vendored source stays unchanged.
             번역기 = 원문 / 'vendor/tinycc/libtcc.c'
             본문 = 번역기.read_text()
-            위치 = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
-            assert 본문.count(위치) == 1
-            번역기.write_text(본문.replace(위치, 위치 + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
+            baab = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
+            assert 본문.count(baab) == 1
+            번역기.write_text(본문.replace(baab, baab + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
             재연결('modified-tinycc.log', ['--tinycc', '--sdk', str(인수.sdk.resolve()),
                                          '--libassh-archive', 'build/relinked/libassh.a'])
             영상 = 원문 / 'build/relinked/kernel8.img'

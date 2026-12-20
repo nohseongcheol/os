@@ -191,8 +191,8 @@ int 유선장치있음(void) {
 err_t ກະ_ກຽມ_ເປັນສາຍ_ເຄືອຂ່າຍ(struct netif *ມືຖື_ຄ່າ) {
     unsigned char ອີເມວ[6];
     if (!유선장치있음() || !ກະດານ_ເຄື່ອງຈັກ_ອີເມວ(ອີເມວ) || (ອີເມວ[0] & 1)) return ERR_IF;
-    unsigned 합 = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) 합 |= ອີເມວ[순번];
-    if (!합) return ERR_IF;
+    unsigned ຜົນລວມ = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) ຜົນລວມ |= ອີເມວ[순번];
+    if (!ຜົນລວມ) return ERR_IF;
     memset(&ເປັນສາຍ_ຄ່າ, 0, sizeof(ເປັນສາຍ_ຄ່າ));
     유선저장기(GENET_INTRL2_CPU_SET_MASK) = UINT32_MAX;
     유선저장기(GENET_RX_DMA_CTRL) = 유선저장기(GENET_TX_DMA_CTRL) = 0;

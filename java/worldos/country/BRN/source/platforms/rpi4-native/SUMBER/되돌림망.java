@@ -22,15 +22,15 @@ public final class 되돌림망 {
     }
     static int 임시창구() {
         for (int 시도 = 0; 시도 < 16; 시도++) {
-            int 후보 = Seterusnya_peserta++;
+            int calon = Seterusnya_peserta++;
             if (Seterusnya_peserta > 65535) Seterusnya_peserta = 49152;
-            if (!겹침(후보)) return 후보;
+            if (!겹침(calon)) return calon;
         }
         return -98;
     }
-    public static int cipta_pemasukan(int rantau_VALUE, int 종류, int kes_VALUE) {
+    public static int cipta_pemasukan(int rantau_VALUE, int jenis, int kes_VALUE) {
         if (rantau_VALUE != 2) return -97;
-        if (종류 != 2 || (kes_VALUE != 0 && kes_VALUE != 17)) return -93;
+        if (jenis != 2 || (kes_VALUE != 0 && kes_VALUE != 17)) return -93;
         for (int 칸 = 0; 칸 < 8; 칸++) if (사용[칸] == 0) {
             사용[칸] = 1; port_VALUE[칸] = 0; e_mel[칸] = 0; hadapan_VALUE[칸] = 0; item_COUNT[칸] = 0; RECEIVED_port[칸] = 0;
             return 칸 + 32;
@@ -63,7 +63,7 @@ public final class 되돌림망 {
             if (ukuran < 0) return ukuran;
         }
         int destinasi_VALUE = -1;
-        for (int 후보 = 0; 후보 < 8; 후보++) if (사용[후보] != 0 && port_VALUE[후보] == peserta_nombor_port) destinasi_VALUE = 후보;
+        for (int calon = 0; calon < 8; calon++) if (사용[calon] != 0 && port_VALUE[calon] == peserta_nombor_port) destinasi_VALUE = calon;
         if (destinasi_VALUE < 0) return -111;
         if (item_COUNT[destinasi_VALUE] == 4) return -11;
         int jawatan_INDEX = destinasi_VALUE * 4 + (hadapan_VALUE[destinasi_VALUE] + item_COUNT[destinasi_VALUE]) % 4;

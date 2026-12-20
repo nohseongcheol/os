@@ -30,7 +30,7 @@ def Paleisti():
     if sritis_VALUE not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         analizatorius.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(argumentas_ARRAY.arguments) > 7 or any(len(eilutė_duomenys.encode('utf-8')) > 255 or '\n' in eilutė_duomenys or '\r' in eilutė_duomenys for eilutė_duomenys in argumentas_ARRAY.arguments):
-        analizatorius.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        analizatorius.error('인수는 Maksimumas 7개, 각각 UTF-8 255바이트 이하입니다.')
     Parinktys = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if argumentas_ARRAY.vnc: Parinktys += ['-vnc', argumentas_ARRAY.vnc]
     Procesas = subprocess.Popen(Komanda() + Parinktys, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -64,7 +64,7 @@ def Paleisti():
         Failas_Sąrašas = [(prekė_COUNT, vieta_duomenys) for prekė_COUNT, vieta_duomenys in Failas_Sąrašas if prekė_COUNT != Pavadinimas_2] + [(Pavadinimas_2, duomenys)]
         for Upload_pavadinimas, Upload_duomenys in Failas_Sąrašas:
             if len(Upload_duomenys) > 16384 or len(Upload_pavadinimas.encode('utf-8')) > 63 or '\n' in Upload_pavadinimas or '\r' in Upload_pavadinimas:
-                raise ValueError('sujungti_įrašas 파일의 Pavadinimas_2/Dydis 제한 초과: ' + Upload_pavadinimas)
+                raise ValueError('sujungti_įrašas 파일의 Pavadinimas_2/Dydis Riba 초과: ' + Upload_pavadinimas)
             siųsti('load ' + shlex.quote(Upload_pavadinimas), b'hex> ')
             for 순번 in range(0, len(Upload_duomenys), 64): siųsti(Upload_duomenys[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in siųsti('.'): raise RuntimeError('upload failed: ' + Upload_pavadinimas)

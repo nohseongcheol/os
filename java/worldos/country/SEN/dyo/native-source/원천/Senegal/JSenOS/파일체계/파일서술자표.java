@@ -45,10 +45,10 @@ public final class 파일서술자표 {
         if (크기 < 0 || 크기 > 받을곳.length) {
             return -22;
         }
-        int 남음 = 항목.열린파일.자료.length - 항목.열린파일.위치;
+        int 남음 = 항목.열린파일.자료.length - 항목.열린파일.baab;
         int 읽을크기 = Math.min(크기, Math.max(남음, 0));
-        System.arraycopy(항목.열린파일.자료, 항목.열린파일.위치, 받을곳, 0, 읽을크기);
-        항목.열린파일.위치 += 읽을크기;
+        System.arraycopy(항목.열린파일.자료, 항목.열린파일.baab, 받을곳, 0, 읽을크기);
+        항목.열린파일.baab += 읽을크기;
         return 읽을크기;
     }
 
@@ -61,7 +61,7 @@ public final class 파일서술자표 {
         if (기준 == 0) {
             바탕 = 0;
         } else if (기준 == 1) {
-            바탕 = 항목.열린파일.위치;
+            바탕 = 항목.열린파일.baab;
         } else if (기준 == 2) {
             바탕 = 항목.열린파일.자료.length;
         } else {
@@ -71,7 +71,7 @@ public final class 파일서술자표 {
         if (새위치 < 0) {
             return -22;
         }
-        항목.열린파일.위치 = 새위치;
+        항목.열린파일.baab = 새위치;
         return 새위치;
     }
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 자체 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 Tlaleletšo·RAM 되돌림을 자체 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -69,7 +69,7 @@ def Diriša():
     실물기록 = json.loads((Bobolokelo_tsela/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Leina, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import leswao_le_legolo_la_hlakanya\n', '검증꾸러미/계산.py': 'def leswao_le_legolo_la_hlakanya(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'boleng=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         data = 시험휠(Leina, 파일들)
@@ -113,17 +113,17 @@ def Diriša():
     try:
         기다리기()
         phethagatša_taelo('pip --help', 'MicroPython mohlodi_mohlare 설치기')
-        apolouto_Difaele('오류시험.py', (기준/'시험/파이썬/한국어오류시험.py').read_bytes())
+        apolouto_Difaele('오류시험.py', (기준/'시험/Python/한국어오류시험.py').read_bytes())
         phethagatša_taelo('python 오류시험.py', '한국어 Faele 예외 kgonthiša')
         phethagatša_taelo('pip install micropython-bisect==3.3.3 --port '+str(접속번호), 'hloma_boleng 완료: micropython-bisect 3.3.3')
         phethagatša_taelo('python -c \'from bisect import insort as 순서대로넣기; boleng=[1,5]; 순서대로넣기(boleng,3); print(boleng)\'', '[1, 3, 5]')
         phethagatša_taelo('python -m pip list', 'micropython-bisect 3.3.3')
         phethagatša_taelo('pip install micropython-bisect==3.3.3 --port '+str(접속번호), '이미 설치됨:')
         phethagatša_taelo('pip install jkoros-fixture==1.0 --port '+str(접속번호), 'hloma_boleng 완료: jkoros-fixture')
-        phethagatša_taelo('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        phethagatša_taelo('python -c \'from 검증꾸러미 import leswao_le_legolo_la_hlakanya; print(leswao_le_legolo_la_hlakanya(20,22))\'', '\n42\n')
         phethagatša_taelo('pip install jkoros-syntax==1.0 --port '+str(접속번호), 'sehlopha Phošo:', 1)
         phethagatša_taelo('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 Phošo 보존")\'', '구문 Phošo 보존')
-        apolouto_Difaele('공간시험.py', (기준/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        apolouto_Difaele('공간시험.py', (기준/'시험/Python/꾸러미공간시험.py').read_bytes())
         phethagatša_taelo('python 공간시험.py '+str(접속번호), 'sehlopha 공간 부족 되돌림 kgonthiša')
         phethagatša_taelo('pip uninstall jkoros-fixture', 'tloša_go_tsenya_tshedimošo 완료: jkoros-fixture')
         phethagatša_taelo('pip uninstall micropython-bisect', 'tloša_go_tsenya_tshedimošo 완료: micropython-bisect')

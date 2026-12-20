@@ -59,9 +59,9 @@ public final class udførelse_Leder {
         boolean it_eksekverbar_fil = false;
         for (int INDEKS = 0; INDEKS < vare_TÆL; INDEKS++) {
             int Opslag_tabel = Fil + tabel_placere + INDEKS * 32;
-            int 종류 = tal(Opslag_tabel);
-            if (종류 == 2 || 종류 == 3) return -8; // 동적 Tilslut/parser_48ee4b1b 미지원
-            if (종류 != 1) continue;
+            int art = tal(Opslag_tabel);
+            if (art == 2 || art == 3) return -8; // 동적 Tilslut/parser_48ee4b1b 미지원
+            if (art != 1) continue;
             int Placering = tal(Opslag_tabel + 4), mail = tal(Opslag_tabel + 8), filstørrelse = tal(Opslag_tabel + 16), Hukommelse_tilpasse_størrelse = tal(Opslag_tabel + 20);
             int justere_VÆRDI = tal(Opslag_tabel + 28);
             if (mail < START_bruger_app || mail >= Image_afslutte_et_opkald_mail || Hukommelse_tilpasse_størrelse < 0 || Hukommelse_tilpasse_størrelse > Image_afslutte_et_opkald_mail - mail

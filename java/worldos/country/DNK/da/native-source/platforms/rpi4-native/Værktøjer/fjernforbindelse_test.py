@@ -49,8 +49,8 @@ def Kør_2():
                     LOG_post.extend(data)
             tråd_VÆRDI = threading.Thread(target=수집, daemon=True)
             tråd_VÆRDI.start()
-            def ventetilstand(Ord_sms, 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def ventetilstand(Ord_sms, 처음=0, Begrænsning=60):
+                끝 = time.monotonic() + Begrænsning
                 while Ord_sms not in LOG_post[처음:]:
                     if time.monotonic()>끝 or Proces_VÆRDI.poll() is not None:
                         raise AssertionError('Missing '+repr(Ord_sms)+'\n'+LOG_post[처음:].decode('utf-8','replace'))
@@ -139,22 +139,22 @@ def Kør_2():
             rapport_VÆRDI['checks'].append('VNC incorrect password rejected')
             Tilslut,status_VÆRDI=skærmbillede_godkendelse(Indstillinger['vnc_password']);assert status_VÆRDI==0
             with Tilslut:
-                Tilslut.sendall(b'\x01');starttilstand=정확히(Tilslut,24);너비,높이=struct.unpack('!HH',starttilstand[:4]);Navn=정확히(Tilslut,struct.unpack('!I',starttilstand[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Navn
+                Tilslut.sendall(b'\x01');starttilstand=정확히(Tilslut,24);bredde,højde=struct.unpack('!HH',starttilstand[:4]);Navn=정확히(Tilslut,struct.unpack('!I',starttilstand[20:24])[0])
+                assert (bredde,højde)==(640,480) and b'jkoros native'==Navn
                 def skærmbillede(gradvis_forøgelse_trin=0):
-                    Tilslut.sendall(struct.pack('!BBHHHH',3,gradvis_forøgelse_trin,0,0,너비,높이));머리=정확히(Tilslut,4);tal=struct.unpack('!H',머리[2:])[0];i_alt_VÆRDI=0
-                    tegning_VÆRDI=bytearray(너비*높이*4)
+                    Tilslut.sendall(struct.pack('!BBHHHH',3,gradvis_forøgelse_trin,0,0,bredde,højde));머리=정확히(Tilslut,4);tal=struct.unpack('!H',머리[2:])[0];i_alt_VÆRDI=0
+                    tegning_VÆRDI=bytearray(bredde*højde*4)
                     for _ in range(tal):
-                        X_koordinat,Y_koordinat,영역너비,영역높이,metode_HYPPIGST=struct.unpack('!HHHHi',정확히(Tilslut,12));assert metode_HYPPIGST==0 and X_koordinat+영역너비<=너비 and Y_koordinat+영역높이<=높이
+                        X_koordinat,Y_koordinat,영역너비,영역높이,metode_HYPPIGST=struct.unpack('!HHHHi',정확히(Tilslut,12));assert metode_HYPPIGST==0 and X_koordinat+영역너비<=bredde and Y_koordinat+영역높이<=højde
                         pixel=정확히(Tilslut,영역너비*영역높이*4);i_alt_VÆRDI+=len(pixel)
-                        for Linje in range(영역높이):tegning_VÆRDI[((Y_koordinat+Linje)*너비+X_koordinat)*4:((Y_koordinat+Linje)*너비+X_koordinat+영역너비)*4]=pixel[Linje*영역너비*4:(Linje+1)*영역너비*4]
+                        for Linje in range(영역높이):tegning_VÆRDI[((Y_koordinat+Linje)*bredde+X_koordinat)*4:((Y_koordinat+Linje)*bredde+X_koordinat+영역너비)*4]=pixel[Linje*영역너비*4:(Linje+1)*영역너비*4]
                     if not gradvis_forøgelse_trin:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(tegning_VÆRDI),'raw','BGRX').save(str(Udgang/'native-vnc.png'))
+                        Image.frombytes('RGB',(bredde,højde),bytes(tegning_VÆRDI),'raw','BGRX').save(str(Udgang/'native-vnc.png'))
                     return tal,i_alt_VÆRDI
-                tal,i_alt_VÆRDI=skærmbillede();assert tal>0 and i_alt_VÆRDI==너비*높이*4
+                tal,i_alt_VÆRDI=skærmbillede();assert tal>0 and i_alt_VÆRDI==bredde*højde*4
                 rapport_VÆRDI['checks'].append('Native framebuffer RFB full update {} bytes'.format(i_alt_VÆRDI))
-                tal,i_alt_VÆRDI=skærmbillede(1);assert i_alt_VÆRDI<너비*높이*4
+                tal,i_alt_VÆRDI=skærmbillede(1);assert i_alt_VÆRDI<bredde*højde*4
                 rapport_VÆRDI['checks'].append('RFB incremental update')
                 처음=len(LOG_post)
                 for tegn_VÆRDI in 'echo VNC_NATIVE_PASS\r':

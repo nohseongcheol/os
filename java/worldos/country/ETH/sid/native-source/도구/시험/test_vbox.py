@@ -6,8 +6,8 @@ import unittest
 import uuid
 
 정의 = importlib.util.spec_from_file_location('jkoros_vbox', str(Path(__file__).resolve().parents[1] / '가상상자.py'))
-모듈 = importlib.util.module_from_spec(정의)
-정의.loader.exec_module(모듈)
+Mojule = importlib.util.module_from_spec(정의)
+정의.loader.exec_module(Mojule)
 
 
 class 가짜상자:
@@ -22,32 +22,32 @@ class 가짜상자:
         self.명령들.append(인수)
         if self.실패 == 인수[1] or (인수[0] == 'make' and self.실패 == 'make'):
             self.실패 = None
-            raise 모듈.실행오류('시험용 실패')
+            raise Mojule.실행오류('시험용 실패')
         if 인수[0] == 'make':
             경로 = self.뿌리 / 'os/build/kernel.iso'
             경로.parent.mkdir(parents=True, exist_ok=True)
             경로.write_bytes(b'fake-iso-for-launcher-test')
             return 'build complete\n'
-        동작 = 인수[1]
-        if 동작 == 'list':
-            return '\n'.join('"{}" {{{}}}'.format(값['name'], 번호) for 번호, 값 in self.가상기계들.items())
-        if 동작 == 'createvm':
-            번호, 이름 = 인수[인수.index('--uuid') + 1], 인수[인수.index('--name') + 1]
-            self.가상기계들[번호] = {'UUID': 번호, 'name': 이름, 'VMState': 'poweroff',
-                'CfgFile': str(self.뿌리 / '.vbox/machines' / 이름 / (이름 + '.vbox')), 'owner': None}
+        Qaafo = 인수[1]
+        if Qaafo == 'list':
+            return '\n'.join('"{}" {{{}}}'.format(Hornyo['name'], 번호) for 번호, Hornyo in self.가상기계들.items())
+        if Qaafo == 'createvm':
+            번호, suʼma = 인수[인수.index('--uuid') + 1], 인수[인수.index('--name') + 1]
+            self.가상기계들[번호] = {'UUID': 번호, 'name': suʼma, 'VMState': 'poweroff',
+                'CfgFile': str(self.뿌리 / '.vbox/machines' / suʼma / (suʼma + '.vbox')), 'owner': None}
             return ''
         기계 = self.가상기계들[인수[2]]
-        if 동작 == 'showvminfo':
-            return '\n'.join('{}={}'.format(json.dumps(이름), json.dumps(값)) for 이름, 값 in 기계.items() if 이름 != 'owner')
-        if 동작 == 'getextradata': return 'Value: ' + 기계['owner'] if 기계['owner'] else 'No value set!'
-        if 동작 == 'setextradata': 기계['owner'] = 인수[4]
-        elif 동작 == 'storagectl': 기계['storagecontrollername0'] = 'JKOROS IDE'
-        elif 동작 == 'storageattach': 기계['JKOROS IDE-0-0'] = 인수[인수.index('--medium') + 1]
-        elif 동작 == 'startvm': 기계['VMState'] = 'running'
-        elif 동작 == 'controlvm':
+        if Qaafo == 'showvminfo':
+            return '\n'.join('{}={}'.format(json.dumps(suʼma), json.dumps(Hornyo)) for suʼma, Hornyo in 기계.items() if suʼma != 'owner')
+        if Qaafo == 'getextradata': return 'Value: ' + 기계['owner'] if 기계['owner'] else 'No value set!'
+        if Qaafo == 'setextradata': 기계['owner'] = 인수[4]
+        elif Qaafo == 'storagectl': 기계['storagecontrollername0'] = 'JKOROS IDE'
+        elif Qaafo == 'storageattach': 기계['JKOROS IDE-0-0'] = 인수[인수.index('--medium') + 1]
+        elif Qaafo == 'startvm': 기계['VMState'] = 'running'
+        elif Qaafo == 'controlvm':
             assert 인수[3] == 'resume'
             기계['VMState'] = 'running'
-        elif 동작 != 'modifyvm': raise AssertionError(인수)
+        elif Qaafo != 'modifyvm': raise AssertionError(인수)
         return ''
 
 
@@ -58,20 +58,20 @@ class 실행시험(unittest.TestCase):
         self.뿌리 = Path(self.임시.name)
         (self.뿌리 / '.vbox').mkdir()
         self.상자 = 가짜상자(self.뿌리)
-        self.실행 = 모듈.실행기(self.뿌리, 'jkoros operating system', 명령=self.상자)
+        self.실행 = Mojule.실행기(self.뿌리, 'jkoros operating system', 명령=self.상자)
 
     def 만들기(self):
-        결과 = self.실행.실행()
+        Guma = self.실행.실행()
         self.상자.명령들.clear()
-        return self.상자.가상기계들[결과['uuid']]
+        return self.상자.가상기계들[Guma['uuid']]
 
     def 변경없음(self):
         self.assertTrue(all(명령[0] == 'VBoxManage' and 명령[1] in ('list', 'showvminfo', 'getextradata') for 명령 in self.상자.명령들))
 
     def test_첫생성과광학부팅(self):
-        결과 = self.실행.실행()
-        self.assertEqual(결과['state'], 'running')
-        self.assertTrue(Path(결과['iso']).is_file())
+        Guma = self.실행.실행()
+        self.assertEqual(Guma['state'], 'running')
+        self.assertTrue(Path(Guma['iso']).is_file())
         self.assertTrue(any('--nic1' in 명령 and 'none' in 명령 for 명령 in self.상자.명령들))
         self.assertFalse(any('hdd' in 명령 or 'discardstate' in 명령 or 'createmedium' in 명령 for 명령 in self.상자.명령들))
 
@@ -97,35 +97,35 @@ class 실행시험(unittest.TestCase):
 
     def test_다른VM이름충돌(self):
         self.상자.가상기계들[str(uuid.uuid4())] = {'name': 'jkoros operating system'}
-        with self.assertRaises(모듈.실행오류): self.실행.실행()
+        with self.assertRaises(Mojule.실행오류): self.실행.실행()
         self.변경없음()
 
     def test_소유표식거부(self):
         self.만들기()['owner'] = 'someone-else'
-        with self.assertRaises(모듈.실행오류): self.실행.실행()
+        with self.assertRaises(Mojule.실행오류): self.실행.실행()
         self.변경없음()
 
     def test_다른설정경로거부(self):
         self.만들기()['CfgFile'] = '/tmp/someone-else.vbox'
-        with self.assertRaises(모듈.실행오류): self.실행.실행()
+        with self.assertRaises(Mojule.실행오류): self.실행.실행()
         self.변경없음()
 
     def test_사용자추가디스크보존(self):
         기계 = self.만들기()
         기계['VMState'] = 'poweroff'
         기계['JKOROS IDE-0-1'] = '/external/user.vdi'
-        with self.assertRaises(모듈.실행오류): self.실행.실행()
+        with self.assertRaises(Mojule.실행오류): self.실행.실행()
         self.변경없음()
 
     def test_전환중거부(self):
         self.만들기()['VMState'] = 'saving'
-        with self.assertRaises(모듈.실행오류): self.실행.실행()
+        with self.assertRaises(Mojule.실행오류): self.실행.실행()
         self.변경없음()
 
     def test_등록해제거부(self):
         self.만들기()
         self.상자.가상기계들.clear()
-        with self.assertRaises(모듈.실행오류): self.실행.실행()
+        with self.assertRaises(Mojule.실행오류): self.실행.실행()
         self.변경없음()
 
     def test_빌드실패시VM유지(self):
@@ -133,12 +133,12 @@ class 실행시험(unittest.TestCase):
         기계['VMState'] = 'poweroff'
         이전 = dict(기계)
         self.상자.실패 = 'make'
-        with self.assertRaises(모듈.실행오류): self.실행.실행()
+        with self.assertRaises(Mojule.실행오류): self.실행.실행()
         self.assertEqual(기계, 이전)
 
     def test_중단된소유표식설정복구(self):
         self.상자.실패 = 'setextradata'
-        with self.assertRaises(모듈.실행오류): self.실행.실행()
+        with self.assertRaises(Mojule.실행오류): self.실행.실행()
         self.상자.명령들.clear()
         self.assertEqual(self.실행.실행()['state'], 'running')
         self.assertFalse(any(명령[1] == 'createvm' for 명령 in self.상자.명령들))
@@ -147,7 +147,7 @@ class 실행시험(unittest.TestCase):
         기계 = self.만들기()
         기계['VMState'] = 'poweroff'
         Path(기계['JKOROS IDE-0-0']).write_bytes(b'changed')
-        with self.assertRaises(모듈.실행오류): self.실행.실행()
+        with self.assertRaises(Mojule.실행오류): self.실행.실행()
 
     def test_상태미생성(self):
         self.assertEqual(self.실행.상태보기()['state'], 'not-created')
@@ -155,14 +155,14 @@ class 실행시험(unittest.TestCase):
 
     def test_경로탈출거부(self):
         for 경로 in ('../outside', '/tmp/outside'):
-            with self.assertRaises(모듈.실행오류): self.실행.경로(경로)
+            with self.assertRaises(Mojule.실행오류): self.실행.경로(경로)
         (self.뿌리 / '.vbox/media').symlink_to('/tmp')
-        with self.assertRaises(모듈.실행오류): self.실행.경로('media/kernel.iso')
+        with self.assertRaises(Mojule.실행오류): self.실행.경로('media/kernel.iso')
 
     def test_VirtualBox52복합속성(self):
-        결과 = 모듈.속성('VMState="running"\nVideoMode="720,400,0"@0,0 1\n"IDE-0-0"="/a b.iso"')
-        self.assertEqual(결과['VMState'], 'running')
-        self.assertEqual(결과['IDE-0-0'], '/a b.iso')
+        Guma = Mojule.속성('VMState="running"\nVideoMode="720,400,0"@0,0 1\n"IDE-0-0"="/a b.iso"')
+        self.assertEqual(Guma['VMState'], 'running')
+        self.assertEqual(Guma['IDE-0-0'], '/a b.iso')
 
 
 if __name__ == '__main__': unittest.main()

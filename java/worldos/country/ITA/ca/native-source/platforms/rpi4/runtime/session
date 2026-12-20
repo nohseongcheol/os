@@ -28,5 +28,5 @@ window_manager=$!
 cd /home/user/workspace
 /usr/local/bin/jkoros-terminal &
 java -Dawt.useSystemAAFontSettings=on -Dswing.aatext=true \
-    -cp /opt/jkoros/lib/한국어자바.jar Català.자바.àrea_de_treball &
+    -cp /opt/jkoros/lib/한국어자바.jar Català.Java.àrea_de_treball &
 wait "$window_manager"

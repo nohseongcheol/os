@@ -3,7 +3,7 @@ package ഖത്തർ.JQatOS.കെര്_ണല്;
 
 import ഖത്തർ.JQatOS.기억공간.മെമ്മറി_മാനേജര്;
 import ഖത്തർ.JQatOS.기억공간.പേജ്_മാനേജര്;
-import ഖത്തർ.JQatOS.입력.입력관리자;
+import ഖത്തർ.JQatOS.ഇന്പുട്ട്.입력관리자;
 import ഖത്തർ.JQatOS.작업.പ്രോസസ്_മൂല്യം;
 import ഖത്തർ.JQatOS.작업.ഷെഡ്യൂളർ;
 import ഖത്തർ.JQatOS.체계호출.체계호출;

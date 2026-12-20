@@ -21,15 +21,15 @@ public final class קשר {
         } catch (java.io.IOException שגיאה) { throw המר_חריגה.קלט_פלט(שגיאה); }
         catch (RuntimeException שגיאה) { throw המר_חריגה.לבצע_פקודה(שגיאה); }
     }
-    public void פסק_זמן(int 밀리초) throws קלט_פלט_חריגה {
-        try { תקן_ספריה_גשר.setSoTimeout(밀리초);
+    public void פסק_זמן(int אלפית_שנייה) throws קלט_פלט_חריגה {
+        try { תקן_ספריה_גשר.setSoTimeout(אלפית_שנייה);
         } catch (java.io.IOException שגיאה) { throw המר_חריגה.קלט_פלט(שגיאה); }
         catch (RuntimeException שגיאה) { throw המר_חריגה.לבצע_פקודה(שגיאה); }
     }
     public int מספר_יציאה() { return תקן_ספריה_גשר.getPort(); }
     public int מקומי_מספר_יציאה() { return תקן_ספריה_גשר.getLocalPort(); }
     public boolean מערכות_מידע_נסגר() { return תקן_ספריה_גשר.isClosed(); }
-    public boolean 연결됨() { return תקן_ספריה_גשר.isConnected(); }
+    public boolean מחובר() { return תקן_ספריה_גשר.isConnected(); }
     public void סגירה() throws קלט_פלט_חריגה {
         try { תקן_ספריה_גשר.close();
         } catch (java.io.IOException שגיאה) { throw המר_חריגה.קלט_פלט(שגיאה); }

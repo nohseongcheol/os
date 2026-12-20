@@ -31,7 +31,7 @@ def overiť_cesta(Názov, inštalácia_cesta=True):
     if '\\' in Názov or any(ord(znak_VALUE) < 32 or ord(znak_VALUE) == 127 for znak_VALUE in Názov):
         raise ValueError('잘못된 zväzok Cesta 문자')
     if inštalácia_cesta and (len(('/lib/' + Názov).encode()) > 63 or Názov in ('Slovenský.py', 'zväzok.py')):
-        raise ValueError('zväzok Cesta 제한 또는 predvolená_hodnota knižnica 충돌: ' + Názov)
+        raise ValueError('zväzok Cesta Ohraničenie 또는 predvolená_hodnota knižnica 충돌: ' + Názov)
     return Názov
 
 
@@ -43,7 +43,7 @@ def 압축풀기(Súbor_položka_názov, údaje, Názov, verzia_VALUE):
         if Cesta in 파일들:
             raise ValueError('중복 zväzok Cesta: ' + Cesta)
         if len(obsah_VALUE) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + Cesta)
+            raise ValueError('파일당 16 KiB Ohraničenie 초과: ' + Cesta)
         obsah_VALUE.decode('utf-8')
         파일들[Cesta] = obsah_VALUE
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def 압축풀기(Súbor_položka_názov, údaje, Názov, verzia_VALUE):
         with zipfile.ZipFile(io.BytesIO(údaje)) as zväzok:
             항목들 = zväzok.infolist()
             if len(항목들) > 256 or sum(položka_VALUE.file_size for položka_VALUE in 항목들) > 1048576:
-                raise ValueError('Archív_VALUE vydať_Úložisko Veľkosť 제한 초과')
+                raise ValueError('Archív_VALUE vydať_Úložisko Veľkosť Ohraničenie 초과')
             prípad_Zoznam = [položka_VALUE for položka_VALUE in 항목들 if položka_VALUE.filename.endswith('.dist-info/WHEEL')]
             if len(prípad_Zoznam) != 1:
                 raise ValueError('wheel prípad_VALUE 명세가 필요합니다.')
@@ -63,7 +63,7 @@ def 압축풀기(Súbor_položka_názov, údaje, Názov, verzia_VALUE):
                 Cesta = položka_VALUE.filename.rstrip('/')
                 overiť_cesta(Cesta, False)
                 if (položka_VALUE.external_attr >> 16) & 0o170000 == 0o120000:
-                    raise ValueError('심볼릭 링크는 설치할 수 없습니다.')
+                    raise ValueError('심볼릭 링크는 설치할 číslo 없습니다.')
                 if položka_VALUE.filename.endswith('/'):
                     continue
                 if '.dist-info/' in Cesta:
@@ -83,7 +83,7 @@ def 압축풀기(Súbor_položka_názov, údaje, Názov, verzia_VALUE):
                 položka_COUNT_8f7753a1 += 1
                 celkovo_zmeniť_veľkosť += položka_VALUE.size
                 if položka_COUNT_8f7753a1 > 256 or celkovo_zmeniť_veľkosť > 1048576:
-                    raise ValueError('Archív_VALUE vydať_Úložisko Veľkosť 제한 초과')
+                    raise ValueError('Archív_VALUE vydať_Úložisko Veľkosť Ohraničenie 초과')
                 overiť_cesta(položka_VALUE.name, False)
                 부분들 = položka_VALUE.name.split('/')
                 뿌리들.add(부분들[0])
@@ -104,10 +104,10 @@ def 압축풀기(Súbor_položka_názov, údaje, Názov, verzia_VALUE):
     else:
         raise ValueError('순수 Python wheel 또는 micropython-* zdroj_strom 배포형이 필요합니다.')
     if not 파일들 or len(명세들) != 1:
-        raise ValueError('소스와 배포 메타데이터가 필요합니다.')
+        raise ValueError('소스와 Rozloženie 메타데이터가 필요합니다.')
     명세 = email.parser.Parser().parsestr(명세들[0])
     if analyzovať_požiadavka(명세.get('Name', ''))[0] != Názov or 명세.get('Version') != verzia_VALUE:
-        raise ValueError('배포 메타데이터의 Názov·버전 불일치')
+        raise ValueError('Rozloženie 메타데이터의 Názov·버전 불일치')
     if 명세.get_all('Requires-Dist') or 명세.get_all('Requires'):
         raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다. 의존성 없는 호환 꾸러미를 사용하십시오.')
     return 파일들
@@ -115,13 +115,13 @@ def 압축풀기(Súbor_položka_názov, údaje, Názov, verzia_VALUE):
 
 def 웹읽기(adresa, 한도):
     if not adresa.startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-        raise ValueError('PyPI HTTPS 배포 주소만 허용합니다.')
+        raise ValueError('PyPI HTTPS Rozloženie 주소만 허용합니다.')
     with urllib.request.urlopen(adresa, timeout=30) as odozva:
         if not odozva.geturl().startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-            raise ValueError('예상하지 않은 배포 adresa premiestniť_VALUE')
+            raise ValueError('예상하지 않은 Rozloženie adresa premiestniť_VALUE')
         údaje = odozva.read(한도 + 1)
     if len(údaje) > 한도:
-        raise ValueError('배포 Súbor Veľkosť 제한 초과')
+        raise ValueError('Rozloženie Súbor Veľkosť Ohraničenie 초과')
     return údaje
 
 
@@ -150,7 +150,7 @@ class zväzok_odkladací_priestor:
             LOG_RECORD = json.loads(LOG_cesta.read_text())
             údaje = 배포경로.read_bytes()
             if hashlib.sha256(údaje).hexdigest() != LOG_RECORD['sha256']:
-                raise ValueError('저장된 배포 파일의 SHA-256 불일치')
+                raise ValueError('저장된 Rozloženie 파일의 SHA-256 불일치')
         else:
             if 자신.Informačné_systémy_Offline:
                 raise ValueError('Informačné_systémy_Offline 저장소에 없는 zväzok: ' + požiadavka)
@@ -162,11 +162,11 @@ class zväzok_odkladací_priestor:
             if not 후보 and Názov.startswith('micropython-'):
                 후보 = [položka_VALUE for položka_VALUE in Systémové_informácie['urls'] if not položka_VALUE.get('yanked') and položka_VALUE['filename'].endswith('.tar.gz')]
             if not 후보:
-                raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
+                raise ValueError('지원되는 순수 Python Rozloženie 파일이 없습니다.')
             výber_VALUE = 후보[0]
             údaje = 웹읽기(výber_VALUE['url'], 4194304)
             if hashlib.sha256(údaje).hexdigest() != výber_VALUE['digests']['sha256']:
-                raise ValueError('PyPI 배포 Súbor SHA-256 불일치')
+                raise ValueError('PyPI Rozloženie Súbor SHA-256 불일치')
             LOG_RECORD = {'name': Názov, 'version': Systémové_informácie['info']['version'], 'filename': výber_VALUE['filename'],
                     'url': výber_VALUE['url'], 'sha256': výber_VALUE['digests']['sha256']}
             # 검사가 끝나기 전에는 저장하지 않는다.
@@ -226,7 +226,7 @@ def Spustiť_2():
     analyzátor_48ee4b1b.add_argument('--port', type=int, default=8027)
     analyzátor_48ee4b1b.add_argument('--cache', type=Path, default=akcia_koreň/'build/pip-cache')
     analyzátor_48ee4b1b.add_argument('--offline', action='store_true')
-    analyzátor_48ee4b1b.add_argument('--fetch', help='Vykonať_príkaz 없이 호환 배포 파일을 내려받아 검사·Store_VALUE')
+    analyzátor_48ee4b1b.add_argument('--fetch', help='Vykonať_príkaz 없이 호환 Rozloženie 파일을 내려받아 검사·Store_VALUE')
     Argumenty = analyzátor_48ee4b1b.parse_args()
     if Argumenty.fetch:
         údaje = zväzok_odkladací_priestor(Argumenty.cache, Argumenty.offline).Pripraviť(Argumenty.fetch)

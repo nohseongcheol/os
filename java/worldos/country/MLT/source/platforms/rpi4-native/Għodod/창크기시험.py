@@ -73,12 +73,12 @@ def 창크기시험(너비, 높이, miżura_mogħdija):
                 assert żona_VALUE == 너비*높이, żona_VALUE
                 return tpinġija_VALUE
 
-    def ċekk_pel(koordinat_VALUE, 색):
+    def ċekk_pel(koordinat_VALUE, kulur):
         마감 = time.monotonic()+10
         while True:
             tpinġija_VALUE = bitmap_IMAGE()
-            if tpinġija_VALUE.getpixel(koordinat_VALUE) == 색: return tpinġija_VALUE
-            if time.monotonic() > 마감: raise AssertionError((koordinat_VALUE, tpinġija_VALUE.getpixel(koordinat_VALUE), 색))
+            if tpinġija_VALUE.getpixel(koordinat_VALUE) == kulur: return tpinġija_VALUE
+            if time.monotonic() > 마감: raise AssertionError((koordinat_VALUE, tpinġija_VALUE.getpixel(koordinat_VALUE), kulur))
 
     def tella_Fajls(isem, data): trasferiment_VALUE.storbinary('STOR '+isem, io.BytesIO(data))
 
@@ -96,8 +96,8 @@ def 창크기시험(너비, 높이, miżura_mogħdija):
         mill_bogħod_VALUE.sendall(b'\0\0\0\0'+struct.pack('>BBBBHHHBBB3x', 32, 24, 0, 1, 255, 255, 255, 16, 8, 0))
         mill_bogħod_VALUE.sendall(struct.pack('>BBHii', 2, 0, 2, 0, -239))
         ċekk_pel((너비-1, 높이-1), (24, 32, 48))
-        def 숨고르기(초=.25):
-            끝=time.monotonic()+초
+        def 숨고르기(sekonda=.25):
+            끝=time.monotonic()+sekonda
             while time.monotonic()<끝:
                 for avveniment,_ in selettur_a916db4e.select(.02):
                     data=avveniment.fileobj.read(65536)
@@ -112,27 +112,27 @@ def 창크기시험(너비, 높이, miżura_mogħdija):
             ċekk_pel((tieqa[0],tieqa[1]),(32,80,144))
             tpinġija_VALUE=ċekk_pel((tieqa[0]+tieqa[2]-1,tieqa[1]+tieqa[3]-1),(39,49,64))
             return tpinġija_VALUE
-        def 모서리(방향):
-            return (tieqa[0]+(3 if 방향 in (1,3) else tieqa[2]-4),tieqa[1]+(3 if 방향<=2 else tieqa[3]-4))
-        def rridimensjona_dreggja(방향,차이,buttuna=1):
-            가,세=모서리(방향);가리키기(가,세,0);숨고르기()
+        def 모서리(direzzjoni):
+            return (tieqa[0]+(3 if direzzjoni in (1,3) else tieqa[2]-4),tieqa[1]+(3 if direzzjoni<=2 else tieqa[3]-4))
+        def rridimensjona_dreggja(direzzjoni,차이,buttuna=1):
+            가,세=모서리(direzzjoni);가리키기(가,세,0);숨고르기()
             # 대각선 양방향 화살표의 흰 선과 반대 방향의 빈 점을 확인한다.
-            흰점=(가-7 if 방향 in (1,4) else 가+7,세-7)
+            흰점=(가-7 if direzzjoni in (1,4) else 가+7,세-7)
             ċekk_pel(흰점,(255,255,255))
             가리키기(가,세,buttuna)
             끝가=max(0,min(너비-1,가+차이[0]));ttermina_Vertikali=max(0,min(높이-1,세+차이[1]))
             가리키기(끝가,ttermina_Vertikali,buttuna);가리키기(끝가,ttermina_Vertikali,0);숨고르기()
             if buttuna==1:
                 LEFT_VALUE,위,폭,tul_VALUE=tieqa;RIGHT_VALUE,아래=LEFT_VALUE+폭,위+tul_VALUE
-                if 방향 in (1,3):LEFT_VALUE=max(0,min(RIGHT_VALUE-360,LEFT_VALUE+끝가-가))
+                if direzzjoni in (1,3):LEFT_VALUE=max(0,min(RIGHT_VALUE-360,LEFT_VALUE+끝가-가))
                 else:RIGHT_VALUE=max(LEFT_VALUE+360,min(너비,RIGHT_VALUE+끝가-가))
-                if 방향<=2:위=max(34,min(아래-216,위+ttermina_Vertikali-세))
+                if direzzjoni<=2:위=max(34,min(아래-216,위+ttermina_Vertikali-세))
                 else:아래=max(위+216,min(높이,아래+ttermina_Vertikali-세))
                 tieqa[:]=[LEFT_VALUE,위,RIGHT_VALUE-LEFT_VALUE,아래-위]
         vverifika_daqqas();assert pointer_moħbi[0]
         rridimensjona_dreggja(4,(-100,-60),4);vverifika_daqqas() # RIGHT 버튼은 크기를 바꾸지 않는다.
-        for 방향,차이 in ((4,(-120,-80)),(1,(24,16)),(2,(40,16)),(3,(24,32))):
-            rridimensjona_dreggja(방향,차이);vverifika_daqqas()
+        for direzzjoni,차이 in ((4,(-120,-80)),(1,(24,16)),(2,(40,16)),(3,(24,32))):
+            rridimensjona_dreggja(direzzjoni,차이);vverifika_daqqas()
         # 입력 중인 긴 한글 명령은 줄바꿈/가로 스크롤과 무관하게 그대로 실행된다.
         긴글='크기가 바뀌어도 입력한 한글 명령이 그대로 남습니다 '*3
         ibgħat_SMS("echo '"+긴글+"'");숨고르기()

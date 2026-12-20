@@ -23,9 +23,9 @@ class 자료읽기:
     def 읽기(자신, 길이):
         if 길이 < 0 or 자신.위치 + 길이 > len(자신.자료):
             raise 컴파일오류('잘린 클래스 또는 명령 자료')
-        결과 = 자신.자료[자신.위치:자신.위치 + 길이]
+        arzultà = 자신.자료[자신.위치:자신.위치 + 길이]
         자신.위치 += 길이
-        return 결과
+        return arzultà
 
     def 수(자신, 형식):
         return struct.unpack('>' + 형식, 자신.읽기(struct.calcsize('>' + 형식)))[0]
@@ -50,22 +50,22 @@ class 클래스:
         while 번호 < 개수:
             종류 = 읽개.수('B')
             if 종류 == 1:
-                값 = 수정유티에프해독(읽개.읽기(읽개.수('H')))
+                Valor = 수정유티에프해독(읽개.읽기(읽개.수('H')))
             elif 종류 == 3:
-                값 = 읽개.수('i')
+                Valor = 읽개.수('i')
             elif 종류 == 4:
-                값 = 읽개.읽기(4)
+                Valor = 읽개.읽기(4)
             elif 종류 in (5, 6):
-                값 = 읽개.읽기(8)
+                Valor = 읽개.읽기(8)
             elif 종류 in (7, 8, 16):
-                값 = 읽개.수('H')
+                Valor = 읽개.수('H')
             elif 종류 in (9, 10, 11, 12, 18):
-                값 = (읽개.수('H'), 읽개.수('H'))
+                Valor = (읽개.수('H'), 읽개.수('H'))
             elif 종류 == 15:
-                값 = (읽개.수('B'), 읽개.수('H'))
+                Valor = (읽개.수('B'), 읽개.수('H'))
             else:
                 raise 컴파일오류('지원하지 않는 상수 종류: {}'.format(종류))
-            자신.상수[번호] = (종류, 값)
+            자신.상수[번호] = (종류, Valor)
             번호 += 2 if 종류 in (5, 6) else 1
         자신.접근 = 읽개.수('H')
         자신.Nòm = 자신.클래스명(읽개.수('H'))
@@ -90,34 +90,34 @@ class 클래스:
         return 자신.클래스명(소유), 자신.문자(Nòm), 자신.문자(형식)
 
     def 속성읽기(자신, 읽개):
-        결과 = {}
+        arzultà = {}
         for _ in range(읽개.수('H')):
             Nòm = 자신.문자(읽개.수('H'))
-            결과[Nòm] = 읽개.읽기(읽개.수('I'))
-        return 결과
+            arzultà[Nòm] = 읽개.읽기(읽개.수('I'))
+        return arzultà
 
     def 멤버읽기(자신, 읽개):
-        결과 = []
+        arzultà = []
         for _ in range(읽개.수('H')):
             접근 = 읽개.수('H')
             Nòm = 자신.문자(읽개.수('H'))
             형식 = 자신.문자(읽개.수('H'))
-            결과.append((접근, Nòm, 형식, 자신.속성읽기(읽개)))
-        return 결과
+            arzultà.append((접근, Nòm, 형식, 자신.속성읽기(읽개)))
+        return arzultà
 
 
 def 형식읽기(문자열):
-    결과 = []
+    arzultà = []
     위치 = 0
     while 위치 < len(문자열):
         for 형식 in ('Ljava/lang/String;', '[I', 'I', 'Z', 'B', 'C', 'S', 'V'):
             if 문자열.startswith(형식, 위치):
-                결과.append(형식)
+                arzultà.append(형식)
                 위치 += len(형식)
                 break
         else:
             raise 컴파일오류('지원하지 않는 자료형: ' + 문자열)
-    return 결과
+    return arzultà
 
 
 def 함수형식(서술):

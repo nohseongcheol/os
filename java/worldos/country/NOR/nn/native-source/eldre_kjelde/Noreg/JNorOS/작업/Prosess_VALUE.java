@@ -67,10 +67,10 @@ public final class Prosess_VALUE {
         app_pause = 새끝;
     }
 
-    public void 실행문맥설정(int START_ADDRESS, String[] parameter_argument, String[] 환경) {
+    public void 실행문맥설정(int START_ADDRESS, String[] parameter_argument, String[] Omgivnadar) {
         실행시작주소 = START_ADDRESS;
         실행인자 = parameter_argument.clone();
-        환경값 = 환경.clone();
+        환경값 = Omgivnadar.clone();
     }
 
     public int 실행시작주소() { return 실행시작주소; }

@@ -1,5 +1,5 @@
 #include "../명명/기계연결이름.h"
-// AOT 슬롯은 uintptr_t. Java 도구의 Датотека/출력/인수는 모두 EL0 SVC를 거친다.
+// AOT 슬롯은 uintptr_t. Java 도구의 Датотека/излезен_податок/인수는 모두 EL0 SVC를 거친다.
 #include "호출.h"
 #include "java-resources.h"
 #include "пакет.h"
@@ -238,3 +238,28 @@ static uint32_t 바이트순서뒤집기(uint32_t ставка_COUNT) { return (
     for(машина_Word 순번=0;순번<ставка_COUNT;순번++){unsigned знак_кодирање=원본주소[순번+1];if(знак_кодирање>=0xd800&&знак_кодирање<=0xdbff&&순번+1<ставка_COUNT){unsigned 낮은값=원본주소[++순번+1];if(낮은값<0xdc00||낮은값>0xdfff)return (uint32_t)-22;знак_кодирање=0x10000+((знак_кодирање-0xd800)<<10)+낮은값-0xdc00;}if(внес_COUNT==127)return (uint32_t)-22;податоци[внес_COUNT++]=знак_кодирање;}
     return (uint32_t)사용자호출(21,идентификатор_VALUE,(машина_Word)податоци,внес_COUNT,0,0,0);
 }
+
+extern __typeof__(алатка_Stream) tool_stream __attribute__((alias("алатка_Stream")));
+extern __typeof__(алатка_ГУИ) tool_gui __attribute__((alias("алатка_ГУИ")));
+extern __typeof__(алатка_ГУИ_СМС) tool_gui_text __attribute__((alias("алатка_ГУИ_СМС")));
+extern __typeof__(алатка_ПОВРЗИ) tool_connect __attribute__((alias("алатка_ПОВРЗИ")));
+extern __typeof__(алатка_УДП_испрати) tool_udp_send __attribute__((alias("алатка_УДП_испрати")));
+extern __typeof__(алатка_УДП_испрати_адреса) tool_udp_send_address __attribute__((alias("алатка_УДП_испрати_адреса")));
+extern __typeof__(алатка_УДП_отвори) tool_udp_open __attribute__((alias("алатка_УДП_отвори")));
+extern __typeof__(алатка_УДП_порта) tool_udp_port __attribute__((alias("алатка_УДП_порта")));
+extern __typeof__(алатка_аргумент) tool_argument __attribute__((alias("алатка_аргумент")));
+extern __typeof__(алатка_графика_почекај) tool_graphics_wait __attribute__((alias("алатка_графика_почекај")));
+extern __typeof__(алатка_запиши) tool_write __attribute__((alias("алатка_запиши")));
+extern __typeof__(алатка_запиши_бајт) tool_write_byte __attribute__((alias("алатка_запиши_бајт")));
+extern __typeof__(алатка_затвори) tool_close __attribute__((alias("алатка_затвори")));
+extern __typeof__(алатка_знак) tool_character __attribute__((alias("алатка_знак")));
+extern __typeof__(алатка_отвори) tool_open __attribute__((alias("алатка_отвори")));
+extern __typeof__(도구밀리초) tool_millis __attribute__((alias("도구밀리초")));
+extern __typeof__(도구바이트읽기) tool_read_byte __attribute__((alias("도구바이트읽기")));
+extern __typeof__(도구분류) tool_kind __attribute__((alias("도구분류")));
+extern __typeof__(도구사각형) tool_rectangle __attribute__((alias("도구사각형")));
+extern __typeof__(도구인수개수) tool_argc __attribute__((alias("도구인수개수")));
+extern __typeof__(도구읽기) tool_read __attribute__((alias("도구읽기")));
+extern __typeof__(도구전문받기) tool_udp_recv __attribute__((alias("도구전문받기")));
+extern __typeof__(도구출력) tool_print __attribute__((alias("도구출력")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

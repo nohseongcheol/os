@@ -10,12 +10,12 @@ import subprocess
 import sys
 import tempfile
 import time
-from 사용자통신시험 import 가상기계, 위치
+from 사용자통신시험 import 가상기계, pozisyoon
 
 
-def 편집(기계, 이름, 내용, 저장=True):
+def 편집(기계, noon, 내용, 저장=True):
     시작 = len(기계.기록)
-    기계.직렬.sendall(('edit ' + 이름 + '\n').encode())
+    기계.직렬.sendall(('edit ' + noon + '\n').encode())
     기계.기다림('...> ', 시작)
     for 줄 in 내용.splitlines():
         assert len(줄) <= 128
@@ -29,7 +29,7 @@ def 편집(기계, 이름, 내용, 저장=True):
 
 
 def 파일주소():
-    결과 = subprocess.check_output(['nm', '-n', str(위치 / 'build/kernel.elf')], universal_newlines=True)
+    결과 = subprocess.check_output(['nm', '-n', str(pozisyoon / 'build/kernel.elf')], universal_newlines=True)
     for 줄 in 결과.splitlines():
         if 줄.endswith(' ram_files'):
             return int(줄.split()[0], 16)
@@ -49,7 +49,7 @@ def 게스트파일(기계, 슬롯, 크기, 경로):
 
 
 def 실행시험(종류):
-    기계 = 가상기계(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, 망=False)
+    기계 = 가상기계(pozisyoon / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, 망=False)
     결과 = {}
     try:
         기계.명령('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
@@ -193,12 +193,12 @@ def 주코드(자료):
     assert 짧() == 0
     for 수 in range(짧()):
         짧()
-        이름 = 짧()
+        noon = 짧()
         짧()
         for 수 in range(짧()):
             속성 = 짧()
             크기 = 정()
-            if 문자들[이름] == b'main' and 문자들[속성] == b'Code':
+            if 문자들[noon] == b'main' and 문자들[속성] == b'Code':
                 return 위치값 + 8, struct.unpack_from('>I', 자료, 위치값 + 4)[0]
             위치값 += 크기
     raise AssertionError('main Code missing')
@@ -229,25 +229,25 @@ def 적재시험():
         자료[코드:코드 + 3] = b'\xa7\x00\x01'; 자료[코드 + 길이 - 1] = 177; 변형['BadJump'] = 자료
         자료 = bytearray(원본); 자료[코드:코드 + 길이] = bytes(길이)
         자료[코드] = 87; 자료[코드 + 길이 - 1] = 177; 변형['BadStack'] = 자료
-        # 이름 검사를 통과시켜 실제 실행 중의 스택 오류까지 검사한다.
+        # noon 검사를 통과시켜 실제 실행 중의 스택 오류까지 검사한다.
         변형['BadStack'] = 변형['BadStack'].replace(b'Imported', b'BadStack')
         항목 = ['Imported.class=' + str(폴더 / 'Imported.class'), 'Imported.java=' + str(원문)]
-        for 이름, 자료 in 변형.items():
-            경로 = 폴더 / (이름 + '.class'); 경로.write_bytes(자료)
-            항목.append(이름 + '.class=' + str(경로))
+        for noon, 자료 in 변형.items():
+            경로 = 폴더 / (noon + '.class'); 경로.write_bytes(자료)
+            항목.append(noon + '.class=' + str(경로))
         묶음 = 폴더 / 'build/java-files.bin'
-        subprocess.run([sys.executable, str(위치 / '도구/자바파일묶기.py'), '-o', str(묶음)] + 항목, check=True)
-        subprocess.run(['as', '--32', '-o', str(폴더 / 'user.o'), str(위치 / '부팅/사용자.s')], cwd=str(폴더), check=True)
+        subprocess.run([sys.executable, str(pozisyoon / '도구/자바파일묶기.py'), '-o', str(묶음)] + 항목, check=True)
+        subprocess.run(['as', '--32', '-o', str(폴더 / 'user.o'), str(pozisyoon / '부팅/사용자.s')], cwd=str(폴더), check=True)
         커널 = 폴더 / 'kernel.elf'
-        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/배치.ld'), '-o', str(커널),
-                        str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(폴더 / 'user.o'), str(위치 / 'build/apps.o')], check=True)
+        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(pozisyoon / '부팅/배치.ld'), '-o', str(커널),
+                        str(pozisyoon / 'build/boot.o'), str(pozisyoon / 'build/java.o'), str(폴더 / 'user.o'), str(pozisyoon / 'build/apps.o')], check=True)
         기계 = 가상기계(커널, 망=False)
         try:
             기계.명령('java Imported guest', ['from OpenJDK: 12', '\r\nu\r\n', '한글', 'Exit: 0'])
             기계.명령('cat Imported.java', ['int[] values = new int[3]'])
-            for 이름, 문구 in [('BadMagic', 'not a class file'), ('BadVer', 'supported class versions'),
+            for noon, 문구 in [('BadMagic', 'not a class file'), ('BadVer', 'supported class versions'),
                                  ('BadPool', 'constant pool limit'), ('BadJump', 'invalid branch target'), ('BadStack', 'operand stack underflow')]:
-                기계.명령('java ' + 이름, [문구, 'Exit: 1'])
+                기계.명령('java ' + noon, [문구, 'Exit: 1'])
                 기계.명령('java Imported again', ['from OpenJDK: 12', 'Exit: 0'])
             print('PASS: OpenJDK -> guest class loading, int arrays, UTF-8, malformed classes')
             return 기계.기록.decode('utf-8', 'replace')
@@ -261,4 +261,4 @@ if __name__ == '__main__':
     인수 = 해석.parse_args()
     결과 = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
     결과['import'] = 적재시험()
-    (위치 / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')
+    (pozisyoon / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')

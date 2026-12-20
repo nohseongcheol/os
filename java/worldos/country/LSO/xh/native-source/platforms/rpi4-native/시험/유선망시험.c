@@ -23,12 +23,12 @@ int 보드기계주소(unsigned char *idilesi){const unsigned char ixabiso[]={2,
 void netif_set_link_up(struct netif *isixhobo_ixabiso){isixhobo_ixabiso->flags|=NETIF_FLAG_LINK_UP;}
 void netif_set_link_down(struct netif *isixhobo_ixabiso){isixhobo_ixabiso->flags&=~NETIF_FLAG_LINK_UP;}
 err_t etharp_output(struct netif *isixhobo_ixabiso,struct pbuf *전문,const ip4_addr_t *idilesi){(void)isixhobo_ixabiso;(void)전문;(void)idilesi;return ERR_OK;}
-struct pbuf *pbuf_alloc(pbuf_layer ileya_indeksa,u16_t 수,pbuf_type 종류){
-    (void)ileya_indeksa;(void)종류;struct pbuf *iingcombolo=calloc(1,sizeof(*iingcombolo)+수);assert(iingcombolo);iingcombolo->payload=iingcombolo+1;iingcombolo->len=iingcombolo->tot_len=수;return iingcombolo;
+struct pbuf *pbuf_alloc(pbuf_layer ileya_indeksa,u16_t inamba,pbuf_type udidi){
+    (void)ileya_indeksa;(void)udidi;struct pbuf *iingcombolo=calloc(1,sizeof(*iingcombolo)+inamba);assert(iingcombolo);iingcombolo->payload=iingcombolo+1;iingcombolo->len=iingcombolo->tot_len=inamba;return iingcombolo;
 }
 u8_t pbuf_free(struct pbuf *iingcombolo){free(iingcombolo);return 1;}
-err_t pbuf_take(struct pbuf *iingcombolo,const void *원본,u16_t 수){assert(수<=iingcombolo->len);memcpy(iingcombolo->payload,원본,수);return ERR_OK;}
-u16_t pbuf_copy_partial(const struct pbuf *iingcombolo,void *indawo_ekuyiwa_kuyo_ixabiso,u16_t 수,u16_t Phumeza){assert(Phumeza+수<=iingcombolo->len);memcpy(indawo_ekuyiwa_kuyo_ixabiso,(char*)iingcombolo->payload+Phumeza,수);return 수;}
+err_t pbuf_take(struct pbuf *iingcombolo,const void *원본,u16_t inamba){assert(inamba<=iingcombolo->len);memcpy(iingcombolo->payload,원본,inamba);return ERR_OK;}
+u16_t pbuf_copy_partial(const struct pbuf *iingcombolo,void *indawo_ekuyiwa_kuyo_ixabiso,u16_t inamba,u16_t Phumeza){assert(Phumeza+inamba<=iingcombolo->len);memcpy(indawo_ekuyiwa_kuyo_ixabiso,(char*)iingcombolo->payload+Phumeza,inamba);return inamba;}
 static err_t yamkela_uqhagamshelo(struct pbuf *iingcombolo,struct netif *isixhobo_ixabiso){(void)isixhobo_ixabiso;assert(iingcombolo->len==60);assert(((unsigned char*)iingcombolo->payload)[0]==0x42);들어온수++;pbuf_free(iingcombolo);return ERR_OK;}
 int main(void){
     struct netif isixhobo_ixabiso;memset(&isixhobo_ixabiso,0,sizeof(isixhobo_ixabiso));isixhobo_ixabiso.input=yamkela_uqhagamshelo;
@@ -38,7 +38,7 @@ int main(void){
     assert(lungisa_eqhagamshelweyo_Inethiwekhi(&isixhobo_ixabiso)==ERR_OK);assert(eqhagamshelweyo_ixabiso.물리주소==1);
     assert(유선저장기(GENET_RX_DMA_CTRL)==0x20001&&유선저장기(GENET_TX_DMA_CTRL)==0x20001);
     assert(유선저장기(0x80c)==0x02010203&&유선저장기(0x810)==0x0405);
-    유선망살피기(&isixhobo_ixabiso);assert(netif_is_link_up(&isixhobo_ixabiso));assert(eqhagamshelweyo_ixabiso.속도==1000);
+    유선망살피기(&isixhobo_ixabiso);assert(netif_is_link_up(&isixhobo_ixabiso));assert(eqhagamshelweyo_ixabiso.amendu==1000);
     eqhagamshelweyo_ixabiso.생산=eqhagamshelweyo_ixabiso.소비=65534;유선저장기(GENET_TX_DMA_CONS_INDEX(16))=65534;
     struct pbuf *전문=pbuf_alloc(PBUF_RAW,40,PBUF_RAM);memset(전문->payload,0x42,40);
     for(unsigned 순번=0;순번<3;순번++){assert(전문보내기(&isixhobo_ixabiso,전문)==ERR_OK);유선저장기(GENET_TX_DMA_CONS_INDEX(16))=eqhagamshelweyo_ixabiso.생산;}
@@ -52,3 +52,5 @@ int main(void){
     물리작동=0;assert(물리전송(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));

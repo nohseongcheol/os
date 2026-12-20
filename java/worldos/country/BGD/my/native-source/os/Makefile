@@ -3,7 +3,7 @@ QEMU ?= qemu-system-i386
 AS ?= as
 LD ?= ld
 SOURCES := $(sort $(wildcard မူရင်းကုဒ်/*.java))
-COMPILER := ../compiler/미리번역.sh
+COMPILER := ../compiler/ကြိုတင်ပြုစု.sh
 COMPILER_SOURCES := $(wildcard ../compiler/Javaကိရိယာ/*)
 IP_CONFIG_TOOL := ../platforms/rpi4-native/tools/ip_config.py
 NET_ARGS ?= -netdev user,id=net0,$(shell $(PYTHON) $(IP_CONFIG_TOOL) --root .. --qemu) -device rtl8139,netdev=net0
@@ -46,10 +46,10 @@ $(foreach app,$(APP_NAMES),$(eval $(call APP_RULE,$(app))))
 build/posix-ready: FORCE
 	$(MAKE) -C ../posix-kor
 	mkdir -p build/apps
-	cp -u ../posix-kor/build/파일규약시험.elf build/apps/posixcheck.elf
+	cp -u ../posix-kor/build/ဖိုင်ဒွိစုံကြားခံစံစမ်းသပ်.elf build/apps/posixcheck.elf
 	cp -u ../posix-kor/build/ဒေတာစာစမ်းသပ်.elf build/apps/posixudp.elf
 	cp -u ../posix-kor/build/စံအဝင်စမ်းသပ်.elf build/apps/posixinput.elf
-	cp -u ../posix-kor/build/파일보존시험.elf build/apps/posixstore.elf
+	cp -u ../posix-kor/build/ဖိုင်တည်မြဲမှုစမ်းသပ်.elf build/apps/posixstore.elf
 
 $(POSIX_OBJECTS): build/posix-ready
 	@test -f $@

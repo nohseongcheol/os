@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* 한국어 자료형은 매크로 별칭이 아닌 독립된 구조체다.
- * 주소(住所)는 도착할 곳, 갈래는 주소 체계, 전문(電文)은 경계 있는 통신 자료다. */
+ * 주소(住所)는 도착할 곳, 갈래는 주소 sistema_operativu, 전문(電文)은 경계 있는 cumunicazione 자료다. */
 enum 통신상수 {
     인터넷주소갈래 = 2, 흐름통신 = 1, 전문통신 = 2,
     흐름전송규약 = 6, 전문전송규약 = 17,
@@ -57,10 +57,10 @@ int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
 #ifdef __cplusplus
 }
 #endif
-static inline uint16_t 망차례짧은수(uint16_t 값) { return (uint16_t)((값 >> 8) | (값 << 8)); }
-static inline uint32_t 망차례정수(uint32_t 값) { return ((값 & 255u) << 24) | ((값 & 0xff00u) << 8) | ((값 >> 8) & 0xff00u) | (값 >> 24); }
-static inline uint16_t 장치차례짧은수(uint16_t 값) { return 망차례짧은수(값); }
-static inline uint32_t 장치차례정수(uint32_t 값) { return 망차례정수(값); }
+static inline uint16_t 망차례짧은수(uint16_t Valore) { return (uint16_t)((Valore >> 8) | (Valore << 8)); }
+static inline uint32_t 망차례정수(uint32_t Valore) { return ((Valore & 255u) << 24) | ((Valore & 0xff00u) << 8) | ((Valore >> 8) & 0xff00u) | (Valore >> 24); }
+static inline uint16_t 장치차례짧은수(uint16_t Valore) { return 망차례짧은수(Valore); }
+static inline uint32_t 장치차례정수(uint32_t Valore) { return 망차례정수(Valore); }
 static inline uint16_t pk_htons(uint16_t x) { return 망차례짧은수(x); }
 static inline uint32_t pk_htonl(uint32_t x) { return 망차례정수(x); }
 #endif

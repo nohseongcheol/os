@@ -22,10 +22,10 @@ def Ustvari_oddaljen(pobuda_koren, prevajalnik_orodje, Arhiv_orodje, Nastavitve,
     Argumenti = Nastavitve + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', pobuda_koren / 'oddaljen_VALUE', '-I', Izpis, '-I', varen_lupina,
                     '-I', geslo_VALUE / 'inc', '-I', geslo_VALUE / 'src', '-isystem', '/usr/include/newlib']
-    def BIND_končna_točka(Ime, pot_Seznam, 접두):
+    def BIND_končna_točka(Ime, pot_Seznam, Predpona):
         목적들 = []
         for POT in pot_Seznam:
-            cilj_VALUE = Izpis / (접두 + POT.stem + '.o')
+            cilj_VALUE = Izpis / (Predpona + POT.stem + '.o')
             Izvedi_ukaz([prevajalnik_orodje] + Argumenti + ['-c', POT, '-o', cilj_VALUE])
             목적들.append(cilj_VALUE)
         with tempfile.TemporaryDirectory(dir=str(Izpis)) as 임시:

@@ -25,9 +25,9 @@ def Pokreni():
             Izvrši_naredba('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=KR_podaci/'tok_VALUE.elf'
         subprocess.check_call(['python3',str(set_razvojnih_alata/'compile.py'),str(set_razvojnih_alata/'examples/tok_VALUE.c'),'-o',str(실행파일)])
-        Izvrši_naredba('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        Izvrši_naredba('korean-python',akcija_korijen/'예제/한글코딩/인사.py',['--include',str(akcija_korijen/'예제/한글코딩/hrvatski.py')],'안녕하세요 누리')
-        Izvrši_naredba('guest-korean-javac',akcija_korijen/'예제/한글코딩/인사.java',[],'안녕하세요 · ukupni_zbroj_VALUE=42')
+        Izvrši_naredba('c-stream-queues',실행파일,[],'C posix-kor 연결형 komuniciranje PASS')
+        Izvrši_naredba('korean-python',akcija_korijen/'Primjeri/한글코딩/인사.py',['--include',str(akcija_korijen/'Primjeri/한글코딩/hrvatski.py')],'안녕하세요 누리')
+        Izvrši_naredba('guest-korean-javac',akcija_korijen/'Primjeri/한글코딩/인사.java',[],'안녕하세요 · ukupni_zbroj_VALUE=42')
         provjera_izvješće['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(KR_podaci/'report.json').write_text(json.dumps(provjera_izvješće,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':Pokreni()

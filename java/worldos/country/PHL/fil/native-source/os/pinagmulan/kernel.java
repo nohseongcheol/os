@@ -25,7 +25,7 @@ public final class kernel {
     public static void run() {
         SMS_Terminal.Ihanda();
         SMS_Terminal.sumulat("JKOROS NATIVE JAVA\n");
-        SMS_Terminal.sumulat("자바 기계어 kernel_VALUE run\n");
+        SMS_Terminal.sumulat("Java 기계어 kernel_VALUE run\n");
         if (device_VALUE.부팅표식() != 0x2badb002) {
             SMS_Terminal.sumulat("BAD MULTIBOOT MAGIC\n");
             device_VALUE.정지();

@@ -35,7 +35,7 @@ def 시작():
     글꼴자료 = (기준 / 'vendor/terminal-font.bin').read_bytes()
     if len(글꼴자료) != 65616 * 32 or hashlib.sha256(글꼴자료).hexdigest() != 글꼴정보['sha256']:
         raise SystemExit('터미널 글꼴 크기/SHA256 불일치')
-    공개목록 = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.입력', 'java_task': '핵심.작업', 'jfs_path_start': '기억파일.경로시작',
+    공개목록 = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.inndata', 'java_task': '핵심.작업', 'jfs_path_start': '기억파일.경로시작',
                'jfs_path_byte': '기억파일.경로바이트', 'jfs_open': '기억파일.열기',
                'jfs_read': '기억파일.읽기', 'jfs_write': '기억파일.쓰기',
                'jfs_seek': '기억파일.옮기기', 'jfs_close': '기억파일.Lukk',
@@ -46,7 +46,7 @@ def 시작():
         'jdraw_height': '화면합성.높이얻기', 'jdraw_count_low': '화면합성.기록아래얻기',
         'jdraw_count_high': '화면합성.기록위얻기', 'jdraw_clip': '화면합성.범위',
         'jdraw_clip_value': '화면합성.범위값', 'jdraw_begin': '화면합성.시작',
-        'jdraw_end': '화면합성.마침', 'jdraw_pixel': '화면합성.화소',
+        'jdraw_end': '화면합성.마침', 'jdraw_pixel': '화면합성.piksel',
         'jdraw_rectangle': '화면합성.사각그림', 'jdraw_pointer': '화면합성.포인터'})
     공개목록.update({'jfs_mkdir': '기억파일.폴더만들기', 'jfs_rmdir': '기억파일.폴더지우기', 'jfs_kind': '기억파일.항목종류'})
     공개목록.update({'jnet_socket': '되돌림망.만들기', 'jnet_bind': '되돌림망.묶기',
@@ -97,7 +97,7 @@ def 시작():
         실행([번역기] + 원본설정 + 추가영역 + 포함인수 + ['-c', 원본자료, '-o', 빌드경로 / 출력결과])
     실행([묶음도구, 'rcs', 빌드경로 / 'libposix-kor-arm64.a', 빌드경로 / 'posix.o'])
     실행([연결편집기, '--gc-sections', '-T', 기준 / '부팅/배치.ld', '-Map', 빌드경로 / 'kernel.map', '-o', 빌드경로 / 'kernel.elf'] +
-        [빌드경로 / 이름 for 이름 in ('entry.o', 'java.o', 'board.o', 'drawing.o', 'terminal.o', 'widgets.o', 'font.o', 'user.o', 'programs.o', 'cpp.o')] + ['--start-group', 빌드경로 / 'libposix-kor-arm64.a', 통신사용, 원격사용, 빌드경로 / 'remote/libassh.a', 빌드경로 / 'remote/libbearssl.a', '--end-group'])
+        [빌드경로 / navn for navn in ('entry.o', 'java.o', 'board.o', 'drawing.o', 'terminal.o', 'widgets.o', 'font.o', 'user.o', 'programs.o', 'cpp.o')] + ['--start-group', 빌드경로 / 'libposix-kor-arm64.a', 통신사용, 원격사용, 빌드경로 / 'remote/libassh.a', 빌드경로 / 'remote/libbearssl.a', '--end-group'])
     실행([목적파일변환기, '-O', 'binary', 빌드경로 / 'kernel.elf', 빌드경로 / 'kernel8.img'])
     꾸러미명세 = {'target': 'raspberry-pi-4-bare-metal-aarch64', 'linux': False,
                 'java': 'static subset AOT through freestanding C',
@@ -134,8 +134,8 @@ def 시작():
                 'rdp': False,
                 'gui': 'four native terminal windows and Swing subset peers; guest VNC server with native input; optional QEMU VNC bridge',
                 'native_usb_input': False, 'full_swing': False, 'swing_subset': True, 'sha256': {}}
-    for 이름 in ('kernel8.img', 'kernel.elf', 'libposix-kor-arm64.a', 'libposix-kor-user.a', 'user/demo.elf', 'user/fault.elf', 'user/network.elf', 'user/java-tools.elf', 'user/python.elf', 'user/vi.elf', 'user/cc.elf'):
-        꾸러미명세['sha256'][이름] = hashlib.sha256((빌드경로 / 이름).read_bytes()).hexdigest()
+    for navn in ('kernel8.img', 'kernel.elf', 'libposix-kor-arm64.a', 'libposix-kor-user.a', 'user/demo.elf', 'user/fault.elf', 'user/network.elf', 'user/java-tools.elf', 'user/python.elf', 'user/vi.elf', 'user/cc.elf'):
+        꾸러미명세['sha256'][navn] = hashlib.sha256((빌드경로 / navn).read_bytes()).hexdigest()
     (빌드경로 / 'build.json').write_text(json.dumps(꾸러미명세, indent=2) + '\n')
     print('완료:', 빌드경로 / 'kernel8.img')
 

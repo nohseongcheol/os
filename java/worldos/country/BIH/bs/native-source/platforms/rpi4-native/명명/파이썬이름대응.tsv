@@ -1751,7 +1751,7 @@ Alati/한글입력.py	59	final	끝소리
 Alati/한글입력.py	59	char	znak_podaci
 Alati/한글입력.py	60	history	Historija
 Alati/한글입력.py	61	final	끝소리
-Alati/한글입력.py	62	left	왼쪽
+Alati/한글입력.py	62	left	Lijevo
 Alati/한글입력.py	62	right	RIGHT
 Alati/한글입력.py	62	SPLIT	끝소리가르기
 Alati/한글입력.py	62	final	끝소리
@@ -1760,7 +1760,7 @@ Alati/한글입력.py	63	self	자신
 Alati/한글입력.py	63	state	stanje_kod
 Alati/한글입력.py	63	initial	첫소리
 Alati/한글입력.py	63	vowel	가운뎃소리
-Alati/한글입력.py	63	left	왼쪽
+Alati/한글입력.py	63	left	Lijevo
 Alati/한글입력.py	64	committed	확정글
 Alati/한글입력.py	64	self	자신
 Alati/한글입력.py	64	text	Tekst
@@ -2073,7 +2073,7 @@ Alati/Mreža_most.py	60	packet	paket_podaci
 Alati/Mreža_most.py	60	packet	paket_podaci
 Alati/Mreža_most.py	62	trace_packet	trag_paket
 Alati/Mreža_most.py	62	self	자신
-Alati/Mreža_most.py	62	direction	방향
+Alati/Mreža_most.py	62	direction	Pravac
 Alati/Mreža_most.py	62	packet	paket_podaci
 Alati/Mreža_most.py	63	self	자신
 Alati/Mreža_most.py	63	capture	snimiti
@@ -2081,7 +2081,7 @@ Alati/Mreža_most.py	63	packet	paket_podaci
 Alati/Mreža_most.py	64	offset	Pomak_VALUE
 Alati/Mreža_most.py	64	packet	paket_podaci
 Alati/Mreža_most.py	65	item	unos_VALUE
-Alati/Mreža_most.py	65	direction	방향
+Alati/Mreža_most.py	65	direction	Pravac
 Alati/Mreža_most.py	65	packet	paket_podaci
 Alati/Mreža_most.py	65	packet	paket_podaci
 Alati/Mreža_most.py	66	packet	paket_podaci
@@ -3467,7 +3467,7 @@ Alati/예제시험.py	15	example_echo	예제되돌림서버
 Alati/예제시험.py	15	EchoServers	되돌림서버
 Alati/예제시험.py	16	run	Izvrši_komanda
 Alati/예제시험.py	16	ROOT	projicirati_koijen
-Alati/예제시험.py	19	test_language	test_언어
+Alati/예제시험.py	19	test_language	test_Jezik
 Alati/예제시험.py	19	language	Jezik
 Alati/예제시험.py	19	echo	되돌림서버항목
 Alati/예제시험.py	19	out	mjera_podaci
@@ -3813,7 +3813,7 @@ Alati/예제시험.py	156	ROOT	projicirati_koijen
 Alati/예제시험.py	158	EchoServers	되돌림서버
 Alati/예제시험.py	158	echo	되돌림서버항목
 Alati/예제시험.py	159	language	Jezik
-Alati/예제시험.py	160	test_language	test_언어
+Alati/예제시험.py	160	test_language	test_Jezik
 Alati/예제시험.py	160	language	Jezik
 Alati/예제시험.py	160	echo	되돌림서버항목
 Alati/예제시험.py	160	out	mjera_podaci
@@ -4276,7 +4276,7 @@ Alati/한글입력시험.py	21	keys	누름열
 Alati/한글입력시험.py	21	self	자신
 Alati/한글입력시험.py	21	press	pritisnuti_ključ
 Alati/한글입력시험.py	21	key	누름값
-Alati/한글입력시험.py	23	test_words	test_낱말
+Alati/한글입력시험.py	23	test_words	test_Riječ
 Alati/한글입력시험.py	23	self	자신
 Alati/한글입력시험.py	24	keys	누름열
 Alati/한글입력시험.py	24	expected	예상결과

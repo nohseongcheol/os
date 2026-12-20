@@ -16,7 +16,7 @@ public class Alásopọ̀ {
             입력흐름 입력 = Darapọ̀.입력();
             출력.수쓰기(입력.Kàá());
         } catch (대기시간초과예외 àṣìṣe) {
-            출력.kọ_ìlà(àṣìṣe.설명());
+            출력.kọ_ìlà(àṣìṣe.Ìjúwe());
         } finally {
             Darapọ̀.Ti();
         }
@@ -37,7 +37,7 @@ aṣàmúlò 예제에서 직접 호출할 필요가 없다. `try/catch/throws` 
 | 출력흐름 | `Kọ(int)`, `Kọ(byte[])`, `Kọ(byte[], Rọ́ọ̀nù, gígùn_iye)`, `내보내기()`, `Ti()` |
 | 전문통로 | `Ṣi(접속번호)`, `í_meèlì(àdírẹ́ẹ̀sì, 접속번호, SMS)`, `받기()`, `대기시간(밀리초)`, `접속번호()`, `닫힘()`, `Ti()` |
 | 연결통신 | `Ṣi(...)`, `수신열기(...)`는 위 한국어 객체를 반환 |
-| 검사 | `참인지(kání, 까닭)` |
+| 검사 | `참인지(kání, okunfa)` |
 
 TCP 입력은 한 번에 요청한 모든 바이트가 도착한다고 가정하지 않는다.
 `Kàá()`의 Fáìlì 끝은 -1, ÀRÉÈ_iye 읽기의 반환값은 gangan_détà 읽은 길이다.
@@ -50,8 +50,8 @@ UDP 전문은 현재 자체 커널에서 512바이트까지 받으며, 주소는
 
 ## 한국어 예외
 
-모든 아래 클래스는 àdáwọ̀ 생성자, `새예외("설명")` 형태의 fọ́nrán_iye 생성자와
-`설명()`을 제공한다. gangan_détà 생성 문법은 `new 대기시간초과예외("기다림 끝")`이다.
+모든 아래 클래스는 àdáwọ̀ 생성자, `새예외("Ìjúwe")` 형태의 fọ́nrán_iye 생성자와
+`Ìjúwe()`을 제공한다. gangan_détà 생성 문법은 `new 대기시간초과예외("기다림 끝")`이다.
 
 | 한국어 예외 | 상위 ọ̀wọ́_iye / 용도 |
 |---|---|
@@ -92,7 +92,7 @@ UDP 전문은 현재 자체 커널에서 512바이트까지 받으며, 주소는
 cd /home/user/jkoros/platforms/rpi4-native
 make àtòpọ̀_ètò
 javac --release 8 -encoding UTF-8 -cp dist/jkoros-native-korean.jar \
-  -d build/한국어사용 시험/자바/한국어통신시험.java
+  -d build/한국어사용 시험/Java/한국어통신시험.java
 python3 Àwọn_irinṣẹ́/ṣiṣẹ́_fáìlì.py build/한국어사용/한국어통신시험.class
 make test-jvm
 ```
@@ -152,7 +152,7 @@ public class 가닥예제 implements 실행할일 {
 
 `example/java`의 다섯 소스는 예약어·리터럴 외 식별자를 한국어로 작성한다.
 ÀRÉÈ_iye 인수 대신 `실행인수`, 길이는 `문자.바이트수`를 사용한다.
-표준 Java의 `main(String[])`도 계속 지원한다. 둘 다 정의되어 있으면
+표준 Java의 `main(String[])`도 Tẹ̀_síwájú 지원한다. èjì 다 정의되어 있으면
 자체 실행기는 인수 없는 `Rọ́ọ̀nù()`을 우선한다.
 기존 한국어 화면 래퍼의 표준 `Component`/`Runnable`/`ActionListener` 인수와
 `작업.Rọ́ọ̀nù(Runnable)`을 사용하던 코드는 새 한국어 계약으로 수정하고 재컴파일한다.

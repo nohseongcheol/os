@@ -17,13 +17,13 @@ extern "C" int Anza_mtumiaji_programu(int) {
     double 실수 = 실수씨 * 2.0 + 0.5;
     if (사용자호출(0, 0, 0, 0, 0, 0, 0) != 1 || 실수 != 3.0) return 16;
     static const char maudhui_thamani[] = "EL0 C++ → posix-kor → Java faili · 안녕하세요 😀\n";
-    char 읽은값[sizeof(maudhui_thamani)] = {};
+    char thamaniIliyosomwa[sizeof(maudhui_thamani)] = {};
     {
         otomatiki_faili faili("mtumiaji.txt");
         int kielezo = faili.서술자();
         if (kielezo < 0 || andika_faili_data(kielezo, maudhui_thamani, sizeof(maudhui_thamani)) != sizeof(maudhui_thamani)) return 2;
-        if (tafuta_faili(kielezo, 0, 처음기준) || 파일자료읽기(kielezo, 읽은값, sizeof(읽은값)) != sizeof(읽은값)) return 3;
-        for (unsigned 순번 = 0; 순번 < sizeof(maudhui_thamani); 순번++) if (읽은값[순번] != maudhui_thamani[순번]) return 4;
+        if (tafuta_faili(kielezo, 0, 처음기준) || 파일자료읽기(kielezo, thamaniIliyosomwa, sizeof(thamaniIliyosomwa)) != sizeof(thamaniIliyosomwa)) return 3;
+        for (unsigned 순번 = 0; 순번 < sizeof(maudhui_thamani); 순번++) if (thamaniIliyosomwa[순번] != maudhui_thamani[순번]) return 4;
     }
     if (소멸횟수 != 1) return 5;
     if (andika_faili_data(1, maudhui_thamani, sizeof(maudhui_thamani) - 1) != sizeof(maudhui_thamani) - 1) return 6;

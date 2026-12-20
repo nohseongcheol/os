@@ -20,12 +20,12 @@ build:
 	$(PYTHON) strumenti/costruire.py
 .PHONY: cosl-check cosl-dist test-relink
 cosl-check:
-	$(PYTHON) strumenti/COSL배포.py check
+	$(PYTHON) strumenti/DistribuzioneCOSL.py check
 cosl-dist: build
 	$(PYTHON) strumenti/Crea_foto.py --resolution $(RESOLUTION)
 test-relink:
-	$(PYTHON) strumenti/COSL배포.py bundle
-	$(PYTHON) strumenti/재연결시험.py
+	$(PYTHON) strumenti/DistribuzioneCOSL.py bundle
+	$(PYTHON) strumenti/VerificaRiconnessione.py
 desktop: build
 	$(PYTHON) strumenti/Esegui_comando.py --desktop --resolution $(RESOLUTION) $(ARGS)
 test-shell: build
@@ -39,13 +39,13 @@ test-stream: build
 test-ftp: build
 	$(PYTHON) strumenti/test_FTP.py
 test-elf: build
-	$(PYTHON) strumenti/실행파일시험.py
+	$(PYTHON) strumenti/verificaEseguibileELF.py
 test-examples: build
-	$(PYTHON) strumenti/예제시험.py
+	$(PYTHON) strumenti/verificaEsempi.py
 network: build
 	$(PYTHON) strumenti/Esegui_comando.py --network --resolution $(RESOLUTION) $(ARGS)
 test-coding: build
-	$(PYTHON) strumenti/코딩시험.py
+	$(PYTHON) strumenti/verificaProgrammazione.py
 test-desktop: build
 	$(PYTHON) strumenti/test_PC.py
 run: build
@@ -55,15 +55,15 @@ test-compiler:
 test-jvm: build
 	$(PYTHON) strumenti/test_JVM.py
 test: build test-compiler
-	$(PYTHON) strumenti/한글입력시험.py
+	$(PYTHON) strumenti/VerificaInserimentoHangul.py
 	$(PYTHON) strumenti/test_Shell.py
 	$(PYTHON) strumenti/test_PC.py
 	$(PYTHON) strumenti/test_Windows.py
 	$(PYTHON) strumenti/test_Swing.py
 	$(PYTHON) strumenti/test_Stream.py
-	$(PYTHON) strumenti/코딩시험.py
+	$(PYTHON) strumenti/verificaProgrammazione.py
 	$(PYTHON) strumenti/test_JVM.py
-	$(PYTHON) strumenti/부팅시험.py
+	$(PYTHON) strumenti/verificaAvvio.py
 	$(PYTHON) strumenti/test_aggregare.py
 	$(PYTHON) strumenti/risoluzione_test.py
 	$(PYTHON) strumenti/test_finestra_ridimensionamento.py
@@ -73,8 +73,8 @@ image: build
 sdk: build
 	$(PYTHON) strumenti/esportare_SDK.py
 
-.PHONY: 모두 costruire Esegui_comando prove comunicazione PC_Vista foto_VALORE kit_di_sviluppo
-모두: all
+.PHONY: compilaTutto costruire Esegui_comando prove comunicazione PC_Vista foto_VALORE kit_di_sviluppo
+compilaTutto: all
 costruire: build
 Esegui_comando: run
 prove: test
@@ -85,12 +85,12 @@ kit_di_sviluppo: sdk
 
 .PHONY: test-boot test-remmina test-naming
 test-boot: build
-	$(PYTHON) strumenti/부팅시험.py
+	$(PYTHON) strumenti/verificaAvvio.py
 test-remmina: build
-	$(PYTHON) strumenti/원격한글시험.py
+	$(PYTHON) strumenti/verificaInserimentoHangulRemoto.py
 test-naming:
-	$(PYTHON) strumenti/명명검사.py --C_Lingua
-	$(PYTHON) strumenti/직접호출검사.py
+	$(PYTHON) strumenti/verificaDenominazione.py --C_Lingua
+	$(PYTHON) strumenti/verificaChiamateDirette.py
 	$(PYTHON) strumenti/fonte_rivedere.py
 
 .PHONY: test-pip
@@ -115,7 +115,7 @@ test-system: build
 
 .PHONY: test-layers
 test-layers: build
-	$(PYTHON) strumenti/실행계층점검.py
+	$(PYTHON) strumenti/VerificheLivelloDiEsecuzione.py
 
 .PHONY: clean
 clean:

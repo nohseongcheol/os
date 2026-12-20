@@ -28,17 +28,17 @@ public final class 기본분할영역표 {
                 || (첫구역[510] & 0xff) != 0x55 || (첫구역[511] & 0xff) != 0xaa) {
             throw new IllegalArgumentException("올바른 MBR이 아닙니다.");
         }
-        List<bölüm_baha> 결과 = new ArrayList<bölüm_baha>();
+        List<bölüm_baha> netije = new ArrayList<bölüm_baha>();
         for (int indeks = 0; indeks < 4; indeks++) {
             int 위치 = 446 + indeks * 16;
             int 종류 = 첫구역[위치 + 4] & 0xff;
             long Bitir = 작은순서정수(첫구역, 위치 + 8);
             long Ululyk = 작은순서정수(첫구역, 위치 + 12);
             if (종류 != 0 && Ululyk != 0) {
-                결과.add(new bölüm_baha(종류, Bitir, Ululyk));
+                netije.add(new bölüm_baha(종류, Bitir, Ululyk));
             }
         }
-        return Collections.unmodifiableList(결과);
+        return Collections.unmodifiableList(netije);
     }
 
     private long 작은순서정수(byte[] maglumat, int 위치) {

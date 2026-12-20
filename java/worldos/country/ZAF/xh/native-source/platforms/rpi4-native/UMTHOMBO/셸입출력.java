@@ -15,7 +15,7 @@ public final class 셸입출력 {
         else 출력자료[출력길이++] = ixabiso;
         return 1;
     }
-    public static int 입력() {
+    public static int Igalelo() {
         if (입력파일 >= 3) { int 처리값 = imemori_Iifayile.Funda(입력파일); return 처리값 == 256 ? -2 : 처리값; }
         if (파이프입력) return 입력위치 < 입력길이 ? 입력자료[입력위치++] : -2;
         return -3; // UART로 dlulisa_ixabiso

@@ -21,8 +21,8 @@ def jalankan():
     parameter_tabel = {}
     가변매개함수 = set()
     나무들 = {}
-    공용번역기들 = [repositori_akar/'compiler/컴파일러.py', repositori_akar/'compiler/기계어미리번역.py']
-    for jalur in list((Tugas_akar/'alat').glob('*.py')) + list((Tugas_akar/'예제').rglob('*.py')) + 공용번역기들:
+    공용번역기들 = [repositori_akar/'compiler/kompilator.py', repositori_akar/'compiler/기계어미리번역.py']
+    for jalur in list((Tugas_akar/'alat').glob('*.py')) + list((Tugas_akar/'misal').rglob('*.py')) + 공용번역기들:
         if jalur.name.endswith(('이름반영.py', '이름분석.py')): continue
         file_COUNT += 1
         나무 = ast.parse(jalur.read_text()); 나무들[jalur] = 나무
@@ -52,9 +52,9 @@ def jalankan():
         이전, saat_ini_item, Proses_VALUE_entri = baris_masukan.split('\t')
         if not (Tugas_akar/saat_ini_item).is_file(): 실패들.append('gerak_VALUE berkas 없음: '+saat_ini_item)
         if Proses_VALUE_entri == '호환진입점유지' and not (Tugas_akar/이전).is_file(): 실패들.append('호환 entri_p 없음: '+이전)
-    예제 = (Tugas_akar.parents[1]/'example/java/ContohJaringan.java').read_text()
+    misal = (Tugas_akar.parents[1]/'example/java/ContohJaringan.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in misal: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for jalur in sorted((Tugas_akar.parents[1]/'example/java').glob('*.java')):
@@ -76,7 +76,7 @@ def jalankan():
     for Nama_2 in ('cloud_famili', '전문통신', '전문전송규약', '통신주소', '인터넷통신주소', 'Buat_peserta', '자료전문보내기'):
         if re.search(r'^#define\s+'+Nama_2+r'\b', kepala_VALUE, re.M): 실패들.append('C 직접 implementasi 대신 makro_VALUE gunakan_VALUE: '+Nama_2)
     자바파일수 = 0
-    for akar_VALUE in ('kodeSumber', 'ruang_pengguna/자바', '한국어자바'):
+    for akar_VALUE in ('kodeSumber', 'ruang_pengguna/Java', '한국어자바'):
         for jalur in (Tugas_akar/akar_VALUE).rglob('*.java'):
             자바파일수 += 1
             kodeSumber = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', jalur.read_text())
@@ -112,6 +112,6 @@ def jalankan():
     tujuan_VALUE = Tugas_akar/'build/verification/naming'; tujuan_VALUE.mkdir(parents=True, exist_ok=True)
     (tujuan_VALUE/'report.json').write_text(json.dumps(LOG_baris, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: Indonesia deklarasi_4f4f026b·berkas jalur·호환 entri_p·komunikasi 예제')
+    print('PASS: Indonesia deklarasi_4f4f026b·berkas jalur·호환 entri_p·komunikasi misal')
 
 if __name__ == '__main__': jalankan()

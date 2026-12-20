@@ -35,7 +35,7 @@ def ihuriro():
     imyandikire_amakurushingiro = (기준 / 'vendor/terminal-font.bin').read_bytes()
     if len(imyandikire_amakurushingiro) != 65616 * 32 or hashlib.sha256(imyandikire_amakurushingiro).hexdigest() != imyandikire_amakuru['sha256']:
         raise SystemExit('터미널 imyandikire_agaciro Ingano/SHA256 불일치')
-    kwimura_imbonerahamwe = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.입력', 'java_task': 'intima.작업', 'jfs_path_start': 'ububiko_Dosiye.inzira_Itangira',
+    kwimura_imbonerahamwe = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.Iyinjiza', 'java_task': 'intima.작업', 'jfs_path_start': 'ububiko_Dosiye.inzira_Itangira',
                'jfs_path_byte': 'ububiko_Dosiye.inzira_bayiti', 'jfs_open': 'ububiko_Dosiye.Gufungura',
                'jfs_read': 'ububiko_Dosiye.읽기', 'jfs_write': 'ububiko_Dosiye.kwandika',
                'jfs_seek': 'ububiko_Dosiye.옮기기', 'jfs_close': 'ububiko_Dosiye.Gufunga',
@@ -58,7 +58,7 @@ def ihuriro():
         if ikimenyetso_agaciro.startswith('jstream_') or ikimenyetso_agaciro.startswith('jnet_') and ikimenyetso_agaciro not in ('jnet_put', 'jnet_get'):
             kwimura_imbonerahamwe[ikimenyetso_agaciro.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = kwimura_imbonerahamwe.pop(ikimenyetso_agaciro)
     예제들 = ['public final class ipaki { public static void Gutegura() {']
-    for Inzira in sorted((기준 / '예제').iterdir()):
+    for Inzira in sorted((기준 / 'Urugero').iterdir()):
         if Inzira.is_file():
             예제들.append('명령해석기.kitayega_dosiye(%s, %s);' %
                 (json.dumps(Inzira.name), json.dumps(Inzira.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def ihuriro():
         icyiciro_inzira = Path(작업경로)
         gukora_ibwiriza(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', icyiciro_inzira, '-sourcepath', icyiciro_inzira, '-d', icyiciro_inzira] + sorted((기준 / 'Inkomoko').glob('*.java')) + [gusohora_inzira / 'ipaki.java', gusohora_inzira / '예제꾸러미.java'])
-        # Idosiye·insomamabwiriza·idirishya 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # Idosiye·insomamabwiriza·idirishya 세션·통신과 Java Ikirahuri 합성 배열을 모두 수용한다.
         ingingo_ARRAY = ['sh', 저장소 / 'compiler/미리번역.sh', '--entry', 'intima.ihuriro', '--heap-words', '1048576', '-o', gusohora_inzira / 'kernel-java.c']
         for ikimenyetso_agaciro, uburyo_icyinjizwa in sorted(kwimura_imbonerahamwe.items()):
             ingingo_ARRAY += ['--export', ikimenyetso_agaciro + '=' + uburyo_icyinjizwa]

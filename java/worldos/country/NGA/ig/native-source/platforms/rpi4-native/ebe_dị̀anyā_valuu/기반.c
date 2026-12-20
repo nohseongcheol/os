@@ -4,16 +4,16 @@
 #include <string.h>
 #include <bearssl_hash.h>
 extern uintptr_t 보드밀리초(void);
-typedef struct memọrị_gbochie { size_t ogologo_valuu; struct memọrị_gbochie *다음; int 사용; } memọrị_gbochie;
+typedef struct memọrị_gbochie { size_t ogologo_valuu; struct memọrị_gbochie *Òsòtè; int 사용; } memọrị_gbochie;
 static unsigned char 기억터[2*1024*1024] __attribute__((aligned(16)));
 static memọrị_gbochie *첫조각;
 void *kepụta_ebe_dị̀anyā(size_t ogologo_valuu) {
     if (!ogologo_valuu || ogologo_valuu>sizeof(기억터)-64) return 0;
     ogologo_valuu=(ogologo_valuu+15)&~(size_t)15;
     if(!첫조각){첫조각=(void*)기억터;첫조각->ogologo_valuu=sizeof(기억터)-32;}
-    for(memọrị_gbochie *조각=첫조각;조각;조각=조각->다음)if(!조각->사용&&조각->ogologo_valuu>=ogologo_valuu){
+    for(memọrị_gbochie *조각=첫조각;조각;조각=조각->Òsòtè)if(!조각->사용&&조각->ogologo_valuu>=ogologo_valuu){
         if(조각->ogologo_valuu>=ogologo_valuu+64){memọrị_gbochie *새조각=(void*)((char*)조각+32+ogologo_valuu);
-            새조각->ogologo_valuu=조각->ogologo_valuu-ogologo_valuu-32;새조각->다음=조각->다음;새조각->사용=0;조각->다음=새조각;조각->ogologo_valuu=ogologo_valuu;}
+            새조각->ogologo_valuu=조각->ogologo_valuu-ogologo_valuu-32;새조각->Òsòtè=조각->Òsòtè;새조각->사용=0;조각->Òsòtè=새조각;조각->ogologo_valuu=ogologo_valuu;}
         조각->사용=1;return(char*)조각+32;
     }return 0;
 }
@@ -21,7 +21,7 @@ void bupute_ebe_dị̀anyā(void *àdreèsì) {
     if(!àdreèsì)return;memọrị_gbochie *조각=(void*)((char*)àdreèsì-32);
     volatile unsigned char *지움=àdreèsì;for(size_t 순번=0;순번<조각->ogologo_valuu;순번++)지움[순번]=0;
     조각->사용=0;
-    for(조각=첫조각;조각&&조각->다음;){if(!조각->사용&&!조각->다음->사용){조각->ogologo_valuu+=32+조각->다음->ogologo_valuu;조각->다음=조각->다음->다음;}else 조각=조각->다음;}
+    for(조각=첫조각;조각&&조각->Òsòtè;){if(!조각->사용&&!조각->Òsòtè->사용){조각->ogologo_valuu+=32+조각->Òsòtè->ogologo_valuu;조각->Òsòtè=조각->Òsòtè->Òsòtè;}else 조각=조각->Òsòtè;}
 }
 void *원격재할당(void *àdreèsì,size_t ogologo_valuu){
     if(!àdreèsì)return kepụta_ebe_dị̀anyā(ogologo_valuu);if(!ogologo_valuu){bupute_ebe_dị̀anyā(àdreèsì);return 0;}
@@ -35,7 +35,7 @@ char *strncpy(char *ebemwèga_valuu,const char *원본,size_t ogologo_valuu){siz
 char *strncat(char *ebemwèga_valuu,const char *원본,size_t ogologo_valuu){char *끝=ebemwèga_valuu+strlen(ebemwèga_valuu);while(ogologo_valuu--&&*원본)*끝++=*원본++;*끝=0;return ebemwèga_valuu;}
 int strncasecmp(const char *가,const char *나,size_t ogologo_valuu){while(ogologo_valuu--){unsigned 첫글자=*가++,둘째글자=*나++;if(첫글자>='A'&&첫글자<='Z')첫글자+=32;if(둘째글자>='A'&&둘째글자<='Z')둘째글자+=32;if(첫글자!=둘째글자)return(int)첫글자-(int)둘째글자;if(!첫글자)break;}return 0;}
 int strcasecmp(const char *가,const char *나){return strncasecmp(가,나,(size_t)-1);}
-char *strtok_r(char *Mkpụrụokwu_SMS,const char *nzinjedebe_valuu,char **다음){if(!Mkpụrụokwu_SMS)Mkpụrụokwu_SMS=*다음;while(*Mkpụrụokwu_SMS&&strchr(nzinjedebe_valuu,*Mkpụrụokwu_SMS))Mkpụrụokwu_SMS++;if(!*Mkpụrụokwu_SMS){*다음=Mkpụrụokwu_SMS;return 0;}char *처음=Mkpụrụokwu_SMS;while(*Mkpụrụokwu_SMS&&!strchr(nzinjedebe_valuu,*Mkpụrụokwu_SMS))Mkpụrụokwu_SMS++;if(*Mkpụrụokwu_SMS)*Mkpụrụokwu_SMS++=0;*다음=Mkpụrụokwu_SMS;return 처음;}
+char *strtok_r(char *Mkpụrụokwu_SMS,const char *nzinjedebe_valuu,char **Òsòtè){if(!Mkpụrụokwu_SMS)Mkpụrụokwu_SMS=*Òsòtè;while(*Mkpụrụokwu_SMS&&strchr(nzinjedebe_valuu,*Mkpụrụokwu_SMS))Mkpụrụokwu_SMS++;if(!*Mkpụrụokwu_SMS){*Òsòtè=Mkpụrụokwu_SMS;return 0;}char *처음=Mkpụrụokwu_SMS;while(*Mkpụrụokwu_SMS&&!strchr(nzinjedebe_valuu,*Mkpụrụokwu_SMS))Mkpụrụokwu_SMS++;if(*Mkpụrụokwu_SMS)*Mkpụrụokwu_SMS++=0;*Òsòtè=Mkpụrụokwu_SMS;return 처음;}
 unsigned long strtoul(const char *Mkpụrụokwu_SMS, char **끝, int 밑) {
     const char *ebensìbịa=Mkpụrụokwu_SMS;unsigned long valuu=0;int 음수=0,njubigaoke_valuu=0;
     while(*Mkpụrụokwu_SMS==' '||(*Mkpụrụokwu_SMS>=9&&*Mkpụrụokwu_SMS<=13))Mkpụrụokwu_SMS++;
@@ -74,9 +74,9 @@ int 원격난수(unsigned char *ebemwèga_valuu,unsigned ogologo_valuu){
         if(!차이){for(unsigned 순번=0;순번<32;순번++)모의씨앗[순번]=datà[8+순번];for(unsigned 순번=0;순번<40;순번++)datà[순번]=0;mkpụrụ_ọnọdụ=2;}
         else {mkpụrụ_ọnọdụ=1;난수저장기(0)=(난수저장기(0)&~0x1fffu)|1;}
     }
-    if(mkpụrụ_ọnọdụ==2){while(ogologo_valuu){unsigned char 다음[32],입력[33];memcpy(입력,모의씨앗,32);입력[32]=0;ebe_dị̀anyā_nchịkọta(입력,33,다음);
+    if(mkpụrụ_ọnọdụ==2){while(ogologo_valuu){unsigned char Òsòtè[32],입력[33];memcpy(입력,모의씨앗,32);입력[32]=0;ebe_dị̀anyā_nchịkọta(입력,33,Òsòtè);
         입력[32]=1;ebe_dị̀anyā_nchịkọta(입력,33,모의씨앗);memset(입력,0,33);
-        unsigned 수=ogologo_valuu<32?ogologo_valuu:32;memcpy(ebemwèga_valuu,다음,수);memset(다음,0,32);ebemwèga_valuu+=수;ogologo_valuu-=수;}return 0;}
+        unsigned 수=ogologo_valuu<32?ogologo_valuu:32;memcpy(ebemwèga_valuu,Òsòtè,수);memset(Òsòtè,0,32);ebemwèga_valuu+=수;ogologo_valuu-=수;}return 0;}
     uintptr_t 제한=보드밀리초()+1000;
     while(ogologo_valuu){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>제한)return -1;
         if(!(난수저장기(0x24)&255))continue;uint32_t valuu=난수저장기(0x20);

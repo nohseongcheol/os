@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java کلاس_مقدار 파일에서 독립 ARM64 커널용 C 원문을 만든다. میزبان JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class ترجمه_خطا extends RuntimeException {
-        ترجمه_خطا(String 설명) { super(설명); }
+        ترجمه_خطا(String توضیح) { super(توضیح); }
     }
     static final class داده_ها_خواننده {
         final byte[] داده_ها;
@@ -185,7 +185,7 @@ public final class 기계어미리번역 {
         for (int 순번 = 0; 순번 < 개수; 순번++) 인수들.add("word a" + 순번);
         return "static word " + نماد("method", مرجع.부분들()) + "(" + (개수 == 0 ? "void" : String.join(", ", 인수들)) + ")";
     }
-    void بررسی_محلی(int فهرست, int 지역변수수) { if (فهرست < 0 || فهرست >= 지역변수수) throw new ترجمه_خطا("محلی_محدوده 변수 فهرست کلیپ خطا"); }
+    void بررسی_محلی(int فهرست, int 지역변수수) { if (فهرست < 0 || فهرست >= 지역변수수) throw new ترجمه_خطا("محلی_محدوده متغیر فهرست کلیپ خطا"); }
     void 분기넣기(List<String> خروجی, Set<Integer> شعبه_لیست, int مرتب_کردن, int 이동량, String شرط) {
         int مقصد_مقدار = مرتب_کردن + 이동량; شعبه_لیست.add(مقصد_مقدار);
         خروجی.add((شرط == null ? "" : "if (" + شرط + ") ") + "goto b" + مقصد_مقدار + ";");
@@ -195,7 +195,7 @@ public final class 기계어미리번역 {
         داده_ها_خواننده خواننده_مقدار = new داده_ها_خواننده(متن_داده_ها); int 쌓임깊이 = خواننده_مقدار.두바이트(), 지역변수수 = خواننده_مقدار.두바이트();
         داده_ها_خواننده فرمان_داده_ها = new داده_ها_خواننده(خواننده_مقدار.خواندن(خواننده_مقدار.네바이트()));
         if (خواننده_مقدار.두바이트() != 0) throw new ترجمه_خطا("try/catch/finally 미지원");
-        함수형식 قالب_مقدار = new 함수형식(عملکرد_مقدار.서술); if (지역변수수 < قالب_مقدار.نشانوندها.size()) throw new ترجمه_خطا("매개변수보다 적은 محلی_محدوده 변수");
+        함수형식 قالب_مقدار = new 함수형식(عملکرد_مقدار.서술); if (지역변수수 < قالب_مقدار.نشانوندها.size()) throw new ترجمه_خطا("매개변수보다 적은 محلی_محدوده متغیر");
         کلاس_داده_ها کلاس_مقدار = 클래스들.get(عملکرد_مقدار.مالک_مقدار);
         List<String> خروجی = new ArrayList<>(); خروجی.add(함수원형(عملکرد_مقدار) + " {");
         خروجی.add("word s[" + Math.max(쌓임깊이, 1) + "], l[" + Math.max(지역변수수, 1) + "] = {0}, a,b,c,d; size_t sp = 0;");
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (فرمان_داده_ها.مرتب_کردن % 4 != 0) فرمان_داده_ها.한바이트();
                 int مقدار_پیش_فرض = فرمان_داده_ها.네바이트(); خروجی.add("a = POP();");
                 if (فرمان == 170) {
-                    int 아래 = فرمان_داده_ها.네바이트(), 위 = فرمان_داده_ها.네바이트(); long 개수 = (long)위 - 아래 + 1;
+                    int پایین = فرمان_داده_ها.네바이트(), بالا = فرمان_داده_ها.네바이트(); long 개수 = (long)بالا - پایین + 1;
                     if (개수 < 1 || 개수 > (فرمان_داده_ها.داده_ها.length - فرمان_داده_ها.مرتب_کردن) / 4) throw new ترجمه_خطا("switch کلیپ خطا");
-                    for (long مقدار = 아래; مقدار <= 위; مقدار++) 분기넣기(خروجی, شعبه_لیست, مرتب_کردن, فرمان_داده_ها.네바이트(), "(int32_t)a == (" + مقدار + ")");
+                    for (long مقدار = پایین; مقدار <= بالا; مقدار++) 분기넣기(خروجی, شعبه_لیست, مرتب_کردن, فرمان_داده_ها.네바이트(), "(int32_t)a == (" + مقدار + ")");
                 } else {
                     int 개수 = فرمان_داده_ها.네바이트(), جلو_داده_ها = 0;
                     if (개수 < 0 || 개수 > (فرمان_داده_ها.داده_ها.length - فرمان_داده_ها.مرتب_کردن) / 8) throw new ترجمه_خطا("switch اندازه خطا");
@@ -295,7 +295,7 @@ public final class 기계어미리번역 {
         }
         if (مورد_انتخابی_مقدار == null || (함수들.get(مورد_انتخابی_مقدار).دسترسی_ورودی & 0x100) != 0) throw new ترجمه_خطا("내보낼 함수가 없음 또는 native عملکرد_مقدار");
         함수형식 قالب_مقدار = new 함수형식(مورد_انتخابی_مقدار.서술);
-        if ((진입점여부 && !قالب_مقدار.نشانوندها.isEmpty()) || !Arrays.asList("V", "I").contains(قالب_مقدار.بازگرداندن_سنجش)) throw new ترجمه_خطا("ورودی_نقطه_مقدار 또는 C 경계 قالب_مقدار خطا");
+        if ((진입점여부 && !قالب_مقدار.نشانوندها.isEmpty()) || !Arrays.asList("V", "I").contains(قالب_مقدار.بازگرداندن_سنجش)) throw new ترجمه_خطا("ورودی_نقطه_مقدار 또는 C مرز قالب_مقدار خطا");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
         for (int 순번 = 0; 순번 < قالب_مقدار.نشانوندها.size(); 순번++) {
             if (!قالب_مقدار.نشانوندها.get(순번).equals("I")) throw new ترجمه_خطا("C 경계는 int 인수만 پشتیبان_مقدار");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = 토막식.matcher(مبداء); StringBuffer سنجش = new StringBuffer();
         while (찾개.find()) {
-            String نام = 찾개.group(), 새이름 = نام;
+            String نام = 찾개.group(), نام_جدید = نام;
             if (!نام.startsWith("//") && !نام.startsWith("/*") && !نام.startsWith("\"") && !نام.startsWith("'") && !공개이름.contains(نام)) {
-                새이름 = نام_جدول.getOrDefault(نام, نام);
-                if (نام.matches("a[0-9]+")) 새이름 = "نشانوندها" + نام.substring(1);
-                if (نام.matches("b[0-9]+")) 새이름 = "شعبه" + نام.substring(1);
+                نام_جدید = نام_جدول.getOrDefault(نام, نام);
+                if (نام.matches("a[0-9]+")) نام_جدید = "نشانوندها" + نام.substring(1);
+                if (نام.matches("b[0-9]+")) نام_جدید = "شعبه" + نام.substring(1);
                 if (범용표기) {
                     StringBuilder نشانه_گذاری_مقدار = new StringBuilder();
-                    for (char نویسه_مقدار : 새이름.toCharArray()) نشانه_گذاری_مقدار.append(نویسه_مقدار < 128 ? Character.toString(نویسه_مقدار) : String.format(Locale.ROOT, "\\u%04x", (int)نویسه_مقدار));
-                    새이름 = نشانه_گذاری_مقدار.toString();
+                    for (char نویسه_مقدار : نام_جدید.toCharArray()) نشانه_گذاری_مقدار.append(نویسه_مقدار < 128 ? Character.toString(نویسه_مقدار) : String.format(Locale.ROOT, "\\u%04x", (int)نویسه_مقدار));
+                    نام_جدید = نشانه_گذاری_مقدار.toString();
                 }
             }
-            찾개.appendReplacement(سنجش, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(سنجش, Matcher.quoteReplacement(نام_جدید));
         }
         찾개.appendTail(سنجش); return سنجش.toString();
     }
@@ -376,7 +376,7 @@ public final class 기계어미리번역 {
         داده_ها_خواننده خواننده_مقدار = new داده_ها_خواننده(متن_اصلی); خواننده_مقدار.두바이트(); int 지역수 = خواننده_مقدار.두바이트();
         داده_ها_خواننده فرمان_داده_ها = new داده_ها_خواننده(خواننده_مقدار.خواندن(خواننده_مقدار.네바이트()));
         if (خواننده_مقدار.두바이트() != 0) throw new ترجمه_خطا("try/catch/finally 미지원");
-        함수형식 قالب_مقدار = new 함수형식(عملکرد_مقدار.서술); if (지역수 < قالب_مقدار.نشانوندها.size()) throw new ترجمه_خطا("매개변수보다 적은 محلی_محدوده 변수");
+        함수형식 قالب_مقدار = new 함수형식(عملکرد_مقدار.서술); if (지역수 < قالب_مقدار.نشانوندها.size()) throw new ترجمه_خطا("매개변수보다 적은 محلی_محدوده متغیر");
         Collections.addAll(خط,".text",".globl " + 표식,".type " + 표식 + ", @function",표식 + ":","pushl %ebp","movl %esp, %ebp","subl $" + 지역수 * 4 + ", %esp");
         for (int 순번 = 0; 순번 < قالب_مقدار.نشانوندها.size(); 순번++) Collections.addAll(خط,"movl " + (8 + 4 * (قالب_مقدار.نشانوندها.size() - 순번 - 1)) + "(%ebp), %eax","movl %eax, -" + (4 * (순번 + 1)) + "(%ebp)");
         کلاس_داده_ها کلاس_مقدار = 클래스들.get(عملکرد_مقدار.مالک_مقدار); Set<Integer> 경계들 = new HashSet<>(), شعبه_لیست = new HashSet<>();
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (فرمان == 170 || فرمان == 171) {
                 while (فرمان_داده_ها.مرتب_کردن % 4 != 0) فرمان_داده_ها.한바이트();
                 int مقدار_پیش_فرض = مرتب_کردن + فرمان_داده_ها.네바이트(); شعبه_لیست.add(مقدار_پیش_فرض); خط.add("popl %eax");
-                int 개수, 아래 = 0;
-                if (فرمان == 170) { 아래 = فرمان_داده_ها.네바이트(); int 위 = فرمان_داده_ها.네바이트(); long طول_مقدار = (long)위 - 아래 + 1; if (طول_مقدار < 1 || طول_مقدار > (فرمان_داده_ها.داده_ها.length - فرمان_داده_ها.مرتب_کردن) / 4) throw new ترجمه_خطا("switch کلیپ خطا"); 개수 = (int)طول_مقدار; }
+                int 개수, پایین = 0;
+                if (فرمان == 170) { پایین = فرمان_داده_ها.네바이트(); int بالا = فرمان_داده_ها.네바이트(); long طول_مقدار = (long)بالا - پایین + 1; if (طول_مقدار < 1 || طول_مقدار > (فرمان_داده_ها.داده_ها.length - فرمان_داده_ها.مرتب_کردن) / 4) throw new ترجمه_خطا("switch کلیپ خطا"); 개수 = (int)طول_مقدار; }
                 else { 개수 = فرمان_داده_ها.네바이트(); if (개수 < 0 || 개수 > (فرمان_داده_ها.داده_ها.length - فرمان_داده_ها.مرتب_کردن) / 8) throw new ترجمه_خطا("switch اندازه خطا"); }
                 for (int 순번 = 0; 순번 < 개수; 순번++) {
-                    int مقدار = فرمان == 170 ? 아래 + 순번 : فرمان_داده_ها.네바이트(), مقصد_مقدار = مرتب_کردن + فرمان_داده_ها.네바이트(); شعبه_لیست.add(مقصد_مقدار);
+                    int مقدار = فرمان == 170 ? پایین + 순번 : فرمان_داده_ها.네바이트(), مقصد_مقدار = مرتب_کردن + فرمان_داده_ها.네바이트(); شعبه_لیست.add(مقصد_مقدار);
                     Collections.addAll(خط,"cmpl $" + مقدار + ", %eax","je " + 표식 + "_b" + مقصد_مقدار);
                 }
                 خط.add("jmp " + 표식 + "_b" + مقدار_پیش_فرض);
@@ -508,23 +508,23 @@ public final class 기계어미리번역 {
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",کلاس_مسیر.toString(),"-sourcepath",کلاس_مسیر.toString(),"-d",کلاس_مسیر.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int 원문수 = 0;
-            for (Path 입력 : 입력들) {
-                if (خروجی.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new ترجمه_خطا("خروجی 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); 원문수++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path ورودی : 입력들) {
+                if (خروجی.toAbsolutePath().normalize().equals(ورودی.toAbsolutePath().normalize())) throw new ترجمه_خطا("خروجی 파일과 입력이 같음");
+                if (ورودی.toString().endsWith(".java")) { 자바명령.add(ورودی.toString()); 원문수++; }
+                else if (ورودی.toString().endsWith(".class")) 바이트코드.add(ورودی);
                 else throw new ترجمه_خطا(".java 또는 .class만 پشتیبان_مقدار");
             }
             if (원문수 > 0) اجرا_ابزار(자바명령);
             try (java.util.stream.Stream<Path> مسیر_لیست = Files.walk(کلاس_مسیر)) { مسیر_لیست.filter(مسیر -> مسیر.toString().endsWith(".class")).sorted().forEach(바이트코드::add); }
-            기계어미리번역 변환 = new 기계어미리번역(바이트코드,هدف.equals("user") ? "user" : "kernel",262144,منبع_مقدار);
-            String 조립 = 변환.엑스조립본(ورودی_نقطه,내보냄,هدف); Files.writeString(임시.resolve("program.s"),조립,StandardCharsets.UTF_8);
+            기계어미리번역 تبدیل = new 기계어미리번역(바이트코드,هدف.equals("user") ? "user" : "kernel",262144,منبع_مقدار);
+            String 조립 = تبدیل.엑스조립본(ورودی_نقطه,내보냄,هدف); Files.writeString(임시.resolve("program.s"),조립,StandardCharsets.UTF_8);
             Path ابزار_مرتب_کردن = منبع_مقدار.getParent();
             اجرا_ابزار(Arrays.asList("as","--32","-o",임시.resolve("program.o").toString(),임시.resolve("program.s").toString()));
             اجرا_ابزار(Arrays.asList("as","--32","-o",임시.resolve("runtime.o").toString(),ابزار_مرتب_کردن.resolve("زمان_اجرای_زبان_مشترک_پشتیبان.s").toString()));
             List<String> اتصال = new ArrayList<>(Arrays.asList("ld","-m","elf_i386"));
             if (هدف.equals("kernel")) اتصال.add("-r");
             else {
-                اجرا_ابزار(Arrays.asList("as","--32","-o",임시.resolve("start.o").toString(),ابزار_مرتب_کردن.resolve(هدف.equals("user") ? "شروع_کاربر_برنامه.s" : "리눅스시작.s").toString()));
+                اجرا_ابزار(Arrays.asList("as","--32","-o",임시.resolve("start.o").toString(),ابزار_مرتب_کردن.resolve(هدف.equals("user") ? "شروع_کاربر_برنامه.s" : "نقطه_ورود_فرایند_لینوکس.s").toString()));
                 Collections.addAll(اتصال,"-e","_start",임시.resolve("start.o").toString());
                 if (هدف.equals("user")) Collections.addAll(اتصال,"-T",ابزار_مرتب_کردن.resolve("کاربر_پیوند_پیمایش.ld").toString());
             }
@@ -534,10 +534,10 @@ public final class 기계어미리번역 {
             Files.setPosixFilePermissions(خروجی,java.nio.file.attribute.PosixFilePermissions.fromString(هدف.equals("linux") ? "rwxr-xr-x" : "rw-r--r--"));
             Files.writeString(Paths.get(خروجی + ".s"),조립,StandardCharsets.UTF_8);
             List<String> نماد_داده_ها = new ArrayList<>(), داده_منبع = new ArrayList<>();
-            for (روش_مرجع مرجع : 변환.함수들.keySet()) نماد_داده_ها.add(داده_ها_رشته(نماد("method",مرجع.부분들())) + ":" + داده_ها_رشته(مرجع.مالک_مقدار + "." + مرجع.نام + مرجع.서술));
-            for (Path 입력 : 입력들) {
-                byte[] هاشور_فایل = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder متن = new StringBuilder(); for (byte مقدار : هاشور_فایل) متن.append(String.format(Locale.ROOT,"%02x",مقدار & 255));
-                داده_منبع.add(داده_ها_رشته(입력.toAbsolutePath().toString()) + ":" + داده_ها_رشته(متن.toString()));
+            for (روش_مرجع مرجع : تبدیل.함수들.keySet()) نماد_داده_ها.add(داده_ها_رشته(نماد("method",مرجع.부분들())) + ":" + داده_ها_رشته(مرجع.مالک_مقدار + "." + مرجع.نام + مرجع.서술));
+            for (Path ورودی : 입력들) {
+                byte[] هاشور_فایل = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(ورودی)); StringBuilder متن = new StringBuilder(); for (byte مقدار : هاشور_فایل) متن.append(String.format(Locale.ROOT,"%02x",مقدار & 255));
+                داده_منبع.add(داده_ها_رشته(ورودی.toAbsolutePath().toString()) + ":" + داده_ها_رشته(متن.toString()));
             }
             Files.writeString(Paths.get(خروجی + ".json"),"{\"target\":" + داده_ها_رشته(هدف) + ",\"entry\":" + داده_ها_رشته(ورودی_نقطه) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",نماد_داده_ها) + "},\"sources\":{" + String.join(",",داده_منبع) + "}}\n",StandardCharsets.UTF_8);
         } finally {

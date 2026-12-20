@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -15,9 +15,9 @@ public class 통합시험 {
     interface ajutuu { long 읽기(); }
     static class 부모 { protected long ajutuu = 42; }
     static class apüshii_achiiruajatü_ajutuu extends 부모 implements ajutuu { public long 읽기() { return ajutuu; } }
-    private static void 확인(boolean mülein, String 이름) {
-        if (!mülein) throw new AssertionError(이름);
-        System.out.println("PASS " + 이름);
+    private static void 확인(boolean mülein, String anülia) {
+        if (!mülein) throw new AssertionError(anülia);
+        System.out.println("PASS " + anülia);
     }
     public static void main(String[] 인수) throws Exception {
         String 글 = "한글 日本語 العربية हिन्दी 😀";

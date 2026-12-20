@@ -29,7 +29,7 @@ public final class SystemCalls {
     public static void close(RandomAccessFile file) throws IOException {
         file.close();
     }
-    public static void remove(String path) throws IOException {
+    public static void Komot_file(String path) throws IOException {
         Files.delete(Paths.get(path));
     }
     public static long size(String path) throws IOException {

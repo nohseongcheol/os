@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import Afrika_Borwa.JZafOS.기억공간.memori_molaodi;
 import Afrika_Borwa.JZafOS.기억공간.letlakala_molaodi;
-import Afrika_Borwa.JZafOS.입력.입력사건;
+import Afrika_Borwa.JZafOS.Tlaleletšo.입력사건;
 import Afrika_Borwa.JZafOS.작업.tiragalo_boleng;
 import Afrika_Borwa.JZafOS.체계호출.체계호출;
 import Afrika_Borwa.JZafOS.tshepedišo_ya_difaele.실행파일적재기;
@@ -19,7 +19,7 @@ import Afrika_Borwa.JZafOS.Netweke_kgoboko.Netweke_Ditholosi;
 import Afrika_Borwa.JZafOS.Netweke_kgoboko.Netweke_llaga;
 import Afrika_Borwa.JZafOS.sedirišwa_boleng.sešupanako;
 import Afrika_Borwa.JZafOS.서술자.mošomo_boemo_karolwana;
-import Afrika_Borwa.JZafOS.화면.tlhaka_bontšha;
+import Afrika_Borwa.JZafOS.Sekirini.tlhaka_bontšha;
 import Afrika_Borwa.JZafOS.tshepedišo_ya_difaele.기본분할영역표;
 
 public final class 전체시험 {
@@ -79,7 +79,7 @@ public final class 전체시험 {
         byte[] 받을곳 = new byte[Diteng_boleng.length];
         kgonthiša(호출.Bala(부모, 서술자, 받을곳, 받을곳.length) == Diteng_boleng.length, "Faele Bala");
         kgonthiša(Arrays.equals(Diteng_boleng, 받을곳), "Faele Diteng_boleng");
-        kgonthiša(호출.위치옮기기(부모, 서술자, 0, 체계호출.Nyaka_Thomišo) == 0, "Faele 위치 šuthiša_boleng");
+        kgonthiša(호출.위치옮기기(부모, 서술자, 0, 체계호출.Nyaka_Thomišo) == 0, "Faele Boemo šuthiša_boleng");
 
         int 복제서술자 = 호출.서술자복제(부모, 서술자);
         kgonthiša(복제서술자 >= 0, "서술자 복제");
@@ -207,9 +207,9 @@ public final class 전체시험 {
     }
 
     private static void 화면과시계시험() {
-        tlhaka_bontšha 화면 = new tlhaka_bontšha();
-        화면.출력("가나\n다");
-        kgonthiša(화면.문자(0, 0) == '가' && 화면.문자(0, 1) == '다', "문자 화면 출력");
+        tlhaka_bontšha Sekirini = new tlhaka_bontšha();
+        Sekirini.출력("가나\n다");
+        kgonthiša(Sekirini.문자(0, 0) == '가' && Sekirini.문자(0, 1) == '다', "문자 Sekirini 출력");
         sešupanako sešupanako = new sešupanako(100);
         for (int lokela = 0; lokela < 10; lokela++) {
             sešupanako.틱();
@@ -217,16 +217,16 @@ public final class 전체시험 {
         kgonthiša(sešupanako.지난밀리초() == 100, "sešupanako 틱 변환");
     }
 
-    private static void ngwala_palotlalo_boleng(byte[] data, int 위치, int boleng) {
-        data[위치] = (byte) boleng;
-        data[위치 + 1] = (byte) (boleng >>> 8);
-        data[위치 + 2] = (byte) (boleng >>> 16);
-        data[위치 + 3] = (byte) (boleng >>> 24);
+    private static void ngwala_palotlalo_boleng(byte[] data, int Boemo, int boleng) {
+        data[Boemo] = (byte) boleng;
+        data[Boemo + 1] = (byte) (boleng >>> 8);
+        data[Boemo + 2] = (byte) (boleng >>> 16);
+        data[Boemo + 3] = (byte) (boleng >>> 24);
     }
 
-    private static void 짧은정수쓰기(byte[] data, int 위치, int boleng) {
-        data[위치] = (byte) boleng;
-        data[위치 + 1] = (byte) (boleng >>> 8);
+    private static void 짧은정수쓰기(byte[] data, int Boemo, int boleng) {
+        data[Boemo] = (byte) boleng;
+        data[Boemo + 1] = (byte) (boleng >>> 8);
     }
 
     private static void kgonthiša(boolean seemo, String Leina) {

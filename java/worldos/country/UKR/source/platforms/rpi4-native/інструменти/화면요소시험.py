@@ -7,7 +7,7 @@ from Виконати_команда import Дії_корінь,команда
 def запустити():
     місце_значення_посада=Дії_корінь/'build/verification/swing';місце_значення_посада.mkdir(parents=True,exist_ok=True)
     Клас_шлях=Дії_корінь/'build/verification/new-java';Клас_шлях.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(Дії_корінь/'dist/jkoros-native-korean.jar'),'-d',str(Клас_шлях),str(Дії_корінь/'випробування/자바/스윙시험.java'),str(Дії_корінь/'випробування/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(Дії_корінь/'dist/jkoros-native-korean.jar'),'-d',str(Клас_шлях),str(Дії_корінь/'випробування/Java/스윙시험.java'),str(Дії_корінь/'випробування/Java/한글창시험.java')])
     перевірка_звіт={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((Дії_корінь/'build/kernel8.img').read_bytes()).hexdigest()};журнал_запис=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

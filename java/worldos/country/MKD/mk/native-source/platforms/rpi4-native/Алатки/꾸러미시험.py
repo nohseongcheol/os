@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 자체 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 внос·RAM 되돌림을 자체 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -69,7 +69,7 @@ def Изврши_2():
     실물기록 = json.loads((Склад_патека/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Име, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .калкулација import плус\n', '검증꾸러미/калкулација.py': 'def плус(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'VALUE=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         податоци = 시험휠(Име, 파일들)
@@ -92,9 +92,9 @@ def Изврши_2():
             if time.monotonic() > 끝 or Процес.poll() is not None:
                 raise AssertionError('게스트 одговори 없음: '+Содржина_VALUE.decode('utf-8','replace'))
             for внес_VALUE, _ in избирач_a916db4e.select(.1):
-                조각 = внес_VALUE.fileobj.read(4096)
-                Содржина_VALUE.extend(조각)
-                대화기록.extend(조각)
+                одломка = внес_VALUE.fileobj.read(4096)
+                Содржина_VALUE.extend(одломка)
+                대화기록.extend(одломка)
         return Содржина_VALUE.decode('utf-8', 'replace').replace('\r\n','\n')
     def обвивка(Команда, прикажи_VALUE=b'jkoros-native> '):
         Процес.stdin.write(Команда.encode()+b'\n')
@@ -120,7 +120,7 @@ def Изврши_2():
         Изврши_наредба('python -m pip list', 'micropython-bisect 3.3.3')
         Изврши_наредба('pip install micropython-bisect==3.3.3 --port '+str(број_на_порта), '이미 설치됨:')
         Изврши_наредба('pip install jkoros-fixture==1.0 --port '+str(број_на_порта), 'инсталирај_VALUE 완료: jkoros-fixture')
-        Изврши_наредба('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        Изврши_наредба('python -c \'from 검증꾸러미 import плус; print(плус(20,22))\'', '\n42\n')
         Изврши_наредба('pip install jkoros-syntax==1.0 --port '+str(број_на_порта), 'пакет ГРЕШКА:', 1)
         Изврши_наредба('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 ГРЕШКА 보존")\'', '구문 ГРЕШКА 보존')
         постави_Датотеки('공간시험.py', (Project_корен/'시험/PYTHON/꾸러미공간시험.py').read_bytes())

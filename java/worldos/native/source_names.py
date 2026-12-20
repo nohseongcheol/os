@@ -117,6 +117,36 @@ def escape_python_byte_literals(text):
     return text
 
 
+def preserve_test_discovery(name, text, mapping):
+    """Expose translated unittest methods through the discovery prefix."""
+    if not Path(name).name.startswith('test_') or not name.endswith('.py') or 'unittest.TestCase' not in text:
+        return text
+    local = {target for original,target in mapping.items() if original.startswith('test_') and
+             not target.startswith('test')}
+    if not local or not any('def ' + target + '(' in text for target in local):
+        return text
+    import ast
+    module = ast.parse(text)
+    lines = text.splitlines(keepends=True)
+    for index in range(len(module.body) - 1, -1, -1):
+        node = module.body[index]
+        if not isinstance(node, ast.ClassDef):
+            continue
+        methods = {child.name for child in node.body if isinstance(child, ast.FunctionDef)}
+        aliases = []
+        for method in sorted(local & methods):
+            alias = 'test_' + method
+            if alias not in methods and node.name + '.' + alias + ' =' not in text:
+                aliases.append(node.name + '.' + alias + ' = ' + node.name + '.' + method + '\n')
+        if aliases:
+            line = len(lines)
+            if index + 1 < len(module.body):
+                following = module.body[index + 1]
+                line = min([following.lineno] + [d.lineno for d in getattr(following,'decorator_list',[])]) - 1
+            lines[line:line] = ['\n'] + aliases + ['\n']
+    return ''.join(lines)
+
+
 def rename_source(name, text, rename):
     if legal_text(name):
         return rename_legal_paths(text, rename)
@@ -170,4 +200,10 @@ def rename_source(name, text, rename):
         offset = match.end()
     parts.append(rename(text[offset:]))
     result = ''.join(parts)
+    if Path(name).name == 'test_compiler.py':
+        # The wide-local fixture creates variables by appending decimal indices.
+        # Its last assignment must use exactly the prefix from its declaration.
+        prefix = re.search(r"'int ([^{}'\s]+)\{\} = \{\};'", result)
+        if prefix:
+            result = re.sub(r"'[^'\s]+269(?= \+= 300; return \()", lambda _: "'" + prefix.group(1) + "269", result)
     return escape_python_byte_literals(result) if suffix == '.py' else result

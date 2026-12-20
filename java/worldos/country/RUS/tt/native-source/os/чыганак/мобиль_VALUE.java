@@ -21,7 +21,7 @@ public final class мобиль_VALUE {
     public static native void Әзерләү_кулланучы_кушымта();
     public static native void кулланучы_чистарту_Эчтәлек();
     public static native int эшләтү_кулланучы_кушымта(int кертү_адрес, int 스택주소);
-    public static native int 밀리초();
+    public static native int миллисекунд();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

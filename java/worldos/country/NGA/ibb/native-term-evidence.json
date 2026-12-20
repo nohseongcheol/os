@@ -38,5 +38,146 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Nto_ukpungo_mkpo",
+      "파일": "Nwed",
+      "도구": "Mkpo_utom",
+      "취소": "Kpọñ",
+      "암호": "Password",
+      "언어": "Ikọ",
+      "넷째": "ọyọhọ_inañ",
+      "다섯째": "ọyọhọ_ition",
+      "둘": "iba",
+      "둘째": "udiana",
+      "셋째": "ọyọhọ_ita",
+      "첫째": "akpa",
+      "test_언어": "test_Ikọ",
+      "계속": "kaiso",
+      "성공": "Kịdunen",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "계속": [
+      "kaiso",
+      "commonvoice/ibb/pages/contribute/common.ftl#continue"
+    ],
+    "넷째": [
+      "ọyọhọ inañ",
+      "number-tables/ibibio.htm"
+    ],
+    "다섯째": [
+      "ọyọhọ ition",
+      "number-tables/ibibio.htm"
+    ],
+    "도구": [
+      "Mkpo utom",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "iba",
+      "number-tables/ibibio.htm"
+    ],
+    "둘째": [
+      "udiana",
+      "number-tables/ibibio.htm"
+    ],
+    "성공": [
+      "Kịdunen",
+      "commonvoice/ibb/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "ọyọhọ ita",
+      "number-tables/ibibio.htm"
+    ],
+    "암호": [
+      "Password",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Ikọ",
+      "mw/pagelang-language"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "akpa",
+      "number-tables/ibibio.htm"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ]
+  },
+  "dictionary_sources": {
+    "commonvoice/ibb/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ibb/pages/contribute/common.ftl"
+    },
+    "number-tables/ibibio.htm": {
+      "language": "Ibibio",
+      "sha256": "6e617d3e1fac710d7edaa90e922b3634ae4c8ab2ea2a0c43320af9597e7cb38d",
+      "url": "https://www.omniglot.com/language/numbers/ibibio.htm"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/ibb/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ibb/pages/contribute/common.ftl"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_Ikọ",
+      "subject_role": "언어",
+      "attestation": [
+        "Ikọ",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

@@ -186,3 +186,5 @@ const char *Java事前翻訳ソース(const char*名前){
     if(初期値>=0)値出力("m%d();",初期値);値出力("m%d((W)a);return 0;}\n",入口点);
     return 判定無効?0:文;
 }
+
+extern __typeof__(Java事前翻訳ソース) jaot_source __attribute__((alias("Java事前翻訳ソース")));

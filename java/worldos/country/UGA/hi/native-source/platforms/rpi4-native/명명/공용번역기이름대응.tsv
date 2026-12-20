@@ -124,7 +124,7 @@ compiler/पूर्वसंकलक.py	299	state	초기화상태
 compiler/पूर्वसंकलक.py	301	body	함수원문
 compiler/पूर्वसंकलक.py	304	cls	कक्षा_डेटा
 compiler/पूर्वसंकलक.py	304	name	नाम
-compiler/पूर्वसंकलक.py	305	r	후보
+compiler/पूर्वसंकलक.py	305	r	प्रत्याशी
 compiler/पूर्वसंकलक.py	308	candidates	후보들
 compiler/पूर्वसंकलक.py	309	params	매개변수들
 compiler/पूर्वसंकलक.py	309	ret	반환형식
@@ -177,7 +177,7 @@ compiler/पूर्वसंकलक.py	300	name	नाम
 compiler/पूर्वसंकलक.py	300	self	자신
 compiler/पूर्वसंकलक.py	302	bodies	함수본문들
 compiler/पूर्वसंकलक.py	304	target	대상함수
-compiler/पूर्वसंकलक.py	305	r	후보
+compiler/पूर्वसंकलक.py	305	r	प्रत्याशी
 compiler/पूर्वसंकलक.py	309	ref	संदर्भ
 compiler/पूर्वसंकलक.py	310	ret	반환형식
 compiler/पूर्वसंकलक.py	310	is_entry	진입점여부
@@ -255,7 +255,7 @@ compiler/पूर्वसंकलक.py	293	self	자신
 compiler/पूर्वसंकलक.py	294	ref	संदर्भ
 compiler/पूर्वसंकलक.py	301	self	자신
 compiler/पूर्वसंकलक.py	301	name	नाम
-compiler/पूर्वसंकलक.py	305	r	후보
+compiler/पूर्वसंकलक.py	305	r	प्रत्याशी
 compiler/पूर्वसंकलक.py	305	name	नाम
 compiler/पूर्वसंकलक.py	310	p	पथ
 compiler/पूर्वसंकलक.py	310	p	पथ

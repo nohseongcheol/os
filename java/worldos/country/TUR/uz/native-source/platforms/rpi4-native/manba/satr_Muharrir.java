@@ -110,8 +110,8 @@ public final class satr_Muharrir {
         kursor_VALUE = Hajmi; 다시();
     }
     static int 탈출읽기() {
-        int 시작점 = yozuv_taxtasi.밀리초();
-        while (yozuv_taxtasi.밀리초() - 시작점 < 80) { int bayt_ma_lumotlar = yozuv_taxtasi.직렬읽기(); if (bayt_ma_lumotlar >= 0) return bayt_ma_lumotlar; yozuv_taxtasi.YIELD_CPU(); }
+        int 시작점 = yozuv_taxtasi.millisoniya();
+        while (yozuv_taxtasi.millisoniya() - 시작점 < 80) { int bayt_ma_lumotlar = yozuv_taxtasi.직렬읽기(); if (bayt_ma_lumotlar >= 0) return bayt_ma_lumotlar; yozuv_taxtasi.YIELD_CPU(); }
         return -1;
     }
     static void 탈출() {

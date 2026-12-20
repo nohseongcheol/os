@@ -34,7 +34,7 @@ def Pornește():
             기다리기(b'jkoros-native> ',0)
             shell('terminal');handle_eveniment(.3)
             shell('mkdir first; cd first; export NAME=one')
-            trimite('vi 첫째.py\n'.encode(),b'NORMAL')
+            trimite('vi prim.py\n'.encode(),b'NORMAL')
             trimite('i값 = 21\nprint(VALUE * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             termina_un_apel_OFFSET=time.monotonic()+3
@@ -42,22 +42,22 @@ def Pornește():
             trimite(comandă_rapidă_VALUE(1),b'TERMINAL FOCUS 2');handle_eveniment(.2)
             assert b'/\r\n' in shell('pwd')
             shell('export NAME=two')
-            trimite('vi 둘째.txt\n'.encode(),b'NORMAL')
+            trimite('vi secund.txt\n'.encode(),b'NORMAL')
             trimite('i두 번째 Fereastră\n'.encode(),b'INSERT')
             trimite(clic_buton(180,12),b'TERMINAL FOCUS 1');handle_eveniment(.2)
             comandă_mod();trimite(b':wq\r')
             assert b'one:/first' in shell('echo "$NAME:$PWD"')
-            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in shell('cat 첫째.py')
-            KR=shell('python 첫째.py');assert b'42\r\n' in KR,KR
+            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in shell('cat prim.py')
+            KR=shell('python prim.py');assert b'42\r\n' in KR,KR
             # Close the first shell with its actual title-bar X; second editor resumes.
             trimite(clic_buton(560,63),b'TERMINAL FOCUS 2');handle_eveniment(.2)
             comandă_mod();trimite(b':wq\r')
             assert b'two:/' in shell('echo "$NAME:$PWD"')
-            assert '두 번째 Fereastră'.encode() in shell('cat 둘째.txt')
+            assert '두 번째 Fereastră'.encode() in shell('cat secund.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            trimite('vi 둘째.txt\n'.encode(),b'NORMAL');trimite(b'xu',b'NORMAL')
+            trimite('vi secund.txt\n'.encode(),b'NORMAL');trimite(b'xu',b'NORMAL')
             trimite(b'iX',b'INSERT');comandă_mod();trimite(b':q\r',b'Unsaved')
-            trimite(b':q!\r');assert '두 번째 Fereastră'.encode() in shell('cat 둘째.txt')
+            trimite(b':q!\r');assert '두 번째 Fereastră'.encode() in shell('cat secund.txt')
             trimite(comandă_rapidă_VALUE(1),b'TERMINAL FOCUS 1');handle_eveniment(.2)
             trimite(comandă_rapidă_VALUE(1),b'TERMINAL FOCUS 3');handle_eveniment(.2)
             trimite(comandă_rapidă_VALUE(1),b'TERMINAL FOCUS 4');handle_eveniment(.2)

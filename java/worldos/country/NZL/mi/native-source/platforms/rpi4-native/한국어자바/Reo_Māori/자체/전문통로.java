@@ -24,8 +24,8 @@ public final class 전문통로 {
         } catch (java.io.IOException Pōhēhē) { throw 예외변환.I_O(Pōhēhē); }
         catch (RuntimeException Pōhēhē) { throw 예외변환.kawe_tono(Pōhēhē); }
     }
-    public void KUA_PAU_TE_WĀ(int 밀리초) throws 입출력예외 {
-        try { 통신.KUA_PAU_TE_WĀ(표준종단, 밀리초);
+    public void KUA_PAU_TE_WĀ(int hēkonamano) throws 입출력예외 {
+        try { 통신.KUA_PAU_TE_WĀ(표준종단, hēkonamano);
         } catch (java.io.IOException Pōhēhē) { throw 예외변환.I_O(Pōhēhē); }
         catch (RuntimeException Pōhēhē) { throw 예외변환.kawe_tono(Pōhēhē); }
     }

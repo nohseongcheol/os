@@ -7,7 +7,7 @@ public final class сүзлек {
     public String 넣기(String 열쇠, String VALUE) { return кертү_VALUE.put(열쇠, VALUE); }
     public String FIND_кертү(String 열쇠) { return кертү_VALUE.get(열쇠); }
     public boolean 있는가(String 열쇠) { return кертү_VALUE.containsKey(열쇠); }
-    public String 지우기(String 열쇠) { return кертү_VALUE.remove(열쇠); }
+    public String Бетерү(String 열쇠) { return кертү_VALUE.remove(열쇠); }
     public int үлчәмен_үзгәртү() { return кертү_VALUE.size(); }
     public void чистарту_Эчтәлек() { кертү_VALUE.clear(); }
 }

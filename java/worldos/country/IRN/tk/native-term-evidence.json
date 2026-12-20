@@ -51,5 +51,505 @@
     "etymology_review": "pending",
     "whole_roles": 1102,
     "pending_roles": 2539
+  },
+  "residual_names": {
+    "global_roles": {
+      "가운데": "orta",
+      "거리": "aralyk",
+      "결과": "netije",
+      "넷째": "dördünji",
+      "높이": "beýiklik",
+      "다섯째": "bäşinji",
+      "둘": "iki",
+      "둘째": "ikinji",
+      "밀리초": "millisekunt",
+      "사각형": "gönüburçluk",
+      "설명": "Düşündiriş",
+      "성공": "üstünlik",
+      "셋째": "üçünji",
+      "오른쪽": "sag",
+      "왼쪽": "çep",
+      "이유": "sebäp",
+      "첫째": "birinji",
+      "초": "sekunt",
+      "판번호": "Wersiýa",
+      "하나": "bir",
+      "하드웨어": "apparat_üpjünçiligi",
+      "한쌍": "jübüt",
+      "나누기": "bölmek",
+      "더하기": "goşmak",
+      "빼기": "aýyrmak",
+      "색": "reňk",
+      "속도": "tizlik",
+      "수량": "mukdar",
+      "예제": "mysal",
+      "test_낱말": "test_söz",
+      "test_언어": "test_Dil",
+      "계속": "Dowam_et",
+      "다음": "Indiki",
+      "뒤로": "Yza",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "orta",
+      "wikt/middle"
+    ],
+    "거리": [
+      "aralyk",
+      "wikt/distance"
+    ],
+    "결과": [
+      "netije",
+      "wikt/result",
+      {
+        "entry_language": "Turkmen",
+        "form": "نَتِيجَة",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "계속": [
+      "Dowam et",
+      "commonvoice/tk/pages/contribute/common.ftl#continue"
+    ],
+    "글쇠판": [
+      "klawiatura",
+      "cldr/keyboard",
+      {
+        "entry_language_code": "tk",
+        "form": "клавиату́ра",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "나누기": [
+      "bölmek",
+      "cldr/annotation-➗"
+    ],
+    "넷째": [
+      "dördünji",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "beýiklik",
+      "wikt/height"
+    ],
+    "다섯째": [
+      "bäşinji",
+      "wikt/fifth"
+    ],
+    "다음": [
+      "Indiki",
+      "commonvoice/tk/pages/demo.ftl#card-button-next"
+    ],
+    "닫기": [
+      "Ýap",
+      "ui/nautilus/7034d1f8cb1ea033"
+    ],
+    "더하기": [
+      "goşmak",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "Gurallar",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "iki",
+      "wikt/two",
+      {
+        "entry_language": "Turkmen",
+        "form": "*ẹk(k)i",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "ikinji",
+      "wikt/second"
+    ],
+    "뒤로": [
+      "Yza",
+      "commonvoice/tk/pages/demo.ftl#card-button-back"
+    ],
+    "밀리초": [
+      "millisekunt",
+      "cldr/duration-millisecond"
+    ],
+    "빼기": [
+      "aýyrmak",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "gönüburçluk",
+      "wikt/rectangle"
+    ],
+    "색": [
+      "reňk",
+      "wikt-native/Turkmen",
+      {
+        "entry_language": "Turkmen",
+        "form": "رنگ",
+        "language": "fa",
+        "relation": "borrowed"
+      }
+    ],
+    "설명": [
+      "Düşündiriş",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "üstünlik",
+      "wikt/success"
+    ],
+    "셋째": [
+      "üçünji",
+      "wikt/third"
+    ],
+    "속도": [
+      "tizlik",
+      "wikt-native/Turkmen"
+    ],
+    "수량": [
+      "mukdar",
+      "wikt-native/Turkmen",
+      {
+        "entry_language": "Turkmen",
+        "form": "مِقْدَار",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "언어": [
+      "Dil",
+      "mw/pagelang-language"
+    ],
+    "열기": [
+      "Aç",
+      "ui/nautilus/d704d29068fbb8ba"
+    ],
+    "예제": [
+      "mysal",
+      "wikt-native/Turkmen",
+      {
+        "entry_language": "Turkmen",
+        "form": "مِثَال",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "오른쪽": [
+      "sag",
+      "wikt/right"
+    ],
+    "왼쪽": [
+      "çep",
+      "wikt/left"
+    ],
+    "이유": [
+      "sebäp",
+      "wikt/reason",
+      {
+        "entry_language": "Turkmen",
+        "form": "سَبَب",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "자료": [
+      "maglumat",
+      "wikt/data",
+      {
+        "entry_language_code": "tk",
+        "form": "مَعْلُومَات",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "조건": [
+      "şert",
+      "wikt-native/Turkmen",
+      {
+        "entry_language": "Turkmen",
+        "form": "شَرْط",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "중지": [
+      "Dur",
+      "ui/nautilus/4efdc7308a32ade8"
+    ],
+    "첫째": [
+      "birinji",
+      "wikt/first"
+    ],
+    "초": [
+      "sekunt",
+      "cldr/duration-second"
+    ],
+    "크기": [
+      "Ululyk",
+      "ui/gtk/00d9ea57eea249ec"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Wersiýa",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "bir",
+      "wikt/one",
+      {
+        "entry_language": "Turkmen",
+        "form": "*bīr",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "하드웨어": [
+      "apparat üpjünçiligi",
+      "wikt/hardware"
+    ],
+    "한쌍": [
+      "jübüt",
+      "wikt/pair",
+      {
+        "entry_language_code": "tk",
+        "form": "جُفْت",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "wikt/result": {
+      "url": "https://en.wiktionary.org/wiki/result#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "commonvoice/tk/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/tk/pages/contribute/common.ftl"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt/height": {
+      "url": "https://en.wiktionary.org/wiki/height#English"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "commonvoice/tk/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/tk/pages/demo.ftl"
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/7034d1f8cb1ea033": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기(_C)",
+      "msgid": "_Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/tk/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/tk/pages/demo.ftl"
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wikt-native/Turkmen/reňk": {
+      "url": "https://en.wiktionary.org/wiki/re%C5%88k#Turkmen",
+      "language": "tk"
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt-native/Turkmen/tizlik": {
+      "url": "https://en.wiktionary.org/wiki/tizlik#Turkmen",
+      "language": "tk"
+    },
+    "wikt-native/Turkmen/mukdar": {
+      "url": "https://en.wiktionary.org/wiki/mukdar#Turkmen",
+      "language": "tk"
+    },
+    "ui/nautilus/d704d29068fbb8ba": {
+      "component": "po",
+      "context": "",
+      "korean": "열기",
+      "msgid": "Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt-native/Turkmen/mysal": {
+      "url": "https://en.wiktionary.org/wiki/mysal#Turkmen",
+      "language": "tk"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt/reason": {
+      "url": "https://en.wiktionary.org/wiki/reason#English"
+    },
+    "wikt/data": {
+      "url": "https://en.wiktionary.org/wiki/data#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Turkmen/şert": {
+      "url": "https://en.wiktionary.org/wiki/%C5%9Fert#Turkmen",
+      "language": "tk"
+    },
+    "ui/nautilus/4efdc7308a32ade8": {
+      "component": "po",
+      "context": "",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/00d9ea57eea249ec": {
+      "component": "po",
+      "context": "",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/hardware": {
+      "url": "https://en.wiktionary.org/wiki/hardware#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_söz",
+      "subject_role": "단어",
+      "attestation": [
+        "söz",
+        "wikt-native/Turkmen",
+        {
+          "entry_language": "Turkmen",
+          "form": "*söŕ",
+          "language": "trk-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Turkmen/söz": {
+          "url": "https://en.wiktionary.org/wiki/s%C3%B6z#Turkmen",
+          "language": "tk"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Dil",
+      "subject_role": "언어",
+      "attestation": [
+        "Dil",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

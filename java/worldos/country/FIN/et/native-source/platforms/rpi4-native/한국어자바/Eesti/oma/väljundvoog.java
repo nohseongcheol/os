@@ -15,8 +15,8 @@ public final class väljundvoog {
         } catch (java.io.IOException VIGA) { throw CONVERT_erand.I_O(VIGA); }
         catch (RuntimeException VIGA) { throw CONVERT_erand.Täida_käsk(VIGA); }
     }
-    public void Kirjutamine(byte[] andmed, int Käivita_2, int 길이) throws I_O_erand {
-        try { 표준흐름.write(andmed, Käivita_2, 길이);
+    public void Kirjutamine(byte[] andmed, int Käivita_2, int pikkus) throws I_O_erand {
+        try { 표준흐름.write(andmed, Käivita_2, pikkus);
         } catch (java.io.IOException VIGA) { throw CONVERT_erand.I_O(VIGA); }
         catch (RuntimeException VIGA) { throw CONVERT_erand.Täida_käsk(VIGA); }
     }

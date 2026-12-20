@@ -26,7 +26,7 @@ public class PrzykładOkna implements 실행할일, 동작받이 {
         인사창.Dodaj_element(인사말);
         인사창.Dodaj_element(new Etykieta("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.program_okno();
-        pozycja_wyjścia.zapis_linia("GUI 예제 Przygotuj: PrzykładOkna");
+        pozycja_wyjścia.zapis_linia("GUI przykład Przygotuj: PrzykładOkna");
     }
 
     public void 인사하기() {

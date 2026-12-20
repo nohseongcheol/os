@@ -7,7 +7,7 @@ public final class 명령해석기 {
     static boolean 앞줄;
     static void 원바이트(int VALUE) { clár.직렬쓰기(VALUE); }
     static int 줄읽기() { return líne_Eagarthóir.Léigh(); }
-    static boolean 나누기(int Méid) {
+    static boolean roinn(int Méid) {
         int suíomh = 0, 끝 = 0; licín_COUNT = 0;
         while (suíomh < Méid) {
             while (suíomh < Méid && (Líne[suíomh] == 32 || Líne[suíomh] == 9)) suíomh++;
@@ -61,14 +61,14 @@ public final class 명령해석기 {
         int tomhas = CONAIR(1); if (tomhas < 0) { ERREÁID(tomhas); return; }
         cuir_in_eagar_ainm_fad = fad_VALUE[1];
         for (int lúb_INDEX = 0; lúb_INDEX < cuir_in_eagar_ainm_fad; lúb_INDEX++) cuir_in_eagar_ainm[lúb_INDEX] = licín_VALUE[시작점[1] + lúb_INDEX];
-        단말.Scríobh("EDIT: Comhad 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
+        단말.Scríobh("EDIT: Comhad 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(Uasluach 16384바이트)\n");
         int Méid = 0;
         while (true) {
-            단말.Scríobh("edit> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Scríobh("EDIT CANCELLED\n"); return; }
-            if (입력 == 1 && Líne[0] == '.') break;
-            if (입력 + 1 > 편집내용.length - Méid) { 단말.Scríobh("EDIT CANCELLED: file too large\n"); return; }
-            for (int lúb_INDEX = 0; lúb_INDEX < 입력; lúb_INDEX++) 편집내용[Méid++] = Líne[lúb_INDEX];
+            단말.Scríobh("edit> "); int ionchur = 줄읽기();
+            if (ionchur < 0) { 단말.Scríobh("EDIT CANCELLED\n"); return; }
+            if (ionchur == 1 && Líne[0] == '.') break;
+            if (ionchur + 1 > 편집내용.length - Méid) { 단말.Scríobh("EDIT CANCELLED: file too large\n"); return; }
+            for (int lúb_INDEX = 0; lúb_INDEX < ionchur; lúb_INDEX++) 편집내용[Méid++] = Líne[lúb_INDEX];
             편집내용[Méid++] = 10;
         }
         Cuimhne_Comhaid.cosán_Start(cuir_in_eagar_ainm_fad);
@@ -103,11 +103,11 @@ public final class 명령해석기 {
         단말.Scríobh("LOAD: 두 자리씩 십육진수를 입력하세요. .은 보존, Ctrl-C는 취소합니다\n");
         int Méid = 0;
         while (true) {
-            단말.Scríobh("hex> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Scríobh("LOAD CANCELLED\n"); return; }
-            if (입력 == 1 && Líne[0] == '.') break;
+            단말.Scríobh("hex> "); int ionchur = 줄읽기();
+            if (ionchur < 0) { 단말.Scríobh("LOAD CANCELLED\n"); return; }
+            if (ionchur == 1 && Líne[0] == '.') break;
             int 앞 = -1;
-            for (int lúb_INDEX = 0; lúb_INDEX < 입력; lúb_INDEX++) {
+            for (int lúb_INDEX = 0; lúb_INDEX < ionchur; lúb_INDEX++) {
                 if (Líne[lúb_INDEX] == 32 || Líne[lúb_INDEX] == 9) continue;
                 int VALUE = heics_VALUE(Líne[lúb_INDEX]);
                 if (VALUE < 0 || Méid >= 편집내용.length) { 단말.Scríobh("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.Scríobh("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.Scríobh("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.Scríobh("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.Scríobh("모서리 + 왼쪽 버튼 tarraing_VALUE: Teirminéal Méid athraigh_VALUE; terminal size: colún_VALUE/ró_VALUE\n");
+        단말.Scríobh("모서리 + clé 버튼 tarraing_VALUE: Teirminéal Méid athraigh_VALUE; terminal size: colún_VALUE/ró_VALUE\n");
         단말.Scríobh("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.Scríobh("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.Scríobh("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -280,14 +280,14 @@ public final class 명령해석기 {
         else if (같음(0, "env")) blaosc_comhréir.환경보기();
         else if (같음(0, "export") || 같음(0, "unset")) {
             if (licín_COUNT == 1) blaosc_comhréir.환경보기();
-            for (int lúb_INDEX = 1; lúb_INDEX < licín_COUNT; lúb_INDEX++) { int 처리값 = blaosc_comhréir.환경설정(lúb_INDEX, 같음(0, "unset")); if (처리값 != 0) { tomhas = 처리값; 단말.Scríobh("Ordú parsáil_VALUE: 변수 이름이 잘못되었거나 예약된 이름이거나 환경 공간이 가득 찼습니다\n"); } }
+            for (int lúb_INDEX = 1; lúb_INDEX < licín_COUNT; lúb_INDEX++) { int 처리값 = blaosc_comhréir.환경설정(lúb_INDEX, 같음(0, "unset")); if (처리값 != 0) { tomhas = 처리값; 단말.Scríobh("Ordú parsáil_VALUE: Inathraitheach 이름이 잘못되었거나 예약된 이름이거나 Timpeallacht 공간이 가득 찼습니다\n"); } }
         }
         else if (같음(0, "sh") || 같음(0, "source")) blaosc_comhréir.Rith_comhad();
         else if (같음(0, "true")) tomhas = 0;
         else if (같음(0, "false")) tomhas = 1;
         else if (같음(0, "history")) líne_Eagarthóir.seó_LOG();
         else if (같음(0, "exit")) {
-            if (blaosc_comhréir.깊이 > 0) { tomhas = licín_COUNT == 1 ? blaosc_comhréir.staid_VALUE : blaosc_Uirlisí.digit_VALUE(1); if (tomhas < 0 || tomhas > 255) tomhas = 2; blaosc_comhréir.script_cuir_deireadh_le = true; }
+            if (blaosc_comhréir.Doimhneacht > 0) { tomhas = licín_COUNT == 1 ? blaosc_comhréir.staid_VALUE : blaosc_Uirlisí.digit_VALUE(1); if (tomhas < 0 || tomhas > 255) tomhas = 2; blaosc_comhréir.script_cuir_deireadh_le = true; }
             else if (clár.Teirminéal(2) != 0) Teirminéal(true);
             else 단말.Scríobh("Use Ctrl+A then X to stop QEMU.\n");
         }
@@ -317,7 +317,7 @@ public final class 명령해석기 {
         else if (같음(0, "gui") || 같음(0, "v")) { clár.Teirminéal(9); deasc.Rith_ordú(); }
         else if (같음(0, "c")) eithne.씨시험();
         else if (같음(0, "tasks") || 같음(0, "t")) eithne.작업시험();
-        else if (같음(0, "g")) eithne.화면();
+        else if (같음(0, "g")) eithne.scáileán();
         else if (같음(0, "selftest") || 같음(0, "u")) eithne.사용자시험();
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = clár.rith_úsáideoir_clár(0); if (처리값 == 0) 단말.Scríobh("ELF DEMO PASS\n"); else ERREÁID(처리값);
@@ -332,7 +332,7 @@ public final class 명령해석기 {
         else if (같음(0, "samples")) { beart.Ullmhaigh(); 단말.Scríobh("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
             int Teanga = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (licín_COUNT != 2 || Teanga < 0) 단말.Scríobh("example java|c|python: Aschur, Comhad, 네트워크, 그래픽, Java Swing fuinneog 예제\n");
+            if (licín_COUNT != 2 || Teanga < 0) 단말.Scríobh("example java|c|python: Aschur, Comhad, 네트워크, 그래픽, Java Swing fuinneog sampla\n");
             else { int 처리값 = 예제꾸러미.suiteáil_VALUE(Teanga); if (처리값 < 0) { ERREÁID(처리값); if (처리값 == -28) 단말.Scríobh("RAM full: remove unused files, then retry example\n"); } else 단말.Scríobh("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {

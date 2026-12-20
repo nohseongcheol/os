@@ -9,15 +9,15 @@ import java.util.regex.*;
 /** Java poduka_VALUE 파일에서 독립 ARM64 커널용 C 원문을 만든다. domaćin JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Prevođenje_pogreška extends RuntimeException {
-        Prevođenje_pogreška(String 설명) { super(설명); }
+        Prevođenje_pogreška(String Opis) { super(Opis); }
     }
     static final class podaci_Čitač {
         final byte[] podaci;
         int Položaj;
         podaci_Čitač(byte[] 입력자료) { podaci = 입력자료; }
-        byte[] Čitaj(int 길이) {
-            if (길이 < 0 || 길이 > podaci.length - Položaj) throw new Prevođenje_pogreška("잘린 poduka_VALUE 또는 Naredba podaci");
-            byte[] REZULTAT = Arrays.copyOfRange(podaci, Položaj, Položaj + 길이); Položaj += 길이; return REZULTAT;
+        byte[] Čitaj(int duljina) {
+            if (duljina < 0 || duljina > podaci.length - Položaj) throw new Prevođenje_pogreška("잘린 poduka_VALUE 또는 Naredba podaci");
+            byte[] REZULTAT = Arrays.copyOfRange(podaci, Položaj, Položaj + duljina); Položaj += duljina; return REZULTAT;
         }
         int 한바이트() { if (Položaj >= podaci.length) throw new Prevođenje_pogreška("잘린 Naredba podaci"); return podaci[Položaj++] & 255; }
         int 두바이트() { return (한바이트() << 8) | 한바이트(); }
@@ -59,10 +59,10 @@ public final class 기계어미리번역 {
                 int 종류 = Čitač_VALUE.한바이트(); 상수종류[순번] = 종류;
                 switch (종류) {
                     case 1:
-                        int 길이 = Čitač_VALUE.두바이트();
-                        byte[] znak_međuspremnik = Čitač_VALUE.Čitaj(길이), 길이붙인자료 = new byte[길이 + 2];
-                        길이붙인자료[0] = (byte)(길이 >> 8); 길이붙인자료[1] = (byte)길이;
-                        System.arraycopy(znak_međuspremnik, 0, 길이붙인자료, 2, 길이);
+                        int duljina = Čitač_VALUE.두바이트();
+                        byte[] znak_međuspremnik = Čitač_VALUE.Čitaj(duljina), 길이붙인자료 = new byte[duljina + 2];
+                        길이붙인자료[0] = (byte)(duljina >> 8); 길이붙인자료[1] = (byte)duljina;
+                        System.arraycopy(znak_međuspremnik, 0, 길이붙인자료, 2, duljina);
                         konstanta_podaci[순번] = new DataInputStream(new ByteArrayInputStream(길이붙인자료)).readUTF(); break;
                     case 3: konstanta_podaci[순번] = Čitač_VALUE.네바이트(); break;
                     case 4: Čitač_VALUE.Čitaj(4); break;
@@ -162,12 +162,12 @@ public final class 기계어미리번역 {
             poduka_podaci podaci = new poduka_podaci(PUTANJA);
             if (클래스들.put(podaci.Ime, podaci) != null) throw new Prevođenje_pogreška("중복 poduka_VALUE: " + podaci.Ime);
             for (član_podaci vrijednost_polja : podaci.vrijednost_polja) {
-                if ((vrijednost_polja.pristup_unos & 8) == 0 || 형식읽기(vrijednost_polja.서술).equals(Collections.singletonList("V"))) throw new Prevođenje_pogreška("정적 필드만 Podrška_VALUE");
+                if ((vrijednost_polja.pristup_unos & 8) == 0 || 형식읽기(vrijednost_polja.서술).equals(Collections.singletonList("V"))) throw new Prevođenje_pogreška("Nepromjenjivo 필드만 Podrška_VALUE");
                 if (필드들.put(new postupak_Reference(podaci.Ime, vrijednost_polja.Ime, vrijednost_polja.서술), vrijednost_polja) != null) throw new Prevođenje_pogreška("중복 vrijednost_polja");
             }
             for (član_podaci FUNCTION_VALUE : podaci.FUNCTION_VALUE) {
                 if (FUNCTION_VALUE.Ime.equals("<init>")) continue;
-                if ((FUNCTION_VALUE.pristup_unos & 8) == 0 || (FUNCTION_VALUE.pristup_unos & (0x20 | 0x400)) != 0) throw new Prevođenje_pogreška("정적 비동기화 함수만 Podrška_VALUE");
+                if ((FUNCTION_VALUE.pristup_unos & 8) == 0 || (FUNCTION_VALUE.pristup_unos & (0x20 | 0x400)) != 0) throw new Prevođenje_pogreška("Nepromjenjivo 비동기화 함수만 Podrška_VALUE");
                 new 함수형식(FUNCTION_VALUE.서술);
                 if (함수들.put(new postupak_Reference(podaci.Ime, FUNCTION_VALUE.Ime, FUNCTION_VALUE.서술), FUNCTION_VALUE) != null) throw new Prevođenje_pogreška("중복 FUNCTION_VALUE");
             }
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (naredba_podaci.Položaj % 4 != 0) naredba_podaci.한바이트();
                 int zadana_vrijednost = naredba_podaci.네바이트(); Izlaz.add("a = POP();");
                 if (Naredba == 170) {
-                    int 아래 = naredba_podaci.네바이트(), 위 = naredba_podaci.네바이트(); long artikl_COUNT = (long)위 - 아래 + 1;
+                    int Dno = naredba_podaci.네바이트(), Vrh = naredba_podaci.네바이트(); long artikl_COUNT = (long)Vrh - Dno + 1;
                     if (artikl_COUNT < 1 || artikl_COUNT > (naredba_podaci.podaci.length - naredba_podaci.Položaj) / 4) throw new Prevođenje_pogreška("switch isječak GREŠKA");
-                    for (long VALUE = 아래; VALUE <= 위; VALUE++) 분기넣기(Izlaz, grana_Popis, Položaj, naredba_podaci.네바이트(), "(int32_t)a == (" + VALUE + ")");
+                    for (long VALUE = Dno; VALUE <= Vrh; VALUE++) 분기넣기(Izlaz, grana_Popis, Položaj, naredba_podaci.네바이트(), "(int32_t)a == (" + VALUE + ")");
                 } else {
                     int artikl_COUNT = naredba_podaci.네바이트(), prednja_podaci = 0;
                     if (artikl_COUNT < 0 || artikl_COUNT > (naredba_podaci.podaci.length - naredba_podaci.Položaj) / 8) throw new Prevođenje_pogreška("switch Veličina GREŠKA");
@@ -256,11 +256,11 @@ public final class 기계어미리번역 {
                 분기넣기(Izlaz, grana_Popis, Položaj, zadana_vrijednost, null);
             } else if (Naredba == 172 || Naredba == 176 || Naredba == 177) Izlaz.add("return " + (Naredba == 177 ? "0" : "POP()") + ";");
             else if (Naredba == 178 || Naredba == 179) {
-                postupak_Reference Reference = poduka_VALUE.Reference(naredba_podaci.두바이트()); if (!필드들.containsKey(Reference)) throw new Prevođenje_pogreška("알 수 없는 vrijednost_polja");
+                postupak_Reference Reference = poduka_VALUE.Reference(naredba_podaci.두바이트()); if (!필드들.containsKey(Reference)) throw new Prevođenje_pogreška("알 broj 없는 vrijednost_polja");
                 Izlaz.add(simbol("init", Reference.vlasnik_VALUE) + "();"); String vrijednost_polja = simbol("field", Reference.부분들());
                 Izlaz.add(Naredba == 178 ? "PUSH(" + vrijednost_polja + ");" : vrijednost_polja + " = POP();");
             } else if (Naredba == 184) {
-                postupak_Reference Reference = poduka_VALUE.Reference(naredba_podaci.두바이트()); if (!함수들.containsKey(Reference)) throw new Prevođenje_pogreška("알 수 없는 FUNCTION_VALUE");
+                postupak_Reference Reference = poduka_VALUE.Reference(naredba_podaci.두바이트()); if (!함수들.containsKey(Reference)) throw new Prevođenje_pogreška("알 broj 없는 FUNCTION_VALUE");
                 함수형식 호출형식 = new 함수형식(Reference.서술); int artikl_COUNT = 호출형식.Argumenti.size();
                 Izlaz.add(simbol("init", Reference.vlasnik_VALUE) + "();"); Izlaz.add("if(sp < " + artikl_COUNT + ") kernel_panic(\"call stack underflow\"); sp -= " + artikl_COUNT + ";");
                 List<String> 호출인수 = new ArrayList<>(); for (int 순번 = 0; 순번 < artikl_COUNT; 순번++) 호출인수.add("s[sp + " + 순번 + "]");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern blok_izraz = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = blok_izraz.matcher(IZVOR); StringBuffer REZULTAT = new StringBuffer();
         while (찾개.find()) {
-            String Ime = 찾개.group(), 새이름 = Ime;
+            String Ime = 찾개.group(), Novi_naziv = Ime;
             if (!Ime.startsWith("//") && !Ime.startsWith("/*") && !Ime.startsWith("\"") && !Ime.startsWith("'") && !공개이름.contains(Ime)) {
-                새이름 = naziv_tablica.getOrDefault(Ime, Ime);
-                if (Ime.matches("a[0-9]+")) 새이름 = "Argumenti" + Ime.substring(1);
-                if (Ime.matches("b[0-9]+")) 새이름 = "grana" + Ime.substring(1);
+                Novi_naziv = naziv_tablica.getOrDefault(Ime, Ime);
+                if (Ime.matches("a[0-9]+")) Novi_naziv = "Argumenti" + Ime.substring(1);
+                if (Ime.matches("b[0-9]+")) Novi_naziv = "grana" + Ime.substring(1);
                 if (범용표기) {
                     StringBuilder notacija_VALUE = new StringBuilder();
-                    for (char znak_VALUE : 새이름.toCharArray()) notacija_VALUE.append(znak_VALUE < 128 ? Character.toString(znak_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)znak_VALUE));
-                    새이름 = notacija_VALUE.toString();
+                    for (char znak_VALUE : Novi_naziv.toCharArray()) notacija_VALUE.append(znak_VALUE < 128 ? Character.toString(znak_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)znak_VALUE));
+                    Novi_naziv = notacija_VALUE.toString();
                 }
             }
-            찾개.appendReplacement(REZULTAT, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(REZULTAT, Matcher.quoteReplacement(Novi_naziv));
         }
         찾개.appendTail(REZULTAT); return REZULTAT.toString();
     }
@@ -419,21 +419,21 @@ public final class 기계어미리번역 {
             } else if (Naredba == 170 || Naredba == 171) {
                 while (naredba_podaci.Položaj % 4 != 0) naredba_podaci.한바이트();
                 int zadana_vrijednost = Položaj + naredba_podaci.네바이트(); grana_Popis.add(zadana_vrijednost); red.add("popl %eax");
-                int artikl_COUNT, 아래 = 0;
-                if (Naredba == 170) { 아래 = naredba_podaci.네바이트(); int 위 = naredba_podaci.네바이트(); long 길이 = (long)위 - 아래 + 1; if (길이 < 1 || 길이 > (naredba_podaci.podaci.length - naredba_podaci.Položaj) / 4) throw new Prevođenje_pogreška("switch isječak GREŠKA"); artikl_COUNT = (int)길이; }
+                int artikl_COUNT, Dno = 0;
+                if (Naredba == 170) { Dno = naredba_podaci.네바이트(); int Vrh = naredba_podaci.네바이트(); long duljina = (long)Vrh - Dno + 1; if (duljina < 1 || duljina > (naredba_podaci.podaci.length - naredba_podaci.Položaj) / 4) throw new Prevođenje_pogreška("switch isječak GREŠKA"); artikl_COUNT = (int)duljina; }
                 else { artikl_COUNT = naredba_podaci.네바이트(); if (artikl_COUNT < 0 || artikl_COUNT > (naredba_podaci.podaci.length - naredba_podaci.Položaj) / 8) throw new Prevođenje_pogreška("switch Veličina GREŠKA"); }
                 for (int 순번 = 0; 순번 < artikl_COUNT; 순번++) {
-                    int VALUE = Naredba == 170 ? 아래 + 순번 : naredba_podaci.네바이트(), odredište_VALUE = Položaj + naredba_podaci.네바이트(); grana_Popis.add(odredište_VALUE);
+                    int VALUE = Naredba == 170 ? Dno + 순번 : naredba_podaci.네바이트(), odredište_VALUE = Položaj + naredba_podaci.네바이트(); grana_Popis.add(odredište_VALUE);
                     Collections.addAll(red,"cmpl $" + VALUE + ", %eax","je " + marker_VALUE + "_b" + odredište_VALUE);
                 }
                 red.add("jmp " + marker_VALUE + "_b" + zadana_vrijednost);
             } else if (Naredba == 172 || Naredba == 176 || Naredba == 177) {
                 if (Naredba != 177) red.add("popl %eax"); Collections.addAll(red,"leave","ret");
             } else if (Naredba == 178 || Naredba == 179) {
-                postupak_Reference Reference = poduka_VALUE.Reference(naredba_podaci.두바이트()); if (!필드들.containsKey(Reference)) throw new Prevođenje_pogreška("알 수 없는 vrijednost_polja");
+                postupak_Reference Reference = poduka_VALUE.Reference(naredba_podaci.두바이트()); if (!필드들.containsKey(Reference)) throw new Prevođenje_pogreška("알 broj 없는 vrijednost_polja");
                 Collections.addAll(red,"call " + simbol("init",Reference.vlasnik_VALUE),(Naredba == 178 ? "pushl " : "popl ") + simbol("field",Reference.부분들()));
             } else if (Naredba == 184) {
-                postupak_Reference Reference = poduka_VALUE.Reference(naredba_podaci.두바이트()); if (!함수들.containsKey(Reference)) throw new Prevođenje_pogreška("알 수 없는 FUNCTION_VALUE");
+                postupak_Reference Reference = poduka_VALUE.Reference(naredba_podaci.두바이트()); if (!함수들.containsKey(Reference)) throw new Prevođenje_pogreška("알 broj 없는 FUNCTION_VALUE");
                 함수형식 호출형식 = new 함수형식(Reference.서술); Collections.addAll(red,"call " + simbol("init",Reference.vlasnik_VALUE),"call " + simbol("method",Reference.부분들()));
                 if (!호출형식.Argumenti.isEmpty()) red.add("addl $" + 호출형식.Argumenti.size() * 4 + ", %esp");
                 if (!호출형식.vratiti_KR.equals("V")) red.add("pushl %eax");
@@ -508,10 +508,10 @@ public final class 기계어미리번역 {
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",poduka_put.toString(),"-sourcepath",poduka_put.toString(),"-d",poduka_put.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int izvor_COUNT = 0;
-            for (Path 입력 : 입력들) {
-                if (Izlaz.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new Prevođenje_pogreška("Izlaz 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); izvor_COUNT++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path Unos : 입력들) {
+                if (Izlaz.toAbsolutePath().normalize().equals(Unos.toAbsolutePath().normalize())) throw new Prevođenje_pogreška("Izlaz 파일과 입력이 같음");
+                if (Unos.toString().endsWith(".java")) { 자바명령.add(Unos.toString()); izvor_COUNT++; }
+                else if (Unos.toString().endsWith(".class")) 바이트코드.add(Unos);
                 else throw new Prevođenje_pogreška(".java 또는 .class만 Podrška_VALUE");
             }
             if (izvor_COUNT > 0) Izvrši_alat(자바명령);
@@ -524,7 +524,7 @@ public final class 기계어미리번역 {
             List<String> Spoji_se = new ArrayList<>(Arrays.asList("ld","-m","elf_i386"));
             if (cilj.equals("kernel")) Spoji_se.add("-r");
             else {
-                Izvrši_alat(Arrays.asList("as","--32","-o",임시.resolve("start.o").toString(),alat_položaj.resolve(cilj.equals("user") ? "START_korisnik_program.s" : "리눅스시작.s").toString()));
+                Izvrši_alat(Arrays.asList("as","--32","-o",임시.resolve("start.o").toString(),alat_položaj.resolve(cilj.equals("user") ? "START_korisnik_program.s" : "UlaznaTočkaProcesaLinux.s").toString()));
                 Collections.addAll(Spoji_se,"-e","_start",임시.resolve("start.o").toString());
                 if (cilj.equals("user")) Collections.addAll(Spoji_se,"-T",alat_položaj.resolve("korisnik_veza_Raspored.ld").toString());
             }
@@ -535,9 +535,9 @@ public final class 기계어미리번역 {
             Files.writeString(Paths.get(Izlaz + ".s"),조립,StandardCharsets.UTF_8);
             List<String> simbol_podaci = new ArrayList<>(), izvor_podaci = new ArrayList<>();
             for (postupak_Reference Reference : CONVERT_VALUE.함수들.keySet()) simbol_podaci.add(podaci_niz(simbol("method",Reference.부분들())) + ":" + podaci_niz(Reference.vlasnik_VALUE + "." + Reference.Ime + Reference.서술));
-            for (Path 입력 : 입력들) {
-                byte[] raspršivanje_Datoteka = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder Tekst = new StringBuilder(); for (byte VALUE : raspršivanje_Datoteka) Tekst.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
-                izvor_podaci.add(podaci_niz(입력.toAbsolutePath().toString()) + ":" + podaci_niz(Tekst.toString()));
+            for (Path Unos : 입력들) {
+                byte[] raspršivanje_Datoteka = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(Unos)); StringBuilder Tekst = new StringBuilder(); for (byte VALUE : raspršivanje_Datoteka) Tekst.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
+                izvor_podaci.add(podaci_niz(Unos.toAbsolutePath().toString()) + ":" + podaci_niz(Tekst.toString()));
             }
             Files.writeString(Paths.get(Izlaz + ".json"),"{\"target\":" + podaci_niz(cilj) + ",\"entry\":" + podaci_niz(unos_p) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",simbol_podaci) + "},\"sources\":{" + String.join(",",izvor_podaci) + "}}\n",StandardCharsets.UTF_8);
         } finally {
@@ -559,13 +559,13 @@ public final class 기계어미리번역 {
                     case "--export": 내보냄.add(Argumenti[++순번]); break;
                     case "-o": 출력경로 = Paths.get(Argumenti[++순번]); break;
                     case "--ucn": 범용표기 = true; break;
-                    default: if (VALUE.startsWith("-")) throw new Prevođenje_pogreška("알 수 없는 옵션: " + VALUE); put_Popis.add(Paths.get(VALUE));
+                    default: if (VALUE.startsWith("-")) throw new Prevođenje_pogreška("알 broj 없는 옵션: " + VALUE); put_Popis.add(Paths.get(VALUE));
                 }
             }
             if (unos_p == null || 출력경로 == null || put_Popis.isEmpty()) throw new Prevođenje_pogreška("--entry, -o, poduka_VALUE 파일이 필요합니다");
             Path resurs_VALUE = Paths.get(System.getProperty("jkoros.compiler.resources"));
             if (X_86_cilj != null) {
-                if (!Arrays.asList("linux","kernel","user").contains(X_86_cilj)) throw new Prevođenje_pogreška("알 수 없는 Izvrši_naredba cilj");
+                if (!Arrays.asList("linux","kernel","user").contains(X_86_cilj)) throw new Prevođenje_pogreška("알 broj 없는 Izvrši_naredba cilj");
                 X_86_Prevođenje(put_Popis,X_86_cilj,unos_p,내보냄,출력경로,resurs_VALUE); return;
             }
             String IZVOR = new 기계어미리번역(put_Popis, cilj, 낱말수, resurs_VALUE).generirati(unos_p, 내보냄, 범용표기);

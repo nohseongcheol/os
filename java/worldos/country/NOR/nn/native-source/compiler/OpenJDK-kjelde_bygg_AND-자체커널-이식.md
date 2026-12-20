@@ -15,19 +15,19 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 | **`openjdk-build`** | OpenJDK 전체 kjelde_tre → 공식 configure/make → JDK bygg_IMAGE | **bygg_system mål OS/CPU의 Utfør_kommando sak_VALUE** |
 
 OpenJDK는 Java Fil 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI Kopla_til,
-time_VALUE 라이브러리의 C/C++ 구현, app_appskuff, modul_VALUE bygg_IMAGE 및 generere 도구를 함께 빌드한다.
+time_VALUE 라이브러리의 C/C++ gjennomføring, app_appskuff, modul_VALUE bygg_IMAGE 및 generere 도구를 함께 빌드한다.
 따라서 자체 AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
 공식 절차는 [OpenJDK bygg_system 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
 
 ## kjelde_tre bygg_system Kommando
 
-호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ 컴파일러·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux bibliotek 빌드에는 X11·skrift_VALUE 등의
-개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
+호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ kompilator·Autoconf·Make와
+utvikling 헤더를 준비한다. Swing/AWT의 Linux bibliotek 빌드에는 X11·skrift_VALUE 등의
+utvikling 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
 cd /home/user/jkoros
-python3 compiler/컴파일러.py --target openjdk-build \
+python3 compiler/kompilator.py --target openjdk-build \
   --java-home /STIGE/부트JDK --jobs 2 \
   -o compiler/build/openjdk-linux /STIGE/OpenJDK소스
 ```
@@ -40,7 +40,7 @@ kjelde_tre·bygg_system·부트 JDK 경로에 공백을 허용하지 않는다. 
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI bibliotek
-- `jkoros-openjdk-build.json`: stadium_VALUE·Kommando·kjelde_tre 식별 hash_fil·성공/feil_VALUE·ABI 검사
+- `jkoros-openjdk-build.json`: stadium_VALUE·Kommando·kjelde_tre 식별 hash_fil·suksess/feil_VALUE·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 LOG_VALUE
 
 실패하면 Utgang_app 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -51,7 +51,7 @@ kjelde_tre 빌드만으로 자체 kjerne_VALUE Utfør_kommando 시험을 통과�
 다음은 그러한 도구를 준비한 환경에서 사용하는 형식이다.
 
 ```sh
-python3 compiler/컴파일러.py --target openjdk-build \
+python3 compiler/kompilator.py --target openjdk-build \
   --java-home /STIGE/호스트용부트JDK \
   --openjdk-target aarch64-linux-gnu \
   --cc /교차도구/bin/aarch64-linux-gnu-gcc \
@@ -73,8 +73,8 @@ bygg_system 도구는 `build/openjdk-port/host`의 별도 Alpine x86_64 환경�
 이 환경은 bygg_system 호스트용이며 자체 kjerne_VALUE 이미지에 들어가지 않는다.
 
 이 소스로 `make images`를 완료하고, 생성한 **OpenJDK 25.0.4-internal / Linux x86_64 musl**의
-java·javac Utfør_kommando 시험을 통과했다. 기존 컴파일러 회귀 시험과 새 bygg_system STIGE 시험도
-총 **25개 sende_VALUE**했다. 공식 배포 바이너리나 Java SE 호환 인증을 받은 배포판은 아니다.
+java·javac Utfør_kommando 시험을 통과했다. 기존 kompilator 회귀 시험과 새 bygg_system STIGE 시험도
+총 **25개 sende_VALUE**했다. 공식 Fordeling 바이너리나 Java SE 호환 인증을 받은 배포판은 아니다.
 [통합 bekrefte LOG_rad](build/openjdk-port/verification.json)은 bygg_system 산출물과 Utfør_kommando 시험의
 java·libjvm 해시가 일치하는지도 확인한 결과다.
 
@@ -91,7 +91,7 @@ python3 compiler/test_openjdk_image.py \
 ```
 
 betalt_vare 별도 환경에서 만든 JDK는 **Linux x86_64 musl용**이다. 일반 glibc 호스트에서
-경로만 지정해 실행할 수 없으며, 준비한 musl 환경 또는 일치하는 Linux 환경이 필요하다.
+경로만 지정해 실행할 수 없으며, 준비한 musl Omgivnadar 또는 일치하는 Linux 환경이 필요하다.
 Raspberry Pi용 ARM64 산출물이라고 표시하지 않는다.
 
 준비된 이 작업 공간에서는 Neste_vare 단축 명령으로 같은 musl 환경을 사용한다.
@@ -142,8 +142,8 @@ ELF 호환성 검사는 faktisk_data kjerne_VALUE 로더의 모든 검증을 대
 faktisk_data ARM64 이미지의 `libjvm.so`는 19,708,720바이트, `lib/modules`는
 146,199,951바이트다. 커널의 betalt_vare 제한은
 [ELF 로더](../platforms/rpi4-native/maskin/brukar.c),
-[ADDRESS 공간 정의](../platforms/rpi4-native/maskin/brukar.h),
-[RAM Fil 구현](../platforms/rpi4-native/KJELDE/Minne_Filer.java),
+[ADDRESS 공간 definisjon](../platforms/rpi4-native/maskin/brukar.h),
+[RAM Fil gjennomføring](../platforms/rpi4-native/KJELDE/Minne_Filer.java),
 [brukar ABI](../platforms/rpi4-native/USER-ABI.md)에서 확인할 수 있다.
 큰 내장 프로그램을 커널에 묶는 기존 경로는 RAM Fil 업로드 제한을 피하지만,
 OpenJDK에 필요한 ADDRESS 공간·스레드·동적 Kopla_til 기능까지 제공하지는 않는다.
@@ -164,22 +164,22 @@ OpenJDK의 네이티브 VM도 operativsystem ABI를 갖춘 brukar 프로그램�
    표준 Fil/Klokke 인터페이스, FEIL INDEX·C 런타임·mål sysroot를 구현한다.
 2. **faktisk_data 네이티브 스레드와 synkronisere**: pthread에 대응하는 스케줄링·TLS·뮤텍스·tilstand variabel_VALUE,
    원자 operasjon_VALUE·Minne_data rekkjefølgje_VALUE·중단/깨우기, 신호/unntak 문맥과 가드 페이지를 제공한다.
-   betalt_vare vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
+   betalt_vare vi/Swing의 Inndata 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 bibliotek·TLS 또는 이식에 맞는 statisk_VALUE Kopla_til,
-   JVM 네이티브 symbol 해결, 영속 Fil 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
+   JVM 네이티브 symbol 해결, 영속 Fil 시스템, 일반 프로그램의 2초 Avgrensing 재설계를 수행한다.
 4. **HotSpot OS 포트**: bygg_system 시스템과 `src/hotspot/os`, `os_cpu`에 자체 OS/AArch64 경계를
    구현한다. 기존 AArch64 Kommando 생성기는 재사용할 수 있지만 OS 종속부를 구현해야 한다.
    첫 Utfør_kommando 목표는 `java -Xint -version`과 작은 HelloWorld다.
 5. **time_VALUE bibliotek·javac**: java.base의 JNI/Fil/네트워크/프로세스 연결과 modul_VALUE 적재를
    구현한 TILBAKE_VALUE 자체 kjerne_VALUE 안에서 `javac Hello.java`, `java Hello`를 확인한다.
-6. **GUI와 ekstern_VALUE 네트워크**: AWT/Java2D의 vindauge·입력·skrift_VALUE 백엔드와 faktisk_data NIC/TCP/IP를
+6. **GUI와 ekstern_VALUE 네트워크**: AWT/Java2D의 vindauge·Inndata·skrift_VALUE 백엔드와 faktisk_data NIC/TCP/IP를
    이식한다. betalt_vare 자체 Swing 부분집합이나 루프백 API가 OpenJDK의 구현을 대신하지 않는다.
 7. **bekrefte**: 단계별 OS ABI 시험, OpenJDK jtreg 시험, GUI/한글/네트워크 부하 시험,
    faktisk_data Pi4 검증을 수행한다. 일부 시험 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.
 
 근거가 되는 OpenJDK CODE_VALUE:
-[POSIX Minne_data·OS 구현](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/posix/os_posix.cpp),
-[Linux AArch64 OS 경계](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
+[POSIX Minne_data·OS gjennomføring](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/posix/os_posix.cpp),
+[Linux AArch64 OS grense](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
 [Linux 스레드·신호·Minne_data Prosess_VALUE_oppføring](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/linux/os_linux.cpp).
 
 자체 Java AOT 자체를 OpenJDK의 Java CODE_VALUE 전체를 처리하도록 확장하는 경로도 별도 개발이다.

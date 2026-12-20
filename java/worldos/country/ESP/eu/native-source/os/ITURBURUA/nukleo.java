@@ -10,13 +10,13 @@ public final class nukleo {
     static boolean 시험() {
         int[] 값들 = new int[4];
         값들[2] = 합계(10);
-        int 음수 = -7;
-        int 최소 = 0x80000000;
+        int Negatiboa = -7;
+        int Gutxienekoa = 0x80000000;
         int zatiketa_neurria = -1;
         int INDIZE = 기억공간.esleitu_biltegi();
         boolean pasatu_balio = 값들[0] == 0 && 값들[2] == 55 && 값들.length == 4
-            && 음수 / 3 == -2 && 음수 % 3 == -1 && 최소 / zatiketa_neurria == 최소
-            && 최소 % zatiketa_neurria == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
+            && Negatiboa / 3 == -2 && Negatiboa % 3 == -1 && Gutxienekoa / zatiketa_neurria == Gutxienekoa
+            && Gutxienekoa % zatiketa_neurria == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
             && INDIZE >= 0 && 기억공간.itzuli_neurria(INDIZE) && !기억공간.itzuli_neurria(INDIZE);
         SMS_Terminal.Idatzi(pasatu_balio ? "JAVA SELFTEST PASS\n" : "JAVA SELFTEST FAIL\n");
         return pasatu_balio;
@@ -25,7 +25,7 @@ public final class nukleo {
     public static void Exekutatu_2() {
         SMS_Terminal.준비();
         SMS_Terminal.Idatzi("JKOROS NATIVE JAVA\n");
-        SMS_Terminal.Idatzi("자바 기계어 nukleo_balio Exekutatu_2\n");
+        SMS_Terminal.Idatzi("Java 기계어 nukleo_balio Exekutatu_2\n");
         if (gailu_balio.부팅표식() != 0x2badb002) {
             SMS_Terminal.Idatzi("BAD MULTIBOOT MAGIC\n");
             gailu_balio.정지();

@@ -14,5 +14,5 @@ def క్రియేట్_ప్రవేశం(పాత్):
 if __name__ == '__main__':
     పార్సర్_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     పార్సర్_48ee4b1b.add_argument('పాత్')
-    인수 = పార్సర్_48ee4b1b.parse_args()
-    క్రియేట్_ప్రవేశం(인수.పాత్)
+    వాదనలు = పార్సర్_48ee4b1b.parse_args()
+    క్రియేట్_ప్రవేశం(వాదనలు.పాత్)

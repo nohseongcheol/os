@@ -25,7 +25,7 @@ def Suorita_komento():
     # generoida AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Yhdistä 이름만 유지한다.
     머리 = ['/* suomi lähde_puu 이름과 기존 kone Yhdistä sopimuksen_arvo. 자동 generoida: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
-    머리 += ['#define '+새이름+' '+옛이름 for 옛이름,새이름 in sorted(yhteys_taulukko.items())]
+    머리 += ['#define '+Uusi_nimi+' '+옛이름 for 옛이름,Uusi_nimi in sorted(yhteys_taulukko.items())]
     머리 += ['#endif','']
     (aloite_juuri/'명명/기계연결이름.h').write_text('\n'.join(머리))
     Muutokset_luettelo = defaultdict(dict)
@@ -36,12 +36,12 @@ def Suorita_komento():
     ohita_ARVO = []
     for tiedoston_nimi,muuttaa_ARVO in Muutokset_luettelo.items():
         polku_2 = Path(tiedoston_nimi); 원본 = polku_2.read_bytes(); data = 원본
-        for SIIRTYMÄ_ARVO,(옛이름,새이름) in sorted(muuttaa_ARVO.items(),reverse=True):
+        for SIIRTYMÄ_ARVO,(옛이름,Uusi_nimi) in sorted(muuttaa_ARVO.items(),reverse=True):
             끝 = SIIRTYMÄ_ARVO+len(옛이름.encode())
             if 원본[SIIRTYMÄ_ARVO:끝] != 옛이름.encode():
                 ohita_ARVO.append((str(polku_2.relative_to(aloite_juuri)),SIIRTYMÄ_ARVO,옛이름));continue
-            data = data[:SIIRTYMÄ_ARVO]+새이름.encode()+data[끝:]
-            LOG_TIETUE.append('{}\t{}\t{}\t{}'.format(polku_2.relative_to(aloite_juuri),SIIRTYMÄ_ARVO,옛이름,새이름))
+            data = data[:SIIRTYMÄ_ARVO]+Uusi_nimi.encode()+data[끝:]
+            LOG_TIETUE.append('{}\t{}\t{}\t{}'.format(polku_2.relative_to(aloite_juuri),SIIRTYMÄ_ARVO,옛이름,Uusi_nimi))
         polku_2.write_bytes(data)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')

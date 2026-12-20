@@ -52,16 +52,16 @@ public final class plaanija {
     }
 
     public int 자식기다리기(Joonis_VALUE ema_VALUE, int laps_identifikaator, boolean 기다리지않음) {
-        for (Joonis_VALUE 후보 : Joonisloend.values()) {
-            if (후보.ema_identifikaator() != ema_VALUE.identifikaator_VALUE()) {
+        for (Joonis_VALUE kandidaat : Joonisloend.values()) {
+            if (kandidaat.ema_identifikaator() != ema_VALUE.identifikaator_VALUE()) {
                 continue;
             }
-            if (laps_identifikaator > 0 && 후보.identifikaator_VALUE() != laps_identifikaator) {
+            if (laps_identifikaator > 0 && kandidaat.identifikaator_VALUE() != laps_identifikaator) {
                 continue;
             }
-            if (후보.Olek_VALUE() == Joonis_Olek.Välju_programm) {
-                int TULEMUS = (후보.Välju_CODE() & 0xff) << 8;
-                Joonisloend.remove(Integer.valueOf(후보.identifikaator_VALUE()));
+            if (kandidaat.Olek_VALUE() == Joonis_Olek.Välju_programm) {
+                int TULEMUS = (kandidaat.Välju_CODE() & 0xff) << 8;
+                Joonisloend.remove(Integer.valueOf(kandidaat.identifikaator_VALUE()));
                 return TULEMUS;
             }
             return 기다리지않음 ? 0 : -11;

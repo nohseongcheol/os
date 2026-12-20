@@ -53,7 +53,7 @@ public final class 국가실행기 {
     }
     static String hash_fil(Path STIGE) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] data = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(STIGE)) { for (int lengd_VALUE; (lengd_VALUE = 입력.read(data)) >= 0;) 계산.update(data,0,lengd_VALUE); }
+        try (InputStream Inndata = Files.newInputStream(STIGE)) { for (int lengd_VALUE; (lengd_VALUE = Inndata.read(data)) >= 0;) 계산.update(data,0,lengd_VALUE); }
         return hash_SMS(계산.digest());
     }
     static String hash_SMS(byte[] data) {
@@ -76,14 +76,14 @@ public final class 국가실행기 {
     static void pakke_ut(Path Arkiv_VALUE, Path mål_VALUE) throws Exception {
         for (String Namn : 명령출력(Arrays.asList("tar","-tzf",Arkiv_VALUE.toString())).split("\n")) 내부경로(mål_VALUE, Namn);
         for (String linje : 명령출력(Arrays.asList("tar","-tvzf",Arkiv_VALUE.toString())).split("\n"))
-            if (!linje.isEmpty() && linje.charAt(0) != '-' && linje.charAt(0) != 'd') throw new IOException("ekstern_VALUE 링크 또는 특수 파일을 포함한 의존성");
+            if (!linje.isEmpty() && linje.charAt(0) != '-' && linje.charAt(0) != 'd') throw new IOException("ekstern_VALUE 링크 또는 Spesiell 파일을 포함한 의존성");
         Files.createDirectories(mål_VALUE);
         int status_VALUE = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",Arkiv_VALUE.toString(),"-C",mål_VALUE.toString()).inheritIO().start().waitFor();
         if (status_VALUE != 0) throw new IOException("의존성 Arkiv_VALUE frigi_Lagring feil_VALUE");
     }
-    static void 호출(Path 작업경로, Path Verktøy, List<String> Argument, Map<String,String> 환경) throws Exception {
+    static void 호출(Path 작업경로, Path Verktøy, List<String> Argument, Map<String,String> Omgivnadar) throws Exception {
         List<String> Kommando = new ArrayList<>(Arrays.asList("python3", Verktøy.toString())); Kommando.addAll(Argument);
-        ProcessBuilder Utfør_kommando = new ProcessBuilder(Kommando).directory(작업경로.toFile()).inheritIO(); Utfør_kommando.environment().putAll(환경);
+        ProcessBuilder Utfør_kommando = new ProcessBuilder(Kommando).directory(작업경로.toFile()).inheritIO(); Utfør_kommando.environment().putAll(Omgivnadar);
         int status_VALUE = Utfør_kommando.start().waitFor(); if (status_VALUE != 0) throw new IOException("Verktøy feil_VALUE: " + Verktøy + " (" + status_VALUE + ")");
     }
     @SuppressWarnings("unchecked")
@@ -104,40 +104,40 @@ public final class 국가실행기 {
         if (!hash_fil(Arkiv_VALUE).equals(기대해시)) throw new IOException("의존성 SHA-256 불일치");
         Path 표식 = kjelde_tre.resolve(".vendor-sha256");
         if (!Files.isRegularFile(표식) || !Files.readString(표식).trim().equals(기대해시)) { pakke_ut(Arkiv_VALUE, kjelde_tre); Files.writeString(표식,기대해시 + "\n"); }
-        Map<String,String> 환경 = new HashMap<>(System.getenv());
+        Map<String,String> Omgivnadar = new HashMap<>(System.getenv());
         Path ipConfig = null;
-        if (환경.containsKey("IP_CONFIG")) ipConfig = Paths.get(환경.get("IP_CONFIG")).toAbsolutePath().normalize();
+        if (Omgivnadar.containsKey("IP_CONFIG")) ipConfig = Paths.get(Omgivnadar.get("IP_CONFIG")).toAbsolutePath().normalize();
         else for (Path parent = spegle_rot; parent != null; parent = parent.getParent()) {
             if (Files.isRegularFile(parent.resolve("ip.conf"))) { ipConfig = parent.resolve("ip.conf"); break; }
         }
         if (ipConfig == null) ipConfig = kjelde_tre.resolve("ip.conf");
         if (!Files.isRegularFile(ipConfig)) throw new IOException("Missing ip.conf: " + ipConfig);
-        환경.put("IP_CONFIG", ipConfig.toString());
-        if (Arrays.asList("run","desktop","test-system").contains(Handling) && !환경.containsKey("QEMU_AARCH64")) {
+        Omgivnadar.put("IP_CONFIG", ipConfig.toString());
+        if (Arrays.asList("run","desktop","test-system").contains(Handling) && !Omgivnadar.containsKey("QEMU_AARCH64")) {
             Path app_appskuff = ressurs_VALUE.resolve("host/qemu"), 실행기표식 = ressurs_VALUE.resolve("host/.qemu-sha256");
             String appskuff_hash = (String)Innstillingar.get("qemu_sha256");
             if (!Files.isRegularFile(app_appskuff) || !Files.isRegularFile(실행기표식) || !Files.readString(실행기표식).trim().equals(appskuff_hash)) {
                 Path appskuff_Arkiv = ressurs_VALUE.resolve("qemu-host.tar.gz"); if (!hash_fil(appskuff_Arkiv).equals(appskuff_hash)) throw new IOException("QEMU SHA-256 불일치");
                 pakke_ut(appskuff_Arkiv,ressurs_VALUE.resolve("host")); Files.writeString(실행기표식,appskuff_hash + "\n");
             }
-            환경.put("QEMU_AARCH64",app_appskuff.toString());
+            Omgivnadar.put("QEMU_AARCH64",app_appskuff.toString());
         }
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
         for (String Namn : 소유파일들) { 계산.update(Namn.getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(내부경로(kjelde_tre,Namn))); }
         계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
         String kjelde_hash = hash_SMS(계산.digest()); Path 빌드표식 = kjerne_VALUE.resolve("build/worldos-source.sha256");
         if (Handling.equals("build") || !Files.isRegularFile(빌드표식) || !Files.readString(빌드표식).trim().equals(kjelde_hash)) {
-            호출(kjerne_VALUE,내부경로(kjerne_VALUE,(String)Innstillingar.get("builder")),Collections.emptyList(),환경);
+            호출(kjerne_VALUE,내부경로(kjerne_VALUE,(String)Innstillingar.get("builder")),Collections.emptyList(),Omgivnadar);
             Files.writeString(빌드표식,kjelde_hash + "\n");
         }
         List<String> 추가인수 = new ArrayList<>(Arrays.asList(Argument).subList(1,Argument.length));
         if (Handling.equals("run") || Handling.equals("desktop")) {
             if (Handling.equals("desktop")) 추가인수.add(0,"--desktop");
-            호출(kjerne_VALUE,내부경로(kjerne_VALUE,(String)Innstillingar.get("runner")),추가인수,환경);
-        } else if (Handling.equals("image")) 호출(kjerne_VALUE,내부경로(kjerne_VALUE,(String)Innstillingar.get("image_builder")),추가인수,환경);
+            호출(kjerne_VALUE,내부경로(kjerne_VALUE,(String)Innstillingar.get("runner")),추가인수,Omgivnadar);
+        } else if (Handling.equals("image")) 호출(kjerne_VALUE,내부경로(kjerne_VALUE,(String)Innstillingar.get("image_builder")),추가인수,Omgivnadar);
         else if (Handling.equals("test-system")) {
             추가인수.add(0,spegle_rot.toString()); 추가인수.add(0,"--edition");
-            호출(kjerne_VALUE,내부경로(kjerne_VALUE,(String)Innstillingar.get("system_tester")),추가인수,환경);
+            호출(kjerne_VALUE,내부경로(kjerne_VALUE,(String)Innstillingar.get("system_tester")),추가인수,Omgivnadar);
         }
     }
 }

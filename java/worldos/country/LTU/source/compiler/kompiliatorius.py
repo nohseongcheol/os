@@ -20,11 +20,11 @@ class 자료읽기:
         자신.duomenys = duomenys
         자신.Pozicija = 0
 
-    def Skaitymas(자신, 길이):
-        if 길이 < 0 or 자신.Pozicija + 길이 > len(자신.duomenys):
+    def Skaitymas(자신, ilgis):
+        if ilgis < 0 or 자신.Pozicija + ilgis > len(자신.duomenys):
             raise kompiliavimo_klaida('잘린 klasė_VALUE 또는 Komanda duomenys')
-        REZULTATAS = 자신.duomenys[자신.Pozicija:자신.Pozicija + 길이]
-        자신.Pozicija += 길이
+        REZULTATAS = 자신.duomenys[자신.Pozicija:자신.Pozicija + ilgis]
+        자신.Pozicija += ilgis
         return REZULTATAS
 
     def numeris(자신, formatas_VALUE):

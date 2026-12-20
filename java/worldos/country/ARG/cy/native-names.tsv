@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_gair	functional-proposal
+test_언어	test_Iaith	functional-proposal
 가닥	edefyn_VALUE	functional-proposal
 가닥객체	edefyn_gwrthrych	functional-proposal
 가닥대상	edefyn_targed	functional-proposal
@@ -20,8 +22,10 @@ original	localized	status
 가상주소	rhith_gyfeiriad	functional-proposal
 가상표시장치	rhith_dangos	functional-proposal
 가상호출	rhith_CALL	functional-proposal
+가운데	canol	functional-proposal
 가져오기	TAKE_VALUE	functional-proposal
 가지	cangen_VALUE	functional-proposal
+간격	Bylchu	functional-proposal
 감시	monitor_VALUE	functional-proposal
 감시경로	monitor_llwybr	functional-proposal
 값	VALUE	functional-proposal
@@ -38,6 +42,7 @@ original	localized	status
 객체	gwrthrych_VALUE	functional-proposal
 객체참조	gwrthrych_cyfeiriad	functional-proposal
 갱신	adnewyddu	functional-proposal
+거리	ffordd	functional-proposal
 거부	gwrthod_VALUE	functional-proposal
 거짓	FALSE_VALUE	functional-proposal
 검사수	gwirio_COUNT	functional-proposal
@@ -58,6 +63,7 @@ original	localized	status
 결과경로	mesur_llwybr	functional-proposal
 결과자료	mesur_data	functional-proposal
 겹	troshaen_VALUE	functional-proposal
+경계	ffin	functional-proposal
 경로	LLWYBR	functional-proposal
 경로검사	gwirio_llwybr	functional-proposal
 경로길이	llwybr_hyd	functional-proposal
@@ -70,6 +76,7 @@ original	localized	status
 경로이름	llwybr_enw	functional-proposal
 경로인수	llwybr_arg	functional-proposal
 경로확인	dilysu_llwybr_f98b46e1	functional-proposal
+계속	Parhau	functional-proposal
 계승	ffactorol	functional-proposal
 계층	haen_VALUE	functional-proposal
 고객	cleient_VALUE	functional-proposal
@@ -132,6 +139,7 @@ original	localized	status
 글바이트	SMS_beit	functional-proposal
 글보내기	anfon_SMS	functional-proposal
 글상자	ardal_testun	functional-proposal
+글쇠	allwedd	functional-proposal
 글쇠기호	bysell_symbol	functional-proposal
 글쇠넣기	ffrwd_bysell	functional-proposal
 글쇠누르기	pwyso_bysell	functional-proposal
@@ -193,6 +201,8 @@ original	localized	status
 길이주소	hyd_ADDRESS	functional-proposal
 길이포인터	hyd_pwyntydd	functional-proposal
 깃발	fflag_VALUE	functional-proposal
+깊이	Dyfnder	functional-proposal
+까닭	achos	functional-proposal
 꺼내기	POP_VALUE	functional-proposal
 꼬리	cynffon_VALUE	functional-proposal
 꼬리표들	Tagiau_Rhestr	functional-proposal
@@ -212,7 +222,10 @@ original	localized	status
 끝점	gorffen_p	functional-proposal
 끝주소	gorffen_ADDRESS	functional-proposal
 끼워넣기	mewnosod	functional-proposal
+나누기	rhannu	functional-proposal
 나눔	rhannu_mesur	functional-proposal
+나라	gwlad	functional-proposal
+나중에	Hwyrach	functional-proposal
 내려받기	lawrlwytho	functional-proposal
 내보낼함수	allgludo_dull	functional-proposal
 내부값	lleol	functional-proposal
@@ -220,12 +233,16 @@ original	localized	status
 내용길이	Cynnwys_hyd	functional-proposal
 내용시작	Cynnwys_START	functional-proposal
 내용자료	llwyth_uchaf_data	functional-proposal
+너비	lled	functional-proposal
 넘침	gorlif_VALUE	functional-proposal
 넘침여부	gorlif	functional-proposal
+넷째	pedwaredd	functional-proposal
+높이	uchder	functional-proposal
 누르기	clicio_botwm	functional-proposal
 누름	pwyso_VALUE	functional-proposal
 다리	pont_VALUE	functional-proposal
 다리형	pont_TYPE	functional-proposal
+다섯째	pumed	functional-proposal
 다음	Nesaf_eitem	functional-proposal
 다음가닥	Nesaf_edefyn	functional-proposal
 다음과정	Nesaf_Proses	functional-proposal
@@ -260,6 +277,7 @@ original	localized	status
 대화가능	technoleg_gwybodaeth_rhyngweithiol	functional-proposal
 대화허용	Caniatáu_rhyngweithiol	functional-proposal
 대화형	rhyngweithiol	functional-proposal
+더하기	adio	functional-proposal
 도구	Offer	functional-proposal
 도구글자	offeryn_nod	functional-proposal
 도구닫기	offeryn_cau	functional-proposal
@@ -290,6 +308,8 @@ original	localized	status
 되돌림자료	dad_wneud_data	functional-proposal
 되돌림저장	pwynt_gwirio	functional-proposal
 되돌림주소	cyfeiriad_modd_cylchu	functional-proposal
+둘	dau	functional-proposal
+둘째	ail	functional-proposal
 둘째값	SECOND_VALUE	functional-proposal
 둘째글자	SECOND_nod	functional-proposal
 둘째사건	SECOND_digwyddiad	functional-proposal
@@ -298,6 +318,7 @@ original	localized	status
 둘째화면	SECOND_GUI	functional-proposal
 뒤	BACK_VALUE	functional-proposal
 뒤길이	BACK_VALUE_hyd	functional-proposal
+뒤로	Nôl	functional-proposal
 뒤형	BACK_VALUE_TYPE	functional-proposal
 들어가기	cofnodi	functional-proposal
 등록	cofrestru_cofnod	functional-proposal
@@ -305,6 +326,7 @@ original	localized	status
 라이브러리	llyfrgell	functional-proposal
 라이선스검토	trwyddedu_adolygu	functional-proposal
 로그	LOG_VALUE	functional-proposal
+마감	dyddiad_cau	functional-proposal
 마디	cwgn_VALUE	functional-proposal
 마디이름	cwgn_enw	functional-proposal
 마련	dyrannu_VALUE	functional-proposal
@@ -391,6 +413,7 @@ original	localized	status
 묶음도구	Archif_offeryn	functional-proposal
 묶음수	Grŵp_newid_maint	functional-proposal
 문맥	Cyd_destun_VALUE	functional-proposal
+문서	dogfennaeth	functional-proposal
 문서관리	dogfen_rheolwr	functional-proposal
 문자값	cod_nod	functional-proposal
 문자단말	SMS_Terfynell	functional-proposal
@@ -409,6 +432,7 @@ original	localized	status
 문자자료	nod_byffer	functional-proposal
 문자화면	nod_dangos	functional-proposal
 문장	gosodiad_VALUE	functional-proposal
+밀리초	milieiliad	functional-proposal
 밀어올리기	sgrolio	functional-proposal
 밑	BASE_VALUE	functional-proposal
 바꾸기	REPLACE_VALUE	functional-proposal
@@ -445,6 +469,7 @@ original	localized	status
 받음	derbyn_cyswllt	functional-proposal
 방송	darlledu_VALUE	functional-proposal
 방식	dull_MODE	functional-proposal
+방향	cyfor	functional-proposal
 배열	ARAE_VALUE	functional-proposal
 배열길이	ARAE_hyd	functional-proposal
 배열돌려주기	return_ARAE	functional-proposal
@@ -462,6 +487,7 @@ original	localized	status
 배치정책	Llywio_polisi	functional-proposal
 배치조건	Llywio_cyflwr	functional-proposal
 배치참조	Llywio_cyfeiriad	functional-proposal
+배포	Dosbarthiad	functional-proposal
 번역	Cyfieithu_ffynhonnell	functional-proposal
 번역단위	Cyfieithu_gwers	functional-proposal
 번역오류	Cyfieithu_gwall	functional-proposal
@@ -471,6 +497,7 @@ original	localized	status
 벡터	fector_VALUE	functional-proposal
 변경	newid_VALUE	functional-proposal
 변경들	Newidiadau_Rhestr	functional-proposal
+변수	Newidyn	functional-proposal
 변위	OFFSET_VALUE	functional-proposal
 변화량	DELTA_VALUE	functional-proposal
 변환	CONVERT_VALUE	functional-proposal
@@ -557,6 +584,7 @@ original	localized	status
 빌드하기	llunio	functional-proposal
 뿌리	gwraidd_VALUE	functional-proposal
 뿌리주소	gwraidd_ADDRESS	functional-proposal
+사각형	cyfongl	functional-proposal
 사건	digwyddiad	functional-proposal
 사건들	Digwyddiadau_Rhestr	functional-proposal
 사건목록	digwyddiad_Rhestr	functional-proposal
@@ -631,6 +659,9 @@ original	localized	status
 상태예외	cyflwr_eithriad	functional-proposal
 상태포트	cyflwr_porth	functional-proposal
 상호통신망등록	cofrestru_IP	functional-proposal
+새라이브러리	Llyfrgell_Newydd	functional-proposal
+새이름	Enw_newydd	functional-proposal
+색	lliw	functional-proposal
 색인	LOOKUP_INDEX	functional-proposal
 생성	cynhyrchu	functional-proposal
 서버	gweinydd_VALUE	functional-proposal
@@ -640,6 +671,7 @@ original	localized	status
 선택	dewisiad_VALUE	functional-proposal
 선택기	dewisydd_a916db4e	functional-proposal
 선택사항	Dewisiadau	functional-proposal
+설명	Disgrifiad	functional-proposal
 설정	Gosodiadau	functional-proposal
 설정값	Gosodiadau_VALUE	functional-proposal
 설정경로	Gosodiadau_llwybr	functional-proposal
@@ -650,10 +682,12 @@ original	localized	status
 설정확인	dilysu_Gosodiadau	functional-proposal
 설치	gosod_VALUE	functional-proposal
 설치경로	gosodiad_llwybr	functional-proposal
+성공	llwyddiant	functional-proposal
 세로	Ar_i_fyny_safle	functional-proposal
 세로이동	Ar_i_fyny	functional-proposal
 세로좌표	Y_cyfesuryn	functional-proposal
 셈통	rhifydd_VALUE	functional-proposal
+셋째	trydydd	functional-proposal
 셸	cragen	functional-proposal
 셸과터미널	cragen_AND_Terfynell	functional-proposal
 셸대기중	cragen_Wrthi_n_aros	functional-proposal
@@ -669,6 +703,8 @@ original	localized	status
 소유	perchennog_VALUE	functional-proposal
 소유자	perchennog_gwrthrych	functional-proposal
 소유종	perchennog	functional-proposal
+소켓	Soced	functional-proposal
+속도	buanedd	functional-proposal
 속성	priodoledd_VALUE	functional-proposal
 속성값	priodoledd_data	functional-proposal
 속성들	priodoleddau	functional-proposal
@@ -684,7 +720,9 @@ original	localized	status
 수동연결	llaw_cyswllt	functional-proposal
 수동연결준비	Paratoi_llaw_cyswllt	functional-proposal
 수들	COUNT_Rhestr	functional-proposal
+수량	maint	functional-proposal
 수문자	digid_nod	functional-proposal
+수정	Newid	functional-proposal
 순서	trefn_VALUE	functional-proposal
 순서들	trefn_Rhestr	functional-proposal
 순환	Cylch_VALUE	functional-proposal
@@ -753,6 +791,7 @@ original	localized	status
 쓰기위치	ysgrifennu_safle	functional-proposal
 씨앗	dosbarthiad_VALUE	functional-proposal
 씨앗상태	dosbarthiad_cyflwr	functional-proposal
+아래	Gwaelod	functional-proposal
 아이피	cyfeiriad_IP	functional-proposal
 안내	GWYBODAETH_eb81d7d9	functional-proposal
 안내문	neges_1dd14da4	functional-proposal
@@ -815,6 +854,7 @@ original	localized	status
 예외종	eithriad_Dosbarth	functional-proposal
 예외참조	eithriad_cyfeiriad	functional-proposal
 예외처리	dolen_eithriad	functional-proposal
+예제	enghraifft	functional-proposal
 오류	Gwall	functional-proposal
 오류값	cod_gwall	functional-proposal
 오류수	gwall_COUNT	functional-proposal
@@ -830,6 +870,7 @@ original	localized	status
 완충크기	byffer_newid_maint	functional-proposal
 외부참조	cyfeirnod_allanol	functional-proposal
 왼	LEFT_VALUE	functional-proposal
+왼쪽	chwith	functional-proposal
 요소	elfen_VALUE	functional-proposal
 요약	crynodeb_VALUE	functional-proposal
 요청	cais_HTTP	functional-proposal
@@ -869,6 +910,7 @@ original	localized	status
 원소형식	cydran	functional-proposal
 원천	hen_ffynhonnell	functional-proposal
 원천파일	hen_ffynhonnell_Ffeil	functional-proposal
+위	Brig	functional-proposal
 위쪽기억크기	UPPER_Cof_newid_maint	functional-proposal
 위치	safle	functional-proposal
 위치값	safle_VALUE	functional-proposal
@@ -883,6 +925,7 @@ original	localized	status
 유형	TYPE_ardal	functional-proposal
 유효무리식별자	effeithiol_Grŵp_dynodwr	functional-proposal
 유효사용자식별자	effeithiol_defnyddiwr_dynodwr	functional-proposal
+음수	Negyddol	functional-proposal
 응답	ateb	functional-proposal
 응답크기	ateb_newid_maint	functional-proposal
 이더넷등록	cofrestru_Ether_rwyd	functional-proposal
@@ -910,6 +953,8 @@ original	localized	status
 이름형식	enw_fformat	functional-proposal
 이미지	llunio_llun	functional-proposal
 이용허락파일	trwyddedu	functional-proposal
+이유	Rheswm	functional-proposal
+이후	Wedi	functional-proposal
 인수기억	arg_Cof	functional-proposal
 인수목록	arg_Rhestr	functional-proposal
 인수바이트	arg_beit	functional-proposal
@@ -935,6 +980,8 @@ original	localized	status
 읽기작업	darllenwr	functional-proposal
 읽기전용	darllen_yn_unig_VALUE	functional-proposal
 읽기전용값	darllen_yn_unig_cod	functional-proposal
+입력	mewnbwn	functional-proposal
+입력줄	Llinell_mewnbwn	functional-proposal
 입력칸	maes_testun	functional-proposal
 입출력	I_O	functional-proposal
 입출력예외	I_O_eithriad	functional-proposal
@@ -960,6 +1007,7 @@ original	localized	status
 자리	safle_INDEX	functional-proposal
 자리값	INDEX_VALUE	functional-proposal
 자릿값	digid	functional-proposal
+자바	Java	functional-proposal
 자식	iselfen_VALUE	functional-proposal
 자식공간	iselfen_lle	functional-proposal
 자식식별자	iselfen_dynodwr	functional-proposal
@@ -989,6 +1037,7 @@ original	localized	status
 잘못된자료	annilys_data	functional-proposal
 잘못된주소	annilys_ADDRESS	functional-proposal
 잘못됨	technoleg_gwybodaeth_annilys	functional-proposal
+잠금	Cloi	functional-proposal
 장치	dyfais_VALUE	functional-proposal
 장치들	Dyfeisiau_Rhestr	functional-proposal
 장치식별자	dyfais_dynodwr	functional-proposal
@@ -1027,6 +1076,7 @@ original	localized	status
 접근	mynediad_cofnod	functional-proposal
 접근값	mynediad_VALUE	functional-proposal
 접근권한	caniatâd	functional-proposal
+접두	Rhagddodiad	functional-proposal
 접면수	rhyngwyneb_COUNT	functional-proposal
 접속	cyswllt_e05f319b	functional-proposal
 접속번호	rhif_porth	functional-proposal
@@ -1061,6 +1111,7 @@ original	localized	status
 제어연결	rheoli	functional-proposal
 제어열처리	dolen_rheoli_SEQUENCE	functional-proposal
 제이코로스	JArgOS	functional-proposal
+제한	Terfyn	functional-proposal
 제한시간	terfyn_amser	functional-proposal
 조건	cyflwr	functional-proposal
 조회	ymholiad_VALUE	functional-proposal
@@ -1135,6 +1186,7 @@ original	localized	status
 지역추가	ychwanegu_lleol	functional-proposal
 지역크기	lleol_newid_maint	functional-proposal
 지역형	lleol_TYPE	functional-proposal
+지우기	Dileu	functional-proposal
 지원	Cymorth_VALUE	functional-proposal
 진동수	FREQUENCY	functional-proposal
 진입	cofnod_p_VALUE	functional-proposal
@@ -1177,14 +1229,18 @@ original	localized	status
 처리	Proses_VALUE_cofnod	functional-proposal
 처리방식	Proses_MODE	functional-proposal
 첨자	is_ysgrif_VALUE	functional-proposal
+첫째	cyntaf	functional-proposal
 체계	system_weithredu_VALUE	functional-proposal
 체계도구	system_offeryn	functional-proposal
 체계이름	system_enw	functional-proposal
 체계조회	ymholiad_system	functional-proposal
+초	eiliad	functional-proposal
 초기화	ymgychwyn	functional-proposal
 초점	Ffocws	functional-proposal
 초점요소	Blaenoriaeth	functional-proposal
 최근	yn_ddiweddar_VALUE	functional-proposal
+최대	uchafswm	functional-proposal
+최소	isafswm	functional-proposal
 추적기록	olrhain_LOG	functional-proposal
 출력	Allbwn	functional-proposal
 출력파일	ffeil_allbwn	functional-proposal
@@ -1207,6 +1263,7 @@ original	localized	status
 커널해시	cnewyllyn_hash	functional-proposal
 커서	cyrchwr_VALUE	functional-proposal
 컴파일	llunio_ffynhonnell	functional-proposal
+컴파일러	crynhoydd	functional-proposal
 코드	cod_VALUE	functional-proposal
 코드길이	cod_hyd	functional-proposal
 코드상수	cod_cysonyn	functional-proposal
@@ -1261,6 +1318,7 @@ original	localized	status
 통과수	tocyn_COUNT	functional-proposal
 통로	sianel_cofnod	functional-proposal
 통로번호	sianel	functional-proposal
+통신	Cyfathrebu	functional-proposal
 통신기억	Rhwydwaith_Cof	functional-proposal
 통신다리	Rhwydwaith_pont	functional-proposal
 통신다리항목	Rhwydwaith_pont_cofnod	functional-proposal
@@ -1287,6 +1345,7 @@ original	localized	status
 통신제어블록	trawsyriant_rheoli_rhwystro	functional-proposal
 통신주소묶기	BIND_ADDRESS	functional-proposal
 통신창구	Rhwydwaith_porth	functional-proposal
+특수	Arbennig	functional-proposal
 특수문자	nod_arbennig	functional-proposal
 틀	ffrâm_INDEX	functional-proposal
 틀명령	ffrâm_cyfarwyddyd	functional-proposal
@@ -1377,6 +1436,7 @@ original	localized	status
 폴더찾기	FIND_cyfeiriadur	functional-proposal
 표	LOOKUP_tabl	functional-proposal
 표검사	gwirio_tabl	functional-proposal
+표기	nodiad	functional-proposal
 표시	sioe_VALUE	functional-proposal
 표시수	dangos_COUNT	functional-proposal
 표시장치	dangosydd	functional-proposal
@@ -1395,12 +1455,16 @@ original	localized	status
 프로그램머리크기	Rhaglen_Pennyn_newid_maint	functional-proposal
 프로그램머리항목크기	Rhaglen_Pennyn_cofnod_newid_maint	functional-proposal
 프로그램실행	rhedeg_Rhaglen	functional-proposal
+플래그	Baneri	functional-proposal
 필드	maes_VALUE	functional-proposal
 필드상수	maes_cysonyn	functional-proposal
 필드수	maes_COUNT	functional-proposal
 필드이름	enw_maes_98daa19b	functional-proposal
+하나	un	functional-proposal
+하드웨어	caledwedd	functional-proposal
 한국	Yr_Ariannin	functional-proposal
 한국어	Cymraeg	functional-proposal
+한쌍	pâr	functional-proposal
 할당	dyrannu_Storio	functional-proposal
 할당마당	cadw_lle_Are	functional-proposal
 할일	tasg_gweithred	functional-proposal
@@ -1460,6 +1524,7 @@ original	localized	status
 호스트시작	lletya_bwtio	functional-proposal
 호스트주소	lletya_ADDRESS	functional-proposal
 호출틀	ffrâm	functional-proposal
+화면	Sgrin	functional-proposal
 화면갈무리	sgrinlun	functional-proposal
 화면마당	bwrdd_gwaith	functional-proposal
 화면요소	teclyn	functional-proposal
@@ -1475,6 +1540,7 @@ original	localized	status
 확인합	gwirio_prawfswm	functional-proposal
 확장	estyniad_VALUE	functional-proposal
 확장오류	estyniad_gwall	functional-proposal
+환경	amgylchedd	functional-proposal
 활동시각	Gweithgarwch	functional-proposal
 활성	Ar_gael	functional-proposal
 활성인가	technoleg_gwybodaeth_Ar_gael	functional-proposal

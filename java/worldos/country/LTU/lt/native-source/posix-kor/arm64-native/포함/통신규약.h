@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* Lietuvių 자료형은 makrokomanda_VALUE 별칭이 아닌 독립된 구조체다.
- * ADDRESS(住所)는 도착할 곳, 갈래는 ADDRESS operacinė_sistema_VALUE, paketų_kelio_schema(電文)은 경계 있는 통신 자료다. */
+ * ADDRESS(住所)는 도착할 곳, 갈래는 ADDRESS operacinė_sistema_VALUE, paketų_kelio_schema(電文)은 riba 있는 Ryšiai 자료다. */
 enum tinklas_konstanta {
     debesis_Šeima = 2, Stream_tinklas = 1, paketų_maršruto_schemos_jungtis = 2,
     Stream_transportavimo_protokolas = 6, paketų_kelio_schema_protokolas = 17,
@@ -38,22 +38,22 @@ typedef char 인터넷통신주소배치검사[(offsetof(struct 인터넷통신�
 extern "C" {
 #endif
 int kurti_dalyvis(int ADDRESS_Šeima, int 통신방식, int perduoti_protokolas);
-int BIND_ADDRESS(int dalyvis, const struct 통신주소 *ADDRESS, 통신주소길이형 길이);
-intptr_t siųsti_paketų_kelio_schema_duomenys(int dalyvis, const void *duomenys, size_t prekė_COUNT, int žymėjimas_VALUE, const struct 통신주소 *ADDRESS, 통신주소길이형 길이);
-intptr_t gauti_paketų_kelio_schema_duomenys(int dalyvis, void *duomenys, size_t prekė_COUNT, int žymėjimas_VALUE, struct 통신주소 *ADDRESS, 통신주소길이형 *길이);
-int 통신주소읽기(int dalyvis, struct 통신주소 *ADDRESS, 통신주소길이형 *길이);
-int ryšys_tinklas(int dalyvis, const struct 통신주소 *ADDRESS, 통신주소길이형 길이);
+int BIND_ADDRESS(int dalyvis, const struct 통신주소 *ADDRESS, 통신주소길이형 ilgis);
+intptr_t siųsti_paketų_kelio_schema_duomenys(int dalyvis, const void *duomenys, size_t prekė_COUNT, int žymėjimas_VALUE, const struct 통신주소 *ADDRESS, 통신주소길이형 ilgis);
+intptr_t gauti_paketų_kelio_schema_duomenys(int dalyvis, void *duomenys, size_t prekė_COUNT, int žymėjimas_VALUE, struct 통신주소 *ADDRESS, 통신주소길이형 *ilgis);
+int 통신주소읽기(int dalyvis, struct 통신주소 *ADDRESS, 통신주소길이형 *ilgis);
+int ryšys_tinklas(int dalyvis, const struct 통신주소 *ADDRESS, 통신주소길이형 ilgis);
 int 통신연결기다리기(int dalyvis, int Vis_dar_laukiu_COUNT);
-int priimti_tinklo_ryšys(int dalyvis, struct 통신주소 *ADDRESS, 통신주소길이형 *길이);
+int priimti_tinklo_ryšys(int dalyvis, struct 통신주소 *ADDRESS, 통신주소길이형 *ilgis);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_connect(int fd, const struct pk_sockaddr *ADDRESS, pk_socklen_t length);
+int pk_listen(int fd, int Vis_dar_laukiu_COUNT);
+int pk_accept(int fd, struct pk_sockaddr *ADDRESS, pk_socklen_t *length);
+int pk_socket(int ADDRESS_Šeima, int type, int perduoti_protokolas);
+int pk_bind(int fd, const struct pk_sockaddr *ADDRESS, pk_socklen_t length);
+intptr_t pk_sendto(int fd, const void *duomenys, size_t baitas_COUNT, int Nustatymai, const struct pk_sockaddr *ADDRESS, pk_socklen_t length);
+intptr_t pk_recvfrom(int fd, void *duomenys, size_t baitas_COUNT, int Nustatymai, struct pk_sockaddr *ADDRESS, pk_socklen_t *length);
+int pk_getsockname(int fd, struct pk_sockaddr *ADDRESS, pk_socklen_t *length);
 #ifdef __cplusplus
 }
 #endif

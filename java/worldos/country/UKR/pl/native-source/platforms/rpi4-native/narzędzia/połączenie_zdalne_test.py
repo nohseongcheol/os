@@ -49,8 +49,8 @@ def Uruchom_2():
                     LOG_zapis.extend(dane)
             wątek_WARTOŚĆ = threading.Thread(target=수집, daemon=True)
             wątek_WARTOŚĆ.start()
-            def stan_oczekiwania(Word_SMS, 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def stan_oczekiwania(Word_SMS, 처음=0, Ograniczenie=60):
+                끝 = time.monotonic() + Ograniczenie
                 while Word_SMS not in LOG_zapis[처음:]:
                     if time.monotonic()>끝 or Proces_WARTOŚĆ.poll() is not None:
                         raise AssertionError('Missing '+repr(Word_SMS)+'\n'+LOG_zapis[처음:].decode('utf-8','replace'))
@@ -139,22 +139,22 @@ def Uruchom_2():
             Raport_WARTOŚĆ['checks'].append('VNC incorrect password rejected')
             Połącz,Stan_WARTOŚĆ=화면인증(Ustawienia['vnc_password']);assert Stan_WARTOŚĆ==0
             with Połącz:
-                Połącz.sendall(b'\x01');stan_początkowy=정확히(Połącz,24);너비,wysokość_WARTOŚĆ=struct.unpack('!HH',stan_początkowy[:4]);Nazwa=정확히(Połącz,struct.unpack('!I',stan_początkowy[20:24])[0])
-                assert (너비,wysokość_WARTOŚĆ)==(640,480) and b'jkoros native'==Nazwa
-                def 화면(przyrost_krok=0):
-                    Połącz.sendall(struct.pack('!BBHHHH',3,przyrost_krok,0,0,너비,wysokość_WARTOŚĆ));머리=정확히(Połącz,4);identyfikator=struct.unpack('!H',머리[2:])[0];suma_WARTOŚĆ=0
-                    rysunek_WARTOŚĆ=bytearray(너비*wysokość_WARTOŚĆ*4)
+                Połącz.sendall(b'\x01');stan_początkowy=정확히(Połącz,24);szerokość,wysokość_WARTOŚĆ=struct.unpack('!HH',stan_początkowy[:4]);Nazwa=정확히(Połącz,struct.unpack('!I',stan_początkowy[20:24])[0])
+                assert (szerokość,wysokość_WARTOŚĆ)==(640,480) and b'jkoros native'==Nazwa
+                def ekran(przyrost_krok=0):
+                    Połącz.sendall(struct.pack('!BBHHHH',3,przyrost_krok,0,0,szerokość,wysokość_WARTOŚĆ));머리=정확히(Połącz,4);identyfikator=struct.unpack('!H',머리[2:])[0];suma_WARTOŚĆ=0
+                    rysunek_WARTOŚĆ=bytearray(szerokość*wysokość_WARTOŚĆ*4)
                     for _ in range(identyfikator):
-                        współrzędna_X,Y_współrzędna,영역너비,region_wysokość,metoda_tryb=struct.unpack('!HHHHi',정확히(Połącz,12));assert metoda_tryb==0 and współrzędna_X+영역너비<=너비 and Y_współrzędna+region_wysokość<=wysokość_WARTOŚĆ
+                        współrzędna_X,Y_współrzędna,영역너비,region_wysokość,metoda_tryb=struct.unpack('!HHHHi',정확히(Połącz,12));assert metoda_tryb==0 and współrzędna_X+영역너비<=szerokość and Y_współrzędna+region_wysokość<=wysokość_WARTOŚĆ
                         piksel=정확히(Połącz,영역너비*region_wysokość*4);suma_WARTOŚĆ+=len(piksel)
-                        for wiersz_wejścia in range(region_wysokość):rysunek_WARTOŚĆ[((Y_współrzędna+wiersz_wejścia)*너비+współrzędna_X)*4:((Y_współrzędna+wiersz_wejścia)*너비+współrzędna_X+영역너비)*4]=piksel[wiersz_wejścia*영역너비*4:(wiersz_wejścia+1)*영역너비*4]
+                        for wiersz_wejścia in range(region_wysokość):rysunek_WARTOŚĆ[((Y_współrzędna+wiersz_wejścia)*szerokość+współrzędna_X)*4:((Y_współrzędna+wiersz_wejścia)*szerokość+współrzędna_X+영역너비)*4]=piksel[wiersz_wejścia*영역너비*4:(wiersz_wejścia+1)*영역너비*4]
                     if not przyrost_krok:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,wysokość_WARTOŚĆ),bytes(rysunek_WARTOŚĆ),'raw','BGRX').save(str(pozycja_wyjścia/'native-vnc.png'))
+                        Image.frombytes('RGB',(szerokość,wysokość_WARTOŚĆ),bytes(rysunek_WARTOŚĆ),'raw','BGRX').save(str(pozycja_wyjścia/'native-vnc.png'))
                     return identyfikator,suma_WARTOŚĆ
-                identyfikator,suma_WARTOŚĆ=화면();assert identyfikator>0 and suma_WARTOŚĆ==너비*wysokość_WARTOŚĆ*4
+                identyfikator,suma_WARTOŚĆ=ekran();assert identyfikator>0 and suma_WARTOŚĆ==szerokość*wysokość_WARTOŚĆ*4
                 Raport_WARTOŚĆ['checks'].append('Native framebuffer RFB full update {} bytes'.format(suma_WARTOŚĆ))
-                identyfikator,suma_WARTOŚĆ=화면(1);assert suma_WARTOŚĆ<너비*wysokość_WARTOŚĆ*4
+                identyfikator,suma_WARTOŚĆ=ekran(1);assert suma_WARTOŚĆ<szerokość*wysokość_WARTOŚĆ*4
                 Raport_WARTOŚĆ['checks'].append('RFB incremental update')
                 처음=len(LOG_zapis)
                 for znak_WARTOŚĆ in 'echo VNC_NATIVE_PASS\r':

@@ -24,16 +24,16 @@ htons	망차례짧은수	FUNCIÓ_VALOR	16비트 값을 망의 byte_VALOR 차례�
 htonl	망차례정수	FUNCIÓ_VALOR	32비트 값을 망의 byte_VALOR 차례로 바꾼다	통신규약.h
 ntohs	장치차례짧은수	FUNCIÓ_VALOR	16비트 값을 Executa_ordre 장치의 byte_VALOR 차례로 바꾼다	통신규약.h
 ntohl	장치차례정수	FUNCIÓ_VALOR	32비트 값을 Executa_ordre 장치의 byte_VALOR 차례로 바꾼다	통신규약.h
-errno	número_d_error	변수	실패한 C 호출의 양수 s_ha_produït_un_error INDEX	errno.h
-fd	파일서술자	변수	Procés_VALOR 안의 열린 대상을 식별하는 정수	arxiu_E_S.c
-count	byte_COMPT	변수	dades 전송량의 단위가 바이트임을 드러낸다	arxiu_E_S.c
-offset	DESPLAÇAMENT_VALOR	변수	Project_rel 위치에 더할 codificació_VALOR 있는 거리	arxiu_E_S.c
-flags	crear_Configuració	변수	Fitxer accés_introducció 방식과 Obre Acció	arxiu_E_S.c
-mode	허가	변수	generar 파일에 기록할 허가 bit_VALOR	arxiu_E_S.c
-timeout	수신대기밀리초	변수	rebre_VALOR Espera_VALOR 시간의 단위를 명시한다	파일서술자관리.java
-창구들	접속번호들	변수	UDP 종단점에 배정한 번호들	xarxa_Pila.java
-통신장치.포트	xarxa_controlador.입출력기준주소	변수	NIC의 CPU E_S Adreça 공간 Project_rel	xarxa_controlador.java
-generation	세대번호	변수	성공한 Store_VALOR 시점의 comanda_VALOR	파일보존.java
+errno	número_d_error	Variable	실패한 C 호출의 양수 s_ha_produït_un_error INDEX	errno.h
+fd	파일서술자	Variable	Procés_VALOR 안의 열린 대상을 식별하는 nombre_enter	arxiu_E_S.c
+count	byte_COMPT	Variable	dades 전송량의 단위가 바이트임을 드러낸다	arxiu_E_S.c
+offset	DESPLAÇAMENT_VALOR	Variable	Project_rel 위치에 더할 codificació_VALOR 있는 distància	arxiu_E_S.c
+flags	crear_Configuració	Variable	Fitxer accés_introducció 방식과 Obre Acció	arxiu_E_S.c
+mode	허가	Variable	generar 파일에 기록할 허가 bit_VALOR	arxiu_E_S.c
+timeout	수신대기밀리초	Variable	rebre_VALOR Espera_VALOR 시간의 단위를 명시한다	파일서술자관리.java
+창구들	접속번호들	Variable	UDP 종단점에 배정한 번호들	xarxa_Pila.java
+통신장치.포트	xarxa_controlador.입출력기준주소	Variable	NIC의 CPU E_S Adreça 공간 Project_rel	xarxa_controlador.java
+generation	세대번호	Variable	성공한 Store_VALOR 시점의 comanda_VALOR	파일보존.java
 포트읽기	입출력바이트읽기	FUNCIÓ_VALOR	CPU E_S 주소에서 한 바이트를 읽는다	dispositiu_VALOR.java
 포트쓰기	입출력바이트쓰기	FUNCIÓ_VALOR	CPU E_S 주소에 한 바이트를 쓴다	dispositiu_VALOR.java
 포트정수읽기	입출력정수읽기	FUNCIÓ_VALOR	CPU E_S 주소에서 32비트를 읽는다	dispositiu_VALOR.java
@@ -41,7 +41,7 @@ generation	세대번호	변수	성공한 Store_VALOR 시점의 comanda_VALOR	파
 포트짧은쓰기	입출력짧은수쓰기	FUNCIÓ_VALOR	CPU E_S 주소에 16비트를 쓴다	dispositiu_VALOR.java
 메모리파일.java	Memòria_sistema_d_arxius.java	Fitxer·format_VALOR	주기억 내 Fitxer 자료와 이름을 관리한다	os/FONT
 통신장치.java	xarxa_controlador.java	Fitxer·format_VALOR	PCI 망장치를 찾아 초기화하고 송수신한다	os/FONT
-file I/O	arxiu_E_S.c	Fitxer	C 호출과 nucli_VALOR 파일서술자 호출의 경계	posix-kor/FONT/구현
-socket interface	통신종단점.c	Fitxer	C 소켓과 nucli_VALOR 자료전문 기능의 경계	posix-kor/FONT/구현
-syscall bridge	sistema_operatiu_Trucades.s	Fitxer	C 호출 규약과 nucli_VALOR 레지스터 규약의 경계	posix-kor/màquina
+file I/O	arxiu_E_S.c	Fitxer	C 호출과 nucli_VALOR 파일서술자 호출의 frontera	posix-kor/FONT/implementació
+socket interface	통신종단점.c	Fitxer	C 소켓과 nucli_VALOR 자료전문 기능의 frontera	posix-kor/FONT/implementació
+syscall bridge	sistema_operatiu_Trucades.s	Fitxer	C 호출 규약과 nucli_VALOR 레지스터 규약의 frontera	posix-kor/màquina
 startup	Inici_usuari_programa.s	Fitxer	usuari 진입점에서 C main을 시작한다	posix-kor/màquina

@@ -43,7 +43,7 @@ def indeks_pozycji(wpis_WARTOŚĆ):
 def Wykonaj_polecenie():
     WYSZUKAJ_INDEKS = generować(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # kompilator_narzędzie.c는 własny deklaracja 없이 TinyCC zewnętrzny_WARTOŚĆ 단일 TŁUMACZ_źródło 단위만 포함한다.
-    # zewnętrzny_WARTOŚĆ 선언을 własny 이름으로 세지 않으며, rzeczywisty_dane 빌드에서는 계속 컴파일한다.
+    # zewnętrzny_WARTOŚĆ 선언을 własny 이름으로 세지 않으며, rzeczywisty_dane 빌드에서는 Kontynuuj 컴파일한다.
     소유파일 = {str(ścieżka_2.resolve()) for ścieżka_2 in Project_korzeń.rglob('*') if ścieżka_2.suffix in ('.c','.h','.cpp','.inc')
               and not set(ścieżka_2.relative_to(Project_korzeń).parts)&{'build','dist','vendor','__pycache__'}
               and ścieżka_2.relative_to(Project_korzeń).as_posix() != 'C_kompilator/kompilator_narzędzie.c'}

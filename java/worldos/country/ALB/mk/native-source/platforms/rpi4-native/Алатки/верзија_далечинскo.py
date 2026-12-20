@@ -6,8 +6,8 @@ from далечинскo_Параметри import Подготви
 
 
 def Create_далечинскo(Project_корен, 번역기, Архива_алатка, Подесувања, Изврши_наредба):
-    출력 = Project_корен / 'build/remote'
-    출력.mkdir(exist_ok=True)
+    излезен_податок = Project_корен / 'build/remote'
+    излезен_податок.mkdir(exist_ok=True)
     Подготви(Project_корен)
     безбедно_обвивка = Project_корен / 'vendor/libassh/src'
     лозинка_VALUE = Project_корен / 'vendor/bearssl'
@@ -20,21 +20,21 @@ def Create_далечинскo(Project_корен, 번역기, Архива_ал�
         'ecc_weierstrass', 'cipher_builtin_aes', 'cipher_builtin_arc4', 'cipher_builtin_chachapoly',
         'mac_builtin', 'compress_none', 'cipher_none', 'mac_none', 'sign_none', 'key_none')]
     Аргументи = Подесувања + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
-                    '-I', Project_корен / 'далечинскo_VALUE', '-I', 출력, '-I', безбедно_обвивка,
+                    '-I', Project_корен / 'далечинскo_VALUE', '-I', излезен_податок, '-I', безбедно_обвивка,
                     '-I', лозинка_VALUE / 'inc', '-I', лозинка_VALUE / 'src', '-isystem', '/usr/include/newlib']
-    def 묶기(Име, патека_Список, 접두):
+    def 묶기(Име, патека_Список, Претставка):
         목적들 = []
         for ПАТЕКА in патека_Список:
-            одредиште_VALUE = 출력 / (접두 + ПАТЕКА.stem + '.o')
+            одредиште_VALUE = излезен_податок / (Претставка + ПАТЕКА.stem + '.o')
             Изврши_наредба([번역기] + Аргументи + ['-c', ПАТЕКА, '-o', одредиште_VALUE])
             목적들.append(одредиште_VALUE)
-        with tempfile.TemporaryDirectory(dir=str(출력)) as 임시:
+        with tempfile.TemporaryDirectory(dir=str(излезен_податок)) as 임시:
             Група_VALUE = Path(임시) / Име
             Изврши_наредба([Архива_алатка, 'rcs', Група_VALUE] + 목적들)
-            Група_VALUE.replace(출력 / Име)
-        return 출력 / Име
+            Група_VALUE.replace(излезен_податок / Име)
+        return излезен_податок / Име
     묶기('libassh.a', 원본들, 'assh-')
-    (출력 / 'libassh-build.json').write_text(json.dumps({
+    (излезен_податок / 'libassh-build.json').write_text(json.dumps({
         'sources': [str(ПАТЕКА.relative_to(Project_корен)) for ПАТЕКА in 원본들],
         'flags': list(map(str, Подесувања)), 'license': 'LGPL-2.1-or-later',
     }, ensure_ascii=False, indent=2) + '\n')

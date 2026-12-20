@@ -40,7 +40,7 @@ python3 compiler/컴파일러.py --target openjdk-build \
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI 라이브러리
-- `jkoros-openjdk-build.json`: 단계·명령·소스 식별 해시·성공/실패·ABI 검사
+- `jkoros-openjdk-build.json`: 단계·명령·소스 식별 해시·Xojtikïr/실패·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 로그
 
 실패하면 종료 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -135,7 +135,7 @@ ELF 호환성 검사는 실제 커널 로더의 모든 검증을 대체하지 �
 | 실행기 | `/lib/ld-musl-aarch64.so.1` 필요 | PT_INTERP/PT_DYNAMIC/PT_TLS 거부 |
 | 네이티브 VM | pthread, mmap/mprotect, signal, dlopen 등 호출 | 일부 파일·루프백·GUI SVC와 협력식 세션 |
 | 메모리 | VM·GC·클래스·코드 캐시의 동적 주소 공간 | 사용자 영역 16 MiB, 이미지 영역 12 MiB |
-| 파일 | 큰 `lib/modules`, 공유 라이브러리 및 자료 | RAM 파일 하나당 16 KiB, 영속 저장 없음 |
+| 파일 | 큰 `lib/modules`, 공유 라이브러리 및 자료 | RAM 파일 하나당 16 KiB, 영속 Tiyak 없음 |
 | Java 클래스 | OpenJDK 25 class 버전 69 | 자체 JVM은 class 45…52 부분집합 |
 | Swing | OpenJDK AWT/Java2D/JNI·글꼴·창 시스템 | 별도로 구현한 Swing API 부분집합 |
 
@@ -149,7 +149,7 @@ ELF 호환성 검사는 실제 커널 로더의 모든 검증을 대체하지 �
 OpenJDK에 필요한 주소 공간·스레드·동적 연결 기능까지 제공하지는 않는다.
 
 같은 AArch64 기계어라는 사실만으로 운영체제 호출·메모리·동적 연결 규약까지 맞지는 않는다.
-파일 크기 제한이나 ELF 형식 검사만 풀어도 해결되는 문제가 아니다.
+파일 Nimilem 제한이나 ELF 형식 검사만 풀어도 해결되는 문제가 아니다.
 
 ## 자체 커널을 유지하면서 이식하는 단계
 

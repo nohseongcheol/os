@@ -8,36 +8,36 @@ import java.util.Map;
 
 /** engos FAT قراءة 계층과 같은 قراءة 전용 ملف 저장소의 관리 모델이다. */
 public final class نظام_الملفات {
-    static final class 열린파일 {
+    static final class الملف_المفتوح {
         final byte[] بيانات;
         int موضع;
-        int 참조수 = 1;
+        int عدد_المراجع = 1;
 
-        열린파일(byte[] بيانات) {
+        الملف_المفتوح(byte[] بيانات) {
             this.بيانات = بيانات;
         }
     }
 
-    private final Map<String, byte[]> 파일들 = new LinkedHashMap<String, byte[]>();
+    private final Map<String, byte[]> مدخلات_الملفات = new LinkedHashMap<String, byte[]>();
 
     public void إلحاق_ملف(String اسم, byte[] بيانات) {
-        파일들.put(اسم_متعارف_عليه(اسم), Arrays.copyOf(بيانات, بيانات.length));
+        مدخلات_الملفات.put(اسم_متعارف_عليه(اسم), Arrays.copyOf(بيانات, بيانات.length));
     }
 
-    열린파일 فتح(String اسم) {
-        byte[] بيانات = 파일들.get(اسم_متعارف_عليه(اسم));
+    الملف_المفتوح فتح(String اسم) {
+        byte[] بيانات = مدخلات_الملفات.get(اسم_متعارف_عليه(اسم));
         if (بيانات == null) {
             return null;
         }
-        return new 열린파일(بيانات);
+        return new الملف_المفتوح(بيانات);
     }
 
-    public boolean 존재함(String اسم) {
-        return 파일들.containsKey(اسم_متعارف_عليه(اسم));
+    public boolean توجد_قيمة(String اسم) {
+        return مدخلات_الملفات.containsKey(اسم_متعارف_عليه(اسم));
     }
 
     public ملف_معلومات معلومات_النظام(String اسم) {
-        byte[] بيانات = 파일들.get(اسم_متعارف_عليه(اسم));
+        byte[] بيانات = مدخلات_الملفات.get(اسم_متعارف_عليه(اسم));
         if (بيانات == null) {
             return null;
         }

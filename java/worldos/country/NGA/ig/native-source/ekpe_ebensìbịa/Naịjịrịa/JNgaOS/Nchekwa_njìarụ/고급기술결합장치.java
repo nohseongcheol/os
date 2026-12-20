@@ -34,7 +34,7 @@ public final class 고급기술결합장치 {
         System.arraycopy(쓸자료, 0, datà, nkebì_indèks * nkebì_ụha, nkebì_ụha);
     }
 
-    public void 지우기() {
+    public void Hichapụ() {
         if (ọgụgụ_naanị_valuu) {
             throw new IllegalStateException("Wepụta_ọzi 전용 장치입니다.");
         }

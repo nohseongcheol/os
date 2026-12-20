@@ -38,5 +38,109 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "이름": "ma",
+      "넷째": "itaacanta",
+      "다섯째": "igguanta",
+      "둘": "ihinka",
+      "둘째": "inhinkanta",
+      "셋째": "inhinzanta",
+      "첫째": "sintina",
+      "초": "Miti",
+      "하나": "afo",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "넷째": [
+      "itaacanta",
+      "number-tables/zarma.htm"
+    ],
+    "다섯째": [
+      "igguanta",
+      "number-tables/zarma.htm"
+    ],
+    "둘": [
+      "ihinka",
+      "number-tables/zarma.htm"
+    ],
+    "둘째": [
+      "inhinkanta",
+      "number-tables/zarma.htm"
+    ],
+    "셋째": [
+      "inhinzanta",
+      "number-tables/zarma.htm"
+    ],
+    "이름": [
+      "ma",
+      "panlex/207/dje-000/207"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "sintina",
+      "number-tables/zarma.htm"
+    ],
+    "초": [
+      "Miti",
+      "cldr/date-field-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "afo",
+      "number-tables/zarma.htm"
+    ]
+  },
+  "dictionary_sources": {
+    "number-tables/zarma.htm": {
+      "language": "Zarma",
+      "sha256": "18d43c1a111ecd04c92e5716de21dafdac4de33cdc5c05ae6fc3d0ef4ff2c4b6",
+      "url": "https://www.omniglot.com/language/numbers/zarma.htm"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
   }
 }

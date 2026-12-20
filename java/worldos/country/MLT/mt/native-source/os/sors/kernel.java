@@ -25,7 +25,7 @@ public final class kernel {
     public static void serje() {
         SMS_Terminal.Ħejji();
         SMS_Terminal.kiteb("JKOROS NATIVE JAVA\n");
-        SMS_Terminal.kiteb("자바 기계어 kernel_VALUE serje\n");
+        SMS_Terminal.kiteb("Java 기계어 kernel_VALUE serje\n");
         if (mowbajl_VALUE.부팅표식() != 0x2badb002) {
             SMS_Terminal.kiteb("BAD MULTIBOOT MAGIC\n");
             mowbajl_VALUE.정지();

@@ -38,23 +38,23 @@ static int 한글넣기(unsigned 글쇠){
     }else 조합.가운데=자모;
     if(이전)글넣기(127);if(확정)글넣기(확정);unsigned 지금=조합글();if(지금)글넣기(지금);return 1;
 }
-void 원격글쇠(unsigned 기호,int 누름){
-    if(기호==0xffe3||기호==0xffe4){제어=누름;return;}
-    if(기호==0xffe1||기호==0xffe2){윗글쇠=누름;return;}
+void 원격글쇠(unsigned saṅketa,int 누름){
+    if(saṅketa==0xffe3||saṅketa==0xffe4){제어=누름;return;}
+    if(saṅketa==0xffe1||saṅketa==0xffe2){윗글쇠=누름;return;}
     if(!누름)return;
-    if(기호==0xffc6||기호==0xff31||(기호==32&&윗글쇠&&!제어)){
+    if(saṅketa==0xffc6||saṅketa==0xff31||(saṅketa==32&&윗글쇠&&!제어)){
         원격글쇠확정();한글=!한글;unsigned char 사건[]={30,3,한글,0,0,0,0};원격입력넣기(사건,7);return;
     }
-    if(기호==0xff08&&한글&&!제어&&기록수){조합=기록[--기록수];글넣기(127);unsigned 글=조합글();if(글)글넣기(글);return;}
-    if(한글&&!제어&&기호<128&&한글넣기(기호))return;
+    if(saṅketa==0xff08&&한글&&!제어&&기록수){조합=기록[--기록수];글넣기(127);unsigned 글=조합글();if(글)글넣기(글);return;}
+    if(한글&&!제어&&saṅketa<128&&한글넣기(saṅketa))return;
     원격글쇠확정();
-    if((제어&&윗글쇠&&(기호=='t'||기호=='T'))||기호==0xffc3||기호==0xffc9){unsigned char 사건[]={30,2,기호==0xffc3?2:기호==0xffc9?3:1,0,0,0,0};원격입력넣기(사건,7);return;}
-    const char *특수=기호==0xff08?"\177":기호==0xff09?"\t":기호==0xff0d?"\r":기호==0xff1b?"\033":
-        기호==0xffff?"\033[3~":기호==0xff50?"\033[H":기호==0xff57?"\033[F":기호==0xff51?"\033[D":
-        기호==0xff52?"\033[A":기호==0xff53?"\033[C":기호==0xff54?"\033[B":기호==0xff55?"\033[5~":기호==0xff56?"\033[6~":0;
+    if((제어&&윗글쇠&&(saṅketa=='t'||saṅketa=='T'))||saṅketa==0xffc3||saṅketa==0xffc9){unsigned char 사건[]={30,2,saṅketa==0xffc3?2:saṅketa==0xffc9?3:1,0,0,0,0};원격입력넣기(사건,7);return;}
+    const char *특수=saṅketa==0xff08?"\177":saṅketa==0xff09?"\t":saṅketa==0xff0d?"\r":saṅketa==0xff1b?"\033":
+        saṅketa==0xffff?"\033[3~":saṅketa==0xff50?"\033[H":saṅketa==0xff57?"\033[F":saṅketa==0xff51?"\033[D":
+        saṅketa==0xff52?"\033[A":saṅketa==0xff53?"\033[C":saṅketa==0xff54?"\033[B":saṅketa==0xff55?"\033[5~":saṅketa==0xff56?"\033[6~":0;
     if(특수){원격입력넣기((const unsigned char*)특수,strlen(특수));return;}
-    unsigned 값=(기호&0xff000000)==0x01000000?기호&0xffffff:기호;
-    if(값>0x10ffff||(값>=0xd800&&값<=0xdfff)||(기호>=0xff00&&기호<0x1000000))return;
+    unsigned 값=(saṅketa&0xff000000)==0x01000000?saṅketa&0xffffff:saṅketa;
+    if(값>0x10ffff||(값>=0xd800&&값<=0xdfff)||(saṅketa>=0xff00&&saṅketa<0x1000000))return;
     if(제어){if(값>='a'&&값<='z')값-=96;else if(값>='A'&&값<='Z')값-=64;}
     글넣기(값);
 }

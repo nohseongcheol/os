@@ -11,8 +11,8 @@ void bord_Maak_gereed_tekening(volatile uint32_t *data, unsigned 폭, unsigned l
 int 보드그림범위(int *가로, int *Vertikaal_plaas, int *폭, int *lengte_VALUE);
 int bord_BEGIN_tekening(int 가로, int Vertikaal_plaas, int 폭, int lengte_VALUE);
 void bord_Klaar_tekening(void);
-void 보드사각그림(int 가로, int Vertikaal_plaas, int 폭, int lengte_VALUE, uint32_t 색);
-/* werklik_data wys_VALUE 메모리에 기록한 pieksel 수. wyser 갱신은 제외한다. */
+void 보드사각그림(int 가로, int Vertikaal_plaas, int 폭, int lengte_VALUE, uint32_t kleur);
+/* werklik_data wys_VALUE 메모리에 기록한 pieksel aantal. wyser 갱신은 제외한다. */
 uint64_t bord_tekening_COUNT(void);
 uint32_t 보드화면읽기(unsigned 가로, unsigned Vertikaal_plaas);
 #endif

@@ -2,18 +2,18 @@
 /** ARM64 gép határ_ÉRTÉK. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class fal {
     public static native int 표시화소읽기(int 가로, int szektor_pozíció);
-    public static native void ír_kijelző_képpont(int 가로, int szektor_pozíció, int 색);
+    public static native void ír_kijelző_képpont(int 가로, int szektor_pozíció, int szín);
     public static native int távkezelés(int Altípus_ÉRTÉK, int Művelet);
     public static native void megszüntet_távoli_parancs(int Állapot_ÉRTÉK);
     public static native void távoli_várj(int Állapot_ÉRTÉK);
     public static native void 직렬쓰기(int ÉRTÉK);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int ezredmásodperc();
     public static native int CPU_jog_szint();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int szektor_pozíció, int 색);
+    public static native void 화면점(int 가로, int szektor_pozíció, int szín);
     public static native void HOZAM_CPU();
     public static native int készít_teendő(int INDEX);
     public static native int teendő_Állapot(int INDEX);

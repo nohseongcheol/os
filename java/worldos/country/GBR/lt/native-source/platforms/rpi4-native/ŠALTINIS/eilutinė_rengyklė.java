@@ -110,8 +110,8 @@ public final class eilutinė_rengyklė {
         žymiklis_VALUE = Dydis; kartoti_VALUE();
     }
     static int 탈출읽기() {
-        int 시작점 = Lenta.밀리초();
-        while (Lenta.밀리초() - 시작점 < 80) { int baitas_duomenys = Lenta.직렬읽기(); if (baitas_duomenys >= 0) return baitas_duomenys; Lenta.YIELD_CPU(); }
+        int 시작점 = Lenta.milisekundė();
+        while (Lenta.milisekundė() - 시작점 < 80) { int baitas_duomenys = Lenta.직렬읽기(); if (baitas_duomenys >= 0) return baitas_duomenys; Lenta.YIELD_CPU(); }
         return -1;
     }
     static void 탈출() {

@@ -30,7 +30,7 @@ def Орындау_2():
     if Санат_мән not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         талдау_құралы.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(аргумент_массив.arguments) > 7 or any(len(жол_деректер.encode('utf-8')) > 255 or '\n' in жол_деректер or '\r' in жол_деректер for жол_деректер in аргумент_массив.arguments):
-        талдау_құралы.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        талдау_құралы.error('인수는 Максимум 7개, 각각 UTF-8 255바이트 이하입니다.')
     Параметрлер = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if аргумент_массив.vnc: Параметрлер += ['-vnc', аргумент_массив.vnc]
     Үрдіс = subprocess.Popen(Команда() + Параметрлер, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -64,7 +64,7 @@ def Орындау_2():
         файл_Тізім = [(개수, тағайындау_деректер) for 개수, тағайындау_деректер in файл_Тізім if 개수 != Аты] + [(Аты, деректер)]
         for Жүктеп_салу_аты, Жүктеп_салу_деректер in файл_Тізім:
             if len(Жүктеп_салу_деректер) > 16384 or len(Жүктеп_салу_аты.encode('utf-8')) > 63 or '\n' in Жүктеп_салу_аты or '\r' in Жүктеп_салу_аты:
-                raise ValueError('қосу_енгізу 파일의 Аты/Өлшемі 제한 초과: ' + Жүктеп_салу_аты)
+                raise ValueError('қосу_енгізу 파일의 Аты/Өлшемі Шегі 초과: ' + Жүктеп_салу_аты)
             жіберу('load ' + shlex.quote(Жүктеп_салу_аты), b'hex> ')
             for 순번 in range(0, len(Жүктеп_салу_деректер), 64): жіберу(Жүктеп_салу_деректер[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in жіберу('.'): raise RuntimeError('upload failed: ' + Жүктеп_салу_аты)

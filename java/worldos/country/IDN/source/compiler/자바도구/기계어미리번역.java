@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java Kelas_VALUE 파일에서 독립 ARM64 커널용 C 원문을 만든다. host JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Terjemahan_kesalahan extends RuntimeException {
-        Terjemahan_kesalahan(String 설명) { super(설명); }
+        Terjemahan_kesalahan(String Deskripsi) { super(Deskripsi); }
     }
     static final class data_Pembaca {
         final byte[] data;
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (perintah_data.posisi % 4 != 0) perintah_data.한바이트();
                 int nilai_default = perintah_data.네바이트(); keluaranTeks.add("a = POP();");
                 if (perintah == 170) {
-                    int 아래 = perintah_data.네바이트(), 위 = perintah_data.네바이트(); long item_COUNT = (long)위 - 아래 + 1;
+                    int Terbawah = perintah_data.네바이트(), Teratas = perintah_data.네바이트(); long item_COUNT = (long)Teratas - Terbawah + 1;
                     if (item_COUNT < 1 || item_COUNT > (perintah_data.data.length - perintah_data.posisi) / 4) throw new Terjemahan_kesalahan("switch klip galat");
-                    for (long VALUE = 아래; VALUE <= 위; VALUE++) 분기넣기(keluaranTeks, cabang_Daftar, posisi, perintah_data.네바이트(), "(int32_t)a == (" + VALUE + ")");
+                    for (long VALUE = Terbawah; VALUE <= Teratas; VALUE++) 분기넣기(keluaranTeks, cabang_Daftar, posisi, perintah_data.네바이트(), "(int32_t)a == (" + VALUE + ")");
                 } else {
                     int item_COUNT = perintah_data.네바이트(), depan_data = 0;
                     if (item_COUNT < 0 || item_COUNT > (perintah_data.data.length - perintah_data.posisi) / 8) throw new Terjemahan_kesalahan("switch Ukuran galat");
@@ -295,7 +295,7 @@ public final class 기계어미리번역 {
         }
         if (pilihan_VALUE == null || (함수들.get(pilihan_VALUE).akses_entri & 0x100) != 0) throw new Terjemahan_kesalahan("내보낼 함수가 없음 또는 native fungsi_VALUE");
         함수형식 format_VALUE = new 함수형식(pilihan_VALUE.서술);
-        if ((진입점여부 && !format_VALUE.argumen.isEmpty()) || !Arrays.asList("V", "I").contains(format_VALUE.kembalikan_KR)) throw new Terjemahan_kesalahan("entri_p_VALUE 또는 C 경계 format_VALUE galat");
+        if ((진입점여부 && !format_VALUE.argumen.isEmpty()) || !Arrays.asList("V", "I").contains(format_VALUE.kembalikan_KR)) throw new Terjemahan_kesalahan("entri_p_VALUE 또는 C batas format_VALUE galat");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
         for (int 순번 = 0; 순번 < format_VALUE.argumen.size(); 순번++) {
             if (!format_VALUE.argumen.get(순번).equals("I")) throw new Terjemahan_kesalahan("C 경계는 int 인수만 dukung_VALUE");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern gugus_ekspresi = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = gugus_ekspresi.matcher(kodeSumber); StringBuffer hasil = new StringBuffer();
         while (찾개.find()) {
-            String Nama_2 = 찾개.group(), 새이름 = Nama_2;
+            String Nama_2 = 찾개.group(), Nama_baru = Nama_2;
             if (!Nama_2.startsWith("//") && !Nama_2.startsWith("/*") && !Nama_2.startsWith("\"") && !Nama_2.startsWith("'") && !공개이름.contains(Nama_2)) {
-                새이름 = nama_tabel.getOrDefault(Nama_2, Nama_2);
-                if (Nama_2.matches("a[0-9]+")) 새이름 = "argumen" + Nama_2.substring(1);
-                if (Nama_2.matches("b[0-9]+")) 새이름 = "cabang" + Nama_2.substring(1);
+                Nama_baru = nama_tabel.getOrDefault(Nama_2, Nama_2);
+                if (Nama_2.matches("a[0-9]+")) Nama_baru = "argumen" + Nama_2.substring(1);
+                if (Nama_2.matches("b[0-9]+")) Nama_baru = "cabang" + Nama_2.substring(1);
                 if (범용표기) {
                     StringBuilder notasi_VALUE = new StringBuilder();
-                    for (char karakter_VALUE : 새이름.toCharArray()) notasi_VALUE.append(karakter_VALUE < 128 ? Character.toString(karakter_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)karakter_VALUE));
-                    새이름 = notasi_VALUE.toString();
+                    for (char karakter_VALUE : Nama_baru.toCharArray()) notasi_VALUE.append(karakter_VALUE < 128 ? Character.toString(karakter_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)karakter_VALUE));
+                    Nama_baru = notasi_VALUE.toString();
                 }
             }
-            찾개.appendReplacement(hasil, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(hasil, Matcher.quoteReplacement(Nama_baru));
         }
         찾개.appendTail(hasil); return hasil.toString();
     }
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (perintah == 170 || perintah == 171) {
                 while (perintah_data.posisi % 4 != 0) perintah_data.한바이트();
                 int nilai_default = posisi + perintah_data.네바이트(); cabang_Daftar.add(nilai_default); baris_masukan.add("popl %eax");
-                int item_COUNT, 아래 = 0;
-                if (perintah == 170) { 아래 = perintah_data.네바이트(); int 위 = perintah_data.네바이트(); long panjang_VALUE = (long)위 - 아래 + 1; if (panjang_VALUE < 1 || panjang_VALUE > (perintah_data.data.length - perintah_data.posisi) / 4) throw new Terjemahan_kesalahan("switch klip galat"); item_COUNT = (int)panjang_VALUE; }
+                int item_COUNT, Terbawah = 0;
+                if (perintah == 170) { Terbawah = perintah_data.네바이트(); int Teratas = perintah_data.네바이트(); long panjang_VALUE = (long)Teratas - Terbawah + 1; if (panjang_VALUE < 1 || panjang_VALUE > (perintah_data.data.length - perintah_data.posisi) / 4) throw new Terjemahan_kesalahan("switch klip galat"); item_COUNT = (int)panjang_VALUE; }
                 else { item_COUNT = perintah_data.네바이트(); if (item_COUNT < 0 || item_COUNT > (perintah_data.data.length - perintah_data.posisi) / 8) throw new Terjemahan_kesalahan("switch Ukuran galat"); }
                 for (int 순번 = 0; 순번 < item_COUNT; 순번++) {
-                    int VALUE = perintah == 170 ? 아래 + 순번 : perintah_data.네바이트(), tujuan_VALUE = posisi + perintah_data.네바이트(); cabang_Daftar.add(tujuan_VALUE);
+                    int VALUE = perintah == 170 ? Terbawah + 순번 : perintah_data.네바이트(), tujuan_VALUE = posisi + perintah_data.네바이트(); cabang_Daftar.add(tujuan_VALUE);
                     Collections.addAll(baris_masukan,"cmpl $" + VALUE + ", %eax","je " + 표식 + "_b" + tujuan_VALUE);
                 }
                 baris_masukan.add("jmp " + 표식 + "_b" + nilai_default);
@@ -508,10 +508,10 @@ public final class 기계어미리번역 {
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",Kelas_jalur.toString(),"-sourcepath",Kelas_jalur.toString(),"-d",Kelas_jalur.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int sumber_COUNT = 0;
-            for (Path 입력 : 입력들) {
-                if (keluaranTeks.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new Terjemahan_kesalahan("keluaranTeks 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); sumber_COUNT++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path Masukan : 입력들) {
+                if (keluaranTeks.toAbsolutePath().normalize().equals(Masukan.toAbsolutePath().normalize())) throw new Terjemahan_kesalahan("keluaranTeks 파일과 입력이 같음");
+                if (Masukan.toString().endsWith(".java")) { 자바명령.add(Masukan.toString()); sumber_COUNT++; }
+                else if (Masukan.toString().endsWith(".class")) 바이트코드.add(Masukan);
                 else throw new Terjemahan_kesalahan(".java 또는 .class만 dukung_VALUE");
             }
             if (sumber_COUNT > 0) Jalankan_alat(자바명령);
@@ -524,7 +524,7 @@ public final class 기계어미리번역 {
             List<String> Sambung = new ArrayList<>(Arrays.asList("ld","-m","elf_i386"));
             if (target.equals("kernel")) Sambung.add("-r");
             else {
-                Jalankan_alat(Arrays.asList("as","--32","-o",임시.resolve("start.o").toString(),alat_posisi.resolve(target.equals("user") ? "Mulai_pengguna_apl.s" : "리눅스시작.s").toString()));
+                Jalankan_alat(Arrays.asList("as","--32","-o",임시.resolve("start.o").toString(),alat_posisi.resolve(target.equals("user") ? "Mulai_pengguna_apl.s" : "TitikMasukProsesLinux.s").toString()));
                 Collections.addAll(Sambung,"-e","_start",임시.resolve("start.o").toString());
                 if (target.equals("user")) Collections.addAll(Sambung,"-T",alat_posisi.resolve("pengguna_link_Navigasi.ld").toString());
             }
@@ -535,9 +535,9 @@ public final class 기계어미리번역 {
             Files.writeString(Paths.get(keluaranTeks + ".s"),조립,StandardCharsets.UTF_8);
             List<String> simbol_data = new ArrayList<>(), data_sumber = new ArrayList<>();
             for (metode_Referensi Referensi : CONVERT_VALUE.함수들.keySet()) simbol_data.add(data_string(simbol("method",Referensi.부분들())) + ":" + data_string(Referensi.pemilik_VALUE + "." + Referensi.Nama_2 + Referensi.서술));
-            for (Path 입력 : 입력들) {
-                byte[] hash_file = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder teks = new StringBuilder(); for (byte VALUE : hash_file) teks.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
-                data_sumber.add(data_string(입력.toAbsolutePath().toString()) + ":" + data_string(teks.toString()));
+            for (Path Masukan : 입력들) {
+                byte[] hash_file = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(Masukan)); StringBuilder teks = new StringBuilder(); for (byte VALUE : hash_file) teks.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
+                data_sumber.add(data_string(Masukan.toAbsolutePath().toString()) + ":" + data_string(teks.toString()));
             }
             Files.writeString(Paths.get(keluaranTeks + ".json"),"{\"target\":" + data_string(target) + ",\"entry\":" + data_string(entri_p) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",simbol_data) + "},\"sources\":{" + String.join(",",data_sumber) + "}}\n",StandardCharsets.UTF_8);
         } finally {

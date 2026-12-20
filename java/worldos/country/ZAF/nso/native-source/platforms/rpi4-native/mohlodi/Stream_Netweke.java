@@ -3,7 +3,7 @@
 public final class Stream_Netweke {
     static int[] boemo_boleng = new int[16], phote_boleng = new int[16], 짝 = new int[16], sedirišwa_sa_legoro_le_tee_phote = new int[16], 대기 = new int[16], 묶임 = new int[16];
     static int[] 앞 = new int[16], 수 = new int[16], data = new int[16 * 1024];
-    static int 다음 = 50000;
+    static int Latelago = 50000;
     static int kgonthiša(int 열린파일번호) { return 열린파일번호 >= 40 && 열린파일번호 < 56 && boemo_boleng[열린파일번호 - 40] != 0 ? 열린파일번호 - 40 : -1; }
     static boolean 사용중(int 접속번호) { for (int ditaelopoeletšwa_lokela = 0; ditaelopoeletšwa_lokela < 16; ditaelopoeletšwa_lokela++) if (boemo_boleng[ditaelopoeletšwa_lokela] != 0 && 묶임[ditaelopoeletšwa_lokela] != 0 && phote_boleng[ditaelopoeletšwa_lokela] == 접속번호) return true; return false; }
     public static int 만들기() {
@@ -14,7 +14,7 @@ public final class Stream_Netweke {
         int ditaelopoeletšwa_lokela = kgonthiša(열린파일번호); if (ditaelopoeletšwa_lokela < 0) return -9;
         if (통신주소 != 0 && 통신주소 != 0x7f000001) return -99;
         if (boemo_boleng[ditaelopoeletšwa_lokela] != 1 || 접속번호 < 0 || 접속번호 > 65535) return -22;
-        if (접속번호 == 0) { do { 접속번호 = 다음++; if (다음 > 65535) 다음 = 50000; } while (사용중(접속번호)); }
+        if (접속번호 == 0) { do { 접속번호 = Latelago++; if (Latelago > 65535) Latelago = 50000; } while (사용중(접속번호)); }
         if (사용중(접속번호)) return -98; phote_boleng[ditaelopoeletšwa_lokela] = 접속번호; 묶임[ditaelopoeletšwa_lokela] = 1; boemo_boleng[ditaelopoeletšwa_lokela] = 2; return 0;
     }
     public static int 듣기(int 열린파일번호, int 연결대기한도) { int ditaelopoeletšwa_lokela = kgonthiša(열린파일번호); if (ditaelopoeletšwa_lokela < 0) return -9; if (boemo_boleng[ditaelopoeletšwa_lokela] != 2 || 연결대기한도 < 1) return -22; boemo_boleng[ditaelopoeletšwa_lokela] = 3; return 0; }

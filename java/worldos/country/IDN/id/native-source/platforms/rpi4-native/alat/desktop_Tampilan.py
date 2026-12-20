@@ -17,12 +17,12 @@ from Jalankan_perintah import perintah
 from local_input import create
 
 
-def EXACT_VALUE(소켓, Ukuran):
+def EXACT_VALUE(Soket, Ukuran):
     data = bytearray()
     while len(data) < Ukuran:
-        조각 = 소켓.recv(Ukuran - len(data))
-        if not 조각: raise EOFError()
-        data.extend(조각)
+        fragmen = Soket.recv(Ukuran - len(data))
+        if not fragmen: raise EOFError()
+        data.extend(fragmen)
     return bytes(data)
 
 
@@ -127,7 +127,7 @@ class CONNECT_desktop:
         이전단추=0
         try:
             server_VALUE.connect(str(jalur))
-            # keadaan_awal 협상은 순서대로 끝낸다. 이후 keluaranTeks 가닥만 클라이언트에 쓴다.
+            # keadaan_awal 협상은 순서대로 끝낸다. Sesudah keluaranTeks 가닥만 클라이언트에 쓴다.
             klien.sendall(EXACT_VALUE(server_VALUE,12))
             nomor_versi=EXACT_VALUE(klien,12)
             if nomor_versi not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
@@ -153,10 +153,10 @@ class CONNECT_desktop:
                             if Tersembunyi_VALUE:klien.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             klien.sendall(bytes([area_VALUE])+kepala_VALUE)
                             for _ in range(entri_COUNT):
-                                persegi=EXACT_VALUE(server_VALUE,12);가로,Vertikal_posisi,폭,높이,pengodean_VALUE=struct.unpack('>HHHHi',persegi)
+                                persegi=EXACT_VALUE(server_VALUE,12);가로,Vertikal_posisi,폭,tinggi,pengodean_VALUE=struct.unpack('>HHHHi',persegi)
                                 if pengodean_VALUE!=0:raise ValueError('unexpected framebuffer encoding: '+str(pengodean_VALUE))
                                 klien.sendall(persegi)
-                                남음=폭*높이*화소바이트
+                                남음=폭*tinggi*화소바이트
                                 while 남음:
                                     data=EXACT_VALUE(server_VALUE,min(남음,65536));klien.sendall(data);남음-=len(data)
                         elif area_VALUE==1:
@@ -208,7 +208,7 @@ class CONNECT_desktop:
                     if entri_COUNT>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(entri_COUNT)+'i',EXACT_VALUE(klien,entri_COUNT*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 nilai_default Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 layar 중계는 nilai_default Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     teks_isi=struct.pack('>BHi',0,1,0)
                 elif area_VALUE in (3,150): teks_isi=EXACT_VALUE(klien,9)
                 elif area_VALUE==248:
@@ -225,10 +225,10 @@ class CONNECT_desktop:
         except (OSError,EOFError,ValueError) as galat:
             if str(galat): print('VNC client:',galat,file=sys.stderr,flush=True)
         finally:
-            for 소켓 in (klien,server_VALUE):
-                try: 소켓.shutdown(socket.SHUT_RDWR)
+            for Soket in (klien,server_VALUE):
+                try: Soket.shutdown(socket.SHUT_RDWR)
                 except OSError: pass
-                소켓.close()
+                Soket.close()
 
 
 def eksekusi_desktop(nomor_port=5902, jaringan=False, transfer_file_nomor_port=2121, 전달규칙들=(), resolusi_VALUE=(640, 480), tamu_surel=None, host_surel='127.0.0.1'):

@@ -18,8 +18,8 @@ from 되돌림시험서버 import 되돌림시험서버
 
 
 def whakahaere():
-    출력 = whakaatu_pūtake / 'build/verification/execution-network-review'
-    출력.mkdir(parents=True, exist_ok=True)
+    huaputa = whakaatu_pūtake / 'build/verification/execution-network-review'
+    huaputa.mkdir(parents=True, exist_ok=True)
     pūrongo_uara = {'passed': False, 'linux_loaded': False, 'checks': [],
           'kernel_sha256': hashlib.sha256((whakaatu_pūtake / 'build/kernel8.img').read_bytes()).hexdigest(),
           'network_scope': 'QEMU guest <-> independent host TCP/UDP peers; not a public Internet or remote LAN test'}
@@ -67,9 +67,9 @@ public class 수신점검 {
 }''',
     }
     for Ingoa, pūtake in pūtake_Ngā_Kōnae.items():
-        (출력 / (Ingoa + '.java')).write_text(pūtake, encoding='utf-8')
-    subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(출력)] +
-                          [str(출력 / (Ingoa + '.java')) for Ingoa in pūtake_Ngā_Kōnae])
+        (huaputa / (Ingoa + '.java')).write_text(pūtake, encoding='utf-8')
+    subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(huaputa)] +
+                          [str(huaputa / (Ingoa + '.java')) for Ingoa in pūtake_Ngā_Kōnae])
     LOG_RECORD = bytearray()
     def 빈접속번호(TYPE_kāwai=socket.SOCK_STREAM):
         with socket.socket(socket.AF_INET, TYPE_kāwai) as Rapu_uara:
@@ -93,9 +93,9 @@ public class 수신점검 {
                     if time.monotonic() > 끝 or Hātepe_uara.poll() is not None:
                         raise AssertionError('Missing ' + repr(whakaatu_uara) + '\n' + LOG_RECORD[처음:].decode('utf-8', 'replace'))
                     for kī_uara, _ in CHOOSE_tuemi.select(.05):
-                        조각 = kī_uara.fileobj.read(65536)
-                        if 조각:
-                            LOG_RECORD.extend(조각)
+                        kongakonga = kī_uara.fileobj.read(65536)
+                        if kongakonga:
+                            LOG_RECORD.extend(kongakonga)
                 return LOG_RECORD[처음:].decode('utf-8', 'replace').replace('\r\n', '\n')
             def tuku(raraunga):
                 Hātepe_uara.stdin.write(raraunga)
@@ -144,7 +144,7 @@ public class 수신점검 {
                     whakawhiti_uara_630ba093.connect('127.0.0.4', 파일접속번호, timeout=20)
                     whakawhiti_uara_630ba093.login()
                     for Ingoa in pūtake_Ngā_Kōnae:
-                        whakawhiti_uara_630ba093.storbinary('STOR ' + Ingoa + '.class', io.BytesIO((출력 / (Ingoa + '.class')).read_bytes()))
+                        whakawhiti_uara_630ba093.storbinary('STOR ' + Ingoa + '.class', io.BytesIO((huaputa / (Ingoa + '.class')).read_bytes()))
                 처음 = len(LOG_RECORD)
                 tuku('java whakaaetanga_taki\n'.encode())
                 받기(b'EL0_PROBE_READY\r\n', 처음)
@@ -210,8 +210,8 @@ public class 수신점검 {
             except subprocess.TimeoutExpired:
                 Hātepe_uara.kill()
                 Hātepe_uara.wait()
-        (출력 / 'serial.log').write_bytes(LOG_RECORD)
-        (출력 / 'report.json').write_text(json.dumps(pūrongo_uara, ensure_ascii=False, indent=2) + '\n')
+        (huaputa / 'serial.log').write_bytes(LOG_RECORD)
+        (huaputa / 'report.json').write_text(json.dumps(pūrongo_uara, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps({kī_uara: pūrongo_uara[kī_uara] for kī_uara in ('passed', 'checks', 'network_scope')}, ensure_ascii=False, indent=2))
 
 

@@ -8,7 +8,7 @@ import re
 import subprocess
 import tempfile
 from အဝေးသတ်မှတ်ချက် import ပြင်ဆင်
-from COSL배포 import ဦးတည်ရာအမည်, စာကြည့်တိုက်
+from COSLဖြန့်ချိမှု import ဦးတည်ရာအမည်, စာကြည့်တိုက်
 
 စီမံကိန်းအမြစ် = Path(__file__).resolve().parents[1]
 

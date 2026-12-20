@@ -25,7 +25,7 @@ def Стартиране():
     анализатор_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     анализатор_48ee4b1b.add_argument('--resolution', choices=('640x480', '1280x720', '1920x1080'), default='640x480', help='SD 부팅 HDMI/프레임버퍼 Размер')
     разделителна_способност_стойност = анализатор_48ee4b1b.parse_args().resolution
-    너비, 높이 = map(int, разделителна_способност_стойност.split('x'))
+    ширина, височина = map(int, разделителна_способност_стойност.split('x'))
     화면무리, 화면방식 = {'640x480': (2, 4), '1280x720': (1, 4), '1920x1080': (1, 16)}[разделителна_способност_стойност]
     фърмуер_стойност = проект_корен / 'vendor/pi4-firmware.tar.gz'
     예상결과 = фърмуер_стойност.with_name(фърмуер_стойност.name + '.sha256')
@@ -55,7 +55,7 @@ def Стартиране():
         shutil.copyfile(str(проект_корен / 'build/kernel8.img'), str(부팅경로 / 'kernel8.img'))
         Настройки = (проект_корен / '부팅/config.txt').read_text()
         Настройки = Настройки.replace('hdmi_group=2', 'hdmi_group=' + str(화면무리)).replace('hdmi_mode=4', 'hdmi_mode=' + str(화면방식))
-        Настройки = Настройки.replace('framebuffer_width=640', 'framebuffer_width=' + str(너비)).replace('framebuffer_height=480', 'framebuffer_height=' + str(높이))
+        Настройки = Настройки.replace('framebuffer_width=640', 'framebuffer_width=' + str(ширина)).replace('framebuffer_height=480', 'framebuffer_height=' + str(височина))
         (부팅경로 / 'config.txt').write_text(Настройки)
         shutil.copyfile(str(лиценз), str(부팅경로 / 'LICENCE.broadcom'))
         shutil.copyfile(str(проект_корен / 'vendor/LICENSE.micropython'), str(부팅경로 / 'LICENSE.micropython'))
@@ -120,7 +120,7 @@ def Стартиране():
                     'gui': 'four resizable terminal windows and native Swing subset peers',
                     'terminal_resize': 'hover corner; hold left mouse button and drag; live shell/vi grid',
                     'java_gui_example': '/example/java/창예제.java; run: java 창예제',
-                    'framebuffer_resolution': [너비, 높이], 'framebuffer_format': 'RGB32',
+                    'framebuffer_resolution': [ширина, височина], 'framebuffer_format': 'RGB32',
                     'vi': 'EL0 vi command subset', 'cooperative_user_sessions': 4, 'full_swing': False,
                     'shell': 'directories, scripts, variables, sequential 16 KiB pipes, redirects',
                     'qemu_input': 'host VNC-to-UART bridge', 'native_usb_input': False,

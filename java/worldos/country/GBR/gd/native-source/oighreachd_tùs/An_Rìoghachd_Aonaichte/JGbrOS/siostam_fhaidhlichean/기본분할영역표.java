@@ -8,17 +8,17 @@ import java.util.List;
 /** DOS MBR의 네 luach_bunaiteach 분할 영역을 읽는다. */
 public final class 기본분할영역표 {
     public static final class pàirteachadh_VALUE {
-        private final int 종류;
+        private final int clò;
         private final long Start_earrann;
         private final long earrann_COUNT;
 
-        pàirteachadh_VALUE(int 종류, long Start_earrann, long earrann_COUNT) {
-            this.종류 = 종류;
+        pàirteachadh_VALUE(int clò, long Start_earrann, long earrann_COUNT) {
+            this.clò = clò;
             this.Start_earrann = Start_earrann;
             this.earrann_COUNT = earrann_COUNT;
         }
 
-        public int 종류() { return 종류; }
+        public int clò() { return clò; }
         public long Start_earrann() { return Start_earrann; }
         public long earrann_COUNT() { return earrann_COUNT; }
     }
@@ -31,11 +31,11 @@ public final class 기본분할영역표 {
         List<pàirteachadh_VALUE> tomhas = new ArrayList<pàirteachadh_VALUE>();
         for (int INDEX = 0; INDEX < 4; INDEX++) {
             int suidhich = 446 + INDEX * 16;
-            int 종류 = 첫구역[suidhich + 4] & 0xff;
+            int clò = 첫구역[suidhich + 4] & 0xff;
             long ruith = 작은순서정수(첫구역, suidhich + 8);
             long atharraich_am_meud = 작은순서정수(첫구역, suidhich + 12);
-            if (종류 != 0 && atharraich_am_meud != 0) {
-                tomhas.add(new pàirteachadh_VALUE(종류, ruith, atharraich_am_meud));
+            if (clò != 0 && atharraich_am_meud != 0) {
+                tomhas.add(new pàirteachadh_VALUE(clò, ruith, atharraich_am_meud));
             }
         }
         return Collections.unmodifiableList(tomhas);

@@ -16,7 +16,7 @@ from 예제되돌림서버 import 되돌림서버
 from ukwenza_umyalelo import 기준
 
 
-def test_언어(Ulwimi,되돌림서버항목,결과자료):
+def test_ulwimi(Ulwimi,되돌림서버항목,결과자료):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));파일전송접속번호=임시자원.getsockname()[1]
     Inkqubo=subprocess.Popen(['python3',str(기준/'Izixhobo/ukwenza_umyalelo.py'),'--desktop','--network','--port','0','--ftp-port',str(파일전송접속번호)],
@@ -107,13 +107,13 @@ def test_언어(Ulwimi,되돌림서버항목,결과자료):
         elif Ulwimi=='c':
             for Igama,전달값,예상결과 in [('출력','', 'C 출력: 안녕하세요 😀'),('iFayili','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.전문접속번호),'C 네트워크 ngqinisisa: UDP 한글')]:
-                ukwenza_umyalelo('cc '+Igama+'예제.c -o ukwenza_umyalelo','Compiled native ARM64 ELF:')
+                ukwenza_umyalelo('cc '+Igama+'umzekelo.c -o ukwenza_umyalelo','Compiled native ARM64 ELF:')
                 ukwenza_umyalelo('./ukwenza_umyalelo'+전달값,예상결과)
             ukwenza_umyalelo('cc 그래픽예제.c -o ukwenza_umyalelo','Compiled native ARM64 ELF:');그림명령='./ukwenza_umyalelo'
         else:
             for Igama,전달값,예상결과 in [('출력','','PYTHON 출력: 안녕하세요 😀'),('iFayili','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.전문접속번호),'PYTHON 네트워크 ngqinisisa: UDP 한글')]:
-                ukwenza_umyalelo('python '+Igama+'예제.py'+전달값,예상결과)
+                ukwenza_umyalelo('python '+Igama+'umzekelo.py'+전달값,예상결과)
             그림명령='python 그래픽예제.py'
         qala_umzobo=qala_Ukulinganisa(그림명령)
         Umbhalo=수신하기('그림을 확인한 Emva_ixabiso Enter를 누르세요.\r\n'.encode(),qala_umzobo)
@@ -130,7 +130,7 @@ def test_언어(Ulwimi,되돌림서버항목,결과자료):
         assert 'exit 0' in 수신하기(b'jkoros-native> ',qala_umzobo)
         if Ulwimi=='java':
             qala_i_window=qala_Ukulinganisa('java 창예제')
-            수신하기('GUI 예제 lungisa: 창예제'.encode(),qala_i_window)
+            수신하기('GUI umzekelo lungisa: 창예제'.encode(),qala_i_window)
             def cofa_ixabiso(가로,세로):
                 for iqhosha in (1,0):iklayenti.sendall(struct.pack('>BBHH',5,iqhosha,가로,세로))
             time.sleep(.3)
@@ -176,7 +176,7 @@ def Phumeza():
     try:
         with 되돌림서버() as 되돌림서버항목:
             for Ulwimi in ('java','c','python'):
-                test_언어(Ulwimi,되돌림서버항목,결과자료);uqinisekiso_ingxelo['languages'].append(Ulwimi)
+                test_ulwimi(Ulwimi,되돌림서버항목,결과자료);uqinisekiso_ingxelo['languages'].append(Ulwimi)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert 되돌림서버항목.수신됨==[(udidi_ixabiso,iingcombolo.encode()) for udidi_ixabiso,iingcombolo in 예상결과],되돌림서버항목.수신됨
             uqinisekiso_ingxelo['host_network_payloads']=[{'protocol':udidi_ixabiso,'text':iingcombolo.decode()} for udidi_ixabiso,iingcombolo in 되돌림서버항목.수신됨]

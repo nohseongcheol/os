@@ -37,10 +37,10 @@ public final class 문자 {
         for (int Loop_INDEKSI = 0; Loop_INDEKSI < tavu_ARVO.length;) {
             int merkkikoodi = tavu_ARVO[Loop_INDEKSI++] & 255, numero = merkkikoodi < 128 ? 0 : merkkikoodi >= 194 && merkkikoodi < 224 ? 1 : merkkikoodi >= 224 && merkkikoodi < 240 ? 2 : merkkikoodi >= 240 && merkkikoodi <= 244 ? 3 : -1;
             if (numero < 0 || tavu_ARVO.length - Loop_INDEKSI < numero) throw new pätemätön_argumentti_poikkeus("잘못된 UTF-8");
-            int 최소 = numero == 1 ? 128 : numero == 2 ? 2048 : numero == 3 ? 65536 : 0;
+            int minimi = numero == 1 ? 128 : numero == 2 ? 2048 : numero == 3 ? 65536 : 0;
             if (numero > 0) merkkikoodi &= (1 << (6 - numero)) - 1;
             for (int sisäliitos_toimi = 0; sisäliitos_toimi < numero; sisäliitos_toimi++) { int BACK_ARVO = tavu_ARVO[Loop_INDEKSI++] & 255; if ((BACK_ARVO & 192) != 128) throw new pätemätön_argumentti_poikkeus("잘못된 UTF-8"); merkkikoodi = merkkikoodi << 6 | BACK_ARVO & 63; }
-            if (merkkikoodi < 최소 || merkkikoodi > 0x10ffff || merkkikoodi >= 0xd800 && merkkikoodi <= 0xdfff) throw new pätemätön_argumentti_poikkeus("잘못된 UTF-8");
+            if (merkkikoodi < minimi || merkkikoodi > 0x10ffff || merkkikoodi >= 0xd800 && merkkikoodi <= 0xdfff) throw new pätemätön_argumentti_poikkeus("잘못된 UTF-8");
             if (merkkikoodi < 65536) TULOS.append((char)merkkikoodi);
             else { merkkikoodi -= 65536; TULOS.append((char)(0xd800 | merkkikoodi >> 10)); TULOS.append((char)(0xdc00 | merkkikoodi & 1023)); }
         }

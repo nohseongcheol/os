@@ -1,4 +1,4 @@
-"""자체 커널의 파일·통신·화면 호출과 한국어 예외. 표준 이름은 이 연결부에서만 쓴다."""
+"""자체 커널의 檔案·통신·화면 호출과 한국어 예외. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as 운영체제
 import sys as 실행환경
 
@@ -21,8 +21,8 @@ class 운영체제오류(OSError):
 def 운영호출(함수, *인수):
     try:
         return 함수(*인수)
-    except OSError as 오류:
-        번호 = 오류.args[0] if 오류.args else 0
+    except OSError as 錯誤:
+        번호 = 錯誤.args[0] if 錯誤.args else 0
         raise 운영체제오류(번호)
 
 def 글부호화(글):

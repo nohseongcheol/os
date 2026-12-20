@@ -15,16 +15,16 @@ public final class 단말 {
         for (int INDEX = 0; INDEX < Spracovanie_textu.length(); INDEX++) {
             int VALUE = Spracovanie_textu.charAt(INDEX);
             if (VALUE >= 0xd800 && VALUE <= 0xdbff && INDEX + 1 < Spracovanie_textu.length()) {
-                int 아래 = Spracovanie_textu.charAt(INDEX + 1);
-                if (아래 >= 0xdc00 && 아래 <= 0xdfff) {
-                    VALUE = 0x10000 + ((VALUE - 0xd800) << 10) + 아래 - 0xdc00; INDEX++;
+                int Dole = Spracovanie_textu.charAt(INDEX + 1);
+                if (Dole >= 0xdc00 && Dole <= 0xdfff) {
+                    VALUE = 0x10000 + ((VALUE - 0xd800) << 10) + Dole - 0xdc00; INDEX++;
                 }
             }
             if (VALUE >= 0xd800 && VALUE <= 0xdfff) VALUE = 0xfffd;
             문자(VALUE);
         }
     }
-    static void 수(int VALUE) {
+    static void číslo(int VALUE) {
         if (VALUE < 0) 문자('-'); else VALUE = -VALUE;
         int pozičný_index = 1000000000;
         boolean Spustiť_2 = false;

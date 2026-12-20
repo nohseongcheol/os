@@ -5,5 +5,5 @@ public final class 출력 {
     private 출력() {}
     public static void Čále(String teaksta) { System.out.print(teaksta); }
     public static void 줄쓰기(String teaksta) { System.out.println(teaksta); }
-    public static void 수쓰기(int 수) { System.out.println(수); }
+    public static void 수쓰기(int nummar) { System.out.println(nummar); }
 }

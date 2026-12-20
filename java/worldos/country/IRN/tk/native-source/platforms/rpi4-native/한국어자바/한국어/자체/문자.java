@@ -29,11 +29,11 @@ public final class 문자 {
             else if (nyşanyň_kody < 65536) { 임시[쓴수++] = (byte)(224 | nyşanyň_kody >> 12); 임시[쓴수++] = (byte)(128 | nyşanyň_kody >> 6 & 63); 임시[쓴수++] = (byte)(128 | nyşanyň_kody & 63); }
             else { 임시[쓴수++] = (byte)(240 | nyşanyň_kody >> 18); 임시[쓴수++] = (byte)(128 | nyşanyň_kody >> 12 & 63); 임시[쓴수++] = (byte)(128 | nyşanyň_kody >> 6 & 63); 임시[쓴수++] = (byte)(128 | nyşanyň_kody & 63); }
         }
-        byte[] 결과 = new byte[쓴수]; System.arraycopy(임시, 0, 결과, 0, 쓴수); return 결과;
+        byte[] netije = new byte[쓴수]; System.arraycopy(임시, 0, netije, 0, 쓴수); return netije;
     }
     /** 잘못된 UTF-8은 잘못된인수예외으로 거부한다. */
     public static String koddan_aç_maglumat(byte[] baýt_baha) {
-        StringBuilder 결과 = new StringBuilder();
+        StringBuilder netije = new StringBuilder();
         for (int sikl_indeks = 0; sikl_indeks < baýt_baha.length;) {
             int nyşanyň_kody = baýt_baha[sikl_indeks++] & 255, 수 = nyşanyň_kody < 128 ? 0 : nyşanyň_kody >= 194 && nyşanyň_kody < 224 ? 1 : nyşanyň_kody >= 224 && nyşanyň_kody < 240 ? 2 : nyşanyň_kody >= 240 && nyşanyň_kody <= 244 ? 3 : -1;
             if (수 < 0 || baýt_baha.length - sikl_indeks < 수) throw new 잘못된인수예외("잘못된 UTF-8");
@@ -41,9 +41,9 @@ public final class 문자 {
             if (수 > 0) nyşanyň_kody &= (1 << (6 - 수)) - 1;
             for (int 안쪽자리 = 0; 안쪽자리 < 수; 안쪽자리++) { int Yza_baha = baýt_baha[sikl_indeks++] & 255; if ((Yza_baha & 192) != 128) throw new 잘못된인수예외("잘못된 UTF-8"); nyşanyň_kody = nyşanyň_kody << 6 | Yza_baha & 63; }
             if (nyşanyň_kody < 최소 || nyşanyň_kody > 0x10ffff || nyşanyň_kody >= 0xd800 && nyşanyň_kody <= 0xdfff) throw new 잘못된인수예외("잘못된 UTF-8");
-            if (nyşanyň_kody < 65536) 결과.append((char)nyşanyň_kody);
-            else { nyşanyň_kody -= 65536; 결과.append((char)(0xd800 | nyşanyň_kody >> 10)); 결과.append((char)(0xdc00 | nyşanyň_kody & 1023)); }
+            if (nyşanyň_kody < 65536) netije.append((char)nyşanyň_kody);
+            else { nyşanyň_kody -= 65536; netije.append((char)(0xd800 | nyşanyň_kody >> 10)); netije.append((char)(0xdc00 | nyşanyň_kody & 1023)); }
         }
-        return 결과.toString();
+        return netije.toString();
     }
 }

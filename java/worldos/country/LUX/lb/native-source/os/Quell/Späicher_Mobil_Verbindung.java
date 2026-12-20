@@ -7,8 +7,8 @@ public final class Späicher_Mobil_Verbindung {
         for (int INDEX = 0; INDEX < 4; INDEX++) Mobil_VALUE.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int Laf = Mobil_VALUE.밀리초();
-        while (Mobil_VALUE.밀리초() - Laf < 500) {
+        int Laf = Mobil_VALUE.Millisekonn();
+        while (Mobil_VALUE.Millisekonn() - Laf < 500) {
             int Status_VALUE = Mobil_VALUE.입출력바이트읽기(0x1f7);
             if (Status_VALUE == 0 || Status_VALUE == 255) return -19;
             if ((Status_VALUE & 128) == 0) {

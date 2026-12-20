@@ -19,9 +19,9 @@ class 실행오류(RuntimeError):
 
 
 def ئىجرا_قىلىش_قاپ_بۇيرۇق(ئۆزگەرگۈچىلەر):
-    환경 = dict(os.environ, LC_ALL='C')
+    مۇھىت = dict(os.environ, LC_ALL='C')
     ئۆلچەم = subprocess.run([str(قىممىتى) for قىممىتى in ئۆزگەرگۈچىلەر], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+                         env=مۇھىت, timeout=180)
     مەزمۇن_قىممىتى = ئۆلچەم.stdout.decode('utf-8', 'replace')
     if ئۆلچەم.returncode:
         raise 실행오류('بۇيرۇق مەغلۇپ_بولۇش_قىممىتى: ' + ' '.join(str(قىممىتى) for قىممىتى in ئۆزگەرگۈچىلەر) + '\n' + مەزمۇن_قىممىتى[-10000:])
@@ -68,7 +68,7 @@ class ئەپ_خادىم:
         self.ئاتى, self.ئۇسۇل_ھالەت, self.بۇيرۇق = ئاتى, ئۇسۇل_ھالەت, بۇيرۇق
         self.보관 = self.يىلتىز_قىممىتى / '.vbox'
         if not re.fullmatch(r'[\w .()-]{1,80}', ئاتى) or ئاتى in ('.', '..'):
-            raise 실행오류('VM 이름은 문자·خانا_قىممىتى·공백·밑줄·괄호·마침표·하이픈만 사용할 수 있습니다.')
+            raise 실행오류('VM 이름은 문자·خانا_قىممىتى·공백·밑줄·괄호·마침표·하이픈만 사용할 سان 있습니다.')
         if ئۇسۇل_ھالەت not in ('gui', 'headless'): raise 실행오류('VBOX_TYPE은 gui 또는 headless여야 합니다.')
 
     def يول(self, باراۋەرلىك_قىممىتى):
@@ -220,7 +220,7 @@ def ئىجرا_قىل_2():
         return
     if shutil.which('VBoxManage') is None: raise 실행오류('VBoxManage가 없습니다. VirtualBox 설치를 확인하세요.')
     if sys.platform.startswith('linux') and not Path('/dev/vboxdrv').exists():
-        raise 실행오류('/dev/vboxdrv에 접근할 수 없습니다. باقار 드라이버 또는 샌드박스 권한을 확인하세요. 자동 재설치/ئىجازەت_قىممىتى 변경은 하지 않습니다.')
+        raise 실행오류('/dev/vboxdrv에 접근할 سان 없습니다. باقار 드라이버 또는 샌드박스 권한을 확인하세요. 자동 재설치/ئىجازەت_قىممىتى 변경은 하지 않습니다.')
     os.umask(0o077)
     ئىجرا_قىلىش_بۇيرۇق.يول('lock').parent.mkdir(parents=True, exist_ok=True)
     with ئىجرا_قىلىش_بۇيرۇق.يول('lock').open('a') as 잠금:

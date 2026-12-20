@@ -36,7 +36,7 @@ extern int pengguna_masukkan(uintptr_t entri_p, uintptr_t memori_tumpukan, uintp
 extern void pengguna_kembalikan(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t akar_surel[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t tengah[4][512] __attribute__((aligned(4096)));
 static uint64_t halaman_Daftar[pengguna_halaman_COUNT] __attribute__((aligned(4096)));
 static uint8_t Izin_Daftar[pengguna_halaman_COUNT];
 static int Aktif, file_Daftar[16], 리눅스규약;
@@ -101,22 +101,22 @@ static void Berhenti_TIMEOUT(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void Mulai_TIMEOUT(void) {
-    uint64_t 간격 = FREQUENCY * 2, aktifkan = 1;
-    tenggat_waktu_TIME = Jam_VALUE() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(aktifkan) : "memory");
+    uint64_t Jarak = FREQUENCY * 2, aktifkan = 1;
+    tenggat_waktu_TIME = Jam_VALUE() + Jarak;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(Jarak), "r"(aktifkan) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned blok_data = 0; blok_data < 4; blok_data++) {
-        akar_surel[blok_data] = (uintptr_t)가운데[blok_data] | 3;
+        akar_surel[blok_data] = (uintptr_t)tengah[blok_data] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t surel = ((uintptr_t)blok_data << 30) | ((uintptr_t)순번 << 21);
-            가운데[blok_data][순번] = surel | 1 | 접근표시 | pengguna_tidak_Jalankan;
-            if (surel >= 0xfc000000ul) 가운데[blok_data][순번] |= tidak_Jalankan_izin; // Device-nGnRnE
-            else 가운데[blok_data][순번] |= 보통기억; // Normal, non-cacheable
+            tengah[blok_data][순번] = surel | 1 | 접근표시 | pengguna_tidak_Jalankan;
+            if (surel >= 0xfc000000ul) tengah[blok_data][순번] |= tidak_Jalankan_izin; // Device-nGnRnE
+            else tengah[blok_data][순번] |= 보통기억; // Normal, non-cacheable
         }
     }
     for (unsigned SECOND_VALUE = 0; SECOND_VALUE < pengguna_halaman_COUNT / 512; SECOND_VALUE++)
-        가운데[0][(pengguna_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(halaman_Daftar + SECOND_VALUE * 512) | 3;
+        tengah[0][(pengguna_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(halaman_Daftar + SECOND_VALUE * 512) | 3;
     for (unsigned 순번 = 0; 순번 < pengguna_halaman_COUNT; 순번++) halaman_Daftar[순번] = (pengguna_BASE + 순번 * ukuran_halaman) | kernel_halaman;
     uint64_t Memori_atribut_daftar = 0x4400, surel_Terjemahan_kontrol = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -267,7 +267,7 @@ static intptr_t 자체체계호출(pengguna_bingkai *file_entri) {
         if (첫째값 == 1 || 첫째값 == 2) {
             uint64_t 출력시작=Jam_VALUE();
             for (size_t 순번 = 0; 순번 < kode_karakter; 순번++) Papan_Saluran(첫째값, ((const unsigned char *)SECOND_VALUE)[순번]);
-            /* 큰 tty를 그린 kernel_VALUE 시간만 돌려준다. EL0 계산 기한은 늘리지 않는다. */
+            /* 큰 tty를 그린 kernel_VALUE 시간만 돌려준다. EL0 hisab 기한은 늘리지 않는다. */
             if(interaktif){
                 tenggat_waktu_TIME+=Jam_VALUE()-출력시작;
                 __asm__ volatile("msr cntp_cval_el0, %0; isb" :: "r"(tenggat_waktu_TIME) : "memory");
@@ -384,7 +384,7 @@ static intptr_t 자체체계호출(pengguna_bingkai *file_entri) {
     case 21:
         if(kode_karakter>127)return -22;if(!pengguna_rentang(SECOND_VALUE,kode_karakter*sizeof(uint32_t),0))return -14;
         return 화면글(pemilik_objek,첫째값,(const uint32_t *)SECOND_VALUE,kode_karakter);
-    case 22: // 화면 Ukuran kueri_VALUE: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // layar Ukuran kueri_VALUE: 0=lebar, 1=tinggi. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(pengguna_bingkai *file_entri) {
 }
 #include "리눅스호환.inc"
 static intptr_t panggilan_sistem(pengguna_bingkai *file_entri) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(file_entri) : 자체체계호출(file_entri);
 }
 static void kembalikan_kernel(pengguna_bingkai *file_entri, int hasil) {
@@ -581,3 +581,14 @@ uintptr_t Papan_pengguna_validasi(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].data, 잘못된실행항목들[순번].Ukuran) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(Papan_kontrol_pengguna) board_user_control __attribute__((alias("Papan_kontrol_pengguna")));
+extern __typeof__(Papan_pengguna_eksekusi) board_user_run __attribute__((alias("Papan_pengguna_eksekusi")));
+extern __typeof__(Papan_pengguna_file) board_user_file __attribute__((alias("Papan_pengguna_file")));
+extern __typeof__(Papan_pengguna_validasi) board_user_validate __attribute__((alias("Papan_pengguna_validasi")));
+extern __typeof__(pengguna_pengecualian) user_exception __attribute__((alias("pengguna_pengecualian")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

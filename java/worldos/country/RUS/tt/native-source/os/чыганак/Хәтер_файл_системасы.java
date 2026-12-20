@@ -100,14 +100,14 @@ public final class Хәтер_файл_системасы {
         }
     }
 
-    static void 예제(String Birem, String Эчтәлек_VALUE) {
+    static void мисал(String Birem, String Эчтәлек_VALUE) {
         for (int 수 = 0; 수 < 64; 수++) исем[수] = 수 < Birem.length() ? Birem.charAt(수) : 0;
         for (int 수 = 0; 수 < Эчтәлек_VALUE.length(); 수++) төзәтү_VALUE[수] = Эчтәлек_VALUE.charAt(수);
         Store_VALUE(исем, Birem.length(), төзәтү_VALUE, Эчтәлек_VALUE.length());
     }
 
     static void Әзерләү() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        мисал("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int төркем_VALUE = мобиль_VALUE.자바파일묶음(), үлчәмен_үзгәртү = мобиль_VALUE.자바파일묶음크기();
         if (үлчәмен_үзгәртү < 8 || 실행관리.수(төркем_VALUE) != 0x464a4b4a) { СМС_Терминал.язу("올바르지 않은 Java Birem төркем_VALUE\n"); return; }
         int элемент_COUNT = 실행관리.수(төркем_VALUE + 4);

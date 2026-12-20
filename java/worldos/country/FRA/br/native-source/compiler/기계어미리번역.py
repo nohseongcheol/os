@@ -22,8 +22,8 @@ class 기계어번역기:
             if 범용문자표기: Arc_had.append('--ucn')
             for 지정 in 내보내기목록: Arc_had.extend(['--export', 지정])
             Arc_had.extend(str(TREUG) for TREUG in 자신.경로들)
-            결과 = subprocess.run(Arc_had, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-            if 결과.returncode: raise 컴파일오류(결과.stderr.decode('utf-8', 'replace'))
+            disoc_h = subprocess.run(Arc_had, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            if disoc_h.returncode: raise 컴파일오류(disoc_h.stderr.decode('utf-8', 'replace'))
             return 결과경로.read_text()
 
 def Seveniñ_2():

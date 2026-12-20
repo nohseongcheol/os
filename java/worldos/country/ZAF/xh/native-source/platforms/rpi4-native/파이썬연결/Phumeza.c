@@ -33,8 +33,8 @@ void nlr_jump_fail(void *ixabiso) {
 void abort(void) { nlr_jump_fail(NULL); }
 void gc_collect(void) { gc_collect_start(); gc_helper_collect_regs_and_stack(); gc_collect_end(); }
 mp_import_stat_t mp_import_stat(const char *INDLELA) {
-    intptr_t 종류 = 사용자호출(18, (uintptr_t)INDLELA, 0, 0, 0, 0, 0);
-    return 종류 == 2 ? MP_IMPORT_STAT_DIR : 종류 == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
+    intptr_t udidi = 사용자호출(18, (uintptr_t)INDLELA, 0, 0, 0, 0, 0);
+    return udidi == 2 ? MP_IMPORT_STAT_DIR : udidi == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
 }
 mp_lexer_t *mp_lexer_new_from_file(qstr ifayile_ufako_nkcukacha_igama) {
     intptr_t ifayile_isibambi = 사용자호출(3, (uintptr_t)qstr_str(ifayile_ufako_nkcukacha_igama), 0, 0, 0, 0, 0);
@@ -92,3 +92,5 @@ int umsebenzisi_qala(int 미사용값) {
     }
     mp_deinit(); return imo_ixabiso;
 }
+
+extern __typeof__(umsebenzisi_qala) user_start __attribute__((alias("umsebenzisi_qala")));

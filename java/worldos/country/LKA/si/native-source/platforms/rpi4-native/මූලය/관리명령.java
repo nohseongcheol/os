@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (සූචිය==10) return "වසාදමන්න";
         return "උදව්";
     }
-    static String 설명(int සූචිය) {
+    static String විස්තරය(int සූචිය) {
         if (සූචිය==0) return "IPv4 settings: address, netmask, gateway";
         if (සූචිය==1) return "IPv4 interface and route tools";
         if (සූචිය==2) return "ICMP echo and round-trip time";

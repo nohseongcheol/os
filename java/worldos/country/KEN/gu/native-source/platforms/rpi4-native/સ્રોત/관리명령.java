@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (અનુક્રમણિકા==10) return "poweroff";
         return "help";
     }
-    static String 설명(int અનુક્રમણિકા) {
+    static String વર્ણન(int અનુક્રમણિકા) {
         if (અનુક્રમણિકા==0) return "IPv4 settings: address, netmask, gateway";
         if (અનુક્રમણિકા==1) return "IPv4 interface and route tools";
         if (અનુક્રમણિકા==2) return "ICMP echo and round-trip time";

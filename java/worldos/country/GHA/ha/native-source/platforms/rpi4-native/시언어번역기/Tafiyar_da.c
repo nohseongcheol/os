@@ -6,7 +6,7 @@
 #include <stdint.h>
 extern const unsigned char *시언어출력(size_t *);
 extern const char *자바미리번역원문(const char *);
-typedef struct { unsigned char mai_ganewa_Daraja[16];uint16_t rubuta_ɓangare,na_ura_mai_kwakwalwa_rubuta;uint32_t 판번호;uint64_t Mashigar_bayanai_maki,Shiri_Kai_Sassautawa,Sashi_Kai_Sassautawa;uint32_t saiti_Sabis_ɗin_Gusar_da_Tarin_Bayanan_Bayan_Bango;uint16_t Girma,Shiri_Kai_girma,프로그램머리개수,Sashi_Kai_girma,구역머리개수,Sashi_Suna_tebur; } Kai_Daraja;
+typedef struct { unsigned char mai_ganewa_Daraja[16];uint16_t rubuta_ɓangare,na_ura_mai_kwakwalwa_rubuta;uint32_t Nau_i;uint64_t Mashigar_bayanai_maki,Shiri_Kai_Sassautawa,Sashi_Kai_Sassautawa;uint32_t saiti_Sabis_ɗin_Gusar_da_Tarin_Bayanan_Bayan_Bango;uint16_t Girma,Shiri_Kai_girma,프로그램머리개수,Sashi_Kai_girma,구역머리개수,Sashi_Suna_tebur; } Kai_Daraja;
 typedef struct {uint32_t rubuta_ɓangare,saiti_Sabis_ɗin_Gusar_da_Tarin_Bayanan_Bayan_Bango;uint64_t Sassautawa_Daraja,imel,물리주소,파일영역크기,기억영역크기,맞춤;} yanki_Daraja;
 static unsigned char Hoto[16384];
 static int wallafa_Mashigar_bayanai(const char *Suna){
@@ -14,7 +14,7 @@ static int wallafa_Mashigar_bayanai(const char *Suna){
     Kai_Daraja 실행머리;memcpy(&실행머리,원본자료,sizeof(실행머리));
     if(실행머리.rubuta_ɓangare!=2||실행머리.na_ura_mai_kwakwalwa_rubuta!=183||실행머리.Shiri_Kai_girma!=sizeof(yanki_Daraja)||!실행머리.프로그램머리개수||실행머리.프로그램머리개수>16||실행머리.Shiri_Kai_Sassautawa>개수||실행머리.프로그램머리개수*sizeof(yanki_Daraja)>개수-실행머리.Shiri_Kai_Sassautawa)return -1;
     실행머리.Shiri_Kai_Sassautawa=sizeof(실행머리);실행머리.Sashi_Kai_Sassautawa=실행머리.구역머리개수=실행머리.Sashi_Kai_girma=실행머리.Sashi_Suna_tebur=0;memcpy(Hoto,&실행머리,sizeof(실행머리));
-    size_t 부가정보=sizeof(실행머리)+실행머리.프로그램머리개수*sizeof(yanki_Daraja),다음=4096;unsigned char shafi_Jeri[3072]={0};int 진입점정상=0;
+    size_t 부가정보=sizeof(실행머리)+실행머리.프로그램머리개수*sizeof(yanki_Daraja),Na_gaba=4096;unsigned char shafi_Jeri[3072]={0};int 진입점정상=0;
     for(unsigned 순번=0;순번<실행머리.프로그램머리개수;순번++){
         yanki_Daraja 자료위치;Kai_Daraja 원본;memcpy(&원본,원본자료,sizeof(원본));memcpy(&자료위치,원본자료+원본.Shiri_Kai_Sassautawa+순번*sizeof(자료위치),sizeof(자료위치));
         if(자료위치.Sassautawa_Daraja>개수||자료위치.파일영역크기>개수-자료위치.Sassautawa_Daraja||자료위치.파일영역크기>자료위치.기억영역크기)return -1;
@@ -22,18 +22,18 @@ static int wallafa_Mashigar_bayanai(const char *Suna){
             if((자료위치.saiti_Sabis_ɗin_Gusar_da_Tarin_Bayanan_Bayan_Bango&~7u)||!(자료위치.saiti_Sabis_ɗin_Gusar_da_Tarin_Bayanan_Bayan_Bango&4)||(자료위치.saiti_Sabis_ɗin_Gusar_da_Tarin_Bayanan_Bayan_Bango&3)==3||자료위치.imel<0x02000000||자료위치.imel>0x02c00000||자료위치.기억영역크기>0x02c00000-자료위치.imel)return -1;
             if((자료위치.saiti_Sabis_ɗin_Gusar_da_Tarin_Bayanan_Bayan_Bango&1)&&실행머리.Mashigar_bayanai_maki>=자료위치.imel&&실행머리.Mashigar_bayanai_maki-자료위치.imel<자료위치.파일영역크기&&!(실행머리.Mashigar_bayanai_maki&3))진입점정상=1;
             size_t 선행값=자료위치.imel&4095,바이트들=자료위치.파일영역크기?선행값+자료위치.파일영역크기:0;
-            if(다음>sizeof(Hoto)||바이트들>sizeof(Hoto)-다음){printf("cc: ELF load data needs %u bytes; file limit is %u\n",(unsigned)(다음+바이트들),(unsigned)sizeof(Hoto));return -1;}
-            if(바이트들)memcpy(Hoto+다음+선행값,원본자료+자료위치.Sassautawa_Daraja,자료위치.파일영역크기);
-            자료위치.imel-=선행값;자료위치.물리주소=자료위치.imel;자료위치.기억영역크기+=선행값;자료위치.파일영역크기=바이트들;자료위치.Sassautawa_Daraja=다음;자료위치.맞춤=4096;
+            if(Na_gaba>sizeof(Hoto)||바이트들>sizeof(Hoto)-Na_gaba){printf("cc: ELF load data needs %u bytes; file limit is %u\n",(unsigned)(Na_gaba+바이트들),(unsigned)sizeof(Hoto));return -1;}
+            if(바이트들)memcpy(Hoto+Na_gaba+선행값,원본자료+자료위치.Sassautawa_Daraja,자료위치.파일영역크기);
+            자료위치.imel-=선행값;자료위치.물리주소=자료위치.imel;자료위치.기억영역크기+=선행값;자료위치.파일영역크기=바이트들;자료위치.Sassautawa_Daraja=Na_gaba;자료위치.맞춤=4096;
             for(uint64_t shafi_Daraja=자료위치.imel;shafi_Daraja<자료위치.imel+자료위치.기억영역크기;shafi_Daraja+=4096){unsigned 색인=(shafi_Daraja-0x02000000)/4096;if(색인>=sizeof(shafi_Jeri)||shafi_Jeri[색인]){printf("cc: ELF load segments overlap or leave user memory\n");return -1;}shafi_Jeri[색인]=1;}
-            다음+=(바이트들+4095)&~(size_t)4095;
+            Na_gaba+=(바이트들+4095)&~(size_t)4095;
         }else if(자료위치.rubuta_ɓangare==4){if(자료위치.파일영역크기>4096-부가정보)return -1;memcpy(Hoto+부가정보,원본자료+자료위치.Sassautawa_Daraja,자료위치.파일영역크기);자료위치.Sassautawa_Daraja=부가정보;부가정보+=자료위치.파일영역크기;}
         else if(자료위치.rubuta_ɓangare!=0&&자료위치.rubuta_ɓangare!=6&&자료위치.rubuta_ɓangare!=0x6474e551)return -1;
         memcpy(Hoto+실행머리.Shiri_Kai_Sassautawa+순번*sizeof(자료위치),&자료위치,sizeof(자료위치));
     }
     if(!진입점정상)return -1;
     intptr_t Fayil_Mariki=사용자호출(3,(uintptr_t)Suna,577,0600,0,0,0);if(Fayil_Mariki<0){printf("cc: cannot create output file, error %d\n",(int)Fayil_Mariki);return -1;}
-    intptr_t 쓴수=사용자호출(1,Fayil_Mariki,(uintptr_t)Hoto,다음,0,0,0);사용자호출(4,Fayil_Mariki,0,0,0,0,0);return 쓴수==(intptr_t)다음?0:-1;
+    intptr_t 쓴수=사용자호출(1,Fayil_Mariki,(uintptr_t)Hoto,Na_gaba,0,0,0);사용자호출(4,Fayil_Mariki,0,0,0,0,0);return 쓴수==(intptr_t)Na_gaba?0:-1;
 }
 int Fara_Mai_anfani_da_kwamfuta_Shiri(int tsari_yanayin_aiki){
     char 입력결과[256],선택항목[256],출력결과[256]="a.elf";

@@ -29,12 +29,12 @@ def stofna_notandi_svæði(rót_slóð_3f268910, gagnageymsla_slóð, 시언어�
         keyra_skipun([연결편집기, '-T', 원본자료 / 'tengja_útlit.ld', '-z', 'max-page-size=4096', '-o', úttak_54cd5e1d / (Heiti + '.elf'),
              úttak_54cd5e1d / 'start.o', úttak_54cd5e1d / 'runtime.o', úttak_54cd5e1d / (Heiti + '.o'), smíð_slóð / 'libposix-kor-user.a'])
     자바라이브러리만들기(rót_slóð_3f268910, keyra_skipun)
-    # 기존 eigin Java 컴파일러/JVM을 별도의 EL0 ELF로 재사용한다.
+    # 기존 eigin Java þýðandi/JVM을 별도의 EL0 ELF로 재사용한다.
     with tempfile.TemporaryDirectory(prefix='java-tools-', dir=str(smíð_slóð)) as 작업경로:
         klasi_slóð = Path(작업경로)
         keyra_skipun(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', klasi_slóð, '-sourcepath', klasi_slóð, '-d', klasi_slóð] +
-            [gögn_staða for gögn_staða in sorted((gagnageymsla_slóð / 'os/notandi/자바').glob('*.java')) if gögn_staða.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [gögn_staða for gögn_staða in sorted((gagnageymsla_slóð / 'os/notandi/Java').glob('*.java')) if gögn_staða.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         keyra_skipun(['sh', gagnageymsla_slóð / 'compiler/미리번역.sh', '--entry', 'verkfæri_færsla.Keyra_2',
              '--profile', 'user', '--heap-words', '1048576', '-o', úttak_54cd5e1d / 'java-tools.c'] + sorted(klasi_slóð.glob('*.class')))
     압축해제경로 = rót_slóð_3f268910 / 'vendor/uzlib'

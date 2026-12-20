@@ -29,7 +29,7 @@ ARM64 게스트에서 직접 확인한 버전은 OpenJDK/Javac 25.0.4, Python 3.
 | ARM64 JDK/JRE | 아카이브 해시와 ELF 아키텍처 검사, 부팅 후 두 런타임의 실제 실행 | [런타임 기록](dist/java-runtimes.json), [seed.log](build/verification/seed.log) |
 | 첫 부팅 | 읽기 전용 시스템, Java 파일·유니코드·예외·객체·스레드·HTTP/TCP·자식 프로세스, Swing, CJK·아랍어·데바나가리 글꼴, Python 파일·스레드·소켓·가상환경·pip, GCC pthread | [seed.log](build/verification/seed.log) |
 | ARM64 실행 파일 생성 | 게스트의 javac/GCC로 Java 프로그램을 ELF 실행기로 묶고 JRE를 동봉; 유효한 JAVA_HOME 없이 실행 성공 | [seed.log](build/verification/seed.log) |
-| 재부팅 복원 | 사용자 자료, `/etc` 설정, `/usr/local/bin` 프로그램, APK로 설치한 tree, pip 패키지, 파일 삭제 정보, 소유권, sudo, Java 실행 파일 유지 | [restore.log](build/verification/restore.log) |
+| 재부팅 복원 | 사용자 자료, `/etc` Setting_ni, `/usr/local/bin` 프로그램, APK로 설치한 tree, pip 패키지, 파일 삭제 정보, 소유권, sudo, Java 실행 파일 유지 | [restore.log](build/verification/restore.log) |
 | 오프라인 홈 이동 | 기존 환경을 사용하지 않는 유지보수 부팅에서 `/user` 전체를 새 ext4 이미지에 `cp -a`로 복사 | [migrate.log](build/verification/migrate.log) |
 | 이동 후 부팅 | 새 자료 이미지로 부팅하여 재부팅 복원 항목을 다시 확인 | [migrated-restore.log](build/verification/migrated-restore.log) |
 | 정상 종료 및 자료 무결성 | 일반 부팅 3회 모두 OverlayFS/자료 장치 읽기 전용 전환 성공; 원본·복사본 ext4의 `e2fsck -fn` 종료 코드 0 | [원본 검사](build/verification/fsck-original.log), [복사본 검사](build/verification/fsck-migrated.log) |
@@ -60,13 +60,13 @@ QEMU 가상 NIC의 DHCP 주소 취득도 확인했다. HTTP/TCP 시험은 루프
 
 터미널 글꼴 진단에서 영문 DejaVu Sans Mono와 한글 Noto Sans Mono CJK KR의 실제 파일 로딩을 확인했다. 한글용으로 요청한 글꼴이 영문 전용 글꼴로 대체되던 Fontconfig 규칙의 우선순위도 수정했다. 화면 캡처에서 한글·영문 표시, Java 작업마당의 확대된 글꼴과 안티앨리어싱을 확인했다.
 
-수정은 QEMU 전용 initramfs를 통해 사용자 시스템 변경분에 적용하며 배포 기본 이미지와 base-id는 유지한다. 기존 파일 백업, 동일 수정의 반복 적용 방지, 손상된 수정 파일 및 다른 base-id 거부, 사용자 입력기 설정 병합에 대한 호스트 시험 4개도 통과했다. 원래 사용자 자료 이미지 `build/manual-user.img`는 시험에 사용하지 않았다.
+수정은 QEMU 전용 initramfs를 통해 사용자 시스템 변경분에 적용하며 배포 기본 이미지와 base-id는 유지한다. 기존 파일 백업, 동일 수정의 반복 적용 방지, 손상된 수정 파일 및 다른 base-id 거부, 사용자 입력기 Setting_ni 병합에 대한 호스트 시험 4개도 통과했다. 원래 사용자 자료 이미지 `build/manual-user.img`는 시험에 사용하지 않았다.
 
 - [한글 입력·글꼴 시험 결과](build/verification/korean.json)
 - [입력·실제 글꼴 로딩 로그](build/verification/korean.log)
 - [Swing·터미널 한글 화면](build/verification/korean-desktop.png)
 - [Java 작업마당 글꼴 화면](build/verification/korean-workbench.png)
-- [설정 보존 시험](build/verification/desktop-update-tests.log)
+- [Setting_ni 보존 시험](build/verification/desktop-update-tests.log)
 
 ### 남은 범위
 

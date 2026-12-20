@@ -35,7 +35,7 @@ def Sebenzisa():
     ubuso_bohlamvu_ifonti_imininingwane = (기준 / 'vendor/terminal-font.bin').read_bytes()
     if len(ubuso_bohlamvu_ifonti_imininingwane) != 65616 * 32 or hashlib.sha256(ubuso_bohlamvu_ifonti_imininingwane).hexdigest() != ubuso_bohlamvu_ifonti_ulwazi['sha256']:
         raise SystemExit('터미널 ubuso_bohlamvu_ifonti_inani Ubungako/SHA256 불일치')
-    thekelisa_ithebula = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.입력', 'java_task': 'ikhenela.작업', 'jfs_path_start': 'inkumbulo_Amafayela.umzila_qala',
+    thekelisa_ithebula = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.Umfakela', 'java_task': 'ikhenela.작업', 'jfs_path_start': 'inkumbulo_Amafayela.umzila_qala',
                'jfs_path_byte': 'inkumbulo_Amafayela.umzila_ibhayithi', 'jfs_open': 'inkumbulo_Amafayela.Vula',
                'jfs_read': 'inkumbulo_Amafayela.Funda', 'jfs_write': 'inkumbulo_Amafayela.Bhala',
                'jfs_seek': 'inkumbulo_Amafayela.옮기기', 'jfs_close': 'inkumbulo_Amafayela.Vala',
@@ -58,7 +58,7 @@ def Sebenzisa():
         if uphawu_inani.startswith('jstream_') or uphawu_inani.startswith('jnet_') and uphawu_inani not in ('jnet_put', 'jnet_get'):
             thekelisa_ithebula[uphawu_inani.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = thekelisa_ithebula.pop(uphawu_inani)
     예제들 = ['public final class isigaxa { public static void Hlela() {']
-    for Indlela_2 in sorted((기준 / '예제').iterdir()):
+    for Indlela_2 in sorted((기준 / 'umzekelo').iterdir()):
         if Indlela_2.is_file():
             예제들.append('명령해석기.ngaguquki_ifayela(%s, %s);' %
                 (json.dumps(Indlela_2.name), json.dumps(Indlela_2.read_text(encoding='utf-8'), ensure_ascii=True)))

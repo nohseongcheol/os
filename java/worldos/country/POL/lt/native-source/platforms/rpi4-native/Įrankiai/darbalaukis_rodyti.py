@@ -127,7 +127,7 @@ class ryšys_darbalaukis:
         이전단추=0
         try:
             serveris_VALUE.connect(str(KELIAS))
-            # pradinė_būsena 협상은 순서대로 끝낸다. 이후 Išvestis 가닥만 클라이언트에 쓴다.
+            # pradinė_būsena 협상은 순서대로 끝낸다. Iš_dešinės Išvestis 가닥만 클라이언트에 쓴다.
             klientas.sendall(EXACT_VALUE(serveris_VALUE,12))
             versijos_numeris=EXACT_VALUE(klientas,12)
             if versijos_numeris not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
@@ -153,10 +153,10 @@ class ryšys_darbalaukis:
                             if Paslėptas_VALUE:klientas.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             klientas.sendall(bytes([sritis_VALUE])+머리)
                             for _ in range(įrašas_COUNT):
-                                stačiakampis=EXACT_VALUE(serveris_VALUE,12);가로,segmentas_padėtis,폭,높이,kodavimas_VALUE=struct.unpack('>HHHHi',stačiakampis)
+                                stačiakampis=EXACT_VALUE(serveris_VALUE,12);가로,segmentas_padėtis,폭,aukštis,kodavimas_VALUE=struct.unpack('>HHHHi',stačiakampis)
                                 if kodavimas_VALUE!=0:raise ValueError('unexpected framebuffer encoding: '+str(kodavimas_VALUE))
                                 klientas.sendall(stačiakampis)
-                                남음=폭*높이*화소바이트
+                                남음=폭*aukštis*화소바이트
                                 while 남음:
                                     duomenys=EXACT_VALUE(serveris_VALUE,min(남음,65536));klientas.sendall(duomenys);남음-=len(duomenys)
                         elif sritis_VALUE==1:
@@ -191,10 +191,10 @@ class ryšys_darbalaukis:
                     else: 자신.siųsti(bytes([30,1,단추들,x_koordinatė&255,x_koordinatė>>8,세로좌표&255,세로좌표>>8]))
                     continue
                 if sritis_VALUE==6:
-                    pagrindinis_tekstas=EXACT_VALUE(klientas,7); 길이=struct.unpack('>i',pagrindinis_tekstas[3:])[0]
-                    if abs(길이)>65536: raise ValueError('clipboard too large')
-                    Tekstas=EXACT_VALUE(klientas,abs(길이))
-                    if 길이>=0:
+                    pagrindinis_tekstas=EXACT_VALUE(klientas,7); ilgis=struct.unpack('>i',pagrindinis_tekstas[3:])[0]
+                    if abs(ilgis)>65536: raise ValueError('clipboard too large')
+                    Tekstas=EXACT_VALUE(klientas,abs(ilgis))
+                    if ilgis>=0:
                         try: klaviatūra_įrašas.mainų_sritis_VALUE=Tekstas.decode('utf-8').encode('utf-8')
                         except UnicodeDecodeError: klaviatūra_įrašas.mainų_sritis_VALUE=Tekstas.decode('latin-1').encode('utf-8')
                         klaviatūra_įrašas.mainų_sritis_VALUE=klaviatūra_įrašas.mainų_sritis_VALUE[:65536].decode('utf-8','ignore').encode('utf-8')

@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_сөз	functional-proposal
+test_언어	test_Тил	functional-proposal
 가닥	трэд_маани	functional-proposal
 가닥객체	трэд_объект	functional-proposal
 가닥대상	трэд_максат	functional-proposal
@@ -17,12 +19,14 @@ original	localized	status
 가상주소	виртуалдык_дарек	functional-proposal
 가상표시장치	виртуалдык_дисплей	functional-proposal
 가상호출	виртуалдык_Чалуу	functional-proposal
+가운데	орто	functional-proposal
 가지	бутак_маани	functional-proposal
 감시	монитор_маани	functional-proposal
 감시경로	монитор_жол	functional-proposal
 값	маани	functional-proposal
 값269	маани_269	functional-proposal
 값길이	маани_узундук	functional-proposal
+개발	өнүгүү	functional-proposal
 개인설정	жеке_параметрлер	functional-proposal
 개인쪽	жеке_бет	functional-proposal
 개인쪽만들기	түзүү_жеке_бет	functional-proposal
@@ -31,6 +35,8 @@ original	localized	status
 객체	объект_маани	functional-proposal
 객체참조	объект_Шилтемелер	functional-proposal
 갱신	жаңылоо	functional-proposal
+거리	аралык	functional-proposal
+거짓	Калп	functional-proposal
 검사식	чек_туюнтма	functional-proposal
 검증	жарактуулугун_текшерүү	functional-proposal
 검증경로	ырастоо_жол	functional-proposal
@@ -38,6 +44,7 @@ original	localized	status
 검증자료	ырастоо_берилмелер	functional-proposal
 검증해시	ырастоо_хэш	functional-proposal
 게시	жарыялоо_маани	functional-proposal
+결과	натыйжа	functional-proposal
 겹	оверлей_маани	functional-proposal
 경로	ЖОЛ	functional-proposal
 경로검사	чек_жол	functional-proposal
@@ -155,6 +162,7 @@ original	localized	status
 길이주소	узундук_дарек	functional-proposal
 길이포인터	узундук_көрсөткүч	functional-proposal
 깃발	желек_маани	functional-proposal
+까닭	шылтоо	functional-proposal
 꼬리	куйрук_маани	functional-proposal
 꼬리표들	Тэгдер_Тизме	functional-proposal
 꾸러미	пакет	functional-proposal
@@ -166,6 +174,7 @@ original	localized	status
 끝점	аяктоо_упай	functional-proposal
 끝주소	аяктоо_дарек	functional-proposal
 끼워넣기	кыскартуу	functional-proposal
+나라	өлкө	functional-proposal
 내려받기	жүктөө	functional-proposal
 내보낼함수	экспорттоо_ыкма	functional-proposal
 내부값	локалдык	functional-proposal
@@ -173,9 +182,13 @@ original	localized	status
 내용길이	Мазмун_узундук	functional-proposal
 내용시작	Мазмун_Баштоо	functional-proposal
 내용자료	керектүү_жүктөө_ченеми_берилмелер	functional-proposal
+너비	эн	functional-proposal
 넘침	ашыра_толтуруу_маани	functional-proposal
 넘침여부	ашыра_толтуруу	functional-proposal
+넷째	төртүнчү	functional-proposal
+높이	бийиктик	functional-proposal
 누르기	баскылоо_баскыч	functional-proposal
+다섯째	бешинчи	functional-proposal
 단계	стадия_маани	functional-proposal
 단어	Сөз_маани	functional-proposal
 단어값	Сөз_берилмелер	functional-proposal
@@ -190,6 +203,8 @@ original	localized	status
 대화	интерактивдүү_сеанс	functional-proposal
 대화허용	Уруксат_берүү_интерактивдүү	functional-proposal
 대화형	интерактивдүү	functional-proposal
+더하기	плюс	functional-proposal
+덧셈	кошумчалоо	functional-proposal
 도구	Куралдар	functional-proposal
 도구글자	курал_символ	functional-proposal
 도구닫기	курал_жабуу	functional-proposal
@@ -212,11 +227,14 @@ original	localized	status
 되돌림변경	жандыруу_Өзгөртүүлөр	functional-proposal
 되돌림자료	жандыруу_берилмелер	functional-proposal
 되돌림저장	текшерме_чекити	functional-proposal
+둘	эки	functional-proposal
+둘째	экинчи	functional-proposal
 뒤	Артка_маани	functional-proposal
 뒤길이	Артка_маани_узундук	functional-proposal
 뒤형	Артка_маани_түрү	functional-proposal
 들어가기	кирүү	functional-proposal
 라이브러리	жыйнак	functional-proposal
+량	сан	functional-proposal
 로그	жазуу_маани	functional-proposal
 마디	түйүн_маани	functional-proposal
 마디이름	түйүн_аты	functional-proposal
@@ -307,6 +325,7 @@ original	localized	status
 문자자료	символ_буфер	functional-proposal
 문자화면	символ_дисплей	functional-proposal
 문장	отчет_маани	functional-proposal
+밀리초	миллисекунд	functional-proposal
 밀어올리기	жылдыруу	functional-proposal
 바꾸기	орун_алмаштыруу_маани	functional-proposal
 바로가기	тез_чакыргыч_маани	functional-proposal
@@ -323,6 +342,7 @@ original	localized	status
 반복자리	цикл_индекс	functional-proposal
 받음	кабыл_алуу_туташуу	functional-proposal
 방식	ыкма_режим	functional-proposal
+방향	багыт	functional-proposal
 배열	МАССИВ_маани	functional-proposal
 배열길이	МАССИВ_узундук	functional-proposal
 배열만들기	энчилөө_МАССИВ	functional-proposal
@@ -395,6 +415,8 @@ original	localized	status
 빌드	курам_тутум	functional-proposal
 빌드경로	курам_жол	functional-proposal
 빌드하기	курам	functional-proposal
+빼기	минус	functional-proposal
+사각형	тик_бурчтук	functional-proposal
 사건	окуя	functional-proposal
 사건들	Окуялар_Тизме	functional-proposal
 사건목록	окуя_Тизме	functional-proposal
@@ -449,6 +471,7 @@ original	localized	status
 상태설정	топ_абал	functional-proposal
 상태열	абал_кезек	functional-proposal
 상태포트	абал_порт	functional-proposal
+색	түс	functional-proposal
 서버	сервер_маани	functional-proposal
 서버연결접속번호	сервер_агым_порт	functional-proposal
 서버원문	сервер_башат	functional-proposal
@@ -456,6 +479,7 @@ original	localized	status
 선택	белгилөө_маани	functional-proposal
 선택기	селектор_a916db4e	functional-proposal
 선택사항	Параметрлер	functional-proposal
+설명	Сүрөттөмө	functional-proposal
 설정	Орнотуулар	functional-proposal
 설정값	Орнотуулар_маани	functional-proposal
 설정경로	Орнотуулар_жол	functional-proposal
@@ -466,8 +490,10 @@ original	localized	status
 설정확인	тууралыгын_аныктоо_Орнотуулар	functional-proposal
 설치	орнотуу_маани	functional-proposal
 설치경로	орнотуу_жол	functional-proposal
+성공	ийгилик	functional-proposal
 세로이동	Архив_3b2f88eb	functional-proposal
 셈통	эсептөөч_маани	functional-proposal
+셋째	үчүнчү	functional-proposal
 셸	сырты	functional-proposal
 셸도구	сырты_Куралдар	functional-proposal
 셸문법	сырты_синтаксис	functional-proposal
@@ -480,6 +506,7 @@ original	localized	status
 소유	ээ_кожоюн_кимдир_бирөөгө_таандык_болуу_маани	functional-proposal
 소유자	ээ_кожоюн_кимдир_бирөөгө_таандык_болуу_объект	functional-proposal
 소유종	ээ_кожоюн_кимдир_бирөөгө_таандык_болуу	functional-proposal
+속도	тездик	functional-proposal
 속성	атрибут_маани	functional-proposal
 속성값	атрибут_берилмелер	functional-proposal
 속성이름	атрибут_аты	functional-proposal
@@ -501,6 +528,7 @@ original	localized	status
 스크립트끝	скрипт_аяктоо	functional-proposal
 스택명령	стек_аткаруу_буйругу	functional-proposal
 슬롯	оюкча_маани	functional-proposal
+시간	убакыт	functional-proposal
 시계	саат	functional-proposal
 시계값	саат_маани	functional-proposal
 시계객체	саат_объект	functional-proposal
@@ -584,14 +612,17 @@ original	localized	status
 영상	сүрөт_маани	functional-proposal
 영상끝	сүрөт_аяктоо_дарек	functional-proposal
 영상만들기	түзүү_сүрөт	functional-proposal
+예제	мисал	functional-proposal
 오류	Ката	functional-proposal
 오류값	ката_коду	functional-proposal
 오류참조	ката_Шилтемелер	functional-proposal
+오른쪽	оң	functional-proposal
 올리기	жүктөп_жөнөтүү_Файлдар	functional-proposal
 올릴이름	жүктөп_жөнөтүү_аты	functional-proposal
 올릴자료	жүктөп_жөнөтүү_берилмелер	functional-proposal
 완충공간	буфер_сактагыч	functional-proposal
 완충크기	буфер_көлөм	functional-proposal
+왼쪽	сол	functional-proposal
 요소	элемент_маани	functional-proposal
 요약	жыйынтык_маани	functional-proposal
 우편자료	почта_кутусу_берилмелер	functional-proposal
@@ -652,6 +683,7 @@ original	localized	status
 이름함수	аты_ыкма	functional-proposal
 이름형식	аты_формат	functional-proposal
 이미지	курам_сүрөт	functional-proposal
+이유	себеп	functional-proposal
 인수기억	аргумент_эс	functional-proposal
 인수목록	аргумент_Тизме	functional-proposal
 인수바이트	аргумент_байт	functional-proposal
@@ -692,6 +724,7 @@ original	localized	status
 자르기	кесип_алуу_маани	functional-proposal
 자리값	индекс_маани	functional-proposal
 자릿값	санарип	functional-proposal
+자바	Java	functional-proposal
 자식	бала_маани	functional-proposal
 자식공간	бала_АРАЛЫК	functional-proposal
 자식식별자	бала_аныктагыч	functional-proposal
@@ -850,6 +883,7 @@ original	localized	status
 쪽크기	беттин_өлчөмү	functional-proposal
 쪽표	бет_жадыбал	functional-proposal
 차례	ЫРААТТУУЛУК_маани	functional-proposal
+참	Чын	functional-proposal
 참조	Шилтемелер	functional-proposal
 참조이름	Шилтемелер_аты	functional-proposal
 참조파일	Шилтемелер_файл	functional-proposal
@@ -869,10 +903,12 @@ original	localized	status
 처리	Процесс_маани_киргизме_жазуу	functional-proposal
 처리방식	Процесс_режим	functional-proposal
 첨자	астынкы_индекс_маани	functional-proposal
+첫째	биринчи	functional-proposal
 체계	оперативдик_система_маани	functional-proposal
 체계도구	тутум_курал	functional-proposal
 체계이름	тутум_аты	functional-proposal
 체계조회	сурам_тутум	functional-proposal
+초	секунд	functional-proposal
 초기화	иштетүү	functional-proposal
 초점	Фокус	functional-proposal
 초점요소	Маанилүү	functional-proposal
@@ -957,6 +993,7 @@ original	localized	status
 틀처리	Процесс_кадр	functional-proposal
 틀초기화	иштетүү_кадр	functional-proposal
 틀함수	кадр_ыкма	functional-proposal
+파이썬	Python	functional-proposal
 파일	Файл	functional-proposal
 파일객체열기	ачуу_файл_объект	functional-proposal
 파일기술자	файл_тутка	functional-proposal
@@ -998,6 +1035,7 @@ original	localized	status
 파일항목	файл_киргизме_жазуу	functional-proposal
 파일흐름호출	файл_агым_Чалуу	functional-proposal
 판	нуска_маани	functional-proposal
+판번호	Нуска	functional-proposal
 판이름	нуска_аты	functional-proposal
 패턴	үлгү_маани	functional-proposal
 편집	түзөтүү_маани	functional-proposal
@@ -1040,7 +1078,9 @@ original	localized	status
 필드	талаа_маани	functional-proposal
 필드상수	талаа_өзгөрбөс_чоңдук	functional-proposal
 필드이름	талаанын_аталышы	functional-proposal
+하나	бир	functional-proposal
 한국	Кыргызстан	functional-proposal
+한쌍	жуп	functional-proposal
 할당	энчилөө_сактагыч	functional-proposal
 할일	маселе_иш_аракет	functional-proposal
 함수	функция_маани	functional-proposal
@@ -1087,6 +1127,7 @@ original	localized	status
 호스트시작	кабылдоо_жүктөө	functional-proposal
 호스트주소	кабылдоо_дарек	functional-proposal
 호출틀	кадр	functional-proposal
+화면	экран	functional-proposal
 화면갈무리	экранды_кыркып_бөлүү	functional-proposal
 화면마당	иш_такта	functional-proposal
 화면요소	уижет	functional-proposal

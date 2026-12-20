@@ -9,9 +9,9 @@ public final class संचिका {
         try {
         FileInputStream स्ट्रीम_मान = new FileInputStream(नाम);
         try {
-            byte[] 임시 = new byte[16384]; int 수 = 0, मान;
-            while ((मान = स्ट्रीम_मान.read()) != -1) { if (수 == 임시.length) throw new इनपुट_आउटपुट_अपवाद("संचिका आकार 제한"); 임시[수++] = (byte)मान; }
-            byte[] परिणाम = new byte[수]; System.arraycopy(임시, 0, परिणाम, 0, 수); return परिणाम;
+            byte[] 임시 = new byte[16384]; int संख्या = 0, मान;
+            while ((मान = स्ट्रीम_मान.read()) != -1) { if (संख्या == 임시.length) throw new इनपुट_आउटपुट_अपवाद("संचिका आकार 제한"); 임시[संख्या++] = (byte)मान; }
+            byte[] परिणाम = new byte[संख्या]; System.arraycopy(임시, 0, परिणाम, 0, संख्या); return परिणाम;
         } finally { स्ट्रीम_मान.close(); }
         } catch (java.io.IOException त्रुटि) { throw रूपांतरित_करें_अपवाद.इनपुट_आउटपुट(त्रुटि); }
         catch (RuntimeException त्रुटि) { throw रूपांतरित_करें_अपवाद.निष्पादित_करें_आदेश(त्रुटि); }

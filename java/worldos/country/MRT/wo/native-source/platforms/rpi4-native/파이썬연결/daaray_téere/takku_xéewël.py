@@ -25,7 +25,7 @@ def biir_làq(Yoonu_jëmale, mbir):
 
 def sek_Yoonu_jëmale(Yoonu_jëmale):
     if not isinstance(Yoonu_jëmale, str) or not Yoonu_jëmale.endswith(".py"):
-        raise ValueError("Python 소스만 설치할 수 있습니다.")
+        raise ValueError("Python 소스만 설치할 lim 있습니다.")
     if any(부분 in ("", ".", "..") or 부분.startswith(".") for 부분 in Yoonu_jëmale.split("/")):
         raise ValueError("허용하지 않는 takku_xéewël Yoonu_jëmale")
     if "\\" in Yoonu_jëmale or any(ord(Araf_xëyma) < 32 or ord(Araf_xëyma) == 127 for Araf_xëyma in Yoonu_jëmale):
@@ -148,8 +148,8 @@ def samp_xëyma(요청, 접속번호):
     try:
         for Yoonu_jëmale, mbir in 파일들.items():
             부분들 = Yoonu_jëmale.split("/")
-            for 수 in range(2, len(부분들)):
-                dàmb_xëyma = "/".join(부분들[:수])
+            for lim in range(2, len(부분들)):
+                dàmb_xëyma = "/".join(부분들[:lim])
                 종류 = doxalukaay.path_kind(dàmb_xëyma)
                 if 종류 == 0:
                     doxalukaay.mkdir(dàmb_xëyma)

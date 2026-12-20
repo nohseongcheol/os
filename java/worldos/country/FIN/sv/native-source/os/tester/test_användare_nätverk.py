@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""verklig_data ring 3 ELF/värd UDP 왕복/skydda_värde fel/tid_värde 제한/잘못된 ELF를 검증한다."""
+"""verklig_data ring 3 ELF/värd UDP 왕복/skydda_värde fel/tid_värde Gräns/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -47,8 +47,8 @@ class VM:
             self.Stäng()
             raise
 
-    def tillståndet_Vänta(self, 문구, Kör=0, 제한=15):
-        끝 = time.monotonic() + 제한
+    def tillståndet_Vänta(self, 문구, Kör=0, Gräns=15):
+        끝 = time.monotonic() + Gräns
         while time.monotonic() < 끝:
             if 문구.encode() in self.LOG_POST[Kör:]:
                 return self.LOG_POST[Kör:].decode('utf-8', 'replace')
@@ -220,7 +220,7 @@ def köra_kommando():
                     dator.kommando('run ' + Namn, ['Exit: ' + str(status_värde)])
                     dator.kommando('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 RESULTAT['protection'] = dator.LOG_POST.decode()
-                print('PASS: användarutrymme Minne_data/maskinvara_port 격리, 잘못된 markör/ELF, CPU fel_31f743d2, 무한 sprint_värde 제한', flush=True)
+                print('PASS: användarutrymme Minne_data/maskinvara_port 격리, 잘못된 markör/ELF, CPU fel_31f743d2, 무한 sprint_värde Gräns', flush=True)
             finally:
                 (position / 'build/Säkerhet_test-last.log').write_bytes(dator.LOG_POST)
                 dator.Stäng()

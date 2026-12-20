@@ -87,27 +87,27 @@ public final class yuɓɓo_kuutorgal {
         for(int 자리=1;자리<개수();자리++) {
             if(같음(자리,"-c")){횟수=숫자(++자리,100);if(횟수<1){ella_njaru("ping: -c 1..100");return;}}
             else if(같음(자리,"-W")){제한=숫자(++자리,10);if(제한<1){ella_njaru("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(faandaare<0)faandaare=자리;else{ella_njaru("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(faandaare<0)faandaare=자리;else{ella_njaru("사용법: ping [-c 횟수] [-W Majaango] IPv4");return;}
         }
         if(faandaare<0 || !주소읽기(faandaare)){ella_njaru("ping: an IPv4 address is required (DNS is not configured)");return;}
         int ñiiɓirde=ñiiɓirde_njaru, 보낸수=0, 받은수=0, 누적=0, 최솟값=100000, 최댓값=0;
         단말.winndude("PING ");winndude_ñiiɓirde(ñiiɓirde);단말.winndude(" 32 ICMP bytes\n");
-        boolean 계속=true;
-        for(int deggondiral_njaru=1;deggondiral_njaru<=횟수 && 계속;deggondiral_njaru++) {
+        boolean Jokku=true;
+        for(int deggondiral_njaru=1;deggondiral_njaru<=횟수 && Jokku;deggondiral_njaru++) {
             int 처리값=보드.응답보내기(ñiiɓirde,deggondiral_njaru);
             if(처리값<0){juumre(처리값);break;}보낸수++;
             int huutoraade=보드.밀리초();
-            while(보드.응답읽기(0)==-11 && 보드.밀리초()-huutoraade<제한)if(!기다림(1)){계속=false;break;}
-            if(!계속)break;
+            while(보드.응답읽기(0)==-11 && 보드.밀리초()-huutoraade<제한)if(!기다림(1)){Jokku=false;break;}
+            if(!Jokku)break;
             if(보드.응답읽기(0)==0){
                 int 시간=보드.응답읽기(1);받은수++;누적+=시간;if(시간<최솟값)최솟값=시간;if(시간>최댓값)최댓값=시간;
                 단말.winndude("32 bytes from ");winndude_ñiiɓirde(ñiiɓirde);단말.winndude(" seq=");단말.수(deggondiral_njaru);단말.winndude(" ttl=");단말.수(보드.응답읽기(2));단말.winndude(" time=");단말.수(시간);단말.winndude(" ms\n");
             }else{단말.winndude("Request timeout seq=");단말.수(deggondiral_njaru);단말.문자(10);}
-            if(deggondiral_njaru<횟수)계속=기다림(200);
+            if(deggondiral_njaru<횟수)Jokku=기다림(200);
         }
         단말.수(보낸수);단말.winndude(" transmitted, ");단말.수(받은수);단말.winndude(" received, ");단말.수(보낸수==0?100:(보낸수-받은수)*100/보낸수);단말.winndude("% packet loss\n");
         if(받은수>0){단말.winndude("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/받은수);단말.문자('/');단말.수(최댓값);단말.winndude(" ms\n");}
-        명령해석기.결과=계속?(받은수==0?1:0):130;
+        명령해석기.결과=Jokku?(받은수==0?1:0):130;
     }
     static void 가동보기() { 단말.winndude("up ");단말.수(보드.밀리초()/1000);단말.winndude(" seconds\n"); }
     static void hollirde_teskordu() {

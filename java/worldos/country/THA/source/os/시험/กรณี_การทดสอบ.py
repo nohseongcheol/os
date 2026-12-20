@@ -43,7 +43,7 @@ def ดําเนินการ_คําสั่ง():
                 เครื่อง.คําสั่ง('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 เครื่อง.คําสั่ง('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 ผลลัพธ์[종류] = เครื่อง.บันทึก_สถิติ.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX แฟ้ม/공유 ตําแหน่ง/삭제 수명/อีเมล ป้องกัน_ค่า/UDP/표준 입력/기존 Java', flush=True)
+                print('PASS:', 종류, 'POSIX แฟ้ม/공유 ตําแหน่ง/삭제 수명/อีเมล ป้องกัน_ค่า/UDP/표준 ป้อนค่า/기존 Java', flush=True)
             finally:
                 เครื่อง.ปิด()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료

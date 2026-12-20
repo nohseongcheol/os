@@ -7,8 +7,8 @@ public final class tehtävä_Tila_segmentti {
     private int Pino_nolla_OSOITE;
     private int 입출력허용표위치 = 104;
 
-    public void 특권쌓임공간설정(int 조각, int OSOITE) {
-        Pino_nolla_Esto = 조각;
+    public void 특권쌓임공간설정(int fragmentti, int OSOITE) {
+        Pino_nolla_Esto = fragmentti;
         Pino_nolla_OSOITE = OSOITE;
     }
 

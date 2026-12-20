@@ -1,8 +1,8 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** COM1 직렬 출력과 VGA 80x25 문자 화면. 한글은 직렬 단말에 UTF-8로 출력한다. */
+/** COM1 직렬 출력과 VGA 80x25 문자 Sgrin. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class SMS_Terfynell {
     static int slot_cofnod = 0;
-    static int 색 = 7;
+    static int lliw = 7;
 
     static void Paratoi() {
         dyfais_VALUE.입출력바이트쓰기(0x3f9, 0);
@@ -12,7 +12,7 @@ public final class SMS_Terfynell {
         dyfais_VALUE.입출력바이트쓰기(0x3fb, 3);
         dyfais_VALUE.입출력바이트쓰기(0x3fa, 0xc7);
         dyfais_VALUE.입출력바이트쓰기(0x3fc, 0x0b);
-        지우기();
+        Dileu();
     }
 
     static void 직렬바이트(int VALUE) {
@@ -21,10 +21,10 @@ public final class SMS_Terfynell {
         if (횟수 > 0) dyfais_VALUE.입출력바이트쓰기(0x3f8, VALUE);
     }
 
-    static void 지우기() {
+    static void Dileu() {
         for (int INDEX = 0; INDEX < 2000; INDEX++) {
             dyfais_VALUE.ysgrifennu_Cof(0xb8000 + INDEX * 2, 32);
-            dyfais_VALUE.ysgrifennu_Cof(0xb8001 + INDEX * 2, 색);
+            dyfais_VALUE.ysgrifennu_Cof(0xb8001 + INDEX * 2, lliw);
         }
         slot_cofnod = 0;
         cyrchwr_VALUE();
@@ -48,7 +48,7 @@ public final class SMS_Terfynell {
             }
         } else {
             dyfais_VALUE.ysgrifennu_Cof(0xb8000 + slot_cofnod * 2, VALUE < 128 ? VALUE : '?');
-            dyfais_VALUE.ysgrifennu_Cof(0xb8001 + slot_cofnod * 2, 색);
+            dyfais_VALUE.ysgrifennu_Cof(0xb8001 + slot_cofnod * 2, lliw);
             slot_cofnod++;
         }
         if (slot_cofnod >= 2000) {
@@ -56,7 +56,7 @@ public final class SMS_Terfynell {
                 dyfais_VALUE.ysgrifennu_Cof(0xb8000 + INDEX, dyfais_VALUE.기억읽기(0xb80a0 + INDEX));
             for (int INDEX = 1920; INDEX < 2000; INDEX++) {
                 dyfais_VALUE.ysgrifennu_Cof(0xb8000 + INDEX * 2, 32);
-                dyfais_VALUE.ysgrifennu_Cof(0xb8001 + INDEX * 2, 색);
+                dyfais_VALUE.ysgrifennu_Cof(0xb8001 + INDEX * 2, lliw);
             }
             slot_cofnod = 1920;
         }

@@ -3,7 +3,7 @@ package Namibië.JNamOS.kern;
 
 import Namibië.JNamOS.기억공간.Geheue_bestuurder;
 import Namibië.JNamOS.기억공간.bladsy_bestuurder;
-import Namibië.JNamOS.입력.입력관리자;
+import Namibië.JNamOS.toevoer.입력관리자;
 import Namibië.JNamOS.작업.Proses_VALUE;
 import Namibië.JNamOS.작업.Skeduleerder;
 import Namibië.JNamOS.체계호출.체계호출;

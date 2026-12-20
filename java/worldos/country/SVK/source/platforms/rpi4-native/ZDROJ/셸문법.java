@@ -4,7 +4,7 @@ public final class 셸문법 {
     static int[] ZDROJ = new int[4 * 4096], 종류 = new int[4 * 128], Spustiť_2 = new int[4 * 128], 끝 = new int[4 * 128];
     static int[] 변수이름 = new int[16 * 32], 변수값 = new int[16 * 256], 이름길이 = new int[16], VALUE_dĺžka = new int[16];
     static int[] skript_VALUE = new int[4 * 16384];
-    static int Stav_VALUE, 깊이, 쓴수;
+    static int Stav_VALUE, Hĺbka, 쓴수;
     static boolean 연결중, skript_ukončiť_hovor, prípona_Chyba;
     static boolean názov_znak(int bod_kódu) { return bod_kódu >= 'a' && bod_kódu <= 'z' || bod_kódu >= 'A' && bod_kódu <= 'Z' || bod_kódu == '_' || bod_kódu >= 128; }
     static boolean 이름뒤(int bod_kódu) { return názov_znak(bod_kódu) || bod_kódu >= '0' && bod_kódu <= '9'; }
@@ -58,7 +58,7 @@ public final class 셸문법 {
         if (쓴수 >= 명령해석기.token_VALUE.length) { if (!prípona_Chyba) chyba("변수를 펼친 명령이 너무 깁니다"); prípona_Chyba = true; return; }
         명령해석기.token_VALUE[쓴수++] = Byte_údaje;
     }
-    static void 변수(int[] údaje_pole, int START_pozícia, int položka_COUNT_8f7753a1) {
+    static void Premenné(int[] údaje_pole, int START_pozícia, int položka_COUNT_8f7753a1) {
         if (rozsah_SMS(údaje_pole, START_pozícia, položka_COUNT_8f7753a1, "PWD")) { 넣기('/'); for (int Loop_INDEX = 0; Loop_INDEX < Pamäť_Súbory.v_termíne_splatnosti_dĺžka; Loop_INDEX++) 넣기(Pamäť_Súbory.v_termíne_splatnosti_položka[Loop_INDEX]); return; }
         if (rozsah_SMS(údaje_pole, START_pozícia, položka_COUNT_8f7753a1, "HOME")) { 넣기('/'); return; }
         if (rozsah_SMS(údaje_pole, START_pozícia, položka_COUNT_8f7753a1, "?")) {
@@ -85,7 +85,7 @@ public final class 셸문법 {
                 else while (읽는자리 < ukončiť_hovor_pozícia && 이름뒤(ZDROJ[BASE_pozícia + 읽는자리])) 읽는자리++;
                 if (중괄호자리 && (읽는자리 == ukončiť_hovor_pozícia || ZDROJ[BASE_pozícia + 읽는자리] != '}')) { chyba("변수의 중괄호가 닫히지 않았습니다"); return false; }
                 if (읽는자리 == 처음자리 && !중괄호자리) { 넣기('$'); continue; }
-                변수(ZDROJ, BASE_pozícia + 처음자리, 읽는자리 - 처음자리); if (중괄호자리) 읽는자리++; continue;
+                Premenné(ZDROJ, BASE_pozícia + 처음자리, 읽는자리 - 처음자리); if (중괄호자리) 읽는자리++; continue;
             }
             넣기(bod_kódu);
         }
@@ -143,7 +143,7 @@ public final class 셸문법 {
                         명령해석기.dĺžka_VALUE[argument_INDEX] = 쓴수 - 명령해석기.시작점[argument_INDEX];
                     }
                     연결중 = 이전자리 || spojiť_Stream || vstup_strana >= 0 || 출력쪽 >= 0;
-                    if (연결중 && (명령해석기.같음(0, "vi") || 명령해석기.같음(0, "edit") || 명령해석기.같음(0, "load") || 명령해석기.같음(0, "gui") || 명령해석기.같음(0, "terminal") || 명령해석기.같음(0, "sh") || 명령해석기.같음(0, "source"))) { chyba("interaktívny 명령과 Príkaz 파일은 vstup_a_výstup 전환이나 Stream_VALUE 연결에 쓸 수 없습니다"); return; }
+                    if (연결중 && (명령해석기.같음(0, "vi") || 명령해석기.같음(0, "edit") || 명령해석기.같음(0, "load") || 명령해석기.같음(0, "gui") || 명령해석기.같음(0, "terminal") || 명령해석기.같음(0, "sh") || 명령해석기.같음(0, "source"))) { chyba("interaktívny 명령과 Príkaz 파일은 vstup_a_výstup 전환이나 Stream_VALUE 연결에 쓸 číslo 없습니다"); return; }
                     셸입출력.Spustiť_2(이전자리, spojiť_Stream);
                     for (int 입출력바꿈 = 0; 입출력바꿈 < 2; 입출력바꿈++) {
                         int položka_pozícia = 입출력바꿈 == 0 ? vstup_strana : 출력쪽; if (položka_pozícia < 0) continue;
@@ -155,7 +155,7 @@ public final class 셸문법 {
                         if (입출력바꿈 == 0) 셸입출력.vstupný_súbor = 처리값; else 셸입출력.výstupný_súbor = 처리값;
                     }
                     셸입출력.Povoliť_interaktívny = 중첩깊이 == 0 && 읽는자리 == 0 && Ďalej_pozícia == celkovo_COUNT;
-                    깊이 = 중첩깊이; 명령해석기.KR = 0; Panel.입출력전환(1);
+                    Hĺbka = 중첩깊이; 명령해석기.KR = 0; Panel.입출력전환(1);
                     명령해석기.Príkaz();
                     Panel.Terminál(3);
                     int 반환값 = 명령해석기.KR, Stream_Chyba = 셸입출력.zlyhanie_VALUE;
@@ -171,8 +171,8 @@ public final class 셸문법 {
         }
     }
     static void Vykonať_Súbor() {
-        if (명령해석기.token_COUNT != 2 || 깊이 >= 3) { 명령해석기.KR = 2; 단말.Zápis("사용법: sh Súbor (vnorenie_VALUE 깊이 <= 3)\n"); return; }
-        int 중첩깊이 = 깊이 + 1, 처리값 = 명령해석기.Cesta(1); if (처리값 >= 0) 처리값 = Pamäť_Súbory.Otvoriť(0);
+        if (명령해석기.token_COUNT != 2 || Hĺbka >= 3) { 명령해석기.KR = 2; 단말.Zápis("사용법: sh Súbor (vnorenie_VALUE Hĺbka <= 3)\n"); return; }
+        int 중첩깊이 = Hĺbka + 1, 처리값 = 명령해석기.Cesta(1); if (처리값 >= 0) 처리값 = Pamäť_Súbory.Otvoriť(0);
         if (처리값 < 0) { 명령해석기.chyba(처리값); return; }
         int položka_COUNT_8f7753a1 = 0, Byte_údaje;
         while ((Byte_údaje = Pamäť_Súbory.Čítanie(처리값)) != 256 && Byte_údaje >= 0 && položka_COUNT_8f7753a1 < 16384) skript_VALUE[중첩깊이 * 16384 + položka_COUNT_8f7753a1++] = Byte_údaje;
@@ -182,6 +182,6 @@ public final class 셸문법 {
             int 유효길이 = ukončiť_hovor_pozícia - 읽는자리; if (유효길이 > 0 && skript_VALUE[중첩깊이 * 16384 + ukončiť_hovor_pozícia - 1] == 13) 유효길이--;
             Vykonať_príkaz(skript_VALUE, 중첩깊이 * 16384 + 읽는자리, 유효길이, 중첩깊이); 읽는자리 = ukončiť_hovor_pozícia + 1;
         }
-        명령해석기.KR = Stav_VALUE; skript_ukončiť_hovor = false; 깊이 = 중첩깊이 - 1;
+        명령해석기.KR = Stav_VALUE; skript_ukončiť_hovor = false; Hĺbka = 중첩깊이 - 1;
     }
 }

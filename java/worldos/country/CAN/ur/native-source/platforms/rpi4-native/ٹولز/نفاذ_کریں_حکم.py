@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(متن):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', متن):
         raise argparse.ArgumentTypeError('جزیات_کاری_قدر وضع_قدر: 1920x1080')
-    너비, 높이 = map(int, متن.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('معاونت_قدر تراشہ: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    اونچائی, قد = map(int, متن.split('x'))
+    if not (640 <= اونچائی <= 1920 and 480 <= قد <= 1080):
+        raise argparse.ArgumentTypeError('معاونت_قدر تراشہ: اونچائی 640~1920, قد 480~1080')
+    return اونچائی, قد
 
 
 def حکم(جزیات_کاری_قدر=(640, 480)):
@@ -61,17 +61,17 @@ def حکم(جزیات_کاری_قدر=(640, 480)):
     지원목록 = subprocess.check_output(پس_منظر_قدر + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = 해상도읽기('{}x{}'.format(*جزیات_کاری_قدر))
+    اونچائی, قد = 해상도읽기('{}x{}'.format(*جزیات_کاری_قدر))
     return پس_منظر_قدر + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
-                   '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
+                   '-global', 'bcm2835-fb.xres=' + str(اونچائی),
+                   '-global', 'bcm2835-fb.yres=' + str(قد), '-kernel',
                    str(عکس_ڈالنا_روٹ / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
 
 def چلائیں():
     인수해석기 = argparse.ArgumentParser(description='اپنا Java Pi4 کرنیل_قدر. 직렬 셸은 Ctrl+A X, --desktop은 Ctrl+C로 خروج_ایپ.')
     인수해석기.add_argument('--display', default='none', help='none 또는 gtk/sdl (میزبان معاونت_قدر 필요)')
-    인수해석기.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 화면 حجم. 예: 1920x1080; طے_شدہ_قدر 640x480')
+    인수해석기.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 سْکْرِین حجم. 예: 1920x1080; طے_شدہ_قدر 640x480')
     인수해석기.add_argument('--vnc', help='예: 127.0.0.1:2 → VNC 포트 5902. کلید_قدر 입력은 UART 터미널에서 합니다.')
     인수해석기.add_argument('--desktop', action='store_true', help='VNC 키보드/한글 입력을 UART로 연결하고 GUI 터미널을 엽니다.')
     인수해석기.add_argument('--port', type=int, default=5902, help='--desktop의 localhost VNC 포트')

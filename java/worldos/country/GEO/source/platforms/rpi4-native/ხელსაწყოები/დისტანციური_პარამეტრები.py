@@ -60,9 +60,9 @@ def მომზადება(პროეცირება_ფესვი=�
 if __name__ == '__main__':
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('ქმედება', choices=['show', 'prepare'], nargs='?', default='prepare')
-    인수 = 해석기.parse_args()
+    არგუმენტები = 해석기.parse_args()
     მონაცემები = მომზადება()
-    if 인수.ქმედება == 'show':
+    if არგუმენტები.ქმედება == 'show':
         print(json.dumps(მონაცემები, ensure_ascii=False, indent=2))
     else:
         print('장치별 დისტანციური_მნიშვნელობა კავშირი_e05f319b პარამეტრები 준비됨. პაროლი_მნიშვნელობა გადამოწმება: python3 ხელსაწყოები/დისტანციური_პარამეტრები.py show')

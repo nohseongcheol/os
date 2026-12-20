@@ -5,7 +5,7 @@ package slovenščina.lastno;
 public final class datagram_Kanal {
     private final java.net.DatagramSocket 표준종단;
     private datagram_Kanal(int številka_vrat) throws V_I_izjema {
-        try { 표준종단 = 통신.Odpri(številka_vrat);
+        try { 표준종단 = Komunikacija.Odpri(številka_vrat);
         } catch (java.io.IOException NAPAKA) { throw CONVERT_izjema.V_I(NAPAKA); }
         catch (RuntimeException NAPAKA) { throw CONVERT_izjema.Izvedi_ukaz(NAPAKA); }
     }
@@ -15,21 +15,21 @@ public final class datagram_Kanal {
         catch (RuntimeException NAPAKA) { throw CONVERT_izjema.Izvedi_ukaz(NAPAKA); }
     }
     public void poslati(String naslov, int številka_vrat, String podatki) throws V_I_izjema {
-        try { 통신.poslati(표준종단, naslov, številka_vrat, podatki);
+        try { Komunikacija.poslati(표준종단, naslov, številka_vrat, podatki);
         } catch (java.io.IOException NAPAKA) { throw CONVERT_izjema.V_I(NAPAKA); }
         catch (RuntimeException NAPAKA) { throw CONVERT_izjema.Izvedi_ukaz(NAPAKA); }
     }
     public String sprejeti_sprejemati_prejeti_prejemati() throws V_I_izjema {
-        try { return 통신.sprejeti_sprejemati_prejeti_prejemati(표준종단);
+        try { return Komunikacija.sprejeti_sprejemati_prejeti_prejemati(표준종단);
         } catch (java.io.IOException NAPAKA) { throw CONVERT_izjema.V_I(NAPAKA); }
         catch (RuntimeException NAPAKA) { throw CONVERT_izjema.Izvedi_ukaz(NAPAKA); }
     }
-    public void TIMEOUT(int 밀리초) throws V_I_izjema {
-        try { 통신.TIMEOUT(표준종단, 밀리초);
+    public void TIMEOUT(int milisekunda) throws V_I_izjema {
+        try { Komunikacija.TIMEOUT(표준종단, milisekunda);
         } catch (java.io.IOException NAPAKA) { throw CONVERT_izjema.V_I(NAPAKA); }
         catch (RuntimeException NAPAKA) { throw CONVERT_izjema.Izvedi_ukaz(NAPAKA); }
     }
     public int številka_vrat() { return 표준종단.getLocalPort(); }
     public boolean 닫힘() { return 표준종단.isClosed(); }
-    public void Zapri() { 통신.Zapri(표준종단); }
+    public void Zapri() { Komunikacija.Zapri(표준종단); }
 }

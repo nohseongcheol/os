@@ -1,6 +1,6 @@
 /* RFB 3.8 / VNC authentication / Raw true-colour rectangles.
  * 한 seŋaade, 제한된 입력 njuuteendi_njaru, 비동기 neldude_njaru, 요청한 영역의 변경된 타일만 전송한다.
- * VNC의 화면 keɓe 자체는 암호화되지 않는다. SSH와 별도의 TCP 5900 서비스다. */
+ * VNC의 peewnoowo keɓe 자체는 암호화되지 않는다. SSH와 별도의 TCP 5900 서비스다. */
 #include "원격.h"
 #include "암호기반.h"
 #include "heftinirde_kuutoro.h"
@@ -65,8 +65,8 @@ static void neldude_heeɗo(void){
     winndude_16(출력,가로);winndude_16(출력+2,세로);winndude_16(출력+4,끝가로-가로);winndude_16(출력+6,끝세로-세로);winndude_32(출력+8,0);
     출력수=12;보낸수=0;
     for(unsigned 세로좌표=세로;세로좌표<끝세로;세로좌표++)for(unsigned 가로좌표=가로;가로좌표<끝가로;가로좌표++){
-        uint32_t 색=보드화면읽기(가로좌표,세로좌표),njaru=(((색>>16)&255)*빨강최대/255)<<빨강이동|
-            (((색>>8)&255)*초록최대/255)<<초록이동|((색&255)*파랑최대/255)<<파랑이동;
+        uint32_t bagol=보드화면읽기(가로좌표,세로좌표),njaru=(((bagol>>16)&255)*빨강최대/255)<<빨강이동|
+            (((bagol>>8)&255)*초록최대/255)<<초록이동|((bagol&255)*파랑최대/255)<<파랑이동;
         for(unsigned 순번=0;순번<piksel_waylude_etannde;순번++)출력[출력수++]=njaru>>(8*(큰끝?piksel_waylude_etannde-1-순번:순번));
     }
 }
@@ -103,10 +103,10 @@ void 원격화면살피기(void){
     if(유형==2){unsigned 수=읽기16(입력+2);if(수>128){uddude();return;}필요+=수*4;}
     if(유형==6){unsigned 수=읽기32(입력+4);if(수>4096){uddude();return;}필요+=수;}
     if(입력수<필요)return;
-    if(유형==0){unsigned bitere_njaru=입력[4],빨=읽기16(입력+8),초=읽기16(입력+10),파=읽기16(입력+12),빨이=입력[14],초이=입력[15],파이=입력[16];
-        if((bitere_njaru!=16&&bitere_njaru!=32)||!입력[7]||입력[6]>1||!빨||!초||!파||빨>255||초>255||파>255||빨이>24||초이>24||파이>24||
-           ((uint64_t)빨<<빨이)>((1ull<<bitere_njaru)-1)||((uint64_t)초<<초이)>((1ull<<bitere_njaru)-1)||((uint64_t)파<<파이)>((1ull<<bitere_njaru)-1)){uddude();return;}
-        piksel_waylude_etannde=bitere_njaru/8;큰끝=입력[6];빨강최대=빨;초록최대=초;파랑최대=파;빨강이동=빨이;초록이동=초이;파랑이동=파이;memset(지난요약,0,sizeof(지난요약));
+    if(유형==0){unsigned bitere_njaru=입력[4],빨=읽기16(입력+8),Majaango=읽기16(입력+10),파=읽기16(입력+12),빨이=입력[14],초이=입력[15],파이=입력[16];
+        if((bitere_njaru!=16&&bitere_njaru!=32)||!입력[7]||입력[6]>1||!빨||!Majaango||!파||빨>255||Majaango>255||파>255||빨이>24||초이>24||파이>24||
+           ((uint64_t)빨<<빨이)>((1ull<<bitere_njaru)-1)||((uint64_t)Majaango<<초이)>((1ull<<bitere_njaru)-1)||((uint64_t)파<<파이)>((1ull<<bitere_njaru)-1)){uddude();return;}
+        piksel_waylude_etannde=bitere_njaru/8;큰끝=입력[6];빨강최대=빨;초록최대=Majaango;파랑최대=파;빨강이동=빨이;초록이동=초이;파랑이동=파이;memset(지난요약,0,sizeof(지난요약));
     }else if(유형==3)화면요청(입력);
     else if(유형==4)원격글쇠(읽기32(입력+4),입력[1]!=0);
     else if(유형==5){unsigned 가로좌표=읽기16(입력+2),세로좌표=읽기16(입력+4);if(가로좌표>=너비)가로좌표=너비-1;if(세로좌표>=높이)세로좌표=높이-1;

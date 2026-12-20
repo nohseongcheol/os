@@ -5,7 +5,7 @@ kernel	avslutte_en_samtale_ekstern_kommando	(I)V	Tavle_avslutte_en_samtale_ekste
 kernel	ekstern_vent	(I)V	Tavle_ekstern_vent
 kernel	직렬쓰기	(I)V	board_putc
 kernel	직렬읽기	()I	board_getc
-kernel	밀리초	()I	board_millis
+kernel	millisekund	()I	board_millis
 kernel	Forbered_skjermbilde	()I	board_framebuffer
 kernel	화면너비	()I	보드화면너비
 kernel	화면높이	()I	보드화면높이
@@ -54,6 +54,6 @@ user	sende_nettverk	(II[II)I	tool_udp_send
 user	sende_nettverk	(III[II)I	tool_udp_send_address
 user	motta_nettverk	(I[II)I	tool_udp_recv
 user	nettverk_port	(I)I	tool_udp_port
-user	밀리초	()I	tool_millis
+user	millisekund	()I	tool_millis
 user	그림대기	()I	tool_graphics_wait
 user	rektangel	(IIIII)I	tool_rectangle

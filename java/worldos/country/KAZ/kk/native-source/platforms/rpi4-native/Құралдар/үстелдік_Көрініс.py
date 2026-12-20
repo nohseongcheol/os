@@ -17,10 +17,10 @@ from орындау_пәрмен import Команда
 from local_input import create
 
 
-def 정확한값(소켓, Өлшемі):
+def 정확한값(Сокет, Өлшемі):
     деректер = bytearray()
     while len(деректер) < Өлшемі:
-        조각 = 소켓.recv(Өлшемі - len(деректер))
+        조각 = Сокет.recv(Өлшемі - len(деректер))
         if not 조각: raise EOFError()
         деректер.extend(조각)
     return bytes(деректер)
@@ -153,10 +153,10 @@ class қосу_үстелдік:
                             if Жасырын_мән:клиент.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             клиент.sendall(bytes([Санат_мән])+머리)
                             for _ in range(항목수):
-                                тік_төртбұрыш=정확한값(сервер_мән,12);가로,Тік_лауазым,폭,높이,кодтау_мән=struct.unpack('>HHHHi',тік_төртбұрыш)
+                                тік_төртбұрыш=정확한값(сервер_мән,12);가로,Тік_лауазым,폭,биіктік,кодтау_мән=struct.unpack('>HHHHi',тік_төртбұрыш)
                                 if кодтау_мән!=0:raise ValueError('unexpected framebuffer encoding: '+str(кодтау_мән))
                                 клиент.sendall(тік_төртбұрыш)
-                                남음=폭*높이*화소바이트
+                                남음=폭*биіктік*화소바이트
                                 while 남음:
                                     деректер=정확한값(сервер_мән,min(남음,65536));клиент.sendall(деректер);남음-=len(деректер)
                         elif Санат_мән==1:
@@ -208,7 +208,7 @@ class қосу_үстелдік:
                     if 항목수>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(항목수)+'i',정확한값(клиент,항목수*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 әдепкі_мән Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 бейнебет 중계는 әдепкі_мән Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     негізгі_мәтін=struct.pack('>BHi',0,1,0)
                 elif Санат_мән in (3,150): негізгі_мәтін=정확한값(клиент,9)
                 elif Санат_мән==248:
@@ -225,10 +225,10 @@ class қосу_үстелдік:
         except (OSError,EOFError,ValueError) as Қате:
             if str(Қате): print('VNC client:',Қате,file=sys.stderr,flush=True)
         finally:
-            for 소켓 in (клиент,сервер_мән):
-                try: 소켓.shutdown(socket.SHUT_RDWR)
+            for Сокет in (клиент,сервер_мән):
+                try: Сокет.shutdown(socket.SHUT_RDWR)
                 except OSError: pass
-                소켓.close()
+                Сокет.close()
 
 
 def орындалу_үстелдік(порт_нөмірі=5902, желі=False, файл_тасымалдау_порт_нөмірі=2121, 전달규칙들=(), ажыратымдылық_мән=(640, 480), қонақ_мекенжай=None, орналастыру_мекенжай='127.0.0.1'):

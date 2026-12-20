@@ -72,11 +72,11 @@ def 시작():
             љуска('echo recovered | wc -c','10\n')
             љуска("python -c 'import jkoros; print(jkoros.read("+'"/작업/програм_f5044b9b.txt"'+"))'",'456','exit 0')
             љуска('cd /; javac Hello.java','Compiled:','exit 0')
-            љуска('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in фајл('/작업/자바.txt')
+            љуска('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in фајл('/작업/Java.txt')
             љуска('cd 작업; echo "echo script > 실행결과" > команда.sh; echo "false || echo recovered >> 실행결과" >> команда.sh; sh команда.sh')
             assert фајл('실행결과')==b'script\nrecovered\n'
             љуска('rm 실행결과; echo "exit 7" > изаћи_програм.sh; sh изаћи_програм.sh; echo $?','7\n')
-            љуска('rm изаћи_програм.sh команда.sh програм_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            љуска('rm изаћи_програм.sh команда.sh програм_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             провјера_извјештај['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             љуска('echo history-proof','history-proof')
             결과=послати(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert 결과.count('history-proof')>=2, 결과

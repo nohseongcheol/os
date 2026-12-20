@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java ଶ୍ରେଣୀ_ମୂଲ୍ୟ_55654bf1 파일에서 독립 ARM64 커널용 C 원문을 만든다. ଆୟୋଜକ JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class ଅନୁବାଦ_ତ୍ରୁଟି extends RuntimeException {
-        ଅନୁବାଦ_ତ୍ରୁଟି(String 설명) { super(설명); }
+        ଅନୁବାଦ_ତ୍ରୁଟି(String ବିବରଣୀ) { super(ବିବରଣୀ); }
     }
     static final class ଡାଟା_ପାଠକ {
         final byte[] ଡାଟା;
@@ -56,8 +56,8 @@ public final class 기계어미리번역 {
             ପାଠକ_ମୂଲ୍ୟ.ପଢନ୍ତୁ(4);
             int 개수 = ପାଠକ_ମୂଲ୍ୟ.두바이트(); 상수종류 = new int[개수]; ସ୍ଥିରାଙ୍କ_ଡାଟା = new Object[개수];
             for (int 순번 = 1; 순번 < 개수; 순번++) {
-                int 종류 = ପାଠକ_ମୂଲ୍ୟ.한바이트(); 상수종류[순번] = 종류;
-                switch (종류) {
+                int ଲେଖ = ପାଠକ_ମୂଲ୍ୟ.한바이트(); 상수종류[순번] = ଲେଖ;
+                switch (ଲେଖ) {
                     case 1:
                         int ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ = ପାଠକ_ମୂଲ୍ୟ.두바이트();
                         byte[] ବର୍ଣ୍ଣ_ବଫର୍ = ପାଠକ_ମୂଲ୍ୟ.ପଢନ୍ତୁ(ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ), 길이붙인자료 = new byte[ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ + 2];
@@ -71,7 +71,7 @@ public final class 기계어미리번역 {
                     case 9: case 10: case 11: case 12: case 18:
                         ସ୍ଥିରାଙ୍କ_ଡାଟା[순번] = new int[]{ପାଠକ_ମୂଲ୍ୟ.두바이트(), ପାଠକ_ମୂଲ୍ୟ.두바이트()}; break;
                     case 15: ସ୍ଥିରାଙ୍କ_ଡାଟା[순번] = new int[]{ପାଠକ_ମୂଲ୍ୟ.한바이트(), ପାଠକ_ମୂଲ୍ୟ.두바이트()}; break;
-                    default: throw new ଅନୁବାଦ_ତ୍ରୁଟି("지원하지 않는 ସ୍ଥିରାଙ୍କ_ମୂଲ୍ୟ 종류: " + 종류);
+                    default: throw new ଅନୁବାଦ_ତ୍ରୁଟି("지원하지 않는 ସ୍ଥିରାଙ୍କ_ମୂଲ୍ୟ ଲେଖ: " + ଲେଖ);
                 }
             }
             ପାଠକ_ମୂଲ୍ୟ.두바이트(); ନାମ = ଶ୍ରେଣୀ_ନାମ(ପାଠକ_ମୂଲ୍ୟ.두바이트());
@@ -112,14 +112,14 @@ public final class 기계어미리번역 {
         }
     }
     static final class 함수형식 {
-        final List<String> 인수 = new ArrayList<>();
+        final List<String> ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ = new ArrayList<>();
         final String 반환;
         함수형식(String 서술) {
             if (!서술.startsWith("(")) throw new ଅନୁବାଦ_ତ୍ରୁଟି("Excel_ଟେବଲ୍_ମୂଲ୍ୟ 서술 ତ୍ରୁଟି: " + 서술);
             int 끝 = 서술.indexOf(')'); if (끝 < 0) throw new ଅନୁବାଦ_ତ୍ରୁଟି("Excel_ଟେବଲ୍_ମୂଲ୍ୟ 서술 ତ୍ରୁଟି: " + 서술);
-            인수.addAll(형식읽기(서술.substring(1, 끝)));
+            ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.addAll(형식읽기(서술.substring(1, 끝)));
             List<String> 반환들 = 형식읽기(서술.substring(끝 + 1));
-            if (인수.contains("V") || 반환들.size() != 1) throw new ଅନୁବାଦ_ତ୍ରୁଟି("Excel_ଟେବଲ୍_ମୂଲ୍ୟ 서술 ତ୍ରୁଟି: " + 서술);
+            if (ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.contains("V") || 반환들.size() != 1) throw new ଅନୁବାଦ_ତ୍ରୁଟି("Excel_ଟେବଲ୍_ମୂଲ୍ୟ 서술 ତ୍ରୁଟି: " + 서술);
             반환 = 반환들.get(0);
         }
     }
@@ -134,10 +134,10 @@ public final class 기계어미리번역 {
         }
         return ମାପ;
     }
-    static String ସଙ୍କେତ(String 종류, String... 부분들) {
+    static String ସଙ୍କେତ(String ଲେଖ, String... 부분들) {
         try {
             byte[] ହାସ୍_ଫାଇଲ୍ = MessageDigest.getInstance("SHA-256").digest(String.join("\0", 부분들).getBytes(StandardCharsets.UTF_8));
-            StringBuilder ପାଠ୍ଯ = new StringBuilder("j_" + 종류 + "_");
+            StringBuilder ପାଠ୍ଯ = new StringBuilder("j_" + ଲେଖ + "_");
             for (int 순번 = 0; 순번 < 12; 순번++) ପାଠ୍ଯ.append(String.format(Locale.ROOT, "%02x", ହାସ୍_ଫାଇଲ୍[순번] & 255));
             return ପାଠ୍ଯ.toString();
         } catch (Exception ତ୍ରୁଟି) { throw new ଅନୁବାଦ_ତ୍ରୁଟି(ତ୍ରୁଟି.toString()); }
@@ -181,7 +181,7 @@ public final class 기계어미리번역 {
         throw new ଅନୁବାଦ_ତ୍ରୁଟି("정수와 ଷ୍ଟ୍ରିଂ_ମୂଲ୍ୟ 상수만 ସମର୍ଥନ_ମୂଲ୍ୟ");
     }
     String 함수원형(ପଦ୍ଧତି_ପ୍ରସଙ୍ଗ ପ୍ରସଙ୍ଗ) {
-        List<String> 인수들 = new ArrayList<>(); int 개수 = new 함수형식(ପ୍ରସଙ୍ଗ.서술).인수.size();
+        List<String> 인수들 = new ArrayList<>(); int 개수 = new 함수형식(ପ୍ରସଙ୍ଗ.서술).ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.size();
         for (int 순번 = 0; 순번 < 개수; 순번++) 인수들.add("word a" + 순번);
         return "static word " + ସଙ୍କେତ("method", ପ୍ରସଙ୍ଗ.부분들()) + "(" + (개수 == 0 ? "void" : String.join(", ", 인수들)) + ")";
     }
@@ -195,11 +195,11 @@ public final class 기계어미리번역 {
         ଡାଟା_ପାଠକ ପାଠକ_ମୂଲ୍ୟ = new ଡାଟା_ପାଠକ(ଅବୟବ_ଡାଟା); int 쌓임깊이 = ପାଠକ_ମୂଲ୍ୟ.두바이트(), 지역변수수 = ପାଠକ_ମୂଲ୍ୟ.두바이트();
         ଡାଟା_ପାଠକ ନିର୍ଦ୍ଦେଶ_ଡାଟା = new ଡାଟା_ପାଠକ(ପାଠକ_ମୂଲ୍ୟ.ପଢନ୍ତୁ(ପାଠକ_ମୂଲ୍ୟ.네바이트()));
         if (ପାଠକ_ମୂଲ୍ୟ.두바이트() != 0) throw new ଅନୁବାଦ_ତ୍ରୁଟି("try/catch/finally 미지원");
-        함수형식 ଫର୍ମାଟ୍_ମୂଲ୍ୟ = new 함수형식(Excel_ଟେବଲ୍_ମୂଲ୍ୟ.서술); if (지역변수수 < ଫର୍ମାଟ୍_ମୂଲ୍ୟ.인수.size()) throw new ଅନୁବାଦ_ତ୍ରୁଟି("매개변수보다 적은 ସ୍ଥାନୀୟ_ପରିସର 변수");
+        함수형식 ଫର୍ମାଟ୍_ମୂଲ୍ୟ = new 함수형식(Excel_ଟେବଲ୍_ମୂଲ୍ୟ.서술); if (지역변수수 < ଫର୍ମାଟ୍_ମୂଲ୍ୟ.ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.size()) throw new ଅନୁବାଦ_ତ୍ରୁଟି("매개변수보다 적은 ସ୍ଥାନୀୟ_ପରିସର 변수");
         ଶ୍ରେଣୀ_ଡାଟା ଶ୍ରେଣୀ_ମୂଲ୍ୟ_55654bf1 = 클래스들.get(Excel_ଟେବଲ୍_ମୂଲ୍ୟ.ମାଲିକ_ମୂଲ୍ୟ);
         List<String> ନିର୍ଗମ = new ArrayList<>(); ନିର୍ଗମ.add(함수원형(Excel_ଟେବଲ୍_ମୂଲ୍ୟ) + " {");
         ନିର୍ଗମ.add("word s[" + Math.max(쌓임깊이, 1) + "], l[" + Math.max(지역변수수, 1) + "] = {0}, a,b,c,d; size_t sp = 0;");
-        for (int 순번 = 0; 순번 < ଫର୍ମାଟ୍_ମୂଲ୍ୟ.인수.size(); 순번++) ନିର୍ଗମ.add("l[" + 순번 + "] = a" + 순번 + ";");
+        for (int 순번 = 0; 순번 < ଫର୍ମାଟ୍_ମୂଲ୍ୟ.ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.size(); 순번++) ନିର୍ଗମ.add("l[" + 순번 + "] = a" + 순번 + ";");
         Set<Integer> 경계들 = new HashSet<>(), ଶାଖା_ତାଲିକା = new HashSet<>();
         String[] 비교들 = {"==", "!=", "<", ">=", ">", "<=", "==", "!="};
         while (ନିର୍ଦ୍ଦେଶ_ଡାଟା.ଅବସ୍ଥାନ < ନିର୍ଦ୍ଦେଶ_ଡାଟା.ଡାଟା.length) {
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (ନିର୍ଦ୍ଦେଶ_ଡାଟା.ଅବସ୍ଥାନ % 4 != 0) ନିର୍ଦ୍ଦେଶ_ଡାଟା.한바이트();
                 int ଡିଫଲ୍ଟ_ମାନ = ନିର୍ଦ୍ଦେଶ_ଡାଟା.네바이트(); ନିର୍ଗମ.add("a = POP();");
                 if (ନିର୍ଦ୍ଦେଶ == 170) {
-                    int 아래 = ନିର୍ଦ୍ଦେଶ_ଡାଟା.네바이트(), 위 = ନିର୍ଦ୍ଦେଶ_ଡାଟା.네바이트(); long 개수 = (long)위 - 아래 + 1;
+                    int ତଳ = ନିର୍ଦ୍ଦେଶ_ଡାଟା.네바이트(), ଉପର = ନିର୍ଦ୍ଦେଶ_ଡାଟା.네바이트(); long 개수 = (long)ଉପର - ତଳ + 1;
                     if (개수 < 1 || 개수 > (ନିର୍ଦ୍ଦେଶ_ଡାଟା.ଡାଟା.length - ନିର୍ଦ୍ଦେଶ_ଡାଟା.ଅବସ୍ଥାନ) / 4) throw new ଅନୁବାଦ_ତ୍ରୁଟି("switch କ୍ଲିପ୍ ତ୍ରୁଟି");
-                    for (long ମୂଲ୍ୟ = 아래; ମୂଲ୍ୟ <= 위; ମୂଲ୍ୟ++) 분기넣기(ନିର୍ଗମ, ଶାଖା_ତାଲିକା, ଅବସ୍ଥାନ, ନିର୍ଦ୍ଦେଶ_ଡାଟା.네바이트(), "(int32_t)a == (" + ମୂଲ୍ୟ + ")");
+                    for (long ମୂଲ୍ୟ = ତଳ; ମୂଲ୍ୟ <= ଉପର; ମୂଲ୍ୟ++) 분기넣기(ନିର୍ଗମ, ଶାଖା_ତାଲିକା, ଅବସ୍ଥାନ, ନିର୍ଦ୍ଦେଶ_ଡାଟା.네바이트(), "(int32_t)a == (" + ମୂଲ୍ୟ + ")");
                 } else {
                     int 개수 = ନିର୍ଦ୍ଦେଶ_ଡାଟା.네바이트(), 앞값 = 0;
                     if (개수 < 0 || 개수 > (ନିର୍ଦ୍ଦେଶ_ଡାଟା.ଡାଟା.length - ନିର୍ଦ୍ଦେଶ_ଡାଟା.ଅବସ୍ଥାନ) / 8) throw new ଅନୁବାଦ_ତ୍ରୁଟି("switch ଆକାର ତ୍ରୁଟି");
@@ -261,7 +261,7 @@ public final class 기계어미리번역 {
                 ନିର୍ଗମ.add(ନିର୍ଦ୍ଦେଶ == 178 ? "PUSH(" + ଫିଲ୍ଡ_ମୂଲ୍ୟ + ");" : ଫିଲ୍ଡ_ମୂଲ୍ୟ + " = POP();");
             } else if (ନିର୍ଦ୍ଦେଶ == 184) {
                 ପଦ୍ଧତି_ପ୍ରସଙ୍ଗ ପ୍ରସଙ୍ଗ = ଶ୍ରେଣୀ_ମୂଲ୍ୟ_55654bf1.ପ୍ରସଙ୍ଗ(ନିର୍ଦ୍ଦେଶ_ଡାଟା.두바이트()); if (!함수들.containsKey(ପ୍ରସଙ୍ଗ)) throw new ଅନୁବାଦ_ତ୍ରୁଟି("알 수 없는 Excel_ଟେବଲ୍_ମୂଲ୍ୟ");
-                함수형식 호출형식 = new 함수형식(ପ୍ରସଙ୍ଗ.서술); int 개수 = 호출형식.인수.size();
+                함수형식 호출형식 = new 함수형식(ପ୍ରସଙ୍ଗ.서술); int 개수 = 호출형식.ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.size();
                 ନିର୍ଗମ.add(ସଙ୍କେତ("init", ପ୍ରସଙ୍ଗ.ମାଲିକ_ମୂଲ୍ୟ) + "();"); ନିର୍ଗମ.add("if(sp < " + 개수 + ") kernel_panic(\"call stack underflow\"); sp -= " + 개수 + ";");
                 List<String> 호출인수 = new ArrayList<>(); for (int 순번 = 0; 순번 < 개수; 순번++) 호출인수.add("s[sp + " + 순번 + "]");
                 ନିର୍ଗମ.add("a = " + ସଙ୍କେତ("method", ପ୍ରସଙ୍ଗ.부분들()) + "(" + String.join(",", 호출인수) + ");");
@@ -295,10 +295,10 @@ public final class 기계어미리번역 {
         }
         if (ଚୟନ_ମୂଲ୍ୟ == null || (함수들.get(ଚୟନ_ମୂଲ୍ୟ).ପ୍ରବେଶ_ଏଣ୍ଟ୍ରି & 0x100) != 0) throw new ଅନୁବାଦ_ତ୍ରୁଟି("내보낼 함수가 없음 또는 native Excel_ଟେବଲ୍_ମୂଲ୍ୟ");
         함수형식 ଫର୍ମାଟ୍_ମୂଲ୍ୟ = new 함수형식(ଚୟନ_ମୂଲ୍ୟ.서술);
-        if ((진입점여부 && !ଫର୍ମାଟ୍_ମୂଲ୍ୟ.인수.isEmpty()) || !Arrays.asList("V", "I").contains(ଫର୍ମାଟ୍_ମୂଲ୍ୟ.반환)) throw new ଅନୁବାଦ_ତ୍ରୁଟି("ଏଣ୍ଟ୍ରି_ପଏଣ୍ଟ୍_ମୂଲ୍ୟ 또는 C 경계 ଫର୍ମାଟ୍_ମୂଲ୍ୟ ତ୍ରୁଟି");
+        if ((진입점여부 && !ଫର୍ମାଟ୍_ମୂଲ୍ୟ.ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.isEmpty()) || !Arrays.asList("V", "I").contains(ଫର୍ମାଟ୍_ମୂଲ୍ୟ.반환)) throw new ଅନୁବାଦ_ତ୍ରୁଟି("ଏଣ୍ଟ୍ରି_ପଏଣ୍ଟ୍_ମୂଲ୍ୟ 또는 C ପ୍ରତିଷ୍ଠା ଫର୍ମାଟ୍_ମୂଲ୍ୟ ତ୍ରୁଟି");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
-        for (int 순번 = 0; 순번 < ଫର୍ମାଟ୍_ମୂଲ୍ୟ.인수.size(); 순번++) {
-            if (!ଫର୍ମାଟ୍_ମୂଲ୍ୟ.인수.get(순번).equals("I")) throw new ଅନୁବାଦ_ତ୍ରୁଟି("C 경계는 int 인수만 ସମର୍ଥନ_ମୂଲ୍ୟ");
+        for (int 순번 = 0; 순번 < ଫର୍ମାଟ୍_ମୂଲ୍ୟ.ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.size(); 순번++) {
+            if (!ଫର୍ମାଟ୍_ମୂଲ୍ୟ.ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.get(순번).equals("I")) throw new ଅନୁବାଦ_ତ୍ରୁଟି("C 경계는 int 인수만 ସମର୍ଥନ_ମୂଲ୍ୟ");
             인수들.add("int32_t a" + 순번); 호출인수.add("(uint32_t)a" + 순번);
         }
         return (ଫର୍ମାଟ୍_ମୂଲ୍ୟ.반환.equals("V") ? "void " : "int32_t ") + ଲିଙ୍କ୍_ସଙ୍କେତ + "(" + (인수들.isEmpty() ? "void" : String.join(",", 인수들)) + ") { " + ସଙ୍କେତ("init", ଚୟନ_ମୂଲ୍ୟ.ମାଲିକ_ମୂଲ୍ୟ) + "(); " + (ଫର୍ମାଟ୍_ମୂଲ୍ୟ.반환.equals("V") ? "" : "return (int32_t)") + ସଙ୍କେତ("method", ଚୟନ_ମୂଲ୍ୟ.부분들()) + "(" + String.join(",", 호출인수) + "); }";
@@ -310,7 +310,7 @@ public final class 기계어미리번역 {
             if ((ଡାଟା.ପ୍ରବେଶ_ଏଣ୍ଟ୍ରି & 0x100) != 0) {
                 String ସଂଯୋଗ_କରନ୍ତୁ = 기계함수들.get(ପ୍ରସଙ୍ଗ.ନାମ + ପ୍ରସଙ୍ଗ.서술);
                 if (!ପ୍ରସଙ୍ଗ.ମାଲିକ_ମୂଲ୍ୟ.equals(ମେସିନ୍_ଶ୍ରେଣୀ) || ସଂଯୋଗ_କରନ୍ତୁ == null) throw new ଅନୁବାଦ_ତ୍ରୁଟି("허용되지 않은 native Excel_ଟେବଲ୍_ମୂଲ୍ୟ: " + ପ୍ରସଙ୍ଗ.ନାମ);
-                int 개수 = new 함수형식(ପ୍ରସଙ୍ଗ.서술).인수.size(); List<String> 인수들 = new ArrayList<>();
+                int 개수 = new 함수형식(ପ୍ରସଙ୍ଗ.서술).ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.size(); List<String> 인수들 = new ArrayList<>();
                 for (int 순번 = 0; 순번 < 개수; 순번++) 인수들.add("a" + 순번);
                 선언들.add("extern word " + ସଂଯୋଗ_କରନ୍ତୁ + "(" + (개수 == 0 ? "void" : String.join(",", Collections.nCopies(개수, "word"))) + ");");
                 몸체들.add(함수원형(ପ୍ରସଙ୍ଗ) + " { return " + ସଂଯୋଗ_କରନ୍ତୁ + "(" + String.join(",", 인수들) + "); }");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = 토막식.matcher(ଉତ୍ସ); StringBuffer ମାପ = new StringBuffer();
         while (찾개.find()) {
-            String ନାମ = 찾개.group(), 새이름 = ନାମ;
+            String ନାମ = 찾개.group(), ନୂତନ_ନାମ = ନାମ;
             if (!ନାମ.startsWith("//") && !ନାମ.startsWith("/*") && !ନାମ.startsWith("\"") && !ନାମ.startsWith("'") && !공개이름.contains(ନାମ)) {
-                새이름 = ନାମ_ସାରଣୀ.getOrDefault(ନାମ, ନାମ);
-                if (ନାମ.matches("a[0-9]+")) 새이름 = "인수" + ନାମ.substring(1);
-                if (ନାମ.matches("b[0-9]+")) 새이름 = "ଶାଖା" + ନାମ.substring(1);
+                ନୂତନ_ନାମ = ନାମ_ସାରଣୀ.getOrDefault(ନାମ, ନାମ);
+                if (ନାମ.matches("a[0-9]+")) ନୂତନ_ନାମ = "ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ" + ନାମ.substring(1);
+                if (ନାମ.matches("b[0-9]+")) ନୂତନ_ନାମ = "ଶାଖା" + ନାମ.substring(1);
                 if (범용표기) {
                     StringBuilder 표기 = new StringBuilder();
-                    for (char ବର୍ଣ୍ଣ_ମୂଲ୍ୟ : 새이름.toCharArray()) 표기.append(ବର୍ଣ୍ଣ_ମୂଲ୍ୟ < 128 ? Character.toString(ବର୍ଣ୍ଣ_ମୂଲ୍ୟ) : String.format(Locale.ROOT, "\\u%04x", (int)ବର୍ଣ୍ଣ_ମୂଲ୍ୟ));
-                    새이름 = 표기.toString();
+                    for (char ବର୍ଣ୍ଣ_ମୂଲ୍ୟ : ନୂତନ_ନାମ.toCharArray()) 표기.append(ବର୍ଣ୍ଣ_ମୂଲ୍ୟ < 128 ? Character.toString(ବର୍ଣ୍ଣ_ମୂଲ୍ୟ) : String.format(Locale.ROOT, "\\u%04x", (int)ବର୍ଣ୍ଣ_ମୂଲ୍ୟ));
+                    ନୂତନ_ନାମ = 표기.toString();
                 }
             }
-            찾개.appendReplacement(ମାପ, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(ମାପ, Matcher.quoteReplacement(ନୂତନ_ନାମ));
         }
         찾개.appendTail(ମାପ); return ମାପ.toString();
     }
@@ -376,9 +376,9 @@ public final class 기계어미리번역 {
         ଡାଟା_ପାଠକ ପାଠକ_ମୂଲ୍ୟ = new ଡାଟା_ପାଠକ(ମୂଳ_ପାଠ); ପାଠକ_ମୂଲ୍ୟ.두바이트(); int 지역수 = ପାଠକ_ମୂଲ୍ୟ.두바이트();
         ଡାଟା_ପାଠକ ନିର୍ଦ୍ଦେଶ_ଡାଟା = new ଡାଟା_ପାଠକ(ପାଠକ_ମୂଲ୍ୟ.ପଢନ୍ତୁ(ପାଠକ_ମୂଲ୍ୟ.네바이트()));
         if (ପାଠକ_ମୂଲ୍ୟ.두바이트() != 0) throw new ଅନୁବାଦ_ତ୍ରୁଟି("try/catch/finally 미지원");
-        함수형식 ଫର୍ମାଟ୍_ମୂଲ୍ୟ = new 함수형식(Excel_ଟେବଲ୍_ମୂଲ୍ୟ.서술); if (지역수 < ଫର୍ମାଟ୍_ମୂଲ୍ୟ.인수.size()) throw new ଅନୁବାଦ_ତ୍ରୁଟି("매개변수보다 적은 ସ୍ଥାନୀୟ_ପରିସର 변수");
+        함수형식 ଫର୍ମାଟ୍_ମୂଲ୍ୟ = new 함수형식(Excel_ଟେବଲ୍_ମୂଲ୍ୟ.서술); if (지역수 < ଫର୍ମାଟ୍_ମୂଲ୍ୟ.ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.size()) throw new ଅନୁବାଦ_ତ୍ରୁଟି("매개변수보다 적은 ସ୍ଥାନୀୟ_ପରିସର 변수");
         Collections.addAll(ରେଖା,".text",".globl " + 표식,".type " + 표식 + ", @function",표식 + ":","pushl %ebp","movl %esp, %ebp","subl $" + 지역수 * 4 + ", %esp");
-        for (int 순번 = 0; 순번 < ଫର୍ମାଟ୍_ମୂଲ୍ୟ.인수.size(); 순번++) Collections.addAll(ରେଖା,"movl " + (8 + 4 * (ଫର୍ମାଟ୍_ମୂଲ୍ୟ.인수.size() - 순번 - 1)) + "(%ebp), %eax","movl %eax, -" + (4 * (순번 + 1)) + "(%ebp)");
+        for (int 순번 = 0; 순번 < ଫର୍ମାଟ୍_ମୂଲ୍ୟ.ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.size(); 순번++) Collections.addAll(ରେଖା,"movl " + (8 + 4 * (ଫର୍ମାଟ୍_ମୂଲ୍ୟ.ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.size() - 순번 - 1)) + "(%ebp), %eax","movl %eax, -" + (4 * (순번 + 1)) + "(%ebp)");
         ଶ୍ରେଣୀ_ଡାଟା ଶ୍ରେଣୀ_ମୂଲ୍ୟ_55654bf1 = 클래스들.get(Excel_ଟେବଲ୍_ମୂଲ୍ୟ.ମାଲିକ_ମୂଲ୍ୟ); Set<Integer> 경계들 = new HashSet<>(), ଶାଖା_ତାଲିକା = new HashSet<>();
         String[] 비교들 = {"je","jne","jl","jge","jg","jle","je","jne"};
         while (ନିର୍ଦ୍ଦେଶ_ଡାଟା.ଅବସ୍ଥାନ < ନିର୍ଦ୍ଦେଶ_ଡାଟା.ଡାଟା.length) {
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (ନିର୍ଦ୍ଦେଶ == 170 || ନିର୍ଦ୍ଦେଶ == 171) {
                 while (ନିର୍ଦ୍ଦେଶ_ଡାଟା.ଅବସ୍ଥାନ % 4 != 0) ନିର୍ଦ୍ଦେଶ_ଡାଟା.한바이트();
                 int ଡିଫଲ୍ଟ_ମାନ = ଅବସ୍ଥାନ + ନିର୍ଦ୍ଦେଶ_ଡାଟା.네바이트(); ଶାଖା_ତାଲିକା.add(ଡିଫଲ୍ଟ_ମାନ); ରେଖା.add("popl %eax");
-                int 개수, 아래 = 0;
-                if (ନିର୍ଦ୍ଦେଶ == 170) { 아래 = ନିର୍ଦ୍ଦେଶ_ଡାଟା.네바이트(); int 위 = ନିର୍ଦ୍ଦେଶ_ଡାଟା.네바이트(); long ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ = (long)위 - 아래 + 1; if (ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ < 1 || ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ > (ନିର୍ଦ୍ଦେଶ_ଡାଟା.ଡାଟା.length - ନିର୍ଦ୍ଦେଶ_ଡାଟା.ଅବସ୍ଥାନ) / 4) throw new ଅନୁବାଦ_ତ୍ରୁଟି("switch କ୍ଲିପ୍ ତ୍ରୁଟି"); 개수 = (int)ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ; }
+                int 개수, ତଳ = 0;
+                if (ନିର୍ଦ୍ଦେଶ == 170) { ତଳ = ନିର୍ଦ୍ଦେଶ_ଡାଟା.네바이트(); int ଉପର = ନିର୍ଦ୍ଦେଶ_ଡାଟା.네바이트(); long ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ = (long)ଉପର - ତଳ + 1; if (ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ < 1 || ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ > (ନିର୍ଦ୍ଦେଶ_ଡାଟା.ଡାଟା.length - ନିର୍ଦ୍ଦେଶ_ଡାଟା.ଅବସ୍ଥାନ) / 4) throw new ଅନୁବାଦ_ତ୍ରୁଟି("switch କ୍ଲିପ୍ ତ୍ରୁଟି"); 개수 = (int)ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ; }
                 else { 개수 = ନିର୍ଦ୍ଦେଶ_ଡାଟା.네바이트(); if (개수 < 0 || 개수 > (ନିର୍ଦ୍ଦେଶ_ଡାଟା.ଡାଟା.length - ନିର୍ଦ୍ଦେଶ_ଡାଟା.ଅବସ୍ଥାନ) / 8) throw new ଅନୁବାଦ_ତ୍ରୁଟି("switch ଆକାର ତ୍ରୁଟି"); }
                 for (int 순번 = 0; 순번 < 개수; 순번++) {
-                    int ମୂଲ୍ୟ = ନିର୍ଦ୍ଦେଶ == 170 ? 아래 + 순번 : ନିର୍ଦ୍ଦେଶ_ଡାଟା.네바이트(), ଲକ୍ଷସ୍ଥଳ_ମୂଲ୍ୟ = ଅବସ୍ଥାନ + ନିର୍ଦ୍ଦେଶ_ଡାଟା.네바이트(); ଶାଖା_ତାଲିକା.add(ଲକ୍ଷସ୍ଥଳ_ମୂଲ୍ୟ);
+                    int ମୂଲ୍ୟ = ନିର୍ଦ୍ଦେଶ == 170 ? ତଳ + 순번 : ନିର୍ଦ୍ଦେଶ_ଡାଟା.네바이트(), ଲକ୍ଷସ୍ଥଳ_ମୂଲ୍ୟ = ଅବସ୍ଥାନ + ନିର୍ଦ୍ଦେଶ_ଡାଟା.네바이트(); ଶାଖା_ତାଲିକା.add(ଲକ୍ଷସ୍ଥଳ_ମୂଲ୍ୟ);
                     Collections.addAll(ରେଖା,"cmpl $" + ମୂଲ୍ୟ + ", %eax","je " + 표식 + "_b" + ଲକ୍ଷସ୍ଥଳ_ମୂଲ୍ୟ);
                 }
                 ରେଖା.add("jmp " + 표식 + "_b" + ଡିଫଲ୍ଟ_ମାନ);
@@ -435,7 +435,7 @@ public final class 기계어미리번역 {
             } else if (ନିର୍ଦ୍ଦେଶ == 184) {
                 ପଦ୍ଧତି_ପ୍ରସଙ୍ଗ ପ୍ରସଙ୍ଗ = ଶ୍ରେଣୀ_ମୂଲ୍ୟ_55654bf1.ପ୍ରସଙ୍ଗ(ନିର୍ଦ୍ଦେଶ_ଡାଟା.두바이트()); if (!함수들.containsKey(ପ୍ରସଙ୍ଗ)) throw new ଅନୁବାଦ_ତ୍ରୁଟି("알 수 없는 Excel_ଟେବଲ୍_ମୂଲ୍ୟ");
                 함수형식 호출형식 = new 함수형식(ପ୍ରସଙ୍ଗ.서술); Collections.addAll(ରେଖା,"call " + ସଙ୍କେତ("init",ପ୍ରସଙ୍ଗ.ମାଲିକ_ମୂଲ୍ୟ),"call " + ସଙ୍କେତ("method",ପ୍ରସଙ୍ଗ.부분들()));
-                if (!호출형식.인수.isEmpty()) ରେଖା.add("addl $" + 호출형식.인수.size() * 4 + ", %esp");
+                if (!호출형식.ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.isEmpty()) ରେଖା.add("addl $" + 호출형식.ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.size() * 4 + ", %esp");
                 if (!호출형식.반환.equals("V")) ରେଖା.add("pushl %eax");
             } else if (ନିର୍ଦ୍ଦେଶ == 182) {
                 ପଦ୍ଧତି_ପ୍ରସଙ୍ଗ ପ୍ରସଙ୍ଗ = ଶ୍ରେଣୀ_ମୂଲ୍ୟ_55654bf1.ପ୍ରସଙ୍ଗ(ନିର୍ଦ୍ଦେଶ_ଡାଟା.두바이트());
@@ -508,16 +508,16 @@ public final class 기계어미리번역 {
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",ଶ୍ରେଣୀ_ପଥ.toString(),"-sourcepath",ଶ୍ରେଣୀ_ପଥ.toString(),"-d",ଶ୍ରେଣୀ_ପଥ.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int 원문수 = 0;
-            for (Path 입력 : 입력들) {
-                if (ନିର୍ଗମ.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new ଅନୁବାଦ_ତ୍ରୁଟି("ନିର୍ଗମ 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); 원문수++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path ଇନପୁଟ : 입력들) {
+                if (ନିର୍ଗମ.toAbsolutePath().normalize().equals(ଇନପୁଟ.toAbsolutePath().normalize())) throw new ଅନୁବାଦ_ତ୍ରୁଟି("ନିର୍ଗମ 파일과 입력이 같음");
+                if (ଇନପୁଟ.toString().endsWith(".java")) { 자바명령.add(ଇନପୁଟ.toString()); 원문수++; }
+                else if (ଇନପୁଟ.toString().endsWith(".class")) 바이트코드.add(ଇନପୁଟ);
                 else throw new ଅନୁବାଦ_ତ୍ରୁଟି(".java 또는 .class만 ସମର୍ଥନ_ମୂଲ୍ୟ");
             }
             if (원문수 > 0) ନିର୍ବାହ_କରିବା_ଉପକରଣ(자바명령);
             try (java.util.stream.Stream<Path> ପଥ_ତାଲିକା = Files.walk(ଶ୍ରେଣୀ_ପଥ)) { ପଥ_ତାଲିକା.filter(ପଥ -> ପଥ.toString().endsWith(".class")).sorted().forEach(바이트코드::add); }
-            기계어미리번역 변환 = new 기계어미리번역(바이트코드,ଲକ୍ଷ୍ୟସ୍ଥଳ.equals("user") ? "user" : "kernel",262144,ଉତ୍ସ_ମୂଲ୍ୟ);
-            String 조립 = 변환.엑스조립본(ଏଣ୍ଟ୍ରି_ପଏଣ୍ଟ୍,내보냄,ଲକ୍ଷ୍ୟସ୍ଥଳ); Files.writeString(임시.resolve("program.s"),조립,StandardCharsets.UTF_8);
+            기계어미리번역 ରୂପାନ୍ତରିତ_କରନ୍ତୁ = new 기계어미리번역(바이트코드,ଲକ୍ଷ୍ୟସ୍ଥଳ.equals("user") ? "user" : "kernel",262144,ଉତ୍ସ_ମୂଲ୍ୟ);
+            String 조립 = ରୂପାନ୍ତରିତ_କରନ୍ତୁ.엑스조립본(ଏଣ୍ଟ୍ରି_ପଏଣ୍ଟ୍,내보냄,ଲକ୍ଷ୍ୟସ୍ଥଳ); Files.writeString(임시.resolve("program.s"),조립,StandardCharsets.UTF_8);
             Path ଉପକରଣ_ସ୍ଥିତି = ଉତ୍ସ_ମୂଲ୍ୟ.getParent();
             ନିର୍ବାହ_କରିବା_ଉପକରଣ(Arrays.asList("as","--32","-o",임시.resolve("program.o").toString(),임시.resolve("program.s").toString()));
             ନିର୍ବାହ_କରିବା_ଉପକରଣ(Arrays.asList("as","--32","-o",임시.resolve("runtime.o").toString(),ଉପକରଣ_ସ୍ଥିତି.resolve("ସାଧାରଣ_ଭାଷା_ରନ୍_ଟାଇମ୍_ସମର୍ଥନ.s").toString()));
@@ -534,30 +534,30 @@ public final class 기계어미리번역 {
             Files.setPosixFilePermissions(ନିର୍ଗମ,java.nio.file.attribute.PosixFilePermissions.fromString(ଲକ୍ଷ୍ୟସ୍ଥଳ.equals("linux") ? "rwxr-xr-x" : "rw-r--r--"));
             Files.writeString(Paths.get(ନିର୍ଗମ + ".s"),조립,StandardCharsets.UTF_8);
             List<String> ସଙ୍କେତ_ଡାଟା = new ArrayList<>(), ଉତ୍ସ_ଡ଼ାଟା = new ArrayList<>();
-            for (ପଦ୍ଧତି_ପ୍ରସଙ୍ଗ ପ୍ରସଙ୍ଗ : 변환.함수들.keySet()) ସଙ୍କେତ_ଡାଟା.add(ଡାଟା_ଷ୍ଟ୍ରିଂ(ସଙ୍କେତ("method",ପ୍ରସଙ୍ଗ.부분들())) + ":" + ଡାଟା_ଷ୍ଟ୍ରିଂ(ପ୍ରସଙ୍ଗ.ମାଲିକ_ମୂଲ୍ୟ + "." + ପ୍ରସଙ୍ଗ.ନାମ + ପ୍ରସଙ୍ଗ.서술));
-            for (Path 입력 : 입력들) {
-                byte[] ହାସ୍_ଫାଇଲ୍ = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder ପାଠ୍ଯ = new StringBuilder(); for (byte ମୂଲ୍ୟ : ହାସ୍_ଫାଇଲ୍) ପାଠ୍ଯ.append(String.format(Locale.ROOT,"%02x",ମୂଲ୍ୟ & 255));
-                ଉତ୍ସ_ଡ଼ାଟା.add(ଡାଟା_ଷ୍ଟ୍ରିଂ(입력.toAbsolutePath().toString()) + ":" + ଡାଟା_ଷ୍ଟ୍ରିଂ(ପାଠ୍ଯ.toString()));
+            for (ପଦ୍ଧତି_ପ୍ରସଙ୍ଗ ପ୍ରସଙ୍ଗ : ରୂପାନ୍ତରିତ_କରନ୍ତୁ.함수들.keySet()) ସଙ୍କେତ_ଡାଟା.add(ଡାଟା_ଷ୍ଟ୍ରିଂ(ସଙ୍କେତ("method",ପ୍ରସଙ୍ଗ.부분들())) + ":" + ଡାଟା_ଷ୍ଟ୍ରିଂ(ପ୍ରସଙ୍ଗ.ମାଲିକ_ମୂଲ୍ୟ + "." + ପ୍ରସଙ୍ଗ.ନାମ + ପ୍ରସଙ୍ଗ.서술));
+            for (Path ଇନପୁଟ : 입력들) {
+                byte[] ହାସ୍_ଫାଇଲ୍ = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(ଇନପୁଟ)); StringBuilder ପାଠ୍ଯ = new StringBuilder(); for (byte ମୂଲ୍ୟ : ହାସ୍_ଫାଇଲ୍) ପାଠ୍ଯ.append(String.format(Locale.ROOT,"%02x",ମୂଲ୍ୟ & 255));
+                ଉତ୍ସ_ଡ଼ାଟା.add(ଡାଟା_ଷ୍ଟ୍ରିଂ(ଇନପୁଟ.toAbsolutePath().toString()) + ":" + ଡାଟା_ଷ୍ଟ୍ରିଂ(ପାଠ୍ଯ.toString()));
             }
             Files.writeString(Paths.get(ନିର୍ଗମ + ".json"),"{\"target\":" + ଡାଟା_ଷ୍ଟ୍ରିଂ(ଲକ୍ଷ୍ୟସ୍ଥଳ) + ",\"entry\":" + ଡାଟା_ଷ୍ଟ୍ରିଂ(ଏଣ୍ଟ୍ରି_ପଏଣ୍ଟ୍) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",ସଙ୍କେତ_ଡାଟା) + "},\"sources\":{" + String.join(",",ଉତ୍ସ_ଡ଼ାଟା) + "}}\n",StandardCharsets.UTF_8);
         } finally {
             try (java.util.stream.Stream<Path> ପଥ_ତାଲିକା = Files.walk(임시)) { for (Path ପଥ : (Iterable<Path>)ପଥ_ତାଲିକା.sorted(Comparator.reverseOrder())::iterator) Files.deleteIfExists(ପଥ); }
         }
     }
-    public static void main(String[] 인수) {
+    public static void main(String[] ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ) {
         try {
             String ଏଣ୍ଟ୍ରି_ପଏଣ୍ଟ୍ = null, ଲକ୍ଷ୍ୟସ୍ଥଳ = "kernel", 엑스대상 = null; Path 출력경로 = null; int 낱말수 = 262144; boolean 범용표기 = false;
             List<String> 내보냄 = new ArrayList<>(); List<Path> ପଥ_ତାଲିକା = new ArrayList<>();
-            for (int 순번 = 0; 순번 < 인수.length; 순번++) {
-                String ମୂଲ୍ୟ = 인수[순번];
+            for (int 순번 = 0; 순번 < ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.length; 순번++) {
+                String ମୂଲ୍ୟ = ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ[순번];
                 switch (ମୂଲ୍ୟ) {
-                    case "--target": 엑스대상 = 인수[++순번]; break;
+                    case "--target": 엑스대상 = ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ[++순번]; break;
                     case "--help": case "-h": System.out.println("사용법: --entry ଶ୍ରେଣୀ_ମୂଲ୍ୟ_55654bf1.Excel_ଟେବଲ୍_ମୂଲ୍ୟ -o ନିର୍ଗମ [--target linux|kernel|user] [--profile kernel|user] [--export ସଙ୍କେତ=ଶ୍ରେଣୀ_ମୂଲ୍ୟ_55654bf1.Excel_ଟେବଲ୍_ମୂଲ୍ୟ] 클래스파일 또는 Java원문"); return;
-                    case "--entry": ଏଣ୍ଟ୍ରି_ପଏଣ୍ଟ୍ = 인수[++순번]; break;
-                    case "--profile": ଲକ୍ଷ୍ୟସ୍ଥଳ = 인수[++순번]; break;
-                    case "--heap-words": 낱말수 = Integer.parseInt(인수[++순번]); break;
-                    case "--export": 내보냄.add(인수[++순번]); break;
-                    case "-o": 출력경로 = Paths.get(인수[++순번]); break;
+                    case "--entry": ଏଣ୍ଟ୍ରି_ପଏଣ୍ଟ୍ = ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ[++순번]; break;
+                    case "--profile": ଲକ୍ଷ୍ୟସ୍ଥଳ = ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ[++순번]; break;
+                    case "--heap-words": 낱말수 = Integer.parseInt(ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ[++순번]); break;
+                    case "--export": 내보냄.add(ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ[++순번]); break;
+                    case "-o": 출력경로 = Paths.get(ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ[++순번]); break;
                     case "--ucn": 범용표기 = true; break;
                     default: if (ମୂଲ୍ୟ.startsWith("-")) throw new ଅନୁବାଦ_ତ୍ରୁଟି("알 수 없는 옵션: " + ମୂଲ୍ୟ); ପଥ_ତାଲିକା.add(Paths.get(ମୂଲ୍ୟ));
                 }

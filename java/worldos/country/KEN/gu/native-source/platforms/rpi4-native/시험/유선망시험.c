@@ -23,12 +23,12 @@ int બોર્ડ_મશીન_સરનામું(unsigned char *સરન�
 void netif_set_link_up(struct netif *ડિવાઇસ_મૂલ્ય){ડિવાઇસ_મૂલ્ય->flags|=NETIF_FLAG_LINK_UP;}
 void netif_set_link_down(struct netif *ડિવાઇસ_મૂલ્ય){ડિવાઇસ_મૂલ્ય->flags&=~NETIF_FLAG_LINK_UP;}
 err_t etharp_output(struct netif *ડિવાઇસ_મૂલ્ય,struct pbuf *전문,const ip4_addr_t *સરનામું){(void)ડિવાઇસ_મૂલ્ય;(void)전문;(void)સરનામું;return ERR_OK;}
-struct pbuf *pbuf_alloc(pbuf_layer થર_અનુક્રમણિકા,u16_t 수,pbuf_type 종류){
-    (void)થર_અનુક્રમણિકા;(void)종류;struct pbuf *ડેટા=calloc(1,sizeof(*ડેટા)+수);assert(ડેટા);ડેટા->payload=ડેટા+1;ડેટા->len=ડેટા->tot_len=수;return ડેટા;
+struct pbuf *pbuf_alloc(pbuf_layer થર_અનુક્રમણિકા,u16_t નંબર,pbuf_type 종류){
+    (void)થર_અનુક્રમણિકા;(void)종류;struct pbuf *ડેટા=calloc(1,sizeof(*ડેટા)+નંબર);assert(ડેટા);ડેટા->payload=ડેટા+1;ડેટા->len=ડેટા->tot_len=નંબર;return ડેટા;
 }
 u8_t pbuf_free(struct pbuf *ડેટા){free(ડેટા);return 1;}
-err_t pbuf_take(struct pbuf *ડેટા,const void *원본,u16_t 수){assert(수<=ડેટા->len);memcpy(ડેટા->payload,원본,수);return ERR_OK;}
-u16_t pbuf_copy_partial(const struct pbuf *ડેટા,void *ગંતવ્ય_મૂલ્ય,u16_t 수,u16_t ચલાવો_2){assert(ચલાવો_2+수<=ડેટા->len);memcpy(ગંતવ્ય_મૂલ્ય,(char*)ડેટા->payload+ચલાવો_2,수);return 수;}
+err_t pbuf_take(struct pbuf *ડેટા,const void *원본,u16_t નંબર){assert(નંબર<=ડેટા->len);memcpy(ડેટા->payload,원본,નંબર);return ERR_OK;}
+u16_t pbuf_copy_partial(const struct pbuf *ડેટા,void *ગંતવ્ય_મૂલ્ય,u16_t નંબર,u16_t ચલાવો_2){assert(ચલાવો_2+નંબર<=ડેટા->len);memcpy(ગંતવ્ય_મૂલ્ય,(char*)ડેટા->payload+ચલાવો_2,નંબર);return નંબર;}
 static err_t સ્વીકારો_કનેક્શન(struct pbuf *ડેટા,struct netif *ડિવાઇસ_મૂલ્ય){(void)ડિવાઇસ_મૂલ્ય;assert(ડેટા->len==60);assert(((unsigned char*)ડેટા->payload)[0]==0x42);들어온수++;pbuf_free(ડેટા);return ERR_OK;}
 int main(void){
     struct netif ડિવાઇસ_મૂલ્ય;memset(&ડિવાઇસ_મૂલ્ય,0,sizeof(ડિવાઇસ_મૂલ્ય));ડિવાઇસ_મૂલ્ય.input=સ્વીકારો_કનેક્શન;
@@ -38,7 +38,7 @@ int main(void){
     assert(તૈયાર_કરો_વાયર્ડ_નેટવર્ક(&ડિવાઇસ_મૂલ્ય)==ERR_OK);assert(વાયર્ડ_મૂલ્ય.물리주소==1);
     assert(유선저장기(GENET_RX_DMA_CTRL)==0x20001&&유선저장기(GENET_TX_DMA_CTRL)==0x20001);
     assert(유선저장기(0x80c)==0x02010203&&유선저장기(0x810)==0x0405);
-    유선망살피기(&ડિવાઇસ_મૂલ્ય);assert(netif_is_link_up(&ડિવાઇસ_મૂલ્ય));assert(વાયર્ડ_મૂલ્ય.속도==1000);
+    유선망살피기(&ડિવાઇસ_મૂલ્ય);assert(netif_is_link_up(&ડિવાઇસ_મૂલ્ય));assert(વાયર્ડ_મૂલ્ય.ગતિ==1000);
     વાયર્ડ_મૂલ્ય.생산=વાયર્ડ_મૂલ્ય.소비=65534;유선저장기(GENET_TX_DMA_CONS_INDEX(16))=65534;
     struct pbuf *전문=pbuf_alloc(PBUF_RAW,40,PBUF_RAM);memset(전문->payload,0x42,40);
     for(unsigned 순번=0;순번<3;순번++){assert(전문보내기(&ડિવાઇસ_મૂલ્ય,전문)==ERR_OK);유선저장기(GENET_TX_DMA_CONS_INDEX(16))=વાયર્ડ_મૂલ્ય.생산;}
@@ -52,3 +52,5 @@ int main(void){
     물리작동=0;assert(물리전송(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));

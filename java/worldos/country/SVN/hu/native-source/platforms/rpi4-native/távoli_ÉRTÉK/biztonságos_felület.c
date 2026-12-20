@@ -45,7 +45,7 @@ static assh_status_t Előkészítés_Memória(void *adat,void **CÍM,size_t Mér
     if(!새주소)return ASSH_ERR_MEM;*CÍM=새주소;return ASSH_OK;
 }
 static assh_status_t Előkészítés_véletlenszerű(struct assh_context_s *adat,const struct assh_buffer_s *kezdőérték) {
-    (void)adat;(void)kezdőérték;unsigned char 시험[32];int KR=távoli_véletlenszerű(시험,sizeof(시험));memset(시험,0,sizeof(시험));
+    (void)adat;(void)kezdőérték;unsigned char Tesztek[32];int KR=távoli_véletlenszerű(Tesztek,sizeof(Tesztek));memset(Tesztek,0,sizeof(Tesztek));
     return KR?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static assh_status_t 난수받기(struct assh_context_s *adat,uint8_t *KR,size_t hossz_ÉRTÉK,uint_fast8_t Altípus_ÉRTÉK) {

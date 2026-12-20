@@ -23,12 +23,12 @@ int Табла_рачунар_адреса(unsigned char *адреса){const un
 void netif_set_link_up(struct netif *уређај_вриједност){уређај_вриједност->flags|=NETIF_FLAG_LINK_UP;}
 void netif_set_link_down(struct netif *уређај_вриједност){уређај_вриједност->flags&=~NETIF_FLAG_LINK_UP;}
 err_t etharp_output(struct netif *уређај_вриједност,struct pbuf *전문,const ip4_addr_t *адреса){(void)уређај_вриједност;(void)전문;(void)адреса;return ERR_OK;}
-struct pbuf *pbuf_alloc(pbuf_layer слој_индекс,u16_t 수,pbuf_type 종류){
-    (void)слој_индекс;(void)종류;struct pbuf *подаци=calloc(1,sizeof(*подаци)+수);assert(подаци);подаци->payload=подаци+1;подаци->len=подаци->tot_len=수;return подаци;
+struct pbuf *pbuf_alloc(pbuf_layer слој_индекс,u16_t број,pbuf_type 종류){
+    (void)слој_индекс;(void)종류;struct pbuf *подаци=calloc(1,sizeof(*подаци)+број);assert(подаци);подаци->payload=подаци+1;подаци->len=подаци->tot_len=број;return подаци;
 }
 u8_t pbuf_free(struct pbuf *подаци){free(подаци);return 1;}
-err_t pbuf_take(struct pbuf *подаци,const void *원본,u16_t 수){assert(수<=подаци->len);memcpy(подаци->payload,원본,수);return ERR_OK;}
-u16_t pbuf_copy_partial(const struct pbuf *подаци,void *одредиште_вриједност,u16_t 수,u16_t Покрени){assert(Покрени+수<=подаци->len);memcpy(одредиште_вриједност,(char*)подаци->payload+Покрени,수);return 수;}
+err_t pbuf_take(struct pbuf *подаци,const void *원본,u16_t број){assert(број<=подаци->len);memcpy(подаци->payload,원본,број);return ERR_OK;}
+u16_t pbuf_copy_partial(const struct pbuf *подаци,void *одредиште_вриједност,u16_t број,u16_t Покрени){assert(Покрени+број<=подаци->len);memcpy(одредиште_вриједност,(char*)подаци->payload+Покрени,број);return број;}
 static err_t прихвати_веза(struct pbuf *подаци,struct netif *уређај_вриједност){(void)уређај_вриједност;assert(подаци->len==60);assert(((unsigned char*)подаци->payload)[0]==0x42);들어온수++;pbuf_free(подаци);return ERR_OK;}
 int main(void){
     struct netif уређај_вриједност;memset(&уређај_вриједност,0,sizeof(уређај_вриједност));уређај_вриједност.input=прихвати_веза;
@@ -38,7 +38,7 @@ int main(void){
     assert(Припремити_ожичен_Мрежа(&уређај_вриједност)==ERR_OK);assert(ожичен_вриједност.물리주소==1);
     assert(유선저장기(GENET_RX_DMA_CTRL)==0x20001&&유선저장기(GENET_TX_DMA_CTRL)==0x20001);
     assert(유선저장기(0x80c)==0x02010203&&유선저장기(0x810)==0x0405);
-    유선망살피기(&уређај_вриједност);assert(netif_is_link_up(&уређај_вриједност));assert(ожичен_вриједност.속도==1000);
+    유선망살피기(&уређај_вриједност);assert(netif_is_link_up(&уређај_вриједност));assert(ожичен_вриједност.брзина==1000);
     ожичен_вриједност.생산=ожичен_вриједност.소비=65534;유선저장기(GENET_TX_DMA_CONS_INDEX(16))=65534;
     struct pbuf *전문=pbuf_alloc(PBUF_RAW,40,PBUF_RAM);memset(전문->payload,0x42,40);
     for(unsigned 순번=0;순번<3;순번++){assert(전문보내기(&уређај_вриједност,전문)==ERR_OK);유선저장기(GENET_TX_DMA_CONS_INDEX(16))=ожичен_вриједност.생산;}
@@ -52,3 +52,5 @@ int main(void){
     물리작동=0;assert(물리전송(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));

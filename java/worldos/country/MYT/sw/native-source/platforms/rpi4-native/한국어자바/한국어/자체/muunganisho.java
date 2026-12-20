@@ -21,8 +21,8 @@ public final class muunganisho {
         } catch (java.io.IOException kosa) { throw 예외변환.I_T(kosa); }
         catch (RuntimeException kosa) { throw 예외변환.tekeleza_amri(kosa); }
     }
-    public void 대기시간(int 밀리초) throws I_T_vighairi {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void 대기시간(int millisekunde) throws I_T_vighairi {
+        try { 표준연결.setSoTimeout(millisekunde);
         } catch (java.io.IOException kosa) { throw 예외변환.I_T(kosa); }
         catch (RuntimeException kosa) { throw 예외변환.tekeleza_amri(kosa); }
     }

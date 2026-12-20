@@ -38,5 +38,157 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Sɛkerɛ",
+      "오류": "Tuurɛ",
+      "이름": "Yu_urɛ",
+      "파일": "Faali",
+      "도구": "Lɔgerɔ",
+      "취소": "Gu_basɛ",
+      "값": "Tibesum",
+      "둘": "yi",
+      "면적": "nẽŋakuko",
+      "암호": "Paswɛd",
+      "언어": "tɔgʋm",
+      "하나": "ayɩla",
+      "거리": "zãarɛ",
+      "나라": "tɩŋa",
+      "단계": "bĩmbĩnne",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_tɔgʋm"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Tibesum",
+      "mw/redirect-value"
+    ],
+    "거리": [
+      "zãarɛ",
+      "wikt-native/Farefare"
+    ],
+    "나라": [
+      "tɩŋa",
+      "wikt-native/Farefare"
+    ],
+    "단계": [
+      "bĩmbĩnne",
+      "wikt-native/Farefare"
+    ],
+    "도구": [
+      "Lɔgerɔ",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "yi",
+      "wikt/two"
+    ],
+    "면적": [
+      "nẽŋakuko",
+      "wikt/area"
+    ],
+    "암호": [
+      "Paswɛd",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "tɔgʋm",
+      "wikt/language"
+    ],
+    "이름": [
+      "Yu'urɛ",
+      "wd/Q82799"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ayɩla",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Farefare/zãarɛ": {
+      "url": "https://en.wiktionary.org/wiki/z%C3%A3ar%C9%9B#Farefare",
+      "language": "gur"
+    },
+    "wikt-native/Farefare/tɩŋa": {
+      "url": "https://en.wiktionary.org/wiki/t%C9%A9%C5%8Ba#Farefare",
+      "language": "gur"
+    },
+    "wikt-native/Farefare/bĩmbĩnne": {
+      "url": "https://en.wiktionary.org/wiki/b%C4%A9mb%C4%A9nne#Farefare",
+      "language": "gur"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/area": {
+      "url": "https://en.wiktionary.org/wiki/area#English"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_tɔgʋm",
+      "subject_role": "언어",
+      "attestation": [
+        "tɔgʋm",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

@@ -15,18 +15,18 @@ public class 그래픽입력시험 {
                 Class.forName("인사").getMethod("main", String[].class)
                         .invoke(null, (Object) new String[0]);
                 SwingUtilities.invokeLater(() -> {
-                    for (Window 대상 : Window.getWindows()) {
-                        if (대상 instanceof JFrame && 대상.isVisible()
-                                && ((JFrame) 대상).getTitle().equals("다국어 인사")) {
-                            대상.toFront();
+                    for (Window лишан : Window.getWindows()) {
+                        if (лишан instanceof JFrame && лишан.isVisible()
+                                && ((JFrame) лишан).getTitle().equals("다국어 인사")) {
+                            лишан.toFront();
                             new Thread(() -> {
                                 try {
                                     Robot 동기화 = new Robot();
                                     동기화.waitForIdle();
                                     Thread.sleep(500);
                                     System.out.println("JKOROS_GREETING_VISIBLE");
-                                } catch (Exception 오류) {
-                                    throw new RuntimeException(오류);
+                                } catch (Exception ГъалатӀ) {
+                                    throw new RuntimeException(ГъалатӀ);
                                 }
                             }).start();
                             return;
@@ -34,8 +34,8 @@ public class 그래픽입력시험 {
                     }
                     throw new AssertionError("인사 창이 표시되지 않았습니다");
                 });
-            } catch (Exception 오류) {
-                throw new RuntimeException(오류);
+            } catch (Exception ГъалатӀ) {
+                throw new RuntimeException(ГъалатӀ);
             }
         }
     }

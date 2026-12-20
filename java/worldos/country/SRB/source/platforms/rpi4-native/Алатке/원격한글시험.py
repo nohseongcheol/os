@@ -88,7 +88,7 @@ def Покрени():
             subprocess.check_call(['import','-display',радно_окружење['DISPLAY'],'-window',Прозор,str(мера_подаци/'remmina-korean.png')])
             누름값('F9','Return')
             기다리기(b'jkoros-native> ',Помак_вриједност)
-            # стваран_подаци Remmina의 화면 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
+            # стваран_подаци Remmina의 Екран 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
             from PIL import Image
             цртеж_вриједност=Image.open(str(мера_подаци/'remmina-korean.png')).convert('RGB')
             насловна_трака=None
@@ -116,10 +116,10 @@ def Покрени():
             화상기다리기('remmina-resized.png',[
                 ((насловна_трака[0]+447,насловна_трака[1]+279),(39,49,64)),((가로,вертикала_позиција),(24,32,48))])
             if shutil.which('dpkg-query'):
-                판번호=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
+                Издање=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
             else:
-                판번호=subprocess.check_output(['remmina','--version'],env=радно_окружење,stderr=subprocess.STDOUT).decode('utf-8','replace')
-            провјера_извештај.update(passed=True,display=радно_окружење['DISPLAY'],remmina_version=판번호,
+                Издање=subprocess.check_output(['remmina','--version'],env=радно_окружење,stderr=subprocess.STDOUT).decode('utf-8','replace')
+            провјера_извештај.update(passed=True,display=радно_окружење['DISPLAY'],remmina_version=Издање,
                 checks=['actual Remmina VNC client, isolated X display and D-Bus',
                         'English ASCII keys -> F9 -> Korean composition -> English',
                         'Shift+Space toggles with compound vowels/final splitting',

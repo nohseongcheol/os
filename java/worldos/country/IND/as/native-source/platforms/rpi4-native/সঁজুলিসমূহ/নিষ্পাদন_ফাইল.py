@@ -30,7 +30,7 @@ def সঞ্চালন():
     if বর্গ_মান not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         인수해석기.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(যুক্তি_শৃঙ্খলা.arguments) > 7 or any(len(ষ্ট্ৰিং_ডাটা.encode('utf-8')) > 255 or '\n' in ষ্ট্ৰিং_ডাটা or '\r' in ষ্ট্ৰিং_ডাটা for ষ্ট্ৰিং_ডাটা in যুক্তি_শৃঙ্খলা.arguments):
-        인수해석기.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        인수해석기.error('인수는 সর্বাধিক 7개, 각각 UTF-8 255바이트 이하입니다.')
     বিকল্প = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if যুক্তি_শৃঙ্খলা.vnc: বিকল্প += ['-vnc', যুক্তি_শৃঙ্খলা.vnc]
     প্ৰসেস = subprocess.Popen(কমান্ড() + বিকল্প, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)

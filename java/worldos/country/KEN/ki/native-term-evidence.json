@@ -38,5 +38,207 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "파일": "Failo",
+      "개발": "maendeleo",
+      "경계": "mũhaka",
+      "소유자": "mwene",
+      "암호": "Muuma",
+      "언어": "rũthiomi",
+      "이름": "rĩĩtwa",
+      "길이": "ũraihu",
+      "단어": "kiugo",
+      "둘": "igĩrĩ",
+      "방향": "mwena",
+      "색": "rangi",
+      "초": "Sekunde",
+      "하나": "ĩmwe",
+      "test_낱말": "test_kiugo",
+      "test_언어": "test_rũthiomi",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "개발": [
+      "maendeleo",
+      "wikt/development"
+    ],
+    "경계": [
+      "mũhaka",
+      "wikt/boundary"
+    ],
+    "길이": [
+      "ũraihu",
+      "wikt-native/Kikuyu"
+    ],
+    "단어": [
+      "kiugo",
+      "wikt-native/Kikuyu"
+    ],
+    "둘": [
+      "igĩrĩ",
+      "number-tables/kikuyu.htm"
+    ],
+    "방향": [
+      "mwena",
+      "wikt-native/Kikuyu"
+    ],
+    "색": [
+      "rangi",
+      "wikt-native/Kikuyu",
+      {
+        "entry_language": "Kikuyu",
+        "form": "rangi",
+        "language": "sw",
+        "relation": "borrowed"
+      }
+    ],
+    "소유자": [
+      "mwene",
+      "wikt/owner",
+      {
+        "entry_language": "Kikuyu",
+        "form": "*mʊ̀jéné",
+        "language": "bnt-pro",
+        "relation": "inherited"
+      }
+    ],
+    "암호": [
+      "Muuma",
+      "wd/Q161157"
+    ],
+    "언어": [
+      "rũthiomi",
+      "wikt/language"
+    ],
+    "이름": [
+      "rĩĩtwa",
+      "wikt/name"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "초": [
+      "Sekunde",
+      "cldr/date-field-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ĩmwe",
+      "number-tables/kikuyu.htm"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/boundary": {
+      "url": "https://en.wiktionary.org/wiki/boundary#English"
+    },
+    "wikt-native/Kikuyu/ũraihu": {
+      "url": "https://en.wiktionary.org/wiki/%C5%A9raihu#Kikuyu",
+      "language": "ki"
+    },
+    "wikt-native/Kikuyu/kiugo": {
+      "url": "https://en.wiktionary.org/wiki/kiugo#Kikuyu",
+      "language": "ki"
+    },
+    "number-tables/kikuyu.htm": {
+      "language": "Kikuyu",
+      "sha256": "6c1031127410762ff84153965db0799d36d32acbefebe85a165e292187d5f581",
+      "url": "https://www.omniglot.com/language/numbers/kikuyu.htm"
+    },
+    "wikt-native/Kikuyu/mwena": {
+      "url": "https://en.wiktionary.org/wiki/mwena#Kikuyu",
+      "language": "ki"
+    },
+    "wikt-native/Kikuyu/rangi": {
+      "url": "https://en.wiktionary.org/wiki/rangi#Kikuyu",
+      "language": "ki"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/owner": {
+      "url": "https://en.wiktionary.org/wiki/owner#English"
+    },
+    "wd/Q161157": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q161157.json",
+      "revision": 2559673531
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_kiugo",
+      "subject_role": "단어",
+      "attestation": [
+        "kiugo",
+        "wikt-native/Kikuyu"
+      ],
+      "sources": {
+        "wikt-native/Kikuyu/kiugo": {
+          "url": "https://en.wiktionary.org/wiki/kiugo#Kikuyu",
+          "language": "ki"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_rũthiomi",
+      "subject_role": "언어",
+      "attestation": [
+        "rũthiomi",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

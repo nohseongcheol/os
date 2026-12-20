@@ -31,7 +31,7 @@ def preveriti_veljavnost_pot(Ime, namestitev_pot=True):
     if '\\' in Ime or any(ord(znak_VALUE) < 32 or ord(znak_VALUE) == 127 for znak_VALUE in Ime):
         raise ValueError('잘못된 sveženj POT 문자')
     if namestitev_pot and (len(('/lib/' + Ime).encode()) > 63 or Ime in ('slovenščina.py', 'sveženj.py')):
-        raise ValueError('sveženj POT 제한 또는 privzeta_vrednost knjižnica 충돌: ' + Ime)
+        raise ValueError('sveženj POT Meja 또는 privzeta_vrednost knjižnica 충돌: ' + Ime)
     return Ime
 
 
@@ -43,7 +43,7 @@ def razširiti(Datoteka_vnos_ime, podatki, Ime, različica_VALUE):
         if POT in 파일들:
             raise ValueError('중복 sveženj POT: ' + POT)
         if len(vsebina_VALUE) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + POT)
+            raise ValueError('파일당 16 KiB Meja 초과: ' + POT)
         vsebina_VALUE.decode('utf-8')
         파일들[POT] = vsebina_VALUE
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def razširiti(Datoteka_vnos_ime, podatki, Ime, različica_VALUE):
         with zipfile.ZipFile(io.BytesIO(podatki)) as sveženj:
             항목들 = sveženj.infolist()
             if len(항목들) > 256 or sum(vnos_VALUE.file_size for vnos_VALUE in 항목들) > 1048576:
-                raise ValueError('Arhiv_VALUE izdaja_Senzor_prostora Velikost 제한 초과')
+                raise ValueError('Arhiv_VALUE izdaja_Senzor_prostora Velikost Meja 초과')
             primer_Seznam = [vnos_VALUE for vnos_VALUE in 항목들 if vnos_VALUE.filename.endswith('.dist-info/WHEEL')]
             if len(primer_Seznam) != 1:
                 raise ValueError('wheel primer_VALUE 명세가 필요합니다.')
@@ -83,7 +83,7 @@ def razširiti(Datoteka_vnos_ime, podatki, Ime, različica_VALUE):
                 vnos_COUNT += 1
                 skupaj_spremeniti_velikost += vnos_VALUE.size
                 if vnos_COUNT > 256 or skupaj_spremeniti_velikost > 1048576:
-                    raise ValueError('Arhiv_VALUE izdaja_Senzor_prostora Velikost 제한 초과')
+                    raise ValueError('Arhiv_VALUE izdaja_Senzor_prostora Velikost Meja 초과')
                 preveriti_veljavnost_pot(vnos_VALUE.name, False)
                 부분들 = vnos_VALUE.name.split('/')
                 뿌리들.add(부분들[0])
@@ -104,10 +104,10 @@ def razširiti(Datoteka_vnos_ime, podatki, Ime, različica_VALUE):
     else:
         raise ValueError('순수 Python wheel 또는 micropython-* vir_drevo 배포형이 필요합니다.')
     if not 파일들 or len(명세들) != 1:
-        raise ValueError('소스와 배포 메타데이터가 필요합니다.')
+        raise ValueError('소스와 Porazdelitev 메타데이터가 필요합니다.')
     명세 = email.parser.Parser().parsestr(명세들[0])
     if razčlenjevati_zahteva(명세.get('Name', ''))[0] != Ime or 명세.get('Version') != različica_VALUE:
-        raise ValueError('배포 메타데이터의 Ime·버전 불일치')
+        raise ValueError('Porazdelitev 메타데이터의 Ime·버전 불일치')
     if 명세.get_all('Requires-Dist') or 명세.get_all('Requires'):
         raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다. 의존성 없는 호환 꾸러미를 사용하십시오.')
     return 파일들
@@ -115,13 +115,13 @@ def razširiti(Datoteka_vnos_ime, podatki, Ime, različica_VALUE):
 
 def 웹읽기(naslov, 한도):
     if not naslov.startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-        raise ValueError('PyPI HTTPS 배포 주소만 허용합니다.')
+        raise ValueError('PyPI HTTPS Porazdelitev 주소만 허용합니다.')
     with urllib.request.urlopen(naslov, timeout=30) as odgovor:
         if not odgovor.geturl().startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-            raise ValueError('예상하지 않은 배포 naslov premikati_VALUE')
+            raise ValueError('예상하지 않은 Porazdelitev naslov premikati_VALUE')
         podatki = odgovor.read(한도 + 1)
     if len(podatki) > 한도:
-        raise ValueError('배포 Datoteka Velikost 제한 초과')
+        raise ValueError('Porazdelitev Datoteka Velikost Meja 초과')
     return podatki
 
 
@@ -150,7 +150,7 @@ class sveženj_shramba:
             LOG_zapis = json.loads(LOG_pot.read_text())
             podatki = 배포경로.read_bytes()
             if hashlib.sha256(podatki).hexdigest() != LOG_zapis['sha256']:
-                raise ValueError('저장된 배포 파일의 SHA-256 불일치')
+                raise ValueError('저장된 Porazdelitev 파일의 SHA-256 불일치')
         else:
             if 자신.informacijska_tehnologija_Nedosegljiv:
                 raise ValueError('informacijska_tehnologija_Nedosegljiv 저장소에 없는 sveženj: ' + zahteva)
@@ -162,11 +162,11 @@ class sveženj_shramba:
             if not 후보 and Ime.startswith('micropython-'):
                 후보 = [vnos_VALUE for vnos_VALUE in msinfo32_exe['urls'] if not vnos_VALUE.get('yanked') and vnos_VALUE['filename'].endswith('.tar.gz')]
             if not 후보:
-                raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
+                raise ValueError('지원되는 순수 Python Porazdelitev 파일이 없습니다.')
             izbor_VALUE = 후보[0]
             podatki = 웹읽기(izbor_VALUE['url'], 4194304)
             if hashlib.sha256(podatki).hexdigest() != izbor_VALUE['digests']['sha256']:
-                raise ValueError('PyPI 배포 Datoteka SHA-256 불일치')
+                raise ValueError('PyPI Porazdelitev Datoteka SHA-256 불일치')
             LOG_zapis = {'name': Ime, 'version': msinfo32_exe['info']['version'], 'filename': izbor_VALUE['filename'],
                     'url': izbor_VALUE['url'], 'sha256': izbor_VALUE['digests']['sha256']}
             # 검사가 끝나기 전에는 저장하지 않는다.
@@ -226,7 +226,7 @@ def Zaženi():
     razčlenjevalnik_48ee4b1b.add_argument('--port', type=int, default=8027)
     razčlenjevalnik_48ee4b1b.add_argument('--cache', type=Path, default=pobuda_koren/'build/pip-cache')
     razčlenjevalnik_48ee4b1b.add_argument('--offline', action='store_true')
-    razčlenjevalnik_48ee4b1b.add_argument('--fetch', help='Izvedi_ukaz 없이 호환 배포 파일을 내려받아 검사·Store_VALUE')
+    razčlenjevalnik_48ee4b1b.add_argument('--fetch', help='Izvedi_ukaz 없이 호환 Porazdelitev 파일을 내려받아 검사·Store_VALUE')
     Argumenti = razčlenjevalnik_48ee4b1b.parse_args()
     if Argumenti.fetch:
         podatki = sveženj_shramba(Argumenti.cache, Argumenti.offline).Pripravi(Argumenti.fetch)

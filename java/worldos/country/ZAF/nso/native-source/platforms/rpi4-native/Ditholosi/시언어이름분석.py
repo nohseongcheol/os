@@ -9,7 +9,7 @@ from pathlib import Path
 구현 = 씨.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
 class molokoloko_boleng(씨.Structure): _fields_ = [('data',씨.c_void_p),('bontšha_boleng',씨.c_uint)]
 class kheusa_boleng(씨.Structure): _fields_ = [('종류',씨.c_uint),('보조',씨.c_int),('data',씨.c_void_p*3)]
-class 위치(씨.Structure): _fields_ = [('data',씨.c_void_p*2),('E_Šetšego_boleng',씨.c_uint)]
+class Boemo(씨.Structure): _fields_ = [('data',씨.c_void_p*2),('E_Šetšego_boleng',씨.c_uint)]
 def TIRO_boleng(Leina, 반환, *인수):
     go_tsenya_tshedimošo_boleng = getattr(구현, Leina); go_tsenya_tshedimošo_boleng.restype = 반환; go_tsenya_tshedimošo_boleng.argtypes = list(인수); return go_tsenya_tshedimošo_boleng
 글얻기 = TIRO_boleng('clang_getCString',씨.c_char_p,molokoloko_boleng)
@@ -18,8 +18,8 @@ def Sengwalwa(boleng):
     결과 = (글얻기(boleng) or b'').decode('utf-8'); lokolla_SMS(boleng); return 결과
 이름얻기 = TIRO_boleng('clang_getCursorSpelling',molokoloko_boleng,kheusa_boleng)
 참조얻기 = TIRO_boleng('clang_getCursorReferenced',kheusa_boleng,kheusa_boleng)
-위치얻기 = TIRO_boleng('clang_getCursorLocation',위치,kheusa_boleng)
-파일위치 = TIRO_boleng('clang_getFileLocation',None,위치,씨.POINTER(씨.c_void_p),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint))
+위치얻기 = TIRO_boleng('clang_getCursorLocation',Boemo,kheusa_boleng)
+파일위치 = TIRO_boleng('clang_getFileLocation',None,Boemo,씨.POINTER(씨.c_void_p),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint))
 faele_go_tsenya_tshedimošo_leina = TIRO_boleng('clang_getFileName',molokoloko_boleng,씨.c_void_p)
 SETEE_leina = TIRO_boleng('clang_getCursorUSR',molokoloko_boleng,kheusa_boleng)
 연결종류 = TIRO_boleng('clang_getCursorLinkage',씨.c_uint,kheusa_boleng)
@@ -43,7 +43,7 @@ def 자리(go_tsenya_tshedimošo_boleng):
 def phethagatša_taelo():
     색인 = 생성(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # 번역기.c는 자체 선언 없이 TinyCC 외부 단일 Fetolela_mohlodi 단위만 포함한다.
-    # 외부 선언을 자체 이름으로 세지 않으며, kgonthe_data 빌드에서는 계속 컴파일한다.
+    # 외부 선언을 자체 이름으로 세지 않으며, kgonthe_data 빌드에서는 Tšwela_pele 컴파일한다.
     소유파일 = {str(Tsejana.resolve()) for Tsejana in 기준.rglob('*') if Tsejana.suffix in ('.c','.h','.cpp','.inc')
               and not set(Tsejana.relative_to(기준).parts)&{'build','dist','vendor','__pycache__'}
               and Tsejana.relative_to(기준).as_posix() != '시언어번역기/번역기.c'}

@@ -62,9 +62,9 @@ unsigned long strtoul(const char *Сөз_СМС, char **끝, int 밑) {
  * SHA256 key evolution supplies independent DRBG seeds; never a clock seed. */
 static unsigned char 모의씨앗[32];
 static int үрөөн_абал;
-void алыскы_жыйынтык(const void *берилмелер, size_t узундук_маани, unsigned char 결과[32]) {
+void алыскы_жыйынтык(const void *берилмелер, size_t узундук_маани, unsigned char натыйжа[32]) {
     br_sha256_context Контекст_маани;
-    br_sha256_init(&Контекст_маани); br_sha256_update(&Контекст_маани, берилмелер, узундук_маани); br_sha256_out(&Контекст_маани, 결과);
+    br_sha256_init(&Контекст_маани); br_sha256_update(&Контекст_маани, берилмелер, узундук_маани); br_sha256_out(&Контекст_маани, натыйжа);
     memset(&Контекст_маани, 0, sizeof(Контекст_маани));
 }
 #define 난수저장기(Турган_жери) (*(volatile uint32_t*)(uintptr_t)(0xfe104000ul+(Турган_жери)))

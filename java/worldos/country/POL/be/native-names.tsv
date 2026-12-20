@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_слова	functional-proposal
+test_언어	test_Мова	functional-proposal
 가닥	паток_значэнне_5b72a632	functional-proposal
 가닥객체	паток_аб_ект	functional-proposal
 가닥대상	паток_мэта	functional-proposal
@@ -16,12 +18,15 @@ original	localized	status
 가상주소	віртуальны_адрас	functional-proposal
 가상표시장치	віртуальны_дысплэй	functional-proposal
 가상호출	віртуальны_выклік	functional-proposal
+가운데	сярэдзіна	functional-proposal
 가지	галіна_значэнне	functional-proposal
+간격	Прамежак	functional-proposal
 감시	манітор_значэнне	functional-proposal
 감시경로	манітор_шлях	functional-proposal
 값	значэнне	functional-proposal
 값269	значэнне_269	functional-proposal
 값길이	значэнне_даўжыня	functional-proposal
+개발	развіццё	functional-proposal
 개인설정	асабістыя_налады	functional-proposal
 개인쪽	прыватны_старонка	functional-proposal
 개인쪽만들기	стварыць_прыватны_старонка	functional-proposal
@@ -30,7 +35,9 @@ original	localized	status
 객체	аб_ект_значэнне	functional-proposal
 객체참조	аб_ект_Даведачныя_матэрыялы	functional-proposal
 갱신	абнавіць	functional-proposal
+거리	дыстанцыя	functional-proposal
 거부	адхіліць_значэнне	functional-proposal
+거짓	Несапраўдна	functional-proposal
 검사식	чэк_выраз	functional-proposal
 검사합	кантрольная_сума	functional-proposal
 검사합넣기	набор_кантрольная_сума	functional-proposal
@@ -42,7 +49,9 @@ original	localized	status
 게스트주소	госць_адрас	functional-proposal
 게스트파일	госць_файл	functional-proposal
 게시	публікаваць_значэнне	functional-proposal
+결과	рэзультат	functional-proposal
 겹	накладанне_значэнне	functional-proposal
+경계	мяжа	functional-proposal
 경로	ШЛЯХ	functional-proposal
 경로검사	чэк_шлях	functional-proposal
 경로길이	шлях_даўжыня	functional-proposal
@@ -55,12 +64,14 @@ original	localized	status
 경로이름	шлях_імя	functional-proposal
 경로인수	шлях_аргумент	functional-proposal
 경로확인	праверыць_шлях	functional-proposal
+계속	Працягнуць	functional-proposal
 계승	фактарыял	functional-proposal
 계층	слой_значэнне	functional-proposal
 고객	кліент_значэнне	functional-proposal
 고르기	выбіраць_элемент	functional-proposal
 고리	цыкл_значэнне	functional-proposal
 고리준비	Падрыхтаваць_цыкл	functional-proposal
+고유	Унікальны	functional-proposal
 공개목록	экспартаваць_табліца	functional-proposal
 공개하기	публікаваць_увядзенне	functional-proposal
 과정	Працэс_значэнне	functional-proposal
@@ -107,6 +118,7 @@ original	localized	status
 글바이트	Тэкст_байт	functional-proposal
 글보내기	адправіць_SMS	functional-proposal
 글상자	тэкставае_поле	functional-proposal
+글쇠	клавіша	functional-proposal
 글쇠기호	клавіша_сімвал	functional-proposal
 글쇠넣기	канал_клавіша	functional-proposal
 글쇠배열	клавіша_Макет	functional-proposal
@@ -163,6 +175,8 @@ original	localized	status
 길이주소	даўжыня_адрас	functional-proposal
 길이포인터	даўжыня_указальнік	functional-proposal
 깃발	пазнака_значэнне	functional-proposal
+깊이	Глыбіня	functional-proposal
+까닭	прычына	functional-proposal
 꺼내기	Пратакол_паштовага_аддзялення_значэнне	functional-proposal
 꼬리	канцавы_вузел_значэнне	functional-proposal
 꼬리표들	Цэтлікі_Спіс	functional-proposal
@@ -181,6 +195,9 @@ original	localized	status
 끝점	скончыць_бал	functional-proposal
 끝주소	скончыць_адрас	functional-proposal
 끼워넣기	уставіць	functional-proposal
+나누기	знак_дзялення	functional-proposal
+나눗셈	дзяленне	functional-proposal
+나라	краіна	functional-proposal
 내려받기	спампоўка	functional-proposal
 내보낼함수	экспартаваць_спосаб	functional-proposal
 내부값	мясцовы	functional-proposal
@@ -188,12 +205,19 @@ original	localized	status
 내용길이	кантэнт_даўжыня	functional-proposal
 내용시작	кантэнт_Пуск	functional-proposal
 내용자료	карыснае_змесціва_дадзеныя	functional-proposal
+너비	шырыня	functional-proposal
 넘침	перапаўненне_значэнне	functional-proposal
 넘침여부	перапаўненне	functional-proposal
+넷째	чацвёрты	functional-proposal
+높이	вышыня	functional-proposal
 누르기	націснуць_кнопка	functional-proposal
 다리	мост_значэнне	functional-proposal
 다리형	мост_друкаваць	functional-proposal
+다섯째	пяты	functional-proposal
+다음	Далей	functional-proposal
+다음찾기	Знайсці_наступнае	functional-proposal
 단계	стадыя_значэнне	functional-proposal
+단말	тэрмінал	functional-proposal
 단어	Гульні_са_словамі_значэнне	functional-proposal
 단어값	Гульні_са_словамі_дадзеныя	functional-proposal
 단위	урок_значэнне	functional-proposal
@@ -210,6 +234,8 @@ original	localized	status
 대화가능	аддзел_інфармацыйных_тэхналогій_інтэрактыўны	functional-proposal
 대화허용	Дазволіць_інтэрактыўны	functional-proposal
 대화형	інтэрактыўны	functional-proposal
+더하기	знак_складання	functional-proposal
+덧셈	складанне	functional-proposal
 도구	Інструменты	functional-proposal
 도구글자	інструмент_сімвал	functional-proposal
 도구닫기	інструмент_закрыць	functional-proposal
@@ -232,8 +258,11 @@ original	localized	status
 되돌림변경	адмяніць_Змяненні	functional-proposal
 되돌림자료	адмяніць_дадзеныя	functional-proposal
 되돌림저장	кантрольны_пункт	functional-proposal
+둘	два	functional-proposal
+둘째	другі	functional-proposal
 뒤	Назад_значэнне	functional-proposal
 뒤길이	Назад_значэнне_даўжыня	functional-proposal
+뒤로	Назад	functional-proposal
 뒤형	Назад_значэнне_друкаваць	functional-proposal
 들어가기	увесці	functional-proposal
 들어온연결	Уваходны_кантакт	functional-proposal
@@ -292,6 +321,7 @@ original	localized	status
 명령줄	камандны_радок	functional-proposal
 명령코드	каманда_код	functional-proposal
 명령판	каманда_панэль	functional-proposal
+명령해석기	інтэрпрэтатарКаманд	functional-proposal
 명령형	каманда_друкаваць	functional-proposal
 모듈	модуль_значэнне	functional-proposal
 모드	рэжым_значэнне	functional-proposal
@@ -324,6 +354,7 @@ original	localized	status
 묶음도구	Архіў_інструмент	functional-proposal
 묶음수	Група_памер	functional-proposal
 문맥	Кантэкст_значэнне	functional-proposal
+문서	дакументацыя	functional-proposal
 문서관리	дакумент_менеджар	functional-proposal
 문자값	код_сімвала	functional-proposal
 문자부호	набор_сімвалаў	functional-proposal
@@ -340,6 +371,7 @@ original	localized	status
 문자자료	сімвал_буфер	functional-proposal
 문자화면	сімвал_дысплэй	functional-proposal
 문장	аператар_значэнне	functional-proposal
+밀리초	мілісекунда	functional-proposal
 밀어올리기	прагартаць	functional-proposal
 바꾸기	замяніць_значэнне	functional-proposal
 바로가기	ярлык_значэнне	functional-proposal
@@ -357,6 +389,7 @@ original	localized	status
 받음	прыняць_кантакт	functional-proposal
 방송	трансляцыя_значэнне	functional-proposal
 방식	спосаб_рэжым	functional-proposal
+방향	Кірунак	functional-proposal
 배열	масіў_значэнне	functional-proposal
 배열길이	масіў_даўжыня	functional-proposal
 배열만들기	вылучыць_масіў	functional-proposal
@@ -380,7 +413,9 @@ original	localized	status
 벡터	вектар_значэнне	functional-proposal
 변경	змяніць_значэнне	functional-proposal
 변경들	Змяненні_Спіс	functional-proposal
+변수	Пераменная	functional-proposal
 변위	Зрух_значэнне	functional-proposal
+변환	Пераўтварыць	functional-proposal
 별명	ярлык_значэнне_0a38607b	functional-proposal
 보고	справаздача_значэнне	functional-proposal
 보기	выгляд_значэнне	functional-proposal
@@ -437,6 +472,8 @@ original	localized	status
 빌드	зборка_сістэма	functional-proposal
 빌드경로	зборка_шлях	functional-proposal
 빌드하기	зборка	functional-proposal
+빼기	знак_аднімання	functional-proposal
+사각형	прамавугольнік	functional-proposal
 사건	Падзея	functional-proposal
 사건들	Падзеі_Спіс	functional-proposal
 사건목록	падзея_Спіс	functional-proposal
@@ -502,6 +539,9 @@ original	localized	status
 상태예외	стан_выключэнне	functional-proposal
 상태포트	стан_порт	functional-proposal
 상호통신망등록	рэгістраваць_пратакол_IP	functional-proposal
+새라이브러리	Новая_Бібліятэка	functional-proposal
+새이름	Новая_назва	functional-proposal
+색	колер	functional-proposal
 서버	сервер_значэнне	functional-proposal
 서버연결접속번호	сервер_паток_порт	functional-proposal
 서버원문	сервер_крыніца	functional-proposal
@@ -512,6 +552,7 @@ original	localized	status
 선택	вылучанае_значэнне	functional-proposal
 선택기	селектар_a916db4e	functional-proposal
 선택사항	Параметры	functional-proposal
+설명	Апісанне	functional-proposal
 설정	Усталёўкі	functional-proposal
 설정값	Налады_значэнне	functional-proposal
 설정경로	Налады_шлях	functional-proposal
@@ -523,8 +564,10 @@ original	localized	status
 설정확인	праверыць_Налады	functional-proposal
 설치	усталяваць_значэнне	functional-proposal
 설치경로	усталяванне_шлях	functional-proposal
+성공	поспех	functional-proposal
 세로이동	вертыкаль	functional-proposal
 셈통	лічыльнік_значэнне	functional-proposal
+셋째	трэці	functional-proposal
 셸	абалонка	functional-proposal
 셸도구	абалонка_Інструменты	functional-proposal
 셸문법	абалонка_сінтаксіс	functional-proposal
@@ -536,6 +579,8 @@ original	localized	status
 소유	уласнік_значэнне	functional-proposal
 소유자	уласнік_аб_ект	functional-proposal
 소유종	уласнік	functional-proposal
+소켓	Сокет	functional-proposal
+속도	скорасць	functional-proposal
 속성	атрыбут_значэнне	functional-proposal
 속성값	атрыбут_дадзеныя	functional-proposal
 속성이름	атрыбут_імя	functional-proposal
@@ -547,7 +592,9 @@ original	localized	status
 수동배치	ручны_Макет	functional-proposal
 수동연결	ручны_кантакт	functional-proposal
 수동연결준비	Падрыхтаваць_ручны_кантакт	functional-proposal
+수량	колькасць	functional-proposal
 수문자	лічба_сімвал	functional-proposal
+수정	Правіць	functional-proposal
 순서	парадак_значэнне	functional-proposal
 순서들	парадак_Спіс	functional-proposal
 순환	Цыклічная_значэнне	functional-proposal
@@ -606,6 +653,7 @@ original	localized	status
 쓰기여부	аддзел_інфармацыйных_тэхналогій_напісаць_аперацыя	functional-proposal
 씨앗	пачатковае_значэнне_значэнне	functional-proposal
 씨앗상태	пачатковае_значэнне_стан	functional-proposal
+아래	Знізу	functional-proposal
 아이피	IP_адрас	functional-proposal
 안내	файл_звестак_eb81d7d9	functional-proposal
 안내문	запыт	functional-proposal
@@ -641,6 +689,7 @@ original	localized	status
 연결끊기	адлучыць	functional-proposal
 연결다리	мост	functional-proposal
 연결닫기	закрыць_кантакт	functional-proposal
+연결됨	Злучана	functional-proposal
 연결장치	кантакт_прылада	functional-proposal
 연결접속번호	пратакол_кіравання_перадачай_TCP_порт	functional-proposal
 연결제어	кантакт_кіраванне	functional-proposal
@@ -666,9 +715,11 @@ original	localized	status
 예외종	выключэнне_клас	functional-proposal
 예외참조	выключэнне_Даведачныя_матэрыялы	functional-proposal
 예외처리	маркер_выключэнне	functional-proposal
+예제	прыклад	functional-proposal
 오류	ПАМЫЛКА	functional-proposal
 오류값	памылка_код	functional-proposal
 오류참조	памылка_Даведачныя_матэрыялы	functional-proposal
+오른쪽	правы	functional-proposal
 오프라인	аддзел_інфармацыйных_тэхналогій_не_ў_сетцы	functional-proposal
 올리기	запампоўка_Файлы	functional-proposal
 올릴이름	запампоўка_імя	functional-proposal
@@ -676,7 +727,10 @@ original	localized	status
 완충공간	буфер_Сховішча	functional-proposal
 완충크기	буфер_памер	functional-proposal
 외부원문	вышэйстаячы	functional-proposal
+왼쪽	левы	functional-proposal
 요소	элемент_значэнне	functional-proposal
+요약	Зводка	functional-proposal
+용량	ёмістасць	functional-proposal
 우편자료	паштовая_скрынка_дадзеныя	functional-proposal
 우편함	паштовая_скрынка	functional-proposal
 우편함주소	паштовая_скрынка_адрас	functional-proposal
@@ -707,12 +761,14 @@ original	localized	status
 원소형식	кампанент	functional-proposal
 원천	ранейшых_версій_крыніца	functional-proposal
 원천파일	ранейшых_версій_крыніца_Файлы	functional-proposal
+위	Зверху	functional-proposal
 위치	Пазіцыя	functional-proposal
 윗글쇠	клавіша_SHIFT	functional-proposal
 유니코드	Юнікод_значэнне	functional-proposal
 유형	друкаваць_катэгорыя	functional-proposal
 유효무리식별자	эфектыўны_Група_ідэнтыфікатар	functional-proposal
 유효사용자식별자	эфектыўны_карыстальнік_ідэнтыфікатар	functional-proposal
+음수	Адмоўныя	functional-proposal
 응답	адказаць	functional-proposal
 응답크기	адказаць_памер	functional-proposal
 이동	перамясціць_значэнне	functional-proposal
@@ -734,6 +790,8 @@ original	localized	status
 이름형식	імя_фармат	functional-proposal
 이미지	зборка_выява	functional-proposal
 이용허락파일	ліцэнзія	functional-proposal
+이후	Пасля	functional-proposal
+인수	Аргументы	functional-proposal
 인수기억	аргумент_памяць	functional-proposal
 인수목록	аргумент_Спіс	functional-proposal
 인수바이트	аргумент_байт	functional-proposal
@@ -757,6 +815,8 @@ original	localized	status
 읽기작업	чытач	functional-proposal
 읽기전용	толькі_для_чытання_значэнне	functional-proposal
 읽기전용값	толькі_для_чытання_код	functional-proposal
+입력	Увод	functional-proposal
+입력줄	Радок_уводу	functional-proposal
 입력칸	Тэкст_поле	functional-proposal
 입출력	увод_вывад	functional-proposal
 입출력예외	увод_вывад_выключэнне	functional-proposal
@@ -781,6 +841,7 @@ original	localized	status
 자르기	выразаць_значэнне	functional-proposal
 자리값	індэкс_значэнне	functional-proposal
 자릿값	лічба	functional-proposal
+자바	Java	functional-proposal
 자식	дзіця_значэнне	functional-proposal
 자식공간	дзіця_ПРАБЕЛ	functional-proposal
 자식식별자	дзіця_ідэнтыфікатар	functional-proposal
@@ -807,6 +868,7 @@ original	localized	status
 잘못된자료	памылковы_дадзеныя	functional-proposal
 잘못된주소	памылковы_адрас	functional-proposal
 잘못됨	аддзел_інфармацыйных_тэхналогій_памылковы	functional-proposal
+잠금	Заблакіраваць	functional-proposal
 장치	прылада_значэнне	functional-proposal
 장치들	Прылады_Спіс	functional-proposal
 장치식별자	прылада_ідэнтыфікатар	functional-proposal
@@ -869,6 +931,7 @@ original	localized	status
 제어문	кіраванне_аператар	functional-proposal
 제어연결	кіраванне	functional-proposal
 제이코로스	JPolOS	functional-proposal
+제한	Абмежаванне	functional-proposal
 조건	умова	functional-proposal
 조회	запыт_значэнне	functional-proposal
 종	клас_Азначэнне	functional-proposal
@@ -900,6 +963,7 @@ original	localized	status
 주소길이주소	адрас_даўжыня_адрас	functional-proposal
 주소문자	адрас_сімвал	functional-proposal
 주소바이트	адрас_байт	functional-proposal
+주소범위	Дыяпазон_адрасоў	functional-proposal
 주소변환제어	адрас_Пераклад_кіраванне	functional-proposal
 주소설정	набор_адрас	functional-proposal
 주소쓰기	напісаць_адрас	functional-proposal
@@ -952,6 +1016,8 @@ original	localized	status
 쪽찾기	выявіць_старонка	functional-proposal
 쪽크기	памер_старонкі	functional-proposal
 쪽표	старонка_табліца	functional-proposal
+차이	розніца	functional-proposal
+참	Сапраўдна	functional-proposal
 참조	Даведачныя_матэрыялы	functional-proposal
 참조얻기	атрымаць_Даведачныя_матэрыялы	functional-proposal
 참조이름	Даведачныя_матэрыялы_імя	functional-proposal
@@ -975,14 +1041,18 @@ original	localized	status
 처리	Працэс_значэнне_увядзенне	functional-proposal
 처리방식	Працэс_рэжым	functional-proposal
 첨자	ніжні_індэкс_значэнне	functional-proposal
+첫째	першы	functional-proposal
 체계	аперацыйная_сістэма_значэнне	functional-proposal
 체계도구	сістэма_інструмент	functional-proposal
 체계이름	сістэма_імя	functional-proposal
 체계조회	запыт_сістэма	functional-proposal
+초	секунда	functional-proposal
 초기화	ініцыялізаваць	functional-proposal
 초점	Фокус	functional-proposal
 초점요소	Важнае	functional-proposal
 최근	апошнія_значэнне	functional-proposal
+최대	Максімум	functional-proposal
+최소	Мінімум	functional-proposal
 추적기록	след_журнал	functional-proposal
 출력	Выхад	functional-proposal
 출력파일	выхадны_файл	functional-proposal
@@ -1039,6 +1109,7 @@ original	localized	status
 통과	перадаць_значэнне	functional-proposal
 통로	канал_увядзенне	functional-proposal
 통로번호	канал	functional-proposal
+통신	Камунікацыі	functional-proposal
 통신기억	Сетка_памяць	functional-proposal
 통신다리	Сетка_мост	functional-proposal
 통신다리항목	Сетка_мост_увядзенне	functional-proposal
@@ -1064,6 +1135,7 @@ original	localized	status
 통신접속번호	Сетка_нумар_порта	functional-proposal
 통신주소묶기	прывязаць_адрас	functional-proposal
 통신창구	Сетка_порт	functional-proposal
+특수	Адмысловыя	functional-proposal
 특수문자	спецыяльны_знак	functional-proposal
 틀	кадр_індэкс	functional-proposal
 틀명령	кадр_інструкцыя	functional-proposal
@@ -1071,6 +1143,7 @@ original	localized	status
 틀처리	Працэс_кадр	functional-proposal
 틀초기화	ініцыялізаваць_кадр	functional-proposal
 틀함수	кадр_спосаб	functional-proposal
+파이썬	Python	functional-proposal
 파일	Файл	functional-proposal
 파일객체열기	адкрыць_файл_аб_ект	functional-proposal
 파일기술자	файл_маркер	functional-proposal
@@ -1115,6 +1188,7 @@ original	localized	status
 파일흐름호출	файл_паток_выклік	functional-proposal
 판	версія_значэнне	functional-proposal
 판매자식별자	пастаўшчык_ідэнтыфікатар	functional-proposal
+판번호	Версія	functional-proposal
 판이름	версія_імя	functional-proposal
 패턴	узор_значэнне	functional-proposal
 편집	рэдагаваць_значэнне	functional-proposal
@@ -1141,6 +1215,7 @@ original	localized	status
 폴더이름	каталог_імя	functional-proposal
 폴더지우기	выдаліць_каталог	functional-proposal
 폴더찾기	выявіць_каталог	functional-proposal
+표	Табліца	functional-proposal
 표검사	чэк_табліца	functional-proposal
 표기	натацыя_значэнне	functional-proposal
 표시	паказаць_значэнне	functional-proposal
@@ -1157,10 +1232,14 @@ original	localized	status
 프로그램머리크기	праграма_Загаловак_памер	functional-proposal
 프로그램머리항목크기	праграма_Загаловак_увядзенне_памер	functional-proposal
 프로그램실행	паток_праграма	functional-proposal
+플래그	Сцягі	functional-proposal
 필드	поле_значэнне	functional-proposal
 필드상수	поле_канстанта	functional-proposal
 필드이름	імя_поля	functional-proposal
+하나	адзін	functional-proposal
+하드웨어	апаратнае_забеспячэнне	functional-proposal
 한국	Польшча	functional-proposal
+한쌍	пара	functional-proposal
 할당	вылучыць_Сховішча	functional-proposal
 할당마당	вылучэнне_Арэна	functional-proposal
 할일	задача_дзеянне	functional-proposal
@@ -1183,6 +1262,7 @@ original	localized	status
 함수코드	спосаб_код	functional-proposal
 함수형	спосаб_друкаваць	functional-proposal
 함수호출	выклік_спосаб	functional-proposal
+합	сума	functional-proposal
 항목	увядзенне_значэнне	functional-proposal
 항목시작	увядзенне_Пуск	functional-proposal
 항목참조	увядзенне_Даведачныя_матэрыялы	functional-proposal
@@ -1212,6 +1292,7 @@ original	localized	status
 호스트시작	вузел_запуск	functional-proposal
 호스트주소	вузел_адрас	functional-proposal
 호출틀	кадр	functional-proposal
+화면	экран	functional-proposal
 화면갈무리	здымак_экрана	functional-proposal
 화면마당	працоўны_стол	functional-proposal
 화면요소	віджэт	functional-proposal
@@ -1227,6 +1308,7 @@ original	localized	status
 확인합	праверка_кантрольная_сума	functional-proposal
 확장	пашырэнне_значэнне	functional-proposal
 확장오류	пашырэнне_памылка	functional-proposal
+환경	Асяроддзе	functional-proposal
 활동시각	дзеянні	functional-proposal
 활성	Актыўны	functional-proposal
 활성인가	аддзел_інфармацыйных_тэхналогій_Актыўны	functional-proposal

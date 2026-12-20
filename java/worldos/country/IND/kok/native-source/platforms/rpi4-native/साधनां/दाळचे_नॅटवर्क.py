@@ -24,7 +24,7 @@ def निर्माण_करचें_नॅटवर्क(रूट_पा
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        पाळो_दिवचो_आदेश([संग्रह_साधन, 'rcs', 새라이브러리] + नियुक्त_स्थान_फायली)
-        새라이브러리.replace(लायब्ररी)
+        नवीन_पुस्तकालय=Path(임시경로)/'libnetwork.a'
+        पाळो_दिवचो_आदेश([संग्रह_साधन, 'rcs', नवीन_पुस्तकालय] + नियुक्त_स्थान_फायली)
+        नवीन_पुस्तकालय.replace(लायब्ररी)
     return लायब्ररी

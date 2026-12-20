@@ -150,11 +150,11 @@ def pasang_VALUE(permintaan, nombor_port):
             부분들 = LALUAN.split("/")
             for 수 in range(2, len(부분들)):
                 direktori_VALUE = "/".join(부분들[:수])
-                종류 = sistem_pengendalian.path_kind(direktori_VALUE)
-                if 종류 == 0:
+                jenis = sistem_pengendalian.path_kind(direktori_VALUE)
+                if jenis == 0:
                     sistem_pengendalian.mkdir(direktori_VALUE)
                     만든폴더.append(direktori_VALUE)
-                elif 종류 != 2:
+                elif jenis != 2:
                     raise ValueError("direktori_VALUE 경로에 파일이 있습니다: " + direktori_VALUE)
             만든파일.append(LALUAN)
             tulis_LOG(LALUAN, data)
@@ -187,19 +187,19 @@ def alih_keluar_pemasukan(Nama):
     print("alih_keluar_pemasukan 완료:", Nama)
 
 
-def Jalan(인수):
+def Jalan(Argumen):
     nombor_port = 8027
-    if len(인수) >= 2 and 인수[-2] == "--port":
-        nombor_port = int(인수[-1])
-        인수 = 인수[:-2]
-    if 인수 == ["list"]:
+    if len(Argumen) >= 2 and Argumen[-2] == "--port":
+        nombor_port = int(Argumen[-1])
+        Argumen = Argumen[:-2]
+    if Argumen == ["list"]:
         for Nama, msinfo32_exe in 목록읽기().items():
             print(Nama, msinfo32_exe["version"])
-    elif len(인수) == 2 and 인수[0] == "install":
-        pasang_VALUE(인수[1], nombor_port)
-    elif len(인수) == 2 and 인수[0] == "uninstall":
-        alih_keluar_pemasukan(인수[1])
-    elif not 인수 or 인수 in (["--help"], ["--version"]):
+    elif len(Argumen) == 2 and Argumen[0] == "install":
+        pasang_VALUE(Argumen[1], nombor_port)
+    elif len(Argumen) == 2 and Argumen[0] == "uninstall":
+        alih_keluar_pemasukan(Argumen[1])
+    elif not Argumen or Argumen in (["--help"], ["--version"]):
         print("jkoros pip 1 / MicroPython sumber_pepohon 설치기 (PyPA pip 전체가 아님)")
         print("pip install Nama[==버전] [--port 8027] | pip list | pip uninstall Nama")
         print("hos: alat/laksanakan_perintah.py --network --pip; /lib는 재부팅 때 사라지는 RAM입니다.")

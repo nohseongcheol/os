@@ -1,4 +1,4 @@
-#include "파일규약.h"
+#include "ဖိုင်ဒွိစုံကြားခံစံ.h"
 class စာတမ်းစီမံသူ {
     int နံပါတ်;
 public:

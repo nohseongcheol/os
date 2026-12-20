@@ -9,6 +9,6 @@ if __name__ == '__main__':
     program_hapës.run_module('되돌림시험서버', run_name='__main__', alter_sys=True)
 else:
     구현 = TAKE_VALUE.import_module('되돌림시험서버')
-    대응 = {'data': 'të_dhëna', 'e': '보조항목', 'connection': 'lidhje_e05f319b', 'f': 'skedar_futje', 'peer': 'homolog_VALUE', 'self': '자신', 'udp': '전문제어', 't': 'Terminali_futje', 'tcp': 'lidhje_kontroll', 'EchoFixture': '되돌림시험서버', 'args': 'argument_ARRAY', 'chunk': '조각'}
+    대응 = {'data': 'të_dhëna', 'e': '보조항목', 'connection': 'lidhje_e05f319b', 'f': 'skedar_futje', 'peer': 'homolog_VALUE', 'self': '자신', 'udp': '전문제어', 't': 'Terminali_futje', 'tcp': 'lidhje_kontroll', 'EchoFixture': '되돌림시험서버', 'args': 'argument_ARRAY', 'chunk': 'thyez'}
     for 이전, 현재 in 대응.items():
         if hasattr(구현, 현재): globals()[이전] = getattr(구현, 현재)

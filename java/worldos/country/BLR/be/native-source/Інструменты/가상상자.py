@@ -18,18 +18,18 @@ class 실행오류(RuntimeError):
     pass
 
 
-def выканаць_абалонка_каманда(인수):
-    환경 = dict(os.environ, LC_ALL='C')
-    결과 = subprocess.run([str(значэнне) for значэнне in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
-    кантэнт_значэнне = 결과.stdout.decode('utf-8', 'replace')
-    if 결과.returncode:
-        raise 실행오류('Загад няўдача_значэнне: ' + ' '.join(str(значэнне) for значэнне in 인수) + '\n' + кантэнт_значэнне[-10000:])
+def выканаць_абалонка_каманда(Аргументы):
+    Асяроддзе = dict(os.environ, LC_ALL='C')
+    рэзультат = subprocess.run([str(значэнне) for значэнне in Аргументы], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                         env=Асяроддзе, timeout=180)
+    кантэнт_значэнне = рэзультат.stdout.decode('utf-8', 'replace')
+    if рэзультат.returncode:
+        raise 실행오류('Загад няўдача_значэнне: ' + ' '.join(str(значэнне) for значэнне in Аргументы) + '\n' + кантэнт_значэнне[-10000:])
     return кантэнт_значэнне
 
 
 def атрыбут_значэнне(кантэнт_значэнне):
-    결과 = {}
+    рэзультат = {}
     for лінія in кантэнт_значэнне.splitlines():
         if '=' not in лінія:
             continue
@@ -43,16 +43,16 @@ def атрыбут_значэнне(кантэнт_значэнне):
                 if 끝 == len(значэнне): значэнне = 읽은값
             except ValueError:
                 raise 실행오류('VirtualBox атрыбут_значэнне фармат_значэнне ПАМЫЛКА: ' + лінія)
-        결과[Назва] = значэнне
-    return 결과
+        рэзультат[Назва] = значэнне
+    return рэзультат
 
 
 def 등록목록(кантэнт_значэнне):
-    결과 = {}
+    рэзультат = {}
     for лінія in кантэнт_значэнне.splitlines():
         일치 = re.fullmatch(r'"(.*)" \{([0-9a-fA-F-]{36})\}', лінія)
-        if 일치: 결과[일치.group(2).lower()] = 일치.group(1)
-    return 결과
+        if 일치: рэзультат[일치.group(2).lower()] = 일치.group(1)
+    return рэзультат
 
 
 def кантрольная_сума(ШЛЯХ):
@@ -74,12 +74,12 @@ class праграма_выклік_праграм:
     def ШЛЯХ(self, аднарангавы_значэнне):
         if Path(аднарангавы_значэнне).is_absolute() or '..' in Path(аднарангавы_значэнне).parts:
             raise 실행오류('잘못된 관리 ШЛЯХ: ' + str(аднарангавы_значэнне))
-        결과 = self.보관
+        рэзультат = self.보관
         for 부분 in ['.vbox'] + list(Path(аднарангавы_значэнне).parts):
-            if 부분 == '.vbox': 결과 = self.보관
-            else: 결과 = 결과 / 부분
-            if 결과.is_symlink(): raise 실행오류('Злучыцца 경로는 사용하지 않습니다: ' + str(결과))
-        return 결과
+            if 부분 == '.vbox': рэзультат = self.보관
+            else: рэзультат = рэзультат / 부분
+            if рэзультат.is_symlink(): raise 실행오류('Злучыцца 경로는 사용하지 않습니다: ' + str(рэзультат))
+        return рэзультат
 
     def Чытанне(self):
         ШЛЯХ = self.ШЛЯХ('state.json')
@@ -223,8 +223,8 @@ def Выканаць():
         raise 실행오류('/dev/vboxdrv에 접근할 수 없습니다. вузел 드라이버 또는 샌드박스 권한을 확인하세요. 자동 재설치/дазвол_значэнне 변경은 하지 않습니다.')
     os.umask(0o077)
     выканаць_каманда.ШЛЯХ('lock').parent.mkdir(parents=True, exist_ok=True)
-    with выканаць_каманда.ШЛЯХ('lock').open('a') as 잠금:
-        try: fcntl.flock(잠금, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    with выканаць_каманда.ШЛЯХ('lock').open('a') as Заблакіраваць:
+        try: fcntl.flock(Заблакіраваць, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError: raise 실행오류('다른 jkoros VirtualBox выканаць_каманда 작업이 진행 중입니다.')
         print(json.dumps(выканаць_каманда.выканаць_каманда(), ensure_ascii=False, indent=2))
 

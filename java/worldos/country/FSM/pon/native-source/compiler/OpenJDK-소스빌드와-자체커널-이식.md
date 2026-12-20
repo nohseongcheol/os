@@ -91,7 +91,7 @@ python3 compiler/test_openjdk_image.py \
 ```
 
 현재 별도 환경에서 만든 JDK는 **Linux x86_64 musl용**이다. 일반 glibc 호스트에서
-경로만 지정해 실행할 수 없으며, 준비한 musl 환경 또는 일치하는 Linux 환경이 필요하다.
+경로만 지정해 실행할 수 없으며, 준비한 musl mourin_sahpw 또는 일치하는 Linux 환경이 필요하다.
 Raspberry Pi용 ARM64 산출물이라고 표시하지 않는다.
 
 준비된 이 작업 공간에서는 다음 단축 명령으로 같은 musl 환경을 사용한다.

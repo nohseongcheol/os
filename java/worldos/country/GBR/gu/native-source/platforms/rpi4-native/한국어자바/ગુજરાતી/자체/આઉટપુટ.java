@@ -5,5 +5,5 @@ public final class આઉટપુટ {
     private આઉટપુટ() {}
     public static void લખો(String લખાણ) { System.out.print(લખાણ); }
     public static void લખો_લાઇન(String લખાણ) { System.out.println(લખાણ); }
-    public static void 수쓰기(int 수) { System.out.println(수); }
+    public static void 수쓰기(int નંબર) { System.out.println(નંબર); }
 }

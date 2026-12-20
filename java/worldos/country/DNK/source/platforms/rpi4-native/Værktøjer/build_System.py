@@ -58,9 +58,9 @@ def Kør_2():
         if symbol_VÆRDI.startswith('jstream_') or symbol_VÆRDI.startswith('jnet_') and symbol_VÆRDI not in ('jnet_put', 'jnet_get'):
             eksportere_tabel[symbol_VÆRDI.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = eksportere_tabel.pop(symbol_VÆRDI)
     예제들 = ['public final class bundt { public static void Tilrettelæg() {']
-    for Sti in sorted((To_do_rod / '예제').iterdir()):
+    for Sti in sorted((To_do_rod / 'Eksempler').iterdir()):
         if Sti.is_file():
-            예제들.append('명령해석기.statisk_fil(%s, %s);' %
+            예제들.append('skal.statisk_fil(%s, %s);' %
                 (json.dumps(Sti.name), json.dumps(Sti.read_text(encoding='utf-8'), ensure_ascii=True)))
     (build_sti / 'bundt.java').write_text('\n'.join(예제들 + ['}}']), encoding='utf-8')
     예제만들기(To_do_rod, lager_rod, Udfør_kommando)

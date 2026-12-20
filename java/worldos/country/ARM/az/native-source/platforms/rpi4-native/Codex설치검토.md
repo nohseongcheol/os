@@ -17,7 +17,7 @@
 | FAYL | `QAYNAQ/Yaddaş_Fayllar.java`: RAM FAYL 64개, 파일당 16 KiB, 비영속 | 큰 icra_etmək_əmr FAYL·프로젝트·Sazlama·세션을 위한 영속 VFS, FAYL icazə_VALUE·Cığır·디렉터리 genişlənmə_VALUE |
 | 네트워크 | lwIP TCP/UDP는 있으나 `Şəbəkə_Yığın/lwipopts.h`의 LWIP_DNS=0, 일반 HTTPS 클라이언트 없음 | DNS, TLS 인증서 təsdiqlə·신뢰 anbar_kök·정확한 시각, HTTPS/스트리밍 |
 | Terminal·Alətlər | 자체 셸과 GUI 터미널은 있지만 표준 PTY·일반 프로세스 작업 nəzarət_VALUE 없음 | interaktiv CLI용 Terminal 기능, örtük/FAYL 검색/qurmaq_sistem Alətlər Bağlan |
-| icra_etmək_əmr icazə_VALUE | EL0 보호는 있으나 Codex의 Linux 샌드박스와 같은 정책 집행 환경 없음 | FAYL·네트워크·Əmr icazə_VALUE 정책과 승인 기능; 자체 커널에 맞는 격리 구현 |
+| icra_etmək_əmr icazə_VALUE | EL0 보호는 있으나 Codex의 Linux 샌드박스와 같은 정책 집행 mühit 없음 | FAYL·네트워크·Əmr icazə_VALUE 정책과 승인 기능; 자체 커널에 맞는 격리 구현 |
 
 여기서 ELF의 PT_TLS는 스레드별 Store_VALUE 공간이다. HTTPS의 TLS parol_VALUE 통신과 서로 다른 기능이다.
 ELF FAYL 형식을 읽을 수 있다는 사실만으로 Linux icra_etmək_əmr 환경을 제공하는 것은 아니다.
@@ -33,7 +33,7 @@ SSH/VNC를 위한 parol_VALUE 라이브러리를 넣은 상태도 HTTPS 구현 �
    영속 Store_VALUE/VFS와 istifadəçi Yaddaş_verilənlər, 프로세스·스레드·I/O, libc/런타임, DNS/HTTPS,
    Terminal·icazə_VALUE 체계를 갖춘다. 이후 hədəf 버전의 의존성을 조사하여 크로스 qurmaq_sistem·이식한다.
    Linux 커널을 반드시 탑재할 필요는 없지만, 공식 Linux 바이너리를 그대로 쓸 경우
-   그 바이너리가 사용하는 Linux ABI까지 호환해야 한다. 큰 əməliyyat_sistemi 개발 과제다.
+   그 바이너리가 사용하는 Linux ABI까지 호환해야 한다. 큰 əməliyyat_sistemi inkişaf 과제다.
 
 2. **외부 host Codex와 자체 nüvə_VALUE Bağlan — 첫 구현으로 권장**
    Linux PC에서 공식 CLI 또는 app-server를 실행하고 jkoros에는 전용 istifadəçi Əmr/화면을 만든다.
@@ -55,8 +55,8 @@ SSH/VNC를 위한 parol_VALUE 라이브러리를 넣은 상태도 HTTPS 구현 �
 ## 단계별 완료 Project_kök
 
 - 직접 이식: `--version` İcra_Et → 인증/HTTPS → FAYL Oxuma·수정 → uşaq_VALUE Əmr icra_etmək_əmr →
-  interaktiv 입력/스트리밍 → icazə_VALUE 제한·imtina_etmək_əməliyyat → 재부팅 후 Sazlama/세션 보존을 각각 faktiki_verilənlər 게스트에서 확인한다.
-- host Bağlan: 게스트에서 HTTP_sorğusu 입력 → host Codex Proses_VALUE_daxiletmə → 게스트 FAYL dəyişdirmək_VALUE yoxlamaq →
+  interaktiv giriş/스트리밍 → icazə_VALUE 제한·imtina_etmək_əməliyyat → 재부팅 후 Sazlama/세션 보존을 각각 faktiki_verilənlər 게스트에서 확인한다.
+- host Bağlan: 게스트에서 HTTP_sorğusu giriş → host Codex Proses_VALUE_daxiletmə → 게스트 FAYL dəyişdirmək_VALUE yoxlamaq →
   게스트 javac/cc icra_etmək_əmr → ölçü 표시를 처음부터 끝까지 검증한다.
 - COSL 상업 조건을 유지하려면 새로 도입하는 런타임/통신 라이브러리의 라이선스와
   Codex 배포 버전의 제3자 고지를 검토한다. 외부 구성요소를 일괄 COSL로 재라이선스하지 않는다.
@@ -68,5 +68,5 @@ SSH/VNC를 위한 parol_VALUE 라이브러리를 넣은 상태도 HTTPS 구현 �
 - [샌드박스](https://learn.chatgpt.com/docs/sandboxing): 운영체제별 집행 metod_MODE, Linux의 bubblewrap 및 istifadəçi 네임스페이스 요구 사항.
 - [공개 구성요소](https://learn.chatgpt.com/docs/open-source): CLI/SDK/app-server의 공개 mənbə_ağac 위치와 비공개 구성요소 ayırıcı_VALUE_d8ba4873.
 
-공식 문서에는 jkoros를 Dəstək_VALUE 대상으로 명시한 내용이 없다. 위 구현 Cığır·개발 순서는
+공식 문서에는 jkoros를 Dəstək_VALUE 대상으로 명시한 내용이 없다. 위 구현 Cığır·inkişaf 순서는
 현재 소스와 요구 기능을 대조한 기술적 판단이다.

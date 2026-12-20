@@ -19,6 +19,8 @@
 #define 보드작업만들기 board_task_create
 #define 보드작업상태 board_task_state
 #define 보드터미널 board_terminal
+#define 자바봉사시작 jfs_service_begin
+#define 자바봉사끝 jfs_service_end
 #define 보드사용자제어 board_user_control
 #define 보드사용자파일 board_user_file
 #define 보드사용자리눅스파일 board_user_linux_file

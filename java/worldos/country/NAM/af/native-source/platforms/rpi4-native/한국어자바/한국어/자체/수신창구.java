@@ -4,13 +4,13 @@ package 한국어.자체;
 /** 수신(受信)·ombou_VALUE(窓口): 들어오는 TCP 연결을 받아들이는 곳. */
 public final class 수신창구 {
     private final java.net.ServerSocket 표준창구;
-    private 수신창구(int 접속번호) throws I_O_uitsondering {
-        try { 표준창구 = new java.net.ServerSocket(접속번호);
+    private 수신창구(int Poortnommer) throws I_O_uitsondering {
+        try { 표준창구 = new java.net.ServerSocket(Poortnommer);
         } catch (java.io.IOException Fout) { throw CONVERT_uitsondering.I_O(Fout); }
         catch (RuntimeException Fout) { throw CONVERT_uitsondering.uitvoer_bevel(Fout); }
     }
-    public static 수신창구 skep(int 접속번호) throws I_O_uitsondering {
-        try { return new 수신창구(접속번호);
+    public static 수신창구 skep(int Poortnommer) throws I_O_uitsondering {
+        try { return new 수신창구(Poortnommer);
         } catch (java.io.IOException Fout) { throw CONVERT_uitsondering.I_O(Fout); }
         catch (RuntimeException Fout) { throw CONVERT_uitsondering.uitvoer_bevel(Fout); }
     }
@@ -19,9 +19,9 @@ public final class 수신창구 {
         } catch (java.io.IOException Fout) { throw CONVERT_uitsondering.I_O(Fout); }
         catch (RuntimeException Fout) { throw CONVERT_uitsondering.uitvoer_bevel(Fout); }
     }
-    public int 접속번호() { return 표준창구.getLocalPort(); }
-    public void UITTELLING(int 밀리초) throws I_O_uitsondering {
-        try { 표준창구.setSoTimeout(밀리초);
+    public int Poortnommer() { return 표준창구.getLocalPort(); }
+    public void UITTELLING(int millisekonde) throws I_O_uitsondering {
+        try { 표준창구.setSoTimeout(millisekonde);
         } catch (java.io.IOException Fout) { throw CONVERT_uitsondering.I_O(Fout); }
         catch (RuntimeException Fout) { throw CONVERT_uitsondering.uitvoer_bevel(Fout); }
     }

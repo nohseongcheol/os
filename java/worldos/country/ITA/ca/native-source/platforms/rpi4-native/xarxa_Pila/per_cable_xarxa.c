@@ -82,7 +82,7 @@ static struct {
     unsigned char rebre[Loop_COMPT][memòria_intermèdia_canviar_la_mida];
     unsigned char enviar[Loop_COMPT][memòria_intermèdia_canviar_la_mida];
     uint16_t 소비, 생산;
-    int 물리주소, Prepara, 속도;
+    int 물리주소, Prepara, celeritat;
     uint32_t 집계[5];
     uintptr_t verificar_Següent_element;
 } per_cable_VALOR __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *dispositiu_VALOR) {
         물리읽기(BRGPHY_MII_BMSR);
         int Estat_VALOR = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned 방식 = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = 방식 == 7 ? 1000 : 방식 == 5 ? 100 : 방식 == 2 ? 10 : 0;
-        per_cable_VALOR.속도 = Estat_VALOR >= 0 && (Estat_VALOR & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (per_cable_VALOR.속도) {
+        int celeritat = 방식 == 7 ? 1000 : 방식 == 5 ? 100 : 방식 == 2 ? 10 : 0;
+        per_cable_VALOR.celeritat = Estat_VALOR >= 0 && (Estat_VALOR & BRGPHY_BMSR_LINK) ? celeritat : 0;
+        if (per_cable_VALOR.celeritat) {
             uint32_t Ajusts = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Ajusts &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Ajusts | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Ajusts = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Ajusts | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Ajusts | (celeritat == 1000 ? GENET_UMAC_CMD_SPEED_1000 : celeritat == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(dispositiu_VALOR)) netif_set_link_up(dispositiu_VALOR);
         } else if (netif_is_link_up(dispositiu_VALOR)) netif_set_link_down(dispositiu_VALOR);
     }
@@ -253,8 +253,8 @@ void 유선망살피기(struct netif *dispositiu_VALOR) {
         sincronitzar();
         uint32_t Estat_VALOR = 유선저장기(GENET_RX_DESC_STATUS(càrrec_INDEX));
         unsigned durada_VALOR = (Estat_VALOR & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((Estat_VALOR & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || durada_VALOR < 16 || durada_VALOR > 1538) per_cable_VALOR.집계[4]++;
+        uint32_t frontera = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((Estat_VALOR & (frontera | GENET_RX_DESC_STATUS_RX_ERROR)) != frontera || durada_VALOR < 16 || durada_VALOR > 1538) per_cable_VALOR.집계[4]++;
         else {
             NETEJA_memòria_cau(per_cable_VALOR.rebre[càrrec_INDEX], durada_VALOR, 1);
             struct pbuf *dades = pbuf_alloc(PBUF_RAW, durada_VALOR - 2, PBUF_POOL);
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *dispositiu_VALOR) {
     }
 }
 uint32_t 유선망집계(unsigned introducció_VALOR) {
-    return introducció_VALOR < 5 ? per_cable_VALOR.집계[introducció_VALOR] : introducció_VALOR == 5 ? per_cable_VALOR.속도 : introducció_VALOR == 6 ? per_cable_VALOR.Prepara : 0;
+    return introducció_VALOR < 5 ? per_cable_VALOR.집계[introducció_VALOR] : introducció_VALOR == 5 ? per_cable_VALOR.celeritat : introducció_VALOR == 6 ? per_cable_VALOR.Prepara : 0;
 }

@@ -34,7 +34,7 @@ def Loop():
             기다리기(b'jkoros-native> ',0)
             dop('terminal');handvatsel_gebeurtenis(.3)
             dop('mkdir first; cd first; export NAME=one')
-            e_pos('vi 첫째.py\n'.encode(),b'NORMAL')
+            e_pos('vi eerste.py\n'.encode(),b'NORMAL')
             e_pos('i값 = 21\nprint(VALUE * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             beëindig_OFFSET=time.monotonic()+3
@@ -42,22 +42,22 @@ def Loop():
             e_pos(kortpad_VALUE(1),b'TERMINAL FOCUS 2');handvatsel_gebeurtenis(.2)
             assert b'/\r\n' in dop('pwd')
             dop('export NAME=two')
-            e_pos('vi 둘째.txt\n'.encode(),b'NORMAL')
+            e_pos('vi tweede.txt\n'.encode(),b'NORMAL')
             e_pos('i두 번째 venster\n'.encode(),b'INSERT')
             e_pos(klik_knoppie(180,12),b'TERMINAL FOCUS 1');handvatsel_gebeurtenis(.2)
             bevel_MODE();e_pos(b':wq\r')
             assert b'one:/first' in dop('echo "$NAME:$PWD"')
-            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in dop('cat 첫째.py')
-            maatreël=dop('python 첫째.py');assert b'42\r\n' in maatreël,maatreël
+            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in dop('cat eerste.py')
+            maatreël=dop('python eerste.py');assert b'42\r\n' in maatreël,maatreël
             # Close the first shell with its actual title-bar X; second editor resumes.
             e_pos(klik_knoppie(560,63),b'TERMINAL FOCUS 2');handvatsel_gebeurtenis(.2)
             bevel_MODE();e_pos(b':wq\r')
             assert b'two:/' in dop('echo "$NAME:$PWD"')
-            assert '두 번째 venster'.encode() in dop('cat 둘째.txt')
+            assert '두 번째 venster'.encode() in dop('cat tweede.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            e_pos('vi 둘째.txt\n'.encode(),b'NORMAL');e_pos(b'xu',b'NORMAL')
+            e_pos('vi tweede.txt\n'.encode(),b'NORMAL');e_pos(b'xu',b'NORMAL')
             e_pos(b'iX',b'INSERT');bevel_MODE();e_pos(b':q\r',b'Unsaved')
-            e_pos(b':q!\r');assert '두 번째 venster'.encode() in dop('cat 둘째.txt')
+            e_pos(b':q!\r');assert '두 번째 venster'.encode() in dop('cat tweede.txt')
             e_pos(kortpad_VALUE(1),b'TERMINAL FOCUS 1');handvatsel_gebeurtenis(.2)
             e_pos(kortpad_VALUE(1),b'TERMINAL FOCUS 3');handvatsel_gebeurtenis(.2)
             e_pos(kortpad_VALUE(1),b'TERMINAL FOCUS 4');handvatsel_gebeurtenis(.2)

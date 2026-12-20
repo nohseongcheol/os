@@ -4,7 +4,7 @@ public final class ljuska_sintaksa {
     static int[] IZVOR = new int[4 * 4096], 종류 = new int[4 * 128], Pokreni = new int[4 * 128], 끝 = new int[4 * 128];
     static int[] 변수이름 = new int[16 * 32], 변수값 = new int[16 * 256], 이름길이 = new int[16], VALUE_dužina = new int[16];
     static int[] skripta_VALUE = new int[4 * 16384];
-    static int stanje_VALUE, 깊이, 쓴수;
+    static int stanje_VALUE, Dubina, 쓴수;
     static boolean 연결중, skripta_završiti, ekstenzija_greška;
     static boolean naziv_znak(int kôd_znaka) { return kôd_znaka >= 'a' && kôd_znaka <= 'z' || kôd_znaka >= 'A' && kôd_znaka <= 'Z' || kôd_znaka == '_' || kôd_znaka >= 128; }
     static boolean 이름뒤(int kôd_znaka) { return naziv_znak(kôd_znaka) || kôd_znaka >= '0' && kôd_znaka <= '9'; }
@@ -136,7 +136,7 @@ public final class ljuska_sintaksa {
                     명령해석기.token_COUNT = 0; 쓴수 = 0; ekstenzija_greška = false;
                     for (int Loop_INDEX = 읽는자리; Loop_INDEX < Dalje_položaj; Loop_INDEX++) {
                         int 자료종류 = 종류[중첩깊이 * 128 + Loop_INDEX];
-                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { GRESKA("입력 전환이 겹쳤습니다"); return; } 입력쪽 = ++Loop_INDEX; } else { if (출력쪽 >= 0) { GRESKA("Ispis 전환이 겹쳤습니다"); return; } 출력쪽 = ++Loop_INDEX; 출력방식 = 자료종류; } continue; }
+                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { GRESKA("Ulaz 전환이 겹쳤습니다"); return; } 입력쪽 = ++Loop_INDEX; } else { if (출력쪽 >= 0) { GRESKA("Ispis 전환이 겹쳤습니다"); return; } 출력쪽 = ++Loop_INDEX; 출력방식 = 자료종류; } continue; }
                         if (명령해석기.token_COUNT == 32) { GRESKA("인수가 너무 많습니다"); return; }
                         int argument_INDEX = 명령해석기.token_COUNT++; 명령해석기.시작점[argument_INDEX] = 쓴수;
                         if (!Word_VALUE(Loop_INDEX, 중첩깊이)) return;
@@ -155,7 +155,7 @@ public final class ljuska_sintaksa {
                         if (입출력바꿈 == 0) 셸입출력.입력파일 = 처리값; else 셸입출력.izlazni_fajl = 처리값;
                     }
                     셸입출력.Dozvoliti_interaktivno = 중첩깊이 == 0 && 읽는자리 == 0 && Dalje_položaj == 총수;
-                    깊이 = 중첩깊이; 명령해석기.mjera = 0; ploča.입출력전환(1);
+                    Dubina = 중첩깊이; 명령해석기.mjera = 0; ploča.입출력전환(1);
                     명령해석기.Naredba();
                     ploča.Terminal(3);
                     int 반환값 = 명령해석기.mjera, tok_greška = 셸입출력.neuspjeh_VALUE;
@@ -171,8 +171,8 @@ public final class ljuska_sintaksa {
         }
     }
     static void Izvrši_fajl() {
-        if (명령해석기.token_COUNT != 2 || 깊이 >= 3) { 명령해석기.mjera = 2; 단말.Piši("사용법: sh Fajl (중첩 깊이 <= 3)\n"); return; }
-        int 중첩깊이 = 깊이 + 1, 처리값 = 명령해석기.Putanja(1); if (처리값 >= 0) 처리값 = Memorija_Fajlovi.Otvori(0);
+        if (명령해석기.token_COUNT != 2 || Dubina >= 3) { 명령해석기.mjera = 2; 단말.Piši("사용법: sh Fajl (중첩 Dubina <= 3)\n"); return; }
+        int 중첩깊이 = Dubina + 1, 처리값 = 명령해석기.Putanja(1); if (처리값 >= 0) 처리값 = Memorija_Fajlovi.Otvori(0);
         if (처리값 < 0) { 명령해석기.GRESKA(처리값); return; }
         int unos_COUNT = 0, bajt_podaci;
         while ((bajt_podaci = Memorija_Fajlovi.Čitaj(처리값)) != 256 && bajt_podaci >= 0 && unos_COUNT < 16384) skripta_VALUE[중첩깊이 * 16384 + unos_COUNT++] = bajt_podaci;
@@ -182,6 +182,6 @@ public final class ljuska_sintaksa {
             int 유효길이 = završiti_položaj - 읽는자리; if (유효길이 > 0 && skripta_VALUE[중첩깊이 * 16384 + završiti_položaj - 1] == 13) 유효길이--;
             Izvrši_komanda(skripta_VALUE, 중첩깊이 * 16384 + 읽는자리, 유효길이, 중첩깊이); 읽는자리 = završiti_položaj + 1;
         }
-        명령해석기.mjera = stanje_VALUE; skripta_završiti = false; 깊이 = 중첩깊이 - 1;
+        명령해석기.mjera = stanje_VALUE; skripta_završiti = false; Dubina = 중첩깊이 - 1;
     }
 }

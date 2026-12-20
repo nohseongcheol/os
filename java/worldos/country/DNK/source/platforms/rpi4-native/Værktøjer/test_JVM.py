@@ -13,7 +13,7 @@ def Kør_2():
     produktoutput = To_do_rod / 'build/verification/jvm'
     Hold_sti = produktoutput / 'classes'; Hold_sti.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = To_do_rod / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((To_do_rod / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((To_do_rod / '시험/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(Hold_sti)] + [str(streng_data) for streng_data in 원문목록])
     test_Liste = [('객체시험', ['Baggrund_VÆRDI', 'gren_VÆRDI', '계산가능']), ('예외시험', []), ('Samling_test', []),
              ('가닥시험', ['tæller_VÆRDI', 'job_To_do', 'tråd_VÆRDI']), ('한글시험', []), ('test_Netværk', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('bekræfte_5fb2b747.test_bundt', []), ('post_kompatibilitet_test', [])]
@@ -27,7 +27,7 @@ def Kør_2():
             명령인수 = ['python3', str(To_do_rod / 'Værktøjer/Udfør_fil.py'), str(Hold_sti / (Navn.replace('.', '/') + '.class'))]
             if '.' in Navn: 명령인수 += ['--class-name', Navn]
             for inkludere in 포함인수: 명령인수 += ['--include', str(Hold_sti / (inkludere + '.class'))]
-            if Navn == '한글소스': 명령인수[2] = str(To_do_rod / '시험/자바/한글소스.java')
+            if Navn == '한글소스': 명령인수[2] = str(To_do_rod / '시험/Java/한글소스.java')
             fuldført_sum = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             faktisk_KR = fuldført_sum.stdout.decode('utf-8').replace('\r\n', '\n')
             (produktoutput / (Navn + '.log')).write_text(faktisk_KR, encoding='utf-8')

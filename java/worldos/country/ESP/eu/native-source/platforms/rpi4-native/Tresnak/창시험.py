@@ -34,7 +34,7 @@ def Exekutatu_2():
             기다리기(b'jkoros-native> ',0)
             shell('terminal');helduleku_gertaera(.3)
             shell('mkdir first; cd first; export NAME=one')
-            bidali('vi 첫째.py\n'.encode(),b'NORMAL')
+            bidali('vi lehenengo.py\n'.encode(),b'NORMAL')
             bidali('i값 = 21\nprint(balio * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             amaitu_Geruzak=time.monotonic()+3
@@ -42,22 +42,22 @@ def Exekutatu_2():
             bidali(lasterbide_balio(1),b'TERMINAL FOCUS 2');helduleku_gertaera(.2)
             assert b'/\r\n' in shell('pwd')
             shell('export NAME=two')
-            bidali('vi 둘째.txt\n'.encode(),b'NORMAL')
+            bidali('vi bigarren.txt\n'.encode(),b'NORMAL')
             bidali('i두 번째 Leihoa\n'.encode(),b'INSERT')
             bidali(klik_botoi(180,12),b'TERMINAL FOCUS 1');helduleku_gertaera(.2)
             komando_MODA();bidali(b':wq\r')
             assert b'one:/first' in shell('echo "$NAME:$PWD"')
-            assert 'balio = 21\r\nprint(balio * 2)'.encode() in shell('cat 첫째.py')
-            EMAITZA=shell('python 첫째.py');assert b'42\r\n' in EMAITZA,EMAITZA
+            assert 'balio = 21\r\nprint(balio * 2)'.encode() in shell('cat lehenengo.py')
+            EMAITZA=shell('python lehenengo.py');assert b'42\r\n' in EMAITZA,EMAITZA
             # Close the first shell with its actual title-bar X; second editor resumes.
             bidali(klik_botoi(560,63),b'TERMINAL FOCUS 2');helduleku_gertaera(.2)
             komando_MODA();bidali(b':wq\r')
             assert b'two:/' in shell('echo "$NAME:$PWD"')
-            assert '두 번째 Leihoa'.encode() in shell('cat 둘째.txt')
+            assert '두 번째 Leihoa'.encode() in shell('cat bigarren.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            bidali('vi 둘째.txt\n'.encode(),b'NORMAL');bidali(b'xu',b'NORMAL')
+            bidali('vi bigarren.txt\n'.encode(),b'NORMAL');bidali(b'xu',b'NORMAL')
             bidali(b'iX',b'INSERT');komando_MODA();bidali(b':q\r',b'Unsaved')
-            bidali(b':q!\r');assert '두 번째 Leihoa'.encode() in shell('cat 둘째.txt')
+            bidali(b':q!\r');assert '두 번째 Leihoa'.encode() in shell('cat bigarren.txt')
             bidali(lasterbide_balio(1),b'TERMINAL FOCUS 1');helduleku_gertaera(.2)
             bidali(lasterbide_balio(1),b'TERMINAL FOCUS 3');helduleku_gertaera(.2)
             bidali(lasterbide_balio(1),b'TERMINAL FOCUS 4');helduleku_gertaera(.2)

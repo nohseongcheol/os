@@ -4,6 +4,6 @@ package Cymraeg.자체;
 /** 한국어로 선언·던지기·잡기를 할 수 있는 I_O_eithriad. */
 public class I_O_eithriad extends java.io.IOException {
     public I_O_eithriad() { super(); }
-    public I_O_eithriad(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public I_O_eithriad(String Disgrifiad) { super(Disgrifiad); }
+    public String Disgrifiad() { return getMessage(); }
 }

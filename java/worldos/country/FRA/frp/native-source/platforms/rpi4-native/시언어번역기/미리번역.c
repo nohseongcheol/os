@@ -8,13 +8,13 @@
 #include <stdarg.h>
 #include <string.h>
 #include <stdint.h>
-static unsigned char 자료[16384];static unsigned 길이,현재위치;static int 잘못됨;
+static unsigned char 자료[16384];static unsigned longior,현재위치;static int 잘못됨;
 static unsigned 꼬리표들[512],첫째값[512],둘째값[512],상수모음,현재클래스;
 static char 글[65536];static unsigned 글크기;
 typedef struct {unsigned 설정비트,Nom,서술값,명령열,Talyi,지역변수들,쌓임공간;} 메소드;
 static 메소드 메소드목록[64];static unsigned 메소드개수;
 static unsigned 필드이름[64],필드서술[64],필드상수[64],필드개수;
-static unsigned 가져오기(unsigned 개수){if(현재위치>길이||개수>길이-현재위치){잘못됨=1;return 0;}unsigned 자료위치=현재위치;현재위치+=개수;return 자료위치;}
+static unsigned 가져오기(unsigned 개수){if(현재위치>longior||개수>longior-현재위치){잘못됨=1;return 0;}unsigned 자료위치=현재위치;현재위치+=개수;return 자료위치;}
 static unsigned 바이트값(void){unsigned 자료위치=가져오기(1);return 잘못됨?0:자료[자료위치];}
 static unsigned 절반값(void){unsigned 가로좌표=바이트값();return 가로좌표<<8|바이트값();}
 static uint32_t 가득참(void){uint32_t 가로좌표=절반값();return 가로좌표<<16|절반값();}
@@ -34,7 +34,7 @@ static int 서술자(unsigned 식별자,int*결과){
 }
 static void 속성들(void){unsigned 개수=절반값();for(unsigned 순번=0;순번<개수&&!잘못됨;순번++){절반값();unsigned Talyi=가득참();가져오기(Talyi);}}
 static int 해석하기(void){
-    if(가득참()!=0xcafebabe)return -1;unsigned 부버전=절반값(),판번호=절반값();if(부버전||판번호<45||판번호>52)return -1;
+    if(가득참()!=0xcafebabe)return -1;unsigned 부버전=절반값(),Vèrsion=절반값();if(부버전||Vèrsion<45||Vèrsion>52)return -1;
     상수모음=절반값();if(상수모음<1||상수모음>512)return -1;
     for(unsigned 순번=1;순번<상수모음&&!잘못됨;순번++){
         꼬리표들[순번]=바이트값();switch(꼬리표들[순번]){
@@ -61,7 +61,7 @@ static int 해석하기(void){
         메소드*묶음수=메소드목록+순번;묶음수->설정비트=절반값();묶음수->Nom=절반값();묶음수->서술값=절반값();unsigned 항목수=절반값();
         for(unsigned 안쪽순번=0;안쪽순번<항목수&&!잘못됨;안쪽순번++){
             unsigned Nom=절반값(),Talyi=가득참(),Emprendre=현재위치;
-            if(Talyi>길이-현재위치)return -1;
+            if(Talyi>longior-현재위치)return -1;
             if(유니코드(Nom,"Code")){
                 묶음수->쌓임공간=절반값();묶음수->지역변수들=절반값();묶음수->Talyi=가득참();묶음수->명령열=가져오기(묶음수->Talyi);
                 if(묶음수->쌓임공간>128||묶음수->지역변수들>128||묶음수->Talyi>8192||절반값())return -1;속성들();
@@ -70,7 +70,7 @@ static int 해석하기(void){
         }
         if(!유니코드(묶음수->Nom,"<init>")&&(!(묶음수->설정비트&8)||(묶음수->설정비트&(0x100|0x20))||!묶음수->Talyi))return -1;
     }
-    속성들();return 잘못됨||현재위치!=길이?-1:0;
+    속성들();return 잘못됨||현재위치!=longior?-1:0;
 }
 static void 상수(unsigned 식별자){
     if(!식별자||식별자>=상수모음){잘못됨=1;return;}
@@ -102,13 +102,13 @@ static void 메소드번역(unsigned 색인){
     내보내기("static W m%u(",색인);for(int 순번=0;순번<개수;순번++)내보내기(순번?",W a%d":"W a%d",순번);if(!개수)내보내기("void");
     if((unsigned)개수>묶음수->지역변수들){잘못됨=1;return;}
     내보내기("){W v[%u]={0},s[128],x[16];int sp=0;W q,r;\n",묶음수->지역변수들?묶음수->지역변수들:1);for(int 순번=0;순번<개수;순번++)내보내기("v[%d]=a%d;",순번,순번);
-    unsigned 저장값=길이;길이=묶음수->명령열+묶음수->Talyi;현재위치=묶음수->명령열;
-    while(현재위치<길이&&!잘못됨){unsigned 명령위치=현재위치-묶음수->명령열,연산=바이트값();내보내기("L%u:;",명령위치);
+    unsigned 저장값=longior;longior=묶음수->명령열+묶음수->Talyi;현재위치=묶음수->명령열;
+    while(현재위치<longior&&!잘못됨){unsigned 명령위치=현재위치-묶음수->명령열,연산=바이트값();내보내기("L%u:;",명령위치);
         if(연산==0){}
         else if(연산==1)내보내기("P(0);");
         else if(연산>=2&&연산<=8)내보내기("P(%uU);",연산-3);
-        else if(연산==16){int 값=(int8_t)바이트값();내보내기("P(%uU);",(unsigned)값);}
-        else if(연산==17){int 값=(int16_t)절반값();내보내기("P(%uU);",(unsigned)값);}
+        else if(연산==16){int Valor=(int8_t)바이트값();내보내기("P(%uU);",(unsigned)Valor);}
+        else if(연산==17){int Valor=(int16_t)절반값();내보내기("P(%uU);",(unsigned)Valor);}
         else if(연산==18||연산==19)상수(연산==18?바이트값():절반값());
         else if(연산==21||연산==25){unsigned 순번=바이트값();if(순번>=묶음수->지역변수들)잘못됨=1;내보내기("P(v[%u]);",순번);}
         else if((연산>=26&&연산<=29)||(연산>=42&&연산<=45)){unsigned 순번=연산>=42?연산-42:연산-26;if(순번>=묶음수->지역변수들)잘못됨=1;내보내기("P(v[%u]);",순번);}
@@ -140,15 +140,15 @@ static void 메소드번역(unsigned 색인){
         if(잘못됨)printf("jaot: method %u bytecode %u at %u unsupported or malformed\n",색인,연산,명령위치);
         내보내기("\n");
     }
-    길이=저장값;내보내기("jfail();return 0;}\n");
+    longior=저장값;내보내기("jfail();return 0;}\n");
 }
 static unsigned 문자열단위(unsigned *자료위치,unsigned 끝위치){
     if(*자료위치>=끝위치){잘못됨=1;return 0;}unsigned 문자값=자료[(*자료위치)++];
     if(문자값<128)return 문자값;
     unsigned 개수=문자값>=0xc0&&문자값<=0xdf?1:문자값>=0xe0&&문자값<=0xef?2:3;
-    if(개수==3||개수>끝위치-*자료위치){잘못됨=1;return 0;}unsigned 값=문자값&((1u<<(6-개수))-1);
-    for(unsigned 순번=0;순번<개수;순번++){unsigned 다음=자료[(*자료위치)++];if((다음&0xc0)!=0x80)잘못됨=1;값=값<<6|(다음&63);}
-    if((개수==1&&값<128&&값!=0)||(개수==2&&값<2048))잘못됨=1;return 값;
+    if(개수==3||개수>끝위치-*자료위치){잘못됨=1;return 0;}unsigned Valor=문자값&((1u<<(6-개수))-1);
+    for(unsigned 순번=0;순번<개수;순번++){unsigned 다음=자료[(*자료위치)++];if((다음&0xc0)!=0x80)잘못됨=1;Valor=Valor<<6|(다음&63);}
+    if((개수==1&&Valor<128&&Valor!=0)||(개수==2&&Valor<2048))잘못됨=1;return Valor;
 }
 static void 문자열상수(unsigned 식별자){
     unsigned 부호없는값=첫째값[식별자];if(부호없는값<1||부호없는값>=상수모음||꼬리표들[부호없는값]!=1){잘못됨=1;return;}내보내기("static const unsigned char k%u[]={",식별자);
@@ -165,8 +165,8 @@ const char *자바미리번역원문(const char*Nom){
     size_t 개수=strlen(Nom);
     if(개수>4&&!strcmp(Nom+개수-4,".jar")){
         if(꾸러미열기(Nom)<0){printf("jaot: invalid JAR/Main-Class\n");return 0;}char 경로[256];const char*진입함수=꾸러미진입클래스();개수=strlen(진입함수);if(개수+6>=sizeof(경로))return 0;
-        for(unsigned 순번=0;순번<개수;순번++)경로[순번]=진입함수[순번]=='.'?'/':진입함수[순번];strcpy(경로+개수,".class");int 항목수=꾸러미읽기(경로,자료,sizeof(자료));if(항목수<0)return 0;길이=항목수;
-    }else{intptr_t 파일기술자=사용자호출(3,(uintptr_t)Nom,0,0,0,0,0);if(파일기술자<0)return 0;intptr_t 항목수=사용자호출(9,파일기술자,0,0,0,0,0);if(항목수<0||항목수>sizeof(자료)){사용자호출(4,파일기술자,0,0,0,0,0);return 0;}intptr_t 받은수=사용자호출(2,파일기술자,(uintptr_t)자료,항목수,0,0,0);사용자호출(4,파일기술자,0,0,0,0,0);if(받은수!=항목수)return 0;길이=항목수;}
+        for(unsigned 순번=0;순번<개수;순번++)경로[순번]=진입함수[순번]=='.'?'/':진입함수[순번];strcpy(경로+개수,".class");int 항목수=꾸러미읽기(경로,자료,sizeof(자료));if(항목수<0)return 0;longior=항목수;
+    }else{intptr_t 파일기술자=사용자호출(3,(uintptr_t)Nom,0,0,0,0,0);if(파일기술자<0)return 0;intptr_t 항목수=사용자호출(9,파일기술자,0,0,0,0,0);if(항목수<0||항목수>sizeof(자료)){사용자호출(4,파일기술자,0,0,0,0,0);return 0;}intptr_t 받은수=사용자호출(2,파일기술자,(uintptr_t)자료,항목수,0,0,0);사용자호출(4,파일기술자,0,0,0,0,0);if(받은수!=항목수)return 0;longior=항목수;}
     if(해석하기()<0){printf("jaot: requires static Java 8 int/reference subset without exceptions\n");return 0;}
     내보내기("typedef unsigned long W; extern void jfail(void);extern void jpush(W*,int*,W);extern W jpop(W*,int*);extern W jarray(int);extern W*jindex(W,int);extern int jlength(W),jdivide(int,int,int);extern void jprint(W,int,int);extern W jfread(W),jfwrite(W,W);static W fields[64];\n#define P(x) jpush(s,&sp,(W)(x))\n#define Q() jpop(s,&sp)\n");
     for(unsigned 순번=1;순번<상수모음&&!잘못됨;순번++)if(꼬리표들[순번]==8)문자열상수(순번);
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Nom){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",진입점);
     return 잘못됨?0:글;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

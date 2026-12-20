@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(పాఠ్యము):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', పాఠ్యము):
         raise argparse.ArgumentTypeError('స్పష్టత_మూల్యం ఆకృతి_మూల్యం: 1920x1080')
-    너비, 높이 = map(int, పాఠ్యము.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('మద్దతు_మూల్యం క్లిప్: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    వెడల్పు, ఎత్తు = map(int, పాఠ్యము.split('x'))
+    if not (640 <= వెడల్పు <= 1920 and 480 <= ఎత్తు <= 1080):
+        raise argparse.ArgumentTypeError('మద్దతు_మూల్యం క్లిప్: వెడల్పు 640~1920, ఎత్తు 480~1080')
+    return వెడల్పు, ఎత్తు
 
 
 def ఆదేశము(స్పష్టత_మూల్యం=(640, 480)):
@@ -61,17 +61,17 @@ def ఆదేశము(స్పష్టత_మూల్యం=(640, 480)):
     지원목록 = subprocess.check_output(నేపథ్యం_మూల్యం + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = 해상도읽기('{}x{}'.format(*స్పష్టత_మూల్యం))
+    వెడల్పు, ఎత్తు = 해상도읽기('{}x{}'.format(*స్పష్టత_మూల్యం))
     return నేపథ్యం_మూల్యం + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
-                   '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
+                   '-global', 'bcm2835-fb.xres=' + str(వెడల్పు),
+                   '-global', 'bcm2835-fb.yres=' + str(ఎత్తు), '-kernel',
                    str(ప్రొజెక్ట్_మూలం / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
 
 def నడుపుము():
     పార్సర్ = argparse.ArgumentParser(description='자체 Java Pi4 కెర్నల్_మూల్యం. 직렬 셸은 Ctrl+A X, --desktop은 Ctrl+C로 నిష్క్రమణ_అనువర్తనం.')
     పార్సర్.add_argument('--display', default='none', help='none 또는 gtk/sdl (హోస్ట్ మద్దతు_మూల్యం 필요)')
-    పార్సర్.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 화면 పరిమాణం. 예: 1920x1080; స్వయంసిద్ధ_విలువ 640x480')
+    పార్సర్.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 తెర పరిమాణం. 예: 1920x1080; స్వయంసిద్ధ_విలువ 640x480')
     పార్సర్.add_argument('--vnc', help='예: 127.0.0.1:2 → VNC 포트 5902. కీ_మూల్యం 입력은 UART 터미널에서 합니다.')
     పార్సర్.add_argument('--desktop', action='store_true', help='VNC 키보드/한글 입력을 UART로 연결하고 GUI 터미널을 엽니다.')
     పార్సర్.add_argument('--port', type=int, default=5902, help='--desktop의 localhost VNC 포트')

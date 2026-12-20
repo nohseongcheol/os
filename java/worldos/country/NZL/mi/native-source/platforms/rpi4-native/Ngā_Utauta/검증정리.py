@@ -24,7 +24,7 @@ def whakahaere():
         상대경로 = 'report.json' if Ingoa == 'boot' else Ingoa+'/report.json'
         raraunga = json.loads((whakamana_ara/상대경로).read_text())
         if not raraunga.get('passed') or raraunga.get('kernel_sha256') != kākano_hash:
-            raise SystemExit('현재 커널에 대한 성공 기록이 필요합니다: '+상대경로)
+            raise SystemExit('현재 커널에 대한 angitu 기록이 필요합니다: '+상대경로)
         기록들[Ingoa] = {'passed': True, 'report': 상대경로}
     taki_ingoa = json.loads((whakamana_ara/'naming/report.json').read_text())
     if not taki_ingoa['passed'] or not taki_ingoa['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -32,7 +32,7 @@ def whakahaere():
         if hash_kōnae(whakaatu_pūtake/ara) != 기대값: raise SystemExit('명명 검사 Hoki_uara 바뀐 C pūtake: '+ara)
     자바검사 = json.loads((whakamana_ara/'jvm/report.json').read_text())
     직접화면 = json.loads((whakamana_ara/'swing/report.json').read_text())
-    if not 직접화면.get('direct_korean_gui'): raise SystemExit('Reo_Māori 직접 화면 kawe_tono 시험 필요')
+    if not 직접화면.get('direct_korean_gui'): raise SystemExit('Reo_Māori 직접 mata kawe_tono 시험 필요')
     taki_paita_uara = json.loads((whakamana_ara/'naming/direct-bytecode.json').read_text())
     if not taki_paita_uara['passed'] or taki_paita_uara['jar_sha256'] != hash_kōnae(whakaatu_pūtake/'dist/jkoros-native-korean.jar'):
         raise SystemExit('현재 Reo_Māori 라이브러리의 직접 호출 바이트코드 manatoko 필요')
@@ -51,16 +51,16 @@ def whakahaere():
     if not 예제검사.get('swing_example_korean_input_button_label_and_close') or 예제검사['examples_executed'] != 13:
         raise SystemExit('Reo_Māori Swing 창을 포함한 예제 13개 시험 필요')
     if sorted(taki_taumira['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
-        raise SystemExit('640×480, 1280×720, 1920×1080 tūturu_raraunga 화면 시험 필요')
+        raise SystemExit('640×480, 1280×720, 1920×1080 tūturu_raraunga mata 시험 필요')
     if 자바검사['korean_library_sha256'] != hash_kōnae(whakaatu_pūtake/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 Hoki_uara 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java 시험 Hoki_uara 라이브러리가 바뀌었습니다.')
     for Ingoa in ('한국어통신시험','한국어예외시험'):
         if not any(tāurunga_uara['name']==Ingoa and tāurunga_uara.get('openjdk_output_equal') for tāurunga_uara in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+Ingoa)
     예외들 = sorted(ara.stem for ara in (whakaatu_pūtake/'한국어자바/Reo_Māori/자체').glob('*예외.java'))
     예외기록 = (whakamana_ara/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for Ingoa in 예외들:
-        if '\n'+Ingoa+'\n' not in 예외기록: raise SystemExit('예외 waihanga·잡기·설명 시험 필요: '+Ingoa)
+        if '\n'+Ingoa+'\n' not in 예외기록: raise SystemExit('예외 waihanga·잡기·Whakaaturanga 시험 필요: '+Ingoa)
     명세 = json.loads((whakaatu_pūtake/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != hash_kōnae(whakaatu_pūtake/'dist/jkoros-native-rpi4.img'):
         raise SystemExit('배포 IMAGE_uara hash_kōnae 불일치')
@@ -70,14 +70,14 @@ def whakahaere():
         부팅설정 = pūpū.read('config.txt')
         for Ingoa, rahi in zip(('width', 'height'), 명세['framebuffer_resolution']):
             if 'framebuffer_'+Ingoa+'='+str(rahi) not in 부팅설정.decode().splitlines():
-                raise SystemExit('부팅 ZIP 화면 Ngā_Tautuhinga 불일치')
+                raise SystemExit('부팅 ZIP mata Ngā_Tautuhinga 불일치')
     with tempfile.TemporaryDirectory(prefix='release-check-', dir=str(whakaatu_pūtake/'build')) as 임시:
         복사본 = Path(임시)/'kernel8.img'
         subprocess.check_call(['mcopy','-i',str(whakaatu_pūtake/'dist/jkoros-native-rpi4.img')+'@@1048576','::/kernel8.img',str(복사본)])
         if hash_kōnae(복사본) != kākano_hash: raise SystemExit('SD IMAGE_uara kākano_uara_0611a8a8 불일치')
         tārua_Ngā_Tautuhinga = Path(임시)/'config.txt'
         subprocess.check_call(['mcopy','-i',str(whakaatu_pūtake/'dist/jkoros-native-rpi4.img')+'@@1048576','::/config.txt',str(tārua_Ngā_Tautuhinga)])
-        if tārua_Ngā_Tautuhinga.read_bytes() != 부팅설정: raise SystemExit('SD 영상과 ZIP 화면 Ngā_Tautuhinga 불일치')
+        if tārua_Ngā_Tautuhinga.read_bytes() != 부팅설정: raise SystemExit('SD 영상과 ZIP mata Ngā_Tautuhinga 불일치')
     LOG_RECORD = {'passed': True, 'verified_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
             'target': 'own Java AOT kernel, Raspberry Pi 4 ARM64', 'kernel_sha256': kākano_hash,
             'linux_kernel_loaded': False, 'physical_board_tested': False,

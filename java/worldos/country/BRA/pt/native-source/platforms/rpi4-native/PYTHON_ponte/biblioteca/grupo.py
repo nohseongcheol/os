@@ -26,10 +26,10 @@ def gravar_LOG(caminho, dados):
 def cheque_caminho(caminho):
     if not isinstance(caminho, str) or not caminho.endswith(".py"):
         raise ValueError("Python 소스만 설치할 número 있습니다.")
-    if any(부분 in ("", ".", "..") or 부분.startswith(".") for 부분 in caminho.split("/")):
+    if any(subparte in ("", ".", "..") or subparte.startswith(".") for subparte in caminho.split("/")):
         raise ValueError("허용하지 않는 grupo caminho")
     if "\\" in caminho or any(ord(caractere_VALOR) < 32 or ord(caractere_VALOR) == 127 for caractere_VALOR in caminho):
-        raise ValueError("잘못된 caminho 문자")
+        raise ValueError("잘못된 caminho Caracteres")
     resultado = "/lib/" + caminho
     if len(resultado.encode("utf-8")) > 63 or caminho in ("Português.py", "grupo.py"):
         raise ValueError("grupo 경로가 너무 길거나 valor_padrão 라이브러리와 겹칩니다.")
@@ -37,29 +37,29 @@ def cheque_caminho(caminho):
 
 
 class receber_fluxo:
-    def __init__(자신, empresa):
-        자신.empresa = empresa
-        자신.남은자료 = b""
-        자신.iniciar = SO.ticks_ms()
+    def __init__(valorPróprioDaInstância, empresa):
+        valorPróprioDaInstância.empresa = empresa
+        valorPróprioDaInstância.dadosRestantes = b""
+        valorPróprioDaInstância.iniciar = SO.ticks_ms()
 
-    def 정확히읽기(자신, duração_VALOR):
+    def lerExatamente(valorPróprioDaInstância, duração_VALOR):
         dados = bytearray()
         while len(dados) < duração_VALOR:
-            if SO.ticks_ms() - 자신.iniciar > 90000:
+            if SO.ticks_ms() - valorPróprioDaInstância.iniciar > 90000:
                 raise ValueError("grupo relé_VALOR resposta valor_temporal 초과")
-            if not 자신.남은자료:
+            if not valorPróprioDaInstância.dadosRestantes:
                 try:
-                    자신.남은자료 = SO.tcp_read(자신.empresa, 512)
+                    valorPróprioDaInstância.dadosRestantes = SO.tcp_read(valorPróprioDaInstância.empresa, 512)
                 except OSError as erro:
                     if erro.args[0] != 11:
                         raise
                     SO.sleep_ms(10)
                     continue
-                if not 자신.남은자료:
+                if not valorPróprioDaInstância.dadosRestantes:
                     raise ValueError("grupo 전송이 중간에 끝났습니다.")
-            item_CONT_NÚM = min(duração_VALOR - len(dados), len(자신.남은자료))
-            dados.extend(자신.남은자료[:item_CONT_NÚM])
-            자신.남은자료 = 자신.남은자료[item_CONT_NÚM:]
+            item_CONT_NÚM = min(duração_VALOR - len(dados), len(valorPróprioDaInstância.dadosRestantes))
+            dados.extend(valorPróprioDaInstância.dadosRestantes[:item_CONT_NÚM])
+            valorPróprioDaInstância.dadosRestantes = valorPróprioDaInstância.dadosRestantes[item_CONT_NÚM:]
             SO.sleep_ms(0)
         return bytes(dados)
 
@@ -92,39 +92,39 @@ def baixar(solicitação, número_da_porta):
                 if SO.ticks_ms() - iniciar > 10000:
                     raise ValueError("grupo solicitação Transferir_VALOR valor_temporal 초과")
         fluxo_VALOR = receber_fluxo(empresa)
-        HEAD_VALOR = fluxo_VALOR.정확히읽기(8)
+        HEAD_VALOR = fluxo_VALOR.lerExatamente(8)
         if HEAD_VALOR[:4] != b"JKP1":
             raise ValueError("grupo Transferir_VALOR valor_do_contrato 불일치")
         duração_VALOR = (HEAD_VALOR[4] << 24) | (HEAD_VALOR[5] << 16) | (HEAD_VALOR[6] << 8) | HEAD_VALOR[7]
         if duração_VALOR > 8192:
             raise ValueError("grupo 명세가 너무 큽니다.")
-        especificação = json.loads(fluxo_VALOR.정확히읽기(duração_VALOR).decode())
+        especificação = json.loads(fluxo_VALOR.lerExatamente(duração_VALOR).decode())
         if "error" in especificação:
             raise ValueError(especificação["error"])
         if not 1 <= len(especificação["files"]) <= 16:
             raise ValueError("꾸러미당 fonte_árvore 파일은 1~16개여야 합니다.")
         if sum(entrada_VALOR_962f286b["size"] for entrada_VALOR_962f286b in especificação["files"]) > 65536:
             raise ValueError("grupo fonte_árvore 합계는 64 KiB 이하여야 합니다.")
-        파일들 = {}
+        entradasDeArquivos = {}
         for entrada_VALOR_962f286b in especificação["files"]:
             caminho = cheque_caminho(entrada_VALOR_962f286b["path"])
-            if caminho in 파일들 or not 0 <= entrada_VALOR_962f286b["size"] <= 16384:
+            if caminho in entradasDeArquivos or not 0 <= entrada_VALOR_962f286b["size"] <= 16384:
                 raise ValueError("중복 caminho 또는 ficheiro Tamanho 초과")
-            dados = fluxo_VALOR.정확히읽기(entrada_VALOR_962f286b["size"])
+            dados = fluxo_VALOR.lerExatamente(entrada_VALOR_962f286b["size"])
             if impressão_digital_VALOR(dados) != entrada_VALOR_962f286b["sha256"]:
                 raise ValueError("grupo ficheiro SHA-256 불일치")
             # 실행하지 않고 em_dia_item MicroPython의 문법으로 먼저 검사한다.
             compile(dados.decode("utf-8"), caminho, "exec")
-            파일들[caminho] = dados
+            entradasDeArquivos[caminho] = dados
             gc.collect()
-        return especificação, 파일들
+        return especificação, entradasDeArquivos
     finally:
         SO.udp_close(empresa)
 
 
 def instalar_VALOR(solicitação, número_da_porta):
     print("grupo baixar:", solicitação)
-    especificação, 파일들 = baixar(solicitação, número_da_porta)
+    especificação, entradasDeArquivos = baixar(solicitação, número_da_porta)
     entrada_Lista_f07b3200 = leitura_Lista()
     Nome = especificação["name"]
     if Nome in entrada_Lista_f07b3200:
@@ -135,42 +135,42 @@ def instalar_VALOR(solicitação, número_da_porta):
             print("이미 설치됨:", Nome, especificação["version"])
             return
         raise ValueError("다른 버전이 있습니다. pip uninstall로 제거한 BACK_VALOR 설치하십시오.")
-    for caminho in 파일들:
+    for caminho in entradasDeArquivos:
         if SO.path_kind(caminho):
             raise ValueError("기존 파일을 덮어쓰지 않습니다: " + caminho)
-    entrada_Lista_f07b3200[Nome] = {"version": especificação["version"], "files": {caminho: impressão_digital_VALOR(dados) for caminho, dados in 파일들.items()}}
-    새목록 = json.dumps(entrada_Lista_f07b3200).encode()
-    if len(새목록) > 16384:
+    entrada_Lista_f07b3200[Nome] = {"version": especificação["version"], "files": {caminho: impressão_digital_VALOR(dados) for caminho, dados in entradasDeArquivos.items()}}
+    novaLista = json.dumps(entrada_Lista_f07b3200).encode()
+    if len(novaLista) > 16384:
         raise ValueError("grupo entrada_Lista_f07b3200 Tamanho 초과")
     Anterior_Lista = SO.read(Lista_caminho) if SO.path_kind(Lista_caminho) else None
-    만든파일 = []
-    만든폴더 = []
+    arquivoCriado = []
+    pastaCriada = []
     try:
-        for caminho, dados in 파일들.items():
-            부분들 = caminho.split("/")
-            for número in range(2, len(부분들)):
-                Diretório_VALOR = "/".join(부분들[:número])
+        for caminho, dados in entradasDeArquivos.items():
+            componentes = caminho.split("/")
+            for número in range(2, len(componentes)):
+                Diretório_VALOR = "/".join(componentes[:número])
                 Tipo_VALOR = SO.path_kind(Diretório_VALOR)
                 if Tipo_VALOR == 0:
                     SO.mkdir(Diretório_VALOR)
-                    만든폴더.append(Diretório_VALOR)
+                    pastaCriada.append(Diretório_VALOR)
                 elif Tipo_VALOR != 2:
                     raise ValueError("Diretório_VALOR 경로에 파일이 있습니다: " + Diretório_VALOR)
-            만든파일.append(caminho)
+            arquivoCriado.append(caminho)
             gravar_LOG(caminho, dados)
-        gravar_LOG(Lista_caminho, 새목록)
+        gravar_LOG(Lista_caminho, novaLista)
     except Exception:
-        for caminho in 만든파일:
+        for caminho in arquivoCriado:
             if SO.path_kind(caminho):
                 SO.remove(caminho)
-        for Diretório_VALOR in reversed(만든폴더):
+        for Diretório_VALOR in reversed(pastaCriada):
             SO.rmdir(Diretório_VALOR)
         if Anterior_Lista is not None:
             gravar_LOG(Lista_caminho, Anterior_Lista)
         elif SO.path_kind(Lista_caminho):
             SO.remove(Lista_caminho)
         raise
-    print("instalar_VALOR 완료:", Nome, especificação["version"], "→ /lib (RAM)")
+    print("instalar_VALOR estáConcluído:", Nome, especificação["version"], "→ /lib (RAM)")
 
 
 def remover_entrada(Nome):
@@ -184,7 +184,7 @@ def remover_entrada(Nome):
         SO.remove(caminho)
     del entrada_Lista_f07b3200[Nome]
     gravar_LOG(Lista_caminho, json.dumps(entrada_Lista_f07b3200).encode())
-    print("remover_entrada 완료:", Nome)
+    print("remover_entrada estáConcluído:", Nome)
 
 
 def iniciar(argumentos):

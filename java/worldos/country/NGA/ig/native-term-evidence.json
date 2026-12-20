@@ -51,5 +51,287 @@
     "etymology_review": "pending",
     "whole_roles": 1114,
     "pending_roles": 2531
+  },
+  "residual_names": {
+    "global_roles": {
+      "너비": "obosara",
+      "높이": "Ogo_Ogologo",
+      "둘": "àbụ̀ọ",
+      "색": "àgwà",
+      "설명": "Nkówá",
+      "초": "sekọnd",
+      "판번호": "Ùdị",
+      "하나": "otu",
+      "넷째": "nke_anọ",
+      "다섯째": "nke_ise",
+      "더하기": "mgbakwunye",
+      "둘째": "nke_abụọ",
+      "빼기": "mwepụ",
+      "셋째": "nke_atọ",
+      "test_언어": "test_asụsụ",
+      "계속": "Gàá_n_íhú",
+      "다음": "Òsòtè",
+      "뒤로": "Àzụ́",
+      "성공": "Ọ́_gàrà_ǹkè_ọ́má",
+      "자바": "Java",
+      "지우기": "Hichapụ",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "계속": [
+      "Gàá n'íhú",
+      "commonvoice/ig/pages/contribute/common.ftl#continue"
+    ],
+    "글쇠판": [
+      "ụgbọọtụgwo",
+      "cldr/keyboard"
+    ],
+    "너비": [
+      "obosara",
+      "wd/P2049"
+    ],
+    "넷째": [
+      "nke anọ",
+      "number-tables/igbo.htm"
+    ],
+    "높이": [
+      "Ogo Ogologo",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "nke ise",
+      "number-tables/igbo.htm"
+    ],
+    "다음": [
+      "Òsòtè",
+      "commonvoice/ig/pages/demo.ftl#card-button-next"
+    ],
+    "닫기": [
+      "Mechie",
+      "ui/nautilus/7034d1f8cb1ea033"
+    ],
+    "더하기": [
+      "mgbakwunye",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "Ngwaọrụ",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "àbụ̀ọ",
+      "wikt/two"
+    ],
+    "둘째": [
+      "nke abụọ",
+      "number-tables/igbo.htm"
+    ],
+    "뒤로": [
+      "Àzụ́",
+      "commonvoice/ig/pages/demo.ftl#card-button-back"
+    ],
+    "빼기": [
+      "mwepụ",
+      "cldr/annotation-➖"
+    ],
+    "색": [
+      "àgwà",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Nkówá",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "Ọ́ gàrà ǹkè ọ́má",
+      "commonvoice/ig/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "nke atọ",
+      "number-tables/igbo.htm"
+    ],
+    "연결": [
+      "Banye",
+      "ui/nautilus/bfdc4be015b68425"
+    ],
+    "열기": [
+      "Mepee",
+      "ui/nautilus/762bb841546f6657"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "중지": [
+      "Kwụsị",
+      "ui/nautilus/4efdc7308a32ade8"
+    ],
+    "지우기": [
+      "Hichapụ",
+      "commonvoice/ig/pages/common.ftl#delete"
+    ],
+    "초": [
+      "sekọnd",
+      "cldr/duration-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Ùdị",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "otu",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "commonvoice/ig/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ig/pages/contribute/common.ftl"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "number-tables/igbo.htm": {
+      "language": "Igbo",
+      "sha256": "d7bffd6cdc8aa483626e2f9719cac438e2317b2680742c1cd5bc16a1b24162fb",
+      "url": "https://www.omniglot.com/language/numbers/igbo.htm"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "commonvoice/ig/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ig/pages/demo.ftl"
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/7034d1f8cb1ea033": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기(_C)",
+      "msgid": "_Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "commonvoice/ig/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ig/pages/demo.ftl"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "commonvoice/ig/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ig/pages/contribute/common.ftl"
+    },
+    "ui/nautilus/bfdc4be015b68425": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_C)",
+      "msgid": "_Connect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/nautilus/762bb841546f6657": {
+      "component": "po",
+      "context": "",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "ui/nautilus/4efdc7308a32ade8": {
+      "component": "po",
+      "context": "",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "commonvoice/ig/pages/common.ftl#delete": {
+      "key": "delete",
+      "english": "Delete",
+      "korean": "삭제",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ig/pages/common.ftl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_asụsụ",
+      "subject_role": "언어",
+      "attestation": [
+        "asụsụ",
+        "wd/Q34770"
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        }
+      }
+    }
   }
 }

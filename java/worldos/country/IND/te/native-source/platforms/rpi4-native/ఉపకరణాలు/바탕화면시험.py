@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""వాస్తవ_డేటా RFB 클라이언트로 QEMU 창의 한글/కీ_మూల్యం/클립보드/마우스와 화면 전송을 검사한다."""
+"""వాస్తవ_డేటా RFB 클라이언트로 QEMU 창의 한글/కీ_మూల్యం/클립보드/마우스와 తెర 전송을 검사한다."""
 import hashlib
 import json
 import re
@@ -61,7 +61,7 @@ def నడుపుము():
             까지('한글 읽'.encode(),ఆఫ్_సెట్_మూల్యం); 까지(b'jkoros-native> ',ఆఫ్_సెట్_మూల్యం)
             ఆఫ్_సెట్_మూల్యం=len(대화기록); 글자입력('help ko\n')
             까지('한/영 కీ_మూల్యం, Shift+Space 또는 F9'.encode(),ఆఫ్_సెట్_మూల్యం); 까지(b'jkoros-native> ',ఆఫ్_సెట్_మూల్యం)
-            ఆఫ్_సెట్_మూల్యం=len(대화기록); 글자입력('clear\necho "VNC 한글 입력 😀"\n'); 까지('VNC 한글 입력 😀\r\n'.encode(),ఆఫ్_సెట్_మూల్యం)
+            ఆఫ్_సెట్_మూల్యం=len(대화기록); 글자입력('clear\necho "VNC 한글 ఎగుబడి 😀"\n'); 까지('VNC 한글 ఎగుబడి 😀\r\n'.encode(),ఆఫ్_సెట్_మూల్యం)
             ఆఫ్_సెట్_మూల్యం=len(대화기록); 누름값(0xffe3); 누름값(ord('u')); 누름값(ord('u'),False); 누름값(0xffe3,False); 글자입력('echo CONTROL_OK\n'); 까지(b'\r\nCONTROL_OK\r\n',ఆఫ్_సెట్_మూల్యం)
             # A shared clipboard is not a paste command. Require explicit Ctrl+Shift+V.
             క్లిప్_బోర్డ్_మూల్యం='echo "అతికించు_మూల్యం 완료"\n'.encode(); ఆఫ్_సెట్_మూల్యం=len(대화기록)

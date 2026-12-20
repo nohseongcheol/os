@@ -31,9 +31,9 @@ public final class nätverk_drivrutin {
 
     static boolean återställ_värde() {
         enhet_värde.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int Kör = enhet_värde.밀리초();
+        int Kör = enhet_värde.millisekund();
         while ((enhet_värde.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (enhet_värde.밀리초() - Kör > 100) return false;
+            if (enhet_värde.millisekund() - Kör > 100) return false;
         få_placera = 0; 송신칸 = 0;
         enhet_värde.입출력정수쓰기(입출력기준주소 + 0x30, enhet_värde.nätverk_Minne());
         for (int INDEX = 0; INDEX < 4; INDEX++) enhet_värde.입출력정수쓰기(입출력기준주소 + 0x20 + INDEX * 4, enhet_värde.nätverk_Minne() + 12288);
@@ -49,16 +49,16 @@ public final class nätverk_drivrutin {
         if (입출력기준주소 == 0) return -19;
         if (längd_värde < 14 || längd_värde > 1514) return -90;
         int status_port = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int Kör = enhet_värde.밀리초();
+        int Kör = enhet_värde.millisekund();
         while ((enhet_värde.입출력정수읽기(status_port) & 0x2000) == 0)
-            if (enhet_värde.밀리초() - Kör > 100) return -110;
+            if (enhet_värde.millisekund() - Kör > 100) return -110;
         int Storlek = längd_värde < 60 ? 60 : längd_värde;
         for (int INDEX = 0; INDEX < Storlek; INDEX++)
             enhet_värde.skriva_Minne(enhet_värde.nätverk_Minne() + 12288 + INDEX, INDEX < längd_värde ? data[INDEX] : 0);
         enhet_värde.입출력정수쓰기(status_port, Storlek | 0x00080000);
-        Kör = enhet_värde.밀리초();
+        Kör = enhet_värde.millisekund();
         while ((enhet_värde.입출력정수읽기(status_port) & 0xe0008000) == 0)
-            if (enhet_värde.밀리초() - Kör > 100) return -110;
+            if (enhet_värde.millisekund() - Kör > 100) return -110;
         if ((enhet_värde.입출력정수읽기(status_port) & 0x8000) == 0) { fel_ANTAL++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;

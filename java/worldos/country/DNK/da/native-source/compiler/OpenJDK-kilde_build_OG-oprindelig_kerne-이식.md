@@ -15,9 +15,9 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 | **`openjdk-build`** | OpenJDK 전체 kilde_træ → 공식 configure/make → JDK build_Image | **build_System mål OS/CPU의 Udfør_kommando kontraktværdi** |
 
 OpenJDK는 Java Fil 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI Tilslut,
-Hold_VÆRDI 라이브러리의 C/C++ 구현, app_Kvikstart, modul_VÆRDI build_Image 및 generere 도구를 함께 빌드한다.
+Hold_VÆRDI 라이브러리의 C/C++ implementering, app_Kvikstart, modul_VÆRDI build_Image 및 generere 도구를 함께 빌드한다.
 따라서 eget AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
-공식 절차는 [OpenJDK build_System 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
+공식 절차는 [OpenJDK build_System dokumentation](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
 
 ## kilde_træ build_System Kommando
 
@@ -40,7 +40,7 @@ kilde_træ·build_System·부트 JDK 경로에 공백을 허용하지 않는다.
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI bibliotek
-- `jkoros-openjdk-build.json`: fase_VÆRDI·Kommando·kilde_træ 식별 hash_fil·성공/fejl_VÆRDI·ABI 검사
+- `jkoros-openjdk-build.json`: fase_VÆRDI·Kommando·kilde_træ 식별 hash_fil·succes/fejl_VÆRDI·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 LOG_VÆRDI
 
 실패하면 Afslut_app 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -143,7 +143,7 @@ faktisk_data ARM64 이미지의 `libjvm.so`는 19,708,720바이트, `lib/modules
 146,199,951바이트다. 커널의 aktuel_vare 제한은
 [ELF 로더](../platforms/rpi4-native/maskine/bruger.c),
 [mail mail_område Definition_VÆRDI](../platforms/rpi4-native/maskine/bruger.h),
-[RAM Fil 구현](../platforms/rpi4-native/KILDE/Hukommelse_Filer.java),
+[RAM Fil implementering](../platforms/rpi4-native/KILDE/Hukommelse_Filer.java),
 [bruger ABI](../platforms/rpi4-native/USER-ABI.md)에서 확인할 tal 있다.
 큰 내장 프로그램을 커널에 묶는 기존 경로는 RAM Fil 업로드 제한을 피하지만,
 OpenJDK에 필요한 mail mail_område·스레드·동적 Tilslut 기능까지 제공하지는 않는다.
@@ -166,7 +166,7 @@ OpenJDK의 네이티브 VM도 operativsystem ABI를 갖춘 bruger 프로그램�
    원자 kirurgi_VÆRDI·Hukommelse_data ordre_VÆRDI·중단/깨우기, 신호/undtagelse 문맥과 가드 페이지를 제공한다.
    aktuel_vare vi/Swing의 input_VÆRDI 대기에서 문맥을 보관하는 기능만으로 대체할 tal 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 bibliotek·TLS 또는 이식에 맞는 statisk_VÆRDI Tilslut,
-   JVM 네이티브 symbol 해결, 영속 Fil 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
+   JVM 네이티브 symbol 해결, 영속 Fil 시스템, 일반 프로그램의 2초 Begrænsning 재설계를 수행한다.
 4. **HotSpot OS hardware_port**: build_System 시스템과 `src/hotspot/os`, `os_cpu`에 eget OS/AArch64 경계를
    구현한다. 기존 AArch64 Kommando 생성기는 재사용할 tal 있지만 OS 종속부를 구현해야 한다.
    첫 Udfør_kommando 목표는 `java -Xint -version`과 작은 HelloWorld다.
@@ -178,7 +178,7 @@ OpenJDK의 네이티브 VM도 operativsystem ABI를 갖춘 bruger 프로그램�
    faktisk_data Pi4 검증을 수행한다. 일부 시험 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.
 
 근거가 되는 OpenJDK KODE_VÆRDI:
-[POSIX Hukommelse_data·OS 구현](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/posix/os_posix.cpp),
+[POSIX Hukommelse_data·OS implementering](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/posix/os_posix.cpp),
 [Linux AArch64 OS grænse_VÆRDI](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
 [Linux 스레드·신호·Hukommelse_data Proces_VÆRDI_post](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/linux/os_linux.cpp).
 

@@ -4,32 +4,32 @@
 #include "통신규약.h"
 static int säwlik_kody;
 int *pk_errno_location(void) { return &säwlik_kody; }
-static intptr_t 결과검사(intptr_t 결과) { if (결과 < 0) { säwlik_kody = -결과; return -1; } return 결과; }
-int pk_open(const char *path, int flags, ...) { return 결과검사(사용자호출(3, (uintptr_t)path, flags, 0, 0, 0, 0)); }
+static intptr_t 결과검사(intptr_t netije) { if (netije < 0) { säwlik_kody = -netije; return -1; } return netije; }
+int pk_open(const char *Ýol, int aç_Sazlamalar, ...) { return 결과검사(사용자호출(3, (uintptr_t)Ýol, aç_Sazlamalar, 0, 0, 0, 0)); }
 입출력결과형 pk_read(int fd, void *p, size_t n) { return 결과검사(사용자호출(2, fd, (uintptr_t)p, n, 0, 0, 0)); }
 입출력결과형 pk_write(int fd, const void *p, size_t n) { return 결과검사(사용자호출(1, fd, (uintptr_t)p, n, 0, 0, 0)); }
 int pk_close(int fd) { return 결과검사(사용자호출(4, fd, 0, 0, 0, 0, 0)); }
-faýl_Süýşüriş_ýaz pk_lseek(int fd, faýl_Süýşüriş_ýaz offset, int origin) { return 결과검사(사용자호출(5, fd, offset, origin, 0, 0, 0)); }
-int pk_unlink(const char *path) { return 결과검사(사용자호출(11, (uintptr_t)path, 0, 0, 0, 0, 0)); }
-int pk_ftruncate(int fd, faýl_Süýşüriş_ýaz size) { return 결과검사(사용자호출(10, fd, size, 0, 0, 0, 0)); }
+faýl_Süýşüriş_ýaz pk_lseek(int fd, faýl_Süýşüriş_ýaz Süýşüriş_baha, int origin) { return 결과검사(사용자호출(5, fd, Süýşüriş_baha, origin, 0, 0, 0)); }
+int pk_unlink(const char *Ýol) { return 결과검사(사용자호출(11, (uintptr_t)Ýol, 0, 0, 0, 0, 0)); }
+int pk_ftruncate(int fd, faýl_Süýşüriş_ýaz Ululyk) { return 결과검사(사용자호출(10, fd, Ululyk, 0, 0, 0, 0)); }
 int pk_fsync(int fd) { return 결과검사(사용자호출(12, fd, 0, 0, 0, 0, 0)); }
 int pk_size(int fd) { return 결과검사(사용자호출(9, fd, 0, 0, 0, 0, 0)); }
-int pk_socket(int domain, int type, int protocol) { return 결과검사(사용자호출(32, domain, type, protocol, 0, 0, 0)); }
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return 결과검사(사용자호출(33, fd, (uintptr_t)address, length, 0, 0, 0));
+int pk_socket(int salgy_Maşgala, int type, int geçir_protokol) { return 결과검사(사용자호출(32, salgy_Maşgala, type, geçir_protokol, 0, 0, 0)); }
+int pk_bind(int fd, const struct pk_sockaddr *salgy, pk_socklen_t dowamlylyk_baha) {
+    return 결과검사(사용자호출(33, fd, (uintptr_t)salgy, dowamlylyk_baha, 0, 0, 0));
 }
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return 결과검사(사용자호출(34, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, length));
+intptr_t pk_sendto(int fd, const void *maglumat, size_t count, int Düzümler, const struct pk_sockaddr *salgy, pk_socklen_t dowamlylyk_baha) {
+    return 결과검사(사용자호출(34, fd, (uintptr_t)maglumat, count, Düzümler, (uintptr_t)salgy, dowamlylyk_baha));
 }
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return 결과검사(사용자호출(35, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, (uintptr_t)length));
+intptr_t pk_recvfrom(int fd, void *maglumat, size_t count, int Düzümler, struct pk_sockaddr *salgy, pk_socklen_t *dowamlylyk_baha) {
+    return 결과검사(사용자호출(35, fd, (uintptr_t)maglumat, count, Düzümler, (uintptr_t)salgy, (uintptr_t)dowamlylyk_baha));
 }
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return 결과검사(사용자호출(36, fd, (uintptr_t)address, (uintptr_t)length, 0, 0, 0));
+int pk_getsockname(int fd, struct pk_sockaddr *salgy, pk_socklen_t *dowamlylyk_baha) {
+    return 결과검사(사용자호출(36, fd, (uintptr_t)salgy, (uintptr_t)dowamlylyk_baha, 0, 0, 0));
 }
-int pk_connect(int fd,const struct pk_sockaddr *address,pk_socklen_t length){return 결과검사(사용자호출(37,fd,(uintptr_t)address,length,0,0,0));}
+int pk_connect(int fd,const struct pk_sockaddr *salgy,pk_socklen_t dowamlylyk_baha){return 결과검사(사용자호출(37,fd,(uintptr_t)salgy,dowamlylyk_baha,0,0,0));}
 int pk_listen(int fd,int backlog){return 결과검사(사용자호출(38,fd,backlog,0,0,0,0));}
-int pk_accept(int fd,struct pk_sockaddr *address,pk_socklen_t *length){return 결과검사(사용자호출(39,fd,(uintptr_t)address,(uintptr_t)length,0,0,0));}
+int pk_accept(int fd,struct pk_sockaddr *salgy,pk_socklen_t *dowamlylyk_baha){return 결과검사(사용자호출(39,fd,(uintptr_t)salgy,(uintptr_t)dowamlylyk_baha,0,0,0));}
 
 /* 한국어 공개 함수의 hakyky_maglumat EL0 구현. 구조체는 SVC에서 synp_baha·검증한다. */
 int 통신종단점만들기(int salgy_Maşgala,int 통신방식,int geçir_protokol) {
@@ -62,7 +62,7 @@ int aç_faýl(const char *Ýol,int usul_reje,...) { return 결과검사(사용�
 입출력결과형 파일자료읽기(int Faýl,void *maglumat,size_t 개수) { return 결과검사(사용자호출(2,Faýl,(uintptr_t)maglumat,개수,0,0,0)); }
 입출력결과형 ýaz_faýl_maglumat(int Faýl,const void *maglumat,size_t 개수) { return 결과검사(사용자호출(1,Faýl,(uintptr_t)maglumat,개수,0,0,0)); }
 int ýap_faýl(int Faýl) { return 결과검사(사용자호출(4,Faýl,0,0,0,0,0)); }
-faýl_Süýşüriş_ýaz gözle_faýl(int Faýl,faýl_Süýşüriş_ýaz 거리,int 기준) { return 결과검사(사용자호출(5,Faýl,거리,기준,0,0,0)); }
+faýl_Süýşüriş_ýaz gözle_faýl(int Faýl,faýl_Süýşüriş_ýaz aralyk,int 기준) { return 결과검사(사용자호출(5,Faýl,aralyk,기준,0,0,0)); }
 int aýyr_faýl_girizmeklik_at(const char *Ýol) { return 결과검사(사용자호출(11,(uintptr_t)Ýol,0,0,0,0,0)); }
 int köplük_faýl_dowamlylyk(int Faýl,faýl_Süýşüriş_ýaz Ululyk) { return 결과검사(사용자호출(10,Faýl,Ululyk,0,0,0,0)); }
 int 파일저장확정(int Faýl) { return 결과검사(사용자호출(12,Faýl,0,0,0,0,0)); }

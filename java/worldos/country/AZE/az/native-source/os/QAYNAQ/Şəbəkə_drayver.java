@@ -31,9 +31,9 @@ public final class Şəbəkə_drayver {
 
     static boolean sıfırlamaq_VALUE() {
         cihaz_VALUE.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int İcra_Et = cihaz_VALUE.밀리초();
+        int İcra_Et = cihaz_VALUE.millisaniyə();
         while ((cihaz_VALUE.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (cihaz_VALUE.밀리초() - İcra_Et > 100) return false;
+            if (cihaz_VALUE.millisaniyə() - İcra_Et > 100) return false;
         수신위치 = 0; 송신칸 = 0;
         cihaz_VALUE.입출력정수쓰기(입출력기준주소 + 0x30, cihaz_VALUE.Şəbəkə_Yaddaş());
         for (int INDEX = 0; INDEX < 4; INDEX++) cihaz_VALUE.입출력정수쓰기(입출력기준주소 + 0x20 + INDEX * 4, cihaz_VALUE.Şəbəkə_Yaddaş() + 12288);
@@ -49,16 +49,16 @@ public final class Şəbəkə_drayver {
         if (입출력기준주소 == 0) return -19;
         if (uzunluq_VALUE < 14 || uzunluq_VALUE > 1514) return -90;
         int vəziyyət_port = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int İcra_Et = cihaz_VALUE.밀리초();
+        int İcra_Et = cihaz_VALUE.millisaniyə();
         while ((cihaz_VALUE.입출력정수읽기(vəziyyət_port) & 0x2000) == 0)
-            if (cihaz_VALUE.밀리초() - İcra_Et > 100) return -110;
+            if (cihaz_VALUE.millisaniyə() - İcra_Et > 100) return -110;
         int Böyüklük = uzunluq_VALUE < 60 ? 60 : uzunluq_VALUE;
         for (int INDEX = 0; INDEX < Böyüklük; INDEX++)
             cihaz_VALUE.yazmaq_Yaddaş(cihaz_VALUE.Şəbəkə_Yaddaş() + 12288 + INDEX, INDEX < uzunluq_VALUE ? verilənlər[INDEX] : 0);
         cihaz_VALUE.입출력정수쓰기(vəziyyət_port, Böyüklük | 0x00080000);
-        İcra_Et = cihaz_VALUE.밀리초();
+        İcra_Et = cihaz_VALUE.millisaniyə();
         while ((cihaz_VALUE.입출력정수읽기(vəziyyət_port) & 0xe0008000) == 0)
-            if (cihaz_VALUE.밀리초() - İcra_Et > 100) return -110;
+            if (cihaz_VALUE.millisaniyə() - İcra_Et > 100) return -110;
         if ((cihaz_VALUE.입출력정수읽기(vəziyyət_port) & 0x8000) == 0) { səhv_COUNT++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;

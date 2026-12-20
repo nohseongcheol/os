@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** statik_VALUE IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** statik_VALUE IPv4/ARP/UDP. maksimum 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class jaringan_tumpuk {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int jaringan_masker = 0xffffff00; /* ip.conf:NETMASK */
@@ -140,9 +140,9 @@ public final class jaringan_tumpuk {
         int Berikutnya_item = (surel & jaringan_masker) == (내주소 & jaringan_masker) ? surel : gateway_VALUE;
         if (Berikutnya_item == 찾은주소) return 0;
         찾을주소 = Berikutnya_item;
-        int jalankan = Ponsel_VALUE.밀리초(), Berikutnya_permintaan = jalankan;
-        while (Ponsel_VALUE.밀리초() - jalankan < 1000) {
-            if (Ponsel_VALUE.밀리초() - Berikutnya_permintaan >= 0) { permintaan_surel(Berikutnya_item); Berikutnya_permintaan += 300; }
+        int jalankan = Ponsel_VALUE.milidetik(), Berikutnya_permintaan = jalankan;
+        while (Ponsel_VALUE.milidetik() - jalankan < 1000) {
+            if (Ponsel_VALUE.milidetik() - Berikutnya_permintaan >= 0) { permintaan_surel(Berikutnya_item); Berikutnya_permintaan += 300; }
             periksa();
             if (찾은주소 == Berikutnya_item) return 0;
             Ponsel_VALUE.잠시양보();
@@ -170,10 +170,10 @@ public final class jaringan_tumpuk {
         hasil = jaringan_driver.kirim(출력틀, panjang_VALUE + 42);
         return hasil < 0 ? hasil : panjang_VALUE;
     }
-    static int terima(int handel_VALUE, int[] data, int kapasitas_VALUE, int 제한) {
+    static int terima(int handel_VALUE, int[] data, int kapasitas_VALUE, int Batas) {
         int slot_entri = INDEX(handel_VALUE);
         if (slot_entri < 0) return -9;
-        int jalankan = Ponsel_VALUE.밀리초();
+        int jalankan = Ponsel_VALUE.milidetik();
         while (true) {
             periksa();
             int panjang_VALUE = RECEIVED_panjang[slot_entri];
@@ -183,8 +183,8 @@ public final class jaringan_tumpuk {
                 for (int INDEX = 0; INDEX < panjang_VALUE; INDEX++) data[INDEX] = RECEIVED_data[slot_entri * 1024 + INDEX];
                 return panjang_VALUE;
             }
-            if (제한 == 0) return -11;
-            if (Ponsel_VALUE.밀리초() - jalankan >= 제한) return -110;
+            if (Batas == 0) return -11;
+            if (Ponsel_VALUE.milidetik() - jalankan >= Batas) return -110;
             Ponsel_VALUE.잠시양보();
         }
     }

@@ -71,15 +71,15 @@ def endesha():
                 return subiri_hali(onyesha_thamani, 처음)
             try:
                 subiri_hali()
-                시험 = '#include <파일규약.h>\n#if JKOROS_RELINK_TEST != 2026\n#error Modified_TinyCC_required\n#endif\nint main(void){const char s[]="LGPL_RELINKED_TINYCC_2026\\n";return andika_faili_data(1,s,sizeof(s)-1)==sizeof(s)-1?0:1;}\n'.encode()
+                Majaribio = '#include <파일규약.h>\n#if JKOROS_RELINK_TEST != 2026\n#error Modified_TinyCC_required\n#endif\nint main(void){const char s[]="LGPL_RELINKED_TINYCC_2026\\n";return andika_faili_data(1,s,sizeof(s)-1)==sizeof(s)-1?0:1;}\n'.encode()
                 tuma('load /relink.c', b'hex> ')
-                for 자리 in range(0, len(시험), 64):
-                    tuma(시험[자리:자리+64].hex(), b'hex> ')
+                for 자리 in range(0, len(Majaribio), 64):
+                    tuma(Majaribio[자리:자리+64].hex(), b'hex> ')
                 assert b'LOADED' in tuma('.')
-                결과 = tuma('cc /relink.c -o /relink')
-                assert b'Compiled native ARM64 ELF' in 결과, 결과
-                결과 = tuma('run /relink')
-                assert b'LGPL_RELINKED_TINYCC_2026' in 결과 and b'exit 0' in 결과, 결과
+                tokeo = tuma('cc /relink.c -o /relink')
+                assert b'Compiled native ARM64 ELF' in tokeo, tokeo
+                tokeo = tuma('run /relink')
+                assert b'LGPL_RELINKED_TINYCC_2026' in tokeo and b'exit 0' in tokeo, tokeo
                 ripoti_thamani['checks'].append('Booted modified kernel; guest cc compiled source requiring new macro; resulting ELF executed')
             finally:
                 uteuzi_thamani.close()

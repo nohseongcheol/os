@@ -186,9 +186,9 @@ public final class 기계어미리번역 {
         return "static word " + 기호("method", 참조.부분들()) + "(" + (개수 == 0 ? "void" : String.join(", ", 인수들)) + ")";
     }
     void 지역검사(int 번호, int 지역변수수) { if (번호 < 0 || 번호 >= 지역변수수) throw new 번역오류("지역 변수 번호 범위 오류"); }
-    void 분기넣기(List<String> 출력, Set<Integer> 분기들, int 위치, int 이동량, String 조건) {
+    void 분기넣기(List<String> 출력, Set<Integer> 분기들, int 위치, int 이동량, String táalan) {
         int 목적 = 위치 + 이동량; 분기들.add(목적);
-        출력.add((조건 == null ? "" : "if (" + 조건 + ") ") + "goto b" + 목적 + ";");
+        출력.add((táalan == null ? "" : "if (" + táalan + ") ") + "goto b" + 목적 + ";");
     }
     String 함수본문(함수참조 함수, 멤버자료 자료) {
         byte[] 본문자료 = 자료.속성.get("Code"); if (본문자료 == null) throw new 번역오류("함수 몸체가 없음: " + 함수.이름);

@@ -36,10 +36,10 @@ if __name__ == '__main__':
     পাৰ্ছ_কৰক_মান = argparse.ArgumentParser(description=__doc__)
     পাৰ্ছ_কৰক_মান.add_argument('-o', required=True)
     পাৰ্ছ_কৰক_মান.add_argument('files', nargs='*', help='NAME=PATH')
-    인수 = পাৰ্ছ_কৰক_মান.parse_args()
+    তৰ্কসমূহ = পাৰ্ছ_কৰক_মান.parse_args()
     try:
-        ডাটা = 묶기(인수.files)
-        গন্তব্য_স্থান_মান = Path(인수.o)
+        ডাটা = 묶기(তৰ্কসমূহ.files)
+        গন্তব্য_স্থান_মান = Path(তৰ্কসমূহ.o)
         if not গন্তব্য_স্থান_মান.exists() or গন্তব্য_স্থান_মান.read_bytes() != ডাটা:
             임시 = গন্তব্য_স্থান_মান.with_name(গন্তব্য_স্থান_মান.name + '.tmp')
             임시.write_bytes(ডাটা)

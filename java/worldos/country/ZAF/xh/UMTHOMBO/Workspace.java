@@ -12,7 +12,7 @@ import javax.swing.*;
 
 /** WorldOS project-owned source. Standard Java API names are preserved. */
 public final class Workspace {
-    private final JFrame window = new JFrame();
+    private final JFrame i_window = new JFrame();
     private final JTextArea UMTHOMBO = new JTextArea();
     private final JTextArea output = new JTextArea();
     private final JTextField INDLELA = new JTextField("UMTHOMBO.java", 26);
@@ -21,7 +21,7 @@ public final class Workspace {
     private final Properties messages = new Properties();
     private final Path directory = Paths.get(System.getProperty("user.home"), "workspace");
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
-    private volatile Process process;
+    private volatile Process Inkqubo;
 
     private String Ilebhile(String key) {
         return messages.getProperty(key, key);
@@ -40,7 +40,7 @@ public final class Workspace {
 
     private void button(JPanel panel, String key, Runnable Intshukumo) {
         JButton button = new JButton(Ilebhile(key));
-        button.addActionListener(event -> Intshukumo.run());
+        button.addActionListener(umcimbi -> Intshukumo.run());
         panel.add(button);
     }
 
@@ -62,13 +62,13 @@ public final class Workspace {
     }
 
     private int execute(List<String> Umyalelo) throws Exception {
-        process = new ProcessBuilder(Umyalelo).directory(directory.toFile()).redirectErrorStream(true).start();
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8))) {
+        Inkqubo = new ProcessBuilder(Umyalelo).directory(directory.toFile()).redirectErrorStream(true).start();
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(Inkqubo.getInputStream(), StandardCharsets.UTF_8))) {
             String line;
             while ((line = reader.readLine()) != null) append(line + "\n");
         }
-        int result = process.waitFor();
-        process = null;
+        int result = Inkqubo.waitFor();
+        Inkqubo = null;
         append(Ilebhile("result") + ": " + result + "\n");
         return result;
     }
@@ -97,7 +97,7 @@ public final class Workspace {
     }
 
     private void Yima() {
-        Process current = process;
+        Process current = Inkqubo;
         if (current != null) {
             current.descendants().forEach(ProcessHandle::destroyForcibly);
             current.destroyForcibly();
@@ -112,7 +112,7 @@ public final class Workspace {
 
     private void choose() {
         JFileChooser chooser = new JFileChooser(directory.toFile());
-        if (chooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION) {
+        if (chooser.showOpenDialog(i_window) == JFileChooser.APPROVE_OPTION) {
             INDLELA.setText(chooser.getSelectedFile().getAbsolutePath());
             Faka();
         }
@@ -123,10 +123,10 @@ public final class Workspace {
             messages.load(reader);
             Files.createDirectories(directory);
         } catch (Exception exception) { throw new IllegalStateException(exception); }
-        window.setTitle(Ilebhile("workspace") + " · WorldOS " + Ilebhile("identity"));
-        window.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-        window.addWindowListener(new WindowAdapter() {
-            @Override public void windowClosed(WindowEvent event) {
+        i_window.setTitle(Ilebhile("workspace") + " · WorldOS " + Ilebhile("identity"));
+        i_window.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        i_window.addWindowListener(new WindowAdapter() {
+            @Override public void windowClosed(WindowEvent umcimbi) {
                 Yima(); worker.shutdownNow(); System.exit(0);
             }
         });
@@ -152,17 +152,17 @@ public final class Workspace {
         panel.add(Imimiselo);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(UMTHOMBO), new JScrollPane(output));
         split.setResizeWeight(0.72);
-        window.add(panel, BorderLayout.NORTH);
-        window.add(split, BorderLayout.CENTER);
+        i_window.add(panel, BorderLayout.NORTH);
+        i_window.add(split, BorderLayout.CENTER);
         panel.applyComponentOrientation(ComponentOrientation.getOrientation(Locale.forLanguageTag(Ilebhile("locale"))));
         split.applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         UMTHOMBO.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         output.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         Dimension Ubukhulu = Toolkit.getDefaultToolkit().getScreenSize();
-        window.setSize(Math.min(1240, Ubukhulu.width - 40), Math.min(760, Ubukhulu.height - 60));
-        window.setLocationRelativeTo(null);
-        window.setVisible(true);
+        i_window.setSize(Math.min(1240, Ubukhulu.width - 40), Math.min(760, Ubukhulu.height - 60));
+        i_window.setLocationRelativeTo(null);
+        i_window.setVisible(true);
         Faka();
         split.setDividerLocation(0.72);
         append("OpenJDK " + System.getProperty("java.version") + " · " + System.getProperty("os.name") + "\n");

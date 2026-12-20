@@ -31,9 +31,9 @@ public final class rrjet_drejtues {
 
     static boolean Rivendos_VALUE() {
         pajisje_VALUE.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int Ekzekuto = pajisje_VALUE.밀리초();
+        int Ekzekuto = pajisje_VALUE.milisekondë();
         while ((pajisje_VALUE.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (pajisje_VALUE.밀리초() - Ekzekuto > 100) return false;
+            if (pajisje_VALUE.milisekondë() - Ekzekuto > 100) return false;
         수신위치 = 0; 송신칸 = 0;
         pajisje_VALUE.입출력정수쓰기(입출력기준주소 + 0x30, pajisje_VALUE.rrjet_Memorie());
         for (int INDEX = 0; INDEX < 4; INDEX++) pajisje_VALUE.입출력정수쓰기(입출력기준주소 + 0x20 + INDEX * 4, pajisje_VALUE.rrjet_Memorie() + 12288);
@@ -49,16 +49,16 @@ public final class rrjet_drejtues {
         if (입출력기준주소 == 0) return -19;
         if (gjatësi_VALUE < 14 || gjatësi_VALUE > 1514) return -90;
         int status_portë = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int Ekzekuto = pajisje_VALUE.밀리초();
+        int Ekzekuto = pajisje_VALUE.milisekondë();
         while ((pajisje_VALUE.입출력정수읽기(status_portë) & 0x2000) == 0)
-            if (pajisje_VALUE.밀리초() - Ekzekuto > 100) return -110;
+            if (pajisje_VALUE.milisekondë() - Ekzekuto > 100) return -110;
         int Madhësi = gjatësi_VALUE < 60 ? 60 : gjatësi_VALUE;
         for (int INDEX = 0; INDEX < Madhësi; INDEX++)
             pajisje_VALUE.shkruaj_Memorie(pajisje_VALUE.rrjet_Memorie() + 12288 + INDEX, INDEX < gjatësi_VALUE ? të_dhëna[INDEX] : 0);
         pajisje_VALUE.입출력정수쓰기(status_portë, Madhësi | 0x00080000);
-        Ekzekuto = pajisje_VALUE.밀리초();
+        Ekzekuto = pajisje_VALUE.milisekondë();
         while ((pajisje_VALUE.입출력정수읽기(status_portë) & 0xe0008000) == 0)
-            if (pajisje_VALUE.밀리초() - Ekzekuto > 100) return -110;
+            if (pajisje_VALUE.milisekondë() - Ekzekuto > 100) return -110;
         if ((pajisje_VALUE.입출력정수읽기(status_portë) & 0x8000) == 0) { gabim_COUNT++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;

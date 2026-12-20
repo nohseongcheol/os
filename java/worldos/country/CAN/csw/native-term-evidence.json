@@ -38,5 +38,80 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "자바": "Java",
+      "파이썬": "Python",
+      "둘": "ᓄᓱ",
+      "첫째": "ᓂᐡᑕᒼ",
+      "하나": "ᐯᔭᐠ"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "둘": [
+      "ᓄᓱ",
+      "community/csw/둘"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "ᓂᐡᑕᒼ",
+      "community/csw/첫째"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ᐯᔭᐠ",
+      "community/csw/하나"
+    ]
+  },
+  "dictionary_sources": {
+    "community/csw/둘": {
+      "language": "csw",
+      "spelling": "ᓄᓱ",
+      "url": "https://algonquianlanguages.ca/media/Manual-Mushkegowuk-FINAL-text-only-BW-v2.pdf#page=7"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "community/csw/첫째": {
+      "language": "csw",
+      "spelling": "ᓂᐡᑕᒼ",
+      "url": "https://www.omniglot.com/language/numbers/swampycree.htm"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "community/csw/하나": {
+      "language": "csw",
+      "spelling": "ᐯᔭᐠ",
+      "url": "https://algonquianlanguages.ca/media/Manual-Mushkegowuk-FINAL-text-only-BW-v2.pdf#page=7"
+    }
   }
 }

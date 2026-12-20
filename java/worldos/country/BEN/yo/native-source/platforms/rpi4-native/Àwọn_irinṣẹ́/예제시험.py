@@ -16,7 +16,7 @@ from 예제되돌림서버 import 되돌림서버
 from ṣiṣẹ́_àṣẹ import 기준
 
 
-def test_언어(Èdè,되돌림서버항목,결과자료):
+def test_èdè(Èdè,되돌림서버항목,결과자료):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));파일전송접속번호=임시자원.getsockname()[1]
     Ìlànà=subprocess.Popen(['python3',str(기준/'Àwọn_irinṣẹ́/ṣiṣẹ́_àṣẹ.py'),'--desktop','--network','--port','0','--ftp-port',str(파일전송접속번호)],
@@ -176,7 +176,7 @@ def Rọ́ọ̀nù():
     try:
         with 되돌림서버() as 되돌림서버항목:
             for Èdè in ('java','c','python'):
-                test_언어(Èdè,되돌림서버항목,결과자료);Àfọwọ́sí_ìjábọ̀['languages'].append(Èdè)
+                test_èdè(Èdè,되돌림서버항목,결과자료);Àfọwọ́sí_ìjábọ̀['languages'].append(Èdè)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert 되돌림서버항목.수신됨==[(ìsọ̀rí_iye,détà.encode()) for ìsọ̀rí_iye,détà in 예상결과],되돌림서버항목.수신됨
             Àfọwọ́sí_ìjábọ̀['host_network_payloads']=[{'protocol':ìsọ̀rí_iye,'text':détà.decode()} for ìsọ̀rí_iye,détà in 되돌림서버항목.수신됨]

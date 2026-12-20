@@ -4,25 +4,25 @@ public final class 자료통신 {
         if (글 == null || 글.length() == 0) return -1;
         int 결과 = 0;
         for (int 번호 = 0; 번호 < 글.length(); 번호++) {
-            int 값 = 글.charAt(번호) - '0';
-            if (값 < 0 || 값 > 9 || 결과 > 6553) return -1;
-            결과 = 결과 * 10 + 값;
+            int Väärtüs = 글.charAt(번호) - '0';
+            if (Väärtüs < 0 || Väärtüs > 9 || 결과 > 6553) return -1;
+            결과 = 결과 * 10 + Väärtüs;
             if (결과 > 65535) return -1;
         }
         return 결과;
     }
     static int 주소(String 글) {
         if (글 == null) return 0;
-        int 값 = 0, 결과 = 0, 부분 = 0, 자릿수 = 0;
+        int Väärtüs = 0, 결과 = 0, 부분 = 0, 자릿수 = 0;
         for (int 번호 = 0; 번호 <= 글.length(); 번호++) {
             int 문자 = 번호 == 글.length() ? '.' : 글.charAt(번호);
             if (문자 == '.') {
                 if (자릿수 == 0 || 부분 == 4) return 0;
-                결과 = (결과 << 8) | 값; 부분++; 값 = 0; 자릿수 = 0;
+                결과 = (결과 << 8) | Väärtüs; 부분++; Väärtüs = 0; 자릿수 = 0;
             } else {
                 if (문자 < '0' || 문자 > '9') return 0;
-                값 = 값 * 10 + 문자 - '0';
-                if (++자릿수 > 3 || 값 > 255) return 0;
+                Väärtüs = Väärtüs * 10 + 문자 - '0';
+                if (++자릿수 > 3 || Väärtüs > 255) return 0;
             }
         }
         return 부분 == 4 ? 결과 : 0;

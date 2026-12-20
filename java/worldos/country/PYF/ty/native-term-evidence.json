@@ -38,5 +38,243 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "파일": "Hōho_a",
+      "둘": "piti",
+      "색": "ū",
+      "언어": "reo",
+      "오른쪽": "ʻatau",
+      "왼쪽": "ʻaui",
+      "이름": "iʻoa",
+      "하나": "hō_ē",
+      "나라": "fenua",
+      "넷째": "a_maha",
+      "다섯째": "a_pae",
+      "단어": "parau",
+      "둘째": "a_piti",
+      "셋째": "a_toru",
+      "수": "nūmera",
+      "시간": "taime",
+      "첫째": "a_tahi",
+      "test_낱말": "test_parau",
+      "test_언어": "test_reo",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "나라": [
+      "fenua",
+      "plm/28387438/tah-000",
+      {
+        "entry_language_code": "ty",
+        "form": "*fenua",
+        "language": "poz-pol-pro",
+        "relation": "inherited"
+      }
+    ],
+    "넷째": [
+      "a maha",
+      "number-tables/tahitian.htm"
+    ],
+    "다섯째": [
+      "a pae",
+      "number-tables/tahitian.htm"
+    ],
+    "단어": [
+      "parau",
+      "plm/32846/tah-000",
+      {
+        "entry_language_code": "ty",
+        "form": "*palau",
+        "language": "poz-pol-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘": [
+      "piti",
+      "wikt/two"
+    ],
+    "둘째": [
+      "a piti",
+      "number-tables/tahitian.htm"
+    ],
+    "색": [
+      "’ū",
+      "wd/Q1075"
+    ],
+    "셋째": [
+      "a toru",
+      "number-tables/tahitian.htm"
+    ],
+    "수": [
+      "nūmera",
+      "plm/37301377/tah-000"
+    ],
+    "시간": [
+      "taime",
+      "plm/28534963/tah-000"
+    ],
+    "언어": [
+      "reo",
+      "wikt/language",
+      {
+        "entry_language": "Tahitian",
+        "form": "*leo",
+        "language": "poz-pnp-pro",
+        "relation": "inherited"
+      }
+    ],
+    "오른쪽": [
+      "ʻatau",
+      "panlex/207/tah-000/199"
+    ],
+    "왼쪽": [
+      "ʻaui",
+      "wikt/left",
+      {
+        "entry_language_code": "ty",
+        "form": "*(ka-)wiʀi",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ],
+    "이름": [
+      "iʻoa",
+      "wikt/name"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "a tahi",
+      "number-tables/tahitian.htm"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "hō'ē",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "number-tables/tahitian.htm": {
+      "language": "Tahitian",
+      "sha256": "758e3c66a7c7853f5eeb79488b11652b4a864aec0586ed092d061548b85556f0",
+      "url": "https://www.omniglot.com/language/numbers/tahitian.htm"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_parau",
+      "subject_role": "단어",
+      "attestation": [
+        "parau",
+        "plm/32846/tah-000",
+        {
+          "entry_language_code": "ty",
+          "form": "*palau",
+          "language": "poz-pol-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_reo",
+      "subject_role": "언어",
+      "attestation": [
+        "reo",
+        "wikt/language",
+        {
+          "entry_language": "Tahitian",
+          "form": "*leo",
+          "language": "poz-pnp-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

@@ -17,8 +17,8 @@ public class 네트워크예제 {
             byte[] titiqqausiaq = 문자.부호화("JAVA TCP iu\n");
             kasurli.출력().titiraq(titiqqausiaq);
             입력흐름 입력 = kasurli.입력();
-            for (int 수 = 0; 수 < 문자.바이트수(titiqqausiaq); 수++) {
-                검사.참인지(입력.읽기() == (titiqqausiaq[수] & 255), "TCP 응답 불일치");
+            for (int ᓈᓴᐅᑦ = 0; ᓈᓴᐅᑦ < 문자.바이트수(titiqqausiaq); ᓈᓴᐅᑦ++) {
+                검사.참인지(입력.읽기() == (titiqqausiaq[ᓈᓴᐅᑦ] & 255), "TCP 응답 불일치");
             }
         } finally { kasurli.matuli(); }
         전문통로 종단 = 전문통로.matuirli(0);

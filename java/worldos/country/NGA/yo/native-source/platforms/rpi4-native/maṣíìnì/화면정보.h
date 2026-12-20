@@ -11,7 +11,7 @@ void 보드그림준비(volatile uint32_t *détà, unsigned 폭, unsigned gígù
 int 보드그림범위(int *가로, int *세로, int *폭, int *gígùn_iye);
 int 보드그림시작(int 가로, int 세로, int 폭, int gígùn_iye);
 void 보드그림마침(void);
-void 보드사각그림(int 가로, int 세로, int 폭, int gígùn_iye, uint32_t 색);
+void 보드사각그림(int 가로, int 세로, int 폭, int gígùn_iye, uint32_t ní_àwọ̀);
 /* gangan_détà ṣàfihàn_iye 메모리에 기록한 píkísẹ̀ 수. ìtọ́ka 갱신은 제외한다. */
 uint64_t 보드그림기록수(void);
 uint32_t 보드화면읽기(unsigned 가로, unsigned 세로);

@@ -15,19 +15,20 @@ def build_all(editions):
     # Different edition packages permit one compiler invocation without source sharing.
     for start in range(0,len(editions),80):
         group=editions[start:start+80]
-        batch=output/str(start);batch.mkdir(exist_ok=True)
-        arguments=batch/'sources.args'
-        paths=[ROOT/e['path']/source for e in group for source in e['sources']]
-        arguments.write_text('\n'.join('"'+str(p)+'"' for p in paths)+'\n',encoding='utf-8')
-        subprocess.run(['javac','-J-Xmx1024m','--release','11','-encoding','UTF-8','-d',str(batch),'@'+str(arguments)],check=True)
-        for edition in group:
-            root=ROOT/edition['path'];destination=root/'build';destination.mkdir(exist_ok=True)
-            package=edition['main'].rsplit('.',1)[0].replace('.','/')
-            with zipfile.ZipFile(str(destination/'edition.jar.next'),'w',zipfile.ZIP_DEFLATED) as archive:
-                archive.writestr('META-INF/MANIFEST.MF','Manifest-Version: 1.0\r\nMain-Class: '+edition['main']+'\r\n\r\n')
-                for source in (batch/package).glob('*.class'):archive.write(str(source),str(source.relative_to(batch)))
-                archive.write(str(root/edition['messages']),'messages.properties')
-            (destination/'edition.jar.next').replace(destination/'edition.jar')
+        with tempfile.TemporaryDirectory(prefix='javac-', dir=str(output)) as temporary:
+            batch=Path(temporary)
+            arguments=batch/'sources.args'
+            paths=[ROOT/e['path']/source for e in group for source in e['sources']]
+            arguments.write_text('\n'.join('"'+str(p)+'"' for p in paths)+'\n',encoding='utf-8')
+            subprocess.run(['javac','-J-Xmx1024m','--release','11','-encoding','UTF-8','-d',str(batch),'@'+str(arguments)],check=True)
+            for edition in group:
+                root=ROOT/edition['path'];destination=root/'build';destination.mkdir(exist_ok=True)
+                package=edition['main'].rsplit('.',1)[0].replace('.','/')
+                with zipfile.ZipFile(str(destination/'edition.jar.next'),'w',zipfile.ZIP_DEFLATED) as archive:
+                    archive.writestr('META-INF/MANIFEST.MF','Manifest-Version: 1.0\r\nMain-Class: '+edition['main']+'\r\n\r\n')
+                    for source in (batch/package).glob('*.class'):archive.write(str(source),str(source.relative_to(batch)))
+                    archive.write(str(root/edition['messages']),'messages.properties')
+                (destination/'edition.jar.next').replace(destination/'edition.jar')
         print('Compiled editions: '+str(min(start+80,len(editions)))+'/'+str(len(editions)),flush=True)
     report={'compiled_editions':len(editions),'failed':0,'compiler':subprocess.check_output(['javac','-version'],stderr=subprocess.STDOUT).decode().strip()}
     (ROOT/'build/build-report.json').write_text(json.dumps(report,indent=2)+'\n')

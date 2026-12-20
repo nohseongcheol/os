@@ -48,25 +48,25 @@ class Sinf_VALUE:
         자신.konstanta_VALUE = [None] * element_COUNT
         INDEX = 1
         while INDEX < element_COUNT:
-            종류 = o_quvchi_VALUE.수('B')
-            if 종류 == 1:
+            jins = o_quvchi_VALUE.수('B')
+            if jins == 1:
                 VALUE = 수정유티에프해독(o_quvchi_VALUE.Oʻqish(o_quvchi_VALUE.수('H')))
-            elif 종류 == 3:
+            elif jins == 3:
                 VALUE = o_quvchi_VALUE.수('i')
-            elif 종류 == 4:
+            elif jins == 4:
                 VALUE = o_quvchi_VALUE.Oʻqish(4)
-            elif 종류 in (5, 6):
+            elif jins in (5, 6):
                 VALUE = o_quvchi_VALUE.Oʻqish(8)
-            elif 종류 in (7, 8, 16):
+            elif jins in (7, 8, 16):
                 VALUE = o_quvchi_VALUE.수('H')
-            elif 종류 in (9, 10, 11, 12, 18):
+            elif jins in (9, 10, 11, 12, 18):
                 VALUE = (o_quvchi_VALUE.수('H'), o_quvchi_VALUE.수('H'))
-            elif 종류 == 15:
+            elif jins == 15:
                 VALUE = (o_quvchi_VALUE.수('B'), o_quvchi_VALUE.수('H'))
             else:
-                raise 컴파일오류('지원하지 않는 konstanta_VALUE 종류: {}'.format(종류))
-            자신.konstanta_VALUE[INDEX] = (종류, VALUE)
-            INDEX += 2 if 종류 in (5, 6) else 1
+                raise 컴파일오류('지원하지 않는 konstanta_VALUE jins: {}'.format(jins))
+            자신.konstanta_VALUE[INDEX] = (jins, VALUE)
+            INDEX += 2 if jins in (5, 6) else 1
         자신.kirish_huquqi_kiritish = o_quvchi_VALUE.수('H')
         자신.Nomi = 자신.Sinf_nom(o_quvchi_VALUE.수('H'))
         부모 = o_quvchi_VALUE.수('H')
@@ -129,9 +129,9 @@ def 함수형식(서술):
     return 인수, qaytarish_o_lchov
 
 
-def ramz(종류, *부분):
+def ramz(jins, *부분):
     manba = '\x00'.join(부분).encode('utf-8')
-    return 'j_{}_{}'.format(종류, hashlib.sha256(manba).hexdigest()[:24])
+    return 'j_{}_{}'.format(jins, hashlib.sha256(manba).hexdigest()[:24])
 
 
 # CPU 경계는 이 클래스와 정확한 FUNCTION_VALUE 서술에 대해서만 허용한다.

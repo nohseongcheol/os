@@ -37,10 +37,10 @@ public final class 문자 {
         for (int Loop_INDEX = 0; Loop_INDEX < bæti_VALUE.length;) {
             int stafkóði = bæti_VALUE[Loop_INDEX++] & 255, númer = stafkóði < 128 ? 0 : stafkóði >= 194 && stafkóði < 224 ? 1 : stafkóði >= 224 && stafkóði < 240 ? 2 : stafkóði >= 240 && stafkóði <= 244 ? 3 : -1;
             if (númer < 0 || bæti_VALUE.length - Loop_INDEX < númer) throw new ógilt_frumbreyta_undantekning("잘못된 UTF-8");
-            int 최소 = númer == 1 ? 128 : númer == 2 ? 2048 : númer == 3 ? 65536 : 0;
+            int lágmark = númer == 1 ? 128 : númer == 2 ? 2048 : númer == 3 ? 65536 : 0;
             if (númer > 0) stafkóði &= (1 << (6 - númer)) - 1;
             for (int innri_samtenging_staða = 0; innri_samtenging_staða < númer; innri_samtenging_staða++) { int TIL_BAKA_VALUE = bæti_VALUE[Loop_INDEX++] & 255; if ((TIL_BAKA_VALUE & 192) != 128) throw new ógilt_frumbreyta_undantekning("잘못된 UTF-8"); stafkóði = stafkóði << 6 | TIL_BAKA_VALUE & 63; }
-            if (stafkóði < 최소 || stafkóði > 0x10ffff || stafkóði >= 0xd800 && stafkóði <= 0xdfff) throw new ógilt_frumbreyta_undantekning("잘못된 UTF-8");
+            if (stafkóði < lágmark || stafkóði > 0x10ffff || stafkóði >= 0xd800 && stafkóði <= 0xdfff) throw new ógilt_frumbreyta_undantekning("잘못된 UTF-8");
             if (stafkóði < 65536) NIÐURSTAÐA.append((char)stafkóði);
             else { stafkóði -= 65536; NIÐURSTAÐA.append((char)(0xd800 | stafkóði >> 10)); NIÐURSTAÐA.append((char)(0xdc00 | stafkóði & 1023)); }
         }

@@ -37,16 +37,16 @@ public final class 파일서술자표 {
         return 번호;
     }
 
-    public int 읽기(int 번호, byte[] 받을곳, int 크기) {
+    public int 읽기(int 번호, byte[] 받을곳, int ناپ) {
         서술자 항목 = 서술자들.get(Integer.valueOf(번호));
         if (항목 == null) {
             return -9;
         }
-        if (크기 < 0 || 크기 > 받을곳.length) {
+        if (ناپ < 0 || ناپ > 받을곳.length) {
             return -22;
         }
         int 남음 = 항목.열린파일.자료.length - 항목.열린파일.위치;
-        int 읽을크기 = Math.min(크기, Math.max(남음, 0));
+        int 읽을크기 = Math.min(ناپ, Math.max(남음, 0));
         System.arraycopy(항목.열린파일.자료, 항목.열린파일.위치, 받을곳, 0, 읽을크기);
         항목.열린파일.위치 += 읽을크기;
         return 읽을크기;
@@ -75,7 +75,7 @@ public final class 파일서술자표 {
         return 새위치;
     }
 
-    public int 닫기(int 번호) {
+    public int بند(int 번호) {
         서술자 항목 = 서술자들.remove(Integer.valueOf(번호));
         if (항목 == null) {
             return -9;
@@ -110,7 +110,7 @@ public final class 파일서술자표 {
             return -9;
         }
         if (서술자들.containsKey(Integer.valueOf(새번호))) {
-            닫기(새번호);
+            بند(새번호);
         }
         원본.열린파일.참조수++;
         서술자들.put(Integer.valueOf(새번호), new 서술자(원본.열린파일));
@@ -150,7 +150,7 @@ public final class 파일서술자표 {
         for (Integer 번호 : 번호들) {
             서술자 항목 = 서술자들.get(번호);
             if (항목 != null && 항목.실행시닫기) {
-                닫기(번호.intValue());
+                بند(번호.intValue());
             }
         }
     }

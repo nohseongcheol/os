@@ -52,16 +52,16 @@ public final class Verkraðari {
     }
 
     public int 자식기다리기(Ferli_VALUE yfireining_VALUE, int barn_auðkenni, boolean 기다리지않음) {
-        for (Ferli_VALUE 후보 : Ferlislisti.values()) {
-            if (후보.yfireining_auðkenni() != yfireining_VALUE.auðkenni_VALUE()) {
+        for (Ferli_VALUE frambjóðandi : Ferlislisti.values()) {
+            if (frambjóðandi.yfireining_auðkenni() != yfireining_VALUE.auðkenni_VALUE()) {
                 continue;
             }
-            if (barn_auðkenni > 0 && 후보.auðkenni_VALUE() != barn_auðkenni) {
+            if (barn_auðkenni > 0 && frambjóðandi.auðkenni_VALUE() != barn_auðkenni) {
                 continue;
             }
-            if (후보.staða_VALUE_e10195a1() == Ferli_staða.loka_forrit) {
-                int NIÐURSTAÐA = (후보.loka_CODE() & 0xff) << 8;
-                Ferlislisti.remove(Integer.valueOf(후보.auðkenni_VALUE()));
+            if (frambjóðandi.staða_VALUE_e10195a1() == Ferli_staða.loka_forrit) {
+                int NIÐURSTAÐA = (frambjóðandi.loka_CODE() & 0xff) << 8;
+                Ferlislisti.remove(Integer.valueOf(frambjóðandi.auðkenni_VALUE()));
                 return NIÐURSTAÐA;
             }
             return 기다리지않음 ? 0 : -11;

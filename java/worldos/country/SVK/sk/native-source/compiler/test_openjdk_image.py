@@ -14,12 +14,12 @@ import java.io.*;
 import javax.swing.*;
 public class 자체빌드시험 {
     public static void main(String[] Argumenty) throws Exception {
-        Path 문서 = Files.createTempFile("한글-", ".txt");
-        Files.writeString(문서, "안녕하세요 😀", StandardCharsets.UTF_8);
-        if (!Files.readString(문서).equals("안녕하세요 😀")) throw new AssertionError("file");
-        Files.delete(문서);
-        long 수 = 0x123456789abcdef0L;
-        if (Long.reverseBytes(Long.reverseBytes(수)) != 수 || Math.sqrt(81.0) != 9.0)
+        Path dokumentácia = Files.createTempFile("한글-", ".txt");
+        Files.writeString(dokumentácia, "안녕하세요 😀", StandardCharsets.UTF_8);
+        if (!Files.readString(dokumentácia).equals("안녕하세요 😀")) throw new AssertionError("file");
+        Files.delete(dokumentácia);
+        long číslo = 0x123456789abcdef0L;
+        if (Long.reverseBytes(Long.reverseBytes(číslo)) != číslo || Math.sqrt(81.0) != 9.0)
             throw new AssertionError("numeric");
         try (ServerSocket server_VALUE = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Throwable[] chyba = new Throwable[1];

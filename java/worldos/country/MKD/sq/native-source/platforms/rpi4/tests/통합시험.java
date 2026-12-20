@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -47,7 +47,7 @@ public class 통합시험 {
                     소켓.getOutputStream().write(trupi_i_tekstit);
                 } catch (IOException GABIM) { throw new UncheckedIOException(GABIM); }
             });
-            verifikoj(통신.TAKE_VALUE(URI.create("http://127.0.0.1:" + server_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(Teksti), "HTTP_TCP");
+            verifikoj(Komunikimi.TAKE_VALUE(URI.create("http://127.0.0.1:" + server_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(Teksti), "HTTP_TCP");
             replikë.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         verifikoj(new ProcessBuilder("/bin/echo", "Proces_VALUE").start().waitFor() == 0, "PROCESS");
@@ -58,7 +58,7 @@ public class 통합시험 {
                 verifikoj(font_VALUE.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea fushë_shkrimi = new JTextArea(Teksti);
                 fushë_shkrimi.setFont(font_VALUE);
-                JFrame Dritare = 화면.Dritare("그래픽 vlerësoj", fushë_shkrimi, 800, 240);
+                JFrame Dritare = ekran.Dritare("그래픽 vlerësoj", fushë_shkrimi, 800, 240);
                 BufferedImage vizatim_VALUE = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = vizatim_VALUE.createGraphics();
                 Dritare.paint(붓); 붓.dispose();

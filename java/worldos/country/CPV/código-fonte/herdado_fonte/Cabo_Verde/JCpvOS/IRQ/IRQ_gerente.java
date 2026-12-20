@@ -18,13 +18,13 @@ public final class IRQ_gerente {
         manipulador_Lista[ÍNDICE] = null;
     }
 
-    public int distribuir_VALOR(int ÍNDICE, int 저장된쌓임주소) {
+    public int distribuir_VALOR(int ÍNDICE, int endereçoGuardadoDaPilha) {
         verificar_número(ÍNDICE);
         if (!Ativo) {
-            return 저장된쌓임주소;
+            return endereçoGuardadoDaPilha;
         }
         IRQ_manipulador manipulador = manipulador_Lista[ÍNDICE];
-        return manipulador == null ? 저장된쌓임주소 : manipulador.Processo_VALOR_entrada(저장된쌓임주소);
+        return manipulador == null ? endereçoGuardadoDaPilha : manipulador.Processo_VALOR_entrada(endereçoGuardadoDaPilha);
     }
 
     public void ligar() {
@@ -39,7 +39,7 @@ public final class IRQ_gerente {
         return Ativo;
     }
 
-    public void 모두해제() {
+    public void libertarTudo() {
         Arrays.fill(manipulador_Lista, null);
     }
 

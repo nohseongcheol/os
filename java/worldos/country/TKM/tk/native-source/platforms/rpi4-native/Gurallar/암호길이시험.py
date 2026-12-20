@@ -64,9 +64,9 @@ def Bitir():
             for Ad, gabyjak, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + Ad, flush=True)
                 barla_Sazlamalar(gabyjak, 화면)
-                결과 = 출력 / Ad
-                결과.mkdir(exist_ok=True)
-                with (결과 / 'build.log').open('wb') as hasaba_alyş_setir:
+                netije = 출력 / Ad
+                netije.mkdir(exist_ok=True)
+                with (netije / 'build.log').open('wb') as hasaba_alyş_setir:
                     목적들 = []
                     for 원본 in sorted((기준 / 'uzakdan_baha').glob('*.c')):
                         barylmaly_ýer_baha = 시험터 / (원본.stem + '.o')
@@ -82,10 +82,10 @@ def Bitir():
                          [uzakdan_toplum if Ýol == 'remote/libremote.a' else 기준 / 'build' / Ýol for Ýol in Kitaphana] + ['--end-group'], hasaba_alyş_setir)
                     ýerine_ýetir_buýruk([os.environ.get('ARM64_OBJCOPY', 'aarch64-linux-gnu-objcopy'), '-O', 'binary',
                          시험터 / 'kernel.elf', 시험터 / 'kernel8.img'], hasaba_alyş_setir)
-                with (결과 / 'remote-test.log').open('wb') as hasaba_alyş_setir:
+                with (netije / 'remote-test.log').open('wb') as hasaba_alyş_setir:
                     ýerine_ýetir_buýruk(['python3', 기준 / 'Gurallar/원격접속시험.py', '--kernel', 시험터 / 'kernel8.img',
-                         '--access', Sazlamalar_faýl, '--output', 결과], hasaba_alyş_setir)
-                tassykla = json.loads((결과 / 'report.json').read_text())
+                         '--access', Sazlamalar_faýl, '--output', netije], hasaba_alyş_setir)
+                tassykla = json.loads((netije / 'report.json').read_text())
                 assert tassykla['passed']
                 hasabat_baha['checks'].append(Ad + ': actual OpenSSH authentication/exec and VNC authentication/framebuffer/input passed; wrong passwords rejected')
         hasabat_baha['passed'] = True

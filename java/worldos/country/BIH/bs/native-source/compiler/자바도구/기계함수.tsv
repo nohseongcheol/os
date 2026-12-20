@@ -5,7 +5,7 @@ kernel	završiti_udaljeno_komanda	(I)V	ploča_završiti_udaljeno_komanda
 kernel	udaljeno_čekaj	(I)V	ploča_udaljeno_čekaj
 kernel	직렬쓰기	(I)V	board_putc
 kernel	직렬읽기	()I	board_getc
-kernel	밀리초	()I	board_millis
+kernel	milisekunda	()I	board_millis
 kernel	화면준비	()I	board_framebuffer
 kernel	화면너비	()I	보드화면너비
 kernel	화면높이	()I	보드화면높이
@@ -54,6 +54,6 @@ user	poslati_Mreža	(II[II)I	tool_udp_send
 user	poslati_Mreža	(III[II)I	tool_udp_send_address
 user	통신받기	(I[II)I	tool_udp_recv
 user	Mreža_port	(I)I	tool_udp_port
-user	밀리초	()I	tool_millis
+user	milisekunda	()I	tool_millis
 user	그림대기	()I	tool_graphics_wait
-user	사각형	(IIIII)I	tool_rectangle
+user	pravougaonik	(IIIII)I	tool_rectangle

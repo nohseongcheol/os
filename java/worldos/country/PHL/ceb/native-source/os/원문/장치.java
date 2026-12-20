@@ -21,7 +21,7 @@ public final class 장치 {
     public static native void 사용자준비();
     public static native void 사용자비우기();
     public static native int 사용자실행(int 진입주소, int 스택주소);
-    public static native int 밀리초();
+    public static native int ka_millisecond();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

@@ -8,8 +8,8 @@ import भारत.JIndOS.फायल_प्रणाली.실행파일적재
 import भारत.JIndOS.फायल_प्रणाली.फायल_प्रणाली;
 import भारत.JIndOS.फायल_प्रणाली.फायल_म्हायती;
 import भारत.JIndOS.कर्नेल.हार्डवॅर_मोल;
-import भारत.JIndOS.입력.입력관리자;
-import भारत.JIndOS.입력.입력사건;
+import भारत.JIndOS.आदान.입력관리자;
+import भारत.JIndOS.आदान.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {

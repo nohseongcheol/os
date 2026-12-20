@@ -6,7 +6,7 @@ public final class rete_Strumenti {
     private rete_Strumenti() {
     }
 
-    public static int 큰순서짧은정수(byte[] dati, int posizione) {
+    public static int interoCortoInOrdineBigEndian(byte[] dati, int posizione) {
         assegno_intervallo(dati, posizione, 2);
         return ((dati[posizione] & 0xff) << 8) | (dati[posizione + 1] & 0xff);
     }
@@ -22,13 +22,13 @@ public final class rete_Strumenti {
     public static int cloud_checksum(byte[] dati, int avvia, int durata_VALORE) {
         assegno_intervallo(dati, avvia, durata_VALORE);
         long SUM_VALORE = 0;
-        int 끝 = avvia + durata_VALORE;
+        int estremoFinale = avvia + durata_VALORE;
         int posizione = avvia;
-        while (posizione + 1 < 끝) {
-            SUM_VALORE += 큰순서짧은정수(dati, posizione);
+        while (posizione + 1 < estremoFinale) {
+            SUM_VALORE += interoCortoInOrdineBigEndian(dati, posizione);
             posizione += 2;
         }
-        if (posizione < 끝) {
+        if (posizione < estremoFinale) {
             SUM_VALORE += (dati[posizione] & 0xff) << 8;
         }
         while ((SUM_VALORE >>> 16) != 0) {
@@ -45,7 +45,7 @@ public final class rete_Strumenti {
         if (!reparto_IT_Ethernet_frame(dati)) {
             throw new IllegalArgumentException("이더넷 틀이 너무 짧습니다.");
         }
-        return 큰순서짧은정수(dati, 12);
+        return interoCortoInOrdineBigEndian(dati, 12);
     }
 
     public static boolean reparto_IT_IPV_4_protocollo(byte[] dati, int posizione) {

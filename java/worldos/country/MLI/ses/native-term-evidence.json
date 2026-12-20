@@ -38,5 +38,196 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "Firka",
+      "크기": "Azzaati",
+      "파일": "Tuku",
+      "도구": "Goyjinawey",
+      "취소": "Naŋ",
+      "파일명": "Tukumaa",
+      "값": "Hinna",
+      "설명": "Šilbayyan",
+      "암호": "Šennikufal",
+      "언어": "Šenni",
+      "판번호": "Dumi",
+      "하나": "fo",
+      "길이": "kuuyan",
+      "다섯째": "igguwante",
+      "단어": "kalima",
+      "색": "noona",
+      "첫째": "jinaw",
+      "초": "Miti",
+      "환경": "windila",
+      "test_낱말": "test_kalima",
+      "test_언어": "test_Šenni",
+      "너비": "yilwaroo",
+      "둘": "ihinka",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Hinna",
+      "mw/redirect-value"
+    ],
+    "길이": [
+      "kuuyan",
+      "plm/28197344/ses-000"
+    ],
+    "너비": [
+      "yilwaroo",
+      "wikt-fr/39815583/0"
+    ],
+    "다섯째": [
+      "igguwante",
+      "plm/28121550/ses-000"
+    ],
+    "단어": [
+      "kalima",
+      "plm/28209294/ses-000"
+    ],
+    "도구": [
+      "Goyjinawey",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "ihinka",
+      "wikt-fr/40003456/0"
+    ],
+    "색": [
+      "noona",
+      "plm/28131923/ses-000"
+    ],
+    "설명": [
+      "Šilbayyan",
+      "mw/listfiles_description"
+    ],
+    "암호": [
+      "Šennikufal",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Šenni",
+      "mw/pagelang-language"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "jinaw",
+      "plm/28238824/ses-000"
+    ],
+    "초": [
+      "Miti",
+      "cldr/date-field-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Dumi",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "fo",
+      "panlex/207/ses-000/22"
+    ],
+    "환경": [
+      "windila",
+      "plm/28153900/ses-000"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt-fr/39815583/0": {
+      "entry": "largeur",
+      "role": "너비",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39815583"
+    },
+    "wikt-fr/40003456/0": {
+      "entry": "deux",
+      "role": "둘",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40003456"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_kalima",
+      "subject_role": "단어",
+      "attestation": [
+        "kalima",
+        "plm/28209294/ses-000"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Šenni",
+      "subject_role": "언어",
+      "attestation": [
+        "Šenni",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

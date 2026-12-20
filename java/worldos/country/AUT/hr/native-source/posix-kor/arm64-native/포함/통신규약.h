@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* hrvatski 자료형은 makro_VALUE 별칭이 아닌 독립된 구조체다.
- * adresa(住所)는 도착할 곳, 갈래는 adresa operacijski_sustav_VALUE, datogram(電文)은 경계 있는 통신 자료다. */
+ * adresa(住所)는 도착할 곳, 갈래는 adresa operacijski_sustav_VALUE, datogram(電文)은 경계 있는 komuniciranje 자료다. */
 enum mreža_konstanta {
     oblak_linija = 2, tok_mreža = 1, datogramska_utičnica = 2,
     tok_protokol_za_prijenos = 6, datogram_protokol = 17,
@@ -38,22 +38,22 @@ typedef char 인터넷통신주소배치검사[(offsetof(struct 인터넷통신�
 extern "C" {
 #endif
 int Create_sudionik(int adresa_linija, int 통신방식, int Prijenos_protokol);
-int BIND_adresa(int sudionik, const struct 통신주소 *adresa, 통신주소길이형 길이);
-intptr_t slati_datogram_podaci(int sudionik, const void *podaci, size_t artikl_COUNT, int odabir_VALUE, const struct 통신주소 *adresa, 통신주소길이형 길이);
-intptr_t primiti_datogram_podaci(int sudionik, void *podaci, size_t artikl_COUNT, int odabir_VALUE, struct 통신주소 *adresa, 통신주소길이형 *길이);
-int 통신주소읽기(int sudionik, struct 통신주소 *adresa, 통신주소길이형 *길이);
-int CONNECT_mreža(int sudionik, const struct 통신주소 *adresa, 통신주소길이형 길이);
+int BIND_adresa(int sudionik, const struct 통신주소 *adresa, 통신주소길이형 duljina);
+intptr_t slati_datogram_podaci(int sudionik, const void *podaci, size_t artikl_COUNT, int odabir_VALUE, const struct 통신주소 *adresa, 통신주소길이형 duljina);
+intptr_t primiti_datogram_podaci(int sudionik, void *podaci, size_t artikl_COUNT, int odabir_VALUE, struct 통신주소 *adresa, 통신주소길이형 *duljina);
+int 통신주소읽기(int sudionik, struct 통신주소 *adresa, 통신주소길이형 *duljina);
+int CONNECT_mreža(int sudionik, const struct 통신주소 *adresa, 통신주소길이형 duljina);
 int 통신연결기다리기(int sudionik, int Čekanje_COUNT);
-int prihvatiti_mrežna_veza(int sudionik, struct 통신주소 *adresa, 통신주소길이형 *길이);
+int prihvatiti_mrežna_veza(int sudionik, struct 통신주소 *adresa, 통신주소길이형 *duljina);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_connect(int fd, const struct pk_sockaddr *adresa, pk_socklen_t length);
+int pk_listen(int fd, int Čekanje_COUNT);
+int pk_accept(int fd, struct pk_sockaddr *adresa, pk_socklen_t *length);
+int pk_socket(int adresa_linija, int type, int Prijenos_protokol);
+int pk_bind(int fd, const struct pk_sockaddr *adresa, pk_socklen_t length);
+intptr_t pk_sendto(int fd, const void *podaci, size_t bajt_COUNT, int Postavke, const struct pk_sockaddr *adresa, pk_socklen_t length);
+intptr_t pk_recvfrom(int fd, void *podaci, size_t bajt_COUNT, int Postavke, struct pk_sockaddr *adresa, pk_socklen_t *length);
+int pk_getsockname(int fd, struct pk_sockaddr *adresa, pk_socklen_t *length);
 #ifdef __cplusplus
 }
 #endif

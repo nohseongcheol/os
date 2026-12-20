@@ -18,13 +18,13 @@ public final class 호스트하드웨어 implements 하드웨어 {
 
     @Override
     public int 포트바이트읽기(int 포트번호) {
-        Integer 값 = 포트값.get(Integer.valueOf(포트번호));
-        return 값 == null ? 0 : 값.intValue();
+        Integer Käänang_of_dateinööm = 포트값.get(Integer.valueOf(포트번호));
+        return Käänang_of_dateinööm == null ? 0 : Käänang_of_dateinööm.intValue();
     }
 
     @Override
-    public void 포트바이트쓰기(int 포트번호, int 값) {
-        포트값.put(Integer.valueOf(포트번호), Integer.valueOf(값 & 0xff));
+    public void 포트바이트쓰기(int 포트번호, int Käänang_of_dateinööm) {
+        포트값.put(Integer.valueOf(포트번호), Integer.valueOf(Käänang_of_dateinööm & 0xff));
     }
 
     @Override

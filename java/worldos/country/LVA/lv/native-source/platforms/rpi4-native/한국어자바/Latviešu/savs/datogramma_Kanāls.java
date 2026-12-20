@@ -5,7 +5,7 @@ package Latviešu.savs;
 public final class datogramma_Kanāls {
     private final java.net.DatagramSocket 표준종단;
     private datogramma_Kanāls(int porta_numurs) throws ievadizvade_izņēmums {
-        try { 표준종단 = 통신.Atvērt(porta_numurs);
+        try { 표준종단 = sakars.Atvērt(porta_numurs);
         } catch (java.io.IOException Kļūda) { throw CONVERT_izņēmums.ievadizvade(Kļūda); }
         catch (RuntimeException Kļūda) { throw CONVERT_izņēmums.Izpildīt_komanda(Kļūda); }
     }
@@ -15,21 +15,21 @@ public final class datogramma_Kanāls {
         catch (RuntimeException Kļūda) { throw CONVERT_izņēmums.Izpildīt_komanda(Kļūda); }
     }
     public void sūtīt(String adrese, int porta_numurs, String dati) throws ievadizvade_izņēmums {
-        try { 통신.sūtīt(표준종단, adrese, porta_numurs, dati);
+        try { sakars.sūtīt(표준종단, adrese, porta_numurs, dati);
         } catch (java.io.IOException Kļūda) { throw CONVERT_izņēmums.ievadizvade(Kļūda); }
         catch (RuntimeException Kļūda) { throw CONVERT_izņēmums.Izpildīt_komanda(Kļūda); }
     }
     public String saņemt() throws ievadizvade_izņēmums {
-        try { return 통신.saņemt(표준종단);
+        try { return sakars.saņemt(표준종단);
         } catch (java.io.IOException Kļūda) { throw CONVERT_izņēmums.ievadizvade(Kļūda); }
         catch (RuntimeException Kļūda) { throw CONVERT_izņēmums.Izpildīt_komanda(Kļūda); }
     }
-    public void NOILGUMS(int 밀리초) throws ievadizvade_izņēmums {
-        try { 통신.NOILGUMS(표준종단, 밀리초);
+    public void NOILGUMS(int milisekunde) throws ievadizvade_izņēmums {
+        try { sakars.NOILGUMS(표준종단, milisekunde);
         } catch (java.io.IOException Kļūda) { throw CONVERT_izņēmums.ievadizvade(Kļūda); }
         catch (RuntimeException Kļūda) { throw CONVERT_izņēmums.Izpildīt_komanda(Kļūda); }
     }
     public int porta_numurs() { return 표준종단.getLocalPort(); }
     public boolean informācijas_tehnoloģija_slēgts() { return 표준종단.isClosed(); }
-    public void Aizvērt() { 통신.Aizvērt(표준종단); }
+    public void Aizvērt() { sakars.Aizvērt(표준종단); }
 }

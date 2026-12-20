@@ -2,6 +2,6 @@
 public class 파일예제 {
     public static void whakahaere() throws Reo_Māori.자체.입출력예외 {
         Reo_Māori.자체.Kōnae.Tuhia("java.txt", "JAVA Kōnae: mi 😀\n");
-        Reo_Māori.자체.출력.Tuhia(Reo_Māori.자체.Kōnae.Pānuitia("java.txt"));
+        Reo_Māori.자체.huaputa.Tuhia(Reo_Māori.자체.Kōnae.Pānuitia("java.txt"));
     }
 }

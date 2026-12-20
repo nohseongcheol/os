@@ -8,8 +8,8 @@ import Lietuva.JLtuOS.failų_sistema.실행파일적재기;
 import Lietuva.JLtuOS.failų_sistema.failų_sistema;
 import Lietuva.JLtuOS.failų_sistema.Failas_informacija;
 import Lietuva.JLtuOS.branduolys.aparatūra_VALUE;
-import Lietuva.JLtuOS.입력.입력관리자;
-import Lietuva.JLtuOS.입력.입력사건;
+import Lietuva.JLtuOS.Įvesti.입력관리자;
+import Lietuva.JLtuOS.Įvesti.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return dabartinis_Procesas.파일서술자().Užverti(서술자);
     }
 
-    public int judėti_padėtis(Procesas_VALUE dabartinis_Procesas, int 서술자, int 거리, int Project_šaknis) {
-        return dabartinis_Procesas.파일서술자().judėti_padėtis(서술자, 거리, Project_šaknis);
+    public int judėti_padėtis(Procesas_VALUE dabartinis_Procesas, int 서술자, int distancija, int Project_šaknis) {
+        return dabartinis_Procesas.파일서술자().judėti_padėtis(서술자, distancija, Project_šaknis);
     }
 
     public int 서술자복제(Procesas_VALUE dabartinis_Procesas, int 서술자) {
@@ -207,14 +207,14 @@ public final class 체계호출 {
         return Vykdyti_komanda(dabartinis_Procesas, 실행파일, new String[0], new String[0]);
     }
 
-    public int Vykdyti_komanda(Procesas_VALUE dabartinis_Procesas, byte[] 실행파일, String[] parametras_argumentas, String[] 환경) {
+    public int Vykdyti_komanda(Procesas_VALUE dabartinis_Procesas, byte[] 실행파일, String[] parametras_argumentas, String[] Aplinka) {
         실행파일적재기.IMAGE IMAGE_VALUE;
         try {
             IMAGE_VALUE = įkelties_programa.검사(실행파일);
         } catch (IllegalArgumentException KLAIDA) {
             return -8;
         }
-        if (parametras_argumentas == null || 환경 == null || parametras_argumentas.length > 16 || 환경.length > 16) {
+        if (parametras_argumentas == null || Aplinka == null || parametras_argumentas.length > 16 || Aplinka.length > 16) {
             return -7;
         }
         for (실행파일적재기.sekcija_VALUE sekcija_VALUE : IMAGE_VALUE.구역들()) {
@@ -237,7 +237,7 @@ public final class 체계호출 {
                 쪽관리.rašymas_baitas_VALUE(dabartinis_Procesas.ADDRESS_erdvė(), sekcija_VALUE.ADDRESS() + INDEX, VALUE);
             }
         }
-        dabartinis_Procesas.실행문맥설정(IMAGE_VALUE.Start_ADDRESS(), parametras_argumentas, 환경);
+        dabartinis_Procesas.실행문맥설정(IMAGE_VALUE.Start_ADDRESS(), parametras_argumentas, Aplinka);
         dabartinis_Procesas.파일서술자().실행시닫기();
         return 0;
     }

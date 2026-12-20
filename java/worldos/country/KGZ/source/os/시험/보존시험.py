@@ -19,7 +19,7 @@ def түзөтүү_маани(машина, Мазмун_маани):
     return машина.기다림('jkoros> ', Жүргүзүү)
 
 def аткаруу_буйрук():
-    결과 = {}
+    натыйжа = {}
     with tempfile.TemporaryDirectory(prefix='jkoros-store-') as 임시:
         매체 = Path(임시) / 'files.img'
         매체도구.түзүү_киргизме_жазуу(매체)
@@ -31,7 +31,7 @@ def аткаруу_буйрук():
             түзөтүү_маани(машина, 'generation-two')
             машина.Команда('sync', ['Sync: 0'])
             түзөтүү_маани(машина, 'unsynced-three')
-            결과['save'] = машина.жазуу_катар.decode('utf-8', 'replace')
+            натыйжа['save'] = машина.жазуу_катар.decode('utf-8', 'replace')
         finally:
             машина.Жабуу()
         машина = виртуалдык_машина(Турган_жери / 'build/kernel.iso', 'iso', 저장매체=매체)
@@ -39,7 +39,7 @@ def аткаруу_буйрук():
             Чыгыш = машина.Команда('cat note.txt', ['generation-two'])
             assert 'unsynced-three' not in Чыгыш
             машина.Команда('cat stored.txt', ['saved-from-C'])
-            결과['restore'] = машина.жазуу_катар.decode('utf-8', 'replace')
+            натыйжа['restore'] = машина.жазуу_катар.decode('utf-8', 'replace')
         finally:
             машина.Жабуу()
         берилмелер = bytearray(매체.read_bytes())
@@ -51,7 +51,7 @@ def аткаруу_буйрук():
         try:
             машина.Команда('cat note.txt', ['generation-one'])
             машина.Команда('cat stored.txt', ['saved-from-C'])
-            결과['checksum_fallback'] = машина.жазуу_катар.decode('utf-8', 'replace')
+            натыйжа['checksum_fallback'] = машина.жазуу_катар.decode('utf-8', 'replace')
         finally:
             машина.Жабуу()
         다른매체 = Path(임시) / 'foreign.img'
@@ -63,8 +63,8 @@ def аткаруу_буйрук():
         finally:
             машина.Жабуу()
         assert hashlib.sha256(다른매체.read_bytes()).hexdigest() == 이전
-        결과['foreign_disk_unchanged'] = True
-    (Турган_жери / 'build/보존시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+        натыйжа['foreign_disk_unchanged'] = True
+    (Турган_жери / 'build/보존시험.json').write_text(json.dumps(натыйжа, ensure_ascii=False, indent=2))
     print('PASS: POSIX fsync/IDE сактагыч_маани/ISO 재부팅/검사합 калыбына_келтирүү_абал/다른 매체 비변경', flush=True)
 
 if __name__ == '__main__':

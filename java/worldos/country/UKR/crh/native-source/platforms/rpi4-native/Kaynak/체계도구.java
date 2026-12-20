@@ -153,7 +153,7 @@ public final class 체계도구 {
     }
     static void 도움말() {
         단말.Yazma("--- Network / system commands ---\n");
-        for(int 번호=0;번호<12;번호++){단말.Yazma(표준말(번호));단말.Yazma(" / ");단말.Yazma(관리명령.말(번호));단말.Yazma(" : ");단말.Yazma(관리명령.설명(번호));단말.문자(10);}
+        for(int 번호=0;번호<12;번호++){단말.Yazma(표준말(번호));단말.Yazma(" / ");단말.Yazma(관리명령.말(번호));단말.Yazma(" : ");단말.Yazma(관리명령.Тасвир(번호));단말.문자(10);}
         단말.Yazma("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.Yazma("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.Yazma("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

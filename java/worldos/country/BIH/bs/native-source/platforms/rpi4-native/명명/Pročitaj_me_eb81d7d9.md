@@ -2,7 +2,7 @@
 
 대상은 `platforms/rpi4-native`의 자체 Java jezgro_VALUE, korisnik JVM, C mašina Spoji_se,
 TCP/UDP·FTP, C 번역기 이식부, MicroPython 이식부, verzija_sistem·Izvrši_komanda·시험 도구다.
-`golang/worldos/나라/KOR/IZVOR`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
+`golang/worldos/zemlja/KOR/IZVOR`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
 x86 Java 커널과 공용 x86·ARM64 미리 번역기의 자체 선언도 명명 검사에 포함한다.
 Linux 실행판의 organizator Alati, OpenJDK 보조 Alati 및 iz_eksternog_izvora_VALUE 배포 izvor_stablo 전체를
 한국어로 다시 작성했다는 뜻은 아니다.
@@ -16,12 +16,12 @@ Linux 실행판의 organizator Alati, OpenJDK 보조 Alati 및 iz_eksternog_izvo
   순번·임시 산술값처럼 여러 역할에 재사용되는 변수는 `순번`, `첫째값`, `SECOND_VALUE`으로 구별한다.
 - 이름이 같아도 iz_eksternog_izvora_VALUE 구조체의 필드와 자체 변수는 별도로 분석한다.
 
-`kanal_unos(通路)`는 이동이나 교류가 이루어지는 길이라는 기존 의미를 통신 연결에
+`kanal_unos(通路)`는 이동이나 교류가 이루어지는 길이라는 기존 의미를 Komunikacija 연결에
 적용했다. `port_VALUE(窓口)`의 주고받는 접점이라는 의미를 연결을 받는 곳에 적용했다.
 이는 국립국어원 한국어기초사전의 [kanal_unos](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=49310),
 [port_VALUE](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=24898)의 뜻에 근거한다.
 
-`전문(電文)`은 전보에 담는 글이라는 기존 통신 어휘에서 가져와, UDP 자료의
+`전문(電文)`은 전보에 담는 글이라는 기존 Komunikacija 어휘에서 가져와, UDP 자료의
 경계가 보존된다는 특징을 드러내는 데 쓴다. 근거는
 [한국어기초사전 전문](https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=74335)이다.
 `tok_VALUE`, `nit_VALUE`, `쌓임`은 우리말의 움직임·이어짐·쌓이는 모양을 빌린 표현이다.
@@ -33,7 +33,7 @@ Linux 실행판의 organizator Alati, OpenJDK 보조 Alati 및 iz_eksternog_izvo
 |---|---|---|
 | TCP Socket | veza | 상대와 연결되어 redoslijed_VALUE 있는 바이트를 주고받음 |
 | ServerSocket | 수신창구 | 새 연결이 들어오는 접점 |
-| DatagramSocket | 전문통로 | 각 자료의 경계를 보존하는 통신 |
+| DatagramSocket | 전문통로 | 각 자료의 경계를 보존하는 Komunikacija |
 | InputStream / OutputStream | 입력흐름 / 출력흐름 | 들어오고 나가는 바이트의 redoslijed_VALUE |
 | heap / stack | 동적기억공간 / snop_Pohrana | dodijeliti_Pohrana 방식과 쌓고 꺼내는 구조 |
 | thread / keyboard | 작업가닥 / tastatura | 이어지는 실행과 글쇠의 niz_VALUE |
@@ -44,7 +44,7 @@ Linux 실행판의 organizator Alati, OpenJDK 보조 Alati 및 iz_eksternog_izvo
 | 구현 | 한국어 Putanja |
 |---|---|
 | jezgro_VALUE·ljuska·Fajl sloj_VALUE | `IZVOR/*.java` |
-| korisnik JVM | `korisnik/자바/자바가상기계.java` |
+| korisnik JVM | `korisnik/Java/자바가상기계.java` |
 | ARM64 mašina Spoji_se | `mašina/*.c`, `부팅/` |
 | TCP·UDP·FTP | `Mreža_snop/Mreža_snop.c`, `Mreža_snop/fajl_prijenos.c` |
 | C 번역기 이식 | `시언어번역기/` |
@@ -61,14 +61,14 @@ Putanja 이동은 Fajl 대응표를 함께 본다. 기존 `tools/*.py`는 한국
 ## 보존하는 SD Naziv
 
 `public`, `class`, `int`는 예약어다. `String`, `main`, 배열의 `length`는 예약어가 아니다.
-trenutno_stavka 다섯 Java 예제는 `Pokreni()`·`실행인수`·한국어 화면/nit_VALUE API를 사용해
-예약어·리터럴 외의 식별자를 한국어로 작성한다. 화면/가닥은 표준 객체를
+trenutno_stavka 다섯 Java 예제는 `Pokreni()`·`실행인수`·한국어 Ekran/nit_VALUE API를 사용해
+예약어·리터럴 외의 식별자를 한국어로 작성한다. Ekran/가닥은 표준 객체를
 감싸지 않고 자체 JVM에 직접 구현했다. 자세한 계약은 [한국어 Java API](../한국어자바/Pročitaj_me_eb81d7d9.md)를 본다.
 
 표준 javac는 string_VALUE 리터럴에 `java.lang.String`, string_VALUE 결합에 `StringBuilder`
 같은 이름을 생성한다. 이들은 한국어 소스에서도 바이트코드에 남을 수 있다.
 기존 표준 class를 실행하는 JVM의 대응 string_VALUE, 아직 표준 라이브러리를 쓰는
-통신·Fajl 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
+Komunikacija·Fajl 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
 서술자·재정의·native 연결이 달라져 호환성이 깨진다.
 
 C 표준 FUNCTION_VALUE·cijeli_broj_TYPE·POSIX ABI, CPU registrirati_VALUE Naziv, 어셈블리 Naredba, 링커 절 Naziv,
@@ -95,7 +95,7 @@ python3 Alati/Izvrši_komanda.py --desktop --network
 `Alati/*이름반영.py`는 promijeniti_VALUE 전 izvor_stablo·분석표를 필요로 하는 일회성 이행 도구다.
 이미 변경된 소스에 다시 적용하여 대응표를 덮어쓰지 않는다.
 
-## C 통신 구조체와 Python GRESKA
+## C Komunikacija 구조체와 Python GRESKA
 
 C 통신에서 `갈래`는 adresa 체계를 구분하고 `broj_priključka`는 port, `adresa_VALUE`은
 IPv4 주소의 32비트 값을 나타낸다. `전문전송규약`은 앞서 설명한 전문(電文)과
@@ -113,7 +113,7 @@ slučaj_VALUE(規約)을 결합해 UDP의 기능을 드러낸 프로젝트 이�
 표준 구조체와 같은 16바이트 배치를 선언하며 jezgro_VALUE SVC에서 bajt_VALUE 복사로
 검사한다. `Create_završna_tačka`·`자료전문보내기`와 Fajl 함수는 statični_VALUE 라이브러리에
 stvaran_podaci 한국어 이름의 FUNCTION_VALUE 심볼을 갖는다. 기존 pk_* 심볼도 유지한다.
-이전 코드에서 한국어 통신 함수에 pk_sockaddr*를 전달했다면 한국어 구조체로
+이전 코드에서 한국어 Komunikacija 함수에 pk_sockaddr*를 전달했다면 한국어 구조체로
 옮기거나, 표준 구조체와 pk_* 함수의 짝을 유지한다.
 
 Python의 `sistem_greška`는 OSError의 한국어 하위 클래스이며 연결부에서
@@ -138,7 +138,7 @@ ASCII 파일명과 Python의 영어 선언 위치를 기록한다.
 기존 호환 진입점에는 영어 이름이 남아 있다. 따라서 전체 저장소가
 예약어 외 100% 한국어라고 판정하지 않는다.
 `Alati/명명검사.py --시언어`는 aktivno ARM64 소스의 선언, C 의미 분석,
-x86 Java 커널과 공용 번역기의 자체 선언, Java 예제 전체 identifikator_VALUE,
+x86 Java 커널과 공용 번역기의 자체 선언, Java Primjeri 전체 identifikator_VALUE,
 ARM64 Python 예제와 직접 GUI/가닥에 표준 래퍼가 없는지를 별도로 검사한다.
 
 ## trenutno_stavka 기능을 기준으로 보완한 Naziv
@@ -156,7 +156,7 @@ Fajl 이름은 주된 기능을 나타내고, FUNCTION_VALUE 이름은 행동을
 | `profile`, `heap_words` | `실행대상`, `동적기억낱말수` | jezgro_VALUE·korisnik 구분과 dodijeliti_Pohrana Memorija_VALUE 공간의 mašina 낱말 수 |
 | `pc`, `op` | `komanda_položaj`, `명령번호` | 바이트코드에서의 위치와 수행할 명령의 INDEX |
 | `x`, `y`, `w`, `h` | `koordinata_x`, `Y_koordinata`, `영역너비`, `영역높이` | udaljeno_VALUE 화면의 위치와 직사각형 Veličina |
-| `p`, `n`, `i`, `j` | `podaci_položaj`, `VALUE`, `순번`, `안쪽순번` | udaljeno_VALUE 화면 podaci·cifra_VALUE·ponavljanje_VALUE položaj_INDEX; 파일별 기능을 확인해 적용 |
+| `p`, `n`, `i`, `j` | `podaci_položaj`, `VALUE`, `순번`, `안쪽순번` | udaljeno_VALUE Ekran podaci·cifra_VALUE·ponavljanje_VALUE položaj_INDEX; 파일별 기능을 확인해 적용 |
 | `aot_heap_info`, `__stack_top` | `미리번역기억조회`, `커널쌓임공간끝` | mašina Spoji_se 규약을 유지하면서 자체 소스에서 사용하는 Naziv |
 | `앞캐리지` | `앞줄복귀` | 앞서 받은 문자가 줄복귀였는지 기억하여 중복 줄바꿈을 막음 |
 

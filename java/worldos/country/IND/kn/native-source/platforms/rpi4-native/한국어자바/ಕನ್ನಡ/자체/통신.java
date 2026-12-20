@@ -31,8 +31,8 @@ public final class 통신 {
         } catch (java.io.IOException ದೋಷ) { throw 예외변환.ಇನ್_ಪುಟ್_ಔಟ್_ಪುಟ್(ದೋಷ); }
         catch (RuntimeException ದೋಷ) { throw 예외변환.ಪೂರೈಸು_ಆದೇಶ(ದೋಷ); }
     }
-    public static void 대기시간(DatagramSocket 종단, int 밀리초) throws ಇನ್_ಪುಟ್_ಔಟ್_ಪುಟ್_ವಿನಾಯಿತಿ {
-        try { 종단.setSoTimeout(밀리초);
+    public static void 대기시간(DatagramSocket 종단, int ಮಿಲಿಸೆಕೆಂಡ್) throws ಇನ್_ಪುಟ್_ಔಟ್_ಪುಟ್_ವಿನಾಯಿತಿ {
+        try { 종단.setSoTimeout(ಮಿಲಿಸೆಕೆಂಡ್);
         } catch (java.io.IOException ದೋಷ) { throw 예외변환.ಇನ್_ಪುಟ್_ಔಟ್_ಪುಟ್(ದೋಷ); }
         catch (RuntimeException ದೋಷ) { throw 예외변환.ಪೂರೈಸು_ಆದೇಶ(ದೋಷ); }
     }

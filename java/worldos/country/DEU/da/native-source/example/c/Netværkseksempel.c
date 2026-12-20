@@ -13,11 +13,11 @@ int main(int argument_TÆL,char **Argumenter) {
     mail.portnummer=망차례짧은수(port_VÆRDI);mail.internetadresse.mail_VÆRDI=netværk_heltal(0x0a000202);
     const char datagram[]="C UDP da";
     if(maile_datagram_data(slutpunkt,datagram,sizeof(datagram)-1,0,(struct socket_mail *)&mail,sizeof(mail))!=sizeof(datagram)-1)return 5;
-    char svar[512];unsigned Kør_2=밀리초();int MODTAGET_VED_UDLØB_TÆL;
+    char svar[512];unsigned Kør_2=millisekund();int MODTAGET_VED_UDLØB_TÆL;
     do {
         MODTAGET_VED_UDLØB_TÆL=modtage_datagram_data(slutpunkt,svar,sizeof(svar),0,0,0);
         if(MODTAGET_VED_UDLØB_TÆL<0&&fejlnummer!=다시시도오류)return 6;
-    } while(MODTAGET_VED_UDLØB_TÆL<0&&(unsigned)(밀리초()-Kør_2)<700);
+    } while(MODTAGET_VED_UDLØB_TÆL<0&&(unsigned)(millisekund()-Kør_2)<700);
     Luk_fil(slutpunkt);if(MODTAGET_VED_UDLØB_TÆL!=sizeof(datagram)-1)return 7;
     for(int tal=0;tal<MODTAGET_VED_UDLØB_TÆL;tal++)if(datagram[tal]!=svar[tal])return 8;
     return Udgang("C 네트워크 bekræfte: UDP da\n");

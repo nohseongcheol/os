@@ -1,7 +1,7 @@
 #include "../명명/기계연결이름.h"
 /* Small native runtime for jaot's explicitly checked static Java subset. */
 #include "호출.h"
-#include "파일규약.h"
+#include "파일호출규약.h"
 typedef unsigned long 기계낱말;
 static 기계낱말 동적기억공간[8192];static unsigned 사용량;
 void 자바실패(void){const char 글[]="AOT runtime error\n";파일자료쓰기(2,글,sizeof(글)-1);사용자호출(6,1,0,0,0,0,0);for(;;){}}

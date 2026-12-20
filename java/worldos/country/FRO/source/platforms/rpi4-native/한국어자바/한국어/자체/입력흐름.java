@@ -10,17 +10,17 @@ public final class 입력흐름 {
         } catch (java.io.IOException Brek) { throw 예외변환.입출력(Brek); }
         catch (RuntimeException Brek) { throw 예외변환.실행(Brek); }
     }
-    public int 읽기(byte[] 자료) throws 입출력예외 {
-        try { return 표준흐름.read(자료);
+    public int 읽기(byte[] dáta) throws 입출력예외 {
+        try { return 표준흐름.read(dáta);
         } catch (java.io.IOException Brek) { throw 예외변환.입출력(Brek); }
         catch (RuntimeException Brek) { throw 예외변환.실행(Brek); }
     }
-    public int 읽기(byte[] 자료, int Koyr, int 길이) throws 입출력예외 {
-        try { return 표준흐름.read(자료, Koyr, 길이);
+    public int 읽기(byte[] dáta, int Koyr, int longd) throws 입출력예외 {
+        try { return 표준흐름.read(dáta, Koyr, longd);
         } catch (java.io.IOException Brek) { throw 예외변환.입출력(Brek); }
         catch (RuntimeException Brek) { throw 예외변환.실행(Brek); }
     }
-    public void 닫기() throws 입출력예외 {
+    public void Lat_aftur() throws 입출력예외 {
         try { 표준흐름.close();
         } catch (java.io.IOException Brek) { throw 예외변환.입출력(Brek); }
         catch (RuntimeException Brek) { throw 예외변환.실행(Brek); }

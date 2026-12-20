@@ -109,7 +109,7 @@ def 내려받기(요청, 접속번호):
         for 항목 in 명세["files"]:
             경로 = 경로검사(항목["path"])
             if 경로 in 파일들 or not 0 <= 항목["size"] <= 16384:
-                raise ValueError("중복 경로 또는 파일 크기 초과")
+                raise ValueError("중복 경로 또는 파일 大細 초과")
             자료 = 흐름.정확히읽기(항목["size"])
             if 지문(자료) != 항목["sha256"]:
                 raise ValueError("꾸러미 파일 SHA-256 불일치")
@@ -141,7 +141,7 @@ def 설치(요청, 접속번호):
     목록[이름] = {"version": 명세["version"], "files": {경로: 지문(자료) for 경로, 자료 in 파일들.items()}}
     새목록 = json.dumps(목록).encode()
     if len(새목록) > 16384:
-        raise ValueError("꾸러미 목록 크기 초과")
+        raise ValueError("꾸러미 목록 大細 초과")
     이전목록 = 운영체제.read(목록경로) if 운영체제.path_kind(목록경로) else None
     만든파일 = []
     만든폴더 = []

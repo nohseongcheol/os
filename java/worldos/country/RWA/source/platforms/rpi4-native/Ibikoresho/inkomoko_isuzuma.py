@@ -34,15 +34,15 @@ def ihuriro():
                 except (SyntaxError, UnicodeError) as IKOSA:
                     icyinjizwa_agaciro['parse_error'] = str(IKOSA)
             kubika_umurongo.append(icyinjizwa_agaciro)
-    결과 = {'scope': 'first-party Java/C/C++/Python, entire jkoros repository',
+    Igisubizo = {'scope': 'first-party Java/C/C++/Python, entire jkoros repository',
           'excluded_directory_names': sorted(제외), 'files': kubika_umurongo,
           'file_count': len(kubika_umurongo), 'ascii_filename_count': sum(icyinjizwa_agaciro['ascii_filename'] for icyinjizwa_agaciro in kubika_umurongo),
           'python_files_with_ascii_declarations': sum(bool(icyinjizwa_agaciro.get('ascii_python_declarations')) for icyinjizwa_agaciro in kubika_umurongo),
           'all_repository_identifiers_korean': False,
           'note': '표준 Guhuza 계약과 호환 진입점도 목록에 포함한다. ASCII가 곧 결함이라는 뜻은 아니다. C 의미 분석은 naming/report.json을 본다.'}
     aho_ijya_agaciro = 기준/'build/verification/naming'; aho_ijya_agaciro.mkdir(parents=True, exist_ok=True)
-    (aho_ijya_agaciro/'source-review.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2)+'\n')
-    print('Inkomoko', 결과['file_count'], '개; ASCII dosiye_izina_SMS', 결과['ascii_filename_count'],
-          '개; 영어 선언이 남은 Python Idosiye', 결과['python_files_with_ascii_declarations'], '개')
+    (aho_ijya_agaciro/'source-review.json').write_text(json.dumps(Igisubizo, ensure_ascii=False, indent=2)+'\n')
+    print('Inkomoko', Igisubizo['file_count'], '개; ASCII dosiye_izina_SMS', Igisubizo['ascii_filename_count'],
+          '개; 영어 선언이 남은 Python Idosiye', Igisubizo['python_files_with_ascii_declarations'], '개')
 
 if __name__ == '__main__': ihuriro()

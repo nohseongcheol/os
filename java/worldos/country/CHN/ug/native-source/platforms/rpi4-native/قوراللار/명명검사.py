@@ -22,7 +22,7 @@ def ئىجرا_قىل_2():
     가변매개함수 = set()
     나무들 = {}
     공용번역기들 = [저장소/'compiler/컴파일러.py', 저장소/'compiler/기계어미리번역.py']
-    for يول in list((كۆرسىتىش_يىلتىز/'قوراللار').glob('*.py')) + list((كۆرسىتىش_يىلتىز/'예제').rglob('*.py')) + 공용번역기들:
+    for يول in list((كۆرسىتىش_يىلتىز/'قوراللار').glob('*.py')) + list((كۆرسىتىش_يىلتىز/'مىسال').rglob('*.py')) + 공용번역기들:
         if يول.name.endswith(('이름반영.py', '이름분석.py')): continue
         파일수 += 1
         나무 = ast.parse(يول.read_text()); 나무들[يول] = 나무
@@ -52,9 +52,9 @@ def ئىجرا_قىل_2():
         이전, 현재, جەريان_قىممىتى_كىرگۈزۈش = قۇر.split('\t')
         if not (كۆرسىتىش_يىلتىز/현재).is_file(): 실패들.append('يۆتكىمەك_قىممىتى ھۆججەت 없음: '+현재)
         if جەريان_قىممىتى_كىرگۈزۈش == '호환진입점유지' and not (كۆرسىتىش_يىلتىز/이전).is_file(): 실패들.append('호환 كىرگۈزۈش_نوقتا 없음: '+이전)
-    예제 = (كۆرسىتىش_يىلتىز.parents[1]/'example/java/네트워크예제.java').read_text()
+    مىسال = (كۆرسىتىش_يىلتىز.parents[1]/'example/java/네트워크예제.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in مىسال: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for يول in sorted((كۆرسىتىش_يىلتىز.parents[1]/'example/java').glob('*.java')):
@@ -69,14 +69,14 @@ def ئىجرا_قىل_2():
             실패들.append(ئاتى+': 한국어 직접 구현에 표준 ئوبيېكت_قىممىتى 래퍼가 남았습니다.')
     시언어예제 = (كۆرسىتىش_يىلتىز.parents[1]/'example/c/네트워크예제.c').read_text()
     for ئاتى in ('AF_INET', 'SOCK_DGRAM', 'IPPROTO_UDP', 'pk_sockaddr', 'sin_family', 'sin_port', 'sin_addr', 's_addr'):
-        if ئاتى in 시언어예제: 실패들.append('C 통신 예제에 남은 표준 ئاتى: '+ئاتى)
+        if ئاتى in 시언어예제: 실패들.append('C ئالاقە 예제에 남은 표준 ئاتى: '+ئاتى)
     파이썬예제 = (كۆرسىتىش_يىلتىز.parents[1]/'example/python/네트워크예제.py').read_text()
-    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python 통신 예제에 남은 표준 예외 직접 사용')
+    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python ئالاقە 예제에 남은 표준 예외 직접 사용')
     머리 = (كۆرسىتىش_يىلتىز.parents[1]/'posix-kor/arm64-native/포함/통신규약.h').read_text()
     for ئاتى in ('بۇلۇت_ئائىلە', '전문통신', '전문전송규약', '통신주소', '인터넷통신주소', '통신종단점만들기', '자료전문보내기'):
         if re.search(r'^#define\s+'+ئاتى+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 بۇيرۇق_توپى_قىممىتى 사용: '+ئاتى)
     자바파일수 = 0
-    for يىلتىز_قىممىتى in ('مەنبە', 'ئىشلەتكۈچى/자바', '한국어자바'):
+    for يىلتىز_قىممىتى in ('مەنبە', 'ئىشلەتكۈچى/Java', '한국어자바'):
         for يول in (كۆرسىتىش_يىلتىز/يىلتىز_قىممىتى).rglob('*.java'):
             자바파일수 += 1
             مەنبە = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', يول.read_text())
@@ -112,6 +112,6 @@ def ئىجرا_قىل_2():
     نىشان_قىممىتى = كۆرسىتىش_يىلتىز/'build/verification/naming'; نىشان_قىممىتى.mkdir(parents=True, exist_ok=True)
     (نىشان_قىممىتى/'report.json').write_text(json.dumps(خاتىرە_قۇر, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: 한국어 선언·ھۆججەت يول·호환 كىرگۈزۈش_نوقتا·통신 예제')
+    print('PASS: 한국어 선언·ھۆججەت يول·호환 كىرگۈزۈش_نوقتا·ئالاقە مىسال')
 
 if __name__ == '__main__': ئىجرا_قىل_2()

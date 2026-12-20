@@ -13,11 +13,11 @@ int main(int argument_POČET,char **argumenty) {
     Adresa.číslo_portu=망차례짧은수(port_HODNOTA);Adresa.internetová_adresa.ODKAZ_HODNOTA=síť_integer(0x0a000202);
     const char datagram[]="C UDP čeština";
     if(poslat_datagram_data(účastník,datagram,sizeof(datagram)-1,0,(struct soket_ODKAZ *)&Adresa,sizeof(Adresa))!=sizeof(datagram)-1)return 5;
-    char odezva[512];unsigned Spustit_2=밀리초();int RECEIVED_POČET;
+    char odezva[512];unsigned Spustit_2=milisekunda();int RECEIVED_POČET;
     do {
         RECEIVED_POČET=dostat_datagram_data(účastník,odezva,sizeof(odezva),0,0,0);
         if(RECEIVED_POČET<0&&číslo_chyby!=다시시도오류)return 6;
-    } while(RECEIVED_POČET<0&&(unsigned)(밀리초()-Spustit_2)<700);
+    } while(RECEIVED_POČET<0&&(unsigned)(milisekunda()-Spustit_2)<700);
     Zavřít_Soubor(účastník);if(RECEIVED_POČET!=sizeof(datagram)-1)return 7;
     for(int číslo=0;číslo<RECEIVED_POČET;číslo++)if(datagram[číslo]!=odezva[číslo])return 8;
     return výstupní_pozice("C 네트워크 ověřit: UDP čeština\n");

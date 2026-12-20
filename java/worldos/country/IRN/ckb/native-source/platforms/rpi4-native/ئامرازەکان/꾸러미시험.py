@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 자체 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 تێخستە·RAM 되돌림을 자체 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -62,7 +62,7 @@ def ڕادان():
     결과경로.mkdir(parents=True, exist_ok=True)
     هەمارگە_گوزەر = 결과경로/'cache'
     هەمارگە_گوزەر.mkdir(exist_ok=True)
-    # ڕاستەکی_دەیتا PyPI 배포 فایل. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
+    # ڕاستەکی_دەیتا PyPI دابەشکردن فایل. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
     꾸러미저장소(기준/'build/pip-cache').ئامادە_کردن_9ce364fc('micropython-bisect==3.3.3')
     for کلکە_نرخ in ('.archive', '.json'):
         shutil.copyfile(str(기준/'build/pip-cache'/('micropython-bisect==3.3.3'+کلکە_نرخ)), str(هەمارگە_گوزەر/('micropython-bisect==3.3.3'+کلکە_نرخ)))
@@ -70,7 +70,7 @@ def ڕادان():
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for ناو, 파일들 in (
             ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
-            ('jkoros-space', {'space%d.py' % 수: 'نرخ=1\n' for 수 in range(4)}),
+            ('jkoros-space', {'space%d.py' % زمارە: 'نرخ=1\n' for زمارە in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         دەیتا = 시험휠(ناو, 파일들)
         (هەمارگە_گوزەر/(ناو+'==1.0.archive')).write_bytes(دەیتا)
@@ -113,7 +113,7 @@ def ڕادان():
     try:
         기다리기()
         جێبەجێکردن_فەرمان('pip --help', 'MicroPython ژێدەر_دار 설치기')
-        بار_کردن_فایله_کان('오류시험.py', (기준/'시험/파이썬/한국어오류시험.py').read_bytes())
+        بار_کردن_فایله_کان('오류시험.py', (기준/'시험/پایتۆن/한국어오류시험.py').read_bytes())
         جێبەجێکردن_فەرمان('python 오류시험.py', '한국어 فایل 예외 سەلماندن')
         جێبەجێکردن_فەرمان('pip install micropython-bisect==3.3.3 --port '+str(접속번호), 'دامەزرێنە_نرخ 완료: micropython-bisect 3.3.3')
         جێبەجێکردن_فەرمان('python -c \'from bisect import insort as 순서대로넣기; نرخ=[1,5]; 순서대로넣기(نرخ,3); print(نرخ)\'', '[1, 3, 5]')
@@ -123,7 +123,7 @@ def ڕادان():
         جێبەجێکردن_فەرمان('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
         جێبەجێکردن_فەرمان('pip install jkoros-syntax==1.0 --port '+str(접속번호), 'گورزە هەڵە:', 1)
         جێبەجێکردن_فەرمان('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 هەڵە 보존")\'', '구문 هەڵە 보존')
-        بار_کردن_فایله_کان('공간시험.py', (기준/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        بار_کردن_فایله_کان('공간시험.py', (기준/'시험/پایتۆن/꾸러미공간시험.py').read_bytes())
         جێبەجێکردن_فەرمان('python 공간시험.py '+str(접속번호), 'گورزە 공간 부족 되돌림 سەلماندن')
         جێبەجێکردن_فەرمان('pip uninstall jkoros-fixture', 'لابردن_تێنووسین 완료: jkoros-fixture')
         جێبەجێکردن_فەرمان('pip uninstall micropython-bisect', 'لابردن_تێنووسین 완료: micropython-bisect')

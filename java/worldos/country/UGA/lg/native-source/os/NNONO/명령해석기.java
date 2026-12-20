@@ -13,16 +13,16 @@ public final class 명령해석기 {
         return 길이 == Linnya.length() || 입력[Linnya.length()] == ' ';
     }
 
-    static void 도움말() {
+    static void Yamba() {
         문자단말.쓰기("help | info | mem | alloc | free N | echo TEXT | clear | test | halt\n");
         문자단말.쓰기("apps | run NAME [ARGS] | net\n");
         문자단말.쓰기("ls | cat FILE | edit FILE | rm FILE | javac FILE.java | java CLASS [ARGS]\n");
-        문자단말.쓰기("sync (연결된 JKSTORE1 저장 장치에 Fayiro 보존)\n");
+        문자단말.쓰기("sync (연결된 JKSTORE1 Seevinga 장치에 Fayiro 보존)\n");
     }
 
     static void 처리() {
         if (길이 == 0) return;
-        if (Mulimu("help")) 도움말();
+        if (Mulimu("help")) Yamba();
         else if (Mulimu("sync")) {
             int KIGENDERWA = 파일보존.동기화();
             문자단말.쓰기("Sync: "); 문자단말.수쓰기(KIGENDERWA); 문자단말.문자(10);
@@ -88,7 +88,7 @@ public final class 명령해석기 {
     }
 
     static void Tandika() {
-        도움말();
+        Yamba();
         문자단말.쓰기("READY\njkoros> ");
         while (true) {
             int 값 = 문자단말.직렬읽기();

@@ -30,7 +30,7 @@ def រត់():
     if ប្រភេទ_តំលៃ not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         មុខងារ_ញែក.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(អាគុយម៉ង់_អារេ.arguments) > 7 or any(len(សំនុំអក្សរ_ទិន្នន័យ.encode('utf-8')) > 255 or '\n' in សំនុំអក្សរ_ទិន្នន័យ or '\r' in សំនុំអក្សរ_ទិន្នន័យ for សំនុំអក្សរ_ទិន្នន័យ in អាគុយម៉ង់_អារេ.arguments):
-        មុខងារ_ញែក.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        មុខងារ_ញែក.error('인수는 អតិបរមា 7개, 각각 UTF-8 255바이트 이하입니다.')
     ជំរើស = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if អាគុយម៉ង់_អារេ.vnc: ជំរើស += ['-vnc', អាគុយម៉ង់_អារេ.vnc]
     ដំណើរការ = subprocess.Popen(ពាក្យ_បញ្ជា() + ជំរើស, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)

@@ -22,7 +22,7 @@ def ಚಲಾಯಿಸು_2():
     ಪಾರ್ಸರ್_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
     ಪಾರ್ಸರ್_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     ಪಾರ್ಸರ್_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
-    인수 = ಪಾರ್ಸರ್_48ee4b1b.parse_args()
+    ಆರ್ಗ್ಯುಮೆಂಟುಗಳು = ಪಾರ್ಸರ್_48ee4b1b.parse_args()
     명세 = json.loads((ಬಿಂಬಿಸು_ಮೂಲ / 'relink.json').read_text())
     ಬಿಲ್ಡ್_ಸಿಸ್ಟಂ = ಬಿಂಬಿಸು_ಮೂಲ / 'build'
     새묶음 = ಬಿಲ್ಡ್_ಸಿಸ್ಟಂ / 'relinked'
@@ -32,8 +32,8 @@ def ಚಲಾಯಿಸು_2():
     ಅರ್ಖೀವ್_ಪರಿಕರ = os.environ.get('ARM64_AR', 'aarch64-linux-gnu-ar')
     ರಿಮೋಟ್_ಸೆಟ್ಟಿಂಗ್ಸ್ = json.loads((ಬಿಲ್ಡ್_ಸಿಸ್ಟಂ / 'remote/libassh-build.json').read_text())
     ಸಿದ್ಧತೆಗಳು = ರಿಮೋಟ್_ಸೆಟ್ಟಿಂಗ್ಸ್['flags']
-    if 인수.libassh_archive:
-        ಭದ್ರತೆ_ಬಂಡಲ್ = 인수.libassh_archive.resolve()
+    if ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.libassh_archive:
+        ಭದ್ರತೆ_ಬಂಡಲ್ = ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.libassh_archive.resolve()
     else:
         목적들 = []
         포함 = ['-I', ಬಿಂಬಿಸು_ಮೂಲ / 'ರಿಮೋಟ್_ಮೌಲ್ಯ', '-I', ಬಿಂಬಿಸು_ಮೂಲ / 'vendor/libassh/src', '-isystem', '/usr/include/newlib']
@@ -47,10 +47,10 @@ def ಚಲಾಯಿಸು_2():
             임시묶음 = Path(임시) / 'libassh.a'
             ಪೂರೈಸು_ಆದೇಶ([ಅರ್ಖೀವ್_ಪರಿಕರ, 'rcs', 임시묶음] + 목적들)
             임시묶음.replace(ಭದ್ರತೆ_ಬಂಡಲ್)
-    if 인수.tinycc:
-        if not 인수.sdk:
+    if ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.tinycc:
+        if not ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.sdk:
             ಪಾರ್ಸರ್_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = 인수.sdk.resolve()
+        개발 = ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.sdk.resolve()
         산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
         if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
             ಪಾರ್ಸರ್_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
@@ -73,7 +73,7 @@ def ಚಲಾಯಿಸು_2():
          [ಭದ್ರತೆ_ಬಂಡಲ್ if ಮಾರ್ಗ == 'objects/libassh.a' else ಬಿಂಬಿಸು_ಮೂಲ / ಮಾರ್ಗ for ಮಾರ್ಗ in 명세['libraries']] + ['--end-group'])
     ಪೂರೈಸು_ಆದೇಶ([os.environ.get('ARM64_OBJCOPY', 'aarch64-linux-gnu-objcopy'), '-O', 'binary', 새묶음 / 'kernel.elf', 새묶음 / 'kernel8.img'])
     ಹ್ಯಾಶ್_ಫೈಲ್ = hashlib.sha256((새묶음 / 'kernel8.img').read_bytes()).hexdigest()
-    if 인수.verify and ಹ್ಯಾಶ್_ಫೈಲ್ != 명세['kernel_sha256']:
+    if ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.verify and ಹ್ಯಾಶ್_ಫೈಲ್ != 명세['kernel_sha256']:
         raise SystemExit('재연결 결과가 원본과 다릅니다. 의도적으로 라이브러리를 수정했다면 --verify 없이 실행하세요. SHA256=' + ಹ್ಯಾಶ್_ಫೈಲ್)
     print('RELINK PASS', ಹ್ಯಾಶ್_ಫೈಲ್, 새묶음 / 'kernel8.img')
 

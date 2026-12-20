@@ -1,6 +1,6 @@
 /* vi-style UTF-8 editor, a protected EL0 program using only JKOROS syscalls. */
 #include "호출.h"
-#include "파일규약.h"
+#include "파일호출규약.h"
 #define 편집용량 16384
 static unsigned char 글[편집용량],되돌림자료[편집용량],복사자료[편집용량],결과자료[1024];
 static int 길이,자리값,맨위,왼쪽,변경됨,끼워넣기,되돌림길이,위쪽,되돌림변경,되돌림있음,복사길이,사용량,열수=68,행수=19;

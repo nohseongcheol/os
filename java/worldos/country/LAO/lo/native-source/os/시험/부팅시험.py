@@ -11,14 +11,14 @@ import time
 ຈັດຕໍາແຫນ່ງ = Path(__file__).resolve().parents[1]
 
 
-def 기다리기(검사, 설명, 제한=15):
+def 기다리기(검사, ລາຍລະອຽດ, 제한=15):
     끝 = time.monotonic() + 제한
     while time.monotonic() < 끝:
         ມາດຕະການ = 검사()
         if ມາດຕະການ:
             return ມາດຕະການ
         time.sleep(0.05)
-    raise AssertionError('ເວລາ_ຄ່າ 초과: ' + 설명)
+    raise AssertionError('ເວລາ_ຄ່າ 초과: ' + ລາຍລະອຽດ)
 
 
 def 시험(종류):
@@ -59,15 +59,15 @@ def 시험(종류):
                     raise AssertionError('QEMU 비정상 ອອກ_ແອັບ: ' + str(ຂະ_ບວນ_ການ_ຄ່າ.returncode))
                 return ສະຕຣິງ_ຄ່າ.encode('utf-8') in ບັນທຶກ_ແຖວ[ແລ່ນ:]
 
-            def 명령시험(입력, 기대):
+            def 명령시험(ຂາເຂົ້າ, 기대):
                 ແລ່ນ = len(ບັນທຶກ_ແຖວ)
-                직렬.sendall(입력.encode('ascii'))
+                직렬.sendall(ຂາເຂົ້າ.encode('ascii'))
                 기다리기(lambda: 포함(기대, ແລ່ນ), 기대)
                 기다리기(lambda: 포함('jkoros> ', ແລ່ນ), 'ຄໍາສັ່ງ_1f12b8e2 후 프롬프트')
 
             기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
             assert b'JAVA SELFTEST PASS' in ບັນທຶກ_ແຖວ
-            assert '자바 기계어 ແກນກາງ_ຄ່າ ແລ່ນ'.encode() in ບັນທຶກ_ແຖວ
+            assert 'ພາສາຈາວາ 기계어 ແກນກາງ_ຄ່າ ແລ່ນ'.encode() in ບັນທຶກ_ແຖວ
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')
@@ -89,12 +89,12 @@ def 시험(종류):
             for ກະແຈ_ຄ່າ in ('i', 'n', 'f', 'o', 'ret'):
                 ຫນ້າຈໍ_ຄ່າ.sendall(('sendkey ' + ກະແຈ_ຄ່າ + ' 30\n').encode())
                 time.sleep(0.09)
-            기다리기(lambda: 포함('embedded subset JVM / polling kernel', ແລ່ນ), 'PS/2 info 입력')
+            기다리기(lambda: 포함('embedded subset JVM / polling kernel', ແລ່ນ), 'PS/2 info ຂາເຂົ້າ')
             명령시험('echo ' + 'a' * 150 + '\n', 'a' * 123)
             직렬.sendall(b'halt\n')
             기다리기(lambda: 포함('HALTED'), '정지 ຄໍາສັ່ງ_1f12b8e2')
             assert b'PANIC' not in ບັນທຶກ_ແຖວ and b'SELFTEST FAIL' not in ບັນທຶກ_ແຖວ
-            print('PASS: {} 부팅, Java 자체 시험, 직렬 ຄໍາສັ່ງ_1f12b8e2, PS/2 입력, ຈັດສັນ_ບ່ອນເກັບຂໍ້ມູນ/반환, 정지'.format(종류))
+            print('PASS: {} 부팅, Java 자체 시험, 직렬 ຄໍາສັ່ງ_1f12b8e2, PS/2 ຂາເຂົ້າ, ຈັດສັນ_ບ່ອນເກັບຂໍ້ມູນ/반환, 정지'.format(종류))
             return ບັນທຶກ_ແຖວ.decode('utf-8', 'replace')
         finally:
             직렬.close()

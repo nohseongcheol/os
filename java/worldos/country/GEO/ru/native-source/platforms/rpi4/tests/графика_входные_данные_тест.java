@@ -4,11 +4,11 @@ import java.awt.*;
 import java.awt.event.*;
 
 public class графика_входные_данные_тест {
-    private static boolean Ключ_входные_данные, 누름;
+    private static boolean Ключ_входные_данные, значениеНажатия;
     private static JFrame Окно;
 
     private static void проверять() {
-        if (Ключ_входные_данные && 누름) {
+        if (Ключ_входные_данные && значениеНажатия) {
             System.out.println("JKOROS_VNC_INPUT_PASS");
             Окно.dispose();
             try {
@@ -45,7 +45,7 @@ public class графика_входные_данные_тест {
         SwingUtilities.invokeAndWait(() -> {
             Окно = new JFrame("QEMU 키보드·마우스 испытания");
             JButton кнопка = new JButton("한글 экран · 이 단추를 누르고 K를 входные_данные_ЗНАЧЕН");
-            кнопка.addActionListener(Событие -> { 누름 = true; проверять(); });
+            кнопка.addActionListener(Событие -> { значениеНажатия = true; проверять(); });
             Окно.getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
                     .put(KeyStroke.getKeyStroke('k'), "키시험");
             Окно.getRootPane().getActionMap().put("키시험", new AbstractAction() {

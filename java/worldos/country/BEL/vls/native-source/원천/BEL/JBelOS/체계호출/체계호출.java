@@ -199,8 +199,8 @@ public final class 체계호출 {
 
     public int 프로그램끝늘리기(과정 현재과정, int 증가량) {
         int 이전끝 = 현재과정.프로그램끝();
-        int 결과 = 프로그램끝(현재과정, 이전끝 + 증가량);
-        return 결과 < 0 ? 결과 : 이전끝;
+        int resultaat = 프로그램끝(현재과정, 이전끝 + 증가량);
+        return resultaat < 0 ? resultaat : 이전끝;
     }
 
     public int 실행(과정 현재과정, byte[] 실행파일) {

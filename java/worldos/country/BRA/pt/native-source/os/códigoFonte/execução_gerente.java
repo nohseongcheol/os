@@ -13,7 +13,7 @@ public final class execução_gerente {
     }
 
     static int número(int Endereço) { return Memória_região.analisar_inteiro(Endereço); }
-    static int 짧은수(int Endereço) { return celular_VALOR.leitura_Memória(Endereço) | celular_VALOR.leitura_Memória(Endereço + 1) << 8; }
+    static int valorInteiroCurto(int Endereço) { return celular_VALOR.leitura_Memória(Endereço) | celular_VALOR.leitura_Memória(Endereço + 1) << 8; }
     static void gravar_número(int Endereço, int VALOR) {
         for (int ÍNDICE = 0; ÍNDICE < 4; ÍNDICE++) celular_VALOR.gravar_Memória(Endereço + ÍNDICE, VALOR >>> (ÍNDICE * 8));
     }
@@ -30,7 +30,7 @@ public final class execução_gerente {
         for (int ÍNDICE = 0; ÍNDICE < Grupo_CONT_NÚM(); ÍNDICE++) {
             int entrada_VALOR_962f286b = celular_VALOR.executável_grupo() + 8 + ÍNDICE * 24;
             for (int caractere_VALOR = 0; caractere_VALOR < 16 && celular_VALOR.leitura_Memória(entrada_VALOR_962f286b + caractere_VALOR) != 0; caractere_VALOR++)
-                SMS_Terminal.문자(celular_VALOR.leitura_Memória(entrada_VALOR_962f286b + caractere_VALOR));
+                SMS_Terminal.Caracteres(celular_VALOR.leitura_Memória(entrada_VALOR_962f286b + caractere_VALOR));
             SMS_Terminal.Escrita("\n");
         }
     }
@@ -39,10 +39,10 @@ public final class execução_gerente {
         if (duração_VALOR <= 0 || duração_VALOR >= 16) return 0;
         for (int ÍNDICE = 0; ÍNDICE < Grupo_CONT_NÚM(); ÍNDICE++) {
             int entrada_VALOR_962f286b = celular_VALOR.executável_grupo() + 8 + ÍNDICE * 24;
-            boolean 같음 = celular_VALOR.leitura_Memória(entrada_VALOR_962f286b + duração_VALOR) == 0;
+            boolean textoDeIgualdade = celular_VALOR.leitura_Memória(entrada_VALOR_962f286b + duração_VALOR) == 0;
             for (int caractere_VALOR = 0; caractere_VALOR < duração_VALOR; caractere_VALOR++)
-                if (entrada_VALOR[iniciar + caractere_VALOR] != celular_VALOR.leitura_Memória(entrada_VALOR_962f286b + caractere_VALOR)) 같음 = false;
-            if (같음) return entrada_VALOR_962f286b;
+                if (entrada_VALOR[iniciar + caractere_VALOR] != celular_VALOR.leitura_Memória(entrada_VALOR_962f286b + caractere_VALOR)) textoDeIgualdade = false;
+            if (textoDeIgualdade) return entrada_VALOR_962f286b;
         }
         return 0;
     }
@@ -50,17 +50,17 @@ public final class execução_gerente {
     static int validar(int ficheiro, int duração_VALOR) {
         if (duração_VALOR < 52 || número(ficheiro) != 0x464c457f || celular_VALOR.leitura_Memória(ficheiro + 4) != 1
             || celular_VALOR.leitura_Memória(ficheiro + 5) != 1 || celular_VALOR.leitura_Memória(ficheiro + 6) != 1
-            || 짧은수(ficheiro + 16) != 2 || 짧은수(ficheiro + 18) != 3 || número(ficheiro + 20) != 1
-            || 짧은수(ficheiro + 40) != 52 || 짧은수(ficheiro + 42) != 32) return -8;
+            || valorInteiroCurto(ficheiro + 16) != 2 || valorInteiroCurto(ficheiro + 18) != 3 || número(ficheiro + 20) != 1
+            || valorInteiroCurto(ficheiro + 40) != 52 || valorInteiroCurto(ficheiro + 42) != 32) return -8;
         int ponto_de_entrada_VALOR = número(ficheiro + 24);
         int tabela_cargo = número(ficheiro + 28);
-        int item_CONT_NÚM = 짧은수(ficheiro + 44);
+        int item_CONT_NÚM = valorInteiroCurto(ficheiro + 44);
         if (item_CONT_NÚM == 0 || item_CONT_NÚM > 16 || tabela_cargo < 52 || tabela_cargo > duração_VALOR - item_CONT_NÚM * 32) return -8;
         boolean TI_executável = false;
         for (int ÍNDICE = 0; ÍNDICE < item_CONT_NÚM; ÍNDICE++) {
             int tabela_de_pesquisa = ficheiro + tabela_cargo + ÍNDICE * 32;
             int Tipo_VALOR = número(tabela_de_pesquisa);
-            if (Tipo_VALOR == 2 || Tipo_VALOR == 3) return -8; // 동적 Ligar/analisador_48ee4b1b 미지원
+            if (Tipo_VALOR == 2 || Tipo_VALOR == 3) return -8; // 동적 Ligar/analisador_48ee4b1b nãoSuportado
             if (Tipo_VALOR != 1) continue;
             int posição = número(tabela_de_pesquisa + 4), Endereço = número(tabela_de_pesquisa + 8), tamanho_do_arquivo = número(tabela_de_pesquisa + 16), Memória_dimensionar = número(tabela_de_pesquisa + 20);
             int alinhar_VALOR = número(tabela_de_pesquisa + 28);
@@ -80,9 +80,9 @@ public final class execução_gerente {
 
     static int Executar_comando(int[] entrada_VALOR, int iniciar, int duração_VALOR) {
         while (iniciar < duração_VALOR && entrada_VALOR[iniciar] == ' ') iniciar++;
-        int 끝 = iniciar;
-        while (끝 < duração_VALOR && entrada_VALOR[끝] != ' ') 끝++;
-        int entrada_VALOR_962f286b = PROCURAR_entrada(entrada_VALOR, iniciar, 끝 - iniciar);
+        int extremidadeFinal = iniciar;
+        while (extremidadeFinal < duração_VALOR && entrada_VALOR[extremidadeFinal] != ' ') extremidadeFinal++;
+        int entrada_VALOR_962f286b = PROCURAR_entrada(entrada_VALOR, iniciar, extremidadeFinal - iniciar);
         if (entrada_VALOR_962f286b == 0) return -2;
         int posição = número(entrada_VALOR_962f286b + 16), Tamanho = número(entrada_VALOR_962f286b + 20);
         if (posição < 8 + Grupo_CONT_NÚM() * 24 || Tamanho < 52 || posição > celular_VALOR.executável_grupo_dimensionar() - Tamanho) return -8;
@@ -90,25 +90,25 @@ public final class execução_gerente {
         int ponto_de_entrada_VALOR = validar(ficheiro, Tamanho);
         if (ponto_de_entrada_VALOR < 0) return ponto_de_entrada_VALOR;
         celular_VALOR.usuário_limpar_Sumário();
-        int tabela_cargo = número(ficheiro + 28), item_CONT_NÚM = 짧은수(ficheiro + 44);
+        int tabela_cargo = número(ficheiro + 28), item_CONT_NÚM = valorInteiroCurto(ficheiro + 44);
         for (int ÍNDICE = 0; ÍNDICE < item_CONT_NÚM; ÍNDICE++) {
             int tabela_de_pesquisa = ficheiro + tabela_cargo + ÍNDICE * 32;
             if (número(tabela_de_pesquisa) != 1) continue;
-            int 원본 = ficheiro + número(tabela_de_pesquisa + 4), destino_VALOR = número(tabela_de_pesquisa + 8), tamanho_do_arquivo = número(tabela_de_pesquisa + 16);
-            for (int byte_VALOR = 0; byte_VALOR < tamanho_do_arquivo; byte_VALOR++) celular_VALOR.gravar_Memória(destino_VALOR + byte_VALOR, celular_VALOR.leitura_Memória(원본 + byte_VALOR));
+            int original = ficheiro + número(tabela_de_pesquisa + 4), destino_VALOR = número(tabela_de_pesquisa + 8), tamanho_do_arquivo = número(tabela_de_pesquisa + 16);
+            for (int byte_VALOR = 0; byte_VALOR < tamanho_do_arquivo; byte_VALOR++) celular_VALOR.gravar_Memória(destino_VALOR + byte_VALOR, celular_VALOR.leitura_Memória(original + byte_VALOR));
         }
         argumento_CONT_NÚM = 0;
         int Store_VALOR = argumento_START;
-        while (끝 < duração_VALOR) {
-            while (끝 < duração_VALOR && entrada_VALOR[끝] == ' ') 끝++;
-            if (끝 == duração_VALOR) break;
+        while (extremidadeFinal < duração_VALOR) {
+            while (extremidadeFinal < duração_VALOR && entrada_VALOR[extremidadeFinal] == ' ') extremidadeFinal++;
+            if (extremidadeFinal == duração_VALOR) break;
             if (argumento_CONT_NÚM == argumento_email.length) return -22;
-            iniciar = 끝;
-            while (끝 < duração_VALOR && entrada_VALOR[끝] != ' ') 끝++;
+            iniciar = extremidadeFinal;
+            while (extremidadeFinal < duração_VALOR && entrada_VALOR[extremidadeFinal] != ' ') extremidadeFinal++;
             argumento_email[argumento_CONT_NÚM++] = Store_VALOR;
-            gravar_número(Store_VALOR, 끝 - iniciar);
-            for (int caractere_VALOR = iniciar; caractere_VALOR < 끝; caractere_VALOR++) gravar_número(Store_VALOR + 4 + (caractere_VALOR - iniciar) * 4, entrada_VALOR[caractere_VALOR]);
-            Store_VALOR += 4 + (끝 - iniciar) * 4;
+            gravar_número(Store_VALOR, extremidadeFinal - iniciar);
+            for (int caractere_VALOR = iniciar; caractere_VALOR < extremidadeFinal; caractere_VALOR++) gravar_número(Store_VALOR + 4 + (caractere_VALOR - iniciar) * 4, entrada_VALOR[caractere_VALOR]);
+            Store_VALOR += 4 + (extremidadeFinal - iniciar) * 4;
         }
         rede_pilha.TIRAR_Processo();
         Arquivo_descritor_gerente.START_Processo();

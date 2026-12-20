@@ -55,7 +55,7 @@ def 만들기(args):
     from 컴파일러 import 컴파일오류
     output = Path(args.output).absolute()
     if ':' in str(output):
-        raise 컴파일오류('실행 파일 경로에는 Java 클래스 경로 구분자인 콜론(:)을 사용할 수 없음')
+        raise 컴파일오류('실행 Fichero 경로에는 Java 클래스 경로 구분자인 콜론(:)을 사용할 수 없음')
     if output.is_symlink():
         raise 컴파일오류('출력은 심볼릭 링크일 수 없음')
     inputs = [Path(p).resolve() for p in args.sources]
@@ -86,7 +86,7 @@ def 만들기(args):
         for i, p in enumerate(inputs + dependencies):
             if p.is_dir():
                 if p == output.parent or p in output.parents:
-                    raise 컴파일오류('출력 디렉터리를 포함한 입력 디렉터리는 사용할 수 없음')
+                    raise 컴파일오류('salida 디렉터리를 포함한 Dentrada 디렉터리는 사용할 수 없음')
                 dest = lib / ('dependency-' + str(i))
                 shutil.copytree(str(p), str(dest), symlinks=False)
                 paths.append(str(dest.relative_to(app)))
@@ -106,7 +106,7 @@ def 만들기(args):
                 shutil.copy2(str(p), str(dest))
                 paths.append(str(dest.relative_to(app)))
             else:
-                raise 컴파일오류('지원 입력: .java, .class, .jar, 클래스/리소스 디렉터리')
+                raise 컴파일오류('지원 Dentrada: .java, .class, .jar, 클래스/리소스 디렉터리')
             if p.is_file():
                 digests[str(p)] = hashlib.sha256(p.read_bytes()).hexdigest()
         if sources:
@@ -149,4 +149,4 @@ def 만들기(args):
             if old.exists():
                 old.rename(bundle)
             raise
-    print('OpenJDK 실행 파일 생성: {} (함께 이동: {})'.format(output, bundle))
+    print('OpenJDK 실행 Fichero 생성: {} (함께 이동: {})'.format(output, bundle))

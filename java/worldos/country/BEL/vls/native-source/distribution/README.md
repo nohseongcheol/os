@@ -27,7 +27,7 @@ SHA-256을 확인하고 ARM64 SDK/Linux 실행 환경, 호스트 도구와 JRE�
 기존 출력 폴더 위에는 압축을 풀지 않는다. 개인 수정 파일을 덮어쓰지 않으며,
 복원 대상 파일의 내용이 예상 해시와 다르면 중단한다.
 
-압축에서 `build`, `dist`, `결과`, `.vbox`, Python 캐시, 로그, 사용자 디스크와
+압축에서 `build`, `dist`, `resultaat`, `.vbox`, Python 캐시, 로그, 사용자 디스크와
 접속 키를 제외한다. Alpine 패키지 캐시는 외부에서 필요한 패키지만 다시 받는다.
 libassh, BearSSL, lwIP, uzlib, MicroPython 중 고정 URL/해시로 복구할 수 있는 원본은
 제외하지만 로컬 수정 파일은 포함한다. 정확한 재다운로드 주소를 고정하지 못한

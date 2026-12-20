@@ -11,33 +11,33 @@
 
 | cofnod_VALUE | 현재 소스에서 확인한 cyflwr_VALUE | 직접 실행을 위한 작업 |
 |---|---|---|
-| Gweithredu_gorchymyn Ffeil | `peiriant/defnyddiwr.c`: AArch64 ET_EXEC만, PT_INTERP/PT_DYNAMIC/PT_TLS gwrthod_VALUE, 업로드 Gweithredu_gorchymyn 버퍼 16384바이트 | targed 바이너리에 맞는 ELF 적재·재배치·Gweithredu_gorchymyn ymgychwyn, Cof_data/Ffeil 제한 estyniad_VALUE |
+| Gweithredu_gorchymyn Ffeil | `peiriant/defnyddiwr.c`: AArch64 ET_EXEC만, PT_INTERP/PT_DYNAMIC/PT_TLS gwrthod_VALUE, 업로드 Gweithredu_gorchymyn 버퍼 16384바이트 | targed 바이너리에 맞는 ELF 적재·재배치·Gweithredu_gorchymyn ymgychwyn, Cof_data/Ffeil Terfyn estyniad_VALUE |
 | Linux ABI | `peiriant/리눅스호환.inc`: read/write/openat/brk 등 제한된 번호만 Proses_VALUE_cofnod, 나머지는 ENOSYS | libc/런타임에 필요한 시스템 호출을 추가하거나 자체 ABI용 런타임 이식 |
 | 프로세스·스레드 | 일반 fork/clone/execve, pthread/futex, 시그널, mmap, poll/epoll 계열이 미완성 | 비동기 I/O·스레드·iselfen_VALUE Gorchymyn Gweithredu_gorchymyn·gadael_Rhaglen/Canslo_gweithrediad 기능 |
 | Ffeil | `FFYNHONNELL/Cof_Ffeil.java`: RAM Ffeil 64개, 파일당 16 KiB, 비영속 | 큰 Gweithredu_gorchymyn Ffeil·프로젝트·Gosodiadau·세션을 위한 영속 VFS, Ffeil hawl_VALUE·LLWYBR·디렉터리 estyniad_VALUE |
 | 네트워크 | lwIP TCP/UDP는 있으나 `Rhwydwaith_pentwr/lwipopts.h`의 LWIP_DNS=0, 일반 HTTPS 클라이언트 없음 | DNS, TLS 인증서 dilysu_5fb2b747·신뢰 저장소·정확한 시각, HTTPS/스트리밍 |
 | Terfynell·Offer | 자체 셸과 GUI 터미널은 있지만 표준 PTY·일반 프로세스 작업 rheoli_VALUE 없음 | rhyngweithiol CLI용 Terfynell 기능, cragen/Ffeil 검색/llunio_system Offer Cysylltu |
-| Gweithredu_gorchymyn hawl_VALUE | EL0 보호는 있으나 Codex의 Linux 샌드박스와 같은 정책 집행 환경 없음 | Ffeil·네트워크·Gorchymyn hawl_VALUE 정책과 승인 기능; 자체 커널에 맞는 격리 구현 |
+| Gweithredu_gorchymyn hawl_VALUE | EL0 보호는 있으나 Codex의 Linux 샌드박스와 같은 정책 집행 amgylchedd 없음 | Ffeil·네트워크·Gorchymyn hawl_VALUE 정책과 승인 기능; 자체 커널에 맞는 격리 구현 |
 
 여기서 ELF의 PT_TLS는 스레드별 Store_VALUE 공간이다. HTTPS의 TLS cyfrinair_VALUE 통신과 서로 다른 기능이다.
 ELF Ffeil 형식을 읽을 수 있다는 사실만으로 Linux Gweithredu_gorchymyn 환경을 제공하는 것은 아니다.
 SSH/VNC를 위한 cyfrinair_VALUE 라이브러리를 넣은 상태도 HTTPS 구현 완료를 의미하지 않는다.
 
 호스트의 `/home/user/.local/bin/codex`도 확인했다. 이것은 x86-64 ELF ET_DYN이며 약 209 MiB다.
-해당 파일을 ARM64 게스트로 복사하여 실행할 수 없다. 이 크기를 ARM64 배포 파일의 크기로
+해당 파일을 ARM64 게스트로 복사하여 실행할 수 없다. 이 크기를 ARM64 Dosbarthiad 파일의 크기로
 해석하지 않는다. 공식 ARM64 빌드의 go_iawn_data Maint·의존성은 설치할 버전으로 추가 검사해야 한다.
 
 ## 가능한 구현 LLWYBR
 
 1. **자체 커널에 공식 CLI 직접 이식**
    영속 Store_VALUE/VFS와 defnyddiwr Cof_data, 프로세스·스레드·I/O, libc/런타임, DNS/HTTPS,
-   Terfynell·hawl_VALUE 체계를 갖춘다. 이후 targed 버전의 의존성을 조사하여 크로스 llunio_system·이식한다.
+   Terfynell·hawl_VALUE 체계를 갖춘다. Wedi targed 버전의 의존성을 조사하여 크로스 llunio_system·이식한다.
    Linux 커널을 반드시 탑재할 필요는 없지만, 공식 Linux 바이너리를 그대로 쓸 경우
    그 바이너리가 사용하는 Linux ABI까지 호환해야 한다. 큰 system_weithredu 개발 과제다.
 
 2. **외부 lletya Codex와 자체 cnewyllyn_VALUE Cysylltu — 첫 구현으로 권장**
    Linux PC에서 공식 CLI 또는 app-server를 실행하고 jkoros에는 전용 defnyddiwr Gorchymyn/화면을 만든다.
-   호스트의 인증된 연결과 게스트 Ffeil Darllen·수정·업로드·Gorchymyn Gweithredu_gorchymyn 어댑터가 필요하다.
+   호스트의 인증된 연결과 게스트 Ffeil Darllen·Newid·업로드·Gorchymyn Gweithredu_gorchymyn 어댑터가 필요하다.
    기존 SSH/TCP 경로를 활용할 수 있으나, Ffeil 동기화나 Codex 전용 어댑터는 현재 구현되어 있지 않다.
    호스트에서 수행한 빌드와 게스트에서 수행한 Gweithredu_gorchymyn 결과를 명확히 구분한다.
    이 구성은 자체 커널을 유지하지만, 공식 CLI 자체는 외부 호스트에서 실행된다.
@@ -54,19 +54,19 @@ SSH/VNC를 위한 cyfrinair_VALUE 라이브러리를 넣은 상태도 HTTPS 구�
 
 ## 단계별 완료 prosiect_gwraidd
 
-- 직접 이식: `--version` Gweithredu_2 → 인증/HTTPS → Ffeil Darllen·수정 → iselfen_VALUE Gorchymyn Gweithredu_gorchymyn →
-  rhyngweithiol 입력/스트리밍 → hawl_VALUE 제한·Canslo_gweithrediad → 재부팅 후 Gosodiadau/세션 보존을 각각 go_iawn_data 게스트에서 확인한다.
-- lletya Cysylltu: 게스트에서 cais_HTTP 입력 → lletya Codex Proses_VALUE_cofnod → 게스트 Ffeil newid_VALUE dilysu →
+- 직접 이식: `--version` Gweithredu_2 → 인증/HTTPS → Ffeil Darllen·Newid → iselfen_VALUE Gorchymyn Gweithredu_gorchymyn →
+  rhyngweithiol mewnbwn/스트리밍 → hawl_VALUE Terfyn·Canslo_gweithrediad → 재부팅 후 Gosodiadau/세션 보존을 각각 go_iawn_data 게스트에서 확인한다.
+- lletya Cysylltu: 게스트에서 cais_HTTP mewnbwn → lletya Codex Proses_VALUE_cofnod → 게스트 Ffeil newid_VALUE dilysu →
   게스트 javac/cc Gweithredu_gorchymyn → mesur 표시를 처음부터 끝까지 검증한다.
-- COSL 상업 조건을 유지하려면 새로 도입하는 런타임/통신 라이브러리의 라이선스와
-  Codex 배포 버전의 제3자 고지를 검토한다. 외부 구성요소를 일괄 COSL로 재라이선스하지 않는다.
+- COSL 상업 조건을 유지하려면 새로 도입하는 런타임/Cyfathrebu 라이브러리의 라이선스와
+  Codex Dosbarthiad 버전의 제3자 고지를 검토한다. 외부 구성요소를 일괄 COSL로 재라이선스하지 않는다.
 
-## 공식 문서
+## 공식 dogfennaeth
 
 - [Codex CLI gosod_VALUE 및 Gweithrediad](https://learn.chatgpt.com/docs/codex/cli): 표준 Linux/macOS 독립 gosod_VALUE 경로와 프로젝트 Ffeil·Gorchymyn 작업.
 - [인증](https://learn.chatgpt.com/docs/auth): ChatGPT/API 인증, 헤드리스 장치의 `codex login --device-auth`, HTTPS 인증서 Gosodiadau.
 - [샌드박스](https://learn.chatgpt.com/docs/sandboxing): 운영체제별 집행 dull_MODE, Linux의 bubblewrap 및 defnyddiwr 네임스페이스 요구 사항.
 - [공개 구성요소](https://learn.chatgpt.com/docs/open-source): CLI/SDK/app-server의 공개 ffynhonnell_coeden 위치와 비공개 구성요소 amffinydd_VALUE.
 
-공식 문서에는 jkoros를 Cymorth_VALUE 대상으로 명시한 내용이 없다. 위 구현 LLWYBR·개발 순서는
+공식 문서에는 jkoros를 Cymorth_VALUE 대상으로 명시한 내용이 없다. Brig 구현 LLWYBR·개발 순서는
 현재 소스와 요구 기능을 대조한 기술적 판단이다.

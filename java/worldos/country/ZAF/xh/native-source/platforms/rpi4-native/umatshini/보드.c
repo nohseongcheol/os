@@ -66,7 +66,7 @@ umatshini_Igama 보드원시글자읽기(void) {
     return ixabiso & 255;
 }
 umatshini_Igama 보드글자읽기(void) {
-    network_poll();
+    통신망살피기();
     static unsigned 꾸러미안쪽,사용량; static unsigned char ipakethe_iingcombolo[6];
     if(터미널대기())return (uint32_t)-4096;
     if(흐름목록){int32_t ikhowudi_yekharakhtha=자바셸입력();if(ikhowudi_yekharakhtha!=-3)return (uint32_t)ikhowudi_yekharakhtha;}
@@ -88,8 +88,8 @@ umatshini_Igama 보드멈추기(umatshini_Igama imo_ixabiso) {
     직렬글출력("\r\nHALTED "); 직렬열여섯진출력(imo_ixabiso); 직렬글출력("\r\n");
     for (;;) __asm__ volatile("wfe");
 }
-void 커널중단(const char *까닭) __attribute__((noreturn));
-void 커널중단(const char *까닭) { 직렬글출력("\r\nPANIC: "); 직렬글출력(까닭); 보드멈추기(1); __builtin_unreachable(); }
+void 커널중단(const char *ubangwa) __attribute__((noreturn));
+void 커널중단(const char *ubangwa) { 직렬글출력("\r\nPANIC: "); 직렬글출력(ubangwa); 보드멈추기(1); __builtin_unreachable(); }
 void 보드예외(umatshini_Igama 예외상태, umatshini_Igama 명령위치, umatshini_Igama ayisebenzi_idilesi) {
     직렬글출력("\r\nEXCEPTION ESR="); 직렬열여섯진출력(예외상태);
     직렬글출력(" PC="); 직렬열여섯진출력(명령위치); 직렬글출력(" FAR="); 직렬열여섯진출력(ayisebenzi_idilesi);
@@ -105,8 +105,8 @@ int 보드기계주소(unsigned char *idilesi) {
     ibhokisi_yeposi_iingcombolo[0]=32;ibhokisi_yeposi_iingcombolo[1]=0;ibhokisi_yeposi_iingcombolo[2]=0x10003;ibhokisi_yeposi_iingcombolo[3]=8;ibhokisi_yeposi_iingcombolo[4]=0;
     ibhokisi_yeposi_iingcombolo[5]=ibhokisi_yeposi_iingcombolo[6]=ibhokisi_yeposi_iingcombolo[7]=0;
     if(!ibhokisi_yeposi()||(ibhokisi_yeposi_iingcombolo[4]&0x80000000u)==0||(ibhokisi_yeposi_iingcombolo[4]&0xffff)!=6)return 0;
-    const unsigned char *iingcombolo=(const unsigned char*)&ibhokisi_yeposi_iingcombolo[5];unsigned 합=0;
-    for(unsigned 순번=0;순번<6;순번++){idilesi[순번]=iingcombolo[순번];합|=iingcombolo[순번];}return 합&&!(idilesi[0]&1);
+    const unsigned char *iingcombolo=(const unsigned char*)&ibhokisi_yeposi_iingcombolo[5];unsigned Isixa_esipheleleyo=0;
+    for(unsigned 순번=0;순번<6;순번++){idilesi[순번]=iingcombolo[순번];Isixa_esipheleleyo|=iingcombolo[순번];}return Isixa_esipheleleyo&&!(idilesi[0]&1);
 }
 void 보드준비(void) {
     __asm__ volatile("mrs %0, cntfrq_el0" : "=r"(진동수));
@@ -118,11 +118,11 @@ void 보드준비(void) {
     ibhokisi_yeposi_iingcombolo[0] = 36; ibhokisi_yeposi_iingcombolo[1] = 0; ibhokisi_yeposi_iingcombolo[2] = 0x38002; ibhokisi_yeposi_iingcombolo[3] = 12;
     ibhokisi_yeposi_iingcombolo[4] = 0; ibhokisi_yeposi_iingcombolo[5] = 2; ibhokisi_yeposi_iingcombolo[6] = 48000000; ibhokisi_yeposi_iingcombolo[7] = 0; ibhokisi_yeposi_iingcombolo[8] = 0;
     int 시계정상 = ibhokisi_yeposi();
-    uint32_t 속도 = 시계정상 && ibhokisi_yeposi_iingcombolo[6] >= 1843200 ? ibhokisi_yeposi_iingcombolo[6] : 48000000;
+    uint32_t amendu = 시계정상 && ibhokisi_yeposi_iingcombolo[6] >= 1843200 ? ibhokisi_yeposi_iingcombolo[6] : 48000000;
     ibhokisi_yeposi_iingcombolo[0]=32; ibhokisi_yeposi_iingcombolo[1]=0; ibhokisi_yeposi_iingcombolo[2]=0x10005; ibhokisi_yeposi_iingcombolo[3]=8; ibhokisi_yeposi_iingcombolo[4]=0;
     ibhokisi_yeposi_iingcombolo[5]=ibhokisi_yeposi_iingcombolo[6]=ibhokisi_yeposi_iingcombolo[7]=0;
     if (ibhokisi_yeposi() && ibhokisi_yeposi_iingcombolo[4]==0x80000008u) 팔기억킬로바이트=ibhokisi_yeposi_iingcombolo[6]/1024;
-    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)속도 * 4 + 57600) / 115200);
+    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)amendu * 4 + 57600) / 115200);
     umatshini_bhalisa(직렬장치 + 0x44) = 0x7ff;
     umatshini_bhalisa(직렬장치 + 0x24) = 육십사배나눔수 / 64;
     umatshini_bhalisa(직렬장치 + 0x28) = 육십사배나눔수 % 64;
@@ -132,15 +132,15 @@ void 보드준비(void) {
     기억장벽();
     직렬글출력("JKOROS AARCH64 BARE METAL\r\n");
     사용자체계준비();
-    network_init();
+    lungisa_Inethiwekhi();
 }
-umatshini_Igama 보드파일전송(umatshini_Igama Intshukumo) { return (uint32_t)ftp_control((int)Intshukumo); }
+umatshini_Igama 보드파일전송(umatshini_Igama Intshukumo) { return (uint32_t)ifayile_gqithisela_isilawuli((int)Intshukumo); }
 umatshini_Igama 보드망상태(umatshini_Igama ufako_nkcukacha_ixabiso, umatshini_Igama indeksa) { return 망상태읽기(ufako_nkcukacha_ixabiso, indeksa); }
 umatshini_Igama 보드망설정(umatshini_Igama Intshukumo, umatshini_Igama idilesi, umatshini_Igama imaskhi_ixabiso, umatshini_Igama isango_lekhompyutha_ixabiso) { return (uint32_t)lungiselela_Inethiwekhi(Intshukumo, idilesi, imaskhi_ixabiso, isango_lekhompyutha_ixabiso); }
 umatshini_Igama 보드응답보내기(umatshini_Igama idilesi, umatshini_Igama ulandelelwano_ixabiso) { return (uint32_t)응답시험시작(idilesi, ulandelelwano_ixabiso); }
 umatshini_Igama 보드응답읽기(umatshini_Igama ufako_nkcukacha_ixabiso) { return (uint32_t)응답시험읽기(ufako_nkcukacha_ixabiso); }
 umatshini_Igama 보드전원끄기(void) {
-    ftp_control(0);
+    ifayile_gqithisela_isilawuli(0);
     for (unsigned indeksa=0; indeksa<32; indeksa++) vala_Inethiwekhi(indeksa);
     for (unsigned indeksa=0; indeksa<4; indeksa++) 보드사용자제어(32+indeksa);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -177,7 +177,7 @@ umatshini_Igama 보드화면기억공간(void) {
         0
     };
     for (size_t 순번 = 0; 순번 < sizeof(요청)/4; 순번++) ibhokisi_yeposi_iingcombolo[순번] = 요청[순번];
-    // 위 메시지의 eyona_yenzekileyo_iingcombolo 길이를 사용: 태그 추가 시 ubude_ixabiso 불일치를 방지한다.
+    // Phezulu 메시지의 eyona_yenzekileyo_iingcombolo 길이를 사용: 태그 추가 시 ubude_ixabiso 불일치를 방지한다.
     ibhokisi_yeposi_iingcombolo[0] = sizeof(요청);
     if (!ibhokisi_yeposi()) return 0;
     const unsigned 응답들[] = {4, 9, 14, 18, 22, 27, 32};
@@ -207,15 +207,15 @@ static int 현재작업;
 extern void umxholo_tshintshela(umxholo *, umxholo *);
 extern void 자바작업(int32_t);
 umatshini_Igama 보드양보(void) {
-    network_poll();
-    int 이전 = 현재작업, 다음 = (이전 + 1) % 3;
-    while (다음 != 이전 && !실행중[다음]) 다음 = (다음 + 1) % 3;
-    if (다음 != 이전) {
+    통신망살피기();
+    int 이전 = 현재작업, Elandelayo = (이전 + 1) % 3;
+    while (Elandelayo != 이전 && !실행중[Elandelayo]) Elandelayo = (Elandelayo + 1) % 3;
+    if (Elandelayo != 이전) {
         for (unsigned 순번 = 0; 순번 < 2; 순번++)
             if (실행중[순번 + 1] && *(uint64_t *)쌓임공간들[순번] != 0x6b6f726f7373746bull)
                 커널중단("task stack guard");
-        현재작업 = 다음;
-        umxholo_tshintshela(&작업문맥들[이전], &작업문맥들[다음]);
+        현재작업 = Elandelayo;
+        umxholo_tshintshela(&작업문맥들[이전], &작업문맥들[Elandelayo]);
     }
     return 0;
 }
@@ -248,3 +248,20 @@ umatshini_Igama 보드체계조회(umatshini_Igama ufako_nkcukacha_ixabiso, umat
     return 0;
 }
 int *pk_errno_location(void) { static int 오류들[3]; return &오류들[현재작업]; }
+
+extern __typeof__(보드글자쓰기) board_putc __attribute__((alias("보드글자쓰기")));
+extern __typeof__(보드글자읽기) board_getc __attribute__((alias("보드글자읽기")));
+extern __typeof__(보드멈추기) board_stop __attribute__((alias("보드멈추기")));
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));
+extern __typeof__(보드양보) board_yield __attribute__((alias("보드양보")));
+extern __typeof__(보드예외) board_exception __attribute__((alias("보드예외")));
+extern __typeof__(보드예외수준) board_el __attribute__((alias("보드예외수준")));
+extern __typeof__(보드원시글자읽기) board_raw_getc __attribute__((alias("보드원시글자읽기")));
+extern __typeof__(보드작업만들기) board_task_create __attribute__((alias("보드작업만들기")));
+extern __typeof__(보드작업상태) board_task_state __attribute__((alias("보드작업상태")));
+extern __typeof__(보드준비) board_init __attribute__((alias("보드준비")));
+extern __typeof__(보드통로) board_channel __attribute__((alias("보드통로")));
+extern __typeof__(보드파일전송) board_ftp __attribute__((alias("보드파일전송")));
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(보드흐름설정) board_streams __attribute__((alias("보드흐름설정")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

@@ -6,7 +6,7 @@ int main(int articolo_CONTA_NUMERI, char **voce_elenco) {
     char dati[6]; int durata_VALORE = 0;
     puts("POSIX INPUT READY");
     while (durata_VALORE < 6) {
-        int risultato = 파일자료읽기(0, dati + durata_VALORE, 6 - durata_VALORE);
+        int risultato = leggiDatiDelFile(0, dati + durata_VALORE, 6 - durata_VALORE);
         if (risultato <= 0) return 1;
         durata_VALORE += risultato;
     }

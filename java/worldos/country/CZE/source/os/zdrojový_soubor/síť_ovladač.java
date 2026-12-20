@@ -31,9 +31,9 @@ public final class síť_ovladač {
 
     static boolean obnovit_HODNOTA() {
         mobilní_HODNOTA.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int Spustit_2 = mobilní_HODNOTA.밀리초();
+        int Spustit_2 = mobilní_HODNOTA.milisekunda();
         while ((mobilní_HODNOTA.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (mobilní_HODNOTA.밀리초() - Spustit_2 > 100) return false;
+            if (mobilní_HODNOTA.milisekunda() - Spustit_2 > 100) return false;
         dostat_pozice = 0; 송신칸 = 0;
         mobilní_HODNOTA.입출력정수쓰기(입출력기준주소 + 0x30, mobilní_HODNOTA.síť_Paměť());
         for (int INDEX = 0; INDEX < 4; INDEX++) mobilní_HODNOTA.입출력정수쓰기(입출력기준주소 + 0x20 + INDEX * 4, mobilní_HODNOTA.síť_Paměť() + 12288);
@@ -49,16 +49,16 @@ public final class síť_ovladač {
         if (입출력기준주소 == 0) return -19;
         if (délka_HODNOTA < 14 || délka_HODNOTA > 1514) return -90;
         int stav_port = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int Spustit_2 = mobilní_HODNOTA.밀리초();
+        int Spustit_2 = mobilní_HODNOTA.milisekunda();
         while ((mobilní_HODNOTA.입출력정수읽기(stav_port) & 0x2000) == 0)
-            if (mobilní_HODNOTA.밀리초() - Spustit_2 > 100) return -110;
+            if (mobilní_HODNOTA.milisekunda() - Spustit_2 > 100) return -110;
         int Velikost = délka_HODNOTA < 60 ? 60 : délka_HODNOTA;
         for (int INDEX = 0; INDEX < Velikost; INDEX++)
             mobilní_HODNOTA.zápis_Paměť(mobilní_HODNOTA.síť_Paměť() + 12288 + INDEX, INDEX < délka_HODNOTA ? data[INDEX] : 0);
         mobilní_HODNOTA.입출력정수쓰기(stav_port, Velikost | 0x00080000);
-        Spustit_2 = mobilní_HODNOTA.밀리초();
+        Spustit_2 = mobilní_HODNOTA.milisekunda();
         while ((mobilní_HODNOTA.입출력정수읽기(stav_port) & 0xe0008000) == 0)
-            if (mobilní_HODNOTA.밀리초() - Spustit_2 > 100) return -110;
+            if (mobilní_HODNOTA.milisekunda() - Spustit_2 > 100) return -110;
         if ((mobilní_HODNOTA.입출력정수읽기(stav_port) & 0x8000) == 0) { chyba_POČET++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;

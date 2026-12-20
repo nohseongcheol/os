@@ -16,7 +16,7 @@ from 예제되돌림서버 import 되돌림서버
 from yenza_umyalo import 기준
 
 
-def test_언어(Ulimi,되돌림서버항목,결과자료):
+def test_izilimi(Ulimi,되돌림서버항목,결과자료):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));파일전송접속번호=임시자원.getsockname()[1]
     Inqubo=subprocess.Popen(['python3',str(기준/'Amathuluzi/yenza_umyalo.py'),'--desktop','--network','--port','0','--ftp-port',str(파일전송접속번호)],
@@ -107,13 +107,13 @@ def test_언어(Ulimi,되돌림서버항목,결과자료):
         elif Ulimi=='c':
             for Igama,전달값,예상결과 in [('출력','', 'C 출력: 안녕하세요 😀'),('Ihele','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.전문접속번호),'C 네트워크 qiniseka: UDP 한글')]:
-                yenza_umyalo('cc '+Igama+'예제.c -o yenza_umyalo','Compiled native ARM64 ELF:')
+                yenza_umyalo('cc '+Igama+'umzekelo.c -o yenza_umyalo','Compiled native ARM64 ELF:')
                 yenza_umyalo('./yenza_umyalo'+전달값,예상결과)
             yenza_umyalo('cc 그래픽예제.c -o yenza_umyalo','Compiled native ARM64 ELF:');그림명령='./yenza_umyalo'
         else:
             for Igama,전달값,예상결과 in [('출력','','PYTHON 출력: 안녕하세요 😀'),('Ihele','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.전문접속번호),'PYTHON 네트워크 qiniseka: UDP 한글')]:
-                yenza_umyalo('python '+Igama+'예제.py'+전달값,예상결과)
+                yenza_umyalo('python '+Igama+'umzekelo.py'+전달값,예상결과)
             그림명령='python 그래픽예제.py'
         qala_umdwebo=qala_I_ofisethi(그림명령)
         Itekisi=수신하기('그림을 확인한 Impindamuva_inani Enter를 누르세요.\r\n'.encode(),qala_umdwebo)
@@ -130,7 +130,7 @@ def test_언어(Ulimi,되돌림서버항목,결과자료):
         assert 'exit 0' in 수신하기(b'jkoros-native> ',qala_umdwebo)
         if Ulimi=='java':
             qala_ifasitela=qala_I_ofisethi('java 창예제')
-            수신하기('GUI 예제 Hlela: 창예제'.encode(),qala_ifasitela)
+            수신하기('GUI umzekelo Hlela: 창예제'.encode(),qala_ifasitela)
             def qhafaza_inani(가로,세로):
                 for inkinobho in (1,0):iklayenti.sendall(struct.pack('>BBHH',5,inkinobho,가로,세로))
             time.sleep(.3)
@@ -176,7 +176,7 @@ def Sebenzisa():
     try:
         with 되돌림서버() as 되돌림서버항목:
             for Ulimi in ('java','c','python'):
-                test_언어(Ulimi,되돌림서버항목,결과자료);ukufakazisa_umbiko['languages'].append(Ulimi)
+                test_izilimi(Ulimi,되돌림서버항목,결과자료);ukufakazisa_umbiko['languages'].append(Ulimi)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert 되돌림서버항목.수신됨==[(umunxa_inani,imininingwane.encode()) for umunxa_inani,imininingwane in 예상결과],되돌림서버항목.수신됨
             ukufakazisa_umbiko['host_network_payloads']=[{'protocol':umunxa_inani,'text':imininingwane.decode()} for umunxa_inani,imininingwane in 되돌림서버항목.수신됨]

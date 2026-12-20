@@ -18,13 +18,13 @@ class 실행오류(RuntimeError):
     pass
 
 
-def laksanakan_cangkerang_perintah(인수):
+def laksanakan_cangkerang_perintah(Argumen):
     persekitaran = dict(os.environ, LC_ALL='C')
-    ukuran = subprocess.run([str(VALUE) for VALUE in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    ukuran = subprocess.run([str(VALUE) for VALUE in Argumen], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                          env=persekitaran, timeout=180)
     Kandungan_VALUE = ukuran.stdout.decode('utf-8', 'replace')
     if ukuran.returncode:
-        raise 실행오류('Perintah kegagalan_VALUE: ' + ' '.join(str(VALUE) for VALUE in 인수) + '\n' + Kandungan_VALUE[-10000:])
+        raise 실행오류('Perintah kegagalan_VALUE: ' + ' '.join(str(VALUE) for VALUE in Argumen) + '\n' + Kandungan_VALUE[-10000:])
     return Kandungan_VALUE
 
 

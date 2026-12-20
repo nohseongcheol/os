@@ -28,8 +28,8 @@ def Diriša():
             def ngwala_Dipeakanyo(data):
                 Dipeakanyo_faele.write_text(json.dumps(data, ensure_ascii=False) + '\n')
                 Dipeakanyo_faele.chmod(0o600)
-            def kgonthiša_Dipeakanyo(šele, 화면):
-                ngwala_Dipeakanyo({'user': 'user', 'ssh_password': šele, 'vnc_password': 화면})
+            def kgonthiša_Dipeakanyo(šele, Sekirini):
+                ngwala_Dipeakanyo({'user': 'user', 'ssh_password': šele, 'vnc_password': Sekirini})
                 원본 = Dipeakanyo_faele.read_bytes()
                 Lokišetša(시험터)
                 assert Dipeakanyo_faele.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def Diriša():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (Dipeakanyo_tsela / 'Profaele.h').stat().st_mode & 0o777 == 0o600
-            for šele, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for šele, Sekirini in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                kgonthiša_Dipeakanyo(šele, 화면)
+                kgonthiša_Dipeakanyo(šele, Sekirini)
             pego_boleng['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for fetoša_boleng, go_tsenya_tshedimošo_boleng in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,9 +61,9 @@ def Diriša():
             def phethagatša_taelo(인수, pego_rei):
                 subprocess.run(list(map(str, 인수)), cwd=str(기준), stdout=pego_rei,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for Leina, šele, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for Leina, šele, Sekirini in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + Leina, flush=True)
-                kgonthiša_Dipeakanyo(šele, 화면)
+                kgonthiša_Dipeakanyo(šele, Sekirini)
                 결과 = 출력 / Leina
                 결과.mkdir(exist_ok=True)
                 with (결과 / 'build.log').open('wb') as pego_rei:

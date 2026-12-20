@@ -59,8 +59,8 @@ class 한글조합:
                 첫소리,가운뎃소리,끝소리 = data_karakter,'',''
                 Riwayat = [('','','')]
         elif 끝소리:
-            왼쪽,RIGHT = 끝소리가르기.get(끝소리, ('',끝소리))
-            자신.Status_CODE = 첫소리,가운뎃소리,왼쪽
+            kiri,RIGHT = 끝소리가르기.get(끝소리, ('',끝소리))
+            자신.Status_CODE = 첫소리,가운뎃소리,kiri
             확정글 = 자신.teks()
             첫소리,가운뎃소리,끝소리 = RIGHT,data_karakter,''
             Riwayat = [('','',''),(RIGHT,'','')]

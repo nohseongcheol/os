@@ -106,13 +106,14 @@ def 시작():
                     호출('screendump',{'filename':str(출력결과/'terminal.png'),'format':'png'})
                     자료=실행영상.read_bytes().split(b'\n',3)[3]
                     def 화소(가로좌표,세로좌표): return tuple(자료[(세로좌표*640+가로좌표)*3:(세로좌표*640+가로좌표)*3+3])
-                    assert 화소(12,48)==(32,80,144),화소(12,48)
+                    # 터미널 제목 색 0x905020을 QMP PPM의 RGB 순서로 검사한다.
+                    assert 화소(12,48)==(144,80,32),화소(12,48)
                     assert len(set(화소(가로좌표,세로좌표) for 세로좌표 in range(100,116) for 가로좌표 in range(24,56)))>1,'Hangul glyphs missing'
                     셸('python -c \'print("GUI PROCESS OUTPUT")\'','GUI PROCESS OUTPUT','exit 0')
                     셸("python -c 'import jkoros; jkoros.rect(0,0,640,480,0)'", 'exit 0')
                     호출('screendump',{'filename':str(실행영상),'format':'ppm'})
                     복원자료=실행영상.read_bytes().split(b'\n',3)[3]
-                    assert tuple(복원자료[(48*640+12)*3:(48*640+12)*3+3])==(32,80,144),'terminal frame not restored after graphics program'
+                    assert tuple(복원자료[(48*640+12)*3:(48*640+12)*3+3])==(144,80,32),'terminal frame not restored after graphics program'
                     셸('echo test > visible.txt; cat visible.txt','test')
                     for 순번 in range(27): 셸('echo scroll-'+str(순번),'scroll-'+str(순번))
                     보내기(b'\x1b[5~\x1b[6~\n')

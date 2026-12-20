@@ -1,4 +1,4 @@
-"""savas 커널의 Failas·통신·화면 호출과 Lietuvių išimtis. 표준 이름은 이 연결부에서만 쓴다."""
+"""savas 커널의 Failas·Ryšiai·화면 호출과 Lietuvių išimtis. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as operacinė_sistema
 import sys as CLR
 
@@ -64,4 +64,4 @@ def 화면크기():
 def 그림기다리기():
     return 운영호출(operacinė_sistema.wait_key)
 
-밀리초 = operacinė_sistema.ticks_ms
+milisekundė = operacinė_sistema.ticks_ms

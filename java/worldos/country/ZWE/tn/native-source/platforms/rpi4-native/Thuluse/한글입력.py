@@ -59,11 +59,11 @@ class 한글조합:
                 첫소리,가운뎃소리,끝소리 = Letshwao_tshedimosetso,'',''
                 Hisitori = [('','','')]
         elif 끝소리:
-            왼쪽,오른쪽 = 끝소리가르기.get(끝소리, ('',끝소리))
-            자신.상태값 = 첫소리,가운뎃소리,왼쪽
+            Molema,Moja = 끝소리가르기.get(끝소리, ('',끝소리))
+            자신.상태값 = 첫소리,가운뎃소리,Molema
             확정글 = 자신.SMS()
-            첫소리,가운뎃소리,끝소리 = 오른쪽,Letshwao_tshedimosetso,''
-            Hisitori = [('','',''),(오른쪽,'','')]
+            첫소리,가운뎃소리,끝소리 = Moja,Letshwao_tshedimosetso,''
+            Hisitori = [('','',''),(Moja,'','')]
         elif 가운뎃소리:
             if (가운뎃소리,Letshwao_tshedimosetso) in 겹가운뎃소리:
                 가운뎃소리 = 겹가운뎃소리[가운뎃소리,Letshwao_tshedimosetso]

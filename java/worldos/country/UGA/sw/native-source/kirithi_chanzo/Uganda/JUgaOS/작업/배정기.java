@@ -41,28 +41,28 @@ public final class 배정기 {
     public Mchakato_thamani 다음과정() {
         int 검사수 = 준비대기열.size();
         for (int kielezo = 0; kielezo < 검사수; kielezo++) {
-            Mchakato_thamani 다음 = 준비대기열.poll();
-            if (다음 != null && (다음.hali_thamani() == Mchakato_hali.Andaa || 다음.hali_thamani() == Mchakato_hali.tekeleza_amri)) {
-                다음.seti_hali(Mchakato_hali.tekeleza_amri);
-                준비대기열.offer(다음);
-                return 다음;
+            Mchakato_thamani Mbele = 준비대기열.poll();
+            if (Mbele != null && (Mbele.hali_thamani() == Mchakato_hali.Andaa || Mbele.hali_thamani() == Mchakato_hali.tekeleza_amri)) {
+                Mbele.seti_hali(Mchakato_hali.tekeleza_amri);
+                준비대기열.offer(Mbele);
+                return Mbele;
             }
         }
         return null;
     }
 
     public int 자식기다리기(Mchakato_thamani 부모, int mtoto_kitambulishi, boolean 기다리지않음) {
-        for (Mchakato_thamani 후보 : Orodha_ya_Mchakato.values()) {
-            if (후보.부모식별자() != 부모.kitambulishi_thamani()) {
+        for (Mchakato_thamani mwaniaji : Orodha_ya_Mchakato.values()) {
+            if (mwaniaji.부모식별자() != 부모.kitambulishi_thamani()) {
                 continue;
             }
-            if (mtoto_kitambulishi > 0 && 후보.kitambulishi_thamani() != mtoto_kitambulishi) {
+            if (mtoto_kitambulishi > 0 && mwaniaji.kitambulishi_thamani() != mtoto_kitambulishi) {
                 continue;
             }
-            if (후보.hali_thamani() == Mchakato_hali.toka_programu) {
-                int 결과 = (후보.toka_msimbo() & 0xff) << 8;
-                Orodha_ya_Mchakato.remove(Integer.valueOf(후보.kitambulishi_thamani()));
-                return 결과;
+            if (mwaniaji.hali_thamani() == Mchakato_hali.toka_programu) {
+                int tokeo = (mwaniaji.toka_msimbo() & 0xff) << 8;
+                Orodha_ya_Mchakato.remove(Integer.valueOf(mwaniaji.kitambulishi_thamani()));
+                return tokeo;
             }
             return 기다리지않음 ? 0 : -11;
         }

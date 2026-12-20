@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[고리개수][இடையக_அளவு];
     unsigned char அனுப்பு[고리개수][இடையக_அளவு];
     uint16_t 소비, 생산;
-    int 물리주소, தயார்படுத்த, 속도;
+    int 물리주소, தயார்படுத்த, கதி;
     uint32_t 집계[5];
     uintptr_t சரிபார்_அடுத்து_உருப்படி;
 } கம்பியிலான_மதிப்பு __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *சாதனம்_மதிப்பு) 
         물리읽기(BRGPHY_MII_BMSR);
         int நிலை_மதிப்பு_e10195a1 = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned முறை_பயன்முறை = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = முறை_பயன்முறை == 7 ? 1000 : முறை_பயன்முறை == 5 ? 100 : முறை_பயன்முறை == 2 ? 10 : 0;
-        கம்பியிலான_மதிப்பு.속도 = நிலை_மதிப்பு_e10195a1 >= 0 && (நிலை_மதிப்பு_e10195a1 & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (கம்பியிலான_மதிப்பு.속도) {
+        int கதி = முறை_பயன்முறை == 7 ? 1000 : முறை_பயன்முறை == 5 ? 100 : முறை_பயன்முறை == 2 ? 10 : 0;
+        கம்பியிலான_மதிப்பு.கதி = நிலை_மதிப்பு_e10195a1 >= 0 && (நிலை_மதிப்பு_e10195a1 & BRGPHY_BMSR_LINK) ? கதி : 0;
+        if (கம்பியிலான_மதிப்பு.கதி) {
             uint32_t அமைப்புகள் = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             அமைப்புகள் &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = அமைப்புகள் | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             அமைப்புகள் = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = அமைப்புகள் | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = அமைப்புகள் | (கதி == 1000 ? GENET_UMAC_CMD_SPEED_1000 : கதி == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(சாதனம்_மதிப்பு)) netif_set_link_up(சாதனம்_மதிப்பு);
         } else if (netif_is_link_up(சாதனம்_மதிப்பு)) netif_set_link_down(சாதனம்_மதிப்பு);
     }
@@ -253,8 +253,8 @@ void 유선망살피기(struct netif *சாதனம்_மதிப்பு) 
         ஒத்திசை();
         uint32_t நிலை_மதிப்பு_e10195a1 = 유선저장기(GENET_RX_DESC_STATUS(நிலை_அடைவு));
         unsigned நீளம்_மதிப்பு = (நிலை_மதிப்பு_e10195a1 & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((நிலை_மதிப்பு_e10195a1 & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || நீளம்_மதிப்பு < 16 || நீளம்_மதிப்பு > 1538) கம்பியிலான_மதிப்பு.집계[4]++;
+        uint32_t எல்லை = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((நிலை_மதிப்பு_e10195a1 & (எல்லை | GENET_RX_DESC_STATUS_RX_ERROR)) != எல்லை || நீளம்_மதிப்பு < 16 || நீளம்_மதிப்பு > 1538) கம்பியிலான_மதிப்பு.집계[4]++;
         else {
             சுத்தமான_தேக்கு(கம்பியிலான_மதிப்பு.받기[நிலை_அடைவு], நீளம்_மதிப்பு, 1);
             struct pbuf *தரவு = pbuf_alloc(PBUF_RAW, நீளம்_மதிப்பு - 2, PBUF_POOL);
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *சாதனம்_மதிப்பு) 
     }
 }
 uint32_t 유선망집계(unsigned உள்ளீடு_மதிப்பு) {
-    return உள்ளீடு_மதிப்பு < 5 ? கம்பியிலான_மதிப்பு.집계[உள்ளீடு_மதிப்பு] : உள்ளீடு_மதிப்பு == 5 ? கம்பியிலான_மதிப்பு.속도 : உள்ளீடு_மதிப்பு == 6 ? கம்பியிலான_மதிப்பு.தயார்படுத்த : 0;
+    return உள்ளீடு_மதிப்பு < 5 ? கம்பியிலான_மதிப்பு.집계[உள்ளீடு_மதிப்பு] : உள்ளீடு_மதிப்பு == 5 ? கம்பியிலான_மதிப்பு.கதி : உள்ளீடு_மதிப்பு == 6 ? கம்பியிலான_மதிப்பு.தயார்படுத்த : 0;
 }

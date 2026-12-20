@@ -50,15 +50,15 @@ def چلائیں():
     if دلائل.tinycc:
         if not دلائل.sdk:
             해석기.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = دلائل.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        تَرَقِّی = دلائل.sdk.resolve()
+        산술 = sorted((تَرَقِّی / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (تَرَقِّی / 'usr/include/stdio.h').is_file():
             해석기.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [انتخاب_قدر for انتخاب_قدر in ترتیبات if انتخاب_قدر != '-mgeneral-regs-only']
         منزل_مقصود_قدر = 새묶음 / '번역기.o'
         نفاذ_کریں_حکم([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', عکس_ڈالنا_روٹ / '시언어번역기', '-I', عکس_ڈالنا_روٹ / 'vendor/tinycc', '-I', عکس_ڈالنا_روٹ / 'صارف',
-             '-I', بلڈ_نظام / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', عکس_ڈالنا_روٹ / '시언어번역기/번역기.c', '-o', منزل_مقصود_قدر])
+             '-I', بلڈ_نظام / 'ccompiler', '-isystem', تَرَقِّی / 'usr/include', '-c', عکس_ڈالنا_روٹ / '시언어번역기/번역기.c', '-o', منزل_مقصود_قدر])
         نفاذ_کریں_حکم([کنکٹر, '--gc-sections', '-T', عکس_ڈالنا_روٹ / 'صارف/ربط_ترتیب.ld', '-z', 'max-page-size=4096',
              '-o', بلڈ_نظام / 'user/cc.elf', بلڈ_نظام / 'user/start.o', بلڈ_نظام / 'user/runtime.o', منزل_مقصود_قدر] +
              [بلڈ_نظام / 'ccompiler' / (نام + '.o') for نام in ('عام_زبان_چلت_عرصہ_معاونت', 'چلائیں', '미리번역', '되돌림')] +

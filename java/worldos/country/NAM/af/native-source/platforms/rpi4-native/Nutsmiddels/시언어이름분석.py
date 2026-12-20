@@ -43,7 +43,7 @@ def plaas_INDEX(inskrywing_VALUE):
 def uitvoer_bevel():
     LOOKUP_INDEX = genereer(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # 번역기.c는 자체 verklaring 없이 TinyCC 외부 단일 Vertaal_bron 단위만 포함한다.
-    # 외부 선언을 자체 이름으로 세지 않으며, werklik_data 빌드에서는 계속 컴파일한다.
+    # 외부 선언을 자체 이름으로 세지 않으며, werklik_data 빌드에서는 Gaan_voort 컴파일한다.
     소유파일 = {str(Pad.resolve()) for Pad in Project_wortel.rglob('*') if Pad.suffix in ('.c','.h','.cpp','.inc')
               and not set(Pad.relative_to(Project_wortel).parts)&{'build','dist','vendor','__pycache__'}
               and Pad.relative_to(Project_wortel).as_posix() != '시언어번역기/번역기.c'}
@@ -63,7 +63,7 @@ def uitvoer_bevel():
             인수 += ['-I'+str(Project_wortel/'PYTHON_brug'),'-I'+str(Project_wortel/'build/micropython-1.24.1'),'-I'+str(Project_wortel/'build/python'),'-isystem','/usr/include/newlib']
         if 'afstands_VALUE' in Pad.parts:
             인수 += ['-isystem', '/usr/include/newlib']
-        if '배포' in Pad.parts: 인수 += ['-D__JKOROS__=1']
+        if 'Verdeling' in Pad.parts: 인수 += ['-D__JKOROS__=1']
         if Pad.name=='bondel.c': 인수 += ['-I'+str(Project_wortel/'vendor/uzlib'),'-DUZLIB_CONF_PARANOID_CHECKS=1']
         Groep_VALUE = (씨.c_char_p*len(인수))(*[inskrywing_VALUE.encode() for inskrywing_VALUE in 인수])
         Vertaling_les = 분석(LOOKUP_INDEX,str(Pad).encode(),Groep_VALUE,len(인수),None,0,1)

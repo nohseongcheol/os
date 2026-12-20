@@ -14,8 +14,8 @@ from COSL배포 import მიმართულება_სახელი, ბ
 
 
 def გაშვება():
-    출력 = პროეცირება_ფესვი / 'build/verification/password-length'
-    출력.mkdir(parents=True, exist_ok=True)
+    გამოტანა = პროეცირება_ფესვი / 'build/verification/password-length'
+    გამოტანა.mkdir(parents=True, exist_ok=True)
     პირადი_პარამეტრები = პროეცირება_ფესვი / 'build/remote/access.json'
     원래설정 = პირადი_პარამეტრები.read_bytes()
     ანგარიში_მნიშვნელობა = {'passed': False, 'checks': [], 'physical_board_tested': False}
@@ -28,8 +28,8 @@ def გაშვება():
             def ჩაწერა_პარამეტრები(მონაცემები):
                 პარამეტრები_ფაილი.write_text(json.dumps(მონაცემები, ensure_ascii=False) + '\n')
                 პარამეტრები_ფაილი.chmod(0o600)
-            def გადამოწმება_პარამეტრები(გარემო, 화면):
-                ჩაწერა_პარამეტრები({'user': 'user', 'ssh_password': გარემო, 'vnc_password': 화면})
+            def გადამოწმება_პარამეტრები(გარემო, ეკრანი):
+                ჩაწერა_პარამეტრები({'user': 'user', 'ssh_password': გარემო, 'vnc_password': ეკრანი})
                 원본 = პარამეტრები_ფაილი.read_bytes()
                 მომზადება(시험터)
                 assert პარამეტრები_ფაილი.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def გაშვება():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (პარამეტრები_მდებარეობა / 'პროფილი.h').stat().st_mode & 0o777 == 0o600
-            for გარემო, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for გარემო, ეკრანი in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                გადამოწმება_პარამეტრები(გარემო, 화면)
+                გადამოწმება_პარამეტრები(გარემო, ეკრანი)
             ანგარიში_მნიშვნელობა['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for შეცვლა_მნიშვნელობა, შენატანი_მნიშვნელობა in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -58,13 +58,13 @@ def გაშვება():
             번역기 = os.environ.get('ARM64_CC', 'clang')
             მაერთებელი = os.environ.get('ARM64_LD', 'aarch64-linux-gnu-ld')
             არქივი_ხელსაწყო = os.environ.get('ARM64_AR', 'aarch64-linux-gnu-ar')
-            def შესრულება_ბრძანება(인수, ჟურნალი_ჩაწერა):
-                subprocess.run(list(map(str, 인수)), cwd=str(პროეცირება_ფესვი), stdout=ჟურნალი_ჩაწერა,
+            def შესრულება_ბრძანება(არგუმენტები, ჟურნალი_ჩაწერა):
+                subprocess.run(list(map(str, არგუმენტები)), cwd=str(პროეცირება_ფესვი), stdout=ჟურნალი_ჩაწერა,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for სახელი, გარემო, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for სახელი, გარემო, ეკრანი in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + სახელი, flush=True)
-                გადამოწმება_პარამეტრები(გარემო, 화면)
-                გაზომვა = 출력 / სახელი
+                გადამოწმება_პარამეტრები(გარემო, ეკრანი)
+                გაზომვა = გამოტანა / სახელი
                 გაზომვა.mkdir(exist_ok=True)
                 with (გაზომვა / 'build.log').open('wb') as ჟურნალი_ჩაწერა:
                     목적들 = []
@@ -94,7 +94,7 @@ def გაშვება():
         if not ანგარიში_მნიშვნელობა['personal_settings_unchanged']:
             ანგარიში_მნიშვნელობა['passed'] = False
         ანგარიში_მნიშვნელობა['kernel_sha256'] = hashlib.sha256((პროეცირება_ფესვი / 'build/kernel8.img').read_bytes()).hexdigest()
-        (출력 / 'report.json').write_text(json.dumps(ანგარიში_მნიშვნელობა, ensure_ascii=False, indent=2) + '\n')
+        (გამოტანა / 'report.json').write_text(json.dumps(ანგარიში_მნიშვნელობა, ensure_ascii=False, indent=2) + '\n')
     assert ანგარიში_მნიშვნელობა['personal_settings_unchanged'], 'Personal settings unexpectedly changed'
     print(json.dumps(ანგარიში_მნიშვნელობა, ensure_ascii=False, indent=2))
 

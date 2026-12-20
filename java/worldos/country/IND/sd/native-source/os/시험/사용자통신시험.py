@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""اصلي_ڪوائف ring 3 ELF/مهمان UDP 왕복/حفاظت_ڪريو_قدر نقص/시간 제한/잘못된 ELF를 검증한다."""
+"""اصلي_ڪوائف ring 3 ELF/مهمان UDP 왕복/حفاظت_ڪريو_قدر نقص/وقت 제한/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -12,11 +12,11 @@ import tempfile
 import threading
 import time
 
-위치 = Path(__file__).resolve().parents[1]
+بيهڪ = Path(__file__).resolve().parents[1]
 
 
 class مجازي_مشين:
-    def __init__(self, راههه, 종류='elf', نيٽ_ورڪ_قدر=True, 저장매체=None):
+    def __init__(self, راههه, قسم='elf', نيٽ_ورڪ_قدر=True, 저장매체=None):
         self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
         ڊائريڪٽري_قدر = Path(self.임시.name)
         self.لاگ_صف = bytearray()
@@ -27,7 +27,7 @@ class مجازي_مشين:
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(مانيٽر_راههه) + ',server,nowait']
         حڪم += ['-netdev', 'user,id=net0', '-device', 'rtl8139,netdev=net0'] if نيٽ_ورڪ_قدر else ['-net', 'none']
-        حڪم += ['-kernel', str(راههه)] if 종류 == 'elf' else ['-cdrom', str(راههه), '-boot', 'd']
+        حڪم += ['-kernel', str(راههه)] if قسم == 'elf' else ['-cdrom', str(راههه), '-boot', 'd']
         if 저장매체 is not None:
             حڪم += ['-drive', 'file=' + str(저장매체) + ',format=raw,if=ide,index=0']
         self.عمل_قدر = subprocess.Popen(حڪم, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -36,7 +36,7 @@ class مجازي_مشين:
             while not (직렬경로.exists() and مانيٽر_راههه.exists()):
                 if self.عمل_قدر.poll() is not None:
                     raise AssertionError(self.عمل_قدر.stderr.read().decode())
-                if time.monotonic() > 끝: raise AssertionError('QEMU هلائڻ 시간 초과')
+                if time.monotonic() > 끝: raise AssertionError('QEMU هلائڻ وقت 초과')
                 time.sleep(0.03)
             self.직렬.connect(str(직렬경로))
             self.مانيٽر_قدر.connect(str(مانيٽر_راههه))
@@ -63,11 +63,11 @@ class مجازي_مشين:
     def حڪم(self, اسٽرنگ_قدر, 기대):
         هلائڻ = len(self.لاگ_صف)
         self.직렬.sendall((اسٽرنگ_قدر + '\n').encode())
-        결과 = self.기다림('jkoros> ', هلائڻ)
+        نتيجو = self.기다림('jkoros> ', هلائڻ)
         for 문구 in 기대:
-            assert 문구 in 결과, (اسٽرنگ_قدر, 문구, 결과)
-        assert 'PANIC' not in 결과, 결과
-        return 결과
+            assert 문구 in نتيجو, (اسٽرنگ_قدر, 문구, نتيجو)
+        assert 'PANIC' not in نتيجو, نتيجو
+        return نتيجو
 
     def بند_ڪرڻ(self):
         self.직렬.close()
@@ -137,38 +137,38 @@ def 보호커널(ڊائريڪٽري_قدر):
         negative: .long -1
         ''',
     }
-    항목들 = ['hello=' + str(위치 / 'build/apps/hello.elf')]
+    항목들 = ['hello=' + str(بيهڪ / 'build/apps/hello.elf')]
     for نالو, مواد_قدر in 사례들.items():
         ماخذ = ڊائريڪٽري_قدر / (نالو + '.s')
         ماخذ.write_text('.code32\n.text\n.globl _start\n_start:\n' + مواد_قدر +
                        '\nmovl $99,%ebx\nxorl %eax,%eax\nint $0x80\n.section .note.GNU-stack,"",@progbits\n')
         subprocess.run(['as', '--32', '-o', str(ڊائريڪٽري_قدر / (نالو + '.o')), str(ماخذ)], check=True)
-        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치.parent / 'compiler/صارف_ڪڙي_لي_آئوٽ.ld'),
+        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(بيهڪ.parent / 'compiler/صارف_ڪڙي_لي_آئوٽ.ld'),
                         '-o', str(ڊائريڪٽري_قدر / (نالو + '.elf')), str(ڊائريڪٽري_قدر / (نالو + '.o'))], check=True)
         항목들.append(نالو + '=' + str(ڊائريڪٽري_قدر / (نالو + '.elf')))
-    정상 = bytearray((위치 / 'build/apps/hello.elf').read_bytes())
+    정상 = bytearray((بيهڪ / 'build/apps/hello.elf').read_bytes())
     변형들 = {}
     잘못 = bytearray(정상); 잘못[0] = 0; 변형들['badelf'] = 잘못
     잘못 = bytearray(정상); struct.pack_into('<I', 잘못, 24, 0x00100000); 변형들['badentry'] = 잘못
     잘못 = bytearray(정상); struct.pack_into('<I', 잘못, 28, 0x7fffffff); 변형들['badtable'] = 잘못
-    잘못 = bytearray(정상); 표 = struct.unpack_from('<I', 잘못, 28)[0]
-    struct.pack_into('<I', 잘못, 표 + 20, 0x7fffffff); 변형들['badsize'] = 잘못
+    잘못 = bytearray(정상); تختي = struct.unpack_from('<I', 잘못, 28)[0]
+    struct.pack_into('<I', 잘못, تختي + 20, 0x7fffffff); 변형들['badsize'] = 잘못
     for نالو, ڪوائف in 변형들.items():
         فائل = ڊائريڪٽري_قدر / (نالو + '.elf'); فائل.write_bytes(ڪوائف)
         항목들.append(نالو + '=' + str(فائل))
-    subprocess.run([sys.executable, str(위치 / 'اوزار/묶기.py'), '-o', str(ڊائريڪٽري_قدر / 'apps.bin')] + 항목들, check=True)
+    subprocess.run([sys.executable, str(بيهڪ / 'اوزار/묶기.py'), '-o', str(ڊائريڪٽري_قدر / 'apps.bin')] + 항목들, check=True)
     ماخذ = ڊائريڪٽري_قدر / 'apps.s'
     ماخذ.write_text('.section .rodata.apps,"a"\n.globl app_blob_start,app_blob_end\napp_blob_start:\n.incbin "' +
                    str(ڊائريڪٽري_قدر / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')
     subprocess.run(['as', '--32', '-o', str(ڊائريڪٽري_قدر / 'apps.o'), str(ماخذ)], check=True)
     ڪرنل_قدر = ڊائريڪٽري_قدر / 'kernel.elf'
-    subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/ڪڙي_لي_آئوٽ.ld'), '-o', str(ڪرنل_قدر),
-                    str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(위치 / 'build/user.o'), str(ڊائريڪٽري_قدر / 'apps.o')], check=True)
+    subprocess.run(['ld', '-m', 'elf_i386', '-T', str(بيهڪ / '부팅/ڪڙي_لي_آئوٽ.ld'), '-o', str(ڪرنل_قدر),
+                    str(بيهڪ / 'build/boot.o'), str(بيهڪ / 'build/java.o'), str(بيهڪ / 'build/user.o'), str(ڊائريڪٽري_قدر / 'apps.o')], check=True)
     return ڪرنل_قدر
 
 
 def تعميل_ڪرڻ_حڪم():
-    결과 = {}
+    نتيجو = {}
     سرور_قدر = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     سرور_قدر.bind(('127.0.0.1', 0))
     سرور_قدر.settimeout(0.1)
@@ -184,8 +184,8 @@ def تعميل_ڪرڻ_حڪم():
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            مشين = مجازي_مشين(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+        for قسم in ('elf', 'iso'):
+            مشين = مجازي_مشين(بيهڪ / ('build/kernel.elf' if قسم == 'elf' else 'build/kernel.iso'), قسم)
             try:
                 مشين.حڪم('apps', ['hello', 'udp', 'netcheck', 'stress'])
                 مشين.حڪم('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
@@ -198,19 +198,19 @@ def تعميل_ڪرڻ_حڪم():
                 مشين.حڪم('run stress {}'.format(پورٽ_قدر), ['UDP STRESS PASS', 'Exit: 0'])
                 مشين.حڪم('run udp 10.0.2.2 {} drop-me'.format(پورٽ_قدر), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 مشين.حڪم('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                결과[종류] = مشين.لاگ_صف.decode('utf-8', 'replace')
-                print('PASS: {} صارف ELF/ring 3/인수/UDP مهمان 왕복/시간 초과/شيل 복귀'.format(종류), flush=True)
+                نتيجو[قسم] = مشين.لاگ_صف.decode('utf-8', 'replace')
+                print('PASS: {} صارف ELF/ring 3/인수/UDP مهمان 왕복/وقت 초과/شيل 복귀'.format(قسم), flush=True)
             finally:
                 try: مشين.حڪم('net', [])
                 except Exception: pass
-                (위치 / 'build/사용자통신-last.log').write_bytes(مشين.لاگ_صف)
+                (بيهڪ / 'build/사용자통신-last.log').write_bytes(مشين.لاگ_صف)
                 مشين.بند_ڪرڻ()
-        مشين = مجازي_مشين(위치 / 'build/kernel.elf', نيٽ_ورڪ_قدر=False)
+        مشين = مجازي_مشين(بيهڪ / 'build/kernel.elf', نيٽ_ورڪ_قدر=False)
         try:
             مشين.حڪم('net', ['NET unavailable'])
             مشين.حڪم('run udp 10.0.2.2 9 hello', ['UDP OPEN FAILED', 'Exit: 3'])
             مشين.حڪم('run hello', ['USER MODE ring 3', 'Exit: 0'])
-            결과['no_nic'] = مشين.لاگ_صف.decode()
+            نتيجو['no_nic'] = مشين.لاگ_صف.decode()
         finally: مشين.بند_ڪرڻ()
         with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as 임시:
             مشين = مجازي_مشين(보호커널(Path(임시)), نيٽ_ورڪ_قدر=False)
@@ -219,17 +219,17 @@ def تعميل_ڪرڻ_حڪم():
                                    ('spin', 124), ('badelf', -8), ('badentry', -8), ('badtable', -8), ('badsize', -8)]:
                     مشين.حڪم('run ' + نالو, ['Exit: ' + str(حالت_قدر)])
                     مشين.حڪم('run hello', ['USER MODE ring 3', 'Exit: 0'])
-                결과['protection'] = مشين.لاگ_صف.decode()
+                نتيجو['protection'] = مشين.لاگ_صف.decode()
                 print('PASS: صارف ميموري_ڪوائف/포트 격리, 잘못된 پوائنٽر/ELF, CPU 예외, 무한 دهرائڻ_قدر 제한', flush=True)
             finally:
-                (위치 / 'build/보호시험-last.log').write_bytes(مشين.لاگ_صف)
+                (بيهڪ / 'build/보호시험-last.log').write_bytes(مشين.لاگ_صف)
                 مشين.بند_ڪرڻ()
     finally:
         خارج_ڪريو_ائپ.set()
         일꾼.join(timeout=2)
         سرور_قدر.close()
-    결과['host_udp_received'] = [{'length': len(ڪوائف), 'sha256': hashlib.sha256(ڪوائف).hexdigest()} for ڪوائف in 받은것]
-    (위치 / 'build/사용자통신시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    نتيجو['host_udp_received'] = [{'length': len(ڪوائف), 'sha256': hashlib.sha256(ڪوائف).hexdigest()} for ڪوائف in 받은것]
+    (بيهڪ / 'build/사용자통신시험.json').write_text(json.dumps(نتيجو, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

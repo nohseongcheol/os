@@ -38,5 +38,107 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "하나": "cimo",
+      "둘": "bili",
+      "초": "Sekondi",
+      "언어": "ululimi",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_ululimi"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "둘": [
+      "bili",
+      "number-tables/bemba.htm"
+    ],
+    "언어": [
+      "ululimi",
+      "wikt-fr/40091513/2"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "초": [
+      "Sekondi",
+      "cldr/date-field-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "cimo",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "number-tables/bemba.htm": {
+      "language": "Bemba",
+      "sha256": "4ca33d367d78f425e6328042dcbd53572dacd88b73589d7eedb77fa5d3b7ff3a",
+      "url": "https://www.omniglot.com/language/numbers/bemba.htm"
+    },
+    "wikt-fr/40091513/2": {
+      "entry": "langue",
+      "role": "언어",
+      "translation_section": 2,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40091513"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_ululimi",
+      "subject_role": "언어",
+      "attestation": [
+        "ululimi",
+        "wikt-fr/40091513/2"
+      ],
+      "sources": {
+        "wikt-fr/40091513/2": {
+          "entry": "langue",
+          "role": "언어",
+          "translation_section": 2,
+          "url": "https://fr.wiktionary.org/w/index.php?oldid=40091513"
+        }
+      }
+    }
   }
 }

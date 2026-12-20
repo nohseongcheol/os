@@ -1,11 +1,11 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** UART UTF-8 명령줄. 따옴표, Backspace, Ctrl-U, Ctrl-C와 RAM 편집기를 제공한다. */
+/** UART UTF-8 Rêzika_Fermanê. 따옴표, Backspace, Ctrl-U, Ctrl-C와 RAM 편집기를 제공한다. */
 public final class 명령해석기 {
-    static int[] 줄 = new int[4096], 토큰 = new int[4096], 시작점 = new int[32], 길이 = new int[32];
+    static int[] 줄 = new int[4096], 토큰 = new int[4096], 시작점 = new int[32], dirêjahî = new int[32];
     static int[] 편집내용 = new int[16384], 편집이름 = new int[63];
     static int 토큰수, 편집이름길이, 결과;
     static boolean 앞줄;
-    static void 원바이트(int 값) { 보드.직렬쓰기(값); }
+    static void 원바이트(int Nirx) { 보드.직렬쓰기(Nirx); }
     static int 줄읽기() { return 줄편집.Bixwîne(); }
     static boolean 나누기(int Mezinahî) {
         int Cih = 0, 끝 = 0; 토큰수 = 0;
@@ -15,14 +15,14 @@ public final class 명령해석기 {
             if (토큰수 == 16) { 단말.Binivîse("Ferman 해석: 인수가 너무 많습니다\n"); return false; }
             시작점[토큰수] = 끝; int 인용 = 0;
             while (Cih < Mezinahî) {
-                int 값 = 줄[Cih++];
-                if (인용 == 0 && (값 == 32 || 값 == 9)) break;
-                if (값 == 인용) { 인용 = 0; continue; }
-                if (인용 == 0 && (값 == 39 || 값 == 34)) { 인용 = 값; continue; }
-                토큰[끝++] = 값;
+                int Nirx = 줄[Cih++];
+                if (인용 == 0 && (Nirx == 32 || Nirx == 9)) break;
+                if (Nirx == 인용) { 인용 = 0; continue; }
+                if (인용 == 0 && (Nirx == 39 || Nirx == 34)) { 인용 = Nirx; continue; }
+                토큰[끝++] = Nirx;
             }
             if (인용 != 0) { 단말.Binivîse("Ferman 해석: 따옴표가 닫히지 않았습니다\n"); return false; }
-            길이[토큰수] = 끝 - 시작점[토큰수]; 토큰수++;
+            dirêjahî[토큰수] = 끝 - 시작점[토큰수]; 토큰수++;
         }
         return true;
     }
@@ -34,16 +34,16 @@ public final class 명령해석기 {
             if (문자값>=0xd800 && 문자값<=0xdbff && 순번+1<말.length()) 문자값=0x10000+((문자값-0xd800)<<10)+말.charAt(++순번)-0xdc00;
             int 바이트수=문자값<128?1:문자값<2048?2:문자값<65536?3:4;
             for (int 차례=바이트수-1; 차례>=0; 차례--) {
-                int 값=바이트수==1?문자값:차례==바이트수-1?(바이트수==2?0xc0:바이트수==3?0xe0:0xf0)|(문자값>>(6*차례)):0x80|((문자값>>(6*차례))&63);
-                if (자리>=길이[번호] || 토큰[시작점[번호]+자리++]!=값) return false;
+                int Nirx=바이트수==1?문자값:차례==바이트수-1?(바이트수==2?0xc0:바이트수==3?0xe0:0xf0)|(문자값>>(6*차례)):0x80|((문자값>>(6*차례))&63);
+                if (자리>=dirêjahî[번호] || 토큰[시작점[번호]+자리++]!=Nirx) return false;
             }
         }
-        return 자리==길이[번호];
+        return 자리==dirêjahî[번호];
     }
     static int RÊ(int 번호) {
         if (번호 >= 토큰수) return -22;
-        int 결과 = 기억파일.경로시작(길이[번호]); if (결과 < 0) return 결과;
-        for (int 반복자리 = 0; 반복자리 < 길이[번호]; 반복자리++) {
+        int 결과 = 기억파일.경로시작(dirêjahî[번호]); if (결과 < 0) return 결과;
+        for (int 반복자리 = 0; 반복자리 < dirêjahî[번호]; 반복자리++) {
             결과 = 기억파일.경로바이트(반복자리, 토큰[시작점[번호] + 반복자리]); if (결과 < 0) return 결과;
         }
         return 0;
@@ -53,13 +53,13 @@ public final class 명령해석기 {
         if (토큰수 != 2) { 단말.Binivîse("사용법: cat Pel\n"); return; }
         int 결과 = RÊ(1); if (결과 < 0) { Çewtî(결과); return; }
         int Pel = 기억파일.Veke(0); if (Pel < 0) { Çewtî(Pel); return; }
-        while (true) { int 값 = 기억파일.Bixwîne(Pel); if (값 == 256) break; if (값 < 0) { Çewtî(값); break; } 원바이트(값); }
+        while (true) { int Nirx = 기억파일.Bixwîne(Pel); if (Nirx == 256) break; if (Nirx < 0) { Çewtî(Nirx); break; } 원바이트(Nirx); }
         기억파일.Bigire(Pel); 단말.문자(10);
     }
-    static void 편집() {
+    static void Sererastkirin() {
         if (토큰수 != 2) { 단말.Binivîse("사용법: edit Pel\n"); return; }
         int 결과 = RÊ(1); if (결과 < 0) { Çewtî(결과); return; }
-        편집이름길이 = 길이[1];
+        편집이름길이 = dirêjahî[1];
         for (int 반복자리 = 0; 반복자리 < 편집이름길이; 반복자리++) 편집이름[반복자리] = 토큰[시작점[1] + 반복자리];
         단말.Binivîse("EDIT: Pel 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
         int Mezinahî = 0;
@@ -77,10 +77,10 @@ public final class 명령해석기 {
         for (int 반복자리 = 0; 반복자리 < Mezinahî; 반복자리++) 기억파일.Binivîse(Pel, 편집내용[반복자리]);
         기억파일.Bigire(Pel); 단말.Binivîse("SAVED "); 단말.수(Mezinahî); 단말.Binivîse("바이트(주기억 Pel)\n");
     }
-    static int 십육(int 값) {
-        if (값 >= '0' && 값 <= '9') return 값 - '0';
-        if (값 >= 'a' && 값 <= 'f') return 값 - 'a' + 10;
-        if (값 >= 'A' && 값 <= 'F') return 값 - 'A' + 10;
+    static int 십육(int Nirx) {
+        if (Nirx >= '0' && Nirx <= '9') return Nirx - '0';
+        if (Nirx >= 'a' && Nirx <= 'f') return Nirx - 'a' + 10;
+        if (Nirx >= 'A' && Nirx <= 'F') return Nirx - 'A' + 10;
         return -1;
     }
     static void 이진입출력(boolean 넣기) {
@@ -91,14 +91,14 @@ public final class 명령해석기 {
             단말.Binivîse("HEX BEGIN "); 단말.수(기억파일.Mezinahî(Pel)); 단말.문자(10);
             int 항목수 = 0;
             while (true) {
-                int 값 = 기억파일.Bixwîne(Pel); if (값 < 0 || 값 == 256) break;
-                단말.문자("0123456789abcdef".charAt(값 >> 4)); 단말.문자("0123456789abcdef".charAt(값 & 15));
+                int Nirx = 기억파일.Bixwîne(Pel); if (Nirx < 0 || Nirx == 256) break;
+                단말.문자("0123456789abcdef".charAt(Nirx >> 4)); 단말.문자("0123456789abcdef".charAt(Nirx & 15));
                 if (++항목수 % 32 == 0) 단말.문자(10);
             }
             if (항목수 % 32 != 0) 단말.문자(10);
             기억파일.Bigire(Pel); 단말.Binivîse("HEX END\n"); return;
         }
-        편집이름길이 = 길이[1];
+        편집이름길이 = dirêjahî[1];
         for (int 반복자리 = 0; 반복자리 < 편집이름길이; 반복자리++) 편집이름[반복자리] = 토큰[시작점[1] + 반복자리];
         단말.Binivîse("LOAD: 두 자리씩 십육진수를 입력하세요. .은 보존, Ctrl-C는 취소합니다\n");
         int Mezinahî = 0;
@@ -109,9 +109,9 @@ public final class 명령해석기 {
             int 앞 = -1;
             for (int 반복자리 = 0; 반복자리 < 입력; 반복자리++) {
                 if (줄[반복자리] == 32 || 줄[반복자리] == 9) continue;
-                int 값 = 십육(줄[반복자리]);
-                if (값 < 0 || Mezinahî >= 편집내용.length) { 단말.Binivîse("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
-                if (앞 < 0) 앞 = 값; else { 편집내용[Mezinahî++] = 앞 * 16 + 값; 앞 = -1; }
+                int Nirx = 십육(줄[반복자리]);
+                if (Nirx < 0 || Mezinahî >= 편집내용.length) { 단말.Binivîse("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
+                if (앞 < 0) 앞 = Nirx; else { 편집내용[Mezinahî++] = 앞 * 16 + Nirx; 앞 = -1; }
             }
             if (앞 >= 0) { 단말.Binivîse("LOAD CANCELLED: 한 바이트를 이루는 두 자리가 필요합니다\n"); return; }
         }
@@ -121,15 +121,15 @@ public final class 명령해석기 {
         for (int 반복자리 = 0; 반복자리 < Mezinahî; 반복자리++) 기억파일.Binivîse(Pel, 편집내용[반복자리]);
         기억파일.Bigire(Pel); 단말.Binivîse("LOADED "); 단말.수(Mezinahî); 단말.Binivîse("바이트(주기억 Pel)\n");
     }
-    static int 도구(int 번호) {
+    static int Qutiya_amûran(int 번호) {
         return 도구시작(번호, 1);
     }
     static int 도구시작(int 번호, int Bimeşîne) {
         if (토큰수 - Bimeşîne > 8) return -22;
         보드.인수준비(토큰수 - Bimeşîne);
         for (int 첫값 = Bimeşîne; 첫값 < 토큰수; 첫값++) {
-            if (길이[첫값] > 255) return -36;
-            for (int 반복자리 = 0; 반복자리 < 길이[첫값]; 반복자리++) 보드.인수바이트(첫값 - Bimeşîne, 반복자리, 토큰[시작점[첫값] + 반복자리]);
+            if (dirêjahî[첫값] > 255) return -36;
+            for (int 반복자리 = 0; 반복자리 < dirêjahî[첫값]; 반복자리++) 보드.인수바이트(첫값 - Bimeşîne, 반복자리, 토큰[시작점[첫값] + 반복자리]);
         }
         return 번호 == -2 ? 보드.리눅스파일실행() : 번호 < 0 ? 보드.사용자파일실행() : 보드.사용자실행(번호);
     }
@@ -145,8 +145,8 @@ public final class 명령해석기 {
             else { 보드.인수바이트(0, 자리++, 0xe0 | (글자 >> 12)); 보드.인수바이트(0, 자리++, 0x80 | ((글자 >> 6) & 63)); 보드.인수바이트(0, 자리++, 0x80 | (글자 & 63)); }
         }
         for (int 순번 = 1; 순번 < 토큰수; 순번++) {
-            if (길이[순번] > 255) return -36;
-            for (int 글자 = 0; 글자 < 길이[순번]; 글자++) 보드.인수바이트(순번, 글자, 토큰[시작점[순번] + 글자]);
+            if (dirêjahî[순번] > 255) return -36;
+            for (int 글자 = 0; 글자 < dirêjahî[순번]; 글자++) 보드.인수바이트(순번, 글자, 토큰[시작점[순번] + 글자]);
         }
         return 보드.사용자실행(12);
     }
@@ -164,7 +164,7 @@ public final class 명령해석기 {
         for (int 반복자리 = 0; 반복자리 < 인수.length(); 반복자리++) 보드.인수바이트(0, 반복자리, 인수.charAt(반복자리));
         return 보드.사용자실행(번호);
     }
-    static void 글바이트(int Pel, int 값) { 기억파일.Binivîse(Pel, 값); }
+    static void 글바이트(int Pel, int Nirx) { 기억파일.Binivîse(Pel, Nirx); }
     static void 정적파일(String Nav, String 내용) {
         // 꾸러미 파일명은 ASCII. Pel 내용은 UTF-8로 저장한다.
         기억파일.경로시작(Nav.length());
@@ -218,14 +218,14 @@ public final class 명령해석기 {
     }
     static void 도움말() {
         체계도구.도움말();
-        단말.Binivîse("sshd / 보안셸 start|stop|status: SSH :22 (user, 장치별 암호)\n");
-        단말.Binivîse("vncd / 원격화면 start|stop|status: VNC :5900 (장치별 암호)\n");
+        단말.Binivîse("sshd / 보안셸 start|stop|status: SSH :22 (user, 장치별 Şîfre)\n");
+        단말.Binivîse("vncd / 원격화면 start|stop|status: VNC :5900 (장치별 Şîfre)\n");
         단말.Binivîse("SSH는 기존 콘솔 공유. RDP 서버는 아직 지원하지 않습니다.\n");
         단말.Binivîse("help info pwd cd ls mkdir rmdir touch cp mv rm cat edit vi echo clear\n");
         단말.Binivîse("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.Binivîse("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.Binivîse("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.Binivîse("모서리 + 왼쪽 버튼 끌기: Termînal Mezinahî 변경; terminal size: 열/행\n");
+        단말.Binivîse("모서리 + Çep 버튼 끌기: Termînal Mezinahî 변경; terminal size: 열/행\n");
         단말.Binivîse("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.Binivîse("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.Binivîse("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -271,7 +271,7 @@ public final class 명령해석기 {
             if (처리값 >= 0) 처리값 = 기억파일.경로목록(); if (처리값 < 0) Çewtî(처리값);
         }
         else if (같음(0, "mkdir") || 같음(0, "rmdir") || 같음(0, "touch")) 셸도구.파일일(같음(0, "mkdir") ? "mkdir" : 같음(0, "rmdir") ? "rmdir" : "touch");
-        else if (같음(0, "cp") || 같음(0, "mv")) 셸도구.복사(같음(0, "mv"));
+        else if (같음(0, "cp") || 같음(0, "mv")) 셸도구.Kopîkirin(같음(0, "mv"));
         else if (같음(0, "cat")) 셸도구.보기();
         else if (같음(0, "wc")) 셸도구.세기();
         else if (같음(0, "grep")) 셸도구.찾기();
@@ -291,7 +291,7 @@ public final class 명령해석기 {
             else if (보드.Termînal(2) != 0) Termînal(true);
             else 단말.Binivîse("Use Ctrl+A then X to stop QEMU.\n");
         }
-        else if (같음(0, "edit")) 편집();
+        else if (같음(0, "edit")) Sererastkirin();
         else if (같음(0, "load") || 같음(0, "hex")) 이진입출력(같음(0, "load"));
         else if (같음(0, "rm")) {
             if (토큰수 < 2) { 결과 = 2; 단말.Binivîse("사용법: rm Pel...\n"); }
@@ -299,17 +299,17 @@ public final class 명령해석기 {
         }
         else if (같음(0, "echo")) {
             int 시작자리 = 같음(1, "-n") ? 2 : 1;
-            for (int 첫값 = 시작자리; 첫값 < 토큰수; 첫값++) { if (첫값 > 시작자리) 단말.문자(32); for (int 반복자리 = 0; 반복자리 < 길이[첫값]; 반복자리++) 보드.직렬쓰기(토큰[시작점[첫값] + 반복자리]); }
+            for (int 첫값 = 시작자리; 첫값 < 토큰수; 첫값++) { if (첫값 > 시작자리) 단말.문자(32); for (int 반복자리 = 0; 반복자리 < dirêjahî[첫값]; 반복자리++) 보드.직렬쓰기(토큰[시작점[첫값] + 반복자리]); }
             if (시작자리 == 1) 단말.문자(10);
         }
         else if (같음(0, "clear")) 단말.Binivîse("\u001b[2J\u001b[H");
         else if (같음(0, "javac") || 같음(0, "java") || 같음(0, "python") || 같음(0, "pip")) {
-            int 처리값 = 같음(0, "pip") ? 파이썬꾸러미() : 도구(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
+            int 처리값 = 같음(0, "pip") ? 파이썬꾸러미() : Qutiya_amûran(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
             if (처리값 != -1005 && !셸문법.연결중) { 단말.Binivîse("exit "); 단말.수(처리값); 단말.문자(10); }
         }
-        else if (같음(0, "vi")) { int 처리값 = 도구(13); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
-        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = 도구(15); 결과 = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.Binivîse("exit "); 단말.수(처리값); 단말.문자(10); } }
-        else if (같음(0, "jaot")) { int 처리값 = 도구(16); 결과 = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.Binivîse("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "vi")) { int 처리값 = Qutiya_amûran(13); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
+        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = Qutiya_amûran(15); 결과 = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.Binivîse("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "jaot")) { int 처리값 = Qutiya_amûran(16); 결과 = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.Binivîse("exit "); 단말.수(처리값); 단말.문자(10); } }
         else if (같음(0, "terminal")) {
             if (같음(1, "size")) { int Mezinahî = 보드.Termînal(13); 단말.Binivîse("TERMINAL SIZE "); 단말.수(Mezinahî & 65535); 단말.문자('x'); 단말.수(Mezinahî >>> 16); 단말.문자(10); }
             else Termînal(false);
@@ -317,12 +317,12 @@ public final class 명령해석기 {
         else if (같음(0, "gui") || 같음(0, "v")) { 보드.Termînal(9); 화면마당.실행(); }
         else if (같음(0, "c")) 핵심.씨시험();
         else if (같음(0, "tasks") || 같음(0, "t")) 핵심.작업시험();
-        else if (같음(0, "g")) 핵심.화면();
+        else if (같음(0, "g")) 핵심.Monîtor();
         else if (같음(0, "selftest") || 같음(0, "u")) 핵심.사용자시험();
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = 보드.사용자실행(0); if (처리값 == 0) 단말.Binivîse("ELF DEMO PASS\n"); else Çewtî(처리값);
         }
-        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? 도구시작(-2, 2) : 도구(-1); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !셸문법.연결중) { 단말.Binivîse("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? 도구시작(-2, 2) : Qutiya_amûran(-1); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !셸문법.연결중) { 단말.Binivîse("exit "); 단말.수(처리값); 단말.문자(10); } }
         else if (같음(0, "n") || (같음(0, "net") && 같음(1, "test"))) 핵심.통신시험();
         else if (같음(0, "ftpd")) {
             if (같음(1, "start")) { int 처리값 = 보드.파일전송서비스(1); if (처리값 < 0) Çewtî(처리값); else { 단말.Binivîse("FTP listening "); 체계도구.주소쓰기(보드.망상태(0,0)); 단말.Binivîse(":21 (SLIP / anonymous / RAM)\n"); } }
@@ -331,9 +331,9 @@ public final class 명령해석기 {
         }
         else if (같음(0, "samples")) { 꾸러미.준비(); 단말.Binivîse("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
-            int 언어 = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (토큰수 != 2 || 언어 < 0) 단말.Binivîse("example java|c|python: 출력, Pel, 네트워크, 그래픽, Java Swing 창 예제\n");
-            else { int 처리값 = 예제꾸러미.설치(언어); if (처리값 < 0) { Çewtî(처리값); if (처리값 == -28) 단말.Binivîse("RAM full: remove unused files, then retry example\n"); } else 단말.Binivîse("EXAMPLES READY /example (existing files kept)\n"); }
+            int Ziman = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
+            if (토큰수 != 2 || Ziman < 0) 단말.Binivîse("example java|c|python: 출력, Pel, 네트워크, 그래픽, Java Swing 창 Mînak\n");
+            else { int 처리값 = 예제꾸러미.설치(Ziman); if (처리값 < 0) { Çewtî(처리값); if (처리값 == -28) 단말.Binivîse("RAM full: remove unused files, then retry example\n"); } else 단말.Binivîse("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {
             int 형식 = 실행형식();
@@ -346,11 +346,11 @@ public final class 명령해석기 {
     }
     public static void 실행() {
         꾸러미.준비();
-        for (int 언어 = 0; 언어 < 3; 언어++) { int 처리값 = 예제꾸러미.설치(언어); if (처리값 < 0) Çewtî(처리값); }
+        for (int Ziman = 0; Ziman < 3; Ziman++) { int 처리값 = 예제꾸러미.설치(Ziman); if (처리값 < 0) Çewtî(처리값); }
         도움말();
         while (true) {
             창세션.처리(); if (창세션.재개()) continue;
-            if (!창세션.이어읽기) 단말.Binivîse("jkoros-native> "); 줄편집.명령줄 = true; 보드.원격대기(1); int Mezinahî = 줄읽기(); 보드.원격대기(0); 줄편집.명령줄 = false;
+            if (!창세션.이어읽기) 단말.Binivîse("jkoros-native> "); 줄편집.Rêzika_Fermanê = true; 보드.원격대기(1); int Mezinahî = 줄읽기(); 보드.원격대기(0); 줄편집.Rêzika_Fermanê = false;
             if (Mezinahî == -3) continue;
             if (Mezinahî == -2) 단말.Binivîse("Ferman 해석: 명령줄이 너무 깁니다\n");
             if (Mezinahî >= 0) { 셸문법.스크립트끝 = false; 셸문법.실행(줄, 0, Mezinahî, 0); } else 셸문법.상태 = 130;

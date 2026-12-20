@@ -25,7 +25,7 @@ def Rith_ordú():
     # giniúint AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Nasc 이름만 유지한다.
     머리 = ['/* Gaeilge foinse_crann 이름과 기존 meaisín Nasc cás_VALUE. 자동 giniúint: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
-    머리 += ['#define '+새이름+' '+옛이름 for 옛이름,새이름 in sorted(nasc_tábla.items())]
+    머리 += ['#define '+Ainm_nua+' '+옛이름 for 옛이름,Ainm_nua in sorted(nasc_tábla.items())]
     머리 += ['#endif','']
     (teilgean_fréamh/'명명/기계연결이름.h').write_text('\n'.join(머리))
     Athruithe_Liosta = defaultdict(dict)
@@ -36,12 +36,12 @@ def Rith_ordú():
     déan_neamhaird_de_VALUE = []
     for Comhad,athraigh_VALUE in Athruithe_Liosta.items():
         CONAIR = Path(Comhad); 원본 = CONAIR.read_bytes(); sonraí = 원본
-        for OFFSET_VALUE,(옛이름,새이름) in sorted(athraigh_VALUE.items(),reverse=True):
+        for OFFSET_VALUE,(옛이름,Ainm_nua) in sorted(athraigh_VALUE.items(),reverse=True):
             끝 = OFFSET_VALUE+len(옛이름.encode())
             if 원본[OFFSET_VALUE:끝] != 옛이름.encode():
                 déan_neamhaird_de_VALUE.append((str(CONAIR.relative_to(teilgean_fréamh)),OFFSET_VALUE,옛이름));continue
-            sonraí = sonraí[:OFFSET_VALUE]+새이름.encode()+sonraí[끝:]
-            LOG_ró.append('{}\t{}\t{}\t{}'.format(CONAIR.relative_to(teilgean_fréamh),OFFSET_VALUE,옛이름,새이름))
+            sonraí = sonraí[:OFFSET_VALUE]+Ainm_nua.encode()+sonraí[끝:]
+            LOG_ró.append('{}\t{}\t{}\t{}'.format(CONAIR.relative_to(teilgean_fréamh),OFFSET_VALUE,옛이름,Ainm_nua))
         CONAIR.write_bytes(sonraí)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')

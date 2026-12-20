@@ -164,7 +164,7 @@ OpenJDK의 네이티브 VM도 ऑपरेटिंग_प्रणाली ABI
    표준 फायल/घडयाळ 인터페이스, चूक INDEX·C 런타임·लक्ष्य sysroot를 구현한다.
 2. **प्रत्यक्ष_डेटा 네이티브 스레드와 सिंक्रोनायझ**: pthread에 대응하는 스케줄링·TLS·뮤텍스·स्थिती_291ac971 변수,
    원자 क्रिया_मोल·मेमरी_डेटा क्रम_मोल·중단/깨우기, 신호/예외 문맥과 가드 페이지를 제공한다.
-   현재 vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
+   현재 vi/Swing의 आदान 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 लायब्ररी·TLS 또는 이식에 맞는 थीर_मोल कनॅक्ट,
    JVM 네이티브 चिन्न 해결, 영속 फायल 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
 4. **HotSpot OS हार्डवॅर_पोर्ट**: दाळचे_प्रणाली 시스템과 `src/hotspot/os`, `os_cpu`에 자체 OS/AArch64 경계를
@@ -172,14 +172,14 @@ OpenJDK의 네이티브 VM도 ऑपरेटिंग_प्रणाली ABI
    첫 पाळो_दिवचो_आदेश 목표는 `java -Xint -version`과 작은 HelloWorld다.
 5. **वर्ग_मोल_55654bf1 लायब्ररी·javac**: java.base의 JNI/फायल/네트워크/프로세스 연결과 मॉड्यूल_मोल 적재를
    구현한 फाटीं_मोल 자체 कर्नेल_मोल 안에서 `javac Hello.java`, `java Hello`를 확인한다.
-6. **GUI와 외부 네트워크**: AWT/Java2D의 विंडो·입력·फाँट_मोल 백엔드와 प्रत्यक्ष_डेटा NIC/TCP/IP를
+6. **GUI와 외부 네트워크**: AWT/Java2D의 विंडो·आदान·फाँट_मोल 백엔드와 प्रत्यक्ष_डेटा NIC/TCP/IP를
    이식한다. 현재 자체 Swing 부분집합이나 루프백 API가 OpenJDK의 구현을 대신하지 않는다.
 7. **पुनर्तपासणी_करची_5fb2b747**: 단계별 OS ABI 시험, OpenJDK jtreg 시험, GUI/한글/네트워크 부하 시험,
    प्रत्यक्ष_डेटा Pi4 검증을 수행한다. 일부 시험 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.
 
 근거가 되는 OpenJDK CODE_मोल:
 [POSIX मेमरी_डेटा·OS 구현](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/posix/os_posix.cpp),
-[Linux AArch64 OS 경계](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
+[Linux AArch64 OS शीम](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
 [Linux 스레드·신호·मेमरी_डेटा प्रक्रिया_मोल_प्रवेश](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/linux/os_linux.cpp).
 
 자체 Java AOT 자체를 OpenJDK의 Java CODE_मोल 전체를 처리하도록 확장하는 경로도 별도 개발이다.

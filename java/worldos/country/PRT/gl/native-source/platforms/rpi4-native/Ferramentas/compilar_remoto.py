@@ -22,10 +22,10 @@ def crear_remoto(Project_raíz, 번역기, Arquivo_ferramenta, Configuración, e
     Argumentos = Configuración + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', Project_raíz / 'remoto_VALOR', '-I', Saída, '-I', seguro_shell,
                     '-I', contrasinal_VALOR / 'inc', '-I', contrasinal_VALOR / 'src', '-isystem', '/usr/include/newlib']
-    def ligar_extremo(Nome, camiño_Lista, 접두):
+    def ligar_extremo(Nome, camiño_Lista, Prefixo):
         목적들 = []
         for CAMIÑO in camiño_Lista:
-            destino_VALOR = Saída / (접두 + CAMIÑO.stem + '.o')
+            destino_VALOR = Saída / (Prefixo + CAMIÑO.stem + '.o')
             executar_comando([번역기] + Argumentos + ['-c', CAMIÑO, '-o', destino_VALOR])
             목적들.append(destino_VALOR)
         with tempfile.TemporaryDirectory(dir=str(Saída)) as 임시:

@@ -103,7 +103,7 @@ def 시작():
                 while True:
                     subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',창,str(결과자료/이름)])
                     화상=Image.open(str(결과자료/이름)).convert('RGB')
-                    if all(화상.getpixel(위치)==빛 for 위치,빛 in 점들):return
+                    if all(화상.getpixel(baab)==빛 for baab,빛 in 점들):return
                     assert time.monotonic()<마감,'Remmina framebuffer did not settle: '+이름
                     time.sleep(.1)
             화상기다리기('remmina-resize-cursor.png',[

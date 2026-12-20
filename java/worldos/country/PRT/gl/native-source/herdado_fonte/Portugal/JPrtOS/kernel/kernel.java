@@ -3,7 +3,7 @@ package Portugal.JPrtOS.kernel;
 
 import Portugal.JPrtOS.기억공간.Memoria_xefe;
 import Portugal.JPrtOS.기억공간.páxina_xefe;
-import Portugal.JPrtOS.입력.입력관리자;
+import Portugal.JPrtOS.Entrada.입력관리자;
 import Portugal.JPrtOS.작업.Proceso_VALOR;
 import Portugal.JPrtOS.작업.Programador;
 import Portugal.JPrtOS.체계호출.체계호출;
@@ -12,7 +12,7 @@ import Portugal.JPrtOS.sistema_de_ficheiros.sistema_de_ficheiros;
 
 /** Java 관리 커널의 조립과 시작을 담당한다. */
 public final class kernel {
-    private final 하드웨어 dispositivo_VALOR;
+    private final hardware dispositivo_VALOR;
     private final Memoria_xefe 기억공간 = new Memoria_xefe(32 * 1024 * 1024);
     private final páxina_xefe 쪽관리 = new páxina_xefe();
     private final sistema_de_ficheiros sistema_de_ficheiros = new sistema_de_ficheiros();
@@ -21,7 +21,7 @@ public final class kernel {
     private final Proceso_VALOR 첫과정;
     private final 체계호출 체계호출;
 
-    public kernel(하드웨어 dispositivo_VALOR) {
+    public kernel(hardware dispositivo_VALOR) {
         this.dispositivo_VALOR = dispositivo_VALOR;
         첫과정 = Programador.첫과정(new 파일서술자표(sistema_de_ficheiros));
         체계호출 = new 체계호출(sistema_de_ficheiros, 쪽관리, Programador, dispositivo_VALOR, 입력관리);

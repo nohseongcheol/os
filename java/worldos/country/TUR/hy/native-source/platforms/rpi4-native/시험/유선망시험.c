@@ -23,8 +23,8 @@ int տախտակ_մեքենա_հասցե(unsigned char *հասցե){const unsign
 void netif_set_link_up(struct netif *սարք_արժեք){սարք_արժեք->flags|=NETIF_FLAG_LINK_UP;}
 void netif_set_link_down(struct netif *սարք_արժեք){սարք_արժեք->flags&=~NETIF_FLAG_LINK_UP;}
 err_t etharp_output(struct netif *սարք_արժեք,struct pbuf *전문,const ip4_addr_t *հասցե){(void)սարք_արժեք;(void)전문;(void)հասցե;return ERR_OK;}
-struct pbuf *pbuf_alloc(pbuf_layer շերտ_դասիչ,u16_t 수,pbuf_type 종류){
-    (void)շերտ_դասիչ;(void)종류;struct pbuf *տվյալ=calloc(1,sizeof(*տվյալ)+수);assert(տվյալ);տվյալ->payload=տվյալ+1;տվյալ->len=տվյալ->tot_len=수;return տվյալ;
+struct pbuf *pbuf_alloc(pbuf_layer շերտ_դասիչ,u16_t 수,pbuf_type տեսակ){
+    (void)շերտ_դասիչ;(void)տեսակ;struct pbuf *տվյալ=calloc(1,sizeof(*տվյալ)+수);assert(տվյալ);տվյալ->payload=տվյալ+1;տվյալ->len=տվյալ->tot_len=수;return տվյալ;
 }
 u8_t pbuf_free(struct pbuf *տվյալ){free(տվյալ);return 1;}
 err_t pbuf_take(struct pbuf *տվյալ,const void *원본,u16_t 수){assert(수<=տվյալ->len);memcpy(տվյալ->payload,원본,수);return ERR_OK;}
@@ -38,7 +38,7 @@ int main(void){
     assert(Պատրաստել_լարային_Ցանց(&սարք_արժեք)==ERR_OK);assert(լարային_արժեք.물리주소==1);
     assert(유선저장기(GENET_RX_DMA_CTRL)==0x20001&&유선저장기(GENET_TX_DMA_CTRL)==0x20001);
     assert(유선저장기(0x80c)==0x02010203&&유선저장기(0x810)==0x0405);
-    유선망살피기(&սարք_արժեք);assert(netif_is_link_up(&սարք_արժեք));assert(լարային_արժեք.속도==1000);
+    유선망살피기(&սարք_արժեք);assert(netif_is_link_up(&սարք_արժեք));assert(լարային_արժեք.արագություն==1000);
     լարային_արժեք.생산=լարային_արժեք.소비=65534;유선저장기(GENET_TX_DMA_CONS_INDEX(16))=65534;
     struct pbuf *전문=pbuf_alloc(PBUF_RAW,40,PBUF_RAM);memset(전문->payload,0x42,40);
     for(unsigned 순번=0;순번<3;순번++){assert(전문보내기(&սարք_արժեք,전문)==ERR_OK);유선저장기(GENET_TX_DMA_CONS_INDEX(16))=լարային_արժեք.생산;}
@@ -52,3 +52,5 @@ int main(void){
     물리작동=0;assert(물리전송(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));

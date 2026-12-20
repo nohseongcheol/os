@@ -53,7 +53,7 @@ def 시작():
     if sorted(qaujigiarli_saqqijaattiarninga['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
         raise SystemExit('640×480, 1280×720, 1920×1080 taannallarik_titiqqat 화면 시험 필요')
     if 자바검사['korean_library_sha256'] != 해시(기준/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 Utimut_atuutilik 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java 시험 Utimut_atuutilik 라이브러리가 바뀌었습니다.')
     for atiq in ('한국어통신시험','한국어예외시험'):
         if not any(Iliniku_atuutilik['name']==atiq and Iliniku_atuutilik.get('openjdk_output_equal') for Iliniku_atuutilik in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+atiq)

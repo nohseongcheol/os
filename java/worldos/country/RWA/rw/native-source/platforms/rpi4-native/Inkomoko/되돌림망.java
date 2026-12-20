@@ -59,8 +59,8 @@ public final class 되돌림망 {
         if (창구번호 < 1 || 창구번호 > 65535) return -22;
         if (Ingano < 0 || Ingano > 512) return -90;
         if (poti_agaciro[umwanya_icyinjizwa] == 0) {
-            int 결과 = 묶기(umugerekashakiro, 0x7f000001, 0);
-            if (결과 < 0) return 결과;
+            int Igisubizo = 묶기(umugerekashakiro, 0x7f000001, 0);
+            if (Igisubizo < 0) return Igisubizo;
         }
         int aho_ijya_agaciro = -1;
         for (int 후보 = 0; 후보 < 8; 후보++) if (사용[후보] != 0 && poti_agaciro[후보] == 창구번호) aho_ijya_agaciro = 후보;

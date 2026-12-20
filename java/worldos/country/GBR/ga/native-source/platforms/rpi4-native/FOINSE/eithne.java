@@ -61,18 +61,18 @@ public final class eithne {
         fíoraigh(tasc_SUM[1] == 155 && tasc_SUM[2] == 265, 23);
         단말.Scríobh("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int Ingearach_suíomh, int 너비, int 높이, int 색) {
-        for (int 세로좌표 = Ingearach_suíomh; 세로좌표 < Ingearach_suíomh + 높이; 세로좌표++)
-            for (int x_chomhordanáid = 가로; x_chomhordanáid < 가로 + 너비; x_chomhordanáid++) clár.화면점(x_chomhordanáid, 세로좌표, 색);
+    static void dronuilleog(int 가로, int Ingearach_suíomh, int leithead, int airde, int dath) {
+        for (int 세로좌표 = Ingearach_suíomh; 세로좌표 < Ingearach_suíomh + airde; 세로좌표++)
+            for (int x_chomhordanáid = 가로; x_chomhordanáid < 가로 + leithead; x_chomhordanáid++) clár.화면점(x_chomhordanáid, 세로좌표, dath);
     }
-    static void 화면() {
+    static void scáileán() {
         if (clár.화면준비() == 0) { 단말.Scríobh("FRAMEBUFFER unavailable\n"); return; }
-        사각형(0, 0, clár.화면너비(), clár.화면높이(), 0x302018);
-        사각형(40, 40, 560, 400, 0xefe8e2);
-        사각형(40, 40, 560, 40, 0x905020);
-        사각형(60, 110, 240, 140, 0x90b050);
-        사각형(320, 110, 260, 140, 0xd0a040);
-        사각형(60, 290, 520, 120, 0xd8d0c8);
+        dronuilleog(0, 0, clár.화면너비(), clár.화면높이(), 0x302018);
+        dronuilleog(40, 40, 560, 400, 0xefe8e2);
+        dronuilleog(40, 40, 560, 40, 0x905020);
+        dronuilleog(60, 110, 240, 140, 0x90b050);
+        dronuilleog(320, 110, 260, 140, 0xd0a040);
+        dronuilleog(60, 290, 520, 120, 0xd8d0c8);
         단말.Scríobh("FRAMEBUFFER PASS "); 단말.수(clár.화면너비()); 단말.문자('x');
         단말.수(clár.화면높이()); 단말.Scríobh(" RGB32 (drawing only)\n");
     }
@@ -115,7 +115,7 @@ public final class eithne {
         계산시험();
         씨시험();
         작업시험();
-        화면();
+        scáileán();
         사용자시험();
         통신시험();
         단말.Scríobh("NATIVE READY\n");

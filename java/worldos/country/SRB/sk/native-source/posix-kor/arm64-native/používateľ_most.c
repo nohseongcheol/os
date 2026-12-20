@@ -5,31 +5,31 @@
 static int kód_chyby;
 int *pk_errno_location(void) { return &kód_chyby; }
 static intptr_t 결과검사(intptr_t KR) { if (KR < 0) { kód_chyby = -KR; return -1; } return KR; }
-int pk_open(const char *path, int flags, ...) { return 결과검사(사용자호출(3, (uintptr_t)path, flags, 0, 0, 0, 0)); }
-입출력결과형 pk_read(int fd, void *p, size_t n) { return 결과검사(사용자호출(2, fd, (uintptr_t)p, n, 0, 0, 0)); }
-입출력결과형 pk_write(int fd, const void *p, size_t n) { return 결과검사(사용자호출(1, fd, (uintptr_t)p, n, 0, 0, 0)); }
+int pk_open(const char *Cesta, int otvoriť_Nastavenia, ...) { return 결과검사(사용자호출(3, (uintptr_t)Cesta, otvoriť_Nastavenia, 0, 0, 0, 0)); }
+입출력결과형 pk_read(int fd, void *údaje_pozícia, size_t n) { return 결과검사(사용자호출(2, fd, (uintptr_t)údaje_pozícia, n, 0, 0, 0)); }
+입출력결과형 pk_write(int fd, const void *údaje_pozícia, size_t n) { return 결과검사(사용자호출(1, fd, (uintptr_t)údaje_pozícia, n, 0, 0, 0)); }
 int pk_close(int fd) { return 결과검사(사용자호출(4, fd, 0, 0, 0, 0, 0)); }
-Súbor_Posun_Typ pk_lseek(int fd, Súbor_Posun_Typ offset, int origin) { return 결과검사(사용자호출(5, fd, offset, origin, 0, 0, 0)); }
-int pk_unlink(const char *path) { return 결과검사(사용자호출(11, (uintptr_t)path, 0, 0, 0, 0, 0)); }
-int pk_ftruncate(int fd, Súbor_Posun_Typ size) { return 결과검사(사용자호출(10, fd, size, 0, 0, 0, 0)); }
+Súbor_Posun_Typ pk_lseek(int fd, Súbor_Posun_Typ Posun_VALUE, int origin) { return 결과검사(사용자호출(5, fd, Posun_VALUE, origin, 0, 0, 0)); }
+int pk_unlink(const char *Cesta) { return 결과검사(사용자호출(11, (uintptr_t)Cesta, 0, 0, 0, 0, 0)); }
+int pk_ftruncate(int fd, Súbor_Posun_Typ Veľkosť) { return 결과검사(사용자호출(10, fd, Veľkosť, 0, 0, 0, 0)); }
 int pk_fsync(int fd) { return 결과검사(사용자호출(12, fd, 0, 0, 0, 0, 0)); }
 int pk_size(int fd) { return 결과검사(사용자호출(9, fd, 0, 0, 0, 0, 0)); }
-int pk_socket(int domain, int type, int protocol) { return 결과검사(사용자호출(32, domain, type, protocol, 0, 0, 0)); }
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return 결과검사(사용자호출(33, fd, (uintptr_t)address, length, 0, 0, 0));
+int pk_socket(int adresa_séria, int type, int prenos_protokol) { return 결과검사(사용자호출(32, adresa_séria, type, prenos_protokol, 0, 0, 0)); }
+int pk_bind(int fd, const struct pk_sockaddr *adresa, pk_socklen_t dĺžka_VALUE) {
+    return 결과검사(사용자호출(33, fd, (uintptr_t)adresa, dĺžka_VALUE, 0, 0, 0));
 }
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return 결과검사(사용자호출(34, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, length));
+intptr_t pk_sendto(int fd, const void *údaje, size_t Byte_COUNT, int Nastavenia, const struct pk_sockaddr *adresa, pk_socklen_t dĺžka_VALUE) {
+    return 결과검사(사용자호출(34, fd, (uintptr_t)údaje, Byte_COUNT, Nastavenia, (uintptr_t)adresa, dĺžka_VALUE));
 }
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return 결과검사(사용자호출(35, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, (uintptr_t)length));
+intptr_t pk_recvfrom(int fd, void *údaje, size_t Byte_COUNT, int Nastavenia, struct pk_sockaddr *adresa, pk_socklen_t *dĺžka_VALUE) {
+    return 결과검사(사용자호출(35, fd, (uintptr_t)údaje, Byte_COUNT, Nastavenia, (uintptr_t)adresa, (uintptr_t)dĺžka_VALUE));
 }
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return 결과검사(사용자호출(36, fd, (uintptr_t)address, (uintptr_t)length, 0, 0, 0));
+int pk_getsockname(int fd, struct pk_sockaddr *adresa, pk_socklen_t *dĺžka_VALUE) {
+    return 결과검사(사용자호출(36, fd, (uintptr_t)adresa, (uintptr_t)dĺžka_VALUE, 0, 0, 0));
 }
-int pk_connect(int fd,const struct pk_sockaddr *address,pk_socklen_t length){return 결과검사(사용자호출(37,fd,(uintptr_t)address,length,0,0,0));}
-int pk_listen(int fd,int backlog){return 결과검사(사용자호출(38,fd,backlog,0,0,0,0));}
-int pk_accept(int fd,struct pk_sockaddr *address,pk_socklen_t *length){return 결과검사(사용자호출(39,fd,(uintptr_t)address,(uintptr_t)length,0,0,0));}
+int pk_connect(int fd,const struct pk_sockaddr *adresa,pk_socklen_t dĺžka_VALUE){return 결과검사(사용자호출(37,fd,(uintptr_t)adresa,dĺžka_VALUE,0,0,0));}
+int pk_listen(int fd,int Čakám_COUNT){return 결과검사(사용자호출(38,fd,Čakám_COUNT,0,0,0,0));}
+int pk_accept(int fd,struct pk_sockaddr *adresa,pk_socklen_t *dĺžka_VALUE){return 결과검사(사용자호출(39,fd,(uintptr_t)adresa,(uintptr_t)dĺžka_VALUE,0,0,0));}
 
 /* Slovenský 공개 함수의 skutočný_údaje EL0 구현. 구조체는 SVC에서 inštancia_VALUE·검증한다. */
 int Create_účastník(int adresa_séria,int 통신방식,int prenos_protokol) {
@@ -62,7 +62,7 @@ int otvoriť_Súbor(const char *Cesta,int metóda_MODE,...) { return 결과검�
 입출력결과형 파일자료읽기(int Súbor,void *údaje,size_t položka_COUNT) { return 결과검사(사용자호출(2,Súbor,(uintptr_t)údaje,položka_COUNT,0,0,0)); }
 입출력결과형 zapísať_Súbor_údaje(int Súbor,const void *údaje,size_t položka_COUNT) { return 결과검사(사용자호출(1,Súbor,(uintptr_t)údaje,položka_COUNT,0,0,0)); }
 int Zavrieť_Súbor(int Súbor) { return 결과검사(사용자호출(4,Súbor,0,0,0,0,0)); }
-Súbor_Posun_Typ hľadať_Súbor(int Súbor,Súbor_Posun_Typ 거리,int akcia_koreň) { return 결과검사(사용자호출(5,Súbor,거리,akcia_koreň,0,0,0)); }
+Súbor_Posun_Typ hľadať_Súbor(int Súbor,Súbor_Posun_Typ vzdialenosť,int akcia_koreň) { return 결과검사(사용자호출(5,Súbor,vzdialenosť,akcia_koreň,0,0,0)); }
 int odobrať_Súbor_položka_názov(const char *Cesta) { return 결과검사(사용자호출(11,(uintptr_t)Cesta,0,0,0,0,0)); }
 int množina_Súbor_dĺžka(int Súbor,Súbor_Posun_Typ Veľkosť) { return 결과검사(사용자호출(10,Súbor,Veľkosť,0,0,0,0)); }
 int potvrdenie_ukladací_priestor_súborov(int Súbor) { return 결과검사(사용자호출(12,Súbor,0,0,0,0,0)); }

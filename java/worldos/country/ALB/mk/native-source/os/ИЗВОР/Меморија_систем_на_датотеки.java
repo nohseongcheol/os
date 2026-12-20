@@ -56,13 +56,13 @@ public final class Меморија_систем_на_датотеки {
             : "임시 Датотека 8칸, 파일당 16384바이트; 다시 시작하면 사라짐\n");
     }
 
-    static void Команда(int[] 입력, int Изврши_2, int должина_VALUE, int Дејство) {
-        while (Изврши_2 < должина_VALUE && 입력[Изврши_2] == ' ') Изврши_2++;
+    static void Команда(int[] внос, int Изврши_2, int должина_VALUE, int Дејство) {
+        while (Изврши_2 < должина_VALUE && внос[Изврши_2] == ' ') Изврши_2++;
         int 끝 = должина_VALUE;
-        while (끝 > Изврши_2 && 입력[끝 - 1] == ' ') 끝--;
+        while (끝 > Изврши_2 && внос[끝 - 1] == ' ') 끝--;
         int 수 = 끝 - Изврши_2;
         if (수 < 1 || 수 > 63) { СМС_Терминал.Запиши("올바르지 않은 Датотека Име\n"); return; }
-        for (int отвор_внес = 0; отвор_внес < 64; отвор_внес++) Име[отвор_внес] = отвор_внес < 수 ? 입력[Изврши_2 + отвор_внес] : 0;
+        for (int отвор_внес = 0; отвор_внес < 64; отвор_внес++) Име[отвор_внес] = отвор_внес < 수 ? внос[Изврши_2 + отвор_внес] : 0;
         int INDEX = FIND_внес(Име, 수);
         if (INDEX == -22) { СМС_Терминал.Запиши("올바르지 않은 Датотека Име\n"); return; }
         if (Дејство == 0) {
@@ -76,16 +76,16 @@ public final class Меморија_систем_на_датотеки {
         } else { 이름들[INDEX * 64] = 0; големина_Список[INDEX] = 0; СМС_Терминал.Запиши("파일을 지웠습니다\n"); }
     }
 
-    static boolean информатичка_технологија_EXACT(int[] 입력, int должина_VALUE, String 문구) {
+    static boolean информатичка_технологија_EXACT(int[] внос, int должина_VALUE, String 문구) {
         if (должина_VALUE != 문구.length()) return false;
-        for (int отвор_внес = 0; отвор_внес < должина_VALUE; отвор_внес++) if (입력[отвор_внес] != 문구.charAt(отвор_внес)) return false;
+        for (int отвор_внес = 0; отвор_внес < должина_VALUE; отвор_внес++) if (внос[отвор_внес] != 문구.charAt(отвор_внес)) return false;
         return true;
     }
 
-    static void 편집줄(int[] 입력, int должина_VALUE, boolean ред_прелевање) {
-        if (информатичка_технологија_EXACT(입력, должина_VALUE, ".cancel")) {
+    static void 편집줄(int[] внос, int должина_VALUE, boolean ред_прелевање) {
+        if (информатичка_технологија_EXACT(внос, должина_VALUE, ".cancel")) {
             편집중 = false; СМС_Терминал.Запиши("취소했습니다. 원래 파일은 그대로입니다\n");
-        } else if (информатичка_технологија_EXACT(입력, должина_VALUE, ".save")) {
+        } else if (информатичка_технологија_EXACT(внос, должина_VALUE, ".save")) {
             편집중 = false;
             if (прелевање_VALUE) { СМС_Терминал.Запиши("입력이 너무 깁니다. 원래 파일은 그대로입니다\n"); return; }
             int 수 = 0;
@@ -95,19 +95,19 @@ public final class Меморија_систем_на_датотеки {
             СМС_Терминал.수쓰기(мерка); СМС_Терминал.문자(10);
         } else if (ред_прелевање || должина_VALUE + 1 > 최대크기 - уреди_големина) прелевање_VALUE = true;
         else {
-            for (int 수 = 0; 수 < должина_VALUE; 수++) уреди_VALUE[уреди_големина++] = 입력[수];
+            for (int 수 = 0; 수 < должина_VALUE; 수++) уреди_VALUE[уреди_големина++] = внос[수];
             уреди_VALUE[уреди_големина++] = 10;
         }
     }
 
-    static void 예제(String Датотека, String Содржина_VALUE) {
+    static void пример(String Датотека, String Содржина_VALUE) {
         for (int 수 = 0; 수 < 64; 수++) Име[수] = 수 < Датотека.length() ? Датотека.charAt(수) : 0;
         for (int 수 = 0; 수 < Содржина_VALUE.length(); 수++) уреди_VALUE[수] = Содржина_VALUE.charAt(수);
         Store_VALUE(Име, Датотека.length(), уреди_VALUE, Содржина_VALUE.length());
     }
 
     static void Подготви() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        пример("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int Група_VALUE = уред_VALUE.자바파일묶음(), Големина = уред_VALUE.자바파일묶음크기();
         if (Големина < 8 || 실행관리.수(Група_VALUE) != 0x464a4b4a) { СМС_Терминал.Запиши("올바르지 않은 Java Датотека Група_VALUE\n"); return; }
         int ставка_COUNT = 실행관리.수(Група_VALUE + 4);

@@ -11,7 +11,7 @@ import subprocess
 import tarfile
 import tempfile
 from စက်မောင်း import စီမံကိန်းအမြစ်
-from COSL배포 import စက်ဖိုင်ထုပ်ပိုး
+from COSLဖြန့်ချိမှု import စက်ဖိုင်ထုပ်ပိုး
 
 
 def 해시계산(လမ်း):

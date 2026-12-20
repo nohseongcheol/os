@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 최대 크기/홀수 길이 데이터그램으로 실제 RTL8139 수신 고리 순환을 시험한다. */
+/** 최대 Покшолма/홀수 길이 데이터그램으로 실제 RTL8139 수신 고리 순환을 시험한다. */
 public final class 통신반복 {
     public static int 시작() {
         if (사용자.인수개수() != 1) { 사용자.쓰기("Usage: run stress PORT\n"); return 2; }

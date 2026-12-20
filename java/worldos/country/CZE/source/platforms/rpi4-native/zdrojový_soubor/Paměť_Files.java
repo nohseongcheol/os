@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** RAM název_souboru 64개, 파일당 16384바이트, popisovač_položka 16개. 모든 data/정책은 Java에 있다.
  * 호출 도중 양보하지 않으므로 현재의 단일 코어 협력식 작업 사이에서 원자적이다.
- * 디스크 저장이나 POSIX 전체 구현을 뜻하지 않는다. 음수 반환은 chyba 번호다.
+ * 디스크 저장이나 POSIX 전체 구현을 뜻하지 않는다. Záporné 반환은 chyba 번호다.
  */
 public final class Paměť_Files {
     static final int Soubor_POČET = 64;
@@ -37,19 +37,19 @@ public final class Paměť_Files {
         cesta_2[INDEX] = HODNOTA; return 0;
     }
     static int NAJÍT_položka() {
-        for (int Soubor_INDEX = 0; Soubor_INDEX < Soubor_POČET; Soubor_INDEX++) if (이름길이[Soubor_INDEX] > 0 && 이름길이[Soubor_INDEX] == Canonical_délka && 접두(Název, Soubor_INDEX * 64, 이름길이[Soubor_INDEX], Canonical_HODNOTA, Canonical_délka)) return Soubor_INDEX;
+        for (int Soubor_INDEX = 0; Soubor_INDEX < Soubor_POČET; Soubor_INDEX++) if (이름길이[Soubor_INDEX] > 0 && 이름길이[Soubor_INDEX] == Canonical_délka && Prefix(Název, Soubor_INDEX * 64, 이름길이[Soubor_INDEX], Canonical_HODNOTA, Canonical_délka)) return Soubor_INDEX;
         return -1;
     }
-    public static int Otevřít(int 플래그) {
-        if (cesta_délka == 0 || (플래그 & ~0x6c3) != 0 || (플래그 & 3) == 3) return -22;
+    public static int Otevřít(int Příznaky) {
+        if (cesta_délka == 0 || (Příznaky & ~0x6c3) != 0 || (Příznaky & 3) == 3) return -22;
         for (int Loop_INDEX = 0; Loop_INDEX < cesta_délka; Loop_INDEX++) if (cesta_2[Loop_INDEX] == 0) return -22;
-        if ((플래그 & 0x200) != 0 && (플래그 & 3) == 0) return -22;
+        if ((Příznaky & 0x200) != 0 && (Příznaky & 3) == 0) return -22;
         int VÝSLEDEK = normalizovat_HODNOTA(); if (VÝSLEDEK < 0) return VÝSLEDEK;
         if (NAJÍT_Adresář(Canonical_délka) >= 0) return -21;
         VÝSLEDEK = šek_nadřazený(); if (VÝSLEDEK < 0) return VÝSLEDEK;
         int název_souboru = NAJÍT_položka();
-        if (název_souboru >= 0 && (플래그 & 0xc0) == 0xc0) return -17;
-        if (název_souboru < 0 && (플래그 & 0x40) == 0) return -2;
+        if (název_souboru >= 0 && (Příznaky & 0xc0) == 0xc0) return -17;
+        if (název_souboru < 0 && (Příznaky & 0x40) == 0) return -2;
         int popisovač_položka = -1;
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) if (použít_HODNOTA[Loop_INDEX] == 0) { popisovač_položka = Loop_INDEX; break; }
         if (popisovač_položka < 0) return -24;
@@ -60,8 +60,8 @@ public final class Paměť_Files {
             for (int Loop_INDEX = 0; Loop_INDEX < Canonical_délka; Loop_INDEX++) Název[název_souboru * 64 + Loop_INDEX] = Canonical_HODNOTA[Loop_INDEX];
             délka_HODNOTA[název_souboru] = 0;
         }
-        if ((플래그 & 0x200) != 0) délka_HODNOTA[název_souboru] = 0;
-        použít_HODNOTA[popisovač_položka] = 1; cílová_úroveň[popisovač_položka] = název_souboru; pozice[popisovač_položka] = 0; metoda_MODE[popisovač_položka] = 플래그;
+        if ((Příznaky & 0x200) != 0) délka_HODNOTA[název_souboru] = 0;
+        použít_HODNOTA[popisovač_položka] = 1; cílová_úroveň[popisovač_položka] = název_souboru; pozice[popisovač_položka] = 0; metoda_MODE[popisovač_položka] = Příznaky;
         odkaz_POČET[název_souboru]++;
         return popisovač_položka + 3;
     }
@@ -86,11 +86,11 @@ public final class Paměť_Files {
         if (délka_HODNOTA[název_souboru] < pozice[přihrádka_položka]) délka_HODNOTA[název_souboru] = pozice[přihrádka_položka];
         return 1;
     }
-    public static int hledat_pozice(int popisovač_položka, int 거리, int akce_kořen) {
+    public static int hledat_pozice(int popisovač_položka, int vzdálenost, int akce_kořen) {
         int přihrádka_položka = ověřit(popisovač_položka);
         if (přihrádka_položka < 0) return -9;
-        if (akce_kořen < 0 || akce_kořen > 2 || 거리 < -16384 || 거리 > 16384) return -22;
-        int 새위치 = 거리 + (akce_kořen == 0 ? 0 : akce_kořen == 1 ? pozice[přihrádka_položka] : délka_HODNOTA[cílová_úroveň[přihrádka_položka]]);
+        if (akce_kořen < 0 || akce_kořen > 2 || vzdálenost < -16384 || vzdálenost > 16384) return -22;
+        int 새위치 = vzdálenost + (akce_kořen == 0 ? 0 : akce_kořen == 1 ? pozice[přihrádka_položka] : délka_HODNOTA[cílová_úroveň[přihrádka_položka]]);
         if (새위치 < 0 || 새위치 > 16384) return -22;
         pozice[přihrádka_položka] = 새위치; return 새위치;
     }
@@ -133,7 +133,7 @@ public final class Paměť_Files {
     public static int 공개파일크기(int INDEX) { return INDEX >= 0 && INDEX < Soubor_POČET ? délka_HODNOTA[INDEX] : -22; }
     static int[] Canonical_HODNOTA = new int[64], dobrá_zboží = new int[64], Adresář_název = new int[16 * 64], Adresář_délka = new int[16];
     static int Canonical_délka, dobrá_délka;
-    static boolean 접두(int[] 이름들, int Spustit_2, int cesta_HODNOTA, int[] přední_fotoaparát_HODNOTA, int řádkování_cesta) {
+    static boolean Prefix(int[] 이름들, int Spustit_2, int cesta_HODNOTA, int[] přední_fotoaparát_HODNOTA, int řádkování_cesta) {
         if (cesta_HODNOTA < řádkování_cesta) return false;
         for (int Loop_INDEX = 0; Loop_INDEX < řádkování_cesta; Loop_INDEX++) if (이름들[Spustit_2 + Loop_INDEX] != přední_fotoaparát_HODNOTA[Loop_INDEX]) return false;
         return true;
@@ -160,7 +160,7 @@ public final class Paměť_Files {
     }
     static int NAJÍT_Adresář(int položka_POČET) {
         if (položka_POČET == 0) return 0;
-        for (int Loop_INDEX = 1; Loop_INDEX < 16; Loop_INDEX++) if (Adresář_délka[Loop_INDEX] == položka_POČET && 접두(Adresář_název, Loop_INDEX * 64, položka_POČET, Canonical_HODNOTA, položka_POČET)) return Loop_INDEX;
+        for (int Loop_INDEX = 1; Loop_INDEX < 16; Loop_INDEX++) if (Adresář_délka[Loop_INDEX] == položka_POČET && Prefix(Adresář_název, Loop_INDEX * 64, položka_POČET, Canonical_HODNOTA, položka_POČET)) return Loop_INDEX;
         return -1;
     }
     static int šek_nadřazený() {
@@ -189,12 +189,12 @@ public final class Paměť_Files {
     public static int odebrat_Adresář() {
         int 처리값 = normalizovat_HODNOTA(); if (처리값 < 0) return 처리값;
         int Adresář_číslo = NAJÍT_Adresář(Canonical_délka); if (Adresář_číslo < 0) return -2; if (Adresář_číslo == 0) return -16;
-        if (dobrá_délka == Canonical_délka && 접두(dobrá_zboží, 0, dobrá_délka, Canonical_HODNOTA, Canonical_délka)) return -16;
+        if (dobrá_délka == Canonical_délka && Prefix(dobrá_zboží, 0, dobrá_délka, Canonical_HODNOTA, Canonical_délka)) return -16;
         for (int Loop_INDEX = 0; Loop_INDEX < Soubor_POČET; Loop_INDEX++) {
-            if (이름길이[Loop_INDEX] > Canonical_délka && 접두(Název, Loop_INDEX * 64, 이름길이[Loop_INDEX], Canonical_HODNOTA, Canonical_délka) && Název[Loop_INDEX * 64 + Canonical_délka] == '/') return -39;
+            if (이름길이[Loop_INDEX] > Canonical_délka && Prefix(Název, Loop_INDEX * 64, 이름길이[Loop_INDEX], Canonical_HODNOTA, Canonical_délka) && Název[Loop_INDEX * 64 + Canonical_délka] == '/') return -39;
         }
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) {
-            if (Adresář_délka[Loop_INDEX] > Canonical_délka && 접두(Adresář_název, Loop_INDEX * 64, Adresář_délka[Loop_INDEX], Canonical_HODNOTA, Canonical_délka) && Adresář_název[Loop_INDEX * 64 + Canonical_délka] == '/') return -39;
+            if (Adresář_délka[Loop_INDEX] > Canonical_délka && Prefix(Adresář_název, Loop_INDEX * 64, Adresář_délka[Loop_INDEX], Canonical_HODNOTA, Canonical_délka) && Adresář_název[Loop_INDEX * 64 + Canonical_délka] == '/') return -39;
         }
         Adresář_délka[Adresář_číslo] = 0; return 0;
     }
@@ -208,27 +208,27 @@ public final class Paměť_Files {
         이름길이[원본번호] = Canonical_délka; for (int Loop_INDEX = 0; Loop_INDEX < Canonical_délka; Loop_INDEX++) Název[원본번호 * 64 + Loop_INDEX] = Canonical_HODNOTA[Loop_INDEX]; return 0;
     }
     static int položka_START(int[] data_pole, int 시작점, int položka_POČET) {
-        if (!접두(data_pole, 시작점, položka_POČET, Canonical_HODNOTA, Canonical_délka)) return -1;
+        if (!Prefix(data_pole, 시작점, položka_POČET, Canonical_HODNOTA, Canonical_délka)) return -1;
         int START_pozice = Canonical_délka;
         if (START_pozice > 0) { if (položka_POČET <= START_pozice || data_pole[시작점 + START_pozice] != '/') return -1; START_pozice++; }
         if (položka_POČET <= START_pozice) return -1;
         for (int Loop_INDEX = START_pozice; Loop_INDEX < položka_POČET; Loop_INDEX++) if (data_pole[시작점 + Loop_INDEX] == '/') return -1;
         return START_pozice;
     }
-    static void dobrá_zápis() { 단말.문자('/'); for (int Loop_INDEX = 0; Loop_INDEX < dobrá_délka; Loop_INDEX++) Panel.직렬쓰기(dobrá_zboží[Loop_INDEX]); }
+    static void dobrá_zápis() { terminál.문자('/'); for (int Loop_INDEX = 0; Loop_INDEX < dobrá_délka; Loop_INDEX++) Panel.직렬쓰기(dobrá_zboží[Loop_INDEX]); }
     static int 경로목록() {
         int 처리값 = normalizovat_HODNOTA(); if (처리값 < 0) return 처리값;
         int Soubor_cílová_úroveň = NAJÍT_položka();
-        if (Soubor_cílová_úroveň >= 0) { for (int Loop_INDEX = 0; Loop_INDEX < Canonical_délka; Loop_INDEX++) Panel.직렬쓰기(Canonical_HODNOTA[Loop_INDEX]); 단말.Zápis("  "); 단말.číslo(délka_HODNOTA[Soubor_cílová_úroveň]); 단말.Zápis("bajt_HODNOTA(주기억 název_souboru)\n"); return 0; }
+        if (Soubor_cílová_úroveň >= 0) { for (int Loop_INDEX = 0; Loop_INDEX < Canonical_délka; Loop_INDEX++) Panel.직렬쓰기(Canonical_HODNOTA[Loop_INDEX]); terminál.Zápis("  "); terminál.číslo(délka_HODNOTA[Soubor_cílová_úroveň]); terminál.Zápis("bajt_HODNOTA(주기억 název_souboru)\n"); return 0; }
         if (NAJÍT_Adresář(Canonical_délka) < 0) return -2;
         for (int 뒷값 = 1; 뒷값 < 16; 뒷값++) if (Adresář_délka[뒷값] > 0) {
             int START_pozice = položka_START(Adresář_název, 뒷값 * 64, Adresář_délka[뒷값]); if (START_pozice < 0) continue;
-            for (int Loop_INDEX = START_pozice; Loop_INDEX < Adresář_délka[뒷값]; Loop_INDEX++) Panel.직렬쓰기(Adresář_název[뒷값 * 64 + Loop_INDEX]); 단말.Zápis("/\n");
+            for (int Loop_INDEX = START_pozice; Loop_INDEX < Adresář_délka[뒷값]; Loop_INDEX++) Panel.직렬쓰기(Adresář_název[뒷값 * 64 + Loop_INDEX]); terminál.Zápis("/\n");
         }
         for (int Soubor_INDEX = 0; Soubor_INDEX < Soubor_POČET; Soubor_INDEX++) if (이름길이[Soubor_INDEX] > 0) {
             int START_pozice = položka_START(Název, Soubor_INDEX * 64, 이름길이[Soubor_INDEX]); if (START_pozice < 0) continue;
             for (int Loop_INDEX = START_pozice; Loop_INDEX < 이름길이[Soubor_INDEX]; Loop_INDEX++) Panel.직렬쓰기(Název[Soubor_INDEX * 64 + Loop_INDEX]);
-            단말.Zápis("  "); 단말.číslo(délka_HODNOTA[Soubor_INDEX]); 단말.Zápis("bajt_HODNOTA(주기억 název_souboru)\n");
+            terminál.Zápis("  "); terminál.číslo(délka_HODNOTA[Soubor_INDEX]); terminál.Zápis("bajt_HODNOTA(주기억 název_souboru)\n");
         }
         return 0;
     }

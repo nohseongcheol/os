@@ -23,19 +23,19 @@ def hash_fil(STIGE):
 def 점검():
     for Namn in ('vendor/wolfssh', 'vendor/wolfssl', 'fjern_VALUE/user_settings.h'):
         if (spegle_rot / Namn).exists():
-            raise SystemExit('COSL 배포 Stopp: 이전 GPL fjern_VALUE 구현이 kjelde_tre 트리에 남아 있습니다: ' + Namn)
+            raise SystemExit('COSL Fordeling Stopp: 이전 GPL fjern_VALUE 구현이 kjelde_tre 트리에 남아 있습니다: ' + Namn)
     kabelbasert_VALUE = (spegle_rot / 'Nettverk_Stabel/kabelbasert_Nettverk.c').read_text()
     if 'BSD-2-Clause AND BSD-4-Clause' not in kabelbasert_VALUE or 'SPDX-License-Identifier: GPL' in kabelbasert_VALUE:
-        raise SystemExit('COSL 배포 Stopp: BSD GENET 구현·고지 stadfeste 필요')
+        raise SystemExit('COSL Fordeling Stopp: BSD GENET gjennomføring·고지 stadfeste 필요')
     for Namn in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
         if not (저장소 / Namn).is_file():
-            raise SystemExit('COSL 배포 고지 없음: ' + Namn)
+            raise SystemExit('COSL Fordeling 고지 없음: ' + Namn)
     symbol_VALUE = subprocess.check_output(['aarch64-linux-gnu-nm', str(spegle_rot / 'build/kernel.elf')]).decode()
     if re.search(r'\b(?:wolfSSH_|wolfSSL_|wc_[A-Z])\w*', symbol_VALUE):
-        raise SystemExit('COSL 배포 Stopp: 커널에 이전 GPL passord_VALUE/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
+        raise SystemExit('COSL Fordeling Stopp: 커널에 이전 GPL passord_VALUE/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
     for Namn in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
         if not re.search(r'\b' + Namn + r'$', symbol_VALUE, re.M):
-            raise SystemExit('COSL 대체 구현 누락: ' + Namn)
+            raise SystemExit('COSL 대체 gjennomføring 누락: ' + Namn)
     with tempfile.TemporaryDirectory(dir=str(spegle_rot / 'build')) as 임시:
         IMAGE_VALUE = Path(임시) / 'kernel.img'
         subprocess.check_call(['aarch64-linux-gnu-objcopy', '-O', 'binary', str(spegle_rot / 'build/kernel.elf'), str(IMAGE_VALUE)])
@@ -53,8 +53,8 @@ def 점검():
 
 def BIND_endepunkt():
     rapport_VALUE = 점검()
-    배포 = spegle_rot / 'dist'
-    배포.mkdir(exist_ok=True)
+    Fordeling = spegle_rot / 'dist'
+    Fordeling.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='cosl-', dir=str(spegle_rot / 'build')) as 임시:
         gruppe_VALUE = Path(임시) / 'jkoros-native-relink'
         gruppe_VALUE.mkdir()
@@ -129,13 +129,13 @@ This is a relink kit for one device image. Objects contain the same embedded dev
 key as that image. Keep personal development images and build/remote credentials
 out of public source uploads; provision appropriate images for recipients.
 ''')
-        mål = 배포 / 'jkoros-native-relink.tar.gz'
+        mål = Fordeling / 'jkoros-native-relink.tar.gz'
         임시압축 = Path(임시) / mål.name
         with tarfile.open(str(임시압축), 'w:gz') as Arkiv_VALUE:
             Arkiv_VALUE.add(str(gruppe_VALUE), arcname=gruppe_VALUE.name)
         임시압축.replace(mål)
     rapport_VALUE['relink_archive_sha256'] = hash_fil(mål)
-    (배포 / 'cosl-distribution.json').write_text(json.dumps(rapport_VALUE, ensure_ascii=False, indent=2) + '\n')
+    (Fordeling / 'cosl-distribution.json').write_text(json.dumps(rapport_VALUE, ensure_ascii=False, indent=2) + '\n')
     return mål
 
 

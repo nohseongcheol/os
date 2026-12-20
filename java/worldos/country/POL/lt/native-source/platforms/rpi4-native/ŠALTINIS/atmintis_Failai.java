@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** RAM Failas 64개, 파일당 16384바이트, 서술자 16개. 모든 duomenys/정책은 Java에 있다.
  * 호출 도중 양보하지 않으므로 현재의 단일 코어 협력식 작업 사이에서 원자적이다.
- * 디스크 저장이나 POSIX 전체 구현을 뜻하지 않는다. 음수 반환은 KLAIDA 번호다.
+ * 디스크 저장이나 POSIX 전체 구현을 뜻하지 않는다. Neigiama 반환은 KLAIDA 번호다.
  */
 public final class atmintis_Failai {
     static final int Failas_COUNT = 64;
@@ -9,7 +9,7 @@ public final class atmintis_Failai {
     static int[] 이름길이 = new int[Failas_COUNT];
     // Pack four bytes in each Java int, preserving the old content heap budget.
     static int[] Turinys_VALUE = new int[Failas_COUNT * 4096];
-    static int[] 길이 = new int[Failas_COUNT];
+    static int[] ilgis = new int[Failas_COUNT];
     static int[] nuoroda_COUNT = new int[Failas_COUNT];
     static int[] naudoti_VALUE = new int[16];
     static int[] tikslas = new int[16];
@@ -37,19 +37,19 @@ public final class atmintis_Failai {
         KELIAS[INDEX] = VALUE; return 0;
     }
     static int FIND_įrašas() {
-        for (int Failas_INDEX = 0; Failas_INDEX < Failas_COUNT; Failas_INDEX++) if (이름길이[Failas_INDEX] > 0 && 이름길이[Failas_INDEX] == 정규길이 && 접두(Pavadinimas_2, Failas_INDEX * 64, 이름길이[Failas_INDEX], 정규, 정규길이)) return Failas_INDEX;
+        for (int Failas_INDEX = 0; Failas_INDEX < Failas_COUNT; Failas_INDEX++) if (이름길이[Failas_INDEX] > 0 && 이름길이[Failas_INDEX] == 정규길이 && Priešdėlis(Pavadinimas_2, Failas_INDEX * 64, 이름길이[Failas_INDEX], 정규, 정규길이)) return Failas_INDEX;
         return -1;
     }
-    public static int Atverti(int 플래그) {
-        if (경로길이 == 0 || (플래그 & ~0x6c3) != 0 || (플래그 & 3) == 3) return -22;
+    public static int Atverti(int Požymiai) {
+        if (경로길이 == 0 || (Požymiai & ~0x6c3) != 0 || (Požymiai & 3) == 3) return -22;
         for (int Loop_INDEX = 0; Loop_INDEX < 경로길이; Loop_INDEX++) if (KELIAS[Loop_INDEX] == 0) return -22;
-        if ((플래그 & 0x200) != 0 && (플래그 & 3) == 0) return -22;
+        if ((Požymiai & 0x200) != 0 && (Požymiai & 3) == 0) return -22;
         int REZULTATAS = normalizuoti_VALUE(); if (REZULTATAS < 0) return REZULTATAS;
         if (FIND_Katalogas(정규길이) >= 0) return -21;
         REZULTATAS = čekis_pirminis(); if (REZULTATAS < 0) return REZULTATAS;
         int Failas = FIND_įrašas();
-        if (Failas >= 0 && (플래그 & 0xc0) == 0xc0) return -17;
-        if (Failas < 0 && (플래그 & 0x40) == 0) return -2;
+        if (Failas >= 0 && (Požymiai & 0xc0) == 0xc0) return -17;
+        if (Failas < 0 && (Požymiai & 0x40) == 0) return -2;
         int 서술자 = -1;
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) if (naudoti_VALUE[Loop_INDEX] == 0) { 서술자 = Loop_INDEX; break; }
         if (서술자 < 0) return -24;
@@ -58,10 +58,10 @@ public final class atmintis_Failai {
             if (Failas < 0) return -28;
             이름길이[Failas] = 정규길이;
             for (int Loop_INDEX = 0; Loop_INDEX < 정규길이; Loop_INDEX++) Pavadinimas_2[Failas * 64 + Loop_INDEX] = 정규[Loop_INDEX];
-            길이[Failas] = 0;
+            ilgis[Failas] = 0;
         }
-        if ((플래그 & 0x200) != 0) 길이[Failas] = 0;
-        naudoti_VALUE[서술자] = 1; tikslas[서술자] = Failas; Pozicija[서술자] = 0; metodas_MODE[서술자] = 플래그;
+        if ((Požymiai & 0x200) != 0) ilgis[Failas] = 0;
+        naudoti_VALUE[서술자] = 1; tikslas[서술자] = Failas; Pozicija[서술자] = 0; metodas_MODE[서술자] = Požymiai;
         nuoroda_COUNT[Failas]++;
         return 서술자 + 3;
     }
@@ -72,25 +72,25 @@ public final class atmintis_Failai {
         int 칸 = patvirtinti(서술자);
         if (칸 < 0 || (metodas_MODE[칸] & 3) == 1) return -9;
         int Failas = tikslas[칸];
-        if (Pozicija[칸] >= 길이[Failas]) return 256; // EOF와 faktinis_duomenys 0x00..0xff 구별
+        if (Pozicija[칸] >= ilgis[Failas]) return 256; // EOF와 faktinis_duomenys 0x00..0xff 구별
         return 자료읽기(Failas, Pozicija[칸]++);
     }
     public static int Rašymas(int 서술자, int VALUE) {
         int 칸 = patvirtinti(서술자);
         if (칸 < 0 || (metodas_MODE[칸] & 3) == 0) return -9;
         int Failas = tikslas[칸];
-        if ((metodas_MODE[칸] & 0x400) != 0) Pozicija[칸] = 길이[Failas];
+        if ((metodas_MODE[칸] & 0x400) != 0) Pozicija[칸] = ilgis[Failas];
         if (Pozicija[칸] >= 16384) return -28;
-        while (길이[Failas] < Pozicija[칸]) rašymas_duomenys(Failas, 길이[Failas]++, 0);
+        while (ilgis[Failas] < Pozicija[칸]) rašymas_duomenys(Failas, ilgis[Failas]++, 0);
         rašymas_duomenys(Failas, Pozicija[칸]++, VALUE);
-        if (길이[Failas] < Pozicija[칸]) 길이[Failas] = Pozicija[칸];
+        if (ilgis[Failas] < Pozicija[칸]) ilgis[Failas] = Pozicija[칸];
         return 1;
     }
-    public static int ieškoti_padėtis(int 서술자, int 거리, int Project_šaknis) {
+    public static int ieškoti_padėtis(int 서술자, int distancija, int Project_šaknis) {
         int 칸 = patvirtinti(서술자);
         if (칸 < 0) return -9;
-        if (Project_šaknis < 0 || Project_šaknis > 2 || 거리 < -16384 || 거리 > 16384) return -22;
-        int 새위치 = 거리 + (Project_šaknis == 0 ? 0 : Project_šaknis == 1 ? Pozicija[칸] : 길이[tikslas[칸]]);
+        if (Project_šaknis < 0 || Project_šaknis > 2 || distancija < -16384 || distancija > 16384) return -22;
+        int 새위치 = distancija + (Project_šaknis == 0 ? 0 : Project_šaknis == 1 ? Pozicija[칸] : ilgis[tikslas[칸]]);
         if (새위치 < 0 || 새위치 > 16384) return -22;
         Pozicija[칸] = 새위치; return 새위치;
     }
@@ -100,15 +100,15 @@ public final class atmintis_Failai {
         nuoroda_COUNT[tikslas[칸]]--; naudoti_VALUE[칸] = 0; return 0;
     }
     public static int Dydis(int 서술자) {
-        int 칸 = patvirtinti(서술자); return 칸 < 0 ? -9 : 길이[tikslas[칸]];
+        int 칸 = patvirtinti(서술자); return 칸 < 0 ? -9 : ilgis[tikslas[칸]];
     }
     public static int 길이정하기(int 서술자, int Dydis) {
         int 칸 = patvirtinti(서술자);
         if (칸 < 0 || (metodas_MODE[칸] & 3) == 0) return -9;
         if (Dydis < 0 || Dydis > 16384) return -22;
         int Failas = tikslas[칸];
-        while (길이[Failas] < Dydis) rašymas_duomenys(Failas, 길이[Failas]++, 0);
-        길이[Failas] = Dydis; return 0;
+        while (ilgis[Failas] < Dydis) rašymas_duomenys(Failas, ilgis[Failas]++, 0);
+        ilgis[Failas] = Dydis; return 0;
     }
     public static int ištrinti_įrašas() {
         if (경로길이 == 0) return -22;
@@ -130,10 +130,10 @@ public final class atmintis_Failai {
     public static int 공개이름바이트(int INDEX, int vietos_rodyklė) {
         return INDEX >= 0 && INDEX < Failas_COUNT && vietos_rodyklė >= 0 && vietos_rodyklė < 이름길이[INDEX] ? Pavadinimas_2[INDEX * 64 + vietos_rodyklė] : -22;
     }
-    public static int 공개파일크기(int INDEX) { return INDEX >= 0 && INDEX < Failas_COUNT ? 길이[INDEX] : -22; }
+    public static int 공개파일크기(int INDEX) { return INDEX >= 0 && INDEX < Failas_COUNT ? ilgis[INDEX] : -22; }
     static int[] 정규 = new int[64], dabartinis_prekė = new int[64], Katalogas_pavadinimas = new int[16 * 64], 폴더길이 = new int[16];
     static int 정규길이, 현재길이;
-    static boolean 접두(int[] 이름들, int Paleisti, int kelias_VALUE, int[] priekinis_VALUE, int eilučių_intervalas_kelias) {
+    static boolean Priešdėlis(int[] 이름들, int Paleisti, int kelias_VALUE, int[] priekinis_VALUE, int eilučių_intervalas_kelias) {
         if (kelias_VALUE < eilučių_intervalas_kelias) return false;
         for (int Loop_INDEX = 0; Loop_INDEX < eilučių_intervalas_kelias; Loop_INDEX++) if (이름들[Paleisti + Loop_INDEX] != priekinis_VALUE[Loop_INDEX]) return false;
         return true;
@@ -160,7 +160,7 @@ public final class atmintis_Failai {
     }
     static int FIND_Katalogas(int įrašas_COUNT) {
         if (įrašas_COUNT == 0) return 0;
-        for (int Loop_INDEX = 1; Loop_INDEX < 16; Loop_INDEX++) if (폴더길이[Loop_INDEX] == įrašas_COUNT && 접두(Katalogas_pavadinimas, Loop_INDEX * 64, įrašas_COUNT, 정규, įrašas_COUNT)) return Loop_INDEX;
+        for (int Loop_INDEX = 1; Loop_INDEX < 16; Loop_INDEX++) if (폴더길이[Loop_INDEX] == įrašas_COUNT && Priešdėlis(Katalogas_pavadinimas, Loop_INDEX * 64, įrašas_COUNT, 정규, įrašas_COUNT)) return Loop_INDEX;
         return -1;
     }
     static int čekis_pirminis() {
@@ -189,12 +189,12 @@ public final class atmintis_Failai {
     public static int pašalinti_Katalogas() {
         int 처리값 = normalizuoti_VALUE(); if (처리값 < 0) return 처리값;
         int Katalogas_numeris = FIND_Katalogas(정규길이); if (Katalogas_numeris < 0) return -2; if (Katalogas_numeris == 0) return -16;
-        if (현재길이 == 정규길이 && 접두(dabartinis_prekė, 0, 현재길이, 정규, 정규길이)) return -16;
+        if (현재길이 == 정규길이 && Priešdėlis(dabartinis_prekė, 0, 현재길이, 정규, 정규길이)) return -16;
         for (int Loop_INDEX = 0; Loop_INDEX < Failas_COUNT; Loop_INDEX++) {
-            if (이름길이[Loop_INDEX] > 정규길이 && 접두(Pavadinimas_2, Loop_INDEX * 64, 이름길이[Loop_INDEX], 정규, 정규길이) && Pavadinimas_2[Loop_INDEX * 64 + 정규길이] == '/') return -39;
+            if (이름길이[Loop_INDEX] > 정규길이 && Priešdėlis(Pavadinimas_2, Loop_INDEX * 64, 이름길이[Loop_INDEX], 정규, 정규길이) && Pavadinimas_2[Loop_INDEX * 64 + 정규길이] == '/') return -39;
         }
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) {
-            if (폴더길이[Loop_INDEX] > 정규길이 && 접두(Katalogas_pavadinimas, Loop_INDEX * 64, 폴더길이[Loop_INDEX], 정규, 정규길이) && Katalogas_pavadinimas[Loop_INDEX * 64 + 정규길이] == '/') return -39;
+            if (폴더길이[Loop_INDEX] > 정규길이 && Priešdėlis(Katalogas_pavadinimas, Loop_INDEX * 64, 폴더길이[Loop_INDEX], 정규, 정규길이) && Katalogas_pavadinimas[Loop_INDEX * 64 + 정규길이] == '/') return -39;
         }
         폴더길이[Katalogas_numeris] = 0; return 0;
     }
@@ -208,7 +208,7 @@ public final class atmintis_Failai {
         이름길이[원본번호] = 정규길이; for (int Loop_INDEX = 0; Loop_INDEX < 정규길이; Loop_INDEX++) Pavadinimas_2[원본번호 * 64 + Loop_INDEX] = 정규[Loop_INDEX]; return 0;
     }
     static int įrašas_Start(int[] duomenys_ARRAY, int 시작점, int įrašas_COUNT) {
-        if (!접두(duomenys_ARRAY, 시작점, įrašas_COUNT, 정규, 정규길이)) return -1;
+        if (!Priešdėlis(duomenys_ARRAY, 시작점, įrašas_COUNT, 정규, 정규길이)) return -1;
         int Start_padėtis = 정규길이;
         if (Start_padėtis > 0) { if (įrašas_COUNT <= Start_padėtis || duomenys_ARRAY[시작점 + Start_padėtis] != '/') return -1; Start_padėtis++; }
         if (įrašas_COUNT <= Start_padėtis) return -1;
@@ -219,7 +219,7 @@ public final class atmintis_Failai {
     static int 경로목록() {
         int 처리값 = normalizuoti_VALUE(); if (처리값 < 0) return 처리값;
         int Failas_tikslas = FIND_įrašas();
-        if (Failas_tikslas >= 0) { for (int Loop_INDEX = 0; Loop_INDEX < 정규길이; Loop_INDEX++) Lenta.직렬쓰기(정규[Loop_INDEX]); 단말.Rašymas("  "); 단말.numeris(길이[Failas_tikslas]); 단말.Rašymas("baitas_VALUE(주기억 Failas)\n"); return 0; }
+        if (Failas_tikslas >= 0) { for (int Loop_INDEX = 0; Loop_INDEX < 정규길이; Loop_INDEX++) Lenta.직렬쓰기(정규[Loop_INDEX]); 단말.Rašymas("  "); 단말.numeris(ilgis[Failas_tikslas]); 단말.Rašymas("baitas_VALUE(주기억 Failas)\n"); return 0; }
         if (FIND_Katalogas(정규길이) < 0) return -2;
         for (int 뒷값 = 1; 뒷값 < 16; 뒷값++) if (폴더길이[뒷값] > 0) {
             int Start_padėtis = įrašas_Start(Katalogas_pavadinimas, 뒷값 * 64, 폴더길이[뒷값]); if (Start_padėtis < 0) continue;
@@ -228,7 +228,7 @@ public final class atmintis_Failai {
         for (int Failas_INDEX = 0; Failas_INDEX < Failas_COUNT; Failas_INDEX++) if (이름길이[Failas_INDEX] > 0) {
             int Start_padėtis = įrašas_Start(Pavadinimas_2, Failas_INDEX * 64, 이름길이[Failas_INDEX]); if (Start_padėtis < 0) continue;
             for (int Loop_INDEX = Start_padėtis; Loop_INDEX < 이름길이[Failas_INDEX]; Loop_INDEX++) Lenta.직렬쓰기(Pavadinimas_2[Failas_INDEX * 64 + Loop_INDEX]);
-            단말.Rašymas("  "); 단말.numeris(길이[Failas_INDEX]); 단말.Rašymas("baitas_VALUE(주기억 Failas)\n");
+            단말.Rašymas("  "); 단말.numeris(ilgis[Failas_INDEX]); 단말.Rašymas("baitas_VALUE(주기억 Failas)\n");
         }
         return 0;
     }

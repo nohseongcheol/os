@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""стваран_подаци RFB 클라이언트로 QEMU 창의 한글/Кључ_вриједност/클립보드/마우스와 화면 전송을 검사한다."""
+"""стваран_подаци RFB 클라이언트로 QEMU 창의 한글/Кључ_вриједност/클립보드/마우스와 Екран 전송을 검사한다."""
 import hashlib
 import json
 import re
@@ -61,7 +61,7 @@ def Покрени():
             까지('한글 읽'.encode(),Помак_вриједност); 까지(b'jkoros-native> ',Помак_вриједност)
             Помак_вриједност=len(транскрипт); 글자입력('help ko\n')
             까지('한/영 Кључ_вриједност, Shift+Space 또는 F9'.encode(),Помак_вриједност); 까지(b'jkoros-native> ',Помак_вриједност)
-            Помак_вриједност=len(транскрипт); 글자입력('clear\necho "VNC 한글 입력 😀"\n'); 까지('VNC 한글 입력 😀\r\n'.encode(),Помак_вриједност)
+            Помак_вриједност=len(транскрипт); 글자입력('clear\necho "VNC 한글 Унос 😀"\n'); 까지('VNC 한글 Унос 😀\r\n'.encode(),Помак_вриједност)
             Помак_вриједност=len(транскрипт); 누름값(0xffe3); 누름값(ord('u')); 누름값(ord('u'),False); 누름값(0xffe3,False); 글자입력('echo CONTROL_OK\n'); 까지(b'\r\nCONTROL_OK\r\n',Помак_вриједност)
             # A shared clipboard is not a paste command. Require explicit Ctrl+Shift+V.
             међуспремник_вриједност='echo "залијепити_вриједност 완료"\n'.encode(); Помак_вриједност=len(транскрипт)

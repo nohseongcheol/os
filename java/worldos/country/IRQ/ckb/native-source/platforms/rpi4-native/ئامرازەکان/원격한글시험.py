@@ -103,7 +103,7 @@ def ڕادان():
                 while True:
                     subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',پەنجەرە,str(결과자료/ناو)])
                     بیتمەپ_وێنە=Image.open(str(결과자료/ناو)).convert('RGB')
-                    if all(بیتمەپ_وێنە.getpixel(위치)==빛 for 위치,빛 in 점들):return
+                    if all(بیتمەپ_وێنە.getpixel(شوێن)==빛 for شوێن,빛 in 점들):return
                     assert time.monotonic()<마감,'Remmina framebuffer did not settle: '+ناو
                     time.sleep(.1)
             화상기다리기('remmina-resize-cursor.png',[
@@ -116,10 +116,10 @@ def ڕادان():
             화상기다리기('remmina-resized.png',[
                 ((میلی_سەرناو[0]+447,میلی_سەرناو[1]+279),(39,49,64)),((가로,세로),(24,32,48))])
             if shutil.which('dpkg-query'):
-                판번호=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
+                وەشان=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
             else:
-                판번호=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
-            ڕەواکردن_ڕاپۆرت.update(passed=True,display=환경['DISPLAY'],remmina_version=판번호,
+                وەشان=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
+            ڕەواکردن_ڕاپۆرت.update(passed=True,display=환경['DISPLAY'],remmina_version=وەشان,
                 checks=['actual Remmina VNC client, isolated X display and D-Bus',
                         'English ASCII keys -> F9 -> Korean composition -> English',
                         'Shift+Space toggles with compound vowels/final splitting',

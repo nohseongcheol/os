@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""기존 Sti 호환 inngangspunkt. faktisk_data 구현: ../Verktøy/SDK_kompilere.py"""
+"""기존 Sti 호환 inngangspunkt. faktisk_data gjennomføring: ../Verktøy/SDK_kompilere.py"""
 import importlib as TA_VERDI
 import sys as operativsystem_VERDI
 from pathlib import Path as Sti
@@ -8,7 +8,7 @@ if __name__ == '__main__':
     import runpy as app_appskuff
     app_appskuff.run_module('SDK_kompilere', run_name='__main__', alter_sys=True)
 else:
-    구현 = TA_VERDI.import_module('SDK_kompilere')
+    gjennomføring = TA_VERDI.import_module('SDK_kompilere')
     tildeling_VERDI = {'compiler': 'kompilator_verktøy', 'obj': 'målfil', 'sdk': 'utviklingspakke', 'output': 'produksjon', 'main': 'Kjør_2', 'elf': 'kjørbar_fil', 'is_c': 'informasjonssystemer_C_Språk', 'parser': 'parser', 'language': 'Språk', 'work': '작업경로', 'args': 'argument_MATRISE'}
     for Forrige_vare, betalt_vare in tildeling_VERDI.items():
-        if hasattr(구현, betalt_vare): globals()[Forrige_vare] = getattr(구현, betalt_vare)
+        if hasattr(gjennomføring, betalt_vare): globals()[Forrige_vare] = getattr(gjennomføring, betalt_vare)

@@ -31,7 +31,7 @@ def проверка_път_f98b46e1(Име, инсталиране_път=True)
     if '\\' in Име or any(ord(знак_стойност) < 32 or ord(знак_стойност) == 127 for знак_стойност in Име):
         raise ValueError('잘못된 пакет ПЪТ 문자')
     if инсталиране_път and (len(('/lib/' + Име).encode()) > 63 or Име in ('Български.py', 'пакет.py')):
-        raise ValueError('пакет ПЪТ 제한 또는 стойност_по_подразбиране библиотека 충돌: ' + Име)
+        raise ValueError('пакет ПЪТ Ограничение 또는 стойност_по_подразбиране библиотека 충돌: ' + Име)
     return Име
 
 
@@ -43,7 +43,7 @@ def декомпресирам(Файл_запис_препратка_към_к�
         if ПЪТ in 파일들:
             raise ValueError('중복 пакет ПЪТ: ' + ПЪТ)
         if len(Съдържание_стойност) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + ПЪТ)
+            raise ValueError('파일당 16 KiB Ограничение 초과: ' + ПЪТ)
         Съдържание_стойност.decode('utf-8')
         파일들[ПЪТ] = Съдържание_стойност
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def декомпресирам(Файл_запис_препратка_към_к�
         with zipfile.ZipFile(io.BytesIO(данни)) as пакет:
             항목들 = пакет.infolist()
             if len(항목들) > 256 or sum(запис_стойност.file_size for запис_стойност in 항목들) > 1048576:
-                raise ValueError('Архив_стойност издание_Памет Размер 제한 초과')
+                raise ValueError('Архив_стойност издание_Памет Размер Ограничение 초과')
             случай_Списък = [запис_стойност for запис_стойност in 항목들 if запис_стойност.filename.endswith('.dist-info/WHEEL')]
             if len(случай_Списък) != 1:
                 raise ValueError('wheel случай_стойност 명세가 필요합니다.')
@@ -83,7 +83,7 @@ def декомпресирам(Файл_запис_препратка_към_к�
                 항목수 += 1
                 общо_размер += запис_стойност.size
                 if 항목수 > 256 or общо_размер > 1048576:
-                    raise ValueError('Архив_стойност издание_Памет Размер 제한 초과')
+                    raise ValueError('Архив_стойност издание_Памет Размер Ограничение 초과')
                 проверка_път_f98b46e1(запис_стойност.name, False)
                 부분들 = запис_стойност.name.split('/')
                 뿌리들.add(부분들[0])
@@ -104,10 +104,10 @@ def декомпресирам(Файл_запис_препратка_към_к�
     else:
         raise ValueError('순수 Python wheel 또는 micropython-* източник_дърво 배포형이 필요합니다.')
     if not 파일들 or len(명세들) != 1:
-        raise ValueError('소스와 배포 메타데이터가 필요합니다.')
+        raise ValueError('소스와 Разпределение 메타데이터가 필요합니다.')
     명세 = email.parser.Parser().parsestr(명세들[0])
     if анализирам_искане(명세.get('Name', ''))[0] != Име or 명세.get('Version') != версия_стойност:
-        raise ValueError('배포 메타데이터의 Име·버전 불일치')
+        raise ValueError('Разпределение 메타데이터의 Име·버전 불일치')
     if 명세.get_all('Requires-Dist') or 명세.get_all('Requires'):
         raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다. 의존성 없는 호환 꾸러미를 사용하십시오.')
     return 파일들
@@ -115,13 +115,13 @@ def декомпресирам(Файл_запис_препратка_към_к�
 
 def 웹읽기(адрес, 한도):
     if not адрес.startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-        raise ValueError('PyPI HTTPS 배포 주소만 허용합니다.')
+        raise ValueError('PyPI HTTPS Разпределение 주소만 허용합니다.')
     with urllib.request.urlopen(адрес, timeout=30) as отговор:
         if not отговор.geturl().startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-            raise ValueError('예상하지 않은 배포 адрес движа_се_стойност')
+            raise ValueError('예상하지 않은 Разпределение адрес движа_се_стойност')
         данни = отговор.read(한도 + 1)
     if len(данни) > 한도:
-        raise ValueError('배포 Файл Размер 제한 초과')
+        raise ValueError('Разпределение Файл Размер Ограничение 초과')
     return данни
 
 
@@ -150,7 +150,7 @@ class пакет_хранилище:
             регистрирам_запис = json.loads(регистрирам_път.read_text())
             данни = 배포경로.read_bytes()
             if hashlib.sha256(данни).hexdigest() != регистрирам_запис['sha256']:
-                raise ValueError('저장된 배포 파일의 SHA-256 불일치')
+                raise ValueError('저장된 Разпределение 파일의 SHA-256 불일치')
         else:
             if 자신.информационни_технологии_Офлайн:
                 raise ValueError('информационни_технологии_Офлайн 저장소에 없는 пакет: ' + искане)
@@ -162,11 +162,11 @@ class пакет_хранилище:
             if not 후보 and Име.startswith('micropython-'):
                 후보 = [запис_стойност for запис_стойност in Системна_информация['urls'] if not запис_стойност.get('yanked') and запис_стойност['filename'].endswith('.tar.gz')]
             if not 후보:
-                raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
+                raise ValueError('지원되는 순수 Python Разпределение 파일이 없습니다.')
             избор_стойност = 후보[0]
             данни = 웹읽기(избор_стойност['url'], 4194304)
             if hashlib.sha256(данни).hexdigest() != избор_стойност['digests']['sha256']:
-                raise ValueError('PyPI 배포 Файл SHA-256 불일치')
+                raise ValueError('PyPI Разпределение Файл SHA-256 불일치')
             регистрирам_запис = {'name': Име, 'version': Системна_информация['info']['version'], 'filename': избор_стойност['filename'],
                     'url': избор_стойност['url'], 'sha256': избор_стойност['digests']['sha256']}
             # 검사가 끝나기 전에는 저장하지 않는다.
@@ -185,10 +185,10 @@ class пакет_искане(socketserver.BaseRequestHandler):
         try:
             искане = bytearray()
             while b'\n' not in искане and len(искане) < 100:
-                조각 = 자신.request.recv(100 - len(искане))
-                if not 조각:
+                отломък = 자신.request.recv(100 - len(искане))
+                if not отломък:
                     return
-                искане.extend(조각)
+                искане.extend(отломък)
             if not искане.endswith(b'\n') or искане.count(b'\n') != 1:
                 raise ValueError('잘못된 пакет искане')
             отговор = 자신.server.хранилище_корен.Подготвяне(искане[:-1].decode('ascii'))
@@ -226,7 +226,7 @@ def Стартиране():
     анализатор_48ee4b1b.add_argument('--port', type=int, default=8027)
     анализатор_48ee4b1b.add_argument('--cache', type=Path, default=проект_корен/'build/pip-cache')
     анализатор_48ee4b1b.add_argument('--offline', action='store_true')
-    анализатор_48ee4b1b.add_argument('--fetch', help='изпълнявам_команда 없이 호환 배포 파일을 내려받아 검사·хранилище_стойност')
+    анализатор_48ee4b1b.add_argument('--fetch', help='изпълнявам_команда 없이 호환 Разпределение 파일을 내려받아 검사·хранилище_стойност')
     Параметри = анализатор_48ee4b1b.parse_args()
     if Параметри.fetch:
         данни = пакет_хранилище(Параметри.cache, Параметри.offline).Подготвяне(Параметри.fetch)

@@ -142,7 +142,7 @@ public final class 전체시험 {
 
     private static void 하드웨어시험(호스트하드웨어 장치) {
         장치.포트바이트쓰기(0x3f8, 0xab);
-        확인(장치.포트바이트읽기(0x3f8) == 0xab, "포트 입출력 경계");
+        확인(장치.포트바이트읽기(0x3f8) == 0xab, "포트 입출력 sing_mana");
         확인(장치.직렬기록().contains("JIndOS"), "직렬 기록");
     }
 
@@ -229,11 +229,11 @@ public final class 전체시험 {
         자료[위치 + 1] = (byte) (값 >>> 8);
     }
 
-    private static void 확인(boolean 조건, String 이름) {
+    private static void 확인(boolean 조건, String kirteN) {
         if (!조건) {
-            throw new AssertionError("실패: " + 이름);
+            throw new AssertionError("실패: " + kirteN);
         }
         통과수++;
-        System.out.println("통과: " + 이름);
+        System.out.println("통과: " + kirteN);
     }
 }

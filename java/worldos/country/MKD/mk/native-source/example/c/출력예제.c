@@ -1,2 +1,2 @@
 #include "예제규약.h"
-int main(void) { return 출력("C 출력: mk 😀\n"); }
+int main(void) { return излезен_податок("C излезен_податок: mk 😀\n"); }

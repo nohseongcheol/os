@@ -10,7 +10,7 @@ public final class tagastusliides_võrk {
     static int[] esikaamera_VALUE = new int[8];
     static int[] kaup_COUNT = new int[8];
     static int[] RECEIVED_port = new int[8];
-    static int[] 길이 = new int[32];
+    static int[] pikkus = new int[32];
     static int[] 보낸창구 = new int[32];
     static int[] andmed = new int[32 * 512];
     static int[] Edasi_VALUE = new int[512];
@@ -22,15 +22,15 @@ public final class tagastusliides_võrk {
     }
     static int 임시창구() {
         for (int 시도 = 0; 시도 < 16; 시도++) {
-            int 후보 = Edasi_osaleja++;
+            int kandidaat = Edasi_osaleja++;
             if (Edasi_osaleja > 65535) Edasi_osaleja = 49152;
-            if (!겹침(후보)) return 후보;
+            if (!겹침(kandidaat)) return kandidaat;
         }
         return -98;
     }
-    public static int avama_kirje(int regioon_VALUE, int 종류, int lepingu_väärtus) {
+    public static int avama_kirje(int regioon_VALUE, int tüüp, int lepingu_väärtus) {
         if (regioon_VALUE != 2) return -97;
-        if (종류 != 2 || (lepingu_väärtus != 0 && lepingu_väärtus != 17)) return -93;
+        if (tüüp != 2 || (lepingu_väärtus != 0 && lepingu_väärtus != 17)) return -93;
         for (int 칸 = 0; 칸 < 8; 칸++) if (kasutus_VALUE[칸] == 0) {
             kasutus_VALUE[칸] = 1; port_VALUE[칸] = 0; ADDRESS[칸] = 0; esikaamera_VALUE[칸] = 0; kaup_COUNT[칸] = 0; RECEIVED_port[칸] = 0;
             return 칸 + 32;
@@ -63,12 +63,12 @@ public final class tagastusliides_võrk {
             if (TULEMUS < 0) return TULEMUS;
         }
         int sihtkoht_VALUE = -1;
-        for (int 후보 = 0; 후보 < 8; 후보++) if (kasutus_VALUE[후보] != 0 && port_VALUE[후보] == osaleja_pordinumber) sihtkoht_VALUE = 후보;
+        for (int kandidaat = 0; kandidaat < 8; kandidaat++) if (kasutus_VALUE[kandidaat] != 0 && port_VALUE[kandidaat] == osaleja_pordinumber) sihtkoht_VALUE = kandidaat;
         if (sihtkoht_VALUE < 0) return -111;
         if (kaup_COUNT[sihtkoht_VALUE] == 4) return -11;
         int asukohaindeks = sihtkoht_VALUE * 4 + (esikaamera_VALUE[sihtkoht_VALUE] + kaup_COUNT[sihtkoht_VALUE]) % 4;
         for (int bait_VALUE = 0; bait_VALUE < Suurus; bait_VALUE++) andmed[asukohaindeks * 512 + bait_VALUE] = Edasi_VALUE[bait_VALUE];
-        길이[asukohaindeks] = Suurus; 보낸창구[asukohaindeks] = port_VALUE[칸]; kaup_COUNT[sihtkoht_VALUE]++;
+        pikkus[asukohaindeks] = Suurus; 보낸창구[asukohaindeks] = port_VALUE[칸]; kaup_COUNT[sihtkoht_VALUE]++;
         return Suurus;
     }
     public static int saama(int INDEX, int võimsus_VALUE) {
@@ -77,7 +77,7 @@ public final class tagastusliides_võrk {
         if (võimsus_VALUE < 0 || võimsus_VALUE > 512) return -22;
         if (kaup_COUNT[칸] == 0) return -11;
         int asukohaindeks = 칸 * 4 + esikaamera_VALUE[칸];
-        int Suurus = 길이[asukohaindeks] < võimsus_VALUE ? 길이[asukohaindeks] : võimsus_VALUE;
+        int Suurus = pikkus[asukohaindeks] < võimsus_VALUE ? pikkus[asukohaindeks] : võimsus_VALUE;
         for (int bait_VALUE = 0; bait_VALUE < Suurus; bait_VALUE++) Edasi_VALUE[bait_VALUE] = andmed[asukohaindeks * 512 + bait_VALUE];
         RECEIVED_port[칸] = 보낸창구[asukohaindeks]; esikaamera_VALUE[칸] = (esikaamera_VALUE[칸] + 1) % 4; kaup_COUNT[칸]--;
         return Suurus;

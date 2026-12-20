@@ -4,6 +4,6 @@ package 한국어.자체;
 /** 한국어로 bəyannamə·던지기·잡기를 할 수 있는 giriş_çıxış_istisna. */
 public class giriş_çıxış_istisna extends java.io.IOException {
     public giriş_çıxış_istisna() { super(); }
-    public giriş_çıxış_istisna(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public giriş_çıxış_istisna(String İzah) { super(İzah); }
+    public String İzah() { return getMessage(); }
 }

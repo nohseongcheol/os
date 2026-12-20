@@ -30,3 +30,7 @@ extern "C" uintptr_t 測試Cpp程式列(void) {
     if (打開檔案("../禁用值", 讀取僅用值) != -1) return 19;
     return 0;
 }
+
+extern "C" {
+extern __typeof__(測試Cpp程式列) cpp_test __attribute__((alias("測試Cpp程式列")));
+}

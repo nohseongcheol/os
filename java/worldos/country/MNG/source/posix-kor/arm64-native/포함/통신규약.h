@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* 한국어 자료형은 макро_утга 별칭이 아닌 독립된 구조체다.
- * хаяг(住所)는 도착할 곳, 갈래는 хаяг үйлдлийн_систем_утга, 전문(電文)은 경계 있는 통신 자료다. */
+ * хаяг(住所)는 도착할 곳, 갈래는 хаяг үйлдлийн_систем_утга, 전문(電文)은 хил 있는 Харилцаа 자료다. */
 enum Сүлжээ_тогтмол {
     үүл_Гэр_бүл = 2, урсгал_Сүлжээ = 1, 전문통신 = 2,
     흐름전송규약 = 6, 전문전송규약 = 17,
@@ -25,7 +25,7 @@ struct 통신주소 { uint16_t хаяг_Гэр_бүл; unsigned char хаяг_ө
 struct Интернет_хаяг_утга { uint32_t хаяг_утга; };
 struct 인터넷통신주소 {
     uint16_t хаяг_Гэр_бүл;
-    uint16_t 접속번호;
+    uint16_t Портын_дугаар;
     struct Интернет_хаяг_утга Интернет_хаяг;
     unsigned char зах_утга[8];
 };
@@ -46,14 +46,14 @@ int холбох_Сүлжээ(int 종단, const struct 통신주소 *хаяг, �
 int 통신연결기다리기(int 종단, int 대기수);
 int зөвшөөрөх_сүлжээний_холболт(int 종단, struct 통신주소 *хаяг, 통신주소길이형 *урт_утга);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
+int pk_connect(int fd, const struct pk_sockaddr *хаяг, pk_socklen_t урт_утга);
 int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_accept(int fd, struct pk_sockaddr *хаяг, pk_socklen_t *урт_утга);
+int pk_socket(int хаяг_Гэр_бүл, int type, int дамжуулах_протокол);
+int pk_bind(int fd, const struct pk_sockaddr *хаяг, pk_socklen_t урт_утга);
+intptr_t pk_sendto(int fd, const void *өгөгдөл, size_t count, int Тохиргоо, const struct pk_sockaddr *хаяг, pk_socklen_t урт_утга);
+intptr_t pk_recvfrom(int fd, void *өгөгдөл, size_t count, int Тохиргоо, struct pk_sockaddr *хаяг, pk_socklen_t *урт_утга);
+int pk_getsockname(int fd, struct pk_sockaddr *хаяг, pk_socklen_t *урт_утга);
 #ifdef __cplusplus
 }
 #endif

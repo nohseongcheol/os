@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import Portugal.JPrtOS.기억공간.Memoria_xefe;
 import Portugal.JPrtOS.기억공간.páxina_xefe;
-import Portugal.JPrtOS.입력.입력사건;
+import Portugal.JPrtOS.Entrada.입력사건;
 import Portugal.JPrtOS.작업.Proceso_VALOR;
 import Portugal.JPrtOS.체계호출.체계호출;
 import Portugal.JPrtOS.sistema_de_ficheiros.실행파일적재기;
@@ -121,12 +121,12 @@ public final class 전체시험 {
 
         실행파일적재기.IMAXE IMAXE_VALOR = new 실행파일적재기().검사(datos);
         verificar(IMAXE_VALOR.START_ENDEREZO() == 0x04001000, "ELF Executar_2 ENDEREZO");
-        verificar(IMAXE_VALOR.구역들().size() == 1 && IMAXE_VALOR.구역들().get(0).종류() == 8, "ELF 빈 datos sección_VALOR");
+        verificar(IMAXE_VALOR.구역들().size() == 1 && IMAXE_VALOR.구역들().get(0).tipo() == 8, "ELF 빈 datos sección_VALOR");
         int 서술자 = kernel_VALOR.체계호출().Abrir(kernel_VALOR.첫과정(), "시험", 체계호출.só_de_lectura_marca);
         verificar(kernel_VALOR.체계호출().Ficheiro_control(kernel_VALOR.첫과정(), 서술자, 2, 1) == 0, "executar_comando 시 Pechar Configuración");
         verificar(kernel_VALOR.체계호출().executar_comando(kernel_VALOR.첫과정(), datos, new String[] {"시험", "값"}, new String[] {"Idioma=Galego"}) == 0, "ELF executar_comando IMAXE_VALOR 적재");
         verificar(kernel_VALOR.첫과정().실행시작주소() == 0x04001000, "executar_comando Executar_2 ENDEREZO 반영");
-        verificar(kernel_VALOR.첫과정().실행인자().length == 2 && kernel_VALOR.첫과정().환경값().length == 1, "executar_comando 인자와 환경");
+        verificar(kernel_VALOR.첫과정().실행인자().length == 2 && kernel_VALOR.첫과정().환경값().length == 1, "executar_comando 인자와 Ambiente");
         verificar(!kernel_VALOR.첫과정().파일서술자().Tecnoloxía_da_información_TI_abrir(서술자), "executar_comando 시 서술자 Pechar");
         verificar(kernel_VALOR.쪽관리().바이트읽기(kernel_VALOR.첫과정().ENDEREZO_espazo(), 0x04002000) == 0, "빈 datos sección_VALOR 영 iniciar");
     }
@@ -136,13 +136,13 @@ public final class 전체시험 {
         kernel_VALOR.입력관리().쥐이동(3, -2);
         입력사건 첫사건 = kernel_VALOR.입력관리().Seguinte_evento();
         입력사건 SEGUNDO_evento = kernel_VALOR.입력관리().Seguinte_evento();
-        verificar(첫사건.사건종류() == 입력사건.종류.키누름, "자판 Evento");
+        verificar(첫사건.사건종류() == 입력사건.tipo.키누름, "자판 Evento");
         verificar(SEGUNDO_evento.첫째값() == 3 && SEGUNDO_evento.SEGUNDO_VALOR() == -2, "쥐 mover_VALOR Evento");
     }
 
     private static void 하드웨어시험(호스트하드웨어 dispositivo_VALOR) {
         dispositivo_VALOR.escribir_porto_byte(0x3f8, 0xab);
-        verificar(dispositivo_VALOR.포트바이트읽기(0x3f8) == 0xab, "포트 E_S 경계");
+        verificar(dispositivo_VALOR.포트바이트읽기(0x3f8) == 0xab, "포트 E_S fronteira");
         verificar(dispositivo_VALOR.직렬기록().contains("JPrtOS"), "직렬 LOG_fila");
     }
 

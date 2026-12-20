@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Queue;
 import Svedia.JSweOS.기억공간.쪽관리자;
-import Svedia.JSweOS.파일체계.파일서술자표;
+import Svedia.JSweOS.Systema_de_files.파일서술자표;
 
 /** 과정 식별자와 라운드로빈 준비 대기열을 관리한다. */
 public final class 배정기 {
@@ -41,28 +41,28 @@ public final class 배정기 {
     public 과정 다음과정() {
         int 검사수 = 준비대기열.size();
         for (int 번호 = 0; 번호 < 검사수; 번호++) {
-            과정 다음 = 준비대기열.poll();
-            if (다음 != null && (다음.상태() == 과정상태.준비 || 다음.상태() == 과정상태.실행)) {
-                다음.상태설정(과정상태.실행);
-                준비대기열.offer(다음);
-                return 다음;
+            과정 Sequente = 준비대기열.poll();
+            if (Sequente != null && (Sequente.상태() == 과정상태.준비 || Sequente.상태() == 과정상태.실행)) {
+                Sequente.상태설정(과정상태.실행);
+                준비대기열.offer(Sequente);
+                return Sequente;
             }
         }
         return null;
     }
 
     public int 자식기다리기(과정 부모, int 자식식별자, boolean 기다리지않음) {
-        for (과정 후보 : 과정들.values()) {
-            if (후보.부모식별자() != 부모.식별자()) {
+        for (과정 candidato : 과정들.values()) {
+            if (candidato.부모식별자() != 부모.식별자()) {
                 continue;
             }
-            if (자식식별자 > 0 && 후보.식별자() != 자식식별자) {
+            if (자식식별자 > 0 && candidato.식별자() != 자식식별자) {
                 continue;
             }
-            if (후보.상태() == 과정상태.종료) {
-                int 결과 = (후보.종료값() & 0xff) << 8;
-                과정들.remove(Integer.valueOf(후보.식별자()));
-                return 결과;
+            if (candidato.상태() == 과정상태.종료) {
+                int resultato = (candidato.종료값() & 0xff) << 8;
+                과정들.remove(Integer.valueOf(candidato.식별자()));
+                return resultato;
             }
             return 기다리지않음 ? 0 : -11;
         }

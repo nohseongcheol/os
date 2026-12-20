@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define agor_ffeil open
-#define Creu_ffeil creat
-#define 파일자료읽기 read
-#define ysgrifennu_ffeil_data write
-#define cau_ffeil close
-#define chwilio_ffeil lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define tynnu_ffeil_cofnod_enw unlink
-#define set_ffeil_hyd ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int agor_ffeil(const char *ffeil_cofnod_enw, int agor_Gosodiadau, ...);
+int Creu_ffeil(const char *ffeil_cofnod_enw, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *data, size_t beit_COUNT);
+ssize_t ysgrifennu_ffeil_data(int 파일서술자, const void *data, size_t beit_COUNT);
+int cau_ffeil(int 파일서술자);
+off_t chwilio_ffeil(int 파일서술자, off_t OFFSET_VALUE, int prosiect_gwraidd);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int tynnu_ffeil_cofnod_enw(const char *ffeil_cofnod_enw);
+int set_ffeil_hyd(int 파일서술자, off_t beit_COUNT);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *cyflwr_VALUE);
+int 파일서술자제어(int 파일서술자, int Gorchymyn, ...);
+#ifdef __cplusplus
+}
+#endif
 #define darllen_yn_unig_VALUE O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define darllen_ysgrifennu O_RDWR

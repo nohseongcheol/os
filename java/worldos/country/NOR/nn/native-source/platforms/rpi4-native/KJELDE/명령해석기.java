@@ -61,14 +61,14 @@ public final class 명령해석기 {
         int forretningsmål = STIGE(1); if (forretningsmål < 0) { FEIL(forretningsmål); return; }
         redigere_namn_lengd = lengd_VALUE[1];
         for (int Loop_INDEX = 0; Loop_INDEX < redigere_namn_lengd; Loop_INDEX++) redigere_namn[Loop_INDEX] = token_VALUE[시작점[1] + Loop_INDEX];
-        단말.Skriv("EDIT: Fil 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
+        단말.Skriv("EDIT: Fil 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(maksimum 16384바이트)\n");
         int Storleik = 0;
         while (true) {
-            단말.Skriv("edit> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Skriv("EDIT CANCELLED\n"); return; }
-            if (입력 == 1 && linje[0] == '.') break;
-            if (입력 + 1 > Redigert_Innhald.length - Storleik) { 단말.Skriv("EDIT CANCELLED: file too large\n"); return; }
-            for (int Loop_INDEX = 0; Loop_INDEX < 입력; Loop_INDEX++) Redigert_Innhald[Storleik++] = linje[Loop_INDEX];
+            단말.Skriv("edit> "); int Inndata = 줄읽기();
+            if (Inndata < 0) { 단말.Skriv("EDIT CANCELLED\n"); return; }
+            if (Inndata == 1 && linje[0] == '.') break;
+            if (Inndata + 1 > Redigert_Innhald.length - Storleik) { 단말.Skriv("EDIT CANCELLED: file too large\n"); return; }
+            for (int Loop_INDEX = 0; Loop_INDEX < Inndata; Loop_INDEX++) Redigert_Innhald[Storleik++] = linje[Loop_INDEX];
             Redigert_Innhald[Storleik++] = 10;
         }
         Minne_Filer.bane_START(redigere_namn_lengd);
@@ -103,11 +103,11 @@ public final class 명령해석기 {
         단말.Skriv("LOAD: 두 자리씩 십육진수를 입력하세요. .은 보존, Ctrl-C는 취소합니다\n");
         int Storleik = 0;
         while (true) {
-            단말.Skriv("hex> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Skriv("LOAD CANCELLED\n"); return; }
-            if (입력 == 1 && linje[0] == '.') break;
+            단말.Skriv("hex> "); int Inndata = 줄읽기();
+            if (Inndata < 0) { 단말.Skriv("LOAD CANCELLED\n"); return; }
+            if (Inndata == 1 && linje[0] == '.') break;
             int 앞 = -1;
-            for (int Loop_INDEX = 0; Loop_INDEX < 입력; Loop_INDEX++) {
+            for (int Loop_INDEX = 0; Loop_INDEX < Inndata; Loop_INDEX++) {
                 if (linje[Loop_INDEX] == 32 || linje[Loop_INDEX] == 9) continue;
                 int VALUE = heks_VALUE(linje[Loop_INDEX]);
                 if (VALUE < 0 || Storleik >= Redigert_Innhald.length) { 단말.Skriv("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.Skriv("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.Skriv("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.Skriv("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.Skriv("모서리 + 왼쪽 버튼 dra_VALUE: Terminal Storleik endre_VALUE; terminal size: COLUMN_VALUE/ROW_VALUE\n");
+        단말.Skriv("모서리 + venstre 버튼 dra_VALUE: Terminal Storleik endre_VALUE; terminal size: COLUMN_VALUE/ROW_VALUE\n");
         단말.Skriv("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.Skriv("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.Skriv("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -280,14 +280,14 @@ public final class 명령해석기 {
         else if (같음(0, "env")) grensesnitt_syntaks.환경보기();
         else if (같음(0, "export") || 같음(0, "unset")) {
             if (token_COUNT == 1) grensesnitt_syntaks.환경보기();
-            for (int Loop_INDEX = 1; Loop_INDEX < token_COUNT; Loop_INDEX++) { int 처리값 = grensesnitt_syntaks.환경설정(Loop_INDEX, 같음(0, "unset")); if (처리값 != 0) { forretningsmål = 처리값; 단말.Skriv("Kommando dele_opp_VALUE: variabel_VALUE 이름이 잘못되었거나 예약된 이름이거나 환경 공간이 가득 찼습니다\n"); } }
+            for (int Loop_INDEX = 1; Loop_INDEX < token_COUNT; Loop_INDEX++) { int 처리값 = grensesnitt_syntaks.환경설정(Loop_INDEX, 같음(0, "unset")); if (처리값 != 0) { forretningsmål = 처리값; 단말.Skriv("Kommando dele_opp_VALUE: variabel_VALUE 이름이 잘못되었거나 예약된 이름이거나 Omgivnadar 공간이 가득 찼습니다\n"); } }
         }
         else if (같음(0, "sh") || 같음(0, "source")) grensesnitt_syntaks.Utfør_fil();
         else if (같음(0, "true")) forretningsmål = 0;
         else if (같음(0, "false")) forretningsmål = 1;
         else if (같음(0, "history")) line_Redaktør.vise_LOG();
         else if (같음(0, "exit")) {
-            if (grensesnitt_syntaks.깊이 > 0) { forretningsmål = token_COUNT == 1 ? grensesnitt_syntaks.status_VALUE : grensesnitt_Verktøy.siffer_VALUE(1); if (forretningsmål < 0 || forretningsmål > 255) forretningsmål = 2; grensesnitt_syntaks.skript_avslutte = true; }
+            if (grensesnitt_syntaks.Djupn > 0) { forretningsmål = token_COUNT == 1 ? grensesnitt_syntaks.status_VALUE : grensesnitt_Verktøy.siffer_VALUE(1); if (forretningsmål < 0 || forretningsmål > 255) forretningsmål = 2; grensesnitt_syntaks.skript_avslutte = true; }
             else if (Tavle.Terminal(2) != 0) Terminal(true);
             else 단말.Skriv("Use Ctrl+A then X to stop QEMU.\n");
         }
@@ -332,7 +332,7 @@ public final class 명령해석기 {
         else if (같음(0, "samples")) { bunt.Klargjer(); 단말.Skriv("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
             int Språk = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (token_COUNT != 2 || Språk < 0) 단말.Skriv("example java|c|python: Utdata, Fil, 네트워크, 그래픽, Java Swing vindauge 예제\n");
+            if (token_COUNT != 2 || Språk < 0) 단말.Skriv("example java|c|python: Utdata, Fil, 네트워크, 그래픽, Java Swing vindauge Døme\n");
             else { int 처리값 = 예제꾸러미.installere_VALUE(Språk); if (처리값 < 0) { FEIL(처리값); if (처리값 == -28) 단말.Skriv("RAM full: remove unused files, then retry example\n"); } else 단말.Skriv("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {

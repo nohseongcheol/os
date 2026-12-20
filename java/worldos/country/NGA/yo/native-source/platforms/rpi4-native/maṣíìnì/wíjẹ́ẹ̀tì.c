@@ -74,3 +74,11 @@ int 화면호출(int Oníǹkan_nǹkan,unsigned ìṣe,int Àfidámọ̀_iye,int 
     if(이전표시||표시됨(Oníǹkan_nǹkan,너비값))보드터미널(3);return 0;
 }
 int 화면글(int Oníǹkan_nǹkan,int Àfidámọ̀_iye,const uint32_t *détà,unsigned 개수){wíjẹ́ẹ̀tì_ipò *너비값=ìdá_ìpìlẹ̀_iye(Oníǹkan_nǹkan,Àfidámọ̀_iye);if(!너비값)return -9;if(개수>127)return -22;for(unsigned 순번=0;순번<개수;순번++){unsigned ẹyọ_ọ̀rọ̀_pípàrokò=détà[순번];if(ẹyọ_ọ̀rọ̀_pípàrokò>0x10ffff||(ẹyọ_ọ̀rọ̀_pípàrokò>=0xd800&&ẹyọ_ọ̀rọ̀_pípàrokò<=0xdfff))return -22;}for(unsigned 순번=0;순번<개수;순번++)너비값->SMS[순번]=détà[순번];너비값->gígùn_iye=개수;if(표시됨(Oníǹkan_nǹkan,너비값))보드터미널(3);return 0;}
+
+extern __typeof__(화면가리킴) gui_pointer __attribute__((alias("화면가리킴")));
+extern __typeof__(화면글) gui_text __attribute__((alias("화면글")));
+extern __typeof__(화면누름) gui_key __attribute__((alias("화면누름")));
+extern __typeof__(화면다시그림) gui_redraw __attribute__((alias("화면다시그림")));
+extern __typeof__(화면보임) gui_visible __attribute__((alias("화면보임")));
+extern __typeof__(화면초기화) gui_reset __attribute__((alias("화면초기화")));
+extern __typeof__(화면호출) gui_call __attribute__((alias("화면호출")));

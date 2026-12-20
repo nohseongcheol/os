@@ -94,7 +94,7 @@ QEMU 실행기가 전달하는 수정 파일은 사용자 자료의 시스템 �
 
 설정 근거: [Fcitx의 XIM·로케일 안내](https://fcitx-im.org/wiki/Input_method_related_environment_variables/en), [xterm의 글꼴·입력기 옵션](https://invisible-island.net/xterm/manpage/xterm.html).
 
-## 시스템과 사용자 환경 분리
+## 시스템과 사용자 mourin_sahpw 분리
 
 ```text
 microSD: firmware + kernel + initramfs + immutable system
@@ -153,6 +153,6 @@ make release       # 설치 이미지 압축 및 SHA256SUMS 생성
 
 `proot`는 ptrace가 허용된 빌드 환경에서 실행한다. 패키지 검증을 끄는 옵션은 사용하지 않는다. 버전 고정 저장소의 패키지 갱신에 따라 다음 빌드 결과는 달라질 수 있으며, 배포 이미지의 실제 버전과 해시는 잠금 파일에 기록한다.
 
-시험 결과는 `build/verification/`에 있다. QEMU `virt` 시험은 같은 ARM64 사용자 환경·초기 부팅 코드·저장 구조를 검증하지만, 실제 Pi 4의 HDMI·USB·Wi-Fi·SD 드라이버 동작을 대신 검증하지 않는다. 이 저장소에 실제 Pi 4 보드를 연결한 부팅 결과는 아직 없다.
+시험 결과는 `build/verification/`에 있다. QEMU `virt` 시험은 같은 ARM64 사용자 mourin_sahpw·초기 부팅 코드·저장 구조를 검증하지만, 실제 Pi 4의 HDMI·USB·Wi-Fi·SD 드라이버 동작을 대신 검증하지 않는다. 이 저장소에 실제 Pi 4 보드를 연결한 부팅 결과는 아직 없다.
 
 배포 결과와 검증 범위는 [VERIFICATION.md](VERIFICATION.md)를 참조한다. 컴파일러의 OpenJDK 실행 파일 방식과 제약은 [컴파일러 안내](../../compiler/OpenJDK-실행파일.md)에 설명되어 있다.

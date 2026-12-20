@@ -238,3 +238,28 @@ static uint32_t 바이트순서뒤집기(uint32_t आयटम_COUNT) { return (
     for(यंत्र_Word 순번=0;순번<आयटम_COUNT;순번++){unsigned वर्ण_एनकोडिंग=원본주소[순번+1];if(वर्ण_एनकोडिंग>=0xd800&&वर्ण_एनकोडिंग<=0xdbff&&순번+1<आयटम_COUNT){unsigned 낮은값=원본주소[++순번+1];if(낮은값<0xdc00||낮은값>0xdfff)return (uint32_t)-22;वर्ण_एनकोडिंग=0x10000+((वर्ण_एनकोडिंग-0xd800)<<10)+낮은값-0xdc00;}if(प्रवेश_COUNT==127)return (uint32_t)-22;डेटा[प्रवेश_COUNT++]=वर्ण_एनकोडिंग;}
     return (uint32_t)사용자호출(21,वळखुपी_मोल,(यंत्र_Word)डेटा,प्रवेश_COUNT,0,0,0);
 }
+
+extern __typeof__(साधन_GUI) tool_gui __attribute__((alias("साधन_GUI")));
+extern __typeof__(साधन_GUI_SMS) tool_gui_text __attribute__((alias("साधन_GUI_SMS")));
+extern __typeof__(साधन_Stream) tool_stream __attribute__((alias("साधन_Stream")));
+extern __typeof__(साधन_UDP_उगडचें) tool_udp_open __attribute__((alias("साधन_UDP_उगडचें")));
+extern __typeof__(साधन_UDP_धाडचें) tool_udp_send __attribute__((alias("साधन_UDP_धाडचें")));
+extern __typeof__(साधन_UDP_धाडचें_नामो) tool_udp_send_address __attribute__((alias("साधन_UDP_धाडचें_नामो")));
+extern __typeof__(साधन_UDP_पोर्ट) tool_udp_port __attribute__((alias("साधन_UDP_पोर्ट")));
+extern __typeof__(साधन_उगडचें) tool_open __attribute__((alias("साधन_उगडचें")));
+extern __typeof__(साधन_कनॅक्ट) tool_connect __attribute__((alias("साधन_कनॅक्ट")));
+extern __typeof__(साधन_बरोवचें) tool_write __attribute__((alias("साधन_बरोवचें")));
+extern __typeof__(साधन_बरोवचें_बायट) tool_write_byte __attribute__((alias("साधन_बरोवचें_बायट")));
+extern __typeof__(साधन_युक्तीवाद) tool_argument __attribute__((alias("साधन_युक्तीवाद")));
+extern __typeof__(साधन_वर्ण) tool_character __attribute__((alias("साधन_वर्ण")));
+extern __typeof__(साधन_शेवट) tool_close __attribute__((alias("साधन_शेवट")));
+extern __typeof__(도구밀리초) tool_millis __attribute__((alias("도구밀리초")));
+extern __typeof__(도구바이트읽기) tool_read_byte __attribute__((alias("도구바이트읽기")));
+extern __typeof__(도구분류) tool_kind __attribute__((alias("도구분류")));
+extern __typeof__(도구사각형) tool_rectangle __attribute__((alias("도구사각형")));
+extern __typeof__(도구인수개수) tool_argc __attribute__((alias("도구인수개수")));
+extern __typeof__(도구읽기) tool_read __attribute__((alias("도구읽기")));
+extern __typeof__(도구전문받기) tool_udp_recv __attribute__((alias("도구전문받기")));
+extern __typeof__(도구출력) tool_print __attribute__((alias("도구출력")));
+extern __typeof__(도구화면기다리기) tool_graphics_wait __attribute__((alias("도구화면기다리기")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

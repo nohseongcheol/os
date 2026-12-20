@@ -33,15 +33,15 @@ public final class 국가실행기 {
             if (Araf_xëyma == '"') {
                 StringBuilder 결과 = new StringBuilder();
                 while (true) {
-                    char 다음 = Cosaan.charAt(위치++); if (다음 == '"') return 결과.toString();
-                    if (다음 == '\\') {
-                        다음 = Cosaan.charAt(위치++);
-                        if (다음 == 'u') { 결과.append((char)Integer.parseInt(Cosaan.substring(위치, 위치 + 4),16)); 위치 += 4; continue; }
-                        if (다음 == 'n') 다음 = '\n'; else if (다음 == 'r') 다음 = '\r'; else if (다음 == 't') 다음 = '\t';
-                        else if (다음 == 'b') 다음 = '\b'; else if (다음 == 'f') 다음 = '\f';
-                        else if (다음 != '"' && 다음 != '\\' && 다음 != '/') throw new IllegalArgumentException("문자 이스케이프 njumte");
+                    char Bi_ci_topp = Cosaan.charAt(위치++); if (Bi_ci_topp == '"') return 결과.toString();
+                    if (Bi_ci_topp == '\\') {
+                        Bi_ci_topp = Cosaan.charAt(위치++);
+                        if (Bi_ci_topp == 'u') { 결과.append((char)Integer.parseInt(Cosaan.substring(위치, 위치 + 4),16)); 위치 += 4; continue; }
+                        if (Bi_ci_topp == 'n') Bi_ci_topp = '\n'; else if (Bi_ci_topp == 'r') Bi_ci_topp = '\r'; else if (Bi_ci_topp == 't') Bi_ci_topp = '\t';
+                        else if (Bi_ci_topp == 'b') Bi_ci_topp = '\b'; else if (Bi_ci_topp == 'f') Bi_ci_topp = '\f';
+                        else if (Bi_ci_topp != '"' && Bi_ci_topp != '\\' && Bi_ci_topp != '/') throw new IllegalArgumentException("문자 이스케이프 njumte");
                     }
-                    결과.append(다음);
+                    결과.append(Bi_ci_topp);
                 }
             }
             int daw = 위치 - 1;
@@ -90,7 +90,7 @@ public final class 국가실행기 {
     public static void main(String[] 인수) throws Exception {
         if (인수.length < 1) throw new IllegalArgumentException("build, run, desktop, image, check, test-system 중 동작을 지정하세요");
         String jëf = 인수[0];
-        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(jëf)) throw new IllegalArgumentException("알 수 없는 jëf");
+        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(jëf)) throw new IllegalArgumentException("알 lim 없는 jëf");
         Path 기준 = Paths.get(System.getProperty("worldos.edition.root")).toAbsolutePath().normalize();
         Map<String,Object> Jekkal_yi = (Map<String,Object>)new 자료해석기(Files.readString(기준.resolve("native.json"),StandardCharsets.UTF_8)).읽기();
         Path Cosaan_tëralinuy_pàcc = 내부경로(기준,(String)Jekkal_yi.get("source")), xoox_xëyma = 내부경로(Cosaan_tëralinuy_pàcc,(String)Jekkal_yi.get("native"));

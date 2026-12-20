@@ -14,18 +14,18 @@ test-passwords: build
 .PHONY: test-genet
 test-genet:
 	mkdir -p build
-	clang -std=c11 -Wall -Wextra -Werror -idirafter ကွန်ရက်အလွှာစု -I vendor/lwip/src/include စမ်းသပ်မှု/유선망시험.c -o build/genet-mock-test
+	clang -std=c11 -Wall -Wextra -Werror -idirafter ကွန်ရက်အလွှာစု -I vendor/lwip/src/include စမ်းသပ်မှု/ကြိုးသုံးကွန်ရက်စမ်းသပ်.c -o build/genet-mock-test
 	build/genet-mock-test
 build:
 	$(PYTHON) ကိရိယာစု/တည်ဆောက်.py
 .PHONY: cosl-check cosl-dist test-relink
 cosl-check:
-	$(PYTHON) ကိရိယာစု/COSL배포.py check
+	$(PYTHON) ကိရိယာစု/COSLဖြန့်ချိမှု.py check
 cosl-dist: build
 	$(PYTHON) ကိရိယာစု/စက်ပုံရိပ်ဖန်တီး.py --resolution $(RESOLUTION)
 test-relink:
-	$(PYTHON) ကိရိယာစု/COSL배포.py bundle
-	$(PYTHON) ကိရိယာစု/재연결시험.py
+	$(PYTHON) ကိရိယာစု/COSLဖြန့်ချိမှု.py bundle
+	$(PYTHON) ကိရိယာစု/အဆုံးမှတ်ပြန်ချိတ်မှုစမ်းသပ်.py
 desktop: build
 	$(PYTHON) ကိရိယာစု/စက်မောင်း.py --desktop --resolution $(RESOLUTION) $(ARGS)
 test-shell: build
@@ -33,11 +33,11 @@ test-shell: build
 test-windows: build
 	$(PYTHON) ကိရိယာစု/ဝင်းများစမ်းသပ်.py
 test-swing: build
-	$(PYTHON) ကိရိယာစု/화면요소시험.py
+	$(PYTHON) ကိရိယာစု/မျက်နှာပြင်အစိတ်အပိုင်းစမ်းသပ်.py
 test-stream: build
 	$(PYTHON) ကိရိယာစု/စီးကြောင်းစမ်းသပ်.py
 test-ftp: build
-	$(PYTHON) ကိရိယာစု/파일전송시험.py
+	$(PYTHON) ကိရိယာစု/ဖိုင်ပို့လွှဲမှုစမ်းသပ်.py
 test-elf: build
 	$(PYTHON) ကိရိယာစု/ELFစမ်းသပ်.py
 test-examples: build
@@ -59,19 +59,19 @@ test: build test-compiler
 	$(PYTHON) ကိရိယာစု/အမိန့်ဝင်းစမ်းသပ်.py
 	$(PYTHON) ကိရိယာစု/အလုပ်မျက်နှာပြင်စမ်းသပ်.py
 	$(PYTHON) ကိရိယာစု/ဝင်းများစမ်းသပ်.py
-	$(PYTHON) ကိရိယာစု/화면요소시험.py
+	$(PYTHON) ကိရိယာစု/မျက်နှာပြင်အစိတ်အပိုင်းစမ်းသပ်.py
 	$(PYTHON) ကိရိယာစု/စီးကြောင်းစမ်းသပ်.py
 	$(PYTHON) ကိရိယာစု/ကုဒ်ရေးစမ်းသပ်.py
 	$(PYTHON) ကိရိယာစု/JVMစမ်းသပ်.py
 	$(PYTHON) ကိရိယာစု/စက်တင်စမ်းသပ်.py
 	$(PYTHON) ကိရိယာစု/အထုပ်စမ်းသပ်.py
 	$(PYTHON) ကိရိယာစု/ကြည်လင်ပြတ်သားမှုစမ်းသပ်.py
-	$(PYTHON) ကိရိယာစု/창크기시험.py
+	$(PYTHON) ကိရိယာစု/ဝင်းဒိုးအရွယ်ပြောင်းမှုစမ်းသပ်.py
 image: build
 	$(PYTHON) ကိရိယာစု/စက်ပုံရိပ်ဖန်တီး.py --resolution $(RESOLUTION)
-	$(PYTHON) ကိရိယာစု/개발꾸러미내보내기.py
+	$(PYTHON) ကိရိယာစု/ဖွံ့ဖြိုးရေးကိရိယာစုထုတ်ယူ.py
 sdk: build
-	$(PYTHON) ကိရိယာစု/개발꾸러미내보내기.py
+	$(PYTHON) ကိရိယာစု/ဖွံ့ဖြိုးရေးကိရိယာစုထုတ်ယူ.py
 
 .PHONY: အားလုံးတည်ဆောက် တည်ဆောက် စက်မောင်း စမ်းသပ်မှု ဆက်သွယ်မှု အလုပ်မျက်နှာပြင်ရှုမြင်ရာ စက်ပုံရိပ်တန်ဖိုး 개발꾸러미
 အားလုံးတည်ဆောက်: all
@@ -87,10 +87,10 @@ sdk: build
 test-boot: build
 	$(PYTHON) ကိရိယာစု/စက်တင်စမ်းသပ်.py
 test-remmina: build
-	$(PYTHON) ကိရိယာစု/원격한글시험.py
+	$(PYTHON) ကိရိယာစု/အဝေးမှဟန်ဂုစာရိုက်စမ်းသပ်.py
 test-naming:
-	$(PYTHON) ကိရိယာစု/명명검사.py --Cဘာသာစကား
-	$(PYTHON) ကိရိယာစု/직접호출검사.py
+	$(PYTHON) ကိရိယာစု/အမည်ပေးပုံစစ်ဆေး.py --Cဘာသာစကား
+	$(PYTHON) ကိရိယာစု/တိုက်ရိုက်ခေါ်ယူမှုစစ်ဆေး.py
 	$(PYTHON) ကိရိယာစု/မူရင်းကုဒ်သုံးသပ်.py
 
 .PHONY: test-pip
@@ -103,11 +103,11 @@ test-resolution: build
 
 .PHONY: test-resize
 test-resize: build
-	$(PYTHON) ကိရိယာစု/창크기시험.py
+	$(PYTHON) ကိရိယာစု/ဝင်းဒိုးအရွယ်ပြောင်းမှုစမ်းသပ်.py
 
 .PHONY: test-redraw
 test-redraw: build
-	$(PYTHON) ကိရိယာစု/화면갱신시험.py
+	$(PYTHON) ကိရိယာစု/မျက်နှာပြင်အသစ်ပြမှုစမ်းသပ်.py
 
 .PHONY: test-system
 test-system: build
@@ -115,7 +115,7 @@ test-system: build
 
 .PHONY: test-layers
 test-layers: build
-	$(PYTHON) ကိရိယာစု/실행계층점검.py
+	$(PYTHON) ကိရိယာစု/လည်ပတ်မှုအလွှာစစ်ဆေး.py
 
 .PHONY: clean
 clean:

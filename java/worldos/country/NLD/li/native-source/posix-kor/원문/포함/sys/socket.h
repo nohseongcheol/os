@@ -17,5 +17,5 @@ ssize_t sendto(int 파일서술자, const void *자료, size_t 바이트수, int
 ssize_t recvfrom(int 파일서술자, void *자료, size_t 바이트수, int Insjtèllinge,
                  struct sockaddr *주소, socklen_t *주소길이);
 int getsockname(int 파일서술자, struct sockaddr *주소, socklen_t *주소길이);
-int setsockopt(int 파일서술자, int 계층, int 설정이름, const void *값, socklen_t 값길이);
+int setsockopt(int 파일서술자, int 계층, int 설정이름, const void *Waerd, socklen_t 값길이);
 #endif

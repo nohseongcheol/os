@@ -25,7 +25,7 @@ def Izvrši_komanda():
     # generisati AOT C·어셈블리·공개 SDK가 공유하는 바이너리 veze 이름만 유지한다.
     머리 = ['/* 한국어 izvor_stablo 이름과 기존 računar veze ugovor_VALUE. 자동 generisati: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
-    머리 += ['#define '+새이름+' '+옛이름 for 옛이름,새이름 in sorted(veza_tabela.items())]
+    머리 += ['#define '+Novo_ime+' '+옛이름 for 옛이름,Novo_ime in sorted(veza_tabela.items())]
     머리 += ['#endif','']
     (radnja_koren/'명명/기계연결이름.h').write_text('\n'.join(머리))
     Promene_Lista = defaultdict(dict)
@@ -36,12 +36,12 @@ def Izvrši_komanda():
     zanemariti_VALUE = []
     for Datoteka,promeniti_VALUE in Promene_Lista.items():
         putanja = Path(Datoteka); 원본 = putanja.read_bytes(); podaci = 원본
-        for Pomak_VALUE,(옛이름,새이름) in sorted(promeniti_VALUE.items(),reverse=True):
+        for Pomak_VALUE,(옛이름,Novo_ime) in sorted(promeniti_VALUE.items(),reverse=True):
             끝 = Pomak_VALUE+len(옛이름.encode())
             if 원본[Pomak_VALUE:끝] != 옛이름.encode():
                 zanemariti_VALUE.append((str(putanja.relative_to(radnja_koren)),Pomak_VALUE,옛이름));continue
-            podaci = podaci[:Pomak_VALUE]+새이름.encode()+podaci[끝:]
-            LOG_snimi.append('{}\t{}\t{}\t{}'.format(putanja.relative_to(radnja_koren),Pomak_VALUE,옛이름,새이름))
+            podaci = podaci[:Pomak_VALUE]+Novo_ime.encode()+podaci[끝:]
+            LOG_snimi.append('{}\t{}\t{}\t{}'.format(putanja.relative_to(radnja_koren),Pomak_VALUE,옛이름,Novo_ime))
         putanja.write_bytes(podaci)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')

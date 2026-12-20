@@ -446,7 +446,7 @@ static intptr_t nativeSystemCall(userFrame *fileEntry) {
 }
 #include "linuxCompatibility.inc"
 static intptr_t invokeSystemCall(userFrame *fileEntry) {
-    network_poll();
+    inspectNetwork();
     return linuxAbi ? linuxSystemCall(fileEntry) : nativeSystemCall(fileEntry);
 }
 static void returnKernel(userFrame *fileEntry, int result) {
@@ -581,3 +581,14 @@ uintptr_t boardUserValidate(void) {
         if (userValidateElf(invalidExecutables[ordinalIndex].data, invalidExecutables[ordinalIndex].size) != userExecutableError) return ordinalIndex + 1;
     return 0;
 }
+
+extern __typeof__(boardArgsBegin) board_args_begin __attribute__((alias("boardArgsBegin")));
+extern __typeof__(boardArgsByte) board_args_byte __attribute__((alias("boardArgsByte")));
+extern __typeof__(boardUserControl) board_user_control __attribute__((alias("boardUserControl")));
+extern __typeof__(boardUserFile) board_user_file __attribute__((alias("boardUserFile")));
+extern __typeof__(boardUserLinuxFile) board_user_linux_file __attribute__((alias("boardUserLinuxFile")));
+extern __typeof__(boardUserRun) board_user_run __attribute__((alias("boardUserRun")));
+extern __typeof__(boardUserValidate) board_user_validate __attribute__((alias("boardUserValidate")));
+extern __typeof__(userException) user_exception __attribute__((alias("userException")));
+extern __typeof__(userSystemInit) user_system_init __attribute__((alias("userSystemInit")));
+extern __typeof__(userValidateElf) user_validate_elf __attribute__((alias("userValidateElf")));

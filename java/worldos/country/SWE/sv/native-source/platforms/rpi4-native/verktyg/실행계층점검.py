@@ -87,8 +87,8 @@ public class få_check {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             VÄLJ_objekt = selectors.DefaultSelector()
             VÄLJ_objekt.register(Process_värde.stdout, selectors.EVENT_READ)
-            def få(visa_värde=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def få(visa_värde=b'jkoros-native> ', 처음=0, Gräns=60):
+                끝 = time.monotonic() + Gräns
                 while visa_värde not in LOG_POST[처음:]:
                     if time.monotonic() > 끝 or Process_värde.poll() is not None:
                         raise AssertionError('Missing ' + repr(visa_värde) + '\n' + LOG_POST[처음:].decode('utf-8', 'replace'))
@@ -184,7 +184,7 @@ public class få_check {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOG_POST)
                 skicka('java Fönsterexempel\n'.encode())
-                få('GUI 예제 Förbereda: Fönsterexempel\r\n'.encode(), 처음)
+                få('GUI exempel Förbereda: Fönsterexempel\r\n'.encode(), 처음)
                 처음 = len(LOG_POST)
                 skicka(bytes([30, 2, 1, 0, 0, 0, 0]))
                 få(처음=처음)

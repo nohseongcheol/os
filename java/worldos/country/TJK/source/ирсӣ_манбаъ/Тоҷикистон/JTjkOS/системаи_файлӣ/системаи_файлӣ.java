@@ -10,7 +10,7 @@ import java.util.Map;
 public final class системаи_файлӣ {
     static final class 열린파일 {
         final byte[] иттилоот;
-        int 위치;
+        int макон;
         int 참조수 = 1;
 
         열린파일(byte[] иттилоот) {
@@ -48,7 +48,7 @@ public final class системаи_файлӣ {
         if (Ном == null) {
             throw new NullPointerException("Файл 이름이 없습니다.");
         }
-        String 결과 = Ном.startsWith("/") ? Ном.substring(1) : Ном;
-        return 결과.toUpperCase(Locale.ROOT);
+        String натиҷа = Ном.startsWith("/") ? Ном.substring(1) : Ном;
+        return натиҷа.toUpperCase(Locale.ROOT);
     }
 }

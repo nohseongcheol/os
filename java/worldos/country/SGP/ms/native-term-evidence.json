@@ -51,5 +51,750 @@
     "etymology_review": "pending",
     "whole_roles": 1697,
     "pending_roles": 1906
+  },
+  "residual_names": {
+    "global_roles": {
+      "가운데": "pusat",
+      "개발": "perkembangan",
+      "거리": "jarak",
+      "글쇠": "kekunci",
+      "까닭": "sebab",
+      "너비": "lebar",
+      "넷째": "keempat",
+      "높이": "tinggi",
+      "다섯째": "kelima",
+      "덧셈": "penambahan",
+      "둘": "dua",
+      "둘째": "kedua",
+      "문서": "dokumentasi",
+      "밀리초": "milisaat",
+      "색": "warna",
+      "설명": "Keterangan",
+      "셋째": "ketiga",
+      "예제": "contoh",
+      "왼쪽": "kiri",
+      "접두": "Awalan",
+      "첫째": "pertama",
+      "초": "saat",
+      "하나": "satu",
+      "하드웨어": "perkakasan",
+      "화면": "skrin",
+      "간격": "Jarak",
+      "경계": "had",
+      "나누기": "bahagi",
+      "나라": "desa",
+      "더하기": "tambah",
+      "뜻": "erti",
+      "방향": "Arah",
+      "빼기": "tolak",
+      "성공": "Berjaya",
+      "속도": "lari",
+      "수량": "kuantiti",
+      "연결됨": "Bersambung",
+      "인수": "Argumen",
+      "조각": "serpih",
+      "종류": "jenis",
+      "주소범위": "Julat_Alamat",
+      "출력": "output",
+      "컴파일러": "Pengkompil",
+      "통신": "komunikasi",
+      "플래그": "Bendera",
+      "후보": "calon",
+      "계속": "Teruskan",
+      "뒤로": "Undur",
+      "자바": "Java"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "pusat",
+      "wikt/middle",
+      {
+        "entry_language_code": "ms",
+        "form": "*pusət",
+        "language": "poz-mly-pro",
+        "relation": "inherited"
+      }
+    ],
+    "간격": [
+      "Jarak",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "개발": [
+      "perkembangan",
+      "wikt/development"
+    ],
+    "거리": [
+      "jarak",
+      "wikt/distance"
+    ],
+    "경계": [
+      "had",
+      "wikt-native/Malay",
+      {
+        "entry_language": "Malay",
+        "form": "حَدّ",
+        "language": "ar",
+        "relation": "derived"
+      }
+    ],
+    "계속": [
+      "Teruskan",
+      "commonvoice/ms/pages/contribute/common.ftl#continue"
+    ],
+    "구현": [
+      "pelaksanaan",
+      "wikt/implementation"
+    ],
+    "글쇠": [
+      "kekunci",
+      "wikt/key"
+    ],
+    "글쇠판": [
+      "papan kekunci",
+      "cldr/keyboard"
+    ],
+    "기계": [
+      "mesin",
+      "wikt/machine",
+      {
+        "entry_language": "Malay",
+        "form": "machine",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "까닭": [
+      "sebab",
+      "wikt/cause",
+      {
+        "entry_language_code": "ms",
+        "form": "سَبَب",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "나누기": [
+      "bahagi",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "desa",
+      "wikt-native/Malay",
+      {
+        "entry_language": "Malay",
+        "form": "देश",
+        "language": "sa",
+        "relation": "derived"
+      }
+    ],
+    "너비": [
+      "lebar",
+      "wd/P2049"
+    ],
+    "넷째": [
+      "keempat",
+      "wikt/fourth",
+      {
+        "entry_language": "Malay",
+        "form": "*kA-əmpat",
+        "language": "poz-mly-pro",
+        "relation": "derived"
+      }
+    ],
+    "높이": [
+      "tinggi",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "kelima",
+      "wikt/fifth"
+    ],
+    "닫기": [
+      "Tutup",
+      "ui/gtk/5aed754f0aa692e2",
+      {
+        "entry_language_code": "ms",
+        "form": "*tutup",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ],
+    "더하기": [
+      "tambah",
+      "cldr/annotation-➕"
+    ],
+    "덧셈": [
+      "penambahan",
+      "wikt/addition"
+    ],
+    "둘": [
+      "dua",
+      "wikt/two",
+      {
+        "entry_language": "Malay",
+        "form": "*dua(ʔ)",
+        "language": "poz-mly-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "kedua",
+      "wikt/second"
+    ],
+    "뒤로": [
+      "Undur",
+      "commonvoice/ms/pages/demo.ftl#card-button-back"
+    ],
+    "뜻": [
+      "erti",
+      "wikt-native/Malay",
+      {
+        "entry_language": "Malay",
+        "form": "अर्थ",
+        "language": "sa",
+        "relation": "derived"
+      }
+    ],
+    "문서": [
+      "dokumentasi",
+      "wikt/documentation"
+    ],
+    "밀리초": [
+      "milisaat",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "Arah",
+      "ui/gtk/60041dd87409b06f"
+    ],
+    "빼기": [
+      "tolak",
+      "cldr/annotation-➖"
+    ],
+    "색": [
+      "warna",
+      "wd/Q1075",
+      {
+        "entry_language": "Malay",
+        "form": "वर्ण",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "설명": [
+      "Keterangan",
+      "mw/listfiles_description"
+    ],
+    "설정": [
+      "Tetapan",
+      "ui/gtk/2762d4edf524f1a9"
+    ],
+    "성공": [
+      "Berjaya",
+      "ui/gnome-builder/f346cacb6df5cc7e"
+    ],
+    "셋째": [
+      "ketiga",
+      "wikt/third"
+    ],
+    "속도": [
+      "lari",
+      "wikt-native/Malay",
+      {
+        "entry_language": "Malay",
+        "form": "*lari",
+        "language": "poz-mly-pro",
+        "relation": "inherited"
+      }
+    ],
+    "수량": [
+      "kuantiti",
+      "wikt-native/Malay",
+      {
+        "entry_language": "Malay",
+        "form": "quantity",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "언어": [
+      "Bahasa",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "ms",
+        "form": "भाषा",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "연결": [
+      "Sambung",
+      "ui/gtk/4785f10a2c018e65"
+    ],
+    "연결됨": [
+      "Bersambung",
+      "ui/gtk/f357a636d8d50424"
+    ],
+    "열기": [
+      "Buka",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "예제": [
+      "contoh",
+      "wikt/example",
+      {
+        "entry_language_code": "ms",
+        "form": "சௌத்து",
+        "language": "ta",
+        "relation": "borrowed"
+      }
+    ],
+    "왼쪽": [
+      "kiri",
+      "wikt/left",
+      {
+        "entry_language_code": "ms",
+        "form": "*(kA-)iri",
+        "language": "poz-mly-pro",
+        "relation": "inherited"
+      }
+    ],
+    "인수": [
+      "Argumen",
+      "ui/glib/ba23e6e8b44596bf"
+    ],
+    "자료": [
+      "data",
+      "wikt/data"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "Awalan",
+      "mw/interwiki-prefix-label"
+    ],
+    "정수": [
+      "integer",
+      "wd/Q12503"
+    ],
+    "조각": [
+      "serpih",
+      "wikt-native/Malay"
+    ],
+    "종류": [
+      "jenis",
+      "wikt-native/Malay",
+      {
+        "entry_language": "Malay",
+        "form": "جِنْس",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "주소범위": [
+      "Julat Alamat",
+      "ui/gnome-builder/4b263fde009f481f"
+    ],
+    "중지": [
+      "Henti",
+      "ui/gtk/6ffda5fd75fe43e2"
+    ],
+    "첫째": [
+      "pertama",
+      "wikt/first",
+      {
+        "entry_language": "Malay",
+        "form": "प्रथम",
+        "language": "sa",
+        "relation": "derived"
+      }
+    ],
+    "초": [
+      "saat",
+      "wd/Q11574",
+      {
+        "entry_language": "Malay",
+        "form": "سَاعَة",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "출력": [
+      "output",
+      "ui/gtk/84220478db5f0902"
+    ],
+    "컴파일러": [
+      "Pengkompil",
+      "ui/gnome-builder/d3cfd7d4cf197935"
+    ],
+    "터미널": [
+      "Terminal",
+      "ui/gnome-builder/e996a4f0adf18a4c"
+    ],
+    "통신": [
+      "komunikasi",
+      "wikt-native/Malay",
+      {
+        "entry_language": "Malay",
+        "form": "komunikasi",
+        "language": "id",
+        "relation": "borrowed"
+      }
+    ],
+    "플래그": [
+      "Bendera",
+      "ui/gtk/c2bab480a2dd1121",
+      {
+        "entry_language_code": "ms",
+        "form": "bandeira",
+        "language": "pt",
+        "relation": "borrowed"
+      }
+    ],
+    "하나": [
+      "satu",
+      "wikt/one",
+      {
+        "entry_language": "Malay",
+        "form": "*sA-",
+        "language": "poz-mly-pro",
+        "relation": "inherited"
+      }
+    ],
+    "하드웨어": [
+      "perkakasan",
+      "wikt/hardware"
+    ],
+    "화면": [
+      "skrin",
+      "wikt/screen",
+      {
+        "entry_language_code": "ms",
+        "form": "screen",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "후보": [
+      "calon",
+      "wikt-native/Malay"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "wikt-native/Malay/had": {
+      "url": "https://en.wiktionary.org/wiki/had#Malay",
+      "language": "ms"
+    },
+    "commonvoice/ms/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ms/pages/contribute/common.ftl"
+    },
+    "wikt/implementation": {
+      "url": "https://en.wiktionary.org/wiki/implementation#English"
+    },
+    "wikt/key": {
+      "url": "https://en.wiktionary.org/wiki/key#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "wikt-native/Malay/desa": {
+      "url": "https://en.wiktionary.org/wiki/desa#Malay",
+      "language": "ms"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "ui/gtk/5aed754f0aa692e2": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기",
+      "msgid": "Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "wikt/addition": {
+      "url": "https://en.wiktionary.org/wiki/addition#English"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/ms/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ms/pages/demo.ftl"
+    },
+    "wikt-native/Malay/erti": {
+      "url": "https://en.wiktionary.org/wiki/erti#Malay",
+      "language": "ms"
+    },
+    "wikt/documentation": {
+      "url": "https://en.wiktionary.org/wiki/documentation#English"
+    },
+    "ui/gtk/60041dd87409b06f": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "ui/gtk/2762d4edf524f1a9": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "설정",
+      "msgid": "Settings",
+      "roles": [
+        "설정"
+      ]
+    },
+    "ui/gnome-builder": {
+      "sha256": "4687b93c47cd1e33665a2dc503790b6213ee827872fc004d978d14bcbfa9b495",
+      "url": "https://download.gnome.org/sources/gnome-builder/47/gnome-builder-47.2.tar.xz"
+    },
+    "ui/gnome-builder/f346cacb6df5cc7e": {
+      "component": "po",
+      "context": "",
+      "korean": "성공",
+      "msgid": "Success",
+      "roles": [
+        "성공"
+      ]
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt-native/Malay/lari": {
+      "url": "https://en.wiktionary.org/wiki/lari#Malay",
+      "language": "ms"
+    },
+    "wikt-native/Malay/kuantiti": {
+      "url": "https://en.wiktionary.org/wiki/kuantiti#Malay",
+      "language": "ms"
+    },
+    "ui/gtk/4785f10a2c018e65": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_N)",
+      "msgid": "Co_nnect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/gtk/f357a636d8d50424": {
+      "component": "po",
+      "context": "",
+      "korean": "연결됨",
+      "msgid": "Connected",
+      "roles": [
+        "연결됨"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt/example": {
+      "url": "https://en.wiktionary.org/wiki/example#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "ui/glib": {
+      "sha256": "05c2031f9bdf6b5aba7a06ca84f0b4aced28b19bf1b50c6ab25cc675277cbc3f",
+      "url": "https://download.gnome.org/sources/glib/2.82/glib-2.82.5.tar.xz"
+    },
+    "ui/glib/ba23e6e8b44596bf": {
+      "component": "po",
+      "context": "",
+      "korean": "인수:\n",
+      "msgid": "Arguments:\n",
+      "roles": [
+        "인수"
+      ]
+    },
+    "wikt/data": {
+      "url": "https://en.wiktionary.org/wiki/data#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "wikt-native/Malay/serpih": {
+      "url": "https://en.wiktionary.org/wiki/serpih#Malay",
+      "language": "ms"
+    },
+    "wikt-native/Malay/jenis": {
+      "url": "https://en.wiktionary.org/wiki/jenis#Malay",
+      "language": "ms"
+    },
+    "ui/gnome-builder/4b263fde009f481f": {
+      "component": "po",
+      "context": "",
+      "korean": "주소 범위",
+      "msgid": "Address Range",
+      "roles": [
+        "주소범위"
+      ]
+    },
+    "ui/gtk/6ffda5fd75fe43e2": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "ui/gtk/84220478db5f0902": {
+      "component": "po",
+      "context": "",
+      "korean": "출력",
+      "msgid": "output",
+      "roles": [
+        "출력"
+      ]
+    },
+    "ui/gnome-builder/d3cfd7d4cf197935": {
+      "component": "po",
+      "context": "",
+      "korean": "컴파일러",
+      "msgid": "Compiler",
+      "roles": [
+        "컴파일러"
+      ]
+    },
+    "ui/gnome-builder/e996a4f0adf18a4c": {
+      "component": "po",
+      "context": "",
+      "korean": "터미널",
+      "msgid": "Terminal",
+      "roles": [
+        "터미널"
+      ]
+    },
+    "wikt-native/Malay/komunikasi": {
+      "url": "https://en.wiktionary.org/wiki/komunikasi#Malay",
+      "language": "ms"
+    },
+    "ui/gtk/c2bab480a2dd1121": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/hardware": {
+      "url": "https://en.wiktionary.org/wiki/hardware#English"
+    },
+    "wikt/screen": {
+      "url": "https://en.wiktionary.org/wiki/screen#English"
+    },
+    "wikt-native/Malay/calon": {
+      "url": "https://en.wiktionary.org/wiki/calon#Malay",
+      "language": "ms"
+    }
   }
 }

@@ -7,8 +7,8 @@ public final class 저장장치접속 {
         for (int 번호 = 0; 번호 < 4; 번호++) 장치.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int 시작 = 장치.밀리초();
-        while (장치.밀리초() - 시작 < 500) {
+        int 시작 = 장치.millisɛkɛn();
+        while (장치.millisɛkɛn() - 시작 < 500) {
             int 상태 = 장치.입출력바이트읽기(0x1f7);
             if (상태 == 0 || 상태 == 255) return -19;
             if ((상태 & 128) == 0) {

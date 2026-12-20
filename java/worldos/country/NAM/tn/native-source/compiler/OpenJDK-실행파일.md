@@ -1,11 +1,11 @@
 # 일반 Java 클래스의 diragatsa_Taelo faele tlhama_tsenyo
 
-OpenJDK 자체를 소스에서 만드는 기능은 [OpenJDK Motswedi_sebopego_sa_tshedimosetso 빌드와 자체 Khenele_Boleng 이식](OpenJDK-소스빌드와-자체커널-이식.md)의 `openjdk-build` 대상이다. 아래 `openjdk` 대상은 Java 응용프로그램 포장 기능이다.
+OpenJDK 자체를 소스에서 만드는 기능은 [OpenJDK Motswedi_sebopego_sa_tshedimosetso 빌드와 자체 Khenele_Boleng 이식](OpenJDK-소스빌드와-자체커널-이식.md)의 `openjdk-build` 대상이다. Botlase `openjdk` 대상은 Java 응용프로그램 포장 기능이다.
 
 `--target openjdk`는 OpenJDK로 실행하는 네이티브 ELF 실행기와 `.app` tshedimosetso 폴더를 만든다. Java 바이트코드를 모두 기계어로 미리 변환하는 AOT는 아니다. selwana_Boleng·상속·인터페이스·예외·스레드·리플렉션·람다·표준 라이브러리는 설치된 OpenJDK가 실행하며, 필요한 코드는 JVM의 JIT가 기계어로 컴파일한다.
 
 ```sh
-python3 compiler/컴파일러.py --target openjdk --entry 예제.Main \
+python3 compiler/컴파일러.py --target openjdk --entry Sekai.Main \
   -o build/Tiriso_f5044b9b build/classes
 ./build/Tiriso_f5044b9b "fetisa_Boleng_24592b8a 인수"
 ```

@@ -16,8 +16,18 @@ static volatile uint32_t pastkaste_dati[64] __attribute__((aligned(16)));
 static unsigned 화면준비됨;
 static uint32_t 팔기억킬로바이트;
 
-void *memset(void *dati_amats, int koda_punkts, size_t krājums_COUNT) { unsigned char *Tālāk_Nobīde = dati_amats; while (krājums_COUNT--) *Tālāk_Nobīde++ = koda_punkts; return dati_amats; }
-void *memcpy(void *mērķis_dati, const void *virkne_dati, size_t krājums_COUNT) { unsigned char *첫째값 = mērķis_dati; const unsigned char *SECOND_VALUE = virkne_dati; while (krājums_COUNT--) *첫째값++ = *SECOND_VALUE++; return mērķis_dati; }
+void *aizpildītAtmiņasBaitus(void *mērķaAdrese, int aizpildījumaVērtība, size_t baituSkaits) {
+    for (size_t baitaIndekss = 0; baitaIndekss < baituSkaits; ++baitaIndekss) {
+        ((unsigned char *)mērķaAdrese)[baitaIndekss] = (unsigned char)aizpildījumaVērtība;
+    }
+    return mērķaAdrese;
+}
+void *kopētAtmiņasBaitus(void *mērķaAdrese, const void *avotaAdrese, size_t baituSkaits) {
+    for (size_t baitaIndekss = 0; baitaIndekss < baituSkaits; ++baitaIndekss) {
+        ((unsigned char *)mērķaAdrese)[baitaIndekss] = ((const unsigned char *)avotaAdrese)[baitaIndekss];
+    }
+    return mērķaAdrese;
+}
 
 static int pastkaste(void) {
     uint32_t pieprasījums = (uint32_t)(uintptr_t)pastkaste_dati | 8;
@@ -66,7 +76,7 @@ mašīna_Word 보드원시글자읽기(void) {
     return VALUE & 255;
 }
 mašīna_Word 보드글자읽기(void) {
-    network_poll();
+    통신망살피기();
     static unsigned 꾸러미안쪽,사용량; static unsigned char pakete_dati[6];
     if(Terminālis_gaida())return (uint32_t)-4096;
     if(Straumes){int32_t koda_punkts=자바셸입력();if(koda_punkts!=-3)return (uint32_t)koda_punkts;}
@@ -88,8 +98,8 @@ mašīna_Word Panelis_Stop(mašīna_Word Statuss_VALUE) {
     직렬글출력("\r\nHALTED "); 직렬열여섯진출력(Statuss_VALUE); 직렬글출력("\r\n");
     for (;;) __asm__ volatile("wfe");
 }
-void 커널중단(const char *까닭) __attribute__((noreturn));
-void 커널중단(const char *까닭) { 직렬글출력("\r\nPANIC: "); 직렬글출력(까닭); Panelis_Stop(1); __builtin_unreachable(); }
+void 커널중단(const char *iemesls) __attribute__((noreturn));
+void 커널중단(const char *iemesls) { 직렬글출력("\r\nPANIC: "); 직렬글출력(iemesls); Panelis_Stop(1); __builtin_unreachable(); }
 void Panelis_izņēmums(mašīna_Word izņēmums_Statuss, mašīna_Word komanda_amats, mašīna_Word nederīgs_adrese) {
     직렬글출력("\r\nEXCEPTION ESR="); 직렬열여섯진출력(izņēmums_Statuss);
     직렬글출력(" PC="); 직렬열여섯진출력(komanda_amats); 직렬글출력(" FAR="); 직렬열여섯진출력(nederīgs_adrese);
@@ -118,11 +128,11 @@ void 보드준비(void) {
     pastkaste_dati[0] = 36; pastkaste_dati[1] = 0; pastkaste_dati[2] = 0x38002; pastkaste_dati[3] = 12;
     pastkaste_dati[4] = 0; pastkaste_dati[5] = 2; pastkaste_dati[6] = 48000000; pastkaste_dati[7] = 0; pastkaste_dati[8] = 0;
     int 시계정상 = pastkaste();
-    uint32_t 속도 = 시계정상 && pastkaste_dati[6] >= 1843200 ? pastkaste_dati[6] : 48000000;
+    uint32_t temps = 시계정상 && pastkaste_dati[6] >= 1843200 ? pastkaste_dati[6] : 48000000;
     pastkaste_dati[0]=32; pastkaste_dati[1]=0; pastkaste_dati[2]=0x10005; pastkaste_dati[3]=8; pastkaste_dati[4]=0;
     pastkaste_dati[5]=pastkaste_dati[6]=pastkaste_dati[7]=0;
     if (pastkaste() && pastkaste_dati[4]==0x80000008u) 팔기억킬로바이트=pastkaste_dati[6]/1024;
-    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)속도 * 4 + 57600) / 115200);
+    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)temps * 4 + 57600) / 115200);
     mašīna_reģistrs(직렬장치 + 0x44) = 0x7ff;
     mašīna_reģistrs(직렬장치 + 0x24) = 육십사배나눔수 / 64;
     mašīna_reģistrs(직렬장치 + 0x28) = 육십사배나눔수 % 64;
@@ -132,15 +142,15 @@ void 보드준비(void) {
     기억장벽();
     직렬글출력("JKOROS AARCH64 BARE METAL\r\n");
     사용자체계준비();
-    network_init();
+    Sagatavot_tīkls();
 }
-mašīna_Word Panelis_FTP(mašīna_Word Darbība) { return (uint32_t)ftp_control((int)Darbība); }
+mašīna_Word Panelis_FTP(mašīna_Word Darbība) { return (uint32_t)faila_pārsūtīšana_vadība((int)Darbība); }
 mašīna_Word Panelis_tīkls_statuss(mašīna_Word ievade_VALUE, mašīna_Word INDEX) { return 망상태읽기(ievade_VALUE, INDEX); }
 mašīna_Word Panelis_tīkls_Iestatījumi(mašīna_Word Darbība, mašīna_Word adrese, mašīna_Word maska_VALUE, mašīna_Word vārteja_VALUE) { return (uint32_t)konfigurēt_tīkls(Darbība, adrese, maska_VALUE, vārteja_VALUE); }
 mašīna_Word Panelis_sūtīt_atbilde(mašīna_Word adrese, mašīna_Word secība_VALUE) { return (uint32_t)응답시험시작(adrese, secība_VALUE); }
 mašīna_Word 보드응답읽기(mašīna_Word ievade_VALUE) { return (uint32_t)응답시험읽기(ievade_VALUE); }
 mašīna_Word 보드전원끄기(void) {
-    ftp_control(0);
+    faila_pārsūtīšana_vadība(0);
     for (unsigned INDEX=0; INDEX<32; INDEX++) Aizvērt_tīkls(INDEX);
     for (unsigned INDEX=0; INDEX<4; INDEX++) Panelis_lietotāja_vadīkla(32+INDEX);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -177,7 +187,7 @@ mašīna_Word 보드화면기억공간(void) {
         0
     };
     for (size_t 순번 = 0; 순번 < sizeof(pieprasījums)/4; 순번++) pastkaste_dati[순번] = pieprasījums[순번];
-    // 위 메시지의 faktisks_dati 길이를 lietot_VALUE: 태그 Pievienot_ievade 시 길이 불일치를 방지한다.
+    // Augšā 메시지의 faktisks_dati 길이를 lietot_VALUE: 태그 Pievienot_ievade 시 garums 불일치를 방지한다.
     pastkaste_dati[0] = sizeof(pieprasījums);
     if (!pastkaste()) return 0;
     const unsigned 응답들[] = {4, 9, 14, 18, 22, 27, 32};
@@ -207,7 +217,7 @@ static int pašreizējais_uzdevums;
 extern void konteksta_pārslēgšana(konteksts *, konteksts *);
 extern void 자바작업(int32_t);
 mašīna_Word Panelis_YIELD(void) {
-    network_poll();
+    통신망살피기();
     int 이전 = pašreizējais_uzdevums, Tālāk_krājums = (이전 + 1) % 3;
     while (Tālāk_krājums != 이전 && !informācijas_tehnoloģija_Skriešana[Tālāk_krājums]) Tālāk_krājums = (Tālāk_krājums + 1) % 3;
     if (Tālāk_krājums != 이전) {
@@ -227,7 +237,7 @@ static void uzdevums_palaišana(void) {
 }
 mašīna_Word Panelis_uzdevums_atvērt(mašīna_Word identifikators_VALUE) {
     if (identifikators_VALUE < 1 || identifikators_VALUE > 2 || informācijas_tehnoloģija_Skriešana[identifikators_VALUE]) return (uint32_t)-1;
-    memset(&작업문맥들[identifikators_VALUE], 0, sizeof(konteksts));
+    aizpildītAtmiņasBaitus(&작업문맥들[identifikators_VALUE], 0, sizeof(konteksts));
     *(uint64_t *)쌓임공간들[identifikators_VALUE - 1] = 0x6b6f726f7373746bull;
     작업문맥들[identifikators_VALUE].저장값[11] = (uintptr_t)uzdevums_palaišana;
     작업문맥들[identifikators_VALUE].저장값[12] = (uintptr_t)(쌓임공간들[identifikators_VALUE - 1] + sizeof(쌓임공간들[0]));
@@ -248,3 +258,22 @@ mašīna_Word Panelis_vaicāt_sistēma(mašīna_Word ievade_VALUE, mašīna_Word
     return 0;
 }
 int *pk_errno_location(void) { static int 오류들[3]; return &오류들[pašreizējais_uzdevums]; }
+
+extern __typeof__(Panelis_FTP) board_ftp __attribute__((alias("Panelis_FTP")));
+extern __typeof__(Panelis_Kanāls) board_channel __attribute__((alias("Panelis_Kanāls")));
+extern __typeof__(Panelis_Stop) board_stop __attribute__((alias("Panelis_Stop")));
+extern __typeof__(Panelis_Straumes) board_streams __attribute__((alias("Panelis_Straumes")));
+extern __typeof__(Panelis_YIELD) board_yield __attribute__((alias("Panelis_YIELD")));
+extern __typeof__(Panelis_izņēmums) board_exception __attribute__((alias("Panelis_izņēmums")));
+extern __typeof__(Panelis_uzdevums_Statuss) board_task_state __attribute__((alias("Panelis_uzdevums_Statuss")));
+extern __typeof__(Panelis_uzdevums_atvērt) board_task_create __attribute__((alias("Panelis_uzdevums_atvērt")));
+extern __typeof__(보드글자쓰기) board_putc __attribute__((alias("보드글자쓰기")));
+extern __typeof__(보드글자읽기) board_getc __attribute__((alias("보드글자읽기")));
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));
+extern __typeof__(보드예외수준) board_el __attribute__((alias("보드예외수준")));
+extern __typeof__(보드원시글자읽기) board_raw_getc __attribute__((alias("보드원시글자읽기")));
+extern __typeof__(보드준비) board_init __attribute__((alias("보드준비")));
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));
+extern __typeof__(aizpildītAtmiņasBaitus) memset __attribute__((alias("aizpildītAtmiņasBaitus")));
+extern __typeof__(kopētAtmiņasBaitus) memcpy __attribute__((alias("kopētAtmiņasBaitus")));

@@ -10,7 +10,7 @@ public final class Fitxategia {
         FileInputStream Stream_balio = new FileInputStream(Izena);
         try {
             byte[] 임시 = new byte[16384]; int 수 = 0, balio;
-            while ((balio = Stream_balio.read()) != -1) { if (수 == 임시.length) throw new S_I_salbuespen("Fitxategia Tamaina 제한"); 임시[수++] = (byte)balio; }
+            while ((balio = Stream_balio.read()) != -1) { if (수 == 임시.length) throw new S_I_salbuespen("Fitxategia Tamaina Muga"); 임시[수++] = (byte)balio; }
             byte[] EMAITZA = new byte[수]; System.arraycopy(임시, 0, EMAITZA, 0, 수); return EMAITZA;
         } finally { Stream_balio.close(); }
         } catch (java.io.IOException errorea) { throw BIHURTU_salbuespen.S_I(errorea); }

@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define fetaħ_fajl open
-#define ħalaq_fajl creat
-#define 파일자료읽기 read
-#define kiteb_fajl_data write
-#define agħlaq_fajl close
-#define fittex_fajl lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define neħħa_fajl_entrata_isem unlink
-#define sett_fajl_tul ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int fetaħ_fajl(const char *fajl_entrata_isem, int fetaħ_Settings, ...);
+int ħalaq_fajl(const char *fajl_entrata_isem, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *data, size_t byte_COUNT);
+ssize_t kiteb_fajl_data(int 파일서술자, const void *data, size_t byte_COUNT);
+int agħlaq_fajl(int 파일서술자);
+off_t fittex_fajl(int 파일서술자, off_t OFFSET_VALUE, int pprojetta_għerq);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int neħħa_fajl_entrata_isem(const char *fajl_entrata_isem);
+int sett_fajl_tul(int 파일서술자, off_t byte_COUNT);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *stat_VALUE);
+int 파일서술자제어(int 파일서술자, int kmand, ...);
+#ifdef __cplusplus
+}
+#endif
 #define qari_biss_VALUE O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define qari_kitba O_RDWR

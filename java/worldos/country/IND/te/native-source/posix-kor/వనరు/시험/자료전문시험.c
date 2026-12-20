@@ -21,11 +21,11 @@ int main(int 인수개수, char **కారకం_జాబితా) {
     సరిచూడు(బైండ్_చేయి_ఇమెయిల్(종단점, (struct sockaddr *)&స్థానిక_పరిధి, sizeof స్థానిక_పరిధి) == 0);
     సరిచూడు(통신주소읽기(종단점, (struct sockaddr *)&స్థానిక_పరిధి, &పొడవు_మూల్యం) == 0 && ntohs(స్థానిక_పరిధి.sin_port) >= 49152);
     సరిచూడు(బైండ్_చేయి_ఇమెయిల్(종단점, (struct sockaddr *)&స్థానిక_పరిధి, sizeof స్థానిక_పరిధి) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    సరిచూడు(bind(둘째, (struct sockaddr *)&స్థానిక_పరిధి, sizeof స్థానిక_పరిధి) == -1 && errno == EADDRINUSE);
-    సరిచూడు(close(둘째) == 0);
-    둘째 = dup(종단점);
-    సరిచూడు(close(종단점) == 0); 종단점 = 둘째;
+    int రెండవ = socket(AF_INET, SOCK_DGRAM, 0);
+    సరిచూడు(bind(రెండవ, (struct sockaddr *)&స్థానిక_పరిధి, sizeof స్థానిక_పరిధి) == -1 && errno == EADDRINUSE);
+    సరిచూడు(close(రెండవ) == 0);
+    రెండవ = dup(종단점);
+    సరిచూడు(close(종단점) == 0); 종단점 = రెండవ;
     పియర్_మూల్యం.sin_family = AF_INET; పియర్_మూల్యం.sin_port = 망차례짧은수(పోర్ట్_సంఖ్య);
     సరిచూడు(పార్స్_నెట్_వర్క్_ఇమెయిల్(AF_INET, "10.0.2.2", &పియర్_మూల్యం.sin_addr) == 1);
     struct timeval వేచియుండు_మూల్యం = {0, 200000};

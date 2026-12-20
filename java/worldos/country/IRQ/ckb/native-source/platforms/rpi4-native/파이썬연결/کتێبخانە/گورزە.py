@@ -25,15 +25,15 @@ def ڕایت_کردن_تۆمار(گوزەر, دەیتا):
 
 def پشکنین_گوزەر(گوزەر):
     if not isinstance(گوزەر, str) or not گوزەر.endswith(".py"):
-        raise ValueError("Python 소스만 설치할 수 있습니다.")
+        raise ValueError("Python 소스만 설치할 زمارە 있습니다.")
     if any(부분 in ("", ".", "..") or 부분.startswith(".") for 부분 in گوزەر.split("/")):
         raise ValueError("허용하지 않는 گورزە گوزەر")
     if "\\" in گوزەر or any(ord(نووسە_نرخ) < 32 or ord(نووسە_نرخ) == 127 for نووسە_نرخ in گوزەر):
         raise ValueError("잘못된 گوزەر 문자")
-    결과 = "/lib/" + گوزەر
-    if len(결과.encode("utf-8")) > 63 or گوزەر in ("한국어.py", "گورزە.py"):
+    ئەنجام = "/lib/" + گوزەر
+    if len(ئەنجام.encode("utf-8")) > 63 or گوزەر in ("한국어.py", "گورزە.py"):
         raise ValueError("گورزە 경로가 너무 길거나 بەهای_گریمانە 라이브러리와 겹칩니다.")
-    return 결과
+    return ئەنجام
 
 
 class 수신흐름:
@@ -148,8 +148,8 @@ def دامەزرێنە_نرخ(요청, 접속번호):
     try:
         for گوزەر, دەیتا in 파일들.items():
             부분들 = گوزەر.split("/")
-            for 수 in range(2, len(부분들)):
-                ڕێبەرنامە_نرخ = "/".join(부분들[:수])
+            for زمارە in range(2, len(부분들)):
+                ڕێبەرنامە_نرخ = "/".join(부분들[:زمارە])
                 종류 = سیستەمی_کارپێکردن.path_kind(ڕێبەرنامە_نرخ)
                 if 종류 == 0:
                     سیستەمی_کارپێکردن.mkdir(ڕێبەرنامە_نرخ)

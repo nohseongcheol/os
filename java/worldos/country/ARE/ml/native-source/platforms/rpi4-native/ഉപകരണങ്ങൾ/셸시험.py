@@ -72,11 +72,11 @@ def നടപ്പിലാക്കുക():
             ഷെല്('echo recovered | wc -c','10\n')
             ഷെല്("python -c 'import jkoros; print(jkoros.read("+'"/작업/പ്രോഗ്രാം_f5044b9b.txt"'+"))'",'456','exit 0')
             ഷെല്('cd /; javac Hello.java','Compiled:','exit 0')
-            ഷെല്('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in ഫയല്('/작업/자바.txt')
+            ഷെല്('java Hello > /작업/ജാവ.txt'); assert '안녕하세요'.encode() in ഫയല്('/작업/ജാവ.txt')
             ഷെല്('cd 작업; echo "echo script > 실행결과" > ആജ്ഞ.sh; echo "false || echo recovered >> 실행결과" >> ആജ്ഞ.sh; sh ആജ്ഞ.sh')
             assert ഫയല്('실행결과')==b'script\nrecovered\n'
             ഷെല്('rm 실행결과; echo "exit 7" > പുറത്തുകടക്കൽ_പ്രോഗ്രാം.sh; sh പുറത്തുകടക്കൽ_പ്രോഗ്രാം.sh; echo $?','7\n')
-            ഷെല്('rm പുറത്തുകടക്കൽ_പ്രോഗ്രാം.sh ആജ്ഞ.sh പ്രോഗ്രാം_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            ഷെല്('rm പുറത്തുകടക്കൽ_പ്രോഗ്രാം.sh ആജ്ഞ.sh പ്രോഗ്രാം_f5044b9b.txt ജാവ.txt 인사.txt; cd /; rmdir 작업')
             నిర్ధారణ_నివేదిక['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             ഷെല്('echo history-proof','history-proof')
             അളവ്=അയയ്ക്കുക(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert അളവ്.count('history-proof')>=2, അളവ്

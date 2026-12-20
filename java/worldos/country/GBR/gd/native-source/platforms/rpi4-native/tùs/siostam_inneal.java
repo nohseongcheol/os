@@ -74,20 +74,20 @@ public final class siostam_inneal {
         }
         단말.sgrìobh("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
-    static boolean fuirich_cor(int 밀리초) {
-        int ruith=bòrd.밀리초();
-        while(bòrd.밀리초()-ruith<밀리초) {
+    static boolean fuirich_cor(int mhili_diog) {
+        int ruith=bòrd.mhili_diog();
+        while(bòrd.mhili_diog()-ruith<mhili_diog) {
             if(셸입출력.대화가능()!=0){int caractar_VALUE=bòrd.직렬읽기();if(caractar_VALUE==3 || caractar_VALUE=='q' || caractar_VALUE=='Q' || caractar_VALUE==27 || caractar_VALUE==-4096)return false;}
             bòrd.YIELD_CPU();
         }
         return true;
     }
     static void 응답시험() {
-        int 횟수=4, 제한=1000, targaid=-1;
+        int 횟수=4, Crìoch=1000, targaid=-1;
         for(int suidhich_INDEX=1;suidhich_INDEX<nì_COUNT();suidhich_INDEX++) {
             if(같음(suidhich_INDEX,"-c")){횟수=figear_VALUE(++suidhich_INDEX,100);if(횟수<1){fàilligeadh_VALUE("ping: -c 1..100");return;}}
-            else if(같음(suidhich_INDEX,"-W")){제한=figear_VALUE(++suidhich_INDEX,10);if(제한<1){fàilligeadh_VALUE("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(targaid<0)targaid=suidhich_INDEX;else{fàilligeadh_VALUE("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(같음(suidhich_INDEX,"-W")){Crìoch=figear_VALUE(++suidhich_INDEX,10);if(Crìoch<1){fàilligeadh_VALUE("ping: -W 1..10 seconds");return;}Crìoch*=1000;}
+            else if(targaid<0)targaid=suidhich_INDEX;else{fàilligeadh_VALUE("사용법: ping [-c 횟수] [-W diog] IPv4");return;}
         }
         if(targaid<0 || !주소읽기(targaid)){fàilligeadh_VALUE("ping: an IPv4 address is required (DNS is not configured)");return;}
         int ADDRESS=ADDRESS_VALUE, 보낸수=0, RECEIVED_COUNT=0, 누적=0, 최솟값=100000, 최댓값=0;
@@ -96,8 +96,8 @@ public final class siostam_inneal {
         for(int òrdugh_VALUE=1;òrdugh_VALUE<=횟수 && 계속;òrdugh_VALUE++) {
             int 처리값=bòrd.응답보내기(ADDRESS,òrdugh_VALUE);
             if(처리값<0){Mearachd(처리값);break;}보낸수++;
-            int ruith=bòrd.밀리초();
-            while(bòrd.응답읽기(0)==-11 && bòrd.밀리초()-ruith<제한)if(!fuirich_cor(1)){계속=false;break;}
+            int ruith=bòrd.mhili_diog();
+            while(bòrd.응답읽기(0)==-11 && bòrd.mhili_diog()-ruith<Crìoch)if(!fuirich_cor(1)){계속=false;break;}
             if(!계속)break;
             if(bòrd.응답읽기(0)==0){
                 int TIME_VALUE=bòrd.응답읽기(1);RECEIVED_COUNT++;누적+=TIME_VALUE;if(TIME_VALUE<최솟값)최솟값=TIME_VALUE;if(TIME_VALUE>최댓값)최댓값=TIME_VALUE;
@@ -109,7 +109,7 @@ public final class siostam_inneal {
         if(RECEIVED_COUNT>0){단말.sgrìobh("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/RECEIVED_COUNT);단말.문자('/');단말.수(최댓값);단말.sgrìobh(" ms\n");}
         명령해석기.tomhas=계속?(RECEIVED_COUNT==0?1:0):130;
     }
-    static void show_gnìomhachd() { 단말.sgrìobh("up ");단말.수(bòrd.밀리초()/1000);단말.sgrìobh(" seconds\n"); }
+    static void show_gnìomhachd() { 단말.sgrìobh("up ");단말.수(bòrd.mhili_diog()/1000);단말.sgrìobh(" seconds\n"); }
     static void show_cuimhne() {
         수항목("ARM RAM KiB (firmware): ",bòrd.ceist_siostam(0,0));
         수항목("Kernel image+BSS+stack KiB: ",bòrd.ceist_siostam(1,0));
@@ -123,7 +123,7 @@ public final class siostam_inneal {
     }
     static void show_Tasks() {
         단말.sgrìobh("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.sgrìobh("1 - RUN - - ");단말.수(bòrd.밀리초());단말.sgrìobh(" kernel/shell\n");
+        단말.sgrìobh("1 - RUN - - ");단말.수(bòrd.mhili_diog());단말.sgrìobh(" kernel/shell\n");
         for(int INDEX=1;INDEX<3;INDEX++)if(bòrd.saothair_cor(INDEX)>0){단말.수(INDEX+1);단말.sgrìobh(" - READY 64 - - kernel-task\n");}
         for(int INDEX=0;INDEX<4;INDEX++){
             int cor_VALUE=bòrd.ceist_siostam(20,INDEX);if(cor_VALUE==0)continue;
@@ -153,7 +153,7 @@ public final class siostam_inneal {
     }
     static void show_cuideachadh() {
         단말.sgrìobh("--- Network / system commands ---\n");
-        for(int INDEX=0;INDEX<12;INDEX++){단말.sgrìobh(표준말(INDEX));단말.sgrìobh(" / ");단말.sgrìobh(관리명령.Word_SMS(INDEX));단말.sgrìobh(" : ");단말.sgrìobh(관리명령.설명(INDEX));단말.문자(10);}
+        for(int INDEX=0;INDEX<12;INDEX++){단말.sgrìobh(표준말(INDEX));단말.sgrìobh(" / ");단말.sgrìobh(관리명령.Word_SMS(INDEX));단말.sgrìobh(" : ");단말.sgrìobh(관리명령.Tuairisgeul(INDEX));단말.문자(10);}
         단말.sgrìobh("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.sgrìobh("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.sgrìobh("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

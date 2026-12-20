@@ -5,7 +5,7 @@ import java.nio.file.*;
 import java.security.MessageDigest;
 import java.util.*;
 
-/** 독립 국가판의 의존성 검사·복원·ᎪᏢᏍᎩ_ᏄᏍᏗᏓᏅᎢ·실행을 맡는 ᎠᏁᏢᏍᎩ Java 도구. */
+/** 독립 국가판의 의존성 검사·복원·ᎪᏢᏍᎩ_ᏄᏍᏗᏓᏅᎢ·실행을 맡는 ᎠᏁᏢᏍᎩ Java ᎪᎱᏍᏗ_ᎬᏔᏂᏓᏍᏗ_ᎧᏁᏌᎢ. */
 public final class 국가실행기 {
     static final class 자료해석기 {
         final String ᎦᏟᏌᏅᎯ_0201f362; int 위치;
@@ -81,16 +81,16 @@ public final class 국가실행기 {
         int ᏄᏍᏗᏓᏅ_ᏧᎬᏩᎶᏗᏯ = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",ᎠᏍᏆᏂᎪᏛᎢ_ᏧᎬᏩᎶᏗᏯ.toString(),"-C",ᏮᎦᏛᎢ_ᏧᎬᏩᎶᏗᏯ.toString()).inheritIO().start().waitFor();
         if (ᏄᏍᏗᏓᏅ_ᏧᎬᏩᎶᏗᏯ != 0) throw new IOException("의존성 ᎠᏍᏆᏂᎪᏛᎢ_ᏧᎬᏩᎶᏗᏯ 해제 ᎤᏄᎸᎲᎦ_ᏧᎬᏩᎶᏗᏯ");
     }
-    static void 호출(Path 작업경로, Path 도구, List<String> 인수, Map<String,String> 환경) throws Exception {
-        List<String> ᎤᏁᏤᎸᎩ = new ArrayList<>(Arrays.asList("python3", 도구.toString())); ᎤᏁᏤᎸᎩ.addAll(인수);
+    static void 호출(Path 작업경로, Path ᎪᎱᏍᏗ_ᎬᏔᏂᏓᏍᏗ_ᎧᏁᏌᎢ, List<String> 인수, Map<String,String> 환경) throws Exception {
+        List<String> ᎤᏁᏤᎸᎩ = new ArrayList<>(Arrays.asList("python3", ᎪᎱᏍᏗ_ᎬᏔᏂᏓᏍᏗ_ᎧᏁᏌᎢ.toString())); ᎤᏁᏤᎸᎩ.addAll(인수);
         ProcessBuilder ᎠᎴᏅᏗᏱ_ᎤᏁᏤᎸᎩ = new ProcessBuilder(ᎤᏁᏤᎸᎩ).directory(작업경로.toFile()).inheritIO(); ᎠᎴᏅᏗᏱ_ᎤᏁᏤᎸᎩ.environment().putAll(환경);
-        int ᏄᏍᏗᏓᏅ_ᏧᎬᏩᎶᏗᏯ = ᎠᎴᏅᏗᏱ_ᎤᏁᏤᎸᎩ.start().waitFor(); if (ᏄᏍᏗᏓᏅ_ᏧᎬᏩᎶᏗᏯ != 0) throw new IOException("도구 ᎤᏄᎸᎲᎦ_ᏧᎬᏩᎶᏗᏯ: " + 도구 + " (" + ᏄᏍᏗᏓᏅ_ᏧᎬᏩᎶᏗᏯ + ")");
+        int ᏄᏍᏗᏓᏅ_ᏧᎬᏩᎶᏗᏯ = ᎠᎴᏅᏗᏱ_ᎤᏁᏤᎸᎩ.start().waitFor(); if (ᏄᏍᏗᏓᏅ_ᏧᎬᏩᎶᏗᏯ != 0) throw new IOException("ᎪᎱᏍᏗ_ᎬᏔᏂᏓᏍᏗ_ᎧᏁᏌᎢ ᎤᏄᎸᎲᎦ_ᏧᎬᏩᎶᏗᏯ: " + ᎪᎱᏍᏗ_ᎬᏔᏂᏓᏍᏗ_ᎧᏁᏌᎢ + " (" + ᏄᏍᏗᏓᏅ_ᏧᎬᏩᎶᏗᏯ + ")");
     }
     @SuppressWarnings("unchecked")
     public static void main(String[] 인수) throws Exception {
         if (인수.length < 1) throw new IllegalArgumentException("build, run, desktop, image, check, test-system 중 동작을 지정하세요");
         String ᎠᏛᏁᎵᏓ = 인수[0];
-        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(ᎠᏛᏁᎵᏓ)) throw new IllegalArgumentException("알 수 없는 ᎠᏛᏁᎵᏓ");
+        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(ᎠᏛᏁᎵᏓ)) throw new IllegalArgumentException("알 ᏎᏍᏗ 없는 ᎠᏛᏁᎵᏓ");
         Path 기준 = Paths.get(System.getProperty("worldos.edition.root")).toAbsolutePath().normalize();
         Map<String,Object> ᏕᎦᎧᎲᎢ = (Map<String,Object>)new 자료해석기(Files.readString(기준.resolve("native.json"),StandardCharsets.UTF_8)).읽기();
         Path ᎦᏟᏌᏅᎯ_ᏡᎬ = 내부경로(기준,(String)ᏕᎦᎧᎲᎢ.get("source")), kernel_ᏧᎬᏩᎶᏗᏯ = 내부경로(ᎦᏟᏌᏅᎯ_ᏡᎬ,(String)ᏕᎦᎧᎲᎢ.get("native"));

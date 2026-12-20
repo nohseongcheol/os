@@ -59,14 +59,14 @@ def চালনা():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            পরিবেশ = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def নিরাপদ_শেল(পাসওয়ার্ড_মান, নির্দেশ_মান, 추가=()):
-                환경['JKOROS_TEST_PASSWORD']=পাসওয়ার্ড_মান
+                পরিবেশ['JKOROS_TEST_PASSWORD']=পাসওয়ার্ড_মান
                 আর্গুমেন্ট_তালিকা=['ssh','-v']+list(추가)+['-p',str(শেল_পোর্ট),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',নির্দেশ_মান]
                 পরিমাপ=subprocess.run(আর্গুমেন্ট_তালিকা,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                                    env=পরিবেশ,start_new_session=True,timeout=50)
                 return পরিমাপ
             পরিমাপ=নিরাপদ_শেল('!' + সেটিংস['ssh_password'], 'echo SHOULD_NOT_RUN')
             (নির্গম/'ssh-rejected.log').write_bytes(পরিমাপ.stderr)
@@ -98,15 +98,15 @@ def চালনা():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(শেল_পোর্ট),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            মিথস্ক্রিয়_সত্র=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            মিথস্ক্রিয়_সত্র=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=পরিবেশ,start_new_session=True,bufsize=0)
             대화기록=bytearray();বাছাই_মান=selectors.DefaultSelector();বাছাই_মান.register(মিথস্ক্রিয়_সত্র.stdout,selectors.EVENT_READ)
             def 대화읽기(শো_মান):
                 마감=time.monotonic()+30
                 while শো_মান not in 대화기록:
                     if time.monotonic()>마감 or মিথস্ক্রিয়_সত্র.poll() is not None:raise AssertionError('SSH interactive missing '+repr(শো_মান)+' '+repr(bytes(대화기록)))
                     for ভুক্তি_মান,_ in বাছাই_মান.select(.1):
-                        조각=ভুক্তি_মান.fileobj.read(4096)
-                        if 조각:대화기록.extend(조각)
+                        খণ্ড=ভুক্তি_মান.fileobj.read(4096)
+                        if খণ্ড:대화기록.extend(খণ্ড)
             try:
                 대화읽기(b'shared native console')
                 মিথস্ক্রিয়_সত্র.stdin.write(b'echo SSH_INTERACTIVE_PASS\r');মিথস্ক্রিয়_সত্র.stdin.flush();대화읽기(b'\r\nSSH_INTERACTIVE_PASS\r\n')
@@ -139,22 +139,22 @@ def চালনা():
             রিপোর্ট_মান['checks'].append('VNC incorrect password rejected')
             সংযোগ_স্থাপনা,অবস্হা_মান=화면인증(সেটিংস['vnc_password']);assert অবস্হা_মান==0
             with সংযোগ_স্থাপনা:
-                সংযোগ_স্থাপনা.sendall(b'\x01');초기=정확히(সংযোগ_স্থাপনা,24);너비,높이=struct.unpack('!HH',초기[:4]);নাম=정확히(সংযোগ_স্থাপনা,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==নাম
-                def 화면(증분=0):
-                    সংযোগ_স্থাপনা.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(সংযোগ_স্থাপনা,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    অঙ্কন_মান=bytearray(너비*높이*4)
+                সংযোগ_স্থাপনা.sendall(b'\x01');초기=정확히(সংযোগ_স্থাপনা,24);প্রস্থ,উচ্চতা=struct.unpack('!HH',초기[:4]);নাম=정확히(সংযোগ_স্থাপনা,struct.unpack('!I',초기[20:24])[0])
+                assert (প্রস্থ,উচ্চতা)==(640,480) and b'jkoros native'==নাম
+                def পর্দা(증분=0):
+                    সংযোগ_স্থাপনা.sendall(struct.pack('!BBHHHH',3,증분,0,0,প্রস্থ,উচ্চতা));머리=정확히(সংযোগ_স্থাপনা,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    অঙ্কন_মান=bytearray(প্রস্থ*উচ্চতা*4)
                     for _ in range(수):
-                        X_বোতাম_অক্ষবিন্দু,Y_বোতাম_অক্ষবিন্দু,영역너비,영역높이,পদ্ধতি_মোড=struct.unpack('!HHHHi',정확히(সংযোগ_স্থাপনা,12));assert পদ্ধতি_মোড==0 and X_বোতাম_অক্ষবিন্দু+영역너비<=너비 and Y_বোতাম_অক্ষবিন্দু+영역높이<=높이
+                        X_বোতাম_অক্ষবিন্দু,Y_বোতাম_অক্ষবিন্দু,영역너비,영역높이,পদ্ধতি_মোড=struct.unpack('!HHHHi',정확히(সংযোগ_স্থাপনা,12));assert পদ্ধতি_মোড==0 and X_বোতাম_অক্ষবিন্দু+영역너비<=প্রস্থ and Y_বোতাম_অক্ষবিন্দু+영역높이<=উচ্চতা
                         পেল্=정확히(সংযোগ_স্থাপনা,영역너비*영역높이*4);합계+=len(পেল্)
-                        for নিবেশের_পঙ্_ক্তি in range(영역높이):অঙ্কন_মান[((Y_বোতাম_অক্ষবিন্দু+নিবেশের_পঙ্_ক্তি)*너비+X_বোতাম_অক্ষবিন্দু)*4:((Y_বোতাম_অক্ষবিন্দু+নিবেশের_পঙ্_ক্তি)*너비+X_বোতাম_অক্ষবিন্দু+영역너비)*4]=পেল্[নিবেশের_পঙ্_ক্তি*영역너비*4:(নিবেশের_পঙ্_ক্তি+1)*영역너비*4]
+                        for নিবেশের_পঙ্_ক্তি in range(영역높이):অঙ্কন_মান[((Y_বোতাম_অক্ষবিন্দু+নিবেশের_পঙ্_ক্তি)*প্রস্থ+X_বোতাম_অক্ষবিন্দু)*4:((Y_বোতাম_অক্ষবিন্দু+নিবেশের_পঙ্_ক্তি)*প্রস্থ+X_বোতাম_অক্ষবিন্দু+영역너비)*4]=পেল্[নিবেশের_পঙ্_ক্তি*영역너비*4:(নিবেশের_পঙ্_ক্তি+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(অঙ্কন_মান),'raw','BGRX').save(str(নির্গম/'native-vnc.png'))
+                        Image.frombytes('RGB',(প্রস্থ,উচ্চতা),bytes(অঙ্কন_মান),'raw','BGRX').save(str(নির্গম/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=পর্দা();assert 수>0 and 합계==প্রস্থ*উচ্চতা*4
                 রিপোর্ট_মান['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=পর্দা(1);assert 합계<প্রস্থ*উচ্চতা*4
                 রিপোর্ট_মান['checks'].append('RFB incremental update')
                 처음=len(লগ_সারি)
                 for অক্ষর_মান in 'echo VNC_NATIVE_PASS\r':

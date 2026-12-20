@@ -10,7 +10,7 @@ public final class Ffeil {
         FileInputStream ffrwd_VALUE = new FileInputStream(Enw);
         try {
             byte[] 임시 = new byte[16384]; int 수 = 0, VALUE;
-            while ((VALUE = ffrwd_VALUE.read()) != -1) { if (수 == 임시.length) throw new I_O_eithriad("Ffeil Maint 제한"); 임시[수++] = (byte)VALUE; }
+            while ((VALUE = ffrwd_VALUE.read()) != -1) { if (수 == 임시.length) throw new I_O_eithriad("Ffeil Maint Terfyn"); 임시[수++] = (byte)VALUE; }
             byte[] mesur = new byte[수]; System.arraycopy(임시, 0, mesur, 0, 수); return mesur;
         } finally { ffrwd_VALUE.close(); }
         } catch (java.io.IOException Gwall) { throw CONVERT_eithriad.I_O(Gwall); }

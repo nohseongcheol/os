@@ -237,11 +237,11 @@ void 유선망살피기(struct netif *장치) {
         int 속도 = 방식 == 7 ? 1000 : 방식 == 5 ? 100 : 방식 == 2 ? 10 : 0;
         유선.속도 = 상태 >= 0 && (상태 & BRGPHY_BMSR_LINK) ? 속도 : 0;
         if (유선.속도) {
-            uint32_t 설정 = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
-            설정 &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
-            유선저장기(GENET_EXT_RGMII_OOB_CTRL) = 설정 | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
-            설정 = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = 설정 | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            uint32_t सैटिंग्स = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
+            सैटिंग्स &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
+            유선저장기(GENET_EXT_RGMII_OOB_CTRL) = सैटिंग्स | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
+            सैटिंग्स = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
+            유선저장기(GENET_UMAC_CMD) = सैटिंग्स | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(장치)) netif_set_link_up(장치);
         } else if (netif_is_link_up(장치)) netif_set_link_down(장치);
     }

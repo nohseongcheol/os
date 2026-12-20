@@ -28,24 +28,24 @@ public final class 기본분할영역표 {
                 || (첫구역[510] & 0xff) != 0x55 || (첫구역[511] & 0xff) != 0xaa) {
             throw new IllegalArgumentException("올바른 MBR이 아닙니다.");
         }
-        List<karoganyo_Boleng> 결과 = new ArrayList<karoganyo_Boleng>();
+        List<karoganyo_Boleng> botso = new ArrayList<karoganyo_Boleng>();
         for (int tshupane = 0; tshupane < 4; tshupane++) {
-            int 위치 = 446 + tshupane * 16;
-            int 종류 = 첫구역[위치 + 4] & 0xff;
-            long dirisa = 작은순서정수(첫구역, 위치 + 8);
-            long lekanya = 작은순서정수(첫구역, 위치 + 12);
+            int felo = 446 + tshupane * 16;
+            int 종류 = 첫구역[felo + 4] & 0xff;
+            long dirisa = 작은순서정수(첫구역, felo + 8);
+            long lekanya = 작은순서정수(첫구역, felo + 12);
             if (종류 != 0 && lekanya != 0) {
-                결과.add(new karoganyo_Boleng(종류, dirisa, lekanya));
+                botso.add(new karoganyo_Boleng(종류, dirisa, lekanya));
             }
         }
-        return Collections.unmodifiableList(결과);
+        return Collections.unmodifiableList(botso);
     }
 
-    private long 작은순서정수(byte[] tshedimosetso, int 위치) {
-        return (tshedimosetso[위치] & 0xffL)
-                | ((tshedimosetso[위치 + 1] & 0xffL) << 8)
-                | ((tshedimosetso[위치 + 2] & 0xffL) << 16)
-                | ((tshedimosetso[위치 + 3] & 0xffL) << 24);
+    private long 작은순서정수(byte[] tshedimosetso, int felo) {
+        return (tshedimosetso[felo] & 0xffL)
+                | ((tshedimosetso[felo + 1] & 0xffL) << 8)
+                | ((tshedimosetso[felo + 2] & 0xffL) << 16)
+                | ((tshedimosetso[felo + 3] & 0xffL) << 24);
     }
 }
 

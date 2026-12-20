@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ==10) return "poweroff";
         return "help";
     }
-    static String 설명(int ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ) {
+    static String ᏄᏍᏛ_ᏗᎧᏃᏗ(int ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ) {
         if (ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ==0) return "IPv4 settings: address, netmask, gateway";
         if (ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ==1) return "IPv4 interface and route tools";
         if (ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ==2) return "ICMP echo and round-trip time";

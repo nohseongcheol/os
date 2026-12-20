@@ -20,8 +20,8 @@ public final class 수신창구 {
         catch (RuntimeException ГРЕШКА) { throw CONVERT_исклучок.Изврши_наредба(ГРЕШКА); }
     }
     public int број_на_порта() { return 표준창구.getLocalPort(); }
-    public void TIMEOUT(int 밀리초) throws В_И_исклучок {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void TIMEOUT(int милисекунда) throws В_И_исклучок {
+        try { 표준창구.setSoTimeout(милисекунда);
         } catch (java.io.IOException ГРЕШКА) { throw CONVERT_исклучок.В_И(ГРЕШКА); }
         catch (RuntimeException ГРЕШКА) { throw CONVERT_исклучок.Изврши_наредба(ГРЕШКА); }
     }

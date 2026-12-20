@@ -32,9 +32,9 @@ def ڕادان():
         def ناردن(دەیتا, 확인표시=b'jkoros-native> '):
             پرۆسە.stdin.write(دەیتا); پرۆسە.stdin.flush(); return 수신하기(확인표시)
         def توێکڵ(دێڕ, *예상결과):
-            결과=ناردن(دێڕ.encode()+b'\n')
-            for نرخ in 예상결과: assert نرخ in 결과, (دێڕ,نرخ,결과)
-            return 결과
+            ئەنجام=ناردن(دێڕ.encode()+b'\n')
+            for نرخ in 예상결과: assert نرخ in ئەنجام, (دێڕ,نرخ,ئەنجام)
+            return ئەنجام
         def فایل(ناو):
             دەق=توێکڵ('hex '+ناو,'HEX BEGIN','HEX END'); 찾은결과=re.search(r'HEX BEGIN (\d+)\n(.*?)HEX END',دەق,re.S)
             دەیتا=bytes.fromhex(''.join(찾은결과.group(2).split())); assert len(دەیتا)==int(찾은결과.group(1)); return دەیتا
@@ -72,20 +72,20 @@ def ڕادان():
             توێکڵ('echo recovered | wc -c','10\n')
             توێکڵ("python -c 'import jkoros; print(jkoros.read("+'"/작업/بەرنامە_f5044b9b.txt"'+"))'",'456','exit 0')
             توێکڵ('cd /; javac Hello.java','Compiled:','exit 0')
-            توێکڵ('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in فایل('/작업/자바.txt')
+            توێکڵ('java Hello > /작업/جاڤا.txt'); assert '안녕하세요'.encode() in فایل('/작업/جاڤا.txt')
             توێکڵ('cd 작업; echo "echo script > 실행결과" > فەرمان.sh; echo "false || echo recovered >> 실행결과" >> فەرمان.sh; sh فەرمان.sh')
             assert فایل('실행결과')==b'script\nrecovered\n'
             توێکڵ('rm 실행결과; echo "exit 7" > بزربوون_بەرنامە.sh; sh بزربوون_بەرنامە.sh; echo $?','7\n')
-            توێکڵ('rm بزربوون_بەرنامە.sh فەرمان.sh بەرنامە_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            توێکڵ('rm بزربوون_بەرنامە.sh فەرمان.sh بەرنامە_f5044b9b.txt جاڤا.txt 인사.txt; cd /; rmdir 작업')
             ڕەواکردن_ڕاپۆرت['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             توێکڵ('echo history-proof','history-proof')
-            결과=ناردن(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert 결과.count('history-proof')>=2, 결과
+            ئەنجام=ناردن(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert ئەنجام.count('history-proof')>=2, ئەنجام
             ناردن(b'echo eraseX\x7f\n',b'\r\nerase\r\njkoros-native> ')
-            결과=ناردن(b'echo ac\x1b[Db\n',b'\r\nabc\r\njkoros-native> '); assert '\nabc\n' in 결과, 결과
-            결과=ناردن(b'ec\tcomplete\n',b'\r\ncomplete\r\njkoros-native> '); assert '\ncomplete\n' in 결과,결과
-            결과=ناردن('echo 한글X'.encode()+b'\x7f\n', '\r\n한글\r\njkoros-native> '.encode()); assert '\n한글\n' in 결과,결과
+            ئەنجام=ناردن(b'echo ac\x1b[Db\n',b'\r\nabc\r\njkoros-native> '); assert '\nabc\n' in ئەنجام, ئەنجام
+            ئەنجام=ناردن(b'ec\tcomplete\n',b'\r\ncomplete\r\njkoros-native> '); assert '\ncomplete\n' in ئەنجام,ئەنجام
+            ئەنجام=ناردن('echo 한글X'.encode()+b'\x7f\n', '\r\n한글\r\njkoros-native> '.encode()); assert '\n한글\n' in ئەنجام,ئەنجام
             긴글='한글'*50
-            결과=ناردن(('echo '+긴글+'X').encode()+b'\x7f\x01\x05\n', ('\r\n'+긴글+'\r\njkoros-native> ').encode()); assert '\n'+긴글+'\n' in 결과
+            ئەنجام=ناردن(('echo '+긴글+'X').encode()+b'\x7f\x01\x05\n', ('\r\n'+긴글+'\r\njkoros-native> ').encode()); assert '\n'+긴글+'\n' in ئەنجام
             توێکڵ('terminal','TERMINAL READY')
             توێکڵ('clear')
             توێکڵ('echo "한글 터미널 ABC xyz 012 😀"','한글 터미널 ABC xyz 012 😀')
@@ -117,7 +117,7 @@ def ڕادان():
                     for 순번 in range(27): توێکڵ('echo scroll-'+str(순번),'scroll-'+str(순번))
                     ناردن(b'\x1b[5~\x1b[6~\n')
                     호출('screendump',{'filename':str(출력결과/'terminal-scroll.png'),'format':'png'})
-                    결과=ناردن(b'\x1b[24~\n',b'jkoros-native> '); assert 'TERMINAL CLOSED' in 결과,결과
+                    ئەنجام=ناردن(b'\x1b[24~\n',b'jkoros-native> '); assert 'TERMINAL CLOSED' in ئەنجام,ئەنجام
                     توێکڵ('rm visible.txt')
                     호출('quit')
             پرۆسە.wait(timeout=5)

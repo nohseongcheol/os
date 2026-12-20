@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import русский.자바.*;
+import русский.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -24,16 +24,16 @@ public class тест_интеграция {
         Path Store_ЗНАЧЕН = Path.of(System.getProperty("user.home"), "проверка_данные.txt");
         файл.Запись(Store_ЗНАЧЕН, текст);
         проверять(файл.Чтение(Store_ЗНАЧЕН).equals(текст), "UTF8_FILE");
-        проверять(문자.код_знака_СЧЁТ("한😀") == 2, "UNICODE");
-        проверять(문자.нормализовать_ЗНАЧЕН("\u1100\u1161").equals("가"), "NORMALIZATION");
+        проверять(СимволыТекста.код_знака_СЧЁТ("한😀") == 2, "UNICODE");
+        проверять(СимволыТекста.нормализовать_ЗНАЧЕН("\u1100\u1161").equals("가"), "NORMALIZATION");
         ЗНАЧЕН объект_ЗНАЧЕН = new ребенок_ЗНАЧЕН();
         проверять(объект_ЗНАЧЕН.Чтение() == 42 && (long)ребенок_ЗНАЧЕН.class.getMethod("Чтение").invoke(объект_ЗНАЧЕН) == 42, "OBJECT_INHERITANCE_REFLECTION");
         проверять(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("проверить"); }
         catch (IOException исключение) { проверять(исключение.getMessage().equals("проверить"), "EXCEPTION"); }
         AtomicInteger SUM_ЗНАЧЕН = new AtomicInteger();
-        Thread поток_ЗНАЧЕН_5b72a632 = 작업.запустить("한글 поток_ЗНАЧЕН_5b72a632", () -> SUM_ЗНАЧЕН.set(123));
-        작업.기다리기(поток_ЗНАЧЕН_5b72a632);
+        Thread поток_ЗНАЧЕН_5b72a632 = Задачи.запустить("한글 поток_ЗНАЧЕН_5b72a632", () -> SUM_ЗНАЧЕН.set(123));
+        Задачи.дождатьсяЗавершения(поток_ЗНАЧЕН_5b72a632);
         проверять(SUM_ЗНАЧЕН.get() == 123, "THREAD");
         ExecutorService работник_ЗНАЧЕН = Executors.newSingleThreadExecutor();
         try (ServerSocket сервер_ЗНАЧЕН = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
@@ -42,7 +42,7 @@ public class тест_интеграция {
                     BufferedReader Чтение = new BufferedReader(new InputStreamReader(сокет_ЗНАЧЕН.getInputStream()));
                     String строка_ввода;
                     while ((строка_ввода = Чтение.readLine()) != null && !строка_ввода.isEmpty()) {}
-                    byte[] основной_текст = 문자.кодировать(текст);
+                    byte[] основной_текст = СимволыТекста.кодировать(текст);
                     сокет_ЗНАЧЕН.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + основной_текст.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
                     сокет_ЗНАЧЕН.getOutputStream().write(основной_текст);
                 } catch (IOException ошибка) { throw new UncheckedIOException(ошибка); }

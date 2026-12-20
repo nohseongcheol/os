@@ -12,7 +12,7 @@ import zipfile
 
 def کلاس_ورودی_نام(path):
     """Read this_class, accepting all current constant-pool tags."""
-    from 컴파일러 import 자료읽기, 수정유티에프해독, 컴파일오류
+    from ترجمیسال import 자료읽기, 수정유티에프해독, 컴파일오류
     r = 자료읽기(Path(path).read_bytes())
     if r.수('I') != 0xcafebabe:
         raise 컴파일오류('Java کلاس_مقدار 표식이 아님: ' + str(path))
@@ -52,7 +52,7 @@ def c문자열(text):
 
 
 def ایجاد_ورودی(args):
-    from 컴파일러 import 컴파일오류
+    from ترجمیسال import 컴파일오류
     output = Path(args.output).absolute()
     if ':' in str(output):
         raise 컴파일오류('اجرا_فرمان پرونده 경로에는 Java کلاس_مقدار مسیر 구분자인 콜론(:)을 사용할 수 없음')
@@ -86,7 +86,7 @@ def ایجاد_ورودی(args):
         for i, p in enumerate(inputs + dependencies):
             if p.is_dir():
                 if p == output.parent or p in output.parents:
-                    raise 컴파일오류('خروجی 디렉터리를 포함한 입력 디렉터리는 사용할 수 없음')
+                    raise 컴파일오류('خروجی 디렉터리를 포함한 ورودی 디렉터리는 사용할 수 없음')
                 dest = lib / ('dependency-' + str(i))
                 shutil.copytree(str(p), str(dest), symlinks=False)
                 paths.append(str(dest.relative_to(app)))
@@ -106,7 +106,7 @@ def ایجاد_ورودی(args):
                 shutil.copy2(str(p), str(dest))
                 paths.append(str(dest.relative_to(app)))
             else:
-                raise 컴파일오류('پشتیبان_مقدار 입력: .java, .class, .jar, کلاس_مقدار/리소스 디렉터리')
+                raise 컴파일오류('پشتیبان_مقدار ورودی: .java, .class, .jar, کلاس_مقدار/리소스 디렉터리')
             if p.is_file():
                 digests[str(p)] = hashlib.sha256(p.read_bytes()).hexdigest()
         if sources:

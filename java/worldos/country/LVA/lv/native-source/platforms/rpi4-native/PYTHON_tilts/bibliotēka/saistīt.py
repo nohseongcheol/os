@@ -42,9 +42,9 @@ class saņemt_Stream:
         자신.남은자료 = b""
         자신.Palaist = operētājsistēma.ticks_ms()
 
-    def 정확히읽기(자신, 길이):
+    def 정확히읽기(자신, garums):
         dati = bytearray()
-        while len(dati) < 길이:
+        while len(dati) < garums:
             if operētājsistēma.ticks_ms() - 자신.Palaist > 90000:
                 raise ValueError("saistīt 중계 atbilde TIME_VALUE 초과")
             if not 자신.남은자료:
@@ -57,7 +57,7 @@ class saņemt_Stream:
                     continue
                 if not 자신.남은자료:
                     raise ValueError("saistīt 전송이 중간에 끝났습니다.")
-            krājums_COUNT = min(길이 - len(dati), len(자신.남은자료))
+            krājums_COUNT = min(garums - len(dati), len(자신.남은자료))
             dati.extend(자신.남은자료[:krājums_COUNT])
             자신.남은자료 = 자신.남은자료[krājums_COUNT:]
             operētājsistēma.sleep_ms(0)
@@ -95,10 +95,10 @@ def lejupielāde(pieprasījums, porta_numurs):
         머리 = Stream_VALUE.정확히읽기(8)
         if 머리[:4] != b"JKP1":
             raise ValueError("saistīt nodot_VALUE_630ba093 līguma_vērtība 불일치")
-        길이 = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
-        if 길이 > 8192:
+        garums = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
+        if garums > 8192:
             raise ValueError("saistīt 명세가 너무 큽니다.")
-        명세 = json.loads(Stream_VALUE.정확히읽기(길이).decode())
+        명세 = json.loads(Stream_VALUE.정확히읽기(garums).decode())
         if "error" in 명세:
             raise ValueError(명세["error"])
         if not 1 <= len(명세["files"]) <= 16:

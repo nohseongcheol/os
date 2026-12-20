@@ -116,8 +116,8 @@ def main():
             for offset in range(0, len(code), 64):
                 send(code[offset:offset + 64])
             send('JKOROS_SOURCE')
-            send("javac -encoding UTF-8 -cp /opt/jkoros/lib/한국어자바.jar -d /tmp /tmp/grafik_artış_test.java 인사.java")
-            send("java -cp /tmp:/opt/jkoros/lib/한국어자바.jar grafik_artış_test &")
+            send("javac -encoding UTF-8 -cp /opt/jkoros/lib/YerelJava.jar -d /tmp /tmp/grafik_artış_test.java Selamlama.java")
+            send("java -cp /tmp:/opt/jkoros/lib/YerelJava.jar grafik_artış_test &")
             ready = wait(r'JKOROS_GUI_READY (\d+) (\d+)')
             client = VNC(args.port)
             client.screenshot(report_dir / 'desktop-input.png')

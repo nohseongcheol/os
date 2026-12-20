@@ -9,5 +9,5 @@ int main(void) {
     kati_kōnae(Kōnae);
     if(roa_uara!=sizeof(raraunga)-1)return 4;
     for(int 수=0;수<roa_uara;수++)if(raraunga[수]!=읽은글[수])return 5;
-    return 출력(읽은글);
+    return huaputa(읽은글);
 }

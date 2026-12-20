@@ -25,4 +25,4 @@ lwIP TCP/UDP와 QEMU UART SLIP 연결을 사용한다. laatii_keɓe Pi 4 GENET �
 
 [사용법·구조·한계](../../platforms/rpi4-native/README.md), [kuutoro ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ fiilde 예제](../../platforms/rpi4-native/kuutoro/파일예제.cpp), [UDP 루프백 예제](../../platforms/rpi4-native/kuutoro/통신예제.cpp), [기존 aaluude_njaru 내부 호출 시험](../../platforms/rpi4-native/시험/파일호출.cpp)을 참고한다.
 
-C11/C++11의 한글 식별자·헤더 사용, SDK tafde_yuɓɓo, ELF 업로드·실행, juumre/부분 I_O 처리는 [한글 개발 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 통신 예제](../../platforms/rpi4-native/예제/한글코딩/waraango_njaru.c)도 제공한다.
+C11/C++11의 한글 식별자·헤더 사용, SDK tafde_yuɓɓo, ELF 업로드·실행, juumre/부분 I_O 처리는 [한글 개발 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 jokkondiral 예제](../../platforms/rpi4-native/예제/한글코딩/waraango_njaru.c)도 제공한다.

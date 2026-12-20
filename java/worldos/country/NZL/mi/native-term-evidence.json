@@ -6,7 +6,16 @@
     "WorldOS native/terms.py (current implementation roles)"
   ],
   "review": "Native-speaker review pending; proposals are not official standard terminology.",
-  "lexical_evidence": [],
+  "lexical_evidence": [
+    {
+      "lexeme": "ingoa",
+      "role": "Name of a file or a named object",
+      "reference": "https://pollex.eva.mpg.de/entry/higoa/",
+      "verified": "comparative dictionary attestation and historical reconstruction",
+      "historical_etymology": "POLLEX lists this reflex under Proto-Polynesian *higoa.",
+      "compound_status": "lexeme attestation"
+    }
+  ],
   "thread_example": {
     "name": "작업가닥",
     "meaning": "An independently scheduled execution sequence; current kernel schedules cooperatively.",
@@ -51,5 +60,515 @@
     "etymology_review": "pending",
     "whole_roles": 1368,
     "pending_roles": 2277
+  },
+  "residual_names": {
+    "global_roles": {
+      "가운데": "pokapū",
+      "개발": "whakapakaritanga",
+      "거리": "mataratanga",
+      "경계": "kotinga",
+      "글쇠": "pato",
+      "까닭": "whakataenga",
+      "넷째": "tuawhā",
+      "높이": "tiketike",
+      "다섯째": "tuarima",
+      "덧셈": "tāpiritanga",
+      "둘": "rua",
+      "둘째": "tuarua",
+      "문서": "mauhanga",
+      "밀리초": "hēkonamano",
+      "사각형": "tapawhā",
+      "성공": "angitu",
+      "셋째": "tuatoru",
+      "왼쪽": "mauī",
+      "용량": "kītanga",
+      "입력": "kōkuhunga",
+      "차이": "huatango",
+      "첫째": "tuatahi",
+      "초": "hēkona",
+      "최대": "mōrahi",
+      "최소": "mōkito",
+      "출력": "huaputa",
+      "표기": "reo_tohu",
+      "하나": "tahi",
+      "하드웨어": "pūmārō",
+      "한쌍": "tōpū",
+      "화면": "mata",
+      "나누기": "tohu_whakawehe_taumaha",
+      "나라": "whenua",
+      "더하기": "tohu_tāpiri_taumaha",
+      "뜻": "tikanga",
+      "빼기": "tohu_tango_taumaha",
+      "색": "mura",
+      "설명": "Whakaaturanga",
+      "속도": "horo",
+      "조각": "kongakonga",
+      "test_언어": "test_reo",
+      "자바": "Java"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "pokapū",
+      "wikt/middle"
+    ],
+    "개발": [
+      "whakapakaritanga",
+      "wikt/development"
+    ],
+    "거리": [
+      "mataratanga",
+      "wikt/distance"
+    ],
+    "경계": [
+      "kotinga",
+      "wikt/boundary"
+    ],
+    "글쇠": [
+      "pato",
+      "wikt/key"
+    ],
+    "글쇠판": [
+      "papapātuhi",
+      "cldr/keyboard"
+    ],
+    "기계": [
+      "mīhini",
+      "wikt/machine"
+    ],
+    "까닭": [
+      "whakataenga",
+      "wikt/cause"
+    ],
+    "나누기": [
+      "tohu whakawehe taumaha",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "whenua",
+      "wikt-native/Māori",
+      {
+        "entry_language": "Māori",
+        "form": "*fenua",
+        "language": "poz-pol-pro",
+        "relation": "inherited"
+      }
+    ],
+    "넷째": [
+      "tuawhā",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "tiketike",
+      "wikt/height",
+      {
+        "entry_language": "Māori",
+        "form": "*tike",
+        "language": "poz-pol-pro",
+        "relation": "derived"
+      }
+    ],
+    "다섯째": [
+      "tuarima",
+      "wikt/fifth"
+    ],
+    "닫기": [
+      "Kati",
+      "ui/nautilus/7034d1f8cb1ea033"
+    ],
+    "더하기": [
+      "tohu tāpiri taumaha",
+      "cldr/annotation-➕"
+    ],
+    "덧셈": [
+      "tāpiritanga",
+      "wikt/addition"
+    ],
+    "동작": [
+      "hohenga",
+      "wikt/action"
+    ],
+    "둘": [
+      "rua",
+      "wikt/two",
+      {
+        "entry_language": "Māori",
+        "form": "*rua",
+        "language": "poz-pep-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "tuarua",
+      "wikt/second"
+    ],
+    "뜻": [
+      "tikanga",
+      "wikt-native/Māori"
+    ],
+    "명령": [
+      "tono",
+      "wikt/command"
+    ],
+    "문서": [
+      "mauhanga",
+      "wikt/documentation"
+    ],
+    "밀리초": [
+      "hēkonamano",
+      "cldr/duration-millisecond"
+    ],
+    "빼기": [
+      "tohu tango taumaha",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "tapawhā",
+      "wikt/rectangle"
+    ],
+    "색": [
+      "mura",
+      "wikt-native/Māori"
+    ],
+    "설명": [
+      "Whakaaturanga",
+      "ui/nautilus/e12d1cce9c3a0ac3"
+    ],
+    "성공": [
+      "angitu",
+      "wikt/success"
+    ],
+    "셋째": [
+      "tuatoru",
+      "wikt/third"
+    ],
+    "속도": [
+      "horo",
+      "wikt-native/Māori",
+      {
+        "entry_language": "Māori",
+        "form": "*solo₃",
+        "language": "poz-pol-pro",
+        "relation": "inherited"
+      }
+    ],
+    "언어": [
+      "reo",
+      "wikt/language",
+      {
+        "entry_language": "Māori",
+        "form": "*leo",
+        "language": "poz-pnp-pro",
+        "relation": "inherited"
+      }
+    ],
+    "열기": [
+      "Huaki",
+      "ui/nautilus/d704d29068fbb8ba",
+      {
+        "entry_language_code": "mi",
+        "form": "*suaki",
+        "language": "poz-pep-pro",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "mauī",
+      "wikt/left"
+    ],
+    "용량": [
+      "kītanga",
+      "wikt/capacity"
+    ],
+    "입력": [
+      "kōkuhunga",
+      "wikt/input"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정수": [
+      "tau tōpū",
+      "wd/Q12503"
+    ],
+    "조각": [
+      "kongakonga",
+      "wikt-native/Māori"
+    ],
+    "중지": [
+      "Whakamutua",
+      "ui/nautilus/4efdc7308a32ade8"
+    ],
+    "차이": [
+      "huatango",
+      "wikt/difference"
+    ],
+    "첫째": [
+      "tuatahi",
+      "wikt/first"
+    ],
+    "초": [
+      "hēkona",
+      "cldr/duration-second"
+    ],
+    "최대": [
+      "mōrahi",
+      "wikt/maximum"
+    ],
+    "최소": [
+      "mōkito",
+      "wikt/minimum"
+    ],
+    "출력": [
+      "huaputa",
+      "wikt/output"
+    ],
+    "표기": [
+      "reo tohu",
+      "wikt/notation"
+    ],
+    "하나": [
+      "tahi",
+      "wikt/one"
+    ],
+    "하드웨어": [
+      "pūmārō",
+      "wikt/hardware"
+    ],
+    "한쌍": [
+      "tōpū",
+      "wikt/pair"
+    ],
+    "화면": [
+      "mata",
+      "wikt/screen",
+      {
+        "entry_language_code": "mi",
+        "form": "*mata",
+        "language": "poz-pol-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "wikt/boundary": {
+      "url": "https://en.wiktionary.org/wiki/boundary#English"
+    },
+    "wikt/key": {
+      "url": "https://en.wiktionary.org/wiki/key#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "wikt-native/Māori/whenua": {
+      "url": "https://en.wiktionary.org/wiki/whenua#M%C4%81ori",
+      "language": "mi"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt/height": {
+      "url": "https://en.wiktionary.org/wiki/height#English"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/7034d1f8cb1ea033": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기(_C)",
+      "msgid": "_Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "wikt/addition": {
+      "url": "https://en.wiktionary.org/wiki/addition#English"
+    },
+    "wikt/action": {
+      "url": "https://en.wiktionary.org/wiki/action#English"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "wikt-native/Māori/tikanga": {
+      "url": "https://en.wiktionary.org/wiki/tikanga#M%C4%81ori",
+      "language": "mi"
+    },
+    "wikt/command": {
+      "url": "https://en.wiktionary.org/wiki/command#English"
+    },
+    "wikt/documentation": {
+      "url": "https://en.wiktionary.org/wiki/documentation#English"
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wikt-native/Māori/mura": {
+      "url": "https://en.wiktionary.org/wiki/mura#M%C4%81ori",
+      "language": "mi"
+    },
+    "ui/nautilus/e12d1cce9c3a0ac3": {
+      "component": "po",
+      "context": "",
+      "korean": "설명",
+      "msgid": "Description",
+      "roles": [
+        "설명"
+      ]
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt-native/Māori/horo": {
+      "url": "https://en.wiktionary.org/wiki/horo#M%C4%81ori",
+      "language": "mi"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "ui/nautilus/d704d29068fbb8ba": {
+      "component": "po",
+      "context": "",
+      "korean": "열기",
+      "msgid": "Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt/capacity": {
+      "url": "https://en.wiktionary.org/wiki/capacity#English"
+    },
+    "wikt/input": {
+      "url": "https://en.wiktionary.org/wiki/input#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "wikt-native/Māori/kongakonga": {
+      "url": "https://en.wiktionary.org/wiki/kongakonga#M%C4%81ori",
+      "language": "mi"
+    },
+    "ui/nautilus/4efdc7308a32ade8": {
+      "component": "po",
+      "context": "",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "wikt/difference": {
+      "url": "https://en.wiktionary.org/wiki/difference#English"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wikt/maximum": {
+      "url": "https://en.wiktionary.org/wiki/maximum#English"
+    },
+    "wikt/minimum": {
+      "url": "https://en.wiktionary.org/wiki/minimum#English"
+    },
+    "wikt/output": {
+      "url": "https://en.wiktionary.org/wiki/output#English"
+    },
+    "wikt/notation": {
+      "url": "https://en.wiktionary.org/wiki/notation#English"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/hardware": {
+      "url": "https://en.wiktionary.org/wiki/hardware#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "wikt/screen": {
+      "url": "https://en.wiktionary.org/wiki/screen#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_reo",
+      "subject_role": "언어",
+      "attestation": [
+        "reo",
+        "wikt/language",
+        {
+          "entry_language": "Māori",
+          "form": "*leo",
+          "language": "poz-pnp-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

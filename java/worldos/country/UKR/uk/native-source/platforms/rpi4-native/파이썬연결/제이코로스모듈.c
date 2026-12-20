@@ -77,18 +77,18 @@ static mp_obj_t протокол_користувацьких_дейтаграм
 }
 static MP_DEFINE_CONST_FUN_OBJ_3(전문전송객체, протокол_користувацьких_дейтаграм_надсилати);
 static uint32_t 인터넷주소읽기(mp_obj_t значення) {
-    size_t 길이; const char *текст=mp_obj_str_get_data(значення,&길이);
+    size_t довжина_або_відстань; const char *текст=mp_obj_str_get_data(значення,&довжина_або_відстань);
     unsigned чинний_посада=0; uint32_t Адреса=0;
     for(unsigned 부분=0;부분<4;부분++) {
         unsigned значення=0,숫자수=0;
-        while(чинний_посада<길이&&текст[чинний_посада]>='0'&&текст[чинний_посада]<='9') {
+        while(чинний_посада<довжина_або_відстань&&текст[чинний_посада]>='0'&&текст[чинний_посада]<='9') {
             значення=значення*10+текст[чинний_посада++]-'0'; if(++숫자수>3||значення>255)mp_raise_OSError(MP_EINVAL);
         }
         if(!숫자수)mp_raise_OSError(MP_EINVAL);
         Адреса=Адреса<<8|значення;
-        if(부분<3&&(чинний_посада>=길이||текст[чинний_посада++]!='.'))mp_raise_OSError(MP_EINVAL);
+        if(부분<3&&(чинний_посада>=довжина_або_відстань||текст[чинний_посада++]!='.'))mp_raise_OSError(MP_EINVAL);
     }
-    if(чинний_посада!=길이)mp_raise_OSError(MP_EINVAL);
+    if(чинний_посада!=довжина_або_відстань)mp_raise_OSError(MP_EINVAL);
     return Адреса;
 }
 static mp_obj_t 전문주소전송(size_t 항목수, const mp_obj_t *аргумент_масив) {
@@ -121,9 +121,9 @@ static mp_obj_t зв_язок_потік(mp_obj_t учасник,mp_obj_t адр
 }
 static MP_DEFINE_CONST_FUN_OBJ_3(потік_Конектор_об_єкт,зв_язок_потік);
 static mp_obj_t 흐름읽기(mp_obj_t учасник,mp_obj_t 한도) {
-    int 길이=mp_obj_get_int(한도); if(길이<1||길이>512)mp_raise_OSError(MP_EINVAL);
+    int довжина_або_відстань=mp_obj_get_int(한도); if(довжина_або_відстань<1||довжина_або_відстань>512)mp_raise_OSError(MP_EINVAL);
     unsigned char дані[512];
-    intptr_t 개수=결과검사(사용자호출(2,mp_obj_get_int(учасник),(uintptr_t)дані,길이,0,0,0));
+    intptr_t 개수=결과검사(사용자호출(2,mp_obj_get_int(учасник),(uintptr_t)дані,довжина_або_відстань,0,0,0));
     return mp_obj_new_bytes(дані,개수);
 }
 static MP_DEFINE_CONST_FUN_OBJ_2(потік_читач_об_єкт,흐름읽기);

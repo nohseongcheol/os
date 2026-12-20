@@ -1,19 +1,19 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** ARM64 เครื่อง 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
+/** ARM64 เครื่อง เขต. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class บอร์ด {
     public static native int 표시화소읽기(int 가로, int แนวตั้ง_ตําแหน่ง);
-    public static native void 표시화소쓰기(int 가로, int แนวตั้ง_ตําแหน่ง, int 색);
+    public static native void 표시화소쓰기(int 가로, int แนวตั้ง_ตําแหน่ง, int สี);
     public static native int การควบคุมระยะไกล(int 종류, int การกระทํา);
     public static native void สิ้นสุดการโทร_ระยะไกล_คําสั่ง(int สถานะ_ค่า);
     public static native void ระยะไกล_รอเดี๋ยว(int สถานะ_ค่า);
     public static native void 직렬쓰기(int ค่า);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int มิลลิวินาที();
     public static native int หน่วยประมวลผลกลาง_สิทธิ์_ระดับ();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int แนวตั้ง_ตําแหน่ง, int 색);
+    public static native void 화면점(int 가로, int แนวตั้ง_ตําแหน่ง, int สี);
     public static native void หยุดชั่วคราว_ผู้ประมวลผล();
     public static native int เปิด_งาน(int ดัชนี);
     public static native int งาน_สถานะ(int ดัชนี);

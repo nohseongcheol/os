@@ -11,7 +11,7 @@ public final class conexiune {
         } catch (java.io.IOException eroare) { throw CONVERT_excepție.I_O(eroare); }
         catch (RuntimeException eroare) { throw CONVERT_excepție.executa_comandă(eroare); }
     }
-    public flux_de_intrare 입력() throws I_O_excepție {
+    public flux_de_intrare intrare() throws I_O_excepție {
         try { return new flux_de_intrare(Standard_bibliotecă_punte.getInputStream());
         } catch (java.io.IOException eroare) { throw CONVERT_excepție.I_O(eroare); }
         catch (RuntimeException eroare) { throw CONVERT_excepție.executa_comandă(eroare); }
@@ -21,15 +21,15 @@ public final class conexiune {
         } catch (java.io.IOException eroare) { throw CONVERT_excepție.I_O(eroare); }
         catch (RuntimeException eroare) { throw CONVERT_excepție.executa_comandă(eroare); }
     }
-    public void TIMEOUT(int 밀리초) throws I_O_excepție {
-        try { Standard_bibliotecă_punte.setSoTimeout(밀리초);
+    public void TIMEOUT(int milisecundă) throws I_O_excepție {
+        try { Standard_bibliotecă_punte.setSoTimeout(milisecundă);
         } catch (java.io.IOException eroare) { throw CONVERT_excepție.I_O(eroare); }
         catch (RuntimeException eroare) { throw CONVERT_excepție.executa_comandă(eroare); }
     }
     public int număr_port() { return Standard_bibliotecă_punte.getPort(); }
     public int local_număr_port() { return Standard_bibliotecă_punte.getLocalPort(); }
     public boolean 닫힘() { return Standard_bibliotecă_punte.isClosed(); }
-    public boolean 연결됨() { return Standard_bibliotecă_punte.isConnected(); }
+    public boolean Conectat() { return Standard_bibliotecă_punte.isConnected(); }
     public void Închide() throws I_O_excepție {
         try { Standard_bibliotecă_punte.close();
         } catch (java.io.IOException eroare) { throw CONVERT_excepție.I_O(eroare); }

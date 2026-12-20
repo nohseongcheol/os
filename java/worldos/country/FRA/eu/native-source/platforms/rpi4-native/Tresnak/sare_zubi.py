@@ -73,10 +73,10 @@ class sare_zubi:
     def 실행틀(자신, pakete_datuak):
         자신.informatika_zain[1] += struct.pack('!I', len(pakete_datuak)) + pakete_datuak
 
-    def balio_diagonalen_batura_pakete(자신, 방향, pakete_datuak):
+    def balio_diagonalen_batura_pakete(자신, Norabidea, pakete_datuak):
         if not 자신.atera_ba7b8054 or len(pakete_datuak)<20: return
         Geruzak_balio=(pakete_datuak[0]&15)*4
-        sarrera_balio={'time':time.monotonic(),'direction':방향,'bytes':len(pakete_datuak),'protocol':pakete_datuak[9]}
+        sarrera_balio={'time':time.monotonic(),'direction':Norabidea,'bytes':len(pakete_datuak),'protocol':pakete_datuak[9]}
         if pakete_datuak[9]==6 and len(pakete_datuak)>=Geruzak_balio+20:
             원본자료,helburu_datuak_helbide,순서번호,확인번호,konfigurazio_Atzeko_planoko_transferentzia_zerbitzu_adimenduna,Leihoa=struct.unpack_from('!HHIIHH',pakete_datuak,Geruzak_balio)
             sarrera_balio.update(source=원본자료,destination=helburu_datuak_helbide,seq=순서번호,ack=확인번호,flags=konfigurazio_Atzeko_planoko_transferentzia_zerbitzu_adimenduna&255,window=Leihoa,

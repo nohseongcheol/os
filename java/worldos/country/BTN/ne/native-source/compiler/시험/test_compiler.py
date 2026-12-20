@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.डाइरेक्टरी_मान = Path(self.임시.name)
 
-    def बनाउनुहोस्_स्रोत(self, स्रोत, 추가=None, 성공=True, लक्ष्य='linux', 내보냄=None):
+    def बनाउनुहोस्_स्रोत(self, स्रोत, 추가=None, सफलता=True, लक्ष्य='linux', 내보냄=None):
         बाटो_सूची = []
         for नाम, सामग्री_मान in dict({'시험': स्रोत}, **(추가 or {})).items():
             मार्ग = self.डाइरेक्टरी_मान / (नाम + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: आदेश += ['--export', 내보냄]
         मापन = subprocess.run(आदेश + बाटो_सूची,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if सफलता:
             self.assertEqual(मापन.returncode, 0, मापन.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(मापन.returncode, 0)
@@ -52,14 +52,14 @@ class 네이티브시험(unittest.TestCase):
                     + (가 << 나) + (가 >> 나) + (가 >>> 나);
             }
             public static int चलाउनुहोस्() {
-                int 합 = 7;
+                int योगफल = 7;
                 int मान = 12345;
                 for (int अनुक्रमणिका = -65; अनुक्रमणिका <= 65; अनुक्रमणिका++) {
                     मान = मान * 1664525 + 1013904223;
-                    합 = 합 * 31 + 섞기(मान, अनुक्रमणिका);
-                    합 += (byte)मान + (short)मान + (char)मान;
+                    योगफल = योगफल * 31 + 섞기(मान, अनुक्रमणिका);
+                    योगफल += (byte)मान + (short)मान + (char)मान;
                 }
-                return (합 & 0x7fffffff) % 251;
+                return (योगफल & 0x7fffffff) % 251;
             }
         }''')
 
@@ -67,11 +67,11 @@ class 네이티브시험(unittest.TestCase):
         self.자바대조('''public class 시험 {
             static int[] मान = {0, 1, -1, 7, -7, 2147483647, -2147483648};
             public static int चलाउनुहोस्() {
-                int 합 = 13;
+                int योगफल = 13;
                 for (int 가 = 0; 가 < मान.length; 가++)
                     for (int 나 = 1; 나 < मान.length; 나++)
-                        합 = 합 * 31 + मान[가] / मान[나] + मान[가] % मान[나];
-                return (합 & 0x7fffffff) % 251;
+                        योगफल = योगफल * 31 + मान[가] / मान[나] + मान[가] % मान[나];
+                return (योगफल & 0x7fffffff) % 251;
             }
         }''')
 
@@ -130,10 +130,10 @@ class 네이티브시험(unittest.TestCase):
         }''')
 
     def test_wide지역변수(self):
-        선언 = '\n'.join('int मान{} = {};'.format(अनुक्रमणिका, अनुक्रमणिका) for अनुक्रमणिका in range(270))
+        घोषणा = '\n'.join('int मान{} = {};'.format(अनुक्रमणिका, अनुक्रमणिका) for अनुक्रमणिका in range(270))
         덧셈 = '+'.join('मान{}'.format(अनुक्रमणिका) for अनुक्रमणिका in range(270))
-        self.자바대조('public class 시험 { public static int चलाउनुहोस्() {' + 선언 +
-                    'मान_269 += 300; return (' + 덧셈 + ') % 251; } }')
+        self.자바대조('public class 시험 { public static int चलाउनुहोस्() {' + घोषणा +
+                    'मान269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,13 +163,13 @@ class 네이티브시험(unittest.TestCase):
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
-                self.बनाउनुहोस्_स्रोत('public class 시험 { ' + 몸체 + ' }', 성공=False)
+                self.बनाउनुहोस्_स्रोत('public class 시험 { ' + 몸체 + ' }', सफलता=False)
 
     def test_실패시기존출력보존(self):
-        출력 = self.डाइरेक्टरी_मान / 'native'
-        출력.write_bytes(b'original-output')
-        self.बनाउनुहोस्_स्रोत('public class 시험 { public static int चलाउनुहोस्() { return missing; } }', 성공=False)
-        self.assertEqual(출력.read_bytes(), b'original-output')
+        आगत = self.डाइरेक्टरी_मान / 'native'
+        आगत.write_bytes(b'original-output')
+        self.बनाउनुहोस्_स्रोत('public class 시험 { public static int चलाउनुहोस्() { return missing; } }', सफलता=False)
+        self.assertEqual(आगत.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
         self.बनाउनुहोस्_स्रोत('public class 시험 { public static int चलाउनुहोस्() { return 37; } }')
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.डाइरेक्टरी_मान / 'native')]))
         # प्रयोगकर्ता ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.बनाउनुहोस्_स्रोत('public class 시험 { public static int चलाउनुहोस्() { return मोबाइल_मान.포트읽기(1); } }',
-                    {'मोबाइल_मान': 'public class मोबाइल_मान { public static native int 포트읽기(int मान); }'}, 성공=False, लक्ष्य='user')
+                    {'मोबाइल_मान': 'public class मोबाइल_मान { public static native int 포트읽기(int मान); }'}, सफलता=False, लक्ष्य='user')
 
     def test_내보내기검증(self):
         स्रोत = 'public class 시험 { public static int चलाउनुहोस्() { return 0; } static int 호출(int मान) { return मान; } }'
         self.बनाउनुहोस्_स्रोत(स्रोत, लक्ष्य='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.डाइरेक्टरी_मान / 'native')]))
-        self.बनाउनुहोस्_स्रोत(स्रोत, 성공=False, 내보냄='bad;name=시험.호출')
-        self.बनाउनुहोस्_स्रोत(स्रोत, 성공=False, 내보냄='missing=시험.없음')
+        self.बनाउनुहोस्_स्रोत(स्रोत, सफलता=False, 내보냄='bad;name=시험.호출')
+        self.बनाउनुहोस्_स्रोत(स्रोत, सफलता=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

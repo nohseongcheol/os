@@ -67,10 +67,10 @@ public final class عمل_قدر {
         프로그램끝 = 새끝;
     }
 
-    public void 실행문맥설정(int ابتدا_پتہ, String[] پیرا_میٹر_دلائل, String[] 환경) {
+    public void 실행문맥설정(int ابتدا_پتہ, String[] پیرا_میٹر_دلائل, String[] ماحول) {
         실행시작주소 = ابتدا_پتہ;
         실행인자 = پیرا_میٹر_دلائل.clone();
-        환경값 = 환경.clone();
+        환경값 = ماحول.clone();
     }
 
     public int 실행시작주소() { return 실행시작주소; }

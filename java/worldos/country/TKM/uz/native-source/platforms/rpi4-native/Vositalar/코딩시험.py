@@ -25,9 +25,9 @@ def Bajarish():
             bajarmoq_buyruq('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=o_lchov_ma_lumotlar/'oqim_VALUE.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/oqim_VALUE.c'),'-o',str(실행파일)])
-        bajarmoq_buyruq('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        bajarmoq_buyruq('korean-python',Project_ildiz/'예제/한글코딩/인사.py',['--include',str(Project_ildiz/'예제/한글코딩/한국어.py')],'안녕하세요 누리')
-        bajarmoq_buyruq('guest-korean-javac',Project_ildiz/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        bajarmoq_buyruq('c-stream-queues',실행파일,[],'C posix-kor 연결형 Aloqa PASS')
+        bajarmoq_buyruq('korean-python',Project_ildiz/'misol/한글코딩/인사.py',['--include',str(Project_ildiz/'misol/한글코딩/한국어.py')],'안녕하세요 누리')
+        bajarmoq_buyruq('guest-korean-javac',Project_ildiz/'misol/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         tasdiq_hisobot['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(o_lchov_ma_lumotlar/'report.json').write_text(json.dumps(tasdiq_hisobot,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':Bajarish()

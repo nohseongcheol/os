@@ -9,7 +9,7 @@ import 한국어.자체.실행할일;
 import 한국어.자체.동작받이;
 import 한국어.자체.동작알림;
 
-/** 자체 커널의 Swing fensetere: tn 입력 → konopo → MPUISE_eb81d7d9 SMS Tsosolosa. */
+/** 자체 커널의 Swing fensetere: tn Tsenya → konopo → MPUISE_eb81d7d9 SMS Tsosolosa. */
 public class 창예제 implements 실행할일, 동작받이 {
     private fensetere 인사창;
     private SMS_lefelo leina_lefelo;
@@ -26,7 +26,7 @@ public class 창예제 implements 실행할일, 동작받이 {
         인사창.tsenya_tlhakakaelo(인사말);
         인사창.tsenya_tlhakakaelo(new leibola("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.bontsha_fensetere();
-        출력.kwala_Mola("GUI 예제 Baakanya: 창예제");
+        출력.kwala_Mola("GUI Sekai Baakanya: 창예제");
     }
 
     public void 인사하기() {

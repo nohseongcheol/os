@@ -70,9 +70,9 @@ public final class 파일보존 {
             SMS_Terminál.Zápis("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         úložné_zariadenie_kontakt.Informačné_systémy_Aktívny_9e72441a = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { SMS_Terminál.Zápis("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int prvý = 보존본검사(0), druhý = 보존본검사(1);
+        if (prvý < 0 && druhý < 0) { SMS_Terminál.Zápis("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = prvý >= druhý ? 0 : 1; 세대번호 = prvý >= druhý ? prvý : druhý;
         if (Zaťaženie(현재보존본) < 0) {
             SMS_Terminál.Zápis("STORE read failed; halted to preserve files\n"); telefón_VALUE.정지();
         }

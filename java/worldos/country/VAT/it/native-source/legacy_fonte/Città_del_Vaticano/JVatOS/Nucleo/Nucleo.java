@@ -4,8 +4,8 @@ package Città_del_Vaticano.JVatOS.Nucleo;
 import Città_del_Vaticano.JVatOS.Memoria_area.Memoria_manager;
 import Città_del_Vaticano.JVatOS.Memoria_area.Gestione_pagine;
 import Città_del_Vaticano.JVatOS.input_VALORE.input_manager;
-import Città_del_Vaticano.JVatOS.작업.Processi_VALORE;
-import Città_del_Vaticano.JVatOS.작업.Pianificatore;
+import Città_del_Vaticano.JVatOS.Attività.Processi_VALORE;
+import Città_del_Vaticano.JVatOS.Attività.Pianificatore;
 import Città_del_Vaticano.JVatOS.chiamata_di_sistema.chiamata_di_sistema;
 import Città_del_Vaticano.JVatOS.file_system.File_descrittore_tabella;
 import Città_del_Vaticano.JVatOS.file_system.file_system;
@@ -14,17 +14,17 @@ import Città_del_Vaticano.JVatOS.file_system.file_system;
 public final class Nucleo {
     private final hardware_VALORE cellulare_VALORE;
     private final Memoria_manager Memoria_area = new Memoria_manager(32 * 1024 * 1024);
-    private final Gestione_pagine 쪽관리 = new Gestione_pagine();
+    private final Gestione_pagine gestioneDellePagine = new Gestione_pagine();
     private final file_system file_system = new file_system();
-    private final Pianificatore Pianificatore = new Pianificatore(쪽관리);
-    private final input_manager 입력관리 = new input_manager(256);
-    private final Processi_VALORE 첫과정;
+    private final Pianificatore Pianificatore = new Pianificatore(gestioneDellePagine);
+    private final input_manager GestioneDegliIngressi = new input_manager(256);
+    private final Processi_VALORE primoProcesso;
     private final chiamata_di_sistema chiamata_di_sistema;
 
     public Nucleo(hardware_VALORE cellulare_VALORE) {
         this.cellulare_VALORE = cellulare_VALORE;
-        첫과정 = Pianificatore.첫과정(new File_descrittore_tabella(file_system));
-        chiamata_di_sistema = new chiamata_di_sistema(file_system, 쪽관리, Pianificatore, cellulare_VALORE, 입력관리);
+        primoProcesso = Pianificatore.primoProcesso(new File_descrittore_tabella(file_system));
+        chiamata_di_sistema = new chiamata_di_sistema(file_system, gestioneDellePagine, Pianificatore, cellulare_VALORE, GestioneDegliIngressi);
     }
 
     public void avvia() {
@@ -32,15 +32,15 @@ public final class Nucleo {
     }
 
     public void Esegui_passaggio() {
-        cellulare_VALORE.중앙처리장치멈춤();
+        cellulare_VALORE.arrestaProcessore();
     }
 
     public Memoria_manager Memoria_area() {
         return Memoria_area;
     }
 
-    public Gestione_pagine 쪽관리() {
-        return 쪽관리;
+    public Gestione_pagine gestioneDellePagine() {
+        return gestioneDellePagine;
     }
 
     public file_system file_system() {
@@ -51,12 +51,12 @@ public final class Nucleo {
         return Pianificatore;
     }
 
-    public input_manager 입력관리() {
-        return 입력관리;
+    public input_manager GestioneDegliIngressi() {
+        return GestioneDegliIngressi;
     }
 
-    public Processi_VALORE 첫과정() {
-        return 첫과정;
+    public Processi_VALORE primoProcesso() {
+        return primoProcesso;
     }
 
     public chiamata_di_sistema chiamata_di_sistema() {

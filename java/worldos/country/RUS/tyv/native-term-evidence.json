@@ -38,5 +38,374 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Өйлээшкиннер",
+      "오류": "Алдаг",
+      "이름": "Ат",
+      "크기": "Хемчээл",
+      "파일": "Файл",
+      "도구": "Херекселдер",
+      "취소": "Ойталал",
+      "파일명": "Файлдың_ады",
+      "값": "Үнези",
+      "둘": "ийи",
+      "둘째": "ийиги",
+      "색": "өң",
+      "설명": "Тайылбыры",
+      "암호": "Пароль",
+      "언어": "Дыл",
+      "오른쪽": "оң",
+      "왼쪽": "солагай",
+      "첫째": "бирги",
+      "초": "секунда",
+      "판번호": "Янзызы",
+      "하나": "бир",
+      "까닭": "уржук",
+      "넷째": "дөрткү",
+      "다섯째": "бешки",
+      "단어": "сөс",
+      "량": "сан",
+      "방향": "уг",
+      "셋째": "үшкү",
+      "수": "дугаар",
+      "시간": "шак",
+      "정보": "медээ",
+      "test_낱말": "test_сөс",
+      "test_언어": "test_Дыл",
+      "계속": "Улаштырар",
+      "내려받기": "Кииртир",
+      "도움말": "Дуза",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Үнези",
+      "mw/redirect-value"
+    ],
+    "계속": [
+      "Улаштырар",
+      "commonvoice/tyv/pages/contribute/common.ftl#continue"
+    ],
+    "까닭": [
+      "уржук",
+      "plm/28592122/tyv-000"
+    ],
+    "내려받기": [
+      "Кииртир",
+      "commonvoice/tyv/pages/datasets.ftl#download"
+    ],
+    "넷째": [
+      "дөрткү",
+      "wikt-native/Tuvan"
+    ],
+    "다섯째": [
+      "бешки",
+      "wikt-native/Tuvan"
+    ],
+    "단어": [
+      "сөс",
+      "plm/27961480/tyv-000",
+      {
+        "entry_language_code": "tyv",
+        "form": "*söŕ",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "Херекселдер",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "Дуза",
+      "commonvoice/tyv/pages/common.ftl#help"
+    ],
+    "둘": [
+      "ийи",
+      "wikt/two",
+      {
+        "entry_language": "Tuvan",
+        "form": "*ẹk(k)i",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "ийиги",
+      "wikt/second"
+    ],
+    "량": [
+      "сан",
+      "plm/28558354/tyv-000"
+    ],
+    "방향": [
+      "уг",
+      "wikt-native/Tuvan"
+    ],
+    "색": [
+      "өң",
+      "wd/Q1075",
+      {
+        "entry_language": "Tuvan",
+        "form": "*öŋ",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "설명": [
+      "Тайылбыры",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "үшкү",
+      "wikt-native/Tuvan"
+    ],
+    "수": [
+      "дугаар",
+      "plm/37301377/tyv-000",
+      {
+        "entry_language_code": "tyv",
+        "form": "*toɣa-",
+        "language": "xgn-pro",
+        "relation": "derived"
+      }
+    ],
+    "시간": [
+      "шак",
+      "plm/28534963/tyv-000",
+      {
+        "entry_language_code": "tyv",
+        "form": "*čāk",
+        "language": "trk-pro",
+        "relation": "derived"
+      }
+    ],
+    "암호": [
+      "Пароль",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Дыл",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "tyv",
+        "form": "*til",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "오른쪽": [
+      "оң",
+      "wikt/right",
+      {
+        "entry_language_code": "tyv",
+        "form": "*oŋ",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "солагай",
+      "wikt/left"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정보": [
+      "медээ",
+      "wikt-native/Tuvan",
+      {
+        "entry_language": "Tuvan",
+        "form": "ᠮᠡᠳᠡᠭᠡ",
+        "language": "cmg",
+        "relation": "borrowed"
+      }
+    ],
+    "첫째": [
+      "бирги",
+      "wikt/first"
+    ],
+    "초": [
+      "секунда",
+      "wikt/second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Файлдың ады",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "Янзызы",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "бир",
+      "wikt/one",
+      {
+        "entry_language": "Tuvan",
+        "form": "*bīr",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/tyv/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/tyv/pages/contribute/common.ftl"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "commonvoice/tyv/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/tyv/pages/datasets.ftl"
+    },
+    "wikt-native/Tuvan/дөрткү": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B4%D3%A9%D1%80%D1%82%D0%BA%D2%AF#Tuvan",
+      "language": "tyv"
+    },
+    "wikt-native/Tuvan/бешки": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B1%D0%B5%D1%88%D0%BA%D0%B8#Tuvan",
+      "language": "tyv"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "commonvoice/tyv/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/tyv/pages/common.ftl"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "wikt-native/Tuvan/уг": {
+      "url": "https://en.wiktionary.org/wiki/%D1%83%D0%B3#Tuvan",
+      "language": "tyv"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt-native/Tuvan/үшкү": {
+      "url": "https://en.wiktionary.org/wiki/%D2%AF%D1%88%D0%BA%D2%AF#Tuvan",
+      "language": "tyv"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Tuvan/медээ": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BC%D0%B5%D0%B4%D1%8D%D1%8D#Tuvan",
+      "language": "tyv"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_сөс",
+      "subject_role": "단어",
+      "attestation": [
+        "сөс",
+        "plm/27961480/tyv-000",
+        {
+          "entry_language_code": "tyv",
+          "form": "*söŕ",
+          "language": "trk-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Дыл",
+      "subject_role": "언어",
+      "attestation": [
+        "Дыл",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "tyv",
+          "form": "*til",
+          "language": "trk-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

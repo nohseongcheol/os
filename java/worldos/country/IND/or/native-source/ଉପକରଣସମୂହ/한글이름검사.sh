@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 # 외국어판의 이름을 한국어 전용 규칙으로 거부하지 않는다.
-# 뜻·어원 검토 여부는 native-pending.tsv와 native-term-evidence.json에 기록한다.
+# ମାନେ·어원 검토 여부는 native-pending.tsv와 native-term-evidence.json에 기록한다.
 python3 - <<'PY'
 from pathlib import Path
 import re

@@ -9,17 +9,17 @@ public final class फाइल {
         try {
         FileInputStream 흐름 = new FileInputStream(नाम);
         try {
-            byte[] 임시 = new byte[16384]; int 수 = 0, 값;
-            while ((값 = 흐름.read()) != -1) { if (수 == 임시.length) throw new 입출력예외("फाइल आकार 제한"); 임시[수++] = (byte)값; }
-            byte[] 결과 = new byte[수]; System.arraycopy(임시, 0, 결과, 0, 수); return 결과;
+            byte[] 임시 = new byte[16384]; int 수 = 0, मूल्य;
+            while ((मूल्य = 흐름.read()) != -1) { if (수 == 임시.length) throw new 입출력예외("फाइल आकार 제한"); 임시[수++] = (byte)मूल्य; }
+            byte[] नतीजा = new byte[수]; System.arraycopy(임시, 0, नतीजा, 0, 수); return नतीजा;
         } finally { 흐름.close(); }
         } catch (java.io.IOException त्रुटि) { throw 예외변환.입출력(त्रुटि); }
         catch (RuntimeException त्रुटि) { throw 예외변환.실행(त्रुटि); }
     }
-    public static void 바이트쓰기(String नाम, byte[] 내용) throws 입출력예외 {
+    public static void 바이트쓰기(String नाम, byte[] विषय) throws 입출력예외 {
         try {
         FileOutputStream 흐름 = new FileOutputStream(नाम);
-        try { for (int 반복자리 = 0; 반복자리 < 내용.length; 반복자리++) 흐름.write(내용[반복자리] & 255); } finally { 흐름.close(); }
+        try { for (int 반복자리 = 0; 반복자리 < विषय.length; 반복자리++) 흐름.write(विषय[반복자리] & 255); } finally { 흐름.close(); }
         } catch (java.io.IOException त्रुटि) { throw 예외변환.입출력(त्रुटि); }
         catch (RuntimeException त्रुटि) { throw 예외변환.실행(त्रुटि); }
     }
@@ -28,8 +28,8 @@ public final class फाइल {
         } catch (java.io.IOException त्रुटि) { throw 예외변환.입출력(त्रुटि); }
         catch (RuntimeException त्रुटि) { throw 예외변환.실행(त्रुटि); }
     }
-    public static void लिखू(String नाम, String 내용) throws 입출력예외 {
-        try { 바이트쓰기(नाम, 문자.부호화(내용));
+    public static void लिखू(String नाम, String विषय) throws 입출력예외 {
+        try { 바이트쓰기(नाम, 문자.부호화(विषय));
         } catch (java.io.IOException त्रुटि) { throw 예외변환.입출력(त्रुटि); }
         catch (RuntimeException त्रुटि) { throw 예외변환.실행(त्रुटि); }
     }

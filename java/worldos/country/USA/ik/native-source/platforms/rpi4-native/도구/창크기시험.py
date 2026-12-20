@@ -73,12 +73,12 @@ def 창크기시험(너비, 높이, 결과경로):
                 assert 면적 == 너비*높이, 면적
                 return 그림
 
-    def 화소확인(좌표, 색):
+    def 화소확인(좌표, kalaq):
         마감 = time.monotonic()+10
         while True:
             그림 = 화상()
-            if 그림.getpixel(좌표) == 색: return 그림
-            if time.monotonic() > 마감: raise AssertionError((좌표, 그림.getpixel(좌표), 색))
+            if 그림.getpixel(좌표) == kalaq: return 그림
+            if time.monotonic() > 마감: raise AssertionError((좌표, 그림.getpixel(좌표), kalaq))
 
     def 올리기(이름, 자료): 전송.storbinary('STOR '+이름, io.BytesIO(자료))
 

@@ -187,19 +187,19 @@ def ukloniti_stavka(ime):
     print("ukloniti_stavka 완료:", ime)
 
 
-def koristiti(인수):
+def koristiti(Argumenti):
     broj_porta = 8027
-    if len(인수) >= 2 and 인수[-2] == "--port":
-        broj_porta = int(인수[-1])
-        인수 = 인수[:-2]
-    if 인수 == ["list"]:
+    if len(Argumenti) >= 2 and Argumenti[-2] == "--port":
+        broj_porta = int(Argumenti[-1])
+        Argumenti = Argumenti[:-2]
+    if Argumenti == ["list"]:
         for ime, msinfo32_exe in 목록읽기().items():
             print(ime, msinfo32_exe["version"])
-    elif len(인수) == 2 and 인수[0] == "install":
-        instaliraj_VALUE(인수[1], broj_porta)
-    elif len(인수) == 2 and 인수[0] == "uninstall":
-        ukloniti_stavka(인수[1])
-    elif not 인수 or 인수 in (["--help"], ["--version"]):
+    elif len(Argumenti) == 2 and Argumenti[0] == "install":
+        instaliraj_VALUE(Argumenti[1], broj_porta)
+    elif len(Argumenti) == 2 and Argumenti[0] == "uninstall":
+        ukloniti_stavka(Argumenti[1])
+    elif not Argumenti or Argumenti in (["--help"], ["--version"]):
         print("jkoros pip 1 / MicroPython izvor_stablo 설치기 (PyPA pip 전체가 아님)")
         print("pip install ime[==버전] [--port 8027] | pip list | pip uninstall ime")
         print("host: Alatke/Izvrši_komanda.py --network --pip; /lib는 재부팅 때 사라지는 RAM입니다.")

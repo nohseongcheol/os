@@ -236,7 +236,7 @@ def 적재시험():
             경로 = 폴더 / (이름 + '.class'); 경로.write_bytes(자료)
             항목.append(이름 + '.class=' + str(경로))
         묶음 = 폴더 / 'build/java-files.bin'
-        subprocess.run([sys.executable, str(위치 / '도구/자바파일묶기.py'), '-o', str(묶음)] + 항목, check=True)
+        subprocess.run([sys.executable, str(위치 / '工具盒/자바파일묶기.py'), '-o', str(묶음)] + 항목, check=True)
         subprocess.run(['as', '--32', '-o', str(폴더 / 'user.o'), str(위치 / '부팅/사용자.s')], cwd=str(폴더), check=True)
         커널 = 폴더 / 'kernel.elf'
         subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/배치.ld'), '-o', str(커널),

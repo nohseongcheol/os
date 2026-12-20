@@ -33,7 +33,7 @@ def শ্রেণী_ভুক্তি_নাম(path):
         elif tag == 15:
             r.পড়া(3)
         else:
-            raise 컴파일오류('알 수 없는 ধ্রুবক_মান 종류: ' + str(tag))
+            raise 컴파일오류('알 수 없는 ধ্রুবক_মান জিনিস: ' + str(tag))
         i += 1
     r.পড়া(2)
     try:
@@ -86,7 +86,7 @@ def ক্রিয়েট_ভুক্তি(args):
         for i, p in enumerate(inputs + dependencies):
             if p.is_dir():
                 if p == output.parent or p in output.parents:
-                    raise 컴파일오류('নির্গম 디렉터리를 포함한 입력 디렉터리는 사용할 수 없음')
+                    raise 컴파일오류('নির্গম 디렉터리를 포함한 ইনপুট 디렉터리는 사용할 수 없음')
                 dest = lib / ('dependency-' + str(i))
                 shutil.copytree(str(p), str(dest), symlinks=False)
                 paths.append(str(dest.relative_to(app)))
@@ -106,7 +106,7 @@ def ক্রিয়েট_ভুক্তি(args):
                 shutil.copy2(str(p), str(dest))
                 paths.append(str(dest.relative_to(app)))
             else:
-                raise 컴파일오류('সমর্থন_মান 입력: .java, .class, .jar, শ্রেণী_মান/리소스 디렉터리')
+                raise 컴파일오류('সমর্থন_মান ইনপুট: .java, .class, .jar, শ্রেণী_মান/리소스 디렉터리')
             if p.is_file():
                 digests[str(p)] = hashlib.sha256(p.read_bytes()).hexdigest()
         if sources:

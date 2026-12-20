@@ -17,7 +17,7 @@ public final class 기계어미리번역 {
         자료읽개(byte[] 입력자료) { 자료 = 입력자료; }
         byte[] 읽기(int 길이) {
             if (길이 < 0 || 길이 > 자료.length - 위치) throw new 번역오류("잘린 클래스 또는 명령 자료");
-            byte[] 결과 = Arrays.copyOfRange(자료, 위치, 위치 + 길이); 위치 += 길이; return 결과;
+            byte[] resultaat = Arrays.copyOfRange(자료, 위치, 위치 + 길이); 위치 += 길이; return resultaat;
         }
         int 한바이트() { if (위치 >= 자료.length) throw new 번역오류("잘린 명령 자료"); return 자료[위치++] & 255; }
         int 두바이트() { return (한바이트() << 8) | 한바이트(); }
@@ -94,21 +94,21 @@ public final class 기계어미리번역 {
             return new 함수참조(클래스명(쌍[0]), 문자(이름쌍[0]), 문자(이름쌍[1]));
         }
         Map<String, byte[]> 속성읽기(자료읽개 읽개) {
-            Map<String, byte[]> 결과 = new LinkedHashMap<>();
+            Map<String, byte[]> resultaat = new LinkedHashMap<>();
             int 개수 = 읽개.두바이트();
             for (int 순번 = 0; 순번 < 개수; 순번++) {
                 String 속성이름 = 문자(읽개.두바이트()); byte[] 값 = 읽개.읽기(읽개.네바이트());
-                if (결과.put(속성이름, 값) != null) throw new 번역오류("겹친 속성: " + 속성이름);
+                if (resultaat.put(속성이름, 값) != null) throw new 번역오류("겹친 속성: " + 속성이름);
             }
-            return 결과;
+            return resultaat;
         }
         List<멤버자료> 멤버읽기(자료읽개 읽개) {
-            List<멤버자료> 결과 = new ArrayList<>(); int 개수 = 읽개.두바이트();
+            List<멤버자료> resultaat = new ArrayList<>(); int 개수 = 읽개.두바이트();
             for (int 순번 = 0; 순번 < 개수; 순번++) {
                 int 접근 = 읽개.두바이트(); String 함수이름 = 문자(읽개.두바이트()), 서술 = 문자(읽개.두바이트());
-                결과.add(new 멤버자료(접근, 함수이름, 서술, 속성읽기(읽개)));
+                resultaat.add(new 멤버자료(접근, 함수이름, 서술, 속성읽기(읽개)));
             }
-            return 결과;
+            return resultaat;
         }
     }
     static final class 함수형식 {
@@ -124,15 +124,15 @@ public final class 기계어미리번역 {
         }
     }
     static List<String> 형식읽기(String 서술) {
-        List<String> 결과 = new ArrayList<>();
+        List<String> resultaat = new ArrayList<>();
         String[] 허용형식 = {"Ljava/lang/String;", "[I", "I", "Z", "B", "C", "S", "V"};
         for (int 위치 = 0; 위치 < 서술.length();) {
             String 선택 = null;
             for (String 형식 : 허용형식) if (서술.startsWith(형식, 위치)) { 선택 = 형식; break; }
             if (선택 == null) throw new 번역오류("지원하지 않는 자료형: " + 서술);
-            결과.add(선택); 위치 += 선택.length();
+            resultaat.add(선택); 위치 += 선택.length();
         }
-        return 결과;
+        return resultaat;
     }
     static String 기호(String 종류, String... 부분들) {
         try {
@@ -347,7 +347,7 @@ public final class 기계어미리번역 {
             String[] 쌍 = 줄.split("\t"); 이름표.put(쌍[0], 쌍[1]);
         }
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
-        Matcher 찾개 = 토막식.matcher(원문); StringBuffer 결과 = new StringBuffer();
+        Matcher 찾개 = 토막식.matcher(원문); StringBuffer resultaat = new StringBuffer();
         while (찾개.find()) {
             String 이름 = 찾개.group(), 새이름 = 이름;
             if (!이름.startsWith("//") && !이름.startsWith("/*") && !이름.startsWith("\"") && !이름.startsWith("'") && !공개이름.contains(이름)) {
@@ -360,9 +360,9 @@ public final class 기계어미리번역 {
                     새이름 = 표기.toString();
                 }
             }
-            찾개.appendReplacement(결과, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(resultaat, Matcher.quoteReplacement(새이름));
         }
-        찾개.appendTail(결과); return 결과.toString();
+        찾개.appendTail(resultaat); return resultaat.toString();
     }
     String 엑스함수본문(함수참조 함수, 멤버자료 자료, Map<String,String> 기계표, String 대상) {
         String 표식 = 기호("method", 함수.부분들());

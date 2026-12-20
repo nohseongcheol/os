@@ -98,8 +98,8 @@ def 실행시험(종류):
         računar.komanda('javac Calc.java', ['Compiled: Calc.class', 'Exit: 0'])
         기대 = ['720', '21', '0', 'true', 'false', 'true', '-2147483648', 'guest', '5', '2',
                 'sum=21', '12xfalse', 'logic=true', 'b', 'letter=b', '20']
-        출력 = računar.komanda('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
-        KR['guest_output'] = 출력
+        izlaz = računar.komanda('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
+        KR['guest_output'] = izlaz
         stavka_Lista = računar.komanda('ls', ['Calc.class'])
         promeniti_veličinu = int(re.search(r'Calc\.class\s+(\d+) bytes', stavka_Lista).group(1))
         with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as Imenik_VALUE:
@@ -258,7 +258,7 @@ def 적재시험():
 if __name__ == '__main__':
     raščlaniti_VALUE = argparse.ArgumentParser()
     raščlaniti_VALUE.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
-    인수 = raščlaniti_VALUE.parse_args()
-    KR = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
+    Argumenti = raščlaniti_VALUE.parse_args()
+    KR = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if Argumenti.boot == 'both' else (Argumenti.boot,))}
     KR['import'] = 적재시험()
     (pozicija / 'build/자바시험.json').write_text(json.dumps(KR, ensure_ascii=False, indent=2) + '\n')

@@ -76,7 +76,7 @@ def 해상도시험(너비, 높이, 결과경로):
             if 그림.getpixel(좌표) == 색: return 그림
             if time.monotonic() > 마감: raise AssertionError((좌표, 그림.getpixel(좌표), 색))
 
-    def 올리기(이름, 자료): 전송.storbinary('STOR '+이름, io.BytesIO(자료))
+    def 올리기(edin, 자료): 전송.storbinary('STOR '+edin, io.BytesIO(자료))
 
     try:
         기다리기(b'TERMINAL READY')
@@ -142,10 +142,10 @@ public class 해상도시험 {
     public static void main(String[] 인수) {
         int 너비=화면.너비(), 높이=화면.높이();
         if (너비!=WIDTH || 높이!=HEIGHT) throw new 상태예외("크기");
-        try { 화면.사각형(너비,높이-1,1,1,0); throw new 상태예외("범위"); }
+        try { 화면.fasene(너비,높이-1,1,1,0); throw new 상태예외("범위"); }
         catch (잘못된인수예외 오류) { }
         화면.지우기(0x302018);
-        화면.사각형(너비-1,높이-1,1,1,0x998877);
+        화면.fasene(너비-1,높이-1,1,1,0x998877);
         System.out.println("JAVA RESOLUTION PASS");
         화면.기다리기();
     }
@@ -166,7 +166,7 @@ public class 해상도시험 {
         int 높이=한국어.자체.화면.높이();
         if (너비!=WIDTH || 높이!=HEIGHT) return;
         한국어.자체.화면.지우기(3153944);
-        한국어.자체.화면.사각형(너비-1,높이-1,1,1,10061943);
+        한국어.자체.화면.fasene(너비-1,높이-1,1,1,10061943);
         한국어.자체.출력.줄쓰기("JAVA RESOLUTION PASS");
         한국어.자체.화면.기다리기();
     }
@@ -183,7 +183,7 @@ public class 해상도시험 {
         그림 = 화소확인((가로, 세로), (32, 80, 144))
         그림.save(str(결과경로/(크기글+'.png')))
         시작 = len(기록); 클릭(가로+80, 세로+155)
-        기다리기('SWING CLICK 이름'.encode(), 시작)
+        기다리기('SWING CLICK edin'.encode(), 시작)
         시작 = len(기록); 클릭(가로+385, 세로+15); 기다리기(b'jkoros-native> ', 시작)
         assert 'AFTER_RESOLUTION' in 셸('echo AFTER_RESOLUTION')
         print('PASS:', 크기글, 'RGB32, VNC, terminal drag/close, C/Python/Java bounds, centered Swing callbacks', flush=True)
@@ -205,7 +205,7 @@ def 시작():
         for 잘못된값 in ('0x0', '639x480', '1920x1081', '1921x1080', '1920*1080'):
             결과 = subprocess.run(['python3', str(기준/'도구/실행.py'), '--resolution', 잘못된값], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             assert 결과.returncode == 2 and b'--resolution' in 결과.stderr
-        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(결과경로), str(기준/'시험/자바/스윙시험.java')])
+        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(결과경로), str(기준/'시험/Java/스윙시험.java')])
         for 너비, 높이 in ((1920,1080), (1280,720), (640,480)):
             해상도시험(너비, 높이, 결과경로); 기록['resolutions'].append([너비, 높이])
         기록.update(passed=True, linux_loaded=False, physical_board_tested=False,

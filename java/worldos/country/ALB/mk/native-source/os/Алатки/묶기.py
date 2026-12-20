@@ -11,7 +11,7 @@ def 묶기():
     разложи_VALUE.add_argument('files', nargs='+', help='Име=ELF경로')
     параметар_аргумент = разложи_VALUE.parse_args()
     if len(параметар_аргумент.files) > 32:
-        разложи_VALUE.error('програма_f5044b9b 최대 32개')
+        разложи_VALUE.error('програма_f5044b9b максимум 32개')
     항목들 = []
     이름들 = set()
     for внес_VALUE in параметар_аргумент.files:

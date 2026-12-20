@@ -22,16 +22,16 @@ char *strstr(const char*kaleena_atijaaya,const char*터미널항목){size_t 개�
 int memcmp(const void*첫째값,const void*둘째값,size_t 개수){const unsigned char*가로좌표=첫째값,*세로좌표=둘째값;while(개수--){if(*가로좌표!=*세로좌표)return *가로좌표-*세로좌표;가로좌표++;세로좌표++;}return 0;}
 void *memmove(void*jalamüinjatü_atijaaya,const void*kaleena_atijaaya,size_t 개수){unsigned char*가로좌표=jalamüinjatü_atijaaya;const unsigned char*세로좌표=kaleena_atijaaya;if(가로좌표<세로좌표){for(size_t 순번=0;순번<개수;순번++)가로좌표[순번]=세로좌표[순번];}else while(개수){개수--;가로좌표[개수]=세로좌표[개수];}return jalamüinjatü_atijaaya;}
 static unsigned char 할당마당[6*1024*1024] __attribute__((aligned(16)));
-typedef struct 자료덩이 {size_t 크기;struct 자료덩이*다음;int 남은공간;int 채울크기;uint64_t 맞춤단위;} 자료덩이;
+typedef struct 자료덩이 {size_t Ajaꞌapüin;struct 자료덩이*다음;int 남은공간;int 채울크기;uint64_t 맞춤단위;} 자료덩이;
 static 자료덩이 *첫항목;
-void free(void*자료위치){if(!자료위치)return;자료덩이*둘째값=(자료덩이*)자료위치-1;둘째값->남은공간=1;for(자료덩이*다음위치=첫항목;다음위치&&다음위치->다음;){if(다음위치->남은공간&&다음위치->다음->남은공간){다음위치->크기+=sizeof(자료덩이)+다음위치->다음->크기;다음위치->다음=다음위치->다음->다음;}else 다음위치=다음위치->다음;}}
+void free(void*자료위치){if(!자료위치)return;자료덩이*둘째값=(자료덩이*)자료위치-1;둘째값->남은공간=1;for(자료덩이*다음위치=첫항목;다음위치&&다음위치->다음;){if(다음위치->남은공간&&다음위치->다음->남은공간){다음위치->Ajaꞌapüin+=sizeof(자료덩이)+다음위치->다음->Ajaꞌapüin;다음위치->다음=다음위치->다음->다음;}else 다음위치=다음위치->다음;}}
 void *realloc(void*자료위치,size_t 개수){
     if(!개수){free(자료위치);return 0;}if(개수>sizeof(할당마당)-sizeof(자료덩이))return 0;개수=(개수+15)&~(size_t)15;
-    if(!첫항목){첫항목=(자료덩이*)할당마당;첫항목->크기=sizeof(할당마당)-sizeof(자료덩이);첫항목->남은공간=1;첫항목->다음=0;}
-    자료덩이*이전=자료위치?(자료덩이*)자료위치-1:0;if(이전&&이전->크기>=개수)return 자료위치;
-    for(자료덩이*둘째값=첫항목;둘째값;둘째값=둘째값->다음)if(둘째값->남은공간&&둘째값->크기>=개수){
-        if(둘째값->크기>=개수+sizeof(자료덩이)+16){자료덩이*나머지부분=(자료덩이*)((unsigned char*)(둘째값+1)+개수);나머지부분->크기=둘째값->크기-개수-sizeof(자료덩이);나머지부분->다음=둘째값->다음;나머지부분->남은공간=1;둘째값->다음=나머지부분;둘째값->크기=개수;}
-        둘째값->남은공간=0;void*반환값=둘째값+1;if(이전){memcpy(반환값,자료위치,이전->크기);free(자료위치);}return 반환값;
+    if(!첫항목){첫항목=(자료덩이*)할당마당;첫항목->Ajaꞌapüin=sizeof(할당마당)-sizeof(자료덩이);첫항목->남은공간=1;첫항목->다음=0;}
+    자료덩이*이전=자료위치?(자료덩이*)자료위치-1:0;if(이전&&이전->Ajaꞌapüin>=개수)return 자료위치;
+    for(자료덩이*둘째값=첫항목;둘째값;둘째값=둘째값->다음)if(둘째값->남은공간&&둘째값->Ajaꞌapüin>=개수){
+        if(둘째값->Ajaꞌapüin>=개수+sizeof(자료덩이)+16){자료덩이*나머지부분=(자료덩이*)((unsigned char*)(둘째값+1)+개수);나머지부분->Ajaꞌapüin=둘째값->Ajaꞌapüin-개수-sizeof(자료덩이);나머지부분->다음=둘째값->다음;나머지부분->남은공간=1;둘째값->다음=나머지부분;둘째값->Ajaꞌapüin=개수;}
+        둘째값->남은공간=0;void*반환값=둘째값+1;if(이전){memcpy(반환값,자료위치,이전->Ajaꞌapüin);free(자료위치);}return 반환값;
     }ajachitia=12;return 0;
 }
 void *malloc(size_t 개수){return realloc(0,개수);}
@@ -56,22 +56,22 @@ long double strtold(const char*kaleena_atijaaya,char**끝위치){
     if(끝위치)*끝위치=(char*)(하나라도?kaleena_atijaaya:시작위치);return 음수여부?-임시값:임시값;
 }
 double strtod(const char*kaleena_atijaaya,char**보조항목){return (double)strtold(kaleena_atijaaya,보조항목);}float strtof(const char*kaleena_atijaaya,char**보조항목){return (float)strtold(kaleena_atijaaya,보조항목);}
-void qsort(void*apa_ajanaa_ajutuu,size_t 개수,size_t 크기,int(*ayoujire_eraa)(const void*,const void*)){
-    unsigned char*자료위치=apa_ajanaa_ajutuu;for(size_t 순번=1;순번<개수;순번++)for(size_t 안쪽순번=순번;안쪽순번&&ayoujire_eraa(자료위치+(안쪽순번-1)*크기,자료위치+안쪽순번*크기)>0;안쪽순번--)for(size_t 셋째순번=0;셋째순번<크기;셋째순번++){unsigned char 문자값=자료위치[(안쪽순번-1)*크기+셋째순번];자료위치[(안쪽순번-1)*크기+셋째순번]=자료위치[안쪽순번*크기+셋째순번];자료위치[안쪽순번*크기+셋째순번]=문자값;}
+void qsort(void*apa_ajanaa_ajutuu,size_t 개수,size_t Ajaꞌapüin,int(*ayoujire_eraa)(const void*,const void*)){
+    unsigned char*자료위치=apa_ajanaa_ajutuu;for(size_t 순번=1;순번<개수;순번++)for(size_t 안쪽순번=순번;안쪽순번&&ayoujire_eraa(자료위치+(안쪽순번-1)*Ajaꞌapüin,자료위치+안쪽순번*Ajaꞌapüin)>0;안쪽순번--)for(size_t 셋째순번=0;셋째순번<Ajaꞌapüin;셋째순번++){unsigned char 문자값=자료위치[(안쪽순번-1)*Ajaꞌapüin+셋째순번];자료위치[(안쪽순번-1)*Ajaꞌapüin+셋째순번]=자료위치[안쪽순번*Ajaꞌapüin+셋째순번];자료위치[안쪽순번*Ajaꞌapüin+셋째순번]=문자값;}
 }
 static struct {int 사용량,색인;size_t 위치;} 열림[24];
 static unsigned char 출력결과[32768];static size_t 출력크기,출력위치;static int 출력열림;
 const unsigned char *시언어출력(size_t *개수){*개수=출력크기;return 출력결과;}
-int open(const char*이름,int 설정비트,...){
-    if(!strcmp(이름,"/@cc-output")){if(출력열림){ajachitia=16;return -1;}출력열림=1;출력크기=출력위치=0;return 100;}
-    for(unsigned 순번=0;순번<sizeof(번역기자원들)/sizeof(번역기자원들[0]);순번++)if(!strcmp(이름,번역기자원들[순번].이름)){
+int open(const char*anülia,int 설정비트,...){
+    if(!strcmp(anülia,"/@cc-output")){if(출력열림){ajachitia=16;return -1;}출력열림=1;출력크기=출력위치=0;return 100;}
+    for(unsigned 순번=0;순번<sizeof(번역기자원들)/sizeof(번역기자원들[0]);순번++)if(!strcmp(anülia,번역기자원들[순번].anülia)){
         if(설정비트&3){ajachitia=30;return -1;}for(int 안쪽순번=0;안쪽순번<24;안쪽순번++)if(!열림[안쪽순번].사용량){열림[안쪽순번].사용량=1;열림[안쪽순번].색인=순번;열림[안쪽순번].위치=0;return 128+안쪽순번;}ajachitia=24;return -1;
     }
-    intptr_t 반환값=사용자호출(3,(uintptr_t)이름,설정비트,0,0,0,0);if(반환값<0){ajachitia=-반환값;return -1;}return 반환값;
+    intptr_t 반환값=사용자호출(3,(uintptr_t)anülia,설정비트,0,0,0,0);if(반환값<0){ajachitia=-반환값;return -1;}return 반환값;
 }
 int close(int anaajaalaa_aapaaya){if(anaajaalaa_aapaaya==100){출력열림=0;return 0;}if(anaajaalaa_aapaaya>=128&&anaajaalaa_aapaaya<152){열림[anaajaalaa_aapaaya-128].사용량=0;return 0;}intptr_t 반환값=사용자호출(4,anaajaalaa_aapaaya,0,0,0,0,0);if(반환값<0){ajachitia=-반환값;return -1;}return 0;}
 long read(int anaajaalaa_aapaaya,void*atijaaya,size_t 개수){
-    if(anaajaalaa_aapaaya>=128&&anaajaalaa_aapaaya<152&&열림[anaajaalaa_aapaaya-128].사용량){int 순번=anaajaalaa_aapaaya-128;const 번역기자원*반환값=&번역기자원들[열림[순번].색인];size_t 왼쪽=반환값->크기-열림[순번].위치;if(개수>왼쪽)개수=왼쪽;memcpy(atijaaya,반환값->atijaaya+열림[순번].위치,개수);열림[순번].위치+=개수;return 개수;}
+    if(anaajaalaa_aapaaya>=128&&anaajaalaa_aapaaya<152&&열림[anaajaalaa_aapaaya-128].사용량){int 순번=anaajaalaa_aapaaya-128;const 번역기자원*반환값=&번역기자원들[열림[순번].색인];size_t epee_r̃uu=반환값->Ajaꞌapüin-열림[순번].위치;if(개수>epee_r̃uu)개수=epee_r̃uu;memcpy(atijaaya,반환값->atijaaya+열림[순번].위치,개수);열림[순번].위치+=개수;return 개수;}
     intptr_t 반환값=사용자호출(2,anaajaalaa_aapaaya,(uintptr_t)atijaaya,개수,0,0,0);if(반환값<0){ajachitia=-반환값;return -1;}return 반환값;
 }
 long write(int anaajaalaa_aapaaya,const void*atijaaya,size_t 개수){
@@ -80,11 +80,11 @@ long write(int anaajaalaa_aapaaya,const void*atijaaya,size_t 개수){
 }
 long lseek(int anaajaalaa_aapaaya,long 변위,int 기준점){
     if(anaajaalaa_aapaaya==100){long 자료위치=변위+(기준점==0?0:기준점==1?출력위치:출력크기);if(자료위치<0||(size_t)자료위치>sizeof(출력결과)){ajachitia=22;return -1;}출력위치=자료위치;return 자료위치;}
-    if(anaajaalaa_aapaaya>=128&&anaajaalaa_aapaaya<152&&열림[anaajaalaa_aapaaya-128].사용량){int 순번=anaajaalaa_aapaaya-128;long 자료위치=변위+(기준점==0?0:기준점==1?열림[순번].위치:번역기자원들[열림[순번].색인].크기);if(자료위치<0||(size_t)자료위치>번역기자원들[열림[순번].색인].크기){ajachitia=22;return -1;}열림[순번].위치=자료위치;return 자료위치;}
+    if(anaajaalaa_aapaaya>=128&&anaajaalaa_aapaaya<152&&열림[anaajaalaa_aapaaya-128].사용량){int 순번=anaajaalaa_aapaaya-128;long 자료위치=변위+(기준점==0?0:기준점==1?열림[순번].위치:번역기자원들[열림[순번].색인].Ajaꞌapüin);if(자료위치<0||(size_t)자료위치>번역기자원들[열림[순번].색인].Ajaꞌapüin){ajachitia=22;return -1;}열림[순번].위치=자료위치;return 자료위치;}
     intptr_t 반환값=사용자호출(5,anaajaalaa_aapaaya,변위,기준점,0,0,0);if(반환값<0){ajachitia=-반환값;return -1;}return 반환값;
 }
-int unlink(const char*이름){intptr_t 반환값=사용자호출(11,(uintptr_t)이름,0,0,0,0,0);if(반환값<0){ajachitia=-반환값;return -1;}return 반환값;}
-char *realpath(const char*이름,char*결과자료){if(!결과자료){결과자료=malloc(strlen(이름)+1);if(!결과자료)return 0;}return strcpy(결과자료,이름);}
+int unlink(const char*anülia){intptr_t 반환값=사용자호출(11,(uintptr_t)anülia,0,0,0,0,0);if(반환값<0){ajachitia=-반환값;return -1;}return 반환값;}
+char *realpath(const char*anülia,char*결과자료){if(!결과자료){결과자료=malloc(strlen(anülia)+1);if(!결과자료)return 0;}return strcpy(결과자료,anülia);}
 char *getcwd(char*자료위치,size_t 개수){if(개수<2){ajachitia=34;return 0;}자료위치[0]='/';자료위치[1]=0;return 자료위치;}
 char *strerror(int 보조항목){(void)보조항목;return "native compiler I/O error";}
 time_t time(time_t*터미널항목){time_t 임시값=0;if(터미널항목)*터미널항목=임시값;return 임시값;}
@@ -99,7 +99,7 @@ int fputs(const char*kaleena_atijaaya,FILE*anaajaalaa_ekeroliaa){return fwrite(k
 static void 넣기(char*결과자료,size_t 용량한도,size_t*현재위치,char 문자값){if(*현재위치+1<용량한도)결과자료[*현재위치]=문자값;(*현재위치)++;}
 int vsnprintf(char*결과자료,size_t 용량한도,const char*akua_ipaa,va_list 가변인수){
     size_t 현재위치=0;while(*akua_ipaa){if(*akua_ipaa!='%'){넣기(결과자료,용량한도,&현재위치,*akua_ipaa++);continue;}akua_ipaa++;
-        int 왼쪽=0,영값=0,대체값=0;while(*akua_ipaa=='-'||*akua_ipaa=='0'||*akua_ipaa=='#'||*akua_ipaa=='+'||*akua_ipaa==' '){if(*akua_ipaa=='-')왼쪽=1;if(*akua_ipaa=='0')영값=1;if(*akua_ipaa=='#')대체값=1;akua_ipaa++;}
+        int epee_r̃uu=0,영값=0,대체값=0;while(*akua_ipaa=='-'||*akua_ipaa=='0'||*akua_ipaa=='#'||*akua_ipaa=='+'||*akua_ipaa==' '){if(*akua_ipaa=='-')epee_r̃uu=1;if(*akua_ipaa=='0')영값=1;if(*akua_ipaa=='#')대체값=1;akua_ipaa++;}
         int 너비=0,정밀도=-1;if(*akua_ipaa=='*'){너비=va_arg(가변인수,int);akua_ipaa++;}else while(*akua_ipaa>='0'&&*akua_ipaa<='9')너비=너비*10+*akua_ipaa++-'0';
         if(*akua_ipaa=='.'){akua_ipaa++;정밀도=0;if(*akua_ipaa=='*'){정밀도=va_arg(가변인수,int);akua_ipaa++;}else while(*akua_ipaa>='0'&&*akua_ipaa<='9')정밀도=정밀도*10+*akua_ipaa++-'0';}
         int 넓은글자=0;while(*akua_ipaa=='l'||*akua_ipaa=='z'||*akua_ipaa=='t'||*akua_ipaa=='j'||*akua_ipaa=='h'){if(*akua_ipaa!='h')넓은글자=1;akua_ipaa++;}
@@ -115,11 +115,11 @@ int vsnprintf(char*결과자료,size_t 용량한도,const char*akua_ipaa,va_list
             do{숫자수[사용량++]="0123456789abcdef"[ajutuu%apa_ajanaa_ajutuu];ajutuu/=apa_ajanaa_ajutuu;}while(ajutuu);
             if(음수표시)완충공간[개수++]='-';if(유형=='p'||(대체값&&apa_ajanaa_ajutuu==16)){완충공간[개수++]='0';완충공간[개수++]='x';}
             for(int 채움=(int)사용량;정밀도>채움&&개수<sizeof(완충공간)-사용량;채움++)완충공간[개수++]='0';
-            if(영값&&!왼쪽&&정밀도<0)while(너비>(int)(개수+사용량)&&개수<sizeof(완충공간)-사용량)완충공간[개수++]='0';
+            if(영값&&!epee_r̃uu&&정밀도<0)while(너비>(int)(개수+사용량)&&개수<sizeof(완충공간)-사용량)완충공간[개수++]='0';
             while(사용량)완충공간[개수++]=숫자수[--사용량];
         }else{완충공간[0]='?';개수=1;}
-        if(너비>4096)너비=4096;while(!왼쪽&&너비>(int)개수){넣기(결과자료,용량한도,&현재위치,' ');너비--;}
-        for(size_t 순번=0;순번<개수;순번++)넣기(결과자료,용량한도,&현재위치,kaleena_atijaaya[순번]);while(왼쪽&&너비>(int)개수){넣기(결과자료,용량한도,&현재위치,' ');너비--;}
+        if(너비>4096)너비=4096;while(!epee_r̃uu&&너비>(int)개수){넣기(결과자료,용량한도,&현재위치,' ');너비--;}
+        for(size_t 순번=0;순번<개수;순번++)넣기(결과자료,용량한도,&현재위치,kaleena_atijaaya[순번]);while(epee_r̃uu&&너비>(int)개수){넣기(결과자료,용량한도,&현재위치,' ');너비--;}
     }if(용량한도)결과자료[현재위치<용량한도?현재위치:용량한도-1]=0;return 현재위치;
 }
 int snprintf(char*결과자료,size_t 용량한도,const char*anaajaalaa_ekeroliaa,...){va_list 첫째값;va_start(첫째값,anaajaalaa_ekeroliaa);int 반환값=vsnprintf(결과자료,용량한도,anaajaalaa_ekeroliaa,첫째값);va_end(첫째값);return 반환값;}
@@ -127,3 +127,5 @@ int sprintf(char*결과자료,const char*anaajaalaa_ekeroliaa,...){va_list 첫�
 int vfprintf(FILE*palantüsü_ajutuu,const char*anaajaalaa_ekeroliaa,va_list 첫째값){char 둘째값[2048];int 개수=vsnprintf(둘째값,sizeof(둘째값),anaajaalaa_ekeroliaa,첫째값);if(개수>2047)개수=2047;return fwrite(둘째값,1,개수,palantüsü_ajutuu)==(size_t)개수?개수:-1;}
 int fprintf(FILE*palantüsü_ajutuu,const char*anaajaalaa_ekeroliaa,...){va_list 첫째값;va_start(첫째값,anaajaalaa_ekeroliaa);int 반환값=vfprintf(palantüsü_ajutuu,anaajaalaa_ekeroliaa,첫째값);va_end(첫째값);return 반환값;}
 int printf(const char*anaajaalaa_ekeroliaa,...){va_list 첫째값;va_start(첫째값,anaajaalaa_ekeroliaa);int 반환값=vfprintf(stdout,anaajaalaa_ekeroliaa,첫째값);va_end(첫째값);return 반환값;}
+
+extern __typeof__(시언어출력) cc_output __attribute__((alias("시언어출력")));

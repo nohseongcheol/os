@@ -74,6 +74,16 @@
     "workspace": "Workspace",
     "write": "Binivîse"
   },
+  "posix_identifiers": {
+    "open": "Veke",
+    "read": "Bixwîne",
+    "write": "Binivîse",
+    "close": "Bigire",
+    "seek": "seek",
+    "sync": "SystemCalls_sync",
+    "remove": "Rake",
+    "connect": "Girêbide"
+  },
   "untranslated": [
     "address",
     "api",

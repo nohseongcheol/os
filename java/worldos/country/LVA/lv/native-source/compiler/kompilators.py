@@ -20,11 +20,11 @@ class 자료읽기:
         자신.dati = dati
         자신.Novietojums = 0
 
-    def Lasīt(자신, 길이):
-        if 길이 < 0 or 자신.Novietojums + 길이 > len(자신.dati):
+    def Lasīt(자신, garums):
+        if garums < 0 or 자신.Novietojums + garums > len(자신.dati):
             raise kompilēšanas_kļūda('잘린 klase_VALUE 또는 Komanda dati')
-        mērs = 자신.dati[자신.Novietojums:자신.Novietojums + 길이]
-        자신.Novietojums += 길이
+        mērs = 자신.dati[자신.Novietojums:자신.Novietojums + garums]
+        자신.Novietojums += garums
         return mērs
 
     def numurs(자신, formāts_VALUE):

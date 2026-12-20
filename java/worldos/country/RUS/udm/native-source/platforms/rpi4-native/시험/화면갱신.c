@@ -1,12 +1,12 @@
 #include "../명명/기계연결이름.h"
-#include "../기계/화면정보.h"
+#include "../машина/화면정보.h"
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
 #include <stdlib.h>
-void 커널중단(const char *설명){fputs(설명,stderr);abort();}
+void 커널중단(const char *Кылсуред){fputs(Кылсуред,stderr);abort();}
 extern uintptr_t 보드터미널(uintptr_t),보드화소(uintptr_t,uintptr_t,uintptr_t);
 extern void 터미널가리킴(unsigned,int,int),터미널바이트(unsigned);
 extern int 화면호출(int,unsigned,int,int,int,int,int);
@@ -21,8 +21,8 @@ static void 전체와비교(void){
 static void 글쓰기(const char *글){while(*글)터미널바이트((unsigned char)*글++);}
 int main(void){
     보드그림준비(&화면[0][0],1920,1080,sizeof(화면[0]));
-    보드터미널(300);글쓰기("첫 창의 한글 자료\n");
-    for(int 번호=1;번호<4;번호++){보드터미널(1);보드터미널(100+번호);글쓰기("겹친 창의 한글 자료\n\033[41m색칠한 빈칸     \033[0m\n");}
+    보드터미널(300);글쓰기("첫 창의 한글 тодэт\n");
+    for(int 번호=1;번호<4;번호++){보드터미널(1);보드터미널(100+번호);글쓰기("겹친 창의 한글 тодэт\n\033[41m색칠한 빈칸     \033[0m\n");}
     전체와비교();
     int 가로=60,세로=102,폭=568,높이=360;
     uint64_t 이동기록=0;double 이동시간=0;
@@ -57,3 +57,6 @@ int main(void){
     printf("PASS: 80 moves, 40 resizes, 4 overlapping windows; %.3f ms/move; %llu framebuffer writes/move\n",이동시간*1000/80,(unsigned long long)(이동기록/80));
     return 0;
 }
+
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

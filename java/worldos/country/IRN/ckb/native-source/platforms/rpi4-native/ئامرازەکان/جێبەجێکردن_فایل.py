@@ -30,7 +30,7 @@ def ڕادان():
     if پۆل_نرخ not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         인수해석기.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(ئارگیومێنت_ڕیزی_داتا.arguments) > 7 or any(len(رست_دەیتا.encode('utf-8')) > 255 or '\n' in رست_دەیتا or '\r' in رست_دەیتا for رست_دەیتا in ئارگیومێنت_ڕیزی_داتا.arguments):
-        인수해석기.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        인수해석기.error('인수는 زۆرترین 7개, 각각 UTF-8 255바이트 이하입니다.')
     بەربژارەکان = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if ئارگیومێنت_ڕیزی_داتا.vnc: بەربژارەکان += ['-vnc', ئارگیومێنت_ڕیزی_داتا.vnc]
     پرۆسە = subprocess.Popen(فەرمان() + بەربژارەکان, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)

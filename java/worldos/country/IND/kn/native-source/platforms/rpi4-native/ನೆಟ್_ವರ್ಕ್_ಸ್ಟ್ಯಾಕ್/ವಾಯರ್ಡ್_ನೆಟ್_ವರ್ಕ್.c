@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[고리개수][ಬಫರ್_ಗಾತ್ರಿಸು];
     unsigned char ಕಳುಹಿಸಿ[고리개수][ಬಫರ್_ಗಾತ್ರಿಸು];
     uint16_t 소비, 생산;
-    int 물리주소, ಸಿದ್ಧಪಡಿಸು, 속도;
+    int 물리주소, ಸಿದ್ಧಪಡಿಸು, ವೇಗ;
     uint32_t 집계[5];
     uintptr_t ಖಚಿತಪಡಿಸಿಕೊಳ್ಳು_ಮುಂದೆ_ಅಂಶ;
 } ವಾಯರ್ಡ್_ಮೌಲ್ಯ __attribute__((aligned(64)));
@@ -191,8 +191,8 @@ int 유선장치있음(void) {
 err_t ಸಿದ್ಧಪಡಿಸು_ವಾಯರ್ಡ್_ನೆಟ್_ವರ್ಕ್(struct netif *ಸಾಧನ_ಮೌಲ್ಯ) {
     unsigned char ಇಮೇಲ್[6];
     if (!유선장치있음() || !ಬೋರ್ಡ್_ಯಂತ್ರ_ಇಮೇಲ್(ಇಮೇಲ್) || (ಇಮೇಲ್[0] & 1)) return ERR_IF;
-    unsigned 합 = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) 합 |= ಇಮೇಲ್[순번];
-    if (!합) return ERR_IF;
+    unsigned ಮೊತ್ತ = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) ಮೊತ್ತ |= ಇಮೇಲ್[순번];
+    if (!ಮೊತ್ತ) return ERR_IF;
     memset(&ವಾಯರ್ಡ್_ಮೌಲ್ಯ, 0, sizeof(ವಾಯರ್ಡ್_ಮೌಲ್ಯ));
     유선저장기(GENET_INTRL2_CPU_SET_MASK) = UINT32_MAX;
     유선저장기(GENET_RX_DMA_CTRL) = 유선저장기(GENET_TX_DMA_CTRL) = 0;
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *ಸಾಧನ_ಮೌಲ್ಯ) {
         물리읽기(BRGPHY_MII_BMSR);
         int ಸ್ಥಿತಿ_ಮೌಲ್ಯ = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned ವಿಧಾನ_ಮೋಡ್ = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = ವಿಧಾನ_ಮೋಡ್ == 7 ? 1000 : ವಿಧಾನ_ಮೋಡ್ == 5 ? 100 : ವಿಧಾನ_ಮೋಡ್ == 2 ? 10 : 0;
-        ವಾಯರ್ಡ್_ಮೌಲ್ಯ.속도 = ಸ್ಥಿತಿ_ಮೌಲ್ಯ >= 0 && (ಸ್ಥಿತಿ_ಮೌಲ್ಯ & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (ವಾಯರ್ಡ್_ಮೌಲ್ಯ.속도) {
+        int ವೇಗ = ವಿಧಾನ_ಮೋಡ್ == 7 ? 1000 : ವಿಧಾನ_ಮೋಡ್ == 5 ? 100 : ವಿಧಾನ_ಮೋಡ್ == 2 ? 10 : 0;
+        ವಾಯರ್ಡ್_ಮೌಲ್ಯ.ವೇಗ = ಸ್ಥಿತಿ_ಮೌಲ್ಯ >= 0 && (ಸ್ಥಿತಿ_ಮೌಲ್ಯ & BRGPHY_BMSR_LINK) ? ವೇಗ : 0;
+        if (ವಾಯರ್ಡ್_ಮೌಲ್ಯ.ವೇಗ) {
             uint32_t ಸಿದ್ಧತೆಗಳು = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             ಸಿದ್ಧತೆಗಳು &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = ಸಿದ್ಧತೆಗಳು | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             ಸಿದ್ಧತೆಗಳು = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = ಸಿದ್ಧತೆಗಳು | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = ಸಿದ್ಧತೆಗಳು | (ವೇಗ == 1000 ? GENET_UMAC_CMD_SPEED_1000 : ವೇಗ == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(ಸಾಧನ_ಮೌಲ್ಯ)) netif_set_link_up(ಸಾಧನ_ಮೌಲ್ಯ);
         } else if (netif_is_link_up(ಸಾಧನ_ಮೌಲ್ಯ)) netif_set_link_down(ಸಾಧನ_ಮೌಲ್ಯ);
     }
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *ಸಾಧನ_ಮೌಲ್ಯ) {
     }
 }
 uint32_t 유선망집계(unsigned ನಮೂದು_ಮೌಲ್ಯ) {
-    return ನಮೂದು_ಮೌಲ್ಯ < 5 ? ವಾಯರ್ಡ್_ಮೌಲ್ಯ.집계[ನಮೂದು_ಮೌಲ್ಯ] : ನಮೂದು_ಮೌಲ್ಯ == 5 ? ವಾಯರ್ಡ್_ಮೌಲ್ಯ.속도 : ನಮೂದು_ಮೌಲ್ಯ == 6 ? ವಾಯರ್ಡ್_ಮೌಲ್ಯ.ಸಿದ್ಧಪಡಿಸು : 0;
+    return ನಮೂದು_ಮೌಲ್ಯ < 5 ? ವಾಯರ್ಡ್_ಮೌಲ್ಯ.집계[ನಮೂದು_ಮೌಲ್ಯ] : ನಮೂದು_ಮೌಲ್ಯ == 5 ? ವಾಯರ್ಡ್_ಮೌಲ್ಯ.ವೇಗ : ನಮೂದು_ಮೌಲ್ಯ == 6 ? ವಾಯರ್ಡ್_ಮೌಲ್ಯ.ಸಿದ್ಧಪಡಿಸು : 0;
 }

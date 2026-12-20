@@ -11,7 +11,7 @@ def 묶기():
     zawula_inani.add_argument('files', nargs='+', help='Igama=ELF경로')
     인자 = zawula_inani.parse_args()
     if len(인자.files) > 32:
-        zawula_inani.error('i_app_f5044b9b 최대 32개')
+        zawula_inani.error('i_app_f5044b9b Okukhulu 32개')
     항목들 = []
     이름들 = set()
     for okufakwayo_inani in 인자.files:

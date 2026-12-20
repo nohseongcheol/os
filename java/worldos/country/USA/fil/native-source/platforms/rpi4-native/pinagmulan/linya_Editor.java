@@ -110,8 +110,8 @@ public final class linya_Editor {
         kursor_VALUE = sukat_82232621; 다시();
     }
     static int 탈출읽기() {
-        int 시작점 = board.밀리초();
-        while (board.밀리초() - 시작점 < 80) { int byte_data = board.직렬읽기(); if (byte_data >= 0) return byte_data; board.YIELD_CPU(); }
+        int 시작점 = board.milisegundo();
+        while (board.milisegundo() - 시작점 < 80) { int byte_data = board.직렬읽기(); if (byte_data >= 0) return byte_data; board.YIELD_CPU(); }
         return -1;
     }
     static void 탈출() {

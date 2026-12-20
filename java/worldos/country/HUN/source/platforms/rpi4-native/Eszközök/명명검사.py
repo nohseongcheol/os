@@ -22,7 +22,7 @@ def Futtatás():
     가변매개함수 = set()
     나무들 = {}
     공용번역기들 = [adattár_gyök/'compiler/fordítóprogram.py', adattár_gyök/'compiler/기계어미리번역.py']
-    for ÚTVONAL in list((teendő_gyök/'Eszközök').glob('*.py')) + list((teendő_gyök/'예제').rglob('*.py')) + 공용번역기들:
+    for ÚTVONAL in list((teendő_gyök/'Eszközök').glob('*.py')) + list((teendő_gyök/'példa').rglob('*.py')) + 공용번역기들:
         if ÚTVONAL.name.endswith(('이름반영.py', '이름분석.py')): continue
         Fájl_DARAB += 1
         나무 = ast.parse(ÚTVONAL.read_text()); 나무들[ÚTVONAL] = 나무
@@ -52,9 +52,9 @@ def Futtatás():
         Előző_cikk, aktuális_cikk, folyamat_ÉRTÉK_bejegyzés = Vonal.split('\t')
         if not (teendő_gyök/aktuális_cikk).is_file(): 실패들.append('áthelyez_ÉRTÉK Fájl 없음: '+aktuális_cikk)
         if folyamat_ÉRTÉK_bejegyzés == '호환진입점유지' and not (teendő_gyök/Előző_cikk).is_file(): 실패들.append('호환 belépési_pont 없음: '+Előző_cikk)
-    예제 = (teendő_gyök.parents[1]/'example/java/HálózatiPélda.java').read_text()
+    példa = (teendő_gyök.parents[1]/'example/java/HálózatiPélda.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in példa: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for ÚTVONAL in sorted((teendő_gyök.parents[1]/'example/java').glob('*.java')):
@@ -74,9 +74,9 @@ def Futtatás():
     if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python kommunikáció 예제에 남은 표준 kivétel 직접 használ_ÉRTÉK')
     머리 = (teendő_gyök.parents[1]/'posix-kor/arm64-native/포함/통신규약.h').read_text()
     for Név in ('háló_Család', 'datagram_szoftvercsatorna', 'datagram_protokoll', 'szoftvercsatorna_CÍM', 'háló_szoftvercsatorna_CÍM', 'készít_végpont', 'küld_datagram_adat'):
-        if re.search(r'^#define\s+'+Név+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 makró_ÉRTÉK használ_ÉRTÉK: '+Név)
+        if re.search(r'^#define\s+'+Név+r'\b', 머리, re.M): 실패들.append('C 직접 végrehajtás 대신 makró_ÉRTÉK használ_ÉRTÉK: '+Név)
     자바파일수 = 0
-    for gyök_ÉRTÉK in ('FORRÁS', 'felhasználó/자바', '한국어자바'):
+    for gyök_ÉRTÉK in ('FORRÁS', 'felhasználó/Java', '한국어자바'):
         for ÚTVONAL in (teendő_gyök/gyök_ÉRTÉK).rglob('*.java'):
             자바파일수 += 1
             FORRÁS = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', ÚTVONAL.read_text())
@@ -112,6 +112,6 @@ def Futtatás():
     cél_ÉRTÉK = teendő_gyök/'build/verification/naming'; cél_ÉRTÉK.mkdir(parents=True, exist_ok=True)
     (cél_ÉRTÉK/'report.json').write_text(json.dumps(LOG_REKORD, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: magyar bevallás·Fájl ÚTVONAL·호환 belépési_pont·kommunikáció 예제')
+    print('PASS: magyar bevallás·Fájl ÚTVONAL·호환 belépési_pont·kommunikáció példa')
 
 if __name__ == '__main__': Futtatás()

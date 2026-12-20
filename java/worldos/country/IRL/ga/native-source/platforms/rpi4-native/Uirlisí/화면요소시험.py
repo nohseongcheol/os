@@ -7,7 +7,7 @@ from Rith_ordú import teilgean_fréamh,Ordú
 def Rith_2():
     sprioc_VALUE_suíomh=teilgean_fréamh/'build/verification/swing';sprioc_VALUE_suíomh.mkdir(parents=True,exist_ok=True)
     aicme_cosán=teilgean_fréamh/'build/verification/new-java';aicme_cosán.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(teilgean_fréamh/'dist/jkoros-native-korean.jar'),'-d',str(aicme_cosán),str(teilgean_fréamh/'시험/자바/스윙시험.java'),str(teilgean_fréamh/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(teilgean_fréamh/'dist/jkoros-native-korean.jar'),'-d',str(aicme_cosán),str(teilgean_fréamh/'Tástálacha/Java/스윙시험.java'),str(teilgean_fréamh/'Tástálacha/Java/한글창시험.java')])
     bailíochtú_tuairisc={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((teilgean_fréamh/'build/kernel8.img').read_bytes()).hexdigest()};LOG_ró=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

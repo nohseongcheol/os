@@ -57,30 +57,30 @@ def 창크기시험(너비, 높이, 결과경로):
             종류 = 정확한값(원격, 1)[0]
             if 종류 == 2: continue
             if 종류 == 3:
-                길이 = struct.unpack('>I', 정확한값(원격, 7)[3:])[0]; 정확한값(원격, 길이); continue
+                ũraihu = struct.unpack('>I', 정확한값(원격, 7)[3:])[0]; 정확한값(원격, ũraihu); continue
             assert 종류 == 0, 종류
             개수 = struct.unpack('>H', 정확한값(원격, 3)[1:])[0]
             for _ in range(개수):
-                가로, 세로, 폭, 길이, 부호 = struct.unpack('>HHHHi', 정확한값(원격, 12))
+                가로, 세로, 폭, ũraihu, 부호 = struct.unpack('>HHHHi', 정확한값(원격, 12))
                 if 부호 == -239:
-                    assert 폭==0 and 길이==0, 'remote cursor must be hidden'
+                    assert 폭==0 and ũraihu==0, 'remote cursor must be hidden'
                     포인터숨김[0]=True
                     continue
-                assert 부호 == 0 and 가로+폭 <= 너비 and 세로+길이 <= 높이
-                그림.paste(Image.frombytes('RGB', (폭, 길이), 정확한값(원격, 폭*길이*4), 'raw', 'BGRX'), (가로, 세로))
-                면적 += 폭*길이
+                assert 부호 == 0 and 가로+폭 <= 너비 and 세로+ũraihu <= 높이
+                그림.paste(Image.frombytes('RGB', (폭, ũraihu), 정확한값(원격, 폭*ũraihu*4), 'raw', 'BGRX'), (가로, 세로))
+                면적 += 폭*ũraihu
             if 면적:
                 assert 면적 == 너비*높이, 면적
                 return 그림
 
-    def 화소확인(좌표, 색):
+    def 화소확인(좌표, rangi):
         마감 = time.monotonic()+10
         while True:
             그림 = 화상()
-            if 그림.getpixel(좌표) == 색: return 그림
-            if time.monotonic() > 마감: raise AssertionError((좌표, 그림.getpixel(좌표), 색))
+            if 그림.getpixel(좌표) == rangi: return 그림
+            if time.monotonic() > 마감: raise AssertionError((좌표, 그림.getpixel(좌표), rangi))
 
-    def 올리기(이름, 자료): 전송.storbinary('STOR '+이름, io.BytesIO(자료))
+    def 올리기(rĩĩtwa, 자료): 전송.storbinary('STOR '+rĩĩtwa, io.BytesIO(자료))
 
     try:
         기다리기(b'TERMINAL READY')
@@ -96,8 +96,8 @@ def 창크기시험(너비, 높이, 결과경로):
         원격.sendall(b'\0\0\0\0'+struct.pack('>BBBBHHHBBB3x', 32, 24, 0, 1, 255, 255, 255, 16, 8, 0))
         원격.sendall(struct.pack('>BBHii', 2, 0, 2, 0, -239))
         화소확인((너비-1, 높이-1), (24, 32, 48))
-        def 숨고르기(초=.25):
-            끝=time.monotonic()+초
+        def 숨고르기(Sekunde=.25):
+            끝=time.monotonic()+Sekunde
             while time.monotonic()<끝:
                 for 사건,_ in 선택기.select(.02):
                     자료=사건.fileobj.read(65536)
@@ -112,27 +112,27 @@ def 창크기시험(너비, 높이, 결과경로):
             화소확인((창[0],창[1]),(32,80,144))
             그림=화소확인((창[0]+창[2]-1,창[1]+창[3]-1),(39,49,64))
             return 그림
-        def 모서리(방향):
-            return (창[0]+(3 if 방향 in (1,3) else 창[2]-4),창[1]+(3 if 방향<=2 else 창[3]-4))
-        def 크기끌기(방향,차이,단추=1):
-            가,세=모서리(방향);가리키기(가,세,0);숨고르기()
+        def 모서리(mwena):
+            return (창[0]+(3 if mwena in (1,3) else 창[2]-4),창[1]+(3 if mwena<=2 else 창[3]-4))
+        def 크기끌기(mwena,차이,단추=1):
+            가,세=모서리(mwena);가리키기(가,세,0);숨고르기()
             # 대각선 양방향 화살표의 흰 선과 반대 방향의 빈 점을 확인한다.
-            흰점=(가-7 if 방향 in (1,4) else 가+7,세-7)
+            흰점=(가-7 if mwena in (1,4) else 가+7,세-7)
             화소확인(흰점,(255,255,255))
             가리키기(가,세,단추)
             끝가=max(0,min(너비-1,가+차이[0]));끝세=max(0,min(높이-1,세+차이[1]))
             가리키기(끝가,끝세,단추);가리키기(끝가,끝세,0);숨고르기()
             if 단추==1:
-                왼,위,폭,길이=창;오른,아래=왼+폭,위+길이
-                if 방향 in (1,3):왼=max(0,min(오른-360,왼+끝가-가))
+                왼,위,폭,ũraihu=창;오른,아래=왼+폭,위+ũraihu
+                if mwena in (1,3):왼=max(0,min(오른-360,왼+끝가-가))
                 else:오른=max(왼+360,min(너비,오른+끝가-가))
-                if 방향<=2:위=max(34,min(아래-216,위+끝세-세))
+                if mwena<=2:위=max(34,min(아래-216,위+끝세-세))
                 else:아래=max(위+216,min(높이,아래+끝세-세))
                 창[:]=[왼,위,오른-왼,아래-위]
         크기확인();assert 포인터숨김[0]
         크기끌기(4,(-100,-60),4);크기확인() # 오른쪽 버튼은 크기를 바꾸지 않는다.
-        for 방향,차이 in ((4,(-120,-80)),(1,(24,16)),(2,(40,16)),(3,(24,32))):
-            크기끌기(방향,차이);크기확인()
+        for mwena,차이 in ((4,(-120,-80)),(1,(24,16)),(2,(40,16)),(3,(24,32))):
+            크기끌기(mwena,차이);크기확인()
         # 입력 중인 긴 한글 명령은 줄바꿈/가로 스크롤과 무관하게 그대로 실행된다.
         긴글='크기가 바뀌어도 입력한 한글 명령이 그대로 남습니다 '*3
         글보내기("echo '"+긴글+"'");숨고르기()

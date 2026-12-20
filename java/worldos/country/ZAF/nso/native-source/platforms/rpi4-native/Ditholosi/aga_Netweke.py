@@ -24,7 +24,7 @@ def 통신망만들기(기준경로, 시언어번역기, Akhaebe_tholosi, 설정
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        phethagatša_taelo([Akhaebe_tholosi, 'rcs', 새라이브러리] + boyo_Difaele)
-        새라이브러리.replace(Bokgobadata)
+        Bokgobapuku_bjo_Bofsa=Path(임시경로)/'libnetwork.a'
+        phethagatša_taelo([Akhaebe_tholosi, 'rcs', Bokgobapuku_bjo_Bofsa] + boyo_Difaele)
+        Bokgobapuku_bjo_Bofsa.replace(Bokgobadata)
     return Bokgobadata

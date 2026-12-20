@@ -6,12 +6,12 @@ import json
 from pathlib import Path
 
 Project_rel = Path(__file__).resolve().parents[1]
-구현 = 씨.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
+implementació = 씨.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
 class cadena_VALOR(씨.Structure): _fields_ = [('dades',씨.c_void_p),('mostrar_VALOR',씨.c_uint)]
 class cursor_VALOR(씨.Structure): _fields_ = [('종류',씨.c_uint),('보조',씨.c_int),('dades',씨.c_void_p*3)]
 class Posició(씨.Structure): _fields_ = [('dades',씨.c_void_p*2),('DESPLAÇAMENT_VALOR',씨.c_uint)]
-def FUNCIÓ_VALOR(Nom, tornar_les_tasques_mesura, *인수):
-    introducció_VALOR = getattr(구현, Nom); introducció_VALOR.restype = tornar_les_tasques_mesura; introducció_VALOR.argtypes = list(인수); return introducció_VALOR
+def FUNCIÓ_VALOR(Nom, tornar_les_tasques_mesura, *argument):
+    introducció_VALOR = getattr(implementació, Nom); introducció_VALOR.restype = tornar_les_tasques_mesura; introducció_VALOR.argtypes = list(argument); return introducció_VALOR
 obtenir_SMS = FUNCIÓ_VALOR('clang_getCString',씨.c_char_p,cadena_VALOR)
 versió_SMS = FUNCIÓ_VALOR('clang_disposeString',None,cadena_VALOR)
 def SMS(VALOR):
@@ -43,7 +43,7 @@ def càrrec_INDEX(introducció_VALOR):
 def Executa_ordre():
     Cerca_INDEX = generar(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # 번역기.c는 propi declaració 없이 TinyCC extern_VALOR 단일 TRADUEIX_font 단위만 포함한다.
-    # extern_VALOR 선언을 propi 이름으로 세지 않으며, real_dades 빌드에서는 계속 컴파일한다.
+    # extern_VALOR 선언을 propi 이름으로 세지 않으며, real_dades 빌드에서는 Continua 컴파일한다.
     소유파일 = {str(Camí.resolve()) for Camí in Project_rel.rglob('*') if Camí.suffix in ('.c','.h','.cpp','.inc')
               and not set(Camí.relative_to(Project_rel).parts)&{'build','dist','vendor','__pycache__'}
               and Camí.relative_to(Project_rel).as_posix() != '시언어번역기/번역기.c'}
@@ -54,19 +54,19 @@ def Executa_ordre():
           '-I'+str(Project_rel/'vendor/lwip/src/include'),'-I'+str(Project_rel/'xarxa_Pila'),
           '-I'+str(Project_rel/'remot_VALOR'),'-I'+str(Project_rel/'시언어번역기')]
     for Camí in sorted(Path(Nom) for Nom in 소유파일 if Nom.endswith(('.c','.cpp'))):
-        인수 = 공통 + ['-std=c++11' if Camí.suffix=='.cpp' else '-std=c11']
-        if 'xarxa_Pila' in Camí.parts: 인수 += ['-I'+str(Project_rel/'xarxa_Pila'),'-I'+str(Project_rel/'vendor/lwip/src/include')]
+        argument = 공통 + ['-std=c++11' if Camí.suffix=='.cpp' else '-std=c11']
+        if 'xarxa_Pila' in Camí.parts: argument += ['-I'+str(Project_rel/'xarxa_Pila'),'-I'+str(Project_rel/'vendor/lwip/src/include')]
         if '시언어번역기' in Camí.parts:
-            인수 += ['-I'+str(Project_rel/'시언어번역기'),'-I'+str(Project_rel/'vendor/tinycc'),'-I'+str(Project_rel/'build/ccompiler'),
+            argument += ['-I'+str(Project_rel/'시언어번역기'),'-I'+str(Project_rel/'vendor/tinycc'),'-I'+str(Project_rel/'build/ccompiler'),
                     '-isystem',str(Project_rel.parent/'rpi4/build/rootfs/usr/include')]
         if 'PYTHON_pont' in Camí.parts:
-            인수 += ['-I'+str(Project_rel/'PYTHON_pont'),'-I'+str(Project_rel/'build/micropython-1.24.1'),'-I'+str(Project_rel/'build/python'),'-isystem','/usr/include/newlib']
+            argument += ['-I'+str(Project_rel/'PYTHON_pont'),'-I'+str(Project_rel/'build/micropython-1.24.1'),'-I'+str(Project_rel/'build/python'),'-isystem','/usr/include/newlib']
         if 'remot_VALOR' in Camí.parts:
-            인수 += ['-isystem', '/usr/include/newlib']
-        if '배포' in Camí.parts: 인수 += ['-D__JKOROS__=1']
-        if Camí.name=='paquet.c': 인수 += ['-I'+str(Project_rel/'vendor/uzlib'),'-DUZLIB_CONF_PARANOID_CHECKS=1']
-        Grup_VALOR = (씨.c_char_p*len(인수))(*[introducció_VALOR.encode() for introducció_VALOR in 인수])
-        Traducció_lliçó = Anàlisi_VALOR(Cerca_INDEX,str(Camí).encode(),Grup_VALOR,len(인수),None,0,1)
+            argument += ['-isystem', '/usr/include/newlib']
+        if 'Distribució' in Camí.parts: argument += ['-D__JKOROS__=1']
+        if Camí.name=='paquet.c': argument += ['-I'+str(Project_rel/'vendor/uzlib'),'-DUZLIB_CONF_PARANOID_CHECKS=1']
+        Grup_VALOR = (씨.c_char_p*len(argument))(*[introducció_VALOR.encode() for introducció_VALOR in argument])
+        Traducció_lliçó = Anàlisi_VALOR(Cerca_INDEX,str(Camí).encode(),Grup_VALOR,len(argument),None,0,1)
         for INDEX in range(진단수(Traducció_lliçó)):
             진단 = 진단얻기(Traducció_lliçó,INDEX)
             if gravetat_VALOR(진단)>=3: 오류들.append((str(Camí.relative_to(Project_rel)),SMS(진단문(진단))))

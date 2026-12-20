@@ -42,6 +42,7 @@ public final class 체계도구 {
         수항목("  dropped ",보드.망상태(8,0));
     }
     static void 주소설정(int 시작) {
+        if (다중사용자.사용자 != 0) { 오류(-13); return; }
         if (개수()!=시작+3 || !주소읽기(시작)) { 실패("사용법: ipconfig set 주소 주소가림 관문"); return; }
         int 주소=주소값;
         if(!주소읽기(시작+1)){실패("Invalid IPv4 netmask");return;} int 가림=주소값;
@@ -169,7 +170,7 @@ public final class 체계도구 {
         else if(명령==6)현황보기();
         else if(개수()!=1){실패("This command takes no arguments; help system");}
         else if(명령==3)경로보기();else if(명령==4)통신보기();else if(명령==5)작업보기();else if(명령==7)기억보기();else if(명령==8)저장보기();else if(명령==9)가동보기();
-        else if(명령==10)보드.전원끄기();
+        else if(명령==10){if(다중사용자.사용자 != 0)오류(-13);else 보드.전원끄기();}
         return true;
     }
 }

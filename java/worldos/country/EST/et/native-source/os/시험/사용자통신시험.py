@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tegelik_andmed ring 3 ELF/host UDP 왕복/kaitsma_VALUE VIGA/Aeg_VALUE 제한/잘못된 ELF를 검증한다."""
+"""tegelik_andmed ring 3 ELF/host UDP 왕복/kaitsma_VALUE VIGA/Aeg_VALUE Piirväärtus/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -16,7 +16,7 @@ Asukoht = Path(__file__).resolve().parents[1]
 
 
 class VM:
-    def __init__(self, RADA, 종류='elf', võrk_VALUE=True, salvesti_kandja=None):
+    def __init__(self, RADA, tüüp='elf', võrk_VALUE=True, salvesti_kandja=None):
         self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
         kaust_VALUE = Path(self.임시.name)
         self.LOG_kirje = bytearray()
@@ -27,7 +27,7 @@ class VM:
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(kuvar_tee) + ',server,nowait']
         Käsk += ['-netdev', 'user,id=net0', '-device', 'rtl8139,netdev=net0'] if võrk_VALUE else ['-net', 'none']
-        Käsk += ['-kernel', str(RADA)] if 종류 == 'elf' else ['-cdrom', str(RADA), '-boot', 'd']
+        Käsk += ['-kernel', str(RADA)] if tüüp == 'elf' else ['-cdrom', str(RADA), '-boot', 'd']
         if salvesti_kandja is not None:
             Käsk += ['-drive', 'file=' + str(salvesti_kandja) + ',format=raw,if=ide,index=0']
         self.Joonis_VALUE = subprocess.Popen(Käsk, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -47,8 +47,8 @@ class VM:
             self.Suletud()
             raise
 
-    def ooteolek(self, 문구, Käivita_2=0, 제한=15):
-        끝 = time.monotonic() + 제한
+    def ooteolek(self, 문구, Käivita_2=0, Piirväärtus=15):
+        끝 = time.monotonic() + Piirväärtus
         while time.monotonic() < 끝:
             if 문구.encode() in self.LOG_kirje[Käivita_2:]:
                 return self.LOG_kirje[Käivita_2:].decode('utf-8', 'replace')
@@ -184,8 +184,8 @@ def Täida_käsk():
     töötaja_VALUE = threading.Thread(target=kaja_vastus, daemon=True)
     töötaja_VALUE.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            arvuti = VM(Asukoht / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+        for tüüp in ('elf', 'iso'):
+            arvuti = VM(Asukoht / ('build/kernel.elf' if tüüp == 'elf' else 'build/kernel.iso'), tüüp)
             try:
                 arvuti.Käsk('apps', ['hello', 'udp', 'netcheck', 'stress'])
                 arvuti.Käsk('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
@@ -198,8 +198,8 @@ def Täida_käsk():
                 arvuti.Käsk('run stress {}'.format(port_VALUE), ['UDP STRESS PASS', 'Exit: 0'])
                 arvuti.Käsk('run udp 10.0.2.2 {} drop-me'.format(port_VALUE), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 arvuti.Käsk('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                TULEMUS[종류] = arvuti.LOG_kirje.decode('utf-8', 'replace')
-                print('PASS: {} kasutaja ELF/ring 3/Argumendid/UDP host 왕복/Aeg_VALUE 초과/kest 복귀'.format(종류), flush=True)
+                TULEMUS[tüüp] = arvuti.LOG_kirje.decode('utf-8', 'replace')
+                print('PASS: {} kasutaja ELF/ring 3/Argumendid/UDP host 왕복/Aeg_VALUE 초과/kest 복귀'.format(tüüp), flush=True)
             finally:
                 try: arvuti.Käsk('net', [])
                 except Exception: pass
@@ -220,7 +220,7 @@ def Täida_käsk():
                     arvuti.Käsk('run ' + Nimi_2, ['Exit: ' + str(Olek_VALUE)])
                     arvuti.Käsk('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 TULEMUS['protection'] = arvuti.LOG_kirje.decode()
-                print('PASS: kasutaja Mälu_andmed/포트 격리, 잘못된 kursor/ELF, CPU erand, 무한 sprint_VALUE 제한', flush=True)
+                print('PASS: kasutaja Mälu_andmed/포트 격리, 잘못된 kursor/ELF, CPU erand, 무한 sprint_VALUE Piirväärtus', flush=True)
             finally:
                 (Asukoht / 'build/보호시험-last.log').write_bytes(arvuti.LOG_kirje)
                 arvuti.Suletud()

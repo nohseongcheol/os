@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 자체 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 ইনপুট·RAM 되돌림을 자체 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -42,7 +42,7 @@ def পৰীক্ষণ_হ_ষ্ট():
             pass
         else:
             raise AssertionError('지원하지 않는 wheel을 받아들였습니다.')
-    print('PASS: wheel পথ·মাপ·C সম্প্রসাৰণ_মান·의존성 거부')
+    print('PASS: wheel পথ·মাপ·C সম্প্রসাৰণ_মান·의존성 অস্বীকাৰ_কৰক')
 
 
 def 빈접속번호():
@@ -54,9 +54,9 @@ def 빈접속번호():
 def সঞ্চালন():
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('--host-only', action='store_true')
-    인수 = 해석기.parse_args()
+    তৰ্কসমূহ = 해석기.parse_args()
     পৰীক্ষণ_হ_ষ্ট()
-    if 인수.host_only:
+    if তৰ্কসমূহ.host_only:
         return
     পৰিমাপ_পথ = 기준/'build/verification/pip'
     পৰিমাপ_পথ.mkdir(parents=True, exist_ok=True)
@@ -69,7 +69,7 @@ def সঞ্চালন():
     실물기록 = json.loads((ষ্ট_ৰেজ_পথ/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for নাম, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .গণনা import যোগ\n', '검증꾸러미/গণনা.py': 'def যোগ(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'মান=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         ডাটা = 시험휠(নাম, 파일들)
@@ -113,17 +113,17 @@ def সঞ্চালন():
     try:
         기다리기()
         নিষ্পাদন_আদেশ('pip --help', 'MicroPython উৎস_ট্ৰি 설치기')
-        আপল_ড_কৰক_ফাইলসমূহ('오류시험.py', (기준/'시험/파이썬/한국어오류시험.py').read_bytes())
+        আপল_ড_কৰক_ফাইলসমূহ('오류시험.py', (기준/'시험/পাইথন/한국어오류시험.py').read_bytes())
         নিষ্পাদন_আদেশ('python 오류시험.py', '한국어 নথিপত্ৰ 예외 প্ৰমাণিত_কৰক')
         নিষ্পাদন_আদেশ('pip install micropython-bisect==3.3.3 --port '+str(접속번호), 'ইনষ্টল_কৰক_মান 완료: micropython-bisect 3.3.3')
         নিষ্পাদন_আদেশ('python -c \'from bisect import insort as 순서대로넣기; মান=[1,5]; 순서대로넣기(মান,3); print(মান)\'', '[1, 3, 5]')
         নিষ্পাদন_আদেশ('python -m pip list', 'micropython-bisect 3.3.3')
         নিষ্পাদন_আদেশ('pip install micropython-bisect==3.3.3 --port '+str(접속번호), '이미 설치됨:')
         নিষ্পাদন_আদেশ('pip install jkoros-fixture==1.0 --port '+str(접속번호), 'ইনষ্টল_কৰক_মান 완료: jkoros-fixture')
-        নিষ্পাদন_আদেশ('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        নিষ্পাদন_আদেশ('python -c \'from 검증꾸러미 import যোগ; print(যোগ(20,22))\'', '\n42\n')
         নিষ্পাদন_আদেশ('pip install jkoros-syntax==1.0 --port '+str(접속번호), 'বাণ্ডল ত্ৰুটি:', 1)
         নিষ্পাদন_আদেশ('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 ত্ৰুটি 보존")\'', '구문 ত্ৰুটি 보존')
-        আপল_ড_কৰক_ফাইলসমূহ('공간시험.py', (기준/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        আপল_ড_কৰক_ফাইলসমূহ('공간시험.py', (기준/'시험/পাইথন/꾸러미공간시험.py').read_bytes())
         নিষ্পাদন_আদেশ('python 공간시험.py '+str(접속번호), 'বাণ্ডল 공간 부족 되돌림 প্ৰমাণিত_কৰক')
         নিষ্পাদন_আদেশ('pip uninstall jkoros-fixture', 'আঁতৰাওক_প্রবিষ্ট 완료: jkoros-fixture')
         নিষ্পাদন_আদেশ('pip uninstall micropython-bisect', 'আঁতৰাওক_প্রবিষ্ট 완료: micropython-bisect')

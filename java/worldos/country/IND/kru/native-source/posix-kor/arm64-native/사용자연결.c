@@ -4,7 +4,7 @@
 #include "통신규약.h"
 static int 오류값;
 int *pk_errno_location(void) { return &오류값; }
-static intptr_t 결과검사(intptr_t 결과) { if (결과 < 0) { 오류값 = -결과; return -1; } return 결과; }
+static intptr_t 결과검사(intptr_t ख़ंजपा) { if (ख़ंजपा < 0) { 오류값 = -ख़ंजपा; return -1; } return ख़ंजपा; }
 int pk_open(const char *path, int flags, ...) { return 결과검사(사용자호출(3, (uintptr_t)path, flags, 0, 0, 0, 0)); }
 입출력결과형 pk_read(int fd, void *p, size_t n) { return 결과검사(사용자호출(2, fd, (uintptr_t)p, n, 0, 0, 0)); }
 입출력결과형 pk_write(int fd, const void *p, size_t n) { return 결과검사(사용자호출(1, fd, (uintptr_t)p, n, 0, 0, 0)); }

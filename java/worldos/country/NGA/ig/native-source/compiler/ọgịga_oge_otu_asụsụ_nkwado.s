@@ -6,7 +6,7 @@ heap_end:
 heap_cursor: .long 0
 
 .text
-# 내부 ABI: eax=MKPOKỌTA_valuu, ecx=ntụkwàsa_n_akụkụ_n_àlà_valuu. 성공 시 eax/ecx/edx를 보존한다.
+# 내부 ABI: eax=MKPOKỌTA_valuu, ecx=ntụkwàsa_n_akụkụ_n_àlà_valuu. Ọ́_gàrà_ǹkè_ọ́má 시 eax/ecx/edx를 보존한다.
 .globl rt_array_check
 rt_array_check:
     testl %eax, %eax

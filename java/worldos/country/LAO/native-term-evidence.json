@@ -51,5 +51,811 @@
     "etymology_review": "pending",
     "whole_roles": 1334,
     "pending_roles": 2322
+  },
+  "residual_names": {
+    "global_roles": {
+      "가운데": "ກາງ",
+      "개발": "ການພັດທະນາ",
+      "거리": "ໄລຍະຫ່າງ",
+      "너비": "ຄວາມກວ້າງ",
+      "넷째": "ທີ່ສີ່",
+      "높이": "ຄວາມສຸງ",
+      "다섯째": "ທີ່ຫ້າ",
+      "둘": "ສອງ",
+      "둘째": "ທີ່ສອງ",
+      "밀리초": "ມິນລີວິນາທີ",
+      "사각형": "ຮູບສີ່ແຈສາກ",
+      "색": "ສີ",
+      "성공": "ຄວາມສໍາເລັດ",
+      "셋째": "ທີ່ສາມ",
+      "오른쪽": "ຂວາ",
+      "왼쪽": "ຊ້າຍ",
+      "이유": "ເຫດຜົນ",
+      "차이": "ຜົນລັບ",
+      "첫째": "ທີ່ນຶ່ງ",
+      "초": "ວິນາທີ",
+      "하나": "ຫນຶ່ງ",
+      "한쌍": "ຄູ່",
+      "화면": "ຫນ້າຈໍ",
+      "나라": "ເມືອງ",
+      "더하기": "ເຄື່ອງຫມາຍບວກ",
+      "뜻": "ຄວາມຫມາຍ",
+      "방향": "ທິດທາງ",
+      "빼기": "ເຄື່ອງຫມາຍລົບ",
+      "수량": "ປະລິມານ",
+      "예제": "ຕົວຢ່າງ",
+      "간격": "ການເວັ້ນວ່າງ",
+      "거짓": "ຜິດ",
+      "깊이": "ສ່ວນເລິກ",
+      "바꾸기": "ແທນທີ່",
+      "새라이브러리": "ກຸ່ມແຟ້ມໃຫມ່",
+      "서버": "ເຊີຟເວີ",
+      "설명": "ລາຍລະອຽດ",
+      "수정": "ປັບປຸງ",
+      "아래": "ລຸ່ມ",
+      "위": "ເທິງ",
+      "이동": "ຍ້າຍ",
+      "입력": "ຂາເຂົ້າ",
+      "입력줄": "ໃສ່ເສັ້ນ",
+      "자바": "ພາສາຈາວາ",
+      "참": "ຖືກ",
+      "최대": "ໃຫ່ຍສຸດ",
+      "최소": "ນ້ອຍສຸດ",
+      "통신": "ການຕິດຕໍ່",
+      "특수": "ພິເສດ",
+      "파이썬": "ໄພທອນ",
+      "플래그": "ທຸງ",
+      "합": "ຜົນລວມ",
+      "환경": "ສະພາບແວດລ້ອມ",
+      "test_낱말": "test_ຄວາມ",
+      "test_언어": "test_ພາສາ",
+      "계속": "ສືບຕໍ່",
+      "뒤로": "ກັບຄືນ"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "ກາງ",
+      "wikt/middle",
+      {
+        "entry_language_code": "lo",
+        "form": "*klaːŋᴬ",
+        "language": "tai-pro",
+        "relation": "inherited"
+      }
+    ],
+    "간격": [
+      "ການເວັ້ນວ່າງ",
+      "ui/libreoffice/e94cca7ab8b39a8e"
+    ],
+    "값": [
+      "ຄ່າ",
+      "ui/libreoffice/7755e521cc79c909"
+    ],
+    "개발": [
+      "ການພັດທະນາ",
+      "wikt/development"
+    ],
+    "거리": [
+      "ໄລຍະຫ່າງ",
+      "wikt/distance"
+    ],
+    "거짓": [
+      "ຜິດ",
+      "ui/libreoffice/6b1ce6e34b2305b9"
+    ],
+    "계속": [
+      "ສືບຕໍ່",
+      "commonvoice/lo/pages/contribute/common.ftl#continue"
+    ],
+    "글쇠판": [
+      "ແປ້ນພິມ",
+      "cldr/keyboard"
+    ],
+    "기본": [
+      "ຄ່າທີ່ກຳນົດໄວ້ແລ້ວ",
+      "ui/libreoffice/9ee992dae2809480"
+    ],
+    "깊이": [
+      "ສ່ວນເລິກ",
+      "ui/libreoffice/81f12a100b2e348a"
+    ],
+    "나라": [
+      "ເມືອງ",
+      "wikt-native/Lao",
+      {
+        "entry_language": "Lao",
+        "form": "*mɯəŋᴬ",
+        "language": "tai-pro",
+        "relation": "inherited"
+      }
+    ],
+    "너비": [
+      "ຄວາມກວ້າງ",
+      "wikt/width"
+    ],
+    "넷째": [
+      "ທີ່ສີ່",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "ຄວາມສຸງ",
+      "wikt/height"
+    ],
+    "다섯째": [
+      "ທີ່ຫ້າ",
+      "wikt/fifth"
+    ],
+    "닫기": [
+      "ປິດ",
+      "ui/libreoffice/c524b245de422074"
+    ],
+    "더하기": [
+      "ເຄື່ອງໝາຍບວກ",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "ເຄື່ອງມື",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "ສອງ",
+      "wikt/two",
+      {
+        "entry_language": "Lao",
+        "form": "*soːŋᴬ",
+        "language": "tai-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "ທີ່ສອງ",
+      "wikt/second"
+    ],
+    "뒤로": [
+      "ກັບຄືນ",
+      "commonvoice/lo/pages/demo.ftl#card-button-back"
+    ],
+    "뜻": [
+      "ຄວາມໝາຍ",
+      "wikt-native/Lao"
+    ],
+    "밀리초": [
+      "ມິນລີວິນາທີ",
+      "cldr/duration-millisecond"
+    ],
+    "바꾸기": [
+      "ແທນທີ່",
+      "ui/libreoffice/e0ece8cfb85858ef"
+    ],
+    "방향": [
+      "ທິດທາງ",
+      "wikt-native/Lao"
+    ],
+    "빼기": [
+      "ເຄື່ອງໝາຍລົບ",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "ຮູບສີ່ແຈສາກ",
+      "wikt/rectangle"
+    ],
+    "새라이브러리": [
+      "ກຸ່ມແຟ້ມໃໝ່",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "색": [
+      "ສີ",
+      "wd/Q1075"
+    ],
+    "서버": [
+      "ເຊີຟເວີ",
+      "wikt-fr/39921280/1"
+    ],
+    "선택사항": [
+      "ຕົວເລືອກ",
+      "ui/libreoffice/9bbe55a0a9fb110d"
+    ],
+    "설명": [
+      "ລາຍລະອຽດ",
+      "ui/libreoffice/d4c436f06a87dbdb"
+    ],
+    "성공": [
+      "ຄວາມສຳເລັດ",
+      "wikt/success"
+    ],
+    "셋째": [
+      "ທີ່ສາມ",
+      "wikt/third"
+    ],
+    "수량": [
+      "ປະລິມານ",
+      "wikt-native/Lao",
+      {
+        "entry_language": "Lao",
+        "form": "परिमाण",
+        "language": "sa",
+        "relation": "derived"
+      }
+    ],
+    "수정": [
+      "ປັບປຸງ",
+      "ui/libreoffice/e7f16165711fa81c"
+    ],
+    "아래": [
+      "ລຸ່ມ",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "예제": [
+      "ຕົວຢ່າງ",
+      "wikt-native/Lao"
+    ],
+    "오른쪽": [
+      "ຂວາ",
+      "wikt/right",
+      {
+        "entry_language_code": "lo",
+        "form": "-",
+        "language": "och",
+        "relation": "borrowed"
+      }
+    ],
+    "왼쪽": [
+      "ຊ້າຍ",
+      "wikt/left"
+    ],
+    "위": [
+      "ເທິງ",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "이동": [
+      "ຍ້າຍ",
+      "ui/libreoffice/e8848168f6e0cb7d"
+    ],
+    "이름": [
+      "ຊື່",
+      "wikt/name",
+      {
+        "entry_language": "Lao",
+        "form": "*ɟɤːᴮ",
+        "language": "tai-pro",
+        "relation": "inherited"
+      }
+    ],
+    "이유": [
+      "ເຫດຜົນ",
+      "wikt/reason"
+    ],
+    "입력": [
+      "ຂາເຂົ້າ",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "입력줄": [
+      "ໃສ່ເສັ້ນ",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자료": [
+      "ຂໍ້ມູນ",
+      "wikt/data",
+      {
+        "entry_language_code": "lo",
+        "form": "ข้อมูล",
+        "language": "th",
+        "relation": "borrowed"
+      }
+    ],
+    "자바": [
+      "ພາສາຈາວາ",
+      "wd/Q251"
+    ],
+    "중지": [
+      "ຢຸດ",
+      "ui/libreoffice/ce744045a2aecd35"
+    ],
+    "차이": [
+      "ຜົນລັບ",
+      "wikt/difference"
+    ],
+    "참": [
+      "ຖືກ",
+      "ui/libreoffice/9f9fa95c9ef33971"
+    ],
+    "첫째": [
+      "ທີ່ນຶ່ງ",
+      "wikt/first"
+    ],
+    "초": [
+      "ວິນາທີ",
+      "cldr/duration-second",
+      {
+        "entry_language": "Lao",
+        "form": "विनाडी",
+        "language": "sa",
+        "relation": "derived"
+      }
+    ],
+    "최대": [
+      "ໃຫ່ຍສຸດ",
+      "ui/libreoffice/545df275cad7b585"
+    ],
+    "최소": [
+      "ນ້ອຍສຸດ",
+      "ui/libreoffice/3d5c810b82a592d0"
+    ],
+    "통신": [
+      "ການຕິດຕໍ່",
+      "ui/libreoffice/38d789ae55867e43"
+    ],
+    "특수": [
+      "ພິເສດ",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "파이썬": [
+      "ໄພທອນ",
+      "wd/Q28865"
+    ],
+    "플래그": [
+      "ທຸງ",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "하나": [
+      "ໜຶ່ງ",
+      "wikt/one",
+      {
+        "entry_language": "Lao",
+        "form": "*nɯːŋᴮ",
+        "language": "tai-pro",
+        "relation": "inherited"
+      }
+    ],
+    "한쌍": [
+      "ຄູ່",
+      "wikt/pair",
+      {
+        "entry_language_code": "lo",
+        "form": "*ɡuːᴮ",
+        "language": "tai-pro",
+        "relation": "inherited"
+      }
+    ],
+    "합": [
+      "ຜົນລວມ",
+      "ui/libreoffice/31cc81ab3ef514dc"
+    ],
+    "화면": [
+      "ໜ້າຈໍ",
+      "wikt/screen"
+    ],
+    "환경": [
+      "ສະພາບແວດລ້ອມ",
+      "ui/libreoffice/d397b7025ae62fa7"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/e94cca7ab8b39a8e": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "ui/libreoffice/7755e521cc79c909": {
+      "component": "sfx2",
+      "context": "custominfopage|value",
+      "korean": "값",
+      "msgid": "Value",
+      "roles": [
+        "값"
+      ]
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "ui/libreoffice/6b1ce6e34b2305b9": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_FALSE",
+      "korean": "거짓",
+      "msgid": "False",
+      "roles": [
+        "거짓"
+      ]
+    },
+    "commonvoice/lo/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lo/pages/contribute/common.ftl"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "ui/libreoffice/9ee992dae2809480": {
+      "component": "filter",
+      "context": "pdfviewpage|defaultlayout",
+      "korean": "기본(_E)",
+      "msgid": "D_efault",
+      "roles": [
+        "기본"
+      ]
+    },
+    "ui/libreoffice/81f12a100b2e348a": {
+      "component": "svx",
+      "context": "extrustiondepthdialog|label2",
+      "korean": "깊이",
+      "msgid": "Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wikt-native/Lao/ເມືອງ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%BB%80%E0%BA%A1%E0%BA%B7%E0%BA%AD%E0%BA%87#Lao",
+      "language": "lo"
+    },
+    "wikt/width": {
+      "url": "https://en.wiktionary.org/wiki/width#English"
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt/height": {
+      "url": "https://en.wiktionary.org/wiki/height#English"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "ui/libreoffice/c524b245de422074": {
+      "component": "xmlsecurity",
+      "context": "stock",
+      "korean": "닫기(_C)",
+      "msgid": "_Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/lo/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lo/pages/demo.ftl"
+    },
+    "wikt-native/Lao/ຄວາມໝາຍ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%BA%84%E0%BA%A7%E0%BA%B2%E0%BA%A1%E0%BB%9D%E0%BA%B2%E0%BA%8D#Lao",
+      "language": "lo"
+    },
+    "ui/libreoffice/e0ece8cfb85858ef": {
+      "component": "svx",
+      "context": "RID_STR_DATANAV_SUBM_REPLACE",
+      "korean": "바꾸기: ",
+      "msgid": "Replace: ",
+      "roles": [
+        "바꾸기"
+      ]
+    },
+    "wikt-native/Lao/ທິດທາງ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%BA%97%E0%BA%B4%E0%BA%94%E0%BA%97%E0%BA%B2%E0%BA%87#Lao",
+      "language": "lo"
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt-fr/39921280/1": {
+      "entry": "serveur",
+      "role": "서버",
+      "translation_section": 1,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39921280"
+    },
+    "ui/libreoffice/9bbe55a0a9fb110d": {
+      "component": "desktop",
+      "context": "extensionmanager|optionsbtn",
+      "korean": "선택 사항(_O)",
+      "msgid": "_Options",
+      "roles": [
+        "선택사항"
+      ]
+    },
+    "ui/libreoffice/d4c436f06a87dbdb": {
+      "component": "cui",
+      "context": "macromanagerdialog|label1",
+      "korean": "설명(_D)",
+      "msgid": "_Description",
+      "roles": [
+        "설명"
+      ]
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt-native/Lao/ປະລິມານ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%BA%9B%E0%BA%B0%E0%BA%A5%E0%BA%B4%E0%BA%A1%E0%BA%B2%E0%BA%99#Lao",
+      "language": "lo"
+    },
+    "ui/libreoffice/e7f16165711fa81c": {
+      "component": "sfx2",
+      "context": "STR_GID_MODIFY",
+      "korean": "수정",
+      "msgid": "Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "wikt-native/Lao/ຕົວຢ່າງ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%BA%95%E0%BA%BB%E0%BA%A7%E0%BA%A2%E0%BB%88%E0%BA%B2%E0%BA%87#Lao",
+      "language": "lo"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/libreoffice/e8848168f6e0cb7d": {
+      "component": "sc",
+      "context": "STR_UNDO_MOVE",
+      "korean": "이동",
+      "msgid": "Move",
+      "roles": [
+        "이동"
+      ]
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "wikt/reason": {
+      "url": "https://en.wiktionary.org/wiki/reason#English"
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "wikt/data": {
+      "url": "https://en.wiktionary.org/wiki/data#English"
+    },
+    "wd/Q251": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q251.json",
+      "revision": 2582093256
+    },
+    "ui/libreoffice/ce744045a2aecd35": {
+      "component": "sc",
+      "context": "erroralerttabpage|actionCB",
+      "korean": "중지",
+      "msgid": "Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "wikt/difference": {
+      "url": "https://en.wiktionary.org/wiki/difference#English"
+    },
+    "ui/libreoffice/9f9fa95c9ef33971": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_TRUE",
+      "korean": "참",
+      "msgid": "True",
+      "roles": [
+        "참"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "ui/libreoffice/545df275cad7b585": {
+      "component": "sc",
+      "context": "SCSTR_VALID_MAXIMUM",
+      "korean": "최대(~M)",
+      "msgid": "~Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "ui/libreoffice/3d5c810b82a592d0": {
+      "component": "svx",
+      "context": "functionmenu|min",
+      "korean": "최소",
+      "msgid": "Minimum",
+      "roles": [
+        "최소"
+      ]
+    },
+    "ui/libreoffice/38d789ae55867e43": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_COMMUNICATION",
+      "korean": "통신",
+      "msgid": "Communication",
+      "roles": [
+        "통신"
+      ]
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "wd/Q28865": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q28865.json",
+      "revision": 2579905709
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "ui/libreoffice/31cc81ab3ef514dc": {
+      "component": "svx",
+      "context": "functionmenu|sum",
+      "korean": "합",
+      "msgid": "Sum",
+      "roles": [
+        "합"
+      ]
+    },
+    "wikt/screen": {
+      "url": "https://en.wiktionary.org/wiki/screen#English"
+    },
+    "ui/libreoffice/d397b7025ae62fa7": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_ENVIRONMENT",
+      "korean": "환경",
+      "msgid": "Environment",
+      "roles": [
+        "환경"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ຄວາມ",
+      "subject_role": "단어",
+      "attestation": [
+        "ຄວາມ",
+        "wikt-native/Lao",
+        {
+          "entry_language": "Lao",
+          "form": "*ɣwaːmᴬ",
+          "language": "tai-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Lao/ຄວາມ": {
+          "url": "https://en.wiktionary.org/wiki/%E0%BA%84%E0%BA%A7%E0%BA%B2%E0%BA%A1#Lao",
+          "language": "lo"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_ພາສາ",
+      "subject_role": "언어",
+      "attestation": [
+        "ພາສາ",
+        "wd/Q34770",
+        {
+          "entry_language": "Lao",
+          "form": "bhāsā",
+          "language": "pi",
+          "relation": "derived"
+        }
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

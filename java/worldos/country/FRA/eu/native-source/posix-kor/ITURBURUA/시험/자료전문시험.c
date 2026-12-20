@@ -21,11 +21,11 @@ int main(int 인수개수, char **arg_Zerrenda) {
     egiaztatu(lotu_helbide(amaiera_puntu_balio, (struct sockaddr *)&lokal_esparru, sizeof lokal_esparru) == 0);
     egiaztatu(통신주소읽기(amaiera_puntu_balio, (struct sockaddr *)&lokal_esparru, &luzera_balio) == 0 && ntohs(lokal_esparru.sin_port) >= 49152);
     egiaztatu(lotu_helbide(amaiera_puntu_balio, (struct sockaddr *)&lokal_esparru, sizeof lokal_esparru) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    egiaztatu(bind(둘째, (struct sockaddr *)&lokal_esparru, sizeof lokal_esparru) == -1 && errno == EADDRINUSE);
-    egiaztatu(close(둘째) == 0);
-    둘째 = dup(amaiera_puntu_balio);
-    egiaztatu(close(amaiera_puntu_balio) == 0); amaiera_puntu_balio = 둘째;
+    int bigarren = socket(AF_INET, SOCK_DGRAM, 0);
+    egiaztatu(bind(bigarren, (struct sockaddr *)&lokal_esparru, sizeof lokal_esparru) == -1 && errno == EADDRINUSE);
+    egiaztatu(close(bigarren) == 0);
+    bigarren = dup(amaiera_puntu_balio);
+    egiaztatu(close(amaiera_puntu_balio) == 0); amaiera_puntu_balio = bigarren;
     pareko_balio.sin_family = AF_INET; pareko_balio.sin_port = 망차례짧은수(ataka_zenbaki);
     egiaztatu(analizatu_sare_helbide(AF_INET, "10.0.2.2", &pareko_balio.sin_addr) == 1);
     struct timeval itxaron_balio = {0, 200000};

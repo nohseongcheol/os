@@ -38,5 +38,134 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "pha",
+      "오류": "mqnuqu",
+      "이름": "hangan",
+      "파일": "Pusu_patas",
+      "도구": "Qngqaya",
+      "취소": "Pkungat",
+      "값": "brihan_sspug",
+      "길이": "qrbangan",
+      "너비": "knlabang",
+      "높이": "knbragan",
+      "설명": "Pgkla_rmngaw",
+      "암호": "Sspgan_lniing",
+      "초": "Seykn",
+      "둘": "dha",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "brihan sspug",
+      "mw/redirect-value"
+    ],
+    "길이": [
+      "qrbangan",
+      "wd/P2043"
+    ],
+    "너비": [
+      "knlabang",
+      "wd/P2049"
+    ],
+    "높이": [
+      "knbragan",
+      "wd/P2048"
+    ],
+    "도구": [
+      "Qngqaya",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "dha",
+      "wikt-native/Taroko",
+      {
+        "entry_language": "Taroko",
+        "form": "*dusaʔ",
+        "language": "map-ata-pro",
+        "relation": "inherited"
+      }
+    ],
+    "설명": [
+      "Pgkla rmngaw",
+      "mw/listfiles_description"
+    ],
+    "암호": [
+      "Sspgan lniing",
+      "mw/userlogin-yourpassword"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "초": [
+      "Seykn",
+      "cldr/duration-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wd/P2043": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2043.json",
+      "revision": 2581058780
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt-native/Taroko/dha": {
+      "url": "https://en.wiktionary.org/wiki/dha#Taroko",
+      "language": "trv"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
   }
 }

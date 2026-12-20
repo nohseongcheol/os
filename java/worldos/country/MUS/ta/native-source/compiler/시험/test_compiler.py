@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.கோப்பகம்_மதிப்பு = Path(self.임시.name)
 
-    def தொகு_மூலம்(self, மூலக்_கோப்பு, 추가=None, 성공=True, இலக்கு='linux', 내보냄=None):
+    def தொகு_மூலம்(self, மூலக்_கோப்பு, 추가=None, வெற்றி=True, இலக்கு='linux', 내보냄=None):
         பாதை_பட்டியல் = []
         for பெயர், உள்ளடக்கம்_மதிப்பு in dict({'시험': மூலக்_கோப்பு}, **(추가 or {})).items():
             பாதை_2 = self.கோப்பகம்_மதிப்பு / (பெயர் + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: கட்டளை += ['--export', 내보냄]
         அளவிடக்கூடியது = subprocess.run(கட்டளை + பாதை_பட்டியல்,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if வெற்றி:
             self.assertEqual(அளவிடக்கூடியது.returncode, 0, அளவிடக்கூடியது.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(அளவிடக்கூடியது.returncode, 0)
@@ -42,7 +42,7 @@ class 네이티브시험(unittest.TestCase):
                        [str(பாதை_2) for பாதை_2 in self.கோப்பகம்_மதிப்பு.glob('*.java')], check=True, timeout=30)
         기대 = subprocess.run(['java', '-cp', str(self.கோப்பகம்_மதிப்பு), 'ஓம்பு'], timeout=5).returncode
         அசல்_தரவு = self.실행결과()
-        self.assertGreaterEqual(அசல்_தரவு, 0, '신호로 종료됨 (샌드박스의 32비트 syscall 제한 여부 சரிபார்)')
+        self.assertGreaterEqual(அசல்_தரவு, 0, '신호로 종료됨 (샌드박스의 32비트 syscall வரம்பு 여부 சரிபார்)')
         self.assertEqual(அசல்_தரவு, 기대)
 
     def test_정수연산과이동(self):
@@ -131,9 +131,9 @@ class 네이티브시험(unittest.TestCase):
 
     def test_wide지역변수(self):
         அறிவிப்பு = '\n'.join('int மதிப்பு{} = {};'.format(அடைவு, அடைவு) for அடைவு in range(270))
-        덧셈 = '+'.join('மதிப்பு{}'.format(அடைவு) for அடைவு in range(270))
+        கூட்டல் = '+'.join('மதிப்பு{}'.format(அடைவு) for அடைவு in range(270))
         self.자바대조('public class 시험 { public static int செயல்படுத்துக() {' + அறிவிப்பு +
-                    'மதிப்பு_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'மதிப்பு269 += 300; return (' + கூட்டல் + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for அங்கம்_மதிப்பு in 경우들:
             with self.subTest(அங்கம்_மதிப்பு=அங்கம்_மதிப்பு):
-                self.தொகு_மூலம்('public class 시험 { ' + அங்கம்_மதிப்பு + ' }', 성공=False)
+                self.தொகு_மூலம்('public class 시험 { ' + அங்கம்_மதிப்பு + ' }', வெற்றி=False)
 
     def test_실패시기존출력보존(self):
         வெளியீட்டு_இடம் = self.கோப்பகம்_மதிப்பு / 'native'
         வெளியீட்டு_இடம்.write_bytes(b'original-output')
-        self.தொகு_மூலம்('public class 시험 { public static int செயல்படுத்துக() { return missing; } }', 성공=False)
+        self.தொகு_மூலம்('public class 시험 { public static int செயல்படுத்துக() { return missing; } }', வெற்றி=False)
         self.assertEqual(வெளியீட்டு_இடம்.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.கோப்பகம்_மதிப்பு / 'native')]))
         # பயனர் ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.தொகு_மூலம்('public class 시험 { public static int செயல்படுத்துக() { return சாதனம்_மதிப்பு.포트읽기(1); } }',
-                    {'சாதனம்_மதிப்பு': 'public class சாதனம்_மதிப்பு { public static native int 포트읽기(int மதிப்பு); }'}, 성공=False, இலக்கு='user')
+                    {'சாதனம்_மதிப்பு': 'public class சாதனம்_மதிப்பு { public static native int 포트읽기(int மதிப்பு); }'}, வெற்றி=False, இலக்கு='user')
 
     def test_내보내기검증(self):
         மூலக்_கோப்பு = 'public class 시험 { public static int செயல்படுத்துக() { return 0; } static int 호출(int மதிப்பு) { return மதிப்பு; } }'
         self.தொகு_மூலம்(மூலக்_கோப்பு, இலக்கு='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.கோப்பகம்_மதிப்பு / 'native')]))
-        self.தொகு_மூலம்(மூலக்_கோப்பு, 성공=False, 내보냄='bad;name=시험.호출')
-        self.தொகு_மூலம்(மூலக்_கோப்பு, 성공=False, 내보냄='missing=시험.없음')
+        self.தொகு_மூலம்(மூலக்_கோப்பு, வெற்றி=False, 내보냄='bad;name=시험.호출')
+        self.தொகு_மூலம்(மூலக்_கோப்பு, வெற்றி=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

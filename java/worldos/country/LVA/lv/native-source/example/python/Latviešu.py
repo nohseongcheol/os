@@ -1,4 +1,4 @@
-"""savs 커널의 Fails·통신·화면 호출과 Latviešu izņēmums. 표준 이름은 이 연결부에서만 쓴다."""
+"""savs 커널의 Fails·sakars·ekrāns 호출과 Latviešu izņēmums. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as operētājsistēma
 import sys as CLR
 
@@ -13,10 +13,10 @@ vesels_skaitlis = int
 다시시도오류 = 11
 
 class sistēma_kļūda(OSError):
-    def __init__(자신, INDEX, 설명="operētājsistēma 작업에 실패했습니다."):
-        super().__init__(INDEX, 설명)
+    def __init__(자신, INDEX, Apraksts="operētājsistēma 작업에 실패했습니다."):
+        super().__init__(INDEX, Apraksts)
         자신.INDEX = INDEX
-        자신.설명 = 설명
+        자신.Apraksts = Apraksts
 
 def 운영호출(FUNCTION_VALUE, *Parametri):
     try:
@@ -64,4 +64,4 @@ def 화면크기():
 def 그림기다리기():
     return 운영호출(operētājsistēma.wait_key)
 
-밀리초 = operētājsistēma.ticks_ms
+milisekunde = operētājsistēma.ticks_ms

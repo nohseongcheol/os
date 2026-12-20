@@ -30,7 +30,7 @@ def Spustiť_2():
     if oblasť_VALUE not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         analyzátor.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(argument_pole.arguments) > 7 or any(len(reťazec_údaje.encode('utf-8')) > 255 or '\n' in reťazec_údaje or '\r' in reťazec_údaje for reťazec_údaje in argument_pole.arguments):
-        analyzátor.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        analyzátor.error('인수는 Maximum 7개, 각각 UTF-8 255바이트 이하입니다.')
     Možnosti = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if argument_pole.vnc: Možnosti += ['-vnc', argument_pole.vnc]
     Proces = subprocess.Popen(Príkaz() + Možnosti, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -64,7 +64,7 @@ def Spustiť_2():
         Súbor_Zoznam = [(položka_COUNT, cieľ_údaje) for položka_COUNT, cieľ_údaje in Súbor_Zoznam if položka_COUNT != Názov] + [(Názov, údaje)]
         for nahrať_názov, nahrať_údaje in Súbor_Zoznam:
             if len(nahrať_údaje) > 16384 or len(nahrať_názov.encode('utf-8')) > 63 or '\n' in nahrať_názov or '\r' in nahrať_názov:
-                raise ValueError('Pripojiť_položka 파일의 Názov/Veľkosť 제한 초과: ' + nahrať_názov)
+                raise ValueError('Pripojiť_položka 파일의 Názov/Veľkosť Ohraničenie 초과: ' + nahrať_názov)
             odoslať('load ' + shlex.quote(nahrať_názov), b'hex> ')
             for 순번 in range(0, len(nahrať_údaje), 64): odoslať(nahrať_údaje[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in odoslať('.'): raise RuntimeError('upload failed: ' + nahrať_názov)

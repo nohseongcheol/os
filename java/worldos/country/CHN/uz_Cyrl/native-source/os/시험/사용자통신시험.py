@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""실제 ring 3 ELF/호스트 UDP 왕복/보호 오류/시간 제한/잘못된 ELF를 검증한다."""
+"""실제 ring 3 ELF/호스트 UDP 왕복/보호 Хатолик/시간 제한/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -12,7 +12,7 @@ import tempfile
 import threading
 import time
 
-위치 = Path(__file__).resolve().parents[1]
+Ўрни = Path(__file__).resolve().parents[1]
 
 
 class 가상기계:
@@ -44,7 +44,7 @@ class 가상기계:
             self.감시.sendall(b'cont\n')
             self.기다림('jkoros> ')
         except BaseException:
-            self.닫기()
+            self.Ёпиш()
             raise
 
     def 기다림(self, 문구, 시작=0, 제한=15):
@@ -69,7 +69,7 @@ class 가상기계:
         assert 'PANIC' not in 결과, 결과
         return 결과
 
-    def 닫기(self):
+    def Ёпиш(self):
         self.직렬.close()
         self.감시.close()
         if self.과정.poll() is None:
@@ -137,55 +137,55 @@ def 보호커널(폴더):
         negative: .long -1
         ''',
     }
-    항목들 = ['hello=' + str(위치 / 'build/apps/hello.elf')]
-    for 이름, 내용 in 사례들.items():
-        원문 = 폴더 / (이름 + '.s')
+    항목들 = ['hello=' + str(Ўрни / 'build/apps/hello.elf')]
+    for Номи, 내용 in 사례들.items():
+        원문 = 폴더 / (Номи + '.s')
         원문.write_text('.code32\n.text\n.globl _start\n_start:\n' + 내용 +
                        '\nmovl $99,%ebx\nxorl %eax,%eax\nint $0x80\n.section .note.GNU-stack,"",@progbits\n')
-        subprocess.run(['as', '--32', '-o', str(폴더 / (이름 + '.o')), str(원문)], check=True)
-        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치.parent / 'compiler/사용자배치.ld'),
-                        '-o', str(폴더 / (이름 + '.elf')), str(폴더 / (이름 + '.o'))], check=True)
-        항목들.append(이름 + '=' + str(폴더 / (이름 + '.elf')))
-    정상 = bytearray((위치 / 'build/apps/hello.elf').read_bytes())
+        subprocess.run(['as', '--32', '-o', str(폴더 / (Номи + '.o')), str(원문)], check=True)
+        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(Ўрни.parent / 'compiler/사용자배치.ld'),
+                        '-o', str(폴더 / (Номи + '.elf')), str(폴더 / (Номи + '.o'))], check=True)
+        항목들.append(Номи + '=' + str(폴더 / (Номи + '.elf')))
+    정상 = bytearray((Ўрни / 'build/apps/hello.elf').read_bytes())
     변형들 = {}
     잘못 = bytearray(정상); 잘못[0] = 0; 변형들['badelf'] = 잘못
     잘못 = bytearray(정상); struct.pack_into('<I', 잘못, 24, 0x00100000); 변형들['badentry'] = 잘못
     잘못 = bytearray(정상); struct.pack_into('<I', 잘못, 28, 0x7fffffff); 변형들['badtable'] = 잘못
     잘못 = bytearray(정상); 표 = struct.unpack_from('<I', 잘못, 28)[0]
     struct.pack_into('<I', 잘못, 표 + 20, 0x7fffffff); 변형들['badsize'] = 잘못
-    for 이름, 자료 in 변형들.items():
-        파일 = 폴더 / (이름 + '.elf'); 파일.write_bytes(자료)
-        항목들.append(이름 + '=' + str(파일))
-    subprocess.run([sys.executable, str(위치 / '도구/묶기.py'), '-o', str(폴더 / 'apps.bin')] + 항목들, check=True)
+    for Номи, 자료 in 변형들.items():
+        Файл = 폴더 / (Номи + '.elf'); Файл.write_bytes(자료)
+        항목들.append(Номи + '=' + str(Файл))
+    subprocess.run([sys.executable, str(Ўрни / '도구/묶기.py'), '-o', str(폴더 / 'apps.bin')] + 항목들, check=True)
     원문 = 폴더 / 'apps.s'
     원문.write_text('.section .rodata.apps,"a"\n.globl app_blob_start,app_blob_end\napp_blob_start:\n.incbin "' +
                    str(폴더 / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')
     subprocess.run(['as', '--32', '-o', str(폴더 / 'apps.o'), str(원문)], check=True)
     커널 = 폴더 / 'kernel.elf'
-    subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/배치.ld'), '-o', str(커널),
-                    str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(위치 / 'build/user.o'), str(폴더 / 'apps.o')], check=True)
+    subprocess.run(['ld', '-m', 'elf_i386', '-T', str(Ўрни / '부팅/배치.ld'), '-o', str(커널),
+                    str(Ўрни / 'build/boot.o'), str(Ўрни / 'build/java.o'), str(Ўрни / 'build/user.o'), str(폴더 / 'apps.o')], check=True)
     return 커널
 
 
 def 실행():
     결과 = {}
-    서버 = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    서버.bind(('127.0.0.1', 0))
-    서버.settimeout(0.1)
-    창구 = 서버.getsockname()[1]
+    сервер = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    сервер.bind(('127.0.0.1', 0))
+    сервер.settimeout(0.1)
+    창구 = сервер.getsockname()[1]
     받은것 = []
     종료 = threading.Event()
     def 되보내기():
         while not 종료.is_set():
-            try: 자료, 상대 = 서버.recvfrom(4096)
+            try: 자료, 상대 = сервер.recvfrom(4096)
             except socket.timeout: continue
             받은것.append(자료)
-            if 자료 != b'drop-me': 서버.sendto(자료, 상대)
+            if 자료 != b'drop-me': сервер.sendto(자료, 상대)
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
         for 종류 in ('elf', 'iso'):
-            기계 = 가상기계(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+            기계 = 가상기계(Ўрни / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
             try:
                 기계.명령('apps', ['hello', 'udp', 'netcheck', 'stress'])
                 기계.명령('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
@@ -203,33 +203,33 @@ def 실행():
             finally:
                 try: 기계.명령('net', [])
                 except Exception: pass
-                (위치 / 'build/사용자통신-last.log').write_bytes(기계.기록)
-                기계.닫기()
-        기계 = 가상기계(위치 / 'build/kernel.elf', 망=False)
+                (Ўрни / 'build/사용자통신-last.log').write_bytes(기계.기록)
+                기계.Ёпиш()
+        기계 = 가상기계(Ўрни / 'build/kernel.elf', 망=False)
         try:
             기계.명령('net', ['NET unavailable'])
             기계.명령('run udp 10.0.2.2 9 hello', ['UDP OPEN FAILED', 'Exit: 3'])
             기계.명령('run hello', ['USER MODE ring 3', 'Exit: 0'])
             결과['no_nic'] = 기계.기록.decode()
-        finally: 기계.닫기()
+        finally: 기계.Ёпиш()
         with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as 임시:
             기계 = 가상기계(보호커널(Path(임시)), 망=False)
             try:
-                for 이름, 상태 in [('badmem', 142), ('badport', 141), ('badptr', 0), ('badfile', 0), ('fault', 134),
+                for Номи, 상태 in [('badmem', 142), ('badport', 141), ('badptr', 0), ('badfile', 0), ('fault', 134),
                                    ('spin', 124), ('badelf', -8), ('badentry', -8), ('badtable', -8), ('badsize', -8)]:
-                    기계.명령('run ' + 이름, ['Exit: ' + str(상태)])
+                    기계.명령('run ' + Номи, ['Exit: ' + str(상태)])
                     기계.명령('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 결과['protection'] = 기계.기록.decode()
                 print('PASS: 사용자 메모리/포트 격리, 잘못된 포인터/ELF, CPU 예외, 무한 반복 제한', flush=True)
             finally:
-                (위치 / 'build/보호시험-last.log').write_bytes(기계.기록)
-                기계.닫기()
+                (Ўрни / 'build/보호시험-last.log').write_bytes(기계.기록)
+                기계.Ёпиш()
     finally:
         종료.set()
         일꾼.join(timeout=2)
-        서버.close()
+        сервер.close()
     결과['host_udp_received'] = [{'length': len(자료), 'sha256': hashlib.sha256(자료).hexdigest()} for 자료 in 받은것]
-    (위치 / 'build/사용자통신시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    (Ўрни / 'build/사용자통신시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

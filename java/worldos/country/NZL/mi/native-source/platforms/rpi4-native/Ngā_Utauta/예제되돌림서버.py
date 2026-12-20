@@ -14,9 +14,9 @@ class 되돌림서버:
             def handle(자신):
                 자신.request.settimeout(5);raraunga=bytearray()
                 while b'\n' not in raraunga and len(raraunga)<=512:
-                    조각=자신.request.recv(512)
-                    if not 조각:return
-                    raraunga.extend(조각)
+                    kongakonga=자신.request.recv(512)
+                    if not kongakonga:return
+                    raraunga.extend(kongakonga)
                 수신됨.append(('tcp',bytes(raraunga)));자신.request.sendall(raraunga)
         class 전문요청처리(socketserver.BaseRequestHandler):
             def handle(자신):

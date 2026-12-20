@@ -11,3 +11,5 @@ int ਉਪਭੋਗਤਾ_ਸੁਰੂ(int 전달값) {
 }
 void *memset(void *ਸਮੱਗਰੀ_ਸਥਿਤੀ_ਬਦਲੋ, int ਕੀਮਤ, size_t 항목수) { unsigned char *ਮੰਜਿਲ_ਸਮੱਗਰੀ = ਸਮੱਗਰੀ_ਸਥਿਤੀ_ਬਦਲੋ; while (항목수--) *ਮੰਜਿਲ_ਸਮੱਗਰੀ++ = ਕੀਮਤ; return ਸਮੱਗਰੀ_ਸਥਿਤੀ_ਬਦਲੋ; }
 void *memcpy(void *ਮੰਜਿਲ_ਸਮੱਗਰੀ, const void *ਨਿਰਭਰ_ਰਹਿਣ_ਵਾਲਾ_ਸਮੱਗਰੀ, size_t 항목수) { unsigned char *첫째값 = ਮੰਜਿਲ_ਸਮੱਗਰੀ; const unsigned char *둘째값 = ਨਿਰਭਰ_ਰਹਿਣ_ਵਾਲਾ_ਸਮੱਗਰੀ; while (항목수--) *첫째값++ = *둘째값++; return ਮੰਜਿਲ_ਸਮੱਗਰੀ; }
+
+extern __typeof__(ਉਪਭੋਗਤਾ_ਸੁਰੂ) user_start __attribute__((alias("ਉਪਭੋਗਤਾ_ਸੁਰੂ")));

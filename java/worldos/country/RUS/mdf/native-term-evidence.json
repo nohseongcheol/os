@@ -38,5 +38,394 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Арафнемат",
+      "오류": "Эльбятькс",
+      "이름": "Лем",
+      "크기": "Марсь",
+      "파일": "Файла",
+      "도구": "Кядьёнкст",
+      "취소": "Валхтомс",
+      "파일명": "Файлань_лем",
+      "값": "Питнесь",
+      "바이트": "байтсь",
+      "색": "тюс",
+      "설명": "Сембе_ширде_няфтема_и_азондома",
+      "암호": "Сувама_вал",
+      "언어": "Кяль",
+      "오른쪽": "види",
+      "왼쪽": "кержи",
+      "계산": "лувома",
+      "까닭": "туфтал",
+      "나라": "мастор",
+      "넷째": "нилеце",
+      "다섯째": "ветеце",
+      "단어": "вал",
+      "둘": "кафта",
+      "둘째": "омбоце",
+      "량": "лувкс",
+      "셋째": "колмоце",
+      "소유자": "азор",
+      "시간": "пинге",
+      "위치": "васта",
+      "첫째": "васенце",
+      "초": "секунда",
+      "하나": "фкя",
+      "환경": "перьфпяль",
+      "test_낱말": "test_вал",
+      "test_언어": "test_Кяль",
+      "계속": "Поладомс",
+      "내려받기": "Таргамс",
+      "닫기": "Пякстамс",
+      "도움말": "Лезкс",
+      "뒤로": "Меки",
+      "성공": "Анок",
+      "자바": "Java",
+      "저장": "Ванфтомс",
+      "파이썬": "Python",
+      "판번호": "Версия"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Питнесь",
+      "mw/redirect-value"
+    ],
+    "계산": [
+      "лувома",
+      "wikt-native/Moksha"
+    ],
+    "계속": [
+      "Поладомс",
+      "commonvoice/mdf/pages/contribute/common.ftl#continue"
+    ],
+    "까닭": [
+      "туфтал",
+      "plm/28592122/mdf-000"
+    ],
+    "나라": [
+      "мастор",
+      "wikt-native/Moksha",
+      {
+        "entry_language": "Moksha",
+        "form": "*mastərə",
+        "language": "urj-mdv-pro",
+        "relation": "inherited"
+      }
+    ],
+    "내려받기": [
+      "Таргамс",
+      "commonvoice/mdf/pages/datasets.ftl#download"
+    ],
+    "넷째": [
+      "нилеце",
+      "number-tables/moksha.htm"
+    ],
+    "다섯째": [
+      "ветеце",
+      "number-tables/moksha.htm"
+    ],
+    "단어": [
+      "вал",
+      "plm/27961480/mdf-000"
+    ],
+    "닫기": [
+      "Пякстамс",
+      "commonvoice/mdf/pages/profile/info.ftl#profile-close"
+    ],
+    "도구": [
+      "Кядьёнкст",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "Лезкс",
+      "commonvoice/mdf/pages/common.ftl#help"
+    ],
+    "둘": [
+      "кафта",
+      "number-tables/moksha.htm",
+      {
+        "entry_language": "Moksha",
+        "form": "*kakta",
+        "language": "urj-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "омбоце",
+      "number-tables/moksha.htm"
+    ],
+    "뒤로": [
+      "Меки",
+      "commonvoice/mdf/pages/demo.ftl#card-button-back"
+    ],
+    "량": [
+      "лувкс",
+      "plm/28558354/mdf-000"
+    ],
+    "바이트": [
+      "байтсь",
+      "wd/Q8799"
+    ],
+    "색": [
+      "тюс",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Сембе ширде няфтема и азондома",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "Анок",
+      "commonvoice/mdf/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "колмоце",
+      "number-tables/moksha.htm"
+    ],
+    "소유자": [
+      "азор",
+      "plm/28532598/mdf-000"
+    ],
+    "시간": [
+      "пинге",
+      "plm/28534963/mdf-000"
+    ],
+    "암호": [
+      "Сувама вал",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Кяль",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "mdf",
+        "form": "*keľ",
+        "language": "urj-mdv-pro",
+        "relation": "inherited"
+      }
+    ],
+    "오른쪽": [
+      "види",
+      "wikt/right"
+    ],
+    "왼쪽": [
+      "кержи",
+      "wikt/left",
+      {
+        "entry_language_code": "mdf",
+        "form": "*kerši",
+        "language": "urj-mdv-pro",
+        "relation": "inherited"
+      }
+    ],
+    "위치": [
+      "васта",
+      "plm/28568461/mdf-000"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Ванфтомс",
+      "commonvoice/mdf/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "첫째": [
+      "васенце",
+      "number-tables/moksha.htm"
+    ],
+    "초": [
+      "секунда",
+      "cldr/date-field-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Версия",
+      "commonvoice/mdf/pages/datasets.ftl#dataset-version"
+    ],
+    "하나": [
+      "фкя",
+      "number-tables/moksha.htm",
+      {
+        "entry_language": "Moksha",
+        "form": "*ükte",
+        "language": "urj-pro",
+        "relation": "inherited"
+      }
+    ],
+    "환경": [
+      "перьфпяль",
+      "wikt-native/Moksha"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Moksha/лувома": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BB%D1%83%D0%B2%D0%BE%D0%BC%D0%B0#Moksha",
+      "language": "mdf"
+    },
+    "commonvoice/mdf/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mdf/pages/contribute/common.ftl"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt-native/Moksha/мастор": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BC%D0%B0%D1%81%D1%82%D0%BE%D1%80#Moksha",
+      "language": "mdf"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "commonvoice/mdf/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mdf/pages/datasets.ftl"
+    },
+    "number-tables/moksha.htm": {
+      "language": "Moksha",
+      "sha256": "0dc1050e4a7d7a71f68348f94a0dc7e0f2c04dba343a7ceb3ec8d767ba4dd277",
+      "url": "https://www.omniglot.com/language/numbers/moksha.htm"
+    },
+    "commonvoice/mdf/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mdf/pages/profile/info.ftl"
+    },
+    "commonvoice/mdf/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mdf/pages/common.ftl"
+    },
+    "commonvoice/mdf/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mdf/pages/demo.ftl"
+    },
+    "wd/Q8799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q8799.json",
+      "revision": 2578747101
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "commonvoice/mdf/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mdf/pages/contribute/common.ftl"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/mdf/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mdf/pages/profile/info.ftl"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "commonvoice/mdf/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mdf/pages/datasets.ftl"
+    },
+    "wikt-native/Moksha/перьфпяль": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BF%D0%B5%D1%80%D1%8C%D1%84%D0%BF%D1%8F%D0%BB%D1%8C#Moksha",
+      "language": "mdf"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_вал",
+      "subject_role": "단어",
+      "attestation": [
+        "вал",
+        "plm/27961480/mdf-000"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Кяль",
+      "subject_role": "언어",
+      "attestation": [
+        "Кяль",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "mdf",
+          "form": "*keľ",
+          "language": "urj-mdv-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

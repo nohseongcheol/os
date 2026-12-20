@@ -15,7 +15,7 @@ Nyckel_Layout = dict(zip('rRseEfaqQtTdwWczxvgkoiOjpuPhynbml',
 겹끝소리 = {('ㄱ','ㅅ'):'ㄳ',('ㄴ','ㅈ'):'ㄵ',('ㄴ','ㅎ'):'ㄶ',
           ('ㄹ','ㄱ'):'ㄺ',('ㄹ','ㅁ'):'ㄻ',('ㄹ','ㅂ'):'ㄼ',('ㄹ','ㅅ'):'ㄽ',
           ('ㄹ','ㅌ'):'ㄾ',('ㄹ','ㅍ'):'ㄿ',('ㄹ','ㅎ'):'ㅀ',('ㅂ','ㅅ'):'ㅄ'}
-끝소리가르기 = {värde: 한쌍 for 한쌍,värde in 겹끝소리.items()}
+끝소리가르기 = {värde: par for par,värde in 겹끝소리.items()}
 
 
 class 한글조합:
@@ -59,8 +59,8 @@ class 한글조합:
                 첫소리,가운뎃소리,끝소리 = teckendata,'',''
                 Historik = [('','','')]
         elif 끝소리:
-            왼쪽,HÖGER = 끝소리가르기.get(끝소리, ('',끝소리))
-            자신.kod_för_tillstånd = 첫소리,가운뎃소리,왼쪽
+            vänster,HÖGER = 끝소리가르기.get(끝소리, ('',끝소리))
+            자신.kod_för_tillstånd = 첫소리,가운뎃소리,vänster
             확정글 = 자신.text()
             첫소리,가운뎃소리,끝소리 = HÖGER,teckendata,''
             Historik = [('','',''),(HÖGER,'','')]

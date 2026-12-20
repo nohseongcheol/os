@@ -73,10 +73,10 @@ class brygga_3de4fe3a:
     def körning_ram(자신, paket_data):
         자신.informationsteknik_väntar[1] += struct.pack('!I', len(paket_data)) + paket_data
 
-    def spår_paket(자신, 방향, paket_data):
+    def spår_paket(자신, Riktning, paket_data):
         if not 자신.Capture or len(paket_data)<20: return
         FÖRSKJUTNING_värde=(paket_data[0]&15)*4
-        post_värde={'time':time.monotonic(),'direction':방향,'bytes':len(paket_data),'protocol':paket_data[9]}
+        post_värde={'time':time.monotonic(),'direction':Riktning,'bytes':len(paket_data),'protocol':paket_data[9]}
         if paket_data[9]==6 and len(paket_data)>=FÖRSKJUTNING_värde+20:
             원본자료,mål_data_ADRESS,order_nummer,확인번호,konfiguration_BITS,Fönster=struct.unpack_from('!HHIIHH',paket_data,FÖRSKJUTNING_värde)
             post_värde.update(source=원본자료,destination=mål_data_ADRESS,seq=order_nummer,ack=확인번호,flags=konfiguration_BITS&255,window=Fönster,

@@ -5,7 +5,7 @@ package 한국어.자체;
 public final class 전문통로 {
     private final java.net.DatagramSocket 표준종단;
     private 전문통로(int порт_нөмірі) throws енгізу_шығару_ерекшелік {
-        try { 표준종단 = 통신.Ашу(порт_нөмірі);
+        try { 표준종단 = Байланыс.Ашу(порт_нөмірі);
         } catch (java.io.IOException Қате) { throw Түрлендіру_ерекшелік.енгізу_шығару(Қате); }
         catch (RuntimeException Қате) { throw Түрлендіру_ерекшелік.орындау_пәрмен(Қате); }
     }
@@ -15,21 +15,21 @@ public final class 전문통로 {
         catch (RuntimeException Қате) { throw Түрлендіру_ерекшелік.орындау_пәрмен(Қате); }
     }
     public void жіберу(String мекенжай, int порт_нөмірі, String деректер) throws енгізу_шығару_ерекшелік {
-        try { 통신.жіберу(표준종단, мекенжай, порт_нөмірі, деректер);
+        try { Байланыс.жіберу(표준종단, мекенжай, порт_нөмірі, деректер);
         } catch (java.io.IOException Қате) { throw Түрлендіру_ерекшелік.енгізу_шығару(Қате); }
         catch (RuntimeException Қате) { throw Түрлендіру_ерекшелік.орындау_пәрмен(Қате); }
     }
     public String 받기() throws енгізу_шығару_ерекшелік {
-        try { return 통신.받기(표준종단);
+        try { return Байланыс.받기(표준종단);
         } catch (java.io.IOException Қате) { throw Түрлендіру_ерекшелік.енгізу_шығару(Қате); }
         catch (RuntimeException Қате) { throw Түрлендіру_ерекшелік.орындау_пәрмен(Қате); }
     }
-    public void ТАЙМ_АУТ(int 밀리초) throws енгізу_шығару_ерекшелік {
-        try { 통신.ТАЙМ_АУТ(표준종단, 밀리초);
+    public void ТАЙМ_АУТ(int миллисекунд) throws енгізу_шығару_ерекшелік {
+        try { Байланыс.ТАЙМ_АУТ(표준종단, миллисекунд);
         } catch (java.io.IOException Қате) { throw Түрлендіру_ерекшелік.енгізу_шығару(Қате); }
         catch (RuntimeException Қате) { throw Түрлендіру_ерекшелік.орындау_пәрмен(Қате); }
     }
     public int порт_нөмірі() { return 표준종단.getLocalPort(); }
     public boolean 닫힘() { return 표준종단.isClosed(); }
-    public void Жабу() { 통신.Жабу(표준종단); }
+    public void Жабу() { Байланыс.Жабу(표준종단); }
 }

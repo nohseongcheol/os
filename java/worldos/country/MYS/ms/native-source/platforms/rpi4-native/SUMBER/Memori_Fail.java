@@ -37,19 +37,19 @@ public final class Memori_Fail {
         LALUAN[INDEX] = VALUE; return 0;
     }
     static int Cari_pemasukan() {
-        for (int fail_INDEX = 0; fail_INDEX < fail_COUNT; fail_INDEX++) if (이름길이[fail_INDEX] > 0 && 이름길이[fail_INDEX] == 정규길이 && 접두(Nama, fail_INDEX * 64, 이름길이[fail_INDEX], 정규, 정규길이)) return fail_INDEX;
+        for (int fail_INDEX = 0; fail_INDEX < fail_COUNT; fail_INDEX++) if (이름길이[fail_INDEX] > 0 && 이름길이[fail_INDEX] == 정규길이 && Awalan(Nama, fail_INDEX * 64, 이름길이[fail_INDEX], 정규, 정규길이)) return fail_INDEX;
         return -1;
     }
-    public static int Buka(int 플래그) {
-        if (laluan_kepanjangan == 0 || (플래그 & ~0x6c3) != 0 || (플래그 & 3) == 3) return -22;
+    public static int Buka(int Bendera) {
+        if (laluan_kepanjangan == 0 || (Bendera & ~0x6c3) != 0 || (Bendera & 3) == 3) return -22;
         for (int Loop_INDEX = 0; Loop_INDEX < laluan_kepanjangan; Loop_INDEX++) if (LALUAN[Loop_INDEX] == 0) return -22;
-        if ((플래그 & 0x200) != 0 && (플래그 & 3) == 0) return -22;
+        if ((Bendera & 0x200) != 0 && (Bendera & 3) == 0) return -22;
         int ukuran = menormalkan_VALUE(); if (ukuran < 0) return ukuran;
         if (Cari_direktori(정규길이) >= 0) return -21;
         ukuran = 부모확인(); if (ukuran < 0) return ukuran;
         int Fail = Cari_pemasukan();
-        if (Fail >= 0 && (플래그 & 0xc0) == 0xc0) return -17;
-        if (Fail < 0 && (플래그 & 0x40) == 0) return -2;
+        if (Fail >= 0 && (Bendera & 0xc0) == 0xc0) return -17;
+        if (Fail < 0 && (Bendera & 0x40) == 0) return -2;
         int 서술자 = -1;
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) if (사용[Loop_INDEX] == 0) { 서술자 = Loop_INDEX; break; }
         if (서술자 < 0) return -24;
@@ -60,8 +60,8 @@ public final class Memori_Fail {
             for (int Loop_INDEX = 0; Loop_INDEX < 정규길이; Loop_INDEX++) Nama[Fail * 64 + Loop_INDEX] = 정규[Loop_INDEX];
             kepanjangan_VALUE[Fail] = 0;
         }
-        if ((플래그 & 0x200) != 0) kepanjangan_VALUE[Fail] = 0;
-        사용[서술자] = 1; sasaran[서술자] = Fail; Kedudukan[서술자] = 0; kaedah_mod[서술자] = 플래그;
+        if ((Bendera & 0x200) != 0) kepanjangan_VALUE[Fail] = 0;
+        사용[서술자] = 1; sasaran[서술자] = Fail; Kedudukan[서술자] = 0; kaedah_mod[서술자] = Bendera;
         Rujukan_COUNT[Fail]++;
         return 서술자 + 3;
     }
@@ -86,11 +86,11 @@ public final class Memori_Fail {
         if (kepanjangan_VALUE[Fail] < Kedudukan[칸]) kepanjangan_VALUE[Fail] = Kedudukan[칸];
         return 1;
     }
-    public static int cari_jawatan(int 서술자, int 거리, int projek_akar) {
+    public static int cari_jawatan(int 서술자, int jarak, int projek_akar) {
         int 칸 = tentu_sahkan(서술자);
         if (칸 < 0) return -9;
-        if (projek_akar < 0 || projek_akar > 2 || 거리 < -16384 || 거리 > 16384) return -22;
-        int 새위치 = 거리 + (projek_akar == 0 ? 0 : projek_akar == 1 ? Kedudukan[칸] : kepanjangan_VALUE[sasaran[칸]]);
+        if (projek_akar < 0 || projek_akar > 2 || jarak < -16384 || jarak > 16384) return -22;
+        int 새위치 = jarak + (projek_akar == 0 ? 0 : projek_akar == 1 ? Kedudukan[칸] : kepanjangan_VALUE[sasaran[칸]]);
         if (새위치 < 0 || 새위치 > 16384) return -22;
         Kedudukan[칸] = 새위치; return 새위치;
     }
@@ -133,7 +133,7 @@ public final class Memori_Fail {
     public static int 공개파일크기(int INDEX) { return INDEX >= 0 && INDEX < fail_COUNT ? kepanjangan_VALUE[INDEX] : -22; }
     static int[] 정규 = new int[64], 현재 = new int[64], direktori_nama = new int[16 * 64], direktori_kepanjangan = new int[16];
     static int 정규길이, 현재길이;
-    static boolean 접두(int[] 이름들, int Jalan, int laluan_VALUE, int[] hadapan_VALUE, int jarak_baris_laluan) {
+    static boolean Awalan(int[] 이름들, int Jalan, int laluan_VALUE, int[] hadapan_VALUE, int jarak_baris_laluan) {
         if (laluan_VALUE < jarak_baris_laluan) return false;
         for (int Loop_INDEX = 0; Loop_INDEX < jarak_baris_laluan; Loop_INDEX++) if (이름들[Jalan + Loop_INDEX] != hadapan_VALUE[Loop_INDEX]) return false;
         return true;
@@ -160,7 +160,7 @@ public final class Memori_Fail {
     }
     static int Cari_direktori(int pemasukan_COUNT) {
         if (pemasukan_COUNT == 0) return 0;
-        for (int Loop_INDEX = 1; Loop_INDEX < 16; Loop_INDEX++) if (direktori_kepanjangan[Loop_INDEX] == pemasukan_COUNT && 접두(direktori_nama, Loop_INDEX * 64, pemasukan_COUNT, 정규, pemasukan_COUNT)) return Loop_INDEX;
+        for (int Loop_INDEX = 1; Loop_INDEX < 16; Loop_INDEX++) if (direktori_kepanjangan[Loop_INDEX] == pemasukan_COUNT && Awalan(direktori_nama, Loop_INDEX * 64, pemasukan_COUNT, 정규, pemasukan_COUNT)) return Loop_INDEX;
         return -1;
     }
     static int 부모확인() {
@@ -189,12 +189,12 @@ public final class Memori_Fail {
     public static int alih_keluar_direktori() {
         int 처리값 = menormalkan_VALUE(); if (처리값 < 0) return 처리값;
         int 폴더번호 = Cari_direktori(정규길이); if (폴더번호 < 0) return -2; if (폴더번호 == 0) return -16;
-        if (현재길이 == 정규길이 && 접두(현재, 0, 현재길이, 정규, 정규길이)) return -16;
+        if (현재길이 == 정규길이 && Awalan(현재, 0, 현재길이, 정규, 정규길이)) return -16;
         for (int Loop_INDEX = 0; Loop_INDEX < fail_COUNT; Loop_INDEX++) {
-            if (이름길이[Loop_INDEX] > 정규길이 && 접두(Nama, Loop_INDEX * 64, 이름길이[Loop_INDEX], 정규, 정규길이) && Nama[Loop_INDEX * 64 + 정규길이] == '/') return -39;
+            if (이름길이[Loop_INDEX] > 정규길이 && Awalan(Nama, Loop_INDEX * 64, 이름길이[Loop_INDEX], 정규, 정규길이) && Nama[Loop_INDEX * 64 + 정규길이] == '/') return -39;
         }
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) {
-            if (direktori_kepanjangan[Loop_INDEX] > 정규길이 && 접두(direktori_nama, Loop_INDEX * 64, direktori_kepanjangan[Loop_INDEX], 정규, 정규길이) && direktori_nama[Loop_INDEX * 64 + 정규길이] == '/') return -39;
+            if (direktori_kepanjangan[Loop_INDEX] > 정규길이 && Awalan(direktori_nama, Loop_INDEX * 64, direktori_kepanjangan[Loop_INDEX], 정규, 정규길이) && direktori_nama[Loop_INDEX * 64 + 정규길이] == '/') return -39;
         }
         direktori_kepanjangan[폴더번호] = 0; return 0;
     }
@@ -208,7 +208,7 @@ public final class Memori_Fail {
         이름길이[원본번호] = 정규길이; for (int Loop_INDEX = 0; Loop_INDEX < 정규길이; Loop_INDEX++) Nama[원본번호 * 64 + Loop_INDEX] = 정규[Loop_INDEX]; return 0;
     }
     static int pemasukan_Mula(int[] data_ARRAY, int 시작점, int pemasukan_COUNT) {
-        if (!접두(data_ARRAY, 시작점, pemasukan_COUNT, 정규, 정규길이)) return -1;
+        if (!Awalan(data_ARRAY, 시작점, pemasukan_COUNT, 정규, 정규길이)) return -1;
         int Mula_jawatan = 정규길이;
         if (Mula_jawatan > 0) { if (pemasukan_COUNT <= Mula_jawatan || data_ARRAY[시작점 + Mula_jawatan] != '/') return -1; Mula_jawatan++; }
         if (pemasukan_COUNT <= Mula_jawatan) return -1;

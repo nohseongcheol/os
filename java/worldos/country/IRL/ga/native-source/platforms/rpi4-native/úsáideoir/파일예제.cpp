@@ -17,13 +17,13 @@ extern "C" int Start_úsáideoir_clár(int) {
     double 실수 = 실수씨 * 2.0 + 0.5;
     if (사용자호출(0, 0, 0, 0, 0, 0, 0) != 1 || 실수 != 3.0) return 16;
     static const char Inneachar_VALUE[] = "EL0 C++ → posix-kor → Java Comhad · 안녕하세요 😀\n";
-    char 읽은값[sizeof(Inneachar_VALUE)] = {};
+    char luachLéite[sizeof(Inneachar_VALUE)] = {};
     {
         uathoibríoch_comhad Comhad("úsáideoir.txt");
         int INDEX = Comhad.서술자();
         if (INDEX < 0 || scríobh_comhad_sonraí(INDEX, Inneachar_VALUE, sizeof(Inneachar_VALUE)) != sizeof(Inneachar_VALUE)) return 2;
-        if (lorg_comhad(INDEX, 0, 처음기준) || 파일자료읽기(INDEX, 읽은값, sizeof(읽은값)) != sizeof(읽은값)) return 3;
-        for (unsigned 순번 = 0; 순번 < sizeof(Inneachar_VALUE); 순번++) if (읽은값[순번] != Inneachar_VALUE[순번]) return 4;
+        if (lorg_comhad(INDEX, 0, 처음기준) || 파일자료읽기(INDEX, luachLéite, sizeof(luachLéite)) != sizeof(luachLéite)) return 3;
+        for (unsigned 순번 = 0; 순번 < sizeof(Inneachar_VALUE); 순번++) if (luachLéite[순번] != Inneachar_VALUE[순번]) return 4;
     }
     if (소멸횟수 != 1) return 5;
     if (scríobh_comhad_sonraí(1, Inneachar_VALUE, sizeof(Inneachar_VALUE) - 1) != sizeof(Inneachar_VALUE) - 1) return 6;

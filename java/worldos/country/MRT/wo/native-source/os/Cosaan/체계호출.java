@@ -5,7 +5,7 @@ public final class 체계호출 {
 
     static int TABLO_diir(int dëkkuwaay) {
         if (!실행관리.kilip(dëkkuwaay, 4)) return -14;
-        int diir_xëyma = 실행관리.수(dëkkuwaay);
+        int diir_xëyma = 실행관리.lim(dëkkuwaay);
         if (diir_xëyma < 0 || diir_xëyma > (실행관리.kiy_jariñoo_internet_jeexal - dëkkuwaay - 4) / 4) return -14;
         return diir_xëyma;
     }
@@ -38,7 +38,7 @@ public final class 체계호출 {
             int diir_xëyma = TABLO_diir(가);
             if (diir_xëyma < 0) return diir_xëyma;
             if (diir_xëyma > 4096) return -90;
-            for (int Araf_xëyma = 0; Araf_xëyma < diir_xëyma; Araf_xëyma++) 문자단말.문자(실행관리.수(가 + 4 + Araf_xëyma * 4) & 65535);
+            for (int Araf_xëyma = 0; Araf_xëyma < diir_xëyma; Araf_xëyma++) 문자단말.문자(실행관리.lim(가 + 4 + Araf_xëyma * 4) & 65535);
             return diir_xëyma;
         }
         if (àlluwa_tur == 2) return 실행관리.인수수;
@@ -48,7 +48,7 @@ public final class 체계호출 {
             int diir_xëyma = TABLO_diir(라);
             if (diir_xëyma < 0) return diir_xëyma;
             if (마 < 0 || 마 > diir_xëyma || 마 > 1024) return -90;
-            for (int 위치 = 0; 위치 < 마; 위치++) 임시자료[위치] = 실행관리.수(라 + 4 + 위치 * 4) & 255;
+            for (int 위치 = 0; 위치 < 마; 위치++) 임시자료[위치] = 실행관리.lim(라 + 4 + 위치 * 4) & 255;
             return mbaal_Tegalo.Yónnee(가, 나, 다, 임시자료, 마);
         }
         if (àlluwa_tur == 12) {
@@ -72,8 +72,8 @@ public final class 체계호출 {
             if (tur_tolluwaay < 0 || mbir_tolluwaay < 0) return -14;
             if (tur_tolluwaay < 1 || tur_tolluwaay > 64) return -22;
             int diir_xëyma = 0;
-            while (diir_xëyma < tur_tolluwaay && 실행관리.수(가 + 4 + diir_xëyma * 4) != 0) {
-                fatlekookaay_barabu_boolebdenc_yu_ñu_bennal.tur_253d1510[diir_xëyma] = 실행관리.수(가 + 4 + diir_xëyma * 4);
+            while (diir_xëyma < tur_tolluwaay && 실행관리.lim(가 + 4 + diir_xëyma * 4) != 0) {
+                fatlekookaay_barabu_boolebdenc_yu_ñu_bennal.tur_253d1510[diir_xëyma] = 실행관리.lim(가 + 4 + diir_xëyma * 4);
                 diir_xëyma++;
             }
             if (!fatlekookaay_barabu_boolebdenc_yu_ñu_bennal.sek_tur(fatlekookaay_barabu_boolebdenc_yu_ñu_bennal.tur_253d1510, diir_xëyma)) return -22;
@@ -83,12 +83,12 @@ public final class 체계호출 {
                 int tolluwaay = fatlekookaay_barabu_boolebdenc_yu_ñu_bennal.tolluwaay_lim[bara_denc];
                 if (tolluwaay > mbir_tolluwaay) return -90;
                 int dëkkuwaay = toftal_xëyma.bara_denc_fatlekookaay() + bara_denc * fatlekookaay_barabu_boolebdenc_yu_ñu_bennal.최대크기;
-                for (int 수 = 0; 수 < tolluwaay; 수++) 실행관리.수쓰기(나 + 4 + 수 * 4, toftal_xëyma.기억읽기(dëkkuwaay + 수));
+                for (int lim = 0; lim < tolluwaay; lim++) 실행관리.수쓰기(나 + 4 + lim * 4, toftal_xëyma.기억읽기(dëkkuwaay + lim));
                 return tolluwaay;
             }
             if (다 < 0 || 다 > mbir_tolluwaay) return -22;
             if (다 > fatlekookaay_barabu_boolebdenc_yu_ñu_bennal.최대크기) return -90;
-            for (int 수 = 0; 수 < 다; 수++) fatlekookaay_barabu_boolebdenc_yu_ñu_bennal.soppi_xëyma[수] = 실행관리.수(나 + 4 + 수 * 4) & 255;
+            for (int lim = 0; lim < 다; lim++) fatlekookaay_barabu_boolebdenc_yu_ñu_bennal.soppi_xëyma[lim] = 실행관리.lim(나 + 4 + lim * 4) & 255;
             return fatlekookaay_barabu_boolebdenc_yu_ñu_bennal.Store_xëyma(fatlekookaay_barabu_boolebdenc_yu_ñu_bennal.tur_253d1510, diir_xëyma, fatlekookaay_barabu_boolebdenc_yu_ñu_bennal.soppi_xëyma, 다);
         }
         return -38;

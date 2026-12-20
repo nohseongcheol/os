@@ -19,7 +19,7 @@
   "ASSH_PV": "libassh의 공개 הגדרות 및 מודול_ערך הצהרה ערך_חוזה",
   "NDEBUG": "libassh의 공개 הגדרות 및 מודול_ערך הצהרה ערך_חוזה",
   "__BIT": "FreeBSD GENET חיצוני_ערך 헤더가 요구하는 ביט_ערך מאקרו_ערך",
-  "JKOROS_GENET_TEST": "실물 MMIO 접근을 모의 장치로 바꾸는 시험 בנייה ערך_חוזה",
+  "JKOROS_GENET_TEST": "실물 MMIO 접근을 모의 장치로 바꾸는 בדיקות בנייה ערך_חוזה",
   "CONFIG_ASSH_SERVER": "libassh의 공개 הגדרות ערך_חוזה",
   "CONFIG_ASSH_SERVER_AUTH_PASSWORD": "libassh의 공개 הגדרות ערך_חוזה",
   "CONFIG_ASSH_BIGNUM_BUILTIN": "libassh의 공개 הגדרות ערך_חוזה",

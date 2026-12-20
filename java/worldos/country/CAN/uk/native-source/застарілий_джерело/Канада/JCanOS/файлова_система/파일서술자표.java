@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int переміщати_посада(int індекс, int 거리, int Дії_корінь) {
+    public int переміщати_посада(int індекс, int дистанція, int Дії_корінь) {
         서술자 запис_значення_962f286b = 서술자들.get(Integer.valueOf(індекс));
         if (запис_значення_962f286b == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = Фон_значення + 거리;
+        int 새위치 = Фон_значення + дистанція;
         if (새위치 < 0) {
             return -22;
         }

@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (індэкс==10) return "выключыць";
         return "даведка";
     }
-    static String 설명(int індэкс) {
+    static String Апісанне(int індэкс) {
         if (індэкс==0) return "IPv4 settings: address, netmask, gateway";
         if (індэкс==1) return "IPv4 interface and route tools";
         if (індэкс==2) return "ICMP echo and round-trip time";

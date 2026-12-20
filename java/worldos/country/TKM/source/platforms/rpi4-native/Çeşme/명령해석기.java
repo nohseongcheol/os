@@ -3,11 +3,11 @@
 public final class 명령해석기 {
     static int[] setir = new int[4096], token_baha = new int[4096], 시작점 = new int[32], dowamlylyk_baha = new int[32];
     static int[] 편집내용 = new int[16384], redaktirle_at = new int[63];
-    static int 토큰수, redaktirle_at_dowamlylyk, 결과;
+    static int 토큰수, redaktirle_at_dowamlylyk, netije;
     static boolean 앞줄;
     static void 원바이트(int baha) { 보드.직렬쓰기(baha); }
     static int 줄읽기() { return setir_Redaktor.Oka(); }
-    static boolean 나누기(int Ululyk) {
+    static boolean bölmek(int Ululyk) {
         int 위치 = 0, 끝 = 0; 토큰수 = 0;
         while (위치 < Ululyk) {
             while (위치 < Ululyk && (setir[위치] == 32 || setir[위치] == 9)) 위치++;
@@ -42,23 +42,23 @@ public final class 명령해석기 {
     }
     static int Ýol(int indeks) {
         if (indeks >= 토큰수) return -22;
-        int 결과 = ýat_Faýllar.ýol_başlat(dowamlylyk_baha[indeks]); if (결과 < 0) return 결과;
+        int netije = ýat_Faýllar.ýol_başlat(dowamlylyk_baha[indeks]); if (netije < 0) return netije;
         for (int sikl_indeks = 0; sikl_indeks < dowamlylyk_baha[indeks]; sikl_indeks++) {
-            결과 = ýat_Faýllar.ýol_baýt(sikl_indeks, token_baha[시작점[indeks] + sikl_indeks]); if (결과 < 0) return 결과;
+            netije = ýat_Faýllar.ýol_baýt(sikl_indeks, token_baha[시작점[indeks] + sikl_indeks]); if (netije < 0) return netije;
         }
         return 0;
     }
-    static void Hata(int indeks) { 결과 = 1; 단말.Ýaz("Hata "); 단말.수(indeks); 단말.문자(10); }
+    static void Hata(int indeks) { netije = 1; 단말.Ýaz("Hata "); 단말.수(indeks); 단말.문자(10); }
     static void görkez_baha() {
         if (토큰수 != 2) { 단말.Ýaz("사용법: cat Faýl\n"); return; }
-        int 결과 = Ýol(1); if (결과 < 0) { Hata(결과); return; }
+        int netije = Ýol(1); if (netije < 0) { Hata(netije); return; }
         int Faýl = ýat_Faýllar.Aç(0); if (Faýl < 0) { Hata(Faýl); return; }
         while (true) { int baha = ýat_Faýllar.Oka(Faýl); if (baha == 256) break; if (baha < 0) { Hata(baha); break; } 원바이트(baha); }
         ýat_Faýllar.Ýap(Faýl); 단말.문자(10);
     }
     static void redaktirle_baha() {
         if (토큰수 != 2) { 단말.Ýaz("사용법: edit Faýl\n"); return; }
-        int 결과 = Ýol(1); if (결과 < 0) { Hata(결과); return; }
+        int netije = Ýol(1); if (netije < 0) { Hata(netije); return; }
         redaktirle_at_dowamlylyk = dowamlylyk_baha[1];
         for (int sikl_indeks = 0; sikl_indeks < redaktirle_at_dowamlylyk; sikl_indeks++) redaktirle_at[sikl_indeks] = token_baha[시작점[1] + sikl_indeks];
         단말.Ýaz("EDIT: Faýl 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
@@ -85,7 +85,7 @@ public final class 명령해석기 {
     }
     static void 이진입출력(boolean 넣기) {
         if (토큰수 != 2) { 단말.Ýaz("사용법: load Faýl | hex Faýl\n"); return; }
-        int 결과 = Ýol(1); if (결과 < 0) { Hata(결과); return; }
+        int netije = Ýol(1); if (netije < 0) { Hata(netije); return; }
         if (!넣기) {
             int Faýl = ýat_Faýllar.Aç(0); if (Faýl < 0) { Hata(Faýl); return; }
             단말.Ýaz("HEX BEGIN "); 단말.수(ýat_Faýllar.Ululyk(Faýl)); 단말.문자(10);
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.Ýaz("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.Ýaz("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.Ýaz("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.Ýaz("모서리 + 왼쪽 버튼 süýşür_baha: 터미널 Ululyk üýtget_baha; terminal size: sütün_baha/setir_baha\n");
+        단말.Ýaz("모서리 + çep 버튼 süýşür_baha: 터미널 Ululyk üýtget_baha; terminal size: sütün_baha/setir_baha\n");
         단말.Ýaz("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.Ýaz("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.Ýaz("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -280,21 +280,21 @@ public final class 명령해석기 {
         else if (같음(0, "env")) gabyjak_sintaksis.환경보기();
         else if (같음(0, "export") || 같음(0, "unset")) {
             if (토큰수 == 1) gabyjak_sintaksis.환경보기();
-            for (int sikl_indeks = 1; sikl_indeks < 토큰수; sikl_indeks++) { int 처리값 = gabyjak_sintaksis.환경설정(sikl_indeks, 같음(0, "unset")); if (처리값 != 0) { 결과 = 처리값; 단말.Ýaz("buýruk seljer_baha: 변수 이름이 잘못되었거나 예약된 이름이거나 환경 공간이 가득 찼습니다\n"); } }
+            for (int sikl_indeks = 1; sikl_indeks < 토큰수; sikl_indeks++) { int 처리값 = gabyjak_sintaksis.환경설정(sikl_indeks, 같음(0, "unset")); if (처리값 != 0) { netije = 처리값; 단말.Ýaz("buýruk seljer_baha: 변수 이름이 잘못되었거나 예약된 이름이거나 환경 공간이 가득 찼습니다\n"); } }
         }
         else if (같음(0, "sh") || 같음(0, "source")) gabyjak_sintaksis.ýerine_ýetir_faýl();
-        else if (같음(0, "true")) 결과 = 0;
-        else if (같음(0, "false")) 결과 = 1;
+        else if (같음(0, "true")) netije = 0;
+        else if (같음(0, "false")) netije = 1;
         else if (같음(0, "history")) setir_Redaktor.görkez_hasaba_alyş();
         else if (같음(0, "exit")) {
-            if (gabyjak_sintaksis.깊이 > 0) { 결과 = 토큰수 == 1 ? gabyjak_sintaksis.ýagdaý_baha : gabyjak_Gurallar.san_baha(1); if (결과 < 0 || 결과 > 255) 결과 = 2; gabyjak_sintaksis.skript_tamamla = true; }
+            if (gabyjak_sintaksis.깊이 > 0) { netije = 토큰수 == 1 ? gabyjak_sintaksis.ýagdaý_baha : gabyjak_Gurallar.san_baha(1); if (netije < 0 || netije > 255) netije = 2; gabyjak_sintaksis.skript_tamamla = true; }
             else if (보드.터미널(2) != 0) 터미널(true);
             else 단말.Ýaz("Use Ctrl+A then X to stop QEMU.\n");
         }
         else if (같음(0, "edit")) redaktirle_baha();
         else if (같음(0, "load") || 같음(0, "hex")) 이진입출력(같음(0, "load"));
         else if (같음(0, "rm")) {
-            if (토큰수 < 2) { 결과 = 2; 단말.Ýaz("사용법: rm Faýl...\n"); }
+            if (토큰수 < 2) { netije = 2; 단말.Ýaz("사용법: rm Faýl...\n"); }
             for (int sikl_indeks = 1; sikl_indeks < 토큰수; sikl_indeks++) { int 처리값 = Ýol(sikl_indeks); if (처리값 == 0) 처리값 = ýat_Faýllar.지우기(); if (처리값 < 0) Hata(처리값); }
         }
         else if (같음(0, "echo")) {
@@ -304,12 +304,12 @@ public final class 명령해석기 {
         }
         else if (같음(0, "clear")) 단말.Ýaz("\u001b[2J\u001b[H");
         else if (같음(0, "javac") || 같음(0, "java") || 같음(0, "python") || 같음(0, "pip")) {
-            int 처리값 = 같음(0, "pip") ? 파이썬꾸러미() : Gurallar(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
+            int 처리값 = 같음(0, "pip") ? 파이썬꾸러미() : Gurallar(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); netije = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
             if (처리값 != -1005 && !gabyjak_sintaksis.연결중) { 단말.Ýaz("exit "); 단말.수(처리값); 단말.문자(10); }
         }
-        else if (같음(0, "vi")) { int 처리값 = Gurallar(13); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
-        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = Gurallar(15); 결과 = 처리값 < 0 ? 126 : 처리값; if (!gabyjak_sintaksis.연결중) { 단말.Ýaz("exit "); 단말.수(처리값); 단말.문자(10); } }
-        else if (같음(0, "jaot")) { int 처리값 = Gurallar(16); 결과 = 처리값 < 0 ? 126 : 처리값; if (!gabyjak_sintaksis.연결중) { 단말.Ýaz("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "vi")) { int 처리값 = Gurallar(13); netije = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
+        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = Gurallar(15); netije = 처리값 < 0 ? 126 : 처리값; if (!gabyjak_sintaksis.연결중) { 단말.Ýaz("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "jaot")) { int 처리값 = Gurallar(16); netije = 처리값 < 0 ? 126 : 처리값; if (!gabyjak_sintaksis.연결중) { 단말.Ýaz("exit "); 단말.수(처리값); 단말.문자(10); } }
         else if (같음(0, "terminal")) {
             if (같음(1, "size")) { int Ululyk = 보드.터미널(13); 단말.Ýaz("TERMINAL SIZE "); 단말.수(Ululyk & 65535); 단말.문자('x'); 단말.수(Ululyk >>> 16); 단말.문자(10); }
             else 터미널(false);
@@ -322,7 +322,7 @@ public final class 명령해석기 {
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = 보드.işe_goýber_ulanyjy_programma(0); if (처리값 == 0) 단말.Ýaz("ELF DEMO PASS\n"); else Hata(처리값);
         }
-        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? gural_girizmeklik(-2, 2) : Gurallar(-1); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !gabyjak_sintaksis.연결중) { 단말.Ýaz("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? gural_girizmeklik(-2, 2) : Gurallar(-1); netije = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !gabyjak_sintaksis.연결중) { 단말.Ýaz("exit "); 단말.수(처리값); 단말.문자(10); } }
         else if (같음(0, "n") || (같음(0, "net") && 같음(1, "test"))) ýadro.통신시험();
         else if (같음(0, "ftpd")) {
             if (같음(1, "start")) { int 처리값 = 보드.faýl_geçir_hyzmat(1); if (처리값 < 0) Hata(처리값); else { 단말.Ýaz("FTP listening "); ulgam_gural.ýaz_salgy(보드.Tor_ýagdaý(0,0)); 단말.Ýaz(":21 (SLIP / anonymous / RAM)\n"); } }
@@ -332,16 +332,16 @@ public final class 명령해석기 {
         else if (같음(0, "samples")) { toplum.Taýýarla(); 단말.Ýaz("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
             int Dil = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (토큰수 != 2 || Dil < 0) 단말.Ýaz("example java|c|python: 출력, Faýl, 네트워크, 그래픽, Java Swing penjire 예제\n");
+            if (토큰수 != 2 || Dil < 0) 단말.Ýaz("example java|c|python: 출력, Faýl, 네트워크, 그래픽, Java Swing penjire mysal\n");
             else { int 처리값 = 예제꾸러미.gurna_baha(Dil); if (처리값 < 0) { Hata(처리값); if (처리값 == -28) 단말.Ýaz("RAM full: remove unused files, then retry example\n"); } else 단말.Ýaz("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {
             int format_baha = 실행형식();
             if (format_baha == 1 || format_baha == 2) {
-                int 처리값 = gural_girizmeklik(format_baha == 1 ? -1 : 14, 0); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
+                int 처리값 = gural_girizmeklik(format_baha == 1 ? -1 : 14, 0); netije = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
                 if (처리값 != -1005 && !gabyjak_sintaksis.연결중) { 단말.Ýaz("exit "); 단말.수(처리값); 단말.문자(10); }
-            } else if (format_baha == 0) { 결과 = 126; 단말.Ýaz("실행할 수 없습니다: ELF 또는 JAR 머리부가 필요합니다\n"); }
-            else { 결과 = 127; 단말.Ýaz("Unknown command. help: commands\n"); }
+            } else if (format_baha == 0) { netije = 126; 단말.Ýaz("실행할 수 없습니다: ELF 또는 JAR 머리부가 필요합니다\n"); }
+            else { netije = 127; 단말.Ýaz("Unknown command. help: commands\n"); }
         }
     }
     public static void ýerine_ýetir_buýruk() {

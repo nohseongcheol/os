@@ -38,5 +38,789 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Configuration",
+      "도구": "Instrumentos",
+      "취소": "Cancellar",
+      "파일명": "Nomine_del_file",
+      "값": "Valor",
+      "개발": "disveloppamento",
+      "거리": "distantia",
+      "결과": "resultato",
+      "길이": "longitude",
+      "넷째": "quarte",
+      "다섯째": "quinte",
+      "동작": "action",
+      "둘": "duo",
+      "둘째": "secunde",
+      "밀리초": "millisecunda",
+      "비트": "bit",
+      "사각형": "rectangulo",
+      "색": "color",
+      "설명": "Description",
+      "성공": "successo",
+      "셋째": "tertie",
+      "암호": "Contrasigno",
+      "언어": "Lingua",
+      "예제": "exemplo",
+      "오른쪽": "dextere",
+      "왼쪽": "sinistre",
+      "접두": "Prefixo",
+      "정수": "numero_integre",
+      "첫째": "prime",
+      "체계": "systema_de_operation",
+      "초": "secunda",
+      "판": "version",
+      "판번호": "Version",
+      "폴더": "Directorio",
+      "하나": "un",
+      "가운데": "umbilico",
+      "경계": "frontiera",
+      "글꼴": "Typo_de_characteres",
+      "나누기": "division",
+      "나라": "pais",
+      "단어": "verbo",
+      "더하기": "plus",
+      "명령줄": "Linea_de_commando",
+      "바꾸기": "Reimplaciar",
+      "방향": "senso",
+      "변환": "Converter",
+      "복사": "Copiar",
+      "붙여넣기": "Collar",
+      "빼기": "minus",
+      "선택": "Selection",
+      "소유자": "possessor",
+      "속도": "velocitate",
+      "수": "numero",
+      "수량": "quantitate",
+      "시간": "tempore",
+      "아이피": "informatica",
+      "연결": "Connecter",
+      "연결끊기": "Disconnecter",
+      "정보": "information",
+      "정의": "definition",
+      "종류": "typo",
+      "지금": "Ora",
+      "최대": "maximo",
+      "최소": "minimo",
+      "파일": "File",
+      "파일체계": "Systema_de_files",
+      "편집": "Modificar",
+      "화면": "Screen",
+      "후보": "candidato",
+      "test_낱말": "test_verbo",
+      "test_언어": "test_Lingua",
+      "계속": "Continuar",
+      "내려받기": "Discargar",
+      "다음": "Sequente",
+      "도움말": "Adjuta",
+      "뒤로": "Retro",
+      "자바": "Java",
+      "저장": "Salvar",
+      "지우기": "Deler",
+      "찾기": "Cercar",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "umbilico",
+      "plm/31737684/ina-000"
+    ],
+    "값": [
+      "Valor",
+      "mw/redirect-value"
+    ],
+    "개발": [
+      "disveloppamento",
+      "wikt/development"
+    ],
+    "거리": [
+      "distantia",
+      "wikt/distance"
+    ],
+    "결과": [
+      "resultato",
+      "wikt/result"
+    ],
+    "경계": [
+      "frontiera",
+      "wikt-native/Interlingua"
+    ],
+    "계속": [
+      "Continuar",
+      "commonvoice/ia/pages/contribute/common.ftl#continue"
+    ],
+    "글꼴": [
+      "Typo de characteres",
+      "ui/gtk/ad2dbca791c67614"
+    ],
+    "길이": [
+      "longitude",
+      "wd/P2043"
+    ],
+    "나누기": [
+      "division",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "pais",
+      "plm/34353/ina-000"
+    ],
+    "내려받기": [
+      "Discargar",
+      "commonvoice/ia/pages/datasets.ftl#download"
+    ],
+    "넷째": [
+      "quarte",
+      "wikt/fourth"
+    ],
+    "다섯째": [
+      "quinte",
+      "wikt/fifth"
+    ],
+    "다음": [
+      "Sequente",
+      "commonvoice/ia/pages/demo.ftl#card-button-next"
+    ],
+    "단어": [
+      "verbo",
+      "wikt-native/Interlingua"
+    ],
+    "닫기": [
+      "Clauder",
+      "ui/gtk/524b0a14d4e89900"
+    ],
+    "더하기": [
+      "plus",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "Instrumentos",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "Adjuta",
+      "commonvoice/ia/pages/common.ftl#help"
+    ],
+    "동작": [
+      "action",
+      "wikt/action"
+    ],
+    "둘": [
+      "duo",
+      "wikt/two",
+      {
+        "entry_language": "Interlingua",
+        "form": "duo",
+        "language": "la",
+        "relation": "borrowed"
+      }
+    ],
+    "둘째": [
+      "secunde",
+      "wikt/second"
+    ],
+    "뒤로": [
+      "Retro",
+      "commonvoice/ia/pages/demo.ftl#card-button-back"
+    ],
+    "명령줄": [
+      "Linea de commando",
+      "ui/gtk/0e4d38536d49d9ad"
+    ],
+    "밀리초": [
+      "millisecunda",
+      "cldr/duration-millisecond"
+    ],
+    "바꾸기": [
+      "Reimplaciar",
+      "ui/gtk/51c7679061863427"
+    ],
+    "방향": [
+      "senso",
+      "plm/28386030/ina-000"
+    ],
+    "변환": [
+      "Converter",
+      "ui/gtk/c3d9f540b5890330"
+    ],
+    "복사": [
+      "Copiar",
+      "ui/gtk/447becc64715f496"
+    ],
+    "붙여넣기": [
+      "Collar",
+      "ui/gtk/7fd9d6b85bbfe40b"
+    ],
+    "비트": [
+      "bit",
+      "cldr/digital-bit"
+    ],
+    "빼기": [
+      "minus",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "rectangulo",
+      "wikt/rectangle"
+    ],
+    "색": [
+      "color",
+      "wd/Q1075"
+    ],
+    "선택": [
+      "Selection",
+      "ui/gtk/c89a6cb738c2139e"
+    ],
+    "설명": [
+      "Description",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "successo",
+      "wikt/success"
+    ],
+    "셋째": [
+      "tertie",
+      "wikt/third"
+    ],
+    "소유자": [
+      "possessor",
+      "plm/28532598/ina-000"
+    ],
+    "속도": [
+      "velocitate",
+      "plm/28602793/ina-000"
+    ],
+    "수": [
+      "numero",
+      "plm/33792/ina-000"
+    ],
+    "수량": [
+      "quantitate",
+      "wikt-native/Interlingua"
+    ],
+    "시간": [
+      "tempore",
+      "plm/28534963/ina-000"
+    ],
+    "아이피": [
+      "informatica",
+      "plm/31728471/ina-000"
+    ],
+    "암호": [
+      "Contrasigno",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Lingua",
+      "mw/pagelang-language"
+    ],
+    "연결": [
+      "Connecter",
+      "ui/gtk/4785f10a2c018e65"
+    ],
+    "연결끊기": [
+      "Disconnecter",
+      "ui/gtk/a7622d32a2a68192"
+    ],
+    "열기": [
+      "Aperir",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "예제": [
+      "exemplo",
+      "wikt/example"
+    ],
+    "오른쪽": [
+      "dextere",
+      "wikt/right"
+    ],
+    "왼쪽": [
+      "sinistre",
+      "wikt/left"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Salvar",
+      "commonvoice/ia/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "접두": [
+      "Prefixo",
+      "mw/interwiki-prefix-label"
+    ],
+    "정보": [
+      "information",
+      "plm/31730394/ina-000"
+    ],
+    "정수": [
+      "numero integre",
+      "wd/Q12503"
+    ],
+    "정의": [
+      "definition",
+      "plm/28379212/ina-000"
+    ],
+    "종류": [
+      "typo",
+      "wikt-native/Interlingua"
+    ],
+    "지금": [
+      "Ora",
+      "ui/gtk/14b30289393fb03b"
+    ],
+    "지우기": [
+      "Deler",
+      "commonvoice/ia/pages/common.ftl#delete"
+    ],
+    "찾기": [
+      "Cercar",
+      "commonvoice/ia/pages/common.ftl#searchbox-default-aria-label"
+    ],
+    "첫째": [
+      "prime",
+      "wikt/first"
+    ],
+    "체계": [
+      "systema de operation",
+      "wikt/operating system"
+    ],
+    "초": [
+      "secunda",
+      "cldr/duration-second"
+    ],
+    "최대": [
+      "maximo",
+      "wikt-native/Interlingua"
+    ],
+    "최소": [
+      "minimo",
+      "wikt-native/Interlingua"
+    ],
+    "취소": [
+      "Cancellar",
+      "commonvoice/ia/pages/common.ftl#cancel"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일": [
+      "File",
+      "ui/gtk/ba8235817b8cc2e5"
+    ],
+    "파일명": [
+      "Nomine del file",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "파일체계": [
+      "Systema de files",
+      "ui/gtk/beed4b8dd9c53e3d"
+    ],
+    "판": [
+      "version",
+      "wikt/version"
+    ],
+    "판번호": [
+      "Version",
+      "mw/version-software-version"
+    ],
+    "편집": [
+      "Modificar",
+      "ui/gtk/f8fcd75ed5904024"
+    ],
+    "폴더": [
+      "Directorio",
+      "wd/Q201456"
+    ],
+    "하나": [
+      "un",
+      "wikt/one"
+    ],
+    "화면": [
+      "Screen",
+      "ui/gtk/ae7e01f36b8da1ac"
+    ],
+    "후보": [
+      "candidato",
+      "plm/31742652/ina-000"
+    ]
+  },
+  "dictionary_sources": {
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "wikt/result": {
+      "url": "https://en.wiktionary.org/wiki/result#English"
+    },
+    "wikt-native/Interlingua/frontiera": {
+      "url": "https://en.wiktionary.org/wiki/frontiera#Interlingua",
+      "language": "ia"
+    },
+    "commonvoice/ia/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ia/pages/contribute/common.ftl"
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/ad2dbca791c67614": {
+      "component": "po",
+      "context": "",
+      "korean": "글꼴",
+      "msgid": "Font",
+      "roles": [
+        "글꼴"
+      ]
+    },
+    "wd/P2043": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2043.json",
+      "revision": 2581058780
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "commonvoice/ia/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ia/pages/datasets.ftl"
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "commonvoice/ia/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ia/pages/demo.ftl"
+    },
+    "wikt-native/Interlingua/verbo": {
+      "url": "https://en.wiktionary.org/wiki/verbo#Interlingua",
+      "language": "ia"
+    },
+    "ui/gtk/524b0a14d4e89900": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "닫기(_C)",
+      "msgid": "_Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "commonvoice/ia/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ia/pages/common.ftl"
+    },
+    "wikt/action": {
+      "url": "https://en.wiktionary.org/wiki/action#English"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/ia/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ia/pages/demo.ftl"
+    },
+    "ui/gtk/0e4d38536d49d9ad": {
+      "component": "po",
+      "context": "",
+      "korean": "명령행",
+      "msgid": "Command Line",
+      "roles": [
+        "명령줄"
+      ]
+    },
+    "ui/gtk/51c7679061863427": {
+      "component": "po",
+      "context": "",
+      "korean": "바꾸기(_R)",
+      "msgid": "_Replace",
+      "roles": [
+        "바꾸기"
+      ]
+    },
+    "ui/gtk/c3d9f540b5890330": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "변환(_C)",
+      "msgid": "_Convert",
+      "roles": [
+        "변환"
+      ]
+    },
+    "ui/gtk/447becc64715f496": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "복사(_C)",
+      "msgid": "_Copy",
+      "roles": [
+        "복사"
+      ]
+    },
+    "ui/gtk/7fd9d6b85bbfe40b": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "붙여넣기(_P)",
+      "msgid": "_Paste",
+      "roles": [
+        "붙여넣기"
+      ]
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/gtk/c89a6cb738c2139e": {
+      "component": "po",
+      "context": "",
+      "korean": "선택(_L)",
+      "msgid": "Se_lection",
+      "roles": [
+        "선택"
+      ]
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt-native/Interlingua/quantitate": {
+      "url": "https://en.wiktionary.org/wiki/quantitate#Interlingua",
+      "language": "ia"
+    },
+    "ui/gtk/4785f10a2c018e65": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_N)",
+      "msgid": "Co_nnect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/gtk/a7622d32a2a68192": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "연결 끊기(_D)",
+      "msgid": "_Disconnect",
+      "roles": [
+        "연결끊기"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt/example": {
+      "url": "https://en.wiktionary.org/wiki/example#English"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/ia/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ia/pages/profile/info.ftl"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "wikt-native/Interlingua/typo": {
+      "url": "https://en.wiktionary.org/wiki/typo#Interlingua",
+      "language": "ia"
+    },
+    "ui/gtk/14b30289393fb03b": {
+      "component": "po",
+      "context": "",
+      "korean": "지금(_N)",
+      "msgid": "_Now",
+      "roles": [
+        "지금"
+      ]
+    },
+    "commonvoice/ia/pages/common.ftl#delete": {
+      "key": "delete",
+      "english": "Delete",
+      "korean": "삭제",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ia/pages/common.ftl"
+    },
+    "commonvoice/ia/pages/common.ftl#searchbox-default-aria-label": {
+      "key": "searchbox-default-aria-label",
+      "english": "Search",
+      "korean": "검색",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ia/pages/common.ftl"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wikt/operating system": {
+      "url": "https://en.wiktionary.org/wiki/operating%20system#English"
+    },
+    "wikt-native/Interlingua/maximo": {
+      "url": "https://en.wiktionary.org/wiki/maximo#Interlingua",
+      "language": "ia"
+    },
+    "wikt-native/Interlingua/minimo": {
+      "url": "https://en.wiktionary.org/wiki/minimo#Interlingua",
+      "language": "ia"
+    },
+    "commonvoice/ia/pages/common.ftl#cancel": {
+      "key": "cancel",
+      "english": "Cancel",
+      "korean": "취소",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ia/pages/common.ftl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "ui/gtk/ba8235817b8cc2e5": {
+      "component": "po",
+      "context": "",
+      "korean": "파일",
+      "msgid": "File",
+      "roles": [
+        "파일"
+      ]
+    },
+    "ui/gtk/beed4b8dd9c53e3d": {
+      "component": "po",
+      "context": "",
+      "korean": "파일시스템",
+      "msgid": "File System",
+      "roles": [
+        "파일체계"
+      ]
+    },
+    "wikt/version": {
+      "url": "https://en.wiktionary.org/wiki/version#English"
+    },
+    "ui/gtk/f8fcd75ed5904024": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "편집(_E)",
+      "msgid": "_Edit",
+      "roles": [
+        "편집"
+      ]
+    },
+    "wd/Q201456": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q201456.json",
+      "revision": 2566836789
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "ui/gtk/ae7e01f36b8da1ac": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "화면",
+      "msgid": "Screen",
+      "roles": [
+        "화면"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_verbo",
+      "subject_role": "단어",
+      "attestation": [
+        "verbo",
+        "wikt-native/Interlingua"
+      ],
+      "sources": {
+        "wikt-native/Interlingua/verbo": {
+          "url": "https://en.wiktionary.org/wiki/verbo#Interlingua",
+          "language": "ia"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Lingua",
+      "subject_role": "언어",
+      "attestation": [
+        "Lingua",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

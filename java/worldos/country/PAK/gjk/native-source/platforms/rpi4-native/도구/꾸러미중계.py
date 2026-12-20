@@ -52,7 +52,7 @@ def 압축풀기(파일이름, 자료, 이름, 판):
         with zipfile.ZipFile(io.BytesIO(자료)) as 꾸러미:
             항목들 = 꾸러미.infolist()
             if len(항목들) > 256 or sum(항목.file_size for 항목 in 항목들) > 1048576:
-                raise ValueError('압축 해제 크기 제한 초과')
+                raise ValueError('압축 해제 سائيز 제한 초과')
             규약들 = [항목 for 항목 in 항목들 if 항목.filename.endswith('.dist-info/WHEEL')]
             if len(규약들) != 1:
                 raise ValueError('wheel 규약 명세가 필요합니다.')
@@ -83,7 +83,7 @@ def 압축풀기(파일이름, 자료, 이름, 판):
                 항목수 += 1
                 전체크기 += 항목.size
                 if 항목수 > 256 or 전체크기 > 1048576:
-                    raise ValueError('압축 해제 크기 제한 초과')
+                    raise ValueError('압축 해제 سائيز 제한 초과')
                 경로확인(항목.name, False)
                 부분들 = 항목.name.split('/')
                 뿌리들.add(부분들[0])
@@ -121,7 +121,7 @@ def 웹읽기(주소, 한도):
             raise ValueError('예상하지 않은 배포 주소 이동')
         자료 = 응답.read(한도 + 1)
     if len(자료) > 한도:
-        raise ValueError('배포 파일 크기 제한 초과')
+        raise ValueError('배포 파일 سائيز 제한 초과')
     return 자료
 
 
@@ -131,7 +131,7 @@ def 전송묶음(이름, 판, 파일들, 출처):
         for 경로, 자료 in sorted(파일들.items())]}
     머리 = json.dumps(명세, ensure_ascii=False).encode()
     if len(머리) > 8192:
-        raise ValueError('꾸러미 명세 크기 초과')
+        raise ValueError('꾸러미 명세 سائيز 초과')
     return b'JKP1' + struct.pack('>I', len(머리)) + 머리 + b''.join(파일들[항목['path']] for 항목 in 명세['files'])
 
 
@@ -226,7 +226,7 @@ def 시작():
     해석기.add_argument('--port', type=int, default=8027)
     해석기.add_argument('--cache', type=Path, default=기준/'build/pip-cache')
     해석기.add_argument('--offline', action='store_true')
-    해석기.add_argument('--fetch', help='실행 없이 호환 배포 파일을 내려받아 검사·저장')
+    해석기.add_argument('--fetch', help='실행 없이 호환 배포 파일을 내려받아 검사·محفوظ_ڪرو')
     인수 = 해석기.parse_args()
     if 인수.fetch:
         자료 = 꾸러미저장소(인수.cache, 인수.offline).준비(인수.fetch)

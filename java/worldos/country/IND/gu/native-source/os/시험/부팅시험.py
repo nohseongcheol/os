@@ -11,14 +11,14 @@ import time
 સ્થાન = Path(__file__).resolve().parents[1]
 
 
-def 기다리기(검사, 설명, 제한=15):
+def 기다리기(검사, વર્ણન, 제한=15):
     끝 = time.monotonic() + 제한
     while time.monotonic() < 끝:
         પરિમાણ = 검사()
         if પરિમાણ:
             return પરિમાણ
         time.sleep(0.05)
-    raise AssertionError('સમય_મૂલ્ય 초과: ' + 설명)
+    raise AssertionError('સમય_મૂલ્ય 초과: ' + વર્ણન)
 
 
 def 시험(종류):
@@ -59,15 +59,15 @@ def 시험(종류):
                     raise AssertionError('QEMU 비정상 પ્રસ્થાન_એપ્લિકેશન: ' + str(પ્રક્રિયા_મૂલ્ય.returncode))
                 return સ્ટ્રિંગ_મૂલ્ય.encode('utf-8') in લૉગ_પંક્તિ[ચલાવો_2:]
 
-            def 명령시험(입력, 기대):
+            def 명령시험(ઈનપુટ, 기대):
                 ચલાવો_2 = len(લૉગ_પંક્તિ)
-                직렬.sendall(입력.encode('ascii'))
+                직렬.sendall(ઈનપુટ.encode('ascii'))
                 기다리기(lambda: 포함(기대, ચલાવો_2), 기대)
                 기다리기(lambda: 포함('jkoros> ', ચલાવો_2), 'આદેશ 후 프롬프트')
 
             기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
             assert b'JAVA SELFTEST PASS' in લૉગ_પંક્તિ
-            assert '자바 기계어 કર્નેલ_મૂલ્ય ચલાવો_2'.encode() in લૉગ_પંક્તિ
+            assert 'જાવા 기계어 કર્નેલ_મૂલ્ય ચલાવો_2'.encode() in લૉગ_પંક્તિ
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')
@@ -81,7 +81,7 @@ def 시험(종류):
             명령시험('alloc\n', 'અનુભાગ_મૂલ્ય અનુક્રમણિકા: 3')
             명령시험('free 0\n', '반환됨')
             명령시험('test\n', 'JAVA SELFTEST PASS')
-            명령시험('unknown\n', '알 수 없는 명령입니다')
+            명령시험('unknown\n', '알 નંબર 없는 명령입니다')
             명령시험('clear\n', 'jkoros> ')
 
             # GUI 자판과 동일한 PS/2 장치를 통해 명령을 주입한다.
@@ -89,12 +89,12 @@ def 시험(종류):
             for કી_મૂલ્ય in ('i', 'n', 'f', 'o', 'ret'):
                 મૉનિટર_મૂલ્ય.sendall(('sendkey ' + કી_મૂલ્ય + ' 30\n').encode())
                 time.sleep(0.09)
-            기다리기(lambda: 포함('embedded subset JVM / polling kernel', ચલાવો_2), 'PS/2 info 입력')
+            기다리기(lambda: 포함('embedded subset JVM / polling kernel', ચલાવો_2), 'PS/2 info ઈનપુટ')
             명령시험('echo ' + 'a' * 150 + '\n', 'a' * 123)
             직렬.sendall(b'halt\n')
             기다리기(lambda: 포함('HALTED'), '정지 આદેશ')
             assert b'PANIC' not in લૉગ_પંક્તિ and b'SELFTEST FAIL' not in લૉગ_પંક્તિ
-            print('PASS: {} 부팅, Java 자체 시험, 직렬 આદેશ, PS/2 입력, ફાળવો_સંગ્રહ/반환, 정지'.format(종류))
+            print('PASS: {} 부팅, Java 자체 시험, 직렬 આદેશ, PS/2 ઈનપુટ, ફાળવો_સંગ્રહ/반환, 정지'.format(종류))
             return લૉગ_પંક્તિ.decode('utf-8', 'replace')
         finally:
             직렬.close()

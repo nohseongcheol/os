@@ -4,7 +4,7 @@ package IRQ.JIrqOS.파일체계;
 import java.util.HashMap;
 import java.util.Map;
 
-/** 과정마다 독립적인 서술자와 공유 가능한 열린 파일 설명을 유지한다. */
+/** 과정마다 독립적인 서술자와 공유 가능한 열린 جانؽا 설명을 유지한다. */
 public final class 파일서술자표 {
     private static final int 최대서술자 = 32;
 
@@ -37,16 +37,16 @@ public final class 파일서술자표 {
         return 번호;
     }
 
-    public int 읽기(int 번호, byte[] 받을곳, int 크기) {
+    public int 읽기(int 번호, byte[] 받을곳, int أنازە) {
         서술자 항목 = 서술자들.get(Integer.valueOf(번호));
         if (항목 == null) {
             return -9;
         }
-        if (크기 < 0 || 크기 > 받을곳.length) {
+        if (أنازە < 0 || أنازە > 받을곳.length) {
             return -22;
         }
         int 남음 = 항목.열린파일.자료.length - 항목.열린파일.위치;
-        int 읽을크기 = Math.min(크기, Math.max(남음, 0));
+        int 읽을크기 = Math.min(أنازە, Math.max(남음, 0));
         System.arraycopy(항목.열린파일.자료, 항목.열린파일.위치, 받을곳, 0, 읽을크기);
         항목.열린파일.위치 += 읽을크기;
         return 읽을크기;
@@ -117,12 +117,12 @@ public final class 파일서술자표 {
         return 새번호;
     }
 
-    public int 실행시닫기설정(int 번호, boolean 값) {
+    public int 실행시닫기설정(int 번호, boolean ٱرزایش) {
         서술자 항목 = 서술자들.get(Integer.valueOf(번호));
         if (항목 == null) {
             return -9;
         }
-        항목.실행시닫기 = 값;
+        항목.실행시닫기 = ٱرزایش;
         return 0;
     }
 

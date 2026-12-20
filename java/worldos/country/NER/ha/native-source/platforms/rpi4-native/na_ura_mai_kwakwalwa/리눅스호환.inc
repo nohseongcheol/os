@@ -32,7 +32,7 @@ static intptr_t 리눅스체계호출(Mai_anfani_da_kwamfuta_allo *Fayil_Mashiga
     case 113: {                           /* clock_gettime, MONOTONIC only */
         if (Fayil_Mashigar_bayanai->저장기값[0] != 1) return -22;
         if (!사용자범위(Fayil_Mashigar_bayanai->저장기값[1], 16, 1)) return -14;
-        uint64_t 밀리초 = 보드밀리초(), Daraja[2] = {밀리초 / 1000, (밀리초 % 1000) * 1000000};
+        uint64_t millisakan = 보드밀리초(), Daraja[2] = {millisakan / 1000, (millisakan % 1000) * 1000000};
         memcpy((void *)Fayil_Mashigar_bayanai->저장기값[1], Daraja, sizeof(Daraja)); return 0;
     }
     case 172:                             /* getpid */

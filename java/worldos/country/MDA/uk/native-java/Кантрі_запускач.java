@@ -10,23 +10,23 @@ public final class Кантрі_запускач {
     static final class дані_аналізатор {
         final String вихіднийКод; int позиція;
         дані_аналізатор(String текст) { вихіднийКод = текст; }
-        void 빈칸() { while (позиція < вихіднийКод.length() && Character.isWhitespace(вихіднийКод.charAt(позиція))) позиція++; }
+        void пропуститиПробільніСимволи() { while (позиція < вихіднийКод.length() && Character.isWhitespace(вихіднийКод.charAt(позиція))) позиція++; }
         Object Читання() {
-            빈칸(); char символ_значення_068c2631 = вихіднийКод.charAt(позиція++);
+            пропуститиПробільніСимволи(); char символ_значення_068c2631 = вихіднийКод.charAt(позиція++);
             if (символ_значення_068c2631 == '{') {
-                Map<String,Object> результат = new LinkedHashMap<>(); 빈칸();
+                Map<String,Object> результат = new LinkedHashMap<>(); пропуститиПробільніСимволи();
                 if (вихіднийКод.charAt(позиція) == '}') { позиція++; return результат; }
                 while (true) {
-                    String Назва = (String)Читання(); 빈칸(); if (вихіднийКод.charAt(позиція++) != ':') throw new IllegalArgumentException("дані роздільник_значення ПОМИЛКА");
-                    результат.put(Назва, Читання()); 빈칸(); char роздільник_значення = вихіднийКод.charAt(позиція++);
+                    String Назва = (String)Читання(); пропуститиПробільніСимволи(); if (вихіднийКод.charAt(позиція++) != ':') throw new IllegalArgumentException("дані роздільник_значення ПОМИЛКА");
+                    результат.put(Назва, Читання()); пропуститиПробільніСимволи(); char роздільник_значення = вихіднийКод.charAt(позиція++);
                     if (роздільник_значення == '}') return результат; if (роздільник_значення != ',') throw new IllegalArgumentException("дані роздільник_значення ПОМИЛКА");
                 }
             }
             if (символ_значення_068c2631 == '[') {
-                List<Object> результат = new ArrayList<>(); 빈칸();
+                List<Object> результат = new ArrayList<>(); пропуститиПробільніСимволи();
                 if (вихіднийКод.charAt(позиція) == ']') { позиція++; return результат; }
                 while (true) {
-                    результат.add(Читання()); 빈칸(); char роздільник_значення = вихіднийКод.charAt(позиція++);
+                    результат.add(Читання()); пропуститиПробільніСимволи(); char роздільник_значення = вихіднийКод.charAt(позиція++);
                     if (роздільник_значення == ']') return результат; if (роздільник_значення != ',') throw new IllegalArgumentException("дані роздільник_значення ПОМИЛКА");
                 }
             }
@@ -52,9 +52,9 @@ public final class Кантрі_запускач {
         }
     }
     static String геш_код_Файл(Path шлях) throws Exception {
-        MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] дані = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(шлях)) { for (int 길이; (길이 = 입력.read(дані)) >= 0;) 계산.update(дані,0,길이); }
-        return геш_код_Текст(계산.digest());
+        MessageDigest обчислювачХешу = MessageDigest.getInstance("SHA-256"); byte[] дані = new byte[1024 * 1024];
+        try (InputStream вхід = Files.newInputStream(шлях)) { for (int довжина_або_відстань; (довжина_або_відстань = вхід.read(дані)) >= 0;) обчислювачХешу.update(дані,0,довжина_або_відстань); }
+        return геш_код_Текст(обчислювачХешу.digest());
     }
     static String геш_код_Текст(byte[] дані) {
         StringBuilder текст = new StringBuilder(); for (byte значення : дані) текст.append(String.format(Locale.ROOT,"%02x",значення & 255)); return текст.toString();
@@ -63,47 +63,47 @@ public final class Кантрі_запускач {
         Path результат = Дії_корінь.resolve(Назва).normalize();
         if (Назва.isEmpty() || Paths.get(Назва).isAbsolute() || !результат.startsWith(Дії_корінь) || Назва.indexOf('\\') >= 0)
             throw new IllegalArgumentException("범위를 벗어난 шлях: " + Назва);
-        for (Path 부분 : Paths.get(Назва)) if (부분.toString().equals("..")) throw new IllegalArgumentException("상위 шлях 금지: " + Назва);
+        for (Path складникШляху : Paths.get(Назва)) if (складникШляху.toString().equals("..")) throw new IllegalArgumentException("상위 шлях 금지: " + Назва);
         for (Path чинний_елемент = результат; чинний_елемент != null && чинний_елемент.startsWith(Дії_корінь); чинний_елемент = чинний_елемент.getParent())
             if (Files.isSymbolicLink(чинний_елемент)) throw new IllegalArgumentException("의존성 경로의 링크 금지: " + Назва);
         return результат;
     }
-    static String 명령출력(List<String> команда) throws Exception {
+    static String прочитатиВивідКоманди(List<String> команда) throws Exception {
         Process процес_значення = new ProcessBuilder(команда).redirectError(ProcessBuilder.Redirect.INHERIT).start();
         String результат = new String(процес_значення.getInputStream().readAllBytes(),StandardCharsets.UTF_8);
         if (процес_значення.waitFor() != 0) throw new IOException("команда неполадка_значення: " + команда.get(0)); return результат;
     }
     static void видобувати(Path Архів_значення, Path місце_значення) throws Exception {
-        for (String Назва : 명령출력(Arrays.asList("tar","-tzf",Архів_значення.toString())).split("\n")) внутрішній_шлях(місце_значення, Назва);
-        for (String рядок_введення : 명령출력(Arrays.asList("tar","-tvzf",Архів_значення.toString())).split("\n"))
-            if (!рядок_введення.isEmpty() && рядок_введення.charAt(0) != '-' && рядок_введення.charAt(0) != 'd') throw new IOException("зовнішній_значення 링크 또는 특수 파일을 포함한 의존성");
+        for (String Назва : прочитатиВивідКоманди(Arrays.asList("tar","-tzf",Архів_значення.toString())).split("\n")) внутрішній_шлях(місце_значення, Назва);
+        for (String рядок_введення : прочитатиВивідКоманди(Arrays.asList("tar","-tvzf",Архів_значення.toString())).split("\n"))
+            if (!рядок_введення.isEmpty() && рядок_введення.charAt(0) != '-' && рядок_введення.charAt(0) != 'd') throw new IOException("зовнішній_значення 링크 또는 Спеціальний 파일을 포함한 의존성");
         Files.createDirectories(місце_значення);
         int Стан_значення = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",Архів_значення.toString(),"-C",місце_значення.toString()).inheritIO().start().waitFor();
         if (Стан_значення != 0) throw new IOException("의존성 Архів_значення випуск_місце неполадка_значення");
     }
-    static void 호출(Path 작업경로, Path інструменти, List<String> аргументи, Map<String,String> середовище) throws Exception {
+    static void запуститиУтиліту(Path робочийКаталог, Path інструменти, List<String> аргументи, Map<String,String> середовище) throws Exception {
         List<String> команда = new ArrayList<>(Arrays.asList("python3", інструменти.toString())); команда.addAll(аргументи);
-        ProcessBuilder Виконати_команда = new ProcessBuilder(команда).directory(작업경로.toFile()).inheritIO(); Виконати_команда.environment().putAll(середовище);
+        ProcessBuilder Виконати_команда = new ProcessBuilder(команда).directory(робочийКаталог.toFile()).inheritIO(); Виконати_команда.environment().putAll(середовище);
         int Стан_значення = Виконати_команда.start().waitFor(); if (Стан_значення != 0) throw new IOException("інструменти неполадка_значення: " + інструменти + " (" + Стан_значення + ")");
     }
     @SuppressWarnings("unchecked")
     public static void main(String[] аргументи) throws Exception {
         if (аргументи.length < 1) throw new IllegalArgumentException("build, run, desktop, image, check, test-system 중 동작을 지정하세요");
         String Дія = аргументи[0];
-        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(Дія)) throw new IllegalArgumentException("알 수 없는 Дія");
+        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(Дія)) throw new IllegalArgumentException("알 числівник 없는 Дія");
         Path Дії_корінь = Paths.get(System.getProperty("worldos.edition.root")).toAbsolutePath().normalize();
         Map<String,Object> Налаштування = (Map<String,Object>)new дані_аналізатор(Files.readString(Дії_корінь.resolve("native.json"),StandardCharsets.UTF_8)).Читання();
         Path джерело_дерево = внутрішній_шлях(Дії_корінь,(String)Налаштування.get("source")), ядро_значення = внутрішній_шлях(джерело_дерево,(String)Налаштування.get("native"));
-        List<String> 소유파일들 = (List<String>)(List<?>)Налаштування.get("owned_files");
-        for (String Назва : 소유파일들) if (!Files.isRegularFile(внутрішній_шлях(джерело_дерево,Назва))) throw new IOException("джерело_дерево 없음: " + Назва);
+        List<String> файлиРедакції = (List<String>)(List<?>)Налаштування.get("owned_files");
+        for (String Назва : файлиРедакції) if (!Files.isRegularFile(внутрішній_шлях(джерело_дерево,Назва))) throw new IOException("джерело_дерево 없음: " + Назва);
         if (Дія.equals("check")) { System.out.println(Налаштування.get("country") + " " + Налаштування.get("language") + " 독립 джерело_дерево перевіряти 완료"); return; }
         String ресурс_відносний_шлях = (String)Налаштування.getOrDefault("resource_root", ".");
         if (!ресурс_відносний_шлях.equals(".") && !ресурс_відносний_шлях.equals("..")) throw new IllegalArgumentException("의존성 Дії_корінь шлях ПОМИЛКА");
         Path ресурс_значення = Дії_корінь.resolve(ресурс_відносний_шлях).normalize(); Path Архів_значення = ресурс_значення.resolve("native-vendor.tar.gz");
-        String 기대해시 = (String)Налаштування.get("vendor_sha256");
-        if (!геш_код_Файл(Архів_значення).equals(기대해시)) throw new IOException("의존성 SHA-256 불일치");
+        String очікуванийХеш = (String)Налаштування.get("vendor_sha256");
+        if (!геш_код_Файл(Архів_значення).equals(очікуванийХеш)) throw new IOException("의존성 SHA-256 불일치");
         Path маркер_значення_7e8f90bd = джерело_дерево.resolve(".vendor-sha256");
-        if (!Files.isRegularFile(маркер_значення_7e8f90bd) || !Files.readString(маркер_значення_7e8f90bd).trim().equals(기대해시)) { видобувати(Архів_значення, джерело_дерево); Files.writeString(маркер_значення_7e8f90bd,기대해시 + "\n"); }
+        if (!Files.isRegularFile(маркер_значення_7e8f90bd) || !Files.readString(маркер_значення_7e8f90bd).trim().equals(очікуванийХеш)) { видобувати(Архів_значення, джерело_дерево); Files.writeString(маркер_значення_7e8f90bd,очікуванийХеш + "\n"); }
         Map<String,String> середовище = new HashMap<>(System.getenv());
         Path ipConfig = null;
         if (середовище.containsKey("IP_CONFIG")) ipConfig = Paths.get(середовище.get("IP_CONFIG")).toAbsolutePath().normalize();
@@ -122,22 +122,22 @@ public final class Кантрі_запускач {
             }
             середовище.put("QEMU_AARCH64",програма_запускач.toString());
         }
-        MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
-        for (String Назва : 소유파일들) { 계산.update(Назва.getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(внутрішній_шлях(джерело_дерево,Назва))); }
-        계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
-        String джерело_геш_код = геш_код_Текст(계산.digest()); Path збірка_маркер = ядро_значення.resolve("build/worldos-source.sha256");
+        MessageDigest обчислювачХешу = MessageDigest.getInstance("SHA-256"); Collections.sort(файлиРедакції);
+        for (String Назва : файлиРедакції) { обчислювачХешу.update(Назва.getBytes(StandardCharsets.UTF_8)); обчислювачХешу.update(Files.readAllBytes(внутрішній_шлях(джерело_дерево,Назва))); }
+        обчислювачХешу.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); обчислювачХешу.update(Files.readAllBytes(ipConfig));
+        String джерело_геш_код = геш_код_Текст(обчислювачХешу.digest()); Path збірка_маркер = ядро_значення.resolve("build/worldos-source.sha256");
         if (Дія.equals("build") || !Files.isRegularFile(збірка_маркер) || !Files.readString(збірка_маркер).trim().equals(джерело_геш_код)) {
-            호출(ядро_значення,внутрішній_шлях(ядро_значення,(String)Налаштування.get("builder")),Collections.emptyList(),середовище);
+            запуститиУтиліту(ядро_значення,внутрішній_шлях(ядро_значення,(String)Налаштування.get("builder")),Collections.emptyList(),середовище);
             Files.writeString(збірка_маркер,джерело_геш_код + "\n");
         }
-        List<String> 추가인수 = new ArrayList<>(Arrays.asList(аргументи).subList(1,аргументи.length));
+        List<String> додатковіАргументи = new ArrayList<>(Arrays.asList(аргументи).subList(1,аргументи.length));
         if (Дія.equals("run") || Дія.equals("desktop")) {
-            if (Дія.equals("desktop")) 추가인수.add(0,"--desktop");
-            호출(ядро_значення,внутрішній_шлях(ядро_значення,(String)Налаштування.get("runner")),추가인수,середовище);
-        } else if (Дія.equals("image")) 호출(ядро_значення,внутрішній_шлях(ядро_значення,(String)Налаштування.get("image_builder")),추가인수,середовище);
+            if (Дія.equals("desktop")) додатковіАргументи.add(0,"--desktop");
+            запуститиУтиліту(ядро_значення,внутрішній_шлях(ядро_значення,(String)Налаштування.get("runner")),додатковіАргументи,середовище);
+        } else if (Дія.equals("image")) запуститиУтиліту(ядро_значення,внутрішній_шлях(ядро_значення,(String)Налаштування.get("image_builder")),додатковіАргументи,середовище);
         else if (Дія.equals("test-system")) {
-            추가인수.add(0,Дії_корінь.toString()); 추가인수.add(0,"--edition");
-            호출(ядро_значення,внутрішній_шлях(ядро_значення,(String)Налаштування.get("system_tester")),추가인수,середовище);
+            додатковіАргументи.add(0,Дії_корінь.toString()); додатковіАргументи.add(0,"--edition");
+            запуститиУтиліту(ядро_значення,внутрішній_шлях(ядро_значення,(String)Налаштування.get("system_tester")),додатковіАргументи,середовище);
         }
     }
 }

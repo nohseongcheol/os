@@ -20,8 +20,8 @@ public final class 수신창구 {
         catch (RuntimeException error) { throw CONVERT_pagbubukod.Mag_execute_utos(error); }
     }
     public int numero_ng_port() { return 표준창구.getLocalPort(); }
-    public void TIMEOUT(int 밀리초) throws I_O_pagbubukod {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void TIMEOUT(int milisegundo) throws I_O_pagbubukod {
+        try { 표준창구.setSoTimeout(milisegundo);
         } catch (java.io.IOException error) { throw CONVERT_pagbubukod.I_O(error); }
         catch (RuntimeException error) { throw CONVERT_pagbubukod.Mag_execute_utos(error); }
     }

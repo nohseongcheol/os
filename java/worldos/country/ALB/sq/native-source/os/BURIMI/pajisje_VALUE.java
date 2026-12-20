@@ -21,7 +21,7 @@ public final class pajisje_VALUE {
     public static native void Përgatit_përdorues_program();
     public static native void përdorues_pastroj_TOC();
     public static native int varg_përdorues_program(int futje_email, int 스택주소);
-    public static native int 밀리초();
+    public static native int milisekondë();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

@@ -35,11 +35,11 @@ def порча():
     шрифт_иттилоот = (기준 / 'vendor/terminal-font.bin').read_bytes()
     if len(шрифт_иттилоот) != 65616 * 32 or hashlib.sha256(шрифт_иттилоот).hexdigest() != шрифт_маълумот['sha256']:
         raise SystemExit('터미널 шрифт_қимат андоза_кардан/SHA256 불일치')
-    содир_кардан_ҷадвал = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.입력', 'java_task': 'ҳаста.작업', 'jfs_path_start': 'ҳофиза_Файлҳо.масир_Оғоз',
+    содир_кардан_ҷадвал = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.Дохилкунӣ', 'java_task': 'ҳаста.작업', 'jfs_path_start': 'ҳофиза_Файлҳо.масир_Оғоз',
                'jfs_path_byte': 'ҳофиза_Файлҳо.масир_байт', 'jfs_open': 'ҳофиза_Файлҳо.кушодан',
                'jfs_read': 'ҳофиза_Файлҳо.Хондан', 'jfs_write': 'ҳофиза_Файлҳо.Навиштан',
                'jfs_seek': 'ҳофиза_Файлҳо.옮기기', 'jfs_close': 'ҳофиза_Файлҳо.Пӯшидан',
-               'jfs_size': 'ҳофиза_Файлҳо.андоза_кардан', 'jfs_unlink': 'ҳофиза_Файлҳо.지우기',
+               'jfs_size': 'ҳофиза_Файлҳо.андоза_кардан', 'jfs_unlink': 'ҳофиза_Файлҳо.Нест_кардан',
                'jfs_truncate': 'ҳофиза_Файлҳо.маҷмуъ_дарозӣ'}
     содир_кардан_ҷадвал.update({'jfs_entry_count': 'ҳофиза_Файлҳо.파일한도', 'jfs_entry_length': 'ҳофиза_Файлҳо.공개이름길이', 'jfs_entry_byte': 'ҳофиза_Файлҳо.공개이름바이트', 'jfs_entry_size': 'ҳофиза_Файлҳо.공개파일크기'})
     содир_кардан_ҷадвал.update({'jdraw_prepare': '화면합성.Омода_кардан', 'jdraw_width': '화면합성.너비얻기',
@@ -58,7 +58,7 @@ def порча():
         if аломат_қимат.startswith('jstream_') or аломат_қимат.startswith('jnet_') and аломат_қимат not in ('jnet_put', 'jnet_get'):
             содир_кардан_ҷадвал[аломат_қимат.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = содир_кардан_ҷадвал.pop(аломат_қимат)
     예제들 = ['public final class баста { public static void Омода_кардан() {']
-    for масир in sorted((기준 / '예제').iterdir()):
+    for масир in sorted((기준 / 'мисол').iterdir()):
         if масир.is_file():
             예제들.append('명령해석기.собит_файл(%s, %s);' %
                 (json.dumps(масир.name), json.dumps(масир.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def порча():
         синф_масир = Path(작업경로)
         иҷро_кардан_фармон(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', синф_масир, '-sourcepath', синф_масир, '-d', синф_масир] + sorted((기준 / 'манбаъ').glob('*.java')) + [сохт_масир / 'баста.java', сохт_масир / '예제꾸러미.java'])
-        # Файл·восит·равзана 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # Файл·восит·равзана 세션·통신과 Java экран 합성 배열을 모두 수용한다.
         аргумент_қатор = ['sh', 저장소 / 'compiler/미리번역.sh', '--entry', 'ҳаста.порча', '--heap-words', '1048576', '-o', сохт_масир / 'kernel-java.c']
         for аломат_қимат, сабк_ворида in sorted(содир_кардан_ҷадвал.items()):
             аргумент_қатор += ['--export', аломат_қимат + '=' + сабк_ворида]

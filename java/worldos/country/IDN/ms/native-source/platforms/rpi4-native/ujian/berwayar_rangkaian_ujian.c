@@ -23,8 +23,8 @@ int Papan_mesin_e_mel(unsigned char *e_mel){const unsigned char VALUE[]={2,1,2,3
 void netif_set_link_up(struct netif *peranti_VALUE){peranti_VALUE->flags|=NETIF_FLAG_LINK_UP;}
 void netif_set_link_down(struct netif *peranti_VALUE){peranti_VALUE->flags&=~NETIF_FLAG_LINK_UP;}
 err_t etharp_output(struct netif *peranti_VALUE,struct pbuf *전문,const ip4_addr_t *e_mel){(void)peranti_VALUE;(void)전문;(void)e_mel;return ERR_OK;}
-struct pbuf *pbuf_alloc(pbuf_layer lapisan_INDEX,u16_t 수,pbuf_type 종류){
-    (void)lapisan_INDEX;(void)종류;struct pbuf *data=calloc(1,sizeof(*data)+수);assert(data);data->payload=data+1;data->len=data->tot_len=수;return data;
+struct pbuf *pbuf_alloc(pbuf_layer lapisan_INDEX,u16_t 수,pbuf_type jenis){
+    (void)lapisan_INDEX;(void)jenis;struct pbuf *data=calloc(1,sizeof(*data)+수);assert(data);data->payload=data+1;data->len=data->tot_len=수;return data;
 }
 u8_t pbuf_free(struct pbuf *data){free(data);return 1;}
 err_t pbuf_take(struct pbuf *data,const void *원본,u16_t 수){assert(수<=data->len);memcpy(data->payload,원본,수);return ERR_OK;}
@@ -38,7 +38,7 @@ int main(void){
     assert(Sediakan_berwayar_rangkaian(&peranti_VALUE)==ERR_OK);assert(berwayar_VALUE.물리주소==1);
     assert(유선저장기(GENET_RX_DMA_CTRL)==0x20001&&유선저장기(GENET_TX_DMA_CTRL)==0x20001);
     assert(유선저장기(0x80c)==0x02010203&&유선저장기(0x810)==0x0405);
-    유선망살피기(&peranti_VALUE);assert(netif_is_link_up(&peranti_VALUE));assert(berwayar_VALUE.속도==1000);
+    유선망살피기(&peranti_VALUE);assert(netif_is_link_up(&peranti_VALUE));assert(berwayar_VALUE.lari==1000);
     berwayar_VALUE.생산=berwayar_VALUE.소비=65534;유선저장기(GENET_TX_DMA_CONS_INDEX(16))=65534;
     struct pbuf *전문=pbuf_alloc(PBUF_RAW,40,PBUF_RAM);memset(전문->payload,0x42,40);
     for(unsigned 순번=0;순번<3;순번++){assert(전문보내기(&peranti_VALUE,전문)==ERR_OK);유선저장기(GENET_TX_DMA_CONS_INDEX(16))=berwayar_VALUE.생산;}
@@ -52,3 +52,5 @@ int main(void){
     물리작동=0;assert(물리전송(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));

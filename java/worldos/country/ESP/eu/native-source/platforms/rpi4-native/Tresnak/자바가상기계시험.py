@@ -13,7 +13,7 @@ def Exekutatu_2():
     출력결과 = Project_erro / 'build/verification/jvm'
     Gela_bide_izen = 출력결과 / 'classes'; Gela_bide_izen.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = Project_erro / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((Project_erro / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((Project_erro / '시험/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(Gela_bide_izen)] + [str(kate_datuak) for kate_datuak in 원문목록])
     시험목록 = [('객체시험', ['horma_paper_balio', 'adar_balio', '계산가능']), ('예외시험', []), ('모음시험', []),
              ('가닥시험', ['셈통', 'ataza_ekintza', 'hari_balio']), ('한글시험', []), ('통신시험', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('baliozkotu.꾸러미시험', []), ('진입호환시험', [])]
@@ -27,7 +27,7 @@ def Exekutatu_2():
             명령인수 = ['python3', str(Project_erro / 'Tresnak/exekutatu_fitxategi.py'), str(Gela_bide_izen / (Izena.replace('.', '/') + '.class'))]
             if '.' in Izena: 명령인수 += ['--class-name', Izena]
             for 포함항목 in 포함인수: 명령인수 += ['--include', str(Gela_bide_izen / (포함항목 + '.class'))]
-            if Izena == '한글소스': 명령인수[2] = str(Project_erro / '시험/자바/한글소스.java')
+            if Izena == '한글소스': 명령인수[2] = str(Project_erro / '시험/Java/한글소스.java')
             Osatutakoak_kopuru = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             benetako_neurria = Osatutakoak_kopuru.stdout.decode('utf-8').replace('\r\n', '\n')
             (출력결과 / (Izena + '.log')).write_text(benetako_neurria, encoding='utf-8')

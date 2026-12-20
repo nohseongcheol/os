@@ -92,3 +92,5 @@ int kuutoro_huɓɓude(int 미사용값) {
     }
     mp_deinit(); return ngonka_njaru;
 }
+
+extern __typeof__(kuutoro_huɓɓude) user_start __attribute__((alias("kuutoro_huɓɓude")));

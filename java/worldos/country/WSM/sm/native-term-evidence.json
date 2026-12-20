@@ -6,7 +6,16 @@
     "WorldOS native/terms.py (current implementation roles)"
   ],
   "review": "Native-speaker review pending; proposals are not official standard terminology.",
-  "lexical_evidence": [],
+  "lexical_evidence": [
+    {
+      "lexeme": "igoa",
+      "role": "Name of a file or a named object",
+      "reference": "https://pollex.eva.mpg.de/entry/higoa/",
+      "verified": "comparative dictionary attestation and historical reconstruction",
+      "historical_etymology": "POLLEX lists this reflex under Proto-Polynesian *higoa.",
+      "compound_status": "lexeme attestation"
+    }
+  ],
   "thread_example": {
     "name": "작업가닥",
     "meaning": "An independently scheduled execution sequence; current kernel schedules cooperatively.",
@@ -38,5 +47,252 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "도구": "Meafaigaluega",
+      "취소": "Toe_tape",
+      "기계": "masini",
+      "둘": "lua",
+      "색": "lanu",
+      "암호": "Upu_ulufale",
+      "언어": "gagana",
+      "오른쪽": "tau_matau",
+      "왼쪽": "tau_aŋavale",
+      "이름": "igoa",
+      "초": "sēkone",
+      "하나": "tasi",
+      "넷째": "lona_fa",
+      "다섯째": "lona_lima",
+      "둘째": "lona_lua",
+      "셋째": "lona_tolu",
+      "첫째": "muamua",
+      "test_언어": "test_gagana",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "기계": [
+      "masini",
+      "wikt/machine",
+      {
+        "entry_language": "Samoan",
+        "form": "machine",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "넷째": [
+      "lona-fa",
+      "number-tables/samoan.htm"
+    ],
+    "다섯째": [
+      "lona-lima",
+      "number-tables/samoan.htm"
+    ],
+    "도구": [
+      "Meafaigaluega",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "lua",
+      "wikt/two",
+      {
+        "comparative_evidence": {
+          "etymon_id": "30558",
+          "form": "*duSa",
+          "language": "PAN",
+          "reference": "https://github.com/lexibank/acd/blob/16085f25f14b43878d3d84d484ee1092f9e40335/cldf/cognatesets.csv",
+          "relation": "cognate in reconstructed set"
+        },
+        "entry_language": "Samoan",
+        "form": "*rua",
+        "language": "poz-pol-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "lona-lua",
+      "number-tables/samoan.htm"
+    ],
+    "색": [
+      "lanu",
+      "wikt/color",
+      {
+        "entry_language": "Samoan",
+        "form": "*lanu",
+        "language": "poz-pol-pro",
+        "relation": "inherited"
+      }
+    ],
+    "셋째": [
+      "lona-tolu",
+      "number-tables/samoan.htm"
+    ],
+    "암호": [
+      "'Upu ulufale",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "gagana",
+      "wikt/language",
+      {
+        "entry_language": "Samoan",
+        "form": "*ŋaŋana",
+        "language": "poz-pnp-pro",
+        "relation": "inherited"
+      }
+    ],
+    "오른쪽": [
+      "tau-matau",
+      "panlex/207/smo-000/199"
+    ],
+    "왼쪽": [
+      "tau-aŋavale",
+      "wikt/left"
+    ],
+    "이름": [
+      "igoa",
+      "wikt/name",
+      {
+        "form": "*higoa",
+        "language": "Proto-Polynesian",
+        "reference": "https://pollex.eva.mpg.de/entry/higoa/",
+        "relation": "reflex of reconstructed form"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "muamua",
+      "wikt-native/Samoan"
+    ],
+    "초": [
+      "sēkone",
+      "wikt/second",
+      {
+        "entry_language": "Samoan",
+        "form": "second",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "tasi",
+      "wikt/one",
+      {
+        "entry_language": "Samoan",
+        "form": "*tasi",
+        "language": "poz-pol-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "number-tables/samoan.htm": {
+      "language": "Samoan",
+      "sha256": "0ce41469b1f036c584b02c098e59520ec07014977bd988ccd9bb8b5d5fa3b5f3",
+      "url": "https://www.omniglot.com/language/numbers/samoan.htm"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/color": {
+      "url": "https://en.wiktionary.org/wiki/color#English"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Samoan/muamua": {
+      "url": "https://en.wiktionary.org/wiki/muamua#Samoan",
+      "language": "sm"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_gagana",
+      "subject_role": "언어",
+      "attestation": [
+        "gagana",
+        "wikt/language",
+        {
+          "entry_language": "Samoan",
+          "form": "*ŋaŋana",
+          "language": "poz-pnp-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

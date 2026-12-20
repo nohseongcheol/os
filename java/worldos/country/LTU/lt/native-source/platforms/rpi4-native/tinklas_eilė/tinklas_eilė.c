@@ -26,7 +26,7 @@ static unsigned char 송신자료[32768];
 static unsigned 송신앞자리, 송신개수;
 static uint32_t RECEIVED_paketų_kelio_schema_COUNT, 보낸전문수, RECEIVED_baitas_COUNT, 보낸바이트수, 버린전문수;
 typedef struct {
-    int TYPE_sritis, gauti_jungtis, informacinės_technologijos_laukiama, 연결됨, Failas_baigti_pokalbį, KLAIDA;
+    int TYPE_sritis, gauti_jungtis, informacinės_technologijos_laukiama, Prisijungta, Failas_baigti_pokalbį, KLAIDA;
     struct tcp_pcb *ryšys_valdymas;
     struct udp_pcb *paketų_kelio_schema_valdymas;
     unsigned priekinis_įrašas, įrašas_COUNT;
@@ -86,13 +86,13 @@ static err_t 수신됨(void *부가인수, struct tcp_pcb *통신제어블록, s
 }
 static void 실패여부(void *부가인수, err_t KLAIDA) { 통신끝점 *eilutė_duomenys = 부가인수; eilutė_duomenys->ryšys_valdymas = 0; eilutė_duomenys->KLAIDA = klaidos_numeris(KLAIDA); }
 static void 되부름목록(통신끝점 *eilutė_duomenys) { tcp_arg(eilutė_duomenys->ryšys_valdymas, eilutė_duomenys); tcp_recv(eilutė_duomenys->ryšys_valdymas, 수신됨); tcp_err(eilutė_duomenys->ryšys_valdymas, 실패여부); }
-static err_t 연결됨(void *부가인수, struct tcp_pcb *통신제어블록, err_t KLAIDA) {
-    통신끝점 *eilutė_duomenys = 부가인수; (void)통신제어블록; if (KLAIDA) eilutė_duomenys->KLAIDA = klaidos_numeris(KLAIDA); else eilutė_duomenys->연결됨 = 1; return ERR_OK;
+static err_t Prisijungta(void *부가인수, struct tcp_pcb *통신제어블록, err_t KLAIDA) {
+    통신끝점 *eilutė_duomenys = 부가인수; (void)통신제어블록; if (KLAIDA) eilutė_duomenys->KLAIDA = klaidos_numeris(KLAIDA); else eilutė_duomenys->Prisijungta = 1; return ERR_OK;
 }
 static err_t 연결받음(void *부가인수, struct tcp_pcb *통신제어블록, err_t KLAIDA) {
     통신끝점 *pirminis = 부가인수; if (KLAIDA) return KLAIDA;
     int Failas_rodyklė = 예약하기(1); if (Failas_rodyklė < 0) return ERR_MEM;
-    통신끝점 *eilutė_duomenys = &통신끝점들[Failas_rodyklė]; eilutė_duomenys->ryšys_valdymas = 통신제어블록; eilutė_duomenys->연결됨 = 1; eilutė_duomenys->informacinės_technologijos_laukiama = (int)(pirminis - 통신끝점들);
+    통신끝점 *eilutė_duomenys = &통신끝점들[Failas_rodyklė]; eilutė_duomenys->ryšys_valdymas = 통신제어블록; eilutė_duomenys->Prisijungta = 1; eilutė_duomenys->informacinės_technologijos_laukiama = (int)(pirminis - 통신끝점들);
     eilutė_duomenys->lygiavertis_mazgas_ADDRESS = lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(&통신제어블록->remote_ip))); eilutė_duomenys->lygiavertis_mazgas_dalyvis_numeris = 통신제어블록->remote_port;
     되부름목록(eilutė_duomenys); return ERR_OK;
 }
@@ -131,12 +131,12 @@ int NET_laukti(int Failas_rodyklė) {
 int NET_ryšys(int Failas_rodyklė, uint32_t ADDRESS, unsigned prievado_numeris) {
     통신끝점 *eilutė_duomenys = gauti_VALUE(Failas_rodyklė); if (!eilutė_duomenys || eilutė_duomenys->TYPE_sritis != 1) return -9;
     if (eilutė_duomenys->KLAIDA) return eilutė_duomenys->KLAIDA;
-    if (eilutė_duomenys->연결됨) return 0;
+    if (eilutė_duomenys->Prisijungta) return 0;
     if (eilutė_duomenys->lygiavertis_mazgas_dalyvis_numeris) return -115;
     if (!prievado_numeris || prievado_numeris > 65535 || !ADDRESS) return -22;
     ip_addr_t interneto_adresas; ip_addr_set_ip4_u32(&interneto_adresas, lwip_htonl(ADDRESS));
     eilutė_duomenys->lygiavertis_mazgas_ADDRESS = ADDRESS; eilutė_duomenys->lygiavertis_mazgas_dalyvis_numeris = prievado_numeris;
-    err_t 보조항목 = tcp_connect(eilutė_duomenys->ryšys_valdymas, &interneto_adresas, prievado_numeris, 연결됨); return 보조항목 ? klaidos_numeris(보조항목) : -115;
+    err_t 보조항목 = tcp_connect(eilutė_duomenys->ryšys_valdymas, &interneto_adresas, prievado_numeris, Prisijungta); return 보조항목 ? klaidos_numeris(보조항목) : -115;
 }
 int NET_priimti(int Failas_rodyklė) {
     통신끝점 *eilutė_duomenys = gauti_VALUE(Failas_rodyklė); if (!eilutė_duomenys || !eilutė_duomenys->gauti_jungtis) return -22;
@@ -152,7 +152,7 @@ int 통신읽기(int Failas_rodyklė, void *duomenys, unsigned prekė_COUNT) {
 }
 int NET_rašymas(int Failas_rodyklė, const void *duomenys, unsigned prekė_COUNT) {
     통신끝점 *eilutė_duomenys = gauti_VALUE(Failas_rodyklė); if (!eilutė_duomenys || eilutė_duomenys->TYPE_sritis != 1) return -9;
-    if (eilutė_duomenys->KLAIDA) return eilutė_duomenys->KLAIDA; if (!eilutė_duomenys->ryšys_valdymas || !eilutė_duomenys->연결됨) return -107;
+    if (eilutė_duomenys->KLAIDA) return eilutė_duomenys->KLAIDA; if (!eilutė_duomenys->ryšys_valdymas || !eilutė_duomenys->Prisijungta) return -107;
     if (!prekė_COUNT) return 0; if (prekė_COUNT > tcp_sndbuf(eilutė_duomenys->ryšys_valdymas)) prekė_COUNT = tcp_sndbuf(eilutė_duomenys->ryšys_valdymas);
     if (!prekė_COUNT) return -11; if (prekė_COUNT > 1024) prekė_COUNT = 1024;
     err_t 보조항목 = tcp_write(eilutė_duomenys->ryšys_valdymas, duomenys, prekė_COUNT, TCP_WRITE_FLAG_COPY); if (보조항목) return klaidos_numeris(보조항목);
@@ -233,7 +233,7 @@ uint32_t 망상태읽기(unsigned įrašas_VALUE, unsigned INDEX) {
     if (įrašas_VALUE == 11) return tinklas_prievado_numeris(INDEX);
     if (įrašas_VALUE == 12) return baigti_pokalbį_p->lygiavertis_mazgas_ADDRESS;
     if (įrašas_VALUE == 13) return baigti_pokalbį_p->lygiavertis_mazgas_dalyvis_numeris;
-    if (įrašas_VALUE == 14) return baigti_pokalbį_p->gauti_jungtis ? 1 : baigti_pokalbį_p->Failas_baigti_pokalbį ? 3 : baigti_pokalbį_p->KLAIDA ? 4 : baigti_pokalbį_p->연결됨 ? 2 : 0;
+    if (įrašas_VALUE == 14) return baigti_pokalbį_p->gauti_jungtis ? 1 : baigti_pokalbį_p->Failas_baigti_pokalbį ? 3 : baigti_pokalbį_p->KLAIDA ? 4 : baigti_pokalbį_p->Prisijungta ? 2 : 0;
     if (įrašas_VALUE == 15) return baigti_pokalbį_p->įrašas_COUNT;
     if (įrašas_VALUE == 16) {
         const ip_addr_t *ADDRESS = baigti_pokalbį_p->TYPE_sritis == 1 && baigti_pokalbį_p->ryšys_valdymas ? &baigti_pokalbį_p->ryšys_valdymas->local_ip :
@@ -309,3 +309,20 @@ int 응답시험읽기(unsigned įrašas_VALUE) {
     통신망살피기();
     return įrašas_VALUE == 0 ? atsakas_Būsena : įrašas_VALUE == 1 ? (int)atsakymo_laikas : įrašas_VALUE == 2 ? (int)atsakas_SEQUENCE : -22;
 }
+
+extern __typeof__(NET_BIND) net_bind __attribute__((alias("NET_BIND")));
+extern __typeof__(NET_laukti) net_listen __attribute__((alias("NET_laukti")));
+extern __typeof__(NET_lygiavertis_mazgas_ADDRESS) net_peer_address __attribute__((alias("NET_lygiavertis_mazgas_ADDRESS")));
+extern __typeof__(NET_priimti) net_accept __attribute__((alias("NET_priimti")));
+extern __typeof__(NET_rašymas) net_write __attribute__((alias("NET_rašymas")));
+extern __typeof__(NET_ryšys) net_connect __attribute__((alias("NET_ryšys")));
+extern __typeof__(Parengti_tinklas) network_init __attribute__((alias("Parengti_tinklas")));
+extern __typeof__(Uždaryti_tinklas) net_close __attribute__((alias("Uždaryti_tinklas")));
+extern __typeof__(gauti_paketų_kelio_schema) net_recvfrom __attribute__((alias("gauti_paketų_kelio_schema")));
+extern __typeof__(lygiavertis_mazgas_prievado_numeris) net_peer_port __attribute__((alias("lygiavertis_mazgas_prievado_numeris")));
+extern __typeof__(siųsti_paketų_kelio_schema) net_sendto __attribute__((alias("siųsti_paketų_kelio_schema")));
+extern __typeof__(tinklas_prievado_numeris) net_port __attribute__((alias("tinklas_prievado_numeris")));
+extern __typeof__(통신끝점만들기) net_socket __attribute__((alias("통신끝점만들기")));
+extern __typeof__(통신망살피기) network_poll __attribute__((alias("통신망살피기")));
+extern __typeof__(통신읽기) net_read __attribute__((alias("통신읽기")));
+extern __typeof__(통신주소재사용) net_reuse __attribute__((alias("통신주소재사용")));

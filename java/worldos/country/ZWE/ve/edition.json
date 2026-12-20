@@ -31,7 +31,7 @@
     "data": "data",
     "datagram": "datagram",
     "directory": "directory",
-    "error": "error",
+    "error": "Vhukhakhi",
     "event": "event",
     "exception": "exception",
     "execute": "execute",
@@ -74,6 +74,16 @@
     "workspace": "Workspace",
     "write": "write"
   },
+  "posix_identifiers": {
+    "open": "SystemCalls_open",
+    "read": "SystemCalls_read",
+    "write": "SystemCalls_write",
+    "close": "SystemCalls_close",
+    "seek": "seek",
+    "sync": "SystemCalls_sync",
+    "remove": "SystemCalls_remove",
+    "connect": "SystemCalls_connect"
+  },
   "untranslated": [
     "action",
     "address",
@@ -92,7 +102,6 @@
     "data",
     "datagram",
     "directory",
-    "error",
     "event",
     "exception",
     "execute",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 Izpildīt_komanda, kļūme_VALUE/resurss_VALUE 경계 시험."""
+"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 Izpildīt_komanda, kļūme_VALUE/resurss_VALUE robeža 시험."""
 import argparse
 import hashlib
 import json
@@ -181,9 +181,9 @@ def 주코드(dati):
         종류 = dati[amats_VALUE]
         amats_VALUE += 1
         if 종류 == 1:
-            길이 = 짧()
-            문자들[numurs] = dati[amats_VALUE:amats_VALUE + 길이]
-            amats_VALUE += 길이
+            garums = 짧()
+            문자들[numurs] = dati[amats_VALUE:amats_VALUE + garums]
+            amats_VALUE += garums
         elif 종류 in (7, 8): amats_VALUE += 2
         elif 종류 in (3, 9, 10, 12): amats_VALUE += 4
         else: raise AssertionError(종류)
@@ -220,15 +220,15 @@ def 적재시험():
 }''')
         subprocess.run(['javac', '--release', '8', '-encoding', 'UTF-8', str(AVOTS)], check=True)
         원본 = (Direktorijs_VALUE / 'Imported.class').read_bytes()
-        CODE_VALUE, 길이 = 주코드(원본)
+        CODE_VALUE, garums = 주코드(원본)
         variants_VALUE = {}
         dati = bytearray(원본); dati[0] = 0; variants_VALUE['BadMagic'] = dati
         dati = bytearray(원본); dati[7] = 61; variants_VALUE['BadVer'] = dati
         dati = bytearray(원본); dati[8:10] = b'\xff\xff'; variants_VALUE['BadPool'] = dati
-        dati = bytearray(원본); dati[CODE_VALUE:CODE_VALUE + 길이] = bytes(길이)
-        dati[CODE_VALUE:CODE_VALUE + 3] = b'\xa7\x00\x01'; dati[CODE_VALUE + 길이 - 1] = 177; variants_VALUE['BadJump'] = dati
-        dati = bytearray(원본); dati[CODE_VALUE:CODE_VALUE + 길이] = bytes(길이)
-        dati[CODE_VALUE] = 87; dati[CODE_VALUE + 길이 - 1] = 177; variants_VALUE['BadStack'] = dati
+        dati = bytearray(원본); dati[CODE_VALUE:CODE_VALUE + garums] = bytes(garums)
+        dati[CODE_VALUE:CODE_VALUE + 3] = b'\xa7\x00\x01'; dati[CODE_VALUE + garums - 1] = 177; variants_VALUE['BadJump'] = dati
+        dati = bytearray(원본); dati[CODE_VALUE:CODE_VALUE + garums] = bytes(garums)
+        dati[CODE_VALUE] = 87; dati[CODE_VALUE + garums - 1] = 177; variants_VALUE['BadStack'] = dati
         # Nosaukums 검사를 통과시켜 faktisks_dati Izpildīt_komanda 중의 operands_kopa 오류까지 검사한다.
         variants_VALUE['BadStack'] = variants_VALUE['BadStack'].replace(b'Imported', b'BadStack')
         ievade_VALUE = ['Imported.class=' + str(Direktorijs_VALUE / 'Imported.class'), 'Imported.java=' + str(AVOTS)]

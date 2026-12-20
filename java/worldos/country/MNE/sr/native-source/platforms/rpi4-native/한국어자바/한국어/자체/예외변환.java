@@ -6,10 +6,10 @@ final class 예외변환 {
     private 예외변환() {}
     public static 입출력예외 입출력(java.io.IOException ГРЕШКА) {
         if (ГРЕШКА instanceof 입출력예외) return (입출력예외)ГРЕШКА;
-        if (ГРЕШКА instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("통신 대기시간을 넘었습니다.");
-        if (ГРЕШКА instanceof java.net.UnknownHostException) return new 주소확인예외("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
-        if (ГРЕШКА instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 열 수 없습니다.");
-        if (ГРЕШКА instanceof java.net.SocketException) return new 통신예외("통신 Повежи_се 작업 실패: " + ГРЕШКА.getMessage());
+        if (ГРЕШКА instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("комуникација 대기시간을 넘었습니다.");
+        if (ГРЕШКА instanceof java.net.UnknownHostException) return new 주소확인예외("주소를 확인할 број 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
+        if (ГРЕШКА instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 Колона број 없습니다.");
+        if (ГРЕШКА instanceof java.net.SocketException) return new 통신예외("комуникација Повежи_се 작업 실패: " + ГРЕШКА.getMessage());
         return new 입출력예외("입출력 작업 실패: " + ГРЕШКА.getMessage());
     }
     public static RuntimeException 실행(RuntimeException ГРЕШКА) {

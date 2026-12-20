@@ -22,10 +22,10 @@ def Krijo_në_largësi(Project_rrënjë, 번역기, arkiv_vegël, Rregullime, zb
     Argumente = Rregullime + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', Project_rrënjë / 'në_largësi_VALUE', '-I', 출력, '-I', i_sigurt_pasues,
                     '-I', fjalëkalim_VALUE / 'inc', '-I', fjalëkalim_VALUE / 'src', '-isystem', '/usr/include/newlib']
-    def 묶기(Emër, shteg_Listë, 접두):
+    def 묶기(Emër, shteg_Listë, parashtesë):
         목적들 = []
         for POZICIONI in shteg_Listë:
-            vendmbërritje_VALUE = 출력 / (접두 + POZICIONI.stem + '.o')
+            vendmbërritje_VALUE = 출력 / (parashtesë + POZICIONI.stem + '.o')
             zbatoj_komandë([번역기] + Argumente + ['-c', POZICIONI, '-o', vendmbërritje_VALUE])
             목적들.append(vendmbërritje_VALUE)
         with tempfile.TemporaryDirectory(dir=str(출력)) as 임시:

@@ -19,9 +19,9 @@ class 실행오류(RuntimeError):
 
 
 def executar_shell_comando(Argumentos):
-    환경 = dict(os.environ, LC_ALL='C')
+    Ambiente = dict(os.environ, LC_ALL='C')
     RESULTANTE = subprocess.run([str(VALOR) for VALOR in Argumentos], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+                         env=Ambiente, timeout=180)
     Contido_VALOR = RESULTANTE.stdout.decode('utf-8', 'replace')
     if RESULTANTE.returncode:
         raise 실행오류('Orde erro_VALOR: ' + ' '.join(str(VALOR) for VALOR in Argumentos) + '\n' + Contido_VALOR[-10000:])

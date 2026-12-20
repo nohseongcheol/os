@@ -8,7 +8,7 @@ epiajatü 터미널 1:
 
 ```sh
 cd /home/user/jkoros
-python3 os/도구/자료되돌리기.py --port 9000
+python3 os/A_yataayaapala/자료되돌리기.py --port 9000
 ```
 
 이 서버는 `127.0.0.1`에만 바인딩한다. 외부 연결을 받도록 방화벽이나 포트 전달을 변경하지 않는다. Ctrl+C로 종료한다.
@@ -81,7 +81,7 @@ python3 compiler/컴파일러.py --target user --entry 인사.시작 \
 
 ## ka_yataayakalü 네트워크 API
 
-선언은 `선언/ka_yataayakalü.java`에 있다. `ajütaa_atijaaya`/`자료받기`의 `int[]` apüshii_apüshii 한 개는 waai_ajutuu 하나(0~255)를 나타낸다. 한 데이터그램의 최대 atijaaya 길이는 1,024바이트다.
+선언은 `선언/ka_yataayakalü.java`에 있다. `ajütaa_atijaaya`/`자료받기`의 `int[]` apüshii_apüshii 한 개는 waai_ajutuu wane(0~255)를 나타낸다. 한 데이터그램의 최대 atijaaya 길이는 1,024바이트다.
 
 ```java
 int aapaaya_ajutuu = ka_yataayakalü.통신열기(0); // 0: 임시 지역 UDP outtülee_ajutuu 자동 선택
@@ -105,7 +105,7 @@ ka_yataayakalü.asürülaa_kusu(aapaaya_ajutuu);
 | -22 | outtülee_ajutuu/대기 시간/인수 ajutuu ajachitia |
 | -24 | 열린 kusu_outtülee 4개 한도 |
 | -38 | 알 수 없는 시스템 호출 |
-| -90 | atijaaya 또는 수신 matüriisü_ajutuu 크기 문제 |
+| -90 | atijaaya 또는 수신 matüriisü_ajutuu Ajaꞌapüin 문제 |
 | -98 | 지역 outtülee_ajutuu ee_iyatialujuna 중복 |
 | -101 | 지원하지 않는 jalamüinjatü_ajutuu ejepüsee |
 | -110 | ARP·serulaalü_ajutuu·수신 시간 초과 |
@@ -135,11 +135,11 @@ aluwataalapu_u run → JKAP에서 ELF 검증·적재 → ring 3 ka_yataayakalü 
 | 13 | UDP asürülaa |
 | 14 | 지역 IP ejepüsee |
 | 15 / 16 | 마지막 wanaawasü_ajutuu IP / UDP outtülee_ajutuu |
-| 20 | RAM anaajaalaa 읽기(이름 int[] ejepüsee, 출력 int[] ejepüsee) |
-| 21 | RAM anaajaalaa ashajaa(이름 int[] ejepüsee, 입력 int[] ejepüsee, waai_ajutuu akaliaa_ajutuu) |
+| 20 | RAM anaajaalaa 읽기(anülia int[] ejepüsee, 출력 int[] ejepüsee) |
+| 21 | RAM anaajaalaa ashajaa(anülia int[] ejepüsee, 입력 int[] ejepüsee, waai_ajutuu akaliaa_ajutuu) |
 | 22 | UTF-16 코드 단위 문자 출력(0~65535) |
 
-anaajaalaa API는 `ka_yataayakalü.파일읽기(int[] 이름, int[] atijaaya)`와 `ka_yataayakalü.ashajaa_anaajaalaa(int[] 이름, int[] atijaaya, int akaliaa_ajutuu)`다. 이름은 ASCII 코드 matüriisü_ajutuu(최대 64칸, 0 aju_itaa_akumajiaa 또는 matüriisü_ajutuu 끝), atijaaya apüshii_apüshii 하나는 한 바이트다. 반환값은 읽거나 쓴 길이이며 anaajaalaa 없음 `-2`, 포인터 ajachitia `-14`, 이름/akaliaa_ajutuu ajachitia `-22`, anaajaalaa 슬롯 부족 `-28`, 크기 초과 `-90`을 반환한다. 쓰기는 검증 후 anaajaalaa 전체를 대체한다. `ka_yataayakalü.ashajaa_jeerü_ajutuu(int)`는 문자를 단말에 출력한다. Java 프로그램의 일반 `java.io` 구현은 아니다.
+anaajaalaa API는 `ka_yataayakalü.파일읽기(int[] anülia, int[] atijaaya)`와 `ka_yataayakalü.ashajaa_anaajaalaa(int[] anülia, int[] atijaaya, int akaliaa_ajutuu)`다. 이름은 ASCII 코드 matüriisü_ajutuu(최대 64칸, 0 aju_itaa_akumajiaa 또는 matüriisü_ajutuu 끝), atijaaya apüshii_apüshii 하나는 한 바이트다. 반환값은 읽거나 쓴 길이이며 anaajaalaa 없음 `-2`, 포인터 ajachitia `-14`, anülia/akaliaa_ajutuu ajachitia `-22`, anaajaalaa 슬롯 부족 `-28`, Ajaꞌapüin 초과 `-90`을 반환한다. 쓰기는 검증 후 anaajaalaa 전체를 대체한다. `ka_yataayakalü.ashajaa_jeerü_ajutuu(int)`는 문자를 단말에 출력한다. Java 프로그램의 일반 `java.io` 구현은 아니다.
 
 `실행권한()`은 시스템 호출이 아니라 ka_yataayakalü 모드에서 CS의 하위 비트를 직접 읽으므로 실제 실행 권한을 확인한다. keetnerü_ajutuu 포트 접근용 `serulaalü_ajutuu` native 함수는 ka_yataayakalü 대상 컴파일에서 거부한다. ELF에 직접 특권 명령을 넣더라도 CPU가 차단한다.
 
@@ -148,7 +148,7 @@ anaajaalaa API는 `ka_yataayakalü.파일읽기(int[] 이름, int[] atijaaya)`�
 - 한 번에 한 프로그램만 실행하며 완료 후 셸로 돌아온다. 백그라운드 실행, 파이프, 프로세스 간 통신은 없다. 실행 파일은 커널의 읽기 전용 JKAP 묶음에서 적재한다. atijaaya 파일에는 주기억 파일체계와 전용 IDE 보존 형식이 있다.
 - ka_yataayakalü 가상 ejepüsee `0x04000000..0x043fffff`를 물리 8~12MiB에 연결한다. 실행 영상은 앞 2MiB, 인수는 `0x04300000`부터, 스택은 영역 끝에서 시작한다. keetnerü_ajutuu identity 페이지는 supervisor 전용이다.
 - 실행마다 4MiB ka_yataayakalü 영역을 비우고 anaajaalaa 구역을 복사해 BSS·matüriisü_ajutuu 영역을 초기화한다. ka_yataayakalü GC는 없지만 aju_itaa_akumajiaa 후 다음 실행 때 영역을 재사용한다. 인수는 공백으로 분리한 최대 16개이며 따옴표/이스케이프 파싱은 없다.
-- ka_yataayakalü 페이지의 코드/atijaaya 분리 읽기 전용 설정, NX, 스택 guard, ASLR은 아직 없다. 커널과 ka_yataayakalü 메모리·포트 권한 경계를 구현한 초기판이지 보안 인증된 샌드박스는 아니다.
+- ka_yataayakalü 페이지의 코드/atijaaya 분리 읽기 전용 Apansajaa, NX, 스택 guard, ASLR은 아직 없다. 커널과 ka_yataayakalü 메모리·포트 권한 경계를 구현한 초기판이지 보안 인증된 샌드박스는 아니다.
 - PIT 100Hz로 약 3초 실행 상한을 두며 시간 초과는 `Exit: 124`다. ka_yataayakalü CPU 예외는 `128 + 예외 ee_iyatialujuna`(페이지 ajachitia 142, 특권 위반 141), Java matüriisü_ajutuu/계산 오류는 101~105다. keetnerü_ajutuu 오류까지 복구하는 구조는 아니다.
 - 네트워크는 PCI bus 0/function 0의 RTL8139, jimatüsü_ajutuu IPv4, ARP, UDP만 지원한다. NIC는 폴링하고 송신은 동기식이다. IPv4 단편 재조립·TCP·DNS·DHCP·IPv6·HTTP·TLS·일반 `java.net`은 미지원이다. IPv4 UDP 검사합 0은 규약에 따라 허용하고, 그 외 UDP/IP 검사합과 길이는 검증한다.
 - ka_yataayakalü 실행·네트워크·aa_inmajaa_ajutuu 경계 전체 시험은 QEMU에서 수행했다. VirtualBox에서도 `make vbox`로 부팅과 `run hello vbox`의 ring 3 실행·정상 종료를 확인했다. VirtualBox PCnet/E1000용 드라이버는 없어 그 환경의 네트워크는 지원하지 않는다.

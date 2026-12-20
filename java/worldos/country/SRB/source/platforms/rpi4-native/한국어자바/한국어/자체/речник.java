@@ -7,7 +7,7 @@ public final class речник {
     public String 넣기(String 열쇠, String вриједност) { return унос_вриједност.put(열쇠, вриједност); }
     public String наћи_унос(String 열쇠) { return унос_вриједност.get(열쇠); }
     public boolean 있는가(String 열쇠) { return унос_вриједност.containsKey(열쇠); }
-    public String 지우기(String 열쇠) { return унос_вриједност.remove(열쇠); }
+    public String Обриши(String 열쇠) { return унос_вриједност.remove(열쇠); }
     public int Величина() { return унос_вриједност.size(); }
     public void обрисати_Садржај() { унос_вриједност.clear(); }
 }

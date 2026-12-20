@@ -5,7 +5,7 @@ This validates file structure and instruction boundaries, not JVM type safety.
 import struct
 import zipfile
 from pathlib import Path
-from compilador import erro_de_compilação, leitura_dados, 수정유티에프해독
+from compilador import erro_de_compilação, leitura_dados, descodificarUTF8Modificado
 
 
 NAMES = '''nop aconst_null iconst_m1 iconst_0 iconst_1 iconst_2 iconst_3 iconst_4 iconst_5
@@ -115,7 +115,7 @@ class ClassFile:
         i = 1
         while i < len(self.cp):
             tag = r.número('B')
-            if tag == 1: value = 수정유티에프해독(r.Leitura(r.número('H')))
+            if tag == 1: value = descodificarUTF8Modificado(r.Leitura(r.número('H')))
             elif tag in (3, 4): value = r.número('I')
             elif tag in (5, 6): value = r.número('Q')
             elif tag in (7, 8, 16, 19, 20): value = r.número('H')

@@ -4,32 +4,32 @@ package 한국어.자체;
 /** 전문(電文)·통로(通路): 경계를 가진 UDP 자료를 주고받는 종단. */
 public final class 전문통로 {
     private final java.net.DatagramSocket 표준종단;
-    private 전문통로(int 접속번호) throws 입출력예외 {
-        try { 표준종단 = 통신.열기(접속번호);
-        } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
-        catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
+    private 전문통로(int Nùmaro_porta) throws 입출력예외 {
+        try { 표준종단 = Comunicasion.Verzi(Nùmaro_porta);
+        } catch (java.io.IOException Erore) { throw 예외변환.입출력(Erore); }
+        catch (RuntimeException Erore) { throw 예외변환.실행(Erore); }
     }
-    public static 전문통로 열기(int 접속번호) throws 입출력예외 {
-        try { return new 전문통로(접속번호);
-        } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
-        catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
+    public static 전문통로 Verzi(int Nùmaro_porta) throws 입출력예외 {
+        try { return new 전문통로(Nùmaro_porta);
+        } catch (java.io.IOException Erore) { throw 예외변환.입출력(Erore); }
+        catch (RuntimeException Erore) { throw 예외변환.실행(Erore); }
     }
-    public void 보내기(String 주소, int 접속번호, String 자료) throws 입출력예외 {
-        try { 통신.보내기(표준종단, 주소, 접속번호, 자료);
-        } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
-        catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
+    public void Invia(String Indariso, int Nùmaro_porta, String 자료) throws 입출력예외 {
+        try { Comunicasion.Invia(표준종단, Indariso, Nùmaro_porta, 자료);
+        } catch (java.io.IOException Erore) { throw 예외변환.입출력(Erore); }
+        catch (RuntimeException Erore) { throw 예외변환.실행(Erore); }
     }
     public String 받기() throws 입출력예외 {
-        try { return 통신.받기(표준종단);
-        } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
-        catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
+        try { return Comunicasion.받기(표준종단);
+        } catch (java.io.IOException Erore) { throw 예외변환.입출력(Erore); }
+        catch (RuntimeException Erore) { throw 예외변환.실행(Erore); }
     }
-    public void 대기시간(int 밀리초) throws 입출력예외 {
-        try { 통신.대기시간(표준종단, 밀리초);
-        } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
-        catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
+    public void 대기시간(int milisegondo) throws 입출력예외 {
+        try { Comunicasion.대기시간(표준종단, milisegondo);
+        } catch (java.io.IOException Erore) { throw 예외변환.입출력(Erore); }
+        catch (RuntimeException Erore) { throw 예외변환.실행(Erore); }
     }
-    public int 접속번호() { return 표준종단.getLocalPort(); }
+    public int Nùmaro_porta() { return 표준종단.getLocalPort(); }
     public boolean 닫힘() { return 표준종단.isClosed(); }
-    public void 닫기() { 통신.닫기(표준종단); }
+    public void Sara_sù() { Comunicasion.Sara_sù(표준종단); }
 }

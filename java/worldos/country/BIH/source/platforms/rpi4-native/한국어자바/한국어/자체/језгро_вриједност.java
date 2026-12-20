@@ -3,7 +3,7 @@ package 한국어.자체;
 /** 자체 JVM이 연결하는 고정 ABI. JNI 또는 임의의 native 메서드 로더가 아니다. */
 public final class језгро_вриједност {
     private језгро_вриједност() {}
-    public static native int 밀리초();
+    public static native int милисекунда();
     public static native int 그림대기();
     public static native int 화면너비();
     public static native int 화면높이();

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 자체 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 ఎగుబడి·RAM 되돌림을 자체 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -54,9 +54,9 @@ def ఖాళీ_పోర్ట్_సంఖ్య():
 def నడుపుము():
     పార్సర్_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     పార్సర్_48ee4b1b.add_argument('--host-only', action='store_true')
-    인수 = పార్సర్_48ee4b1b.parse_args()
+    వాదనలు = పార్సర్_48ee4b1b.parse_args()
     తనిఖీ_హోస్ట్()
-    if 인수.host_only:
+    if వాదనలు.host_only:
         return
     ప్రమాణం_పథం = ప్రొజెక్ట్_మూలం/'build/verification/pip'
     ప్రమాణం_పథం.mkdir(parents=True, exist_ok=True)
@@ -69,7 +69,7 @@ def నడుపుము():
     실물기록 = json.loads((నిల్వ_పథం/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for పేరు, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import కూడిక_చేయడం\n', '검증꾸러미/계산.py': 'def కూడిక_చేయడం(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'మూల్యం=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         డేటా = 시험휠(పేరు, 파일들)
@@ -113,17 +113,17 @@ def నడుపుము():
     try:
         기다리기()
         అమలు_చేయి_ఆదేశం('pip --help', 'MicroPython మూలం_వృక్షాకృతి 설치기')
-        అప్_లోడ్_ఫైల్_లు('오류시험.py', (ప్రొజెక్ట్_మూలం/'시험/파이썬/한국어오류시험.py').read_bytes())
+        అప్_లోడ్_ఫైల్_లు('오류시험.py', (ప్రొజెక్ట్_మూలం/'시험/పైథాన్/한국어오류시험.py').read_bytes())
         అమలు_చేయి_ఆదేశం('python 오류시험.py', '한국어 దస్త్రం మినహాయింపు సరిచూడు')
         అమలు_చేయి_ఆదేశం('pip install micropython-bisect==3.3.3 --port '+str(పోర్ట్_సంఖ్య), 'వ్యవస్థాపించు_మూల్యం 완료: micropython-bisect 3.3.3')
         అమలు_చేయి_ఆదేశం('python -c \'from bisect import insort as 순서대로넣기; మూల్యం=[1,5]; 순서대로넣기(మూల్యం,3); print(మూల్యం)\'', '[1, 3, 5]')
         అమలు_చేయి_ఆదేశం('python -m pip list', 'micropython-bisect 3.3.3')
         అమలు_చేయి_ఆదేశం('pip install micropython-bisect==3.3.3 --port '+str(పోర్ట్_సంఖ్య), '이미 설치됨:')
         అమలు_చేయి_ఆదేశం('pip install jkoros-fixture==1.0 --port '+str(పోర్ట్_సంఖ్య), 'వ్యవస్థాపించు_మూల్యం 완료: jkoros-fixture')
-        అమలు_చేయి_ఆదేశం('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        అమలు_చేయి_ఆదేశం('python -c \'from 검증꾸러미 import కూడిక_చేయడం; print(కూడిక_చేయడం(20,22))\'', '\n42\n')
         అమలు_చేయి_ఆదేశం('pip install jkoros-syntax==1.0 --port '+str(పోర్ట్_సంఖ్య), 'బండిల్ దోషం:', 1)
         అమలు_చేయి_ఆదేశం('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 దోషం 보존")\'', '구문 దోషం 보존')
-        అప్_లోడ్_ఫైల్_లు('공간시험.py', (ప్రొజెక్ట్_మూలం/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        అప్_లోడ్_ఫైల్_లు('공간시험.py', (ప్రొజెక్ట్_మూలం/'시험/పైథాన్/꾸러미공간시험.py').read_bytes())
         అమలు_చేయి_ఆదేశం('python 공간시험.py '+str(పోర్ట్_సంఖ్య), 'బండిల్ 공간 부족 되돌림 సరిచూడు')
         అమలు_చేయి_ఆదేశం('pip uninstall jkoros-fixture', 'తీసివెయ్యి_ప్రవేశం 완료: jkoros-fixture')
         అమలు_చేయి_ఆదేశం('pip uninstall micropython-bisect', 'తీసివెయ్యి_ప్రవేశం 완료: micropython-bisect')

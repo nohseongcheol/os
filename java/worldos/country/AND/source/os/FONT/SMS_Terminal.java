@@ -2,7 +2,7 @@
 /** COM1 직렬 출력과 VGA 80x25 문자 화면. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class SMS_Terminal {
     static int 칸 = 0;
-    static int 색 = 7;
+    static int color = 7;
 
     static void Prepara() {
         dispositiu_VALOR.입출력바이트쓰기(0x3f9, 0);
@@ -24,7 +24,7 @@ public final class SMS_Terminal {
     static void esborrar_introducció() {
         for (int INDEX = 0; INDEX < 2000; INDEX++) {
             dispositiu_VALOR.escriure_Memòria(0xb8000 + INDEX * 2, 32);
-            dispositiu_VALOR.escriure_Memòria(0xb8001 + INDEX * 2, 색);
+            dispositiu_VALOR.escriure_Memòria(0xb8001 + INDEX * 2, color);
         }
         칸 = 0;
         cursor_VALOR();
@@ -48,7 +48,7 @@ public final class SMS_Terminal {
             }
         } else {
             dispositiu_VALOR.escriure_Memòria(0xb8000 + 칸 * 2, VALOR < 128 ? VALOR : '?');
-            dispositiu_VALOR.escriure_Memòria(0xb8001 + 칸 * 2, 색);
+            dispositiu_VALOR.escriure_Memòria(0xb8001 + 칸 * 2, color);
             칸++;
         }
         if (칸 >= 2000) {
@@ -56,7 +56,7 @@ public final class SMS_Terminal {
                 dispositiu_VALOR.escriure_Memòria(0xb8000 + INDEX, dispositiu_VALOR.tancar_Memòria(0xb80a0 + INDEX));
             for (int INDEX = 1920; INDEX < 2000; INDEX++) {
                 dispositiu_VALOR.escriure_Memòria(0xb8000 + INDEX * 2, 32);
-                dispositiu_VALOR.escriure_Memòria(0xb8001 + INDEX * 2, 색);
+                dispositiu_VALOR.escriure_Memòria(0xb8001 + INDEX * 2, color);
             }
             칸 = 1920;
         }

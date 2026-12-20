@@ -34,7 +34,7 @@ def Gweithredu_2():
             기다리기(b'jkoros-native> ',0)
             cragen('terminal');dolen_digwyddiad(.3)
             cragen('mkdir first; cd first; export NAME=one')
-            anfon('vi 첫째.py\n'.encode(),b'NORMAL')
+            anfon('vi cyntaf.py\n'.encode(),b'NORMAL')
             anfon('i값 = 21\nprint(VALUE * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             gorffen_OFFSET=time.monotonic()+3
@@ -42,22 +42,22 @@ def Gweithredu_2():
             anfon(llwybr_byr_VALUE(1),b'TERMINAL FOCUS 2');dolen_digwyddiad(.2)
             assert b'/\r\n' in cragen('pwd')
             cragen('export NAME=two')
-            anfon('vi 둘째.txt\n'.encode(),b'NORMAL')
+            anfon('vi ail.txt\n'.encode(),b'NORMAL')
             anfon('i두 번째 ffenestr\n'.encode(),b'INSERT')
             anfon(clicio_botwm(180,12),b'TERMINAL FOCUS 1');dolen_digwyddiad(.2)
             gorchymyn_MODE();anfon(b':wq\r')
             assert b'one:/first' in cragen('echo "$NAME:$PWD"')
-            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in cragen('cat 첫째.py')
-            mesur=cragen('python 첫째.py');assert b'42\r\n' in mesur,mesur
+            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in cragen('cat cyntaf.py')
+            mesur=cragen('python cyntaf.py');assert b'42\r\n' in mesur,mesur
             # Close the first shell with its actual title-bar X; second editor resumes.
             anfon(clicio_botwm(560,63),b'TERMINAL FOCUS 2');dolen_digwyddiad(.2)
             gorchymyn_MODE();anfon(b':wq\r')
             assert b'two:/' in cragen('echo "$NAME:$PWD"')
-            assert '두 번째 ffenestr'.encode() in cragen('cat 둘째.txt')
+            assert '두 번째 ffenestr'.encode() in cragen('cat ail.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            anfon('vi 둘째.txt\n'.encode(),b'NORMAL');anfon(b'xu',b'NORMAL')
+            anfon('vi ail.txt\n'.encode(),b'NORMAL');anfon(b'xu',b'NORMAL')
             anfon(b'iX',b'INSERT');gorchymyn_MODE();anfon(b':q\r',b'Unsaved')
-            anfon(b':q!\r');assert '두 번째 ffenestr'.encode() in cragen('cat 둘째.txt')
+            anfon(b':q!\r');assert '두 번째 ffenestr'.encode() in cragen('cat ail.txt')
             anfon(llwybr_byr_VALUE(1),b'TERMINAL FOCUS 1');dolen_digwyddiad(.2)
             anfon(llwybr_byr_VALUE(1),b'TERMINAL FOCUS 3');dolen_digwyddiad(.2)
             anfon(llwybr_byr_VALUE(1),b'TERMINAL FOCUS 4');dolen_digwyddiad(.2)

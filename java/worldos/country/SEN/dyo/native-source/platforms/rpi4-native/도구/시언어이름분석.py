@@ -9,7 +9,7 @@ from pathlib import Path
 구현 = 씨.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
 class 문자열(씨.Structure): _fields_ = [('자료',씨.c_void_p),('표시',씨.c_uint)]
 class 커서(씨.Structure): _fields_ = [('종류',씨.c_uint),('보조',씨.c_int),('자료',씨.c_void_p*3)]
-class 위치(씨.Structure): _fields_ = [('자료',씨.c_void_p*2),('변위',씨.c_uint)]
+class baab(씨.Structure): _fields_ = [('자료',씨.c_void_p*2),('변위',씨.c_uint)]
 def 함수(이름, 반환, *인수):
     항목 = getattr(구현, 이름); 항목.restype = 반환; 항목.argtypes = list(인수); return 항목
 글얻기 = 함수('clang_getCString',씨.c_char_p,문자열)
@@ -18,8 +18,8 @@ def 글(값):
     결과 = (글얻기(값) or b'').decode('utf-8'); 글해제(값); return 결과
 이름얻기 = 함수('clang_getCursorSpelling',문자열,커서)
 참조얻기 = 함수('clang_getCursorReferenced',커서,커서)
-위치얻기 = 함수('clang_getCursorLocation',위치,커서)
-파일위치 = 함수('clang_getFileLocation',None,위치,씨.POINTER(씨.c_void_p),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint))
+위치얻기 = 함수('clang_getCursorLocation',baab,커서)
+파일위치 = 함수('clang_getFileLocation',None,baab,씨.POINTER(씨.c_void_p),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint))
 파일이름 = 함수('clang_getFileName',문자열,씨.c_void_p)
 고유이름 = 함수('clang_getCursorUSR',문자열,커서)
 연결종류 = 함수('clang_getCursorLinkage',씨.c_uint,커서)

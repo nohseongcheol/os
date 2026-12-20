@@ -5,31 +5,31 @@
 static int códigoError;
 int *pk_errno_location(void) { return &códigoError; }
 static intptr_t comprobado(intptr_t resultado) { if (resultado < 0) { códigoError = -resultado; return -1; } return resultado; }
-int pk_open(const char *path, int flags, ...) { return comprobado(invocarUsuario(3, (uintptr_t)path, flags, 0, 0, 0, 0)); }
-tipoResultadoEntradaSalida pk_read(int fd, void *p, size_t n) { return comprobado(invocarUsuario(2, fd, (uintptr_t)p, n, 0, 0, 0)); }
-tipoResultadoEntradaSalida pk_write(int fd, const void *p, size_t n) { return comprobado(invocarUsuario(1, fd, (uintptr_t)p, n, 0, 0, 0)); }
-int pk_close(int fd) { return comprobado(invocarUsuario(4, fd, 0, 0, 0, 0, 0)); }
-tipoDesfaseArchivo pk_lseek(int fd, tipoDesfaseArchivo offset, int origin) { return comprobado(invocarUsuario(5, fd, offset, origin, 0, 0, 0)); }
-int pk_unlink(const char *path) { return comprobado(invocarUsuario(11, (uintptr_t)path, 0, 0, 0, 0, 0)); }
-int pk_ftruncate(int fd, tipoDesfaseArchivo size) { return comprobado(invocarUsuario(10, fd, size, 0, 0, 0, 0)); }
-int pk_fsync(int fd) { return comprobado(invocarUsuario(12, fd, 0, 0, 0, 0, 0)); }
-int pk_size(int fd) { return comprobado(invocarUsuario(9, fd, 0, 0, 0, 0, 0)); }
-int pk_socket(int domain, int type, int protocol) { return comprobado(invocarUsuario(32, domain, type, protocol, 0, 0, 0)); }
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return comprobado(invocarUsuario(33, fd, (uintptr_t)address, length, 0, 0, 0));
+int pk_open(const char *ruta, int abrirAjustes, ...) { return comprobado(invocarUsuario(3, (uintptr_t)ruta, abrirAjustes, 0, 0, 0, 0)); }
+tipoResultadoEntradaSalida pk_read(int descriptorArchivo, void *posiciónDatos, size_t n) { return comprobado(invocarUsuario(2, descriptorArchivo, (uintptr_t)posiciónDatos, n, 0, 0, 0)); }
+tipoResultadoEntradaSalida pk_write(int descriptorArchivo, const void *posiciónDatos, size_t n) { return comprobado(invocarUsuario(1, descriptorArchivo, (uintptr_t)posiciónDatos, n, 0, 0, 0)); }
+int pk_close(int descriptorArchivo) { return comprobado(invocarUsuario(4, descriptorArchivo, 0, 0, 0, 0, 0)); }
+tipoDesfaseArchivo pk_lseek(int descriptorArchivo, tipoDesfaseArchivo valorDesfase, int posicionarOrigen) { return comprobado(invocarUsuario(5, descriptorArchivo, valorDesfase, posicionarOrigen, 0, 0, 0)); }
+int pk_unlink(const char *ruta) { return comprobado(invocarUsuario(11, (uintptr_t)ruta, 0, 0, 0, 0, 0)); }
+int pk_ftruncate(int descriptorArchivo, tipoDesfaseArchivo tamaño) { return comprobado(invocarUsuario(10, descriptorArchivo, tamaño, 0, 0, 0, 0)); }
+int pk_fsync(int descriptorArchivo) { return comprobado(invocarUsuario(12, descriptorArchivo, 0, 0, 0, 0, 0)); }
+int pk_size(int descriptorArchivo) { return comprobado(invocarUsuario(9, descriptorArchivo, 0, 0, 0, 0, 0)); }
+int pk_socket(int familiaDirección, int modoComunicación, int protocoloTransferencia) { return comprobado(invocarUsuario(32, familiaDirección, modoComunicación, protocoloTransferencia, 0, 0, 0)); }
+int pk_bind(int descriptorArchivo, const struct pk_sockaddr *dirección, pk_socklen_t longitud) {
+    return comprobado(invocarUsuario(33, descriptorArchivo, (uintptr_t)dirección, longitud, 0, 0, 0));
 }
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return comprobado(invocarUsuario(34, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, length));
+intptr_t pk_sendto(int descriptorArchivo, const void *Datos, size_t númeroElementosByte, int ajustes, const struct pk_sockaddr *dirección, pk_socklen_t longitud) {
+    return comprobado(invocarUsuario(34, descriptorArchivo, (uintptr_t)Datos, númeroElementosByte, ajustes, (uintptr_t)dirección, longitud));
 }
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return comprobado(invocarUsuario(35, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, (uintptr_t)length));
+intptr_t pk_recvfrom(int descriptorArchivo, void *Datos, size_t númeroElementosByte, int ajustes, struct pk_sockaddr *dirección, pk_socklen_t *longitud) {
+    return comprobado(invocarUsuario(35, descriptorArchivo, (uintptr_t)Datos, númeroElementosByte, ajustes, (uintptr_t)dirección, (uintptr_t)longitud));
 }
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return comprobado(invocarUsuario(36, fd, (uintptr_t)address, (uintptr_t)length, 0, 0, 0));
+int pk_getsockname(int descriptorArchivo, struct pk_sockaddr *dirección, pk_socklen_t *longitud) {
+    return comprobado(invocarUsuario(36, descriptorArchivo, (uintptr_t)dirección, (uintptr_t)longitud, 0, 0, 0));
 }
-int pk_connect(int fd,const struct pk_sockaddr *address,pk_socklen_t length){return comprobado(invocarUsuario(37,fd,(uintptr_t)address,length,0,0,0));}
-int pk_listen(int fd,int backlog){return comprobado(invocarUsuario(38,fd,backlog,0,0,0,0));}
-int pk_accept(int fd,struct pk_sockaddr *address,pk_socklen_t *length){return comprobado(invocarUsuario(39,fd,(uintptr_t)address,(uintptr_t)length,0,0,0));}
+int pk_connect(int descriptorArchivo,const struct pk_sockaddr *dirección,pk_socklen_t longitud){return comprobado(invocarUsuario(37,descriptorArchivo,(uintptr_t)dirección,longitud,0,0,0));}
+int pk_listen(int descriptorArchivo,int númeroElementosEsperaEnCurso){return comprobado(invocarUsuario(38,descriptorArchivo,númeroElementosEsperaEnCurso,0,0,0,0));}
+int pk_accept(int descriptorArchivo,struct pk_sockaddr *dirección,pk_socklen_t *longitud){return comprobado(invocarUsuario(39,descriptorArchivo,(uintptr_t)dirección,(uintptr_t)longitud,0,0,0));}
 
 /* español 공개 함수의 datosEfectivo EL0 implementación. 구조체는 SVC에서 copiarValor·검증한다. */
 int crearExtremo(int familiaDirección,int modoComunicación,int protocoloTransferencia) {

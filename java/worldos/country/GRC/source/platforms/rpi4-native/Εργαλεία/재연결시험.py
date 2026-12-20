@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배포 자료만으로 LGPL 재연결과 수정한 TinyCC의 πραγματικός_δεδομένα 게스트 실행을 검사한다."""
+"""Κατανομή 자료만으로 LGPL 재연결과 수정한 TinyCC의 πραγματικός_δεδομένα 게스트 실행을 검사한다."""
 import argparse
 import hashlib
 import json
@@ -71,10 +71,10 @@ def Εκτέλεση_2():
                 return κατάσταση_αναμονής(εμφανίζω_τιμή, 처음)
             try:
                 κατάσταση_αναμονής()
-                시험 = '#include <파일규약.h>\n#if JKOROS_RELINK_TEST != 2026\n#error Modified_TinyCC_required\n#endif\nint main(void){const char s[]="LGPL_RELINKED_TINYCC_2026\\n";return εγγράφω_Αρχείο_δεδομένα(1,s,sizeof(s)-1)==sizeof(s)-1?0:1;}\n'.encode()
+                Δοκιμές = '#include <파일규약.h>\n#if JKOROS_RELINK_TEST != 2026\n#error Modified_TinyCC_required\n#endif\nint main(void){const char s[]="LGPL_RELINKED_TINYCC_2026\\n";return εγγράφω_Αρχείο_δεδομένα(1,s,sizeof(s)-1)==sizeof(s)-1?0:1;}\n'.encode()
                 στέλνω('load /relink.c', b'hex> ')
-                for δείκτης_θέσης in range(0, len(시험), 64):
-                    στέλνω(시험[δείκτης_θέσης:δείκτης_θέσης+64].hex(), b'hex> ')
+                for δείκτης_θέσης in range(0, len(Δοκιμές), 64):
+                    στέλνω(Δοκιμές[δείκτης_θέσης:δείκτης_θέσης+64].hex(), b'hex> ')
                 assert b'LOADED' in στέλνω('.')
                 μέτρηση = στέλνω('cc /relink.c -o /relink')
                 assert b'Compiled native ARM64 ELF' in μέτρηση, μέτρηση

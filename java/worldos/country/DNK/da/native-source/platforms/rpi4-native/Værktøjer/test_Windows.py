@@ -34,7 +34,7 @@ def Kør_2():
             기다리기(b'jkoros-native> ',0)
             Shell('terminal');handle_hændelse(.3)
             Shell('mkdir first; cd first; export NAME=one')
-            maile('vi 첫째.py\n'.encode(),b'NORMAL')
+            maile('vi første.py\n'.encode(),b'NORMAL')
             maile('i값 = 21\nprint(VÆRDI * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             afslutte_et_opkald_FORSKYDNING=time.monotonic()+3
@@ -42,22 +42,22 @@ def Kør_2():
             maile(alias_VÆRDI(1),b'TERMINAL FOCUS 2');handle_hændelse(.2)
             assert b'/\r\n' in Shell('pwd')
             Shell('export NAME=two')
-            maile('vi 둘째.txt\n'.encode(),b'NORMAL')
+            maile('vi anden.txt\n'.encode(),b'NORMAL')
             maile('i두 번째 Vindue\n'.encode(),b'INSERT')
             maile(klik_knap(180,12),b'TERMINAL FOCUS 1');handle_hændelse(.2)
             kommando_HYPPIGST();maile(b':wq\r')
             assert b'one:/first' in Shell('echo "$NAME:$PWD"')
-            assert 'VÆRDI = 21\r\nprint(VÆRDI * 2)'.encode() in Shell('cat 첫째.py')
-            KR=Shell('python 첫째.py');assert b'42\r\n' in KR,KR
+            assert 'VÆRDI = 21\r\nprint(VÆRDI * 2)'.encode() in Shell('cat første.py')
+            KR=Shell('python første.py');assert b'42\r\n' in KR,KR
             # Close the first shell with its actual title-bar X; second editor resumes.
             maile(klik_knap(560,63),b'TERMINAL FOCUS 2');handle_hændelse(.2)
             kommando_HYPPIGST();maile(b':wq\r')
             assert b'two:/' in Shell('echo "$NAME:$PWD"')
-            assert '두 번째 Vindue'.encode() in Shell('cat 둘째.txt')
+            assert '두 번째 Vindue'.encode() in Shell('cat anden.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            maile('vi 둘째.txt\n'.encode(),b'NORMAL');maile(b'xu',b'NORMAL')
+            maile('vi anden.txt\n'.encode(),b'NORMAL');maile(b'xu',b'NORMAL')
             maile(b'iX',b'INSERT');kommando_HYPPIGST();maile(b':q\r',b'Unsaved')
-            maile(b':q!\r');assert '두 번째 Vindue'.encode() in Shell('cat 둘째.txt')
+            maile(b':q!\r');assert '두 번째 Vindue'.encode() in Shell('cat anden.txt')
             maile(alias_VÆRDI(1),b'TERMINAL FOCUS 1');handle_hændelse(.2)
             maile(alias_VÆRDI(1),b'TERMINAL FOCUS 3');handle_hændelse(.2)
             maile(alias_VÆRDI(1),b'TERMINAL FOCUS 4');handle_hændelse(.2)

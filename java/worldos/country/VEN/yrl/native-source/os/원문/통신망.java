@@ -11,13 +11,13 @@ public final class 통신망 {
 
     static int 수16(int[] 틀, int 위치) { return (틀[위치] << 8) | 틀[위치 + 1]; }
     static int 수32(int[] 틀, int 위치) { return (수16(틀, 위치) << 16) | 수16(틀, 위치 + 2); }
-    static void 넣기16(int[] 틀, int 위치, int 값) { 틀[위치] = (값 >>> 8) & 255; 틀[위치 + 1] = 값 & 255; }
-    static void 넣기32(int[] 틀, int 위치, int 값) { 넣기16(틀, 위치, 값 >>> 16); 넣기16(틀, 위치 + 2, 값); }
-    static int 합(int[] 틀, int 시작, int 길이, int 값) {
+    static void 넣기16(int[] 틀, int 위치, int Çepí) { 틀[위치] = (Çepí >>> 8) & 255; 틀[위치 + 1] = Çepí & 255; }
+    static void 넣기32(int[] 틀, int 위치, int Çepí) { 넣기16(틀, 위치, Çepí >>> 16); 넣기16(틀, 위치 + 2, Çepí); }
+    static int 합(int[] 틀, int 시작, int 길이, int Çepí) {
         for (int 번호 = 0; 번호 < 길이; 번호 += 2)
-            값 += (틀[시작 + 번호] << 8) | (번호 + 1 < 길이 ? 틀[시작 + 번호 + 1] : 0);
-        while ((값 >>> 16) != 0) 값 = (값 & 65535) + (값 >>> 16);
-        return 값;
+            Çepí += (틀[시작 + 번호] << 8) | (번호 + 1 < 길이 ? 틀[시작 + 번호 + 1] : 0);
+        while ((Çepí >>> 16) != 0) Çepí = (Çepí & 65535) + (Çepí >>> 16);
+        return Çepí;
     }
     static int 가상머리합(int 출발, int 도착, int 길이) {
         return (출발 >>> 16) + (출발 & 65535) + (도착 >>> 16) + (도착 & 65535) + 17 + 길이;
@@ -140,9 +140,9 @@ public final class 통신망 {
         int 다음 = (주소 & 망경계) == (내주소 & 망경계) ? 주소 : 관문;
         if (다음 == 찾은주소) return 0;
         찾을주소 = 다음;
-        int 시작 = 장치.밀리초(), 다음요청 = 시작;
-        while (장치.밀리초() - 시작 < 1000) {
-            if (장치.밀리초() - 다음요청 >= 0) { 주소요청(다음); 다음요청 += 300; }
+        int 시작 = 장치.mirisegũdu_ita(), 다음요청 = 시작;
+        while (장치.mirisegũdu_ita() - 시작 < 1000) {
+            if (장치.mirisegũdu_ita() - 다음요청 >= 0) { 주소요청(다음); 다음요청 += 300; }
             확인();
             if (찾은주소 == 다음) return 0;
             장치.잠시양보();
@@ -173,7 +173,7 @@ public final class 통신망 {
     static int 받기(int 손잡이, int[] 자료, int 용량, int 제한) {
         int 칸 = 번호(손잡이);
         if (칸 < 0) return -9;
-        int 시작 = 장치.밀리초();
+        int 시작 = 장치.mirisegũdu_ita();
         while (true) {
             확인();
             int 길이 = 받은길이[칸];
@@ -184,7 +184,7 @@ public final class 통신망 {
                 return 길이;
             }
             if (제한 == 0) return -11;
-            if (장치.밀리초() - 시작 >= 제한) return -110;
+            if (장치.mirisegũdu_ita() - 시작 >= 제한) return -110;
             장치.잠시양보();
         }
     }

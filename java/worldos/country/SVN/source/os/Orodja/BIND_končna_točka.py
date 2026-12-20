@@ -11,7 +11,7 @@ def BIND_končna_točka():
     razčlenjevati_VALUE.add_argument('files', nargs='+', help='Ime=ELF경로')
     parameter_argument = razčlenjevati_VALUE.parse_args()
     if len(parameter_argument.files) > 32:
-        razčlenjevati_VALUE.error('aplikacija_f5044b9b 최대 32개')
+        razčlenjevati_VALUE.error('aplikacija_f5044b9b Maximum 32개')
     항목들 = []
     이름들 = set()
     for vnos_VALUE in parameter_argument.files:

@@ -2,6 +2,6 @@
 public class ÇıktıÖrneği {
     public static void çalıştır() {
         Türkçe.Öz.metinÇıktısı.yazma_hat("JAVA metinÇıktısı: Merhaba 😀");
-        Türkçe.Öz.metinÇıktısı.수쓰기(6 * 7);
+        Türkçe.Öz.metinÇıktısı.sayıYaz(6 * 7);
     }
 }

@@ -1,4 +1,4 @@
-"""LGPL libassh와 MIT BearSSL을 각각 보존하여 재연결 가능한 정적 묶음을 만든다."""
+"""LGPL libassh와 MIT BearSSL을 각각 보존하여 재연결 가능한 Statinė 묶음을 만든다."""
 from pathlib import Path
 import json
 import tempfile
@@ -22,10 +22,10 @@ def kurti_nuotolinis(Project_šaknis, kompiliatorius_įrankis, Archyvas_įrankis
     Argumentai = Nustatymai + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', Project_šaknis / 'nuotolinis_VALUE', '-I', Išvestis, '-I', saugus_apvalkalas,
                     '-I', slaptažodis_VALUE / 'inc', '-I', slaptažodis_VALUE / 'src', '-isystem', '/usr/include/newlib']
-    def BIND_dalyvis(Pavadinimas_2, kelias_Sąrašas, 접두):
+    def BIND_dalyvis(Pavadinimas_2, kelias_Sąrašas, Priešdėlis):
         목적들 = []
         for KELIAS in kelias_Sąrašas:
-            vieta_VALUE = Išvestis / (접두 + KELIAS.stem + '.o')
+            vieta_VALUE = Išvestis / (Priešdėlis + KELIAS.stem + '.o')
             Vykdyti_komanda([kompiliatorius_įrankis] + Argumentai + ['-c', KELIAS, '-o', vieta_VALUE])
             목적들.append(vieta_VALUE)
         with tempfile.TemporaryDirectory(dir=str(Išvestis)) as 임시:

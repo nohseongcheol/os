@@ -6,35 +6,35 @@ public final class Inethiwekhi_Izixhobo {
     private Inethiwekhi_Izixhobo() {
     }
 
-    public static int 큰순서짧은정수(byte[] iingcombolo, int 위치) {
-        범위확인(iingcombolo, 위치, 2);
-        return ((iingcombolo[위치] & 0xff) << 8) | (iingcombolo[위치 + 1] & 0xff);
+    public static int 큰순서짧은정수(byte[] iingcombolo, int Indawo) {
+        범위확인(iingcombolo, Indawo, 2);
+        return ((iingcombolo[Indawo] & 0xff) << 8) | (iingcombolo[Indawo + 1] & 0xff);
     }
 
-    public static long 큰순서정수(byte[] iingcombolo, int 위치) {
-        범위확인(iingcombolo, 위치, 4);
-        return ((long) (iingcombolo[위치] & 0xff) << 24)
-                | ((long) (iingcombolo[위치 + 1] & 0xff) << 16)
-                | ((long) (iingcombolo[위치 + 2] & 0xff) << 8)
-                | (iingcombolo[위치 + 3] & 0xffL);
+    public static long 큰순서정수(byte[] iingcombolo, int Indawo) {
+        범위확인(iingcombolo, Indawo, 4);
+        return ((long) (iingcombolo[Indawo] & 0xff) << 24)
+                | ((long) (iingcombolo[Indawo + 1] & 0xff) << 16)
+                | ((long) (iingcombolo[Indawo + 2] & 0xff) << 8)
+                | (iingcombolo[Indawo + 3] & 0xffL);
     }
 
     public static int 인터넷검사합(byte[] iingcombolo, int Phumeza, int ubude_ixabiso) {
         범위확인(iingcombolo, Phumeza, ubude_ixabiso);
-        long 합 = 0;
+        long Isixa_esipheleleyo = 0;
         int 끝 = Phumeza + ubude_ixabiso;
-        int 위치 = Phumeza;
-        while (위치 + 1 < 끝) {
-            합 += 큰순서짧은정수(iingcombolo, 위치);
-            위치 += 2;
+        int Indawo = Phumeza;
+        while (Indawo + 1 < 끝) {
+            Isixa_esipheleleyo += 큰순서짧은정수(iingcombolo, Indawo);
+            Indawo += 2;
         }
-        if (위치 < 끝) {
-            합 += (iingcombolo[위치] & 0xff) << 8;
+        if (Indawo < 끝) {
+            Isixa_esipheleleyo += (iingcombolo[Indawo] & 0xff) << 8;
         }
-        while ((합 >>> 16) != 0) {
-            합 = (합 & 0xffff) + (합 >>> 16);
+        while ((Isixa_esipheleleyo >>> 16) != 0) {
+            Isixa_esipheleleyo = (Isixa_esipheleleyo & 0xffff) + (Isixa_esipheleleyo >>> 16);
         }
-        return (int) (~합) & 0xffff;
+        return (int) (~Isixa_esipheleleyo) & 0xffff;
     }
 
     public static boolean 이더넷틀인가(byte[] iingcombolo) {
@@ -48,13 +48,13 @@ public final class Inethiwekhi_Izixhobo {
         return 큰순서짧은정수(iingcombolo, 12);
     }
 
-    public static boolean 상호통신망규약사판인가(byte[] iingcombolo, int 위치) {
-        if (iingcombolo == null || 위치 < 0 || iingcombolo.length - 위치 < 20) {
+    public static boolean 상호통신망규약사판인가(byte[] iingcombolo, int Indawo) {
+        if (iingcombolo == null || Indawo < 0 || iingcombolo.length - Indawo < 20) {
             return false;
         }
-        int inguqulelo_ixabiso = (iingcombolo[위치] >>> 4) & 0xf;
-        int Iheda_ubude = (iingcombolo[위치] & 0xf) * 4;
-        return inguqulelo_ixabiso == 4 && Iheda_ubude >= 20 && iingcombolo.length - 위치 >= Iheda_ubude;
+        int inguqulelo_ixabiso = (iingcombolo[Indawo] >>> 4) & 0xf;
+        int Iheda_ubude = (iingcombolo[Indawo] & 0xf) * 4;
+        return inguqulelo_ixabiso == 4 && Iheda_ubude >= 20 && iingcombolo.length - Indawo >= Iheda_ubude;
     }
 
     private static void 범위확인(byte[] iingcombolo, int Phumeza, int ubude_ixabiso) {

@@ -64,12 +64,12 @@ def လုပ်ဆောင်():
             အရွေ့တန်ဖိုး=len(대화기록); 글자입력('clear\necho "VNC 한글 ဝင်ဒေတာ 😀"\n'); 까지('VNC 한글 ဝင်ဒေတာ 😀\r\n'.encode(),အရွေ့တန်ဖိုး)
             အရွေ့တန်ဖိုး=len(대화기록); 누름값(0xffe3); 누름값(ord('u')); 누름값(ord('u'),False); 누름값(0xffe3,False); 글자입력('echo CONTROL_OK\n'); 까지(b'\r\nCONTROL_OK\r\n',အရွေ့တန်ဖိုး)
             # A shared clipboard is not a paste command. Require explicit Ctrl+Shift+V.
-            붙임판='echo "붙여넣기 ဖြစ်သောအပြည့်အစုံ"\n'.encode(); အရွေ့တန်ဖိုး=len(대화기록)
+            붙임판='echo "ပွားယူပါ ဖြစ်သောအပြည့်အစုံ"\n'.encode(); အရွေ့တန်ဖိုး=len(대화기록)
             လက်ခံစက်.sendall(struct.pack('>B3xI',6,len(붙임판))+붙임판)
             for ဖြစ်ရပ်,_ in 준비살피미.select(.15):
                 ဒေတာအတုံး=ဖြစ်ရပ်.fileobj.read(4096)
                 if ဒေတာအတုံး: 대화기록.extend(ဒေတာအတုံး)
-            assert '붙여넣기 ဖြစ်သောအပြည့်အစုံ'.encode() not in 대화기록[အရွေ့တန်ဖိုး:]
+            assert 'ပွားယူပါ ဖြစ်သောအပြည့်အစုံ'.encode() not in 대화기록[အရွေ့တန်ဖိုး:]
             누름값(0xffe3); 누름값(0xffe1); 누름값(ord('v')); 누름값(ord('v'),False); 누름값(0xffe1,False); 누름값(0xffe3,False)
             # The prompt follows the guest's terminal redraw after command completion.
             까지('\r\n붙여넣기 ဖြစ်သောအပြည့်အစုံ\r\njkoros-native> '.encode(),အရွေ့တန်ဖိုး)

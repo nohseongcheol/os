@@ -5,28 +5,28 @@ import java.awt.event.*;
 
 public class 그래픽입력시험 {
     private static boolean 키입력, 누름;
-    private static JFrame 창;
+    private static JFrame Wokno;
 
     private static void 확인() {
         if (키입력 && 누름) {
             System.out.println("JKOROS_VNC_INPUT_PASS");
-            창.dispose();
+            Wokno.dispose();
             try {
                 Class.forName("인사").getMethod("main", String[].class)
                         .invoke(null, (Object) new String[0]);
                 SwingUtilities.invokeLater(() -> {
-                    for (Window 대상 : Window.getWindows()) {
-                        if (대상 instanceof JFrame && 대상.isVisible()
-                                && ((JFrame) 대상).getTitle().equals("다국어 인사")) {
-                            대상.toFront();
+                    for (Window Cel : Window.getWindows()) {
+                        if (Cel instanceof JFrame && Cel.isVisible()
+                                && ((JFrame) Cel).getTitle().equals("다국어 인사")) {
+                            Cel.toFront();
                             new Thread(() -> {
                                 try {
-                                    Robot 동기화 = new Robot();
-                                    동기화.waitForIdle();
+                                    Robot Synchronizěrowaś = new Robot();
+                                    Synchronizěrowaś.waitForIdle();
                                     Thread.sleep(500);
                                     System.out.println("JKOROS_GREETING_VISIBLE");
-                                } catch (Exception 오류) {
-                                    throw new RuntimeException(오류);
+                                } catch (Exception Zmólka) {
+                                    throw new RuntimeException(Zmólka);
                                 }
                             }).start();
                             return;
@@ -34,8 +34,8 @@ public class 그래픽입력시험 {
                     }
                     throw new AssertionError("인사 창이 표시되지 않았습니다");
                 });
-            } catch (Exception 오류) {
-                throw new RuntimeException(오류);
+            } catch (Exception Zmólka) {
+                throw new RuntimeException(Zmólka);
             }
         }
     }
@@ -43,25 +43,25 @@ public class 그래픽입력시험 {
     public static void main(String[] 인수) throws Exception {
         if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 화면 없음");
         SwingUtilities.invokeAndWait(() -> {
-            창 = new JFrame("QEMU 키보드·마우스 시험");
-            JButton 단추 = new JButton("한글 화면 · 이 단추를 누르고 K를 입력");
+            Wokno = new JFrame("QEMU 키보드·마우스 시험");
+            JButton 단추 = new JButton("한글 화면 · 이 단추를 누르고 K를 Zapódaśe");
             단추.addActionListener(사건 -> { 누름 = true; 확인(); });
-            창.getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
+            Wokno.getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
                     .put(KeyStroke.getKeyStroke('k'), "키시험");
-            창.getRootPane().getActionMap().put("키시험", new AbstractAction() {
+            Wokno.getRootPane().getActionMap().put("키시험", new AbstractAction() {
                 public void actionPerformed(ActionEvent 사건) { 키입력 = true; 확인(); }
             });
-            창.add(단추);
-            창.setSize(600, 180);
-            창.setLocation(120, 120);
-            창.setAlwaysOnTop(true);
-            창.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-            창.setVisible(true);
-            창.toFront();
+            Wokno.add(단추);
+            Wokno.setSize(600, 180);
+            Wokno.setLocation(120, 120);
+            Wokno.setAlwaysOnTop(true);
+            Wokno.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            Wokno.setVisible(true);
+            Wokno.toFront();
             Timer 준비 = new Timer(750, 사건 -> {
-                Point 위치 = 단추.getLocationOnScreen();
-                System.out.println("JKOROS_GUI_READY " + (위치.x + 단추.getWidth() / 2)
-                        + " " + (위치.y + 단추.getHeight() / 2));
+                Point Pozicija = 단추.getLocationOnScreen();
+                System.out.println("JKOROS_GUI_READY " + (Pozicija.x + 단추.getWidth() / 2)
+                        + " " + (Pozicija.y + 단추.getHeight() / 2));
             });
             준비.setRepeats(false);
             준비.start();

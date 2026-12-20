@@ -22,15 +22,15 @@ char *strstr(const char*Zare_Tarin_bayani,const char*터미널항목){size_t 개
 int memcmp(const void*첫째값,const void*둘째값,size_t 개수){const unsigned char*gamayyar_x=첫째값,*Maɓallin_Y_Mai_tsarawa=둘째값;while(개수--){if(*gamayyar_x!=*Maɓallin_Y_Mai_tsarawa)return *gamayyar_x-*Maɓallin_Y_Mai_tsarawa;gamayyar_x++;Maɓallin_Y_Mai_tsarawa++;}return 0;}
 void *memmove(void*Zangon_ƙarshe_Tarin_bayani,const void*Zare_Tarin_bayani,size_t 개수){unsigned char*gamayyar_x=Zangon_ƙarshe_Tarin_bayani;const unsigned char*Maɓallin_Y_Mai_tsarawa=Zare_Tarin_bayani;if(gamayyar_x<Maɓallin_Y_Mai_tsarawa){for(size_t 순번=0;순번<개수;순번++)gamayyar_x[순번]=Maɓallin_Y_Mai_tsarawa[순번];}else while(개수){개수--;gamayyar_x[개수]=Maɓallin_Y_Mai_tsarawa[개수];}return Zangon_ƙarshe_Tarin_bayani;}
 static unsigned char rarrabawa_Fage[6*1024*1024] __attribute__((aligned(16)));
-typedef struct Tarin_bayani_bulo {size_t Girma;struct Tarin_bayani_bulo*다음;int 남은공간;int 채울크기;uint64_t saitin_bai_daya_darasi;} Tarin_bayani_bulo;
+typedef struct Tarin_bayani_bulo {size_t Girma;struct Tarin_bayani_bulo*Na_gaba;int 남은공간;int 채울크기;uint64_t saitin_bai_daya_darasi;} Tarin_bayani_bulo;
 static Tarin_bayani_bulo *첫항목;
-void free(void*자료위치){if(!자료위치)return;Tarin_bayani_bulo*둘째값=(Tarin_bayani_bulo*)자료위치-1;둘째값->남은공간=1;for(Tarin_bayani_bulo*다음위치=첫항목;다음위치&&다음위치->다음;){if(다음위치->남은공간&&다음위치->다음->남은공간){다음위치->Girma+=sizeof(Tarin_bayani_bulo)+다음위치->다음->Girma;다음위치->다음=다음위치->다음->다음;}else 다음위치=다음위치->다음;}}
+void free(void*자료위치){if(!자료위치)return;Tarin_bayani_bulo*둘째값=(Tarin_bayani_bulo*)자료위치-1;둘째값->남은공간=1;for(Tarin_bayani_bulo*다음위치=첫항목;다음위치&&다음위치->Na_gaba;){if(다음위치->남은공간&&다음위치->Na_gaba->남은공간){다음위치->Girma+=sizeof(Tarin_bayani_bulo)+다음위치->Na_gaba->Girma;다음위치->Na_gaba=다음위치->Na_gaba->Na_gaba;}else 다음위치=다음위치->Na_gaba;}}
 void *realloc(void*자료위치,size_t 개수){
     if(!개수){free(자료위치);return 0;}if(개수>sizeof(rarrabawa_Fage)-sizeof(Tarin_bayani_bulo))return 0;개수=(개수+15)&~(size_t)15;
-    if(!첫항목){첫항목=(Tarin_bayani_bulo*)rarrabawa_Fage;첫항목->Girma=sizeof(rarrabawa_Fage)-sizeof(Tarin_bayani_bulo);첫항목->남은공간=1;첫항목->다음=0;}
+    if(!첫항목){첫항목=(Tarin_bayani_bulo*)rarrabawa_Fage;첫항목->Girma=sizeof(rarrabawa_Fage)-sizeof(Tarin_bayani_bulo);첫항목->남은공간=1;첫항목->Na_gaba=0;}
     Tarin_bayani_bulo*이전=자료위치?(Tarin_bayani_bulo*)자료위치-1:0;if(이전&&이전->Girma>=개수)return 자료위치;
-    for(Tarin_bayani_bulo*둘째값=첫항목;둘째값;둘째값=둘째값->다음)if(둘째값->남은공간&&둘째값->Girma>=개수){
-        if(둘째값->Girma>=개수+sizeof(Tarin_bayani_bulo)+16){Tarin_bayani_bulo*나머지부분=(Tarin_bayani_bulo*)((unsigned char*)(둘째값+1)+개수);나머지부분->Girma=둘째값->Girma-개수-sizeof(Tarin_bayani_bulo);나머지부분->다음=둘째값->다음;나머지부분->남은공간=1;둘째값->다음=나머지부분;둘째값->Girma=개수;}
+    for(Tarin_bayani_bulo*둘째값=첫항목;둘째값;둘째값=둘째값->Na_gaba)if(둘째값->남은공간&&둘째값->Girma>=개수){
+        if(둘째값->Girma>=개수+sizeof(Tarin_bayani_bulo)+16){Tarin_bayani_bulo*나머지부분=(Tarin_bayani_bulo*)((unsigned char*)(둘째값+1)+개수);나머지부분->Girma=둘째값->Girma-개수-sizeof(Tarin_bayani_bulo);나머지부분->Na_gaba=둘째값->Na_gaba;나머지부분->남은공간=1;둘째값->Na_gaba=나머지부분;둘째값->Girma=개수;}
         둘째값->남은공간=0;void*반환값=둘째값+1;if(이전){memcpy(반환값,자료위치,이전->Girma);free(자료위치);}return 반환값;
     }Kuskure=12;return 0;
 }
@@ -52,7 +52,7 @@ long double strtold(const char*Zare_Tarin_bayani,char**Ƙarshe_Sassautawa){
     for(;;){int Lambar_sirrin_harafi=*Zare_Tarin_bayani,Zangon_ƙarshe_Tarin_bayani=Lambar_sirrin_harafi>='0'&&Lambar_sirrin_harafi<='9'?Lambar_sirrin_harafi-'0':Lambar_sirrin_harafi>='a'&&Lambar_sirrin_harafi<='f'?Lambar_sirrin_harafi-'a'+10:Lambar_sirrin_harafi>='A'&&Lambar_sirrin_harafi<='F'?Lambar_sirrin_harafi-'A'+10:99;
         if(Lambar_sirrin_harafi=='.'&&!소수부){소수부=1;Zare_Tarin_bayani++;continue;}if(Zangon_ƙarshe_Tarin_bayani>=Bi_bango_Daraja)break;하나라도=1;Zare_Tarin_bayani++;임시값=임시값*Bi_bango_Daraja+Zangon_ƙarshe_Tarin_bayani;if(소수부)Sikeli*=Bi_bango_Daraja;
     }임시값/=Sikeli;
-    if((Bi_bango_Daraja==10&&(*Zare_Tarin_bayani=='e'||*Zare_Tarin_bayani=='E'))||(Bi_bango_Daraja==16&&(*Zare_Tarin_bayani=='p'||*Zare_Tarin_bayani=='P'))){const char*Nuna_Daraja=Zare_Tarin_bayani++;int 빼기=0;if(*Zare_Tarin_bayani=='-'||*Zare_Tarin_bayani=='+')빼기=*Zare_Tarin_bayani++=='-';int 개수=0,항목수=0;while(*Zare_Tarin_bayani>='0'&&*Zare_Tarin_bayani<='9'){항목수++;if(개수<20000)개수=개수*10+*Zare_Tarin_bayani-'0';Zare_Tarin_bayani++;}if(!항목수)Zare_Tarin_bayani=Nuna_Daraja;else{long double 배율=Bi_bango_Daraja==16?2:10;while(개수-->0&&개수<200000)임시값=빼기?임시값/배율:임시값*배율;}}
+    if((Bi_bango_Daraja==10&&(*Zare_Tarin_bayani=='e'||*Zare_Tarin_bayani=='E'))||(Bi_bango_Daraja==16&&(*Zare_Tarin_bayani=='p'||*Zare_Tarin_bayani=='P'))){const char*Nuna_Daraja=Zare_Tarin_bayani++;int deɓewa=0;if(*Zare_Tarin_bayani=='-'||*Zare_Tarin_bayani=='+')deɓewa=*Zare_Tarin_bayani++=='-';int 개수=0,항목수=0;while(*Zare_Tarin_bayani>='0'&&*Zare_Tarin_bayani<='9'){항목수++;if(개수<20000)개수=개수*10+*Zare_Tarin_bayani-'0';Zare_Tarin_bayani++;}if(!항목수)Zare_Tarin_bayani=Nuna_Daraja;else{long double 배율=Bi_bango_Daraja==16?2:10;while(개수-->0&&개수<200000)임시값=deɓewa?임시값/배율:임시값*배율;}}
     if(Ƙarshe_Sassautawa)*Ƙarshe_Sassautawa=(char*)(하나라도?Zare_Tarin_bayani:Fara_Sassautawa);return 음수여부?-임시값:임시값;
 }
 double strtod(const char*Zare_Tarin_bayani,char**보조항목){return (double)strtold(Zare_Tarin_bayani,보조항목);}float strtof(const char*Zare_Tarin_bayani,char**보조항목){return (float)strtold(Zare_Tarin_bayani,보조항목);}
@@ -127,3 +127,5 @@ int sprintf(char*결과자료,const char*Fayil_Mashigar_bayanai,...){va_list 첫
 int vfprintf(FILE*watsuwa_Daraja,const char*Fayil_Mashigar_bayanai,va_list 첫째값){char 둘째값[2048];int 개수=vsnprintf(둘째값,sizeof(둘째값),Fayil_Mashigar_bayanai,첫째값);if(개수>2047)개수=2047;return fwrite(둘째값,1,개수,watsuwa_Daraja)==(size_t)개수?개수:-1;}
 int fprintf(FILE*watsuwa_Daraja,const char*Fayil_Mashigar_bayanai,...){va_list 첫째값;va_start(첫째값,Fayil_Mashigar_bayanai);int 반환값=vfprintf(watsuwa_Daraja,Fayil_Mashigar_bayanai,첫째값);va_end(첫째값);return 반환값;}
 int printf(const char*Fayil_Mashigar_bayanai,...){va_list 첫째값;va_start(첫째값,Fayil_Mashigar_bayanai);int 반환값=vfprintf(stdout,Fayil_Mashigar_bayanai,첫째값);va_end(첫째값);return 반환값;}
+
+extern __typeof__(시언어출력) cc_output __attribute__((alias("시언어출력")));

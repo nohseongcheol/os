@@ -4,7 +4,7 @@ package slovenščina.lastno;
 public final class 문자 {
     public static int bajt_COUNT(byte[] podatki) { return podatki.length; }
     private 문자() {}
-    public static int 길이(String Besedilo) { return Besedilo.length(); }
+    public static int dolžina(String Besedilo) { return Besedilo.length(); }
     public static boolean 같음(String sprednja_VALUE, String ZAJ_VALUE) { return sprednja_VALUE == null ? ZAJ_VALUE == null : sprednja_VALUE.equals(ZAJ_VALUE); }
     public static String prilepiti_SMS(String sprednja_VALUE, String ZAJ_VALUE) { return sprednja_VALUE.concat(ZAJ_VALUE); }
     public static String rezati_VALUE(String Besedilo, int Zaženi, int 끝) { return Besedilo.substring(Zaženi, 끝); }
@@ -37,10 +37,10 @@ public final class 문자 {
         for (int Loop_INDEX = 0; Loop_INDEX < bajt_VALUE.length;) {
             int koda_znaka = bajt_VALUE[Loop_INDEX++] & 255, 수 = koda_znaka < 128 ? 0 : koda_znaka >= 194 && koda_znaka < 224 ? 1 : koda_znaka >= 224 && koda_znaka < 240 ? 2 : koda_znaka >= 240 && koda_znaka <= 244 ? 3 : -1;
             if (수 < 0 || bajt_VALUE.length - Loop_INDEX < 수) throw new neveljaven_argument_izjema("잘못된 UTF-8");
-            int 최소 = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
+            int Minimum = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
             if (수 > 0) koda_znaka &= (1 << (6 - 수)) - 1;
             for (int notranje_položaj = 0; notranje_položaj < 수; notranje_položaj++) { int ZAJ_VALUE = bajt_VALUE[Loop_INDEX++] & 255; if ((ZAJ_VALUE & 192) != 128) throw new neveljaven_argument_izjema("잘못된 UTF-8"); koda_znaka = koda_znaka << 6 | ZAJ_VALUE & 63; }
-            if (koda_znaka < 최소 || koda_znaka > 0x10ffff || koda_znaka >= 0xd800 && koda_znaka <= 0xdfff) throw new neveljaven_argument_izjema("잘못된 UTF-8");
+            if (koda_znaka < Minimum || koda_znaka > 0x10ffff || koda_znaka >= 0xd800 && koda_znaka <= 0xdfff) throw new neveljaven_argument_izjema("잘못된 UTF-8");
             if (koda_znaka < 65536) REZULTAT.append((char)koda_znaka);
             else { koda_znaka -= 65536; REZULTAT.append((char)(0xd800 | koda_znaka >> 10)); REZULTAT.append((char)(0xdc00 | koda_znaka & 1023)); }
         }

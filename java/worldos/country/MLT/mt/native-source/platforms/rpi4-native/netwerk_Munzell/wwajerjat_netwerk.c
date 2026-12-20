@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[Loop_COUNT][bafer_daqqas];
     unsigned char bagħat[Loop_COUNT][bafer_daqqas];
     uint16_t 소비, 생산;
-    int 물리주소, Ħejji, 속도;
+    int 물리주소, Ħejji, veloċità;
     uint32_t 집계[5];
     uintptr_t vverifika_Li_Jmiss_element;
 } wwajerjat_VALUE __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *mowbajl_VALUE) {
         물리읽기(BRGPHY_MII_BMSR);
         int stat_VALUE = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned metodu_MODE = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = metodu_MODE == 7 ? 1000 : metodu_MODE == 5 ? 100 : metodu_MODE == 2 ? 10 : 0;
-        wwajerjat_VALUE.속도 = stat_VALUE >= 0 && (stat_VALUE & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (wwajerjat_VALUE.속도) {
+        int veloċità = metodu_MODE == 7 ? 1000 : metodu_MODE == 5 ? 100 : metodu_MODE == 2 ? 10 : 0;
+        wwajerjat_VALUE.veloċità = stat_VALUE >= 0 && (stat_VALUE & BRGPHY_BMSR_LINK) ? veloċità : 0;
+        if (wwajerjat_VALUE.veloċità) {
             uint32_t Settings = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Settings &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Settings | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Settings = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Settings | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Settings | (veloċità == 1000 ? GENET_UMAC_CMD_SPEED_1000 : veloċità == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(mowbajl_VALUE)) netif_set_link_up(mowbajl_VALUE);
         } else if (netif_is_link_up(mowbajl_VALUE)) netif_set_link_down(mowbajl_VALUE);
     }
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *mowbajl_VALUE) {
     }
 }
 uint32_t 유선망집계(unsigned entrata_VALUE) {
-    return entrata_VALUE < 5 ? wwajerjat_VALUE.집계[entrata_VALUE] : entrata_VALUE == 5 ? wwajerjat_VALUE.속도 : entrata_VALUE == 6 ? wwajerjat_VALUE.Ħejji : 0;
+    return entrata_VALUE < 5 ? wwajerjat_VALUE.집계[entrata_VALUE] : entrata_VALUE == 5 ? wwajerjat_VALUE.veloċità : entrata_VALUE == 6 ? wwajerjat_VALUE.Ħejji : 0;
 }

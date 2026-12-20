@@ -30,7 +30,7 @@ def Գործարկել():
     if անվանակարգ_արժեք not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         인수해석기.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(արգումենտ_ԶԱՆԳՎԱԾ.arguments) > 7 or any(len(տող_տվյալ.encode('utf-8')) > 255 or '\n' in տող_տվյալ or '\r' in տող_տվյալ for տող_տվյալ in արգումենտ_ԶԱՆԳՎԱԾ.arguments):
-        인수해석기.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        인수해석기.error('인수는 Մաքսիմում 7개, 각각 UTF-8 255바이트 이하입니다.')
     Ընտրանքներ = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if արգումենտ_ԶԱՆԳՎԱԾ.vnc: Ընտրանքներ += ['-vnc', արգումենտ_ԶԱՆԳՎԱԾ.vnc]
     Գործընթաց = subprocess.Popen(Հրահանգ() + Ընտրանքներ, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -64,7 +64,7 @@ def Գործարկել():
         նիշք_Ցուցակ = [(개수, նպատակակետ_տվյալ) for 개수, նպատակակետ_տվյալ in նիշք_Ցուցակ if 개수 != Անուն] + [(Անուն, տվյալ)]
         for վերբեռնել_անուն, վերբեռնել_տվյալ in նիշք_Ցուցակ:
             if len(վերբեռնել_տվյալ) > 16384 or len(վերբեռնել_անուն.encode('utf-8')) > 63 or '\n' in վերբեռնել_անուն or '\r' in վերբեռնել_անուն:
-                raise ValueError('추가 파일의 Անուն/Չափս 제한 초과: ' + վերբեռնել_անուն)
+                raise ValueError('추가 파일의 Անուն/Չափս Սահմանափակում 초과: ' + վերբեռնել_անուն)
             ուղարկել('load ' + shlex.quote(վերբեռնել_անուն), b'hex> ')
             for 순번 in range(0, len(վերբեռնել_տվյալ), 64): ուղարկել(վերբեռնել_տվյալ[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in ուղարկել('.'): raise RuntimeError('upload failed: ' + վերբեռնել_անուն)

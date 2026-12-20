@@ -38,5 +38,171 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "도구": "Iyaya",
+      "취소": "Sasamaki",
+      "둘": "rua",
+      "색": "roka",
+      "암호": "Vosanicuru",
+      "언어": "vosa",
+      "오른쪽": "i_matau",
+      "왼쪽": "i_mawī",
+      "정수": "integer",
+      "초": "sekodi",
+      "하나": "dua",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_vosa"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "도구": [
+      "Iyaya",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "rua",
+      "wikt/two",
+      {
+        "comparative_evidence": {
+          "etymon_id": "30558",
+          "form": "*duSa",
+          "language": "PAN",
+          "reference": "https://github.com/lexibank/acd/blob/16085f25f14b43878d3d84d484ee1092f9e40335/cldf/cognatesets.csv",
+          "relation": "cognate in reconstructed set"
+        },
+        "entry_language": "Fijian",
+        "form": "*rua",
+        "language": "poz-oce-pro",
+        "relation": "inherited"
+      }
+    ],
+    "색": [
+      "roka",
+      "wd/Q1075"
+    ],
+    "암호": [
+      "Vosanicuru",
+      "wd/Q161157"
+    ],
+    "언어": [
+      "vosa",
+      "wikt/language"
+    ],
+    "오른쪽": [
+      "i matau",
+      "panlex/207/fij-000/199"
+    ],
+    "왼쪽": [
+      "i mawī",
+      "wikt/left"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정수": [
+      "integer",
+      "wd/Q12503"
+    ],
+    "초": [
+      "sekodi",
+      "wd/Q11574"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "dua",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wd/Q161157": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q161157.json",
+      "revision": 2559673531
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_vosa",
+      "subject_role": "언어",
+      "attestation": [
+        "vosa",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (thola_inkomba==10) return "poweroff";
         return "help";
     }
-    static String 설명(int thola_inkomba) {
+    static String Ukulanda(int thola_inkomba) {
         if (thola_inkomba==0) return "IPv4 settings: address, netmask, gateway";
         if (thola_inkomba==1) return "IPv4 interface and route tools";
         if (thola_inkomba==2) return "ICMP echo and round-trip time";

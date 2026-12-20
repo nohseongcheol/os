@@ -8,36 +8,36 @@ import java.util.Map;
 
 /** engos FAT Okuma 계층과 같은 Okuma 전용 dosya 저장소의 관리 모델이다. */
 public final class dosya_sistemi {
-    static final class 열린파일 {
+    static final class açılanDosya {
         final byte[] veri;
         int konum;
         int Başvuru_BAĞ_DEĞ_SAY = 1;
 
-        열린파일(byte[] veri) {
+        açılanDosya(byte[] veri) {
             this.veri = veri;
         }
     }
 
-    private final Map<String, byte[]> 파일들 = new LinkedHashMap<String, byte[]>();
+    private final Map<String, byte[]> dosyaGirdileri = new LinkedHashMap<String, byte[]>();
 
     public void Ekleme_Dosya(String İsim, byte[] veri) {
-        파일들.put(kurallı_ad(İsim), Arrays.copyOf(veri, veri.length));
+        dosyaGirdileri.put(kurallı_ad(İsim), Arrays.copyOf(veri, veri.length));
     }
 
-    열린파일 Aç(String İsim) {
-        byte[] veri = 파일들.get(kurallı_ad(İsim));
+    açılanDosya Aç(String İsim) {
+        byte[] veri = dosyaGirdileri.get(kurallı_ad(İsim));
         if (veri == null) {
             return null;
         }
-        return new 열린파일(veri);
+        return new açılanDosya(veri);
     }
 
-    public boolean 존재함(String İsim) {
-        return 파일들.containsKey(kurallı_ad(İsim));
+    public boolean varlıkDeğeri(String İsim) {
+        return dosyaGirdileri.containsKey(kurallı_ad(İsim));
     }
 
     public Dosya_bilgi msinfo32_exe(String İsim) {
-        byte[] veri = 파일들.get(kurallı_ad(İsim));
+        byte[] veri = dosyaGirdileri.get(kurallı_ad(İsim));
         if (veri == null) {
             return null;
         }

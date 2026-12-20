@@ -22,10 +22,10 @@ def Изврши_2():
     анализатор_48ee4b1b=argparse.ArgumentParser();анализатор_48ee4b1b.add_argument('--edition',type=Path);анализатор_48ee4b1b.add_argument('--output',type=Path);анализатор_48ee4b1b.add_argument('--poweroff-only',action='store_true');Аргументи=анализатор_48ee4b1b.parse_args()
     Project_корен=Path(__file__).resolve().parents[1];Подесувања={};име_табела={}
     if Аргументи.edition:
-        나라=Аргументи.edition.resolve();Подесувања=json.loads((나라/'native.json').read_text());име_табела=Подесувања['identifiers'];Project_корен=나라/Подесувања['source']/Подесувања['native']
+        земја=Аргументи.edition.resolve();Подесувања=json.loads((земја/'native.json').read_text());име_табела=Подесувања['identifiers'];Project_корен=земја/Подесувања['source']/Подесувања['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        вдоми=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(земја/'native-edition.py'),'check'])
+        вдоми=земја/'host/qemu'
         if вдоми.is_file():os.environ['QEMU_AARCH64']=str(вдоми)
     Алатки=Project_корен/Path(Подесувања.get('runner','Алатки/Изврши_наредба.py')).parent
     sys.path.insert(0,str(Алатки))
@@ -43,7 +43,7 @@ def Изврши_2():
                '10.0.2.2':ipSettings['GATEWAY'],'255.255.255.0':ipSettings['NETMASK']}
     def ipTestText(text):
         return re.sub(r'10\.0\.2\.(?:254|15|20|21|0|2)(?![0-9])|255\.255\.255\.0',lambda match:ipTestMap[match.group()],text)
-    출력=Аргументи.output or Project_корен/'build/verification/system-tools';출력.mkdir(parents=True,exist_ok=True)
+    излезен_податок=Аргументи.output or Project_корен/'build/verification/system-tools';излезен_податок.mkdir(parents=True,exist_ok=True)
     извештај_VALUE={'passed':False,'country':Подесувања.get('country','jkoros'),'linux_loaded':False,'kernel_sha256':hashlib.sha256((Project_корен/'build/kernel8.img').read_bytes()).hexdigest(),'checks':[]}
     LOG_ред=bytearray();SEQUENCE_VALUE=[0]
     with tempfile.TemporaryDirectory(prefix='native-system-') as 임시:
@@ -137,7 +137,7 @@ def Изврши_2():
                 if Процес_VALUE.poll() is None:os.killpg(Процес_VALUE.pid,signal.SIGTERM)
                 try:Процес_VALUE.wait(timeout=10)
                 except subprocess.TimeoutExpired:Процес_VALUE.kill();Процес_VALUE.wait()
-                CHOOSE_ставка.close();(출력/'serial.log').write_bytes(LOG_ред);(출력/'report.json').write_text(json.dumps(извештај_VALUE,ensure_ascii=False,indent=2)+'\n')
+                CHOOSE_ставка.close();(излезен_податок/'serial.log').write_bytes(LOG_ред);(излезен_податок/'report.json').write_text(json.dumps(извештај_VALUE,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({Клуч_VALUE:VALUE for Клуч_VALUE,VALUE in извештај_VALUE.items() if Клуч_VALUE!='network_trace'},ensure_ascii=False),flush=True)
 
 

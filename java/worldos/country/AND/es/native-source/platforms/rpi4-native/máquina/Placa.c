@@ -16,8 +16,18 @@ static volatile uint32_t datosBuzón[64] __attribute__((aligned(16)));
 static unsigned listoPantalla;
 static uint32_t unidadByteKibiMemoriaARM;
 
-void *memset(void *posiciónDatos, int códigoCarácter, size_t númeroElementosElementoLista) { unsigned char *desfaseSiguiente = posiciónDatos; while (númeroElementosElementoLista--) *desfaseSiguiente++ = códigoCarácter; return posiciónDatos; }
-void *memcpy(void *datosDestino, const void *datosCadena, size_t númeroElementosElementoLista) { unsigned char *valorPrimero = datosDestino; const unsigned char *valorSegundo = datosCadena; while (númeroElementosElementoLista--) *valorPrimero++ = *valorSegundo++; return datosDestino; }
+void *rellenarOctetosEnMemoria(void *destino, int valorDeRelleno, size_t cantidadDeOctetos) {
+    for (size_t índiceDeOcteto = 0; índiceDeOcteto < cantidadDeOctetos; ++índiceDeOcteto) {
+        ((unsigned char *)destino)[índiceDeOcteto] = (unsigned char)valorDeRelleno;
+    }
+    return destino;
+}
+void *copiarOctetosEnMemoria(void *destino, const void *origen, size_t cantidadDeOctetos) {
+    for (size_t índiceDeOcteto = 0; índiceDeOcteto < cantidadDeOctetos; ++índiceDeOcteto) {
+        ((unsigned char *)destino)[índiceDeOcteto] = ((const unsigned char *)origen)[índiceDeOcteto];
+    }
+    return destino;
+}
 
 static int buzón(void) {
     uint32_t petición = (uint32_t)(uintptr_t)datosBuzón | 8;
@@ -66,7 +76,7 @@ palabraMáquina obtenerCarácterCrudoPlaca(void) {
     return valor & 255;
 }
 palabraMáquina obtenerCarácterPlaca(void) {
-    network_poll();
+    inspeccionarRed();
     static unsigned paqueteDatosEntrante,capacidadUsado; static unsigned char datosPaqueteDatos[6];
     if(pendienteTerminal())return (uint32_t)-4096;
     if(flujos){int32_t códigoCarácter=entradaConsolaJava();if(códigoCarácter!=-3)return (uint32_t)códigoCarácter;}
@@ -132,15 +142,15 @@ void operaciónInicializaciónPlaca(void) {
     barreraMemoria();
     uARTMostrarLínea("JKOROS AARCH64 BARE METAL\r\n");
     operaciónInicializaciónSistemaUsuario();
-    network_init();
+    prepararRed();
 }
-palabraMáquina fTPPlaca(palabraMáquina acción) { return (uint32_t)ftp_control((int)acción); }
+palabraMáquina fTPPlaca(palabraMáquina acción) { return (uint32_t)controlTransferenciaArchivo((int)acción); }
 palabraMáquina estadoRedPlaca(palabraMáquina valorEntradaElemento, palabraMáquina número) { return leerEstadoRed(valorEntradaElemento, número); }
 palabraMáquina ajustesRedPlaca(palabraMáquina acción, palabraMáquina dirección, palabraMáquina valorMáscara, palabraMáquina valorPasarela) { return (uint32_t)configurarRed(acción, dirección, valorMáscara, valorPasarela); }
 palabraMáquina respuestaRetornoEnviarPlaca(palabraMáquina dirección, palabraMáquina valorOrden) { return (uint32_t)iniciarPruebaRespuestaRetorno(dirección, valorOrden); }
 palabraMáquina respuestaRetornoLeerPlaca(palabraMáquina valorEntradaElemento) { return (uint32_t)leerPruebaRespuestaRetorno(valorEntradaElemento); }
 palabraMáquina desactivadoAlimentaciónPlaca(void) {
-    ftp_control(0);
+    controlTransferenciaArchivo(0);
     for (unsigned número=0; número<32; número++) cerrarRed(número);
     for (unsigned número=0; número<4; número++) controlUsuarioPlaca(32+número);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -207,7 +217,7 @@ static int tareaActual;
 extern void conmutarContexto(contexto *, contexto *);
 extern void tareaJava(int32_t);
 palabraMáquina cederPlaca(void) {
-    network_poll();
+    inspeccionarRed();
     int elementoListaElementoPrevio = tareaActual, elementoListaSiguiente = (elementoListaElementoPrevio + 1) % 3;
     while (elementoListaSiguiente != elementoListaElementoPrevio && !esEnEjecución[elementoListaSiguiente]) elementoListaSiguiente = (elementoListaSiguiente + 1) % 3;
     if (elementoListaSiguiente != elementoListaElementoPrevio) {
@@ -227,7 +237,7 @@ static void arranqueInicialTarea(void) {
 }
 palabraMáquina crearTareaPlaca(palabraMáquina valorIdentificador) {
     if (valorIdentificador < 1 || valorIdentificador > 2 || esEnEjecución[valorIdentificador]) return (uint32_t)-1;
-    memset(&contextos[valorIdentificador], 0, sizeof(contexto));
+    rellenarOctetosEnMemoria(&contextos[valorIdentificador], 0, sizeof(contexto));
     *(uint64_t *)pilas[valorIdentificador - 1] = 0x6b6f726f7373746bull;
     contextos[valorIdentificador].guardado[11] = (uintptr_t)arranqueInicialTarea;
     contextos[valorIdentificador].guardado[12] = (uintptr_t)(pilas[valorIdentificador - 1] + sizeof(pilas[0]));
@@ -248,3 +258,22 @@ palabraMáquina sistemaConsultarPlaca(palabraMáquina valorEntradaElemento, pala
     return 0;
 }
 int *pk_errno_location(void) { static int errores[3]; return &errores[tareaActual]; }
+
+extern __typeof__(búferImagenPlaca) board_framebuffer __attribute__((alias("búferImagenPlaca")));
+extern __typeof__(canalPlaca) board_channel __attribute__((alias("canalPlaca")));
+extern __typeof__(cederPlaca) board_yield __attribute__((alias("cederPlaca")));
+extern __typeof__(crearTareaPlaca) board_task_create __attribute__((alias("crearTareaPlaca")));
+extern __typeof__(detenerPlaca) board_stop __attribute__((alias("detenerPlaca")));
+extern __typeof__(escribirCarácterPlaca) board_putc __attribute__((alias("escribirCarácterPlaca")));
+extern __typeof__(estadoValorTareaPlaca) board_task_state __attribute__((alias("estadoValorTareaPlaca")));
+extern __typeof__(excepciónPlaca) board_exception __attribute__((alias("excepciónPlaca")));
+extern __typeof__(fTPPlaca) board_ftp __attribute__((alias("fTPPlaca")));
+extern __typeof__(flujosPlaca) board_streams __attribute__((alias("flujosPlaca")));
+extern __typeof__(milisegundosTranscurridosPlaca) board_millis __attribute__((alias("milisegundosTranscurridosPlaca")));
+extern __typeof__(nivelExcepciónPlaca) board_el __attribute__((alias("nivelExcepciónPlaca")));
+extern __typeof__(obtenerCarácterCrudoPlaca) board_raw_getc __attribute__((alias("obtenerCarácterCrudoPlaca")));
+extern __typeof__(obtenerCarácterPlaca) board_getc __attribute__((alias("obtenerCarácterPlaca")));
+extern __typeof__(operaciónInicializaciónPlaca) board_init __attribute__((alias("operaciónInicializaciónPlaca")));
+extern __typeof__(paradaFatalNúcleo) kernel_panic __attribute__((alias("paradaFatalNúcleo")));
+extern __typeof__(rellenarOctetosEnMemoria) memset __attribute__((alias("rellenarOctetosEnMemoria")));
+extern __typeof__(copiarOctetosEnMemoria) memcpy __attribute__((alias("copiarOctetosEnMemoria")));

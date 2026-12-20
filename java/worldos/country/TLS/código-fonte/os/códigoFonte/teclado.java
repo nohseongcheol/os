@@ -8,16 +8,16 @@ public final class teclado {
     static String deslocar_VALOR = "\0\0" + "!@#$%^&*()_+\b\tQWERTYUIOP{}\n\0ASDFGHJKL:\"~\0|ZXCVBNM<>?\0*\0 ";
 
     static int Leitura() {
-        int Estado_VALOR = celular_VALOR.입출력바이트읽기(0x64);
+        int Estado_VALOR = celular_VALOR.lerByteDeEntradaSaída(0x64);
         if ((Estado_VALOR & 1) == 0) return -1;
-        int VALOR = celular_VALOR.입출력바이트읽기(0x60);
+        int VALOR = celular_VALOR.lerByteDeEntradaSaída(0x60);
         if ((Estado_VALOR & 0x20) != 0) return -1;
         if (VALOR == 0xe0 || VALOR == 0xe1) { extensão_VALOR = true; return -1; }
         if (extensão_VALOR) { extensão_VALOR = false; return -1; }
         if (VALOR == 42 || VALOR == 170) { deslocar_ESQUERDA = VALOR == 42; return -1; }
         if (VALOR == 54 || VALOR == 182) { deslocar_DIREITA = VALOR == 54; return -1; }
         if (VALOR >= valor_padrão.length()) return -1;
-        int 문자 = (deslocar_ESQUERDA || deslocar_DIREITA) ? deslocar_VALOR.charAt(VALOR) : valor_padrão.charAt(VALOR);
-        return 문자 == 0 ? -1 : 문자;
+        int Caracteres = (deslocar_ESQUERDA || deslocar_DIREITA) ? deslocar_VALOR.charAt(VALOR) : valor_padrão.charAt(VALOR);
+        return Caracteres == 0 ? -1 : Caracteres;
     }
 }

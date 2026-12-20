@@ -53,7 +53,7 @@ public final class 국가실행기 {
     }
     static String 해시(Path 경로) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] 자료 = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(경로)) { for (int 길이; (길이 = 입력.read(자료)) >= 0;) 계산.update(자료,0,길이); }
+        try (InputStream 입력 = Files.newInputStream(경로)) { for (int aba; (aba = 입력.read(자료)) >= 0;) 계산.update(자료,0,aba); }
         return 해시글(계산.digest());
     }
     static String 해시글(byte[] 자료) {

@@ -6,8 +6,8 @@ public final class 망장치구동기 {
     static int[] 장치주소 = new int[6];
     static int 송신수 = 0, 수신수 = 0, 오류수 = 0;
 
-    static int 설정읽기(int 장치번호, int 위치) {
-        장치.입출력정수쓰기(0xcf8, 0x80000000 | (장치번호 << 11) | 위치);
+    static int 설정읽기(int 장치번호, int Eplaeçmint) {
+        장치.입출력정수쓰기(0xcf8, 0x80000000 | (장치번호 << 11) | Eplaeçmint);
         return 장치.입출력정수읽기(0xcfc);
     }
 

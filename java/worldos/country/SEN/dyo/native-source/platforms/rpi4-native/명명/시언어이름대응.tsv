@@ -2128,7 +2128,7 @@ ccompiler/runtime.c	7122	fd	파일기술자
 ccompiler/runtime.c	7102	r	반환값
 ccompiler/runtime.c	7085	p	자료위치
 ccompiler/runtime.c	7076	p	자료위치
-ccompiler/runtime.c	7067	position	위치
+ccompiler/runtime.c	7067	position	baab
 ccompiler/runtime.c	7064	i	순번
 ccompiler/runtime.c	7057	opened	열림
 ccompiler/runtime.c	7037	error	오류
@@ -2140,7 +2140,7 @@ ccompiler/runtime.c	6986	p	자료위치
 ccompiler/runtime.c	6970	index	색인
 ccompiler/runtime.c	6967	i	순번
 ccompiler/runtime.c	6960	opened	열림
-ccompiler/runtime.c	6938	position	위치
+ccompiler/runtime.c	6938	position	baab
 ccompiler/runtime.c	6935	i	순번
 ccompiler/runtime.c	6928	opened	열림
 ccompiler/runtime.c	6918	whence	기준점
@@ -2208,11 +2208,11 @@ ccompiler/runtime.c	6211	fd	파일기술자
 ccompiler/runtime.c	6191	r	반환값
 ccompiler/runtime.c	6174	n	개수
 ccompiler/runtime.c	6165	n	개수
-ccompiler/runtime.c	6155	position	위치
+ccompiler/runtime.c	6155	position	baab
 ccompiler/runtime.c	6152	i	순번
 ccompiler/runtime.c	6145	opened	열림
 ccompiler/runtime.c	6142	n	개수
-ccompiler/runtime.c	6133	position	위치
+ccompiler/runtime.c	6133	position	baab
 ccompiler/runtime.c	6130	i	순번
 ccompiler/runtime.c	6123	opened	열림
 ccompiler/runtime.c	6115	r	반환값
@@ -2221,7 +2221,7 @@ ccompiler/runtime.c	6098	left	왼쪽
 ccompiler/runtime.c	6096	n	개수
 ccompiler/runtime.c	6091	left	왼쪽
 ccompiler/runtime.c	6089	n	개수
-ccompiler/runtime.c	6077	position	위치
+ccompiler/runtime.c	6077	position	baab
 ccompiler/runtime.c	6074	i	순번
 ccompiler/runtime.c	6067	opened	열림
 ccompiler/runtime.c	6059	r	반환값
@@ -2262,7 +2262,7 @@ ccompiler/runtime.c	5652	name	이름
 ccompiler/runtime.c	5621	r	반환값
 ccompiler/runtime.c	5582	error	오류
 ccompiler/runtime.c	5579	j	안쪽순번
-ccompiler/runtime.c	5557	position	위치
+ccompiler/runtime.c	5557	position	baab
 ccompiler/runtime.c	5554	j	안쪽순번
 ccompiler/runtime.c	5547	opened	열림
 ccompiler/runtime.c	5545	i	순번
@@ -2303,7 +2303,7 @@ ccompiler/runtime.c	5036	output_position	출력위치
 ccompiler/runtime.c	5024	output_size	출력크기
 ccompiler/runtime.c	4996	output	출력결과
 ccompiler/runtime.c	4963	opened	열림
-ccompiler/runtime.c	4952	position	위치
+ccompiler/runtime.c	4952	position	baab
 ccompiler/runtime.c	4939	index	색인
 ccompiler/runtime.c	4934	used	사용량
 ccompiler/runtime.c	4909	c	문자값
@@ -8948,7 +8948,7 @@ python/modjkoros.c	216	checked	결과검사
 기계/화면요소.c	2750	wx	창가로
 기계/화면요소.c	2747	w	너비값
 기계/화면요소.c	2741	owner	소유자
-기계/화면요소.c	2732	position	위치
+기계/화면요소.c	2732	position	baab
 기계/화면요소.c	2729	wy	창세로
 기계/화면요소.c	2726	wx	창가로
 기계/화면요소.c	2710	w	너비값
@@ -9044,7 +9044,7 @@ python/modjkoros.c	216	checked	결과검사
 기계/화면요소.c	2040	x	가로좌표
 기계/화면요소.c	2037	w	너비값
 기계/화면요소.c	2031	owner	소유자
-기계/화면요소.c	2022	position	위치
+기계/화면요소.c	2022	position	baab
 기계/화면요소.c	2020	y	세로좌표
 기계/화면요소.c	2018	x	가로좌표
 기계/화면요소.c	2002	w	너비값
@@ -9152,7 +9152,7 @@ python/modjkoros.c	216	checked	결과검사
 기계/화면요소.c	1256	w	너비값
 기계/화면요소.c	1248	Widget	화면요소상태
 기계/화면요소.c	1242	owner	소유자
-기계/화면요소.c	1229	position	위치
+기계/화면요소.c	1229	position	baab
 기계/화면요소.c	1206	owner	소유자
 기계/화면요소.c	1203	ul	긴부호없는값
 기계/화면요소.c	1196	owner	소유자

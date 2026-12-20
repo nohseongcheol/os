@@ -24,7 +24,7 @@ def قۇرۇش_تور_48d29d6d(يىلتىز_يول, 시언어번역기, ئارخ
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        ئىجرا_قىلىش_بۇيرۇق([ئارخىپ_قورال, 'rcs', 새라이브러리] + نىشان_ھۆججەت_417c7a10)
-        새라이브러리.replace(ئامبار)
+        يېڭى_ئامبار=Path(임시경로)/'libnetwork.a'
+        ئىجرا_قىلىش_بۇيرۇق([ئارخىپ_قورال, 'rcs', يېڭى_ئامبار] + نىشان_ھۆججەت_417c7a10)
+        يېڭى_ئامبار.replace(ئامبار)
     return ئامبار

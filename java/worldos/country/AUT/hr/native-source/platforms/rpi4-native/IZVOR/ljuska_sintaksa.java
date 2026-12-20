@@ -4,11 +4,11 @@ public final class ljuska_sintaksa {
     static int[] IZVOR = new int[4 * 4096], 종류 = new int[4 * 128], Pokreni = new int[4 * 128], 끝 = new int[4 * 128];
     static int[] varijabla_naziv = new int[16 * 32], varijabla_podaci = new int[16 * 256], 이름길이 = new int[16], 값길이 = new int[16];
     static int[] skripta_VALUE = new int[4 * 16384];
-    static int Stanje_VALUE, 깊이, 쓴수;
+    static int Stanje_VALUE, Dubina, 쓴수;
     static boolean 연결중, skripta_završiti_razgovor, nastavak_pogreška;
     static boolean naziv_znak(int kodna_točka) { return kodna_točka >= 'a' && kodna_točka <= 'z' || kodna_točka >= 'A' && kodna_točka <= 'Z' || kodna_točka == '_' || kodna_točka >= 128; }
     static boolean 이름뒤(int kodna_točka) { return naziv_znak(kodna_točka) || kodna_točka >= '0' && kodna_točka <= '9'; }
-    static void GREŠKA(String Tekst) { pano.입출력전환(0); 단말.Zapisuj("Naredba rastavljati_VALUE: "); 단말.Zapisuj(Tekst); 단말.문자(10); Stanje_VALUE = 2; }
+    static void GREŠKA(String Tekst) { pano.입출력전환(0); terminal.Zapisuj("Naredba rastavljati_VALUE: "); terminal.Zapisuj(Tekst); terminal.문자(10); Stanje_VALUE = 2; }
     static int Čitaj(int unos_COUNT, int 중첩깊이) {
         int redovno_INDEX = 0, ukupni_zbroj_COUNT = 0, BASE_položaj = 중첩깊이 * 4096, posebni_znak = 중첩깊이 * 128;
         while (redovno_INDEX < unos_COUNT) {
@@ -92,7 +92,7 @@ public final class ljuska_sintaksa {
         return !nastavak_pogreška;
     }
     static int okruženje_Postavke(int argument_INDEX, boolean ukloniti) {
-        int lokalno_START = 명령해석기.시작점[argument_INDEX], završiti_razgovor_položaj = lokalno_START + 명령해석기.길이[argument_INDEX], 같음자리 = lokalno_START;
+        int lokalno_START = 명령해석기.시작점[argument_INDEX], završiti_razgovor_položaj = lokalno_START + 명령해석기.duljina[argument_INDEX], 같음자리 = lokalno_START;
         while (같음자리 < završiti_razgovor_položaj && 명령해석기.token_VALUE[같음자리] != '=') 같음자리++;
         int unos_COUNT = 같음자리 - lokalno_START;
         if (unos_COUNT < 1 || unos_COUNT > 31 || !naziv_znak(명령해석기.token_VALUE[lokalno_START]) || !ukloniti && 같음자리 == završiti_razgovor_položaj || završiti_razgovor_položaj - 같음자리 - 1 > 255) return 2;
@@ -113,14 +113,14 @@ public final class ljuska_sintaksa {
         return 0;
     }
     static void emisija_okruženje() {
-        단말.Zapisuj("HOME=/\nPWD="); Memorija_Datoteke.redovno_zapisivanje(); 단말.문자(10);
+        terminal.Zapisuj("HOME=/\nPWD="); Memorija_Datoteke.redovno_zapisivanje(); terminal.문자(10);
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) if (이름길이[Loop_INDEX] > 0) {
-            for (int unutarnji_položaj = 0; unutarnji_položaj < 이름길이[Loop_INDEX]; unutarnji_položaj++) pano.직렬쓰기(varijabla_naziv[Loop_INDEX * 32 + unutarnji_položaj]); 단말.문자('=');
-            for (int unutarnji_položaj = 0; unutarnji_položaj < 값길이[Loop_INDEX]; unutarnji_položaj++) pano.직렬쓰기(varijabla_podaci[Loop_INDEX * 256 + unutarnji_položaj]); 단말.문자(10);
+            for (int unutarnji_položaj = 0; unutarnji_položaj < 이름길이[Loop_INDEX]; unutarnji_položaj++) pano.직렬쓰기(varijabla_naziv[Loop_INDEX * 32 + unutarnji_položaj]); terminal.문자('=');
+            for (int unutarnji_položaj = 0; unutarnji_položaj < 값길이[Loop_INDEX]; unutarnji_položaj++) pano.직렬쓰기(varijabla_podaci[Loop_INDEX * 256 + unutarnji_položaj]); terminal.문자(10);
         }
     }
     static void Izvrši_naredba(int[] podaci_ARRAY, int 시작변위, int unos_COUNT, int 중첩깊이) {
-        if (중첩깊이 >= 4 || unos_COUNT > 4096) { GREŠKA("Naredba 파일의 ugnježđivanje_VALUE 또는 red 길이 제한을 넘었습니다"); return; }
+        if (중첩깊이 >= 4 || unos_COUNT > 4096) { GREŠKA("Naredba 파일의 ugnježđivanje_VALUE 또는 red duljina 제한을 넘었습니다"); return; }
         for (int Loop_INDEX = 0; Loop_INDEX < unos_COUNT; Loop_INDEX++) IZVOR[중첩깊이 * 4096 + Loop_INDEX] = podaci_ARRAY[시작변위 + Loop_INDEX];
         int ukupni_zbroj_COUNT = Čitaj(unos_COUNT, 중첩깊이); if (ukupni_zbroj_COUNT < 0) return;
         int 읽는자리 = 0, 조건성립 = 1;
@@ -136,14 +136,14 @@ public final class ljuska_sintaksa {
                     명령해석기.token_COUNT = 0; 쓴수 = 0; nastavak_pogreška = false;
                     for (int Loop_INDEX = 읽는자리; Loop_INDEX < Dalje_položaj; Loop_INDEX++) {
                         int 자료종류 = 종류[중첩깊이 * 128 + Loop_INDEX];
-                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { GREŠKA("입력 전환이 겹쳤습니다"); return; } 입력쪽 = ++Loop_INDEX; } else { if (출력쪽 >= 0) { GREŠKA("Izlaz 전환이 겹쳤습니다"); return; } 출력쪽 = ++Loop_INDEX; 출력방식 = 자료종류; } continue; }
+                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { GREŠKA("Unos 전환이 겹쳤습니다"); return; } 입력쪽 = ++Loop_INDEX; } else { if (출력쪽 >= 0) { GREŠKA("Izlaz 전환이 겹쳤습니다"); return; } 출력쪽 = ++Loop_INDEX; 출력방식 = 자료종류; } continue; }
                         if (명령해석기.token_COUNT == 32) { GREŠKA("인수가 너무 많습니다"); return; }
                         int argument_INDEX = 명령해석기.token_COUNT++; 명령해석기.시작점[argument_INDEX] = 쓴수;
                         if (!Word_VALUE(Loop_INDEX, 중첩깊이)) return;
-                        명령해석기.길이[argument_INDEX] = 쓴수 - 명령해석기.시작점[argument_INDEX];
+                        명령해석기.duljina[argument_INDEX] = 쓴수 - 명령해석기.시작점[argument_INDEX];
                     }
                     연결중 = 이전자리 || CONNECT_tok || 입력쪽 >= 0 || 출력쪽 >= 0;
-                    if (연결중 && (명령해석기.같음(0, "vi") || 명령해석기.같음(0, "edit") || 명령해석기.같음(0, "load") || 명령해석기.같음(0, "gui") || 명령해석기.같음(0, "terminal") || 명령해석기.같음(0, "sh") || 명령해석기.같음(0, "source"))) { GREŠKA("대화형 명령과 Naredba 파일은 U_I 전환이나 tok_VALUE 연결에 쓸 수 없습니다"); return; }
+                    if (연결중 && (명령해석기.같음(0, "vi") || 명령해석기.같음(0, "edit") || 명령해석기.같음(0, "load") || 명령해석기.같음(0, "gui") || 명령해석기.같음(0, "terminal") || 명령해석기.같음(0, "sh") || 명령해석기.같음(0, "source"))) { GREŠKA("대화형 명령과 Naredba 파일은 U_I 전환이나 tok_VALUE 연결에 쓸 broj 없습니다"); return; }
                     셸입출력.Pokreni(이전자리, CONNECT_tok);
                     for (int 입출력바꿈 = 0; 입출력바꿈 < 2; 입출력바꿈++) {
                         int unos_položaj = 입출력바꿈 == 0 ? 입력쪽 : 출력쪽; if (unos_položaj < 0) continue;
@@ -155,7 +155,7 @@ public final class ljuska_sintaksa {
                         if (입출력바꿈 == 0) 셸입출력.ulazna_datoteka = 처리값; else 셸입출력.izlazna_datoteka = 처리값;
                     }
                     셸입출력.대화허용 = 중첩깊이 == 0 && 읽는자리 == 0 && Dalje_položaj == ukupni_zbroj_COUNT;
-                    깊이 = 중첩깊이; 명령해석기.REZULTAT = 0; pano.입출력전환(1);
+                    Dubina = 중첩깊이; 명령해석기.REZULTAT = 0; pano.입출력전환(1);
                     명령해석기.Naredba();
                     pano.Terminal(3);
                     int 반환값 = 명령해석기.REZULTAT, tok_pogreška = 셸입출력.kvar_VALUE;
@@ -171,8 +171,8 @@ public final class ljuska_sintaksa {
         }
     }
     static void Izvrši_Datoteka() {
-        if (명령해석기.token_COUNT != 2 || 깊이 >= 3) { 명령해석기.REZULTAT = 2; 단말.Zapisuj("사용법: sh Datoteka (ugnježđivanje_VALUE 깊이 <= 3)\n"); return; }
-        int 중첩깊이 = 깊이 + 1, 처리값 = 명령해석기.PUTANJA(1); if (처리값 >= 0) 처리값 = Memorija_Datoteke.Otvori(0);
+        if (명령해석기.token_COUNT != 2 || Dubina >= 3) { 명령해석기.REZULTAT = 2; terminal.Zapisuj("사용법: sh Datoteka (ugnježđivanje_VALUE Dubina <= 3)\n"); return; }
+        int 중첩깊이 = Dubina + 1, 처리값 = 명령해석기.PUTANJA(1); if (처리값 >= 0) 처리값 = Memorija_Datoteke.Otvori(0);
         if (처리값 < 0) { 명령해석기.GREŠKA(처리값); return; }
         int unos_COUNT = 0, bajt_podaci;
         while ((bajt_podaci = Memorija_Datoteke.Čitaj(처리값)) != 256 && bajt_podaci >= 0 && unos_COUNT < 16384) skripta_VALUE[중첩깊이 * 16384 + unos_COUNT++] = bajt_podaci;
@@ -182,6 +182,6 @@ public final class ljuska_sintaksa {
             int 유효길이 = završiti_razgovor_položaj - 읽는자리; if (유효길이 > 0 && skripta_VALUE[중첩깊이 * 16384 + završiti_razgovor_položaj - 1] == 13) 유효길이--;
             Izvrši_naredba(skripta_VALUE, 중첩깊이 * 16384 + 읽는자리, 유효길이, 중첩깊이); 읽는자리 = završiti_razgovor_položaj + 1;
         }
-        명령해석기.REZULTAT = Stanje_VALUE; skripta_završiti_razgovor = false; 깊이 = 중첩깊이 - 1;
+        명령해석기.REZULTAT = Stanje_VALUE; skripta_završiti_razgovor = false; Dubina = 중첩깊이 - 1;
     }
 }

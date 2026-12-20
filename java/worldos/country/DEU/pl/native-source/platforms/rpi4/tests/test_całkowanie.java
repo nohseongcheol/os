@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import polski.자바.*;
+import polski.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -58,7 +58,7 @@ public class test_całkowanie {
                 확인(czcionka_WARTOŚĆ.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea pole_edycji = new JTextArea(tekst);
                 pole_edycji.setFont(czcionka_WARTOŚĆ);
-                JFrame Okno = 화면.Okno("그래픽 walidować", pole_edycji, 800, 240);
+                JFrame Okno = ekran.Okno("그래픽 walidować", pole_edycji, 800, 240);
                 BufferedImage rysunek_WARTOŚĆ = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D pędzel_WARTOŚĆ = rysunek_WARTOŚĆ.createGraphics();
                 Okno.paint(pędzel_WARTOŚĆ); pędzel_WARTOŚĆ.dispose();

@@ -11,14 +11,14 @@ Linux 없이 부팅하는 eget AArch64 커널이다. Java AOT kärna_värde 위�
 새로운 게스트 `cc`/`jaot`, JAR 직접 köra_kommando, lwIP TCP/UDP와 FTP는 [FTP·C·JAR·AOT 매뉴얼](파일전송과번역.md)을 참고한다. 게스트 SSH·VNC와 Pi4 GENET/PHY·DHCP 드라이버를 추가했다. **SSH·VNC는 QEMU에서 검증하며, 실물 Pi4의 kabelansluten_värde 송수신은 아직 미검증이다.** köra_kommando·kontakt_e05f319b·lösenord_värde 확인은 [extern_värde kontakt_e05f319b VIKTIGT_eb81d7d9](extern_kontakt_guide.md)에 정리했다.
 
 셸은 EL1 kärna_värde, `java` 등 användarutrymme köra_kommando 파일은 EL0에서 실행한다.
-`ps`·`top`의 표시와 제한, QEMU 네트워크 köra_kommando·kontakt_e05f319b 방법 및 verklig_data 검증은
+`ps`·`top`의 표시와 Gräns, QEMU 네트워크 köra_kommando·kontakt_e05f319b 방법 및 verklig_data 검증은
 [köra_kommando 계층과 extern_värde kommunikation 점검](실행계층과외부통신점검.md)을 참고한다.
 
 ELF는 확장자가 아닌 verklig_data köra_kommando 형식으로 검사한다. `./인사`처럼 확장자 없이 실행하며, 제한된 Linux ARM64 statisk_värde ELF는 `run --linux filnamn_SMS`으로 실행한다. [ELF·Linux ABI stöd_värde 범위와 동일 바이너리 tester](실행파일규약.md).
 
-GUI와 네트워크는 `python3 verktyg/köra_kommando.py --desktop --network`로 함께 사용한다. Java·C·Python의 Svenska 예제 13개는 [jkoros/example](../../example/README.md)에 있으며, **게스트 maskinstart 시 `/example/java`, `/example/c`, `/example/python`에 자동으로 준비된다.** `example java|c|python`으로 지운 예제를 복원할 nummer 있다. Remmina에서 **F9/Shift+Space/한·noll_operand Nyckel_värde**로 `[EN]`↔`[KO]` 두벌식을 전환한다(`help ko`). `make test-examples`는 같은 GUI VM에서 FTP·verklig_data TCP/UDP·filnamn byte_värde·그래픽 픽셀을 검증한다.
+GUI와 네트워크는 `python3 verktyg/köra_kommando.py --desktop --network`로 함께 사용한다. Java·C·Python의 Svenska exempel 13개는 [jkoros/example](../../example/README.md)에 있으며, **게스트 maskinstart 시 `/example/java`, `/example/c`, `/example/python`에 자동으로 준비된다.** `example java|c|python`으로 지운 예제를 복원할 nummer 있다. Remmina에서 **F9/Shift+Space/한·noll_operand Nyckel_värde**로 `[EN]`↔`[KO]` 두벌식을 전환한다(`help ko`). `make test-examples`는 같은 GUI VM에서 FTP·verklig_data TCP/UDP·filnamn byte_värde·그래픽 픽셀을 검증한다.
 
-게스트에서 `cd /example/java` 후 `java Fönsterexempel`로 Svenska Swing 예제를 실행한다. kommandotolk 모서리에 마우스를 대고 **왼쪽 버튼으로 끌면 크기가 바뀐다**. `terminal size`는 aktuellt_objekt spalt_värde·RAD_värde 수를 보여 준다.
+게스트에서 `cd /example/java` 후 `java Fönsterexempel`로 Svenska Swing 예제를 실행한다. kommandotolk 모서리에 마우스를 대고 **vänster 버튼으로 끌면 크기가 바뀐다**. `terminal size`는 aktuellt_objekt spalt_värde·RAD_värde 수를 보여 준다.
 
 ## aktuellt_objekt stöd_värde klipp
 
@@ -32,16 +32,16 @@ GUI와 네트워크는 `python3 verktyg/köra_kommando.py --desktop --network`�
 | C/AOT kompilera_källa | 게스트 TinyCC 및 statisk_värde Java 부분집합 `jaot` → eget ARM64 ELF | 전체 libc·모든 Java Kurs_värde AOT |
 | C++ | 독립 ELF64를 EL0에서 köra_kommando; statisk_värde 생성자, RAII 소멸자, FP/SIMD, Svenska filnamn/루프백 호출 | libc/libstdc++, STL, C++ fel_31f743d2·RTTI·동적 Anslut |
 | användarutrymme skydda_värde | 4 KiB 페이지, KOD_värde RX/data RW·NX, kärna_värde·MMIO 차단, guard page, 잘못된 markör 검사 | 다중 användarutrymme behörighet_värde, 일반 프로세스/스레드 스케줄러 |
-| köra_kommando tid_värde 제한 | GIC-400 타이머로 무한 sprint_värde Utgång_app; interaktiv indata_värde 대기는 기한 uppdatera, 터미널별 EL0 app_f5044b9b 중단·CV_körning | 일반적인 선점형 다중작업. 긴 kärna_värde 호출 도중에는 종료가 지연될 nummer 있음 |
+| köra_kommando tid_värde Gräns | GIC-400 타이머로 무한 sprint_värde Utgång_app; interaktiv indata_värde 대기는 기한 uppdatera, 터미널별 EL0 app_f5044b9b 중단·CV_körning | 일반적인 선점형 다중작업. 긴 kärna_värde 호출 도중에는 종료가 지연될 nummer 있음 |
 | filnamn | Java RAM filnamn 64개 × 16384바이트, 루트를 포함한 디렉터리 16개, peer_värde/절대 sökväg_2 63바이트, 서술자 16개 | behörighet_värde, 디스크/SD 영속 Store_värde |
 | 네트워크 | lwIP IPv4 TCP/UDP/ARP/ICMP, SLIP, GENET/PHY·DHCP implementation, 게스트 FTP·SSH·VNC | GENET 실물 validera, Wi-Fi, DNS, 일반 TLS socket_värde, RDP |
-| GUI | 최대 네 kommandotolk Fönster, markering_värde·flytta_värde·X Stäng, 한글 teckensnitt_värde, Swing 부분집합; 게스트 VNC skärmbild·indata_värde·두벌식 | 실물 USB indata_värde, 전체 AWT/Swing·Java2D·Fönster 관리 정책 |
-| 작업 tråd_värde | kärna_värde 작업 2개와 주 작업; JVM 내부 tråd_värde 최대 4개, start/join/yield·synchronized | pthread, SMP, Java Thread 전체 API |
+| GUI | maximum 네 kommandotolk Fönster, markering_värde·flytta_värde·X Stäng, 한글 teckensnitt_värde, Swing 부분집합; 게스트 VNC skärmbild·indata_värde·두벌식 | 실물 USB indata_värde, 전체 AWT/Swing·Java2D·Fönster 관리 정책 |
+| 작업 tråd_värde | kärna_värde 작업 2개와 주 작업; JVM 내부 tråd_värde maximum 4개, start/join/yield·synchronized | pthread, SMP, Java Thread 전체 API |
 | 다국어 | UTF-16 리터럴→UTF-8 UART, 한글·일본어·아랍어·이모지, UTF-8 filnamn_SMS/datagram | GUI의 일반 다국어 조판 |
 
 köra_kommando 버튼 화면은 5×7 영문 글꼴을 쓰며, kommandotolk 창은 Noto CJK/DejaVu에서 생성한 한글·Unicode 비트맵 글꼴을 쓴다. UART와 verklig_data 프레임버퍼의 한글 표시를 시험한다. 루프백은 동일 kärna_värde 내부의 datagram 전달이며 IP 패킷을 Ethernet으로 내보내는 드라이버가 아니다. 바깥 IPv4는 lwIP TCP/UDP 스택으로 보조 UART SLIP 경로를 사용한다. `python3 verktyg/köra_kommando.py --network`로 QEMU NAT를 연결하고 `ftpd start`로 서비스를 시작한다.
 
-Java의 정확한 API·문법·köra_kommando 제한과 Svenska 사용법은 [eget JVM과 Svenska bibliotek](자바실행환경.md)에 정리했다. Kurs_värde filnamn/JAR 배포는 [한국어자바](한국어자바) 소스에서 재현한다. 기존 Linux판 `Svenska.자바`와 별도인 `Svenska.eget` 패키지다.
+Java의 정확한 API·문법·köra_kommando 제한과 Svenska 사용법은 [eget JVM과 Svenska bibliotek](자바실행환경.md)에 정리했다. Kurs_värde filnamn/JAR 배포는 [한국어자바](한국어자바) 소스에서 재현한다. 기존 Linux판 `Svenska.Java`와 별도인 `Svenska.eget` 패키지다.
 
 **vi·여러 Fönster·Swing·한글 Java/Python/C/C++·posix-kor 예제는 [한글 utveckling 매뉴얼](utveckling_guide.md)에 정리했다.**
 
@@ -80,18 +80,18 @@ gui
 | `javac FILE.java` / `java CLASS [ARGS]` | eget 제한형 Java kompilera_källa·köra_kommando |
 | `python FILE.py [ARGS]` / `python -c 'CODE'` | MicroPython kompilera_källa·köra_kommando |
 | `load FILE` / `hex FILE` | 16진수 바이너리 indata_värde/utmatningsposition; 입력은 단독 `.` 줄로 Store_värde |
-| `run FILE.elf [ARGS]` / `run cpp` | 업로드한 eget ABI ELF / 내장 C++ 예제 |
+| `run FILE.elf [ARGS]` / `run cpp` | 업로드한 eget ABI ELF / 내장 C++ exempel |
 | `net test` / `tasks` / `selftest` | UDP 루프백 / 협력식 작업 / EL0 skydda_värde tester |
 | `gui` / `terminal` | köra_kommando skärmbild / 한글 GUI kommandotolk; F12로 kommandotolk Öppna·Stäng |
-| `samples` | 삭제한 standardvärde 예제 återställa_status; 기존 파일은 보존 |
+| `samples` | 삭제한 standardvärde exempel återställa_status; 기존 파일은 보존 |
 
-예를 들어 `edit 인사.java`를 입력한 Nästa_objekt 아래 소스를 입력한다.
+예를 들어 `edit 인사.java`를 입력한 Nästa_objekt Underkant 소스를 입력한다.
 
 ```java
 public class 인사 { public static void main(String[] args) { int värde = 7; System.out.println("한글=" + värde); } }
 ```
 
-그다음 단독 `.` 줄로 저장하고 `javac 인사.java`, `java 인사`를 실행한다. 편집기는 기존 파일에 커서를 이동하는 방식이 아니라 전체 교체 방식이다. Avbryt_åtgärd·잘못된 16진수·kapacitet_värde 초과는 원본을 보존한다. 줄은 4096바이트, 파일은 16384바이트, köra_kommando 인수는 최대 8개·각각 UTF-8 255바이트다. 일반 kommando 인수는 최대 32개다. Citat·백슬래시·Shell variabel_värde·파이프·리다이렉션 범위는 [Shell 설명](Shell_AND_Terminal.md)을 참고한다.
+그다음 단독 `.` 줄로 저장하고 `javac 인사.java`, `java 인사`를 실행한다. 편집기는 기존 파일에 커서를 이동하는 방식이 아니라 전체 교체 방식이다. Avbryt_åtgärd·잘못된 16진수·kapacitet_värde 초과는 원본을 보존한다. 줄은 4096바이트, 파일은 16384바이트, köra_kommando 인수는 maximum 8개·각각 UTF-8 255바이트다. 일반 kommando 인수는 maximum 32개다. Citat·백슬래시·Shell variabel_värde·파이프·리다이렉션 범위는 [Shell Beskrivning](Shell_AND_Terminal.md)을 참고한다.
 
 GUI 터미널은 다음과 같이 실행하고 Remmina에서 **VNC**, Adress **127.0.0.1:5902**로 연결한다. 키보드·한글 Unicode indata_värde·명시적 klistra_in_värde·köra_kommando 버튼의 마우스 클릭을 QEMU 도구가 UART에 전달한다.
 
@@ -116,8 +116,8 @@ make sdk     # SDK만 försöka_igen_värde generera
 |---|---|
 | `build/kernel8.img` | eget kärna_värde 기계어, 적재 Adress 0x80000 |
 | `build/kernel.elf`, `kernel.map` | kärna_värde symbol_värde·länkningslayout |
-| `build/user/demo.elf` | användarutrymme läge_värde C++ filnamn/heap_värde/flyttal_värde/그래픽 예제 |
-| `build/user/network.elf` | användarutrymme läge_värde C++ UDP 루프백 예제 |
+| `build/user/demo.elf` | användarutrymme läge_värde C++ filnamn/heap_värde/flyttal_värde/그래픽 exempel |
+| `build/user/network.elf` | användarutrymme läge_värde C++ UDP 루프백 exempel |
 | `build/user/java-tools.elf` | eget Java 부분집합 kompilerare/JVM, 전체 JDK/JRE 아님 |
 | `dist/jkoros-native-korean.jar` | värd javac용 Svenska API Kurs_värde; 같은 클래스가 eget JVM에도 내장됨 |
 | `dist/jkoros-native-korean-sources.zip` | Svenska API Java källfil |
@@ -128,7 +128,7 @@ make sdk     # SDK만 försöka_igen_värde generera
 | `build/libposix-kor-user.a` | **EL0 användarutrymme app_f5044b9b**에서 SVC로 filnamn/루프백을 호출하는 새 Anslut |
 | `dist/jkoros-native-rpi4.img` | 128 MiB MBR/FAT32 SD version_BILD |
 | `dist/jkoros-native-rpi4-boot.zip` | FAT32 maskinstart 파티션에 복사할 filnamn grupp_värde |
-| `dist/jkoros-native-aarch64-sdk.tar.gz` | 사용자용 헤더·Kör KOD_värde·bibliotek·링커 skript_värde·예제 |
+| `dist/jkoros-native-aarch64-sdk.tar.gz` | 사용자용 헤더·Kör KOD_värde·bibliotek·링커 skript_värde·exempel |
 | `dist/manifest.json`, `build/build.json` | SHA256과 verklig_data stöd_värde status_värde |
 
 이미지는 확인된 공식 Pi maskinstart 묶음에서 `start4.elf`, `fixup4.dat`, Pi4 DTB와 disable-bt overlay를 가져온다. Linux kernel/initramfs/rootfs는 넣지 않는다. 펌웨어·MicroPython·kommandotolk teckensnitt_värde 라이선스와 teckensnitt_värde origo_värde 해시도 동봉한다. filnamn generera 스크립트는 물리 디스크에 기록하지 않는다.
@@ -162,20 +162,20 @@ extern "C" int START_användare_app(int) {
 }
 ```
 
-[filnamn 예제](användarutrymme/Filexempel.cpp)와 [kommunikation 예제](användarutrymme/통신예제.cpp)가 verklig_data maskinstart tester 대상이다. `파일규약.h`의 이름은 커널용/사용자용 모두 같지만 **링크하는 라이브러리가 다르다**. 사용자용은 `svc #0`으로 호출하고 filnamn Process_värde_post 및 루프백 전달은 Java 커널에서 실행한다. `통신규약.h`의 socket_värde 함수는 aktuellt_objekt 사용자용 라이브러리에 구현돼 있다.
+[filnamn exempel](användarutrymme/Filexempel.cpp)와 [kommunikation exempel](användarutrymme/통신예제.cpp)가 verklig_data maskinstart tester 대상이다. `파일규약.h`의 이름은 커널용/사용자용 모두 같지만 **링크하는 라이브러리가 다르다**. 사용자용은 `svc #0`으로 호출하고 filnamn Process_värde_post 및 루프백 전달은 Java 커널에서 실행한다. `통신규약.h`의 socket_värde 함수는 aktuellt_objekt 사용자용 라이브러리에 구현돼 있다.
 
 새 프로그램은 kärna_värde 재빌드 없이 `load FILE.elf`와 `run FILE.elf`로 실행한다. 호스트에서 Nästa_objekt 도구를 사용하면 **새 QEMU를 부팅해 업로드한 verklig_data 바이트를 재확인한 BACK_värde 게스트에서 köra_kommando**하고 종료한다. 이 도구의 새 VM에서 만든 RAM 자료는 종료할 때 사라진다.
 
 ```sh
 cd /home/user/jkoros/platforms/rpi4-native
 python3 verktyg/köra_fil.py build/jkoros-native-sdk/demo.elf
-python3 verktyg/köra_fil.py 예제/Hello.java "한글 argument"
-python3 verktyg/köra_fil.py 예제/hello.py
+python3 verktyg/köra_fil.py exempel/Hello.java "한글 argument"
+python3 verktyg/köra_fil.py exempel/hello.py
 ```
 
 이 경로는 16KiB 이하의 `.elf`, `.java`, `.class`, `.py`를 지원한다. 큰 내장 Java/MicroPython ELF 자체는 kärna_värde 묶음에 포함되어 이 filnamn 한도를 적용받지 않는다. **C++ 컴파일러는 värd SDK의 Clang++**이며 게스트 내부 GCC/Clang 컴파일러는 아직 없다. SDK만으로 일반 Linux 프로그램을 실행할 수는 없다. Linux ELF, 동적 bibliotek, PT_TLS, PT_INTERP, PT_DYNAMIC, köra_kommando·Skriv 겸용 세그먼트는 로더가 거부한다. 구체적인 호출 INDEX·Adress klipp·오류는 [användarutrymme ABI](사용자호출규약.md)를 참고한다.
 
-RAM 파일은 재부팅 시 사라진다. `incheckning_Files`은 -1과 ENOSYS를 반환한다. 파일의 mode 인수를 저장하지 않으며 behörighet_värde·dup/fcntl은 없다. 디렉터리와 peer_värde/절대 경로는 같은 RAM 저장소에서 처리한다. UDP 전문은 최대 512바이트, 소켓은 8개, få_värde 큐는 소켓당 4개다. 수신할 자료가 없거나 큐가 가득 차면 EAGAIN을 반환한다. användarutrymme Utgång_app 시 열린 filnamn 서술자와 소켓을 회수한다.
+RAM 파일은 재부팅 시 사라진다. `incheckning_Files`은 -1과 ENOSYS를 반환한다. 파일의 mode 인수를 저장하지 않으며 behörighet_värde·dup/fcntl은 없다. 디렉터리와 peer_värde/절대 경로는 같은 RAM 저장소에서 처리한다. UDP 전문은 maximum 512바이트, 소켓은 8개, få_värde 큐는 소켓당 4개다. 수신할 자료가 없거나 큐가 가득 차면 EAGAIN을 반환한다. användarutrymme Utgång_app 시 열린 filnamn 서술자와 소켓을 회수한다.
 
 ## validera RESULTAT
 
@@ -185,7 +185,7 @@ RAM 파일은 재부팅 시 사라진다. `incheckning_Files`은 -1과 ENOSYS를
 
 `make test`는 OpenJDK와 AOT åtgärd_värde RESULTAT 비교, 런타임 fel 중단, 미지원 Java 거부와 함께 별도 QEMU VM에서 다음을 검사한다.
 
-- 기존 Java kärna_värde 계산·UTF-8·C++ 직접 호출·협력식 작업 및 프레임버퍼.
+- 기존 Java kärna_värde kalkylering·UTF-8·C++ 직접 호출·협력식 작업 및 프레임버퍼.
 - 손상/잘못된 ABI/Adress 초과/겹친 페이지/W+X 등 ELF avvisa_värde 사례 22개.
 - EL0 C++ 생성자·RAII·flyttal_värde åtgärd_värde·filnamn·heap_värde 및 잘못된 시스템 호출 markör.
 - kärna_värde/KOD_värde/MMIO Skriv·ansluta_post, NX operand_Stack·NULL köra_kommando, guard page, 특권 kommando 차단.
@@ -193,7 +193,7 @@ RAM 파일은 재부팅 시 사라진다. `incheckning_Files`은 -1과 ENOSYS를
 - sprint_värde köra_kommando 시 filnamn/socket_värde 누수 방지, UDP 왕복·보낸 Adress·잘린 få_värde·큐 포화·빈 datagram·미지원 kommunikation fel.
 - Shell ändring_värde·Avbryt_åtgärd·16진수 업로드/다운로드·användarutrymme ELF 실행과 잘못된 ELF avvisa_värde.
 - 게스트 Java → OpenJDK `-Xverify:all`, OpenJDK → 게스트 JVM 교차 köra_kommando, 한글 Kurs_värde·variabel_värde·filnamn_SMS.
-- 여러 Fönster·vi Store_värde·ändring_värde·Retur_brygga·användarutrymme status_värde 중단/CV_körning, Swing 한글 indata_värde·이벤트·X Stäng, 연결형 루프백, C/C++ 한글 SDK 예제.
+- 여러 Fönster·vi Store_värde·ändring_värde·Retur_brygga·användarutrymme status_värde 중단/CV_körning, Swing 한글 indata_värde·이벤트·X Stäng, 연결형 루프백, C/C++ 한글 SDK exempel.
 - MicroPython Unicode·큰 heltal·Kurs_värde·GC sprint_värde·filnamn import·fel_31f743d2·filnamn·UDP 왕복·tid_värde 초과 후 복귀.
 - GUI markering_värde flytta_värde, C++/UDP/Java/MicroPython 버튼 köra_kommando, 콘솔 복귀 및 verklig_data 프레임버퍼 픽셀/teckensnitt_värde.
 - 디렉터리·variabel_värde·villkor·filnamn kommando·skript_värde·순차 파이프·리다이렉션·kapacitet_värde 초과 återställa_status, Python stdin/EOF와 Java/Python stdout.
@@ -203,7 +203,7 @@ RAM 파일은 재부팅 시 사라진다. `incheckning_Files`은 -1과 ENOSYS를
 
 ## Java와 Python의 정확한 klipp
 
-eget `javac`는 버전 49 `.class`를 생성하며 JVM은 stöd_värde 명령으로 구성된 버전 45–52 클래스를 실행한다. statisk_värde FUNKTION_värde·재귀·int/boolean/char/String·villkor/sprint_värde·sträng_värde 결합과 일부 filnamn 스트림을 지원한다. UTF-8 문자열과 문자 리터럴, ASCII 및 현대 한글 음절/komposition_värde 자모 식별자를 처리한다. Unicode identifierare_värde 전체 LETAUPP_tabell·Unicode källa_träd 이스케이프는 구현하지 않았다. 게스트 källa_träd 컴파일러는 일반 objekt_värde·fel_31f743d2·Thread 구문을 아직 컴파일하지 못한다. värd `javac --release 8`로 만든 stöd_värde 부분집합 클래스는 eget JVM 0.4의 objekt_värde·fel_31f743d2·Thread·UDP와 Svenska API를 사용할 nummer 있다. Swing은 문서화한 eget API 부분집합을 제공하며 JAR 로더는 제공하지만 전체 AWT/Swing·JDK 표준 라이브러리는 없다. 정확한 범위는 [eget JVM 설명](자바실행환경.md)이 기준이다. 상세 Språk 범위는 [공유 Java verktyg 설명](../../문서/Java_IDE.md)을 참고하되, 그 문서의 x86 Shell/Store_värde/실행시간과 이 ARM64 판의 차이에 유의한다.
+eget `javac`는 버전 49 `.class`를 생성하며 JVM은 stöd_värde 명령으로 구성된 버전 45–52 클래스를 실행한다. statisk_värde FUNKTION_värde·재귀·int/boolean/char/String·villkor/sprint_värde·sträng_värde 결합과 일부 filnamn 스트림을 지원한다. UTF-8 문자열과 문자 리터럴, ASCII 및 현대 한글 음절/komposition_värde 자모 식별자를 처리한다. Unicode identifierare_värde 전체 LETAUPP_tabell·Unicode källa_träd 이스케이프는 구현하지 않았다. 게스트 källa_träd 컴파일러는 일반 objekt_värde·fel_31f743d2·Thread 구문을 아직 컴파일하지 못한다. värd `javac --release 8`로 만든 stöd_värde 부분집합 클래스는 eget JVM 0.4의 objekt_värde·fel_31f743d2·Thread·UDP와 Svenska API를 사용할 nummer 있다. Swing은 문서화한 eget API 부분집합을 제공하며 JAR 로더는 제공하지만 전체 AWT/Swing·JDK 표준 라이브러리는 없다. 정확한 범위는 [eget JVM Beskrivning](자바실행환경.md)이 기준이다. 상세 Språk 범위는 [공유 Java verktyg Beskrivning](../../Dokumentation/Java_IDE.md)을 참고하되, 그 문서의 x86 Shell/Store_värde/실행시간과 이 ARM64 판의 차이에 유의한다.
 
 MicroPython은 공식 **1.24.1 källa_träd**를 eget AArch64 EL0/SVC 대상으로 빌드했다. Python 문법의 FUNKTION_värde·Kurs_värde·fel_31f743d2·리스트/ordlista·Unicode·GC·가변 precision_värde 정수를 제공한다. aktuellt_objekt 구성은 heltal 빌드로 `float`, `complex`, `math`가 없으며 CPython 전체 표준 bibliotek, pip, subprocess, threading, 일반 socket과 standardvärde `open()` filnamn 객체는 제공하지 않는다. `python FILE.py` 및 `-c` 실행만 제공하며 REPL은 아직 없다. 각 실행의 objekt_värde·모듈은 Utgång_app 시 회수되고 RAM 파일만 Nästa_objekt 실행에 남는다.
 
@@ -211,12 +211,12 @@ MicroPython은 공식 **1.24.1 källa_träd**를 eget AArch64 EL0/SVC 대상으�
 
 | FUNKTION_värde | Åtgärd |
 |---|---|
-| `stdin(limit)` | aktuellt_objekt 표준 입력에서 최대 limit바이트(0…16384)를 bytes로 läsa_KR; EOF는 빈 bytes, UART data 없음은 OSError(11) |
+| `stdin(limit)` | aktuellt_objekt 표준 입력에서 maximum limit바이트(0…16384)를 bytes로 läsa_KR; EOF는 빈 bytes, UART data 없음은 OSError(11) |
 | `read(name)` | peer_värde/절대 RAM 경로의 filnamn 전체를 bytes로 läsa_KR |
 | `write(name, data)` | str/bytes 버퍼를 RAM 파일에 새로 Store_värde, 쓴 byte_värde nummer Retur_KR |
 | `remove(name)` | RAM filnamn 삭제 |
 | `rect(x, y, w, h, color)` | 선택한 verklig_data skärmbild Storlek 안의 rektangel ritning_värde; 기존 보드의 RGB32 värde |
-| `ticks_ms()` | maskinstart 후 밀리초, 32비트 cykel_värde |
+| `ticks_ms()` | maskinstart 후 millisekund, 32비트 cykel_värde |
 | `udp_open(port)` | 127.0.0.1의 UDP socket_värde Öppna/BIND_deltagare; 0은 자동 maskinvara_port |
 | `udp_send(fd, port, data)` | 루프백 mål_värde 포트에 str/bytes 버퍼 Överför_värde |
 | `udp_recv(fd)` | `(bytes, 보낸포트)` Retur_KR; 비어 있으면 `OSError(11)` |
@@ -255,16 +255,16 @@ maskinvara_värde 및 ABI 참고: [BCM2711 tillbehör](https://datasheets.raspbe
 
 C 네트워크 API는 `struct nät_socket_ADRESS`, enum 상수와 verklig_data Svenska 함수로
 구현한다. makro_värde 별칭을 사용하지 않으며 Föregående_objekt pk_* ABI도 유지한다.
-Python 예제는 `systemfel`, `fel.INDEX`, `fel.설명`을 사용한다.
+Python 예제는 `systemfel`, `fel.INDEX`, `fel.Beskrivning`을 사용한다.
 
 `python3 verktyg/köra_kommando.py --desktop --network --pip`로 시작하면 게스트에서
 `pip install micropython-bisect==3.3.3`을 사용할 nummer 있다. 현재는 värd 중계를
 이용하는 제한형 MicroPython källa_träd 설치기이며 CPython pip·자동 의존성 해결·C 확장은
-미지원이다. 설치한 `/lib` 자료는 RAM이다. [사용법과 제한](PYTHON_bunt.md).
+미지원이다. 설치한 `/lib` 자료는 RAM이다. [사용법과 Gräns](PYTHON_bunt.md).
 
 ## skärmbild Storlek markering_värde
 
-`python3 verktyg/köra_kommando.py --desktop --network --resolution 1920x1080`으로 Full HD 화면을 사용한다. 기본값은 640×480이며 1280×720도 가능하다. kommandotolk flytta_värde, Swing 가운데 länkningslayout, Java·C·Python 그리기도 verklig_data 크기를 따른다. SD 영상은 `make image RESOLUTION=1920x1080`으로 만든다. [Inställningar·Svenska API·validera VIKTIGT_eb81d7d9](skärmupplösning.md).
+`python3 verktyg/köra_kommando.py --desktop --network --resolution 1920x1080`으로 Full HD 화면을 사용한다. 기본값은 640×480이며 1280×720도 가능하다. kommandotolk flytta_värde, Swing mitt länkningslayout, Java·C·Python 그리기도 verklig_data 크기를 따른다. SD 영상은 `make image RESOLUTION=1920x1080`으로 만든다. [Inställningar·Svenska API·validera VIKTIGT_eb81d7d9](skärmupplösning.md).
 
 ## Svenska 직접 API와 skärmbild uppdatera
 
@@ -275,5 +275,5 @@ Python 예제는 `systemfel`, `fel.INDEX`, `fel.설명`을 사용한다.
 [Svenska Java API](한국어자바/VIKTIGT_eb81d7d9.md)를 본다.
 
 kommandotolk flytta_värde·Storlek 변경은 바뀐 영역만 합성하고 달라진 화소만 표시한다.
-[skärmbild uppdatera 설명](자바실행환경.md#kommandotolk-부분-uppdatera),
+[skärmbild uppdatera Beskrivning](자바실행환경.md#kommandotolk-부분-uppdatera),
 [부분 uppdatera 검사](build/verification/redraw/report.json)를 참고한다.

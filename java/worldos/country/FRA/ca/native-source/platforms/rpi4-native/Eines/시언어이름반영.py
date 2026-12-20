@@ -25,7 +25,7 @@ def Executa_ordre():
     # generar AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Connecta 이름만 유지한다.
     머리 = ['/* Català font_arbre 이름과 기존 màquina Connecta cas_VALOR. 자동 generar: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
-    머리 += ['#define '+새이름+' '+옛이름 for 옛이름,새이름 in sorted(connexió_taula.items())]
+    머리 += ['#define '+Nom_nou+' '+옛이름 for 옛이름,Nom_nou in sorted(connexió_taula.items())]
     머리 += ['#endif','']
     (Project_rel/'명명/기계연결이름.h').write_text('\n'.join(머리))
     Canvis_Llista = defaultdict(dict)
@@ -36,12 +36,12 @@ def Executa_ordre():
     ignorar_VALOR = []
     for Fitxer,canviar_VALOR in Canvis_Llista.items():
         Camí = Path(Fitxer); 원본 = Camí.read_bytes(); dades = 원본
-        for DESPLAÇAMENT_VALOR,(옛이름,새이름) in sorted(canviar_VALOR.items(),reverse=True):
+        for DESPLAÇAMENT_VALOR,(옛이름,Nom_nou) in sorted(canviar_VALOR.items(),reverse=True):
             끝 = DESPLAÇAMENT_VALOR+len(옛이름.encode())
             if 원본[DESPLAÇAMENT_VALOR:끝] != 옛이름.encode():
                 ignorar_VALOR.append((str(Camí.relative_to(Project_rel)),DESPLAÇAMENT_VALOR,옛이름));continue
-            dades = dades[:DESPLAÇAMENT_VALOR]+새이름.encode()+dades[끝:]
-            LOG_fila.append('{}\t{}\t{}\t{}'.format(Camí.relative_to(Project_rel),DESPLAÇAMENT_VALOR,옛이름,새이름))
+            dades = dades[:DESPLAÇAMENT_VALOR]+Nom_nou.encode()+dades[끝:]
+            LOG_fila.append('{}\t{}\t{}\t{}'.format(Camí.relative_to(Project_rel),DESPLAÇAMENT_VALOR,옛이름,Nom_nou))
         Camí.write_bytes(dades)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')

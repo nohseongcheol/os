@@ -51,5 +51,899 @@
     "etymology_review": "pending",
     "whole_roles": 1332,
     "pending_roles": 2307
+  },
+  "residual_names": {
+    "global_roles": {
+      "가운데": "កណ្ដាល",
+      "개발": "អភិវឌ្ឍន៍",
+      "거리": "ចម្ងាយ",
+      "까닭": "ហេតុ",
+      "너비": "ទទីង",
+      "넷째": "ទីបួន",
+      "높이": "កំពស់",
+      "다섯째": "ទីប្រាំ",
+      "덧셈": "វិធីបូក",
+      "둘": "ពីរ",
+      "둘째": "ទីពីរ",
+      "마감": "ផុតកំណត់",
+      "문서": "ឯកសារកម្ម",
+      "사각형": "ចតុកោណកែង",
+      "설명": "ការពិពណ៌នា",
+      "성공": "ជោគជ័យ",
+      "셋째": "ទីបី",
+      "오른쪽": "ស្ដាំ",
+      "왼쪽": "ឆ្វេង",
+      "이유": "ករណី",
+      "차이": "នានត្ត",
+      "첫째": "ទីមួយ",
+      "초": "វិនាទី",
+      "최소": "ភាពតូចបំផុត",
+      "판번호": "កំណែ",
+      "하나": "មួយ",
+      "한쌍": "គូ",
+      "합": "ផលបូក",
+      "화면": "អេក្រង់",
+      "간격": "គម្លាត",
+      "계산": "គណនា",
+      "나누기": "សញ្ញាចែក",
+      "나라": "បុរី",
+      "더하기": "សញ្ញាបូក",
+      "방향": "ទិស",
+      "변환": "បម្លែង",
+      "빼기": "សញ្ញាដក",
+      "색": "ពណ៌",
+      "접두": "បុព្វបទ",
+      "통신": "គមនាគមន៍",
+      "후보": "បេក្ខជន",
+      "test_낱말": "test_ពាក្យ",
+      "test_언어": "test_ភាសា",
+      "계속": "បន្ត",
+      "깊이": "ជម្រៅ",
+      "뒤로": "ថយក្រោយ",
+      "수정": "កែប្រែ",
+      "아래": "បាត",
+      "예제": "ឧទាហរណ៍",
+      "위": "កំពូល",
+      "음수": "អវិជ្ជមាន",
+      "자바": "Java",
+      "참": "ពិត",
+      "최대": "អតិបរមា",
+      "특수": "ពិសេស",
+      "파이썬": "ផាយថុន",
+      "플래그": "ទង់",
+      "환경": "បរិស្ថាន"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "កណ្ដាល",
+      "wikt/middle"
+    ],
+    "간격": [
+      "គម្លាត",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "개발": [
+      "អភិវឌ្ឍន៍",
+      "wikt/development",
+      {
+        "entry_language_code": "km",
+        "form": "abhivaḍḍhana",
+        "language": "pi",
+        "relation": "borrowed"
+      }
+    ],
+    "거리": [
+      "ចម្ងាយ",
+      "wikt/distance"
+    ],
+    "계산": [
+      "គណនា",
+      "wikt-native/Khmer",
+      {
+        "entry_language": "Khmer",
+        "form": "गणना",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "계속": [
+      "បន្ត",
+      "commonvoice/km/pages/contribute/common.ftl#continue"
+    ],
+    "깊이": [
+      "ជម្រៅ",
+      "ui/libreoffice/81f12a100b2e348a"
+    ],
+    "까닭": [
+      "ហេតុ",
+      "wikt/cause",
+      {
+        "entry_language_code": "km",
+        "form": "ហេតុ",
+        "language": "okz",
+        "relation": "inherited"
+      }
+    ],
+    "나누기": [
+      "សញ្ញាចែក",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "បុរី",
+      "wikt-native/Khmer",
+      {
+        "entry_language": "Khmer",
+        "form": "पुरी",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "너비": [
+      "ទទីង",
+      "wikt/width"
+    ],
+    "넷째": [
+      "ទីបួន",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "កំពស់",
+      "wikt/height"
+    ],
+    "다섯째": [
+      "ទីប្រាំ",
+      "wikt/fifth"
+    ],
+    "닫기": [
+      "បិទ",
+      "ui/gtk/524b0a14d4e89900"
+    ],
+    "더하기": [
+      "សញ្ញាបូក",
+      "cldr/annotation-➕"
+    ],
+    "덧셈": [
+      "វិធីបូក",
+      "wikt/addition"
+    ],
+    "둘": [
+      "ពីរ",
+      "wikt/two",
+      {
+        "entry_language": "Khmer",
+        "form": "ពិរ៑",
+        "language": "okz",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "ទីពីរ",
+      "wikt/second"
+    ],
+    "뒤로": [
+      "ថយក្រោយ",
+      "commonvoice/km/pages/demo.ftl#card-button-back"
+    ],
+    "라이브러리": [
+      "បណ្ណាល័យ",
+      "ui/libreoffice/cb76cac3151e6a0b"
+    ],
+    "마감": [
+      "ផុតកំណត់",
+      "wikt/deadline"
+    ],
+    "마침": [
+      "បញ្ចប់",
+      "ui/libreoffice/7fd4c35f8df13346"
+    ],
+    "문서": [
+      "ឯកសារកម្ម",
+      "wikt/documentation"
+    ],
+    "방향": [
+      "ទិស",
+      "ui/gtk/60041dd87409b06f",
+      {
+        "entry_language_code": "km",
+        "form": "disā",
+        "language": "pi",
+        "relation": "borrowed"
+      }
+    ],
+    "변환": [
+      "បម្លែង",
+      "ui/gtk/c3d9f540b5890330"
+    ],
+    "보내기": [
+      "ផ្ញើ",
+      "ui/libreoffice/1bac23feaf43a440"
+    ],
+    "빼기": [
+      "សញ្ញាដក",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "ចតុកោណកែង",
+      "wikt/rectangle"
+    ],
+    "사전": [
+      "វចនានុក្រម",
+      "ui/libreoffice/6115ee9293292e86"
+    ],
+    "색": [
+      "ពណ៌",
+      "ui/gtk/b3e808583205d46c",
+      {
+        "entry_language_code": "km",
+        "form": "वर्ण",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "설명": [
+      "ការពិពណ៌នា",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "ជោគជ័យ",
+      "wikt/success"
+    ],
+    "셋째": [
+      "ទីបី",
+      "wikt/third"
+    ],
+    "수정": [
+      "កែប្រែ",
+      "ui/libreoffice/c9c4ca6370b242f4"
+    ],
+    "아래": [
+      "បាត",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "언어": [
+      "ភាសា",
+      "mw/pagelang-language",
+      {
+        "entry_language": "Khmer",
+        "form": "bhāsā",
+        "language": "pi",
+        "relation": "borrowed"
+      }
+    ],
+    "열기": [
+      "បើក",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "예제": [
+      "ឧទាហរណ៍",
+      "ui/libreoffice/34784ba24d3c498c"
+    ],
+    "오류": [
+      "កំហុស",
+      "ui/gtk/74a3e7670ad9e74e"
+    ],
+    "오른쪽": [
+      "ស្ដាំ",
+      "wikt/right",
+      {
+        "entry_language_code": "km",
+        "form": "*st₁am",
+        "language": "mkh-pro",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "ឆ្វេង",
+      "wikt/left"
+    ],
+    "위": [
+      "កំពូល",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "음수": [
+      "អវិជ្ជមាន",
+      "ui/libreoffice/c2742fbd8c63866e"
+    ],
+    "이유": [
+      "ករណី",
+      "wikt/reason",
+      {
+        "entry_language_code": "km",
+        "form": "karaṇà",
+        "language": "pi",
+        "relation": "borrowed"
+      }
+    ],
+    "자료": [
+      "ទិន្នន័យ",
+      "wikt/data",
+      {
+        "entry_language_code": "km",
+        "form": "dinna",
+        "language": "pi",
+        "relation": "borrowed"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "បុព្វបទ",
+      "wikt-native/Khmer",
+      {
+        "entry_language": "Khmer",
+        "form": "pubba",
+        "language": "pi",
+        "relation": "derived"
+      }
+    ],
+    "정수": [
+      "ចំនួនគត់",
+      "wd/Q12503"
+    ],
+    "조건": [
+      "លក្ខខណ្ឌ",
+      "ui/libreoffice/63e3e04968c904ad"
+    ],
+    "중지": [
+      "បញ្ឈប់",
+      "ui/gtk/6ffda5fd75fe43e2"
+    ],
+    "차이": [
+      "នានត្ត",
+      "wikt/difference",
+      {
+        "entry_language_code": "km",
+        "form": "nānatta",
+        "language": "pi",
+        "relation": "borrowed"
+      }
+    ],
+    "참": [
+      "ពិត",
+      "ui/libreoffice/9f9fa95c9ef33971"
+    ],
+    "첫째": [
+      "ទីមួយ",
+      "wikt/first"
+    ],
+    "초": [
+      "វិនាទី",
+      "wikt/second",
+      {
+        "entry_language": "Khmer",
+        "form": "विनाडी",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "최대": [
+      "អតិបរមា",
+      "ui/libreoffice/545df275cad7b585"
+    ],
+    "최소": [
+      "ភាពតូចបំផុត",
+      "wikt/minimum"
+    ],
+    "출력": [
+      "លទ្ធផល",
+      "ui/gtk/84220478db5f0902"
+    ],
+    "통신": [
+      "គមនាគមន៍",
+      "wikt-native/Khmer",
+      {
+        "entry_language": "Khmer",
+        "form": "gamana",
+        "language": "pi",
+        "relation": "borrowed"
+      }
+    ],
+    "특수": [
+      "ពិសេស",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "파이썬": [
+      "ផាយថុន",
+      "wd/Q28865"
+    ],
+    "파일": [
+      "ឯកសារ",
+      "wikt/file",
+      {
+        "entry_language_code": "km",
+        "form": "eka",
+        "language": "pi",
+        "relation": "borrowed"
+      }
+    ],
+    "판번호": [
+      "កំណែ",
+      "mw/version-software-version"
+    ],
+    "플래그": [
+      "ទង់",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "하나": [
+      "មួយ",
+      "wikt/one",
+      {
+        "entry_language": "Khmer",
+        "form": "*muəjʔ",
+        "language": "aav-pro",
+        "relation": "inherited"
+      }
+    ],
+    "한쌍": [
+      "គូ",
+      "wikt/pair"
+    ],
+    "합": [
+      "ផលបូក",
+      "wikt/sum"
+    ],
+    "화면": [
+      "អេក្រង់",
+      "wikt/screen",
+      {
+        "entry_language_code": "km",
+        "form": "écran",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "환경": [
+      "បរិស្ថាន",
+      "ui/libreoffice/d397b7025ae62fa7"
+    ],
+    "후보": [
+      "បេក្ខជន",
+      "wikt-native/Khmer"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "wikt-native/Khmer/គណនា": {
+      "url": "https://en.wiktionary.org/wiki/%E1%9E%82%E1%9E%8E%E1%9E%93%E1%9E%B6#Khmer",
+      "language": "km"
+    },
+    "commonvoice/km/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/km/pages/contribute/common.ftl"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/81f12a100b2e348a": {
+      "component": "svx",
+      "context": "extrustiondepthdialog|label2",
+      "korean": "깊이",
+      "msgid": "Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/Khmer/បុរី": {
+      "url": "https://en.wiktionary.org/wiki/%E1%9E%94%E1%9E%BB%E1%9E%9A%E1%9E%B8#Khmer",
+      "language": "km"
+    },
+    "wikt/width": {
+      "url": "https://en.wiktionary.org/wiki/width#English"
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt/height": {
+      "url": "https://en.wiktionary.org/wiki/height#English"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "ui/gtk/524b0a14d4e89900": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "닫기(_C)",
+      "msgid": "_Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "wikt/addition": {
+      "url": "https://en.wiktionary.org/wiki/addition#English"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/km/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/km/pages/demo.ftl"
+    },
+    "ui/libreoffice/cb76cac3151e6a0b": {
+      "component": "cui",
+      "context": "STR_LIBRARY",
+      "korean": "라이브러리",
+      "msgid": "Library",
+      "roles": [
+        "라이브러리"
+      ]
+    },
+    "wikt/deadline": {
+      "url": "https://en.wiktionary.org/wiki/deadline#English"
+    },
+    "ui/libreoffice/7fd4c35f8df13346": {
+      "component": "svx",
+      "context": "RID_SVXSTR_RECOVERYONLY_FINISH",
+      "korean": "마침(~F)",
+      "msgid": "~Finish",
+      "roles": [
+        "마침"
+      ]
+    },
+    "wikt/documentation": {
+      "url": "https://en.wiktionary.org/wiki/documentation#English"
+    },
+    "ui/gtk/60041dd87409b06f": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "ui/gtk/c3d9f540b5890330": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "변환(_C)",
+      "msgid": "_Convert",
+      "roles": [
+        "변환"
+      ]
+    },
+    "ui/libreoffice/1bac23feaf43a440": {
+      "component": "sfx2",
+      "context": "STR_PDF_EXPORT_SEND",
+      "korean": "보내기",
+      "msgid": "Send",
+      "roles": [
+        "보내기"
+      ]
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "ui/libreoffice/6115ee9293292e86": {
+      "component": "svtools",
+      "context": "STR_SVT_COLLATE_DICTIONARY",
+      "korean": "사전",
+      "msgid": "Dictionary",
+      "roles": [
+        "사전"
+      ]
+    },
+    "ui/gtk/b3e808583205d46c": {
+      "component": "po",
+      "context": "",
+      "korean": "색",
+      "msgid": "Color",
+      "roles": [
+        "색"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "ui/libreoffice/c9c4ca6370b242f4": {
+      "component": "svx",
+      "context": "chinesedictionary|modify",
+      "korean": "수정(_M)",
+      "msgid": "_Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "ui/libreoffice/34784ba24d3c498c": {
+      "component": "starmath",
+      "context": "RID_CATEGORY_EXAMPLES",
+      "korean": "예제",
+      "msgid": "Examples",
+      "roles": [
+        "예제"
+      ]
+    },
+    "ui/gtk/74a3e7670ad9e74e": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "오류",
+      "msgid": "Error",
+      "roles": [
+        "오류"
+      ]
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/libreoffice/c2742fbd8c63866e": {
+      "component": "sfx2",
+      "context": "editdurationdialog|negative",
+      "korean": "음수(_N)",
+      "msgid": "_Negative",
+      "roles": [
+        "음수"
+      ]
+    },
+    "wikt/reason": {
+      "url": "https://en.wiktionary.org/wiki/reason#English"
+    },
+    "wikt/data": {
+      "url": "https://en.wiktionary.org/wiki/data#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Khmer/បុព្វបទ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%9E%94%E1%9E%BB%E1%9E%96%E1%9F%92%E1%9E%9C%E1%9E%94%E1%9E%91#Khmer",
+      "language": "km"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "ui/libreoffice/63e3e04968c904ad": {
+      "component": "svx",
+      "context": "adddataitemdialog|calculatecond",
+      "korean": "조건",
+      "msgid": "Condition",
+      "roles": [
+        "조건"
+      ]
+    },
+    "ui/gtk/6ffda5fd75fe43e2": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "wikt/difference": {
+      "url": "https://en.wiktionary.org/wiki/difference#English"
+    },
+    "ui/libreoffice/9f9fa95c9ef33971": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_TRUE",
+      "korean": "참",
+      "msgid": "True",
+      "roles": [
+        "참"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "ui/libreoffice/545df275cad7b585": {
+      "component": "sc",
+      "context": "SCSTR_VALID_MAXIMUM",
+      "korean": "최대(~M)",
+      "msgid": "~Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "wikt/minimum": {
+      "url": "https://en.wiktionary.org/wiki/minimum#English"
+    },
+    "ui/gtk/84220478db5f0902": {
+      "component": "po",
+      "context": "",
+      "korean": "출력",
+      "msgid": "output",
+      "roles": [
+        "출력"
+      ]
+    },
+    "wikt-native/Khmer/គមនាគមន៍": {
+      "url": "https://en.wiktionary.org/wiki/%E1%9E%82%E1%9E%98%E1%9E%93%E1%9E%B6%E1%9E%82%E1%9E%98%E1%9E%93%E1%9F%8D#Khmer",
+      "language": "km"
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "wd/Q28865": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q28865.json",
+      "revision": 2579905709
+    },
+    "wikt/file": {
+      "url": "https://en.wiktionary.org/wiki/file#English"
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "wikt/sum": {
+      "url": "https://en.wiktionary.org/wiki/sum#English"
+    },
+    "wikt/screen": {
+      "url": "https://en.wiktionary.org/wiki/screen#English"
+    },
+    "ui/libreoffice/d397b7025ae62fa7": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_ENVIRONMENT",
+      "korean": "환경",
+      "msgid": "Environment",
+      "roles": [
+        "환경"
+      ]
+    },
+    "wikt-native/Khmer/បេក្ខជន": {
+      "url": "https://en.wiktionary.org/wiki/%E1%9E%94%E1%9F%81%E1%9E%80%E1%9F%92%E1%9E%81%E1%9E%87%E1%9E%93#Khmer",
+      "language": "km"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ពាក្យ",
+      "subject_role": "단어",
+      "attestation": [
+        "ពាក្យ",
+        "ui/libreoffice/a87ce2a1f348c0e8"
+      ],
+      "sources": {
+        "ui/libreoffice": {
+          "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+          "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+        },
+        "ui/libreoffice/a87ce2a1f348c0e8": {
+          "component": "cui",
+          "context": "editdictionarydialog|word_label",
+          "korean": "단어(_W)",
+          "msgid": "_Word",
+          "roles": [
+            "단어"
+          ]
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_ភាសា",
+      "subject_role": "언어",
+      "attestation": [
+        "ភាសា",
+        "mw/pagelang-language",
+        {
+          "entry_language": "Khmer",
+          "form": "bhāsā",
+          "language": "pi",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

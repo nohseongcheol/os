@@ -11,14 +11,14 @@ import time
 pozice = Path(__file__).resolve().parents[1]
 
 
-def 기다리기(검사, 설명, 제한=15):
-    끝 = time.monotonic() + 제한
+def 기다리기(검사, Popis, Limit=15):
+    끝 = time.monotonic() + Limit
     while time.monotonic() < 끝:
         VÝSLEDEK = 검사()
         if VÝSLEDEK:
             return VÝSLEDEK
         time.sleep(0.05)
-    raise AssertionError('časová_hodnota 초과: ' + 설명)
+    raise AssertionError('časová_hodnota 초과: ' + Popis)
 
 
 def zkoušky(Druh_HODNOTA):
@@ -67,7 +67,7 @@ def zkoušky(Druh_HODNOTA):
 
             기다리기(lambda: deklarace('READY'), Druh_HODNOTA + ' spuštění_stroje')
             assert b'JAVA SELFTEST PASS' in LOGZ_ZÁZNAM
-            assert '자바 기계어 jádro_HODNOTA Spustit_2'.encode() in LOGZ_ZÁZNAM
+            assert 'Java 기계어 jádro_HODNOTA Spustit_2'.encode() in LOGZ_ZÁZNAM
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')

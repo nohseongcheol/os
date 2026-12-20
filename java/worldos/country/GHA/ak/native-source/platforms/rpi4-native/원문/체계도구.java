@@ -6,7 +6,7 @@ public final class 체계도구 {
     static int 개수() { return 명령해석기.토큰수; }
     static void 실패(String 안내) { 명령해석기.결과=2; 단말.쓰기(안내); 단말.문자(10); }
     static void 오류(int 값) { 명령해석기.오류(값); }
-    static void 수항목(String 이름, int 값) { 단말.쓰기(이름); 단말.수(값); 단말.문자(10); }
+    static void 수항목(String edin, int 값) { 단말.쓰기(edin); 단말.수(값); 단말.문자(10); }
     static int 숫자(int 번호, int 한도) {
         if (번호>=개수() || 명령해석기.길이[번호]==0) return -1;
         int 값=0;
@@ -74,9 +74,9 @@ public final class 체계도구 {
         }
         단말.쓰기("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
-    static boolean 기다림(int 밀리초) {
-        int 시작=보드.밀리초();
-        while(보드.밀리초()-시작<밀리초) {
+    static boolean 기다림(int millisɛkɛn) {
+        int 시작=보드.millisɛkɛn();
+        while(보드.millisɛkɛn()-시작<millisɛkɛn) {
             if(셸입출력.대화가능()!=0){int 글자=보드.직렬읽기();if(글자==3 || 글자=='q' || 글자=='Q' || 글자==27 || 글자==-4096)return false;}
             보드.양보();
         }
@@ -87,7 +87,7 @@ public final class 체계도구 {
         for(int 자리=1;자리<개수();자리++) {
             if(같음(자리,"-c")){횟수=숫자(++자리,100);if(횟수<1){실패("ping: -c 1..100");return;}}
             else if(같음(자리,"-W")){제한=숫자(++자리,10);if(제한<1){실패("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(대상<0)대상=자리;else{실패("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(대상<0)대상=자리;else{실패("사용법: ping [-c 횟수] [-W s] IPv4");return;}
         }
         if(대상<0 || !주소읽기(대상)){실패("ping: an IPv4 address is required (DNS is not configured)");return;}
         int 주소=주소값, 보낸수=0, 받은수=0, 누적=0, 최솟값=100000, 최댓값=0;
@@ -96,8 +96,8 @@ public final class 체계도구 {
         for(int 순서=1;순서<=횟수 && 계속;순서++) {
             int 처리값=보드.응답보내기(주소,순서);
             if(처리값<0){오류(처리값);break;}보낸수++;
-            int 시작=보드.밀리초();
-            while(보드.응답읽기(0)==-11 && 보드.밀리초()-시작<제한)if(!기다림(1)){계속=false;break;}
+            int 시작=보드.millisɛkɛn();
+            while(보드.응답읽기(0)==-11 && 보드.millisɛkɛn()-시작<제한)if(!기다림(1)){계속=false;break;}
             if(!계속)break;
             if(보드.응답읽기(0)==0){
                 int 시간=보드.응답읽기(1);받은수++;누적+=시간;if(시간<최솟값)최솟값=시간;if(시간>최댓값)최댓값=시간;
@@ -109,7 +109,7 @@ public final class 체계도구 {
         if(받은수>0){단말.쓰기("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/받은수);단말.문자('/');단말.수(최댓값);단말.쓰기(" ms\n");}
         명령해석기.결과=계속?(받은수==0?1:0):130;
     }
-    static void 가동보기() { 단말.쓰기("up ");단말.수(보드.밀리초()/1000);단말.쓰기(" seconds\n"); }
+    static void 가동보기() { 단말.쓰기("up ");단말.수(보드.millisɛkɛn()/1000);단말.쓰기(" seconds\n"); }
     static void 기억보기() {
         수항목("ARM RAM KiB (firmware): ",보드.체계조회(0,0));
         수항목("Kernel image+BSS+stack KiB: ",보드.체계조회(1,0));
@@ -123,7 +123,7 @@ public final class 체계도구 {
     }
     static void 작업보기() {
         단말.쓰기("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.쓰기("1 - RUN - - ");단말.수(보드.밀리초());단말.쓰기(" kernel/shell\n");
+        단말.쓰기("1 - RUN - - ");단말.수(보드.millisɛkɛn());단말.쓰기(" kernel/shell\n");
         for(int 번호=1;번호<3;번호++)if(보드.작업상태(번호)>0){단말.수(번호+1);단말.쓰기(" - READY 64 - - kernel-task\n");}
         for(int 번호=0;번호<4;번호++){
             int 상태=보드.체계조회(20,번호);if(상태==0)continue;

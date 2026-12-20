@@ -43,7 +43,7 @@ def Executa_ordre():
                 màquina.Ordre('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 màquina.Ordre('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 RESULTAT[종류] = màquina.LOG_fila.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX Fitxer/공유 Posició/삭제 수명/Adreça protegir_VALOR/UDP/표준 입력/기존 Java', flush=True)
+                print('PASS:', 종류, 'POSIX Fitxer/공유 Posició/삭제 수명/Adreça protegir_VALOR/UDP/표준 Entrada/기존 Java', flush=True)
             finally:
                 màquina.Tanca()
         assert b'posix-udp' in CANTIDAD_RECIBIDA_dades and b'truncate' in CANTIDAD_RECIBIDA_dades and b'' in CANTIDAD_RECIBIDA_dades

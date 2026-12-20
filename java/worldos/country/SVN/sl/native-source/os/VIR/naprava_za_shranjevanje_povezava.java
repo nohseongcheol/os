@@ -7,8 +7,8 @@ public final class naprava_za_shranjevanje_povezava {
         for (int INDEX = 0; INDEX < 4; INDEX++) naprava_VALUE.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int Zaženi = naprava_VALUE.밀리초();
-        while (naprava_VALUE.밀리초() - Zaženi < 500) {
+        int Zaženi = naprava_VALUE.milisekunda();
+        while (naprava_VALUE.milisekunda() - Zaženi < 500) {
             int stanje_VALUE = naprava_VALUE.입출력바이트읽기(0x1f7);
             if (stanje_VALUE == 0 || stanje_VALUE == 255) return -19;
             if ((stanje_VALUE & 128) == 0) {

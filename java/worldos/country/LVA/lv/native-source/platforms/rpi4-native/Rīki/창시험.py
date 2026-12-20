@@ -34,7 +34,7 @@ def Palaist():
             기다리기(b'jkoros-native> ',0)
             čaula('terminal');turis_notikums(.3)
             čaula('mkdir first; cd first; export NAME=one')
-            sūtīt('vi 첫째.py\n'.encode(),b'NORMAL')
+            sūtīt('vi pirmais.py\n'.encode(),b'NORMAL')
             sūtīt('i값 = 21\nprint(VALUE * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             beigt_zvanu_Nobīde=time.monotonic()+3
@@ -42,22 +42,22 @@ def Palaist():
             sūtīt(saīsne_VALUE(1),b'TERMINAL FOCUS 2');turis_notikums(.2)
             assert b'/\r\n' in čaula('pwd')
             čaula('export NAME=two')
-            sūtīt('vi 둘째.txt\n'.encode(),b'NORMAL')
+            sūtīt('vi otrais.txt\n'.encode(),b'NORMAL')
             sūtīt('i두 번째 Logs\n'.encode(),b'INSERT')
             sūtīt(klikšķis_poga(180,12),b'TERMINAL FOCUS 1');turis_notikums(.2)
             komanda_MODE();sūtīt(b':wq\r')
             assert b'one:/first' in čaula('echo "$NAME:$PWD"')
-            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in čaula('cat 첫째.py')
-            mērs=čaula('python 첫째.py');assert b'42\r\n' in mērs,mērs
+            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in čaula('cat pirmais.py')
+            mērs=čaula('python pirmais.py');assert b'42\r\n' in mērs,mērs
             # Close the first shell with its actual title-bar X; second editor resumes.
             sūtīt(klikšķis_poga(560,63),b'TERMINAL FOCUS 2');turis_notikums(.2)
             komanda_MODE();sūtīt(b':wq\r')
             assert b'two:/' in čaula('echo "$NAME:$PWD"')
-            assert '두 번째 Logs'.encode() in čaula('cat 둘째.txt')
+            assert '두 번째 Logs'.encode() in čaula('cat otrais.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            sūtīt('vi 둘째.txt\n'.encode(),b'NORMAL');sūtīt(b'xu',b'NORMAL')
+            sūtīt('vi otrais.txt\n'.encode(),b'NORMAL');sūtīt(b'xu',b'NORMAL')
             sūtīt(b'iX',b'INSERT');komanda_MODE();sūtīt(b':q\r',b'Unsaved')
-            sūtīt(b':q!\r');assert '두 번째 Logs'.encode() in čaula('cat 둘째.txt')
+            sūtīt(b':q!\r');assert '두 번째 Logs'.encode() in čaula('cat otrais.txt')
             sūtīt(saīsne_VALUE(1),b'TERMINAL FOCUS 1');turis_notikums(.2)
             sūtīt(saīsne_VALUE(1),b'TERMINAL FOCUS 3');turis_notikums(.2)
             sūtīt(saīsne_VALUE(1),b'TERMINAL FOCUS 4');turis_notikums(.2)

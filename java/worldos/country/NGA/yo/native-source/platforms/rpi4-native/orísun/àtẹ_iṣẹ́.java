@@ -17,7 +17,7 @@ public final class àtẹ_iṣẹ́ {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int díjììtì_iye(int ẹyọ_ọ̀rọ̀_iye) { return ẹyọ_ọ̀rọ̀_iye <= '9' ? ẹyọ_ọ̀rọ̀_iye - '0' : ẹyọ_ọ̀rọ̀_iye - 'A' + 10; }
-    static void SMS(int 가로, int 세로, String Àkóónú_iye, int 색) {
+    static void SMS(int 가로, int 세로, String Àkóónú_iye, int ní_àwọ̀) {
         for (int ẹyọ_ọ̀rọ̀_iye = 0; ẹyọ_ọ̀rọ̀_iye < Àkóónú_iye.length(); ẹyọ_ọ̀rọ̀_iye++) {
             int 찾음 = -1;
             for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == Àkóónú_iye.charAt(ẹyọ_ọ̀rọ̀_iye)) 찾음 = 후보;
@@ -26,7 +26,7 @@ public final class àtẹ_iṣẹ́ {
                 int 위치 = 찾음 * 14 + ìlà_ìbú_iye * 2;
                 int bíìtì_iye = díjììtì_iye(모양들.charAt(위치)) * 16 + díjììtì_iye(모양들.charAt(위치 + 1));
                 for (int ìlà_òró_iye = 0; ìlà_òró_iye < 5; ìlà_òró_iye++) if ((bíìtì_iye & (16 >> ìlà_òró_iye)) != 0)
-                    kánẹ́ẹ̀lì.사각형(가로 + ẹyọ_ọ̀rọ̀_iye * 12 + ìlà_òró_iye * 2, 세로 + ìlà_ìbú_iye * 2, 2, 2, 색);
+                    kánẹ́ẹ̀lì.사각형(가로 + ẹyọ_ọ̀rọ̀_iye * 12 + ìlà_òró_iye * 2, 세로 + ìlà_ìbú_iye * 2, 2, 2, ní_àwọ̀);
             }
         }
     }

@@ -34,15 +34,15 @@ def Жүргүзүү():
                 except (SyntaxError, UnicodeError) as Ката:
                     киргизме_жазуу_маани['parse_error'] = str(Ката)
             жазуу_катар.append(киргизме_жазуу_маани)
-    결과 = {'scope': 'first-party Java/C/C++/Python, entire jkoros repository',
+    натыйжа = {'scope': 'first-party Java/C/C++/Python, entire jkoros repository',
           'excluded_directory_names': sorted(제외), 'files': жазуу_катар,
           'file_count': len(жазуу_катар), 'ascii_filename_count': sum(киргизме_жазуу_маани['ascii_filename'] for киргизме_жазуу_маани in жазуу_катар),
           'python_files_with_ascii_declarations': sum(bool(киргизме_жазуу_маани.get('ascii_python_declarations')) for киргизме_жазуу_маани in жазуу_катар),
           'all_repository_identifiers_korean': False,
           'note': '표준 Туташуу 계약과 호환 진입점도 목록에 포함한다. ASCII가 곧 결함이라는 뜻은 아니다. C 의미 분석은 naming/report.json을 본다.'}
     көздөө_жайы_маани = 기준/'build/verification/naming'; көздөө_жайы_маани.mkdir(parents=True, exist_ok=True)
-    (көздөө_жайы_маани/'source-review.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2)+'\n')
-    print('Булак', 결과['file_count'], '개; ASCII файл_аты_СМС', 결과['ascii_filename_count'],
-          '개; 영어 선언이 남은 Python Файл', 결과['python_files_with_ascii_declarations'], '개')
+    (көздөө_жайы_маани/'source-review.json').write_text(json.dumps(натыйжа, ensure_ascii=False, indent=2)+'\n')
+    print('Булак', натыйжа['file_count'], '개; ASCII файл_аты_СМС', натыйжа['ascii_filename_count'],
+          '개; 영어 선언이 남은 Python Файл', натыйжа['python_files_with_ascii_declarations'], '개')
 
 if __name__ == '__main__': Жүргүзүү()

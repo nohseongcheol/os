@@ -37,7 +37,7 @@ public final class Memorja_Fajls {
         mogħdija[INDEX] = VALUE; return 0;
     }
     static int sab_entrata() {
-        for (int fajl_INDEX = 0; fajl_INDEX < fajl_COUNT; fajl_INDEX++) if (이름길이[fajl_INDEX] > 0 && 이름길이[fajl_INDEX] == 정규길이 && 접두(isem, fajl_INDEX * 64, 이름길이[fajl_INDEX], 정규, 정규길이)) return fajl_INDEX;
+        for (int fajl_INDEX = 0; fajl_INDEX < fajl_COUNT; fajl_INDEX++) if (이름길이[fajl_INDEX] > 0 && 이름길이[fajl_INDEX] == 정규길이 && Prefiss(isem, fajl_INDEX * 64, 이름길이[fajl_INDEX], 정규, 정규길이)) return fajl_INDEX;
         return -1;
     }
     public static int fetaħ(int 플래그) {
@@ -133,7 +133,7 @@ public final class Memorja_Fajls {
     public static int 공개파일크기(int INDEX) { return INDEX >= 0 && INDEX < fajl_COUNT ? tul_VALUE[INDEX] : -22; }
     static int[] 정규 = new int[64], 현재 = new int[64], direttorju_isem = new int[16 * 64], direttorju_tul = new int[16];
     static int 정규길이, 현재길이;
-    static boolean 접두(int[] 이름들, int serje, int mogħdija_VALUE, int[] 앞, int leading_mogħdija) {
+    static boolean Prefiss(int[] 이름들, int serje, int mogħdija_VALUE, int[] 앞, int leading_mogħdija) {
         if (mogħdija_VALUE < leading_mogħdija) return false;
         for (int Loop_INDEX = 0; Loop_INDEX < leading_mogħdija; Loop_INDEX++) if (이름들[serje + Loop_INDEX] != 앞[Loop_INDEX]) return false;
         return true;
@@ -160,7 +160,7 @@ public final class Memorja_Fajls {
     }
     static int sab_direttorju(int entrata_COUNT) {
         if (entrata_COUNT == 0) return 0;
-        for (int Loop_INDEX = 1; Loop_INDEX < 16; Loop_INDEX++) if (direttorju_tul[Loop_INDEX] == entrata_COUNT && 접두(direttorju_isem, Loop_INDEX * 64, entrata_COUNT, 정규, entrata_COUNT)) return Loop_INDEX;
+        for (int Loop_INDEX = 1; Loop_INDEX < 16; Loop_INDEX++) if (direttorju_tul[Loop_INDEX] == entrata_COUNT && Prefiss(direttorju_isem, Loop_INDEX * 64, entrata_COUNT, 정규, entrata_COUNT)) return Loop_INDEX;
         return -1;
     }
     static int 부모확인() {
@@ -189,12 +189,12 @@ public final class Memorja_Fajls {
     public static int neħħa_direttorju() {
         int 처리값 = nnormalizza_VALUE(); if (처리값 < 0) return 처리값;
         int 폴더번호 = sab_direttorju(정규길이); if (폴더번호 < 0) return -2; if (폴더번호 == 0) return -16;
-        if (현재길이 == 정규길이 && 접두(현재, 0, 현재길이, 정규, 정규길이)) return -16;
+        if (현재길이 == 정규길이 && Prefiss(현재, 0, 현재길이, 정규, 정규길이)) return -16;
         for (int Loop_INDEX = 0; Loop_INDEX < fajl_COUNT; Loop_INDEX++) {
-            if (이름길이[Loop_INDEX] > 정규길이 && 접두(isem, Loop_INDEX * 64, 이름길이[Loop_INDEX], 정규, 정규길이) && isem[Loop_INDEX * 64 + 정규길이] == '/') return -39;
+            if (이름길이[Loop_INDEX] > 정규길이 && Prefiss(isem, Loop_INDEX * 64, 이름길이[Loop_INDEX], 정규, 정규길이) && isem[Loop_INDEX * 64 + 정규길이] == '/') return -39;
         }
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) {
-            if (direttorju_tul[Loop_INDEX] > 정규길이 && 접두(direttorju_isem, Loop_INDEX * 64, direttorju_tul[Loop_INDEX], 정규, 정규길이) && direttorju_isem[Loop_INDEX * 64 + 정규길이] == '/') return -39;
+            if (direttorju_tul[Loop_INDEX] > 정규길이 && Prefiss(direttorju_isem, Loop_INDEX * 64, direttorju_tul[Loop_INDEX], 정규, 정규길이) && direttorju_isem[Loop_INDEX * 64 + 정규길이] == '/') return -39;
         }
         direttorju_tul[폴더번호] = 0; return 0;
     }
@@ -208,7 +208,7 @@ public final class Memorja_Fajls {
         이름길이[원본번호] = 정규길이; for (int Loop_INDEX = 0; Loop_INDEX < 정규길이; Loop_INDEX++) isem[원본번호 * 64 + Loop_INDEX] = 정규[Loop_INDEX]; return 0;
     }
     static int entrata_Bidu(int[] data_ARRAY, int 시작점, int entrata_COUNT) {
-        if (!접두(data_ARRAY, 시작점, entrata_COUNT, 정규, 정규길이)) return -1;
+        if (!Prefiss(data_ARRAY, 시작점, entrata_COUNT, 정규, 정규길이)) return -1;
         int Bidu_pożizzjoni = 정규길이;
         if (Bidu_pożizzjoni > 0) { if (entrata_COUNT <= Bidu_pożizzjoni || data_ARRAY[시작점 + Bidu_pożizzjoni] != '/') return -1; Bidu_pożizzjoni++; }
         if (entrata_COUNT <= Bidu_pożizzjoni) return -1;

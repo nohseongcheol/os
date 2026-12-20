@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** kitayega_agaciro IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** kitayega_agaciro IPv4/ARP/UDP. Kinini 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class Urusobemiyoboro_Ikirundo {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int Urusobemiyoboro_masiki = 0xffffff00; /* ip.conf:NETMASK */
@@ -9,11 +9,11 @@ public final class Urusobemiyoboro_Ikirundo {
     static int[] 받은자료 = new int[4096], 찾은장치 = new int[6];
     static int 찾을주소 = 0, 찾은주소 = 0, indanga_agaciro = 0, 폐기수 = 0;
 
-    static int umubare_wuzuye_16(int[] ikadiri_umugerekashakiro, int 위치) { return (ikadiri_umugerekashakiro[위치] << 8) | ikadiri_umugerekashakiro[위치 + 1]; }
-    static int umubare_wuzuye_32(int[] ikadiri_umugerekashakiro, int 위치) { return (umubare_wuzuye_16(ikadiri_umugerekashakiro, 위치) << 16) | umubare_wuzuye_16(ikadiri_umugerekashakiro, 위치 + 2); }
-    static void 넣기16(int[] ikadiri_umugerekashakiro, int 위치, int agaciro) { ikadiri_umugerekashakiro[위치] = (agaciro >>> 8) & 255; ikadiri_umugerekashakiro[위치 + 1] = agaciro & 255; }
-    static void 넣기32(int[] ikadiri_umugerekashakiro, int 위치, int agaciro) { 넣기16(ikadiri_umugerekashakiro, 위치, agaciro >>> 16); 넣기16(ikadiri_umugerekashakiro, 위치 + 2, agaciro); }
-    static int 합(int[] ikadiri_umugerekashakiro, int ihuriro, int uburebure_agaciro, int agaciro) {
+    static int umubare_wuzuye_16(int[] ikadiri_umugerekashakiro, int umwanya) { return (ikadiri_umugerekashakiro[umwanya] << 8) | ikadiri_umugerekashakiro[umwanya + 1]; }
+    static int umubare_wuzuye_32(int[] ikadiri_umugerekashakiro, int umwanya) { return (umubare_wuzuye_16(ikadiri_umugerekashakiro, umwanya) << 16) | umubare_wuzuye_16(ikadiri_umugerekashakiro, umwanya + 2); }
+    static void 넣기16(int[] ikadiri_umugerekashakiro, int umwanya, int agaciro) { ikadiri_umugerekashakiro[umwanya] = (agaciro >>> 8) & 255; ikadiri_umugerekashakiro[umwanya + 1] = agaciro & 255; }
+    static void 넣기32(int[] ikadiri_umugerekashakiro, int umwanya, int agaciro) { 넣기16(ikadiri_umugerekashakiro, umwanya, agaciro >>> 16); 넣기16(ikadiri_umugerekashakiro, umwanya + 2, agaciro); }
+    static int Igiteranyo(int[] ikadiri_umugerekashakiro, int ihuriro, int uburebure_agaciro, int agaciro) {
         for (int umugerekashakiro = 0; umugerekashakiro < uburebure_agaciro; umugerekashakiro += 2)
             agaciro += (ikadiri_umugerekashakiro[ihuriro + umugerekashakiro] << 8) | (umugerekashakiro + 1 < uburebure_agaciro ? ikadiri_umugerekashakiro[ihuriro + umugerekashakiro + 1] : 0);
         while ((agaciro >>> 16) != 0) agaciro = (agaciro & 65535) + (agaciro >>> 16);
@@ -112,11 +112,11 @@ public final class Urusobemiyoboro_Ikirundo {
         int Umutwengaruka_uburebure = (입력틀[14] & 15) * 4, 전체길이 = umubare_wuzuye_16(입력틀, 16);
         if (Umutwengaruka_uburebure < 20 || Umutwengaruka_uburebure > 60 || 전체길이 < Umutwengaruka_uburebure + 8 || 전체길이 > uburebure_agaciro - 14
             || (umubare_wuzuye_16(입력틀, 20) & 0x3fff) != 0 || 입력틀[23] != 17
-            || umubare_wuzuye_32(입력틀, 30) != 내주소 || 합(입력틀, 14, Umutwengaruka_uburebure, 0) != 65535) { 폐기수++; return; }
+            || umubare_wuzuye_32(입력틀, 30) != 내주소 || Igiteranyo(입력틀, 14, Umutwengaruka_uburebure, 0) != 65535) { 폐기수++; return; }
         int ihuriro = 14 + Umutwengaruka_uburebure, amakurushingiro_uburebure = umubare_wuzuye_16(입력틀, ihuriro + 4);
         if (amakurushingiro_uburebure < 8 || amakurushingiro_uburebure != 전체길이 - Umutwengaruka_uburebure || amakurushingiro_uburebure > 1032) { 폐기수++; return; }
         int 출발 = umubare_wuzuye_32(입력틀, 26);
-        if (umubare_wuzuye_16(입력틀, ihuriro + 6) != 0 && 합(입력틀, ihuriro, amakurushingiro_uburebure, 가상머리합(출발, 내주소, amakurushingiro_uburebure)) != 65535) {
+        if (umubare_wuzuye_16(입력틀, ihuriro + 6) != 0 && Igiteranyo(입력틀, ihuriro, amakurushingiro_uburebure, 가상머리합(출발, 내주소, amakurushingiro_uburebure)) != 65535) {
             폐기수++; return;
         }
         int aho_ijya_agaciro = umubare_wuzuye_16(입력틀, ihuriro + 2);
@@ -140,9 +140,9 @@ public final class Urusobemiyoboro_Ikirundo {
         int 다음 = (aderesi & Urusobemiyoboro_masiki) == (내주소 & Urusobemiyoboro_masiki) ? aderesi : muhuzaporotokore_agaciro;
         if (다음 == 찾은주소) return 0;
         찾을주소 = 다음;
-        int ihuriro = igendanwa_agaciro.밀리초(), 다음요청 = ihuriro;
-        while (igendanwa_agaciro.밀리초() - ihuriro < 1000) {
-            if (igendanwa_agaciro.밀리초() - 다음요청 >= 0) { 주소요청(다음); 다음요청 += 300; }
+        int ihuriro = igendanwa_agaciro.milisegonda(), 다음요청 = ihuriro;
+        while (igendanwa_agaciro.milisegonda() - ihuriro < 1000) {
+            if (igendanwa_agaciro.milisegonda() - 다음요청 >= 0) { 주소요청(다음); 다음요청 += 300; }
             gusuzuma();
             if (찾은주소 == 다음) return 0;
             igendanwa_agaciro.잠시양보();
@@ -154,26 +154,26 @@ public final class Urusobemiyoboro_Ikirundo {
         if (umwanya_icyinjizwa < 0) return -9;
         if (Urusobemiyoboro_mukoresha.입출력기준주소 == 0) return -19;
         if (접속번호 < 1 || 접속번호 > 65535 || uburebure_agaciro < 0 || uburebure_agaciro > 1024) return -22;
-        int 결과 = gushaka_aderesi(aderesi);
-        if (결과 < 0) return 결과;
+        int Igisubizo = gushaka_aderesi(aderesi);
+        if (Igisubizo < 0) return Igisubizo;
         바깥머리(0x0800, false);
         출력틀[14] = 0x45; 출력틀[15] = 0; 넣기16(출력틀, 16, 28 + uburebure_agaciro);
         넣기16(출력틀, 18, indanga_agaciro++); 넣기16(출력틀, 20, 0x4000);
         출력틀[22] = 64; 출력틀[23] = 17; 넣기16(출력틀, 24, 0);
         넣기32(출력틀, 26, 내주소); 넣기32(출력틀, 30, aderesi);
-        넣기16(출력틀, 24, ~합(출력틀, 14, 20, 0));
+        넣기16(출력틀, 24, ~Igiteranyo(출력틀, 14, 20, 0));
         넣기16(출력틀, 34, 접속번호들[umwanya_icyinjizwa]); 넣기16(출력틀, 36, 접속번호);
         넣기16(출력틀, 38, uburebure_agaciro + 8); 넣기16(출력틀, 40, 0);
         for (int umugerekashakiro = 0; umugerekashakiro < uburebure_agaciro; umugerekashakiro++) 출력틀[42 + umugerekashakiro] = amakurushingiro[umugerekashakiro] & 255;
-        int 검사합 = (~합(출력틀, 34, uburebure_agaciro + 8, 가상머리합(내주소, aderesi, uburebure_agaciro + 8))) & 65535;
+        int 검사합 = (~Igiteranyo(출력틀, 34, uburebure_agaciro + 8, 가상머리합(내주소, aderesi, uburebure_agaciro + 8))) & 65535;
         넣기16(출력틀, 40, 검사합 == 0 ? 65535 : 검사합);
-        결과 = Urusobemiyoboro_mukoresha.kohereza(출력틀, uburebure_agaciro + 42);
-        return 결과 < 0 ? 결과 : uburebure_agaciro;
+        Igisubizo = Urusobemiyoboro_mukoresha.kohereza(출력틀, uburebure_agaciro + 42);
+        return Igisubizo < 0 ? Igisubizo : uburebure_agaciro;
     }
     static int 받기(int umukondo_agaciro, int[] amakurushingiro, int 용량, int 제한) {
         int umwanya_icyinjizwa = umugerekashakiro(umukondo_agaciro);
         if (umwanya_icyinjizwa < 0) return -9;
-        int ihuriro = igendanwa_agaciro.밀리초();
+        int ihuriro = igendanwa_agaciro.milisegonda();
         while (true) {
             gusuzuma();
             int uburebure_agaciro = 받은길이[umwanya_icyinjizwa];
@@ -184,7 +184,7 @@ public final class Urusobemiyoboro_Ikirundo {
                 return uburebure_agaciro;
             }
             if (제한 == 0) return -11;
-            if (igendanwa_agaciro.밀리초() - ihuriro >= 제한) return -110;
+            if (igendanwa_agaciro.milisegonda() - ihuriro >= 제한) return -110;
             igendanwa_agaciro.잠시양보();
         }
     }

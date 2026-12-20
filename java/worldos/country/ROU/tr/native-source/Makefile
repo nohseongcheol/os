@@ -35,7 +35,7 @@ rpi-image:
 rpi-test:
 	$(MAKE) -C platforms/rpi4 test
 korean-java:
-	$(MAKE) -C 한국어자바
+	$(MAKE) -C YerelJava
 
 .PHONY: rpi-native rpi-native-run rpi-native-desktop rpi-native-test rpi-native-image
 rpi-native:
@@ -59,10 +59,10 @@ run-gui:
 	$(MAKE) -C os run-gui
 
 vbox:
-	$(PYTHON) araçlar/가상상자.py run
+	$(PYTHON) araçlar/VirtualBoxYöneticisi.py run
 
 vbox-status:
-	$(PYTHON) araçlar/가상상자.py status
+	$(PYTHON) araçlar/VirtualBoxYöneticisi.py status
 
 test-vbox:
 	$(PYTHON) -m unittest discover -s araçlar/sınamalar -p 'test_*.py' -v
@@ -72,14 +72,14 @@ test:
 	$(MAKE) -C os test
 
 legacy-test:
-	$(MAKE) -f açmak_girdi.mk 검사
+	$(MAKE) -f açmak_girdi.mk Denetimler
 
 .PHONY: clean
 clean:
 	$(MAKE) -C compiler clean
 	$(MAKE) -C os clean
 	$(MAKE) -C posix-kor clean
-	$(MAKE) -C 한국어자바 clean
+	$(MAKE) -C YerelJava clean
 	$(MAKE) -C platforms/rpi4 clean
 	$(MAKE) -C platforms/rpi4-native clean
 	rm -rf -- build sonuç

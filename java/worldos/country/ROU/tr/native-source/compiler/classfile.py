@@ -5,7 +5,7 @@ This validates file structure and instruction boundaries, not JVM type safety.
 import struct
 import zipfile
 from pathlib import Path
-from derleyici import derleme_hatası, 자료읽기, 수정유티에프해독
+from derleyici import derleme_hatası, veriyiOku, değiştirilmişUTF8Çöz
 
 
 NAMES = '''nop aconst_null iconst_m1 iconst_0 iconst_1 iconst_2 iconst_3 iconst_4 iconst_5
@@ -57,45 +57,45 @@ def width(desc): return 2 if desc in ('J', 'D') else (0 if desc == 'V' else 1)
 
 
 def instructions(data):
-    r, out, branches = 자료읽기(data), [], []
+    r, out, branches = veriyiOku(data), [], []
     while r.konum < len(data):
-        pc, op = r.konum, r.수('B')
+        pc, op = r.konum, r.sayı('B')
         if op >= len(NAMES): raise derleme_hatası('Reserved/invalid opcode 0x{:02x} at {}'.format(op, pc))
         args = []
-        if op in (16, 17): args = [r.수('b' if op == 16 else 'h')]
-        elif op in (18, 188) or 21 <= op <= 25 or 54 <= op <= 58 or op == 169: args = [r.수('B')]
-        elif op in (19, 20) or 178 <= op <= 184 or op in (187, 189, 192, 193): args = [r.수('H')]
-        elif op == 132: args = [r.수('B'), r.수('b')]
+        if op in (16, 17): args = [r.sayı('b' if op == 16 else 'h')]
+        elif op in (18, 188) or 21 <= op <= 25 or 54 <= op <= 58 or op == 169: args = [r.sayı('B')]
+        elif op in (19, 20) or 178 <= op <= 184 or op in (187, 189, 192, 193): args = [r.sayı('H')]
+        elif op == 132: args = [r.sayı('B'), r.sayı('b')]
         elif 153 <= op <= 168 or op in (198, 199, 200, 201):
-            args = [pc + r.수('i' if op >= 200 else 'h')]; branches += args
+            args = [pc + r.sayı('i' if op >= 200 else 'h')]; branches += args
         elif op in (170, 171):
             while r.konum % 4:
-                if r.수('B'): raise derleme_hatası('Nonzero switch padding')
-            default = pc + r.수('i')
+                if r.sayı('B'): raise derleme_hatası('Nonzero switch padding')
+            default = pc + r.sayı('i')
             if op == 170:
-                low, high = r.수('i'), r.수('i')
+                low, high = r.sayı('i'), r.sayı('i')
                 count = high - low + 1
                 if count < 1 or count > (len(data) - r.konum) // 4: raise derleme_hatası('Invalid tableswitch size')
-                pairs = [(v, pc + r.수('i')) for v in range(low, high + 1)]
+                pairs = [(v, pc + r.sayı('i')) for v in range(low, high + 1)]
             else:
-                count = r.수('i')
+                count = r.sayı('i')
                 if count < 0 or count > (len(data) - r.konum) // 8: raise derleme_hatası('Invalid lookupswitch size')
-                pairs = [(r.수('i'), pc + r.수('i')) for _ in range(count)]
+                pairs = [(r.sayı('i'), pc + r.sayı('i')) for _ in range(count)]
                 if any(pairs[i][0] >= pairs[i + 1][0] for i in range(count - 1)):
                     raise derleme_hatası('Unsorted lookupswitch')
             args = [default, pairs]; branches += [default] + [v for _, v in pairs]
         elif op in (185, 186):
-            index, a, b = r.수('H'), r.수('B'), r.수('B')
+            index, a, b = r.sayı('H'), r.sayı('B'), r.sayı('B')
             if b or (op == 186 and a) or (op == 185 and not a): raise derleme_hatası('Invalid invoke operands')
             args = [index, a]
         elif op == 196:
-            sub, index = r.수('B'), r.수('H')
+            sub, index = r.sayı('B'), r.sayı('H')
             if sub not in tuple(range(21, 26)) + tuple(range(54, 59)) + (132, 169):
                 raise derleme_hatası('Invalid wide opcode')
             args = [sub, index]
-            if sub == 132: args.append(r.수('h'))
+            if sub == 132: args.append(r.sayı('h'))
         elif op == 197:
-            args = [r.수('H'), r.수('B')]
+            args = [r.sayı('H'), r.sayı('B')]
             if not args[1]: raise derleme_hatası('Zero multianewarray dimensions')
         if op == 188 and args[0] not in range(4, 12): raise derleme_hatası('Invalid newarray type')
         out.append((pc, op, args))
@@ -107,27 +107,27 @@ def instructions(data):
 class ClassFile:
     def __init__(self, data, origin='class'):
         self.origin = origin
-        r = 자료읽기(data)
-        if r.수('I') != 0xcafebabe: raise derleme_hatası('Invalid class magic: ' + origin)
-        self.minor, self.major = r.수('H'), r.수('H')
-        self.cp = [None] * r.수('H')
+        r = veriyiOku(data)
+        if r.sayı('I') != 0xcafebabe: raise derleme_hatası('Invalid class magic: ' + origin)
+        self.minor, self.major = r.sayı('H'), r.sayı('H')
+        self.cp = [None] * r.sayı('H')
         if not self.cp: raise derleme_hatası('Empty constant pool')
         i = 1
         while i < len(self.cp):
-            tag = r.수('B')
-            if tag == 1: value = 수정유티에프해독(r.Okuma(r.수('H')))
-            elif tag in (3, 4): value = r.수('I')
-            elif tag in (5, 6): value = r.수('Q')
-            elif tag in (7, 8, 16, 19, 20): value = r.수('H')
-            elif tag in (9, 10, 11, 12, 17, 18): value = (r.수('H'), r.수('H'))
-            elif tag == 15: value = (r.수('B'), r.수('H'))
+            tag = r.sayı('B')
+            if tag == 1: value = değiştirilmişUTF8Çöz(r.Okuma(r.sayı('H')))
+            elif tag in (3, 4): value = r.sayı('I')
+            elif tag in (5, 6): value = r.sayı('Q')
+            elif tag in (7, 8, 16, 19, 20): value = r.sayı('H')
+            elif tag in (9, 10, 11, 12, 17, 18): value = (r.sayı('H'), r.sayı('H'))
+            elif tag == 15: value = (r.sayı('B'), r.sayı('H'))
             else: raise derleme_hatası('Unknown constant tag {}: {}'.format(tag, origin))
             self.cp[i] = (tag, value)
             i += 2 if tag in (5, 6) else 1
             if i > len(self.cp): raise derleme_hatası('Truncated category-2 constant')
-        self.access, name, parent = r.수('H'), r.수('H'), r.수('H')
+        self.access, name, parent = r.sayı('H'), r.sayı('H'), r.sayı('H')
         self.name, self.parent = self.classname(name), self.classname(parent) if parent else None
-        self.interfaces = [self.classname(r.수('H')) for _ in range(r.수('H'))]
+        self.interfaces = [self.classname(r.sayı('H')) for _ in range(r.sayı('H'))]
         self.fields, self.methods = self.members(r, False), self.members(r, True)
         self.attrs = self.attributes(r)
         if r.konum != len(data): raise derleme_hatası('Trailing bytes: ' + origin)
@@ -146,9 +146,9 @@ class ClassFile:
 
     def attributes(self, r):
         attrs = {}
-        for _ in range(r.수('H')):
-            name = self.utf(r.수('H'))
-            value = r.Okuma(r.수('I'))
+        for _ in range(r.sayı('H')):
+            name = self.utf(r.sayı('H'))
+            value = r.Okuma(r.sayı('I'))
             if name in attrs and name in ('Code', 'ConstantValue', 'BootstrapMethods'):
                 raise derleme_hatası('Duplicate attribute: ' + name)
             attrs[name] = value
@@ -156,8 +156,8 @@ class ClassFile:
 
     def members(self, r, method):
         result, seen = [], set()
-        for _ in range(r.수('H')):
-            access, name, desc = r.수('H'), self.utf(r.수('H')), self.utf(r.수('H'))
+        for _ in range(r.sayı('H')):
+            access, name, desc = r.sayı('H'), self.utf(r.sayı('H')), self.utf(r.sayı('H'))
             descriptor(desc, method)
             if (name, desc) in seen: raise derleme_hatası('Duplicate member: ' + name)
             seen.add((name, desc))
@@ -166,11 +166,11 @@ class ClassFile:
 
     def code(self, attrs):
         if 'Code' not in attrs: return None
-        r = 자료읽기(attrs['Code'])
-        stack, locals_, size = r.수('H'), r.수('H'), r.수('I')
+        r = veriyiOku(attrs['Code'])
+        stack, locals_, size = r.sayı('H'), r.sayı('H'), r.sayı('I')
         if size < 1 or size > 65535: raise derleme_hatası('Invalid Code length')
         code = instructions(r.Okuma(size))
-        handlers = [tuple(r.수('H') for _ in range(4)) for _ in range(r.수('H'))]
+        handlers = [tuple(r.sayı('H') for _ in range(4)) for _ in range(r.sayı('H'))]
         boundaries = {pc for pc, _, _ in code}
         for start, end, target, catch in handlers:
             if start not in boundaries or end not in boundaries | {size} or start >= end or target not in boundaries:

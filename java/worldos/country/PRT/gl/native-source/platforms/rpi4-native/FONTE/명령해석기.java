@@ -7,7 +7,7 @@ public final class 명령해석기 {
     static boolean 앞줄;
     static void 원바이트(int VALOR) { Panel.직렬쓰기(VALOR); }
     static int 줄읽기() { return liña_Editor.Lectura(); }
-    static boolean 나누기(int Tamaño) {
+    static boolean división(int Tamaño) {
         int Posición = 0, 끝 = 0; ficha_CONTAR = 0;
         while (Posición < Tamaño) {
             while (Posición < Tamaño && (Liña[Posición] == 32 || Liña[Posición] == 9)) Posición++;
@@ -61,14 +61,14 @@ public final class 명령해석기 {
         int RESULTANTE = CAMIÑO(1); if (RESULTANTE < 0) { ERRO(RESULTANTE); return; }
         editar_nome_duración = duración_VALOR[1];
         for (int Loop_ÍNDICE = 0; Loop_ÍNDICE < editar_nome_duración; Loop_ÍNDICE++) editar_nome[Loop_ÍNDICE] = ficha_VALOR[시작점[1] + Loop_ÍNDICE];
-        단말.Escritura("EDIT: Ficheiro 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
+        단말.Escritura("EDIT: Ficheiro 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(máximo 16384바이트)\n");
         int Tamaño = 0;
         while (true) {
-            단말.Escritura("edit> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Escritura("EDIT CANCELLED\n"); return; }
-            if (입력 == 1 && Liña[0] == '.') break;
-            if (입력 + 1 > Edición_Contido.length - Tamaño) { 단말.Escritura("EDIT CANCELLED: file too large\n"); return; }
-            for (int Loop_ÍNDICE = 0; Loop_ÍNDICE < 입력; Loop_ÍNDICE++) Edición_Contido[Tamaño++] = Liña[Loop_ÍNDICE];
+            단말.Escritura("edit> "); int Entrada = 줄읽기();
+            if (Entrada < 0) { 단말.Escritura("EDIT CANCELLED\n"); return; }
+            if (Entrada == 1 && Liña[0] == '.') break;
+            if (Entrada + 1 > Edición_Contido.length - Tamaño) { 단말.Escritura("EDIT CANCELLED: file too large\n"); return; }
+            for (int Loop_ÍNDICE = 0; Loop_ÍNDICE < Entrada; Loop_ÍNDICE++) Edición_Contido[Tamaño++] = Liña[Loop_ÍNDICE];
             Edición_Contido[Tamaño++] = 10;
         }
         Memoria_Ficheiros.camiño_START(editar_nome_duración);
@@ -103,11 +103,11 @@ public final class 명령해석기 {
         단말.Escritura("LOAD: 두 자리씩 십육진수를 입력하세요. .은 보존, Ctrl-C는 취소합니다\n");
         int Tamaño = 0;
         while (true) {
-            단말.Escritura("hex> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Escritura("LOAD CANCELLED\n"); return; }
-            if (입력 == 1 && Liña[0] == '.') break;
+            단말.Escritura("hex> "); int Entrada = 줄읽기();
+            if (Entrada < 0) { 단말.Escritura("LOAD CANCELLED\n"); return; }
+            if (Entrada == 1 && Liña[0] == '.') break;
             int frontal_VALOR = -1;
-            for (int Loop_ÍNDICE = 0; Loop_ÍNDICE < 입력; Loop_ÍNDICE++) {
+            for (int Loop_ÍNDICE = 0; Loop_ÍNDICE < Entrada; Loop_ÍNDICE++) {
                 if (Liña[Loop_ÍNDICE] == 32 || Liña[Loop_ÍNDICE] == 9) continue;
                 int VALOR = hexadecimal_VALOR(Liña[Loop_ÍNDICE]);
                 if (VALOR < 0 || Tamaño >= Edición_Contido.length) { 단말.Escritura("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.Escritura("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.Escritura("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.Escritura("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.Escritura("모서리 + 왼쪽 버튼 arrastrar_VALOR: Terminal Tamaño modificar_VALOR; terminal size: COLUMNA_VALOR/FILA_VALOR\n");
+        단말.Escritura("모서리 + esquerda 버튼 arrastrar_VALOR: Terminal Tamaño modificar_VALOR; terminal size: COLUMNA_VALOR/FILA_VALOR\n");
         단말.Escritura("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.Escritura("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.Escritura("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -252,10 +252,10 @@ public final class 명령해석기 {
         if (ficha_CONTAR == 0) return;
         if (sistema_ferramenta.executar_comando()) return;
         if (같음(0,"sshd") || 같음(0,"seguro_shell") || 같음(0,"vncd") || 같음(0,"remoto_mostrar")) {
-            int 종류=같음(0,"vncd")||같음(0,"remoto_mostrar")?1:0;
+            int tipo=같음(0,"vncd")||같음(0,"remoto_mostrar")?1:0;
             int Acción=같음(1,"start")||같음(1,"Executar_2")?1:같음(1,"stop")||같음(1,"Deter")?0:2;
-            int Estado_VALOR=Panel.vixilancia(종류,Acción);
-            if(Estado_VALOR<0)ERRO(Estado_VALOR);else 단말.Escritura(Panel.vixilancia(종류,2)>0?"RUNNING\n":"STOPPED\n");return;
+            int Estado_VALOR=Panel.vixilancia(tipo,Acción);
+            if(Estado_VALOR<0)ERRO(Estado_VALOR);else 단말.Escritura(Panel.vixilancia(tipo,2)>0?"RUNNING\n":"STOPPED\n");return;
         }
         if (같음(0, "help") || 같음(0, "h")) { if (같음(1, "ko") || 같음(1, "input")) 한글도움말(); else mostrar_axuda(); }
         else if (같음(0, "info") || 같음(0, "i")) kernel.msinfo32_exe();
@@ -280,14 +280,14 @@ public final class 명령해석기 {
         else if (같음(0, "env")) shell_sintaxe.환경보기();
         else if (같음(0, "export") || 같음(0, "unset")) {
             if (ficha_CONTAR == 1) shell_sintaxe.환경보기();
-            for (int Loop_ÍNDICE = 1; Loop_ÍNDICE < ficha_CONTAR; Loop_ÍNDICE++) { int 처리값 = shell_sintaxe.환경설정(Loop_ÍNDICE, 같음(0, "unset")); if (처리값 != 0) { RESULTANTE = 처리값; 단말.Escritura("Orde analizar_VALOR: 변수 이름이 잘못되었거나 예약된 이름이거나 환경 공간이 가득 찼습니다\n"); } }
+            for (int Loop_ÍNDICE = 1; Loop_ÍNDICE < ficha_CONTAR; Loop_ÍNDICE++) { int 처리값 = shell_sintaxe.환경설정(Loop_ÍNDICE, 같음(0, "unset")); if (처리값 != 0) { RESULTANTE = 처리값; 단말.Escritura("Orde analizar_VALOR: Variábeis 이름이 잘못되었거나 예약된 이름이거나 Ambiente 공간이 가득 찼습니다\n"); } }
         }
         else if (같음(0, "sh") || 같음(0, "source")) shell_sintaxe.executar_Ficheiro();
         else if (같음(0, "true")) RESULTANTE = 0;
         else if (같음(0, "false")) RESULTANTE = 1;
         else if (같음(0, "history")) liña_Editor.mostrar_LOG();
         else if (같음(0, "exit")) {
-            if (shell_sintaxe.깊이 > 0) { RESULTANTE = ficha_CONTAR == 1 ? shell_sintaxe.Estado_VALOR : shell_Ferramentas.díxito_VALOR(1); if (RESULTANTE < 0 || RESULTANTE > 255) RESULTANTE = 2; shell_sintaxe.script_finalizar = true; }
+            if (shell_sintaxe.Profundidade > 0) { RESULTANTE = ficha_CONTAR == 1 ? shell_sintaxe.Estado_VALOR : shell_Ferramentas.díxito_VALOR(1); if (RESULTANTE < 0 || RESULTANTE > 255) RESULTANTE = 2; shell_sintaxe.script_finalizar = true; }
             else if (Panel.Terminal(2) != 0) Terminal(true);
             else 단말.Escritura("Use Ctrl+A then X to stop QEMU.\n");
         }
@@ -332,7 +332,7 @@ public final class 명령해석기 {
         else if (같음(0, "samples")) { paquete.준비(); 단말.Escritura("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
             int Idioma = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (ficha_CONTAR != 2 || Idioma < 0) 단말.Escritura("example java|c|python: Saída, Ficheiro, 네트워크, 그래픽, Java Swing Xanela 예제\n");
+            if (ficha_CONTAR != 2 || Idioma < 0) 단말.Escritura("example java|c|python: Saída, Ficheiro, 네트워크, 그래픽, Java Swing Xanela exemplo\n");
             else { int 처리값 = 예제꾸러미.instalar_VALOR(Idioma); if (처리값 < 0) { ERRO(처리값); if (처리값 == -28) 단말.Escritura("RAM full: remove unused files, then retry example\n"); } else 단말.Escritura("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {

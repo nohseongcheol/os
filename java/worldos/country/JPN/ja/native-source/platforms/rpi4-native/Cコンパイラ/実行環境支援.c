@@ -127,3 +127,5 @@ int sprintf(char*結果データ,const char*ファイル入口,...){va_list 先�
 int vfprintf(FILE*ストリーム値,const char*ファイル入口,va_list 先頭位置値){char 第二値[2048];int 項目個数=vsnprintf(第二値,sizeof(第二値),ファイル入口,先頭位置値);if(項目個数>2047)項目個数=2047;return fwrite(第二値,1,項目個数,ストリーム値)==(size_t)項目個数?項目個数:-1;}
 int fprintf(FILE*ストリーム値,const char*ファイル入口,...){va_list 先頭位置値;va_start(先頭位置値,ファイル入口);int 返却済み値=vfprintf(ストリーム値,ファイル入口,先頭位置値);va_end(先頭位置値);return 返却済み値;}
 int printf(const char*ファイル入口,...){va_list 先頭位置値;va_start(先頭位置値,ファイル入口);int 返却済み値=vfprintf(stdout,ファイル入口,先頭位置値);va_end(先頭位置値);return 返却済み値;}
+
+extern __typeof__(C出力) cc_output __attribute__((alias("C出力")));

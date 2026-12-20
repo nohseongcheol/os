@@ -7,7 +7,7 @@ public final class кертү_Исемлек {
     public void 더하기(String VALUE) { кертү_VALUE.add(VALUE); }
     public String 읽기(int тәртипкә_салу_VALUE) { return кертү_VALUE.get(тәртипкә_салу_VALUE); }
     public String REPLACE_VALUE(int тәртипкә_салу_VALUE, String VALUE) { return кертү_VALUE.set(тәртипкә_салу_VALUE, VALUE); }
-    public String 지우기(int тәртипкә_салу_VALUE) { return кертү_VALUE.remove(тәртипкә_салу_VALUE); }
+    public String Бетерү(int тәртипкә_салу_VALUE) { return кертү_VALUE.remove(тәртипкә_салу_VALUE); }
     public int үлчәмен_үзгәртү() { return кертү_VALUE.size(); }
     public boolean 비었는가() { return кертү_VALUE.isEmpty(); }
     public void чистарту_Эчтәлек() { кертү_VALUE.clear(); }

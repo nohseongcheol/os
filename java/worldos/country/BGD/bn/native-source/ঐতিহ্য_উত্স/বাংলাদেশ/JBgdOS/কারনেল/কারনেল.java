@@ -3,7 +3,7 @@ package বাংলাদেশ.JBgdOS.কারনেল;
 
 import বাংলাদেশ.JBgdOS.기억공간.মেমরি_ব্যবস্থাপক;
 import বাংলাদেশ.JBgdOS.기억공간.পৃষ্ঠা_ব্যবস্থাপক;
-import বাংলাদেশ.JBgdOS.입력.입력관리자;
+import বাংলাদেশ.JBgdOS.ইনপুট.입력관리자;
 import বাংলাদেশ.JBgdOS.작업.প্রসেসর_মান;
 import বাংলাদেশ.JBgdOS.작업.সময়সূচি_নির্ধারণকারী;
 import বাংলাদেশ.JBgdOS.체계호출.체계호출;

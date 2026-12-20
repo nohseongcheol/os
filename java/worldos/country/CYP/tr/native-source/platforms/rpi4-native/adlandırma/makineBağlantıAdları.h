@@ -1,0 +1,71 @@
+/* Türkçe kaynak_ağaç 이름과 기존 makine Bağlan sözleşme_değeri. 자동 oluşturmak: adlandırma/cAdları.json */
+#ifndef yerelMakineBağlantıAdlarıBaşlığı
+#define yerelMakineBağlantıAdlarıBaşlığı
+
+#pragma redefine_extname bağlam_değiştirme context_switch
+
+#pragma redefine_extname javaGirdisi java_entry
+#pragma redefine_extname javaGörevi java_task
+
+#pragma redefine_extname javaDosyaSistemiGirdiBaytı jfs_entry_byte
+#pragma redefine_extname javaDosyaSistemiGirdiSayısı jfs_entry_count
+#pragma redefine_extname javaDosyaSistemiGirdiUzunluğu jfs_entry_length
+#pragma redefine_extname javaDosyaSistemiGirdiBoyutu jfs_entry_size
+
+#pragma redefine_extname javaYoluBaşlangıcı jfs_path_start
+#pragma redefine_extname javaYoluBaytı jfs_path_byte
+#pragma redefine_extname javaDizinOluştur jfs_mkdir
+#pragma redefine_extname javaDizinKaldır jfs_rmdir
+#pragma redefine_extname javaGirdiTürü jfs_kind
+
+#pragma redefine_extname çevrimAğıAdresi jloopnet_address
+#pragma redefine_extname çevrimAğınıBağla jloopnet_bind
+#pragma redefine_extname çevrimAğınıKapat jloopnet_close
+#pragma redefine_extname çevrimAğıEşi jloopnet_peer
+#pragma redefine_extname çevrimAğıPortu jloopnet_port
+#pragma redefine_extname çevrimAğındanAl jloopnet_recv
+#pragma redefine_extname çevrimAğınaGönder jloopnet_send
+#pragma redefine_extname çevrimAğıSoketi jloopnet_socket
+#pragma redefine_extname çevrimAkışınıKabulEt jloopstream_accept
+#pragma redefine_extname çevrimAkışınıAdreseBağla jloopstream_bind
+#pragma redefine_extname çevrimAkışınıKapat jloopstream_close
+#pragma redefine_extname çevrimAkışınaBağlan jloopstream_connect
+#pragma redefine_extname çevrimAkışıOluştur jloopstream_create
+#pragma redefine_extname çevrimAkışınıDinle jloopstream_listen
+#pragma redefine_extname çevrimAkışıEşi jloopstream_peer
+#pragma redefine_extname çevrimAkışıPortu jloopstream_port
+#pragma redefine_extname çevrimAkışınıOku jloopstream_read
+#pragma redefine_extname çevrimAkışınaYaz jloopstream_write
+
+#pragma redefine_extname javaAğındanOku jnet_get
+
+#pragma redefine_extname javaAğınaYaz jnet_put
+
+#pragma redefine_extname javaKabukGirdisi jshell_input
+#pragma redefine_extname javaEtkileşimliKabuk jshell_interactive
+#pragma redefine_extname javaKabukÇıktısı jshell_output
+
+#pragma redefine_extname Terminal_yazı_tipi terminal_font
+
+#pragma redefine_extname kullanıcı_girmek user_enter
+
+#pragma redefine_extname kullanıcıKayanNoktaDurumunuSakla user_fp_save
+#pragma redefine_extname kullanıcı_özgeçmiş user_resume
+#pragma redefine_extname kullanıcı_İade user_return
+
+#pragma redefine_extname AOT_Bellek_ARA aot_heap_info
+#pragma redefine_extname YığınTepesi __stack_top
+
+#pragma redefine_extname javaÇiziminiHazırla jdraw_prepare
+#pragma redefine_extname javaÇiziminiBitir jdraw_end
+#pragma redefine_extname javaDikdörtgenÇiz jdraw_rectangle
+#pragma redefine_extname javaÇizimİşaretçisi jdraw_pointer
+#pragma redefine_extname javaÇizimGenişliği jdraw_width
+#pragma redefine_extname javaÇizimYüksekliği jdraw_height
+#pragma redefine_extname javaÇizimSayacıAlt jdraw_count_low
+#pragma redefine_extname javaÇizimSayacıÜst jdraw_count_high
+#pragma redefine_extname javaÇiziminiKırp jdraw_clip
+#pragma redefine_extname javaÇizimKırpmaDeğeri jdraw_clip_value
+#pragma redefine_extname javaÇiziminiBaşlat jdraw_begin
+#pragma redefine_extname javaÇizimPikseli jdraw_pixel
+#endif

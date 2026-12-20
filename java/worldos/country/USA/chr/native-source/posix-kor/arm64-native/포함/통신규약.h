@@ -46,14 +46,14 @@ int ᎫᏓᎳ_ᏧᎾᏚᏓᎵ(int 종단, const struct 통신주소 *ᎪᏪᎵ_�
 int 통신연결기다리기(int 종단, int 대기수);
 int 통신연결받기(int 종단, struct 통신주소 *ᎪᏪᎵ_ᏫᏗᎦᏅᏗ, 통신주소길이형 *ᏱᎦᏅᎯᏓ_ᏧᎬᏩᎶᏗᏯ);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
+int pk_connect(int fd, const struct pk_sockaddr *ᎪᏪᎵ_ᏫᏗᎦᏅᏗ, pk_socklen_t ᏱᎦᏅᎯᏓ_ᏧᎬᏩᎶᏗᏯ);
 int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_accept(int fd, struct pk_sockaddr *ᎪᏪᎵ_ᏫᏗᎦᏅᏗ, pk_socklen_t *ᏱᎦᏅᎯᏓ_ᏧᎬᏩᎶᏗᏯ);
+int pk_socket(int domain, int type, int ᎠᎲᏍᏗ_ᏗᎧᏃᏩᏛᏍᏗ);
+int pk_bind(int fd, const struct pk_sockaddr *ᎪᏪᎵ_ᏫᏗᎦᏅᏗ, pk_socklen_t ᏱᎦᏅᎯᏓ_ᏧᎬᏩᎶᏗᏯ);
+intptr_t pk_sendto(int fd, const void *ᎦᏟᏌᏅᎯ, size_t count, int ᏕᎦᎧᎲᎢ, const struct pk_sockaddr *ᎪᏪᎵ_ᏫᏗᎦᏅᏗ, pk_socklen_t ᏱᎦᏅᎯᏓ_ᏧᎬᏩᎶᏗᏯ);
+intptr_t pk_recvfrom(int fd, void *ᎦᏟᏌᏅᎯ, size_t count, int ᏕᎦᎧᎲᎢ, struct pk_sockaddr *ᎪᏪᎵ_ᏫᏗᎦᏅᏗ, pk_socklen_t *ᏱᎦᏅᎯᏓ_ᏧᎬᏩᎶᏗᏯ);
+int pk_getsockname(int fd, struct pk_sockaddr *ᎪᏪᎵ_ᏫᏗᎦᏅᏗ, pk_socklen_t *ᏱᎦᏅᎯᏓ_ᏧᎬᏩᎶᏗᏯ);
 #ifdef __cplusplus
 }
 #endif

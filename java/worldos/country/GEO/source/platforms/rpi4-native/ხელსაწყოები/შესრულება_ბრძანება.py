@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(ტექსტი):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', ტექსტი):
         raise argparse.ArgumentTypeError('გარჩევადობა_მნიშვნელობა ფორმატი_მნიშვნელობა: 1920x1080')
-    너비, 높이 = map(int, ტექსტი.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('მხარდაჭერა_მნიშვნელობა კლიპი: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    სიგანე, სიმაღლე = map(int, ტექსტი.split('x'))
+    if not (640 <= სიგანე <= 1920 and 480 <= სიმაღლე <= 1080):
+        raise argparse.ArgumentTypeError('მხარდაჭერა_მნიშვნელობა კლიპი: სიგანე 640~1920, სიმაღლე 480~1080')
+    return სიგანე, სიმაღლე
 
 
 def ბრძანება(გარჩევადობა_მნიშვნელობა=(640, 480)):
@@ -61,17 +61,17 @@ def ბრძანება(გარჩევადობა_მნიშვ�
     지원목록 = subprocess.check_output(ფონი_მნიშვნელობა + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = 해상도읽기('{}x{}'.format(*გარჩევადობა_მნიშვნელობა))
+    სიგანე, სიმაღლე = 해상도읽기('{}x{}'.format(*გარჩევადობა_მნიშვნელობა))
     return ფონი_მნიშვნელობა + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
-                   '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
+                   '-global', 'bcm2835-fb.xres=' + str(სიგანე),
+                   '-global', 'bcm2835-fb.yres=' + str(სიმაღლე), '-kernel',
                    str(პროეცირება_ფესვი / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
 
 def გაშვება():
     인수해석기 = argparse.ArgumentParser(description='자체 Java Pi4 ბირთვი_მნიშვნელობა. 직렬 셸은 Ctrl+A X, --desktop은 Ctrl+C로 გასვლა_აპი.')
     인수해석기.add_argument('--display', default='none', help='none 또는 gtk/sdl (მასპინძელი მხარდაჭერა_მნიშვნელობა 필요)')
-    인수해석기.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 화면 ზომა. 예: 1920x1080; ნაგულისხმევი_მნიშვნელობა 640x480')
+    인수해석기.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 ეკრანი ზომა. 예: 1920x1080; ნაგულისხმევი_მნიშვნელობა 640x480')
     인수해석기.add_argument('--vnc', help='예: 127.0.0.1:2 → VNC 포트 5902. კლავიში_მნიშვნელობა 입력은 UART 터미널에서 합니다.')
     인수해석기.add_argument('--desktop', action='store_true', help='VNC 키보드/한글 입력을 UART로 연결하고 GUI 터미널을 엽니다.')
     인수해석기.add_argument('--port', type=int, default=5902, help='--desktop의 localhost VNC 포트')
@@ -84,7 +84,7 @@ def გაშვება():
     인수해석기.add_argument('--pip', action='store_true', help='PyPI წყარო_ხე შეკვრა 중계 გაშვება (--network 필요, MicroPython 호환 소스만)')
     인수해석기.add_argument('--pip-port', type=int, default=8027, help='შეკვრა 중계의 localhost TCP 포트')
     인수해석기.add_argument('--pip-cache', type=Path, default=პროეცირება_ფესვი/'build/pip-cache')
-    인수해석기.add_argument('--pip-offline', action='store_true', help='이미 받은 배포 파일만 제공')
+    인수해석기.add_argument('--pip-offline', action='store_true', help='이미 받은 განაწილება 파일만 제공')
     არგუმენტი_მასივი = 인수해석기.parse_args()
     if არგუმენტი_მასივი.remote:
         არგუმენტი_მასივი.network=True

@@ -19,11 +19,11 @@ public class 한글입력시험 {
             ماولوله_eb81d7d9.setFont(ليکبڼه_ارزښت.deriveFont(16f)); 입력.setFont(ليکبڼه_ارزښت);
             입력.enableInputMethods(true);
             입력.addActionListener(پېښه -> {
-                String 결과 = 입력.getText().trim();
+                String نتيجه = 입력.getText().trim();
                 try {
-                    Files.writeString(Path.of(System.getProperty("user.home"), "한글입력검증.txt"), 결과, StandardCharsets.UTF_8);
+                    Files.writeString(Path.of(System.getProperty("user.home"), "한글입력검증.txt"), نتيجه, StandardCharsets.UTF_8);
                 } catch (Exception تېروتنه) { throw new RuntimeException(تېروتنه); }
-                System.out.println("JKOROS_HANGUL_RESULT " + Base64.getEncoder().encodeToString(결과.getBytes(StandardCharsets.UTF_8)));
+                System.out.println("JKOROS_HANGUL_RESULT " + Base64.getEncoder().encodeToString(نتيجه.getBytes(StandardCharsets.UTF_8)));
             });
             판.add(ماولوله_eb81d7d9, BorderLayout.NORTH); 판.add(입력, BorderLayout.CENTER);
             کړکۍ.add(판); کړکۍ.setSize(850, 230); کړکۍ.setLocation(100, 100);

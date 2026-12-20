@@ -15,7 +15,7 @@ kernel	입출력짧은수읽기	(I)I	rt_in16
 kernel	Pripraviť_používateľ_program	()V	rt_user_setup
 kernel	používateľ_vymazať_Obsah	()V	rt_user_clear
 kernel	spustiť_používateľ_program	(II)I	rt_enter_user
-kernel	밀리초	()I	rt_millis
+kernel	milisekunda	()I	rt_millis
 kernel	사용자남은밀리초	()I	rt_user_remaining
 kernel	spustiteľný_súbor_zväzok	()I	rt_app_blob
 kernel	spustiteľný_súbor_zväzok_zmeniť_veľkosť	()I	rt_app_blob_size

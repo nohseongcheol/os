@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == ຕອບກັບ_ຂະ_ຫນາດ) { ຕອບກັບ_ຂະ_ຫນາດ = 응답전송량 = 0; if (ອອກ_ແອັບ_55b3a1cd) ຕັດການເຊື່ອມຕໍ່(); }
 }
+
+extern __typeof__(ຟາຍ_ໂອນ_ຄວບຄຸມ) ftp_control __attribute__((alias("ຟາຍ_ໂອນ_ຄວບຄຸມ")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

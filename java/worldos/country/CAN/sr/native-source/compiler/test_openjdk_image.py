@@ -18,18 +18,18 @@ public class 자체빌드시험 {
         Files.writeString(문서, "안녕하세요 😀", StandardCharsets.UTF_8);
         if (!Files.readString(문서).equals("안녕하세요 😀")) throw new AssertionError("file");
         Files.delete(문서);
-        long 수 = 0x123456789abcdef0L;
-        if (Long.reverseBytes(Long.reverseBytes(수)) != 수 || Math.sqrt(81.0) != 9.0)
+        long број = 0x123456789abcdef0L;
+        if (Long.reverseBytes(Long.reverseBytes(број)) != број || Math.sqrt(81.0) != 9.0)
             throw new AssertionError("numeric");
-        try (ServerSocket 서버 = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
+        try (ServerSocket Сервер = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Throwable[] ГРЕШКА = new Throwable[1];
             Thread 작업 = new Thread(() -> {
-                try (Socket Повежи_се = new Socket(InetAddress.getLoopbackAddress(), 서버.getLocalPort())) {
+                try (Socket Повежи_се = new Socket(InetAddress.getLoopbackAddress(), Сервер.getLocalPort())) {
                     new DataOutputStream(Повежи_се.getOutputStream()).writeUTF("한글 소켓");
                 } catch (Throwable e) { ГРЕШКА[0] = e; }
             });
-            서버.setSoTimeout(10000); 작업.start();
-            try (Socket 받은연결 = 서버.accept()) {
+            Сервер.setSoTimeout(10000); 작업.start();
+            try (Socket 받은연결 = Сервер.accept()) {
                 받은연결.setSoTimeout(10000);
                 if (!new DataInputStream(받은연결.getInputStream()).readUTF().equals("한글 소켓"))
                     throw new AssertionError("socket");

@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** UART UTF-8 명령줄. 따옴표, Backspace, Ctrl-U, Ctrl-C와 RAM 편집기를 제공한다. */
 public final class 명령해석기 {
-    static int[] 줄 = new int[4096], 토큰 = new int[4096], 시작점 = new int[32], 길이 = new int[32];
+    static int[] 줄 = new int[4096], 토큰 = new int[4096], 시작점 = new int[32], aba = new int[32];
     static int[] 편집내용 = new int[16384], 편집이름 = new int[63];
     static int 토큰수, 편집이름길이, 결과;
     static boolean 앞줄;
@@ -22,7 +22,7 @@ public final class 명령해석기 {
                 토큰[끝++] = 값;
             }
             if (인용 != 0) { 단말.쓰기("명령 해석: 따옴표가 닫히지 않았습니다\n"); return false; }
-            길이[토큰수] = 끝 - 시작점[토큰수]; 토큰수++;
+            aba[토큰수] = 끝 - 시작점[토큰수]; 토큰수++;
         }
         return true;
     }
@@ -35,15 +35,15 @@ public final class 명령해석기 {
             int 바이트수=문자값<128?1:문자값<2048?2:문자값<65536?3:4;
             for (int 차례=바이트수-1; 차례>=0; 차례--) {
                 int 값=바이트수==1?문자값:차례==바이트수-1?(바이트수==2?0xc0:바이트수==3?0xe0:0xf0)|(문자값>>(6*차례)):0x80|((문자값>>(6*차례))&63);
-                if (자리>=길이[번호] || 토큰[시작점[번호]+자리++]!=값) return false;
+                if (자리>=aba[번호] || 토큰[시작점[번호]+자리++]!=값) return false;
             }
         }
-        return 자리==길이[번호];
+        return 자리==aba[번호];
     }
     static int 경로(int 번호) {
         if (번호 >= 토큰수) return -22;
-        int 결과 = 기억파일.경로시작(길이[번호]); if (결과 < 0) return 결과;
-        for (int 반복자리 = 0; 반복자리 < 길이[번호]; 반복자리++) {
+        int 결과 = 기억파일.경로시작(aba[번호]); if (결과 < 0) return 결과;
+        for (int 반복자리 = 0; 반복자리 < aba[번호]; 반복자리++) {
             결과 = 기억파일.경로바이트(반복자리, 토큰[시작점[번호] + 반복자리]); if (결과 < 0) return 결과;
         }
         return 0;
@@ -59,7 +59,7 @@ public final class 명령해석기 {
     static void 편집() {
         if (토큰수 != 2) { 단말.쓰기("사용법: edit 파일\n"); return; }
         int 결과 = 경로(1); if (결과 < 0) { 오류(결과); return; }
-        편집이름길이 = 길이[1];
+        편집이름길이 = aba[1];
         for (int 반복자리 = 0; 반복자리 < 편집이름길이; 반복자리++) 편집이름[반복자리] = 토큰[시작점[1] + 반복자리];
         단말.쓰기("EDIT: 파일 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
         int 크기 = 0;
@@ -98,7 +98,7 @@ public final class 명령해석기 {
             if (항목수 % 32 != 0) 단말.문자(10);
             기억파일.닫기(파일); 단말.쓰기("HEX END\n"); return;
         }
-        편집이름길이 = 길이[1];
+        편집이름길이 = aba[1];
         for (int 반복자리 = 0; 반복자리 < 편집이름길이; 반복자리++) 편집이름[반복자리] = 토큰[시작점[1] + 반복자리];
         단말.쓰기("LOAD: 두 자리씩 십육진수를 입력하세요. .은 보존, Ctrl-C는 취소합니다\n");
         int 크기 = 0;
@@ -128,8 +128,8 @@ public final class 명령해석기 {
         if (토큰수 - 시작 > 8) return -22;
         보드.인수준비(토큰수 - 시작);
         for (int 첫값 = 시작; 첫값 < 토큰수; 첫값++) {
-            if (길이[첫값] > 255) return -36;
-            for (int 반복자리 = 0; 반복자리 < 길이[첫값]; 반복자리++) 보드.인수바이트(첫값 - 시작, 반복자리, 토큰[시작점[첫값] + 반복자리]);
+            if (aba[첫값] > 255) return -36;
+            for (int 반복자리 = 0; 반복자리 < aba[첫값]; 반복자리++) 보드.인수바이트(첫값 - 시작, 반복자리, 토큰[시작점[첫값] + 반복자리]);
         }
         return 번호 == -2 ? 보드.리눅스파일실행() : 번호 < 0 ? 보드.사용자파일실행() : 보드.사용자실행(번호);
     }
@@ -145,8 +145,8 @@ public final class 명령해석기 {
             else { 보드.인수바이트(0, 자리++, 0xe0 | (글자 >> 12)); 보드.인수바이트(0, 자리++, 0x80 | ((글자 >> 6) & 63)); 보드.인수바이트(0, 자리++, 0x80 | (글자 & 63)); }
         }
         for (int 순번 = 1; 순번 < 토큰수; 순번++) {
-            if (길이[순번] > 255) return -36;
-            for (int 글자 = 0; 글자 < 길이[순번]; 글자++) 보드.인수바이트(순번, 글자, 토큰[시작점[순번] + 글자]);
+            if (aba[순번] > 255) return -36;
+            for (int 글자 = 0; 글자 < aba[순번]; 글자++) 보드.인수바이트(순번, 글자, 토큰[시작점[순번] + 글자]);
         }
         return 보드.사용자실행(12);
     }
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.쓰기("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.쓰기("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.쓰기("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.쓰기("모서리 + 왼쪽 버튼 끌기: 터미널 크기 변경; terminal size: 열/행\n");
+        단말.쓰기("모서리 + wála 버튼 끌기: 터미널 크기 변경; terminal size: 열/행\n");
         단말.쓰기("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.쓰기("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.쓰기("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -299,7 +299,7 @@ public final class 명령해석기 {
         }
         else if (같음(0, "echo")) {
             int 시작자리 = 같음(1, "-n") ? 2 : 1;
-            for (int 첫값 = 시작자리; 첫값 < 토큰수; 첫값++) { if (첫값 > 시작자리) 단말.문자(32); for (int 반복자리 = 0; 반복자리 < 길이[첫값]; 반복자리++) 보드.직렬쓰기(토큰[시작점[첫값] + 반복자리]); }
+            for (int 첫값 = 시작자리; 첫값 < 토큰수; 첫값++) { if (첫값 > 시작자리) 단말.문자(32); for (int 반복자리 = 0; 반복자리 < aba[첫값]; 반복자리++) 보드.직렬쓰기(토큰[시작점[첫값] + 반복자리]); }
             if (시작자리 == 1) 단말.문자(10);
         }
         else if (같음(0, "clear")) 단말.쓰기("\u001b[2J\u001b[H");

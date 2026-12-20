@@ -10,13 +10,13 @@ public final class eitean {
     static boolean 시험() {
         int[] 값들 = new int[4];
         값들[2] = 합계(10);
-        int 음수 = -7;
-        int 최소 = 0x80000000;
+        int Àicheil = -7;
+        int Meud_as_lugha = 0x80000000;
         int roinneadh_tomhas = -1;
         int INDEX = 기억공간.sònraich_stòras();
         boolean sìn_air_adhart_VALUE = 값들[0] == 0 && 값들[2] == 55 && 값들.length == 4
-            && 음수 / 3 == -2 && 음수 % 3 == -1 && 최소 / roinneadh_tomhas == 최소
-            && 최소 % roinneadh_tomhas == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
+            && Àicheil / 3 == -2 && Àicheil % 3 == -1 && Meud_as_lugha / roinneadh_tomhas == Meud_as_lugha
+            && Meud_as_lugha % roinneadh_tomhas == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
             && INDEX >= 0 && 기억공간.return_tomhas(INDEX) && !기억공간.return_tomhas(INDEX);
         SMS_tèirmineal.sgrìobh(sìn_air_adhart_VALUE ? "JAVA SELFTEST PASS\n" : "JAVA SELFTEST FAIL\n");
         return sìn_air_adhart_VALUE;
@@ -25,7 +25,7 @@ public final class eitean {
     public static void ruith() {
         SMS_tèirmineal.Ullaich();
         SMS_tèirmineal.sgrìobh("JKOROS NATIVE JAVA\n");
-        SMS_tèirmineal.sgrìobh("자바 기계어 eitean_VALUE ruith\n");
+        SMS_tèirmineal.sgrìobh("Java 기계어 eitean_VALUE ruith\n");
         if (uidheam_VALUE.부팅표식() != 0x2badb002) {
             SMS_tèirmineal.sgrìobh("BAD MULTIBOOT MAGIC\n");
             uidheam_VALUE.정지();

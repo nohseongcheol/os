@@ -74,3 +74,11 @@ int 调用屏幕(int 所有者对象,unsigned 动作,int 标识符值,int 首位
     if(曾经已显示||是否已展示(所有者对象,已请求宽度值))板终端(3);return 0;
 }
 int 屏幕文本(int 所有者对象,int 标识符值,const uint32_t *数据,unsigned 项目个数){小组件状态 *已请求宽度值=元素值(所有者对象,标识符值);if(!已请求宽度值)return -9;if(项目个数>127)return -22;for(unsigned 序数索引=0;序数索引<项目个数;序数索引++){unsigned 字符编码状态=数据[序数索引];if(字符编码状态>0x10ffff||(字符编码状态>=0xd800&&字符编码状态<=0xdfff))return -22;}for(unsigned 序数索引=0;序数索引<项目个数;序数索引++)已请求宽度值->文本[序数索引]=数据[序数索引];已请求宽度值->长度=项目个数;if(是否已展示(所有者对象,已请求宽度值))板终端(3);return 0;}
+
+extern __typeof__(初始化屏幕) gui_reset __attribute__((alias("初始化屏幕")));
+extern __typeof__(屏幕可见) gui_visible __attribute__((alias("屏幕可见")));
+extern __typeof__(屏幕指针) gui_pointer __attribute__((alias("屏幕指针")));
+extern __typeof__(屏幕按下) gui_key __attribute__((alias("屏幕按下")));
+extern __typeof__(屏幕文本) gui_text __attribute__((alias("屏幕文本")));
+extern __typeof__(调用屏幕) gui_call __attribute__((alias("调用屏幕")));
+extern __typeof__(重绘屏幕) gui_redraw __attribute__((alias("重绘屏幕")));

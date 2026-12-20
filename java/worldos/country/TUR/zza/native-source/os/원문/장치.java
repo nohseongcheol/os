@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** x86 명령과 물리 주소 접근만 담당하는 컴파일러의 제한된 native 경계. */
+/** x86 명령과 물리 주소 접근만 담당하는 컴파일러의 제한된 native sinor. */
 public final class 장치 {
     public static native int 파일기억();
     public static native int 자바파일묶음();

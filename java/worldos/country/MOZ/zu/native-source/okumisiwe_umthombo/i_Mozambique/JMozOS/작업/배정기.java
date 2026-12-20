@@ -41,11 +41,11 @@ public final class 배정기 {
     public Inqubo_inani 다음과정() {
         int 검사수 = 준비대기열.size();
         for (int thola_inkomba = 0; thola_inkomba < 검사수; thola_inkomba++) {
-            Inqubo_inani 다음 = 준비대기열.poll();
-            if (다음 != null && (다음.isimo_inani() == Inqubo_isimo.Hlela || 다음.isimo_inani() == Inqubo_isimo.yenza_umyalo)) {
-                다음.isethi_isimo(Inqubo_isimo.yenza_umyalo);
-                준비대기열.offer(다음);
-                return 다음;
+            Inqubo_inani Okulandelayo = 준비대기열.poll();
+            if (Okulandelayo != null && (Okulandelayo.isimo_inani() == Inqubo_isimo.Hlela || Okulandelayo.isimo_inani() == Inqubo_isimo.yenza_umyalo)) {
+                Okulandelayo.isethi_isimo(Inqubo_isimo.yenza_umyalo);
+                준비대기열.offer(Okulandelayo);
+                return Okulandelayo;
             }
         }
         return null;

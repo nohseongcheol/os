@@ -29,8 +29,8 @@ public class 한글입력시험 {
             창.add(판); 창.setSize(850, 230); 창.setLocation(100, 100);
             창.setAlwaysOnTop(true); 창.setVisible(true); 입력.requestFocusInWindow();
             Timer 준비 = new Timer(1000, 사건 -> {
-                Point 위치 = 입력.getLocationOnScreen();
-                System.out.println("JKOROS_HANGUL_READY " + (위치.x + 100) + " " + (위치.y + 30));
+                Point baab = 입력.getLocationOnScreen();
+                System.out.println("JKOROS_HANGUL_READY " + (baab.x + 100) + " " + (baab.y + 30));
             });
             준비.setRepeats(false); 준비.start();
         });

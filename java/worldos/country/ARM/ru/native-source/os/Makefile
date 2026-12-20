@@ -3,7 +3,7 @@ QEMU ?= qemu-system-i386
 AS ?= as
 LD ?= ld
 SOURCES := $(sort $(wildcard исходныйКод/*.java))
-COMPILER := ../compiler/미리번역.sh
+COMPILER := ../compiler/скомпилироватьЗаранее.sh
 COMPILER_SOURCES := $(wildcard ../compiler/СредстваJava/*)
 IP_CONFIG_TOOL := ../platforms/rpi4-native/tools/ip_config.py
 NET_ARGS ?= -netdev user,id=net0,$(shell $(PYTHON) $(IP_CONFIG_TOOL) --root .. --qemu) -device rtl8139,netdev=net0
@@ -29,8 +29,8 @@ build/java.o: $(SOURCES) $(COMPILER) $(COMPILER_SOURCES) ../compiler/Подде�
 build/boot.o: запуск_машины/точка_входа_ЗНАЧЕН.s | build
 	$(AS) --32 -o $@ $<
 
-build/java-files.bin: FORCE инструменты/자바파일묶기.py | build
-	$(PYTHON) инструменты/자바파일묶기.py -o $@ $(JAVA_FILES)
+build/java-files.bin: FORCE инструменты/упаковатьФайлыJava.py | build
+	$(PYTHON) инструменты/упаковатьФайлыJava.py -o $@ $(JAVA_FILES)
 
 build/user.o: запуск_машины/пространство_пользователя.s build/java-files.bin | build
 	$(AS) --32 -o $@ $<
@@ -49,7 +49,7 @@ build/posix-ready: FORCE
 	cp -u ../posix-kor/build/файл_ABI_тест.elf build/apps/posixcheck.elf
 	cp -u ../posix-kor/build/датаграмма_тест.elf build/apps/posixudp.elf
 	cp -u ../posix-kor/build/стандарт_входные_данные_тест.elf build/apps/posixinput.elf
-	cp -u ../posix-kor/build/파일보존시험.elf build/apps/posixstore.elf
+	cp -u ../posix-kor/build/ПроверкаСохранностиФайла.elf build/apps/posixstore.elf
 
 $(POSIX_OBJECTS): build/posix-ready
 	@test -f $@
@@ -95,23 +95,23 @@ vbox-status:
 test: build/kernel.iso
 	$(MAKE) -C ../posix-kor test-tools
 	$(PYTHON) испытания/пакет_тест.py
-	$(PYTHON) испытания/부팅시험.py
+	$(PYTHON) испытания/проверитьЗагрузку.py
 	$(PYTHON) испытания/тест_пользователь_сеть.py
-	$(PYTHON) испытания/자바시험.py
-	$(PYTHON) испытания/자바파일시험.py
+	$(PYTHON) испытания/проверитьJava.py
+	$(PYTHON) испытания/ПроверкаФайловJava.py
 	$(PYTHON) испытания/задание_тест.py
-	$(PYTHON) испытания/보존시험.py
+	$(PYTHON) испытания/ПроверкаСохранности.py
 
 .PHONY: test-posix
 test-posix: build/kernel.iso
 	$(MAKE) -C ../posix-kor test-tools
 	$(PYTHON) испытания/задание_тест.py
-	$(PYTHON) испытания/보존시험.py
-	$(PYTHON) испытания/자바파일시험.py
+	$(PYTHON) испытания/ПроверкаСохранности.py
+	$(PYTHON) испытания/ПроверкаФайловJava.py
 
 test-java: build/kernel.iso
-	$(PYTHON) испытания/자바시험.py
-	$(PYTHON) испытания/자바파일시험.py
+	$(PYTHON) испытания/проверитьJava.py
+	$(PYTHON) испытания/ПроверкаФайловJava.py
 
 test-network: build/kernel.iso
 	$(PYTHON) испытания/тест_пользователь_сеть.py

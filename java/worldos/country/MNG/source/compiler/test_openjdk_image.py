@@ -25,13 +25,13 @@ public class 자체빌드시험 {
             Throwable[] Алдаа = new Throwable[1];
             Thread 작업 = new Thread(() -> {
                 try (Socket Холбох = new Socket(InetAddress.getLoopbackAddress(), сервер_утга.getLocalPort())) {
-                    new DataOutputStream(Холбох.getOutputStream()).writeUTF("한글 소켓");
+                    new DataOutputStream(Холбох.getOutputStream()).writeUTF("한글 Залгуур");
                 } catch (Throwable e) { Алдаа[0] = e; }
             });
             сервер_утга.setSoTimeout(10000); 작업.start();
             try (Socket 받은연결 = сервер_утга.accept()) {
                 받은연결.setSoTimeout(10000);
-                if (!new DataInputStream(받은연결.getInputStream()).readUTF().equals("한글 소켓"))
+                if (!new DataInputStream(받은연결.getInputStream()).readUTF().equals("한글 Залгуур"))
                     throw new AssertionError("socket");
             }
             작업.join(10000);

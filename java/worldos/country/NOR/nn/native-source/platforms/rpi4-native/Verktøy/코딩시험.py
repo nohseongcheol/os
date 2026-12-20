@@ -25,9 +25,9 @@ def Køyr_2():
             Utfør_kommando('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=forretningsmål_data/'Stream_VALUE.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/Stream_VALUE.c'),'-o',str(실행파일)])
-        Utfør_kommando('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        Utfør_kommando('korean-python',spegle_rot/'예제/한글코딩/인사.py',['--include',str(spegle_rot/'예제/한글코딩/한국어.py')],'안녕하세요 누리')
-        Utfør_kommando('guest-korean-javac',spegle_rot/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        Utfør_kommando('c-stream-queues',실행파일,[],'C posix-kor 연결형 kommunikasjon PASS')
+        Utfør_kommando('korean-python',spegle_rot/'Døme/한글코딩/인사.py',['--include',str(spegle_rot/'Døme/한글코딩/한국어.py')],'안녕하세요 누리')
+        Utfør_kommando('guest-korean-javac',spegle_rot/'Døme/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         validering_rapport['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(forretningsmål_data/'report.json').write_text(json.dumps(validering_rapport,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':Køyr_2()

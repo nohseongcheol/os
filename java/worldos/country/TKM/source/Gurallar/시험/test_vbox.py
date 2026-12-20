@@ -61,17 +61,17 @@ class 실행시험(unittest.TestCase):
         self.ýerine_ýetir_buýruk = 모듈.programma_programma_paneli(self.뿌리, 'jkoros operating system', buýruk=self.상자)
 
     def döretmek_girizmeklik(self):
-        결과 = self.ýerine_ýetir_buýruk.ýerine_ýetir_buýruk()
+        netije = self.ýerine_ýetir_buýruk.ýerine_ýetir_buýruk()
         self.상자.명령들.clear()
-        return self.상자.가상기계들[결과['uuid']]
+        return self.상자.가상기계들[netije['uuid']]
 
     def 변경없음(self):
         self.assertTrue(all(buýruk[0] == 'VBoxManage' and buýruk[1] in ('list', 'showvminfo', 'getextradata') for buýruk in self.상자.명령들))
 
     def test_첫생성과광학부팅(self):
-        결과 = self.ýerine_ýetir_buýruk.ýerine_ýetir_buýruk()
-        self.assertEqual(결과['state'], 'running')
-        self.assertTrue(Path(결과['iso']).is_file())
+        netije = self.ýerine_ýetir_buýruk.ýerine_ýetir_buýruk()
+        self.assertEqual(netije['state'], 'running')
+        self.assertTrue(Path(netije['iso']).is_file())
         self.assertTrue(any('--nic1' in buýruk and 'none' in buýruk for buýruk in self.상자.명령들))
         self.assertFalse(any('hdd' in buýruk or 'discardstate' in buýruk or 'createmedium' in buýruk for buýruk in self.상자.명령들))
 
@@ -160,9 +160,9 @@ class 실행시험(unittest.TestCase):
         with self.assertRaises(모듈.실행오류): self.ýerine_ýetir_buýruk.Ýol('media/kernel.iso')
 
     def test_VirtualBox52복합속성(self):
-        결과 = 모듈.alamat_baha('VMState="running"\nVideoMode="720,400,0"@0,0 1\n"IDE-0-0"="/a b.iso"')
-        self.assertEqual(결과['VMState'], 'running')
-        self.assertEqual(결과['IDE-0-0'], '/a b.iso')
+        netije = 모듈.alamat_baha('VMState="running"\nVideoMode="720,400,0"@0,0 1\n"IDE-0-0"="/a b.iso"')
+        self.assertEqual(netije['VMState'], 'running')
+        self.assertEqual(netije['IDE-0-0'], '/a b.iso')
 
 
 if __name__ == '__main__': unittest.main()

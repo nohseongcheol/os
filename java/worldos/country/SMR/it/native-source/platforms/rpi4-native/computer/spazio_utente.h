@@ -13,13 +13,13 @@
 #define USER_esecuzione_errore (-1002)
 #define USER_non_valida_istruzione (-1003)
 #define USER_TIMEOUT (-1004)
-#define 사용자중단됨 (-1005)
-typedef struct { uint64_t registro_dati[31], comando_funzione, codice_di_stato, Pila_e_mail; } USER_frame;
-void 사용자체계준비(void);
+#define interruzioneUtente (-1005)
+typedef struct { uint64_t registro_dati[31], comando_funzione, codice_di_stato, puntatoreAllaPila; } USER_frame;
+void inizializzaSistemaUtente(void);
 int eccezione_utente(USER_frame *, unsigned);
-int 사용자실행파일검사(const unsigned char *, size_t);
+int convalidaELFUtente(const unsigned char *, size_t);
 uintptr_t scheda_USER_eseguire(uintptr_t);
 uintptr_t scheda_USER_convalidare(void);
 uintptr_t scheda_controllo_utente(uintptr_t);
-uint32_t 사용자상태읽기(unsigned, unsigned);
+uint32_t leggiStatoUtente(unsigned, unsigned);
 #endif

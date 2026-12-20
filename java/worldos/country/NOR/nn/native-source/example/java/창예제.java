@@ -9,7 +9,7 @@ import 한국어.자체.실행할일;
 import 한국어.자체.동작받이;
 import 한국어.자체.동작알림;
 
-/** 자체 커널의 Swing vindauge: nn 입력 → knapp → Viktig_eb81d7d9 Tekst oppdatere. */
+/** 자체 커널의 Swing vindauge: nn Inndata → knapp → Viktig_eb81d7d9 Tekst oppdatere. */
 public class 창예제 implements 실행할일, 동작받이 {
     private vindauge 인사창;
     private SMS_felt namn_felt;
@@ -26,7 +26,7 @@ public class 창예제 implements 실행할일, 동작받이 {
         인사창.leggje_til_element(인사말);
         인사창.leggje_til_element(new Etikett("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.vise_vindauge();
-        Utdata.skrive_line("GUI 예제 Klargjer: 창예제");
+        Utdata.skrive_line("GUI Døme Klargjer: 창예제");
     }
 
     public void 인사하기() {

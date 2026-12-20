@@ -27,8 +27,8 @@ def ئىجرا_قىلىش_بۇيرۇق():
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            ماشىنا = مەۋھۇم_ماشىنا(ئورۇن / ('build/kernel.' + 종류), 종류)
+        for تۈر in ('elf', 'iso'):
+            ماشىنا = مەۋھۇم_ماشىنا(ئورۇن / ('build/kernel.' + تۈر), تۈر)
             try:
                 for ئېنتىراتسىيە_قىممىتى in range(2):
                     ماشىنا.بۇيرۇق('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
@@ -42,8 +42,8 @@ def ئىجرا_قىلىش_بۇيرۇق():
                 ماشىنا.بۇيرۇق('javac Hello.java', ['Exit: 0'])
                 ماشىنا.بۇيرۇق('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 ماشىنا.بۇيرۇق('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                ئۆلچەم[종류] = ماشىنا.خاتىرە_قۇر.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX ھۆججەت/공유 ئورۇن/삭제 수명/ئادرېس قوغدىماق_قىممىتى/UDP/표준 입력/기존 Java', flush=True)
+                ئۆلچەم[تۈر] = ماشىنا.خاتىرە_قۇر.decode('utf-8', 'replace')
+                print('PASS:', تۈر, 'POSIX ھۆججەت/공유 ئورۇن/삭제 수명/ئادرېس قوغدىماق_قىممىتى/UDP/표준 كىرگۈز/기존 Java', flush=True)
             finally:
                 ماشىنا.ياپ()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료

@@ -3,7 +3,7 @@ package Польща.JPolOS.Ядро;
 
 import Польща.JPolOS.Пам_ять_область.기억공간관리자;
 import Польща.JPolOS.Пам_ять_область.쪽관리자;
-import Польща.JPolOS.입력.입력관리자;
+import Польща.JPolOS.вхід.입력관리자;
 import Польща.JPolOS.작업.процес_значення;
 import Польща.JPolOS.작업.планувальник;
 import Польща.JPolOS.системний_виклик.системний_виклик;

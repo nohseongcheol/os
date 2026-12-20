@@ -5,19 +5,19 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
-from 사용자통신시험 import مەجازی_مەکینه, 위치
+from 사용자통신시험 import مەجازی_مەکینه, شوێن
 from 자바시험 import بژار_نرخ, 게스트파일
 
 def جێبەجێکردن_فەرمان():
-    결과 = {}
-    ژێدەر = (위치.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
+    ئەنجام = {}
+    ژێدەر = (شوێن.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
     for 종류 in ('elf', 'iso'):
-        مەکینه = مەجازی_مەکینه(위치 / ('build/kernel.' + 종류), 종류, تۆڕ_نرخ=False)
+        مەکینه = مەجازی_مەکینه(شوێن / ('build/kernel.' + 종류), 종류, تۆڕ_نرخ=False)
         try:
             بژار_نرخ(مەکینه, 'FileDemo.java', ژێدەر)
             مەکینه.فەرمان('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
             for دووبارەکردنەوە_نرخ in range(2):
-                출력 = مەکینه.فەرمان('java FileDemo', ['65\r\n255\r\n66\r\n-1\r\n', 'JAVA FILE IO PASS', 'Exit: 0'])
+                دەرخستە = مەکینه.فەرمان('java FileDemo', ['65\r\n255\r\n66\r\n-1\r\n', 'JAVA FILE IO PASS', 'Exit: 0'])
             تێنووسین_لیست = مەکینه.فەرمان('ls', ['java.txt  3 bytes'])
             گۆڕینی_ئەندازە = int(re.search(r'FileDemo.class\s+(\d+) bytes', تێنووسین_لیست)[1])
             with tempfile.TemporaryDirectory(prefix='jkoros-stream-class-') as 임시:
@@ -38,11 +38,11 @@ public class FileDemo {
             مەکینه.فەرمان('javac FileDemo.java', ['Exit: 0'])
             مەکینه.فەرمان('java FileDemo', ['FileNotFoundException', 'Exit: 1'])
             مەکینه.فەرمان('run hello recovered', ['Exit: 0'])
-            결과[종류] = مەکینه.تۆمار_ڕزن.decode('utf-8', 'replace')
+            ئەنجام[종류] = مەکینه.تۆمار_ڕزن.decode('utf-8', 'replace')
         finally:
             مەکینه.داخستن()
         print('PASS:', 종류, '게스트 Java فایل 생성/이어쓰기/بایت_نرخ/EOF/닫힘/شکستهێنان_نرخ/OpenJDK 교차 جێبەجێکردن_فەرمان', flush=True)
-    (위치 / 'build/자바파일시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+    (شوێن / 'build/자바파일시험.json').write_text(json.dumps(ئەنجام, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':
     جێبەجێکردن_فەرمان()

@@ -8,9 +8,9 @@ static void 검사(int tingimus, int Joon) {
     검사항목수++;
     if (!tingimus) {
         puts("POSIX CHECK FAILED");
-        char number_VALUE[12]; int 길이 = 0;
-        do { number_VALUE[길이++] = '0' + Joon % 10; Joon /= 10; } while (Joon);
-        while (길이) putchar(number_VALUE[--길이]);
+        char number_VALUE[12]; int pikkus = 0;
+        do { number_VALUE[pikkus++] = '0' + Joon % 10; Joon /= 10; } while (Joon);
+        while (pikkus) putchar(number_VALUE[--pikkus]);
         putchar('\n'); _exit(1);
     }
 }

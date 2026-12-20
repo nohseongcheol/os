@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 निज 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 इनपुट·RAM 되돌림을 निज 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -69,8 +69,8 @@ def चलाएँ():
     실물기록 = json.loads((संग्रहण_पथ/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for नाम, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
-            ('jkoros-space', {'space%d.py' % 수: 'मान=1\n' for 수 in range(4)}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .गणना import धन_चिह्न\n', '검증꾸러미/गणना.py': 'def धन_चिह्न(가,나):\n return 가+나\n'}),
+            ('jkoros-space', {'space%d.py' % संख्या: 'मान=1\n' for संख्या in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         आँकड़े = 시험휠(नाम, 파일들)
         (संग्रहण_पथ/(नाम+'==1.0.archive')).write_bytes(आँकड़े)
@@ -92,9 +92,9 @@ def चलाएँ():
             if time.monotonic() > 끝 or प्रक्रिया.poll() is not None:
                 raise AssertionError('게스트 उत्तर 없음: '+सामग्री_मान.decode('utf-8','replace'))
             for एन्ट्री_मान, _ in सिलेक्टर_a916db4e.select(.1):
-                조각 = एन्ट्री_मान.fileobj.read(4096)
-                सामग्री_मान.extend(조각)
-                बोला_गया_पाठ.extend(조각)
+                खंडा = एन्ट्री_मान.fileobj.read(4096)
+                सामग्री_मान.extend(खंडा)
+                बोला_गया_पाठ.extend(खंडा)
         return सामग्री_मान.decode('utf-8', 'replace').replace('\r\n','\n')
     def शेल(आदेश, शो_मान=b'jkoros-native> '):
         प्रक्रिया.stdin.write(आदेश.encode()+b'\n')
@@ -113,17 +113,17 @@ def चलाएँ():
     try:
         기다리기()
         निष्पादित_करें_आदेश('pip --help', 'MicroPython स्रोत_ट्री 설치기')
-        अपलोड_फ़ाइलें('오류시험.py', (प्रोजेक्ट_करें_मूल/'시험/파이썬/한국어오류시험.py').read_bytes())
+        अपलोड_फ़ाइलें('오류시험.py', (प्रोजेक्ट_करें_मूल/'परीक्षण/पाइथन/한국어오류시험.py').read_bytes())
         निष्पादित_करें_आदेश('python 오류시험.py', 'हिंदी संचिका अपवाद सत्यापित_करें')
         निष्पादित_करें_आदेश('pip install micropython-bisect==3.3.3 --port '+str(पोर्ट_संख्या), 'इंस्टॉल_करें_मान 완료: micropython-bisect 3.3.3')
         निष्पादित_करें_आदेश('python -c \'from bisect import insort as 순서대로넣기; मान=[1,5]; 순서대로넣기(मान,3); print(मान)\'', '[1, 3, 5]')
         निष्पादित_करें_आदेश('python -m pip list', 'micropython-bisect 3.3.3')
         निष्पादित_करें_आदेश('pip install micropython-bisect==3.3.3 --port '+str(पोर्ट_संख्या), '이미 설치됨:')
         निष्पादित_करें_आदेश('pip install jkoros-fixture==1.0 --port '+str(पोर्ट_संख्या), 'इंस्टॉल_करें_मान 완료: jkoros-fixture')
-        निष्पादित_करें_आदेश('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        निष्पादित_करें_आदेश('python -c \'from 검증꾸러미 import धन_चिह्न; print(धन_चिह्न(20,22))\'', '\n42\n')
         निष्पादित_करें_आदेश('pip install jkoros-syntax==1.0 --port '+str(पोर्ट_संख्या), 'बंडल त्रुटि:', 1)
         निष्पादित_करें_आदेश('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 त्रुटि 보존")\'', '구문 त्रुटि 보존')
-        अपलोड_फ़ाइलें('공간시험.py', (प्रोजेक्ट_करें_मूल/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        अपलोड_फ़ाइलें('공간시험.py', (प्रोजेक्ट_करें_मूल/'परीक्षण/पाइथन/꾸러미공간시험.py').read_bytes())
         निष्पादित_करें_आदेश('python 공간시험.py '+str(पोर्ट_संख्या), 'बंडल पता_क्षेत्र 부족 वापस_करें_ब्रिज सत्यापित_करें')
         निष्पादित_करें_आदेश('pip uninstall jkoros-fixture', 'निकालें_एन्ट्री 완료: jkoros-fixture')
         निष्पादित_करें_आदेश('pip uninstall micropython-bisect', 'निकालें_एन्ट्री 완료: micropython-bisect')

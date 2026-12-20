@@ -35,7 +35,7 @@ def నడుపుము():
     అక్షరాకృతి_డేటా = (ప్రొజెక్ట్_మూలం / 'vendor/terminal-font.bin').read_bytes()
     if len(అక్షరాకృతి_డేటా) != 65616 * 32 or hashlib.sha256(అక్షరాకృతి_డేటా).hexdigest() != అక్షరాకృతి_సమాచారం['sha256']:
         raise SystemExit('టెర్మినల్ అక్షరాకృతి_మూల్యం పరిమాణం/SHA256 불일치')
-    ఎగుమతి_చేయు_పట్టిక = {'jshell_interactive': '셸입출력.సమాచార_టెక్నాలజీ_పరస్పర', 'jshell_output': '셸입출력.అవుట్పుట్', 'jshell_input': '셸입출력.입력', 'java_task': 'కెర్నల్.작업', 'jfs_path_start': 'మెమరీ_ఫైల్_లు.పథం_ప్రారంభం',
+    ఎగుమతి_చేయు_పట్టిక = {'jshell_interactive': '셸입출력.సమాచార_టెక్నాలజీ_పరస్పర', 'jshell_output': '셸입출력.అవుట్పుట్', 'jshell_input': '셸입출력.ఎగుబడి', 'java_task': 'కెర్నల్.작업', 'jfs_path_start': 'మెమరీ_ఫైల్_లు.పథం_ప్రారంభం',
                'jfs_path_byte': 'మెమరీ_ఫైల్_లు.పథం_బైట్', 'jfs_open': 'మెమరీ_ఫైల్_లు.తెరువు',
                'jfs_read': 'మెమరీ_ఫైల్_లు.చదువు', 'jfs_write': 'మెమరీ_ఫైల్_లు.వ్రాయుము',
                'jfs_seek': 'మెమరీ_ఫైల్_లు.శోధించు_స్థాయి', 'jfs_close': 'మెమరీ_ఫైల్_లు.మూసివేయి',
@@ -58,7 +58,7 @@ def నడుపుము():
         if చిహ్నం_మూల్యం.startswith('jstream_') or చిహ్నం_మూల్యం.startswith('jnet_') and చిహ్నం_మూల్యం not in ('jnet_put', 'jnet_get'):
             ఎగుమతి_చేయు_పట్టిక[చిహ్నం_మూల్యం.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = ఎగుమతి_చేయు_పట్టిక.pop(చిహ్నం_మూల్యం)
     예제들 = ['public final class బండిల్ { public static void సిద్ధం_చేయు() {']
-    for పాత్ in sorted((ప్రొజెక్ట్_మూలం / '예제').iterdir()):
+    for పాత్ in sorted((ప్రొజెక్ట్_మూలం / 'ఉదాహరణము').iterdir()):
         if పాత్.is_file():
             예제들.append('명령해석기.నిశ్చల_ఫైలు(%s, %s);' %
                 (json.dumps(పాత్.name), json.dumps(పాత్.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def నడుపుము():
         తరగతి_పథం = Path(작업경로)
         అమలు_చేయి_ఆదేశం(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', తరగతి_పథం, '-sourcepath', తరగతి_పథం, '-d', తరగతి_పథం] + sorted((ప్రొజెక్ట్_మూలం / 'వనరు').glob('*.java')) + [బిల్డ్_పథం / 'బండిల్.java', బిల్డ్_పథం / '예제꾸러미.java'])
-        # దస్త్రం·షెల్·విండో 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # దస్త్రం·షెల్·విండో 세션·통신과 Java తెర 합성 배열을 모두 수용한다.
         కారకం_శ్రేణి = ['sh', రిపోజిటరీ_మూలం / 'compiler/미리번역.sh', '--entry', 'కెర్నల్.నడుపుము', '--heap-words', '1048576', '-o', బిల్డ్_పథం / 'kernel-java.c']
         for చిహ్నం_మూల్యం, విధానం_ప్రవేశం in sorted(ఎగుమతి_చేయు_పట్టిక.items()):
             కారకం_శ్రేణి += ['--export', చిహ్నం_మూల్యం + '=' + విధానం_ప్రవేశం]

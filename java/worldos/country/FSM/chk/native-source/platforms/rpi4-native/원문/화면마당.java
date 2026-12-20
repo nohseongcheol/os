@@ -17,10 +17,10 @@ public final class 화면마당 {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int 숫자(int 글자) { return 글자 <= '9' ? 글자 - '0' : 글자 - 'A' + 10; }
-    static void 글(int 가로, int 세로, String 내용, int 색) {
-        for (int 글자 = 0; 글자 < 내용.length(); 글자++) {
+    static void 글(int 가로, int 세로, String masou, int 색) {
+        for (int 글자 = 0; 글자 < masou.length(); 글자++) {
             int 찾음 = -1;
-            for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == 내용.charAt(글자)) 찾음 = 후보;
+            for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == masou.charAt(글자)) 찾음 = 후보;
             if (찾음 < 0) continue;
             for (int 행 = 0; 행 < 7; 행++) {
                 int 위치 = 찾음 * 14 + 행 * 2;

@@ -7,9 +7,9 @@ import Aotearoa.JNzlOS.작업.Pūwhakahōtaka;
 import Aotearoa.JNzlOS.pūnaha_kōnae.실행파일적재기;
 import Aotearoa.JNzlOS.pūnaha_kōnae.pūnaha_kōnae;
 import Aotearoa.JNzlOS.pūnaha_kōnae.kōnae_mōhiohio;
-import Aotearoa.JNzlOS.kākano.하드웨어;
-import Aotearoa.JNzlOS.입력.입력관리자;
-import Aotearoa.JNzlOS.입력.입력사건;
+import Aotearoa.JNzlOS.kākano.pūmārō;
+import Aotearoa.JNzlOS.kōkuhunga.입력관리자;
+import Aotearoa.JNzlOS.kōkuhunga.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {
@@ -22,10 +22,10 @@ public final class 체계호출 {
     private final whārangi_pouwhakahaere 쪽관리;
     private final Pūwhakahōtaka Pūwhakahōtaka;
     private final 실행파일적재기 적재기 = new 실행파일적재기();
-    private final 하드웨어 pūkoro_uara;
+    private final pūmārō pūkoro_uara;
     private final 입력관리자 입력관리;
 
-    public 체계호출(pūnaha_kōnae pūnaha_kōnae, whārangi_pouwhakahaere 쪽관리, Pūwhakahōtaka Pūwhakahōtaka, 하드웨어 pūkoro_uara, 입력관리자 입력관리) {
+    public 체계호출(pūnaha_kōnae pūnaha_kōnae, whārangi_pouwhakahaere 쪽관리, Pūwhakahōtaka Pūwhakahōtaka, pūmārō pūkoro_uara, 입력관리자 입력관리) {
         this.pūnaha_kōnae = pūnaha_kōnae;
         this.쪽관리 = 쪽관리;
         this.Pūwhakahōtaka = Pūwhakahōtaka;
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().Kati(서술자);
     }
 
-    public int nuku_tūranga(Hātepe_uara 현재과정, int 서술자, int 거리, int whakaatu_pūtake) {
-        return 현재과정.파일서술자().nuku_tūranga(서술자, 거리, whakaatu_pūtake);
+    public int nuku_tūranga(Hātepe_uara 현재과정, int 서술자, int mataratanga, int whakaatu_pūtake) {
+        return 현재과정.파일서술자().nuku_tūranga(서술자, mataratanga, whakaatu_pūtake);
     }
 
     public int 서술자복제(Hātepe_uara 현재과정, int 서술자) {

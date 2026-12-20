@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** x86 명령과 물리 anwani 접근만 담당하는 컴파일러의 제한된 native 경계. */
+/** x86 명령과 물리 anwani 접근만 담당하는 컴파일러의 제한된 native mpaka. */
 public final class kifaa_thamani {
     public static native int faili_kumbukumbu();
     public static native int 자바파일묶음();
@@ -21,7 +21,7 @@ public final class kifaa_thamani {
     public static native void Andaa_mtumiaji_programu();
     public static native void mtumiaji_ondoa_YAL();
     public static native int endesha_mtumiaji_programu(int ingizo_anwani, int 스택주소);
-    public static native int 밀리초();
+    public static native int millisekunde();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

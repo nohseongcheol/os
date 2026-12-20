@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import اردو.자바.*;
+import اردو.جاوا.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -58,7 +58,7 @@ public class 통합시험 {
                 تصدیق_کریں(فانٹ_قدر.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea متن_خانہ = new JTextArea(متن);
                 متن_خانہ.setFont(فانٹ_قدر);
-                JFrame ونڈو = 화면.ونڈو("그래픽 جواز_دہی_کریں", متن_خانہ, 800, 240);
+                JFrame ونڈو = سْکْرِین.ونڈو("그래픽 جواز_دہی_کریں", متن_خانہ, 800, 240);
                 BufferedImage ڈرائنگ_قدر = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = ڈرائنگ_قدر.createGraphics();
                 ونڈو.paint(붓); 붓.dispose();

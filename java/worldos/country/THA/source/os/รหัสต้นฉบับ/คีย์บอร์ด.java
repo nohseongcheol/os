@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** PC/AT PS/2 แปล_แหล่ง 집합 1 폴링 입력. ค่าเริ่มต้น 미국식 자판, Shift, Backspace, Enter. */
+/** PC/AT PS/2 แปล_แหล่ง 집합 1 폴링 ป้อนค่า. ค่าเริ่มต้น 미국식 자판, Shift, Backspace, Enter. */
 public final class คีย์บอร์ด {
     static boolean 왼올림 = false;
     static boolean เลื่อน_สิทธิ์ = false;

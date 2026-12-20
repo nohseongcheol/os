@@ -104,10 +104,10 @@ def 압축풀기(ফাইল_ভুক্তি_নাম, ডাটা, না
     else:
         raise ValueError('순수 Python wheel 또는 micropython-* উত্স_ট্রী 배포형이 필요합니다.')
     if not 파일들 or len(명세들) != 1:
-        raise ValueError('소스와 배포 메타데이터가 필요합니다.')
+        raise ValueError('소스와 বিতরণ 메타데이터가 필요합니다.')
     명세 = email.parser.Parser().parsestr(명세들[0])
     if 요청해석(명세.get('Name', ''))[0] != নাম or 명세.get('Version') != সংস্করণ_মান:
-        raise ValueError('배포 메타데이터의 নাম·버전 불일치')
+        raise ValueError('বিতরণ 메타데이터의 নাম·버전 불일치')
     if 명세.get_all('Requires-Dist') or 명세.get_all('Requires'):
         raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다. 의존성 없는 호환 꾸러미를 사용하십시오.')
     return 파일들
@@ -115,13 +115,13 @@ def 압축풀기(ফাইল_ভুক্তি_নাম, ডাটা, না
 
 def 웹읽기(ইমেইল, 한도):
     if not ইমেইল.startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-        raise ValueError('PyPI HTTPS 배포 주소만 허용합니다.')
+        raise ValueError('PyPI HTTPS বিতরণ 주소만 허용합니다.')
     with urllib.request.urlopen(ইমেইল, timeout=30) as উত্তর_দিন:
         if not উত্তর_দিন.geturl().startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-            raise ValueError('예상하지 않은 배포 ইমেইল অপসারণ_করা_মান')
+            raise ValueError('예상하지 않은 বিতরণ ইমেইল অপসারণ_করা_মান')
         ডাটা = উত্তর_দিন.read(한도 + 1)
     if len(ডাটা) > 한도:
-        raise ValueError('배포 নথির_নাম আকার 제한 초과')
+        raise ValueError('বিতরণ নথির_নাম আকার 제한 초과')
     return ডাটা
 
 
@@ -150,7 +150,7 @@ class পাঁজা_সংগ্রহস্থলের:
             লগ_সারি = json.loads(লগ_পথ.read_text())
             ডাটা = 배포경로.read_bytes()
             if hashlib.sha256(ডাটা).hexdigest() != লগ_সারি['sha256']:
-                raise ValueError('저장된 배포 파일의 SHA-256 불일치')
+                raise ValueError('저장된 বিতরণ 파일의 SHA-256 불일치')
         else:
             if 자신.তথ্য_প্রযুক্তি_অফলাইন:
                 raise ValueError('তথ্য_প্রযুক্তি_অফলাইন 저장소에 없는 পাঁজা: ' + 요청)
@@ -162,11 +162,11 @@ class পাঁজা_সংগ্রহস্থলের:
             if not 후보 and নাম.startswith('micropython-'):
                 후보 = [ভুক্তি_মান for ভুক্তি_মান in সিসটেম_তথ্য['urls'] if not ভুক্তি_মান.get('yanked') and ভুক্তি_মান['filename'].endswith('.tar.gz')]
             if not 후보:
-                raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
+                raise ValueError('지원되는 순수 Python বিতরণ 파일이 없습니다.')
             বাছাই_মান = 후보[0]
             ডাটা = 웹읽기(বাছাই_মান['url'], 4194304)
             if hashlib.sha256(ডাটা).hexdigest() != বাছাই_মান['digests']['sha256']:
-                raise ValueError('PyPI 배포 নথির_নাম SHA-256 불일치')
+                raise ValueError('PyPI বিতরণ নথির_নাম SHA-256 불일치')
             লগ_সারি = {'name': নাম, 'version': সিসটেম_তথ্য['info']['version'], 'filename': বাছাই_মান['filename'],
                     'url': বাছাই_মান['url'], 'sha256': বাছাই_মান['digests']['sha256']}
             # 검사가 끝나기 전에는 저장하지 않는다.
@@ -185,10 +185,10 @@ class 꾸러미요청(socketserver.BaseRequestHandler):
         try:
             요청 = bytearray()
             while b'\n' not in 요청 and len(요청) < 100:
-                조각 = 자신.request.recv(100 - len(요청))
-                if not 조각:
+                খণ্ড = 자신.request.recv(100 - len(요청))
+                if not খণ্ড:
                     return
-                요청.extend(조각)
+                요청.extend(খণ্ড)
             if not 요청.endswith(b'\n') or 요청.count(b'\n') != 1:
                 raise ValueError('잘못된 পাঁজা 요청')
             উত্তর_দিন = 자신.server.সংগ্রহস্থলের_মূল.প্রস্তুত_করুন(요청[:-1].decode('ascii'))
@@ -226,7 +226,7 @@ def চালনা():
     পার্সার_48ee4b1b.add_argument('--port', type=int, default=8027)
     পার্সার_48ee4b1b.add_argument('--cache', type=Path, default=প্রকল্প_মূল/'build/pip-cache')
     পার্সার_48ee4b1b.add_argument('--offline', action='store_true')
-    পার্সার_48ee4b1b.add_argument('--fetch', help='কার্যকর_করুন_আদেশ 없이 호환 배포 파일을 내려받아 검사·ভাণ্ডার_মান')
+    পার্সার_48ee4b1b.add_argument('--fetch', help='কার্যকর_করুন_আদেশ 없이 호환 বিতরণ 파일을 내려받아 검사·ভাণ্ডার_মান')
     আর্গুমেন্ট_তালিকা = পার্সার_48ee4b1b.parse_args()
     if আর্গুমেন্ট_তালিকা.fetch:
         ডাটা = পাঁজা_সংগ্রহস্থলের(আর্গুমেন্ট_তালিকা.cache, আর্গুমেন্ট_তালিকা.offline).প্রস্তুত_করুন(আর্গুমেন্ট_তালিকা.fetch)

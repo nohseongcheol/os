@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** UTF-8 바이트 경계를 지키는 삽입/삭제, 방향키, 명령 기록, Tab 완성. */
+/** UTF-8 𞤶𞤫𞥅𞤼𞥆𞤵 경계를 지키는 삽입/삭제, 방향키, 명령 기록, Tab 완성. */
 public final class 줄편집 {
     static boolean 명령줄;
     static int[] 기록 = new int[16 * 1024], 기록길이 = new int[16], 저장 = new int[4096], 후보 = new int[64];
@@ -110,8 +110,8 @@ public final class 줄편집 {
         커서 = 크기; 다시();
     }
     static int 탈출읽기() {
-        int 시작점 = 보드.밀리초();
-        while (보드.밀리초() - 시작점 < 80) { int 바이트값 = 보드.직렬읽기(); if (바이트값 >= 0) return 바이트값; 보드.양보(); }
+        int 시작점 = 보드.𞤥𞤭𞤤𞤭𞤳𞤭𞤲𞤰𞤫𞤪𞤫();
+        while (보드.𞤥𞤭𞤤𞤭𞤳𞤭𞤲𞤰𞤫𞤪𞤫() - 시작점 < 80) { int 바이트값 = 보드.직렬읽기(); if (바이트값 >= 0) return 바이트값; 보드.양보(); }
         return -1;
     }
     static void 탈출() {

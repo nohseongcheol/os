@@ -70,9 +70,9 @@ public final class 파일보존 {
             SMS_Terminal.Piši("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         Pohrana_uređaj_veza.odjel_za_informacijske_tehnologije_dostupan = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { SMS_Terminal.Piši("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int prvi = 보존본검사(0), 둘째 = 보존본검사(1);
+        if (prvi < 0 && 둘째 < 0) { SMS_Terminal.Piši("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = prvi >= 둘째 ? 0 : 1; 세대번호 = prvi >= 둘째 ? prvi : 둘째;
         if (Opterećenje(현재보존본) < 0) {
             SMS_Terminal.Piši("STORE read failed; halted to preserve files\n"); uređaj_VALUE.정지();
         }

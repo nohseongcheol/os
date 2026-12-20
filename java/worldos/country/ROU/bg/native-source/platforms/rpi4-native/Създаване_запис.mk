@@ -14,7 +14,7 @@ test-passwords: build
 .PHONY: test-genet
 test-genet:
 	mkdir -p build
-	clang -std=c11 -Wall -Wextra -Werror -idirafter мрежа_стек -I vendor/lwip/src/include 시험/유선망시험.c -o build/genet-mock-test
+	clang -std=c11 -Wall -Wextra -Werror -idirafter мрежа_стек -I vendor/lwip/src/include Тестове/유선망시험.c -o build/genet-mock-test
 	build/genet-mock-test
 build:
 	$(PYTHON) Инструменти/компилация_система.py
@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) Инструменти/експортирам_софтуерен_развоен_пакет.py
 
-.PHONY: 모두 компилация_система изпълнявам_команда 시험 통신 десктоп_Изглед снимка_стойност развоен_пакет
+.PHONY: 모두 компилация_система изпълнявам_команда Тестове Връзка десктоп_Изглед снимка_стойност развоен_пакет
 모두: all
 компилация_система: build
 изпълнявам_команда: run
-시험: test
-통신: network
+Тестове: test
+Връзка: network
 десктоп_Изглед: desktop
 снимка_стойност: image
 развоен_пакет: sdk

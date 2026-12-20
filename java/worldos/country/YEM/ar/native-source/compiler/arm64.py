@@ -4,12 +4,12 @@ from مترجممسبق import جهاز_رمز_محول_برمجي, تشغيل
 
 
 class ARM64(جهاز_رمز_محول_برمجي):
-    """기존 ARM64(...).generate(...) 호출을 이어 준다."""
+    """기존 ARM64(...).generate(...) 호출을 قيمة_المتابعة 준다."""
     def __init__(self, classes, profile='kernel', heap_words=262144):
         super().__init__(classes, profile, heap_words)
 
     def generate(self, entry, exports):
-        return self.إنشاء(entry, exports, 범용문자표기=True)
+        return self.إنشاء(entry, exports, تمثيل_المحارف_الشامل=True)
 
 
 if __name__ == '__main__':

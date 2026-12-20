@@ -5,14 +5,14 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
-from 사용자통신시험 import enembonakalo_yenyani_umatshini, 위치
+from 사용자통신시험 import enembonakalo_yenyani_umatshini, Indawo
 from 자바시험 import hlela_ixabiso, undwendwe_ifayile
 
 def ukwenza_umyalelo():
     결과 = {}
-    UMTHOMBO = (위치.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
-    for 종류 in ('elf', 'iso'):
-        umatshini = enembonakalo_yenyani_umatshini(위치 / ('build/kernel.' + 종류), 종류, Inethiwekhi_ixabiso=False)
+    UMTHOMBO = (Indawo.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
+    for udidi in ('elf', 'iso'):
+        umatshini = enembonakalo_yenyani_umatshini(Indawo / ('build/kernel.' + udidi), udidi, Inethiwekhi_ixabiso=False)
         try:
             hlela_ixabiso(umatshini, 'FileDemo.java', UMTHOMBO)
             umatshini.Umyalelo('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
@@ -38,11 +38,11 @@ public class FileDemo {
             umatshini.Umyalelo('javac FileDemo.java', ['Exit: 0'])
             umatshini.Umyalelo('java FileDemo', ['FileNotFoundException', 'Exit: 1'])
             umatshini.Umyalelo('run hello recovered', ['Exit: 0'])
-            결과[종류] = umatshini.ilog_umqolo.decode('utf-8', 'replace')
+            결과[udidi] = umatshini.ilog_umqolo.decode('utf-8', 'replace')
         finally:
             umatshini.Vala()
-        print('PASS:', 종류, '게스트 Java iFayili 생성/이어쓰기/ibhayithi_ixabiso/EOF/닫힘/ukungaphumeleli_ixabiso/OpenJDK 교차 ukwenza_umyalelo', flush=True)
-    (위치 / 'build/자바파일시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+        print('PASS:', udidi, '게스트 Java iFayili 생성/이어쓰기/ibhayithi_ixabiso/EOF/닫힘/ukungaphumeleli_ixabiso/OpenJDK 교차 ukwenza_umyalelo', flush=True)
+    (Indawo / 'build/자바파일시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':
     ukwenza_umyalelo()

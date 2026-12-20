@@ -73,10 +73,10 @@ class Rede_ponte:
     def 실행틀(자신, paquete_datos):
         자신.Tecnoloxía_da_información_TI_pendente[1] += struct.pack('!I', len(paquete_datos)) + paquete_datos
 
-    def traza_paquete(자신, 방향, paquete_datos):
+    def traza_paquete(자신, Enderezo, paquete_datos):
         if not 자신.capturar or len(paquete_datos)<20: return
         DESPRAZAMENTO_VALOR=(paquete_datos[0]&15)*4
-        introdución_VALOR={'time':time.monotonic(),'direction':방향,'bytes':len(paquete_datos),'protocol':paquete_datos[9]}
+        introdución_VALOR={'time':time.monotonic(),'direction':Enderezo,'bytes':len(paquete_datos),'protocol':paquete_datos[9]}
         if paquete_datos[9]==6 and len(paquete_datos)>=DESPRAZAMENTO_VALOR+20:
             원본자료,destino_datos_ENDEREZO,순서번호,확인번호,configuración_Servizo_de_transferencia_intelixente_en_segundo_plano,Xanela=struct.unpack_from('!HHIIHH',paquete_datos,DESPRAZAMENTO_VALOR)
             introdución_VALOR.update(source=원본자료,destination=destino_datos_ENDEREZO,seq=순서번호,ack=확인번호,flags=configuración_Servizo_de_transferencia_intelixente_en_segundo_plano&255,window=Xanela,

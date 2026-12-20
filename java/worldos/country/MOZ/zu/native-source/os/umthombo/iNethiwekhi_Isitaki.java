@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** ngaguquki_inani IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** ngaguquki_inani IPv4/ARP/UDP. Okukhulu 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class iNethiwekhi_Isitaki {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int iNethiwekhi_insitha = 0xffffff00; /* ip.conf:NETMASK */
@@ -9,11 +9,11 @@ public final class iNethiwekhi_Isitaki {
     static int[] 받은자료 = new int[4096], 찾은장치 = new int[6];
     static int 찾을주소 = 0, 찾은주소 = 0, isivezi_inani = 0, 폐기수 = 0;
 
-    static int inamba_16(int[] uhlaka_thola_inkomba, int 위치) { return (uhlaka_thola_inkomba[위치] << 8) | uhlaka_thola_inkomba[위치 + 1]; }
-    static int inamba_32(int[] uhlaka_thola_inkomba, int 위치) { return (inamba_16(uhlaka_thola_inkomba, 위치) << 16) | inamba_16(uhlaka_thola_inkomba, 위치 + 2); }
-    static void 넣기16(int[] uhlaka_thola_inkomba, int 위치, int inani) { uhlaka_thola_inkomba[위치] = (inani >>> 8) & 255; uhlaka_thola_inkomba[위치 + 1] = inani & 255; }
-    static void 넣기32(int[] uhlaka_thola_inkomba, int 위치, int inani) { 넣기16(uhlaka_thola_inkomba, 위치, inani >>> 16); 넣기16(uhlaka_thola_inkomba, 위치 + 2, inani); }
-    static int 합(int[] uhlaka_thola_inkomba, int Sebenzisa, int ubude_inani, int inani) {
+    static int inamba_16(int[] uhlaka_thola_inkomba, int Isimo) { return (uhlaka_thola_inkomba[Isimo] << 8) | uhlaka_thola_inkomba[Isimo + 1]; }
+    static int inamba_32(int[] uhlaka_thola_inkomba, int Isimo) { return (inamba_16(uhlaka_thola_inkomba, Isimo) << 16) | inamba_16(uhlaka_thola_inkomba, Isimo + 2); }
+    static void 넣기16(int[] uhlaka_thola_inkomba, int Isimo, int inani) { uhlaka_thola_inkomba[Isimo] = (inani >>> 8) & 255; uhlaka_thola_inkomba[Isimo + 1] = inani & 255; }
+    static void 넣기32(int[] uhlaka_thola_inkomba, int Isimo, int inani) { 넣기16(uhlaka_thola_inkomba, Isimo, inani >>> 16); 넣기16(uhlaka_thola_inkomba, Isimo + 2, inani); }
+    static int Inani(int[] uhlaka_thola_inkomba, int Sebenzisa, int ubude_inani, int inani) {
         for (int thola_inkomba = 0; thola_inkomba < ubude_inani; thola_inkomba += 2)
             inani += (uhlaka_thola_inkomba[Sebenzisa + thola_inkomba] << 8) | (thola_inkomba + 1 < ubude_inani ? uhlaka_thola_inkomba[Sebenzisa + thola_inkomba + 1] : 0);
         while ((inani >>> 16) != 0) inani = (inani & 65535) + (inani >>> 16);
@@ -112,11 +112,11 @@ public final class iNethiwekhi_Isitaki {
         int Unhlokweni_ubude = (입력틀[14] & 15) * 4, 전체길이 = inamba_16(입력틀, 16);
         if (Unhlokweni_ubude < 20 || Unhlokweni_ubude > 60 || 전체길이 < Unhlokweni_ubude + 8 || 전체길이 > ubude_inani - 14
             || (inamba_16(입력틀, 20) & 0x3fff) != 0 || 입력틀[23] != 17
-            || inamba_32(입력틀, 30) != 내주소 || 합(입력틀, 14, Unhlokweni_ubude, 0) != 65535) { 폐기수++; return; }
+            || inamba_32(입력틀, 30) != 내주소 || Inani(입력틀, 14, Unhlokweni_ubude, 0) != 65535) { 폐기수++; return; }
         int Sebenzisa = 14 + Unhlokweni_ubude, imininingwane_ubude = inamba_16(입력틀, Sebenzisa + 4);
         if (imininingwane_ubude < 8 || imininingwane_ubude != 전체길이 - Unhlokweni_ubude || imininingwane_ubude > 1032) { 폐기수++; return; }
         int 출발 = inamba_32(입력틀, 26);
-        if (inamba_16(입력틀, Sebenzisa + 6) != 0 && 합(입력틀, Sebenzisa, imininingwane_ubude, 가상머리합(출발, 내주소, imininingwane_ubude)) != 65535) {
+        if (inamba_16(입력틀, Sebenzisa + 6) != 0 && Inani(입력틀, Sebenzisa, imininingwane_ubude, 가상머리합(출발, 내주소, imininingwane_ubude)) != 65535) {
             폐기수++; return;
         }
         int isikhumulo_inani = inamba_16(입력틀, Sebenzisa + 2);
@@ -137,14 +137,14 @@ public final class iNethiwekhi_Isitaki {
     }
     static int thola_ikheli(int ikheli) {
         if (ikheli == 0 || ikheli == -1 || (ikheli >>> 28) >= 14 || (ikheli >>> 24) == 127 || ikheli == 내주소) return -101;
-        int 다음 = (ikheli & iNethiwekhi_insitha) == (내주소 & iNethiwekhi_insitha) ? ikheli : isango_inani;
-        if (다음 == 찾은주소) return 0;
-        찾을주소 = 다음;
+        int Okulandelayo = (ikheli & iNethiwekhi_insitha) == (내주소 & iNethiwekhi_insitha) ? ikheli : isango_inani;
+        if (Okulandelayo == 찾은주소) return 0;
+        찾을주소 = Okulandelayo;
         int Sebenzisa = idivayisi_inani.밀리초(), 다음요청 = Sebenzisa;
         while (idivayisi_inani.밀리초() - Sebenzisa < 1000) {
-            if (idivayisi_inani.밀리초() - 다음요청 >= 0) { 주소요청(다음); 다음요청 += 300; }
+            if (idivayisi_inani.밀리초() - 다음요청 >= 0) { 주소요청(Okulandelayo); 다음요청 += 300; }
             qiniseka();
-            if (찾은주소 == 다음) return 0;
+            if (찾은주소 == Okulandelayo) return 0;
             idivayisi_inani.잠시양보();
         }
         return -110;
@@ -161,11 +161,11 @@ public final class iNethiwekhi_Isitaki {
         넣기16(출력틀, 18, isivezi_inani++); 넣기16(출력틀, 20, 0x4000);
         출력틀[22] = 64; 출력틀[23] = 17; 넣기16(출력틀, 24, 0);
         넣기32(출력틀, 26, 내주소); 넣기32(출력틀, 30, ikheli);
-        넣기16(출력틀, 24, ~합(출력틀, 14, 20, 0));
+        넣기16(출력틀, 24, ~Inani(출력틀, 14, 20, 0));
         넣기16(출력틀, 34, 접속번호들[isikhala_okufakwayo]); 넣기16(출력틀, 36, 접속번호);
         넣기16(출력틀, 38, ubude_inani + 8); 넣기16(출력틀, 40, 0);
         for (int thola_inkomba = 0; thola_inkomba < ubude_inani; thola_inkomba++) 출력틀[42 + thola_inkomba] = imininingwane[thola_inkomba] & 255;
-        int 검사합 = (~합(출력틀, 34, ubude_inani + 8, 가상머리합(내주소, ikheli, ubude_inani + 8))) & 65535;
+        int 검사합 = (~Inani(출력틀, 34, ubude_inani + 8, 가상머리합(내주소, ikheli, ubude_inani + 8))) & 65535;
         넣기16(출력틀, 40, 검사합 == 0 ? 65535 : 검사합);
         결과 = iNethiwekhi_idrayiva.Thumela(출력틀, ubude_inani + 42);
         return 결과 < 0 ? 결과 : ubude_inani;

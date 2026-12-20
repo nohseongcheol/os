@@ -34,7 +34,7 @@ public final class 고급기술결합장치 {
         System.arraycopy(쓸자료, 0, подаци, одељак_индекс * одељак_подесити_величину, одељак_подесити_величину);
     }
 
-    public void 지우기() {
+    public void Обриши() {
         if (само_за_читање_вриједност) {
             throw new IllegalStateException("Чита 전용 장치입니다.");
         }

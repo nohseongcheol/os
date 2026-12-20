@@ -9,15 +9,15 @@ public class ਸਰੋਤ {
         Files.writeString(ਫਾਇਲ, "Hello from WorldOS!\n");
         System.out.print(Files.readString(ਫਾਇਲ));
         SwingUtilities.invokeLater(() -> {
-            JFrame window = new JFrame("WorldOS · OpenJDK · Swing");
+            JFrame ਵਿੰਡੋ = new JFrame("WorldOS · OpenJDK · Swing");
             JButton ਬਟਨ = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
             ਬਟਨ.setFont(new Font("Dialog", Font.PLAIN, 24));
-            ਬਟਨ.addActionListener(event -> JOptionPane.showMessageDialog(window, "Swing is running inside Linux."));
-            window.add(ਬਟਨ);
-            window.setSize(720, 200);
-            window.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-            window.setLocationRelativeTo(null);
-            window.setVisible(true);
+            ਬਟਨ.addActionListener(ਇੰਟਰਫੇਸ_ਘਟਨਾ -> JOptionPane.showMessageDialog(ਵਿੰਡੋ, "Swing is running inside Linux."));
+            ਵਿੰਡੋ.add(ਬਟਨ);
+            ਵਿੰਡੋ.setSize(720, 200);
+            ਵਿੰਡੋ.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+            ਵਿੰਡੋ.setLocationRelativeTo(null);
+            ਵਿੰਡੋ.setVisible(true);
         });
     }
 }

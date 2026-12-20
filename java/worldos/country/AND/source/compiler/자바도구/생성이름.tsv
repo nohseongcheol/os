@@ -4,7 +4,7 @@ heap_used	동적기억사용량
 new_array	assignar_MATRIU
 checked	xec_MATRIU_INDEX
 length	obtenir_MATRIU_durada
-divide	나누기
+divide	signe_de_dividir
 remainder	나머지여부
 arithmetic_shift	부호유지옮기기
 count	element_COMPT

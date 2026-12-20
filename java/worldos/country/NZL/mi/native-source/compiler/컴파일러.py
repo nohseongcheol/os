@@ -149,7 +149,7 @@ def kawe_tono(인수=None):
     해석기.add_argument('--configure-arg', action='append', default=[], help='공식 configure에 전달할 옵션; --configure-arg=--옵션 hōputu_uara')
     해석기.add_argument('--export', action='append', default=[], help='외부기호=tauaha_uara.TAUMAHI_uara (자체 스택 ABI)')
     해석기.add_argument('--entry', help='예: 계산.whakahaere (openjdk-build 이외 대상에서 필수)')
-    해석기.add_argument('-o', '--output', required=True, help='kawe_tono ELF/.o 출력; openjdk-build는 전용 hanga_pūnaha 디렉터리')
+    해석기.add_argument('-o', '--output', required=True, help='kawe_tono ELF/.o huaputa; openjdk-build는 전용 hanga_pūnaha 디렉터리')
     해석기.add_argument('sources', nargs='+')
     인자 = 해석기.parse_args(인수)
     if 인자.target == 'openjdk-build':

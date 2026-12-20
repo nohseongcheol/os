@@ -12,7 +12,7 @@ import zipfile
 
 def aicme_iontráil_ainm(path):
     """Read this_class, accepting all current constant-pool tags."""
-    from 컴파일러 import 자료읽기, 수정유티에프해독, 컴파일오류
+    from tiomsaitheoir import 자료읽기, 수정유티에프해독, 컴파일오류
     r = 자료읽기(Path(path).read_bytes())
     if r.수('I') != 0xcafebabe:
         raise 컴파일오류('Java aicme_VALUE 표식이 아님: ' + str(path))
@@ -52,7 +52,7 @@ def c문자열(text):
 
 
 def Create_iontráil(args):
-    from 컴파일러 import 컴파일오류
+    from tiomsaitheoir import 컴파일오류
     output = Path(args.output).absolute()
     if ':' in str(output):
         raise 컴파일오류('Rith_ordú Comhad 경로에는 Java aicme_VALUE CONAIR 구분자인 콜론(:)을 사용할 수 없음')
@@ -86,7 +86,7 @@ def Create_iontráil(args):
         for i, p in enumerate(inputs + dependencies):
             if p.is_dir():
                 if p == output.parent or p in output.parents:
-                    raise 컴파일오류('Aschur 디렉터리를 포함한 입력 디렉터리는 사용할 수 없음')
+                    raise 컴파일오류('Aschur 디렉터리를 포함한 ionchur 디렉터리는 사용할 수 없음')
                 dest = lib / ('dependency-' + str(i))
                 shutil.copytree(str(p), str(dest), symlinks=False)
                 paths.append(str(dest.relative_to(app)))
@@ -106,7 +106,7 @@ def Create_iontráil(args):
                 shutil.copy2(str(p), str(dest))
                 paths.append(str(dest.relative_to(app)))
             else:
-                raise 컴파일오류('Tacaíocht_VALUE 입력: .java, .class, .jar, aicme_VALUE/리소스 디렉터리')
+                raise 컴파일오류('Tacaíocht_VALUE ionchur: .java, .class, .jar, aicme_VALUE/리소스 디렉터리')
             if p.is_file():
                 digests[str(p)] = hashlib.sha256(p.read_bytes()).hexdigest()
         if sources:

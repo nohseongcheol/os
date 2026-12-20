@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 네 터미널의 blaosc staid_VALUE. Comhad 저장소는 공유하고 CONAIR/변수/LOG_ró/입력은 분리한다. */
+/** 네 터미널의 blaosc staid_VALUE. Comhad 저장소는 공유하고 CONAIR/Inathraitheach/LOG_ró/입력은 분리한다. */
 public final class fuinneog_seisiún {
     static int[] 보관 = new int[4 * 30000], Ullmhaigh = new int[4];
     static int 현재, suíomh;

@@ -92,3 +92,5 @@ int iniciarUsuario(int sinUsar) {
     }
     mp_deinit(); return valorEstadoValor;
 }
+
+extern __typeof__(iniciarUsuario) user_start __attribute__((alias("iniciarUsuario")));

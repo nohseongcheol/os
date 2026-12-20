@@ -281,8 +281,8 @@ compiler/기계어미리번역.py	316	ref	참조
 compiler/기계어미리번역.py	316	i	순번
 compiler/기계어미리번역.py	316	i	순번
 compiler/기계어미리번역.py	325	data	문자열자료
-compiler/기계어미리번역.py	326	v	값
-compiler/기계어미리번역.py	326	v	값
+compiler/기계어미리번역.py	326	v	قدر
+compiler/기계어미리번역.py	326	v	قدر
 compiler/기계어미리번역.py	327	strings	문자열선언들
 compiler/기계어미리번역.py	327	declarations	선언들
 compiler/기계어미리번역.py	340	args	인수
@@ -348,10 +348,10 @@ compiler/기계어미리번역.py	188	op	명령번호
 compiler/기계어미리번역.py	196	op	명령번호
 compiler/기계어미리번역.py	199	emit	출력줄넣기
 compiler/기계어미리번역.py	200	op	명령번호
-compiler/기계어미리번역.py	193	v	값
-compiler/기계어미리번역.py	193	v	값
-compiler/기계어미리번역.py	194	v	값
-compiler/기계어미리번역.py	194	v	값
+compiler/기계어미리번역.py	193	v	قدر
+compiler/기계어미리번역.py	193	v	قدر
+compiler/기계어미리번역.py	194	v	قدر
+compiler/기계어미리번역.py	194	v	قدر
 compiler/기계어미리번역.py	194	order	쌓임순서
 compiler/기계어미리번역.py	197	symbol	연결기호
 compiler/기계어미리번역.py	201	emit	출력줄넣기
@@ -415,8 +415,8 @@ compiler/기계어미리번역.py	238	field	필드기호
 compiler/기계어미리번역.py	217	op	명령번호
 compiler/기계어미리번역.py	219	op	명령번호
 compiler/기계어미리번역.py	222	code	명령자료
-compiler/기계어미리번역.py	226	v	값
-compiler/기계어미리번역.py	226	v	값
+compiler/기계어미리번역.py	226	v	قدر
+compiler/기계어미리번역.py	226	v	قدر
 compiler/기계어미리번역.py	231	value	상수값
 compiler/기계어미리번역.py	237	emit	출력줄넣기
 compiler/기계어미리번역.py	239	emit	출력줄넣기

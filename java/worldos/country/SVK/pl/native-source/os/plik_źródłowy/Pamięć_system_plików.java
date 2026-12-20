@@ -100,14 +100,14 @@ public final class Pamięć_system_plików {
         }
     }
 
-    static void 예제(String nazwa_pliku, String treść_WARTOŚĆ_cb0f2404) {
+    static void przykład(String nazwa_pliku, String treść_WARTOŚĆ_cb0f2404) {
         for (int identyfikator = 0; identyfikator < 64; identyfikator++) Nazwa[identyfikator] = identyfikator < nazwa_pliku.length() ? nazwa_pliku.charAt(identyfikator) : 0;
         for (int identyfikator = 0; identyfikator < treść_WARTOŚĆ_cb0f2404.length(); identyfikator++) Edytuj_WARTOŚĆ[identyfikator] = treść_WARTOŚĆ_cb0f2404.charAt(identyfikator);
         Store_WARTOŚĆ(Nazwa, nazwa_pliku.length(), Edytuj_WARTOŚĆ, treść_WARTOŚĆ_cb0f2404.length());
     }
 
     static void Przygotuj() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        przykład("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int grupa_WARTOŚĆ = urządzenie_WARTOŚĆ.자바파일묶음(), Rozmiar = urządzenie_WARTOŚĆ.자바파일묶음크기();
         if (Rozmiar < 8 || wykonanie_Menedżer.identyfikator(grupa_WARTOŚĆ) != 0x464a4b4a) { SMS_Terminal.Zapis("올바르지 않은 Java nazwa_pliku grupa_WARTOŚĆ\n"); return; }
         int towar_ILE_LICZB = wykonanie_Menedżer.identyfikator(grupa_WARTOŚĆ + 4);

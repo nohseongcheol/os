@@ -127,7 +127,7 @@ class ANSLUT_Dator:
         이전단추=0
         try:
             server_värde.connect(str(sökväg_2))
-            # starttillstånd 협상은 순서대로 끝낸다. 이후 utmatningsposition 가닥만 클라이언트에 쓴다.
+            # starttillstånd 협상은 순서대로 끝낸다. Efter utmatningsposition 가닥만 클라이언트에 쓴다.
             klient.sendall(EXAKT_värde(server_värde,12))
             versionsnummer=EXAKT_värde(klient,12)
             if versionsnummer not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
@@ -153,10 +153,10 @@ class ANSLUT_Dator:
                             if Dold_värde:klient.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             klient.sendall(bytes([område_värde])+머리)
                             for _ in range(post_ANTAL):
-                                rektangel=EXAKT_värde(server_värde,12);가로,bransch_placera,폭,높이,kodning_värde=struct.unpack('>HHHHi',rektangel)
+                                rektangel=EXAKT_värde(server_värde,12);가로,bransch_placera,폭,höjd,kodning_värde=struct.unpack('>HHHHi',rektangel)
                                 if kodning_värde!=0:raise ValueError('unexpected framebuffer encoding: '+str(kodning_värde))
                                 klient.sendall(rektangel)
-                                남음=폭*높이*화소바이트
+                                남음=폭*höjd*화소바이트
                                 while 남음:
                                     data=EXAKT_värde(server_värde,min(남음,65536));klient.sendall(data);남음-=len(data)
                         elif område_värde==1:

@@ -61,9 +61,9 @@ public final class tuum {
         kinnitama(tööüksus_SUM[1] == 155 && tööüksus_SUM[2] == 265, 23);
         단말.Kirjutamine("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void ristkülik(int 가로, int vertikaal_ametikoht, int 너비, int 높이, int 색) {
-        for (int 세로좌표 = vertikaal_ametikoht; 세로좌표 < vertikaal_ametikoht + 높이; 세로좌표++)
-            for (int 가로좌표 = 가로; 가로좌표 < 가로 + 너비; 가로좌표++) Tahvel.화면점(가로좌표, 세로좌표, 색);
+    static void ristkülik(int 가로, int vertikaal_ametikoht, int laius, int kõrgus, int värvus) {
+        for (int 세로좌표 = vertikaal_ametikoht; 세로좌표 < vertikaal_ametikoht + kõrgus; 세로좌표++)
+            for (int 가로좌표 = 가로; 가로좌표 < 가로 + laius; 가로좌표++) Tahvel.화면점(가로좌표, 세로좌표, värvus);
     }
     static void 화면() {
         if (Tahvel.화면준비() == 0) { 단말.Kirjutamine("FRAMEBUFFER unavailable\n"); return; }

@@ -1,4 +1,4 @@
-/* 가짜 MMIO/MDIO 장치로 고리 넘침·길이·링크 전환을 검사한다. 실물 시험은 아니다. */
+/* 가짜 MMIO/MDIO 장치로 고리 넘침·yöngö·링크 전환을 검사한다. 실물 시험은 아니다. */
 #include <assert.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -52,3 +52,5 @@ int main(void){
     물리작동=0;assert(물리전송(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));

@@ -1,6 +1,6 @@
 # jkoros posix-kor
 
-**자체 ARM64 Java 커널용 C++ Konektatu**은 [arm64-native](arm64-native/IRAKHAU_eb81d7d9.md)에 있다. nukleo_balio 내부 직접 Fitxategia 호출과 EL0 erabiltzaile 프로그램의 Fitxategia/UDP 루프백 SVC 호출을 별도 라이브러리로 제공한다. 아래 i386 liburutegi 및 ARM64 Linux libc와는 helburu_balio·ABI가 다르다.
+**자체 ARM64 Java 커널용 C++ Konektatu**은 [arm64-native](arm64-native/IRAKHAU_eb81d7d9.md)에 있다. nukleo_balio 내부 직접 Fitxategia 호출과 EL0 erabiltzaile 프로그램의 Fitxategia/UDP 루프백 SVC 호출을 별도 라이브러리로 제공한다. Behean i386 liburutegi 및 ARM64 Linux libc와는 helburu_balio·ABI가 다르다.
 
 자체 jkoros 커널에서 실행되는 i386 C 라이브러리와 Euskara API다. Ostalari libc를 연결하지 않고 `int 0x80`으로 benetako_datuak 커널의 파일서술자·단말·UDP·Store_balio 계층을 호출한다. `legatu_iturburu/`의 Ostalari JVM 모형과 별개다.
 
@@ -56,25 +56,25 @@ int main(int 인수개수, char **arg_Zerrenda) {
 
 ## 제공하는 기능
 
-| klip | 구현 | 현재 제한 |
+| klip | 구현 | 현재 Muga |
 |---|---|---|
 | Fitxategia | open/creat/read/write/close/lseek/unlink/ftruncate/fstat/fsync | 루트의 단일 Izena, ASCII 63바이트, 8개 Fitxategia, 파일당 16KiB |
-| 서술자 | dup/dup2, F_DUPFD/F_DUPFD_CLOEXEC/F_GETFD/F_SETFD/F_GETFL/F_SETFL | prozesu_balio 하나, 최대 32개; 잠금·exec 미구현 |
+| 서술자 | dup/dup2, F_DUPFD/F_DUPFD_CLOEXEC/F_GETFD/F_SETFD/F_GETFL/F_SETFL | prozesu_balio bat, Gehienekoa 32개; Blokeatu·exec 미구현 |
 | S_I Ezarpenak | O_RDONLY/O_WRONLY/O_RDWR/O_CREAT/O_EXCL/O_TRUNC/O_APPEND/O_NONBLOCK/O_CLOEXEC | 그 밖의 비트는 ENOTSUP; benetako_datuak erabiltzaile·그룹 atzitu_sarrera baimen_balio 검사는 없음 |
-| 표준 단말 | 0 Irakurri, 1·2 Idatzi, byte_balio unitate_balio 입력 | Terminala edizio_balio·termios·시그널 없음, 한글 letra_tipo_balio/입력기 없음 |
-| UDP | socket/bind/sendto/recvfrom/getsockname, SO_RCVTIMEO | IPv4 UDP만, 묶인 amaiera_puntu_balio 4개, 전문당 1,024바이트, 수신 itxaron_balio Ezarpenak 최대 2초 |
+| 표준 단말 | 0 Irakurri, 1·2 Idatzi, byte_balio unitate_balio Sarrera | Terminala edizio_balio·termios·시그널 없음, 한글 letra_tipo_balio/입력기 없음 |
+| UDP | socket/bind/sendto/recvfrom/getsockname, SO_RCVTIMEO | IPv4 UDP만, 묶인 amaiera_puntu_balio 4개, 전문당 1,024바이트, 수신 itxaron_balio Ezarpenak Gehienekoa 2초 |
 | helbide | htons/ntohs/htonl/ntohl/inet_pton/inet_ntop | IPv4 digitu_balio 주소만; DNS/IPv6 없음 |
 | 작은 C Laguntza_balio | strlen/strcmp/memcpy/memset/memcmp/puts/putchar | 전체 libc·stdio FILE·malloc 없음 |
 | Store_balio | JKSTORE1 전용 IDE Store_balio, 두 보존본과 kontroleko_batura | FAT/ext fitxategi_sistema·디렉터리·하드 링크·심볼릭 링크 없음 |
 | 게스트 Java | FileInputStream(String).read()/close(), FileOutputStream(String[, boolean]).write(int)/close() | matrize_balio S_I·일반 java.io·salbuespen prozesu_balio_sarrera 없음 |
 
-`dup`으로 복제한 서술자는 Fitxategia 위치와 이어쓰기 설정을 공유한다. `FD_CLOEXEC`는 서술자마다 저장한다. `unlink`는 이름만 제거하며, 열린 파일의 내용은 마지막 참조가 닫힐 때까지 접근할 수 있다. 빈 위치를 건너뛰어 쓰거나 길이를 늘린 영역은 0으로 읽힌다. 파일서술자 부족으로 실패한 `open`은 파일을 생성하거나 비우지 않는다. C 호출 실패는 `-1`과 `errno`, 내부 nukleo_balio 호출은 음수 errorea 번호를 반환한다.
+`dup`으로 복제한 서술자는 Fitxategia 위치와 이어쓰기 설정을 공유한다. `FD_CLOEXEC`는 서술자마다 저장한다. `unlink`는 이름만 제거하며, 열린 파일의 내용은 마지막 참조가 닫힐 때까지 접근할 수 있다. 빈 위치를 건너뛰어 쓰거나 길이를 늘린 영역은 0으로 읽힌다. 파일서술자 부족으로 실패한 `open`은 파일을 생성하거나 비우지 않는다. C 호출 실패는 `-1`과 `errno`, 내부 nukleo_balio 호출은 Negatiboa errorea 번호를 반환한다.
 
 `fstat`는 이 프로젝트 전용 48바이트 구조체에 종류·Tamaina·링크 수·허가 bit_balio 등을 반환한다. POSIX의 전체 ordua_balio 속성은 아직 제공하지 않는다. 다른 운영체제의 `struct stat` 또는 Linux 바이너리 ABI와 호환되지 않는다. `O_CLOEXEC`는 기록할 수 있지만 현재 exec 기능은 없다. 성공하는 FUNTZIOA_balio 이름만으로 전체 POSIX 의미가 구현되었다고 간주하면 안 된다.
 
-UDP는 QEMU RTL8139의 benetako_datuak Ostalari 왕복을 지원한다. 짧은 수신 버퍼에는 앞부분을 복사하고 나머지 전문을 버린다. 빈 전문도 송수신한다. `SO_RCVTIMEO` 또는 비차단 수신의 datuak 없음은 `EAGAIN`이다. TCP를 요청하면 `EPROTONOSUPPORT`를 반환한다. 루프백·브로드캐스트·멀티캐스트·연결형 소켓·listen/accept는 아직 없다. 기존 AOT Java UDP 손잡이는 이 POSIX 서술자와 별개이므로 서로 섞어 닫지 않는다.
+UDP는 QEMU RTL8139의 benetako_datuak Ostalari 왕복을 지원한다. 짧은 수신 버퍼에는 앞부분을 복사하고 나머지 전문을 버린다. 빈 전문도 송수신한다. `SO_RCVTIMEO` 또는 비차단 수신의 datuak 없음은 `EAGAIN`이다. TCP를 요청하면 `EPROTONOSUPPORT`를 반환한다. 루프백·브로드캐스트·멀티캐스트·연결형 Socket_a·listen/accept는 아직 없다. 기존 AOT Java UDP 손잡이는 이 POSIX 서술자와 별개이므로 서로 섞어 닫지 않는다.
 
-모든 erabiltzaile 프로그램에는 기존 약 3초 exekutatu_komando 상한이 적용된다. `errno`는 현재 단일 prozesu_balio·단일 스레드 변수다. JDK 전체, Swing/AWT/JavaFX, TCP/DNS/HTTP/TLS, 스레드·GC·JIT·동적 연결은 아직 구현하지 않았다. 전체 Java SE exekutatu_komando 환경을 만들려면 해당 nukleo_balio 기반과 런타임 이식을 계속 진행하거나 별도 Linux 기반 exekutatu_komando 방식을 결정해야 한다.
+모든 erabiltzaile 프로그램에는 기존 약 3초 exekutatu_komando 상한이 적용된다. `errno`는 현재 단일 prozesu_balio·단일 스레드 변수다. JDK 전체, Swing/AWT/JavaFX, TCP/DNS/HTTP/TLS, 스레드·GC·JIT·동적 연결은 아직 구현하지 않았다. 전체 Java SE exekutatu_komando 환경을 만들려면 해당 nukleo_balio 기반과 런타임 이식을 Jarraitu 진행하거나 별도 Linux 기반 exekutatu_komando 방식을 결정해야 한다.
 
 ## Store_balio 형식과 baliozkotu
 
@@ -82,6 +82,6 @@ UDP는 QEMU RTL8139의 benetako_datuak Ostalari 왕복을 지원한다. 짧은 �
 
 `fsync`와 `sync`는 이름이 남아 있는 모든 파일의 현재 상태를 저장한다. 반대편 보존본을 무효화한 ATZERA_balio Fitxategia 표와 자료를 쓰고 ATA 캐시 비우기를 실행한다. 마지막에 세대 번호와 FNV-1a 검사합을 가진 완료 머리를 기록하고 다시 캐시를 비운다. 부팅 시 검사합과 표가 유효한 가장 azkenak_balio 세대를 선택한다. 검사합은 우발적인 손상을 Bilatu_sarrera 위한 것이며 암호학적 무결성 검증은 아니다. benetako_datuak gailu_balio 전원 차단 시험은 하지 않았다.
 
-복원된 Fitxategia 목록은 부팅 이미지의 balio_lehenetsi 예제/`JAVA_FILES` 목록을 대체한다. 새 예제를 이미지에 추가해도 기존 Store_balio 매체를 연결하면 저장된 목록이 우선한다. 동기화하지 않은 변경은 재부팅 후 사라진다.
+복원된 Fitxategia 목록은 부팅 이미지의 balio_lehenetsi adibide/`JAVA_FILES` 목록을 대체한다. 새 예제를 이미지에 추가해도 기존 Store_balio 매체를 연결하면 저장된 목록이 우선한다. 동기화하지 않은 변경은 재부팅 후 사라진다.
 
-`make test-posix`는 Euskara identifikatzaile_balio BIHURTU_balio, ELF/ISO의 benetako_datuak C ABI 호출, 공유 Posizioa, 삭제된 파일의 수명, Fitxategia/서술자 고갈, erakusle errorea, 표준 입력, UDP, `fsync`, 재부팅, 손상된 최신 보존본의 회피, 다른 형식의 매체 비변경, 게스트 Java Fitxategia 처리와 OpenJDK 교차 실행을 확인한다. 기록은 `os/build/규약시험.json`, `보존시험.json`, `자바파일시험.json`이다.
+`make test-posix`는 Euskara identifikatzaile_balio BIHURTU_balio, ELF/ISO의 benetako_datuak C ABI 호출, 공유 Posizioa, 삭제된 파일의 수명, Fitxategia/서술자 고갈, erakusle errorea, 표준 Sarrera, UDP, `fsync`, 재부팅, 손상된 최신 보존본의 회피, 다른 형식의 매체 비변경, 게스트 Java Fitxategia 처리와 OpenJDK 교차 실행을 확인한다. 기록은 `os/build/규약시험.json`, `보존시험.json`, `자바파일시험.json`이다.

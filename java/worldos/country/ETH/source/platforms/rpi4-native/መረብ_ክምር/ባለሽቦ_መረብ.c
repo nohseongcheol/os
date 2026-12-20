@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[고리개수][ቋት_መጠን_ቀይር];
     unsigned char ላክ[고리개수][ቋት_መጠን_ቀይር];
     uint16_t 소비, 생산;
-    int 물리주소, አዘጋጅ_9ce364fc, 속도;
+    int 물리주소, አዘጋጅ_9ce364fc, ፍጥነት;
     uint32_t 집계[5];
     uintptr_t አረጋግጥ_ቀጣይ_ንጥል_ነገር;
 } ባለሽቦ_እሴት __attribute__((aligned(64)));
@@ -191,8 +191,8 @@ int 유선장치있음(void) {
 err_t አዘጋጅ_ባለሽቦ_መረብ(struct netif *መሳሪያ_እሴት) {
     unsigned char አድራሻ[6];
     if (!유선장치있음() || !ቦርድ_ማሽን_አድራሻ(አድራሻ) || (አድራሻ[0] & 1)) return ERR_IF;
-    unsigned 합 = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) 합 |= አድራሻ[순번];
-    if (!합) return ERR_IF;
+    unsigned ድምር = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) ድምር |= አድራሻ[순번];
+    if (!ድምር) return ERR_IF;
     memset(&ባለሽቦ_እሴት, 0, sizeof(ባለሽቦ_እሴት));
     유선저장기(GENET_INTRL2_CPU_SET_MASK) = UINT32_MAX;
     유선저장기(GENET_RX_DMA_CTRL) = 유선저장기(GENET_TX_DMA_CTRL) = 0;
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *መሳሪያ_እሴት) {
         물리읽기(BRGPHY_MII_BMSR);
         int ዞን_እሴት = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned ስልት_ሁነታ = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = ስልት_ሁነታ == 7 ? 1000 : ስልት_ሁነታ == 5 ? 100 : ስልት_ሁነታ == 2 ? 10 : 0;
-        ባለሽቦ_እሴት.속도 = ዞን_እሴት >= 0 && (ዞን_እሴት & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (ባለሽቦ_እሴት.속도) {
+        int ፍጥነት = ስልት_ሁነታ == 7 ? 1000 : ስልት_ሁነታ == 5 ? 100 : ስልት_ሁነታ == 2 ? 10 : 0;
+        ባለሽቦ_እሴት.ፍጥነት = ዞን_እሴት >= 0 && (ዞን_እሴት & BRGPHY_BMSR_LINK) ? ፍጥነት : 0;
+        if (ባለሽቦ_እሴት.ፍጥነት) {
             uint32_t ማሰናጃዎች = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             ማሰናጃዎች &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = ማሰናጃዎች | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             ማሰናጃዎች = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = ማሰናጃዎች | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = ማሰናጃዎች | (ፍጥነት == 1000 ? GENET_UMAC_CMD_SPEED_1000 : ፍጥነት == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(መሳሪያ_እሴት)) netif_set_link_up(መሳሪያ_እሴት);
         } else if (netif_is_link_up(መሳሪያ_እሴት)) netif_set_link_down(መሳሪያ_እሴት);
     }
@@ -253,8 +253,8 @@ void 유선망살피기(struct netif *መሳሪያ_እሴት) {
         አመሳስል();
         uint32_t ዞን_እሴት = 유선저장기(GENET_RX_DESC_STATUS(በቦታ_አስቀመጠ_መረጃ_ጠቆመ));
         unsigned ርዝመት_እሴት = (ዞን_እሴት & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((ዞን_እሴት & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || ርዝመት_እሴት < 16 || ርዝመት_እሴት > 1538) ባለሽቦ_እሴት.집계[4]++;
+        uint32_t ወሰን = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((ዞን_እሴት & (ወሰን | GENET_RX_DESC_STATUS_RX_ERROR)) != ወሰን || ርዝመት_እሴት < 16 || ርዝመት_እሴት > 1538) ባለሽቦ_እሴት.집계[4]++;
         else {
             ንጹህ_ሸጉጥ(ባለሽቦ_እሴት.받기[በቦታ_አስቀመጠ_መረጃ_ጠቆመ], ርዝመት_እሴት, 1);
             struct pbuf *ውሂብ = pbuf_alloc(PBUF_RAW, ርዝመት_እሴት - 2, PBUF_POOL);
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *መሳሪያ_እሴት) {
     }
 }
 uint32_t 유선망집계(unsigned ምዝግብ_እሴት) {
-    return ምዝግብ_እሴት < 5 ? ባለሽቦ_እሴት.집계[ምዝግብ_እሴት] : ምዝግብ_እሴት == 5 ? ባለሽቦ_እሴት.속도 : ምዝግብ_እሴት == 6 ? ባለሽቦ_እሴት.አዘጋጅ_9ce364fc : 0;
+    return ምዝግብ_እሴት < 5 ? ባለሽቦ_እሴት.집계[ምዝግብ_እሴት] : ምዝግብ_እሴት == 5 ? ባለሽቦ_እሴት.ፍጥነት : ምዝግብ_እሴት == 6 ? ባለሽቦ_እሴት.አዘጋጅ_9ce364fc : 0;
 }

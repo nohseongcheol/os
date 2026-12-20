@@ -7,7 +7,7 @@ from ක්_රියාත්මක_කරන්න_විධානය import �
 def ක්_රියාත්මක_කරන්න_2():
     목적위치=기준/'build/verification/swing';목적위치.mkdir(parents=True,exist_ok=True)
     පන්තිය_පෙත=기준/'build/verification/new-java';පන්තිය_පෙත.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(기준/'dist/jkoros-native-korean.jar'),'-d',str(පන්තිය_පෙත),str(기준/'시험/자바/스윙시험.java'),str(기준/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(기준/'dist/jkoros-native-korean.jar'),'-d',str(පන්තිය_පෙත),str(기준/'시험/ජාවා/스윙시험.java'),str(기준/'시험/ජාවා/한글창시험.java')])
     වලංගුකරණය_වාර්තාව={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest()};ලොගය_පේළිය=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

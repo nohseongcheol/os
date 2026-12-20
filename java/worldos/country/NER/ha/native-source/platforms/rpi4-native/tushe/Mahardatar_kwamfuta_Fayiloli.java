@@ -86,11 +86,11 @@ public final class Mahardatar_kwamfuta_Fayiloli {
         if (Tsawo_Daraja[Fayil] < 위치[rami_Mashigar_bayanai]) Tsawo_Daraja[Fayil] = 위치[rami_Mashigar_bayanai];
         return 1;
     }
-    public static int 옮기기(int 서술자, int 거리, int 기준) {
+    public static int 옮기기(int 서술자, int nisa, int 기준) {
         int rami_Mashigar_bayanai = Tabbatar_da(서술자);
         if (rami_Mashigar_bayanai < 0) return -9;
-        if (기준 < 0 || 기준 > 2 || 거리 < -16384 || 거리 > 16384) return -22;
-        int 새위치 = 거리 + (기준 == 0 ? 0 : 기준 == 1 ? 위치[rami_Mashigar_bayanai] : Tsawo_Daraja[tageti[rami_Mashigar_bayanai]]);
+        if (기준 < 0 || 기준 > 2 || nisa < -16384 || nisa > 16384) return -22;
+        int 새위치 = nisa + (기준 == 0 ? 0 : 기준 == 1 ? 위치[rami_Mashigar_bayanai] : Tsawo_Daraja[tageti[rami_Mashigar_bayanai]]);
         if (새위치 < 0 || 새위치 > 16384) return -22;
         위치[rami_Mashigar_bayanai] = 새위치; return 새위치;
     }

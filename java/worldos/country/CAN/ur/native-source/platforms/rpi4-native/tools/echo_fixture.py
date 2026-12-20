@@ -9,6 +9,6 @@ if __name__ == '__main__':
     ایپ_ایپ_دراز.run_module('되돌림시험서버', run_name='__main__', alter_sys=True)
 else:
     구현 = 가져오기.import_module('되돌림시험서버')
-    대응 = {'data': 'کوائف', 'e': '보조항목', 'connection': 'رابطہ_e05f319b', 'f': 'فائل_اندراج', 'peer': 'ساتھی_قدر', 'self': '자신', 'udp': '전문제어', 't': 'ٹرمینل_اندراج', 'tcp': 'رابطہ_کنٹرول', 'EchoFixture': '되돌림시험서버', 'args': 'دلائل_لڑی', 'chunk': '조각'}
+    대응 = {'data': 'کوائف', 'e': '보조항목', 'connection': 'رابطہ_e05f319b', 'f': 'فائل_اندراج', 'peer': 'ساتھی_قدر', 'self': '자신', 'udp': '전문제어', 't': 'ٹرمینل_اندراج', 'tcp': 'رابطہ_کنٹرول', 'EchoFixture': '되돌림시험서버', 'args': 'دلائل_لڑی', 'chunk': 'پارچہ'}
     for 이전, 현재 in 대응.items():
         if hasattr(구현, 현재): globals()[이전] = getattr(구현, 현재)

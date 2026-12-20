@@ -8,13 +8,13 @@ public final class uporabnik {
     public static native int potrjevanje_datotečna_shramba(int 파일서술자);
     public static native int 파일읽기(int[] Ime, int[] podatki);
     public static native int pisati_znak_VALUE(int 문자);
-    public static native int pisati_Datoteka(int[] Ime, int[] podatki, int 길이);
+    public static native int pisati_Datoteka(int[] Ime, int[] podatki, int dolžina);
     public static native int Pisanje(String vsebina_VALUE);
     public static native int 인수개수();
     public static native String Argumenti(int INDEX);
     public static native int 실행권한();
     public static native int odprto_mreža(int lokalen_krajeven_vrata);
-    public static native int poslati_podatki(int ročica_VALUE, int naslov, int cilj_vrata, int[] podatki, int 길이);
+    public static native int poslati_podatki(int ročica_VALUE, int naslov, int cilj_vrata, int[] podatki, int dolžina);
     public static native int sprejeti_sprejemati_prejeti_prejemati_podatki(int ročica_VALUE, int[] podatki, int 제한밀리초);
     public static native int Zapri_mreža(int ročica_VALUE);
     public static native int 내주소();

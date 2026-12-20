@@ -16,7 +16,7 @@ build/변환완료: $(원문목록) ابزارها/شناسه_جایگزینی.p
 	$(PYTHON) ابزارها/شناسه_جایگزینی.py مبداء build/مبداء
 	touch $@
 build/%.o: build/변환완료
-	$(CC) $(CFLAGS) -c build/مبداء/구현/$*.c -o $@
+	$(CC) $(CFLAGS) -c build/مبداء/پیادهسازی/$*.c -o $@
 build/سیستم_عامل_تماس_ها.o: دستگاه/سیستم_عامل_تماس_ها.s
 	mkdir -p build
 	$(AS) --32 -o $@ $<
@@ -26,7 +26,7 @@ build/شروع_کاربر_برنامه.o: دستگاه/شروع_کاربر_بر�
 build/libposix-kor.a: $(شئ_فایل_لیست)
 	$(AR) rcs $@ $^
 build/%.elf: build/변환완료 build/شروع_کاربر_برنامه.o build/libposix-kor.a ../compiler/کاربر_پیوند_پیمایش.ld
-	$(CC) $(CFLAGS) -c build/مبداء/시험/$*.c -o build/$*.o
+	$(CC) $(CFLAGS) -c build/مبداء/آزمونها/$*.c -o build/$*.o
 	$(LD) -m elf_i386 -T ../compiler/کاربر_پیوند_پیمایش.ld -o $@ build/شروع_کاربر_برنامه.o build/$*.o build/libposix-kor.a
 test:
 	$(MAKE) -C ../os test-posix

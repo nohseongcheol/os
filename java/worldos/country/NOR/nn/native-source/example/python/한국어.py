@@ -1,4 +1,4 @@
-"""자체 커널의 Fil·통신·화면 호출과 한국어 unntak. 표준 이름은 이 연결부에서만 쓴다."""
+"""자체 커널의 Fil·kommunikasjon·화면 호출과 한국어 unntak. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as operativsystem
 import sys as Common_Language_Runtime
 
@@ -13,10 +13,10 @@ heiltal = int
 다시시도오류 = 11
 
 class system_feil(OSError):
-    def __init__(자신, INDEX, 설명="operativsystem 작업에 실패했습니다."):
-        super().__init__(INDEX, 설명)
+    def __init__(자신, INDEX, Skildring="operativsystem 작업에 실패했습니다."):
+        super().__init__(INDEX, Skildring)
         자신.INDEX = INDEX
-        자신.설명 = 설명
+        자신.Skildring = Skildring
 
 def 운영호출(FUNCTION_VALUE, *Argument):
     try:
@@ -64,4 +64,4 @@ def 화면크기():
 def 그림기다리기():
     return 운영호출(operativsystem.wait_key)
 
-밀리초 = operativsystem.ticks_ms
+millisekund = operativsystem.ticks_ms

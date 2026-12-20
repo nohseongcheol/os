@@ -7,7 +7,7 @@ public final class 명령해석기 {
     static boolean 앞줄;
     static void 원바이트(int 값) { 보드.직렬쓰기(값); }
     static int 줄읽기() { return 줄편집.읽기(); }
-    static boolean 나누기(int 크기) {
+    static boolean 粗除号(int 크기) {
         int 위치 = 0, 끝 = 0; 토큰수 = 0;
         while (위치 < 크기) {
             while (위치 < 크기 && (줄[위치] == 32 || 줄[위치] == 9)) 위치++;

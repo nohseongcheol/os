@@ -7,7 +7,7 @@ from ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ import �
 def ଚଳାନ୍ତୁ():
     ଲକ୍ଷସ୍ଥଳ_ମୂଲ୍ୟ_ସ୍ଥିତି=ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/'build/verification/swing';ଲକ୍ଷସ୍ଥଳ_ମୂଲ୍ୟ_ସ୍ଥିତି.mkdir(parents=True,exist_ok=True)
     ଶ୍ରେଣୀ_ପଥ=ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/'build/verification/new-java';ଶ୍ରେଣୀ_ପଥ.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/'dist/jkoros-native-korean.jar'),'-d',str(ଶ୍ରେଣୀ_ପଥ),str(ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/'시험/자바/스윙시험.java'),str(ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/'dist/jkoros-native-korean.jar'),'-d',str(ଶ୍ରେଣୀ_ପଥ),str(ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/'시험/ଜାଭା/스윙시험.java'),str(ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/'시험/ଜାଭା/한글창시험.java')])
     ବୈଧକରଣ_ରିପୋର୍ଟ={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/'build/kernel8.img').read_bytes()).hexdigest()};ଲଗ୍_ଧାଡ଼ି=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

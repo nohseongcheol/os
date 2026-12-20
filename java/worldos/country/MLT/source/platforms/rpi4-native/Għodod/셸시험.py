@@ -72,11 +72,11 @@ def serje():
             shell('echo recovered | wc -c','10\n')
             shell("python -c 'import jkoros; print(jkoros.read("+'"/작업/programm_f5044b9b.txt"'+"))'",'456','exit 0')
             shell('cd /; javac Hello.java','Compiled:','exit 0')
-            shell('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in fajl('/작업/자바.txt')
+            shell('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in fajl('/작업/Java.txt')
             shell('cd 작업; echo "echo script > 실행결과" > kmand.sh; echo "false || echo recovered >> 실행결과" >> kmand.sh; sh kmand.sh')
             assert fajl('실행결과')==b'script\nrecovered\n'
             shell('rm 실행결과; echo "exit 7" > Ħruġ_programm.sh; sh Ħruġ_programm.sh; echo $?','7\n')
-            shell('rm Ħruġ_programm.sh kmand.sh programm_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            shell('rm Ħruġ_programm.sh kmand.sh programm_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             validazzjoni_rapport['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             shell('echo history-proof','history-proof')
             miżura=bagħat(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert miżura.count('history-proof')>=2, miżura

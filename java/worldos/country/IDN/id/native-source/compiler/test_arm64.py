@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 import unittest
 from arm64 import ARM64
-from 컴파일러 import Kelas_VALUE, kesalahan_kompilasi
+from kompilator import Kelas_VALUE, kesalahan_kompilasi
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = r'''

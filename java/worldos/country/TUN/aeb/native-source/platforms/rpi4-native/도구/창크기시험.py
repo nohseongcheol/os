@@ -73,14 +73,14 @@ def 창크기시험(너비, 높이, 결과경로):
                 assert 면적 == 너비*높이, 면적
                 return 그림
 
-    def 화소확인(좌표, 색):
+    def 화소확인(좌표, لون):
         마감 = time.monotonic()+10
         while True:
             그림 = 화상()
-            if 그림.getpixel(좌표) == 색: return 그림
-            if time.monotonic() > 마감: raise AssertionError((좌표, 그림.getpixel(좌표), 색))
+            if 그림.getpixel(좌표) == لون: return 그림
+            if time.monotonic() > 마감: raise AssertionError((좌표, 그림.getpixel(좌표), لون))
 
-    def 올리기(이름, 자료): 전송.storbinary('STOR '+이름, io.BytesIO(자료))
+    def 올리기(اِسْمْ, 자료): 전송.storbinary('STOR '+اِسْمْ, io.BytesIO(자료))
 
     try:
         기다리기(b'TERMINAL READY')
@@ -130,7 +130,7 @@ def 창크기시험(너비, 높이, 결과경로):
                 else:아래=max(위+216,min(높이,아래+끝세-세))
                 창[:]=[왼,위,오른-왼,아래-위]
         크기확인();assert 포인터숨김[0]
-        크기끌기(4,(-100,-60),4);크기확인() # 오른쪽 버튼은 크기를 바꾸지 않는다.
+        크기끌기(4,(-100,-60),4);크기확인() # لِيمِينْ 버튼은 크기를 바꾸지 않는다.
         for 방향,차이 in ((4,(-120,-80)),(1,(24,16)),(2,(40,16)),(3,(24,32))):
             크기끌기(방향,차이);크기확인()
         # 입력 중인 긴 한글 명령은 줄바꿈/가로 스크롤과 무관하게 그대로 실행된다.
@@ -160,7 +160,7 @@ def 창크기시험(너비, 높이, 결과경로):
         assert 'TERMINAL SIZE 68x19' in 셸('terminal size')
         시작=len(기록);클릭(180,16);기다리기(b'TERMINAL FOCUS 1',시작);크기확인()
         크기끌기(4,(-너비,-높이));크기확인().save(str(결과경로/(크기글+'-small.png')))
-        # 크기 변경 뒤 X 닫기도 새로운 오른쪽 가장자리를 사용한다.
+        # 크기 변경 뒤 X 닫기도 새로운 لِيمِينْ 가장자리를 사용한다.
         시작=len(기록);클릭(창[0]+창[2]-20,창[1]+15);기다리기(b'TERMINAL FOCUS 2',시작)
         assert 'RESIZE CLOSED' in 셸('echo RESIZE CLOSED')
         print('PASS:',크기글,'four corners, left drag, cursor, limits, live shell/vi, independent windows',flush=True)

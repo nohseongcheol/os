@@ -2,7 +2,7 @@
 
 대상은 `platforms/rpi4-native`의 자체 Java bërthamë_VALUE, përdorues JVM, C makinë Lidhu,
 TCP/UDP·FTP, C 번역기 이식부, MicroPython 이식부, ndërtoj_sistem·zbatoj_komandë·시험 도구다.
-`golang/worldos/나라/KOR/BURIMI`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
+`golang/worldos/vis/KOR/BURIMI`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
 x86 Java 커널과 공용 x86·ARM64 미리 번역기의 자체 선언도 명명 검사에 포함한다.
 Linux 실행판의 pritës Mjete, OpenJDK 보조 Mjete 및 외부 배포 burim_degëzim 전체를
 한국어로 다시 작성했다는 뜻은 아니다.
@@ -16,12 +16,12 @@ Linux 실행판의 pritës Mjete, OpenJDK 보조 Mjete 및 외부 배포 burim_d
   순번·임시 산술값처럼 여러 역할에 재사용되는 변수는 `순번`, `첫째값`, `SECOND_VALUE`으로 구별한다.
 - 이름이 같아도 외부 구조체의 필드와 자체 변수는 별도로 분석한다.
 
-`kanal_futje(通路)`는 이동이나 교류가 이루어지는 길이라는 기존 의미를 통신 연결에
+`kanal_futje(通路)`는 이동이나 교류가 이루어지는 길이라는 기존 의미를 Komunikimi 연결에
 적용했다. `portë_VALUE(窓口)`의 주고받는 접점이라는 의미를 연결을 받는 곳에 적용했다.
 이는 국립국어원 한국어기초사전의 [kanal_futje](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=49310),
 [portë_VALUE](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=24898)의 뜻에 근거한다.
 
-`전문(電文)`은 전보에 담는 글이라는 기존 통신 어휘에서 가져와, UDP 자료의
+`전문(電文)`은 전보에 담는 글이라는 기존 Komunikimi 어휘에서 가져와, UDP 자료의
 경계가 보존된다는 특징을 드러내는 데 쓴다. 근거는
 [한국어기초사전 전문](https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=74335)이다.
 `Stream_VALUE`, `thread_VALUE`, `쌓임`은 우리말의 움직임·이어짐·쌓이는 모양을 빌린 표현이다.
@@ -33,7 +33,7 @@ Linux 실행판의 pritës Mjete, OpenJDK 보조 Mjete 및 외부 배포 burim_d
 |---|---|---|
 | TCP Socket | lidhje | 상대와 연결되어 renditja_VALUE 있는 바이트를 주고받음 |
 | ServerSocket | 수신창구 | 새 연결이 들어오는 접점 |
-| DatagramSocket | 전문통로 | 각 자료의 경계를 보존하는 통신 |
+| DatagramSocket | 전문통로 | 각 자료의 경계를 보존하는 Komunikimi |
 | InputStream / OutputStream | 입력흐름 / 출력흐름 | 들어오고 나가는 바이트의 renditja_VALUE |
 | heap / stack | 동적기억공간 / Stivë_hapësira_ruajtëse | caktoj_hapësira_ruajtëse 방식과 쌓고 꺼내는 구조 |
 | thread / keyboard | 작업가닥 / tastiera | 이어지는 실행과 글쇠의 ARRAY_VALUE |
@@ -44,7 +44,7 @@ Linux 실행판의 pritës Mjete, OpenJDK 보조 Mjete 및 외부 배포 burim_d
 | 구현 | 한국어 POZICIONI |
 |---|---|
 | bërthamë_VALUE·pasues·Kartelë Shtresë_VALUE | `BURIMI/*.java` |
-| përdorues JVM | `përdorues/자바/자바가상기계.java` |
+| përdorues JVM | `përdorues/Java/자바가상기계.java` |
 | ARM64 makinë Lidhu | `makinë/*.c`, `부팅/` |
 | TCP·UDP·FTP | `rrjet_Stivë/rrjet_Stivë.c`, `rrjet_Stivë/skedar_transferim.c` |
 | C 번역기 이식 | `시언어번역기/` |
@@ -61,14 +61,14 @@ POZICIONI 이동은 Kartelë 대응표를 함께 본다. 기존 `tools/*.py`는 
 ## 보존하는 SD Emër
 
 `public`, `class`, `int`는 예약어다. `String`, `main`, 배열의 `length`는 예약어가 아니다.
-현재 다섯 Java 예제는 `Ekzekuto()`·`실행인수`·한국어 화면/thread_VALUE API를 사용해
-예약어·리터럴 외의 식별자를 한국어로 작성한다. 화면/가닥은 표준 객체를
+현재 다섯 Java 예제는 `Ekzekuto()`·`실행인수`·한국어 ekran/thread_VALUE API를 사용해
+예약어·리터럴 외의 식별자를 한국어로 작성한다. ekran/가닥은 표준 객체를
 감싸지 않고 자체 JVM에 직접 구현했다. 자세한 계약은 [한국어 Java API](../한국어자바/LEXOMË_eb81d7d9.md)를 본다.
 
 표준 javac는 varg_VALUE 리터럴에 `java.lang.String`, varg_VALUE 결합에 `StringBuilder`
 같은 이름을 생성한다. 이들은 한국어 소스에서도 바이트코드에 남을 수 있다.
 기존 표준 class를 실행하는 JVM의 대응 varg_VALUE, 아직 표준 라이브러리를 쓰는
-통신·Kartelë 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
+Komunikimi·Kartelë 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
 서술자·재정의·native 연결이 달라져 호환성이 깨진다.
 
 C 표준 FUNCTION_VALUE·numër_i_plotë_TYPE·POSIX ABI, CPU regjistroj_VALUE Emër, 어셈블리 Komanda, 링커 절 Emër,
@@ -95,7 +95,7 @@ python3 Mjete/zbatoj_komandë.py --desktop --network
 `Mjete/*이름반영.py`는 ndryshoj_VALUE 전 burim_degëzim·분석표를 필요로 하는 일회성 이행 도구다.
 이미 변경된 소스에 다시 적용하여 대응표를 덮어쓰지 않는다.
 
-## C 통신 구조체와 Python GABIM
+## C Komunikimi 구조체와 Python GABIM
 
 C 통신에서 `갈래`는 email 체계를 구분하고 `numri_i_portës`는 port, `email_VALUE`은
 IPv4 주소의 32비트 값을 나타낸다. `전문전송규약`은 앞서 설명한 전문(電文)과
@@ -113,7 +113,7 @@ punë_VALUE(規約)을 결합해 UDP의 기능을 드러낸 프로젝트 이름�
 표준 구조체와 같은 16바이트 배치를 선언하며 bërthamë_VALUE SVC에서 bajt_VALUE 복사로
 검사한다. `통신종단점만들기`·`자료전문보내기`와 Kartelë 함수는 statik_VALUE 라이브러리에
 aktual_të_dhëna 한국어 이름의 FUNCTION_VALUE 심볼을 갖는다. 기존 pk_* 심볼도 유지한다.
-이전 코드에서 한국어 통신 함수에 pk_sockaddr*를 전달했다면 한국어 구조체로
+이전 코드에서 한국어 Komunikimi 함수에 pk_sockaddr*를 전달했다면 한국어 구조체로
 옮기거나, 표준 구조체와 pk_* 함수의 짝을 유지한다.
 
 Python의 `sistem_gabim`는 OSError의 한국어 하위 클래스이며 연결부에서
@@ -138,7 +138,7 @@ ASCII 파일명과 Python의 영어 deklarata 위치를 기록한다.
 기존 호환 진입점에는 영어 이름이 남아 있다. 따라서 전체 저장소가
 예약어 외 100% 한국어라고 판정하지 않는다.
 `Mjete/명명검사.py --시언어`는 Aktiv ARM64 소스의 deklarata, C 의미 분석,
-x86 Java 커널과 공용 번역기의 자체 deklarata, Java 예제 전체 identifikues_VALUE,
+x86 Java 커널과 공용 번역기의 자체 deklarata, Java ibret 전체 identifikues_VALUE,
 ARM64 Python 예제와 직접 GUI/가닥에 표준 래퍼가 없는지를 별도로 검사한다.
 
 ## 현재 기능을 기준으로 보완한 Emër
@@ -156,7 +156,7 @@ Kartelë 이름은 주된 기능을 나타내고, FUNCTION_VALUE 이름은 행�
 | `profile`, `heap_words` | `실행대상`, `동적기억낱말수` | bërthamë_VALUE·përdorues 구분과 caktoj_hapësira_ruajtëse Memorie_VALUE 공간의 makinë 낱말 수 |
 | `pc`, `op` | `komandë_pozicioni`, `명령번호` | 바이트코드에서의 위치와 수행할 명령의 INDEX |
 | `x`, `y`, `w`, `h` | `koordinata_x`, `Y_koordinatë`, `영역너비`, `영역높이` | në_largësi_VALUE 화면의 위치와 직사각형 Madhësi |
-| `p`, `n`, `i`, `j` | `të_dhëna_pozicioni`, `VALUE`, `순번`, `안쪽순번` | në_largësi_VALUE 화면 të_dhëna·shifër_VALUE·përsëritje_VALUE pozicioni_INDEX; 파일별 기능을 확인해 적용 |
+| `p`, `n`, `i`, `j` | `të_dhëna_pozicioni`, `VALUE`, `순번`, `안쪽순번` | në_largësi_VALUE ekran të_dhëna·shifër_VALUE·përsëritje_VALUE pozicioni_INDEX; 파일별 기능을 확인해 적용 |
 | `aot_heap_info`, `__stack_top` | `미리번역기억조회`, `커널쌓임공간끝` | makinë Lidhu 규약을 유지하면서 자체 소스에서 사용하는 Emër |
 | `앞캐리지` | `앞줄복귀` | 앞서 받은 문자가 줄복귀였는지 기억하여 중복 줄바꿈을 막음 |
 
@@ -164,7 +164,7 @@ Kartelë 이름은 주된 기능을 나타내고, FUNCTION_VALUE 이름은 행�
 추가로 보존한 C·POSIX/lwIP/libassh 이름의 이유는
 [규격이름근거.json](규격이름근거.json)에 기록한다.
 `시언어번역기/번역기.c`는 TinyCC 외부 원문을 포함하는 Lidhu 파일로 자체 선언이 없어서
-C 자체 deklarata 분석에서는 제외한다. aktual_të_dhëna bërthamë_VALUE 빌드에서는 계속 컴파일한다.
+C 자체 deklarata 분석에서는 제외한다. aktual_të_dhëna bërthamë_VALUE 빌드에서는 Vazhdoni 컴파일한다.
 
 ### 말의 뿌리와 새로운 복합 Emër
 

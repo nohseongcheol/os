@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -15,9 +15,9 @@ public class 통합시험 {
     interface 값 { long 읽기(); }
     static class 부모 { protected long 값 = 42; }
     static class 자식 extends 부모 implements 값 { public long 읽기() { return 값; } }
-    private static void 확인(boolean 조건, String 이름) {
-        if (!조건) throw new AssertionError(이름);
-        System.out.println("PASS " + 이름);
+    private static void 확인(boolean 조건, String navn) {
+        if (!조건) throw new AssertionError(navn);
+        System.out.println("PASS " + navn);
     }
     public static void main(String[] 인수) throws Exception {
         String 글 = "한글 日本語 العربية हिन्दी 😀";
@@ -36,9 +36,9 @@ public class 통합시험 {
         작업.기다리기(가닥);
         확인(합.get() == 123, "THREAD");
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
-        try (ServerSocket 서버 = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
+        try (ServerSocket tjener = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> 응답 = 일꾼.submit(() -> {
-                try (Socket 소켓 = 서버.accept()) {
+                try (Socket 소켓 = tjener.accept()) {
                     BufferedReader 읽기 = new BufferedReader(new InputStreamReader(소켓.getInputStream()));
                     String 줄;
                     while ((줄 = 읽기.readLine()) != null && !줄.isEmpty()) {}
@@ -47,7 +47,7 @@ public class 통합시험 {
                     소켓.getOutputStream().write(본문);
                 } catch (IOException 오류) { throw new UncheckedIOException(오류); }
             });
-            확인(통신.가져오기(URI.create("http://127.0.0.1:" + 서버.getLocalPort()), Duration.ofSeconds(30)).body().equals(글), "HTTP_TCP");
+            확인(통신.가져오기(URI.create("http://127.0.0.1:" + tjener.getLocalPort()), Duration.ofSeconds(30)).body().equals(글), "HTTP_TCP");
             응답.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         확인(new ProcessBuilder("/bin/echo", "과정").start().waitFor() == 0, "PROCESS");

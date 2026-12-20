@@ -20,14 +20,14 @@ class 자료읽기:
         자신.자료 = 자료
         자신.위치 = 0
 
-    def Lege(자신, 길이):
-        if 길이 < 0 or 자신.위치 + 길이 > len(자신.자료):
+    def Lege(자신, longitude):
+        if longitude < 0 or 자신.위치 + longitude > len(자신.자료):
             raise 컴파일오류('잘린 클래스 또는 Commando 자료')
-        결과 = 자신.자료[자신.위치:자신.위치 + 길이]
-        자신.위치 += 길이
-        return 결과
+        resultato = 자신.자료[자신.위치:자신.위치 + longitude]
+        자신.위치 += longitude
+        return resultato
 
-    def 수(자신, 형식):
+    def numero(자신, 형식):
         return struct.unpack('>' + 형식, 자신.Lege(struct.calcsize('>' + 형식)))[0]
 
 
@@ -41,36 +41,36 @@ class 클래스:
     def __init__(자신, Percurso):
         자신.Percurso = Percurso
         읽개 = 자료읽기(Percurso.read_bytes())
-        if 읽개.수('I') != 0xcafebabe:
+        if 읽개.numero('I') != 0xcafebabe:
             raise 컴파일오류('Java 클래스 표식이 아님')
         읽개.Lege(4)
-        개수 = 읽개.수('H')
+        개수 = 읽개.numero('H')
         자신.상수 = [None] * 개수
         번호 = 1
         while 번호 < 개수:
-            종류 = 읽개.수('B')
-            if 종류 == 1:
-                값 = 수정유티에프해독(읽개.Lege(읽개.수('H')))
-            elif 종류 == 3:
-                값 = 읽개.수('i')
-            elif 종류 == 4:
-                값 = 읽개.Lege(4)
-            elif 종류 in (5, 6):
-                값 = 읽개.Lege(8)
-            elif 종류 in (7, 8, 16):
-                값 = 읽개.수('H')
-            elif 종류 in (9, 10, 11, 12, 18):
-                값 = (읽개.수('H'), 읽개.수('H'))
-            elif 종류 == 15:
-                값 = (읽개.수('B'), 읽개.수('H'))
+            typo = 읽개.numero('B')
+            if typo == 1:
+                Valor = 수정유티에프해독(읽개.Lege(읽개.numero('H')))
+            elif typo == 3:
+                Valor = 읽개.numero('i')
+            elif typo == 4:
+                Valor = 읽개.Lege(4)
+            elif typo in (5, 6):
+                Valor = 읽개.Lege(8)
+            elif typo in (7, 8, 16):
+                Valor = 읽개.numero('H')
+            elif typo in (9, 10, 11, 12, 18):
+                Valor = (읽개.numero('H'), 읽개.numero('H'))
+            elif typo == 15:
+                Valor = (읽개.numero('B'), 읽개.numero('H'))
             else:
-                raise 컴파일오류('지원하지 않는 상수 종류: {}'.format(종류))
-            자신.상수[번호] = (종류, 값)
-            번호 += 2 if 종류 in (5, 6) else 1
-        자신.접근 = 읽개.수('H')
-        자신.Nomine = 자신.클래스명(읽개.수('H'))
-        부모 = 읽개.수('H')
-        if 자신.클래스명(부모) != 'java/lang/Object' or 읽개.수('H') != 0:
+                raise 컴파일오류('지원하지 않는 상수 typo: {}'.format(typo))
+            자신.상수[번호] = (typo, Valor)
+            번호 += 2 if typo in (5, 6) else 1
+        자신.접근 = 읽개.numero('H')
+        자신.Nomine = 자신.클래스명(읽개.numero('H'))
+        부모 = 읽개.numero('H')
+        if 자신.클래스명(부모) != 'java/lang/Object' or 읽개.numero('H') != 0:
             raise 컴파일오류(자신.Nomine + ': 상속 및 인터페이스는 아직 지원하지 않음')
         자신.필드 = 자신.멤버읽기(읽개)
         자신.함수 = 자신.멤버읽기(읽개)
@@ -90,34 +90,34 @@ class 클래스:
         return 자신.클래스명(소유), 자신.문자(Nomine), 자신.문자(형식)
 
     def 속성읽기(자신, 읽개):
-        결과 = {}
-        for _ in range(읽개.수('H')):
-            Nomine = 자신.문자(읽개.수('H'))
-            결과[Nomine] = 읽개.Lege(읽개.수('I'))
-        return 결과
+        resultato = {}
+        for _ in range(읽개.numero('H')):
+            Nomine = 자신.문자(읽개.numero('H'))
+            resultato[Nomine] = 읽개.Lege(읽개.numero('I'))
+        return resultato
 
     def 멤버읽기(자신, 읽개):
-        결과 = []
-        for _ in range(읽개.수('H')):
-            접근 = 읽개.수('H')
-            Nomine = 자신.문자(읽개.수('H'))
-            형식 = 자신.문자(읽개.수('H'))
-            결과.append((접근, Nomine, 형식, 자신.속성읽기(읽개)))
-        return 결과
+        resultato = []
+        for _ in range(읽개.numero('H')):
+            접근 = 읽개.numero('H')
+            Nomine = 자신.문자(읽개.numero('H'))
+            형식 = 자신.문자(읽개.numero('H'))
+            resultato.append((접근, Nomine, 형식, 자신.속성읽기(읽개)))
+        return resultato
 
 
 def 형식읽기(문자열):
-    결과 = []
+    resultato = []
     위치 = 0
     while 위치 < len(문자열):
         for 형식 in ('Ljava/lang/String;', '[I', 'I', 'Z', 'B', 'C', 'S', 'V'):
             if 문자열.startswith(형식, 위치):
-                결과.append(형식)
+                resultato.append(형식)
                 위치 += len(형식)
                 break
         else:
             raise 컴파일오류('지원하지 않는 자료형: ' + 문자열)
-    return 결과
+    return resultato
 
 
 def 함수형식(서술):
@@ -129,9 +129,9 @@ def 함수형식(서술):
     return Argumentos, 반환
 
 
-def 기호(종류, *부분):
+def 기호(typo, *부분):
     Fonte = '\x00'.join(부분).encode('utf-8')
-    return 'j_{}_{}'.format(종류, hashlib.sha256(Fonte).hexdigest()[:24])
+    return 'j_{}_{}'.format(typo, hashlib.sha256(Fonte).hexdigest()[:24])
 
 
 # CPU 경계는 이 클래스와 정확한 함수 서술에 대해서만 허용한다.
@@ -143,7 +143,7 @@ def 실행(Argumentos=None):
     해석기.add_argument('--bundle-runtime', help='실행 파일과 함께 제공할 같은 CPU/OS용 JDK/JRE 디렉터리')
     해석기.add_argument('--cc', default='cc', help='OpenJDK 실행기/소스 빌드의 C 컴파일러')
     해석기.add_argument('--cxx', help='openjdk-build의 C++ 컴파일러')
-    해석기.add_argument('--jobs', type=int, default=2, help='openjdk-build의 빌드 작업 수')
+    해석기.add_argument('--jobs', type=int, default=2, help='openjdk-build의 빌드 작업 numero')
     해석기.add_argument('--openjdk-target', help='공식 OpenJDK 교차 빌드 대상 (예: aarch64-linux-gnu)')
     해석기.add_argument('--sysroot', help='교차 빌드 대상의 libc/헤더/라이브러리 루트')
     해석기.add_argument('--configure-arg', action='append', default=[], help='공식 configure에 전달할 옵션; --configure-arg=--옵션 형식')

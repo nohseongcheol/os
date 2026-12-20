@@ -23,9 +23,9 @@ class 자료읽기:
     def 읽기(자신, 길이):
         if 길이 < 0 or 자신.위치 + 길이 > len(자신.자료):
             raise 컴파일오류('잘린 클래스 또는 명령 자료')
-        결과 = 자신.자료[자신.위치:자신.위치 + 길이]
+        resultaat = 자신.자료[자신.위치:자신.위치 + 길이]
         자신.위치 += 길이
-        return 결과
+        return resultaat
 
     def 수(자신, 형식):
         return struct.unpack('>' + 형식, 자신.읽기(struct.calcsize('>' + 형식)))[0]
@@ -90,34 +90,34 @@ class 클래스:
         return 자신.클래스명(소유), 자신.문자(이름), 자신.문자(형식)
 
     def 속성읽기(자신, 읽개):
-        결과 = {}
+        resultaat = {}
         for _ in range(읽개.수('H')):
             이름 = 자신.문자(읽개.수('H'))
-            결과[이름] = 읽개.읽기(읽개.수('I'))
-        return 결과
+            resultaat[이름] = 읽개.읽기(읽개.수('I'))
+        return resultaat
 
     def 멤버읽기(자신, 읽개):
-        결과 = []
+        resultaat = []
         for _ in range(읽개.수('H')):
             접근 = 읽개.수('H')
             이름 = 자신.문자(읽개.수('H'))
             형식 = 자신.문자(읽개.수('H'))
-            결과.append((접근, 이름, 형식, 자신.속성읽기(읽개)))
-        return 결과
+            resultaat.append((접근, 이름, 형식, 자신.속성읽기(읽개)))
+        return resultaat
 
 
 def 형식읽기(문자열):
-    결과 = []
+    resultaat = []
     위치 = 0
     while 위치 < len(문자열):
         for 형식 in ('Ljava/lang/String;', '[I', 'I', 'Z', 'B', 'C', 'S', 'V'):
             if 문자열.startswith(형식, 위치):
-                결과.append(형식)
+                resultaat.append(형식)
                 위치 += len(형식)
                 break
         else:
             raise 컴파일오류('지원하지 않는 자료형: ' + 문자열)
-    return 결과
+    return resultaat
 
 
 def 함수형식(서술):

@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == mayar_da_martani_girma) { mayar_da_martani_girma = 응답전송량 = 0; if (끝내기) cire_haɗi(); }
 }
+
+extern __typeof__(Fayil_Gusar_da_masarrafa) ftp_control __attribute__((alias("Fayil_Gusar_da_masarrafa")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

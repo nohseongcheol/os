@@ -5,19 +5,19 @@ import java.nio.file.*;
 
 public class source {
     public static void main(String[] arguments) throws Exception {
-        Path file = Path.of("text.txt");
-        Files.writeString(file, "Hello from WorldOS!\n");
-        System.out.print(Files.readString(file));
+        Path fiilde = Path.of("text.txt");
+        Files.writeString(fiilde, "Hello from WorldOS!\n");
+        System.out.print(Files.readString(fiilde));
         SwingUtilities.invokeLater(() -> {
-            JFrame window = new JFrame("WorldOS · OpenJDK · Swing");
-            JButton button = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
-            button.setFont(new Font("Dialog", Font.PLAIN, 24));
-            button.addActionListener(event -> JOptionPane.showMessageDialog(window, "Swing is running inside Linux."));
-            window.add(button);
-            window.setSize(720, 200);
-            window.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-            window.setLocationRelativeTo(null);
-            window.setVisible(true);
+            JFrame falanteere = new JFrame("WorldOS · OpenJDK · Swing");
+            JButton feɗoode = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
+            feɗoode.setFont(new Font("Dialog", Font.PLAIN, 24));
+            feɗoode.addActionListener(saɗteende -> JOptionPane.showMessageDialog(falanteere, "Swing is running inside Linux."));
+            falanteere.add(feɗoode);
+            falanteere.setSize(720, 200);
+            falanteere.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+            falanteere.setLocationRelativeTo(null);
+            falanteere.setVisible(true);
         });
     }
 }

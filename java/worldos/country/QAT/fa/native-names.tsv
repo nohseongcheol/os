@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_لغت	functional-proposal
+test_언어	test_زبان	functional-proposal
 가닥	رشته_مقدار	functional-proposal
 가닥객체	رشته_شئ	functional-proposal
 가닥대상	رشته_هدف	functional-proposal
@@ -16,10 +18,15 @@ original	localized	status
 가림	ماسک_مقدار	functional-proposal
 가림값	بیت_ماسک	functional-proposal
 가상기계	مجازی_دستگاه	functional-proposal
+가상기계들	ماشینهای_مجازی	functional-proposal
+가상상자	مدیر_VirtualBox	functional-proposal
+가상상자실행	اجرا_با_VirtualBox	functional-proposal
 가상주소	نشانی_مجازی	functional-proposal
 가상표시장치	مجازی_صفحه_نمایش	functional-proposal
 가상호출	مجازی_تماس	functional-proposal
+가운데	میان	functional-proposal
 가지	شعبه_مقدار	functional-proposal
+가짜상자	بدل_VirtualBox	functional-proposal
 감시	مانیتور_مقدار	functional-proposal
 감시경로	مانیتور_مسیر	functional-proposal
 값	مقدار	functional-proposal
@@ -33,7 +40,9 @@ original	localized	status
 객체	شئ_مقدار	functional-proposal
 객체참조	شئ_مرجع	functional-proposal
 갱신	تازه_کردن	functional-proposal
+거리	مسافت	functional-proposal
 거부	رد_کردن_مقدار	functional-proposal
+거짓	غلط	functional-proposal
 검사식	بررسی_عبارت	functional-proposal
 검사자리	بررسی_مرتب_کردن	functional-proposal
 검사합	مجموع_مقابله_ای	functional-proposal
@@ -51,6 +60,7 @@ original	localized	status
 결과경로	سنجش_مسیر	functional-proposal
 결과자료	سنجش_داده_ها	functional-proposal
 겹	جای_گذاشت_مقدار	functional-proposal
+경계	مرز	functional-proposal
 경로	مسیر	functional-proposal
 경로검사	بررسی_مسیر	functional-proposal
 경로길이	مسیر_طول	functional-proposal
@@ -63,6 +73,7 @@ original	localized	status
 경로이름	مسیر_نام	functional-proposal
 경로인수	مسیر_آرگومان	functional-proposal
 경로확인	ارزیابی_کردن_مسیر	functional-proposal
+계속	ادامه	functional-proposal
 계승	فاکتوریل	functional-proposal
 계층	لایه_مقدار	functional-proposal
 고객	سرویس_گیرنده_مقدار	functional-proposal
@@ -95,8 +106,10 @@ original	localized	status
 구역크기	قسمت_اندازه_کردن	functional-proposal
 구역표위치	قسمت_جدول_مرتب_کردن	functional-proposal
 구역항목크기	قسمت_ورودی_اندازه_کردن	functional-proposal
+구현	پیادهسازی	functional-proposal
 구획	بخش_مقدار	functional-proposal
 구획파일	پارتیشن_فایل	functional-proposal
+국가실행기	راه_انداز_ویرایش	functional-proposal
 권한	مجوز_مقدار	functional-proposal
 권한목록	مجوزها_لیست	functional-proposal
 권한실행금지	خیر_اجرا_مجوز	functional-proposal
@@ -121,6 +134,7 @@ original	localized	status
 글바이트	متن_بایت	functional-proposal
 글보내기	ارسال_متن	functional-proposal
 글상자	قسمت_متن	functional-proposal
+글쇠	کِلید	functional-proposal
 글쇠기호	کلید_نماد	functional-proposal
 글쇠넣기	فید_کلید	functional-proposal
 글쇠누르기	فشار_دادن_کلید	functional-proposal
@@ -180,6 +194,8 @@ original	localized	status
 길이주소	طول_آدرس	functional-proposal
 길이포인터	طول_اشاره_گر	functional-proposal
 깃발	پرچم_مقدار	functional-proposal
+깊이	عمق	functional-proposal
+까닭	سبب	functional-proposal
 꼬리	انتها_مقدار	functional-proposal
 꼬리표들	برچسب_ها_لیست	functional-proposal
 꾸러미	دسته_کردن	functional-proposal
@@ -199,7 +215,10 @@ original	localized	status
 끝점	پایان_دادن_نقطه	functional-proposal
 끝주소	پایان_دادن_آدرس	functional-proposal
 끼워넣기	درج_کردن	functional-proposal
+나누기	تقسیم_کردن	functional-proposal
 나눔	تقسیم_سنجش	functional-proposal
+나눗셈	تقسیم	functional-proposal
+나라	خطه	functional-proposal
 내려받기	دانلود	functional-proposal
 내보낼함수	صادرکردن_روش	functional-proposal
 내부값	محلی	functional-proposal
@@ -207,13 +226,17 @@ original	localized	status
 내용길이	محتوا_طول	functional-proposal
 내용시작	محتوا_شروع	functional-proposal
 내용자료	داده_های_ضروری_داده_ها	functional-proposal
+너비	عرض	functional-proposal
 넘침	سرریز_مقدار	functional-proposal
 넘침여부	سرریز	functional-proposal
 네트워크예제	نمونهشبکه	functional-proposal
+넷째	چهارم	functional-proposal
+높이	بلندی	functional-proposal
 누르기	کلیک_دکمه	functional-proposal
 누름	فشار_دادن_مقدار	functional-proposal
 다리	پل_مقدار	functional-proposal
 다리형	پل_تایپ_کردن	functional-proposal
+다섯째	پنجم	functional-proposal
 다음	بعدی_مورد	functional-proposal
 다음가닥	بعدی_رشته	functional-proposal
 다음과정	بعدی_فرآیند	functional-proposal
@@ -226,6 +249,7 @@ original	localized	status
 다음찾기	کشف_بعدی	functional-proposal
 다음확인	تأیید_صحت_بعدی_مورد	functional-proposal
 단계	مرحله_مقدار	functional-proposal
+단말	ترمینال	functional-proposal
 단말인가	فناوری_اطلاعات_پایانه	functional-proposal
 단어	کلمات_مقدار	functional-proposal
 단어값	کلمات_داده_ها	functional-proposal
@@ -245,6 +269,8 @@ original	localized	status
 대화가능	فناوری_اطلاعات_محاوره_ای	functional-proposal
 대화허용	اجازه_محاوره_ای	functional-proposal
 대화형	محاوره_ای	functional-proposal
+더하기	بعلاوه	functional-proposal
+덧셈	جَمْع	functional-proposal
 도구	ابزارها	functional-proposal
 도구글자	ابزار_نویسه	functional-proposal
 도구닫기	ابزار_بستن	functional-proposal
@@ -274,16 +300,22 @@ original	localized	status
 되돌림변경	لغو_عمل_تغییرها	functional-proposal
 되돌림자료	لغو_عمل_داده_ها	functional-proposal
 되돌림저장	نقطه_کنترل	functional-proposal
+둘	دُو	functional-proposal
+둘째	دوم	functional-proposal
 뒤	برگشت_مقدار	functional-proposal
 뒤길이	برگشت_مقدار_طول	functional-proposal
+뒤로	عقب	functional-proposal
 뒤형	برگشت_مقدار_تایپ_کردن	functional-proposal
 들어가기	وارد_کردن	functional-proposal
 들어온연결	ورودی_اتصال	functional-proposal
 등록	ثبت_نام_ورودی	functional-proposal
+등록목록	خواندن_فهرست_ماشینهای_ثبت_شده	functional-proposal
 따옴표	نقل_قول	functional-proposal
+뜻	مطلب	functional-proposal
 라이브러리	کتابخانه	functional-proposal
 라이선스검토	مجوز_بررسی_5f09b7c9	functional-proposal
 로그	واقعه_نگار_مقدار	functional-proposal
+리눅스시작	نقطه_ورود_فرایند_لینوکس	functional-proposal
 마디	گره_مقدار	functional-proposal
 마디이름	گره_نام	functional-proposal
 마련	اختصاص_دادن_مقدار	functional-proposal
@@ -368,6 +400,7 @@ original	localized	status
 묶음도구	آرشیو_ابزار	functional-proposal
 묶음수	گروه_اندازه_کردن	functional-proposal
 문맥	زمینه_مقدار	functional-proposal
+문서	مستندات	functional-proposal
 문서관리	سند_مدیر	functional-proposal
 문자값	کد_نویسه	functional-proposal
 문자단말	متن_پایانه	functional-proposal
@@ -405,6 +438,7 @@ original	localized	status
 받음	پذیرش_اتصال	functional-proposal
 방송	پخش_مقدار	functional-proposal
 방식	روش_حالت	functional-proposal
+방향	جهت	functional-proposal
 배열	آرايه_مقدار	functional-proposal
 배열길이	آرايه_طول	functional-proposal
 배열돌려주기	بازگرداندن_آرايه	functional-proposal
@@ -431,7 +465,9 @@ original	localized	status
 벡터	بردار_مقدار	functional-proposal
 변경	تغییر_مقدار	functional-proposal
 변경들	تغییرها_لیست	functional-proposal
+변수	متغیر	functional-proposal
 변위	جابجایی_لایه_ای_مقدار	functional-proposal
+변환	تبدیل	functional-proposal
 별명	میانبر_مقدار_0a38607b	functional-proposal
 보고	گزارش_مقدار	functional-proposal
 보기	نما_مقدار	functional-proposal
@@ -514,8 +550,10 @@ original	localized	status
 빌드	ساخت_سیستم	functional-proposal
 빌드경로	ساخت_مسیر	functional-proposal
 빌드하기	ساخت	functional-proposal
+빼기	تفریق	functional-proposal
 뿌리	جذر_مقدار	functional-proposal
 뿌리주소	جذر_آدرس	functional-proposal
+사각형	مستطیل	functional-proposal
 사건	رویداد	functional-proposal
 사건들	رویدادها_لیست	functional-proposal
 사건목록	رویداد_لیست	functional-proposal
@@ -585,6 +623,9 @@ original	localized	status
 상태예외	وضعیت_استثنا	functional-proposal
 상태포트	وضعیت_تبدیل	functional-proposal
 상호통신망등록	ثبت_نام_پروتکل_اینترنتی	functional-proposal
+새라이브러리	کتابخانه_جدید	functional-proposal
+새이름	نام_جدید	functional-proposal
+색	رنگ	functional-proposal
 색인	جستجو_فهرست	functional-proposal
 생성	ایجاد	functional-proposal
 서버	سرور_مقدار	functional-proposal
@@ -597,6 +638,7 @@ original	localized	status
 선택	مورد_انتخابی_مقدار	functional-proposal
 선택기	انتخاب_کننده_a916db4e	functional-proposal
 선택사항	گزینه_ها	functional-proposal
+설명	توضیح	functional-proposal
 설정	تنظیمات	functional-proposal
 설정값	تنظیمات_مقدار	functional-proposal
 설정경로	تنظیمات_مسیر	functional-proposal
@@ -607,10 +649,12 @@ original	localized	status
 설정확인	تأیید_صحت_تنظیمات	functional-proposal
 설치	نصب_مقدار	functional-proposal
 설치경로	نصب_مسیر	functional-proposal
+성공	موفقیت	functional-proposal
 세로	عمودی_مرتب_کردن	functional-proposal
 세로이동	عمودی	functional-proposal
 세로좌표	دکمه_Y_مختصات	functional-proposal
 셈통	شمارنده_مقدار	functional-proposal
+셋째	سوم	functional-proposal
 셸	واسط	functional-proposal
 셸대기중	واسط_در_حال_انتظار	functional-proposal
 셸도구	واسط_ابزارها	functional-proposal
@@ -624,6 +668,7 @@ original	localized	status
 소유	مالک_مقدار	functional-proposal
 소유자	مالک_شئ	functional-proposal
 소유종	مالک	functional-proposal
+속도	سرعت	functional-proposal
 속성	مشخصه_مقدار	functional-proposal
 속성값	مشخصه_داده_ها	functional-proposal
 속성들	مشخصه_ها	functional-proposal
@@ -636,7 +681,9 @@ original	localized	status
 수동배치	دستی_پیمایش	functional-proposal
 수동연결	دستی_اتصال	functional-proposal
 수동연결준비	آماده_کردن_دستی_اتصال	functional-proposal
+수량	کمیت	functional-proposal
 수문자	رقم_نویسه	functional-proposal
+수정	تغییر	functional-proposal
 순서	ترتیب_مقدار	functional-proposal
 순서들	ترتیب_لیست	functional-proposal
 순환	چرخه_مقدار	functional-proposal
@@ -665,6 +712,7 @@ original	localized	status
 시작클래스	ورودی_کلاس	functional-proposal
 시작하기	شروع_کار	functional-proposal
 시피유권한	پردازشگر_مجوز_سطح	functional-proposal
+시험	آزمونها	functional-proposal
 식	عبارت_مقدار	functional-proposal
 식별값	حساب_مقدار	functional-proposal
 식별자	شناسه_مقدار	functional-proposal
@@ -703,6 +751,7 @@ original	localized	status
 쓰기위치	نوشتن_مرتب_کردن	functional-proposal
 씨앗	دانه_مقدار	functional-proposal
 씨앗상태	دانه_وضعیت	functional-proposal
+아래	پایین	functional-proposal
 아이피	آدرس_IP	functional-proposal
 안내	مرا_بخوان_eb81d7d9	functional-proposal
 안내문	فرمان_1dd14da4	functional-proposal
@@ -740,6 +789,7 @@ original	localized	status
 연결끊기	قطع_اتصال	functional-proposal
 연결다리	پل	functional-proposal
 연결닫기	بستن_اتصال	functional-proposal
+연결됨	متصل_شده	functional-proposal
 연결장치	اتصال_دستگاه	functional-proposal
 연결접속번호	پروتکل_کنترل_مخابره_تبدیل	functional-proposal
 연결제어	اتصال_کنترل	functional-proposal
@@ -766,9 +816,11 @@ original	localized	status
 예외종	استثنا_کلاس	functional-proposal
 예외참조	استثنا_مرجع	functional-proposal
 예외처리	دستگیره_استثنا	functional-proposal
+예제	مثال	functional-proposal
 오류	خطا	functional-proposal
 오류값	کد_خطا	functional-proposal
 오류참조	خطا_مرجع	functional-proposal
+오른쪽	راست	functional-proposal
 오프라인	فناوری_اطلاعات_آفلاین	functional-proposal
 올리기	آپلود_فایل	functional-proposal
 올릴이름	آپلود_نام	functional-proposal
@@ -777,6 +829,7 @@ original	localized	status
 완충공간	حافظه_میانی_حافظه_تلفن	functional-proposal
 완충크기	حافظه_میانی_اندازه_کردن	functional-proposal
 외부원문	بالادست	functional-proposal
+왼쪽	چپ	functional-proposal
 요소	عنصر_مقدار	functional-proposal
 요약	خلاصه_مقدار	functional-proposal
 우편자료	صندوق_پست_داده_ها	functional-proposal
@@ -811,6 +864,8 @@ original	localized	status
 원소형식	مؤلفه	functional-proposal
 원천	موروثی_منبع	functional-proposal
 원천파일	موروثی_منبع_فایل	functional-proposal
+웹	وب	functional-proposal
+위	بالا	functional-proposal
 위치	مرتب_کردن	functional-proposal
 위치값	مرتب_کردن_مقدار	functional-proposal
 위치얻기	دریافت_مرتب_کردن	functional-proposal
@@ -851,6 +906,7 @@ original	localized	status
 이름형식	نام_قالب	functional-proposal
 이미지	ساخت_عکس	functional-proposal
 이용허락파일	مجوز	functional-proposal
+이유	چرایی	functional-proposal
 인수	نشانوندها	functional-proposal
 인수기억	آرگومان_حافظه	functional-proposal
 인수목록	آرگومان_لیست	functional-proposal
@@ -876,6 +932,9 @@ original	localized	status
 읽기작업	خواننده	functional-proposal
 읽기전용	فقط_خواندنی_مقدار	functional-proposal
 읽기전용값	فقط_خواندنی_کد	functional-proposal
+읽은값	مقدار_خوانده_شده	functional-proposal
+입력	ورودی	functional-proposal
+입력줄	سطر_ورودی	functional-proposal
 입력칸	متن_فیلد	functional-proposal
 입출력	ورودی_خروجی	functional-proposal
 입출력예외	ورودی_خروجی_استثنا	functional-proposal
@@ -902,6 +961,7 @@ original	localized	status
 자리	مرتب_کردن_فهرست	functional-proposal
 자리값	فهرست_مقدار	functional-proposal
 자릿값	رقم	functional-proposal
+자바	جاوا	functional-proposal
 자식	فرزند_مقدار	functional-proposal
 자식공간	فرزند_فضا	functional-proposal
 자식식별자	فرزند_شناسه	functional-proposal
@@ -969,6 +1029,7 @@ original	localized	status
 접근	دسترسی_ورودی	functional-proposal
 접근값	دسترسی_مقدار	functional-proposal
 접근권한	مجوزها	functional-proposal
+접두	پیشوند	functional-proposal
 접속	اتصال_e05f319b	functional-proposal
 접속번호	شماره_درگاه	functional-proposal
 접속설정	نمایه	functional-proposal
@@ -1031,6 +1092,7 @@ original	localized	status
 주소길이주소	آدرس_طول_آدرس	functional-proposal
 주소문자	آدرس_نویسه	functional-proposal
 주소바이트	آدرس_بایت	functional-proposal
+주소범위	محدوده_نشانی	functional-proposal
 주소변환제어	آدرس_ترجمه_کنترل	functional-proposal
 주소설정	مجموعه_آدرس	functional-proposal
 주소쓰기	نوشتن_آدرس	functional-proposal
@@ -1084,6 +1146,7 @@ original	localized	status
 쪽찾기	کشف_صفحه	functional-proposal
 쪽크기	اندازه_صفحه	functional-proposal
 쪽표	صفحه_جدول	functional-proposal
+참	درست	functional-proposal
 참조	مرجع	functional-proposal
 참조얻기	دریافت_مرجع	functional-proposal
 참조이름	مرجع_نام	functional-proposal
@@ -1109,14 +1172,18 @@ original	localized	status
 처리	فرآیند_مقدار_ورودی	functional-proposal
 처리방식	فرآیند_حالت	functional-proposal
 첨자	زیرنگاشت_مقدار	functional-proposal
+첫째	اولین	functional-proposal
 체계	سیستم_عامل_مقدار	functional-proposal
 체계도구	سیستم_ابزار	functional-proposal
 체계이름	سیستم_نام	functional-proposal
 체계조회	جستار_سیستم	functional-proposal
+초	ثانیه	functional-proposal
 초기화	آماده_سازی	functional-proposal
 초점	تمرکز	functional-proposal
 초점요소	متمرکز	functional-proposal
 최근	اخیر_مقدار	functional-proposal
+최대	بیشینه	functional-proposal
+최소	حداقل	functional-proposal
 추적기록	اثر_ماتریس_واقعه_نگار	functional-proposal
 출력	خروجی	functional-proposal
 출력예제	نمونهچاپ	functional-proposal
@@ -1139,6 +1206,7 @@ original	localized	status
 커널해시	هسته_هاشور	functional-proposal
 커서	مکان_نما_مقدار	functional-proposal
 컴파일	ساختن_منبع	functional-proposal
+컴파일러	ترجمیسال	functional-proposal
 코드	کد_مقدار	functional-proposal
 코드길이	کد_طول	functional-proposal
 코드상수	کد_ثابت	functional-proposal
@@ -1188,6 +1256,7 @@ original	localized	status
 통과	هدایت_مقدار	functional-proposal
 통로	کانال_ورودی	functional-proposal
 통로번호	کانال	functional-proposal
+통신	ارتباط	functional-proposal
 통신기억	شبکه_حافظه	functional-proposal
 통신다리	شبکه_پل	functional-proposal
 통신다리항목	شبکه_پل_ورودی	functional-proposal
@@ -1214,6 +1283,7 @@ original	localized	status
 통신제어블록	مخابره_کنترل_مسدود_کردن	functional-proposal
 통신주소묶기	مرتبط_سازی_آدرس	functional-proposal
 통신창구	شبکه_تبدیل	functional-proposal
+특수	ویژه	functional-proposal
 특수문자	نویسه_خاص	functional-proposal
 틀	قاب_فهرست	functional-proposal
 틀명령	قاب_دستورالعمل	functional-proposal
@@ -1222,6 +1292,7 @@ original	localized	status
 틀처리	فرآیند_قاب	functional-proposal
 틀초기화	آماده_سازی_قاب	functional-proposal
 틀함수	قاب_روش	functional-proposal
+파이썬	پایتون	functional-proposal
 파일	پرونده	functional-proposal
 파일객체열기	ایجاد_فایل_شئ	functional-proposal
 파일기술자	فایل_دستگیره	functional-proposal
@@ -1269,6 +1340,7 @@ original	localized	status
 파일흐름호출	فایل_جریان_تماس	functional-proposal
 판	نسخه_مقدار	functional-proposal
 판매자식별자	تولیدکننده_شناسه	functional-proposal
+판번호	نسخه	functional-proposal
 판이름	نسخه_نام	functional-proposal
 패턴	الگو_مقدار	functional-proposal
 편집	ویرایش_مقدار	functional-proposal
@@ -1318,8 +1390,11 @@ original	localized	status
 필드	فیلد_مقدار	functional-proposal
 필드상수	فیلد_ثابت	functional-proposal
 필드이름	نام_زمینه	functional-proposal
+하나	یَک	functional-proposal
+하드웨어	سختافزار	functional-proposal
 한국	قطر	functional-proposal
 한국어	فارسی	functional-proposal
+한쌍	جفت	functional-proposal
 할당	اختصاص_دادن_حافظه_تلفن	functional-proposal
 할당마당	تخصیص_صحنه	functional-proposal
 할일	کار_عمل	functional-proposal
@@ -1343,6 +1418,7 @@ original	localized	status
 함수코드	روش_کد	functional-proposal
 함수형	روش_تایپ_کردن	functional-proposal
 함수호출	تماس_روش	functional-proposal
+합	مجموع	functional-proposal
 항목	ورودی_مقدار	functional-proposal
 항목시작	ورودی_شروع	functional-proposal
 항목자리	ورودی_مرتب_کردن	functional-proposal
@@ -1374,6 +1450,7 @@ original	localized	status
 호스트시작	میزبان_راه_اندازی	functional-proposal
 호스트주소	میزبان_آدرس	functional-proposal
 호출틀	قاب	functional-proposal
+화면	اکران	functional-proposal
 화면갈무리	برش_صفحه	functional-proposal
 화면마당	رایانه	functional-proposal
 화면요소	ویجت	functional-proposal
@@ -1389,10 +1466,13 @@ original	localized	status
 확인합	بازبینی_مجموع_مقابله_ای	functional-proposal
 확장	تمدید_مقدار	functional-proposal
 확장오류	تمدید_خطا	functional-proposal
+환경	محیط	functional-proposal
 활동시각	فعالیت	functional-proposal
 활성	فعال	functional-proposal
 활성인가	فناوری_اطلاعات_فعال	functional-proposal
 활성화	فعالسازی	functional-proposal
+회전	چرخش	functional-proposal
+후보	داوطلب	functional-proposal
 흐름	جریان_مقدار	functional-proposal
 흐름쓰기	نوشتن_جریان	functional-proposal
 흐름쓰기객체	جریان_نگارنده_شئ	functional-proposal

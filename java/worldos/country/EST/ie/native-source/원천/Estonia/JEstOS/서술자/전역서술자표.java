@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** x86 전역 서술자표와 작업 상태 구역 설정값을 보관한다. */
+/** x86 전역 서술자표와 작업 Statu 구역 설정값을 보관한다. */
 public final class 전역서술자표 {
     public static final class 조각 {
         private final int 바탕;

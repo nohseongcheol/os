@@ -73,10 +73,10 @@ class jaringan_bridge:
     def 실행틀(자신, paket_data):
         자신.teknologi_informasi_sedang_diproses[1] += struct.pack('!I', len(paket_data)) + paket_data
 
-    def trace_paket(자신, 방향, paket_data):
+    def trace_paket(자신, Arah, paket_data):
         if not 자신.ambil or len(paket_data)<20: return
         OFFSET_VALUE=(paket_data[0]&15)*4
-        entri_VALUE={'time':time.monotonic(),'direction':방향,'bytes':len(paket_data),'protocol':paket_data[9]}
+        entri_VALUE={'time':time.monotonic(),'direction':Arah,'bytes':len(paket_data),'protocol':paket_data[9]}
         if paket_data[9]==6 and len(paket_data)>=OFFSET_VALUE+20:
             원본자료,tujuan_data_surel,순서번호,확인번호,konfigurasi_Background_Intelligent_Transfer_Service,Jendela=struct.unpack_from('!HHIIHH',paket_data,OFFSET_VALUE)
             entri_VALUE.update(source=원본자료,destination=tujuan_data_surel,seq=순서번호,ack=확인번호,flags=konfigurasi_Background_Intelligent_Transfer_Service&255,window=Jendela,

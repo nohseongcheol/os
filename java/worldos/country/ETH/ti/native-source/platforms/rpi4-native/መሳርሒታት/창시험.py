@@ -34,7 +34,7 @@ def ኣኺድ():
             기다리기(b'jkoros-native> ',0)
             ሽፋን('terminal');መትሓዚ_ፍጻመ(.3)
             ሽፋን('mkdir first; cd first; export NAME=one')
-            ለኣኽ('vi 첫째.py\n'.encode(),b'NORMAL')
+            ለኣኽ('vi ቀዳማይ.py\n'.encode(),b'NORMAL')
             ለኣኽ('i값 = 21\nprint(ዋጋ * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             ኣቑም_ሽፋን=time.monotonic()+3
@@ -47,8 +47,8 @@ def ኣኺድ():
             ለኣኽ(ጠዉቕ_መጠወቒ(180,12),b'TERMINAL FOCUS 1');መትሓዚ_ፍጻመ(.2)
             ትእዛዝ_ኹነት();ለኣኽ(b':wq\r')
             assert b'one:/first' in ሽፋን('echo "$NAME:$PWD"')
-            assert 'ዋጋ = 21\r\nprint(ዋጋ * 2)'.encode() in ሽፋን('cat 첫째.py')
-            결과=ሽፋን('python 첫째.py');assert b'42\r\n' in 결과,결과
+            assert 'ዋጋ = 21\r\nprint(ዋጋ * 2)'.encode() in ሽፋን('cat ቀዳማይ.py')
+            결과=ሽፋን('python ቀዳማይ.py');assert b'42\r\n' in 결과,결과
             # Close the first shell with its actual title-bar X; second editor resumes.
             ለኣኽ(ጠዉቕ_መጠወቒ(560,63),b'TERMINAL FOCUS 2');መትሓዚ_ፍጻመ(.2)
             ትእዛዝ_ኹነት();ለኣኽ(b':wq\r')

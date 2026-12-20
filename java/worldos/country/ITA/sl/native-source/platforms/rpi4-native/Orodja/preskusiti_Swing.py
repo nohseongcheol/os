@@ -7,7 +7,7 @@ from Izvedi_ukaz import pobuda_koren,Ukaz
 def Zaženi():
     cilj_VALUE_položaj=pobuda_koren/'build/verification/swing';cilj_VALUE_položaj.mkdir(parents=True,exist_ok=True)
     Razred_pot=pobuda_koren/'build/verification/new-java';Razred_pot.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(pobuda_koren/'dist/jkoros-native-korean.jar'),'-d',str(Razred_pot),str(pobuda_koren/'시험/자바/Swing_preskusiti.java'),str(pobuda_koren/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(pobuda_koren/'dist/jkoros-native-korean.jar'),'-d',str(Razred_pot),str(pobuda_koren/'시험/Java/Swing_preskusiti.java'),str(pobuda_koren/'시험/Java/한글창시험.java')])
     preverjanje_veljavnosti_prijavi={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((pobuda_koren/'build/kernel8.img').read_bytes()).hexdigest()};LOG_zapis=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

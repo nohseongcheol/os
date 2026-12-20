@@ -55,9 +55,9 @@ public final class 체계호출 {
             int urefu_thamani = ARRAY_urefu(나);
             if (urefu_thamani < 0) return urefu_thamani;
             if (다 < 0 || 다 > 2000) return -22;
-            int 결과 = Mtandao_Mpororo.받기(가, 임시자료, urefu_thamani < 1024 ? urefu_thamani : 1024, 다);
-            if (결과 >= 0) for (int 위치 = 0; 위치 < 결과; 위치++) 실행관리.수쓰기(나 + 4 + 위치 * 4, 임시자료[위치]);
-            return 결과;
+            int tokeo = Mtandao_Mpororo.받기(가, 임시자료, urefu_thamani < 1024 ? urefu_thamani : 1024, 다);
+            if (tokeo >= 0) for (int 위치 = 0; 위치 < tokeo; 위치++) 실행관리.수쓰기(나 + 4 + 위치 * 4, 임시자료[위치]);
+            return tokeo;
         }
         if (kielezo == 13) return Mtandao_Mpororo.funga(가);
         if (kielezo == 14) return Mtandao_Mpororo.내주소;

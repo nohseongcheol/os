@@ -31,9 +31,9 @@ public final class jaringan_driver {
 
     static boolean reset_VALUE() {
         Ponsel_VALUE.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int jalankan = Ponsel_VALUE.밀리초();
+        int jalankan = Ponsel_VALUE.milidetik();
         while ((Ponsel_VALUE.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (Ponsel_VALUE.밀리초() - jalankan > 100) return false;
+            if (Ponsel_VALUE.milidetik() - jalankan > 100) return false;
         terima_posisi = 0; 송신칸 = 0;
         Ponsel_VALUE.입출력정수쓰기(입출력기준주소 + 0x30, Ponsel_VALUE.jaringan_Memori());
         for (int INDEX = 0; INDEX < 4; INDEX++) Ponsel_VALUE.입출력정수쓰기(입출력기준주소 + 0x20 + INDEX * 4, Ponsel_VALUE.jaringan_Memori() + 12288);
@@ -49,16 +49,16 @@ public final class jaringan_driver {
         if (입출력기준주소 == 0) return -19;
         if (panjang_VALUE < 14 || panjang_VALUE > 1514) return -90;
         int status_port = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int jalankan = Ponsel_VALUE.밀리초();
+        int jalankan = Ponsel_VALUE.milidetik();
         while ((Ponsel_VALUE.입출력정수읽기(status_port) & 0x2000) == 0)
-            if (Ponsel_VALUE.밀리초() - jalankan > 100) return -110;
+            if (Ponsel_VALUE.milidetik() - jalankan > 100) return -110;
         int Ukuran = panjang_VALUE < 60 ? 60 : panjang_VALUE;
         for (int INDEX = 0; INDEX < Ukuran; INDEX++)
             Ponsel_VALUE.tulis_Memori(Ponsel_VALUE.jaringan_Memori() + 12288 + INDEX, INDEX < panjang_VALUE ? data[INDEX] : 0);
         Ponsel_VALUE.입출력정수쓰기(status_port, Ukuran | 0x00080000);
-        jalankan = Ponsel_VALUE.밀리초();
+        jalankan = Ponsel_VALUE.milidetik();
         while ((Ponsel_VALUE.입출력정수읽기(status_port) & 0xe0008000) == 0)
-            if (Ponsel_VALUE.밀리초() - jalankan > 100) return -110;
+            if (Ponsel_VALUE.milidetik() - jalankan > 100) return -110;
         if ((Ponsel_VALUE.입출력정수읽기(status_port) & 0x8000) == 0) { kesalahan_COUNT++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;

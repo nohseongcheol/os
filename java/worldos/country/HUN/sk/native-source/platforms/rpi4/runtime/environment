@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 
-p = argparse.ArgumentParser(description='jkoros používateľ 환경 Systémové_informácie/Informačné_systémy_Offline 내보내기')
+p = argparse.ArgumentParser(description='jkoros používateľ Prostredie Systémové_informácie/Informačné_systémy_Offline 내보내기')
 p.add_argument('command', choices=['info', 'export'])
 p.add_argument('--home', default='/home/user')
 p.add_argument('--output')
@@ -23,7 +23,7 @@ else:
         p.error('--output 필요')
     mounts = Path('/proc/self/mountinfo').read_text()
     if 'upperdir=' + str(home / '.jkoros/system/upper') in mounts or ' /home/user ' in mounts and home == Path('/home/user'):
-        p.error('Vykonať_príkaz 중인 환경은 내보낼 수 없습니다. Skončiť_program 후 다른 Linux에서 실행하세요')
+        p.error('Vykonať_príkaz 중인 환경은 내보낼 číslo 없습니다. Skončiť_program 후 다른 Linux에서 실행하세요')
     output = Path(a.output).resolve()
     if output == home or home in output.parents:
         p.error('출력은 používateľ Adresár_VALUE 밖에 지정하세요')

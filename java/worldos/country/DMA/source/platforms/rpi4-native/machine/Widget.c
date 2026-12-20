@@ -74,3 +74,11 @@ int invokeScreen(int ownerObject,unsigned action,int identifierValue,int firstVa
     if(wasShown||isDisplayed(ownerObject,requestedWidthValue))boardTerminal(3);return 0;
 }
 int screenText(int ownerObject,int identifierValue,const uint32_t *data,unsigned itemCount){widgetState *requestedWidthValue=elementValue(ownerObject,identifierValue);if(!requestedWidthValue)return -9;if(itemCount>127)return -22;for(unsigned ordinalIndex=0;ordinalIndex<itemCount;ordinalIndex++){unsigned characterEncoding=data[ordinalIndex];if(characterEncoding>0x10ffff||(characterEncoding>=0xd800&&characterEncoding<=0xdfff))return -22;}for(unsigned ordinalIndex=0;ordinalIndex<itemCount;ordinalIndex++)requestedWidthValue->text[ordinalIndex]=data[ordinalIndex];requestedWidthValue->lengthValue=itemCount;if(isDisplayed(ownerObject,requestedWidthValue))boardTerminal(3);return 0;}
+
+extern __typeof__(initializeScreen) gui_reset __attribute__((alias("initializeScreen")));
+extern __typeof__(invokeScreen) gui_call __attribute__((alias("invokeScreen")));
+extern __typeof__(redrawScreen) gui_redraw __attribute__((alias("redrawScreen")));
+extern __typeof__(screenPointer) gui_pointer __attribute__((alias("screenPointer")));
+extern __typeof__(screenPress) gui_key __attribute__((alias("screenPress")));
+extern __typeof__(screenText) gui_text __attribute__((alias("screenText")));
+extern __typeof__(screenVisible) gui_visible __attribute__((alias("screenVisible")));

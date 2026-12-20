@@ -13,11 +13,11 @@ int main(int argument_COUNT,char **Argumenti) {
     naslov.številka_vrat=망차례짧은수(vrata_VALUE);naslov.internetni_račun.naslov_VALUE=mreža_celo_število(0x0a000202);
     const char datagram[]="C UDP sl";
     if(poslati_datagram_podatki(končna_točka,datagram,sizeof(datagram)-1,0,(struct vtičnica_naslov *)&naslov,sizeof(naslov))!=sizeof(datagram)-1)return 5;
-    char odgovor[512];unsigned Zaženi=밀리초();int RECEIVED_COUNT;
+    char odgovor[512];unsigned Zaženi=milisekunda();int RECEIVED_COUNT;
     do {
         RECEIVED_COUNT=sprejeti_sprejemati_prejeti_prejemati_datagram_podatki(končna_točka,odgovor,sizeof(odgovor),0,0,0);
         if(RECEIVED_COUNT<0&&številka_napake!=다시시도오류)return 6;
-    } while(RECEIVED_COUNT<0&&(unsigned)(밀리초()-Zaženi)<700);
+    } while(RECEIVED_COUNT<0&&(unsigned)(milisekunda()-Zaženi)<700);
     Zapri_Datoteka(končna_točka);if(RECEIVED_COUNT!=sizeof(datagram)-1)return 7;
     for(int 수=0;수<RECEIVED_COUNT;수++)if(datagram[수]!=odgovor[수])return 8;
     return Izpis("C 네트워크 확인: UDP sl\n");

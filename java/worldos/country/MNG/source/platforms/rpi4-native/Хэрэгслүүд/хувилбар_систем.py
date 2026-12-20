@@ -35,7 +35,7 @@ def Ажиллуулах():
     үсгийн_хэв_өгөгдөл = (기준 / 'vendor/terminal-font.bin').read_bytes()
     if len(үсгийн_хэв_өгөгдөл) != 65616 * 32 or hashlib.sha256(үсгийн_хэв_өгөгдөл).hexdigest() != үсгийн_хэв_мэдээлэл['sha256']:
         raise SystemExit('Терминал үсгийн_хэв_утга Хэмжээ/SHA256 불일치')
-    экспортлох_хүснэгт = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.입력', 'java_task': 'кернел.작업', 'jfs_path_start': 'санах_ой_Файлууд.зам_Эхлэл',
+    экспортлох_хүснэгт = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.Хариу', 'jshell_input': '셸입출력.Оролт', 'java_task': 'кернел.작업', 'jfs_path_start': 'санах_ой_Файлууд.зам_Эхлэл',
                'jfs_path_byte': 'санах_ой_Файлууд.зам_байт', 'jfs_open': 'санах_ой_Файлууд.Нээх',
                'jfs_read': 'санах_ой_Файлууд.Унших', 'jfs_write': 'санах_ой_Файлууд.Бичих',
                'jfs_seek': 'санах_ой_Файлууд.옮기기', 'jfs_close': 'санах_ой_Файлууд.Хаах',
@@ -58,7 +58,7 @@ def Ажиллуулах():
         if тэмдэг_утга.startswith('jstream_') or тэмдэг_утга.startswith('jnet_') and тэмдэг_утга not in ('jnet_put', 'jnet_get'):
             экспортлох_хүснэгт[тэмдэг_утга.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = экспортлох_хүснэгт.pop(тэмдэг_утга)
     예제들 = ['public final class багц { public static void Бэлтгэх() {']
-    for ЗАМ in sorted((기준 / '예제').iterdir()):
+    for ЗАМ in sorted((기준 / 'жишээ').iterdir()):
         if ЗАМ.is_file():
             예제들.append('명령해석기.статик_файл(%s, %s);' %
                 (json.dumps(ЗАМ.name), json.dumps(ЗАМ.read_text(encoding='utf-8'), ensure_ascii=True)))

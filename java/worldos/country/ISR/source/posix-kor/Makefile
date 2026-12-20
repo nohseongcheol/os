@@ -16,7 +16,7 @@ build/변환완료: $(원문목록) כלים/מזהה_המרה.py
 	$(PYTHON) כלים/מזהה_המרה.py קודמקור build/קודמקור
 	touch $@
 build/%.o: build/변환완료
-	$(CC) $(CFLAGS) -c build/קודמקור/구현/$*.c -o $@
+	$(CC) $(CFLAGS) -c build/קודמקור/מִימוּשׁ/$*.c -o $@
 build/מערכת_הפעלה_שיחות_טלפון.o: מחשב/מערכת_הפעלה_שיחות_טלפון.s
 	mkdir -p build
 	$(AS) --32 -o $@ $<
@@ -26,7 +26,7 @@ build/התחל_משתמש_תוכנית.o: מחשב/התחל_משתמש_תוכנ�
 build/libposix-kor.a: $(אובייקט_קובץ_רשימה)
 	$(AR) rcs $@ $^
 build/%.elf: build/변환완료 build/התחל_משתמש_תוכנית.o build/libposix-kor.a ../compiler/משתמש_לקשר_ניווט.ld
-	$(CC) $(CFLAGS) -c build/קודמקור/시험/$*.c -o build/$*.o
+	$(CC) $(CFLAGS) -c build/קודמקור/בדיקות/$*.c -o build/$*.o
 	$(LD) -m elf_i386 -T ../compiler/משתמש_לקשר_ניווט.ld -o $@ build/התחל_משתמש_תוכנית.o build/$*.o build/libposix-kor.a
 test:
 	$(MAKE) -C ../os test-posix

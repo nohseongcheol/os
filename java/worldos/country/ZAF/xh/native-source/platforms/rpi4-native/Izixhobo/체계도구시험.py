@@ -22,10 +22,10 @@ def Phumeza():
     해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');인수=해석기.parse_args()
     기준=Path(__file__).resolve().parents[1];Imimiselo={};igama_itheyibhile={}
     if 인수.edition:
-        나라=인수.edition.resolve();Imimiselo=json.loads((나라/'native.json').read_text());igama_itheyibhile=Imimiselo['identifiers'];기준=나라/Imimiselo['source']/Imimiselo['native']
+        ilizwe=인수.edition.resolve();Imimiselo=json.loads((ilizwe/'native.json').read_text());igama_itheyibhile=Imimiselo['identifiers'];기준=ilizwe/Imimiselo['source']/Imimiselo['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        umsingathi=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(ilizwe/'native-edition.py'),'check'])
+        umsingathi=ilizwe/'host/qemu'
         if umsingathi.is_file():os.environ['QEMU_AARCH64']=str(umsingathi)
     Izixhobo=기준/Path(Imimiselo.get('runner','Izixhobo/ukwenza_umyalelo.py')).parent
     sys.path.insert(0,str(Izixhobo))

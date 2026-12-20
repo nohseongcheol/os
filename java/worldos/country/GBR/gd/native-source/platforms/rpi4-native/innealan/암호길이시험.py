@@ -14,8 +14,8 @@ tilg_freumh = Path(__file__).resolve().parents[1]
 
 
 def ruith():
-    출력 = tilg_freumh / 'build/verification/password-length'
-    출력.mkdir(parents=True, exist_ok=True)
+    às_chur = tilg_freumh / 'build/verification/password-length'
+    às_chur.mkdir(parents=True, exist_ok=True)
     roghainnean_pearsanta = tilg_freumh / 'build/remote/access.json'
     원래설정 = roghainnean_pearsanta.read_bytes()
     aithisg_VALUE = {'passed': False, 'checks': [], 'physical_board_tested': False}
@@ -28,8 +28,8 @@ def ruith():
             def sgrìobh_roghainnean(dàta):
                 roghainnean_faidhle.write_text(json.dumps(dàta, ensure_ascii=False) + '\n')
                 roghainnean_faidhle.chmod(0o600)
-            def dearbh_roghainnean(slige, 화면):
-                sgrìobh_roghainnean({'user': 'user', 'ssh_password': slige, 'vnc_password': 화면})
+            def dearbh_roghainnean(slige, sgàilean):
+                sgrìobh_roghainnean({'user': 'user', 'ssh_password': slige, 'vnc_password': sgàilean})
                 원본 = roghainnean_faidhle.read_bytes()
                 Ullaich(시험터)
                 assert roghainnean_faidhle.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def ruith():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (roghainnean_slighe / 'Pròifil.h').stat().st_mode & 0o777 == 0o600
-            for slige, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for slige, sgàilean in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                dearbh_roghainnean(slige, 화면)
+                dearbh_roghainnean(slige, sgàilean)
             aithisg_VALUE['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for atharraich_VALUE, cur_a_steach_VALUE in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -58,13 +58,13 @@ def ruith():
             번역기 = os.environ.get('ARM64_CC', 'clang')
             ceanglaiche = os.environ.get('ARM64_LD', 'aarch64-linux-gnu-ld')
             taisg_inneal = os.environ.get('ARM64_AR', 'aarch64-linux-gnu-ar')
-            def gnìomhaich_àithne(인수, LOG_ràgh):
-                subprocess.run(list(map(str, 인수)), cwd=str(tilg_freumh), stdout=LOG_ràgh,
+            def gnìomhaich_àithne(Argamaidean, LOG_ràgh):
+                subprocess.run(list(map(str, Argamaidean)), cwd=str(tilg_freumh), stdout=LOG_ràgh,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for Ainm, slige, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for Ainm, slige, sgàilean in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + Ainm, flush=True)
-                dearbh_roghainnean(slige, 화면)
-                tomhas = 출력 / Ainm
+                dearbh_roghainnean(slige, sgàilean)
+                tomhas = às_chur / Ainm
                 tomhas.mkdir(exist_ok=True)
                 with (tomhas / 'build.log').open('wb') as LOG_ràgh:
                     목적들 = []
@@ -94,7 +94,7 @@ def ruith():
         if not aithisg_VALUE['personal_settings_unchanged']:
             aithisg_VALUE['passed'] = False
         aithisg_VALUE['kernel_sha256'] = hashlib.sha256((tilg_freumh / 'build/kernel8.img').read_bytes()).hexdigest()
-        (출력 / 'report.json').write_text(json.dumps(aithisg_VALUE, ensure_ascii=False, indent=2) + '\n')
+        (às_chur / 'report.json').write_text(json.dumps(aithisg_VALUE, ensure_ascii=False, indent=2) + '\n')
     assert aithisg_VALUE['personal_settings_unchanged'], 'Personal settings unexpectedly changed'
     print(json.dumps(aithisg_VALUE, ensure_ascii=False, indent=2))
 

@@ -4,6 +4,6 @@ package Svenska.eget;
 /** 한국어로 deklaration·던지기·잡기를 할 nummer 있는 kommunikation_fel. */
 public class kommunikation_fel extends indata_utleverans_fel {
     public kommunikation_fel() { super(); }
-    public kommunikation_fel(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public kommunikation_fel(String Beskrivning) { super(Beskrivning); }
+    public String Beskrivning() { return getMessage(); }
 }

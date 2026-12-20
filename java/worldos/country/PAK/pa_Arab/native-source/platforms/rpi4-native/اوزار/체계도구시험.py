@@ -22,10 +22,10 @@ def چلاؤ():
     해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');인수=해석기.parse_args()
     기준=Path(__file__).resolve().parents[1];سیٹنگاں={};ناں_جدول={}
     if 인수.edition:
-        나라=인수.edition.resolve();سیٹنگاں=json.loads((나라/'native.json').read_text());ناں_جدول=سیٹنگاں['identifiers'];기준=나라/سیٹنگاں['source']/سیٹنگاں['native']
+        ملک=인수.edition.resolve();سیٹنگاں=json.loads((ملک/'native.json').read_text());ناں_جدول=سیٹنگاں['identifiers'];기준=ملک/سیٹنگاں['source']/سیٹنگاں['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        مہمان_b78e430d=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(ملک/'native-edition.py'),'check'])
+        مہمان_b78e430d=ملک/'host/qemu'
         if مہمان_b78e430d.is_file():os.environ['QEMU_AARCH64']=str(مہمان_b78e430d)
     اوزار=기준/Path(سیٹنگاں.get('runner','اوزار/نفاذ_کرو_حکم.py')).parent
     sys.path.insert(0,str(اوزار))

@@ -76,7 +76,7 @@ def Tafiyar_da():
     for Suna in ('Intanet_Iyali', '전문통신', '전문전송규약', '통신주소', '인터넷통신주소', '통신종단점만들기', '자료전문보내기'):
         if re.search(r'^#define\s+'+Suna+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 Makullin_gargadi_Daraja 사용: '+Suna)
     자바파일수 = 0
-    for 뿌리 in ('tushe', 'Mai_anfani_da_kwamfuta/자바', '한국어자바'):
+    for 뿌리 in ('tushe', 'Mai_anfani_da_kwamfuta/Java_programming_language', '한국어자바'):
         for Hanyar_shiga in (기준/뿌리).rglob('*.java'):
             자바파일수 += 1
             tushe = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', Hanyar_shiga.read_text())

@@ -73,10 +73,10 @@ class Şəbəkə_körpü:
     def 실행틀(자신, paket_verilənlər):
         자신.대기중[1] += struct.pack('!I', len(paket_verilənlər)) + paket_verilənlər
 
-    def iz_paket(자신, 방향, paket_verilənlər):
+    def iz_paket(자신, istiqamət, paket_verilənlər):
         if not 자신.çəkmək or len(paket_verilənlər)<20: return
         OFFSET_VALUE=(paket_verilənlər[0]&15)*4
-        daxiletmə_VALUE={'time':time.monotonic(),'direction':방향,'bytes':len(paket_verilənlər),'protocol':paket_verilənlər[9]}
+        daxiletmə_VALUE={'time':time.monotonic(),'direction':istiqamət,'bytes':len(paket_verilənlər),'protocol':paket_verilənlər[9]}
         if paket_verilənlər[9]==6 and len(paket_verilənlər)>=OFFSET_VALUE+20:
             원본자료,təyinat_verilənlər_ünvan,순서번호,확인번호,konfiqurasiya_Fon_Ağıllı_Ötürmə_Xidməti,pəncərə=struct.unpack_from('!HHIIHH',paket_verilənlər,OFFSET_VALUE)
             daxiletmə_VALUE.update(source=원본자료,destination=təyinat_verilənlər_ünvan,seq=순서번호,ack=확인번호,flags=konfiqurasiya_Fon_Ağıllı_Ötürmə_Xidməti&255,window=pəncərə,

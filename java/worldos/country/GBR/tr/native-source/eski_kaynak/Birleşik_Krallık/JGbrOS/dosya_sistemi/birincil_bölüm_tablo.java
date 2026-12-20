@@ -23,17 +23,17 @@ public final class birincil_bölüm_tablo {
         public long bölüm_BAĞ_DEĞ_SAY() { return bölüm_BAĞ_DEĞ_SAY; }
     }
 
-    public List<bölüm_değer> Okuma(byte[] 첫구역) {
-        if (첫구역 == null || 첫구역.length < 512
-                || (첫구역[510] & 0xff) != 0x55 || (첫구역[511] & 0xff) != 0xaa) {
+    public List<bölüm_değer> Okuma(byte[] ilkBölüm) {
+        if (ilkBölüm == null || ilkBölüm.length < 512
+                || (ilkBölüm[510] & 0xff) != 0x55 || (ilkBölüm[511] & 0xff) != 0xaa) {
             throw new IllegalArgumentException("올바른 MBR이 아닙니다.");
         }
         List<bölüm_değer> sonuç = new ArrayList<bölüm_değer>();
         for (int Dizin = 0; Dizin < 4; Dizin++) {
             int konum = 446 + Dizin * 16;
-            int Tip_değer = 첫구역[konum + 4] & 0xff;
-            long çalıştır = little_endian_bilgi(첫구역, konum + 8);
-            long Boyut = little_endian_bilgi(첫구역, konum + 12);
+            int Tip_değer = ilkBölüm[konum + 4] & 0xff;
+            long çalıştır = little_endian_bilgi(ilkBölüm, konum + 8);
+            long Boyut = little_endian_bilgi(ilkBölüm, konum + 12);
             if (Tip_değer != 0 && Boyut != 0) {
                 sonuç.add(new bölüm_değer(Tip_değer, çalıştır, Boyut));
             }

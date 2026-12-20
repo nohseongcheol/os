@@ -38,5 +38,191 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Ebisemezibwa",
+      "오류": "Ensobi",
+      "파일": "Fayiro",
+      "도구": "Ebikwato",
+      "취소": "Leka",
+      "둘": "biri",
+      "암호": "Ekigambo_ekirabyaho",
+      "언어": "Orulimi",
+      "첫째": "okubanza",
+      "하나": "mu",
+      "넷째": "a_kana",
+      "다섯째": "a_kataano",
+      "색": "erangi",
+      "셋째": "a_kasatu",
+      "이름": "ibara",
+      "test_언어": "test_Orulimi",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "넷째": [
+      "a kana",
+      "wikt-native/Tooro"
+    ],
+    "다섯째": [
+      "a kataano",
+      "wikt-native/Tooro"
+    ],
+    "도구": [
+      "Ebikwato",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "-biri",
+      "wikt/two"
+    ],
+    "색": [
+      "erangi",
+      "wikt-native/Tooro",
+      {
+        "entry_language": "Tooro",
+        "form": "rangi",
+        "language": "sw",
+        "relation": "borrowed"
+      }
+    ],
+    "셋째": [
+      "a kasatu",
+      "wikt-native/Tooro"
+    ],
+    "암호": [
+      "Ekigambo ekirabyaho",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Orulimi",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "ttj",
+        "form": "*dʊ̀dɪ́mì",
+        "language": "bnt-pro",
+        "relation": "inherited"
+      }
+    ],
+    "이름": [
+      "ibara",
+      "wikt-native/Tooro",
+      {
+        "entry_language": "Tooro",
+        "form": "*ìbádà",
+        "language": "bnt-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "okubanza",
+      "wikt/first"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "-mu",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Tooro/a kana": {
+      "url": "https://en.wiktionary.org/wiki/a_kana#Tooro",
+      "language": "ttj"
+    },
+    "wikt-native/Tooro/a kataano": {
+      "url": "https://en.wiktionary.org/wiki/a_kataano#Tooro",
+      "language": "ttj"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Tooro/erangi": {
+      "url": "https://en.wiktionary.org/wiki/erangi#Tooro",
+      "language": "ttj"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Tooro/a kasatu": {
+      "url": "https://en.wiktionary.org/wiki/a_kasatu#Tooro",
+      "language": "ttj"
+    },
+    "wikt-native/Tooro/ibara": {
+      "url": "https://en.wiktionary.org/wiki/ibara#Tooro",
+      "language": "ttj"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_Orulimi",
+      "subject_role": "언어",
+      "attestation": [
+        "Orulimi",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "ttj",
+          "form": "*dʊ̀dɪ́mì",
+          "language": "bnt-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

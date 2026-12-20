@@ -14,7 +14,7 @@ class test_oprindelig(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.mappe_VÆRDI = Path(self.임시.name)
 
-    def kompilere_kilde(self, KILDE, tilføj_post=None, 성공=True, mål='linux', 내보냄=None):
+    def kompilere_kilde(self, KILDE, tilføj_post=None, succes=True, mål='linux', 내보냄=None):
         sti_Liste = []
         for Navn, Indhold_VÆRDI in dict({'시험': KILDE}, **(tilføj_post or {})).items():
             Sti = self.mappe_VÆRDI / (Navn + '.java')
@@ -24,7 +24,7 @@ class test_oprindelig(unittest.TestCase):
         if 내보냄 is not None: Kommando += ['--export', 내보냄]
         KR = subprocess.run(Kommando + sti_Liste,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if succes:
             self.assertEqual(KR.returncode, 0, KR.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(KR.returncode, 0)
@@ -42,7 +42,7 @@ class test_oprindelig(unittest.TestCase):
                        [str(Sti) for Sti in self.mappe_VÆRDI.glob('*.java')], check=True, timeout=30)
         기대 = subprocess.run(['java', '-cp', str(self.mappe_VÆRDI), 'vært'], timeout=5).returncode
         faktisk_data = self.udførelse_KR()
-        self.assertGreaterEqual(faktisk_data, 0, '신호로 종료됨 (샌드박스의 32비트 syscall 제한 여부 bekræfte)')
+        self.assertGreaterEqual(faktisk_data, 0, '신호로 종료됨 (샌드박스의 32비트 syscall Begrænsning 여부 bekræfte)')
         self.assertEqual(faktisk_data, 기대)
 
     def test_정수연산과이동(self):
@@ -89,10 +89,10 @@ class test_oprindelig(unittest.TestCase):
     def test_정적필드와인수순서(self):
         self.자바대조('''public class 시험 {
             static int VÆRDI = 보조.초기값();
-            static int 계산(int 가, int SEKUND_operand, int 다, int 라, int 마) {
+            static int regning(int 가, int SEKUND_operand, int 다, int 라, int 마) {
                 return 가 + SEKUND_operand * 2 + 다 * 3 + 라 * 4 + 마 * 5;
             }
-            public static int Kør_2() { return 계산(1, 2, 3, 4, VÆRDI) + 보조.Læse(); }
+            public static int Kør_2() { return regning(1, 2, 3, 4, VÆRDI) + 보조.Læse(); }
         }''', {'보조': '''public class 보조 {
             static int VÆRDI = 3;
             static int 초기값() { return ++VÆRDI; }
@@ -131,9 +131,9 @@ class test_oprindelig(unittest.TestCase):
 
     def test_wide지역변수(self):
         erklæring = '\n'.join('int VÆRDI{} = {};'.format(INDEKS, INDEKS) for INDEKS in range(270))
-        덧셈 = '+'.join('VÆRDI{}'.format(INDEKS) for INDEKS in range(270))
+        addition = '+'.join('VÆRDI{}'.format(INDEKS) for INDEKS in range(270))
         self.자바대조('public class 시험 { public static int Kør_2() {' + erklæring +
-                    'VÆRDI_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'VÆRDI269 += 300; return (' + addition + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class test_oprindelig(unittest.TestCase):
         ]
         for brødtekst_VÆRDI in 경우들:
             with self.subTest(brødtekst_VÆRDI=brødtekst_VÆRDI):
-                self.kompilere_kilde('public class 시험 { ' + brødtekst_VÆRDI + ' }', 성공=False)
+                self.kompilere_kilde('public class 시험 { ' + brødtekst_VÆRDI + ' }', succes=False)
 
     def test_실패시기존출력보존(self):
         Udgang = self.mappe_VÆRDI / 'native'
         Udgang.write_bytes(b'original-output')
-        self.kompilere_kilde('public class 시험 { public static int Kør_2() { return missing; } }', 성공=False)
+        self.kompilere_kilde('public class 시험 { public static int Kør_2() { return missing; } }', succes=False)
         self.assertEqual(Udgang.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class test_oprindelig(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.mappe_VÆRDI / 'native')]))
         # bruger ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.kompilere_kilde('public class 시험 { public static int Kør_2() { return enhed_VÆRDI.포트읽기(1); } }',
-                    {'enhed_VÆRDI': 'public class enhed_VÆRDI { public static native int 포트읽기(int VÆRDI); }'}, 성공=False, mål='user')
+                    {'enhed_VÆRDI': 'public class enhed_VÆRDI { public static native int 포트읽기(int VÆRDI); }'}, succes=False, mål='user')
 
     def test_eksportere_validering(self):
         KILDE = 'public class 시험 { public static int Kør_2() { return 0; } static int 호출(int VÆRDI) { return VÆRDI; } }'
         self.kompilere_kilde(KILDE, mål='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.mappe_VÆRDI / 'native')]))
-        self.kompilere_kilde(KILDE, 성공=False, 내보냄='bad;name=시험.호출')
-        self.kompilere_kilde(KILDE, 성공=False, 내보냄='missing=시험.없음')
+        self.kompilere_kilde(KILDE, succes=False, 내보냄='bad;name=시험.호출')
+        self.kompilere_kilde(KILDE, succes=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

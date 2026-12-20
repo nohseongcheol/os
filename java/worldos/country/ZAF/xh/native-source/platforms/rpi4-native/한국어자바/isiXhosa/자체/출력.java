@@ -5,5 +5,5 @@ public final class 출력 {
     private 출력() {}
     public static void Bhala(String Umbhalo) { System.out.print(Umbhalo); }
     public static void bhala_umgca(String Umbhalo) { System.out.println(Umbhalo); }
-    public static void 수쓰기(int 수) { System.out.println(수); }
+    public static void 수쓰기(int inamba) { System.out.println(inamba); }
 }

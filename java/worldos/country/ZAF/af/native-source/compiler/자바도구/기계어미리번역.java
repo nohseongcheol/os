@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java Klas_VALUE 파일에서 독립 ARM64 커널용 C 원문을 만든다. hou JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Vertaling_fout extends RuntimeException {
-        Vertaling_fout(String 설명) { super(설명); }
+        Vertaling_fout(String Beskrywing) { super(Beskrywing); }
     }
     static final class data_Leser {
         final byte[] data;
@@ -185,7 +185,7 @@ public final class 기계어미리번역 {
         for (int 순번 = 0; 순번 < item_COUNT; 순번++) 인수들.add("word a" + 순번);
         return "static word " + simbool("method", Naslaan.부분들()) + "(" + (item_COUNT == 0 ? "void" : String.join(", ", 인수들)) + ")";
     }
-    void tjek_lokaal(int INDEX, int 지역변수수) { if (INDEX < 0 || INDEX >= 지역변수수) throw new Vertaling_fout("lokaal_bestek 변수 INDEX snit Fout"); }
+    void tjek_lokaal(int INDEX, int 지역변수수) { if (INDEX < 0 || INDEX >= 지역변수수) throw new Vertaling_fout("lokaal_bestek Veranderlike INDEX snit Fout"); }
     void 분기넣기(List<String> Afvoer, Set<Integer> tak_Lys, int Posisie, int 이동량, String toestand) {
         int bestemming_VALUE = Posisie + 이동량; tak_Lys.add(bestemming_VALUE);
         Afvoer.add((toestand == null ? "" : "if (" + toestand + ") ") + "goto b" + bestemming_VALUE + ";");
@@ -195,7 +195,7 @@ public final class 기계어미리번역 {
         data_Leser Leser_VALUE = new data_Leser(본문자료); int 쌓임깊이 = Leser_VALUE.두바이트(), 지역변수수 = Leser_VALUE.두바이트();
         data_Leser bevel_data = new data_Leser(Leser_VALUE.Lees(Leser_VALUE.네바이트()));
         if (Leser_VALUE.두바이트() != 0) throw new Vertaling_fout("try/catch/finally 미지원");
-        함수형식 formaat_VALUE = new 함수형식(funksie_VALUE.서술); if (지역변수수 < formaat_VALUE.인수.size()) throw new Vertaling_fout("매개변수보다 적은 lokaal_bestek 변수");
+        함수형식 formaat_VALUE = new 함수형식(funksie_VALUE.서술); if (지역변수수 < formaat_VALUE.인수.size()) throw new Vertaling_fout("매개변수보다 적은 lokaal_bestek Veranderlike");
         Klas_data Klas_VALUE = 클래스들.get(funksie_VALUE.eienaar_VALUE);
         List<String> Afvoer = new ArrayList<>(); Afvoer.add(함수원형(funksie_VALUE) + " {");
         Afvoer.add("word s[" + Math.max(쌓임깊이, 1) + "], l[" + Math.max(지역변수수, 1) + "] = {0}, a,b,c,d; size_t sp = 0;");
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (bevel_data.Posisie % 4 != 0) bevel_data.한바이트();
                 int verstekwaarde = bevel_data.네바이트(); Afvoer.add("a = POP();");
                 if (Opdrag == 170) {
-                    int 아래 = bevel_data.네바이트(), 위 = bevel_data.네바이트(); long item_COUNT = (long)위 - 아래 + 1;
+                    int Onderkant = bevel_data.네바이트(), Bokant = bevel_data.네바이트(); long item_COUNT = (long)Bokant - Onderkant + 1;
                     if (item_COUNT < 1 || item_COUNT > (bevel_data.data.length - bevel_data.Posisie) / 4) throw new Vertaling_fout("switch snit Fout");
-                    for (long VALUE = 아래; VALUE <= 위; VALUE++) 분기넣기(Afvoer, tak_Lys, Posisie, bevel_data.네바이트(), "(int32_t)a == (" + VALUE + ")");
+                    for (long VALUE = Onderkant; VALUE <= Bokant; VALUE++) 분기넣기(Afvoer, tak_Lys, Posisie, bevel_data.네바이트(), "(int32_t)a == (" + VALUE + ")");
                 } else {
                     int item_COUNT = bevel_data.네바이트(), voor_data = 0;
                     if (item_COUNT < 0 || item_COUNT > (bevel_data.data.length - bevel_data.Posisie) / 8) throw new Vertaling_fout("switch Grootte Fout");
@@ -256,11 +256,11 @@ public final class 기계어미리번역 {
                 분기넣기(Afvoer, tak_Lys, Posisie, verstekwaarde, null);
             } else if (Opdrag == 172 || Opdrag == 176 || Opdrag == 177) Afvoer.add("return " + (Opdrag == 177 ? "0" : "POP()") + ";");
             else if (Opdrag == 178 || Opdrag == 179) {
-                metode_Naslaan Naslaan = Klas_VALUE.Naslaan(bevel_data.두바이트()); if (!필드들.containsKey(Naslaan)) throw new Vertaling_fout("알 수 없는 veld_VALUE");
+                metode_Naslaan Naslaan = Klas_VALUE.Naslaan(bevel_data.두바이트()); if (!필드들.containsKey(Naslaan)) throw new Vertaling_fout("알 aantal 없는 veld_VALUE");
                 Afvoer.add(simbool("init", Naslaan.eienaar_VALUE) + "();"); String veld_VALUE = simbool("field", Naslaan.부분들());
                 Afvoer.add(Opdrag == 178 ? "PUSH(" + veld_VALUE + ");" : veld_VALUE + " = POP();");
             } else if (Opdrag == 184) {
-                metode_Naslaan Naslaan = Klas_VALUE.Naslaan(bevel_data.두바이트()); if (!함수들.containsKey(Naslaan)) throw new Vertaling_fout("알 수 없는 funksie_VALUE");
+                metode_Naslaan Naslaan = Klas_VALUE.Naslaan(bevel_data.두바이트()); if (!함수들.containsKey(Naslaan)) throw new Vertaling_fout("알 aantal 없는 funksie_VALUE");
                 함수형식 호출형식 = new 함수형식(Naslaan.서술); int item_COUNT = 호출형식.인수.size();
                 Afvoer.add(simbool("init", Naslaan.eienaar_VALUE) + "();"); Afvoer.add("if(sp < " + item_COUNT + ") kernel_panic(\"call stack underflow\"); sp -= " + item_COUNT + ";");
                 List<String> 호출인수 = new ArrayList<>(); for (int 순번 = 0; 순번 < item_COUNT; 순번++) 호출인수.add("s[sp + " + 순번 + "]");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = 토막식.matcher(Bron); StringBuffer maatreël = new StringBuffer();
         while (찾개.find()) {
-            String Naam = 찾개.group(), 새이름 = Naam;
+            String Naam = 찾개.group(), Nuwe_naam = Naam;
             if (!Naam.startsWith("//") && !Naam.startsWith("/*") && !Naam.startsWith("\"") && !Naam.startsWith("'") && !공개이름.contains(Naam)) {
-                새이름 = naam_tabel.getOrDefault(Naam, Naam);
-                if (Naam.matches("a[0-9]+")) 새이름 = "인수" + Naam.substring(1);
-                if (Naam.matches("b[0-9]+")) 새이름 = "tak" + Naam.substring(1);
+                Nuwe_naam = naam_tabel.getOrDefault(Naam, Naam);
+                if (Naam.matches("a[0-9]+")) Nuwe_naam = "인수" + Naam.substring(1);
+                if (Naam.matches("b[0-9]+")) Nuwe_naam = "tak" + Naam.substring(1);
                 if (범용표기) {
                     StringBuilder notasie_VALUE = new StringBuilder();
-                    for (char karakter_VALUE : 새이름.toCharArray()) notasie_VALUE.append(karakter_VALUE < 128 ? Character.toString(karakter_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)karakter_VALUE));
-                    새이름 = notasie_VALUE.toString();
+                    for (char karakter_VALUE : Nuwe_naam.toCharArray()) notasie_VALUE.append(karakter_VALUE < 128 ? Character.toString(karakter_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)karakter_VALUE));
+                    Nuwe_naam = notasie_VALUE.toString();
                 }
             }
-            찾개.appendReplacement(maatreël, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(maatreël, Matcher.quoteReplacement(Nuwe_naam));
         }
         찾개.appendTail(maatreël); return maatreël.toString();
     }
@@ -376,7 +376,7 @@ public final class 기계어미리번역 {
         data_Leser Leser_VALUE = new data_Leser(inhoudteks); Leser_VALUE.두바이트(); int lokaal_COUNT = Leser_VALUE.두바이트();
         data_Leser bevel_data = new data_Leser(Leser_VALUE.Lees(Leser_VALUE.네바이트()));
         if (Leser_VALUE.두바이트() != 0) throw new Vertaling_fout("try/catch/finally 미지원");
-        함수형식 formaat_VALUE = new 함수형식(funksie_VALUE.서술); if (lokaal_COUNT < formaat_VALUE.인수.size()) throw new Vertaling_fout("매개변수보다 적은 lokaal_bestek 변수");
+        함수형식 formaat_VALUE = new 함수형식(funksie_VALUE.서술); if (lokaal_COUNT < formaat_VALUE.인수.size()) throw new Vertaling_fout("매개변수보다 적은 lokaal_bestek Veranderlike");
         Collections.addAll(lyn,".text",".globl " + 표식,".type " + 표식 + ", @function",표식 + ":","pushl %ebp","movl %esp, %ebp","subl $" + lokaal_COUNT * 4 + ", %esp");
         for (int 순번 = 0; 순번 < formaat_VALUE.인수.size(); 순번++) Collections.addAll(lyn,"movl " + (8 + 4 * (formaat_VALUE.인수.size() - 순번 - 1)) + "(%ebp), %eax","movl %eax, -" + (4 * (순번 + 1)) + "(%ebp)");
         Klas_data Klas_VALUE = 클래스들.get(funksie_VALUE.eienaar_VALUE); Set<Integer> 경계들 = new HashSet<>(), tak_Lys = new HashSet<>();
@@ -419,21 +419,21 @@ public final class 기계어미리번역 {
             } else if (Opdrag == 170 || Opdrag == 171) {
                 while (bevel_data.Posisie % 4 != 0) bevel_data.한바이트();
                 int verstekwaarde = Posisie + bevel_data.네바이트(); tak_Lys.add(verstekwaarde); lyn.add("popl %eax");
-                int item_COUNT, 아래 = 0;
-                if (Opdrag == 170) { 아래 = bevel_data.네바이트(); int 위 = bevel_data.네바이트(); long lengte_VALUE = (long)위 - 아래 + 1; if (lengte_VALUE < 1 || lengte_VALUE > (bevel_data.data.length - bevel_data.Posisie) / 4) throw new Vertaling_fout("switch snit Fout"); item_COUNT = (int)lengte_VALUE; }
+                int item_COUNT, Onderkant = 0;
+                if (Opdrag == 170) { Onderkant = bevel_data.네바이트(); int Bokant = bevel_data.네바이트(); long lengte_VALUE = (long)Bokant - Onderkant + 1; if (lengte_VALUE < 1 || lengte_VALUE > (bevel_data.data.length - bevel_data.Posisie) / 4) throw new Vertaling_fout("switch snit Fout"); item_COUNT = (int)lengte_VALUE; }
                 else { item_COUNT = bevel_data.네바이트(); if (item_COUNT < 0 || item_COUNT > (bevel_data.data.length - bevel_data.Posisie) / 8) throw new Vertaling_fout("switch Grootte Fout"); }
                 for (int 순번 = 0; 순번 < item_COUNT; 순번++) {
-                    int VALUE = Opdrag == 170 ? 아래 + 순번 : bevel_data.네바이트(), bestemming_VALUE = Posisie + bevel_data.네바이트(); tak_Lys.add(bestemming_VALUE);
+                    int VALUE = Opdrag == 170 ? Onderkant + 순번 : bevel_data.네바이트(), bestemming_VALUE = Posisie + bevel_data.네바이트(); tak_Lys.add(bestemming_VALUE);
                     Collections.addAll(lyn,"cmpl $" + VALUE + ", %eax","je " + 표식 + "_b" + bestemming_VALUE);
                 }
                 lyn.add("jmp " + 표식 + "_b" + verstekwaarde);
             } else if (Opdrag == 172 || Opdrag == 176 || Opdrag == 177) {
                 if (Opdrag != 177) lyn.add("popl %eax"); Collections.addAll(lyn,"leave","ret");
             } else if (Opdrag == 178 || Opdrag == 179) {
-                metode_Naslaan Naslaan = Klas_VALUE.Naslaan(bevel_data.두바이트()); if (!필드들.containsKey(Naslaan)) throw new Vertaling_fout("알 수 없는 veld_VALUE");
+                metode_Naslaan Naslaan = Klas_VALUE.Naslaan(bevel_data.두바이트()); if (!필드들.containsKey(Naslaan)) throw new Vertaling_fout("알 aantal 없는 veld_VALUE");
                 Collections.addAll(lyn,"call " + simbool("init",Naslaan.eienaar_VALUE),(Opdrag == 178 ? "pushl " : "popl ") + simbool("field",Naslaan.부분들()));
             } else if (Opdrag == 184) {
-                metode_Naslaan Naslaan = Klas_VALUE.Naslaan(bevel_data.두바이트()); if (!함수들.containsKey(Naslaan)) throw new Vertaling_fout("알 수 없는 funksie_VALUE");
+                metode_Naslaan Naslaan = Klas_VALUE.Naslaan(bevel_data.두바이트()); if (!함수들.containsKey(Naslaan)) throw new Vertaling_fout("알 aantal 없는 funksie_VALUE");
                 함수형식 호출형식 = new 함수형식(Naslaan.서술); Collections.addAll(lyn,"call " + simbool("init",Naslaan.eienaar_VALUE),"call " + simbool("method",Naslaan.부분들()));
                 if (!호출형식.인수.isEmpty()) lyn.add("addl $" + 호출형식.인수.size() * 4 + ", %esp");
                 if (!호출형식.teruggee_maatreël.equals("V")) lyn.add("pushl %eax");
@@ -508,10 +508,10 @@ public final class 기계어미리번역 {
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",Klas_pad.toString(),"-sourcepath",Klas_pad.toString(),"-d",Klas_pad.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int bron_COUNT = 0;
-            for (Path 입력 : 입력들) {
-                if (Afvoer.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new Vertaling_fout("Afvoer 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); bron_COUNT++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path toevoer : 입력들) {
+                if (Afvoer.toAbsolutePath().normalize().equals(toevoer.toAbsolutePath().normalize())) throw new Vertaling_fout("Afvoer 파일과 입력이 같음");
+                if (toevoer.toString().endsWith(".java")) { 자바명령.add(toevoer.toString()); bron_COUNT++; }
+                else if (toevoer.toString().endsWith(".class")) 바이트코드.add(toevoer);
                 else throw new Vertaling_fout(".java 또는 .class만 Bystand_VALUE");
             }
             if (bron_COUNT > 0) uitvoer_nutsmiddel(자바명령);
@@ -535,9 +535,9 @@ public final class 기계어미리번역 {
             Files.writeString(Paths.get(Afvoer + ".s"),조립,StandardCharsets.UTF_8);
             List<String> simbool_data = new ArrayList<>(), brondata = new ArrayList<>();
             for (metode_Naslaan Naslaan : CONVERT_VALUE.함수들.keySet()) simbool_data.add(data_string(simbool("method",Naslaan.부분들())) + ":" + data_string(Naslaan.eienaar_VALUE + "." + Naslaan.Naam + Naslaan.서술));
-            for (Path 입력 : 입력들) {
-                byte[] huts_lêer = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder Teks = new StringBuilder(); for (byte VALUE : huts_lêer) Teks.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
-                brondata.add(data_string(입력.toAbsolutePath().toString()) + ":" + data_string(Teks.toString()));
+            for (Path toevoer : 입력들) {
+                byte[] huts_lêer = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(toevoer)); StringBuilder Teks = new StringBuilder(); for (byte VALUE : huts_lêer) Teks.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
+                brondata.add(data_string(toevoer.toAbsolutePath().toString()) + ":" + data_string(Teks.toString()));
             }
             Files.writeString(Paths.get(Afvoer + ".json"),"{\"target\":" + data_string(teiken) + ",\"entry\":" + data_string(inskrywing_p) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",simbool_data) + "},\"sources\":{" + String.join(",",brondata) + "}}\n",StandardCharsets.UTF_8);
         } finally {
@@ -559,13 +559,13 @@ public final class 기계어미리번역 {
                     case "--export": 내보냄.add(인수[++순번]); break;
                     case "-o": 출력경로 = Paths.get(인수[++순번]); break;
                     case "--ucn": 범용표기 = true; break;
-                    default: if (VALUE.startsWith("-")) throw new Vertaling_fout("알 수 없는 옵션: " + VALUE); pad_Lys.add(Paths.get(VALUE));
+                    default: if (VALUE.startsWith("-")) throw new Vertaling_fout("알 aantal 없는 옵션: " + VALUE); pad_Lys.add(Paths.get(VALUE));
                 }
             }
             if (inskrywing_p == null || 출력경로 == null || pad_Lys.isEmpty()) throw new Vertaling_fout("--entry, -o, Klas_VALUE 파일이 필요합니다");
             Path hulpbron_VALUE = Paths.get(System.getProperty("jkoros.compiler.resources"));
             if (X_86_teiken != null) {
-                if (!Arrays.asList("linux","kernel","user").contains(X_86_teiken)) throw new Vertaling_fout("알 수 없는 uitvoer_bevel teiken");
+                if (!Arrays.asList("linux","kernel","user").contains(X_86_teiken)) throw new Vertaling_fout("알 aantal 없는 uitvoer_bevel teiken");
                 X_86_Vertaling(pad_Lys,X_86_teiken,inskrywing_p,내보냄,출력경로,hulpbron_VALUE); return;
             }
             String Bron = new 기계어미리번역(pad_Lys, teiken, 낱말수, hulpbron_VALUE).genereer(inskrywing_p, 내보냄, 범용표기);

@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_berba	functional-proposal
+test_언어	test_Hizkuntza	functional-proposal
 가닥	hari_balio	functional-proposal
 가닥객체	hari_objektu	functional-proposal
 가닥대상	hari_helburu	functional-proposal
@@ -20,8 +22,10 @@ original	localized	status
 가상주소	helbide_birtual	functional-proposal
 가상표시장치	birtual_pantaila	functional-proposal
 가상호출	birtual_dei	functional-proposal
+가운데	erdi	functional-proposal
 가져오기	HARTU_balio	functional-proposal
 가지	adar_balio	functional-proposal
+간격	Tartea	functional-proposal
 감시	monitore_balio	functional-proposal
 감시경로	monitore_bide_izen	functional-proposal
 값	balio	functional-proposal
@@ -36,6 +40,7 @@ original	localized	status
 객체	objektu_balio	functional-proposal
 객체참조	objektu_Erreferentzia_materiala	functional-proposal
 갱신	freskatu	functional-proposal
+거리	distantzia	functional-proposal
 거부	baztertu_balio	functional-proposal
 거짓	FALTSUA_balio	functional-proposal
 검사수	txeke_ZENBATU	functional-proposal
@@ -69,6 +74,7 @@ original	localized	status
 경로이름	bide_izen_izen	functional-proposal
 경로인수	bide_izen_arg	functional-proposal
 경로확인	baliozkotu_bide_izen	functional-proposal
+계속	Jarraitu	functional-proposal
 계승	faktorial	functional-proposal
 계층	maila_balio	functional-proposal
 고객	bezero_balio	functional-proposal
@@ -114,6 +120,7 @@ original	localized	status
 규약	kasu_balio	functional-proposal
 규약들	kasu_Zerrenda	functional-proposal
 규칙	arau_balio	functional-proposal
+그림	Marrazkia	functional-proposal
 그림명령	grafikoak_komando	functional-proposal
 글	Testua	functional-proposal
 글길이	SMS_luzera	functional-proposal
@@ -125,6 +132,7 @@ original	localized	status
 글바이트	SMS_byte	functional-proposal
 글보내기	bidali_SMSa	functional-proposal
 글상자	testua_idazteko_eremu	functional-proposal
+글쇠	tekla	functional-proposal
 글쇠기호	gako_ikur	functional-proposal
 글쇠넣기	jario_gako	functional-proposal
 글쇠누르기	sakatu_gako	functional-proposal
@@ -190,6 +198,8 @@ original	localized	status
 길이주소	luzera_helbide	functional-proposal
 길이포인터	luzera_erakusle	functional-proposal
 깃발	marka_balio	functional-proposal
+깊이	Sakonera	functional-proposal
+까닭	kausa	functional-proposal
 꺼내기	POP_balio	functional-proposal
 꼬리표들	Etiketak_Zerrenda	functional-proposal
 꾸러미	multzo	functional-proposal
@@ -211,17 +221,25 @@ original	localized	status
 끝점	amaitu_p	functional-proposal
 끝주소	amaitu_helbide	functional-proposal
 끼워넣기	Txertatu	functional-proposal
+나누기	zatitu	functional-proposal
 나눔	zatiketa_neurria	functional-proposal
+나눗셈	zatiketa	functional-proposal
+나라	herri	functional-proposal
+나중에	Geroago	functional-proposal
 내려받기	deskarga	functional-proposal
 내부값	lokal	functional-proposal
 내용	eduki_balio	functional-proposal
 내용길이	eduki_luzera	functional-proposal
 내용시작	eduki_HASI	functional-proposal
 내용자료	karga_datuak	functional-proposal
+너비	zabalera	functional-proposal
+넷째	laugarren	functional-proposal
+높이	altuera	functional-proposal
 누르기	klik_botoi	functional-proposal
 누름	sakatu_balio	functional-proposal
 다리	zubi_balio	functional-proposal
 다리형	zubi_MOTA	functional-proposal
+다섯째	bosgarren	functional-proposal
 다음	Hurrengoa_elementu	functional-proposal
 다음가닥	Hurrengoa_hari	functional-proposal
 다음과정	Hurrengoa_prozesu	functional-proposal
@@ -257,9 +275,11 @@ original	localized	status
 대화가능	informatika_interaktibo	functional-proposal
 대화허용	Onartu_interaktibo	functional-proposal
 대화형	interaktibo	functional-proposal
+더하기	plus	functional-proposal
 덧붙이기	Erantsi_balio	functional-proposal
 덧붙임	Erantsi_MODA	functional-proposal
 덧붙임여부	Erantsi	functional-proposal
+덧셈	batuketa	functional-proposal
 도구	Tresnak	functional-proposal
 도구글자	tresna_karaktere	functional-proposal
 도구닫기	tresna_itxi	functional-proposal
@@ -293,6 +313,8 @@ original	localized	status
 되돌림자료	desegin_datuak	functional-proposal
 되돌림저장	kontrol_puntu	functional-proposal
 되보내기	atzeko_planoko_eguneratze_erantzun	functional-proposal
+둘	bi	functional-proposal
+둘째	bigarren	functional-proposal
 둘째값	SEGUNDOA_balio	functional-proposal
 둘째글자	SEGUNDOA_karaktere	functional-proposal
 둘째사건	SEGUNDOA_gertaera	functional-proposal
@@ -301,6 +323,7 @@ original	localized	status
 둘째화면	SEGUNDOA_GUI	functional-proposal
 뒤	ATZERA_balio	functional-proposal
 뒤길이	ATZERA_balio_luzera	functional-proposal
+뒤로	Atzera	functional-proposal
 뒤형	ATZERA_balio_MOTA	functional-proposal
 듣기	entzun_amaiera_puntu	functional-proposal
 듣는곳	Entzuten_amaiera_puntu	functional-proposal
@@ -309,6 +332,7 @@ original	localized	status
 들어온연결	Sarrerakoa_konexio	functional-proposal
 등록	izena_eman_sarrera	functional-proposal
 따옴표	Aipua	functional-proposal
+뜻	adiera	functional-proposal
 라이브러리	liburutegi	functional-proposal
 라이선스검토	lizentzia_eman_iritzi	functional-proposal
 로그	LOG_balio	functional-proposal
@@ -396,6 +420,8 @@ original	localized	status
 묶음개수	talde_ZENBATU	functional-proposal
 묶음끝	talde_amaitu	functional-proposal
 묶음도구	artxibo_tresna	functional-proposal
+문맥	Testuingurua	functional-proposal
+문서	Dokumentazioa	functional-proposal
 문서관리	dok_kudeatzaile	functional-proposal
 문자값	karaktere_kode	functional-proposal
 문자단말	SMS_Terminal	functional-proposal
@@ -415,6 +441,7 @@ original	localized	status
 문자출력	inprimatu_karaktere	functional-proposal
 문자화면	karaktere_pantaila	functional-proposal
 문장	instrukzio_balio	functional-proposal
+밀리초	milisegundo	functional-proposal
 밀어올리기	korritu	functional-proposal
 밑	BASE_balio	functional-proposal
 바꾸기	ORDEZTU_balio	functional-proposal
@@ -450,6 +477,7 @@ original	localized	status
 받은창구	RECEIVED_ataka	functional-proposal
 받음	onartu_konexio	functional-proposal
 방송	igorri_balio	functional-proposal
+방향	Norabidea	functional-proposal
 배열	matrize_balio	functional-proposal
 배열길이	matrize_luzera	functional-proposal
 배열돌려주기	itzuli_matrize	functional-proposal
@@ -465,6 +493,7 @@ original	localized	status
 배치정책	diseinu_gidalerro	functional-proposal
 배치조건	diseinu_baldintza	functional-proposal
 배치참조	diseinu_Erreferentzia_materiala	functional-proposal
+배포	Banaketa	functional-proposal
 번역	ITZULI_iturburu	functional-proposal
 번역단위	Itzulpena_unitate	functional-proposal
 번역오류	Itzulpena_errore	functional-proposal
@@ -477,6 +506,7 @@ original	localized	status
 벡터	bektore_balio	functional-proposal
 변경	aldatu_balio	functional-proposal
 변경들	Aldaketak_Zerrenda	functional-proposal
+변수	Aldakorra	functional-proposal
 변위	Geruzak_balio	functional-proposal
 변화량	DELTA_balio	functional-proposal
 변환	BIHURTU_balio	functional-proposal
@@ -554,8 +584,10 @@ original	localized	status
 빌드	eraiki_sistema	functional-proposal
 빌드경로	eraiki_bide_izen	functional-proposal
 빌드하기	eraiki	functional-proposal
+빼기	minus	functional-proposal
 뿌리	erro_balio	functional-proposal
 뿌리주소	erro_helbide	functional-proposal
+사각형	laukizuzen	functional-proposal
 사건	Gertaera	functional-proposal
 사건들	Gertaerak_Zerrenda	functional-proposal
 사건목록	gertaera_Zerrenda	functional-proposal
@@ -627,6 +659,9 @@ original	localized	status
 상태예외	Egoera_salbuespen	functional-proposal
 상태포트	egoera_ataka	functional-proposal
 상호통신망등록	izena_eman_IP	functional-proposal
+새라이브러리	Liburutegi_berria	functional-proposal
+새이름	Izen_berria	functional-proposal
+색	kolore	functional-proposal
 색인	BEGIRATU_INDIZE	functional-proposal
 생성	sortu	functional-proposal
 서버	zerbitzari_balio	functional-proposal
@@ -638,6 +673,7 @@ original	localized	status
 선언허용	Onartu_deklarazio	functional-proposal
 선택	hautapen_balio	functional-proposal
 선택사항	aukerak	functional-proposal
+설명	Deskribapena	functional-proposal
 설정	Ezarpenak	functional-proposal
 설정값	Ezarpenak_balio	functional-proposal
 설정경로	Ezarpenak_bide_izen	functional-proposal
@@ -649,9 +685,11 @@ original	localized	status
 설정확인	egiaztatu_Ezarpenak	functional-proposal
 설치	instalatu_balio	functional-proposal
 설치경로	instalazio_bide_izen	functional-proposal
+성공	arrakasta	functional-proposal
 세로	Bertikala_kargu	functional-proposal
 세로이동	Bertikala	functional-proposal
 세로좌표	Y_koordenatu	functional-proposal
+셋째	hirugarren	functional-proposal
 셸	shell	functional-proposal
 셸과터미널	shell_ETA_Terminal	functional-proposal
 셸대기중	shell_Zain	functional-proposal
@@ -665,6 +703,8 @@ original	localized	status
 소유	jabe_balio	functional-proposal
 소유자	jabe_objektu	functional-proposal
 소유종	jabe	functional-proposal
+소켓	Socket_a	functional-proposal
+속도	abiadura	functional-proposal
 속성	atributu_balio	functional-proposal
 속성값	atributu_datuak	functional-proposal
 속성들	atributuak	functional-proposal
@@ -681,6 +721,7 @@ original	localized	status
 수들	ZENBATU_Zerrenda	functional-proposal
 수문자	digitu_karaktere	functional-proposal
 수용량	buffer_ahalmen	functional-proposal
+수정	Aldatu	functional-proposal
 순서	ordena_balio	functional-proposal
 순서들	ordena_Zerrenda	functional-proposal
 순환	Zikloa_balio	functional-proposal
@@ -749,6 +790,7 @@ original	localized	status
 쓰기위치	idatzi_kargu	functional-proposal
 씨앗	serie_balio	functional-proposal
 씨앗상태	erein_Egoera	functional-proposal
+아래	Behean	functional-proposal
 아이피	IP_helbide	functional-proposal
 안내	IRAKHAU_eb81d7d9	functional-proposal
 안내문	eskatu	functional-proposal
@@ -788,6 +830,7 @@ original	localized	status
 연결끊기	deskonektatu	functional-proposal
 연결다리	zubi	functional-proposal
 연결닫기	itxi_konexio	functional-proposal
+연결됨	Konektatuta	functional-proposal
 연결요청처리	helduleku_konexio_eskaera	functional-proposal
 연결장치	konexio_gailu	functional-proposal
 연결접속번호	TCP_ataka	functional-proposal
@@ -819,6 +862,7 @@ original	localized	status
 예외종	salbuespen_Gela	functional-proposal
 예외참조	salbuespen_Erreferentzia_materiala	functional-proposal
 예외처리	helduleku_salbuespen	functional-proposal
+예제	adibide	functional-proposal
 오류	errorea	functional-proposal
 오류값	errore_kode	functional-proposal
 오류번호	errorearen_zenbaki	functional-proposal
@@ -838,7 +882,9 @@ original	localized	status
 완충공간	buffer_biltegi	functional-proposal
 외부원문	goranzko	functional-proposal
 왼	EZKER_balio	functional-proposal
+왼쪽	ezker	functional-proposal
 요소	elementu_balio	functional-proposal
+요약	Laburpena	functional-proposal
 요청	eskaera	functional-proposal
 요청값	eskaera_balio	functional-proposal
 요청처리	helduleku_eskaera	functional-proposal
@@ -875,6 +921,8 @@ original	localized	status
 원소형식	osagai	functional-proposal
 원천	legatu_iturburu	functional-proposal
 원천파일	legatu_iturburu_Fitxategiak	functional-proposal
+웹	Weba	functional-proposal
+위	Goian	functional-proposal
 위치	Posizioa	functional-proposal
 위치값	kargu_balio	functional-proposal
 위치얻기	eskuratu_kargu	functional-proposal
@@ -888,6 +936,7 @@ original	localized	status
 유형	MOTA_Kategoria	functional-proposal
 유효무리식별자	eraginkor_talde_identifikatzaile	functional-proposal
 유효사용자식별자	eraginkor_erabiltzaile_ID	functional-proposal
+음수	Negatiboa	functional-proposal
 응답	erantzun	functional-proposal
 응답길이	erantzun_luzera	functional-proposal
 응답끝점	erantzun_amaiera_puntu	functional-proposal
@@ -920,6 +969,8 @@ original	localized	status
 이름형식	izen_formatu	functional-proposal
 이미지	eraiki_irudi	functional-proposal
 이용허락파일	lizentzia_eman	functional-proposal
+이유	arrazoi	functional-proposal
+이후	Ondoren	functional-proposal
 인수	Argumentuak	functional-proposal
 인수기억	arg_Memoria	functional-proposal
 인수목록	arg_Zerrenda	functional-proposal
@@ -948,6 +999,8 @@ original	localized	status
 읽기작업	irakurle	functional-proposal
 읽기전용	irakurtzeko_soilik_balio	functional-proposal
 읽기전용값	irakurtzeko_soilik_KODE	functional-proposal
+입력	Sarrera	functional-proposal
+입력줄	Sarrerako_lerroa	functional-proposal
 입력칸	SMS_eremu	functional-proposal
 입력파일	sarrerako_fitxategi	functional-proposal
 입출력	S_I	functional-proposal
@@ -976,6 +1029,7 @@ original	localized	status
 자리	kargu_INDIZE	functional-proposal
 자리값	INDIZE_balio	functional-proposal
 자릿값	digitu	functional-proposal
+자바	Java	functional-proposal
 자식	haur_balio	functional-proposal
 자식공간	haur_gune	functional-proposal
 자식식별자	haur_identifikatzaile	functional-proposal
@@ -1003,6 +1057,7 @@ original	localized	status
 잘못된자료	baliogabe_datuak	functional-proposal
 잘못된주소	baliogabe_helbide	functional-proposal
 잘못됨	informatika_baliogabe	functional-proposal
+잠금	Blokeatu	functional-proposal
 장면그리기	Trazua_eszena	functional-proposal
 장치	gailu_balio	functional-proposal
 장치들	Gailuak_Zerrenda	functional-proposal
@@ -1048,6 +1103,7 @@ original	localized	status
 접근	atzitu_sarrera	functional-proposal
 접근값	atzitu_balio	functional-proposal
 접근권한	baimenak	functional-proposal
+접두	Aurrizkia	functional-proposal
 접면수	interfaze_ZENBATU	functional-proposal
 접속	konexio_e05f319b	functional-proposal
 접속번호	ataka_zenbaki	functional-proposal
@@ -1082,6 +1138,7 @@ original	localized	status
 제어연결	kontrol	functional-proposal
 제어열처리	helduleku_kontrol_SEKUENTZIA	functional-proposal
 제이코로스	JEspOS	functional-proposal
+제한	Muga	functional-proposal
 제한시간	denbora_muga	functional-proposal
 조건	baldintza	functional-proposal
 조회	kontsulta_balio	functional-proposal
@@ -1118,6 +1175,7 @@ original	localized	status
 주소길이주소	helbide_luzera_helbide	functional-proposal
 주소문자	helbide_karaktere	functional-proposal
 주소바이트	helbide_byte	functional-proposal
+주소범위	Helbide_barrutia	functional-proposal
 주소변환제어	helbide_Itzulpena_kontrol	functional-proposal
 주소설정	sorta_helbide	functional-proposal
 주소쓰기	idatzi_helbide	functional-proposal
@@ -1135,6 +1193,7 @@ original	localized	status
 줄들	lerro_Zerrenda	functional-proposal
 줄쓰기	idatzi_lerro	functional-proposal
 줄편집	lerro_editore	functional-proposal
+중앙처리장치	prozesadore	functional-proposal
 중지	Gelditu	functional-proposal
 중첩	habiaratze_balio	functional-proposal
 지금	ORAIN_balio	functional-proposal
@@ -1200,19 +1259,24 @@ original	localized	status
 처리차례	prozesatze_ordena	functional-proposal
 처리한도	esleitutako_aurrekontu	functional-proposal
 첨자	azpiindize_balio	functional-proposal
+첫째	lehenengo	functional-proposal
 체계	sistema_eragile_balio	functional-proposal
 체계도구	sistema_tresna	functional-proposal
 체계이름	sistema_izen	functional-proposal
 체계정보	sistema_Xehetasunak	functional-proposal
 체계조회	kontsulta_sistema	functional-proposal
+초	segundo	functional-proposal
 초기화	hasieratu	functional-proposal
 초점	Fokuratua	functional-proposal
 초점알리기	seinale_Fokuratua	functional-proposal
 초점요소	Lehentasunezkoak	functional-proposal
 최근	azkenak_balio	functional-proposal
+최대	Gehienekoa	functional-proposal
+최소	Gutxienekoa	functional-proposal
 추가	Erantsi_sarrera	functional-proposal
 추적기록	balio_diagonalen_batura_LOG	functional-proposal
 출력	Irteera	functional-proposal
+출력파일	Irteerako_fitxategia	functional-proposal
 취소	Utzi_kirurgia	functional-proposal
 층	maila_INDIZE	functional-proposal
 캐시정리	GARBITU_cache	functional-proposal
@@ -1224,6 +1288,7 @@ original	localized	status
 커널해시	nukleo_hash	functional-proposal
 커서	kurtsore_balio	functional-proposal
 컴파일	eraiki_iturburu	functional-proposal
+컴파일러	Konpilatzailea	functional-proposal
 코드	KODE_balio	functional-proposal
 코드길이	KODE_luzera	functional-proposal
 코드상수	KODE_konstante	functional-proposal
@@ -1270,6 +1335,7 @@ original	localized	status
 통과수	pasatu_ZENBATU	functional-proposal
 통로	kanal_sarrera	functional-proposal
 통로번호	kanal	functional-proposal
+통신	Komunikazioa	functional-proposal
 통신기억	sare_Memoria	functional-proposal
 통신다리	sare_zubi	functional-proposal
 통신다리항목	sare_zubi_sarrera	functional-proposal
@@ -1296,6 +1362,7 @@ original	localized	status
 통신종단점만들기	sortu_amaiera_puntu	functional-proposal
 통신주소묶기	lotu_helbide	functional-proposal
 통신창구	sare_ataka	functional-proposal
+특수	Berezia	functional-proposal
 특수문자	karaktre_berezi	functional-proposal
 틀	marko_INDIZE	functional-proposal
 틀명령	marko_instrukzio	functional-proposal
@@ -1356,6 +1423,7 @@ original	localized	status
 파일흐름호출	fitxategi_Stream_dei	functional-proposal
 판	bertsio_balio	functional-proposal
 판매자식별자	saltzaile_identifikatzaile	functional-proposal
+판번호	Bertsioa	functional-proposal
 판이름	bertsio_izen	functional-proposal
 패턴	eredu_balio	functional-proposal
 편집	edizio_balio	functional-proposal
@@ -1405,13 +1473,16 @@ original	localized	status
 프로그램머리개수	aplik_goiburu_ZENBATU	functional-proposal
 프로그램머리변위	aplik_goiburu_Geruzak	functional-proposal
 프로그램실행	exekutatu_aplik	functional-proposal
+플래그	Banderak	functional-proposal
 필드	eremu_balio	functional-proposal
 필드상수	eremu_konstante	functional-proposal
 필드수	eremu_ZENBATU	functional-proposal
 필드이름	eremu_izen	functional-proposal
+하나	bat	functional-proposal
 한국	Espainia	functional-proposal
 한국어	Euskara	functional-proposal
 한단계실행	exekutatu_urrats	functional-proposal
+한쌍	biko	functional-proposal
 할당	esleitu_biltegi	functional-proposal
 할당마당	biltegi_esleipen_Borroka_lekua	functional-proposal
 할일	ataza_ekintza	functional-proposal
@@ -1466,6 +1537,7 @@ original	localized	status
 확인합	egiaztapen_kontroleko_batura	functional-proposal
 확장	luzapen_balio	functional-proposal
 확장오류	luzapen_errore	functional-proposal
+환경	Ingurunea	functional-proposal
 활동시각	jarduera	functional-proposal
 활성	aktibo	functional-proposal
 활성인가	informatika_aktibo	functional-proposal

@@ -38,5 +38,254 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Ensadīnsenei",
+      "오류": "Blānda",
+      "크기": "Debban",
+      "파일": "Zūrbrukis",
+      "도구": "Pagaptis",
+      "취소": "Naikinnais",
+      "파일명": "Zūrbrukes_pabilisnā",
+      "값": "Wērtibi",
+      "다섯째": "kettwirts",
+      "설명": "Ebpeisāsenis",
+      "셋째": "tīrts",
+      "암호": "Kliptaswīrds",
+      "언어": "bilā",
+      "첫째": "pirmas",
+      "판번호": "Wersiōni",
+      "하나": "ains",
+      "경계": "azī",
+      "단어": "vírdas",
+      "둘": "dwai",
+      "둘째": "antars",
+      "색": "bārwi",
+      "시간": "kīsman",
+      "이름": "wirdan",
+      "초": "sekūndi",
+      "test_낱말": "test_vírdas",
+      "test_언어": "test_bilā",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Wērtibi",
+      "mw/redirect-value"
+    ],
+    "경계": [
+      "azī",
+      "comparative/ids/198-19-170-1"
+    ],
+    "다섯째": [
+      "kettwirts",
+      "wikt/fifth",
+      {
+        "entry_language_code": "prg",
+        "form": "*ketwirtas",
+        "language": "ine-bsl-pro",
+        "relation": "inherited"
+      }
+    ],
+    "단어": [
+      "vírdas",
+      "comparative/ids/198-18-260-1"
+    ],
+    "도구": [
+      "Pagaptis",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "dwai",
+      "wikt-native/Old Prussian",
+      {
+        "entry_language": "Old Prussian",
+        "form": "*duwō",
+        "language": "ine-bsl-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "antars",
+      "wikt-native/Old Prussian",
+      {
+        "entry_language": "Old Prussian",
+        "form": "*ántaras",
+        "language": "ine-bsl-pro",
+        "relation": "inherited"
+      }
+    ],
+    "색": [
+      "bārwi",
+      "plm/27869143/prg-000"
+    ],
+    "설명": [
+      "Ebpeisāsenis",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "tīrts",
+      "wikt/third",
+      {
+        "entry_language": "Old Prussian",
+        "form": "*tréyes",
+        "language": "ine-pro",
+        "relation": "inherited"
+      }
+    ],
+    "시간": [
+      "kīsman",
+      "comparative/ids/198-14-110-1"
+    ],
+    "암호": [
+      "Kliptaswīrds",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "bilā",
+      "wikt/language"
+    ],
+    "이름": [
+      "wirdan",
+      "plm/19702153/prg-000"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "pirmas",
+      "wikt/first",
+      {
+        "entry_language": "Old Prussian",
+        "form": "*pírˀmas",
+        "language": "ine-bsl-pro",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "sekūndi",
+      "cldr/date-field-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Wersiōni",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "ains",
+      "wikt/one",
+      {
+        "entry_language": "Old Prussian",
+        "form": "*aiˀnas",
+        "language": "ine-bsl-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "comparative/ids": {
+      "url": "https://github.com/intercontinental-dictionary-series/ids/tree/bf6c9f8c7d25c15e61e338f3ed29ae46b844c0f8/cldf"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Old Prussian/dwai": {
+      "url": "https://en.wiktionary.org/wiki/dwai#Old_Prussian",
+      "language": "prg"
+    },
+    "wikt-native/Old Prussian/antars": {
+      "url": "https://en.wiktionary.org/wiki/antars#Old_Prussian",
+      "language": "prg"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_vírdas",
+      "subject_role": "단어",
+      "attestation": [
+        "vírdas",
+        "comparative/ids/198-18-260-1"
+      ],
+      "sources": {
+        "comparative/ids": {
+          "url": "https://github.com/intercontinental-dictionary-series/ids/tree/bf6c9f8c7d25c15e61e338f3ed29ae46b844c0f8/cldf"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_bilā",
+      "subject_role": "언어",
+      "attestation": [
+        "bilā",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

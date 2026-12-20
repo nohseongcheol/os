@@ -3,7 +3,7 @@
 public final class watsuwa_Hanyar_sadarwa {
     static int[] Matsayi_Daraja = new int[16], fot_Daraja = new int[16], 짝 = new int[16], Fiya_fot = new int[16], jira_Daraja = new int[16], 묶임 = new int[16];
     static int[] kyamarar_gaba_Daraja = new int[16], 수 = new int[16], Tarin_bayani = new int[16 * 1024];
-    static int 다음 = 50000;
+    static int Na_gaba = 50000;
     static int Tabbatar_da(int 열린파일번호) { return 열린파일번호 >= 40 && 열린파일번호 < 56 && Matsayi_Daraja[열린파일번호 - 40] != 0 ? 열린파일번호 - 40 : -1; }
     static boolean 사용중(int lambar_kafa) { for (int Warware_Indes = 0; Warware_Indes < 16; Warware_Indes++) if (Matsayi_Daraja[Warware_Indes] != 0 && 묶임[Warware_Indes] != 0 && fot_Daraja[Warware_Indes] == lambar_kafa) return true; return false; }
     public static int ƙirƙíra_Mashigar_bayanai() {
@@ -14,7 +14,7 @@ public final class watsuwa_Hanyar_sadarwa {
         int Warware_Indes = Tabbatar_da(열린파일번호); if (Warware_Indes < 0) return -9;
         if (통신주소 != 0 && 통신주소 != 0x7f000001) return -99;
         if (Matsayi_Daraja[Warware_Indes] != 1 || lambar_kafa < 0 || lambar_kafa > 65535) return -22;
-        if (lambar_kafa == 0) { do { lambar_kafa = 다음++; if (다음 > 65535) 다음 = 50000; } while (사용중(lambar_kafa)); }
+        if (lambar_kafa == 0) { do { lambar_kafa = Na_gaba++; if (Na_gaba > 65535) Na_gaba = 50000; } while (사용중(lambar_kafa)); }
         if (사용중(lambar_kafa)) return -98; fot_Daraja[Warware_Indes] = lambar_kafa; 묶임[Warware_Indes] = 1; Matsayi_Daraja[Warware_Indes] = 2; return 0;
     }
     public static int 듣기(int 열린파일번호, int 연결대기한도) { int Warware_Indes = Tabbatar_da(열린파일번호); if (Warware_Indes < 0) return -9; if (Matsayi_Daraja[Warware_Indes] != 2 || 연결대기한도 < 1) return -22; Matsayi_Daraja[Warware_Indes] = 3; return 0; }

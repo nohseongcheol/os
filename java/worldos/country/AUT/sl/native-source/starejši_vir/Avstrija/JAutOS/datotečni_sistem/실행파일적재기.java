@@ -8,22 +8,22 @@ import java.util.List;
 /** ELF32 little-endian Izvedi_ukaz 파일의 머리부와 적재 구역을 검증한다. */
 public final class 실행파일적재기 {
     public static final class odsek_VALUE {
-        private final int 종류;
+        private final int vrsta;
         private final int zastavica_VALUE;
         private final int naslov;
         private final int Datoteka_položaj;
         private final int Velikost;
 
-        odsek_VALUE(int 종류, int zastavica_VALUE, int naslov, int Datoteka_položaj, int Velikost) {
-            this.종류 = 종류;
+        odsek_VALUE(int vrsta, int zastavica_VALUE, int naslov, int Datoteka_položaj, int Velikost) {
+            this.vrsta = vrsta;
             this.zastavica_VALUE = zastavica_VALUE;
             this.naslov = naslov;
             this.Datoteka_položaj = Datoteka_položaj;
             this.Velikost = Velikost;
         }
 
-        public int 종류() {
-            return 종류;
+        public int vrsta() {
+            return vrsta;
         }
 
         public int zastavica_VALUE() {
@@ -80,15 +80,15 @@ public final class 실행파일적재기 {
         List<odsek_VALUE> 구역들 = new ArrayList<odsek_VALUE>();
         for (int INDEX = 0; INDEX < odsek_COUNT; INDEX++) {
             int Položaj = odsek_tabela_položaj + INDEX * odsek_vnos_spremeniti_velikost;
-            int 종류 = razčlenjevati_celo_število(podatki, Položaj + 4);
+            int vrsta = razčlenjevati_celo_število(podatki, Položaj + 4);
             int zastavica_VALUE = razčlenjevati_celo_število(podatki, Položaj + 8);
             int naslov = razčlenjevati_celo_število(podatki, Položaj + 12);
             int Datoteka_položaj = razčlenjevati_celo_število(podatki, Položaj + 16);
             int Velikost = razčlenjevati_celo_število(podatki, Položaj + 20);
-            if (Velikost < 0 || (종류 != 8 && ((long) Datoteka_položaj + Velikost > podatki.length || Datoteka_položaj < 0))) {
+            if (Velikost < 0 || (vrsta != 8 && ((long) Datoteka_položaj + Velikost > podatki.length || Datoteka_položaj < 0))) {
                 throw new IllegalArgumentException("ELF odsek_VALUE podatki 범위가 올바르지 않습니다.");
             }
-            구역들.add(new odsek_VALUE(종류, zastavica_VALUE, naslov, Datoteka_položaj, Velikost));
+            구역들.add(new odsek_VALUE(vrsta, zastavica_VALUE, naslov, Datoteka_položaj, Velikost));
         }
         return new IMAGE(Start_naslov, 구역들);
     }

@@ -14,34 +14,34 @@ import java.io.*;
 import javax.swing.*;
 public class أصلي_بنية_يختبر {
     public static void main(String[] وسائط) throws Exception {
-        Path 문서 = Files.createTempFile("한글-", ".txt");
-        Files.writeString(문서, "안녕하세요 😀", StandardCharsets.UTF_8);
-        if (!Files.readString(문서).equals("안녕하세요 😀")) throw new AssertionError("file");
-        Files.delete(문서);
+        Path التوثيق = Files.createTempFile("한글-", ".txt");
+        Files.writeString(التوثيق, "안녕하세요 😀", StandardCharsets.UTF_8);
+        if (!Files.readString(التوثيق).equals("안녕하세요 😀")) throw new AssertionError("file");
+        Files.delete(التوثيق);
         long رقم = 0x123456789abcdef0L;
         if (Long.reverseBytes(Long.reverseBytes(رقم)) != رقم || Math.sqrt(81.0) != 9.0)
             throw new AssertionError("numeric");
         try (ServerSocket خادم_قيمة = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Throwable[] خطأ = new Throwable[1];
-            Thread 작업 = new Thread(() -> {
+            Thread تنفيذ_المهمة = new Thread(() -> {
                 try (Socket اتصال = new Socket(InetAddress.getLoopbackAddress(), خادم_قيمة.getLocalPort())) {
                     new DataOutputStream(اتصال.getOutputStream()).writeUTF("한글 مأخذ_التوصيل_قيمة");
                 } catch (Throwable e) { خطأ[0] = e; }
             });
-            خادم_قيمة.setSoTimeout(10000); 작업.start();
+            خادم_قيمة.setSoTimeout(10000); تنفيذ_المهمة.start();
             try (Socket 받은연결 = خادم_قيمة.accept()) {
                 받은연결.setSoTimeout(10000);
                 if (!new DataInputStream(받은연결.getInputStream()).readUTF().equals("한글 مأخذ_التوصيل_قيمة"))
                     throw new AssertionError("socket");
             }
-            작업.join(10000);
-            if (작업.isAlive() || خطأ[0] != null) throw new AssertionError("thread", خطأ[0]);
+            تنفيذ_المهمة.join(10000);
+            if (تنفيذ_المهمة.isAlive() || خطأ[0] != null) throw new AssertionError("thread", خطأ[0]);
         }
         SwingUtilities.invokeAndWait(() -> {
-            boolean[] 눌림 = {false};
+            boolean[] مضغوط = {false};
             JButton زر = new JButton("한글 زر");
-            زر.addActionListener(e -> 눌림[0] = true); زر.doClick();
-            if (!눌림[0] || !SwingUtilities.isEventDispatchThread()) throw new AssertionError("Swing");
+            زر.addActionListener(e -> مضغوط[0] = true); زر.doClick();
+            if (!مضغوط[0] || !SwingUtilities.isEventDispatchThread()) throw new AssertionError("Swing");
             if (وسائط.length != 0) {
                 JFrame نافذة = new JFrame("OpenJDK ذاتي بنية_نظام اختبارات");
                 نافذة.add(زر); نافذة.pack(); نافذة.setVisible(true); نافذة.dispose();

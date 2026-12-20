@@ -3,7 +3,7 @@ package Lesotho.JLsoOS.핵심;
 
 import Lesotho.JLsoOS.기억공간.기억공간관리자;
 import Lesotho.JLsoOS.기억공간.쪽관리자;
-import Lesotho.JLsoOS.입력.입력관리자;
+import Lesotho.JLsoOS.Tse_kentsweng.입력관리자;
 import Lesotho.JLsoOS.작업.과정;
 import Lesotho.JLsoOS.작업.배정기;
 import Lesotho.JLsoOS.체계호출.체계호출;

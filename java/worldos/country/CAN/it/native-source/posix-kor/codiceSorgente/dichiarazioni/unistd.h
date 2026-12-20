@@ -12,7 +12,7 @@ ssize_t write(int File_descrittore, const void *dati, size_t byte_CONTA_NUMERI);
 int close(int File_descrittore);
 off_t lseek(int File_descrittore, off_t SCARTO_VALORE, int azione_radice);
 int dup(int File_descrittore);
-int dup2(int File_descrittore, int 새서술자);
+int dup2(int File_descrittore, int nuovoDescrittore);
 int unlink(const char *File_voce_nome);
 int ftruncate(int File_descrittore, off_t byte_CONTA_NUMERI);
 int fsync(int File_descrittore);

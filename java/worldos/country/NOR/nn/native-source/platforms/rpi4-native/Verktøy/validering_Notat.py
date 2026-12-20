@@ -24,7 +24,7 @@ def Køyr_2():
         상대경로 = 'report.json' if Namn == 'boot' else Namn+'/report.json'
         data = json.loads((validering_bane/상대경로).read_text())
         if not data.get('passed') or data.get('kernel_sha256') != kjerne_hash:
-            raise SystemExit('betalt_vare 커널에 대한 성공 기록이 필요합니다: '+상대경로)
+            raise SystemExit('betalt_vare 커널에 대한 suksess 기록이 필요합니다: '+상대경로)
         기록들[Namn] = {'passed': True, 'report': 상대경로}
     sjekk_namn = json.loads((validering_bane/'naming/report.json').read_text())
     if not sjekk_namn['passed'] or not sjekk_namn['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -49,21 +49,21 @@ def Køyr_2():
     if sorted(sjekk_endre_storleik['resolutions']) != [[640,480],[1920,1080]]:
         raise SystemExit('두 해상도의 모서리 Storleik 조절 시험 필요')
     if not 예제검사.get('swing_example_korean_input_button_label_and_close') or 예제검사['examples_executed'] != 13:
-        raise SystemExit('한국어 Swing 창을 포함한 예제 13개 시험 필요')
+        raise SystemExit('한국어 Swing 창을 포함한 Døme 13개 시험 필요')
     if sorted(sjekk_oppløysing['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
         raise SystemExit('640×480, 1280×720, 1920×1080 faktisk_data 화면 시험 필요')
     if 자바검사['korean_library_sha256'] != hash_fil(spegle_rot/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 TILBAKE_VALUE 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Programmeringsspråket_Java 시험 TILBAKE_VALUE 라이브러리가 바뀌었습니다.')
     for Namn in ('한국어통신시험','한국어예외시험'):
         if not any(oppføring_VALUE['name']==Namn and oppføring_VALUE.get('openjdk_output_equal') for oppføring_VALUE in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+Namn)
     unntak_Liste = sorted(STIGE.stem for STIGE in (spegle_rot/'한국어자바/한국어/자체').glob('*unntak.java'))
     unntak_LOG = (validering_bane/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for Namn in unntak_Liste:
-        if '\n'+Namn+'\n' not in unntak_LOG: raise SystemExit('unntak generere·잡기·설명 시험 필요: '+Namn)
+        if '\n'+Namn+'\n' not in unntak_LOG: raise SystemExit('unntak generere·잡기·Skildring 시험 필요: '+Namn)
     명세 = json.loads((spegle_rot/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != hash_fil(spegle_rot/'dist/jkoros-native-rpi4.img'):
-        raise SystemExit('배포 IMAGE_VALUE hash_fil 불일치')
+        raise SystemExit('Fordeling IMAGE_VALUE hash_fil 불일치')
     with zipfile.ZipFile(str(spegle_rot/'dist/jkoros-native-rpi4-boot.zip')) as bunt:
         if hashlib.sha256(bunt.read('kernel8.img')).hexdigest() != kjerne_hash:
             raise SystemExit('부팅 ZIP kjerne_VALUE 불일치')

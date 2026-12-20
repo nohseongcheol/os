@@ -29,8 +29,8 @@ def 시작():
         if 호스트.is_file():os.environ['QEMU_AARCH64']=str(호스트)
     도구=기준/Path(설정.get('runner','도구/실행.py')).parent
     sys.path.insert(0,str(도구))
-    def 읽기(이름):
-        경로=도구/(이름표.get(이름,이름)+'.py');규약=importlib.util.spec_from_file_location('test_'+이름,str(경로));모듈=importlib.util.module_from_spec(규약);규약.loader.exec_module(모듈);return 모듈
+    def 읽기(Suti):
+        경로=도구/(이름표.get(Suti,Suti)+'.py');규약=importlib.util.spec_from_file_location('test_'+Suti,str(경로));모듈=importlib.util.module_from_spec(규약);규약.loader.exec_module(모듈);return 모듈
     실행모듈=읽기('실행');망모듈=읽기('통신다리');명령=getattr(실행모듈,이름표.get('명령','명령'));다리형=getattr(망모듈,이름표.get('통신다리','통신다리'))
     별명=설정.get('commands',{}).get('aliases',{'ipconfig':'아이피설정','ip':'아이피','ping':'응답시험','route':'경로표','netstat':'통신현황','ps':'작업목록','top':'작업현황','free':'기억현황','df':'저장현황','uptime':'가동시간','poweroff':'전원끄기','help':'도움말'})
     sys.path.insert(0,str(기준/'tools'))
@@ -84,19 +84,19 @@ def 시작():
                     확인('ipconfig','inet 10.0.2.15','netmask 255.255.255.0','gateway 10.0.2.2')
                     확인(별명['ipconfig'],'inet 10.0.2.15');확인('ip addr show','sl0: UP');확인('ifconfig','sl0: UP')
                     for 잘못된설정 in ['999.0.2.15 255.255.255.0 10.0.2.2','10.0.2.20 255.0.255.0 10.0.2.2','10.0.2.20 255.255.255.0 10.1.2.2','10.0.2.0 255.255.255.0 10.0.2.2']:
-                        오류=확인('ipconfig set '+잘못된설정+'; echo STATUS=$?','STATUS=');assert 'STATUS=0\n' not in 오류,오류
+                        Pantja=확인('ipconfig set '+잘못된설정+'; echo STATUS=$?','STATUS=');assert 'STATUS=0\n' not in Pantja,Pantja
                         확인('ipconfig','inet 10.0.2.15')
                     확인('ping -c 1 10.0.2.15','1 transmitted, 1 received, 0% packet loss')
                     확인(별명['ping']+' -c 2 10.0.2.2','2 transmitted, 2 received, 0% packet loss')
                     확인('ping -c 1 -W 1 10.0.2.254; echo STATUS=$?','1 transmitted, 0 received, 100% packet loss','STATUS=1')
-                    확인('ip link set dev sl0 down','sl0: DOWN');확인('ping -c 1 10.0.2.2; echo STATUS=$?','오류 -100','STATUS=1')
+                    확인('ip link set dev sl0 down','sl0: DOWN');확인('ping -c 1 10.0.2.2; echo STATUS=$?','Pantja -100','STATUS=1')
                     확인('ipconfig up','sl0: UP')
                     확인(별명['ipconfig']+' set 10.0.2.20 255.255.255.0 10.0.2.2','configuration applied','inet 10.0.2.20')
                     확인('ping -c 2 10.0.2.2','2 transmitted, 2 received, 0% packet loss')
                     확인('ip route show','10.0.2.0 255.255.255.0','10.0.2.2 sl0');확인(별명['route'],'10.0.2.2 sl0')
                     확인('ftpd start','FTP listening')
                     확인(별명['netstat'],'10.0.2.20:21','LISTEN');확인('ss','LISTEN')
-                    확인('ipconfig set 10.0.2.21 255.255.255.0 10.0.2.2','오류 -16')
+                    확인('ipconfig set 10.0.2.21 255.255.255.0 10.0.2.2','Pantja -16')
                     with ftplib.FTP() as 고객:
                         고객.connect('127.0.0.2',접속번호,timeout=20);고객.login();자료=b'Network address was changed in the guest.\n'
                         고객.storbinary('STOR net-state.txt',io.BytesIO(자료));받은자료=bytearray();고객.retrbinary('RETR net-state.txt',받은자료.extend);assert 받은자료==자료;고객.delete('net-state.txt')

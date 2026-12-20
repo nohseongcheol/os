@@ -54,8 +54,8 @@ def Spustiť_2():
         with most_Typ(číslo_portu,snímať=True,hosť_adresa=ipTestText('10.0.2.20'),hostiteľ_adresa='127.0.0.2') as most_VALUE:
             Proces_VALUE=subprocess.Popen(Príkaz()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(riadenie_cesta)]+most_VALUE.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             CHOOSE_položka=selectors.DefaultSelector();CHOOSE_položka.register(Proces_VALUE.stdout,selectors.EVENT_READ)
-            def dostať(zobraziť_VALUE_487749b8,Spustiť_2=0,제한=45):
-                끝=time.monotonic()+제한
+            def dostať(zobraziť_VALUE_487749b8,Spustiť_2=0,Ohraničenie=45):
+                끝=time.monotonic()+Ohraničenie
                 while zobraziť_VALUE_487749b8 not in LOG_RECORD[Spustiť_2:]:
                     if time.monotonic()>끝 or Proces_VALUE.poll() is not None:raise AssertionError('Missing '+repr(zobraziť_VALUE_487749b8)+'\n'+LOG_RECORD[Spustiť_2:].decode('utf-8','replace'))
                     for Kľúč_VALUE,_ in CHOOSE_položka.select(.1):

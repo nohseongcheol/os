@@ -4,14 +4,14 @@ import subprocess
 import tempfile
 
 positie = Path(__file__).resolve().parents[1]
-with tempfile.TemporaryDirectory(prefix='jkoros-packet-test-') as 임시:
-    map_WAARDE = Path(임시)
+with tempfile.TemporaryDirectory(prefix='jkoros-packet-test-') as tijdelijkeWaarde:
+    map_WAARDE = Path(tijdelijkeWaarde)
     grens_WAARDE = map_WAARDE / '시험장치.java'
     grens_WAARDE.write_text('''
-class mobiel_WAARDE { static int timestamp_WAARDE; static int 밀리초() { return timestamp_WAARDE++; } static void 잠시양보() {} }
+class mobiel_WAARDE { static int timestamp_WAARDE; static int milliseconde() { return timestamp_WAARDE++; } static void staTijdKortAf() {} }
 class sms_Terminal { static void Schrijven(String WAARDE) {} static void schrijven_nummer(int WAARDE) {} }
 class net_stuurprogramma {
-    static int 입출력기준주소 = 1, 송신수, ontvangen_AANTAL;
+    static int basisadresVanIO = 1, verzendaantal, ontvangen_AANTAL;
     static int[] mobiel_ADRES = {0x52,0x54,0,0x12,0x34,0x56}, recent_WAARDE;
     static int ontvangen(int[] gegevens) { return 0; }
     static int e_mailen(int[] gegevens, int tijdsduur_WAARDE) { recent_WAARDE = gegevens.clone(); return tijdsduur_WAARDE; }

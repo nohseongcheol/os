@@ -188,7 +188,7 @@ public final class 체계호출 {
                 int 주소 = 번호 * 쪽관리자.쪽크기;
                 try {
                     쪽관리.바이트읽기(현재과정.주소공간(), 주소);
-                } catch (IllegalStateException 오류) {
+                } catch (IllegalStateException Lérò) {
                     쪽관리.쪽연결(현재과정.주소공간(), 주소, true);
                 }
             }
@@ -199,8 +199,8 @@ public final class 체계호출 {
 
     public int 프로그램끝늘리기(과정 현재과정, int 증가량) {
         int 이전끝 = 현재과정.프로그램끝();
-        int 결과 = 프로그램끝(현재과정, 이전끝 + 증가량);
-        return 결과 < 0 ? 결과 : 이전끝;
+        int rézilta = 프로그램끝(현재과정, 이전끝 + 증가량);
+        return rézilta < 0 ? rézilta : 이전끝;
     }
 
     public int 실행(과정 현재과정, byte[] 실행파일) {
@@ -211,7 +211,7 @@ public final class 체계호출 {
         실행파일적재기.실행영상 영상;
         try {
             영상 = 적재기.검사(실행파일);
-        } catch (IllegalArgumentException 오류) {
+        } catch (IllegalArgumentException Lérò) {
             return -8;
         }
         if (인자 == null || 환경 == null || 인자.length > 16 || 환경.length > 16) {
@@ -228,13 +228,13 @@ public final class 체계호출 {
                 try {
                     쪽관리.바이트읽기(현재과정.주소공간(), 주소);
                     쪽관리.범위개인쓰기(현재과정.주소공간(), 주소, 쪽관리자.쪽크기);
-                } catch (IllegalStateException 오류) {
+                } catch (IllegalStateException Lérò) {
                     쪽관리.쪽연결(현재과정.주소공간(), 주소, true);
                 }
             }
             for (int 번호 = 0; 번호 < 구역.크기(); 번호++) {
-                byte 값 = 구역.종류() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
-                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.주소() + 번호, 값);
+                byte Valò = 구역.종류() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
+                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.주소() + 번호, Valò);
             }
         }
         현재과정.실행문맥설정(영상.시작주소(), 인자, 환경);

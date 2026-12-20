@@ -9,8 +9,8 @@ extern int 자바그림범위(int,int,int,int),자바그림범위값(int),자바
 uintptr_t 보드표시화소읽기(uintptr_t 가로,uintptr_t Vertikali_pożizzjoni){
     return 화소들&&가로<화면너비&&Vertikali_pożizzjoni<화면높이?화소들[Vertikali_pożizzjoni*화면줄낱말수+가로]:0;
 }
-void 보드표시화소쓰기(uintptr_t 가로,uintptr_t Vertikali_pożizzjoni,uintptr_t 색){
-    if(화소들&&가로<화면너비&&Vertikali_pożizzjoni<화면높이)화소들[Vertikali_pożizzjoni*화면줄낱말수+가로]=(uint32_t)색;
+void 보드표시화소쓰기(uintptr_t 가로,uintptr_t Vertikali_pożizzjoni,uintptr_t kulur){
+    if(화소들&&가로<화면너비&&Vertikali_pożizzjoni<화면높이)화소들[Vertikali_pożizzjoni*화면줄낱말수+가로]=(uint32_t)kulur;
 }
 void bord_Ħejji_tpinġija(volatile uint32_t *data,unsigned 폭,unsigned tul_VALUE,unsigned leading_VALUE){
     화소들=data;화면너비=폭;화면높이=tul_VALUE;화면줄낱말수=leading_VALUE/4;자바그림준비((int)폭,(int)tul_VALUE);
@@ -25,6 +25,10 @@ int 보드그림범위(int *가로,int *Vertikali_pożizzjoni,int *폭,int *tul_
 }
 int bord_Bidu_tpinġija(int 가로,int Vertikali_pożizzjoni,int 폭,int tul_VALUE){return 자바그림시작(가로,Vertikali_pożizzjoni,폭,tul_VALUE);}
 void bord_Tmiem_tpinġija(void){자바그림마침();}
-uintptr_t bord_pel(uintptr_t 가로,uintptr_t Vertikali_pożizzjoni,uintptr_t 색){return (unsigned)자바그림화소((int)가로,(int)Vertikali_pożizzjoni,(int)색);}
-void 보드사각그림(int 가로,int Vertikali_pożizzjoni,int 폭,int tul_VALUE,uint32_t 색){자바사각그림(가로,Vertikali_pożizzjoni,폭,tul_VALUE,(int)색);}
+uintptr_t bord_pel(uintptr_t 가로,uintptr_t Vertikali_pożizzjoni,uintptr_t kulur){return (unsigned)자바그림화소((int)가로,(int)Vertikali_pożizzjoni,(int)kulur);}
+void 보드사각그림(int 가로,int Vertikali_pożizzjoni,int 폭,int tul_VALUE,uint32_t kulur){자바사각그림(가로,Vertikali_pożizzjoni,폭,tul_VALUE,(int)kulur);}
 void bord_pointer(int 가로,int Vertikali_pożizzjoni,unsigned forma_VALUE){자바포인터(가로,Vertikali_pożizzjoni,(int)forma_VALUE);}
+
+extern __typeof__(bord_pel) board_pixel __attribute__((alias("bord_pel")));
+extern __typeof__(보드표시화소쓰기) board_framebuffer_write __attribute__((alias("보드표시화소쓰기")));
+extern __typeof__(보드표시화소읽기) board_framebuffer_read __attribute__((alias("보드표시화소읽기")));

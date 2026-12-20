@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define ireki_fitxategi open
-#define sortu_fitxategi creat
-#define 파일자료읽기 read
-#define idatzi_fitxategi_datuak write
-#define itxi_fitxategi close
-#define bilatu_fitxategi lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define kendu_fitxategi_sarrera_izen unlink
-#define sorta_fitxategi_luzera ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int ireki_fitxategi(const char *fitxategi_sarrera_izen, int ireki_Ezarpenak, ...);
+int sortu_fitxategi(const char *fitxategi_sarrera_izen, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *datuak, size_t byte_ZENBATU);
+ssize_t idatzi_fitxategi_datuak(int 파일서술자, const void *datuak, size_t byte_ZENBATU);
+int itxi_fitxategi(int 파일서술자);
+off_t bilatu_fitxategi(int 파일서술자, off_t Geruzak_balio, int Project_erro);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int kendu_fitxategi_sarrera_izen(const char *fitxategi_sarrera_izen);
+int sorta_fitxategi_luzera(int 파일서술자, off_t byte_ZENBATU);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *Egoera_balio);
+int 파일서술자제어(int 파일서술자, int Komandoa, ...);
+#ifdef __cplusplus
+}
+#endif
 #define irakurtzeko_soilik_balio O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define irakurri_idatzi O_RDWR

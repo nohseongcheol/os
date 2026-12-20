@@ -22,9 +22,9 @@ public final class 되돌림망 {
     }
     static int 임시창구() {
         for (int 시도 = 0; 시도 < 16; 시도++) {
-            int 후보 = Berikutnya_peserta++;
+            int aspiran = Berikutnya_peserta++;
             if (Berikutnya_peserta > 65535) Berikutnya_peserta = 49152;
-            if (!겹침(후보)) return 후보;
+            if (!겹침(aspiran)) return aspiran;
         }
         return -98;
     }
@@ -63,7 +63,7 @@ public final class 되돌림망 {
             if (hasil < 0) return hasil;
         }
         int tujuan_VALUE = -1;
-        for (int 후보 = 0; 후보 < 8; 후보++) if (gunakan_VALUE[후보] != 0 && port_VALUE[후보] == peserta_nomor_port) tujuan_VALUE = 후보;
+        for (int aspiran = 0; aspiran < 8; aspiran++) if (gunakan_VALUE[aspiran] != 0 && port_VALUE[aspiran] == peserta_nomor_port) tujuan_VALUE = aspiran;
         if (tujuan_VALUE < 0) return -111;
         if (item_COUNT[tujuan_VALUE] == 4) return -11;
         int posisi_INDEX = tujuan_VALUE * 4 + (depan_VALUE[tujuan_VALUE] + item_COUNT[tujuan_VALUE]) % 4;

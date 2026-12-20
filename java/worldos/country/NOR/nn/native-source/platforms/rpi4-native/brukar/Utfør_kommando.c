@@ -11,3 +11,5 @@ int brukar_START(int 전달값) {
 }
 void *memset(void *data_plassere, int VALUE, size_t oppføring_COUNT) { unsigned char *mål_data = data_plassere; while (oppføring_COUNT--) *mål_data++ = VALUE; return data_plassere; }
 void *memcpy(void *mål_data, const void *streng_data, size_t oppføring_COUNT) { unsigned char *첫째값 = mål_data; const unsigned char *SECOND_VALUE = streng_data; while (oppføring_COUNT--) *첫째값++ = *SECOND_VALUE++; return mål_data; }
+
+extern __typeof__(brukar_START) user_start __attribute__((alias("brukar_START")));

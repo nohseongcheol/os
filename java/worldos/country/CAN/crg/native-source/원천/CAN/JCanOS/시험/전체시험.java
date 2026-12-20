@@ -79,7 +79,7 @@ public final class 전체시험 {
         byte[] 받을곳 = new byte[내용.length];
         확인(호출.읽기(부모, 서술자, 받을곳, 받을곳.length) == 내용.length, "파일 읽기");
         확인(Arrays.equals(내용, 받을곳), "파일 내용");
-        확인(호출.위치옮기기(부모, 서술자, 0, 체계호출.찾기시작) == 0, "파일 위치 이동");
+        확인(호출.위치옮기기(부모, 서술자, 0, 체계호출.찾기시작) == 0, "파일 pozisyoon 이동");
 
         int 복제서술자 = 호출.서술자복제(부모, 서술자);
         확인(복제서술자 >= 0, "서술자 복제");
@@ -217,23 +217,23 @@ public final class 전체시험 {
         확인(시계.지난밀리초() == 100, "시계 틱 변환");
     }
 
-    private static void 정수쓰기(byte[] 자료, int 위치, int 값) {
-        자료[위치] = (byte) 값;
-        자료[위치 + 1] = (byte) (값 >>> 8);
-        자료[위치 + 2] = (byte) (값 >>> 16);
-        자료[위치 + 3] = (byte) (값 >>> 24);
+    private static void 정수쓰기(byte[] 자료, int pozisyoon, int 값) {
+        자료[pozisyoon] = (byte) 값;
+        자료[pozisyoon + 1] = (byte) (값 >>> 8);
+        자료[pozisyoon + 2] = (byte) (값 >>> 16);
+        자료[pozisyoon + 3] = (byte) (값 >>> 24);
     }
 
-    private static void 짧은정수쓰기(byte[] 자료, int 위치, int 값) {
-        자료[위치] = (byte) 값;
-        자료[위치 + 1] = (byte) (값 >>> 8);
+    private static void 짧은정수쓰기(byte[] 자료, int pozisyoon, int 값) {
+        자료[pozisyoon] = (byte) 값;
+        자료[pozisyoon + 1] = (byte) (값 >>> 8);
     }
 
-    private static void 확인(boolean 조건, String 이름) {
+    private static void 확인(boolean 조건, String noon) {
         if (!조건) {
-            throw new AssertionError("실패: " + 이름);
+            throw new AssertionError("실패: " + noon);
         }
         통과수++;
-        System.out.println("통과: " + 이름);
+        System.out.println("통과: " + noon);
     }
 }

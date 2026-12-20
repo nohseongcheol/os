@@ -26,7 +26,7 @@ public class Vinduseksempel implements 실행할일, 동작받이 {
         인사창.Legg_til_element(인사말);
         인사창.Legg_til_element(new Etikett("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.vise_vindu();
-        Utgang.skrive_linje("GUI 예제 Forbered: Vinduseksempel");
+        Utgang.skrive_linje("GUI Eksempler Forbered: Vinduseksempel");
     }
 
     public void 인사하기() {

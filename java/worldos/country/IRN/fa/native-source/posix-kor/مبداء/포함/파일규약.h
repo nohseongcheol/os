@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define ایجاد_فایل open
-#define ایجاد_فایل_e47823fb creat
-#define 파일자료읽기 read
-#define نوشتن_فایل_داده_ها write
-#define بستن_فایل close
-#define جستجو_کردن_فایل lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define حذف_فایل_ورودی_نام unlink
-#define مجموعه_فایل_طول ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int ایجاد_فایل(const char *فایل_ورودی_نام, int ایجاد_تنظیمات, ...);
+int ایجاد_فایل_e47823fb(const char *فایل_ورودی_نام, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *داده_ها, size_t 바이트수);
+ssize_t نوشتن_فایل_داده_ها(int 파일서술자, const void *داده_ها, size_t 바이트수);
+int بستن_فایل(int 파일서술자);
+off_t جستجو_کردن_فایل(int 파일서술자, off_t جابجایی_لایه_ای_مقدار, int نمایش_دادن_جذر);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int حذف_فایل_ورودی_نام(const char *فایل_ورودی_نام);
+int مجموعه_فایل_طول(int 파일서술자, off_t 바이트수);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *وضعیت_مقدار);
+int 파일서술자제어(int 파일서술자, int فرمان, ...);
+#ifdef __cplusplus
+}
+#endif
 #define فقط_خواندنی_مقدار O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define خواندن_نوشتن O_RDWR

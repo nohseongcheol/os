@@ -198,10 +198,10 @@ static void dirtinde_fonnditde(int 가로,int 세로) {
     falanteere->가로좌표=왼쪽;falanteere->세로좌표=위쪽;falanteere->너비=오른쪽-왼쪽;falanteere->높이=아래쪽-위쪽;
     창자리그리기(옛가로,옛세로,옛폭,옛길이,falanteere);
 }
-void 터미널가리킴(unsigned 다음,int 가로좌표,int 세로좌표){
-    unsigned 눌림=다음&~단추들;단추들=다음;
+void 터미널가리킴(unsigned Yeeso,int 가로좌표,int 세로좌표){
+    unsigned 눌림=Yeeso&~단추들;단추들=Yeeso;
     if(!biro_kollal){daasde_njaru=-1;fonnditde_daasde=-1;보드포인터(가로좌표,세로좌표,1);return;}
-    if(!(다음&1)){daasde_njaru=-1;fonnditde_daasde=-1;}
+    if(!(Yeeso&1)){daasde_njaru=-1;fonnditde_daasde=-1;}
     if(fonnditde_daasde>=0&&!창들[fonnditde_daasde].살아있음)fonnditde_daasde=-1;
     if(daasde_njaru>=0&&!창들[daasde_njaru].살아있음)daasde_njaru=-1;
     if(fonnditde_daasde>=0){
@@ -251,3 +251,11 @@ void 터미널바로가기키(unsigned 누름값){if(누름값==1)만들기();if
     if(gollal==3){다시그리기();return 0;}터미널항목=&창들[출력결과];if(!터미널항목->살아있음)return 0;
     if(gollal==4)festude_Haatumeere_loowdi();if(gollal==5||gollal==6){unsigned 이전=단추들;터미널가리킴(gollal==5?8:16,0,0);단추들=이전;}return 1;
 }
+
+extern __typeof__(보드터미널) board_terminal __attribute__((alias("보드터미널")));
+extern __typeof__(터미널가리킴) terminal_pointer __attribute__((alias("터미널가리킴")));
+extern __typeof__(터미널글자그림) terminal_glyph __attribute__((alias("터미널글자그림")));
+extern __typeof__(터미널대기) terminal_pending __attribute__((alias("터미널대기")));
+extern __typeof__(터미널바로가기키) terminal_hotkey __attribute__((alias("터미널바로가기키")));
+extern __typeof__(터미널바이트) terminal_byte __attribute__((alias("터미널바이트")));
+extern __typeof__(터미널입력방식) terminal_input_mode __attribute__((alias("터미널입력방식")));

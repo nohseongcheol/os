@@ -13,11 +13,11 @@ int main(int frumbreyta_COUNT,char **Viðföng) {
     slóð.tengisnúmer=망차례짧은수(gátt_VALUE);slóð.veffang.slóð_VALUE=Net_heiltala(0x0a000202);
     const char 전문[]="C UDP Íslenska";
     if(자료전문보내기(endastöð,전문,sizeof(전문)-1,0,(struct 통신주소 *)&slóð,sizeof(slóð))!=sizeof(전문)-1)return 5;
-    char svara[512];unsigned Keyra_2=밀리초();int RECEIVED_COUNT;
+    char svara[512];unsigned Keyra_2=millisekúnda();int RECEIVED_COUNT;
     do {
         RECEIVED_COUNT=자료전문받기(endastöð,svara,sizeof(svara),0,0,0);
         if(RECEIVED_COUNT<0&&villa_númer!=다시시도오류)return 6;
-    } while(RECEIVED_COUNT<0&&(unsigned)(밀리초()-Keyra_2)<700);
+    } while(RECEIVED_COUNT<0&&(unsigned)(millisekúnda()-Keyra_2)<700);
     loka_skrá(endastöð);if(RECEIVED_COUNT!=sizeof(전문)-1)return 7;
     for(int númer=0;númer<RECEIVED_COUNT;númer++)if(전문[númer]!=svara[númer])return 8;
     return úttak("C 네트워크 sannprófa: UDP Íslenska\n");

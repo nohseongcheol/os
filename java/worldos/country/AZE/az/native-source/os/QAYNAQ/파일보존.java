@@ -70,9 +70,9 @@ public final class 파일보존 {
             SMS_Terminal.Yazma("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         Yaddaş_cihaz_qoşulma.사용가능 = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { SMS_Terminal.Yazma("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int birinci = 보존본검사(0), ikinci = 보존본검사(1);
+        if (birinci < 0 && ikinci < 0) { SMS_Terminal.Yazma("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = birinci >= ikinci ? 0 : 1; 세대번호 = birinci >= ikinci ? birinci : ikinci;
         if (Yük(현재보존본) < 0) {
             SMS_Terminal.Yazma("STORE read failed; halted to preserve files\n"); cihaz_VALUE.정지();
         }

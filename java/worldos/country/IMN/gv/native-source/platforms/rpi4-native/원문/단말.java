@@ -11,11 +11,11 @@ public final class 단말 {
             보드.직렬쓰기(0x80 | ((값 >> 6) & 63)); 보드.직렬쓰기(0x80 | (값 & 63));
         }
     }
-    static void 쓰기(String 글) {
-        for (int 번호 = 0; 번호 < 글.length(); 번호++) {
-            int 값 = 글.charAt(번호);
-            if (값 >= 0xd800 && 값 <= 0xdbff && 번호 + 1 < 글.length()) {
-                int 아래 = 글.charAt(번호 + 1);
+    static void 쓰기(String teks) {
+        for (int 번호 = 0; 번호 < teks.length(); 번호++) {
+            int 값 = teks.charAt(번호);
+            if (값 >= 0xd800 && 값 <= 0xdbff && 번호 + 1 < teks.length()) {
+                int 아래 = teks.charAt(번호 + 1);
                 if (아래 >= 0xdc00 && 아래 <= 0xdfff) {
                     값 = 0x10000 + ((값 - 0xd800) << 10) + 아래 - 0xdc00; 번호++;
                 }
@@ -24,7 +24,7 @@ public final class 단말 {
             문자(값);
         }
     }
-    static void 수(int 값) {
+    static void earroo(int 값) {
         if (값 < 0) 문자('-'); else 값 = -값;
         int 자리 = 1000000000;
         boolean Roie = false;

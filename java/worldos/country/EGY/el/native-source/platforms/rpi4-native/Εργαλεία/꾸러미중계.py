@@ -31,7 +31,7 @@ def επικυρώνω_διαδρομή(Όνομα, εγκατάσταση_δι�
     if '\\' in Όνομα or any(ord(χαρακτήρας_τιμή) < 32 or ord(χαρακτήρας_τιμή) == 127 for χαρακτήρας_τιμή in Όνομα):
         raise ValueError('잘못된 πακέτο ΔΙΑΔΡΟΜΗ 문자')
     if εγκατάσταση_διαδρομή and (len(('/lib/' + Όνομα).encode()) > 63 or Όνομα in ('ελληνικά.py', 'πακέτο.py')):
-        raise ValueError('πακέτο ΔΙΑΔΡΟΜΗ 제한 또는 προεπιλεγμένη_τιμή βιβλιοθήκη 충돌: ' + Όνομα)
+        raise ValueError('πακέτο ΔΙΑΔΡΟΜΗ Όριο 또는 προεπιλεγμένη_τιμή βιβλιοθήκη 충돌: ' + Όνομα)
     return Όνομα
 
 
@@ -43,7 +43,7 @@ def αποσυμπίεση(Αρχείο_καταχώρηση_όνομα, δεδ�
         if ΔΙΑΔΡΟΜΗ in 파일들:
             raise ValueError('중복 πακέτο ΔΙΑΔΡΟΜΗ: ' + ΔΙΑΔΡΟΜΗ)
         if len(Περιεχόμενο_τιμή) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + ΔΙΑΔΡΟΜΗ)
+            raise ValueError('파일당 16 KiB Όριο 초과: ' + ΔΙΑΔΡΟΜΗ)
         Περιεχόμενο_τιμή.decode('utf-8')
         파일들[ΔΙΑΔΡΟΜΗ] = Περιεχόμενο_τιμή
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def αποσυμπίεση(Αρχείο_καταχώρηση_όνομα, δεδ�
         with zipfile.ZipFile(io.BytesIO(δεδομένα)) as πακέτο:
             항목들 = πακέτο.infolist()
             if len(항목들) > 256 or sum(καταχώρηση_τιμή.file_size for καταχώρηση_τιμή in 항목들) > 1048576:
-                raise ValueError('Αρχειοθήκη_τιμή έκδοση_Χώρος_αποθήκευσης Μέγεθος 제한 초과')
+                raise ValueError('Αρχειοθήκη_τιμή έκδοση_Χώρος_αποθήκευσης Μέγεθος Όριο 초과')
             εργασία_Λίστα = [καταχώρηση_τιμή for καταχώρηση_τιμή in 항목들 if καταχώρηση_τιμή.filename.endswith('.dist-info/WHEEL')]
             if len(εργασία_Λίστα) != 1:
                 raise ValueError('wheel εργασία_τιμή 명세가 필요합니다.')
@@ -63,7 +63,7 @@ def αποσυμπίεση(Αρχείο_καταχώρηση_όνομα, δεδ�
                 ΔΙΑΔΡΟΜΗ = καταχώρηση_τιμή.filename.rstrip('/')
                 επικυρώνω_διαδρομή(ΔΙΑΔΡΟΜΗ, False)
                 if (καταχώρηση_τιμή.external_attr >> 16) & 0o170000 == 0o120000:
-                    raise ValueError('심볼릭 링크는 설치할 수 없습니다.')
+                    raise ValueError('심볼릭 링크는 설치할 αριθμός 없습니다.')
                 if καταχώρηση_τιμή.filename.endswith('/'):
                     continue
                 if '.dist-info/' in ΔΙΑΔΡΟΜΗ:
@@ -83,7 +83,7 @@ def αποσυμπίεση(Αρχείο_καταχώρηση_όνομα, δεδ�
                 항목수 += 1
                 σύνολο_αλλάζω_μέγεθος += καταχώρηση_τιμή.size
                 if 항목수 > 256 or σύνολο_αλλάζω_μέγεθος > 1048576:
-                    raise ValueError('Αρχειοθήκη_τιμή έκδοση_Χώρος_αποθήκευσης Μέγεθος 제한 초과')
+                    raise ValueError('Αρχειοθήκη_τιμή έκδοση_Χώρος_αποθήκευσης Μέγεθος Όριο 초과')
                 επικυρώνω_διαδρομή(καταχώρηση_τιμή.name, False)
                 부분들 = καταχώρηση_τιμή.name.split('/')
                 뿌리들.add(부분들[0])
@@ -104,10 +104,10 @@ def αποσυμπίεση(Αρχείο_καταχώρηση_όνομα, δεδ�
     else:
         raise ValueError('순수 Python wheel 또는 micropython-* προέλευση_δέντρο 배포형이 필요합니다.')
     if not 파일들 or len(명세들) != 1:
-        raise ValueError('소스와 배포 메타데이터가 필요합니다.')
+        raise ValueError('소스와 Κατανομή 메타데이터가 필요합니다.')
     명세 = email.parser.Parser().parsestr(명세들[0])
     if ανάλυση_αίτηση(명세.get('Name', ''))[0] != Όνομα or 명세.get('Version') != έκδοση_τιμή:
-        raise ValueError('배포 메타데이터의 Όνομα·버전 불일치')
+        raise ValueError('Κατανομή 메타데이터의 Όνομα·버전 불일치')
     if 명세.get_all('Requires-Dist') or 명세.get_all('Requires'):
         raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다. 의존성 없는 호환 꾸러미를 사용하십시오.')
     return 파일들
@@ -115,13 +115,13 @@ def αποσυμπίεση(Αρχείο_καταχώρηση_όνομα, δεδ�
 
 def 웹읽기(διεύθυνση, 한도):
     if not διεύθυνση.startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-        raise ValueError('PyPI HTTPS 배포 주소만 허용합니다.')
+        raise ValueError('PyPI HTTPS Κατανομή 주소만 허용합니다.')
     with urllib.request.urlopen(διεύθυνση, timeout=30) as απαντώ:
         if not απαντώ.geturl().startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-            raise ValueError('예상하지 않은 배포 διεύθυνση μετακινώ_τιμή_83b651b8')
+            raise ValueError('예상하지 않은 Κατανομή διεύθυνση μετακινώ_τιμή_83b651b8')
         δεδομένα = απαντώ.read(한도 + 1)
     if len(δεδομένα) > 한도:
-        raise ValueError('배포 Αρχείο Μέγεθος 제한 초과')
+        raise ValueError('Κατανομή Αρχείο Μέγεθος Όριο 초과')
     return δεδομένα
 
 
@@ -150,7 +150,7 @@ class πακέτο_αποθετήριο:
             καταγράφω_ρεκόρ = json.loads(καταγράφω_διαδρομή.read_text())
             δεδομένα = 배포경로.read_bytes()
             if hashlib.sha256(δεδομένα).hexdigest() != καταγράφω_ρεκόρ['sha256']:
-                raise ValueError('저장된 배포 파일의 SHA-256 불일치')
+                raise ValueError('저장된 Κατανομή 파일의 SHA-256 불일치')
         else:
             if 자신.πληροφοριακά_συστήματα_χωρίς_σύνδεση:
                 raise ValueError('πληροφοριακά_συστήματα_χωρίς_σύνδεση 저장소에 없는 πακέτο: ' + αίτηση)
@@ -162,11 +162,11 @@ class πακέτο_αποθετήριο:
             if not 후보 and Όνομα.startswith('micropython-'):
                 후보 = [καταχώρηση_τιμή for καταχώρηση_τιμή in Πληροφορίες_συστήματος['urls'] if not καταχώρηση_τιμή.get('yanked') and καταχώρηση_τιμή['filename'].endswith('.tar.gz')]
             if not 후보:
-                raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
+                raise ValueError('지원되는 순수 Python Κατανομή 파일이 없습니다.')
             επιλογή_τιμή = 후보[0]
             δεδομένα = 웹읽기(επιλογή_τιμή['url'], 4194304)
             if hashlib.sha256(δεδομένα).hexdigest() != επιλογή_τιμή['digests']['sha256']:
-                raise ValueError('PyPI 배포 Αρχείο SHA-256 불일치')
+                raise ValueError('PyPI Κατανομή Αρχείο SHA-256 불일치')
             καταγράφω_ρεκόρ = {'name': Όνομα, 'version': Πληροφορίες_συστήματος['info']['version'], 'filename': επιλογή_τιμή['filename'],
                     'url': επιλογή_τιμή['url'], 'sha256': επιλογή_τιμή['digests']['sha256']}
             # 검사가 끝나기 전에는 저장하지 않는다.
@@ -226,11 +226,11 @@ def Εκτέλεση_2():
     ανάλυση_48ee4b1b.add_argument('--port', type=int, default=8027)
     ανάλυση_48ee4b1b.add_argument('--cache', type=Path, default=έργο_ρίζα/'build/pip-cache')
     ανάλυση_48ee4b1b.add_argument('--offline', action='store_true')
-    ανάλυση_48ee4b1b.add_argument('--fetch', help='εκτελώ_εντολή 없이 호환 배포 파일을 내려받아 검사·αποθηκεύω_τιμή')
+    ανάλυση_48ee4b1b.add_argument('--fetch', help='εκτελώ_εντολή 없이 호환 Κατανομή 파일을 내려받아 검사·αποθηκεύω_τιμή')
     Παράμετροι = ανάλυση_48ee4b1b.parse_args()
     if Παράμετροι.fetch:
         δεδομένα = πακέτο_αποθετήριο(Παράμετροι.cache, Παράμετροι.offline).Προετοίμασε(Παράμετροι.fetch)
-        print('πακέτο Προετοίμασε 완료:', Παράμετροι.fetch, len(δεδομένα), '바이트')
+        print('πακέτο Προετοίμασε 완료:', Παράμετροι.fetch, len(δεδομένα), 'μπάιτ')
         return
     with 꾸러미중계(Παράμετροι.port, Παράμετροι.cache, Παράμετροι.offline) as 중계:
         print('πακέτο 중계: 127.0.0.1:' + str(중계.αριθμός_θύρας), flush=True)

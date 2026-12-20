@@ -3,7 +3,7 @@ package Հայաստան.JArmOS.միջուկ;
 
 import Հայաստան.JArmOS.기억공간.Հիշողություն_կառավարիչ;
 import Հայաստան.JArmOS.기억공간.էջ_կառավարիչ;
-import Հայաստան.JArmOS.입력.입력관리자;
+import Հայաստան.JArmOS.Մուտք.입력관리자;
 import Հայաստան.JArmOS.작업.Ընթացք_արժեք;
 import Հայաստան.JArmOS.작업.Ծրագրող;
 import Հայաստան.JArmOS.체계호출.체계호출;

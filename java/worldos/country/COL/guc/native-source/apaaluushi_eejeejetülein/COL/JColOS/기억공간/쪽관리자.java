@@ -62,11 +62,11 @@ public final class 쪽관리자 {
         대상.atijaaya[Math.floorMod(ejepüsee_mepettujusalü, 쪽크기)] = ajutuu;
     }
 
-    public void 범위개인쓰기(ejepüsee_WAARAKATAJÜLÜ 공간, int achuwalaa_ejepüsee, int 크기) {
-        if (크기 < 0) {
+    public void 범위개인쓰기(ejepüsee_WAARAKATAJÜLÜ 공간, int achuwalaa_ejepüsee, int Ajaꞌapüin) {
+        if (Ajaꞌapüin < 0) {
             throw new IllegalArgumentException("크기가 음수입니다.");
         }
-        int ajattiraa_ejepüsee = Math.addExact(achuwalaa_ejepüsee, 크기);
+        int ajattiraa_ejepüsee = Math.addExact(achuwalaa_ejepüsee, Ajaꞌapüin);
         for (int ejepüsee = achuwalaa_ejepüsee; ejepüsee < ajattiraa_ejepüsee; ejepüsee = (쪽번호(ejepüsee) + 1) * 쪽크기) {
             int ee_iyatialujuna = 쪽번호(ejepüsee);
             ee_iyalaaya_ajutuu 대상 = 쪽찾기(공간, ejepüsee);

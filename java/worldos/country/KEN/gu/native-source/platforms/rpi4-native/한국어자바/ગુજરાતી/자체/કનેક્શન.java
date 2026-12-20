@@ -11,7 +11,7 @@ public final class કનેક્શન {
         } catch (java.io.IOException ભૂલ) { throw 예외변환.ઇનપુટ_આઉટપુટ(ભૂલ); }
         catch (RuntimeException ભૂલ) { throw 예외변환.અમલ_કરો_આદેશ(ભૂલ); }
     }
-    public 입력흐름 입력() throws 입출력예외 {
+    public 입력흐름 ઈનપુટ() throws 입출력예외 {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException ભૂલ) { throw 예외변환.ઇનપુટ_આઉટપુટ(ભૂલ); }
         catch (RuntimeException ભૂલ) { throw 예외변환.અમલ_કરો_આદેશ(ભૂલ); }
@@ -21,15 +21,15 @@ public final class કનેક્શન {
         } catch (java.io.IOException ભૂલ) { throw 예외변환.ઇનપુટ_આઉટપુટ(ભૂલ); }
         catch (RuntimeException ભૂલ) { throw 예외변환.અમલ_કરો_આદેશ(ભૂલ); }
     }
-    public void 대기시간(int 밀리초) throws 입출력예외 {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void 대기시간(int મિલિસેકન્ડ) throws 입출력예외 {
+        try { 표준연결.setSoTimeout(મિલિસેકન્ડ);
         } catch (java.io.IOException ભૂલ) { throw 예외변환.ઇનપુટ_આઉટપુટ(ભૂલ); }
         catch (RuntimeException ભૂલ) { throw 예외변환.અમલ_કરો_આદેશ(ભૂલ); }
     }
     public int પોર્ટ_નંબર() { return 표준연결.getPort(); }
     public int સ્થાનિક_પોર્ટ_નંબર() { return 표준연결.getLocalPort(); }
     public boolean 닫힘() { return 표준연결.isClosed(); }
-    public boolean 연결됨() { return 표준연결.isConnected(); }
+    public boolean જોડાયેલ() { return 표준연결.isConnected(); }
     public void બંધ_કરો() throws 입출력예외 {
         try { 표준연결.close();
         } catch (java.io.IOException ભૂલ) { throw 예외변환.ઇનપુટ_આઉટપુટ(ભૂલ); }

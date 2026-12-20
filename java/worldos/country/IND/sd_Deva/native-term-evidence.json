@@ -38,5 +38,233 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "결과": "फलु",
+      "둘": "ॿ",
+      "색": "रंगु",
+      "언어": "ॿोली",
+      "이름": "नालो",
+      "정보": "ॼाण",
+      "초": "सेकिंडु",
+      "하나": "हिकु",
+      "test_언어": "test_ॿोली",
+      "서식": "स्वरूपण",
+      "시간": "वेळ",
+      "열": "स्तंभ",
+      "자바": "Java",
+      "파이썬": "Python",
+      "파일": "धारिका"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "결과": [
+      "फलु",
+      "wikt-native/Sindhi",
+      {
+        "entry_language": "Sindhi",
+        "form": "𑀨𑀮",
+        "language": "pra",
+        "relation": "inherited"
+      }
+    ],
+    "둘": [
+      "ॿ",
+      "wikt-native/Sindhi",
+      {
+        "entry_language": "Sindhi",
+        "form": "द्व",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "색": [
+      "रंगु",
+      "wikt-native/Sindhi",
+      {
+        "entry_language": "Sindhi",
+        "form": "𑀭𑀁𑀕",
+        "language": "pra",
+        "relation": "inherited"
+      }
+    ],
+    "서식": [
+      "स्वरूपण",
+      "ui/libreoffice/f4c128db3797c81e"
+    ],
+    "시간": [
+      "वेळ",
+      "ui/libreoffice/846f077ab3f8a218"
+    ],
+    "언어": [
+      "ॿोली",
+      "wikt-native/Sindhi"
+    ],
+    "열": [
+      "स्तंभ",
+      "ui/libreoffice/3483f1f079c133ee"
+    ],
+    "이름": [
+      "नालो",
+      "wikt-native/Sindhi",
+      {
+        "entry_language": "Sindhi",
+        "form": "नामन्",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정보": [
+      "ॼाण",
+      "wikt-native/Sindhi"
+    ],
+    "초": [
+      "सेकिंडु",
+      "cldr/date-field-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일": [
+      "धारिका",
+      "ui/libreoffice/9884446ef5d1e876"
+    ],
+    "하나": [
+      "हिकु",
+      "wikt-native/Sindhi",
+      {
+        "entry_language": "Sindhi",
+        "form": "एक्क",
+        "language": "inc-apa",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Sindhi/फलु": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%AB%E0%A4%B2%E0%A5%81#Sindhi",
+      "language": "sd_Deva"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Sindhi/ॿ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A5%BF#Sindhi",
+      "language": "sd_Deva"
+    },
+    "wikt-native/Sindhi/रंगु": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%B0%E0%A4%82%E0%A4%97%E0%A5%81#Sindhi",
+      "language": "sd_Deva"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/f4c128db3797c81e": {
+      "component": "sc",
+      "context": "SC_OPCODE_TEXT",
+      "korean": "서식",
+      "msgid": "Format",
+      "roles": [
+        "서식"
+      ]
+    },
+    "ui/libreoffice/846f077ab3f8a218": {
+      "component": "sc",
+      "context": "SC_OPCODE_STYLE",
+      "korean": "시간",
+      "msgid": "Time",
+      "roles": [
+        "시간"
+      ]
+    },
+    "wikt-native/Sindhi/ॿोली": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A5%BF%E0%A5%8B%E0%A4%B2%E0%A5%80#Sindhi",
+      "language": "sd_Deva"
+    },
+    "ui/libreoffice/3483f1f079c133ee": {
+      "component": "sc",
+      "context": "managenamesdialog|treeviewcolumn1",
+      "korean": "열",
+      "msgid": "column",
+      "roles": [
+        "열"
+      ]
+    },
+    "wikt-native/Sindhi/नालो": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%A8%E0%A4%BE%E0%A4%B2%E0%A5%8B#Sindhi",
+      "language": "sd_Deva"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Sindhi/ॼाण": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A5%BC%E0%A4%BE%E0%A4%A3#Sindhi",
+      "language": "sd_Deva"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "ui/libreoffice/9884446ef5d1e876": {
+      "component": "sc",
+      "context": "notebookbar_groups|filegrouplabel",
+      "korean": "파일",
+      "msgid": "File",
+      "roles": [
+        "파일"
+      ]
+    },
+    "wikt-native/Sindhi/हिकु": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%B9%E0%A4%BF%E0%A4%95%E0%A5%81#Sindhi",
+      "language": "sd_Deva"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_ॿोली",
+      "subject_role": "언어",
+      "attestation": [
+        "ॿोली",
+        "wikt-native/Sindhi"
+      ],
+      "sources": {
+        "wikt-native/Sindhi/ॿोली": {
+          "url": "https://en.wiktionary.org/wiki/%E0%A5%BF%E0%A5%8B%E0%A4%B2%E0%A5%80#Sindhi",
+          "language": "sd_Deva"
+        }
+      }
+    }
   }
 }

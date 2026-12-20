@@ -16,7 +16,7 @@ from 예제되돌림서버 import 되돌림서버
 from ýerine_ýetir_buýruk import 기준
 
 
-def test_언어(Dil,되돌림서버항목,결과자료):
+def test_Dil(Dil,되돌림서버항목,결과자료):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));파일전송접속번호=임시자원.getsockname()[1]
     Proses=subprocess.Popen(['python3',str(기준/'Gurallar/ýerine_ýetir_buýruk.py'),'--desktop','--network','--port','0','--ftp-port',str(파일전송접속번호)],
@@ -107,13 +107,13 @@ def test_언어(Dil,되돌림서버항목,결과자료):
         elif Dil=='c':
             for Ad,전달값,예상결과 in [('출력','', 'C 출력: 안녕하세요 😀'),('Faýl','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.전문접속번호),'C 네트워크 barla: UDP 한글')]:
-                ýerine_ýetir_buýruk('cc '+Ad+'예제.c -o ýerine_ýetir_buýruk','Compiled native ARM64 ELF:')
+                ýerine_ýetir_buýruk('cc '+Ad+'mysal.c -o ýerine_ýetir_buýruk','Compiled native ARM64 ELF:')
                 ýerine_ýetir_buýruk('./ýerine_ýetir_buýruk'+전달값,예상결과)
             ýerine_ýetir_buýruk('cc 그래픽예제.c -o ýerine_ýetir_buýruk','Compiled native ARM64 ELF:');그림명령='./ýerine_ýetir_buýruk'
         else:
             for Ad,전달값,예상결과 in [('출력','','PYTHON 출력: 안녕하세요 😀'),('Faýl','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.전문접속번호),'PYTHON 네트워크 barla: UDP 한글')]:
-                ýerine_ýetir_buýruk('python '+Ad+'예제.py'+전달값,예상결과)
+                ýerine_ýetir_buýruk('python '+Ad+'mysal.py'+전달값,예상결과)
             그림명령='python 그래픽예제.py'
         başlat_çyzgy=başlat_Süýşüriş(그림명령)
         Metin=수신하기('그림을 확인한 Yza_baha Enter를 누르세요.\r\n'.encode(),başlat_çyzgy)
@@ -130,7 +130,7 @@ def test_언어(Dil,되돌림서버항목,결과자료):
         assert 'exit 0' in 수신하기(b'jkoros-native> ',başlat_çyzgy)
         if Dil=='java':
             başlat_penjire=başlat_Süýşüriş('java 창예제')
-            수신하기('GUI 예제 Taýýarla: 창예제'.encode(),başlat_penjire)
+            수신하기('GUI mysal Taýýarla: 창예제'.encode(),başlat_penjire)
             def bas_baha(가로,세로):
                 for düwme in (1,0):müşderi.sendall(struct.pack('>BBHH',5,düwme,가로,세로))
             time.sleep(.3)
@@ -176,7 +176,7 @@ def Bitir():
     try:
         with 되돌림서버() as 되돌림서버항목:
             for Dil in ('java','c','python'):
-                test_언어(Dil,되돌림서버항목,결과자료);barlag_hasabat['languages'].append(Dil)
+                test_Dil(Dil,되돌림서버항목,결과자료);barlag_hasabat['languages'].append(Dil)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert 되돌림서버항목.수신됨==[(kategoriýa_baha,maglumat.encode()) for kategoriýa_baha,maglumat in 예상결과],되돌림서버항목.수신됨
             barlag_hasabat['host_network_payloads']=[{'protocol':kategoriýa_baha,'text':maglumat.decode()} for kategoriýa_baha,maglumat in 되돌림서버항목.수신됨]

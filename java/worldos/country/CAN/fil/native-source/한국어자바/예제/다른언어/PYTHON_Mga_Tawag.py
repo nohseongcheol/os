@@ -21,5 +21,5 @@ if __name__ == '__main__':
     인수해석.add_argument('--classes', type=Path, default=Path(__file__).resolve().parent / 'classes')
     인수해석.add_argument('--text', default='한글 😀')
     인수 = 인수해석.parse_args()
-    print('Python → 한국어.자바.문자.character_code_COUNT:',
+    print('Python → 한국어.Java.문자.character_code_COUNT:',
           character_code_COUNT(인수.text, 인수.jar, 인수.classes))

@@ -19,7 +19,7 @@ import Česko.JCzeOS.síť_Štos.síť_Nástroje;
 import Česko.JCzeOS.síť_Štos.síťová_vrstva;
 import Česko.JCzeOS.mobilní_HODNOTA.Hodiny;
 import Česko.JCzeOS.popisovač_položka.úkol_Stav_segment;
-import Česko.JCzeOS.화면.znak_displej;
+import Česko.JCzeOS.obrazovka.znak_displej;
 import Česko.JCzeOS.systém_souborů.primární_oddíl_tabulka;
 
 public final class 전체시험 {
@@ -98,7 +98,7 @@ public final class 전체시험 {
         ověřit(호출.접근가능("zkoušky", 1) == -13, "Provést_příkaz oprávnění_HODNOTA odmítnout_HODNOTA");
         ověřit(호출.ID_uživatele() == 0 && 호출.ID_skupiny() == 0, "사용자와 무리 identifikátor_HODNOTA");
         ověřit("/".equals(호출.dobrá_Seznam_úkolů(2)) && 호출.SWITCH_Seznam_úkolů("/") == 0, "dobrá_zboží 작업 položka_Seznam");
-        ověřit(호출.informační_systémy_Terminál(nadřazený_HODNOTA, 1), "표준 výstupní_pozice 단말");
+        ověřit(호출.informační_systémy_Terminál(nadřazený_HODNOTA, 1), "표준 výstupní_pozice terminál");
         ověřit("JCzeOS".equals(호출.Systém_Podrobnosti().Systém_název()), "operační_systém_HODNOTA Informace_o_systému");
     }
 
@@ -207,9 +207,9 @@ public final class 전체시험 {
     }
 
     private static void 화면과시계시험() {
-        znak_displej 화면 = new znak_displej();
-        화면.výstupní_pozice("가나\n다");
-        ověřit(화면.문자(0, 0) == '가' && 화면.문자(0, 1) == '다', "문자 화면 výstupní_pozice");
+        znak_displej obrazovka = new znak_displej();
+        obrazovka.výstupní_pozice("가나\n다");
+        ověřit(obrazovka.문자(0, 0) == '가' && obrazovka.문자(0, 1) == '다', "문자 obrazovka výstupní_pozice");
         Hodiny Hodiny = new Hodiny(100);
         for (int INDEX = 0; INDEX < 10; INDEX++) {
             Hodiny.틱();

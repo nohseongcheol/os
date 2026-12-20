@@ -21,15 +21,15 @@ public class 자체빌드시험 {
         long 수 = 0x123456789abcdef0L;
         if (Long.reverseBytes(Long.reverseBytes(수)) != 수 || Math.sqrt(81.0) != 9.0)
             throw new AssertionError("numeric");
-        try (ServerSocket 서버 = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
+        try (ServerSocket ເຊີຟເວີ = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Throwable[] ຂໍ້ຜິດພາດ = new Throwable[1];
             Thread 작업 = new Thread(() -> {
-                try (Socket ເຊື່ອມຕໍ່ = new Socket(InetAddress.getLoopbackAddress(), 서버.getLocalPort())) {
+                try (Socket ເຊື່ອມຕໍ່ = new Socket(InetAddress.getLoopbackAddress(), ເຊີຟເວີ.getLocalPort())) {
                     new DataOutputStream(ເຊື່ອມຕໍ່.getOutputStream()).writeUTF("한글 소켓");
                 } catch (Throwable e) { ຂໍ້ຜິດພາດ[0] = e; }
             });
-            서버.setSoTimeout(10000); 작업.start();
-            try (Socket 받은연결 = 서버.accept()) {
+            ເຊີຟເວີ.setSoTimeout(10000); 작업.start();
+            try (Socket 받은연결 = ເຊີຟເວີ.accept()) {
                 받은연결.setSoTimeout(10000);
                 if (!new DataInputStream(받은연결.getInputStream()).readUTF().equals("한글 소켓"))
                     throw new AssertionError("socket");

@@ -23,13 +23,13 @@ def 묶기():
         if len(берилмелер) > 2 * 1024 * 1024:
             талдоо_маани.error('аткаруу_буйрук 파일이 너무 큼')
         항목들.append((Аты.encode(), берилмелер))
-    결과 = bytearray(8 + 24 * len(항목들))
-    struct.pack_into('<II', 결과, 0, 0x50414b4a, len(항목들))
+    натыйжа = bytearray(8 + 24 * len(항목들))
+    struct.pack_into('<II', натыйжа, 0, 0x50414b4a, len(항목들))
     for индекс, (Аты, берилмелер) in enumerate(항목들):
-        결과.extend(bytes((-len(결과)) % 16))
-        struct.pack_into('<16sII', 결과, 8 + индекс * 24, Аты, len(결과), len(берилмелер))
-        결과.extend(берилмелер)
-    Path(인자.o).write_bytes(결과)
+        натыйжа.extend(bytes((-len(натыйжа)) % 16))
+        struct.pack_into('<16sII', натыйжа, 8 + индекс * 24, Аты, len(натыйжа), len(берилмелер))
+        натыйжа.extend(берилмелер)
+    Path(인자.o).write_bytes(натыйжа)
 
 if __name__ == '__main__':
     묶기()

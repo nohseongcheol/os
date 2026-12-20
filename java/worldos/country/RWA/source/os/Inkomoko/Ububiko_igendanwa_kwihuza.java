@@ -7,8 +7,8 @@ public final class Ububiko_igendanwa_kwihuza {
         for (int umugerekashakiro = 0; umugerekashakiro < 4; umugerekashakiro++) igendanwa_agaciro.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int ihuriro = igendanwa_agaciro.밀리초();
-        while (igendanwa_agaciro.밀리초() - ihuriro < 500) {
+        int ihuriro = igendanwa_agaciro.milisegonda();
+        while (igendanwa_agaciro.milisegonda() - ihuriro < 500) {
             int imimerere_agaciro = igendanwa_agaciro.입출력바이트읽기(0x1f7);
             if (imimerere_agaciro == 0 || imimerere_agaciro == 255) return -19;
             if ((imimerere_agaciro & 128) == 0) {
@@ -23,8 +23,8 @@ public final class Ububiko_igendanwa_kwihuza {
         if (igice_agaciro < 0 || igice_agaciro >= 2048) return -22;
         igendanwa_agaciro.입출력바이트쓰기(0x3f6, 2); // polling; IDE IRQ 사용 안 함
         igendanwa_agaciro.입출력바이트쓰기(0x1f6, 0xe0); 잠깐기다리기();
-        int 결과 = 준비기다리기(false);
-        if (결과 < 0) return 결과;
+        int Igisubizo = 준비기다리기(false);
+        if (Igisubizo < 0) return Igisubizo;
         igendanwa_agaciro.입출력바이트쓰기(0x1f2, 1);
         igendanwa_agaciro.입출력바이트쓰기(0x1f3, igice_agaciro & 255);
         igendanwa_agaciro.입출력바이트쓰기(0x1f4, (igice_agaciro >>> 8) & 255);
@@ -33,8 +33,8 @@ public final class Ububiko_igendanwa_kwihuza {
         return 준비기다리기(true);
     }
     static int 읽기(int igice_agaciro) {
-        int 결과 = 요청(igice_agaciro, 0x20);
-        if (결과 < 0) return 결과;
+        int Igisubizo = 요청(igice_agaciro, 0x20);
+        if (Igisubizo < 0) return Igisubizo;
         for (int umugerekashakiro = 0; umugerekashakiro < 256; umugerekashakiro++) {
             int agaciro = igendanwa_agaciro.입출력짧은수읽기(0x1f0);
             igice_amakurushingiro[umugerekashakiro * 2] = agaciro & 255; igice_amakurushingiro[umugerekashakiro * 2 + 1] = agaciro >>> 8;
@@ -43,8 +43,8 @@ public final class Ububiko_igendanwa_kwihuza {
     }
     static int kwandika(int igice_agaciro) {
         if (!사용가능 || igice_agaciro < 1 || igice_agaciro > 518) return -19;
-        int 결과 = 요청(igice_agaciro, 0x30);
-        if (결과 < 0) return 결과;
+        int Igisubizo = 요청(igice_agaciro, 0x30);
+        if (Igisubizo < 0) return Igisubizo;
         for (int umugerekashakiro = 0; umugerekashakiro < 256; umugerekashakiro++)
             igendanwa_agaciro.입출력짧은수쓰기(0x1f0, igice_amakurushingiro[umugerekashakiro * 2] | igice_amakurushingiro[umugerekashakiro * 2 + 1] << 8);
         잠깐기다리기(); return 준비기다리기(false);
@@ -54,10 +54,10 @@ public final class Ububiko_igendanwa_kwihuza {
         igendanwa_agaciro.입출력바이트쓰기(0x1f7, 0xe7); 잠깐기다리기();
         return 준비기다리기(false);
     }
-    static int gusesengura_umubare_wuzuye(int 위치) {
-        return igice_amakurushingiro[위치] | igice_amakurushingiro[위치 + 1] << 8 | igice_amakurushingiro[위치 + 2] << 16 | igice_amakurushingiro[위치 + 3] << 24;
+    static int gusesengura_umubare_wuzuye(int umwanya) {
+        return igice_amakurushingiro[umwanya] | igice_amakurushingiro[umwanya + 1] << 8 | igice_amakurushingiro[umwanya + 2] << 16 | igice_amakurushingiro[umwanya + 3] << 24;
     }
-    static void kwandika_umubare_wuzuye_agaciro(int 위치, int agaciro) {
-        for (int umugerekashakiro = 0; umugerekashakiro < 4; umugerekashakiro++) igice_amakurushingiro[위치 + umugerekashakiro] = (agaciro >>> (umugerekashakiro * 8)) & 255;
+    static void kwandika_umubare_wuzuye_agaciro(int umwanya, int agaciro) {
+        for (int umugerekashakiro = 0; umugerekashakiro < 4; umugerekashakiro++) igice_amakurushingiro[umwanya + umugerekashakiro] = (agaciro >>> (umugerekashakiro * 8)) & 255;
     }
 }

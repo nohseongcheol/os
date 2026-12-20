@@ -16,7 +16,7 @@ from 예제되돌림서버 import 되돌림서버
 from gudanar_Umarni import 기준
 
 
-def test_언어(yare,되돌림서버항목,결과자료):
+def test_harshe(yare,되돌림서버항목,결과자료):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));Fayil_Gusar_da_lambar_kafa=임시자원.getsockname()[1]
     haryar_aikin_na_ura=subprocess.Popen(['python3',str(기준/'Kaya/gudanar_Umarni.py'),'--desktop','--network','--port','0','--ftp-port',str(Fayil_Gusar_da_lambar_kafa)],
@@ -176,7 +176,7 @@ def Tafiyar_da():
     try:
         with 되돌림서버() as 되돌림서버항목:
             for yare in ('java','c','python'):
-                test_언어(yare,되돌림서버항목,결과자료);amincewa_Rahoto['languages'].append(yare)
+                test_harshe(yare,되돌림서버항목,결과자료);amincewa_Rahoto['languages'].append(yare)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert 되돌림서버항목.수신됨==[(ɓangare_Daraja,Tarin_bayani.encode()) for ɓangare_Daraja,Tarin_bayani in 예상결과],되돌림서버항목.수신됨
             amincewa_Rahoto['host_network_payloads']=[{'protocol':ɓangare_Daraja,'text':Tarin_bayani.decode()} for ɓangare_Daraja,Tarin_bayani in 되돌림서버항목.수신됨]

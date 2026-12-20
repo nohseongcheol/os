@@ -13,7 +13,7 @@ public final class 기억파일 {
     static int[] 참조수 = new int[파일수];
     static int[] 사용 = new int[16];
     static int[] 대상 = new int[16];
-    static int[] 위치 = new int[16];
+    static int[] baab = new int[16];
     static int[] 방식 = new int[16];
     static int[] 경로 = new int[64];
     static int 경로길이;
@@ -61,7 +61,7 @@ public final class 기억파일 {
             길이[파일] = 0;
         }
         if ((플래그 & 0x200) != 0) 길이[파일] = 0;
-        사용[서술자] = 1; 대상[서술자] = 파일; 위치[서술자] = 0; 방식[서술자] = 플래그;
+        사용[서술자] = 1; 대상[서술자] = 파일; baab[서술자] = 0; 방식[서술자] = 플래그;
         참조수[파일]++;
         return 서술자 + 3;
     }
@@ -72,27 +72,27 @@ public final class 기억파일 {
         int 칸 = 확인(서술자);
         if (칸 < 0 || (방식[칸] & 3) == 1) return -9;
         int 파일 = 대상[칸];
-        if (위치[칸] >= 길이[파일]) return 256; // EOF와 실제 0x00..0xff 구별
-        return 자료읽기(파일, 위치[칸]++);
+        if (baab[칸] >= 길이[파일]) return 256; // EOF와 실제 0x00..0xff 구별
+        return 자료읽기(파일, baab[칸]++);
     }
     public static int 쓰기(int 서술자, int 값) {
         int 칸 = 확인(서술자);
         if (칸 < 0 || (방식[칸] & 3) == 0) return -9;
         int 파일 = 대상[칸];
-        if ((방식[칸] & 0x400) != 0) 위치[칸] = 길이[파일];
-        if (위치[칸] >= 16384) return -28;
-        while (길이[파일] < 위치[칸]) 자료쓰기(파일, 길이[파일]++, 0);
-        자료쓰기(파일, 위치[칸]++, 값);
-        if (길이[파일] < 위치[칸]) 길이[파일] = 위치[칸];
+        if ((방식[칸] & 0x400) != 0) baab[칸] = 길이[파일];
+        if (baab[칸] >= 16384) return -28;
+        while (길이[파일] < baab[칸]) 자료쓰기(파일, 길이[파일]++, 0);
+        자료쓰기(파일, baab[칸]++, 값);
+        if (길이[파일] < baab[칸]) 길이[파일] = baab[칸];
         return 1;
     }
     public static int 옮기기(int 서술자, int 거리, int 기준) {
         int 칸 = 확인(서술자);
         if (칸 < 0) return -9;
         if (기준 < 0 || 기준 > 2 || 거리 < -16384 || 거리 > 16384) return -22;
-        int 새위치 = 거리 + (기준 == 0 ? 0 : 기준 == 1 ? 위치[칸] : 길이[대상[칸]]);
+        int 새위치 = 거리 + (기준 == 0 ? 0 : 기준 == 1 ? baab[칸] : 길이[대상[칸]]);
         if (새위치 < 0 || 새위치 > 16384) return -22;
-        위치[칸] = 새위치; return 새위치;
+        baab[칸] = 새위치; return 새위치;
     }
     public static int 닫기(int 서술자) {
         int 칸 = 확인(서술자);

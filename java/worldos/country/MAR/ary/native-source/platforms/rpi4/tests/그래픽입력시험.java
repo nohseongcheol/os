@@ -25,8 +25,8 @@ public class 그래픽입력시험 {
                                     동기화.waitForIdle();
                                     Thread.sleep(500);
                                     System.out.println("JKOROS_GREETING_VISIBLE");
-                                } catch (Exception 오류) {
-                                    throw new RuntimeException(오류);
+                                } catch (Exception غلط) {
+                                    throw new RuntimeException(غلط);
                                 }
                             }).start();
                             return;
@@ -34,8 +34,8 @@ public class 그래픽입력시험 {
                     }
                     throw new AssertionError("인사 창이 표시되지 않았습니다");
                 });
-            } catch (Exception 오류) {
-                throw new RuntimeException(오류);
+            } catch (Exception غلط) {
+                throw new RuntimeException(غلط);
             }
         }
     }
@@ -59,9 +59,9 @@ public class 그래픽입력시험 {
             창.setVisible(true);
             창.toFront();
             Timer 준비 = new Timer(750, 사건 -> {
-                Point 위치 = 단추.getLocationOnScreen();
-                System.out.println("JKOROS_GUI_READY " + (위치.x + 단추.getWidth() / 2)
-                        + " " + (위치.y + 단추.getHeight() / 2));
+                Point بلاصة = 단추.getLocationOnScreen();
+                System.out.println("JKOROS_GUI_READY " + (بلاصة.x + 단추.getWidth() / 2)
+                        + " " + (بلاصة.y + 단추.getHeight() / 2));
             });
             준비.setRepeats(false);
             준비.start();

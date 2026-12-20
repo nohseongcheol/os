@@ -92,15 +92,15 @@ static void 동기화(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 #endif
 }
-static void 캐시정리(void *자료, unsigned 길이, int 받기) {
+static void 캐시정리(void *자료, unsigned laʼbu, int 받기) {
 #ifndef JKOROS_GENET_TEST
-    uintptr_t 끝 = (uintptr_t)자료 + 길이;
+    uintptr_t 끝 = (uintptr_t)자료 + laʼbu;
     for (uintptr_t 주소 = (uintptr_t)자료 & ~(uintptr_t)63; 주소 < 끝; 주소 += 64) {
         if (받기) __asm__ volatile("dc ivac, %0" :: "r"(주소) : "memory");
         else __asm__ volatile("dc cvac, %0" :: "r"(주소) : "memory");
     }
 #else
-    (void)자료; (void)길이; (void)받기;
+    (void)자료; (void)laʼbu; (void)받기;
 #endif
     동기화();
 }
@@ -237,11 +237,11 @@ void 유선망살피기(struct netif *장치) {
         int 속도 = 방식 == 7 ? 1000 : 방식 == 5 ? 100 : 방식 == 2 ? 10 : 0;
         유선.속도 = 상태 >= 0 && (상태 & BRGPHY_BMSR_LINK) ? 속도 : 0;
         if (유선.속도) {
-            uint32_t 설정 = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
-            설정 &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
-            유선저장기(GENET_EXT_RGMII_OOB_CTRL) = 설정 | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
-            설정 = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = 설정 | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            uint32_t Panngatorang = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
+            Panngatorang &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
+            유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Panngatorang | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
+            Panngatorang = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
+            유선저장기(GENET_UMAC_CMD) = Panngatorang | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(장치)) netif_set_link_up(장치);
         } else if (netif_is_link_up(장치)) netif_set_link_down(장치);
     }
@@ -252,16 +252,16 @@ void 유선망살피기(struct netif *장치) {
         unsigned 자리 = 유선.소비 % 고리개수;
         동기화();
         uint32_t 상태 = 유선저장기(GENET_RX_DESC_STATUS(자리));
-        unsigned 길이 = (상태 & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
+        unsigned laʼbu = (상태 & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
         uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((상태 & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || 길이 < 16 || 길이 > 1538) 유선.집계[4]++;
+        if ((상태 & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || laʼbu < 16 || laʼbu > 1538) 유선.집계[4]++;
         else {
-            캐시정리(유선.받기[자리], 길이, 1);
-            struct pbuf *자료 = pbuf_alloc(PBUF_RAW, 길이 - 2, PBUF_POOL);
+            캐시정리(유선.받기[자리], laʼbu, 1);
+            struct pbuf *자료 = pbuf_alloc(PBUF_RAW, laʼbu - 2, PBUF_POOL);
             if (!자료) 유선.집계[4]++;
-            else if (pbuf_take(자료, 유선.받기[자리] + 2, 길이 - 2) != ERR_OK || 장치->input(자료, 장치) != ERR_OK) {
+            else if (pbuf_take(자료, 유선.받기[자리] + 2, laʼbu - 2) != ERR_OK || 장치->input(자료, 장치) != ERR_OK) {
                 pbuf_free(자료); 유선.집계[4]++;
-            } else { 유선.집계[0]++; 유선.집계[1] += 길이 - 2; }
+            } else { 유선.집계[0]++; 유선.집계[1] += laʼbu - 2; }
         }
         받는주소(자리); 동기화(); 유선.소비++;
         유선저장기(GENET_RX_DMA_CONS_INDEX(고리번호)) = 유선.소비;

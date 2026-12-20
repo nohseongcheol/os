@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배포 묶음에서 libassh/TinyCC를 교체하고 자체 커널을 다시 연결한다."""
+"""განაწილება 묶음에서 libassh/TinyCC를 교체하고 자체 커널을 다시 연결한다."""
 import argparse
 import hashlib
 import json
@@ -19,10 +19,10 @@ def შესრულება_ბრძანება(სიტყვებ�
 def გაშვება():
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 გადამოწმება')
-    해석기.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
+    해석기.add_argument('--libassh-archive', type=Path, help='별도로 შეცვლა·컴파일한 libassh.a 사용')
     해석기.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     해석기.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
-    인수 = 해석기.parse_args()
+    არგუმენტები = 해석기.parse_args()
     명세 = json.loads((პროეცირება_ფესვი / 'relink.json').read_text())
     აწყობა_სისტემა = პროეცირება_ფესვი / 'build'
     새묶음 = აწყობა_სისტემა / 'relinked'
@@ -32,8 +32,8 @@ def გაშვება():
     არქივი_ხელსაწყო = os.environ.get('ARM64_AR', 'aarch64-linux-gnu-ar')
     დისტანციური_პარამეტრები = json.loads((აწყობა_სისტემა / 'remote/libassh-build.json').read_text())
     პარამეტრები = დისტანციური_პარამეტრები['flags']
-    if 인수.libassh_archive:
-        უსაფრთხოება_შეკვრა = 인수.libassh_archive.resolve()
+    if არგუმენტები.libassh_archive:
+        უსაფრთხოება_შეკვრა = არგუმენტები.libassh_archive.resolve()
     else:
         목적들 = []
         포함 = ['-I', პროეცირება_ფესვი / 'დისტანციური_მნიშვნელობა', '-I', პროეცირება_ფესვი / 'vendor/libassh/src', '-isystem', '/usr/include/newlib']
@@ -47,18 +47,18 @@ def გაშვება():
             임시묶음 = Path(임시) / 'libassh.a'
             შესრულება_ბრძანება([არქივი_ხელსაწყო, 'rcs', 임시묶음] + 목적들)
             임시묶음.replace(უსაფრთხოება_შეკვრა)
-    if 인수.tinycc:
-        if not 인수.sdk:
+    if არგუმენტები.tinycc:
+        if not არგუმენტები.sdk:
             해석기.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = 인수.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        განვითარება = არგუმენტები.sdk.resolve()
+        산술 = sorted((განვითარება / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (განვითარება / 'usr/include/stdio.h').is_file():
             해석기.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [მონიშნული_ობიექტი_მნიშვნელობა for მონიშნული_ობიექტი_მნიშვნელობა in პარამეტრები if მონიშნული_ობიექტი_მნიშვნელობა != '-mgeneral-regs-only']
         მიმართულება_მნიშვნელობა = 새묶음 / '번역기.o'
         შესრულება_ბრძანება([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', პროეცირება_ფესვი / '시언어번역기', '-I', პროეცირება_ფესვი / 'vendor/tinycc', '-I', პროეცირება_ფესვი / 'მომხმარებელი',
-             '-I', აწყობა_სისტემა / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', პროეცირება_ფესვი / '시언어번역기/번역기.c', '-o', მიმართულება_მნიშვნელობა])
+             '-I', აწყობა_სისტემა / 'ccompiler', '-isystem', განვითარება / 'usr/include', '-c', პროეცირება_ფესვი / '시언어번역기/번역기.c', '-o', მიმართულება_მნიშვნელობა])
         შესრულება_ბრძანება([მაერთებელი, '--gc-sections', '-T', პროეცირება_ფესვი / 'მომხმარებელი/ბმული_განლაგება.ld', '-z', 'max-page-size=4096',
              '-o', აწყობა_სისტემა / 'user/cc.elf', აწყობა_სისტემა / 'user/start.o', აწყობა_სისტემა / 'user/runtime.o', მიმართულება_მნიშვნელობა] +
              [აწყობა_სისტემა / 'ccompiler' / (სახელი + '.o') for სახელი in ('საერთო_ენობრივი_გარემო_მხარდაჭერა', 'გაშვება', '미리번역', 'დაბრუნება_ხიდი')] +
@@ -73,7 +73,7 @@ def გაშვება():
          [უსაფრთხოება_შეკვრა if გეზი == 'objects/libassh.a' else პროეცირება_ფესვი / გეზი for გეზი in 명세['libraries']] + ['--end-group'])
     შესრულება_ბრძანება([os.environ.get('ARM64_OBJCOPY', 'aarch64-linux-gnu-objcopy'), '-O', 'binary', 새묶음 / 'kernel.elf', 새묶음 / 'kernel8.img'])
     ჰეში_ფაილი = hashlib.sha256((새묶음 / 'kernel8.img').read_bytes()).hexdigest()
-    if 인수.verify and ჰეში_ფაილი != 명세['kernel_sha256']:
+    if არგუმენტები.verify and ჰეში_ფაილი != 명세['kernel_sha256']:
         raise SystemExit('재연결 결과가 원본과 다릅니다. 의도적으로 라이브러리를 수정했다면 --verify 없이 실행하세요. SHA256=' + ჰეში_ფაილი)
     print('RELINK PASS', ჰეში_ფაილი, 새묶음 / 'kernel8.img')
 

@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** statik_VALUE IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** statik_VALUE IPv4/ARP/UDP. Maksimum 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class rrjet_Stivë {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int rrjet_maskë = 0xffffff00; /* ip.conf:NETMASK */
@@ -140,9 +140,9 @@ public final class rrjet_Stivë {
         int Tjetër_njësi = (email & rrjet_maskë) == (내주소 & rrjet_maskë) ? email : portëkalimi_VALUE;
         if (Tjetër_njësi == 찾은주소) return 0;
         찾을주소 = Tjetër_njësi;
-        int Ekzekuto = pajisje_VALUE.밀리초(), 다음요청 = Ekzekuto;
-        while (pajisje_VALUE.밀리초() - Ekzekuto < 1000) {
-            if (pajisje_VALUE.밀리초() - 다음요청 >= 0) { 주소요청(Tjetër_njësi); 다음요청 += 300; }
+        int Ekzekuto = pajisje_VALUE.milisekondë(), 다음요청 = Ekzekuto;
+        while (pajisje_VALUE.milisekondë() - Ekzekuto < 1000) {
+            if (pajisje_VALUE.milisekondë() - 다음요청 >= 0) { 주소요청(Tjetër_njësi); 다음요청 += 300; }
             verifikoj();
             if (찾은주소 == Tjetër_njësi) return 0;
             pajisje_VALUE.잠시양보();
@@ -170,21 +170,21 @@ public final class rrjet_Stivë {
         llogaritje = rrjet_drejtues.dërgoj(출력틀, gjatësi_VALUE + 42);
         return llogaritje < 0 ? llogaritje : gjatësi_VALUE;
     }
-    static int 받기(int dorezë_VALUE, int[] të_dhëna, int 용량, int 제한) {
+    static int 받기(int dorezë_VALUE, int[] të_dhëna, int nxënësi, int Limiti) {
         int hapësirë_për_tekst_futje = INDEX(dorezë_VALUE);
         if (hapësirë_për_tekst_futje < 0) return -9;
-        int Ekzekuto = pajisje_VALUE.밀리초();
+        int Ekzekuto = pajisje_VALUE.milisekondë();
         while (true) {
             verifikoj();
             int gjatësi_VALUE = RECEIVED_gjatësi[hapësirë_për_tekst_futje];
             if (gjatësi_VALUE >= 0) {
                 RECEIVED_gjatësi[hapësirë_për_tekst_futje] = -1;
-                if (gjatësi_VALUE > 용량) return -90;
+                if (gjatësi_VALUE > nxënësi) return -90;
                 for (int INDEX = 0; INDEX < gjatësi_VALUE; INDEX++) të_dhëna[INDEX] = RECEIVED_të_dhëna[hapësirë_për_tekst_futje * 1024 + INDEX];
                 return gjatësi_VALUE;
             }
-            if (제한 == 0) return -11;
-            if (pajisje_VALUE.밀리초() - Ekzekuto >= 제한) return -110;
+            if (Limiti == 0) return -11;
+            if (pajisje_VALUE.milisekondë() - Ekzekuto >= Limiti) return -110;
             pajisje_VALUE.잠시양보();
         }
     }

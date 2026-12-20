@@ -21,11 +21,11 @@ int main(int 인수개수, char **arqument_Siyahı) {
     yoxlamaq(BIND_ünvan(종단점, (struct sockaddr *)&lokal_miqyas, sizeof lokal_miqyas) == 0);
     yoxlamaq(통신주소읽기(종단점, (struct sockaddr *)&lokal_miqyas, &uzunluq_VALUE) == 0 && ntohs(lokal_miqyas.sin_port) >= 49152);
     yoxlamaq(BIND_ünvan(종단점, (struct sockaddr *)&lokal_miqyas, sizeof lokal_miqyas) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    yoxlamaq(bind(둘째, (struct sockaddr *)&lokal_miqyas, sizeof lokal_miqyas) == -1 && errno == EADDRINUSE);
-    yoxlamaq(close(둘째) == 0);
-    둘째 = dup(종단점);
-    yoxlamaq(close(종단점) == 0); 종단점 = 둘째;
+    int ikinci = socket(AF_INET, SOCK_DGRAM, 0);
+    yoxlamaq(bind(ikinci, (struct sockaddr *)&lokal_miqyas, sizeof lokal_miqyas) == -1 && errno == EADDRINUSE);
+    yoxlamaq(close(ikinci) == 0);
+    ikinci = dup(종단점);
+    yoxlamaq(close(종단점) == 0); 종단점 = ikinci;
     eynisəviyyəli_VALUE.sin_family = AF_INET; eynisəviyyəli_VALUE.sin_port = 망차례짧은수(접속번호);
     yoxlamaq(parselləmək_Şəbəkə_ünvan(AF_INET, "10.0.2.2", &eynisəviyyəli_VALUE.sin_addr) == 1);
     struct timeval gözlə_VALUE = {0, 200000};

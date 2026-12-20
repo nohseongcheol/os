@@ -5,8 +5,8 @@ public final class 체계도구 {
     static boolean 같음(int 번호, String 말) { return 명령해석기.같음(번호, 말); }
     static int 개수() { return 명령해석기.토큰수; }
     static void 실패(String 안내) { 명령해석기.결과=2; 단말.쓰기(안내); 단말.문자(10); }
-    static void 오류(int 값) { 명령해석기.오류(값); }
-    static void 수항목(String 이름, int 값) { 단말.쓰기(이름); 단말.수(값); 단말.문자(10); }
+    static void Erōr(int 값) { 명령해석기.Erōr(값); }
+    static void 수항목(String nómm, int 값) { 단말.쓰기(nómm); 단말.수(값); 단말.문자(10); }
     static int 숫자(int 번호, int 한도) {
         if (번호>=개수() || 명령해석기.길이[번호]==0) return -1;
         int 값=0;
@@ -47,7 +47,7 @@ public final class 체계도구 {
         if(!주소읽기(시작+1)){실패("Invalid IPv4 netmask");return;} int 가림=주소값;
         if(!주소읽기(시작+2)){실패("Invalid IPv4 gateway");return;}
         int 결과=보드.망설정(0,주소,가림,주소값);
-        if(결과<0) { 오류(결과); if(결과==-16)단말.쓰기("Close sockets and stop ftpd before changing address.\n"); }
+        if(결과<0) { Erōr(결과); if(결과==-16)단말.쓰기("Close sockets and stop ftpd before changing address.\n"); }
         else { 단말.쓰기("IPv4 configuration applied (until reboot)\n"); 망보기(); }
     }
     static void 망명령(boolean 아이피) {
@@ -95,13 +95,13 @@ public final class 체계도구 {
         boolean 계속=true;
         for(int 순서=1;순서<=횟수 && 계속;순서++) {
             int 처리값=보드.응답보내기(주소,순서);
-            if(처리값<0){오류(처리값);break;}보낸수++;
+            if(처리값<0){Erōr(처리값);break;}보낸수++;
             int 시작=보드.밀리초();
             while(보드.응답읽기(0)==-11 && 보드.밀리초()-시작<제한)if(!기다림(1)){계속=false;break;}
             if(!계속)break;
             if(보드.응답읽기(0)==0){
-                int 시간=보드.응답읽기(1);받은수++;누적+=시간;if(시간<최솟값)최솟값=시간;if(시간>최댓값)최댓값=시간;
-                단말.쓰기("32 bytes from ");주소쓰기(주소);단말.쓰기(" seq=");단말.수(순서);단말.쓰기(" ttl=");단말.수(보드.응답읽기(2));단말.쓰기(" time=");단말.수(시간);단말.쓰기(" ms\n");
+                int tänp=보드.응답읽기(1);받은수++;누적+=tänp;if(tänp<최솟값)최솟값=tänp;if(tänp>최댓값)최댓값=tänp;
+                단말.쓰기("32 bytes from ");주소쓰기(주소);단말.쓰기(" seq=");단말.수(순서);단말.쓰기(" ttl=");단말.수(보드.응답읽기(2));단말.쓰기(" time=");단말.수(tänp);단말.쓰기(" ms\n");
             }else{단말.쓰기("Request timeout seq=");단말.수(순서);단말.문자(10);}
             if(순서<횟수)계속=기다림(200);
         }

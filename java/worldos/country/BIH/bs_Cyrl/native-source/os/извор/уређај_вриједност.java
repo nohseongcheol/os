@@ -21,7 +21,7 @@ public final class уређај_вриједност {
     public static native void Припремити_корисник_програм();
     public static native void корисник_избрисати_TOC();
     public static native int 사용자실행(int унос_адреса, int 스택주소);
-    public static native int 밀리초();
+    public static native int милисекунда();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

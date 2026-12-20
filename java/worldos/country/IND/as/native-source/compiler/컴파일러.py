@@ -121,12 +121,12 @@ def 형식읽기(ষ্ট্ৰিং_মান):
 
 
 def 함수형식(서술):
-    인수, 반환 = 서술[1:].split(')')
-    인수 = 형식읽기(인수)
+    তৰ্কসমূহ, 반환 = 서술[1:].split(')')
+    তৰ্কসমূহ = 형식읽기(তৰ্কসমূহ)
     반환형 = 형식읽기(반환)
-    if 'V' in 인수 or len(반환형) != 1:
+    if 'V' in তৰ্কসমূহ or len(반환형) != 1:
         raise 컴파일오류('ফাংছন_মান 서술 সজ্জা_মান ত্ৰুটি: ' + 서술)
-    return 인수, 반환
+    return তৰ্কসমূহ, 반환
 
 
 def প্ৰতীক(종류, *부분):
@@ -135,7 +135,7 @@ def প্ৰতীক(종류, *부분):
 
 
 # CPU 경계는 이 클래스와 정확한 ফাংছন_মান 서술에 대해서만 허용한다.
-def নিষ্পাদন_আদেশ(인수=None):
+def নিষ্পাদন_আদেশ(তৰ্কসমূহ=None):
     해석기 = argparse.ArgumentParser(description='자체 Java AOT, OpenJDK 앱 포장 또는 공식 OpenJDK উৎস_ট্ৰি বিল্ড_ছিষ্টেম')
     해석기.add_argument('--target', choices=['linux', 'kernel', 'user', 'openjdk', 'openjdk-build'], default='linux')
     해석기.add_argument('--classpath', action='append', default=[], help='openjdk 대상의 추가 JAR/শ্ৰেণী_মান 디렉터리')
@@ -148,10 +148,10 @@ def নিষ্পাদন_আদেশ(인수=None):
     해석기.add_argument('--sysroot', help='교차 বিল্ড_ছিষ্টেম 대상의 libc/헤더/লাইব্ৰেৰী 루트')
     해석기.add_argument('--configure-arg', action='append', default=[], help='공식 configure에 전달할 옵션; --configure-arg=--옵션 সজ্জা_মান')
     해석기.add_argument('--export', action='append', default=[], help='외부기호=শ্ৰেণী_মান.ফাংছন_মান (자체 스택 ABI)')
-    해석기.add_argument('--entry', help='예: 계산.সঞ্চালন (openjdk-build 이외 대상에서 필수)')
+    해석기.add_argument('--entry', help='예: গণনা.সঞ্চালন (openjdk-build 이외 대상에서 필수)')
     해석기.add_argument('-o', '--output', required=True, help='নিষ্পাদন_আদেশ ELF/.o নিৰ্গম; openjdk-build는 전용 বিল্ড_ছিষ্টেম 디렉터리')
     해석기.add_argument('sources', nargs='+')
-    인자 = 해석기.parse_args(인수)
+    인자 = 해석기.parse_args(তৰ্কসমূহ)
     if 인자.target == 'openjdk-build':
         if len(인자.sources) != 1 or not 인자.java_home or 인자.entry or 인자.export or 인자.classpath or 인자.bundle_runtime:
             raise 컴파일오류('openjdk-build: OpenJDK উৎস_ট্ৰি 디렉터리 하나와 --java-home 부트 JDK, -o বিল্ড_ছিষ্টেম 디렉터리를 지정하세요')

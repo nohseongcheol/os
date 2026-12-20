@@ -4,6 +4,6 @@ package 한국어.자체;
 /** 한국어로 e_lon_qilish·던지기·잡기를 할 수 있는 holat_istisno. */
 public class holat_istisno extends java.lang.IllegalStateException {
     public holat_istisno() { super(); }
-    public holat_istisno(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public holat_istisno(String Taʼrif) { super(Taʼrif); }
+    public String Taʼrif() { return getMessage(); }
 }

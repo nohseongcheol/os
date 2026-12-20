@@ -11,7 +11,7 @@ public final class koneksi {
         } catch (java.io.IOException galat) { throw CONVERT_pengecualian.I_O(galat); }
         catch (RuntimeException galat) { throw CONVERT_pengecualian.Jalankan_perintah(galat); }
     }
-    public aliran_input 입력() throws I_O_pengecualian {
+    public aliran_input Masukan() throws I_O_pengecualian {
         try { return new aliran_input(standar_pustaka_bridge.getInputStream());
         } catch (java.io.IOException galat) { throw CONVERT_pengecualian.I_O(galat); }
         catch (RuntimeException galat) { throw CONVERT_pengecualian.Jalankan_perintah(galat); }
@@ -21,15 +21,15 @@ public final class koneksi {
         } catch (java.io.IOException galat) { throw CONVERT_pengecualian.I_O(galat); }
         catch (RuntimeException galat) { throw CONVERT_pengecualian.Jalankan_perintah(galat); }
     }
-    public void TIMEOUT(int 밀리초) throws I_O_pengecualian {
-        try { standar_pustaka_bridge.setSoTimeout(밀리초);
+    public void TIMEOUT(int milidetik) throws I_O_pengecualian {
+        try { standar_pustaka_bridge.setSoTimeout(milidetik);
         } catch (java.io.IOException galat) { throw CONVERT_pengecualian.I_O(galat); }
         catch (RuntimeException galat) { throw CONVERT_pengecualian.Jalankan_perintah(galat); }
     }
     public int nomor_port() { return standar_pustaka_bridge.getPort(); }
     public int lokal_nomor_port() { return standar_pustaka_bridge.getLocalPort(); }
     public boolean 닫힘() { return standar_pustaka_bridge.isClosed(); }
-    public boolean 연결됨() { return standar_pustaka_bridge.isConnected(); }
+    public boolean Tersambung() { return standar_pustaka_bridge.isConnected(); }
     public void Tutup() throws I_O_pengecualian {
         try { standar_pustaka_bridge.close();
         } catch (java.io.IOException galat) { throw CONVERT_pengecualian.I_O(galat); }

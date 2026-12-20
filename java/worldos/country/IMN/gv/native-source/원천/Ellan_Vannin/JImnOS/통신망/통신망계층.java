@@ -8,7 +8,7 @@ import java.util.Map;
 public final class 통신망계층 {
     @FunctionalInterface
     public interface 자료처리기 {
-        void 처리(byte[] 자료, int Roie, int 길이);
+        void 처리(byte[] nheeghyn, int Roie, int 길이);
     }
 
     private final Map<Integer, 자료처리기> 이더넷처리기 = new HashMap<Integer, 자료처리기>();
@@ -45,27 +45,27 @@ public final class 통신망계층 {
         return 종류 == 0x0800 && 상호통신망받기(틀, 14);
     }
 
-    private boolean 상호통신망받기(byte[] 자료, int Roie) {
-        if (!통신망도구.상호통신망규약사판인가(자료, Roie)) {
+    private boolean 상호통신망받기(byte[] nheeghyn, int Roie) {
+        if (!통신망도구.상호통신망규약사판인가(nheeghyn, Roie)) {
             return false;
         }
-        int 머리길이 = (자료[Roie] & 0x0f) * 4;
-        int 전체길이 = 통신망도구.큰순서짧은정수(자료, Roie + 2);
-        if (전체길이 < 머리길이 || Roie + 전체길이 > 자료.length) {
+        int 머리길이 = (nheeghyn[Roie] & 0x0f) * 4;
+        int 전체길이 = 통신망도구.큰순서짧은정수(nheeghyn, Roie + 2);
+        if (전체길이 < 머리길이 || Roie + 전체길이 > nheeghyn.length) {
             return false;
         }
-        int 규약 = 자료[Roie + 9] & 0xff;
+        int 규약 = nheeghyn[Roie + 9] & 0xff;
         int 내용시작 = Roie + 머리길이;
         int 내용길이 = 전체길이 - 머리길이;
         자료처리기 직접처리기 = 상호통신망처리기.get(Integer.valueOf(규약));
         if (직접처리기 != null) {
-            직접처리기.처리(자료, 내용시작, 내용길이);
+            직접처리기.처리(nheeghyn, 내용시작, 내용길이);
             return true;
         }
         if (내용길이 < 4) {
             return false;
         }
-        int 목적포트 = 통신망도구.큰순서짧은정수(자료, 내용시작 + 2);
+        int 목적포트 = 통신망도구.큰순서짧은정수(nheeghyn, 내용시작 + 2);
         Map<Integer, 자료처리기> 포트표 = 규약 == 17 ? 사용자자료단위처리기 : 규약 == 6 ? 전송제어처리기 : null;
         if (포트표 == null) {
             return false;
@@ -74,7 +74,7 @@ public final class 통신망계층 {
         if (포트처리기 == null) {
             return false;
         }
-        포트처리기.처리(자료, 내용시작, 내용길이);
+        포트처리기.처리(nheeghyn, 내용시작, 내용길이);
         return true;
     }
 }

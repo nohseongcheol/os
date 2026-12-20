@@ -28,8 +28,8 @@ def செயல்படுத்துக():
             def எழுது_அமைப்புகள்(தரவு):
                 அமைப்புகள்_கோப்பு.write_text(json.dumps(தரவு, ensure_ascii=False) + '\n')
                 அமைப்புகள்_கோப்பு.chmod(0o600)
-            def சரிபார்_அமைப்புகள்(கூடு, 화면):
-                எழுது_அமைப்புகள்({'user': 'user', 'ssh_password': கூடு, 'vnc_password': 화면})
+            def சரிபார்_அமைப்புகள்(கூடு, திரை):
+                எழுது_அமைப்புகள்({'user': 'user', 'ssh_password': கூடு, 'vnc_password': திரை})
                 원본 = அமைப்புகள்_கோப்பு.read_bytes()
                 தயார்படுத்த(시험터)
                 assert அமைப்புகள்_கோப்பு.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def செயல்படுத்துக():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (அமைப்புகள்_பாதை / 'குறிப்பு.h').stat().st_mode & 0o777 == 0o600
-            for கூடு, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for கூடு, திரை in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                சரிபார்_அமைப்புகள்(கூடு, 화면)
+                சரிபார்_அமைப்புகள்(கூடு, திரை)
             அறிக்கை_மதிப்பு['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for மாற்று_மதிப்பு_16f64fe4, உள்ளீடு_மதிப்பு in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,9 +61,9 @@ def செயல்படுத்துக():
             def இயக்கு_கட்டளை(செயலுருபுகள், பதிவு_பதிவு):
                 subprocess.run(list(map(str, செயலுருபுகள்)), cwd=str(திட்டப்பணி_மூலம்), stdout=பதிவு_பதிவு,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for பெயர், கூடு, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for பெயர், கூடு, திரை in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + பெயர், flush=True)
-                சரிபார்_அமைப்புகள்(கூடு, 화면)
+                சரிபார்_அமைப்புகள்(கூடு, திரை)
                 அளவிடக்கூடியது = வெளியீட்டு_இடம் / பெயர்
                 அளவிடக்கூடியது.mkdir(exist_ok=True)
                 with (அளவிடக்கூடியது / 'build.log').open('wb') as பதிவு_பதிவு:

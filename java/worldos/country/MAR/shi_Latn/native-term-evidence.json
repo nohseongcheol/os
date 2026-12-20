@@ -38,5 +38,254 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "값": "Atig",
+      "길이": "tiɣzi",
+      "너비": "turrut",
+      "도구": "Imassn",
+      "둘": "sin",
+      "색": "aklu",
+      "암호": "Taguri_n_uzray",
+      "언어": "tutlayt",
+      "이름": "Assaɣ",
+      "파일명": "Ism_n_ufaylu",
+      "판번호": "tunɣilt",
+      "하나": "yan",
+      "나라": "tamazirt",
+      "단어": "awal",
+      "초": "tasint",
+      "크기": "tiddi",
+      "test_낱말": "test_awal",
+      "test_언어": "test_tutlayt",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Atig",
+      "mw/redirect-value",
+      {
+        "entry_language_code": "shi",
+        "form": "اَتِيكْ\n",
+        "language": "shi-med",
+        "relation": "inherited"
+      }
+    ],
+    "길이": [
+      "tiɣzi",
+      "wd/P2043"
+    ],
+    "나라": [
+      "tamazirt",
+      "plm/27872404/shi-001",
+      {
+        "entry_language_code": "shi",
+        "form": "تَمَزِيرت\n",
+        "language": "shi-med",
+        "relation": "inherited"
+      }
+    ],
+    "너비": [
+      "turrut",
+      "wd/P2049"
+    ],
+    "단어": [
+      "awal",
+      "wikt-native/Tashelhit",
+      {
+        "entry_language": "Tashelhit",
+        "form": "اَوَالْ\n",
+        "language": "shi-med",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "Imassn",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "sin",
+      "wikt/two",
+      {
+        "entry_language": "Tashelhit",
+        "form": "*ăssin",
+        "language": "ber-pro",
+        "relation": "inherited"
+      }
+    ],
+    "색": [
+      "aklu",
+      "wd/Q1075"
+    ],
+    "암호": [
+      "Taguri n uzray",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "tutlayt",
+      "mw/pagelang-language"
+    ],
+    "이름": [
+      "Assaɣ",
+      "wd/Q82799"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "초": [
+      "tasint",
+      "cldr/date-field-second"
+    ],
+    "크기": [
+      "tiddi",
+      "wikt-native/Tashelhit",
+      {
+        "entry_language": "Tashelhit",
+        "form": "*te-βădd-e",
+        "language": "ber-pro",
+        "relation": "inherited"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Ism n ufaylu",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "tunɣilt",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "yan",
+      "wikt/one",
+      {
+        "entry_language": "Tashelhit",
+        "form": "يان",
+        "language": "shi-med",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wd/P2043": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2043.json",
+      "revision": 2581058780
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt-native/Tashelhit/awal": {
+      "url": "https://en.wiktionary.org/wiki/awal#Tashelhit",
+      "language": "shi_Latn"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/Tashelhit/tiddi": {
+      "url": "https://en.wiktionary.org/wiki/tiddi#Tashelhit",
+      "language": "shi_Latn"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_awal",
+      "subject_role": "단어",
+      "attestation": [
+        "awal",
+        "wikt-native/Tashelhit",
+        {
+          "entry_language": "Tashelhit",
+          "form": "اَوَالْ\n",
+          "language": "shi-med",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Tashelhit/awal": {
+          "url": "https://en.wiktionary.org/wiki/awal#Tashelhit",
+          "language": "shi_Latn"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_tutlayt",
+      "subject_role": "언어",
+      "attestation": [
+        "tutlayt",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

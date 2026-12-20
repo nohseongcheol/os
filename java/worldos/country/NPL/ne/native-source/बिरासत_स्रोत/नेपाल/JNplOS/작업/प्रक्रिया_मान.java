@@ -67,10 +67,10 @@ public final class प्रक्रिया_मान {
         프로그램끝 = 새끝;
     }
 
-    public void 실행문맥설정(int सुरु_ठेगाना, String[] 인자, String[] 환경) {
+    public void 실행문맥설정(int सुरु_ठेगाना, String[] 인자, String[] परिवेश) {
         실행시작주소 = सुरु_ठेगाना;
         실행인자 = 인자.clone();
-        환경값 = 환경.clone();
+        환경값 = परिवेश.clone();
     }
 
     public int 실행시작주소() { return 실행시작주소; }

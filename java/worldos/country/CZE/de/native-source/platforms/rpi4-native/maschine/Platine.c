@@ -16,8 +16,18 @@ static volatile uint32_t postfachDaten[64] __attribute__((aligned(16)));
 static unsigned bildschirmBereit;
 static uint32_t aRMSpeicherKibiByteeinheit;
 
-void *memset(void *datenPosition, int zeichenKode, size_t elementeintragAnzahl) { unsigned char *nächsterVersatzwert = datenPosition; while (elementeintragAnzahl--) *nächsterVersatzwert++ = zeichenKode; return datenPosition; }
-void *memcpy(void *zielDaten, const void *zeichenketteDaten, size_t elementeintragAnzahl) { unsigned char *ersterWert = zielDaten; const unsigned char *zweiterWert = zeichenketteDaten; while (elementeintragAnzahl--) *ersterWert++ = *zweiterWert++; return zielDaten; }
+void *SpeicherbytesFüllen(void *Zieladresse, int Füllwert, size_t Bytezahl) {
+    for (size_t Byteindex = 0; Byteindex < Bytezahl; ++Byteindex) {
+        ((unsigned char *)Zieladresse)[Byteindex] = (unsigned char)Füllwert;
+    }
+    return Zieladresse;
+}
+void *SpeicherbytesKopieren(void *Zieladresse, const void *Quelladresse, size_t Bytezahl) {
+    for (size_t Byteindex = 0; Byteindex < Bytezahl; ++Byteindex) {
+        ((unsigned char *)Zieladresse)[Byteindex] = ((const unsigned char *)Quelladresse)[Byteindex];
+    }
+    return Zieladresse;
+}
 
 static int postfach(void) {
     uint32_t anfrage = (uint32_t)(uintptr_t)postfachDaten | 8;
@@ -66,7 +76,7 @@ maschineMaschinenwort platineRohZeichenHolen(void) {
     return Wert & 255;
 }
 maschineMaschinenwort platineZeichenHolen(void) {
-    network_poll();
+    netzwerkUntersuchen();
     static unsigned eingehendPaket,benutztKapazität; static unsigned char paketDaten[6];
     if(terminalAusstehend())return (uint32_t)-4096;
     if(datenströme){int32_t zeichenKode=javaKonsoleEingabe();if(zeichenKode!=-3)return (uint32_t)zeichenKode;}
@@ -132,15 +142,15 @@ void platineInitialisierungsvorgang(void) {
     speicherSchranke();
     zeileAusgebenUART("JKOROS AARCH64 BARE METAL\r\n");
     benutzerSystemInitialisierungsvorgang();
-    network_init();
+    netzwerkVorbereiten();
 }
-maschineMaschinenwort platineFTP(maschineMaschinenwort aktion) { return (uint32_t)ftp_control((int)aktion); }
+maschineMaschinenwort platineFTP(maschineMaschinenwort aktion) { return (uint32_t)dateiÜbertragungSteuerung((int)aktion); }
 maschineMaschinenwort platineNetzwerkZustand(maschineMaschinenwort eintragWert, maschineMaschinenwort Nummer) { return netzwerkZustandLesen(eintragWert, Nummer); }
 maschineMaschinenwort platineNetzwerkEinstellungen(maschineMaschinenwort aktion, maschineMaschinenwort adresse, maschineMaschinenwort maskeWert, maschineMaschinenwort netzübergangWert) { return (uint32_t)netzwerkKonfigurieren(aktion, adresse, maskeWert, netzübergangWert); }
 maschineMaschinenwort platineSendenRückmeldung(maschineMaschinenwort adresse, maschineMaschinenwort reihenfolgeWert) { return (uint32_t)rückmeldungPrüfungStarten(adresse, reihenfolgeWert); }
 maschineMaschinenwort platineLesenRückmeldung(maschineMaschinenwort eintragWert) { return (uint32_t)rückmeldungPrüfungLesen(eintragWert); }
 maschineMaschinenwort platineStromversorgungAusgeschaltet(void) {
-    ftp_control(0);
+    dateiÜbertragungSteuerung(0);
     for (unsigned Nummer=0; Nummer<32; Nummer++) netzwerkSchließen(Nummer);
     for (unsigned Nummer=0; Nummer<4; Nummer++) platineBenutzerSteuerung(32+Nummer);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -207,7 +217,7 @@ static int aktuellAufgabe;
 extern void kontextUmschalten(kontext *, kontext *);
 extern void javaAufgabe(int32_t);
 maschineMaschinenwort platineAbgeben(void) {
-    network_poll();
+    netzwerkUntersuchen();
     int vorherigElementeintrag = aktuellAufgabe, nächsterElementeintrag = (vorherigElementeintrag + 1) % 3;
     while (nächsterElementeintrag != vorherigElementeintrag && !istLaufend[nächsterElementeintrag]) nächsterElementeintrag = (nächsterElementeintrag + 1) % 3;
     if (nächsterElementeintrag != vorherigElementeintrag) {
@@ -227,7 +237,7 @@ static void aufgabeUrlader(void) {
 }
 maschineMaschinenwort platineAufgabeErstellen(maschineMaschinenwort bezeichnerWert) {
     if (bezeichnerWert < 1 || bezeichnerWert > 2 || istLaufend[bezeichnerWert]) return (uint32_t)-1;
-    memset(&kontexte[bezeichnerWert], 0, sizeof(kontext));
+    SpeicherbytesFüllen(&kontexte[bezeichnerWert], 0, sizeof(kontext));
     *(uint64_t *)stapelliste[bezeichnerWert - 1] = 0x6b6f726f7373746bull;
     kontexte[bezeichnerWert].gespeichert[11] = (uintptr_t)aufgabeUrlader;
     kontexte[bezeichnerWert].gespeichert[12] = (uintptr_t)(stapelliste[bezeichnerWert - 1] + sizeof(stapelliste[0]));
@@ -248,3 +258,22 @@ maschineMaschinenwort platineAbfragenSystem(maschineMaschinenwort eintragWert, m
     return 0;
 }
 int *pk_errno_location(void) { static int fehlerliste[3]; return &fehlerliste[aktuellAufgabe]; }
+
+extern __typeof__(betriebskernNotstopp) kernel_panic __attribute__((alias("betriebskernNotstopp")));
+extern __typeof__(platineAbgeben) board_yield __attribute__((alias("platineAbgeben")));
+extern __typeof__(platineAufgabeErstellen) board_task_create __attribute__((alias("platineAufgabeErstellen")));
+extern __typeof__(platineAufgabeStatuswert) board_task_state __attribute__((alias("platineAufgabeStatuswert")));
+extern __typeof__(platineAusnahme) board_exception __attribute__((alias("platineAusnahme")));
+extern __typeof__(platineAusnahmeebene) board_el __attribute__((alias("platineAusnahmeebene")));
+extern __typeof__(platineBildpuffer) board_framebuffer __attribute__((alias("platineBildpuffer")));
+extern __typeof__(platineDatenströme) board_streams __attribute__((alias("platineDatenströme")));
+extern __typeof__(platineFTP) board_ftp __attribute__((alias("platineFTP")));
+extern __typeof__(platineInitialisierungsvorgang) board_init __attribute__((alias("platineInitialisierungsvorgang")));
+extern __typeof__(platineKanal) board_channel __attribute__((alias("platineKanal")));
+extern __typeof__(platineRohZeichenHolen) board_raw_getc __attribute__((alias("platineRohZeichenHolen")));
+extern __typeof__(platineStoppen) board_stop __attribute__((alias("platineStoppen")));
+extern __typeof__(platineVergangeneMillisekunden) board_millis __attribute__((alias("platineVergangeneMillisekunden")));
+extern __typeof__(platineZeichenHolen) board_getc __attribute__((alias("platineZeichenHolen")));
+extern __typeof__(platineZeichenSchreiben) board_putc __attribute__((alias("platineZeichenSchreiben")));
+extern __typeof__(SpeicherbytesFüllen) memset __attribute__((alias("SpeicherbytesFüllen")));
+extern __typeof__(SpeicherbytesKopieren) memcpy __attribute__((alias("SpeicherbytesKopieren")));

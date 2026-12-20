@@ -46,14 +46,14 @@ int 通信網接続(int 通信端点, const struct ソケット番地 *番地, �
 int 対象通信網接続状態待合(int 通信端点, int 待機中個数);
 int 通信網接続状態受理(int 通信端点, struct ソケット番地 *番地, ソケット番地長さ型 *長さ);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_connect(int ファイル記述子, const struct pk_sockaddr *番地, pk_socklen_t 長さ);
+int pk_listen(int ファイル記述子, int 待機中個数);
+int pk_accept(int ファイル記述子, struct pk_sockaddr *番地, pk_socklen_t *長さ);
+int pk_socket(int 番地体系, int 通信方式, int 転送通信規約);
+int pk_bind(int ファイル記述子, const struct pk_sockaddr *番地, pk_socklen_t 長さ);
+intptr_t pk_sendto(int ファイル記述子, const void *データ, size_t バイト個数, int 設定値, const struct pk_sockaddr *番地, pk_socklen_t 長さ);
+intptr_t pk_recvfrom(int ファイル記述子, void *データ, size_t バイト個数, int 設定値, struct pk_sockaddr *番地, pk_socklen_t *長さ);
+int pk_getsockname(int ファイル記述子, struct pk_sockaddr *番地, pk_socklen_t *長さ);
 #ifdef __cplusplus
 }
 #endif

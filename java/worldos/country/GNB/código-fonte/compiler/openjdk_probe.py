@@ -120,7 +120,7 @@ def main():
         args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
     except (ValueError, OSError, subprocess.CalledProcessError, zipfile.BadZipFile) as exc:
         p.exit(1, str(exc) + '\n')
-    print('검사 완료: {}; nativo kernel_VALOR 직접 Executar_comando 불가'.format(args.output))
+    print('Verificações estáConcluído: {}; nativo kernel_VALOR 직접 Executar_comando 불가'.format(args.output))
     return 3 if args.require_native else 0
 
 

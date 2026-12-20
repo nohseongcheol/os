@@ -38,5 +38,155 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Poŋgilanɛ",
+      "오류": "Diwusɛ",
+      "파일": "Mambo",
+      "도구": "Belongisan",
+      "취소": "Ɓáŋga",
+      "암호": "Eyala_a_byíŋgɛdí",
+      "언어": "ɓwambo",
+      "오른쪽": "mŏm",
+      "왼쪽": "dimɔsɛ",
+      "둘": "ɓébǎ",
+      "초": "píndí",
+      "하나": "ewɔ́",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_ɓwambo",
+      "계속": "Binyɔ́_alá_ó_ɓosó",
+      "성공": "Eɓoló_é_toŋgɛ́lɛ"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "계속": [
+      "Binyɔ́ alá ó ɓosó",
+      "commonvoice/dua/pages/contribute/common.ftl#continue"
+    ],
+    "도구": [
+      "Belongisan",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "ɓébǎ",
+      "number-tables/duala.htm"
+    ],
+    "성공": [
+      "Eɓoló é toŋgɛ́lɛ",
+      "commonvoice/dua/pages/contribute/common.ftl#success"
+    ],
+    "암호": [
+      "Eyala a byíŋgɛdí",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "ɓwambo",
+      "wd/Q34770"
+    ],
+    "오른쪽": [
+      "mŏm",
+      "panlex/207/dua-000/199"
+    ],
+    "왼쪽": [
+      "dimɔsɛ",
+      "panlex/207/dua-000/200"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "초": [
+      "píndí",
+      "cldr/date-field-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ewɔ́",
+      "number-tables/duala.htm"
+    ]
+  },
+  "dictionary_sources": {
+    "commonvoice/dua/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/dua/pages/contribute/common.ftl"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "number-tables/duala.htm": {
+      "language": "Duala",
+      "sha256": "48f0feeb158c6cdd71768170dee5fc76a5cb8f71f0e5b0a11020d44dc55e2d32",
+      "url": "https://www.omniglot.com/language/numbers/duala.htm"
+    },
+    "commonvoice/dua/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/dua/pages/contribute/common.ftl"
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_ɓwambo",
+      "subject_role": "언어",
+      "attestation": [
+        "ɓwambo",
+        "wd/Q34770"
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        }
+      }
+    }
   }
 }

@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** 디스크 Piši 없이 동작하는 작은 직렬/PS2 명령해석기. */
 public final class 명령해석기 {
-    static int[] 입력 = new int[128];
+    static int[] Ulaz = new int[128];
     static int dužina_VALUE = 0;
     static boolean 앞줄복귀 = false;
     static boolean redak_prelijevanje = false;
@@ -9,8 +9,8 @@ public final class 명령해석기 {
     static boolean Naredba(String Naziv) {
         if (dužina_VALUE < Naziv.length()) return false;
         for (int INDEX = 0; INDEX < Naziv.length(); INDEX++)
-            if (입력[INDEX] != Naziv.charAt(INDEX)) return false;
-        return dužina_VALUE == Naziv.length() || 입력[Naziv.length()] == ' ';
+            if (Ulaz[INDEX] != Naziv.charAt(INDEX)) return false;
+        return dužina_VALUE == Naziv.length() || Ulaz[Naziv.length()] == ' ';
     }
 
     static void program_pomoć() {
@@ -28,17 +28,17 @@ public final class 명령해석기 {
             SMS_Terminal.Piši("Sync: "); SMS_Terminal.수쓰기(mjera); SMS_Terminal.문자(10);
         }
         else if (Naredba("ls")) Memorija_fajl_sistem.unos_spisak();
-        else if (Naredba("edit")) Memorija_fajl_sistem.Naredba(입력, 4, dužina_VALUE, 0);
-        else if (Naredba("cat")) Memorija_fajl_sistem.Naredba(입력, 3, dužina_VALUE, 1);
-        else if (Naredba("rm")) Memorija_fajl_sistem.Naredba(입력, 2, dužina_VALUE, 2);
+        else if (Naredba("edit")) Memorija_fajl_sistem.Naredba(Ulaz, 4, dužina_VALUE, 0);
+        else if (Naredba("cat")) Memorija_fajl_sistem.Naredba(Ulaz, 3, dužina_VALUE, 1);
+        else if (Naredba("rm")) Memorija_fajl_sistem.Naredba(Ulaz, 2, dužina_VALUE, 2);
         else if (Naredba("java") || Naredba("javac")) {
-            int mjera = 실행관리.Izvrši_komanda(입력, 0, dužina_VALUE);
+            int mjera = 실행관리.Izvrši_komanda(Ulaz, 0, dužina_VALUE);
             SMS_Terminal.Piši("Exit: "); SMS_Terminal.수쓰기(mjera); SMS_Terminal.문자(10);
         }
         else if (Naredba("apps")) 실행관리.unos_spisak();
         else if (Naredba("net")) Mreža_snop.stanje_VALUE();
         else if (Naredba("run")) {
-            int mjera = 실행관리.Izvrši_komanda(입력, 3, dužina_VALUE);
+            int mjera = 실행관리.Izvrši_komanda(Ulaz, 3, dužina_VALUE);
             SMS_Terminal.Piši("Exit: "); SMS_Terminal.수쓰기(mjera); SMS_Terminal.Piši("\n");
         } else if (Naredba("info")) {
             SMS_Terminal.Piši("JKOROS: Java AOT / x86 32-bit / embedded subset JVM / polling kernel\n");
@@ -51,11 +51,11 @@ public final class 명령해석기 {
             int INDEX = 기억공간.dodijeliti_Pohrana();
             SMS_Terminal.Piši("sekcija_VALUE INDEX: "); SMS_Terminal.수쓰기(INDEX); SMS_Terminal.Piši("\n");
         } else if (Naredba("free")) {
-            if (dužina_VALUE == 6 && 입력[4] == ' ' && 입력[5] >= '0' && 입력[5] <= '7') {
-                SMS_Terminal.Piši(기억공간.vratiti_mjera(입력[5] - '0') ? "반환됨\n" : "할당되지 않은 sekcija_VALUE\n");
+            if (dužina_VALUE == 6 && Ulaz[4] == ' ' && Ulaz[5] >= '0' && Ulaz[5] <= '7') {
+                SMS_Terminal.Piši(기억공간.vratiti_mjera(Ulaz[5] - '0') ? "반환됨\n" : "할당되지 않은 sekcija_VALUE\n");
             } else SMS_Terminal.Piši("사용법: free 0..7\n");
         } else if (Naredba("echo")) {
-            for (int INDEX = 5; INDEX < dužina_VALUE; INDEX++) SMS_Terminal.문자(입력[INDEX]);
+            for (int INDEX = 5; INDEX < dužina_VALUE; INDEX++) SMS_Terminal.문자(Ulaz[INDEX]);
             SMS_Terminal.문자(10);
         } else if (Naredba("clear")) SMS_Terminal.지우기();
         else if (Naredba("test")) jezgro.시험();
@@ -70,7 +70,7 @@ public final class 명령해석기 {
         앞줄복귀 = VALUE == 13;
         if (VALUE == 10 || VALUE == 13) {
             SMS_Terminal.문자(10);
-            if (Memorija_fajl_sistem.편집중) Memorija_fajl_sistem.Uređivano_redak(입력, dužina_VALUE, redak_prelijevanje);
+            if (Memorija_fajl_sistem.편집중) Memorija_fajl_sistem.Uređivano_redak(Ulaz, dužina_VALUE, redak_prelijevanje);
             else proces_VALUE_unos();
             dužina_VALUE = 0;
             redak_prelijevanje = false;
@@ -81,8 +81,8 @@ public final class 명령해석기 {
                 SMS_Terminal.직렬바이트(8); SMS_Terminal.직렬바이트(32); SMS_Terminal.직렬바이트(8);
                 SMS_Terminal.화면문자(8);
             }
-        } else if (VALUE >= 32 && VALUE < 127 && dužina_VALUE < 입력.length) {
-            입력[dužina_VALUE++] = VALUE;
+        } else if (VALUE >= 32 && VALUE < 127 && dužina_VALUE < Ulaz.length) {
+            Ulaz[dužina_VALUE++] = VALUE;
             SMS_Terminal.문자(VALUE);
         } else if (VALUE >= 32 && VALUE < 127) redak_prelijevanje = true;
     }

@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[고리개수][буфер_көлөм];
     unsigned char жөнөтүү[고리개수][буфер_көлөм];
     uint16_t 소비, 생산;
-    int 물리주소, Даярдоо, 속도;
+    int 물리주소, Даярдоо, тездик;
     uint32_t 집계[5];
     uintptr_t 다음확인;
 } зымдуу_маани __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *түзмөк_маани) {
         물리읽기(BRGPHY_MII_BMSR);
         int абал_маани = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned ыкма_режим = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = ыкма_режим == 7 ? 1000 : ыкма_режим == 5 ? 100 : ыкма_режим == 2 ? 10 : 0;
-        зымдуу_маани.속도 = абал_маани >= 0 && (абал_маани & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (зымдуу_маани.속도) {
+        int тездик = ыкма_режим == 7 ? 1000 : ыкма_режим == 5 ? 100 : ыкма_режим == 2 ? 10 : 0;
+        зымдуу_маани.тездик = абал_маани >= 0 && (абал_маани & BRGPHY_BMSR_LINK) ? тездик : 0;
+        if (зымдуу_маани.тездик) {
             uint32_t Орнотуулар = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Орнотуулар &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Орнотуулар | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Орнотуулар = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Орнотуулар | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Орнотуулар | (тездик == 1000 ? GENET_UMAC_CMD_SPEED_1000 : тездик == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(түзмөк_маани)) netif_set_link_up(түзмөк_маани);
         } else if (netif_is_link_up(түзмөк_маани)) netif_set_link_down(түзмөк_маани);
     }
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *түзмөк_маани) {
     }
 }
 uint32_t 유선망집계(unsigned киргизме_жазуу_маани) {
-    return киргизме_жазуу_маани < 5 ? зымдуу_маани.집계[киргизме_жазуу_маани] : киргизме_жазуу_маани == 5 ? зымдуу_маани.속도 : киргизме_жазуу_маани == 6 ? зымдуу_маани.Даярдоо : 0;
+    return киргизме_жазуу_маани < 5 ? зымдуу_маани.집계[киргизме_жазуу_маани] : киргизме_жазуу_маани == 5 ? зымдуу_маани.тездик : киргизме_жазуу_маани == 6 ? зымдуу_маани.Даярдоо : 0;
 }

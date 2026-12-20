@@ -58,7 +58,7 @@ def Жүргүзүү():
         if символ_маани.startswith('jstream_') or символ_маани.startswith('jnet_') and символ_маани not in ('jnet_put', 'jnet_get'):
             экспорттоо_жадыбал[символ_маани.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = экспорттоо_жадыбал.pop(символ_маани)
     예제들 = ['public final class пакет { public static void Даярдоо() {']
-    for ЖОЛ in sorted((기준 / '예제').iterdir()):
+    for ЖОЛ in sorted((기준 / 'мисал').iterdir()):
         if ЖОЛ.is_file():
             예제들.append('명령해석기.статикалык_файл(%s, %s);' %
                 (json.dumps(ЖОЛ.name), json.dumps(ЖОЛ.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def Жүргүзүү():
         класс_жол = Path(작업경로)
         аткаруу_буйрук(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', класс_жол, '-sourcepath', класс_жол, '-d', класс_жол] + sorted((기준 / 'Булак').glob('*.java')) + [курам_жол / 'пакет.java', курам_жол / '예제꾸러미.java'])
-        # Файл·сырты·терезе 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # Файл·сырты·терезе 세션·통신과 Java экран 합성 배열을 모두 수용한다.
         аргумент_МАССИВ = ['sh', 저장소 / 'compiler/미리번역.sh', '--entry', 'өзөк.Жүргүзүү', '--heap-words', '1048576', '-o', курам_жол / 'kernel-java.c']
         for символ_маани, ыкма_киргизме_жазуу in sorted(экспорттоо_жадыбал.items()):
             аргумент_МАССИВ += ['--export', символ_маани + '=' + ыкма_киргизме_жазуу]

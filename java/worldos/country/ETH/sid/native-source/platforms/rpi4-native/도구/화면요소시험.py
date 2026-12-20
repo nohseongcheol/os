@@ -6,8 +6,8 @@ from 실행 import 기준,명령
 
 def 시작():
     목적위치=기준/'build/verification/swing';목적위치.mkdir(parents=True,exist_ok=True)
-    클래스경로=기준/'build/verification/new-java';클래스경로.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(기준/'dist/jkoros-native-korean.jar'),'-d',str(클래스경로),str(기준/'시험/자바/스윙시험.java'),str(기준/'시험/자바/한글창시험.java')])
+    Kifilete_Harumma=기준/'build/verification/new-java';Kifilete_Harumma.mkdir(parents=True,exist_ok=True)
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(기준/'dist/jkoros-native-korean.jar'),'-d',str(Kifilete_Harumma),str(기준/'시험/Java/스윙시험.java'),str(기준/'시험/Java/한글창시험.java')])
     검증기록={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest()};기록=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'
@@ -24,9 +24,9 @@ def 시작():
                 if time.monotonic()>끝위치 or 자료위치.poll() is not None:raise AssertionError(기록[현재위치:].decode('utf-8','replace'))
                 사건처리()
             return bytes(기록[현재위치:])
-        def 보내기(둘째값,확인표시=b'jkoros-native> '):
+        def Soy(둘째값,확인표시=b'jkoros-native> '):
             현재위치=len(기록);자료위치.stdin.write(둘째값);자료위치.stdin.flush();return 기다리기(확인표시,현재위치)
-        def 셸(문자열값):return 보내기((문자열값+'; echo __DONE__').encode()+b'\n',b'\r\n__DONE__\r\n')
+        def 셸(문자열값):return Soy((문자열값+'; echo __DONE__').encode()+b'\n',b'\r\n__DONE__\r\n')
         def 바로가기(셋째순번):return bytes([30,2,셋째순번,0,0,0,0])
         def 누르기(가로좌표,세로좌표):return bytes([30,1,1,가로좌표&255,가로좌표>>8,세로좌표&255,세로좌표>>8,30,1,0,가로좌표&255,가로좌표>>8,세로좌표&255,세로좌표>>8])
         def 명령방식():
@@ -36,22 +36,22 @@ def 시작():
             기다리기(b'jkoros-native> ',0)
             셸('terminal');사건처리(.3)
             자료=(기준/'build/verification/new-java/스윙시험.class').read_bytes()
-            보내기('load 스윙시험.class\n'.encode(),b'hex> ')
-            for 순번 in range(0,len(자료),64):보내기(자료[순번:순번+64].hex().encode()+b'\n',b'hex> ')
-            보내기(b'.\n')
-            보내기('java 스윙시험\n'.encode(),b'SWING READY')
+            Soy('load 스윙시험.class\n'.encode(),b'hex> ')
+            for 순번 in range(0,len(자료),64):Soy(자료[순번:순번+64].hex().encode()+b'\n',b'hex> ')
+            Soy(b'.\n')
+            Soy('java 스윙시험\n'.encode(),b'SWING READY')
             끝위치=time.monotonic()+3
             while time.monotonic()<끝위치:사건처리(.1)
             # JFrame centered at (120,100), content at y=130.
-            보내기(누르기(200,210),b'',)  # focus JTextField
+            Soy(누르기(200,210),b'',)  # focus JTextField
             자료위치.stdin.write('누리'.encode());자료위치.stdin.flush()
             끝위치=time.monotonic()+.3
             while time.monotonic()<끝위치:사건처리(.05)
-            결과=보내기(누르기(200,255),'SWING CLICK 이름누리'.encode())
-            기다리기(b'true',len(기록)-len(결과))
-            보내기(바로가기(1),b'TERMINAL FOCUS 2')
-            결과=셸('echo GUI_SUSPENDED_OK');assert b'GUI_SUSPENDED_OK' in 결과
-            보내기(누르기(180,12),b'TERMINAL FOCUS 1')
+            Guma=Soy(누르기(200,255),'SWING CLICK 이름누리'.encode())
+            기다리기(b'true',len(기록)-len(Guma))
+            Soy(바로가기(1),b'TERMINAL FOCUS 2')
+            Guma=셸('echo GUI_SUSPENDED_OK');assert b'GUI_SUSPENDED_OK' in Guma
+            Soy(누르기(180,12),b'TERMINAL FOCUS 1')
             끝위치=time.monotonic()+.3
             while time.monotonic()<끝위치:사건처리(.05)
             with socket.socket(socket.AF_UNIX) as 문자값:
@@ -64,15 +64,15 @@ def 시작():
                             반환값=json.loads(파일항목.readline())
                             if 'error' in 반환값:raise AssertionError(반환값)
                             if 'return' in 반환값:break
-            보내기(누르기(505,115))
+            Soy(누르기(505,115))
             셸('echo SWING_CLOSED_OK')
-            자료=(클래스경로/'한글창시험.class').read_bytes()
-            보내기('load 한글창시험.class\n'.encode(),b'hex> ')
-            for 순번 in range(0,len(자료),64):보내기(자료[순번:순번+64].hex().encode()+b'\n',b'hex> ')
-            보내기(b'.\n')
-            보내기('java 한글창시험\n'.encode(),b'KOREAN SWING READY')
-            보내기(누르기(200,255),'KOREAN SWING CLICK 이름'.encode())
-            보내기(누르기(505,115))
+            자료=(Kifilete_Harumma/'한글창시험.class').read_bytes()
+            Soy('load 한글창시험.class\n'.encode(),b'hex> ')
+            for 순번 in range(0,len(자료),64):Soy(자료[순번:순번+64].hex().encode()+b'\n',b'hex> ')
+            Soy(b'.\n')
+            Soy('java 한글창시험\n'.encode(),b'KOREAN SWING READY')
+            Soy(누르기(200,255),'KOREAN SWING CLICK suʼma'.encode())
+            Soy(누르기(505,115))
             셸('echo KOREAN_SWING_CLOSED_OK')
             검증기록.update(passed=True,direct_korean_gui=True,checks=['standard javax.swing JFrame/JLabel/JTextField/JButton in own EL0 JVM','SwingUtilities.invokeLater and ActionListener callbacks','Korean GUI text and UTF-8 keyboard input','3-second GUI lifetime and suspend/resume across terminals','JFrame title-bar X disposes window and returns to shell','한국어 창/단추/동작알림/화면일정 directly allocate objects and dispatch Korean callbacks; distinct from standard GUI types'])
             print('PASS: native Swing subset, Unicode input, action callback, lifecycle and suspension')

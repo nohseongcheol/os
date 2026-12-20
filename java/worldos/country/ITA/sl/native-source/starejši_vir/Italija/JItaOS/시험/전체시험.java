@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import Italija.JItaOS.pomnilnik_območje.pomnilnik_Upravitelj;
 import Italija.JItaOS.pomnilnik_območje.stran_Upravitelj;
-import Italija.JItaOS.입력.입력사건;
+import Italija.JItaOS.Vnos.입력사건;
 import Italija.JItaOS.작업.Proces_VALUE;
 import Italija.JItaOS.체계호출.체계호출;
 import Italija.JItaOS.datotečni_sistem.실행파일적재기;
@@ -19,7 +19,7 @@ import Italija.JItaOS.mreža_Sklad.mreža_Orodja;
 import Italija.JItaOS.mreža_Sklad.omrežna_plast;
 import Italija.JItaOS.naprava_VALUE.Ura;
 import Italija.JItaOS.서술자.opravek_stanje_segment;
-import Italija.JItaOS.화면.znak_zaslon;
+import Italija.JItaOS.ekran.znak_zaslon;
 import Italija.JItaOS.datotečni_sistem.primarna_particija_tabela;
 
 public final class 전체시험 {
@@ -121,12 +121,12 @@ public final class 전체시험 {
 
         실행파일적재기.IMAGE IMAGE_VALUE = new 실행파일적재기().검사(podatki);
         확인(IMAGE_VALUE.Start_naslov() == 0x04001000, "ELF Zaženi naslov");
-        확인(IMAGE_VALUE.구역들().size() == 1 && IMAGE_VALUE.구역들().get(0).종류() == 8, "ELF 빈 podatki odsek_VALUE");
+        확인(IMAGE_VALUE.구역들().size() == 1 && IMAGE_VALUE.구역들().get(0).vrsta() == 8, "ELF 빈 podatki odsek_VALUE");
         int 서술자 = jedro_VALUE.체계호출().Odpri(jedro_VALUE.첫과정(), "시험", 체계호출.samo_za_branje_zastavica);
         확인(jedro_VALUE.체계호출().Datoteka_nadzor(jedro_VALUE.첫과정(), 서술자, 2, 1) == 0, "Izvedi_ukaz 시 Zapri Nastavitve");
         확인(jedro_VALUE.체계호출().Izvedi_ukaz(jedro_VALUE.첫과정(), podatki, new String[] {"시험", "값"}, new String[] {"jezik=slovenščina"}) == 0, "ELF Izvedi_ukaz IMAGE_VALUE 적재");
         확인(jedro_VALUE.첫과정().실행시작주소() == 0x04001000, "Izvedi_ukaz Zaženi naslov 반영");
-        확인(jedro_VALUE.첫과정().실행인자().length == 2 && jedro_VALUE.첫과정().환경값().length == 1, "Izvedi_ukaz 인자와 환경");
+        확인(jedro_VALUE.첫과정().실행인자().length == 2 && jedro_VALUE.첫과정().환경값().length == 1, "Izvedi_ukaz 인자와 Okolje");
         확인(!jedro_VALUE.첫과정().파일서술자().informacijska_tehnologija_odprto(서술자), "Izvedi_ukaz 시 서술자 Zapri");
         확인(jedro_VALUE.쪽관리().바이트읽기(jedro_VALUE.첫과정().naslov_Space(), 0x04002000) == 0, "빈 podatki odsek_VALUE nič_operand inicializirati");
     }
@@ -136,7 +136,7 @@ public final class 전체시험 {
         jedro_VALUE.입력관리().쥐이동(3, -2);
         입력사건 첫사건 = jedro_VALUE.입력관리().Naprej_dogodek();
         입력사건 SECOND_dogodek = jedro_VALUE.입력관리().Naprej_dogodek();
-        확인(첫사건.vrsta_dogodka() == 입력사건.종류.Ključ_ne_deluje, "자판 dogodek");
+        확인(첫사건.vrsta_dogodka() == 입력사건.vrsta.Ključ_ne_deluje, "자판 dogodek");
         확인(SECOND_dogodek.첫째값() == 3 && SECOND_dogodek.SECOND_VALUE() == -2, "쥐 premikati_VALUE dogodek");
     }
 
@@ -193,7 +193,7 @@ public final class 전체시험 {
 
         omrežna_plast sloj_VALUE = new omrežna_plast();
         int[] RECEIVED_COUNT = new int[1];
-        sloj_VALUE.register_uporabnik_podatki_enota(7, (podatki, Zaženi, 길이) -> RECEIVED_COUNT[0]++);
+        sloj_VALUE.register_uporabnik_podatki_enota(7, (podatki, Zaženi, dolžina) -> RECEIVED_COUNT[0]++);
         byte[] okvir_INDEX = new byte[14 + 20 + 8];
         okvir_INDEX[12] = 0x08;
         okvir_INDEX[13] = 0x00;
@@ -207,9 +207,9 @@ public final class 전체시험 {
     }
 
     private static void 화면과시계시험() {
-        znak_zaslon 화면 = new znak_zaslon();
-        화면.Izpis("가나\n다");
-        확인(화면.문자(0, 0) == '가' && 화면.문자(0, 1) == '다', "문자 화면 Izpis");
+        znak_zaslon ekran = new znak_zaslon();
+        ekran.Izpis("가나\n다");
+        확인(ekran.문자(0, 0) == '가' && ekran.문자(0, 1) == '다', "문자 ekran Izpis");
         Ura Ura = new Ura(100);
         for (int INDEX = 0; INDEX < 10; INDEX++) {
             Ura.utrip_VALUE();

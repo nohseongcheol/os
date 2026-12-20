@@ -16,8 +16,18 @@ static volatile uint32_t 우편자료[64] __attribute__((aligned(16)));
 static unsigned 화면준비됨;
 static uint32_t 팔기억킬로바이트;
 
-void *memset(void *자료위치, int 문자값, size_t 개수) { unsigned char *다음위치 = 자료위치; while (개수--) *다음위치++ = 문자값; return 자료위치; }
-void *memcpy(void *목적자료, const void *문자열값, size_t 개수) { unsigned char *첫째값 = 목적자료; const unsigned char *둘째값 = 문자열값; while (개수--) *첫째값++ = *둘째값++; return 목적자료; }
+void *逐個位元組填滿記憶體(void *寫入位址, int 填入值, size_t 位元組數目) {
+    for (size_t 位元組位置 = 0; 位元組位置 < 位元組數目; ++位元組位置) {
+        ((unsigned char *)寫入位址)[位元組位置] = (unsigned char)填入值;
+    }
+    return 寫入位址;
+}
+void *複製記憶體入面嘅位元組(void *寫入位址, const void *讀取位址, size_t 位元組數目) {
+    for (size_t 位元組位置 = 0; 位元組位置 < 位元組數目; ++位元組位置) {
+        ((unsigned char *)寫入位址)[位元組位置] = ((const unsigned char *)讀取位址)[位元組位置];
+    }
+    return 寫入位址;
+}
 
 static int 우편함(void) {
     uint32_t 요청 = (uint32_t)(uintptr_t)우편자료 | 8;
@@ -61,12 +71,12 @@ static unsigned 직렬이전글자;
 기계낱말 보드원시글자읽기(void) {
     int 원격글자=원격입력();if(원격글자>=0)return 원격글자;
     if (기계저장기(직렬장치 + 0x18) & 0x10) return (uint32_t)-1;
-    uint32_t 값 = 기계저장기(직렬장치);
-    if (값 & 0xf00) { 기계저장기(직렬장치 + 4) = 0; return (uint32_t)-1; }
-    return 값 & 255;
+    uint32_t 值 = 기계저장기(직렬장치);
+    if (值 & 0xf00) { 기계저장기(직렬장치 + 4) = 0; return (uint32_t)-1; }
+    return 值 & 255;
 }
 기계낱말 보드글자읽기(void) {
-    network_poll();
+    통신망살피기();
     static unsigned 꾸러미안쪽,사용량; static unsigned char 꾸러미자료[6];
     if(터미널대기())return (uint32_t)-4096;
     if(흐름목록){int32_t 문자값=자바셸입력();if(문자값!=-3)return (uint32_t)문자값;}
@@ -132,15 +142,15 @@ void 보드준비(void) {
     기억장벽();
     직렬글출력("JKOROS AARCH64 BARE METAL\r\n");
     사용자체계준비();
-    network_init();
+    통신망준비();
 }
-기계낱말 보드파일전송(기계낱말 동작) { return (uint32_t)ftp_control((int)동작); }
+기계낱말 보드파일전송(기계낱말 동작) { return (uint32_t)파일전송제어((int)동작); }
 기계낱말 보드망상태(기계낱말 항목, 기계낱말 번호) { return 망상태읽기(항목, 번호); }
 기계낱말 보드망설정(기계낱말 동작, 기계낱말 주소, 기계낱말 가림, 기계낱말 관문) { return (uint32_t)망설정하기(동작, 주소, 가림, 관문); }
 기계낱말 보드응답보내기(기계낱말 주소, 기계낱말 순서) { return (uint32_t)응답시험시작(주소, 순서); }
 기계낱말 보드응답읽기(기계낱말 항목) { return (uint32_t)응답시험읽기(항목); }
 기계낱말 보드전원끄기(void) {
-    ftp_control(0);
+    파일전송제어(0);
     for (unsigned 번호=0; 번호<32; 번호++) 통신닫기(번호);
     for (unsigned 번호=0; 번호<4; 번호++) 보드사용자제어(32+번호);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -177,7 +187,7 @@ void 보드준비(void) {
         0
     };
     for (size_t 순번 = 0; 순번 < sizeof(요청)/4; 순번++) 우편자료[순번] = 요청[순번];
-    // 위 메시지의 실제 길이를 사용: 태그 추가 시 길이 불일치를 방지한다.
+    // 위 메시지의 실제 길이를 사용: 태그 추가 시 長度 불일치를 방지한다.
     우편자료[0] = sizeof(요청);
     if (!우편함()) return 0;
     const unsigned 응답들[] = {4, 9, 14, 18, 22, 27, 32};
@@ -207,7 +217,7 @@ static int 현재작업;
 extern void 작업문맥바꾸기(작업문맥 *, 작업문맥 *);
 extern void 자바작업(int32_t);
 기계낱말 보드양보(void) {
-    network_poll();
+    통신망살피기();
     int 이전 = 현재작업, 다음 = (이전 + 1) % 3;
     while (다음 != 이전 && !실행중[다음]) 다음 = (다음 + 1) % 3;
     if (다음 != 이전) {
@@ -227,7 +237,7 @@ static void 작업첫시작(void) {
 }
 기계낱말 보드작업만들기(기계낱말 식별자) {
     if (식별자 < 1 || 식별자 > 2 || 실행중[식별자]) return (uint32_t)-1;
-    memset(&작업문맥들[식별자], 0, sizeof(작업문맥));
+    逐個位元組填滿記憶體(&작업문맥들[식별자], 0, sizeof(작업문맥));
     *(uint64_t *)쌓임공간들[식별자 - 1] = 0x6b6f726f7373746bull;
     작업문맥들[식별자].저장값[11] = (uintptr_t)작업첫시작;
     작업문맥들[식별자].저장값[12] = (uintptr_t)(쌓임공간들[식별자 - 1] + sizeof(쌓임공간들[0]));
@@ -248,3 +258,22 @@ extern unsigned char 커널쌓임공간끝[];
     return 0;
 }
 int *pk_errno_location(void) { static int 오류들[3]; return &오류들[현재작업]; }
+
+extern __typeof__(보드글자쓰기) board_putc __attribute__((alias("보드글자쓰기")));
+extern __typeof__(보드글자읽기) board_getc __attribute__((alias("보드글자읽기")));
+extern __typeof__(보드멈추기) board_stop __attribute__((alias("보드멈추기")));
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));
+extern __typeof__(보드양보) board_yield __attribute__((alias("보드양보")));
+extern __typeof__(보드예외) board_exception __attribute__((alias("보드예외")));
+extern __typeof__(보드예외수준) board_el __attribute__((alias("보드예외수준")));
+extern __typeof__(보드원시글자읽기) board_raw_getc __attribute__((alias("보드원시글자읽기")));
+extern __typeof__(보드작업만들기) board_task_create __attribute__((alias("보드작업만들기")));
+extern __typeof__(보드작업상태) board_task_state __attribute__((alias("보드작업상태")));
+extern __typeof__(보드준비) board_init __attribute__((alias("보드준비")));
+extern __typeof__(보드통로) board_channel __attribute__((alias("보드통로")));
+extern __typeof__(보드파일전송) board_ftp __attribute__((alias("보드파일전송")));
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(보드흐름설정) board_streams __attribute__((alias("보드흐름설정")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));
+extern __typeof__(逐個位元組填滿記憶體) memset __attribute__((alias("逐個位元組填滿記憶體")));
+extern __typeof__(複製記憶體入面嘅位元組) memcpy __attribute__((alias("複製記憶體入面嘅位元組")));

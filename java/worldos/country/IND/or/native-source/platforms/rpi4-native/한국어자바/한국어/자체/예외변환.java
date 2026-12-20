@@ -6,10 +6,10 @@ final class 예외변환 {
     private 예외변환() {}
     public static ଇନପୁଟ୍_ଆଉଟପୁଟ୍_ବ୍ୟତିକ୍ରମ ଇନପୁଟ୍_ଆଉଟପୁଟ୍(java.io.IOException ତ୍ରୁଟି) {
         if (ତ୍ରୁଟି instanceof ଇନପୁଟ୍_ଆଉଟପୁଟ୍_ବ୍ୟତିକ୍ରମ) return (ଇନପୁଟ୍_ଆଉଟପୁଟ୍_ବ୍ୟତିକ୍ରମ)ତ୍ରୁଟି;
-        if (ତ୍ରୁଟି instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("통신 대기시간을 넘었습니다.");
+        if (ତ୍ରୁଟି instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("ୟୋଗାୟୋଗ 대기시간을 넘었습니다.");
         if (ତ୍ରୁଟି instanceof java.net.UnknownHostException) return new ଠିକଣା_ଦୃଷ୍ଟିପାତ_ବ୍ୟତିକ୍ରମ("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (ତ୍ରୁଟି instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 ସ୍ତମ୍ଭ_ମୂଲ୍ୟ 수 없습니다.");
-        if (ତ୍ରୁଟି instanceof java.net.SocketException) return new 통신예외("통신 ସଂଯୋଗ_କରନ୍ତୁ 작업 ବିଫଳତା_ମୂଲ୍ୟ: " + ତ୍ରୁଟି.getMessage());
+        if (ତ୍ରୁଟି instanceof java.net.SocketException) return new 통신예외("ୟୋଗାୟୋଗ ସଂଯୋଗ_କରନ୍ତୁ 작업 ବିଫଳତା_ମୂଲ୍ୟ: " + ତ୍ରୁଟି.getMessage());
         return new ଇନପୁଟ୍_ଆଉଟପୁଟ୍_ବ୍ୟତିକ୍ରମ("ଇନପୁଟ୍_ଆଉଟପୁଟ୍ 작업 ବିଫଳତା_ମୂଲ୍ୟ: " + ତ୍ରୁଟି.getMessage());
     }
     public static RuntimeException ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ(RuntimeException ତ୍ରୁଟି) {

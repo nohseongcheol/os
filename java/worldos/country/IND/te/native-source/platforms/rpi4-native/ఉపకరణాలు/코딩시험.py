@@ -25,9 +25,9 @@ def నడుపుము():
             అమలు_చేయి_ఆదేశం('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=ప్రమాణం_డేటా/'ధార_మూల్యం.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/ధార_మూల్యం.c'),'-o',str(실행파일)])
-        అమలు_చేయి_ఆదేశం('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        అమలు_చేయి_ఆదేశం('korean-python',ప్రొజెక్ట్_మూలం/'예제/한글코딩/인사.py',['--include',str(ప్రొజెక్ట్_మూలం/'예제/한글코딩/한국어.py')],'안녕하세요 누리')
-        అమలు_చేయి_ఆదేశం('guest-korean-javac',ప్రొజెక్ట్_మూలం/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        అమలు_చేయి_ఆదేశం('c-stream-queues',실행파일,[],'C posix-kor 연결형 కమ్యూనికేషన్ PASS')
+        అమలు_చేయి_ఆదేశం('korean-python',ప్రొజెక్ట్_మూలం/'ఉదాహరణము/한글코딩/인사.py',['--include',str(ప్రొజెక్ట్_మూలం/'ఉదాహరణము/한글코딩/한국어.py')],'안녕하세요 누리')
+        అమలు_చేయి_ఆదేశం('guest-korean-javac',ప్రొజెక్ట్_మూలం/'ఉదాహరణము/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         నిర్ధారణ_నివేదిక['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(ప్రమాణం_డేటా/'report.json').write_text(json.dumps(నిర్ధారణ_నివేదిక,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':నడుపుము()

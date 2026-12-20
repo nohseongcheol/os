@@ -49,8 +49,8 @@ def Palaist():
                     LOG_RECORD.extend(dati)
             saruna_VALUE = threading.Thread(target=수집, daemon=True)
             saruna_VALUE.start()
-            def nogaides_stāvoklis(Word_SMS, 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def nogaides_stāvoklis(Word_SMS, 처음=0, Robeža=60):
+                끝 = time.monotonic() + Robeža
                 while Word_SMS not in LOG_RECORD[처음:]:
                     if time.monotonic()>끝 or Process_VALUE.poll() is not None:
                         raise AssertionError('Missing '+repr(Word_SMS)+'\n'+LOG_RECORD[처음:].decode('utf-8','replace'))
@@ -59,14 +59,14 @@ def Palaist():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            Vide = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def drošs_čaula(parole_VALUE, 명령어, Pievienot_ievade=()):
-                환경['JKOROS_TEST_PASSWORD']=parole_VALUE
+                Vide['JKOROS_TEST_PASSWORD']=parole_VALUE
                 Parametri=['ssh','-v']+list(Pievienot_ievade)+['-p',str(čaula_ports),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',명령어]
                 mērs=subprocess.run(Parametri,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                                    env=Vide,start_new_session=True,timeout=50)
                 return mērs
             mērs=drošs_čaula('!' + Uzstādījumi['ssh_password'], 'echo SHOULD_NOT_RUN')
             (Izvade/'ssh-rejected.log').write_bytes(mērs.stderr)
@@ -98,7 +98,7 @@ def Palaist():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(čaula_ports),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            대화=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            대화=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=Vide,start_new_session=True,bufsize=0)
             transkripcija=bytearray();atlase_VALUE=selectors.DefaultSelector();atlase_VALUE.register(대화.stdout,selectors.EVENT_READ)
             def 대화읽기(rādīt_VALUE):
                 izpildes_termiņš_VALUE=time.monotonic()+30
@@ -139,22 +139,22 @@ def Palaist():
             ziņot_VALUE['checks'].append('VNC incorrect password rejected')
             Savienoties,Statuss_VALUE=화면인증(Uzstādījumi['vnc_password']);assert Statuss_VALUE==0
             with Savienoties:
-                Savienoties.sendall(b'\x01');sākumstāvoklis=정확히(Savienoties,24);너비,높이=struct.unpack('!HH',sākumstāvoklis[:4]);Nosaukums=정확히(Savienoties,struct.unpack('!I',sākumstāvoklis[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Nosaukums
-                def 화면(palielinājums_solis=0):
-                    Savienoties.sendall(struct.pack('!BBHHHH',3,palielinājums_solis,0,0,너비,높이));머리=정확히(Savienoties,4);numurs=struct.unpack('!H',머리[2:])[0];kopsumma_VALUE=0
-                    zīmējums_VALUE=bytearray(너비*높이*4)
+                Savienoties.sendall(b'\x01');sākumstāvoklis=정확히(Savienoties,24);platums,augstums=struct.unpack('!HH',sākumstāvoklis[:4]);Nosaukums=정확히(Savienoties,struct.unpack('!I',sākumstāvoklis[20:24])[0])
+                assert (platums,augstums)==(640,480) and b'jkoros native'==Nosaukums
+                def ekrāns(palielinājums_solis=0):
+                    Savienoties.sendall(struct.pack('!BBHHHH',3,palielinājums_solis,0,0,platums,augstums));머리=정확히(Savienoties,4);numurs=struct.unpack('!H',머리[2:])[0];kopsumma_VALUE=0
+                    zīmējums_VALUE=bytearray(platums*augstums*4)
                     for _ in range(numurs):
-                        x_koordināta,세로좌표,영역너비,영역높이,metode_MODE=struct.unpack('!HHHHi',정확히(Savienoties,12));assert metode_MODE==0 and x_koordināta+영역너비<=너비 and 세로좌표+영역높이<=높이
+                        x_koordināta,세로좌표,영역너비,영역높이,metode_MODE=struct.unpack('!HHHHi',정확히(Savienoties,12));assert metode_MODE==0 and x_koordināta+영역너비<=platums and 세로좌표+영역높이<=augstums
                         attēla_elements=정확히(Savienoties,영역너비*영역높이*4);kopsumma_VALUE+=len(attēla_elements)
-                        for Līniju in range(영역높이):zīmējums_VALUE[((세로좌표+Līniju)*너비+x_koordināta)*4:((세로좌표+Līniju)*너비+x_koordināta+영역너비)*4]=attēla_elements[Līniju*영역너비*4:(Līniju+1)*영역너비*4]
+                        for Līniju in range(영역높이):zīmējums_VALUE[((세로좌표+Līniju)*platums+x_koordināta)*4:((세로좌표+Līniju)*platums+x_koordināta+영역너비)*4]=attēla_elements[Līniju*영역너비*4:(Līniju+1)*영역너비*4]
                     if not palielinājums_solis:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(zīmējums_VALUE),'raw','BGRX').save(str(Izvade/'native-vnc.png'))
+                        Image.frombytes('RGB',(platums,augstums),bytes(zīmējums_VALUE),'raw','BGRX').save(str(Izvade/'native-vnc.png'))
                     return numurs,kopsumma_VALUE
-                numurs,kopsumma_VALUE=화면();assert numurs>0 and kopsumma_VALUE==너비*높이*4
+                numurs,kopsumma_VALUE=ekrāns();assert numurs>0 and kopsumma_VALUE==platums*augstums*4
                 ziņot_VALUE['checks'].append('Native framebuffer RFB full update {} bytes'.format(kopsumma_VALUE))
-                numurs,kopsumma_VALUE=화면(1);assert kopsumma_VALUE<너비*높이*4
+                numurs,kopsumma_VALUE=ekrāns(1);assert kopsumma_VALUE<platums*augstums*4
                 ziņot_VALUE['checks'].append('RFB incremental update')
                 처음=len(LOG_RECORD)
                 for rakstzīme_VALUE in 'echo VNC_NATIVE_PASS\r':

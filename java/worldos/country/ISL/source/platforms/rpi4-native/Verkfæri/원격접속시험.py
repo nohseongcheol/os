@@ -49,8 +49,8 @@ def Keyra_2():
                     LOG_lína.extend(gögn)
             þráður_VALUE = threading.Thread(target=수집, daemon=True)
             þráður_VALUE.start()
-            def Bíddu_staða(Word_SMS, 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def Bíddu_staða(Word_SMS, 처음=0, Takmörk=60):
+                끝 = time.monotonic() + Takmörk
                 while Word_SMS not in LOG_lína[처음:]:
                     if time.monotonic()>끝 or Ferli_VALUE.poll() is not None:
                         raise AssertionError('Missing '+repr(Word_SMS)+'\n'+LOG_lína[처음:].decode('utf-8','replace'))
@@ -59,14 +59,14 @@ def Keyra_2():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            Umhverfi = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def öruggt_skel(aðgangsorð_VALUE, skipun_VALUE, 추가=()):
-                환경['JKOROS_TEST_PASSWORD']=aðgangsorð_VALUE
+                Umhverfi['JKOROS_TEST_PASSWORD']=aðgangsorð_VALUE
                 Viðföng=['ssh','-v']+list(추가)+['-p',str(skel_gátt),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',skipun_VALUE]
                 NIÐURSTAÐA=subprocess.run(Viðföng,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                                    env=Umhverfi,start_new_session=True,timeout=50)
                 return NIÐURSTAÐA
             NIÐURSTAÐA=öruggt_skel('!' + Stillingar['ssh_password'], 'echo SHOULD_NOT_RUN')
             (úttak/'ssh-rejected.log').write_bytes(NIÐURSTAÐA.stderr)
@@ -98,7 +98,7 @@ def Keyra_2():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(skel_gátt),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            gagnvirkur_lota=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            gagnvirkur_lota=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=Umhverfi,start_new_session=True,bufsize=0)
             대화기록=bytearray();val_VALUE=selectors.DefaultSelector();val_VALUE.register(gagnvirkur_lota.stdout,selectors.EVENT_READ)
             def 대화읽기(sýna_VALUE):
                 마감=time.monotonic()+30
@@ -139,22 +139,22 @@ def Keyra_2():
             skrá_VALUE_ddf2aaf3['checks'].append('VNC incorrect password rejected')
             Tengjast,staða_VALUE_e10195a1=화면인증(Stillingar['vnc_password']);assert staða_VALUE_e10195a1==0
             with Tengjast:
-                Tengjast.sendall(b'\x01');초기=정확히(Tengjast,24);너비,높이=struct.unpack('!HH',초기[:4]);Heiti=정확히(Tengjast,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Heiti
+                Tengjast.sendall(b'\x01');초기=정확히(Tengjast,24);breidd,hæð=struct.unpack('!HH',초기[:4]);Heiti=정확히(Tengjast,struct.unpack('!I',초기[20:24])[0])
+                assert (breidd,hæð)==(640,480) and b'jkoros native'==Heiti
                 def 화면(증분=0):
-                    Tengjast.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(Tengjast,4);númer=struct.unpack('!H',머리[2:])[0];samtala_VALUE=0
-                    teikning_VALUE=bytearray(너비*높이*4)
+                    Tengjast.sendall(struct.pack('!BBHHHH',3,증분,0,0,breidd,hæð));머리=정확히(Tengjast,4);númer=struct.unpack('!H',머리[2:])[0];samtala_VALUE=0
+                    teikning_VALUE=bytearray(breidd*hæð*4)
                     for _ in range(númer):
-                        x_hnit,Y_hnit,영역너비,영역높이,aðferð_MODE=struct.unpack('!HHHHi',정확히(Tengjast,12));assert aðferð_MODE==0 and x_hnit+영역너비<=너비 and Y_hnit+영역높이<=높이
+                        x_hnit,Y_hnit,영역너비,영역높이,aðferð_MODE=struct.unpack('!HHHHi',정확히(Tengjast,12));assert aðferð_MODE==0 and x_hnit+영역너비<=breidd and Y_hnit+영역높이<=hæð
                         díll=정확히(Tengjast,영역너비*영역높이*4);samtala_VALUE+=len(díll)
-                        for Lína in range(영역높이):teikning_VALUE[((Y_hnit+Lína)*너비+x_hnit)*4:((Y_hnit+Lína)*너비+x_hnit+영역너비)*4]=díll[Lína*영역너비*4:(Lína+1)*영역너비*4]
+                        for Lína in range(영역높이):teikning_VALUE[((Y_hnit+Lína)*breidd+x_hnit)*4:((Y_hnit+Lína)*breidd+x_hnit+영역너비)*4]=díll[Lína*영역너비*4:(Lína+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(teikning_VALUE),'raw','BGRX').save(str(úttak/'native-vnc.png'))
+                        Image.frombytes('RGB',(breidd,hæð),bytes(teikning_VALUE),'raw','BGRX').save(str(úttak/'native-vnc.png'))
                     return númer,samtala_VALUE
-                númer,samtala_VALUE=화면();assert númer>0 and samtala_VALUE==너비*높이*4
+                númer,samtala_VALUE=화면();assert númer>0 and samtala_VALUE==breidd*hæð*4
                 skrá_VALUE_ddf2aaf3['checks'].append('Native framebuffer RFB full update {} bytes'.format(samtala_VALUE))
-                númer,samtala_VALUE=화면(1);assert samtala_VALUE<너비*높이*4
+                númer,samtala_VALUE=화면(1);assert samtala_VALUE<breidd*hæð*4
                 skrá_VALUE_ddf2aaf3['checks'].append('RFB incremental update')
                 처음=len(LOG_lína)
                 for stafur_VALUE in 'echo VNC_NATIVE_PASS\r':
@@ -162,12 +162,12 @@ def Keyra_2():
                     Tengjast.sendall(struct.pack('!BBHI',4,1,0,tákn));Tengjast.sendall(struct.pack('!BBHI',4,0,0,tákn))
                 Bíddu_staða(b'VNC_NATIVE_PASS',처음)
                 skrá_VALUE_ddf2aaf3['checks'].append('Authenticated VNC keyboard executes guest shell command')
-                def 글쇠(tákn,ýta_VALUE=1):Tengjast.sendall(struct.pack('!BBHI',4,ýta_VALUE,0,tákn))
+                def takki(tákn,ýta_VALUE=1):Tengjast.sendall(struct.pack('!BBHI',4,ýta_VALUE,0,tákn))
                 처음=len(LOG_lína)
-                for stafur_VALUE in 'echo ':글쇠(ord(stafur_VALUE))
-                글쇠(0xffc6)
-                for stafur_VALUE in 'gksrmf':글쇠(ord(stafur_VALUE))
-                글쇠(0xffc6);글쇠(0xff0d)
+                for stafur_VALUE in 'echo ':takki(ord(stafur_VALUE))
+                takki(0xffc6)
+                for stafur_VALUE in 'gksrmf':takki(ord(stafur_VALUE))
+                takki(0xffc6);takki(0xff0d)
                 Bíddu_staða('\r\n한글\r\n'.encode(),처음)
                 skrá_VALUE_ddf2aaf3['checks'].append('Native VNC F9 two-set Hangul composition')
                 Tengjast.sendall(struct.pack('!BBHH',5,0,120,100))

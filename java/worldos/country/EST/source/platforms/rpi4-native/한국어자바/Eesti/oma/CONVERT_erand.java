@@ -6,10 +6,10 @@ final class CONVERT_erand {
     private CONVERT_erand() {}
     public static I_O_erand I_O(java.io.IOException VIGA) {
         if (VIGA instanceof I_O_erand) return (I_O_erand)VIGA;
-        if (VIGA instanceof java.net.SocketTimeoutException) return new Oota_TIMEOUT_erand("통신 대기시간을 넘었습니다.");
+        if (VIGA instanceof java.net.SocketTimeoutException) return new Oota_TIMEOUT_erand("Suhtlemine 대기시간을 넘었습니다.");
         if (VIGA instanceof java.net.UnknownHostException) return new ADDRESS_LOOKUP_erand("주소를 확인할 number 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (VIGA instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 veerg_VALUE number 없습니다.");
-        if (VIGA instanceof java.net.SocketException) return new 통신예외("통신 Ühendu 작업 tõrge_VALUE: " + VIGA.getMessage());
+        if (VIGA instanceof java.net.SocketException) return new 통신예외("Suhtlemine Ühendu 작업 tõrge_VALUE: " + VIGA.getMessage());
         return new I_O_erand("I_O 작업 tõrge_VALUE: " + VIGA.getMessage());
     }
     public static RuntimeException Täida_käsk(RuntimeException VIGA) {

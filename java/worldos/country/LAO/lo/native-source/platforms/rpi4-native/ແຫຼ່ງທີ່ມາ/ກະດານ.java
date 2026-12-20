@@ -2,18 +2,18 @@
 /** ARM64 ເຄື່ອງຈັກ 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class ກະດານ {
     public static native int 표시화소읽기(int 가로, int ລວງຕັ້ງ_ຈັດຕໍາແຫນ່ງ);
-    public static native void ຂຽນ_ສະແດງຜົນ_ເປ_ລ(int 가로, int ລວງຕັ້ງ_ຈັດຕໍາແຫນ່ງ, int 색);
+    public static native void ຂຽນ_ສະແດງຜົນ_ເປ_ລ(int 가로, int ລວງຕັ້ງ_ຈັດຕໍາແຫນ່ງ, int ສີ);
     public static native int ທາງ_ໄກ_ຄວບຄຸມ(int 종류, int ຄໍາສັ່ງ);
     public static native void ຈົບ_ທາງ_ໄກ_ຄໍາສັ່ງ(int ສະຖານະ_ຄ່າ);
     public static native void ທາງ_ໄກ_ລໍຖ້າ(int ສະຖານະ_ຄ່າ);
     public static native void 직렬쓰기(int ຄ່າ);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int ມິນລີວິນາທີ();
     public static native int ຊີພີຢູ_ການອະນຸຍາດ_ລະດັບ();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int ລວງຕັ້ງ_ຈັດຕໍາແຫນ່ງ, int 색);
+    public static native void 화면점(int 가로, int ລວງຕັ້ງ_ຈັດຕໍາແຫນ່ງ, int ສີ);
     public static native void ລະງັບ_ຊີພີຢູ();
     public static native int ສ້າງ_ຫນ້າວຽກ(int ດັດຊະນີ);
     public static native int ຫນ້າວຽກ_ສະຖານະ(int ດັດຊະນີ);

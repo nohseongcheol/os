@@ -60,9 +60,9 @@ public final class 배정기 {
                 continue;
             }
             if (후보.imimerere_agaciro() == Inzira_imimerere.gusohoka_porogaramu) {
-                int 결과 = (후보.종료값() & 0xff) << 8;
+                int Igisubizo = (후보.종료값() & 0xff) << 8;
                 Utwambi_tw_igikorwa.remove(Integer.valueOf(후보.indanga_agaciro()));
-                return 결과;
+                return Igisubizo;
             }
             return 기다리지않음 ? 0 : -11;
         }

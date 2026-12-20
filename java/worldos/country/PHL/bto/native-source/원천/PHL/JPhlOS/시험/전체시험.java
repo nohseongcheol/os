@@ -123,7 +123,7 @@ public final class 전체시험 {
         확인(영상.시작주소() == 0x04001000, "ELF 시작 주소");
         확인(영상.구역들().size() == 1 && 영상.구역들().get(0).종류() == 8, "ELF 빈 자료 구역");
         int 서술자 = 커널.체계호출().열기(커널.첫과정(), "시험", 체계호출.읽기만);
-        확인(커널.체계호출().파일제어(커널.첫과정(), 서술자, 2, 1) == 0, "실행 시 닫기 설정");
+        확인(커널.체계호출().파일제어(커널.첫과정(), 서술자, 2, 1) == 0, "실행 시 닫기 Mga_kagustuhan");
         확인(커널.체계호출().실행(커널.첫과정(), 자료, new String[] {"시험", "값"}, new String[] {"언어=한국어"}) == 0, "ELF 실행 영상 적재");
         확인(커널.첫과정().실행시작주소() == 0x04001000, "실행 시작 주소 반영");
         확인(커널.첫과정().실행인자().length == 2 && 커널.첫과정().환경값().length == 1, "실행 인자와 환경");
@@ -217,16 +217,16 @@ public final class 전체시험 {
         확인(시계.지난밀리초() == 100, "시계 틱 변환");
     }
 
-    private static void 정수쓰기(byte[] 자료, int 위치, int 값) {
-        자료[위치] = (byte) 값;
-        자료[위치 + 1] = (byte) (값 >>> 8);
-        자료[위치 + 2] = (byte) (값 >>> 16);
-        자료[위치 + 3] = (byte) (값 >>> 24);
+    private static void 정수쓰기(byte[] 자료, int 위치, int Halaga) {
+        자료[위치] = (byte) Halaga;
+        자료[위치 + 1] = (byte) (Halaga >>> 8);
+        자료[위치 + 2] = (byte) (Halaga >>> 16);
+        자료[위치 + 3] = (byte) (Halaga >>> 24);
     }
 
-    private static void 짧은정수쓰기(byte[] 자료, int 위치, int 값) {
-        자료[위치] = (byte) 값;
-        자료[위치 + 1] = (byte) (값 >>> 8);
+    private static void 짧은정수쓰기(byte[] 자료, int 위치, int Halaga) {
+        자료[위치] = (byte) Halaga;
+        자료[위치 + 1] = (byte) (Halaga >>> 8);
     }
 
     private static void 확인(boolean 조건, String 이름) {

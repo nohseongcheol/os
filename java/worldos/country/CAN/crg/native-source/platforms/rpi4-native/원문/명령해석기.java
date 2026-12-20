@@ -8,14 +8,14 @@ public final class 명령해석기 {
     static void 원바이트(int 값) { 보드.직렬쓰기(값); }
     static int 줄읽기() { return 줄편집.읽기(); }
     static boolean 나누기(int 크기) {
-        int 위치 = 0, 끝 = 0; 토큰수 = 0;
-        while (위치 < 크기) {
-            while (위치 < 크기 && (줄[위치] == 32 || 줄[위치] == 9)) 위치++;
-            if (위치 == 크기) break;
+        int pozisyoon = 0, 끝 = 0; 토큰수 = 0;
+        while (pozisyoon < 크기) {
+            while (pozisyoon < 크기 && (줄[pozisyoon] == 32 || 줄[pozisyoon] == 9)) pozisyoon++;
+            if (pozisyoon == 크기) break;
             if (토큰수 == 16) { 단말.쓰기("명령 해석: 인수가 너무 많습니다\n"); return false; }
             시작점[토큰수] = 끝; int 인용 = 0;
-            while (위치 < 크기) {
-                int 값 = 줄[위치++];
+            while (pozisyoon < 크기) {
+                int 값 = 줄[pozisyoon++];
                 if (인용 == 0 && (값 == 32 || 값 == 9)) break;
                 if (값 == 인용) { 인용 = 0; continue; }
                 if (인용 == 0 && (값 == 39 || 값 == 34)) { 인용 = 값; continue; }
@@ -165,10 +165,10 @@ public final class 명령해석기 {
         return 보드.사용자실행(번호);
     }
     static void 글바이트(int 파일, int 값) { 기억파일.쓰기(파일, 값); }
-    static void 정적파일(String 이름, String 내용) {
+    static void 정적파일(String noon, String 내용) {
         // 꾸러미 파일명은 ASCII. 파일 내용은 UTF-8로 저장한다.
-        기억파일.경로시작(이름.length());
-        for (int 반복자리 = 0; 반복자리 < 이름.length(); 반복자리++) 기억파일.경로바이트(반복자리, 이름.charAt(반복자리));
+        기억파일.경로시작(noon.length());
+        for (int 반복자리 = 0; 반복자리 < noon.length(); 반복자리++) 기억파일.경로바이트(반복자리, noon.charAt(반복자리));
         int 파일 = 기억파일.열기(193); if (파일 < 0) return;
         for (int 반복자리 = 0; 반복자리 < 내용.length(); 반복자리++) {
             int 문자값 = 내용.charAt(반복자리);
@@ -190,25 +190,25 @@ public final class 명령해석기 {
         단말.쓰기("  Ctrl+Shift+U: Unicode hex → Enter | Right Alt: AltGr\n");
         단말.쓰기("  help input | vi: i ... Esc :wq | Ctrl+Shift+T: + terminal\n");
     }
-    static int 예제경로(String 이름) {
+    static int 예제경로(String noon) {
         int 바이트수 = 0;
-        for (int 반복자리 = 0; 반복자리 < 이름.length(); 반복자리++) { int 문자값 = 이름.charAt(반복자리); if (문자값 >= 0xd800 && 문자값 <= 0xdfff) return -22; 바이트수 += 문자값 < 128 ? 1 : 문자값 < 2048 ? 2 : 3; }
+        for (int 반복자리 = 0; 반복자리 < noon.length(); 반복자리++) { int 문자값 = noon.charAt(반복자리); if (문자값 >= 0xd800 && 문자값 <= 0xdfff) return -22; 바이트수 += 문자값 < 128 ? 1 : 문자값 < 2048 ? 2 : 3; }
         int 처리값 = 기억파일.경로시작(바이트수); if (처리값 < 0) return 처리값;
         int 자리 = 0;
-        for (int 반복자리 = 0; 반복자리 < 이름.length(); 반복자리++) {
-            int 문자값 = 이름.charAt(반복자리);
+        for (int 반복자리 = 0; 반복자리 < noon.length(); 반복자리++) {
+            int 문자값 = noon.charAt(반복자리);
             if (문자값 < 128) 기억파일.경로바이트(자리++, 문자값);
             else if (문자값 < 2048) { 기억파일.경로바이트(자리++, 0xc0 | (문자값 >> 6)); 기억파일.경로바이트(자리++, 0x80 | (문자값 & 63)); }
             else { 기억파일.경로바이트(자리++, 0xe0 | (문자값 >> 12)); 기억파일.경로바이트(자리++, 0x80 | ((문자값 >> 6) & 63)); 기억파일.경로바이트(자리++, 0x80 | (문자값 & 63)); }
         }
         return 0;
     }
-    static int 예제폴더(String 이름) {
-        int 처리값 = 예제경로(이름); if (처리값 < 0) return 처리값;
+    static int 예제폴더(String noon) {
+        int 처리값 = 예제경로(noon); if (처리값 < 0) return 처리값;
         처리값 = 기억파일.폴더만들기(); return 처리값 == -17 ? 0 : 처리값;
     }
-    static int 예제파일(String 이름, String 자료) {
-        int 처리값 = 예제경로(이름); if (처리값 < 0) return 처리값;
+    static int 예제파일(String noon, String 자료) {
+        int 처리값 = 예제경로(noon); if (처리값 < 0) return 처리값;
         int 파일 = 기억파일.열기(193); if (파일 == -17) return 0; if (파일 < 0) return 파일;
         for (int 반복자리 = 0; 반복자리 < 자료.length(); 반복자리 += 2) {
             처리값 = 기억파일.쓰기(파일, 십육(자료.charAt(반복자리)) * 16 + 십육(자료.charAt(반복자리 + 1)));

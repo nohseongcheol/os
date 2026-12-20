@@ -4,6 +4,6 @@ package Galego.자체;
 /** 한국어로 declaración·던지기·잡기를 할 수 있는 실행예외. */
 public class 실행예외 extends java.lang.RuntimeException {
     public 실행예외() { super(); }
-    public 실행예외(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public 실행예외(String Descrición) { super(Descrición); }
+    public String Descrición() { return getMessage(); }
 }

@@ -35,13 +35,13 @@ public final class 실행관리 {
         }
     }
 
-    static int 찾기(int[] 입력, int 시작, int 길이) {
+    static int 찾기(int[] inndata, int 시작, int 길이) {
         if (길이 <= 0 || 길이 >= 16) return 0;
         for (int 번호 = 0; 번호 < 묶음개수(); 번호++) {
             int 항목 = 장치.실행묶음() + 8 + 번호 * 24;
             boolean 같음 = 장치.기억읽기(항목 + 길이) == 0;
             for (int 글자 = 0; 글자 < 길이; 글자++)
-                if (입력[시작 + 글자] != 장치.기억읽기(항목 + 글자)) 같음 = false;
+                if (inndata[시작 + 글자] != 장치.기억읽기(항목 + 글자)) 같음 = false;
             if (같음) return 항목;
         }
         return 0;
@@ -78,11 +78,11 @@ public final class 실행관리 {
         return 실행가능 ? 진입 : -8;
     }
 
-    static int 실행(int[] 입력, int 시작, int 길이) {
-        while (시작 < 길이 && 입력[시작] == ' ') 시작++;
+    static int 실행(int[] inndata, int 시작, int 길이) {
+        while (시작 < 길이 && inndata[시작] == ' ') 시작++;
         int 끝 = 시작;
-        while (끝 < 길이 && 입력[끝] != ' ') 끝++;
-        int 항목 = 찾기(입력, 시작, 끝 - 시작);
+        while (끝 < 길이 && inndata[끝] != ' ') 끝++;
+        int 항목 = 찾기(inndata, 시작, 끝 - 시작);
         if (항목 == 0) return -2;
         int 위치 = 수(항목 + 16), 크기 = 수(항목 + 20);
         if (위치 < 8 + 묶음개수() * 24 || 크기 < 52 || 위치 > 장치.실행묶음크기() - 크기) return -8;
@@ -100,14 +100,14 @@ public final class 실행관리 {
         인수수 = 0;
         int 저장 = 인수시작;
         while (끝 < 길이) {
-            while (끝 < 길이 && 입력[끝] == ' ') 끝++;
+            while (끝 < 길이 && inndata[끝] == ' ') 끝++;
             if (끝 == 길이) break;
             if (인수수 == 인수주소.length) return -22;
             시작 = 끝;
-            while (끝 < 길이 && 입력[끝] != ' ') 끝++;
+            while (끝 < 길이 && inndata[끝] != ' ') 끝++;
             인수주소[인수수++] = 저장;
             수쓰기(저장, 끝 - 시작);
-            for (int 글자 = 시작; 글자 < 끝; 글자++) 수쓰기(저장 + 4 + (글자 - 시작) * 4, 입력[글자]);
+            for (int 글자 = 시작; 글자 < 끝; 글자++) 수쓰기(저장 + 4 + (글자 - 시작) * 4, inndata[글자]);
             저장 += 4 + (끝 - 시작) * 4;
         }
         통신망.과정정리();

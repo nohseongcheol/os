@@ -1,4 +1,4 @@
-"""자체 커널의 iFayili·통신·화면 호출과 isiXhosa 예외. 표준 이름은 이 연결부에서만 쓴다."""
+"""자체 커널의 iFayili·Unxibelelwano·Iskrini 호출과 isiXhosa 예외. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as Indlela_yokusebenza
 import sys as ixesha_lokusebenza_kolwimi_oluqhelekileyo
 
@@ -13,10 +13,10 @@ inani_elipheleleyo = int
 다시시도오류 = 11
 
 class inkqubo_impazamo(OSError):
-    def __init__(자신, indeksa, 설명="Indlela_yokusebenza 작업에 실패했습니다."):
-        super().__init__(indeksa, 설명)
+    def __init__(자신, indeksa, Inkcazo="Indlela_yokusebenza 작업에 실패했습니다."):
+        super().__init__(indeksa, Inkcazo)
         자신.indeksa = indeksa
-        자신.설명 = 설명
+        자신.Inkcazo = Inkcazo
 
 def 운영호출(INKQUBO_ixabiso, *인수):
     try:

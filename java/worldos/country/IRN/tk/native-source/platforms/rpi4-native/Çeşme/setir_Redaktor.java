@@ -110,8 +110,8 @@ public final class setir_Redaktor {
         kursor_baha = Ululyk; 다시();
     }
     static int 탈출읽기() {
-        int 시작점 = 보드.밀리초();
-        while (보드.밀리초() - 시작점 < 80) { int baýt_maglumat = 보드.직렬읽기(); if (baýt_maglumat >= 0) return baýt_maglumat; 보드.togtatmak_CPU(); }
+        int 시작점 = 보드.millisekunt();
+        while (보드.millisekunt() - 시작점 < 80) { int baýt_maglumat = 보드.직렬읽기(); if (baýt_maglumat >= 0) return baýt_maglumat; 보드.togtatmak_CPU(); }
         return -1;
     }
     static void 탈출() {

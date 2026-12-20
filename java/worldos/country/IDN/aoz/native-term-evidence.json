@@ -38,5 +38,124 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "언어": "uab",
+      "오른쪽": "ʔneʔu",
+      "왼쪽": "ʔliʔ",
+      "나라": "pah",
+      "둘": "nua",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_uab"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "나라": [
+      "pah",
+      "wikt-native/Uab Meto"
+    ],
+    "둘": [
+      "nua",
+      "wikt-native/Uab Meto",
+      {
+        "comparative_evidence": {
+          "etymon_id": "30558",
+          "form": "*duSa",
+          "language": "PAN",
+          "reference": "https://github.com/lexibank/acd/blob/16085f25f14b43878d3d84d484ee1092f9e40335/cldf/cognatesets.csv",
+          "relation": "cognate in reconstructed set"
+        },
+        "entry_language": "Uab Meto",
+        "form": "*duha",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ],
+    "언어": [
+      "uab",
+      "wikt/language"
+    ],
+    "오른쪽": [
+      "ʔneʔu",
+      "panlex/207/aoz-000/199"
+    ],
+    "왼쪽": [
+      "ʔliʔ",
+      "panlex/207/aoz-000/200"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Uab Meto/pah": {
+      "url": "https://en.wiktionary.org/wiki/pah#Uab_Meto",
+      "language": "aoz"
+    },
+    "wikt-native/Uab Meto/nua": {
+      "url": "https://en.wiktionary.org/wiki/nua#Uab_Meto",
+      "language": "aoz"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_uab",
+      "subject_role": "언어",
+      "attestation": [
+        "uab",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

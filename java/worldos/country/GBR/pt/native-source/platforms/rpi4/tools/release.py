@@ -19,7 +19,7 @@ def main():
         temporary.replace(output)
     names = ['jkoros-rpi4-system.img', 'jkoros-rpi4-system.img.gz', 'jkoros-user.img',
              'jkoros-user.img.gz', 'openjdk25-jdk-linux-aarch64-musl.tar.gz',
-             'openjdk25-jre-linux-aarch64-musl.tar.gz', '한국어자바.jar']
+             'openjdk25-jre-linux-aarch64-musl.tar.gz', 'JavaLocalizado.jar']
     metadata = []
     for name in names:
         path = dist / name

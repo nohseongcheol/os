@@ -9,6 +9,6 @@ if __name__ == '__main__':
     실행기.run_module('올리기', run_name='__main__', alter_sys=True)
 else:
     구현 = 가져오기.import_module('올리기')
-    대응 = {'data': '자료', 'i': '순번', 'name': '이름', 'c': '문자값', 'p': '자료위치', 'args': '인수배열'}
+    대응 = {'data': '자료', 'i': '순번', 'name': 'asa', 'c': '문자값', 'p': '자료위치', 'args': '인수배열'}
     for 이전, 현재 in 대응.items():
         if hasattr(구현, 현재): globals()[이전] = getattr(구현, 현재)

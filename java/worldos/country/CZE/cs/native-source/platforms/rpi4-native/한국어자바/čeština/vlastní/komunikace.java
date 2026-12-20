@@ -31,8 +31,8 @@ public final class komunikace {
         } catch (java.io.IOException chyba) { throw CONVERT_výjimka.vstup_a_výstup(chyba); }
         catch (RuntimeException chyba) { throw CONVERT_výjimka.Provést_příkaz(chyba); }
     }
-    public static void TIMEOUT(DatagramSocket účastník, int 밀리초) throws vstup_a_výstup_výjimka {
-        try { účastník.setSoTimeout(밀리초);
+    public static void TIMEOUT(DatagramSocket účastník, int milisekunda) throws vstup_a_výstup_výjimka {
+        try { účastník.setSoTimeout(milisekunda);
         } catch (java.io.IOException chyba) { throw CONVERT_výjimka.vstup_a_výstup(chyba); }
         catch (RuntimeException chyba) { throw CONVERT_výjimka.Provést_příkaz(chyba); }
     }

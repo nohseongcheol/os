@@ -30,16 +30,16 @@ def порча():
         нақша_ҷои_таъинот = ҷои_таъинот_қимат/'нақша_қимат.o'
         subprocess.check_call(['clang', '-std=c11', '-O2', '-c', str(ҷои_таъинот_қимат/'нақша_қимат.c'), '-o', str(нақша_ҷои_таъинот)])
         subprocess.check_call(фармон+[str(нақша_ҷои_таъинот), 'build/terminal-font.S', '-o', str(ҷои_таъинот_қимат/'화면갱신시험')], cwd=str(기준))
-        결과 = subprocess.check_output([str(ҷои_таъинот_қимат/'화면갱신시험')], timeout=30).decode()
-        (ҷои_таъинот_қимат/'санҷидани_эътибор.log').write_text(결과)
-        맞음 = re.search(r'([\d.]+) ms/move; (\d+) framebuffer writes/move', 결과)
-        assert 맞음 and 'PASS:' in 결과, 결과
+        натиҷа = subprocess.check_output([str(ҷои_таъинот_қимат/'화면갱신시험')], timeout=30).decode()
+        (ҷои_таъинот_қимат/'санҷидани_эътибор.log').write_text(натиҷа)
+        맞음 = re.search(r'([\d.]+) ms/move; (\d+) framebuffer writes/move', натиҷа)
+        assert 맞음 and 'PASS:' in натиҷа, натиҷа
         сабт_кардан_сабт.update(passed=True, move_count=80, resize_count=40, window_count=4,
                    host_cpu_ms_per_move=float(맞음[1]), mean_framebuffer_writes_per_move=int(맞음[2]),
                    full_redraw_reference_equal=True, untouched_outside_damage=True,
                    unchanged_pixels_not_written=True, repeated_position_not_repainted=True,
                    padded_stride_preserved=True)
-        print(결과, end='')
+        print(натиҷа, end='')
     finally:
         (ҷои_таъинот_қимат/'report.json').write_text(json.dumps(сабт_кардан_сабт, ensure_ascii=False, indent=2)+'\n')
 

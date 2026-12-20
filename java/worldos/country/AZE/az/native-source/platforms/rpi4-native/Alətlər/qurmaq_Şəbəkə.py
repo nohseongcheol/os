@@ -24,7 +24,7 @@ def yarat_Şəbəkə(kök_yol, 시언어번역기, Arxiv_alət, konfiqurasiya_Fo
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        icra_etmək_əmr([Arxiv_alət, 'rcs', 새라이브러리] + təyinat_Fayllar)
-        새라이브러리.replace(kitabxana)
+        Yeni_Kitabxana=Path(임시경로)/'libnetwork.a'
+        icra_etmək_əmr([Arxiv_alət, 'rcs', Yeni_Kitabxana] + təyinat_Fayllar)
+        Yeni_Kitabxana.replace(kitabxana)
     return kitabxana

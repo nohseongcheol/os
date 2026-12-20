@@ -11,3 +11,5 @@ int aṣàmúlò_bẹ̀rẹ̀(int 전달값) {
 }
 void *memset(void *자료위치, int iye, size_t 항목수) { unsigned char *èbúté_détà = 자료위치; while (항목수--) *èbúté_détà++ = iye; return 자료위치; }
 void *memcpy(void *èbúté_détà, const void *fọ́nrán_détà, size_t 항목수) { unsigned char *첫째값 = èbúté_détà; const unsigned char *둘째값 = fọ́nrán_détà; while (항목수--) *첫째값++ = *둘째값++; return èbúté_détà; }
+
+extern __typeof__(aṣàmúlò_bẹ̀rẹ̀) user_start __attribute__((alias("aṣàmúlò_bẹ̀rẹ̀")));

@@ -1,6 +1,7 @@
 original	localized	status
 c문자열	C_merkkijono	functional-proposal
 test_switch와재귀	testi_MUUTA_JA_rekursio	functional-proposal
+test_낱말	test_sananen	functional-proposal
 test_내보내기검증	testi_viedä_vahvistus	functional-proposal
 test_다른VM이름충돌	testi_muut_VM_nimi_ristiriita	functional-proposal
 test_붙이기유니코드	testi_liitä_JA_UNICODE	functional-proposal
@@ -26,12 +27,17 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 가림값	bittipeite	functional-proposal
 가상기계	VM	functional-proposal
 가상기계들	Näennäiskoneet	functional-proposal
+가상상자	VirtualBoxHallinta	functional-proposal
+가상상자실행	KäynnistysVirtualBoxilla	functional-proposal
 가상입력도구	virtuaalinen_syöte_työkalu	functional-proposal
 가상주소	näennäisosoite	functional-proposal
 가상표시장치	virtuaalinen_näyttö	functional-proposal
 가상호출	virtuaalinen_KUTSU	functional-proposal
+가운데	keskipiste	functional-proposal
 가져오기	OTA_ARVO	functional-proposal
 가지	haara_ARVO	functional-proposal
+가짜상자	VirtualBoxTestikaksonen	functional-proposal
+간격	Välit	functional-proposal
 감시	näyttö_ARVO	functional-proposal
 감시경로	näyttö_polku	functional-proposal
 값	ARVO	functional-proposal
@@ -90,6 +96,7 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 경로인수	polku_argumentti	functional-proposal
 경로읽기	lukea_polku	functional-proposal
 경로확인	vahvista_polku	functional-proposal
+계속	Jatka	functional-proposal
 계승	kertoma	functional-proposal
 계층	kerros_ARVO_e65604ef	functional-proposal
 고객	asiakas_ARVO	functional-proposal
@@ -246,6 +253,8 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 길이주소	kesto_OSOITE	functional-proposal
 길이포인터	kesto_osoitin	functional-proposal
 깃발	merkitä_ARVO	functional-proposal
+깊이	Syvyys	functional-proposal
+까닭	syy	functional-proposal
 꺼내기	POP_ARVO	functional-proposal
 꼬리표들	Luokat_luettelo	functional-proposal
 꾸러미	nippu	functional-proposal
@@ -273,8 +282,11 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 끝표시	lopettaa_puhelu_merkintä	functional-proposal
 끼워넣기	Lisää	functional-proposal
 나	SEKUNNIT_operandi	functional-proposal
+나누기	jakomerkki	functional-proposal
 나눔	jako_KR	functional-proposal
+나눗셈	jakolasku	functional-proposal
 나라	country_ARVO	functional-proposal
+나중에	Myöhemmin	functional-proposal
 나형	SEKUNNIT_operandi_TYYPPI	functional-proposal
 내려받기	ladata	functional-proposal
 내보낼함수	viedä_menetelmä	functional-proposal
@@ -284,14 +296,18 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 내용길이	Sisältö_kesto	functional-proposal
 내용시작	Sisältö_alku	functional-proposal
 내용자료	tiedot_data	functional-proposal
+너비	leveys	functional-proposal
 넓은글자	leveä_merkki	functional-proposal
 넘침	ylivuoto_ARVO	functional-proposal
 넘침여부	ylivuoto	functional-proposal
 네모그리기	Piirrä_suorakulmio	functional-proposal
 네바이트	lukea_KOKONAISLUKU	functional-proposal
 네이티브시험	testi_alkuperäinen	functional-proposal
+네트워크	netti	functional-proposal
 네트워크예제	Verkkoesimerkki	functional-proposal
+넷째	neljäs	functional-proposal
 논리곱	AND	functional-proposal
+높이	korkeus	functional-proposal
 누르기	osoittaa_painike	functional-proposal
 누름	paina_ARVO	functional-proposal
 다른매체	muut_tietoväline	functional-proposal
@@ -299,6 +315,7 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 다른항목	muut_merkintä	functional-proposal
 다리	silta_ARVO	functional-proposal
 다리형	silta_TYYPPI	functional-proposal
+다섯째	viides	functional-proposal
 다시	yrittää_uudelleen_ARVO	functional-proposal
 다음	Seuraava_kohde	functional-proposal
 다음가닥	Seuraava_säie	functional-proposal
@@ -315,6 +332,7 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 다음확인	tarkistaa_Seuraava_kohde	functional-proposal
 단계	vaihe_ARVO	functional-proposal
 단계수	vaihe_LASKE	functional-proposal
+단말	pääte	functional-proposal
 단말인가	tietojärjestelmät_Pääte	functional-proposal
 단어	Word_ARVO	functional-proposal
 단어값	Word_data	functional-proposal
@@ -340,9 +358,11 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 대화읽기	lukea_vuorovaikutteinen	functional-proposal
 대화허용	Salli_vuorovaikutteinen	functional-proposal
 대화형	vuorovaikutteinen	functional-proposal
+더하기	plusmerkki	functional-proposal
 덧붙이기	liitä_ARVO	functional-proposal
 덧붙임	liitä_tila	functional-proposal
 덧붙임여부	liitä	functional-proposal
+덧셈	yhteenlasku	functional-proposal
 덩이	lohko_ARVO	functional-proposal
 도구	työkalut	functional-proposal
 도구글자	työkalu_merkki	functional-proposal
@@ -389,6 +409,8 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 되돌림저장	tarkistuspiste	functional-proposal
 되돌림주소	silmukkaosoite	functional-proposal
 되보내기	päivitys_palaute	functional-proposal
+둘	kaksi	functional-proposal
+둘째	toinen	functional-proposal
 둘째값	SEKUNNIT_ARVO	functional-proposal
 둘째글자	SEKUNNIT_merkki	functional-proposal
 둘째사건	SEKUNNIT_tapahtuma	functional-proposal
@@ -397,6 +419,7 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 둘째화면	SEKUNNIT_GUI	functional-proposal
 뒤	BACK_ARVO	functional-proposal
 뒤길이	BACK_ARVO_kesto	functional-proposal
+뒤로	Takaisin	functional-proposal
 뒤범위	seuraava_alue	functional-proposal
 뒤파이프	seuraava_pystyviiva	functional-proposal
 뒤형	BACK_arvon_tyyppi	functional-proposal
@@ -407,11 +430,13 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 들어온수	Vastattu_LASKE	functional-proposal
 들어온연결	Vastattu_yhteys	functional-proposal
 등록	rekisteri_merkintä	functional-proposal
+등록목록	lueRekisteröityjenKoneidenLuettelo	functional-proposal
 따옴표	Lainaus	functional-proposal
 라이브러리	kirjasto	functional-proposal
 라이선스검토	lisenssi_arvostelu	functional-proposal
 량	määrä_ARVO	functional-proposal
 로그	LOG_ARVO	functional-proposal
+리눅스시작	LinuxProsessinAloituskohta	functional-proposal
 마감	määräaika_ARVO	functional-proposal
 마감시각	määräaika_AIKA	functional-proposal
 마디	solmu_ARVO	functional-proposal
@@ -522,6 +547,7 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 묶인주소	raja_OSOITE	functional-proposal
 묶임	tietojärjestelmät_raja	functional-proposal
 문맥	konteksti_ARVO	functional-proposal
+문서	Ohjeet	functional-proposal
 문서관리	viesti_Valvoja	functional-proposal
 문자값	merkkikoodi	functional-proposal
 문자단말	SMS_Pääte	functional-proposal
@@ -544,6 +570,7 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 미리번역기억조회	AOT_Muisti_HAKU	functional-proposal
 미리번역실행	AOT_CLR	functional-proposal
 미리번역원문	AOT_lähde	functional-proposal
+밀리초	millisekunti	functional-proposal
 밀어올리기	vierittää	functional-proposal
 밑	PERUS_ARVO	functional-proposal
 바깥전문보내기	lähettää_ulkoinen_datagrammi	functional-proposal
@@ -587,6 +614,7 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 받음	hyväksyä_yhteys	functional-proposal
 방송	lähetä_ARVO	functional-proposal
 방식	menetelmä_tila	functional-proposal
+방향	Suunta	functional-proposal
 배열	MATRIISI_ARVO	functional-proposal
 배열길이	MATRIISI_kesto	functional-proposal
 배열돌려주기	palauttaa_MATRIISI	functional-proposal
@@ -732,6 +760,7 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 빌드하기	kääntää	functional-proposal
 빨강이동	punainen_siirrä	functional-proposal
 빨이	punainen_Media_siirrä	functional-proposal
+빼기	miinusmerkki	functional-proposal
 뿌리	juuri_ARVO	functional-proposal
 뿌리주소	juuri_OSOITE	functional-proposal
 사각그림	suorakulmio_täyttö	functional-proposal
@@ -832,7 +861,10 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 상호통신망규약사판인가	tietojärjestelmät_IPV_4_protokolla	functional-proposal
 상호통신망등록	rekisteri_IP	functional-proposal
 상호통신망받기	saada_pilvi_paketti	functional-proposal
+새라이브러리	Uusi_kirjasto	functional-proposal
 새번호	Uusi_numero	functional-proposal
+새이름	Uusi_nimi	functional-proposal
+색	väri	functional-proposal
 색인	HAKU_INDEKSI	functional-proposal
 생성	generoida	functional-proposal
 서버	palvelin_ARVO	functional-proposal
@@ -848,6 +880,7 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 선택	valinta_ARVO	functional-proposal
 선택기	valitsin_a916db4e	functional-proposal
 선택사항	Asetukset_7f769d16	functional-proposal
+설명	Kuvaus	functional-proposal
 설정	Asetukset	functional-proposal
 설정값	Asetukset_ARVO	functional-proposal
 설정경로	Asetukset_polku	functional-proposal
@@ -860,10 +893,12 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 설정확인	tarkistaa_Asetukset	functional-proposal
 설치	asentaa_ARVO	functional-proposal
 설치경로	asennus_polku	functional-proposal
+성공	menestys	functional-proposal
 세로	toimiala_toimi	functional-proposal
 세로이동	toimiala	functional-proposal
 세로좌표	Y_koordinaatti	functional-proposal
 셈통	laskuri_ARVO	functional-proposal
+셋째	kolmas	functional-proposal
 셸	liittymä	functional-proposal
 셸과터미널	liittymä_JA_Pääte	functional-proposal
 셸대기중	liittymä_Odotetaan	functional-proposal
@@ -885,6 +920,7 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 소켓	vastake_ARVO	functional-proposal
 소켓연결	vastake_silta	functional-proposal
 소켓준비	Valmistele_vastake	functional-proposal
+속도	vauhti	functional-proposal
 속성	määritteen_arvo	functional-proposal
 속성값	määrite_data	functional-proposal
 속성건너	ohita_määrite	functional-proposal
@@ -907,6 +943,7 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 수동연결	manuaalinen_yhteys	functional-proposal
 수동연결준비	Valmistele_manuaalinen_yhteys	functional-proposal
 수들	LASKE_luettelo	functional-proposal
+수량	suure	functional-proposal
 수문자	numero_merkki	functional-proposal
 수신	saada_ARVO	functional-proposal
 수신대기정하기	ryhmä_saada_AIKAKATKAISU	functional-proposal
@@ -923,6 +960,7 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 수신흐름	saada_virta	functional-proposal
 수쓰기	kirjoitus_numero	functional-proposal
 수용량	puskuri_kapasiteetti	functional-proposal
+수정	Muuta	functional-proposal
 수항목	numero_merkintä	functional-proposal
 순서	tilata_ARVO	functional-proposal
 순서들	tilata_luettelo	functional-proposal
@@ -1054,6 +1092,7 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 씨시험	testi_C	functional-proposal
 씨앗	alkuarvo	functional-proposal
 씨앗상태	alustaa_Tila	functional-proposal
+아래	Alalaita	functional-proposal
 아래경계	PIENET_rajattu_alue_ARVO	functional-proposal
 아이피	IP_osoite	functional-proposal
 안내	Lueminut_eb81d7d9	functional-proposal
@@ -1102,6 +1141,7 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 연결다리	silta	functional-proposal
 연결닫기	Sulje_yhteys	functional-proposal
 연결대기한도	keskeneräiset_työt	functional-proposal
+연결됨	Yhdistetty	functional-proposal
 연결요청처리	kahva_yhteys_pyyntö	functional-proposal
 연결장치	yhteys_laite	functional-proposal
 연결접속번호	TCP_portti	functional-proposal
@@ -1145,6 +1185,7 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 예외종	poikkeus_Luokka	functional-proposal
 예외참조	poikkeus_viite	functional-proposal
 예외처리	kahva_poikkeus	functional-proposal
+예제	esimerkki	functional-proposal
 오류	VIRHE	functional-proposal
 오류값	virhekoodi	functional-proposal
 오류번호	virhenumero	functional-proposal
@@ -1175,6 +1216,7 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 왼	VASEN_ARVO	functional-proposal
 왼경계	VASEN_rajattu_alue_ARVO	functional-proposal
 왼올림	siirrä_VASEN	functional-proposal
+왼쪽	vasen	functional-proposal
 요구	vaatimus_ARVO	functional-proposal
 요소	elementti_ARVO	functional-proposal
 요약	yhteenveto_ARVO	functional-proposal
@@ -1230,6 +1272,7 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 원천	vanha_lähde	functional-proposal
 원천파일	vanha_lähde_Files	functional-proposal
 웹읽기	lukea_Verkko	functional-proposal
+위	Ylälaita	functional-proposal
 위경계	ISOT_rajattu_alue	functional-proposal
 위쪽기억크기	ISOT_Muisti_muuttaa_kokoa	functional-proposal
 위치	paikka	functional-proposal
@@ -1252,6 +1295,7 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 유효무리식별자	tehokas_Ryhmä_tunniste	functional-proposal
 유효사용자식별자	tehokas_IUD	functional-proposal
 유효함	kelvollinen	functional-proposal
+음수	Negatiivinen	functional-proposal
 응답	palaute	functional-proposal
 응답길이	vastaus_kesto	functional-proposal
 응답끝점	vastaus_päätepiste	functional-proposal
@@ -1306,6 +1350,7 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 이전토막	Edellinen_lohko	functional-proposal
 이전항목	Edellinen	functional-proposal
 이파일대응	tiedostovastaavuus	functional-proposal
+이후	Jälkeen	functional-proposal
 인수	argumentit	functional-proposal
 인수기억	argumentti_Muisti	functional-proposal
 인수목록	argumentti_luettelo	functional-proposal
@@ -1403,6 +1448,7 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 자리	sijainti	functional-proposal
 자리값	INDEKSI_ARVO	functional-proposal
 자릿값	numero_2b3a32b5	functional-proposal
+자바	Java	functional-proposal
 자바가상기계시험	testi_Java_VM	functional-proposal
 자바개발환경	Java_kehitysympäristö	functional-proposal
 자식	ali_ARVO	functional-proposal
@@ -1525,6 +1571,7 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 접근값	pääsy_ARVO	functional-proposal
 접근권한	oikeudet	functional-proposal
 접근표시	pääsy_merkintä	functional-proposal
+접두	Etuliite	functional-proposal
 접면수	liittymä_LASKE	functional-proposal
 접속	yhteys_e05f319b	functional-proposal
 접속번호	portin_numero	functional-proposal
@@ -1565,7 +1612,9 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 제어연결	ohjain	functional-proposal
 제어열처리	kahva_ohjain_JONO	functional-proposal
 제이코로스	JEstOS	functional-proposal
+제한	Rajattu_määrä	functional-proposal
 제한시간	aikaraja	functional-proposal
+조각	fragmentti	functional-proposal
 조건	ehto	functional-proposal
 조립	kääntää_ARVO	functional-proposal
 조합	kokoonpano_ARVO	functional-proposal
@@ -1638,6 +1687,7 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 줄쓰기	kirjoitus_rivi	functional-proposal
 줄읽기	lue_syöterivi	functional-proposal
 줄편집	rivi_editori	functional-proposal
+중앙처리장치	suoritin	functional-proposal
 중지	Pysäytä	functional-proposal
 중첩	sisäkkäistäminen_ARVO	functional-proposal
 지금	NYT_ARVO	functional-proposal
@@ -1683,6 +1733,7 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 쪽크기	sivukoko	functional-proposal
 쪽표	page_taulukko	functional-proposal
 차례	JONO_ARVO	functional-proposal
+차이	erotus	functional-proposal
 참	TOSI_ARVO	functional-proposal
 참거짓	totuusarvo_ARVO	functional-proposal
 참조	viite	functional-proposal
@@ -1720,6 +1771,7 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 처리차례	käsittely_tilata	functional-proposal
 처리한도	budjetti	functional-proposal
 첨자	alaindeksi_ARVO	functional-proposal
+첫째	ensimmäinen	functional-proposal
 체계	käyttöjärjestelmä_ARVO	functional-proposal
 체계도구	Järjestelmä_työkalu	functional-proposal
 체계도구시험	testi_Järjestelmä_Työkalut	functional-proposal
@@ -1727,6 +1779,7 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 체계정보	Järjestelmä_Tiedot	functional-proposal
 체계조회	kysely_Järjestelmä	functional-proposal
 체계호출	järjestelmäkutsu	functional-proposal
+초	sekunti	functional-proposal
 초기	alkutila	functional-proposal
 초기화	alustaa	functional-proposal
 초기화시험	testi_valmistelu	functional-proposal
@@ -1738,6 +1791,8 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 총량	summa_kapasiteetti	functional-proposal
 총수	summa_LASKE	functional-proposal
 최근	viimeisimmät_ARVO	functional-proposal
+최대	maksimi	functional-proposal
+최소	minimi	functional-proposal
 추가	liitä_merkintä	functional-proposal
 추적기록	tapahtumaloki	functional-proposal
 출력	tulostuspaikka	functional-proposal
@@ -1840,6 +1895,7 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 통과수	välittää_LASKE	functional-proposal
 통로	Media_merkintä	functional-proposal
 통로번호	Media	functional-proposal
+통신	kommunikaatio	functional-proposal
 통신기억	verkko_Muisti	functional-proposal
 통신끝점	vastake_päätepiste_3db661a2	functional-proposal
 통신끝점닫기	Sulje_vastake_päätepiste	functional-proposal
@@ -1882,6 +1938,7 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 통신주소형	vastake_OSOITE_TYYPPI	functional-proposal
 통신창구	verkko_portti	functional-proposal
 통합시험	testi_integrointi	functional-proposal
+특수	Erikoismerkit	functional-proposal
 특수문자	erikoismerkki	functional-proposal
 틀	kuva_INDEKSI	functional-proposal
 틀명령	kuva_käsky	functional-proposal
@@ -2035,16 +2092,19 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 프로그램머리크기	ohjelma_otsikko_muuttaa_kokoa	functional-proposal
 프로그램머리항목크기	ohjelma_otsikko_merkintä_muuttaa_kokoa	functional-proposal
 프로그램실행	suorittaa_ohjelma	functional-proposal
+플래그	Tunnisteet	functional-proposal
 필드	kentän_arvo	functional-proposal
 필드상수	kenttä_vakio	functional-proposal
 필드수	kenttä_LASKE	functional-proposal
 필드이름	kentän_nimi	functional-proposal
+하나	yksi	functional-proposal
 하드웨어	laitteisto_ARVO	functional-proposal
 하드웨어시험	testi_laitteisto	functional-proposal
 한국	Viro	functional-proposal
 한국어	suomi	functional-proposal
 한단계실행	Suorita_vaihe	functional-proposal
 한바이트	lukea_tavu	functional-proposal
+한쌍	pari	functional-proposal
 할당	jakaa_Tallennus	functional-proposal
 할당마당	varaus_Areena	functional-proposal
 할일	tehtävä_toimi	functional-proposal
@@ -2127,6 +2187,7 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 호스트하드웨어	isäntä_laitteisto	functional-proposal
 호출경계	KUTSU_rajattu_alue	functional-proposal
 호출틀	kuva	functional-proposal
+화면	kuvaruutu	functional-proposal
 화면갈무리	näyttökuva	functional-proposal
 화면마당	työpöytä	functional-proposal
 화면요소	näyttöelementti	functional-proposal
@@ -2157,6 +2218,7 @@ test_초기화순환	testi_valmistelu_kehä	functional-proposal
 활성화	ota_käyttöön	functional-proposal
 회전	kierto_LASKE	functional-proposal
 횟수	toisto_LASKE	functional-proposal
+후보	kandidaatti	functional-proposal
 흐름	virta_ARVO	functional-proposal
 흐름목록	Viestivirrat	functional-proposal
 흐름시험	testi_virta	functional-proposal

@@ -61,9 +61,9 @@ public final class branduolys {
         patvirtinti(užduotis_SUM[1] == 155 && užduotis_SUM[2] == 265, 23);
         단말.Rašymas("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void stačiakampis(int 가로, int segmentas_padėtis, int 너비, int 높이, int 색) {
-        for (int 세로좌표 = segmentas_padėtis; 세로좌표 < segmentas_padėtis + 높이; 세로좌표++)
-            for (int x_koordinatė = 가로; x_koordinatė < 가로 + 너비; x_koordinatė++) Lenta.화면점(x_koordinatė, 세로좌표, 색);
+    static void stačiakampis(int 가로, int segmentas_padėtis, int plotis, int aukštis, int spalva) {
+        for (int 세로좌표 = segmentas_padėtis; 세로좌표 < segmentas_padėtis + aukštis; 세로좌표++)
+            for (int x_koordinatė = 가로; x_koordinatė < 가로 + plotis; x_koordinatė++) Lenta.화면점(x_koordinatė, 세로좌표, spalva);
     }
     static void 화면() {
         if (Lenta.화면준비() == 0) { 단말.Rašymas("FRAMEBUFFER unavailable\n"); return; }

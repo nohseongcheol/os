@@ -7,8 +7,8 @@ public final class úložiště_kontakt {
         for (int INDEX = 0; INDEX < 4; INDEX++) mobilní_HODNOTA.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int Spustit_2 = mobilní_HODNOTA.밀리초();
-        while (mobilní_HODNOTA.밀리초() - Spustit_2 < 500) {
+        int Spustit_2 = mobilní_HODNOTA.milisekunda();
+        while (mobilní_HODNOTA.milisekunda() - Spustit_2 < 500) {
             int Stav_HODNOTA = mobilní_HODNOTA.입출력바이트읽기(0x1f7);
             if (Stav_HODNOTA == 0 || Stav_HODNOTA == 255) return -19;
             if ((Stav_HODNOTA & 128) == 0) {

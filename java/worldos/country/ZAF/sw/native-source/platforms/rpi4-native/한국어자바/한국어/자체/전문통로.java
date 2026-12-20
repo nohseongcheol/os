@@ -24,8 +24,8 @@ public final class 전문통로 {
         } catch (java.io.IOException kosa) { throw 예외변환.I_T(kosa); }
         catch (RuntimeException kosa) { throw 예외변환.tekeleza_amri(kosa); }
     }
-    public void 대기시간(int 밀리초) throws I_T_vighairi {
-        try { 통신.대기시간(표준종단, 밀리초);
+    public void 대기시간(int millisekunde) throws I_T_vighairi {
+        try { 통신.대기시간(표준종단, millisekunde);
         } catch (java.io.IOException kosa) { throw 예외변환.I_T(kosa); }
         catch (RuntimeException kosa) { throw 예외변환.tekeleza_amri(kosa); }
     }

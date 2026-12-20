@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** statesch_VALUE IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** statesch_VALUE IPv4/ARP/UDP. Maximum 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class Reseau_Stapel {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int Reseau_Mask = 0xffffff00; /* ip.conf:NETMASK */
@@ -140,9 +140,9 @@ public final class Reseau_Stapel {
         int Weider_Element = (Adress & Reseau_Mask) == (내주소 & Reseau_Mask) ? Adress : Gateway_VALUE;
         if (Weider_Element == 찾은주소) return 0;
         찾을주소 = Weider_Element;
-        int Laf = Mobil_VALUE.밀리초(), 다음요청 = Laf;
-        while (Mobil_VALUE.밀리초() - Laf < 1000) {
-            if (Mobil_VALUE.밀리초() - 다음요청 >= 0) { 주소요청(Weider_Element); 다음요청 += 300; }
+        int Laf = Mobil_VALUE.Millisekonn(), 다음요청 = Laf;
+        while (Mobil_VALUE.Millisekonn() - Laf < 1000) {
+            if (Mobil_VALUE.Millisekonn() - 다음요청 >= 0) { 주소요청(Weider_Element); 다음요청 += 300; }
             verifizéieren();
             if (찾은주소 == Weider_Element) return 0;
             Mobil_VALUE.잠시양보();
@@ -173,7 +173,7 @@ public final class Reseau_Stapel {
     static int 받기(int Handle_VALUE, int[] Daten, int 용량, int 제한) {
         int Slot_Agab = INDEX(Handle_VALUE);
         if (Slot_Agab < 0) return -9;
-        int Laf = Mobil_VALUE.밀리초();
+        int Laf = Mobil_VALUE.Millisekonn();
         while (true) {
             verifizéieren();
             int Längt_VALUE = RECEIVED_Längt[Slot_Agab];
@@ -184,7 +184,7 @@ public final class Reseau_Stapel {
                 return Längt_VALUE;
             }
             if (제한 == 0) return -11;
-            if (Mobil_VALUE.밀리초() - Laf >= 제한) return -110;
+            if (Mobil_VALUE.Millisekonn() - Laf >= 제한) return -110;
             Mobil_VALUE.잠시양보();
         }
     }

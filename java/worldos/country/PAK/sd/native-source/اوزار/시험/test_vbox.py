@@ -61,17 +61,17 @@ class 실행시험(unittest.TestCase):
         self.تعميل_ڪرڻ_حڪم = 모듈.ائپ_ائپ_ڊرائر(self.뿌리, 'jkoros operating system', حڪم=self.상자)
 
     def ٺاھيو_داخلا(self):
-        결과 = self.تعميل_ڪرڻ_حڪم.تعميل_ڪرڻ_حڪم()
+        نتيجو = self.تعميل_ڪرڻ_حڪم.تعميل_ڪرڻ_حڪم()
         self.상자.명령들.clear()
-        return self.상자.가상기계들[결과['uuid']]
+        return self.상자.가상기계들[نتيجو['uuid']]
 
     def 변경없음(self):
         self.assertTrue(all(حڪم[0] == 'VBoxManage' and حڪم[1] in ('list', 'showvminfo', 'getextradata') for حڪم in self.상자.명령들))
 
     def test_첫생성과광학부팅(self):
-        결과 = self.تعميل_ڪرڻ_حڪم.تعميل_ڪرڻ_حڪم()
-        self.assertEqual(결과['state'], 'running')
-        self.assertTrue(Path(결과['iso']).is_file())
+        نتيجو = self.تعميل_ڪرڻ_حڪم.تعميل_ڪرڻ_حڪم()
+        self.assertEqual(نتيجو['state'], 'running')
+        self.assertTrue(Path(نتيجو['iso']).is_file())
         self.assertTrue(any('--nic1' in حڪم and 'none' in حڪم for حڪم in self.상자.명령들))
         self.assertFalse(any('hdd' in حڪم or 'discardstate' in حڪم or 'createmedium' in حڪم for حڪم in self.상자.명령들))
 
@@ -160,9 +160,9 @@ class 실행시험(unittest.TestCase):
         with self.assertRaises(모듈.실행오류): self.تعميل_ڪرڻ_حڪم.راههه('media/kernel.iso')
 
     def test_VirtualBox52복합속성(self):
-        결과 = 모듈.منسوب_ڪرڻ_قدر('VMState="running"\nVideoMode="720,400,0"@0,0 1\n"IDE-0-0"="/a b.iso"')
-        self.assertEqual(결과['VMState'], 'running')
-        self.assertEqual(결과['IDE-0-0'], '/a b.iso')
+        نتيجو = 모듈.منسوب_ڪرڻ_قدر('VMState="running"\nVideoMode="720,400,0"@0,0 1\n"IDE-0-0"="/a b.iso"')
+        self.assertEqual(نتيجو['VMState'], 'running')
+        self.assertEqual(نتيجو['IDE-0-0'], '/a b.iso')
 
 
 if __name__ == '__main__': unittest.main()

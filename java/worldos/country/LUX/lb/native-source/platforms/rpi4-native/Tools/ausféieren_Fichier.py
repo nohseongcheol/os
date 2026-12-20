@@ -30,7 +30,7 @@ def Laf():
     if Kategorie_VALUE not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         인수해석기.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(Argument_ARRAY.arguments) > 7 or any(len(Zeechefolleg_Daten.encode('utf-8')) > 255 or '\n' in Zeechefolleg_Daten or '\r' in Zeechefolleg_Daten for Zeechefolleg_Daten in Argument_ARRAY.arguments):
-        인수해석기.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        인수해석기.error('인수는 Maximum 7개, 각각 UTF-8 255바이트 이하입니다.')
     Optiounen = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if Argument_ARRAY.vnc: Optiounen += ['-vnc', Argument_ARRAY.vnc]
     Prozess = subprocess.Popen(Befeel() + Optiounen, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)

@@ -84,7 +84,7 @@ def เรียกใช้งาน():
             ข้อความ = เชลล์('./인사.jar 세상')
             assert 'JAR ดําเนินการ_คําสั่ง: 세상' in ข้อความ and 'exit 0' in ข้อความ, ข้อความ
             การตรวจสอบความถูกต้อง_รายงาน['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct ข้อมูล { int หมายเลข; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct ข้อมูล ค่า = {합(10), 1.25}; if (ค่า.หมายเลข != 55 || ค่า.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = เปิด_แฟ้ม("cc.txt", 읽고쓰기 | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; 파일자료쓰기(문서, 인사, sizeof(인사)-1); ปิด_แฟ้ม(문서); 파일자료쓰기(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct ข้อมูล { int หมายเลข; double 비율; };\nint ผลรวม(int n) { return n ? n + ผลรวม(n-1) : 0; }\nint main(void) { struct ข้อมูล ค่า = {ผลรวม(10), 1.25}; if (ค่า.หมายเลข != 55 || ค่า.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int เอกสาร = เปิด_แฟ้ม("cc.txt", 읽고쓰기 | 없으면만들기 | 내용비우기, 0600); if (เอกสาร < 0) return 1; 파일자료쓰기(เอกสาร, 인사, sizeof(인사)-1); ปิด_แฟ้ม(เอกสาร); 파일자료쓰기(1, 인사, sizeof(인사)-1); return 0; }\n'
             การถ่ายโอนแฟ้ม_เพื่อน.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             ข้อความ = เชลล์('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in ข้อความ and 'exit 0' in ข้อความ, ข้อความ
             ข้อความ = เชลล์('run 한글.elf'); assert 'CC NATIVE PASS' in ข้อความ and 'exit 0' in ข้อความ, ข้อความ
@@ -103,8 +103,8 @@ def เรียกใช้งาน():
             ข้อความ=เชลล์('run --linux 리눅스인사 한글인수');assert 예상결과+'exit 0' in ข้อความ,ข้อความ
             assert 'LINUX ELF FILE IO' in เชลล์('cat linux.txt')
             การถ่ายโอนแฟ้ม_เพื่อน.delete('리눅스인사');การถ่ายโอนแฟ้ม_เพื่อน.delete('linux.txt')
-            การถ่ายโอนแฟ้ม_เพื่อน.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
-            assert '실행할 หมายเลข 없습니다:' in เชลล์('./거짓.elf');การถ่ายโอนแฟ้ม_เพื่อน.delete('거짓.elf')
+            การถ่ายโอนแฟ้ม_เพื่อน.storbinary('STOR เท็จ.elf',io.BytesIO(b'plain text'))
+            assert '실행할 หมายเลข 없습니다:' in เชลล์('./เท็จ.elf');การถ่ายโอนแฟ้ม_เพื่อน.delete('เท็จ.elf')
             การตรวจสอบความถูกต้อง_รายงาน['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as 되돌림서버항목:
                 สุทธิ_แหล่ง = เมตริก_ข้อมูล/'바깥통신.java'
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] รหัสต้นฉบับ = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<รหัสต้นฉบับ.length;i++) if (เชื่อมต่อ.getInputStream().read() != (รหัสต้นฉบับ[i]&255)) throw new RuntimeException("TCP mismatch");
  เชื่อมต่อ.close();
- DatagramSocket ปลายทาง = ไทย.เอง.통신.เปิด(0); ไทย.เอง.통신.대기시간(ปลายทาง, 500);
- ไทย.เอง.통신.ส่ง(ปลายทาง, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!ไทย.เอง.통신.รับ(ปลายทาง).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket ปลายทาง = ไทย.เอง.การสื่อสาร.เปิด(0); ไทย.เอง.การสื่อสาร.대기시간(ปลายทาง, 500);
+ ไทย.เอง.การสื่อสาร.ส่ง(ปลายทาง, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!ไทย.เอง.การสื่อสาร.รับ(ปลายทาง).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  ปลายทาง.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(แสดง_ราก/'build/java-library/classes'),'-d',str(เมตริก_ข้อมูล),str(สุทธิ_แหล่ง)])
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             ข้อความ=รับ_อีเมล();assert 'INBOUND TCP UDP PASS' in ข้อความ and 'exit 0' in ข้อความ,ข้อความ
             การตรวจสอบความถูกต้อง_รายงาน['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             การถ่ายโอนแฟ้ม_เพื่อน.delete('เซิร์ฟเวอร์_การทดสอบ.class')
-            명령열 = 'public class 빛 { public static void main(String[] อาร์กิวเมนต์) throws Exception { int 합 = 0; int หมายเลข = 1; while (หมายเลข <= 10) { 합 = 합 + หมายเลข; หมายเลข = หมายเลข + 1; } ไทย.เอง.ข้อความออก.수쓰기(합); ไทย.เอง.แฟ้ม.เขียน("aot.txt", "한글 AOT แฟ้ม 😀"); ไทย.เอง.ข้อความออก.줄쓰기(ไทย.เอง.แฟ้ม.อ่าน("aot.txt")); } }'
+            명령열 = 'public class 빛 { public static void main(String[] อาร์กิวเมนต์) throws Exception { int ผลรวม = 0; int หมายเลข = 1; while (หมายเลข <= 10) { ผลรวม = ผลรวม + หมายเลข; หมายเลข = หมายเลข + 1; } ไทย.เอง.ข้อความออก.수쓰기(ผลรวม); ไทย.เอง.แฟ้ม.เขียน("aot.txt", "한글 AOT แฟ้ม 😀"); ไทย.เอง.ข้อความออก.줄쓰기(ไทย.เอง.แฟ้ม.อ่าน("aot.txt")); } }'
             การถ่ายโอนแฟ้ม_เพื่อน.storbinary('STOR 빛.java', io.BytesIO(명령열.encode()))
             ข้อความ = เชลล์('javac 빛.java'); assert 'exit 0' in ข้อความ and 'Compiled:' in ข้อความ, ข้อความ
             ข้อความ = เชลล์('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in ข้อความ and 'exit 0' in ข้อความ, ข้อความ
@@ -169,9 +169,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             คงที่_แหล่ง=เมตริก_ข้อมูล/'คงที่_การทดสอบ.java'
             คงที่_แหล่ง.write_text('''public class คงที่_การทดสอบ {
  static int แสดง_ราก = 3;
- static int 합(int n) { return n == 0 ? 0 : n + 합(n-1); }
+ static int ผลรวม(int n) { return n == 0 ? 0 : n + ผลรวม(n-1); }
  public static void main(String[] อาร์กิวเมนต์) {
-  int[] ค่า = new int[] {แสดง_ราก, 합(10)};
+  int[] ค่า = new int[] {แสดง_ราก, ผลรวม(10)};
   System.out.println(ค่า[0] + ค่า[1]); System.out.println(อาร์กิวเมนต์[0]);
  }
 }''',encoding='utf-8')

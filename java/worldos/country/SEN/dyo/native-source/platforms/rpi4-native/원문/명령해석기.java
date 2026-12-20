@@ -8,14 +8,14 @@ public final class 명령해석기 {
     static void 원바이트(int 값) { 보드.직렬쓰기(값); }
     static int 줄읽기() { return 줄편집.읽기(); }
     static boolean 나누기(int 크기) {
-        int 위치 = 0, 끝 = 0; 토큰수 = 0;
-        while (위치 < 크기) {
-            while (위치 < 크기 && (줄[위치] == 32 || 줄[위치] == 9)) 위치++;
-            if (위치 == 크기) break;
+        int baab = 0, 끝 = 0; 토큰수 = 0;
+        while (baab < 크기) {
+            while (baab < 크기 && (줄[baab] == 32 || 줄[baab] == 9)) baab++;
+            if (baab == 크기) break;
             if (토큰수 == 16) { 단말.쓰기("명령 해석: 인수가 너무 많습니다\n"); return false; }
             시작점[토큰수] = 끝; int 인용 = 0;
-            while (위치 < 크기) {
-                int 값 = 줄[위치++];
+            while (baab < 크기) {
+                int 값 = 줄[baab++];
                 if (인용 == 0 && (값 == 32 || 값 == 9)) break;
                 if (값 == 인용) { 인용 = 0; continue; }
                 if (인용 == 0 && (값 == 39 || 값 == 34)) { 인용 = 값; continue; }

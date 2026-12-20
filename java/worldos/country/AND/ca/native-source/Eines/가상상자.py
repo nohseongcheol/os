@@ -18,13 +18,13 @@ class 실행오류(RuntimeError):
     pass
 
 
-def Executa_shell_ordre(인수):
+def Executa_shell_ordre(argument):
     entorn = dict(os.environ, LC_ALL='C')
-    RESULTAT = subprocess.run([str(VALOR) for VALOR in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    RESULTAT = subprocess.run([str(VALOR) for VALOR in argument], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                          env=entorn, timeout=180)
     contingut_VALOR = RESULTAT.stdout.decode('utf-8', 'replace')
     if RESULTAT.returncode:
-        raise 실행오류('Ordre error_VALOR: ' + ' '.join(str(VALOR) for VALOR in 인수) + '\n' + contingut_VALOR[-10000:])
+        raise 실행오류('Ordre error_VALOR: ' + ' '.join(str(VALOR) for VALOR in argument) + '\n' + contingut_VALOR[-10000:])
     return contingut_VALOR
 
 

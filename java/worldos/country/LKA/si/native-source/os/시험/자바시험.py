@@ -127,7 +127,7 @@ def 실행시험(종류):
             යන්ත්_රය.විධානය('javac Calc.java', ['javac error:', 'Exit: 1'])
             යන්ත්_රය.විධානය('java Calc 6 guest', ['\r\n720\r\n', 'Exit: 0'])
         # පුනර්කරණය_අගය 실행은 පරිශීලක 힙/프레임을 매번 초기화한다.
-        for 수 in range(12):
+        for අංක in range(12):
             යන්ත්_රය.විධානය('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         යන්ත්_රය.විධානය('java Calc nope guest', ['NumberFormatException', 'Exit: 1'])
         යන්ත්_රය.විධානය('java Calc 6', ['ArrayIndexOutOfBoundsException', 'Exit: 1'])
@@ -151,8 +151,8 @@ def 실행시험(종류):
         යන්ත්_රය.විධානය('.save', ['Too much input; original preserved'])
         යන්ත්_රය.විධානය('javac Hello.java', ['Compiled:', 'Exit: 0'])
         සකසන්න_අගය(යන්ත්_රය, 'Full.java', 'public class Full { public static void main(String[] args) {} }')
-        for 수 in range(3):
-            සකසන්න_අගය(යන්ත්_රය, 'f' + str(수), 'occupied')
+        for අංක in range(3):
+            සකසන්න_අගය(යන්ත්_රය, 'f' + str(අංක), 'occupied')
         යන්ත්_රය.විධානය('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
         යන්ත්_රය.විධානය('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in යන්ත්_රය.ලොගය_පේළිය.decode('utf-8', 'replace')
@@ -177,12 +177,12 @@ def 주코드(දත්ත):
         위치값 += 4
         return අගය
     문자들 = {}
-    for 수 in range(1, 짧()):
+    for අංක in range(1, 짧()):
         종류 = දත්ත[위치값]
         위치값 += 1
         if 종류 == 1:
             දිග_අගය = 짧()
-            문자들[수] = දත්ත[위치값:위치값 + දිග_අගය]
+            문자들[අංක] = දත්ත[위치값:위치값 + දිග_අගය]
             위치값 += දිග_අගය
         elif 종류 in (7, 8): 위치값 += 2
         elif 종류 in (3, 9, 10, 12): 위치값 += 4
@@ -191,11 +191,11 @@ def 주코드(දත්ත):
     개수 = 짧()
     위치값 += 개수 * 2
     assert 짧() == 0
-    for 수 in range(짧()):
+    for අංක in range(짧()):
         짧()
         නම = 짧()
         짧()
-        for 수 in range(짧()):
+        for අංක in range(짧()):
             ගුණාංගය_අගය = 짧()
             ප්_රමාණය = 정()
             if 문자들[නම] == b'main' and 문자들[ගුණාංගය_අගය] == b'Code':

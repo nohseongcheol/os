@@ -5,7 +5,7 @@ public final class 파일서술자관리 {
     static final int baca_tulis_bendera = 2, cipta_pemasukan = 64, 독점생성 = 128, buang_TOC = 512;
     static final int 이어쓰기 = 1024, 기다리지않기 = 2048, 실행시닫기 = 524288;
     static int[] buka_pemegang = new int[서술자한도], 서술자설정 = new int[서술자한도];
-    static int[] 종류 = new int[서술자한도], sasaran = new int[서술자한도];
+    static int[] jenis = new int[서술자한도], sasaran = new int[서술자한도];
     static int[] fail_jawatan = new int[서술자한도], buka_Seting = new int[서술자한도], Rujukan_COUNT = new int[서술자한도];
     static int[] rangkaian_pemegang = new int[서술자한도], 수신대기밀리초 = new int[서술자한도];
     static int[] laluan_nama = new int[64], pindah_data = new int[1024];
@@ -24,7 +24,7 @@ public final class 파일서술자관리 {
     }
     static int Sambung(int 서술자, int 기술, int 파일종류, int fail_sasaran, int Tetapan) {
         buka_pemegang[서술자] = 기술 + 1; 서술자설정[서술자] = (Tetapan & 실행시닫기) != 0 ? 1 : 0;
-        종류[기술] = 파일종류; sasaran[기술] = fail_sasaran; Rujukan_COUNT[기술] = 1;
+        jenis[기술] = 파일종류; sasaran[기술] = fail_sasaran; Rujukan_COUNT[기술] = 1;
         buka_Seting[기술] = Tetapan & (3 | 이어쓰기 | 기다리지않기); fail_jawatan[기술] = 0;
         rangkaian_pemegang[기술] = 0; 수신대기밀리초[기술] = 0;
         return 서술자;
@@ -42,9 +42,9 @@ public final class 파일서술자관리 {
         buka_pemegang[서술자] = 0; 서술자설정[서술자] = 0;
         Rujukan_COUNT[기술]--;
         if (Rujukan_COUNT[기술] == 0) {
-            if (종류[기술] == 2) Memori_sistem_fail.buka_COUNT[sasaran[기술]]--;
-            if (종류[기술] == 3 && rangkaian_pemegang[기술] != 0) rangkaian_tindan.Tutup(rangkaian_pemegang[기술]);
-            종류[기술] = 0;
+            if (jenis[기술] == 2) Memori_sistem_fail.buka_COUNT[sasaran[기술]]--;
+            if (jenis[기술] == 3 && rangkaian_pemegang[기술] != 0) rangkaian_tindan.Tutup(rangkaian_pemegang[기술]);
+            jenis[기술] = 0;
         }
         return 0;
     }
@@ -88,8 +88,8 @@ public final class 파일서술자관리 {
         if (kepanjangan_VALUE < 0) return -22;
         if (kepanjangan_VALUE == 0) return 0;
         if (!실행관리.klip(data_e_mel, kepanjangan_VALUE)) return -14;
-        if (종류[기술] == 3) return 자료전문받기(서술자, data_e_mel, kepanjangan_VALUE, 0, 0);
-        if (종류[기술] == 1) {
+        if (jenis[기술] == 3) return 자료전문받기(서술자, data_e_mel, kepanjangan_VALUE, 0, 0);
+        if (jenis[기술] == 1) {
             int RECEIVED_COUNT = 0;
             while (RECEIVED_COUNT < kepanjangan_VALUE) {
                 int VALUE = SMS_Terminal.직렬읽기();
@@ -119,8 +119,8 @@ public final class 파일서술자관리 {
         if (kepanjangan_VALUE < 0) return -22;
         if (kepanjangan_VALUE == 0) return 0;
         if (!실행관리.klip(data_e_mel, kepanjangan_VALUE)) return -14;
-        if (종류[기술] == 3) return -89; // 연결하지 않은 자료전문 종단점에는 destinasi_VALUE 주소가 필요하다.
-        if (종류[기술] == 1) {
+        if (jenis[기술] == 3) return -89; // 연결하지 않은 자료전문 종단점에는 destinasi_VALUE 주소가 필요하다.
+        if (jenis[기술] == 1) {
             if (kepanjangan_VALUE > 16384) kepanjangan_VALUE = 16384;
             for (int INDEX = 0; INDEX < kepanjangan_VALUE; INDEX++) {
                 int VALUE = peranti_VALUE.기억읽기(data_e_mel + INDEX);
@@ -142,7 +142,7 @@ public final class 파일서술자관리 {
     static int cari_fail(int 서술자, int Ofset_VALUE, int projek_akar) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        if (종류[기술] != 2) return -29;
+        if (jenis[기술] != 2) return -29;
         if (projek_akar < 0 || projek_akar > 2) return -22;
         int latar_VALUE = projek_akar == 0 ? 0 : (projek_akar == 1 ? fail_jawatan[기술] : Memori_sistem_fail.saiz_Senarai[sasaran[기술]]);
         if (Ofset_VALUE > 0 && latar_VALUE > 2147483647 - Ofset_VALUE) return -75;
@@ -171,7 +171,7 @@ public final class 파일서술자관리 {
     static int set_fail_kepanjangan(int 서술자, int kepanjangan_VALUE) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        if (종류[기술] != 2 || (buka_Seting[기술] & 3) == 0 || kepanjangan_VALUE < 0) return -22;
+        if (jenis[기술] != 2 || (buka_Seting[기술] & 3) == 0 || kepanjangan_VALUE < 0) return -22;
         if (kepanjangan_VALUE > Memori_sistem_fail.최대크기) return -27;
         int Fail = sasaran[기술], e_mel = peranti_VALUE.fail_Memori() + Fail * Memori_sistem_fail.최대크기;
         for (int INDEX = Memori_sistem_fail.saiz_Senarai[Fail]; INDEX < kepanjangan_VALUE; INDEX++) peranti_VALUE.tulis_Memori(e_mel + INDEX, 0);
@@ -183,12 +183,12 @@ public final class 파일서술자관리 {
         if (기술 < 0) return -9;
         if (!실행관리.klip(e_mel, 48)) return -14;
         for (int INDEX = 0; INDEX < 12; INDEX++) 실행관리.수쓰기(e_mel + INDEX * 4, 0);
-        int Fail = sasaran[기술], Saiz = 종류[기술] == 2 ? Memori_sistem_fail.saiz_Senarai[Fail] : 0;
-        int 허가 = 종류[기술] == 2 ? Memori_sistem_fail.허가들[Fail] : 438;
+        int Fail = sasaran[기술], Saiz = jenis[기술] == 2 ? Memori_sistem_fail.saiz_Senarai[Fail] : 0;
+        int 허가 = jenis[기술] == 2 ? Memori_sistem_fail.허가들[Fail] : 438;
         실행관리.수쓰기(e_mel, 1);
-        실행관리.수쓰기(e_mel + 4, 종류[기술] == 2 ? Fail + 1 : 100 + 기술);
-        실행관리.수쓰기(e_mel + 8, (종류[기술] == 2 ? 32768 : (종류[기술] == 1 ? 8192 : 49152)) | 허가);
-        실행관리.수쓰기(e_mel + 12, 종류[기술] == 2 && Memori_sistem_fail.이름들[Fail * 64] == 0 ? 0 : 1);
+        실행관리.수쓰기(e_mel + 4, jenis[기술] == 2 ? Fail + 1 : 100 + 기술);
+        실행관리.수쓰기(e_mel + 8, (jenis[기술] == 2 ? 32768 : (jenis[기술] == 1 ? 8192 : 49152)) | 허가);
+        실행관리.수쓰기(e_mel + 12, jenis[기술] == 2 && Memori_sistem_fail.이름들[Fail * 64] == 0 ? 0 : 1);
         실행관리.수쓰기(e_mel + 28, Saiz); 실행관리.수쓰기(e_mel + 32, 512);
         실행관리.수쓰기(e_mel + 36, (Saiz + 511) / 512);
         return 0;
@@ -217,7 +217,7 @@ public final class 파일서술자관리 {
     static int 종단점기술(int 서술자) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        return 종류[기술] == 3 ? 기술 : -88;
+        return jenis[기술] == 3 ? 기술 : -88;
     }
     static int e_mel_32(int e_mel) {
         return peranti_VALUE.기억읽기(e_mel) << 24 | peranti_VALUE.기억읽기(e_mel + 1) << 16
@@ -296,12 +296,12 @@ public final class 파일서술자관리 {
         }
         int ukuran = Auto_ikat(기술);
         if (ukuran < 0) return ukuran;
-        int Jalan = peranti_VALUE.밀리초();
+        int Jalan = peranti_VALUE.milisaat();
         while (true) {
             ukuran = rangkaian_tindan.받기(rangkaian_pemegang[기술], pindah_data, 1024, 0);
             if (ukuran != -11) break;
             if ((Tetapan & 64) != 0 || (buka_Seting[기술] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[기술] > 0 && peranti_VALUE.밀리초() - Jalan >= 수신대기밀리초[기술]) return -11;
+            if (수신대기밀리초[기술] > 0 && peranti_VALUE.milisaat() - Jalan >= 수신대기밀리초[기술]) return -11;
             if (peranti_VALUE.사용자남은밀리초() <= 10) return -11;
             peranti_VALUE.잠시양보();
         }
@@ -326,11 +326,11 @@ public final class 파일서술자관리 {
         실행관리.수쓰기(kepanjangan_e_mel, 16);
         return 0;
     }
-    static int 수신대기정하기(int 서술자, int 밀리초) {
+    static int 수신대기정하기(int 서술자, int milisaat) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[기술] = 밀리초;
+        if (milisaat < 0 || milisaat > 2000) return -22;
+        수신대기밀리초[기술] = milisaat;
         return 0;
     }
 }

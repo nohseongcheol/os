@@ -13,9 +13,9 @@ def 시작():
     제외 = {'build', 'dist', 'vendor', '.git', '.vbox', '__pycache__', '.venv'}
     기록 = []
     for 폴더, 하위들, 파일들 in os.walk(str(저장소)):
-        하위들[:] = sorted(이름 for 이름 in 하위들 if 이름 not in 제외)
-        for 이름 in sorted(파일들):
-            경로 = Path(폴더)/이름
+        하위들[:] = sorted(Suti for Suti in 하위들 if Suti not in 제외)
+        for Suti in sorted(파일들):
+            경로 = Path(폴더)/Suti
             if 경로.suffix not in ('.java', '.c', '.h', '.cpp', '.py'): continue
             자료 = 경로.read_bytes()
             항목 = {'path': str(경로.relative_to(저장소)), 'sha256': hashlib.sha256(자료).hexdigest(),
@@ -31,8 +31,8 @@ def 시작():
                         if 낱말 and all(ord(글자)<128 for 글자 in 낱말) and 낱말 != '_' and not 낱말.startswith('__'):
                             남은선언.append({'name': 낱말, 'line': 마디.lineno})
                     항목['ascii_python_declarations'] = 남은선언
-                except (SyntaxError, UnicodeError) as 오류:
-                    항목['parse_error'] = str(오류)
+                except (SyntaxError, UnicodeError) as Pantja:
+                    항목['parse_error'] = str(Pantja)
             기록.append(항목)
     결과 = {'scope': 'first-party Java/C/C++/Python, entire jkoros repository',
           'excluded_directory_names': sorted(제외), 'files': 기록,
@@ -43,6 +43,6 @@ def 시작():
     목적 = 기준/'build/verification/naming'; 목적.mkdir(parents=True, exist_ok=True)
     (목적/'source-review.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2)+'\n')
     print('원문', 결과['file_count'], '개; ASCII 파일명', 결과['ascii_filename_count'],
-          '개; 영어 선언이 남은 Python 파일', 결과['python_files_with_ascii_declarations'], '개')
+          '개; 영어 선언이 남은 Python Q_ipi', 결과['python_files_with_ascii_declarations'], '개')
 
 if __name__ == '__main__': 시작()

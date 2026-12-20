@@ -35,7 +35,7 @@ def ચલાવો_2():
     ફૉન્ટ_ડેટા = (પ્રોજેક્ટ_રૂટ / 'vendor/terminal-font.bin').read_bytes()
     if len(ફૉન્ટ_ડેટા) != 65616 * 32 or hashlib.sha256(ફૉન્ટ_ડેટા).hexdigest() != ફૉન્ટ_માહિતી['sha256']:
         raise SystemExit('ટર્મિનલ ફૉન્ટ_મૂલ્ય માપ/SHA256 불일치')
-    નિકાસ_કરો_કોષ્ટક = {'jshell_interactive': '셸입출력.ઇન્ટરમિટેંટ_સહભાગી', 'jshell_output': '셸입출력.આઉટપુટ', 'jshell_input': '셸입출력.입력', 'java_task': 'કર્નેલ.작업', 'jfs_path_start': 'મેમરી_ફાઇલો.પાથ_પ્રારંભ',
+    નિકાસ_કરો_કોષ્ટક = {'jshell_interactive': '셸입출력.ઇન્ટરમિટેંટ_સહભાગી', 'jshell_output': '셸입출력.આઉટપુટ', 'jshell_input': '셸입출력.ઈનપુટ', 'java_task': 'કર્નેલ.작업', 'jfs_path_start': 'મેમરી_ફાઇલો.પાથ_પ્રારંભ',
                'jfs_path_byte': 'મેમરી_ફાઇલો.પાથ_બાઇટ', 'jfs_open': 'મેમરી_ફાઇલો.ખોલો',
                'jfs_read': 'મેમરી_ફાઇલો.વાંચો', 'jfs_write': 'મેમરી_ફાઇલો.લખો',
                'jfs_seek': 'મેમરી_ફાઇલો.સીક_સ્થિતિ', 'jfs_close': 'મેમરી_ફાઇલો.બંધ_કરો',
@@ -58,7 +58,7 @@ def ચલાવો_2():
         if પ્રતીક_મૂલ્ય.startswith('jstream_') or પ્રતીક_મૂલ્ય.startswith('jnet_') and પ્રતીક_મૂલ્ય not in ('jnet_put', 'jnet_get'):
             નિકાસ_કરો_કોષ્ટક[પ્રતીક_મૂલ્ય.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = નિકાસ_કરો_કોષ્ટક.pop(પ્રતીક_મૂલ્ય)
     예제들 = ['public final class બન્ડલ { public static void તૈયાર_કરો() {']
-    for પથ in sorted((પ્રોજેક્ટ_રૂટ / '예제').iterdir()):
+    for પથ in sorted((પ્રોજેક્ટ_રૂટ / 'ઉદાહરણો').iterdir()):
         if પથ.is_file():
             예제들.append('명령해석기.સ્થિર_ફાઇલ(%s, %s);' %
                 (json.dumps(પથ.name), json.dumps(પથ.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def ચલાવો_2():
         વર્ગ_પાથ = Path(작업경로)
         અમલ_કરો_આદેશ(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', વર્ગ_પાથ, '-sourcepath', વર્ગ_પાથ, '-d', વર્ગ_પાથ] + sorted((પ્રોજેક્ટ_રૂટ / 'સ્રોત').glob('*.java')) + [બિલ્ડ_પાથ / 'બન્ડલ.java', બિલ્ડ_પાથ / '예제꾸러미.java'])
-        # ફાઈલ·શેલ·વિંડો 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # ફાઈલ·શેલ·વિંડો 세션·통신과 Java સ્ક્રીન 합성 배열을 모두 수용한다.
         દલીલ_અરે = ['sh', 저장소 / 'compiler/미리번역.sh', '--entry', 'કર્નેલ.ચલાવો_2', '--heap-words', '1048576', '-o', બિલ્ડ_પાથ / 'kernel-java.c']
         for પ્રતીક_મૂલ્ય, પદ્ધતિ_પ્રવેશ in sorted(નિકાસ_કરો_કોષ્ટક.items()):
             દલીલ_અરે += ['--export', પ્રતીક_મૂલ્ય + '=' + પદ્ધતિ_પ્રવેશ]

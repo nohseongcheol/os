@@ -5,14 +5,14 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
-from 사용자통신시험 import መሳሊ_ማሽን, 위치
+from 사용자통신시험 import መሳሊ_ማሽን, ኣቀማምጣ
 from 자바시험 import ምዕራይ_ዋጋ, 게스트파일
 
 def ተግብር_ትእዛዝ():
     결과 = {}
-    ምንጪ = (위치.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
+    ምንጪ = (ኣቀማምጣ.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
     for 종류 in ('elf', 'iso'):
-        ማሽን = መሳሊ_ማሽን(위치 / ('build/kernel.' + 종류), 종류, ማሕበራዊ_ኔትወርክ_ዋጋ=False)
+        ማሽን = መሳሊ_ማሽን(ኣቀማምጣ / ('build/kernel.' + 종류), 종류, ማሕበራዊ_ኔትወርክ_ዋጋ=False)
         try:
             ምዕራይ_ዋጋ(ማሽን, 'FileDemo.java', ምንጪ)
             ማሽን.ትእዛዝ('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
@@ -42,7 +42,7 @@ public class FileDemo {
         finally:
             ማሽን.ዕጸው()
         print('PASS:', 종류, '게스트 Java ፋይል 생성/이어쓰기/ባይት_ዋጋ/EOF/닫힘/ፍሽለት_ዋጋ/OpenJDK 교차 ተግብር_ትእዛዝ', flush=True)
-    (위치 / 'build/자바파일시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+    (ኣቀማምጣ / 'build/자바파일시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':
     ተግብር_ትእዛዝ()

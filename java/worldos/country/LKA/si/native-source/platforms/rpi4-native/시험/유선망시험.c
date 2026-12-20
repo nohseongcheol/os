@@ -23,12 +23,12 @@ int 보드기계주소(unsigned char *යොමුව){const unsigned char අ�
 void netif_set_link_up(struct netif *ජංගම_අගය){ජංගම_අගය->flags|=NETIF_FLAG_LINK_UP;}
 void netif_set_link_down(struct netif *ජංගම_අගය){ජංගම_අගය->flags&=~NETIF_FLAG_LINK_UP;}
 err_t etharp_output(struct netif *ජංගම_අගය,struct pbuf *전문,const ip4_addr_t *යොමුව){(void)ජංගම_අගය;(void)전문;(void)යොමුව;return ERR_OK;}
-struct pbuf *pbuf_alloc(pbuf_layer ස්තරය_සූචිය,u16_t 수,pbuf_type 종류){
-    (void)ස්තරය_සූචිය;(void)종류;struct pbuf *දත්ත=calloc(1,sizeof(*දත්ත)+수);assert(දත්ත);දත්ත->payload=දත්ත+1;දත්ත->len=දත්ත->tot_len=수;return දත්ත;
+struct pbuf *pbuf_alloc(pbuf_layer ස්තරය_සූචිය,u16_t අංක,pbuf_type 종류){
+    (void)ස්තරය_සූචිය;(void)종류;struct pbuf *දත්ත=calloc(1,sizeof(*දත්ත)+අංක);assert(දත්ත);දත්ත->payload=දත්ත+1;දත්ත->len=දත්ත->tot_len=අංක;return දත්ත;
 }
 u8_t pbuf_free(struct pbuf *දත්ත){free(දත්ත);return 1;}
-err_t pbuf_take(struct pbuf *දත්ත,const void *원본,u16_t 수){assert(수<=දත්ත->len);memcpy(දත්ත->payload,원본,수);return ERR_OK;}
-u16_t pbuf_copy_partial(const struct pbuf *දත්ත,void *ගමනාන්තය_අගය,u16_t 수,u16_t ක්_රියාත්මක_කරන්න_2){assert(ක්_රියාත්මක_කරන්න_2+수<=දත්ත->len);memcpy(ගමනාන්තය_අගය,(char*)දත්ත->payload+ක්_රියාත්මක_කරන්න_2,수);return 수;}
+err_t pbuf_take(struct pbuf *දත්ත,const void *원본,u16_t අංක){assert(අංක<=දත්ත->len);memcpy(දත්ත->payload,원본,අංක);return ERR_OK;}
+u16_t pbuf_copy_partial(const struct pbuf *දත්ත,void *ගමනාන්තය_අගය,u16_t අංක,u16_t ක්_රියාත්මක_කරන්න_2){assert(ක්_රියාත්මක_කරන්න_2+අංක<=දත්ත->len);memcpy(ගමනාන්තය_අගය,(char*)දත්ත->payload+ක්_රියාත්මක_කරන්න_2,අංක);return අංක;}
 static err_t පිළිගන්න_සබැඳුම(struct pbuf *දත්ත,struct netif *ජංගම_අගය){(void)ජංගම_අගය;assert(දත්ත->len==60);assert(((unsigned char*)දත්ත->payload)[0]==0x42);들어온수++;pbuf_free(දත්ත);return ERR_OK;}
 int main(void){
     struct netif ජංගම_අගය;memset(&ජංගම_අගය,0,sizeof(ජංගම_අගය));ජංගම_අගය.input=පිළිගන්න_සබැඳුම;
@@ -52,3 +52,5 @@ int main(void){
     물리작동=0;assert(물리전송(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));

@@ -37,10 +37,10 @@ public final class 문자 {
         for (int Loop_INDEX = 0; Loop_INDEX < byte_VALUE.length;) {
             int kode_karakter = byte_VALUE[Loop_INDEX++] & 255, 수 = kode_karakter < 128 ? 0 : kode_karakter >= 194 && kode_karakter < 224 ? 1 : kode_karakter >= 224 && kode_karakter < 240 ? 2 : kode_karakter >= 240 && kode_karakter <= 244 ? 3 : -1;
             if (수 < 0 || byte_VALUE.length - Loop_INDEX < 수) throw new tidak_sahih_argumen_pengecualian("잘못된 UTF-8");
-            int 최소 = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
+            int minimum = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
             if (수 > 0) kode_karakter &= (1 << (6 - 수)) - 1;
             for (int dalam_posisi = 0; dalam_posisi < 수; dalam_posisi++) { int BACK_VALUE = byte_VALUE[Loop_INDEX++] & 255; if ((BACK_VALUE & 192) != 128) throw new tidak_sahih_argumen_pengecualian("잘못된 UTF-8"); kode_karakter = kode_karakter << 6 | BACK_VALUE & 63; }
-            if (kode_karakter < 최소 || kode_karakter > 0x10ffff || kode_karakter >= 0xd800 && kode_karakter <= 0xdfff) throw new tidak_sahih_argumen_pengecualian("잘못된 UTF-8");
+            if (kode_karakter < minimum || kode_karakter > 0x10ffff || kode_karakter >= 0xd800 && kode_karakter <= 0xdfff) throw new tidak_sahih_argumen_pengecualian("잘못된 UTF-8");
             if (kode_karakter < 65536) hasil.append((char)kode_karakter);
             else { kode_karakter -= 65536; hasil.append((char)(0xd800 | kode_karakter >> 10)); hasil.append((char)(0xdc00 | kode_karakter & 1023)); }
         }

@@ -4,7 +4,7 @@
 #include <stdint.h>
 void *toewijzen_extern(size_t);
 void versie_extern(void *);
-void *원격재할당(void *, size_t);
+void *herverdeelOpAfstand(void *, size_t);
 int extern_willekeurig(unsigned char *, unsigned);
 void extern_samenvatting(const void *, size_t, unsigned char [32]);
 #endif

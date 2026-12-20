@@ -1,3 +1,3 @@
-from 한국어 import 출력
-출력("PYTHON 출력: an 😀")
-출력(6 * 7)
+from 한국어 import salida
+salida("PYTHON salida: an 😀")
+salida(6 * 7)

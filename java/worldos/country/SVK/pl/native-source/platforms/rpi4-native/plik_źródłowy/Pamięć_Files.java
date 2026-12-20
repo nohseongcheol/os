@@ -37,19 +37,19 @@ public final class Pamięć_Files {
         ścieżka_2[INDEKS] = WARTOŚĆ; return 0;
     }
     static int ZNAJDŹ_wpis() {
-        for (int Plik_INDEKS = 0; Plik_INDEKS < Plik_ILE_LICZB; Plik_INDEKS++) if (이름길이[Plik_INDEKS] > 0 && 이름길이[Plik_INDEKS] == Canonical_długość && 접두(Nazwa, Plik_INDEKS * 64, 이름길이[Plik_INDEKS], Canonical_WARTOŚĆ, Canonical_długość)) return Plik_INDEKS;
+        for (int Plik_INDEKS = 0; Plik_INDEKS < Plik_ILE_LICZB; Plik_INDEKS++) if (이름길이[Plik_INDEKS] > 0 && 이름길이[Plik_INDEKS] == Canonical_długość && Przedrostek(Nazwa, Plik_INDEKS * 64, 이름길이[Plik_INDEKS], Canonical_WARTOŚĆ, Canonical_długość)) return Plik_INDEKS;
         return -1;
     }
-    public static int Otwórz(int 플래그) {
-        if (ścieżka_długość == 0 || (플래그 & ~0x6c3) != 0 || (플래그 & 3) == 3) return -22;
+    public static int Otwórz(int Flagi) {
+        if (ścieżka_długość == 0 || (Flagi & ~0x6c3) != 0 || (Flagi & 3) == 3) return -22;
         for (int Loop_INDEKS = 0; Loop_INDEKS < ścieżka_długość; Loop_INDEKS++) if (ścieżka_2[Loop_INDEKS] == 0) return -22;
-        if ((플래그 & 0x200) != 0 && (플래그 & 3) == 0) return -22;
+        if ((Flagi & 0x200) != 0 && (Flagi & 3) == 0) return -22;
         int WYNIK = normalizować_WARTOŚĆ(); if (WYNIK < 0) return WYNIK;
         if (ZNAJDŹ_Katalog(Canonical_długość) >= 0) return -21;
         WYNIK = czek_nadrzędny(); if (WYNIK < 0) return WYNIK;
         int nazwa_pliku = ZNAJDŹ_wpis();
-        if (nazwa_pliku >= 0 && (플래그 & 0xc0) == 0xc0) return -17;
-        if (nazwa_pliku < 0 && (플래그 & 0x40) == 0) return -2;
+        if (nazwa_pliku >= 0 && (Flagi & 0xc0) == 0xc0) return -17;
+        if (nazwa_pliku < 0 && (Flagi & 0x40) == 0) return -2;
         int deskryptor_wpis = -1;
         for (int Loop_INDEKS = 0; Loop_INDEKS < 16; Loop_INDEKS++) if (używać_WARTOŚĆ[Loop_INDEKS] == 0) { deskryptor_wpis = Loop_INDEKS; break; }
         if (deskryptor_wpis < 0) return -24;
@@ -60,8 +60,8 @@ public final class Pamięć_Files {
             for (int Loop_INDEKS = 0; Loop_INDEKS < Canonical_długość; Loop_INDEKS++) Nazwa[nazwa_pliku * 64 + Loop_INDEKS] = Canonical_WARTOŚĆ[Loop_INDEKS];
             długość_WARTOŚĆ[nazwa_pliku] = 0;
         }
-        if ((플래그 & 0x200) != 0) długość_WARTOŚĆ[nazwa_pliku] = 0;
-        używać_WARTOŚĆ[deskryptor_wpis] = 1; wartość_docelowa[deskryptor_wpis] = nazwa_pliku; pozycja[deskryptor_wpis] = 0; metoda_tryb[deskryptor_wpis] = 플래그;
+        if ((Flagi & 0x200) != 0) długość_WARTOŚĆ[nazwa_pliku] = 0;
+        używać_WARTOŚĆ[deskryptor_wpis] = 1; wartość_docelowa[deskryptor_wpis] = nazwa_pliku; pozycja[deskryptor_wpis] = 0; metoda_tryb[deskryptor_wpis] = Flagi;
         odwołanie_ILE_LICZB[nazwa_pliku]++;
         return deskryptor_wpis + 3;
     }
@@ -86,11 +86,11 @@ public final class Pamięć_Files {
         if (długość_WARTOŚĆ[nazwa_pliku] < pozycja[gniazdo_wpis]) długość_WARTOŚĆ[nazwa_pliku] = pozycja[gniazdo_wpis];
         return 1;
     }
-    public static int szukać_stanowisko(int deskryptor_wpis, int 거리, int Project_korzeń) {
+    public static int szukać_stanowisko(int deskryptor_wpis, int dystans, int Project_korzeń) {
         int gniazdo_wpis = 확인(deskryptor_wpis);
         if (gniazdo_wpis < 0) return -9;
-        if (Project_korzeń < 0 || Project_korzeń > 2 || 거리 < -16384 || 거리 > 16384) return -22;
-        int 새위치 = 거리 + (Project_korzeń == 0 ? 0 : Project_korzeń == 1 ? pozycja[gniazdo_wpis] : długość_WARTOŚĆ[wartość_docelowa[gniazdo_wpis]]);
+        if (Project_korzeń < 0 || Project_korzeń > 2 || dystans < -16384 || dystans > 16384) return -22;
+        int 새위치 = dystans + (Project_korzeń == 0 ? 0 : Project_korzeń == 1 ? pozycja[gniazdo_wpis] : długość_WARTOŚĆ[wartość_docelowa[gniazdo_wpis]]);
         if (새위치 < 0 || 새위치 > 16384) return -22;
         pozycja[gniazdo_wpis] = 새위치; return 새위치;
     }
@@ -133,7 +133,7 @@ public final class Pamięć_Files {
     public static int 공개파일크기(int INDEKS) { return INDEKS >= 0 && INDEKS < Plik_ILE_LICZB ? długość_WARTOŚĆ[INDEKS] : -22; }
     static int[] Canonical_WARTOŚĆ = new int[64], bieżący_towar = new int[64], Katalog_nazwa = new int[16 * 64], Katalog_długość = new int[16];
     static int Canonical_długość, bieżący_długość;
-    static boolean 접두(int[] 이름들, int Uruchom_2, int ścieżka_WARTOŚĆ, int[] przód_WARTOŚĆ, int interlinia_ścieżka) {
+    static boolean Przedrostek(int[] 이름들, int Uruchom_2, int ścieżka_WARTOŚĆ, int[] przód_WARTOŚĆ, int interlinia_ścieżka) {
         if (ścieżka_WARTOŚĆ < interlinia_ścieżka) return false;
         for (int Loop_INDEKS = 0; Loop_INDEKS < interlinia_ścieżka; Loop_INDEKS++) if (이름들[Uruchom_2 + Loop_INDEKS] != przód_WARTOŚĆ[Loop_INDEKS]) return false;
         return true;
@@ -160,7 +160,7 @@ public final class Pamięć_Files {
     }
     static int ZNAJDŹ_Katalog(int wpis_ILE_LICZB) {
         if (wpis_ILE_LICZB == 0) return 0;
-        for (int Loop_INDEKS = 1; Loop_INDEKS < 16; Loop_INDEKS++) if (Katalog_długość[Loop_INDEKS] == wpis_ILE_LICZB && 접두(Katalog_nazwa, Loop_INDEKS * 64, wpis_ILE_LICZB, Canonical_WARTOŚĆ, wpis_ILE_LICZB)) return Loop_INDEKS;
+        for (int Loop_INDEKS = 1; Loop_INDEKS < 16; Loop_INDEKS++) if (Katalog_długość[Loop_INDEKS] == wpis_ILE_LICZB && Przedrostek(Katalog_nazwa, Loop_INDEKS * 64, wpis_ILE_LICZB, Canonical_WARTOŚĆ, wpis_ILE_LICZB)) return Loop_INDEKS;
         return -1;
     }
     static int czek_nadrzędny() {
@@ -189,12 +189,12 @@ public final class Pamięć_Files {
     public static int usuń_Katalog() {
         int 처리값 = normalizować_WARTOŚĆ(); if (처리값 < 0) return 처리값;
         int Katalog_identyfikator = ZNAJDŹ_Katalog(Canonical_długość); if (Katalog_identyfikator < 0) return -2; if (Katalog_identyfikator == 0) return -16;
-        if (bieżący_długość == Canonical_długość && 접두(bieżący_towar, 0, bieżący_długość, Canonical_WARTOŚĆ, Canonical_długość)) return -16;
+        if (bieżący_długość == Canonical_długość && Przedrostek(bieżący_towar, 0, bieżący_długość, Canonical_WARTOŚĆ, Canonical_długość)) return -16;
         for (int Loop_INDEKS = 0; Loop_INDEKS < Plik_ILE_LICZB; Loop_INDEKS++) {
-            if (이름길이[Loop_INDEKS] > Canonical_długość && 접두(Nazwa, Loop_INDEKS * 64, 이름길이[Loop_INDEKS], Canonical_WARTOŚĆ, Canonical_długość) && Nazwa[Loop_INDEKS * 64 + Canonical_długość] == '/') return -39;
+            if (이름길이[Loop_INDEKS] > Canonical_długość && Przedrostek(Nazwa, Loop_INDEKS * 64, 이름길이[Loop_INDEKS], Canonical_WARTOŚĆ, Canonical_długość) && Nazwa[Loop_INDEKS * 64 + Canonical_długość] == '/') return -39;
         }
         for (int Loop_INDEKS = 0; Loop_INDEKS < 16; Loop_INDEKS++) {
-            if (Katalog_długość[Loop_INDEKS] > Canonical_długość && 접두(Katalog_nazwa, Loop_INDEKS * 64, Katalog_długość[Loop_INDEKS], Canonical_WARTOŚĆ, Canonical_długość) && Katalog_nazwa[Loop_INDEKS * 64 + Canonical_długość] == '/') return -39;
+            if (Katalog_długość[Loop_INDEKS] > Canonical_długość && Przedrostek(Katalog_nazwa, Loop_INDEKS * 64, Katalog_długość[Loop_INDEKS], Canonical_WARTOŚĆ, Canonical_długość) && Katalog_nazwa[Loop_INDEKS * 64 + Canonical_długość] == '/') return -39;
         }
         Katalog_długość[Katalog_identyfikator] = 0; return 0;
     }
@@ -208,27 +208,27 @@ public final class Pamięć_Files {
         이름길이[원본번호] = Canonical_długość; for (int Loop_INDEKS = 0; Loop_INDEKS < Canonical_długość; Loop_INDEKS++) Nazwa[원본번호 * 64 + Loop_INDEKS] = Canonical_WARTOŚĆ[Loop_INDEKS]; return 0;
     }
     static int wpis_START(int[] dane_TABLICA, int 시작점, int wpis_ILE_LICZB) {
-        if (!접두(dane_TABLICA, 시작점, wpis_ILE_LICZB, Canonical_WARTOŚĆ, Canonical_długość)) return -1;
+        if (!Przedrostek(dane_TABLICA, 시작점, wpis_ILE_LICZB, Canonical_WARTOŚĆ, Canonical_długość)) return -1;
         int START_stanowisko = Canonical_długość;
         if (START_stanowisko > 0) { if (wpis_ILE_LICZB <= START_stanowisko || dane_TABLICA[시작점 + START_stanowisko] != '/') return -1; START_stanowisko++; }
         if (wpis_ILE_LICZB <= START_stanowisko) return -1;
         for (int Loop_INDEKS = START_stanowisko; Loop_INDEKS < wpis_ILE_LICZB; Loop_INDEKS++) if (dane_TABLICA[시작점 + Loop_INDEKS] == '/') return -1;
         return START_stanowisko;
     }
-    static void bieżący_zapis() { 단말.문자('/'); for (int Loop_INDEKS = 0; Loop_INDEKS < bieżący_długość; Loop_INDEKS++) Tablica.직렬쓰기(bieżący_towar[Loop_INDEKS]); }
+    static void bieżący_zapis() { terminal.문자('/'); for (int Loop_INDEKS = 0; Loop_INDEKS < bieżący_długość; Loop_INDEKS++) Tablica.직렬쓰기(bieżący_towar[Loop_INDEKS]); }
     static int 경로목록() {
         int 처리값 = normalizować_WARTOŚĆ(); if (처리값 < 0) return 처리값;
         int Plik_wartość_docelowa = ZNAJDŹ_wpis();
-        if (Plik_wartość_docelowa >= 0) { for (int Loop_INDEKS = 0; Loop_INDEKS < Canonical_długość; Loop_INDEKS++) Tablica.직렬쓰기(Canonical_WARTOŚĆ[Loop_INDEKS]); 단말.Zapis("  "); 단말.identyfikator(długość_WARTOŚĆ[Plik_wartość_docelowa]); 단말.Zapis("bajt_WARTOŚĆ(주기억 nazwa_pliku)\n"); return 0; }
+        if (Plik_wartość_docelowa >= 0) { for (int Loop_INDEKS = 0; Loop_INDEKS < Canonical_długość; Loop_INDEKS++) Tablica.직렬쓰기(Canonical_WARTOŚĆ[Loop_INDEKS]); terminal.Zapis("  "); terminal.identyfikator(długość_WARTOŚĆ[Plik_wartość_docelowa]); terminal.Zapis("bajt_WARTOŚĆ(주기억 nazwa_pliku)\n"); return 0; }
         if (ZNAJDŹ_Katalog(Canonical_długość) < 0) return -2;
         for (int 뒷값 = 1; 뒷값 < 16; 뒷값++) if (Katalog_długość[뒷값] > 0) {
             int START_stanowisko = wpis_START(Katalog_nazwa, 뒷값 * 64, Katalog_długość[뒷값]); if (START_stanowisko < 0) continue;
-            for (int Loop_INDEKS = START_stanowisko; Loop_INDEKS < Katalog_długość[뒷값]; Loop_INDEKS++) Tablica.직렬쓰기(Katalog_nazwa[뒷값 * 64 + Loop_INDEKS]); 단말.Zapis("/\n");
+            for (int Loop_INDEKS = START_stanowisko; Loop_INDEKS < Katalog_długość[뒷값]; Loop_INDEKS++) Tablica.직렬쓰기(Katalog_nazwa[뒷값 * 64 + Loop_INDEKS]); terminal.Zapis("/\n");
         }
         for (int Plik_INDEKS = 0; Plik_INDEKS < Plik_ILE_LICZB; Plik_INDEKS++) if (이름길이[Plik_INDEKS] > 0) {
             int START_stanowisko = wpis_START(Nazwa, Plik_INDEKS * 64, 이름길이[Plik_INDEKS]); if (START_stanowisko < 0) continue;
             for (int Loop_INDEKS = START_stanowisko; Loop_INDEKS < 이름길이[Plik_INDEKS]; Loop_INDEKS++) Tablica.직렬쓰기(Nazwa[Plik_INDEKS * 64 + Loop_INDEKS]);
-            단말.Zapis("  "); 단말.identyfikator(długość_WARTOŚĆ[Plik_INDEKS]); 단말.Zapis("bajt_WARTOŚĆ(주기억 nazwa_pliku)\n");
+            terminal.Zapis("  "); terminal.identyfikator(długość_WARTOŚĆ[Plik_INDEKS]); terminal.Zapis("bajt_WARTOŚĆ(주기억 nazwa_pliku)\n");
         }
         return 0;
     }

@@ -4,7 +4,7 @@ public final class ulgam_gural {
     static int salgy_baha;
     static boolean 같음(int indeks, String Söz_SMS) { return 명령해석기.같음(indeks, Söz_SMS); }
     static int 개수() { return 명령해석기.토큰수; }
-    static void näsazlyk_baha(String README_eb81d7d9) { 명령해석기.결과=2; 단말.Ýaz(README_eb81d7d9); 단말.문자(10); }
+    static void näsazlyk_baha(String README_eb81d7d9) { 명령해석기.netije=2; 단말.Ýaz(README_eb81d7d9); 단말.문자(10); }
     static void Hata(int baha) { 명령해석기.Hata(baha); }
     static void 수항목(String Ad, int baha) { 단말.Ýaz(Ad); 단말.수(baha); 단말.문자(10); }
     static int san_baha(int indeks, int 한도) {
@@ -46,8 +46,8 @@ public final class ulgam_gural {
         int salgy=salgy_baha;
         if(!주소읽기(Bitir+1)){näsazlyk_baha("Invalid IPv4 netmask");return;} int örtük_baha=salgy_baha;
         if(!주소읽기(Bitir+2)){näsazlyk_baha("Invalid IPv4 gateway");return;}
-        int 결과=보드.Tor_Sazlamalar(0,salgy,örtük_baha,salgy_baha);
-        if(결과<0) { Hata(결과); if(결과==-16)단말.Ýaz("Close sockets and stop ftpd before changing address.\n"); }
+        int netije=보드.Tor_Sazlamalar(0,salgy,örtük_baha,salgy_baha);
+        if(netije<0) { Hata(netije); if(netije==-16)단말.Ýaz("Close sockets and stop ftpd before changing address.\n"); }
         else { 단말.Ýaz("IPv4 configuration applied (until reboot)\n"); görkez_Tor_ýagdaý(); }
     }
     static void Tor_buýruk(boolean IP_salgy) {
@@ -74,9 +74,9 @@ public final class ulgam_gural {
         }
         단말.Ýaz("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
-    static boolean 기다림(int 밀리초) {
-        int Bitir=보드.밀리초();
-        while(보드.밀리초()-Bitir<밀리초) {
+    static boolean 기다림(int millisekunt) {
+        int Bitir=보드.millisekunt();
+        while(보드.millisekunt()-Bitir<millisekunt) {
             if(셸입출력.대화가능()!=0){int nyşan_baha_068c2631=보드.직렬읽기();if(nyşan_baha_068c2631==3 || nyşan_baha_068c2631=='q' || nyşan_baha_068c2631=='Q' || nyşan_baha_068c2631==27 || nyşan_baha_068c2631==-4096)return false;}
             보드.togtatmak_CPU();
         }
@@ -87,29 +87,29 @@ public final class ulgam_gural {
         for(int 자리=1;자리<개수();자리++) {
             if(같음(자리,"-c")){횟수=san_baha(++자리,100);if(횟수<1){näsazlyk_baha("ping: -c 1..100");return;}}
             else if(같음(자리,"-W")){제한=san_baha(++자리,10);if(제한<1){näsazlyk_baha("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(niýet<0)niýet=자리;else{näsazlyk_baha("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(niýet<0)niýet=자리;else{näsazlyk_baha("사용법: ping [-c 횟수] [-W sekunt] IPv4");return;}
         }
         if(niýet<0 || !주소읽기(niýet)){näsazlyk_baha("ping: an IPv4 address is required (DNS is not configured)");return;}
         int salgy=salgy_baha, 보낸수=0, 받은수=0, 누적=0, 최솟값=100000, 최댓값=0;
         단말.Ýaz("PING ");ýaz_salgy(salgy);단말.Ýaz(" 32 ICMP bytes\n");
-        boolean 계속=true;
-        for(int tertip_baha=1;tertip_baha<=횟수 && 계속;tertip_baha++) {
+        boolean Dowam_et=true;
+        for(int tertip_baha=1;tertip_baha<=횟수 && Dowam_et;tertip_baha++) {
             int 처리값=보드.응답보내기(salgy,tertip_baha);
             if(처리값<0){Hata(처리값);break;}보낸수++;
-            int Bitir=보드.밀리초();
-            while(보드.응답읽기(0)==-11 && 보드.밀리초()-Bitir<제한)if(!기다림(1)){계속=false;break;}
-            if(!계속)break;
+            int Bitir=보드.millisekunt();
+            while(보드.응답읽기(0)==-11 && 보드.millisekunt()-Bitir<제한)if(!기다림(1)){Dowam_et=false;break;}
+            if(!Dowam_et)break;
             if(보드.응답읽기(0)==0){
                 int 시간=보드.응답읽기(1);받은수++;누적+=시간;if(시간<최솟값)최솟값=시간;if(시간>최댓값)최댓값=시간;
                 단말.Ýaz("32 bytes from ");ýaz_salgy(salgy);단말.Ýaz(" seq=");단말.수(tertip_baha);단말.Ýaz(" ttl=");단말.수(보드.응답읽기(2));단말.Ýaz(" time=");단말.수(시간);단말.Ýaz(" ms\n");
             }else{단말.Ýaz("Request timeout seq=");단말.수(tertip_baha);단말.문자(10);}
-            if(tertip_baha<횟수)계속=기다림(200);
+            if(tertip_baha<횟수)Dowam_et=기다림(200);
         }
         단말.수(보낸수);단말.Ýaz(" transmitted, ");단말.수(받은수);단말.Ýaz(" received, ");단말.수(보낸수==0?100:(보낸수-받은수)*100/보낸수);단말.Ýaz("% packet loss\n");
         if(받은수>0){단말.Ýaz("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/받은수);단말.문자('/');단말.수(최댓값);단말.Ýaz(" ms\n");}
-        명령해석기.결과=계속?(받은수==0?1:0):130;
+        명령해석기.netije=Dowam_et?(받은수==0?1:0):130;
     }
-    static void görkez_Işjeňlik() { 단말.Ýaz("up ");단말.수(보드.밀리초()/1000);단말.Ýaz(" seconds\n"); }
+    static void görkez_Işjeňlik() { 단말.Ýaz("up ");단말.수(보드.millisekunt()/1000);단말.Ýaz(" seconds\n"); }
     static void görkez_ýat() {
         수항목("ARM RAM KiB (firmware): ",보드.talap_ulgam(0,0));
         수항목("Kernel image+BSS+stack KiB: ",보드.talap_ulgam(1,0));
@@ -123,7 +123,7 @@ public final class ulgam_gural {
     }
     static void 작업보기() {
         단말.Ýaz("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.Ýaz("1 - RUN - - ");단말.수(보드.밀리초());단말.Ýaz(" kernel/shell\n");
+        단말.Ýaz("1 - RUN - - ");단말.수(보드.millisekunt());단말.Ýaz(" kernel/shell\n");
         for(int indeks=1;indeks<3;indeks++)if(보드.tabşyryk_ýagdaý(indeks)>0){단말.수(indeks+1);단말.Ýaz(" - READY 64 - - kernel-task\n");}
         for(int indeks=0;indeks<4;indeks++){
             int ýagdaý_baha=보드.talap_ulgam(20,indeks);if(ýagdaý_baha==0)continue;
@@ -153,7 +153,7 @@ public final class ulgam_gural {
     }
     static void görkez_kömek() {
         단말.Ýaz("--- Network / system commands ---\n");
-        for(int indeks=0;indeks<12;indeks++){단말.Ýaz(표준말(indeks));단말.Ýaz(" / ");단말.Ýaz(관리명령.Söz_SMS(indeks));단말.Ýaz(" : ");단말.Ýaz(관리명령.설명(indeks));단말.문자(10);}
+        for(int indeks=0;indeks<12;indeks++){단말.Ýaz(표준말(indeks));단말.Ýaz(" / ");단말.Ýaz(관리명령.Söz_SMS(indeks));단말.Ýaz(" : ");단말.Ýaz(관리명령.Düşündiriş(indeks));단말.문자(10);}
         단말.Ýaz("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.Ýaz("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.Ýaz("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

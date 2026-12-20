@@ -34,7 +34,7 @@ def åbne_bruger_Space(rod_sti, lager_sti, C_compiler, 시플플번역기, linke
         Hold_sti = Path(작업경로)
         Udfør_kommando(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', Hold_sti, '-sourcepath', Hold_sti, '-d', Hold_sti] +
-            [data_placere for data_placere in sorted((lager_sti / 'os/bruger/자바').glob('*.java')) if data_placere.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [data_placere for data_placere in sorted((lager_sti / 'os/bruger/Java').glob('*.java')) if data_placere.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         Udfør_kommando(['sh', lager_sti / 'compiler/미리번역.sh', '--entry', 'værktøj_post.Kør_2',
              '--profile', 'user', '--heap-words', '1048576', '-o', produktoutput / 'java-tools.c'] + sorted(Hold_sti.glob('*.class')))
     압축해제경로 = rod_sti / 'vendor/uzlib'

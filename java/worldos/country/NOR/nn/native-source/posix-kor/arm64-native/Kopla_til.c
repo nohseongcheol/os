@@ -11,74 +11,74 @@ extern int32_t jfs_unlink(void);
 extern int32_t jfs_truncate(int32_t, int32_t);
 extern int32_t jfs_size(int32_t);
 
-static int result(int value) {
-    if (value < 0) { feilnummer = -value; return -1; }
-    return value;
+static int result(int VALUE) {
+    if (VALUE < 0) { feilnummer = -VALUE; return -1; }
+    return VALUE;
 }
-static int path_set(const char *path) {
-    if (!path) return result(-14);
-    size_t length = 0;
-    while (length < 64 && path[length]) length++;
-    if (result(jfs_path_start((int32_t)length)) < 0) return -1;
-    for (size_t i = 0; i < length; i++)
-        if (result(jfs_path_byte(i, (unsigned char)path[i])) < 0) return -1;
+static int sendStigTilKjernen(const char *STIGE) {
+    if (!STIGE) return result(-14);
+    size_t lengd_VALUE = 0;
+    while (lengd_VALUE < 64 && STIGE[lengd_VALUE]) lengd_VALUE++;
+    if (result(jfs_path_start((int32_t)lengd_VALUE)) < 0) return -1;
+    for (size_t senka_skrift_VALUE = 0; senka_skrift_VALUE < lengd_VALUE; senka_skrift_VALUE++)
+        if (result(jfs_path_byte(senka_skrift_VALUE, (unsigned char)STIGE[senka_skrift_VALUE])) < 0) return -1;
     return 0;
 }
-int pk_open(const char *path, int flags, ...) {
+int opne_fil(const char *STIGE, int opne_Innstillingar, ...) {
     // betalt_vare 파일에는 løyve 메타데이터가 없다. 가변 mode 인수는 저장하지 않는다.
-    if (path_set(path) < 0) return -1;
-    return result(jfs_open(flags));
+    if (sendStigTilKjernen(STIGE) < 0) return -1;
+    return result(jfs_open(opne_Innstillingar));
 }
-입출력결과형 pk_read(int fd, void *buffer, size_t count) {
-    if (count > INTPTR_MAX) return result(-22);
-    if (!buffer && count) return result(-14);
-    if (!count) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
-    unsigned char *p = buffer;
+입출력결과형 파일자료읽기(int fd, void *data, size_t byte_COUNT) {
+    if (byte_COUNT > INTPTR_MAX) return result(-22);
+    if (!data && byte_COUNT) return result(-14);
+    if (!byte_COUNT) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
+    unsigned char *data_plassere = data;
     size_t done = 0;
-    while (done < count) {
-        int value = jfs_read(fd);
-        if (value < 0) return done ? (입출력결과형)done : result(value);
-        if (value == 256) break;
-        p[done++] = value;
+    while (done < byte_COUNT) {
+        int VALUE = jfs_read(fd);
+        if (VALUE < 0) return done ? (입출력결과형)done : result(VALUE);
+        if (VALUE == 256) break;
+        data_plassere[done++] = VALUE;
     }
     return done;
 }
-입출력결과형 pk_write(int fd, const void *buffer, size_t count) {
-    if (count > INTPTR_MAX) return result(-22);
-    if (!buffer && count) return result(-14);
-    if (!count) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
-    const unsigned char *p = buffer;
+입출력결과형 skrive_fil_data(int fd, const void *data, size_t byte_COUNT) {
+    if (byte_COUNT > INTPTR_MAX) return result(-22);
+    if (!data && byte_COUNT) return result(-14);
+    if (!byte_COUNT) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
+    const unsigned char *data_plassere = data;
     size_t done = 0;
-    while (done < count) {
-        int value = jfs_write(fd, p[done]);
-        if (value < 0) return done ? (입출력결과형)done : result(value);
+    while (done < byte_COUNT) {
+        int VALUE = jfs_write(fd, data_plassere[done]);
+        if (VALUE < 0) return done ? (입출력결과형)done : result(VALUE);
         done++;
     }
     return done;
 }
-int pk_close(int fd) { return result(jfs_close(fd)); }
-fil_OFFSET_TYPE pk_lseek(int fd, fil_OFFSET_TYPE offset, int origin) {
-    if (offset < -16384 || offset > 16384) return result(-22);
-    return result(jfs_seek(fd, (int32_t)offset, origin));
+int Lukk_fil(int fd) { return result(jfs_close(fd)); }
+fil_OFFSET_TYPE søk_fil(int fd, fil_OFFSET_TYPE OFFSET_VALUE, int søk_nullpunkt) {
+    if (OFFSET_VALUE < -16384 || OFFSET_VALUE > 16384) return result(-22);
+    return result(jfs_seek(fd, (int32_t)OFFSET_VALUE, søk_nullpunkt));
 }
-int pk_unlink(const char *path) { return path_set(path) < 0 ? -1 : result(jfs_unlink()); }
-int pk_ftruncate(int fd, fil_OFFSET_TYPE size) {
-    if (size < 0 || size > 16384) return result(-22);
-    return result(jfs_truncate(fd, (int32_t)size));
+int fjerne_fil_oppføring_namn(const char *STIGE) { return sendStigTilKjernen(STIGE) < 0 ? -1 : result(jfs_unlink()); }
+int sett_fil_lengd(int fd, fil_OFFSET_TYPE Storleik) {
+    if (Storleik < 0 || Storleik > 16384) return result(-22);
+    return result(jfs_truncate(fd, (int32_t)Storleik));
 }
-int pk_fsync(int fd) {
+int 파일저장확정(int fd) {
     if (result(jfs_size(fd)) < 0) return -1;
     return result(-38); // ENOSYS: RAM 내용이 디스크에 저장되었다고 FALSE_VALUE 응답하지 않는다.
 }
-int pk_size(int fd) { return result(jfs_size(fd)); }
+int fil_endre_storleik(int fd) { return result(jfs_size(fd)); }
 
 /* Fil 함수도 독립된 한국어 FUNCTION_VALUE 심볼로 제공한다. */
-int opne_fil(const char *STIGE,int metode_MODE,...) { return pk_open(STIGE,metode_MODE); }
-입출력결과형 파일자료읽기(int Fil,void *data,size_t vare_COUNT) { return pk_read(Fil,data,vare_COUNT); }
-입출력결과형 skrive_fil_data(int Fil,const void *data,size_t vare_COUNT) { return pk_write(Fil,data,vare_COUNT); }
-int Lukk_fil(int Fil) { return pk_close(Fil); }
-fil_OFFSET_TYPE søk_fil(int Fil,fil_OFFSET_TYPE 거리,int spegle_rot) { return pk_lseek(Fil,거리,spegle_rot); }
-int fjerne_fil_oppføring_namn(const char *STIGE) { return pk_unlink(STIGE); }
-int sett_fil_lengd(int Fil,fil_OFFSET_TYPE Storleik) { return pk_ftruncate(Fil,Storleik); }
-int 파일저장확정(int Fil) { return pk_fsync(Fil); }
-int fil_endre_storleik(int Fil) { return pk_size(Fil); }
+int pk_open(const char *STIGE,int metode_MODE,...) { return opne_fil(STIGE,metode_MODE); }
+입출력결과형 pk_read(int Fil,void *data,size_t vare_COUNT) { return 파일자료읽기(Fil,data,vare_COUNT); }
+입출력결과형 pk_write(int Fil,const void *data,size_t vare_COUNT) { return skrive_fil_data(Fil,data,vare_COUNT); }
+int pk_close(int Fil) { return Lukk_fil(Fil); }
+fil_OFFSET_TYPE pk_lseek(int Fil,fil_OFFSET_TYPE avstand,int spegle_rot) { return søk_fil(Fil,avstand,spegle_rot); }
+int pk_unlink(const char *STIGE) { return fjerne_fil_oppføring_namn(STIGE); }
+int pk_ftruncate(int Fil,fil_OFFSET_TYPE Storleik) { return sett_fil_lengd(Fil,Storleik); }
+int pk_fsync(int Fil) { return 파일저장확정(Fil); }
+int pk_size(int Fil) { return fil_endre_storleik(Fil); }

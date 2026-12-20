@@ -46,14 +46,14 @@ int कनेक्ट_संचारजाळे(int संचारटोक,
 int प्रतीक्षा_करा_साठी_नेटवर्क_कनेक्शन(int संचारटोक, int प्रतीक्षारत_संख्या);
 int स्वीकारा_नेटवर्क_कनेक्शन(int संचारटोक, struct संचारद्वार_पत्ता *पत्ता, संचारद्वार_पत्ता_लांबी_टाइप_करा *लांबी_मूल्य);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_connect(int संचिका_विवरणक, const struct pk_sockaddr *पत्ता, pk_socklen_t लांबी_मूल्य);
+int pk_listen(int संचिका_विवरणक, int प्रतीक्षारत_संख्या);
+int pk_accept(int संचिका_विवरणक, struct pk_sockaddr *पत्ता, pk_socklen_t *लांबी_मूल्य);
+int pk_socket(int पत्ता_कुटुंब, int संचार_मोड, int स्थानांतर_प्रोटोकॉल);
+int pk_bind(int संचिका_विवरणक, const struct pk_sockaddr *पत्ता, pk_socklen_t लांबी_मूल्य);
+intptr_t pk_sendto(int संचिका_विवरणक, const void *डेटा, size_t बाइट_संख्या, int संयोजना, const struct pk_sockaddr *पत्ता, pk_socklen_t लांबी_मूल्य);
+intptr_t pk_recvfrom(int संचिका_विवरणक, void *डेटा, size_t बाइट_संख्या, int संयोजना, struct pk_sockaddr *पत्ता, pk_socklen_t *लांबी_मूल्य);
+int pk_getsockname(int संचिका_विवरणक, struct pk_sockaddr *पत्ता, pk_socklen_t *लांबी_मूल्य);
 #ifdef __cplusplus
 }
 #endif

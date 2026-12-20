@@ -44,7 +44,7 @@ Linux 실행판의 usu Ngwaọrụ, OpenJDK 보조 Ngwaọrụ 및 외부 배포
 | 구현 | 한국어 ụzọ_ozi |
 |---|---|
 | mkpụrụobī_kọmpùta_valuu·nkọwannyemiwu·Faịlụ òkpùkpù_valuu | `ebensìbịa/*.java` |
-| òjìàrụ JVM | `òjìàrụ/자바/자바가상기계.java` |
+| òjìàrụ JVM | `òjìàrụ/Java/자바가상기계.java` |
 | ARM64 ngwa_komputa Banye | `ngwa_komputa/*.c`, `부팅/` |
 | TCP·UDP·FTP | `Netwọọkụ_ikpo/Netwọọkụ_ikpo.c`, `Netwọọkụ_ikpo/ọbọakwụkwọ_dògharịa.c` |
 | C 번역기 이식 | `시언어번역기/` |
@@ -164,7 +164,7 @@ Faịlụ 이름은 주된 기능을 나타내고, ọrụ_valuu 이름은 행�
 추가로 보존한 C·POSIX/lwIP/libassh 이름의 이유는
 [규격이름근거.json](규격이름근거.json)에 기록한다.
 `시언어번역기/번역기.c`는 TinyCC 외부 원문을 포함하는 Banye 파일로 자체 선언이 없어서
-C 자체 선언 분석에서는 제외한다. ǹdịnezie_datà mkpụrụobī_kọmpùta_valuu 빌드에서는 계속 컴파일한다.
+C 자체 선언 분석에서는 제외한다. ǹdịnezie_datà mkpụrụobī_kọmpùta_valuu 빌드에서는 Gàá_n_íhú 컴파일한다.
 
 ### 말의 뿌리와 새로운 복합 Aha
 

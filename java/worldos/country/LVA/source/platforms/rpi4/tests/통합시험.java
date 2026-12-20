@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import Latviešu.자바.*;
+import Latviešu.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -38,16 +38,16 @@ public class 통합시험 {
         ExecutorService nodarbinātais_VALUE = Executors.newSingleThreadExecutor();
         try (ServerSocket serveris_VALUE = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> atbilde = nodarbinātais_VALUE.submit(() -> {
-                try (Socket 소켓 = serveris_VALUE.accept()) {
-                    BufferedReader Lasīt = new BufferedReader(new InputStreamReader(소켓.getInputStream()));
+                try (Socket Ligzda = serveris_VALUE.accept()) {
+                    BufferedReader Lasīt = new BufferedReader(new InputStreamReader(Ligzda.getInputStream()));
                     String Līniju;
                     while ((Līniju = Lasīt.readLine()) != null && !Līniju.isEmpty()) {}
                     byte[] pamatteksts = 문자.kodēt(Teksts);
-                    소켓.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + pamatteksts.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
-                    소켓.getOutputStream().write(pamatteksts);
+                    Ligzda.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + pamatteksts.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
+                    Ligzda.getOutputStream().write(pamatteksts);
                 } catch (IOException Kļūda) { throw new UncheckedIOException(Kļūda); }
             });
-            verificēt(통신.TAKE_VALUE(URI.create("http://127.0.0.1:" + serveris_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(Teksts), "HTTP_TCP");
+            verificēt(sakars.TAKE_VALUE(URI.create("http://127.0.0.1:" + serveris_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(Teksts), "HTTP_TCP");
             atbilde.get(30, TimeUnit.SECONDS);
         } finally { nodarbinātais_VALUE.shutdownNow(); }
         verificēt(new ProcessBuilder("/bin/echo", "Process_VALUE").start().waitFor() == 0, "PROCESS");
@@ -58,7 +58,7 @@ public class 통합시험 {
                 verificēt(fonts_VALUE.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea rediģēšanas_lodziņš = new JTextArea(Teksts);
                 rediģēšanas_lodziņš.setFont(fonts_VALUE);
-                JFrame Logs = 화면.Logs("그래픽 validēt", rediģēšanas_lodziņš, 800, 240);
+                JFrame Logs = ekrāns.Logs("그래픽 validēt", rediģēšanas_lodziņš, 800, 240);
                 BufferedImage zīmējums_VALUE = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = zīmējums_VALUE.createGraphics();
                 Logs.paint(붓); 붓.dispose();

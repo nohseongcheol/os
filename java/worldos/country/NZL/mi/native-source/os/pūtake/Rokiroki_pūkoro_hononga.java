@@ -7,8 +7,8 @@ public final class Rokiroki_pūkoro_hononga {
         for (int INDEX = 0; INDEX < 4; INDEX++) pūkoro_uara.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int whakahaere = pūkoro_uara.밀리초();
-        while (pūkoro_uara.밀리초() - whakahaere < 500) {
+        int whakahaere = pūkoro_uara.hēkonamano();
+        while (pūkoro_uara.hēkonamano() - whakahaere < 500) {
             int tūnga_uara = pūkoro_uara.입출력바이트읽기(0x1f7);
             if (tūnga_uara == 0 || tūnga_uara == 255) return -19;
             if ((tūnga_uara & 128) == 0) {

@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[고리개수][ବଫର୍_ଅକାର];
     unsigned char ପଠାନ୍ତୁ[고리개수][ବଫର୍_ଅକାର];
     uint16_t 소비, 생산;
-    int 물리주소, ପ୍ରସ୍ତୁତ, 속도;
+    int 물리주소, ପ୍ରସ୍ତୁତ, ଚାଲି;
     uint32_t 집계[5];
     uintptr_t ଯାଞ୍ଚ୍_କରିବା_ପରବର୍ତ୍ତୀ_ଆଇଟମ୍;
 } ତାରଯୁକ୍ତ_ମୂଲ୍ୟ __attribute__((aligned(64)));
@@ -191,8 +191,8 @@ int 유선장치있음(void) {
 err_t ପ୍ରସ୍ତୁତ_ତାରଯୁକ୍ତ_ନେଟ୍_ୱାର୍କ୍(struct netif *ଡିଭାଇସ_ମୂଲ୍ୟ) {
     unsigned char ଠିକଣା[6];
     if (!유선장치있음() || !ବୋର୍ଡ୍_ମେସିନ୍_ଠିକଣା(ଠିକଣା) || (ଠିକଣା[0] & 1)) return ERR_IF;
-    unsigned 합 = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) 합 |= ଠିକଣା[순번];
-    if (!합) return ERR_IF;
+    unsigned ସମଷ୍ଟି = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) ସମଷ୍ଟି |= ଠିକଣା[순번];
+    if (!ସମଷ୍ଟି) return ERR_IF;
     memset(&ତାରଯୁକ୍ତ_ମୂଲ୍ୟ, 0, sizeof(ତାରଯୁକ୍ତ_ମୂଲ୍ୟ));
     유선저장기(GENET_INTRL2_CPU_SET_MASK) = UINT32_MAX;
     유선저장기(GENET_RX_DMA_CTRL) = 유선저장기(GENET_TX_DMA_CTRL) = 0;
@@ -228,20 +228,20 @@ err_t ପ୍ରସ୍ତୁତ_ତାରଯୁକ୍ତ_ନେଟ୍_ୱାର�
 }
 void 유선망살피기(struct netif *ଡିଭାଇସ_ମୂଲ୍ୟ) {
     if (!ତାରଯୁକ୍ତ_ମୂଲ୍ୟ.ପ୍ରସ୍ତୁତ) return;
-    uintptr_t 지금 = 보드밀리초();
-    if (지금 >= ତାରଯୁକ୍ତ_ମୂଲ୍ୟ.ଯାଞ୍ଚ୍_କରିବା_ପରବର୍ତ୍ତୀ_ଆଇଟମ୍) {
-        ତାରଯୁକ୍ତ_ମୂଲ୍ୟ.ଯାଞ୍ଚ୍_କରିବା_ପରବର୍ତ୍ତୀ_ଆଇଟମ୍ = 지금 + 500;
+    uintptr_t ବର୍ତମାନ = 보드밀리초();
+    if (ବର୍ତମାନ >= ତାରଯୁକ୍ତ_ମୂଲ୍ୟ.ଯାଞ୍ଚ୍_କରିବା_ପରବର୍ତ୍ତୀ_ଆଇଟମ୍) {
+        ତାରଯୁକ୍ତ_ମୂଲ୍ୟ.ଯାଞ୍ଚ୍_କରିବା_ପରବର୍ତ୍ତୀ_ଆଇଟମ୍ = ବର୍ତମାନ + 500;
         물리읽기(BRGPHY_MII_BMSR);
         int ସ୍ଥିତି_ମୂଲ୍ୟ_e10195a1 = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned ପଦ୍ଧତି_ମୋଡ୍ = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = ପଦ୍ଧତି_ମୋଡ୍ == 7 ? 1000 : ପଦ୍ଧତି_ମୋଡ୍ == 5 ? 100 : ପଦ୍ଧତି_ମୋଡ୍ == 2 ? 10 : 0;
-        ତାରଯୁକ୍ତ_ମୂଲ୍ୟ.속도 = ସ୍ଥିତି_ମୂଲ୍ୟ_e10195a1 >= 0 && (ସ୍ଥିତି_ମୂଲ୍ୟ_e10195a1 & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (ତାରଯୁକ୍ତ_ମୂଲ୍ୟ.속도) {
+        int ଚାଲି = ପଦ୍ଧତି_ମୋଡ୍ == 7 ? 1000 : ପଦ୍ଧତି_ମୋଡ୍ == 5 ? 100 : ପଦ୍ଧତି_ମୋଡ୍ == 2 ? 10 : 0;
+        ତାରଯୁକ୍ତ_ମୂଲ୍ୟ.ଚାଲି = ସ୍ଥିତି_ମୂଲ୍ୟ_e10195a1 >= 0 && (ସ୍ଥିତି_ମୂଲ୍ୟ_e10195a1 & BRGPHY_BMSR_LINK) ? ଚାଲି : 0;
+        if (ତାରଯୁକ୍ତ_ମୂଲ୍ୟ.ଚାଲି) {
             uint32_t ବିନ୍ଯାସ = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             ବିନ୍ଯାସ &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = ବିନ୍ଯାସ | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             ବିନ୍ଯାସ = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = ବିନ୍ଯାସ | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = ବିନ୍ଯାସ | (ଚାଲି == 1000 ? GENET_UMAC_CMD_SPEED_1000 : ଚାଲି == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(ଡିଭାଇସ_ମୂଲ୍ୟ)) netif_set_link_up(ଡିଭାଇସ_ମୂଲ୍ୟ);
         } else if (netif_is_link_up(ଡିଭାଇସ_ମୂଲ୍ୟ)) netif_set_link_down(ଡିଭାଇସ_ମୂଲ୍ୟ);
     }
@@ -253,8 +253,8 @@ void 유선망살피기(struct netif *ଡିଭାଇସ_ମୂଲ୍ୟ) {
         ସିଂକ୍ରୋନାଇଜ୍_କରନ୍ତୁ();
         uint32_t ସ୍ଥିତି_ମୂଲ୍ୟ_e10195a1 = 유선저장기(GENET_RX_DESC_STATUS(ସ୍ଥିତି_ଅନୁକ୍ରମଣିକା));
         unsigned ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ = (ସ୍ଥିତି_ମୂଲ୍ୟ_e10195a1 & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((ସ୍ଥିତି_ମୂଲ୍ୟ_e10195a1 & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ < 16 || ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ > 1538) ତାରଯୁକ୍ତ_ମୂଲ୍ୟ.집계[4]++;
+        uint32_t ପ୍ରତିଷ୍ଠା = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((ସ୍ଥିତି_ମୂଲ୍ୟ_e10195a1 & (ପ୍ରତିଷ୍ଠା | GENET_RX_DESC_STATUS_RX_ERROR)) != ପ୍ରତିଷ୍ଠା || ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ < 16 || ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ > 1538) ତାରଯୁକ୍ତ_ମୂଲ୍ୟ.집계[4]++;
         else {
             କ୍ଲିନ୍_କ୍ୟାଚ୍(ତାରଯୁକ୍ତ_ମୂଲ୍ୟ.받기[ସ୍ଥିତି_ଅନୁକ୍ରମଣିକା], ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ, 1);
             struct pbuf *ଡାଟା = pbuf_alloc(PBUF_RAW, ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ - 2, PBUF_POOL);
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *ଡିଭାଇସ_ମୂଲ୍ୟ) {
     }
 }
 uint32_t 유선망집계(unsigned ଏଣ୍ଟ୍ରି_ମୂଲ୍ୟ) {
-    return ଏଣ୍ଟ୍ରି_ମୂଲ୍ୟ < 5 ? ତାରଯୁକ୍ତ_ମୂଲ୍ୟ.집계[ଏଣ୍ଟ୍ରି_ମୂଲ୍ୟ] : ଏଣ୍ଟ୍ରି_ମୂଲ୍ୟ == 5 ? ତାରଯୁକ୍ତ_ମୂଲ୍ୟ.속도 : ଏଣ୍ଟ୍ରି_ମୂଲ୍ୟ == 6 ? ତାରଯୁକ୍ତ_ମୂଲ୍ୟ.ପ୍ରସ୍ତୁତ : 0;
+    return ଏଣ୍ଟ୍ରି_ମୂଲ୍ୟ < 5 ? ତାରଯୁକ୍ତ_ମୂଲ୍ୟ.집계[ଏଣ୍ଟ୍ରି_ମୂଲ୍ୟ] : ଏଣ୍ଟ୍ରି_ମୂଲ୍ୟ == 5 ? ତାରଯୁକ୍ତ_ମୂଲ୍ୟ.ଚାଲି : ଏଣ୍ଟ୍ରି_ମୂଲ୍ୟ == 6 ? ତାରଯୁକ୍ତ_ମୂଲ୍ୟ.ପ୍ରସ୍ତୁତ : 0;
 }

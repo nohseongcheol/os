@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 propi 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 Entrada·RAM 되돌림을 propi 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -46,30 +46,30 @@ def xec_allotjar():
 
 
 def 빈접속번호():
-    with socket.socket() as 소켓:
-        소켓.bind(('127.0.0.1', 0))
-        return 소켓.getsockname()[1]
+    with socket.socket() as Sòcol:
+        Sòcol.bind(('127.0.0.1', 0))
+        return Sòcol.getsockname()[1]
 
 
 def Executa_2():
     analitzador_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     analitzador_48ee4b1b.add_argument('--host-only', action='store_true')
-    인수 = analitzador_48ee4b1b.parse_args()
+    argument = analitzador_48ee4b1b.parse_args()
     xec_allotjar()
-    if 인수.host_only:
+    if argument.host_only:
         return
     mesura_camí = Project_rel/'build/verification/pip'
     mesura_camí.mkdir(parents=True, exist_ok=True)
     Emmagatzematge_camí = mesura_camí/'cache'
     Emmagatzematge_camí.mkdir(exist_ok=True)
-    # real_dades PyPI 배포 Fitxer. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
+    # real_dades PyPI Distribució Fitxer. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
     paquet_dipòsit(Project_rel/'build/pip-cache').Prepara('micropython-bisect==3.3.3')
     for 꼬리 in ('.archive', '.json'):
         shutil.copyfile(str(Project_rel/'build/pip-cache'/('micropython-bisect==3.3.3'+꼬리)), str(Emmagatzematge_camí/('micropython-bisect==3.3.3'+꼬리)))
     실물기록 = json.loads((Emmagatzematge_camí/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Nom, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .càlcul import signe_de_sumar\n', '검증꾸러미/càlcul.py': 'def signe_de_sumar(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'VALOR=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         dades = 시험휠(Nom, 파일들)
@@ -120,7 +120,7 @@ def Executa_2():
         Executa_ordre('python -m pip list', 'micropython-bisect 3.3.3')
         Executa_ordre('pip install micropython-bisect==3.3.3 --port '+str(número_de_port), '이미 설치됨:')
         Executa_ordre('pip install jkoros-fixture==1.0 --port '+str(número_de_port), 'instal_lar_VALOR 완료: jkoros-fixture')
-        Executa_ordre('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        Executa_ordre('python -c \'from 검증꾸러미 import signe_de_sumar; print(signe_de_sumar(20,22))\'', '\n42\n')
         Executa_ordre('pip install jkoros-syntax==1.0 --port '+str(número_de_port), 'paquet s_ha_produït_un_error:', 1)
         Executa_ordre('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 s_ha_produït_un_error 보존")\'', '구문 s_ha_produït_un_error 보존')
         pujar_Fitxers('공간시험.py', (Project_rel/'시험/PYTHON/꾸러미공간시험.py').read_bytes())

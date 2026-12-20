@@ -21,11 +21,11 @@ int main(int 인수개수, char **argument_Sanaw) {
     barla(BIND_salgy(종단점, (struct sockaddr *)&ýerli_elýeterli_gor, sizeof ýerli_elýeterli_gor) == 0);
     barla(통신주소읽기(종단점, (struct sockaddr *)&ýerli_elýeterli_gor, &dowamlylyk_baha) == 0 && ntohs(ýerli_elýeterli_gor.sin_port) >= 49152);
     barla(BIND_salgy(종단점, (struct sockaddr *)&ýerli_elýeterli_gor, sizeof ýerli_elýeterli_gor) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    barla(bind(둘째, (struct sockaddr *)&ýerli_elýeterli_gor, sizeof ýerli_elýeterli_gor) == -1 && errno == EADDRINUSE);
-    barla(close(둘째) == 0);
-    둘째 = dup(종단점);
-    barla(close(종단점) == 0); 종단점 = 둘째;
+    int ikinji = socket(AF_INET, SOCK_DGRAM, 0);
+    barla(bind(ikinji, (struct sockaddr *)&ýerli_elýeterli_gor, sizeof ýerli_elýeterli_gor) == -1 && errno == EADDRINUSE);
+    barla(close(ikinji) == 0);
+    ikinji = dup(종단점);
+    barla(close(종단점) == 0); 종단점 = ikinji;
     deň_derejeli_düwün_baha.sin_family = AF_INET; deň_derejeli_düwün_baha.sin_port = 망차례짧은수(접속번호);
     barla(seljer_Tor_salgy(AF_INET, "10.0.2.2", &deň_derejeli_düwün_baha.sin_addr) == 1);
     struct timeval 대기 = {0, 200000};

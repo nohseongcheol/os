@@ -5,5 +5,5 @@ public final class निर्गम {
     private निर्गम() {}
     public static void लिखें(String पाठ) { System.out.print(पाठ); }
     public static void लिखना_लाइन(String पाठ) { System.out.println(पाठ); }
-    public static void 수쓰기(int 수) { System.out.println(수); }
+    public static void 수쓰기(int संख्या) { System.out.println(संख्या); }
 }

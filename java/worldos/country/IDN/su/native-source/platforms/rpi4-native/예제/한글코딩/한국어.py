@@ -1,4 +1,4 @@
-"""자체 커널 MicroPython에서 사용하는 한글 함수 이름."""
+"""자체 커널 MicroPython에서 사용하는 한글 함수 Ngaran."""
 import jkoros as 운영체제
 출력 = print
 파일읽기 = 운영체제.read
@@ -14,5 +14,5 @@ import jkoros as 운영체제
 전문받기 = 운영체제.udp_recv
 통신닫기 = 운영체제.udp_close
 
-def 글해독(자료):
-    return 자료.decode("utf-8")
+def 글해독(data):
+    return data.decode("utf-8")

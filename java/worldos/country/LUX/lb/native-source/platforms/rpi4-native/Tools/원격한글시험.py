@@ -88,7 +88,7 @@ def Laf():
             subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',Fënster,str(Mooss_Daten/'remmina-korean.png')])
             누름값('F9','Return')
             기다리기(b'jkoros-native> ',OFFSET_VALUE)
-            # aktuell_Daten Remmina의 화면 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
+            # aktuell_Daten Remmina의 Ecran 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
             from PIL import Image
             Zeechnung_VALUE=Image.open(str(Mooss_Daten/'remmina-korean.png')).convert('RGB')
             Titelläischt=None
@@ -116,10 +116,10 @@ def Laf():
             화상기다리기('remmina-resized.png',[
                 ((Titelläischt[0]+447,Titelläischt[1]+279),(39,49,64)),((가로,Vertikal_positionéieren),(24,32,48))])
             if shutil.which('dpkg-query'):
-                판번호=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
+                Versioun=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
             else:
-                판번호=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
-            Validatioun_mellen.update(passed=True,display=환경['DISPLAY'],remmina_version=판번호,
+                Versioun=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
+            Validatioun_mellen.update(passed=True,display=환경['DISPLAY'],remmina_version=Versioun,
                 checks=['actual Remmina VNC client, isolated X display and D-Bus',
                         'English ASCII keys -> F9 -> Korean composition -> English',
                         'Shift+Space toggles with compound vowels/final splitting',

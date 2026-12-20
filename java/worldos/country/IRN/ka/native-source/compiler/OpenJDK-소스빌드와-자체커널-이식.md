@@ -17,17 +17,17 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 OpenJDK는 Java ფაილი 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI დაკავშირება,
 კლასი_მნიშვნელობა 라이브러리의 C/C++ 구현, აპი_გამშვები, მოდული_მნიშვნელობა აწყობა_ნახატი 및 დაგენერირება 도구를 함께 빌드한다.
 따라서 자체 AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
-공식 절차는 [OpenJDK აწყობა_სისტემა 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
+공식 절차는 [OpenJDK აწყობა_სისტემა დოკუმენტაცია](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
 
 ## წყარო_ხე აწყობა_სისტემა ბრძანება
 
-호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ 컴파일러·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux ბიბლიოთეკა 빌드에는 X11·შრიფტი_მნიშვნელობა 등의
-개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
+호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ კომპილატორი·Autoconf·Make와
+განვითარება 헤더를 준비한다. Swing/AWT의 Linux ბიბლიოთეკა 빌드에는 X11·შრიფტი_მნიშვნელობა 등의
+განვითარება 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
 cd /home/user/jkoros
-python3 compiler/컴파일러.py --target openjdk-build \
+python3 compiler/კომპილატორი.py --target openjdk-build \
   --java-home /გეზი/부트JDK --jobs 2 \
   -o compiler/build/openjdk-linux /გეზი/OpenJDK소스
 ```
@@ -40,7 +40,7 @@ python3 compiler/컴파일러.py --target openjdk-build \
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI ბიბლიოთეკა
-- `jkoros-openjdk-build.json`: ეტაპი_მნიშვნელობა·ბრძანება·წყარო_ხე 식별 ჰეში_ფაილი·성공/მარცხი_მნიშვნელობა·ABI 검사
+- `jkoros-openjdk-build.json`: ეტაპი_მნიშვნელობა·ბრძანება·წყარო_ხე 식별 ჰეში_ფაილი·წარმატება/მარცხი_მნიშვნელობა·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 ჟურნალი_მნიშვნელობა
 
 실패하면 გასვლა_აპი 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -51,7 +51,7 @@ python3 compiler/컴파일러.py --target openjdk-build \
 다음은 그러한 도구를 준비한 환경에서 사용하는 형식이다.
 
 ```sh
-python3 compiler/컴파일러.py --target openjdk-build \
+python3 compiler/კომპილატორი.py --target openjdk-build \
   --java-home /გეზი/호스트용부트JDK \
   --openjdk-target aarch64-linux-gnu \
   --cc /교차도구/bin/aarch64-linux-gnu-gcc \
@@ -73,8 +73,8 @@ python3 compiler/컴파일러.py --target openjdk-build \
 이 환경은 აწყობა_სისტემა 호스트용이며 자체 ბირთვი_მნიშვნელობა 이미지에 들어가지 않는다.
 
 이 소스로 `make images`를 완료하고, 생성한 **OpenJDK 25.0.4-internal / Linux x86_64 musl**의
-java·javac შესრულება_ბრძანება 시험을 통과했다. 기존 컴파일러 회귀 시험과 새 აწყობა_სისტემა გეზი 시험도
-총 **25개 გადაცემა_მნიშვნელობა**했다. 공식 배포 바이너리나 Java SE 호환 인증을 받은 배포판은 아니다.
+java·javac შესრულება_ბრძანება 시험을 통과했다. 기존 კომპილატორი 회귀 시험과 새 აწყობა_სისტემა გეზი 시험도
+총 **25개 გადაცემა_მნიშვნელობა**했다. 공식 განაწილება 바이너리나 Java SE 호환 인증을 받은 배포판은 아니다.
 [통합 შემოწმება ჟურნალი_ჩაწერა](build/openjdk-port/verification.json)은 აწყობა_სისტემა 산출물과 შესრულება_ბრძანება 시험의
 java·libjvm 해시가 일치하는지도 확인한 결과다.
 
@@ -82,7 +82,7 @@ java·libjvm 해시가 일치하는지도 확인한 결과다.
 [შესრულება_ბრძანება 시험](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 შესრულება_ბრძანება 시험은 새로 빌드한 java/javac로 한글 წყარო_ხე, long/double, UTF-8 ფაილი,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 რეალური_მონაცემები JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 რეალური_მონაცემები JFrame ეკრანი 시험을 뜻하지 않는다.
 Linux에서 한 시험이 자체 ბირთვი_მნიშვნელობა 시험으로 바뀌는 것은 아니다.
 
 ```sh
@@ -132,7 +132,7 @@ ELF 호환성 검사는 რეალური_მონაცემები ბ
 | 확인한 პირობა | ARM64 OpenJDK | 현재 자체 ბირთვი_მნიშვნელობა |
 |---|---|---|
 | ELF | PIE/공유 ბიბლიოთეკა, 동적 재배치 | 고정 მისამართი ET_EXEC, 자체 ABI note |
-| აპი_გამშვები | `/lib/ld-musl-aarch64.so.1` 필요 | PT_INTERP/PT_DYNAMIC/PT_TLS 거부 |
+| აპი_გამშვები | `/lib/ld-musl-aarch64.so.1` 필요 | PT_INTERP/PT_DYNAMIC/PT_TLS უარყოფა |
 | 네이티브 VM | pthread, mmap/mprotect, signal, dlopen 등 호출 | 일부 ფაილი·루프백·GUI SVC와 협력식 세션 |
 | მეხსიერება_მონაცემები | VM·GC·კლასი_მნიშვნელობა·კოდექსი_მნიშვნელობა 캐시의 동적 მისამართი 공간 | მომხმარებელი 영역 16 MiB, აწყობა_ნახატი 영역 12 MiB |
 | ფაილი | 큰 `lib/modules`, 공유 ბიბლიოთეკა 및 მონაცემები | RAM ფაილი 하나당 16 KiB, 영속 შენახვა_მნიშვნელობა 없음 |
@@ -162,11 +162,11 @@ OpenJDK의 네이티브 VM도 ოპერაციული_სისტემ�
 
 1. **ოპერაციული_სისტემა ABI와 libc 기반**: 큰 ფაილი·მისამართი 공간, 페이지 예약/확정/해제와 დაცვა_მნიშვნელობა შეცვლა_მნიშვნელობა,
    표준 ფაილი/საათი 인터페이스, შეცდომა ინდექსი·C 런타임·მიზანი sysroot를 구현한다.
-2. **რეალური_მონაცემები 네이티브 스레드와 დასინქრონება**: pthread에 대응하는 스케줄링·TLS·뮤텍스·პირობა 변수,
+2. **რეალური_მონაცემები 네이티브 스레드와 დასინქრონება**: pthread에 대응하는 스케줄링·TLS·뮤텍스·პირობა ცვლადი,
    원자 ოპერაცია_მნიშვნელობა·მეხსიერება_მონაცემები დახარისხების_თანმიმდევრობა_მნიშვნელობა·중단/깨우기, 신호/예외 문맥과 가드 페이지를 제공한다.
    현재 vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 ბიბლიოთეკა·TLS 또는 이식에 맞는 სტატიკური_მნიშვნელობა დაკავშირება,
-   JVM 네이티브 სიმბოლო 해결, 영속 ფაილი 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
+   JVM 네이티브 სიმბოლო 해결, 영속 ფაილი 시스템, 일반 프로그램의 2초 ზღვარი 재설계를 수행한다.
 4. **HotSpot OS 포트**: აწყობა_სისტემა 시스템과 `src/hotspot/os`, `os_cpu`에 자체 OS/AArch64 경계를
    구현한다. 기존 AArch64 ბრძანება 생성기는 재사용할 수 있지만 OS 종속부를 구현해야 한다.
    첫 შესრულება_ბრძანება 목표는 `java -Xint -version`과 작은 HelloWorld다.
@@ -179,7 +179,7 @@ OpenJDK의 네이티브 VM도 ოპერაციული_სისტემ�
 
 근거가 되는 OpenJDK კოდექსი_მნიშვნელობა:
 [POSIX მეხსიერება_მონაცემები·OS 구현](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/posix/os_posix.cpp),
-[Linux AArch64 OS 경계](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
+[Linux AArch64 OS მიჯნა](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
 [Linux 스레드·신호·მეხსიერება_მონაცემები პროცესი_მნიშვნელობა_შენატანი](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/linux/os_linux.cpp).
 
 자체 Java AOT 자체를 OpenJDK의 Java კოდექსი_მნიშვნელობა 전체를 처리하도록 확장하는 경로도 별도 개발이다.

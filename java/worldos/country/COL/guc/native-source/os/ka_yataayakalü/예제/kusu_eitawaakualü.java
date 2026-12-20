@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 최대 크기/홀수 akaliaa_ajutuu 데이터그램으로 실제 RTL8139 수신 eitawaakualü_ajutuu 순환을 시험한다. */
+/** 최대 Ajaꞌapüin/홀수 akaliaa_ajutuu 데이터그램으로 실제 RTL8139 수신 eitawaakualü_ajutuu 순환을 시험한다. */
 public final class kusu_eitawaakualü {
     public static int 시작() {
         if (ka_yataayakalü.인수개수() != 1) { ka_yataayakalü.ashajaa("Usage: run stress PORT\n"); return 2; }

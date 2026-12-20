@@ -30,7 +30,7 @@ def Spustit_2():
     if oblast_HODNOTA not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         analyzátor.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(argument_pole.arguments) > 7 or any(len(řetězec_data.encode('utf-8')) > 255 or '\n' in řetězec_data or '\r' in řetězec_data for řetězec_data in argument_pole.arguments):
-        analyzátor.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        analyzátor.error('인수는 maximum 7개, 각각 UTF-8 255바이트 이하입니다.')
     Možnosti = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if argument_pole.vnc: Možnosti += ['-vnc', argument_pole.vnc]
     Proces = subprocess.Popen(příkaz() + Možnosti, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -64,7 +64,7 @@ def Spustit_2():
         seznam_souborů = [(zboží_POČET, cíl_data) for zboží_POČET, cíl_data in seznam_souborů if zboží_POČET != Název] + [(Název, data)]
         for Upload_název, Upload_data in seznam_souborů:
             if len(Upload_data) > 16384 or len(Upload_název.encode('utf-8')) > 63 or '\n' in Upload_název or '\r' in Upload_název:
-                raise ValueError('Připojit_položka 파일의 Název/Velikost 제한 초과: ' + Upload_název)
+                raise ValueError('Připojit_položka 파일의 Název/Velikost Limit 초과: ' + Upload_název)
             poslat('load ' + shlex.quote(Upload_název), b'hex> ')
             for 순번 in range(0, len(Upload_data), 64): poslat(Upload_data[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in poslat('.'): raise RuntimeError('upload failed: ' + Upload_název)

@@ -29,21 +29,21 @@ public final class 문자 {
             else if (문자값 < 65536) { 임시[쓴수++] = (byte)(224 | 문자값 >> 12); 임시[쓴수++] = (byte)(128 | 문자값 >> 6 & 63); 임시[쓴수++] = (byte)(128 | 문자값 & 63); }
             else { 임시[쓴수++] = (byte)(240 | 문자값 >> 18); 임시[쓴수++] = (byte)(128 | 문자값 >> 12 & 63); 임시[쓴수++] = (byte)(128 | 문자값 >> 6 & 63); 임시[쓴수++] = (byte)(128 | 문자값 & 63); }
         }
-        byte[] 결과 = new byte[쓴수]; System.arraycopy(임시, 0, 결과, 0, 쓴수); return 결과;
+        byte[] Igisubizo = new byte[쓴수]; System.arraycopy(임시, 0, Igisubizo, 0, 쓴수); return Igisubizo;
     }
     /** 잘못된 UTF-8은 잘못된인수예외으로 거부한다. */
     public static String gusobanura_amakurushingiro(byte[] bayiti_agaciro) {
-        StringBuilder 결과 = new StringBuilder();
+        StringBuilder Igisubizo = new StringBuilder();
         for (int gukora_mu_matsinda_umugerekashakiro = 0; gukora_mu_matsinda_umugerekashakiro < bayiti_agaciro.length;) {
             int 문자값 = bayiti_agaciro[gukora_mu_matsinda_umugerekashakiro++] & 255, 수 = 문자값 < 128 ? 0 : 문자값 >= 194 && 문자값 < 224 ? 1 : 문자값 >= 224 && 문자값 < 240 ? 2 : 문자값 >= 240 && 문자값 <= 244 ? 3 : -1;
             if (수 < 0 || bayiti_agaciro.length - gukora_mu_matsinda_umugerekashakiro < 수) throw new 잘못된인수예외("잘못된 UTF-8");
-            int 최소 = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
+            int Gito = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
             if (수 > 0) 문자값 &= (1 << (6 - 수)) - 1;
             for (int 안쪽자리 = 0; 안쪽자리 < 수; 안쪽자리++) { int Ikibanza_agaciro = bayiti_agaciro[gukora_mu_matsinda_umugerekashakiro++] & 255; if ((Ikibanza_agaciro & 192) != 128) throw new 잘못된인수예외("잘못된 UTF-8"); 문자값 = 문자값 << 6 | Ikibanza_agaciro & 63; }
-            if (문자값 < 최소 || 문자값 > 0x10ffff || 문자값 >= 0xd800 && 문자값 <= 0xdfff) throw new 잘못된인수예외("잘못된 UTF-8");
-            if (문자값 < 65536) 결과.append((char)문자값);
-            else { 문자값 -= 65536; 결과.append((char)(0xd800 | 문자값 >> 10)); 결과.append((char)(0xdc00 | 문자값 & 1023)); }
+            if (문자값 < Gito || 문자값 > 0x10ffff || 문자값 >= 0xd800 && 문자값 <= 0xdfff) throw new 잘못된인수예외("잘못된 UTF-8");
+            if (문자값 < 65536) Igisubizo.append((char)문자값);
+            else { 문자값 -= 65536; Igisubizo.append((char)(0xd800 | 문자값 >> 10)); Igisubizo.append((char)(0xdc00 | 문자값 & 1023)); }
         }
-        return 결과.toString();
+        return Igisubizo.toString();
     }
 }

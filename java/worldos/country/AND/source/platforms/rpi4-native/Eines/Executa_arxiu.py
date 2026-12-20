@@ -30,7 +30,7 @@ def Executa_2():
     if Categoria_VALOR not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         analitzador.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(arg_MATRIU.arguments) > 7 or any(len(cadena_dades.encode('utf-8')) > 255 or '\n' in cadena_dades or '\r' in cadena_dades for cadena_dades in arg_MATRIU.arguments):
-        analitzador.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        analitzador.error('인수는 màxim 7개, 각각 UTF-8 255바이트 이하입니다.')
     Opcions = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if arg_MATRIU.vnc: Opcions += ['-vnc', arg_MATRIU.vnc]
     Procés = subprocess.Popen(Ordre() + Opcions, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -64,7 +64,7 @@ def Executa_2():
         arxiu_Llista = [(element_COMPT, destinació_dades) for element_COMPT, destinació_dades in arxiu_Llista if element_COMPT != Nom] + [(Nom, dades)]
         for pujar_nom, pujar_dades in arxiu_Llista:
             if len(pujar_dades) > 16384 or len(pujar_nom.encode('utf-8')) > 63 or '\n' in pujar_nom or '\r' in pujar_nom:
-                raise ValueError('Annexa_introducció 파일의 Nom/Mida 제한 초과: ' + pujar_nom)
+                raise ValueError('Annexa_introducció 파일의 Nom/Mida Límit 초과: ' + pujar_nom)
             enviar('load ' + shlex.quote(pujar_nom), b'hex> ')
             for 순번 in range(0, len(pujar_dades), 64): enviar(pujar_dades[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in enviar('.'): raise RuntimeError('upload failed: ' + pujar_nom)

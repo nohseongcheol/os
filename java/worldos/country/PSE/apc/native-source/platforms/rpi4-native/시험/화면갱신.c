@@ -1,5 +1,5 @@
 #include "../명명/기계연결이름.h"
-#include "../기계/화면정보.h"
+#include "../مكنة/화면정보.h"
 #include <assert.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -57,3 +57,6 @@ int main(void){
     printf("PASS: 80 moves, 40 resizes, 4 overlapping windows; %.3f ms/move; %llu framebuffer writes/move\n",이동시간*1000/80,(unsigned long long)(이동기록/80));
     return 0;
 }
+
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

@@ -129,14 +129,14 @@ class KGOKAGANYA_teskethopo:
             seba_boleng.connect(str(Tsejana))
             # 초기 협상은 순서대로 끝낸다. 이후 출력 가닥만 클라이언트에 쓴다.
             klaente.sendall(정확한값(seba_boleng,12))
-            판번호=정확한값(klaente,12)
-            if 판번호 not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
-            seba_boleng.sendall(판번호)
+            Bešene=정확한값(klaente,12)
+            if Bešene not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
+            seba_boleng.sendall(Bešene)
             개수=정확한값(seba_boleng,1);klaente.sendall(개수+정확한값(seba_boleng,개수[0]))
             Tšhireletšo=정확한값(klaente,1)
             if Tšhireletšo!=b'\x01': raise ValueError('unexpected security type')
             seba_boleng.sendall(Tšhireletšo)
-            if 판번호==b'RFB 003.008\n':klaente.sendall(정확한값(seba_boleng,4))
+            if Bešene==b'RFB 003.008\n':klaente.sendall(정확한값(seba_boleng,4))
             seba_boleng.sendall(정확한값(klaente,1))
             초기값=정확한값(seba_boleng,24)
             klaente.sendall(초기값+정확한값(seba_boleng,struct.unpack('>I',초기값[20:])[0]))
@@ -153,10 +153,10 @@ class KGOKAGANYA_teskethopo:
                             if fihlilwego_boleng:klaente.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             klaente.sendall(bytes([legoro_boleng])+머리)
                             for _ in range(항목수):
-                                사각형=정확한값(seba_boleng,12);가로,세로,폭,높이,go_enkhouta_boleng=struct.unpack('>HHHHi',사각형)
+                                사각형=정확한값(seba_boleng,12);가로,세로,폭,Bophagamo,go_enkhouta_boleng=struct.unpack('>HHHHi',사각형)
                                 if go_enkhouta_boleng!=0:raise ValueError('unexpected framebuffer encoding: '+str(go_enkhouta_boleng))
                                 klaente.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                남음=폭*Bophagamo*화소바이트
                                 while 남음:
                                     data=정확한값(seba_boleng,min(남음,65536));klaente.sendall(data);남음-=len(data)
                         elif legoro_boleng==1:
@@ -208,7 +208,7 @@ class KGOKAGANYA_teskethopo:
                     if 항목수>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(항목수)+'i',정확한값(klaente,항목수*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 setsenywa_sa_tirelwa Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 Sekirini 중계는 setsenywa_sa_tirelwa Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     mmele_wa_sengwalwa=struct.pack('>BHi',0,1,0)
                 elif legoro_boleng in (3,150): mmele_wa_sengwalwa=정확한값(klaente,9)
                 elif legoro_boleng==248:

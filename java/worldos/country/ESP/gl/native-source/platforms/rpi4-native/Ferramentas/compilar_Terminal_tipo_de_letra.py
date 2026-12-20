@@ -12,12 +12,12 @@ def Executar_2():
     tipo_de_letra_Lista = [ImageFont.truetype(camiño_Lista[0], 13), ImageFont.truetype(camiño_Lista[1], 16, index=1), ImageFont.truetype(camiño_Lista[2], 16)]
     datos = bytearray()
     for carácter_codificación in list(range(65536)) + list(range(0x1f600, 0x1f650)):
-        그림 = Image.new('L', (16, 16)); 화면그리기 = ImageDraw.Draw(그림)
+        risco = Image.new('L', (16, 16)); 화면그리기 = ImageDraw.Draw(risco)
         if not (carácter_codificación < 32 or 0xd800 <= carácter_codificación <= 0xdfff):
             화면그리기.text((0, -1 if carácter_codificación < 256 else -5 if carácter_codificación < 65536 else -3), chr(carácter_codificación), font=tipo_de_letra_Lista[0 if carácter_codificación < 256 else 1 if carácter_codificación < 65536 else 2], fill=255)
         for Y_coordenada in range(16):
             Servizo_de_transferencia_intelixente_en_segundo_plano_Lista = 0
-            for X_coordenada in range(16): Servizo_de_transferencia_intelixente_en_segundo_plano_Lista = Servizo_de_transferencia_intelixente_en_segundo_plano_Lista * 2 + (그림.getpixel((X_coordenada, Y_coordenada)) >= 96)
+            for X_coordenada in range(16): Servizo_de_transferencia_intelixente_en_segundo_plano_Lista = Servizo_de_transferencia_intelixente_en_segundo_plano_Lista * 2 + (risco.getpixel((X_coordenada, Y_coordenada)) >= 96)
             datos += Servizo_de_transferencia_intelixente_en_segundo_plano_Lista.to_bytes(2, 'big')
     obxectivo_VALOR = Project_raíz / 'vendor/terminal-font.bin'; obxectivo_VALOR.write_bytes(datos)
     이용허락목록 = [Path('/usr/share/doc/fonts-noto-cjk/copyright'), Path('/usr/share/doc/fonts-dejavu-core/copyright')]

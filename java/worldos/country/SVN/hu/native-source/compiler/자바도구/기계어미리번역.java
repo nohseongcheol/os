@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java tanóra_ÉRTÉK 파일에서 독립 ARM64 커널용 C 원문을 만든다. gazda JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Fordítás_hiba extends RuntimeException {
-        Fordítás_hiba(String 설명) { super(설명); }
+        Fordítás_hiba(String Leírás) { super(Leírás); }
     }
     static final class adat_Olvasó {
         final byte[] adat;
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (parancs_adat.Pozíció % 4 != 0) parancs_adat.한바이트();
                 int alapértelmezett_érték = parancs_adat.네바이트(); Kimenet.add("a = POP();");
                 if (Parancs == 170) {
-                    int 아래 = parancs_adat.네바이트(), 위 = parancs_adat.네바이트(); long cikk_DARAB = (long)위 - 아래 + 1;
+                    int Alulra = parancs_adat.네바이트(), Felülre = parancs_adat.네바이트(); long cikk_DARAB = (long)Felülre - Alulra + 1;
                     if (cikk_DARAB < 1 || cikk_DARAB > (parancs_adat.adat.length - parancs_adat.Pozíció) / 4) throw new Fordítás_hiba("switch klip HIBA");
-                    for (long ÉRTÉK = 아래; ÉRTÉK <= 위; ÉRTÉK++) 분기넣기(Kimenet, ág_Lista, Pozíció, parancs_adat.네바이트(), "(int32_t)a == (" + ÉRTÉK + ")");
+                    for (long ÉRTÉK = Alulra; ÉRTÉK <= Felülre; ÉRTÉK++) 분기넣기(Kimenet, ág_Lista, Pozíció, parancs_adat.네바이트(), "(int32_t)a == (" + ÉRTÉK + ")");
                 } else {
                     int cikk_DARAB = parancs_adat.네바이트(), elülső_kamera_adat = 0;
                     if (cikk_DARAB < 0 || cikk_DARAB > (parancs_adat.adat.length - parancs_adat.Pozíció) / 8) throw new Fordítás_hiba("switch Méret HIBA");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern adatrészlet_kifejezés = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = adatrészlet_kifejezés.matcher(FORRÁS); StringBuffer KR = new StringBuffer();
         while (찾개.find()) {
-            String Név = 찾개.group(), 새이름 = Név;
+            String Név = 찾개.group(), Új_név = Név;
             if (!Név.startsWith("//") && !Név.startsWith("/*") && !Név.startsWith("\"") && !Név.startsWith("'") && !공개이름.contains(Név)) {
-                새이름 = név_tábla.getOrDefault(Név, Név);
-                if (Név.matches("a[0-9]+")) 새이름 = "Argumentumok" + Név.substring(1);
-                if (Név.matches("b[0-9]+")) 새이름 = "ág" + Név.substring(1);
+                Új_név = név_tábla.getOrDefault(Név, Név);
+                if (Név.matches("a[0-9]+")) Új_név = "Argumentumok" + Név.substring(1);
+                if (Név.matches("b[0-9]+")) Új_név = "ág" + Név.substring(1);
                 if (범용표기) {
                     StringBuilder jelölés_ÉRTÉK = new StringBuilder();
-                    for (char karakter_ÉRTÉK : 새이름.toCharArray()) jelölés_ÉRTÉK.append(karakter_ÉRTÉK < 128 ? Character.toString(karakter_ÉRTÉK) : String.format(Locale.ROOT, "\\u%04x", (int)karakter_ÉRTÉK));
-                    새이름 = jelölés_ÉRTÉK.toString();
+                    for (char karakter_ÉRTÉK : Új_név.toCharArray()) jelölés_ÉRTÉK.append(karakter_ÉRTÉK < 128 ? Character.toString(karakter_ÉRTÉK) : String.format(Locale.ROOT, "\\u%04x", (int)karakter_ÉRTÉK));
+                    Új_név = jelölés_ÉRTÉK.toString();
                 }
             }
-            찾개.appendReplacement(KR, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(KR, Matcher.quoteReplacement(Új_név));
         }
         찾개.appendTail(KR); return KR.toString();
     }
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (Parancs == 170 || Parancs == 171) {
                 while (parancs_adat.Pozíció % 4 != 0) parancs_adat.한바이트();
                 int alapértelmezett_érték = Pozíció + parancs_adat.네바이트(); ág_Lista.add(alapértelmezett_érték); Vonal.add("popl %eax");
-                int cikk_DARAB, 아래 = 0;
-                if (Parancs == 170) { 아래 = parancs_adat.네바이트(); int 위 = parancs_adat.네바이트(); long hossz_ÉRTÉK = (long)위 - 아래 + 1; if (hossz_ÉRTÉK < 1 || hossz_ÉRTÉK > (parancs_adat.adat.length - parancs_adat.Pozíció) / 4) throw new Fordítás_hiba("switch klip HIBA"); cikk_DARAB = (int)hossz_ÉRTÉK; }
+                int cikk_DARAB, Alulra = 0;
+                if (Parancs == 170) { Alulra = parancs_adat.네바이트(); int Felülre = parancs_adat.네바이트(); long hossz_ÉRTÉK = (long)Felülre - Alulra + 1; if (hossz_ÉRTÉK < 1 || hossz_ÉRTÉK > (parancs_adat.adat.length - parancs_adat.Pozíció) / 4) throw new Fordítás_hiba("switch klip HIBA"); cikk_DARAB = (int)hossz_ÉRTÉK; }
                 else { cikk_DARAB = parancs_adat.네바이트(); if (cikk_DARAB < 0 || cikk_DARAB > (parancs_adat.adat.length - parancs_adat.Pozíció) / 8) throw new Fordítás_hiba("switch Méret HIBA"); }
                 for (int 순번 = 0; 순번 < cikk_DARAB; 순번++) {
-                    int ÉRTÉK = Parancs == 170 ? 아래 + 순번 : parancs_adat.네바이트(), cél_ÉRTÉK = Pozíció + parancs_adat.네바이트(); ág_Lista.add(cél_ÉRTÉK);
+                    int ÉRTÉK = Parancs == 170 ? Alulra + 순번 : parancs_adat.네바이트(), cél_ÉRTÉK = Pozíció + parancs_adat.네바이트(); ág_Lista.add(cél_ÉRTÉK);
                     Collections.addAll(Vonal,"cmpl $" + ÉRTÉK + ", %eax","je " + jelölő_ÉRTÉK + "_b" + cél_ÉRTÉK);
                 }
                 Vonal.add("jmp " + jelölő_ÉRTÉK + "_b" + alapértelmezett_érték);
@@ -524,7 +524,7 @@ public final class 기계어미리번역 {
             List<String> Kapcsolódás = new ArrayList<>(Arrays.asList("ld","-m","elf_i386"));
             if (cél.equals("kernel")) Kapcsolódás.add("-r");
             else {
-                végrehajt_eszköz(Arrays.asList("as","--32","-o",임시.resolve("start.o").toString(),eszköz_pozíció.resolve(cél.equals("user") ? "START_felhasználó_app.s" : "리눅스시작.s").toString()));
+                végrehajt_eszköz(Arrays.asList("as","--32","-o",임시.resolve("start.o").toString(),eszköz_pozíció.resolve(cél.equals("user") ? "START_felhasználó_app.s" : "LinuxFolyamatBelépésiPont.s").toString()));
                 Collections.addAll(Kapcsolódás,"-e","_start",임시.resolve("start.o").toString());
                 if (cél.equals("user")) Collections.addAll(Kapcsolódás,"-T",eszköz_pozíció.resolve("felhasználó_csatol_Navigáció.ld").toString());
             }

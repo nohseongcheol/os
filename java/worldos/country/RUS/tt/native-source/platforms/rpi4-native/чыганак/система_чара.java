@@ -74,9 +74,9 @@ public final class система_чара {
         }
         단말.язу("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
-    static boolean 기다림(int 밀리초) {
-        int эшләтү=такта.밀리초();
-        while(такта.밀리초()-эшләтү<밀리초) {
+    static boolean 기다림(int миллисекунд) {
+        int эшләтү=такта.миллисекунд();
+        while(такта.миллисекунд()-эшләтү<миллисекунд) {
             if(셸입출력.대화가능()!=0){int символ_VALUE_068c2631=такта.직렬읽기();if(символ_VALUE_068c2631==3 || символ_VALUE_068c2631=='q' || символ_VALUE_068c2631=='Q' || символ_VALUE_068c2631==27 || символ_VALUE_068c2631==-4096)return false;}
             такта.YIELD_процессор();
         }
@@ -87,29 +87,29 @@ public final class система_чара {
         for(int урнаштыру_INDEX=1;урнаштыру_INDEX<элемент_COUNT();урнаштыру_INDEX++) {
             if(같음(урнаштыру_INDEX,"-c")){횟수=сан_VALUE(++урнаштыру_INDEX,100);if(횟수<1){эштән_туктау_VALUE("ping: -c 1..100");return;}}
             else if(같음(урнаштыру_INDEX,"-W")){제한=сан_VALUE(++урнаштыру_INDEX,10);if(제한<1){эштән_туктау_VALUE("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(максат_кыйммәт<0)максат_кыйммәт=урнаштыру_INDEX;else{эштән_туктау_VALUE("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(максат_кыйммәт<0)максат_кыйммәт=урнаштыру_INDEX;else{эштән_туктау_VALUE("사용법: ping [-c 횟수] [-W секунд] IPv4");return;}
         }
         if(максат_кыйммәт<0 || !주소읽기(максат_кыйммәт)){эштән_туктау_VALUE("ping: an IPv4 address is required (DNS is not configured)");return;}
         int адрес=адрес_VALUE, 보낸수=0, RECEIVED_COUNT=0, 누적=0, 최솟값=100000, 최댓값=0;
         단말.язу("PING ");язу_адрес(адрес);단말.язу(" 32 ICMP bytes\n");
-        boolean 계속=true;
-        for(int тәртипкә_салу_VALUE=1;тәртипкә_салу_VALUE<=횟수 && 계속;тәртипкә_салу_VALUE++) {
+        boolean Дәвам_итү=true;
+        for(int тәртипкә_салу_VALUE=1;тәртипкә_салу_VALUE<=횟수 && Дәвам_итү;тәртипкә_салу_VALUE++) {
             int 처리값=такта.응답보내기(адрес,тәртипкә_салу_VALUE);
             if(처리값<0){Хата(처리값);break;}보낸수++;
-            int эшләтү=такта.밀리초();
-            while(такта.응답읽기(0)==-11 && такта.밀리초()-эшләтү<제한)if(!기다림(1)){계속=false;break;}
-            if(!계속)break;
+            int эшләтү=такта.миллисекунд();
+            while(такта.응답읽기(0)==-11 && такта.миллисекунд()-эшләтү<제한)if(!기다림(1)){Дәвам_итү=false;break;}
+            if(!Дәвам_итү)break;
             if(такта.응답읽기(0)==0){
                 int TIME_VALUE=такта.응답읽기(1);RECEIVED_COUNT++;누적+=TIME_VALUE;if(TIME_VALUE<최솟값)최솟값=TIME_VALUE;if(TIME_VALUE>최댓값)최댓값=TIME_VALUE;
                 단말.язу("32 bytes from ");язу_адрес(адрес);단말.язу(" seq=");단말.수(тәртипкә_салу_VALUE);단말.язу(" ttl=");단말.수(такта.응답읽기(2));단말.язу(" time=");단말.수(TIME_VALUE);단말.язу(" ms\n");
             }else{단말.язу("Request timeout seq=");단말.수(тәртипкә_салу_VALUE);단말.문자(10);}
-            if(тәртипкә_салу_VALUE<횟수)계속=기다림(200);
+            if(тәртипкә_салу_VALUE<횟수)Дәвам_итү=기다림(200);
         }
         단말.수(보낸수);단말.язу(" transmitted, ");단말.수(RECEIVED_COUNT);단말.язу(" received, ");단말.수(보낸수==0?100:(보낸수-RECEIVED_COUNT)*100/보낸수);단말.язу("% packet loss\n");
         if(RECEIVED_COUNT>0){단말.язу("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/RECEIVED_COUNT);단말.문자('/');단말.수(최댓값);단말.язу(" ms\n");}
-        명령해석기.үлчәм=계속?(RECEIVED_COUNT==0?1:0):130;
+        명령해석기.үлчәм=Дәвам_итү?(RECEIVED_COUNT==0?1:0):130;
     }
-    static void күрсәтү_Активлык() { 단말.язу("up ");단말.수(такта.밀리초()/1000);단말.язу(" seconds\n"); }
+    static void күрсәтү_Активлык() { 단말.язу("up ");단말.수(такта.миллисекунд()/1000);단말.язу(" seconds\n"); }
     static void күрсәтү_Хәтер() {
         수항목("ARM RAM KiB (firmware): ",такта.таләп_система(0,0));
         수항목("Kernel image+BSS+stack KiB: ",такта.таләп_система(1,0));
@@ -123,7 +123,7 @@ public final class система_чара {
     }
     static void күрсәтү_Tasks() {
         단말.язу("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.язу("1 - RUN - - ");단말.수(такта.밀리초());단말.язу(" kernel/shell\n");
+        단말.язу("1 - RUN - - ");단말.수(такта.миллисекунд());단말.язу(" kernel/shell\n");
         for(int INDEX=1;INDEX<3;INDEX++)if(такта.мәсьәлә_халәт(INDEX)>0){단말.수(INDEX+1);단말.язу(" - READY 64 - - kernel-task\n");}
         for(int INDEX=0;INDEX<4;INDEX++){
             int халәт_VALUE=такта.таләп_система(20,INDEX);if(халәт_VALUE==0)continue;
@@ -153,7 +153,7 @@ public final class система_чара {
     }
     static void күрсәтү_ярдәм() {
         단말.язу("--- Network / system commands ---\n");
-        for(int INDEX=0;INDEX<12;INDEX++){단말.язу(표준말(INDEX));단말.язу(" / ");단말.язу(관리명령.Word_СМС(INDEX));단말.язу(" : ");단말.язу(관리명령.설명(INDEX));단말.문자(10);}
+        for(int INDEX=0;INDEX<12;INDEX++){단말.язу(표준말(INDEX));단말.язу(" / ");단말.язу(관리명령.Word_СМС(INDEX));단말.язу(" : ");단말.язу(관리명령.Тасвир(INDEX));단말.문자(10);}
         단말.язу("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.язу("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.язу("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

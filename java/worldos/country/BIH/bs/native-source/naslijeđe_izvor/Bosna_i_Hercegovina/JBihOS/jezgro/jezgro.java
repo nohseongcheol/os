@@ -3,7 +3,7 @@ package Bosna_i_Hercegovina.JBihOS.jezgro;
 
 import Bosna_i_Hercegovina.JBihOS.기억공간.Memorija_menadžer;
 import Bosna_i_Hercegovina.JBihOS.기억공간.stranica_menadžer;
-import Bosna_i_Hercegovina.JBihOS.입력.입력관리자;
+import Bosna_i_Hercegovina.JBihOS.Ulaz.입력관리자;
 import Bosna_i_Hercegovina.JBihOS.작업.proces_VALUE;
 import Bosna_i_Hercegovina.JBihOS.작업.Planer;
 import Bosna_i_Hercegovina.JBihOS.체계호출.체계호출;

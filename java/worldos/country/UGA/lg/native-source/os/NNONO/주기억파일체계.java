@@ -1,12 +1,12 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 세션 동안 유지되는 8개 Fayiro. 원본 편집/컴파일 실패 시 기존 파일을 보존한다. */
+/** 세션 동안 유지되는 8개 Fayiro. 원본 Kyusa/컴파일 실패 시 기존 파일을 보존한다. */
 public final class 주기억파일체계 {
     static final int 최대크기 = 16384;
     static int[] 이름들 = new int[8 * 64];
     static int[] 크기들 = new int[8];
     static int[] 열림수 = new int[8], 허가들 = new int[8];
     static int[] Linnya = new int[64];
-    static int[] 편집 = new int[최대크기];
+    static int[] Kyusa = new int[최대크기];
     static boolean 편집중 = false;
     static boolean 넘침 = false;
     static int 편집크기 = 0;
@@ -31,7 +31,7 @@ public final class 주기억파일체계 {
         return -2;
     }
 
-    static int 저장(int[] 글자, int 길이, int[] 자료, int Bunene) {
+    static int Seevinga(int[] 글자, int 길이, int[] 자료, int Bunene) {
         if (!이름검사(글자, 길이) || Bunene < 0 || Bunene > 자료.length) return -22;
         if (Bunene > 최대크기) return -90;
         int 번호 = 찾기(글자, 길이);
@@ -52,7 +52,7 @@ public final class 주기억파일체계 {
             for (int 칸 = 0; 칸 < 64 && 이름들[수 * 64 + 칸] != 0; 칸++) 문자단말.문자(이름들[수 * 64 + 칸]);
             문자단말.쓰기("  "); 문자단말.수쓰기(크기들[수]); 문자단말.쓰기("바이트\n");
         }
-        문자단말.쓰기(저장장치접속.사용가능 ? "Fayiro 8칸, 파일당 16384바이트; sync로 저장 장치에 보존\n"
+        문자단말.쓰기(저장장치접속.사용가능 ? "Fayiro 8칸, 파일당 16384바이트; sync로 Seevinga 장치에 보존\n"
             : "임시 Fayiro 8칸, 파일당 16384바이트; 다시 시작하면 사라짐\n");
     }
 
@@ -90,20 +90,20 @@ public final class 주기억파일체계 {
             if (넘침) { 문자단말.쓰기("입력이 너무 깁니다. 원래 파일은 그대로입니다\n"); return; }
             int 수 = 0;
             while (수 < 64 && Linnya[수] != 0) 수++;
-            int KIGENDERWA = 저장(Linnya, 수, 편집, 편집크기);
+            int KIGENDERWA = Seevinga(Linnya, 수, Kyusa, 편집크기);
             문자단말.쓰기(KIGENDERWA >= 0 ? "보존한 바이트 수: " : "보존 실패: ");
             문자단말.수쓰기(KIGENDERWA); 문자단말.문자(10);
         } else if (줄넘침 || 길이 + 1 > 최대크기 - 편집크기) 넘침 = true;
         else {
-            for (int 수 = 0; 수 < 길이; 수++) 편집[편집크기++] = 입력[수];
-            편집[편집크기++] = 10;
+            for (int 수 = 0; 수 < 길이; 수++) Kyusa[편집크기++] = 입력[수];
+            Kyusa[편집크기++] = 10;
         }
     }
 
     static void 예제(String Fayiro, String 내용) {
         for (int 수 = 0; 수 < 64; 수++) Linnya[수] = 수 < Fayiro.length() ? Fayiro.charAt(수) : 0;
-        for (int 수 = 0; 수 < 내용.length(); 수++) 편집[수] = 내용.charAt(수);
-        저장(Linnya, Fayiro.length(), 편집, 내용.length());
+        for (int 수 = 0; 수 < 내용.length(); 수++) Kyusa[수] = 내용.charAt(수);
+        Seevinga(Linnya, Fayiro.length(), Kyusa, 내용.length());
     }
 
     static void 준비() {
@@ -120,8 +120,8 @@ public final class 주기억파일체계 {
             if (!이름검사(Linnya, 길이) || 파일크기 < 0 || 파일크기 > 최대크기 || 위치 < 8 + 개수 * 72 || 위치 > Bunene - 파일크기) {
                 문자단말.쓰기("올바르지 않은 Java Fayiro 항목\n"); return;
             }
-            for (int 칸 = 0; 칸 < 파일크기; 칸++) 편집[칸] = 장치.기억읽기(묶음 + 위치 + 칸);
-            if (저장(Linnya, 길이, 편집, 파일크기) < 0) { 문자단말.쓰기("Java 파일을 가져오지 못했습니다\n"); return; }
+            for (int 칸 = 0; 칸 < 파일크기; 칸++) Kyusa[칸] = 장치.기억읽기(묶음 + 위치 + 칸);
+            if (Seevinga(Linnya, 길이, Kyusa, 파일크기) < 0) { 문자단말.쓰기("Java 파일을 가져오지 못했습니다\n"); return; }
         }
     }
 }

@@ -48,8 +48,8 @@ def àlejò_fáìlì(maṣíìnì, ààyè_ìfàyọkàsí_iye, Ìwọ̀n, ọ̀
     raise AssertionError('guest file export failed')
 
 
-def 실행시험(종류):
-    maṣíìnì = àfojúunúṣe_maṣíìnì(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, Alásopọ̀_iye=False)
+def 실행시험(ẹka):
+    maṣíìnì = àfojúunúṣe_maṣíìnì(위치 / ('build/kernel.elf' if ẹka == 'elf' else 'build/kernel.iso'), ẹka, Alásopọ̀_iye=False)
     결과 = {}
     try:
         maṣíìnì.Àṣẹ('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
@@ -157,7 +157,7 @@ def 실행시험(종류):
         maṣíìnì.Àṣẹ('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in maṣíìnì.àkọsílẹ̀_ìṣe_ìlà_ìbú.decode('utf-8', 'replace')
         결과['serial'] = maṣíìnì.àkọsílẹ̀_ìṣe_ìlà_ìbú.decode('utf-8', 'replace')
-        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
+        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(ẹka))
         return 결과
     finally:
         maṣíìnì.Ti()
@@ -178,15 +178,15 @@ def 주코드(détà):
         return iye
     문자들 = {}
     for 수 in range(1, 짧()):
-        종류 = détà[위치값]
+        ẹka = détà[위치값]
         위치값 += 1
-        if 종류 == 1:
+        if ẹka == 1:
             gígùn_iye = 짧()
             문자들[수] = détà[위치값:위치값 + gígùn_iye]
             위치값 += gígùn_iye
-        elif 종류 in (7, 8): 위치값 += 2
-        elif 종류 in (3, 9, 10, 12): 위치값 += 4
-        else: raise AssertionError(종류)
+        elif ẹka in (7, 8): 위치값 += 2
+        elif ẹka in (3, 9, 10, 12): 위치값 += 4
+        else: raise AssertionError(ẹka)
     위치값 += 6
     개수 = 짧()
     위치값 += 개수 * 2
@@ -259,6 +259,6 @@ if __name__ == '__main__':
     ìpínsíwẹ́wẹ́_iye = argparse.ArgumentParser()
     ìpínsíwẹ́wẹ́_iye.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
     인수 = ìpínsíwẹ́wẹ́_iye.parse_args()
-    결과 = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
+    결과 = {ẹka: 실행시험(ẹka) for ẹka in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
     결과['import'] = 적재시험()
     (위치 / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')

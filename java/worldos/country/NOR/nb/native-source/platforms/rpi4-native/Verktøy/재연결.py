@@ -19,7 +19,7 @@ def Utfør_kommando(ord_SMS):
 def Kjør_2():
     parser_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     parser_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 bekrefte')
-    parser_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a bruk_VERDI')
+    parser_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 Endre·컴파일한 libassh.a bruk_VERDI')
     parser_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 prøve_på_nytt_VERDI 컴파일하고 커널에 탑재')
     parser_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     Argumenter = parser_48ee4b1b.parse_args()

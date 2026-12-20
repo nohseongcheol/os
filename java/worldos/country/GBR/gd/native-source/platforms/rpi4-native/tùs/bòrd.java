@@ -2,18 +2,18 @@
 /** ARM64 inneal 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class bòrd {
     public static native int 표시화소읽기(int 가로, int inghearach_suidhich);
-    public static native void sgrìobh_taisbean_pel(int 가로, int inghearach_suidhich, int 색);
-    public static native int co_sheisean(int 종류, int Gnìomh);
+    public static native void sgrìobh_taisbean_pel(int 가로, int inghearach_suidhich, int dath);
+    public static native int co_sheisean(int clò, int Gnìomh);
     public static native void crìochnaich_cian_àithne(int cor_VALUE);
     public static native void cian_fuirich(int cor_VALUE);
     public static native void 직렬쓰기(int VALUE);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int mhili_diog();
     public static native int 시피유권한();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int inghearach_suidhich, int 색);
+    public static native void 화면점(int 가로, int inghearach_suidhich, int dath);
     public static native void YIELD_CPU();
     public static native int Create_saothair(int INDEX);
     public static native int saothair_cor(int INDEX);

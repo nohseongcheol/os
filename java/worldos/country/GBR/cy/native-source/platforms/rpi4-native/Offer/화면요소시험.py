@@ -7,7 +7,7 @@ from Gweithredu_gorchymyn import prosiect_gwraidd,Gorchymyn
 def Gweithredu_2():
     cyrchfan_VALUE_safle=prosiect_gwraidd/'build/verification/swing';cyrchfan_VALUE_safle.mkdir(parents=True,exist_ok=True)
     Dosbarth_llwybr=prosiect_gwraidd/'build/verification/new-java';Dosbarth_llwybr.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(prosiect_gwraidd/'dist/jkoros-native-korean.jar'),'-d',str(Dosbarth_llwybr),str(prosiect_gwraidd/'시험/자바/스윙시험.java'),str(prosiect_gwraidd/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(prosiect_gwraidd/'dist/jkoros-native-korean.jar'),'-d',str(Dosbarth_llwybr),str(prosiect_gwraidd/'시험/Java/스윙시험.java'),str(prosiect_gwraidd/'시험/Java/한글창시험.java')])
     dilysu_adrodd={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((prosiect_gwraidd/'build/kernel8.img').read_bytes()).hexdigest()};LOG_rhes=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

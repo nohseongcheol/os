@@ -10,13 +10,13 @@ public final class 입력흐름 {
         } catch (java.io.IOException טעות) { throw 예외변환.입출력(טעות); }
         catch (RuntimeException טעות) { throw 예외변환.실행(טעות); }
     }
-    public int 읽기(byte[] 자료) throws 입출력예외 {
-        try { return 표준흐름.read(자료);
+    public int 읽기(byte[] דאַטן) throws 입출력예외 {
+        try { return 표준흐름.read(דאַטן);
         } catch (java.io.IOException טעות) { throw 예외변환.입출력(טעות); }
         catch (RuntimeException טעות) { throw 예외변환.실행(טעות); }
     }
-    public int 읽기(byte[] 자료, int 시작, int 길이) throws 입출력예외 {
-        try { return 표준흐름.read(자료, 시작, 길이);
+    public int 읽기(byte[] דאַטן, int 시작, int לענג) throws 입출력예외 {
+        try { return 표준흐름.read(דאַטן, 시작, לענג);
         } catch (java.io.IOException טעות) { throw 예외변환.입출력(טעות); }
         catch (RuntimeException טעות) { throw 예외변환.실행(טעות); }
     }

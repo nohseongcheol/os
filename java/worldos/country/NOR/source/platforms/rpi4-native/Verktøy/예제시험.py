@@ -107,13 +107,13 @@ def test_Språk(Språk,oppdatere_skjerm_server_oppføring,KR_data):
         elif Språk=='c':
             for Navn,전달값,예상결과 in [('Utgang','', 'C Utgang: 안녕하세요 😀'),('Fil','',예상파일),
                     ('네트워크',' '+str(oppdatere_skjerm_server_oppføring.UDP_port),'C 네트워크 bekrefte: UDP 한글')]:
-                Utfør_kommando('cc '+Navn+'예제.c -o Utfør_kommando','Compiled native ARM64 ELF:')
+                Utfør_kommando('cc '+Navn+'Eksempler.c -o Utfør_kommando','Compiled native ARM64 ELF:')
                 Utfør_kommando('./Utfør_kommando'+전달값,예상결과)
             Utfør_kommando('cc Tegneeksempel.c -o Utfør_kommando','Compiled native ARM64 ELF:');grafikk_kommando='./Utfør_kommando'
         else:
             for Navn,전달값,예상결과 in [('Utgang','','PYTHON Utgang: 안녕하세요 😀'),('Fil','',예상파일),
                     ('네트워크',' '+str(oppdatere_skjerm_server_oppføring.UDP_port),'PYTHON 네트워크 bekrefte: UDP 한글')]:
-                Utfør_kommando('python '+Navn+'예제.py'+전달값,예상결과)
+                Utfør_kommando('python '+Navn+'Eksempler.py'+전달값,예상결과)
             grafikk_kommando='python Tegneeksempel.py'
         START_tegning=START_FORSKYVNING(grafikk_kommando)
         Tekst=motta_e_post('그림을 확인한 TILBAKE_VERDI Enter를 누르세요.\r\n'.encode(),START_tegning)
@@ -130,7 +130,7 @@ def test_Språk(Språk,oppdatere_skjerm_server_oppføring,KR_data):
         assert 'exit 0' in motta_e_post(b'jkoros-native> ',START_tegning)
         if Språk=='java':
             START_vindu=START_FORSKYVNING('java Vinduseksempel')
-            motta_e_post('GUI 예제 Forbered: Vinduseksempel'.encode(),START_vindu)
+            motta_e_post('GUI Eksempler Forbered: Vinduseksempel'.encode(),START_vindu)
             def klikk_VERDI(가로,vertikal_plassere):
                 for Knapp in (1,0):klient.sendall(struct.pack('>BBHH',5,Knapp,가로,vertikal_plassere))
             time.sleep(.3)

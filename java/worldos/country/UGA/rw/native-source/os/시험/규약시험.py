@@ -6,10 +6,10 @@ import socket
 import threading
 from 사용자통신시험 import kidafatika_imashini
 
-위치 = Path(__file__).resolve().parents[1]
+umwanya = Path(__file__).resolve().parents[1]
 
 def gukora_ibwiriza():
-    결과 = {}
+    Igisubizo = {}
     seriveri_agaciro = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     seriveri_agaciro.bind(('127.0.0.1', 0))
     seriveri_agaciro.settimeout(0.1)
@@ -28,7 +28,7 @@ def gukora_ibwiriza():
     일꾼.start()
     try:
         for 종류 in ('elf', 'iso'):
-            imashini = kidafatika_imashini(위치 / ('build/kernel.' + 종류), 종류)
+            imashini = kidafatika_imashini(umwanya / ('build/kernel.' + 종류), 종류)
             try:
                 for isubiramo_agaciro in range(2):
                     imashini.Icyo_wifuza('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
@@ -42,15 +42,15 @@ def gukora_ibwiriza():
                 imashini.Icyo_wifuza('javac Hello.java', ['Exit: 0'])
                 imashini.Icyo_wifuza('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 imashini.Icyo_wifuza('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                결과[종류] = imashini.kubika_umurongo.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX Idosiye/공유 위치/삭제 수명/aderesi kurinda_agaciro/UDP/표준 입력/기존 Java', flush=True)
+                Igisubizo[종류] = imashini.kubika_umurongo.decode('utf-8', 'replace')
+                print('PASS:', 종류, 'POSIX Idosiye/공유 umwanya/삭제 수명/aderesi kurinda_agaciro/UDP/표준 Iyinjiza/기존 Java', flush=True)
             finally:
                 imashini.Gufunga()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료
     finally:
         끝냄.set(); 일꾼.join(timeout=2); seriveri_agaciro.close()
-    결과['host_datagrams'] = [amakurushingiro.decode() for amakurushingiro in 받은자료]
-    (위치 / 'build/규약시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+    Igisubizo['host_datagrams'] = [amakurushingiro.decode() for amakurushingiro in 받은자료]
+    (umwanya / 'build/규약시험.json').write_text(json.dumps(Igisubizo, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':
     gukora_ibwiriza()

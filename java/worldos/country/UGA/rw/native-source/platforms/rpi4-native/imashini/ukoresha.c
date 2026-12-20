@@ -101,9 +101,9 @@ static void 시간제한멈춤(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void 시간제한시작(void) {
-    uint64_t 간격 = 진동수 * 2, gufungura = 1;
-    마감시각 = isaha_agaciro() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(gufungura) : "memory");
+    uint64_t itandukanya = 진동수 * 2, gufungura = 1;
+    마감시각 = isaha_agaciro() + itandukanya;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(itandukanya), "r"(gufungura) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned amakurushingiro_guheza = 0; amakurushingiro_guheza < 4; amakurushingiro_guheza++) {
@@ -232,7 +232,7 @@ static int kopi_inzira(uintptr_t aderesi, char *Inzira) {
     }
     return -36;
 }
-static intptr_t 커널결과(intptr_t 결과) { return 결과 < 0 ? -오류번호 : 결과; }
+static intptr_t 커널결과(intptr_t Igisubizo) { return Igisubizo < 0 ? -오류번호 : Igisubizo; }
 static int 대응파일기술자(uint64_t dosiye_umukondo) { return dosiye_umukondo >= 3 && dosiye_umukondo < 19 ? dosiye_Urutonde[dosiye_umukondo - 3] : -1; }
 static int 통신끝점소유(uint64_t dosiye_umukondo) { return dosiye_umukondo >= 32 && dosiye_umukondo < 56 && 통신끝점들[dosiye_umukondo - 32]; }
 static int 주소입력(uintptr_t 가리킴값, size_t uburebure_agaciro, struct pk_sockaddr_in *aderesi) {
@@ -258,7 +258,7 @@ extern uintptr_t 보드통로(uintptr_t, uintptr_t);
 static intptr_t 자체체계호출(ukoresha_ikadiri *dosiye_icyinjizwa) {
     uintptr_t 첫째값 = dosiye_icyinjizwa->저장기값[0], 둘째값 = dosiye_icyinjizwa->저장기값[1], 문자값 = dosiye_icyinjizwa->저장기값[2];
     char Inzira[65];
-    int dosiye_umukondo, 결과;
+    int dosiye_umukondo, Igisubizo;
     switch (dosiye_icyinjizwa->저장기값[8]) {
     case 0: return 1; // 자체 ABI 버전
     case 1: // write: mwerekana 전체를 검사한 Ikibanza_agaciro 출력/Idosiye guhindura_agaciro_16f64fe4
@@ -291,12 +291,12 @@ static intptr_t 자체체계호출(ukoresha_ikadiri *dosiye_icyinjizwa) {
             return 개수 ? (intptr_t)개수 : (문자값 ? -11 : 0);
         }
         if(첫째값>=40&&통신끝점소유(첫째값)){
-            결과=자바흐름읽기(첫째값,문자값>512?512:문자값);if(결과>0)for(int 순번=0;순번<결과;순번++)((unsigned char *)둘째값)[순번]=자바전문얻기(순번);return 결과;
+            Igisubizo=자바흐름읽기(첫째값,문자값>512?512:문자값);if(Igisubizo>0)for(int 순번=0;순번<Igisubizo;순번++)((unsigned char *)둘째값)[순번]=자바전문얻기(순번);return Igisubizo;
         }
         dosiye_umukondo = 대응파일기술자(첫째값); if (dosiye_umukondo < 0) return -9;
         return 커널결과(pk_read(dosiye_umukondo, (void *)둘째값, 문자값));
     case 3:
-        결과 = kopi_inzira(첫째값, Inzira); if (결과) return 결과;
+        Igisubizo = kopi_inzira(첫째값, Inzira); if (Igisubizo) return Igisubizo;
         if (둘째값 > 0x7ff) return -22;
         for (unsigned 순번 = 0; 순번 < 16; 순번++) if (dosiye_Urutonde[순번] < 0) {
             dosiye_umukondo = pk_open(Inzira, (int)둘째값, 0600);
@@ -305,10 +305,10 @@ static intptr_t 자체체계호출(ukoresha_ikadiri *dosiye_icyinjizwa) {
         }
         return -24;
     case 4:
-        if (통신끝점소유(첫째값)) { 결과 = 통신끝점닫기(첫째값); if (!결과) 통신끝점들[첫째값 - 32] = 0; return 결과; }
+        if (통신끝점소유(첫째값)) { Igisubizo = 통신끝점닫기(첫째값); if (!Igisubizo) 통신끝점들[첫째값 - 32] = 0; return Igisubizo; }
         dosiye_umukondo = 대응파일기술자(첫째값); if (dosiye_umukondo < 0) return -9;
-        결과 = pk_close(dosiye_umukondo); if (!결과) dosiye_Urutonde[첫째값 - 3] = -1;
-        return 커널결과(결과);
+        Igisubizo = pk_close(dosiye_umukondo); if (!Igisubizo) dosiye_Urutonde[첫째값 - 3] = -1;
+        return 커널결과(Igisubizo);
     case 5:
         dosiye_umukondo = 대응파일기술자(첫째값); if (dosiye_umukondo < 0) return -9;
         if (문자값 > 2) return -22;
@@ -336,7 +336,7 @@ static intptr_t 자체체계호출(ukoresha_ikadiri *dosiye_icyinjizwa) {
     case 10:
         dosiye_umukondo = 대응파일기술자(첫째값); return dosiye_umukondo < 0 ? -9 : 커널결과(pk_ftruncate(dosiye_umukondo, (int64_t)둘째값));
     case 11:
-        결과 = kopi_inzira(첫째값, Inzira); return 결과 ? 결과 : 커널결과(pk_unlink(Inzira));
+        Igisubizo = kopi_inzira(첫째값, Inzira); return Igisubizo ? Igisubizo : 커널결과(pk_unlink(Inzira));
     case 12:
         dosiye_umukondo = 대응파일기술자(첫째값); return dosiye_umukondo < 0 ? -9 : 커널결과(pk_fsync(dosiye_umukondo));
     case 13: { // 그래픽 기초 API: ukoresha 포인터로 MMIO/framebuffer를 직접 노출하지 않음
@@ -360,10 +360,10 @@ static intptr_t 자체체계호출(ukoresha_ikadiri *dosiye_icyinjizwa) {
         if(첫째값==2){interfacebikorana=0;return 0;}
         if(첫째값==3)return 보드터미널(13);
         if(첫째값!=1||!interfacebikorana)return -22;
-        결과=(int32_t)보드글자읽기();
-        if(결과==-4096)return 결과;
-        시간제한시작();return 결과<0?-11:결과;
-    case 17: { // 유한한 협력 대기: 통신 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
+        Igisubizo=(int32_t)보드글자읽기();
+        if(Igisubizo==-4096)return Igisubizo;
+        시간제한시작();return Igisubizo<0?-11:Igisubizo;
+    case 17: { // 유한한 협력 대기: Itumanaho 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
         if (첫째값 > 100) return -22;
         uint64_t 끝시각 = isaha_agaciro() + 진동수 * 첫째값 / 1000;
         do { 통신망살피기(); 파일전송살피기(); __asm__ volatile("yield"); } while (isaha_agaciro() < 끝시각);
@@ -371,9 +371,9 @@ static intptr_t 자체체계호출(ukoresha_ikadiri *dosiye_icyinjizwa) {
     }
     case 18: { // kind(0), mkdir(1), rmdir(2); VFS가 경로와 부모·빈 폴더를 검사한다.
         if (둘째값 > 2) return -22;
-        결과 = kopi_inzira(첫째값, Inzira); if (결과) return 결과;
+        Igisubizo = kopi_inzira(첫째값, Inzira); if (Igisubizo) return Igisubizo;
         unsigned uburebure_agaciro = 0; while (Inzira[uburebure_agaciro]) uburebure_agaciro++;
-        결과 = 자바경로시작(uburebure_agaciro); if (결과 < 0) return 결과;
+        Igisubizo = 자바경로시작(uburebure_agaciro); if (Igisubizo < 0) return Igisubizo;
         for (unsigned 순번 = 0; 순번 < uburebure_agaciro; 순번++) 자바경로바이트(순번, (unsigned char)Inzira[순번]);
         return 둘째값 == 0 ? 자바항목종류() : 둘째값 == 1 ? 자바폴더만들기() : 자바폴더지우기();
     }
@@ -384,21 +384,21 @@ static intptr_t 자체체계호출(ukoresha_ikadiri *dosiye_icyinjizwa) {
     case 21:
         if(문자값>127)return -22;if(!사용자범위(둘째값,문자값*sizeof(uint32_t),0))return -14;
         return 화면글(nyirayo_ikintu,첫째값,(const uint32_t *)둘째값,문자값);
-    case 22: // 화면 Ingano isaba_agaciro: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // Ikirahuri Ingano isaba_agaciro: 0=Akarambararo, 1=uburebure. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
     case 32:
         if (첫째값 != AF_INET) return -97;
-        if(둘째값==SOCK_STREAM&&(문자값==0||문자값==6))결과=자바흐름만들기();
-        else if(둘째값==SOCK_DGRAM&&(문자값==0||문자값==IPPROTO_UDP))결과=자바전문만들기(첫째값,둘째값,문자값);
+        if(둘째값==SOCK_STREAM&&(문자값==0||문자값==6))Igisubizo=자바흐름만들기();
+        else if(둘째값==SOCK_DGRAM&&(문자값==0||문자값==IPPROTO_UDP))Igisubizo=자바전문만들기(첫째값,둘째값,문자값);
         else return -93;
-        if (결과 >= 32 && 결과 < 56) 통신끝점들[결과 - 32] = 1;
-        return 결과;
+        if (Igisubizo >= 32 && Igisubizo < 56) 통신끝점들[Igisubizo - 32] = 1;
+        return Igisubizo;
     case 33: {
         if (!통신끝점소유(첫째값)) return -9;
         struct pk_sockaddr_in aderesi;
-        결과 = 주소입력(둘째값, 문자값, &aderesi); if (결과) return 결과;
+        Igisubizo = 주소입력(둘째값, 문자값, &aderesi); if (Igisubizo) return Igisubizo;
         return 첫째값>=40?자바흐름묶기(첫째값,pk_htonl(aderesi.sin_addr.s_addr),pk_htons(aderesi.sin_port)):자바전문묶기(첫째값, pk_htonl(aderesi.sin_addr.s_addr), pk_htons(aderesi.sin_port));
     }
     case 34: {
@@ -408,7 +408,7 @@ static intptr_t 자체체계호출(ukoresha_ikadiri *dosiye_icyinjizwa) {
         if (문자값 > 512) return -90;
         if (문자값 && !사용자범위(둘째값, 문자값, 0)) return -14;
         struct pk_sockaddr_in aderesi;
-        결과 = 주소입력(dosiye_icyinjizwa->저장기값[4], dosiye_icyinjizwa->저장기값[5], &aderesi); if (결과) return 결과;
+        Igisubizo = 주소입력(dosiye_icyinjizwa->저장기값[4], dosiye_icyinjizwa->저장기값[5], &aderesi); if (Igisubizo) return Igisubizo;
         for (unsigned 순번 = 0; 순번 < 문자값; 순번++) 자바전문넣기(순번, ((const unsigned char *)둘째값)[순번]);
         return 자바전문보내기(첫째값, pk_htonl(aderesi.sin_addr.s_addr), pk_htons(aderesi.sin_port), 문자값);
     }
@@ -419,39 +419,39 @@ static intptr_t 자체체계호출(ukoresha_ikadiri *dosiye_icyinjizwa) {
         if (문자값 > 512) return -90;
         if (문자값 && !사용자범위(둘째값, 문자값, 1)) return -14;
         pk_socklen_t 수용량 = 0;
-        if (dosiye_icyinjizwa->저장기값[4]) { 결과 = 주소출력검사(dosiye_icyinjizwa->저장기값[4], dosiye_icyinjizwa->저장기값[5], &수용량); if (결과) return 결과; }
-        결과 = 자바전문받기(첫째값, 문자값); if (결과 < 0) return 결과;
-        for (int 순번 = 0; 순번 < 결과; 순번++) ((unsigned char *)둘째값)[순번] = 자바전문얻기(순번);
+        if (dosiye_icyinjizwa->저장기값[4]) { Igisubizo = 주소출력검사(dosiye_icyinjizwa->저장기값[4], dosiye_icyinjizwa->저장기값[5], &수용량); if (Igisubizo) return Igisubizo; }
+        Igisubizo = 자바전문받기(첫째값, 문자값); if (Igisubizo < 0) return Igisubizo;
+        for (int 순번 = 0; 순번 < Igisubizo; 순번++) ((unsigned char *)둘째값)[순번] = 자바전문얻기(순번);
         if (dosiye_icyinjizwa->저장기값[4]) 주소출력(dosiye_icyinjizwa->저장기값[4], dosiye_icyinjizwa->저장기값[5], 수용량, 자바전문원격주소(첫째값), 자바전문상대(첫째값));
-        return 결과;
+        return Igisubizo;
     }
     case 36: {
         if (!통신끝점소유(첫째값)) return -9;
         pk_socklen_t 수용량;
-        결과 = 주소출력검사(둘째값, 문자값, &수용량); if (결과) return 결과;
+        Igisubizo = 주소출력검사(둘째값, 문자값, &수용량); if (Igisubizo) return Igisubizo;
         주소출력(둘째값,문자값,수용량,첫째값>=40?자바흐름주소(첫째값):자바전문주소(첫째값),첫째값>=40?자바흐름접속번호(첫째값):자바전문접속번호(첫째값)); return 0;
     }
     case 37: {
         if(첫째값<40||!통신끝점소유(첫째값))return -9;struct pk_sockaddr_in aderesi;
-        결과=주소입력(둘째값,문자값,&aderesi);if(결과)return 결과;
+        Igisubizo=주소입력(둘째값,문자값,&aderesi);if(Igisubizo)return Igisubizo;
         return 자바흐름연결(첫째값,pk_htonl(aderesi.sin_addr.s_addr),pk_htons(aderesi.sin_port));
     }
     case 38: return 첫째값>=40&&통신끝점소유(첫째값)?자바흐름듣기(첫째값,둘째값):-9;
     case 39:
         if(첫째값<40||!통신끝점소유(첫째값))return -9;
-        if(둘째값||문자값)return -95;결과=자바흐름연결받기(첫째값);if(결과>=40&&결과<56)통신끝점들[결과-32]=1;return 결과;
+        if(둘째값||문자값)return -95;Igisubizo=자바흐름연결받기(첫째값);if(Igisubizo>=40&&Igisubizo<56)통신끝점들[Igisubizo-32]=1;return Igisubizo;
     case 40: return 첫째값>=40&&통신끝점소유(첫째값)?자바흐름상대(첫째값):-9;
     default: return -38; // 미지원 기능을 성공으로 가장하지 않음
     }
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(ukoresha_ikadiri *dosiye_icyinjizwa) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(dosiye_icyinjizwa) : 자체체계호출(dosiye_icyinjizwa);
 }
-static void 커널돌아가기(ukoresha_ikadiri *dosiye_icyinjizwa, int 결과) {
+static void 커널돌아가기(ukoresha_ikadiri *dosiye_icyinjizwa, int Igisubizo) {
     시간제한멈춤();
-    dosiye_icyinjizwa->저장기값[0] = (uint64_t)(int64_t)결과;
+    dosiye_icyinjizwa->저장기값[0] = (uint64_t)(int64_t)Igisubizo;
     dosiye_icyinjizwa->명령위치 = (uintptr_t)사용자복귀;
     dosiye_icyinjizwa->상태값 = 0x3c5; // EL1h, DAIF masked
 }
@@ -469,11 +469,11 @@ int 사용자예외(ukoresha_ikadiri *dosiye_icyinjizwa, unsigned 가로채기) 
     if (예외분류 == 0x15 && (예외상태 & 0xffff) == 0) {
         if (리눅스규약 ? dosiye_icyinjizwa->저장기값[8] == 93 || dosiye_icyinjizwa->저장기값[8] == 94 : dosiye_icyinjizwa->저장기값[8] == 6) 커널돌아가기(dosiye_icyinjizwa, (int)(dosiye_icyinjizwa->저장기값[0] & 255));
         else {
-            intptr_t 결과=체계호출(dosiye_icyinjizwa);
-            if(결과==-4096&&interfacebikorana){
+            intptr_t Igisubizo=체계호출(dosiye_icyinjizwa);
+            if(Igisubizo==-4096&&interfacebikorana){
                 저장값[nyirayo_ikintu].실행틀=*dosiye_icyinjizwa;저장값[nyirayo_ikintu].실행틀.명령위치-=4;
                 사용자실수보관(저장값[nyirayo_ikintu].실수저장상태);커널돌아가기(dosiye_icyinjizwa,사용자중단됨);
-            }else dosiye_icyinjizwa->저장기값[0]=(uint64_t)결과;
+            }else dosiye_icyinjizwa->저장기값[0]=(uint64_t)Igisubizo;
         }
     } else 커널돌아가기(dosiye_icyinjizwa, 예외분류 == 0x24 ? ukoresha_amakurushingiro_ikosa : 예외분류 == 0x20 ? 사용자실행오류 : ukoresha_kitemewe_ibwiriza);
     return 1;
@@ -483,10 +483,10 @@ int 사용자예외(ukoresha_ikadiri *dosiye_icyinjizwa, unsigned 가로채기) 
 typedef struct { const unsigned char *amakurushingiro; size_t Ingano; unsigned 전달값; } porogaramu;
 #include "programs.h"
 static void *ifoto(unsigned 자리){return (void *)(0x04000000ul+자리*(ukoresha_kurangiza-사용자바탕));}
-static int Kurangiza_porogaramu(int 결과){
+static int Kurangiza_porogaramu(int Igisubizo){
     사용자누적시각[nyirayo_ikintu]+=(uint32_t)보드밀리초()-사용자실행시각[nyirayo_ikintu];
     시간제한멈춤();ifunguye=0;
-    if(결과==사용자중단됨){
+    if(Igisubizo==사용자중단됨){
         저장된작업 *igicenteruro_amakurushingiro=&저장값[nyirayo_ikintu];igicenteruro_amakurushingiro->멈춤상태=1;igicenteruro_amakurushingiro->interfacebikorana=interfacebikorana;igicenteruro_amakurushingiro->리눅스규약=리눅스규약;igicenteruro_amakurushingiro->동적기억공간=동적기억끝;igicenteruro_amakurushingiro->인수개수=전달인수개수;
         memcpy(igicenteruro_amakurushingiro->impushya_Urutonde,impushya_Urutonde,sizeof(impushya_Urutonde));memcpy(igicenteruro_amakurushingiro->dosiye_Urutonde,dosiye_Urutonde,sizeof(dosiye_Urutonde));memcpy(igicenteruro_amakurushingiro->통신끝점들,통신끝점들,sizeof(통신끝점들));
         memcpy(igicenteruro_amakurushingiro->ingingo_ARRAY,전달인수,sizeof(전달인수));memcpy(igicenteruro_amakurushingiro->인수길이,전달인수길이,sizeof(전달인수길이));
@@ -496,7 +496,7 @@ static int Kurangiza_porogaramu(int 결과){
         for(unsigned 순번=0;순번<16;순번++)if(dosiye_Urutonde[순번]>=0)pk_close(dosiye_Urutonde[순번]);
         for(unsigned 순번=0;순번<24;순번++)if(통신끝점들[순번])통신끝점닫기(순번+32);
     }
-    for(unsigned 순번=0;순번<사용자쪽수;순번++){paji_Urutonde[순번]=0;impushya_Urutonde[순번]=0;}변환표맞추기();return 결과;
+    for(unsigned 순번=0;순번<사용자쪽수;순번++){paji_Urutonde[순번]=0;impushya_Urutonde[순번]=0;}변환표맞추기();return Igisubizo;
 }
 uintptr_t 보드사용자제어(uintptr_t Igikorwa){
     unsigned 자리=Igikorwa&15;if(자리>=4||ifunguye)return (uint32_t)-22;
@@ -555,8 +555,8 @@ static int ihuriro_porogaramu(const unsigned char *amakurushingiro, size_t Ingan
     동적기억끝 = ukoresha_ishusho_kurangiza;
     ifunguye = 1; 시간제한시작();
     사용자실행시각[nyirayo_ikintu]=보드밀리초();
-    int 결과 = ukoresha_kwandika(실행머리.icyinjizwa_inota, 초기쌓임공간, 전달값);
-    return Kurangiza_porogaramu(결과);
+    int Igisubizo = ukoresha_kwandika(실행머리.icyinjizwa_inota, 초기쌓임공간, 전달값);
+    return Kurangiza_porogaramu(Igisubizo);
 }
 uintptr_t 보드사용자실행(uintptr_t 색인) {
     if (색인 >= sizeof(실행항목들) / sizeof(실행항목들[0])) return (uint32_t)-22;
@@ -581,3 +581,14 @@ uintptr_t 보드사용자검사(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].amakurushingiro, 잘못된실행항목들[순번].Ingano) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(보드사용자검사) board_user_validate __attribute__((alias("보드사용자검사")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드사용자실행) board_user_run __attribute__((alias("보드사용자실행")));
+extern __typeof__(보드사용자제어) board_user_control __attribute__((alias("보드사용자제어")));
+extern __typeof__(보드사용자파일) board_user_file __attribute__((alias("보드사용자파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자예외) user_exception __attribute__((alias("사용자예외")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

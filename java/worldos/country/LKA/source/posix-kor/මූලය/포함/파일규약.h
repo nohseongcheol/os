@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define සාදන්න_ගොනුව open
-#define සාදන්න_ගොනුව_e47823fb creat
-#define 파일자료읽기 read
-#define ලියන්න_ගොනුව_දත්ත write
-#define වසන්න_ගොනුව close
-#define සොයන්න_ගොනුව lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define ඉවත්_කරන්න_ගොනුව_පිවිසුම_නම unlink
-#define කට්ටලය_ගොනුව_දිග ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int සාදන්න_ගොනුව(const char *ගොනුව_පිවිසුම_නම, int සාදන්න_පසුතල, ...);
+int සාදන්න_ගොනුව_e47823fb(const char *ගොනුව_පිවිසුම_නම, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *දත්ත, size_t 바이트수);
+ssize_t ලියන්න_ගොනුව_දත්ත(int 파일서술자, const void *දත්ත, size_t 바이트수);
+int වසන්න_ගොනුව(int 파일서술자);
+off_t සොයන්න_ගොනුව(int 파일서술자, off_t ඕෆ්සෙට්_අගය, int 기준);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int ඉවත්_කරන්න_ගොනුව_පිවිසුම_නම(const char *ගොනුව_පිවිසුම_නම);
+int කට්ටලය_ගොනුව_දිග(int 파일서술자, off_t 바이트수);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *තත්වය_අගය);
+int 파일서술자제어(int 파일서술자, int විධානය, ...);
+#ifdef __cplusplus
+}
+#endif
 #define කියවීම්_පමණි_අගය O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define කියවීම්_ලිවීම් O_RDWR

@@ -8,7 +8,7 @@ from pathlib import Path
 verk_rót = Path(__file__).resolve().parents[1]
 구현 = 씨.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
 class strengur_VALUE(씨.Structure): _fields_ = [('gögn',씨.c_void_p),('sýna_VALUE',씨.c_uint)]
-class bendill_VALUE(씨.Structure): _fields_ = [('종류',씨.c_uint),('보조',씨.c_int),('gögn',씨.c_void_p*3)]
+class bendill_VALUE(씨.Structure): _fields_ = [('stíll',씨.c_uint),('보조',씨.c_int),('gögn',씨.c_void_p*3)]
 class Staðsetning(씨.Structure): _fields_ = [('gögn',씨.c_void_p*2),('OFFSET_VALUE',씨.c_uint)]
 def fall_VALUE(Heiti, skila_mæld_stærð, *Viðföng):
     færsla_VALUE = getattr(구현, Heiti); færsla_VALUE.restype = skila_mæld_stærð; færsla_VALUE.argtypes = list(Viðföng); return færsla_VALUE
@@ -43,7 +43,7 @@ def staða_INDEX(færsla_VALUE):
 def keyra_skipun():
     LOOKUP_INDEX = skapa(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # 번역기.c는 eigin skýrsla 없이 TinyCC 외부 단일 Þýða_uppruni 단위만 포함한다.
-    # 외부 선언을 eigin 이름으로 세지 않으며, raun_gögn 빌드에서는 계속 컴파일한다.
+    # 외부 선언을 eigin 이름으로 세지 않으며, raun_gögn 빌드에서는 Halda_áfram 컴파일한다.
     소유파일 = {str(SLÓÐ.resolve()) for SLÓÐ in verk_rót.rglob('*') if SLÓÐ.suffix in ('.c','.h','.cpp','.inc')
               and not set(SLÓÐ.relative_to(verk_rót).parts)&{'build','dist','vendor','__pycache__'}
               and SLÓÐ.relative_to(verk_rót).as_posix() != '시언어번역기/번역기.c'}
@@ -74,12 +74,12 @@ def keyra_skipun():
         @방문형
         def 살피기(færsla_VALUE,yfireining_VALUE,gögn):
             Skrá,OFFSET_VALUE,Lína = staða_INDEX(færsla_VALUE)
-            if Skrá not in 소유파일: return 2 if færsla_VALUE.종류==300 else 1
+            if Skrá not in 소유파일: return 2 if færsla_VALUE.stíll==300 else 1
             낱말 = Texti(sækja_heiti(færsla_VALUE))
             if not 낱말 or any(ord(stafur_VALUE)>127 for stafur_VALUE in 낱말): return 2
-            if færsla_VALUE.종류 in (2,3,4,5,6,7,8,9,10,20,21,501):
+            if færsla_VALUE.stíll in (2,3,4,5,6,7,8,9,10,20,21,501):
                 UNIQUE_VALUE = Texti(UNIQUE_heiti(færsla_VALUE)) or Skrá+':'+str(OFFSET_VALUE)
-                선언들[UNIQUE_VALUE] = {'Skrá':Skrá,'OFFSET_VALUE':OFFSET_VALUE,'Lína':Lína,'종류':færsla_VALUE.종류,'Heiti':낱말,'Tengjast':연결종류(færsla_VALUE)}
+                선언들[UNIQUE_VALUE] = {'Skrá':Skrá,'OFFSET_VALUE':OFFSET_VALUE,'Lína':Lína,'stíll':færsla_VALUE.stíll,'Heiti':낱말,'Tengjast':연결종류(færsla_VALUE)}
                 참조들.append((Skrá,OFFSET_VALUE,낱말,UNIQUE_VALUE))
             else:
                 tilvísun = sækja_tilvísun(færsla_VALUE)

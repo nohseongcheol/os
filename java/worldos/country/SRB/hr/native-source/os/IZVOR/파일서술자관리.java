@@ -52,29 +52,29 @@ public final class 파일서술자관리 {
     static int 경로읽기(int adresa) {
         if (!실행관리.isječak(adresa, 1)) return -14;
         int Položaj = uređaj_VALUE.기억읽기(adresa) == '/' ? 1 : 0;
-        for (int 길이 = 0; 길이 < 64; 길이++) {
-            if (!실행관리.isječak(adresa + Položaj + 길이, 1)) return -14;
-            int VALUE = uređaj_VALUE.기억읽기(adresa + Položaj + 길이);
-            put_naziv[길이] = VALUE;
-            if (VALUE == 0) return 길이 == 0 ? -2 : (Memorija_datotečni_sustav.이름검사(put_naziv, 길이) ? 길이 : -22);
+        for (int duljina = 0; duljina < 64; duljina++) {
+            if (!실행관리.isječak(adresa + Položaj + duljina, 1)) return -14;
+            int VALUE = uređaj_VALUE.기억읽기(adresa + Položaj + duljina);
+            put_naziv[duljina] = VALUE;
+            if (VALUE == 0) return duljina == 0 ? -2 : (Memorija_datotečni_sustav.이름검사(put_naziv, duljina) ? duljina : -22);
             if (VALUE == '/') return -20;
         }
         return -36;
     }
     static int otvoreno_Datoteka(int naziv_adresa, int Postavke, int 허가) {
-        int 길이 = 경로읽기(naziv_adresa);
-        if (길이 < 0) return 길이;
+        int duljina = 경로읽기(naziv_adresa);
+        if (duljina < 0) return duljina;
         if ((Postavke & ~(3 | Create_unos | 독점생성 | očistiti_Sadržaj | 이어쓰기 | 기다리지않기 | 실행시닫기)) != 0) return -95;
         if ((Postavke & 3) == 3 || ((Postavke & očistiti_Sadržaj) != 0 && (Postavke & 3) == 0)) return -22;
-        int Datoteka = Memorija_datotečni_sustav.FIND_unos(put_naziv, 길이);
+        int Datoteka = Memorija_datotečni_sustav.FIND_unos(put_naziv, duljina);
         if (Datoteka >= 0 && (Postavke & (Create_unos | 독점생성)) == (Create_unos | 독점생성)) return -17;
         if (Datoteka == -2 && (Postavke & Create_unos) == 0) return -2;
         int 서술자 = 빈서술자(0), 기술 = 빈기술();
         if (서술자 < 0 || 기술 < 0) return -24;
         if (Datoteka == -2) {
-            int REZULTAT = Memorija_datotečni_sustav.Store_VALUE(put_naziv, 길이, put_naziv, 0);
+            int REZULTAT = Memorija_datotečni_sustav.Store_VALUE(put_naziv, duljina, put_naziv, 0);
             if (REZULTAT < 0) return REZULTAT;
-            Datoteka = Memorija_datotečni_sustav.FIND_unos(put_naziv, 길이);
+            Datoteka = Memorija_datotečni_sustav.FIND_unos(put_naziv, duljina);
             Memorija_datotečni_sustav.허가들[Datoteka] = 허가 & 511;
         }
         if (Datoteka < 0) return Datoteka;
@@ -82,16 +82,16 @@ public final class 파일서술자관리 {
         Memorija_datotečni_sustav.otvoreno_COUNT[Datoteka]++;
         return Spoji_se(서술자, 기술, 2, Datoteka, Postavke);
     }
-    static int 파일읽기(int 서술자, int podaci_adresa, int 길이) {
+    static int 파일읽기(int 서술자, int podaci_adresa, int duljina) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0 || (otvoreno_Postavke[기술] & 3) == 1) return -9;
-        if (길이 < 0) return -22;
-        if (길이 == 0) return 0;
-        if (!실행관리.isječak(podaci_adresa, 길이)) return -14;
-        if (종류[기술] == 3) return primiti_datogram_podaci(서술자, podaci_adresa, 길이, 0, 0);
+        if (duljina < 0) return -22;
+        if (duljina == 0) return 0;
+        if (!실행관리.isječak(podaci_adresa, duljina)) return -14;
+        if (종류[기술] == 3) return primiti_datogram_podaci(서술자, podaci_adresa, duljina, 0, 0);
         if (종류[기술] == 1) {
             int RECEIVED_COUNT = 0;
-            while (RECEIVED_COUNT < 길이) {
+            while (RECEIVED_COUNT < duljina) {
                 int VALUE = SMS_Terminal.직렬읽기();
                 if (VALUE < 0) VALUE = tipkovnica.Čitaj();
                 if (VALUE < 0) {
@@ -107,37 +107,37 @@ public final class 파일서술자관리 {
         }
         int Datoteka = cilj[기술], Položaj = Datoteka_položaj[기술];
         if (Položaj >= Memorija_datotečni_sustav.promijeniti_veličinu_Popis[Datoteka]) return 0;
-        if (길이 > Memorija_datotečni_sustav.promijeniti_veličinu_Popis[Datoteka] - Položaj) 길이 = Memorija_datotečni_sustav.promijeniti_veličinu_Popis[Datoteka] - Položaj;
+        if (duljina > Memorija_datotečni_sustav.promijeniti_veličinu_Popis[Datoteka] - Položaj) duljina = Memorija_datotečni_sustav.promijeniti_veličinu_Popis[Datoteka] - Položaj;
         int 원본주소 = uređaj_VALUE.Datoteka_Memorija() + Datoteka * Memorija_datotečni_sustav.최대크기 + Položaj;
-        for (int INDEX = 0; INDEX < 길이; INDEX++) uređaj_VALUE.zapisivanje_Memorija(podaci_adresa + INDEX, uređaj_VALUE.기억읽기(원본주소 + INDEX));
-        Datoteka_položaj[기술] += 길이;
-        return 길이;
+        for (int INDEX = 0; INDEX < duljina; INDEX++) uređaj_VALUE.zapisivanje_Memorija(podaci_adresa + INDEX, uređaj_VALUE.기억읽기(원본주소 + INDEX));
+        Datoteka_položaj[기술] += duljina;
+        return duljina;
     }
-    static int zapisivanje_Datoteka(int 서술자, int podaci_adresa, int 길이) {
+    static int zapisivanje_Datoteka(int 서술자, int podaci_adresa, int duljina) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0 || (otvoreno_Postavke[기술] & 3) == 0) return -9;
-        if (길이 < 0) return -22;
-        if (길이 == 0) return 0;
-        if (!실행관리.isječak(podaci_adresa, 길이)) return -14;
+        if (duljina < 0) return -22;
+        if (duljina == 0) return 0;
+        if (!실행관리.isječak(podaci_adresa, duljina)) return -14;
         if (종류[기술] == 3) return -89; // 연결하지 않은 자료전문 종단점에는 odredište_VALUE 주소가 필요하다.
         if (종류[기술] == 1) {
-            if (길이 > 16384) 길이 = 16384;
-            for (int INDEX = 0; INDEX < 길이; INDEX++) {
+            if (duljina > 16384) duljina = 16384;
+            for (int INDEX = 0; INDEX < duljina; INDEX++) {
                 int VALUE = uređaj_VALUE.기억읽기(podaci_adresa + INDEX);
                 SMS_Terminal.직렬바이트(VALUE); SMS_Terminal.화면문자(VALUE);
             }
-            return 길이;
+            return duljina;
         }
         int Datoteka = cilj[기술], Veličina = Memorija_datotečni_sustav.promijeniti_veličinu_Popis[Datoteka];
         int Položaj = (otvoreno_Postavke[기술] & 이어쓰기) != 0 ? Veličina : Datoteka_položaj[기술];
         if (Položaj >= Memorija_datotečni_sustav.최대크기) return -27;
-        if (길이 > Memorija_datotečni_sustav.최대크기 - Položaj) 길이 = Memorija_datotečni_sustav.최대크기 - Položaj;
+        if (duljina > Memorija_datotečni_sustav.최대크기 - Položaj) duljina = Memorija_datotečni_sustav.최대크기 - Položaj;
         int odredište_adresa = uređaj_VALUE.Datoteka_Memorija() + Datoteka * Memorija_datotečni_sustav.최대크기;
         for (int INDEX = Veličina; INDEX < Položaj; INDEX++) uređaj_VALUE.zapisivanje_Memorija(odredište_adresa + INDEX, 0);
-        for (int INDEX = 0; INDEX < 길이; INDEX++) uređaj_VALUE.zapisivanje_Memorija(odredište_adresa + Položaj + INDEX, uređaj_VALUE.기억읽기(podaci_adresa + INDEX));
-        Datoteka_položaj[기술] = Položaj + 길이;
-        if (Položaj + 길이 > Veličina) Memorija_datotečni_sustav.promijeniti_veličinu_Popis[Datoteka] = Položaj + 길이;
-        return 길이;
+        for (int INDEX = 0; INDEX < duljina; INDEX++) uređaj_VALUE.zapisivanje_Memorija(odredište_adresa + Položaj + INDEX, uređaj_VALUE.기억읽기(podaci_adresa + INDEX));
+        Datoteka_položaj[기술] = Položaj + duljina;
+        if (Položaj + duljina > Veličina) Memorija_datotečni_sustav.promijeniti_veličinu_Popis[Datoteka] = Položaj + duljina;
+        return duljina;
     }
     static int tražiti_Datoteka(int 서술자, int pomak_VALUE, int akcija_korijen) {
         int 기술 = 기술찾기(서술자);
@@ -161,21 +161,21 @@ public final class 파일서술자관리 {
         return 새서술자;
     }
     static int ukloniti_Datoteka_unos_naziv(int naziv_adresa) {
-        int 길이 = 경로읽기(naziv_adresa);
-        if (길이 < 0) return 길이;
-        int Datoteka = Memorija_datotečni_sustav.FIND_unos(put_naziv, 길이);
+        int duljina = 경로읽기(naziv_adresa);
+        if (duljina < 0) return duljina;
+        int Datoteka = Memorija_datotečni_sustav.FIND_unos(put_naziv, duljina);
         if (Datoteka < 0) return Datoteka;
         Memorija_datotečni_sustav.이름들[Datoteka * 64] = 0;
         return 0;
     }
-    static int 파일길이정하기(int 서술자, int 길이) {
+    static int 파일길이정하기(int 서술자, int duljina) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        if (종류[기술] != 2 || (otvoreno_Postavke[기술] & 3) == 0 || 길이 < 0) return -22;
-        if (길이 > Memorija_datotečni_sustav.최대크기) return -27;
+        if (종류[기술] != 2 || (otvoreno_Postavke[기술] & 3) == 0 || duljina < 0) return -22;
+        if (duljina > Memorija_datotečni_sustav.최대크기) return -27;
         int Datoteka = cilj[기술], adresa = uređaj_VALUE.Datoteka_Memorija() + Datoteka * Memorija_datotečni_sustav.최대크기;
-        for (int INDEX = Memorija_datotečni_sustav.promijeniti_veličinu_Popis[Datoteka]; INDEX < 길이; INDEX++) uređaj_VALUE.zapisivanje_Memorija(adresa + INDEX, 0);
-        Memorija_datotečni_sustav.promijeniti_veličinu_Popis[Datoteka] = 길이;
+        for (int INDEX = Memorija_datotečni_sustav.promijeniti_veličinu_Popis[Datoteka]; INDEX < duljina; INDEX++) uređaj_VALUE.zapisivanje_Memorija(adresa + INDEX, 0);
+        Memorija_datotečni_sustav.promijeniti_veličinu_Popis[Datoteka] = duljina;
         return 0;
     }
     static int 파일상태읽기(int 서술자, int adresa) {
@@ -223,15 +223,15 @@ public final class 파일서술자관리 {
         return uređaj_VALUE.기억읽기(adresa) << 24 | uređaj_VALUE.기억읽기(adresa + 1) << 16
             | uređaj_VALUE.기억읽기(adresa + 2) << 8 | uređaj_VALUE.기억읽기(adresa + 3);
     }
-    static int 주소검사(int adresa, int 길이) {
-        if (길이 < 16) return -22;
+    static int 주소검사(int adresa, int duljina) {
+        if (duljina < 16) return -22;
         if (!실행관리.isječak(adresa, 16)) return -14;
         return 실행관리.짧은수(adresa) == 2 ? 0 : -97;
     }
-    static int BIND_adresa(int 서술자, int adresa, int 길이) {
+    static int BIND_adresa(int 서술자, int adresa, int duljina) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        int REZULTAT = 주소검사(adresa, 길이);
+        int REZULTAT = 주소검사(adresa, duljina);
         if (REZULTAT < 0) return REZULTAT;
         if (mreža_ustroj[기술] != 0) return -22;
         int mrežni_ID = adresa_32(adresa + 4);
@@ -250,25 +250,25 @@ public final class 파일서술자관리 {
         return 0;
     }
     // sendto/recvfrom의 마지막 두 인자는 8바이트 zahtjev 구조체로 전달한다.
-    static int slati_datogram_podaci(int 서술자, int podaci_adresa, int 길이, int Postavke, int 요청주소) {
+    static int slati_datogram_podaci(int 서술자, int podaci_adresa, int duljina, int Postavke, int 요청주소) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
         if (Postavke != 0) return -95;
-        if (길이 < 0 || 길이 > 1024) return -90;
-        if (길이 != 0 && !실행관리.isječak(podaci_adresa, 길이)) return -14;
+        if (duljina < 0 || duljina > 1024) return -90;
+        if (duljina != 0 && !실행관리.isječak(podaci_adresa, duljina)) return -14;
         if (!실행관리.isječak(요청주소, 8)) return -14;
-        int adresa = 실행관리.수(요청주소);
-        int REZULTAT = 주소검사(adresa, 실행관리.수(요청주소 + 4));
+        int adresa = 실행관리.broj(요청주소);
+        int REZULTAT = 주소검사(adresa, 실행관리.broj(요청주소 + 4));
         if (REZULTAT < 0) return REZULTAT;
         int broj_priključka = uređaj_VALUE.기억읽기(adresa + 2) << 8 | uređaj_VALUE.기억읽기(adresa + 3);
         if (broj_priključka == 0) return -22;
         REZULTAT = Automatski_način_rada_BIND(기술);
         if (REZULTAT < 0) return REZULTAT;
-        for (int INDEX = 0; INDEX < 길이; INDEX++) Prijenos_podaci_a0b6d4e1[INDEX] = uređaj_VALUE.기억읽기(podaci_adresa + INDEX);
-        return mreža_hrpa.slati(mreža_ustroj[기술], adresa_32(adresa + 4), broj_priključka, Prijenos_podaci_a0b6d4e1, 길이);
+        for (int INDEX = 0; INDEX < duljina; INDEX++) Prijenos_podaci_a0b6d4e1[INDEX] = uređaj_VALUE.기억읽기(podaci_adresa + INDEX);
+        return mreža_hrpa.slati(mreža_ustroj[기술], adresa_32(adresa + 4), broj_priključka, Prijenos_podaci_a0b6d4e1, duljina);
     }
-    static void zapisivanje_adresa(int adresa, int 길이, int mrežni_ID, int broj_priključka) {
-        for (int INDEX = 0; INDEX < 길이 && INDEX < 16; INDEX++) {
+    static void zapisivanje_adresa(int adresa, int duljina, int mrežni_ID, int broj_priključka) {
+        for (int INDEX = 0; INDEX < duljina && INDEX < 16; INDEX++) {
             int VALUE = 0;
             if (INDEX == 0) VALUE = 2;
             if (INDEX == 2) VALUE = broj_priključka >>> 8;
@@ -277,36 +277,36 @@ public final class 파일서술자관리 {
             uređaj_VALUE.zapisivanje_Memorija(adresa + INDEX, VALUE & 255);
         }
     }
-    static int primiti_datogram_podaci(int 서술자, int podaci_adresa, int 길이, int Postavke, int 요청주소) {
+    static int primiti_datogram_podaci(int 서술자, int podaci_adresa, int duljina, int Postavke, int 요청주소) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
         if ((Postavke & ~64) != 0) return -95;
-        if (길이 < 0) return -22;
-        if (길이 != 0 && !실행관리.isječak(podaci_adresa, 길이)) return -14;
+        if (duljina < 0) return -22;
+        if (duljina != 0 && !실행관리.isječak(podaci_adresa, duljina)) return -14;
         int adresa = 0, 주소길이주소 = 0, 주소길이 = 0;
         if (요청주소 != 0) {
             if (!실행관리.isječak(요청주소, 8)) return -14;
-            adresa = 실행관리.수(요청주소); 주소길이주소 = 실행관리.수(요청주소 + 4);
+            adresa = 실행관리.broj(요청주소); 주소길이주소 = 실행관리.broj(요청주소 + 4);
             if (adresa != 0) {
                 if (!실행관리.isječak(주소길이주소, 4)) return -14;
-                주소길이 = 실행관리.수(주소길이주소);
+                주소길이 = 실행관리.broj(주소길이주소);
                 if (주소길이 < 0) return -22;
                 if (!실행관리.isječak(adresa, 주소길이 < 16 ? 주소길이 : 16)) return -14;
             }
         }
         int REZULTAT = Automatski_način_rada_BIND(기술);
         if (REZULTAT < 0) return REZULTAT;
-        int Pokreni = uređaj_VALUE.밀리초();
+        int Pokreni = uređaj_VALUE.milisekunda();
         while (true) {
             REZULTAT = mreža_hrpa.primiti(mreža_ustroj[기술], Prijenos_podaci_a0b6d4e1, 1024, 0);
             if (REZULTAT != -11) break;
             if ((Postavke & 64) != 0 || (otvoreno_Postavke[기술] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[기술] > 0 && uređaj_VALUE.밀리초() - Pokreni >= 수신대기밀리초[기술]) return -11;
+            if (수신대기밀리초[기술] > 0 && uređaj_VALUE.milisekunda() - Pokreni >= 수신대기밀리초[기술]) return -11;
             if (uređaj_VALUE.사용자남은밀리초() <= 10) return -11;
             uređaj_VALUE.잠시양보();
         }
         if (REZULTAT < 0) return REZULTAT;
-        if (REZULTAT > 길이) REZULTAT = 길이;
+        if (REZULTAT > duljina) REZULTAT = duljina;
         for (int INDEX = 0; INDEX < REZULTAT; INDEX++) uređaj_VALUE.zapisivanje_Memorija(podaci_adresa + INDEX, Prijenos_podaci_a0b6d4e1[INDEX]);
         if (adresa != 0) {
             zapisivanje_adresa(adresa, 주소길이, mreža_hrpa.ravnopravan_član_adresa(mreža_ustroj[기술]), mreža_hrpa.ravnopravan_član_broj_priključka(mreža_ustroj[기술]));
@@ -318,19 +318,19 @@ public final class 파일서술자관리 {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
         if (!실행관리.isječak(길이주소, 4)) return -14;
-        int 길이 = 실행관리.수(길이주소);
-        if (길이 < 0) return -22;
-        if (!실행관리.isječak(adresa, 길이 < 16 ? 길이 : 16)) return -14;
+        int duljina = 실행관리.broj(길이주소);
+        if (duljina < 0) return -22;
+        if (!실행관리.isječak(adresa, duljina < 16 ? duljina : 16)) return -14;
         int 칸 = mreža_hrpa.INDEX(mreža_ustroj[기술]);
-        zapisivanje_adresa(adresa, 길이, cilj[기술], 칸 < 0 ? 0 : mreža_hrpa.접속번호들[칸]);
+        zapisivanje_adresa(adresa, duljina, cilj[기술], 칸 < 0 ? 0 : mreža_hrpa.접속번호들[칸]);
         실행관리.수쓰기(길이주소, 16);
         return 0;
     }
-    static int skup_primiti_TIMEOUT(int 서술자, int 밀리초) {
+    static int skup_primiti_TIMEOUT(int 서술자, int milisekunda) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[기술] = 밀리초;
+        if (milisekunda < 0 || milisekunda > 2000) return -22;
+        수신대기밀리초[기술] = milisekunda;
         return 0;
     }
 }

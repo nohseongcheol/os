@@ -7,7 +7,7 @@ public final class 명령해석기 {
     static boolean 앞줄;
     static void 원바이트(int xëyma) { 보드.직렬쓰기(xëyma); }
     static int 줄읽기() { return buum_defarkat.읽기(); }
-    static boolean 나누기(int tolluwaay) {
+    static boolean màndargay_xaajale_bu_rëy(int tolluwaay) {
         int 위치 = 0, 끝 = 0; 토큰수 = 0;
         while (위치 < tolluwaay) {
             while (위치 < tolluwaay && (buum[위치] == 32 || buum[위치] == 9)) 위치++;
@@ -48,7 +48,7 @@ public final class 명령해석기 {
         }
         return 0;
     }
-    static void njumte(int àlluwa_tur) { 결과 = 1; 단말.biir("njumte "); 단말.수(àlluwa_tur); 단말.문자(10); }
+    static void njumte(int àlluwa_tur) { 결과 = 1; 단말.biir("njumte "); 단말.lim(àlluwa_tur); 단말.문자(10); }
     static void wonin_xëyma() {
         if (토큰수 != 2) { 단말.biir("사용법: cat bara_denc\n"); return; }
         int 결과 = Yoonu_jëmale(1); if (결과 < 0) { njumte(결과); return; }
@@ -75,7 +75,7 @@ public final class 명령해석기 {
         for (int wërngël_àlluwa_tur = 0; wërngël_àlluwa_tur < soppi_tur_diir; wërngël_àlluwa_tur++) fatlekookaay_Fisiye_yi.Yoonu_jëmale_okte(wërngël_àlluwa_tur, soppi_tur[wërngël_àlluwa_tur]);
         int bara_denc = fatlekookaay_Fisiye_yi.sos(577); if (bara_denc < 0) { njumte(bara_denc); return; }
         for (int wërngël_àlluwa_tur = 0; wërngël_àlluwa_tur < tolluwaay; wërngël_àlluwa_tur++) fatlekookaay_Fisiye_yi.biir(bara_denc, 편집내용[wërngël_àlluwa_tur]);
-        fatlekookaay_Fisiye_yi.Tej(bara_denc); 단말.biir("SAVED "); 단말.수(tolluwaay); 단말.biir("okte_xëyma(주기억 bara_denc)\n");
+        fatlekookaay_Fisiye_yi.Tej(bara_denc); 단말.biir("SAVED "); 단말.lim(tolluwaay); 단말.biir("okte_xëyma(주기억 bara_denc)\n");
     }
     static int 십육(int xëyma) {
         if (xëyma >= '0' && xëyma <= '9') return xëyma - '0';
@@ -88,7 +88,7 @@ public final class 명령해석기 {
         int 결과 = Yoonu_jëmale(1); if (결과 < 0) { njumte(결과); return; }
         if (!넣기) {
             int bara_denc = fatlekookaay_Fisiye_yi.sos(0); if (bara_denc < 0) { njumte(bara_denc); return; }
-            단말.biir("HEX BEGIN "); 단말.수(fatlekookaay_Fisiye_yi.tolluwaay(bara_denc)); 단말.문자(10);
+            단말.biir("HEX BEGIN "); 단말.lim(fatlekookaay_Fisiye_yi.tolluwaay(bara_denc)); 단말.문자(10);
             int 항목수 = 0;
             while (true) {
                 int xëyma = fatlekookaay_Fisiye_yi.읽기(bara_denc); if (xëyma < 0 || xëyma == 256) break;
@@ -119,7 +119,7 @@ public final class 명령해석기 {
         for (int wërngël_àlluwa_tur = 0; wërngël_àlluwa_tur < soppi_tur_diir; wërngël_àlluwa_tur++) fatlekookaay_Fisiye_yi.Yoonu_jëmale_okte(wërngël_àlluwa_tur, soppi_tur[wërngël_àlluwa_tur]);
         int bara_denc = fatlekookaay_Fisiye_yi.sos(577); if (bara_denc < 0) { njumte(bara_denc); return; }
         for (int wërngël_àlluwa_tur = 0; wërngël_àlluwa_tur < tolluwaay; wërngël_àlluwa_tur++) fatlekookaay_Fisiye_yi.biir(bara_denc, 편집내용[wërngël_àlluwa_tur]);
-        fatlekookaay_Fisiye_yi.Tej(bara_denc); 단말.biir("LOADED "); 단말.수(tolluwaay); 단말.biir("okte_xëyma(주기억 bara_denc)\n");
+        fatlekookaay_Fisiye_yi.Tej(bara_denc); 단말.biir("LOADED "); 단말.lim(tolluwaay); 단말.biir("okte_xëyma(주기억 bara_denc)\n");
     }
     static int Jumtukaay_yi(int àlluwa_tur) {
         return jumtukaay_dugal_xabaar(àlluwa_tur, 1);
@@ -175,9 +175,9 @@ public final class 명령해석기 {
             if (kotu_araf >= 0xd800 && kotu_araf <= 0xdbff && wërngël_àlluwa_tur + 1 < Këmb_xëyma.length()) kotu_araf = 0x10000 + ((kotu_araf - 0xd800) << 10) + Këmb_xëyma.charAt(++wërngël_àlluwa_tur) - 0xdc00;
             if (kotu_araf < 128) SMS_okte(bara_denc, kotu_araf);
             else {
-                int 수 = kotu_araf < 2048 ? 2 : kotu_araf < 65536 ? 3 : 4;
-                SMS_okte(bara_denc, (수 == 2 ? 0xc0 : 수 == 3 ? 0xe0 : 0xf0) | (kotu_araf >> (6 * (수 - 1))));
-                for (int 항목수 = 수 - 1; 항목수 > 0; 항목수--) SMS_okte(bara_denc, 0x80 | ((kotu_araf >> (6 * (항목수 - 1))) & 63));
+                int lim = kotu_araf < 2048 ? 2 : kotu_araf < 65536 ? 3 : 4;
+                SMS_okte(bara_denc, (lim == 2 ? 0xc0 : lim == 3 ? 0xe0 : 0xf0) | (kotu_araf >> (6 * (lim - 1))));
+                for (int 항목수 = lim - 1; 항목수 > 0; 항목수--) SMS_okte(bara_denc, 0x80 | ((kotu_araf >> (6 * (항목수 - 1))) & 63));
             }
         }
         fatlekookaay_Fisiye_yi.Tej(bara_denc);
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.biir("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.biir("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.biir("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.biir("모서리 + 왼쪽 버튼 randal_xëyma: 터미널 tolluwaay soppi_xëyma_16f64fe4; terminal size: Jen_xëyma/Dënk_xëyma\n");
+        단말.biir("모서리 + čammɔːɲ 버튼 randal_xëyma: 터미널 tolluwaay soppi_xëyma_16f64fe4; terminal size: Jen_xëyma/Dënk_xëyma\n");
         단말.biir("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.biir("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.biir("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -305,13 +305,13 @@ public final class 명령해석기 {
         else if (같음(0, "clear")) 단말.biir("\u001b[2J\u001b[H");
         else if (같음(0, "javac") || 같음(0, "java") || 같음(0, "python") || 같음(0, "pip")) {
             int 처리값 = 같음(0, "pip") ? 파이썬꾸러미() : Jumtukaay_yi(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
-            if (처리값 != -1005 && !Wëreef_tëgg_waxin.연결중) { 단말.biir("exit "); 단말.수(처리값); 단말.문자(10); }
+            if (처리값 != -1005 && !Wëreef_tëgg_waxin.연결중) { 단말.biir("exit "); 단말.lim(처리값); 단말.문자(10); }
         }
         else if (같음(0, "vi")) { int 처리값 = Jumtukaay_yi(13); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
-        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = Jumtukaay_yi(15); 결과 = 처리값 < 0 ? 126 : 처리값; if (!Wëreef_tëgg_waxin.연결중) { 단말.biir("exit "); 단말.수(처리값); 단말.문자(10); } }
-        else if (같음(0, "jaot")) { int 처리값 = Jumtukaay_yi(16); 결과 = 처리값 < 0 ? 126 : 처리값; if (!Wëreef_tëgg_waxin.연결중) { 단말.biir("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = Jumtukaay_yi(15); 결과 = 처리값 < 0 ? 126 : 처리값; if (!Wëreef_tëgg_waxin.연결중) { 단말.biir("exit "); 단말.lim(처리값); 단말.문자(10); } }
+        else if (같음(0, "jaot")) { int 처리값 = Jumtukaay_yi(16); 결과 = 처리값 < 0 ? 126 : 처리값; if (!Wëreef_tëgg_waxin.연결중) { 단말.biir("exit "); 단말.lim(처리값); 단말.문자(10); } }
         else if (같음(0, "terminal")) {
-            if (같음(1, "size")) { int tolluwaay = 보드.터미널(13); 단말.biir("TERMINAL SIZE "); 단말.수(tolluwaay & 65535); 단말.문자('x'); 단말.수(tolluwaay >>> 16); 단말.문자(10); }
+            if (같음(1, "size")) { int tolluwaay = 보드.터미널(13); 단말.biir("TERMINAL SIZE "); 단말.lim(tolluwaay & 65535); 단말.문자('x'); 단말.lim(tolluwaay >>> 16); 단말.문자(10); }
             else 터미널(false);
         }
         else if (같음(0, "gui") || 같음(0, "v")) { 보드.터미널(9); Biro.def_ndigel(); }
@@ -322,7 +322,7 @@ public final class 명령해석기 {
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = 보드.daw_kiy_jariñoo_internet_jëfekaay(0); if (처리값 == 0) 단말.biir("ELF DEMO PASS\n"); else njumte(처리값);
         }
-        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? jumtukaay_dugal_xabaar(-2, 2) : Jumtukaay_yi(-1); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !Wëreef_tëgg_waxin.연결중) { 단말.biir("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? jumtukaay_dugal_xabaar(-2, 2) : Jumtukaay_yi(-1); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !Wëreef_tëgg_waxin.연결중) { 단말.biir("exit "); 단말.lim(처리값); 단말.문자(10); } }
         else if (같음(0, "n") || (같음(0, "net") && 같음(1, "test"))) xoox.통신시험();
         else if (같음(0, "ftpd")) {
             if (같음(1, "start")) { int 처리값 = 보드.bara_denc_toxal_cër(1); if (처리값 < 0) njumte(처리값); else { 단말.biir("FTP listening "); kureel_jumtukaay.biir_dëkkuwaay(보드.mbaal_nekkin(0,0)); 단말.biir(":21 (SLIP / anonymous / RAM)\n"); } }
@@ -339,8 +339,8 @@ public final class 명령해석기 {
             int dayo_xëyma = 실행형식();
             if (dayo_xëyma == 1 || dayo_xëyma == 2) {
                 int 처리값 = jumtukaay_dugal_xabaar(dayo_xëyma == 1 ? -1 : 14, 0); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
-                if (처리값 != -1005 && !Wëreef_tëgg_waxin.연결중) { 단말.biir("exit "); 단말.수(처리값); 단말.문자(10); }
-            } else if (dayo_xëyma == 0) { 결과 = 126; 단말.biir("실행할 수 없습니다: ELF 또는 JAR 머리부가 필요합니다\n"); }
+                if (처리값 != -1005 && !Wëreef_tëgg_waxin.연결중) { 단말.biir("exit "); 단말.lim(처리값); 단말.문자(10); }
+            } else if (dayo_xëyma == 0) { 결과 = 126; 단말.biir("실행할 lim 없습니다: ELF 또는 JAR 머리부가 필요합니다\n"); }
             else { 결과 = 127; 단말.biir("Unknown command. help: commands\n"); }
         }
     }

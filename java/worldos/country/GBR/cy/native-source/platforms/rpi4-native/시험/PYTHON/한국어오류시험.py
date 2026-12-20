@@ -7,7 +7,7 @@ try:
         raise AssertionError("비어 있는 전문 대기에서 예외가 필요합니다.")
     except system_gwall as Gwall:
         assert Gwall.INDEX == 다시시도오류
-        assert Gwall.설명 == "system_weithredu 작업에 실패했습니다."
+        assert Gwall.Disgrifiad == "system_weithredu 작업에 실패했습니다."
         Allbwn("Cymraeg 전문 eithriad dilysu")
 finally:
     cau_Rhwydwaith(종단)

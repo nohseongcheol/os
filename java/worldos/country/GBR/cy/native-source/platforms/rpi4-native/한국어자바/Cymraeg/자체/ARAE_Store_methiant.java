@@ -4,6 +4,6 @@ package Cymraeg.자체;
 /** 한국어로 선언·던지기·잡기를 할 수 있는 ARAE_Store_methiant. */
 public class ARAE_Store_methiant extends java.lang.ArrayStoreException {
     public ARAE_Store_methiant() { super(); }
-    public ARAE_Store_methiant(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public ARAE_Store_methiant(String Disgrifiad) { super(Disgrifiad); }
+    public String Disgrifiad() { return getMessage(); }
 }

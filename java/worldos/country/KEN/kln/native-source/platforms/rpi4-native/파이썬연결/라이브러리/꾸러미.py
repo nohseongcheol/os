@@ -42,9 +42,9 @@ class 수신흐름:
         자신.남은자료 = b""
         자신.시작 = 운영체제.ticks_ms()
 
-    def 정확히읽기(자신, 길이):
+    def 정확히읽기(자신, koindo):
         자료 = bytearray()
-        while len(자료) < 길이:
+        while len(자료) < koindo:
             if 운영체제.ticks_ms() - 자신.시작 > 90000:
                 raise ValueError("꾸러미 중계 응답 시간 초과")
             if not 자신.남은자료:
@@ -57,14 +57,14 @@ class 수신흐름:
                     continue
                 if not 자신.남은자료:
                     raise ValueError("꾸러미 전송이 중간에 끝났습니다.")
-            개수 = min(길이 - len(자료), len(자신.남은자료))
+            개수 = min(koindo - len(자료), len(자신.남은자료))
             자료.extend(자신.남은자료[:개수])
             자신.남은자료 = 자신.남은자료[개수:]
             운영체제.sleep_ms(0)
         return bytes(자료)
 
 
-def 내려받기(요청, 접속번호):
+def downloaden(요청, 접속번호):
     if len(요청) > 96 or any(글자 not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-=" for 글자 in 요청):
         raise ValueError("사용법: pip install 이름 또는 이름==버전")
     종단 = 운영체제.tcp_open()
@@ -95,10 +95,10 @@ def 내려받기(요청, 접속번호):
         머리 = 흐름.정확히읽기(8)
         if 머리[:4] != b"JKP1":
             raise ValueError("꾸러미 전송 규약 불일치")
-        길이 = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
-        if 길이 > 8192:
+        koindo = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
+        if koindo > 8192:
             raise ValueError("꾸러미 명세가 너무 큽니다.")
-        명세 = json.loads(흐름.정확히읽기(길이).decode())
+        명세 = json.loads(흐름.정확히읽기(koindo).decode())
         if "error" in 명세:
             raise ValueError(명세["error"])
         if not 1 <= len(명세["files"]) <= 16:
@@ -109,7 +109,7 @@ def 내려받기(요청, 접속번호):
         for 항목 in 명세["files"]:
             경로 = 경로검사(항목["path"])
             if 경로 in 파일들 or not 0 <= 항목["size"] <= 16384:
-                raise ValueError("중복 경로 또는 파일 크기 초과")
+                raise ValueError("중복 경로 또는 파일 Ootindo 초과")
             자료 = 흐름.정확히읽기(항목["size"])
             if 지문(자료) != 항목["sha256"]:
                 raise ValueError("꾸러미 파일 SHA-256 불일치")
@@ -123,8 +123,8 @@ def 내려받기(요청, 접속번호):
 
 
 def 설치(요청, 접속번호):
-    print("꾸러미 내려받기:", 요청)
-    명세, 파일들 = 내려받기(요청, 접속번호)
+    print("꾸러미 downloaden:", 요청)
+    명세, 파일들 = downloaden(요청, 접속번호)
     목록 = 목록읽기()
     이름 = 명세["name"]
     if 이름 in 목록:
@@ -141,7 +141,7 @@ def 설치(요청, 접속번호):
     목록[이름] = {"version": 명세["version"], "files": {경로: 지문(자료) for 경로, 자료 in 파일들.items()}}
     새목록 = json.dumps(목록).encode()
     if len(새목록) > 16384:
-        raise ValueError("꾸러미 목록 크기 초과")
+        raise ValueError("꾸러미 목록 Ootindo 초과")
     이전목록 = 운영체제.read(목록경로) if 운영체제.path_kind(목록경로) else None
     만든파일 = []
     만든폴더 = []

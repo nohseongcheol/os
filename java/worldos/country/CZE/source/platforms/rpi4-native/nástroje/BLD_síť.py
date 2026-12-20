@@ -24,7 +24,7 @@ def Create_síť(kořen_cesta, C_kompilátor, Archiv_nástroj, konfigurace_BITS,
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(výstup)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        Provést_příkaz([Archiv_nástroj, 'rcs', 새라이브러리] + cíl_Files)
-        새라이브러리.replace(knihovna)
+        Nová_knihovna=Path(임시경로)/'libnetwork.a'
+        Provést_příkaz([Archiv_nástroj, 'rcs', Nová_knihovna] + cíl_Files)
+        Nová_knihovna.replace(knihovna)
     return knihovna

@@ -38,5 +38,203 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Atô",
+      "오류": "Seunalah",
+      "크기": "Rayek",
+      "파일": "Beureukah",
+      "도구": "Alat",
+      "취소": "Pubateue",
+      "파일명": "Nan_beureukah",
+      "값": "Nilai",
+      "둘": "duwa",
+      "설명": "Keutrangan",
+      "암호": "Lageuem_tamöng",
+      "언어": "bahsa",
+      "왼쪽": "wie",
+      "하나": "sa",
+      "높이": "malam",
+      "이유": "seubab",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_bahsa",
+      "닫기": "Tôp",
+      "도움말": "Beunantu",
+      "저장": "Keubah"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Nilai",
+      "mw/redirect-value"
+    ],
+    "높이": [
+      "malam",
+      "wikt-native/Acehnese"
+    ],
+    "닫기": [
+      "Tôp",
+      "commonvoice/ace/pages/profile/info.ftl#profile-close"
+    ],
+    "도구": [
+      "Alat",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "Beunantu",
+      "commonvoice/ace/pages/common.ftl#help"
+    ],
+    "둘": [
+      "duwa",
+      "wikt/two",
+      {
+        "entry_language": "Acehnese",
+        "form": "*dua",
+        "language": "cmc-pro",
+        "relation": "inherited"
+      }
+    ],
+    "설명": [
+      "Keutrangan",
+      "mw/listfiles_description"
+    ],
+    "암호": [
+      "Lageuem tamöng",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "bahsa",
+      "wd/Q34770"
+    ],
+    "왼쪽": [
+      "wie",
+      "wikt/left"
+    ],
+    "이유": [
+      "seubab",
+      "wikt-native/Acehnese",
+      {
+        "entry_language": "Acehnese",
+        "form": "sebab",
+        "language": "ms-cla",
+        "relation": "derived"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Keubah",
+      "commonvoice/ace/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "sa",
+      "wikt/one",
+      {
+        "entry_language": "Acehnese",
+        "form": "*sa",
+        "language": "cmc-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Acehnese/malam": {
+      "url": "https://en.wiktionary.org/wiki/malam#Acehnese",
+      "language": "ace"
+    },
+    "commonvoice/ace/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ace/pages/profile/info.ftl"
+    },
+    "commonvoice/ace/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ace/pages/common.ftl"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt-native/Acehnese/seubab": {
+      "url": "https://en.wiktionary.org/wiki/seubab#Acehnese",
+      "language": "ace"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/ace/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ace/pages/profile/info.ftl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_bahsa",
+      "subject_role": "언어",
+      "attestation": [
+        "bahsa",
+        "wd/Q34770"
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        }
+      }
+    }
   }
 }

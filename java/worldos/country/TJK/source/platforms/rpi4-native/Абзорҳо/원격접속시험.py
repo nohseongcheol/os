@@ -59,46 +59,46 @@ def порча():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            Муҳит = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def эмин_восит(парол_қимат, дастур_қимат, 추가=()):
-                환경['JKOROS_TEST_PASSWORD']=парол_қимат
+                Муҳит['JKOROS_TEST_PASSWORD']=парол_қимат
                 인수=['ssh','-v']+list(추가)+['-p',str(восит_порт),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',дастур_қимат]
-                결과=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
-                return 결과
-            결과=эмин_восит('!' + Танзимот['ssh_password'], 'echo SHOULD_NOT_RUN')
-            (출력/'ssh-rejected.log').write_bytes(결과.stderr)
-            assert 결과.returncode!=0 and b'Permission denied' in 결과.stderr and b'SHOULD_NOT_RUN' not in сабт_кардан_сабт, 결과.stderr
+                натиҷа=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                                    env=Муҳит,start_new_session=True,timeout=50)
+                return натиҷа
+            натиҷа=эмин_восит('!' + Танзимот['ssh_password'], 'echo SHOULD_NOT_RUN')
+            (출력/'ssh-rejected.log').write_bytes(натиҷа.stderr)
+            assert натиҷа.returncode!=0 and b'Permission denied' in натиҷа.stderr and b'SHOULD_NOT_RUN' not in сабт_кардан_сабт, натиҷа.stderr
             гузориш_қимат['checks'].append('SSH incorrect password rejected')
             time.sleep(.5)
-            결과=эмин_восит(Танзимот['ssh_password'], 'echo SSH_NATIVE_PASS')
-            (출력/'ssh.log').write_bytes(결과.stderr)
-            (출력/'ssh-output.txt').write_bytes(결과.stdout)
-            assert 결과.returncode==0 and b'SSH_NATIVE_PASS' in 결과.stdout, (결과.returncode,결과.stdout,결과.stderr)
+            натиҷа=эмин_восит(Танзимот['ssh_password'], 'echo SSH_NATIVE_PASS')
+            (출력/'ssh.log').write_bytes(натиҷа.stderr)
+            (출력/'ssh-output.txt').write_bytes(натиҷа.stdout)
+            assert натиҷа.returncode==0 and b'SSH_NATIVE_PASS' in натиҷа.stdout, (натиҷа.returncode,натиҷа.stdout,натиҷа.stderr)
             гузориш_қимат['checks'].append('OpenSSH password authentication and native shell exec')
-            assert b'cipher: aes128-ctr MAC: hmac-sha2-256' in 결과.stderr, 결과.stderr
+            assert b'cipher: aes128-ctr MAC: hmac-sha2-256' in натиҷа.stderr, натиҷа.stderr
             гузориш_қимат['checks'].append('Negotiated allowlisted AES-CTR / HMAC-SHA256')
             print('SSH authentication / exec PASS',flush=True)
             time.sleep(.3)
-            결과=эмин_восит(Танзимот['ssh_password'], 'cd /example/java; java 출력예제; cd /')
-            assert 결과.returncode==0 and 'JAVA 출력: 안녕하세요 😀'.encode() in 결과.stdout,결과.stdout
+            натиҷа=эмин_восит(Танзимот['ssh_password'], 'cd /example/java; java 출력예제; cd /')
+            assert натиҷа.returncode==0 and 'JAVA 출력: 안녕하세요 😀'.encode() in натиҷа.stdout,натиҷа.stdout
             гузориш_қимат['checks'].append('SSH executes EL0 Java example with UTF-8 output')
             time.sleep(.3)
-            결과=эмин_восит(Танзимот['ssh_password'], 'missing_remote_command')
-            assert 결과.returncode==127,결과.returncode
+            натиҷа=эмин_восит(Танзимот['ssh_password'], 'missing_remote_command')
+            assert натиҷа.returncode==127,натиҷа.returncode
             гузориш_қимат['checks'].append('SSH nonzero command exit status')
             time.sleep(.3)
-            결과=эмин_восит(Танзимот['ssh_password'], 'cat /example/java/창예제.java', ('-o', 'RekeyLimit=1K'))
-            (출력/'ssh-rekey.log').write_bytes(결과.stderr)
-            assert 결과.returncode==0 and 'class 창예제'.encode() in 결과.stdout, (결과.returncode,결과.stdout,결과.stderr)
-            assert 결과.stderr.count(b'SSH2_MSG_NEWKEYS received')>=2, 결과.stderr
+            натиҷа=эмин_восит(Танзимот['ssh_password'], 'cat /example/java/창예제.java', ('-o', 'RekeyLimit=1K'))
+            (출력/'ssh-rekey.log').write_bytes(натиҷа.stderr)
+            assert натиҷа.returncode==0 and 'class 창예제'.encode() in натиҷа.stdout, (натиҷа.returncode,натиҷа.stdout,натиҷа.stderr)
+            assert натиҷа.stderr.count(b'SSH2_MSG_NEWKEYS received')>=2, натиҷа.stderr
             гузориш_қимат['checks'].append('OpenSSH rekey during native command output')
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(восит_порт),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            интерактивӣ_сессия=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            интерактивӣ_сессия=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=Муҳит,start_new_session=True,bufsize=0)
             대화기록=bytearray();интихоб_қимат=selectors.DefaultSelector();интихоб_қимат.register(интерактивӣ_сессия.stdout,selectors.EVENT_READ)
             def 대화읽기(намоиш_додан_қимат):
                 마감=time.monotonic()+30
@@ -139,22 +139,22 @@ def порча():
             гузориш_қимат['checks'].append('VNC incorrect password rejected')
             ПАЙВАСТ,вазъият_қимат=화면인증(Танзимот['vnc_password']);assert вазъият_қимат==0
             with ПАЙВАСТ:
-                ПАЙВАСТ.sendall(b'\x01');초기=정확히(ПАЙВАСТ,24);너비,높이=struct.unpack('!HH',초기[:4]);Ном=정확히(ПАЙВАСТ,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Ном
-                def 화면(증분=0):
-                    ПАЙВАСТ.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(ПАЙВАСТ,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    нақша_қимат=bytearray(너비*높이*4)
+                ПАЙВАСТ.sendall(b'\x01');초기=정확히(ПАЙВАСТ,24);бар,баландӣ=struct.unpack('!HH',초기[:4]);Ном=정확히(ПАЙВАСТ,struct.unpack('!I',초기[20:24])[0])
+                assert (бар,баландӣ)==(640,480) and b'jkoros native'==Ном
+                def экран(증분=0):
+                    ПАЙВАСТ.sendall(struct.pack('!BBHHHH',3,증분,0,0,бар,баландӣ));머리=정확히(ПАЙВАСТ,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    нақша_қимат=bytearray(бар*баландӣ*4)
                     for _ in range(수):
-                        координатаи_х,세로좌표,영역너비,영역높이,сабк_ҳолат=struct.unpack('!HHHHi',정확히(ПАЙВАСТ,12));assert сабк_ҳолат==0 and координатаи_х+영역너비<=너비 and 세로좌표+영역높이<=높이
+                        координатаи_х,세로좌표,영역너비,영역높이,сабк_ҳолат=struct.unpack('!HHHHi',정확히(ПАЙВАСТ,12));assert сабк_ҳолат==0 and координатаи_х+영역너비<=бар and 세로좌표+영역높이<=баландӣ
                         пиксел=정확히(ПАЙВАСТ,영역너비*영역높이*4);합계+=len(пиксел)
-                        for хат in range(영역높이):нақша_қимат[((세로좌표+хат)*너비+координатаи_х)*4:((세로좌표+хат)*너비+координатаи_х+영역너비)*4]=пиксел[хат*영역너비*4:(хат+1)*영역너비*4]
+                        for хат in range(영역높이):нақша_қимат[((세로좌표+хат)*бар+координатаи_х)*4:((세로좌표+хат)*бар+координатаи_х+영역너비)*4]=пиксел[хат*영역너비*4:(хат+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(нақша_қимат),'raw','BGRX').save(str(출력/'native-vnc.png'))
+                        Image.frombytes('RGB',(бар,баландӣ),bytes(нақша_қимат),'raw','BGRX').save(str(출력/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=экран();assert 수>0 and 합계==бар*баландӣ*4
                 гузориш_қимат['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=экран(1);assert 합계<бар*баландӣ*4
                 гузориш_қимат['checks'].append('RFB incremental update')
                 처음=len(сабт_кардан_сабт)
                 for аломат_қимат_068c2631 in 'echo VNC_NATIVE_PASS\r':

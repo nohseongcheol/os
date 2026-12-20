@@ -51,10 +51,10 @@ public final class 파일서술자관리 {
     // C 경로는 NUL 끝 ibhayithi_inani 문자열이다. 루트의 한 이름만 지원한다.
     static int 경로읽기(int ikheli) {
         if (!실행관리.isiqeshana(ikheli, 1)) return -14;
-        int 위치 = idivayisi_inani.기억읽기(ikheli) == '/' ? 1 : 0;
+        int Isimo = idivayisi_inani.기억읽기(ikheli) == '/' ? 1 : 0;
         for (int ubude_inani = 0; ubude_inani < 64; ubude_inani++) {
-            if (!실행관리.isiqeshana(ikheli + 위치 + ubude_inani, 1)) return -14;
-            int inani = idivayisi_inani.기억읽기(ikheli + 위치 + ubude_inani);
+            if (!실행관리.isiqeshana(ikheli + Isimo + ubude_inani, 1)) return -14;
+            int inani = idivayisi_inani.기억읽기(ikheli + Isimo + ubude_inani);
             umzila_igama[ubude_inani] = inani;
             if (inani == 0) return ubude_inani == 0 ? -2 : (inkumbulo_isistimu_yefayela.hlola_igama(umzila_igama, ubude_inani) ? ubude_inani : -22);
             if (inani == '/') return -20;
@@ -105,10 +105,10 @@ public final class 파일서술자관리 {
             }
             return 받은수;
         }
-        int Ihele = impokophelo[기술], 위치 = 파일위치[기술];
-        if (위치 >= inkumbulo_isistimu_yefayela.linganisa_Uhlu[Ihele]) return 0;
-        if (ubude_inani > inkumbulo_isistimu_yefayela.linganisa_Uhlu[Ihele] - 위치) ubude_inani = inkumbulo_isistimu_yefayela.linganisa_Uhlu[Ihele] - 위치;
-        int 원본주소 = idivayisi_inani.ifayela_inkumbulo() + Ihele * inkumbulo_isistimu_yefayela.최대크기 + 위치;
+        int Ihele = impokophelo[기술], Isimo = 파일위치[기술];
+        if (Isimo >= inkumbulo_isistimu_yefayela.linganisa_Uhlu[Ihele]) return 0;
+        if (ubude_inani > inkumbulo_isistimu_yefayela.linganisa_Uhlu[Ihele] - Isimo) ubude_inani = inkumbulo_isistimu_yefayela.linganisa_Uhlu[Ihele] - Isimo;
+        int 원본주소 = idivayisi_inani.ifayela_inkumbulo() + Ihele * inkumbulo_isistimu_yefayela.최대크기 + Isimo;
         for (int thola_inkomba = 0; thola_inkomba < ubude_inani; thola_inkomba++) idivayisi_inani.bhala_inkumbulo(imininingwane_ikheli + thola_inkomba, idivayisi_inani.기억읽기(원본주소 + thola_inkomba));
         파일위치[기술] += ubude_inani;
         return ubude_inani;
@@ -129,14 +129,14 @@ public final class 파일서술자관리 {
             return ubude_inani;
         }
         int Ihele = impokophelo[기술], Ubungako = inkumbulo_isistimu_yefayela.linganisa_Uhlu[Ihele];
-        int 위치 = (vula_Amasethingi[기술] & 이어쓰기) != 0 ? Ubungako : 파일위치[기술];
-        if (위치 >= inkumbulo_isistimu_yefayela.최대크기) return -27;
-        if (ubude_inani > inkumbulo_isistimu_yefayela.최대크기 - 위치) ubude_inani = inkumbulo_isistimu_yefayela.최대크기 - 위치;
+        int Isimo = (vula_Amasethingi[기술] & 이어쓰기) != 0 ? Ubungako : 파일위치[기술];
+        if (Isimo >= inkumbulo_isistimu_yefayela.최대크기) return -27;
+        if (ubude_inani > inkumbulo_isistimu_yefayela.최대크기 - Isimo) ubude_inani = inkumbulo_isistimu_yefayela.최대크기 - Isimo;
         int isikhumulo_ikheli = idivayisi_inani.ifayela_inkumbulo() + Ihele * inkumbulo_isistimu_yefayela.최대크기;
-        for (int thola_inkomba = Ubungako; thola_inkomba < 위치; thola_inkomba++) idivayisi_inani.bhala_inkumbulo(isikhumulo_ikheli + thola_inkomba, 0);
-        for (int thola_inkomba = 0; thola_inkomba < ubude_inani; thola_inkomba++) idivayisi_inani.bhala_inkumbulo(isikhumulo_ikheli + 위치 + thola_inkomba, idivayisi_inani.기억읽기(imininingwane_ikheli + thola_inkomba));
-        파일위치[기술] = 위치 + ubude_inani;
-        if (위치 + ubude_inani > Ubungako) inkumbulo_isistimu_yefayela.linganisa_Uhlu[Ihele] = 위치 + ubude_inani;
+        for (int thola_inkomba = Ubungako; thola_inkomba < Isimo; thola_inkomba++) idivayisi_inani.bhala_inkumbulo(isikhumulo_ikheli + thola_inkomba, 0);
+        for (int thola_inkomba = 0; thola_inkomba < ubude_inani; thola_inkomba++) idivayisi_inani.bhala_inkumbulo(isikhumulo_ikheli + Isimo + thola_inkomba, idivayisi_inani.기억읽기(imininingwane_ikheli + thola_inkomba));
+        파일위치[기술] = Isimo + ubude_inani;
+        if (Isimo + ubude_inani > Ubungako) inkumbulo_isistimu_yefayela.linganisa_Uhlu[Ihele] = Isimo + ubude_inani;
         return ubude_inani;
     }
     static int cinga_ifayela(int 서술자, int I_ofisethi_inani, int 기준) {

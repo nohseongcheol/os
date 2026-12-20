@@ -13,11 +13,11 @@ import time
 from 사용자통신시험 import 가상기계, 위치
 
 
-def 편집(기계, 이름, 내용, 저장=True):
+def 편집(기계, it, masou, 저장=True):
     시작 = len(기계.기록)
-    기계.직렬.sendall(('edit ' + 이름 + '\n').encode())
+    기계.직렬.sendall(('edit ' + it + '\n').encode())
     기계.기다림('...> ', 시작)
-    for 줄 in 내용.splitlines():
+    for 줄 in masou.splitlines():
         assert len(줄) <= 128
         시작 = len(기계.기록)
         기계.직렬.sendall((줄 + '\n').encode())
@@ -59,7 +59,7 @@ def 실행시험(종류):
         기계.명령('java Missing', ['cannot read class: -2', 'Exit: 1'])
         기계.명령('javac Missing.java', ['cannot read source: -2', 'Exit: 1'])
         기계.명령('javac Hello.class', ['expected FILE.java', 'Exit: 2'])
-        내용 = '''public class Calc {
+        masou = '''public class Calc {
  public static int fact(int n) {
   if (n <= 1) { return 1; } else { return n * fact(n - 1); }
  }
@@ -94,7 +94,7 @@ def 실행시험(종류):
   System.out.println(extra);
  }
 }'''
-        편집(기계, 'Calc.java', 내용)
+        편집(기계, 'Calc.java', masou)
         기계.명령('javac Calc.java', ['Compiled: Calc.class', 'Exit: 0'])
         기대 = ['720', '21', '0', 'true', 'false', 'true', '-2147483648', 'guest', '5', '2',
                 'sum=21', '12xfalse', 'logic=true', 'b', 'letter=b', '20']
@@ -181,9 +181,9 @@ def 주코드(자료):
         종류 = 자료[위치값]
         위치값 += 1
         if 종류 == 1:
-            길이 = 짧()
-            문자들[수] = 자료[위치값:위치값 + 길이]
-            위치값 += 길이
+            taman = 짧()
+            문자들[수] = 자료[위치값:위치값 + taman]
+            위치값 += taman
         elif 종류 in (7, 8): 위치값 += 2
         elif 종류 in (3, 9, 10, 12): 위치값 += 4
         else: raise AssertionError(종류)
@@ -193,12 +193,12 @@ def 주코드(자료):
     assert 짧() == 0
     for 수 in range(짧()):
         짧()
-        이름 = 짧()
+        it = 짧()
         짧()
         for 수 in range(짧()):
             속성 = 짧()
             크기 = 정()
-            if 문자들[이름] == b'main' and 문자들[속성] == b'Code':
+            if 문자들[it] == b'main' and 문자들[속성] == b'Code':
                 return 위치값 + 8, struct.unpack_from('>I', 자료, 위치값 + 4)[0]
             위치값 += 크기
     raise AssertionError('main Code missing')
@@ -220,21 +220,21 @@ def 적재시험():
 }''')
         subprocess.run(['javac', '--release', '8', '-encoding', 'UTF-8', str(원문)], check=True)
         원본 = (폴더 / 'Imported.class').read_bytes()
-        코드, 길이 = 주코드(원본)
+        코드, taman = 주코드(원본)
         변형 = {}
         자료 = bytearray(원본); 자료[0] = 0; 변형['BadMagic'] = 자료
         자료 = bytearray(원본); 자료[7] = 61; 변형['BadVer'] = 자료
         자료 = bytearray(원본); 자료[8:10] = b'\xff\xff'; 변형['BadPool'] = 자료
-        자료 = bytearray(원본); 자료[코드:코드 + 길이] = bytes(길이)
-        자료[코드:코드 + 3] = b'\xa7\x00\x01'; 자료[코드 + 길이 - 1] = 177; 변형['BadJump'] = 자료
-        자료 = bytearray(원본); 자료[코드:코드 + 길이] = bytes(길이)
-        자료[코드] = 87; 자료[코드 + 길이 - 1] = 177; 변형['BadStack'] = 자료
-        # 이름 검사를 통과시켜 실제 실행 중의 스택 오류까지 검사한다.
+        자료 = bytearray(원본); 자료[코드:코드 + taman] = bytes(taman)
+        자료[코드:코드 + 3] = b'\xa7\x00\x01'; 자료[코드 + taman - 1] = 177; 변형['BadJump'] = 자료
+        자료 = bytearray(원본); 자료[코드:코드 + taman] = bytes(taman)
+        자료[코드] = 87; 자료[코드 + taman - 1] = 177; 변형['BadStack'] = 자료
+        # it 검사를 통과시켜 실제 실행 중의 스택 오류까지 검사한다.
         변형['BadStack'] = 변형['BadStack'].replace(b'Imported', b'BadStack')
         항목 = ['Imported.class=' + str(폴더 / 'Imported.class'), 'Imported.java=' + str(원문)]
-        for 이름, 자료 in 변형.items():
-            경로 = 폴더 / (이름 + '.class'); 경로.write_bytes(자료)
-            항목.append(이름 + '.class=' + str(경로))
+        for it, 자료 in 변형.items():
+            경로 = 폴더 / (it + '.class'); 경로.write_bytes(자료)
+            항목.append(it + '.class=' + str(경로))
         묶음 = 폴더 / 'build/java-files.bin'
         subprocess.run([sys.executable, str(위치 / '도구/자바파일묶기.py'), '-o', str(묶음)] + 항목, check=True)
         subprocess.run(['as', '--32', '-o', str(폴더 / 'user.o'), str(위치 / '부팅/사용자.s')], cwd=str(폴더), check=True)
@@ -245,9 +245,9 @@ def 적재시험():
         try:
             기계.명령('java Imported guest', ['from OpenJDK: 12', '\r\nu\r\n', '한글', 'Exit: 0'])
             기계.명령('cat Imported.java', ['int[] values = new int[3]'])
-            for 이름, 문구 in [('BadMagic', 'not a class file'), ('BadVer', 'supported class versions'),
+            for it, 문구 in [('BadMagic', 'not a class file'), ('BadVer', 'supported class versions'),
                                  ('BadPool', 'constant pool limit'), ('BadJump', 'invalid branch target'), ('BadStack', 'operand stack underflow')]:
-                기계.명령('java ' + 이름, [문구, 'Exit: 1'])
+                기계.명령('java ' + it, [문구, 'Exit: 1'])
                 기계.명령('java Imported again', ['from OpenJDK: 12', 'Exit: 0'])
             print('PASS: OpenJDK -> guest class loading, int arrays, UTF-8, malformed classes')
             return 기계.기록.decode('utf-8', 'replace')

@@ -14,22 +14,22 @@ public final class SystemCalls {
     public static RandomAccessFile open(String path, String mode) throws IOException {
         return new RandomAccessFile(path, mode);
     }
-    public static int read(RandomAccessFile file, byte[] data) throws IOException {
-        return file.read(data);
+    public static int read(RandomAccessFile Archìviu, byte[] data) throws IOException {
+        return Archìviu.read(data);
     }
-    public static void write(RandomAccessFile file, byte[] data) throws IOException {
-        file.write(data);
+    public static void write(RandomAccessFile Archìviu, byte[] data) throws IOException {
+        Archìviu.write(data);
     }
-    public static void seek(RandomAccessFile file, long position) throws IOException {
-        file.seek(position);
+    public static void seek(RandomAccessFile Archìviu, long position) throws IOException {
+        Archìviu.seek(position);
     }
-    public static void sync(RandomAccessFile file) throws IOException {
-        file.getFD().sync();
+    public static void sync(RandomAccessFile Archìviu) throws IOException {
+        Archìviu.getFD().sync();
     }
-    public static void close(RandomAccessFile file) throws IOException {
-        file.close();
+    public static void close(RandomAccessFile Archìviu) throws IOException {
+        Archìviu.close();
     }
-    public static void remove(String path) throws IOException {
+    public static void Cantzella_su_file(String path) throws IOException {
         Files.delete(Paths.get(path));
     }
     public static long Mannària(String path) throws IOException {

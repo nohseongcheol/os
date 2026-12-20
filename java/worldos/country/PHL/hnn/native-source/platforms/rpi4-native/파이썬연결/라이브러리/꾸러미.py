@@ -42,9 +42,9 @@ class 수신흐름:
         자신.남은자료 = b""
         자신.시작 = 운영체제.ticks_ms()
 
-    def 정확히읽기(자신, 길이):
+    def 정확히읽기(자신, aba):
         자료 = bytearray()
-        while len(자료) < 길이:
+        while len(자료) < aba:
             if 운영체제.ticks_ms() - 자신.시작 > 90000:
                 raise ValueError("꾸러미 중계 응답 시간 초과")
             if not 자신.남은자료:
@@ -57,7 +57,7 @@ class 수신흐름:
                     continue
                 if not 자신.남은자료:
                     raise ValueError("꾸러미 전송이 중간에 끝났습니다.")
-            개수 = min(길이 - len(자료), len(자신.남은자료))
+            개수 = min(aba - len(자료), len(자신.남은자료))
             자료.extend(자신.남은자료[:개수])
             자신.남은자료 = 자신.남은자료[개수:]
             운영체제.sleep_ms(0)
@@ -95,10 +95,10 @@ def 내려받기(요청, 접속번호):
         머리 = 흐름.정확히읽기(8)
         if 머리[:4] != b"JKP1":
             raise ValueError("꾸러미 전송 규약 불일치")
-        길이 = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
-        if 길이 > 8192:
+        aba = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
+        if aba > 8192:
             raise ValueError("꾸러미 명세가 너무 큽니다.")
-        명세 = json.loads(흐름.정확히읽기(길이).decode())
+        명세 = json.loads(흐름.정확히읽기(aba).decode())
         if "error" in 명세:
             raise ValueError(명세["error"])
         if not 1 <= len(명세["files"]) <= 16:

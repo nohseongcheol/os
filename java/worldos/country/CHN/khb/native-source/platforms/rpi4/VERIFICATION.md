@@ -8,9 +8,9 @@
 
 ## 배포물
 
-| 파일 | 크기(바이트) | 설명 |
+| 파일 | 크기(ᦢᦺ) | 설명 |
 |---|---:|---|
-| `dist/jkoros-rpi4-system.img.gz` | 1,218,093,871 | 압축 시스템 이미지; 해제 후 1,475,747,840 바이트 |
+| `dist/jkoros-rpi4-system.img.gz` | 1,218,093,871 | 압축 시스템 이미지; 해제 후 1,475,747,840 ᦢᦺ |
 | `dist/jkoros-user.img.gz` | 18,761,147 | 빈 사용자 자료 이미지; 해제 후 4 GiB |
 | `dist/openjdk25-jdk-linux-aarch64-musl.tar.gz` | 177,359,476 | 미리 컴파일된 ARM64 JDK |
 | `dist/openjdk25-jre-linux-aarch64-musl.tar.gz` | 48,361,058 | ARM64 JRE |

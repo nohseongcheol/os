@@ -98,8 +98,8 @@ def 실행시험(종류):
         машина.Команда('javac Calc.java', ['Compiled: Calc.class', 'Exit: 0'])
         기대 = ['720', '21', '0', 'true', 'false', 'true', '-2147483648', 'guest', '5', '2',
                 'sum=21', '12xfalse', 'logic=true', 'b', 'letter=b', '20']
-        출력 = машина.Команда('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
-        мерка['guest_output'] = 출력
+        излезен_податок = машина.Команда('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
+        мерка['guest_output'] = излезен_податок
         внес_Список = машина.Команда('ls', ['Calc.class'])
         Големина = int(re.search(r'Calc\.class\s+(\d+) bytes', внес_Список).group(1))
         with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as Именик_VALUE:

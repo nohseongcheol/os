@@ -15,9 +15,9 @@ public final class 문자화면 {
         지우기();
     }
 
-    public void 출력(String 내용) {
-        for (int 번호 = 0; 번호 < 내용.length(); 번호++) {
-            char 문자 = 내용.charAt(번호);
+    public void 출력(String sëlëd) {
+        for (int 번호 = 0; 번호 < sëlëd.length(); 번호++) {
+            char 문자 = sëlëd.charAt(번호);
             if (문자 == '\n') {
                 가로 = 0;
                 세로++;

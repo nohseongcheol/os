@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 화면 자르기·띠 합성·포인터 밑그림을 관리한다. 실제 화면 메모리 접근은 보드가 담당한다. */
+/** 𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮 자르기·띠 합성·포인터 밑그림을 관리한다. 실제 𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮 메모리 접근은 보드가 담당한다. */
 public final class 화면합성 {
     static int 너비, 높이, 합성중, 왼경계, 위경계, 오른경계, 아래경계;
     static int 포인터가로, 포인터세로, 포인터모양;
@@ -71,7 +71,7 @@ public final class 화면합성 {
             표시화소(칸, 줄, 완성그림[(줄 - 위경계) * 1920 + 칸]);
         합성중 = 0;
     }
-    public static int 화소(int 가로, int 세로, int 색) {
+    public static int 𞤨𞤭𞤳𞤷𞤮𞤤(int 가로, int 세로, int 색) {
         if (가로 < 0 || 세로 < 0 || 가로 >= 너비 || 세로 >= 높이) return 0;
         if (합성중 != 0) {
             if (가로 >= 왼경계 && 가로 < 오른경계 && 세로 >= 위경계 && 세로 < 아래경계)

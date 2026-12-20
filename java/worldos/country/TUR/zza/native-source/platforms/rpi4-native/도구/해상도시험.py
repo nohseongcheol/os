@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""실제 QEMU/VNC에서 화면 크기·경계·창 이동·Swing·언어별 그리기를 검사한다."""
+"""실제 QEMU/VNC에서 화면 Girsîye·sinor·창 이동·Swing·언어별 그리기를 검사한다."""
 import ftplib
 import hashlib
 import io
@@ -69,14 +69,14 @@ def 해상도시험(너비, 높이, 결과경로):
                 assert 면적 == 너비*높이, 면적
                 return 그림
 
-    def 화소확인(좌표, 색):
+    def 화소확인(좌표, rang):
         마감 = time.monotonic()+10
         while True:
             그림 = 화상()
-            if 그림.getpixel(좌표) == 색: return 그림
-            if time.monotonic() > 마감: raise AssertionError((좌표, 그림.getpixel(좌표), 색))
+            if 그림.getpixel(좌표) == rang: return 그림
+            if time.monotonic() > 마감: raise AssertionError((좌표, 그림.getpixel(좌표), rang))
 
-    def 올리기(이름, 자료): 전송.storbinary('STOR '+이름, io.BytesIO(자료))
+    def 올리기(name, 자료): 전송.storbinary('STOR '+name, io.BytesIO(자료))
 
     try:
         기다리기(b'TERMINAL READY')
@@ -92,7 +92,7 @@ def 해상도시험(너비, 높이, 결과경로):
         원격.sendall(b'\0\0\0\0'+struct.pack('>BBBBHHHBBB3x', 32, 24, 0, 1, 255, 255, 255, 16, 8, 0))
         원격.sendall(struct.pack('>BBHi', 2, 0, 1, 0))
         화소확인((너비-1, 높이-1), (24, 32, 48))
-        # 화면 오른쪽 아래까지 이동한다. 이전 640×480 경계 밖에서 X를 누른다.
+        # 화면 오른쪽 아래까지 이동한다. 이전 640×480 sinor 밖에서 X를 누른다.
         가리키기(40, 60, 1); 가리키기(너비-568+28, 높이-360+12, 1); 가리키기(너비-568+28, 높이-360+12, 0)
         화소확인((너비-568, 높이-360), (32, 80, 144))
         시작 = len(기록); 클릭(너비-20, 높이-345); 기다리기(b'TERMINAL FOCUS 1', 시작)
@@ -100,7 +100,7 @@ def 해상도시험(너비, 높이, 결과경로):
         시작 = len(기록); 클릭(80, 16); 기다리기(b'TERMINAL FOCUS 1', 시작)
         셸('ftpd start')
         전송 = ftplib.FTP(); 전송.encoding = 'utf-8'; 전송.connect('127.0.0.1', 접속번호, timeout=20); 전송.login()
-        # C 경계 검사는 32비트 unsigned 음수 변환·범위 밖·빈 사각형을 포함한다.
+        # C sinor 검사는 32비트 unsigned 음수 변환·범위 밖·빈 사각형을 포함한다.
         원문 = '''#include <화면규약.h>
 #include <파일규약.h>
 int main(void) {
@@ -141,7 +141,7 @@ except 운영체제오류 as 오류:
 public class 해상도시험 {
     public static void main(String[] 인수) {
         int 너비=화면.너비(), 높이=화면.높이();
-        if (너비!=WIDTH || 높이!=HEIGHT) throw new 상태예외("크기");
+        if (너비!=WIDTH || 높이!=HEIGHT) throw new 상태예외("Girsîye");
         try { 화면.사각형(너비,높이-1,1,1,0); throw new 상태예외("범위"); }
         catch (잘못된인수예외 오류) { }
         화면.지우기(0x302018);
@@ -151,7 +151,7 @@ public class 해상도시험 {
     }
 }
 '''.replace('WIDTH', str(너비)).replace('HEIGHT', str(높이))
-        # 예외 처리는 호스트 javac 결과를 자체 JVM에 올려 검사한다.
+        # weziyeto_ecayıb 처리는 호스트 javac 결과를 자체 JVM에 올려 검사한다.
         경계원문 = 결과경로/'해상도경계시험.java'
         경계원문.write_text(원문.replace('class 해상도시험', 'class 해상도경계시험'))
         subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준/'dist/jkoros-native-korean.jar'), '-d', str(결과경로), str(경계원문)])
@@ -159,7 +159,7 @@ public class 해상도시험 {
         기다리기(b'JAVA RESOLUTION PASS', 글보내기('java 해상도경계시험\n'))
         화소확인((너비-1, 높이-1), (119, 136, 153))
         기다리기(b'jkoros-native> ', 글보내기('q'))
-        # 게스트 javac의 지원 문법으로 크기 조회·지우기·다섯 인수 그리기를 컴파일한다.
+        # 게스트 javac의 지원 문법으로 Girsîye 조회·지우기·다섯 인수 그리기를 컴파일한다.
         원문 = '''public class 해상도시험 {
     public static void main(String[] 인수) {
         int 너비=한국어.자체.화면.너비();
@@ -183,7 +183,7 @@ public class 해상도시험 {
         그림 = 화소확인((가로, 세로), (32, 80, 144))
         그림.save(str(결과경로/(크기글+'.png')))
         시작 = len(기록); 클릭(가로+80, 세로+155)
-        기다리기('SWING CLICK 이름'.encode(), 시작)
+        기다리기('SWING CLICK name'.encode(), 시작)
         시작 = len(기록); 클릭(가로+385, 세로+15); 기다리기(b'jkoros-native> ', 시작)
         assert 'AFTER_RESOLUTION' in 셸('echo AFTER_RESOLUTION')
         print('PASS:', 크기글, 'RGB32, VNC, terminal drag/close, C/Python/Java bounds, centered Swing callbacks', flush=True)
@@ -205,7 +205,7 @@ def 시작():
         for 잘못된값 in ('0x0', '639x480', '1920x1081', '1921x1080', '1920*1080'):
             결과 = subprocess.run(['python3', str(기준/'도구/실행.py'), '--resolution', 잘못된값], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             assert 결과.returncode == 2 and b'--resolution' in 결과.stderr
-        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(결과경로), str(기준/'시험/자바/스윙시험.java')])
+        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(결과경로), str(기준/'시험/Java/스윙시험.java')])
         for 너비, 높이 in ((1920,1080), (1280,720), (640,480)):
             해상도시험(너비, 높이, 결과경로); 기록['resolutions'].append([너비, 높이])
         기록.update(passed=True, linux_loaded=False, physical_board_tested=False,

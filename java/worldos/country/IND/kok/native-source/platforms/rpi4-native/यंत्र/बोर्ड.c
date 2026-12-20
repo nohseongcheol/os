@@ -66,7 +66,7 @@ static unsigned 직렬이전글자;
     return मोल & 255;
 }
 यंत्र_Word 보드글자읽기(void) {
-    network_poll();
+    통신망살피기();
     static unsigned 꾸러미안쪽,사용량; static unsigned char पॅकेट_डेटा[6];
     if(टर्मिनल_अनिर्णित())return (uint32_t)-4096;
     if(흐름목록){int32_t वर्ण_कोड=자바셸입력();if(वर्ण_कोड!=-3)return (uint32_t)वर्ण_कोड;}
@@ -132,15 +132,15 @@ void 보드준비(void) {
     기억장벽();
     직렬글출력("JKOROS AARCH64 BARE METAL\r\n");
     사용자체계준비();
-    network_init();
+    तयार_करचें_नॅटवर्क();
 }
-यंत्र_Word बोर्ड_FTP(यंत्र_Word कृती) { return (uint32_t)ftp_control((int)कृती); }
+यंत्र_Word बोर्ड_FTP(यंत्र_Word कृती) { return (uint32_t)फायल_ट्रान्सफर_नियंत्रण((int)कृती); }
 यंत्र_Word बोर्ड_नॅटवर्क_स्थिती(यंत्र_Word प्रवेश_मोल, यंत्र_Word INDEX) { return 망상태읽기(प्रवेश_मोल, INDEX); }
 यंत्र_Word बोर्ड_नॅटवर्क_मांडावळी(यंत्र_Word कृती, यंत्र_Word नामो, यंत्र_Word मास्क_मोल, यंत्र_Word गेटवे_मोल) { return (uint32_t)कॉन्फिगर_नॅटवर्क(कृती, नामो, मास्क_मोल, गेटवे_मोल); }
 यंत्र_Word 보드응답보내기(यंत्र_Word नामो, यंत्र_Word क्रम_मोल) { return (uint32_t)응답시험시작(नामो, क्रम_मोल); }
 यंत्र_Word 보드응답읽기(यंत्र_Word प्रवेश_मोल) { return (uint32_t)응답시험읽기(प्रवेश_मोल); }
 यंत्र_Word 보드전원끄기(void) {
-    ftp_control(0);
+    फायल_ट्रान्सफर_नियंत्रण(0);
     for (unsigned INDEX=0; INDEX<32; INDEX++) शेवट_नॅटवर्क(INDEX);
     for (unsigned INDEX=0; INDEX<4; INDEX++) बोर्ड_उपेगकर्तो_नियंत्रण(32+INDEX);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -177,7 +177,7 @@ void 보드준비(void) {
         0
     };
     for (size_t 순번 = 0; 순번 < sizeof(요청)/4; 순번++) मेलबॉक्स_डेटा[순번] = 요청[순번];
-    // 위 메시지의 प्रत्यक्ष_डेटा 길이를 사용: 태그 추가 시 लांबाय_मोल 불일치를 방지한다.
+    // वयर 메시지의 प्रत्यक्ष_डेटा 길이를 사용: 태그 추가 시 लांबाय_मोल 불일치를 방지한다.
     मेलबॉक्स_डेटा[0] = sizeof(요청);
     if (!मेलबॉक्स()) return 0;
     const unsigned 응답들[] = {4, 9, 14, 18, 22, 27, 32};
@@ -207,7 +207,7 @@ static int 현재작업;
 extern void मजकूर_स्विच(मजकूर *, मजकूर *);
 extern void 자바작업(int32_t);
 यंत्र_Word बोर्ड_YIELD(void) {
-    network_poll();
+    통신망살피기();
     int 이전 = 현재작업, फुडलें_आयटम = (이전 + 1) % 3;
     while (फुडलें_आयटम != 이전 && !실행중[फुडलें_आयटम]) फुडलें_आयटम = (फुडलें_आयटम + 1) % 3;
     if (फुडलें_आयटम != 이전) {
@@ -248,3 +248,20 @@ extern unsigned char 커널쌓임공간끝[];
     return 0;
 }
 int *pk_errno_location(void) { static int 오류들[3]; return &오류들[현재작업]; }
+
+extern __typeof__(बोर्ड_FTP) board_ftp __attribute__((alias("बोर्ड_FTP")));
+extern __typeof__(बोर्ड_YIELD) board_yield __attribute__((alias("बोर्ड_YIELD")));
+extern __typeof__(बोर्ड_कार्य_निर्माण_करचें) board_task_create __attribute__((alias("बोर्ड_कार्य_निर्माण_करचें")));
+extern __typeof__(बोर्ड_कार्य_स्थिती) board_task_state __attribute__((alias("बोर्ड_कार्य_स्थिती")));
+extern __typeof__(बोर्ड_चॅनल) board_channel __attribute__((alias("बोर्ड_चॅनल")));
+extern __typeof__(बोर्ड_थांबचें) board_stop __attribute__((alias("बोर्ड_थांबचें")));
+extern __typeof__(보드글자쓰기) board_putc __attribute__((alias("보드글자쓰기")));
+extern __typeof__(보드글자읽기) board_getc __attribute__((alias("보드글자읽기")));
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));
+extern __typeof__(보드예외) board_exception __attribute__((alias("보드예외")));
+extern __typeof__(보드예외수준) board_el __attribute__((alias("보드예외수준")));
+extern __typeof__(보드원시글자읽기) board_raw_getc __attribute__((alias("보드원시글자읽기")));
+extern __typeof__(보드준비) board_init __attribute__((alias("보드준비")));
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(보드흐름설정) board_streams __attribute__((alias("보드흐름설정")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

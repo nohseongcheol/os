@@ -2,11 +2,11 @@
 
 이 문서는 기존 **x86 kernel_atuutilik**을 설명한다. Raspberry Pi 4의 자체 ARM64 초기 이식은 [별도 README_eb81d7d9](../platforms/rpi4-native/README.md)를 참고한다. 아래 x86 atuqtuq ELF·네트워크·IDE tuqqurli_atuutilik 기능이 ARM64에 모두 이식된 상태는 아니다.
 
-Java 원문을 자체 AOT 후단으로 x86 기계어로 컴파일해 부팅하는 작은 운영체제다. 커널과 별도로 자체 제한형 Java 컴파일러·JVM ELF를 atuqtuq 모드에 적재할 수 있다. Linux, engos, koros4와 외부 OpenJDK는 게스트에 적재하지 않는다. 부팅 진입과 포트/물리 기억공간 접근은 어셈블리이며, 문자 단말·입력 Pivallianiq_atuutilik_Iliniku·piqujijjut agguqtuut_atuutilik·작업 sukuttia_atuutilik 관리는 `pivviujuq/*.java`에 있다.
+Java 원문을 자체 AOT 후단으로 x86 기계어로 컴파일해 부팅하는 작은 운영체제다. 커널과 별도로 자체 제한형 Java 컴파일러·JVM ELF를 atuqtuq 모드에 적재할 ᓈᓴᐅᑦ 있다. Linux, engos, koros4와 외부 OpenJDK는 게스트에 적재하지 않는다. 부팅 진입과 포트/물리 기억공간 접근은 어셈블리이며, 문자 단말·입력 Pivallianiq_atuutilik_Iliniku·piqujijjut agguqtuut_atuutilik·작업 sukuttia_atuutilik 관리는 `pivviujuq/*.java`에 있다.
 
 ## 게스트 Java 개발
 
-`javac Hello.java`, `java Hello`로 부팅된 qarasaujakkut_aulattijjut 안에서 sanali_pivviujuq·실행한다. `edit FILE.java`와 `.save`로 소스를 작성하며 `ls`, `cat`, `rm`을 제공한다. RAM 파일은 최대 8개, 각각 16KiB이다. 전용 IDE 매체를 연결하면 `sync`로 보존할 수 있다. 이 기능은 자체 제한형 구현이며 전체 OpenJDK/JDK 호환은 아니다. 사용법·ikajuqsuiniq_atuutilik 문법·ini 적재·교차 시험은 [Java 개발 환경](../문서/자바개발환경.md)에 있다. `make test-java`로 검증한다.
+`javac Hello.java`, `java Hello`로 부팅된 qarasaujakkut_aulattijjut 안에서 sanali_pivviujuq·실행한다. `edit FILE.java`와 `.save`로 소스를 작성하며 `ls`, `cat`, `rm`을 제공한다. RAM 파일은 최대 8개, 각각 16KiB이다. 전용 IDE 매체를 연결하면 `sync`로 보존할 ᓈᓴᐅᑦ 있다. 이 기능은 자체 제한형 구현이며 전체 OpenJDK/JDK 호환은 아니다. 사용법·ikajuqsuiniq_atuutilik 문법·ini 적재·교차 시험은 [Java 개발 환경](../문서/자바개발환경.md)에 있다. `make test-java`로 검증한다.
 
 ## 빌드와 실행
 
@@ -25,9 +25,9 @@ make apps            # atuqtuq 프로그램만 sanali_qarasaujaq
 make test-network    # atuqtuq 실행/UDP/pijjairli_atuutilik 시험
 ```
 
-`make run`은 QEMU의 직렬 표준 입출력을 쓴다. `Ctrl+A`를 누른 Utimut_atuutilik `X`로 QEMU를 종료할 수 있다. `halt`는 게스트 CPU만 정지시키므로 QEMU igalaangujaq/프로세스는 별도로 닫는다. 폴링 방식이라 대기 중에도 tuttarvik CPU를 사용할 수 있다.
+`make run`은 QEMU의 직렬 표준 입출력을 쓴다. `Ctrl+A`를 누른 Utimut_atuutilik `X`로 QEMU를 종료할 ᓈᓴᐅᑦ 있다. `halt`는 게스트 CPU만 정지시키므로 QEMU igalaangujaq/프로세스는 별도로 닫는다. 폴링 방식이라 대기 중에도 tuttarvik CPU를 사용할 ᓈᓴᐅᑦ 있다.
 
-VirtualBox는 `make vbox`로 실행한다. 새 전용 VM을 puigujjaikkut_titiqqat 64MiB, BIOS, 광학 드라이브 부팅으로 자동 설정하며 디스크는 필요 없다. taannallarik_titiqqat VirtualBox 5.2.42에서 부팅, Java 자체 시험, piqujijjutiliriji 입력, `run hello vbox`의 ring 3 실행과 정상 종료를 확인했다. 현재 통신 드라이버는 QEMU의 RTL8139 전용이며 VirtualBox의 PCnet/E1000에서는 네트워크를 사용할 수 없어 네트워크 장치를 비활성화한다. tuqqurli_atuutilik qanuilinganiq_atuutilik 재개와 새 sanali_qarasaujaq 반영 방법은 [VirtualBox 실행 README_eb81d7d9](../문서/가상상자실행.md)에 있다.
+VirtualBox는 `make vbox`로 실행한다. 새 전용 VM을 puigujjaikkut_titiqqat 64MiB, BIOS, 광학 드라이브 부팅으로 자동 설정하며 디스크는 필요 없다. taannallarik_titiqqat VirtualBox 5.2.42에서 부팅, Java 자체 시험, piqujijjutiliriji 입력, `run hello vbox`의 ring 3 실행과 정상 종료를 확인했다. 현재 통신 드라이버는 QEMU의 RTL8139 전용이며 VirtualBox의 PCnet/E1000에서는 네트워크를 사용할 ᓈᓴᐅᑦ 없어 네트워크 장치를 비활성화한다. tuqqurli_atuutilik qanuilinganiq_atuutilik 재개와 새 sanali_qarasaujaq 반영 방법은 [VirtualBox 실행 README_eb81d7d9](../문서/가상상자실행.md)에 있다.
 
 ## 셸에서 atuqtuq pilirijjut_f5044b9b 실행 및 네트워크 호출
 
@@ -47,7 +47,7 @@ jkoros> run udp 10.0.2.2 9000 hello
 
 ```text
 JKOROS NATIVE JAVA
-자바 기계어 kernel_atuutilik 시작
+Java 기계어 kernel_atuutilik 시작
 JAVA SELFTEST PASS
 USER ELF: ring 3 / paging / int 0x80
 help | info | mem | alloc | free N | echo TEXT | clear | test | halt
@@ -74,7 +74,7 @@ jkoros>
 
 ## 명시적인 한계
 
-이 커널은 **atuqtuq 프로그램을 한 번에 하나 실행하는 초기 kernel_atuutilik**이다. PIT IRQ0만 사용하며 키보드와 NIC는 폴링한다. atuqtuq CPU 예외는 해당 프로그램을 끝내고 셸로 복귀시키지만 kernel_atuutilik 예외는 중단한다. 실행 시간은 약 3초로 제한한다. 완전한 선점 다중 Pivallianiq_atuutilik 스케줄러, FAT/ext 등 일반 디스크 inikkuvik, TCP·DNS·DHCP·IPv6·HTTP, 전체 POSIX, 일반 kisu_atuutilik 모델/GC는 아직 없다. 전용 IDE ini 보존과 POSIX ini/UDP 일부 기능은 구현했다. JVM은 RAM 파일의 단일 클래스를 실행 시 적재하며 일반 ClassLoader나 JAR 로딩은 지원하지 않는다. 네이티브 실행 파일은 sanali_qarasaujaq 시 읽기 전용 묶음에 넣으며, 일반 Linux ELF를 실행하는 환경이 아니다. 기존 `../pituqaq_pivviujuq/`의 JVM 관리 kernel_atuutilik 전체를 이식한 것도 아니다.
+이 커널은 **atuqtuq 프로그램을 한 번에 ᐊᑕᐅᓯᖅ 실행하는 초기 kernel_atuutilik**이다. PIT IRQ0만 사용하며 키보드와 NIC는 폴링한다. atuqtuq CPU 예외는 해당 프로그램을 끝내고 셸로 복귀시키지만 kernel_atuutilik 예외는 중단한다. 실행 시간은 약 3초로 제한한다. 완전한 선점 다중 Pivallianiq_atuutilik 스케줄러, FAT/ext 등 일반 디스크 inikkuvik, TCP·DNS·DHCP·IPv6·HTTP, 전체 POSIX, 일반 kisu_atuutilik 모델/GC는 아직 없다. 전용 IDE ini 보존과 POSIX ini/UDP 일부 기능은 구현했다. JVM은 RAM 파일의 단일 클래스를 실행 시 적재하며 일반 ClassLoader나 JAR 로딩은 지원하지 않는다. 네이티브 실행 파일은 sanali_qarasaujaq 시 읽기 전용 묶음에 넣으며, 일반 Linux ELF를 실행하는 환경이 아니다. 기존 `../pituqaq_pivviujuq/`의 JVM 관리 kernel_atuutilik 전체를 이식한 것도 아니다.
 
 Java 식별자는 한국어다. 직렬 출력은 이 프로젝트의 한글(BMP 문자)을 UTF-8로 표시한다. VGA는 Aturniliuvagiiqtut ASCII 글꼴만 사용하므로 한글 자리에 `?`가 나온다. piqujijjut 입력도 현재 ASCII만 지원하며 한글 titirausiq_atuutilik·입력기 및 보조 평면 문자 출력은 후속 작업이다. `test`는 작은 배열을 새로 할당하고 GC가 없으므로 무한 반복하지 않는다.
 

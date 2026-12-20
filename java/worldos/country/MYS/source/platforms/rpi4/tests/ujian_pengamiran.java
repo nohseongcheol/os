@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import Melayu.자바.*;
+import Melayu.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -19,7 +19,7 @@ public class ujian_pengamiran {
         if (!syarat) throw new AssertionError(Nama);
         System.out.println("PASS " + Nama);
     }
-    public static void main(String[] 인수) throws Exception {
+    public static void main(String[] Argumen) throws Exception {
         String Teks = "한글 日本語 العربية हिन्दी 😀";
         Path stor_VALUE = Path.of(System.getProperty("user.home"), "pensahihan_data.txt");
         Fail.Tulis(stor_VALUE, Teks);
@@ -47,18 +47,18 @@ public class ujian_pengamiran {
                     소켓.getOutputStream().write(teks_jasad);
                 } catch (IOException RALAT) { throw new UncheckedIOException(RALAT); }
             });
-            tentu_sahkan(통신.TAKE_VALUE(URI.create("http://127.0.0.1:" + pelayan_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(Teks), "HTTP_TCP");
+            tentu_sahkan(komunikasi.TAKE_VALUE(URI.create("http://127.0.0.1:" + pelayan_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(Teks), "HTTP_TCP");
             balas.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         tentu_sahkan(new ProcessBuilder("/bin/echo", "Proses_VALUE").start().waitFor() == 0, "PROCESS");
-        if (인수.length > 0 && 인수[0].equals("gui")) {
+        if (Argumen.length > 0 && Argumen[0].equals("gui")) {
             SwingUtilities.invokeAndWait(() -> {
                 Font fon_VALUE = new Font("Dialog", Font.PLAIN, 18);
                 tentu_sahkan(fon_VALUE.canDisplayUpTo("한글日本語") == -1, "CJK_FONT");
                 tentu_sahkan(fon_VALUE.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea kotak_teks = new JTextArea(Teks);
                 kotak_teks.setFont(fon_VALUE);
-                JFrame Tetingkap = 화면.Tetingkap("그래픽 sahkan", kotak_teks, 800, 240);
+                JFrame Tetingkap = skrin.Tetingkap("그래픽 sahkan", kotak_teks, 800, 240);
                 BufferedImage lukisan_VALUE = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = lukisan_VALUE.createGraphics();
                 Tetingkap.paint(붓); 붓.dispose();

@@ -28,8 +28,8 @@ def រត់():
             def សរសេរ_ការកំណត់(ទិន្នន័យ):
                 ការកំណត់_ឯកសារ.write_text(json.dumps(ទិន្នន័យ, ensure_ascii=False) + '\n')
                 ការកំណត់_ឯកសារ.chmod(0o600)
-            def ផ្ទៀងផ្ទាត់_ការកំណត់(셸, 화면):
-                សរសេរ_ការកំណត់({'user': 'user', 'ssh_password': 셸, 'vnc_password': 화면})
+            def ផ្ទៀងផ្ទាត់_ការកំណត់(셸, អេក្រង់):
+                សរសេរ_ការកំណត់({'user': 'user', 'ssh_password': 셸, 'vnc_password': អេក្រង់})
                 원본 = ការកំណត់_ឯកសារ.read_bytes()
                 រៀបចំ(시험터)
                 assert ការកំណត់_ឯកសារ.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def រត់():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (ការកំណត់_ផ្លូវ / 'ទម្រង់.h').stat().st_mode & 0o777 == 0o600
-            for 셸, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for 셸, អេក្រង់ in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                ផ្ទៀងផ្ទាត់_ការកំណត់(셸, 화면)
+                ផ្ទៀងផ្ទាត់_ការកំណត់(셸, អេក្រង់)
             រាយការណ៍_តំលៃ['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for កែប្រែ_តំលៃ, ការបញ្ចូល_តំលៃ in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,9 +61,9 @@ def រត់():
             def អនុវត្ត_ពាក្យបញ្ជា(អាគុយម៉ង់, កំណត់_ហេតុ_ថត):
                 subprocess.run(list(map(str, អាគុយម៉ង់)), cwd=str(បញ្ចាំង_ឬស), stdout=កំណត់_ហេតុ_ថត,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for ឈ្មោះ, 셸, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for ឈ្មោះ, 셸, អេក្រង់ in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + ឈ្មោះ, flush=True)
-                ផ្ទៀងផ្ទាត់_ការកំណត់(셸, 화면)
+                ផ្ទៀងផ្ទាត់_ការកំណត់(셸, អេក្រង់)
                 ការវាស់វែង = លទ្ធផល / ឈ្មោះ
                 ការវាស់វែង.mkdir(exist_ok=True)
                 with (ការវាស់វែង / 'build.log').open('wb') as កំណត់_ហេតុ_ថត:

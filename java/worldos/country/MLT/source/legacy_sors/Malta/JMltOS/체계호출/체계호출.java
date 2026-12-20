@@ -7,7 +7,7 @@ import Malta.JMltOS.작업.Skedatur;
 import Malta.JMltOS.sistema_tal_fajls.실행파일적재기;
 import Malta.JMltOS.sistema_tal_fajls.sistema_tal_fajls;
 import Malta.JMltOS.sistema_tal_fajls.fajl_informazzjoni;
-import Malta.JMltOS.kernel.하드웨어;
+import Malta.JMltOS.kernel.ħardwer;
 import Malta.JMltOS.입력.입력관리자;
 import Malta.JMltOS.입력.입력사건;
 
@@ -22,10 +22,10 @@ public final class 체계호출 {
     private final paġna_maniġer 쪽관리;
     private final Skedatur Skedatur;
     private final 실행파일적재기 적재기 = new 실행파일적재기();
-    private final 하드웨어 mowbajl_VALUE;
+    private final ħardwer mowbajl_VALUE;
     private final 입력관리자 입력관리;
 
-    public 체계호출(sistema_tal_fajls sistema_tal_fajls, paġna_maniġer 쪽관리, Skedatur Skedatur, 하드웨어 mowbajl_VALUE, 입력관리자 입력관리) {
+    public 체계호출(sistema_tal_fajls sistema_tal_fajls, paġna_maniġer 쪽관리, Skedatur Skedatur, ħardwer mowbajl_VALUE, 입력관리자 입력관리) {
         this.sistema_tal_fajls = sistema_tal_fajls;
         this.쪽관리 = 쪽관리;
         this.Skedatur = Skedatur;

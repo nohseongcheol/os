@@ -31,8 +31,8 @@ public final class 통신 {
         } catch (java.io.IOException XƏTA) { throw CONVERT_istisna.giriş_çıxış(XƏTA); }
         catch (RuntimeException XƏTA) { throw CONVERT_istisna.icra_etmək_əmr(XƏTA); }
     }
-    public static void FASİLƏ(DatagramSocket 종단, int 밀리초) throws giriş_çıxış_istisna {
-        try { 종단.setSoTimeout(밀리초);
+    public static void FASİLƏ(DatagramSocket 종단, int millisaniyə) throws giriş_çıxış_istisna {
+        try { 종단.setSoTimeout(millisaniyə);
         } catch (java.io.IOException XƏTA) { throw CONVERT_istisna.giriş_çıxış(XƏTA); }
         catch (RuntimeException XƏTA) { throw CONVERT_istisna.icra_etmək_əmr(XƏTA); }
     }

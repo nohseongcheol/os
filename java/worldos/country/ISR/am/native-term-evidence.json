@@ -55,5 +55,898 @@
     "verified_lexeme_history": null,
     "whole_roles": 1313,
     "pending_roles": 2317
+  },
+  "residual_names": {
+    "global_roles": {
+      "너비": "ስፋት",
+      "높이": "ቁመት",
+      "둘": "ሁለት",
+      "둘째": "ሁለተኛ",
+      "밀리초": "ሚሊሰከንድ",
+      "색": "ቀለም",
+      "설명": "ማጠቃለያ",
+      "왼쪽": "ግራ",
+      "첫째": "አንደኛ",
+      "초": "ሰከንድ",
+      "판번호": "ዝርያ",
+      "하나": "አንድ",
+      "간격": "ክፍተት",
+      "경계": "ወሰን",
+      "나누기": "ማካፈል",
+      "나라": "አገር",
+      "넷째": "አራተኛ",
+      "다섯째": "አምስተኛ",
+      "더하기": "ወፍራም_የመደመር_ምልክት",
+      "빼기": "ማይነስ",
+      "셋째": "ሦስተኛ",
+      "속도": "ፍጥነት",
+      "수": "ቁጥር",
+      "예제": "ፈለግ",
+      "이유": "ምክንያት",
+      "화면": "እስክሪን",
+      "가운데": "መሀከል",
+      "거리": "እርቀት",
+      "거짓": "ሀሰት",
+      "고유": "የተለየ",
+      "깊이": "ጥልቀት",
+      "나중에": "በኋላ",
+      "방향": "አቅጣጫ",
+      "배포": "ስርጭት",
+      "변수": "ተለዋዋጭ",
+      "새라이브러리": "አዲስ_መጻሕፍት_ቤት",
+      "새이름": "አዲስ_ስም",
+      "소켓": "ተሰኪ",
+      "수정": "ማሻሻያ",
+      "아래": "ከ_ታች",
+      "오른쪽": "በ_ቀኝ",
+      "위": "ከ_ላይ",
+      "음수": "አሉታዊ",
+      "입력": "ማስገቢያ",
+      "입력줄": "መስመር_ማስገቢያ",
+      "자바": "ጃቫ",
+      "잠금": "መቆለፊያ",
+      "참": "እውነት",
+      "최대": "ከፍተኛ",
+      "최소": "አነስተኛ",
+      "파이썬": "Python",
+      "플래그": "ባንዲራዎች",
+      "합": "ድምር",
+      "test_낱말": "test_ቃል",
+      "test_언어": "test_ቋንቋ",
+      "계속": "ቀጥል",
+      "뒤로": "ተመለስ",
+      "성공": "የተሳካ"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "መሀከል",
+      "ui/libreoffice/afed4dae060b4504"
+    ],
+    "간격": [
+      "ክፍተት",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "거리": [
+      "እርቀት",
+      "ui/libreoffice/37855705d734b2a5"
+    ],
+    "거짓": [
+      "ሀሰት",
+      "ui/libreoffice/6b1ce6e34b2305b9"
+    ],
+    "경계": [
+      "ወሰን",
+      "wikt-native/Amharic"
+    ],
+    "계속": [
+      "ቀጥል",
+      "commonvoice/am/pages/contribute/common.ftl#continue"
+    ],
+    "고유": [
+      "የተለየ",
+      "ui/libreoffice/89ddbb084cd20ae5"
+    ],
+    "글쇠판": [
+      "የቁልፍ ሰሌዳ",
+      "cldr/keyboard"
+    ],
+    "기계": [
+      "ማሽን",
+      "wikt/machine"
+    ],
+    "깊이": [
+      "ጥልቀት",
+      "ui/libreoffice/dbef70447901f730"
+    ],
+    "나누기": [
+      "ማካፈል",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "አገር",
+      "plm/28387438/amh-000"
+    ],
+    "나중에": [
+      "በኋላ",
+      "ui/libreoffice/fd798b6e034b7a70"
+    ],
+    "너비": [
+      "ስፋት",
+      "wikt/width"
+    ],
+    "넷째": [
+      "አራተኛ",
+      "wikt-native/Amharic"
+    ],
+    "높이": [
+      "ቁመት",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "አምስተኛ",
+      "wikt-native/Amharic"
+    ],
+    "닫기": [
+      "መዝጊያ",
+      "ui/libreoffice/c524b245de422074"
+    ],
+    "더하기": [
+      "ወፍራም የመደመር ምልክት",
+      "cldr/annotation-➕"
+    ],
+    "둘": [
+      "ሁለት",
+      "wikt/two",
+      {
+        "entry_language": "Amharic",
+        "form": "*kilʾ-",
+        "language": "sem-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "ሁለተኛ",
+      "wikt/second"
+    ],
+    "뒤로": [
+      "ተመለስ",
+      "commonvoice/am/pages/demo.ftl#card-button-back"
+    ],
+    "밀리초": [
+      "ሚሊሰከንድ",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "አቅጣጫ",
+      "ui/libreoffice/ea475fb1bd14024f"
+    ],
+    "배포": [
+      "ስርጭት",
+      "ui/libreoffice/955a34cb783ae2f2"
+    ],
+    "변수": [
+      "ተለዋዋጭ",
+      "ui/libreoffice/f610103f1760dc15"
+    ],
+    "빼기": [
+      "ማይነስ",
+      "cldr/annotation-➖"
+    ],
+    "사용자": [
+      "ተጠቃሚ",
+      "ui/libreoffice/9cd3d59b8cc3afb0"
+    ],
+    "사전": [
+      "መዝገበ ቃላት",
+      "ui/libreoffice/6115ee9293292e86"
+    ],
+    "새라이브러리": [
+      "አዲስ መጻሕፍት ቤት",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "አዲስ ስም",
+      "ui/libreoffice/4db13c920910af6d"
+    ],
+    "색": [
+      "ቀለም",
+      "wd/Q1075",
+      {
+        "entry_language": "Amharic",
+        "form": "*lawn",
+        "language": "sem-pro",
+        "relation": "derived"
+      }
+    ],
+    "설명": [
+      "ማጠቃለያ",
+      "mw/listfiles_description"
+    ],
+    "설정": [
+      "ማሰናጃዎች",
+      "ui/libreoffice/71c3cc03e54a78d6"
+    ],
+    "성공": [
+      "የተሳካ",
+      "commonvoice/am/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "ሦስተኛ",
+      "wikt-native/Amharic"
+    ],
+    "소켓": [
+      "ተሰኪ",
+      "ui/libreoffice/c195335caddc066e"
+    ],
+    "속도": [
+      "ፍጥነት",
+      "plm/28602793/amh-000"
+    ],
+    "수": [
+      "ቁጥር",
+      "plm/37301377/amh-000"
+    ],
+    "수정": [
+      "ማሻሻያ",
+      "ui/libreoffice/c9c4ca6370b242f4"
+    ],
+    "아래": [
+      "ከ ታች",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "언어": [
+      "ቋንቋ",
+      "wd/Q34770"
+    ],
+    "예제": [
+      "ፈለግ",
+      "wikt-native/Amharic"
+    ],
+    "오류": [
+      "ስህተት",
+      "ui/libreoffice/b50a6e41412bb184"
+    ],
+    "오른쪽": [
+      "በ ቀኝ",
+      "ui/libreoffice/b7d81ff3022e008d"
+    ],
+    "왼쪽": [
+      "ግራ",
+      "wikt/left"
+    ],
+    "위": [
+      "ከ ላይ",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "음수": [
+      "አሉታዊ",
+      "ui/libreoffice/c2742fbd8c63866e"
+    ],
+    "이름": [
+      "ስም",
+      "wd/Q82799",
+      {
+        "entry_language": "Amharic",
+        "form": "*šim-",
+        "language": "sem-pro",
+        "relation": "inherited"
+      }
+    ],
+    "이유": [
+      "ምክንያት",
+      "wikt-native/Amharic"
+    ],
+    "입력": [
+      "ማስገቢያ",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "입력줄": [
+      "መስመር ማስገቢያ",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자료": [
+      "ውሂብ",
+      "wikt/data"
+    ],
+    "자바": [
+      "ጃቫ",
+      "wd/Q251"
+    ],
+    "잠금": [
+      "መቆለፊያ",
+      "ui/libreoffice/976c9c2982d4019a"
+    ],
+    "주소": [
+      "አድራሻ",
+      "ui/libreoffice/79baa0bea50b3651"
+    ],
+    "참": [
+      "እውነት",
+      "ui/libreoffice/9f9fa95c9ef33971"
+    ],
+    "창": [
+      "መስኮት",
+      "ui/libreoffice/a808b3d31c394191"
+    ],
+    "첫째": [
+      "አንደኛ",
+      "wikt/first"
+    ],
+    "초": [
+      "ሰከንድ",
+      "cldr/duration-second"
+    ],
+    "최대": [
+      "ከፍተኛ",
+      "ui/libreoffice/d9b6bb85e0bebf57"
+    ],
+    "최소": [
+      "አነስተኛ",
+      "ui/libreoffice/5ff2eba703adde53"
+    ],
+    "출력": [
+      "ውጤት",
+      "ui/libreoffice/5da14f20831f17a5"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일": [
+      "ፋይል",
+      "wikt/file",
+      {
+        "entry_language_code": "am",
+        "form": "file",
+        "language": "en",
+        "relation": "derived"
+      }
+    ],
+    "판번호": [
+      "ዝርያ",
+      "mw/version-software-version"
+    ],
+    "플래그": [
+      "ባንዲራዎች",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "하나": [
+      "አንድ",
+      "wikt/one",
+      {
+        "entry_language": "Amharic",
+        "form": "*ʔaḥad-",
+        "language": "sem-pro",
+        "relation": "inherited"
+      }
+    ],
+    "합": [
+      "ድምር",
+      "ui/libreoffice/31cc81ab3ef514dc"
+    ],
+    "화면": [
+      "እስክሪን",
+      "ui/gtk/ae7e01f36b8da1ac"
+    ],
+    "화소": [
+      "ፒክስል",
+      "ui/libreoffice/d45f4223a4aacbc9"
+    ],
+    "활성": [
+      "ንቁ",
+      "ui/libreoffice/b6bf8199b6f7a122"
+    ]
+  },
+  "dictionary_sources": {
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/afed4dae060b4504": {
+      "component": "sc",
+      "context": "databaroptions|axis_pos",
+      "korean": "가운데",
+      "msgid": "Middle",
+      "roles": [
+        "가운데"
+      ]
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "ui/libreoffice/37855705d734b2a5": {
+      "component": "svx",
+      "context": "docking3deffects|label14",
+      "korean": "거리(_D)",
+      "msgid": "_Distance",
+      "roles": [
+        "거리"
+      ]
+    },
+    "ui/libreoffice/6b1ce6e34b2305b9": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_FALSE",
+      "korean": "거짓",
+      "msgid": "False",
+      "roles": [
+        "거짓"
+      ]
+    },
+    "wikt-native/Amharic/ወሰን": {
+      "url": "https://en.wiktionary.org/wiki/%E1%8B%88%E1%88%B0%E1%8A%95#Amharic",
+      "language": "am"
+    },
+    "commonvoice/am/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/am/pages/contribute/common.ftl"
+    },
+    "ui/libreoffice/89ddbb084cd20ae5": {
+      "component": "dbaccess",
+      "context": "indexdesigndialog|UNIQUE",
+      "korean": "고유(_U)",
+      "msgid": "_Unique",
+      "roles": [
+        "고유"
+      ]
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "ui/libreoffice/dbef70447901f730": {
+      "component": "svx",
+      "context": "docking3deffects|depthft",
+      "korean": "깊이(_D)",
+      "msgid": "_Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "ui/libreoffice/fd798b6e034b7a70": {
+      "component": "dbaccess",
+      "context": "migrationwarndialog|later",
+      "korean": "나중에(_L)",
+      "msgid": "_Later",
+      "roles": [
+        "나중에"
+      ]
+    },
+    "wikt/width": {
+      "url": "https://en.wiktionary.org/wiki/width#English"
+    },
+    "wikt-native/Amharic/አራተኛ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%8A%A0%E1%88%AB%E1%89%B0%E1%8A%9B#Amharic",
+      "language": "am"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt-native/Amharic/አምስተኛ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%8A%A0%E1%88%9D%E1%88%B5%E1%89%B0%E1%8A%9B#Amharic",
+      "language": "am"
+    },
+    "ui/libreoffice/c524b245de422074": {
+      "component": "xmlsecurity",
+      "context": "stock",
+      "korean": "닫기(_C)",
+      "msgid": "_Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/am/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/am/pages/demo.ftl"
+    },
+    "ui/libreoffice/ea475fb1bd14024f": {
+      "component": "svx",
+      "context": "findreplacedialog|searchdir",
+      "korean": "방향:",
+      "msgid": "Direction:",
+      "roles": [
+        "방향"
+      ]
+    },
+    "ui/libreoffice/955a34cb783ae2f2": {
+      "component": "sc",
+      "context": "randomnumbergenerator|distribution-label",
+      "korean": "배포:",
+      "msgid": "Distribution:",
+      "roles": [
+        "배포"
+      ]
+    },
+    "ui/libreoffice/f610103f1760dc15": {
+      "component": "basctl",
+      "context": "dockingwatch|RID_STR_WATCHVARIABLE",
+      "korean": "변수",
+      "msgid": "Variable",
+      "roles": [
+        "변수"
+      ]
+    },
+    "ui/libreoffice/9cd3d59b8cc3afb0": {
+      "component": "svx",
+      "context": "RID_SVXSTRARY_PAPERSIZE_DRAW",
+      "korean": "사용자",
+      "msgid": "User",
+      "roles": [
+        "사용자"
+      ]
+    },
+    "ui/libreoffice/6115ee9293292e86": {
+      "component": "svtools",
+      "context": "STR_SVT_COLLATE_DICTIONARY",
+      "korean": "사전",
+      "msgid": "Dictionary",
+      "roles": [
+        "사전"
+      ]
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/4db13c920910af6d": {
+      "component": "sc",
+      "context": "movecopysheet|newNameLabel",
+      "korean": "새 이름(_N)",
+      "msgid": "New _name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "ui/libreoffice/71c3cc03e54a78d6": {
+      "component": "svx",
+      "context": "adddataitemdialog|label4",
+      "korean": "설정",
+      "msgid": "Settings",
+      "roles": [
+        "설정"
+      ]
+    },
+    "commonvoice/am/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/am/pages/contribute/common.ftl"
+    },
+    "wikt-native/Amharic/ሦስተኛ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%88%A6%E1%88%B5%E1%89%B0%E1%8A%9B#Amharic",
+      "language": "am"
+    },
+    "ui/libreoffice/c195335caddc066e": {
+      "component": "dbaccess",
+      "context": "generalspecialjdbcdetailspage|socketLabel",
+      "korean": "소켓:",
+      "msgid": "Socket:",
+      "roles": [
+        "소켓"
+      ]
+    },
+    "ui/libreoffice/c9c4ca6370b242f4": {
+      "component": "svx",
+      "context": "chinesedictionary|modify",
+      "korean": "수정(_M)",
+      "msgid": "_Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "wikt-native/Amharic/ፈለግ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%8D%88%E1%88%88%E1%8C%8D#Amharic",
+      "language": "am"
+    },
+    "ui/libreoffice/b50a6e41412bb184": {
+      "component": "vcl",
+      "context": "SV_MSGBOX_ERROR",
+      "korean": "오류",
+      "msgid": "Error",
+      "roles": [
+        "오류"
+      ]
+    },
+    "ui/libreoffice/b7d81ff3022e008d": {
+      "component": "svx",
+      "context": "RID_SVXITEMS_PAGE_USAGE_RIGHT",
+      "korean": "오른쪽",
+      "msgid": "Right",
+      "roles": [
+        "오른쪽"
+      ]
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/libreoffice/c2742fbd8c63866e": {
+      "component": "sfx2",
+      "context": "editdurationdialog|negative",
+      "korean": "음수(_N)",
+      "msgid": "_Negative",
+      "roles": [
+        "음수"
+      ]
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "wikt-native/Amharic/ምክንያት": {
+      "url": "https://en.wiktionary.org/wiki/%E1%88%9D%E1%8A%AD%E1%8A%95%E1%8B%AB%E1%89%B5#Amharic",
+      "language": "am"
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "wikt/data": {
+      "url": "https://en.wiktionary.org/wiki/data#English"
+    },
+    "wd/Q251": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q251.json",
+      "revision": 2582093256
+    },
+    "ui/libreoffice/976c9c2982d4019a": {
+      "component": "sc",
+      "context": "notebookbar_groups|lockb",
+      "korean": "잠금",
+      "msgid": "Lock",
+      "roles": [
+        "잠금"
+      ]
+    },
+    "ui/libreoffice/79baa0bea50b3651": {
+      "component": "svx",
+      "context": "imapdialog|urlft",
+      "korean": "주소:",
+      "msgid": "Address:",
+      "roles": [
+        "주소"
+      ]
+    },
+    "ui/libreoffice/9f9fa95c9ef33971": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_TRUE",
+      "korean": "참",
+      "msgid": "True",
+      "roles": [
+        "참"
+      ]
+    },
+    "ui/libreoffice/a808b3d31c394191": {
+      "component": "sc",
+      "context": "tpviewpage|label5",
+      "korean": "창",
+      "msgid": "Window",
+      "roles": [
+        "창"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "ui/libreoffice/d9b6bb85e0bebf57": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최대",
+      "msgid": "Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "ui/libreoffice/5ff2eba703adde53": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최소",
+      "msgid": "Minimum",
+      "roles": [
+        "최소"
+      ]
+    },
+    "ui/libreoffice/5da14f20831f17a5": {
+      "component": "dbaccess",
+      "context": "directsqldialog|label3",
+      "korean": "출력",
+      "msgid": "Output",
+      "roles": [
+        "출력"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/file": {
+      "url": "https://en.wiktionary.org/wiki/file#English"
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "ui/libreoffice/31cc81ab3ef514dc": {
+      "component": "svx",
+      "context": "functionmenu|sum",
+      "korean": "합",
+      "msgid": "Sum",
+      "roles": [
+        "합"
+      ]
+    },
+    "ui/gtk/ae7e01f36b8da1ac": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "화면",
+      "msgid": "Screen",
+      "roles": [
+        "화면"
+      ]
+    },
+    "ui/libreoffice/d45f4223a4aacbc9": {
+      "component": "vcl",
+      "context": "SV_FUNIT_STRINGS",
+      "korean": "픽셀",
+      "msgid": "pixel",
+      "roles": [
+        "화소"
+      ]
+    },
+    "ui/libreoffice/b6bf8199b6f7a122": {
+      "component": "svx",
+      "context": "imapdialog|TBI_ACTIVE",
+      "korean": "활성",
+      "msgid": "Active",
+      "roles": [
+        "활성"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ቃል",
+      "subject_role": "단어",
+      "attestation": [
+        "ቃል",
+        "wikt-native/Amharic",
+        {
+          "entry_language": "Amharic",
+          "form": "*ḳawl-",
+          "language": "sem-wes-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Amharic/ቃል": {
+          "url": "https://en.wiktionary.org/wiki/%E1%89%83%E1%88%8D#Amharic",
+          "language": "am"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_ቋንቋ",
+      "subject_role": "언어",
+      "attestation": [
+        "ቋንቋ",
+        "wd/Q34770"
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        }
+      }
+    }
   }
 }

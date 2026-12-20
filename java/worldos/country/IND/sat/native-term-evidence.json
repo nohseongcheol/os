@@ -38,5 +38,371 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "ᱥᱟᱡᱟᱣᱠᱚ",
+      "오류": "ᱦᱩᱲᱟᱹᱜ",
+      "이름": "ᱧᱩᱛᱩᱢ",
+      "파일": "ᱨᱮᱫ",
+      "도구": "ᱥᱟᱯᱟᱯᱠᱚ",
+      "취소": "ᱵᱟᱫᱽ",
+      "파일명": "ᱨᱮᱫ_ᱧᱩᱛᱩᱢ",
+      "가운데": "ᱜᱚᱵᱷᱚ",
+      "값": "ᱫᱟᱢ",
+      "높이": "ᱩᱥᱩᱞ",
+      "둘": "ᱵᱟᱨ",
+      "색": "ᱨᱚᱝ",
+      "암호": "ᱫᱟᱱᱟᱝ_ᱥᱟᱵᱟᱫᱽ",
+      "언어": "ᱯᱟᱹᱨᱥᱤ",
+      "초": "ᱴᱤᱯᱤᱡ",
+      "하나": "ᱮᱠᱚ",
+      "규칙": "ᱱᱤᱭᱚᱢ",
+      "기계": "ᱢᱤᱥᱤᱱ",
+      "단어": "ᱟᱹᱲᱟᱹ",
+      "test_낱말": "test_ᱟᱹᱲᱟᱹ",
+      "test_언어": "test_ᱯᱟᱹᱨᱥᱤ",
+      "계속": "ᱞᱟᱦᱟ",
+      "내려받기": "ᱰᱟᱣᱱᱞᱳᱰ",
+      "다음": "ᱤᱱᱟᱹ_ᱛᱟᱭᱚᱱ",
+      "닫기": "ᱵᱚᱸᱫᱽ",
+      "도움말": "ᱜᱚᱲᱚ",
+      "뒤로": "ᱯᱟᱹᱪᱞᱟᱹ",
+      "매크로": "ᱢᱟᱨᱟᱝ",
+      "성공": "ᱨᱟᱹᱥ_ᱞᱮᱠᱷᱟᱛᱮ",
+      "예제": "ᱫᱟᱹᱭᱠᱟᱹ",
+      "자바": "Java",
+      "저장": "ᱥᱟᱺᱪᱟᱣ_ᱢᱮ",
+      "크기": "ᱢᱟᱯ",
+      "파이썬": "ᱯᱟᱭᱛᱷᱚᱱ",
+      "판번호": "ᱵᱷᱟᱹᱨᱥᱚᱱ"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "ᱜᱚᱵᱷᱚ",
+      "wikt/middle"
+    ],
+    "값": [
+      "ᱫᱟᱢ",
+      "mw/redirect-value"
+    ],
+    "계속": [
+      "ᱞᱟᱦᱟ",
+      "commonvoice/sat/pages/contribute/common.ftl#continue"
+    ],
+    "규칙": [
+      "ᱱᱤᱭᱚᱢ",
+      "wikt-native/Santali"
+    ],
+    "기계": [
+      "ᱢᱤᱥᱤᱱ",
+      "wikt-native/Santali",
+      {
+        "entry_language": "Santali",
+        "form": "machine",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "내려받기": [
+      "ᱰᱟᱣᱱᱞᱳᱰ",
+      "commonvoice/sat/pages/datasets.ftl#download"
+    ],
+    "높이": [
+      "ᱩᱥᱩᱞ",
+      "wd/P2048"
+    ],
+    "다음": [
+      "ᱤᱱᱟᱹ ᱛᱟᱭᱚᱱ",
+      "commonvoice/sat/pages/demo.ftl#card-button-next"
+    ],
+    "단어": [
+      "ᱟᱹᱲᱟᱹ",
+      "wikt-native/Santali"
+    ],
+    "닫기": [
+      "ᱵᱚᱸᱫᱽ",
+      "commonvoice/sat/pages/profile/info.ftl#profile-close"
+    ],
+    "도구": [
+      "ᱥᱟᱯᱟᱯᱠᱚ",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "ᱜᱚᱲᱚ",
+      "commonvoice/sat/pages/common.ftl#help"
+    ],
+    "둘": [
+      "ᱵᱟᱨ",
+      "wikt/two",
+      {
+        "entry_language": "Santali",
+        "form": "*bar",
+        "language": "mun-pro",
+        "relation": "inherited"
+      }
+    ],
+    "뒤로": [
+      "ᱯᱟᱹᱪᱞᱟᱹ",
+      "commonvoice/sat/pages/demo.ftl#card-button-back"
+    ],
+    "매크로": [
+      "ᱢᱟᱨᱟᱝ",
+      "ui/libreoffice/6fe00d42a6568a65"
+    ],
+    "색": [
+      "ᱨᱚᱝ",
+      "wd/Q1075",
+      {
+        "entry_language": "Santali",
+        "form": "রং",
+        "language": "bn",
+        "relation": "borrowed"
+      }
+    ],
+    "성공": [
+      "ᱨᱟᱹᱥ ᱞᱮᱠᱷᱟᱛᱮ",
+      "commonvoice/sat/pages/contribute/common.ftl#success"
+    ],
+    "암호": [
+      "ᱫᱟᱱᱟᱝ ᱥᱟᱵᱟᱫᱽ",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "ᱯᱟᱹᱨᱥᱤ",
+      "mw/pagelang-language"
+    ],
+    "예제": [
+      "ᱫᱟᱹᱭᱠᱟᱹ",
+      "ui/libreoffice/52916ad4eb47a10d"
+    ],
+    "이름": [
+      "ᱧᱩᱛᱩᱢ",
+      "wd/Q82799"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "ᱥᱟᱺᱪᱟᱣ ᱢᱮ",
+      "commonvoice/sat/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "초": [
+      "ᱴᱤᱯᱤᱡ",
+      "wd/Q11574"
+    ],
+    "크기": [
+      "ᱢᱟᱯ",
+      "commonvoice/sat/pages/datasets.ftl#size"
+    ],
+    "파이썬": [
+      "ᱯᱟᱭᱛᱷᱚᱱ",
+      "wd/Q28865"
+    ],
+    "파일명": [
+      "ᱨᱮᱫ ᱧᱩᱛᱩᱢ",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "ᱵᱷᱟᱹᱨᱥᱚᱱ",
+      "commonvoice/sat/pages/datasets.ftl#dataset-version"
+    ],
+    "하나": [
+      "ᱮᱠᱚ",
+      "wikt/one",
+      {
+        "entry_language": "Santali",
+        "form": "एक",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/sat/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sat/pages/contribute/common.ftl"
+    },
+    "wikt-native/Santali/ᱱᱤᱭᱚᱢ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%B1%B1%E1%B1%A4%E1%B1%AD%E1%B1%9A%E1%B1%A2#Santali",
+      "language": "sat"
+    },
+    "wikt-native/Santali/ᱢᱤᱥᱤᱱ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%B1%A2%E1%B1%A4%E1%B1%A5%E1%B1%A4%E1%B1%B1#Santali",
+      "language": "sat"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "commonvoice/sat/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sat/pages/datasets.ftl"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "commonvoice/sat/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sat/pages/demo.ftl"
+    },
+    "wikt-native/Santali/ᱟᱹᱲᱟᱹ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%B1%9F%E1%B1%B9%E1%B1%B2%E1%B1%9F%E1%B1%B9#Santali",
+      "language": "sat"
+    },
+    "commonvoice/sat/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sat/pages/profile/info.ftl"
+    },
+    "commonvoice/sat/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sat/pages/common.ftl"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "commonvoice/sat/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sat/pages/demo.ftl"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/6fe00d42a6568a65": {
+      "component": "cui",
+      "context": "STR_MACRO",
+      "korean": "매크로",
+      "msgid": "Macro",
+      "roles": [
+        "매크로"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "commonvoice/sat/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sat/pages/contribute/common.ftl"
+    },
+    "ui/libreoffice/52916ad4eb47a10d": {
+      "component": "cui",
+      "context": "imagetabpage|CTL_IMAGE_PREVIEW-atkobject",
+      "korean": "예제",
+      "msgid": "Example",
+      "roles": [
+        "예제"
+      ]
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/sat/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sat/pages/profile/info.ftl"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "commonvoice/sat/pages/datasets.ftl#size": {
+      "key": "size",
+      "english": "Size",
+      "korean": "크기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sat/pages/datasets.ftl"
+    },
+    "wd/Q28865": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q28865.json",
+      "revision": 2579905709
+    },
+    "commonvoice/sat/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sat/pages/datasets.ftl"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ᱟᱹᱲᱟᱹ",
+      "subject_role": "단어",
+      "attestation": [
+        "ᱟᱹᱲᱟᱹ",
+        "wikt-native/Santali"
+      ],
+      "sources": {
+        "wikt-native/Santali/ᱟᱹᱲᱟᱹ": {
+          "url": "https://en.wiktionary.org/wiki/%E1%B1%9F%E1%B1%B9%E1%B1%B2%E1%B1%9F%E1%B1%B9#Santali",
+          "language": "sat"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_ᱯᱟᱹᱨᱥᱤ",
+      "subject_role": "언어",
+      "attestation": [
+        "ᱯᱟᱹᱨᱥᱤ",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

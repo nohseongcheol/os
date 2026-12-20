@@ -51,8 +51,8 @@ public final class 과정 {
         return 종료값;
     }
 
-    public void 종료(int 값) {
-        종료값 = 값 & 0xff;
+    public void 종료(int brihan_sspug) {
+        종료값 = brihan_sspug & 0xff;
         상태 = 과정상태.종료;
     }
 

@@ -3,23 +3,23 @@ import sys
 import json
 import hashlib
 import gc
-import jkoros as 운영체제
+import jkoros as pergala_xebitandinê
 
 목록경로 = "/lib/.pip.json"
 
 
 def 지문(자료):
-    return "".join("%02x" % 값 for 값 in hashlib.sha256(자료).digest())
+    return "".join("%02x" % Nirx for Nirx in hashlib.sha256(자료).digest())
 
 
 def 목록읽기():
-    if 운영체제.path_kind(목록경로) == 0:
+    if pergala_xebitandinê.path_kind(목록경로) == 0:
         return {}
-    return json.loads(운영체제.read(목록경로).decode("utf-8"))
+    return json.loads(pergala_xebitandinê.read(목록경로).decode("utf-8"))
 
 
 def 기록쓰기(RÊ, 자료):
-    if 운영체제.write(RÊ, 자료) != len(자료):
+    if pergala_xebitandinê.write(RÊ, 자료) != len(자료):
         raise OSError(28)
 
 
@@ -40,65 +40,65 @@ class 수신흐름:
     def __init__(자신, 종단):
         자신.종단 = 종단
         자신.남은자료 = b""
-        자신.Bimeşîne = 운영체제.ticks_ms()
+        자신.Bimeşîne = pergala_xebitandinê.ticks_ms()
 
-    def 정확히읽기(자신, 길이):
+    def 정확히읽기(자신, dirêjahî):
         자료 = bytearray()
-        while len(자료) < 길이:
-            if 운영체제.ticks_ms() - 자신.Bimeşîne > 90000:
+        while len(자료) < dirêjahî:
+            if pergala_xebitandinê.ticks_ms() - 자신.Bimeşîne > 90000:
                 raise ValueError("꾸러미 중계 응답 시간 초과")
             if not 자신.남은자료:
                 try:
-                    자신.남은자료 = 운영체제.tcp_read(자신.종단, 512)
+                    자신.남은자료 = pergala_xebitandinê.tcp_read(자신.종단, 512)
                 except OSError as Çewtî:
                     if Çewtî.args[0] != 11:
                         raise
-                    운영체제.sleep_ms(10)
+                    pergala_xebitandinê.sleep_ms(10)
                     continue
                 if not 자신.남은자료:
                     raise ValueError("꾸러미 전송이 중간에 끝났습니다.")
-            개수 = min(길이 - len(자료), len(자신.남은자료))
+            개수 = min(dirêjahî - len(자료), len(자신.남은자료))
             자료.extend(자신.남은자료[:개수])
             자신.남은자료 = 자신.남은자료[개수:]
-            운영체제.sleep_ms(0)
+            pergala_xebitandinê.sleep_ms(0)
         return bytes(자료)
 
 
 def 내려받기(요청, 접속번호):
     if len(요청) > 96 or any(글자 not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-=" for 글자 in 요청):
         raise ValueError("사용법: pip install Nav 또는 Nav==버전")
-    종단 = 운영체제.tcp_open()
+    종단 = pergala_xebitandinê.tcp_open()
     try:
-        Bimeşîne = 운영체제.ticks_ms()
+        Bimeşîne = pergala_xebitandinê.ticks_ms()
         while True:
             try:
-                운영체제.tcp_connect(종단, "10.0.2.2", 접속번호)
+                pergala_xebitandinê.tcp_connect(종단, "10.0.2.2", 접속번호)
                 break
             except OSError as Çewtî:
-                if Çewtî.args[0] not in (11, 115) or 운영체제.ticks_ms() - Bimeşîne > 5000:
+                if Çewtî.args[0] not in (11, 115) or pergala_xebitandinê.ticks_ms() - Bimeşîne > 5000:
                     raise ValueError("꾸러미 중계 Girêbide 실패: 호스트에서 --network --pip로 실행하십시오.")
-                운영체제.sleep_ms(10)
+                pergala_xebitandinê.sleep_ms(10)
         자료 = (요청 + "\n").encode()
         while 자료:
             try:
-                개수 = 운영체제.tcp_write(종단, 자료)
+                개수 = pergala_xebitandinê.tcp_write(종단, 자료)
                 if not 개수:
                     raise ValueError("꾸러미 요청 전송 실패")
                 자료 = 자료[개수:]
             except OSError as Çewtî:
                 if Çewtî.args[0] != 11:
                     raise
-                운영체제.sleep_ms(10)
-                if 운영체제.ticks_ms() - Bimeşîne > 10000:
+                pergala_xebitandinê.sleep_ms(10)
+                if pergala_xebitandinê.ticks_ms() - Bimeşîne > 10000:
                     raise ValueError("꾸러미 요청 전송 시간 초과")
         흐름 = 수신흐름(종단)
         머리 = 흐름.정확히읽기(8)
         if 머리[:4] != b"JKP1":
             raise ValueError("꾸러미 전송 규약 불일치")
-        길이 = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
-        if 길이 > 8192:
+        dirêjahî = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
+        if dirêjahî > 8192:
             raise ValueError("꾸러미 명세가 너무 큽니다.")
-        명세 = json.loads(흐름.정확히읽기(길이).decode())
+        명세 = json.loads(흐름.정확히읽기(dirêjahî).decode())
         if "error" in 명세:
             raise ValueError(명세["error"])
         if not 1 <= len(명세["files"]) <= 16:
@@ -119,7 +119,7 @@ def 내려받기(요청, 접속번호):
             gc.collect()
         return 명세, 파일들
     finally:
-        운영체제.udp_close(종단)
+        pergala_xebitandinê.udp_close(종단)
 
 
 def 설치(요청, 접속번호):
@@ -130,45 +130,45 @@ def 설치(요청, 접속번호):
     if Nav in 목록:
         if 목록[Nav]["version"] == 명세["version"]:
             for RÊ, 지문값 in 목록[Nav]["files"].items():
-                if 운영체제.path_kind(RÊ) != 1 or 지문(운영체제.read(RÊ)) != 지문값:
+                if pergala_xebitandinê.path_kind(RÊ) != 1 or 지문(pergala_xebitandinê.read(RÊ)) != 지문값:
                     raise ValueError("설치된 꾸러미 파일이 달라졌습니다: " + RÊ)
             print("이미 설치됨:", Nav, 명세["version"])
             return
         raise ValueError("다른 버전이 있습니다. pip uninstall로 제거한 뒤 설치하십시오.")
     for RÊ in 파일들:
-        if 운영체제.path_kind(RÊ):
+        if pergala_xebitandinê.path_kind(RÊ):
             raise ValueError("기존 파일을 덮어쓰지 않습니다: " + RÊ)
     목록[Nav] = {"version": 명세["version"], "files": {RÊ: 지문(자료) for RÊ, 자료 in 파일들.items()}}
     새목록 = json.dumps(목록).encode()
     if len(새목록) > 16384:
         raise ValueError("꾸러미 목록 Mezinahî 초과")
-    이전목록 = 운영체제.read(목록경로) if 운영체제.path_kind(목록경로) else None
+    이전목록 = pergala_xebitandinê.read(목록경로) if pergala_xebitandinê.path_kind(목록경로) else None
     만든파일 = []
     만든폴더 = []
     try:
         for RÊ, 자료 in 파일들.items():
             부분들 = RÊ.split("/")
             for 수 in range(2, len(부분들)):
-                폴더 = "/".join(부분들[:수])
-                종류 = 운영체제.path_kind(폴더)
+                Peldank = "/".join(부분들[:수])
+                종류 = pergala_xebitandinê.path_kind(Peldank)
                 if 종류 == 0:
-                    운영체제.mkdir(폴더)
-                    만든폴더.append(폴더)
+                    pergala_xebitandinê.mkdir(Peldank)
+                    만든폴더.append(Peldank)
                 elif 종류 != 2:
-                    raise ValueError("폴더 경로에 파일이 있습니다: " + 폴더)
+                    raise ValueError("Peldank 경로에 파일이 있습니다: " + Peldank)
             만든파일.append(RÊ)
             기록쓰기(RÊ, 자료)
         기록쓰기(목록경로, 새목록)
     except Exception:
         for RÊ in 만든파일:
-            if 운영체제.path_kind(RÊ):
-                운영체제.remove(RÊ)
-        for 폴더 in reversed(만든폴더):
-            운영체제.rmdir(폴더)
+            if pergala_xebitandinê.path_kind(RÊ):
+                pergala_xebitandinê.remove(RÊ)
+        for Peldank in reversed(만든폴더):
+            pergala_xebitandinê.rmdir(Peldank)
         if 이전목록 is not None:
             기록쓰기(목록경로, 이전목록)
-        elif 운영체제.path_kind(목록경로):
-            운영체제.remove(목록경로)
+        elif pergala_xebitandinê.path_kind(목록경로):
+            pergala_xebitandinê.remove(목록경로)
         raise
     print("설치 완료:", Nav, 명세["version"], "→ /lib (RAM)")
 
@@ -178,10 +178,10 @@ def 제거(Nav):
     if Nav not in 목록:
         raise ValueError("설치되지 않은 꾸러미입니다: " + Nav)
     for RÊ, 지문값 in 목록[Nav]["files"].items():
-        if 운영체제.path_kind(RÊ) != 1 or 지문(운영체제.read(RÊ)) != 지문값:
+        if pergala_xebitandinê.path_kind(RÊ) != 1 or 지문(pergala_xebitandinê.read(RÊ)) != 지문값:
             raise ValueError("사용자가 바꾼 파일을 보존합니다: " + RÊ)
     for RÊ in 목록[Nav]["files"]:
-        운영체제.remove(RÊ)
+        pergala_xebitandinê.remove(RÊ)
     del 목록[Nav]
     기록쓰기(목록경로, json.dumps(목록).encode())
     print("제거 완료:", Nav)
@@ -202,7 +202,7 @@ def Bimeşîne(인수):
     elif not 인수 or 인수 in (["--help"], ["--version"]):
         print("jkoros pip 1 / MicroPython 소스 설치기 (PyPA pip 전체가 아님)")
         print("pip install Nav[==버전] [--port 8027] | pip list | pip uninstall Nav")
-        print("호스트: 도구/실행.py --network --pip; /lib는 재부팅 때 사라지는 RAM입니다.")
+        print("호스트: Qutiya_amûran/실행.py --network --pip; /lib는 재부팅 때 사라지는 RAM입니다.")
     else:
         raise ValueError("pip --help로 사용법을 확인하십시오.")
 

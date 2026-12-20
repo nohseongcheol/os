@@ -25,7 +25,7 @@ public final class gabyjak_sintaksis {
                 int 따옴표 = 0;
                 while (현재자리 < 항목수) {
                     nyşanyň_kody = Çeşme[기준자리 + 현재자리];
-                    if (nyşanyň_kody == '`' && 따옴표 != 39 || nyşanyň_kody == '$' && 따옴표 != 39 && 현재자리 + 1 < 항목수 && Çeşme[기준자리 + 현재자리 + 1] == '(') { Hata("buýruk 결과 치환은 지원하지 않습니다"); return -1; }
+                    if (nyşanyň_kody == '`' && 따옴표 != 39 || nyşanyň_kody == '$' && 따옴표 != 39 && 현재자리 + 1 < 항목수 && Çeşme[기준자리 + 현재자리 + 1] == '(') { Hata("buýruk netije 치환은 지원하지 않습니다"); return -1; }
                     if (nyşanyň_kody == '\\' && 따옴표 != 39) { if (++현재자리 == 항목수) { Hata("setir 끝의 역빗금 뒤에 문자가 필요합니다"); return -1; } 현재자리++; continue; }
                     if (nyşanyň_kody == 따옴표) { 따옴표 = 0; 현재자리++; continue; }
                     if (따옴표 == 0 && (nyşanyň_kody == 39 || nyşanyň_kody == 34)) { 따옴표 = nyşanyň_kody; 현재자리++; continue; }
@@ -155,10 +155,10 @@ public final class gabyjak_sintaksis {
                         if (입출력바꿈 == 0) 셸입출력.입력파일 = 처리값; else 셸입출력.çykyş_faýly_9ceb7bd4 = 처리값;
                     }
                     셸입출력.Rugsat_ber_interaktiw = 중첩깊이 == 0 && 읽는자리 == 0 && 다음자리 == 총수;
-                    깊이 = 중첩깊이; 명령해석기.결과 = 0; 보드.입출력전환(1);
+                    깊이 = 중첩깊이; 명령해석기.netije = 0; 보드.입출력전환(1);
                     명령해석기.buýruk();
                     보드.터미널(3);
-                    int 반환값 = 명령해석기.결과, Stream_säwlik = 셸입출력.näsazlyk_baha;
+                    int 반환값 = 명령해석기.netije, Stream_säwlik = 셸입출력.näsazlyk_baha;
                     셸입출력.끝(); 연결중 = false;
                     ýagdaý_baha = Stream_säwlik < 0 ? 1 : 반환값;
                     if (Stream_säwlik < 0) { 명령해석기.Hata(Stream_säwlik); return; }
@@ -171,7 +171,7 @@ public final class gabyjak_sintaksis {
         }
     }
     static void ýerine_ýetir_faýl() {
-        if (명령해석기.토큰수 != 2 || 깊이 >= 3) { 명령해석기.결과 = 2; 단말.Ýaz("사용법: sh Faýl (중첩 깊이 <= 3)\n"); return; }
+        if (명령해석기.토큰수 != 2 || 깊이 >= 3) { 명령해석기.netije = 2; 단말.Ýaz("사용법: sh Faýl (중첩 깊이 <= 3)\n"); return; }
         int 중첩깊이 = 깊이 + 1, 처리값 = 명령해석기.Ýol(1); if (처리값 >= 0) 처리값 = ýat_Faýllar.Aç(0);
         if (처리값 < 0) { 명령해석기.Hata(처리값); return; }
         int 항목수 = 0, baýt_maglumat;
@@ -182,6 +182,6 @@ public final class gabyjak_sintaksis {
             int 유효길이 = 끝자리 - 읽는자리; if (유효길이 > 0 && skript_baha[중첩깊이 * 16384 + 끝자리 - 1] == 13) 유효길이--;
             ýerine_ýetir_buýruk(skript_baha, 중첩깊이 * 16384 + 읽는자리, 유효길이, 중첩깊이); 읽는자리 = 끝자리 + 1;
         }
-        명령해석기.결과 = ýagdaý_baha; skript_tamamla = false; 깊이 = 중첩깊이 - 1;
+        명령해석기.netije = ýagdaý_baha; skript_tamamla = false; 깊이 = 중첩깊이 - 1;
     }
 }

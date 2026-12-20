@@ -238,3 +238,28 @@ maschineMaschinenwort werkzeugGUIText(maschineMaschinenwort bezeichnerWert,masch
     for(maschineMaschinenwort ordnungszahlIndex=0;ordnungszahlIndex<elementeintragAnzahl;ordnungszahlIndex++){unsigned zeichenKodierung=ursprünglichAdresse[ordnungszahlIndex+1];if(zeichenKodierung>=0xd800&&zeichenKodierung<=0xdbff&&ordnungszahlIndex+1<elementeintragAnzahl){unsigned niedrigWert=ursprünglichAdresse[++ordnungszahlIndex+1];if(niedrigWert<0xdc00||niedrigWert>0xdfff)return (uint32_t)-22;zeichenKodierung=0x10000+((zeichenKodierung-0xd800)<<10)+niedrigWert-0xdc00;}if(eintragAnzahl==127)return (uint32_t)-22;Daten[eintragAnzahl++]=zeichenKodierung;}
     return (uint32_t)benutzerAufrufen(21,bezeichnerWert,(maschineMaschinenwort)Daten,eintragAnzahl,0,0,0);
 }
+
+extern __typeof__(betriebskernNotstopp) kernel_panic __attribute__((alias("betriebskernNotstopp")));
+extern __typeof__(werkzeugArgument) tool_argument __attribute__((alias("werkzeugArgument")));
+extern __typeof__(werkzeugArgumentanzahl) tool_argc __attribute__((alias("werkzeugArgumentanzahl")));
+extern __typeof__(werkzeugArt) tool_kind __attribute__((alias("werkzeugArt")));
+extern __typeof__(werkzeugDatenstrom) tool_stream __attribute__((alias("werkzeugDatenstrom")));
+extern __typeof__(werkzeugDrucken) tool_print __attribute__((alias("werkzeugDrucken")));
+extern __typeof__(werkzeugGUI) tool_gui __attribute__((alias("werkzeugGUI")));
+extern __typeof__(werkzeugGUIText) tool_gui_text __attribute__((alias("werkzeugGUIText")));
+extern __typeof__(werkzeugGrafikWarten) tool_graphics_wait __attribute__((alias("werkzeugGrafikWarten")));
+extern __typeof__(werkzeugLesen) tool_read __attribute__((alias("werkzeugLesen")));
+extern __typeof__(werkzeugLesenByte) tool_read_byte __attribute__((alias("werkzeugLesenByte")));
+extern __typeof__(werkzeugRechteck) tool_rectangle __attribute__((alias("werkzeugRechteck")));
+extern __typeof__(werkzeugSchließen) tool_close __attribute__((alias("werkzeugSchließen")));
+extern __typeof__(werkzeugSchreiben) tool_write __attribute__((alias("werkzeugSchreiben")));
+extern __typeof__(werkzeugSchreibenByte) tool_write_byte __attribute__((alias("werkzeugSchreibenByte")));
+extern __typeof__(werkzeugUDPEmpfangsvorgang) tool_udp_recv __attribute__((alias("werkzeugUDPEmpfangsvorgang")));
+extern __typeof__(werkzeugUDPPort) tool_udp_port __attribute__((alias("werkzeugUDPPort")));
+extern __typeof__(werkzeugUDPSenden) tool_udp_send __attribute__((alias("werkzeugUDPSenden")));
+extern __typeof__(werkzeugUDPSendenAdresse) tool_udp_send_address __attribute__((alias("werkzeugUDPSendenAdresse")));
+extern __typeof__(werkzeugUDPÖffnen) tool_udp_open __attribute__((alias("werkzeugUDPÖffnen")));
+extern __typeof__(werkzeugVerbinden) tool_connect __attribute__((alias("werkzeugVerbinden")));
+extern __typeof__(werkzeugVergangeneMillisekunden) tool_millis __attribute__((alias("werkzeugVergangeneMillisekunden")));
+extern __typeof__(werkzeugZeichen) tool_character __attribute__((alias("werkzeugZeichen")));
+extern __typeof__(werkzeugÖffnen) tool_open __attribute__((alias("werkzeugÖffnen")));

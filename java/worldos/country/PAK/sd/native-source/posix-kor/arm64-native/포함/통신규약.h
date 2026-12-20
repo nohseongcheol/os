@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* 한국어 자료형은 ميڪرو_قدر 별칭이 아닌 독립된 구조체다.
- * پتو(住所)는 도착할 곳, 갈래는 پتو آپريٽنگ_سسٽم_قدر, 전문(電文)은 경계 있는 통신 자료다. */
+ * پتو(住所)는 도착할 곳, 갈래는 پتو آپريٽنگ_سسٽم_قدر, 전문(電文)은 경계 있는 سنچار 자료다. */
 enum نيٽ_ورڪ_لاڳاتار_جزو {
     ڪلائوڊ_خاندان = 2, اسٽريم_نيٽ_ورڪ = 1, 전문통신 = 2,
     흐름전송규약 = 6, 전문전송규약 = 17,
@@ -46,14 +46,14 @@ int ڪنيڪٽ_نيٽ_ورڪ(int 종단, const struct 통신주소 *پتو, 통�
 int 통신연결기다리기(int 종단, int 대기수);
 int قبول_ڪريو_نيٽ_ورڪ_ڪنيڪشن(int 종단, struct 통신주소 *پتو, 통신주소길이형 *لمبائي_قدر);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
+int pk_connect(int fd, const struct pk_sockaddr *پتو, pk_socklen_t لمبائي_قدر);
 int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_accept(int fd, struct pk_sockaddr *پتو, pk_socklen_t *لمبائي_قدر);
+int pk_socket(int پتو_خاندان, int type, int منتقلي_پروٽوڪو0ل);
+int pk_bind(int fd, const struct pk_sockaddr *پتو, pk_socklen_t لمبائي_قدر);
+intptr_t pk_sendto(int fd, const void *ڪوائف, size_t count, int سيٽنگون, const struct pk_sockaddr *پتو, pk_socklen_t لمبائي_قدر);
+intptr_t pk_recvfrom(int fd, void *ڪوائف, size_t count, int سيٽنگون, struct pk_sockaddr *پتو, pk_socklen_t *لمبائي_قدر);
+int pk_getsockname(int fd, struct pk_sockaddr *پتو, pk_socklen_t *لمبائي_قدر);
 #ifdef __cplusplus
 }
 #endif

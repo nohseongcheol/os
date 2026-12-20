@@ -9,7 +9,7 @@ IP_CONFIG_TOOL := ../platforms/rpi4-native/tools/ip_config.py
 NET_ARGS ?= -netdev user,id=net0,$(shell $(PYTHON) $(IP_CONFIG_TOOL) --root .. --qemu) -device rtl8139,netdev=net0
 JAVA_FILES ?=
 STORE_ARGS ?=
-include 사용자/프로그램.mk
+include 사용자/Programma.mk
 USER_OBJECTS := $(addprefix build/apps/,$(addsuffix .elf,$(APP_NAMES)))
 POSIX_NAMES := posixcheck posixudp posixinput posixstore
 POSIX_OBJECTS := $(addprefix build/apps/,$(addsuffix .elf,$(POSIX_NAMES)))
@@ -29,8 +29,8 @@ build/java.o: $(SOURCES) $(COMPILER) $(COMPILER_SOURCES) ../compiler/실행지�
 build/boot.o: 부팅/진입.s | build
 	$(AS) --32 -o $@ $<
 
-build/java-files.bin: FORCE 도구/자바파일묶기.py | build
-	$(PYTHON) 도구/자바파일묶기.py -o $@ $(JAVA_FILES)
+build/java-files.bin: FORCE Utensiles/자바파일묶기.py | build
+	$(PYTHON) Utensiles/자바파일묶기.py -o $@ $(JAVA_FILES)
 
 build/user.o: 부팅/사용자.s build/java-files.bin | build
 	$(AS) --32 -o $@ $<
@@ -56,8 +56,8 @@ $(POSIX_OBJECTS): build/posix-ready
 
 apps: $(USER_OBJECTS) $(POSIX_OBJECTS)
 
-build/apps.bin: $(USER_OBJECTS) $(POSIX_OBJECTS) 사용자/프로그램.mk 도구/묶기.py
-	$(PYTHON) 도구/묶기.py -o $@ $(foreach app,$(APP_NAMES) $(POSIX_NAMES),$(app)=build/apps/$(app).elf)
+build/apps.bin: $(USER_OBJECTS) $(POSIX_OBJECTS) 사용자/Programma.mk Utensiles/묶기.py
+	$(PYTHON) Utensiles/묶기.py -o $@ $(foreach app,$(APP_NAMES) $(POSIX_NAMES),$(app)=build/apps/$(app).elf)
 
 build/apps.o: build/apps.bin 부팅/실행묶음.s
 	$(AS) --32 -o $@ 부팅/실행묶음.s
@@ -81,8 +81,8 @@ run-gui: build/kernel.iso
 	$(QEMU) -m 64M -cdrom $< $(NET_ARGS) $(STORE_ARGS) -serial stdio -no-reboot
 
 .PHONY: run-store
-build/files.img: 도구/저장매체만들기.py | build
-	$(PYTHON) 도구/저장매체만들기.py $@
+build/files.img: Utensiles/저장매체만들기.py | build
+	$(PYTHON) Utensiles/저장매체만들기.py $@
 run-store: build/files.img
 	$(MAKE) run STORE_ARGS='-drive file=build/files.img,format=raw,if=ide,index=0'
 

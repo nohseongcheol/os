@@ -16,8 +16,18 @@ static volatile uint32_t 郵箱資料[64] __attribute__((aligned(16)));
 static unsigned 屏幕就緒;
 static uint32_t ARM記憶體千二進制字節單位;
 
-void *memset(void *資料位置, int 字元程式碼, size_t 項目個數) { unsigned char *下一偏移 = 資料位置; while (項目個數--) *下一偏移++ = 字元程式碼; return 資料位置; }
-void *memcpy(void *目的地址資料, const void *字符串資料, size_t 項目個數) { unsigned char *首位值 = 目的地址資料; const unsigned char *第二值 = 字符串資料; while (項目個數--) *首位值++ = *第二值++; return 目的地址資料; }
+void *逐位元組填滿記憶體(void *目的位址, int 填入值, size_t 位元組數) {
+    for (size_t 位元組索引 = 0; 位元組索引 < 位元組數; ++位元組索引) {
+        ((unsigned char *)目的位址)[位元組索引] = (unsigned char)填入值;
+    }
+    return 目的位址;
+}
+void *複製記憶體位元組(void *目的位址, const void *來源位址, size_t 位元組數) {
+    for (size_t 位元組索引 = 0; 位元組索引 < 位元組數; ++位元組索引) {
+        ((unsigned char *)目的位址)[位元組索引] = ((const unsigned char *)來源位址)[位元組索引];
+    }
+    return 目的位址;
+}
 
 static int 郵箱(void) {
     uint32_t 申請 = (uint32_t)(uintptr_t)郵箱資料 | 8;
@@ -66,7 +76,7 @@ static unsigned UART上一個;
     return 值 & 255;
 }
 計算機機器字 板取字符(void) {
-    network_poll();
+    審查網路();
     static unsigned 輸入側數據包,已使用容量; static unsigned char 數據包資料[6];
     if(終端待處理())return (uint32_t)-4096;
     if(數據流集){int32_t 字元程式碼=Java交互殼輸入();if(字元程式碼!=-3)return (uint32_t)字元程式碼;}
@@ -132,15 +142,15 @@ void 板初始化操作(void) {
     記憶體屏障();
     輸出行UART("JKOROS AARCH64 BARE METAL\r\n");
     用戶系統初始化操作();
-    network_init();
+    準備網路();
 }
-計算機機器字 板FTP(計算機機器字 動作) { return (uint32_t)ftp_control((int)動作); }
+計算機機器字 板FTP(計算機機器字 動作) { return (uint32_t)檔案傳送控制((int)動作); }
 計算機機器字 板網路運行狀態(計算機機器字 條目值, 計算機機器字 編號) { return 讀取網路運行狀態(條目值, 編號); }
 計算機機器字 板網路設置(計算機機器字 動作, 計算機機器字 地址, 計算機機器字 掩碼值, 計算機機器字 網關值) { return (uint32_t)設定配置網路(動作, 地址, 掩碼值, 網關值); }
 計算機機器字 板發送響應(計算機機器字 地址, 計算機機器字 排序值) { return (uint32_t)開始響應測試(地址, 排序值); }
 計算機機器字 板讀取響應(計算機機器字 條目值) { return (uint32_t)讀取響應測試(條目值); }
 計算機機器字 板電源關閉側(void) {
-    ftp_control(0);
+    檔案傳送控制(0);
     for (unsigned 編號=0; 編號<32; 編號++) 關閉網路(編號);
     for (unsigned 編號=0; 編號<4; 編號++) 板用戶控制(32+編號);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -207,7 +217,7 @@ static int 當前任務;
 extern void 上下文切換(上下文 *, 上下文 *);
 extern void Java任務(int32_t);
 計算機機器字 板掛起(void) {
-    network_poll();
+    審查網路();
     int 上一個項目 = 當前任務, 下一項目 = (上一個項目 + 1) % 3;
     while (下一項目 != 上一個項目 && !是否運行中[下一項目]) 下一項目 = (下一項目 + 1) % 3;
     if (下一項目 != 上一個項目) {
@@ -227,7 +237,7 @@ static void 任務引導(void) {
 }
 計算機機器字 板任務創建(計算機機器字 標識符值) {
     if (標識符值 < 1 || 標識符值 > 2 || 是否運行中[標識符值]) return (uint32_t)-1;
-    memset(&上下文列[標識符值], 0, sizeof(上下文));
+    逐位元組填滿記憶體(&上下文列[標識符值], 0, sizeof(上下文));
     *(uint64_t *)棧集[標識符值 - 1] = 0x6b6f726f7373746bull;
     上下文列[標識符值].已保存[11] = (uintptr_t)任務引導;
     上下文列[標識符值].已保存[12] = (uintptr_t)(棧集[標識符值 - 1] + sizeof(棧集[0]));
@@ -248,3 +258,22 @@ extern unsigned char 棧頂端[];
     return 0;
 }
 int *pk_errno_location(void) { static int 錯誤列[3]; return &錯誤列[當前任務]; }
+
+extern __typeof__(內核致命停止) kernel_panic __attribute__((alias("內核致命停止")));
+extern __typeof__(板FTP) board_ftp __attribute__((alias("板FTP")));
+extern __typeof__(板任務創建) board_task_create __attribute__((alias("板任務創建")));
+extern __typeof__(板任務狀態) board_task_state __attribute__((alias("板任務狀態")));
+extern __typeof__(板信道) board_channel __attribute__((alias("板信道")));
+extern __typeof__(板停止) board_stop __attribute__((alias("板停止")));
+extern __typeof__(板初始化操作) board_init __attribute__((alias("板初始化操作")));
+extern __typeof__(板原始數據取字符) board_raw_getc __attribute__((alias("板原始數據取字符")));
+extern __typeof__(板取字符) board_getc __attribute__((alias("板取字符")));
+extern __typeof__(板寫字符) board_putc __attribute__((alias("板寫字符")));
+extern __typeof__(板幀緩衝) board_framebuffer __attribute__((alias("板幀緩衝")));
+extern __typeof__(板掛起) board_yield __attribute__((alias("板掛起")));
+extern __typeof__(板數據流集) board_streams __attribute__((alias("板數據流集")));
+extern __typeof__(板異常) board_exception __attribute__((alias("板異常")));
+extern __typeof__(板當前異常級別) board_el __attribute__((alias("板當前異常級別")));
+extern __typeof__(板經過毫秒) board_millis __attribute__((alias("板經過毫秒")));
+extern __typeof__(逐位元組填滿記憶體) memset __attribute__((alias("逐位元組填滿記憶體")));
+extern __typeof__(複製記憶體位元組) memcpy __attribute__((alias("複製記憶體位元組")));

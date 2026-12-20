@@ -38,5 +38,195 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "𑄥𑄬𑄑𑄨𑄁𑄥𑄴",
+      "파일": "𑄜𑄭𑄣𑄴",
+      "도구": "𑄦𑄌𑄴𑄖𑄬𑄢𑄚𑄨",
+      "취소": "𑄝𑄖𑄴_𑄘𑄬",
+      "글쇠판": "𑄇𑄨𑄝𑄮𑄖𑄴𑄢𑄴",
+      "밀리초": "𑄟𑄨𑄣𑄨𑄥𑄬𑄇𑄬𑄚𑄳𑄓𑄴",
+      "암호": "𑄛𑄥𑄴𑄃𑄮𑄠𑄓𑄴",
+      "언어": "𑄞𑄌𑄴",
+      "하나": "𑄃𑄬𑄇𑄴",
+      "계층": "𑄗𑄧𑄢𑄴",
+      "단어": "𑄢𑄧",
+      "둘": "𑄘𑄨",
+      "이름": "𑄃𑄨𑄥𑄴𑄟𑄴",
+      "초": "𑄥𑄬𑄉𑄬𑄚𑄴",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_𑄢𑄧",
+      "test_언어": "test_𑄞𑄌𑄴"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "계층": [
+      "𑄗𑄧𑄢𑄴",
+      "wikt-native/Chakma",
+      {
+        "entry_language": "Chakma",
+        "form": "स्तर",
+        "language": "sa",
+        "relation": "derived"
+      }
+    ],
+    "글쇠판": [
+      "𑄇𑄨𑄝𑄮𑄖𑄴𑄢𑄴",
+      "cldr/keyboard"
+    ],
+    "단어": [
+      "𑄢𑄧",
+      "wikt-native/Chakma"
+    ],
+    "도구": [
+      "𑄦𑄌𑄴𑄖𑄬𑄢𑄚𑄨",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "𑄘𑄨",
+      "cldr/rbnf-spellout-cardinal-2"
+    ],
+    "밀리초": [
+      "𑄟𑄨𑄣𑄨𑄥𑄬𑄇𑄬𑄚𑄳𑄓𑄴",
+      "cldr/duration-millisecond"
+    ],
+    "암호": [
+      "𑄛𑄥𑄴𑄃𑄮𑄠𑄓𑄴",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "𑄞𑄌𑄴",
+      "mw/pagelang-language",
+      {
+        "entry_language": "Chakma",
+        "form": "भाषा",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "이름": [
+      "𑄃𑄨𑄥𑄴𑄟𑄴",
+      "wikt-native/Chakma",
+      {
+        "entry_language": "Chakma",
+        "form": "اِسْم",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "초": [
+      "𑄥𑄬𑄉𑄬𑄚𑄴",
+      "cldr/date-field-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "𑄃𑄬𑄇𑄴",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Chakma/𑄗𑄧𑄢𑄴": {
+      "url": "https://en.wiktionary.org/wiki/%F0%91%84%97%F0%91%84%A7%F0%91%84%A2%F0%91%84%B4#Chakma",
+      "language": "ccp"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/Chakma/𑄢𑄧": {
+      "url": "https://en.wiktionary.org/wiki/%F0%91%84%A2%F0%91%84%A7#Chakma",
+      "language": "ccp"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Chakma/𑄃𑄨𑄥𑄴𑄟𑄴": {
+      "url": "https://en.wiktionary.org/wiki/%F0%91%84%83%F0%91%84%A8%F0%91%84%A5%F0%91%84%B4%F0%91%84%9F%F0%91%84%B4#Chakma",
+      "language": "ccp"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_𑄢𑄧",
+      "subject_role": "단어",
+      "attestation": [
+        "𑄢𑄧",
+        "wikt-native/Chakma"
+      ],
+      "sources": {
+        "wikt-native/Chakma/𑄢𑄧": {
+          "url": "https://en.wiktionary.org/wiki/%F0%91%84%A2%F0%91%84%A7#Chakma",
+          "language": "ccp"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_𑄞𑄌𑄴",
+      "subject_role": "언어",
+      "attestation": [
+        "𑄞𑄌𑄴",
+        "mw/pagelang-language",
+        {
+          "entry_language": "Chakma",
+          "form": "भाषा",
+          "language": "sa",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

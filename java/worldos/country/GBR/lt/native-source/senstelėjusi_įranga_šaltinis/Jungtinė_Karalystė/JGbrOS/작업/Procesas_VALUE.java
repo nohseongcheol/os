@@ -67,10 +67,10 @@ public final class Procesas_VALUE {
         programa_nutraukti = 새끝;
     }
 
-    public void 실행문맥설정(int Start_ADDRESS, String[] parametras_argumentas, String[] 환경) {
+    public void 실행문맥설정(int Start_ADDRESS, String[] parametras_argumentas, String[] Aplinka) {
         실행시작주소 = Start_ADDRESS;
         실행인자 = parametras_argumentas.clone();
-        환경값 = 환경.clone();
+        환경값 = Aplinka.clone();
     }
 
     public int 실행시작주소() { return 실행시작주소; }

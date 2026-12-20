@@ -11,7 +11,7 @@ public final class ryšys {
         } catch (java.io.IOException KLAIDA) { throw CONVERT_išimtis.Į_I(KLAIDA); }
         catch (RuntimeException KLAIDA) { throw CONVERT_išimtis.Vykdyti_komanda(KLAIDA); }
     }
-    public įvesties_srautas 입력() throws Į_I_išimtis {
+    public įvesties_srautas Įvesti() throws Į_I_išimtis {
         try { return new įvesties_srautas(표준연결.getInputStream());
         } catch (java.io.IOException KLAIDA) { throw CONVERT_išimtis.Į_I(KLAIDA); }
         catch (RuntimeException KLAIDA) { throw CONVERT_išimtis.Vykdyti_komanda(KLAIDA); }
@@ -21,15 +21,15 @@ public final class ryšys {
         } catch (java.io.IOException KLAIDA) { throw CONVERT_išimtis.Į_I(KLAIDA); }
         catch (RuntimeException KLAIDA) { throw CONVERT_išimtis.Vykdyti_komanda(KLAIDA); }
     }
-    public void SKIRTASIS_LAIKAS(int 밀리초) throws Į_I_išimtis {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void SKIRTASIS_LAIKAS(int milisekundė) throws Į_I_išimtis {
+        try { 표준연결.setSoTimeout(milisekundė);
         } catch (java.io.IOException KLAIDA) { throw CONVERT_išimtis.Į_I(KLAIDA); }
         catch (RuntimeException KLAIDA) { throw CONVERT_išimtis.Vykdyti_komanda(KLAIDA); }
     }
     public int prievado_numeris() { return 표준연결.getPort(); }
     public int vietinis_prievado_numeris() { return 표준연결.getLocalPort(); }
     public boolean informacinės_technologijos_uždaryta() { return 표준연결.isClosed(); }
-    public boolean 연결됨() { return 표준연결.isConnected(); }
+    public boolean Prisijungta() { return 표준연결.isConnected(); }
     public void Užverti() throws Į_I_išimtis {
         try { 표준연결.close();
         } catch (java.io.IOException KLAIDA) { throw CONVERT_išimtis.Į_I(KLAIDA); }

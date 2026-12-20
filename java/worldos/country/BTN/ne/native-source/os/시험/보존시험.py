@@ -36,8 +36,8 @@ def कार्यान्वयन_गर्नुहोस्_आदेश()
             मेशिन.बन्दगर्नुहोस्()
         मेशिन = अवास्तविक_मेशिन(स्थिति / 'build/kernel.iso', 'iso', 저장매체=매체)
         try:
-            출력 = मेशिन.आदेश('cat note.txt', ['generation-two'])
-            assert 'unsynced-three' not in 출력
+            आगत = मेशिन.आदेश('cat note.txt', ['generation-two'])
+            assert 'unsynced-three' not in आगत
             मेशिन.आदेश('cat stored.txt', ['saved-from-C'])
             मापन['restore'] = मेशिन.लग_रेकर्ड.decode('utf-8', 'replace')
         finally:

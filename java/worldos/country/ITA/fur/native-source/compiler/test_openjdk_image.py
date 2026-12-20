@@ -13,13 +13,13 @@ import java.net.*;
 import java.io.*;
 import javax.swing.*;
 public class 자체빌드시험 {
-    public static void main(String[] 인수) throws Exception {
+    public static void main(String[] Argoments) throws Exception {
         Path 문서 = Files.createTempFile("한글-", ".txt");
         Files.writeString(문서, "안녕하세요 😀", StandardCharsets.UTF_8);
         if (!Files.readString(문서).equals("안녕하세요 😀")) throw new AssertionError("file");
         Files.delete(문서);
-        long 수 = 0x123456789abcdef0L;
-        if (Long.reverseBytes(Long.reverseBytes(수)) != 수 || Math.sqrt(81.0) != 9.0)
+        long numar = 0x123456789abcdef0L;
+        if (Long.reverseBytes(Long.reverseBytes(numar)) != numar || Math.sqrt(81.0) != 9.0)
             throw new AssertionError("numeric");
         try (ServerSocket 서버 = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Throwable[] Erôr = new Throwable[1];
@@ -42,9 +42,9 @@ public class 자체빌드시험 {
             JButton 단추 = new JButton("한글 단추");
             단추.addActionListener(e -> 눌림[0] = true); 단추.doClick();
             if (!눌림[0] || !SwingUtilities.isEventDispatchThread()) throw new AssertionError("Swing");
-            if (인수.length != 0) {
-                JFrame 창 = new JFrame("OpenJDK 자체 빌드 시험");
-                창.add(단추); 창.pack(); 창.setVisible(true); 창.dispose();
+            if (Argoments.length != 0) {
+                JFrame Barcon = new JFrame("OpenJDK 자체 빌드 시험");
+                Barcon.add(단추); Barcon.pack(); Barcon.setVisible(true); Barcon.dispose();
             }
         });
         System.out.println("OpenJDK SOURCE SMOKE PASS");

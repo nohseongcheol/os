@@ -15,7 +15,7 @@
 | ATA | `고급기술결합장치` 512바이트 jaotis_VALUE Lugemine·Kirjutamine |
 | MSDOS partition | `primaarsektsioon_tabel` MBR 검증과 네 kirje_VALUE sõeluma_VALUE |
 | FAT 공개 Fail kiht_VALUE | `failisüsteem`, `파일서술자표` Lugemine 전용 파일과 과정별 FD |
-| ELF | ELF32 검사, jaotis_VALUE klipp 검사, 적재, NOBITS null_operand 초기화, Käivita_2 ADDRESS·parameeter_argument·환경 반영 |
+| ELF | ELF32 검사, jaotis_VALUE klipp 검사, 적재, NOBITS null_operand 초기화, Käivita_2 ADDRESS·parameeter_argument·keskkond 반영 |
 | keyboard, mouse | `입력관리자`의 손실 계수 포함 Sündmus 대기열 |
 | timer | `Kell` 틱과 Aeg_VALUE CONVERT_VALUE |
 | PCI | `주변장치연결관리자` 검색 결과와 seade_VALUE valim_VALUE |
@@ -32,4 +32,4 @@ Edasi_kaup 항목은 Java 문법만으로 실행할 number 없는 CPU/seade_VALU
 - 컴파일된 Java 메서드를 freestanding i386 기계어로 바꾸는 AOT etapp_VALUE
 - FAT 디스크 구역을 tegelik_andmed ATA 장치와 연결하는 I_O 접착 kiht_VALUE
 
-위 관리 계층은 engos 기능의 Java 관리 구현과 host 검증판이다. 별도 `os/`에서는 제한형 AOT, Multiboot kirje_p_VALUE, 정적 초기화·täisarv ARRAY_VALUE, VGA/직렬/PS2, 명령해석기, kasutaja ELF/ring 3/시스템 호출, RTL8139/ARP/IPv4/UDP를 연결해 QEMU 부팅과 host 루프백 패킷 왕복을 검증했다. 위 표의 objekt_VALUE 기반 관리 기능 전체나 VirtualBox 네트워크 실행까지 검증했다는 뜻은 아니다.
+Ülaservaga_tasa 관리 계층은 engos 기능의 Java 관리 구현과 host 검증판이다. 별도 `os/`에서는 제한형 AOT, Multiboot kirje_p_VALUE, 정적 초기화·täisarv ARRAY_VALUE, VGA/직렬/PS2, 명령해석기, kasutaja ELF/ring 3/시스템 호출, RTL8139/ARP/IPv4/UDP를 연결해 QEMU 부팅과 host 루프백 패킷 왕복을 검증했다. Ülaservaga_tasa 표의 objekt_VALUE 기반 관리 기능 전체나 VirtualBox 네트워크 실행까지 검증했다는 뜻은 아니다.

@@ -25,9 +25,9 @@ def اجرا_2():
             اجرا_فرمان('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=سنجش_داده_ها/'جریان_مقدار.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/جریان_مقدار.c'),'-o',str(실행파일)])
-        اجرا_فرمان('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        اجرا_فرمان('korean-python',نمایش_دادن_جذر/'예제/한글코딩/인사.py',['--include',str(نمایش_دادن_جذر/'예제/한글코딩/فارسی.py')],'안녕하세요 누리')
-        اجرا_فرمان('guest-korean-javac',نمایش_دادن_جذر/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        اجرا_فرمان('c-stream-queues',실행파일,[],'C posix-kor 연결형 ارتباط PASS')
+        اجرا_فرمان('korean-python',نمایش_دادن_جذر/'مثال/한글코딩/인사.py',['--include',str(نمایش_دادن_جذر/'مثال/한글코딩/فارسی.py')],'안녕하세요 누리')
+        اجرا_فرمان('guest-korean-javac',نمایش_دادن_جذر/'مثال/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         اعتبارسنجی_گزارش['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(سنجش_داده_ها/'report.json').write_text(json.dumps(اعتبارسنجی_گزارش,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':اجرا_2()

@@ -35,7 +35,7 @@ def चलोवप():
     फाँट_डेटा = (प्रॉजॅक्ट_रूट / 'vendor/terminal-font.bin').read_bytes()
     if len(फाँट_डेटा) != 65616 * 32 or hashlib.sha256(फाँट_डेटा).hexdigest() != फाँट_म्हायती['sha256']:
         raise SystemExit('टर्मिनल फाँट_मोल आवाठ/SHA256 불일치')
-    निर्यात_तकटो = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.입력', 'java_task': 'कर्नेल.작업', 'jfs_path_start': 'मेमरी_फायली.पाथ_Start',
+    निर्यात_तकटो = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.आदान', 'java_task': 'कर्नेल.작업', 'jfs_path_start': 'मेमरी_फायली.पाथ_Start',
                'jfs_path_byte': 'मेमरी_फायली.पाथ_बायट', 'jfs_open': 'मेमरी_फायली.उगडचें',
                'jfs_read': 'मेमरी_फायली.읽기', 'jfs_write': 'मेमरी_फायली.बरोवचें',
                'jfs_seek': 'मेमरी_फायली.सोद_स्थिती', 'jfs_close': 'मेमरी_फायली.शेवट',
@@ -58,7 +58,7 @@ def चलोवप():
         if चिन्न_मोल.startswith('jstream_') or चिन्न_मोल.startswith('jnet_') and चिन्न_मोल not in ('jnet_put', 'jnet_get'):
             निर्यात_तकटो[चिन्न_मोल.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = निर्यात_तकटो.pop(चिन्न_मोल)
     예제들 = ['public final class रास { public static void तयार_करचें_9ce364fc() {']
-    for पाथ in sorted((प्रॉजॅक्ट_रूट / '예제').iterdir()):
+    for पाथ in sorted((प्रॉजॅक्ट_रूट / 'देख').iterdir()):
         if पाथ.is_file():
             예제들.append('명령해석기.थीर_फायल(%s, %s);' %
                 (json.dumps(पाथ.name), json.dumps(पाथ.read_text(encoding='utf-8'), ensure_ascii=True)))

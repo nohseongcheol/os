@@ -4,11 +4,11 @@
 
 niýet: `jkoros-rpi4-aarch64-349b52891a471c8e782da597`
 
-이번 배포는 Raspberry Pi 4용 **ARM64 Linux 실행판**이다. 기존 자체 x86 커널을 ARM으로 이식한 결과가 아니다. hakyky_maglumat Pi 보드는 연결되어 있지 않아 하드웨어 부팅 성공을 확인하지 못했다.
+이번 배포는 Raspberry Pi 4용 **ARM64 Linux 실행판**이다. 기존 자체 x86 커널을 ARM으로 이식한 결과가 아니다. hakyky_maglumat Pi 보드는 연결되어 있지 않아 apparat_üpjünçiligi 부팅 성공을 확인하지 못했다.
 
 ## 배포물
 
-| Faýl | Ululyk(baýt_baha) | 설명 |
+| Faýl | Ululyk(baýt_baha) | Düşündiriş |
 |---|---:|---|
 | `dist/jkoros-rpi4-system.img.gz` | 1,218,093,871 | Arhiw_baha 시스템 düz_surat; goýbermek_Ammar 후 1,475,747,840 baýt_baha |
 | `dist/jkoros-user.img.gz` | 18,761,147 | 빈 ulanyjy maglumat düz_surat; goýbermek_Ammar 후 4 GiB |
@@ -28,11 +28,11 @@ ARM64 게스트에서 직접 확인한 버전은 OpenJDK/Javac 25.0.4, Python 3.
 | Pi düz_surat 구조 | MBR 경계, FAT 부팅 파티션, Pi 펌웨어, ARM64 ýadro_baha, Pi 4 DTB, initramfs, SquashFS 및 heş_kody_faýl | [image.json](build/verification/image.json) |
 | ARM64 JDK/JRE | 아카이브 해시와 ELF 아키텍처 검사, 부팅 후 두 런타임의 hakyky_maglumat ýerine_ýetir_buýruk | [런타임 hasaba_alyş_setir](dist/java-runtimes.json), [seed.log](build/verification/seed.log) |
 | 첫 부팅 | Oka 전용 시스템, Java Faýl·Ýunikod_baha·예외·obýekt_baha·스레드·HTTP/TCP·çaga_baha 프로세스, Swing, CJK·아랍어·데바나가리 şrift_baha, Python Faýl·스레드·소켓·가상환경·pip, GCC pthread | [seed.log](build/verification/seed.log) |
-| ARM64 ýerine_ýetir_buýruk Faýl 생성 | 게스트의 javac/GCC로 Java 프로그램을 ELF 실행기로 묶고 JRE를 동봉; 유효한 JAVA_HOME 없이 ýerine_ýetir_buýruk 성공 | [seed.log](build/verification/seed.log) |
+| ARM64 ýerine_ýetir_buýruk Faýl 생성 | 게스트의 javac/GCC로 Java 프로그램을 ELF 실행기로 묶고 JRE를 동봉; 유효한 JAVA_HOME 없이 ýerine_ýetir_buýruk üstünlik | [seed.log](build/verification/seed.log) |
 | 재부팅 복원 | ulanyjy maglumat, `/etc` Düzümler, `/usr/local/bin` programma_f5044b9b, APK로 설치한 tree, pip 패키지, Faýl 삭제 msinfo32_exe, 소유권, sudo, Java ýerine_ýetir_buýruk Faýl 유지 | [restore.log](build/verification/restore.log) |
 | 오프라인 홈 ýerini_üýtget_baha | 기존 환경을 사용하지 않는 유지보수 부팅에서 `/user` 전체를 새 ext4 이미지에 `cp -a`로 synp_baha | [migrate.log](build/verification/migrate.log) |
 | ýerini_üýtget_baha 후 부팅 | 새 maglumat 이미지로 부팅하여 재부팅 복원 항목을 다시 barla | [migrated-restore.log](build/verification/migrated-restore.log) |
-| 정상 çyk_programma 및 maglumat 무결성 | 일반 부팅 3회 모두 OverlayFS/maglumat enjam_baha Oka 전용 calşyr_reje 성공; 원본·복사본 ext4의 `e2fsck -fn` çyk_programma 코드 0 | [원본 검사](build/verification/fsck-original.log), [복사본 검사](build/verification/fsck-migrated.log) |
+| 정상 çyk_programma 및 maglumat 무결성 | 일반 부팅 3회 모두 OverlayFS/maglumat enjam_baha Oka 전용 calşyr_reje üstünlik; 원본·복사본 ext4의 `e2fsck -fn` çyk_programma 코드 0 | [원본 검사](build/verification/fsck-original.log), [복사본 검사](build/verification/fsck-migrated.log) |
 
 네 SEQUENCE_baha 부팅은 모두 QEMU `virt`, ARM64 Cortex-A72 TCG, RAM 2 GiB, vCPU 2개 환경에서 çyk_programma 코드 0으로 통과했다. [전체 부팅 결과와 hasaba_alyş_baha heş_kody_faýl](build/verification/boot.json)
 
@@ -42,15 +42,15 @@ QEMU 가상 NIC의 DHCP salgy 취득도 확인했다. HTTP/TCP 시험은 루프�
 
 ### QEMU 그래픽 ýerine_ýetir_buýruk 보완
 
-터미널 전용 실행에서 `인사.java`가 Swing 창을 만들 때 발생한 `HeadlessException`을 해결하기 위해 `make run`과 `make run-console`을 추가했다. 그래픽 실행은 bochs 가상 GPU, USB 키보드·태블릿, Xorg, 로컬 VNC를 사용한다. QEMU 전용 initramfs가 필요한 드라이버를 기존 루트 파일시스템에서 로딩한다. 배포 시스템 이미지와 base-id는 변경하지 않아 기존 ulanyjy maglumat 이미지를 계속 사용할 수 있다.
+터미널 전용 실행에서 `인사.java`가 Swing 창을 만들 때 발생한 `HeadlessException`을 해결하기 위해 `make run`과 `make run-console`을 추가했다. 그래픽 실행은 bochs 가상 GPU, USB 키보드·태블릿, Xorg, 로컬 VNC를 사용한다. QEMU 전용 initramfs가 필요한 드라이버를 기존 루트 파일시스템에서 로딩한다. 배포 시스템 이미지와 base-id는 변경하지 않아 기존 ulanyjy maglumat 이미지를 Dowam_et 사용할 수 있다.
 
 hakyky_maglumat Xorg/VNC 화면에서 한국어 Java iş_ýeri, Swing 시험 penjire, 기존 이미지의 `인사.java` 창을 표시했다. VNC를 통한 USB 마우스 클릭과 키보드 입력이 Swing 이벤트로 전달되는 것도 확인했다. çyk_programma 시 시스템 OverlayFS와 maglumat 파일시스템의 Oka 전용 전환을 확인했다. 이번 시험은 Xvfb를 사용하지 않는다.
 
-- [그래픽 시험 결과](build/verification/desktop.json)
+- [그래픽 시험 netije](build/verification/desktop.json)
 - [그래픽 시험 hasaba_alyş_baha](build/verification/desktop.log)
 - [키보드·마우스 시험 화면](build/verification/desktop-input.png)
-- [인사 예제 화면](build/verification/desktop-greeting.png)
-- [수정한 예제 원문의 화면 없는 ýerine_ýetir_buýruk 결과](build/verification/headless-example.log)
+- [인사 mysal 화면](build/verification/desktop-greeting.png)
+- [수정한 mysal 원문의 화면 없는 ýerine_ýetir_buýruk netije](build/verification/headless-example.log)
 
 Çeşme 예제에는 `GraphicsEnvironment.isHeadless()` 분기를 추가했다. 화면이 없는 환경에서는 Faýl·문자·스레드 기능을 실행하고 안내를 출력한다. ulanyjy 홈의 기존 원문을 자동 교체하지는 않는다. 향후 düz_surat 빌드에는 udev의 `add` 이벤트를 명시적으로 발생시키는 수정도 반영된다.
 
@@ -62,7 +62,7 @@ hakyky_maglumat Xorg/VNC 화면에서 한국어 Java iş_ýeri, Swing 시험 pen
 
 수정은 QEMU 전용 initramfs를 통해 ulanyjy 시스템 변경분에 적용하며 배포 öňünden_kabul_edilen_baha 이미지와 base-id는 유지한다. 기존 Faýl 백업, 동일 수정의 iterasiýa_baha 적용 방지, 손상된 수정 Faýl 및 다른 base-id 거부, ulanyjy 입력기 Düzümler 병합에 대한 esasy 시험 4개도 통과했다. 원래 ulanyjy maglumat düz_surat `build/manual-user.img`는 시험에 사용하지 않았다.
 
-- [한글 입력·şrift_baha 시험 결과](build/verification/korean.json)
+- [한글 입력·şrift_baha 시험 netije](build/verification/korean.json)
 - [입력·hakyky_maglumat şrift_baha 로딩 hasaba_alyş_baha](build/verification/korean.log)
 - [Swing·터미널 한글 화면](build/verification/korean-desktop.png)
 - [Java iş_ýeri şrift_baha 화면](build/verification/korean-workbench.png)

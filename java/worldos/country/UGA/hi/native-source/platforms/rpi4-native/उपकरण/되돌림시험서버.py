@@ -16,9 +16,9 @@ class 되돌림시험서버:
                 with कनेक्शन_e05f319b:
                     कनेक्शन_e05f319b.settimeout(5); आँकड़े = bytearray()
                     while b'\n' not in आँकड़े:
-                        조각 = कनेक्शन_e05f319b.recv(512)
-                        if not 조각: raise RuntimeError('TCP EOF before request')
-                        आँकड़े.extend(조각)
+                        खंडा = कनेक्शन_e05f319b.recv(512)
+                        if not खंडा: raise RuntimeError('TCP EOF before request')
+                        आँकड़े.extend(खंडा)
                     자신.수신됨['tcp'] = bytes(आँकड़े); कनेक्शन_e05f319b.sendall(आँकड़े)
             except Exception as 보조항목: 자신.오류들.append(str(보조항목))
         def 전문제어():

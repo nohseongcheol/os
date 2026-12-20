@@ -22,10 +22,10 @@ def sortu_urruneko(Project_erro, 번역기, artxibo_tresna, Ezarpenak, exekutatu
     Argumentuak = Ezarpenak + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', Project_erro / 'urruneko_balio', '-I', Irteera, '-I', seguru_shell,
                     '-I', pasahitz_balio / 'inc', '-I', pasahitz_balio / 'src', '-isystem', '/usr/include/newlib']
-    def lotu_amaiera_puntu(Izena, bide_izen_Zerrenda, 접두):
+    def lotu_amaiera_puntu(Izena, bide_izen_Zerrenda, Aurrizkia):
         목적들 = []
         for Bide_izena in bide_izen_Zerrenda:
-            helburu_balio_a0fbc067 = Irteera / (접두 + Bide_izena.stem + '.o')
+            helburu_balio_a0fbc067 = Irteera / (Aurrizkia + Bide_izena.stem + '.o')
             exekutatu_komando([번역기] + Argumentuak + ['-c', Bide_izena, '-o', helburu_balio_a0fbc067])
             목적들.append(helburu_balio_a0fbc067)
         with tempfile.TemporaryDirectory(dir=str(Irteera)) as 임시:

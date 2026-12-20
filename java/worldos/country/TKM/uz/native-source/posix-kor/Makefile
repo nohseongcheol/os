@@ -17,10 +17,10 @@ build/변환완료: $(원문목록) Vositalar/identifikator_aylantirish.py
 	touch $@
 build/%.o: build/변환완료
 	$(CC) $(CFLAGS) -c build/manba/구현/$*.c -o $@
-build/operatsion_tizim_Qo_ng_iroqlar.o: 기계/operatsion_tizim_Qo_ng_iroqlar.s
+build/operatsion_tizim_Qo_ng_iroqlar.o: mashina/operatsion_tizim_Qo_ng_iroqlar.s
 	mkdir -p build
 	$(AS) --32 -o $@ $<
-build/Start_foydalanuvchi_ilova.o: 기계/Start_foydalanuvchi_ilova.s
+build/Start_foydalanuvchi_ilova.o: mashina/Start_foydalanuvchi_ilova.s
 	mkdir -p build
 	$(AS) --32 -o $@ $<
 build/libposix-kor.a: $(obyekt_fayl_Ro_yxat)

@@ -19,14 +19,14 @@ def ক্ৰিয়েট_দূৰবৰ্তী(기준, 번역기, অভ�
     원본들 += [নিৰাপদ_শ্বেল / (নাম + '.c') for নাম in (
         'ecc_weierstrass', 'cipher_builtin_aes', 'cipher_builtin_arc4', 'cipher_builtin_chachapoly',
         'mac_builtin', 'compress_none', 'cipher_none', 'mac_none', 'sign_none', 'key_none')]
-    인수 = বৈশিষ্ট্য + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
+    তৰ্কসমূহ = বৈশিষ্ট্য + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', 기준 / 'দূৰবৰ্তী_মান', '-I', নিৰ্গম, '-I', নিৰাপদ_শ্বেল,
                     '-I', পাছৱৰ্ড_মান / 'inc', '-I', পাছৱৰ্ড_মান / 'src', '-isystem', '/usr/include/newlib']
     def 묶기(নাম, পথ_সূচী, 접두):
         목적들 = []
         for পথ in পথ_সূচী:
             গন্তব্য_স্থান_মান = নিৰ্গম / (접두 + পথ.stem + '.o')
-            নিষ্পাদন_আদেশ([번역기] + 인수 + ['-c', পথ, '-o', গন্তব্য_স্থান_মান])
+            নিষ্পাদন_আদেশ([번역기] + তৰ্কসমূহ + ['-c', পথ, '-o', গন্তব্য_স্থান_মান])
             목적들.append(গন্তব্য_স্থান_মান)
         with tempfile.TemporaryDirectory(dir=str(নিৰ্গম)) as 임시:
             দল_মান = Path(임시) / নাম

@@ -19,9 +19,9 @@ class 실행오류(RuntimeError):
 
 
 def कार्यान्वयन_गर्नुहोस्_शेल_आदेश(तर्क):
-    환경 = dict(os.environ, LC_ALL='C')
+    परिवेश = dict(os.environ, LC_ALL='C')
     मापन = subprocess.run([str(मान) for मान in तर्क], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+                         env=परिवेश, timeout=180)
     सामग्री_मान = मापन.stdout.decode('utf-8', 'replace')
     if मापन.returncode:
         raise 실행오류('आदेश विफल_मान: ' + ' '.join(str(मान) for मान in तर्क) + '\n' + सामग्री_मान[-10000:])

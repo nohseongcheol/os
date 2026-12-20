@@ -35,7 +35,7 @@ def Executa_2():
     tipus_de_lletra_dades = (Project_rel / 'vendor/terminal-font.bin').read_bytes()
     if len(tipus_de_lletra_dades) != 65616 * 32 or hashlib.sha256(tipus_de_lletra_dades).hexdigest() != tipus_de_lletra_informació['sha256']:
         raise SystemExit('Terminal tipus_de_lletra_VALOR Mida/SHA256 불일치')
-    exportar_taula = {'jshell_interactive': '셸입출력.tecnologies_de_la_informació_interactiu', 'jshell_output': '셸입출력.Sortida', 'jshell_input': '셸입출력.입력', 'java_task': 'nucli.작업', 'jfs_path_start': 'Memòria_Fitxers.camí_Inici',
+    exportar_taula = {'jshell_interactive': '셸입출력.tecnologies_de_la_informació_interactiu', 'jshell_output': '셸입출력.Sortida', 'jshell_input': '셸입출력.Entrada', 'java_task': 'nucli.작업', 'jfs_path_start': 'Memòria_Fitxers.camí_Inici',
                'jfs_path_byte': 'Memòria_Fitxers.camí_byte', 'jfs_open': 'Memòria_Fitxers.Obre',
                'jfs_read': 'Memòria_Fitxers.Lectura', 'jfs_write': 'Memòria_Fitxers.Escriptura',
                'jfs_seek': 'Memòria_Fitxers.cercar_càrrec', 'jfs_close': 'Memòria_Fitxers.Tanca',
@@ -58,9 +58,9 @@ def Executa_2():
         if símbol_VALOR.startswith('jstream_') or símbol_VALOR.startswith('jnet_') and símbol_VALOR not in ('jnet_put', 'jnet_get'):
             exportar_taula[símbol_VALOR.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = exportar_taula.pop(símbol_VALOR)
     예제들 = ['public final class paquet { public static void Prepara() {']
-    for Camí in sorted((Project_rel / '예제').iterdir()):
+    for Camí in sorted((Project_rel / 'exemple').iterdir()):
         if Camí.is_file():
-            예제들.append('명령해석기.estàtic_arxiu(%s, %s);' %
+            예제들.append('consola.estàtic_arxiu(%s, %s);' %
                 (json.dumps(Camí.name), json.dumps(Camí.read_text(encoding='utf-8'), ensure_ascii=True)))
     (generar_camí / 'paquet.java').write_text('\n'.join(예제들 + ['}}']), encoding='utf-8')
     예제만들기(Project_rel, dipòsit_rel, Executa_ordre)

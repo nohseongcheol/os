@@ -23,17 +23,17 @@ public final class partizione_primaria_tabella {
         public long sezione_CONTA_NUMERI() { return sezione_CONTA_NUMERI; }
     }
 
-    public List<partizione_VALORE> Lettura(byte[] 첫구역) {
-        if (첫구역 == null || 첫구역.length < 512
-                || (첫구역[510] & 0xff) != 0x55 || (첫구역[511] & 0xff) != 0xaa) {
+    public List<partizione_VALORE> Lettura(byte[] primaSezione) {
+        if (primaSezione == null || primaSezione.length < 512
+                || (primaSezione[510] & 0xff) != 0x55 || (primaSezione[511] & 0xff) != 0xaa) {
             throw new IllegalArgumentException("올바른 MBR이 아닙니다.");
         }
         List<partizione_VALORE> risultato = new ArrayList<partizione_VALORE>();
         for (int INDICE = 0; INDICE < 4; INDICE++) {
             int posizione = 446 + INDICE * 16;
-            int Kind_VALORE = 첫구역[posizione + 4] & 0xff;
-            long avvia = little_endian_intero(첫구역, posizione + 8);
-            long Dimensione = little_endian_intero(첫구역, posizione + 12);
+            int Kind_VALORE = primaSezione[posizione + 4] & 0xff;
+            long avvia = little_endian_intero(primaSezione, posizione + 8);
+            long Dimensione = little_endian_intero(primaSezione, posizione + 12);
             if (Kind_VALORE != 0 && Dimensione != 0) {
                 risultato.add(new partizione_VALORE(Kind_VALORE, avvia, Dimensione));
             }

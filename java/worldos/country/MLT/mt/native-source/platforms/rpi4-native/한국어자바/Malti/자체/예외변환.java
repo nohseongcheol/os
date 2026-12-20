@@ -6,10 +6,10 @@ final class 예외변환 {
     private 예외변환() {}
     public static 입출력예외 I_O(java.io.IOException żball) {
         if (żball instanceof 입출력예외) return (입출력예외)żball;
-        if (żball instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("통신 대기시간을 넘었습니다.");
+        if (żball instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("komunikazzjoni 대기시간을 넘었습니다.");
         if (żball instanceof java.net.UnknownHostException) return new 주소확인예외("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (żball instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 COLUMN_VALUE 수 없습니다.");
-        if (żball instanceof java.net.SocketException) return new 통신예외("통신 AQBAD 작업 żball_VALUE: " + żball.getMessage());
+        if (żball instanceof java.net.SocketException) return new 통신예외("komunikazzjoni AQBAD 작업 żball_VALUE: " + żball.getMessage());
         return new 입출력예외("I_O 작업 żball_VALUE: " + żball.getMessage());
     }
     public static RuntimeException eżegwixxa_kmand(RuntimeException żball) {

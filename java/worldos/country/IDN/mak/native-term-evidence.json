@@ -38,5 +38,235 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Panngatorang",
+      "둘": "ruwa",
+      "언어": "basa",
+      "오른쪽": "kamaŋ",
+      "왼쪽": "kairi",
+      "이름": "areng",
+      "하나": "si",
+      "기계": "masina",
+      "길이": "laʼbu",
+      "넷째": "makaappaʼ",
+      "다섯째": "makalima",
+      "단어": "kana",
+      "둘째": "makarua",
+      "뜻": "battuang",
+      "색": "moncong",
+      "셋째": "makatallu",
+      "test_낱말": "test_kana",
+      "test_언어": "test_basa",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "기계": [
+      "masina",
+      "wikt-native/Makasar",
+      {
+        "entry_language": "Makasar",
+        "form": "machine",
+        "language": "nl",
+        "relation": "borrowed"
+      }
+    ],
+    "길이": [
+      "laʼbu",
+      "wikt-native/Makasar"
+    ],
+    "넷째": [
+      "makaappaʼ",
+      "wikt-native/Makasar"
+    ],
+    "다섯째": [
+      "makalima",
+      "wikt-native/Makasar"
+    ],
+    "단어": [
+      "kana",
+      "wikt-native/Makasar"
+    ],
+    "둘": [
+      "ruwa",
+      "wikt/two"
+    ],
+    "둘째": [
+      "makarua",
+      "wikt-native/Makasar"
+    ],
+    "뜻": [
+      "battuang",
+      "wikt-native/Makasar"
+    ],
+    "색": [
+      "moncong",
+      "wikt-native/Makasar"
+    ],
+    "셋째": [
+      "makatallu",
+      "wikt-native/Makasar"
+    ],
+    "언어": [
+      "basa",
+      "wikt/language"
+    ],
+    "오른쪽": [
+      "kamaŋ",
+      "panlex/207/mak-000/199"
+    ],
+    "왼쪽": [
+      "kairi",
+      "wikt/left",
+      {
+        "entry_language_code": "mak",
+        "form": "*(ka-)wiʀi",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ],
+    "이름": [
+      "areng",
+      "wikt/name",
+      {
+        "entry_language": "Makasar",
+        "form": "*azan",
+        "language": "poz-ssw-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "si",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Makasar/masina": {
+      "url": "https://en.wiktionary.org/wiki/masina#Makasar",
+      "language": "mak"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Makasar/laʼbu": {
+      "url": "https://en.wiktionary.org/wiki/la%CA%BCbu#Makasar",
+      "language": "mak"
+    },
+    "wikt-native/Makasar/makaappaʼ": {
+      "url": "https://en.wiktionary.org/wiki/makaappa%CA%BC#Makasar",
+      "language": "mak"
+    },
+    "wikt-native/Makasar/makalima": {
+      "url": "https://en.wiktionary.org/wiki/makalima#Makasar",
+      "language": "mak"
+    },
+    "wikt-native/Makasar/kana": {
+      "url": "https://en.wiktionary.org/wiki/kana#Makasar",
+      "language": "mak"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Makasar/makarua": {
+      "url": "https://en.wiktionary.org/wiki/makarua#Makasar",
+      "language": "mak"
+    },
+    "wikt-native/Makasar/battuang": {
+      "url": "https://en.wiktionary.org/wiki/battuang#Makasar",
+      "language": "mak"
+    },
+    "wikt-native/Makasar/moncong": {
+      "url": "https://en.wiktionary.org/wiki/moncong#Makasar",
+      "language": "mak"
+    },
+    "wikt-native/Makasar/makatallu": {
+      "url": "https://en.wiktionary.org/wiki/makatallu#Makasar",
+      "language": "mak"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_kana",
+      "subject_role": "단어",
+      "attestation": [
+        "kana",
+        "wikt-native/Makasar"
+      ],
+      "sources": {
+        "wikt-native/Makasar/kana": {
+          "url": "https://en.wiktionary.org/wiki/kana#Makasar",
+          "language": "mak"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_basa",
+      "subject_role": "언어",
+      "attestation": [
+        "basa",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

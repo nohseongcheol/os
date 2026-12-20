@@ -27,7 +27,7 @@ def Phumeza():
         'imvume_jonga': '''public class imvume_jonga {
  public static void main(String[] 인수) {
   System.out.println("EL0_PROBE_READY");
-  int 수 = 0; while (true) { 수++; }
+  int inamba = 0; while (true) { inamba++; }
  }
 }''',
         'Inethiwekhi_jonga': '''import java.net.*;
@@ -164,7 +164,7 @@ public class 수신점검 {
                     assert 'OUTBOUND_TCP_UDP_PASS' in Umbhalo and 'exit 0' in Umbhalo, Umbhalo
                     assert untanga_ixabiso.수신됨 == {'tcp': 'TCP 한글\n'.encode(), 'udp': 'UDP 한글'.encode()}, untanga_ixabiso.수신됨
                     assert not untanga_ixabiso.오류들, untanga_ixabiso.오류들
-                    ingxelo_ixabiso_ddf2aaf3['outbound_peers'] = {종류: iingcombolo.decode() for 종류, iingcombolo in untanga_ixabiso.수신됨.items()}
+                    ingxelo_ixabiso_ddf2aaf3['outbound_peers'] = {udidi: iingcombolo.decode() for udidi, iingcombolo in untanga_ixabiso.수신됨.items()}
                 처음 = len(ilog_umqolo)
                 thumela('java 수신점검\n'.encode())
                 받기(b'INBOUND_READY\r\n', 처음)
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(ilog_umqolo)
                 thumela('java 창예제\n'.encode())
-                받기('GUI 예제 lungisa: 창예제\r\n'.encode(), 처음)
+                받기('GUI umzekelo lungisa: 창예제\r\n'.encode(), 처음)
                 처음 = len(ilog_umqolo)
                 thumela(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

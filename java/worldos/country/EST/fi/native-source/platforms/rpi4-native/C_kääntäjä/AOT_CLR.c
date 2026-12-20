@@ -5,8 +5,8 @@
 typedef unsigned long kone_Word;
 static kone_Word dynaaminen_muisti[8192];static unsigned 사용량;
 void 자바실패(void){const char teksti[]="AOT runtime error\n";kirjoitus_Tiedosto_data(2,teksti,sizeof(teksti)-1);사용자호출(6,1,0,0,0,0,0);for(;;){}}
-void 자바쌓기(kone_Word *pinomuisti,int *깊이,kone_Word ARVO){if(*깊이<0||*깊이>=128)자바실패();pinomuisti[(*깊이)++]=ARVO;}
-kone_Word 자바꺼내기(kone_Word *pinomuisti,int *깊이){if(*깊이<=0||*깊이>128)자바실패();return pinomuisti[--*깊이];}
+void 자바쌓기(kone_Word *pinomuisti,int *Syvyys,kone_Word ARVO){if(*Syvyys<0||*Syvyys>=128)자바실패();pinomuisti[(*Syvyys)++]=ARVO;}
+kone_Word 자바꺼내기(kone_Word *pinomuisti,int *Syvyys){if(*Syvyys<=0||*Syvyys>128)자바실패();return pinomuisti[--*Syvyys];}
 kone_Word 자바배열(int kohde_LASKE){if(kohde_LASKE<0||(unsigned)kohde_LASKE+1>8192-사용량)자바실패();kone_Word*data_toimi=dynaaminen_muisti+사용량;사용량+=kohde_LASKE+1;data_toimi[0]=kohde_LASKE;return (kone_Word)data_toimi;}
 kone_Word *자바색인(kone_Word objekti_viite,int kohde_LASKE){kone_Word*data_toimi=(kone_Word*)objekti_viite;if(!data_toimi||kohde_LASKE<0||(kone_Word)kohde_LASKE>=data_toimi[0])자바실패();return data_toimi+kohde_LASKE+1;}
 int 자바길이(kone_Word objekti_viite){if(!objekti_viite)자바실패();return *(kone_Word*)objekti_viite;}
@@ -18,3 +18,14 @@ void 자바출력(kone_Word data_toimi,int 수치,int 줄바꿈){
 }
 kone_Word 자바파일쓰기(kone_Word polku_2,kone_Word ARVO){const char*merkkijono_data=(const char*)ARVO;unsigned kohde_LASKE=kesto_ARVO(merkkijono_data);int Tiedosto_kahva=avata_Tiedosto((const char*)polku_2,쓰기전용|없으면만들기|내용비우기,0600);if(Tiedosto_kahva<0)자바실패();int 반환값=kirjoitus_Tiedosto_data(Tiedosto_kahva,merkkijono_data,kohde_LASKE);Sulje_Tiedosto(Tiedosto_kahva);if(반환값!=(int)kohde_LASKE)자바실패();return 0;}
 kone_Word 자바파일읽기(kone_Word polku_2){int Tiedosto_kahva=avata_Tiedosto((const char*)polku_2,vain_luku_ARVO,0);if(Tiedosto_kahva<0)자바실패();int kohde_LASKE=tiedostokoko(Tiedosto_kahva);if(kohde_LASKE<0||kohde_LASKE>16384||(unsigned)(kohde_LASKE+8)/8>8192-사용량)자바실패();char*data_toimi=(char*)(dynaaminen_muisti+사용량);사용량+=(kohde_LASKE+8)/8;int 반환값=lukea_Tiedosto_data(Tiedosto_kahva,data_toimi,kohde_LASKE);Sulje_Tiedosto(Tiedosto_kahva);if(반환값!=kohde_LASKE)자바실패();data_toimi[kohde_LASKE]=0;return (kone_Word)data_toimi;}
+
+extern __typeof__(자바길이) jlength __attribute__((alias("자바길이")));
+extern __typeof__(자바꺼내기) jpop __attribute__((alias("자바꺼내기")));
+extern __typeof__(자바나누기) jdivide __attribute__((alias("자바나누기")));
+extern __typeof__(자바배열) jarray __attribute__((alias("자바배열")));
+extern __typeof__(자바색인) jindex __attribute__((alias("자바색인")));
+extern __typeof__(자바실패) jfail __attribute__((alias("자바실패")));
+extern __typeof__(자바쌓기) jpush __attribute__((alias("자바쌓기")));
+extern __typeof__(자바출력) jprint __attribute__((alias("자바출력")));
+extern __typeof__(자바파일쓰기) jfwrite __attribute__((alias("자바파일쓰기")));
+extern __typeof__(자바파일읽기) jfread __attribute__((alias("자바파일읽기")));

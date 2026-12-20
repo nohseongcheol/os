@@ -24,22 +24,22 @@ def 묶기(항목들):
         파일들.append((Назва.encode('ascii'), дадзеныя))
     if len(이름들) > 8:
         raise ValueError('RAM file limit: 8 files including the default Hello.java')
-    결과 = bytearray(struct.pack('<4sI', b'JKJF', len(파일들)))
-    결과.extend(bytes(72 * len(파일들)))
+    рэзультат = bytearray(struct.pack('<4sI', b'JKJF', len(파일들)))
+    рэзультат.extend(bytes(72 * len(파일들)))
     for 수, (Назва, дадзеныя) in enumerate(파일들):
-        struct.pack_into('<64sII', 결과, 8 + 수 * 72, Назва, len(결과), len(дадзеныя))
-        결과.extend(дадзеныя)
-    return bytes(결과)
+        struct.pack_into('<64sII', рэзультат, 8 + 수 * 72, Назва, len(рэзультат), len(дадзеныя))
+        рэзультат.extend(дадзеныя)
+    return bytes(рэзультат)
 
 
 if __name__ == '__main__':
     해석 = argparse.ArgumentParser(description=__doc__)
     해석.add_argument('-o', required=True)
     해석.add_argument('files', nargs='*', help='NAME=PATH')
-    인수 = 해석.parse_args()
+    Аргументы = 해석.parse_args()
     try:
-        дадзеныя = 묶기(인수.files)
-        прызначэнне_значэнне_a0fbc067 = Path(인수.o)
+        дадзеныя = 묶기(Аргументы.files)
+        прызначэнне_значэнне_a0fbc067 = Path(Аргументы.o)
         if not прызначэнне_значэнне_a0fbc067.exists() or прызначэнне_значэнне_a0fbc067.read_bytes() != дадзеныя:
             임시 = прызначэнне_значэнне_a0fbc067.with_name(прызначэнне_значэнне_a0fbc067.name + '.tmp')
             임시.write_bytes(дадзеныя)

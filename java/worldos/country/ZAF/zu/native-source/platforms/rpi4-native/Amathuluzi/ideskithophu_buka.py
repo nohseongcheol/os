@@ -129,14 +129,14 @@ class xhuma_ideskithophu:
             Iseva_inani.connect(str(Indlela_2))
             # 초기 협상은 순서대로 끝낸다. 이후 출력 가닥만 클라이언트에 쓴다.
             iklayenti.sendall(정확한값(Iseva_inani,12))
-            판번호=정확한값(iklayenti,12)
-            if 판번호 not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
-            Iseva_inani.sendall(판번호)
+            Inguqulo=정확한값(iklayenti,12)
+            if Inguqulo not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
+            Iseva_inani.sendall(Inguqulo)
             개수=정확한값(Iseva_inani,1);iklayenti.sendall(개수+정확한값(Iseva_inani,개수[0]))
             ukuphepha=정확한값(iklayenti,1)
             if ukuphepha!=b'\x01': raise ValueError('unexpected security type')
             Iseva_inani.sendall(ukuphepha)
-            if 판번호==b'RFB 003.008\n':iklayenti.sendall(정확한값(Iseva_inani,4))
+            if Inguqulo==b'RFB 003.008\n':iklayenti.sendall(정확한값(Iseva_inani,4))
             Iseva_inani.sendall(정확한값(iklayenti,1))
             초기값=정확한값(Iseva_inani,24)
             iklayenti.sendall(초기값+정확한값(Iseva_inani,struct.unpack('>I',초기값[20:])[0]))
@@ -153,10 +153,10 @@ class xhuma_ideskithophu:
                             if kufihliwe_inani:iklayenti.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             iklayenti.sendall(bytes([umunxa_inani])+머리)
                             for _ in range(항목수):
-                                사각형=정확한값(Iseva_inani,12);가로,세로,폭,높이,ukubhala_ngokufihla_inani=struct.unpack('>HHHHi',사각형)
+                                unxande=정확한값(Iseva_inani,12);가로,세로,폭,ukuphakama,ukubhala_ngokufihla_inani=struct.unpack('>HHHHi',unxande)
                                 if ukubhala_ngokufihla_inani!=0:raise ValueError('unexpected framebuffer encoding: '+str(ukubhala_ngokufihla_inani))
-                                iklayenti.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                iklayenti.sendall(unxande)
+                                남음=폭*ukuphakama*화소바이트
                                 while 남음:
                                     imininingwane=정확한값(Iseva_inani,min(남음,65536));iklayenti.sendall(imininingwane);남음-=len(imininingwane)
                         elif umunxa_inani==1:

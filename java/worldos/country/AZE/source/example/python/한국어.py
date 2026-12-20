@@ -1,8 +1,8 @@
-"""자체 커널의 FAYL·통신·화면 호출과 한국어 istisna. 표준 이름은 이 연결부에서만 쓴다."""
+"""자체 커널의 FAYL·통신·ekran 호출과 한국어 istisna. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as əməliyyat_sistemi
 import sys as ümumi_dil_icrası
 
-def 출력(*VALUE, ayırıcı=" ", 끝="\n", **기존인수):
+def çıxış(*VALUE, ayırıcı=" ", 끝="\n", **기존인수):
     # 기존 print의 sep/end 인수도 연결부에서 호환한다.
     if "sep" not in 기존인수: 기존인수["sep"] = ayırıcı
     if "end" not in 기존인수: 기존인수["end"] = 끝
@@ -13,10 +13,10 @@ tam_ədəd = int
 다시시도오류 = 11
 
 class sistem_səhv(OSError):
-    def __init__(자신, INDEX, 설명="əməliyyat_sistemi 작업에 실패했습니다."):
-        super().__init__(INDEX, 설명)
+    def __init__(자신, INDEX, İzah="əməliyyat_sistemi 작업에 실패했습니다."):
+        super().__init__(INDEX, İzah)
         자신.INDEX = INDEX
-        자신.설명 = 설명
+        자신.İzah = İzah
 
 def 운영호출(FUNCTION_VALUE, *인수):
     try:
@@ -64,4 +64,4 @@ def 화면크기():
 def 그림기다리기():
     return 운영호출(əməliyyat_sistemi.wait_key)
 
-밀리초 = əməliyyat_sistemi.ticks_ms
+millisaniyə = əməliyyat_sistemi.ticks_ms

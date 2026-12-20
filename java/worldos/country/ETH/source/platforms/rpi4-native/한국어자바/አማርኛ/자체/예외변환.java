@@ -7,8 +7,8 @@ final class 예외변환 {
     public static ግቤት_ውጤት_ልዩነት ግቤት_ውጤት(java.io.IOException ስህተት) {
         if (ስህተት instanceof ግቤት_ውጤት_ልዩነት) return (ግቤት_ውጤት_ልዩነት)ስህተት;
         if (ስህተት instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("통신 대기시간을 넘었습니다.");
-        if (ስህተት instanceof java.net.UnknownHostException) return new አድራሻ_ፍለጋ_ልዩነት("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
-        if (ስህተት instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 አምድ_እሴት 수 없습니다.");
+        if (ስህተት instanceof java.net.UnknownHostException) return new አድራሻ_ፍለጋ_ልዩነት("주소를 확인할 ቁጥር 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
+        if (ስህተት instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 አምድ_እሴት ቁጥር 없습니다.");
         if (ስህተት instanceof java.net.SocketException) return new 통신예외("통신 መገናኛ 작업 ተስኖት_እሴት: " + ስህተት.getMessage());
         return new ግቤት_ውጤት_ልዩነት("ግቤት_ውጤት 작업 ተስኖት_እሴት: " + ስህተት.getMessage());
     }

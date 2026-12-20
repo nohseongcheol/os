@@ -7,11 +7,11 @@ public final class 파일보존 {
     static void gukuraho_amakurushingiro() {
         for (int umugerekashakiro = 0; umugerekashakiro < 512; umugerekashakiro++) Ububiko_igendanwa_kwihuza.igice_amakurushingiro[umugerekashakiro] = 0;
     }
-    static int imbonerahamwe_umubare_wuzuye(int 위치) {
-        return dosiye_imbonerahamwe[위치] | dosiye_imbonerahamwe[위치 + 1] << 8 | dosiye_imbonerahamwe[위치 + 2] << 16 | dosiye_imbonerahamwe[위치 + 3] << 24;
+    static int imbonerahamwe_umubare_wuzuye(int umwanya) {
+        return dosiye_imbonerahamwe[umwanya] | dosiye_imbonerahamwe[umwanya + 1] << 8 | dosiye_imbonerahamwe[umwanya + 2] << 16 | dosiye_imbonerahamwe[umwanya + 3] << 24;
     }
-    static void kwandika_imbonerahamwe_umubare_wuzuye(int 위치, int agaciro) {
-        for (int umugerekashakiro = 0; umugerekashakiro < 4; umugerekashakiro++) dosiye_imbonerahamwe[위치 + umugerekashakiro] = (agaciro >>> (umugerekashakiro * 8)) & 255;
+    static void kwandika_imbonerahamwe_umubare_wuzuye(int umwanya, int agaciro) {
+        for (int umugerekashakiro = 0; umugerekashakiro < 4; umugerekashakiro++) dosiye_imbonerahamwe[umwanya + umugerekashakiro] = (agaciro >>> (umugerekashakiro * 8)) & 255;
     }
     static boolean sheki_imbonerahamwe() {
         for (int Idosiye = 0; Idosiye < 8; Idosiye++) {
@@ -70,9 +70,9 @@ public final class 파일보존 {
             문자단말.kwandika("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         Ububiko_igendanwa_kwihuza.사용가능 = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { 문자단말.kwandika("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int mbere = 보존본검사(0), 둘째 = 보존본검사(1);
+        if (mbere < 0 && 둘째 < 0) { 문자단말.kwandika("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = mbere >= 둘째 ? 0 : 1; 세대번호 = mbere >= 둘째 ? mbere : 둘째;
         if (Ibirimo(현재보존본) < 0) {
             문자단말.kwandika("STORE read failed; halted to preserve files\n"); igendanwa_agaciro.정지();
         }
@@ -97,9 +97,9 @@ public final class 파일보존 {
                 int agaciro = 0;
                 if (igice_agaciro < 2) agaciro = dosiye_imbonerahamwe[igice_agaciro * 512 + umwanya_icyinjizwa];
                 else {
-                    int Idosiye = (igice_agaciro - 2) / 32, 위치 = (igice_agaciro - 2) % 32 * 512 + umwanya_icyinjizwa;
-                    if (dosiye_imbonerahamwe[Idosiye * 72] != 0 && 위치 < ububiko_sisitemu_ya_dosiye.ingano_Urutonde[Idosiye])
-                        agaciro = igendanwa_agaciro.기억읽기(igendanwa_agaciro.dosiye_ububiko() + Idosiye * 16384 + 위치);
+                    int Idosiye = (igice_agaciro - 2) / 32, umwanya = (igice_agaciro - 2) % 32 * 512 + umwanya_icyinjizwa;
+                    if (dosiye_imbonerahamwe[Idosiye * 72] != 0 && umwanya < ububiko_sisitemu_ya_dosiye.ingano_Urutonde[Idosiye])
+                        agaciro = igendanwa_agaciro.기억읽기(igendanwa_agaciro.dosiye_ububiko() + Idosiye * 16384 + umwanya);
                 }
                 Ububiko_igendanwa_kwihuza.igice_amakurushingiro[umwanya_icyinjizwa] = agaciro; hashi_dosiye = 바이트해시(hashi_dosiye, agaciro);
             }

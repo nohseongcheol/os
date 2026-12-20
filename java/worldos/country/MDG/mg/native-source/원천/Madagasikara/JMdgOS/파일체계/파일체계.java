@@ -10,7 +10,7 @@ import java.util.Map;
 public final class 파일체계 {
     static final class 열린파일 {
         final byte[] 자료;
-        int 위치;
+        int petraka;
         int 참조수 = 1;
 
         열린파일(byte[] 자료) {
@@ -36,7 +36,7 @@ public final class 파일체계 {
         return 파일들.containsKey(정규이름(Anarana));
     }
 
-    public 파일정보 정보(String Anarana) {
+    public 파일정보 vaovao(String Anarana) {
         byte[] 자료 = 파일들.get(정규이름(Anarana));
         if (자료 == null) {
             return null;
@@ -48,7 +48,7 @@ public final class 파일체계 {
         if (Anarana == null) {
             throw new NullPointerException("Rakitra 이름이 없습니다.");
         }
-        String 결과 = Anarana.startsWith("/") ? Anarana.substring(1) : Anarana;
-        return 결과.toUpperCase(Locale.ROOT);
+        String vokatra = Anarana.startsWith("/") ? Anarana.substring(1) : Anarana;
+        return vokatra.toUpperCase(Locale.ROOT);
     }
 }

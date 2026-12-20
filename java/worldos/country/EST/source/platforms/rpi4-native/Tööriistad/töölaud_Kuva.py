@@ -17,10 +17,10 @@ from Täida_käsk import Käsk
 from local_input import create
 
 
-def EXACT_VALUE(소켓, Suurus):
+def EXACT_VALUE(Pesa, Suurus):
     andmed = bytearray()
     while len(andmed) < Suurus:
-        조각 = 소켓.recv(Suurus - len(andmed))
+        조각 = Pesa.recv(Suurus - len(andmed))
         if not 조각: raise EOFError()
         andmed.extend(조각)
     return bytes(andmed)
@@ -127,7 +127,7 @@ class Ühenda_töölaud:
         이전단추=0
         try:
             server_VALUE.connect(str(RADA))
-            # lähteolek 협상은 순서대로 끝낸다. 이후 Väljund 가닥만 클라이언트에 쓴다.
+            # lähteolek 협상은 순서대로 끝낸다. Pärast Väljund 가닥만 클라이언트에 쓴다.
             klient.sendall(EXACT_VALUE(server_VALUE,12))
             versiooninumber=EXACT_VALUE(klient,12)
             if versiooninumber not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
@@ -153,10 +153,10 @@ class Ühenda_töölaud:
                             if Peidetud_VALUE:klient.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             klient.sendall(bytes([ala_VALUE])+머리)
                             for _ in range(kirje_COUNT):
-                                ristkülik=EXACT_VALUE(server_VALUE,12);가로,vertikaal_ametikoht,폭,높이,kodeerimine_VALUE=struct.unpack('>HHHHi',ristkülik)
+                                ristkülik=EXACT_VALUE(server_VALUE,12);가로,vertikaal_ametikoht,폭,kõrgus,kodeerimine_VALUE=struct.unpack('>HHHHi',ristkülik)
                                 if kodeerimine_VALUE!=0:raise ValueError('unexpected framebuffer encoding: '+str(kodeerimine_VALUE))
                                 klient.sendall(ristkülik)
-                                남음=폭*높이*화소바이트
+                                남음=폭*kõrgus*화소바이트
                                 while 남음:
                                     andmed=EXACT_VALUE(server_VALUE,min(남음,65536));klient.sendall(andmed);남음-=len(andmed)
                         elif ala_VALUE==1:
@@ -191,10 +191,10 @@ class Ühenda_töölaud:
                     else: 자신.saatma(bytes([30,1,단추들,가로좌표&255,가로좌표>>8,세로좌표&255,세로좌표>>8]))
                     continue
                 if ala_VALUE==6:
-                    sisu_SMS=EXACT_VALUE(klient,7); 길이=struct.unpack('>i',sisu_SMS[3:])[0]
-                    if abs(길이)>65536: raise ValueError('clipboard too large')
-                    Tekst=EXACT_VALUE(klient,abs(길이))
-                    if 길이>=0:
+                    sisu_SMS=EXACT_VALUE(klient,7); pikkus=struct.unpack('>i',sisu_SMS[3:])[0]
+                    if abs(pikkus)>65536: raise ValueError('clipboard too large')
+                    Tekst=EXACT_VALUE(klient,abs(pikkus))
+                    if pikkus>=0:
                         try: klaviatuur_kirje.lõikelaud_VALUE=Tekst.decode('utf-8').encode('utf-8')
                         except UnicodeDecodeError: klaviatuur_kirje.lõikelaud_VALUE=Tekst.decode('latin-1').encode('utf-8')
                         klaviatuur_kirje.lõikelaud_VALUE=klaviatuur_kirje.lõikelaud_VALUE[:65536].decode('utf-8','ignore').encode('utf-8')
@@ -225,10 +225,10 @@ class Ühenda_töölaud:
         except (OSError,EOFError,ValueError) as VIGA:
             if str(VIGA): print('VNC client:',VIGA,file=sys.stderr,flush=True)
         finally:
-            for 소켓 in (klient,server_VALUE):
-                try: 소켓.shutdown(socket.SHUT_RDWR)
+            for Pesa in (klient,server_VALUE):
+                try: Pesa.shutdown(socket.SHUT_RDWR)
                 except OSError: pass
-                소켓.close()
+                Pesa.close()
 
 
 def sari_töölaud(pordinumber=5902, võrk=False, failiedastus_pordinumber=2121, 전달규칙들=(), eraldusvõime_VALUE=(640, 480), külaline_ADDRESS=None, host_ADDRESS='127.0.0.1'):

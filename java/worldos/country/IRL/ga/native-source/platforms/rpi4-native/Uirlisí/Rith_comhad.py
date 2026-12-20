@@ -30,7 +30,7 @@ def Rith_2():
     if catagóir_VALUE not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         인수해석기.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(argóint_ARRAY.arguments) > 7 or any(len(teaghrán_sonraí.encode('utf-8')) > 255 or '\n' in teaghrán_sonraí or '\r' in teaghrán_sonraí for teaghrán_sonraí in argóint_ARRAY.arguments):
-        인수해석기.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        인수해석기.error('인수는 Uasluach 7개, 각각 UTF-8 255바이트 이하입니다.')
     Roghanna = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if argóint_ARRAY.vnc: Roghanna += ['-vnc', argóint_ARRAY.vnc]
     Próiseas = subprocess.Popen(Ordú() + Roghanna, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -64,7 +64,7 @@ def Rith_2():
         comhad_Liosta = [(mír_COUNT, sprioc_sonraí) for mír_COUNT, sprioc_sonraí in comhad_Liosta if mír_COUNT != Ainm] + [(Ainm, sonraí)]
         for uaslódáil_ainm, uaslódáil_sonraí in comhad_Liosta:
             if len(uaslódáil_sonraí) > 16384 or len(uaslódáil_ainm.encode('utf-8')) > 63 or '\n' in uaslódáil_ainm or '\r' in uaslódáil_ainm:
-                raise ValueError('추가 파일의 Ainm/Méid 제한 초과: ' + uaslódáil_ainm)
+                raise ValueError('추가 파일의 Ainm/Méid Teorainn 초과: ' + uaslódáil_ainm)
             seol('load ' + shlex.quote(uaslódáil_ainm), b'hex> ')
             for 순번 in range(0, len(uaslódáil_sonraí), 64): seol(uaslódáil_sonraí[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in seol('.'): raise RuntimeError('upload failed: ' + uaslódáil_ainm)

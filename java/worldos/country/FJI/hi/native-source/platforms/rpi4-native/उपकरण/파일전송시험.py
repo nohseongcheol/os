@@ -43,8 +43,8 @@ def चलाएँ():
                 if time.monotonic() > समाप्त_करें_ऑफ़सेट or प्रक्रिया.poll() is not None:
                     raise AssertionError('UART timeout/exit: ' + आँकड़े.decode('utf-8', 'replace'))
                 for 누름값, _ in सिलेक्टर.select(.1):
-                    조각 = 누름값.fileobj.read(4096)
-                    if 조각: आँकड़े.extend(조각); बोला_गया_पाठ.extend(조각)
+                    खंडा = 누름값.fileobj.read(4096)
+                    if खंडा: आँकड़े.extend(खंडा); बोला_गया_पाठ.extend(खंडा)
                 if b'PANIC:' in आँकड़े or b'FAIL ' in आँकड़े: raise AssertionError(आँकड़े)
             return आँकड़े.decode('utf-8', 'replace').replace('\r\n', '\n')
         def शेल(पंक्ति):
@@ -84,7 +84,7 @@ def चलाएँ():
             पाठ = शेल('./अभिनन्दन_ae353e94.jar 세상')
             assert 'JAR निष्पादित_करें_आदेश: 세상' in पाठ and 'exit 0' in पाठ, पाठ
             प्रमाणीकरण_रिपोर्ट['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct आँकड़े { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct आँकड़े मान = {합(10), 1.25}; if (मान.수 != 55 || मान.비율 * 2 != 2.5) return 3; const char अभिनन्दन_ae353e94[] = "CC NATIVE PASS\\n"; int 문서 = जारी_फ़ाइल("cc.txt", पठन_लेखन | 없으면만들기 | कम_करें_सामग्री, 0600); if (문서 < 0) return 1; लिखना_फ़ाइल_डेटा(문서, अभिनन्दन_ae353e94, sizeof(अभिनन्दन_ae353e94)-1); बंद_फ़ाइल(문서); लिखना_फ़ाइल_डेटा(1, अभिनन्दन_ae353e94, sizeof(अभिनन्दन_ae353e94)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct आँकड़े { int संख्या; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct आँकड़े मान = {합(10), 1.25}; if (मान.संख्या != 55 || मान.비율 * 2 != 2.5) return 3; const char अभिनन्दन_ae353e94[] = "CC NATIVE PASS\\n"; int प्रलेखन = जारी_फ़ाइल("cc.txt", पठन_लेखन | 없으면만들기 | कम_करें_सामग्री, 0600); if (प्रलेखन < 0) return 1; लिखना_फ़ाइल_डेटा(प्रलेखन, अभिनन्दन_ae353e94, sizeof(अभिनन्दन_ae353e94)-1); बंद_फ़ाइल(प्रलेखन); लिखना_फ़ाइल_डेटा(1, अभिनन्दन_ae353e94, sizeof(अभिनन्दन_ae353e94)-1); return 0; }\n'
             फ़ाइल_स्थानांतरण_कनेक्शन.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             पाठ = शेल('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in पाठ and 'exit 0' in पाठ, पाठ
             पाठ = शेल('run 한글.elf'); assert 'CC NATIVE PASS' in पाठ and 'exit 0' in पाठ, पाठ
@@ -103,8 +103,8 @@ def चलाएँ():
             पाठ=शेल('run --linux 리눅스인사 한글인수');assert 예상결과+'exit 0' in पाठ,पाठ
             assert 'LINUX ELF FILE IO' in शेल('cat linux.txt')
             फ़ाइल_स्थानांतरण_कनेक्शन.delete('리눅스인사');फ़ाइल_स्थानांतरण_कनेक्शन.delete('linux.txt')
-            फ़ाइल_स्थानांतरण_कनेक्शन.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in शेल('./거짓.elf');फ़ाइल_स्थानांतरण_कनेक्शन.delete('거짓.elf')
+            फ़ाइल_स्थानांतरण_कनेक्शन.storbinary('STOR गलत.elf',io.BytesIO(b'plain text'))
+            assert '실행할 संख्या 없습니다:' in शेल('./गलत.elf');फ़ाइल_स्थानांतरण_कनेक्शन.delete('गलत.elf')
             प्रमाणीकरण_रिपोर्ट['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as 되돌림서버항목:
                 통신원문 = परिणाम_डेटा/'바깥통신.java'
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] स्रोत = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<स्रोत.length;i++) if (जोड़ना.getInputStream().read() != (स्रोत[i]&255)) throw new RuntimeException("TCP mismatch");
  जोड़ना.close();
- DatagramSocket एंडपॉइंट = हिंदी.निज.통신.खोलें(0); हिंदी.निज.통신.대기시간(एंडपॉइंट, 500);
- हिंदी.निज.통신.भेजें(एंडपॉइंट, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!हिंदी.निज.통신.받기(एंडपॉइंट).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket एंडपॉइंट = हिंदी.निज.संचार.खोलें(0); हिंदी.निज.संचार.대기시간(एंडपॉइंट, 500);
+ हिंदी.निज.संचार.भेजें(एंडपॉइंट, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!हिंदी.निज.संचार.받기(एंडपॉइंट).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  एंडपॉइंट.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(प्रोजेक्ट_करें_मूल/'build/java-library/classes'),'-d',str(परिणाम_डेटा),str(통신원문)])
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             पाठ=수신하기();assert 'INBOUND TCP UDP PASS' in पाठ and 'exit 0' in पाठ,पाठ
             प्रमाणीकरण_रिपोर्ट['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             फ़ाइल_स्थानांतरण_कनेक्शन.delete('서버시험.class')
-            명령열 = 'public class 빛 { public static void main(String[] तर्क) throws Exception { int 합 = 0; int 수 = 1; while (수 <= 10) { 합 = 합 + 수; 수 = 수 + 1; } हिंदी.निज.निर्गम.수쓰기(합); हिंदी.निज.संचिका.लिखें("aot.txt", "한글 AOT संचिका 😀"); हिंदी.निज.निर्गम.लिखना_लाइन(हिंदी.निज.संचिका.पढ़ें("aot.txt")); } }'
+            명령열 = 'public class 빛 { public static void main(String[] तर्क) throws Exception { int 합 = 0; int संख्या = 1; while (संख्या <= 10) { 합 = 합 + संख्या; संख्या = संख्या + 1; } हिंदी.निज.निर्गम.수쓰기(합); हिंदी.निज.संचिका.लिखें("aot.txt", "한글 AOT संचिका 😀"); हिंदी.निज.निर्गम.लिखना_लाइन(हिंदी.निज.संचिका.पढ़ें("aot.txt")); } }'
             फ़ाइल_स्थानांतरण_कनेक्शन.storbinary('STOR 빛.java', io.BytesIO(명령열.encode()))
             पाठ = शेल('javac 빛.java'); assert 'exit 0' in पाठ and 'Compiled:' in पाठ, पाठ
             पाठ = शेल('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in पाठ and 'exit 0' in पाठ, पाठ
@@ -191,8 +191,8 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             print('PASS native ARM64 TCP/FTP upload, download, Unicode, failed overwrite preservation')
         finally:
             for 누름값,_ in सिलेक्टर.select(0):
-                조각=누름값.fileobj.read(65536)
-                if 조각: बोला_गया_पाठ.extend(조각)
+                खंडा=누름값.fileobj.read(65536)
+                if खंडा: बोला_गया_पाठ.extend(खंडा)
             ब्रिज.रोकें_घटना.set()
             प्रक्रिया.terminate()
             try: प्रक्रिया.wait(timeout=5)

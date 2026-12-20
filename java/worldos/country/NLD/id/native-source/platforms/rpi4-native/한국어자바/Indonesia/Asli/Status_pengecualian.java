@@ -4,6 +4,6 @@ package Indonesia.Asli;
 /** 한국어로 deklarasi_4f4f026b·던지기·잡기를 할 수 있는 Status_pengecualian. */
 public class Status_pengecualian extends java.lang.IllegalStateException {
     public Status_pengecualian() { super(); }
-    public Status_pengecualian(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public Status_pengecualian(String Deskripsi) { super(Deskripsi); }
+    public String Deskripsi() { return getMessage(); }
 }

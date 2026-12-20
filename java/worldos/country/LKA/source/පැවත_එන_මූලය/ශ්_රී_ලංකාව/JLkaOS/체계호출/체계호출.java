@@ -8,8 +8,8 @@ import ශ්_රී_ලංකාව.JLkaOS.ගොනු_පද්ධතිය.�
 import ශ්_රී_ලංකාව.JLkaOS.ගොනු_පද්ධතිය.ගොනු_පද්ධතිය;
 import ශ්_රී_ලංකාව.JLkaOS.ගොනු_පද්ධතිය.ගොනුව_තතු;
 import ශ්_රී_ලංකාව.JLkaOS.කර්නලය.하드웨어;
-import ශ්_රී_ලංකාව.JLkaOS.입력.입력관리자;
-import ශ්_රී_ලංකාව.JLkaOS.입력.입력사건;
+import ශ්_රී_ලංකාව.JLkaOS.ආදානය.입력관리자;
+import ශ්_රී_ලංකාව.JLkaOS.ආදානය.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {

@@ -7,7 +7,7 @@ from নিষ্পাদন_আদেশ import 기준,কমান্ড
 def সঞ্চালন():
     গন্তব্য_স্থান_মান_স্থান_সলনি_কৰক=기준/'build/verification/swing';গন্তব্য_স্থান_মান_স্থান_সলনি_কৰক.mkdir(parents=True,exist_ok=True)
     শ্ৰেণী_পথ=기준/'build/verification/new-java';শ্ৰেণী_পথ.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(기준/'dist/jkoros-native-korean.jar'),'-d',str(শ্ৰেণী_পথ),str(기준/'시험/자바/스윙시험.java'),str(기준/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(기준/'dist/jkoros-native-korean.jar'),'-d',str(শ্ৰেণী_পথ),str(기준/'시험/জাভা/스윙시험.java'),str(기준/'시험/জাভা/한글창시험.java')])
     বৈধতা_ৰিপ_ৰ্ট={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest()};লগ_শাৰী=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

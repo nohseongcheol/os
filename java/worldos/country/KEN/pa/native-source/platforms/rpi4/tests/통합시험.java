@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import ਪੰਜਾਬੀ.자바.*;
+import ਪੰਜਾਬੀ.ਜਾਵਾ_ਪ੍ਰੋਗਰਾਮਿੰਗ_ਭਾਸ਼ਾ.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -58,7 +58,7 @@ public class 통합시험 {
                 ਤਸਦੀਕ(ਫੌਂਟ_ਕੀਮਤ.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea ਟੈਕਸਟ_ਖੇਤਰ_d6e55852 = new JTextArea(ਟੈਕਸਟ);
                 ਟੈਕਸਟ_ਖੇਤਰ_d6e55852.setFont(ਫੌਂਟ_ਕੀਮਤ);
-                JFrame ਵਿੰਡੋ = 화면.ਵਿੰਡੋ("그래픽 ਪ੍ਰਮਾਣਿਤ", ਟੈਕਸਟ_ਖੇਤਰ_d6e55852, 800, 240);
+                JFrame ਵਿੰਡੋ = ਸਕਰੀਨ.ਵਿੰਡੋ("그래픽 ਪ੍ਰਮਾਣਿਤ", ਟੈਕਸਟ_ਖੇਤਰ_d6e55852, 800, 240);
                 BufferedImage ਚਿੱਤਰ_ਬਨਾਉਣਾ_ਕੀਮਤ = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = ਚਿੱਤਰ_ਬਨਾਉਣਾ_ਕੀਮਤ.createGraphics();
                 ਵਿੰਡੋ.paint(붓); 붓.dispose();

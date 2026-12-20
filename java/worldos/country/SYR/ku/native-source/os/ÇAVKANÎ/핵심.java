@@ -25,7 +25,7 @@ public final class 핵심 {
     public static void Bimeşîne() {
         문자단말.준비();
         문자단말.Binivîse("JKOROS NATIVE JAVA\n");
-        문자단말.Binivîse("자바 기계어 커널 Bimeşîne\n");
+        문자단말.Binivîse("Java 기계어 커널 Bimeşîne\n");
         if (장치.부팅표식() != 0x2badb002) {
             문자단말.Binivîse("BAD MULTIBOOT MAGIC\n");
             장치.정지();

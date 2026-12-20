@@ -9,7 +9,7 @@ public:
 extern "C" int Start_kaiwhakamahi_kaupapa(int 인수) {
     (void)인수;
     const char 인사말[] = "C++에서 한글 클래스와 posix-kor 호출\n";
-    tuhinga_pouwhakahaere 문서("C++인사.txt");
+    tuhinga_pouwhakahaere mauhanga("C++인사.txt");
     tuhi_kōnae_raraunga(1, 인사말, sizeof(인사말) - 1);
-    return 문서.Tuhia(인사말, sizeof(인사말) - 1) == sizeof(인사말) - 1 ? 0 : 1;
+    return mauhanga.Tuhia(인사말, sizeof(인사말) - 1) == sizeof(인사말) - 1 ? 0 : 1;
 }

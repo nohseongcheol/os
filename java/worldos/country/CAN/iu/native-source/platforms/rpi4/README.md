@@ -26,9 +26,9 @@ JDK/JRE는 이 실행판과 같은 **Linux ARM64 + musl** 환경용이다. 다�
 1. Raspberry Pi Imager의 atuqtuq 지정 sanali_ajjinnguaq 기능으로 `jkoros-rpi4-system.img`를 microSD에 기록한다.
 2. **별도 USB 저장장치**에 `jkoros-user.img`를 기록한다. 이미지가 4 GiB이므로 그보다 큰 장치가 필요하다. 장치의 기존 데이터는 sanali_ajjinnguaq papattivik_sanimukutaak 시 지워진다.
 3. microSD와 USB titiqqat sunakkutaaq_atuutilik, HDMI 화면, USB 키보드·마우스를 Raspberry Pi 4에 연결하고 부팅한다.
-4. atuqtuq 이름은 `user`, 홈은 `/home/user`, UID는 1000이다. 로컬 콘솔은 자동 로그인하며, `sudo`로 개발 도구·시스템 패키지를 설치할 수 있다. SSH 서버는 Aturniliuvagiiqtut 제공하지 않는다.
+4. atuqtuq 이름은 `user`, 홈은 `/home/user`, UID는 1000이다. 로컬 콘솔은 자동 로그인하며, `sudo`로 개발 도구·시스템 패키지를 설치할 ᓈᓴᐅᑦ 있다. SSH 서버는 Aturniliuvagiiqtut 제공하지 않는다.
 
-tuqqurli_atuutilik_e917f8d5 파일을 받은 경우 먼저 `gzip -dk ini_Iliniku_atiq.img.gz`로 풀어 기록할 수 있다. 배포 파일이 모두 같은 폴더에 있으면 `sha256sum -c SHA256SUMS`로 무결성을 확인한다.
+tuqqurli_atuutilik_e917f8d5 파일을 받은 경우 먼저 `gzip -dk ini_Iliniku_atiq.img.gz`로 풀어 기록할 ᓈᓴᐅᑦ 있다. 배포 파일이 모두 같은 폴더에 있으면 `sha256sum -c SHA256SUMS`로 무결성을 확인한다.
 
 부팅 프로그램은 titiqqat 장치의 ext4 라벨 `JKDATA`를 찾는다. titiqqat 장치가 없으면 오류와 복구 셸을 표시하며 **자동 포맷하지 않는다**. 처음 부팅하면 `/home/user/workspace/인사.java`가 준비된다. `Ctrl+Space`로 한글 입력을 전환한다. 작업마당의 sanali_pivviujuq·실행 단추나 명령창에서 `javac`, `java`, `python3`, `gcc`, `jclassc`를 사용한다.
 
@@ -53,7 +53,7 @@ make run
 remmina -c /home/user/jkoros/platforms/rpi4/build/qemu-5901.remmina
 ```
 
-처음에는 화면이 검을 수 있다. x86 PC에서 ARM64를 소프트웨어로 에뮬레이션하므로 Java와 다국어 titirausiq_atuutilik 초기화에 몇 분이 걸릴 수 있다. 부팅과 Java pilirivvik 초기화가 끝나면 데스크톱과 터미널이 표시된다. **VNC 화면 안의 터미널**에서 실행한다.
+처음에는 화면이 검을 ᓈᓴᐅᑦ 있다. x86 PC에서 ARM64를 소프트웨어로 에뮬레이션하므로 Java와 다국어 titirausiq_atuutilik 초기화에 몇 분이 걸릴 ᓈᓴᐅᑦ 있다. 부팅과 Java pilirivvik 초기화가 끝나면 데스크톱과 터미널이 표시된다. **VNC 화면 안의 터미널**에서 실행한다.
 
 ```sh
 cd ~/workspace
@@ -86,7 +86,7 @@ java 인사
 
 VNC 화면 안의 터미널이나 Java 편집기를 클릭하고 **Ctrl+Space**로 한·영을 전환한다. **한/영 naqigaq_atuutilik**도 등록되어 있다. Aturniliuvagiiqtut 한글 배열은 두벌식이다. `gksrmf` 키를 누르면 `한글`이 입력된다. tuttarvik 입력기는 영문 상태로 두고 게스트의 입력기로 조합한다. 호스트가 Ctrl+Space를 먼저 처리한다면 VNC 클라이언트의 키보드 잡기 기능을 사용한다.
 
-문자 로케일은 `ko_KR.UTF-8`, 입력기는 Fcitx5의 Hangul/XIM이다. 입력기 응답을 확인한 후 터미널과 Java를 실행한다. 터미널은 영문에 DejaVu Sans Mono, 한글에 Noto Sans Mono CJK KR을 사용하며, Java 작업마당은 16 크기의 Titiqqaup_ilulilluataa 글꼴과 안티앨리어싱을 사용한다. 새 X 터미널은 `jkoros-terminal`로 ammukutaak_atuutilik 수 있다. 터미널 titirausiq_atuutilik 크기는 `jkoros-terminal -fs 14`처럼 지정할 수 있다. 색상 등 개인 X 리소스 설정은 `~/.Xresources`에서 읽는다.
+문자 로케일은 `ko_KR.UTF-8`, 입력기는 Fcitx5의 Hangul/XIM이다. 입력기 응답을 확인한 후 터미널과 Java를 실행한다. 터미널은 영문에 DejaVu Sans Mono, 한글에 Noto Sans Mono CJK KR을 사용하며, Java 작업마당은 16 크기의 Titiqqaup_ilulilluataa 글꼴과 안티앨리어싱을 사용한다. 새 X 터미널은 `jkoros-terminal`로 ammukutaak_atuutilik ᓈᓴᐅᑦ 있다. 터미널 titirausiq_atuutilik 크기는 `jkoros-terminal -fs 14`처럼 지정할 ᓈᓴᐅᑦ 있다. 색상 등 개인 X 리소스 설정은 `~/.Xresources`에서 읽는다.
 
 QEMU 실행기가 전달하는 수정 파일은 atuqtuq 자료의 시스템 변경분에 저장된다. 교체 전 시스템 파일은 `~/.jkoros/desktop-updates/`, 기존 Fcitx 설정과 Java titirausiq_atuutilik 캐시는 `~/.local/state/jkoros/desktop-settings/`에 보관한다. 작업 중인 문서와 설치한 프로그램은 유지한다. 같은 수정 버전은 재부팅 때 utiqtaqtuq_atuutilik 적용하지 않아 이후의 개인 설정을 보존한다. 향후 `make image`로 새 이미지를 빌드할 때도 같은 Aturniliuvagiiqtut 설정이 포함된다.
 
@@ -106,7 +106,7 @@ USB(ext4, JKDATA): /user  → 실행 중 /home/user
         └── work/        OverlayFS 작업 영역
 ```
 
-시스템 Aturniliuvagiiqtut 파일은 읽기 전용이다. `sudo apk add pilirijjut_f5044b9b`으로 설치한 ini, 패키지 데이터베이스, `/etc` 설정, 기존 파일의 삭제 정보도 atuqtuq 폴더의 OverlayFS 변경분에 들어간다. 따라서 일반 atuqtuq 파일과 atuqtuq ilili_atuutilik 프로그램을 함께 옮길 수 있다. `/run`, `/tmp`, `/dev/shm`은 일시 자료다.
+시스템 Aturniliuvagiiqtut 파일은 읽기 전용이다. `sudo apk add pilirijjut_f5044b9b`으로 설치한 ini, 패키지 데이터베이스, `/etc` 설정, 기존 파일의 삭제 정보도 atuqtuq 폴더의 OverlayFS 변경분에 들어간다. 따라서 일반 atuqtuq 파일과 atuqtuq ilili_atuutilik 프로그램을 함께 옮길 ᓈᓴᐅᑦ 있다. `/run`, `/tmp`, `/dev/shm`은 일시 자료다.
 
 **nuulli_atuutilik qanuinniq:** 양쪽의 시스템 sanali_ajjinnguaq `base-id`, ARM64 아키텍처, atuqtuq aqqut `/home/user`, UID 1000이 같아야 한다. 부팅 시 sanali_ajjinnguaq 식별자를 검사하며 다르면 해당 변경분을 임의로 적용하지 않는다. 이 버전은 서로 다른 시스템 버전 사이의 자동 마이그레이션을 제공하지 않는다.
 
@@ -151,7 +151,7 @@ make verify        # Pi sanali_ajjinnguaq 구조와 ARM64 JDK/JRE naammannirarli
 make release       # ilili_atuutilik sanali_ajjinnguaq tuqqurli_atuutilik_e917f8d5 및 SHA256SUMS 생성
 ```
 
-`proot`는 ptrace가 허용된 sanali_qarasaujaq 환경에서 실행한다. 패키지 검증을 끄는 옵션은 사용하지 않는다. 버전 고정 저장소의 패키지 갱신에 따라 다음 sanali_qarasaujaq 결과는 달라질 수 있으며, 배포 이미지의 taannallarik_titiqqat 버전과 해시는 잠금 파일에 기록한다.
+`proot`는 ptrace가 허용된 sanali_qarasaujaq 환경에서 실행한다. 패키지 검증을 끄는 옵션은 사용하지 않는다. 버전 고정 저장소의 패키지 갱신에 따라 다음 sanali_qarasaujaq 결과는 달라질 ᓈᓴᐅᑦ 있으며, 배포 이미지의 taannallarik_titiqqat 버전과 해시는 잠금 파일에 기록한다.
 
 시험 결과는 `build/verification/`에 있다. QEMU `virt` 시험은 같은 ARM64 atuqtuq 환경·초기 부팅 코드·tuqqurli_atuutilik 구조를 검증하지만, taannallarik_titiqqat Pi 4의 HDMI·USB·Wi-Fi·SD 드라이버 동작을 대신 검증하지 않는다. 이 저장소에 taannallarik_titiqqat Pi 4 보드를 연결한 부팅 결과는 아직 없다.
 

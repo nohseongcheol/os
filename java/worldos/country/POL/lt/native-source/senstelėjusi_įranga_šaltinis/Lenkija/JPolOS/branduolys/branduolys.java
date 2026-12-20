@@ -3,7 +3,7 @@ package Lenkija.JPolOS.branduolys;
 
 import Lenkija.JPolOS.atmintis_sritis.기억공간관리자;
 import Lenkija.JPolOS.atmintis_sritis.쪽관리자;
-import Lenkija.JPolOS.입력.입력관리자;
+import Lenkija.JPolOS.Įvesti.입력관리자;
 import Lenkija.JPolOS.작업.Procesas_VALUE;
 import Lenkija.JPolOS.작업.planuotojas;
 import Lenkija.JPolOS.체계호출.체계호출;

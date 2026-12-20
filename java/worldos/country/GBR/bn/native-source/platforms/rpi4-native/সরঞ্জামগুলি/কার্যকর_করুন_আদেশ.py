@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(পাঠ):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', পাঠ):
         raise argparse.ArgumentTypeError('রেজোলিউশন_মান বিন্যাস_মান: 1920x1080')
-    너비, 높이 = map(int, পাঠ.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('সমর্থন_মান ক্লিপ: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    প্রস্থ, উচ্চতা = map(int, পাঠ.split('x'))
+    if not (640 <= প্রস্থ <= 1920 and 480 <= উচ্চতা <= 1080):
+        raise argparse.ArgumentTypeError('সমর্থন_মান ক্লিপ: প্রস্থ 640~1920, উচ্চতা 480~1080')
+    return প্রস্থ, উচ্চতা
 
 
 def আদেশ(রেজোলিউশন_মান=(640, 480)):
@@ -61,17 +61,17 @@ def আদেশ(রেজোলিউশন_মান=(640, 480)):
     지원목록 = subprocess.check_output(পটভূমি_মান + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = 해상도읽기('{}x{}'.format(*রেজোলিউশন_মান))
+    প্রস্থ, উচ্চতা = 해상도읽기('{}x{}'.format(*রেজোলিউশন_মান))
     return পটভূমি_মান + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
-                   '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
+                   '-global', 'bcm2835-fb.xres=' + str(প্রস্থ),
+                   '-global', 'bcm2835-fb.yres=' + str(উচ্চতা), '-kernel',
                    str(প্রকল্প_মূল / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
 
 def চালনা():
     পার্সার = argparse.ArgumentParser(description='নিজ Java Pi4 কারনেল_মান. 직렬 셸은 Ctrl+A X, --desktop은 Ctrl+C로 প্রস্থান_অ্যাপ.')
     পার্সার.add_argument('--display', default='none', help='none 또는 gtk/sdl (হোস্ট সমর্থন_মান 필요)')
-    পার্সার.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 화면 আকার. 예: 1920x1080; অমনোনীত_মান 640x480')
+    পার্সার.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 পর্দা আকার. 예: 1920x1080; অমনোনীত_মান 640x480')
     পার্সার.add_argument('--vnc', help='예: 127.0.0.1:2 → VNC হার্ডওয়্যার_পোর্ট 5902. কী_মান 입력은 UART 터미널에서 합니다.')
     পার্সার.add_argument('--desktop', action='store_true', help='VNC 키보드/한글 입력을 UART로 연결하고 GUI 터미널을 엽니다.')
     পার্সার.add_argument('--port', type=int, default=5902, help='--desktop의 localhost VNC হার্ডওয়্যার_পোর্ট')
@@ -84,7 +84,7 @@ def চালনা():
     পার্সার.add_argument('--pip', action='store_true', help='PyPI উত্স_ট্রী পাঁজা 중계 চালনা (--network 필요, MicroPython 호환 소스만)')
     পার্সার.add_argument('--pip-port', type=int, default=8027, help='পাঁজা 중계의 localhost TCP হার্ডওয়্যার_পোর্ট')
     পার্সার.add_argument('--pip-cache', type=Path, default=প্রকল্প_মূল/'build/pip-cache')
-    পার্সার.add_argument('--pip-offline', action='store_true', help='이미 받은 배포 파일만 제공')
+    পার্সার.add_argument('--pip-offline', action='store_true', help='이미 받은 বিতরণ 파일만 제공')
     যুক্তি_অ্যারে = পার্সার.parse_args()
     if যুক্তি_অ্যারে.remote:
         যুক্তি_অ্যারে.network=True

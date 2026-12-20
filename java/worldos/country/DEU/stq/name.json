@@ -119,11 +119,20 @@
     "native_review": "pending"
   },
   "error": {
-    "text": "error",
-    "identifier": "error",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Failer",
+    "identifier": "Failer",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/stq.json / error",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "error",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "event": {
     "text": "event",
@@ -147,11 +156,20 @@
     "native_review": "pending"
   },
   "file": {
-    "text": "file",
-    "identifier": "file",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Bielde",
+    "identifier": "Bielde",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/stq.json / nstab-image",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "file",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "initialize": {
     "text": "initialize",
@@ -189,11 +207,20 @@
     "native_review": "pending"
   },
   "messages": {
-    "text": "messages",
-    "identifier": "messages",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Aal Ättergjuchte",
+    "identifier": "Aal_Ättergjuchte",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/stq.json / allmessages",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "messages",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "mode": {
     "text": "mode",
@@ -280,11 +307,20 @@
     "native_review": "pending"
   },
   "remove": {
-    "text": "remove",
-    "identifier": "remove",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Läskje Doatäi",
+    "identifier": "Läskje_Doatäi",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/stq.json / filedelete-legend",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "remove",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "result": {
     "text": "result",
@@ -315,18 +351,36 @@
     "native_review": "pending"
   },
   "settings": {
-    "text": "settings",
-    "identifier": "settings",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Ienstaalengen",
+    "identifier": "Ienstaalengen",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / skins/MinervaNeue/i18n/stq.json / mobile-frontend-main-menu-settings",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "settings",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "size": {
-    "text": "size",
-    "identifier": "size",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Grööte",
+    "identifier": "Grööte",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/stq.json / listfiles_size",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "size",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "source": {
     "text": "source",

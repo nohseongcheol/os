@@ -3,7 +3,7 @@ package Սիրիա.JSyrOS.միջուկ;
 
 import Սիրիա.JSyrOS.기억공간.Հիշողություն_կառավարիչ;
 import Սիրիա.JSyrOS.기억공간.էջ_կառավարիչ;
-import Սիրիա.JSyrOS.입력.입력관리자;
+import Սիրիա.JSyrOS.Մուտք.입력관리자;
 import Սիրիա.JSyrOS.작업.Ընթացք_արժեք;
 import Սիրիա.JSyrOS.작업.Ծրագրող;
 import Սիրիա.JSyrOS.체계호출.체계호출;

@@ -55,5 +55,1090 @@
     "verified_lexeme_history": null,
     "whole_roles": 1214,
     "pending_roles": 2414
+  },
+  "residual_names": {
+    "global_roles": {
+      "가운데": "сярэдзіна",
+      "개발": "развіццё",
+      "거리": "дыстанцыя",
+      "결과": "рэзультат",
+      "경계": "мяжа",
+      "글쇠": "клавіша",
+      "까닭": "прычына",
+      "너비": "шырыня",
+      "넷째": "чацвёрты",
+      "높이": "вышыня",
+      "다섯째": "пяты",
+      "단말": "тэрмінал",
+      "덧셈": "складанне",
+      "둘": "два",
+      "둘째": "другі",
+      "명령해석기": "інтэрпрэтатарКаманд",
+      "문서": "дакументацыя",
+      "밀리초": "мілісекунда",
+      "사각형": "прамавугольнік",
+      "색": "колер",
+      "설명": "Апісанне",
+      "성공": "поспех",
+      "셋째": "трэці",
+      "속도": "скорасць",
+      "예제": "прыклад",
+      "오른쪽": "правы",
+      "왼쪽": "левы",
+      "용량": "ёмістасць",
+      "차이": "розніца",
+      "첫째": "першы",
+      "초": "секунда",
+      "판번호": "Версія",
+      "하나": "адзін",
+      "하드웨어": "апаратнае_забеспячэнне",
+      "한쌍": "пара",
+      "합": "сума",
+      "화면": "экран",
+      "간격": "Прамежак",
+      "나누기": "знак_дзялення",
+      "나라": "краіна",
+      "더하기": "знак_складання",
+      "방향": "Кірунак",
+      "변수": "Пераменная",
+      "변환": "Пераўтварыць",
+      "빼기": "знак_аднімання",
+      "수량": "колькасць",
+      "연결됨": "Злучана",
+      "요약": "Зводка",
+      "인수": "Аргументы",
+      "주소범위": "Дыяпазон_адрасоў",
+      "플래그": "Сцягі",
+      "환경": "Асяроддзе",
+      "거짓": "Несапраўдна",
+      "고유": "Унікальны",
+      "깊이": "Глыбіня",
+      "나눗셈": "дзяленне",
+      "다음찾기": "Знайсці_наступнае",
+      "새라이브러리": "Новая_Бібліятэка",
+      "새이름": "Новая_назва",
+      "소켓": "Сокет",
+      "수정": "Правіць",
+      "아래": "Знізу",
+      "위": "Зверху",
+      "음수": "Адмоўныя",
+      "이후": "Пасля",
+      "입력": "Увод",
+      "입력줄": "Радок_уводу",
+      "자바": "Java",
+      "잠금": "Заблакіраваць",
+      "제한": "Абмежаванне",
+      "참": "Сапраўдна",
+      "최대": "Максімум",
+      "최소": "Мінімум",
+      "통신": "Камунікацыі",
+      "특수": "Адмысловыя",
+      "파이썬": "Python",
+      "표": "Табліца",
+      "test_낱말": "test_слова",
+      "test_언어": "test_Мова",
+      "계속": "Працягнуць",
+      "다음": "Далей",
+      "뒤로": "Назад"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv",
+      "native/inputs/kernel-role-corrections.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "сярэдзі́на",
+      "wikt/middle"
+    ],
+    "간격": [
+      "Прамежак",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "개발": [
+      "развіццё",
+      "wikt/development"
+    ],
+    "거리": [
+      "дыста́нцыя",
+      "wikt/distance"
+    ],
+    "거짓": [
+      "Несапраўдна",
+      "ui/libreoffice/6b1ce6e34b2305b9"
+    ],
+    "결과": [
+      "рэзульта́т",
+      "wikt/result"
+    ],
+    "경계": [
+      "мяжа́",
+      "wikt/boundary"
+    ],
+    "계속": [
+      "Працягнуць",
+      "commonvoice/be/pages/contribute/common.ftl#continue"
+    ],
+    "고유": [
+      "Унікальны",
+      "ui/libreoffice/89ddbb084cd20ae5"
+    ],
+    "글쇠": [
+      "кла́віша",
+      "wikt/key"
+    ],
+    "글쇠판": [
+      "клавіятура",
+      "cldr/keyboard"
+    ],
+    "기호": [
+      "сі́мвал",
+      "wikt/symbol"
+    ],
+    "깊이": [
+      "Глыбіня",
+      "ui/libreoffice/dbef70447901f730"
+    ],
+    "까닭": [
+      "прычы́на",
+      "wikt/cause"
+    ],
+    "나누기": [
+      "знак дзялення",
+      "cldr/annotation-➗"
+    ],
+    "나눗셈": [
+      "дзяленне",
+      "wikt-fr/40102092/2"
+    ],
+    "나라": [
+      "краіна",
+      "wikt-native/Belarusian",
+      {
+        "entry_language": "Belarusian",
+        "form": "*krajina",
+        "language": "sla-pro",
+        "relation": "inherited"
+      }
+    ],
+    "너비": [
+      "шырыня",
+      "wd/P2049"
+    ],
+    "넷째": [
+      "чацвёрты",
+      "wikt/fourth",
+      {
+        "entry_language": "Belarusian",
+        "form": "четвьртъ",
+        "language": "orv",
+        "relation": "inherited"
+      }
+    ],
+    "높이": [
+      "вышыня",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "пя́ты",
+      "wikt/fifth"
+    ],
+    "다음": [
+      "Далей",
+      "commonvoice/be/pages/demo.ftl#card-button-next"
+    ],
+    "다음찾기": [
+      "Знайсці наступнае",
+      "ui/libreoffice/ad2a02f968f0eecc"
+    ],
+    "단말": [
+      "тэрміна́л",
+      "wikt/terminal"
+    ],
+    "닫기": [
+      "Закрыць",
+      "ui/gtk/5aed754f0aa692e2"
+    ],
+    "더하기": [
+      "знак складання",
+      "cldr/annotation-➕"
+    ],
+    "덧셈": [
+      "склада́нне",
+      "wikt/addition"
+    ],
+    "도구": [
+      "Інструменты",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "два",
+      "wikt/two",
+      {
+        "entry_language": "Belarusian",
+        "form": "*dъ̏va",
+        "language": "sla-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "другі́",
+      "wikt/second"
+    ],
+    "뒤로": [
+      "Назад",
+      "commonvoice/be/pages/demo.ftl#card-button-back"
+    ],
+    "문서": [
+      "дакумента́цыя",
+      "wikt/documentation"
+    ],
+    "밀리초": [
+      "мілісекунда",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "Кірунак",
+      "ui/gtk/60041dd87409b06f"
+    ],
+    "변수": [
+      "Пераменная",
+      "ui/gnome-builder/2e4ccfc79b3aa5bd"
+    ],
+    "변환": [
+      "Пераўтварыць",
+      "ui/gtk/c3d9f540b5890330"
+    ],
+    "빼기": [
+      "знак аднімання",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "прамавуго́льнік",
+      "wikt/rectangle"
+    ],
+    "새라이브러리": [
+      "Новая Бібліятэка",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "Новая назва",
+      "ui/libreoffice/4db13c920910af6d"
+    ],
+    "색": [
+      "колер",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Апісанне",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "по́спех",
+      "wikt/success"
+    ],
+    "셋째": [
+      "трэ́ці",
+      "wikt/third"
+    ],
+    "소켓": [
+      "Сокет",
+      "ui/libreoffice/c195335caddc066e"
+    ],
+    "속도": [
+      "ско́расць",
+      "wikt/speed"
+    ],
+    "수량": [
+      "колькасць",
+      "wikt-native/Belarusian"
+    ],
+    "수정": [
+      "Правіць",
+      "ui/libreoffice/c9c4ca6370b242f4"
+    ],
+    "아래": [
+      "Знізу",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "언어": [
+      "Мова",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "be",
+        "form": "мо́ва",
+        "language": "zle-ort",
+        "relation": "inherited"
+      }
+    ],
+    "연결": [
+      "Злучыцца",
+      "ui/gtk/4785f10a2c018e65"
+    ],
+    "연결됨": [
+      "Злучана",
+      "ui/gtk/f357a636d8d50424"
+    ],
+    "열기": [
+      "Адкрыць",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "예제": [
+      "пры́клад",
+      "wikt/example"
+    ],
+    "오른쪽": [
+      "пра́вы",
+      "wikt/right"
+    ],
+    "왼쪽": [
+      "ле́вы",
+      "wikt/left"
+    ],
+    "요약": [
+      "Зводка",
+      "ui/gnome-builder/11d41ea092170f62"
+    ],
+    "용량": [
+      "ёмістасць",
+      "wikt/capacity"
+    ],
+    "위": [
+      "Зверху",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "음수": [
+      "Адмоўныя",
+      "ui/libreoffice/c2742fbd8c63866e"
+    ],
+    "이후": [
+      "Пасля",
+      "ui/libreoffice/b47c51753ad55bac"
+    ],
+    "인수": [
+      "Аргументы",
+      "ui/glib/ba23e6e8b44596bf"
+    ],
+    "입력": [
+      "Увод",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "입력줄": [
+      "Радок уводу",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "잠금": [
+      "Заблакіраваць",
+      "ui/libreoffice/976c9c2982d4019a"
+    ],
+    "정수": [
+      "цэлы лік",
+      "wd/Q12503"
+    ],
+    "제한": [
+      "Абмежаванне",
+      "ui/libreoffice/407d857343cd6c8e"
+    ],
+    "주소범위": [
+      "Дыяпазон адрасоў",
+      "ui/gnome-builder/4b263fde009f481f"
+    ],
+    "중지": [
+      "Спыніць",
+      "ui/gtk/6ffda5fd75fe43e2"
+    ],
+    "차이": [
+      "ро́зніца",
+      "wikt/difference"
+    ],
+    "참": [
+      "Сапраўдна",
+      "ui/libreoffice/9f9fa95c9ef33971"
+    ],
+    "첫째": [
+      "пе́ршы",
+      "wikt/first"
+    ],
+    "초": [
+      "секунда",
+      "cldr/duration-second"
+    ],
+    "최대": [
+      "Максімум",
+      "ui/libreoffice/d9b6bb85e0bebf57"
+    ],
+    "최소": [
+      "Мінімум",
+      "ui/libreoffice/5ff2eba703adde53"
+    ],
+    "터미널": [
+      "Тэрмінал",
+      "ui/gnome-builder/e996a4f0adf18a4c"
+    ],
+    "통신": [
+      "Камунікацыі",
+      "ui/libreoffice/38d789ae55867e43"
+    ],
+    "특수": [
+      "Адмысловыя",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Версія",
+      "mw/version-software-version",
+      {
+        "entry_language_code": "be",
+        "form": "version",
+        "language": "fr",
+        "relation": "derived"
+      }
+    ],
+    "표": [
+      "Табліца",
+      "ui/libreoffice/976fe587f6e22673"
+    ],
+    "플래그": [
+      "Сцягі",
+      "ui/gtk/c2bab480a2dd1121"
+    ],
+    "하나": [
+      "адзі́н",
+      "wikt/one"
+    ],
+    "하드웨어": [
+      "апаратнае забеспячэнне",
+      "wikt/hardware"
+    ],
+    "한쌍": [
+      "па́ра",
+      "wikt/pair"
+    ],
+    "합": [
+      "су́ма",
+      "wikt/sum"
+    ],
+    "호스트": [
+      "вузел",
+      "ui/libreoffice/0d95b52504a64ea2"
+    ],
+    "화면": [
+      "экра́н",
+      "wikt/screen"
+    ],
+    "환경": [
+      "Асяроддзе",
+      "ui/gnome-builder/1f1229ebc81258ef"
+    ],
+    "활성": [
+      "Актыўны",
+      "ui/gtk/bf46653e269a7507",
+      {
+        "entry_language_code": "be",
+        "form": "акти́вный",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/6b1ce6e34b2305b9": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_FALSE",
+      "korean": "거짓",
+      "msgid": "False",
+      "roles": [
+        "거짓"
+      ]
+    },
+    "wikt/result": {
+      "url": "https://en.wiktionary.org/wiki/result#English"
+    },
+    "wikt/boundary": {
+      "url": "https://en.wiktionary.org/wiki/boundary#English"
+    },
+    "commonvoice/be/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/be/pages/contribute/common.ftl"
+    },
+    "ui/libreoffice/89ddbb084cd20ae5": {
+      "component": "dbaccess",
+      "context": "indexdesigndialog|UNIQUE",
+      "korean": "고유(_U)",
+      "msgid": "_Unique",
+      "roles": [
+        "고유"
+      ]
+    },
+    "wikt/key": {
+      "url": "https://en.wiktionary.org/wiki/key#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/symbol": {
+      "url": "https://en.wiktionary.org/wiki/symbol#English"
+    },
+    "ui/libreoffice/dbef70447901f730": {
+      "component": "svx",
+      "context": "docking3deffects|depthft",
+      "korean": "깊이(_D)",
+      "msgid": "_Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "wikt-fr/40102092/2": {
+      "entry": "division",
+      "role": "나눗셈",
+      "translation_section": 2,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40102092"
+    },
+    "wikt-native/Belarusian/краіна": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BA%D1%80%D0%B0%D1%96%D0%BD%D0%B0#Belarusian",
+      "language": "be"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "commonvoice/be/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/be/pages/demo.ftl"
+    },
+    "ui/libreoffice/ad2a02f968f0eecc": {
+      "component": "svx",
+      "context": "findreplacedialog|search",
+      "korean": "다음 찾기(_X)",
+      "msgid": "Find Ne_xt",
+      "roles": [
+        "다음찾기"
+      ]
+    },
+    "wikt/terminal": {
+      "url": "https://en.wiktionary.org/wiki/terminal#English"
+    },
+    "ui/gtk/5aed754f0aa692e2": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기",
+      "msgid": "Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "wikt/addition": {
+      "url": "https://en.wiktionary.org/wiki/addition#English"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/be/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/be/pages/demo.ftl"
+    },
+    "wikt/documentation": {
+      "url": "https://en.wiktionary.org/wiki/documentation#English"
+    },
+    "ui/gtk/60041dd87409b06f": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "ui/gnome-builder": {
+      "sha256": "4687b93c47cd1e33665a2dc503790b6213ee827872fc004d978d14bcbfa9b495",
+      "url": "https://download.gnome.org/sources/gnome-builder/47/gnome-builder-47.2.tar.xz"
+    },
+    "ui/gnome-builder/2e4ccfc79b3aa5bd": {
+      "component": "po",
+      "context": "",
+      "korean": "변수",
+      "msgid": "Variable",
+      "roles": [
+        "변수"
+      ]
+    },
+    "ui/gtk/c3d9f540b5890330": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "변환(_C)",
+      "msgid": "_Convert",
+      "roles": [
+        "변환"
+      ]
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/4db13c920910af6d": {
+      "component": "sc",
+      "context": "movecopysheet|newNameLabel",
+      "korean": "새 이름(_N)",
+      "msgid": "New _name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "ui/libreoffice/c195335caddc066e": {
+      "component": "dbaccess",
+      "context": "generalspecialjdbcdetailspage|socketLabel",
+      "korean": "소켓:",
+      "msgid": "Socket:",
+      "roles": [
+        "소켓"
+      ]
+    },
+    "wikt/speed": {
+      "url": "https://en.wiktionary.org/wiki/speed#English"
+    },
+    "wikt-native/Belarusian/колькасць": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%B0%D1%81%D1%86%D1%8C#Belarusian",
+      "language": "be"
+    },
+    "ui/libreoffice/c9c4ca6370b242f4": {
+      "component": "svx",
+      "context": "chinesedictionary|modify",
+      "korean": "수정(_M)",
+      "msgid": "_Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/gtk/4785f10a2c018e65": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_N)",
+      "msgid": "Co_nnect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/gtk/f357a636d8d50424": {
+      "component": "po",
+      "context": "",
+      "korean": "연결됨",
+      "msgid": "Connected",
+      "roles": [
+        "연결됨"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt/example": {
+      "url": "https://en.wiktionary.org/wiki/example#English"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "ui/gnome-builder/11d41ea092170f62": {
+      "component": "po",
+      "context": "",
+      "korean": "요약",
+      "msgid": "Summary",
+      "roles": [
+        "요약"
+      ]
+    },
+    "wikt/capacity": {
+      "url": "https://en.wiktionary.org/wiki/capacity#English"
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/libreoffice/c2742fbd8c63866e": {
+      "component": "sfx2",
+      "context": "editdurationdialog|negative",
+      "korean": "음수(_N)",
+      "msgid": "_Negative",
+      "roles": [
+        "음수"
+      ]
+    },
+    "ui/libreoffice/b47c51753ad55bac": {
+      "component": "cui",
+      "context": "numberingoptionspage|suffixft",
+      "korean": "이후:",
+      "msgid": "After:",
+      "roles": [
+        "이후"
+      ]
+    },
+    "ui/glib": {
+      "sha256": "05c2031f9bdf6b5aba7a06ca84f0b4aced28b19bf1b50c6ab25cc675277cbc3f",
+      "url": "https://download.gnome.org/sources/glib/2.82/glib-2.82.5.tar.xz"
+    },
+    "ui/glib/ba23e6e8b44596bf": {
+      "component": "po",
+      "context": "",
+      "korean": "인수:\n",
+      "msgid": "Arguments:\n",
+      "roles": [
+        "인수"
+      ]
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "ui/libreoffice/976c9c2982d4019a": {
+      "component": "sc",
+      "context": "notebookbar_groups|lockb",
+      "korean": "잠금",
+      "msgid": "Lock",
+      "roles": [
+        "잠금"
+      ]
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "ui/libreoffice/407d857343cd6c8e": {
+      "component": "dbaccess",
+      "context": "querypropertiesdialog|limit-label",
+      "korean": "제한:",
+      "msgid": "Limit:",
+      "roles": [
+        "제한"
+      ]
+    },
+    "ui/gnome-builder/4b263fde009f481f": {
+      "component": "po",
+      "context": "",
+      "korean": "주소 범위",
+      "msgid": "Address Range",
+      "roles": [
+        "주소범위"
+      ]
+    },
+    "ui/gtk/6ffda5fd75fe43e2": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "wikt/difference": {
+      "url": "https://en.wiktionary.org/wiki/difference#English"
+    },
+    "ui/libreoffice/9f9fa95c9ef33971": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_TRUE",
+      "korean": "참",
+      "msgid": "True",
+      "roles": [
+        "참"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "ui/libreoffice/d9b6bb85e0bebf57": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최대",
+      "msgid": "Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "ui/libreoffice/5ff2eba703adde53": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최소",
+      "msgid": "Minimum",
+      "roles": [
+        "최소"
+      ]
+    },
+    "ui/gnome-builder/e996a4f0adf18a4c": {
+      "component": "po",
+      "context": "",
+      "korean": "터미널",
+      "msgid": "Terminal",
+      "roles": [
+        "터미널"
+      ]
+    },
+    "ui/libreoffice/38d789ae55867e43": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_COMMUNICATION",
+      "korean": "통신",
+      "msgid": "Communication",
+      "roles": [
+        "통신"
+      ]
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "ui/libreoffice/976fe587f6e22673": {
+      "component": "svx",
+      "context": "RID_RSC_TABWIN_PREFIX",
+      "korean": "표",
+      "msgid": "Table",
+      "roles": [
+        "표"
+      ]
+    },
+    "ui/gtk/c2bab480a2dd1121": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/hardware": {
+      "url": "https://en.wiktionary.org/wiki/hardware#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "wikt/sum": {
+      "url": "https://en.wiktionary.org/wiki/sum#English"
+    },
+    "ui/libreoffice/0d95b52504a64ea2": {
+      "component": "svtools",
+      "context": "STR_SVT_HOST",
+      "korean": "호스트",
+      "msgid": "host",
+      "roles": [
+        "호스트"
+      ]
+    },
+    "wikt/screen": {
+      "url": "https://en.wiktionary.org/wiki/screen#English"
+    },
+    "ui/gnome-builder/1f1229ebc81258ef": {
+      "component": "po",
+      "context": "",
+      "korean": "환경",
+      "msgid": "Environment",
+      "roles": [
+        "환경"
+      ]
+    },
+    "ui/gtk/bf46653e269a7507": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "활성",
+      "msgid": "Active",
+      "roles": [
+        "활성"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_слова",
+      "subject_role": "단어",
+      "attestation": [
+        "слова",
+        "wikt-native/Belarusian",
+        {
+          "entry_language": "Belarusian",
+          "form": "*slovo",
+          "language": "sla-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Belarusian/слова": {
+          "url": "https://en.wiktionary.org/wiki/%D1%81%D0%BB%D0%BE%D0%B2%D0%B0#Belarusian",
+          "language": "be"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Мова",
+      "subject_role": "언어",
+      "attestation": [
+        "Мова",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "be",
+          "form": "мо́ва",
+          "language": "zle-ort",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

@@ -10,26 +10,26 @@ public final class 핵심 {
     static void 확인(boolean 조건, int 번호) {
         if (!조건) { 단말.쓰기("FAIL "); 단말.수(번호); 보드.중지(번호); }
     }
-    static int 분기(int 값) {
-        switch (값) { case -100: return 7; case 2: return 9; case 1000: return 11; default: return 3; }
+    static int 분기(int Kännong_udder_Nahme) {
+        switch (Kännong_udder_Nahme) { case -100: return 7; case 2: return 9; case 1000: return 11; default: return 3; }
     }
-    static int 촘촘분기(int 값) {
-        switch (값) { case 0: return 9; case 1: return 12; case 2: return 17; case 3: return 20; default: return -1; }
+    static int 촘촘분기(int Kännong_udder_Nahme) {
+        switch (Kännong_udder_Nahme) { case 0: return 9; case 1: return 12; case 2: return 17; case 3: return 20; default: return -1; }
     }
     static int[] 배열돌려주기(int[] 배열) { return 배열; }
     static void 계산시험() {
-        int 값 = 난수씨;
-        확인(값 * 7 - 값 == 102 && 값 / 3 == 5 && 값 % 3 == 2, 1);
+        int Kännong_udder_Nahme = 난수씨;
+        확인(Kännong_udder_Nahme * 7 - Kännong_udder_Nahme == 102 && Kännong_udder_Nahme / 3 == 5 && Kännong_udder_Nahme % 3 == 2, 1);
         int 작은수 = 0x80000000, 마이너스 = -1;
         확인(작은수 / 마이너스 == 작은수 && 작은수 % 마이너스 == 0, 2);
         확인(작은수 + 작은수 == 0 && -작은수 == 작은수, 3);
-        확인((-값 >> 2) == -5 && (-값 >>> 2) == 1073741819 && (값 << 33) == 34, 4);
-        확인((byte)(값 * 16) == 16 && (short)65535 == -1 && (char)마이너스 == 65535, 5);
+        확인((-Kännong_udder_Nahme >> 2) == -5 && (-Kännong_udder_Nahme >>> 2) == 1073741819 && (Kännong_udder_Nahme << 33) == 34, 4);
+        확인((byte)(Kännong_udder_Nahme * 16) == 16 && (short)65535 == -1 && (char)마이너스 == 65535, 5);
         int[] 배열 = new int[5];
-        for (int 반복자리 = 0; 반복자리 < 배열.length; 반복자리++) 배열[반복자리] = 반복자리 * 값;
+        for (int 반복자리 = 0; 반복자리 < 배열.length; 반복자리++) 배열[반복자리] = 반복자리 * Kännong_udder_Nahme;
         배열[2]++;
         확인(배열돌려주기(배열) == 배열 && 배열[2] == 35 && 배열[4] == 68, 6);
-        확인(분기(값 - 117) == 7 && 분기(값 - 15) == 9 && 분기(값) == 3 && 촘촘분기(값 - 15) == 17, 7);
+        확인(분기(Kännong_udder_Nahme - 117) == 7 && 분기(Kännong_udder_Nahme - 15) == 9 && 분기(Kännong_udder_Nahme) == 3 && 촘촘분기(Kännong_udder_Nahme - 15) == 17, 7);
         String 글 = "한글 😀";
         확인(글.length() == 5 && 글.charAt(0) == '한' && 글.charAt(3) == 0xd83d, 8);
         확인(보드.시피유권한() == 1, 9);
@@ -77,8 +77,8 @@ public final class 핵심 {
         단말.수(보드.화면높이()); 단말.쓰기(" RGB32 (drawing only)\n");
     }
     static void 씨시험() {
-        int 결과 = 보드.씨플러스시험();
-        확인(결과 == 0, 100 + 결과);
+        int Ressoltaht = 보드.씨플러스시험();
+        확인(Ressoltaht == 0, 100 + Ressoltaht);
         단말.쓰기("C++ POSIX-KOR PASS direct Java RAM file API\n");
     }
     static void 사용자시험() {
@@ -91,17 +91,17 @@ public final class 핵심 {
         int[] 예상 = new int[]{-1001, -1001, -1002, -1001, -1003, -1004, -1001, -1002};
         for (int 번호 = 0; 번호 < 예상.length; 번호++) {
             단말.쓰기("USER CHECK "); 단말.수(번호); 단말.문자(10);
-            int 결과 = 보드.사용자실행(번호 + 1);
-            if (결과 != 예상[번호]) { 단말.쓰기("USER RESULT "); 단말.수(결과); 단말.문자(10); }
-            확인(결과 == 예상[번호], 210 + 번호);
+            int Ressoltaht = 보드.사용자실행(번호 + 1);
+            if (Ressoltaht != 예상[번호]) { 단말.쓰기("USER RESULT "); 단말.수(Ressoltaht); 단말.문자(10); }
+            확인(Ressoltaht == 예상[번호], 210 + 번호);
         }
         확인(보드.사용자실행(0) == 0, 220);
         단말.쓰기("USER PROTECTION PASS kernel/text/MMIO/stack/NX/privilege/timer; kernel recovered\n");
     }
     static void 통신시험() {
-        int 결과 = 보드.사용자실행(9);
-        if (결과 != 0) { 단말.쓰기("UDP RESULT "); 단말.수(결과); 단말.문자(10); }
-        확인(결과 == 0, 230);
+        int Ressoltaht = 보드.사용자실행(9);
+        if (Ressoltaht != 0) { 단말.쓰기("UDP RESULT "); 단말.수(Ressoltaht); 단말.문자(10); }
+        확인(Ressoltaht == 0, 230);
     }
     static void 정보() {
         단말.쓰기("Own Java AOT kernel / AArch64 EL1 / Raspberry Pi 4\n");

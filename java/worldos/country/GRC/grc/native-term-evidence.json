@@ -38,5 +38,591 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Τὰ_περιόντα",
+      "오류": "Σφάλμα",
+      "크기": "Μέγεθος",
+      "파일": "Ἀρχεῖον",
+      "도구": "Ἔργαλεῖα",
+      "취소": "Ἀκυροῦν",
+      "파일명": "Ὄνομα_ἀρχείου",
+      "가운데": "μέσον",
+      "값": "Τιμή",
+      "거리": "ἀπόστασις",
+      "경계": "ὅρος",
+      "기계": "μηχανή",
+      "기호": "σύμβολον",
+      "길이": "μῆκος",
+      "까닭": "αἰτία",
+      "너비": "εὖρος",
+      "넷째": "τέταρτος",
+      "높이": "ὕψος",
+      "다섯째": "πέμπτος",
+      "덧셈": "πρόσθεσις",
+      "동작": "πρᾶξις",
+      "둘": "δύο",
+      "둘째": "δεύτερος",
+      "모양": "μορφή",
+      "목록": "κατάλογος",
+      "사각형": "ὀρθογώνιον",
+      "색": "χρῶμα",
+      "설명": "Περιγραφή",
+      "성공": "εὐπραγία",
+      "셋째": "τρίτος",
+      "소유자": "κτήτωρ",
+      "실패": "ἀποτυχία",
+      "암호": "Σύνθημα",
+      "언어": "γλῶσσα",
+      "예제": "παράδειγμα",
+      "오른쪽": "δεξιός",
+      "왼쪽": "ἀριστερός",
+      "이름": "ὄνομα",
+      "접두": "Πρόθεμα",
+      "첫째": "πρῶτος",
+      "판번호": "Ἔκδοσις",
+      "하나": "εἷς",
+      "한쌍": "ζεῦγος",
+      "계산": "ψηφοφορία",
+      "그림": "σκάριφος",
+      "나라": "γῆ",
+      "단계": "σκηνή",
+      "단어": "ὄψ",
+      "방향": "νεῦμα",
+      "속도": "ταχυτής",
+      "수량": "ποσότης",
+      "정의": "ὁρισμός",
+      "조각": "θρύλιγμα",
+      "통신": "κατήχησις",
+      "확장": "τάσις",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_ὄψ",
+      "test_언어": "test_γλῶσσα"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "μέσον",
+      "wikt/middle"
+    ],
+    "값": [
+      "Τιμή",
+      "mw/redirect-value"
+    ],
+    "거리": [
+      "ἀπόστασις",
+      "wikt/distance"
+    ],
+    "경계": [
+      "ὅρος",
+      "wikt/boundary"
+    ],
+    "계산": [
+      "ψηφοφορία",
+      "wikt-native/Ancient Greek"
+    ],
+    "그림": [
+      "σκάριφος",
+      "wikt-native/Ancient Greek",
+      {
+        "entry_language": "Ancient Greek",
+        "form": "*(s)kreybʰ-",
+        "language": "ine-pro",
+        "relation": "derived"
+      }
+    ],
+    "기계": [
+      "μηχανή",
+      "wikt/machine"
+    ],
+    "기호": [
+      "σύμβολον",
+      "wikt/symbol"
+    ],
+    "길이": [
+      "μῆκος",
+      "wd/P2043",
+      {
+        "entry_language": "Ancient Greek",
+        "form": "*mā́kos",
+        "language": "grk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "까닭": [
+      "αἰτία",
+      "wikt/cause",
+      {
+        "entry_language": "Ancient Greek",
+        "form": "*h₂ey-",
+        "language": "ine-pro",
+        "relation": "derived"
+      }
+    ],
+    "나라": [
+      "γῆ",
+      "wikt-native/Ancient Greek",
+      {
+        "entry_language": "Ancient Greek",
+        "form": "-",
+        "language": "qsb-grc",
+        "relation": "derived"
+      }
+    ],
+    "너비": [
+      "εὖρος",
+      "wikt/width",
+      {
+        "entry_language_code": "grc",
+        "form": "*h₁werH-",
+        "language": "ine-pro",
+        "relation": "derived"
+      }
+    ],
+    "넷째": [
+      "τέταρτος",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "ὕψος",
+      "wikt/height"
+    ],
+    "다섯째": [
+      "πέμπτος",
+      "wikt/fifth",
+      {
+        "entry_language": "Ancient Greek",
+        "form": "*penkʷtos",
+        "language": "grk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "단계": [
+      "σκηνή",
+      "wikt-native/Ancient Greek"
+    ],
+    "단어": [
+      "ὄψ",
+      "wikt-native/Ancient Greek",
+      {
+        "entry_language": "Ancient Greek",
+        "form": "*wókʷs",
+        "language": "grk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "덧셈": [
+      "πρόσθεσις",
+      "wikt/addition"
+    ],
+    "도구": [
+      "Ἔργαλεῖα",
+      "mw/toolbox"
+    ],
+    "동작": [
+      "πρᾶξις",
+      "wikt/action"
+    ],
+    "둘": [
+      "δύο",
+      "wikt/two",
+      {
+        "entry_language": "Ancient Greek",
+        "form": "*dúwo",
+        "language": "grk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "δεύτερος",
+      "wikt/second"
+    ],
+    "모양": [
+      "μορφή",
+      "wikt/shape"
+    ],
+    "목록": [
+      "κατάλογος",
+      "wikt/list"
+    ],
+    "방향": [
+      "νεῦμα",
+      "wikt-native/Ancient Greek"
+    ],
+    "사각형": [
+      "ὀρθογώνιον",
+      "wikt/rectangle"
+    ],
+    "색": [
+      "χρῶμα",
+      "wd/Q1075",
+      {
+        "entry_language_code": "grc",
+        "form": "*kʰrṓwmə",
+        "language": "grk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "설명": [
+      "Περιγραφή",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "εὐπραγία",
+      "wikt/success"
+    ],
+    "셋째": [
+      "τρίτος",
+      "wikt/third",
+      {
+        "entry_language": "Ancient Greek",
+        "form": "*-tós",
+        "language": "ine-pro",
+        "relation": "inherited"
+      }
+    ],
+    "소유자": [
+      "κτήτωρ",
+      "wikt/owner"
+    ],
+    "속도": [
+      "ταχυτής",
+      "wikt-native/Ancient Greek"
+    ],
+    "수량": [
+      "ποσότης",
+      "wikt-native/Ancient Greek"
+    ],
+    "실패": [
+      "ἀποτυχία",
+      "wikt/failure"
+    ],
+    "암호": [
+      "Σύνθημα",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "γλῶσσα",
+      "wd/Q34770"
+    ],
+    "예제": [
+      "παράδειγμα",
+      "wikt/example"
+    ],
+    "오른쪽": [
+      "δεξιός",
+      "wikt/right",
+      {
+        "entry_language_code": "grc",
+        "form": "*deksiwós",
+        "language": "grk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "ἀριστερός",
+      "wikt/left"
+    ],
+    "이름": [
+      "ὄνομα",
+      "wikt/name",
+      {
+        "entry_language": "Ancient Greek",
+        "form": "*ónomə",
+        "language": "grk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "Πρόθεμα",
+      "mw/interwiki-prefix-label"
+    ],
+    "정의": [
+      "ὁρισμός",
+      "wikt-native/Ancient Greek"
+    ],
+    "조각": [
+      "θρύλιγμα",
+      "wikt-native/Ancient Greek"
+    ],
+    "첫째": [
+      "πρῶτος",
+      "wikt/first",
+      {
+        "entry_language": "Ancient Greek",
+        "form": "*proatos",
+        "language": "grk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "통신": [
+      "κατήχησις",
+      "wikt-native/Ancient Greek"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Ἔκδοσις",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "εἷς",
+      "wikt/one",
+      {
+        "entry_language": "Ancient Greek",
+        "form": "*hens",
+        "language": "grk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "한쌍": [
+      "ζεῦγος",
+      "wikt/pair",
+      {
+        "entry_language_code": "grc",
+        "form": "*yéwgos",
+        "language": "ine-pro",
+        "relation": "inherited"
+      }
+    ],
+    "확장": [
+      "τάσις",
+      "wikt-native/Ancient Greek",
+      {
+        "entry_language": "Ancient Greek",
+        "form": "*tə́tsis",
+        "language": "grk-pro",
+        "relation": "derived"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "wikt/boundary": {
+      "url": "https://en.wiktionary.org/wiki/boundary#English"
+    },
+    "wikt-native/Ancient Greek/ψηφοφορία": {
+      "url": "https://en.wiktionary.org/wiki/%CF%88%CE%B7%CF%86%CE%BF%CF%86%CE%BF%CF%81%CE%AF%CE%B1#Ancient_Greek",
+      "language": "grc"
+    },
+    "wikt-native/Ancient Greek/σκάριφος": {
+      "url": "https://en.wiktionary.org/wiki/%CF%83%CE%BA%CE%AC%CF%81%CE%B9%CF%86%CE%BF%CF%82#Ancient_Greek",
+      "language": "grc"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "wikt/symbol": {
+      "url": "https://en.wiktionary.org/wiki/symbol#English"
+    },
+    "wd/P2043": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2043.json",
+      "revision": 2581058780
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "wikt-native/Ancient Greek/γῆ": {
+      "url": "https://en.wiktionary.org/wiki/%CE%B3%E1%BF%86#Ancient_Greek",
+      "language": "grc"
+    },
+    "wikt/width": {
+      "url": "https://en.wiktionary.org/wiki/width#English"
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt/height": {
+      "url": "https://en.wiktionary.org/wiki/height#English"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt-native/Ancient Greek/σκηνή": {
+      "url": "https://en.wiktionary.org/wiki/%CF%83%CE%BA%CE%B7%CE%BD%CE%AE#Ancient_Greek",
+      "language": "grc"
+    },
+    "wikt-native/Ancient Greek/ὄψ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%BD%84%CF%88#Ancient_Greek",
+      "language": "grc"
+    },
+    "wikt/addition": {
+      "url": "https://en.wiktionary.org/wiki/addition#English"
+    },
+    "wikt/action": {
+      "url": "https://en.wiktionary.org/wiki/action#English"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "wikt/shape": {
+      "url": "https://en.wiktionary.org/wiki/shape#English"
+    },
+    "wikt/list": {
+      "url": "https://en.wiktionary.org/wiki/list#English"
+    },
+    "wikt-native/Ancient Greek/νεῦμα": {
+      "url": "https://en.wiktionary.org/wiki/%CE%BD%CE%B5%E1%BF%A6%CE%BC%CE%B1#Ancient_Greek",
+      "language": "grc"
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt/owner": {
+      "url": "https://en.wiktionary.org/wiki/owner#English"
+    },
+    "wikt-native/Ancient Greek/ταχυτής": {
+      "url": "https://en.wiktionary.org/wiki/%CF%84%CE%B1%CF%87%CF%85%CF%84%CE%AE%CF%82#Ancient_Greek",
+      "language": "grc"
+    },
+    "wikt-native/Ancient Greek/ποσότης": {
+      "url": "https://en.wiktionary.org/wiki/%CF%80%CE%BF%CF%83%CF%8C%CF%84%CE%B7%CF%82#Ancient_Greek",
+      "language": "grc"
+    },
+    "wikt/failure": {
+      "url": "https://en.wiktionary.org/wiki/failure#English"
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "wikt/example": {
+      "url": "https://en.wiktionary.org/wiki/example#English"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Ancient Greek/ὁρισμός": {
+      "url": "https://en.wiktionary.org/wiki/%E1%BD%81%CF%81%CE%B9%CF%83%CE%BC%CF%8C%CF%82#Ancient_Greek",
+      "language": "grc"
+    },
+    "wikt-native/Ancient Greek/θρύλιγμα": {
+      "url": "https://en.wiktionary.org/wiki/%CE%B8%CF%81%CF%8D%CE%BB%CE%B9%CE%B3%CE%BC%CE%B1#Ancient_Greek",
+      "language": "grc"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wikt-native/Ancient Greek/κατήχησις": {
+      "url": "https://en.wiktionary.org/wiki/%CE%BA%CE%B1%CF%84%CE%AE%CF%87%CE%B7%CF%83%CE%B9%CF%82#Ancient_Greek",
+      "language": "grc"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "wikt-native/Ancient Greek/τάσις": {
+      "url": "https://en.wiktionary.org/wiki/%CF%84%CE%AC%CF%83%CE%B9%CF%82#Ancient_Greek",
+      "language": "grc"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ὄψ",
+      "subject_role": "단어",
+      "attestation": [
+        "ὄψ",
+        "wikt-native/Ancient Greek",
+        {
+          "entry_language": "Ancient Greek",
+          "form": "*wókʷs",
+          "language": "grk-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Ancient Greek/ὄψ": {
+          "url": "https://en.wiktionary.org/wiki/%E1%BD%84%CF%88#Ancient_Greek",
+          "language": "grc"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_γλῶσσα",
+      "subject_role": "언어",
+      "attestation": [
+        "γλῶσσα",
+        "wd/Q34770"
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        }
+      }
+    }
   }
 }

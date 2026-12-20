@@ -11,7 +11,7 @@ def 묶기():
     parsáil_VALUE.add_argument('files', nargs='+', help='Ainm=ELF경로')
     paraiméadar_argóint = parsáil_VALUE.parse_args()
     if len(paraiméadar_argóint.files) > 32:
-        parsáil_VALUE.error('clár_f5044b9b 최대 32개')
+        parsáil_VALUE.error('clár_f5044b9b Uasluach 32개')
     항목들 = []
     이름들 = set()
     for iontráil_VALUE in paraiméadar_argóint.files:

@@ -15,7 +15,7 @@ kernel	입출력짧은수읽기	(I)I	rt_in16
 kernel	தயார்படுத்த_பயனர்_நிரல்	()V	rt_user_setup
 kernel	பயனர்_அழி_உள்ளடக்கங்கள்	()V	rt_user_clear
 kernel	இயக்கு_பயனர்_நிரல்	(II)I	rt_enter_user
-kernel	밀리초	()I	rt_millis
+kernel	மில்லிவிநாடி	()I	rt_millis
 kernel	사용자남은밀리초	()I	rt_user_remaining
 kernel	செயல்படுத்தக்கூடிய_கோப்பு_மூட்டை	()I	rt_app_blob
 kernel	செயல்படுத்தக்கூடிய_கோப்பு_மூட்டை_அளவு	()I	rt_app_blob_size

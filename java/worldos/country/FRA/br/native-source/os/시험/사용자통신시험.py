@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""실제 ring 3 ELF/호스트 UDP 왕복/보호 Fazi/시간 제한/잘못된 ELF를 검증한다."""
+"""실제 ring 3 ELF/Ostiz UDP 왕복/Gwareziñ Fazi/amzer 제한/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -18,11 +18,11 @@ Lec_hiadur = Path(__file__).resolve().parents[1]
 class 가상기계:
     def __init__(self, TREUG, 종류='elf', 망=True, 저장매체=None):
         self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
-        폴더 = Path(self.임시.name)
+        kleurenn = Path(self.임시.name)
         self.기록 = bytearray()
         self.직렬 = socket.socket(socket.AF_UNIX)
         self.감시 = socket.socket(socket.AF_UNIX)
-        직렬경로, 감시경로 = 폴더 / 'serial.sock', 폴더 / 'monitor.sock'
+        직렬경로, 감시경로 = kleurenn / 'serial.sock', kleurenn / 'monitor.sock'
         Arc_had = ['qemu-system-i386', '-m', '64M', '-display', 'none', '-no-reboot', '-S',
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(감시경로) + ',server,nowait']
@@ -36,7 +36,7 @@ class 가상기계:
             while not (직렬경로.exists() and 감시경로.exists()):
                 if self.과정.poll() is not None:
                     raise AssertionError(self.과정.stderr.read().decode())
-                if time.monotonic() > 끝: raise AssertionError('QEMU Seveniñ_2 시간 초과')
+                if time.monotonic() > 끝: raise AssertionError('QEMU Seveniñ_2 amzer 초과')
                 time.sleep(0.03)
             self.직렬.connect(str(직렬경로))
             self.감시.connect(str(감시경로))
@@ -63,11 +63,11 @@ class 가상기계:
     def Arc_had(self, 문자열, 기대):
         Seveniñ_2 = len(self.기록)
         self.직렬.sendall((문자열 + '\n').encode())
-        결과 = self.기다림('jkoros> ', Seveniñ_2)
+        disoc_h = self.기다림('jkoros> ', Seveniñ_2)
         for 문구 in 기대:
-            assert 문구 in 결과, (문자열, 문구, 결과)
-        assert 'PANIC' not in 결과, 결과
-        return 결과
+            assert 문구 in disoc_h, (문자열, 문구, disoc_h)
+        assert 'PANIC' not in disoc_h, disoc_h
+        return disoc_h
 
     def Serriñ(self):
         self.직렬.close()
@@ -82,7 +82,7 @@ class 가상기계:
         self.임시.cleanup()
 
 
-def 보호커널(폴더):
+def 보호커널(kleurenn):
     사례들 = {
         'badmem': 'movl $7, 0x00100000',
         'badport': 'movw $0x3f8, %dx\noutb %al, %dx',
@@ -138,49 +138,49 @@ def 보호커널(폴더):
         ''',
     }
     항목들 = ['hello=' + str(Lec_hiadur / 'build/apps/hello.elf')]
-    for Anv, 내용 in 사례들.items():
-        Tarzh = 폴더 / (Anv + '.s')
-        Tarzh.write_text('.code32\n.text\n.globl _start\n_start:\n' + 내용 +
+    for Anv, Endalc_had in 사례들.items():
+        Tarzh = kleurenn / (Anv + '.s')
+        Tarzh.write_text('.code32\n.text\n.globl _start\n_start:\n' + Endalc_had +
                        '\nmovl $99,%ebx\nxorl %eax,%eax\nint $0x80\n.section .note.GNU-stack,"",@progbits\n')
-        subprocess.run(['as', '--32', '-o', str(폴더 / (Anv + '.o')), str(Tarzh)], check=True)
+        subprocess.run(['as', '--32', '-o', str(kleurenn / (Anv + '.o')), str(Tarzh)], check=True)
         subprocess.run(['ld', '-m', 'elf_i386', '-T', str(Lec_hiadur.parent / 'compiler/사용자배치.ld'),
-                        '-o', str(폴더 / (Anv + '.elf')), str(폴더 / (Anv + '.o'))], check=True)
-        항목들.append(Anv + '=' + str(폴더 / (Anv + '.elf')))
+                        '-o', str(kleurenn / (Anv + '.elf')), str(kleurenn / (Anv + '.o'))], check=True)
+        항목들.append(Anv + '=' + str(kleurenn / (Anv + '.elf')))
     정상 = bytearray((Lec_hiadur / 'build/apps/hello.elf').read_bytes())
     변형들 = {}
     잘못 = bytearray(정상); 잘못[0] = 0; 변형들['badelf'] = 잘못
     잘못 = bytearray(정상); struct.pack_into('<I', 잘못, 24, 0x00100000); 변형들['badentry'] = 잘못
     잘못 = bytearray(정상); struct.pack_into('<I', 잘못, 28, 0x7fffffff); 변형들['badtable'] = 잘못
-    잘못 = bytearray(정상); 표 = struct.unpack_from('<I', 잘못, 28)[0]
-    struct.pack_into('<I', 잘못, 표 + 20, 0x7fffffff); 변형들['badsize'] = 잘못
+    잘못 = bytearray(정상); Taolenn = struct.unpack_from('<I', 잘못, 28)[0]
+    struct.pack_into('<I', 잘못, Taolenn + 20, 0x7fffffff); 변형들['badsize'] = 잘못
     for Anv, 자료 in 변형들.items():
-        Restr = 폴더 / (Anv + '.elf'); Restr.write_bytes(자료)
+        Restr = kleurenn / (Anv + '.elf'); Restr.write_bytes(자료)
         항목들.append(Anv + '=' + str(Restr))
-    subprocess.run([sys.executable, str(Lec_hiadur / '도구/묶기.py'), '-o', str(폴더 / 'apps.bin')] + 항목들, check=True)
-    Tarzh = 폴더 / 'apps.s'
+    subprocess.run([sys.executable, str(Lec_hiadur / 'Ostilhoù/묶기.py'), '-o', str(kleurenn / 'apps.bin')] + 항목들, check=True)
+    Tarzh = kleurenn / 'apps.s'
     Tarzh.write_text('.section .rodata.apps,"a"\n.globl app_blob_start,app_blob_end\napp_blob_start:\n.incbin "' +
-                   str(폴더 / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')
-    subprocess.run(['as', '--32', '-o', str(폴더 / 'apps.o'), str(Tarzh)], check=True)
-    커널 = 폴더 / 'kernel.elf'
+                   str(kleurenn / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')
+    subprocess.run(['as', '--32', '-o', str(kleurenn / 'apps.o'), str(Tarzh)], check=True)
+    커널 = kleurenn / 'kernel.elf'
     subprocess.run(['ld', '-m', 'elf_i386', '-T', str(Lec_hiadur / '부팅/배치.ld'), '-o', str(커널),
-                    str(Lec_hiadur / 'build/boot.o'), str(Lec_hiadur / 'build/java.o'), str(Lec_hiadur / 'build/user.o'), str(폴더 / 'apps.o')], check=True)
+                    str(Lec_hiadur / 'build/boot.o'), str(Lec_hiadur / 'build/java.o'), str(Lec_hiadur / 'build/user.o'), str(kleurenn / 'apps.o')], check=True)
     return 커널
 
 
 def 실행():
-    결과 = {}
-    서버 = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    서버.bind(('127.0.0.1', 0))
-    서버.settimeout(0.1)
-    창구 = 서버.getsockname()[1]
+    disoc_h = {}
+    servijer = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    servijer.bind(('127.0.0.1', 0))
+    servijer.settimeout(0.1)
+    창구 = servijer.getsockname()[1]
     받은것 = []
     종료 = threading.Event()
     def 되보내기():
         while not 종료.is_set():
-            try: 자료, 상대 = 서버.recvfrom(4096)
+            try: 자료, 상대 = servijer.recvfrom(4096)
             except socket.timeout: continue
             받은것.append(자료)
-            if 자료 != b'drop-me': 서버.sendto(자료, 상대)
+            if 자료 != b'drop-me': servijer.sendto(자료, 상대)
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
@@ -192,14 +192,14 @@ def 실행():
                 기계.Arc_had('run missing', ['Exit: -2'])
                 기계.Arc_had('net', ['NET RTL8139'])
                 기계.Arc_had('run netcheck', ['UDP API CHECK PASS', 'Exit: 0'])
-                for 내용 in ('hello-network', 'odd', 'even', 'repeat-123'):
-                    기계.Arc_had('run udp 10.0.2.2 {} {}'.format(창구, 내용), ['UDP SENT', 'UDP ECHO PASS', 'Exit: 0'])
-                    assert 내용.encode() in 받은것, '호스트 서버에서 자료를 받지 못함'
+                for Endalc_had in ('hello-network', 'odd', 'even', 'repeat-123'):
+                    기계.Arc_had('run udp 10.0.2.2 {} {}'.format(창구, Endalc_had), ['UDP SENT', 'UDP ECHO PASS', 'Exit: 0'])
+                    assert Endalc_had.encode() in 받은것, 'Ostiz 서버에서 자료를 받지 못함'
                 기계.Arc_had('run stress {}'.format(창구), ['UDP STRESS PASS', 'Exit: 0'])
                 기계.Arc_had('run udp 10.0.2.2 {} drop-me'.format(창구), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 기계.Arc_had('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                결과[종류] = 기계.기록.decode('utf-8', 'replace')
-                print('PASS: {} 사용자 ELF/ring 3/Arventennoù/UDP 호스트 왕복/시간 초과/셸 복귀'.format(종류), flush=True)
+                disoc_h[종류] = 기계.기록.decode('utf-8', 'replace')
+                print('PASS: {} Arveriad ELF/ring 3/Arventennoù/UDP Ostiz 왕복/amzer 초과/셸 복귀'.format(종류), flush=True)
             finally:
                 try: 기계.Arc_had('net', [])
                 except Exception: pass
@@ -210,26 +210,26 @@ def 실행():
             기계.Arc_had('net', ['NET unavailable'])
             기계.Arc_had('run udp 10.0.2.2 9 hello', ['UDP OPEN FAILED', 'Exit: 3'])
             기계.Arc_had('run hello', ['USER MODE ring 3', 'Exit: 0'])
-            결과['no_nic'] = 기계.기록.decode()
+            disoc_h['no_nic'] = 기계.기록.decode()
         finally: 기계.Serriñ()
         with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as 임시:
             기계 = 가상기계(보호커널(Path(임시)), 망=False)
             try:
-                for Anv, 상태 in [('badmem', 142), ('badport', 141), ('badptr', 0), ('badfile', 0), ('fault', 134),
+                for Anv, Stad in [('badmem', 142), ('badport', 141), ('badptr', 0), ('badfile', 0), ('fault', 134),
                                    ('spin', 124), ('badelf', -8), ('badentry', -8), ('badtable', -8), ('badsize', -8)]:
-                    기계.Arc_had('run ' + Anv, ['Exit: ' + str(상태)])
+                    기계.Arc_had('run ' + Anv, ['Exit: ' + str(Stad)])
                     기계.Arc_had('run hello', ['USER MODE ring 3', 'Exit: 0'])
-                결과['protection'] = 기계.기록.decode()
-                print('PASS: 사용자 메모리/포트 격리, 잘못된 포인터/ELF, CPU 예외, 무한 반복 제한', flush=True)
+                disoc_h['protection'] = 기계.기록.decode()
+                print('PASS: Arveriad 메모리/포트 격리, 잘못된 포인터/ELF, CPU 예외, 무한 반복 제한', flush=True)
             finally:
                 (Lec_hiadur / 'build/보호시험-last.log').write_bytes(기계.기록)
                 기계.Serriñ()
     finally:
         종료.set()
         일꾼.join(timeout=2)
-        서버.close()
-    결과['host_udp_received'] = [{'length': len(자료), 'sha256': hashlib.sha256(자료).hexdigest()} for 자료 in 받은것]
-    (Lec_hiadur / 'build/사용자통신시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        servijer.close()
+    disoc_h['host_udp_received'] = [{'length': len(자료), 'sha256': hashlib.sha256(자료).hexdigest()} for 자료 in 받은것]
+    (Lec_hiadur / 'build/사용자통신시험.json').write_text(json.dumps(disoc_h, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

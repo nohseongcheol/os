@@ -125,11 +125,11 @@ def 내려받기(요청, 접속번호):
 def 설치(요청, 접속번호):
     print("꾸러미 내려받기:", 요청)
     명세, 파일들 = 내려받기(요청, 접속번호)
-    목록 = 목록읽기()
+    سیاهه = 목록읽기()
     이름 = 명세["name"]
-    if 이름 in 목록:
-        if 목록[이름]["version"] == 명세["version"]:
-            for 경로, 지문값 in 목록[이름]["files"].items():
+    if 이름 in سیاهه:
+        if سیاهه[이름]["version"] == 명세["version"]:
+            for 경로, 지문값 in سیاهه[이름]["files"].items():
                 if 운영체제.path_kind(경로) != 1 or 지문(운영체제.read(경로)) != 지문값:
                     raise ValueError("설치된 꾸러미 파일이 달라졌습니다: " + 경로)
             print("이미 설치됨:", 이름, 명세["version"])
@@ -138,10 +138,10 @@ def 설치(요청, 접속번호):
     for 경로 in 파일들:
         if 운영체제.path_kind(경로):
             raise ValueError("기존 파일을 덮어쓰지 않습니다: " + 경로)
-    목록[이름] = {"version": 명세["version"], "files": {경로: 지문(자료) for 경로, 자료 in 파일들.items()}}
-    새목록 = json.dumps(목록).encode()
+    سیاهه[이름] = {"version": 명세["version"], "files": {경로: 지문(자료) for 경로, 자료 in 파일들.items()}}
+    새목록 = json.dumps(سیاهه).encode()
     if len(새목록) > 16384:
-        raise ValueError("꾸러미 목록 크기 초과")
+        raise ValueError("꾸러미 سیاهه 크기 초과")
     이전목록 = 운영체제.read(목록경로) if 운영체제.path_kind(목록경로) else None
     만든파일 = []
     만든폴더 = []
@@ -174,16 +174,16 @@ def 설치(요청, 접속번호):
 
 
 def 제거(이름):
-    목록 = 목록읽기()
-    if 이름 not in 목록:
+    سیاهه = 목록읽기()
+    if 이름 not in سیاهه:
         raise ValueError("설치되지 않은 꾸러미입니다: " + 이름)
-    for 경로, 지문값 in 목록[이름]["files"].items():
+    for 경로, 지문값 in سیاهه[이름]["files"].items():
         if 운영체제.path_kind(경로) != 1 or 지문(운영체제.read(경로)) != 지문값:
             raise ValueError("사용자가 바꾼 파일을 보존합니다: " + 경로)
-    for 경로 in 목록[이름]["files"]:
+    for 경로 in سیاهه[이름]["files"]:
         운영체제.remove(경로)
-    del 목록[이름]
-    기록쓰기(목록경로, json.dumps(목록).encode())
+    del سیاهه[이름]
+    기록쓰기(목록경로, json.dumps(سیاهه).encode())
     print("제거 완료:", 이름)
 
 

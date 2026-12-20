@@ -8,7 +8,7 @@ import java.util.Map;
 public final class võrgukiht {
     @FunctionalInterface
     public interface 자료처리기 {
-        void Joonis_VALUE_kirje(byte[] andmed, int Käivita_2, int 길이);
+        void Joonis_VALUE_kirje(byte[] andmed, int Käivita_2, int pikkus);
     }
 
     private final Map<Integer, 자료처리기> 이더넷처리기 = new HashMap<Integer, 자료처리기>();
@@ -16,8 +16,8 @@ public final class võrgukiht {
     private final Map<Integer, 자료처리기> 사용자자료단위처리기 = new HashMap<Integer, 자료처리기>();
     private final Map<Integer, 자료처리기> 전송제어처리기 = new HashMap<Integer, 자료처리기>();
 
-    public void register_Ethernet(int 종류, 자료처리기 처리기) {
-        이더넷처리기.put(Integer.valueOf(종류 & 0xffff), 처리기);
+    public void register_Ethernet(int tüüp, 자료처리기 처리기) {
+        이더넷처리기.put(Integer.valueOf(tüüp & 0xffff), 처리기);
     }
 
     public void register_IP(int lepingu_väärtus, 자료처리기 처리기) {
@@ -36,13 +36,13 @@ public final class võrgukiht {
         if (!võrk_Tööriistad.infotehnoloogia_Ethernet_raam(raam_INDEX)) {
             return false;
         }
-        int 종류 = võrk_Tööriistad.Ethernet_UPPER_protokoll(raam_INDEX);
-        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(종류));
+        int tüüp = võrk_Tööriistad.Ethernet_UPPER_protokoll(raam_INDEX);
+        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(tüüp));
         if (직접처리기 != null) {
             직접처리기.Joonis_VALUE_kirje(raam_INDEX, 14, raam_INDEX.length - 14);
             return true;
         }
-        return 종류 == 0x0800 && saama_pilv_pakett(raam_INDEX, 14);
+        return tüüp == 0x0800 && saama_pilv_pakett(raam_INDEX, 14);
     }
 
     private boolean saama_pilv_pakett(byte[] andmed, int Käivita_2) {

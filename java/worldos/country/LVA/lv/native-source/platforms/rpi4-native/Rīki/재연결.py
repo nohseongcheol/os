@@ -19,7 +19,7 @@ def Izpildīt_komanda(Word_SMS):
 def Palaist():
     parsētājs_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     parsētājs_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 verificēt')
-    parsētājs_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a lietot_VALUE')
+    parsētājs_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 Modificēt·컴파일한 libassh.a lietot_VALUE')
     parsētājs_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 mēģināt_vēlreiz_VALUE 컴파일하고 커널에 탑재')
     parsētājs_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     Parametri = parsētājs_48ee4b1b.parse_args()
@@ -50,15 +50,15 @@ def Palaist():
     if Parametri.tinycc:
         if not Parametri.sdk:
             parsētājs_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = Parametri.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        attīstība = Parametri.sdk.resolve()
+        산술 = sorted((attīstība / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (attīstība / 'usr/include/stdio.h').is_file():
             parsētājs_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [atlase_VALUE for atlase_VALUE in Uzstādījumi if atlase_VALUE != '-mgeneral-regs-only']
         mērķis_VALUE = 새묶음 / 'kompilators_rīks.o'
         Izpildīt_komanda([kompilators_rīks] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', Project_sakne / 'C_kompilators', '-I', Project_sakne / 'vendor/tinycc', '-I', Project_sakne / 'lietotājs',
-             '-I', būvējums_sistēma / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', Project_sakne / 'C_kompilators/kompilators_rīks.c', '-o', mērķis_VALUE])
+             '-I', būvējums_sistēma / 'ccompiler', '-isystem', attīstība / 'usr/include', '-c', Project_sakne / 'C_kompilators/kompilators_rīks.c', '-o', mērķis_VALUE])
         Izpildīt_komanda([Savienotājs, '--gc-sections', '-T', Project_sakne / 'lietotājs/Saite_shēma.ld', '-z', 'max-page-size=4096',
              '-o', būvējums_sistēma / 'user/cc.elf', būvējums_sistēma / 'user/start.o', būvējums_sistēma / 'user/runtime.o', mērķis_VALUE] +
              [būvējums_sistēma / 'ccompiler' / (Nosaukums + '.o') for Nosaukums in ('CLR_Atbalsts', 'Palaist', '미리번역', 'atdot_tilts')] +

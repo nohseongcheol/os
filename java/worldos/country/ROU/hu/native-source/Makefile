@@ -59,13 +59,13 @@ run-gui:
 	$(MAKE) -C os run-gui
 
 vbox:
-	$(PYTHON) Eszközök/가상상자.py run
+	$(PYTHON) Eszközök/VirtualBoxKezelő.py run
 
 vbox-status:
-	$(PYTHON) Eszközök/가상상자.py status
+	$(PYTHON) Eszközök/VirtualBoxKezelő.py status
 
 test-vbox:
-	$(PYTHON) -m unittest discover -s Eszközök/시험 -p 'test_*.py' -v
+	$(PYTHON) -m unittest discover -s Eszközök/Tesztek -p 'test_*.py' -v
 
 test:
 	$(MAKE) -C compiler test

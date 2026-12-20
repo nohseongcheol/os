@@ -18,8 +18,8 @@ public class 자체빌드시험 {
         Files.writeString(문서, "안녕하세요 😀", StandardCharsets.UTF_8);
         if (!Files.readString(문서).equals("안녕하세요 😀")) throw new AssertionError("file");
         Files.delete(문서);
-        long 수 = 0x123456789abcdef0L;
-        if (Long.reverseBytes(Long.reverseBytes(수)) != 수 || Math.sqrt(81.0) != 9.0)
+        long ᓈᓴᐅᑦ = 0x123456789abcdef0L;
+        if (Long.reverseBytes(Long.reverseBytes(ᓈᓴᐅᑦ)) != ᓈᓴᐅᑦ || Math.sqrt(81.0) != 9.0)
             throw new AssertionError("numeric");
         try (ServerSocket ikiaqqitittivik_atuutilik = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Throwable[] tammarniq = new Throwable[1];

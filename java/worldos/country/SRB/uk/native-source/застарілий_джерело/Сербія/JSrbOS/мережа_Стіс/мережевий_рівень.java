@@ -8,7 +8,7 @@ import java.util.Map;
 public final class мережевий_рівень {
     @FunctionalInterface
     public interface 자료처리기 {
-        void процес_значення_запис(byte[] дані, int запустити, int 길이);
+        void процес_значення_запис(byte[] дані, int запустити, int довжина_або_відстань);
     }
 
     private final Map<Integer, 자료처리기> 이더넷처리기 = new HashMap<Integer, 자료처리기>();
@@ -16,8 +16,8 @@ public final class мережевий_рівень {
     private final Map<Integer, 자료처리기> 사용자자료단위처리기 = new HashMap<Integer, 자료처리기>();
     private final Map<Integer, 자료처리기> 전송제어처리기 = new HashMap<Integer, 자료처리기>();
 
-    public void 이더넷등록(int 종류, 자료처리기 처리기) {
-        이더넷처리기.put(Integer.valueOf(종류 & 0xffff), 처리기);
+    public void 이더넷등록(int тип, 자료처리기 처리기) {
+        이더넷처리기.put(Integer.valueOf(тип & 0xffff), 처리기);
     }
 
     public void реєстр_протокол_Інтернету(int контракт_значення, 자료처리기 처리기) {
@@ -36,13 +36,13 @@ public final class мережевий_рівень {
         if (!мережа_Інструменти.이더넷틀인가(кадр_індекс)) {
             return false;
         }
-        int 종류 = мережа_Інструменти.이더넷상위규약(кадр_індекс);
-        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(종류));
+        int тип = мережа_Інструменти.이더넷상위규약(кадр_індекс);
+        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(тип));
         if (직접처리기 != null) {
             직접처리기.процес_значення_запис(кадр_індекс, 14, кадр_індекс.length - 14);
             return true;
         }
-        return 종류 == 0x0800 && отримувати_хмара_пакет(кадр_індекс, 14);
+        return тип == 0x0800 && отримувати_хмара_пакет(кадр_індекс, 14);
     }
 
     private boolean отримувати_хмара_пакет(byte[] дані, int запустити) {

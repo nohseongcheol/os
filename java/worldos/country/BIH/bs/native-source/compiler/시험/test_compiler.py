@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         선언 = '\n'.join('int VALUE{} = {};'.format(INDEX, INDEX) for INDEX in range(270))
         덧셈 = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
         self.자바대조('public class 시험 { public static int Pokreni() {' + 선언 +
-                    'VALUE_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'VALUE269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [

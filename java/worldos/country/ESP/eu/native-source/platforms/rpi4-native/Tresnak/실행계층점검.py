@@ -87,8 +87,8 @@ public class 수신점검 {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             AUKERATU_elementu = selectors.DefaultSelector()
             AUKERATU_elementu.register(prozesu_balio.stdout, selectors.EVENT_READ)
-            def 받기(erakutsi_balio=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def 받기(erakutsi_balio=b'jkoros-native> ', 처음=0, Muga=60):
+                끝 = time.monotonic() + Muga
                 while erakutsi_balio not in LOG_marka[처음:]:
                     if time.monotonic() > 끝 or prozesu_balio.poll() is not None:
                         raise AssertionError('Missing ' + repr(erakutsi_balio) + '\n' + LOG_marka[처음:].decode('utf-8', 'replace'))
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOG_marka)
                 bidali('java 창예제\n'.encode())
-                받기('GUI 예제 준비: 창예제\r\n'.encode(), 처음)
+                받기('GUI adibide 준비: 창예제\r\n'.encode(), 처음)
                 처음 = len(LOG_marka)
                 bidali(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

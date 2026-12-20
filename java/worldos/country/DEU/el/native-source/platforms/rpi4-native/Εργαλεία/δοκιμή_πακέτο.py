@@ -62,15 +62,15 @@ def Εκτέλεση_2():
     μέτρηση_διαδρομή.mkdir(parents=True, exist_ok=True)
     Χώρος_αποθήκευσης_διαδρομή = μέτρηση_διαδρομή/'cache'
     Χώρος_αποθήκευσης_διαδρομή.mkdir(exist_ok=True)
-    # πραγματικός_δεδομένα PyPI 배포 Αρχείο. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
+    # πραγματικός_δεδομένα PyPI Κατανομή Αρχείο. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
     πακέτο_αποθετήριο(έργο_ρίζα/'build/pip-cache').Προετοίμασε('micropython-bisect==3.3.3')
     for 꼬리 in ('.archive', '.json'):
         shutil.copyfile(str(έργο_ρίζα/'build/pip-cache'/('micropython-bisect==3.3.3'+꼬리)), str(Χώρος_αποθήκευσης_διαδρομή/('micropython-bisect==3.3.3'+꼬리)))
     υλικό_καταγράφω = json.loads((Χώρος_αποθήκευσης_διαδρομή/'micropython-bisect==3.3.3.json').read_text())
     assert υλικό_καταγράφω['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Όνομα, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
-            ('jkoros-space', {'space%d.py' % 수: 'τιμή=1\n' for 수 in range(4)}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .υπολογισμός import συν\n', '검증꾸러미/υπολογισμός.py': 'def συν(가,나):\n return 가+나\n'}),
+            ('jkoros-space', {'space%d.py' % αριθμός: 'τιμή=1\n' for αριθμός in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         δεδομένα = δοκιμή_τροχός(Όνομα, 파일들)
         (Χώρος_αποθήκευσης_διαδρομή/(Όνομα+'==1.0.archive')).write_bytes(δεδομένα)
@@ -113,17 +113,17 @@ def Εκτέλεση_2():
     try:
         기다리기()
         εκτελώ_εντολή('pip --help', 'MicroPython προέλευση_δέντρο 설치기')
-        ανεβάζω_Αρχεία('오류시험.py', (έργο_ρίζα/'시험/파이썬/한국어오류시험.py').read_bytes())
+        ανεβάζω_Αρχεία('오류시험.py', (έργο_ρίζα/'Δοκιμές/Python/한국어오류시험.py').read_bytes())
         εκτελώ_εντολή('python 오류시험.py', 'ελληνικά Αρχείο εξαίρεση επαληθεύω')
         εκτελώ_εντολή('pip install micropython-bisect==3.3.3 --port '+str(αριθμός_θύρας), 'εγκαθιστώ_τιμή 완료: micropython-bisect 3.3.3')
         εκτελώ_εντολή('python -c \'from bisect import insort as 순서대로넣기; τιμή=[1,5]; 순서대로넣기(τιμή,3); print(τιμή)\'', '[1, 3, 5]')
         εκτελώ_εντολή('python -m pip list', 'micropython-bisect 3.3.3')
         εκτελώ_εντολή('pip install micropython-bisect==3.3.3 --port '+str(αριθμός_θύρας), '이미 설치됨:')
         εκτελώ_εντολή('pip install jkoros-fixture==1.0 --port '+str(αριθμός_θύρας), 'εγκαθιστώ_τιμή 완료: jkoros-fixture')
-        εκτελώ_εντολή('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        εκτελώ_εντολή('python -c \'from 검증꾸러미 import συν; print(συν(20,22))\'', '\n42\n')
         εκτελώ_εντολή('pip install jkoros-syntax==1.0 --port '+str(αριθμός_θύρας), 'πακέτο ΣΦΑΛΜΑ:', 1)
         εκτελώ_εντολή('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 ΣΦΑΛΜΑ 보존")\'', '구문 ΣΦΑΛΜΑ 보존')
-        ανεβάζω_Αρχεία('공간시험.py', (έργο_ρίζα/'시험/파이썬/πακέτο_χώρος_ονομάτων_δοκιμή.py').read_bytes())
+        ανεβάζω_Αρχεία('공간시험.py', (έργο_ρίζα/'Δοκιμές/Python/πακέτο_χώρος_ονομάτων_δοκιμή.py').read_bytes())
         εκτελώ_εντολή('python 공간시험.py '+str(αριθμός_θύρας), 'πακέτο διεύθυνση_περιοχή 부족 επιστρέφω_γέφυρα επαληθεύω')
         εκτελώ_εντολή('pip uninstall jkoros-fixture', 'καταργώ_καταχώρηση 완료: jkoros-fixture')
         εκτελώ_εντολή('pip uninstall micropython-bisect', 'καταργώ_καταχώρηση 완료: micropython-bisect')

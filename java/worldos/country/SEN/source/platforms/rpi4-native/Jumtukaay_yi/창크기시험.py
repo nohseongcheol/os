@@ -73,12 +73,12 @@ def 창크기시험(너비, 높이, 결과경로):
                 assert ngiir_xëyma_9285603e == 너비*높이, ngiir_xëyma_9285603e
                 return deseñ_xëyma
 
-    def sek_piksel(tolluwaay_xëyma, 색):
+    def sek_piksel(tolluwaay_xëyma, melo):
         마감 = time.monotonic()+10
         while True:
             deseñ_xëyma = Nataal_bu_sosoo_ci_ay_tomb_nataal()
-            if deseñ_xëyma.getpixel(tolluwaay_xëyma) == 색: return deseñ_xëyma
-            if time.monotonic() > 마감: raise AssertionError((tolluwaay_xëyma, deseñ_xëyma.getpixel(tolluwaay_xëyma), 색))
+            if deseñ_xëyma.getpixel(tolluwaay_xëyma) == melo: return deseñ_xëyma
+            if time.monotonic() > 마감: raise AssertionError((tolluwaay_xëyma, deseñ_xëyma.getpixel(tolluwaay_xëyma), melo))
 
     def toxalsi_Fisiye_yi(tur_253d1510, mbir): toxal_xëyma_630ba093.storbinary('STOR '+tur_253d1510, io.BytesIO(mbir))
 
@@ -96,8 +96,8 @@ def 창크기시험(너비, 높이, 결과경로):
         lu_soree_xëyma.sendall(b'\0\0\0\0'+struct.pack('>BBBBHHHBBB3x', 32, 24, 0, 1, 255, 255, 255, 16, 8, 0))
         lu_soree_xëyma.sendall(struct.pack('>BBHii', 2, 0, 2, 0, -239))
         sek_piksel((너비-1, 높이-1), (24, 32, 48))
-        def 숨고르기(초=.25):
-            끝=time.monotonic()+초
+        def 숨고르기(saa=.25):
+            끝=time.monotonic()+saa
             while time.monotonic()<끝:
                 for xewxew,_ in tànnkat_a916db4e.select(.02):
                     mbir=xewxew.fileobj.read(65536)
@@ -130,7 +130,7 @@ def 창크기시험(너비, 높이, 결과경로):
                 else:아래=max(위+216,min(높이,아래+jeexal_Taxaw-세))
                 palanteer[:]=[왼,위,오른-왼,아래-위]
         luñutu_tolluwaay();assert joxañukaay_nëmbu[0]
-        nattaat_randal(4,(-100,-60),4);luñutu_tolluwaay() # 오른쪽 버튼은 크기를 바꾸지 않는다.
+        nattaat_randal(4,(-100,-60),4);luñutu_tolluwaay() # ndɛǯoːr 버튼은 크기를 바꾸지 않는다.
         for 방향,차이 in ((4,(-120,-80)),(1,(24,16)),(2,(40,16)),(3,(24,32))):
             nattaat_randal(방향,차이);luñutu_tolluwaay()
         # 입력 중인 긴 한글 명령은 줄바꿈/가로 스크롤과 무관하게 그대로 실행된다.
@@ -160,7 +160,7 @@ def 창크기시험(너비, 높이, 결과경로):
         assert 'TERMINAL SIZE 68x19' in Wëreef('terminal size')
         daw=len(làq_Dënk);bës_xëyma(180,16);기다리기(b'TERMINAL FOCUS 1',daw);luñutu_tolluwaay()
         nattaat_randal(4,(-너비,-높이));luñutu_tolluwaay().save(str(결과경로/(tolluwaay_SMS+'-small.png')))
-        # tolluwaay soppi_xëyma_16f64fe4 woñeeku_xëyma X 닫기도 새로운 오른쪽 가장자리를 사용한다.
+        # tolluwaay soppi_xëyma_16f64fe4 woñeeku_xëyma X 닫기도 새로운 ndɛǯoːr 가장자리를 사용한다.
         daw=len(làq_Dënk);bës_xëyma(palanteer[0]+palanteer[2]-20,palanteer[1]+15);기다리기(b'TERMINAL FOCUS 2',daw)
         assert 'RESIZE CLOSED' in Wëreef('echo RESIZE CLOSED')
         print('PASS:',tolluwaay_SMS,'four corners, left drag, cursor, limits, live shell/vi, independent windows',flush=True)

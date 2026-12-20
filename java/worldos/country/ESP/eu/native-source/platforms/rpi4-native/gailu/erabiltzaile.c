@@ -36,7 +36,7 @@ extern int erabiltzaile_sartu(uintptr_t sarrera_p, uintptr_t pila_biltegi, uintp
 extern void erabiltzaile_itzuli(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t erro_helbide[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t erdi[4][512] __attribute__((aligned(4096)));
 static uint64_t orri_Zerrenda[erabiltzaile_orri_ZENBATU] __attribute__((aligned(4096)));
 static uint8_t Baimenak_Zerrenda[erabiltzaile_orri_ZENBATU];
 static int aktibo, fitxategi_Zerrenda[16], 리눅스규약;
@@ -101,22 +101,22 @@ static void Stop_DENBORA_MUGA(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void HASI_DENBORA_MUGA(void) {
-    uint64_t 간격 = MAIZTASUNA * 2, gaitu = 1;
-    마감시각 = erloju_balio() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(gaitu) : "memory");
+    uint64_t Tartea = MAIZTASUNA * 2, gaitu = 1;
+    마감시각 = erloju_balio() + Tartea;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(Tartea), "r"(gaitu) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned datuak_blokeatu = 0; datuak_blokeatu < 4; datuak_blokeatu++) {
-        erro_helbide[datuak_blokeatu] = (uintptr_t)가운데[datuak_blokeatu] | 3;
+        erro_helbide[datuak_blokeatu] = (uintptr_t)erdi[datuak_blokeatu] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t helbide = ((uintptr_t)datuak_blokeatu << 30) | ((uintptr_t)순번 << 21);
-            가운데[datuak_blokeatu][순번] = helbide | 1 | 접근표시 | erabiltzaile_ez_exekutatu;
-            if (helbide >= 0xfc000000ul) 가운데[datuak_blokeatu][순번] |= ez_exekutatu_baimen; // Device-nGnRnE
-            else 가운데[datuak_blokeatu][순번] |= 보통기억; // Normal, non-cacheable
+            erdi[datuak_blokeatu][순번] = helbide | 1 | 접근표시 | erabiltzaile_ez_exekutatu;
+            if (helbide >= 0xfc000000ul) erdi[datuak_blokeatu][순번] |= ez_exekutatu_baimen; // Device-nGnRnE
+            else erdi[datuak_blokeatu][순번] |= 보통기억; // Normal, non-cacheable
         }
     }
     for (unsigned SEGUNDOA_balio = 0; SEGUNDOA_balio < erabiltzaile_orri_ZENBATU / 512; SEGUNDOA_balio++)
-        가운데[0][(erabiltzaile_BASE >> 21) + SEGUNDOA_balio] = (uintptr_t)(orri_Zerrenda + SEGUNDOA_balio * 512) | 3;
+        erdi[0][(erabiltzaile_BASE >> 21) + SEGUNDOA_balio] = (uintptr_t)(orri_Zerrenda + SEGUNDOA_balio * 512) | 3;
     for (unsigned 순번 = 0; 순번 < erabiltzaile_orri_ZENBATU; 순번++) orri_Zerrenda[순번] = (erabiltzaile_BASE + 순번 * orrialdearen_tamaina) | nukleo_orri;
     uint64_t Memoria_atributu_izena_eman = 0x4400, helbide_Itzulpena_kontrol = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -147,7 +147,7 @@ void 사용자체계준비(void) {
 }
 
 typedef struct {
-    unsigned char 형식식별[16]; uint16_t MOTA_Kategoria, gailu_MOTA; uint32_t 판번호;
+    unsigned char 형식식별[16]; uint16_t MOTA_Kategoria, gailu_MOTA; uint32_t Bertsioa;
     uint64_t sarrera_p, aplik_goiburu_Geruzak, atalaren_goiburu_Geruzak; uint32_t konfigurazio_Atzeko_planoko_transferentzia_zerbitzu_adimenduna;
     uint16_t 실행머리크기, 프로그램머리항목크기, aplik_goiburu_ZENBATU, 구역머리항목크기, atalaren_goiburu_ZENBATU, sekzio_izen_taula_INDIZE;
 } 실행파일머리;
@@ -167,9 +167,9 @@ static int 부가정보검사(const unsigned char *datuak_kargu, size_t Tamaina)
         const unsigned char Izena[] = {'J','K','O','R','O','S',0};
         int 일치 = 낱말들[0] == sizeof(Izena) && 낱말들[1] == 4 && 낱말들[2] == 1;
         if (일치) for (unsigned 순번 = 0; 순번 < sizeof(Izena); 순번++) if (datuak_kargu[현재위치 + 순번] != Izena[순번]) 일치 = 0;
-        uint32_t 판번호 = 0;
-        if (일치) memcpy(&판번호, datuak_kargu + 현재위치 + 이름영역크기, 4);
-        if (일치 && 판번호 == 1) return 1;
+        uint32_t Bertsioa = 0;
+        if (일치) memcpy(&Bertsioa, datuak_kargu + 현재위치 + 이름영역크기, 4);
+        if (일치 && Bertsioa == 1) return 1;
         현재위치 += 이름영역크기 + 설명크기;
     }
     return 0;
@@ -179,7 +179,7 @@ static int 실행파일검사(const unsigned char *datuak, size_t Tamaina, int �
     실행파일머리 실행머리; memcpy(&실행머리, datuak, sizeof(실행머리));
     if (실행머리.형식식별[0] != 127 || 실행머리.형식식별[1] != 'E' || 실행머리.형식식별[2] != 'L' || 실행머리.형식식별[3] != 'F' ||
         실행머리.형식식별[4] != 2 || 실행머리.형식식별[5] != 1 || 실행머리.형식식별[6] != 1 || (실행머리.형식식별[7] != 0 && (!리눅스방식 || 실행머리.형식식별[7] != 3)) ||
-        실행머리.MOTA_Kategoria != 2 || 실행머리.gailu_MOTA != 183 || 실행머리.판번호 != 1 || 실행머리.konfigurazio_Atzeko_planoko_transferentzia_zerbitzu_adimenduna || 실행머리.실행머리크기 != sizeof(실행머리) ||
+        실행머리.MOTA_Kategoria != 2 || 실행머리.gailu_MOTA != 183 || 실행머리.Bertsioa != 1 || 실행머리.konfigurazio_Atzeko_planoko_transferentzia_zerbitzu_adimenduna || 실행머리.실행머리크기 != sizeof(실행머리) ||
         실행머리.프로그램머리항목크기 != sizeof(실행파일구획) || !실행머리.aplik_goiburu_ZENBATU || 실행머리.aplik_goiburu_ZENBATU > 16 ||
         실행머리.aplik_goiburu_Geruzak < sizeof(실행머리) || !포함된범위(실행머리.aplik_goiburu_Geruzak, (uint64_t)실행머리.aplik_goiburu_ZENBATU * sizeof(실행파일구획), Tamaina)) return 사용자실행파일오류;
     uint8_t 사용량[(erabiltzaile_irudi_amaitu - erabiltzaile_BASE) / orrialdearen_tamaina] = {0};
@@ -363,7 +363,7 @@ static intptr_t 자체체계호출(erabiltzaile_marko *fitxategi_sarrera) {
         EMAITZA=(int32_t)보드글자읽기();
         if(EMAITZA==-4096)return EMAITZA;
         HASI_DENBORA_MUGA();return EMAITZA<0?-11:EMAITZA;
-    case 17: { // 유한한 협력 itxaron_balio: 통신 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
+    case 17: { // 유한한 협력 itxaron_balio: Komunikazioa 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
         if (첫째값 > 100) return -22;
         uint64_t amaitu_ordua = erloju_balio() + MAIZTASUNA * 첫째값 / 1000;
         do { 통신망살피기(); 파일전송살피기(); __asm__ volatile("yield"); } while (erloju_balio() < amaitu_ordua);
@@ -384,7 +384,7 @@ static intptr_t 자체체계호출(erabiltzaile_marko *fitxategi_sarrera) {
     case 21:
         if(karaktere_kode>127)return -22;if(!erabiltzaile_barruti(SEGUNDOA_balio,karaktere_kode*sizeof(uint32_t),0))return -14;
         return 화면글(jabe_objektu,첫째값,(const uint32_t *)SEGUNDOA_balio,karaktere_kode);
-    case 22: // 화면 Tamaina kontsulta_balio: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // 화면 Tamaina kontsulta_balio: 0=zabalera, 1=altuera. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(erabiltzaile_marko *fitxategi_sarrera) {
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(erabiltzaile_marko *fitxategi_sarrera) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(fitxategi_sarrera) : 자체체계호출(fitxategi_sarrera);
 }
 static void itzuli_nukleo(erabiltzaile_marko *fitxategi_sarrera, int EMAITZA) {
@@ -581,3 +581,14 @@ uintptr_t arbel_erabiltzaile_baliozkotu(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].datuak, 잘못된실행항목들[순번].Tamaina) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(arbel_erabiltzaile_baliozkotu) board_user_validate __attribute__((alias("arbel_erabiltzaile_baliozkotu")));
+extern __typeof__(arbel_erabiltzaile_exekutatu) board_user_run __attribute__((alias("arbel_erabiltzaile_exekutatu")));
+extern __typeof__(arbel_erabiltzaile_fitxategi) board_user_file __attribute__((alias("arbel_erabiltzaile_fitxategi")));
+extern __typeof__(arbel_erabiltzaile_kontrola) board_user_control __attribute__((alias("arbel_erabiltzaile_kontrola")));
+extern __typeof__(erabiltzaile_salbuespen) user_exception __attribute__((alias("erabiltzaile_salbuespen")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

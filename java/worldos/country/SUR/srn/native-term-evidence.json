@@ -38,5 +38,306 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "Fowtu",
+      "크기": "Gran_byte",
+      "도구": "Wrokosani_baki",
+      "취소": "No_kenki",
+      "파일명": "Gefrenen",
+      "가운데": "mindri",
+      "길이": "langa",
+      "둘": "tu",
+      "설명": "Infrumasi",
+      "언어": "tongo",
+      "오른쪽": "leti_anu",
+      "왼쪽": "kruktu_anu",
+      "이름": "nen",
+      "하나": "wan",
+      "나라": "kondre",
+      "너비": "bradi",
+      "단어": "wortu",
+      "색": "ferfi",
+      "예제": "eksempre",
+      "첫째": "fosi",
+      "test_낱말": "test_wortu",
+      "test_언어": "test_tongo",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "mindri",
+      "wikt/middle",
+      {
+        "entry_language_code": "srn",
+        "form": "middle",
+        "language": "en",
+        "relation": "derived"
+      }
+    ],
+    "길이": [
+      "langa",
+      "wikt/length"
+    ],
+    "나라": [
+      "kondre",
+      "wikt-native/Sranan Tongo",
+      {
+        "entry_language": "Sranan Tongo",
+        "form": "country",
+        "language": "en",
+        "relation": "derived"
+      }
+    ],
+    "너비": [
+      "bradi",
+      "wikt-native/Sranan Tongo",
+      {
+        "entry_language": "Sranan Tongo",
+        "form": "broad",
+        "language": "en",
+        "relation": "derived"
+      }
+    ],
+    "단어": [
+      "wortu",
+      "wikt-native/Sranan Tongo",
+      {
+        "entry_language": "Sranan Tongo",
+        "form": "woord",
+        "language": "nl",
+        "relation": "borrowed"
+      }
+    ],
+    "도구": [
+      "Wrokosani baki",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "tu",
+      "wikt/two",
+      {
+        "entry_language_code": "srn",
+        "form": "two",
+        "language": "en",
+        "relation": "derived"
+      }
+    ],
+    "색": [
+      "ferfi",
+      "plm/28131923/srn-000",
+      {
+        "entry_language_code": "srn",
+        "form": "verven",
+        "language": "nl",
+        "relation": "borrowed"
+      }
+    ],
+    "설명": [
+      "Infrumasi",
+      "mw/listfiles_description"
+    ],
+    "언어": [
+      "tongo",
+      "wikt/language",
+      {
+        "entry_language_code": "srn",
+        "form": "tongue",
+        "language": "en",
+        "relation": "derived"
+      }
+    ],
+    "예제": [
+      "eksempre",
+      "wikt-native/Sranan Tongo",
+      {
+        "entry_language": "Sranan Tongo",
+        "form": "example",
+        "language": "en",
+        "relation": "derived"
+      }
+    ],
+    "오른쪽": [
+      "leti-anu",
+      "panlex/207/srn-000/199"
+    ],
+    "왼쪽": [
+      "kruktu-anu",
+      "panlex/207/srn-000/200"
+    ],
+    "이름": [
+      "nen",
+      "wikt/name",
+      {
+        "entry_language": "Sranan Tongo",
+        "form": "name",
+        "language": "en",
+        "relation": "derived"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "fosi",
+      "wikt-native/Sranan Tongo",
+      {
+        "entry_language": "Sranan Tongo",
+        "form": "first",
+        "language": "en",
+        "relation": "derived"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "wan",
+      "wikt/one",
+      {
+        "entry_language_code": "srn",
+        "form": "one",
+        "language": "en",
+        "relation": "derived"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/length": {
+      "url": "https://en.wiktionary.org/wiki/length#English"
+    },
+    "wikt-native/Sranan Tongo/kondre": {
+      "url": "https://en.wiktionary.org/wiki/kondre#Sranan_Tongo",
+      "language": "srn"
+    },
+    "wikt-native/Sranan Tongo/bradi": {
+      "url": "https://en.wiktionary.org/wiki/bradi#Sranan_Tongo",
+      "language": "srn"
+    },
+    "wikt-native/Sranan Tongo/wortu": {
+      "url": "https://en.wiktionary.org/wiki/wortu#Sranan_Tongo",
+      "language": "srn"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt-native/Sranan Tongo/eksempre": {
+      "url": "https://en.wiktionary.org/wiki/eksempre#Sranan_Tongo",
+      "language": "srn"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Sranan Tongo/fosi": {
+      "url": "https://en.wiktionary.org/wiki/fosi#Sranan_Tongo",
+      "language": "srn"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_wortu",
+      "subject_role": "단어",
+      "attestation": [
+        "wortu",
+        "wikt-native/Sranan Tongo",
+        {
+          "entry_language": "Sranan Tongo",
+          "form": "woord",
+          "language": "nl",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "wikt-native/Sranan Tongo/wortu": {
+          "url": "https://en.wiktionary.org/wiki/wortu#Sranan_Tongo",
+          "language": "srn"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_tongo",
+      "subject_role": "언어",
+      "attestation": [
+        "tongo",
+        "wikt/language",
+        {
+          "entry_language_code": "srn",
+          "form": "tongue",
+          "language": "en",
+          "relation": "derived"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

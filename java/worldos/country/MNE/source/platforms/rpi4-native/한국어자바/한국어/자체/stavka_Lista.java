@@ -4,7 +4,7 @@ import java.util.ArrayList;
 /** stavka_Lista(目錄): 순서가 있는 항목의 모음. 이 판은 niska_VALUE 목록을 제공한다. */
 public final class stavka_Lista {
     private final ArrayList<String> stavka_VALUE = new ArrayList<String>();
-    public void 더하기(String VALUE) { stavka_VALUE.add(VALUE); }
+    public void crni_znak_plus(String VALUE) { stavka_VALUE.add(VALUE); }
     public String 읽기(int poručiti_VALUE) { return stavka_VALUE.get(poručiti_VALUE); }
     public String REPLACE_VALUE(int poručiti_VALUE, String VALUE) { return stavka_VALUE.set(poručiti_VALUE, VALUE); }
     public String obrisati_stavka(int poručiti_VALUE) { return stavka_VALUE.remove(poručiti_VALUE); }

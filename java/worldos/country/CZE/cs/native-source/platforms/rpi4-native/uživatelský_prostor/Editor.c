@@ -3,7 +3,7 @@
 #include "Soubor_ABI.h"
 #define Editor_kapacita 16384
 static unsigned char text[Editor_kapacita],vrácení_data[Editor_kapacita],복사자료[Editor_kapacita],KV_data[1024];
-static int délka_HODNOTA,INDEX_HODNOTA,맨위,왼쪽,변경됨,Vložit,vrácení_délka,위쪽,vrácení_Změny,되돌림있음,instance_délka,사용량,SLOUPCE=68,ŘÁDEK_POČET=19;
+static int délka_HODNOTA,INDEX_HODNOTA,맨위,levý,변경됨,Vložit,vrácení_délka,위쪽,vrácení_Změny,되돌림있음,instance_délka,사용량,SLOUPCE=68,ŘÁDEK_POČET=19;
 static char Soubor_položka_název[64],příkaz[128],NAJÍT_položka[128];
 static const char *povinnost_zvěřejnit_SMS="NORMAL  i:insert  :w:save  :q:quit";
 static unsigned probíhá_Klíč;
@@ -17,24 +17,24 @@ static int Předchozí(int data_pozice){if(data_pozice){data_pozice--;while(data
 static int Další_zboží(int data_pozice){if(data_pozice<délka_HODNOTA){data_pozice++;while(data_pozice<délka_HODNOTA&&(text[data_pozice]&192)==128)data_pozice++;}return data_pozice;}
 static int Spustit_2(int data_pozice){while(data_pozice>0&&text[data_pozice-1]!='\n')data_pozice--;return data_pozice;}
 static int konec_POSUN(int data_pozice){while(data_pozice<délka_HODNOTA&&text[data_pozice]!='\n')data_pozice++;return data_pozice;}
-static int 너비(unsigned bod_kódu){return bod_kódu>=196?2:1;}
-static int SLOUPEC(int data_pozice){int bod_kódu=0;for(int 순번=Spustit_2(data_pozice);순번<data_pozice;순번=Další_zboží(순번))bod_kódu+=text[순번]=='\t'?4-bod_kódu%4:너비(text[순번]);return bod_kódu;}
+static int šířka(unsigned bod_kódu){return bod_kódu>=196?2:1;}
+static int SLOUPEC(int data_pozice){int bod_kódu=0;for(int 순번=Spustit_2(data_pozice);순번<data_pozice;순번=Další_zboží(순번))bod_kódu+=text[순번]=='\t'?4-bod_kódu%4:šířka(text[순번]);return bod_kódu;}
 static void kontrolní_bod(void){for(int 순번=0;순번<délka_HODNOTA;순번++)vrácení_data[순번]=text[순번];vrácení_délka=délka_HODNOTA;위쪽=INDEX_HODNOTA;vrácení_Změny=변경됨;되돌림있음=1;}
 static void 바이트지우기(int 출발위치,int 도착위치){kontrolní_bod();for(int 순번=도착위치;순번<délka_HODNOTA;순번++)text[출발위치+순번-도착위치]=text[순번];délka_HODNOTA-=도착위치-출발위치;INDEX_HODNOTA=출발위치;변경됨=1;}
 static int Připojit_HODNOTA(const unsigned char *řetězec_data,int zboží_POČET){if(zboží_POČET>Editor_kapacita-délka_HODNOTA){povinnost_zvěřejnit_SMS="File full (16384 bytes)";return 0;}kontrolní_bod();for(int 순번=délka_HODNOTA-1;순번>=INDEX_HODNOTA;순번--)text[순번+zboží_POČET]=text[순번];for(int 순번=0;순번<zboží_POČET;순번++)text[INDEX_HODNOTA+순번]=řetězec_data[순번];délka_HODNOTA+=zboží_POČET;INDEX_HODNOTA+=zboží_POČET;변경됨=1;return 1;}
-static void Svislá(int 차이){int SLOUPEC_pozice=SLOUPEC(INDEX_HODNOTA),data_pozice=Spustit_2(INDEX_HODNOTA);if(차이<0){if(!data_pozice)return;data_pozice=Spustit_2(data_pozice-1);}else{data_pozice=konec_POSUN(data_pozice);if(data_pozice==délka_HODNOTA)return;data_pozice++;}int bod_kódu=0;while(data_pozice<délka_HODNOTA&&text[data_pozice]!='\n'&&bod_kódu<SLOUPEC_pozice){bod_kódu+=text[data_pozice]=='\t'?4-bod_kódu%4:너비(text[data_pozice]);data_pozice=Další_zboží(data_pozice);}INDEX_HODNOTA=data_pozice;}
+static void Svislá(int rozdíl){int SLOUPEC_pozice=SLOUPEC(INDEX_HODNOTA),data_pozice=Spustit_2(INDEX_HODNOTA);if(rozdíl<0){if(!data_pozice)return;data_pozice=Spustit_2(data_pozice-1);}else{data_pozice=konec_POSUN(data_pozice);if(data_pozice==délka_HODNOTA)return;data_pozice++;}int bod_kódu=0;while(data_pozice<délka_HODNOTA&&text[data_pozice]!='\n'&&bod_kódu<SLOUPEC_pozice){bod_kódu+=text[data_pozice]=='\t'?4-bod_kódu%4:šířka(text[data_pozice]);data_pozice=Další_zboží(data_pozice);}INDEX_HODNOTA=data_pozice;}
 static void 화면그리기(void){
     if(INDEX_HODNOTA>délka_HODNOTA)INDEX_HODNOTA=délka_HODNOTA;if(맨위>INDEX_HODNOTA)맨위=Spustit_2(INDEX_HODNOTA);맨위=Spustit_2(맨위);
     int ŘÁDEK_pozice=0;for(int 순번=맨위;순번<INDEX_HODNOTA;순번++)if(text[순번]=='\n')ŘÁDEK_pozice++;
     while(ŘÁDEK_pozice>=ŘÁDEK_POČET-1){맨위=konec_POSUN(맨위);if(맨위<délka_HODNOTA)맨위++;ŘÁDEK_pozice--;}
-    int SLOUPEC_pozice=SLOUPEC(INDEX_HODNOTA);if(SLOUPEC_pozice<왼쪽)왼쪽=SLOUPEC_pozice;if(SLOUPEC_pozice-왼쪽>=SLOUPCE-1)왼쪽=SLOUPEC_pozice-SLOUPCE+2;
+    int SLOUPEC_pozice=SLOUPEC(INDEX_HODNOTA);if(SLOUPEC_pozice<levý)levý=SLOUPEC_pozice;if(SLOUPEC_pozice-levý>=SLOUPCE-1)levý=SLOUPEC_pozice-SLOUPCE+2;
     글내보내기("\033[?25l");int data_pozice=맨위;
     for(int 반환값=0;반환값<ŘÁDEK_POČET-1;반환값++){
         přesunout_HODNOTA(반환값+1,1);글내보내기("\033[0m\033[2K");int bod_kódu=0,그려진상태=0;
         if(data_pozice>=délka_HODNOTA&&반환값>ŘÁDEK_pozice){글내보내기("\033[90m~\033[0m");continue;}
         while(data_pozice<délka_HODNOTA&&text[data_pozice]!='\n'){
-            int Další_POSUN=Další_zboží(data_pozice),너비값=text[data_pozice]=='\t'?4-bod_kódu%4:너비(text[data_pozice]);
-            if(bod_kódu>=왼쪽&&bod_kódu-왼쪽+너비값<SLOUPCE){
+            int Další_POSUN=Další_zboží(data_pozice),너비값=text[data_pozice]=='\t'?4-bod_kódu%4:šířka(text[data_pozice]);
+            if(bod_kódu>=levý&&bod_kódu-levý+너비값<SLOUPCE){
                 if(text[data_pozice]=='\t'){for(int 안쪽순번=0;안쪽순번<너비값;안쪽순번++)bajt_data(' ');}else if(text[data_pozice]<32||text[data_pozice]==127){bajt_data('?');}else for(int 안쪽순번=data_pozice;안쪽순번<Další_POSUN;안쪽순번++)bajt_data(text[안쪽순번]);그려진상태+=너비값;
             }bod_kódu+=너비값;data_pozice=Další_POSUN;
         }
@@ -45,7 +45,7 @@ static void 화면그리기(void){
     글내보내기("L");int vstupní_řádek=1;for(int 순번=0;순번<INDEX_HODNOTA;순번++)if(text[순번]=='\n')vstupní_řádek++;수치(vstupní_řádek);글내보내기(" ");
     // A second status is printed only when it fits; command/message is ASCII.
     if(povinnost_zvěřejnit_SMS){int zboží_POČET=0;글내보내기(" | ");while(povinnost_zvěřejnit_SMS[zboží_POČET]&&zboží_POČET<20)bajt_data(povinnost_zvěřejnit_SMS[zboží_POČET++]);}
-    Stav_image=0;글내보내기("\033[0m");přesunout_HODNOTA(ŘÁDEK_pozice+1,SLOUPEC_pozice-왼쪽+1);글내보내기("\033[?25h");vyprázdnit();
+    Stav_image=0;글내보내기("\033[0m");přesunout_HODNOTA(ŘÁDEK_pozice+1,SLOUPEC_pozice-levý+1);글내보내기("\033[?25h");vyprázdnit();
 }
 static int 누름값(void){
     if(probíhá_Klíč){int 셋째순번=probíhá_Klíč;probíhá_Klíč=0;return 셋째순번;}

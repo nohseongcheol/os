@@ -14,8 +14,8 @@ public final class 전문통로 {
         } catch (java.io.IOException טעות) { throw 예외변환.입출력(טעות); }
         catch (RuntimeException טעות) { throw 예외변환.실행(טעות); }
     }
-    public void 보내기(String 주소, int 접속번호, String 자료) throws 입출력예외 {
-        try { 통신.보내기(표준종단, 주소, 접속번호, 자료);
+    public void 보내기(String 주소, int 접속번호, String דאַטן) throws 입출력예외 {
+        try { 통신.보내기(표준종단, 주소, 접속번호, דאַטן);
         } catch (java.io.IOException טעות) { throw 예외변환.입출력(טעות); }
         catch (RuntimeException טעות) { throw 예외변환.실행(טעות); }
     }

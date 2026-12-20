@@ -82,7 +82,7 @@ static struct {
     unsigned char dostat[Loop_POČET][zásobník_změnit_velikost];
     unsigned char poslat[Loop_POČET][zásobník_změnit_velikost];
     uint16_t využívat_HODNOTA, 생산;
-    int 물리주소, Připravit, 속도;
+    int 물리주소, Připravit, rychlost;
     uint32_t Statistika_HODNOTA[5];
     uintptr_t ověřit_Další_zboží;
 } drátový_HODNOTA __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *mobilní_HODNOTA) {
         물리읽기(BRGPHY_MII_BMSR);
         int Stav_HODNOTA = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned metoda_MODE = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = metoda_MODE == 7 ? 1000 : metoda_MODE == 5 ? 100 : metoda_MODE == 2 ? 10 : 0;
-        drátový_HODNOTA.속도 = Stav_HODNOTA >= 0 && (Stav_HODNOTA & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (drátový_HODNOTA.속도) {
+        int rychlost = metoda_MODE == 7 ? 1000 : metoda_MODE == 5 ? 100 : metoda_MODE == 2 ? 10 : 0;
+        drátový_HODNOTA.rychlost = Stav_HODNOTA >= 0 && (Stav_HODNOTA & BRGPHY_BMSR_LINK) ? rychlost : 0;
+        if (drátový_HODNOTA.rychlost) {
             uint32_t Nastavení = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Nastavení &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Nastavení | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Nastavení = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Nastavení | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Nastavení | (rychlost == 1000 ? GENET_UMAC_CMD_SPEED_1000 : rychlost == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(mobilní_HODNOTA)) netif_set_link_up(mobilní_HODNOTA);
         } else if (netif_is_link_up(mobilní_HODNOTA)) netif_set_link_down(mobilní_HODNOTA);
     }
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *mobilní_HODNOTA) {
     }
 }
 uint32_t drátový_síť_Statistika(unsigned položka_HODNOTA) {
-    return položka_HODNOTA < 5 ? drátový_HODNOTA.Statistika_HODNOTA[položka_HODNOTA] : položka_HODNOTA == 5 ? drátový_HODNOTA.속도 : položka_HODNOTA == 6 ? drátový_HODNOTA.Připravit : 0;
+    return položka_HODNOTA < 5 ? drátový_HODNOTA.Statistika_HODNOTA[položka_HODNOTA] : položka_HODNOTA == 5 ? drátový_HODNOTA.rychlost : položka_HODNOTA == 6 ? drátový_HODNOTA.Připravit : 0;
 }

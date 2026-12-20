@@ -2,7 +2,7 @@
 #include <string.h>
 #include "두벌식표.h"
 static unsigned meede_VALUE,윗글쇠,한글;
-typedef struct {unsigned 첫,가운데,끝;} koosseis_Olek;
+typedef struct {unsigned 첫,keskkoht,끝;} koosseis_Olek;
 static koosseis_Olek koosseis_VALUE,LOG_kirje[16];
 static unsigned LOG_COUNT;
 void kinnitamine_kauge_Võti(void){memset(&koosseis_VALUE,0,sizeof(koosseis_VALUE));LOG_COUNT=0;}
@@ -17,8 +17,8 @@ static void 글넣기(unsigned VALUE){
 static int FIND_kirje(const unsigned *kirje_Loend,unsigned number,unsigned VALUE){for(unsigned 순번=0;순번<number;순번++)if(kirje_Loend[순번]==VALUE)return 순번;return -1;}
 static unsigned FIND_Dubleeri(const unsigned LOOKUP_tabel[][3],unsigned number,unsigned 가,unsigned SECOND_operand){for(unsigned 순번=0;순번<number;순번++)if(LOOKUP_tabel[순번][0]==가&&LOOKUP_tabel[순번][1]==SECOND_operand)return LOOKUP_tabel[순번][2];return 0;}
 static unsigned 조합글(void){
-    if(koosseis_VALUE.첫&&koosseis_VALUE.가운데)return 0xac00+(FIND_kirje(첫소리목록,19,koosseis_VALUE.첫)*21+FIND_kirje(가운뎃소리목록,21,koosseis_VALUE.가운데))*28+(koosseis_VALUE.끝?FIND_kirje(끝소리목록,28,koosseis_VALUE.끝):0);
-    return koosseis_VALUE.첫?koosseis_VALUE.첫:koosseis_VALUE.가운데;
+    if(koosseis_VALUE.첫&&koosseis_VALUE.keskkoht)return 0xac00+(FIND_kirje(첫소리목록,19,koosseis_VALUE.첫)*21+FIND_kirje(가운뎃소리목록,21,koosseis_VALUE.keskkoht))*28+(koosseis_VALUE.끝?FIND_kirje(끝소리목록,28,koosseis_VALUE.끝):0);
+    return koosseis_VALUE.첫?koosseis_VALUE.첫:koosseis_VALUE.keskkoht;
 }
 static int 한글넣기(unsigned Võti_tinditõmme){
     unsigned 자모=0;for(unsigned 순번=0;순번<sizeof(Võti_küljend)/sizeof(Võti_küljend[0]);순번++)if(Võti_küljend[순번][0]==Võti_tinditõmme)자모=Võti_küljend[순번][1];
@@ -26,16 +26,16 @@ static int 한글넣기(unsigned Võti_tinditõmme){
     unsigned 이전=조합글(),kinnitamine_VALUE=0;koosseis_Olek 전=koosseis_VALUE;
     if(LOG_COUNT<16)LOG_kirje[LOG_COUNT++]=전;
     if(FIND_kirje(첫소리목록,19,자모)>=0){
-        if(koosseis_VALUE.첫&&koosseis_VALUE.가운데&&!koosseis_VALUE.끝&&FIND_kirje(끝소리목록,28,자모)>=0)koosseis_VALUE.끝=자모;
+        if(koosseis_VALUE.첫&&koosseis_VALUE.keskkoht&&!koosseis_VALUE.끝&&FIND_kirje(끝소리목록,28,자모)>=0)koosseis_VALUE.끝=자모;
         else{unsigned ülekate_VALUE=FIND_Dubleeri(겹끝소리,11,koosseis_VALUE.끝,자모);if(koosseis_VALUE.끝&&ülekate_VALUE)koosseis_VALUE.끝=ülekate_VALUE;
             else{kinnitamine_VALUE=이전;kinnitamine_kauge_Võti();koosseis_VALUE.첫=자모;LOG_COUNT=1;memset(LOG_kirje,0,sizeof(koosseis_Olek));}}
     }else if(koosseis_VALUE.끝){
-        unsigned 왼쪽=0,RIGHT=koosseis_VALUE.끝;for(unsigned 순번=0;순번<11;순번++)if(겹끝소리[순번][2]==koosseis_VALUE.끝){왼쪽=겹끝소리[순번][0];RIGHT=겹끝소리[순번][1];break;}
-        koosseis_VALUE.끝=왼쪽;kinnitamine_VALUE=조합글();kinnitamine_kauge_Võti();koosseis_VALUE.첫=RIGHT;koosseis_VALUE.가운데=자모;LOG_COUNT=2;
+        unsigned vasak=0,RIGHT=koosseis_VALUE.끝;for(unsigned 순번=0;순번<11;순번++)if(겹끝소리[순번][2]==koosseis_VALUE.끝){vasak=겹끝소리[순번][0];RIGHT=겹끝소리[순번][1];break;}
+        koosseis_VALUE.끝=vasak;kinnitamine_VALUE=조합글();kinnitamine_kauge_Võti();koosseis_VALUE.첫=RIGHT;koosseis_VALUE.keskkoht=자모;LOG_COUNT=2;
         memset(LOG_kirje,0,2*sizeof(koosseis_Olek));LOG_kirje[1].첫=RIGHT;
-    }else if(koosseis_VALUE.가운데){unsigned ülekate_VALUE=FIND_Dubleeri(겹가운뎃소리,7,koosseis_VALUE.가운데,자모);
-        if(ülekate_VALUE)koosseis_VALUE.가운데=ülekate_VALUE;else{kinnitamine_VALUE=이전;kinnitamine_kauge_Võti();koosseis_VALUE.가운데=자모;LOG_COUNT=1;memset(LOG_kirje,0,sizeof(koosseis_Olek));}
-    }else koosseis_VALUE.가운데=자모;
+    }else if(koosseis_VALUE.keskkoht){unsigned ülekate_VALUE=FIND_Dubleeri(겹가운뎃소리,7,koosseis_VALUE.keskkoht,자모);
+        if(ülekate_VALUE)koosseis_VALUE.keskkoht=ülekate_VALUE;else{kinnitamine_VALUE=이전;kinnitamine_kauge_Võti();koosseis_VALUE.keskkoht=자모;LOG_COUNT=1;memset(LOG_kirje,0,sizeof(koosseis_Olek));}
+    }else koosseis_VALUE.keskkoht=자모;
     if(이전)글넣기(127);if(kinnitamine_VALUE)글넣기(kinnitamine_VALUE);unsigned NOW_VALUE=조합글();if(NOW_VALUE)글넣기(NOW_VALUE);return 1;
 }
 void kauge_Võti_tinditõmme(unsigned sümbol,int vajutama_VALUE){

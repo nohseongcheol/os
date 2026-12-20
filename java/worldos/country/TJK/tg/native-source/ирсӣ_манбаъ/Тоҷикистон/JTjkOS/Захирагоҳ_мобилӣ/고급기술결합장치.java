@@ -34,7 +34,7 @@ public final class 고급기술결합장치 {
         System.arraycopy(쓸자료, 0, иттилоот, қисмат_индекс * қисмат_андоза_кардан, қисмат_андоза_кардан);
     }
 
-    public void 지우기() {
+    public void Нест_кардан() {
         if (танҳо_барои_хондан_қимат) {
             throw new IllegalStateException("Хондан 전용 장치입니다.");
         }

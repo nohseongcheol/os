@@ -41,11 +41,11 @@ public final class 체계호출 {
         return 현재과정.부모식별자();
     }
 
-    public int 열기(과정 현재과정, String 이름, int 깃발) {
+    public int 열기(과정 현재과정, String ahd, int 깃발) {
         if (깃발 != 읽기만) {
             return -30;
         }
-        return 현재과정.파일서술자().열기(이름);
+        return 현재과정.파일서술자().열기(ahd);
     }
 
     public int 읽기(과정 현재과정, int 서술자, byte[] 받을곳, int 크기) {
@@ -90,8 +90,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().지정복제(서술자, 새서술자);
     }
 
-    public int 접근가능(String 이름, int 방식) {
-        파일정보 정보 = 파일체계.정보(이름);
+    public int 접근가능(String ahd, int 방식) {
+        파일정보 정보 = 파일체계.정보(ahd);
         if (정보 == null) {
             return -2;
         }
@@ -104,8 +104,8 @@ public final class 체계호출 {
         return 0;
     }
 
-    public int 작업목록바꾸기(String 이름) {
-        return "/".equals(이름) ? 0 : -20;
+    public int 작업목록바꾸기(String ahd) {
+        return "/".equals(ahd) ? 0 : -20;
     }
 
     public String 현재작업목록(int 받을크기) {
@@ -149,7 +149,7 @@ public final class 체계호출 {
         return -22;
     }
 
-    public int 만들기(String 이름, int 권한) {
+    public int 만들기(String ahd, int 권한) {
         return -30;
     }
 
@@ -161,8 +161,8 @@ public final class 체계호출 {
         return new 체계정보("JFsmOS", "JFsmOS", "0.1", "Java managed kernel", "i386");
     }
 
-    public 파일정보 파일정보(String 이름) {
-        return 파일체계.정보(이름);
+    public 파일정보 파일정보(String ahd) {
+        return 파일체계.정보(ahd);
     }
 
     public 과정 과정복제(과정 부모) {
@@ -207,14 +207,14 @@ public final class 체계호출 {
         return 실행(현재과정, 실행파일, new String[0], new String[0]);
     }
 
-    public int 실행(과정 현재과정, byte[] 실행파일, String[] 인자, String[] 환경) {
+    public int 실행(과정 현재과정, byte[] 실행파일, String[] 인자, String[] mourin_sahpw) {
         실행파일적재기.실행영상 영상;
         try {
             영상 = 적재기.검사(실행파일);
         } catch (IllegalArgumentException 오류) {
             return -8;
         }
-        if (인자 == null || 환경 == null || 인자.length > 16 || 환경.length > 16) {
+        if (인자 == null || mourin_sahpw == null || 인자.length > 16 || mourin_sahpw.length > 16) {
             return -7;
         }
         for (실행파일적재기.구역 구역 : 영상.구역들()) {
@@ -237,7 +237,7 @@ public final class 체계호출 {
                 쪽관리.바이트쓰기(현재과정.주소공간(), 구역.주소() + 번호, 값);
             }
         }
-        현재과정.실행문맥설정(영상.시작주소(), 인자, 환경);
+        현재과정.실행문맥설정(영상.시작주소(), 인자, mourin_sahpw);
         현재과정.파일서술자().실행시닫기();
         return 0;
     }

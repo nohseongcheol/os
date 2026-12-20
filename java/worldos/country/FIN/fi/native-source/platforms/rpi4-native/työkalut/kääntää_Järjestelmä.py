@@ -58,7 +58,7 @@ def Suorita_2():
         if symboli_ARVO.startswith('jstream_') or symboli_ARVO.startswith('jnet_') and symboli_ARVO not in ('jnet_put', 'jnet_get'):
             viedä_taulukko[symboli_ARVO.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = viedä_taulukko.pop(symboli_ARVO)
     예제들 = ['public final class nippu { public static void Valmistele() {']
-    for polku_2 in sorted((aloite_juuri / '예제').iterdir()):
+    for polku_2 in sorted((aloite_juuri / 'esimerkki').iterdir()):
         if polku_2.is_file():
             예제들.append('명령해석기.staattinen_Tiedosto(%s, %s);' %
                 (json.dumps(polku_2.name), json.dumps(polku_2.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def Suorita_2():
         Luokka_polku = Path(작업경로)
         Suorita_komento(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', Luokka_polku, '-sourcepath', Luokka_polku, '-d', Luokka_polku] + sorted((aloite_juuri / 'lähdetiedosto').glob('*.java')) + [kääntää_polku / 'nippu.java', kääntää_polku / '예제꾸러미.java'])
-        # tiedoston_nimi·liittymä·Ikkuna 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # tiedoston_nimi·liittymä·Ikkuna 세션·통신과 Java kuvaruutu 합성 배열을 모두 수용한다.
         argumentti_MATRIISI = ['sh', säilö_juuri / 'compiler/미리번역.sh', '--entry', 'ydin.Suorita_2', '--heap-words', '1048576', '-o', kääntää_polku / 'kernel-java.c']
         for symboli_ARVO, menetelmä_merkintä in sorted(viedä_taulukko.items()):
             argumentti_MATRIISI += ['--export', symboli_ARVO + '=' + menetelmä_merkintä]

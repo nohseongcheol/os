@@ -34,7 +34,7 @@ public final class Workspace {
         });
     }
 
-    private void error(Exception exception) {
+    private void Sala(Exception exception) {
         append(label("error") + ": " + exception.toString() + "\n");
     }
 
@@ -48,7 +48,7 @@ public final class Workspace {
         try {
             source.setText(Files.readString(directory.resolve(path.getText()), StandardCharsets.UTF_8));
             source.setCaretPosition(0);
-        } catch (Exception exception) { error(exception); }
+        } catch (Exception exception) { Sala(exception); }
     }
 
     private boolean save() {
@@ -58,7 +58,7 @@ public final class Workspace {
             Files.writeString(file, source.getText(), StandardCharsets.UTF_8);
             append(label("save") + ": " + file + "\n");
             return true;
-        } catch (Exception exception) { error(exception); return false; }
+        } catch (Exception exception) { Sala(exception); return false; }
     }
 
     private int execute(List<String> command) throws Exception {
@@ -92,7 +92,7 @@ public final class Workspace {
                     while (parser.nextToken() != StreamTokenizer.TT_EOF) command.add(parser.sval);
                     execute(command);
                 }
-            } catch (Exception exception) { error(exception); }
+            } catch (Exception exception) { Sala(exception); }
         });
     }
 
@@ -107,7 +107,7 @@ public final class Workspace {
     private void terminal() {
         try { new ProcessBuilder("xterm", "-fa", "monospace", "-fs", "12", "-e", "/bin/sh")
                 .directory(directory.toFile()).start(); }
-        catch (Exception exception) { error(exception); }
+        catch (Exception exception) { Sala(exception); }
     }
 
     private void choose() {
@@ -146,10 +146,10 @@ public final class Workspace {
         button(toolbar, "stop", () -> stop());
         button(toolbar, "terminal", () -> terminal());
         panel.add(toolbar);
-        JPanel settings = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        settings.add(new JLabel(label("class"))); settings.add(name);
-        settings.add(new JLabel(label("arguments"))); settings.add(arguments);
-        panel.add(settings);
+        JPanel Mga_kagustuhan = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        Mga_kagustuhan.add(new JLabel(label("class"))); Mga_kagustuhan.add(name);
+        Mga_kagustuhan.add(new JLabel(label("arguments"))); Mga_kagustuhan.add(arguments);
+        panel.add(Mga_kagustuhan);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(source), new JScrollPane(output));
         split.setResizeWeight(0.72);
         window.add(panel, BorderLayout.NORTH);

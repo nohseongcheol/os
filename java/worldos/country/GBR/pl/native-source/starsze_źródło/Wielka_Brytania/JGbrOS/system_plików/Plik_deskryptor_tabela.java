@@ -52,7 +52,7 @@ public final class Plik_deskryptor_tabela {
         return 읽을크기;
     }
 
-    public int przenosić_stanowisko(int INDEKS, int 거리, int Project_korzeń) {
+    public int przenosić_stanowisko(int INDEKS, int dystans, int Project_korzeń) {
         deskryptor_wpis wpis_WARTOŚĆ = 서술자들.get(Integer.valueOf(INDEKS));
         if (wpis_WARTOŚĆ == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class Plik_deskryptor_tabela {
         } else {
             return -22;
         }
-        int 새위치 = Tło_WARTOŚĆ + 거리;
+        int 새위치 = Tło_WARTOŚĆ + dystans;
         if (새위치 < 0) {
             return -22;
         }

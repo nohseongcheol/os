@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""واقعی_داده_ها raspi4b 부팅, UART 입력, 재실행, framebuffer 픽셀을 검사한다."""
+"""واقعی_داده_ها raspi4b 부팅, UART ورودی, 재실행, framebuffer 픽셀을 검사한다."""
 import hashlib
 import json
 from pathlib import Path
@@ -68,7 +68,7 @@ def اجرا_2():
             for فرمان_بایت, 확인표시 in [(b'c', b'C++ POSIX-KOR PASS')] * 20 + [(b't', b'TASK PASS')] * 3 + [
                     (b'e', b'ELF DEMO PASS')] * 20 + [(b'n', b'EL0 UDP LOOPBACK PASS')] * 12 + [
                     (b'u', b'USER PROTECTION PASS'),
-                    (b'f', '시험.txt'.encode('utf-8')), (b'i', b'Java subset + MicroPython; no full OpenJDK/CPython/Swing.')]:
+                    (b'f', 'آزمونها.txt'.encode('utf-8')), (b'i', b'Java subset + MicroPython; no full OpenJDK/CPython/Swing.')]:
                 جابجایی_لایه_ای_مقدار = len(대화기록)
                 فرآیند.stdin.write(فرمان_بایت + b'\n')
                 فرآیند.stdin.flush()
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             واسط('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             نقاشی_مسیر = 출력결과 / 'java-framebuffer'; نقاشی_مسیر.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(نمایش_دادن_جذر / 'dist/jkoros-native-korean.jar'), '-d', str(نقاشی_مسیر), str(نمایش_دادن_جذر / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(نمایش_دادن_جذر / 'dist/jkoros-native-korean.jar'), '-d', str(نقاشی_مسیر), str(نمایش_دادن_جذر / 'آزمونها/جاوا/화면시험.java')])
             آپلود_فایل('화면시험.class', (نقاشی_مسیر / '화면시험.class').read_bytes())
-            واسط('java 화면시험', ['화면 کلیپ رد_کردن_مقدار', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            واسط('java 화면시험', ['اکران کلیپ رد_کردن_مقدار', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             واسط('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as سرویس_گیرنده:
                 سرویس_گیرنده.settimeout(10)

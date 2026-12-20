@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[lùb_COUNT][bufair_atharraich_am_meud];
     unsigned char cuir[lùb_COUNT][bufair_atharraich_am_meud];
     uint16_t 소비, 생산;
-    int 물리주소, Ullaich, 속도;
+    int 물리주소, Ullaich, astar;
     uint32_t 집계[5];
     uintptr_t dearbh_air_adhart_nì;
 } 유선 __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *uidheam_VALUE) {
         물리읽기(BRGPHY_MII_BMSR);
         int cor_VALUE = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned dòigh_MODE = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = dòigh_MODE == 7 ? 1000 : dòigh_MODE == 5 ? 100 : dòigh_MODE == 2 ? 10 : 0;
-        유선.속도 = cor_VALUE >= 0 && (cor_VALUE & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (유선.속도) {
+        int astar = dòigh_MODE == 7 ? 1000 : dòigh_MODE == 5 ? 100 : dòigh_MODE == 2 ? 10 : 0;
+        유선.astar = cor_VALUE >= 0 && (cor_VALUE & BRGPHY_BMSR_LINK) ? astar : 0;
+        if (유선.astar) {
             uint32_t roghainnean = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             roghainnean &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = roghainnean | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             roghainnean = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = roghainnean | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = roghainnean | (astar == 1000 ? GENET_UMAC_CMD_SPEED_1000 : astar == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(uidheam_VALUE)) netif_set_link_up(uidheam_VALUE);
         } else if (netif_is_link_up(uidheam_VALUE)) netif_set_link_down(uidheam_VALUE);
     }
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *uidheam_VALUE) {
     }
 }
 uint32_t 유선망집계(unsigned cur_a_steach_VALUE) {
-    return cur_a_steach_VALUE < 5 ? 유선.집계[cur_a_steach_VALUE] : cur_a_steach_VALUE == 5 ? 유선.속도 : cur_a_steach_VALUE == 6 ? 유선.Ullaich : 0;
+    return cur_a_steach_VALUE < 5 ? 유선.집계[cur_a_steach_VALUE] : cur_a_steach_VALUE == 5 ? 유선.astar : cur_a_steach_VALUE == 6 ? 유선.Ullaich : 0;
 }

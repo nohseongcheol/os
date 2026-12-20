@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[고리개수][বাফার_আয়তন];
     unsigned char পাঠান[고리개수][বাফার_আয়তন];
     uint16_t 소비, 생산;
-    int 물리주소, প্রস্তুত_করুন, 속도;
+    int 물리주소, প্রস্তুত_করুন, গতিবেগ;
     uint32_t 집계[5];
     uintptr_t যাচাই_করা_পরবর্তী_দফা;
 } ওয়্যার্ড_মান __attribute__((aligned(64)));
@@ -191,8 +191,8 @@ int 유선장치있음(void) {
 err_t প্রস্তুত_করুন_ওয়্যার্ড_নেটওয়ার্ক(struct netif *ডিভাইস_মান) {
     unsigned char ইমেইল[6];
     if (!유선장치있음() || !বোর্ড_মেশিন_ইমেইল(ইমেইল) || (ইমেইল[0] & 1)) return ERR_IF;
-    unsigned 합 = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) 합 |= ইমেইল[순번];
-    if (!합) return ERR_IF;
+    unsigned যোগফল = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) যোগফল |= ইমেইল[순번];
+    if (!যোগফল) return ERR_IF;
     memset(&ওয়্যার্ড_মান, 0, sizeof(ওয়্যার্ড_মান));
     유선저장기(GENET_INTRL2_CPU_SET_MASK) = UINT32_MAX;
     유선저장기(GENET_RX_DMA_CTRL) = 유선저장기(GENET_TX_DMA_CTRL) = 0;
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *ডিভাইস_মান) {
         물리읽기(BRGPHY_MII_BMSR);
         int অবস্হা_মান = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned পদ্ধতি_মোড = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = পদ্ধতি_মোড == 7 ? 1000 : পদ্ধতি_মোড == 5 ? 100 : পদ্ধতি_মোড == 2 ? 10 : 0;
-        ওয়্যার্ড_মান.속도 = অবস্হা_মান >= 0 && (অবস্হা_মান & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (ওয়্যার্ড_মান.속도) {
+        int গতিবেগ = পদ্ধতি_মোড == 7 ? 1000 : পদ্ধতি_মোড == 5 ? 100 : পদ্ধতি_মোড == 2 ? 10 : 0;
+        ওয়্যার্ড_মান.গতিবেগ = অবস্হা_মান >= 0 && (অবস্হা_মান & BRGPHY_BMSR_LINK) ? গতিবেগ : 0;
+        if (ওয়্যার্ড_মান.গতিবেগ) {
             uint32_t সেটিংস = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             সেটিংস &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = সেটিংস | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             সেটিংস = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = সেটিংস | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = সেটিংস | (গতিবেগ == 1000 ? GENET_UMAC_CMD_SPEED_1000 : গতিবেগ == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(ডিভাইস_মান)) netif_set_link_up(ডিভাইস_মান);
         } else if (netif_is_link_up(ডিভাইস_মান)) netif_set_link_down(ডিভাইস_মান);
     }
@@ -253,8 +253,8 @@ void 유선망살피기(struct netif *ডিভাইস_মান) {
         সমলয়_করা();
         uint32_t অবস্হা_মান = 유선저장기(GENET_RX_DESC_STATUS(পদ_সূচি));
         unsigned দৈর্ঘ্য_মান = (অবস্হা_মান & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((অবস্হা_মান & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || দৈর্ঘ্য_মান < 16 || দৈর্ঘ্য_মান > 1538) ওয়্যার্ড_মান.집계[4]++;
+        uint32_t সীমানা = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((অবস্হা_মান & (সীমানা | GENET_RX_DESC_STATUS_RX_ERROR)) != সীমানা || দৈর্ঘ্য_মান < 16 || দৈর্ঘ্য_মান > 1538) ওয়্যার্ড_মান.집계[4]++;
         else {
             পরিষ্কার_করুন_ক্যাশ(ওয়্যার্ড_মান.받기[পদ_সূচি], দৈর্ঘ্য_মান, 1);
             struct pbuf *ডাটা = pbuf_alloc(PBUF_RAW, দৈর্ঘ্য_মান - 2, PBUF_POOL);
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *ডিভাইস_মান) {
     }
 }
 uint32_t 유선망집계(unsigned ভুক্তি_মান) {
-    return ভুক্তি_মান < 5 ? ওয়্যার্ড_মান.집계[ভুক্তি_মান] : ভুক্তি_মান == 5 ? ওয়্যার্ড_মান.속도 : ভুক্তি_মান == 6 ? ওয়্যার্ড_মান.প্রস্তুত_করুন : 0;
+    return ভুক্তি_মান < 5 ? ওয়্যার্ড_মান.집계[ভুক্তি_মান] : ভুক্তি_মান == 5 ? ওয়্যার্ড_মান.গতিবেগ : ভুক্তি_মান == 6 ? ওয়্যার্ড_মান.প্রস্তুত_করুন : 0;
 }

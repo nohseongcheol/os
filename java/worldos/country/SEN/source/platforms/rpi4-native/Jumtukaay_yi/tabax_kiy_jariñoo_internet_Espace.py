@@ -34,7 +34,7 @@ def sos_kiy_jariñoo_internet_Espace(기준경로, 저장소경로, 시언어번
         maas_Yoonu_jëmale = Path(작업경로)
         def_ndigel(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', maas_Yoonu_jëmale, '-sourcepath', maas_Yoonu_jëmale, '-d', maas_Yoonu_jëmale] +
-            [자료위치 for 자료위치 in sorted((저장소경로 / 'os/kiy_jariñoo_internet/자바').glob('*.java')) if 자료위치.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [자료위치 for 자료위치 in sorted((저장소경로 / 'os/kiy_jariñoo_internet/Java').glob('*.java')) if 자료위치.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         def_ndigel(['sh', 저장소경로 / 'compiler/미리번역.sh', '--entry', 'jumtukaay_dugal_xabaar.daw',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(maas_Yoonu_jëmale.glob('*.class')))
     압축해제경로 = 기준경로 / 'vendor/uzlib'

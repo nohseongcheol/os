@@ -7,7 +7,7 @@ import Msumbiji.JMozOS.작업.배정기;
 import Msumbiji.JMozOS.mfumo_ya_mafaili.실행파일적재기;
 import Msumbiji.JMozOS.mfumo_ya_mafaili.mfumo_ya_mafaili;
 import Msumbiji.JMozOS.mfumo_ya_mafaili.faili_maelezo;
-import Msumbiji.JMozOS.kiini.하드웨어;
+import Msumbiji.JMozOS.kiini.maunzi_ngumu;
 import Msumbiji.JMozOS.입력.입력관리자;
 import Msumbiji.JMozOS.입력.입력사건;
 
@@ -22,10 +22,10 @@ public final class 체계호출 {
     private final ukurasa_msimamizi 쪽관리;
     private final 배정기 배정기;
     private final 실행파일적재기 적재기 = new 실행파일적재기();
-    private final 하드웨어 kifaa_thamani;
+    private final maunzi_ngumu kifaa_thamani;
     private final 입력관리자 입력관리;
 
-    public 체계호출(mfumo_ya_mafaili mfumo_ya_mafaili, ukurasa_msimamizi 쪽관리, 배정기 배정기, 하드웨어 kifaa_thamani, 입력관리자 입력관리) {
+    public 체계호출(mfumo_ya_mafaili mfumo_ya_mafaili, ukurasa_msimamizi 쪽관리, 배정기 배정기, maunzi_ngumu kifaa_thamani, 입력관리자 입력관리) {
         this.mfumo_ya_mafaili = mfumo_ya_mafaili;
         this.쪽관리 = 쪽관리;
         this.배정기 = 배정기;
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().funga(서술자);
     }
 
-    public int 위치옮기기(Mchakato_thamani 현재과정, int 서술자, int 거리, int 기준) {
-        return 현재과정.파일서술자().위치옮기기(서술자, 거리, 기준);
+    public int 위치옮기기(Mchakato_thamani 현재과정, int 서술자, int umbali, int 기준) {
+        return 현재과정.파일서술자().위치옮기기(서술자, umbali, 기준);
     }
 
     public int 서술자복제(Mchakato_thamani 현재과정, int 서술자) {
@@ -199,8 +199,8 @@ public final class 체계호출 {
 
     public int 프로그램끝늘리기(Mchakato_thamani 현재과정, int 증가량) {
         int 이전끝 = 현재과정.프로그램끝();
-        int 결과 = 프로그램끝(현재과정, 이전끝 + 증가량);
-        return 결과 < 0 ? 결과 : 이전끝;
+        int tokeo = 프로그램끝(현재과정, 이전끝 + 증가량);
+        return tokeo < 0 ? tokeo : 이전끝;
     }
 
     public int tekeleza_amri(Mchakato_thamani 현재과정, byte[] 실행파일) {

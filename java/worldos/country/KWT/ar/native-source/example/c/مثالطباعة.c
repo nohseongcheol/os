@@ -1,2 +1,2 @@
-#include "예제규약.h"
+#include "واجهة_المثال_الثنائية.h"
 int main(void) { return مخرجات("C مخرجات: مرحبا 😀\n"); }

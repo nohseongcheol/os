@@ -113,8 +113,8 @@ class BackendTest(unittest.TestCase):
                     ARM64(self.compile_java('public final class Sample {' + methods + '}')).generate('Sample.entry', [])
 
     def test_native_profiles_are_separate(self):
-        classes = self.compile_java('final class Quadro { static native int 직렬읽기(); } '
-            'public final class Sample { public static int entry() { return Quadro.직렬읽기(); } }')
+        classes = self.compile_java('final class Quadro { static native int lerDaPortaSérie(); } '
+            'public final class Sample { public static int entry() { return Quadro.lerDaPortaSérie(); } }')
         ARM64(classes, 'kernel').generate('Sample.entry', [])
         with self.assertRaises(erro_de_compilação):
             ARM64(classes, 'user').generate('Sample.entry', [])

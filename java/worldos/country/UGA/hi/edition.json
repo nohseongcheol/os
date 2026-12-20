@@ -74,6 +74,16 @@
     "workspace": "कार्यशाला",
     "write": "लिखें"
   },
+  "posix_identifiers": {
+    "open": "खोलें",
+    "read": "पढ़ें",
+    "write": "लिखें",
+    "close": "बंदकरें",
+    "seek": "स्थानबदलें",
+    "sync": "समक्रमण",
+    "remove": "हटाएँ",
+    "connect": "जोड़ना"
+  },
   "untranslated": [],
   "native_review": "pending",
   "independent_sources": true,

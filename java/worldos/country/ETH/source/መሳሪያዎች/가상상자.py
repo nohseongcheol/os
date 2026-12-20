@@ -68,7 +68,7 @@ class ፕሮግራም_የመተግበሪያ_መሳቢያ:
         self.ስም, self.ስልት_ሁነታ, self.ትእዛዝ = ስም, ስልት_ሁነታ, ትእዛዝ
         self.보관 = self.ስር_እሴት / '.vbox'
         if not re.fullmatch(r'[\w .()-]{1,80}', ስም) or ስም in ('.', '..'):
-            raise 실행오류('VM 이름은 문자·숫자·공백·밑줄·괄호·마침표·하이픈만 사용할 수 있습니다.')
+            raise 실행오류('VM 이름은 문자·숫자·공백·밑줄·괄호·마침표·하이픈만 사용할 ቁጥር 있습니다.')
         if ስልት_ሁነታ not in ('gui', 'headless'): raise 실행오류('VBOX_TYPE은 gui 또는 headless여야 합니다.')
 
     def መተላለፊያ(self, አቻ_እሴት):
@@ -220,11 +220,11 @@ def ማስኬጃ():
         return
     if shutil.which('VBoxManage') is None: raise 실행오류('VBoxManage가 없습니다. VirtualBox 설치를 확인하세요.')
     if sys.platform.startswith('linux') and not Path('/dev/vboxdrv').exists():
-        raise 실행오류('/dev/vboxdrv에 접근할 수 없습니다. አዘጋጅ_b78e430d 드라이버 또는 샌드박스 권한을 확인하세요. 자동 재설치/ፈቃድ_እሴት 변경은 하지 않습니다.')
+        raise 실행오류('/dev/vboxdrv에 접근할 ቁጥር 없습니다. አዘጋጅ_b78e430d 드라이버 또는 샌드박스 권한을 확인하세요. 자동 재설치/ፈቃድ_እሴት 변경은 하지 않습니다.')
     os.umask(0o077)
     ፈጽም_ትእዛዝ.መተላለፊያ('lock').parent.mkdir(parents=True, exist_ok=True)
-    with ፈጽም_ትእዛዝ.መተላለፊያ('lock').open('a') as 잠금:
-        try: fcntl.flock(잠금, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    with ፈጽም_ትእዛዝ.መተላለፊያ('lock').open('a') as መቆለፊያ:
+        try: fcntl.flock(መቆለፊያ, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError: raise 실행오류('다른 jkoros VirtualBox ፈጽም_ትእዛዝ 작업이 진행 중입니다.')
         print(json.dumps(ፈጽም_ትእዛዝ.ፈጽም_ትእዛዝ(), ensure_ascii=False, indent=2))
 

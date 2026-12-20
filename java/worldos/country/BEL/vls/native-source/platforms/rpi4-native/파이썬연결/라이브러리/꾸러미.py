@@ -30,10 +30,10 @@ def 경로검사(경로):
         raise ValueError("허용하지 않는 꾸러미 경로")
     if "\\" in 경로 or any(ord(글자) < 32 or ord(글자) == 127 for 글자 in 경로):
         raise ValueError("잘못된 경로 문자")
-    결과 = "/lib/" + 경로
-    if len(결과.encode("utf-8")) > 63 or 경로 in ("한국어.py", "꾸러미.py"):
+    resultaat = "/lib/" + 경로
+    if len(resultaat.encode("utf-8")) > 63 or 경로 in ("한국어.py", "꾸러미.py"):
         raise ValueError("꾸러미 경로가 너무 길거나 기본 라이브러리와 겹칩니다.")
-    return 결과
+    return resultaat
 
 
 class 수신흐름:
@@ -202,7 +202,7 @@ def 시작(인수):
     elif not 인수 or 인수 in (["--help"], ["--version"]):
         print("jkoros pip 1 / MicroPython 소스 설치기 (PyPA pip 전체가 아님)")
         print("pip install 이름[==버전] [--port 8027] | pip list | pip uninstall 이름")
-        print("호스트: 도구/실행.py --network --pip; /lib는 재부팅 때 사라지는 RAM입니다.")
+        print("호스트: Ulpmiddeln/실행.py --network --pip; /lib는 재부팅 때 사라지는 RAM입니다.")
     else:
         raise ValueError("pip --help로 사용법을 확인하십시오.")
 

@@ -49,8 +49,8 @@ def Køyr_2():
                     LOG_rad.extend(data)
             tråd_VALUE = threading.Thread(target=수집, daemon=True)
             tråd_VALUE.start()
-            def vent_status(Word_SMS, 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def vent_status(Word_SMS, 처음=0, Avgrensing=60):
+                끝 = time.monotonic() + Avgrensing
                 while Word_SMS not in LOG_rad[처음:]:
                     if time.monotonic()>끝 or Prosess_VALUE.poll() is not None:
                         raise AssertionError('Missing '+repr(Word_SMS)+'\n'+LOG_rad[처음:].decode('utf-8','replace'))
@@ -59,14 +59,14 @@ def Køyr_2():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            Omgivnadar = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def sikker_grensesnitt(passord_VALUE, instruksjon_VALUE, 추가=()):
-                환경['JKOROS_TEST_PASSWORD']=passord_VALUE
+                Omgivnadar['JKOROS_TEST_PASSWORD']=passord_VALUE
                 Argument=['ssh','-v']+list(추가)+['-p',str(grensesnitt_port),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',instruksjon_VALUE]
                 forretningsmål=subprocess.run(Argument,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                                    env=Omgivnadar,start_new_session=True,timeout=50)
                 return forretningsmål
             forretningsmål=sikker_grensesnitt('!' + Innstillingar['ssh_password'], 'echo SHOULD_NOT_RUN')
             (Utdata/'ssh-rejected.log').write_bytes(forretningsmål.stderr)
@@ -98,12 +98,12 @@ def Køyr_2():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(grensesnitt_port),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            interaktiv_økt=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            interaktiv_økt=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=Omgivnadar,start_new_session=True,bufsize=0)
             대화기록=bytearray();merkt_område_VALUE=selectors.DefaultSelector();merkt_område_VALUE.register(interaktiv_økt.stdout,selectors.EVENT_READ)
             def 대화읽기(vise_VALUE_487749b8):
-                마감=time.monotonic()+30
+                tidsfrist=time.monotonic()+30
                 while vise_VALUE_487749b8 not in 대화기록:
-                    if time.monotonic()>마감 or interaktiv_økt.poll() is not None:raise AssertionError('SSH interactive missing '+repr(vise_VALUE_487749b8)+' '+repr(bytes(대화기록)))
+                    if time.monotonic()>tidsfrist or interaktiv_økt.poll() is not None:raise AssertionError('SSH interactive missing '+repr(vise_VALUE_487749b8)+' '+repr(bytes(대화기록)))
                     for oppføring_VALUE,_ in merkt_område_VALUE.select(.1):
                         조각=oppføring_VALUE.fileobj.read(4096)
                         if 조각:대화기록.extend(조각)
@@ -139,22 +139,22 @@ def Køyr_2():
             rapport_VALUE['checks'].append('VNC incorrect password rejected')
             Kopla_til,status_VALUE=화면인증(Innstillingar['vnc_password']);assert status_VALUE==0
             with Kopla_til:
-                Kopla_til.sendall(b'\x01');초기=정확히(Kopla_til,24);너비,높이=struct.unpack('!HH',초기[:4]);Namn=정확히(Kopla_til,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Namn
+                Kopla_til.sendall(b'\x01');초기=정확히(Kopla_til,24);breidd,høgd=struct.unpack('!HH',초기[:4]);Namn=정확히(Kopla_til,struct.unpack('!I',초기[20:24])[0])
+                assert (breidd,høgd)==(640,480) and b'jkoros native'==Namn
                 def 화면(증분=0):
-                    Kopla_til.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(Kopla_til,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    teikning_VALUE=bytearray(너비*높이*4)
+                    Kopla_til.sendall(struct.pack('!BBHHHH',3,증분,0,0,breidd,høgd));머리=정확히(Kopla_til,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    teikning_VALUE=bytearray(breidd*høgd*4)
                     for _ in range(수):
-                        x_koordinat,Y_koordinat,영역너비,영역높이,metode_MODE=struct.unpack('!HHHHi',정확히(Kopla_til,12));assert metode_MODE==0 and x_koordinat+영역너비<=너비 and Y_koordinat+영역높이<=높이
+                        x_koordinat,Y_koordinat,영역너비,영역높이,metode_MODE=struct.unpack('!HHHHi',정확히(Kopla_til,12));assert metode_MODE==0 and x_koordinat+영역너비<=breidd and Y_koordinat+영역높이<=høgd
                         piksel=정확히(Kopla_til,영역너비*영역높이*4);합계+=len(piksel)
-                        for linje in range(영역높이):teikning_VALUE[((Y_koordinat+linje)*너비+x_koordinat)*4:((Y_koordinat+linje)*너비+x_koordinat+영역너비)*4]=piksel[linje*영역너비*4:(linje+1)*영역너비*4]
+                        for linje in range(영역높이):teikning_VALUE[((Y_koordinat+linje)*breidd+x_koordinat)*4:((Y_koordinat+linje)*breidd+x_koordinat+영역너비)*4]=piksel[linje*영역너비*4:(linje+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(teikning_VALUE),'raw','BGRX').save(str(Utdata/'native-vnc.png'))
+                        Image.frombytes('RGB',(breidd,høgd),bytes(teikning_VALUE),'raw','BGRX').save(str(Utdata/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=화면();assert 수>0 and 합계==breidd*høgd*4
                 rapport_VALUE['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=화면(1);assert 합계<breidd*høgd*4
                 rapport_VALUE['checks'].append('RFB incremental update')
                 처음=len(LOG_rad)
                 for teikn_VALUE in 'echo VNC_NATIVE_PASS\r':
@@ -162,12 +162,12 @@ def Køyr_2():
                     Kopla_til.sendall(struct.pack('!BBHI',4,1,0,symbol));Kopla_til.sendall(struct.pack('!BBHI',4,0,0,symbol))
                 vent_status(b'VNC_NATIVE_PASS',처음)
                 rapport_VALUE['checks'].append('Authenticated VNC keyboard executes guest shell command')
-                def 글쇠(symbol,trykkje_VALUE=1):Kopla_til.sendall(struct.pack('!BBHI',4,trykkje_VALUE,0,symbol))
+                def tast(symbol,trykkje_VALUE=1):Kopla_til.sendall(struct.pack('!BBHI',4,trykkje_VALUE,0,symbol))
                 처음=len(LOG_rad)
-                for teikn_VALUE in 'echo ':글쇠(ord(teikn_VALUE))
-                글쇠(0xffc6)
-                for teikn_VALUE in 'gksrmf':글쇠(ord(teikn_VALUE))
-                글쇠(0xffc6);글쇠(0xff0d)
+                for teikn_VALUE in 'echo ':tast(ord(teikn_VALUE))
+                tast(0xffc6)
+                for teikn_VALUE in 'gksrmf':tast(ord(teikn_VALUE))
+                tast(0xffc6);tast(0xff0d)
                 vent_status('\r\n한글\r\n'.encode(),처음)
                 rapport_VALUE['checks'].append('Native VNC F9 two-set Hangul composition')
                 Kopla_til.sendall(struct.pack('!BBHH',5,0,120,100))

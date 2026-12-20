@@ -7,7 +7,7 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 
 ## جوړول_سرچینه 경로의 راچاپېرل_ارزښت
 
-| 대상 | 입력과 결과 | 실행 آړ |
+| 대상 | 입력과 نتيجه | 실행 آړ |
 |---|---|---|
 | `linux`, `kernel`, `user` | 제한된 Java → 자체 x86 AOT → ELF32 | 해당 CPU·자체 ABI |
 | `arm64.py` | 제한된 Java class → freestanding C → AArch64 | 자체 ARM64 نوغی_ارزښت/کارن ABI |
@@ -22,8 +22,8 @@ OpenJDK는 Java دوتنه 묶음만으로 이루어져 있지 않다. HotSpot V
 ## سرچینه_ونه جوړول_غونډال بولۍ
 
 호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ 컴파일러·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux کتابتون 빌드에는 X11·ليکبڼه_ارزښت 등의
-개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
+پرمختګ 헤더를 준비한다. Swing/AWT의 Linux کتابتون 빌드에는 X11·ليکبڼه_ارزښت 등의
+پرمختګ 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
 cd /home/user/jkoros
@@ -40,7 +40,7 @@ python3 compiler/컴파일러.py --target openjdk-build \
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI کتابتون
-- `jkoros-openjdk-build.json`: 단계·بولۍ·سرچینه_ونه 식별 해시·성공/پاتېينه_ارزښت·ABI 검사
+- `jkoros-openjdk-build.json`: 단계·بولۍ·سرچینه_ونه 식별 해시·کامراني/پاتېينه_ارزښت·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 خبرال_ارزښت
 
 실패하면 وتون_کاريال 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -82,7 +82,7 @@ java·libjvm 해시가 일치하는지도 확인한 결과다.
 [실행 시험](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 실행 시험은 새로 빌드한 java/javac로 한글 سرچینه_ونه, long/double, UTF-8 دوتنه,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 실제 JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 실제 JFrame پرده 시험을 뜻하지 않는다.
 Linux에서 한 시험이 자체 نوغی_ارزښت 시험으로 바뀌는 것은 아니다.
 
 ```sh
@@ -94,7 +94,7 @@ python3 compiler/test_openjdk_image.py \
 경로만 지정해 실행할 수 없으며, 준비한 musl 환경 또는 일치하는 Linux 환경이 필요하다.
 Raspberry Pi용 ARM64 산출물이라고 표시하지 않는다.
 
-준비된 이 작업 공간에서는 다음 단축 명령으로 같은 musl 환경을 사용한다.
+준비된 이 작업 공간에서는 بل 단축 명령으로 같은 musl 환경을 사용한다.
 کارن·마운트·PID 네임스페이스를 허용하는 호스트에서 실행하며, `build`는 앞의 고정 سرچینه_ونه/전용 환경을 재사용한다. 마운트는 새 네임스페이스 안에서만 생성되고 종료하면 사라진다. 네임스페이스를 사용할 수 없으면 `openjdk_local.py --proot build` 형식의 느린 대체 경로가 있다.
 
 ```sh
@@ -118,7 +118,7 @@ python3 compiler/openjdk_local.py java -Djava.awt.headless=true \
 
 현재는 실행할 수 없다. 저장되어 있는 ARM64 OpenJDK 25의 ولاړ_ارزښت 검사 결과는
 [arm64-runtime.json](build/openjdk-port/arm64-runtime.json)에 있다.
-검사 도구는 실행 파일을 **실행하지 않고** ELF와 동적 기호·모듈을 읽는다.
+검사 도구는 실행 파일을 **실행하지 않고** ELF와 동적 سمبول·모듈을 읽는다.
 
 ```sh
 python3 compiler/openjdk_probe.py \
@@ -135,14 +135,14 @@ ELF 호환성 검사는 실제 نوغی_ارزښت 로더의 모든 검증을 �
 | 실행기 | `/lib/ld-musl-aarch64.so.1` 필요 | PT_INTERP/PT_DYNAMIC/PT_TLS 거부 |
 | 네이티브 VM | pthread, mmap/mprotect, signal, dlopen 등 호출 | 일부 دوتنه·루프백·GUI SVC와 협력식 세션 |
 | 메모리 | VM·GC·پاړکى_ارزښت·코드 캐시의 동적 پته 공간 | کارن 영역 16 MiB, جوړول_انځور 영역 12 MiB |
-| دوتنه | 큰 `lib/modules`, 공유 کتابتون 및 اومتوک | RAM دوتنه 하나당 16 KiB, 영속 저장 없음 |
+| دوتنه | 큰 `lib/modules`, 공유 کتابتون 및 اومتوک | RAM دوتنه 하나당 16 KiB, 영속 خوندي_کړئ 없음 |
 | Java پاړکى_ارزښت | OpenJDK 25 class 버전 69 | 자체 JVM은 class 45…52 부분집합 |
 | Swing | OpenJDK AWT/Java2D/JNI·ليکبڼه_ارزښت·کړکۍ 시스템 | 별도로 구현한 Swing API 부분집합 |
 
 실제 ARM64 이미지의 `libjvm.so`는 19,708,720바이트, `lib/modules`는
 146,199,951바이트다. 커널의 현재 제한은
-[ELF 로더](../platforms/rpi4-native/기계/کارن.c),
-[پته 공간 정의](../platforms/rpi4-native/기계/کارن.h),
+[ELF 로더](../platforms/rpi4-native/ماشين/کارن.c),
+[پته 공간 정의](../platforms/rpi4-native/ماشين/کارن.h),
 [RAM دوتنه 구현](../platforms/rpi4-native/سرچينه/기억파일.java),
 [کارن ABI](../platforms/rpi4-native/USER-ABI.md)에서 확인할 수 있다.
 큰 내장 프로그램을 커널에 묶는 기존 경로는 RAM دوتنه 업로드 제한을 피하지만,
@@ -166,7 +166,7 @@ OpenJDK의 네이티브 VM도 چليز_غونډال ABI를 갖춘 کارن 프�
    원자 چلښت_ارزښت·메모리 اڼن_اوډون_ارزښت·중단/깨우기, 신호/예외 문맥과 가드 페이지를 제공한다.
    현재 vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 کتابتون·TLS 또는 이식에 맞는 ولاړ_ارزښت نښلېدل,
-   JVM 네이티브 기호 해결, 영속 دوتنه 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
+   JVM 네이티브 سمبول 해결, 영속 دوتنه 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
 4. **HotSpot OS 포트**: جوړول_غونډال 시스템과 `src/hotspot/os`, `os_cpu`에 자체 OS/AArch64 경계를
    구현한다. 기존 AArch64 بولۍ 생성기는 재사용할 수 있지만 OS 종속부를 구현해야 한다.
    첫 실행 목표는 `java -Xint -version`과 작은 HelloWorld다.

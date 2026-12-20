@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 자체 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 ઈનપુટ·RAM 되돌림을 자체 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -69,8 +69,8 @@ def ચલાવો_2():
     હાર્ડવેર_લૉગ = json.loads((સંગ્રહ_પાથ/'micropython-bisect==3.3.3.json').read_text())
     assert હાર્ડવેર_લૉગ['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for નામ, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
-            ('jkoros-space', {'space%d.py' % 수: 'મૂલ્ય=1\n' for 수 in range(4)}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .ગણના import વત્તા\n', '검증꾸러미/ગણના.py': 'def વત્તા(가,나):\n return 가+나\n'}),
+            ('jkoros-space', {'space%d.py' % નંબર: 'મૂલ્ય=1\n' for નંબર in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         ડેટા = 시험휠(નામ, 파일들)
         (સંગ્રહ_પાથ/(નામ+'==1.0.archive')).write_bytes(ડેટા)
@@ -113,17 +113,17 @@ def ચલાવો_2():
     try:
         기다리기()
         અમલ_કરો_આદેશ('pip --help', 'MicroPython સ્રોત_ટ્રી 설치기')
-        અપલોડ_કરો_ફાઇલો('오류시험.py', (પ્રોજેક્ટ_રૂટ/'시험/파이썬/한국어오류시험.py').read_bytes())
+        અપલોડ_કરો_ફાઇલો('오류시험.py', (પ્રોજેક્ટ_રૂટ/'시험/પાયથોન/한국어오류시험.py').read_bytes())
         અમલ_કરો_આદેશ('python 오류시험.py', 'ગુજરાતી ફાઈલ 예외 ચકાસવું')
         અમલ_કરો_આદેશ('pip install micropython-bisect==3.3.3 --port '+str(પોર્ટ_નંબર), 'સ્થાપિત_કરો_મૂલ્ય 완료: micropython-bisect 3.3.3')
         અમલ_કરો_આદેશ('python -c \'from bisect import insort as 순서대로넣기; મૂલ્ય=[1,5]; 순서대로넣기(મૂલ્ય,3); print(મૂલ્ય)\'', '[1, 3, 5]')
         અમલ_કરો_આદેશ('python -m pip list', 'micropython-bisect 3.3.3')
         અમલ_કરો_આદેશ('pip install micropython-bisect==3.3.3 --port '+str(પોર્ટ_નંબર), '이미 설치됨:')
         અમલ_કરો_આદેશ('pip install jkoros-fixture==1.0 --port '+str(પોર્ટ_નંબર), 'સ્થાપિત_કરો_મૂલ્ય 완료: jkoros-fixture')
-        અમલ_કરો_આદેશ('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        અમલ_કરો_આદેશ('python -c \'from 검증꾸러미 import વત્તા; print(વત્તા(20,22))\'', '\n42\n')
         અમલ_કરો_આદેશ('pip install jkoros-syntax==1.0 --port '+str(પોર્ટ_નંબર), 'બન્ડલ ભૂલ:', 1)
         અમલ_કરો_આદેશ('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 ભૂલ 보존")\'', '구문 ભૂલ 보존')
-        અપલોડ_કરો_ફાઇલો('공간시험.py', (પ્રોજેક્ટ_રૂટ/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        અપલોડ_કરો_ફાઇલો('공간시험.py', (પ્રોજેક્ટ_રૂટ/'시험/પાયથોન/꾸러미공간시험.py').read_bytes())
         અમલ_કરો_આદેશ('python 공간시험.py '+str(પોર્ટ_નંબર), 'બન્ડલ 공간 부족 되돌림 ચકાસવું')
         અમલ_કરો_આદેશ('pip uninstall jkoros-fixture', 'કાઢી_નાંખો_પ્રવેશ 완료: jkoros-fixture')
         અમલ_કરો_આદેશ('pip uninstall micropython-bisect', 'કાઢી_નાંખો_પ્રવેશ 완료: micropython-bisect')

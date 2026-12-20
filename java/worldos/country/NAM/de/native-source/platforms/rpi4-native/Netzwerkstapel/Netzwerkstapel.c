@@ -309,3 +309,20 @@ int rückmeldungPrüfungLesen(unsigned eintragWert) {
     netzwerkUntersuchen();
     return eintragWert == 0 ? rückmeldungStatuswert : eintragWert == 1 ? (int)rückmeldungZeit : eintragWert == 2 ? (int)rückmeldungFolge : -22;
 }
+
+extern __typeof__(datagrammEmpfangen) net_recvfrom __attribute__((alias("datagrammEmpfangen")));
+extern __typeof__(datagrammSenden) net_sendto __attribute__((alias("datagrammSenden")));
+extern __typeof__(gegenstellePortNummer) net_peer_port __attribute__((alias("gegenstellePortNummer")));
+extern __typeof__(netzAnnehmen) net_accept __attribute__((alias("netzAnnehmen")));
+extern __typeof__(netzGegenstelleAdresse) net_peer_address __attribute__((alias("netzGegenstelleAdresse")));
+extern __typeof__(netzLauschen) net_listen __attribute__((alias("netzLauschen")));
+extern __typeof__(netzLesen) net_read __attribute__((alias("netzLesen")));
+extern __typeof__(netzSchreiben) net_write __attribute__((alias("netzSchreiben")));
+extern __typeof__(netzVerbinden) net_connect __attribute__((alias("netzVerbinden")));
+extern __typeof__(netzZuordnen) net_bind __attribute__((alias("netzZuordnen")));
+extern __typeof__(netzbuchseEndpunktErstellen) net_socket __attribute__((alias("netzbuchseEndpunktErstellen")));
+extern __typeof__(netzwerkPortNummer) net_port __attribute__((alias("netzwerkPortNummer")));
+extern __typeof__(netzwerkSchließen) net_close __attribute__((alias("netzwerkSchließen")));
+extern __typeof__(netzwerkUntersuchen) network_poll __attribute__((alias("netzwerkUntersuchen")));
+extern __typeof__(netzwerkVorbereiten) network_init __attribute__((alias("netzwerkVorbereiten")));
+extern __typeof__(wiederverwendenNetzbuchseAdresse) net_reuse __attribute__((alias("wiederverwendenNetzbuchseAdresse")));

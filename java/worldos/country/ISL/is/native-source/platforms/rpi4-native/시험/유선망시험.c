@@ -23,8 +23,8 @@ int bretti_vél_slóð(unsigned char *slóð){const unsigned char VALUE[]={2,1,2
 void netif_set_link_up(struct netif *tæki_VALUE){tæki_VALUE->flags|=NETIF_FLAG_LINK_UP;}
 void netif_set_link_down(struct netif *tæki_VALUE){tæki_VALUE->flags&=~NETIF_FLAG_LINK_UP;}
 err_t etharp_output(struct netif *tæki_VALUE,struct pbuf *전문,const ip4_addr_t *slóð){(void)tæki_VALUE;(void)전문;(void)slóð;return ERR_OK;}
-struct pbuf *pbuf_alloc(pbuf_layer lag_INDEX,u16_t númer,pbuf_type 종류){
-    (void)lag_INDEX;(void)종류;struct pbuf *gögn=calloc(1,sizeof(*gögn)+númer);assert(gögn);gögn->payload=gögn+1;gögn->len=gögn->tot_len=númer;return gögn;
+struct pbuf *pbuf_alloc(pbuf_layer lag_INDEX,u16_t númer,pbuf_type stíll){
+    (void)lag_INDEX;(void)stíll;struct pbuf *gögn=calloc(1,sizeof(*gögn)+númer);assert(gögn);gögn->payload=gögn+1;gögn->len=gögn->tot_len=númer;return gögn;
 }
 u8_t pbuf_free(struct pbuf *gögn){free(gögn);return 1;}
 err_t pbuf_take(struct pbuf *gögn,const void *원본,u16_t númer){assert(númer<=gögn->len);memcpy(gögn->payload,원본,númer);return ERR_OK;}
@@ -38,7 +38,7 @@ int main(void){
     assert(Undirbúa_vírað_Net(&tæki_VALUE)==ERR_OK);assert(vírað_VALUE.물리주소==1);
     assert(유선저장기(GENET_RX_DMA_CTRL)==0x20001&&유선저장기(GENET_TX_DMA_CTRL)==0x20001);
     assert(유선저장기(0x80c)==0x02010203&&유선저장기(0x810)==0x0405);
-    유선망살피기(&tæki_VALUE);assert(netif_is_link_up(&tæki_VALUE));assert(vírað_VALUE.속도==1000);
+    유선망살피기(&tæki_VALUE);assert(netif_is_link_up(&tæki_VALUE));assert(vírað_VALUE.ferð==1000);
     vírað_VALUE.생산=vírað_VALUE.nota_VALUE=65534;유선저장기(GENET_TX_DMA_CONS_INDEX(16))=65534;
     struct pbuf *전문=pbuf_alloc(PBUF_RAW,40,PBUF_RAM);memset(전문->payload,0x42,40);
     for(unsigned 순번=0;순번<3;순번++){assert(전문보내기(&tæki_VALUE,전문)==ERR_OK);유선저장기(GENET_TX_DMA_CONS_INDEX(16))=vírað_VALUE.생산;}
@@ -52,3 +52,5 @@ int main(void){
     물리작동=0;assert(물리전송(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));

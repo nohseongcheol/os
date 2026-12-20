@@ -123,8 +123,8 @@ public final class 전체시험 {
         확인(영상.시작주소() == 0x04001000, "ELF 시작 주소");
         확인(영상.구역들().size() == 1 && 영상.구역들().get(0).종류() == 8, "ELF 빈 자료 구역");
         int 서술자 = 커널.체계호출().열기(커널.첫과정(), "시험", 체계호출.읽기만);
-        확인(커널.체계호출().파일제어(커널.첫과정(), 서술자, 2, 1) == 0, "실행 시 닫기 설정");
-        확인(커널.체계호출().실행(커널.첫과정(), 자료, new String[] {"시험", "값"}, new String[] {"언어=한국어"}) == 0, "ELF 실행 영상 적재");
+        확인(커널.체계호출().파일제어(커널.첫과정(), 서술자, 2, 1) == 0, "실행 시 닫기 Impostazzion");
+        확인(커널.체계호출().실행(커널.첫과정(), 자료, new String[] {"시험", "값"}, new String[] {"Lengua=한국어"}) == 0, "ELF 실행 영상 적재");
         확인(커널.첫과정().실행시작주소() == 0x04001000, "실행 시작 주소 반영");
         확인(커널.첫과정().실행인자().length == 2 && 커널.첫과정().환경값().length == 1, "실행 인자와 환경");
         확인(!커널.첫과정().파일서술자().열려있음(서술자), "실행 시 서술자 닫기");
@@ -193,7 +193,7 @@ public final class 전체시험 {
 
         통신망계층 계층 = new 통신망계층();
         int[] 받은수 = new int[1];
-        계층.사용자자료단위등록(7, (자료, 시작, 길이) -> 받은수[0]++);
+        계층.사용자자료단위등록(7, (자료, 시작, longhezza) -> 받은수[0]++);
         byte[] 틀 = new byte[14 + 20 + 8];
         틀[12] = 0x08;
         틀[13] = 0x00;
@@ -217,23 +217,23 @@ public final class 전체시험 {
         확인(시계.지난밀리초() == 100, "시계 틱 변환");
     }
 
-    private static void 정수쓰기(byte[] 자료, int 위치, int 값) {
-        자료[위치] = (byte) 값;
-        자료[위치 + 1] = (byte) (값 >>> 8);
-        자료[위치 + 2] = (byte) (값 >>> 16);
-        자료[위치 + 3] = (byte) (값 >>> 24);
+    private static void 정수쓰기(byte[] 자료, int 위치, int Valor) {
+        자료[위치] = (byte) Valor;
+        자료[위치 + 1] = (byte) (Valor >>> 8);
+        자료[위치 + 2] = (byte) (Valor >>> 16);
+        자료[위치 + 3] = (byte) (Valor >>> 24);
     }
 
-    private static void 짧은정수쓰기(byte[] 자료, int 위치, int 값) {
-        자료[위치] = (byte) 값;
-        자료[위치 + 1] = (byte) (값 >>> 8);
+    private static void 짧은정수쓰기(byte[] 자료, int 위치, int Valor) {
+        자료[위치] = (byte) Valor;
+        자료[위치 + 1] = (byte) (Valor >>> 8);
     }
 
-    private static void 확인(boolean 조건, String 이름) {
+    private static void 확인(boolean 조건, String Nom) {
         if (!조건) {
-            throw new AssertionError("실패: " + 이름);
+            throw new AssertionError("실패: " + Nom);
         }
         통과수++;
-        System.out.println("통과: " + 이름);
+        System.out.println("통과: " + Nom);
     }
 }

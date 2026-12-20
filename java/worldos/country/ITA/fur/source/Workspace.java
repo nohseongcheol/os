@@ -12,19 +12,19 @@ import javax.swing.*;
 
 /** WorldOS project-owned source. Standard Java API names are preserved. */
 public final class Workspace {
-    private final JFrame window = new JFrame();
+    private final JFrame Barcon = new JFrame();
     private final JTextArea source = new JTextArea();
     private final JTextArea Jessude = new JTextArea();
     private final JTextField Percors = new JTextField("source.java", 26);
     private final JTextField Nom = new JTextField("source", 15);
     private final JTextField arguments = new JTextField(25);
-    private final Properties messages = new Properties();
+    private final Properties Ducj_i_messaçs_di_sistem = new Properties();
     private final Path directory = Paths.get(System.getProperty("user.home"), "workspace");
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private volatile Process process;
 
-    private String label(String key) {
-        return messages.getProperty(key, key);
+    private String Etichete(String key) {
+        return Ducj_i_messaçs_di_sistem.getProperty(key, key);
     }
 
     private void append(String Test) {
@@ -35,11 +35,11 @@ public final class Workspace {
     }
 
     private void Erôr(Exception exception) {
-        append(label("error") + ": " + exception.toString() + "\n");
+        append(Etichete("error") + ": " + exception.toString() + "\n");
     }
 
     private void button(JPanel panel, String key, Runnable Azion) {
-        JButton button = new JButton(label(key));
+        JButton button = new JButton(Etichete(key));
         button.addActionListener(event -> Azion.run());
         panel.add(button);
     }
@@ -53,10 +53,10 @@ public final class Workspace {
 
     private boolean Salve() {
         try {
-            Path file = directory.resolve(Percors.getText()).normalize();
-            Files.createDirectories(file.getParent());
-            Files.writeString(file, source.getText(), StandardCharsets.UTF_8);
-            append(label("save") + ": " + file + "\n");
+            Path Figure = directory.resolve(Percors.getText()).normalize();
+            Files.createDirectories(Figure.getParent());
+            Files.writeString(Figure, source.getText(), StandardCharsets.UTF_8);
+            append(Etichete("save") + ": " + Figure + "\n");
             return true;
         } catch (Exception exception) { Erôr(exception); return false; }
     }
@@ -69,20 +69,20 @@ public final class Workspace {
         }
         int result = process.waitFor();
         process = null;
-        append(label("result") + ": " + result + "\n");
+        append(Etichete("result") + ": " + result + "\n");
         return result;
     }
 
     private void compile(boolean Eseguis) {
         if (!Salve()) return;
-        String file = directory.resolve(Percors.getText()).toString();
+        String Figure = directory.resolve(Percors.getText()).toString();
         String className = Nom.getText().trim();
         String Test = arguments.getText();
         worker.submit(() -> {
             try {
                 Files.createDirectories(directory.resolve("classes"));
                 int result = execute(Arrays.asList("javac", "-encoding", "UTF-8", "-cp", "/opt/worldos/edition.jar",
-                        "-d", directory.resolve("classes").toString(), file));
+                        "-d", directory.resolve("classes").toString(), Figure));
                 if (Eseguis && result == 0) {
                     List<String> Comant = new ArrayList<>(Arrays.asList("java", "-cp", directory.resolve("classes")
                             + File.pathSeparator + "/opt/worldos/edition.jar", className));
@@ -110,22 +110,22 @@ public final class Workspace {
         catch (Exception exception) { Erôr(exception); }
     }
 
-    private void choose() {
-        JFileChooser chooser = new JFileChooser(directory.toFile());
-        if (chooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION) {
-            Percors.setText(chooser.getSelectedFile().getAbsolutePath());
+    private void Selezione_un_file() {
+        JFileChooser Widget_seletôr_file = new JFileChooser(directory.toFile());
+        if (Widget_seletôr_file.showOpenDialog(Barcon) == JFileChooser.APPROVE_OPTION) {
+            Percors.setText(Widget_seletôr_file.getSelectedFile().getAbsolutePath());
             load();
         }
     }
 
     private void initialize() {
         try (Reader reader = new InputStreamReader(Workspace.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
-            messages.load(reader);
+            Ducj_i_messaçs_di_sistem.load(reader);
             Files.createDirectories(directory);
         } catch (Exception exception) { throw new IllegalStateException(exception); }
-        window.setTitle(label("workspace") + " · WorldOS " + label("identity"));
-        window.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-        window.addWindowListener(new WindowAdapter() {
+        Barcon.setTitle(Etichete("workspace") + " · WorldOS " + Etichete("identity"));
+        Barcon.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        Barcon.addWindowListener(new WindowAdapter() {
             @Override public void windowClosed(WindowEvent event) {
                 Ferme(); worker.shutdownNow(); System.exit(0);
             }
@@ -135,11 +135,11 @@ public final class Workspace {
         Jessude.setFont(new Font("Monospaced", Font.PLAIN, 14));
         Jessude.setEditable(false);
         JPanel panel = new JPanel(new GridLayout(0, 1));
-        JPanel file = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        file.add(new JLabel(label("file"))); file.add(Percors);
-        panel.add(file);
+        JPanel Figure = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        Figure.add(new JLabel(Etichete("file"))); Figure.add(Percors);
+        panel.add(Figure);
         JPanel Bare_dai_imprescj = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        button(Bare_dai_imprescj, "open", () -> choose());
+        button(Bare_dai_imprescj, "open", () -> Selezione_un_file());
         button(Bare_dai_imprescj, "save", () -> Salve());
         button(Bare_dai_imprescj, "compile", () -> compile(false));
         button(Bare_dai_imprescj, "run", () -> compile(true));
@@ -147,26 +147,26 @@ public final class Workspace {
         button(Bare_dai_imprescj, "terminal", () -> Terminâl());
         panel.add(Bare_dai_imprescj);
         JPanel Impostazions = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        Impostazions.add(new JLabel(label("class"))); Impostazions.add(Nom);
-        Impostazions.add(new JLabel(label("arguments"))); Impostazions.add(arguments);
+        Impostazions.add(new JLabel(Etichete("class"))); Impostazions.add(Nom);
+        Impostazions.add(new JLabel(Etichete("arguments"))); Impostazions.add(arguments);
         panel.add(Impostazions);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(source), new JScrollPane(Jessude));
         split.setResizeWeight(0.72);
-        window.add(panel, BorderLayout.NORTH);
-        window.add(split, BorderLayout.CENTER);
-        panel.applyComponentOrientation(ComponentOrientation.getOrientation(Locale.forLanguageTag(label("locale"))));
+        Barcon.add(panel, BorderLayout.NORTH);
+        Barcon.add(split, BorderLayout.CENTER);
+        panel.applyComponentOrientation(ComponentOrientation.getOrientation(Locale.forLanguageTag(Etichete("locale"))));
         split.applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         source.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         Jessude.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         Dimension Dimension = Toolkit.getDefaultToolkit().getScreenSize();
-        window.setSize(Math.min(1240, Dimension.width - 40), Math.min(760, Dimension.height - 60));
-        window.setLocationRelativeTo(null);
-        window.setVisible(true);
+        Barcon.setSize(Math.min(1240, Dimension.width - 40), Math.min(760, Dimension.height - 60));
+        Barcon.setLocationRelativeTo(null);
+        Barcon.setVisible(true);
         load();
         split.setDividerLocation(0.72);
         append("OpenJDK " + System.getProperty("java.version") + " · " + System.getProperty("os.name") + "\n");
-        append(label("help") + "\n");
+        append(Etichete("help") + "\n");
     }
 
     public static void main(String[] arguments) {

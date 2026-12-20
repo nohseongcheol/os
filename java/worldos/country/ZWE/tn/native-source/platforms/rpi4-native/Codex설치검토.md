@@ -55,9 +55,9 @@ SSH/VNC를 위한 khoututseno_Boleng 라이브러리를 넣은 상태도 HTTPS �
 ## 단계별 완료 기준
 
 - 직접 이식: `--version` dirisa → 인증/HTTPS → faele 읽기·수정 → ngwana_Boleng Taelo diragatsa_Taelo →
-  Tirisano 입력/스트리밍 → tetla_Boleng 제한·khansela_tiro → 재부팅 후 Diseting/세션 보존을 각각 tota_tshedimosetso 게스트에서 확인한다.
-- pinagare Golaganya: 게스트에서 요청 입력 → pinagare Codex Thulaganyo_Boleng_tsenyo → 게스트 faele fetola_Boleng netefatsa →
-  게스트 javac/cc diragatsa_Taelo → 결과 표시를 처음부터 끝까지 검증한다.
+  Tirisano Tsenya/스트리밍 → tetla_Boleng 제한·khansela_tiro → 재부팅 후 Diseting/세션 보존을 각각 tota_tshedimosetso 게스트에서 확인한다.
+- pinagare Golaganya: 게스트에서 요청 Tsenya → pinagare Codex Thulaganyo_Boleng_tsenyo → 게스트 faele fetola_Boleng netefatsa →
+  게스트 javac/cc diragatsa_Taelo → botso 표시를 처음부터 끝까지 검증한다.
 - COSL 상업 조건을 유지하려면 새로 도입하는 런타임/통신 라이브러리의 라이선스와
   Codex 배포 버전의 제3자 고지를 검토한다. 외부 구성요소를 일괄 COSL로 재라이선스하지 않는다.
 
@@ -68,5 +68,5 @@ SSH/VNC를 위한 khoututseno_Boleng 라이브러리를 넣은 상태도 HTTPS �
 - [샌드박스](https://learn.chatgpt.com/docs/sandboxing): 운영체제별 집행 mokgwa_mokgwa, Linux의 bubblewrap 및 modirisi 네임스페이스 요구 사항.
 - [공개 구성요소](https://learn.chatgpt.com/docs/open-source): CLI/SDK/app-server의 공개 Motswedi_sebopego_sa_tshedimosetso 위치와 비공개 구성요소 sekgaoganyi_Boleng.
 
-공식 문서에는 jkoros를 Thuso_Boleng 대상으로 명시한 내용이 없다. 위 구현 tsela·개발 순서는
+공식 문서에는 jkoros를 Thuso_Boleng 대상으로 명시한 내용이 없다. Godimo 구현 tsela·개발 순서는
 ga_jaana_selwana 소스와 요구 기능을 대조한 기술적 판단이다.

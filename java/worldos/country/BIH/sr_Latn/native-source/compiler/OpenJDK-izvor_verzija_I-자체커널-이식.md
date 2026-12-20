@@ -40,7 +40,7 @@ izvor_stablo·verzija_sistem·부트 JDK 경로에 공백을 허용하지 않는
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI biblioteka
-- `jkoros-openjdk-build.json`: faza_VALUE·komanda·izvor_stablo 식별 heš_Datoteka·성공/otkazivanje_VALUE·ABI 검사
+- `jkoros-openjdk-build.json`: faza_VALUE·komanda·izvor_stablo 식별 heš_Datoteka·Uspeh/otkazivanje_VALUE·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 LOG_VALUE
 
 실패하면 Izađi_program 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -82,7 +82,7 @@ java·libjvm 해시가 일치하는지도 확인한 결과다.
 [Izvrši_komanda 시험](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 Izvrši_komanda 시험은 새로 빌드한 java/javac로 한글 izvor_stablo, long/double, UTF-8 Datoteka,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 stvarni_podaci JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 stvarni_podaci JFrame Ekran 시험을 뜻하지 않는다.
 Linux에서 한 시험이 자체 jezgro_VALUE 시험으로 바뀌는 것은 아니다.
 
 ```sh
@@ -91,7 +91,7 @@ python3 compiler/test_openjdk_image.py \
 ```
 
 aktuelno_stavka 별도 환경에서 만든 JDK는 **Linux x86_64 musl용**이다. 일반 glibc 호스트에서
-경로만 지정해 실행할 수 없으며, 준비한 musl 환경 또는 일치하는 Linux 환경이 필요하다.
+경로만 지정해 실행할 수 없으며, 준비한 musl Okruženje 또는 일치하는 Linux 환경이 필요하다.
 Raspberry Pi용 ARM64 산출물이라고 표시하지 않는다.
 
 준비된 이 작업 공간에서는 Dalje_stavka 단축 명령으로 같은 musl 환경을 사용한다.
@@ -116,7 +116,7 @@ python3 compiler/openjdk_local.py java -Djava.awt.headless=true \
 
 ## 기존 ARM64 OpenJDK를 자체 커널에 복사할 수 있는가
 
-현재는 실행할 수 없다. 저장되어 있는 ARM64 OpenJDK 25의 정적 검사 결과는
+현재는 실행할 수 없다. 저장되어 있는 ARM64 OpenJDK 25의 Statično 검사 결과는
 [arm64-runtime.json](build/openjdk-port/arm64-runtime.json)에 있다.
 검사 도구는 Izvrši_komanda 파일을 **실행하지 않고** ELF와 동적 simbol·모듈을 읽는다.
 
@@ -165,7 +165,7 @@ OpenJDK의 네이티브 VM도 operativni_sistem ABI를 갖춘 korisnik 프로그
 2. **stvarni_podaci 네이티브 스레드와 sinhronizovati**: pthread에 대응하는 스케줄링·TLS·뮤텍스·stanje promenljiva_VALUE,
    원자 operacija_VALUE·Memorija_podaci poručiti_VALUE·중단/깨우기, 신호/izuzetak 문맥과 가드 페이지를 제공한다.
    aktuelno_stavka vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
-3. **로더와 런타임 수명**: ELF 재배치·공유 biblioteka·TLS 또는 이식에 맞는 정적 veze,
+3. **로더와 런타임 수명**: ELF 재배치·공유 biblioteka·TLS 또는 이식에 맞는 Statično veze,
    JVM 네이티브 simbol 해결, 영속 Datoteka 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
 4. **HotSpot OS 포트**: verzija_sistem 시스템과 `src/hotspot/os`, `os_cpu`에 자체 OS/AArch64 경계를
    구현한다. 기존 AArch64 komanda 생성기는 재사용할 수 있지만 OS 종속부를 구현해야 한다.

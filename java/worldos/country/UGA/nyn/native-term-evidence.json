@@ -38,5 +38,124 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Ebi_kukwataho",
+      "파일": "Fayiro",
+      "도구": "Ebikoreso",
+      "취소": "Shazamu",
+      "값": "Omuhendo",
+      "암호": "Akamanyiso",
+      "단어": "ekigambo",
+      "test_낱말": "test_ekigambo",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Omuhendo",
+      "mw/redirect-value",
+      {
+        "entry_language_code": "nyn",
+        "form": "*mʊ̀pendo",
+        "language": "bnt-pro",
+        "relation": "inherited"
+      }
+    ],
+    "단어": [
+      "ekigambo",
+      "wikt-native/Nyankole",
+      {
+        "entry_language": "Nyankole",
+        "form": "*kɪ̀gàmbò",
+        "language": "bnt-pro",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "Ebikoreso",
+      "mw/toolbox"
+    ],
+    "암호": [
+      "Akamanyiso",
+      "mw/userlogin-yourpassword"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Nyankole/ekigambo": {
+      "url": "https://en.wiktionary.org/wiki/ekigambo#Nyankole",
+      "language": "nyn"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ekigambo",
+      "subject_role": "단어",
+      "attestation": [
+        "ekigambo",
+        "wikt-native/Nyankole",
+        {
+          "entry_language": "Nyankole",
+          "form": "*kɪ̀gàmbò",
+          "language": "bnt-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Nyankole/ekigambo": {
+          "url": "https://en.wiktionary.org/wiki/ekigambo#Nyankole",
+          "language": "nyn"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

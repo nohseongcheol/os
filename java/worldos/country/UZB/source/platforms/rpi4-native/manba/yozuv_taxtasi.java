@@ -1,19 +1,19 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** ARM64 기계 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
+/** ARM64 mashina 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class yozuv_taxtasi {
     public static native int 표시화소읽기(int 가로, int Vertikal_holat);
-    public static native void yozmoq_ekran_piksel(int 가로, int Vertikal_holat, int 색);
-    public static native int soyalashtirish(int 종류, int Amal);
+    public static native void yozmoq_ekran_piksel(int 가로, int Vertikal_holat, int rang);
+    public static native int soyalashtirish(int jins, int Amal);
     public static native void to_xtatmoq_masofaviy_buyruq(int holat_VALUE_e10195a1);
     public static native void masofaviy_bir_daqiqa(int holat_VALUE_e10195a1);
     public static native void 직렬쓰기(int VALUE);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int millisoniya();
     public static native int CPU_ruxsat_daraja();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int Vertikal_holat, int 색);
+    public static native void 화면점(int 가로, int Vertikal_holat, int rang);
     public static native void YIELD_CPU();
     public static native int Yaratish_vazifa(int INDEX);
     public static native int vazifa_holat(int INDEX);

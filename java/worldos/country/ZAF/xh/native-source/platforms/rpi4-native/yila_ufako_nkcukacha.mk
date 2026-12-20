@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) Izixhobo/개발꾸러미내보내기.py
 
-.PHONY: 모두 yakha_inkqubo ukwenza_umyalelo 시험 통신 idesktophu_bona umfanekiso_ixabiso 개발꾸러미
+.PHONY: 모두 yakha_inkqubo ukwenza_umyalelo 시험 Unxibelelwano idesktophu_bona umfanekiso_ixabiso 개발꾸러미
 모두: all
 yakha_inkqubo: build
 ukwenza_umyalelo: run
 시험: test
-통신: network
+Unxibelelwano: network
 idesktophu_bona: desktop
 umfanekiso_ixabiso: image
 개발꾸러미: sdk

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""자체 커널의 blaosc, 프로세스 I_O, Unicode GUI 터미널을 iarbhír_sonraí raspi4b에서 시험."""
+"""자체 커널의 blaosc, 프로세스 I_O, Unicode GUI 터미널을 iarbhír_sonraí raspi4b에서 Tástálacha."""
 import hashlib
 import json
 from pathlib import Path
@@ -72,11 +72,11 @@ def Rith_2():
             blaosc('echo recovered | wc -c','10\n')
             blaosc("python -c 'import jkoros; print(jkoros.read("+'"/작업/clár_f5044b9b.txt"'+"))'",'456','exit 0')
             blaosc('cd /; javac Hello.java','Compiled:','exit 0')
-            blaosc('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Comhad('/작업/자바.txt')
+            blaosc('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Comhad('/작업/Java.txt')
             blaosc('cd 작업; echo "echo script > 실행결과" > Ordú.sh; echo "false || echo recovered >> 실행결과" >> Ordú.sh; sh Ordú.sh')
             assert Comhad('실행결과')==b'script\nrecovered\n'
             blaosc('rm 실행결과; echo "exit 7" > scoir_clár.sh; sh scoir_clár.sh; echo $?','7\n')
-            blaosc('rm scoir_clár.sh Ordú.sh clár_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            blaosc('rm scoir_clár.sh Ordú.sh clár_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             bailíochtú_tuairisc['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             blaosc('echo history-proof','history-proof')
             tomhas=seol(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert tomhas.count('history-proof')>=2, tomhas

@@ -34,7 +34,7 @@ def ئىجرا_قىل_2():
             기다리기(b'jkoros-native> ',0)
             قاپ('terminal');تۇتقۇچ_ھادىسە(.3)
             قاپ('mkdir first; cd first; export NAME=one')
-            ئەۋەتمەك('vi 첫째.py\n'.encode(),b'NORMAL')
+            ئەۋەتمەك('vi بىرىنچى.py\n'.encode(),b'NORMAL')
             ئەۋەتمەك('i값 = 21\nprint(قىممىتى * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             تاماملىماق_ئاغما=time.monotonic()+3
@@ -42,22 +42,22 @@ def ئىجرا_قىل_2():
             ئەۋەتمەك(قىسقا_يول_قىممىتى(1),b'TERMINAL FOCUS 2');تۇتقۇچ_ھادىسە(.2)
             assert b'/\r\n' in قاپ('pwd')
             قاپ('export NAME=two')
-            ئەۋەتمەك('vi 둘째.txt\n'.encode(),b'NORMAL')
+            ئەۋەتمەك('vi ئىككىنچى.txt\n'.encode(),b'NORMAL')
             ئەۋەتمەك('i두 번째 كۆزنەك\n'.encode(),b'INSERT')
             ئەۋەتمەك(چەكمەك_كۇنۇپكا(180,12),b'TERMINAL FOCUS 1');تۇتقۇچ_ھادىسە(.2)
             بۇيرۇق_ھالەت();ئەۋەتمەك(b':wq\r')
             assert b'one:/first' in قاپ('echo "$NAME:$PWD"')
-            assert 'قىممىتى = 21\r\nprint(قىممىتى * 2)'.encode() in قاپ('cat 첫째.py')
-            ئۆلچەم=قاپ('python 첫째.py');assert b'42\r\n' in ئۆلچەم,ئۆلچەم
+            assert 'قىممىتى = 21\r\nprint(قىممىتى * 2)'.encode() in قاپ('cat بىرىنچى.py')
+            ئۆلچەم=قاپ('python بىرىنچى.py');assert b'42\r\n' in ئۆلچەم,ئۆلچەم
             # Close the first shell with its actual title-bar X; second editor resumes.
             ئەۋەتمەك(چەكمەك_كۇنۇپكا(560,63),b'TERMINAL FOCUS 2');تۇتقۇچ_ھادىسە(.2)
             بۇيرۇق_ھالەت();ئەۋەتمەك(b':wq\r')
             assert b'two:/' in قاپ('echo "$NAME:$PWD"')
-            assert '두 번째 كۆزنەك'.encode() in قاپ('cat 둘째.txt')
+            assert '두 번째 كۆزنەك'.encode() in قاپ('cat ئىككىنچى.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            ئەۋەتمەك('vi 둘째.txt\n'.encode(),b'NORMAL');ئەۋەتمەك(b'xu',b'NORMAL')
+            ئەۋەتمەك('vi ئىككىنچى.txt\n'.encode(),b'NORMAL');ئەۋەتمەك(b'xu',b'NORMAL')
             ئەۋەتمەك(b'iX',b'INSERT');بۇيرۇق_ھالەت();ئەۋەتمەك(b':q\r',b'Unsaved')
-            ئەۋەتمەك(b':q!\r');assert '두 번째 كۆزنەك'.encode() in قاپ('cat 둘째.txt')
+            ئەۋەتمەك(b':q!\r');assert '두 번째 كۆزنەك'.encode() in قاپ('cat ئىككىنچى.txt')
             ئەۋەتمەك(قىسقا_يول_قىممىتى(1),b'TERMINAL FOCUS 1');تۇتقۇچ_ھادىسە(.2)
             ئەۋەتمەك(قىسقا_يول_قىممىتى(1),b'TERMINAL FOCUS 3');تۇتقۇچ_ھادىسە(.2)
             ئەۋەتمەك(قىسقا_يول_قىممىتى(1),b'TERMINAL FOCUS 4');تۇتقۇچ_ھادىسە(.2)

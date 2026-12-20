@@ -35,7 +35,7 @@ def whakahaere():
     momotuhi_raraunga = (whakaatu_pūtake / 'vendor/terminal-font.bin').read_bytes()
     if len(momotuhi_raraunga) != 65616 * 32 or hashlib.sha256(momotuhi_raraunga).hexdigest() != momotuhi_mōhiohio['sha256']:
         raise SystemExit('Tauranga momotuhi_uara rahi/SHA256 불일치')
-    kaweake_ripanga = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.입력', 'java_task': 'kākano.작업', 'jfs_path_start': 'Pūmahara_Ngā_Kōnae.ara_Start',
+    kaweake_ripanga = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.huaputa', 'jshell_input': '셸입출력.kōkuhunga', 'java_task': 'kākano.작업', 'jfs_path_start': 'Pūmahara_Ngā_Kōnae.ara_Start',
                'jfs_path_byte': 'Pūmahara_Ngā_Kōnae.ara_paita', 'jfs_open': 'Pūmahara_Ngā_Kōnae.Huaki',
                'jfs_read': 'Pūmahara_Ngā_Kōnae.Pānuitia', 'jfs_write': 'Pūmahara_Ngā_Kōnae.Tuhia',
                'jfs_seek': 'Pūmahara_Ngā_Kōnae.kimi_tūranga', 'jfs_close': 'Pūmahara_Ngā_Kōnae.Kati',
@@ -68,7 +68,7 @@ def whakahaere():
         tauaha_ara = Path(작업경로)
         kawe_tono(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', tauaha_ara, '-sourcepath', tauaha_ara, '-d', tauaha_ara] + sorted((whakaatu_pūtake / 'pūtake').glob('*.java')) + [hanga_ara / 'pūpū.java', hanga_ara / '예제꾸러미.java'])
-        # Kōnae·anga·matapihi 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # Kōnae·anga·matapihi 세션·통신과 Java mata 합성 배열을 모두 수용한다.
         tohenga_HUĀNGA = ['sh', 저장소 / 'compiler/미리번역.sh', '--entry', 'kākano.whakahaere', '--heap-words', '1048576', '-o', hanga_ara / 'kernel-java.c']
         for tohu_uara, aratuka_tāurunga in sorted(kaweake_ripanga.items()):
             tohenga_HUĀNGA += ['--export', tohu_uara + '=' + aratuka_tāurunga]

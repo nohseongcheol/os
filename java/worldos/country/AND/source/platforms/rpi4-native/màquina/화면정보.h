@@ -11,7 +11,7 @@ void Tauler_Prepara_dibuix(volatile uint32_t *dades, unsigned 폭, unsigned dura
 int 보드그림범위(int *가로, int *Vertical_càrrec, int *폭, int *durada_VALOR);
 int Tauler_Inici_dibuix(int 가로, int Vertical_càrrec, int 폭, int durada_VALOR);
 void Tauler_fi_dibuix(void);
-void 보드사각그림(int 가로, int Vertical_càrrec, int 폭, int durada_VALOR, uint32_t 색);
+void 보드사각그림(int 가로, int Vertical_càrrec, int 폭, int durada_VALOR, uint32_t color);
 /* real_dades mostrar_VALOR 메모리에 기록한 píxel 수. punter 갱신은 제외한다. */
 uint64_t Tauler_dibuix_COMPT(void);
 uint32_t 보드화면읽기(unsigned 가로, unsigned Vertical_càrrec);

@@ -17,7 +17,7 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 OpenJDK는 Java nazwa_pliku 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI Połącz,
 Klasa_WARTOŚĆ 라이브러리의 C/C++ implementacja, program_Launcher, moduł_WARTOŚĆ BLD_OBRAZ 및 generować 도구를 함께 빌드한다.
 따라서 własny AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
-공식 절차는 [OpenJDK BLD_System 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
+공식 절차는 [OpenJDK BLD_System Dokumentacja](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
 
 ## źródło_drzewo BLD_System polecenie
 
@@ -40,7 +40,7 @@ python3 compiler/kompilator.py --target openjdk-build \
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI biblioteka
-- `jkoros-openjdk-build.json`: etap_WARTOŚĆ·polecenie·źródło_drzewo 식별 skrót_Plik·성공/awaria_WARTOŚĆ·ABI 검사
+- `jkoros-openjdk-build.json`: etap_WARTOŚĆ·polecenie·źródło_drzewo 식별 skrót_Plik·powodzenie/awaria_WARTOŚĆ·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 LOG_WARTOŚĆ
 
 실패하면 wyjść_program 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -82,7 +82,7 @@ java·libjvm 해시가 일치하는지도 확인한 결과다.
 [Wykonaj_polecenie testy](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 Wykonaj_polecenie 시험은 새로 빌드한 java/javac로 한글 źródło_drzewo, long/double, UTF-8 nazwa_pliku,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 rzeczywisty_dane JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 rzeczywisty_dane JFrame ekran 시험을 뜻하지 않는다.
 Linux에서 한 시험이 własny jądro_WARTOŚĆ 시험으로 바뀌는 것은 아니다.
 
 ```sh
@@ -166,7 +166,7 @@ OpenJDK의 네이티브 VM도 system_operacyjny ABI를 갖춘 przestrzeń_użytk
    원자 zabieg_WARTOŚĆ·Pamięć_dane zamówić_WARTOŚĆ·중단/깨우기, 신호/wyjątek 문맥과 가드 페이지를 제공한다.
    bieżący_towar vi/Swing의 wejście_WARTOŚĆ 대기에서 문맥을 보관하는 기능만으로 대체할 identyfikator 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 biblioteka·TLS 또는 이식에 맞는 statyczny_WARTOŚĆ Połącz,
-   JVM 네이티브 symbol 해결, 영속 nazwa_pliku 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
+   JVM 네이티브 symbol 해결, 영속 nazwa_pliku 시스템, 일반 프로그램의 2초 Ograniczenie 재설계를 수행한다.
 4. **HotSpot OS sprzęt_port**: BLD_System 시스템과 `src/hotspot/os`, `os_cpu`에 własny OS/AArch64 경계를
    구현한다. 기존 AArch64 polecenie 생성기는 재사용할 identyfikator 있지만 OS 종속부를 구현해야 한다.
    첫 Wykonaj_polecenie 목표는 `java -Xint -version`과 작은 HelloWorld다.

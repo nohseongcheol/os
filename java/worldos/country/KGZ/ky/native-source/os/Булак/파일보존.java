@@ -70,9 +70,9 @@ public final class 파일보존 {
             문자단말.Жазуу("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         сактагыч_түзмөк_туташуу.사용가능 = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { 문자단말.Жазуу("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int биринчи = 보존본검사(0), экинчи = 보존본검사(1);
+        if (биринчи < 0 && экинчи < 0) { 문자단말.Жазуу("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = биринчи >= экинчи ? 0 : 1; 세대번호 = биринчи >= экинчи ? биринчи : экинчи;
         if (Жүктөө(현재보존본) < 0) {
             문자단말.Жазуу("STORE read failed; halted to preserve files\n"); түзмөк_маани.정지();
         }

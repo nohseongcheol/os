@@ -1,5 +1,5 @@
 #include "../명명/기계연결이름.h"
-// AOT 슬롯은 uintptr_t. Java 도구의 فایل/출력/인수는 모두 EL0 SVC를 거친다.
+// AOT 슬롯은 uintptr_t. Java 도구의 فایل/دەرخستە/인수는 모두 EL0 SVC를 거친다.
 #include "호출.h"
 #include "java-resources.h"
 #include "گورزە.h"
@@ -112,9 +112,9 @@ static int گوزەر(مەکینه_وشە شت_سەرچاوە, char 결과자료
     while (완료량 < 항목수) {
         مەکینه_وشە 개수 = 항목수 - 완료량 < 256 ? 항목수 - 완료량 : 256;
         for (مەکینه_وشە 순번 = 0; 순번 < 개수; 순번++) دەیتا_بلۆک_کردن[순번] = 첫째값[1 + 완료량 + 순번];
-        intptr_t 결과 = 호출(1, فایل_دەسک, (مەکینه_وشە)دەیتا_بلۆک_کردن, 개수);
-        if (결과 <= 0) { ئامراز_داخستن(فایل_دەسک); return (uint32_t)(결과 ? 결과 : -5); }
-        완료량 += 결과;
+        intptr_t ئەنجام = 호출(1, فایل_دەسک, (مەکینه_وشە)دەیتا_بلۆک_کردن, 개수);
+        if (ئەنجام <= 0) { ئامراز_داخستن(فایل_دەسک); return (uint32_t)(ئەنجام ? ئەنجام : -5); }
+        완료량 += ئەنجام;
     }
     ئامراز_داخستن(فایل_دەسک); return 항목수;
 }
@@ -158,9 +158,9 @@ int دەستپێك_بەکارهێنەر_بەرنامە(int ڕێگا_دۆخ) {
         }
         꾸러미사용중 = 1;
     }
-    int 결과 = 자바진입();
+    int ئەنجام = 자바진입();
     if (대기중짝글자) نووسە(0xfffd);
-    return 결과;
+    return ئەنجام;
 }
 
 // UDP는 자체 커널의 SVC를 통과하며 현재 127.0.0.1만 제공한다.
@@ -195,8 +195,8 @@ static uint32_t 바이트순서뒤집기(uint32_t 개수) { return (개수>>24)|
     struct 자바주소 첫째값 = 전문주소(접속번호); 첫째값.ناونیشان = 바이트순서뒤집기(ناونیشان);
     uint32_t ڕادان = 호출(7, 0, 0, 0);
     for (;;) {
-        intptr_t 결과 = 호출(37, فایل_دەسک, (مەکینه_وشە)&첫째값, sizeof(첫째값));
-        if (결과 != -115) return (uint32_t)결과;
+        intptr_t ئەنجام = 호출(37, فایل_دەسک, (مەکینه_وشە)&첫째값, sizeof(첫째값));
+        if (ئەنجام != -115) return (uint32_t)ئەنجام;
         if ((uint32_t)(호출(7, 0, 0, 0) - ڕادان) >= 1000) return (uint32_t)-110;
     }
 }
@@ -238,3 +238,28 @@ static uint32_t 바이트순서뒤집기(uint32_t 개수) { return (개수>>24)|
     for(مەکینه_وشە 순번=0;순번<개수;순번++){unsigned نووسە_نهێنبەندی=원본주소[순번+1];if(نووسە_نهێنبەندی>=0xd800&&نووسە_نهێنبەندی<=0xdbff&&순번+1<개수){unsigned 낮은값=원본주소[++순번+1];if(낮은값<0xdc00||낮은값>0xdfff)return (uint32_t)-22;نووسە_نهێنبەندی=0x10000+((نووسە_نهێنبەندی-0xd800)<<10)+낮은값-0xdc00;}if(항목수==127)return (uint32_t)-22;دەیتا[항목수++]=نووسە_نهێنبەندی;}
     return (uint32_t)사용자호출(21,ناسێنەر_نرخ,(مەکینه_وشە)دەیتا,항목수,0,0,0);
 }
+
+extern __typeof__(ئامراز_Stream) tool_stream __attribute__((alias("ئامراز_Stream")));
+extern __typeof__(ئامراز_ئارگیومێنت) tool_argument __attribute__((alias("ئامراز_ئارگیومێنت")));
+extern __typeof__(ئامراز_داخستن) tool_close __attribute__((alias("ئامراز_داخستن")));
+extern __typeof__(ئامراز_لكاندن) tool_connect __attribute__((alias("ئامراز_لكاندن")));
+extern __typeof__(ئامراز_نووسە) tool_character __attribute__((alias("ئامراز_نووسە")));
+extern __typeof__(ئامراز_ڕایت_کردن) tool_write __attribute__((alias("ئامراز_ڕایت_کردن")));
+extern __typeof__(ئامراز_ڕایت_کردن_بایت) tool_write_byte __attribute__((alias("ئامراز_ڕایت_کردن_بایت")));
+extern __typeof__(ئامراز_کردنەوە) tool_open __attribute__((alias("ئامراز_کردنەوە")));
+extern __typeof__(ئامراز_کۆدی_بێهاوتا) tool_gui __attribute__((alias("ئامراز_کۆدی_بێهاوتا")));
+extern __typeof__(ئامراز_کۆدی_بێهاوتا_دەق) tool_gui_text __attribute__((alias("ئامراز_کۆدی_بێهاوتا_دەق")));
+extern __typeof__(도구밀리초) tool_millis __attribute__((alias("도구밀리초")));
+extern __typeof__(도구바이트읽기) tool_read_byte __attribute__((alias("도구바이트읽기")));
+extern __typeof__(도구분류) tool_kind __attribute__((alias("도구분류")));
+extern __typeof__(도구사각형) tool_rectangle __attribute__((alias("도구사각형")));
+extern __typeof__(도구인수개수) tool_argc __attribute__((alias("도구인수개수")));
+extern __typeof__(도구읽기) tool_read __attribute__((alias("도구읽기")));
+extern __typeof__(도구전문받기) tool_udp_recv __attribute__((alias("도구전문받기")));
+extern __typeof__(도구전문보내기) tool_udp_send __attribute__((alias("도구전문보내기")));
+extern __typeof__(도구전문열기) tool_udp_open __attribute__((alias("도구전문열기")));
+extern __typeof__(도구전문접속번호) tool_udp_port __attribute__((alias("도구전문접속번호")));
+extern __typeof__(도구전문주소보내기) tool_udp_send_address __attribute__((alias("도구전문주소보내기")));
+extern __typeof__(도구출력) tool_print __attribute__((alias("도구출력")));
+extern __typeof__(도구화면기다리기) tool_graphics_wait __attribute__((alias("도구화면기다리기")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

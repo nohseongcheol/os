@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 실행, 실패/자원 경계 시험."""
+"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 실행, malsukceso/자원 경계 시험."""
 import argparse
 import hashlib
 import json
@@ -10,36 +10,36 @@ import subprocess
 import sys
 import tempfile
 import time
-from 사용자통신시험 import 가상기계, 위치
+from 사용자통신시험 import 가상기계, pozicio
 
 
-def 편집(기계, Nomo, 내용, 저장=True):
-    Ruli = len(기계.기록)
-    기계.직렬.sendall(('edit ' + Nomo + '\n').encode())
-    기계.기다림('...> ', Ruli)
-    for Linio in 내용.splitlines():
+def Redakti(maŝino, Nomo, enhavo, 저장=True):
+    Ruli = len(maŝino.기록)
+    maŝino.직렬.sendall(('edit ' + Nomo + '\n').encode())
+    maŝino.기다림('...> ', Ruli)
+    for Linio in enhavo.splitlines():
         assert len(Linio) <= 128
-        Ruli = len(기계.기록)
-        기계.직렬.sendall((Linio + '\n').encode())
-        기계.기다림('...> ', Ruli)
-    Ruli = len(기계.기록)
-    기계.직렬.sendall(b'.save\n' if 저장 else b'.cancel\n')
-    결과 = 기계.기다림('jkoros> ', Ruli)
-    assert ('Saved:' if 저장 else 'Cancelled; original preserved') in 결과, 결과
+        Ruli = len(maŝino.기록)
+        maŝino.직렬.sendall((Linio + '\n').encode())
+        maŝino.기다림('...> ', Ruli)
+    Ruli = len(maŝino.기록)
+    maŝino.직렬.sendall(b'.save\n' if 저장 else b'.cancel\n')
+    rezulto = maŝino.기다림('jkoros> ', Ruli)
+    assert ('Saved:' if 저장 else 'Cancelled; original preserved') in rezulto, rezulto
 
 
 def 파일주소():
-    결과 = subprocess.check_output(['nm', '-n', str(위치 / 'build/kernel.elf')], universal_newlines=True)
-    for Linio in 결과.splitlines():
+    rezulto = subprocess.check_output(['nm', '-n', str(pozicio / 'build/kernel.elf')], universal_newlines=True)
+    for Linio in rezulto.splitlines():
         if Linio.endswith(' ram_files'):
             return int(Linio.split()[0], 16)
     raise AssertionError('ram_files symbol missing')
 
 
-def 게스트파일(기계, 슬롯, Amplekso, Vojo):
+def 게스트파일(maŝino, 슬롯, Amplekso, Vojo):
     # 시험 VM의 메모리에서 실제 생성한 파일을 읽어 독립 OpenJDK로 검증한다.
-    주소 = 파일주소() + 슬롯 * 16384
-    기계.감시.sendall(('pmemsave 0x{:x} {} "{}"\n'.format(주소, Amplekso, Vojo)).encode())
+    adreso = 파일주소() + 슬롯 * 16384
+    maŝino.감시.sendall(('pmemsave 0x{:x} {} "{}"\n'.format(adreso, Amplekso, Vojo)).encode())
     끝 = time.monotonic() + 5
     while time.monotonic() < 끝:
         if Vojo.exists() and Vojo.stat().st_size == Amplekso:
@@ -49,17 +49,17 @@ def 게스트파일(기계, 슬롯, Amplekso, Vojo):
 
 
 def 실행시험(종류):
-    기계 = 가상기계(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, 망=False)
-    결과 = {}
+    maŝino = 가상기계(pozicio / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, reto=False)
+    rezulto = {}
     try:
-        기계.Komando('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
-        기계.Komando('java -version', ['class 45..52 subset; not OpenJDK', 'Exit: 0'])
-        기계.Komando('javac Hello.java', ['Compiled: Hello.class', 'Exit: 0'])
-        기계.Komando('java Hello', ['Hello from jkoros JVM!', '\r\n55\r\n', 'Exit: 0'])
-        기계.Komando('java Missing', ['cannot read class: -2', 'Exit: 1'])
-        기계.Komando('javac Missing.java', ['cannot read source: -2', 'Exit: 1'])
-        기계.Komando('javac Hello.class', ['expected FILE.java', 'Exit: 2'])
-        내용 = '''public class Calc {
+        maŝino.Komando('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
+        maŝino.Komando('java -version', ['class 45..52 subset; not OpenJDK', 'Exit: 0'])
+        maŝino.Komando('javac Hello.java', ['Compiled: Hello.class', 'Exit: 0'])
+        maŝino.Komando('java Hello', ['Hello from jkoros JVM!', '\r\n55\r\n', 'Exit: 0'])
+        maŝino.Komando('java Missing', ['cannot read class: -2', 'Exit: 1'])
+        maŝino.Komando('javac Missing.java', ['cannot read source: -2', 'Exit: 1'])
+        maŝino.Komando('javac Hello.class', ['expected FILE.java', 'Exit: 2'])
+        enhavo = '''public class Calc {
  public static int fact(int n) {
   if (n <= 1) { return 1; } else { return n * fact(n - 1); }
  }
@@ -94,24 +94,24 @@ def 실행시험(종류):
   System.out.println(extra);
  }
 }'''
-        편집(기계, 'Calc.java', 내용)
-        기계.Komando('javac Calc.java', ['Compiled: Calc.class', 'Exit: 0'])
+        Redakti(maŝino, 'Calc.java', enhavo)
+        maŝino.Komando('javac Calc.java', ['Compiled: Calc.class', 'Exit: 0'])
         기대 = ['720', '21', '0', 'true', 'false', 'true', '-2147483648', 'guest', '5', '2',
                 'sum=21', '12xfalse', 'logic=true', 'b', 'letter=b', '20']
-        Eligo = 기계.Komando('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
-        결과['guest_output'] = Eligo
-        목록 = 기계.Komando('ls', ['Calc.class'])
-        Amplekso = int(re.search(r'Calc\.class\s+(\d+) bytes', 목록).group(1))
-        with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as 폴더:
-            Vojo = Path(폴더) / 'Calc.class'
-            자료 = 게스트파일(기계, 3, Amplekso, Vojo)
-            실제 = subprocess.check_output(['java', '-Xverify:all', '-cp', 폴더, 'Calc', '6', 'guest'], universal_newlines=True)
+        Eligo = maŝino.Komando('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
+        rezulto['guest_output'] = Eligo
+        listo = maŝino.Komando('ls', ['Calc.class'])
+        Amplekso = int(re.search(r'Calc\.class\s+(\d+) bytes', listo).group(1))
+        with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as dosierujo:
+            Vojo = Path(dosierujo) / 'Calc.class'
+            datumo = 게스트파일(maŝino, 3, Amplekso, Vojo)
+            실제 = subprocess.check_output(['java', '-Xverify:all', '-cp', dosierujo, 'Calc', '6', 'guest'], universal_newlines=True)
             assert 실제.splitlines() == 기대, 실제
-            결과['class_sha256'] = hashlib.sha256(자료).hexdigest()
-            결과['openjdk_output'] = 실제
-        # 실패한 편집/컴파일은 기존 class를 보존한다.
-        편집(기계, 'Calc.java', 'not Java at all', 저장=False)
-        기계.Komando('javac Calc.java', ['Compiled:', 'Exit: 0'])
+            rezulto['class_sha256'] = hashlib.sha256(datumo).hexdigest()
+            rezulto['openjdk_output'] = 실제
+        # 실패한 Redakti/컴파일은 기존 class를 보존한다.
+        Redakti(maŝino, 'Calc.java', 'not Java at all', 저장=False)
+        maŝino.Komando('javac Calc.java', ['Compiled:', 'Exit: 0'])
         for 잘못 in [
             'public class Calc { public static void main(String[] args) { int x = ; } }',
             'public class Calc { public static void main(String[] args) { int x = true; } }',
@@ -123,67 +123,67 @@ def 실행시험(종류):
             'public class Calc { public static void main(String[] args) { if (true) int x = 3; } }',
             'public class Calc { public static void main(String[] args) { int x = 010; } }',
         ]:
-            편집(기계, 'Calc.java', 잘못)
-            기계.Komando('javac Calc.java', ['javac error:', 'Exit: 1'])
-            기계.Komando('java Calc 6 guest', ['\r\n720\r\n', 'Exit: 0'])
-        # 반복 실행은 사용자 힙/프레임을 매번 초기화한다.
-        for 수 in range(12):
-            기계.Komando('java Hello', ['\r\n55\r\n', 'Exit: 0'])
-        기계.Komando('java Calc nope guest', ['NumberFormatException', 'Exit: 1'])
-        기계.Komando('java Calc 6', ['ArrayIndexOutOfBoundsException', 'Exit: 1'])
-        편집(기계, 'Calc.java', '''public class Calc {
+            Redakti(maŝino, 'Calc.java', 잘못)
+            maŝino.Komando('javac Calc.java', ['javac error:', 'Exit: 1'])
+            maŝino.Komando('java Calc 6 guest', ['\r\n720\r\n', 'Exit: 0'])
+        # 반복 실행은 Uzanto 힙/프레임을 매번 초기화한다.
+        for nombro in range(12):
+            maŝino.Komando('java Hello', ['\r\n55\r\n', 'Exit: 0'])
+        maŝino.Komando('java Calc nope guest', ['NumberFormatException', 'Exit: 1'])
+        maŝino.Komando('java Calc 6', ['ArrayIndexOutOfBoundsException', 'Exit: 1'])
+        Redakti(maŝino, 'Calc.java', '''public class Calc {
  public static void main(String[] args) { while (true) { } }
 }''')
-        기계.Komando('javac Calc.java', ['Compiled:', 'Exit: 0'])
-        기계.Komando('java Calc', ['instruction limit', 'Exit: 1'])
-        기계.Komando('run hello after-java', ['USER MODE ring 3', 'after-java', 'Exit: 0'])
-        편집(기계, 'Bad.class', 'garbage')
-        기계.Komando('java Bad', ['JVM error:', 'Exit: 1'])
-        기계.Komando('rm Bad.class', ['Removed'])
-        기계.Komando('java Bad', ['cannot read class: -2'])
-        # 편집 입력의 넘친 부분을 잘라서 저장하지 않는다.
-        Ruli = len(기계.기록)
-        기계.직렬.sendall(b'edit Hello.java\n')
-        기계.기다림('...> ', Ruli)
-        Ruli = len(기계.기록)
-        기계.직렬.sendall(b'x' * 129 + b'\n')
-        기계.기다림('...> ', Ruli)
-        기계.Komando('.save', ['Too much input; original preserved'])
-        기계.Komando('javac Hello.java', ['Compiled:', 'Exit: 0'])
-        편집(기계, 'Full.java', 'public class Full { public static void main(String[] args) {} }')
-        for 수 in range(3):
-            편집(기계, 'f' + str(수), 'occupied')
-        기계.Komando('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
-        기계.Komando('java Hello', ['\r\n55\r\n', 'Exit: 0'])
-        assert 'PANIC' not in 기계.기록.decode('utf-8', 'replace')
-        결과['serial'] = 기계.기록.decode('utf-8', 'replace')
+        maŝino.Komando('javac Calc.java', ['Compiled:', 'Exit: 0'])
+        maŝino.Komando('java Calc', ['instruction limit', 'Exit: 1'])
+        maŝino.Komando('run hello after-java', ['USER MODE ring 3', 'after-java', 'Exit: 0'])
+        Redakti(maŝino, 'Bad.class', 'garbage')
+        maŝino.Komando('java Bad', ['JVM error:', 'Exit: 1'])
+        maŝino.Komando('rm Bad.class', ['Removed'])
+        maŝino.Komando('java Bad', ['cannot read class: -2'])
+        # Redakti 입력의 넘친 부분을 잘라서 저장하지 않는다.
+        Ruli = len(maŝino.기록)
+        maŝino.직렬.sendall(b'edit Hello.java\n')
+        maŝino.기다림('...> ', Ruli)
+        Ruli = len(maŝino.기록)
+        maŝino.직렬.sendall(b'x' * 129 + b'\n')
+        maŝino.기다림('...> ', Ruli)
+        maŝino.Komando('.save', ['Too much input; original preserved'])
+        maŝino.Komando('javac Hello.java', ['Compiled:', 'Exit: 0'])
+        Redakti(maŝino, 'Full.java', 'public class Full { public static void main(String[] args) {} }')
+        for nombro in range(3):
+            Redakti(maŝino, 'f' + str(nombro), 'occupied')
+        maŝino.Komando('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
+        maŝino.Komando('java Hello', ['\r\n55\r\n', 'Exit: 0'])
+        assert 'PANIC' not in maŝino.기록.decode('utf-8', 'replace')
+        rezulto['serial'] = maŝino.기록.decode('utf-8', 'replace')
         print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
-        return 결과
+        return rezulto
     finally:
-        기계.Fermu()
+        maŝino.Fermu()
 
 
-def 주코드(자료):
+def 주코드(datumo):
     """손상 시험용 main Code의 실제 Dosiero 오프셋/길이만 읽는다."""
     위치값 = 8
     def 짧():
         nonlocal 위치값
-        값 = struct.unpack_from('>H', 자료, 위치값)[0]
+        Valoro = struct.unpack_from('>H', datumo, 위치값)[0]
         위치값 += 2
-        return 값
+        return Valoro
     def 정():
         nonlocal 위치값
-        값 = struct.unpack_from('>I', 자료, 위치값)[0]
+        Valoro = struct.unpack_from('>I', datumo, 위치값)[0]
         위치값 += 4
-        return 값
+        return Valoro
     문자들 = {}
-    for 수 in range(1, 짧()):
-        종류 = 자료[위치값]
+    for nombro in range(1, 짧()):
+        종류 = datumo[위치값]
         위치값 += 1
         if 종류 == 1:
-            길이 = 짧()
-            문자들[수] = 자료[위치값:위치값 + 길이]
-            위치값 += 길이
+            longo = 짧()
+            문자들[nombro] = datumo[위치값:위치값 + longo]
+            위치값 += longo
         elif 종류 in (7, 8): 위치값 += 2
         elif 종류 in (3, 9, 10, 12): 위치값 += 4
         else: raise AssertionError(종류)
@@ -191,24 +191,24 @@ def 주코드(자료):
     개수 = 짧()
     위치값 += 개수 * 2
     assert 짧() == 0
-    for 수 in range(짧()):
+    for nombro in range(짧()):
         짧()
         Nomo = 짧()
         짧()
-        for 수 in range(짧()):
-            속성 = 짧()
+        for nombro in range(짧()):
+            Atributo = 짧()
             Amplekso = 정()
-            if 문자들[Nomo] == b'main' and 문자들[속성] == b'Code':
-                return 위치값 + 8, struct.unpack_from('>I', 자료, 위치값 + 4)[0]
+            if 문자들[Nomo] == b'main' and 문자들[Atributo] == b'Code':
+                return 위치값 + 8, struct.unpack_from('>I', datumo, 위치값 + 4)[0]
             위치값 += Amplekso
     raise AssertionError('main Code missing')
 
 
 def 적재시험():
     with tempfile.TemporaryDirectory(prefix='jkoros-java-import-') as 임시:
-        폴더 = Path(임시)
-        (폴더 / 'build').mkdir()
-        FONTO = 폴더 / 'Imported.java'
+        dosierujo = Path(임시)
+        (dosierujo / 'build').mkdir()
+        FONTO = dosierujo / 'Imported.java'
         FONTO.write_text('''public class Imported {
  public static void main(String[] args) {
   int[] values = new int[3];
@@ -219,46 +219,46 @@ def 적재시험():
  }
 }''')
         subprocess.run(['javac', '--release', '8', '-encoding', 'UTF-8', str(FONTO)], check=True)
-        원본 = (폴더 / 'Imported.class').read_bytes()
-        코드, 길이 = 주코드(원본)
+        원본 = (dosierujo / 'Imported.class').read_bytes()
+        kodo, longo = 주코드(원본)
         변형 = {}
-        자료 = bytearray(원본); 자료[0] = 0; 변형['BadMagic'] = 자료
-        자료 = bytearray(원본); 자료[7] = 61; 변형['BadVer'] = 자료
-        자료 = bytearray(원본); 자료[8:10] = b'\xff\xff'; 변형['BadPool'] = 자료
-        자료 = bytearray(원본); 자료[코드:코드 + 길이] = bytes(길이)
-        자료[코드:코드 + 3] = b'\xa7\x00\x01'; 자료[코드 + 길이 - 1] = 177; 변형['BadJump'] = 자료
-        자료 = bytearray(원본); 자료[코드:코드 + 길이] = bytes(길이)
-        자료[코드] = 87; 자료[코드 + 길이 - 1] = 177; 변형['BadStack'] = 자료
+        datumo = bytearray(원본); datumo[0] = 0; 변형['BadMagic'] = datumo
+        datumo = bytearray(원본); datumo[7] = 61; 변형['BadVer'] = datumo
+        datumo = bytearray(원본); datumo[8:10] = b'\xff\xff'; 변형['BadPool'] = datumo
+        datumo = bytearray(원본); datumo[kodo:kodo + longo] = bytes(longo)
+        datumo[kodo:kodo + 3] = b'\xa7\x00\x01'; datumo[kodo + longo - 1] = 177; 변형['BadJump'] = datumo
+        datumo = bytearray(원본); datumo[kodo:kodo + longo] = bytes(longo)
+        datumo[kodo] = 87; datumo[kodo + longo - 1] = 177; 변형['BadStack'] = datumo
         # Nomo 검사를 통과시켜 실제 실행 중의 스택 오류까지 검사한다.
         변형['BadStack'] = 변형['BadStack'].replace(b'Imported', b'BadStack')
-        항목 = ['Imported.class=' + str(폴더 / 'Imported.class'), 'Imported.java=' + str(FONTO)]
-        for Nomo, 자료 in 변형.items():
-            Vojo = 폴더 / (Nomo + '.class'); Vojo.write_bytes(자료)
+        항목 = ['Imported.class=' + str(dosierujo / 'Imported.class'), 'Imported.java=' + str(FONTO)]
+        for Nomo, datumo in 변형.items():
+            Vojo = dosierujo / (Nomo + '.class'); Vojo.write_bytes(datumo)
             항목.append(Nomo + '.class=' + str(Vojo))
-        묶음 = 폴더 / 'build/java-files.bin'
-        subprocess.run([sys.executable, str(위치 / '도구/자바파일묶기.py'), '-o', str(묶음)] + 항목, check=True)
-        subprocess.run(['as', '--32', '-o', str(폴더 / 'user.o'), str(위치 / '부팅/사용자.s')], cwd=str(폴더), check=True)
-        커널 = 폴더 / 'kernel.elf'
-        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/배치.ld'), '-o', str(커널),
-                        str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(폴더 / 'user.o'), str(위치 / 'build/apps.o')], check=True)
-        기계 = 가상기계(커널, 망=False)
+        묶음 = dosierujo / 'build/java-files.bin'
+        subprocess.run([sys.executable, str(pozicio / 'Iloj/자바파일묶기.py'), '-o', str(묶음)] + 항목, check=True)
+        subprocess.run(['as', '--32', '-o', str(dosierujo / 'user.o'), str(pozicio / '부팅/Uzanto.s')], cwd=str(dosierujo), check=True)
+        커널 = dosierujo / 'kernel.elf'
+        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(pozicio / '부팅/배치.ld'), '-o', str(커널),
+                        str(pozicio / 'build/boot.o'), str(pozicio / 'build/java.o'), str(dosierujo / 'user.o'), str(pozicio / 'build/apps.o')], check=True)
+        maŝino = 가상기계(커널, reto=False)
         try:
-            기계.Komando('java Imported guest', ['from OpenJDK: 12', '\r\nu\r\n', '한글', 'Exit: 0'])
-            기계.Komando('cat Imported.java', ['int[] values = new int[3]'])
+            maŝino.Komando('java Imported guest', ['from OpenJDK: 12', '\r\nu\r\n', '한글', 'Exit: 0'])
+            maŝino.Komando('cat Imported.java', ['int[] values = new int[3]'])
             for Nomo, 문구 in [('BadMagic', 'not a class file'), ('BadVer', 'supported class versions'),
                                  ('BadPool', 'constant pool limit'), ('BadJump', 'invalid branch target'), ('BadStack', 'operand stack underflow')]:
-                기계.Komando('java ' + Nomo, [문구, 'Exit: 1'])
-                기계.Komando('java Imported again', ['from OpenJDK: 12', 'Exit: 0'])
+                maŝino.Komando('java ' + Nomo, [문구, 'Exit: 1'])
+                maŝino.Komando('java Imported again', ['from OpenJDK: 12', 'Exit: 0'])
             print('PASS: OpenJDK -> guest class loading, int arrays, UTF-8, malformed classes')
-            return 기계.기록.decode('utf-8', 'replace')
+            return maŝino.기록.decode('utf-8', 'replace')
         finally:
-            기계.Fermu()
+            maŝino.Fermu()
 
 
 if __name__ == '__main__':
     해석 = argparse.ArgumentParser()
     해석.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
     Argumentoj = 해석.parse_args()
-    결과 = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if Argumentoj.boot == 'both' else (Argumentoj.boot,))}
-    결과['import'] = 적재시험()
-    (위치 / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')
+    rezulto = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if Argumentoj.boot == 'both' else (Argumentoj.boot,))}
+    rezulto['import'] = 적재시험()
+    (pozicio / 'build/자바시험.json').write_text(json.dumps(rezulto, ensure_ascii=False, indent=2) + '\n')

@@ -1,0 +1,23 @@
+language	계산	기대해시	명령출력	부분	빈칸	소유파일들	작업경로	추가인수	호출	길이	내부경로	빌드표식	실행기표식	입력	자료해석기	자원상대	표식	현재	환경	실행
+el	υπολογιστήςΣύνοψης	αναμενόμενηΣύνοψη	διάβασεΈξοδοΕντολής	τμήμαΔιαδρομής	παράλειψεΛευκούςΧαρακτήρες	αρχείαΤηςΈκδοσης	κατάλογοςΕργασίας	πρόσθεταΟρίσματα	εκτέλεσεΕργαλείο											
+pt	calculadorDeResumo	resumoEsperado	lerSaídaDoComando	componenteDoCaminho	ignorarEspaçosEmBranco	ficheirosDaEdição	diretórioDeTrabalho	argumentosAdicionais	executarFerramenta											
+it	calcolatoreDiImpronta	improntaAttesa	leggiUscitaDelComando	componenteDelPercorso	saltaSpaziBianchi	fileDellEdizione	directoryDiLavoro	argomentiAggiuntivi	eseguiStrumento											
+nl	hashberekening	verwachteHash	leesOpdrachtuitvoer	padOnderdeel	slaWitruimteOver	bestandenVanDeEditie	werkmap	extraArgumenten	voerHulpprogrammaUit											
+ru	вычислительХеша	ожидаемыйХеш	прочитатьВыводКоманды	компонентПути	пропуститьПробельныеСимволы	файлыРедакции	рабочийКаталог	дополнительныеАргументы	запуститьУтилиту	числоПрочитанныхБайтов	путьВнутриКорня	меткаСборки	меткаЭмулятора	потокВвода	РазборщикJSON	относительныйПутьРесурсов	меткаПроверки	текущийПуть	окружениеПроцесса	построительПроцесса
+uk	обчислювачХешу	очікуванийХеш	прочитатиВивідКоманди	складникШляху	пропуститиПробільніСимволи	файлиРедакції	робочийКаталог	додатковіАргументи	запуститиУтиліту											
+ar	حاسب_البصمة	البصمة_المتوقعة	قراءة_خرج_الأمر	جزء_المسار	تخطي_المحارف_البيضاء	ملفات_الإصدار	دليل_العمل	الوسائط_الإضافية	تشغيل_الأداة	عدد_البايتات_المقروءة	مسار_داخل_الجذر	علامة_البناء	علامة_المحاكي	مجرى_الإدخال	محلل_JSON	مسار_الموارد_النسبي	علامة_التحقق	المسار_الحالي	بيئة_العملية	منشئ_العملية
+fa	محاسبه_گر_چکیده	چکیده_مورد_انتظار	خواندن_خروجی_فرمان	جزء_مسیر	رد_کردن_فاصله_ها	پرونده_های_ویرایش	پوشه_کاری	آرگومان_های_اضافی	اجرای_ابزار	شمار_بایت_خوانده_شده	مسیر_درون_ریشه	نشان_ساخت	نشان_شبیه_ساز	جریان_ورودی	تجزیه_گر_JSON	مسیر_نسبی_منابع	نشان_وارسی	مسیر_کنونی	محیط_فرایند	سازنده_فرایند
+ga	áiritheoirAchoimre	achoimreIonchais	léighAschurOrdaithe	mírChosáin	scipeáilSpásBán	comhaidAnEagráin	comhadlannOibre	argóintíBreise	rithUirlis	líonBeartLéite	cosánLaistigh	marcTógála	marcAnAithriseora	sruthIonchuir	ParsálaíJSON	cosánCoibhneastaAcmhainní	marcSeiceála	cosánReatha	timpeallachtPhróisis	tógálaíPróisis
+pl	obliczanieSkrótu	oczekiwanySkrót	odczytajWyjściePolecenia	składnikŚcieżki	pomińBiałeZnaki	plikiWydania	katalogRoboczy	dodatkoweArgumenty	uruchomNarzędzie											
+tr	özetHesaplayıcı	beklenenÖzet	komutÇıktısınıOku	yolBileşeni	boşlukKarakterleriniAtla	sürümeAitDosyalar	çalışmaDizini	ekArgümanlar	aracıÇalıştır											
+ro	calculatorAmprentă	amprentăAșteptată	citeșteIeșireaComenzii	componentăDinCale	sariPesteSpații	fișiereleEdiției	directorDeLucru	argumenteSuplimentare	porneșteUtilitarul											
+hu	kivonatszámító	vártKivonat	parancskimenetOlvasása	útvonalElem	üresKarakterekÁtugrása	kiadásFájljai	munkakönyvtár	továbbiArgumentumok	eszközFuttatása											
+hr	izračunSažetka	očekivaniSažetak	pročitajIzlazNaredbe	dioPutanje	preskočiBjeline	datotekeIzdanja	radniDirektorij	dodatniArgumenti	pokreniAlat											
+sw	kikokotoziChaMuhtasari	muhtasariUnaotarajiwa	somaMatokeoYaAmri	sehemuYaNjia	rukaNafasiTupu	failiZaToleo	sarakaYaKazi	hojaZaZiada	endeshaZana											
+hi	हैश_गणक	अपेक्षित_हैश	आदेश_का_निर्गम_पढ़ें	पथ_का_खंड	रिक्त_वर्ण_छोड़ें	संस्करण_की_फ़ाइलें	कार्य_निर्देशिका	अतिरिक्त_तर्क	औज़ार_चलाएँ	पढ़े_गए_बाइटों_की_संख्या	मूल_के_भीतर_का_पथ	निर्माण_चिह्न	अनुकारक_चिह्न	इनपुट_धारा	JSON_विश्लेषक	संसाधनों_का_सापेक्ष_पथ	सत्यापन_चिह्न	वर्तमान_पथ	प्रक्रिया_परिवेश	प्रक्रिया_निर्माता
+id	penghitungRingkasan	ringkasanYangDiharapkan	bacaKeluaranPerintah	bagianJalur	lewatiSpasiPutih	berkasMilikEdisi	direktoriKerja	argumenTambahan	jalankanAlat											
+sv	hashberäknare	förväntatHashvärde	läsKommandoutdata	sökvägsdel	hoppaÖverBlanktecken	utgåvansFiler	arbetskatalog	extraArgument	körVerktyg											
+fi	tiivisteenLaskija	odotettuTiiviste	lueKomennonTuloste	polunOsa	ohitaTyhjämerkit	julkaisunTiedostot	työhakemisto	lisäargumentit	suoritaTyökalu											
+cs	výpočetOtisku	očekávanýOtisk	přečtiVýstupPříkazu	částCesty	přeskočBíléZnaky	souboryVydání	pracovníAdresář	dalšíArgumenty	spusťNástroj											
+bg	изчислителНаХеш	очакванХеш	прочетиИзходаНаКомандата	частОтПътя	пропусниПразнитеЗнаци	файловеНаИзданието	работнаДиректория	допълнителниАргументи	стартирайИнструмент											
+he	מחשב_הגיבוב	הגיבוב_הצפוי	קריאת_פלט_הפקודה	רכיב_נתיב	דילוג_על_תווים_לבנים	קובצי_המהדורה	תיקיית_העבודה	ארגומנטים_נוספים	הפעלת_כלי											

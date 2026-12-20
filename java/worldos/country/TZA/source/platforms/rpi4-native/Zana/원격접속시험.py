@@ -65,35 +65,35 @@ def endesha():
                 인수=['ssh','-v']+list(추가)+['-p',str(sheli_kituo),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',agizo_thamani]
-                결과=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                tokeo=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                                     env=환경,start_new_session=True,timeout=50)
-                return 결과
-            결과=salama_sheli('!' + Mipangilio['ssh_password'], 'echo SHOULD_NOT_RUN')
-            (출력/'ssh-rejected.log').write_bytes(결과.stderr)
-            assert 결과.returncode!=0 and b'Permission denied' in 결과.stderr and b'SHOULD_NOT_RUN' not in batli_REKODI, 결과.stderr
+                return tokeo
+            tokeo=salama_sheli('!' + Mipangilio['ssh_password'], 'echo SHOULD_NOT_RUN')
+            (출력/'ssh-rejected.log').write_bytes(tokeo.stderr)
+            assert tokeo.returncode!=0 and b'Permission denied' in tokeo.stderr and b'SHOULD_NOT_RUN' not in batli_REKODI, tokeo.stderr
             ripoti_thamani['checks'].append('SSH incorrect password rejected')
             time.sleep(.5)
-            결과=salama_sheli(Mipangilio['ssh_password'], 'echo SSH_NATIVE_PASS')
-            (출력/'ssh.log').write_bytes(결과.stderr)
-            (출력/'ssh-output.txt').write_bytes(결과.stdout)
-            assert 결과.returncode==0 and b'SSH_NATIVE_PASS' in 결과.stdout, (결과.returncode,결과.stdout,결과.stderr)
+            tokeo=salama_sheli(Mipangilio['ssh_password'], 'echo SSH_NATIVE_PASS')
+            (출력/'ssh.log').write_bytes(tokeo.stderr)
+            (출력/'ssh-output.txt').write_bytes(tokeo.stdout)
+            assert tokeo.returncode==0 and b'SSH_NATIVE_PASS' in tokeo.stdout, (tokeo.returncode,tokeo.stdout,tokeo.stderr)
             ripoti_thamani['checks'].append('OpenSSH password authentication and native shell exec')
-            assert b'cipher: aes128-ctr MAC: hmac-sha2-256' in 결과.stderr, 결과.stderr
+            assert b'cipher: aes128-ctr MAC: hmac-sha2-256' in tokeo.stderr, tokeo.stderr
             ripoti_thamani['checks'].append('Negotiated allowlisted AES-CTR / HMAC-SHA256')
             print('SSH authentication / exec PASS',flush=True)
             time.sleep(.3)
-            결과=salama_sheli(Mipangilio['ssh_password'], 'cd /example/java; java 출력예제; cd /')
-            assert 결과.returncode==0 and 'JAVA 출력: 안녕하세요 😀'.encode() in 결과.stdout,결과.stdout
+            tokeo=salama_sheli(Mipangilio['ssh_password'], 'cd /example/java; java 출력예제; cd /')
+            assert tokeo.returncode==0 and 'JAVA 출력: 안녕하세요 😀'.encode() in tokeo.stdout,tokeo.stdout
             ripoti_thamani['checks'].append('SSH executes EL0 Java example with UTF-8 output')
             time.sleep(.3)
-            결과=salama_sheli(Mipangilio['ssh_password'], 'missing_remote_command')
-            assert 결과.returncode==127,결과.returncode
+            tokeo=salama_sheli(Mipangilio['ssh_password'], 'missing_remote_command')
+            assert tokeo.returncode==127,tokeo.returncode
             ripoti_thamani['checks'].append('SSH nonzero command exit status')
             time.sleep(.3)
-            결과=salama_sheli(Mipangilio['ssh_password'], 'cat /example/java/창예제.java', ('-o', 'RekeyLimit=1K'))
-            (출력/'ssh-rekey.log').write_bytes(결과.stderr)
-            assert 결과.returncode==0 and 'class 창예제'.encode() in 결과.stdout, (결과.returncode,결과.stdout,결과.stderr)
-            assert 결과.stderr.count(b'SSH2_MSG_NEWKEYS received')>=2, 결과.stderr
+            tokeo=salama_sheli(Mipangilio['ssh_password'], 'cat /example/java/창예제.java', ('-o', 'RekeyLimit=1K'))
+            (출력/'ssh-rekey.log').write_bytes(tokeo.stderr)
+            assert tokeo.returncode==0 and 'class 창예제'.encode() in tokeo.stdout, (tokeo.returncode,tokeo.stdout,tokeo.stderr)
+            assert tokeo.stderr.count(b'SSH2_MSG_NEWKEYS received')>=2, tokeo.stderr
             ripoti_thamani['checks'].append('OpenSSH rekey during native command output')
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(sheli_kituo),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
@@ -139,22 +139,22 @@ def endesha():
             ripoti_thamani['checks'].append('VNC incorrect password rejected')
             UNGANISHA,hali_thamani=화면인증(Mipangilio['vnc_password']);assert hali_thamani==0
             with UNGANISHA:
-                UNGANISHA.sendall(b'\x01');초기=정확히(UNGANISHA,24);너비,높이=struct.unpack('!HH',초기[:4]);Jina=정확히(UNGANISHA,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Jina
+                UNGANISHA.sendall(b'\x01');초기=정확히(UNGANISHA,24);upana,Urefu=struct.unpack('!HH',초기[:4]);Jina=정확히(UNGANISHA,struct.unpack('!I',초기[20:24])[0])
+                assert (upana,Urefu)==(640,480) and b'jkoros native'==Jina
                 def 화면(증분=0):
-                    UNGANISHA.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(UNGANISHA,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    mchoro_thamani=bytearray(너비*높이*4)
+                    UNGANISHA.sendall(struct.pack('!BBHHHH',3,증분,0,0,upana,Urefu));머리=정확히(UNGANISHA,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    mchoro_thamani=bytearray(upana*Urefu*4)
                     for _ in range(수):
-                        jira_x,Kitufe_cha_Y_kiratibu,영역너비,영역높이,mbinu_hali_tumizi=struct.unpack('!HHHHi',정확히(UNGANISHA,12));assert mbinu_hali_tumizi==0 and jira_x+영역너비<=너비 and Kitufe_cha_Y_kiratibu+영역높이<=높이
+                        jira_x,Kitufe_cha_Y_kiratibu,영역너비,영역높이,mbinu_hali_tumizi=struct.unpack('!HHHHi',정확히(UNGANISHA,12));assert mbinu_hali_tumizi==0 and jira_x+영역너비<=upana and Kitufe_cha_Y_kiratibu+영역높이<=Urefu
                         elepi=정확히(UNGANISHA,영역너비*영역높이*4);합계+=len(elepi)
-                        for laini in range(영역높이):mchoro_thamani[((Kitufe_cha_Y_kiratibu+laini)*너비+jira_x)*4:((Kitufe_cha_Y_kiratibu+laini)*너비+jira_x+영역너비)*4]=elepi[laini*영역너비*4:(laini+1)*영역너비*4]
+                        for laini in range(영역높이):mchoro_thamani[((Kitufe_cha_Y_kiratibu+laini)*upana+jira_x)*4:((Kitufe_cha_Y_kiratibu+laini)*upana+jira_x+영역너비)*4]=elepi[laini*영역너비*4:(laini+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(mchoro_thamani),'raw','BGRX').save(str(출력/'native-vnc.png'))
+                        Image.frombytes('RGB',(upana,Urefu),bytes(mchoro_thamani),'raw','BGRX').save(str(출력/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=화면();assert 수>0 and 합계==upana*Urefu*4
                 ripoti_thamani['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=화면(1);assert 합계<upana*Urefu*4
                 ripoti_thamani['checks'].append('RFB incremental update')
                 처음=len(batli_REKODI)
                 for kibambo_thamani in 'echo VNC_NATIVE_PASS\r':
@@ -162,12 +162,12 @@ def endesha():
                     UNGANISHA.sendall(struct.pack('!BBHI',4,1,0,ishara));UNGANISHA.sendall(struct.pack('!BBHI',4,0,0,ishara))
                 subiri_hali(b'VNC_NATIVE_PASS',처음)
                 ripoti_thamani['checks'].append('Authenticated VNC keyboard executes guest shell command')
-                def 글쇠(ishara,누름=1):UNGANISHA.sendall(struct.pack('!BBHI',4,누름,0,ishara))
+                def kibonyezo(ishara,누름=1):UNGANISHA.sendall(struct.pack('!BBHI',4,누름,0,ishara))
                 처음=len(batli_REKODI)
-                for kibambo_thamani in 'echo ':글쇠(ord(kibambo_thamani))
-                글쇠(0xffc6)
-                for kibambo_thamani in 'gksrmf':글쇠(ord(kibambo_thamani))
-                글쇠(0xffc6);글쇠(0xff0d)
+                for kibambo_thamani in 'echo ':kibonyezo(ord(kibambo_thamani))
+                kibonyezo(0xffc6)
+                for kibambo_thamani in 'gksrmf':kibonyezo(ord(kibambo_thamani))
+                kibonyezo(0xffc6);kibonyezo(0xff0d)
                 subiri_hali('\r\n한글\r\n'.encode(),처음)
                 ripoti_thamani['checks'].append('Native VNC F9 two-set Hangul composition')
                 UNGANISHA.sendall(struct.pack('!BBHH',5,0,120,100))

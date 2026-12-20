@@ -2,13 +2,13 @@
 
 검증일: 2026-09-27 (Asia/Seoul)
 
-대상: `jkoros-rpi4-aarch64-349b52891a471c8e782da597`
+maali: `jkoros-rpi4-aarch64-349b52891a471c8e782da597`
 
 이번 배포는 Raspberry Pi 4용 **ARM64 Linux 실행판**이다. 기존 자체 x86 커널을 ARM으로 이식한 결과가 아니다. 실제 Pi 보드는 연결되어 있지 않아 하드웨어 부팅 성공을 확인하지 못했다.
 
 ## 배포물
 
-| 파일 | 크기(바이트) | 설명 |
+| 파일 | suurus(바이트) | 설명 |
 |---|---:|---|
 | `dist/jkoros-rpi4-system.img.gz` | 1,218,093,871 | 압축 시스템 이미지; 해제 후 1,475,747,840 바이트 |
 | `dist/jkoros-user.img.gz` | 18,761,147 | 빈 사용자 자료 이미지; 해제 후 4 GiB |
@@ -49,8 +49,8 @@ QEMU 가상 NIC의 DHCP 주소 취득도 확인했다. HTTP/TCP 시험은 루프
 - [그래픽 시험 결과](build/verification/desktop.json)
 - [그래픽 시험 로그](build/verification/desktop.log)
 - [키보드·마우스 시험 화면](build/verification/desktop-input.png)
-- [인사 예제 화면](build/verification/desktop-greeting.png)
-- [수정한 예제 원문의 화면 없는 실행 결과](build/verification/headless-example.log)
+- [인사 esimerkki 화면](build/verification/desktop-greeting.png)
+- [수정한 esimerkki 원문의 화면 없는 실행 결과](build/verification/headless-example.log)
 
 원문 예제에는 `GraphicsEnvironment.isHeadless()` 분기를 추가했다. 화면이 없는 환경에서는 파일·문자·스레드 기능을 실행하고 안내를 출력한다. 사용자 홈의 기존 원문을 자동 교체하지는 않는다. 향후 이미지 빌드에는 udev의 `add` 이벤트를 명시적으로 발생시키는 수정도 반영된다.
 
@@ -70,7 +70,7 @@ QEMU 가상 NIC의 DHCP 주소 취득도 확인했다. HTTP/TCP 시험은 루프
 
 ### 남은 범위
 
-- 새 컴파일 대상 `openjdk`는 **네이티브 실행기 + JVM/JRE** 방식이다. 모든 Java 바이트코드를 JVM 없이 기계어로 변환하는 범용 AOT 컴파일러는 구현하지 않았다. 기존 x86 AOT의 지원 범위는 여전히 제한적이다.
+- 새 컴파일 maali `openjdk`는 **네이티브 실행기 + JVM/JRE** 방식이다. 모든 Java 바이트코드를 JVM 없이 기계어로 변환하는 범용 AOT 컴파일러는 구현하지 않았다. 기존 x86 AOT의 지원 범위는 여전히 제한적이다.
 - 실행 프로그램에는 main 진입점, 호환 클래스 버전과 의존 JAR/JNI가 필요하다. 개별 상용 프로그램, 모든 Java 모듈, 모든 문자권을 시험한 것은 아니다.
 - 한국어 Java 라이브러리는 파일·문자·통신·스레드·Swing을 위한 보조 API이며 JDK 전체 API의 한국어 번역판은 아니다.
 - Pi 4 전용 펌웨어·커널·장치 트리는 이미지에 들어 있지만 실제 SD 부팅, HDMI/KMS, USB, Wi-Fi, 물리 키보드의 한글 입력은 실기 확인이 남아 있다. QEMU는 Pi 장치를 에뮬레이션하는 시험이 아니다.

@@ -76,7 +76,7 @@ public final class 국가실행기 {
     static void erauszéien(Path Archiv_VALUE, Path Zil_VALUE) throws Exception {
         for (String Numm : 명령출력(Arrays.asList("tar","-tzf",Archiv_VALUE.toString())).split("\n")) 내부경로(Zil_VALUE, Numm);
         for (String Zeil : 명령출력(Arrays.asList("tar","-tvzf",Archiv_VALUE.toString())).split("\n"))
-            if (!Zeil.isEmpty() && Zeil.charAt(0) != '-' && Zeil.charAt(0) != 'd') throw new IOException("외부 링크 또는 특수 파일을 포함한 의존성");
+            if (!Zeil.isEmpty() && Zeil.charAt(0) != '-' && Zeil.charAt(0) != 'd') throw new IOException("외부 링크 또는 Spezial 파일을 포함한 의존성");
         Files.createDirectories(Zil_VALUE);
         int Status_VALUE = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",Archiv_VALUE.toString(),"-C",Zil_VALUE.toString()).inheritIO().start().waitFor();
         if (Status_VALUE != 0) throw new IOException("의존성 Archiv_VALUE Versioun_Späicher Feeler_VALUE");

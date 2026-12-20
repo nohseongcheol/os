@@ -14,7 +14,7 @@ include $(TOP)/py/py.mk
 CC = clang
 LD = aarch64-linux-gnu-ld
 NEWLIB_INCLUDE ?= /usr/include/newlib
-INC = -I. -I$(TOP) -I$(BUILD) -I../사용자 -I../../../posix-kor/arm64-native/포함 -isystem $(NEWLIB_INCLUDE)
+INC = -I. -I$(TOP) -I$(BUILD) -I../Horonsiraancho -I../../../posix-kor/arm64-native/포함 -isystem $(NEWLIB_INCLUDE)
 CFLAGS = --target=aarch64-none-elf -mcpu=cortex-a72 -mgeneral-regs-only -std=gnu11 -Os -g \
     -ffreestanding -fno-builtin -fno-stack-protector -fno-pic -fno-unwind-tables \
     -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -DNDEBUG $(INC)
@@ -22,8 +22,8 @@ SRC_C = 시작.c 제이코로스모듈.c shared/libc/string0.c shared/libc/print
 SRC_QSTR += 시작.c 제이코로스모듈.c extmod/modhashlib.c extmod/modjson.c
 OBJ = $(PY_CORE_O) $(addprefix $(BUILD)/,$(SRC_C:.c=.o)) $(BUILD)/수거저장기.o
 all: ../build/user/python.elf
-../build/user/python.elf: $(OBJ) ../build/user/start.o ../사용자/배치.ld
+../build/user/python.elf: $(OBJ) ../build/user/start.o ../Horonsiraancho/배치.ld
 	$(ECHO) "LINK $@"
-	$(Q)$(LD) -T ../사용자/배치.ld -z max-page-size=4096 --gc-sections -o $@ ../build/user/start.o $(OBJ)
+	$(Q)$(LD) -T ../Horonsiraancho/배치.ld -z max-page-size=4096 --gc-sections -o $@ ../build/user/start.o $(OBJ)
 include $(TOP)/py/mkrules.mk
 endif

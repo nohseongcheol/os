@@ -34,7 +34,7 @@ def Spustiť_2():
             기다리기(b'jkoros-native> ',0)
             셸('terminal');rukoväť_udalosť(.3)
             셸('mkdir first; cd first; export NAME=one')
-            odoslať('vi 첫째.py\n'.encode(),b'NORMAL')
+            odoslať('vi prvý.py\n'.encode(),b'NORMAL')
             odoslať('i값 = 21\nprint(VALUE * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             ukončiť_hovor_Posun=time.monotonic()+3
@@ -42,22 +42,22 @@ def Spustiť_2():
             odoslať(odkaz_VALUE_910d9d5a(1),b'TERMINAL FOCUS 2');rukoväť_udalosť(.2)
             assert b'/\r\n' in 셸('pwd')
             셸('export NAME=two')
-            odoslať('vi 둘째.txt\n'.encode(),b'NORMAL')
+            odoslať('vi druhý.txt\n'.encode(),b'NORMAL')
             odoslať('i두 번째 Okno\n'.encode(),b'INSERT')
             odoslať(kliknúť_tlačidlo(180,12),b'TERMINAL FOCUS 1');rukoväť_udalosť(.2)
             príkaz_MODE();odoslať(b':wq\r')
             assert b'one:/first' in 셸('echo "$NAME:$PWD"')
-            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in 셸('cat 첫째.py')
-            KR=셸('python 첫째.py');assert b'42\r\n' in KR,KR
+            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in 셸('cat prvý.py')
+            KR=셸('python prvý.py');assert b'42\r\n' in KR,KR
             # Close the first shell with its actual title-bar X; second editor resumes.
             odoslať(kliknúť_tlačidlo(560,63),b'TERMINAL FOCUS 2');rukoväť_udalosť(.2)
             príkaz_MODE();odoslať(b':wq\r')
             assert b'two:/' in 셸('echo "$NAME:$PWD"')
-            assert '두 번째 Okno'.encode() in 셸('cat 둘째.txt')
+            assert '두 번째 Okno'.encode() in 셸('cat druhý.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            odoslať('vi 둘째.txt\n'.encode(),b'NORMAL');odoslať(b'xu',b'NORMAL')
+            odoslať('vi druhý.txt\n'.encode(),b'NORMAL');odoslať(b'xu',b'NORMAL')
             odoslať(b'iX',b'INSERT');príkaz_MODE();odoslať(b':q\r',b'Unsaved')
-            odoslať(b':q!\r');assert '두 번째 Okno'.encode() in 셸('cat 둘째.txt')
+            odoslať(b':q!\r');assert '두 번째 Okno'.encode() in 셸('cat druhý.txt')
             odoslať(odkaz_VALUE_910d9d5a(1),b'TERMINAL FOCUS 1');rukoväť_udalosť(.2)
             odoslať(odkaz_VALUE_910d9d5a(1),b'TERMINAL FOCUS 3');rukoväť_udalosť(.2)
             odoslať(odkaz_VALUE_910d9d5a(1),b'TERMINAL FOCUS 4');rukoväť_udalosť(.2)

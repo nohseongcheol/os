@@ -12,11 +12,11 @@ import ipaddress
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
-from ip_config import read_config, qemu_network
+from 통신주소설정 import 설정읽기, 가상망설정
 
 기계주소 = bytes.fromhex('525400123456')
 관문기계주소 = bytes.fromhex('52550a000202')
-인터넷주소값 = ipaddress.IPv4Address(read_config(Path(__file__).resolve().parents[1])['IP']).packed
+인터넷주소값 = ipaddress.IPv4Address(설정읽기(Path(__file__).resolve().parents[1])['IP']).packed
 
 
 class 통신다리:
@@ -24,9 +24,9 @@ class 통신다리:
         if not 1024 <= 파일전송접속번호 <= 65535 or 50000 <= 파일전송접속번호 <= 50007:
             raise ValueError('FTP host port must be 1024..65535 excluding 50000..50007')
         자신.파일전송접속번호 = 파일전송접속번호
-        자신.ip_config = read_config(Path(__file__).resolve().parents[1])
+        자신.ip_config = 설정읽기(Path(__file__).resolve().parents[1])
         게스트주소 = 게스트주소 or 자신.ip_config['IP']
-        qemu_network(자신.ip_config, 게스트주소)
+        가상망설정(자신.ip_config, 게스트주소)
         주소=ipaddress.IPv4Address(게스트주소)
         자신.게스트주소=str(주소); 자신.현재주소=주소.packed
         주소=ipaddress.IPv4Address(호스트주소)
@@ -58,7 +58,7 @@ class 통신다리:
 
     def 전달인수(자신):
         직렬접속번호, 이더넷접속번호 = [문자열값.getsockname()[1] for 문자열값 in 자신.수신창구들]
-        전달규칙 = 'user,id=wan,' + qemu_network(자신.ip_config, 자신.게스트주소) + ',hostfwd=tcp:127.0.0.1:{}-{}:21'.format(자신.파일전송접속번호, 자신.게스트주소)
+        전달규칙 = 'user,id=wan,' + 가상망설정(자신.ip_config, 자신.게스트주소) + ',hostfwd=tcp:127.0.0.1:{}-{}:21'.format(자신.파일전송접속번호, 자신.게스트주소)
         for 접속번호 in range(50000, 50008):
             전달규칙 += ',hostfwd=tcp:127.0.0.1:{0}-{1}:{0}'.format(접속번호, 자신.게스트주소)
         for 통신규약, 호스트, 커널실행 in 자신.전달규칙들:
@@ -93,7 +93,7 @@ class 통신다리:
                     if len(자신.직렬전문)>=20 and 자신.직렬전문[0]>>4==4:
                         주소=bytes(자신.직렬전문[12:16])
                         try:
-                            qemu_network(자신.ip_config, str(ipaddress.IPv4Address(주소)))
+                            가상망설정(자신.ip_config, str(ipaddress.IPv4Address(주소)))
                             자신.현재주소=주소
                         except ValueError:
                             pass

@@ -77,7 +77,7 @@ class 네이티브시험(unittest.TestCase):
 
     def test_배열과참조(self):
         self.자바대조('''public class 시험 {
-            static int[] 만들기(int 크기) { return new int[크기]; }
+            static int[] 만들기(int saiz) { return new int[saiz]; }
             public static int 시작() {
                 int[] 가 = 만들기(8); int[] 나 = 가; int[] 빈것 = new int[0];
                 if (가 != 나 || 가 == null || 빈것.length != 0 || 가[7] != 0) return 99;

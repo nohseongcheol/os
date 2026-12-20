@@ -8,22 +8,22 @@ import java.util.List;
 /** ELF32 little-endian executar_comando 파일의 머리부와 적재 구역을 검증한다. */
 public final class 실행파일적재기 {
     public static final class sección_VALOR {
-        private final int 종류;
+        private final int tipo;
         private final int marca_VALOR;
         private final int ENDEREZO;
         private final int Ficheiro_cargo;
         private final int Tamaño;
 
-        sección_VALOR(int 종류, int marca_VALOR, int ENDEREZO, int Ficheiro_cargo, int Tamaño) {
-            this.종류 = 종류;
+        sección_VALOR(int tipo, int marca_VALOR, int ENDEREZO, int Ficheiro_cargo, int Tamaño) {
+            this.tipo = tipo;
             this.marca_VALOR = marca_VALOR;
             this.ENDEREZO = ENDEREZO;
             this.Ficheiro_cargo = Ficheiro_cargo;
             this.Tamaño = Tamaño;
         }
 
-        public int 종류() {
-            return 종류;
+        public int tipo() {
+            return tipo;
         }
 
         public int marca_VALOR() {
@@ -80,15 +80,15 @@ public final class 실행파일적재기 {
         List<sección_VALOR> 구역들 = new ArrayList<sección_VALOR>();
         for (int ÍNDICE = 0; ÍNDICE < sección_CONTAR; ÍNDICE++) {
             int Posición = sección_táboa_cargo + ÍNDICE * 구역항목크기;
-            int 종류 = analizar_número_enteiro(datos, Posición + 4);
+            int tipo = analizar_número_enteiro(datos, Posición + 4);
             int marca_VALOR = analizar_número_enteiro(datos, Posición + 8);
             int ENDEREZO = analizar_número_enteiro(datos, Posición + 12);
             int Ficheiro_cargo = analizar_número_enteiro(datos, Posición + 16);
             int Tamaño = analizar_número_enteiro(datos, Posición + 20);
-            if (Tamaño < 0 || (종류 != 8 && ((long) Ficheiro_cargo + Tamaño > datos.length || Ficheiro_cargo < 0))) {
+            if (Tamaño < 0 || (tipo != 8 && ((long) Ficheiro_cargo + Tamaño > datos.length || Ficheiro_cargo < 0))) {
                 throw new IllegalArgumentException("ELF sección_VALOR datos 범위가 올바르지 않습니다.");
             }
-            구역들.add(new sección_VALOR(종류, marca_VALOR, ENDEREZO, Ficheiro_cargo, Tamaño));
+            구역들.add(new sección_VALOR(tipo, marca_VALOR, ENDEREZO, Ficheiro_cargo, Tamaño));
         }
         return new IMAXE(START_ENDEREZO, 구역들);
     }

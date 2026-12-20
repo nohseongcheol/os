@@ -74,42 +74,42 @@ public final class sistem_vegël {
         }
         단말.Shkrimi("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
-    static boolean Prit_status(int 밀리초) {
-        int Ekzekuto=panel.밀리초();
-        while(panel.밀리초()-Ekzekuto<밀리초) {
+    static boolean Prit_status(int milisekondë) {
+        int Ekzekuto=panel.milisekondë();
+        while(panel.milisekondë()-Ekzekuto<milisekondë) {
             if(셸입출력.teknologjia_e_informacionit_ndërvepruese()!=0){int karakter_VALUE=panel.직렬읽기();if(karakter_VALUE==3 || karakter_VALUE=='q' || karakter_VALUE=='Q' || karakter_VALUE==27 || karakter_VALUE==-4096)return false;}
             panel.YIELD_CPU();
         }
         return true;
     }
     static void 응답시험() {
-        int 횟수=4, 제한=1000, objektiv=-1;
+        int 횟수=4, Limiti=1000, objektiv=-1;
         for(int pozicioni_INDEX=1;pozicioni_INDEX<njësi_COUNT();pozicioni_INDEX++) {
             if(같음(pozicioni_INDEX,"-c")){횟수=shifër_VALUE(++pozicioni_INDEX,100);if(횟수<1){dështim_VALUE("ping: -c 1..100");return;}}
-            else if(같음(pozicioni_INDEX,"-W")){제한=shifër_VALUE(++pozicioni_INDEX,10);if(제한<1){dështim_VALUE("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(objektiv<0)objektiv=pozicioni_INDEX;else{dështim_VALUE("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(같음(pozicioni_INDEX,"-W")){Limiti=shifër_VALUE(++pozicioni_INDEX,10);if(Limiti<1){dështim_VALUE("ping: -W 1..10 seconds");return;}Limiti*=1000;}
+            else if(objektiv<0)objektiv=pozicioni_INDEX;else{dështim_VALUE("사용법: ping [-c 횟수] [-W sekondë] IPv4");return;}
         }
         if(objektiv<0 || !주소읽기(objektiv)){dështim_VALUE("ping: an IPv4 address is required (DNS is not configured)");return;}
         int email=email_VALUE, 보낸수=0, RECEIVED_COUNT=0, 누적=0, 최솟값=100000, 최댓값=0;
         단말.Shkrimi("PING ");shkruaj_email(email);단말.Shkrimi(" 32 ICMP bytes\n");
-        boolean 계속=true;
-        for(int renditja_VALUE=1;renditja_VALUE<=횟수 && 계속;renditja_VALUE++) {
+        boolean Vazhdoni=true;
+        for(int renditja_VALUE=1;renditja_VALUE<=횟수 && Vazhdoni;renditja_VALUE++) {
             int 처리값=panel.dërgoj_përgjigje(email,renditja_VALUE);
             if(처리값<0){GABIM(처리값);break;}보낸수++;
-            int Ekzekuto=panel.밀리초();
-            while(panel.응답읽기(0)==-11 && panel.밀리초()-Ekzekuto<제한)if(!Prit_status(1)){계속=false;break;}
-            if(!계속)break;
+            int Ekzekuto=panel.milisekondë();
+            while(panel.응답읽기(0)==-11 && panel.milisekondë()-Ekzekuto<Limiti)if(!Prit_status(1)){Vazhdoni=false;break;}
+            if(!Vazhdoni)break;
             if(panel.응답읽기(0)==0){
                 int Ora_VALUE_4692cef5=panel.응답읽기(1);RECEIVED_COUNT++;누적+=Ora_VALUE_4692cef5;if(Ora_VALUE_4692cef5<최솟값)최솟값=Ora_VALUE_4692cef5;if(Ora_VALUE_4692cef5>최댓값)최댓값=Ora_VALUE_4692cef5;
                 단말.Shkrimi("32 bytes from ");shkruaj_email(email);단말.Shkrimi(" seq=");단말.수(renditja_VALUE);단말.Shkrimi(" ttl=");단말.수(panel.응답읽기(2));단말.Shkrimi(" time=");단말.수(Ora_VALUE_4692cef5);단말.Shkrimi(" ms\n");
             }else{단말.Shkrimi("Request timeout seq=");단말.수(renditja_VALUE);단말.문자(10);}
-            if(renditja_VALUE<횟수)계속=Prit_status(200);
+            if(renditja_VALUE<횟수)Vazhdoni=Prit_status(200);
         }
         단말.수(보낸수);단말.Shkrimi(" transmitted, ");단말.수(RECEIVED_COUNT);단말.Shkrimi(" received, ");단말.수(보낸수==0?100:(보낸수-RECEIVED_COUNT)*100/보낸수);단말.Shkrimi("% packet loss\n");
         if(RECEIVED_COUNT>0){단말.Shkrimi("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/RECEIVED_COUNT);단말.문자('/');단말.수(최댓값);단말.Shkrimi(" ms\n");}
-        명령해석기.llogaritje=계속?(RECEIVED_COUNT==0?1:0):130;
+        명령해석기.llogaritje=Vazhdoni?(RECEIVED_COUNT==0?1:0):130;
     }
-    static void shfaq_Aktivitet() { 단말.Shkrimi("up ");단말.수(panel.밀리초()/1000);단말.Shkrimi(" seconds\n"); }
+    static void shfaq_Aktivitet() { 단말.Shkrimi("up ");단말.수(panel.milisekondë()/1000);단말.Shkrimi(" seconds\n"); }
     static void shfaq_Memorie() {
         수항목("ARM RAM KiB (firmware): ",panel.pyetja_sistem(0,0));
         수항목("Kernel image+BSS+stack KiB: ",panel.pyetja_sistem(1,0));
@@ -123,7 +123,7 @@ public final class sistem_vegël {
     }
     static void shfaq_Tasks() {
         단말.Shkrimi("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.Shkrimi("1 - RUN - - ");단말.수(panel.밀리초());단말.Shkrimi(" kernel/shell\n");
+        단말.Shkrimi("1 - RUN - - ");단말.수(panel.milisekondë());단말.Shkrimi(" kernel/shell\n");
         for(int INDEX=1;INDEX<3;INDEX++)if(panel.detyrë_status(INDEX)>0){단말.수(INDEX+1);단말.Shkrimi(" - READY 64 - - kernel-task\n");}
         for(int INDEX=0;INDEX<4;INDEX++){
             int status_VALUE=panel.pyetja_sistem(20,INDEX);if(status_VALUE==0)continue;
@@ -153,7 +153,7 @@ public final class sistem_vegël {
     }
     static void shfaq_ndihmë() {
         단말.Shkrimi("--- Network / system commands ---\n");
-        for(int INDEX=0;INDEX<12;INDEX++){단말.Shkrimi(표준말(INDEX));단말.Shkrimi(" / ");단말.Shkrimi(관리명령.Word_SMS(INDEX));단말.Shkrimi(" : ");단말.Shkrimi(관리명령.설명(INDEX));단말.문자(10);}
+        for(int INDEX=0;INDEX<12;INDEX++){단말.Shkrimi(표준말(INDEX));단말.Shkrimi(" / ");단말.Shkrimi(관리명령.Word_SMS(INDEX));단말.Shkrimi(" : ");단말.Shkrimi(관리명령.Përshkrimi(INDEX));단말.문자(10);}
         단말.Shkrimi("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.Shkrimi("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.Shkrimi("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

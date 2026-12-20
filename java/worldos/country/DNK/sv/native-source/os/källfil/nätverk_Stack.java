@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** statisk_värde IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** statisk_värde IPv4/ARP/UDP. maximum 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class nätverk_Stack {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int nätverksmask = 0xffffff00; /* ip.conf:NETMASK */
@@ -140,9 +140,9 @@ public final class nätverk_Stack {
         int Nästa_objekt = (Adress & nätverksmask) == (내주소 & nätverksmask) ? Adress : gateway_värde;
         if (Nästa_objekt == 찾은주소) return 0;
         찾을주소 = Nästa_objekt;
-        int Kör = enhet_värde.밀리초(), Nästa_begäran = Kör;
-        while (enhet_värde.밀리초() - Kör < 1000) {
-            if (enhet_värde.밀리초() - Nästa_begäran >= 0) { begäran_ADRESS(Nästa_objekt); Nästa_begäran += 300; }
+        int Kör = enhet_värde.millisekund(), Nästa_begäran = Kör;
+        while (enhet_värde.millisekund() - Kör < 1000) {
+            if (enhet_värde.millisekund() - Nästa_begäran >= 0) { begäran_ADRESS(Nästa_objekt); Nästa_begäran += 300; }
             verifiera();
             if (찾은주소 == Nästa_objekt) return 0;
             enhet_värde.잠시양보();
@@ -170,10 +170,10 @@ public final class nätverk_Stack {
         RESULTAT = nätverk_drivrutin.skicka(utleverans_ram, längd_värde + 42);
         return RESULTAT < 0 ? RESULTAT : längd_värde;
     }
-    static int få(int handtag_värde, int[] data, int kapacitet_värde, int 제한) {
+    static int få(int handtag_värde, int[] data, int kapacitet_värde, int Gräns) {
         int fack_post = INDEX(handtag_värde);
         if (fack_post < 0) return -9;
-        int Kör = enhet_värde.밀리초();
+        int Kör = enhet_värde.millisekund();
         while (true) {
             verifiera();
             int längd_värde = BELOPP_längd[fack_post];
@@ -183,8 +183,8 @@ public final class nätverk_Stack {
                 for (int INDEX = 0; INDEX < längd_värde; INDEX++) data[INDEX] = BELOPP_data[fack_post * 1024 + INDEX];
                 return längd_värde;
             }
-            if (제한 == 0) return -11;
-            if (enhet_värde.밀리초() - Kör >= 제한) return -110;
+            if (Gräns == 0) return -11;
+            if (enhet_värde.millisekund() - Kör >= Gräns) return -110;
             enhet_värde.잠시양보();
         }
     }

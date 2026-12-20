@@ -35,8 +35,8 @@ static unsigned char 입력줄[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *Word_SMS,unsigned xëyma) {
     while(*Word_SMS)보드글자쓰기(*Word_SMS++);
-    char siifar_xëyma[12];unsigned 수=0;do{siifar_xëyma[수++]='0'+xëyma%10;xëyma/=10;}while(xëyma);
-    while(수)보드글자쓰기(siifar_xëyma[--수]);보드글자쓰기(10);
+    char siifar_xëyma[12];unsigned lim=0;do{siifar_xëyma[lim++]='0'+xëyma%10;xëyma/=10;}while(xëyma);
+    while(lim)보드글자쓰기(siifar_xëyma[--lim]);보드글자쓰기(10);
 }
 static assh_status_t jël_matuwaay_fatlekookaay(void *mbir,void **dëkkuwaay,size_t tolluwaay,enum assh_alloc_type_e 종류) {
     (void)mbir;(void)종류;
@@ -60,9 +60,9 @@ static void Tej_jokkalóo(void) {
     if(Nàttangoo_xëyma>=0)Tej_mbaal(Nàttangoo_xëyma);Nàttangoo_xëyma=-1;ndigel_xeet=0;jeexal_nekkin=-1;닫을예정=0;
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
-int 원격입력넣기(const unsigned char *mbir,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=mbir[순번];return 수;
+int 원격입력넣기(const unsigned char *mbir,unsigned lim) {
+    if(lim>sizeof(입력줄)-입력수)return -11;
+    for(unsigned 순번=0;순번<lim;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=mbir[순번];return lim;
 }
 int 원격입력(void) {
     if(!입력수)return -1;int Araf_xëyma=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return Araf_xëyma;
@@ -152,9 +152,9 @@ void 원격살피기(void) {
         if(njumte){jokkalóo_e05f319b=0;진단("SSH session error ",njumte);Tej_jokkalóo();return;}}
     if((!인증됨&&지금-접속시각>30000)||닫을예정==2||(닫을예정&&지금>=닫는시각)){Tej_jokkalóo();return;}
     if(Yoon_dugal_xabaar&&셸시작됨&&!닫을예정) {
-        if(출력수){size_t 수=sizeof(출력줄)-출력앞;if(수>출력수)수=출력수;if(수>2048)수=2048;
-            assh_status_t njumte=assh_channel_data(Yoon_dugal_xabaar,출력줄+출력앞,&수);
-            if(!njumte){출력앞=(출력앞+수)%sizeof(출력줄);출력수-=수;}
+        if(출력수){size_t lim=sizeof(출력줄)-출력앞;if(lim>출력수)lim=출력수;if(lim>2048)lim=2048;
+            assh_status_t njumte=assh_channel_data(Yoon_dugal_xabaar,출력줄+출력앞,&lim);
+            if(!njumte){출력앞=(출력앞+lim)%sizeof(출력줄);출력수-=lim;}
             else if(njumte!=ASSH_NO_DATA){Tej_jokkalóo();return;}
         }
         if(jeexal_nekkin>=0&&!출력수){unsigned char nekkin_xëyma[4];assh_store_u32(nekkin_xëyma,(uint32_t)jeexal_nekkin);
@@ -168,15 +168,15 @@ void 원격살피기(void) {
         assh_status_t njumte=ASSH_OK;int 쉬기=0,끊기=0;
         switch(xewxew.id) {
         case ASSH_EVENT_READ: {
-            int 수=통신읽기(Nàttangoo_xëyma,xewxew.transport.read.buf.data,xewxew.transport.read.buf.size);
-            if(수>0)xewxew.transport.read.transferred=수;
-            else if(수==-11)쉬기=1;else 끊기=1;
+            int lim=통신읽기(Nàttangoo_xëyma,xewxew.transport.read.buf.data,xewxew.transport.read.buf.size);
+            if(lim>0)xewxew.transport.read.transferred=lim;
+            else if(lim==-11)쉬기=1;else 끊기=1;
             break;
         }
         case ASSH_EVENT_WRITE: {
-            int 수=통신쓰기(Nàttangoo_xëyma,xewxew.transport.write.buf.data,xewxew.transport.write.buf.size);
-            if(수>0)xewxew.transport.write.transferred=수;
-            else if(수==-11)쉬기=1;else 끊기=1;
+            int lim=통신쓰기(Nàttangoo_xëyma,xewxew.transport.write.buf.data,xewxew.transport.write.buf.size);
+            if(lim>0)xewxew.transport.write.transferred=lim;
+            else if(lim==-11)쉬기=1;else 끊기=1;
             break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_METHODS:
@@ -203,10 +203,10 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *mbir=&xewxew.connection.channel_data;
             if(!셸시작됨||mbir->ch!=Yoon_dugal_xabaar||mbir->ext){끊기=1;break;}
-            unsigned 수=mbir->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
-            for(unsigned 순번=0;순번<수;순번++)if(mbir->data.data[순번]==4){jeexal_nekkin=0;수=순번;mbir->transferred=mbir->data.size;break;}
-            원격입력넣기(mbir->data.data,수);if(!mbir->transferred)mbir->transferred=수;
-            if(!수&&jeexal_nekkin<0)쉬기=1;
+            unsigned lim=mbir->data.size;if(lim>sizeof(입력줄)-입력수)lim=sizeof(입력줄)-입력수;
+            for(unsigned 순번=0;순번<lim;순번++)if(mbir->data.data[순번]==4){jeexal_nekkin=0;lim=순번;mbir->transferred=mbir->data.size;break;}
+            원격입력넣기(mbir->data.data,lim);if(!mbir->transferred)mbir->transferred=lim;
+            if(!lim&&jeexal_nekkin<0)쉬기=1;
             break;
         }
         case ASSH_EVENT_CHANNEL_EOF: break; /* stdin EOF does not close stdout. */

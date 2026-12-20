@@ -12,9 +12,9 @@ public final class buum_defarkat {
         for(int 자리=시작자리;자리<끝자리;자리++) {
             int kotu_araf=dugal_xabaar_lim.charAt(자리);
             if(kotu_araf>=0xd800 && kotu_araf<=0xdbff && 자리+1<끝자리)kotu_araf=0x10000+((kotu_araf-0xd800)<<10)+dugal_xabaar_lim.charAt(++자리)-0xdc00;
-            int 수=kotu_araf<128?1:kotu_araf<2048?2:kotu_araf<65536?3:4;
-            if(바이트수+수>62)return;
-            for(int SEQUENCE_xëyma=수-1;SEQUENCE_xëyma>=0;SEQUENCE_xëyma--)명령후보[바이트수++]=수==1?kotu_araf:SEQUENCE_xëyma==수-1?(수==2?0xc0:수==3?0xe0:0xf0)|(kotu_araf>>(6*SEQUENCE_xëyma)):0x80|((kotu_araf>>(6*SEQUENCE_xëyma))&63);
+            int lim=kotu_araf<128?1:kotu_araf<2048?2:kotu_araf<65536?3:4;
+            if(바이트수+lim>62)return;
+            for(int SEQUENCE_xëyma=lim-1;SEQUENCE_xëyma>=0;SEQUENCE_xëyma--)명령후보[바이트수++]=lim==1?kotu_araf:SEQUENCE_xëyma==lim-1?(lim==2?0xc0:lim==3?0xe0:0xf0)|(kotu_araf>>(6*SEQUENCE_xëyma)):0x80|((kotu_araf>>(6*SEQUENCE_xëyma))&63);
         }
         if(바이트수<입력길이)return;
         for(int 자리=0;자리<입력길이;자리++)if(명령후보[자리]!=명령해석기.buum[자리])return;
@@ -40,11 +40,11 @@ public final class buum_defarkat {
         while (폭(Door_palanteer, barab_bees_mën_a_bind_xëyma) > 보이는폭()) Door_palanteer = woñeeku_xëyma(Door_palanteer);
         int 끝자리 = Door_palanteer;
         while (끝자리 < tolluwaay && 폭(Door_palanteer, woñeeku_xëyma(끝자리)) <= 보이는폭()) 끝자리 = woñeeku_xëyma(끝자리);
-        단말.biir("\r\u001b["); 단말.수(Tegtalu_ndigel ? 16 : 7); 단말.biir("G\u001b[K");
+        단말.biir("\r\u001b["); 단말.lim(Tegtalu_ndigel ? 16 : 7); 단말.biir("G\u001b[K");
         if (Door_palanteer > 0) 단말.문자('<');
         for (int wërngël_àlluwa_tur = Door_palanteer; wërngël_àlluwa_tur < 끝자리; wërngël_àlluwa_tur++) 보드.직렬쓰기(명령해석기.buum[wërngël_àlluwa_tur]);
         단말.문자(끝자리 < tolluwaay ? '>' : ' ');
-        단말.biir("\u001b["); 단말.수(폭(barab_bees_mën_a_bind_xëyma, 끝자리) + 1); 단말.문자('D');
+        단말.biir("\u001b["); 단말.lim(폭(barab_bees_mën_a_bind_xëyma, 끝자리) + 1); 단말.문자('D');
         가로보기 = Door_palanteer > 0 || 끝자리 < tolluwaay || 폭(0, tolluwaay) > 보이는폭();
     }
     static void 기록넣기() {
@@ -67,7 +67,7 @@ public final class buum_defarkat {
     }
     static void féeñal_làq() {
         for (int 항목수 = 0; 항목수 < 기록수; 항목수++) {
-            int 보관칸 = (làq_Dënk_jeexal + 16 - 기록수 + 항목수) % 16; 단말.수(항목수 + 1); 단말.biir("  ");
+            int 보관칸 = (làq_Dënk_jeexal + 16 - 기록수 + 항목수) % 16; 단말.lim(항목수 + 1); 단말.biir("  ");
             for (int wërngël_àlluwa_tur = 0; wërngël_àlluwa_tur < làq_diir[보관칸]; wërngël_àlluwa_tur++) 보드.직렬쓰기(làq_Dënk[보관칸 * 1024 + wërngël_àlluwa_tur]); 단말.문자(10);
         }
     }

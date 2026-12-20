@@ -20,7 +20,7 @@ class 되돌림서버:
                 수신됨.append(('tcp',bytes(dàta)));자신.request.sendall(dàta)
         class 전문요청처리(socketserver.BaseRequestHandler):
             def handle(자신):
-                dàta,소켓=자신.request;수신됨.append(('udp',dàta));소켓.sendto(dàta,자신.client_address)
+                dàta,Socaid=자신.request;수신됨.append(('udp',dàta));Socaid.sendto(dàta,자신.client_address)
         자신.ceangal_smachd=socketserver.ThreadingTCPServer(('127.0.0.1',TCP_port),연결요청처리)
         try:자신.전문제어=socketserver.ThreadingUDPServer(('127.0.0.1',UDP_port),전문요청처리)
         except Exception:자신.ceangal_smachd.server_close();raise

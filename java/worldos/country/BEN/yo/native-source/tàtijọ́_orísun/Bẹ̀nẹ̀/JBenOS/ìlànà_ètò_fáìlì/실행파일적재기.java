@@ -8,22 +8,22 @@ import java.util.List;
 /** ELF32 little-endian ṣiṣẹ́_àṣẹ 파일의 머리부와 적재 구역을 검증한다. */
 public final class 실행파일적재기 {
     public static final class abala_iye {
-        private final int 종류;
+        private final int ẹka;
         private final int ipe_àkíyèsí_sí_iye;
         private final int àdírẹ́ẹ̀sì;
         private final int 파일위치;
         private final int Ìwọ̀n;
 
-        abala_iye(int 종류, int ipe_àkíyèsí_sí_iye, int àdírẹ́ẹ̀sì, int 파일위치, int Ìwọ̀n) {
-            this.종류 = 종류;
+        abala_iye(int ẹka, int ipe_àkíyèsí_sí_iye, int àdírẹ́ẹ̀sì, int 파일위치, int Ìwọ̀n) {
+            this.ẹka = ẹka;
             this.ipe_àkíyèsí_sí_iye = ipe_àkíyèsí_sí_iye;
             this.àdírẹ́ẹ̀sì = àdírẹ́ẹ̀sì;
             this.파일위치 = 파일위치;
             this.Ìwọ̀n = Ìwọ̀n;
         }
 
-        public int 종류() {
-            return 종류;
+        public int ẹka() {
+            return ẹka;
         }
 
         public int ipe_àkíyèsí_sí_iye() {
@@ -80,15 +80,15 @@ public final class 실행파일적재기 {
         List<abala_iye> 구역들 = new ArrayList<abala_iye>();
         for (int wá_atọ̀ka_àkóónú = 0; wá_atọ̀ka_àkóónú < 구역수; wá_atọ̀ka_àkóónú++) {
             int 위치 = 구역표위치 + wá_atọ̀ka_àkóónú * abala_ìgbéwọlé_ìwọn;
-            int 종류 = ìpínsíwẹ́wẹ́_nọ́ńbà_odindi(détà, 위치 + 4);
+            int ẹka = ìpínsíwẹ́wẹ́_nọ́ńbà_odindi(détà, 위치 + 4);
             int ipe_àkíyèsí_sí_iye = ìpínsíwẹ́wẹ́_nọ́ńbà_odindi(détà, 위치 + 8);
             int àdírẹ́ẹ̀sì = ìpínsíwẹ́wẹ́_nọ́ńbà_odindi(détà, 위치 + 12);
             int 파일위치 = ìpínsíwẹ́wẹ́_nọ́ńbà_odindi(détà, 위치 + 16);
             int Ìwọ̀n = ìpínsíwẹ́wẹ́_nọ́ńbà_odindi(détà, 위치 + 20);
-            if (Ìwọ̀n < 0 || (종류 != 8 && ((long) 파일위치 + Ìwọ̀n > détà.length || 파일위치 < 0))) {
+            if (Ìwọ̀n < 0 || (ẹka != 8 && ((long) 파일위치 + Ìwọ̀n > détà.length || 파일위치 < 0))) {
                 throw new IllegalArgumentException("ELF abala_iye détà 범위가 올바르지 않습니다.");
             }
-            구역들.add(new abala_iye(종류, ipe_àkíyèsí_sí_iye, àdírẹ́ẹ̀sì, 파일위치, Ìwọ̀n));
+            구역들.add(new abala_iye(ẹka, ipe_àkíyèsí_sí_iye, àdírẹ́ẹ̀sì, 파일위치, Ìwọ̀n));
         }
         return new àwòrán(bẹ̀rẹ̀_àdírẹ́ẹ̀sì, 구역들);
     }

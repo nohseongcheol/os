@@ -34,7 +34,7 @@ def Køyr_2():
             기다리기(b'jkoros-native> ',0)
             grensesnitt('terminal');handtak_hending(.3)
             grensesnitt('mkdir first; cd first; export NAME=one')
-            sende('vi 첫째.py\n'.encode(),b'NORMAL')
+            sende('vi første.py\n'.encode(),b'NORMAL')
             sende('i값 = 21\nprint(VALUE * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             avslutte_OFFSET=time.monotonic()+3
@@ -42,22 +42,22 @@ def Køyr_2():
             sende(snarveg_VALUE(1),b'TERMINAL FOCUS 2');handtak_hending(.2)
             assert b'/\r\n' in grensesnitt('pwd')
             grensesnitt('export NAME=two')
-            sende('vi 둘째.txt\n'.encode(),b'NORMAL')
+            sende('vi andre.txt\n'.encode(),b'NORMAL')
             sende('i두 번째 vindauge\n'.encode(),b'INSERT')
             sende(klikk_knapp(180,12),b'TERMINAL FOCUS 1');handtak_hending(.2)
             kommando_MODE();sende(b':wq\r')
             assert b'one:/first' in grensesnitt('echo "$NAME:$PWD"')
-            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in grensesnitt('cat 첫째.py')
-            forretningsmål=grensesnitt('python 첫째.py');assert b'42\r\n' in forretningsmål,forretningsmål
+            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in grensesnitt('cat første.py')
+            forretningsmål=grensesnitt('python første.py');assert b'42\r\n' in forretningsmål,forretningsmål
             # Close the first shell with its actual title-bar X; second editor resumes.
             sende(klikk_knapp(560,63),b'TERMINAL FOCUS 2');handtak_hending(.2)
             kommando_MODE();sende(b':wq\r')
             assert b'two:/' in grensesnitt('echo "$NAME:$PWD"')
-            assert '두 번째 vindauge'.encode() in grensesnitt('cat 둘째.txt')
+            assert '두 번째 vindauge'.encode() in grensesnitt('cat andre.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            sende('vi 둘째.txt\n'.encode(),b'NORMAL');sende(b'xu',b'NORMAL')
+            sende('vi andre.txt\n'.encode(),b'NORMAL');sende(b'xu',b'NORMAL')
             sende(b'iX',b'INSERT');kommando_MODE();sende(b':q\r',b'Unsaved')
-            sende(b':q!\r');assert '두 번째 vindauge'.encode() in grensesnitt('cat 둘째.txt')
+            sende(b':q!\r');assert '두 번째 vindauge'.encode() in grensesnitt('cat andre.txt')
             sende(snarveg_VALUE(1),b'TERMINAL FOCUS 1');handtak_hending(.2)
             sende(snarveg_VALUE(1),b'TERMINAL FOCUS 3');handtak_hending(.2)
             sende(snarveg_VALUE(1),b'TERMINAL FOCUS 4');handtak_hending(.2)

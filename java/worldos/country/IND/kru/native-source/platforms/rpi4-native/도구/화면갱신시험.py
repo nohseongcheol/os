@@ -14,7 +14,7 @@ def 시작():
     목적 = 기준/'build/verification/redraw'; 목적.mkdir(parents=True, exist_ok=True)
     기록 = {'passed': False, 'test_environment': 'host CPU, Java AOT framebuffer composition and native terminal/widgets with memory framebuffer',
           'kernel_sha256': hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest(),
-          'source_sha256': {이름: hashlib.sha256((기준/이름).read_bytes()).hexdigest() for 이름 in 검증원문들}}
+          'source_sha256': {नामे: hashlib.sha256((기준/नामे).read_bytes()).hexdigest() for नामे in 검증원문들}}
     try:
         클래스경로 = 목적/'classes'; 클래스경로.mkdir(exist_ok=True)
         subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(클래스경로),
@@ -30,16 +30,16 @@ def 시작():
         그림목적 = 목적/'그림.o'
         subprocess.check_call(['clang', '-std=c11', '-O2', '-c', str(목적/'그림.c'), '-o', str(그림목적)])
         subprocess.check_call(명령+[str(그림목적), 'build/terminal-font.S', '-o', str(목적/'화면갱신시험')], cwd=str(기준))
-        결과 = subprocess.check_output([str(목적/'화면갱신시험')], timeout=30).decode()
-        (목적/'검증.log').write_text(결과)
-        맞음 = re.search(r'([\d.]+) ms/move; (\d+) framebuffer writes/move', 결과)
-        assert 맞음 and 'PASS:' in 결과, 결과
+        ख़ंजपा = subprocess.check_output([str(목적/'화면갱신시험')], timeout=30).decode()
+        (목적/'검증.log').write_text(ख़ंजपा)
+        맞음 = re.search(r'([\d.]+) ms/move; (\d+) framebuffer writes/move', ख़ंजपा)
+        assert 맞음 and 'PASS:' in ख़ंजपा, ख़ंजपा
         기록.update(passed=True, move_count=80, resize_count=40, window_count=4,
                    host_cpu_ms_per_move=float(맞음[1]), mean_framebuffer_writes_per_move=int(맞음[2]),
                    full_redraw_reference_equal=True, untouched_outside_damage=True,
                    unchanged_pixels_not_written=True, repeated_position_not_repainted=True,
                    padded_stride_preserved=True)
-        print(결과, end='')
+        print(ख़ंजपा, end='')
     finally:
         (목적/'report.json').write_text(json.dumps(기록, ensure_ascii=False, indent=2)+'\n')
 

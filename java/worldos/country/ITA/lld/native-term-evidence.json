@@ -38,5 +38,464 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Impostaziuns",
+      "오류": "Fal",
+      "크기": "Grandëza",
+      "파일": "Documënt",
+      "도구": "Strumënc",
+      "취소": "Scancelea",
+      "가운데": "mesan",
+      "값": "Valur",
+      "둘": "doi",
+      "색": "color",
+      "설명": "Descrizion",
+      "암호": "Parola_tle",
+      "언어": "Rujeneda",
+      "왼쪽": "man_ciancia",
+      "이름": "inom",
+      "첫째": "prim",
+      "하나": "un",
+      "경계": "cunfin",
+      "나라": "paeje",
+      "단어": "parola",
+      "도움": "assistenza",
+      "동작": "at",
+      "둘째": "segondo",
+      "모양": "forma",
+      "방향": "direzion",
+      "셋째": "terz",
+      "수": "numer",
+      "수량": "cuantità",
+      "시간": "tëmp",
+      "위치": "cèria",
+      "이유": "rejon",
+      "정보": "nfurmazion",
+      "조건": "cundizion",
+      "초": "secunt",
+      "최대": "mascima",
+      "통신": "comunicazion",
+      "확장": "estenscion",
+      "환경": "ambient",
+      "test_낱말": "test_parola",
+      "test_언어": "test_Rujeneda",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "mesan",
+      "wikt/middle",
+      {
+        "entry_language_code": "lld",
+        "form": "mediānus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "값": [
+      "Valur",
+      "mw/redirect-value"
+    ],
+    "경계": [
+      "cunfin",
+      "wikt-native/Ladin",
+      {
+        "entry_language": "Ladin",
+        "form": "confīnis",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "나라": [
+      "paeje",
+      "plm/27872404/lld-000",
+      {
+        "entry_language_code": "lld",
+        "form": "pāgēnsis",
+        "language": "la-lat",
+        "relation": "derived"
+      }
+    ],
+    "단어": [
+      "parola",
+      "wikt-native/Ladin",
+      {
+        "entry_language": "Ladin",
+        "form": "-",
+        "language": "la-lat",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "Strumënc",
+      "mw/toolbox"
+    ],
+    "도움": [
+      "assistenza",
+      "wikt-native/Ladin"
+    ],
+    "동작": [
+      "at",
+      "wikt-native/Ladin",
+      {
+        "entry_language": "Ladin",
+        "form": "actus",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "둘": [
+      "doi",
+      "wikt/two",
+      {
+        "entry_language_code": "lld",
+        "form": "duo",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "segondo",
+      "wikt-native/Ladin",
+      {
+        "entry_language": "Ladin",
+        "form": "secundus",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "모양": [
+      "forma",
+      "wikt-native/Ladin",
+      {
+        "entry_language": "Ladin",
+        "form": "fōrma",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "방향": [
+      "direzion",
+      "wikt-native/Ladin"
+    ],
+    "색": [
+      "color",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Descrizion",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "terz",
+      "wikt-native/Ladin",
+      {
+        "entry_language": "Ladin",
+        "form": "tertius",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "수": [
+      "numer",
+      "plm/27917043/lld-000",
+      {
+        "entry_language_code": "lld",
+        "form": "numerus",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "수량": [
+      "cuantità",
+      "wikt-native/Ladin"
+    ],
+    "시간": [
+      "tëmp",
+      "plm/27951667/lld-000",
+      {
+        "entry_language_code": "lld",
+        "form": "tempus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "암호": [
+      "Parola tle",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Rujeneda",
+      "mw/pagelang-language"
+    ],
+    "왼쪽": [
+      "man ciancia",
+      "wikt/left"
+    ],
+    "위치": [
+      "cèria",
+      "wikt-native/Ladin",
+      {
+        "entry_language": "Ladin",
+        "form": "carricō",
+        "language": "la-lat",
+        "relation": "derived"
+      }
+    ],
+    "이름": [
+      "inom",
+      "wikt/name",
+      {
+        "entry_language": "Ladin",
+        "form": "nōmen",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "이유": [
+      "rejon",
+      "wikt-native/Ladin",
+      {
+        "entry_language": "Ladin",
+        "form": "ratiō",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정보": [
+      "nfurmazion",
+      "wikt-native/Ladin"
+    ],
+    "조건": [
+      "cundizion",
+      "wikt-native/Ladin"
+    ],
+    "첫째": [
+      "prim",
+      "wikt/first",
+      {
+        "entry_language": "Ladin",
+        "form": "prīmus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "secunt",
+      "cldr/date-field-second"
+    ],
+    "최대": [
+      "mascima",
+      "wikt-native/Ladin"
+    ],
+    "통신": [
+      "comunicazion",
+      "wikt-native/Ladin"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "un",
+      "wikt/one",
+      {
+        "entry_language_code": "lld",
+        "form": "ūnus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "확장": [
+      "estenscion",
+      "wikt-native/Ladin"
+    ],
+    "환경": [
+      "ambient",
+      "wikt-native/Ladin"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Ladin/cunfin": {
+      "url": "https://en.wiktionary.org/wiki/cunfin#Ladin",
+      "language": "lld"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt-native/Ladin/parola": {
+      "url": "https://en.wiktionary.org/wiki/parola#Ladin",
+      "language": "lld"
+    },
+    "wikt-native/Ladin/assistenza": {
+      "url": "https://en.wiktionary.org/wiki/assistenza#Ladin",
+      "language": "lld"
+    },
+    "wikt-native/Ladin/at": {
+      "url": "https://en.wiktionary.org/wiki/at#Ladin",
+      "language": "lld"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Ladin/segondo": {
+      "url": "https://en.wiktionary.org/wiki/segondo#Ladin",
+      "language": "lld"
+    },
+    "wikt-native/Ladin/forma": {
+      "url": "https://en.wiktionary.org/wiki/forma#Ladin",
+      "language": "lld"
+    },
+    "wikt-native/Ladin/direzion": {
+      "url": "https://en.wiktionary.org/wiki/direzion#Ladin",
+      "language": "lld"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt-native/Ladin/terz": {
+      "url": "https://en.wiktionary.org/wiki/terz#Ladin",
+      "language": "lld"
+    },
+    "wikt-native/Ladin/cuantità": {
+      "url": "https://en.wiktionary.org/wiki/cuantit%C3%A0#Ladin",
+      "language": "lld"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt-native/Ladin/cèria": {
+      "url": "https://en.wiktionary.org/wiki/c%C3%A8ria#Ladin",
+      "language": "lld"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "wikt-native/Ladin/rejon": {
+      "url": "https://en.wiktionary.org/wiki/rejon#Ladin",
+      "language": "lld"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Ladin/nfurmazion": {
+      "url": "https://en.wiktionary.org/wiki/nfurmazion#Ladin",
+      "language": "lld"
+    },
+    "wikt-native/Ladin/cundizion": {
+      "url": "https://en.wiktionary.org/wiki/cundizion#Ladin",
+      "language": "lld"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/Ladin/mascima": {
+      "url": "https://en.wiktionary.org/wiki/mascima#Ladin",
+      "language": "lld"
+    },
+    "wikt-native/Ladin/comunicazion": {
+      "url": "https://en.wiktionary.org/wiki/comunicazion#Ladin",
+      "language": "lld"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt-native/Ladin/estenscion": {
+      "url": "https://en.wiktionary.org/wiki/estenscion#Ladin",
+      "language": "lld"
+    },
+    "wikt-native/Ladin/ambient": {
+      "url": "https://en.wiktionary.org/wiki/ambient#Ladin",
+      "language": "lld"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_parola",
+      "subject_role": "단어",
+      "attestation": [
+        "parola",
+        "wikt-native/Ladin",
+        {
+          "entry_language": "Ladin",
+          "form": "-",
+          "language": "la-lat",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Ladin/parola": {
+          "url": "https://en.wiktionary.org/wiki/parola#Ladin",
+          "language": "lld"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Rujeneda",
+      "subject_role": "언어",
+      "attestation": [
+        "Rujeneda",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

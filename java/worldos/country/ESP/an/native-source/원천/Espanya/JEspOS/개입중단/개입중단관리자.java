@@ -6,7 +6,7 @@ import java.util.Arrays;
 /** IDT의 Java 관리 측 처리기 등록과 분배를 담당한다. */
 public final class 개입중단관리자 {
     private final 개입중단처리기[] 처리기들 = new 개입중단처리기[256];
-    private boolean 활성;
+    private boolean Activo;
 
     public void 등록(int 번호, 개입중단처리기 처리기) {
         번호확인(번호);
@@ -20,7 +20,7 @@ public final class 개입중단관리자 {
 
     public int 분배(int 번호, int 저장된쌓임주소) {
         번호확인(번호);
-        if (!활성) {
+        if (!Activo) {
             return 저장된쌓임주소;
         }
         개입중단처리기 처리기 = 처리기들[번호];
@@ -28,15 +28,15 @@ public final class 개입중단관리자 {
     }
 
     public void 활성화() {
-        활성 = true;
+        Activo = true;
     }
 
     public void 비활성화() {
-        활성 = false;
+        Activo = false;
     }
 
     public boolean 활성인가() {
-        return 활성;
+        return Activo;
     }
 
     public void 모두해제() {

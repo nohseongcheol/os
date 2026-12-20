@@ -72,11 +72,11 @@ def daw():
             Wëreef('echo recovered | wc -c','10\n')
             Wëreef("python -c 'import jkoros; print(jkoros.read("+'"/작업/jëfekaay_f5044b9b.txt"'+"))'",'456','exit 0')
             Wëreef('cd /; javac Hello.java','Compiled:','exit 0')
-            Wëreef('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in bara_denc('/작업/자바.txt')
+            Wëreef('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in bara_denc('/작업/Java.txt')
             Wëreef('cd 작업; echo "echo script > 실행결과" > ndigel.sh; echo "false || echo recovered >> 실행결과" >> ndigel.sh; sh ndigel.sh')
             assert bara_denc('실행결과')==b'script\nrecovered\n'
             Wëreef('rm 실행결과; echo "exit 7" > Génn_jëfekaay.sh; sh Génn_jëfekaay.sh; echo $?','7\n')
-            Wëreef('rm Génn_jëfekaay.sh ndigel.sh jëfekaay_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            Wëreef('rm Génn_jëfekaay.sh ndigel.sh jëfekaay_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             wéral_tënk['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             Wëreef('echo history-proof','history-proof')
             결과=Yónnee(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert 결과.count('history-proof')>=2, 결과

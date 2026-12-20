@@ -26,10 +26,10 @@ atexit.register(_난수정리)
 
 def 원격난수인수():
     # QEMU raspi4b에는 RNG200이 없다. 실행마다 OS CSPRNG로 새 씨앗을 준다.
-    with tempfile.NamedTemporaryFile(prefix='jkoros-entropy-', delete=False) as 파일:
-        파일.write(b'JKRENRG1' + os.urandom(32))
-        _난수파일들.append(파일.name)
-    return ['-device', 'loader,file={},addr=0x01ff0000,force-raw=on'.format(파일.name)]
+    with tempfile.NamedTemporaryFile(prefix='jkoros-entropy-', delete=False) as fijlla:
+        fijlla.write(b'JKRENRG1' + os.urandom(32))
+        _난수파일들.append(fijlla.name)
+    return ['-device', 'loader,file={},addr=0x01ff0000,force-raw=on'.format(fijlla.name)]
 
 
 def 모의기계():

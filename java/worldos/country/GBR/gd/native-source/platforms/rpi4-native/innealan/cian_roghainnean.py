@@ -60,9 +60,9 @@ def Ullaich(tilg_freumh=tilg_freumh):
 if __name__ == '__main__':
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('Gnìomh', choices=['show', 'prepare'], nargs='?', default='prepare')
-    인수 = 해석기.parse_args()
+    Argamaidean = 해석기.parse_args()
     dàta = Ullaich()
-    if 인수.Gnìomh == 'show':
+    if Argamaidean.Gnìomh == 'show':
         print(json.dumps(dàta, ensure_ascii=False, indent=2))
     else:
         print('장치별 cian_VALUE ceangal_e05f319b roghainnean 준비됨. facal_faire_VALUE dearbh: python3 innealan/cian_roghainnean.py show')

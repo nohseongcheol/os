@@ -48,7 +48,7 @@ public final class 체계호출 {
             int botelele_boleng = arei_botelele(라);
             if (botelele_boleng < 0) return botelele_boleng;
             if (마 < 0 || 마 > botelele_boleng || 마 > 1024) return -90;
-            for (int 위치 = 0; 위치 < 마; 위치++) 임시자료[위치] = 실행관리.수(라 + 4 + 위치 * 4) & 255;
+            for (int Boemo = 0; Boemo < 마; Boemo++) 임시자료[Boemo] = 실행관리.수(라 + 4 + Boemo * 4) & 255;
             return Netweke_kgoboko.Romela(가, 나, 다, 임시자료, 마);
         }
         if (lokela == 12) {
@@ -56,7 +56,7 @@ public final class 체계호출 {
             if (botelele_boleng < 0) return botelele_boleng;
             if (다 < 0 || 다 > 2000) return -22;
             int 결과 = Netweke_kgoboko.받기(가, 임시자료, botelele_boleng < 1024 ? botelele_boleng : 1024, 다);
-            if (결과 >= 0) for (int 위치 = 0; 위치 < 결과; 위치++) 실행관리.수쓰기(나 + 4 + 위치 * 4, 임시자료[위치]);
+            if (결과 >= 0) for (int Boemo = 0; Boemo < 결과; Boemo++) 실행관리.수쓰기(나 + 4 + Boemo * 4, 임시자료[Boemo]);
             return 결과;
         }
         if (lokela == 13) return Netweke_kgoboko.Tswalela(가);

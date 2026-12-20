@@ -2,8 +2,8 @@
 /** ARM64 maṣíìnì 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class 보드 {
     public static native int 표시화소읽기(int 가로, int 세로);
-    public static native void kọ_ṣàfihàn_píkísẹ̀(int 가로, int 세로, int 색);
-    public static native int ìṣòjìjí(int 종류, int ìṣe);
+    public static native void kọ_ṣàfihàn_píkísẹ̀(int 가로, int 세로, int ní_àwọ̀);
+    public static native int ìṣòjìjí(int ẹka, int ìṣe);
     public static native void parí_Ìjìnnà_àṣẹ(int ipò_iye);
     public static native void 원격대기(int ipò_iye);
     public static native void 직렬쓰기(int iye);
@@ -13,7 +13,7 @@ public final class 보드 {
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int 세로, int 색);
+    public static native void 화면점(int 가로, int 세로, int ní_àwọ̀);
     public static native void ti_dádúró_díẹ̀_CPU();
     public static native int Ṣẹ̀dá_iṣẹ́(int wá_atọ̀ka_àkóónú);
     public static native int iṣẹ́_ipò(int wá_atọ̀ka_àkóónú);

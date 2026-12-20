@@ -52,16 +52,16 @@ public final class Penjadual {
     }
 
     public int 자식기다리기(Proses_VALUE 부모, int 자식식별자, boolean 기다리지않음) {
-        for (Proses_VALUE 후보 : Proses_Senarai.values()) {
-            if (후보.부모식별자() != 부모.식별자()) {
+        for (Proses_VALUE calon : Proses_Senarai.values()) {
+            if (calon.부모식별자() != 부모.식별자()) {
                 continue;
             }
-            if (자식식별자 > 0 && 후보.식별자() != 자식식별자) {
+            if (자식식별자 > 0 && calon.식별자() != 자식식별자) {
                 continue;
             }
-            if (후보.status_VALUE() == Proses_status.Keluar_aplikasi) {
-                int ukuran = (후보.Keluar_kod() & 0xff) << 8;
-                Proses_Senarai.remove(Integer.valueOf(후보.식별자()));
+            if (calon.status_VALUE() == Proses_status.Keluar_aplikasi) {
+                int ukuran = (calon.Keluar_kod() & 0xff) << 8;
+                Proses_Senarai.remove(Integer.valueOf(calon.식별자()));
                 return ukuran;
             }
             return 기다리지않음 ? 0 : -11;

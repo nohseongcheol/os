@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import Turkmaniston.JTkmOS.기억공간.Xotira_menejer;
 import Turkmaniston.JTkmOS.기억공간.sahifa_menejer;
-import Turkmaniston.JTkmOS.입력.입력사건;
+import Turkmaniston.JTkmOS.Kiritish.입력사건;
 import Turkmaniston.JTkmOS.작업.Jarayon_VALUE;
 import Turkmaniston.JTkmOS.체계호출.체계호출;
 import Turkmaniston.JTkmOS.fayllar_tizimi.실행파일적재기;
@@ -121,7 +121,7 @@ public final class 전체시험 {
 
         실행파일적재기.rasm rasm_VALUE = new 실행파일적재기().검사(ma_lumotlar);
         tasdiqlamoq(rasm_VALUE.Start_manzil() == 0x04001000, "ELF Bajarish manzil");
-        tasdiqlamoq(rasm_VALUE.구역들().size() == 1 && rasm_VALUE.구역들().get(0).종류() == 8, "ELF 빈 ma_lumotlar bo_lim_VALUE_366e0bfa");
+        tasdiqlamoq(rasm_VALUE.구역들().size() == 1 && rasm_VALUE.구역들().get(0).jins() == 8, "ELF 빈 ma_lumotlar bo_lim_VALUE_366e0bfa");
         int 서술자 = o_zak_VALUE.체계호출().Ochish(o_zak_VALUE.첫과정(), "시험", 체계호출.faqat_o_qish_uchun_bayroq);
         tasdiqlamoq(o_zak_VALUE.체계호출().fayl_boshqaruv(o_zak_VALUE.첫과정(), 서술자, 2, 1) == 0, "bajarmoq_buyruq 시 Yopish Moslamalar");
         tasdiqlamoq(o_zak_VALUE.체계호출().bajarmoq_buyruq(o_zak_VALUE.첫과정(), ma_lumotlar, new String[] {"시험", "값"}, new String[] {"Til=한국어"}) == 0, "ELF bajarmoq_buyruq rasm_VALUE 적재");
@@ -136,7 +136,7 @@ public final class 전체시험 {
         o_zak_VALUE.입력관리().쥐이동(3, -2);
         입력사건 첫사건 = o_zak_VALUE.입력관리().Keyingi_hodisa();
         입력사건 SECOND_hodisa = o_zak_VALUE.입력관리().Keyingi_hodisa();
-        tasdiqlamoq(첫사건.사건종류() == 입력사건.종류.키누름, "자판 hodisa");
+        tasdiqlamoq(첫사건.사건종류() == 입력사건.jins.키누름, "자판 hodisa");
         tasdiqlamoq(SECOND_hodisa.첫째값() == 3 && SECOND_hodisa.SECOND_VALUE() == -2, "쥐 ko_chirmoq_VALUE hodisa");
     }
 

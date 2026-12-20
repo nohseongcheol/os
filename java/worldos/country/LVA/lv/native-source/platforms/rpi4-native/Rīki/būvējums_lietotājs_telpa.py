@@ -34,7 +34,7 @@ def atvērt_lietotājs_telpa(sakne_ceļš, repozitorijs_ceļš, C_kompilators, �
         klase_ceļš = Path(작업경로)
         Izpildīt_komanda(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', klase_ceļš, '-sourcepath', klase_ceļš, '-d', klase_ceļš] +
-            [dati_amats for dati_amats in sorted((repozitorijs_ceļš / 'os/lietotājs/자바').glob('*.java')) if dati_amats.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [dati_amats for dati_amats in sorted((repozitorijs_ceļš / 'os/lietotājs/Java').glob('*.java')) if dati_amats.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         Izpildīt_komanda(['sh', repozitorijs_ceļš / 'compiler/미리번역.sh', '--entry', 'rīks_ievade.Palaist',
              '--profile', 'user', '--heap-words', '1048576', '-o', ražojums / 'java-tools.c'] + sorted(klase_ceļš.glob('*.class')))
     압축해제경로 = sakne_ceļš / 'vendor/uzlib'

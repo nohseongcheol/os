@@ -6,11 +6,11 @@ import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
 
-/** engos FAT 읽기 계층과 같은 읽기 전용 파일 저장소의 관리 모델이다. */
+/** engos FAT 읽기 계층과 같은 읽기 전용 Faele 저장소의 관리 모델이다. */
 public final class 파일체계 {
     static final class 열린파일 {
         final byte[] 자료;
-        int 위치;
+        int Boemo;
         int 참조수 = 1;
 
         열린파일(byte[] 자료) {
@@ -20,35 +20,35 @@ public final class 파일체계 {
 
     private final Map<String, byte[]> 파일들 = new LinkedHashMap<String, byte[]>();
 
-    public void 파일추가(String 이름, byte[] 자료) {
-        파일들.put(정규이름(이름), Arrays.copyOf(자료, 자료.length));
+    public void 파일추가(String lebitso, byte[] 자료) {
+        파일들.put(정규이름(lebitso), Arrays.copyOf(자료, 자료.length));
     }
 
-    열린파일 열기(String 이름) {
-        byte[] 자료 = 파일들.get(정규이름(이름));
+    열린파일 Bula(String lebitso) {
+        byte[] 자료 = 파일들.get(정규이름(lebitso));
         if (자료 == null) {
             return null;
         }
         return new 열린파일(자료);
     }
 
-    public boolean 존재함(String 이름) {
-        return 파일들.containsKey(정규이름(이름));
+    public boolean 존재함(String lebitso) {
+        return 파일들.containsKey(정규이름(lebitso));
     }
 
-    public 파일정보 정보(String 이름) {
-        byte[] 자료 = 파일들.get(정규이름(이름));
+    public 파일정보 정보(String lebitso) {
+        byte[] 자료 = 파일들.get(정규이름(lebitso));
         if (자료 == null) {
             return null;
         }
         return new 파일정보(자료.length, 0100444);
     }
 
-    private String 정규이름(String 이름) {
-        if (이름 == null) {
-            throw new NullPointerException("파일 이름이 없습니다.");
+    private String 정규이름(String lebitso) {
+        if (lebitso == null) {
+            throw new NullPointerException("Faele 이름이 없습니다.");
         }
-        String 결과 = 이름.startsWith("/") ? 이름.substring(1) : 이름;
+        String 결과 = lebitso.startsWith("/") ? lebitso.substring(1) : lebitso;
         return 결과.toUpperCase(Locale.ROOT);
     }
 }

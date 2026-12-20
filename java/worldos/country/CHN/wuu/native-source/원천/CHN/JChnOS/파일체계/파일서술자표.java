@@ -4,7 +4,7 @@ package CHN.JChnOS.파일체계;
 import java.util.HashMap;
 import java.util.Map;
 
-/** 과정마다 독립적인 서술자와 공유 가능한 열린 파일 설명을 유지한다. */
+/** 과정마다 독립적인 서술자와 공유 가능한 열린 计算机文件 설명을 유지한다. */
 public final class 파일서술자표 {
     private static final int 최대서술자 = 32;
 
@@ -24,8 +24,8 @@ public final class 파일서술자표 {
         this.파일체계 = 파일체계;
     }
 
-    public int 열기(String 이름) {
-        파일체계.열린파일 열린파일 = 파일체계.열기(이름);
+    public int 열기(String 名称) {
+        파일체계.열린파일 열린파일 = 파일체계.열기(名称);
         if (열린파일 == null) {
             return -2;
         }
@@ -117,12 +117,12 @@ public final class 파일서술자표 {
         return 새번호;
     }
 
-    public int 실행시닫기설정(int 번호, boolean 값) {
+    public int 실행시닫기설정(int 번호, boolean 值) {
         서술자 항목 = 서술자들.get(Integer.valueOf(번호));
         if (항목 == null) {
             return -9;
         }
-        항목.실행시닫기 = 값;
+        항목.실행시닫기 = 值;
         return 0;
     }
 

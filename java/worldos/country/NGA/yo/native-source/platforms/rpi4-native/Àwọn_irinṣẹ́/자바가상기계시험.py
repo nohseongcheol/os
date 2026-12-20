@@ -13,7 +13,7 @@ def Rọ́ọ̀nù():
     출력결과 = 기준 / 'build/verification/jvm'
     ọ̀wọ́_ọ̀nà = 출력결과 / 'classes'; ọ̀wọ́_ọ̀nà.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = 기준 / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((기준 / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((기준 / '시험/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(ọ̀wọ́_ọ̀nà)] + [str(fọ́nrán_détà) for fọ́nrán_détà in 원문목록])
     시험목록 = [('객체시험', ['Àgbétẹ́lẹ̀_iye', 'ẹ̀ka_iye', '계산가능']), ('예외시험', []), ('모음시험', []),
              ('가닥시험', ['òǹkà_iye', 'iṣẹ́_ìṣe', 'èròjà_atẹ̀lélànà_iye']), ('한글시험', []), ('통신시험', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('ìfọwọ́síìwé.꾸러미시험', []), ('진입호환시험', [])]
@@ -27,7 +27,7 @@ def Rọ́ọ̀nù():
             명령인수 = ['python3', str(기준 / 'Àwọn_irinṣẹ́/ṣiṣẹ́_fáìlì.py'), str(ọ̀wọ́_ọ̀nà / (Orúkọ.replace('.', '/') + '.class'))]
             if '.' in Orúkọ: 명령인수 += ['--class-name', Orúkọ]
             for 포함항목 in 포함인수: 명령인수 += ['--include', str(ọ̀wọ́_ọ̀nà / (포함항목 + '.class'))]
-            if Orúkọ == '한글소스': 명령인수[2] = str(기준 / '시험/자바/한글소스.java')
+            if Orúkọ == '한글소스': 명령인수[2] = str(기준 / '시험/Java/한글소스.java')
             완료량 = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             실제결과 = 완료량.stdout.decode('utf-8').replace('\r\n', '\n')
             (출력결과 / (Orúkọ + '.log')).write_text(실제결과, encoding='utf-8')

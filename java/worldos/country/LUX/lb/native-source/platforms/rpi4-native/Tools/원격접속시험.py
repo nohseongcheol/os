@@ -139,22 +139,22 @@ def Laf():
             mellen_VALUE['checks'].append('VNC incorrect password rejected')
             Verbannen,Status_VALUE=화면인증(Astellungen['vnc_password']);assert Status_VALUE==0
             with Verbannen:
-                Verbannen.sendall(b'\x01');초기=정확히(Verbannen,24);너비,높이=struct.unpack('!HH',초기[:4]);Numm=정확히(Verbannen,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Numm
-                def 화면(증분=0):
-                    Verbannen.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(Verbannen,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    Zeechnung_VALUE=bytearray(너비*높이*4)
+                Verbannen.sendall(b'\x01');초기=정확히(Verbannen,24);Breet,Héicht=struct.unpack('!HH',초기[:4]);Numm=정확히(Verbannen,struct.unpack('!I',초기[20:24])[0])
+                assert (Breet,Héicht)==(640,480) and b'jkoros native'==Numm
+                def Ecran(증분=0):
+                    Verbannen.sendall(struct.pack('!BBHHHH',3,증분,0,0,Breet,Héicht));머리=정확히(Verbannen,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    Zeechnung_VALUE=bytearray(Breet*Héicht*4)
                     for _ in range(수):
-                        X_Koordinat,세로좌표,영역너비,영역높이,Method_MODE=struct.unpack('!HHHHi',정확히(Verbannen,12));assert Method_MODE==0 and X_Koordinat+영역너비<=너비 and 세로좌표+영역높이<=높이
+                        X_Koordinat,세로좌표,영역너비,영역높이,Method_MODE=struct.unpack('!HHHHi',정확히(Verbannen,12));assert Method_MODE==0 and X_Koordinat+영역너비<=Breet and 세로좌표+영역높이<=Héicht
                         Pel=정확히(Verbannen,영역너비*영역높이*4);합계+=len(Pel)
-                        for Zeil in range(영역높이):Zeechnung_VALUE[((세로좌표+Zeil)*너비+X_Koordinat)*4:((세로좌표+Zeil)*너비+X_Koordinat+영역너비)*4]=Pel[Zeil*영역너비*4:(Zeil+1)*영역너비*4]
+                        for Zeil in range(영역높이):Zeechnung_VALUE[((세로좌표+Zeil)*Breet+X_Koordinat)*4:((세로좌표+Zeil)*Breet+X_Koordinat+영역너비)*4]=Pel[Zeil*영역너비*4:(Zeil+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(Zeechnung_VALUE),'raw','BGRX').save(str(출력/'native-vnc.png'))
+                        Image.frombytes('RGB',(Breet,Héicht),bytes(Zeechnung_VALUE),'raw','BGRX').save(str(출력/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=Ecran();assert 수>0 and 합계==Breet*Héicht*4
                 mellen_VALUE['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=Ecran(1);assert 합계<Breet*Héicht*4
                 mellen_VALUE['checks'].append('RFB incremental update')
                 처음=len(LOG_Rei)
                 for Zeechen_VALUE in 'echo VNC_NATIVE_PASS\r':

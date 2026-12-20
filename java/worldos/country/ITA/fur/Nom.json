@@ -42,18 +42,36 @@
     "native_review": "pending"
   },
   "choose": {
-    "text": "choose",
-    "identifier": "choose",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Selezione un file",
+    "identifier": "Selezione_un_file",
+    "status": "proposal",
+    "source": "GTK 3.24.43 / po/fur.po#Select a File",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "choose",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    ]
   },
   "chooser": {
-    "text": "chooser",
-    "identifier": "chooser",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Widget seletôr file",
+    "identifier": "Widget_seletôr_file",
+    "status": "proposal",
+    "source": "GTK 3.24.43 / po/fur.po#File Chooser Widget",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "chooser",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    ]
   },
   "class": {
     "text": "className",
@@ -147,11 +165,20 @@
     "native_review": "pending"
   },
   "file": {
-    "text": "file",
-    "identifier": "file",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Figure",
+    "identifier": "Figure",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/fur.json / nstab-image",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "file",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "initialize": {
     "text": "initialize",
@@ -168,11 +195,20 @@
     "native_review": "pending"
   },
   "label": {
-    "text": "label",
-    "identifier": "label",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Etichete",
+    "identifier": "Etichete",
+    "status": "proposal",
+    "source": "GTK 3.24.43 / po-properties/fur.po#Label",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "label",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    ]
   },
   "line": {
     "text": "line",
@@ -189,11 +225,20 @@
     "native_review": "pending"
   },
   "messages": {
-    "text": "messages",
-    "identifier": "messages",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Ducj i messaçs di sistem",
+    "identifier": "Ducj_i_messaçs_di_sistem",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/fur.json / allmessages",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "messages",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "mode": {
     "text": "Mût",
@@ -385,11 +430,20 @@
     "native_review": "pending"
   },
   "window": {
-    "text": "window",
-    "identifier": "window",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Barcon",
+    "identifier": "Barcon",
+    "status": "proposal",
+    "source": "GTK 3.24.43 / po-properties/fur.po#Window",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "window",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    ]
   },
   "worker": {
     "text": "worker",

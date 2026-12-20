@@ -16,7 +16,7 @@ import time
 
 
 class അയഥാര്_ഥ_മെഷീൻ:
-    def __init__(self, വഴി, 종류='elf', നെറ്റ്_വർക്ക്_മൂല്യം=True, 저장매체=None):
+    def __init__(self, വഴി, ഗണം='elf', നെറ്റ്_വർക്ക്_മൂല്യം=True, 저장매체=None):
         self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
         ഡയറക്ടറി_മൂല്യം = Path(self.임시.name)
         self.ലോഗ്_രേഖ = bytearray()
@@ -27,7 +27,7 @@ class അയഥാര്_ഥ_മെഷീൻ:
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(മോണിട്ടര്_പാത) + ',server,nowait']
         ആജ്ഞ += ['-netdev', 'user,id=net0', '-device', 'rtl8139,netdev=net0'] if നെറ്റ്_വർക്ക്_മൂല്യം else ['-net', 'none']
-        ആജ്ഞ += ['-kernel', str(വഴി)] if 종류 == 'elf' else ['-cdrom', str(വഴി), '-boot', 'd']
+        ആജ്ഞ += ['-kernel', str(വഴി)] if ഗണം == 'elf' else ['-cdrom', str(വഴി), '-boot', 'd']
         if 저장매체 is not None:
             ആജ്ഞ += ['-drive', 'file=' + str(저장매체) + ',format=raw,if=ide,index=0']
         self.പ്രോസസ്_മൂല്യം = subprocess.Popen(ആജ്ഞ, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -184,8 +184,8 @@ def നടപ്പാക്കുക_കമാന്_ഡ്():
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            മെഷീൻ = അയഥാര്_ഥ_മെഷീൻ(സ്ഥാനം / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+        for ഗണം in ('elf', 'iso'):
+            മെഷീൻ = അയഥാര്_ഥ_മെഷീൻ(സ്ഥാനം / ('build/kernel.elf' if ഗണം == 'elf' else 'build/kernel.iso'), ഗണം)
             try:
                 മെഷീൻ.ആജ്ഞ('apps', ['hello', 'udp', 'netcheck', 'stress'])
                 മെഷീൻ.ആജ്ഞ('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
@@ -198,8 +198,8 @@ def നടപ്പാക്കുക_കമാന്_ഡ്():
                 മെഷീൻ.ആജ്ഞ('run stress {}'.format(പോര്_ട്ട്_മൂല്യം), ['UDP STRESS PASS', 'Exit: 0'])
                 മെഷീൻ.ആജ്ഞ('run udp 10.0.2.2 {} drop-me'.format(പോര്_ട്ട്_മൂല്യം), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 മെഷീൻ.ആജ്ഞ('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                അളവ്[종류] = മെഷീൻ.ലോഗ്_രേഖ.decode('utf-8', 'replace')
-                print('PASS: {} ഉപയോക്താവ് ELF/ring 3/인수/UDP ഹോസ്റ്റ് 왕복/സമയ_മൂല്യം 초과/ഷെല് 복귀'.format(종류), flush=True)
+                അളവ്[ഗണം] = മെഷീൻ.ലോഗ്_രേഖ.decode('utf-8', 'replace')
+                print('PASS: {} ഉപയോക്താവ് ELF/ring 3/인수/UDP ഹോസ്റ്റ് 왕복/സമയ_മൂല്യം 초과/ഷെല് 복귀'.format(ഗണം), flush=True)
             finally:
                 try: മെഷീൻ.ആജ്ഞ('net', [])
                 except Exception: pass

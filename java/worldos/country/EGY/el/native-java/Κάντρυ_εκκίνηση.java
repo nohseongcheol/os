@@ -10,23 +10,23 @@ public final class Κάντρυ_εκκίνηση {
     static final class δεδομένα_ανάλυση {
         final String ΠΗΓΗ; int Θέση;
         δεδομένα_ανάλυση(String Κείμενο) { ΠΗΓΗ = Κείμενο; }
-        void 빈칸() { while (Θέση < ΠΗΓΗ.length() && Character.isWhitespace(ΠΗΓΗ.charAt(Θέση))) Θέση++; }
+        void παράλειψεΛευκούςΧαρακτήρες() { while (Θέση < ΠΗΓΗ.length() && Character.isWhitespace(ΠΗΓΗ.charAt(Θέση))) Θέση++; }
         Object Ανάγνωση() {
-            빈칸(); char χαρακτήρας_τιμή = ΠΗΓΗ.charAt(Θέση++);
+            παράλειψεΛευκούςΧαρακτήρες(); char χαρακτήρας_τιμή = ΠΗΓΗ.charAt(Θέση++);
             if (χαρακτήρας_τιμή == '{') {
-                Map<String,Object> μέτρηση = new LinkedHashMap<>(); 빈칸();
+                Map<String,Object> μέτρηση = new LinkedHashMap<>(); παράλειψεΛευκούςΧαρακτήρες();
                 if (ΠΗΓΗ.charAt(Θέση) == '}') { Θέση++; return μέτρηση; }
                 while (true) {
-                    String Όνομα = (String)Ανάγνωση(); 빈칸(); if (ΠΗΓΗ.charAt(Θέση++) != ':') throw new IllegalArgumentException("δεδομένα οριοθέτης_τιμή ΣΦΑΛΜΑ");
-                    μέτρηση.put(Όνομα, Ανάγνωση()); 빈칸(); char οριοθέτης_τιμή = ΠΗΓΗ.charAt(Θέση++);
+                    String Όνομα = (String)Ανάγνωση(); παράλειψεΛευκούςΧαρακτήρες(); if (ΠΗΓΗ.charAt(Θέση++) != ':') throw new IllegalArgumentException("δεδομένα οριοθέτης_τιμή ΣΦΑΛΜΑ");
+                    μέτρηση.put(Όνομα, Ανάγνωση()); παράλειψεΛευκούςΧαρακτήρες(); char οριοθέτης_τιμή = ΠΗΓΗ.charAt(Θέση++);
                     if (οριοθέτης_τιμή == '}') return μέτρηση; if (οριοθέτης_τιμή != ',') throw new IllegalArgumentException("δεδομένα οριοθέτης_τιμή ΣΦΑΛΜΑ");
                 }
             }
             if (χαρακτήρας_τιμή == '[') {
-                List<Object> μέτρηση = new ArrayList<>(); 빈칸();
+                List<Object> μέτρηση = new ArrayList<>(); παράλειψεΛευκούςΧαρακτήρες();
                 if (ΠΗΓΗ.charAt(Θέση) == ']') { Θέση++; return μέτρηση; }
                 while (true) {
-                    μέτρηση.add(Ανάγνωση()); 빈칸(); char οριοθέτης_τιμή = ΠΗΓΗ.charAt(Θέση++);
+                    μέτρηση.add(Ανάγνωση()); παράλειψεΛευκούςΧαρακτήρες(); char οριοθέτης_τιμή = ΠΗΓΗ.charAt(Θέση++);
                     if (οριοθέτης_τιμή == ']') return μέτρηση; if (οριοθέτης_τιμή != ',') throw new IllegalArgumentException("δεδομένα οριοθέτης_τιμή ΣΦΑΛΜΑ");
                 }
             }
@@ -52,9 +52,9 @@ public final class Κάντρυ_εκκίνηση {
         }
     }
     static String κατακερματισμός_Αρχείο(Path ΔΙΑΔΡΟΜΗ) throws Exception {
-        MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] δεδομένα = new byte[1024 * 1024];
-        try (InputStream είσοδος_τιμή = Files.newInputStream(ΔΙΑΔΡΟΜΗ)) { for (int διάρκεια_τιμή; (διάρκεια_τιμή = είσοδος_τιμή.read(δεδομένα)) >= 0;) 계산.update(δεδομένα,0,διάρκεια_τιμή); }
-        return κατακερματισμός_μήνυμα(계산.digest());
+        MessageDigest υπολογιστήςΣύνοψης = MessageDigest.getInstance("SHA-256"); byte[] δεδομένα = new byte[1024 * 1024];
+        try (InputStream είσοδος_τιμή = Files.newInputStream(ΔΙΑΔΡΟΜΗ)) { for (int διάρκεια_τιμή; (διάρκεια_τιμή = είσοδος_τιμή.read(δεδομένα)) >= 0;) υπολογιστήςΣύνοψης.update(δεδομένα,0,διάρκεια_τιμή); }
+        return κατακερματισμός_μήνυμα(υπολογιστήςΣύνοψης.digest());
     }
     static String κατακερματισμός_μήνυμα(byte[] δεδομένα) {
         StringBuilder Κείμενο = new StringBuilder(); for (byte τιμή : δεδομένα) Κείμενο.append(String.format(Locale.ROOT,"%02x",τιμή & 255)); return Κείμενο.toString();
@@ -63,47 +63,47 @@ public final class Κάντρυ_εκκίνηση {
         Path μέτρηση = έργο_ρίζα.resolve(Όνομα).normalize();
         if (Όνομα.isEmpty() || Paths.get(Όνομα).isAbsolute() || !μέτρηση.startsWith(έργο_ρίζα) || Όνομα.indexOf('\\') >= 0)
             throw new IllegalArgumentException("범위를 벗어난 ΔΙΑΔΡΟΜΗ: " + Όνομα);
-        for (Path 부분 : Paths.get(Όνομα)) if (부분.toString().equals("..")) throw new IllegalArgumentException("상위 ΔΙΑΔΡΟΜΗ 금지: " + Όνομα);
+        for (Path τμήμαΔιαδρομής : Paths.get(Όνομα)) if (τμήμαΔιαδρομής.toString().equals("..")) throw new IllegalArgumentException("상위 ΔΙΑΔΡΟΜΗ 금지: " + Όνομα);
         for (Path τρέχων_στοιχείο = μέτρηση; τρέχων_στοιχείο != null && τρέχων_στοιχείο.startsWith(έργο_ρίζα); τρέχων_στοιχείο = τρέχων_στοιχείο.getParent())
             if (Files.isSymbolicLink(τρέχων_στοιχείο)) throw new IllegalArgumentException("의존성 경로의 링크 금지: " + Όνομα);
         return μέτρηση;
     }
-    static String 명령출력(List<String> Εντολή) throws Exception {
+    static String διάβασεΈξοδοΕντολής(List<String> Εντολή) throws Exception {
         Process διεργασία_τιμή = new ProcessBuilder(Εντολή).redirectError(ProcessBuilder.Redirect.INHERIT).start();
         String μέτρηση = new String(διεργασία_τιμή.getInputStream().readAllBytes(),StandardCharsets.UTF_8);
         if (διεργασία_τιμή.waitFor() != 0) throw new IOException("Εντολή αποτυχία_τιμή: " + Εντολή.get(0)); return μέτρηση;
     }
     static void εξάγω(Path Αρχειοθήκη_τιμή, Path προορισμός_τιμή) throws Exception {
-        for (String Όνομα : 명령출력(Arrays.asList("tar","-tzf",Αρχειοθήκη_τιμή.toString())).split("\n")) εσωτερικός_διαδρομή(προορισμός_τιμή, Όνομα);
-        for (String Γραμμή : 명령출력(Arrays.asList("tar","-tvzf",Αρχειοθήκη_τιμή.toString())).split("\n"))
-            if (!Γραμμή.isEmpty() && Γραμμή.charAt(0) != '-' && Γραμμή.charAt(0) != 'd') throw new IOException("εξωτερικός_τιμή 링크 또는 특수 파일을 포함한 의존성");
+        for (String Όνομα : διάβασεΈξοδοΕντολής(Arrays.asList("tar","-tzf",Αρχειοθήκη_τιμή.toString())).split("\n")) εσωτερικός_διαδρομή(προορισμός_τιμή, Όνομα);
+        for (String Γραμμή : διάβασεΈξοδοΕντολής(Arrays.asList("tar","-tvzf",Αρχειοθήκη_τιμή.toString())).split("\n"))
+            if (!Γραμμή.isEmpty() && Γραμμή.charAt(0) != '-' && Γραμμή.charAt(0) != 'd') throw new IOException("εξωτερικός_τιμή 링크 또는 Ειδικό 파일을 포함한 의존성");
         Files.createDirectories(προορισμός_τιμή);
         int Κατάσταση_τιμή = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",Αρχειοθήκη_τιμή.toString(),"-C",προορισμός_τιμή.toString()).inheritIO().start().waitFor();
         if (Κατάσταση_τιμή != 0) throw new IOException("의존성 Αρχειοθήκη_τιμή έκδοση_Χώρος_αποθήκευσης αποτυχία_τιμή");
     }
-    static void 호출(Path 작업경로, Path Εργαλεία, List<String> Παράμετροι, Map<String,String> περιβάλλον_5d36e09c) throws Exception {
+    static void εκτέλεσεΕργαλείο(Path κατάλογοςΕργασίας, Path Εργαλεία, List<String> Παράμετροι, Map<String,String> περιβάλλον_5d36e09c) throws Exception {
         List<String> Εντολή = new ArrayList<>(Arrays.asList("python3", Εργαλεία.toString())); Εντολή.addAll(Παράμετροι);
-        ProcessBuilder εκτελώ_εντολή = new ProcessBuilder(Εντολή).directory(작업경로.toFile()).inheritIO(); εκτελώ_εντολή.environment().putAll(περιβάλλον_5d36e09c);
+        ProcessBuilder εκτελώ_εντολή = new ProcessBuilder(Εντολή).directory(κατάλογοςΕργασίας.toFile()).inheritIO(); εκτελώ_εντολή.environment().putAll(περιβάλλον_5d36e09c);
         int Κατάσταση_τιμή = εκτελώ_εντολή.start().waitFor(); if (Κατάσταση_τιμή != 0) throw new IOException("Εργαλεία αποτυχία_τιμή: " + Εργαλεία + " (" + Κατάσταση_τιμή + ")");
     }
     @SuppressWarnings("unchecked")
     public static void main(String[] Παράμετροι) throws Exception {
         if (Παράμετροι.length < 1) throw new IllegalArgumentException("build, run, desktop, image, check, test-system 중 동작을 지정하세요");
         String Ενέργεια = Παράμετροι[0];
-        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(Ενέργεια)) throw new IllegalArgumentException("알 수 없는 Ενέργεια");
+        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(Ενέργεια)) throw new IllegalArgumentException("알 αριθμός 없는 Ενέργεια");
         Path έργο_ρίζα = Paths.get(System.getProperty("worldos.edition.root")).toAbsolutePath().normalize();
         Map<String,Object> Ρυθμίσεις = (Map<String,Object>)new δεδομένα_ανάλυση(Files.readString(έργο_ρίζα.resolve("native.json"),StandardCharsets.UTF_8)).Ανάγνωση();
         Path προέλευση_δέντρο = εσωτερικός_διαδρομή(έργο_ρίζα,(String)Ρυθμίσεις.get("source")), πυρήνας_τιμή = εσωτερικός_διαδρομή(προέλευση_δέντρο,(String)Ρυθμίσεις.get("native"));
-        List<String> 소유파일들 = (List<String>)(List<?>)Ρυθμίσεις.get("owned_files");
-        for (String Όνομα : 소유파일들) if (!Files.isRegularFile(εσωτερικός_διαδρομή(προέλευση_δέντρο,Όνομα))) throw new IOException("προέλευση_δέντρο 없음: " + Όνομα);
+        List<String> αρχείαΤηςΈκδοσης = (List<String>)(List<?>)Ρυθμίσεις.get("owned_files");
+        for (String Όνομα : αρχείαΤηςΈκδοσης) if (!Files.isRegularFile(εσωτερικός_διαδρομή(προέλευση_δέντρο,Όνομα))) throw new IOException("προέλευση_δέντρο 없음: " + Όνομα);
         if (Ενέργεια.equals("check")) { System.out.println(Ρυθμίσεις.get("country") + " " + Ρυθμίσεις.get("language") + " 독립 προέλευση_δέντρο επαληθεύω 완료"); return; }
         String πόρος_σχετική_διαδρομή = (String)Ρυθμίσεις.getOrDefault("resource_root", ".");
         if (!πόρος_σχετική_διαδρομή.equals(".") && !πόρος_σχετική_διαδρομή.equals("..")) throw new IllegalArgumentException("의존성 έργο_ρίζα ΔΙΑΔΡΟΜΗ ΣΦΑΛΜΑ");
         Path πόρος_τιμή = έργο_ρίζα.resolve(πόρος_σχετική_διαδρομή).normalize(); Path Αρχειοθήκη_τιμή = πόρος_τιμή.resolve("native-vendor.tar.gz");
-        String 기대해시 = (String)Ρυθμίσεις.get("vendor_sha256");
-        if (!κατακερματισμός_Αρχείο(Αρχειοθήκη_τιμή).equals(기대해시)) throw new IOException("의존성 SHA-256 불일치");
+        String αναμενόμενηΣύνοψη = (String)Ρυθμίσεις.get("vendor_sha256");
+        if (!κατακερματισμός_Αρχείο(Αρχειοθήκη_τιμή).equals(αναμενόμενηΣύνοψη)) throw new IOException("의존성 SHA-256 불일치");
         Path δείκτης_τιμή_7e8f90bd = προέλευση_δέντρο.resolve(".vendor-sha256");
-        if (!Files.isRegularFile(δείκτης_τιμή_7e8f90bd) || !Files.readString(δείκτης_τιμή_7e8f90bd).trim().equals(기대해시)) { εξάγω(Αρχειοθήκη_τιμή, προέλευση_δέντρο); Files.writeString(δείκτης_τιμή_7e8f90bd,기대해시 + "\n"); }
+        if (!Files.isRegularFile(δείκτης_τιμή_7e8f90bd) || !Files.readString(δείκτης_τιμή_7e8f90bd).trim().equals(αναμενόμενηΣύνοψη)) { εξάγω(Αρχειοθήκη_τιμή, προέλευση_δέντρο); Files.writeString(δείκτης_τιμή_7e8f90bd,αναμενόμενηΣύνοψη + "\n"); }
         Map<String,String> περιβάλλον_5d36e09c = new HashMap<>(System.getenv());
         Path ipConfig = null;
         if (περιβάλλον_5d36e09c.containsKey("IP_CONFIG")) ipConfig = Paths.get(περιβάλλον_5d36e09c.get("IP_CONFIG")).toAbsolutePath().normalize();
@@ -122,22 +122,22 @@ public final class Κάντρυ_εκκίνηση {
             }
             περιβάλλον_5d36e09c.put("QEMU_AARCH64",εφαρμογή_εκκίνηση.toString());
         }
-        MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
-        for (String Όνομα : 소유파일들) { 계산.update(Όνομα.getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(εσωτερικός_διαδρομή(προέλευση_δέντρο,Όνομα))); }
-        계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
-        String προέλευση_κατακερματισμός = κατακερματισμός_μήνυμα(계산.digest()); Path δομή_δείκτης = πυρήνας_τιμή.resolve("build/worldos-source.sha256");
+        MessageDigest υπολογιστήςΣύνοψης = MessageDigest.getInstance("SHA-256"); Collections.sort(αρχείαΤηςΈκδοσης);
+        for (String Όνομα : αρχείαΤηςΈκδοσης) { υπολογιστήςΣύνοψης.update(Όνομα.getBytes(StandardCharsets.UTF_8)); υπολογιστήςΣύνοψης.update(Files.readAllBytes(εσωτερικός_διαδρομή(προέλευση_δέντρο,Όνομα))); }
+        υπολογιστήςΣύνοψης.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); υπολογιστήςΣύνοψης.update(Files.readAllBytes(ipConfig));
+        String προέλευση_κατακερματισμός = κατακερματισμός_μήνυμα(υπολογιστήςΣύνοψης.digest()); Path δομή_δείκτης = πυρήνας_τιμή.resolve("build/worldos-source.sha256");
         if (Ενέργεια.equals("build") || !Files.isRegularFile(δομή_δείκτης) || !Files.readString(δομή_δείκτης).trim().equals(προέλευση_κατακερματισμός)) {
-            호출(πυρήνας_τιμή,εσωτερικός_διαδρομή(πυρήνας_τιμή,(String)Ρυθμίσεις.get("builder")),Collections.emptyList(),περιβάλλον_5d36e09c);
+            εκτέλεσεΕργαλείο(πυρήνας_τιμή,εσωτερικός_διαδρομή(πυρήνας_τιμή,(String)Ρυθμίσεις.get("builder")),Collections.emptyList(),περιβάλλον_5d36e09c);
             Files.writeString(δομή_δείκτης,προέλευση_κατακερματισμός + "\n");
         }
-        List<String> 추가인수 = new ArrayList<>(Arrays.asList(Παράμετροι).subList(1,Παράμετροι.length));
+        List<String> πρόσθεταΟρίσματα = new ArrayList<>(Arrays.asList(Παράμετροι).subList(1,Παράμετροι.length));
         if (Ενέργεια.equals("run") || Ενέργεια.equals("desktop")) {
-            if (Ενέργεια.equals("desktop")) 추가인수.add(0,"--desktop");
-            호출(πυρήνας_τιμή,εσωτερικός_διαδρομή(πυρήνας_τιμή,(String)Ρυθμίσεις.get("runner")),추가인수,περιβάλλον_5d36e09c);
-        } else if (Ενέργεια.equals("image")) 호출(πυρήνας_τιμή,εσωτερικός_διαδρομή(πυρήνας_τιμή,(String)Ρυθμίσεις.get("image_builder")),추가인수,περιβάλλον_5d36e09c);
+            if (Ενέργεια.equals("desktop")) πρόσθεταΟρίσματα.add(0,"--desktop");
+            εκτέλεσεΕργαλείο(πυρήνας_τιμή,εσωτερικός_διαδρομή(πυρήνας_τιμή,(String)Ρυθμίσεις.get("runner")),πρόσθεταΟρίσματα,περιβάλλον_5d36e09c);
+        } else if (Ενέργεια.equals("image")) εκτέλεσεΕργαλείο(πυρήνας_τιμή,εσωτερικός_διαδρομή(πυρήνας_τιμή,(String)Ρυθμίσεις.get("image_builder")),πρόσθεταΟρίσματα,περιβάλλον_5d36e09c);
         else if (Ενέργεια.equals("test-system")) {
-            추가인수.add(0,έργο_ρίζα.toString()); 추가인수.add(0,"--edition");
-            호출(πυρήνας_τιμή,εσωτερικός_διαδρομή(πυρήνας_τιμή,(String)Ρυθμίσεις.get("system_tester")),추가인수,περιβάλλον_5d36e09c);
+            πρόσθεταΟρίσματα.add(0,έργο_ρίζα.toString()); πρόσθεταΟρίσματα.add(0,"--edition");
+            εκτέλεσεΕργαλείο(πυρήνας_τιμή,εσωτερικός_διαδρομή(πυρήνας_τιμή,(String)Ρυθμίσεις.get("system_tester")),πρόσθεταΟρίσματα,περιβάλλον_5d36e09c);
         }
     }
 }

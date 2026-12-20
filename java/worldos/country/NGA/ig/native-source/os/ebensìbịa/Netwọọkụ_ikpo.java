@@ -137,14 +137,14 @@ public final class Netwọọkụ_ikpo {
     }
     static int chọta_àdreèsì(int àdreèsì) {
         if (àdreèsì == 0 || àdreèsì == -1 || (àdreèsì >>> 28) >= 14 || (àdreèsì >>> 24) == 127 || àdreèsì == 내주소) return -101;
-        int 다음 = (àdreèsì & Netwọọkụ_mkpù) == (내주소 & Netwọọkụ_mkpù) ? àdreèsì : ụzọmbànye_valuu;
-        if (다음 == 찾은주소) return 0;
-        찾을주소 = 다음;
+        int Òsòtè = (àdreèsì & Netwọọkụ_mkpù) == (내주소 & Netwọọkụ_mkpù) ? àdreèsì : ụzọmbànye_valuu;
+        if (Òsòtè == 찾은주소) return 0;
+        찾을주소 = Òsòtè;
         int Bido = njìarụ_valuu.밀리초(), 다음요청 = Bido;
         while (njìarụ_valuu.밀리초() - Bido < 1000) {
-            if (njìarụ_valuu.밀리초() - 다음요청 >= 0) { 주소요청(다음); 다음요청 += 300; }
+            if (njìarụ_valuu.밀리초() - 다음요청 >= 0) { 주소요청(Òsòtè); 다음요청 += 300; }
             nkwàdo_eziokwū();
-            if (찾은주소 == 다음) return 0;
+            if (찾은주소 == Òsòtè) return 0;
             njìarụ_valuu.잠시양보();
         }
         return -110;

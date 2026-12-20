@@ -141,8 +141,8 @@ ELF 호환성 검사는 실제 커널 로더의 모든 검증을 대체하지 �
 
 실제 ARM64 이미지의 `libjvm.so`는 19,708,720바이트, `lib/modules`는
 146,199,951바이트다. 커널의 현재 제한은
-[ELF 로더](../platforms/rpi4-native/기계/사용자.c),
-[주소 공간 정의](../platforms/rpi4-native/기계/사용자.h),
+[ELF 로더](../platforms/rpi4-native/masini/사용자.c),
+[주소 공간 정의](../platforms/rpi4-native/masini/사용자.h),
 [RAM 파일 구현](../platforms/rpi4-native/원문/기억파일.java),
 [사용자 ABI](../platforms/rpi4-native/USER-ABI.md)에서 확인할 수 있다.
 큰 내장 프로그램을 커널에 묶는 기존 경로는 RAM 파일 업로드 제한을 피하지만,

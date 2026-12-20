@@ -13,11 +13,11 @@ int main(int argument_ILE_LICZB,char **argumenty) {
     Adres.numer_portu=망차례짧은수(port_WARTOŚĆ);Adres.adres_internetowy.ADRES_WARTOŚĆ=sieć_liczba_całkowita(0x0a000202);
     const char datagram[]="C UDP polski";
     if(wysłać_datagram_dane(uczestnik,datagram,sizeof(datagram)-1,0,(struct gniazdo_ADRES *)&Adres,sizeof(Adres))!=sizeof(datagram)-1)return 5;
-    char odpowiedź[512];unsigned Uruchom_2=밀리초();int KWOTA_WYKUP_ILE_LICZB;
+    char odpowiedź[512];unsigned Uruchom_2=milisekunda();int KWOTA_WYKUP_ILE_LICZB;
     do {
         KWOTA_WYKUP_ILE_LICZB=odbierać_datagram_dane(uczestnik,odpowiedź,sizeof(odpowiedź),0,0,0);
         if(KWOTA_WYKUP_ILE_LICZB<0&&numer_błędu!=다시시도오류)return 6;
-    } while(KWOTA_WYKUP_ILE_LICZB<0&&(unsigned)(밀리초()-Uruchom_2)<700);
+    } while(KWOTA_WYKUP_ILE_LICZB<0&&(unsigned)(milisekunda()-Uruchom_2)<700);
     Zamknij_Plik(uczestnik);if(KWOTA_WYKUP_ILE_LICZB!=sizeof(datagram)-1)return 7;
     for(int identyfikator=0;identyfikator<KWOTA_WYKUP_ILE_LICZB;identyfikator++)if(datagram[identyfikator]!=odpowiedź[identyfikator])return 8;
     return pozycja_wyjścia("C 네트워크 확인: UDP polski\n");

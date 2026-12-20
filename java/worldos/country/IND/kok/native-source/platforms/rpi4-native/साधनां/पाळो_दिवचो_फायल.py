@@ -30,7 +30,7 @@ def चलोवप():
     if वर्ग_मोल not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         인수해석기.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(युक्तीवाद_क्रम.arguments) > 7 or any(len(स्ट्रिंग_डेटा.encode('utf-8')) > 255 or '\n' in स्ट्रिंग_डेटा or '\r' in स्ट्रिंग_डेटा for स्ट्रिंग_डेटा in युक्तीवाद_क्रम.arguments):
-        인수해석기.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        인수해석기.error('인수는 कमाल 7개, 각각 UTF-8 255바이트 이하입니다.')
     पर्याय = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if युक्तीवाद_क्रम.vnc: पर्याय += ['-vnc', युक्तीवाद_क्रम.vnc]
     प्रक्रिया = subprocess.Popen(आदेश() + पर्याय, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)

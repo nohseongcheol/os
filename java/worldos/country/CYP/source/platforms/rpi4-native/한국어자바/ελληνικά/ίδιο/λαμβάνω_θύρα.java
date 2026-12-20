@@ -20,8 +20,8 @@ public final class λαμβάνω_θύρα {
         catch (RuntimeException ΣΦΑΛΜΑ) { throw μετατρέπω_εξαίρεση.εκτελώ_εντολή(ΣΦΑΛΜΑ); }
     }
     public int αριθμός_θύρας() { return 표준창구.getLocalPort(); }
-    public void ΤΕΛΟΣ_ΧΡΟΝΟΥ(int 밀리초) throws είσοδος_έξοδος_εξαίρεση {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void ΤΕΛΟΣ_ΧΡΟΝΟΥ(int χιλιοστό_του_δευτερολέπτου) throws είσοδος_έξοδος_εξαίρεση {
+        try { 표준창구.setSoTimeout(χιλιοστό_του_δευτερολέπτου);
         } catch (java.io.IOException ΣΦΑΛΜΑ) { throw μετατρέπω_εξαίρεση.είσοδος_έξοδος(ΣΦΑΛΜΑ); }
         catch (RuntimeException ΣΦΑΛΜΑ) { throw μετατρέπω_εξαίρεση.εκτελώ_εντολή(ΣΦΑΛΜΑ); }
     }

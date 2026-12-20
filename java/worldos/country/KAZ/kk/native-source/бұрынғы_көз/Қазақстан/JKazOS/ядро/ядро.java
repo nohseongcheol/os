@@ -3,7 +3,7 @@ package Қазақстан.JKazOS.ядро;
 
 import Қазақстан.JKazOS.Жад_аумақ.Жад_менеджер;
 import Қазақстан.JKazOS.Жад_аумақ.бет_менеджер;
-import Қазақстан.JKazOS.입력.입력관리자;
+import Қазақстан.JKazOS.Кіріс.입력관리자;
 import Қазақстан.JKazOS.작업.Процесс_мән;
 import Қазақстан.JKazOS.작업.Жоспарлаушы;
 import Қазақстан.JKazOS.체계호출.체계호출;

@@ -37,10 +37,10 @@ public final class 문자 {
         for (int Loop_INDEX = 0; Loop_INDEX < bájt_ÉRTÉK.length;) {
             int kódpont = bájt_ÉRTÉK[Loop_INDEX++] & 255, szám = kódpont < 128 ? 0 : kódpont >= 194 && kódpont < 224 ? 1 : kódpont >= 224 && kódpont < 240 ? 2 : kódpont >= 240 && kódpont <= 244 ? 3 : -1;
             if (szám < 0 || bájt_ÉRTÉK.length - Loop_INDEX < szám) throw new alaptalan_argumentum_kivétel("잘못된 UTF-8");
-            int 최소 = szám == 1 ? 128 : szám == 2 ? 2048 : szám == 3 ? 65536 : 0;
+            int Minimum = szám == 1 ? 128 : szám == 2 ? 2048 : szám == 3 ? 65536 : 0;
             if (szám > 0) kódpont &= (1 << (6 - szám)) - 1;
             for (int belső_pozíció = 0; belső_pozíció < szám; belső_pozíció++) { int BACK_ÉRTÉK = bájt_ÉRTÉK[Loop_INDEX++] & 255; if ((BACK_ÉRTÉK & 192) != 128) throw new alaptalan_argumentum_kivétel("잘못된 UTF-8"); kódpont = kódpont << 6 | BACK_ÉRTÉK & 63; }
-            if (kódpont < 최소 || kódpont > 0x10ffff || kódpont >= 0xd800 && kódpont <= 0xdfff) throw new alaptalan_argumentum_kivétel("잘못된 UTF-8");
+            if (kódpont < Minimum || kódpont > 0x10ffff || kódpont >= 0xd800 && kódpont <= 0xdfff) throw new alaptalan_argumentum_kivétel("잘못된 UTF-8");
             if (kódpont < 65536) KR.append((char)kódpont);
             else { kódpont -= 65536; KR.append((char)(0xd800 | kódpont >> 10)); KR.append((char)(0xdc00 | kódpont & 1023)); }
         }

@@ -1,0 +1,1828 @@
+edition	territory	language	korean_edition	registered_korean_identifiers	korean_filenames_in_owned_list	korean_directories_in_owned_list	example_filename	example_directory
+country/ABW	Aruba	nl	False	1325	120	12	COSL배포.py	개발규약
+country/AFG	Afghanistan	fa	False	2079	216	25	COSL배포.py	개발규약
+country/AGO	Angola	pt	False	1190	96	11	COSL배포.py	개발규약
+country/AIA	Anguilla	en	False	0	0	0		
+country/ALA	Åland Islands	sv	False	1305	121	13	COSL배포.py	개발규약
+country/ALB	Albania	sq	False	1970	227	25	COSL배포.py	개발규약
+country/AND	Andorra	ca	False	1887	206	23	COSL배포.py	개발규약
+country/ARE	United Arab Emirates	ar	False	1594	152	16	COSL배포.py	개발규약
+country/ARG	Argentina	es	False	0	0	0		
+country/ARM	Armenia	hy	False	2228	241	28	COSL배포.py	개발규약
+country/ASM	American Samoa	sm	False	3425	349	43	COSL배포.py	개발규약
+country/ATA	Antarctica	und	False	3425	349	43	COSL배포.py	개발규약
+country/ATF	French Southern Territories	fr	False	0	0	0		
+country/ATG	Antigua and Barbuda	en	False	0	0	0		
+country/AUS	Australia	en	False	0	0	0		
+country/AUT	Austria	de	False	0	0	0		
+country/AZE	Azerbaijan	az_Latn	False	1996	225	25	COSL배포.py	개발규약
+country/BDI	Burundi	rn	False	3425	349	43	COSL배포.py	개발규약
+country/BEL	Belgium	nl	False	1325	120	12	COSL배포.py	개발규약
+country/BEN	Benin	fr	False	0	0	0		
+country/BES	Bonaire, Sint Eustatius and Saba	nl	False	1325	120	12	COSL배포.py	개발규약
+country/BFA	Burkina Faso	fr	False	0	0	0		
+country/BGD	Bangladesh	bn	False	2087	216	25	COSL배포.py	개발규약
+country/BGR	Bulgaria	bg	False	1917	211	25	COSL배포.py	개발규약
+country/BHR	Bahrain	ar	False	1594	152	16	COSL배포.py	개발규약
+country/BHS	Bahamas	en	False	0	0	0		
+country/BIH	Bosnia and Herzegovina	bs_Cyrl	False	2587	277	32	COSL배포.py	개발규약
+country/BLM	Saint Barthélemy	fr	False	0	0	0		
+country/BLR	Belarus	be	False	2236	244	27	COSL배포.py	개발규약
+country/BLZ	Belize	en	False	0	0	0		
+country/BMU	Bermuda	en	False	0	0	0		
+country/BOL	Bolivia, Plurinational State of	es	False	0	0	0		
+country/BRA	Brazil	pt	False	1190	96	11	COSL배포.py	개발규약
+country/BRB	Barbados	en	False	0	0	0		
+country/BRN	Brunei Darussalam	ms_Latn	False	1766	174	17	COSL배포.py	개발규약
+country/BTN	Bhutan	dz	False	3403	343	42	COSL배포.py	개발규약
+country/BVT	Bouvet Island	und	False	3425	349	43	COSL배포.py	개발규약
+country/BWA	Botswana	en	False	0	0	0		
+country/CAF	Central African Republic	fr	False	0	0	0		
+country/CAN	Canada	en	False	0	0	0		
+country/CCK	Cocos (Keeling) Islands	en	False	0	0	0		
+country/CHE	Switzerland	de	False	0	0	0		
+country/CHL	Chile	es	False	0	0	0		
+country/CHN	China	zh_Hans	False	0	0	0		
+country/CIV	Côte d'Ivoire	fr	False	0	0	0		
+country/CMR	Cameroon	fr	False	0	0	0		
+country/COD	Congo, The Democratic Republic of the	fr	False	0	0	0		
+country/COG	Congo	fr	False	0	0	0		
+country/COK	Cook Islands	en	False	0	0	0		
+country/COL	Colombia	es	False	0	0	0		
+country/COM	Comoros	ar	False	1594	152	16	COSL배포.py	개발규약
+country/CPV	Cabo Verde	pt	False	1190	96	11	COSL배포.py	개발규약
+country/CRI	Costa Rica	es	False	0	0	0		
+country/CUB	Cuba	es	False	0	0	0		
+country/CUW	Curaçao	pap	False	3425	349	43	COSL배포.py	개발규약
+country/CXR	Christmas Island	en	False	0	0	0		
+country/CYM	Cayman Islands	en	False	0	0	0		
+country/CYP	Cyprus	el	False	1679	152	22	COSL배포.py	개발규약
+country/CZE	Czechia	cs	False	1362	120	13	COSL배포.py	개발규약
+country/DEU	Germany	de	False	0	0	0		
+country/DJI	Djibouti	ar	False	1594	152	16	COSL배포.py	개발규약
+country/DMA	Dominica	en	False	0	0	0		
+country/DNK	Denmark	da	False	1405	127	18	COSL배포.py	개발규약
+country/DOM	Dominican Republic	es	False	0	0	0		
+country/DZA	Algeria	ar	False	1594	152	16	COSL배포.py	개발규약
+country/ECU	Ecuador	es	False	0	0	0		
+country/EGY	Egypt	ar	False	1594	152	16	COSL배포.py	개발규약
+country/ERI	Eritrea	ti	False	2393	253	27	COSL배포.py	개발규약
+country/ESH	Western Sahara	ar	False	1594	152	16	COSL배포.py	개발규약
+country/ESP	Spain	es	False	0	0	0		
+country/EST	Estonia	et	False	1717	186	20	COSL배포.py	개발규약
+country/ETH	Ethiopia	am	False	2139	233	26	COSL배포.py	개발규약
+country/FIN	Finland	fi	False	1373	133	14	COSL배포.py	개발규약
+country/FJI	Fiji	en	False	0	0	0		
+country/FLK	Falkland Islands (Malvinas)	en	False	0	0	0		
+country/FRA	France	fr	False	0	0	0		
+country/FRO	Faroe Islands	fo	False	3415	343	43	COSL배포.py	개발규약
+country/FSM	Micronesia, Federated States of	en	False	0	0	0		
+country/GAB	Gabon	fr	False	0	0	0		
+country/GBR	United Kingdom	en	False	0	0	0		
+country/GEO	Georgia	ka	False	2190	241	28	COSL배포.py	개발규약
+country/GGY	Guernsey	en	False	0	0	0		
+country/GHA	Ghana	en	False	0	0	0		
+country/GIB	Gibraltar	en	False	0	0	0		
+country/GIN	Guinea	fr	False	0	0	0		
+country/GLP	Guadeloupe	fr	False	0	0	0		
+country/GMB	Gambia	en	False	0	0	0		
+country/GNB	Guinea-Bissau	pt	False	1190	96	11	COSL배포.py	개발규약
+country/GNQ	Equatorial Guinea	es	False	0	0	0		
+country/GRC	Greece	el	False	1679	152	22	COSL배포.py	개발규약
+country/GRD	Grenada	en	False	0	0	0		
+country/GRL	Greenland	kl	False	3425	349	43	COSL배포.py	개발규약
+country/GTM	Guatemala	es	False	0	0	0		
+country/GUF	French Guiana	fr	False	0	0	0		
+country/GUM	Guam	en	False	0	0	0		
+country/GUY	Guyana	en	False	0	0	0		
+country/HKG	Hong Kong	zh_Hant	False	0	0	0		
+country/HMD	Heard Island and McDonald Islands	und	False	3425	349	43	COSL배포.py	개발규약
+country/HND	Honduras	es	False	0	0	0		
+country/HRV	Croatia	hr	False	1770	185	21	COSL배포.py	개발규약
+country/HTI	Haiti	ht	False	3425	349	43	COSL배포.py	개발규약
+country/HUN	Hungary	hu	False	1416	129	19	COSL배포.py	개발규약
+country/IDN	Indonesia	id	False	1719	189	17	COSL배포.py	개발규약
+country/IMN	Isle of Man	en	False	0	0	0		
+country/IND	India	hi	False	1844	178	22	COSL배포.py	개발규약
+country/IOT	British Indian Ocean Territory	en	False	0	0	0		
+country/IRL	Ireland	en	False	0	0	0		
+country/IRN	Iran, Islamic Republic of	fa	False	2079	216	25	COSL배포.py	개발규약
+country/IRQ	Iraq	ar	False	1594	152	16	COSL배포.py	개발규약
+country/ISL	Iceland	is	False	1850	202	22	COSL배포.py	개발규약
+country/ISR	Israel	he	False	1695	156	21	COSL배포.py	개발규약
+country/ITA	Italy	it	False	1221	99	11	COSL배포.py	개발규약
+country/JAM	Jamaica	en	False	0	0	0		
+country/JEY	Jersey	en	False	0	0	0		
+country/JOR	Jordan	ar	False	1594	152	16	COSL배포.py	개발규약
+country/JPN	Japan	ja	False	0	0	0		
+country/KAZ	Kazakhstan	ru	False	1248	100	11	COSL배포.py	개발규약
+country/KEN	Kenya	sw	False	2207	244	27	COSL배포.py	개발규약
+country/KGZ	Kyrgyzstan	ky_Cyrl	False	2355	252	28	COSL배포.py	개발규약
+country/KHM	Cambodia	km	False	2131	238	27	COSL배포.py	개발규약
+country/KIR	Kiribati	en	False	0	0	0		
+country/KNA	Saint Kitts and Nevis	en	False	0	0	0		
+country/KOR	Korea, Republic of	ko	True	0	358	44	COSL배포.py	개발규약
+country/KWT	Kuwait	ar	False	1594	152	16	COSL배포.py	개발규약
+country/LAO	Lao People's Democratic Republic	lo	False	2146	241	27	COSL배포.py	개발규약
+country/LBN	Lebanon	ar	False	1594	152	16	COSL배포.py	개발규약
+country/LBR	Liberia	en	False	0	0	0		
+country/LBY	Libya	ar	False	1594	152	16	COSL배포.py	개발규약
+country/LCA	Saint Lucia	en	False	0	0	0		
+country/LIE	Liechtenstein	de	False	0	0	0		
+country/LKA	Sri Lanka	si	False	2338	250	28	COSL배포.py	개발규약
+country/LSO	Lesotho	st	False	3425	349	43	COSL배포.py	개발규약
+country/LTU	Lithuania	lt	False	1709	183	20	COSL배포.py	개발규약
+country/LUX	Luxembourg	fr	False	0	0	0		
+country/LVA	Latvia	lv	False	1689	180	20	COSL배포.py	개발규약
+country/MAC	Macao	zh_Hant	False	0	0	0		
+country/MAF	Saint Martin (French part)	fr	False	0	0	0		
+country/MAR	Morocco	ar	False	1594	152	16	COSL배포.py	개발규약
+country/MCO	Monaco	fr	False	0	0	0		
+country/MDA	Moldova, Republic of	ro	False	1700	185	21	COSL배포.py	개발규약
+country/MDG	Madagascar	mg	False	3406	344	42	COSL배포.py	개발규약
+country/MDV	Maldives	dv	False	3425	349	43	COSL배포.py	개발규약
+country/MEX	Mexico	es	False	0	0	0		
+country/MHL	Marshall Islands	en	False	0	0	0		
+country/MKD	Macedonia, Republic of	mk	False	1983	225	24	COSL배포.py	개발규약
+country/MLI	Mali	fr	False	0	0	0		
+country/MLT	Malta	mt	False	2109	237	25	COSL배포.py	개발규약
+country/MMR	Myanmar	my	False	791	60	3	COSL배포.py	개발규약
+country/MNE	Montenegro	sr_Latn	False	1827	206	23	COSL배포.py	개발규약
+country/MNG	Mongolia	mn_Cyrl	False	2355	253	28	COSL배포.py	개발규약
+country/MNP	Northern Mariana Islands	en	False	0	0	0		
+country/MOZ	Mozambique	pt	False	1190	96	11	COSL배포.py	개발규약
+country/MRT	Mauritania	ar	False	1594	152	16	COSL배포.py	개발규약
+country/MSR	Montserrat	en	False	0	0	0		
+country/MTQ	Martinique	fr	False	0	0	0		
+country/MUS	Mauritius	en	False	0	0	0		
+country/MWI	Malawi	en	False	0	0	0		
+country/MYS	Malaysia	ms_Latn	False	1766	174	17	COSL배포.py	개발규약
+country/MYT	Mayotte	fr	False	0	0	0		
+country/NAM	Namibia	en	False	0	0	0		
+country/NCL	New Caledonia	fr	False	0	0	0		
+country/NER	Niger	fr	False	0	0	0		
+country/NFK	Norfolk Island	en	False	0	0	0		
+country/NGA	Nigeria	en	False	0	0	0		
+country/NIC	Nicaragua	es	False	0	0	0		
+country/NIU	Niue	en	False	0	0	0		
+country/NLD	Netherlands	nl	False	1325	120	12	COSL배포.py	개발규약
+country/NOR	Norway	nb	False	1412	125	18	COSL배포.py	개발규약
+country/NPL	Nepal	ne	False	2206	225	26	COSL배포.py	개발규약
+country/NRU	Nauru	en	False	0	0	0		
+country/NZL	New Zealand	en	False	0	0	0		
+country/OMN	Oman	ar	False	1594	152	16	COSL배포.py	개발규약
+country/PAK	Pakistan	ur	False	2152	216	26	COSL배포.py	개발규약
+country/PAN	Panama	es	False	0	0	0		
+country/PCN	Pitcairn	en	False	0	0	0		
+country/PER	Peru	es	False	0	0	0		
+country/PHL	Philippines	en	False	0	0	0		
+country/PLW	Palau	pau	False	3425	349	43	COSL배포.py	개발규약
+country/PNG	Papua New Guinea	tpi	False	3425	349	43	COSL배포.py	개발규약
+country/POL	Poland	pl	False	1345	112	13	COSL배포.py	개발규약
+country/PRI	Puerto Rico	es	False	0	0	0		
+country/PRK	Korea, Democratic People's Republic of	ko	True	0	349	44	COSL배포.py	개발규약
+country/PRT	Portugal	pt	False	1190	96	11	COSL배포.py	개발규약
+country/PRY	Paraguay	gn	False	3425	349	43	COSL배포.py	개발규약
+country/PSE	Palestine, State of	ar	False	1594	152	16	COSL배포.py	개발규약
+country/PYF	French Polynesia	fr	False	0	0	0		
+country/QAT	Qatar	ar	False	1594	152	16	COSL배포.py	개발규약
+country/REU	Réunion	fr	False	0	0	0		
+country/ROU	Romania	ro	False	1700	185	21	COSL배포.py	개발규약
+country/RUS	Russian Federation	ru	False	1248	100	11	COSL배포.py	개발규약
+country/RWA	Rwanda	rw	False	2381	253	27	COSL배포.py	개발규약
+country/SAU	Saudi Arabia	ar	False	1594	152	16	COSL배포.py	개발규약
+country/SDN	Sudan	ar	False	1594	152	16	COSL배포.py	개발규약
+country/SEN	Senegal	wo	False	2336	248	28	COSL배포.py	개발규약
+country/SGP	Singapore	en	False	0	0	0		
+country/SGS	South Georgia and the South Sandwich Islands	und	False	3425	349	43	COSL배포.py	개발규약
+country/SHN	Saint Helena, Ascension and Tristan da Cunha	en	False	0	0	0		
+country/SJM	Svalbard and Jan Mayen	nb	False	1412	125	18	COSL배포.py	개발규약
+country/SLB	Solomon Islands	en	False	0	0	0		
+country/SLE	Sierra Leone	en	False	0	0	0		
+country/SLV	El Salvador	es	False	0	0	0		
+country/SMR	San Marino	it	False	1221	99	11	COSL배포.py	개발규약
+country/SOM	Somalia	so	False	3425	349	43	COSL배포.py	개발규약
+country/SPM	Saint Pierre and Miquelon	fr	False	0	0	0		
+country/SRB	Serbia	sr_Cyrl	False	1997	228	27	COSL배포.py	개발규약
+country/SSD	South Sudan	en	False	0	0	0		
+country/STP	Sao Tome and Principe	pt	False	1190	96	11	COSL배포.py	개발규약
+country/SUR	Suriname	nl	False	1325	120	12	COSL배포.py	개발규약
+country/SVK	Slovakia	sk	False	1622	157	20	COSL배포.py	개발규약
+country/SVN	Slovenia	sl	False	1681	152	21	COSL배포.py	개발규약
+country/SWE	Sweden	sv	False	1305	121	13	COSL배포.py	개발규약
+country/SWZ	Swaziland	en	False	0	0	0		
+country/SXM	Sint Maarten (Dutch part)	en	False	0	0	0		
+country/SYC	Seychelles	fr	False	0	0	0		
+country/SYR	Syrian Arab Republic	ar	False	1594	152	16	COSL배포.py	개발규약
+country/TCA	Turks and Caicos Islands	en	False	0	0	0		
+country/TCD	Chad	fr	False	0	0	0		
+country/TGO	Togo	fr	False	0	0	0		
+country/THA	Thailand	th	False	1803	167	23	COSL배포.py	개발규약
+country/TJK	Tajikistan	tg_Cyrl	False	2367	254	28	COSL배포.py	개발규약
+country/TKL	Tokelau	en	False	0	0	0		
+country/TKM	Turkmenistan	tk_Latn	False	2355	253	28	COSL배포.py	개발규약
+country/TLS	Timor-Leste	pt	False	1190	96	11	COSL배포.py	개발규약
+country/TON	Tonga	to	False	3425	349	43	COSL배포.py	개발규약
+country/TTO	Trinidad and Tobago	en	False	0	0	0		
+country/TUN	Tunisia	ar	False	1594	152	16	COSL배포.py	개발규약
+country/TUR	Turkey	tr	False	1364	116	13	COSL배포.py	개발규약
+country/TUV	Tuvalu	tvl	False	3425	349	43	COSL배포.py	개발규약
+country/TWN	Taiwan, Province of China	zh_Hant	False	0	0	0		
+country/TZA	Tanzania, United Republic of	sw	False	2207	244	27	COSL배포.py	개발규약
+country/UGA	Uganda	sw	False	2207	244	27	COSL배포.py	개발규약
+country/UKR	Ukraine	uk	False	1859	188	19	COSL배포.py	개발규약
+country/UMI	United States Minor Outlying Islands	en	False	0	0	0		
+country/URY	Uruguay	es	False	0	0	0		
+country/USA	United States	en	False	0	0	0		
+country/UZB	Uzbekistan	uz_Latn	False	2054	232	27	COSL배포.py	개발규약
+country/VAT	Holy See (Vatican City State)	it	False	1221	99	11	COSL배포.py	개발규약
+country/VCT	Saint Vincent and the Grenadines	en	False	0	0	0		
+country/VEN	Venezuela, Bolivarian Republic of	es	False	0	0	0		
+country/VGB	Virgin Islands, British	en	False	0	0	0		
+country/VIR	Virgin Islands, U.S.	en	False	0	0	0		
+country/VNM	Viet Nam	vi	False	0	0	0		
+country/VUT	Vanuatu	bi	False	3425	349	43	COSL배포.py	개발규약
+country/WLF	Wallis and Futuna	fr	False	0	0	0		
+country/WSM	Samoa	sm	False	3425	349	43	COSL배포.py	개발규약
+country/YEM	Yemen	ar	False	1594	152	16	COSL배포.py	개발규약
+country/ZAF	South Africa	en	False	0	0	0		
+country/ZMB	Zambia	en	False	0	0	0		
+country/ZWE	Zimbabwe	sn	False	3425	349	43	COSL배포.py	개발규약
+country/ABW/en	Aruba	en	False	0	0	0		
+country/ABW/nl	Aruba	nl	False	1325	120	12	COSL배포.py	개발규약
+country/ABW/pap	Aruba	pap	False	3425	349	43	COSL배포.py	개발규약
+country/AFG/bgn	Afghanistan	bgn	False	3425	349	43	COSL배포.py	개발규약
+country/AFG/fa	Afghanistan	fa	False	2079	216	25	COSL배포.py	개발규약
+country/AFG/haz	Afghanistan	haz	False	3425	349	43	COSL배포.py	개발규약
+country/AFG/kaa	Afghanistan	kaa	False	3425	349	43	COSL배포.py	개발규약
+country/AFG/kk_Arab	Afghanistan	kk_Arab	False	3425	349	43	COSL배포.py	개발규약
+country/AFG/prd	Afghanistan	prd	False	3425	349	43	COSL배포.py	개발규약
+country/AFG/ps	Afghanistan	ps	False	2892	298	34	COSL배포.py	개발규약
+country/AFG/tk	Afghanistan	tk	False	2355	253	28	COSL배포.py	개발규약
+country/AFG/ug	Afghanistan	ug	False	2247	241	28	COSL배포.py	개발규약
+country/AFG/uz_Arab	Afghanistan	uz_Arab	False	3425	349	43	COSL배포.py	개발규약
+country/AGO/kmb	Angola	kmb	False	3425	349	43	COSL배포.py	개발규약
+country/AGO/ln	Angola	ln	False	3425	349	43	COSL배포.py	개발규약
+country/AGO/pt	Angola	pt	False	1190	96	11	COSL배포.py	개발규약
+country/AGO/umb	Angola	umb	False	3425	349	43	COSL배포.py	개발규약
+country/AIA/en	Anguilla	en	False	0	0	0		
+country/ALA/sv	Åland Islands	sv	False	1305	121	13	COSL배포.py	개발규약
+country/ALB/el	Albania	el	False	1679	152	22	COSL배포.py	개발규약
+country/ALB/mk	Albania	mk	False	1983	225	24	COSL배포.py	개발규약
+country/ALB/sq	Albania	sq	False	1970	227	25	COSL배포.py	개발규약
+country/AND/ca	Andorra	ca	False	1887	206	23	COSL배포.py	개발규약
+country/AND/es	Andorra	es	False	0	0	0		
+country/AND/fr	Andorra	fr	False	0	0	0		
+country/ARE/ar	United Arab Emirates	ar	False	1594	152	16	COSL배포.py	개발규약
+country/ARE/bal	United Arab Emirates	bal	False	3425	349	43	COSL배포.py	개발규약
+country/ARE/en	United Arab Emirates	en	False	0	0	0		
+country/ARE/fa	United Arab Emirates	fa	False	2079	216	25	COSL배포.py	개발규약
+country/ARE/ml	United Arab Emirates	ml	False	2048	225	27	COSL배포.py	개발규약
+country/ARE/ps	United Arab Emirates	ps	False	2892	298	34	COSL배포.py	개발규약
+country/ARG/cy	Argentina	cy	False	2001	223	25	COSL배포.py	개발규약
+country/ARG/en	Argentina	en	False	0	0	0		
+country/ARG/es	Argentina	es	False	0	0	0		
+country/ARG/gn	Argentina	gn	False	3425	349	43	COSL배포.py	개발규약
+country/ARM/az	Armenia	az	False	1996	225	25	COSL배포.py	개발규약
+country/ARM/hy	Armenia	hy	False	2228	241	28	COSL배포.py	개발규약
+country/ARM/ku	Armenia	ku	False	3404	344	42	COSL배포.py	개발규약
+country/ARM/ku_Cyrl	Armenia	ku_Cyrl	False	3425	349	43	COSL배포.py	개발규약
+country/ARM/ru	Armenia	ru	False	1248	100	11	COSL배포.py	개발규약
+country/ASM/en	American Samoa	en	False	0	0	0		
+country/ASM/sm	American Samoa	sm	False	3425	349	43	COSL배포.py	개발규약
+country/ATA/und	Antarctica	und	False	3425	349	43	COSL배포.py	개발규약
+country/ATF/fr	French Southern Territories	fr	False	0	0	0		
+country/ATG/en	Antigua and Barbuda	en	False	0	0	0		
+country/ATG/pt	Antigua and Barbuda	pt	False	1190	96	11	COSL배포.py	개발규약
+country/AUS/en	Australia	en	False	0	0	0		
+country/AUS/hnj	Australia	hnj	False	3425	349	43	COSL배포.py	개발규약
+country/AUS/it	Australia	it	False	1221	99	11	COSL배포.py	개발규약
+country/AUS/wbp	Australia	wbp	False	3425	349	43	COSL배포.py	개발규약
+country/AUS/zh_Hant	Australia	zh_Hant	False	0	0	0		
+country/AUT/bar	Austria	bar	False	3425	349	43	COSL배포.py	개발규약
+country/AUT/de	Austria	de	False	0	0	0		
+country/AUT/en	Austria	en	False	0	0	0		
+country/AUT/fr	Austria	fr	False	0	0	0		
+country/AUT/hr	Austria	hr	False	1770	185	21	COSL배포.py	개발규약
+country/AUT/hu	Austria	hu	False	1416	129	19	COSL배포.py	개발규약
+country/AUT/it	Austria	it	False	1221	99	11	COSL배포.py	개발규약
+country/AUT/sl	Austria	sl	False	1681	152	21	COSL배포.py	개발규약
+country/AZE/az	Azerbaijan	az	False	1996	225	25	COSL배포.py	개발규약
+country/AZE/az_Cyrl	Azerbaijan	az_Cyrl	False	3425	349	43	COSL배포.py	개발규약
+country/AZE/ku	Azerbaijan	ku	False	3404	344	42	COSL배포.py	개발규약
+country/AZE/ku_Cyrl	Azerbaijan	ku_Cyrl	False	3425	349	43	COSL배포.py	개발규약
+country/AZE/tkr	Azerbaijan	tkr	False	3425	349	43	COSL배포.py	개발규약
+country/AZE/tly	Azerbaijan	tly	False	3425	349	43	COSL배포.py	개발규약
+country/AZE/ttt	Azerbaijan	ttt	False	3425	349	43	COSL배포.py	개발규약
+country/BDI/en	Burundi	en	False	0	0	0		
+country/BDI/fr	Burundi	fr	False	0	0	0		
+country/BDI/rn	Burundi	rn	False	3425	349	43	COSL배포.py	개발규약
+country/BDI/sw	Burundi	sw	False	2207	244	27	COSL배포.py	개발규약
+country/BEL/de	Belgium	de	False	0	0	0		
+country/BEL/en	Belgium	en	False	0	0	0		
+country/BEL/fr	Belgium	fr	False	0	0	0		
+country/BEL/nl	Belgium	nl	False	1325	120	12	COSL배포.py	개발규약
+country/BEL/vls	Belgium	vls	False	3425	349	43	COSL배포.py	개발규약
+country/BEL/wa	Belgium	wa	False	3404	343	42	COSL배포.py	개발규약
+country/BEN/blo	Benin	blo	False	3425	349	43	COSL배포.py	개발규약
+country/BEN/fon	Benin	fon	False	3425	349	43	COSL배포.py	개발규약
+country/BEN/fr	Benin	fr	False	0	0	0		
+country/BEN/yo	Benin	yo	False	2330	249	28	COSL배포.py	개발규약
+country/BES/nl	Bonaire, Sint Eustatius and Saba	nl	False	1325	120	12	COSL배포.py	개발규약
+country/BES/pap	Bonaire, Sint Eustatius and Saba	pap	False	3425	349	43	COSL배포.py	개발규약
+country/BFA/dyu	Burkina Faso	dyu	False	3425	349	43	COSL배포.py	개발규약
+country/BFA/ff	Burkina Faso	ff	False	2721	289	34	COSL배포.py	개발규약
+country/BFA/ff_Adlm	Burkina Faso	ff_Adlm	False	3425	349	43	COSL배포.py	개발규약
+country/BFA/fr	Burkina Faso	fr	False	0	0	0		
+country/BFA/mos	Burkina Faso	mos	False	3425	349	43	COSL배포.py	개발규약
+country/BGD/bn	Bangladesh	bn	False	2087	216	25	COSL배포.py	개발규약
+country/BGD/ccp	Bangladesh	ccp	False	3425	349	43	COSL배포.py	개발규약
+country/BGD/en	Bangladesh	en	False	0	0	0		
+country/BGD/grt	Bangladesh	grt	False	3425	349	43	COSL배포.py	개발규약
+country/BGD/mni	Bangladesh	mni	False	3425	349	43	COSL배포.py	개발규약
+country/BGD/mro	Bangladesh	mro	False	3425	349	43	COSL배포.py	개발규약
+country/BGD/my	Bangladesh	my	False	791	60	3	COSL배포.py	개발규약
+country/BGD/rhg	Bangladesh	rhg	False	3425	349	43	COSL배포.py	개발규약
+country/BGD/rkt	Bangladesh	rkt	False	3425	349	43	COSL배포.py	개발규약
+country/BGD/syl	Bangladesh	syl	False	3425	349	43	COSL배포.py	개발규약
+country/BGR/bg	Bulgaria	bg	False	1917	211	25	COSL배포.py	개발규약
+country/BGR/de	Bulgaria	de	False	0	0	0		
+country/BGR/en	Bulgaria	en	False	0	0	0		
+country/BGR/ru	Bulgaria	ru	False	1248	100	11	COSL배포.py	개발규약
+country/BGR/tr	Bulgaria	tr	False	1364	116	13	COSL배포.py	개발규약
+country/BHR/ar	Bahrain	ar	False	1594	152	16	COSL배포.py	개발규약
+country/BHR/ml	Bahrain	ml	False	2048	225	27	COSL배포.py	개발규약
+country/BHS/en	Bahamas	en	False	0	0	0		
+country/BIH/bs	Bosnia and Herzegovina	bs	False	1928	219	26	COSL배포.py	개발규약
+country/BIH/bs_Cyrl	Bosnia and Herzegovina	bs_Cyrl	False	2587	277	32	COSL배포.py	개발규약
+country/BIH/en	Bosnia and Herzegovina	en	False	0	0	0		
+country/BIH/hr	Bosnia and Herzegovina	hr	False	1770	185	21	COSL배포.py	개발규약
+country/BIH/sr	Bosnia and Herzegovina	sr	False	3395	340	42	COSL배포.py	개발규약
+country/BIH/sr_Latn	Bosnia and Herzegovina	sr_Latn	False	1827	206	23	COSL배포.py	개발규약
+country/BLM/fr	Saint Barthélemy	fr	False	0	0	0		
+country/BLR/be	Belarus	be	False	2236	244	27	COSL배포.py	개발규약
+country/BLR/ru	Belarus	ru	False	1248	100	11	COSL배포.py	개발규약
+country/BLZ/bzj	Belize	bzj	False	3425	349	43	COSL배포.py	개발규약
+country/BLZ/cab	Belize	cab	False	3425	349	43	COSL배포.py	개발규약
+country/BLZ/en	Belize	en	False	0	0	0		
+country/BLZ/es	Belize	es	False	0	0	0		
+country/BLZ/kek	Belize	kek	False	3425	349	43	COSL배포.py	개발규약
+country/BLZ/mop	Belize	mop	False	3425	349	43	COSL배포.py	개발규약
+country/BMU/en	Bermuda	en	False	0	0	0		
+country/BOL/aro	Bolivia, Plurinational State of	aro	False	3425	349	43	COSL배포.py	개발규약
+country/BOL/ay	Bolivia, Plurinational State of	ay	False	3425	349	43	COSL배포.py	개발규약
+country/BOL/es	Bolivia, Plurinational State of	es	False	0	0	0		
+country/BOL/gn	Bolivia, Plurinational State of	gn	False	3425	349	43	COSL배포.py	개발규약
+country/BOL/qu	Bolivia, Plurinational State of	qu	False	3425	349	43	COSL배포.py	개발규약
+country/BRA/de	Brazil	de	False	0	0	0		
+country/BRA/en	Brazil	en	False	0	0	0		
+country/BRA/es	Brazil	es	False	0	0	0		
+country/BRA/gub	Brazil	gub	False	3425	349	43	COSL배포.py	개발규약
+country/BRA/it	Brazil	it	False	1221	99	11	COSL배포.py	개발규약
+country/BRA/ja	Brazil	ja	False	0	0	0		
+country/BRA/kgp	Brazil	kgp	False	3425	349	43	COSL배포.py	개발규약
+country/BRA/ko	Brazil	ko	True	0	349	44	COSL배포.py	개발규약
+country/BRA/pt	Brazil	pt	False	1190	96	11	COSL배포.py	개발규약
+country/BRA/vec	Brazil	vec	False	3425	349	43	COSL배포.py	개발규약
+country/BRA/xav	Brazil	xav	False	3425	349	43	COSL배포.py	개발규약
+country/BRA/yrl	Brazil	yrl	False	3425	349	43	COSL배포.py	개발규약
+country/BRB/en	Barbados	en	False	0	0	0		
+country/BRN/en	Brunei Darussalam	en	False	0	0	0		
+country/BRN/ms	Brunei Darussalam	ms	False	1766	174	17	COSL배포.py	개발규약
+country/BRN/ms_Arab	Brunei Darussalam	ms_Arab	False	3425	349	43	COSL배포.py	개발규약
+country/BRN/zh_Hant	Brunei Darussalam	zh_Hant	False	0	0	0		
+country/BTN/dz	Bhutan	dz	False	3403	343	42	COSL배포.py	개발규약
+country/BTN/en	Bhutan	en	False	0	0	0		
+country/BTN/lep	Bhutan	lep	False	3425	349	43	COSL배포.py	개발규약
+country/BTN/ne	Bhutan	ne	False	2206	225	26	COSL배포.py	개발규약
+country/BTN/tsj	Bhutan	tsj	False	3425	349	43	COSL배포.py	개발규약
+country/BVT/no	Bouvet Island	no	False	3423	349	43	COSL배포.py	개발규약
+country/BWA/af	Botswana	af	False	2009	224	25	COSL배포.py	개발규약
+country/BWA/en	Botswana	en	False	0	0	0		
+country/BWA/tn	Botswana	tn	False	2320	251	28	COSL배포.py	개발규약
+country/CAF/fr	Central African Republic	fr	False	0	0	0		
+country/CAF/ln	Central African Republic	ln	False	3425	349	43	COSL배포.py	개발규약
+country/CAF/sg	Central African Republic	sg	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/ar	Canada	ar	False	1594	152	16	COSL배포.py	개발규약
+country/CAN/atj	Canada	atj	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/bla	Canada	bla	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/bn	Canada	bn	False	2087	216	25	COSL배포.py	개발규약
+country/CAN/chp	Canada	chp	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/clc	Canada	clc	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/cr	Canada	cr	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/crg	Canada	crg	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/crk	Canada	crk	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/crl	Canada	crl	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/csw	Canada	csw	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/dak	Canada	dak	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/de	Canada	de	False	0	0	0		
+country/CAN/den	Canada	den	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/dgr	Canada	dgr	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/el	Canada	el	False	1679	152	22	COSL배포.py	개발규약
+country/CAN/en	Canada	en	False	0	0	0		
+country/CAN/es	Canada	es	False	0	0	0		
+country/CAN/fa	Canada	fa	False	2079	216	25	COSL배포.py	개발규약
+country/CAN/fil	Canada	fil	False	1985	226	25	COSL배포.py	개발규약
+country/CAN/fr	Canada	fr	False	0	0	0		
+country/CAN/gu	Canada	gu	False	2183	238	27	COSL배포.py	개발규약
+country/CAN/gwi	Canada	gwi	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/hi	Canada	hi	False	1844	178	22	COSL배포.py	개발규약
+country/CAN/hr	Canada	hr	False	1770	185	21	COSL배포.py	개발규약
+country/CAN/hu	Canada	hu	False	1416	129	19	COSL배포.py	개발규약
+country/CAN/hur	Canada	hur	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/it	Canada	it	False	1221	99	11	COSL배포.py	개발규약
+country/CAN/iu	Canada	iu	False	2615	284	32	COSL배포.py	개발규약
+country/CAN/iu_Latn	Canada	iu_Latn	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/ja	Canada	ja	False	0	0	0		
+country/CAN/ko	Canada	ko	True	0	349	44	COSL배포.py	개발규약
+country/CAN/kwk	Canada	kwk	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/lil	Canada	lil	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/mic	Canada	mic	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/moe	Canada	moe	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/moh	Canada	moh	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/nl	Canada	nl	False	1325	120	12	COSL배포.py	개발규약
+country/CAN/nsk	Canada	nsk	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/oj	Canada	oj	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/ojs	Canada	ojs	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/ojw	Canada	ojw	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/oka	Canada	oka	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/pa	Canada	pa	False	2229	240	27	COSL배포.py	개발규약
+country/CAN/pdt	Canada	pdt	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/pl	Canada	pl	False	1345	112	13	COSL배포.py	개발규약
+country/CAN/pqm	Canada	pqm	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/pt	Canada	pt	False	1190	96	11	COSL배포.py	개발규약
+country/CAN/ro	Canada	ro	False	1700	185	21	COSL배포.py	개발규약
+country/CAN/ru	Canada	ru	False	1248	100	11	COSL배포.py	개발규약
+country/CAN/so	Canada	so	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/sr	Canada	sr	False	3395	340	42	COSL배포.py	개발규약
+country/CAN/ta	Canada	ta	False	2048	225	26	COSL배포.py	개발규약
+country/CAN/tr	Canada	tr	False	1364	116	13	COSL배포.py	개발규약
+country/CAN/uk	Canada	uk	False	1859	188	19	COSL배포.py	개발규약
+country/CAN/ur	Canada	ur	False	2152	216	26	COSL배포.py	개발규약
+country/CAN/vi	Canada	vi	False	0	0	0		
+country/CAN/war	Canada	war	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/yue	Canada	yue	False	3425	349	43	COSL배포.py	개발규약
+country/CAN/zh	Canada	zh	False	0	0	0		
+country/CCK/en	Cocos (Keeling) Islands	en	False	0	0	0		
+country/CCK/ms_Arab	Cocos (Keeling) Islands	ms_Arab	False	3425	349	43	COSL배포.py	개발규약
+country/CHE/de	Switzerland	de	False	0	0	0		
+country/CHE/en	Switzerland	en	False	0	0	0		
+country/CHE/fr	Switzerland	fr	False	0	0	0		
+country/CHE/gsw	Switzerland	gsw	False	3425	349	43	COSL배포.py	개발규약
+country/CHE/it	Switzerland	it	False	1221	99	11	COSL배포.py	개발규약
+country/CHE/lmo	Switzerland	lmo	False	3425	349	43	COSL배포.py	개발규약
+country/CHE/pt	Switzerland	pt	False	1190	96	11	COSL배포.py	개발규약
+country/CHE/rm	Switzerland	rm	False	3425	349	43	COSL배포.py	개발규약
+country/CHE/rmo	Switzerland	rmo	False	3425	349	43	COSL배포.py	개발규약
+country/CHE/wae	Switzerland	wae	False	3425	349	43	COSL배포.py	개발규약
+country/CHL/arn	Chile	arn	False	3425	349	43	COSL배포.py	개발규약
+country/CHL/en	Chile	en	False	0	0	0		
+country/CHL/es	Chile	es	False	0	0	0		
+country/CHN/bo	China	bo	False	3425	349	43	COSL배포.py	개발규약
+country/CHN/en	China	en	False	0	0	0		
+country/CHN/gan	China	gan	False	3425	349	43	COSL배포.py	개발규약
+country/CHN/hak	China	hak	False	3425	349	43	COSL배포.py	개발규약
+country/CHN/hnj	China	hnj	False	3425	349	43	COSL배포.py	개발규약
+country/CHN/hsn	China	hsn	False	3425	349	43	COSL배포.py	개발규약
+country/CHN/ii	China	ii	False	3425	349	43	COSL배포.py	개발규약
+country/CHN/khb	China	khb	False	3425	349	43	COSL배포.py	개발규약
+country/CHN/kk_Arab	China	kk_Arab	False	3425	349	43	COSL배포.py	개발규약
+country/CHN/ko	China	ko	True	0	349	44	COSL배포.py	개발규약
+country/CHN/ky_Arab	China	ky_Arab	False	3425	349	43	COSL배포.py	개발규약
+country/CHN/lcp	China	lcp	False	3425	349	43	COSL배포.py	개발규약
+country/CHN/lis	China	lis	False	3425	349	43	COSL배포.py	개발규약
+country/CHN/lzh	China	lzh	False	3425	349	43	COSL배포.py	개발규약
+country/CHN/mn_Mong	China	mn_Mong	False	3425	349	43	COSL배포.py	개발규약
+country/CHN/mww	China	mww	False	3425	349	43	COSL배포.py	개발규약
+country/CHN/nan	China	nan	False	3425	349	43	COSL배포.py	개발규약
+country/CHN/nxq	China	nxq	False	3425	349	43	COSL배포.py	개발규약
+country/CHN/ru	China	ru	False	1248	100	11	COSL배포.py	개발규약
+country/CHN/stu_Tale	China	stu_Tale	False	3425	349	43	COSL배포.py	개발규약
+country/CHN/tdd	China	tdd	False	3425	349	43	COSL배포.py	개발규약
+country/CHN/ug	China	ug	False	2247	241	28	COSL배포.py	개발규약
+country/CHN/uz_Cyrl	China	uz_Cyrl	False	3407	343	42	COSL배포.py	개발규약
+country/CHN/vi	China	vi	False	0	0	0		
+country/CHN/wuu	China	wuu	False	3425	349	43	COSL배포.py	개발규약
+country/CHN/yue	China	yue	False	3425	349	43	COSL배포.py	개발규약
+country/CHN/yue_Hans	China	yue_Hans	False	3425	349	43	COSL배포.py	개발규약
+country/CHN/za	China	za	False	3425	349	43	COSL배포.py	개발규약
+country/CHN/zh	China	zh	False	0	0	0		
+country/CIV/bci	Côte d'Ivoire	bci	False	3425	349	43	COSL배포.py	개발규약
+country/CIV/bqv	Côte d'Ivoire	bqv	False	3425	349	43	COSL배포.py	개발규약
+country/CIV/dnj	Côte d'Ivoire	dnj	False	3425	349	43	COSL배포.py	개발규약
+country/CIV/fr	Côte d'Ivoire	fr	False	0	0	0		
+country/CIV/kfo	Côte d'Ivoire	kfo	False	3425	349	43	COSL배포.py	개발규약
+country/CIV/sef	Côte d'Ivoire	sef	False	3425	349	43	COSL배포.py	개발규약
+country/CMR/agq	Cameroon	agq	False	3425	349	43	COSL배포.py	개발규약
+country/CMR/ar	Cameroon	ar	False	1594	152	16	COSL배포.py	개발규약
+country/CMR/bas	Cameroon	bas	False	3425	349	43	COSL배포.py	개발규약
+country/CMR/bax	Cameroon	bax	False	3425	349	43	COSL배포.py	개발규약
+country/CMR/bbj	Cameroon	bbj	False	3425	349	43	COSL배포.py	개발규약
+country/CMR/bfd	Cameroon	bfd	False	3425	349	43	COSL배포.py	개발규약
+country/CMR/bkm	Cameroon	bkm	False	3425	349	43	COSL배포.py	개발규약
+country/CMR/bss	Cameroon	bss	False	3425	349	43	COSL배포.py	개발규약
+country/CMR/bum	Cameroon	bum	False	3425	349	43	COSL배포.py	개발규약
+country/CMR/byv	Cameroon	byv	False	3425	349	43	COSL배포.py	개발규약
+country/CMR/dua	Cameroon	dua	False	3425	349	43	COSL배포.py	개발규약
+country/CMR/en	Cameroon	en	False	0	0	0		
+country/CMR/ewo	Cameroon	ewo	False	3425	349	43	COSL배포.py	개발규약
+country/CMR/ff	Cameroon	ff	False	2721	289	34	COSL배포.py	개발규약
+country/CMR/ff_Adlm	Cameroon	ff_Adlm	False	3425	349	43	COSL배포.py	개발규약
+country/CMR/fr	Cameroon	fr	False	0	0	0		
+country/CMR/ha_Arab	Cameroon	ha_Arab	False	3425	349	43	COSL배포.py	개발규약
+country/CMR/jgo	Cameroon	jgo	False	3425	349	43	COSL배포.py	개발규약
+country/CMR/ken	Cameroon	ken	False	3425	349	43	COSL배포.py	개발규약
+country/CMR/kkj	Cameroon	kkj	False	3425	349	43	COSL배포.py	개발규약
+country/CMR/ksf	Cameroon	ksf	False	3425	349	43	COSL배포.py	개발규약
+country/CMR/maf	Cameroon	maf	False	3425	349	43	COSL배포.py	개발규약
+country/CMR/mgo	Cameroon	mgo	False	3425	349	43	COSL배포.py	개발규약
+country/CMR/mua	Cameroon	mua	False	3425	349	43	COSL배포.py	개발규약
+country/CMR/nmg	Cameroon	nmg	False	3425	349	43	COSL배포.py	개발규약
+country/CMR/nnh	Cameroon	nnh	False	3425	349	43	COSL배포.py	개발규약
+country/CMR/yav	Cameroon	yav	False	3425	349	43	COSL배포.py	개발규약
+country/CMR/ybb	Cameroon	ybb	False	3425	349	43	COSL배포.py	개발규약
+country/COD/fr	Congo, The Democratic Republic of the	fr	False	0	0	0		
+country/COD/kg	Congo, The Democratic Republic of the	kg	False	3424	349	43	COSL배포.py	개발규약
+country/COD/ln	Congo, The Democratic Republic of the	ln	False	3425	349	43	COSL배포.py	개발규약
+country/COD/lol	Congo, The Democratic Republic of the	lol	False	3425	349	43	COSL배포.py	개발규약
+country/COD/lu	Congo, The Democratic Republic of the	lu	False	3425	349	43	COSL배포.py	개발규약
+country/COD/lua	Congo, The Democratic Republic of the	lua	False	3425	349	43	COSL배포.py	개발규약
+country/COD/rw	Congo, The Democratic Republic of the	rw	False	2381	253	27	COSL배포.py	개발규약
+country/COD/sw	Congo, The Democratic Republic of the	sw	False	2207	244	27	COSL배포.py	개발규약
+country/COG/fr	Congo	fr	False	0	0	0		
+country/COG/ln	Congo	ln	False	3425	349	43	COSL배포.py	개발규약
+country/COK/en	Cook Islands	en	False	0	0	0		
+country/COL/es	Colombia	es	False	0	0	0		
+country/COL/guc	Colombia	guc	False	2904	301	34	COSL배포.py	개발규약
+country/COL/yrl	Colombia	yrl	False	3425	349	43	COSL배포.py	개발규약
+country/COM/ar	Comoros	ar	False	1594	152	16	COSL배포.py	개발규약
+country/COM/fr	Comoros	fr	False	0	0	0		
+country/COM/wni	Comoros	wni	False	3425	349	43	COSL배포.py	개발규약
+country/COM/zdj	Comoros	zdj	False	3425	349	43	COSL배포.py	개발규약
+country/CPV/kea	Cabo Verde	kea	False	3425	349	43	COSL배포.py	개발규약
+country/CPV/pt	Cabo Verde	pt	False	1190	96	11	COSL배포.py	개발규약
+country/CRI/es	Costa Rica	es	False	0	0	0		
+country/CUB/es	Cuba	es	False	0	0	0		
+country/CUW/es	Curaçao	es	False	0	0	0		
+country/CUW/nl	Curaçao	nl	False	1325	120	12	COSL배포.py	개발규약
+country/CUW/pap	Curaçao	pap	False	3425	349	43	COSL배포.py	개발규약
+country/CXR/en	Christmas Island	en	False	0	0	0		
+country/CYM/en	Cayman Islands	en	False	0	0	0		
+country/CYP/ar	Cyprus	ar	False	1594	152	16	COSL배포.py	개발규약
+country/CYP/ecy	Cyprus	ecy	False	3425	349	43	COSL배포.py	개발규약
+country/CYP/el	Cyprus	el	False	1679	152	22	COSL배포.py	개발규약
+country/CYP/en	Cyprus	en	False	0	0	0		
+country/CYP/fr	Cyprus	fr	False	0	0	0		
+country/CYP/hy	Cyprus	hy	False	2228	241	28	COSL배포.py	개발규약
+country/CYP/tr	Cyprus	tr	False	1364	116	13	COSL배포.py	개발규약
+country/CZE/cs	Czechia	cs	False	1362	120	13	COSL배포.py	개발규약
+country/CZE/de	Czechia	de	False	0	0	0		
+country/CZE/en	Czechia	en	False	0	0	0		
+country/CZE/pl	Czechia	pl	False	1345	112	13	COSL배포.py	개발규약
+country/CZE/sk	Czechia	sk	False	1622	157	20	COSL배포.py	개발규약
+country/DEU/bar	Germany	bar	False	3425	349	43	COSL배포.py	개발규약
+country/DEU/da	Germany	da	False	1405	127	18	COSL배포.py	개발규약
+country/DEU/de	Germany	de	False	0	0	0		
+country/DEU/dsb	Germany	dsb	False	3425	349	43	COSL배포.py	개발규약
+country/DEU/el	Germany	el	False	1679	152	22	COSL배포.py	개발규약
+country/DEU/en	Germany	en	False	0	0	0		
+country/DEU/es	Germany	es	False	0	0	0		
+country/DEU/fr	Germany	fr	False	0	0	0		
+country/DEU/frr	Germany	frr	False	3425	349	43	COSL배포.py	개발규약
+country/DEU/frs	Germany	frs	False	3425	349	43	COSL배포.py	개발규약
+country/DEU/gsw	Germany	gsw	False	3425	349	43	COSL배포.py	개발규약
+country/DEU/hr	Germany	hr	False	1770	185	21	COSL배포.py	개발규약
+country/DEU/hsb	Germany	hsb	False	3416	348	43	COSL배포.py	개발규약
+country/DEU/it	Germany	it	False	1221	99	11	COSL배포.py	개발규약
+country/DEU/ksh	Germany	ksh	False	3425	349	43	COSL배포.py	개발규약
+country/DEU/ku	Germany	ku	False	3404	344	42	COSL배포.py	개발규약
+country/DEU/nds	Germany	nds	False	3401	343	42	COSL배포.py	개발규약
+country/DEU/nl	Germany	nl	False	1325	120	12	COSL배포.py	개발규약
+country/DEU/pfl	Germany	pfl	False	3425	349	43	COSL배포.py	개발규약
+country/DEU/pl	Germany	pl	False	1345	112	13	COSL배포.py	개발규약
+country/DEU/ru	Germany	ru	False	1248	100	11	COSL배포.py	개발규약
+country/DEU/stq	Germany	stq	False	3425	349	43	COSL배포.py	개발규약
+country/DEU/swg	Germany	swg	False	3425	349	43	COSL배포.py	개발규약
+country/DEU/tr	Germany	tr	False	1364	116	13	COSL배포.py	개발규약
+country/DEU/vmf	Germany	vmf	False	3425	349	43	COSL배포.py	개발규약
+country/DJI/aa	Djibouti	aa	False	3425	349	43	COSL배포.py	개발규약
+country/DJI/ar	Djibouti	ar	False	1594	152	16	COSL배포.py	개발규약
+country/DJI/fr	Djibouti	fr	False	0	0	0		
+country/DJI/so	Djibouti	so	False	3425	349	43	COSL배포.py	개발규약
+country/DMA/en	Dominica	en	False	0	0	0		
+country/DNK/da	Denmark	da	False	1405	127	18	COSL배포.py	개발규약
+country/DNK/de	Denmark	de	False	0	0	0		
+country/DNK/en	Denmark	en	False	0	0	0		
+country/DNK/fo	Denmark	fo	False	3415	343	43	COSL배포.py	개발규약
+country/DNK/jut	Denmark	jut	False	3425	349	43	COSL배포.py	개발규약
+country/DNK/kl	Denmark	kl	False	3425	349	43	COSL배포.py	개발규약
+country/DNK/sv	Denmark	sv	False	1305	121	13	COSL배포.py	개발규약
+country/DOM/en	Dominican Republic	en	False	0	0	0		
+country/DOM/es	Dominican Republic	es	False	0	0	0		
+country/DZA/ar	Algeria	ar	False	1594	152	16	COSL배포.py	개발규약
+country/DZA/arq	Algeria	arq	False	3425	349	43	COSL배포.py	개발규약
+country/DZA/en	Algeria	en	False	0	0	0		
+country/DZA/fr	Algeria	fr	False	0	0	0		
+country/DZA/grr	Algeria	grr	False	3425	349	43	COSL배포.py	개발규약
+country/DZA/kab	Algeria	kab	False	3425	349	43	COSL배포.py	개발규약
+country/DZA/mey	Algeria	mey	False	3425	349	43	COSL배포.py	개발규약
+country/DZA/mzb	Algeria	mzb	False	3425	349	43	COSL배포.py	개발규약
+country/ECU/es	Ecuador	es	False	0	0	0		
+country/ECU/qu	Ecuador	qu	False	3425	349	43	COSL배포.py	개발규약
+country/ECU/qug	Ecuador	qug	False	3425	349	43	COSL배포.py	개발규약
+country/EGY/ar	Egypt	ar	False	1594	152	16	COSL배포.py	개발규약
+country/EGY/arz	Egypt	arz	False	3425	349	43	COSL배포.py	개발규약
+country/EGY/cop	Egypt	cop	False	3425	349	43	COSL배포.py	개발규약
+country/EGY/el	Egypt	el	False	1679	152	22	COSL배포.py	개발규약
+country/EGY/en	Egypt	en	False	0	0	0		
+country/ERI/aa	Eritrea	aa	False	3425	349	43	COSL배포.py	개발규약
+country/ERI/ar	Eritrea	ar	False	1594	152	16	COSL배포.py	개발규약
+country/ERI/byn	Eritrea	byn	False	3425	349	43	COSL배포.py	개발규약
+country/ERI/en	Eritrea	en	False	0	0	0		
+country/ERI/ssy	Eritrea	ssy	False	3425	349	43	COSL배포.py	개발규약
+country/ERI/ti	Eritrea	ti	False	2393	253	27	COSL배포.py	개발규약
+country/ERI/tig	Eritrea	tig	False	3425	349	43	COSL배포.py	개발규약
+country/ESH/ar	Western Sahara	ar	False	1594	152	16	COSL배포.py	개발규약
+country/ESH/mey	Western Sahara	mey	False	3425	349	43	COSL배포.py	개발규약
+country/ESP/an	Spain	an	False	3424	349	43	COSL배포.py	개발규약
+country/ESP/ast	Spain	ast	False	3397	341	42	COSL배포.py	개발규약
+country/ESP/ca	Spain	ca	False	1887	206	23	COSL배포.py	개발규약
+country/ESP/en	Spain	en	False	0	0	0		
+country/ESP/es	Spain	es	False	0	0	0		
+country/ESP/eu	Spain	eu	False	2006	223	24	COSL배포.py	개발규약
+country/ESP/ext	Spain	ext	False	3425	349	43	COSL배포.py	개발규약
+country/ESP/gl	Spain	gl	False	1979	222	24	COSL배포.py	개발규약
+country/ESP/oc	Spain	oc	False	3401	342	42	COSL배포.py	개발규약
+country/EST/en	Estonia	en	False	0	0	0		
+country/EST/et	Estonia	et	False	1717	186	20	COSL배포.py	개발규약
+country/EST/fi	Estonia	fi	False	1373	133	14	COSL배포.py	개발규약
+country/EST/ie	Estonia	ie	False	3425	349	43	COSL배포.py	개발규약
+country/EST/ru	Estonia	ru	False	1248	100	11	COSL배포.py	개발규약
+country/EST/vro	Estonia	vro	False	3425	349	43	COSL배포.py	개발규약
+country/ETH/aa	Ethiopia	aa	False	3425	349	43	COSL배포.py	개발규약
+country/ETH/am	Ethiopia	am	False	2139	233	26	COSL배포.py	개발규약
+country/ETH/en	Ethiopia	en	False	0	0	0		
+country/ETH/gez	Ethiopia	gez	False	3425	349	43	COSL배포.py	개발규약
+country/ETH/om	Ethiopia	om	False	3425	349	43	COSL배포.py	개발규약
+country/ETH/sid	Ethiopia	sid	False	3425	349	43	COSL배포.py	개발규약
+country/ETH/so	Ethiopia	so	False	3425	349	43	COSL배포.py	개발규약
+country/ETH/ti	Ethiopia	ti	False	2393	253	27	COSL배포.py	개발규약
+country/ETH/wal	Ethiopia	wal	False	3425	349	43	COSL배포.py	개발규약
+country/FIN/de	Finland	de	False	0	0	0		
+country/FIN/en	Finland	en	False	0	0	0		
+country/FIN/et	Finland	et	False	1717	186	20	COSL배포.py	개발규약
+country/FIN/fi	Finland	fi	False	1373	133	14	COSL배포.py	개발규약
+country/FIN/rmf	Finland	rmf	False	3425	349	43	COSL배포.py	개발규약
+country/FIN/ru	Finland	ru	False	1248	100	11	COSL배포.py	개발규약
+country/FIN/se	Finland	se	False	3411	348	42	COSL배포.py	개발규약
+country/FIN/smn	Finland	smn	False	3425	349	43	COSL배포.py	개발규약
+country/FIN/sms	Finland	sms	False	3425	349	43	COSL배포.py	개발규약
+country/FIN/sv	Finland	sv	False	1305	121	13	COSL배포.py	개발규약
+country/FJI/en	Fiji	en	False	0	0	0		
+country/FJI/fj	Fiji	fj	False	3425	349	43	COSL배포.py	개발규약
+country/FJI/hi	Fiji	hi	False	1844	178	22	COSL배포.py	개발규약
+country/FJI/hif	Fiji	hif	False	3425	349	43	COSL배포.py	개발규약
+country/FJI/rtm	Fiji	rtm	False	3425	349	43	COSL배포.py	개발규약
+country/FLK/en	Falkland Islands (Malvinas)	en	False	0	0	0		
+country/FRA/br	France	br	False	3401	342	42	COSL배포.py	개발규약
+country/FRA/ca	France	ca	False	1887	206	23	COSL배포.py	개발규약
+country/FRA/co	France	co	False	3425	349	43	COSL배포.py	개발규약
+country/FRA/de	France	de	False	0	0	0		
+country/FRA/en	France	en	False	0	0	0		
+country/FRA/es	France	es	False	0	0	0		
+country/FRA/eu	France	eu	False	2006	223	24	COSL배포.py	개발규약
+country/FRA/fr	France	fr	False	0	0	0		
+country/FRA/frp	France	frp	False	3417	345	43	COSL배포.py	개발규약
+country/FRA/gsw	France	gsw	False	3425	349	43	COSL배포.py	개발규약
+country/FRA/hnj	France	hnj	False	3425	349	43	COSL배포.py	개발규약
+country/FRA/ia	France	ia	False	3409	346	42	COSL배포.py	개발규약
+country/FRA/it	France	it	False	1221	99	11	COSL배포.py	개발규약
+country/FRA/mww	France	mww	False	3425	349	43	COSL배포.py	개발규약
+country/FRA/nl	France	nl	False	1325	120	12	COSL배포.py	개발규약
+country/FRA/oc	France	oc	False	3401	342	42	COSL배포.py	개발규약
+country/FRA/pcd	France	pcd	False	3425	349	43	COSL배포.py	개발규약
+country/FRA/pt	France	pt	False	1190	96	11	COSL배포.py	개발규약
+country/FRO/fo	Faroe Islands	fo	False	3415	343	43	COSL배포.py	개발규약
+country/FSM/chk	Micronesia, Federated States of	chk	False	3425	349	43	COSL배포.py	개발규약
+country/FSM/en	Micronesia, Federated States of	en	False	0	0	0		
+country/FSM/kos	Micronesia, Federated States of	kos	False	3425	349	43	COSL배포.py	개발규약
+country/FSM/pon	Micronesia, Federated States of	pon	False	3425	349	43	COSL배포.py	개발규약
+country/FSM/uli	Micronesia, Federated States of	uli	False	3425	349	43	COSL배포.py	개발규약
+country/FSM/yap	Micronesia, Federated States of	yap	False	3425	349	43	COSL배포.py	개발규약
+country/GAB/fr	Gabon	fr	False	0	0	0		
+country/GAB/puu	Gabon	puu	False	3425	349	43	COSL배포.py	개발규약
+country/GBR/ar	United Kingdom	ar	False	1594	152	16	COSL배포.py	개발규약
+country/GBR/bn	United Kingdom	bn	False	2087	216	25	COSL배포.py	개발규약
+country/GBR/cy	United Kingdom	cy	False	2001	223	25	COSL배포.py	개발규약
+country/GBR/de	United Kingdom	de	False	0	0	0		
+country/GBR/en	United Kingdom	en	False	0	0	0		
+country/GBR/en_Shaw	United Kingdom	en_Shaw	False	3425	349	43	COSL배포.py	개발규약
+country/GBR/es	United Kingdom	es	False	0	0	0		
+country/GBR/fr	United Kingdom	fr	False	0	0	0		
+country/GBR/ga	United Kingdom	ga	False	2032	224	25	COSL배포.py	개발규약
+country/GBR/gd	United Kingdom	gd	False	2117	240	26	COSL배포.py	개발규약
+country/GBR/gu	United Kingdom	gu	False	2183	238	27	COSL배포.py	개발규약
+country/GBR/it	United Kingdom	it	False	1221	99	11	COSL배포.py	개발규약
+country/GBR/kw	United Kingdom	kw	False	3425	349	43	COSL배포.py	개발규약
+country/GBR/lt	United Kingdom	lt	False	1709	183	20	COSL배포.py	개발규약
+country/GBR/pa	United Kingdom	pa	False	2229	240	27	COSL배포.py	개발규약
+country/GBR/pi	United Kingdom	pi	False	3425	349	43	COSL배포.py	개발규약
+country/GBR/pl	United Kingdom	pl	False	1345	112	13	COSL배포.py	개발규약
+country/GBR/pt	United Kingdom	pt	False	1190	96	11	COSL배포.py	개발규약
+country/GBR/ro	United Kingdom	ro	False	1700	185	21	COSL배포.py	개발규약
+country/GBR/sco	United Kingdom	sco	False	3425	349	43	COSL배포.py	개발규약
+country/GBR/so	United Kingdom	so	False	3425	349	43	COSL배포.py	개발규약
+country/GBR/ta	United Kingdom	ta	False	2048	225	26	COSL배포.py	개발규약
+country/GBR/tr	United Kingdom	tr	False	1364	116	13	COSL배포.py	개발규약
+country/GBR/ur	United Kingdom	ur	False	2152	216	26	COSL배포.py	개발규약
+country/GBR/zh_Hant	United Kingdom	zh_Hant	False	0	0	0		
+country/GEO/ab	Georgia	ab	False	3425	349	43	COSL배포.py	개발규약
+country/GEO/hy	Georgia	hy	False	2228	241	28	COSL배포.py	개발규약
+country/GEO/ka	Georgia	ka	False	2190	241	28	COSL배포.py	개발규약
+country/GEO/ku_Cyrl	Georgia	ku_Cyrl	False	3425	349	43	COSL배포.py	개발규약
+country/GEO/lzz_Geor	Georgia	lzz_Geor	False	3425	349	43	COSL배포.py	개발규약
+country/GEO/os	Georgia	os	False	3425	349	43	COSL배포.py	개발규약
+country/GEO/ru	Georgia	ru	False	1248	100	11	COSL배포.py	개발규약
+country/GEO/xmf	Georgia	xmf	False	3425	349	43	COSL배포.py	개발규약
+country/GGY/en	Guernsey	en	False	0	0	0		
+country/GHA/abr	Ghana	abr	False	3425	349	43	COSL배포.py	개발규약
+country/GHA/ada	Ghana	ada	False	3425	349	43	COSL배포.py	개발규약
+country/GHA/ak	Ghana	ak	False	3425	349	43	COSL배포.py	개발규약
+country/GHA/ee	Ghana	ee	False	3425	349	43	COSL배포.py	개발규약
+country/GHA/en	Ghana	en	False	0	0	0		
+country/GHA/ff	Ghana	ff	False	2721	289	34	COSL배포.py	개발규약
+country/GHA/ff_Adlm	Ghana	ff_Adlm	False	3425	349	43	COSL배포.py	개발규약
+country/GHA/gaa	Ghana	gaa	False	3425	349	43	COSL배포.py	개발규약
+country/GHA/gur	Ghana	gur	False	3425	349	43	COSL배포.py	개발규약
+country/GHA/ha	Ghana	ha	False	2222	243	27	COSL배포.py	개발규약
+country/GHA/nzi	Ghana	nzi	False	3425	349	43	COSL배포.py	개발규약
+country/GHA/saf	Ghana	saf	False	3425	349	43	COSL배포.py	개발규약
+country/GIB/en	Gibraltar	en	False	0	0	0		
+country/GIB/es	Gibraltar	es	False	0	0	0		
+country/GIN/ff	Guinea	ff	False	2721	289	34	COSL배포.py	개발규약
+country/GIN/ff_Adlm	Guinea	ff_Adlm	False	3425	349	43	COSL배포.py	개발규약
+country/GIN/fr	Guinea	fr	False	0	0	0		
+country/GIN/kpe	Guinea	kpe	False	3425	349	43	COSL배포.py	개발규약
+country/GIN/man	Guinea	man	False	3425	349	43	COSL배포.py	개발규약
+country/GIN/man_Nkoo	Guinea	man_Nkoo	False	3425	349	43	COSL배포.py	개발규약
+country/GIN/nqo	Guinea	nqo	False	3425	349	43	COSL배포.py	개발규약
+country/GIN/sus	Guinea	sus	False	3425	349	43	COSL배포.py	개발규약
+country/GLP/fr	Guadeloupe	fr	False	0	0	0		
+country/GMB/en	Gambia	en	False	0	0	0		
+country/GMB/ff	Gambia	ff	False	2721	289	34	COSL배포.py	개발규약
+country/GMB/ff_Adlm	Gambia	ff_Adlm	False	3425	349	43	COSL배포.py	개발규약
+country/GMB/man	Gambia	man	False	3425	349	43	COSL배포.py	개발규약
+country/GMB/man_Nkoo	Gambia	man_Nkoo	False	3425	349	43	COSL배포.py	개발규약
+country/GNB/ff	Guinea-Bissau	ff	False	2721	289	34	COSL배포.py	개발규약
+country/GNB/ff_Adlm	Guinea-Bissau	ff_Adlm	False	3425	349	43	COSL배포.py	개발규약
+country/GNB/fr	Guinea-Bissau	fr	False	0	0	0		
+country/GNB/knf	Guinea-Bissau	knf	False	3425	349	43	COSL배포.py	개발규약
+country/GNB/pt	Guinea-Bissau	pt	False	1190	96	11	COSL배포.py	개발규약
+country/GNQ/bvb	Equatorial Guinea	bvb	False	3425	349	43	COSL배포.py	개발규약
+country/GNQ/es	Equatorial Guinea	es	False	0	0	0		
+country/GNQ/fan	Equatorial Guinea	fan	False	3425	349	43	COSL배포.py	개발규약
+country/GNQ/fr	Equatorial Guinea	fr	False	0	0	0		
+country/GNQ/pt	Equatorial Guinea	pt	False	1190	96	11	COSL배포.py	개발규약
+country/GRC/bg	Greece	bg	False	1917	211	25	COSL배포.py	개발규약
+country/GRC/de	Greece	de	False	0	0	0		
+country/GRC/el	Greece	el	False	1679	152	22	COSL배포.py	개발규약
+country/GRC/en	Greece	en	False	0	0	0		
+country/GRC/fr	Greece	fr	False	0	0	0		
+country/GRC/gmy	Greece	gmy	False	3425	349	43	COSL배포.py	개발규약
+country/GRC/grc	Greece	grc	False	3425	349	43	COSL배포.py	개발규약
+country/GRC/mk	Greece	mk	False	1983	225	24	COSL배포.py	개발규약
+country/GRC/pnt	Greece	pnt	False	3425	349	43	COSL배포.py	개발규약
+country/GRC/sq	Greece	sq	False	1970	227	25	COSL배포.py	개발규약
+country/GRC/tr	Greece	tr	False	1364	116	13	COSL배포.py	개발규약
+country/GRC/tsd	Greece	tsd	False	3425	349	43	COSL배포.py	개발규약
+country/GRD/en	Grenada	en	False	0	0	0		
+country/GRL/da	Greenland	da	False	1405	127	18	COSL배포.py	개발규약
+country/GRL/kl	Greenland	kl	False	3425	349	43	COSL배포.py	개발규약
+country/GTM/acr	Guatemala	acr	False	3425	349	43	COSL배포.py	개발규약
+country/GTM/agu	Guatemala	agu	False	3425	349	43	COSL배포.py	개발규약
+country/GTM/caa	Guatemala	caa	False	3425	349	43	COSL배포.py	개발규약
+country/GTM/cab	Guatemala	cab	False	3425	349	43	COSL배포.py	개발규약
+country/GTM/cac	Guatemala	cac	False	3425	349	43	COSL배포.py	개발규약
+country/GTM/cak	Guatemala	cak	False	3425	349	43	COSL배포.py	개발규약
+country/GTM/ckz	Guatemala	ckz	False	3425	349	43	COSL배포.py	개발규약
+country/GTM/en	Guatemala	en	False	0	0	0		
+country/GTM/es	Guatemala	es	False	0	0	0		
+country/GTM/itz	Guatemala	itz	False	3425	349	43	COSL배포.py	개발규약
+country/GTM/ixl	Guatemala	ixl	False	3425	349	43	COSL배포.py	개발규약
+country/GTM/jac	Guatemala	jac	False	3425	349	43	COSL배포.py	개발규약
+country/GTM/kek	Guatemala	kek	False	3425	349	43	COSL배포.py	개발규약
+country/GTM/kjb	Guatemala	kjb	False	3425	349	43	COSL배포.py	개발규약
+country/GTM/knj	Guatemala	knj	False	3425	349	43	COSL배포.py	개발규약
+country/GTM/mam	Guatemala	mam	False	3425	349	43	COSL배포.py	개발규약
+country/GTM/mop	Guatemala	mop	False	3425	349	43	COSL배포.py	개발규약
+country/GTM/poc	Guatemala	poc	False	3425	349	43	COSL배포.py	개발규약
+country/GTM/poh	Guatemala	poh	False	3425	349	43	COSL배포.py	개발규약
+country/GTM/quc	Guatemala	quc	False	3425	349	43	COSL배포.py	개발규약
+country/GTM/qum	Guatemala	qum	False	3425	349	43	COSL배포.py	개발규약
+country/GTM/quv	Guatemala	quv	False	3425	349	43	COSL배포.py	개발규약
+country/GTM/ttc	Guatemala	ttc	False	3425	349	43	COSL배포.py	개발규약
+country/GTM/tzj	Guatemala	tzj	False	3425	349	43	COSL배포.py	개발규약
+country/GTM/usp	Guatemala	usp	False	3425	349	43	COSL배포.py	개발규약
+country/GTM/xin	Guatemala	xin	False	3425	349	43	COSL배포.py	개발규약
+country/GUF/fr	French Guiana	fr	False	0	0	0		
+country/GUF/gcr	French Guiana	gcr	False	3425	349	43	COSL배포.py	개발규약
+country/GUF/hnj	French Guiana	hnj	False	3425	349	43	COSL배포.py	개발규약
+country/GUF/zh_Hant	French Guiana	zh_Hant	False	0	0	0		
+country/GUM/ch	Guam	ch	False	3425	349	43	COSL배포.py	개발규약
+country/GUM/en	Guam	en	False	0	0	0		
+country/GUY/en	Guyana	en	False	0	0	0		
+country/HKG/en	Hong Kong	en	False	0	0	0		
+country/HKG/yue	Hong Kong	yue	False	3425	349	43	COSL배포.py	개발규약
+country/HKG/zh	Hong Kong	zh	False	0	0	0		
+country/HKG/zh_Hant	Hong Kong	zh_Hant	False	0	0	0		
+country/HMD/und	Heard Island and McDonald Islands	und	False	3425	349	43	COSL배포.py	개발규약
+country/HND/cab	Honduras	cab	False	3425	349	43	COSL배포.py	개발규약
+country/HND/en	Honduras	en	False	0	0	0		
+country/HND/es	Honduras	es	False	0	0	0		
+country/HRV/en	Croatia	en	False	0	0	0		
+country/HRV/hr	Croatia	hr	False	1770	185	21	COSL배포.py	개발규약
+country/HRV/it	Croatia	it	False	1221	99	11	COSL배포.py	개발규약
+country/HRV/vec	Croatia	vec	False	3425	349	43	COSL배포.py	개발규약
+country/HTI/fr	Haiti	fr	False	0	0	0		
+country/HTI/ht	Haiti	ht	False	3425	349	43	COSL배포.py	개발규약
+country/HUN/de	Hungary	de	False	0	0	0		
+country/HUN/en	Hungary	en	False	0	0	0		
+country/HUN/fr	Hungary	fr	False	0	0	0		
+country/HUN/hr	Hungary	hr	False	1770	185	21	COSL배포.py	개발규약
+country/HUN/hu	Hungary	hu	False	1416	129	19	COSL배포.py	개발규약
+country/HUN/ro	Hungary	ro	False	1700	185	21	COSL배포.py	개발규약
+country/HUN/sk	Hungary	sk	False	1622	157	20	COSL배포.py	개발규약
+country/HUN/sl	Hungary	sl	False	1681	152	21	COSL배포.py	개발규약
+country/IDN/ace	Indonesia	ace	False	3425	349	43	COSL배포.py	개발규약
+country/IDN/aoz	Indonesia	aoz	False	3425	349	43	COSL배포.py	개발규약
+country/IDN/ban	Indonesia	ban	False	3425	349	43	COSL배포.py	개발규약
+country/IDN/ban_Bali	Indonesia	ban_Bali	False	3425	349	43	COSL배포.py	개발규약
+country/IDN/bbc	Indonesia	bbc	False	3425	349	43	COSL배포.py	개발규약
+country/IDN/bew	Indonesia	bew	False	3425	349	43	COSL배포.py	개발규약
+country/IDN/bjn	Indonesia	bjn	False	3425	349	43	COSL배포.py	개발규약
+country/IDN/bug	Indonesia	bug	False	3425	349	43	COSL배포.py	개발규약
+country/IDN/gay	Indonesia	gay	False	3425	349	43	COSL배포.py	개발규약
+country/IDN/gor	Indonesia	gor	False	3425	349	43	COSL배포.py	개발규약
+country/IDN/id	Indonesia	id	False	1719	189	17	COSL배포.py	개발규약
+country/IDN/jv	Indonesia	jv	False	3424	349	43	COSL배포.py	개발규약
+country/IDN/kaw	Indonesia	kaw	False	3425	349	43	COSL배포.py	개발규약
+country/IDN/kge	Indonesia	kge	False	3425	349	43	COSL배포.py	개발규약
+country/IDN/kvr	Indonesia	kvr	False	3425	349	43	COSL배포.py	개발규약
+country/IDN/lbw	Indonesia	lbw	False	3425	349	43	COSL배포.py	개발규약
+country/IDN/ljp	Indonesia	ljp	False	3425	349	43	COSL배포.py	개발규약
+country/IDN/mad	Indonesia	mad	False	3425	349	43	COSL배포.py	개발규약
+country/IDN/mak	Indonesia	mak	False	3425	349	43	COSL배포.py	개발규약
+country/IDN/mdr	Indonesia	mdr	False	3425	349	43	COSL배포.py	개발규약
+country/IDN/min	Indonesia	min	False	3425	349	43	COSL배포.py	개발규약
+country/IDN/ms	Indonesia	ms	False	1766	174	17	COSL배포.py	개발규약
+country/IDN/ms_Arab	Indonesia	ms_Arab	False	3425	349	43	COSL배포.py	개발규약
+country/IDN/mwv	Indonesia	mwv	False	3425	349	43	COSL배포.py	개발규약
+country/IDN/nij	Indonesia	nij	False	3425	349	43	COSL배포.py	개발규약
+country/IDN/rej	Indonesia	rej	False	3425	349	43	COSL배포.py	개발규약
+country/IDN/rob	Indonesia	rob	False	3425	349	43	COSL배포.py	개발규약
+country/IDN/sas	Indonesia	sas	False	3425	349	43	COSL배포.py	개발규약
+country/IDN/sly	Indonesia	sly	False	3425	349	43	COSL배포.py	개발규약
+country/IDN/su	Indonesia	su	False	3425	349	43	COSL배포.py	개발규약
+country/IDN/sxn	Indonesia	sxn	False	3425	349	43	COSL배포.py	개발규약
+country/IDN/zh_Hant	Indonesia	zh_Hant	False	0	0	0		
+country/IMN/en	Isle of Man	en	False	0	0	0		
+country/IMN/gv	Isle of Man	gv	False	3422	346	43	COSL배포.py	개발규약
+country/IND/as	India	as	False	2257	242	28	COSL배포.py	개발규약
+country/IND/awa	India	awa	False	3425	349	43	COSL배포.py	개발규약
+country/IND/bfq	India	bfq	False	3425	349	43	COSL배포.py	개발규약
+country/IND/bft	India	bft	False	3425	349	43	COSL배포.py	개발규약
+country/IND/bfy	India	bfy	False	3425	349	43	COSL배포.py	개발규약
+country/IND/bgc	India	bgc	False	3425	349	43	COSL배포.py	개발규약
+country/IND/bhb	India	bhb	False	3425	349	43	COSL배포.py	개발규약
+country/IND/bhi	India	bhi	False	3425	349	43	COSL배포.py	개발규약
+country/IND/bho	India	bho	False	3425	349	43	COSL배포.py	개발규약
+country/IND/bjj	India	bjj	False	3425	349	43	COSL배포.py	개발규약
+country/IND/bn	India	bn	False	2087	216	25	COSL배포.py	개발규약
+country/IND/bo	India	bo	False	3425	349	43	COSL배포.py	개발규약
+country/IND/bpy	India	bpy	False	3425	349	43	COSL배포.py	개발규약
+country/IND/bra	India	bra	False	3425	349	43	COSL배포.py	개발규약
+country/IND/brx	India	brx	False	3424	349	43	COSL배포.py	개발규약
+country/IND/btv	India	btv	False	3425	349	43	COSL배포.py	개발규약
+country/IND/ccp	India	ccp	False	3425	349	43	COSL배포.py	개발규약
+country/IND/dcc	India	dcc	False	3425	349	43	COSL배포.py	개발규약
+country/IND/doi	India	doi	False	3425	349	43	COSL배포.py	개발규약
+country/IND/dv	India	dv	False	3425	349	43	COSL배포.py	개발규약
+country/IND/dz	India	dz	False	3403	343	42	COSL배포.py	개발규약
+country/IND/en	India	en	False	0	0	0		
+country/IND/gbm	India	gbm	False	3425	349	43	COSL배포.py	개발규약
+country/IND/gon	India	gon	False	3425	349	43	COSL배포.py	개발규약
+country/IND/grt	India	grt	False	3425	349	43	COSL배포.py	개발규약
+country/IND/gu	India	gu	False	2183	238	27	COSL배포.py	개발규약
+country/IND/hi	India	hi	False	1844	178	22	COSL배포.py	개발규약
+country/IND/hi_Latn	India	hi_Latn	False	3425	349	43	COSL배포.py	개발규약
+country/IND/hne	India	hne	False	3422	349	43	COSL배포.py	개발규약
+country/IND/hoc	India	hoc	False	3425	349	43	COSL배포.py	개발규약
+country/IND/hoj	India	hoj	False	3425	349	43	COSL배포.py	개발규약
+country/IND/kfr	India	kfr	False	3425	349	43	COSL배포.py	개발규약
+country/IND/kfy	India	kfy	False	3425	349	43	COSL배포.py	개발규약
+country/IND/kha	India	kha	False	3425	349	43	COSL배포.py	개발규약
+country/IND/khn	India	khn	False	3425	349	43	COSL배포.py	개발규약
+country/IND/kht	India	kht	False	3425	349	43	COSL배포.py	개발규약
+country/IND/kn	India	kn	False	2117	232	26	COSL배포.py	개발규약
+country/IND/knn	India	knn	False	3425	349	43	COSL배포.py	개발규약
+country/IND/kok	India	kok	False	2100	236	26	COSL배포.py	개발규약
+country/IND/kru	India	kru	False	3425	349	43	COSL배포.py	개발규약
+country/IND/ks	India	ks	False	3421	348	43	COSL배포.py	개발규약
+country/IND/kxv	India	kxv	False	3425	349	43	COSL배포.py	개발규약
+country/IND/lah	India	lah	False	3425	349	43	COSL배포.py	개발규약
+country/IND/lep	India	lep	False	3425	349	43	COSL배포.py	개발규약
+country/IND/lif	India	lif	False	3425	349	43	COSL배포.py	개발규약
+country/IND/lmn	India	lmn	False	3425	349	43	COSL배포.py	개발규약
+country/IND/mag	India	mag	False	3425	349	43	COSL배포.py	개발규약
+country/IND/mai	India	mai	False	3400	342	42	COSL배포.py	개발규약
+country/IND/ml	India	ml	False	2048	225	27	COSL배포.py	개발규약
+country/IND/mni	India	mni	False	3425	349	43	COSL배포.py	개발규약
+country/IND/mr	India	mr	False	0	0	0		
+country/IND/mtr	India	mtr	False	3425	349	43	COSL배포.py	개발규약
+country/IND/mwr	India	mwr	False	3425	349	43	COSL배포.py	개발규약
+country/IND/ne	India	ne	False	2206	225	26	COSL배포.py	개발규약
+country/IND/njo	India	njo	False	3425	349	43	COSL배포.py	개발규약
+country/IND/noe	India	noe	False	3425	349	43	COSL배포.py	개발규약
+country/IND/or	India	or	False	2168	231	28	COSL배포.py	개발규약
+country/IND/pa	India	pa	False	2229	240	27	COSL배포.py	개발규약
+country/IND/pi_Deva	India	pi_Deva	False	3425	349	43	COSL배포.py	개발규약
+country/IND/raj	India	raj	False	3425	349	43	COSL배포.py	개발규약
+country/IND/ria	India	ria	False	3425	349	43	COSL배포.py	개발규약
+country/IND/rkt	India	rkt	False	3425	349	43	COSL배포.py	개발규약
+country/IND/sa	India	sa	False	3425	349	43	COSL배포.py	개발규약
+country/IND/sat	India	sat	False	3425	349	43	COSL배포.py	개발규약
+country/IND/saz	India	saz	False	3425	349	43	COSL배포.py	개발규약
+country/IND/sck	India	sck	False	3425	349	43	COSL배포.py	개발규약
+country/IND/sd	India	sd	False	2382	256	28	COSL배포.py	개발규약
+country/IND/sd_Deva	India	sd_Deva	False	3425	349	43	COSL배포.py	개발규약
+country/IND/srx	India	srx	False	3425	349	43	COSL배포.py	개발규약
+country/IND/swv	India	swv	False	3425	349	43	COSL배포.py	개발규약
+country/IND/ta	India	ta	False	2048	225	26	COSL배포.py	개발규약
+country/IND/tcy	India	tcy	False	3425	349	43	COSL배포.py	개발규약
+country/IND/te	India	te	False	2122	233	27	COSL배포.py	개발규약
+country/IND/unr	India	unr	False	3425	349	43	COSL배포.py	개발규약
+country/IND/unx	India	unx	False	3425	349	43	COSL배포.py	개발규약
+country/IND/ur	India	ur	False	2152	216	26	COSL배포.py	개발규약
+country/IND/wbq	India	wbq	False	3425	349	43	COSL배포.py	개발규약
+country/IND/wbr	India	wbr	False	3425	349	43	COSL배포.py	개발규약
+country/IND/wtm	India	wtm	False	3425	349	43	COSL배포.py	개발규약
+country/IND/xnr	India	xnr	False	3425	349	43	COSL배포.py	개발규약
+country/IOT/en	British Indian Ocean Territory	en	False	0	0	0		
+country/IRL/en	Ireland	en	False	0	0	0		
+country/IRL/fr	Ireland	fr	False	0	0	0		
+country/IRL/ga	Ireland	ga	False	2032	224	25	COSL배포.py	개발규약
+country/IRN/ar	Iran, Islamic Republic of	ar	False	1594	152	16	COSL배포.py	개발규약
+country/IRN/az_Arab	Iran, Islamic Republic of	az_Arab	False	3425	349	43	COSL배포.py	개발규약
+country/IRN/bal	Iran, Islamic Republic of	bal	False	3425	349	43	COSL배포.py	개발규약
+country/IRN/bgn	Iran, Islamic Republic of	bgn	False	3425	349	43	COSL배포.py	개발규약
+country/IRN/bqi	Iran, Islamic Republic of	bqi	False	3425	349	43	COSL배포.py	개발규약
+country/IRN/ckb	Iran, Islamic Republic of	ckb	False	2364	255	28	COSL배포.py	개발규약
+country/IRN/fa	Iran, Islamic Republic of	fa	False	2079	216	25	COSL배포.py	개발규약
+country/IRN/gbz	Iran, Islamic Republic of	gbz	False	3425	349	43	COSL배포.py	개발규약
+country/IRN/glk	Iran, Islamic Republic of	glk	False	3425	349	43	COSL배포.py	개발규약
+country/IRN/hy	Iran, Islamic Republic of	hy	False	2228	241	28	COSL배포.py	개발규약
+country/IRN/ka	Iran, Islamic Republic of	ka	False	2190	241	28	COSL배포.py	개발규약
+country/IRN/kaa	Iran, Islamic Republic of	kaa	False	3425	349	43	COSL배포.py	개발규약
+country/IRN/kk_Arab	Iran, Islamic Republic of	kk_Arab	False	3425	349	43	COSL배포.py	개발규약
+country/IRN/ku_Arab	Iran, Islamic Republic of	ku_Arab	False	3425	349	43	COSL배포.py	개발규약
+country/IRN/lki	Iran, Islamic Republic of	lki	False	3425	349	43	COSL배포.py	개발규약
+country/IRN/lrc	Iran, Islamic Republic of	lrc	False	3425	349	43	COSL배포.py	개발규약
+country/IRN/luz	Iran, Islamic Republic of	luz	False	3425	349	43	COSL배포.py	개발규약
+country/IRN/mzn	Iran, Islamic Republic of	mzn	False	3425	349	43	COSL배포.py	개발규약
+country/IRN/prd	Iran, Islamic Republic of	prd	False	3425	349	43	COSL배포.py	개발규약
+country/IRN/ps	Iran, Islamic Republic of	ps	False	2892	298	34	COSL배포.py	개발규약
+country/IRN/rmt	Iran, Islamic Republic of	rmt	False	3425	349	43	COSL배포.py	개발규약
+country/IRN/sdh	Iran, Islamic Republic of	sdh	False	3425	349	43	COSL배포.py	개발규약
+country/IRN/tk	Iran, Islamic Republic of	tk	False	2355	253	28	COSL배포.py	개발규약
+country/IRQ/ar	Iraq	ar	False	1594	152	16	COSL배포.py	개발규약
+country/IRQ/az_Arab	Iraq	az_Arab	False	3425	349	43	COSL배포.py	개발규약
+country/IRQ/ckb	Iraq	ckb	False	2364	255	28	COSL배포.py	개발규약
+country/IRQ/en	Iraq	en	False	0	0	0		
+country/IRQ/fa	Iraq	fa	False	2079	216	25	COSL배포.py	개발규약
+country/IRQ/ku_Arab	Iraq	ku_Arab	False	3425	349	43	COSL배포.py	개발규약
+country/IRQ/lrc	Iraq	lrc	False	3425	349	43	COSL배포.py	개발규약
+country/IRQ/syr	Iraq	syr	False	3425	349	43	COSL배포.py	개발규약
+country/ISL/da	Iceland	da	False	1405	127	18	COSL배포.py	개발규약
+country/ISL/is	Iceland	is	False	1850	202	22	COSL배포.py	개발규약
+country/ISR/am	Israel	am	False	2139	233	26	COSL배포.py	개발규약
+country/ISR/apc	Israel	apc	False	3425	349	43	COSL배포.py	개발규약
+country/ISR/ar	Israel	ar	False	1594	152	16	COSL배포.py	개발규약
+country/ISR/en	Israel	en	False	0	0	0		
+country/ISR/he	Israel	he	False	1695	156	21	COSL배포.py	개발규약
+country/ISR/hu	Israel	hu	False	1416	129	19	COSL배포.py	개발규약
+country/ISR/lad	Israel	lad	False	3425	349	43	COSL배포.py	개발규약
+country/ISR/ml	Israel	ml	False	2048	225	27	COSL배포.py	개발규약
+country/ISR/pl	Israel	pl	False	1345	112	13	COSL배포.py	개발규약
+country/ISR/ro	Israel	ro	False	1700	185	21	COSL배포.py	개발규약
+country/ISR/ru	Israel	ru	False	1248	100	11	COSL배포.py	개발규약
+country/ISR/ti	Israel	ti	False	2393	253	27	COSL배포.py	개발규약
+country/ISR/yi	Israel	yi	False	3417	348	43	COSL배포.py	개발규약
+country/ITA/ca	Italy	ca	False	1887	206	23	COSL배포.py	개발규약
+country/ITA/de	Italy	de	False	0	0	0		
+country/ITA/egl	Italy	egl	False	3425	349	43	COSL배포.py	개발규약
+country/ITA/el	Italy	el	False	1679	152	22	COSL배포.py	개발규약
+country/ITA/en	Italy	en	False	0	0	0		
+country/ITA/fr	Italy	fr	False	0	0	0		
+country/ITA/fur	Italy	fur	False	3407	344	43	COSL배포.py	개발규약
+country/ITA/hr	Italy	hr	False	1770	185	21	COSL배포.py	개발규약
+country/ITA/it	Italy	it	False	1221	99	11	COSL배포.py	개발규약
+country/ITA/lij	Italy	lij	False	3425	349	43	COSL배포.py	개발규약
+country/ITA/lld	Italy	lld	False	3425	349	43	COSL배포.py	개발규약
+country/ITA/lmo	Italy	lmo	False	3425	349	43	COSL배포.py	개발규약
+country/ITA/mhn	Italy	mhn	False	3425	349	43	COSL배포.py	개발규약
+country/ITA/nap	Italy	nap	False	3425	349	43	COSL배포.py	개발규약
+country/ITA/pms	Italy	pms	False	3421	349	43	COSL배포.py	개발규약
+country/ITA/rgn	Italy	rgn	False	3425	349	43	COSL배포.py	개발규약
+country/ITA/sc	Italy	sc	False	3422	349	43	COSL배포.py	개발규약
+country/ITA/scn	Italy	scn	False	3425	349	43	COSL배포.py	개발규약
+country/ITA/sdc	Italy	sdc	False	3425	349	43	COSL배포.py	개발규약
+country/ITA/sl	Italy	sl	False	1681	152	21	COSL배포.py	개발규약
+country/ITA/vec	Italy	vec	False	3425	349	43	COSL배포.py	개발규약
+country/JAM/en	Jamaica	en	False	0	0	0		
+country/JAM/jam	Jamaica	jam	False	3425	349	43	COSL배포.py	개발규약
+country/JEY/en	Jersey	en	False	0	0	0		
+country/JOR/apc	Jordan	apc	False	3425	349	43	COSL배포.py	개발규약
+country/JOR/ar	Jordan	ar	False	1594	152	16	COSL배포.py	개발규약
+country/JOR/en	Jordan	en	False	0	0	0		
+country/JPN/ja	Japan	ja	False	0	0	0		
+country/JPN/ko	Japan	ko	True	0	349	44	COSL배포.py	개발규약
+country/JPN/ryu	Japan	ryu	False	3425	349	43	COSL배포.py	개발규약
+country/KAZ/de	Kazakhstan	de	False	0	0	0		
+country/KAZ/en	Kazakhstan	en	False	0	0	0		
+country/KAZ/kaa	Kazakhstan	kaa	False	3425	349	43	COSL배포.py	개발규약
+country/KAZ/kk	Kazakhstan	kk	False	1960	223	27	COSL배포.py	개발규약
+country/KAZ/ru	Kazakhstan	ru	False	1248	100	11	COSL배포.py	개발규약
+country/KAZ/ug_Cyrl	Kazakhstan	ug_Cyrl	False	3425	349	43	COSL배포.py	개발규약
+country/KEN/ar	Kenya	ar	False	1594	152	16	COSL배포.py	개발규약
+country/KEN/dav	Kenya	dav	False	3425	349	43	COSL배포.py	개발규약
+country/KEN/ebu	Kenya	ebu	False	3425	349	43	COSL배포.py	개발규약
+country/KEN/en	Kenya	en	False	0	0	0		
+country/KEN/gu	Kenya	gu	False	2183	238	27	COSL배포.py	개발규약
+country/KEN/guz	Kenya	guz	False	3425	349	43	COSL배포.py	개발규약
+country/KEN/kam	Kenya	kam	False	3425	349	43	COSL배포.py	개발규약
+country/KEN/ki	Kenya	ki	False	3425	349	43	COSL배포.py	개발규약
+country/KEN/kln	Kenya	kln	False	3425	349	43	COSL배포.py	개발규약
+country/KEN/luo	Kenya	luo	False	3425	349	43	COSL배포.py	개발규약
+country/KEN/luy	Kenya	luy	False	3425	349	43	COSL배포.py	개발규약
+country/KEN/mas	Kenya	mas	False	3425	349	43	COSL배포.py	개발규약
+country/KEN/mer	Kenya	mer	False	3425	349	43	COSL배포.py	개발규약
+country/KEN/om	Kenya	om	False	3425	349	43	COSL배포.py	개발규약
+country/KEN/pa	Kenya	pa	False	2229	240	27	COSL배포.py	개발규약
+country/KEN/pko	Kenya	pko	False	3425	349	43	COSL배포.py	개발규약
+country/KEN/saq	Kenya	saq	False	3425	349	43	COSL배포.py	개발규약
+country/KEN/so	Kenya	so	False	3425	349	43	COSL배포.py	개발규약
+country/KEN/sw	Kenya	sw	False	2207	244	27	COSL배포.py	개발규약
+country/KEN/teo	Kenya	teo	False	3425	349	43	COSL배포.py	개발규약
+country/KGZ/kaa	Kyrgyzstan	kaa	False	3425	349	43	COSL배포.py	개발규약
+country/KGZ/ky	Kyrgyzstan	ky	False	2355	252	28	COSL배포.py	개발규약
+country/KGZ/ru	Kyrgyzstan	ru	False	1248	100	11	COSL배포.py	개발규약
+country/KHM/cja	Cambodia	cja	False	3425	349	43	COSL배포.py	개발규약
+country/KHM/kdt	Cambodia	kdt	False	3425	349	43	COSL배포.py	개발규약
+country/KHM/km	Cambodia	km	False	2131	238	27	COSL배포.py	개발규약
+country/KIR/en	Kiribati	en	False	0	0	0		
+country/KIR/gil	Kiribati	gil	False	3425	349	43	COSL배포.py	개발규약
+country/KNA/en	Saint Kitts and Nevis	en	False	0	0	0		
+country/KOR/ko	Korea, Republic of	ko	True	0	358	44	COSL배포.py	개발규약
+country/KWT/ar	Kuwait	ar	False	1594	152	16	COSL배포.py	개발규약
+country/LAO/hnj	Lao People's Democratic Republic	hnj	False	3425	349	43	COSL배포.py	개발규약
+country/LAO/kdt	Lao People's Democratic Republic	kdt	False	3425	349	43	COSL배포.py	개발규약
+country/LAO/kjg	Lao People's Democratic Republic	kjg	False	3425	349	43	COSL배포.py	개발규약
+country/LAO/lo	Lao People's Democratic Republic	lo	False	2146	241	27	COSL배포.py	개발규약
+country/LAO/mww	Lao People's Democratic Republic	mww	False	3425	349	43	COSL배포.py	개발규약
+country/LBN/apc	Lebanon	apc	False	3425	349	43	COSL배포.py	개발규약
+country/LBN/ar	Lebanon	ar	False	1594	152	16	COSL배포.py	개발규약
+country/LBN/en	Lebanon	en	False	0	0	0		
+country/LBN/fr	Lebanon	fr	False	0	0	0		
+country/LBN/hy	Lebanon	hy	False	2228	241	28	COSL배포.py	개발규약
+country/LBN/ku_Arab	Lebanon	ku_Arab	False	3425	349	43	COSL배포.py	개발규약
+country/LBR/bsq	Liberia	bsq	False	3425	349	43	COSL배포.py	개발규약
+country/LBR/bza	Liberia	bza	False	3425	349	43	COSL배포.py	개발규약
+country/LBR/dnj	Liberia	dnj	False	3425	349	43	COSL배포.py	개발규약
+country/LBR/en	Liberia	en	False	0	0	0		
+country/LBR/ff	Liberia	ff	False	2721	289	34	COSL배포.py	개발규약
+country/LBR/ff_Adlm	Liberia	ff_Adlm	False	3425	349	43	COSL배포.py	개발규약
+country/LBR/grb	Liberia	grb	False	3425	349	43	COSL배포.py	개발규약
+country/LBR/kpe	Liberia	kpe	False	3425	349	43	COSL배포.py	개발규약
+country/LBR/kro	Liberia	kro	False	3425	349	43	COSL배포.py	개발규약
+country/LBR/kss	Liberia	kss	False	3425	349	43	COSL배포.py	개발규약
+country/LBR/lir	Liberia	lir	False	3425	349	43	COSL배포.py	개발규약
+country/LBR/men	Liberia	men	False	3425	349	43	COSL배포.py	개발규약
+country/LBR/mev	Liberia	mev	False	3425	349	43	COSL배포.py	개발규약
+country/LBR/vai	Liberia	vai	False	3425	349	43	COSL배포.py	개발규약
+country/LBR/vai_Latn	Liberia	vai_Latn	False	3425	349	43	COSL배포.py	개발규약
+country/LBY/ar	Libya	ar	False	1594	152	16	COSL배포.py	개발규약
+country/LCA/en	Saint Lucia	en	False	0	0	0		
+country/LIE/de	Liechtenstein	de	False	0	0	0		
+country/LIE/gsw	Liechtenstein	gsw	False	3425	349	43	COSL배포.py	개발규약
+country/LIE/wae	Liechtenstein	wae	False	3425	349	43	COSL배포.py	개발규약
+country/LKA/en	Sri Lanka	en	False	0	0	0		
+country/LKA/pi_Sinh	Sri Lanka	pi_Sinh	False	3425	349	43	COSL배포.py	개발규약
+country/LKA/si	Sri Lanka	si	False	2338	250	28	COSL배포.py	개발규약
+country/LKA/ta	Sri Lanka	ta	False	2048	225	26	COSL배포.py	개발규약
+country/LSO/en	Lesotho	en	False	0	0	0		
+country/LSO/ss	Lesotho	ss	False	3425	349	43	COSL배포.py	개발규약
+country/LSO/st	Lesotho	st	False	3425	349	43	COSL배포.py	개발규약
+country/LSO/xh	Lesotho	xh	False	2329	249	27	COSL배포.py	개발규약
+country/LSO/zu	Lesotho	zu	False	2327	249	27	COSL배포.py	개발규약
+country/LTU/de	Lithuania	de	False	0	0	0		
+country/LTU/en	Lithuania	en	False	0	0	0		
+country/LTU/lt	Lithuania	lt	False	1709	183	20	COSL배포.py	개발규약
+country/LTU/ru	Lithuania	ru	False	1248	100	11	COSL배포.py	개발규약
+country/LTU/sgs	Lithuania	sgs	False	3425	349	43	COSL배포.py	개발규약
+country/LUX/de	Luxembourg	de	False	0	0	0		
+country/LUX/en	Luxembourg	en	False	0	0	0		
+country/LUX/fr	Luxembourg	fr	False	0	0	0		
+country/LUX/lb	Luxembourg	lb	False	2096	239	26	COSL배포.py	개발규약
+country/LUX/pt	Luxembourg	pt	False	1190	96	11	COSL배포.py	개발규약
+country/LVA/en	Latvia	en	False	0	0	0		
+country/LVA/ltg	Latvia	ltg	False	3425	349	43	COSL배포.py	개발규약
+country/LVA/lv	Latvia	lv	False	1689	180	20	COSL배포.py	개발규약
+country/LVA/ru	Latvia	ru	False	1248	100	11	COSL배포.py	개발규약
+country/MAC/en	Macao	en	False	0	0	0		
+country/MAC/fil	Macao	fil	False	1985	226	25	COSL배포.py	개발규약
+country/MAC/nan_Hant	Macao	nan_Hant	False	3425	349	43	COSL배포.py	개발규약
+country/MAC/pt	Macao	pt	False	1190	96	11	COSL배포.py	개발규약
+country/MAC/yue	Macao	yue	False	3425	349	43	COSL배포.py	개발규약
+country/MAC/zh	Macao	zh	False	0	0	0		
+country/MAC/zh_Hant	Macao	zh_Hant	False	0	0	0		
+country/MAF/fr	Saint Martin (French part)	fr	False	0	0	0		
+country/MAR/ar	Morocco	ar	False	1594	152	16	COSL배포.py	개발규약
+country/MAR/ary	Morocco	ary	False	3425	349	43	COSL배포.py	개발규약
+country/MAR/en	Morocco	en	False	0	0	0		
+country/MAR/es	Morocco	es	False	0	0	0		
+country/MAR/fr	Morocco	fr	False	0	0	0		
+country/MAR/mey	Morocco	mey	False	3425	349	43	COSL배포.py	개발규약
+country/MAR/rif	Morocco	rif	False	3425	349	43	COSL배포.py	개발규약
+country/MAR/rif_Tfng	Morocco	rif_Tfng	False	3425	349	43	COSL배포.py	개발규약
+country/MAR/shi	Morocco	shi	False	3425	349	43	COSL배포.py	개발규약
+country/MAR/shi_Latn	Morocco	shi_Latn	False	3425	349	43	COSL배포.py	개발규약
+country/MAR/tzm	Morocco	tzm	False	3425	349	43	COSL배포.py	개발규약
+country/MAR/zgh	Morocco	zgh	False	3425	349	43	COSL배포.py	개발규약
+country/MCO/fr	Monaco	fr	False	0	0	0		
+country/MDA/bg	Moldova, Republic of	bg	False	1917	211	25	COSL배포.py	개발규약
+country/MDA/gag	Moldova, Republic of	gag	False	3425	349	43	COSL배포.py	개발규약
+country/MDA/ro	Moldova, Republic of	ro	False	1700	185	21	COSL배포.py	개발규약
+country/MDA/ru	Moldova, Republic of	ru	False	1248	100	11	COSL배포.py	개발규약
+country/MDA/uk	Moldova, Republic of	uk	False	1859	188	19	COSL배포.py	개발규약
+country/MDG/en	Madagascar	en	False	0	0	0		
+country/MDG/fr	Madagascar	fr	False	0	0	0		
+country/MDG/mg	Madagascar	mg	False	3406	344	42	COSL배포.py	개발규약
+country/MDV/dv	Maldives	dv	False	3425	349	43	COSL배포.py	개발규약
+country/MDV/en	Maldives	en	False	0	0	0		
+country/MEX/en	Mexico	en	False	0	0	0		
+country/MEX/es	Mexico	es	False	0	0	0		
+country/MEX/maz	Mexico	maz	False	3425	349	43	COSL배포.py	개발규약
+country/MEX/nch	Mexico	nch	False	3425	349	43	COSL배포.py	개발규약
+country/MEX/nhe	Mexico	nhe	False	3425	349	43	COSL배포.py	개발규약
+country/MEX/nhw	Mexico	nhw	False	3425	349	43	COSL배포.py	개발규약
+country/MEX/sei	Mexico	sei	False	3425	349	43	COSL배포.py	개발규약
+country/MEX/vec	Mexico	vec	False	3425	349	43	COSL배포.py	개발규약
+country/MEX/yua	Mexico	yua	False	3425	349	43	COSL배포.py	개발규약
+country/MHL/en	Marshall Islands	en	False	0	0	0		
+country/MHL/mh	Marshall Islands	mh	False	3425	349	43	COSL배포.py	개발규약
+country/MKD/mk	Macedonia, Republic of	mk	False	1983	225	24	COSL배포.py	개발규약
+country/MKD/sq	Macedonia, Republic of	sq	False	1970	227	25	COSL배포.py	개발규약
+country/MKD/tr	Macedonia, Republic of	tr	False	1364	116	13	COSL배포.py	개발규약
+country/MLI/ar	Mali	ar	False	1594	152	16	COSL배포.py	개발규약
+country/MLI/bm	Mali	bm	False	3425	349	43	COSL배포.py	개발규약
+country/MLI/bm_Nkoo	Mali	bm_Nkoo	False	3425	349	43	COSL배포.py	개발규약
+country/MLI/bmq	Mali	bmq	False	3425	349	43	COSL배포.py	개발규약
+country/MLI/bze	Mali	bze	False	3425	349	43	COSL배포.py	개발규약
+country/MLI/dtm	Mali	dtm	False	3425	349	43	COSL배포.py	개발규약
+country/MLI/ffm	Mali	ffm	False	3425	349	43	COSL배포.py	개발규약
+country/MLI/fr	Mali	fr	False	0	0	0		
+country/MLI/kao	Mali	kao	False	3425	349	43	COSL배포.py	개발규약
+country/MLI/khq	Mali	khq	False	3425	349	43	COSL배포.py	개발규약
+country/MLI/mwk	Mali	mwk	False	3425	349	43	COSL배포.py	개발규약
+country/MLI/ses	Mali	ses	False	3425	349	43	COSL배포.py	개발규약
+country/MLI/snk	Mali	snk	False	3425	349	43	COSL배포.py	개발규약
+country/MLI/tmh	Mali	tmh	False	3425	349	43	COSL배포.py	개발규약
+country/MLT/en	Malta	en	False	0	0	0		
+country/MLT/fr	Malta	fr	False	0	0	0		
+country/MLT/it	Malta	it	False	1221	99	11	COSL배포.py	개발규약
+country/MLT/mt	Malta	mt	False	2109	237	25	COSL배포.py	개발규약
+country/MMR/hnj	Myanmar	hnj	False	3425	349	43	COSL배포.py	개발규약
+country/MMR/kac	Myanmar	kac	False	3425	349	43	COSL배포.py	개발규약
+country/MMR/kht	Myanmar	kht	False	3425	349	43	COSL배포.py	개발규약
+country/MMR/mnw	Myanmar	mnw	False	3425	349	43	COSL배포.py	개발규약
+country/MMR/my	Myanmar	my	False	791	60	3	COSL배포.py	개발규약
+country/MMR/pi_Mymr	Myanmar	pi_Mymr	False	3425	349	43	COSL배포.py	개발규약
+country/MMR/rhg	Myanmar	rhg	False	3425	349	43	COSL배포.py	개발규약
+country/MMR/shn	Myanmar	shn	False	3425	349	43	COSL배포.py	개발규약
+country/MMR/stu	Myanmar	stu	False	3425	349	43	COSL배포.py	개발규약
+country/MNE/sq	Montenegro	sq	False	1970	227	25	COSL배포.py	개발규약
+country/MNE/sr	Montenegro	sr	False	3395	340	42	COSL배포.py	개발규약
+country/MNE/sr_Latn	Montenegro	sr_Latn	False	1827	206	23	COSL배포.py	개발규약
+country/MNG/kk_Arab	Mongolia	kk_Arab	False	3425	349	43	COSL배포.py	개발규약
+country/MNG/mn	Mongolia	mn	False	2354	252	27	COSL배포.py	개발규약
+country/MNG/ru	Mongolia	ru	False	1248	100	11	COSL배포.py	개발규약
+country/MNG/ug_Cyrl	Mongolia	ug_Cyrl	False	3425	349	43	COSL배포.py	개발규약
+country/MNG/zh	Mongolia	zh	False	0	0	0		
+country/MNP/ch	Northern Mariana Islands	ch	False	3425	349	43	COSL배포.py	개발규약
+country/MNP/en	Northern Mariana Islands	en	False	0	0	0		
+country/MOZ/mgh	Mozambique	mgh	False	3425	349	43	COSL배포.py	개발규약
+country/MOZ/ndc	Mozambique	ndc	False	3425	349	43	COSL배포.py	개발규약
+country/MOZ/ngl	Mozambique	ngl	False	3425	349	43	COSL배포.py	개발규약
+country/MOZ/ny	Mozambique	ny	False	3425	349	43	COSL배포.py	개발규약
+country/MOZ/pt	Mozambique	pt	False	1190	96	11	COSL배포.py	개발규약
+country/MOZ/rng	Mozambique	rng	False	3425	349	43	COSL배포.py	개발규약
+country/MOZ/seh	Mozambique	seh	False	3425	349	43	COSL배포.py	개발규약
+country/MOZ/sw	Mozambique	sw	False	2207	244	27	COSL배포.py	개발규약
+country/MOZ/ts	Mozambique	ts	False	3425	349	43	COSL배포.py	개발규약
+country/MOZ/vmw	Mozambique	vmw	False	3425	349	43	COSL배포.py	개발규약
+country/MOZ/yao	Mozambique	yao	False	3425	349	43	COSL배포.py	개발규약
+country/MOZ/zu	Mozambique	zu	False	2327	249	27	COSL배포.py	개발규약
+country/MRT/ar	Mauritania	ar	False	1594	152	16	COSL배포.py	개발규약
+country/MRT/ff	Mauritania	ff	False	2721	289	34	COSL배포.py	개발규약
+country/MRT/ff_Adlm	Mauritania	ff_Adlm	False	3425	349	43	COSL배포.py	개발규약
+country/MRT/fr	Mauritania	fr	False	0	0	0		
+country/MRT/mey	Mauritania	mey	False	3425	349	43	COSL배포.py	개발규약
+country/MRT/wo	Mauritania	wo	False	2336	248	28	COSL배포.py	개발규약
+country/MSR/en	Montserrat	en	False	0	0	0		
+country/MTQ/fr	Martinique	fr	False	0	0	0		
+country/MUS/bho	Mauritius	bho	False	3425	349	43	COSL배포.py	개발규약
+country/MUS/en	Mauritius	en	False	0	0	0		
+country/MUS/fr	Mauritius	fr	False	0	0	0		
+country/MUS/mfe	Mauritius	mfe	False	3425	349	43	COSL배포.py	개발규약
+country/MUS/ta	Mauritius	ta	False	2048	225	26	COSL배포.py	개발규약
+country/MUS/ur	Mauritius	ur	False	2152	216	26	COSL배포.py	개발규약
+country/MWI/en	Malawi	en	False	0	0	0		
+country/MWI/ny	Malawi	ny	False	3425	349	43	COSL배포.py	개발규약
+country/MWI/tog	Malawi	tog	False	3425	349	43	COSL배포.py	개발규약
+country/MWI/tum	Malawi	tum	False	3425	349	43	COSL배포.py	개발규약
+country/MWI/zu	Malawi	zu	False	2327	249	27	COSL배포.py	개발규약
+country/MYS/bjn	Malaysia	bjn	False	3425	349	43	COSL배포.py	개발규약
+country/MYS/bug	Malaysia	bug	False	3425	349	43	COSL배포.py	개발규약
+country/MYS/dtp	Malaysia	dtp	False	3425	349	43	COSL배포.py	개발규약
+country/MYS/en	Malaysia	en	False	0	0	0		
+country/MYS/iba	Malaysia	iba	False	3425	349	43	COSL배포.py	개발규약
+country/MYS/jv	Malaysia	jv	False	3424	349	43	COSL배포.py	개발규약
+country/MYS/ml	Malaysia	ml	False	2048	225	27	COSL배포.py	개발규약
+country/MYS/ms	Malaysia	ms	False	1766	174	17	COSL배포.py	개발규약
+country/MYS/ta	Malaysia	ta	False	2048	225	26	COSL배포.py	개발규약
+country/MYS/zh	Malaysia	zh	False	0	0	0		
+country/MYS/zmi	Malaysia	zmi	False	3425	349	43	COSL배포.py	개발규약
+country/MYT/buc	Mayotte	buc	False	3425	349	43	COSL배포.py	개발규약
+country/MYT/fr	Mayotte	fr	False	0	0	0		
+country/MYT/sw	Mayotte	sw	False	2207	244	27	COSL배포.py	개발규약
+country/MYT/swb	Mayotte	swb	False	3425	349	43	COSL배포.py	개발규약
+country/NAM/af	Namibia	af	False	2009	224	25	COSL배포.py	개발규약
+country/NAM/de	Namibia	de	False	0	0	0		
+country/NAM/en	Namibia	en	False	0	0	0		
+country/NAM/hz	Namibia	hz	False	3425	349	43	COSL배포.py	개발규약
+country/NAM/kj	Namibia	kj	False	3425	349	43	COSL배포.py	개발규약
+country/NAM/naq	Namibia	naq	False	3425	349	43	COSL배포.py	개발규약
+country/NAM/ng	Namibia	ng	False	3425	349	43	COSL배포.py	개발규약
+country/NAM/tn	Namibia	tn	False	2320	251	28	COSL배포.py	개발규약
+country/NCL/fr	New Caledonia	fr	False	0	0	0		
+country/NER/ar	Niger	ar	False	1594	152	16	COSL배포.py	개발규약
+country/NER/dje	Niger	dje	False	3425	349	43	COSL배포.py	개발규약
+country/NER/ff	Niger	ff	False	2721	289	34	COSL배포.py	개발규약
+country/NER/ff_Adlm	Niger	ff_Adlm	False	3425	349	43	COSL배포.py	개발규약
+country/NER/fr	Niger	fr	False	0	0	0		
+country/NER/fuq	Niger	fuq	False	3425	349	43	COSL배포.py	개발규약
+country/NER/ha	Niger	ha	False	2222	243	27	COSL배포.py	개발규약
+country/NER/tmh	Niger	tmh	False	3425	349	43	COSL배포.py	개발규약
+country/NER/twq	Niger	twq	False	3425	349	43	COSL배포.py	개발규약
+country/NFK/en	Norfolk Island	en	False	0	0	0		
+country/NGA/amo	Nigeria	amo	False	3425	349	43	COSL배포.py	개발규약
+country/NGA/ann	Nigeria	ann	False	3425	349	43	COSL배포.py	개발규약
+country/NGA/ar	Nigeria	ar	False	1594	152	16	COSL배포.py	개발규약
+country/NGA/bin	Nigeria	bin	False	3425	349	43	COSL배포.py	개발규약
+country/NGA/cch	Nigeria	cch	False	3425	349	43	COSL배포.py	개발규약
+country/NGA/efi	Nigeria	efi	False	3425	349	43	COSL배포.py	개발규약
+country/NGA/en	Nigeria	en	False	0	0	0		
+country/NGA/ff	Nigeria	ff	False	2721	289	34	COSL배포.py	개발규약
+country/NGA/ff_Adlm	Nigeria	ff_Adlm	False	3425	349	43	COSL배포.py	개발규약
+country/NGA/fuv	Nigeria	fuv	False	3425	349	43	COSL배포.py	개발규약
+country/NGA/ha	Nigeria	ha	False	2222	243	27	COSL배포.py	개발규약
+country/NGA/ha_Arab	Nigeria	ha_Arab	False	3425	349	43	COSL배포.py	개발규약
+country/NGA/ibb	Nigeria	ibb	False	3425	349	43	COSL배포.py	개발규약
+country/NGA/ig	Nigeria	ig	False	2347	250	28	COSL배포.py	개발규약
+country/NGA/kaj	Nigeria	kaj	False	3425	349	43	COSL배포.py	개발규약
+country/NGA/kcg	Nigeria	kcg	False	3425	349	43	COSL배포.py	개발규약
+country/NGA/pcm	Nigeria	pcm	False	3425	349	43	COSL배포.py	개발규약
+country/NGA/tiv	Nigeria	tiv	False	3425	349	43	COSL배포.py	개발규약
+country/NGA/yo	Nigeria	yo	False	2330	249	28	COSL배포.py	개발규약
+country/NIC/es	Nicaragua	es	False	0	0	0		
+country/NIU/en	Niue	en	False	0	0	0		
+country/NIU/niu	Niue	niu	False	3425	349	43	COSL배포.py	개발규약
+country/NLD/de	Netherlands	de	False	0	0	0		
+country/NLD/en	Netherlands	en	False	0	0	0		
+country/NLD/fr	Netherlands	fr	False	0	0	0		
+country/NLD/fy	Netherlands	fy	False	3410	346	43	COSL배포.py	개발규약
+country/NLD/gos	Netherlands	gos	False	3425	349	43	COSL배포.py	개발규약
+country/NLD/id	Netherlands	id	False	1719	189	17	COSL배포.py	개발규약
+country/NLD/li	Netherlands	li	False	3411	345	43	COSL배포.py	개발규약
+country/NLD/nds	Netherlands	nds	False	3401	343	42	COSL배포.py	개발규약
+country/NLD/nl	Netherlands	nl	False	1325	120	12	COSL배포.py	개발규약
+country/NLD/rif	Netherlands	rif	False	3425	349	43	COSL배포.py	개발규약
+country/NLD/tr	Netherlands	tr	False	1364	116	13	COSL배포.py	개발규약
+country/NLD/zea	Netherlands	zea	False	3425	349	43	COSL배포.py	개발규약
+country/NOR/nb	Norway	nb	False	1412	125	18	COSL배포.py	개발규약
+country/NOR/nn	Norway	nn	False	1959	223	25	COSL배포.py	개발규약
+country/NOR/no	Norway	no	False	3423	349	43	COSL배포.py	개발규약
+country/NOR/se	Norway	se	False	3411	348	42	COSL배포.py	개발규약
+country/NPL/awa	Nepal	awa	False	3425	349	43	COSL배포.py	개발규약
+country/NPL/bap	Nepal	bap	False	3425	349	43	COSL배포.py	개발규약
+country/NPL/bfy	Nepal	bfy	False	3425	349	43	COSL배포.py	개발규약
+country/NPL/bho	Nepal	bho	False	3425	349	43	COSL배포.py	개발규약
+country/NPL/bn	Nepal	bn	False	2087	216	25	COSL배포.py	개발규약
+country/NPL/bo	Nepal	bo	False	3425	349	43	COSL배포.py	개발규약
+country/NPL/dty	Nepal	dty	False	3425	349	43	COSL배포.py	개발규약
+country/NPL/en	Nepal	en	False	0	0	0		
+country/NPL/gvr	Nepal	gvr	False	3425	349	43	COSL배포.py	개발규약
+country/NPL/hi	Nepal	hi	False	1844	178	22	COSL배포.py	개발규약
+country/NPL/jml	Nepal	jml	False	3425	349	43	COSL배포.py	개발규약
+country/NPL/lep	Nepal	lep	False	3425	349	43	COSL배포.py	개발규약
+country/NPL/lif	Nepal	lif	False	3425	349	43	COSL배포.py	개발규약
+country/NPL/mai	Nepal	mai	False	3400	342	42	COSL배포.py	개발규약
+country/NPL/mgp	Nepal	mgp	False	3425	349	43	COSL배포.py	개발규약
+country/NPL/mrd	Nepal	mrd	False	3425	349	43	COSL배포.py	개발규약
+country/NPL/ne	Nepal	ne	False	2206	225	26	COSL배포.py	개발규약
+country/NPL/new	Nepal	new	False	3425	349	43	COSL배포.py	개발규약
+country/NPL/rjs	Nepal	rjs	False	3425	349	43	COSL배포.py	개발규약
+country/NPL/suz	Nepal	suz	False	3425	349	43	COSL배포.py	개발규약
+country/NPL/taj	Nepal	taj	False	3425	349	43	COSL배포.py	개발규약
+country/NPL/tdg	Nepal	tdg	False	3425	349	43	COSL배포.py	개발규약
+country/NPL/tdh	Nepal	tdh	False	3425	349	43	COSL배포.py	개발규약
+country/NPL/thl	Nepal	thl	False	3425	349	43	COSL배포.py	개발규약
+country/NPL/thq	Nepal	thq	False	3425	349	43	COSL배포.py	개발규약
+country/NPL/thr	Nepal	thr	False	3425	349	43	COSL배포.py	개발규약
+country/NPL/tkt	Nepal	tkt	False	3425	349	43	COSL배포.py	개발규약
+country/NPL/unr_Deva	Nepal	unr_Deva	False	3425	349	43	COSL배포.py	개발규약
+country/NPL/xsr	Nepal	xsr	False	3425	349	43	COSL배포.py	개발규약
+country/NRU/en	Nauru	en	False	0	0	0		
+country/NRU/na	Nauru	na	False	3425	349	43	COSL배포.py	개발규약
+country/NZL/en	New Zealand	en	False	0	0	0		
+country/NZL/mi	New Zealand	mi	False	2108	237	25	COSL배포.py	개발규약
+country/OMN/ar	Oman	ar	False	1594	152	16	COSL배포.py	개발규약
+country/OMN/bal	Oman	bal	False	3425	349	43	COSL배포.py	개발규약
+country/OMN/fa	Oman	fa	False	2079	216	25	COSL배포.py	개발규약
+country/PAK/bal	Pakistan	bal	False	3425	349	43	COSL배포.py	개발규약
+country/PAK/bft	Pakistan	bft	False	3425	349	43	COSL배포.py	개발규약
+country/PAK/bgn	Pakistan	bgn	False	3425	349	43	COSL배포.py	개발규약
+country/PAK/brh	Pakistan	brh	False	3425	349	43	COSL배포.py	개발규약
+country/PAK/btv	Pakistan	btv	False	3425	349	43	COSL배포.py	개발규약
+country/PAK/en	Pakistan	en	False	0	0	0		
+country/PAK/fa	Pakistan	fa	False	2079	216	25	COSL배포.py	개발규약
+country/PAK/gjk	Pakistan	gjk	False	3425	349	43	COSL배포.py	개발규약
+country/PAK/gju	Pakistan	gju	False	3425	349	43	COSL배포.py	개발규약
+country/PAK/hnd	Pakistan	hnd	False	3425	349	43	COSL배포.py	개발규약
+country/PAK/hno	Pakistan	hno	False	3425	349	43	COSL배포.py	개발규약
+country/PAK/khw	Pakistan	khw	False	3425	349	43	COSL배포.py	개발규약
+country/PAK/ks	Pakistan	ks	False	3421	348	43	COSL배포.py	개발규약
+country/PAK/kvx	Pakistan	kvx	False	3425	349	43	COSL배포.py	개발규약
+country/PAK/kxp	Pakistan	kxp	False	3425	349	43	COSL배포.py	개발규약
+country/PAK/lah	Pakistan	lah	False	3425	349	43	COSL배포.py	개발규약
+country/PAK/mvy	Pakistan	mvy	False	3425	349	43	COSL배포.py	개발규약
+country/PAK/pa_Arab	Pakistan	pa_Arab	False	2365	254	28	COSL배포.py	개발규약
+country/PAK/ps	Pakistan	ps	False	2892	298	34	COSL배포.py	개발규약
+country/PAK/sd	Pakistan	sd	False	2382	256	28	COSL배포.py	개발규약
+country/PAK/skr	Pakistan	skr	False	3425	349	43	COSL배포.py	개발규약
+country/PAK/tg_Arab	Pakistan	tg_Arab	False	3425	349	43	COSL배포.py	개발규약
+country/PAK/trw	Pakistan	trw	False	3425	349	43	COSL배포.py	개발규약
+country/PAK/ur	Pakistan	ur	False	2152	216	26	COSL배포.py	개발규약
+country/PAN/en	Panama	en	False	0	0	0		
+country/PAN/es	Panama	es	False	0	0	0		
+country/PAN/zh_Hant	Panama	zh_Hant	False	0	0	0		
+country/PCN/en	Pitcairn	en	False	0	0	0		
+country/PER/ay	Peru	ay	False	3425	349	43	COSL배포.py	개발규약
+country/PER/es	Peru	es	False	0	0	0		
+country/PER/qu	Peru	qu	False	3425	349	43	COSL배포.py	개발규약
+country/PHL/bik	Philippines	bik	False	3425	349	43	COSL배포.py	개발규약
+country/PHL/bku	Philippines	bku	False	3425	349	43	COSL배포.py	개발규약
+country/PHL/bto	Philippines	bto	False	3425	349	43	COSL배포.py	개발규약
+country/PHL/ceb	Philippines	ceb	False	3425	349	43	COSL배포.py	개발규약
+country/PHL/cps	Philippines	cps	False	3425	349	43	COSL배포.py	개발규약
+country/PHL/en	Philippines	en	False	0	0	0		
+country/PHL/es	Philippines	es	False	0	0	0		
+country/PHL/fbl	Philippines	fbl	False	3425	349	43	COSL배포.py	개발규약
+country/PHL/fil	Philippines	fil	False	1985	226	25	COSL배포.py	개발규약
+country/PHL/hil	Philippines	hil	False	3425	349	43	COSL배포.py	개발규약
+country/PHL/hnn	Philippines	hnn	False	3425	349	43	COSL배포.py	개발규약
+country/PHL/ilo	Philippines	ilo	False	3425	349	43	COSL배포.py	개발규약
+country/PHL/krj	Philippines	krj	False	3425	349	43	COSL배포.py	개발규약
+country/PHL/mdh	Philippines	mdh	False	3425	349	43	COSL배포.py	개발규약
+country/PHL/pag	Philippines	pag	False	3425	349	43	COSL배포.py	개발규약
+country/PHL/pam	Philippines	pam	False	3425	349	43	COSL배포.py	개발규약
+country/PHL/tbw	Philippines	tbw	False	3425	349	43	COSL배포.py	개발규약
+country/PHL/tsg	Philippines	tsg	False	3425	349	43	COSL배포.py	개발규약
+country/PHL/war	Philippines	war	False	3425	349	43	COSL배포.py	개발규약
+country/PHL/zh_Hant	Philippines	zh_Hant	False	0	0	0		
+country/PLW/en	Palau	en	False	0	0	0		
+country/PLW/pau	Palau	pau	False	3425	349	43	COSL배포.py	개발규약
+country/PNG/en	Papua New Guinea	en	False	0	0	0		
+country/PNG/ho	Papua New Guinea	ho	False	3425	349	43	COSL배포.py	개발규약
+country/PNG/tpi	Papua New Guinea	tpi	False	3425	349	43	COSL배포.py	개발규약
+country/POL/be	Poland	be	False	2236	244	27	COSL배포.py	개발규약
+country/POL/csb	Poland	csb	False	3416	348	43	COSL배포.py	개발규약
+country/POL/de	Poland	de	False	0	0	0		
+country/POL/en	Poland	en	False	0	0	0		
+country/POL/lt	Poland	lt	False	1709	183	20	COSL배포.py	개발규약
+country/POL/pl	Poland	pl	False	1345	112	13	COSL배포.py	개발규약
+country/POL/prg	Poland	prg	False	3425	349	43	COSL배포.py	개발규약
+country/POL/ru	Poland	ru	False	1248	100	11	COSL배포.py	개발규약
+country/POL/sli	Poland	sli	False	3425	349	43	COSL배포.py	개발규약
+country/POL/szl	Poland	szl	False	3425	349	43	COSL배포.py	개발규약
+country/POL/uk	Poland	uk	False	1859	188	19	COSL배포.py	개발규약
+country/PRI/en	Puerto Rico	en	False	0	0	0		
+country/PRI/es	Puerto Rico	es	False	0	0	0		
+country/PRK/ko	Korea, Democratic People's Republic of	ko	True	0	349	44	COSL배포.py	개발규약
+country/PRT/en	Portugal	en	False	0	0	0		
+country/PRT/es	Portugal	es	False	0	0	0		
+country/PRT/fr	Portugal	fr	False	0	0	0		
+country/PRT/gl	Portugal	gl	False	1979	222	24	COSL배포.py	개발규약
+country/PRT/pt	Portugal	pt	False	1190	96	11	COSL배포.py	개발규약
+country/PRY/de	Paraguay	de	False	0	0	0		
+country/PRY/es	Paraguay	es	False	0	0	0		
+country/PRY/gn	Paraguay	gn	False	3425	349	43	COSL배포.py	개발규약
+country/PSE/apc	Palestine, State of	apc	False	3425	349	43	COSL배포.py	개발규약
+country/PSE/ar	Palestine, State of	ar	False	1594	152	16	COSL배포.py	개발규약
+country/PYF/fr	French Polynesia	fr	False	0	0	0		
+country/PYF/ty	French Polynesia	ty	False	3425	349	43	COSL배포.py	개발규약
+country/PYF/zh_Hant	French Polynesia	zh_Hant	False	0	0	0		
+country/QAT/ar	Qatar	ar	False	1594	152	16	COSL배포.py	개발규약
+country/QAT/fa	Qatar	fa	False	2079	216	25	COSL배포.py	개발규약
+country/QAT/ml	Qatar	ml	False	2048	225	27	COSL배포.py	개발규약
+country/REU/fr	Réunion	fr	False	0	0	0		
+country/REU/rcf	Réunion	rcf	False	3425	349	43	COSL배포.py	개발규약
+country/REU/ta	Réunion	ta	False	2048	225	26	COSL배포.py	개발규약
+country/ROU/bg	Romania	bg	False	1917	211	25	COSL배포.py	개발규약
+country/ROU/de	Romania	de	False	0	0	0		
+country/ROU/el	Romania	el	False	1679	152	22	COSL배포.py	개발규약
+country/ROU/en	Romania	en	False	0	0	0		
+country/ROU/es	Romania	es	False	0	0	0		
+country/ROU/fr	Romania	fr	False	0	0	0		
+country/ROU/hu	Romania	hu	False	1416	129	19	COSL배포.py	개발규약
+country/ROU/pl	Romania	pl	False	1345	112	13	COSL배포.py	개발규약
+country/ROU/ro	Romania	ro	False	1700	185	21	COSL배포.py	개발규약
+country/ROU/sr_Latn	Romania	sr_Latn	False	1827	206	23	COSL배포.py	개발규약
+country/ROU/tr	Romania	tr	False	1364	116	13	COSL배포.py	개발규약
+country/RUS/abq	Russian Federation	abq	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/ady	Russian Federation	ady	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/alt	Russian Federation	alt	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/av	Russian Federation	av	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/az_Cyrl	Russian Federation	az_Cyrl	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/ba	Russian Federation	ba	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/bua	Russian Federation	bua	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/ce	Russian Federation	ce	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/chm	Russian Federation	chm	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/cu	Russian Federation	cu	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/cv	Russian Federation	cv	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/dar	Russian Federation	dar	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/fi	Russian Federation	fi	False	1373	133	14	COSL배포.py	개발규약
+country/RUS/hy	Russian Federation	hy	False	2228	241	28	COSL배포.py	개발규약
+country/RUS/inh	Russian Federation	inh	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/izh	Russian Federation	izh	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/kaa	Russian Federation	kaa	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/kbd	Russian Federation	kbd	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/koi	Russian Federation	koi	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/krc	Russian Federation	krc	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/krl	Russian Federation	krl	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/kum	Russian Federation	kum	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/kv	Russian Federation	kv	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/lbe	Russian Federation	lbe	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/lez	Russian Federation	lez	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/mdf	Russian Federation	mdf	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/mn	Russian Federation	mn	False	2354	252	27	COSL배포.py	개발규약
+country/RUS/mrj	Russian Federation	mrj	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/myv	Russian Federation	myv	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/os	Russian Federation	os	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/pnt_Cyrl	Russian Federation	pnt_Cyrl	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/ru	Russian Federation	ru	False	1248	100	11	COSL배포.py	개발규약
+country/RUS/sah	Russian Federation	sah	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/sr	Russian Federation	sr	False	3395	340	42	COSL배포.py	개발규약
+country/RUS/tt	Russian Federation	tt	False	2107	236	25	COSL배포.py	개발규약
+country/RUS/tyv	Russian Federation	tyv	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/udm	Russian Federation	udm	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/vep	Russian Federation	vep	False	3425	349	43	COSL배포.py	개발규약
+country/RUS/vot	Russian Federation	vot	False	3425	349	43	COSL배포.py	개발규약
+country/RWA/en	Rwanda	en	False	0	0	0		
+country/RWA/fr	Rwanda	fr	False	0	0	0		
+country/RWA/rw	Rwanda	rw	False	2381	253	27	COSL배포.py	개발규약
+country/SAU/ar	Saudi Arabia	ar	False	1594	152	16	COSL배포.py	개발규약
+country/SAU/ars	Saudi Arabia	ars	False	3425	349	43	COSL배포.py	개발규약
+country/SDN/apd	Sudan	apd	False	3425	349	43	COSL배포.py	개발규약
+country/SDN/ar	Sudan	ar	False	1594	152	16	COSL배포.py	개발규약
+country/SDN/bej	Sudan	bej	False	3425	349	43	COSL배포.py	개발규약
+country/SDN/en	Sudan	en	False	0	0	0		
+country/SDN/fia	Sudan	fia	False	3425	349	43	COSL배포.py	개발규약
+country/SDN/fvr	Sudan	fvr	False	3425	349	43	COSL배포.py	개발규약
+country/SDN/ha_Arab	Sudan	ha_Arab	False	3425	349	43	COSL배포.py	개발규약
+country/SDN/mls	Sudan	mls	False	3425	349	43	COSL배포.py	개발규약
+country/SDN/zag	Sudan	zag	False	3425	349	43	COSL배포.py	개발규약
+country/SEN/bjt	Senegal	bjt	False	3425	349	43	COSL배포.py	개발규약
+country/SEN/bsc	Senegal	bsc	False	3425	349	43	COSL배포.py	개발규약
+country/SEN/dyo	Senegal	dyo	False	3425	349	43	COSL배포.py	개발규약
+country/SEN/ff	Senegal	ff	False	2721	289	34	COSL배포.py	개발규약
+country/SEN/ff_Adlm	Senegal	ff_Adlm	False	3425	349	43	COSL배포.py	개발규약
+country/SEN/fr	Senegal	fr	False	0	0	0		
+country/SEN/knf	Senegal	knf	False	3425	349	43	COSL배포.py	개발규약
+country/SEN/mey_Latn	Senegal	mey_Latn	False	3425	349	43	COSL배포.py	개발규약
+country/SEN/mfv	Senegal	mfv	False	3425	349	43	COSL배포.py	개발규약
+country/SEN/sav	Senegal	sav	False	3425	349	43	COSL배포.py	개발규약
+country/SEN/snf	Senegal	snf	False	3425	349	43	COSL배포.py	개발규약
+country/SEN/srr	Senegal	srr	False	3425	349	43	COSL배포.py	개발규약
+country/SEN/tnr	Senegal	tnr	False	3425	349	43	COSL배포.py	개발규약
+country/SEN/wo	Senegal	wo	False	2336	248	28	COSL배포.py	개발규약
+country/SGP/en	Singapore	en	False	0	0	0		
+country/SGP/ml	Singapore	ml	False	2048	225	27	COSL배포.py	개발규약
+country/SGP/ms	Singapore	ms	False	1766	174	17	COSL배포.py	개발규약
+country/SGP/pa	Singapore	pa	False	2229	240	27	COSL배포.py	개발규약
+country/SGP/ta	Singapore	ta	False	2048	225	26	COSL배포.py	개발규약
+country/SGP/zh	Singapore	zh	False	0	0	0		
+country/SGS/en	South Georgia and the South Sandwich Islands	en	False	0	0	0		
+country/SHN/en	Saint Helena, Ascension and Tristan da Cunha	en	False	0	0	0		
+country/SJM/nb	Svalbard and Jan Mayen	nb	False	1412	125	18	COSL배포.py	개발규약
+country/SJM/ru	Svalbard and Jan Mayen	ru	False	1248	100	11	COSL배포.py	개발규약
+country/SLB/en	Solomon Islands	en	False	0	0	0		
+country/SLB/pis	Solomon Islands	pis	False	3425	349	43	COSL배포.py	개발규약
+country/SLB/rug	Solomon Islands	rug	False	3425	349	43	COSL배포.py	개발규약
+country/SLE/en	Sierra Leone	en	False	0	0	0		
+country/SLE/ff	Sierra Leone	ff	False	2721	289	34	COSL배포.py	개발규약
+country/SLE/ff_Adlm	Sierra Leone	ff_Adlm	False	3425	349	43	COSL배포.py	개발규약
+country/SLE/kri	Sierra Leone	kri	False	3425	349	43	COSL배포.py	개발규약
+country/SLE/men	Sierra Leone	men	False	3425	349	43	COSL배포.py	개발규약
+country/SLE/tem	Sierra Leone	tem	False	3425	349	43	COSL배포.py	개발규약
+country/SLV/ccr	El Salvador	ccr	False	3425	349	43	COSL배포.py	개발규약
+country/SLV/es	El Salvador	es	False	0	0	0		
+country/SLV/len	El Salvador	len	False	3425	349	43	COSL배포.py	개발규약
+country/SLV/ppl	El Salvador	ppl	False	3425	349	43	COSL배포.py	개발규약
+country/SMR/eo	San Marino	eo	False	3400	342	42	COSL배포.py	개발규약
+country/SMR/it	San Marino	it	False	1221	99	11	COSL배포.py	개발규약
+country/SOM/ar	Somalia	ar	False	1594	152	16	COSL배포.py	개발규약
+country/SOM/om	Somalia	om	False	3425	349	43	COSL배포.py	개발규약
+country/SOM/so	Somalia	so	False	3425	349	43	COSL배포.py	개발규약
+country/SOM/sw	Somalia	sw	False	2207	244	27	COSL배포.py	개발규약
+country/SPM/en	Saint Pierre and Miquelon	en	False	0	0	0		
+country/SPM/fr	Saint Pierre and Miquelon	fr	False	0	0	0		
+country/SRB/hr	Serbia	hr	False	1770	185	21	COSL배포.py	개발규약
+country/SRB/hu	Serbia	hu	False	1416	129	19	COSL배포.py	개발규약
+country/SRB/ro	Serbia	ro	False	1700	185	21	COSL배포.py	개발규약
+country/SRB/sk	Serbia	sk	False	1622	157	20	COSL배포.py	개발규약
+country/SRB/sq	Serbia	sq	False	1970	227	25	COSL배포.py	개발규약
+country/SRB/sr	Serbia	sr	False	3395	340	42	COSL배포.py	개발규약
+country/SRB/sr_Latn	Serbia	sr_Latn	False	1827	206	23	COSL배포.py	개발규약
+country/SRB/uk	Serbia	uk	False	1859	188	19	COSL배포.py	개발규약
+country/SSD/ar	South Sudan	ar	False	1594	152	16	COSL배포.py	개발규약
+country/SSD/en	South Sudan	en	False	0	0	0		
+country/SSD/nus	South Sudan	nus	False	3425	349	43	COSL배포.py	개발규약
+country/STP/fr	Sao Tome and Principe	fr	False	0	0	0		
+country/STP/pt	Sao Tome and Principe	pt	False	1190	96	11	COSL배포.py	개발규약
+country/SUR/hnj	Suriname	hnj	False	3425	349	43	COSL배포.py	개발규약
+country/SUR/nl	Suriname	nl	False	1325	120	12	COSL배포.py	개발규약
+country/SUR/srn	Suriname	srn	False	3425	349	43	COSL배포.py	개발규약
+country/SUR/zh_Hant	Suriname	zh_Hant	False	0	0	0		
+country/SVK/cs	Slovakia	cs	False	1362	120	13	COSL배포.py	개발규약
+country/SVK/de	Slovakia	de	False	0	0	0		
+country/SVK/en	Slovakia	en	False	0	0	0		
+country/SVK/hu	Slovakia	hu	False	1416	129	19	COSL배포.py	개발규약
+country/SVK/pl	Slovakia	pl	False	1345	112	13	COSL배포.py	개발규약
+country/SVK/sk	Slovakia	sk	False	1622	157	20	COSL배포.py	개발규약
+country/SVK/uk	Slovakia	uk	False	1859	188	19	COSL배포.py	개발규약
+country/SVN/de	Slovenia	de	False	0	0	0		
+country/SVN/en	Slovenia	en	False	0	0	0		
+country/SVN/hr	Slovenia	hr	False	1770	185	21	COSL배포.py	개발규약
+country/SVN/hu	Slovenia	hu	False	1416	129	19	COSL배포.py	개발규약
+country/SVN/it	Slovenia	it	False	1221	99	11	COSL배포.py	개발규약
+country/SVN/sl	Slovenia	sl	False	1681	152	21	COSL배포.py	개발규약
+country/SVN/vec	Slovenia	vec	False	3425	349	43	COSL배포.py	개발규약
+country/SWE/en	Sweden	en	False	0	0	0		
+country/SWE/fi	Sweden	fi	False	1373	133	14	COSL배포.py	개발규약
+country/SWE/fit	Sweden	fit	False	3425	349	43	COSL배포.py	개발규약
+country/SWE/ia	Sweden	ia	False	3409	346	42	COSL배포.py	개발규약
+country/SWE/rmu	Sweden	rmu	False	3425	349	43	COSL배포.py	개발규약
+country/SWE/se	Sweden	se	False	3411	348	42	COSL배포.py	개발규약
+country/SWE/sma	Sweden	sma	False	3425	349	43	COSL배포.py	개발규약
+country/SWE/smj	Sweden	smj	False	3425	349	43	COSL배포.py	개발규약
+country/SWE/sv	Sweden	sv	False	1305	121	13	COSL배포.py	개발규약
+country/SWE/yi	Sweden	yi	False	3417	348	43	COSL배포.py	개발규약
+country/SWZ/en	Swaziland	en	False	0	0	0		
+country/SWZ/ss	Swaziland	ss	False	3425	349	43	COSL배포.py	개발규약
+country/SWZ/ts	Swaziland	ts	False	3425	349	43	COSL배포.py	개발규약
+country/SWZ/zu	Swaziland	zu	False	2327	249	27	COSL배포.py	개발규약
+country/SXM/en	Sint Maarten (Dutch part)	en	False	0	0	0		
+country/SXM/es	Sint Maarten (Dutch part)	es	False	0	0	0		
+country/SXM/nl	Sint Maarten (Dutch part)	nl	False	1325	120	12	COSL배포.py	개발규약
+country/SXM/vic	Sint Maarten (Dutch part)	vic	False	3425	349	43	COSL배포.py	개발규약
+country/SYC/crs	Seychelles	crs	False	3425	349	43	COSL배포.py	개발규약
+country/SYC/en	Seychelles	en	False	0	0	0		
+country/SYC/fr	Seychelles	fr	False	0	0	0		
+country/SYR/apc	Syrian Arab Republic	apc	False	3425	349	43	COSL배포.py	개발규약
+country/SYR/ar	Syrian Arab Republic	ar	False	1594	152	16	COSL배포.py	개발규약
+country/SYR/fr	Syrian Arab Republic	fr	False	0	0	0		
+country/SYR/hy	Syrian Arab Republic	hy	False	2228	241	28	COSL배포.py	개발규약
+country/SYR/ku	Syrian Arab Republic	ku	False	3404	344	42	COSL배포.py	개발규약
+country/SYR/syr	Syrian Arab Republic	syr	False	3425	349	43	COSL배포.py	개발규약
+country/TCA/en	Turks and Caicos Islands	en	False	0	0	0		
+country/TCD/ar	Chad	ar	False	1594	152	16	COSL배포.py	개발규약
+country/TCD/fr	Chad	fr	False	0	0	0		
+country/TGO/blo	Togo	blo	False	3425	349	43	COSL배포.py	개발규약
+country/TGO/ee	Togo	ee	False	3425	349	43	COSL배포.py	개발규약
+country/TGO/fr	Togo	fr	False	0	0	0		
+country/TGO/ife	Togo	ife	False	3425	349	43	COSL배포.py	개발규약
+country/THA/en	Thailand	en	False	0	0	0		
+country/THA/hnj	Thailand	hnj	False	3425	349	43	COSL배포.py	개발규약
+country/THA/kdt	Thailand	kdt	False	3425	349	43	COSL배포.py	개발규약
+country/THA/kxm	Thailand	kxm	False	3425	349	43	COSL배포.py	개발규약
+country/THA/lcp	Thailand	lcp	False	3425	349	43	COSL배포.py	개발규약
+country/THA/lwl	Thailand	lwl	False	3425	349	43	COSL배포.py	개발규약
+country/THA/mfa	Thailand	mfa	False	3425	349	43	COSL배포.py	개발규약
+country/THA/mnw	Thailand	mnw	False	3425	349	43	COSL배포.py	개발규약
+country/THA/mww	Thailand	mww	False	3425	349	43	COSL배포.py	개발규약
+country/THA/nod	Thailand	nod	False	3425	349	43	COSL배포.py	개발규약
+country/THA/pi_Thai	Thailand	pi_Thai	False	3425	349	43	COSL배포.py	개발규약
+country/THA/shn	Thailand	shn	False	3425	349	43	COSL배포.py	개발규약
+country/THA/sou	Thailand	sou	False	3425	349	43	COSL배포.py	개발규약
+country/THA/th	Thailand	th	False	1803	167	23	COSL배포.py	개발규약
+country/THA/tts	Thailand	tts	False	3425	349	43	COSL배포.py	개발규약
+country/THA/zh_Hant	Thailand	zh_Hant	False	0	0	0		
+country/TJK/ar	Tajikistan	ar	False	1594	152	16	COSL배포.py	개발규약
+country/TJK/fa	Tajikistan	fa	False	2079	216	25	COSL배포.py	개발규약
+country/TJK/ru	Tajikistan	ru	False	1248	100	11	COSL배포.py	개발규약
+country/TJK/tg	Tajikistan	tg	False	2367	254	28	COSL배포.py	개발규약
+country/TKL/en	Tokelau	en	False	0	0	0		
+country/TKL/sm	Tokelau	sm	False	3425	349	43	COSL배포.py	개발규약
+country/TKL/tkl	Tokelau	tkl	False	3425	349	43	COSL배포.py	개발규약
+country/TKM/kaa	Turkmenistan	kaa	False	3425	349	43	COSL배포.py	개발규약
+country/TKM/ku_Cyrl	Turkmenistan	ku_Cyrl	False	3425	349	43	COSL배포.py	개발규약
+country/TKM/ru	Turkmenistan	ru	False	1248	100	11	COSL배포.py	개발규약
+country/TKM/tk	Turkmenistan	tk	False	2355	253	28	COSL배포.py	개발규약
+country/TKM/uz	Turkmenistan	uz	False	2054	232	27	COSL배포.py	개발규약
+country/TLS/pt	Timor-Leste	pt	False	1190	96	11	COSL배포.py	개발규약
+country/TLS/tet	Timor-Leste	tet	False	3425	349	43	COSL배포.py	개발규약
+country/TON/en	Tonga	en	False	0	0	0		
+country/TON/to	Tonga	to	False	3425	349	43	COSL배포.py	개발규약
+country/TTO/en	Trinidad and Tobago	en	False	0	0	0		
+country/TTO/es	Trinidad and Tobago	es	False	0	0	0		
+country/TUN/aeb	Tunisia	aeb	False	3425	349	43	COSL배포.py	개발규약
+country/TUN/ar	Tunisia	ar	False	1594	152	16	COSL배포.py	개발규약
+country/TUN/fr	Tunisia	fr	False	0	0	0		
+country/TUR/ab	Turkey	ab	False	3425	349	43	COSL배포.py	개발규약
+country/TUR/abq_Latn	Turkey	abq_Latn	False	3425	349	43	COSL배포.py	개발규약
+country/TUR/ady	Turkey	ady	False	3425	349	43	COSL배포.py	개발규약
+country/TUR/apc	Turkey	apc	False	3425	349	43	COSL배포.py	개발규약
+country/TUR/ar	Turkey	ar	False	1594	152	16	COSL배포.py	개발규약
+country/TUR/az	Turkey	az	False	1996	225	25	COSL배포.py	개발규약
+country/TUR/az_Arab	Turkey	az_Arab	False	3425	349	43	COSL배포.py	개발규약
+country/TUR/bg	Turkey	bg	False	1917	211	25	COSL배포.py	개발규약
+country/TUR/bgx	Turkey	bgx	False	3425	349	43	COSL배포.py	개발규약
+country/TUR/el	Turkey	el	False	1679	152	22	COSL배포.py	개발규약
+country/TUR/en	Turkey	en	False	0	0	0		
+country/TUR/hy	Turkey	hy	False	2228	241	28	COSL배포.py	개발규약
+country/TUR/ka	Turkey	ka	False	2190	241	28	COSL배포.py	개발규약
+country/TUR/kaa	Turkey	kaa	False	3425	349	43	COSL배포.py	개발규약
+country/TUR/kbd	Turkey	kbd	False	3425	349	43	COSL배포.py	개발규약
+country/TUR/kiu	Turkey	kiu	False	3425	349	43	COSL배포.py	개발규약
+country/TUR/kk	Turkey	kk	False	1960	223	27	COSL배포.py	개발규약
+country/TUR/ku	Turkey	ku	False	3404	344	42	COSL배포.py	개발규약
+country/TUR/ky_Latn	Turkey	ky_Latn	False	3425	349	43	COSL배포.py	개발규약
+country/TUR/lzz	Turkey	lzz	False	3425	349	43	COSL배포.py	개발규약
+country/TUR/pnt_Latn	Turkey	pnt_Latn	False	3425	349	43	COSL배포.py	개발규약
+country/TUR/sq	Turkey	sq	False	1970	227	25	COSL배포.py	개발규약
+country/TUR/sr_Latn	Turkey	sr_Latn	False	1827	206	23	COSL배포.py	개발규약
+country/TUR/tr	Turkey	tr	False	1364	116	13	COSL배포.py	개발규약
+country/TUR/tru	Turkey	tru	False	3425	349	43	COSL배포.py	개발규약
+country/TUR/uz	Turkey	uz	False	2054	232	27	COSL배포.py	개발규약
+country/TUR/zza	Turkey	zza	False	3425	349	43	COSL배포.py	개발규약
+country/TUV/en	Tuvalu	en	False	0	0	0		
+country/TUV/tvl	Tuvalu	tvl	False	3425	349	43	COSL배포.py	개발규약
+country/TWN/hak_Hant	Taiwan, Province of China	hak_Hant	False	3425	349	43	COSL배포.py	개발규약
+country/TWN/nan_Hant	Taiwan, Province of China	nan_Hant	False	3425	349	43	COSL배포.py	개발규약
+country/TWN/trv	Taiwan, Province of China	trv	False	3425	349	43	COSL배포.py	개발규약
+country/TWN/zh_Hant	Taiwan, Province of China	zh_Hant	False	0	0	0		
+country/TZA/asa	Tanzania, United Republic of	asa	False	3425	349	43	COSL배포.py	개발규약
+country/TZA/bez	Tanzania, United Republic of	bez	False	3425	349	43	COSL배포.py	개발규약
+country/TZA/en	Tanzania, United Republic of	en	False	0	0	0		
+country/TZA/jmc	Tanzania, United Republic of	jmc	False	3425	349	43	COSL배포.py	개발규약
+country/TZA/kde	Tanzania, United Republic of	kde	False	3425	349	43	COSL배포.py	개발규약
+country/TZA/ksb	Tanzania, United Republic of	ksb	False	3425	349	43	COSL배포.py	개발규약
+country/TZA/lag	Tanzania, United Republic of	lag	False	3425	349	43	COSL배포.py	개발규약
+country/TZA/mas	Tanzania, United Republic of	mas	False	3425	349	43	COSL배포.py	개발규약
+country/TZA/mgy	Tanzania, United Republic of	mgy	False	3425	349	43	COSL배포.py	개발규약
+country/TZA/nym	Tanzania, United Republic of	nym	False	3425	349	43	COSL배포.py	개발규약
+country/TZA/rof	Tanzania, United Republic of	rof	False	3425	349	43	COSL배포.py	개발규약
+country/TZA/rwk	Tanzania, United Republic of	rwk	False	3425	349	43	COSL배포.py	개발규약
+country/TZA/sbp	Tanzania, United Republic of	sbp	False	3425	349	43	COSL배포.py	개발규약
+country/TZA/suk	Tanzania, United Republic of	suk	False	3425	349	43	COSL배포.py	개발규약
+country/TZA/sw	Tanzania, United Republic of	sw	False	2207	244	27	COSL배포.py	개발규약
+country/TZA/vun	Tanzania, United Republic of	vun	False	3425	349	43	COSL배포.py	개발규약
+country/UGA/ach	Uganda	ach	False	3425	349	43	COSL배포.py	개발규약
+country/UGA/cgg	Uganda	cgg	False	3425	349	43	COSL배포.py	개발규약
+country/UGA/en	Uganda	en	False	0	0	0		
+country/UGA/hi	Uganda	hi	False	1844	178	22	COSL배포.py	개발규약
+country/UGA/laj	Uganda	laj	False	3425	349	43	COSL배포.py	개발규약
+country/UGA/lg	Uganda	lg	False	3409	343	42	COSL배포.py	개발규약
+country/UGA/myx	Uganda	myx	False	3425	349	43	COSL배포.py	개발규약
+country/UGA/nyn	Uganda	nyn	False	3425	349	43	COSL배포.py	개발규약
+country/UGA/rw	Uganda	rw	False	2381	253	27	COSL배포.py	개발규약
+country/UGA/sw	Uganda	sw	False	2207	244	27	COSL배포.py	개발규약
+country/UGA/teo	Uganda	teo	False	3425	349	43	COSL배포.py	개발규약
+country/UGA/ttj	Uganda	ttj	False	3425	349	43	COSL배포.py	개발규약
+country/UGA/xog	Uganda	xog	False	3425	349	43	COSL배포.py	개발규약
+country/UKR/be	Ukraine	be	False	2236	244	27	COSL배포.py	개발규약
+country/UKR/bg	Ukraine	bg	False	1917	211	25	COSL배포.py	개발규약
+country/UKR/crh	Ukraine	crh	False	3405	344	42	COSL배포.py	개발규약
+country/UKR/el	Ukraine	el	False	1679	152	22	COSL배포.py	개발규약
+country/UKR/hu	Ukraine	hu	False	1416	129	19	COSL배포.py	개발규약
+country/UKR/pl	Ukraine	pl	False	1345	112	13	COSL배포.py	개발규약
+country/UKR/ro	Ukraine	ro	False	1700	185	21	COSL배포.py	개발규약
+country/UKR/ru	Ukraine	ru	False	1248	100	11	COSL배포.py	개발규약
+country/UKR/rue	Ukraine	rue	False	3425	349	43	COSL배포.py	개발규약
+country/UKR/tr	Ukraine	tr	False	1364	116	13	COSL배포.py	개발규약
+country/UKR/uk	Ukraine	uk	False	1859	188	19	COSL배포.py	개발규약
+country/UKR/yi	Ukraine	yi	False	3417	348	43	COSL배포.py	개발규약
+country/UMI/en	United States Minor Outlying Islands	en	False	0	0	0		
+country/URY/es	Uruguay	es	False	0	0	0		
+country/USA/cad	United States	cad	False	3425	349	43	COSL배포.py	개발규약
+country/USA/cho	United States	cho	False	3425	349	43	COSL배포.py	개발규약
+country/USA/chr	United States	chr	False	2576	264	32	COSL배포.py	개발규약
+country/USA/cic	United States	cic	False	3425	349	43	COSL배포.py	개발규약
+country/USA/dak	United States	dak	False	3425	349	43	COSL배포.py	개발규약
+country/USA/de	United States	de	False	0	0	0		
+country/USA/en	United States	en	False	0	0	0		
+country/USA/es	United States	es	False	0	0	0		
+country/USA/esu	United States	esu	False	3425	349	43	COSL배포.py	개발규약
+country/USA/fil	United States	fil	False	1985	226	25	COSL배포.py	개발규약
+country/USA/fr	United States	fr	False	0	0	0		
+country/USA/frc	United States	frc	False	3425	349	43	COSL배포.py	개발규약
+country/USA/haw	United States	haw	False	3425	349	43	COSL배포.py	개발규약
+country/USA/hnj	United States	hnj	False	3425	349	43	COSL배포.py	개발규약
+country/USA/ik	United States	ik	False	3425	349	43	COSL배포.py	개발규약
+country/USA/io	United States	io	False	3424	349	43	COSL배포.py	개발규약
+country/USA/it	United States	it	False	1221	99	11	COSL배포.py	개발규약
+country/USA/jbo	United States	jbo	False	3425	349	43	COSL배포.py	개발규약
+country/USA/ko	United States	ko	True	0	349	44	COSL배포.py	개발규약
+country/USA/lkt	United States	lkt	False	3425	349	43	COSL배포.py	개발규약
+country/USA/mus	United States	mus	False	3425	349	43	COSL배포.py	개발규약
+country/USA/mww	United States	mww	False	3425	349	43	COSL배포.py	개발규약
+country/USA/nv	United States	nv	False	3425	349	43	COSL배포.py	개발규약
+country/USA/oka	United States	oka	False	3425	349	43	COSL배포.py	개발규약
+country/USA/osa	United States	osa	False	3425	349	43	COSL배포.py	개발규약
+country/USA/pdc	United States	pdc	False	3425	349	43	COSL배포.py	개발규약
+country/USA/ru	United States	ru	False	1248	100	11	COSL배포.py	개발규약
+country/USA/vi	United States	vi	False	0	0	0		
+country/USA/yi	United States	yi	False	3417	348	43	COSL배포.py	개발규약
+country/USA/zh_Hant	United States	zh_Hant	False	0	0	0		
+country/UZB/kaa	Uzbekistan	kaa	False	3425	349	43	COSL배포.py	개발규약
+country/UZB/ru	Uzbekistan	ru	False	1248	100	11	COSL배포.py	개발규약
+country/UZB/tr	Uzbekistan	tr	False	1364	116	13	COSL배포.py	개발규약
+country/UZB/uz	Uzbekistan	uz	False	2054	232	27	COSL배포.py	개발규약
+country/UZB/uz_Cyrl	Uzbekistan	uz_Cyrl	False	3407	343	42	COSL배포.py	개발규약
+country/VAT/it	Holy See (Vatican City State)	it	False	1221	99	11	COSL배포.py	개발규약
+country/VAT/la	Holy See (Vatican City State)	la	False	3424	348	43	COSL배포.py	개발규약
+country/VCT/en	Saint Vincent and the Grenadines	en	False	0	0	0		
+country/VEN/es	Venezuela, Bolivarian Republic of	es	False	0	0	0		
+country/VEN/yrl	Venezuela, Bolivarian Republic of	yrl	False	3425	349	43	COSL배포.py	개발규약
+country/VGB/en	Virgin Islands, British	en	False	0	0	0		
+country/VIR/en	Virgin Islands, U.S.	en	False	0	0	0		
+country/VNM/blt	Viet Nam	blt	False	3425	349	43	COSL배포.py	개발규약
+country/VNM/cjm	Viet Nam	cjm	False	3425	349	43	COSL배포.py	개발규약
+country/VNM/hnj	Viet Nam	hnj	False	3425	349	43	COSL배포.py	개발규약
+country/VNM/mww	Viet Nam	mww	False	3425	349	43	COSL배포.py	개발규약
+country/VNM/vi	Viet Nam	vi	False	0	0	0		
+country/VNM/zh_Hant	Viet Nam	zh_Hant	False	0	0	0		
+country/VUT/bi	Vanuatu	bi	False	3425	349	43	COSL배포.py	개발규약
+country/VUT/en	Vanuatu	en	False	0	0	0		
+country/VUT/fr	Vanuatu	fr	False	0	0	0		
+country/WLF/fr	Wallis and Futuna	fr	False	0	0	0		
+country/WLF/fud	Wallis and Futuna	fud	False	3425	349	43	COSL배포.py	개발규약
+country/WLF/wls	Wallis and Futuna	wls	False	3425	349	43	COSL배포.py	개발규약
+country/WSM/en	Samoa	en	False	0	0	0		
+country/WSM/sm	Samoa	sm	False	3425	349	43	COSL배포.py	개발규약
+country/YEM/ar	Yemen	ar	False	1594	152	16	COSL배포.py	개발규약
+country/YEM/en	Yemen	en	False	0	0	0		
+country/ZAF/af	South Africa	af	False	2009	224	25	COSL배포.py	개발규약
+country/ZAF/en	South Africa	en	False	0	0	0		
+country/ZAF/hi	South Africa	hi	False	1844	178	22	COSL배포.py	개발규약
+country/ZAF/nr	South Africa	nr	False	3425	349	43	COSL배포.py	개발규약
+country/ZAF/nso	South Africa	nso	False	2341	253	28	COSL배포.py	개발규약
+country/ZAF/ss	South Africa	ss	False	3425	349	43	COSL배포.py	개발규약
+country/ZAF/st	South Africa	st	False	3425	349	43	COSL배포.py	개발규약
+country/ZAF/sw	South Africa	sw	False	2207	244	27	COSL배포.py	개발규약
+country/ZAF/tn	South Africa	tn	False	2320	251	28	COSL배포.py	개발규약
+country/ZAF/ts	South Africa	ts	False	3425	349	43	COSL배포.py	개발규약
+country/ZAF/ve	South Africa	ve	False	3425	349	43	COSL배포.py	개발규약
+country/ZAF/xh	South Africa	xh	False	2329	249	27	COSL배포.py	개발규약
+country/ZAF/zu	South Africa	zu	False	2327	249	27	COSL배포.py	개발규약
+country/ZMB/bem	Zambia	bem	False	3424	349	43	COSL배포.py	개발규약
+country/ZMB/en	Zambia	en	False	0	0	0		
+country/ZMB/kqn	Zambia	kqn	False	3425	349	43	COSL배포.py	개발규약
+country/ZMB/leb	Zambia	leb	False	3425	349	43	COSL배포.py	개발규약
+country/ZMB/loz	Zambia	loz	False	3425	349	43	COSL배포.py	개발규약
+country/ZMB/lue	Zambia	lue	False	3425	349	43	COSL배포.py	개발규약
+country/ZMB/lun	Zambia	lun	False	3425	349	43	COSL배포.py	개발규약
+country/ZMB/nse	Zambia	nse	False	3425	349	43	COSL배포.py	개발규약
+country/ZMB/ny	Zambia	ny	False	3425	349	43	COSL배포.py	개발규약
+country/ZMB/toi	Zambia	toi	False	3425	349	43	COSL배포.py	개발규약
+country/ZMB/tum	Zambia	tum	False	3425	349	43	COSL배포.py	개발규약
+country/ZWE/en	Zimbabwe	en	False	0	0	0		
+country/ZWE/kck	Zimbabwe	kck	False	3425	349	43	COSL배포.py	개발규약
+country/ZWE/mxc	Zimbabwe	mxc	False	3425	349	43	COSL배포.py	개발규약
+country/ZWE/nd	Zimbabwe	nd	False	3425	349	43	COSL배포.py	개발규약
+country/ZWE/ndc	Zimbabwe	ndc	False	3425	349	43	COSL배포.py	개발규약
+country/ZWE/ny	Zimbabwe	ny	False	3425	349	43	COSL배포.py	개발규약
+country/ZWE/sn	Zimbabwe	sn	False	3425	349	43	COSL배포.py	개발규약
+country/ZWE/tn	Zimbabwe	tn	False	2320	251	28	COSL배포.py	개발규약
+country/ZWE/ve	Zimbabwe	ve	False	3425	349	43	COSL배포.py	개발규약

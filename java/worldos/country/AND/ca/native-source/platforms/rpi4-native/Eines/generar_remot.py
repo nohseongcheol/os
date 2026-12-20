@@ -19,14 +19,14 @@ def Crear_remot(Project_rel, 번역기, Arxiu_eina, Ajusts, Executa_ordre):
     원본들 += [segur_shell / (Nom + '.c') for Nom in (
         'ecc_weierstrass', 'cipher_builtin_aes', 'cipher_builtin_arc4', 'cipher_builtin_chachapoly',
         'mac_builtin', 'compress_none', 'cipher_none', 'mac_none', 'sign_none', 'key_none')]
-    인수 = Ajusts + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
+    argument = Ajusts + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', Project_rel / 'remot_VALOR', '-I', Sortida, '-I', segur_shell,
                     '-I', contrasenya_VALOR / 'inc', '-I', contrasenya_VALOR / 'src', '-isystem', '/usr/include/newlib']
-    def enllaçar_extrem(Nom, camí_Llista, 접두):
+    def enllaçar_extrem(Nom, camí_Llista, Prefix):
         목적들 = []
         for Camí in camí_Llista:
-            destinació_VALOR = Sortida / (접두 + Camí.stem + '.o')
-            Executa_ordre([번역기] + 인수 + ['-c', Camí, '-o', destinació_VALOR])
+            destinació_VALOR = Sortida / (Prefix + Camí.stem + '.o')
+            Executa_ordre([번역기] + argument + ['-c', Camí, '-o', destinació_VALOR])
             목적들.append(destinació_VALOR)
         with tempfile.TemporaryDirectory(dir=str(Sortida)) as 임시:
             Grup_VALOR = Path(임시) / Nom

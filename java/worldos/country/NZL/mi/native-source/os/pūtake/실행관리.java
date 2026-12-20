@@ -35,13 +35,13 @@ public final class 실행관리 {
         }
     }
 
-    static int FIND_tāurunga(int[] 입력, int whakahaere, int roa_uara) {
+    static int FIND_tāurunga(int[] kōkuhunga, int whakahaere, int roa_uara) {
         if (roa_uara <= 0 || roa_uara >= 16) return 0;
         for (int INDEX = 0; INDEX < rōpū_COUNT(); INDEX++) {
             int tāurunga_uara = pūkoro_uara.실행묶음() + 8 + INDEX * 24;
             boolean 같음 = pūkoro_uara.기억읽기(tāurunga_uara + roa_uara) == 0;
             for (int pūāhua_uara = 0; pūāhua_uara < roa_uara; pūāhua_uara++)
-                if (입력[whakahaere + pūāhua_uara] != pūkoro_uara.기억읽기(tāurunga_uara + pūāhua_uara)) 같음 = false;
+                if (kōkuhunga[whakahaere + pūāhua_uara] != pūkoro_uara.기억읽기(tāurunga_uara + pūāhua_uara)) 같음 = false;
             if (같음) return tāurunga_uara;
         }
         return 0;
@@ -78,11 +78,11 @@ public final class 실행관리 {
         return 실행가능 ? tāurunga_ira_uara : -8;
     }
 
-    static int kawe_tono(int[] 입력, int whakahaere, int roa_uara) {
-        while (whakahaere < roa_uara && 입력[whakahaere] == ' ') whakahaere++;
+    static int kawe_tono(int[] kōkuhunga, int whakahaere, int roa_uara) {
+        while (whakahaere < roa_uara && kōkuhunga[whakahaere] == ' ') whakahaere++;
         int 끝 = whakahaere;
-        while (끝 < roa_uara && 입력[끝] != ' ') 끝++;
-        int tāurunga_uara = FIND_tāurunga(입력, whakahaere, 끝 - whakahaere);
+        while (끝 < roa_uara && kōkuhunga[끝] != ' ') 끝++;
+        int tāurunga_uara = FIND_tāurunga(kōkuhunga, whakahaere, 끝 - whakahaere);
         if (tāurunga_uara == 0) return -2;
         int tūranga = 수(tāurunga_uara + 16), rahi = 수(tāurunga_uara + 20);
         if (tūranga < 8 + rōpū_COUNT() * 24 || rahi < 52 || tūranga > pūkoro_uara.실행묶음크기() - rahi) return -8;
@@ -100,14 +100,14 @@ public final class 실행관리 {
         tohenga_COUNT = 0;
         int Store_uara = tohenga_Start;
         while (끝 < roa_uara) {
-            while (끝 < roa_uara && 입력[끝] == ' ') 끝++;
+            while (끝 < roa_uara && kōkuhunga[끝] == ' ') 끝++;
             if (끝 == roa_uara) break;
             if (tohenga_COUNT == tohenga_ADDRESS.length) return -22;
             whakahaere = 끝;
-            while (끝 < roa_uara && 입력[끝] != ' ') 끝++;
+            while (끝 < roa_uara && kōkuhunga[끝] != ' ') 끝++;
             tohenga_ADDRESS[tohenga_COUNT++] = Store_uara;
             수쓰기(Store_uara, 끝 - whakahaere);
-            for (int pūāhua_uara = whakahaere; pūāhua_uara < 끝; pūāhua_uara++) 수쓰기(Store_uara + 4 + (pūāhua_uara - whakahaere) * 4, 입력[pūāhua_uara]);
+            for (int pūāhua_uara = whakahaere; pūāhua_uara < 끝; pūāhua_uara++) 수쓰기(Store_uara + 4 + (pūāhua_uara - whakahaere) * 4, kōkuhunga[pūāhua_uara]);
             Store_uara += 4 + (끝 - whakahaere) * 4;
         }
         whatunga_Huinga.CLEAN_Hātepe();

@@ -53,7 +53,7 @@ public final class 국가실행기 {
     }
     static String хеш_фајл(Path ПУТАЊА) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] подаци = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(ПУТАЊА)) { for (int дужина_вриједност; (дужина_вриједност = 입력.read(подаци)) >= 0;) 계산.update(подаци,0,дужина_вриједност); }
+        try (InputStream Унос = Files.newInputStream(ПУТАЊА)) { for (int дужина_вриједност; (дужина_вриједност = Унос.read(подаци)) >= 0;) 계산.update(подаци,0,дужина_вриједност); }
         return хеш_Текст(계산.digest());
     }
     static String хеш_Текст(byte[] подаци) {
@@ -90,7 +90,7 @@ public final class 국가실행기 {
     public static void main(String[] Аргументи) throws Exception {
         if (Аргументи.length < 1) throw new IllegalArgumentException("build, run, desktop, image, check, test-system 중 동작을 지정하세요");
         String радња = Аргументи[0];
-        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(радња)) throw new IllegalArgumentException("알 수 없는 радња");
+        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(радња)) throw new IllegalArgumentException("알 број 없는 радња");
         Path пројектовати_корен = Paths.get(System.getProperty("worldos.edition.root")).toAbsolutePath().normalize();
         Map<String,Object> Поставке = (Map<String,Object>)new подаци_анализатор(Files.readString(пројектовати_корен.resolve("native.json"),StandardCharsets.UTF_8)).Чита();
         Path извор_стабло = 내부경로(пројектовати_корен,(String)Поставке.get("source")), језгро_вриједност = 내부경로(извор_стабло,(String)Поставке.get("native"));

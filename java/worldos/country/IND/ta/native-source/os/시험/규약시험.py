@@ -43,7 +43,7 @@ def இயக்கு_கட்டளை():
                 இயந்திரம்.கட்டளை('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 இயந்திரம்.கட்டளை('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 அளவிடக்கூடியது[종류] = இயந்திரம்.பதிவு_பதிவு.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX கோப்பின்_பெயர்/공유 இடம்/삭제 수명/முகவரி பாதுகாப்பளி_மதிப்பு/UDP/표준 입력/기존 Java', flush=True)
+                print('PASS:', 종류, 'POSIX கோப்பின்_பெயர்/공유 இடம்/삭제 수명/முகவரி பாதுகாப்பளி_மதிப்பு/UDP/표준 உள்ளீடு/기존 Java', flush=True)
             finally:
                 இயந்திரம்.மூடு()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료

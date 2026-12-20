@@ -87,8 +87,8 @@ public class motta_sjekk {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             VELG_vare = selectors.DefaultSelector()
             VELG_vare.register(Prosess_VERDI.stdout, selectors.EVENT_READ)
-            def motta(vise_VERDI_487749b8=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def motta(vise_VERDI_487749b8=b'jkoros-native> ', 처음=0, Grense=60):
+                끝 = time.monotonic() + Grense
                 while vise_VERDI_487749b8 not in LOG_POST[처음:]:
                     if time.monotonic() > 끝 or Prosess_VERDI.poll() is not None:
                         raise AssertionError('Missing ' + repr(vise_VERDI_487749b8) + '\n' + LOG_POST[처음:].decode('utf-8', 'replace'))
@@ -184,7 +184,7 @@ public class motta_sjekk {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOG_POST)
                 sende('java Vinduseksempel\n'.encode())
-                motta('GUI 예제 Forbered: Vinduseksempel\r\n'.encode(), 처음)
+                motta('GUI Eksempler Forbered: Vinduseksempel\r\n'.encode(), 처음)
                 처음 = len(LOG_POST)
                 sende(bytes([30, 2, 1, 0, 0, 0, 0]))
                 motta(처음=처음)

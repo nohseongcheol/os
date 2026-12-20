@@ -36,10 +36,10 @@ if __name__ == '__main__':
     վերլուծել_արժեք = argparse.ArgumentParser(description=__doc__)
     վերլուծել_արժեք.add_argument('-o', required=True)
     վերլուծել_արժեք.add_argument('files', nargs='*', help='NAME=PATH')
-    인수 = վերլուծել_արժեք.parse_args()
+    արգումենտ = վերլուծել_արժեք.parse_args()
     try:
-        տվյալ = 묶기(인수.files)
-        նպատակակետ_արժեք = Path(인수.o)
+        տվյալ = 묶기(արգումենտ.files)
+        նպատակակետ_արժեք = Path(արգումենտ.o)
         if not նպատակակետ_արժեք.exists() or նպատակակետ_արժեք.read_bytes() != տվյալ:
             임시 = նպատակակետ_արժեք.with_name(նպատակակետ_արժեք.name + '.tmp')
             임시.write_bytes(տվյալ)

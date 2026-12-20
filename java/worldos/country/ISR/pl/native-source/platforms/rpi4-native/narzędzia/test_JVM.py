@@ -13,7 +13,7 @@ def Uruchom_2():
     produkt_wyjściowy = Project_korzeń / 'build/verification/jvm'
     Klasa_ścieżka = produkt_wyjściowy / 'classes'; Klasa_ścieżka.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = Project_korzeń / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((Project_korzeń / 'testy/자바').rglob('*.java'))
+    원문목록 = sorted((Project_korzeń / 'testy/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(Klasa_ścieżka)] + [str(ciąg_dane) for ciąg_dane in 원문목록])
     lista_testów = [('객체시험', ['Tło_WARTOŚĆ', 'gałąź_WARTOŚĆ', '계산가능']), ('예외시험', []), ('Kolekcja_test', []),
              ('가닥시험', ['licznik_WARTOŚĆ', 'zadanie_akcja', 'wątek_WARTOŚĆ']), ('한글시험', []), ('test_Sieć', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('walidować.test_pakiet', []), ('wpis_zgodność_test', [])]
@@ -27,7 +27,7 @@ def Uruchom_2():
             명령인수 = ['python3', str(Project_korzeń / 'narzędzia/Wykonaj_Plik.py'), str(Klasa_ścieżka / (Nazwa.replace('.', '/') + '.class'))]
             if '.' in Nazwa: 명령인수 += ['--class-name', Nazwa]
             for 포함항목 in 포함인수: 명령인수 += ['--include', str(Klasa_ścieżka / (포함항목 + '.class'))]
-            if Nazwa == '한글소스': 명령인수[2] = str(Project_korzeń / 'testy/자바/한글소스.java')
+            if Nazwa == '한글소스': 명령인수[2] = str(Project_korzeń / 'testy/Java/한글소스.java')
             Wykonane_ilość = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             rzeczywisty_KR = Wykonane_ilość.stdout.decode('utf-8').replace('\r\n', '\n')
             (produkt_wyjściowy / (Nazwa + '.log')).write_text(rzeczywisty_KR, encoding='utf-8')

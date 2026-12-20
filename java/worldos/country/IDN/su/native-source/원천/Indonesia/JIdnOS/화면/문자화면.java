@@ -12,12 +12,12 @@ public final class 문자화면 {
     private int 세로;
 
     public 문자화면() {
-        지우기();
+        Hapus();
     }
 
-    public void 출력(String 내용) {
-        for (int 번호 = 0; 번호 < 내용.length(); 번호++) {
-            char 문자 = 내용.charAt(번호);
+    public void 출력(String eusi) {
+        for (int 번호 = 0; 번호 < eusi.length(); 번호++) {
+            char 문자 = eusi.charAt(번호);
             if (문자 == '\n') {
                 가로 = 0;
                 세로++;
@@ -39,7 +39,7 @@ public final class 문자화면 {
         return 문자들[세로 * 너비 + 가로];
     }
 
-    public void 지우기() {
+    public void Hapus() {
         Arrays.fill(문자들, ' ');
         가로 = 0;
         세로 = 0;

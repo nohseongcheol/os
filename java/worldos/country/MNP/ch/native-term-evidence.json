@@ -38,5 +38,169 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "Linachi",
+      "파일": "Atkibu",
+      "도구": "Kåhon_ramienta",
+      "취소": "Kansela",
+      "언어": "fino",
+      "오른쪽": "agapaʼ",
+      "왼쪽": "akague",
+      "하나": "unu",
+      "넷째": "kuatto",
+      "다섯째": "kinto",
+      "둘": "dos",
+      "둘째": "sigundo",
+      "셋째": "tetseru",
+      "수": "numiru",
+      "시간": "tiempo",
+      "이름": "naʼan",
+      "정보": "infotmasion",
+      "첫째": "primeru",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_fino"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "넷째": [
+      "kuatto",
+      "number-tables/chamorro.htm"
+    ],
+    "다섯째": [
+      "kinto",
+      "number-tables/chamorro.htm"
+    ],
+    "도구": [
+      "Kåhon ramienta",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "dos",
+      "plm/19702156/cha-000"
+    ],
+    "둘째": [
+      "sigundo",
+      "number-tables/chamorro.htm"
+    ],
+    "셋째": [
+      "tetseru",
+      "number-tables/chamorro.htm"
+    ],
+    "수": [
+      "numiru",
+      "plm/37301377/cha-000"
+    ],
+    "시간": [
+      "tiempo",
+      "plm/37301444/cha-000"
+    ],
+    "언어": [
+      "fino'",
+      "wikt/language"
+    ],
+    "오른쪽": [
+      "agapaʼ",
+      "panlex/207/cha-000/199"
+    ],
+    "왼쪽": [
+      "akague",
+      "panlex/207/cha-000/200"
+    ],
+    "이름": [
+      "naʼan",
+      "plm/19702153/cha-000"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정보": [
+      "infotmasion",
+      "plm/27901406/cha-000"
+    ],
+    "첫째": [
+      "primeru",
+      "number-tables/chamorro.htm"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "unu",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "number-tables/chamorro.htm": {
+      "language": "Chamorro",
+      "sha256": "117fb867b6c80a59542a50e925ef40bc125394ca80e9145180cb9ffbbce71827",
+      "url": "https://www.omniglot.com/language/numbers/chamorro.htm"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_fino",
+      "subject_role": "단어",
+      "attestation": [
+        "fino’",
+        "plm/28603212/cha-000"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    }
   }
 }

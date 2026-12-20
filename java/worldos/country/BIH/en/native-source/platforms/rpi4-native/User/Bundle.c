@@ -94,3 +94,7 @@ int jarOpen(const char *fileEntryName) {
     int result=attributeData(logical,usedCapacity,&entryPointExists);if(result)return result;
     return entryPointExists?0:-8;
 }
+
+extern __typeof__(jarMain) jar_main __attribute__((alias("jarMain")));
+extern __typeof__(jarOpen) jar_open __attribute__((alias("jarOpen")));
+extern __typeof__(jarRead) jar_read __attribute__((alias("jarRead")));

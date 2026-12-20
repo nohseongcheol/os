@@ -21,7 +21,7 @@ public final class పరికరం_మూల్యం {
     public static native void సిద్ధం_చేయు_వినియోగదారు_అనువర్తనం();
     public static native void వినియోగదారు_క్లియర్_చేయి_విషయసూచీ();
     public static native int అమలు_చెయ్_వినియోగదారు_అనువర్తనం(int ప్రవేశం_ఇమెయిల్, int 스택주소);
-    public static native int 밀리초();
+    public static native int మిల్లీసెకను();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

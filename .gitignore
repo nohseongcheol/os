@@ -1,0 +1,32 @@
+java/worldos/dist/
+java/worldos/find.txt
+-rw-rw-r-- 1 user user 238M 10월 30 03:33 ./.git/index
+-r--r--r-- 1 user user 566M 10월 30 00:36 ./.git/objects/pack/pack-4b596aa23dd1054bafaeda8cbb37c32d1bc617d6.pack
+-r--r--r-- 1 user user 136M 10월 30 00:06 ./.git/objects/pack/pack-d088a8f52658278ebefce0b765f2153ac8a78918.pack
+-rw-rw-r-- 1 user user 284M 10월 18 20:43 ./java/worldos/build/country-localization/before-20261018-195818-977342.tar.gz
+-rw-rw-r-- 1 user user 592M 10월 19 00:44 ./java/worldos/build/country-localization/before-20261018-235955-807974.tar.gz
+-rw-rw-r-- 1 user user 140M 10월 19 03:02 ./java/worldos/build/country-localization/before-20261019-025330-149601.tar.gz
+-rw-rw-r-- 1 user user 101M 10월 19 05:02 ./java/worldos/build/country-localization/before-20261019-045603-945937.tar.gz
+-rw-rw-r-- 1 user user 106M 10월 19 05:09 ./java/worldos/build/country-localization/before-20261019-050420-943842.tar.gz
+-rw-rw-r-- 1 user user 168M 10월 18 22:52 ./java/worldos/build/country-localization/translation-cache/MicrosoftTermCollection.zip
+-rw-rw-r-- 1 user user 120M 10월 20 19:46 ./java/worldos/build/ip-config/before-20261020-194603-371518.tar.gz
+-rw-rw-r-- 1 user user 123M 10월 19 20:15 ./java/worldos/build/localization-round2/java-complete-prose-baseline/java-localization-audit.json
+-rw-rw-r-- 1 user user 111M 10월 19 20:38 ./java/worldos/build/localization-round2/java-localization-audit.json
+-rw-r--r-- 1 user user 140M  8월  4 00:33 ./java/worldos/build/rootfs/usr/lib/jvm/java-25-openjdk/lib/modules
+-rwxr-xr-x 1 user user 183M  4월  8  2026 ./java/worldos/build/rootfs/usr/lib/libLLVM.so.22.1
+-rwxr-xr-x 1 user user 188M  6월 19 19:10 ./java/worldos/build/rootfs/usr/lib/libQt6WebEngineCore.so.6.11.1
+-rw-rw-r-- 1 user user 2.0G  9월 14 02:31 ./java/worldos/country/KOR/ko/build/data.ext4
+-rw------- 1 user user 359M 10월 19 08:06 ./java/worldos/dist/worldos-source.tar.gz
+-rw-rw-r-- 1 user user 128M 10월 24 14:09 ./jkoros/platforms/rpi4-native/dist/jkoros-native-rpi4.img
+-rw-rw-r-- 1 user user 256M 10월  5 19:52 ./jkoros/platforms/rpi4/build/boot.fat
+-rw-rw-r-- 1 user user 2.0G  9월 27 02:59 ./jkoros/platforms/rpi4/build/gui-verification-user.img
+-rw-r--r-- 1 user user 140M  8월  4 00:33 ./jkoros/platforms/rpi4/build/host/usr/lib/jvm/java-25-openjdk/lib/modules
+-rw-rw-r-- 1 user user 2.0G  9월 27 11:22 ./jkoros/platforms/rpi4/build/manual-user.img
+-rw-r--r-- 1 user user 140M  8월  4 00:33 ./jkoros/platforms/rpi4/build/rootfs/usr/lib/jvm/java-25-openjdk/lib/modules
+-rwxr-xr-x 1 user user 168M  4월  8  2026 ./jkoros/platforms/rpi4/build/rootfs/usr/lib/libLLVM.so.22.1
+-rwxr-xr-x 1 user user 172M  6월 19 19:10 ./jkoros/platforms/rpi4/build/rootfs/usr/lib/libQt6WebEngineCore.so.6.11.1
+-rw-rw-r-- 1 user user 1.4G 10월  5 19:52 ./jkoros/platforms/rpi4/dist/jkoros-rpi4-system.img
+-rw-rw-r-- 1 user user 4.0G  9월 27 01:38 ./jkoros/platforms/rpi4/dist/jkoros-user.img
+-rw-rw-r-- 1 user user 170M 10월  5 19:51 ./jkoros/platforms/rpi4/dist/openjdk25-jdk-linux-aarch64-musl.tar.gz
+-rw-r--r-- 1 user user 1.2G 10월  5 19:52 ./jkoros/platforms/rpi4/dist/system.squashfs
+-rw-r--r-- 1 user user 112M  6월 19 20:09 ./jkoros/platforms/rpi4/vendor/packages/qt6-qtwebengine-6.11.1-r3.cdff7efd.apk

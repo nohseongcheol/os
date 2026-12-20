@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (դասիչ==10) return "անջատել";
         return "օգնություն";
     }
-    static String 설명(int դասիչ) {
+    static String Նկարագրություն(int դասիչ) {
         if (դասիչ==0) return "IPv4 settings: address, netmask, gateway";
         if (դասիչ==1) return "IPv4 interface and route tools";
         if (դասիչ==2) return "ICMP echo and round-trip time";

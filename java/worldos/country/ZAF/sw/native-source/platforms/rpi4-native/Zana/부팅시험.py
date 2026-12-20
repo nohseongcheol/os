@@ -51,12 +51,12 @@ def endesha():
             with socket.socket(socket.AF_UNIX) as 화면접속자:
                 화면접속자.settimeout(5); 화면접속자.connect(str(Path(작업경로) / 'vnc.sock'))
                 def 정확한값(panga_ukubwa):
-                    결과 = b''
-                    while len(결과) < panga_ukubwa:
-                        조각 = 화면접속자.recv(panga_ukubwa - len(결과))
+                    tokeo = b''
+                    while len(tokeo) < panga_ukubwa:
+                        조각 = 화면접속자.recv(panga_ukubwa - len(tokeo))
                         if not 조각: raise AssertionError('VNC disconnected')
-                        결과 += 조각
-                    return 결과
+                        tokeo += 조각
+                    return tokeo
                 assert 정확한값(12) == b'RFB 003.008\n'
                 화면접속자.sendall(b'RFB 003.008\n')
                 assert 1 in 정확한값(정확한값(1)[0]); 화면접속자.sendall(b'\x01')
@@ -68,7 +68,7 @@ def endesha():
             for amri_baiti, 확인표시 in [(b'c', b'C++ POSIX-KOR PASS')] * 20 + [(b't', b'TASK PASS')] * 3 + [
                     (b'e', b'ELF DEMO PASS')] * 20 + [(b'n', b'EL0 UDP LOOPBACK PASS')] * 12 + [
                     (b'u', b'USER PROTECTION PASS'),
-                    (b'f', '시험.txt'.encode('utf-8')), (b'i', b'Java subset + MicroPython; no full OpenJDK/CPython/Swing.')]:
+                    (b'f', 'Majaribio.txt'.encode('utf-8')), (b'i', b'Java subset + MicroPython; no full OpenJDK/CPython/Swing.')]:
                 Chipua_thamani = len(대화기록)
                 Mchakato.stdin.write(amri_baiti + b'\n')
                 Mchakato.stdin.flush()
@@ -192,7 +192,7 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             sheli('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             mchoro_njia = 출력결과 / 'java-framebuffer'; mchoro_njia.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(mchoro_njia), str(기준 / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(mchoro_njia), str(기준 / 'Majaribio/Java/화면시험.java')])
             pakia_Faili('화면시험.class', (mchoro_njia / '화면시험.class').read_bytes())
             sheli('java 화면시험', ['화면 dondoo kataa_thamani', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             sheli('rm 화면시험.class', [])

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""dejanski_podatki RFB 클라이언트로 QEMU 창의 한글/Ključ_VALUE/클립보드/마우스와 화면 전송을 검사한다."""
+"""dejanski_podatki RFB 클라이언트로 QEMU 창의 한글/Ključ_VALUE/클립보드/마우스와 ekran 전송을 검사한다."""
 import hashlib
 import json
 import re
@@ -61,7 +61,7 @@ def Zaženi():
             까지('한글 읽'.encode(),odmik_VALUE); 까지(b'jkoros-native> ',odmik_VALUE)
             odmik_VALUE=len(prepis); 글자입력('help ko\n')
             까지('한/nič_operand Ključ_VALUE, Shift+Space 또는 F9'.encode(),odmik_VALUE); 까지(b'jkoros-native> ',odmik_VALUE)
-            odmik_VALUE=len(prepis); 글자입력('clear\necho "VNC 한글 입력 😀"\n'); 까지('VNC 한글 입력 😀\r\n'.encode(),odmik_VALUE)
+            odmik_VALUE=len(prepis); 글자입력('clear\necho "VNC 한글 Vnos 😀"\n'); 까지('VNC 한글 Vnos 😀\r\n'.encode(),odmik_VALUE)
             odmik_VALUE=len(prepis); 누름값(0xffe3); 누름값(ord('u')); 누름값(ord('u'),False); 누름값(0xffe3,False); 글자입력('echo CONTROL_OK\n'); 까지(b'\r\nCONTROL_OK\r\n',odmik_VALUE)
             # A shared clipboard is not a paste command. Require explicit Ctrl+Shift+V.
             odložišče_VALUE='echo "prilepiti_VALUE 완료"\n'.encode(); odmik_VALUE=len(prepis)

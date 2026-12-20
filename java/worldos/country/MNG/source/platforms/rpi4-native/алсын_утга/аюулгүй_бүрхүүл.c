@@ -31,7 +31,7 @@ static struct assh_session_s *холболт_e05f319b;
 static struct assh_channel_s *суваг_оролт;
 static int 듣는곳=-1,ижил_түвшин_утга=-1,인증됨,셸시작됨,команд_бичих,дуусгах_төлөв=-1,닫을예정,ачаалагч_алдаа,셸대기중;
 static uintptr_t 접속시각,재접속시각,닫는시각;
-static unsigned char 입력줄[8192],출력줄[65536];
+static unsigned char Оруулах_мөр[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *Үгэн_Бичвэр,unsigned утга) {
     while(*Үгэн_Бичвэр)보드글자쓰기(*Үгэн_Бичвэр++);
@@ -45,12 +45,12 @@ static assh_status_t Бэлтгэх_санах_ой(void *өгөгдөл,void **
     if(!새주소)return ASSH_ERR_MEM;*хаяг=새주소;return ASSH_OK;
 }
 static assh_status_t 난수준비(struct assh_context_s *өгөгдөл,const struct assh_buffer_s *үр_утга) {
-    (void)өгөгдөл;(void)үр_утга;unsigned char 시험[32];int 결과=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
-    return 결과?ASSH_ERR_CRYPTO:ASSH_OK;
+    (void)өгөгдөл;(void)үр_утга;unsigned char 시험[32];int дүн=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
+    return дүн?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *өгөгдөл,uint8_t *결과,size_t урт_утга,uint_fast8_t 종류) {
+static assh_status_t 난수받기(struct assh_context_s *өгөгдөл,uint8_t *дүн,size_t урт_утга,uint_fast8_t 종류) {
     (void)өгөгдөл;(void)종류;if(урт_утга>65536)return ASSH_ERR_CRYPTO;
-    return 원격난수(결과,урт_утга)?ASSH_ERR_CRYPTO:ASSH_OK;
+    return 원격난수(дүн,урт_утга)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *өгөгдөл){(void)өгөгдөл;}
 static const struct assh_prng_s 난수기={난수준비,난수받기,난수끝};
@@ -61,11 +61,11 @@ static void хаах_холболт(void) {
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
 int 원격입력넣기(const unsigned char *өгөгдөл,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=өгөгдөл[순번];return 수;
+    if(수>sizeof(Оруулах_мөр)-입력수)return -11;
+    for(unsigned 순번=0;순번<수;순번++)Оруулах_мөр[(입력앞+입력수++)%sizeof(Оруулах_мөр)]=өгөгдөл[순번];return 수;
 }
 int 원격입력(void) {
-    if(!입력수)return -1;int тэмдэгт_утга=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return тэмдэгт_утга;
+    if(!입력수)return -1;int тэмдэгт_утга=Оруулах_мөр[입력앞];입력앞=(입력앞+1)%sizeof(Оруулах_мөр);입력수--;return тэмдэгт_утга;
 }
 void 원격출력(unsigned char тэмдэгт_утга) {
     if(!셸시작됨||닫을예정)return;
@@ -97,8 +97,8 @@ static int Бэлтгэх_бүрхүүл(void) {
         if(Алдаа){진단("SSH init error ",Алдаа);assh_context_release(Хам_сэдэв_утга);Хам_сэдэв_утга=0;return -5;}
     }
     int порт_утга=통신끝점만들기(1);if(порт_утга<0)return порт_утга;통신주소재사용(порт_утга);
-    int 결과=망주소묶기(порт_утга,0,22);if(!결과)결과=연결기다리기(порт_утга);
-    if(결과<0){хаах_Сүлжээ(порт_утга);return 결과;}듣는곳=порт_утга;return 0;
+    int дүн=망주소묶기(порт_утга,0,22);if(!дүн)дүн=연결기다리기(порт_утга);
+    if(дүн<0){хаах_Сүлжээ(порт_утга);return дүн;}듣는곳=порт_утга;return 0;
 }
 uintptr_t 보드원격제어(uintptr_t 종류,uintptr_t Үйлдэл) {
     if(종류==1)return(uint32_t)хяналт_алсын_дэлгэц(Үйлдэл);
@@ -137,7 +137,7 @@ static void 요청처리(struct assh_event_request_s *үйлдэл) {
         for(unsigned 순번=0;순번<урт_утга;순번++)if(!Тушаал[순번])return;
         команд_бичих=1;
     }else if(!같은말(&үйлдэл->type,"shell")||үйлдэл->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<урт_утга+2)return;
+    if(sizeof(Оруулах_мөр)-입력수<урт_утга+2)return;
     const unsigned char 지움=21,끝=13;
     원격입력넣기(&지움,1);if(урт_утга)원격입력넣기(Тушаал,урт_утга);원격입력넣기(&끝,1);
     셸시작됨=1;үйлдэл->reply=ASSH_CONNECTION_REPLY_SUCCESS;
@@ -203,7 +203,7 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *өгөгдөл=&үйлдэл.connection.channel_data;
             if(!셸시작됨||өгөгдөл->ch!=суваг_оролт||өгөгдөл->ext){끊기=1;break;}
-            unsigned 수=өгөгдөл->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
+            unsigned 수=өгөгдөл->data.size;if(수>sizeof(Оруулах_мөр)-입력수)수=sizeof(Оруулах_мөр)-입력수;
             for(unsigned 순번=0;순번<수;순번++)if(өгөгдөл->data.data[순번]==4){дуусгах_төлөв=0;수=순번;өгөгдөл->transferred=өгөгдөл->data.size;break;}
             원격입력넣기(өгөгдөл->data.data,수);if(!өгөгдөл->transferred)өгөгдөл->transferred=수;
             if(!수&&дуусгах_төлөв<0)쉬기=1;

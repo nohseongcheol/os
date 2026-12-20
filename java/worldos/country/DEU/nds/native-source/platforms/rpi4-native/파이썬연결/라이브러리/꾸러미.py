@@ -9,7 +9,7 @@ import jkoros as 운영체제
 
 
 def 지문(자료):
-    return "".join("%02x" % 값 for 값 in hashlib.sha256(자료).digest())
+    return "".join("%02x" % Wert for Wert in hashlib.sha256(자료).digest())
 
 
 def 목록읽기():
@@ -25,7 +25,7 @@ def 기록쓰기(PADD, 자료):
 
 def 경로검사(PADD):
     if not isinstance(PADD, str) or not PADD.endswith(".py"):
-        raise ValueError("Python 소스만 설치할 수 있습니다.")
+        raise ValueError("Python 소스만 설치할 Nummer 있습니다.")
     if any(부분 in ("", ".", "..") or 부분.startswith(".") for 부분 in PADD.split("/")):
         raise ValueError("허용하지 않는 꾸러미 PADD")
     if "\\" in PADD or any(ord(글자) < 32 or ord(글자) == 127 for 글자 in PADD):
@@ -42,11 +42,11 @@ class 수신흐름:
         자신.남은자료 = b""
         자신.Starte = 운영체제.ticks_ms()
 
-    def 정확히읽기(자신, 길이):
+    def 정확히읽기(자신, Längd):
         자료 = bytearray()
-        while len(자료) < 길이:
+        while len(자료) < Längd:
             if 운영체제.ticks_ms() - 자신.Starte > 90000:
-                raise ValueError("꾸러미 중계 응답 시간 초과")
+                raise ValueError("꾸러미 중계 응답 Tied 초과")
             if not 자신.남은자료:
                 try:
                     자신.남은자료 = 운영체제.tcp_read(자신.종단, 512)
@@ -57,7 +57,7 @@ class 수신흐름:
                     continue
                 if not 자신.남은자료:
                     raise ValueError("꾸러미 전송이 중간에 끝났습니다.")
-            개수 = min(길이 - len(자료), len(자신.남은자료))
+            개수 = min(Längd - len(자료), len(자신.남은자료))
             자료.extend(자신.남은자료[:개수])
             자신.남은자료 = 자신.남은자료[개수:]
             운영체제.sleep_ms(0)
@@ -90,15 +90,15 @@ def 내려받기(요청, 접속번호):
                     raise
                 운영체제.sleep_ms(10)
                 if 운영체제.ticks_ms() - Starte > 10000:
-                    raise ValueError("꾸러미 요청 전송 시간 초과")
+                    raise ValueError("꾸러미 요청 전송 Tied 초과")
         흐름 = 수신흐름(종단)
         머리 = 흐름.정확히읽기(8)
         if 머리[:4] != b"JKP1":
             raise ValueError("꾸러미 전송 규약 불일치")
-        길이 = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
-        if 길이 > 8192:
+        Längd = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
+        if Längd > 8192:
             raise ValueError("꾸러미 명세가 너무 큽니다.")
-        명세 = json.loads(흐름.정확히읽기(길이).decode())
+        명세 = json.loads(흐름.정확히읽기(Längd).decode())
         if "error" in 명세:
             raise ValueError(명세["error"])
         if not 1 <= len(명세["files"]) <= 16:
@@ -148,8 +148,8 @@ def 설치(요청, 접속번호):
     try:
         for PADD, 자료 in 파일들.items():
             부분들 = PADD.split("/")
-            for 수 in range(2, len(부분들)):
-                폴더 = "/".join(부분들[:수])
+            for Nummer in range(2, len(부분들)):
+                폴더 = "/".join(부분들[:Nummer])
                 종류 = 운영체제.path_kind(폴더)
                 if 종류 == 0:
                     운영체제.mkdir(폴더)
@@ -202,7 +202,7 @@ def Starte(Argumenten):
     elif not Argumenten or Argumenten in (["--help"], ["--version"]):
         print("jkoros pip 1 / MicroPython 소스 설치기 (PyPA pip 전체가 아님)")
         print("pip install Naam[==버전] [--port 8027] | pip list | pip uninstall Naam")
-        print("호스트: 도구/실행.py --network --pip; /lib는 재부팅 때 사라지는 RAM입니다.")
+        print("호스트: Warktüüch/실행.py --network --pip; /lib는 재부팅 때 사라지는 RAM입니다.")
     else:
         raise ValueError("pip --help로 사용법을 확인하십시오.")
 

@@ -19,9 +19,9 @@ class 실행오류(RuntimeError):
 
 
 def Utfør_grensesnitt_kommando(Argument):
-    환경 = dict(os.environ, LC_ALL='C')
+    Omgivnadar = dict(os.environ, LC_ALL='C')
     forretningsmål = subprocess.run([str(VALUE) for VALUE in Argument], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+                         env=Omgivnadar, timeout=180)
     Innhald_VALUE = forretningsmål.stdout.decode('utf-8', 'replace')
     if forretningsmål.returncode:
         raise 실행오류('Kommando feil_VALUE: ' + ' '.join(str(VALUE) for VALUE in Argument) + '\n' + Innhald_VALUE[-10000:])

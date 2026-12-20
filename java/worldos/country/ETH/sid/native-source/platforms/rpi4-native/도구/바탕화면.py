@@ -17,24 +17,24 @@ from 실행 import 명령
 from local_input import create
 
 
-def 정확한값(소켓, 크기):
+def 정확한값(소켓, Bikka):
     자료 = bytearray()
-    while len(자료) < 크기:
-        조각 = 소켓.recv(크기 - len(자료))
+    while len(자료) < Bikka:
+        조각 = 소켓.recv(Bikka - len(자료))
         if not 조각: raise EOFError()
         자료.extend(조각)
     return bytes(자료)
 
 
 class 글쇠판:
-    def __init__(자신, 보내기, 입력방식알림=None):
-        자신.바이트전송 = 보내기; 자신.보조글쇠 = set(); 자신.붙임판 = b''
-        자신.한글조합기 = create(보내기, Path(__file__).resolve().parents[1]); 자신.한글여부 = False; 자신.전환글쇠 = set()
+    def __init__(자신, Soy, 입력방식알림=None):
+        자신.바이트전송 = Soy; 자신.보조글쇠 = set(); 자신.붙임판 = b''
+        자신.한글조합기 = create(Soy, Path(__file__).resolve().parents[1]); 자신.한글여부 = False; 자신.전환글쇠 = set()
         자신.유니코드입력 = None
         자신.입력방식알림 = 입력방식알림
         if 입력방식알림: 입력방식알림(False)
 
-    def 보내기(자신, 자료):
+    def Soy(자신, 자료):
         자신.한글조합기.조합확정()
         자신.바이트전송(자료)
 
@@ -57,8 +57,8 @@ class 글쇠판:
         if 자신.유니코드입력 is not None:
             if 글쇠기호 in (32,0xff0d):
                 try:
-                    값=int(자신.유니코드입력,16)
-                    if 32<=값<=0x10ffff and not 0xd800<=값<=0xdfff: 자신.보내기(chr(값).encode('utf-8'))
+                    Hornyo=int(자신.유니코드입력,16)
+                    if 32<=Hornyo<=0x10ffff and not 0xd800<=Hornyo<=0xdfff: 자신.Soy(chr(Hornyo).encode('utf-8'))
                 except ValueError: pass
                 자신.유니코드입력=None
             elif 글쇠기호==0xff1b: 자신.유니코드입력=None
@@ -71,19 +71,19 @@ class 글쇠판:
             return
         if 글쇠기호==0xff08 and 자신.한글여부 and not 제어글쇠 and 자신.한글조합기.앞글자지우기(): return
         if 제어글쇠 and 윗글쇠 and 글쇠기호 in (ord('t'),ord('T')):
-            자신.보내기(bytes([30,2,1,0,0,0,0])); return
-        if 글쇠기호==0xffc3: 자신.보내기(bytes([30,2,2,0,0,0,0])); return
-        if 글쇠기호==0xffc9: 자신.보내기(bytes([30,2,3,0,0,0,0])); return
+            자신.Soy(bytes([30,2,1,0,0,0,0])); return
+        if 글쇠기호==0xffc3: 자신.Soy(bytes([30,2,2,0,0,0,0])); return
+        if 글쇠기호==0xffc9: 자신.Soy(bytes([30,2,3,0,0,0,0])); return
         if 제어글쇠 and 윗글쇠 and 글쇠기호 in (ord('v'), ord('V')):
             # Clipboard updates alone never execute text. An explicit paste key is required.
-            자신.보내기(자신.붙임판); return
+            자신.Soy(자신.붙임판); return
         특수글쇠 = {0xff08:b'\x7f',0xff09:b'\t',0xff0d:b'\r',0xff1b:b'\x1b',0xffff:b'\x1b[3~',
                    0xff50:b'\x1b[H',0xff57:b'\x1b[F',0xff51:b'\x1b[D',0xff52:b'\x1b[A',
                    0xff53:b'\x1b[C',0xff54:b'\x1b[B',0xff55:b'\x1b[5~',0xff56:b'\x1b[6~',0xffc9:b'\x1b[24~'}
-        if 글쇠기호 in 특수글쇠: 자신.보내기(특수글쇠[글쇠기호]); return
+        if 글쇠기호 in 특수글쇠: 자신.Soy(특수글쇠[글쇠기호]); return
         글자부호 = 글쇠기호 & 0xffffff if 글쇠기호 & 0xff000000 == 0x01000000 else 글쇠기호
         if 글자부호 > 0x10ffff or 0xd800 <= 글자부호 <= 0xdfff or 글쇠기호 >= 0xff00 and 글쇠기호 < 0x1000000: return
-        if 제어글쇠 and 0x40 <= 글자부호 <= 0x7f: 자신.보내기(bytes([글자부호 & 31])); return
+        if 제어글쇠 and 0x40 <= 글자부호 <= 0x7f: 자신.Soy(bytes([글자부호 & 31])); return
         if 글자부호 < 32: return
         if 자신.한글여부 and 자신.보조글쇠 & {0xffea,0xfe03,0xff7e} and not 제어글쇠 and hasattr(자신.한글조합기, 'profile'):
             if 자신.한글조합기.글쇠넣기(chr(글자부호), altgr=True): return
@@ -91,14 +91,14 @@ class 글쇠판:
         if 자신.한글여부 and not 제어글쇠 and not 앞부분 and 32<=글자부호<127:
             글자값=chr(글자부호).upper() if 윗글쇠 else chr(글자부호)
             if 자신.한글조합기.글쇠넣기(글자값): return
-        자신.보내기(앞부분 + chr(글자부호).encode('utf-8'))
+        자신.Soy(앞부분 + chr(글자부호).encode('utf-8'))
 
 
 class 바탕화면연결:
     def __init__(자신, 실행과정):
         자신.실행과정=실행과정; 자신.잠금=threading.Lock(); 자신.준비완료=False; 자신.터미널=False; 자신.시작화면=False; 자신.닫힘=False
 
-    def 보내기(자신, 자료):
+    def Soy(자신, 자료):
         if not 자료 or 자신.닫힘: return
         with 자신.잠금:
             try: 자신.실행과정.stdin.write(자료); 자신.실행과정.stdin.flush()
@@ -118,12 +118,12 @@ class 바탕화면연결:
                     자신.터미널=열림>max(닫힘,그림화면,종료됨)
                     자신.시작화면=그림화면>max(열림,닫힘,종료됨)
                 if not 자신.준비완료 and b'jkoros-native> ' in 끝부분:
-                    자신.준비완료=True; 자신.보내기(b'terminal\n')
+                    자신.준비완료=True; 자신.Soy(b'terminal\n')
         finally: 자신.닫힘=True
 
     def 접속자(자신, 접속자, 경로):
         서버=socket.socket(socket.AF_UNIX); 서버.settimeout(10); 접속자.settimeout(10)
-        글쇠판항목=글쇠판(자신.보내기,lambda 한글여부:자신.보내기(bytes([30,3,int(한글여부),0,0,0,0])))
+        글쇠판항목=글쇠판(자신.Soy,lambda 한글여부:자신.Soy(bytes([30,3,int(한글여부),0,0,0,0])))
         이전단추=0
         try:
             서버.connect(str(경로))
@@ -153,10 +153,10 @@ class 바탕화면연결:
                             if 숨김:접속자.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             접속자.sendall(bytes([분류])+머리)
                             for _ in range(항목수):
-                                사각형=정확한값(서버,12);가로,세로,폭,높이,부호=struct.unpack('>HHHHi',사각형)
+                                사각형=정확한값(서버,12);가로,세로,폭,Hojja,부호=struct.unpack('>HHHHi',사각형)
                                 if 부호!=0:raise ValueError('unexpected framebuffer encoding: '+str(부호))
                                 접속자.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                남음=폭*Hojja*화소바이트
                                 while 남음:
                                     자료=정확한값(서버,min(남음,65536));접속자.sendall(자료);남음-=len(자료)
                         elif 분류==1:
@@ -187,14 +187,14 @@ class 바탕화면연결:
                     if 눌림: 글쇠판항목.한글조합기.조합확정()
                     if 눌림&1 and 자신.시작화면 and 64<=가로좌표<576 and 112<=세로좌표<372:
                         색인=(세로좌표-112)//52
-                        if (세로좌표-112)%52<40 and 색인<5: 자신.보내기(bytes([ord('1')+색인]))
-                    else: 자신.보내기(bytes([30,1,단추들,가로좌표&255,가로좌표>>8,세로좌표&255,세로좌표>>8]))
+                        if (세로좌표-112)%52<40 and 색인<5: 자신.Soy(bytes([ord('1')+색인]))
+                    else: 자신.Soy(bytes([30,1,단추들,가로좌표&255,가로좌표>>8,세로좌표&255,세로좌표>>8]))
                     continue
                 if 분류==6:
-                    본문=정확한값(접속자,7); 길이=struct.unpack('>i',본문[3:])[0]
-                    if abs(길이)>65536: raise ValueError('clipboard too large')
-                    글=정확한값(접속자,abs(길이))
-                    if 길이>=0:
+                    본문=정확한값(접속자,7); Seendille=struct.unpack('>i',본문[3:])[0]
+                    if abs(Seendille)>65536: raise ValueError('clipboard too large')
+                    글=정확한값(접속자,abs(Seendille))
+                    if Seendille>=0:
                         try: 글쇠판항목.붙임판=글.decode('utf-8').encode('utf-8')
                         except UnicodeDecodeError: 글쇠판항목.붙임판=글.decode('latin-1').encode('utf-8')
                         글쇠판항목.붙임판=글쇠판항목.붙임판[:65536].decode('utf-8','ignore').encode('utf-8')
@@ -208,7 +208,7 @@ class 바탕화면연결:
                     if 항목수>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(항목수)+'i',정확한값(접속자,항목수*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 기본 Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 화면 중계는 Gade Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     본문=struct.pack('>BHi',0,1,0)
                 elif 분류 in (3,150): 본문=정확한값(접속자,9)
                 elif 분류==248:
@@ -222,8 +222,8 @@ class 바탕화면연결:
                     본문+=정확한값(접속자,본문[5]*16)
                 else: raise ValueError('unsupported RFB message {}'.format(분류))
                 서버.sendall(bytes([분류])+본문)
-        except (OSError,EOFError,ValueError) as 오류:
-            if str(오류): print('VNC client:',오류,file=sys.stderr,flush=True)
+        except (OSError,EOFError,ValueError) as So_ro:
+            if str(So_ro): print('VNC client:',So_ro,file=sys.stderr,flush=True)
         finally:
             for 소켓 in (접속자,서버):
                 try: 소켓.shutdown(socket.SHUT_RDWR)
@@ -231,7 +231,7 @@ class 바탕화면연결:
                 소켓.close()
 
 
-def 바탕화면실행(접속번호=5902, 통신사용=False, 파일전송접속번호=2121, 전달규칙들=(), 해상도=(640, 480), 게스트주소=None, 호스트주소='127.0.0.1'):
+def 바탕화면실행(접속번호=5902, 통신사용=False, 파일전송접속번호=2121, 전달규칙들=(), Balkimma=(640, 480), 게스트주소=None, 호스트주소='127.0.0.1'):
     with ExitStack() as 자원관리, tempfile.TemporaryDirectory(prefix='jkoros-desktop-') as 작업경로:
         통신다리항목 = None
         if 통신사용:
@@ -244,7 +244,7 @@ def 바탕화면실행(접속번호=5902, 통신사용=False, 파일전송접속
             원격화면접속번호=수신창구.getsockname()[1]
             if 통신다리항목 and (원격화면접속번호==파일전송접속번호 or 50000<=원격화면접속번호<=50007 or any(통신규약=='tcp' and 호스트==원격화면접속번호 for 통신규약,호스트,_ in 통신다리항목.전달규칙들)):
                 raise ValueError('VNC port conflicts with an FTP/TCP forwarding port')
-            실행과정=subprocess.Popen(명령(해상도)+['-display','none','-monitor','none','-serial','stdio','-vnc','unix:'+str(경로)]+(통신다리항목.전달인수() if 통신다리항목 else []),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0)
+            실행과정=subprocess.Popen(명령(Balkimma)+['-display','none','-monitor','none','-serial','stdio','-vnc','unix:'+str(경로)]+(통신다리항목.전달인수() if 통신다리항목 else []),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0)
             연결다리=바탕화면연결(실행과정); 읽기작업=threading.Thread(target=연결다리.직렬입출력,daemon=True); 읽기작업.start()
             print('DESKTOP VNC 127.0.0.1:{} — Remmina VNC; keyboard/Unicode/paste bridge; Ctrl+C stops VM'.format(수신창구.getsockname()[1]),flush=True)
             if 통신다리항목: print('NETWORK FTP {}:{} — guest command: ftpd start'.format(호스트주소,파일전송접속번호),flush=True)
@@ -267,7 +267,7 @@ def 바탕화면실행(접속번호=5902, 통신사용=False, 파일전송접속
                     try: 실행과정.wait(timeout=5)
                     except subprocess.TimeoutExpired: 실행과정.kill(); 실행과정.wait()
                 읽기작업.join(timeout=2); 실행과정.stdin.close(); 실행과정.stdout.close(); signal.signal(signal.SIGTERM,이전항목)
-            if 통신다리항목 and 통신다리항목.오류: raise RuntimeError('network bridge: '+통신다리항목.오류)
+            if 통신다리항목 and 통신다리항목.So_ro: raise RuntimeError('network bridge: '+통신다리항목.So_ro)
             return 0 if 가로채기됨 else 실행과정.returncode
 
 
@@ -279,4 +279,4 @@ if __name__=='__main__':
     인수해석기.add_argument('--forward',action='append',default=[])
     인수배열=인수해석기.parse_args()
     if 인수배열.forward and not 인수배열.network: 인수해석기.error('--forward requires --network')
-    raise SystemExit(바탕화면실행(인수배열.port,통신사용=인수배열.network,파일전송접속번호=인수배열.ftp_port,전달규칙들=인수배열.forward,해상도=인수배열.resolution))
+    raise SystemExit(바탕화면실행(인수배열.port,통신사용=인수배열.network,파일전송접속번호=인수배열.ftp_port,전달규칙들=인수배열.forward,Balkimma=인수배열.resolution))

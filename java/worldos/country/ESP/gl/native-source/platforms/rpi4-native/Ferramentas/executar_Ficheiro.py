@@ -30,7 +30,7 @@ def Executar_2():
     if Categoría_VALOR not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         analizador.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(argumento_MATRIZ.arguments) > 7 or any(len(cadea_datos.encode('utf-8')) > 255 or '\n' in cadea_datos or '\r' in cadea_datos for cadea_datos in argumento_MATRIZ.arguments):
-        analizador.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        analizador.error('인수는 máximo 7개, 각각 UTF-8 255바이트 이하입니다.')
     Opcións = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if argumento_MATRIZ.vnc: Opcións += ['-vnc', argumento_MATRIZ.vnc]
     Proceso = subprocess.Popen(Orde() + Opcións, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -40,8 +40,8 @@ def Executar_2():
         while 확인표시 not in 출력결과:
             if time.monotonic() > finalizar_DESPRAZAMENTO: raise RuntimeError('UART timeout: ' + 출력결과.decode('utf-8', 'replace'))
             for 누름값, _ in 준비선택기.select(0.1):
-                조각 = 누름값.fileobj.read(4096)
-                if 조각: 출력결과.extend(조각)
+                fragmento = 누름값.fileobj.read(4096)
+                if fragmento: 출력결과.extend(fragmento)
             if b'PANIC:' in 출력결과 or b'FAIL ' in 출력결과: raise RuntimeError(출력결과.decode('utf-8', 'replace'))
             if Proceso.poll() is not None: raise RuntimeError('QEMU exited: ' + 출력결과.decode('utf-8', 'replace'))
         return bytes(출력결과)
@@ -64,7 +64,7 @@ def Executar_2():
         Ficheiro_Lista = [(elemento_CONTAR, destino_datos) for elemento_CONTAR, destino_datos in Ficheiro_Lista if elemento_CONTAR != Nome] + [(Nome, datos)]
         for carga_nome, carga_datos in Ficheiro_Lista:
             if len(carga_datos) > 16384 or len(carga_nome.encode('utf-8')) > 63 or '\n' in carga_nome or '\r' in carga_nome:
-                raise ValueError('Anexar_introdución 파일의 Nome/Tamaño 제한 초과: ' + carga_nome)
+                raise ValueError('Anexar_introdución 파일의 Nome/Tamaño Límite 초과: ' + carga_nome)
             enviar('load ' + shlex.quote(carga_nome), b'hex> ')
             for 순번 in range(0, len(carga_datos), 64): enviar(carga_datos[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in enviar('.'): raise RuntimeError('upload failed: ' + carga_nome)

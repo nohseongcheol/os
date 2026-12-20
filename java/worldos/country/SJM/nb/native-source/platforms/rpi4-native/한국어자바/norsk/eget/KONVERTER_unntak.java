@@ -6,10 +6,10 @@ final class KONVERTER_unntak {
     private KONVERTER_unntak() {}
     public static I_U_unntak I_U(java.io.IOException feil) {
         if (feil instanceof I_U_unntak) return (I_U_unntak)feil;
-        if (feil instanceof java.net.SocketTimeoutException) return new vent_TIMEOUT_unntak("통신 대기시간을 넘었습니다.");
+        if (feil instanceof java.net.SocketTimeoutException) return new vent_TIMEOUT_unntak("kommunikasjon 대기시간을 넘었습니다.");
         if (feil instanceof java.net.UnknownHostException) return new e_post_Oppslag_unntak("주소를 확인할 nummer 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (feil instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 spalte_VERDI nummer 없습니다.");
-        if (feil instanceof java.net.SocketException) return new 통신예외("통신 Koble_til 작업 feil_VERDI: " + feil.getMessage());
+        if (feil instanceof java.net.SocketException) return new 통신예외("kommunikasjon Koble_til 작업 feil_VERDI: " + feil.getMessage());
         return new I_U_unntak("I_U 작업 feil_VERDI: " + feil.getMessage());
     }
     public static RuntimeException Utfør_kommando(RuntimeException feil) {

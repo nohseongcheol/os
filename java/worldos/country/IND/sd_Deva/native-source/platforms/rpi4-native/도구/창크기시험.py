@@ -73,14 +73,14 @@ def 창크기시험(너비, 높이, 결과경로):
                 assert 면적 == 너비*높이, 면적
                 return 그림
 
-    def 화소확인(좌표, 색):
+    def 화소확인(좌표, रंगु):
         마감 = time.monotonic()+10
         while True:
             그림 = 화상()
-            if 그림.getpixel(좌표) == 색: return 그림
-            if time.monotonic() > 마감: raise AssertionError((좌표, 그림.getpixel(좌표), 색))
+            if 그림.getpixel(좌표) == रंगु: return 그림
+            if time.monotonic() > 마감: raise AssertionError((좌표, 그림.getpixel(좌표), रंगु))
 
-    def 올리기(이름, 자료): 전송.storbinary('STOR '+이름, io.BytesIO(자료))
+    def 올리기(नालो, 자료): 전송.storbinary('STOR '+नालो, io.BytesIO(자료))
 
     try:
         기다리기(b'TERMINAL READY')
@@ -96,17 +96,17 @@ def 창크기시험(너비, 높이, 결과경로):
         원격.sendall(b'\0\0\0\0'+struct.pack('>BBBBHHHBBB3x', 32, 24, 0, 1, 255, 255, 255, 16, 8, 0))
         원격.sendall(struct.pack('>BBHii', 2, 0, 2, 0, -239))
         화소확인((너비-1, 높이-1), (24, 32, 48))
-        def 숨고르기(초=.25):
-            끝=time.monotonic()+초
+        def 숨고르기(सेकिंडु=.25):
+            끝=time.monotonic()+सेकिंडु
             while time.monotonic()<끝:
                 for 사건,_ in 선택기.select(.02):
                     자료=사건.fileobj.read(65536)
                     if 자료:기록.extend(자료)
         창=[12,48,568,360]
         def 크기확인():
-            열,행=(창[2]-24)//8,(창[3]-56)//16
+            स्तंभ,행=(창[2]-24)//8,(창[3]-56)//16
             글=셸('terminal size')
-            assert 'TERMINAL SIZE {}x{}\r\n'.format(열,행) in 글,글
+            assert 'TERMINAL SIZE {}x{}\r\n'.format(स्तंभ,행) in 글,글
             # 실제 창 테두리: 단지 크기 조회 값만 바뀐 것이 아닌지 확인한다.
             가리키기(너비-1,10,0);숨고르기()
             화소확인((창[0],창[1]),(32,80,144))

@@ -7,7 +7,7 @@ public final class 명령해석기 {
     static boolean 앞줄;
     static void 원바이트(int VALUE) { bwrdd.직렬쓰기(VALUE); }
     static int 줄읽기() { return llinell_Editor.Darllen(); }
-    static boolean 나누기(int Maint) {
+    static boolean rhannu(int Maint) {
         int safle = 0, 끝 = 0; tocyn_COUNT_3176ee99 = 0;
         while (safle < Maint) {
             while (safle < Maint && (llinell[safle] == 32 || llinell[safle] == 9)) safle++;
@@ -61,14 +61,14 @@ public final class 명령해석기 {
         int mesur = LLWYBR(1); if (mesur < 0) { Gwall(mesur); return; }
         Golygu_enw_hyd = hyd_VALUE[1];
         for (int Loop_INDEX = 0; Loop_INDEX < Golygu_enw_hyd; Loop_INDEX++) Golygu_enw[Loop_INDEX] = tocyn_VALUE_eb540501[시작점[1] + Loop_INDEX];
-        단말.Ysgrifennu("EDIT: Ffeil 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
+        단말.Ysgrifennu("EDIT: Ffeil 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(uchafswm 16384바이트)\n");
         int Maint = 0;
         while (true) {
-            단말.Ysgrifennu("edit> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Ysgrifennu("EDIT CANCELLED\n"); return; }
-            if (입력 == 1 && llinell[0] == '.') break;
-            if (입력 + 1 > 편집내용.length - Maint) { 단말.Ysgrifennu("EDIT CANCELLED: file too large\n"); return; }
-            for (int Loop_INDEX = 0; Loop_INDEX < 입력; Loop_INDEX++) 편집내용[Maint++] = llinell[Loop_INDEX];
+            단말.Ysgrifennu("edit> "); int mewnbwn = 줄읽기();
+            if (mewnbwn < 0) { 단말.Ysgrifennu("EDIT CANCELLED\n"); return; }
+            if (mewnbwn == 1 && llinell[0] == '.') break;
+            if (mewnbwn + 1 > 편집내용.length - Maint) { 단말.Ysgrifennu("EDIT CANCELLED: file too large\n"); return; }
+            for (int Loop_INDEX = 0; Loop_INDEX < mewnbwn; Loop_INDEX++) 편집내용[Maint++] = llinell[Loop_INDEX];
             편집내용[Maint++] = 10;
         }
         Cof_Ffeil.llwybr_START(Golygu_enw_hyd);
@@ -103,11 +103,11 @@ public final class 명령해석기 {
         단말.Ysgrifennu("LOAD: 두 자리씩 십육진수를 입력하세요. .은 보존, Ctrl-C는 취소합니다\n");
         int Maint = 0;
         while (true) {
-            단말.Ysgrifennu("hex> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Ysgrifennu("LOAD CANCELLED\n"); return; }
-            if (입력 == 1 && llinell[0] == '.') break;
+            단말.Ysgrifennu("hex> "); int mewnbwn = 줄읽기();
+            if (mewnbwn < 0) { 단말.Ysgrifennu("LOAD CANCELLED\n"); return; }
+            if (mewnbwn == 1 && llinell[0] == '.') break;
             int 앞 = -1;
-            for (int Loop_INDEX = 0; Loop_INDEX < 입력; Loop_INDEX++) {
+            for (int Loop_INDEX = 0; Loop_INDEX < mewnbwn; Loop_INDEX++) {
                 if (llinell[Loop_INDEX] == 32 || llinell[Loop_INDEX] == 9) continue;
                 int VALUE = hecs_VALUE(llinell[Loop_INDEX]);
                 if (VALUE < 0 || Maint >= 편집내용.length) { 단말.Ysgrifennu("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.Ysgrifennu("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.Ysgrifennu("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.Ysgrifennu("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.Ysgrifennu("모서리 + 왼쪽 버튼 llusgo_VALUE: Terfynell Maint newid_VALUE; terminal size: COLUMN_VALUE/ROW_VALUE\n");
+        단말.Ysgrifennu("모서리 + chwith 버튼 llusgo_VALUE: Terfynell Maint newid_VALUE; terminal size: COLUMN_VALUE/ROW_VALUE\n");
         단말.Ysgrifennu("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.Ysgrifennu("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.Ysgrifennu("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -280,14 +280,14 @@ public final class 명령해석기 {
         else if (같음(0, "env")) cragen_cystrawen.환경보기();
         else if (같음(0, "export") || 같음(0, "unset")) {
             if (tocyn_COUNT_3176ee99 == 1) cragen_cystrawen.환경보기();
-            for (int Loop_INDEX = 1; Loop_INDEX < tocyn_COUNT_3176ee99; Loop_INDEX++) { int 처리값 = cragen_cystrawen.환경설정(Loop_INDEX, 같음(0, "unset")); if (처리값 != 0) { mesur = 처리값; 단말.Ysgrifennu("Gorchymyn dosrannu_VALUE: 변수 이름이 잘못되었거나 예약된 이름이거나 환경 공간이 가득 찼습니다\n"); } }
+            for (int Loop_INDEX = 1; Loop_INDEX < tocyn_COUNT_3176ee99; Loop_INDEX++) { int 처리값 = cragen_cystrawen.환경설정(Loop_INDEX, 같음(0, "unset")); if (처리값 != 0) { mesur = 처리값; 단말.Ysgrifennu("Gorchymyn dosrannu_VALUE: Newidyn 이름이 잘못되었거나 예약된 이름이거나 amgylchedd 공간이 가득 찼습니다\n"); } }
         }
         else if (같음(0, "sh") || 같음(0, "source")) cragen_cystrawen.Gweithredu_ffeil();
         else if (같음(0, "true")) mesur = 0;
         else if (같음(0, "false")) mesur = 1;
         else if (같음(0, "history")) llinell_Editor.sioe_LOG();
         else if (같음(0, "exit")) {
-            if (cragen_cystrawen.깊이 > 0) { mesur = tocyn_COUNT_3176ee99 == 1 ? cragen_cystrawen.cyflwr_VALUE : cragen_Offer.digid_VALUE(1); if (mesur < 0 || mesur > 255) mesur = 2; cragen_cystrawen.sgript_gorffen = true; }
+            if (cragen_cystrawen.Dyfnder > 0) { mesur = tocyn_COUNT_3176ee99 == 1 ? cragen_cystrawen.cyflwr_VALUE : cragen_Offer.digid_VALUE(1); if (mesur < 0 || mesur > 255) mesur = 2; cragen_cystrawen.sgript_gorffen = true; }
             else if (bwrdd.Terfynell(2) != 0) Terfynell(true);
             else 단말.Ysgrifennu("Use Ctrl+A then X to stop QEMU.\n");
         }
@@ -295,7 +295,7 @@ public final class 명령해석기 {
         else if (같음(0, "load") || 같음(0, "hex")) 이진입출력(같음(0, "load"));
         else if (같음(0, "rm")) {
             if (tocyn_COUNT_3176ee99 < 2) { mesur = 2; 단말.Ysgrifennu("사용법: rm Ffeil...\n"); }
-            for (int Loop_INDEX = 1; Loop_INDEX < tocyn_COUNT_3176ee99; Loop_INDEX++) { int 처리값 = LLWYBR(Loop_INDEX); if (처리값 == 0) 처리값 = Cof_Ffeil.지우기(); if (처리값 < 0) Gwall(처리값); }
+            for (int Loop_INDEX = 1; Loop_INDEX < tocyn_COUNT_3176ee99; Loop_INDEX++) { int 처리값 = LLWYBR(Loop_INDEX); if (처리값 == 0) 처리값 = Cof_Ffeil.Dileu(); if (처리값 < 0) Gwall(처리값); }
         }
         else if (같음(0, "echo")) {
             int START_safle = 같음(1, "-n") ? 2 : 1;
@@ -317,7 +317,7 @@ public final class 명령해석기 {
         else if (같음(0, "gui") || 같음(0, "v")) { bwrdd.Terfynell(9); bwrdd_gwaith.Gweithredu_gorchymyn(); }
         else if (같음(0, "c")) cnewyllyn.씨시험();
         else if (같음(0, "tasks") || 같음(0, "t")) cnewyllyn.작업시험();
-        else if (같음(0, "g")) cnewyllyn.화면();
+        else if (같음(0, "g")) cnewyllyn.Sgrin();
         else if (같음(0, "selftest") || 같음(0, "u")) cnewyllyn.사용자시험();
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = bwrdd.rhedeg_defnyddiwr_Rhaglen(0); if (처리값 == 0) 단말.Ysgrifennu("ELF DEMO PASS\n"); else Gwall(처리값);
@@ -332,7 +332,7 @@ public final class 명령해석기 {
         else if (같음(0, "samples")) { bwndel.Paratoi(); 단말.Ysgrifennu("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
             int Iaith = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (tocyn_COUNT_3176ee99 != 2 || Iaith < 0) 단말.Ysgrifennu("example java|c|python: Allbwn, Ffeil, 네트워크, 그래픽, Java Swing ffenestr 예제\n");
+            if (tocyn_COUNT_3176ee99 != 2 || Iaith < 0) 단말.Ysgrifennu("example java|c|python: Allbwn, Ffeil, 네트워크, 그래픽, Java Swing ffenestr enghraifft\n");
             else { int 처리값 = 예제꾸러미.gosod_VALUE(Iaith); if (처리값 < 0) { Gwall(처리값); if (처리값 == -28) 단말.Ysgrifennu("RAM full: remove unused files, then retry example\n"); } else 단말.Ysgrifennu("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {

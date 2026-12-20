@@ -5,5 +5,5 @@ public final class Izlaz {
     private Izlaz() {}
     public static void Zapisuj(String Tekst) { System.out.print(Tekst); }
     public static void zapisivanje_red(String Tekst) { System.out.println(Tekst); }
-    public static void 수쓰기(int 수) { System.out.println(수); }
+    public static void 수쓰기(int broj) { System.out.println(broj); }
 }

@@ -11,29 +11,29 @@ import java.util.*;
 /** Local-language Java entry points into the real JDK/Linux implementation. */
 public final class SystemCalls {
     private SystemCalls() { }
-    public static RandomAccessFile open(String path, String mode) throws IOException {
-        return new RandomAccessFile(path, mode);
+    public static RandomAccessFile open(String راہ, String mode) throws IOException {
+        return new RandomAccessFile(راہ, mode);
     }
-    public static int read(RandomAccessFile file, byte[] data) throws IOException {
-        return file.read(data);
+    public static int read(RandomAccessFile فائل, byte[] کوائف) throws IOException {
+        return فائل.read(کوائف);
     }
-    public static void write(RandomAccessFile file, byte[] data) throws IOException {
-        file.write(data);
+    public static void لکھو(RandomAccessFile فائل, byte[] کوائف) throws IOException {
+        فائل.write(کوائف);
     }
-    public static void seek(RandomAccessFile file, long position) throws IOException {
-        file.seek(position);
+    public static void seek(RandomAccessFile فائل, long position) throws IOException {
+        فائل.seek(position);
     }
-    public static void sync(RandomAccessFile file) throws IOException {
-        file.getFD().sync();
+    public static void sync(RandomAccessFile فائل) throws IOException {
+        فائل.getFD().sync();
     }
-    public static void close(RandomAccessFile file) throws IOException {
-        file.close();
+    public static void بند_کرو(RandomAccessFile فائل) throws IOException {
+        فائل.close();
     }
-    public static void remove(String path) throws IOException {
-        Files.delete(Paths.get(path));
+    public static void remove(String راہ) throws IOException {
+        Files.delete(Paths.get(راہ));
     }
-    public static long size(String path) throws IOException {
-        return Files.size(Paths.get(path));
+    public static long size(String راہ) throws IOException {
+        return Files.size(Paths.get(راہ));
     }
     public static Socket connect(String address, int port) throws IOException {
         return new Socket(address, port);
@@ -46,7 +46,7 @@ public final class SystemCalls {
         thread.start();
         return thread;
     }
-    public static Process execute(List<String> command) throws IOException {
-        return new ProcessBuilder(command).start();
+    public static Process execute(List<String> حکم) throws IOException {
+        return new ProcessBuilder(حکم).start();
     }
 }

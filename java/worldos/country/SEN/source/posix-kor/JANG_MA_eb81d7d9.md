@@ -59,7 +59,7 @@ int main(int 인수개수, char **Tegtal_lim) {
 | kilip | 구현 | 현재 제한 |
 |---|---|---|
 | bara_denc | open/creat/read/write/close/lseek/unlink/ftruncate/fstat/fsync | 루트의 단일 tur_253d1510, ASCII 63바이트, 8개 bara_denc, 파일당 16KiB |
-| 서술자 | dup/dup2, F_DUPFD/F_DUPFD_CLOEXEC/F_GETFD/F_SETFD/F_GETFL/F_SETFL | yokkute_xëyma 하나, 최대 32개; 잠금·exec 미구현 |
+| 서술자 | dup/dup2, F_DUPFD/F_DUPFD_CLOEXEC/F_GETFD/F_SETFD/F_GETFL/F_SETFL | yokkute_xëyma been, 최대 32개; 잠금·exec 미구현 |
 | D_G Jekkal_yi | O_RDONLY/O_WRONLY/O_RDWR/O_CREAT/O_EXCL/O_TRUNC/O_APPEND/O_NONBLOCK/O_CLOEXEC | 그 밖의 비트는 ENOTSUP; liteew_mbir kiy_jariñoo_internet·그룹 jot_dugal_xabaar sañ_sañ_xëyma 검사는 없음 |
 | 표준 단말 | 0 읽기, 1·2 biir, okte_xëyma sa_xëyma 입력 | 터미널 soppi_xëyma·termios·시그널 없음, 한글 mbindin_xëyma/입력기 없음 |
 | UDP | socket/bind/sendto/recvfrom/getsockname, SO_RCVTIMEO | IPv4 UDP만, 묶인 종단점 4개, 전문당 1,024바이트, 수신 대기 Jekkal_yi 최대 2초 |
@@ -68,13 +68,13 @@ int main(int 인수개수, char **Tegtal_lim) {
 | Store_xëyma | JKSTORE1 전용 IDE Store_xëyma, 두 보존본과 검사합 | FAT/ext barabu_boolebdenc_yu_ñu_bennal·디렉터리·하드 링크·심볼릭 링크 없음 |
 | 게스트 Java | FileInputStream(String).read()/close(), FileOutputStream(String[, boolean]).write(int)/close() | TABLO_xëyma D_G·일반 java.io·예외 yokkute_xëyma_dugal_xabaar 없음 |
 
-`dup`으로 복제한 서술자는 bara_denc 위치와 이어쓰기 설정을 공유한다. `FD_CLOEXEC`는 서술자마다 저장한다. `unlink`는 이름만 제거하며, 열린 파일의 내용은 마지막 참조가 닫힐 때까지 접근할 수 있다. 빈 위치를 건너뛰어 쓰거나 길이를 늘린 영역은 0으로 읽힌다. 파일서술자 부족으로 실패한 `open`은 파일을 생성하거나 비우지 않는다. C 호출 실패는 `-1`과 `errno`, 내부 xoox_xëyma 호출은 음수 njumte 번호를 반환한다.
+`dup`으로 복제한 서술자는 bara_denc 위치와 이어쓰기 설정을 공유한다. `FD_CLOEXEC`는 서술자마다 저장한다. `unlink`는 이름만 제거하며, 열린 파일의 내용은 마지막 참조가 닫힐 때까지 접근할 lim 있다. 빈 위치를 건너뛰어 쓰거나 길이를 늘린 영역은 0으로 읽힌다. 파일서술자 부족으로 실패한 `open`은 파일을 생성하거나 비우지 않는다. C 호출 실패는 `-1`과 `errno`, 내부 xoox_xëyma 호출은 음수 njumte 번호를 반환한다.
 
-`fstat`는 이 프로젝트 전용 48바이트 구조체에 종류·tolluwaay·링크 수·허가 bit_xëyma 등을 반환한다. POSIX의 전체 시간 속성은 아직 제공하지 않는다. 다른 운영체제의 `struct stat` 또는 Linux 바이너리 ABI와 호환되지 않는다. `O_CLOEXEC`는 기록할 수 있지만 현재 exec 기능은 없다. 성공하는 liëey_xëyma 이름만으로 전체 POSIX 의미가 구현되었다고 간주하면 안 된다.
+`fstat`는 이 프로젝트 전용 48바이트 구조체에 종류·tolluwaay·링크 lim·허가 bit_xëyma 등을 반환한다. POSIX의 전체 시간 속성은 아직 제공하지 않는다. 다른 운영체제의 `struct stat` 또는 Linux 바이너리 ABI와 호환되지 않는다. `O_CLOEXEC`는 기록할 lim 있지만 현재 exec 기능은 없다. 성공하는 liëey_xëyma 이름만으로 전체 POSIX 의미가 구현되었다고 간주하면 안 된다.
 
 UDP는 QEMU RTL8139의 liteew_mbir dalal 왕복을 지원한다. 짧은 수신 버퍼에는 앞부분을 복사하고 나머지 전문을 버린다. 빈 전문도 송수신한다. `SO_RCVTIMEO` 또는 비차단 수신의 mbir 없음은 `EAGAIN`이다. TCP를 요청하면 `EPROTONOSUPPORT`를 반환한다. 루프백·브로드캐스트·멀티캐스트·연결형 소켓·listen/accept는 아직 없다. 기존 AOT Java UDP 손잡이는 이 POSIX 서술자와 별개이므로 서로 섞어 닫지 않는다.
 
-모든 kiy_jariñoo_internet 프로그램에는 기존 약 3초 def_ndigel 상한이 적용된다. `errno`는 현재 단일 yokkute_xëyma·단일 스레드 변수다. JDK 전체, Swing/AWT/JavaFX, TCP/DNS/HTTP/TLS, 스레드·GC·JIT·동적 연결은 아직 구현하지 않았다. 전체 Java SE def_ndigel 환경을 만들려면 해당 xoox_xëyma 기반과 런타임 이식을 계속 진행하거나 별도 Linux 기반 def_ndigel 방식을 결정해야 한다.
+모든 kiy_jariñoo_internet 프로그램에는 기존 약 3초 def_ndigel 상한이 적용된다. `errno`는 현재 단일 yokkute_xëyma·단일 스레드 변수다. JDK 전체, Swing/AWT/JavaFX, TCP/DNS/HTTP/TLS, 스레드·GC·JIT·동적 연결은 아직 구현하지 않았다. 전체 Java SE def_ndigel 환경을 만들려면 해당 xoox_xëyma 기반과 런타임 이식을 Wéyal 진행하거나 별도 Linux 기반 def_ndigel 방식을 결정해야 한다.
 
 ## Store_xëyma 형식과 wéral
 

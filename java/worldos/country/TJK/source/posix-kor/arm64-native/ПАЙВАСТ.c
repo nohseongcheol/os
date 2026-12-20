@@ -11,74 +11,74 @@ extern int32_t jfs_unlink(void);
 extern int32_t jfs_truncate(int32_t, int32_t);
 extern int32_t jfs_size(int32_t);
 
-static int result(int value) {
-    if (value < 0) { 오류번호 = -value; return -1; }
-    return value;
+static int result(int қимат) {
+    if (қимат < 0) { 오류번호 = -қимат; return -1; }
+    return қимат;
 }
-static int path_set(const char *path) {
-    if (!path) return result(-14);
-    size_t length = 0;
-    while (length < 64 && path[length]) length++;
-    if (result(jfs_path_start((int32_t)length)) < 0) return -1;
-    for (size_t i = 0; i < length; i++)
-        if (result(jfs_path_byte(i, (unsigned char)path[i])) < 0) return -1;
+static int path_set(const char *масир) {
+    if (!масир) return result(-14);
+    size_t дарозӣ_қимат = 0;
+    while (дарозӣ_қимат < 64 && масир[дарозӣ_қимат]) дарозӣ_қимат++;
+    if (result(jfs_path_start((int32_t)дарозӣ_қимат)) < 0) return -1;
+    for (size_t зернигошт_қимат = 0; зернигошт_қимат < дарозӣ_қимат; зернигошт_қимат++)
+        if (result(jfs_path_byte(зернигошт_қимат, (unsigned char)масир[зернигошт_қимат])) < 0) return -1;
     return 0;
 }
-int pk_open(const char *path, int flags, ...) {
+int кушодан_файл(const char *масир, int кушодан_Танзимот, ...) {
     // 현재 파일에는 иҷозаҳо 메타데이터가 없다. 가변 mode 인수는 저장하지 않는다.
-    if (path_set(path) < 0) return -1;
-    return result(jfs_open(flags));
+    if (path_set(масир) < 0) return -1;
+    return result(jfs_open(кушодан_Танзимот));
 }
-입출력결과형 pk_read(int fd, void *buffer, size_t count) {
+입출력결과형 파일자료읽기(int fd, void *иттилоот, size_t count) {
     if (count > INTPTR_MAX) return result(-22);
-    if (!buffer && count) return result(-14);
+    if (!иттилоот && count) return result(-14);
     if (!count) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
-    unsigned char *p = buffer;
+    unsigned char *p = иттилоот;
     size_t done = 0;
     while (done < count) {
-        int value = jfs_read(fd);
-        if (value < 0) return done ? (입출력결과형)done : result(value);
-        if (value == 256) break;
-        p[done++] = value;
+        int қимат = jfs_read(fd);
+        if (қимат < 0) return done ? (입출력결과형)done : result(қимат);
+        if (қимат == 256) break;
+        p[done++] = қимат;
     }
     return done;
 }
-입출력결과형 pk_write(int fd, const void *buffer, size_t count) {
+입출력결과형 навиштан_файл_иттилоот(int fd, const void *иттилоот, size_t count) {
     if (count > INTPTR_MAX) return result(-22);
-    if (!buffer && count) return result(-14);
+    if (!иттилоот && count) return result(-14);
     if (!count) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
-    const unsigned char *p = buffer;
+    const unsigned char *p = иттилоот;
     size_t done = 0;
     while (done < count) {
-        int value = jfs_write(fd, p[done]);
-        if (value < 0) return done ? (입출력결과형)done : result(value);
+        int қимат = jfs_write(fd, p[done]);
+        if (қимат < 0) return done ? (입출력결과형)done : result(қимат);
         done++;
     }
     return done;
 }
-int pk_close(int fd) { return result(jfs_close(fd)); }
-файл_Интиқолшавӣ_навъ pk_lseek(int fd, файл_Интиқолшавӣ_навъ offset, int origin) {
-    if (offset < -16384 || offset > 16384) return result(-22);
-    return result(jfs_seek(fd, (int32_t)offset, origin));
+int пӯшидан_файл(int fd) { return result(jfs_close(fd)); }
+файл_Интиқолшавӣ_навъ ҷустан_файл(int fd, файл_Интиқолшавӣ_навъ Интиқолшавӣ_қимат, int origin) {
+    if (Интиқолшавӣ_қимат < -16384 || Интиқолшавӣ_қимат > 16384) return result(-22);
+    return result(jfs_seek(fd, (int32_t)Интиқолшавӣ_қимат, origin));
 }
-int pk_unlink(const char *path) { return path_set(path) < 0 ? -1 : result(jfs_unlink()); }
-int pk_ftruncate(int fd, файл_Интиқолшавӣ_навъ size) {
-    if (size < 0 || size > 16384) return result(-22);
-    return result(jfs_truncate(fd, (int32_t)size));
+int тоза_кардан_файл_ворида_ном(const char *масир) { return path_set(масир) < 0 ? -1 : result(jfs_unlink()); }
+int маҷмуъ_файл_дарозӣ(int fd, файл_Интиқолшавӣ_навъ андоза_кардан) {
+    if (андоза_кардан < 0 || андоза_кардан > 16384) return result(-22);
+    return result(jfs_truncate(fd, (int32_t)андоза_кардан));
 }
-int pk_fsync(int fd) {
+int 파일저장확정(int fd) {
     if (result(jfs_size(fd)) < 0) return -1;
-    return result(-38); // ENOSYS: RAM 내용이 디스크에 저장되었다고 거짓 응답하지 않는다.
+    return result(-38); // ENOSYS: RAM 내용이 디스크에 저장되었다고 ҚАЛБАКӢ 응답하지 않는다.
 }
-int pk_size(int fd) { return result(jfs_size(fd)); }
+int файл_андоза_кардан(int fd) { return result(jfs_size(fd)); }
 
 /* Файл 함수도 독립된 한국어 функсия_қимат 심볼로 제공한다. */
-int кушодан_файл(const char *масир,int сабк_ҳолат,...) { return pk_open(масир,сабк_ҳолат); }
-입출력결과형 파일자료읽기(int Файл,void *иттилоот,size_t 개수) { return pk_read(Файл,иттилоот,개수); }
-입출력결과형 навиштан_файл_иттилоот(int Файл,const void *иттилоот,size_t 개수) { return pk_write(Файл,иттилоот,개수); }
-int пӯшидан_файл(int Файл) { return pk_close(Файл); }
-файл_Интиқолшавӣ_навъ ҷустан_файл(int Файл,файл_Интиқолшавӣ_навъ 거리,int 기준) { return pk_lseek(Файл,거리,기준); }
-int тоза_кардан_файл_ворида_ном(const char *масир) { return pk_unlink(масир); }
-int маҷмуъ_файл_дарозӣ(int Файл,файл_Интиқолшавӣ_навъ андоза_кардан) { return pk_ftruncate(Файл,андоза_кардан); }
-int 파일저장확정(int Файл) { return pk_fsync(Файл); }
-int файл_андоза_кардан(int Файл) { return pk_size(Файл); }
+int pk_open(const char *масир,int сабк_ҳолат,...) { return кушодан_файл(масир,сабк_ҳолат); }
+입출력결과형 pk_read(int Файл,void *иттилоот,size_t 개수) { return 파일자료읽기(Файл,иттилоот,개수); }
+입출력결과형 pk_write(int Файл,const void *иттилоот,size_t 개수) { return навиштан_файл_иттилоот(Файл,иттилоот,개수); }
+int pk_close(int Файл) { return пӯшидан_файл(Файл); }
+файл_Интиқолшавӣ_навъ pk_lseek(int Файл,файл_Интиқолшавӣ_навъ масофа,int 기준) { return ҷустан_файл(Файл,масофа,기준); }
+int pk_unlink(const char *масир) { return тоза_кардан_файл_ворида_ном(масир); }
+int pk_ftruncate(int Файл,файл_Интиқолшавӣ_навъ андоза_кардан) { return маҷмуъ_файл_дарозӣ(Файл,андоза_кардан); }
+int pk_fsync(int Файл) { return 파일저장확정(Файл); }
+int pk_size(int Файл) { return файл_андоза_кардан(Файл); }

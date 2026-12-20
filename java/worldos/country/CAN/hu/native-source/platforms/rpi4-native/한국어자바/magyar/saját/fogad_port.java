@@ -20,8 +20,8 @@ public final class fogad_port {
         catch (RuntimeException HIBA) { throw konvertál_kivétel.végrehajt_parancs(HIBA); }
     }
     public int portszám() { return Standard_port.getLocalPort(); }
-    public void IDŐTÚLLÉPÉS(int 밀리초) throws I_O_kivétel {
-        try { Standard_port.setSoTimeout(밀리초);
+    public void IDŐTÚLLÉPÉS(int ezredmásodperc) throws I_O_kivétel {
+        try { Standard_port.setSoTimeout(ezredmásodperc);
         } catch (java.io.IOException HIBA) { throw konvertál_kivétel.I_O(HIBA); }
         catch (RuntimeException HIBA) { throw konvertál_kivétel.végrehajt_parancs(HIBA); }
     }

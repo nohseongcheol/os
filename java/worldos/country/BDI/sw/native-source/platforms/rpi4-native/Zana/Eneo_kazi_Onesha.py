@@ -129,14 +129,14 @@ class UNGANISHA_Eneo_kazi:
             seva_thamani.connect(str(njia))
             # 초기 협상은 순서대로 끝낸다. 이후 출력 가닥만 클라이언트에 쓴다.
             teja.sendall(정확한값(seva_thamani,12))
-            판번호=정확한값(teja,12)
-            if 판번호 not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
-            seva_thamani.sendall(판번호)
+            Toleo=정확한값(teja,12)
+            if Toleo not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
+            seva_thamani.sendall(Toleo)
             개수=정확한값(seva_thamani,1);teja.sendall(개수+정확한값(seva_thamani,개수[0]))
             Usalama=정확한값(teja,1)
             if Usalama!=b'\x01': raise ValueError('unexpected security type')
             seva_thamani.sendall(Usalama)
-            if 판번호==b'RFB 003.008\n':teja.sendall(정확한값(seva_thamani,4))
+            if Toleo==b'RFB 003.008\n':teja.sendall(정확한값(seva_thamani,4))
             seva_thamani.sendall(정확한값(teja,1))
             초기값=정확한값(seva_thamani,24)
             teja.sendall(초기값+정확한값(seva_thamani,struct.unpack('>I',초기값[20:])[0]))
@@ -153,10 +153,10 @@ class UNGANISHA_Eneo_kazi:
                             if fiche_thamani:teja.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             teja.sendall(bytes([kategoria_thamani])+머리)
                             for _ in range(항목수):
-                                사각형=정확한값(seva_thamani,12);가로,세로,폭,높이,usimbaji_thamani=struct.unpack('>HHHHi',사각형)
+                                mstatili=정확한값(seva_thamani,12);가로,세로,폭,Urefu,usimbaji_thamani=struct.unpack('>HHHHi',mstatili)
                                 if usimbaji_thamani!=0:raise ValueError('unexpected framebuffer encoding: '+str(usimbaji_thamani))
-                                teja.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                teja.sendall(mstatili)
+                                남음=폭*Urefu*화소바이트
                                 while 남음:
                                     data=정확한값(seva_thamani,min(남음,65536));teja.sendall(data);남음-=len(data)
                         elif kategoria_thamani==1:

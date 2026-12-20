@@ -30,7 +30,7 @@ def Køyr_2():
     if kategori_VALUE not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         인수해석기.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(argument_ARRAY.arguments) > 7 or any(len(streng_data.encode('utf-8')) > 255 or '\n' in streng_data or '\r' in streng_data for streng_data in argument_ARRAY.arguments):
-        인수해석기.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        인수해석기.error('인수는 maksimum 7개, 각각 UTF-8 255바이트 이하입니다.')
     Alternativ = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if argument_ARRAY.vnc: Alternativ += ['-vnc', argument_ARRAY.vnc]
     Prosess = subprocess.Popen(Kommando() + Alternativ, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -64,7 +64,7 @@ def Køyr_2():
         fil_Liste = [(vare_COUNT, mål_data) for vare_COUNT, mål_data in fil_Liste if vare_COUNT != Namn] + [(Namn, data)]
         for Upload_namn, Upload_data in fil_Liste:
             if len(Upload_data) > 16384 or len(Upload_namn.encode('utf-8')) > 63 or '\n' in Upload_namn or '\r' in Upload_namn:
-                raise ValueError('추가 파일의 Namn/Storleik 제한 초과: ' + Upload_namn)
+                raise ValueError('추가 파일의 Namn/Storleik Avgrensing 초과: ' + Upload_namn)
             sende('load ' + shlex.quote(Upload_namn), b'hex> ')
             for 순번 in range(0, len(Upload_data), 64): sende(Upload_data[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in sende('.'): raise RuntimeError('upload failed: ' + Upload_namn)

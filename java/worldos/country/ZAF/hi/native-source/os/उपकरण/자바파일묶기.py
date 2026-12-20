@@ -26,8 +26,8 @@ def बाइंड_करें_एंडपॉइंट(항목들):
         raise ValueError('RAM file limit: 8 files including the default Hello.java')
     परिणाम = bytearray(struct.pack('<4sI', b'JKJF', len(파일들)))
     परिणाम.extend(bytes(72 * len(파일들)))
-    for 수, (नाम, आँकड़े) in enumerate(파일들):
-        struct.pack_into('<64sII', परिणाम, 8 + 수 * 72, नाम, len(परिणाम), len(आँकड़े))
+    for संख्या, (नाम, आँकड़े) in enumerate(파일들):
+        struct.pack_into('<64sII', परिणाम, 8 + संख्या * 72, नाम, len(परिणाम), len(आँकड़े))
         परिणाम.extend(आँकड़े)
     return bytes(परिणाम)
 

@@ -20,11 +20,11 @@ class 자료읽기:
         자신.자료 = 자료
         자신.위치 = 0
 
-    def 읽기(자신, 길이):
-        if 길이 < 0 or 자신.위치 + 길이 > len(자신.자료):
+    def 읽기(자신, Pukukue):
+        if Pukukue < 0 or 자신.위치 + Pukukue > len(자신.자료):
             raise 컴파일오류('잘린 클래스 또는 명령 자료')
-        결과 = 자신.자료[자신.위치:자신.위치 + 길이]
-        자신.위치 += 길이
+        결과 = 자신.자료[자신.위치:자신.위치 + Pukukue]
+        자신.위치 += Pukukue
         return 결과
 
     def 수(자신, 형식):
@@ -78,7 +78,7 @@ class 클래스:
 
     def 문자(자신, 번호):
         if 자신.상수[번호][0] != 1:
-            raise 컴파일오류('문자열 상수 형식 오류')
+            raise 컴파일오류('문자열 상수 형식 Jejavy')
         return 자신.상수[번호][1]
 
     def 클래스명(자신, 번호):
@@ -125,7 +125,7 @@ def 함수형식(서술):
     인수 = 형식읽기(인수)
     반환형 = 형식읽기(반환)
     if 'V' in 인수 or len(반환형) != 1:
-        raise 컴파일오류('함수 서술 형식 오류: ' + 서술)
+        raise 컴파일오류('함수 서술 형식 Jejavy: ' + 서술)
     return 인수, 반환
 
 
@@ -159,8 +159,8 @@ def 실행(인수=None):
         try:
             build(인자.sources[0], 인자.output, 인자.java_home, 인자.jobs, 인자.openjdk_target,
                   인자.sysroot, None if 인자.cc == 'cc' else 인자.cc, 인자.cxx, 인자.configure_arg)
-        except BuildError as 오류:
-            raise 컴파일오류(str(오류))
+        except BuildError as Jejavy:
+            raise 컴파일오류(str(Jejavy))
         return
     if not 인자.entry:
         해석기.error('--entry is required for this target')
@@ -183,6 +183,6 @@ def 실행(인수=None):
 if __name__ == '__main__':
     try:
         실행()
-    except (컴파일오류, OSError, ValueError, subprocess.CalledProcessError) as 오류:
-        print('컴파일 오류: ' + str(오류), file=sys.stderr)
+    except (컴파일오류, OSError, ValueError, subprocess.CalledProcessError) as Jejavy:
+        print('컴파일 Jejavy: ' + str(Jejavy), file=sys.stderr)
         sys.exit(1)

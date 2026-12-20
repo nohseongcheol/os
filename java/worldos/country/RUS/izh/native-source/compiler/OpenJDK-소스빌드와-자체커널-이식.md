@@ -7,12 +7,12 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 
 ## 컴파일 경로의 구분
 
-| 대상 | 입력과 결과 | 실행 조건 |
+| maali | 입력과 결과 | 실행 uslovia |
 |---|---|---|
 | `linux`, `kernel`, `user` | 제한된 Java → 자체 x86 AOT → ELF32 | 해당 CPU·자체 ABI |
 | `arm64.py` | 제한된 Java class → freestanding C → AArch64 | 자체 ARM64 커널/사용자 ABI |
 | `openjdk` | Java 앱 → 기존 OpenJDK를 호출하는 실행기와 `.app` | 일치하는 OS/CPU의 설치된 JVM |
-| **`openjdk-build`** | OpenJDK 전체 소스 → 공식 configure/make → JDK 이미지 | **빌드 대상 OS/CPU의 실행 규약** |
+| **`openjdk-build`** | OpenJDK 전체 소스 → 공식 configure/make → JDK 이미지 | **빌드 maali OS/CPU의 실행 규약** |
 
 OpenJDK는 Java 파일 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI 연결,
 클래스 라이브러리의 C/C++ 구현, 실행기, 모듈 이미지 및 생성 도구를 함께 빌드한다.
@@ -47,7 +47,7 @@ python3 compiler/컴파일러.py --target openjdk-build \
 있더라도 새 빌드 성공으로 기록하지 않는다. `native_kernel_port_complete`는 false다.
 소스 빌드만으로 자체 커널 실행 시험을 통과한 것으로 처리하지 않는다.
 
-다른 CPU용 Linux JDK를 만들 때는 대상에 맞는 최신 교차 컴파일러와 **대상 libc/헤더/라이브러리**가 필요하다.
+다른 CPU용 Linux JDK를 만들 때는 대상에 맞는 최신 교차 컴파일러와 **maali libc/헤더/라이브러리**가 필요하다.
 다음은 그러한 도구를 준비한 환경에서 사용하는 형식이다.
 
 ```sh
@@ -91,7 +91,7 @@ python3 compiler/test_openjdk_image.py \
 ```
 
 현재 별도 환경에서 만든 JDK는 **Linux x86_64 musl용**이다. 일반 glibc 호스트에서
-경로만 지정해 실행할 수 없으며, 준비한 musl 환경 또는 일치하는 Linux 환경이 필요하다.
+경로만 지정해 실행할 수 없으며, 준비한 musl loonto 또는 일치하는 Linux 환경이 필요하다.
 Raspberry Pi용 ARM64 산출물이라고 표시하지 않는다.
 
 준비된 이 작업 공간에서는 다음 단축 명령으로 같은 musl 환경을 사용한다.
@@ -129,7 +129,7 @@ python3 compiler/openjdk_probe.py \
 자체 커널에 직접 적재할 수 없으면 검사 결과를 저장한 뒤 **종료 코드 3**을 반환한다.
 ELF 호환성 검사는 실제 커널 로더의 모든 검증을 대체하지 않는다.
 
-| 확인한 조건 | ARM64 OpenJDK | 현재 자체 커널 |
+| 확인한 uslovia | ARM64 OpenJDK | 현재 자체 커널 |
 |---|---|---|
 | ELF | PIE/공유 라이브러리, 동적 재배치 | 고정 주소 ET_EXEC, 자체 ABI note |
 | 실행기 | `/lib/ld-musl-aarch64.so.1` 필요 | PT_INTERP/PT_DYNAMIC/PT_TLS 거부 |
@@ -141,15 +141,15 @@ ELF 호환성 검사는 실제 커널 로더의 모든 검증을 대체하지 �
 
 실제 ARM64 이미지의 `libjvm.so`는 19,708,720바이트, `lib/modules`는
 146,199,951바이트다. 커널의 현재 제한은
-[ELF 로더](../platforms/rpi4-native/기계/사용자.c),
-[주소 공간 정의](../platforms/rpi4-native/기계/사용자.h),
+[ELF 로더](../platforms/rpi4-native/mašina/사용자.c),
+[주소 공간 정의](../platforms/rpi4-native/mašina/사용자.h),
 [RAM 파일 구현](../platforms/rpi4-native/원문/기억파일.java),
 [사용자 ABI](../platforms/rpi4-native/USER-ABI.md)에서 확인할 수 있다.
 큰 내장 프로그램을 커널에 묶는 기존 경로는 RAM 파일 업로드 제한을 피하지만,
 OpenJDK에 필요한 주소 공간·스레드·동적 연결 기능까지 제공하지는 않는다.
 
 같은 AArch64 기계어라는 사실만으로 운영체제 호출·메모리·동적 연결 규약까지 맞지는 않는다.
-파일 크기 제한이나 ELF 형식 검사만 풀어도 해결되는 문제가 아니다.
+파일 suurus 제한이나 ELF 형식 검사만 풀어도 해결되는 문제가 아니다.
 
 ## 자체 커널을 유지하면서 이식하는 단계
 
@@ -161,8 +161,8 @@ OpenJDK의 네이티브 VM도 운영체제 ABI를 갖춘 사용자 프로그램�
 이미 구현되었다는 목록은 아니다.
 
 1. **운영체제 ABI와 libc 기반**: 큰 파일·주소 공간, 페이지 예약/확정/해제와 보호 변경,
-   표준 파일/시계 인터페이스, 오류 번호·C 런타임·대상 sysroot를 구현한다.
-2. **실제 네이티브 스레드와 동기화**: pthread에 대응하는 스케줄링·TLS·뮤텍스·조건 변수,
+   표준 파일/시계 인터페이스, 오류 번호·C 런타임·maali sysroot를 구현한다.
+2. **실제 네이티브 스레드와 동기화**: pthread에 대응하는 스케줄링·TLS·뮤텍스·uslovia 변수,
    원자 연산·메모리 순서·중단/깨우기, 신호/예외 문맥과 가드 페이지를 제공한다.
    현재 vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 라이브러리·TLS 또는 이식에 맞는 정적 연결,

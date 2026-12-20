@@ -8,16 +8,16 @@ public final class tastiera {
     static String scorrere_VALORE = "\0\0" + "!@#$%^&*()_+\b\tQWERTYUIOP{}\n\0ASDFGHJKL:\"~\0|ZXCVBNM<>?\0*\0 ";
 
     static int Lettura() {
-        int Stato_VALORE = cellulare_VALORE.입출력바이트읽기(0x64);
+        int Stato_VALORE = cellulare_VALORE.leggiByteDiIO(0x64);
         if ((Stato_VALORE & 1) == 0) return -1;
-        int VALORE = cellulare_VALORE.입출력바이트읽기(0x60);
+        int VALORE = cellulare_VALORE.leggiByteDiIO(0x60);
         if ((Stato_VALORE & 0x20) != 0) return -1;
         if (VALORE == 0xe0 || VALORE == 0xe1) { estensione_VALORE = true; return -1; }
         if (estensione_VALORE) { estensione_VALORE = false; return -1; }
         if (VALORE == 42 || VALORE == 170) { scorrere_SINISTRA = VALORE == 42; return -1; }
         if (VALORE == 54 || VALORE == 182) { scorrere_DESTRA = VALORE == 54; return -1; }
         if (VALORE >= valore_predefinito.length()) return -1;
-        int 문자 = (scorrere_SINISTRA || scorrere_DESTRA) ? scorrere_VALORE.charAt(VALORE) : valore_predefinito.charAt(VALORE);
-        return 문자 == 0 ? -1 : 문자;
+        int Caratteri = (scorrere_SINISTRA || scorrere_DESTRA) ? scorrere_VALORE.charAt(VALORE) : valore_predefinito.charAt(VALORE);
+        return Caratteri == 0 ? -1 : Caratteri;
     }
 }

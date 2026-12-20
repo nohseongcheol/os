@@ -30,7 +30,7 @@ def Keyra_2():
     if tegund_VALUE not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         þáttari.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(frumbreyta_ARRAY.arguments) > 7 or any(len(strengur_gögn.encode('utf-8')) > 255 or '\n' in strengur_gögn or '\r' in strengur_gögn for strengur_gögn in frumbreyta_ARRAY.arguments):
-        þáttari.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        þáttari.error('인수는 Hámark 7개, 각각 UTF-8 255바이트 이하입니다.')
     valkostir = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if frumbreyta_ARRAY.vnc: valkostir += ['-vnc', frumbreyta_ARRAY.vnc]
     Ferli = subprocess.Popen(Skipun() + valkostir, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -64,7 +64,7 @@ def Keyra_2():
         skrá_Listi = [(vara_COUNT, endastaður_gögn) for vara_COUNT, endastaður_gögn in skrá_Listi if vara_COUNT != Heiti] + [(Heiti, gögn)]
         for hlaða_upp_heiti, hlaða_upp_gögn in skrá_Listi:
             if len(hlaða_upp_gögn) > 16384 or len(hlaða_upp_heiti.encode('utf-8')) > 63 or '\n' in hlaða_upp_heiti or '\r' in hlaða_upp_heiti:
-                raise ValueError('추가 파일의 Heiti/Stærð 제한 초과: ' + hlaða_upp_heiti)
+                raise ValueError('추가 파일의 Heiti/Stærð Takmörk 초과: ' + hlaða_upp_heiti)
             senda('load ' + shlex.quote(hlaða_upp_heiti), b'hex> ')
             for 순번 in range(0, len(hlaða_upp_gögn), 64): senda(hlaða_upp_gögn[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in senda('.'): raise RuntimeError('upload failed: ' + hlaða_upp_heiti)

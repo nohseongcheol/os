@@ -9,9 +9,9 @@ public final class فایل {
         try {
         FileInputStream Stream_نرخ = new FileInputStream(ناو);
         try {
-            byte[] 임시 = new byte[16384]; int 수 = 0, نرخ;
-            while ((نرخ = Stream_نرخ.read()) != -1) { if (수 == 임시.length) throw new 입출력예외("فایل گۆڕینی_ئەندازە 제한"); 임시[수++] = (byte)نرخ; }
-            byte[] 결과 = new byte[수]; System.arraycopy(임시, 0, 결과, 0, 수); return 결과;
+            byte[] 임시 = new byte[16384]; int زمارە = 0, نرخ;
+            while ((نرخ = Stream_نرخ.read()) != -1) { if (زمارە == 임시.length) throw new 입출력예외("فایل گۆڕینی_ئەندازە 제한"); 임시[زمارە++] = (byte)نرخ; }
+            byte[] ئەنجام = new byte[زمارە]; System.arraycopy(임시, 0, ئەنجام, 0, زمارە); return ئەنجام;
         } finally { Stream_نرخ.close(); }
         } catch (java.io.IOException هەڵە) { throw 예외변환.I_O(هەڵە); }
         catch (RuntimeException هەڵە) { throw 예외변환.جێبەجێکردن_فەرمان(هەڵە); }

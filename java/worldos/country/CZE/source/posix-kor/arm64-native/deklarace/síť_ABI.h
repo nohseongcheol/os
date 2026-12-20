@@ -46,14 +46,14 @@ int spojit_síť(int účastník, const struct soket_ODKAZ *Adresa, soket_ODKAZ_
 int 통신연결기다리기(int účastník, int Čekám_POČET);
 int přijmout_síťové_připojení(int účastník, struct soket_ODKAZ *Adresa, soket_ODKAZ_délka_TYP *délka_HODNOTA);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_connect(int Soubor_popisovač, const struct pk_sockaddr *Adresa, pk_socklen_t délka_HODNOTA);
+int pk_listen(int Soubor_popisovač, int Čekám_POČET);
+int pk_accept(int Soubor_popisovač, struct pk_sockaddr *Adresa, pk_socklen_t *délka_HODNOTA);
+int pk_socket(int ODKAZ_řada, int komunikace_MODE, int přenos_protokol);
+int pk_bind(int Soubor_popisovač, const struct pk_sockaddr *Adresa, pk_socklen_t délka_HODNOTA);
+intptr_t pk_sendto(int Soubor_popisovač, const void *data, size_t bajt_POČET, int Nastavení, const struct pk_sockaddr *Adresa, pk_socklen_t délka_HODNOTA);
+intptr_t pk_recvfrom(int Soubor_popisovač, void *data, size_t bajt_POČET, int Nastavení, struct pk_sockaddr *Adresa, pk_socklen_t *délka_HODNOTA);
+int pk_getsockname(int Soubor_popisovač, struct pk_sockaddr *Adresa, pk_socklen_t *délka_HODNOTA);
 #ifdef __cplusplus
 }
 #endif

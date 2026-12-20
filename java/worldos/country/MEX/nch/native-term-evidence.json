@@ -38,5 +38,103 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "나라": "ueyitlali",
+      "단어": "tlajtoli",
+      "둘": "ome",
+      "색": "tlapali",
+      "test_낱말": "test_tlajtoli",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "나라": [
+      "ueyitlali",
+      "wikt-native/Central Huasteca Nahuatl"
+    ],
+    "단어": [
+      "tlajtoli",
+      "wikt-native/Central Huasteca Nahuatl"
+    ],
+    "둘": [
+      "ome",
+      "wikt-native/Central Huasteca Nahuatl"
+    ],
+    "색": [
+      "tlapali",
+      "wikt-native/Central Huasteca Nahuatl"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Central Huasteca Nahuatl/ueyitlali": {
+      "url": "https://en.wiktionary.org/wiki/ueyitlali#Central_Huasteca_Nahuatl",
+      "language": "nch"
+    },
+    "wikt-native/Central Huasteca Nahuatl/tlajtoli": {
+      "url": "https://en.wiktionary.org/wiki/tlajtoli#Central_Huasteca_Nahuatl",
+      "language": "nch"
+    },
+    "wikt-native/Central Huasteca Nahuatl/ome": {
+      "url": "https://en.wiktionary.org/wiki/ome#Central_Huasteca_Nahuatl",
+      "language": "nch"
+    },
+    "wikt-native/Central Huasteca Nahuatl/tlapali": {
+      "url": "https://en.wiktionary.org/wiki/tlapali#Central_Huasteca_Nahuatl",
+      "language": "nch"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_tlajtoli",
+      "subject_role": "단어",
+      "attestation": [
+        "tlajtoli",
+        "wikt-native/Central Huasteca Nahuatl"
+      ],
+      "sources": {
+        "wikt-native/Central Huasteca Nahuatl/tlajtoli": {
+          "url": "https://en.wiktionary.org/wiki/tlajtoli#Central_Huasteca_Nahuatl",
+          "language": "nch"
+        }
+      }
+    }
   }
 }

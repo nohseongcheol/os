@@ -22,15 +22,15 @@ public final class tilbagekobling_netværk {
     }
     static int 임시창구() {
         for (int 시도 = 0; 시도 < 16; 시도++) {
-            int 후보 = Næste_slutpunkt++;
+            int emne = Næste_slutpunkt++;
             if (Næste_slutpunkt > 65535) Næste_slutpunkt = 49152;
-            if (!겹침(후보)) return 후보;
+            if (!겹침(emne)) return emne;
         }
         return -98;
     }
-    public static int åbne_post_81b8d99b(int område_VÆRDI_0e9a97ab, int 종류, int kontraktværdi) {
+    public static int åbne_post_81b8d99b(int område_VÆRDI_0e9a97ab, int art, int kontraktværdi) {
         if (område_VÆRDI_0e9a97ab != 2) return -97;
-        if (종류 != 2 || (kontraktværdi != 0 && kontraktværdi != 17)) return -93;
+        if (art != 2 || (kontraktværdi != 0 && kontraktværdi != 17)) return -93;
         for (int udvidelsesstik_post = 0; udvidelsesstik_post < 8; udvidelsesstik_post++) if (brug_VÆRDI[udvidelsesstik_post] == 0) {
             brug_VÆRDI[udvidelsesstik_post] = 1; port_VÆRDI[udvidelsesstik_post] = 0; mail[udvidelsesstik_post] = 0; frontvendt_VÆRDI[udvidelsesstik_post] = 0; vare_TÆL[udvidelsesstik_post] = 0; MODTAGET_VED_UDLØB_port[udvidelsesstik_post] = 0;
             return udvidelsesstik_post + 32;
@@ -63,7 +63,7 @@ public final class tilbagekobling_netværk {
             if (KR < 0) return KR;
         }
         int destination_VÆRDI = -1;
-        for (int 후보 = 0; 후보 < 8; 후보++) if (brug_VÆRDI[후보] != 0 && port_VÆRDI[후보] == slutpunkt_portnummer) destination_VÆRDI = 후보;
+        for (int emne = 0; emne < 8; emne++) if (brug_VÆRDI[emne] != 0 && port_VÆRDI[emne] == slutpunkt_portnummer) destination_VÆRDI = emne;
         if (destination_VÆRDI < 0) return -111;
         if (vare_TÆL[destination_VÆRDI] == 4) return -11;
         int positionsindeks = destination_VÆRDI * 4 + (frontvendt_VÆRDI[destination_VÆRDI] + vare_TÆL[destination_VÆRDI]) % 4;

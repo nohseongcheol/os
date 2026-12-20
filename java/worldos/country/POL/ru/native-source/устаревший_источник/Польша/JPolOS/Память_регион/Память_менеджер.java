@@ -9,7 +9,7 @@ import java.util.TreeMap;
 public final class Память_менеджер {
     private final byte[] Память_регион;
     private final TreeMap<Integer, Integer> пустой_регион = new TreeMap<Integer, Integer>();
-    private final TreeMap<Integer, Integer> 사용영역 = new TreeMap<Integer, Integer>();
+    private final TreeMap<Integer, Integer> занятаяОбласть = new TreeMap<Integer, Integer>();
 
     public Память_менеджер(int итог_изменить_размер) {
         if (итог_изменить_размер < 8192) {
@@ -20,38 +20,38 @@ public final class Память_менеджер {
     }
 
     public synchronized int выделить_Память(int Размер) {
-        return 정렬할당(Размер, 1);
+        return выделитьСВыравниванием(Размер, 1);
     }
 
-    public synchronized int 정렬할당(int Размер, int выровнять_ЗНАЧЕН) {
+    public synchronized int выделитьСВыравниванием(int Размер, int выровнять_ЗНАЧЕН) {
         if (Размер <= 0 || выровнять_ЗНАЧЕН <= 0 || (выровнять_ЗНАЧЕН & (выровнять_ЗНАЧЕН - 1)) != 0) {
             throw new IllegalArgumentException("크기와 정렬이 올바르지 않습니다.");
         }
         for (Map.Entry<Integer, Integer> ввод_ЗНАЧЕН : пустой_регион.entrySet()) {
             int запустить = ввод_ЗНАЧЕН.getKey().intValue();
             int регион_изменить_размер = ввод_ЗНАЧЕН.getValue().intValue();
-            int 정렬시작 = (запустить + выровнять_ЗНАЧЕН - 1) & -выровнять_ЗНАЧЕН;
-            int лицевая_камера_ЗНАЧЕН_изменить_размер = 정렬시작 - запустить;
-            int 끝크기 = регион_изменить_размер - лицевая_камера_ЗНАЧЕН_изменить_размер - Размер;
-            if (끝크기 < 0) {
+            int выровненноеНачало = (запустить + выровнять_ЗНАЧЕН - 1) & -выровнять_ЗНАЧЕН;
+            int лицевая_камера_ЗНАЧЕН_изменить_размер = выровненноеНачало - запустить;
+            int конечныйРазмер = регион_изменить_размер - лицевая_камера_ЗНАЧЕН_изменить_размер - Размер;
+            if (конечныйРазмер < 0) {
                 continue;
             }
             пустой_регион.remove(Integer.valueOf(запустить));
             if (лицевая_камера_ЗНАЧЕН_изменить_размер > 0) {
                 пустой_регион.put(Integer.valueOf(запустить), Integer.valueOf(лицевая_камера_ЗНАЧЕН_изменить_размер));
             }
-            if (끝크기 > 0) {
-                пустой_регион.put(Integer.valueOf(정렬시작 + Размер), Integer.valueOf(끝크기));
+            if (конечныйРазмер > 0) {
+                пустой_регион.put(Integer.valueOf(выровненноеНачало + Размер), Integer.valueOf(конечныйРазмер));
             }
-            사용영역.put(Integer.valueOf(정렬시작), Integer.valueOf(Размер));
-            Arrays.fill(Память_регион, 정렬시작, 정렬시작 + Размер, (byte) 0);
-            return 정렬시작;
+            занятаяОбласть.put(Integer.valueOf(выровненноеНачало), Integer.valueOf(Размер));
+            Arrays.fill(Память_регион, выровненноеНачало, выровненноеНачало + Размер, (byte) 0);
+            return выровненноеНачало;
         }
         throw new OutOfMemoryError("물리 기억공간이 부족합니다.");
     }
 
     public synchronized void выпуск_Память_293182ec(int АДРЕС) {
-        Integer изменить_размер_объект = 사용영역.remove(Integer.valueOf(АДРЕС));
+        Integer изменить_размер_объект = занятаяОбласть.remove(Integer.valueOf(АДРЕС));
         if (изменить_размер_объект == null) {
             throw new IllegalArgumentException("할당되지 않은 주소입니다.");
         }
@@ -85,9 +85,9 @@ public final class Память_менеджер {
         return Память_регион.length;
     }
 
-    public synchronized int 사용크기() {
+    public synchronized int занятыйРазмер() {
         int итог_ЗНАЧЕН = 0;
-        for (Integer Размер : 사용영역.values()) {
+        for (Integer Размер : занятаяОбласть.values()) {
             итог_ЗНАЧЕН += Размер.intValue();
         }
         return итог_ЗНАЧЕН;

@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import Lietuvių.자바.*;
+import Lietuvių.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -47,7 +47,7 @@ public class 통합시험 {
                     소켓.getOutputStream().write(pagrindinis_tekstas);
                 } catch (IOException KLAIDA) { throw new UncheckedIOException(KLAIDA); }
             });
-            patvirtinti(통신.TAKE_VALUE(URI.create("http://127.0.0.1:" + serveris_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(Tekstas), "HTTP_TCP");
+            patvirtinti(Ryšiai.TAKE_VALUE(URI.create("http://127.0.0.1:" + serveris_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(Tekstas), "HTTP_TCP");
             atsakyti.get(30, TimeUnit.SECONDS);
         } finally { darbininkas_VALUE.shutdownNow(); }
         patvirtinti(new ProcessBuilder("/bin/echo", "Procesas_VALUE").start().waitFor() == 0, "PROCESS");

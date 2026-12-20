@@ -38,5 +38,259 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Nutiaƒe",
+      "오류": "Kuxi",
+      "파일": "Agbalẽ",
+      "도구": "Dɔwɔnuwo",
+      "취소": "Tasii",
+      "높이": "kɔkɔme",
+      "암호": "Mɔʋunya",
+      "오른쪽": "dzɔ̀dzɔè",
+      "왼쪽": "miàmè",
+      "이름": "Ŋkɔ",
+      "초": "sekend_wo",
+      "가운데": "titina",
+      "그림": "nutata",
+      "넷째": "enelia",
+      "다섯째": "atɔ̃lia",
+      "단어": "nya",
+      "둘": "eve",
+      "둘째": "evelia",
+      "량": "gbɔsɔsɔ",
+      "셋째": "etɔ̃lia",
+      "시간": "ɣeyiɣi",
+      "첫째": "gbãtɔ",
+      "하나": "ɖeka",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_nya",
+      "계속": "Yi_dzi",
+      "성공": "Edzedzi"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "titina",
+      "wikt-native/Ewe"
+    ],
+    "계속": [
+      "Yi dzi",
+      "commonvoice/ee/pages/contribute/common.ftl#continue"
+    ],
+    "그림": [
+      "nutata",
+      "wikt-native/Ewe"
+    ],
+    "넷째": [
+      "enelia",
+      "wikt-native/Ewe"
+    ],
+    "높이": [
+      "kɔkɔme",
+      "wikt/height"
+    ],
+    "다섯째": [
+      "atɔ̃lia",
+      "number-tables/ewe.htm"
+    ],
+    "단어": [
+      "nya",
+      "wikt-native/Ewe"
+    ],
+    "도구": [
+      "Dɔwɔnuwo",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "eve",
+      "wikt-native/Ewe",
+      {
+        "entry_language": "Ewe",
+        "form": "*-ve",
+        "language": "alv-gbe-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "evelia",
+      "wikt-native/Ewe"
+    ],
+    "량": [
+      "gbɔsɔsɔ",
+      "plm/31716964/ewe-000"
+    ],
+    "성공": [
+      "Edzedzi",
+      "commonvoice/ee/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "etɔ̃lia",
+      "number-tables/ewe.htm"
+    ],
+    "시간": [
+      "ɣeyiɣi",
+      "plm/27951667/ewe-000"
+    ],
+    "암호": [
+      "Mɔʋunya",
+      "mw/userlogin-yourpassword"
+    ],
+    "오른쪽": [
+      "dzɔ̀dzɔè",
+      "panlex/207/ewe-000/199"
+    ],
+    "왼쪽": [
+      "miàmè",
+      "panlex/207/ewe-000/200"
+    ],
+    "이름": [
+      "Ŋkɔ",
+      "wd/Q82799"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "gbãtɔ",
+      "wikt-native/Ewe"
+    ],
+    "초": [
+      "sekend  wo",
+      "cldr/duration-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ɖeka",
+      "wikt-native/Ewe"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Ewe/titina": {
+      "url": "https://en.wiktionary.org/wiki/titina#Ewe",
+      "language": "ee"
+    },
+    "commonvoice/ee/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ee/pages/contribute/common.ftl"
+    },
+    "wikt-native/Ewe/nutata": {
+      "url": "https://en.wiktionary.org/wiki/nutata#Ewe",
+      "language": "ee"
+    },
+    "wikt-native/Ewe/enelia": {
+      "url": "https://en.wiktionary.org/wiki/enelia#Ewe",
+      "language": "ee"
+    },
+    "wikt/height": {
+      "url": "https://en.wiktionary.org/wiki/height#English"
+    },
+    "number-tables/ewe.htm": {
+      "language": "Ewe",
+      "sha256": "8b8e16a3d200c40e2b337bcddb75b2ed5d67f4ff414524655690d54f0a419eef",
+      "url": "https://www.omniglot.com/language/numbers/ewe.htm"
+    },
+    "wikt-native/Ewe/nya": {
+      "url": "https://en.wiktionary.org/wiki/nya#Ewe",
+      "language": "ee"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Ewe/eve": {
+      "url": "https://en.wiktionary.org/wiki/eve#Ewe",
+      "language": "ee"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Ewe/evelia": {
+      "url": "https://en.wiktionary.org/wiki/evelia#Ewe",
+      "language": "ee"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "commonvoice/ee/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ee/pages/contribute/common.ftl"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Ewe/gbãtɔ": {
+      "url": "https://en.wiktionary.org/wiki/gb%C3%A3t%C9%94#Ewe",
+      "language": "ee"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt-native/Ewe/ɖeka": {
+      "url": "https://en.wiktionary.org/wiki/%C9%96eka#Ewe",
+      "language": "ee"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_nya",
+      "subject_role": "단어",
+      "attestation": [
+        "nya",
+        "wikt-native/Ewe"
+      ],
+      "sources": {
+        "wikt-native/Ewe/nya": {
+          "url": "https://en.wiktionary.org/wiki/nya#Ewe",
+          "language": "ee"
+        }
+      }
+    }
   }
 }

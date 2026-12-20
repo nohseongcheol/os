@@ -1,19 +1,19 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** ARM64 यंत्र 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
+/** ARM64 यंत्र सीमा. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class बोर्ड {
     public static native int प्रदर्शितचित्रांशपढ़ना(int 가로, int अनुलंब_पद);
-    public static native void प्रदर्शितचित्रांशलिखना(int 가로, int अनुलंब_पद, int 색);
+    public static native void प्रदर्शितचित्रांशलिखना(int 가로, int अनुलंब_पद, int रंग);
     public static native int शैडोइंग(int 종류, int क्रिया);
     public static native void समाप्त_करें_दूरस्थ_आदेश(int अवस्था_मान);
     public static native void दूरस्थ_प्रतीक्षा_करें(int अवस्था_मान);
     public static native void 직렬쓰기(int मान);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int मिलीसेकंड();
     public static native int प्रोसेसर_अनुमति_लेवल();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int अनुलंब_पद, int 색);
+    public static native void 화면점(int 가로, int अनुलंब_पद, int रंग);
     public static native void स्थगित_करें_संसाधक();
     public static native int बनाएँ_कार्य(int इंडेक्स);
     public static native int कार्य_अवस्था(int इंडेक्स);

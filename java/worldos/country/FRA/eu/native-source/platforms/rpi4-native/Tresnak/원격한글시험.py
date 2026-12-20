@@ -29,21 +29,21 @@ def Exekutatu_2():
             else:
                 뿌리파일계층=Project_erro.parent/'rpi4/build/rootfs'
                 zerbitzari_balio=['qemu-aarch64','-L',str(뿌리파일계층),str(뿌리파일계층/'usr/bin/Xvfb')]
-            def Exekutatu_2(arg_matrize,환경=None,**이름붙인인수):
+            def Exekutatu_2(arg_matrize,Ingurunea=None,**이름붙인인수):
                 LOG_marka=(neurria_datuak/('process-%d.log'%len(기록들))).open('wb');기록들.append(LOG_marka)
-                datuak_kargu=subprocess.Popen(arg_matrize,env=환경,stdout=LOG_marka,stderr=subprocess.STDOUT,**이름붙인인수)
+                datuak_kargu=subprocess.Popen(arg_matrize,env=Ingurunea,stdout=LOG_marka,stderr=subprocess.STDOUT,**이름붙인인수)
                 실행과정들.append(datuak_kargu);return datuak_kargu
-            환경=dict(os.environ)
-            for Izena in ('DISPLAY','WAYLAND_DISPLAY','DBUS_SESSION_BUS_ADDRESS','XAUTHORITY'):환경.pop(Izena,None)
-            환경.update(GTK_IM_MODULE='gtk-im-context-simple',NO_AT_BRIDGE='1',
+            Ingurunea=dict(os.environ)
+            for Izena in ('DISPLAY','WAYLAND_DISPLAY','DBUS_SESSION_BUS_ADDRESS','XAUTHORITY'):Ingurunea.pop(Izena,None)
+            Ingurunea.update(GTK_IM_MODULE='gtk-im-context-simple',NO_AT_BRIDGE='1',
                 XDG_CONFIG_HOME=str(작업경로/'config'),XDG_DATA_HOME=str(작업경로/'data'),XDG_CACHE_HOME=str(작업경로/'cache'))
             수치=next(elementu_ZENBATU for elementu_ZENBATU in range(80,200) if not Path('/tmp/.X11-unix/X'+str(elementu_ZENBATU)).exists() and not Path('/tmp/.X%d-lock'%elementu_ZENBATU).exists())
-            환경['DISPLAY']=':'+str(수치)
-            pantaila=Exekutatu_2(zerbitzari_balio+[환경['DISPLAY'],'-screen','0','1024x768x24','-nolisten','tcp','-ac','-noreset','-extension','GLX'],환경=환경)
+            Ingurunea['DISPLAY']=':'+str(수치)
+            pantaila=Exekutatu_2(zerbitzari_balio+[Ingurunea['DISPLAY'],'-screen','0','1024x768x24','-nolisten','tcp','-ac','-noreset','-extension','GLX'],Ingurunea=Ingurunea)
             마감시각=time.monotonic()+30
             while True:
                 assert pantaila.poll() is None and time.monotonic()<마감시각,'Xvfb failed; see process-0.log'
-                준비완료=subprocess.run(['xdotool','getdisplaygeometry'],env=환경,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                준비완료=subprocess.run(['xdotool','getdisplaygeometry'],env=Ingurunea,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
                 if 준비완료.returncode==0:break
                 time.sleep(.1)
             gonbidatu=subprocess.Popen(['python3',str(Project_erro/'Tresnak/exekutatu_komando.py'),'--desktop','--port','0'],
@@ -60,15 +60,15 @@ def Exekutatu_2():
             ataka_zenbaki=int(re.search(rb'DESKTOP VNC 127.0.0.1:(\d+)',직렬입출력).group(1))
             profil=작업경로/'test.remmina'
             profil.write_text('[remmina]\nname=JKOROS_KOREAN_TEST\nprotocol=VNC\nserver=127.0.0.1:%d\nviewmode=1\nquality=9\ncolordepth=32\nscale=0\nviewonly=0\n'%ataka_zenbaki)
-            Exekutatu_2(['dbus-run-session','--','remmina','-c',str(profil)],환경=환경,start_new_session=True)
-            def 가상입력도구(*arg_matrize):return subprocess.check_output(['xdotool']+list(arg_matrize),env=환경,stderr=subprocess.STDOUT)
+            Exekutatu_2(['dbus-run-session','--','remmina','-c',str(profil)],Ingurunea=Ingurunea,start_new_session=True)
+            def 가상입력도구(*arg_matrize):return subprocess.check_output(['xdotool']+list(arg_matrize),env=Ingurunea,stderr=subprocess.STDOUT)
             마감시각=time.monotonic()+60;Leihoa=None
             while time.monotonic()<마감시각:
-                BILATU_neurria=subprocess.run(['xdotool','search','--onlyvisible','--name','JKOROS_KOREAN_TEST'],env=환경,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
+                BILATU_neurria=subprocess.run(['xdotool','search','--onlyvisible','--name','JKOROS_KOREAN_TEST'],env=Ingurunea,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
                 if BILATU_neurria.returncode==0:
                     후보=BILATU_neurria.stdout.splitlines()[-1].decode()
                     time.sleep(.5)
-                    Lehentasunezkoak=subprocess.run(['xdotool','windowfocus','--sync',후보],env=환경,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+                    Lehentasunezkoak=subprocess.run(['xdotool','windowfocus','--sync',후보],env=Ingurunea,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
                     if Lehentasunezkoak.returncode==0:Leihoa=후보;break
                 time.sleep(.1)
             assert Leihoa,'Remmina window not found'
@@ -85,15 +85,15 @@ def Exekutatu_2():
             기다리기('한/영 gako_balio, Shift+Space 또는 F9'.encode(),Geruzak_balio);기다리기(b'jkoros-native> ',Geruzak_balio)
             Geruzak_balio=len(직렬입출력);글자입력('echo ');누름값('F9');글자입력('gksrmf dlfr')
             기다리기('읽'.encode(),Geruzak_balio)
-            subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',Leihoa,str(neurria_datuak/'remmina-korean.png')])
+            subprocess.check_call(['import','-display',Ingurunea['DISPLAY'],'-window',Leihoa,str(neurria_datuak/'remmina-korean.png')])
             누름값('F9','Return')
             기다리기(b'jkoros-native> ',Geruzak_balio)
             # benetako_datuak Remmina의 화면 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
             from PIL import Image
-            그림=Image.open(str(neurria_datuak/'remmina-korean.png')).convert('RGB')
+            Marrazkia=Image.open(str(neurria_datuak/'remmina-korean.png')).convert('RGB')
             titulu_barra=None
-            for Bertikala_kargu in range(그림.height):
-                가로들=[가로 for 가로 in range(그림.width) if 그림.getpixel((가로,Bertikala_kargu))==(32,80,144)]
+            for Bertikala_kargu in range(Marrazkia.height):
+                가로들=[가로 for 가로 in range(Marrazkia.width) if Marrazkia.getpixel((가로,Bertikala_kargu))==(32,80,144)]
                 if len(가로들)>=500:titulu_barra=(min(가로들),Bertikala_kargu);break
             assert titulu_barra,'native terminal title bar not found'
             가로,Bertikala_kargu=titulu_barra[0]+564,titulu_barra[1]+356
@@ -101,7 +101,7 @@ def Exekutatu_2():
             def 화상기다리기(Izena,점들):
                 마감=time.monotonic()+15
                 while True:
-                    subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',Leihoa,str(neurria_datuak/Izena)])
+                    subprocess.check_call(['import','-display',Ingurunea['DISPLAY'],'-window',Leihoa,str(neurria_datuak/Izena)])
                     bit_mapa_irudi=Image.open(str(neurria_datuak/Izena)).convert('RGB')
                     if all(bit_mapa_irudi.getpixel(Posizioa)==빛 for Posizioa,빛 in 점들):return
                     assert time.monotonic()<마감,'Remmina framebuffer did not settle: '+Izena
@@ -116,10 +116,10 @@ def Exekutatu_2():
             화상기다리기('remmina-resized.png',[
                 ((titulu_barra[0]+447,titulu_barra[1]+279),(39,49,64)),((가로,Bertikala_kargu),(24,32,48))])
             if shutil.which('dpkg-query'):
-                판번호=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
+                Bertsioa=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
             else:
-                판번호=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
-            balidazio_txosten.update(passed=True,display=환경['DISPLAY'],remmina_version=판번호,
+                Bertsioa=subprocess.check_output(['remmina','--version'],env=Ingurunea,stderr=subprocess.STDOUT).decode('utf-8','replace')
+            balidazio_txosten.update(passed=True,display=Ingurunea['DISPLAY'],remmina_version=Bertsioa,
                 checks=['actual Remmina VNC client, isolated X display and D-Bus',
                         'English ASCII keys -> F9 -> Korean composition -> English',
                         'Shift+Space toggles with compound vowels/final splitting',
@@ -127,9 +127,9 @@ def Exekutatu_2():
                         'actual Remmina left-button corner resize changes grid to 53x14'])
             print('PASS: actual Remmina F9/Shift+Space Korean input and help',flush=True)
         finally:
-            if not balidazio_txosten['passed'] and '환경' in locals() and 환경.get('DISPLAY','').startswith(':'):
+            if not balidazio_txosten['passed'] and 'Ingurunea' in locals() and Ingurunea.get('DISPLAY','').startswith(':'):
                 try:
-                    subprocess.run(['import','-display',환경['DISPLAY'],'-window','root',str(neurria_datuak/'failure.png')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10)
+                    subprocess.run(['import','-display',Ingurunea['DISPLAY'],'-window','root',str(neurria_datuak/'failure.png')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10)
                 except (OSError,subprocess.TimeoutExpired):pass
             for datuak_kargu in reversed(실행과정들):
                 if datuak_kargu.poll() is None:

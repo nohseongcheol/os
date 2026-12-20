@@ -34,7 +34,7 @@ static int 서술자(unsigned identifikues_VALUE,int*llogaritje){
 }
 static void atributet(void){unsigned njësi_COUNT=절반값();for(unsigned 순번=0;순번<njësi_COUNT&&!teknologjia_e_informacionit_i_pavlefshëm;순번++){절반값();unsigned Madhësi=가득참();TAKE_VALUE(Madhësi);}}
 static int 해석하기(void){
-    if(가득참()!=0xcafebabe)return -1;unsigned i_mitur_version=절반값(),판번호=절반값();if(i_mitur_version||판번호<45||판번호>52)return -1;
+    if(가득참()!=0xcafebabe)return -1;unsigned i_mitur_version=절반값(),Versioni=절반값();if(i_mitur_version||Versioni<45||Versioni>52)return -1;
     konstante_kuotë=절반값();if(konstante_kuotë<1||konstante_kuotë>512)return -1;
     for(unsigned 순번=1;순번<konstante_kuotë&&!teknologjia_e_informacionit_i_pavlefshëm;순번++){
         Shenjat_Listë[순번]=bajt_të_dhëna();switch(Shenjat_Listë[순번]){
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Emër){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",futje_p);
     return teknologjia_e_informacionit_i_pavlefshëm?0:Teksti;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

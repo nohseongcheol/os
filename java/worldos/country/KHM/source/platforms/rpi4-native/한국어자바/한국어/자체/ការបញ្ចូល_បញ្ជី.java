@@ -4,7 +4,7 @@ import java.util.ArrayList;
 /** ការបញ្ចូល_បញ្ជី(目錄): 순서가 있는 항목의 모음. 이 판은 សំនុំអក្សរ_តំលៃ 목록을 제공한다. */
 public final class ការបញ្ចូល_បញ្ជី {
     private final ArrayList<String> ការបញ្ចូល_តំលៃ = new ArrayList<String>();
-    public void 더하기(String តំលៃ) { ការបញ្ចូល_តំលៃ.add(តំលៃ); }
+    public void សញ្ញាបូក(String តំលៃ) { ការបញ្ចូល_តំលៃ.add(តំលៃ); }
     public String អាន(int លំដាប់_តំលៃ) { return ការបញ្ចូល_តំលៃ.get(លំដាប់_តំលៃ); }
     public String ជំនួស_តំលៃ(int លំដាប់_តំលៃ, String តំលៃ) { return ការបញ្ចូល_តំលៃ.set(លំដាប់_តំលៃ, តំលៃ); }
     public String លុប_ការបញ្ចូល(int លំដាប់_តំលៃ) { return ការបញ្ចូល_តំលៃ.remove(លំដាប់_តំលៃ); }

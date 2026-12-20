@@ -16,7 +16,7 @@ from 예제되돌림서버 import echo_Server
 from Jalankan_perintah import Tugas_akar
 
 
-def test_언어(Bahasa,echo_server_entri,KR_data):
+def test_Bahasa(Bahasa,echo_server_entri,KR_data):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));transfer_file_nomor_port=임시자원.getsockname()[1]
     Proses=subprocess.Popen(['python3',str(Tugas_akar/'alat/Jalankan_perintah.py'),'--desktop','--network','--port','0','--ftp-port',str(transfer_file_nomor_port)],
@@ -107,13 +107,13 @@ def test_언어(Bahasa,echo_server_entri,KR_data):
         elif Bahasa=='c':
             for Nama_2,전달값,예상결과 in [('keluaranTeks','', 'C keluaranTeks: 안녕하세요 😀'),('berkas','',예상파일),
                     ('네트워크',' '+str(echo_server_entri.UDP_port),'C 네트워크 periksa: UDP 한글')]:
-                Jalankan_perintah('cc '+Nama_2+'예제.c -o Jalankan_perintah','Compiled native ARM64 ELF:')
+                Jalankan_perintah('cc '+Nama_2+'misal.c -o Jalankan_perintah','Compiled native ARM64 ELF:')
                 Jalankan_perintah('./Jalankan_perintah'+전달값,예상결과)
             Jalankan_perintah('cc ContohGambar.c -o Jalankan_perintah','Compiled native ARM64 ELF:');grafis_perintah='./Jalankan_perintah'
         else:
             for Nama_2,전달값,예상결과 in [('keluaranTeks','','PYTHON keluaranTeks: 안녕하세요 😀'),('berkas','',예상파일),
                     ('네트워크',' '+str(echo_server_entri.UDP_port),'PYTHON 네트워크 periksa: UDP 한글')]:
-                Jalankan_perintah('python '+Nama_2+'예제.py'+전달값,예상결과)
+                Jalankan_perintah('python '+Nama_2+'misal.py'+전달값,예상결과)
             grafis_perintah='python ContohGambar.py'
         Mulai_gambar=Mulai_OFFSET(grafis_perintah)
         teks=terima_email('그림을 확인한 BACK_VALUE Enter를 누르세요.\r\n'.encode(),Mulai_gambar)
@@ -130,7 +130,7 @@ def test_언어(Bahasa,echo_server_entri,KR_data):
         assert 'exit 0' in terima_email(b'jkoros-native> ',Mulai_gambar)
         if Bahasa=='java':
             Mulai_jendela=Mulai_OFFSET('java ContohJendela')
-            terima_email('GUI 예제 Siapkan: ContohJendela'.encode(),Mulai_jendela)
+            terima_email('GUI misal Siapkan: ContohJendela'.encode(),Mulai_jendela)
             def klik_VALUE(가로,Vertikal_posisi):
                 for tombol in (1,0):klien.sendall(struct.pack('>BBHH',5,tombol,가로,Vertikal_posisi))
             time.sleep(.3)
@@ -176,7 +176,7 @@ def jalankan():
     try:
         with echo_Server() as echo_server_entri:
             for Bahasa in ('java','c','python'):
-                test_언어(Bahasa,echo_server_entri,KR_data);validasi_lapor['languages'].append(Bahasa)
+                test_Bahasa(Bahasa,echo_server_entri,KR_data);validasi_lapor['languages'].append(Bahasa)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert echo_server_entri.수신됨==[(area_VALUE,data.encode()) for area_VALUE,data in 예상결과],echo_server_entri.수신됨
             validasi_lapor['host_network_payloads']=[{'protocol':area_VALUE,'text':data.decode()} for area_VALUE,data in echo_server_entri.수신됨]

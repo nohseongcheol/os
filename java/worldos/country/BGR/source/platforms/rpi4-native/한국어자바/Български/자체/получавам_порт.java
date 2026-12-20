@@ -20,8 +20,8 @@ public final class получавам_порт {
         catch (RuntimeException ГРЕШКА) { throw преобразувам_изключение.изпълнявам_команда(ГРЕШКА); }
     }
     public int номер_на_порт() { return 표준창구.getLocalPort(); }
-    public void време_на_изчакване(int 밀리초) throws В_И_изключение {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void време_на_изчакване(int милисекунда) throws В_И_изключение {
+        try { 표준창구.setSoTimeout(милисекунда);
         } catch (java.io.IOException ГРЕШКА) { throw преобразувам_изключение.В_И(ГРЕШКА); }
         catch (RuntimeException ГРЕШКА) { throw преобразувам_изключение.изпълнявам_команда(ГРЕШКА); }
     }

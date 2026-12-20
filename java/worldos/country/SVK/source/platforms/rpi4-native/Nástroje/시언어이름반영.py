@@ -25,7 +25,7 @@ def Vykonať_príkaz():
     # generovať AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Pripojiť 이름만 유지한다.
     머리 = ['/* Slovenský zdroj_strom 이름과 기존 počítač_5eb260fa Pripojiť prípad_VALUE. 자동 generovať: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
-    머리 += ['#define '+새이름+' '+옛이름 for 옛이름,새이름 in sorted(kontakt_tabuľka.items())]
+    머리 += ['#define '+Nový_názov+' '+옛이름 for 옛이름,Nový_názov in sorted(kontakt_tabuľka.items())]
     머리 += ['#endif','']
     (akcia_koreň/'명명/기계연결이름.h').write_text('\n'.join(머리))
     Zmeny_Zoznam = defaultdict(dict)
@@ -36,12 +36,12 @@ def Vykonať_príkaz():
     ignorovať_VALUE = []
     for Súbor,zmeniť_VALUE in Zmeny_Zoznam.items():
         Cesta = Path(Súbor); 원본 = Cesta.read_bytes(); údaje = 원본
-        for Posun_VALUE,(옛이름,새이름) in sorted(zmeniť_VALUE.items(),reverse=True):
+        for Posun_VALUE,(옛이름,Nový_názov) in sorted(zmeniť_VALUE.items(),reverse=True):
             끝 = Posun_VALUE+len(옛이름.encode())
             if 원본[Posun_VALUE:끝] != 옛이름.encode():
                 ignorovať_VALUE.append((str(Cesta.relative_to(akcia_koreň)),Posun_VALUE,옛이름));continue
-            údaje = údaje[:Posun_VALUE]+새이름.encode()+údaje[끝:]
-            LOG_RECORD.append('{}\t{}\t{}\t{}'.format(Cesta.relative_to(akcia_koreň),Posun_VALUE,옛이름,새이름))
+            údaje = údaje[:Posun_VALUE]+Nový_názov.encode()+údaje[끝:]
+            LOG_RECORD.append('{}\t{}\t{}\t{}'.format(Cesta.relative_to(akcia_koreň),Posun_VALUE,옛이름,Nový_názov))
         Cesta.write_bytes(údaje)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')

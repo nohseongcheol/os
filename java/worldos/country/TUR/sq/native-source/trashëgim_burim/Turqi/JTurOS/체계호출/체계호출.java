@@ -8,8 +8,8 @@ import Turqi.JTurOS.sistemi_i_skedarëve.실행파일적재기;
 import Turqi.JTurOS.sistemi_i_skedarëve.sistemi_i_skedarëve;
 import Turqi.JTurOS.sistemi_i_skedarëve.skedar_informacion;
 import Turqi.JTurOS.bërthamë.하드웨어;
-import Turqi.JTurOS.입력.입력관리자;
-import Turqi.JTurOS.입력.입력사건;
+import Turqi.JTurOS.Hyrje.입력관리자;
+import Turqi.JTurOS.Hyrje.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().Mbyll(서술자);
     }
 
-    public int lëviz_pozicioni(Proces_VALUE 현재과정, int 서술자, int 거리, int Project_rrënjë) {
-        return 현재과정.파일서술자().lëviz_pozicioni(서술자, 거리, Project_rrënjë);
+    public int lëviz_pozicioni(Proces_VALUE 현재과정, int 서술자, int distancë, int Project_rrënjë) {
+        return 현재과정.파일서술자().lëviz_pozicioni(서술자, distancë, Project_rrënjë);
     }
 
     public int 서술자복제(Proces_VALUE 현재과정, int 서술자) {
@@ -207,14 +207,14 @@ public final class 체계호출 {
         return zbatoj_komandë(현재과정, 실행파일, new String[0], new String[0]);
     }
 
-    public int zbatoj_komandë(Proces_VALUE 현재과정, byte[] 실행파일, String[] parametër_argument, String[] 환경) {
+    public int zbatoj_komandë(Proces_VALUE 현재과정, byte[] 실행파일, String[] parametër_argument, String[] ajër) {
         실행파일적재기.IMAGE IMAGE_VALUE;
         try {
             IMAGE_VALUE = 적재기.검사(실행파일);
         } catch (IllegalArgumentException GABIM) {
             return -8;
         }
-        if (parametër_argument == null || 환경 == null || parametër_argument.length > 16 || 환경.length > 16) {
+        if (parametër_argument == null || ajër == null || parametër_argument.length > 16 || ajër.length > 16) {
             return -7;
         }
         for (실행파일적재기.seksion_VALUE seksion_VALUE : IMAGE_VALUE.구역들()) {
@@ -237,7 +237,7 @@ public final class 체계호출 {
                 쪽관리.shkruaj_bajt_VALUE(현재과정.email_HAPËSIRË(), seksion_VALUE.email() + INDEX, VALUE);
             }
         }
-        현재과정.실행문맥설정(IMAGE_VALUE.nis_email(), parametër_argument, 환경);
+        현재과정.실행문맥설정(IMAGE_VALUE.nis_email(), parametër_argument, ajër);
         현재과정.파일서술자().실행시닫기();
         return 0;
     }

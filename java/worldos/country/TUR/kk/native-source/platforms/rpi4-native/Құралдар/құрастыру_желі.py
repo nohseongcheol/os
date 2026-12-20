@@ -24,7 +24,7 @@ def жасау_желі(түбір_жол, 시언어번역기, Мұрағат_қ
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        орындау_пәрмен([Мұрағат_құрал, 'rcs', 새라이브러리] + тағайындау_Файлдар)
-        새라이브러리.replace(кітапхана)
+        Жаңа_библиотека=Path(임시경로)/'libnetwork.a'
+        орындау_пәрмен([Мұрағат_құрал, 'rcs', Жаңа_библиотека] + тағайындау_Файлдар)
+        Жаңа_библиотека.replace(кітапхана)
     return кітапхана

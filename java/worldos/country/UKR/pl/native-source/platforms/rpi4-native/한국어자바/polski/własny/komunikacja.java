@@ -31,8 +31,8 @@ public final class komunikacja {
         } catch (java.io.IOException błąd) { throw KONWERTUJ_wyjątek.We_Wy(błąd); }
         catch (RuntimeException błąd) { throw KONWERTUJ_wyjątek.Wykonaj_polecenie(błąd); }
     }
-    public static void TIMEOUT(DatagramSocket uczestnik, int 밀리초) throws We_Wy_wyjątek {
-        try { uczestnik.setSoTimeout(밀리초);
+    public static void TIMEOUT(DatagramSocket uczestnik, int milisekunda) throws We_Wy_wyjątek {
+        try { uczestnik.setSoTimeout(milisekunda);
         } catch (java.io.IOException błąd) { throw KONWERTUJ_wyjątek.We_Wy(błąd); }
         catch (RuntimeException błąd) { throw KONWERTUJ_wyjątek.Wykonaj_polecenie(błąd); }
     }

@@ -133,7 +133,7 @@ user_restore:
     add sp, sp, #272
     eret
 
-// 호출한 커널 작업의 스택을 보존하고 EL0의 독립 스택으로 진입한다.
+// 호출한 агәаҭа 작업의 스택을 보존하고 EL0의 독립 스택으로 진입한다.
 .global user_enter
 user_enter:
     stp x19, x20, [sp, #-240]!

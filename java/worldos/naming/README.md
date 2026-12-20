@@ -54,3 +54,25 @@ Java/JDK·POSIX·외부 의존성의 규격 이름과 저작권 표시는 유지
 근거하며, 새 복합 함수명 자체의 역사와는 구분한다.
 `thread`의 고대 영어 계열 어근과 `port`의 출입구·인터페이스 의미도 같은
 사전의 해당 표제어에 근거를 남긴다. `port`는 항구 의미의 어원과 구분한다.
+
+## 2026년 12월 파일·통신 함수와 편집기 명칭
+
+Java 1,578판의 패키지와 자체 커널 1,827판의 파일·통신 함수를 검사했다. 서로 다른 C 인터페이스 357종에서 파일 생성·읽기·쓰기·삭제 및 로컬 소켓 연결을 실행했다. [2026년 12월 13일 명명·빌드 검증 결과](../verification/naming-resume.json)
+
+다중 사용자 셸, 브라우저, 파일·통신 호출의 새 이름은 원본 식별자와 언어별 제안을 같은 행에 기록한다. 예를 들어 `경로허용`은 파일에 접근할 권한을 확인하고, `세션닫기`는 해당 세션이 연 파일을 닫는다. 일본어판에서는 각각 `パス権限確認`과 `セッションファイルを閉じる`로 생성한다. 빈 언어 칸은 번역 검토 대상으로 둔다. [확장 기능 명칭표](../native/inputs/extension-roles.tsv)
+
+프랑스어판의 파일 열기 함수 `ouvrir`는 고대 프랑스어 *obrir*와 라틴어 *aperire*로 거슬러 올라가며, 스페인어판의 `abrir`는 라틴어 *aperīre*에서 왔다. 각 판의 용어 사전에 이 동사의 어원과 출처를 기록했다. [프랑스 CNRTL](https://www.cnrtl.fr/etymologie/ouvrir) · [스페인 한림원](https://dle.rae.es/abrir)
+
+같은 국가 안에서도 언어판별로 이름을 정했다. 스와힐리어판의 `somaBaiti`는 파일에서 바이트를 읽고, `andikaBaiti`는 바이트를 쓴다. 클래스 파일 `WarshaYaProgramu.java`는 편집·저장·컴파일·실행을 한곳에서 수행하는 작업 공간을 가리킨다. 프랑스어 ARM64 함수 `transmettreCheminAuNoyau`는 경로 길이와 경로의 바이트들을 커널에 전달한다. 각 판의 `edition.json`에 자바 이름과 C 함수 이름이 들어 있다.
+
+프랑스어 `lireOctets`와 스페인어 `leerBytes`에는 라틴어 *legere*에서 이어진 각 언어의 ‘읽다’라는 동사를 사용했다. 중국어 번체판의 `讀取位元組`에는 《설문해자》에 글을 읽는 뜻으로 기록된 讀을 사용했다. 현대의 함수명은 이 동사와 그 함수가 읽는 자료의 단위를 결합한 제안이다. [프랑스 CNRTL](https://www.cnrtl.fr/etymologie/lire) · [스페인 한림원](https://dle.rae.es/leer) · [대만 교육부 이체자자전](https://dict.variants.moe.edu.tw/dictView.jsp?ID=42381)
+
+아일랜드어판은 실행 가닥을 시작하는 메서드에 `tosaighSnáithe`를 쓴다. *snáithe*의 실과 가닥이라는 뜻은 1977년판 Ó Dónaill 사전에서 확인할 수 있다. [Foclóir Gaeilge–Béarla](https://www.teanglann.ie/en/fgb/sn%C3%A1ithe)
+
+언어별 새 제안은 [파일 연산](system-operations.tsv)과 [편집기 역할](workbench-roles.json)에 기록했다. [공개 편집기 용어 목록](editor-terms.json)은 MediaWiki 1.44.0의 해당 언어 메시지에서 파일, 파일 지우기, 파일 선택, 편집 도구 모음처럼 기능이 일치하는 표현을 수집한 것이다. 각 항목은 해당 판의 사전에서 원자료와 메시지 키로 추적할 수 있다. [공식 배포본](https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz)
+
+Linux판의 C 함수 8개는 설치 헤더에 자료형과 본문을 갖는다. 자체 커널 i386판은 파일 함수 13개와 통신·주소 함수 12개의 본문에서 현지어 이름으로 커널 호출, 주소 변환, 오류 처리를 수행한다. 기존 POSIX 심벌로 연결한 프로그램도 같은 구현을 호출한다. [언어별 현황](coverage.json)
+
+한국어판의 [부팅파일묶음.py](../country/KOR/ko/부팅파일묶음.py)에는 이름을 UTF-8로 인코딩하고 파일 길이와 4바이트 정렬을 계산하여 newc 형식으로 쓰는 본문이 있다. 16개 언어의 286개 판에서 빌드 도구가 해당 언어의 구현 파일을 직접 불러온다. [압축하지 않은 부팅 파일 묶음의 함수와 변수 이름](archive-roles.tsv)
+
+[국가별 자체 커널의 한국어 이름 조사와 새 명칭의 근거](native-role-evidence.md)

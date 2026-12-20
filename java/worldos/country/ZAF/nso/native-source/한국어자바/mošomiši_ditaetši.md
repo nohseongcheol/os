@@ -4,16 +4,16 @@
 
 ## 1. 현재 제공하는 Bokgobadata
 
-패키지는 `한국어.자바`, tshepedišotirišo 안의 JAR 경로는 `/opt/jkoros/lib/한국어자바.jar`다. **도우미 legoro_boleng_55654bf1 5개, 공개 ya_go_se_fetoge_boleng_f430d3f5 mokgwa_boleng 22개, 별도 GUI 프로그램인 sekgobatšhomelo 1개**가 있다. JAR는 Java 11 이상을 대상으로 빌드하며 현재 ARM64 배포판에는 OpenJDK 25가 포함돼 있다.
+패키지는 `한국어.Java`, tshepedišotirišo 안의 JAR 경로는 `/opt/jkoros/lib/한국어자바.jar`다. **도우미 legoro_boleng_55654bf1 5개, 공개 ya_go_se_fetoge_boleng_f430d3f5 mokgwa_boleng 22개, 별도 GUI 프로그램인 sekgobatšhomelo 1개**가 있다. JAR는 Java 11 이상을 대상으로 빌드하며 현재 ARM64 배포판에는 OpenJDK 25가 포함돼 있다.
 
 | legoro_boleng_55654bf1 | mokgwa_boleng 수 | 기능 | mohlodi |
 |---|---:|---|---|
-| `Faele` | 9 | UTF-8 텍스트·paete_boleng Faele, lelokelelo_boleng, go_tsenya_tshedimošo_Lenaneo | [Faele.java](mohlodi/한국어/자바/Faele.java) |
-| `문자` | 5 | UTF-8 변환, NFC fokotša_kopišo_boleng, 코드 포인트, molokoloko_boleng 경계 | [문자.java](mohlodi/한국어/자바/문자.java) |
-| `통신` | 2 | HTTP(S) GET, TCP Ikgokaganye | [통신.java](mohlodi/한국어/자바/통신.java) |
-| `작업` | 4 | 스레드 phethagatša_taelo·대기, 고정 Bogolo 작업 tirišo_sethala_tirišo | [작업.java](mohlodi/한국어/자바/작업.java) |
-| `화면` | 2 | Swing 이벤트 tiragalo_boleng_go_tsenya_tshedimošo 가닥에 작업 예약, lefastere 생성 | [화면.java](mohlodi/한국어/자바/화면.java) |
-| `sekgobatšhomelo` | go_tsenya_tshedimošo_ntlha `main` | Java mohlodi rulaganya_boleng·lota_boleng·aga_mohlodi·phethagatša_taelo | [sekgobatšhomelo.java](mohlodi/한국어/자바/sekgobatšhomelo.java) |
+| `Faele` | 9 | UTF-8 텍스트·paete_boleng Faele, lelokelelo_boleng, go_tsenya_tshedimošo_Lenaneo | [Faele.java](mohlodi/한국어/Java/Faele.java) |
+| `문자` | 5 | UTF-8 변환, NFC fokotša_kopišo_boleng, 코드 포인트, molokoloko_boleng 경계 | [문자.java](mohlodi/한국어/Java/문자.java) |
+| `Poledišano` | 2 | HTTP(S) GET, TCP Ikgokaganye | [Poledišano.java](mohlodi/한국어/Java/Poledišano.java) |
+| `작업` | 4 | 스레드 phethagatša_taelo·대기, 고정 Bogolo 작업 tirišo_sethala_tirišo | [작업.java](mohlodi/한국어/Java/작업.java) |
+| `Sekirini` | 2 | Swing 이벤트 tiragalo_boleng_go_tsenya_tshedimošo 가닥에 작업 예약, lefastere 생성 | [Sekirini.java](mohlodi/한국어/Java/Sekirini.java) |
+| `sekgobatšhomelo` | go_tsenya_tshedimošo_ntlha `main` | Java mohlodi rulaganya_boleng·lota_boleng·aga_mohlodi·phethagatša_taelo | [sekgobatšhomelo.java](mohlodi/한국어/Java/sekgobatšhomelo.java) |
 
 표준 JDK 전체를 한국어로 번역한 라이브러리는 아니다. Java 키워드와 `String`, `Path`, `Socket`, `JFrame`, `IOException` 같은 표준 mohuta_wa_data·예외를 함께 사용한다. 이 도우미에 없는 기능은 OpenJDK의 표준 API 또는 별도 라이브러리로 구현한다. 예를 들어 HTTP POST, UDP, Swing konope·메뉴에는 각각 표준 Java API를 사용한다.
 
@@ -22,7 +22,7 @@
 게스트 운영체제의 작업 폴더에서 `사용예.java`를 작성한다.
 
 ```java
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.nio.file.Path;
 
 public class 사용예 {
@@ -51,15 +51,15 @@ go_nea_ditirelo 저장소에서는 다음처럼 aga_lenaneo·실행한다. go_ne
 ```sh
 cd /home/user/jkoros/한국어자바
 make
-javac -encoding UTF-8 -cp build/한국어자바.jar 예제/인사.java
-java -cp build/한국어자바.jar:예제 인사
+javac -encoding UTF-8 -cp build/한국어자바.jar Mohlala/인사.java
+java -cp build/한국어자바.jar:Mohlala 인사
 ```
 
 ## 3. 전체 도우미 API
 
-아래 메서드는 모두 `public static`이며, 객체를 만들지 않고 `Faele.Bala(...)`처럼 호출한다. 표의 이름은 kgonthe_data mohlodi_mohlare 및 JAR의 `javap -public` 결과와 대조했다. 선언된 검사 예외 외에도 잘못된 인수 등에 대한 표준 Java phethagatša_taelo 시 예외가 발생할 수 있다.
+Tlase 메서드는 모두 `public static`이며, 객체를 만들지 않고 `Faele.Bala(...)`처럼 호출한다. 표의 이름은 kgonthe_data mohlodi_mohlare 및 JAR의 `javap -public` 결과와 대조했다. 선언된 검사 예외 외에도 잘못된 인수 등에 대한 표준 Java phethagatša_taelo 시 예외가 발생할 수 있다.
 
-### Faele: `한국어.자바.Faele`
+### Faele: `한국어.Java.Faele`
 
 `Path`는 `java.nio.file.Path`, `List`는 `java.util.List`다.
 
@@ -73,11 +73,11 @@ java -cp build/한국어자바.jar:예제 인사
 | `폴더만들기(Path Tsejana)` | `Path` | 필요한 상위 폴더까지 생성 |
 | `있는가(Path Tsejana)` | `boolean` | 존재 여부 kgonthiša. 확인할 수 없는 경우도 `false`일 수 있음 |
 | `지우기(Path Tsejana)` | `boolean` | 삭제했으면 `true`, 없으면 `false`. 폴더의 재귀 삭제는 아님 |
-| `go_tsenya_tshedimošo_Lenaneo(Path Tsejana)` | `List<Path>` | 바로 아래 항목을 Tsejana tsepanya_boleng 순서로 반환. 재귀 탐색은 아님 |
+| `go_tsenya_tshedimošo_Lenaneo(Path Tsejana)` | `List<Path>` | 바로 Tlase 항목을 Tsejana tsepanya_boleng 순서로 반환. 재귀 탐색은 아님 |
 
-`Tsejana`, `있는가`를 제외한 위 메서드는 `IOException`을 선언한다. `Ngwala`와 `ngwala_paete_boleng`는 상위 폴더를 자동으로 만들거나 내용을 이어 쓰지 않는다. 필요한 폴더는 먼저 생성한다. 큰 파일은 전체 내용을 메모리에 담는 대신 표준 Java 스트림·mokero_boleng API를 사용하는 방식으로 작성할 수 있다.
+`Tsejana`, `있는가`를 제외한 Godimo 메서드는 `IOException`을 선언한다. `Ngwala`와 `ngwala_paete_boleng`는 상위 폴더를 자동으로 만들거나 내용을 이어 쓰지 않는다. 필요한 폴더는 먼저 생성한다. 큰 파일은 전체 내용을 메모리에 담는 대신 표준 Java 스트림·mokero_boleng API를 사용하는 방식으로 작성할 수 있다.
 
-### 문자: `한국어.자바.문자`
+### 문자: `한국어.Java.문자`
 
 | mokgwa_boleng | 반환형 | Mogato·seemo |
 |---|---|---|
@@ -89,7 +89,7 @@ java -cp build/한국어자바.jar:예제 인사
 
 `낱말`은 공백·문장부호 구간도 반환한다. 자연어 형태소 분석기나 공백을 제거한 Thalokontšu_boleng go_tsenya_tshedimošo_Lenaneo API는 아니다. `fokotša_kopišo_boleng`는 입력기나 Fetolela_mohlodi 기능이 아니다. 코드 포인트 수 역시 사람이 보는 tlhaka_boleng 수와 항상 같지는 않다. 여러 코드 포인트로 이루어진 결합 문자·가족 이모지 등을 구분해야 한다.
 
-### 통신: `한국어.자바.통신`
+### Poledišano: `한국어.Java.Poledišano`
 
 | mokgwa_boleng | 반환형 | Mogato·seemo |
 |---|---|---|
@@ -101,55 +101,55 @@ java -cp build/한국어자바.jar:예제 인사
 `연결하기`는 `IOException`을 선언한다. 연결된 소켓은 호출자가 `close()` 또는 try-with-resources로 닫아야 한다. 제한밀리초의 0은 제한 없음이며, Ngwala 전체의 마감 시간을 보장하는 옵션은 아니다.
 
 ```java
-var fetola = 통신.가져오기(
+var fetola = Poledišano.가져오기(
     java.net.URI.create("http://127.0.0.1:8000/"),
     java.time.Duration.ofSeconds(5));
 System.out.println(fetola.statusCode());
 System.out.println(fetola.body());
 ```
 
-위 조각은 mokgwa_boleng 안에서 실행하며 별도로 해당 주소의 서버를 실행해야 한다. Java 예외 처리가 필요하다.
+Godimo 조각은 mokgwa_boleng 안에서 실행하며 별도로 해당 주소의 서버를 실행해야 한다. Java 예외 처리가 필요하다.
 
-### 작업: `한국어.자바.작업`
+### 작업: `한국어.Java.작업`
 
 | mokgwa_boleng | 반환형 | Mogato·seemo |
 |---|---|---|
 | `Diriša(String Leina, Runnable Mogato)` | `Thread` | 이름을 지정한 스레드를 만들고 즉시 Diriša |
 | `기다리기(Thread threte_boleng)` | `void` | 해당 스레드가 종료할 때까지 `join()` |
-| `쉬기(long 밀리초)` | `void` | 호출한 스레드를 abela_boleng 시간 동안 `sleep()` |
+| `쉬기(long 밀리초)` | `void` | 호출한 스레드를 abela_boleng Nako 동안 `sleep()` |
 | `작업대(int 가닥수)` | `ExecutorService` | 고정 Bogolo 작업 tirišo_sethala_tirišo 생성. 가닥수는 양수 |
 
 `기다리기`, `쉬기`는 `InterruptedException`을 선언한다. 작업 실행기는 사용 후 `shutdown()`으로 종료하고 필요하면 `awaitTermination(...)`으로 완료를 기다린다. Swing 이벤트 tiragalo_boleng_go_tsenya_tshedimošo 가닥에서 긴 작업이나 `기다리기`를 실행하면 화면이 멈출 수 있다.
 
-### 화면: `한국어.자바.화면`
+### Sekirini: `한국어.Java.Sekirini`
 
 | mokgwa_boleng | 반환형 | Mogato·seemo |
 |---|---|---|
 | `나중에(Runnable Mogato)` | `void` | Swing 이벤트 tiragalo_boleng_go_tsenya_tshedimošo 가닥에 실행을 예약하고 반환 |
-| `lefastere(String lefastere_Thaetlele, JComponent Diteng_boleng, int 너비, int 높이)` | `JFrame` | Diteng_boleng·크기를 지정한 창을 생성해 bontšha_boleng |
+| `lefastere(String lefastere_Thaetlele, JComponent Diteng_boleng, int Bophara, int Bophagamo)` | `JFrame` | Diteng_boleng·크기를 지정한 창을 생성해 bontšha_boleng |
 
 `lefastere`을 Swing 이벤트 tiragalo_boleng_go_tsenya_tshedimošo threte_boleng 밖에서 부르면 `IllegalStateException`이 발생한다. 그래픽 세션도 필요하다. QEMU에서는 VNC 데스크톱의 터미널에서 실행한다.
 
 ```java
-화면.나중에(() -> 화면.lefastere(
-    "한국어 화면", new javax.swing.JLabel("안녕하세요"), 500, 180));
+Sekirini.나중에(() -> Sekirini.lefastere(
+    "한국어 Sekirini", new javax.swing.JLabel("안녕하세요"), 500, 180));
 ```
 
-반환된 `JFrame`에 표준 Swing API를 추가로 사용할 수 있다. 창의 Tswalela 동작은 `DISPOSE_ON_CLOSE`다. `화면.나중에`가 반환됐다고 lefastere 생성이 이미 끝난 것은 아니다.
+반환된 `JFrame`에 표준 Swing API를 추가로 사용할 수 있다. 창의 Tswalela 동작은 `DISPOSE_ON_CLOSE`다. `Sekirini.나중에`가 반환됐다고 lefastere 생성이 이미 끝난 것은 아니다.
 
 ### sekgobatšhomelo: rulaganya_boleng·aga_mohlodi GUI
 
 ```sh
-java -cp /opt/jkoros/lib/한국어자바.jar 한국어.자바.sekgobatšhomelo
+java -cp /opt/jkoros/lib/한국어자바.jar 한국어.Java.sekgobatšhomelo
 ```
 
-`~/workspace`의 원문을 Bula·저장하고, `javac`로 컴파일해 `java`로 실행한다. phethagatša_taelo Faele 만들기는 `jclassc --target openjdk` 경로를 사용한다. 작업마당은 개발용 프로그램이며 별도의 Faele·문자 API 클래스가 아니다. 생성하는 phethagatša_taelo Faele 방식은 [컴파일러 설명](../compiler/OpenJDK-실행파일.md)을 따른다.
+`~/workspace`의 원문을 Bula·저장하고, `javac`로 컴파일해 `java`로 실행한다. phethagatša_taelo Faele 만들기는 `jclassc --target openjdk` 경로를 사용한다. 작업마당은 개발용 프로그램이며 별도의 Faele·문자 API 클래스가 아니다. 생성하는 phethagatša_taelo Faele 방식은 [컴파일러 Tlhaloso](../compiler/OpenJDK-실행파일.md)을 따른다.
 
 ## 4. Python과 C++에서 사용할 수 있는가?
 
 | mokgwa_mokgwa | 현재 포함 boemo_boleng | 호출 가능 setsopolwa |
 |---|---|---|
-| Java → 한국어 JAR | setsenywa_sa_tirelwa 포함 | 위 22개 메서드와 sekgobatšhomelo |
+| Java → 한국어 JAR | setsenywa_sa_tirelwa 포함 | Godimo 22개 메서드와 sekgobatšhomelo |
 | Python → `java` ngwana_boleng 프로세스 | Python·Java setsenywa_sa_tirelwa 포함 | 작은 Java 진입점을 통해 호출하고 표준 출력·Faele 등으로 결과 romela_pele_boleng |
 | Python → JPype → JVM | JPype는 setsenywa_sa_tirelwa 배포에 없음 | 별도 hloma_boleng 후 Java legoro_boleng_55654bf1·mokgwa_boleng 호출 가능. 이 배포판의 ARM64/musl/Python 3.14 조합은 추가 kgonthiša_5fb2b747 필요 |
 | C++ → JNI → JVM | `g++`, JNI 헤더, `libjvm.so` 포함 | JVM을 생성하고 한국어 legoro_boleng_55654bf1·메서드를 직접 호출할 수 있음 |
@@ -160,9 +160,9 @@ Python의 일반 `import`나 `ctypes.CDLL`로 JAR를 바로 읽을 수는 없다
 
 ### Python: 추가 패키지 없이 호출
 
-phethagatša_taelo 가능한 예제 원문은 [문자명령.java](예제/다른언어/문자명령.java), [파이썬호출.py](예제/다른언어/파이썬호출.py)다. Python이 Java 진입점을 실행하고 `문자.코드포인트수`의 palotlalo 결과를 받는다. 인수 목록을 사용하며 šele Taelo 문자열을 조립하지 않는다. `subprocess.run`의 프로세스 phethagatša_taelo·Etšwa_tirišo 코드·출력 tiragalo_boleng_go_tsenya_tshedimošo 방식은 [Python 공식 문서](https://docs.python.org/3/library/subprocess.html)를 따른다.
+phethagatša_taelo 가능한 Mohlala 원문은 [문자명령.java](Mohlala/다른언어/문자명령.java), [파이썬호출.py](Mohlala/다른언어/파이썬호출.py)다. Python이 Java 진입점을 실행하고 `문자.코드포인트수`의 palotlalo 결과를 받는다. 인수 목록을 사용하며 šele Taelo 문자열을 조립하지 않는다. `subprocess.run`의 프로세스 phethagatša_taelo·Etšwa_tirišo 코드·출력 tiragalo_boleng_go_tsenya_tshedimošo 방식은 [Python 공식 문서](https://docs.python.org/3/library/subprocess.html)를 따른다.
 
-두 예제 파일을 게스트의 같은 폴더에 복사한 Morago_boleng 그 폴더에서 실행한다. 예제 Faele 자체는 setsenywa_sa_tirelwa 시스템 이미지에 자동 설치돼 있지 않다.
+두 Mohlala 파일을 게스트의 같은 폴더에 복사한 Morago_boleng 그 폴더에서 실행한다. Mohlala Faele 자체는 setsenywa_sa_tirelwa 시스템 이미지에 자동 설치돼 있지 않다.
 
 ```sh
 mkdir -p classes
@@ -170,13 +170,13 @@ javac -encoding UTF-8 -cp /opt/jkoros/lib/한국어자바.jar -d classes 문자�
 python3 파이썬호출.py --text '한글 😀'
 ```
 
-출력: `Python → 한국어.자바.문자.코드포인트수: 4`
+출력: `Python → 한국어.Java.문자.코드포인트수: 4`
 
 이 예제의 Python TIRO_boleng `코드포인트수`는 이번 문서의 Ikgokaganye 예제이며 기존에 설치된 Python 라이브러리는 아니다. 현재 예제는 호출할 때마다 JVM 프로세스를 시작한다. Java selo_boleng 자체를 Python으로 가져오는 방식은 아니며, 다른 메서드를 사용하려면 진입점의 인수·결과 형식을 확장한다.
 
 ### Python: JPype로 같은 프로세스에서 호출
 
-JPype를 별도 설치한 환경에서는 다음 형태로 연결할 수 있다. **아래는 kgetho_boleng 가능한 Ikgokaganye 방법이며, 현재 배포판에 JPype가 설치돼 있거나 phethagatša_taelo 검증됐다는 뜻은 아니다.** JVM 시작과 `JClass`를 통한 legoro_boleng_55654bf1 접근은 [JPype 공식 설명](https://jpype.readthedocs.io/en/latest/userguide.html)을 참고한다.
+JPype를 별도 설치한 환경에서는 Latelago 형태로 연결할 수 있다. **아래는 kgetho_boleng 가능한 Ikgokaganye 방법이며, 현재 배포판에 JPype가 설치돼 있거나 phethagatša_taelo 검증됐다는 뜻은 아니다.** JVM 시작과 `JClass`를 통한 legoro_boleng_55654bf1 접근은 [JPype 공식 Tlhaloso](https://jpype.readthedocs.io/en/latest/userguide.html)을 참고한다.
 
 ```python
 import jpype
@@ -185,7 +185,7 @@ jpype.startJVM(
     "/usr/lib/jvm/java-25-openjdk/lib/server/libjvm.so",
     classpath=["/opt/jkoros/lib/한국어자바.jar"])
 try:
-    문자 = jpype.JClass("한국어.자바.문자")
+    문자 = jpype.JClass("한국어.Java.문자")
     print(문자.코드포인트수(jpype.JString("한글 😀")))
 finally:
     jpype.shutdownJVM()
@@ -195,10 +195,10 @@ Python·JVM·Ikgokaganye 모듈의 CPU 아키텍처가 맞아야 한다. 이 실
 
 ### C++: JNI로 직접 호출
 
-[자바호출.cpp](예제/다른언어/자바호출.cpp)는 kgonthe_data phethagatša_taelo 가능한 예제다. JVM을 작업 스레드에서 생성하고 다음 메서드를 찾는다.
+[자바호출.cpp](Mohlala/다른언어/자바호출.cpp)는 kgonthe_data phethagatša_taelo 가능한 예제다. JVM을 작업 스레드에서 생성하고 Latelago 메서드를 찾는다.
 
 ```cpp
-jclass type = env->FindClass("한국어/자바/문자");
+jclass type = env->FindClass("한국어/Java/문자");
 jmethodID method = env->GetStaticMethodID(
     type, "코드포인트수", "(Ljava/lang/String;)I");
 ```
@@ -215,11 +215,11 @@ g++ -std=c++11 -Wall -Wextra -pthread \
 ./자바호출 /opt/jkoros/lib/한국어자바.jar
 ```
 
-출력: `C++ → 한국어.자바.문자.코드포인트수: 4`
+출력: `C++ → 한국어.Java.문자.코드포인트수: 4`
 
 예제는 `한글 😀`을 UTF-16으로 만들어 `NewString`에 전달한다. `NewStringUTF`가 받는 modified UTF-8은 일반 UTF-8과 차이가 있으므로, 일반 UTF-8 이모지 바이트를 그대로 넘기는 예제로 작성하지 않았다. [JNI molokoloko_boleng fomete_boleng](https://docs.oracle.com/en/java/javase/25/docs/specs/jni/types.html#modified-utf-8-strings)
 
-다른 한국어 메서드도 JNI 서명과 인수 자료형을 맞춰 호출할 수 있다. 예를 들어 `Path`를 받는 Faele API는 먼저 `Faele.Tsejana`로 Java Tsejana 객체를 얻어 전달한다. Swing 호출에는 그래픽 세션과 이벤트 tiragalo_boleng_go_tsenya_tshedimošo threte_boleng 규칙도 그대로 적용된다. JNI는 Java 실행을 기계어로 대체하는 기능이 아니며 JVM이 계속 필요하다.
+다른 한국어 메서드도 JNI 서명과 인수 자료형을 맞춰 호출할 수 있다. 예를 들어 `Path`를 받는 Faele API는 먼저 `Faele.Tsejana`로 Java Tsejana 객체를 얻어 전달한다. Swing 호출에는 그래픽 세션과 이벤트 tiragalo_boleng_go_tsenya_tshedimošo threte_boleng 규칙도 그대로 적용된다. JNI는 Java 실행을 기계어로 대체하는 기능이 아니며 JVM이 Tšwela_pele 필요하다.
 
 ### 기존 posix-kor와의 관계
 
@@ -235,7 +235,7 @@ g++ -std=c++11 -Wall -Wextra -pthread \
 
 이번에 **go_nea_ditirelo x86_64/OpenJDK 11에서** Python ngwana_boleng 프로세스 호출과 C++ JNI 직접 호출을 aga_mohlodi·실행해 각각 결과 4를 확인했다. JAR 공개 메서드도 소스와 대조했다. Python Ikgokaganye 예제는 추가 패키지를 설치하지 않는다.
 
-문서의 Java 사용 예제도 aga_mohlodi·실행했고, 22개 메서드의 문서 포함 여부와 로컬 문서 링크를 확인했다. [예제 kgonthiša_5fb2b747 pego_rei](build/다른언어/tiišetšo_pego.json)
+문서의 Java 사용 예제도 aga_mohlodi·실행했고, 22개 메서드의 문서 포함 여부와 로컬 문서 링크를 확인했다. [Mohlala kgonthiša_5fb2b747 pego_rei](build/다른언어/tiišetšo_pego.json)
 
 기존 ARM64 QEMU에서는 Java의 Faele·Yunikhoute_boleng·스레드·HTTP 및 Swing 시험 결과가 있다. 이번 Python/C++ Ikgokaganye 예제의 **ARM64 게스트 실행과 JPype 설치는 별도 검증하지 않았다.** 이미지와 phethagatša_taelo 중인 mošomiši 환경은 이 문서 작업에서 변경하지 않았다. [기존 tshepedišotirišo kgonthiša_5fb2b747 pego_rei](../platforms/rpi4/VERIFICATION.md)
 
@@ -246,9 +246,9 @@ cd /home/user/jkoros/한국어자바
 make
 mkdir -p build/다른언어
 javac -encoding UTF-8 --release 11 -cp build/한국어자바.jar \
-  -d build/다른언어 예제/다른언어/문자명령.java
-python3 예제/다른언어/파이썬호출.py \
+  -d build/다른언어 Mohlala/다른언어/문자명령.java
+python3 Mohlala/다른언어/파이썬호출.py \
   --jar build/한국어자바.jar --classes build/다른언어
 ```
 
-go_nea_ditirelo C++ 예제는 위 JNI aga_mohlodi 명령의 JDK 경로를 **go_nea_ditirelo JDK Tsejana**로 바꾸고, mohlodi `예제/다른언어/자바호출.cpp`와 JAR `build/한국어자바.jar`를 지정한다. ARM64 게스트 JDK의 헤더·Bokgobadata 경로를 go_nea_ditirelo x86_64 링크 명령에 섞지 않는다.
+go_nea_ditirelo C++ 예제는 Godimo JNI aga_mohlodi 명령의 JDK 경로를 **go_nea_ditirelo JDK Tsejana**로 바꾸고, mohlodi `Mohlala/다른언어/자바호출.cpp`와 JAR `build/한국어자바.jar`를 지정한다. ARM64 게스트 JDK의 헤더·Bokgobadata 경로를 go_nea_ditirelo x86_64 링크 명령에 섞지 않는다.

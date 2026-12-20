@@ -4,6 +4,6 @@ package čeština.vlastní;
 /** 한국어로 deklarace_4f4f026b·던지기·잡기를 할 číslo 있는 komunikace_výjimka. */
 public class komunikace_výjimka extends vstup_a_výstup_výjimka {
     public komunikace_výjimka() { super(); }
-    public komunikace_výjimka(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public komunikace_výjimka(String Popis) { super(Popis); }
+    public String Popis() { return getMessage(); }
 }

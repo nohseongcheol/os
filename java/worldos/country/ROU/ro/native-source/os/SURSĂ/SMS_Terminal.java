@@ -1,8 +1,8 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** COM1 직렬 출력과 VGA 80x25 문자 화면. 한글은 직렬 단말에 UTF-8로 출력한다. */
+/** COM1 직렬 출력과 VGA 80x25 문자 ecran. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class SMS_Terminal {
     static int 칸 = 0;
-    static int 색 = 7;
+    static int culoare = 7;
 
     static void Pregătiți() {
         mobil_VALUE.입출력바이트쓰기(0x3f9, 0);
@@ -24,7 +24,7 @@ public final class SMS_Terminal {
     static void șterge_intrare() {
         for (int INDEX = 0; INDEX < 2000; INDEX++) {
             mobil_VALUE.scriere_Memorie(0xb8000 + INDEX * 2, 32);
-            mobil_VALUE.scriere_Memorie(0xb8001 + INDEX * 2, 색);
+            mobil_VALUE.scriere_Memorie(0xb8001 + INDEX * 2, culoare);
         }
         칸 = 0;
         cursor_VALUE();
@@ -48,7 +48,7 @@ public final class SMS_Terminal {
             }
         } else {
             mobil_VALUE.scriere_Memorie(0xb8000 + 칸 * 2, VALUE < 128 ? VALUE : '?');
-            mobil_VALUE.scriere_Memorie(0xb8001 + 칸 * 2, 색);
+            mobil_VALUE.scriere_Memorie(0xb8001 + 칸 * 2, culoare);
             칸++;
         }
         if (칸 >= 2000) {
@@ -56,7 +56,7 @@ public final class SMS_Terminal {
                 mobil_VALUE.scriere_Memorie(0xb8000 + INDEX, mobil_VALUE.기억읽기(0xb80a0 + INDEX));
             for (int INDEX = 1920; INDEX < 2000; INDEX++) {
                 mobil_VALUE.scriere_Memorie(0xb8000 + INDEX * 2, 32);
-                mobil_VALUE.scriere_Memorie(0xb8001 + INDEX * 2, 색);
+                mobil_VALUE.scriere_Memorie(0xb8001 + INDEX * 2, culoare);
             }
             칸 = 1920;
         }

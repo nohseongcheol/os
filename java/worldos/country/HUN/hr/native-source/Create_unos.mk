@@ -17,7 +17,7 @@ $(완료표시): $(nasljeđe_izvor_Datoteke)
 	@sh Alati/한글이름검사.sh
 
 검사: 한글검사 $(완료표시)
-	$(자바실행기) -ea -cp $(클래스위치) Mađarska.JHunOS.시험.전체시험
+	$(자바실행기) -ea -cp $(클래스위치) Mađarska.JHunOS.Testovi.전체시험
 
 domaćin: 검사
 	$(자바실행기) -cp $(클래스위치) Mađarska.JHunOS.domaćin.domaćin_pokretanje

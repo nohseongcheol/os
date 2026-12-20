@@ -13,8 +13,8 @@ static char 원본자료[16385];
 static char 전달인수[8][256];
 
 // JSON이 사용하는 StringIO/BytesIO를 제공한다. 디스크 FileIO는 기존 한국어 API를 쓴다.
-static mp_obj_t բացել_նիշք_առարկա(size_t 개수, const mp_obj_t *인수, mp_map_t *ընտրվածք_արժեք) {
-    (void)개수; (void)인수; (void)ընտրվածք_արժեք;
+static mp_obj_t բացել_նիշք_առարկա(size_t 개수, const mp_obj_t *արգումենտ, mp_map_t *ընտրվածք_արժեք) {
+    (void)개수; (void)արգումենտ; (void)ընտրվածք_արժեք;
     mp_raise_msg(&mp_type_NotImplementedError, MP_ERROR_TEXT("use jkoros.read/write or Korean file API"));
 }
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, բացել_նիշք_առարկա);
@@ -33,8 +33,8 @@ void nlr_jump_fail(void *արժեք) {
 void abort(void) { nlr_jump_fail(NULL); }
 void gc_collect(void) { gc_collect_start(); gc_helper_collect_regs_and_stack(); gc_collect_end(); }
 mp_import_stat_t mp_import_stat(const char *Ճանապարհ) {
-    intptr_t 종류 = 사용자호출(18, (uintptr_t)Ճանապարհ, 0, 0, 0, 0, 0);
-    return 종류 == 2 ? MP_IMPORT_STAT_DIR : 종류 == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
+    intptr_t տեսակ = 사용자호출(18, (uintptr_t)Ճանապարհ, 0, 0, 0, 0, 0);
+    return տեսակ == 2 ? MP_IMPORT_STAT_DIR : տեսակ == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
 }
 mp_lexer_t *mp_lexer_new_from_file(qstr նիշք_մուտքագրում_անուն) {
     intptr_t նիշք_բռնակ = 사용자호출(3, (uintptr_t)qstr_str(նիշք_մուտքագրում_անուն), 0, 0, 0, 0, 0);
@@ -92,3 +92,5 @@ int օգտվող_Մեկնարկ(int 미사용값) {
     }
     mp_deinit(); return վիճակ_արժեք;
 }
+
+extern __typeof__(օգտվող_Մեկնարկ) user_start __attribute__((alias("օգտվող_Մեկնարկ")));

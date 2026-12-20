@@ -9,15 +9,15 @@ import java.util.regex.*;
 /** Java Razred_VALUE 파일에서 독립 ARM64 커널용 C 원문을 만든다. gostiti JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class 번역오류 extends RuntimeException {
-        번역오류(String 설명) { super(설명); }
+        번역오류(String Opis) { super(Opis); }
     }
     static final class podatki_bralec {
         final byte[] podatki;
         int Položaj;
         podatki_bralec(byte[] 입력자료) { podatki = 입력자료; }
-        byte[] Branje(int 길이) {
-            if (길이 < 0 || 길이 > podatki.length - Položaj) throw new 번역오류("잘린 Razred_VALUE 또는 Ukaz podatki");
-            byte[] REZULTAT = Arrays.copyOfRange(podatki, Položaj, Položaj + 길이); Položaj += 길이; return REZULTAT;
+        byte[] Branje(int dolžina) {
+            if (dolžina < 0 || dolžina > podatki.length - Položaj) throw new 번역오류("잘린 Razred_VALUE 또는 Ukaz podatki");
+            byte[] REZULTAT = Arrays.copyOfRange(podatki, Položaj, Položaj + dolžina); Položaj += dolžina; return REZULTAT;
         }
         int 한바이트() { if (Položaj >= podatki.length) throw new 번역오류("잘린 Ukaz podatki"); return podatki[Položaj++] & 255; }
         int 두바이트() { return (한바이트() << 8) | 한바이트(); }
@@ -56,13 +56,13 @@ public final class 기계어미리번역 {
             bralec_VALUE.Branje(4);
             int element_COUNT = bralec_VALUE.두바이트(); 상수종류 = new int[element_COUNT]; konstanta_podatki = new Object[element_COUNT];
             for (int 순번 = 1; 순번 < element_COUNT; 순번++) {
-                int 종류 = bralec_VALUE.한바이트(); 상수종류[순번] = 종류;
-                switch (종류) {
+                int vrsta = bralec_VALUE.한바이트(); 상수종류[순번] = vrsta;
+                switch (vrsta) {
                     case 1:
-                        int 길이 = bralec_VALUE.두바이트();
-                        byte[] znak_medpomnilnik = bralec_VALUE.Branje(길이), 길이붙인자료 = new byte[길이 + 2];
-                        길이붙인자료[0] = (byte)(길이 >> 8); 길이붙인자료[1] = (byte)길이;
-                        System.arraycopy(znak_medpomnilnik, 0, 길이붙인자료, 2, 길이);
+                        int dolžina = bralec_VALUE.두바이트();
+                        byte[] znak_medpomnilnik = bralec_VALUE.Branje(dolžina), 길이붙인자료 = new byte[dolžina + 2];
+                        길이붙인자료[0] = (byte)(dolžina >> 8); 길이붙인자료[1] = (byte)dolžina;
+                        System.arraycopy(znak_medpomnilnik, 0, 길이붙인자료, 2, dolžina);
                         konstanta_podatki[순번] = new DataInputStream(new ByteArrayInputStream(길이붙인자료)).readUTF(); break;
                     case 3: konstanta_podatki[순번] = bralec_VALUE.네바이트(); break;
                     case 4: bralec_VALUE.Branje(4); break;
@@ -71,7 +71,7 @@ public final class 기계어미리번역 {
                     case 9: case 10: case 11: case 12: case 18:
                         konstanta_podatki[순번] = new int[]{bralec_VALUE.두바이트(), bralec_VALUE.두바이트()}; break;
                     case 15: konstanta_podatki[순번] = new int[]{bralec_VALUE.한바이트(), bralec_VALUE.두바이트()}; break;
-                    default: throw new 번역오류("지원하지 않는 konstanta_VALUE 종류: " + 종류);
+                    default: throw new 번역오류("지원하지 않는 konstanta_VALUE vrsta: " + vrsta);
                 }
             }
             bralec_VALUE.두바이트(); Ime = ime_razreda(bralec_VALUE.두바이트());
@@ -134,10 +134,10 @@ public final class 기계어미리번역 {
         }
         return REZULTAT;
     }
-    static String simbol(String 종류, String... 부분들) {
+    static String simbol(String vrsta, String... 부분들) {
         try {
             byte[] zgoščena_vrednost_Datoteka = MessageDigest.getInstance("SHA-256").digest(String.join("\0", 부분들).getBytes(StandardCharsets.UTF_8));
-            StringBuilder Besedilo = new StringBuilder("j_" + 종류 + "_");
+            StringBuilder Besedilo = new StringBuilder("j_" + vrsta + "_");
             for (int 순번 = 0; 순번 < 12; 순번++) Besedilo.append(String.format(Locale.ROOT, "%02x", zgoščena_vrednost_Datoteka[순번] & 255));
             return Besedilo.toString();
         } catch (Exception NAPAKA) { throw new 번역오류(NAPAKA.toString()); }
@@ -185,7 +185,7 @@ public final class 기계어미리번역 {
         for (int 순번 = 0; 순번 < element_COUNT; 순번++) 인수들.add("word a" + 순번);
         return "static word " + simbol("method", Gradiva.부분들()) + "(" + (element_COUNT == 0 ? "void" : String.join(", ", 인수들)) + ")";
     }
-    void preveriti_lokalen_krajeven(int INDEX, int 지역변수수) { if (INDEX < 0 || INDEX >= 지역변수수) throw new 번역오류("lokalen_krajeven_obseg 변수 INDEX izrezek NAPAKA"); }
+    void preveriti_lokalen_krajeven(int INDEX, int 지역변수수) { if (INDEX < 0 || INDEX >= 지역변수수) throw new 번역오류("lokalen_krajeven_obseg Spremenljivka INDEX izrezek NAPAKA"); }
     void 분기넣기(List<String> Izpis, Set<Integer> veja_Seznam, int Položaj, int 이동량, String pogoj) {
         int cilj_VALUE = Položaj + 이동량; veja_Seznam.add(cilj_VALUE);
         Izpis.add((pogoj == null ? "" : "if (" + pogoj + ") ") + "goto b" + cilj_VALUE + ";");
@@ -195,7 +195,7 @@ public final class 기계어미리번역 {
         podatki_bralec bralec_VALUE = new podatki_bralec(telo_podatki); int 쌓임깊이 = bralec_VALUE.두바이트(), 지역변수수 = bralec_VALUE.두바이트();
         podatki_bralec ukaz_podatki = new podatki_bralec(bralec_VALUE.Branje(bralec_VALUE.네바이트()));
         if (bralec_VALUE.두바이트() != 0) throw new 번역오류("try/catch/finally 미지원");
-        함수형식 oblika_VALUE = new 함수형식(FUNCTION_VALUE.서술); if (지역변수수 < oblika_VALUE.Argumenti.size()) throw new 번역오류("매개변수보다 적은 lokalen_krajeven_obseg 변수");
+        함수형식 oblika_VALUE = new 함수형식(FUNCTION_VALUE.서술); if (지역변수수 < oblika_VALUE.Argumenti.size()) throw new 번역오류("매개변수보다 적은 lokalen_krajeven_obseg Spremenljivka");
         Razred_podatki Razred_VALUE = 클래스들.get(FUNCTION_VALUE.lastnik_VALUE);
         List<String> Izpis = new ArrayList<>(); Izpis.add(함수원형(FUNCTION_VALUE) + " {");
         Izpis.add("word s[" + Math.max(쌓임깊이, 1) + "], l[" + Math.max(지역변수수, 1) + "] = {0}, a,b,c,d; size_t sp = 0;");
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (ukaz_podatki.Položaj % 4 != 0) ukaz_podatki.한바이트();
                 int privzeta_vrednost = ukaz_podatki.네바이트(); Izpis.add("a = POP();");
                 if (Ukaz == 170) {
-                    int 아래 = ukaz_podatki.네바이트(), 위 = ukaz_podatki.네바이트(); long element_COUNT = (long)위 - 아래 + 1;
+                    int Spodaj = ukaz_podatki.네바이트(), Zgoraj = ukaz_podatki.네바이트(); long element_COUNT = (long)Zgoraj - Spodaj + 1;
                     if (element_COUNT < 1 || element_COUNT > (ukaz_podatki.podatki.length - ukaz_podatki.Položaj) / 4) throw new 번역오류("switch izrezek NAPAKA");
-                    for (long VALUE = 아래; VALUE <= 위; VALUE++) 분기넣기(Izpis, veja_Seznam, Položaj, ukaz_podatki.네바이트(), "(int32_t)a == (" + VALUE + ")");
+                    for (long VALUE = Spodaj; VALUE <= Zgoraj; VALUE++) 분기넣기(Izpis, veja_Seznam, Položaj, ukaz_podatki.네바이트(), "(int32_t)a == (" + VALUE + ")");
                 } else {
                     int element_COUNT = ukaz_podatki.네바이트(), sprednja_podatki = 0;
                     if (element_COUNT < 0 || element_COUNT > (ukaz_podatki.podatki.length - ukaz_podatki.Položaj) / 8) throw new 번역오류("switch Velikost NAPAKA");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern košček_izraz = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = košček_izraz.matcher(VIR); StringBuffer REZULTAT = new StringBuffer();
         while (찾개.find()) {
-            String Ime = 찾개.group(), 새이름 = Ime;
+            String Ime = 찾개.group(), Novo_ime = Ime;
             if (!Ime.startsWith("//") && !Ime.startsWith("/*") && !Ime.startsWith("\"") && !Ime.startsWith("'") && !공개이름.contains(Ime)) {
-                새이름 = ime_tabela.getOrDefault(Ime, Ime);
-                if (Ime.matches("a[0-9]+")) 새이름 = "Argumenti" + Ime.substring(1);
-                if (Ime.matches("b[0-9]+")) 새이름 = "veja" + Ime.substring(1);
+                Novo_ime = ime_tabela.getOrDefault(Ime, Ime);
+                if (Ime.matches("a[0-9]+")) Novo_ime = "Argumenti" + Ime.substring(1);
+                if (Ime.matches("b[0-9]+")) Novo_ime = "veja" + Ime.substring(1);
                 if (범용표기) {
                     StringBuilder zapis_VALUE = new StringBuilder();
-                    for (char znak_VALUE : 새이름.toCharArray()) zapis_VALUE.append(znak_VALUE < 128 ? Character.toString(znak_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)znak_VALUE));
-                    새이름 = zapis_VALUE.toString();
+                    for (char znak_VALUE : Novo_ime.toCharArray()) zapis_VALUE.append(znak_VALUE < 128 ? Character.toString(znak_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)znak_VALUE));
+                    Novo_ime = zapis_VALUE.toString();
                 }
             }
-            찾개.appendReplacement(REZULTAT, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(REZULTAT, Matcher.quoteReplacement(Novo_ime));
         }
         찾개.appendTail(REZULTAT); return REZULTAT.toString();
     }
@@ -376,7 +376,7 @@ public final class 기계어미리번역 {
         podatki_bralec bralec_VALUE = new podatki_bralec(telo_besedila); bralec_VALUE.두바이트(); int lokalen_krajeven_COUNT = bralec_VALUE.두바이트();
         podatki_bralec ukaz_podatki = new podatki_bralec(bralec_VALUE.Branje(bralec_VALUE.네바이트()));
         if (bralec_VALUE.두바이트() != 0) throw new 번역오류("try/catch/finally 미지원");
-        함수형식 oblika_VALUE = new 함수형식(FUNCTION_VALUE.서술); if (lokalen_krajeven_COUNT < oblika_VALUE.Argumenti.size()) throw new 번역오류("매개변수보다 적은 lokalen_krajeven_obseg 변수");
+        함수형식 oblika_VALUE = new 함수형식(FUNCTION_VALUE.서술); if (lokalen_krajeven_COUNT < oblika_VALUE.Argumenti.size()) throw new 번역오류("매개변수보다 적은 lokalen_krajeven_obseg Spremenljivka");
         Collections.addAll(Črtni,".text",".globl " + oznaka_VALUE_7e8f90bd,".type " + oznaka_VALUE_7e8f90bd + ", @function",oznaka_VALUE_7e8f90bd + ":","pushl %ebp","movl %esp, %ebp","subl $" + lokalen_krajeven_COUNT * 4 + ", %esp");
         for (int 순번 = 0; 순번 < oblika_VALUE.Argumenti.size(); 순번++) Collections.addAll(Črtni,"movl " + (8 + 4 * (oblika_VALUE.Argumenti.size() - 순번 - 1)) + "(%ebp), %eax","movl %eax, -" + (4 * (순번 + 1)) + "(%ebp)");
         Razred_podatki Razred_VALUE = 클래스들.get(FUNCTION_VALUE.lastnik_VALUE); Set<Integer> 경계들 = new HashSet<>(), veja_Seznam = new HashSet<>();
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (Ukaz == 170 || Ukaz == 171) {
                 while (ukaz_podatki.Položaj % 4 != 0) ukaz_podatki.한바이트();
                 int privzeta_vrednost = Položaj + ukaz_podatki.네바이트(); veja_Seznam.add(privzeta_vrednost); Črtni.add("popl %eax");
-                int element_COUNT, 아래 = 0;
-                if (Ukaz == 170) { 아래 = ukaz_podatki.네바이트(); int 위 = ukaz_podatki.네바이트(); long 길이 = (long)위 - 아래 + 1; if (길이 < 1 || 길이 > (ukaz_podatki.podatki.length - ukaz_podatki.Položaj) / 4) throw new 번역오류("switch izrezek NAPAKA"); element_COUNT = (int)길이; }
+                int element_COUNT, Spodaj = 0;
+                if (Ukaz == 170) { Spodaj = ukaz_podatki.네바이트(); int Zgoraj = ukaz_podatki.네바이트(); long dolžina = (long)Zgoraj - Spodaj + 1; if (dolžina < 1 || dolžina > (ukaz_podatki.podatki.length - ukaz_podatki.Položaj) / 4) throw new 번역오류("switch izrezek NAPAKA"); element_COUNT = (int)dolžina; }
                 else { element_COUNT = ukaz_podatki.네바이트(); if (element_COUNT < 0 || element_COUNT > (ukaz_podatki.podatki.length - ukaz_podatki.Položaj) / 8) throw new 번역오류("switch Velikost NAPAKA"); }
                 for (int 순번 = 0; 순번 < element_COUNT; 순번++) {
-                    int VALUE = Ukaz == 170 ? 아래 + 순번 : ukaz_podatki.네바이트(), cilj_VALUE = Položaj + ukaz_podatki.네바이트(); veja_Seznam.add(cilj_VALUE);
+                    int VALUE = Ukaz == 170 ? Spodaj + 순번 : ukaz_podatki.네바이트(), cilj_VALUE = Položaj + ukaz_podatki.네바이트(); veja_Seznam.add(cilj_VALUE);
                     Collections.addAll(Črtni,"cmpl $" + VALUE + ", %eax","je " + oznaka_VALUE_7e8f90bd + "_b" + cilj_VALUE);
                 }
                 Črtni.add("jmp " + oznaka_VALUE_7e8f90bd + "_b" + privzeta_vrednost);
@@ -508,10 +508,10 @@ public final class 기계어미리번역 {
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",Razred_pot.toString(),"-sourcepath",Razred_pot.toString(),"-d",Razred_pot.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int vir_COUNT = 0;
-            for (Path 입력 : 입력들) {
-                if (Izpis.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new 번역오류("Izpis 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); vir_COUNT++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path Vnos : 입력들) {
+                if (Izpis.toAbsolutePath().normalize().equals(Vnos.toAbsolutePath().normalize())) throw new 번역오류("Izpis 파일과 입력이 같음");
+                if (Vnos.toString().endsWith(".java")) { 자바명령.add(Vnos.toString()); vir_COUNT++; }
+                else if (Vnos.toString().endsWith(".class")) 바이트코드.add(Vnos);
                 else throw new 번역오류(".java 또는 .class만 Podpora_VALUE");
             }
             if (vir_COUNT > 0) Izvedi_orodje(자바명령);
@@ -535,9 +535,9 @@ public final class 기계어미리번역 {
             Files.writeString(Paths.get(Izpis + ".s"),sestaviti_VALUE,StandardCharsets.UTF_8);
             List<String> simbol_podatki = new ArrayList<>(), vir_podatki = new ArrayList<>();
             for (metoda_Gradiva Gradiva : CONVERT_VALUE.함수들.keySet()) simbol_podatki.add(podatki_niz(simbol("method",Gradiva.부분들())) + ":" + podatki_niz(Gradiva.lastnik_VALUE + "." + Gradiva.Ime + Gradiva.서술));
-            for (Path 입력 : 입력들) {
-                byte[] zgoščena_vrednost_Datoteka = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder Besedilo = new StringBuilder(); for (byte VALUE : zgoščena_vrednost_Datoteka) Besedilo.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
-                vir_podatki.add(podatki_niz(입력.toAbsolutePath().toString()) + ":" + podatki_niz(Besedilo.toString()));
+            for (Path Vnos : 입력들) {
+                byte[] zgoščena_vrednost_Datoteka = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(Vnos)); StringBuilder Besedilo = new StringBuilder(); for (byte VALUE : zgoščena_vrednost_Datoteka) Besedilo.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
+                vir_podatki.add(podatki_niz(Vnos.toAbsolutePath().toString()) + ":" + podatki_niz(Besedilo.toString()));
             }
             Files.writeString(Paths.get(Izpis + ".json"),"{\"target\":" + podatki_niz(tarča) + ",\"entry\":" + podatki_niz(vnos_p) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",simbol_podatki) + "},\"sources\":{" + String.join(",",vir_podatki) + "}}\n",StandardCharsets.UTF_8);
         } finally {

@@ -7,5 +7,5 @@ public final class هسته_مقدار {
     public static native int 그림대기();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native int 사각형(int 가로, int عمودی_مرتب_کردن, int 폭, int 높이, int 색);
+    public static native int مستطیل(int 가로, int عمودی_مرتب_کردن, int 폭, int بلندی, int رنگ);
 }

@@ -60,9 +60,9 @@ def Պատրաստել(արձակել_արմատ=արձակել_արմատ):
 if __name__ == '__main__':
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('Գործողություն', choices=['show', 'prepare'], nargs='?', default='prepare')
-    인수 = 해석기.parse_args()
+    արգումենտ = 해석기.parse_args()
     տվյալ = Պատրաստել()
-    if 인수.Գործողություն == 'show':
+    if արգումենտ.Գործողություն == 'show':
         print(json.dumps(տվյալ, ensure_ascii=False, indent=2))
     else:
         print('장치별 հեռակա_արժեք կապ_e05f319b Նախընտրանքներ 준비됨. գաղտնաբառ_արժեք հաստատել: python3 Գործիքներ/հեռակա_Կարգավորումներ.py show')

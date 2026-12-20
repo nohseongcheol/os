@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int 위치옮기기(int ດັດຊະນີ, int 거리, int ໂຄງ_ການ_ເລກຮາກ) {
+    public int 위치옮기기(int ດັດຊະນີ, int ໄລຍະຫ່າງ, int ໂຄງ_ການ_ເລກຮາກ) {
         서술자 ເຂົ້າໃນ_ຄ່າ = 서술자들.get(Integer.valueOf(ດັດຊະນີ));
         if (ເຂົ້າໃນ_ຄ່າ == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = ພື້ນຫຼັງ_ຄ່າ + 거리;
+        int 새위치 = ພື້ນຫຼັງ_ຄ່າ + ໄລຍະຫ່າງ;
         if (새위치 < 0) {
             return -22;
         }

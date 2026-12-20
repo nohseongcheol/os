@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 ፈጽም_ትእዛዝ, ተስኖት_እሴት/ሃብት_እሴት 경계 시험."""
+"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 ፈጽም_ትእዛዝ, ተስኖት_እሴት/ሃብት_እሴት ወሰን 시험."""
 import argparse
 import hashlib
 import json
@@ -127,7 +127,7 @@ def 실행시험(종류):
             ማሽን.ትእዛዝ('javac Calc.java', ['javac error:', 'Exit: 1'])
             ማሽን.ትእዛዝ('java Calc 6 guest', ['\r\n720\r\n', 'Exit: 0'])
         # ሽምጥ_እሴት 실행은 ተጠቃሚ 힙/프레임을 매번 초기화한다.
-        for 수 in range(12):
+        for ቁጥር in range(12):
             ማሽን.ትእዛዝ('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         ማሽን.ትእዛዝ('java Calc nope guest', ['NumberFormatException', 'Exit: 1'])
         ማሽን.ትእዛዝ('java Calc 6', ['ArrayIndexOutOfBoundsException', 'Exit: 1'])
@@ -151,8 +151,8 @@ def 실행시험(종류):
         ማሽን.ትእዛዝ('.save', ['Too much input; original preserved'])
         ማሽን.ትእዛዝ('javac Hello.java', ['Compiled:', 'Exit: 0'])
         አርትዕ_እሴት(ማሽን, 'Full.java', 'public class Full { public static void main(String[] args) {} }')
-        for 수 in range(3):
-            አርትዕ_እሴት(ማሽን, 'f' + str(수), 'occupied')
+        for ቁጥር in range(3):
+            አርትዕ_እሴት(ማሽን, 'f' + str(ቁጥር), 'occupied')
         ማሽን.ትእዛዝ('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
         ማሽን.ትእዛዝ('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in ማሽን.መዝግብ_ረድፍ.decode('utf-8', 'replace')
@@ -177,12 +177,12 @@ def 주코드(ውሂብ):
         በቦታ_አስቀመጠ_እሴት += 4
         return እሴት
     문자들 = {}
-    for 수 in range(1, 짧()):
+    for ቁጥር in range(1, 짧()):
         종류 = ውሂብ[በቦታ_አስቀመጠ_እሴት]
         በቦታ_አስቀመጠ_እሴት += 1
         if 종류 == 1:
             ርዝመት_እሴት = 짧()
-            문자들[수] = ውሂብ[በቦታ_አስቀመጠ_እሴት:በቦታ_አስቀመጠ_እሴት + ርዝመት_እሴት]
+            문자들[ቁጥር] = ውሂብ[በቦታ_አስቀመጠ_እሴት:በቦታ_አስቀመጠ_እሴት + ርዝመት_እሴት]
             በቦታ_አስቀመጠ_እሴት += ርዝመት_እሴት
         elif 종류 in (7, 8): በቦታ_አስቀመጠ_እሴት += 2
         elif 종류 in (3, 9, 10, 12): በቦታ_አስቀመጠ_እሴት += 4
@@ -191,11 +191,11 @@ def 주코드(ውሂብ):
     개수 = 짧()
     በቦታ_አስቀመጠ_እሴት += 개수 * 2
     assert 짧() == 0
-    for 수 in range(짧()):
+    for ቁጥር in range(짧()):
         짧()
         ስም = 짧()
         짧()
-        for 수 in range(짧()):
+        for ቁጥር in range(짧()):
             ዓይነታ_እሴት = 짧()
             መጠን = 정()
             if 문자들[ስም] == b'main' and 문자들[ዓይነታ_እሴት] == b'Code':

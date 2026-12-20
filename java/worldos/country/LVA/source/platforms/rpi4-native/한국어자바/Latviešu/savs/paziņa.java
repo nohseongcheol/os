@@ -11,7 +11,7 @@ public final class paziņa {
         } catch (java.io.IOException Kļūda) { throw CONVERT_izņēmums.ievadizvade(Kļūda); }
         catch (RuntimeException Kļūda) { throw CONVERT_izņēmums.Izpildīt_komanda(Kļūda); }
     }
-    public ievades_straume 입력() throws ievadizvade_izņēmums {
+    public ievades_straume Ievade() throws ievadizvade_izņēmums {
         try { return new ievades_straume(표준연결.getInputStream());
         } catch (java.io.IOException Kļūda) { throw CONVERT_izņēmums.ievadizvade(Kļūda); }
         catch (RuntimeException Kļūda) { throw CONVERT_izņēmums.Izpildīt_komanda(Kļūda); }
@@ -21,15 +21,15 @@ public final class paziņa {
         } catch (java.io.IOException Kļūda) { throw CONVERT_izņēmums.ievadizvade(Kļūda); }
         catch (RuntimeException Kļūda) { throw CONVERT_izņēmums.Izpildīt_komanda(Kļūda); }
     }
-    public void NOILGUMS(int 밀리초) throws ievadizvade_izņēmums {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void NOILGUMS(int milisekunde) throws ievadizvade_izņēmums {
+        try { 표준연결.setSoTimeout(milisekunde);
         } catch (java.io.IOException Kļūda) { throw CONVERT_izņēmums.ievadizvade(Kļūda); }
         catch (RuntimeException Kļūda) { throw CONVERT_izņēmums.Izpildīt_komanda(Kļūda); }
     }
     public int porta_numurs() { return 표준연결.getPort(); }
     public int vietējs_porta_numurs() { return 표준연결.getLocalPort(); }
     public boolean informācijas_tehnoloģija_slēgts() { return 표준연결.isClosed(); }
-    public boolean 연결됨() { return 표준연결.isConnected(); }
+    public boolean Savienots() { return 표준연결.isConnected(); }
     public void Aizvērt() throws ievadizvade_izņēmums {
         try { 표준연결.close();
         } catch (java.io.IOException Kļūda) { throw CONVERT_izņēmums.ievadizvade(Kļūda); }

@@ -34,12 +34,12 @@ def 시작():
     글꼴정보 = json.loads((기준 / 'vendor/terminal-font.json').read_text())
     글꼴자료 = (기준 / 'vendor/terminal-font.bin').read_bytes()
     if len(글꼴자료) != 65616 * 32 or hashlib.sha256(글꼴자료).hexdigest() != 글꼴정보['sha256']:
-        raise SystemExit('터미널 글꼴 크기/SHA256 불일치')
+        raise SystemExit('터미널 글꼴 jaij/SHA256 불일치')
     공개목록 = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.입력', 'java_task': '핵심.작업', 'jfs_path_start': '기억파일.경로시작',
                'jfs_path_byte': '기억파일.경로바이트', 'jfs_open': '기억파일.열기',
                'jfs_read': '기억파일.읽기', 'jfs_write': '기억파일.쓰기',
                'jfs_seek': '기억파일.옮기기', 'jfs_close': '기억파일.닫기',
-               'jfs_size': '기억파일.크기', 'jfs_unlink': '기억파일.지우기',
+               'jfs_size': '기억파일.jaij', 'jfs_unlink': '기억파일.지우기',
                'jfs_truncate': '기억파일.길이정하기'}
     공개목록.update({'jfs_entry_count': '기억파일.파일한도', 'jfs_entry_length': '기억파일.공개이름길이', 'jfs_entry_byte': '기억파일.공개이름바이트', 'jfs_entry_size': '기억파일.공개파일크기'})
     공개목록.update({'jdraw_prepare': '화면합성.준비', 'jdraw_width': '화면합성.너비얻기',
@@ -58,7 +58,7 @@ def 시작():
         if 심볼.startswith('jstream_') or 심볼.startswith('jnet_') and 심볼 not in ('jnet_put', 'jnet_get'):
             공개목록[심볼.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = 공개목록.pop(심볼)
     예제들 = ['public final class 꾸러미 { public static void 준비() {']
-    for 경로 in sorted((기준 / '예제').iterdir()):
+    for 경로 in sorted((기준 / 'jemānāe').iterdir()):
         if 경로.is_file():
             예제들.append('명령해석기.정적파일(%s, %s);' %
                 (json.dumps(경로.name), json.dumps(경로.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def 시작():
         클래스경로 = Path(작업경로)
         실행(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', 클래스경로, '-sourcepath', 클래스경로, '-d', 클래스경로] + sorted((기준 / '원문').glob('*.java')) + [빌드경로 / '꾸러미.java', 빌드경로 / '예제꾸러미.java'])
-        # 파일·셸·창 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # baeļ·셸·창 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
         인수배열 = ['sh', 저장소 / 'compiler/미리번역.sh', '--entry', '핵심.시작', '--heap-words', '1048576', '-o', 빌드경로 / 'kernel-java.c']
         for 심볼, 메소드 in sorted(공개목록.items()):
             인수배열 += ['--export', 심볼 + '=' + 메소드]
@@ -97,7 +97,7 @@ def 시작():
         실행([번역기] + 원본설정 + 추가영역 + 포함인수 + ['-c', 원본자료, '-o', 빌드경로 / 출력결과])
     실행([묶음도구, 'rcs', 빌드경로 / 'libposix-kor-arm64.a', 빌드경로 / 'posix.o'])
     실행([연결편집기, '--gc-sections', '-T', 기준 / '부팅/배치.ld', '-Map', 빌드경로 / 'kernel.map', '-o', 빌드경로 / 'kernel.elf'] +
-        [빌드경로 / 이름 for 이름 in ('entry.o', 'java.o', 'board.o', 'drawing.o', 'terminal.o', 'widgets.o', 'font.o', 'user.o', 'programs.o', 'cpp.o')] + ['--start-group', 빌드경로 / 'libposix-kor-arm64.a', 통신사용, 원격사용, 빌드경로 / 'remote/libassh.a', 빌드경로 / 'remote/libbearssl.a', '--end-group'])
+        [빌드경로 / āt for āt in ('entry.o', 'java.o', 'board.o', 'drawing.o', 'terminal.o', 'widgets.o', 'font.o', 'user.o', 'programs.o', 'cpp.o')] + ['--start-group', 빌드경로 / 'libposix-kor-arm64.a', 통신사용, 원격사용, 빌드경로 / 'remote/libassh.a', 빌드경로 / 'remote/libbearssl.a', '--end-group'])
     실행([목적파일변환기, '-O', 'binary', 빌드경로 / 'kernel.elf', 빌드경로 / 'kernel8.img'])
     꾸러미명세 = {'target': 'raspberry-pi-4-bare-metal-aarch64', 'linux': False,
                 'java': 'static subset AOT through freestanding C',
@@ -134,8 +134,8 @@ def 시작():
                 'rdp': False,
                 'gui': 'four native terminal windows and Swing subset peers; guest VNC server with native input; optional QEMU VNC bridge',
                 'native_usb_input': False, 'full_swing': False, 'swing_subset': True, 'sha256': {}}
-    for 이름 in ('kernel8.img', 'kernel.elf', 'libposix-kor-arm64.a', 'libposix-kor-user.a', 'user/demo.elf', 'user/fault.elf', 'user/network.elf', 'user/java-tools.elf', 'user/python.elf', 'user/vi.elf', 'user/cc.elf'):
-        꾸러미명세['sha256'][이름] = hashlib.sha256((빌드경로 / 이름).read_bytes()).hexdigest()
+    for āt in ('kernel8.img', 'kernel.elf', 'libposix-kor-arm64.a', 'libposix-kor-user.a', 'user/demo.elf', 'user/fault.elf', 'user/network.elf', 'user/java-tools.elf', 'user/python.elf', 'user/vi.elf', 'user/cc.elf'):
+        꾸러미명세['sha256'][āt] = hashlib.sha256((빌드경로 / āt).read_bytes()).hexdigest()
     (빌드경로 / 'build.json').write_text(json.dumps(꾸러미명세, indent=2) + '\n')
     print('완료:', 빌드경로 / 'kernel8.img')
 

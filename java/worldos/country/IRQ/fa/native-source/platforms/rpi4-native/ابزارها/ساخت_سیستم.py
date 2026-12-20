@@ -35,7 +35,7 @@ def اجرا_2():
     قلم_داده_ها = (نمایش_دادن_جذر / 'vendor/terminal-font.bin').read_bytes()
     if len(قلم_داده_ها) != 65616 * 32 or hashlib.sha256(قلم_داده_ها).hexdigest() != قلم_اطلاعات['sha256']:
         raise SystemExit('پایانه قلم_مقدار اندازه/SHA256 불일치')
-    صادرکردن_جدول = {'jshell_interactive': '셸입출력.فناوری_اطلاعات_محاوره_ای', 'jshell_output': '셸입출력.خروجی', 'jshell_input': '셸입출력.입력', 'java_task': 'هسته.작업', 'jfs_path_start': 'حافظه_فایل.مسیر_شروع',
+    صادرکردن_جدول = {'jshell_interactive': '셸입출력.فناوری_اطلاعات_محاوره_ای', 'jshell_output': '셸입출력.خروجی', 'jshell_input': '셸입출력.ورودی', 'java_task': 'هسته.작업', 'jfs_path_start': 'حافظه_فایل.مسیر_شروع',
                'jfs_path_byte': 'حافظه_فایل.مسیر_بایت', 'jfs_open': 'حافظه_فایل.باز_کردن',
                'jfs_read': 'حافظه_فایل.خواندن', 'jfs_write': 'حافظه_فایل.نوشتن',
                'jfs_seek': 'حافظه_فایل.جستجو_کردن_مرتب_کردن', 'jfs_close': 'حافظه_فایل.بستن',
@@ -58,7 +58,7 @@ def اجرا_2():
         if نماد_مقدار.startswith('jstream_') or نماد_مقدار.startswith('jnet_') and نماد_مقدار not in ('jnet_put', 'jnet_get'):
             صادرکردن_جدول[نماد_مقدار.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = صادرکردن_جدول.pop(نماد_مقدار)
     예제들 = ['public final class دسته_کردن { public static void آماده_کردن() {']
-    for مسیر in sorted((نمایش_دادن_جذر / '예제').iterdir()):
+    for مسیر in sorted((نمایش_دادن_جذر / 'مثال').iterdir()):
         if مسیر.is_file():
             예제들.append('명령해석기.ایستا_فایل(%s, %s);' %
                 (json.dumps(مسیر.name), json.dumps(مسیر.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def اجرا_2():
         کلاس_مسیر = Path(작업경로)
         اجرا_فرمان(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', کلاس_مسیر, '-sourcepath', کلاس_مسیر, '-d', کلاس_مسیر] + sorted((نمایش_دادن_جذر / 'مبداء').glob('*.java')) + [ساخت_مسیر / 'دسته_کردن.java', ساخت_مسیر / '예제꾸러미.java'])
-        # پرونده·واسط·پنجره 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # پرونده·واسط·پنجره 세션·통신과 Java اکران 합성 배열을 모두 수용한다.
         آرگومان_آرايه = ['sh', مخزن_جذر / 'compiler/미리번역.sh', '--entry', 'هسته.اجرا_2', '--heap-words', '1048576', '-o', ساخت_مسیر / 'kernel-java.c']
         for نماد_مقدار, روش_ورودی in sorted(صادرکردن_جدول.items()):
             آرگومان_آرايه += ['--export', نماد_مقدار + '=' + روش_ورودی]
@@ -91,7 +91,7 @@ def اجرا_2():
             (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], نمایش_دادن_جذر / 'دستگاه/کاربر.c', 'user.o'),
             (시언어번역기, [], نمایش_دادن_جذر / '부팅/ورودی_نقطه_مقدار.S', 'entry.o'),
             (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 포직스경로 / 'اتصال.c', 'posix.o'),
-            (시플플번역기, ['-std=c++11', '-fno-exceptions', '-fno-rtti', '-Wall', '-Wextra', '-Werror'], نمایش_دادن_جذر / '시험/فایل_تماس_ها.cpp', 'cpp.o')]
+            (시플플번역기, ['-std=c++11', '-fno-exceptions', '-fno-rtti', '-Wall', '-Wextra', '-Werror'], نمایش_دادن_جذر / 'آزمونها/فایل_تماس_ها.cpp', 'cpp.o')]
     for 번역기, 추가영역, 원본자료, 출력결과 in 빌드작업:
         원본설정 = [فایل_ورودی for فایل_ورودی in 설정비트 if فایل_ورودی != '-mgeneral-regs-only'] if 원본자료.suffix == '.S' else 설정비트
         اجرا_فرمان([번역기] + 원본설정 + 추가영역 + 포함인수 + ['-c', 원본자료, '-o', ساخت_مسیر / 출력결과])

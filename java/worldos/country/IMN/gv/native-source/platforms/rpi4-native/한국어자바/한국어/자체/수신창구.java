@@ -9,7 +9,7 @@ public final class 수신창구 {
         } catch (java.io.IOException Doilleid) { throw 예외변환.입출력(Doilleid); }
         catch (RuntimeException Doilleid) { throw 예외변환.실행(Doilleid); }
     }
-    public static 수신창구 열기(int 접속번호) throws 입출력예외 {
+    public static 수신창구 Foashley(int 접속번호) throws 입출력예외 {
         try { return new 수신창구(접속번호);
         } catch (java.io.IOException Doilleid) { throw 예외변환.입출력(Doilleid); }
         catch (RuntimeException Doilleid) { throw 예외변환.실행(Doilleid); }
@@ -26,7 +26,7 @@ public final class 수신창구 {
         catch (RuntimeException Doilleid) { throw 예외변환.실행(Doilleid); }
     }
     public boolean 닫힘() { return 표준창구.isClosed(); }
-    public void 닫기() throws 입출력예외 {
+    public void Dooiney() throws 입출력예외 {
         try { 표준창구.close();
         } catch (java.io.IOException Doilleid) { throw 예외변환.입출력(Doilleid); }
         catch (RuntimeException Doilleid) { throw 예외변환.실행(Doilleid); }

@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(ପାଠ୍ଯ):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', ପାଠ୍ଯ):
         raise argparse.ArgumentTypeError('ସ୍ପଷ୍ଟତା_ମୂଲ୍ୟ ଫର୍ମାଟ୍_ମୂଲ୍ୟ: 1920x1080')
-    너비, 높이 = map(int, ପାଠ୍ଯ.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('ସମର୍ଥନ_ମୂଲ୍ୟ କ୍ଲିପ୍: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    ପ୍ରସ୍ଥ, ଉଚ୍ଚତା = map(int, ପାଠ୍ଯ.split('x'))
+    if not (640 <= ପ୍ରସ୍ଥ <= 1920 and 480 <= ଉଚ୍ଚତା <= 1080):
+        raise argparse.ArgumentTypeError('ସମର୍ଥନ_ମୂଲ୍ୟ କ୍ଲିପ୍: ପ୍ରସ୍ଥ 640~1920, ଉଚ୍ଚତା 480~1080')
+    return ପ୍ରସ୍ଥ, ଉଚ୍ଚତା
 
 
 def ନିର୍ଦ୍ଦେଶ(ସ୍ପଷ୍ଟତା_ମୂଲ୍ୟ=(640, 480)):
@@ -61,17 +61,17 @@ def ନିର୍ଦ୍ଦେଶ(ସ୍ପଷ୍ଟତା_ମୂଲ୍ୟ=(640, 4
     지원목록 = subprocess.check_output(ପୃଷ୍ଠପଟ_ମୂଲ୍ୟ + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = 해상도읽기('{}x{}'.format(*ସ୍ପଷ୍ଟତା_ମୂଲ୍ୟ))
+    ପ୍ରସ୍ଥ, ଉଚ୍ଚତା = 해상도읽기('{}x{}'.format(*ସ୍ପଷ୍ଟତା_ମୂଲ୍ୟ))
     return ପୃଷ୍ଠପଟ_ମୂଲ୍ୟ + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
-                   '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
+                   '-global', 'bcm2835-fb.xres=' + str(ପ୍ରସ୍ଥ),
+                   '-global', 'bcm2835-fb.yres=' + str(ଉଚ୍ଚତା), '-kernel',
                    str(ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍ / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
 
 def ଚଳାନ୍ତୁ():
     인수해석기 = argparse.ArgumentParser(description='자체 Java Pi4 କେନ୍ଦ୍ରିକ_ମୂଲ୍ୟ. 직렬 셸은 Ctrl+A X, --desktop은 Ctrl+C로 ପ୍ରସ୍ଥାନ_ଅନୁପ୍ରୟୋଗ.')
     인수해석기.add_argument('--display', default='none', help='none 또는 gtk/sdl (ଆୟୋଜକ ସମର୍ଥନ_ମୂଲ୍ୟ 필요)')
-    인수해석기.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 화면 ଆକାର. 예: 1920x1080; ଡିଫଲ୍ଟ_ମାନ 640x480')
+    인수해석기.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 ପରଦା ଆକାର. 예: 1920x1080; ଡିଫଲ୍ଟ_ମାନ 640x480')
     인수해석기.add_argument('--vnc', help='예: 127.0.0.1:2 → VNC ହାର୍ଡୱେର୍_ପୋର୍ଟ 5902. କୀ_ମୂଲ୍ୟ 입력은 UART 터미널에서 합니다.')
     인수해석기.add_argument('--desktop', action='store_true', help='VNC 키보드/한글 입력을 UART로 연결하고 GUI 터미널을 엽니다.')
     인수해석기.add_argument('--port', type=int, default=5902, help='--desktop의 localhost VNC ହାର୍ଡୱେର୍_ପୋର୍ଟ')

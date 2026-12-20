@@ -13,10 +13,10 @@ Palotlalo = int
 다시시도오류 = 11
 
 class tsamaiso_phoso(OSError):
-    def __init__(자신, tshupane, 설명="Tsamaisotiriso 작업에 실패했습니다."):
-        super().__init__(tshupane, 설명)
+    def __init__(자신, tshupane, Tlhaloso="Tsamaisotiriso 작업에 실패했습니다."):
+        super().__init__(tshupane, Tlhaloso)
         자신.tshupane = tshupane
-        자신.설명 = 설명
+        자신.Tlhaloso = Tlhaloso
 
 def 운영호출(TIRISO_Boleng, *인수):
     try:

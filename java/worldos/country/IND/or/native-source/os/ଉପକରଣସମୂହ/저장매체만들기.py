@@ -14,5 +14,5 @@ def ସୃଷ୍ଟି_ଏଣ୍ଟ୍ରି(ପଥ):
 if __name__ == '__main__':
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('ପଥ')
-    인수 = 해석기.parse_args()
-    ସୃଷ୍ଟି_ଏଣ୍ଟ୍ରି(인수.ପଥ)
+    ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ = 해석기.parse_args()
+    ସୃଷ୍ଟି_ଏଣ୍ଟ୍ରି(ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.ପଥ)

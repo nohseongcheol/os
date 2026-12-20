@@ -27,7 +27,7 @@ def Εκτέλεση_2():
         'δικαίωμα_ελέγχω': '''public class δικαίωμα_ελέγχω {
  public static void main(String[] Παράμετροι) {
   System.out.println("EL0_PROBE_READY");
-  int 수 = 0; while (true) { 수++; }
+  int αριθμός = 0; while (true) { αριθμός++; }
  }
 }''',
         'δίκτυο_ελέγχω': '''import java.net.*;
@@ -87,8 +87,8 @@ public class λαμβάνω_ελέγχω {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             επιλέγω_στοιχείο = selectors.DefaultSelector()
             επιλέγω_στοιχείο.register(διεργασία_τιμή.stdout, selectors.EVENT_READ)
-            def λαμβάνω(εμφανίζω_τιμή=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def λαμβάνω(εμφανίζω_τιμή=b'jkoros-native> ', 처음=0, Όριο=60):
+                끝 = time.monotonic() + Όριο
                 while εμφανίζω_τιμή not in καταγράφω_ρεκόρ[처음:]:
                     if time.monotonic() > 끝 or διεργασία_τιμή.poll() is not None:
                         raise AssertionError('Missing ' + repr(εμφανίζω_τιμή) + '\n' + καταγράφω_ρεκόρ[처음:].decode('utf-8', 'replace'))
@@ -111,8 +111,8 @@ public class λαμβάνω_ελέγχω {
                 έλεγχος_τιμή.connect(str(έλεγχος_διαδρομή))
                 ροή_τιμή = έλεγχος_τιμή.makefile('rwb')
                 json.loads(ροή_τιμή.readline())
-                def αίτηση(명령어, Παράμετροι=None):
-                    δεδομένα = {'execute': 명령어}
+                def αίτηση(εντολή, Παράμετροι=None):
+                    δεδομένα = {'execute': εντολή}
                     if Παράμετροι is not None:
                         δεδομένα['arguments'] = Παράμετροι
                     ροή_τιμή.write((json.dumps(δεδομένα) + '\n').encode())
@@ -184,7 +184,7 @@ public class λαμβάνω_ελέγχω {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(καταγράφω_ρεκόρ)
                 στέλνω('java ΠαράδειγμαΠαραθύρου\n'.encode())
-                λαμβάνω('GUI 예제 Προετοίμασε: ΠαράδειγμαΠαραθύρου\r\n'.encode(), 처음)
+                λαμβάνω('GUI παράδειγμα Προετοίμασε: ΠαράδειγμαΠαραθύρου\r\n'.encode(), 처음)
                 처음 = len(καταγράφω_ρεκόρ)
                 στέλνω(bytes([30, 2, 1, 0, 0, 0, 0]))
                 λαμβάνω(처음=처음)

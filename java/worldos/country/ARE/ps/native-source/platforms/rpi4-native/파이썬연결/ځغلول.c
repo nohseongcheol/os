@@ -20,8 +20,8 @@ static mp_obj_t 파일객체열기(size_t 개수, const mp_obj_t *인수, mp_map
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, 파일객체열기);
 
 mp_uint_t mp_hal_stdout_tx_strn(const char *ليکنه, size_t اوږدوالى_ارزښت) {
-    intptr_t 결과 = 사용자호출(1, 1, (uintptr_t)ليکنه, اوږدوالى_ارزښت, 0, 0, 0);
-    return 결과 < 0 ? 0 : 결과;
+    intptr_t نتيجه = 사용자호출(1, 1, (uintptr_t)ليکنه, اوږدوالى_ارزښت, 0, 0, 0);
+    return نتيجه < 0 ? 0 : نتيجه;
 }
 void mp_hal_stdout_tx_str(const char *مزى_اومتوک) { mp_hal_stdout_tx_strn(مزى_اومتوک, strlen(مزى_اومتوک)); }
 void mp_hal_stdout_tx_strn_cooked(const char *مزى_اومتوک, size_t 개수) { mp_hal_stdout_tx_strn(مزى_اومتوک, 개수); }
@@ -92,3 +92,5 @@ int کارن_پيل(int 미사용값) {
     }
     mp_deinit(); return انکړ_ارزښت;
 }
+
+extern __typeof__(کارن_پيل) user_start __attribute__((alias("کارن_پيل")));

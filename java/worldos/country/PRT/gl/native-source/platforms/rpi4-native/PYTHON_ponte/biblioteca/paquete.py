@@ -150,11 +150,11 @@ def instalar_VALOR(solicitude, número_do_porto):
             부분들 = CAMIÑO.split("/")
             for 수 in range(2, len(부분들)):
                 directorio_VALOR = "/".join(부분들[:수])
-                종류 = sistema_operativo.path_kind(directorio_VALOR)
-                if 종류 == 0:
+                tipo = sistema_operativo.path_kind(directorio_VALOR)
+                if tipo == 0:
                     sistema_operativo.mkdir(directorio_VALOR)
                     만든폴더.append(directorio_VALOR)
-                elif 종류 != 2:
+                elif tipo != 2:
                     raise ValueError("directorio_VALOR 경로에 파일이 있습니다: " + directorio_VALOR)
             만든파일.append(CAMIÑO)
             escribir_LOG(CAMIÑO, datos)

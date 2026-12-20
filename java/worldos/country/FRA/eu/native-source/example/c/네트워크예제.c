@@ -13,11 +13,11 @@ int main(int arg_ZENBATU,char **Argumentuak) {
     helbide.ataka_zenbaki=망차례짧은수(ataka_balio);helbide.Internet_helbide.helbide_balio=sare_osoko_zenbaki(0x0a000202);
     const char 전문[]="C UDP eu";
     if(자료전문보내기(amaiera_puntu,전문,sizeof(전문)-1,0,(struct 통신주소 *)&helbide,sizeof(helbide))!=sizeof(전문)-1)return 5;
-    char erantzun[512];unsigned Exekutatu_2=밀리초();int RECEIVED_ZENBATU;
+    char erantzun[512];unsigned Exekutatu_2=milisegundo();int RECEIVED_ZENBATU;
     do {
         RECEIVED_ZENBATU=자료전문받기(amaiera_puntu,erantzun,sizeof(erantzun),0,0,0);
         if(RECEIVED_ZENBATU<0&&errorearen_zenbaki!=다시시도오류)return 6;
-    } while(RECEIVED_ZENBATU<0&&(unsigned)(밀리초()-Exekutatu_2)<700);
+    } while(RECEIVED_ZENBATU<0&&(unsigned)(milisegundo()-Exekutatu_2)<700);
     itxi_fitxategi(amaiera_puntu);if(RECEIVED_ZENBATU!=sizeof(전문)-1)return 7;
     for(int 수=0;수<RECEIVED_ZENBATU;수++)if(전문[수]!=erantzun[수])return 8;
     return Irteera("C 네트워크 egiaztatu: UDP eu\n");

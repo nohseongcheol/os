@@ -5,9 +5,9 @@ import java.util.Arrays;
 
 /** VGA 문자 방식과 같은 80x25 문자 화면 모형이다. */
 public final class वर्ण_प्रदर्शन {
-    public static final int 너비 = 80;
-    public static final int 높이 = 25;
-    private final char[] 문자들 = new char[너비 * 높이];
+    public static final int रुंदाय = 80;
+    public static final int उंचाय = 25;
+    private final char[] 문자들 = new char[रुंदाय * उंचाय];
     private int 가로;
     private int उबें_स्थिती;
 
@@ -24,11 +24,11 @@ public final class वर्ण_प्रदर्शन {
             } else {
                 문자출력(가로++, उबें_स्थिती, 문자);
             }
-            if (가로 >= 너비) {
+            if (가로 >= रुंदाय) {
                 가로 = 0;
                 उबें_स्थिती++;
             }
-            if (उबें_स्थिती >= 높이) {
+            if (उबें_स्थिती >= उंचाय) {
                 위로밀기();
             }
         }
@@ -36,7 +36,7 @@ public final class वर्ण_प्रदर्शन {
 
     public char 문자(int 가로, int उबें_स्थिती) {
         पुनर्तपासणी_करची_स्थिती(가로, उबें_स्थिती);
-        return 문자들[उबें_स्थिती * 너비 + 가로];
+        return 문자들[उबें_स्थिती * रुंदाय + 가로];
     }
 
     public void 지우기() {
@@ -47,17 +47,17 @@ public final class वर्ण_प्रदर्शन {
 
     private void 문자출력(int 가로, int उबें_स्थिती, char 문자) {
         पुनर्तपासणी_करची_स्थिती(가로, उबें_स्थिती);
-        문자들[उबें_स्थिती * 너비 + 가로] = 문자;
+        문자들[उबें_स्थिती * रुंदाय + 가로] = 문자;
     }
 
     private void 위로밀기() {
-        System.arraycopy(문자들, 너비, 문자들, 0, 너비 * (높이 - 1));
-        Arrays.fill(문자들, 너비 * (높이 - 1), 문자들.length, ' ');
-        उबें_स्थिती = 높이 - 1;
+        System.arraycopy(문자들, रुंदाय, 문자들, 0, रुंदाय * (उंचाय - 1));
+        Arrays.fill(문자들, रुंदाय * (उंचाय - 1), 문자들.length, ' ');
+        उबें_स्थिती = उंचाय - 1;
     }
 
     private void पुनर्तपासणी_करची_स्थिती(int 가로, int उबें_स्थिती) {
-        if (가로 < 0 || 가로 >= 너비 || उबें_स्थिती < 0 || उबें_स्थिती >= 높이) {
+        if (가로 < 0 || 가로 >= रुंदाय || उबें_स्थिती < 0 || उबें_स्थिती >= उंचाय) {
             throw new IllegalArgumentException("화면 위치가 올바르지 않습니다.");
         }
     }

@@ -118,7 +118,7 @@ def 웹읽기(ອີເມວ, 한도):
         raise ValueError('PyPI HTTPS 배포 주소만 허용합니다.')
     with urllib.request.urlopen(ອີເມວ, timeout=30) as ຕອບກັບ:
         if not ຕອບກັບ.geturl().startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-            raise ValueError('예상하지 않은 배포 ອີເມວ 이동')
+            raise ValueError('예상하지 않은 배포 ອີເມວ ຍ້າຍ')
         ຂໍ້ມູນ = ຕອບກັບ.read(한도 + 1)
     if len(ຂໍ້ມູນ) > 한도:
         raise ValueError('배포 ຟາຍ ຂະ_ຫນາດ 제한 초과')
@@ -203,21 +203,21 @@ class 꾸러미요청(socketserver.BaseRequestHandler):
 
 class 꾸러미중계:
     def __init__(자신, ຫມາຍເລກພອດ=8027, ທາງໂຄຈອນ=None, ເທັກໂນໂລຢີຂໍ້ມູນຂ່າວສານ_ອອບລາຍ=False):
-        자신.서버 = socketserver.TCPServer(('127.0.0.1', ຫມາຍເລກພອດ), 꾸러미요청, bind_and_activate=False)
-        자신.서버.allow_reuse_address = True
-        자신.서버.server_bind()
-        자신.서버.server_activate()
-        자신.서버.ຣີໂພຊິທໍຣີ_ເລກຮາກ = ຂາຍສ່ວນຕ່າງຮວມເຂົ້າດ້ວຍກັນ_ຣີໂພຊິທໍຣີ(ທາງໂຄຈອນ or ໂຄງ_ການ_ເລກຮາກ/'build/pip-cache', ເທັກໂນໂລຢີຂໍ້ມູນຂ່າວສານ_ອອບລາຍ)
-        자신.ຫມາຍເລກພອດ = 자신.서버.server_address[1]
-        자신.ສອດຕໍ່_ຄ່າ = threading.Thread(target=자신.서버.serve_forever, kwargs={'poll_interval': .1}, daemon=True)
+        자신.ເຊີຟເວີ = socketserver.TCPServer(('127.0.0.1', ຫມາຍເລກພອດ), 꾸러미요청, bind_and_activate=False)
+        자신.ເຊີຟເວີ.allow_reuse_address = True
+        자신.ເຊີຟເວີ.server_bind()
+        자신.ເຊີຟເວີ.server_activate()
+        자신.ເຊີຟເວີ.ຣີໂພຊິທໍຣີ_ເລກຮາກ = ຂາຍສ່ວນຕ່າງຮວມເຂົ້າດ້ວຍກັນ_ຣີໂພຊິທໍຣີ(ທາງໂຄຈອນ or ໂຄງ_ການ_ເລກຮາກ/'build/pip-cache', ເທັກໂນໂລຢີຂໍ້ມູນຂ່າວສານ_ອອບລາຍ)
+        자신.ຫມາຍເລກພອດ = 자신.ເຊີຟເວີ.server_address[1]
+        자신.ສອດຕໍ່_ຄ່າ = threading.Thread(target=자신.ເຊີຟເວີ.serve_forever, kwargs={'poll_interval': .1}, daemon=True)
 
     def __enter__(자신):
         자신.ສອດຕໍ່_ຄ່າ.start()
         return 자신
 
     def __exit__(자신, *인수):
-        자신.서버.shutdown()
-        자신.서버.server_close()
+        자신.ເຊີຟເວີ.shutdown()
+        자신.ເຊີຟເວີ.server_close()
         자신.ສອດຕໍ່_ຄ່າ.join(timeout=2)
 
 

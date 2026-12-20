@@ -100,14 +100,14 @@ public final class मेमोरी_फाइल_प्रणाली {
         }
     }
 
-    static void 예제(String फाइल, String सामग्री_मान) {
+    static void उदाहरणहरू(String फाइल, String सामग्री_मान) {
         for (int 수 = 0; 수 < 64; 수++) नाम[수] = 수 < फाइल.length() ? फाइल.charAt(수) : 0;
         for (int 수 = 0; 수 < सामग्री_मान.length(); 수++) सम्पादन_गर्नुहोस्_मान[수] = सामग्री_मान.charAt(수);
         भण्डार_गर्नुहोस्_मान(नाम, फाइल.length(), सम्पादन_गर्नुहोस्_मान, सामग्री_मान.length());
     }
 
     static void तयार_गर्नुहोस्() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        उदाहरणहरू("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int समूह_मान = मोबाइल_मान.자바파일묶음(), आकार = मोबाइल_मान.자바파일묶음크기();
         if (आकार < 8 || 실행관리.수(समूह_मान) != 0x464a4b4a) { पाठ_टर्मिनल.लेख्नुहोस्("올바르지 않은 Java फाइल समूह_मान\n"); return; }
         int 개수 = 실행관리.수(समूह_मान + 4);

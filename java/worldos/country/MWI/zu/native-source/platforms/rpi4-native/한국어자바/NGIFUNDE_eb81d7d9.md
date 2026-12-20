@@ -1,7 +1,7 @@
-# Isi_Zulu Java 통신·i_I_O·예외 API
+# Isi_Zulu Java Ukuxoxisana·i_I_O·예외 API
 
 패키지는 `Isi_Zulu.자체`다. singatha `javac --release 8`로 컴파일한 class를
-자체 ARM64 커널의 JVM에서 실행한다. 통신·Ihele·예외 API는 OpenJDK와 대조한다. 아래의 직접 구현한 화면·작업 uhlu_lwemilayezo_inani API는 자체 JVM 전용이다.
+자체 ARM64 커널의 JVM에서 실행한다. Ukuxoxisana·Ihele·예외 API는 OpenJDK와 대조한다. 아래의 직접 구현한 화면·작업 uhlu_lwemilayezo_inani API는 자체 JVM 전용이다.
 기존 표준 Java umtapo 전체의 Isi_Zulu 번역판은 아니다.
 
 ```java
@@ -13,10 +13,10 @@ public class iNethiwekhi {
         try {
             Xhumanisa.대기시간(700);
             Xhumanisa.출력().Bhala(문자.부호화("안녕하세요\n"));
-            입력흐름 입력 = Xhumanisa.입력();
-            출력.수쓰기(입력.Funda());
+            입력흐름 Umfakela = Xhumanisa.Umfakela();
+            출력.수쓰기(Umfakela.Funda());
         } catch (대기시간초과예외 Iphutha) {
-            출력.bhala_umugqa(Iphutha.설명());
+            출력.bhala_umugqa(Iphutha.Ukulanda());
         } finally {
             Xhumanisa.Vala();
         }
@@ -31,13 +31,13 @@ umsebenzisi 예제에서 직접 호출할 필요가 없다. `try/catch/throws` �
 
 | uhlobo_inani | Isi_Zulu 호출 |
 |---|---|
-| uxhumano | `Vula(ikheli, 접속번호)`, `입력()`, `출력()`, `대기시간(밀리초)`, `접속번호()`, `지역접속번호()`, `연결됨()`, `닫힘()`, `Vala()` |
+| uxhumano | `Vula(ikheli, 접속번호)`, `Umfakela()`, `출력()`, `대기시간(밀리초)`, `접속번호()`, `지역접속번호()`, `연결됨()`, `닫힘()`, `Vala()` |
 | 수신창구 | `Vula(접속번호)`, `받기()`, `접속번호()`, `대기시간(밀리초)`, `닫힘()`, `Vala()` |
 | 입력흐름 | `Funda()`, `Funda(byte[])`, `Funda(byte[], Sebenzisa, ubude_inani)`, `Vala()` |
 | 출력흐름 | `Bhala(int)`, `Bhala(byte[])`, `Bhala(byte[], Sebenzisa, ubude_inani)`, `내보내기()`, `Vala()` |
 | 전문통로 | `Vula(접속번호)`, `Thumela(ikheli, 접속번호, Itekisi)`, `받기()`, `대기시간(밀리초)`, `접속번호()`, `닫힘()`, `Vala()` |
-| 연결통신 | `Vula(...)`, `수신열기(...)`는 위 Isi_Zulu 객체를 반환 |
-| 검사 | `참인지(isimo, 까닭)` |
+| 연결통신 | `Vula(...)`, `수신열기(...)`는 Phezulu Isi_Zulu 객체를 반환 |
+| 검사 | `참인지(isimo, umsuka)` |
 
 TCP 입력은 한 번에 요청한 모든 바이트가 도착한다고 가정하지 않는다.
 `Funda()`의 Ihele 끝은 -1, AMALUNGU_AFANAYO_inani 읽기의 반환값은 ulwazi_ngokwenzekile_imininingwane 읽은 길이다.
@@ -45,20 +45,20 @@ TCP 입력은 한 번에 요청한 모든 바이트가 도착한다고 가정하
 UDP 전문은 현재 자체 커널에서 512바이트까지 받으며, 주소는 idijithi_inani IPv4를 사용한다.
 `localhost` 루프백 외의 Igama 풀이(DNS)는 자체 커널에 아직 없다.
 
-기존 `연결통신.Xhumanisa/듣기/받기`, `통신.Vula/Thumela/받기`는 표준 Java 객체를
+기존 `연결통신.Xhumanisa/듣기/받기`, `Ukuxoxisana.Vula/Thumela/받기`는 표준 Java 객체를
 사용하던 코드와의 연결용이다. 새 코드는 `uxhumano`, `수신창구`, `전문통로`를 쓴다.
 
 ## Isi_Zulu 예외
 
-모든 아래 클래스는 inani_elimisiwe 생성자, `새예외("설명")` 형태의 uchunge_inani 생성자와
-`설명()`을 제공한다. ulwazi_ngokwenzekile_imininingwane 생성 문법은 `new 대기시간초과예외("기다림 끝")`이다.
+모든 Ezansi 클래스는 inani_elimisiwe 생성자, `새예외("Ukulanda")` 형태의 uchunge_inani 생성자와
+`Ukulanda()`을 제공한다. ulwazi_ngokwenzekile_imininingwane 생성 문법은 `new 대기시간초과예외("기다림 끝")`이다.
 
 | Isi_Zulu 예외 | 상위 uhlobo_inani / 용도 |
 |---|---|
 | 예외 | `java.lang.Exception`, 직접 던지는 일반 검사 예외 |
 | 실행예외 | `java.lang.RuntimeException` |
-| 입출력예외 | `java.io.IOException`, Isi_Zulu Ihele·통신 API의 검사 예외 |
-| 대기시간초과예외 | `입출력예외`, 통신 대기시간 초과 |
+| 입출력예외 | `java.io.IOException`, Isi_Zulu Ihele·Ukuxoxisana API의 검사 예외 |
+| 대기시간초과예외 | `입출력예외`, Ukuxoxisana 대기시간 초과 |
 | 주소확인예외 | `입출력예외`, ikheli qiniseka ukwehluleka_inani |
 | 파일없음예외 | `입출력예외`, Ihele Vula ukwehluleka_inani |
 | 통신예외 | `입출력예외`, 표준 SocketException 변환 |
@@ -75,10 +75,10 @@ UDP 전문은 현재 자체 커널에서 512바이트까지 받으며, 주소는
 | 가닥상태예외 | `java.lang.IllegalThreadStateException` |
 | 대기중단예외 | `java.lang.InterruptedException`, `작업.기다리기`의 대기 중단 |
 
-`예외`와 `실행예외`는 모든 Isi_Zulu 예외의 공통 부모가 아니다. 위 상속 관계를
-사용하며, Ihele·통신 전체를 잡으려면 `catch (입출력예외 Iphutha)`를 쓴다.
+`예외`와 `실행예외`는 모든 Isi_Zulu 예외의 공통 부모가 아니다. Phezulu 상속 관계를
+사용하며, Ihele·Ukuxoxisana 전체를 잡으려면 `catch (입출력예외 Iphutha)`를 쓴다.
 Isi_Zulu API가 표준 i_I_O 오류를 Isi_Zulu 예외로 변환한다.
-기존 Isi_Zulu 통신 호출에서 `SocketTimeoutException`을 잡던 코드는
+기존 Isi_Zulu Ukuxoxisana 호출에서 `SocketTimeoutException`을 잡던 코드는
 `대기시간초과예외`를 잡도록 옮긴다. 표준 `java.net`을 직접 사용하는 코드의
 예외 유형은 기존 Java 규약을 따른다.
 일반 Java 연산이 자동으로 던지는 표준 예외까지 이름을 바꾸지는 않는다.
@@ -92,7 +92,7 @@ Isi_Zulu API가 표준 i_I_O 오류를 Isi_Zulu 예외로 변환한다.
 cd /home/user/jkoros/platforms/rpi4-native
 make akha_isistimu
 javac --release 8 -encoding UTF-8 -cp dist/jkoros-native-korean.jar \
-  -d build/한국어사용 시험/자바/한국어통신시험.java
+  -d build/한국어사용 시험/Java/한국어통신시험.java
 python3 Amathuluzi/yenza_ifayela.py build/한국어사용/한국어통신시험.class
 make test-jvm
 ```
@@ -101,17 +101,17 @@ make test-jvm
 uhlobo_inani 경로로 사용한다. umthombo_isihlahla 묶음은 `dist/jkoros-native-korean-sources.zip`이다.
 게스트의 제한형 `javac`는 Isi_Zulu 예외의 `throws` 선언과 그 import를 인식한다.
 자체 JVM의 Thread.interrupt 동작을 새로 구현한 것은 아니다.
-try/catch·into_inani·소켓 예제 전체의 umthombo_isihlahla 컴파일은 singatha javac를 사용한다.
+try/catch·into_inani·소켓 umzekelo 전체의 umthombo_isihlahla 컴파일은 singatha javac를 사용한다.
 `/example/java/파일예제.java`는 게스트 javac로도 컴파일할 수 있다.
 
 ulwazi_ngokwenzekile_imininingwane TCP/UDP 예제는 [네트워크예제.java](../../../example/java/네트워크예제.java),
 yenza_umyalo 절차는 [example NGIFUNDE_eb81d7d9](../../../example/README.md),
 umthombo_isihlahla 명명 원칙은 [명명 NGIFUNDE_eb81d7d9](../명명/NGIFUNDE_eb81d7d9.md)에 있다.
 
-## Swing ifasitela 예제
+## Swing ifasitela umzekelo
 
 `/example/java/창예제.java`와 컴파일된 `.class`가 부팅 시 준비된다.
-`cd /example/java` 다음 `java 창예제`로 연다. Igama 입력, 인사하기 버튼,
+`cd /example/java` Okulandelayo `java 창예제`로 연다. Igama Umfakela, 인사하기 버튼,
 인사말과 qhafaza_inani 횟수 vuselela, X 닫기를 지원한다.
 
 | 기능 | Isi_Zulu 직접 API |
@@ -119,15 +119,15 @@ umthombo_isihlahla 명명 원칙은 [명명 NGIFUNDE_eb81d7d9](../명명/NGIFUND
 | Runnable / run | `실행할일.yenza_umsebenzi()` |
 | ActionListener / actionPerformed | `동작받이.동작받기(동작알림 알림)` |
 | ActionEvent | `동작알림.umyalo_I_SMS()`, `isigameko_umthombo()`, `thola_inkomba()` |
-| JFrame | `ifasitela(ifasitela_Isihloko, 폭, 높이)`, `hlanganisa_ilungu(화면구성요소)`, `khombisa_ifasitela()`, `Vala()`, `보이는가()` |
-| JButton | `inkinobho(Itekisi, 가로, 세로, 폭, 높이, 받이)`, `동작맡기기(받이)` |
+| JFrame | `ifasitela(ifasitela_Isihloko, 폭, ukuphakama)`, `hlanganisa_ilungu(화면구성요소)`, `khombisa_ifasitela()`, `Vala()`, `보이는가()` |
+| JButton | `inkinobho(Itekisi, 가로, 세로, 폭, ukuphakama, 받이)`, `동작맡기기(받이)` |
 | JLabel / JTextField | `uphawu(...)`, `I_SMS_inkundla_indawana(...)` |
-| 공통 화면 ilungu_inani | `화면구성요소.글읽기()`, `bhala_I_SMS(Itekisi)`, `자리정하기(가로, 세로, 폭, 높이)` |
+| 공통 화면 ilungu_inani | `화면구성요소.글읽기()`, `bhala_I_SMS(Itekisi)`, `자리정하기(가로, 세로, 폭, ukuphakama)` |
 | SwingUtilities.invokeLater | `isigameko_ujenge.나중에실행(실행할일)`, `사건처리중인가()` |
 | Thread | `작업가닥(실행할일)`, `qala_umsebenzi()`, `기다리기()`, `살아있는가()`, `misa_okwesikhashana_umsebenzi()` |
 | 명령행 | `Sebenzisa()`, `실행인수.개수()`, `실행인수.Itekisi(순번)` |
 
-위 클래스들은 `JButton`·`Thread` 등의 객체를 만들거나 보관하지 않는다.
+Phezulu 클래스들은 `JButton`·`Thread` 등의 객체를 만들거나 보관하지 않는다.
 자체 JVM의 `한국어화면호출`, `Inqubo_uhlu_lwemilayezo`가 Isi_Zulu uhlobo_inani·indlela_inani·서술자를
 해석해 화면 요소와 yenza_umyalo 가닥을 직접 만든다. Isenzo 알림도 자체 객체이며
 콜백으로 `yenza_umsebenzi`와 `동작받기`를 직접 찾는다. 표준 Swing/Thread를
@@ -152,7 +152,7 @@ public class 가닥예제 implements 실행할일 {
 
 `example/java`의 다섯 소스는 예약어·리터럴 외 식별자를 한국어로 작성한다.
 AMALUNGU_AFANAYO_inani 인수 대신 `실행인수`, 길이는 `문자.바이트수`를 사용한다.
-표준 Java의 `main(String[])`도 계속 지원한다. 둘 다 정의되어 있으면
+표준 Java의 `main(String[])`도 Qhubeka 지원한다. bili 다 정의되어 있으면
 자체 실행기는 인수 없는 `Sebenzisa()`을 우선한다.
 기존 Isi_Zulu 화면 래퍼의 표준 `Component`/`Runnable`/`ActionListener` 인수와
 `작업.Sebenzisa(Runnable)`을 사용하던 코드는 새 Isi_Zulu 계약으로 수정하고 재컴파일한다.

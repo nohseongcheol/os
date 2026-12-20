@@ -11,7 +11,7 @@ public final class кантакт {
         } catch (java.io.IOException ПАМЫЛКА) { throw 예외변환.увод_вывад(ПАМЫЛКА); }
         catch (RuntimeException ПАМЫЛКА) { throw 예외변환.выканаць_каманда(ПАМЫЛКА); }
     }
-    public 입력흐름 입력() throws увод_вывад_выключэнне {
+    public 입력흐름 Увод() throws увод_вывад_выключэнне {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException ПАМЫЛКА) { throw 예외변환.увод_вывад(ПАМЫЛКА); }
         catch (RuntimeException ПАМЫЛКА) { throw 예외변환.выканаць_каманда(ПАМЫЛКА); }
@@ -21,15 +21,15 @@ public final class кантакт {
         } catch (java.io.IOException ПАМЫЛКА) { throw 예외변환.увод_вывад(ПАМЫЛКА); }
         catch (RuntimeException ПАМЫЛКА) { throw 예외변환.выканаць_каманда(ПАМЫЛКА); }
     }
-    public void 대기시간(int 밀리초) throws увод_вывад_выключэнне {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void 대기시간(int мілісекунда) throws увод_вывад_выключэнне {
+        try { 표준연결.setSoTimeout(мілісекунда);
         } catch (java.io.IOException ПАМЫЛКА) { throw 예외변환.увод_вывад(ПАМЫЛКА); }
         catch (RuntimeException ПАМЫЛКА) { throw 예외변환.выканаць_каманда(ПАМЫЛКА); }
     }
     public int нумар_порта() { return 표준연결.getPort(); }
     public int мясцовы_нумар_порта() { return 표준연결.getLocalPort(); }
     public boolean 닫힘() { return 표준연결.isClosed(); }
-    public boolean 연결됨() { return 표준연결.isConnected(); }
+    public boolean Злучана() { return 표준연결.isConnected(); }
     public void Закрыць() throws увод_вывад_выключэнне {
         try { 표준연결.close();
         } catch (java.io.IOException ПАМЫЛКА) { throw 예외변환.увод_вывад(ПАМЫЛКА); }

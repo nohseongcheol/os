@@ -6,18 +6,18 @@ public final class 명령해석기 {
     static boolean 앞줄복귀 = false;
     static boolean 줄넘침 = false;
 
-    static boolean 명령(String 이름) {
-        if (길이 < 이름.length()) return false;
-        for (int 번호 = 0; 번호 < 이름.length(); 번호++)
-            if (입력[번호] != 이름.charAt(번호)) return false;
-        return 길이 == 이름.length() || 입력[이름.length()] == ' ';
+    static boolean 명령(String ateq) {
+        if (길이 < ateq.length()) return false;
+        for (int 번호 = 0; 번호 < ateq.length(); 번호++)
+            if (입력[번호] != ateq.charAt(번호)) return false;
+        return 길이 == ateq.length() || 입력[ateq.length()] == ' ';
     }
 
     static void 도움말() {
         문자단말.쓰기("help | info | mem | alloc | free N | echo TEXT | clear | test | halt\n");
         문자단말.쓰기("apps | run NAME [ARGS] | net\n");
         문자단말.쓰기("ls | cat FILE | edit FILE | rm FILE | javac FILE.java | java CLASS [ARGS]\n");
-        문자단말.쓰기("sync (연결된 JKSTORE1 저장 장치에 파일 보존)\n");
+        문자단말.쓰기("sync (연결된 JKSTORE1 저장 장치에 Assiliaq 보존)\n");
     }
 
     static void 처리() {
@@ -62,38 +62,38 @@ public final class 명령해석기 {
         else if (명령("halt")) {
             문자단말.쓰기("HALTED\n");
             장치.정지();
-        } else 문자단말.쓰기("알 수 없는 명령입니다. help를 입력하세요.\n");
+        } else 문자단말.쓰기("알 normoru 없는 명령입니다. help를 입력하세요.\n");
     }
 
-    static void 받아쓰기(int 값) {
-        if (값 == 10 && 앞줄복귀) { 앞줄복귀 = false; return; }
-        앞줄복귀 = 값 == 13;
-        if (값 == 10 || 값 == 13) {
+    static void 받아쓰기(int Nalinga) {
+        if (Nalinga == 10 && 앞줄복귀) { 앞줄복귀 = false; return; }
+        앞줄복귀 = Nalinga == 13;
+        if (Nalinga == 10 || Nalinga == 13) {
             문자단말.문자(10);
             if (주기억파일체계.편집중) 주기억파일체계.편집줄(입력, 길이, 줄넘침);
             else 처리();
             길이 = 0;
             줄넘침 = false;
             문자단말.쓰기(주기억파일체계.편집중 ? "...> " : "jkoros> ");
-        } else if (값 == 8 || 값 == 127) {
+        } else if (Nalinga == 8 || Nalinga == 127) {
             if (길이 > 0) {
                 길이--;
                 문자단말.직렬바이트(8); 문자단말.직렬바이트(32); 문자단말.직렬바이트(8);
                 문자단말.화면문자(8);
             }
-        } else if (값 >= 32 && 값 < 127 && 길이 < 입력.length) {
-            입력[길이++] = 값;
-            문자단말.문자(값);
-        } else if (값 >= 32 && 값 < 127) 줄넘침 = true;
+        } else if (Nalinga >= 32 && Nalinga < 127 && 길이 < 입력.length) {
+            입력[길이++] = Nalinga;
+            문자단말.문자(Nalinga);
+        } else if (Nalinga >= 32 && Nalinga < 127) 줄넘침 = true;
     }
 
     static void 시작() {
         도움말();
         문자단말.쓰기("READY\njkoros> ");
         while (true) {
-            int 값 = 문자단말.직렬읽기();
-            if (값 < 0) 값 = 글쇠판.읽기();
-            if (값 >= 0) 받아쓰기(값);
+            int Nalinga = 문자단말.직렬읽기();
+            if (Nalinga < 0) Nalinga = tastatur.읽기();
+            if (Nalinga >= 0) 받아쓰기(Nalinga);
             else { 통신망.확인(); 장치.잠시양보(); }
         }
     }

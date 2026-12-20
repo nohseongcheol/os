@@ -15,8 +15,8 @@ def تشغيل():
     أداة_التطوير = Path(__file__).resolve().parent
     الناتج = وسيطة_صفيف.output.resolve()
     الناتج.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix='jkoros-sdk-', dir=str(الناتج.parent)) as 작업경로:
-        الملف_الوجهة, 실행파일 = Path(작업경로) / 'program.o', Path(작업경로) / 'program.elf'
+    with tempfile.TemporaryDirectory(prefix='jkoros-sdk-', dir=str(الناتج.parent)) as مسار_العمل:
+        الملف_الوجهة, الملف_التنفيذي = Path(مسار_العمل) / 'program.o', Path(مسار_العمل) / 'program.elf'
         أنظمة_المعلومات_الرمز_البريدي_لغة = وسيطة_صفيف.source.suffix == '.c'
         محول_برمجي_أداة = os.environ.get('ARM64_CC', 'clang') if أنظمة_المعلومات_الرمز_البريدي_لغة else os.environ.get('ARM64_CXX', 'clang++')
         لغة = ['-std=c11'] if أنظمة_المعلومات_الرمز_البريدي_لغة else ['-std=c++11', '-fno-exceptions', '-fno-rtti']
@@ -25,9 +25,9 @@ def تشغيل():
             '-fno-unwind-tables', '-fno-asynchronous-unwind-tables',
             '-O2', '-I', str(أداة_التطوير / 'include'), '-c', str(وسيطة_صفيف.source.resolve()), '-o', str(الملف_الوجهة)] + لغة)
         subprocess.check_call([os.environ.get('ARM64_LD', 'aarch64-linux-gnu-ld'), '-T', str(أداة_التطوير / 'user.ld'),
-            '-z', 'max-page-size=4096', '-o', str(실행파일), str(أداة_التطوير / 'lib/start.o'), str(أداة_التطوير / 'lib/runtime.o'),
+            '-z', 'max-page-size=4096', '-o', str(الملف_التنفيذي), str(أداة_التطوير / 'lib/start.o'), str(أداة_التطوير / 'lib/runtime.o'),
             str(الملف_الوجهة), str(أداة_التطوير / 'lib/libposix-kor-user.a')])
-        os.replace(str(실행파일), str(الناتج))
+        os.replace(str(الملف_التنفيذي), str(الناتج))
     print(الناتج)
 
 

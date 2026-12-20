@@ -38,5 +38,160 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "도구": "Ulpmiddeln",
+      "사각형": "rechtoek",
+      "정수": "gehêel_getal",
+      "초": "seconde",
+      "결과": "resultaat",
+      "둘": "twji",
+      "색": "gezichtskleur",
+      "언어": "toale",
+      "test_언어": "test_toale",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "결과": [
+      "resultaat",
+      "plm/28493536/vls-000"
+    ],
+    "도구": [
+      "Ulpmiddeln",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "twji",
+      "wikt-native/West Flemish",
+      {
+        "entry_language": "West Flemish",
+        "form": "twêe",
+        "language": "dum",
+        "relation": "inherited"
+      }
+    ],
+    "사각형": [
+      "rechtoek",
+      "wikt/rectangle"
+    ],
+    "색": [
+      "gezichtskleur",
+      "plm/31724147/vls-000"
+    ],
+    "언어": [
+      "toale",
+      "wikt-native/West Flemish",
+      {
+        "entry_language": "West Flemish",
+        "form": "tāle",
+        "language": "dum",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정수": [
+      "gehêel getal",
+      "wd/Q12503"
+    ],
+    "초": [
+      "seconde",
+      "wd/Q11574"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ]
+  },
+  "dictionary_sources": {
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/West Flemish/twji": {
+      "url": "https://en.wiktionary.org/wiki/twji#West_Flemish",
+      "language": "vls"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wikt-native/West Flemish/toale": {
+      "url": "https://en.wiktionary.org/wiki/toale#West_Flemish",
+      "language": "vls"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_toale",
+      "subject_role": "언어",
+      "attestation": [
+        "toale",
+        "wikt-native/West Flemish",
+        {
+          "entry_language": "West Flemish",
+          "form": "tāle",
+          "language": "dum",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/West Flemish/toale": {
+          "url": "https://en.wiktionary.org/wiki/toale#West_Flemish",
+          "language": "vls"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

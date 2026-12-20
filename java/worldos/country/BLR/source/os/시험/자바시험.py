@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 выканаць_каманда, няўдача_значэнне/рэсурс_значэнне 경계 시험."""
+"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 выканаць_каманда, няўдача_значэнне/рэсурс_значэнне мяжа 시험."""
 import argparse
 import hashlib
 import json
@@ -24,13 +24,13 @@ def рэдагаваць_значэнне(камп_ютар, Назва, кан�
         камп_ютар.чакае_стан('...> ', Выканаць)
     Выканаць = len(камп_ютар.журнал_запіс)
     камп_ютар.직렬.sendall(b'.save\n' if сховішча_значэнне else b'.cancel\n')
-    결과 = камп_ютар.чакае_стан('jkoros> ', Выканаць)
-    assert ('Saved:' if сховішча_значэнне else 'Cancelled; original preserved') in 결과, 결과
+    рэзультат = камп_ютар.чакае_стан('jkoros> ', Выканаць)
+    assert ('Saved:' if сховішча_значэнне else 'Cancelled; original preserved') in рэзультат, рэзультат
 
 
 def файл_адрас():
-    결과 = subprocess.check_output(['nm', '-n', str(Пазіцыя / 'build/kernel.elf')], universal_newlines=True)
-    for лінія in 결과.splitlines():
+    рэзультат = subprocess.check_output(['nm', '-n', str(Пазіцыя / 'build/kernel.elf')], universal_newlines=True)
+    for лінія in рэзультат.splitlines():
         if лінія.endswith(' ram_files'):
             return int(лінія.split()[0], 16)
     raise AssertionError('ram_files symbol missing')
@@ -50,7 +50,7 @@ def госць_файл(камп_ютар, слот_значэнне, Памер
 
 def 실행시험(종류):
     камп_ютар = віртуальны_камп_ютар(Пазіцыя / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, Сетка_значэнне=False)
-    결과 = {}
+    рэзультат = {}
     try:
         камп_ютар.Загад('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
         камп_ютар.Загад('java -version', ['class 45..52 subset; not OpenJDK', 'Exit: 0'])
@@ -99,7 +99,7 @@ def 실행시험(종류):
         기대 = ['720', '21', '0', 'true', 'false', 'true', '-2147483648', 'guest', '5', '2',
                 'sum=21', '12xfalse', 'logic=true', 'b', 'letter=b', '20']
         Выхад = камп_ютар.Загад('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
-        결과['guest_output'] = Выхад
+        рэзультат['guest_output'] = Выхад
         увядзенне_Спіс = камп_ютар.Загад('ls', ['Calc.class'])
         Памер = int(re.search(r'Calc\.class\s+(\d+) bytes', увядзенне_Спіс).group(1))
         with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as каталог_значэнне:
@@ -107,8 +107,8 @@ def 실행시험(종류):
             дадзеныя = госць_файл(камп_ютар, 3, Памер, ШЛЯХ)
             фактычны_дадзеныя = subprocess.check_output(['java', '-Xverify:all', '-cp', каталог_значэнне, 'Calc', '6', 'guest'], universal_newlines=True)
             assert фактычны_дадзеныя.splitlines() == 기대, фактычны_дадзеныя
-            결과['class_sha256'] = hashlib.sha256(дадзеныя).hexdigest()
-            결과['openjdk_output'] = фактычны_дадзеныя
+            рэзультат['class_sha256'] = hashlib.sha256(дадзеныя).hexdigest()
+            рэзультат['openjdk_output'] = фактычны_дадзеныя
         # 실패한 рэдагаваць_значэнне/컴파일은 기존 class를 보존한다.
         рэдагаваць_значэнне(камп_ютар, 'Calc.java', 'not Java at all', сховішча_значэнне=False)
         камп_ютар.Загад('javac Calc.java', ['Compiled:', 'Exit: 0'])
@@ -156,9 +156,9 @@ def 실행시험(종류):
         камп_ютар.Загад('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
         камп_ютар.Загад('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in камп_ютар.журнал_запіс.decode('utf-8', 'replace')
-        결과['serial'] = камп_ютар.журнал_запіс.decode('utf-8', 'replace')
+        рэзультат['serial'] = камп_ютар.журнал_запіс.decode('utf-8', 'replace')
         print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
-        return 결과
+        return рэзультат
     finally:
         камп_ютар.Закрыць()
 
@@ -258,7 +258,7 @@ def 적재시험():
 if __name__ == '__main__':
     해석 = argparse.ArgumentParser()
     해석.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
-    인수 = 해석.parse_args()
-    결과 = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
-    결과['import'] = 적재시험()
-    (Пазіцыя / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')
+    Аргументы = 해석.parse_args()
+    рэзультат = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if Аргументы.boot == 'both' else (Аргументы.boot,))}
+    рэзультат['import'] = 적재시험()
+    (Пазіцыя / 'build/자바시험.json').write_text(json.dumps(рэзультат, ensure_ascii=False, indent=2) + '\n')

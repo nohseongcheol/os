@@ -38,8 +38,8 @@ def 시작():
             def 누름값(심볼,누르는중=True): 접속자.sendall(struct.pack('>BBHI',4,int(누르는중),0,심볼))
             def 글자입력(글):
                 for 글자값 in 글:
-                    기호=0xff0d if 글자값=='\n' else ord(글자값) if ord(글자값)<256 else 0x01000000|ord(글자값)
-                    누름값(기호); 누름값(기호,False)
+                    saṅketa=0xff0d if 글자값=='\n' else ord(글자값) if ord(글자값)<256 else 0x01000000|ord(글자값)
+                    누름값(saṅketa); 누름값(saṅketa,False)
             def 글쇠누르기(심볼): 누름값(심볼); 누름값(심볼,False)
             # Start with English keys only, as delivered without a host IME.
             변위=len(대화기록); 글자입력('echo '); 글쇠누르기(0xffc6)

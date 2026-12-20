@@ -296,12 +296,12 @@ public final class 파일서술자관리 {
         }
         int RESULTAT = Auto_BIND(기술);
         if (RESULTAT < 0) return RESULTAT;
-        int Kör = enhet_värde.밀리초();
+        int Kör = enhet_värde.millisekund();
         while (true) {
             RESULTAT = nätverk_Stack.få(nätverk_handtag[기술], Överför_data, 1024, 0);
             if (RESULTAT != -11) break;
             if ((Inställningar & 64) != 0 || (skapa_Inställningar[기술] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[기술] > 0 && enhet_värde.밀리초() - Kör >= 수신대기밀리초[기술]) return -11;
+            if (수신대기밀리초[기술] > 0 && enhet_värde.millisekund() - Kör >= 수신대기밀리초[기술]) return -11;
             if (enhet_värde.사용자남은밀리초() <= 10) return -11;
             enhet_värde.잠시양보();
         }
@@ -326,11 +326,11 @@ public final class 파일서술자관리 {
         körning_Ansvarig.skriva_nummer(längd_ADRESS, 16);
         return 0;
     }
-    static int uppsättning_få_TIMEOUT(int 서술자, int 밀리초) {
+    static int uppsättning_få_TIMEOUT(int 서술자, int millisekund) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[기술] = 밀리초;
+        if (millisekund < 0 || millisekund > 2000) return -22;
+        수신대기밀리초[기술] = millisekund;
         return 0;
     }
 }

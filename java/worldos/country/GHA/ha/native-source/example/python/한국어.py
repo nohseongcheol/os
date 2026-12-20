@@ -13,10 +13,10 @@ Lamba_mara = int
 다시시도오류 = 11
 
 class na_ura_Kuskure(OSError):
-    def __init__(자신, Indes, 설명="OS 작업에 실패했습니다."):
-        super().__init__(Indes, 설명)
+    def __init__(자신, Indes, Kwatanci="OS 작업에 실패했습니다."):
+        super().__init__(Indes, Kwatanci)
         자신.Indes = Indes
-        자신.설명 = 설명
+        자신.Kwatanci = Kwatanci
 
 def 운영호출(AIKI_Daraja, *인수):
     try:
@@ -64,4 +64,4 @@ def 화면크기():
 def 그림기다리기():
     return 운영호출(OS.wait_key)
 
-밀리초 = OS.ticks_ms
+millisakan = OS.ticks_ms

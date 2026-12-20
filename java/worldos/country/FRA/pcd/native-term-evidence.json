@@ -38,5 +38,209 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "Bérlurache",
+      "파일": "Fichié",
+      "도구": "Boéte_à_otis",
+      "취소": "Canchler",
+      "색": "couleur",
+      "암호": "Mot_d_passe",
+      "언어": "lingue",
+      "하나": "un",
+      "계산": "cartchul",
+      "나라": "poaiyis",
+      "넷째": "quatième",
+      "다섯째": "chinquième",
+      "둘": "deus",
+      "셋째": "trojième",
+      "이유": "roaison",
+      "test_언어": "test_lingue",
+      "내려받기": "Télékerker",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "계산": [
+      "cartchul",
+      "wikt-native/Picard",
+      {
+        "entry_language": "Picard",
+        "form": "calculus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "나라": [
+      "poaiyis",
+      "wikt-native/Picard",
+      {
+        "entry_language": "Picard",
+        "form": "pagensis",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "내려받기": [
+      "Télékerker",
+      "commonvoice/pcd/pages/datasets.ftl#download"
+    ],
+    "넷째": [
+      "quatième",
+      "number-tables/picard.htm"
+    ],
+    "다섯째": [
+      "chinquième",
+      "number-tables/picard.htm"
+    ],
+    "도구": [
+      "Boéte à otis",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "deus",
+      "number-tables/picard.htm"
+    ],
+    "색": [
+      "couleur",
+      "wd/Q1075"
+    ],
+    "셋째": [
+      "trojième",
+      "number-tables/picard.htm"
+    ],
+    "암호": [
+      "Mot d'passe",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "lingue",
+      "wikt/language",
+      {
+        "entry_language": "Picard",
+        "form": "langue",
+        "language": "fro",
+        "relation": "inherited"
+      }
+    ],
+    "이유": [
+      "roaison",
+      "wikt-native/Picard",
+      {
+        "entry_language": "Picard",
+        "form": "ratio",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "un",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Picard/cartchul": {
+      "url": "https://en.wiktionary.org/wiki/cartchul#Picard",
+      "language": "pcd"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Picard/poaiyis": {
+      "url": "https://en.wiktionary.org/wiki/poaiyis#Picard",
+      "language": "pcd"
+    },
+    "commonvoice/pcd/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/pcd/pages/datasets.ftl"
+    },
+    "number-tables/picard.htm": {
+      "language": "Picard",
+      "sha256": "e88b85ed57f1e8312b20ac4886cdf171a3c747d50a1e823f72e9a98b8f5aa7a1",
+      "url": "https://www.omniglot.com/language/numbers/picard.htm"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt-native/Picard/roaison": {
+      "url": "https://en.wiktionary.org/wiki/roaison#Picard",
+      "language": "pcd"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_lingue",
+      "subject_role": "언어",
+      "attestation": [
+        "lingue",
+        "wikt/language",
+        {
+          "entry_language": "Picard",
+          "form": "langue",
+          "language": "fro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

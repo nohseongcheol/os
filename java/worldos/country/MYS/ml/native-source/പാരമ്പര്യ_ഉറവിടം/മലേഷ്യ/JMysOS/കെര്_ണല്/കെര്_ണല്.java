@@ -3,7 +3,7 @@ package മലേഷ്യ.JMysOS.കെര്_ണല്;
 
 import മലേഷ്യ.JMysOS.기억공간.മെമ്മറി_മാനേജര്;
 import മലേഷ്യ.JMysOS.기억공간.പേജ്_മാനേജര്;
-import മലേഷ്യ.JMysOS.입력.입력관리자;
+import മലേഷ്യ.JMysOS.ഇന്പുട്ട്.입력관리자;
 import മലേഷ്യ.JMysOS.작업.പ്രോസസ്_മൂല്യം;
 import മലേഷ്യ.JMysOS.작업.ഷെഡ്യൂളർ;
 import മലേഷ്യ.JMysOS.체계호출.체계호출;

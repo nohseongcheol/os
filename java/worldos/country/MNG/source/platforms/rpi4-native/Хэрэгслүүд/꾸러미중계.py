@@ -31,7 +31,7 @@ def баталгаажуулах_зам(Нэр, суурилуулалт_зам=
     if '\\' in Нэр or any(ord(тэмдэгт_утга) < 32 or ord(тэмдэгт_утга) == 127 for тэмдэгт_утга in Нэр):
         raise ValueError('잘못된 багц ЗАМ 문자')
     if суурилуулалт_зам and (len(('/lib/' + Нэр).encode()) > 63 or Нэр in ('한국어.py', 'багц.py')):
-        raise ValueError('багц ЗАМ 제한 또는 өгөгдмөл_утга сан 충돌: ' + Нэр)
+        raise ValueError('багц ЗАМ Хязгаарлалт 또는 өгөгдмөл_утга сан 충돌: ' + Нэр)
     return Нэр
 
 
@@ -43,7 +43,7 @@ def 압축풀기(файл_оролт_нэр, өгөгдөл, Нэр, хувил�
         if ЗАМ in 파일들:
             raise ValueError('중복 багц ЗАМ: ' + ЗАМ)
         if len(Агуулга_утга) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + ЗАМ)
+            raise ValueError('파일당 16 KiB Хязгаарлалт 초과: ' + ЗАМ)
         Агуулга_утга.decode('utf-8')
         파일들[ЗАМ] = Агуулга_утга
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def 압축풀기(файл_оролт_нэр, өгөгдөл, Нэр, хувил�
         with zipfile.ZipFile(io.BytesIO(өгөгдөл)) as багц:
             항목들 = багц.infolist()
             if len(항목들) > 256 or sum(оролт_утга.file_size for оролт_утга in 항목들) > 1048576:
-                raise ValueError('Архив_утга гарц_Санах_ой Хэмжээ 제한 초과')
+                raise ValueError('Архив_утга гарц_Санах_ой Хэмжээ Хязгаарлалт 초과')
             нөхцөл_байдал_Жагсаалт = [оролт_утга for оролт_утга in 항목들 if оролт_утга.filename.endswith('.dist-info/WHEEL')]
             if len(нөхцөл_байдал_Жагсаалт) != 1:
                 raise ValueError('wheel нөхцөл_байдал_утга 명세가 필요합니다.')
@@ -83,7 +83,7 @@ def 압축풀기(файл_оролт_нэр, өгөгдөл, Нэр, хувил�
                 항목수 += 1
                 전체크기 += оролт_утга.size
                 if 항목수 > 256 or 전체크기 > 1048576:
-                    raise ValueError('Архив_утга гарц_Санах_ой Хэмжээ 제한 초과')
+                    raise ValueError('Архив_утга гарц_Санах_ой Хэмжээ Хязгаарлалт 초과')
                 баталгаажуулах_зам(оролт_утга.name, False)
                 부분들 = оролт_утга.name.split('/')
                 뿌리들.add(부분들[0])
@@ -121,7 +121,7 @@ def 웹읽기(хаяг, 한도):
             raise ValueError('예상하지 않은 배포 хаяг зөөх_утга')
         өгөгдөл = хариулах.read(한도 + 1)
     if len(өгөгдөл) > 한도:
-        raise ValueError('배포 Файл Хэмжээ 제한 초과')
+        raise ValueError('배포 Файл Хэмжээ Хязгаарлалт 초과')
     return өгөгдөл
 
 
@@ -158,12 +158,12 @@ class 꾸러미저장소:
             системийн_мэдээлэл = json.loads(웹읽기(хаяг, 4194304).decode())
             if системийн_мэдээлэл['info'].get('requires_dist'):
                 raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다.')
-            후보 = [оролт_утга for оролт_утга in системийн_мэдээлэл['urls'] if not оролт_утга.get('yanked') and оролт_утга['filename'].endswith('-none-any.whl')]
-            if not 후보 and Нэр.startswith('micropython-'):
-                후보 = [оролт_утга for оролт_утга in системийн_мэдээлэл['urls'] if not оролт_утга.get('yanked') and оролт_утга['filename'].endswith('.tar.gz')]
-            if not 후보:
+            дэвшигч = [оролт_утга for оролт_утга in системийн_мэдээлэл['urls'] if not оролт_утга.get('yanked') and оролт_утга['filename'].endswith('-none-any.whl')]
+            if not дэвшигч and Нэр.startswith('micropython-'):
+                дэвшигч = [оролт_утга for оролт_утга in системийн_мэдээлэл['urls'] if not оролт_утга.get('yanked') and оролт_утга['filename'].endswith('.tar.gz')]
+            if not дэвшигч:
                 raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
-            сонгосон_хэсэг_утга = 후보[0]
+            сонгосон_хэсэг_утга = дэвшигч[0]
             өгөгдөл = 웹읽기(сонгосон_хэсэг_утга['url'], 4194304)
             if hashlib.sha256(өгөгдөл).hexdigest() != сонгосон_хэсэг_утга['digests']['sha256']:
                 raise ValueError('PyPI 배포 Файл SHA-256 불일치')
@@ -202,13 +202,13 @@ class 꾸러미요청(socketserver.BaseRequestHandler):
 
 
 class 꾸러미중계:
-    def __init__(자신, 접속번호=8027, ЗАМ=None, 오프라인=False):
-        자신.сервер_утга = socketserver.TCPServer(('127.0.0.1', 접속번호), 꾸러미요청, bind_and_activate=False)
+    def __init__(자신, Портын_дугаар=8027, ЗАМ=None, 오프라인=False):
+        자신.сервер_утга = socketserver.TCPServer(('127.0.0.1', Портын_дугаар), 꾸러미요청, bind_and_activate=False)
         자신.сервер_утга.allow_reuse_address = True
         자신.сервер_утга.server_bind()
         자신.сервер_утга.server_activate()
         자신.сервер_утга.저장소 = 꾸러미저장소(ЗАМ or 기준/'build/pip-cache', 오프라인)
-        자신.접속번호 = 자신.сервер_утга.server_address[1]
+        자신.Портын_дугаар = 자신.сервер_утга.server_address[1]
         자신.яриа_утга = threading.Thread(target=자신.сервер_утга.serve_forever, kwargs={'poll_interval': .1}, daemon=True)
 
     def __enter__(자신):
@@ -233,7 +233,7 @@ def Ажиллуулах():
         print('багц Бэлтгэх 완료:', 인수.fetch, len(өгөгдөл), 'байт_утга')
         return
     with 꾸러미중계(인수.port, 인수.cache, 인수.offline) as 중계:
-        print('багц 중계: 127.0.0.1:' + str(중계.접속번호), flush=True)
+        print('багц 중계: 127.0.0.1:' + str(중계.Портын_дугаар), flush=True)
         try:
             중계.яриа_утга.join()
         except KeyboardInterrupt:

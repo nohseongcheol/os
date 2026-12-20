@@ -37,10 +37,10 @@ public final class 문자 {
         for (int lúb_INDEX = 0; lúb_INDEX < beart_VALUE.length;) {
             int pointe_cóid = beart_VALUE[lúb_INDEX++] & 255, 수 = pointe_cóid < 128 ? 0 : pointe_cóid >= 194 && pointe_cóid < 224 ? 1 : pointe_cóid >= 224 && pointe_cóid < 240 ? 2 : pointe_cóid >= 240 && pointe_cóid <= 244 ? 3 : -1;
             if (수 < 0 || beart_VALUE.length - lúb_INDEX < 수) throw new neamhbhailí_argóint_eisceacht("잘못된 UTF-8");
-            int 최소 = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
+            int íosmhéid = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
             if (수 > 0) pointe_cóid &= (1 << (6 - 수)) - 1;
             for (int comhcheangal_istigh_suíomh = 0; comhcheangal_istigh_suíomh < 수; comhcheangal_istigh_suíomh++) { int Siar_VALUE = beart_VALUE[lúb_INDEX++] & 255; if ((Siar_VALUE & 192) != 128) throw new neamhbhailí_argóint_eisceacht("잘못된 UTF-8"); pointe_cóid = pointe_cóid << 6 | Siar_VALUE & 63; }
-            if (pointe_cóid < 최소 || pointe_cóid > 0x10ffff || pointe_cóid >= 0xd800 && pointe_cóid <= 0xdfff) throw new neamhbhailí_argóint_eisceacht("잘못된 UTF-8");
+            if (pointe_cóid < íosmhéid || pointe_cóid > 0x10ffff || pointe_cóid >= 0xd800 && pointe_cóid <= 0xdfff) throw new neamhbhailí_argóint_eisceacht("잘못된 UTF-8");
             if (pointe_cóid < 65536) tomhas.append((char)pointe_cóid);
             else { pointe_cóid -= 65536; tomhas.append((char)(0xd800 | pointe_cóid >> 10)); tomhas.append((char)(0xdc00 | pointe_cóid & 1023)); }
         }

@@ -38,5 +38,189 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Pangaturan",
+      "오류": "Kasalahan",
+      "크기": "Ukuran",
+      "파일": "Barakas",
+      "도구": "Pakakas",
+      "취소": "Pasah",
+      "파일명": "Ngaran_barakas",
+      "값": "Nilai",
+      "둘": "dua",
+      "설명": "Paparan",
+      "암호": "Katasunduk",
+      "언어": "Basa",
+      "오른쪽": "kanan",
+      "왼쪽": "kiwa",
+      "이름": "Ngaran",
+      "판번호": "Virsi",
+      "하나": "asa",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_Basa"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Nilai",
+      "mw/redirect-value"
+    ],
+    "도구": [
+      "Pakakas",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "dua",
+      "wikt/two",
+      {
+        "entry_language": "Banjarese",
+        "form": "*dua(ʔ)",
+        "language": "poz-mly-pro",
+        "relation": "inherited"
+      }
+    ],
+    "설명": [
+      "Paparan",
+      "mw/listfiles_description"
+    ],
+    "암호": [
+      "Katasunduk",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Basa",
+      "wd/Q34770",
+      {
+        "entry_language_code": "bjn",
+        "form": "भाषा",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "오른쪽": [
+      "kanan",
+      "panlex/207/bjn-000/199"
+    ],
+    "왼쪽": [
+      "kiwa",
+      "panlex/207/bjn-000/200",
+      {
+        "entry_language_code": "bjn",
+        "form": "ꦏꦶꦮ",
+        "language": "jv",
+        "relation": "borrowed"
+      }
+    ],
+    "이름": [
+      "Ngaran",
+      "wd/Q82799"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Virsi",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "asa",
+      "wikt/one",
+      {
+        "entry_language": "Banjarese",
+        "form": "*əsa(ʔ)",
+        "language": "poz-mly-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_Basa",
+      "subject_role": "언어",
+      "attestation": [
+        "Basa",
+        "wd/Q34770",
+        {
+          "entry_language_code": "bjn",
+          "form": "भाषा",
+          "language": "sa",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

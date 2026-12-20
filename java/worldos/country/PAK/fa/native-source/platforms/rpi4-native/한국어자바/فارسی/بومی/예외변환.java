@@ -6,10 +6,10 @@ final class 예외변환 {
     private 예외변환() {}
     public static ورودی_خروجی_استثنا ورودی_خروجی(java.io.IOException خطا) {
         if (خطا instanceof ورودی_خروجی_استثنا) return (ورودی_خروجی_استثنا)خطا;
-        if (خطا instanceof java.net.SocketTimeoutException) return new منتظر_ماندن_پایان_مهلت_زمانی_استثنا("통신 대기시간을 넘었습니다.");
+        if (خطا instanceof java.net.SocketTimeoutException) return new منتظر_ماندن_پایان_مهلت_زمانی_استثنا("ارتباط 대기시간을 넘었습니다.");
         if (خطا instanceof java.net.UnknownHostException) return new آدرس_جستجو_استثنا("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (خطا instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 ستون_مقدار 수 없습니다.");
-        if (خطا instanceof java.net.SocketException) return new 통신예외("통신 اتصال 작업 عدم_موفقیت_مقدار: " + خطا.getMessage());
+        if (خطا instanceof java.net.SocketException) return new 통신예외("ارتباط اتصال 작업 عدم_موفقیت_مقدار: " + خطا.getMessage());
         return new ورودی_خروجی_استثنا("ورودی_خروجی 작업 عدم_موفقیت_مقدار: " + خطا.getMessage());
     }
     public static RuntimeException اجرا_فرمان(RuntimeException خطا) {

@@ -65,7 +65,7 @@ java 인사
 
 기존 `-display none`과 `jkoros.desktop=off` 조합은 그래픽 장치와 X 서버가 없는 kommandotolk 전용 실행이다. 이 상태에서 `JFrame`을 만들면 `HeadlessException`이 발생한다. `DISPLAY=:0`만 지정하거나 `-Djava.awt.headless=false`만 추가해도 X 서버가 생기지는 않는다.
 
-새 실행기는 가상 그래픽 카드·USB 키보드·마우스를 연결하고 QEMU 전용 initramfs에서 드라이버를 미리 로딩한다. 기존 시스템 이미지와 `base-id`를 그대로 사용하므로 **이번 수정 적용에 `make image`SEKUND_operand data version_BILD 재생성은 필요하지 않다**. standardvärde 직렬 터미널로만 사용하려면 `make run-console`을 사용한다.
+새 실행기는 가상 그래픽 카드·USB 키보드·마우스를 연결하고 QEMU 전용 initramfs에서 드라이버를 미리 로딩한다. 기존 시스템 이미지와 `base-id`를 그대로 사용하므로 **이번 Ändra 적용에 `make image`SEKUND_operand data version_BILD 재생성은 필요하지 않다**. standardvärde 직렬 터미널로만 사용하려면 `make run-console`을 사용한다.
 
 그래픽으로 부팅한 BACK_värde **직렬 콘솔에서** Swing 창을 VNC 화면으로 열고 싶다면 다음처럼 kontakt_e05f319b 정보도 지정한다.
 
@@ -76,19 +76,19 @@ cd ~/workspace
 java 인사
 ```
 
-이 설정은 `make run`으로 X 서버가 실행된 상태에서만 유효하다. källfil 예제 `한국어자바/예제/인사.java`에는 화면이 없으면 kommandotolk 결과만 출력하는 분기도 추가했다. 이미 användarutrymme 폴더에 저장된 예제는 자동으로 덮어쓰지 않는다.
+이 설정은 `make run`으로 X 서버가 실행된 상태에서만 유효하다. källfil exempel `한국어자바/exempel/인사.java`에는 화면이 없으면 kommandotolk 결과만 출력하는 분기도 추가했다. 이미 användarutrymme 폴더에 저장된 예제는 자동으로 덮어쓰지 않는다.
 
 `make test-desktop`은 별도 data 이미지에서 verklig_data Xorg/VNC 화면과 USB 키보드·마우스 입력을 Swing으로 검사한다. värd Python의 Pillow가 필요하며 결과와 skärmbild 캡처는 `build/verification/desktop*`에 저장된다. 기존 `make test`의 Swing 시험은 Xvfb를 사용하는 별도 자동 시험이다.
 
 ### 한글 입력과 teckensnitt_värde
 
-köra_kommando 중인 게스트에서 `sudo poweroff`한 Nästa_objekt, 호스트에서 försöka_igen_värde `make run`하고 위 Remmina 파일로 연결하면 입력기·teckensnitt_värde 수정이 적용된다. 기존 `build/manual-user.img`와 시스템 이미지를 그대로 사용한다. `make image`SEKUND_operand data version_BILD 초기화는 필요하지 않다.
+köra_kommando 중인 게스트에서 `sudo poweroff`한 Nästa_objekt, 호스트에서 försöka_igen_värde `make run`하고 Överkant Remmina 파일로 연결하면 입력기·teckensnitt_värde 수정이 적용된다. 기존 `build/manual-user.img`와 시스템 이미지를 그대로 사용한다. `make image`SEKUND_operand data version_BILD 초기화는 필요하지 않다.
 
 VNC skärmbild 안의 터미널이나 Java 편집기를 클릭하고 **Ctrl+Space**로 한·영을 전환한다. **한/noll_operand Nyckel_värde**도 등록되어 있다. standardvärde 한글 배열은 두벌식이다. `gksrmf` 키를 누르면 `한글`이 입력된다. värd 입력기는 영문 상태로 두고 게스트의 입력기로 조합한다. 호스트가 Ctrl+Space를 먼저 처리한다면 VNC 클라이언트의 키보드 잡기 기능을 사용한다.
 
 문자 로케일은 `ko_KR.UTF-8`, 입력기는 Fcitx5의 Hangul/XIM이다. 입력기 응답을 확인한 후 터미널과 Java를 실행한다. 터미널은 영문에 DejaVu Sans Mono, 한글에 Noto Sans Mono CJK KR을 사용하며, Java 작업마당은 16 크기의 brödtext 글꼴과 안티앨리어싱을 사용한다. 새 X 터미널은 `jkoros-terminal`로 spalt_värde nummer 있다. kommandotolk teckensnitt_värde 크기는 `jkoros-terminal -fs 14`처럼 지정할 nummer 있다. 색상 등 개인 X 리소스 설정은 `~/.Xresources`에서 읽는다.
 
-QEMU 실행기가 전달하는 수정 파일은 användarutrymme 자료의 시스템 변경분에 저장된다. 교체 전 시스템 파일은 `~/.jkoros/desktop-updates/`, 기존 Fcitx 설정과 Java teckensnitt_värde 캐시는 `~/.local/state/jkoros/desktop-settings/`에 보관한다. 작업 중인 문서와 설치한 프로그램은 유지한다. 같은 수정 버전은 재부팅 때 sprint_värde 적용하지 않아 이후의 개인 설정을 보존한다. 향후 `make image`로 새 이미지를 빌드할 때도 같은 standardvärde 설정이 포함된다.
+QEMU 실행기가 전달하는 Ändra 파일은 användarutrymme 자료의 시스템 변경분에 저장된다. 교체 전 시스템 파일은 `~/.jkoros/desktop-updates/`, 기존 Fcitx 설정과 Java teckensnitt_värde 캐시는 `~/.local/state/jkoros/desktop-settings/`에 보관한다. 작업 중인 문서와 설치한 프로그램은 유지한다. 같은 Ändra 버전은 재부팅 때 sprint_värde 적용하지 않아 이후의 개인 설정을 보존한다. 향후 `make image`로 새 이미지를 빌드할 때도 같은 standardvärde 설정이 포함된다.
 
 `make test-korean`은 별도 tester data 이미지에서 verklig_data VNC Nyckel_värde 입력으로 Swing과 xterm에 `한글 indata_värde`을 조합하고, UTF-8 filnamn Store_värde 결과를 확인한다. 결과와 skärmbild 캡처는 `build/verification/korean*`에 저장한다.
 

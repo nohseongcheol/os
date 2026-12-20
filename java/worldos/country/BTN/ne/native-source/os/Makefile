@@ -13,7 +13,7 @@ include प्रयोगकर्ता/अनुप्रयोग_f5044b9b.m
 USER_OBJECTS := $(addprefix build/apps/,$(addsuffix .elf,$(APP_NAMES)))
 POSIX_NAMES := posixcheck posixudp posixinput posixstore
 POSIX_OBJECTS := $(addprefix build/apps/,$(addsuffix .elf,$(POSIX_NAMES)))
-USER_SUPPORT := प्रयोगकर्ता/선언/प्रयोगकर्ता.java ../compiler/सुरु_प्रयोगकर्ता_अनुप्रयोग.s ../compiler/प्रयोगकर्ता_लिङ्क_लेआउट.ld ../compiler/सामान्य_भाषा_चालु_समय_समर्थन.s $(COMPILER) $(COMPILER_SOURCES)
+USER_SUPPORT := प्रयोगकर्ता/घोषणा/प्रयोगकर्ता.java ../compiler/सुरु_प्रयोगकर्ता_अनुप्रयोग.s ../compiler/प्रयोगकर्ता_लिङ्क_लेआउट.ld ../compiler/सामान्य_भाषा_चालु_समय_समर्थन.s $(COMPILER) $(COMPILER_SOURCES)
 
 .PHONY: all iso run run-gui test apps test-network test-java
 .PHONY: vbox vbox-status FORCE
@@ -39,7 +39,7 @@ FORCE:
 
 define APP_RULE
 build/apps/$(1).elf: $$(APP_SOURCE_$(1)) $$(USER_SUPPORT)
-	sh $$(COMPILER) --target user --entry $$(APP_ENTRY_$(1)) -o $$@ प्रयोगकर्ता/선언/प्रयोगकर्ता.java $$(APP_SOURCE_$(1))
+	sh $$(COMPILER) --target user --entry $$(APP_ENTRY_$(1)) -o $$@ प्रयोगकर्ता/घोषणा/प्रयोगकर्ता.java $$(APP_SOURCE_$(1))
 endef
 $(foreach app,$(APP_NAMES),$(eval $(call APP_RULE,$(app))))
 

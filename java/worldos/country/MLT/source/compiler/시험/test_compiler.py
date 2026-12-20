@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.direttorju_VALUE = Path(self.임시.name)
 
-    def bena_sors(self, sors, 추가=None, 성공=True, mira='linux', 내보냄=None):
+    def bena_sors(self, sors, 추가=None, suċċess=True, mira='linux', 내보냄=None):
         mogħdija_Lista = []
         for isem, Kontenut_VALUE in dict({'시험': sors}, **(추가 or {})).items():
             mogħdija = self.direttorju_VALUE / (isem + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: kmand += ['--export', 내보냄]
         miżura = subprocess.run(kmand + mogħdija_Lista,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if suċċess:
             self.assertEqual(miżura.returncode, 0, miżura.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(miżura.returncode, 0)
@@ -131,9 +131,9 @@ class 네이티브시험(unittest.TestCase):
 
     def test_wide지역변수(self):
         선언 = '\n'.join('int VALUE{} = {};'.format(INDEX, INDEX) for INDEX in range(270))
-        덧셈 = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
+        żied = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
         self.자바대조('public class 시험 { public static int serje() {' + 선언 +
-                    'VALUE_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'VALUE269 += 300; return (' + żied + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
-                self.bena_sors('public class 시험 { ' + 몸체 + ' }', 성공=False)
+                self.bena_sors('public class 시험 { ' + 몸체 + ' }', suċċess=False)
 
     def test_실패시기존출력보존(self):
         출력 = self.direttorju_VALUE / 'native'
         출력.write_bytes(b'original-output')
-        self.bena_sors('public class 시험 { public static int serje() { return missing; } }', 성공=False)
+        self.bena_sors('public class 시험 { public static int serje() { return missing; } }', suċċess=False)
         self.assertEqual(출력.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.direttorju_VALUE / 'native')]))
         # utent ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.bena_sors('public class 시험 { public static int serje() { return mowbajl_VALUE.포트읽기(1); } }',
-                    {'mowbajl_VALUE': 'public class mowbajl_VALUE { public static native int 포트읽기(int VALUE); }'}, 성공=False, mira='user')
+                    {'mowbajl_VALUE': 'public class mowbajl_VALUE { public static native int 포트읽기(int VALUE); }'}, suċċess=False, mira='user')
 
     def test_내보내기검증(self):
         sors = 'public class 시험 { public static int serje() { return 0; } static int 호출(int VALUE) { return VALUE; } }'
         self.bena_sors(sors, mira='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.direttorju_VALUE / 'native')]))
-        self.bena_sors(sors, 성공=False, 내보냄='bad;name=시험.호출')
-        self.bena_sors(sors, 성공=False, 내보냄='missing=시험.없음')
+        self.bena_sors(sors, suċċess=False, 내보냄='bad;name=시험.호출')
+        self.bena_sors(sors, suċċess=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

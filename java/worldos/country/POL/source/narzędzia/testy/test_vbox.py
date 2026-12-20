@@ -5,12 +5,12 @@ import tempfile
 import unittest
 import uuid
 
-Definicja_WARTOŚĆ = importlib.util.spec_from_file_location('jkoros_vbox', str(Path(__file__).resolve().parents[1] / '가상상자.py'))
+Definicja_WARTOŚĆ = importlib.util.spec_from_file_location('jkoros_vbox', str(Path(__file__).resolve().parents[1] / 'ZarządcaVirtualBox.py'))
 moduł_WARTOŚĆ = importlib.util.module_from_spec(Definicja_WARTOŚĆ)
 Definicja_WARTOŚĆ.loader.exec_module(moduł_WARTOŚĆ)
 
 
-class 가짜상자:
+class AtrapaVirtualBox:
     def __init__(self, korzeń_WARTOŚĆ):
         self.korzeń_WARTOŚĆ = korzeń_WARTOŚĆ
         self.명령들 = []
@@ -57,7 +57,7 @@ class przebieg_testu(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.korzeń_WARTOŚĆ = Path(self.임시.name)
         (self.korzeń_WARTOŚĆ / '.vbox').mkdir()
-        self.상자 = 가짜상자(self.korzeń_WARTOŚĆ)
+        self.상자 = AtrapaVirtualBox(self.korzeń_WARTOŚĆ)
         self.Wykonaj_polecenie = moduł_WARTOŚĆ.program_Launcher(self.korzeń_WARTOŚĆ, 'jkoros operating system', polecenie=self.상자)
 
     def Twórca_wpis(self):

@@ -35,11 +35,11 @@ static unsigned char 입력줄[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *Igama_I_SMS,unsigned ixabiso) {
     while(*Igama_I_SMS)보드글자쓰기(*Igama_I_SMS++);
-    char inani_ixabiso[12];unsigned 수=0;do{inani_ixabiso[수++]='0'+ixabiso%10;ixabiso/=10;}while(ixabiso);
-    while(수)보드글자쓰기(inani_ixabiso[--수]);보드글자쓰기(10);
+    char inani_ixabiso[12];unsigned inamba=0;do{inani_ixabiso[inamba++]='0'+ixabiso%10;ixabiso/=10;}while(ixabiso);
+    while(inamba)보드글자쓰기(inani_ixabiso[--inamba]);보드글자쓰기(10);
 }
-static assh_status_t lungisa_imemori(void *iingcombolo,void **idilesi,size_t Ubukhulu,enum assh_alloc_type_e 종류) {
-    (void)iingcombolo;(void)종류;
+static assh_status_t lungisa_imemori(void *iingcombolo,void **idilesi,size_t Ubukhulu,enum assh_alloc_type_e udidi) {
+    (void)iingcombolo;(void)udidi;
     if(!Ubukhulu){vulela_kude(*idilesi);*idilesi=0;return ASSH_OK;}
     void *새주소=원격재할당(*idilesi,Ubukhulu);
     if(!새주소)return ASSH_ERR_MEM;*idilesi=새주소;return ASSH_OK;
@@ -48,8 +48,8 @@ static assh_status_t 난수준비(struct assh_context_s *iingcombolo,const struc
     (void)iingcombolo;(void)imbewu_ixabiso;unsigned char 시험[32];int 결과=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
     return 결과?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *iingcombolo,uint8_t *결과,size_t ubude_ixabiso,uint_fast8_t 종류) {
-    (void)iingcombolo;(void)종류;if(ubude_ixabiso>65536)return ASSH_ERR_CRYPTO;
+static assh_status_t 난수받기(struct assh_context_s *iingcombolo,uint8_t *결과,size_t ubude_ixabiso,uint_fast8_t udidi) {
+    (void)iingcombolo;(void)udidi;if(ubude_ixabiso>65536)return ASSH_ERR_CRYPTO;
     return 원격난수(결과,ubude_ixabiso)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *iingcombolo){(void)iingcombolo;}
@@ -60,9 +60,9 @@ static void vala_uqhagamshelo(void) {
     if(untanga_ixabiso>=0)vala_Inethiwekhi(untanga_ixabiso);untanga_ixabiso=-1;umyalelo_uhlobo=0;phela_imo=-1;닫을예정=0;
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
-int 원격입력넣기(const unsigned char *iingcombolo,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=iingcombolo[순번];return 수;
+int 원격입력넣기(const unsigned char *iingcombolo,unsigned inamba) {
+    if(inamba>sizeof(입력줄)-입력수)return -11;
+    for(unsigned 순번=0;순번<inamba;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=iingcombolo[순번];return inamba;
 }
 int 원격입력(void) {
     if(!입력수)return -1;int ikharakhtha_ixabiso=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return ikharakhtha_ixabiso;
@@ -100,8 +100,8 @@ static int lungisa_isiniki_myalelo(void) {
     int 결과=망주소묶기(iphothi_ixabiso,0,22);if(!결과)결과=연결기다리기(iphothi_ixabiso);
     if(결과<0){vala_Inethiwekhi(iphothi_ixabiso);return 결과;}듣는곳=iphothi_ixabiso;return 0;
 }
-uintptr_t 보드원격제어(uintptr_t 종류,uintptr_t Intshukumo) {
-    if(종류==1)return(uint32_t)isilawuli_kude_bonisa(Intshukumo);
+uintptr_t 보드원격제어(uintptr_t udidi,uintptr_t Intshukumo) {
+    if(udidi==1)return(uint32_t)isilawuli_kude_bonisa(Intshukumo);
     if(Intshukumo==0){vala_uqhagamshelo();if(듣는곳>=0)vala_Inethiwekhi(듣는곳);듣는곳=-1;return 0;}
     if(Intshukumo==1){ukuvula_impazamo=lungisa_isiniki_myalelo();return(uint32_t)ukuvula_impazamo;}
     return(uint32_t)(듣는곳>=0?1:ukuvula_impazamo);
@@ -152,9 +152,9 @@ void 원격살피기(void) {
         if(Impazamo){uqhagamshelo_e05f319b=0;진단("SSH session error ",Impazamo);vala_uqhagamshelo();return;}}
     if((!인증됨&&지금-접속시각>30000)||닫을예정==2||(닫을예정&&지금>=닫는시각)){vala_uqhagamshelo();return;}
     if(ijelo_ufako_nkcukacha&&셸시작됨&&!닫을예정) {
-        if(출력수){size_t 수=sizeof(출력줄)-출력앞;if(수>출력수)수=출력수;if(수>2048)수=2048;
-            assh_status_t Impazamo=assh_channel_data(ijelo_ufako_nkcukacha,출력줄+출력앞,&수);
-            if(!Impazamo){출력앞=(출력앞+수)%sizeof(출력줄);출력수-=수;}
+        if(출력수){size_t inamba=sizeof(출력줄)-출력앞;if(inamba>출력수)inamba=출력수;if(inamba>2048)inamba=2048;
+            assh_status_t Impazamo=assh_channel_data(ijelo_ufako_nkcukacha,출력줄+출력앞,&inamba);
+            if(!Impazamo){출력앞=(출력앞+inamba)%sizeof(출력줄);출력수-=inamba;}
             else if(Impazamo!=ASSH_NO_DATA){vala_uqhagamshelo();return;}
         }
         if(phela_imo>=0&&!출력수){unsigned char imo_ixabiso[4];assh_store_u32(imo_ixabiso,(uint32_t)phela_imo);
@@ -168,15 +168,15 @@ void 원격살피기(void) {
         assh_status_t Impazamo=ASSH_OK;int 쉬기=0,끊기=0;
         switch(umcimbi.id) {
         case ASSH_EVENT_READ: {
-            int 수=통신읽기(untanga_ixabiso,umcimbi.transport.read.buf.data,umcimbi.transport.read.buf.size);
-            if(수>0)umcimbi.transport.read.transferred=수;
-            else if(수==-11)쉬기=1;else 끊기=1;
+            int inamba=통신읽기(untanga_ixabiso,umcimbi.transport.read.buf.data,umcimbi.transport.read.buf.size);
+            if(inamba>0)umcimbi.transport.read.transferred=inamba;
+            else if(inamba==-11)쉬기=1;else 끊기=1;
             break;
         }
         case ASSH_EVENT_WRITE: {
-            int 수=통신쓰기(untanga_ixabiso,umcimbi.transport.write.buf.data,umcimbi.transport.write.buf.size);
-            if(수>0)umcimbi.transport.write.transferred=수;
-            else if(수==-11)쉬기=1;else 끊기=1;
+            int inamba=통신쓰기(untanga_ixabiso,umcimbi.transport.write.buf.data,umcimbi.transport.write.buf.size);
+            if(inamba>0)umcimbi.transport.write.transferred=inamba;
+            else if(inamba==-11)쉬기=1;else 끊기=1;
             break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_METHODS:
@@ -203,10 +203,10 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *iingcombolo=&umcimbi.connection.channel_data;
             if(!셸시작됨||iingcombolo->ch!=ijelo_ufako_nkcukacha||iingcombolo->ext){끊기=1;break;}
-            unsigned 수=iingcombolo->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
-            for(unsigned 순번=0;순번<수;순번++)if(iingcombolo->data.data[순번]==4){phela_imo=0;수=순번;iingcombolo->transferred=iingcombolo->data.size;break;}
-            원격입력넣기(iingcombolo->data.data,수);if(!iingcombolo->transferred)iingcombolo->transferred=수;
-            if(!수&&phela_imo<0)쉬기=1;
+            unsigned inamba=iingcombolo->data.size;if(inamba>sizeof(입력줄)-입력수)inamba=sizeof(입력줄)-입력수;
+            for(unsigned 순번=0;순번<inamba;순번++)if(iingcombolo->data.data[순번]==4){phela_imo=0;inamba=순번;iingcombolo->transferred=iingcombolo->data.size;break;}
+            원격입력넣기(iingcombolo->data.data,inamba);if(!iingcombolo->transferred)iingcombolo->transferred=inamba;
+            if(!inamba&&phela_imo<0)쉬기=1;
             break;
         }
         case ASSH_EVENT_CHANNEL_EOF: break; /* stdin EOF does not close stdout. */

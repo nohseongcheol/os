@@ -23,8 +23,8 @@ int დაფა_კომპიუტერი_მისამართი(unsi
 void netif_set_link_up(struct netif *მობილური_მნიშვნელობა){მობილური_მნიშვნელობა->flags|=NETIF_FLAG_LINK_UP;}
 void netif_set_link_down(struct netif *მობილური_მნიშვნელობა){მობილური_მნიშვნელობა->flags&=~NETIF_FLAG_LINK_UP;}
 err_t etharp_output(struct netif *მობილური_მნიშვნელობა,struct pbuf *전문,const ip4_addr_t *მისამართი){(void)მობილური_მნიშვნელობა;(void)전문;(void)მისამართი;return ERR_OK;}
-struct pbuf *pbuf_alloc(pbuf_layer შრე_ინდექსი,u16_t 수,pbuf_type 종류){
-    (void)შრე_ინდექსი;(void)종류;struct pbuf *მონაცემები=calloc(1,sizeof(*მონაცემები)+수);assert(მონაცემები);მონაცემები->payload=მონაცემები+1;მონაცემები->len=მონაცემები->tot_len=수;return მონაცემები;
+struct pbuf *pbuf_alloc(pbuf_layer შრე_ინდექსი,u16_t 수,pbuf_type ტიპი){
+    (void)შრე_ინდექსი;(void)ტიპი;struct pbuf *მონაცემები=calloc(1,sizeof(*მონაცემები)+수);assert(მონაცემები);მონაცემები->payload=მონაცემები+1;მონაცემები->len=მონაცემები->tot_len=수;return მონაცემები;
 }
 u8_t pbuf_free(struct pbuf *მონაცემები){free(მონაცემები);return 1;}
 err_t pbuf_take(struct pbuf *მონაცემები,const void *원본,u16_t 수){assert(수<=მონაცემები->len);memcpy(მონაცემები->payload,원본,수);return ERR_OK;}
@@ -38,7 +38,7 @@ int main(void){
     assert(მომზადება_სადენიანი_ქსელი(&მობილური_მნიშვნელობა)==ERR_OK);assert(სადენიანი_მნიშვნელობა.물리주소==1);
     assert(유선저장기(GENET_RX_DMA_CTRL)==0x20001&&유선저장기(GENET_TX_DMA_CTRL)==0x20001);
     assert(유선저장기(0x80c)==0x02010203&&유선저장기(0x810)==0x0405);
-    유선망살피기(&მობილური_მნიშვნელობა);assert(netif_is_link_up(&მობილური_მნიშვნელობა));assert(სადენიანი_მნიშვნელობა.속도==1000);
+    유선망살피기(&მობილური_მნიშვნელობა);assert(netif_is_link_up(&მობილური_მნიშვნელობა));assert(სადენიანი_მნიშვნელობა.სიჩქარე==1000);
     სადენიანი_მნიშვნელობა.생산=სადენიანი_მნიშვნელობა.소비=65534;유선저장기(GENET_TX_DMA_CONS_INDEX(16))=65534;
     struct pbuf *전문=pbuf_alloc(PBUF_RAW,40,PBUF_RAM);memset(전문->payload,0x42,40);
     for(unsigned 순번=0;순번<3;순번++){assert(전문보내기(&მობილური_მნიშვნელობა,전문)==ERR_OK);유선저장기(GENET_TX_DMA_CONS_INDEX(16))=სადენიანი_მნიშვნელობა.생산;}
@@ -52,3 +52,5 @@ int main(void){
     물리작동=0;assert(물리전송(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));

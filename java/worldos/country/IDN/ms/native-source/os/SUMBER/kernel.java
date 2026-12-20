@@ -25,7 +25,7 @@ public final class kernel {
     public static void Jalan() {
         SMS_Terminal.Sediakan();
         SMS_Terminal.Tulis("JKOROS NATIVE JAVA\n");
-        SMS_Terminal.Tulis("자바 기계어 kernel_VALUE Jalan\n");
+        SMS_Terminal.Tulis("Java 기계어 kernel_VALUE Jalan\n");
         if (peranti_VALUE.부팅표식() != 0x2badb002) {
             SMS_Terminal.Tulis("BAD MULTIBOOT MAGIC\n");
             peranti_VALUE.정지();

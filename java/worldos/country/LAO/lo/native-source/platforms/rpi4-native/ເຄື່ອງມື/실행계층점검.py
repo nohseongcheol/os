@@ -54,12 +54,12 @@ public class ເຄືອຂ່າຍ_ເຊັກເງິນ {
         '수신점검': '''import java.net.*;
 public class 수신점검 {
  public static void main(String[] 인수) throws Exception {
-  ServerSocket 서버 = new ServerSocket(9300); 서버.setSoTimeout(5000);
+  ServerSocket ເຊີຟເວີ = new ServerSocket(9300); ເຊີຟເວີ.setSoTimeout(5000);
   DatagramSocket 종단 = new DatagramSocket(9301); 종단.setSoTimeout(5000);
   System.out.println("INBOUND_READY");
-  Socket ເຊື່ອມຕໍ່ = 서버.accept(); ເຊື່ອມຕໍ່.setSoTimeout(5000);
+  Socket ເຊື່ອມຕໍ່ = ເຊີຟເວີ.accept(); ເຊື່ອມຕໍ່.setSoTimeout(5000);
   ເຊື່ອມຕໍ່.getOutputStream().write(ເຊື່ອມຕໍ່.getInputStream().read() + 1);
-  ເຊື່ອມຕໍ່.close(); 서버.close();
+  ເຊື່ອມຕໍ່.close(); ເຊີຟເວີ.close();
   byte[] ຂໍ້ມູນ = new byte[64]; DatagramPacket 전문 = new DatagramPacket(ຂໍ້ມູນ, ຂໍ້ມູນ.length);
   종단.receive(전문); 종단.send(전문); 종단.close();
   System.out.println("INBOUND_TCP_UDP_PASS");
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(ບັນທຶກ_ແຖວ)
                 ສົ່ງ('java 창예제\n'.encode())
-                받기('GUI 예제 ກະ_ກຽມ: 창예제\r\n'.encode(), 처음)
+                받기('GUI ຕົວຢ່າງ ກະ_ກຽມ: 창예제\r\n'.encode(), 처음)
                 처음 = len(ບັນທຶກ_ແຖວ)
                 ສົ່ງ(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

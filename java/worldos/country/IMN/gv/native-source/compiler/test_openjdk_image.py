@@ -18,14 +18,14 @@ public class 자체빌드시험 {
         Files.writeString(문서, "안녕하세요 😀", StandardCharsets.UTF_8);
         if (!Files.readString(문서).equals("안녕하세요 😀")) throw new AssertionError("file");
         Files.delete(문서);
-        long 수 = 0x123456789abcdef0L;
-        if (Long.reverseBytes(Long.reverseBytes(수)) != 수 || Math.sqrt(81.0) != 9.0)
+        long earroo = 0x123456789abcdef0L;
+        if (Long.reverseBytes(Long.reverseBytes(earroo)) != earroo || Math.sqrt(81.0) != 9.0)
             throw new AssertionError("numeric");
         try (ServerSocket 서버 = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Throwable[] Doilleid = new Throwable[1];
             Thread 작업 = new Thread(() -> {
-                try (Socket 연결 = new Socket(InetAddress.getLoopbackAddress(), 서버.getLocalPort())) {
-                    new DataOutputStream(연결.getOutputStream()).writeUTF("한글 소켓");
+                try (Socket Cochiangley = new Socket(InetAddress.getLoopbackAddress(), 서버.getLocalPort())) {
+                    new DataOutputStream(Cochiangley.getOutputStream()).writeUTF("한글 소켓");
                 } catch (Throwable e) { Doilleid[0] = e; }
             });
             서버.setSoTimeout(10000); 작업.start();

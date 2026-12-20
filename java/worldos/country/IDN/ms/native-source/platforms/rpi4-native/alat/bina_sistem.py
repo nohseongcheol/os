@@ -35,7 +35,7 @@ def Jalan():
     fon_data = (projek_akar / 'vendor/terminal-font.bin').read_bytes()
     if len(fon_data) != 65616 * 32 or hashlib.sha256(fon_data).hexdigest() != fon_info['sha256']:
         raise SystemExit('Terminal fon_VALUE Saiz/SHA256 불일치')
-    Eksport_jadual = {'jshell_interactive': '셸입출력.teknologi_maklumat_interaktif', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.입력', 'java_task': 'kernel.작업', 'jfs_path_start': 'Memori_Fail.laluan_Mula',
+    Eksport_jadual = {'jshell_interactive': '셸입출력.teknologi_maklumat_interaktif', 'jshell_output': '셸입출력.output', 'jshell_input': '셸입출력.입력', 'java_task': 'kernel.작업', 'jfs_path_start': 'Memori_Fail.laluan_Mula',
                'jfs_path_byte': 'Memori_Fail.laluan_bait', 'jfs_open': 'Memori_Fail.Buka',
                'jfs_read': 'Memori_Fail.Baca', 'jfs_write': 'Memori_Fail.Tulis',
                'jfs_seek': 'Memori_Fail.cari_jawatan', 'jfs_close': 'Memori_Fail.Tutup',
@@ -58,7 +58,7 @@ def Jalan():
         if simbol_VALUE.startswith('jstream_') or simbol_VALUE.startswith('jnet_') and simbol_VALUE not in ('jnet_put', 'jnet_get'):
             Eksport_jadual[simbol_VALUE.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = Eksport_jadual.pop(simbol_VALUE)
     예제들 = ['public final class pakej { public static void Sediakan() {']
-    for LALUAN in sorted((projek_akar / '예제').iterdir()):
+    for LALUAN in sorted((projek_akar / 'contoh').iterdir()):
         if LALUAN.is_file():
             예제들.append('pentafsir_perintah.statik_fail(%s, %s);' %
                 (json.dumps(LALUAN.name), json.dumps(LALUAN.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def Jalan():
         Kelas_laluan = Path(작업경로)
         laksanakan_perintah(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', Kelas_laluan, '-sourcepath', Kelas_laluan, '-d', Kelas_laluan] + sorted((projek_akar / 'SUMBER').glob('*.java')) + [bina_laluan / 'pakej.java', bina_laluan / '예제꾸러미.java'])
-        # Fail·cangkerang·Tetingkap 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # Fail·cangkerang·Tetingkap 세션·통신과 Java skrin 합성 배열을 모두 수용한다.
         argumen_ARRAY = ['sh', repositori_akar / 'compiler/미리번역.sh', '--entry', 'kernel.Jalan', '--heap-words', '1048576', '-o', bina_laluan / 'kernel-java.c']
         for simbol_VALUE, kaedah_pemasukan in sorted(Eksport_jadual.items()):
             argumen_ARRAY += ['--export', simbol_VALUE + '=' + kaedah_pemasukan]

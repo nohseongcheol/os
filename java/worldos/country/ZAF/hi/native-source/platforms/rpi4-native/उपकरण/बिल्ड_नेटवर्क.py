@@ -24,7 +24,7 @@ def बनाएँ_नेटवर्क(मूल_पथ, सी_कंपा�
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        निष्पादित_करें_आदेश([संग्रह_उपकरण, 'rcs', 새라이브러리] + गंतव्य_फ़ाइलें)
-        새라이브러리.replace(लाइब्रेरी)
+        नयी_लाइब्रेरी=Path(임시경로)/'libnetwork.a'
+        निष्पादित_करें_आदेश([संग्रह_उपकरण, 'rcs', नयी_लाइब्रेरी] + गंतव्य_फ़ाइलें)
+        नयी_लाइब्रेरी.replace(लाइब्रेरी)
     return लाइब्रेरी

@@ -38,5 +38,276 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "파일": "eʼelyaaígíí",
+      "도구": "bee_naʼanishí",
+      "취소": "tʼóó_ánássįįh",
+      "길이": "nineezgo",
+      "너비": "naaniigo",
+      "넷째": "dį́į́ʼ_góneʼ",
+      "다섯째": "ashdlaʼ_góneʼ",
+      "둘": "naaki",
+      "둘째": "naaki_góneʼ",
+      "바이트": "łaʼííłké",
+      "사각형": "nineezgo_dikʼą́",
+      "색": "nidaashchʼąąʼígíí",
+      "셋째": "tááʼ_góneʼ",
+      "언어": "saad",
+      "오른쪽": "nishʼnáájígo",
+      "왼쪽": "nishtłʼajígo",
+      "이름": "ázhiʼ",
+      "첫째": "łáaʼii_góneʼ",
+      "초": "áłtsʼíísígo",
+      "하나": "łáaʼii",
+      "경계": "hoodzo",
+      "나라": "kéyah",
+      "방향": "hodeezá",
+      "수": "námboo",
+      "시간": "ookił",
+      "test_낱말": "test_saad",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "경계": [
+      "hoodzo",
+      "wikt-native/Navajo"
+    ],
+    "길이": [
+      "nineezgo",
+      "wikt/length"
+    ],
+    "나라": [
+      "kéyah",
+      "plm/27872404/nav-000"
+    ],
+    "너비": [
+      "naaniigo",
+      "wikt/width"
+    ],
+    "넷째": [
+      "dį́į́ʼ góneʼ",
+      "wikt/fourth"
+    ],
+    "다섯째": [
+      "ashdlaʼ góneʼ",
+      "wikt/fifth"
+    ],
+    "도구": [
+      "bee naʼanishí",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "naaki",
+      "wikt/two"
+    ],
+    "둘째": [
+      "naaki góneʼ",
+      "wikt/second"
+    ],
+    "바이트": [
+      "łaʼííłké",
+      "wikt/byte"
+    ],
+    "방향": [
+      "hodeezá",
+      "plm/27877915/nav-000"
+    ],
+    "사각형": [
+      "nineezgo dikʼą́",
+      "wikt/rectangle"
+    ],
+    "색": [
+      "nidaashchʼąąʼígíí",
+      "wd/Q1075"
+    ],
+    "셋째": [
+      "tááʼ góneʼ",
+      "wikt/third"
+    ],
+    "수": [
+      "námboo",
+      "plm/27917043/nav-000",
+      {
+        "entry_language_code": "nv",
+        "form": "number",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "시간": [
+      "ookił",
+      "plm/27951667/nav-000"
+    ],
+    "언어": [
+      "saad",
+      "wikt/language",
+      {
+        "entry_language": "Navajo",
+        "form": "*-za̓ˑd",
+        "language": "ath-pro",
+        "relation": "inherited"
+      }
+    ],
+    "오른쪽": [
+      "nishʼnáájígo",
+      "panlex/207/nav-000/199"
+    ],
+    "왼쪽": [
+      "nishtłʼajígo",
+      "panlex/207/nav-000/200"
+    ],
+    "이름": [
+      "ázhiʼ",
+      "wikt/name"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "łáaʼii góneʼ",
+      "wikt/first"
+    ],
+    "초": [
+      "áłtsʼíísígo",
+      "wikt/second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "łáaʼii",
+      "wikt/one",
+      {
+        "entry_language": "Navajo",
+        "form": "*ɬαqʼ",
+        "language": "ath-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Navajo/hoodzo": {
+      "url": "https://en.wiktionary.org/wiki/hoodzo#Navajo",
+      "language": "nv"
+    },
+    "wikt/length": {
+      "url": "https://en.wiktionary.org/wiki/length#English"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt/width": {
+      "url": "https://en.wiktionary.org/wiki/width#English"
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "wikt/byte": {
+      "url": "https://en.wiktionary.org/wiki/byte#English"
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_saad",
+      "subject_role": "단어",
+      "attestation": [
+        "saad",
+        "wikt-native/Navajo",
+        {
+          "entry_language": "Navajo",
+          "form": "*-za̓ˑd",
+          "language": "ath-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Navajo/saad": {
+          "url": "https://en.wiktionary.org/wiki/saad#Navajo",
+          "language": "nv"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

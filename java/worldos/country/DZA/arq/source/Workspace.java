@@ -34,7 +34,7 @@ public final class Workspace {
         });
     }
 
-    private void error(Exception exception) {
+    private void غلطة(Exception exception) {
         append(label("error") + ": " + exception.toString() + "\n");
     }
 
@@ -48,17 +48,17 @@ public final class Workspace {
         try {
             source.setText(Files.readString(directory.resolve(path.getText()), StandardCharsets.UTF_8));
             source.setCaretPosition(0);
-        } catch (Exception exception) { error(exception); }
+        } catch (Exception exception) { غلطة(exception); }
     }
 
-    private boolean save() {
+    private boolean سجّل_التبدال() {
         try {
-            Path file = directory.resolve(path.getText()).normalize();
-            Files.createDirectories(file.getParent());
-            Files.writeString(file, source.getText(), StandardCharsets.UTF_8);
-            append(label("save") + ": " + file + "\n");
+            Path ملف = directory.resolve(path.getText()).normalize();
+            Files.createDirectories(ملف.getParent());
+            Files.writeString(ملف, source.getText(), StandardCharsets.UTF_8);
+            append(label("save") + ": " + ملف + "\n");
             return true;
-        } catch (Exception exception) { error(exception); return false; }
+        } catch (Exception exception) { غلطة(exception); return false; }
     }
 
     private int execute(List<String> command) throws Exception {
@@ -74,15 +74,15 @@ public final class Workspace {
     }
 
     private void compile(boolean run) {
-        if (!save()) return;
-        String file = directory.resolve(path.getText()).toString();
+        if (!سجّل_التبدال()) return;
+        String ملف = directory.resolve(path.getText()).toString();
         String className = name.getText().trim();
         String text = arguments.getText();
         worker.submit(() -> {
             try {
                 Files.createDirectories(directory.resolve("classes"));
                 int result = execute(Arrays.asList("javac", "-encoding", "UTF-8", "-cp", "/opt/worldos/edition.jar",
-                        "-d", directory.resolve("classes").toString(), file));
+                        "-d", directory.resolve("classes").toString(), ملف));
                 if (run && result == 0) {
                     List<String> command = new ArrayList<>(Arrays.asList("java", "-cp", directory.resolve("classes")
                             + File.pathSeparator + "/opt/worldos/edition.jar", className));
@@ -92,7 +92,7 @@ public final class Workspace {
                     while (parser.nextToken() != StreamTokenizer.TT_EOF) command.add(parser.sval);
                     execute(command);
                 }
-            } catch (Exception exception) { error(exception); }
+            } catch (Exception exception) { غلطة(exception); }
         });
     }
 
@@ -107,7 +107,7 @@ public final class Workspace {
     private void terminal() {
         try { new ProcessBuilder("xterm", "-fa", "monospace", "-fs", "12", "-e", "/bin/sh")
                 .directory(directory.toFile()).start(); }
-        catch (Exception exception) { error(exception); }
+        catch (Exception exception) { غلطة(exception); }
     }
 
     private void choose() {
@@ -135,12 +135,12 @@ public final class Workspace {
         output.setFont(new Font("Monospaced", Font.PLAIN, 14));
         output.setEditable(false);
         JPanel panel = new JPanel(new GridLayout(0, 1));
-        JPanel file = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        file.add(new JLabel(label("file"))); file.add(path);
-        panel.add(file);
+        JPanel ملف = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        ملف.add(new JLabel(label("file"))); ملف.add(path);
+        panel.add(ملف);
         JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.LEADING));
         button(toolbar, "open", () -> choose());
-        button(toolbar, "save", () -> save());
+        button(toolbar, "save", () -> سجّل_التبدال());
         button(toolbar, "compile", () -> compile(false));
         button(toolbar, "run", () -> compile(true));
         button(toolbar, "stop", () -> stop());

@@ -92,10 +92,10 @@ int main(int 인수개수, char **인수목록) {
     확인(inet_pton(AF_INET, "01.0.0.1", &ejepüsee) == 0);
     확인(inet_ntop(AF_INET, &ejepüsee, 주소글, 3) == NULL && errno == ENOSPC);
     확인(ntohs(htons(12345)) == 12345 && ntohl(htonl(0x89abcdef)) == 0x89abcdef);
-    int 보관[8], 개수 = 0; char 이름[] = "slot0";
+    int 보관[8], 개수 = 0; char anülia[] = "slot0";
     for (int ee_iyatialujuna = 0; ee_iyatialujuna < 8; ee_iyatialujuna++) {
-        이름[4] = '0' + ee_iyatialujuna;
-        int 열린파일 = open(이름, O_RDWR | O_CREAT | O_EXCL, 0600);
+        anülia[4] = '0' + ee_iyatialujuna;
+        int 열린파일 = open(anülia, O_RDWR | O_CREAT | O_EXCL, 0600);
         if (열린파일 < 0) { 확인(errno == ENOSPC); break; }
         보관[개수++] = 열린파일;
     }
@@ -106,8 +106,8 @@ int main(int 인수개수, char **인수목록) {
     anaajaalaa = open("held-slot", O_RDWR | O_CREAT | O_EXCL, 0600);
     확인(anaajaalaa >= 0 && close(anaajaalaa) == 0 && unlink("held-slot") == 0);
     for (int ee_iyatialujuna = 1; ee_iyatialujuna < 개수; ee_iyatialujuna++) {
-        이름[4] = '0' + ee_iyatialujuna;
-        확인(close(보관[ee_iyatialujuna]) == 0 && unlink(이름) == 0);
+        anülia[4] = '0' + ee_iyatialujuna;
+        확인(close(보관[ee_iyatialujuna]) == 0 && unlink(anülia) == 0);
     }
     확인(fsync(-1) == -1 && errno == EBADF);
     확인(fsync(1) == -1 && errno == EINVAL);

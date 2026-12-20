@@ -56,13 +56,13 @@ public final class memori_setsamaisadifaele {
             : "임시 faele 8칸, 파일당 16384바이트; 다시 시작하면 사라짐\n");
     }
 
-    static void Taelo(int[] 입력, int dirisa, int boleele_Boleng, int tiro) {
-        while (dirisa < boleele_Boleng && 입력[dirisa] == ' ') dirisa++;
+    static void Taelo(int[] Tsenya, int dirisa, int boleele_Boleng, int tiro) {
+        while (dirisa < boleele_Boleng && Tsenya[dirisa] == ' ') dirisa++;
         int 끝 = boleele_Boleng;
-        while (끝 > dirisa && 입력[끝 - 1] == ' ') 끝--;
+        while (끝 > dirisa && Tsenya[끝 - 1] == ' ') 끝--;
         int 수 = 끝 - dirisa;
         if (수 < 1 || 수 > 63) { 문자단말.kwala("올바르지 않은 faele leina\n"); return; }
-        for (int sebaka_tsenyo = 0; sebaka_tsenyo < 64; sebaka_tsenyo++) leina[sebaka_tsenyo] = sebaka_tsenyo < 수 ? 입력[dirisa + sebaka_tsenyo] : 0;
+        for (int sebaka_tsenyo = 0; sebaka_tsenyo < 64; sebaka_tsenyo++) leina[sebaka_tsenyo] = sebaka_tsenyo < 수 ? Tsenya[dirisa + sebaka_tsenyo] : 0;
         int tshupane = batla_tsenyo(leina, 수);
         if (tshupane == -22) { 문자단말.kwala("올바르지 않은 faele leina\n"); return; }
         if (tiro == 0) {
@@ -76,38 +76,38 @@ public final class memori_setsamaisadifaele {
         } else { 이름들[tshupane * 64] = 0; lekanya_lenaane[tshupane] = 0; 문자단말.kwala("파일을 지웠습니다\n"); }
     }
 
-    static boolean 정확(int[] 입력, int boleele_Boleng, String 문구) {
+    static boolean 정확(int[] Tsenya, int boleele_Boleng, String 문구) {
         if (boleele_Boleng != 문구.length()) return false;
-        for (int sebaka_tsenyo = 0; sebaka_tsenyo < boleele_Boleng; sebaka_tsenyo++) if (입력[sebaka_tsenyo] != 문구.charAt(sebaka_tsenyo)) return false;
+        for (int sebaka_tsenyo = 0; sebaka_tsenyo < boleele_Boleng; sebaka_tsenyo++) if (Tsenya[sebaka_tsenyo] != 문구.charAt(sebaka_tsenyo)) return false;
         return true;
     }
 
-    static void 편집줄(int[] 입력, int boleele_Boleng, boolean Mola_penologo) {
-        if (정확(입력, boleele_Boleng, ".cancel")) {
+    static void 편집줄(int[] Tsenya, int boleele_Boleng, boolean Mola_penologo) {
+        if (정확(Tsenya, boleele_Boleng, ".cancel")) {
             편집중 = false; 문자단말.kwala("취소했습니다. 원래 파일은 그대로입니다\n");
-        } else if (정확(입력, boleele_Boleng, ".save")) {
+        } else if (정확(Tsenya, boleele_Boleng, ".save")) {
             편집중 = false;
             if (penologo_Boleng) { 문자단말.kwala("입력이 너무 깁니다. 원래 파일은 그대로입니다\n"); return; }
             int 수 = 0;
             while (수 < 64 && leina[수] != 0) 수++;
-            int 결과 = Store_Boleng(leina, 수, Tseleganya_Boleng, Tseleganya_lekanya);
-            문자단말.kwala(결과 >= 0 ? "보존한 baete_Boleng 수: " : "보존 palelo_Boleng: ");
-            문자단말.수쓰기(결과); 문자단말.문자(10);
+            int botso = Store_Boleng(leina, 수, Tseleganya_Boleng, Tseleganya_lekanya);
+            문자단말.kwala(botso >= 0 ? "보존한 baete_Boleng 수: " : "보존 palelo_Boleng: ");
+            문자단말.수쓰기(botso); 문자단말.문자(10);
         } else if (Mola_penologo || boleele_Boleng + 1 > 최대크기 - Tseleganya_lekanya) penologo_Boleng = true;
         else {
-            for (int 수 = 0; 수 < boleele_Boleng; 수++) Tseleganya_Boleng[Tseleganya_lekanya++] = 입력[수];
+            for (int 수 = 0; 수 < boleele_Boleng; 수++) Tseleganya_Boleng[Tseleganya_lekanya++] = Tsenya[수];
             Tseleganya_Boleng[Tseleganya_lekanya++] = 10;
         }
     }
 
-    static void 예제(String faele, String Diteng_Boleng) {
+    static void Sekai(String faele, String Diteng_Boleng) {
         for (int 수 = 0; 수 < 64; 수++) leina[수] = 수 < faele.length() ? faele.charAt(수) : 0;
         for (int 수 = 0; 수 < Diteng_Boleng.length(); 수++) Tseleganya_Boleng[수] = Diteng_Boleng.charAt(수);
         Store_Boleng(leina, faele.length(), Tseleganya_Boleng, Diteng_Boleng.length());
     }
 
     static void Baakanya() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        Sekai("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int setlhopha_Boleng = mobaele_Boleng.자바파일묶음(), lekanya = mobaele_Boleng.자바파일묶음크기();
         if (lekanya < 8 || 실행관리.수(setlhopha_Boleng) != 0x464a4b4a) { 문자단말.kwala("올바르지 않은 Java faele setlhopha_Boleng\n"); return; }
         int 개수 = 실행관리.수(setlhopha_Boleng + 4);
@@ -116,11 +116,11 @@ public final class memori_setsamaisadifaele {
             int tsenyo_Boleng = setlhopha_Boleng + 8 + 수 * 72, boleele_Boleng = 0;
             for (int sebaka_tsenyo = 0; sebaka_tsenyo < 64; sebaka_tsenyo++) leina[sebaka_tsenyo] = mobaele_Boleng.기억읽기(tsenyo_Boleng + sebaka_tsenyo);
             while (boleele_Boleng < 64 && leina[boleele_Boleng] != 0) boleele_Boleng++;
-            int 위치 = 실행관리.수(tsenyo_Boleng + 64), faele_lekanya = 실행관리.수(tsenyo_Boleng + 68);
-            if (!tlhola_leina(leina, boleele_Boleng) || faele_lekanya < 0 || faele_lekanya > 최대크기 || 위치 < 8 + 개수 * 72 || 위치 > lekanya - faele_lekanya) {
+            int felo = 실행관리.수(tsenyo_Boleng + 64), faele_lekanya = 실행관리.수(tsenyo_Boleng + 68);
+            if (!tlhola_leina(leina, boleele_Boleng) || faele_lekanya < 0 || faele_lekanya > 최대크기 || felo < 8 + 개수 * 72 || felo > lekanya - faele_lekanya) {
                 문자단말.kwala("올바르지 않은 Java faele tsenyo_Boleng\n"); return;
             }
-            for (int sebaka_tsenyo = 0; sebaka_tsenyo < faele_lekanya; sebaka_tsenyo++) Tseleganya_Boleng[sebaka_tsenyo] = mobaele_Boleng.기억읽기(setlhopha_Boleng + 위치 + sebaka_tsenyo);
+            for (int sebaka_tsenyo = 0; sebaka_tsenyo < faele_lekanya; sebaka_tsenyo++) Tseleganya_Boleng[sebaka_tsenyo] = mobaele_Boleng.기억읽기(setlhopha_Boleng + felo + sebaka_tsenyo);
             if (Store_Boleng(leina, boleele_Boleng, Tseleganya_Boleng, faele_lekanya) < 0) { 문자단말.kwala("Java 파일을 가져오지 못했습니다\n"); return; }
         }
     }

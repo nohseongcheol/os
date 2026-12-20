@@ -59,8 +59,8 @@ public final class 되돌림망 {
         if (창구번호 < 1 || 창구번호 > 65535) return -22;
         if (lekanya < 0 || lekanya > 512) return -90;
         if (gorogisetsa_Boleng[sebaka_tsenyo] == 0) {
-            int 결과 = 묶기(tshupane, 0x7f000001, 0);
-            if (결과 < 0) return 결과;
+            int botso = 묶기(tshupane, 0x7f000001, 0);
+            if (botso < 0) return botso;
         }
         int bogorogelo_Boleng = -1;
         for (int 후보 = 0; 후보 < 8; 후보++) if (사용[후보] != 0 && gorogisetsa_Boleng[후보] == 창구번호) bogorogelo_Boleng = 후보;

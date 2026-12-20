@@ -2,7 +2,7 @@
 /** COM1 직렬 출력과 VGA 80x25 문자 화면. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class 문자단말 {
     static int xar_xar_dugal_xabaar = 0;
-    static int 색 = 7;
+    static int melo = 7;
 
     static void jël_matuwaay() {
         toftal_xëyma.입출력바이트쓰기(0x3f9, 0);
@@ -24,7 +24,7 @@ public final class 문자단말 {
     static void 지우기() {
         for (int àlluwa_tur = 0; àlluwa_tur < 2000; àlluwa_tur++) {
             toftal_xëyma.biir_fatlekookaay(0xb8000 + àlluwa_tur * 2, 32);
-            toftal_xëyma.biir_fatlekookaay(0xb8001 + àlluwa_tur * 2, 색);
+            toftal_xëyma.biir_fatlekookaay(0xb8001 + àlluwa_tur * 2, melo);
         }
         xar_xar_dugal_xabaar = 0;
         barab_bees_mën_a_bind_xëyma();
@@ -48,7 +48,7 @@ public final class 문자단말 {
             }
         } else {
             toftal_xëyma.biir_fatlekookaay(0xb8000 + xar_xar_dugal_xabaar * 2, xëyma < 128 ? xëyma : '?');
-            toftal_xëyma.biir_fatlekookaay(0xb8001 + xar_xar_dugal_xabaar * 2, 색);
+            toftal_xëyma.biir_fatlekookaay(0xb8001 + xar_xar_dugal_xabaar * 2, melo);
             xar_xar_dugal_xabaar++;
         }
         if (xar_xar_dugal_xabaar >= 2000) {
@@ -56,7 +56,7 @@ public final class 문자단말 {
                 toftal_xëyma.biir_fatlekookaay(0xb8000 + àlluwa_tur, toftal_xëyma.기억읽기(0xb80a0 + àlluwa_tur));
             for (int àlluwa_tur = 1920; àlluwa_tur < 2000; àlluwa_tur++) {
                 toftal_xëyma.biir_fatlekookaay(0xb8000 + àlluwa_tur * 2, 32);
-                toftal_xëyma.biir_fatlekookaay(0xb8001 + àlluwa_tur * 2, 색);
+                toftal_xëyma.biir_fatlekookaay(0xb8001 + àlluwa_tur * 2, melo);
             }
             xar_xar_dugal_xabaar = 1920;
         }

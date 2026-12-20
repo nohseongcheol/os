@@ -35,7 +35,7 @@ def Keyra_2():
     leturgerð_gögn = (verk_rót / 'vendor/terminal-font.bin').read_bytes()
     if len(leturgerð_gögn) != 65616 * 32 or hashlib.sha256(leturgerð_gögn).hexdigest() != leturgerð_uppl['sha256']:
         raise SystemExit('Skjáhermir leturgerð_VALUE Stærð/SHA256 불일치')
-    flytja_út_tafla = {'jshell_interactive': '셸입출력.upplýsingatækni_gagnvirkur', 'jshell_output': '셸입출력.úttak', 'jshell_input': '셸입출력.입력', 'java_task': 'kjarni.작업', 'jfs_path_start': 'Minni_Skrár.slóð_Opna',
+    flytja_út_tafla = {'jshell_interactive': '셸입출력.upplýsingatækni_gagnvirkur', 'jshell_output': '셸입출력.úttak', 'jshell_input': '셸입출력.Inntak', 'java_task': 'kjarni.작업', 'jfs_path_start': 'Minni_Skrár.slóð_Opna',
                'jfs_path_byte': 'Minni_Skrár.slóð_bæti', 'jfs_open': 'Minni_Skrár.Opna',
                'jfs_read': 'Minni_Skrár.Lestur', 'jfs_write': 'Minni_Skrár.Skrift',
                'jfs_seek': 'Minni_Skrár.leita_staða', 'jfs_close': 'Minni_Skrár.Loka',
@@ -58,7 +58,7 @@ def Keyra_2():
         if tákn_VALUE.startswith('jstream_') or tákn_VALUE.startswith('jnet_') and tákn_VALUE not in ('jnet_put', 'jnet_get'):
             flytja_út_tafla[tákn_VALUE.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = flytja_út_tafla.pop(tákn_VALUE)
     예제들 = ['public final class búnt { public static void Undirbúa() {']
-    for SLÓÐ in sorted((verk_rót / '예제').iterdir()):
+    for SLÓÐ in sorted((verk_rót / 'Dæmi').iterdir()):
         if SLÓÐ.is_file():
             예제들.append('명령해석기.fast_skrá(%s, %s);' %
                 (json.dumps(SLÓÐ.name), json.dumps(SLÓÐ.read_text(encoding='utf-8'), ensure_ascii=True)))

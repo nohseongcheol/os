@@ -3,17 +3,17 @@ package المغرب.JMarOS.جهاز_قيمة;
 
 /** PIT 계층이 올리는 틱과 선점 시점을 관리한다. */
 public final class ساعة {
-    private final int 초당틱;
+    private final int عدد_النبضات_في_الثانية;
     private long عدد_التغييرات;
 
-    public ساعة(int 초당틱) {
-        if (초당틱 <= 0) {
-            throw new IllegalArgumentException("초당 틱 수가 올바르지 않습니다.");
+    public ساعة(int عدد_النبضات_في_الثانية) {
+        if (عدد_النبضات_في_الثانية <= 0) {
+            throw new IllegalArgumentException("초당 قيمة_النبضة 수가 올바르지 않습니다.");
         }
-        this.초당틱 = 초당틱;
+        this.عدد_النبضات_في_الثانية = عدد_النبضات_في_الثانية;
     }
 
-    public long 틱() {
+    public long قيمة_النبضة() {
         return ++عدد_التغييرات;
     }
 
@@ -21,8 +21,8 @@ public final class ساعة {
         return عدد_التغييرات;
     }
 
-    public long 지난밀리초() {
-        return عدد_التغييرات * 1000L / 초당틱;
+    public long الزمن_المنقضي_بالملي_ثانية() {
+        return عدد_التغييرات * 1000L / عدد_النبضات_في_الثانية;
     }
 }
 

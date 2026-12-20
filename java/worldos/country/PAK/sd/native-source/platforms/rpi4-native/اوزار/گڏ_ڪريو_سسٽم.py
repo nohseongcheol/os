@@ -35,7 +35,7 @@ def هلائڻ():
     فانٽ_ڪوائف = (기준 / 'vendor/terminal-font.bin').read_bytes()
     if len(فانٽ_ڪوائف) != 65616 * 32 or hashlib.sha256(فانٽ_ڪوائف).hexdigest() != فانٽ_معلومات['sha256']:
         raise SystemExit('터미널 فانٽ_قدر سائيز/SHA256 불일치')
-    برآمد_جدول = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.입력', 'java_task': 'ڪرنل.작업', 'jfs_path_start': 'ميموري_فائلون.راههه_شروع',
+    برآمد_جدول = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.آئوٽ_پٽ', 'jshell_input': '셸입출력.اِن_پُٽ', 'java_task': 'ڪرنل.작업', 'jfs_path_start': 'ميموري_فائلون.راههه_شروع',
                'jfs_path_byte': 'ميموري_فائلون.راههه_بائٽ', 'jfs_open': 'ميموري_فائلون.ٺاھيو',
                'jfs_read': 'ميموري_فائلون.읽기', 'jfs_write': 'ميموري_فائلون.لکو',
                'jfs_seek': 'ميموري_فائلون.옮기기', 'jfs_close': 'ميموري_فائلون.بند_ڪرڻ',
@@ -58,7 +58,7 @@ def هلائڻ():
         if نشاني_قدر.startswith('jstream_') or نشاني_قدر.startswith('jnet_') and نشاني_قدر not in ('jnet_put', 'jnet_get'):
             برآمد_جدول[نشاني_قدر.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = برآمد_جدول.pop(نشاني_قدر)
     예제들 = ['public final class بنڊل { public static void تياري_ڪريو() {']
-    for راههه in sorted((기준 / '예제').iterdir()):
+    for راههه in sorted((기준 / 'نمونو').iterdir()):
         if راههه.is_file():
             예제들.append('명령해석기.ساقط_فائل(%s, %s);' %
                 (json.dumps(راههه.name), json.dumps(راههه.read_text(encoding='utf-8'), ensure_ascii=True)))

@@ -127,10 +127,10 @@ public final class 기계어미리번역 {
         List<String> KIGENDERWA = new ArrayList<>();
         String[] 허용형식 = {"Ljava/lang/String;", "[I", "I", "Z", "B", "C", "S", "V"};
         for (int 위치 = 0; 위치 < 서술.length();) {
-            String 선택 = null;
-            for (String 형식 : 허용형식) if (서술.startsWith(형식, 위치)) { 선택 = 형식; break; }
-            if (선택 == null) throw new 번역오류("지원하지 않는 자료형: " + 서술);
-            KIGENDERWA.add(선택); 위치 += 선택.length();
+            String Ebirondedwa = null;
+            for (String 형식 : 허용형식) if (서술.startsWith(형식, 위치)) { Ebirondedwa = 형식; break; }
+            if (Ebirondedwa == null) throw new 번역오류("지원하지 않는 자료형: " + 서술);
+            KIGENDERWA.add(Ebirondedwa); 위치 += Ebirondedwa.length();
         }
         return KIGENDERWA;
     }
@@ -289,31 +289,31 @@ public final class 기계어미리번역 {
     }
     String 내보낼함수(String 연결기호, String 대상, boolean 진입점여부) {
         int 자리 = 대상.lastIndexOf('.'); if (자리 < 0 || !연결기호.matches("[A-Za-z_][A-Za-z0-9_]*")) throw new 번역오류("내보내기 지정 Kiremya");
-        String 소유 = 대상.substring(0, 자리).replace('.', '/'), Linnya = 대상.substring(자리 + 1); 함수참조 선택 = null;
+        String 소유 = 대상.substring(0, 자리).replace('.', '/'), Linnya = 대상.substring(자리 + 1); 함수참조 Ebirondedwa = null;
         for (함수참조 참조 : 함수들.keySet()) if (참조.소유.equals(소유) && 참조.Linnya.equals(Linnya)) {
-            if (선택 != null) throw new 번역오류("겹친 내보내기 대상"); 선택 = 참조;
+            if (Ebirondedwa != null) throw new 번역오류("겹친 내보내기 대상"); Ebirondedwa = 참조;
         }
-        if (선택 == null || (함수들.get(선택).접근 & 0x100) != 0) throw new 번역오류("내보낼 함수가 없음 또는 native 함수");
-        함수형식 형식 = new 함수형식(선택.서술);
+        if (Ebirondedwa == null || (함수들.get(Ebirondedwa).접근 & 0x100) != 0) throw new 번역오류("내보낼 함수가 없음 또는 native 함수");
+        함수형식 형식 = new 함수형식(Ebirondedwa.서술);
         if ((진입점여부 && !형식.인수.isEmpty()) || !Arrays.asList("V", "I").contains(형식.반환)) throw new 번역오류("진입 또는 C 경계 형식 Kiremya");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
         for (int 순번 = 0; 순번 < 형식.인수.size(); 순번++) {
             if (!형식.인수.get(순번).equals("I")) throw new 번역오류("C 경계는 int 인수만 지원");
             인수들.add("int32_t a" + 순번); 호출인수.add("(uint32_t)a" + 순번);
         }
-        return (형식.반환.equals("V") ? "void " : "int32_t ") + 연결기호 + "(" + (인수들.isEmpty() ? "void" : String.join(",", 인수들)) + ") { " + 기호("init", 선택.소유) + "(); " + (형식.반환.equals("V") ? "" : "return (int32_t)") + 기호("method", 선택.부분들()) + "(" + String.join(",", 호출인수) + "); }";
+        return (형식.반환.equals("V") ? "void " : "int32_t ") + 연결기호 + "(" + (인수들.isEmpty() ? "void" : String.join(",", 인수들)) + ") { " + 기호("init", Ebirondedwa.소유) + "(); " + (형식.반환.equals("V") ? "" : "return (int32_t)") + 기호("method", Ebirondedwa.부분들()) + "(" + String.join(",", 호출인수) + "); }";
     }
     String 생성(String 진입점, List<String> 내보내기목록, boolean 범용표기) throws IOException {
         List<String> 선언들 = new ArrayList<>(), 몸체들 = new ArrayList<>(), 필드선언들 = new ArrayList<>();
         for (Map.Entry<함수참조, 멤버자료> 항목 : 함수들.entrySet()) {
             함수참조 참조 = 항목.getKey(); 멤버자료 자료 = 항목.getValue(); 선언들.add(함수원형(참조) + ";");
             if ((자료.접근 & 0x100) != 0) {
-                String 연결 = 기계함수들.get(참조.Linnya + 참조.서술);
-                if (!참조.소유.equals(기계클래스) || 연결 == null) throw new 번역오류("허용되지 않은 native 함수: " + 참조.Linnya);
+                String Weyungeko = 기계함수들.get(참조.Linnya + 참조.서술);
+                if (!참조.소유.equals(기계클래스) || Weyungeko == null) throw new 번역오류("허용되지 않은 native 함수: " + 참조.Linnya);
                 int 개수 = new 함수형식(참조.서술).인수.size(); List<String> 인수들 = new ArrayList<>();
                 for (int 순번 = 0; 순번 < 개수; 순번++) 인수들.add("a" + 순번);
-                선언들.add("extern word " + 연결 + "(" + (개수 == 0 ? "void" : String.join(",", Collections.nCopies(개수, "word"))) + ");");
-                몸체들.add(함수원형(참조) + " { return " + 연결 + "(" + String.join(",", 인수들) + "); }");
+                선언들.add("extern word " + Weyungeko + "(" + (개수 == 0 ? "void" : String.join(",", Collections.nCopies(개수, "word"))) + ");");
+                몸체들.add(함수원형(참조) + " { return " + Weyungeko + "(" + String.join(",", 인수들) + "); }");
             } else 몸체들.add(함수본문(참조, 자료));
         }
         for (Map.Entry<함수참조, 멤버자료> 항목 : 필드들.entrySet()) {
@@ -368,9 +368,9 @@ public final class 기계어미리번역 {
         String 표식 = 기호("method", 함수.부분들());
         List<String> 줄 = new ArrayList<>();
         if ((자료.접근 & 0x100) != 0) {
-            String 연결 = 기계표.get(함수.Linnya + 함수.서술);
-            if (!함수.소유.equals(대상.equals("kernel") ? "장치" : "사용자") || 연결 == null) throw new 번역오류("허용되지 않은 native 함수");
-            return ".text\n" + 표식 + ":\njmp " + 연결;
+            String Weyungeko = 기계표.get(함수.Linnya + 함수.서술);
+            if (!함수.소유.equals(대상.equals("kernel") ? "장치" : "사용자") || Weyungeko == null) throw new 번역오류("허용되지 않은 native 함수");
+            return ".text\n" + 표식 + ":\njmp " + Weyungeko;
         }
         byte[] 본문 = 자료.속성.get("Code"); if (본문 == null) throw new 번역오류("함수 몸체가 없음");
         자료읽개 읽개 = new 자료읽개(본문); 읽개.두바이트(); int 지역수 = 읽개.두바이트();
@@ -487,10 +487,10 @@ public final class 기계어미리번역 {
             int 구분 = 지정.indexOf('='); if (구분 < 1) throw new 번역오류("내보내기 지정 Kiremya");
             String 외부 = 지정.substring(0,구분), 함수 = 지정.substring(구분 + 1); int 나눔 = 함수.lastIndexOf('.');
             if (나눔 < 0 || !외부.matches("[A-Za-z_][A-Za-z0-9_]*")) throw new 번역오류("내보내기 기호 Kiremya");
-            String 클래스 = 함수.substring(0,나눔).replace('.','/'), Linnya = 함수.substring(나눔 + 1); 함수참조 선택 = null;
-            for (함수참조 참조 : 함수들.keySet()) if (참조.소유.equals(클래스) && 참조.Linnya.equals(Linnya)) { if (선택 != null) throw new 번역오류("겹친 내보내기 대상"); 선택 = 참조; }
-            if (선택 == null) throw new 번역오류("내보낼 함수가 없음");
-            Collections.addAll(줄,".text",".globl " + 외부,외부 + ":","call " + 기호("init",선택.소유),"jmp " + 기호("method",선택.부분들()));
+            String 클래스 = 함수.substring(0,나눔).replace('.','/'), Linnya = 함수.substring(나눔 + 1); 함수참조 Ebirondedwa = null;
+            for (함수참조 참조 : 함수들.keySet()) if (참조.소유.equals(클래스) && 참조.Linnya.equals(Linnya)) { if (Ebirondedwa != null) throw new 번역오류("겹친 내보내기 대상"); Ebirondedwa = 참조; }
+            if (Ebirondedwa == null) throw new 번역오류("내보낼 함수가 없음");
+            Collections.addAll(줄,".text",".globl " + 외부,외부 + ":","call " + 기호("init",Ebirondedwa.소유),"jmp " + 기호("method",Ebirondedwa.부분들()));
         }
         줄.add(".section .rodata");
         for (Map.Entry<String,String> 항목 : 문자열들.entrySet()) {
@@ -516,25 +516,25 @@ public final class 기계어미리번역 {
             }
             if (원문수 > 0) 도구실행(자바명령);
             try (java.util.stream.Stream<Path> 경로들 = Files.walk(클래스경로)) { 경로들.filter(경로 -> 경로.toString().endsWith(".class")).sorted().forEach(바이트코드::add); }
-            기계어미리번역 변환 = new 기계어미리번역(바이트코드,대상.equals("user") ? "user" : "kernel",262144,자원);
-            String 조립 = 변환.엑스조립본(진입점,내보냄,대상); Files.writeString(임시.resolve("program.s"),조립,StandardCharsets.UTF_8);
+            기계어미리번역 Fuula = new 기계어미리번역(바이트코드,대상.equals("user") ? "user" : "kernel",262144,자원);
+            String 조립 = Fuula.엑스조립본(진입점,내보냄,대상); Files.writeString(임시.resolve("program.s"),조립,StandardCharsets.UTF_8);
             Path 도구위치 = 자원.getParent();
             도구실행(Arrays.asList("as","--32","-o",임시.resolve("program.o").toString(),임시.resolve("program.s").toString()));
             도구실행(Arrays.asList("as","--32","-o",임시.resolve("runtime.o").toString(),도구위치.resolve("실행지원.s").toString()));
-            List<String> 연결 = new ArrayList<>(Arrays.asList("ld","-m","elf_i386"));
-            if (대상.equals("kernel")) 연결.add("-r");
+            List<String> Weyungeko = new ArrayList<>(Arrays.asList("ld","-m","elf_i386"));
+            if (대상.equals("kernel")) Weyungeko.add("-r");
             else {
                 도구실행(Arrays.asList("as","--32","-o",임시.resolve("start.o").toString(),도구위치.resolve(대상.equals("user") ? "사용자시작.s" : "리눅스시작.s").toString()));
-                Collections.addAll(연결,"-e","_start",임시.resolve("start.o").toString());
-                if (대상.equals("user")) Collections.addAll(연결,"-T",도구위치.resolve("사용자배치.ld").toString());
+                Collections.addAll(Weyungeko,"-e","_start",임시.resolve("start.o").toString());
+                if (대상.equals("user")) Collections.addAll(Weyungeko,"-T",도구위치.resolve("사용자배치.ld").toString());
             }
-            Collections.addAll(연결,"-o",임시.resolve("result").toString(),임시.resolve("program.o").toString(),임시.resolve("runtime.o").toString()); 도구실행(연결);
+            Collections.addAll(Weyungeko,"-o",임시.resolve("result").toString(),임시.resolve("program.o").toString(),임시.resolve("runtime.o").toString()); 도구실행(Weyungeko);
             출력 = 출력.toAbsolutePath(); Files.createDirectories(출력.getParent()); Path 게시 = Files.createTempFile(출력.getParent(),".elf-",".tmp");
             try { Files.copy(임시.resolve("result"),게시,StandardCopyOption.REPLACE_EXISTING); Files.move(게시,출력,StandardCopyOption.REPLACE_EXISTING); } finally { Files.deleteIfExists(게시); }
             Files.setPosixFilePermissions(출력,java.nio.file.attribute.PosixFilePermissions.fromString(대상.equals("linux") ? "rwxr-xr-x" : "rw-r--r--"));
             Files.writeString(Paths.get(출력 + ".s"),조립,StandardCharsets.UTF_8);
             List<String> 기호자료 = new ArrayList<>(), 원문자료 = new ArrayList<>();
-            for (함수참조 참조 : 변환.함수들.keySet()) 기호자료.add(자료문자열(기호("method",참조.부분들())) + ":" + 자료문자열(참조.소유 + "." + 참조.Linnya + 참조.서술));
+            for (함수참조 참조 : Fuula.함수들.keySet()) 기호자료.add(자료문자열(기호("method",참조.부분들())) + ":" + 자료문자열(참조.소유 + "." + 참조.Linnya + 참조.서술));
             for (Path 입력 : 입력들) {
                 byte[] 해시 = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder Bigambo = new StringBuilder(); for (byte 값 : 해시) Bigambo.append(String.format(Locale.ROOT,"%02x",값 & 255));
                 원문자료.add(자료문자열(입력.toAbsolutePath().toString()) + ":" + 자료문자열(Bigambo.toString()));

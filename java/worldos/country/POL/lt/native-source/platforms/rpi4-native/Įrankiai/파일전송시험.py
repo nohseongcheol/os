@@ -84,7 +84,7 @@ def Paleisti():
             Tekstas = apvalkalas('./인사.jar 세상')
             assert 'JAR Vykdyti_komanda: 세상' in Tekstas and 'exit 0' in Tekstas, Tekstas
             tikrinimas_pranešti['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct duomenys { int numeris; double 비율; };\nint SUM_VALUE(int n) { return n ? n + SUM_VALUE(n-1) : 0; }\nint main(void) { struct duomenys VALUE = {SUM_VALUE(10), 1.25}; if (VALUE.numeris != 55 || VALUE.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = kurti_Failas("cc.txt", 읽고쓰기 | 없으면만들기 | trumpinti_Turinys, 0600); if (문서 < 0) return 1; rašymas_Failas_duomenys(문서, 인사, sizeof(인사)-1); Uždaryti_Failas(문서); rašymas_Failas_duomenys(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct duomenys { int numeris; double 비율; };\nint SUM_VALUE(int n) { return n ? n + SUM_VALUE(n-1) : 0; }\nint main(void) { struct duomenys VALUE = {SUM_VALUE(10), 1.25}; if (VALUE.numeris != 55 || VALUE.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int dokumentacija = kurti_Failas("cc.txt", 읽고쓰기 | 없으면만들기 | trumpinti_Turinys, 0600); if (dokumentacija < 0) return 1; rašymas_Failas_duomenys(dokumentacija, 인사, sizeof(인사)-1); Uždaryti_Failas(dokumentacija); rašymas_Failas_duomenys(1, 인사, sizeof(인사)-1); return 0; }\n'
             failo_perdavimas_ryšys.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             Tekstas = apvalkalas('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in Tekstas and 'exit 0' in Tekstas, Tekstas
             Tekstas = apvalkalas('run 한글.elf'); assert 'CC NATIVE PASS' in Tekstas and 'exit 0' in Tekstas, Tekstas
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] ŠALTINIS = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<ŠALTINIS.length;i++) if (Prisijungti.getInputStream().read() != (ŠALTINIS[i]&255)) throw new RuntimeException("TCP mismatch");
  Prisijungti.close();
- DatagramSocket dalyvis = Lietuvių.savas.통신.Atverti(0); Lietuvių.savas.통신.SKIRTASIS_LAIKAS(dalyvis, 500);
- Lietuvių.savas.통신.siųsti(dalyvis, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!Lietuvių.savas.통신.gauti(dalyvis).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket dalyvis = Lietuvių.savas.Ryšiai.Atverti(0); Lietuvių.savas.Ryšiai.SKIRTASIS_LAIKAS(dalyvis, 500);
+ Lietuvių.savas.Ryšiai.siųsti(dalyvis, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!Lietuvių.savas.Ryšiai.gauti(dalyvis).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  dalyvis.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(Project_šaknis/'build/java-library/classes'),'-d',str(KR_duomenys),str(NET_šaltinis)])

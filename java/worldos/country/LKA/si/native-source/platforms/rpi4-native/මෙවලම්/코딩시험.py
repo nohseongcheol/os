@@ -25,9 +25,9 @@ def ක්_රියාත්මක_කරන්න_2():
             ක්_රියාත්මක_කරන්න_විධානය('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=결과자료/'දහර_අගය.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/දහර_අගය.c'),'-o',str(실행파일)])
-        ක්_රියාත්මක_කරන්න_විධානය('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        ක්_රියාත්මක_කරන්න_විධානය('korean-python',기준/'예제/한글코딩/인사.py',['--include',str(기준/'예제/한글코딩/한국어.py')],'안녕하세요 누리')
-        ක්_රියාත්මක_කරන්න_විධානය('guest-korean-javac',기준/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        ක්_රියාත්මක_කරන්න_විධානය('c-stream-queues',실행파일,[],'C posix-kor 연결형 සන්නිවේදනය PASS')
+        ක්_රියාත්මක_කරන්න_විධානය('korean-python',기준/'උදාහරණය/한글코딩/인사.py',['--include',str(기준/'උදාහරණය/한글코딩/한국어.py')],'안녕하세요 누리')
+        ක්_රියාත්මක_කරන්න_විධානය('guest-korean-javac',기준/'උදාහරණය/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         වලංගුකරණය_වාර්තාව['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(결과자료/'report.json').write_text(json.dumps(වලංගුකරණය_වාර්තාව,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':ක්_රියාත්මක_කරන්න_2()

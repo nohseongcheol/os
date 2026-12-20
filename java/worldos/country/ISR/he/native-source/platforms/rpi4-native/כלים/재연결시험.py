@@ -71,10 +71,10 @@ def הפעלה():
                 return מצב_המתנה(הופעה_ערך, 처음)
             try:
                 מצב_המתנה()
-                시험 = '#include <파일규약.h>\n#if JKOROS_RELINK_TEST != 2026\n#error Modified_TinyCC_required\n#endif\nint main(void){const char s[]="LGPL_RELINKED_TINYCC_2026\\n";return כתיבה_קובץ_נתונים(1,s,sizeof(s)-1)==sizeof(s)-1?0:1;}\n'.encode()
+                בדיקות = '#include <파일규약.h>\n#if JKOROS_RELINK_TEST != 2026\n#error Modified_TinyCC_required\n#endif\nint main(void){const char s[]="LGPL_RELINKED_TINYCC_2026\\n";return כתיבה_קובץ_נתונים(1,s,sizeof(s)-1)==sizeof(s)-1?0:1;}\n'.encode()
                 שלח('load /relink.c', b'hex> ')
-                for עמדה_מדד in range(0, len(시험), 64):
-                    שלח(시험[עמדה_מדד:עמדה_מדד+64].hex(), b'hex> ')
+                for עמדה_מדד in range(0, len(בדיקות), 64):
+                    שלח(בדיקות[עמדה_מדד:עמדה_מדד+64].hex(), b'hex> ')
                 assert b'LOADED' in שלח('.')
                 תוצאה = שלח('cc /relink.c -o /relink')
                 assert b'Compiled native ARM64 ELF' in תוצאה, תוצאה

@@ -2,11 +2,16 @@
   "countries": 249,
   "editions": 1578,
   "languages": 777,
-  "editions_without_english_fallback": 352,
+  "editions_without_english_fallback": 663,
   "native_review_complete": 0,
   "source": "CLDR 48 territoryInfo, all listed languages; ISO 3166-1 countries and territories",
+  "operation_naming_languages": 359,
+  "operation_naming_terms": 3360,
+  "edition_languages_with_operation_proposals": 358,
+  "operation_proposals_in_edition_languages": 3358,
+  "untranslated_concepts_in_edition_languages": 38734,
   "functional_review_languages": 20,
   "functional_roles_reviewed": 223,
-  "untranslated_concepts": 42145,
+  "untranslated_concepts": 38791,
   "all_language_etymologies_verified": false
 }

@@ -15,16 +15,16 @@ public final class 단말 {
         for (int indeksa = 0; indeksa < Umbhalo.length(); indeksa++) {
             int ixabiso = Umbhalo.charAt(indeksa);
             if (ixabiso >= 0xd800 && ixabiso <= 0xdbff && indeksa + 1 < Umbhalo.length()) {
-                int 아래 = Umbhalo.charAt(indeksa + 1);
-                if (아래 >= 0xdc00 && 아래 <= 0xdfff) {
-                    ixabiso = 0x10000 + ((ixabiso - 0xd800) << 10) + 아래 - 0xdc00; indeksa++;
+                int Emazantsi = Umbhalo.charAt(indeksa + 1);
+                if (Emazantsi >= 0xdc00 && Emazantsi <= 0xdfff) {
+                    ixabiso = 0x10000 + ((ixabiso - 0xd800) << 10) + Emazantsi - 0xdc00; indeksa++;
                 }
             }
             if (ixabiso >= 0xd800 && ixabiso <= 0xdfff) ixabiso = 0xfffd;
             문자(ixabiso);
         }
     }
-    static void 수(int ixabiso) {
+    static void inamba(int ixabiso) {
         if (ixabiso < 0) 문자('-'); else ixabiso = -ixabiso;
         int 자리 = 1000000000;
         boolean Phumeza = false;

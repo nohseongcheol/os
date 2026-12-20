@@ -16,7 +16,7 @@ from 예제되돌림서버 import eco_Servidores
 from executar_comando import Project_raíz
 
 
-def test_언어(Idioma,eco_servidor_introdución,medida_datos):
+def test_Lingua(Idioma,eco_servidor_introdución,medida_datos):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));transferencia_de_ficheiros_número_do_porto=임시자원.getsockname()[1]
     Proceso=subprocess.Popen(['python3',str(Project_raíz/'Ferramentas/executar_comando.py'),'--desktop','--network','--port','0','--ftp-port',str(transferencia_de_ficheiros_número_do_porto)],
@@ -107,13 +107,13 @@ def test_언어(Idioma,eco_servidor_introdución,medida_datos):
         elif Idioma=='c':
             for Nome,전달값,예상결과 in [('Saída','', 'C Saída: 안녕하세요 😀'),('Ficheiro','',예상파일),
                     ('네트워크',' '+str(eco_servidor_introdución.UDP_porto),'C 네트워크 verificar: UDP 한글')]:
-                executar_comando('cc '+Nome+'예제.c -o executar_comando','Compiled native ARM64 ELF:')
+                executar_comando('cc '+Nome+'exemplo.c -o executar_comando','Compiled native ARM64 ELF:')
                 executar_comando('./executar_comando'+전달값,예상결과)
             executar_comando('cc 그래픽예제.c -o executar_comando','Compiled native ARM64 ELF:');gráficos_comando='./executar_comando'
         else:
             for Nome,전달값,예상결과 in [('Saída','','PYTHON Saída: 안녕하세요 😀'),('Ficheiro','',예상파일),
                     ('네트워크',' '+str(eco_servidor_introdución.UDP_porto),'PYTHON 네트워크 verificar: UDP 한글')]:
-                executar_comando('python '+Nome+'예제.py'+전달값,예상결과)
+                executar_comando('python '+Nome+'exemplo.py'+전달값,예상결과)
             gráficos_comando='python 그래픽예제.py'
         그림시작=START_DESPRAZAMENTO(gráficos_comando)
         Texto=수신하기('그림을 확인한 ATRÁS_VALOR Enter를 누르세요.\r\n'.encode(),그림시작)
@@ -130,7 +130,7 @@ def test_언어(Idioma,eco_servidor_introdución,medida_datos):
         assert 'exit 0' in 수신하기(b'jkoros-native> ',그림시작)
         if Idioma=='java':
             START_ventá=START_DESPRAZAMENTO('java 창예제')
-            수신하기('GUI 예제 준비: 창예제'.encode(),START_ventá)
+            수신하기('GUI exemplo 준비: 창예제'.encode(),START_ventá)
             def clic_VALOR(가로,Vertical_cargo):
                 for botón in (1,0):cliente.sendall(struct.pack('>BBHH',5,botón,가로,Vertical_cargo))
             time.sleep(.3)
@@ -176,7 +176,7 @@ def Executar_2():
     try:
         with eco_Servidores() as eco_servidor_introdución:
             for Idioma in ('java','c','python'):
-                test_언어(Idioma,eco_servidor_introdución,medida_datos);validación_informe['languages'].append(Idioma)
+                test_Lingua(Idioma,eco_servidor_introdución,medida_datos);validación_informe['languages'].append(Idioma)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert eco_servidor_introdución.수신됨==[(Categoría_VALOR,datos.encode()) for Categoría_VALOR,datos in 예상결과],eco_servidor_introdución.수신됨
             validación_informe['host_network_payloads']=[{'protocol':Categoría_VALOR,'text':datos.decode()} for Categoría_VALOR,datos in eco_servidor_introdución.수신됨]

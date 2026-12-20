@@ -2369,7 +2369,7 @@ ccompiler/runtime.c	4429	factor	factor
 ccompiler/runtime.c	4427	v	임시값
 ccompiler/runtime.c	4420	factor	factor
 ccompiler/runtime.c	4418	v	임시값
-ccompiler/runtime.c	4412	minus	빼기
+ccompiler/runtime.c	4412	minus	minus
 ccompiler/runtime.c	4410	v	임시값
 ccompiler/runtime.c	4401	n	item_COUNT
 ccompiler/runtime.c	4394	n	item_COUNT
@@ -2389,10 +2389,10 @@ ccompiler/runtime.c	4278	s	string_data
 ccompiler/runtime.c	4263	count	pagpasok_COUNT
 ccompiler/runtime.c	4259	n	item_COUNT
 ccompiler/runtime.c	4246	s	string_data
-ccompiler/runtime.c	4239	minus	빼기
+ccompiler/runtime.c	4239	minus	minus
 ccompiler/runtime.c	4232	s	string_data
 ccompiler/runtime.c	4223	s	string_data
-ccompiler/runtime.c	4211	minus	빼기
+ccompiler/runtime.c	4211	minus	minus
 ccompiler/runtime.c	4203	s	string_data
 ccompiler/runtime.c	4198	mark	ipakita_VALUE
 ccompiler/runtime.c	4177	s	string_data
@@ -7338,11 +7338,11 @@ machine/리눅스호환.inc	1796	value	VALUE
 machine/리눅스호환.inc	1782	value	VALUE
 machine/리눅스호환.inc	1776	x	x_coordinate
 machine/리눅스호환.inc	1773	f	file_pagpasok
-machine/리눅스호환.inc	1727	ms	밀리초
-machine/리눅스호환.inc	1715	ms	밀리초
+machine/리눅스호환.inc	1727	ms	milisegundo
+machine/리눅스호환.inc	1715	ms	milisegundo
 machine/리눅스호환.inc	1703	value	VALUE
 machine/리눅스호환.inc	1687	board_millis	보드밀리초
-machine/리눅스호환.inc	1682	ms	밀리초
+machine/리눅스호환.inc	1682	ms	milisegundo
 machine/리눅스호환.inc	1639	x	x_coordinate
 machine/리눅스호환.inc	1636	f	file_pagpasok
 machine/리눅스호환.inc	1625	user_range	사용자범위

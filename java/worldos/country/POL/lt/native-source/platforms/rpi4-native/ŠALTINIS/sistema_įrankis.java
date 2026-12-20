@@ -8,9 +8,9 @@ public final class sistema_įrankis {
     static void KLAIDA(int VALUE) { 명령해석기.KLAIDA(VALUE); }
     static void numeris_įrašas(String Pavadinimas_2, int VALUE) { 단말.Rašymas(Pavadinimas_2); 단말.numeris(VALUE); 단말.문자(10); }
     static int skaitmuo_VALUE(int INDEX, int 한도) {
-        if (INDEX>=prekė_COUNT() || 명령해석기.길이[INDEX]==0) return -1;
+        if (INDEX>=prekė_COUNT() || 명령해석기.ilgis[INDEX]==0) return -1;
         int VALUE=0;
-        for (int 순번=0; 순번<명령해석기.길이[INDEX]; 순번++) {
+        for (int 순번=0; 순번<명령해석기.ilgis[INDEX]; 순번++) {
             int simbolis_VALUE_068c2631=명령해석기.žetonas_VALUE[명령해석기.시작점[INDEX]+순번]-'0';
             if (simbolis_VALUE_068c2631<0 || simbolis_VALUE_068c2631>9 || VALUE>(한도-simbolis_VALUE_068c2631)/10) return -1;
             VALUE=VALUE*10+simbolis_VALUE_068c2631;
@@ -20,7 +20,7 @@ public final class sistema_įrankis {
     static boolean 주소읽기(int INDEX) {
         if (INDEX>=prekė_COUNT()) return false;
         int VALUE=0, segmentas_VALUE=0, skaitmuo_COUNT=0, p_COUNT=0;
-        for (int 순번=0; 순번<명령해석기.길이[INDEX]; 순번++) {
+        for (int 순번=0; 순번<명령해석기.ilgis[INDEX]; 순번++) {
             int simbolis_VALUE_068c2631=명령해석기.žetonas_VALUE[명령해석기.시작점[INDEX]+순번];
             if (simbolis_VALUE_068c2631=='.') { if (skaitmuo_COUNT==0 || ++p_COUNT>3) return false; VALUE=(VALUE<<8)|segmentas_VALUE; segmentas_VALUE=skaitmuo_COUNT=0; }
             else { if (simbolis_VALUE_068c2631<'0' || simbolis_VALUE_068c2631>'9' || ++skaitmuo_COUNT>3) return false; segmentas_VALUE=segmentas_VALUE*10+simbolis_VALUE_068c2631-'0'; if(segmentas_VALUE>255)return false; }
@@ -74,42 +74,42 @@ public final class sistema_įrankis {
         }
         단말.Rašymas("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
-    static boolean laukimo_būsena(int 밀리초) {
-        int Paleisti=Lenta.밀리초();
-        while(Lenta.밀리초()-Paleisti<밀리초) {
+    static boolean laukimo_būsena(int milisekundė) {
+        int Paleisti=Lenta.milisekundė();
+        while(Lenta.milisekundė()-Paleisti<milisekundė) {
             if(셸입출력.대화가능()!=0){int simbolis_VALUE_068c2631=Lenta.직렬읽기();if(simbolis_VALUE_068c2631==3 || simbolis_VALUE_068c2631=='q' || simbolis_VALUE_068c2631=='Q' || simbolis_VALUE_068c2631==27 || simbolis_VALUE_068c2631==-4096)return false;}
             Lenta.YIELD_CPU();
         }
         return true;
     }
     static void 응답시험() {
-        int 횟수=4, 제한=1000, tikslas=-1;
+        int 횟수=4, Riba=1000, tikslas=-1;
         for(int vietos_rodyklė=1;vietos_rodyklė<prekė_COUNT();vietos_rodyklė++) {
             if(같음(vietos_rodyklė,"-c")){횟수=skaitmuo_VALUE(++vietos_rodyklė,100);if(횟수<1){triktis_VALUE("ping: -c 1..100");return;}}
-            else if(같음(vietos_rodyklė,"-W")){제한=skaitmuo_VALUE(++vietos_rodyklė,10);if(제한<1){triktis_VALUE("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(tikslas<0)tikslas=vietos_rodyklė;else{triktis_VALUE("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(같음(vietos_rodyklė,"-W")){Riba=skaitmuo_VALUE(++vietos_rodyklė,10);if(Riba<1){triktis_VALUE("ping: -W 1..10 seconds");return;}Riba*=1000;}
+            else if(tikslas<0)tikslas=vietos_rodyklė;else{triktis_VALUE("사용법: ping [-c 횟수] [-W sekundė] IPv4");return;}
         }
         if(tikslas<0 || !주소읽기(tikslas)){triktis_VALUE("ping: an IPv4 address is required (DNS is not configured)");return;}
         int ADDRESS=ADDRESS_VALUE, 보낸수=0, RECEIVED_COUNT=0, 누적=0, 최솟값=100000, 최댓값=0;
         단말.Rašymas("PING ");rašymas_ADDRESS(ADDRESS);단말.Rašymas(" 32 ICMP bytes\n");
-        boolean 계속=true;
-        for(int tvarka_VALUE=1;tvarka_VALUE<=횟수 && 계속;tvarka_VALUE++) {
+        boolean Tęsti=true;
+        for(int tvarka_VALUE=1;tvarka_VALUE<=횟수 && Tęsti;tvarka_VALUE++) {
             int 처리값=Lenta.siųsti_atsakas(ADDRESS,tvarka_VALUE);
             if(처리값<0){KLAIDA(처리값);break;}보낸수++;
-            int Paleisti=Lenta.밀리초();
-            while(Lenta.응답읽기(0)==-11 && Lenta.밀리초()-Paleisti<제한)if(!laukimo_būsena(1)){계속=false;break;}
-            if(!계속)break;
+            int Paleisti=Lenta.milisekundė();
+            while(Lenta.응답읽기(0)==-11 && Lenta.milisekundė()-Paleisti<Riba)if(!laukimo_būsena(1)){Tęsti=false;break;}
+            if(!Tęsti)break;
             if(Lenta.응답읽기(0)==0){
                 int TIME_VALUE=Lenta.응답읽기(1);RECEIVED_COUNT++;누적+=TIME_VALUE;if(TIME_VALUE<최솟값)최솟값=TIME_VALUE;if(TIME_VALUE>최댓값)최댓값=TIME_VALUE;
                 단말.Rašymas("32 bytes from ");rašymas_ADDRESS(ADDRESS);단말.Rašymas(" seq=");단말.numeris(tvarka_VALUE);단말.Rašymas(" ttl=");단말.numeris(Lenta.응답읽기(2));단말.Rašymas(" time=");단말.numeris(TIME_VALUE);단말.Rašymas(" ms\n");
             }else{단말.Rašymas("Request timeout seq=");단말.numeris(tvarka_VALUE);단말.문자(10);}
-            if(tvarka_VALUE<횟수)계속=laukimo_būsena(200);
+            if(tvarka_VALUE<횟수)Tęsti=laukimo_būsena(200);
         }
         단말.numeris(보낸수);단말.Rašymas(" transmitted, ");단말.numeris(RECEIVED_COUNT);단말.Rašymas(" received, ");단말.numeris(보낸수==0?100:(보낸수-RECEIVED_COUNT)*100/보낸수);단말.Rašymas("% packet loss\n");
         if(RECEIVED_COUNT>0){단말.Rašymas("rtt min/avg/max = ");단말.numeris(최솟값);단말.문자('/');단말.numeris(누적/RECEIVED_COUNT);단말.문자('/');단말.numeris(최댓값);단말.Rašymas(" ms\n");}
-        명령해석기.REZULTATAS=계속?(RECEIVED_COUNT==0?1:0):130;
+        명령해석기.REZULTATAS=Tęsti?(RECEIVED_COUNT==0?1:0):130;
     }
-    static void laida_Veikla() { 단말.Rašymas("up ");단말.numeris(Lenta.밀리초()/1000);단말.Rašymas(" seconds\n"); }
+    static void laida_Veikla() { 단말.Rašymas("up ");단말.numeris(Lenta.milisekundė()/1000);단말.Rašymas(" seconds\n"); }
     static void laida_atmintis() {
         numeris_įrašas("ARM RAM KiB (firmware): ",Lenta.užklausa_sistema(0,0));
         numeris_įrašas("Kernel image+BSS+stack KiB: ",Lenta.užklausa_sistema(1,0));
@@ -123,7 +123,7 @@ public final class sistema_įrankis {
     }
     static void laida_Tasks() {
         단말.Rašymas("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.Rašymas("1 - RUN - - ");단말.numeris(Lenta.밀리초());단말.Rašymas(" kernel/shell\n");
+        단말.Rašymas("1 - RUN - - ");단말.numeris(Lenta.milisekundė());단말.Rašymas(" kernel/shell\n");
         for(int INDEX=1;INDEX<3;INDEX++)if(Lenta.užduotis_Būsena(INDEX)>0){단말.numeris(INDEX+1);단말.Rašymas(" - READY 64 - - kernel-task\n");}
         for(int INDEX=0;INDEX<4;INDEX++){
             int Būsena_VALUE=Lenta.užklausa_sistema(20,INDEX);if(Būsena_VALUE==0)continue;
@@ -134,7 +134,7 @@ public final class sistema_įrankis {
     }
     static void laida_Saugykla() {
         int 칸수=0, duomenys_COUNT=0;
-        for(int INDEX=0;INDEX<atmintis_Failai.Failas_COUNT;INDEX++)if(atmintis_Failai.이름길이[INDEX]>0 || atmintis_Failai.nuoroda_COUNT[INDEX]>0){칸수++;duomenys_COUNT+=atmintis_Failai.길이[INDEX];}
+        for(int INDEX=0;INDEX<atmintis_Failai.Failas_COUNT;INDEX++)if(atmintis_Failai.이름길이[INDEX]>0 || atmintis_Failai.nuoroda_COUNT[INDEX]>0){칸수++;duomenys_COUNT+=atmintis_Failai.ilgis[INDEX];}
         단말.Rašymas("Filesystem Total Reserved Available Data Files Mount\nramfs ");단말.numeris(atmintis_Failai.Failas_COUNT*16384);단말.문자(' ');단말.numeris(칸수*16384);단말.문자(' ');단말.numeris((atmintis_Failai.Failas_COUNT-칸수)*16384);단말.문자(' ');단말.numeris(duomenys_COUNT);단말.문자(' ');단말.numeris(칸수);단말.문자('/');단말.numeris(atmintis_Failai.Failas_COUNT);단말.Rašymas(" /\nBytes; each occupied slot reserves 16384 bytes. RAM only, not persistent disk.\n");
     }
     static void laida_būsena() {

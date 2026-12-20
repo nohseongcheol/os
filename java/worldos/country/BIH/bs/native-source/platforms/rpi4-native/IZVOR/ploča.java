@@ -2,18 +2,18 @@
 /** ARM64 mašina 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class ploča {
     public static native int 표시화소읽기(int 가로, int Vertikalno_položaj);
-    public static native void pisati_ekran_pel(int 가로, int Vertikalno_položaj, int 색);
+    public static native void pisati_ekran_pel(int 가로, int Vertikalno_položaj, int boja);
     public static native int daljinsko_upravljanje(int 종류, int radnja);
     public static native void završiti_udaljeno_komanda(int stanje_VALUE);
     public static native void udaljeno_čekaj(int stanje_VALUE);
     public static native void 직렬쓰기(int VALUE);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int milisekunda();
     public static native int CPU_dozvola_nivo();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int Vertikalno_položaj, int 색);
+    public static native void 화면점(int 가로, int Vertikalno_položaj, int boja);
     public static native void YIELD_CPU();
     public static native int Create_zadatak(int INDEX);
     public static native int zadatak_stanje(int INDEX);

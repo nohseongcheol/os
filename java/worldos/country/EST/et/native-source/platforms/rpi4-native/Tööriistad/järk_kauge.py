@@ -22,10 +22,10 @@ def avama_kauge(Project_juur, kompilaator_tööriist, Arhiiv_tööriist, Seaded,
     Argumendid = Seaded + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', Project_juur / 'kauge_VALUE', '-I', Väljund, '-I', turvaline_kest,
                     '-I', parool_VALUE / 'inc', '-I', parool_VALUE / 'src', '-isystem', '/usr/include/newlib']
-    def BIND_osaleja(Nimi_2, tee_Loend, 접두):
+    def BIND_osaleja(Nimi_2, tee_Loend, Eesliide):
         목적들 = []
         for RADA in tee_Loend:
-            sihtkoht_VALUE = Väljund / (접두 + RADA.stem + '.o')
+            sihtkoht_VALUE = Väljund / (Eesliide + RADA.stem + '.o')
             Täida_käsk([kompilaator_tööriist] + Argumendid + ['-c', RADA, '-o', sihtkoht_VALUE])
             목적들.append(sihtkoht_VALUE)
         with tempfile.TemporaryDirectory(dir=str(Väljund)) as 임시:

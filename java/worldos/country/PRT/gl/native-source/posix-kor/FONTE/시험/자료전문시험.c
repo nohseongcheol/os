@@ -21,11 +21,11 @@ int main(int 인수개수, char **argumento_Lista) {
     verificar(ligar_ENDEREZO(extremo_VALOR, (struct sockaddr *)&local_Ámbito, sizeof local_Ámbito) == 0);
     verificar(통신주소읽기(extremo_VALOR, (struct sockaddr *)&local_Ámbito, &duración_VALOR) == 0 && ntohs(local_Ámbito.sin_port) >= 49152);
     verificar(ligar_ENDEREZO(extremo_VALOR, (struct sockaddr *)&local_Ámbito, sizeof local_Ámbito) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    verificar(bind(둘째, (struct sockaddr *)&local_Ámbito, sizeof local_Ámbito) == -1 && errno == EADDRINUSE);
-    verificar(close(둘째) == 0);
-    둘째 = dup(extremo_VALOR);
-    verificar(close(extremo_VALOR) == 0); extremo_VALOR = 둘째;
+    int segundo = socket(AF_INET, SOCK_DGRAM, 0);
+    verificar(bind(segundo, (struct sockaddr *)&local_Ámbito, sizeof local_Ámbito) == -1 && errno == EADDRINUSE);
+    verificar(close(segundo) == 0);
+    segundo = dup(extremo_VALOR);
+    verificar(close(extremo_VALOR) == 0); extremo_VALOR = segundo;
     punto_VALOR.sin_family = AF_INET; punto_VALOR.sin_port = 망차례짧은수(número_do_porto);
     verificar(analizar_Rede_ENDEREZO(AF_INET, "10.0.2.2", &punto_VALOR.sin_addr) == 1);
     struct timeval agarda_VALOR = {0, 200000};

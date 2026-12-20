@@ -2,7 +2,7 @@
 package BEL.JBelOS.작업;
 
 import BEL.JBelOS.기억공간.쪽관리자;
-import BEL.JBelOS.파일체계.파일서술자표;
+import BEL.JBelOS.Sistinme_di_fitchîs.파일서술자표;
 
 public final class 과정 {
     private final int 식별자;
@@ -51,8 +51,8 @@ public final class 과정 {
         return 종료값;
     }
 
-    public void 종료(int 값) {
-        종료값 = 값 & 0xff;
+    public void 종료(int Valixhance) {
+        종료값 = Valixhance & 0xff;
         상태 = 과정상태.종료;
     }
 
@@ -62,7 +62,7 @@ public final class 과정 {
 
     public void 프로그램끝설정(int 새끝) {
         if (새끝 < 0x06000000 || 새끝 > 0x07000000) {
-            throw new IllegalArgumentException("프로그램 끝 범위를 벗어났습니다.");
+            throw new IllegalArgumentException("programe_éndjolike 끝 범위를 벗어났습니다.");
         }
         프로그램끝 = 새끝;
     }

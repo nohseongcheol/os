@@ -94,3 +94,7 @@ int 꾸러미열기(const char *ഫയല്_എന്_ട്രി_നാ_മ�
     int അളവ്=ആട്രിബ്യൂട്ട്_ഡാറ്റാ(논리크기,사용량,&진입점있음);if(അളവ്)return അളവ്;
     return 진입점있음?0:-8;
 }
+
+extern __typeof__(꾸러미열기) jar_open __attribute__((alias("꾸러미열기")));
+extern __typeof__(꾸러미읽기) jar_read __attribute__((alias("꾸러미읽기")));
+extern __typeof__(꾸러미진입클래스) jar_main __attribute__((alias("꾸러미진입클래스")));

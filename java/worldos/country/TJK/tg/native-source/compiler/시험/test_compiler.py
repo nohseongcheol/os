@@ -1,4 +1,4 @@
-"""воқеӣ_иттилоот ELF иҷро_кардан_фармон + OpenJDK 결과 대조. 임시 시험 자료만 생성한다."""
+"""воқеӣ_иттилоот ELF иҷро_кардан_фармон + OpenJDK натиҷа 대조. 임시 시험 자료만 생성한다."""
 from pathlib import Path
 import subprocess
 import sys
@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.директория_қимат = Path(self.임시.name)
 
-    def сохтан_манбаъ(self, манбаъ, 추가=None, 성공=True, ҳадаф='linux', 내보냄=None):
+    def сохтан_манбаъ(self, манбаъ, 추가=None, муваффақият=True, ҳадаф='linux', 내보냄=None):
         масир_Рӯйхат = []
         for Ном, Мӯҳтаво_қимат in dict({'시험': манбаъ}, **(추가 or {})).items():
             масир = self.директория_қимат / (Ном + '.java')
@@ -22,14 +22,14 @@ class 네이티브시험(unittest.TestCase):
             масир_Рӯйхат.append(str(масир))
         фармон = [sys.executable, str(컴파일러), '--target', ҳадаф, '--entry', '시험.порча', '-o', str(self.директория_қимат / 'native')]
         if 내보냄 is not None: фармон += ['--export', 내보냄]
-        결과 = subprocess.run(фармон + масир_Рӯйхат,
+        натиҷа = subprocess.run(фармон + масир_Рӯйхат,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
-            self.assertEqual(결과.returncode, 0, 결과.stderr.decode('utf-8'))
+        if муваффақият:
+            self.assertEqual(натиҷа.returncode, 0, натиҷа.stderr.decode('utf-8'))
         else:
-            self.assertNotEqual(결과.returncode, 0)
-            self.assertIn('сохтан_манбаъ Хато'.encode(), 결과.stderr)
-        return 결과
+            self.assertNotEqual(натиҷа.returncode, 0)
+            self.assertIn('сохтан_манбаъ Хато'.encode(), натиҷа.stderr)
+        return натиҷа
 
     def 실행결과(self):
         return subprocess.run([str(self.директория_қимат / 'native')], timeout=5).returncode
@@ -52,14 +52,14 @@ class 네이티브시험(unittest.TestCase):
                     + (가 << 나) + (가 >> 나) + (가 >>> 나);
             }
             public static int порча() {
-                int 합 = 7;
+                int Ҳамагӣ = 7;
                 int қимат = 12345;
                 for (int индекс = -65; индекс <= 65; индекс++) {
                     қимат = қимат * 1664525 + 1013904223;
-                    합 = 합 * 31 + 섞기(қимат, индекс);
-                    합 += (byte)қимат + (short)қимат + (char)қимат;
+                    Ҳамагӣ = Ҳамагӣ * 31 + 섞기(қимат, индекс);
+                    Ҳамагӣ += (byte)қимат + (short)қимат + (char)қимат;
                 }
-                return (합 & 0x7fffffff) % 251;
+                return (Ҳамагӣ & 0x7fffffff) % 251;
             }
         }''')
 
@@ -67,11 +67,11 @@ class 네이티브시험(unittest.TestCase):
         self.자바대조('''public class 시험 {
             static int[] қимат = {0, 1, -1, 7, -7, 2147483647, -2147483648};
             public static int порча() {
-                int 합 = 13;
+                int Ҳамагӣ = 13;
                 for (int 가 = 0; 가 < қимат.length; 가++)
                     for (int 나 = 1; 나 < қимат.length; 나++)
-                        합 = 합 * 31 + қимат[가] / қимат[나] + қимат[가] % қимат[나];
-                return (합 & 0x7fffffff) % 251;
+                        Ҳамагӣ = Ҳамагӣ * 31 + қимат[가] / қимат[나] + қимат[가] % қимат[나];
+                return (Ҳамагӣ & 0x7fffffff) % 251;
             }
         }''')
 
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         선언 = '\n'.join('int қимат{} = {};'.format(индекс, индекс) for индекс in range(270))
         덧셈 = '+'.join('қимат{}'.format(индекс) for индекс in range(270))
         self.자바대조('public class 시험 { public static int порча() {' + 선언 +
-                    'қимат_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'қимат269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,19 +163,19 @@ class 네이티브시험(unittest.TestCase):
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
-                self.сохтан_манбаъ('public class 시험 { ' + 몸체 + ' }', 성공=False)
+                self.сохтан_манбаъ('public class 시험 { ' + 몸체 + ' }', муваффақият=False)
 
     def test_실패시기존출력보존(self):
         출력 = self.директория_қимат / 'native'
         출력.write_bytes(b'original-output')
-        self.сохтан_манбаъ('public class 시험 { public static int порча() { return missing; } }', 성공=False)
+        self.сохтан_манбаъ('public class 시험 { public static int порча() { return missing; } }', муваффақият=False)
         self.assertEqual(출력.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
         self.сохтан_манбаъ('public class 시험 { public static int порча() { return 37; } }')
         self.assertEqual((self.директория_қимат / 'native').read_bytes()[:5], b'\x7fELF\x01')
-        표 = subprocess.check_output(['readelf', '-l', str(self.директория_қимат / 'native')])
-        self.assertNotIn(b'INTERP', 표)
+        Ҷадвал = subprocess.check_output(['readelf', '-l', str(self.директория_қимат / 'native')])
+        self.assertNotIn(b'INTERP', Ҷадвал)
         self.assertEqual(self.실행결과(), 37)
 
     def test_사용자ELF와ABI분리(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.директория_қимат / 'native')]))
         # корбар ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.сохтан_манбаъ('public class 시험 { public static int порча() { return мобилӣ_қимат.포트읽기(1); } }',
-                    {'мобилӣ_қимат': 'public class мобилӣ_қимат { public static native int 포트읽기(int қимат); }'}, 성공=False, ҳадаф='user')
+                    {'мобилӣ_қимат': 'public class мобилӣ_қимат { public static native int 포트읽기(int қимат); }'}, муваффақият=False, ҳадаф='user')
 
     def test_내보내기검증(self):
         манбаъ = 'public class 시험 { public static int порча() { return 0; } static int 호출(int қимат) { return қимат; } }'
         self.сохтан_манбаъ(манбаъ, ҳадаф='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.директория_қимат / 'native')]))
-        self.сохтан_манбаъ(манбаъ, 성공=False, 내보냄='bad;name=시험.호출')
-        self.сохтан_манбаъ(манбаъ, 성공=False, 내보냄='missing=시험.없음')
+        self.сохтан_манбаъ(манбаъ, муваффақият=False, 내보냄='bad;name=시험.호출')
+        self.сохтан_манбаъ(манбаъ, муваффақият=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

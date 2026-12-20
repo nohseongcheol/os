@@ -12,7 +12,7 @@ public final class 문자화면 {
     private int 세로;
 
     public 문자화면() {
-        지우기();
+        Mboguete();
     }
 
     public void 출력(String 내용) {
@@ -39,7 +39,7 @@ public final class 문자화면 {
         return 문자들[세로 * 너비 + 가로];
     }
 
-    public void 지우기() {
+    public void Mboguete() {
         Arrays.fill(문자들, ' ');
         가로 = 0;
         세로 = 0;

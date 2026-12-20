@@ -27,25 +27,25 @@ def bajarmoq_buyruq():
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            기계 = 가상기계(Holati / ('build/kernel.' + 종류), 종류)
+        for jins in ('elf', 'iso'):
+            mashina = 가상기계(Holati / ('build/kernel.' + jins), jins)
             try:
                 for sprint_VALUE in range(2):
-                    기계.Buyruq('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
-                    기계.Buyruq('run posixudp ' + str(접속번호), ['POSIX UDP CHECK PASS', 'Exit: 0'])
-                Bajarish = len(기계.LOG_satr)
-                기계.직렬.sendall(b'run posixinput\n')
-                기계.bir_daqiqa_holat('POSIX INPUT READY', Bajarish)
-                기계.직렬.sendall(b'abcdef')
-                출력 = 기계.bir_daqiqa_holat('jkoros> ', Bajarish)
+                    mashina.Buyruq('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
+                    mashina.Buyruq('run posixudp ' + str(접속번호), ['POSIX UDP CHECK PASS', 'Exit: 0'])
+                Bajarish = len(mashina.LOG_satr)
+                mashina.직렬.sendall(b'run posixinput\n')
+                mashina.bir_daqiqa_holat('POSIX INPUT READY', Bajarish)
+                mashina.직렬.sendall(b'abcdef')
+                출력 = mashina.bir_daqiqa_holat('jkoros> ', Bajarish)
                 assert 'POSIX INPUT PASS' in 출력 and 'Exit: 0' in 출력, 출력
-                기계.Buyruq('javac Hello.java', ['Exit: 0'])
-                기계.Buyruq('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
-                기계.Buyruq('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                o_lchov[종류] = 기계.LOG_satr.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX Fayl/공유 Holati/삭제 수명/manzil himoya_qilmoq_VALUE/UDP/표준 입력/기존 Java', flush=True)
+                mashina.Buyruq('javac Hello.java', ['Exit: 0'])
+                mashina.Buyruq('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
+                mashina.Buyruq('run hello recovered', ['arg: recovered', 'Exit: 0'])
+                o_lchov[jins] = mashina.LOG_satr.decode('utf-8', 'replace')
+                print('PASS:', jins, 'POSIX Fayl/공유 Holati/삭제 수명/manzil himoya_qilmoq_VALUE/UDP/표준 Kiritish/기존 Java', flush=True)
             finally:
-                기계.Yopish()
+                mashina.Yopish()
         assert b'posix-udp' in RECEIVED_ma_lumotlar and b'truncate' in RECEIVED_ma_lumotlar and b'' in RECEIVED_ma_lumotlar
     finally:
         끝냄.set(); 일꾼.join(timeout=2); server_VALUE.close()

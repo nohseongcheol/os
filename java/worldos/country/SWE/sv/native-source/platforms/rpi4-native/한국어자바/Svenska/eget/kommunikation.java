@@ -31,8 +31,8 @@ public final class kommunikation {
         } catch (java.io.IOException fel) { throw KONVERTERA_fel.indata_utleverans(fel); }
         catch (RuntimeException fel) { throw KONVERTERA_fel.köra_kommando(fel); }
     }
-    public static void TIMEOUT(DatagramSocket deltagare, int 밀리초) throws indata_utleverans_fel {
-        try { deltagare.setSoTimeout(밀리초);
+    public static void TIMEOUT(DatagramSocket deltagare, int millisekund) throws indata_utleverans_fel {
+        try { deltagare.setSoTimeout(millisekund);
         } catch (java.io.IOException fel) { throw KONVERTERA_fel.indata_utleverans(fel); }
         catch (RuntimeException fel) { throw KONVERTERA_fel.köra_kommando(fel); }
     }

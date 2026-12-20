@@ -2,7 +2,7 @@
 
 대상은 `platforms/rpi4-native`의 자체 Java nüvə_VALUE, istifadəçi JVM, C maşın Bağlan,
 TCP/UDP·FTP, C 번역기 이식부, MicroPython 이식부, qurmaq_sistem·icra_etmək_əmr·시험 도구다.
-`golang/worldos/나라/KOR/QAYNAQ`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
+`golang/worldos/ölkə/KOR/QAYNAQ`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
 x86 Java 커널과 공용 x86·ARM64 미리 번역기의 자체 선언도 명명 검사에 포함한다.
 Linux 실행판의 host Alətlər, OpenJDK 보조 Alətlər 및 외부 배포 mənbə_ağac 전체를
 한국어로 다시 작성했다는 뜻은 아니다.
@@ -44,7 +44,7 @@ Linux 실행판의 host Alətlər, OpenJDK 보조 Alətlər 및 외부 배포 m�
 | 구현 | 한국어 Cığır |
 |---|---|
 | nüvə_VALUE·örtük·FAYL lay_VALUE | `QAYNAQ/*.java` |
-| istifadəçi JVM | `istifadəçi/자바/자바가상기계.java` |
+| istifadəçi JVM | `istifadəçi/Java/자바가상기계.java` |
 | ARM64 maşın Bağlan | `maşın/*.c`, `부팅/` |
 | TCP·UDP·FTP | `Şəbəkə_Yığın/Şəbəkə_Yığın.c`, `Şəbəkə_Yığın/fayl_ötürmə.c` |
 | C 번역기 이식 | `시언어번역기/` |
@@ -61,8 +61,8 @@ Cığır 이동은 FAYL 대응표를 함께 본다. 기존 `tools/*.py`는 한�
 ## 보존하는 SD Ad
 
 `public`, `class`, `int`는 예약어다. `String`, `main`, 배열의 `length`는 예약어가 아니다.
-현재 다섯 Java 예제는 `İcra_Et()`·`실행인수`·한국어 화면/axın_VALUE_5b72a632 API를 사용해
-예약어·리터럴 외의 식별자를 한국어로 작성한다. 화면/가닥은 표준 객체를
+현재 다섯 Java 예제는 `İcra_Et()`·`실행인수`·한국어 ekran/axın_VALUE_5b72a632 API를 사용해
+예약어·리터럴 외의 식별자를 한국어로 작성한다. ekran/가닥은 표준 객체를
 감싸지 않고 자체 JVM에 직접 구현했다. 자세한 계약은 [한국어 Java API](../한국어자바/OXUMƏNİ_eb81d7d9.md)를 본다.
 
 표준 javac는 sətir_VALUE 리터럴에 `java.lang.String`, sətir_VALUE 결합에 `StringBuilder`
@@ -138,7 +138,7 @@ ASCII 파일명과 Python의 영어 bəyannamə 위치를 기록한다.
 기존 호환 진입점에는 영어 이름이 남아 있다. 따라서 전체 저장소가
 예약어 외 100% 한국어라고 판정하지 않는다.
 `Alətlər/명명검사.py --시언어`는 Aktiv ARM64 소스의 bəyannamə, C 의미 분석,
-x86 Java 커널과 공용 번역기의 자체 bəyannamə, Java 예제 전체 identifikator_VALUE,
+x86 Java 커널과 공용 번역기의 자체 bəyannamə, Java illüstrasiya 전체 identifikator_VALUE,
 ARM64 Python 예제와 직접 GUI/가닥에 표준 래퍼가 없는지를 별도로 검사한다.
 
 ## 현재 기능을 기준으로 보완한 Ad
@@ -156,7 +156,7 @@ FAYL 이름은 주된 기능을 나타내고, FUNCTION_VALUE 이름은 행동을
 | `profile`, `heap_words` | `실행대상`, `동적기억낱말수` | nüvə_VALUE·istifadəçi 구분과 ayırmaq_Yaddaş Yaddaş_VALUE 공간의 maşın 낱말 수 |
 | `pc`, `op` | `əmr_yerinə_qoymaq`, `명령번호` | 바이트코드에서의 위치와 수행할 명령의 INDEX |
 | `x`, `y`, `w`, `h` | `x_koordinatı`, `Y_koordinat`, `영역너비`, `영역높이` | uzaq_VALUE 화면의 위치와 직사각형 Böyüklük |
-| `p`, `n`, `i`, `j` | `verilənlər_yerinə_qoymaq`, `VALUE`, `순번`, `안쪽순번` | uzaq_VALUE 화면 verilənlər·rəqəm_VALUE·iterasiya_VALUE yerinə_qoymaq_INDEX; 파일별 기능을 확인해 적용 |
+| `p`, `n`, `i`, `j` | `verilənlər_yerinə_qoymaq`, `VALUE`, `순번`, `안쪽순번` | uzaq_VALUE ekran verilənlər·rəqəm_VALUE·iterasiya_VALUE yerinə_qoymaq_INDEX; 파일별 기능을 확인해 적용 |
 | `aot_heap_info`, `__stack_top` | `미리번역기억조회`, `커널쌓임공간끝` | maşın Bağlan 규약을 유지하면서 자체 소스에서 사용하는 Ad |
 | `앞캐리지` | `앞줄복귀` | 앞서 받은 문자가 줄복귀였는지 기억하여 중복 줄바꿈을 막음 |
 

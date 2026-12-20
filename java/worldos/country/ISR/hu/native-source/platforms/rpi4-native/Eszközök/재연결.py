@@ -19,7 +19,7 @@ def végrehajt_parancs(szó_SMS):
 def Futtatás():
     elemző_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     elemző_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 igazol')
-    elemző_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a használ_ÉRTÉK')
+    elemző_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 Módosítás·컴파일한 libassh.a használ_ÉRTÉK')
     elemző_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 újrapróbál_ÉRTÉK 컴파일하고 커널에 탑재')
     elemző_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     Argumentumok = elemző_48ee4b1b.parse_args()
@@ -50,15 +50,15 @@ def Futtatás():
     if Argumentumok.tinycc:
         if not Argumentumok.sdk:
             elemző_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = Argumentumok.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        fejlesztés = Argumentumok.sdk.resolve()
+        산술 = sorted((fejlesztés / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (fejlesztés / 'usr/include/stdio.h').is_file():
             elemző_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [kijelölés_ÉRTÉK for kijelölés_ÉRTÉK in Beállítások if kijelölés_ÉRTÉK != '-mgeneral-regs-only']
         cél_ÉRTÉK = 새묶음 / 'fordítóprogram_eszköz.o'
         végrehajt_parancs([fordítóprogram_eszköz] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', teendő_gyök / 'C_fordítóprogram', '-I', teendő_gyök / 'vendor/tinycc', '-I', teendő_gyök / 'felhasználó',
-             '-I', épít_Rendszer / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', teendő_gyök / 'C_fordítóprogram/fordítóprogram_eszköz.c', '-o', cél_ÉRTÉK])
+             '-I', épít_Rendszer / 'ccompiler', '-isystem', fejlesztés / 'usr/include', '-c', teendő_gyök / 'C_fordítóprogram/fordítóprogram_eszköz.c', '-o', cél_ÉRTÉK])
         végrehajt_parancs([Összekötő, '--gc-sections', '-T', teendő_gyök / 'felhasználó/csatol_Navigáció.ld', '-z', 'max-page-size=4096',
              '-o', épít_Rendszer / 'user/cc.elf', épít_Rendszer / 'user/start.o', épít_Rendszer / 'user/runtime.o', cél_ÉRTÉK] +
              [épít_Rendszer / 'ccompiler' / (Név + '.o') for Név in ('CLR_támogat', 'Futtatás', '미리번역', 'visszaküld_híd')] +

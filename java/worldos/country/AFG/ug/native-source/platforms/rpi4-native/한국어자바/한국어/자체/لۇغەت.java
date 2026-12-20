@@ -7,7 +7,7 @@ public final class لۇغەت {
     public String 넣기(String 열쇠, String قىممىتى) { return كىرگۈزۈش_قىممىتى.put(열쇠, قىممىتى); }
     public String ئىزدەش_كىرگۈزۈش(String 열쇠) { return كىرگۈزۈش_قىممىتى.get(열쇠); }
     public boolean 있는가(String 열쇠) { return كىرگۈزۈش_قىممىتى.containsKey(열쇠); }
-    public String 지우기(String 열쇠) { return كىرگۈزۈش_قىممىتى.remove(열쇠); }
+    public String ئۆچۈر(String 열쇠) { return كىرگۈزۈش_قىممىتى.remove(열쇠); }
     public int چوڭلۇقى() { return كىرگۈزۈش_قىممىتى.size(); }
     public void تازىلىماق_مۇندەرىجە() { كىرگۈزۈش_قىممىتى.clear(); }
 }

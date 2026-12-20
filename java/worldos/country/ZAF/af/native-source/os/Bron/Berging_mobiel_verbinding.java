@@ -7,8 +7,8 @@ public final class Berging_mobiel_verbinding {
         for (int INDEX = 0; INDEX < 4; INDEX++) mobiel_VALUE.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int Loop = mobiel_VALUE.밀리초();
-        while (mobiel_VALUE.밀리초() - Loop < 500) {
+        int Loop = mobiel_VALUE.millisekonde();
+        while (mobiel_VALUE.millisekonde() - Loop < 500) {
             int stand_VALUE = mobiel_VALUE.입출력바이트읽기(0x1f7);
             if (stand_VALUE == 0 || stand_VALUE == 255) return -19;
             if ((stand_VALUE & 128) == 0) {

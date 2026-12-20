@@ -251,3 +251,11 @@ maschineMaschinenwort platineTerminal(maschineMaschinenwort aktion){
     if(aktion==3){neuzeichnen();return 0;}terminalEintrag=&fensterlisteListe[ausgabe];if(!terminalEintrag->istLebend)return 0;
     if(aktion==4)inhaltLöschenInhalt();if(aktion==5||aktion==6){unsigned vorherigElementeintrag=schaltflächen;terminalZeiger(aktion==5?8:16,0,0);schaltflächen=vorherigElementeintrag;}return 1;
 }
+
+extern __typeof__(platineTerminal) board_terminal __attribute__((alias("platineTerminal")));
+extern __typeof__(terminalAusstehend) terminal_pending __attribute__((alias("terminalAusstehend")));
+extern __typeof__(terminalByte) terminal_byte __attribute__((alias("terminalByte")));
+extern __typeof__(terminalEingabeBetriebsart) terminal_input_mode __attribute__((alias("terminalEingabeBetriebsart")));
+extern __typeof__(terminalSchriftzeichen) terminal_glyph __attribute__((alias("terminalSchriftzeichen")));
+extern __typeof__(terminalTastenkürzel) terminal_hotkey __attribute__((alias("terminalTastenkürzel")));
+extern __typeof__(terminalZeiger) terminal_pointer __attribute__((alias("terminalZeiger")));

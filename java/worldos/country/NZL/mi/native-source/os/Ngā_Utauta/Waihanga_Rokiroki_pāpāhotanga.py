@@ -5,11 +5,11 @@ from pathlib import Path
 import struct
 
 def Waihanga_tāurunga(ara):
-    with Path(ara).open('xb') as 출력:
+    with Path(ara).open('xb') as huaputa:
         머리 = bytearray(512)
         struct.pack_into('<8sII', 머리, 0, b'JKSTORE1', 2048, 0x3153464a)
-        출력.write(머리)
-        출력.truncate(2048 * 512)
+        huaputa.write(머리)
+        huaputa.truncate(2048 * 512)
 
 if __name__ == '__main__':
     해석기 = argparse.ArgumentParser(description=__doc__)

@@ -16,7 +16,7 @@ build/변환완료: $(원문목록) Įrankiai/identifikatorius_konvertavimas.py
 	$(PYTHON) Įrankiai/identifikatorius_konvertavimas.py ŠALTINIS build/ŠALTINIS
 	touch $@
 build/%.o: build/변환완료
-	$(CC) $(CFLAGS) -c build/ŠALTINIS/구현/$*.c -o $@
+	$(CC) $(CFLAGS) -c build/ŠALTINIS/įgyvendinimas/$*.c -o $@
 build/operacinė_sistema_Skambučiai.o: mašina/operacinė_sistema_Skambučiai.s
 	mkdir -p build
 	$(AS) --32 -o $@ $<

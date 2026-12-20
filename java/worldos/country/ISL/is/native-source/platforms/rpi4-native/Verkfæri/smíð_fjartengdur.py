@@ -22,10 +22,10 @@ def stofna_fjartengdur(verk_rót, 번역기, Safn_verkfæri, Stillingar, keyra_s
     Viðföng = Stillingar + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', verk_rót / 'fjartengdur_VALUE', '-I', úttak, '-I', öruggt_skel,
                     '-I', aðgangsorð_VALUE / 'inc', '-I', aðgangsorð_VALUE / 'src', '-isystem', '/usr/include/newlib']
-    def BIND_endastöð(Heiti, slóð_Listi, 접두):
+    def BIND_endastöð(Heiti, slóð_Listi, Forskeyti):
         목적들 = []
         for SLÓÐ in slóð_Listi:
-            endastaður_VALUE = úttak / (접두 + SLÓÐ.stem + '.o')
+            endastaður_VALUE = úttak / (Forskeyti + SLÓÐ.stem + '.o')
             keyra_skipun([번역기] + Viðföng + ['-c', SLÓÐ, '-o', endastaður_VALUE])
             목적들.append(endastaður_VALUE)
         with tempfile.TemporaryDirectory(dir=str(úttak)) as 임시:

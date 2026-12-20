@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""todellinen_data ring 3 ELF/isäntä UDP 왕복/suojata_ARVO VIRHE/AIKA_ARVO 제한/잘못된 ELF를 검증한다."""
+"""todellinen_data ring 3 ELF/isäntä UDP 왕복/suojata_ARVO VIRHE/AIKA_ARVO Rajattu_määrä/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -47,8 +47,8 @@ class VM:
             self.Sulje()
             raise
 
-    def odotustila(self, 문구, Suorita_2=0, 제한=15):
-        끝 = time.monotonic() + 제한
+    def odotustila(self, 문구, Suorita_2=0, Rajattu_määrä=15):
+        끝 = time.monotonic() + Rajattu_määrä
         while time.monotonic() < 끝:
             if 문구.encode() in self.LOG_TIETUE[Suorita_2:]:
                 return self.LOG_TIETUE[Suorita_2:].decode('utf-8', 'replace')
@@ -220,7 +220,7 @@ def Suorita_komento():
                     kone.komento('run ' + Nimi, ['Exit: ' + str(Tila_ARVO)])
                     kone.komento('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 TULOS['protection'] = kone.LOG_TIETUE.decode()
-                print('PASS: käyttäjätila Muisti_data/laitteisto_portti 격리, 잘못된 osoitin/ELF, CPU poikkeus, 무한 sprintti_ARVO 제한', flush=True)
+                print('PASS: käyttäjätila Muisti_data/laitteisto_portti 격리, 잘못된 osoitin/ELF, CPU poikkeus, 무한 sprintti_ARVO Rajattu_määrä', flush=True)
             finally:
                 (paikka / 'build/Suojaus_testi-last.log').write_bytes(kone.LOG_TIETUE)
                 kone.Sulje()

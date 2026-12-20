@@ -6,11 +6,11 @@
 #define dearbh(cumha) do { if (!(cumha)) { puts("POSIX UDP CHECK FAILED: " #cumha); return 1; } } while (0)
 int main(int 인수개수, char **argamaid_Liosta) {
     dearbh(인수개수 == 2);
-    int 접속번호 = 0;
+    int Àireamh_a_phuirt = 0;
     for (int slot_cur_a_steach = 0; argamaid_Liosta[1][slot_cur_a_steach]; slot_cur_a_steach++) {
         dearbh(argamaid_Liosta[1][slot_cur_a_steach] >= '0' && argamaid_Liosta[1][slot_cur_a_steach] <= '9');
-        접속번호 = 접속번호 * 10 + argamaid_Liosta[1][slot_cur_a_steach] - '0';
-        dearbh(접속번호 <= 65535);
+        Àireamh_a_phuirt = Àireamh_a_phuirt * 10 + argamaid_Liosta[1][slot_cur_a_steach] - '0';
+        dearbh(Àireamh_a_phuirt <= 65535);
     }
     int 종단점 = 통신종단점만들기(AF_INET, SOCK_DGRAM, 0);
     dearbh(종단점 == 3);
@@ -21,12 +21,12 @@ int main(int 인수개수, char **argamaid_Liosta) {
     dearbh(BIND_ADDRESS(종단점, (struct sockaddr *)&ionadail_sgòp, sizeof ionadail_sgòp) == 0);
     dearbh(통신주소읽기(종단점, (struct sockaddr *)&ionadail_sgòp, &faid_VALUE) == 0 && ntohs(ionadail_sgòp.sin_port) >= 49152);
     dearbh(BIND_ADDRESS(종단점, (struct sockaddr *)&ionadail_sgòp, sizeof ionadail_sgòp) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    dearbh(bind(둘째, (struct sockaddr *)&ionadail_sgòp, sizeof ionadail_sgòp) == -1 && errno == EADDRINUSE);
-    dearbh(close(둘째) == 0);
-    둘째 = dup(종단점);
-    dearbh(close(종단점) == 0); 종단점 = 둘째;
-    seise_VALUE.sin_family = AF_INET; seise_VALUE.sin_port = 망차례짧은수(접속번호);
+    int an_dara = socket(AF_INET, SOCK_DGRAM, 0);
+    dearbh(bind(an_dara, (struct sockaddr *)&ionadail_sgòp, sizeof ionadail_sgòp) == -1 && errno == EADDRINUSE);
+    dearbh(close(an_dara) == 0);
+    an_dara = dup(종단점);
+    dearbh(close(종단점) == 0); 종단점 = an_dara;
+    seise_VALUE.sin_family = AF_INET; seise_VALUE.sin_port = 망차례짧은수(Àireamh_a_phuirt);
     dearbh(망주소해석하기(AF_INET, "10.0.2.2", &seise_VALUE.sin_addr) == 1);
     struct timeval fuirich_VALUE = {0, 200000};
     dearbh(atharraich_lìonra_roghainnean(종단점, SOL_SOCKET, SO_RCVTIMEO, &fuirich_VALUE, sizeof fuirich_VALUE) == 0);

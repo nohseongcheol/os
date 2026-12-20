@@ -11,7 +11,7 @@ OpenJDK 11 이상과 함께 쓰는 프로젝트 boroom_xëyma API다. 표준 Jav
 | maas_xëyma | 제공 기능 |
 |---|---|
 | bara_denc | UTF-8 텍스트·okte_xëyma 읽기/biir, 디렉터리·dugal_xabaar_lim |
-| 문자 | UTF-8 변환, NFC yonnal_xëyma, 코드 포인트 수, 언어별 낱말 경계 |
+| 문자 | UTF-8 변환, NFC yonnal_xëyma, 코드 포인트 lim, 언어별 낱말 경계 |
 | 통신 | HTTP(S) 요청, 제한시간을 가진 TCP JOKKOO |
 | 작업 | 스레드 daw·합류·대기, 작업 jëfekaay_armuwaaru_jëfekaay |
 | 화면 | Swing 이벤트 처리와 palanteer 생성 |

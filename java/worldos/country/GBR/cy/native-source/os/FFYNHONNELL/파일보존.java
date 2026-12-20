@@ -70,9 +70,9 @@ public final class 파일보존 {
             SMS_Terfynell.Ysgrifennu("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         Storio_dyfais_cyswllt.technoleg_gwybodaeth_Ar_gael_9e72441a = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { SMS_Terfynell.Ysgrifennu("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int cyntaf = 보존본검사(0), ail = 보존본검사(1);
+        if (cyntaf < 0 && ail < 0) { SMS_Terfynell.Ysgrifennu("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = cyntaf >= ail ? 0 : 1; 세대번호 = cyntaf >= ail ? cyntaf : ail;
         if (Llwyth(현재보존본) < 0) {
             SMS_Terfynell.Ysgrifennu("STORE read failed; halted to preserve files\n"); dyfais_VALUE.정지();
         }

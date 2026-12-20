@@ -25,7 +25,7 @@ def 시작():
     인수 = 해석기.parse_args()
     출력 = 인수.output
     출력.mkdir(parents=True, exist_ok=True)
-    설정 = json.loads(인수.access.read_text())
+    Panngatorang = json.loads(인수.access.read_text())
     보고 = {'passed': False, 'physical_board_tested': False, 'linux_loaded': False,
           'kernel_sha256': hashlib.sha256(인수.kernel.read_bytes()).hexdigest(), 'checks': []}
     def 빈포트():
@@ -68,12 +68,12 @@ def 시작():
                 결과=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                                     env=환경,start_new_session=True,timeout=50)
                 return 결과
-            결과=보안셸('!' + 설정['ssh_password'], 'echo SHOULD_NOT_RUN')
+            결과=보안셸('!' + Panngatorang['ssh_password'], 'echo SHOULD_NOT_RUN')
             (출력/'ssh-rejected.log').write_bytes(결과.stderr)
             assert 결과.returncode!=0 and b'Permission denied' in 결과.stderr and b'SHOULD_NOT_RUN' not in 기록, 결과.stderr
             보고['checks'].append('SSH incorrect password rejected')
             time.sleep(.5)
-            결과=보안셸(설정['ssh_password'], 'echo SSH_NATIVE_PASS')
+            결과=보안셸(Panngatorang['ssh_password'], 'echo SSH_NATIVE_PASS')
             (출력/'ssh.log').write_bytes(결과.stderr)
             (출력/'ssh-output.txt').write_bytes(결과.stdout)
             assert 결과.returncode==0 and b'SSH_NATIVE_PASS' in 결과.stdout, (결과.returncode,결과.stdout,결과.stderr)
@@ -82,15 +82,15 @@ def 시작():
             보고['checks'].append('Negotiated allowlisted AES-CTR / HMAC-SHA256')
             print('SSH authentication / exec PASS',flush=True)
             time.sleep(.3)
-            결과=보안셸(설정['ssh_password'], 'cd /example/java; java 출력예제; cd /')
+            결과=보안셸(Panngatorang['ssh_password'], 'cd /example/java; java 출력예제; cd /')
             assert 결과.returncode==0 and 'JAVA 출력: 안녕하세요 😀'.encode() in 결과.stdout,결과.stdout
             보고['checks'].append('SSH executes EL0 Java example with UTF-8 output')
             time.sleep(.3)
-            결과=보안셸(설정['ssh_password'], 'missing_remote_command')
+            결과=보안셸(Panngatorang['ssh_password'], 'missing_remote_command')
             assert 결과.returncode==127,결과.returncode
             보고['checks'].append('SSH nonzero command exit status')
             time.sleep(.3)
-            결과=보안셸(설정['ssh_password'], 'cat /example/java/창예제.java', ('-o', 'RekeyLimit=1K'))
+            결과=보안셸(Panngatorang['ssh_password'], 'cat /example/java/창예제.java', ('-o', 'RekeyLimit=1K'))
             (출력/'ssh-rekey.log').write_bytes(결과.stderr)
             assert 결과.returncode==0 and 'class 창예제'.encode() in 결과.stdout, (결과.returncode,결과.stdout,결과.stderr)
             assert 결과.stderr.count(b'SSH2_MSG_NEWKEYS received')>=2, 결과.stderr
@@ -134,13 +134,13 @@ def 시작():
                 연결.sendall(DES.new(열쇠,DES.MODE_ECB).encrypt(도전))
                 상태=struct.unpack('!I',정확히(연결,4))[0]
                 return 연결,상태
-            잘못된암호='!' if not 설정['vnc_password'].startswith('!') else '?'
+            잘못된암호='!' if not Panngatorang['vnc_password'].startswith('!') else '?'
             연결,상태=화면인증(잘못된암호);assert 상태==1;연결.close();time.sleep(.6)
             보고['checks'].append('VNC incorrect password rejected')
-            연결,상태=화면인증(설정['vnc_password']);assert 상태==0
+            연결,상태=화면인증(Panngatorang['vnc_password']);assert 상태==0
             with 연결:
-                연결.sendall(b'\x01');초기=정확히(연결,24);너비,높이=struct.unpack('!HH',초기[:4]);이름=정확히(연결,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==이름
+                연결.sendall(b'\x01');초기=정확히(연결,24);너비,높이=struct.unpack('!HH',초기[:4]);areng=정확히(연결,struct.unpack('!I',초기[20:24])[0])
+                assert (너비,높이)==(640,480) and b'jkoros native'==areng
                 def 화면(증분=0):
                     연결.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(연결,4);수=struct.unpack('!H',머리[2:])[0];합계=0
                     그림=bytearray(너비*높이*4)

@@ -102,8 +102,8 @@ def Εκτέλεση_2():
                 προθεσμία_τιμή=time.monotonic()+15
                 while True:
                     subprocess.check_call(['import','-display',περιβάλλον_5d36e09c['DISPLAY'],'-window',Παράθυρο,str(μέτρηση_δεδομένα/Όνομα)])
-                    화상=Image.open(str(μέτρηση_δεδομένα/Όνομα)).convert('RGB')
-                    if all(화상.getpixel(Θέση)==빛 for Θέση,빛 in 점들):return
+                    δυφιοαπεικόνιση=Image.open(str(μέτρηση_δεδομένα/Όνομα)).convert('RGB')
+                    if all(δυφιοαπεικόνιση.getpixel(Θέση)==빛 for Θέση,빛 in 점들):return
                     assert time.monotonic()<προθεσμία_τιμή,'Remmina framebuffer did not settle: '+Όνομα
                     time.sleep(.1)
             화상기다리기('remmina-resize-cursor.png',[

@@ -38,5 +38,447 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "ၵၢၼ်လိူၵ်ႈၶၼ်",
+      "오류": "ၽိတ်းပိူင်ႈ",
+      "이름": "ၸိုဝ်ႈ",
+      "크기": "သႅၼ်း",
+      "파일": "ၾၢႆႇ",
+      "도구": "ၶိူင်ႈၵမ်ႉၵႅမ်",
+      "취소": "ယႃႉၶိုၼ်း",
+      "파일명": "ၸိုဝ်ႈၾၢႆႇ",
+      "값": "ၶေႃႈၶၼ်",
+      "거리": "ၶၢဝ်းတၢင်း",
+      "글쇠판": "ၶီးပူတ်ႉ",
+      "둘": "သွင်",
+      "밀리초": "မီႇလီႇၸႅၵ်ႉၵၢၼ်ႉ",
+      "바이트": "ပၢႆႉ",
+      "비트": "ပိတ်ႉ",
+      "색": "သီ",
+      "설명": "ၶေႃႈသပ်းလႅင်း",
+      "암호": "ၶေႃႈလပ်ႉ",
+      "언어": "ၽႃႇသႃႇ",
+      "오른쪽": "ၶႂႃ",
+      "왼쪽": "သၢႆႉ",
+      "초": "ၸႅၵ်ႉၵၢၼ်ႉ",
+      "하나": "ၼိုင်ႈ",
+      "화소": "ၽိၵ်ႇသႄႇလ်",
+      "나누기": "ၸႅၵ်ႇ",
+      "나라": "တိူင်း",
+      "단계": "ၵၢင်ႉ",
+      "더하기": "လေႃး",
+      "빼기": "ထွၼ်",
+      "폴더": "ၾူဝ်ႇတႃႇၾၢႆႇ",
+      "test_언어": "test_ၽႃႇသႃႇ",
+      "계속": "သိုပ်ႇထႅင်ႈ",
+      "길이": "တၢင်းယၢဝ်း",
+      "내려받기": "လူတ်ႇဢဝ်",
+      "넷째": "တီႈသီႇ",
+      "다섯째": "တီႈႁႃႈ",
+      "다음": "သိုပ်ႇၵႂႃႇ",
+      "닫기": "ပိၵ်ႉ",
+      "도움말": "ၸွႆႈထႅမ်",
+      "둘째": "တီႈသွင်",
+      "뒤로": "ႁူၼ်ၶိုၼ်း",
+      "성공": "ဢွင်ႇမၢၼ်",
+      "셋째": "တီႈသၢမ်",
+      "자바": "Java",
+      "저장": "ၵဵပ်းသိမ်း",
+      "지우기": "မွတ်ႇ",
+      "찾기": "ၶူၼ်ႉႁႃ",
+      "첫째": "တီႈၼိုင်ႈ",
+      "파이썬": "Python",
+      "판번호": "ဝႃႊသျိၼ်ႊ"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "ၶေႃႈၶၼ်",
+      "mw/redirect-value"
+    ],
+    "거리": [
+      "ၶၢဝ်းတၢင်း",
+      "wikt/distance"
+    ],
+    "계속": [
+      "သိုပ်ႇထႅင်ႈ",
+      "commonvoice/shn/pages/contribute/common.ftl#continue"
+    ],
+    "글쇠판": [
+      "ၶီးပူတ်ႉ",
+      "cldr/keyboard"
+    ],
+    "길이": [
+      "တၢင်းယၢဝ်း",
+      "commonvoice/shn/pages/guidelines.ftl#adding-sentences-subheader-length"
+    ],
+    "나누기": [
+      "ၸႅၵ်ႇ",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "တိူင်း",
+      "wikt-native/Shan",
+      {
+        "entry_language": "Shan",
+        "form": "တိုင်း",
+        "language": "my",
+        "relation": "borrowed"
+      }
+    ],
+    "내려받기": [
+      "လူတ်ႇဢဝ်",
+      "commonvoice/shn/pages/datasets.ftl#download"
+    ],
+    "넷째": [
+      "တီႈသီႇ",
+      "number-tables/shan.htm"
+    ],
+    "다섯째": [
+      "တီႈႁႃႈ",
+      "number-tables/shan.htm"
+    ],
+    "다음": [
+      "သိုပ်ႇၵႂႃႇ",
+      "commonvoice/shn/pages/demo.ftl#card-button-next"
+    ],
+    "단계": [
+      "ၵၢင်ႉ",
+      "wikt-native/Shan"
+    ],
+    "닫기": [
+      "ပိၵ်ႉ",
+      "commonvoice/shn/pages/common.ftl#close"
+    ],
+    "더하기": [
+      "လေႃး",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "ၶိူင်ႈၵမ်ႉၵႅမ်",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "ၸွႆႈထႅမ်",
+      "commonvoice/shn/pages/common.ftl#help"
+    ],
+    "둘": [
+      "သွင်",
+      "wikt/two",
+      {
+        "entry_language": "Shan",
+        "form": "*soːŋᴬ",
+        "language": "tai-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "တီႈသွင်",
+      "number-tables/shan.htm"
+    ],
+    "뒤로": [
+      "ႁူၼ်ၶိုၼ်း",
+      "commonvoice/shn/pages/demo.ftl#card-button-back"
+    ],
+    "밀리초": [
+      "မီႇလီႇၸႅၵ်ႉၵၢၼ်ႉ",
+      "cldr/duration-millisecond"
+    ],
+    "바이트": [
+      "ပၢႆႉ",
+      "cldr/digital-byte"
+    ],
+    "비트": [
+      "ပိတ်ႉ",
+      "cldr/digital-bit"
+    ],
+    "빼기": [
+      "ထွၼ်",
+      "cldr/annotation-➖"
+    ],
+    "색": [
+      "သီ",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "ၶေႃႈသပ်းလႅင်း",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "ဢွင်ႇမၢၼ်",
+      "commonvoice/shn/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "တီႈသၢမ်",
+      "number-tables/shan.htm"
+    ],
+    "암호": [
+      "ၶေႃႈလပ်ႉ",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "ၽႃႇသႃႇ",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "shn",
+        "form": "bhāsā",
+        "language": "pi",
+        "relation": "borrowed"
+      }
+    ],
+    "오른쪽": [
+      "ၶႂႃ",
+      "panlex/207/shn-000/199",
+      {
+        "entry_language_code": "shn",
+        "form": "-",
+        "language": "och",
+        "relation": "derived"
+      }
+    ],
+    "왼쪽": [
+      "သၢႆႉ",
+      "panlex/207/shn-000/200"
+    ],
+    "이름": [
+      "ၸိုဝ်ႈ",
+      "wd/Q82799",
+      {
+        "entry_language": "Shan",
+        "form": "*ɟɤːᴮ",
+        "language": "tai-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "ၵဵပ်းသိမ်း",
+      "commonvoice/shn/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "지우기": [
+      "မွတ်ႇ",
+      "commonvoice/shn/pages/common.ftl#delete"
+    ],
+    "찾기": [
+      "ၶူၼ်ႉႁႃ",
+      "commonvoice/shn/pages/common.ftl#searchbox-default-aria-label"
+    ],
+    "첫째": [
+      "တီႈၼိုင်ႈ",
+      "number-tables/shan.htm"
+    ],
+    "초": [
+      "ၸႅၵ်ႉၵၢၼ်ႉ",
+      "cldr/duration-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "ၸိုဝ်ႈၾၢႆႇ",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "ဝႃႊသျိၼ်ႊ",
+      "commonvoice/shn/pages/datasets.ftl#dataset-version"
+    ],
+    "폴더": [
+      "ၾူဝ်ႇတႃႇၾၢႆႇ",
+      "cldr/annotation-📁"
+    ],
+    "하나": [
+      "ၼိုင်ႈ",
+      "wikt/one",
+      {
+        "entry_language": "Shan",
+        "form": "*nɯːŋᴮ",
+        "language": "tai-pro",
+        "relation": "inherited"
+      }
+    ],
+    "화소": [
+      "ၽိၵ်ႇသႄႇလ်",
+      "cldr/graphics-pixel"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "commonvoice/shn/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/shn/pages/contribute/common.ftl"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "commonvoice/shn/pages/guidelines.ftl#adding-sentences-subheader-length": {
+      "key": "adding-sentences-subheader-length",
+      "english": "Length",
+      "korean": "길이",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/shn/pages/guidelines.ftl"
+    },
+    "wikt-native/Shan/တိူင်း": {
+      "url": "https://en.wiktionary.org/wiki/%E1%80%90%E1%80%AD%E1%80%B0%E1%80%84%E1%80%BA%E1%80%B8#Shan",
+      "language": "shn"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "commonvoice/shn/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/shn/pages/datasets.ftl"
+    },
+    "number-tables/shan.htm": {
+      "language": "Shan",
+      "sha256": "3f0aa222e6a714fe2ea4d8a60bdd0ca0f1537cf4ead957b9a0cfcdc7c1625bf5",
+      "url": "https://www.omniglot.com/language/numbers/shan.htm"
+    },
+    "commonvoice/shn/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/shn/pages/demo.ftl"
+    },
+    "wikt-native/Shan/ၵၢင်ႉ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%81%B5%E1%81%A2%E1%80%84%E1%80%BA%E1%82%89#Shan",
+      "language": "shn"
+    },
+    "commonvoice/shn/pages/common.ftl#close": {
+      "key": "close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/shn/pages/common.ftl"
+    },
+    "commonvoice/shn/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/shn/pages/common.ftl"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "commonvoice/shn/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/shn/pages/demo.ftl"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "commonvoice/shn/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/shn/pages/contribute/common.ftl"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/shn/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/shn/pages/profile/info.ftl"
+    },
+    "commonvoice/shn/pages/common.ftl#delete": {
+      "key": "delete",
+      "english": "Delete",
+      "korean": "삭제",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/shn/pages/common.ftl"
+    },
+    "commonvoice/shn/pages/common.ftl#searchbox-default-aria-label": {
+      "key": "searchbox-default-aria-label",
+      "english": "Search",
+      "korean": "검색",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/shn/pages/common.ftl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "commonvoice/shn/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/shn/pages/datasets.ftl"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_ၽႃႇသႃႇ",
+      "subject_role": "언어",
+      "attestation": [
+        "ၽႃႇသႃႇ",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "shn",
+          "form": "bhāsā",
+          "language": "pi",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

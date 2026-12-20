@@ -52,16 +52,16 @@ public final class Programador {
     }
 
     public int 자식기다리기(Proceso_VALOR 부모, int 자식식별자, boolean 기다리지않음) {
-        for (Proceso_VALOR 후보 : Proceso_Lista.values()) {
-            if (후보.부모식별자() != 부모.식별자()) {
+        for (Proceso_VALOR candidato : Proceso_Lista.values()) {
+            if (candidato.부모식별자() != 부모.식별자()) {
                 continue;
             }
-            if (자식식별자 > 0 && 후보.식별자() != 자식식별자) {
+            if (자식식별자 > 0 && candidato.식별자() != 자식식별자) {
                 continue;
             }
-            if (후보.Estado_VALOR() == Proceso_Estado.saír_apl) {
-                int RESULTANTE = (후보.saír_CÓDIGO() & 0xff) << 8;
-                Proceso_Lista.remove(Integer.valueOf(후보.식별자()));
+            if (candidato.Estado_VALOR() == Proceso_Estado.saír_apl) {
+                int RESULTANTE = (candidato.saír_CÓDIGO() & 0xff) << 8;
+                Proceso_Lista.remove(Integer.valueOf(candidato.식별자()));
                 return RESULTANTE;
             }
             return 기다리지않음 ? 0 : -11;

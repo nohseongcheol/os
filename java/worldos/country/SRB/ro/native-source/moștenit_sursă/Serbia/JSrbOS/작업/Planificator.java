@@ -52,16 +52,16 @@ public final class Planificator {
     }
 
     public int 자식기다리기(Proces_VALUE părinte_VALUE, int copil_identificator, boolean 기다리지않음) {
-        for (Proces_VALUE 후보 : Listă_proces.values()) {
-            if (후보.părinte_identificator() != părinte_VALUE.identificator_VALUE()) {
+        for (Proces_VALUE candidat : Listă_proces.values()) {
+            if (candidat.părinte_identificator() != părinte_VALUE.identificator_VALUE()) {
                 continue;
             }
-            if (copil_identificator > 0 && 후보.identificator_VALUE() != copil_identificator) {
+            if (copil_identificator > 0 && candidat.identificator_VALUE() != copil_identificator) {
                 continue;
             }
-            if (후보.Stare_VALUE() == Proces_Stare.ieși_program) {
-                int KR = (후보.ieși_cod() & 0xff) << 8;
-                Listă_proces.remove(Integer.valueOf(후보.identificator_VALUE()));
+            if (candidat.Stare_VALUE() == Proces_Stare.ieși_program) {
+                int KR = (candidat.ieși_cod() & 0xff) << 8;
+                Listă_proces.remove(Integer.valueOf(candidat.identificator_VALUE()));
                 return KR;
             }
             return 기다리지않음 ? 0 : -11;

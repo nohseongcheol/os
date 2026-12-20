@@ -31,9 +31,9 @@ public final class sieť_ovládač {
 
     static boolean reset_VALUE() {
         telefón_VALUE.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int Spustiť_2 = telefón_VALUE.밀리초();
+        int Spustiť_2 = telefón_VALUE.milisekunda();
         while ((telefón_VALUE.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (telefón_VALUE.밀리초() - Spustiť_2 > 100) return false;
+            if (telefón_VALUE.milisekunda() - Spustiť_2 > 100) return false;
         dostať_pozícia = 0; 송신칸 = 0;
         telefón_VALUE.입출력정수쓰기(입출력기준주소 + 0x30, telefón_VALUE.sieť_Pamäť());
         for (int INDEX = 0; INDEX < 4; INDEX++) telefón_VALUE.입출력정수쓰기(입출력기준주소 + 0x20 + INDEX * 4, telefón_VALUE.sieť_Pamäť() + 12288);
@@ -49,16 +49,16 @@ public final class sieť_ovládač {
         if (입출력기준주소 == 0) return -19;
         if (dĺžka_VALUE < 14 || dĺžka_VALUE > 1514) return -90;
         int stav_port = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int Spustiť_2 = telefón_VALUE.밀리초();
+        int Spustiť_2 = telefón_VALUE.milisekunda();
         while ((telefón_VALUE.입출력정수읽기(stav_port) & 0x2000) == 0)
-            if (telefón_VALUE.밀리초() - Spustiť_2 > 100) return -110;
+            if (telefón_VALUE.milisekunda() - Spustiť_2 > 100) return -110;
         int Veľkosť = dĺžka_VALUE < 60 ? 60 : dĺžka_VALUE;
         for (int INDEX = 0; INDEX < Veľkosť; INDEX++)
             telefón_VALUE.zapísať_Pamäť(telefón_VALUE.sieť_Pamäť() + 12288 + INDEX, INDEX < dĺžka_VALUE ? údaje[INDEX] : 0);
         telefón_VALUE.입출력정수쓰기(stav_port, Veľkosť | 0x00080000);
-        Spustiť_2 = telefón_VALUE.밀리초();
+        Spustiť_2 = telefón_VALUE.milisekunda();
         while ((telefón_VALUE.입출력정수읽기(stav_port) & 0xe0008000) == 0)
-            if (telefón_VALUE.밀리초() - Spustiť_2 > 100) return -110;
+            if (telefón_VALUE.milisekunda() - Spustiť_2 > 100) return -110;
         if ((telefón_VALUE.입출력정수읽기(stav_port) & 0x8000) == 0) { Chyba_COUNT++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;

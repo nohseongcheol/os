@@ -24,8 +24,8 @@ public final class 파일서술자표 {
         this.파일체계 = 파일체계;
     }
 
-    public int 열기(String 이름) {
-        파일체계.열린파일 열린파일 = 파일체계.열기(이름);
+    public int 열기(String higoa) {
+        파일체계.열린파일 열린파일 = 파일체계.열기(higoa);
         if (열린파일 == null) {
             return -2;
         }
@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int 위치옮기기(int 번호, int 거리, int 기준) {
+    public int 위치옮기기(int 번호, int tafiti, int 기준) {
         서술자 항목 = 서술자들.get(Integer.valueOf(번호));
         if (항목 == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = 바탕 + 거리;
+        int 새위치 = 바탕 + tafiti;
         if (새위치 < 0) {
             return -22;
         }

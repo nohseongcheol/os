@@ -18,13 +18,13 @@ class 실행오류(RuntimeError):
     pass
 
 
-def შესრულება_გარემო_ბრძანება(인수):
+def შესრულება_გარემო_ბრძანება(არგუმენტები):
     환경 = dict(os.environ, LC_ALL='C')
-    გაზომვა = subprocess.run([str(მნიშვნელობა) for მნიშვნელობა in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    გაზომვა = subprocess.run([str(მნიშვნელობა) for მნიშვნელობა in არგუმენტები], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                          env=환경, timeout=180)
     შიგთავსი_მნიშვნელობა = გაზომვა.stdout.decode('utf-8', 'replace')
     if გაზომვა.returncode:
-        raise 실행오류('ბრძანება მარცხი_მნიშვნელობა: ' + ' '.join(str(მნიშვნელობა) for მნიშვნელობა in 인수) + '\n' + შიგთავსი_მნიშვნელობა[-10000:])
+        raise 실행오류('ბრძანება მარცხი_მნიშვნელობა: ' + ' '.join(str(მნიშვნელობა) for მნიშვნელობა in არგუმენტები) + '\n' + შიგთავსი_მნიშვნელობა[-10000:])
     return შიგთავსი_მნიშვნელობა
 
 

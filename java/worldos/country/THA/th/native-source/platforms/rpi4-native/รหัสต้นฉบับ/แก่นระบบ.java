@@ -8,7 +8,7 @@ public final class แก่นระบบ {
     static int 난수씨 = 17;
 
     static void ยืนยัน(boolean โรค, int ดัชนี) {
-        if (!โรค) { 단말.เขียน("FAIL "); 단말.หมายเลข(ดัชนี); บอร์ด.หยุด(ดัชนี); }
+        if (!โรค) { เครื่องปลายทาง.เขียน("FAIL "); เครื่องปลายทาง.หมายเลข(ดัชนี); บอร์ด.หยุด(ดัชนี); }
     }
     static int สาขา(int ค่า) {
         switch (ค่า) { case -100: return 7; case 2: return 9; case 1000: return 11; default: return 3; }
@@ -33,7 +33,7 @@ public final class แก่นระบบ {
         String ข้อความ = "한글 😀";
         ยืนยัน(ข้อความ.length() == 5 && ข้อความ.charAt(0) == '한' && ข้อความ.charAt(3) == 0xd83d, 8);
         ยืนยัน(บอร์ด.หน่วยประมวลผลกลาง_สิทธิ์_ระดับ() == 1, 9);
-        단말.เขียน("JAVA AOT PASS int32/ref64/array/string/switch EL1\n");
+        เครื่องปลายทาง.เขียน("JAVA AOT PASS int32/ref64/array/string/switch EL1\n");
     }
     public static void 작업(int ดัชนี) {
         // หยุดชั่วคราว_ผู้ประมวลผล 전후 ท้องถิ่น_ขอบเขต 변수가 보존되는지 검사: 각 작업은 독립된 เครื่อง 스택을 쓴다.
@@ -59,66 +59,66 @@ public final class แก่นระบบ {
         }
         ยืนยัน(작업횟수[1] == 10 && 작업횟수[2] == 10 && งาน_ลําดับ == 20 && งาน_ข้อผิดพลาด == 0, 22);
         ยืนยัน(작업합[1] == 155 && 작업합[2] == 265, 23);
-        단말.เขียน("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
+        เครื่องปลายทาง.เขียน("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void สี่เหลี่ยมผืนผ้า(int 가로, int แนวตั้ง_ตําแหน่ง, int 너비, int 높이, int 색) {
-        for (int 세로좌표 = แนวตั้ง_ตําแหน่ง; 세로좌표 < แนวตั้ง_ตําแหน่ง + 높이; 세로좌표++)
-            for (int พิกัดแกน_x = 가로; พิกัดแกน_x < 가로 + 너비; พิกัดแกน_x++) บอร์ด.화면점(พิกัดแกน_x, 세로좌표, 색);
+    static void สี่เหลี่ยมผืนผ้า(int 가로, int แนวตั้ง_ตําแหน่ง, int ความกว้าง, int ความสูง, int สี) {
+        for (int 세로좌표 = แนวตั้ง_ตําแหน่ง; 세로좌표 < แนวตั้ง_ตําแหน่ง + ความสูง; 세로좌표++)
+            for (int พิกัดแกน_x = 가로; พิกัดแกน_x < 가로 + ความกว้าง; พิกัดแกน_x++) บอร์ด.화면점(พิกัดแกน_x, 세로좌표, สี);
     }
-    static void 화면() {
-        if (บอร์ด.화면준비() == 0) { 단말.เขียน("FRAMEBUFFER unavailable\n"); return; }
+    static void หน้าจอ() {
+        if (บอร์ด.화면준비() == 0) { เครื่องปลายทาง.เขียน("FRAMEBUFFER unavailable\n"); return; }
         สี่เหลี่ยมผืนผ้า(0, 0, บอร์ด.화면너비(), บอร์ด.화면높이(), 0x302018);
         สี่เหลี่ยมผืนผ้า(40, 40, 560, 400, 0xefe8e2);
         สี่เหลี่ยมผืนผ้า(40, 40, 560, 40, 0x905020);
         สี่เหลี่ยมผืนผ้า(60, 110, 240, 140, 0x90b050);
         สี่เหลี่ยมผืนผ้า(320, 110, 260, 140, 0xd0a040);
         สี่เหลี่ยมผืนผ้า(60, 290, 520, 120, 0xd8d0c8);
-        단말.เขียน("FRAMEBUFFER PASS "); 단말.หมายเลข(บอร์ด.화면너비()); 단말.문자('x');
-        단말.หมายเลข(บอร์ด.화면높이()); 단말.เขียน(" RGB32 (drawing only)\n");
+        เครื่องปลายทาง.เขียน("FRAMEBUFFER PASS "); เครื่องปลายทาง.หมายเลข(บอร์ด.화면너비()); เครื่องปลายทาง.문자('x');
+        เครื่องปลายทาง.หมายเลข(บอร์ด.화면높이()); เครื่องปลายทาง.เขียน(" RGB32 (drawing only)\n");
     }
     static void 씨시험() {
         int ผลลัพธ์ = บอร์ด.씨플러스시험();
         ยืนยัน(ผลลัพธ์ == 0, 100 + ผลลัพธ์);
-        단말.เขียน("C++ POSIX-KOR PASS direct Java RAM file API\n");
+        เครื่องปลายทาง.เขียน("C++ POSIX-KOR PASS direct Java RAM file API\n");
     }
     static void 사용자시험() {
         ยืนยัน(บอร์ด.เช็ค_ผู้ใช้_แอป() == 0, 200);
-        단말.เขียน("ELF64 REJECT PASS malformed / ABI / bounds / W^X\n");
+        เครื่องปลายทาง.เขียน("ELF64 REJECT PASS malformed / ABI / bounds / W^X\n");
         int 처음결과 = บอร์ด.ใช้งาน_ผู้ใช้_แอป(0);
-        if (처음결과 != 0) { 단말.เขียน("USER DEMO RESULT "); 단말.หมายเลข(처음결과); 단말.문자(10); }
+        if (처음결과 != 0) { เครื่องปลายทาง.เขียน("USER DEMO RESULT "); เครื่องปลายทาง.หมายเลข(처음결과); เครื่องปลายทาง.문자(10); }
         ยืนยัน(처음결과 == 0, 201);
-        단말.เขียน("EL0 C++ PASS constructors / RAII / file / heap / syscall pointers\n");
+        เครื่องปลายทาง.เขียน("EL0 C++ PASS constructors / RAII / file / heap / syscall pointers\n");
         int[] 예상 = new int[]{-1001, -1001, -1002, -1001, -1003, -1004, -1001, -1002};
         for (int ดัชนี = 0; ดัชนี < 예상.length; ดัชนี++) {
-            단말.เขียน("USER CHECK "); 단말.หมายเลข(ดัชนี); 단말.문자(10);
+            เครื่องปลายทาง.เขียน("USER CHECK "); เครื่องปลายทาง.หมายเลข(ดัชนี); เครื่องปลายทาง.문자(10);
             int ผลลัพธ์ = บอร์ด.ใช้งาน_ผู้ใช้_แอป(ดัชนี + 1);
-            if (ผลลัพธ์ != 예상[ดัชนี]) { 단말.เขียน("USER RESULT "); 단말.หมายเลข(ผลลัพธ์); 단말.문자(10); }
+            if (ผลลัพธ์ != 예상[ดัชนี]) { เครื่องปลายทาง.เขียน("USER RESULT "); เครื่องปลายทาง.หมายเลข(ผลลัพธ์); เครื่องปลายทาง.문자(10); }
             ยืนยัน(ผลลัพธ์ == 예상[ดัชนี], 210 + ดัชนี);
         }
         ยืนยัน(บอร์ด.ใช้งาน_ผู้ใช้_แอป(0) == 0, 220);
-        단말.เขียน("USER PROTECTION PASS kernel/text/MMIO/stack/NX/privilege/timer; kernel recovered\n");
+        เครื่องปลายทาง.เขียน("USER PROTECTION PASS kernel/text/MMIO/stack/NX/privilege/timer; kernel recovered\n");
     }
     static void การทดสอบ_ระบบเครือข่าย() {
         int ผลลัพธ์ = บอร์ด.ใช้งาน_ผู้ใช้_แอป(9);
-        if (ผลลัพธ์ != 0) { 단말.เขียน("UDP RESULT "); 단말.หมายเลข(ผลลัพธ์); 단말.문자(10); }
+        if (ผลลัพธ์ != 0) { เครื่องปลายทาง.เขียน("UDP RESULT "); เครื่องปลายทาง.หมายเลข(ผลลัพธ์); เครื่องปลายทาง.문자(10); }
         ยืนยัน(ผลลัพธ์ == 0, 230);
     }
     static void ข้อมูลระบบ() {
-        단말.เขียน("Own Java AOT kernel / AArch64 EL1 / Raspberry Pi 4\n");
-        단말.เขียน("No Linux kernel. Java subset + MicroPython; no full OpenJDK/CPython/Swing.\n");
-        단말.เขียน("EL0 ELF64 / MMU / W^X / SVC ABI v1 / 2-second user deadline\n");
-        단말.เขียน("IPv4 TCP/UDP: lwIP over auxiliary UART SLIP; guest FTP. No GENET/Wi-Fi/DNS/TLS yet.\n");
-        단말.เขียน("Guest TinyCC and static-subset jaot. No SD filesystem or full OpenJDK/pthread.\n");
+        เครื่องปลายทาง.เขียน("Own Java AOT kernel / AArch64 EL1 / Raspberry Pi 4\n");
+        เครื่องปลายทาง.เขียน("No Linux kernel. Java subset + MicroPython; no full OpenJDK/CPython/Swing.\n");
+        เครื่องปลายทาง.เขียน("EL0 ELF64 / MMU / W^X / SVC ABI v1 / 2-second user deadline\n");
+        เครื่องปลายทาง.เขียน("IPv4 TCP/UDP: lwIP over auxiliary UART SLIP; guest FTP. No GENET/Wi-Fi/DNS/TLS yet.\n");
+        เครื่องปลายทาง.เขียน("Guest TinyCC and static-subset jaot. No SD filesystem or full OpenJDK/pthread.\n");
     }
     public static void เรียกใช้งาน() {
-        단말.เขียน("WorldOS th · สวัสดี · 😀\n");
+        เครื่องปลายทาง.เขียน("WorldOS th · สวัสดี · 😀\n");
         계산시험();
         씨시험();
         작업시험();
-        화면();
+        หน้าจอ();
         사용자시험();
         การทดสอบ_ระบบเครือข่าย();
-        단말.เขียน("NATIVE READY\n");
+        เครื่องปลายทาง.เขียน("NATIVE READY\n");
         ตัวแปลคําสั่ง.ดําเนินการ_คําสั่ง();
     }
 }

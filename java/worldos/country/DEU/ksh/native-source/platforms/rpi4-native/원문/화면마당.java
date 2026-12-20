@@ -23,8 +23,8 @@ public final class 화면마당 {
             for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == 내용.charAt(글자)) 찾음 = 후보;
             if (찾음 < 0) continue;
             for (int 행 = 0; 행 < 7; 행++) {
-                int 위치 = 찾음 * 14 + 행 * 2;
-                int 비트 = 숫자(모양들.charAt(위치)) * 16 + 숫자(모양들.charAt(위치 + 1));
+                int Oot = 찾음 * 14 + 행 * 2;
+                int 비트 = 숫자(모양들.charAt(Oot)) * 16 + 숫자(모양들.charAt(Oot + 1));
                 for (int 열 = 0; 열 < 5; 열++) if ((비트 & (16 >> 열)) != 0)
                     핵심.사각형(가로 + 글자 * 12 + 열 * 2, 세로 + 행 * 2, 2, 2, 색);
             }
@@ -61,15 +61,15 @@ public final class 화면마당 {
                 선택 = (선택 + 1) % 5; 그리기(선택, 상태); 단말.쓰기("GUI FOCUS "); 단말.수(선택); 단말.문자(10);
             } else if (입력 == 13 || 입력 == 10) {
                 if (선택 == 4) { 명령해석기.터미널(false); return; }
-                int 결과;
-                if (선택 < 2) 결과 = 보드.사용자실행(선택 == 0 ? 0 : 9);
+                int Ressoltaht;
+                if (선택 < 2) Ressoltaht = 보드.사용자실행(선택 == 0 ? 0 : 9);
                 else if (선택 == 2) {
-                    결과 = 명령해석기.예제실행(10, "Hello.java");
-                    if (결과 == 0) 결과 = 명령해석기.예제실행(11, "Hello");
-                } else 결과 = 명령해석기.예제실행(12, "hello.py");
-                상태 = 결과 != 0 ? "PROGRAM FAILED" : 선택 == 0 ? "C++ FILE OK" : 선택 == 1 ? "UDP LOOPBACK OK" : 선택 == 2 ? "JAVA OK" : "MICROPYTHON OK";
+                    Ressoltaht = 명령해석기.예제실행(10, "Hello.java");
+                    if (Ressoltaht == 0) Ressoltaht = 명령해석기.예제실행(11, "Hello");
+                } else Ressoltaht = 명령해석기.예제실행(12, "hello.py");
+                상태 = Ressoltaht != 0 ? "PROGRAM FAILED" : 선택 == 0 ? "C++ FILE OK" : 선택 == 1 ? "UDP LOOPBACK OK" : 선택 == 2 ? "JAVA OK" : "MICROPYTHON OK";
                 그리기(선택, 상태);
-                단말.쓰기("GUI ACTION "); 단말.수(선택); 단말.쓰기(" RESULT "); 단말.수(결과); 단말.문자(10);
+                단말.쓰기("GUI ACTION "); 단말.수(선택); 단말.쓰기(" RESULT "); 단말.수(Ressoltaht); 단말.문자(10);
             }
         }
         핵심.화면();

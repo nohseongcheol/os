@@ -19,11 +19,11 @@ public class 한글입력시험 {
             안내.setFont(글꼴.deriveFont(16f)); 입력.setFont(글꼴);
             입력.enableInputMethods(true);
             입력.addActionListener(사건 -> {
-                String 결과 = 입력.getText().trim();
+                String resultaat = 입력.getText().trim();
                 try {
-                    Files.writeString(Path.of(System.getProperty("user.home"), "한글입력검증.txt"), 결과, StandardCharsets.UTF_8);
+                    Files.writeString(Path.of(System.getProperty("user.home"), "한글입력검증.txt"), resultaat, StandardCharsets.UTF_8);
                 } catch (Exception 오류) { throw new RuntimeException(오류); }
-                System.out.println("JKOROS_HANGUL_RESULT " + Base64.getEncoder().encodeToString(결과.getBytes(StandardCharsets.UTF_8)));
+                System.out.println("JKOROS_HANGUL_RESULT " + Base64.getEncoder().encodeToString(resultaat.getBytes(StandardCharsets.UTF_8)));
             });
             판.add(안내, BorderLayout.NORTH); 판.add(입력, BorderLayout.CENTER);
             창.add(판); 창.setSize(850, 230); 창.setLocation(100, 100);

@@ -25,7 +25,7 @@ public final class kernel {
     public static void 시작() {
         문자단말.Parnalli();
         문자단말.titiraq("JKOROS NATIVE JAVA\n");
-        문자단말.titiraq("자바 기계어 kernel_atuutilik 시작\n");
+        문자단말.titiraq("Java 기계어 kernel_atuutilik 시작\n");
         if (sunakkutaaq_atuutilik.부팅표식() != 0x2badb002) {
             문자단말.titiraq("BAD MULTIBOOT MAGIC\n");
             sunakkutaaq_atuutilik.정지();

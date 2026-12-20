@@ -23,16 +23,16 @@ def hash_ffeil(LLWYBR):
 def 점검():
     for Enw in ('vendor/wolfssh', 'vendor/wolfssl', 'pell_VALUE/user_settings.h'):
         if (prosiect_gwraidd / Enw).exists():
-            raise SystemExit('COSL 배포 Atal: 이전 GPL pell_VALUE 구현이 ffynhonnell_coeden 트리에 남아 있습니다: ' + Enw)
+            raise SystemExit('COSL Dosbarthiad Atal: 이전 GPL pell_VALUE 구현이 ffynhonnell_coeden 트리에 남아 있습니다: ' + Enw)
     wedi_i_wifro_VALUE = (prosiect_gwraidd / 'Rhwydwaith_pentwr/wedi_i_wifro_Rhwydwaith.c').read_text()
     if 'BSD-2-Clause AND BSD-4-Clause' not in wedi_i_wifro_VALUE or 'SPDX-License-Identifier: GPL' in wedi_i_wifro_VALUE:
-        raise SystemExit('COSL 배포 Atal: BSD GENET 구현·고지 dilysu 필요')
+        raise SystemExit('COSL Dosbarthiad Atal: BSD GENET 구현·고지 dilysu 필요')
     for Enw in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
         if not (저장소 / Enw).is_file():
-            raise SystemExit('COSL 배포 고지 없음: ' + Enw)
+            raise SystemExit('COSL Dosbarthiad 고지 없음: ' + Enw)
     symbol_VALUE = subprocess.check_output(['aarch64-linux-gnu-nm', str(prosiect_gwraidd / 'build/kernel.elf')]).decode()
     if re.search(r'\b(?:wolfSSH_|wolfSSL_|wc_[A-Z])\w*', symbol_VALUE):
-        raise SystemExit('COSL 배포 Atal: 커널에 이전 GPL cyfrinair_VALUE/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
+        raise SystemExit('COSL Dosbarthiad Atal: 커널에 이전 GPL cyfrinair_VALUE/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
     for Enw in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
         if not re.search(r'\b' + Enw + r'$', symbol_VALUE, re.M):
             raise SystemExit('COSL 대체 구현 누락: ' + Enw)
@@ -53,8 +53,8 @@ def 점검():
 
 def 묶기():
     adrodd_VALUE = 점검()
-    배포 = prosiect_gwraidd / 'dist'
-    배포.mkdir(exist_ok=True)
+    Dosbarthiad = prosiect_gwraidd / 'dist'
+    Dosbarthiad.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='cosl-', dir=str(prosiect_gwraidd / 'build')) as 임시:
         Grŵp_VALUE = Path(임시) / 'jkoros-native-relink'
         Grŵp_VALUE.mkdir()
@@ -129,13 +129,13 @@ This is a relink kit for one device image. Objects contain the same embedded dev
 key as that image. Keep personal development images and build/remote credentials
 out of public source uploads; provision appropriate images for recipients.
 ''')
-        targed = 배포 / 'jkoros-native-relink.tar.gz'
+        targed = Dosbarthiad / 'jkoros-native-relink.tar.gz'
         임시압축 = Path(임시) / targed.name
         with tarfile.open(str(임시압축), 'w:gz') as Archif_VALUE:
             Archif_VALUE.add(str(Grŵp_VALUE), arcname=Grŵp_VALUE.name)
         임시압축.replace(targed)
     adrodd_VALUE['relink_archive_sha256'] = hash_ffeil(targed)
-    (배포 / 'cosl-distribution.json').write_text(json.dumps(adrodd_VALUE, ensure_ascii=False, indent=2) + '\n')
+    (Dosbarthiad / 'cosl-distribution.json').write_text(json.dumps(adrodd_VALUE, ensure_ascii=False, indent=2) + '\n')
     return targed
 
 

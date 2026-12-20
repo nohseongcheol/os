@@ -110,7 +110,7 @@ public final class memọrị_Ndi_ọbọakwụkwọ {
         while (ogologo_valuu[Faịlụ] < Ụhara) dee_datà(Faịlụ, ogologo_valuu[Faịlụ]++, 0);
         ogologo_valuu[Faịlụ] = Ụhara; return 0;
     }
-    public static int 지우기() {
+    public static int Hichapụ() {
         if (ụzọ_ozi_ogologo == 0) return -22;
         int 결과 = mèzima_valuu(); if (결과 < 0) return 결과;
         if (chọta_dàịrektrị(정규길이) >= 0) return -21;

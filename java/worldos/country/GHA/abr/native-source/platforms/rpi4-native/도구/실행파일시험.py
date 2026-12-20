@@ -9,11 +9,11 @@ from 실행 import 기준
 
 def 리눅스예제(결과자료):
     결과자료.mkdir(parents=True, exist_ok=True)
-    for 원본자료, 이름 in [('시작.S', 'start.o'), ('인사.c', 'hello.o')]:
+    for 원본자료, ǹdĩ́ː in [('시작.S', 'start.o'), ('인사.c', 'hello.o')]:
         subprocess.check_call(['clang', '--target=aarch64-linux-gnu', '-mcpu=cortex-a72',
             '-ffreestanding', '-fno-builtin', '-fno-stack-protector', '-fno-pic',
             '-fno-unwind-tables', '-fno-asynchronous-unwind-tables', '-O2',
-            '-c', str(기준/'예제/리눅스ABI'/원본자료), '-o', str(결과자료/이름)])
+            '-c', str(기준/'예제/리눅스ABI'/원본자료), '-o', str(결과자료/ǹdĩ́ː)])
     실행가능파일 = 결과자료/'리눅스인사'
     subprocess.check_call(['aarch64-linux-gnu-ld', '-static', '-z', 'max-page-size=4096',
         '-Ttext-segment=0x02000000', '-s', '-o', str(실행가능파일), str(결과자료/'start.o'), str(결과자료/'hello.o')])
@@ -37,12 +37,12 @@ def 시작():
     (결과자료/'serial.log').write_text(결과)
     원본=실행가능파일.read_bytes()
     프로그램머리변위=struct.unpack_from('<Q',원본,32)[0]
-    for 이름,변위,형식지정,값 in [('wrong-cpu',18,'H',62),('pie',16,'H',3),
+    for ǹdĩ́ː,변위,형식지정,값 in [('wrong-cpu',18,'H',62),('pie',16,'H',3),
             ('write-execute',프로그램머리변위+4,'I',7),('kernel-address',프로그램머리변위+16,'Q',0x400000)]:
         잘못된자료=bytearray(원본);struct.pack_into('<'+형식지정,잘못된자료,변위,값)
-        경로=결과자료/이름;경로.write_bytes(잘못된자료)
+        경로=결과자료/ǹdĩ́ː;경로.write_bytes(잘못된자료)
         거부결과=subprocess.run(['python3',str(기준/'도구/파일실행.py'),'--linux',str(경로)],stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
-        assert 거부결과.returncode==1 and b'exit -8' in 거부결과.stdout,(이름,거부결과.stdout)
+        assert 거부결과.returncode==1 and b'exit -8' in 거부결과.stdout,(ǹdĩ́ː,거부결과.stdout)
     검증기록 = {'passed': True, 'linux_kernel_loaded': False,
         'kernel_sha256': hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest(),
         'executable_sha256': hashlib.sha256(실행가능파일.read_bytes()).hexdigest(),

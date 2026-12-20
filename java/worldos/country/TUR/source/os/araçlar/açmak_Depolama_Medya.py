@@ -6,9 +6,9 @@ import struct
 
 def açmak_girdi(yol):
     with Path(yol).open('xb') as metinÇıktısı:
-        머리 = bytearray(512)
-        struct.pack_into('<8sII', 머리, 0, b'JKSTORE1', 2048, 0x3153464a)
-        metinÇıktısı.write(머리)
+        başDeğeri = bytearray(512)
+        struct.pack_into('<8sII', başDeğeri, 0, b'JKSTORE1', 2048, 0x3153464a)
+        metinÇıktısı.write(başDeğeri)
         metinÇıktısı.truncate(2048 * 512)
 
 if __name__ == '__main__':

@@ -24,7 +24,7 @@ def ڕادان():
         상대경로 = 'report.json' if ناو == 'boot' else ناو+'/report.json'
         دەیتا = json.loads((ڕەواکردن_گوزەر/상대경로).read_text())
         if not دەیتا.get('passed') or دەیتا.get('kernel_sha256') != کوورەک_دەرەنجام:
-            raise SystemExit('현재 커널에 대한 성공 기록이 필요합니다: '+상대경로)
+            raise SystemExit('현재 커널에 대한 سەرکەوتن 기록이 필요합니다: '+상대경로)
         기록들[ناو] = {'passed': True, 'report': 상대경로}
     پشکنین_ناو = json.loads((ڕەواکردن_گوزەر/'naming/report.json').read_text())
     if not پشکنین_ناو['passed'] or not پشکنین_ناو['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -49,21 +49,21 @@ def ڕادان():
     if sorted(پشکنین_گۆڕینی_ئەندازە['resolutions']) != [[640,480],[1920,1080]]:
         raise SystemExit('두 해상도의 모서리 گۆڕینی_ئەندازە 조절 시험 필요')
     if not 예제검사.get('swing_example_korean_input_button_label_and_close') or 예제검사['examples_executed'] != 13:
-        raise SystemExit('한국어 Swing 창을 포함한 예제 13개 시험 필요')
+        raise SystemExit('한국어 Swing 창을 포함한 نمونە 13개 시험 필요')
     if sorted(پشکنین_وردبینی['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
         raise SystemExit('640×480, 1280×720, 1920×1080 ڕاستەکی_دەیتا 화면 시험 필요')
     if 자바검사['korean_library_sha256'] != دەرەنجام_فایل(기준/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 دواوە_نرخ 라이브러리가 바뀌었습니다.')
+        raise SystemExit('جاڤا 시험 دواوە_نرخ 라이브러리가 바뀌었습니다.')
     for ناو in ('한국어통신시험','한국어예외시험'):
         if not any(تێنووسین_نرخ['name']==ناو and تێنووسین_نرخ.get('openjdk_output_equal') for تێنووسین_نرخ in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+ناو)
     예외들 = sorted(گوزەر.stem for گوزەر in (기준/'한국어자바/한국어/자체').glob('*예외.java'))
     예외기록 = (ڕەواکردن_گوزەر/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for ناو in 예외들:
-        if '\n'+ناو+'\n' not in 예외기록: raise SystemExit('예외 생성·잡기·설명 시험 필요: '+ناو)
+        if '\n'+ناو+'\n' not in 예외기록: raise SystemExit('예외 생성·잡기·وەسف 시험 필요: '+ناو)
     명세 = json.loads((기준/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != دەرەنجام_فایل(기준/'dist/jkoros-native-rpi4.img'):
-        raise SystemExit('배포 وێنە_نرخ دەرەنجام_فایل 불일치')
+        raise SystemExit('دابەشکردن وێنە_نرخ دەرەنجام_فایل 불일치')
     with zipfile.ZipFile(str(기준/'dist/jkoros-native-rpi4-boot.zip')) as گورزە:
         if hashlib.sha256(گورزە.read('kernel8.img')).hexdigest() != کوورەک_دەرەنجام:
             raise SystemExit('부팅 ZIP کوورەک_نرخ 불일치')

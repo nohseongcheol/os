@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package கனடா.JCanOS.கரு;
 
-/** Java 관리 커널과 CPU 고유 குறியீடு_மதிப்பு 사이의 유일한 경계다. */
+/** Java 관리 커널과 CPU தனித்த குறியீடு_மதிப்பு 사이의 유일한 경계다. */
 public interface 하드웨어 {
     void 직렬출력(String உள்ளடக்கம்_மதிப்பு);
 

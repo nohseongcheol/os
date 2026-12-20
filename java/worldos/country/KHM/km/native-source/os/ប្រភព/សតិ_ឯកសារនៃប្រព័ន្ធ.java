@@ -100,14 +100,14 @@ public final class សតិ_ឯកសារនៃប្រព័ន្ធ {
         }
     }
 
-    static void 예제(String ឯកសារ, String មាតិកា_តំលៃ) {
+    static void ឧទាហរណ៍(String ឯកសារ, String មាតិកា_តំលៃ) {
         for (int 수 = 0; 수 < 64; 수++) ឈ្មោះ[수] = 수 < ឯកសារ.length() ? ឯកសារ.charAt(수) : 0;
         for (int 수 = 0; 수 < មាតិកា_តំលៃ.length(); 수++) កែសម្រួល_តំលៃ[수] = មាតិកា_តំលៃ.charAt(수);
         ផ្ទុក_តំលៃ(ឈ្មោះ, ឯកសារ.length(), កែសម្រួល_តំលៃ, មាតិកា_តំលៃ.length());
     }
 
     static void រៀបចំ() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        ឧទាហរណ៍("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int ក្រុម_តំលៃ = ឧបករណ៍_តំលៃ.자바파일묶음(), ដាក់ទំហំ = ឧបករណ៍_តំលៃ.자바파일묶음크기();
         if (ដាក់ទំហំ < 8 || 실행관리.수(ក្រុម_តំលៃ) != 0x464a4b4a) { អត្ថបទ_ធើមីណល.សរសេរ("올바르지 않은 Java ឯកសារ ក្រុម_តំលៃ\n"); return; }
         int 개수 = 실행관리.수(ក្រុម_តំលៃ + 4);

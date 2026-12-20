@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from 사용자통신시험 import መሳሊ_ማሽን, 위치
+from 사용자통신시험 import መሳሊ_ማሽን, ኣቀማምጣ
 
 
 def ምዕራይ_ዋጋ(ማሽን, ሽም, ትሕዝቶ_ዋጋ, ከዝን_ዋጋ=True):
@@ -29,7 +29,7 @@ def ምዕራይ_ዋጋ(ማሽን, ሽም, ትሕዝቶ_ዋጋ, ከዝን_ዋጋ
 
 
 def ፋይል_ኣድራሻ():
-    결과 = subprocess.check_output(['nm', '-n', str(위치 / 'build/kernel.elf')], universal_newlines=True)
+    결과 = subprocess.check_output(['nm', '-n', str(ኣቀማምጣ / 'build/kernel.elf')], universal_newlines=True)
     for መስመር in 결과.splitlines():
         if መስመር.endswith(' ram_files'):
             return int(መስመር.split()[0], 16)
@@ -49,7 +49,7 @@ def 게스트파일(ማሽን, መሰኩዒ_ዋጋ, መጠን, መገዲ):
 
 
 def 실행시험(종류):
-    ማሽን = መሳሊ_ማሽን(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, ማሕበራዊ_ኔትወርክ_ዋጋ=False)
+    ማሽን = መሳሊ_ማሽን(ኣቀማምጣ / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, ማሕበራዊ_ኔትወርክ_ዋጋ=False)
     결과 = {}
     try:
         ማሽን.ትእዛዝ('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
@@ -127,7 +127,7 @@ def 실행시험(종류):
             ማሽን.ትእዛዝ('javac Calc.java', ['javac error:', 'Exit: 1'])
             ማሽን.ትእዛዝ('java Calc 6 guest', ['\r\n720\r\n', 'Exit: 0'])
         # ዝርዝር_ዋጋ 실행은 ተጠቃሚ 힙/프레임을 매번 초기화한다.
-        for 수 in range(12):
+        for ቁጽሪ in range(12):
             ማሽን.ትእዛዝ('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         ማሽን.ትእዛዝ('java Calc nope guest', ['NumberFormatException', 'Exit: 1'])
         ማሽን.ትእዛዝ('java Calc 6', ['ArrayIndexOutOfBoundsException', 'Exit: 1'])
@@ -151,8 +151,8 @@ def 실행시험(종류):
         ማሽን.ትእዛዝ('.save', ['Too much input; original preserved'])
         ማሽን.ትእዛዝ('javac Hello.java', ['Compiled:', 'Exit: 0'])
         ምዕራይ_ዋጋ(ማሽን, 'Full.java', 'public class Full { public static void main(String[] args) {} }')
-        for 수 in range(3):
-            ምዕራይ_ዋጋ(ማሽን, 'f' + str(수), 'occupied')
+        for ቁጽሪ in range(3):
+            ምዕራይ_ዋጋ(ማሽን, 'f' + str(ቁጽሪ), 'occupied')
         ማሽን.ትእዛዝ('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
         ማሽን.ትእዛዝ('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in ማሽን.ምዝጉብ_ሪጋ.decode('utf-8', 'replace')
@@ -177,12 +177,12 @@ def 주코드(ሓበሬታ):
         위치값 += 4
         return ዋጋ
     문자들 = {}
-    for 수 in range(1, 짧()):
+    for ቁጽሪ in range(1, 짧()):
         종류 = ሓበሬታ[위치값]
         위치값 += 1
         if 종류 == 1:
             ንውሓት_ዋጋ = 짧()
-            문자들[수] = ሓበሬታ[위치값:위치값 + ንውሓት_ዋጋ]
+            문자들[ቁጽሪ] = ሓበሬታ[위치값:위치값 + ንውሓት_ዋጋ]
             위치값 += ንውሓት_ዋጋ
         elif 종류 in (7, 8): 위치값 += 2
         elif 종류 in (3, 9, 10, 12): 위치값 += 4
@@ -191,11 +191,11 @@ def 주코드(ሓበሬታ):
     개수 = 짧()
     위치값 += 개수 * 2
     assert 짧() == 0
-    for 수 in range(짧()):
+    for ቁጽሪ in range(짧()):
         짧()
         ሽም = 짧()
         짧()
-        for 수 in range(짧()):
+        for ቁጽሪ in range(짧()):
             ባህሪ_ዋጋ = 짧()
             መጠን = 정()
             if 문자들[ሽም] == b'main' and 문자들[ባህሪ_ዋጋ] == b'Code':
@@ -236,11 +236,11 @@ def 적재시험():
             መገዲ = ሓባሪ_ማህደር_ዋጋ / (ሽም + '.class'); መገዲ.write_bytes(ሓበሬታ)
             ምእታው_ዋጋ.append(ሽም + '.class=' + str(መገዲ))
         ጉጅለ_ዋጋ = ሓባሪ_ማህደር_ዋጋ / 'build/java-files.bin'
-        subprocess.run([sys.executable, str(위치 / 'መሳርሒታት/자바파일묶기.py'), '-o', str(ጉጅለ_ዋጋ)] + ምእታው_ዋጋ, check=True)
-        subprocess.run(['as', '--32', '-o', str(ሓባሪ_ማህደር_ዋጋ / 'user.o'), str(위치 / '부팅/ተጠቃሚ.s')], cwd=str(ሓባሪ_ማህደር_ዋጋ), check=True)
+        subprocess.run([sys.executable, str(ኣቀማምጣ / 'መሳርሒታት/자바파일묶기.py'), '-o', str(ጉጅለ_ዋጋ)] + ምእታው_ዋጋ, check=True)
+        subprocess.run(['as', '--32', '-o', str(ሓባሪ_ማህደር_ዋጋ / 'user.o'), str(ኣቀማምጣ / '부팅/ተጠቃሚ.s')], cwd=str(ሓባሪ_ማህደር_ዋጋ), check=True)
         ፍረ_ዋጋ = ሓባሪ_ማህደር_ዋጋ / 'kernel.elf'
-        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/መጋጠሚ_ኣቀማምጣ.ld'), '-o', str(ፍረ_ዋጋ),
-                        str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(ሓባሪ_ማህደር_ዋጋ / 'user.o'), str(위치 / 'build/apps.o')], check=True)
+        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(ኣቀማምጣ / '부팅/መጋጠሚ_ኣቀማምጣ.ld'), '-o', str(ፍረ_ዋጋ),
+                        str(ኣቀማምጣ / 'build/boot.o'), str(ኣቀማምጣ / 'build/java.o'), str(ሓባሪ_ማህደር_ዋጋ / 'user.o'), str(ኣቀማምጣ / 'build/apps.o')], check=True)
         ማሽን = መሳሊ_ማሽን(ፍረ_ዋጋ, ማሕበራዊ_ኔትወርክ_ዋጋ=False)
         try:
             ማሽን.ትእዛዝ('java Imported guest', ['from OpenJDK: 12', '\r\nu\r\n', '한글', 'Exit: 0'])
@@ -261,4 +261,4 @@ if __name__ == '__main__':
     인수 = 해석.parse_args()
     결과 = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
     결과['import'] = 적재시험()
-    (위치 / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')
+    (ኣቀማምጣ / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')

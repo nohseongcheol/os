@@ -22,10 +22,10 @@ def Ṣẹ̀dá_Ìjìnnà(기준, 번역기, Ìpamọ_ọlọ́jọ́pípẹ́_i
     인수 = Àwọn_ààtò + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', 기준 / 'Ìjìnnà_iye', '-I', 출력, '-I', Tóláàbò_ṣẹ́ẹ̀lì,
                     '-I', ọ̀rọ̀_aṣínà_iye / 'inc', '-I', ọ̀rọ̀_aṣínà_iye / 'src', '-isystem', '/usr/include/newlib']
-    def 묶기(Orúkọ, ọ̀nà_Àtòkọ, 접두):
+    def 묶기(Orúkọ, ọ̀nà_Àtòkọ, afomọ_ibẹrẹ):
         목적들 = []
         for ọ̀nà in ọ̀nà_Àtòkọ:
-            èbúté_iye = 출력 / (접두 + ọ̀nà.stem + '.o')
+            èbúté_iye = 출력 / (afomọ_ibẹrẹ + ọ̀nà.stem + '.o')
             ṣiṣẹ́_àṣẹ([번역기] + 인수 + ['-c', ọ̀nà, '-o', èbúté_iye])
             목적들.append(èbúté_iye)
         with tempfile.TemporaryDirectory(dir=str(출력)) as 임시:

@@ -28,3 +28,7 @@ void dessinTerminerCarteMatérielle(void){finDessinJava();}
 uintptr_t pixelCarteMatérielle(uintptr_t positionHorizontal,uintptr_t positionVertical,uintptr_t valeurCouleur){return (unsigned)pixelDessinJava((int)positionHorizontal,(int)positionVertical,(int)valeurCouleur);}
 void remplirRectangleCarteMatérielle(int positionHorizontal,int positionVertical,int étendueLargeur,int longueur,uint32_t valeurCouleur){rectangleDessinJava(positionHorizontal,positionVertical,étendueLargeur,longueur,(int)valeurCouleur);}
 void pointeurCarteMatérielle(int positionHorizontal,int positionVertical,unsigned valeurForme){pointeurDessinJava(positionHorizontal,positionVertical,(int)valeurForme);}
+
+extern __typeof__(lireTamponImageCarteMatérielle) board_framebuffer_read __attribute__((alias("lireTamponImageCarteMatérielle")));
+extern __typeof__(pixelCarteMatérielle) board_pixel __attribute__((alias("pixelCarteMatérielle")));
+extern __typeof__(écrireTamponImageCarteMatérielle) board_framebuffer_write __attribute__((alias("écrireTamponImageCarteMatérielle")));

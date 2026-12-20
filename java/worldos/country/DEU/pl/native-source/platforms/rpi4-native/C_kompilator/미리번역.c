@@ -124,7 +124,7 @@ static void kompilować_metoda(unsigned WYSZUKAJ_INDEKS){
         else if(zabieg_WARTOŚĆ==108||zabieg_WARTOŚĆ==112)내보내기("q=Q();r=Q();P((unsigned)jdivide((int)r,(int)q,%d));",zabieg_WARTOŚĆ==112);
         else if(zabieg_WARTOŚĆ==116)내보내기("P(0U-(unsigned)Q());");
         else if(zabieg_WARTOŚĆ==122)내보내기("q=Q();r=Q();P((unsigned)((int)r>>((unsigned)q&31)));");
-        else if(zabieg_WARTOŚĆ==132){unsigned 순번=bajt_dane();int 차이=(int8_t)bajt_dane();if(순번>=grupa_zmienić_rozmiar->지역변수들)systemy_informacyjne_nieważny=1;내보내기("v[%u]=(unsigned)v[%u]+%uU;",순번,순번,(unsigned)차이);}
+        else if(zabieg_WARTOŚĆ==132){unsigned 순번=bajt_dane();int różnica=(int8_t)bajt_dane();if(순번>=grupa_zmienić_rozmiar->지역변수들)systemy_informacyjne_nieważny=1;내보내기("v[%u]=(unsigned)v[%u]+%uU;",순번,순번,(unsigned)różnica);}
         else if(zabieg_WARTOŚĆ>=145&&zabieg_WARTOŚĆ<=147)내보내기("P((unsigned)(%s)Q());",zabieg_WARTOŚĆ==145?"signed char":zabieg_WARTOŚĆ==146?"unsigned short":"short");
         else if(zabieg_WARTOŚĆ>=153&&zabieg_WARTOŚĆ<=166){int wartość_docelowa=(int)polecenie_stanowisko+(int16_t)절반값();const char*Porównanie_WARTOŚĆ[]={"==","!=","<",">=",">","<="};if(wartość_docelowa<0||wartość_docelowa>=(int)grupa_zmienić_rozmiar->Rozmiar){systemy_informacyjne_nieważny=1;break;}if(zabieg_WARTOŚĆ<159)내보내기("if((int)Q()%s0)goto L%d;",Porównanie_WARTOŚĆ[zabieg_WARTOŚĆ-153],wartość_docelowa);else if(zabieg_WARTOŚĆ<165)내보내기("q=Q();r=Q();if((int)r%s(int)q)goto L%d;",Porównanie_WARTOŚĆ[zabieg_WARTOŚĆ-159],wartość_docelowa);else 내보내기("q=Q();r=Q();if(r%sq)goto L%d;",zabieg_WARTOŚĆ==165?"==":"!=",wartość_docelowa);}
         else if(zabieg_WARTOŚĆ==167){int wartość_docelowa=(int)polecenie_stanowisko+(int16_t)절반값();if(wartość_docelowa<0||wartość_docelowa>=(int)grupa_zmienić_rozmiar->Rozmiar)systemy_informacyjne_nieważny=1;내보내기("goto L%d;",wartość_docelowa);}
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Nazwa){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",punkt_wejścia);
     return systemy_informacyjne_nieważny?0:tekst;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

@@ -11,8 +11,8 @@ from 자바시험 import breyta_VALUE, gestur_skrá
 def keyra_skipun():
     NIÐURSTAÐA = {}
     Uppruni = (Staðsetning.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
-    for 종류 in ('elf', 'iso'):
-        vél = sýndar_vél(Staðsetning / ('build/kernel.' + 종류), 종류, Net_VALUE=False)
+    for stíll in ('elf', 'iso'):
+        vél = sýndar_vél(Staðsetning / ('build/kernel.' + stíll), stíll, Net_VALUE=False)
         try:
             breyta_VALUE(vél, 'FileDemo.java', Uppruni)
             vél.Skipun('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
@@ -38,10 +38,10 @@ public class FileDemo {
             vél.Skipun('javac FileDemo.java', ['Exit: 0'])
             vél.Skipun('java FileDemo', ['FileNotFoundException', 'Exit: 1'])
             vél.Skipun('run hello recovered', ['Exit: 0'])
-            NIÐURSTAÐA[종류] = vél.LOG_lína.decode('utf-8', 'replace')
+            NIÐURSTAÐA[stíll] = vél.LOG_lína.decode('utf-8', 'replace')
         finally:
             vél.Loka()
-        print('PASS:', 종류, '게스트 Java Skrá skapa/이어쓰기/bæti_VALUE/EOF/upplýsingatækni_lokað/bilun_VALUE/OpenJDK 교차 keyra_skipun', flush=True)
+        print('PASS:', stíll, '게스트 Java Skrá skapa/이어쓰기/bæti_VALUE/EOF/upplýsingatækni_lokað/bilun_VALUE/OpenJDK 교차 keyra_skipun', flush=True)
     (Staðsetning / 'build/자바파일시험.json').write_text(json.dumps(NIÐURSTAÐA, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':

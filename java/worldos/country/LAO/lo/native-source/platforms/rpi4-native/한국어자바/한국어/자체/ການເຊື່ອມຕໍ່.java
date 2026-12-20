@@ -11,7 +11,7 @@ public final class ການເຊື່ອມຕໍ່ {
         } catch (java.io.IOException ຂໍ້ຜິດພາດ) { throw 예외변환.ໄອ_ໂອ(ຂໍ້ຜິດພາດ); }
         catch (RuntimeException ຂໍ້ຜິດພາດ) { throw 예외변환.ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ(ຂໍ້ຜິດພາດ); }
     }
-    public 입력흐름 입력() throws ໄອ_ໂອ_ຂໍ້ຍົກເວັ້ນ {
+    public 입력흐름 ຂາເຂົ້າ() throws ໄອ_ໂອ_ຂໍ້ຍົກເວັ້ນ {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException ຂໍ້ຜິດພາດ) { throw 예외변환.ໄອ_ໂອ(ຂໍ້ຜິດພາດ); }
         catch (RuntimeException ຂໍ້ຜິດພາດ) { throw 예외변환.ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ(ຂໍ້ຜິດພາດ); }
@@ -21,8 +21,8 @@ public final class ການເຊື່ອມຕໍ່ {
         } catch (java.io.IOException ຂໍ້ຜິດພາດ) { throw 예외변환.ໄອ_ໂອ(ຂໍ້ຜິດພາດ); }
         catch (RuntimeException ຂໍ້ຜິດພາດ) { throw 예외변환.ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ(ຂໍ້ຜິດພາດ); }
     }
-    public void 대기시간(int 밀리초) throws ໄອ_ໂອ_ຂໍ້ຍົກເວັ້ນ {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void 대기시간(int ມິນລີວິນາທີ) throws ໄອ_ໂອ_ຂໍ້ຍົກເວັ້ນ {
+        try { 표준연결.setSoTimeout(ມິນລີວິນາທີ);
         } catch (java.io.IOException ຂໍ້ຜິດພາດ) { throw 예외변환.ໄອ_ໂອ(ຂໍ້ຜິດພາດ); }
         catch (RuntimeException ຂໍ້ຜິດພາດ) { throw 예외변환.ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ(ຂໍ້ຜິດພາດ); }
     }

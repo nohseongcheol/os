@@ -60,9 +60,9 @@ public final class 배정기 {
                 continue;
             }
             if (후보.상태() == 과정상태.종료) {
-                int 결과 = (후보.종료값() & 0xff) << 8;
+                int boađus = (후보.종료값() & 0xff) << 8;
                 과정들.remove(Integer.valueOf(후보.식별자()));
-                return 결과;
+                return boađus;
             }
             return 기다리지않음 ? 0 : -11;
         }

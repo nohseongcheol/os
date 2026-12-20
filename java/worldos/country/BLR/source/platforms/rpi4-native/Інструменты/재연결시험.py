@@ -15,7 +15,7 @@ from выканаць_каманда import 기준, Загад
 def Выканаць():
     аналізатар_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     аналізатар_48ee4b1b.add_argument('--sdk', type=Path, default=기준.parent / 'rpi4/build/rootfs')
-    인수 = аналізатар_48ee4b1b.parse_args()
+    Аргументы = аналізатар_48ee4b1b.parse_args()
     Выхад = 기준 / 'build/verification/cosl-relink'
     Выхад.mkdir(parents=True, exist_ok=True)
     справаздача_значэнне = {'passed': False, 'physical_board_tested': False, 'checks': [],
@@ -41,7 +41,7 @@ def Выканаць():
             Пазіцыя = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
             assert асноўны_тэкст.count(Пазіцыя) == 1
             번역기.write_text(асноўны_тэкст.replace(Пазіцыя, Пазіцыя + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
-            재연결('modified-tinycc.log', ['--tinycc', '--sdk', str(인수.sdk.resolve()),
+            재연결('modified-tinycc.log', ['--tinycc', '--sdk', str(Аргументы.sdk.resolve()),
                                          '--libassh-archive', 'build/relinked/libassh.a'])
             выява_значэнне = КРЫНІЦА / 'build/relinked/kernel8.img'
             справаздача_значэнне['modified_kernel_sha256'] = hashlib.sha256(выява_значэнне.read_bytes()).hexdigest()
@@ -76,10 +76,10 @@ def Выканаць():
                 for 자리 in range(0, len(시험), 64):
                     адправіць(시험[자리:자리+64].hex(), b'hex> ')
                 assert b'LOADED' in адправіць('.')
-                결과 = адправіць('cc /relink.c -o /relink')
-                assert b'Compiled native ARM64 ELF' in 결과, 결과
-                결과 = адправіць('run /relink')
-                assert b'LGPL_RELINKED_TINYCC_2026' in 결과 and b'exit 0' in 결과, 결과
+                рэзультат = адправіць('cc /relink.c -o /relink')
+                assert b'Compiled native ARM64 ELF' in рэзультат, рэзультат
+                рэзультат = адправіць('run /relink')
+                assert b'LGPL_RELINKED_TINYCC_2026' in рэзультат and b'exit 0' in рэзультат, рэзультат
                 справаздача_значэнне['checks'].append('Booted modified kernel; guest cc compiled source requiring new macro; resulting ELF executed')
             finally:
                 вылучанае_значэнне.close()

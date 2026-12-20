@@ -6,10 +6,10 @@ final class CONVERT_výnimka {
     private CONVERT_výnimka() {}
     public static vstup_a_výstup_výnimka vstup_a_výstup(java.io.IOException chyba) {
         if (chyba instanceof vstup_a_výstup_výnimka) return (vstup_a_výstup_výnimka)chyba;
-        if (chyba instanceof java.net.SocketTimeoutException) return new počkaj_TIMEOUT_výnimka("통신 대기시간을 넘었습니다.");
-        if (chyba instanceof java.net.UnknownHostException) return new adresa_LOOKUP_výnimka("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
-        if (chyba instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 COLUMN_VALUE 수 없습니다.");
-        if (chyba instanceof java.net.SocketException) return new 통신예외("통신 Pripojiť 작업 zlyhanie_VALUE: " + chyba.getMessage());
+        if (chyba instanceof java.net.SocketTimeoutException) return new počkaj_TIMEOUT_výnimka("Komunikácia 대기시간을 넘었습니다.");
+        if (chyba instanceof java.net.UnknownHostException) return new adresa_LOOKUP_výnimka("주소를 확인할 číslo 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
+        if (chyba instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 COLUMN_VALUE číslo 없습니다.");
+        if (chyba instanceof java.net.SocketException) return new 통신예외("Komunikácia Pripojiť 작업 zlyhanie_VALUE: " + chyba.getMessage());
         return new vstup_a_výstup_výnimka("vstup_a_výstup 작업 zlyhanie_VALUE: " + chyba.getMessage());
     }
     public static RuntimeException Vykonať_príkaz(RuntimeException chyba) {

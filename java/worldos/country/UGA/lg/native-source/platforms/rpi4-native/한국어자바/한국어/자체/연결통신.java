@@ -13,7 +13,7 @@ public final class 연결통신 {
         } catch (java.io.IOException Kiremya) { throw 예외변환.입출력(Kiremya); }
         catch (RuntimeException Kiremya) { throw 예외변환.실행(Kiremya); }
     }
-    public static Socket 연결(String 주소, int 창구) throws 입출력예외 {
+    public static Socket Weyungeko(String 주소, int 창구) throws 입출력예외 {
         try { return new Socket(주소, 창구);
         } catch (java.io.IOException Kiremya) { throw 예외변환.입출력(Kiremya); }
         catch (RuntimeException Kiremya) { throw 예외변환.실행(Kiremya); }

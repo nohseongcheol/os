@@ -38,5 +38,457 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Nastôwë",
+      "도구": "Nôrzãdza",
+      "취소": "Anulëje",
+      "파일명": "Miono_lopka",
+      "값": "Wôrtnota",
+      "글쇠판": "kluczplata",
+      "둘": "dwa",
+      "사각형": "prostonórt",
+      "암호": "Parola",
+      "언어": "jãzëk",
+      "오른쪽": "prawi",
+      "왼쪽": "lewi",
+      "이름": "miono",
+      "체계": "òperacjowô_systema",
+      "하나": "jeden",
+      "계층": "szëchta",
+      "그림": "céchùnk",
+      "기계": "maszina",
+      "나라": "strona",
+      "넷째": "czwiôrti",
+      "다섯째": "piąti",
+      "단계": "bina",
+      "단어": "słowò",
+      "둘째": "drëdżi",
+      "색": "farwa",
+      "셋째": "trzecy",
+      "수": "lëczba",
+      "시간": "czas",
+      "위치": "flach",
+      "첫째": "piérwi",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_słowò",
+      "test_언어": "test_jãzëk"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Wôrtnota",
+      "mw/redirect-value"
+    ],
+    "계층": [
+      "szëchta",
+      "wikt-native/Kashubian",
+      {
+        "entry_language": "Kashubian",
+        "form": "Schicht",
+        "language": "de",
+        "relation": "borrowed"
+      }
+    ],
+    "그림": [
+      "céchùnk",
+      "wikt-native/Kashubian",
+      {
+        "entry_language": "Kashubian",
+        "form": "Zeichnung",
+        "language": "de",
+        "relation": "borrowed"
+      }
+    ],
+    "글쇠판": [
+      "kluczplata",
+      "wd/Q250"
+    ],
+    "기계": [
+      "maszina",
+      "wikt-native/Kashubian",
+      {
+        "entry_language": "Kashubian",
+        "form": "Maschine",
+        "language": "de",
+        "relation": "borrowed"
+      }
+    ],
+    "나라": [
+      "strona",
+      "wikt-native/Kashubian",
+      {
+        "entry_language": "Kashubian",
+        "form": "*stornà",
+        "language": "sla-pro",
+        "relation": "inherited"
+      }
+    ],
+    "넷째": [
+      "czwiôrti",
+      "wikt-native/Kashubian",
+      {
+        "entry_language": "Kashubian",
+        "form": "*četvьrtъ",
+        "language": "sla-pro",
+        "relation": "inherited"
+      }
+    ],
+    "다섯째": [
+      "piąti",
+      "wikt-native/Kashubian",
+      {
+        "entry_language": "Kashubian",
+        "form": "*pętъ",
+        "language": "sla-pro",
+        "relation": "inherited"
+      }
+    ],
+    "단계": [
+      "bina",
+      "wikt-native/Kashubian",
+      {
+        "entry_language": "Kashubian",
+        "form": "Bühne",
+        "language": "de",
+        "relation": "borrowed"
+      }
+    ],
+    "단어": [
+      "słowò",
+      "plm/27961480/csb-000",
+      {
+        "entry_language_code": "csb",
+        "form": "*slȍvo",
+        "language": "sla-pro",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "Nôrzãdza",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "dwa",
+      "wikt/two",
+      {
+        "entry_language": "Kashubian",
+        "form": "*dъva",
+        "language": "sla-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "drëdżi",
+      "wikt-native/Kashubian",
+      {
+        "entry_language": "Kashubian",
+        "form": "*drȗgъ",
+        "language": "sla-pro",
+        "relation": "inherited"
+      }
+    ],
+    "사각형": [
+      "prostonórt",
+      "wikt/rectangle"
+    ],
+    "색": [
+      "farwa",
+      "wikt-native/Kashubian",
+      {
+        "entry_language": "Kashubian",
+        "form": "Farwe",
+        "language": "nds-de",
+        "relation": "borrowed"
+      }
+    ],
+    "셋째": [
+      "trzecy",
+      "wikt-native/Kashubian",
+      {
+        "entry_language": "Kashubian",
+        "form": "*tretь",
+        "language": "sla-pro",
+        "relation": "inherited"
+      }
+    ],
+    "수": [
+      "lëczba",
+      "plm/37301377/csb-000",
+      {
+        "entry_language_code": "csb",
+        "form": "*ličьba",
+        "language": "sla-pro",
+        "relation": "inherited"
+      }
+    ],
+    "시간": [
+      "czas",
+      "plm/28378714/csb-000",
+      {
+        "entry_language_code": "csb",
+        "form": "*čàsъ",
+        "language": "sla-pro",
+        "relation": "inherited"
+      }
+    ],
+    "암호": [
+      "Parola",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "jãzëk",
+      "wd/Q34770",
+      {
+        "entry_language_code": "csb",
+        "form": "*ęzỳkъ",
+        "language": "sla-pro",
+        "relation": "inherited"
+      }
+    ],
+    "오른쪽": [
+      "prawi",
+      "panlex/207/csb-000/199",
+      {
+        "entry_language_code": "csb",
+        "form": "*pràvъ",
+        "language": "sla-pro",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "lewi",
+      "wikt/left",
+      {
+        "entry_language_code": "csb",
+        "form": "*lě̑vъ",
+        "language": "sla-pro",
+        "relation": "inherited"
+      }
+    ],
+    "위치": [
+      "flach",
+      "wikt-native/Kashubian",
+      {
+        "entry_language": "Kashubian",
+        "form": "Fleck",
+        "language": "de",
+        "relation": "borrowed"
+      }
+    ],
+    "이름": [
+      "miono",
+      "wikt/name",
+      {
+        "entry_language": "Kashubian",
+        "form": "*jьměno",
+        "language": "sla-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "piérwi",
+      "wikt-native/Kashubian",
+      {
+        "entry_language": "Kashubian",
+        "form": "*pь̀rvъ",
+        "language": "sla-pro",
+        "relation": "inherited"
+      }
+    ],
+    "체계": [
+      "òperacjowô systema",
+      "wikt/operating system"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "jeden",
+      "wikt/one",
+      {
+        "entry_language": "Kashubian",
+        "form": "*edìnъ",
+        "language": "sla-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Kashubian/szëchta": {
+      "url": "https://en.wiktionary.org/wiki/sz%C3%ABchta#Kashubian",
+      "language": "csb"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Kashubian/céchùnk": {
+      "url": "https://en.wiktionary.org/wiki/c%C3%A9ch%C3%B9nk#Kashubian",
+      "language": "csb"
+    },
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "wikt-native/Kashubian/maszina": {
+      "url": "https://en.wiktionary.org/wiki/maszina#Kashubian",
+      "language": "csb"
+    },
+    "wikt-native/Kashubian/strona": {
+      "url": "https://en.wiktionary.org/wiki/strona#Kashubian",
+      "language": "csb"
+    },
+    "wikt-native/Kashubian/czwiôrti": {
+      "url": "https://en.wiktionary.org/wiki/czwi%C3%B4rti#Kashubian",
+      "language": "csb"
+    },
+    "wikt-native/Kashubian/piąti": {
+      "url": "https://en.wiktionary.org/wiki/pi%C4%85ti#Kashubian",
+      "language": "csb"
+    },
+    "wikt-native/Kashubian/bina": {
+      "url": "https://en.wiktionary.org/wiki/bina#Kashubian",
+      "language": "csb"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Kashubian/drëdżi": {
+      "url": "https://en.wiktionary.org/wiki/dr%C3%ABd%C5%BCi#Kashubian",
+      "language": "csb"
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wikt-native/Kashubian/farwa": {
+      "url": "https://en.wiktionary.org/wiki/farwa#Kashubian",
+      "language": "csb"
+    },
+    "wikt-native/Kashubian/trzecy": {
+      "url": "https://en.wiktionary.org/wiki/trzecy#Kashubian",
+      "language": "csb"
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt-native/Kashubian/flach": {
+      "url": "https://en.wiktionary.org/wiki/flach#Kashubian",
+      "language": "csb"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Kashubian/piérwi": {
+      "url": "https://en.wiktionary.org/wiki/pi%C3%A9rwi#Kashubian",
+      "language": "csb"
+    },
+    "wikt/operating system": {
+      "url": "https://en.wiktionary.org/wiki/operating%20system#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_słowò",
+      "subject_role": "단어",
+      "attestation": [
+        "słowò",
+        "plm/27961480/csb-000",
+        {
+          "entry_language_code": "csb",
+          "form": "*slȍvo",
+          "language": "sla-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_jãzëk",
+      "subject_role": "언어",
+      "attestation": [
+        "jãzëk",
+        "wd/Q34770",
+        {
+          "entry_language_code": "csb",
+          "form": "*ęzỳkъ",
+          "language": "sla-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

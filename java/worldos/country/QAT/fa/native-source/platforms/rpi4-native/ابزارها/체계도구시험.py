@@ -22,10 +22,10 @@ def اجرا_2():
     مفسر_48ee4b1b=argparse.ArgumentParser();مفسر_48ee4b1b.add_argument('--edition',type=Path);مفسر_48ee4b1b.add_argument('--output',type=Path);مفسر_48ee4b1b.add_argument('--poweroff-only',action='store_true');نشانوندها=مفسر_48ee4b1b.parse_args()
     نمایش_دادن_جذر=Path(__file__).resolve().parents[1];تنظیمات={};نام_جدول={}
     if نشانوندها.edition:
-        나라=نشانوندها.edition.resolve();تنظیمات=json.loads((나라/'native.json').read_text());نام_جدول=تنظیمات['identifiers'];نمایش_دادن_جذر=나라/تنظیمات['source']/تنظیمات['native']
+        خطه=نشانوندها.edition.resolve();تنظیمات=json.loads((خطه/'native.json').read_text());نام_جدول=تنظیمات['identifiers'];نمایش_دادن_جذر=خطه/تنظیمات['source']/تنظیمات['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        میزبان=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(خطه/'native-edition.py'),'check'])
+        میزبان=خطه/'host/qemu'
         if میزبان.is_file():os.environ['QEMU_AARCH64']=str(میزبان)
     ابزارها=نمایش_دادن_جذر/Path(تنظیمات.get('runner','ابزارها/اجرا_فرمان.py')).parent
     sys.path.insert(0,str(ابزارها))

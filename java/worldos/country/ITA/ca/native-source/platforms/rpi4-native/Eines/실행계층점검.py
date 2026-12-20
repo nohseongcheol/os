@@ -25,15 +25,15 @@ def Executa_2():
           'network_scope': 'QEMU guest <-> independent host TCP/UDP peers; not a public Internet or remote LAN test'}
     font_Fitxers = {
         'permís_xec': '''public class permís_xec {
- public static void main(String[] 인수) {
+ public static void main(String[] argument) {
   System.out.println("EL0_PROBE_READY");
   int 수 = 0; while (true) { 수++; }
  }
 }''',
         'xarxa_xec': '''import java.net.*;
 public class xarxa_xec {
- public static void main(String[] 인수) throws Exception {
-  Socket Connecta = new Socket("10.0.2.2", Integer.parseInt(인수[0]));
+ public static void main(String[] argument) throws Exception {
+  Socket Connecta = new Socket("10.0.2.2", Integer.parseInt(argument[0]));
   Connecta.setSoTimeout(3000);
   byte[] SMS = "TCP 한글\\n".getBytes("UTF-8");
   Connecta.getOutputStream().write(SMS);
@@ -42,7 +42,7 @@ public class xarxa_xec {
   Connecta.close();
   DatagramSocket extrem = new DatagramSocket(); extrem.setSoTimeout(3000);
   SMS = "UDP 한글".getBytes("UTF-8");
-  extrem.send(new DatagramPacket(SMS, SMS.length, InetAddress.getByName("10.0.2.2"), Integer.parseInt(인수[1])));
+  extrem.send(new DatagramPacket(SMS, SMS.length, InetAddress.getByName("10.0.2.2"), Integer.parseInt(argument[1])));
   byte[] resposta = new byte[64]; DatagramPacket 전문 = new DatagramPacket(resposta, resposta.length);
   extrem.receive(전문);
   if (전문.getLength() != SMS.length) throw new RuntimeException("UDP length");
@@ -53,7 +53,7 @@ public class xarxa_xec {
 }''',
         'rebre_xec': '''import java.net.*;
 public class rebre_xec {
- public static void main(String[] 인수) throws Exception {
+ public static void main(String[] argument) throws Exception {
   ServerSocket servidor_VALOR = new ServerSocket(9300); servidor_VALOR.setSoTimeout(5000);
   DatagramSocket extrem = new DatagramSocket(9301); extrem.setSoTimeout(5000);
   System.out.println("INBOUND_READY");
@@ -87,8 +87,8 @@ public class rebre_xec {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             TRIA_element = selectors.DefaultSelector()
             TRIA_element.register(Procés_VALOR.stdout, selectors.EVENT_READ)
-            def rebre(mostrar_VALOR=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def rebre(mostrar_VALOR=b'jkoros-native> ', 처음=0, Límit=60):
+                끝 = time.monotonic() + Límit
                 while mostrar_VALOR not in LOG_fila[처음:]:
                     if time.monotonic() > 끝 or Procés_VALOR.poll() is not None:
                         raise AssertionError('Missing ' + repr(mostrar_VALOR) + '\n' + LOG_fila[처음:].decode('utf-8', 'replace'))
@@ -111,10 +111,10 @@ public class rebre_xec {
                 control_VALOR.connect(str(control_camí))
                 flux_VALOR = control_VALOR.makefile('rwb')
                 json.loads(flux_VALOR.readline())
-                def sol_licitud(instrucció_VALOR_4c26ea1b, 인수=None):
+                def sol_licitud(instrucció_VALOR_4c26ea1b, argument=None):
                     dades = {'execute': instrucció_VALOR_4c26ea1b}
-                    if 인수 is not None:
-                        dades['arguments'] = 인수
+                    if argument is not None:
+                        dades['arguments'] = argument
                     flux_VALOR.write((json.dumps(dades) + '\n').encode())
                     flux_VALOR.flush()
                     while True:
@@ -184,7 +184,7 @@ public class rebre_xec {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOG_fila)
                 enviar('java ExempleFinestra\n'.encode())
-                rebre('GUI 예제 Prepara: ExempleFinestra\r\n'.encode(), 처음)
+                rebre('GUI exemple Prepara: ExempleFinestra\r\n'.encode(), 처음)
                 처음 = len(LOG_fila)
                 enviar(bytes([30, 2, 1, 0, 0, 0, 0]))
                 rebre(처음=처음)

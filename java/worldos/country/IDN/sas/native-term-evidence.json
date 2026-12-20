@@ -38,5 +38,103 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오른쪽": "kawan",
+      "왼쪽": "kiri",
+      "이름": "aran",
+      "둘": "dua",
+      "하나": "sekeq",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "둘": [
+      "dua",
+      "number-tables/sasak.htm",
+      {
+        "etymon_id": "30558",
+        "form": "*duSa",
+        "language": "PAN",
+        "reference": "https://github.com/lexibank/acd/blob/16085f25f14b43878d3d84d484ee1092f9e40335/cldf/cognatesets.csv",
+        "relation": "cognate in reconstructed set"
+      }
+    ],
+    "오른쪽": [
+      "kawan",
+      "panlex/207/sas-000/199"
+    ],
+    "왼쪽": [
+      "kiri",
+      "panlex/207/sas-000/200"
+    ],
+    "이름": [
+      "aran",
+      "panlex/207/sas-000/207",
+      {
+        "etymon_id": "24787",
+        "form": "*ajan",
+        "language": "PMP",
+        "reference": "https://github.com/lexibank/acd/blob/16085f25f14b43878d3d84d484ee1092f9e40335/cldf/cognatesets.csv",
+        "relation": "cognate in reconstructed set"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "sekeq",
+      "number-tables/sasak.htm"
+    ]
+  },
+  "dictionary_sources": {
+    "number-tables/sasak.htm": {
+      "language": "Sasak",
+      "sha256": "72d92733c09077e3178d2ce4895ea67f2132bd58c80d6f084c254f23bf8fa0c3",
+      "url": "https://www.omniglot.com/language/numbers/sasak.htm"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
   }
 }

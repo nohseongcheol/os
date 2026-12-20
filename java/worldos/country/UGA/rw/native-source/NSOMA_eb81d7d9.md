@@ -4,7 +4,7 @@
 
 자체 ARM64 판의 `ipconfig`/`ip`, `ping`, `ps`/`top`, `free`/`df`, `poweroff`와 Ikinyarwanda 명령은 [네트워크·sisitemu_ngengamikorere_agaciro Icyo_wifuza NSOMA_eb81d7d9](platforms/rpi4-native/네트워크와체계명령.md)를 참고한다. 새 커널을 부팅한 Ikibanza_agaciro `help system`으로 볼 수 있다.
 
-Raspberry Pi 4 **자체 Java ARM64 intima_agaciro**은 [자체 Pi4 NSOMA_eb81d7d9](platforms/rpi4-native/NSOMA_eb81d7d9.md)에 있다. Linux 없이 부팅하며 GUI 터미널·vi, 자체 JVM의 Swing 일부 API, TCP/UDP·FTP, 게스트 TinyCC·MicroPython, C/C++의 posix-kor 호출을 제공한다. [Ikinyarwanda Java 통신·예외 API](platforms/rpi4-native/한국어자바/NSOMA_eb81d7d9.md)와 [Ikinyarwanda inkomoko_igiti 명명](platforms/rpi4-native/명명/NSOMA_eb81d7d9.md)을 지원한다. [자체 SSH·VNC 및 GENET 드라이버](platforms/rpi4-native/외부접속안내.md)를 포함하며, 네트워크는 QEMU의 UART SLIP 경로로 검증했다. nyakuri_amakurushingiro Pi 4 GENET 동작은 미검증이고, USB 입력·영속 저장과 전체 OpenJDK·Swing은 아직 Ubufasha_agaciro kiripu 밖이다.
+Raspberry Pi 4 **자체 Java ARM64 intima_agaciro**은 [자체 Pi4 NSOMA_eb81d7d9](platforms/rpi4-native/NSOMA_eb81d7d9.md)에 있다. Linux 없이 부팅하며 GUI 터미널·vi, 자체 JVM의 Swing 일부 API, TCP/UDP·FTP, 게스트 TinyCC·MicroPython, C/C++의 posix-kor 호출을 제공한다. [Ikinyarwanda Java Itumanaho·예외 API](platforms/rpi4-native/한국어자바/NSOMA_eb81d7d9.md)와 [Ikinyarwanda inkomoko_igiti 명명](platforms/rpi4-native/명명/NSOMA_eb81d7d9.md)을 지원한다. [자체 SSH·VNC 및 GENET 드라이버](platforms/rpi4-native/외부접속안내.md)를 포함하며, 네트워크는 QEMU의 UART SLIP 경로로 검증했다. nyakuri_amakurushingiro Pi 4 GENET 동작은 미검증이고, USB Iyinjiza·영속 저장과 전체 OpenJDK·Swing은 아직 Ubufasha_agaciro kiripu 밖이다.
 
 Raspberry Pi 4용 Linux·OpenJDK 실행판과 ukoresha 환경 kwimura_agaciro 기능은 [라즈베리파이 실행판](platforms/rpi4/README.md)에 있다. nyakuri_amakurushingiro ARM64 JDK/JRE와 시스템·ukoresha gusohora_ishusho gusohora_sisitemu 경로를 제공한다. 기존 자체 x86 커널과는 별도 gukora_ibwiriza 기반이다. 일반 Java `.class`/JAR의 gukora_ibwiriza Idosiye 생성은 [OpenJDK gukora_ibwiriza Idosiye](compiler/OpenJDK-실행파일.md), Ikinyarwanda API는 [Ikinyarwanda Java isomero](한국어자바/NSOMA_eb81d7d9.md)를 참고한다.
 
@@ -12,14 +12,14 @@ Raspberry Pi 4용 Linux·OpenJDK 실행판과 ukoresha 환경 kwimura_agaciro �
 
 ## 현재 구현
 
-아래 목록은 기존 `umurage_inkomoko/`의 JVM 관리 커널에 대한 것이다. nyakuri_amakurushingiro 네이티브 커널의 범위는 `os/NSOMA_eb81d7d9.md`에서 별도로 설명한다.
+Hasi 목록은 기존 `umurage_inkomoko/`의 JVM 관리 커널에 대한 것이다. nyakuri_amakurushingiro 네이티브 커널의 범위는 `os/NSOMA_eb81d7d9.md`에서 별도로 설명한다.
 
 - gutondeka_agaciro 할당과 해제를 지원하는 기억공간 Umugenzuzi_agaciro
 - aderesi 공간, paji_agaciro Guhuza, kwandika 시 kopi_agaciro(COW)
 - Inzira_agaciro indanga_agaciro, Gutegura 대기열, fork/wait imimerere_agaciro
 - 과정별 Idosiye 서술자, open/read/seek/dup/close
 - ELF32 식별 및 igice_agaciro 검사
-- 키보드·마우스 입력 icyabaye 대기열
+- 키보드·마우스 Iyinjiza icyabaye 대기열
 - 직렬 단말과 네이티브 하드웨어 경계
 - 관리 intima_agaciro 전체 자동 시험
 
@@ -31,21 +31,21 @@ Raspberry Pi 4용 Linux·OpenJDK 실행판과 ukoresha 환경 kwimura_agaciro �
 
 ```sh
 cd /home/user/jkoros
-make                 # 네이티브 계산 예제 + Java intima_agaciro ELF
+make                 # 네이티브 계산 Urugero + Java intima_agaciro ELF
 make iso             # os/build/kernel.iso
-make run             # QEMU 직렬 단말; help 입력 (종료는 Ctrl+A, X)
-make run-gui         # ISO를 QEMU 화면/PS2 키보드로 gukora_ibwiriza
+make run             # QEMU 직렬 단말; help Iyinjiza (종료는 Ctrl+A, X)
+make run-gui         # ISO를 QEMU Ikirahuri/PS2 키보드로 gukora_ibwiriza
 make vbox            # 전용 VirtualBox VM 자동 생성·gukora_ibwiriza (GUI)
 make vbox-status     # VirtualBox imimerere_agaciro·ISO·직렬 kubika_umurongo Inzira gusuzuma
 make test-vbox       # VirtualBox porogaramu_umukozi imimerere_agaciro Inzira_agaciro_icyinjizwa 시험 (nyakuri_amakurushingiro VM guhindura_agaciro_16f64fe4 없음)
-make test            # 컴파일러 시험 + ELF/ISO 부팅 및 Icyo_wifuza 입력 시험
+make test            # 컴파일러 시험 + ELF/ISO 부팅 및 Icyo_wifuza Iyinjiza 시험
 make apps            # 독립 ukoresha ELF porogaramu_f5044b9b gusohora_sisitemu
 make test-network    # ukoresha uburyo_agaciro_a83655ea·UDP 왕복·ububiko_amakurushingiro kurinda_agaciro 시험
 make test-java       # 게스트 javac/JVM + OpenJDK 양방향 교차 gukora_ibwiriza 시험
 make posix-kor       # Ikinyarwanda C 헤더와 nyakuri_amakurushingiro intima_agaciro 호출 isomero
 make test-posix      # Idosiye/UDP/Store_agaciro/Java Idosiye I_O 시험
 make -C os run-store # 전용 Store_agaciro 매체로 QEMU 부팅
-make legacy-test     # 아래 기존 JVM 관리 커널의 47개 시험
+make legacy-test     # Hasi 기존 JVM 관리 커널의 47개 시험
 ```
 
 `compiler/`는 호스트의 `javac`를 문법·형 검사 전단으로 사용하고 자체 바이트코드→x86 변환기로 ELF32 기계어를 만든다. 빌드할 때는 JDK가 필요하지만 생성된 커널과 ELF는 외부 JVM 없이 실행된다. 전체 Java, ikintu_agaciro_2ed200e9 모델, 표준 라이브러리와 기존 관리 intima_agaciro 전체의 AOT 변환은 아직 지원하지 않는다. 자세한 Ubufasha_agaciro 문법과 명령은 [컴파일러 NSOMA_eb81d7d9](compiler/NSOMA_eb81d7d9.md), nyakuri_amakurushingiro 부팅 기능과 한계는 [네이티브 sisitemu_ngengamikorere NSOMA_eb81d7d9](os/NSOMA_eb81d7d9.md)를 참고한다.

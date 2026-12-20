@@ -11,7 +11,7 @@ def BIND_deltaker():
     dele_opp_VERDI.add_argument('files', nargs='+', help='Navn=ELF경로')
     parameter_argument = dele_opp_VERDI.parse_args()
     if len(parameter_argument.files) > 32:
-        dele_opp_VERDI.error('app_f5044b9b 최대 32개')
+        dele_opp_VERDI.error('app_f5044b9b maksimum 32개')
     항목들 = []
     이름들 = set()
     for oppføring_VERDI in parameter_argument.files:

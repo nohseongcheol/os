@@ -22,15 +22,15 @@ public class 한글입력시험 {
                 String 결과 = 입력.getText().trim();
                 try {
                     Files.writeString(Path.of(System.getProperty("user.home"), "한글입력검증.txt"), 결과, StandardCharsets.UTF_8);
-                } catch (Exception 오류) { throw new RuntimeException(오류); }
+                } catch (Exception Рæдыд) { throw new RuntimeException(Рæдыд); }
                 System.out.println("JKOROS_HANGUL_RESULT " + Base64.getEncoder().encodeToString(결과.getBytes(StandardCharsets.UTF_8)));
             });
             판.add(안내, BorderLayout.NORTH); 판.add(입력, BorderLayout.CENTER);
             창.add(판); 창.setSize(850, 230); 창.setLocation(100, 100);
             창.setAlwaysOnTop(true); 창.setVisible(true); 입력.requestFocusInWindow();
             Timer 준비 = new Timer(1000, 사건 -> {
-                Point 위치 = 입력.getLocationOnScreen();
-                System.out.println("JKOROS_HANGUL_READY " + (위치.x + 100) + " " + (위치.y + 30));
+                Point бууат = 입력.getLocationOnScreen();
+                System.out.println("JKOROS_HANGUL_READY " + (бууат.x + 100) + " " + (бууат.y + 30));
             });
             준비.setRepeats(false); 준비.start();
         });

@@ -35,13 +35,13 @@ public final class 실행관리 {
         }
     }
 
-    static int FIND_kiritish(int[] 입력, int Bajarish, int uzunlik_VALUE) {
+    static int FIND_kiritish(int[] Kiritish, int Bajarish, int uzunlik_VALUE) {
         if (uzunlik_VALUE <= 0 || uzunlik_VALUE >= 16) return 0;
         for (int INDEX = 0; INDEX < Guruh_COUNT(); INDEX++) {
             int kiritish_VALUE = qurilma_VALUE.실행묶음() + 8 + INDEX * 24;
             boolean 같음 = qurilma_VALUE.기억읽기(kiritish_VALUE + uzunlik_VALUE) == 0;
             for (int belgi_VALUE = 0; belgi_VALUE < uzunlik_VALUE; belgi_VALUE++)
-                if (입력[Bajarish + belgi_VALUE] != qurilma_VALUE.기억읽기(kiritish_VALUE + belgi_VALUE)) 같음 = false;
+                if (Kiritish[Bajarish + belgi_VALUE] != qurilma_VALUE.기억읽기(kiritish_VALUE + belgi_VALUE)) 같음 = false;
             if (같음) return kiritish_VALUE;
         }
         return 0;
@@ -59,9 +59,9 @@ public final class 실행관리 {
         boolean 실행가능 = false;
         for (int INDEX = 0; INDEX < element_COUNT; INDEX++) {
             int LOOKUP_jadval = Fayl + jadval_holat + INDEX * 32;
-            int 종류 = 수(LOOKUP_jadval);
-            if (종류 == 2 || 종류 == 3) return -8; // 동적 Ulanish/parser_48ee4b1b 미지원
-            if (종류 != 1) continue;
+            int jins = 수(LOOKUP_jadval);
+            if (jins == 2 || jins == 3) return -8; // 동적 Ulanish/parser_48ee4b1b 미지원
+            if (jins != 1) continue;
             int Holati = 수(LOOKUP_jadval + 4), manzil = 수(LOOKUP_jadval + 8), fayl_o_lcham = 수(LOOKUP_jadval + 16), Xotira_o_lcham = 수(LOOKUP_jadval + 20);
             int tenglashtirmoq_VALUE = 수(LOOKUP_jadval + 28);
             if (manzil < Start_foydalanuvchi_ilova || manzil >= rasm_to_xtatmoq_manzil || Xotira_o_lcham < 0 || Xotira_o_lcham > rasm_to_xtatmoq_manzil - manzil
@@ -78,11 +78,11 @@ public final class 실행관리 {
         return 실행가능 ? kiritish_nuqta_VALUE : -8;
     }
 
-    static int bajarmoq_buyruq(int[] 입력, int Bajarish, int uzunlik_VALUE) {
-        while (Bajarish < uzunlik_VALUE && 입력[Bajarish] == ' ') Bajarish++;
+    static int bajarmoq_buyruq(int[] Kiritish, int Bajarish, int uzunlik_VALUE) {
+        while (Bajarish < uzunlik_VALUE && Kiritish[Bajarish] == ' ') Bajarish++;
         int 끝 = Bajarish;
-        while (끝 < uzunlik_VALUE && 입력[끝] != ' ') 끝++;
-        int kiritish_VALUE = FIND_kiritish(입력, Bajarish, 끝 - Bajarish);
+        while (끝 < uzunlik_VALUE && Kiritish[끝] != ' ') 끝++;
+        int kiritish_VALUE = FIND_kiritish(Kiritish, Bajarish, 끝 - Bajarish);
         if (kiritish_VALUE == 0) return -2;
         int Holati = 수(kiritish_VALUE + 16), Hajmi = 수(kiritish_VALUE + 20);
         if (Holati < 8 + Guruh_COUNT() * 24 || Hajmi < 52 || Holati > qurilma_VALUE.실행묶음크기() - Hajmi) return -8;
@@ -100,14 +100,14 @@ public final class 실행관리 {
         dalil_COUNT = 0;
         int Store_VALUE = dalil_Start;
         while (끝 < uzunlik_VALUE) {
-            while (끝 < uzunlik_VALUE && 입력[끝] == ' ') 끝++;
+            while (끝 < uzunlik_VALUE && Kiritish[끝] == ' ') 끝++;
             if (끝 == uzunlik_VALUE) break;
             if (dalil_COUNT == dalil_manzil.length) return -22;
             Bajarish = 끝;
-            while (끝 < uzunlik_VALUE && 입력[끝] != ' ') 끝++;
+            while (끝 < uzunlik_VALUE && Kiritish[끝] != ' ') 끝++;
             dalil_manzil[dalil_COUNT++] = Store_VALUE;
             수쓰기(Store_VALUE, 끝 - Bajarish);
-            for (int belgi_VALUE = Bajarish; belgi_VALUE < 끝; belgi_VALUE++) 수쓰기(Store_VALUE + 4 + (belgi_VALUE - Bajarish) * 4, 입력[belgi_VALUE]);
+            for (int belgi_VALUE = Bajarish; belgi_VALUE < 끝; belgi_VALUE++) 수쓰기(Store_VALUE + 4 + (belgi_VALUE - Bajarish) * 4, Kiritish[belgi_VALUE]);
             Store_VALUE += 4 + (끝 - Bajarish) * 4;
         }
         Tarmoq_Stack.Toza_Jarayon();

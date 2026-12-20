@@ -6,9 +6,9 @@ public final class 사용자 {
     public static native int 파일한바이트쓰기(int 파일서술자, int 바이트);
     public static native int 파일서술자닫기(int 파일서술자);
     public static native int 파일저장확정(int 파일서술자);
-    public static native int 파일읽기(int[] 이름, int[] 자료);
+    public static native int 파일읽기(int[] vy, int[] 자료);
     public static native int 문자쓰기(int 문자);
-    public static native int 파일쓰기(int[] 이름, int[] 자료, int 길이);
+    public static native int 파일쓰기(int[] vy, int[] 자료, int 길이);
     public static native int 쓰기(String 내용);
     public static native int 인수개수();
     public static native String 인수(int 번호);

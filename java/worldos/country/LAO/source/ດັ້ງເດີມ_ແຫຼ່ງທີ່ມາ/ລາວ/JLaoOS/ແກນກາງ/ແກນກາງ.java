@@ -3,7 +3,7 @@ package ລາວ.JLaoOS.ແກນກາງ;
 
 import ລາວ.JLaoOS.기억공간.기억공간관리자;
 import ລາວ.JLaoOS.기억공간.쪽관리자;
-import ລາວ.JLaoOS.입력.입력관리자;
+import ລາວ.JLaoOS.ຂາເຂົ້າ.입력관리자;
 import ລາວ.JLaoOS.작업.ຂະ_ບວນ_ການ_ຄ່າ;
 import ລາວ.JLaoOS.작업.ຕົວກໍານົດການ;
 import ລາວ.JLaoOS.체계호출.체계호출;

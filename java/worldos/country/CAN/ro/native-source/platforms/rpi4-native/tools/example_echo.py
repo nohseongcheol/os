@@ -9,6 +9,6 @@ if __name__ == '__main__':
     program_ecrane_de_lansare.run_module('예제되돌림서버', run_name='__main__', alter_sys=True)
 else:
     구현 = TAKE_VALUE.import_module('예제되돌림서버')
-    mapare_VALUE = {'data': 'date', 'sock': '소켓', 'tcp_port': 'TCP_muta', 'chunk': '조각', 'received': '수신됨', 'self': '자신', 'UDP': 'diagramă_informații_handle_cerere', 'thread': '작업가닥', 'echo': 'ecou_server_intrare', 'TCP': 'handle_conexiune_cerere', 'EchoServers': 'ecou_Servere', 'parser': 'parser', 'server': 'server_VALUE', 'udp_port': 'UDP_muta', 'args': 'argument_ARRAY'}
+    mapare_VALUE = {'data': 'date', 'sock': 'Socket', 'tcp_port': 'TCP_muta', 'chunk': 'crâmpei', 'received': '수신됨', 'self': '자신', 'UDP': 'diagramă_informații_handle_cerere', 'thread': '작업가닥', 'echo': 'ecou_server_intrare', 'TCP': 'handle_conexiune_cerere', 'EchoServers': 'ecou_Servere', 'parser': 'parser', 'server': 'server_VALUE', 'udp_port': 'UDP_muta', 'args': 'argument_ARRAY'}
     for Anteriorul_element, curent_element in mapare_VALUE.items():
         if hasattr(구현, curent_element): globals()[Anteriorul_element] = getattr(구현, curent_element)

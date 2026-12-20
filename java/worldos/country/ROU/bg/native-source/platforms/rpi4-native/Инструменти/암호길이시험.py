@@ -28,8 +28,8 @@ def Стартиране():
             def записване_Настройки(данни):
                 Настройки_Файл.write_text(json.dumps(данни, ensure_ascii=False) + '\n')
                 Настройки_Файл.chmod(0o600)
-            def проверявам_Настройки(обвивка, 화면):
-                записване_Настройки({'user': 'user', 'ssh_password': обвивка, 'vnc_password': 화면})
+            def проверявам_Настройки(обвивка, екран):
+                записване_Настройки({'user': 'user', 'ssh_password': обвивка, 'vnc_password': екран})
                 원본 = Настройки_Файл.read_bytes()
                 Подготвяне(시험터)
                 assert Настройки_Файл.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def Стартиране():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (Настройки_път / 'Профил.h').stat().st_mode & 0o777 == 0o600
-            for обвивка, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for обвивка, екран in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                проверявам_Настройки(обвивка, 화면)
+                проверявам_Настройки(обвивка, екран)
             отчет_стойност['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for променям_стойност, запис_стойност in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,9 +61,9 @@ def Стартиране():
             def изпълнявам_команда(Параметри, регистрирам_запис):
                 subprocess.run(list(map(str, Параметри)), cwd=str(проект_корен), stdout=регистрирам_запис,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for Име, обвивка, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for Име, обвивка, екран in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + Име, flush=True)
-                проверявам_Настройки(обвивка, 화면)
+                проверявам_Настройки(обвивка, екран)
                 РЕЗУЛТАТ = Изход / Име
                 РЕЗУЛТАТ.mkdir(exist_ok=True)
                 with (РЕЗУЛТАТ / 'build.log').open('wb') as регистрирам_запис:

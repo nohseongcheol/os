@@ -11,7 +11,7 @@ public final class সংযোগ {
         } catch (java.io.IOException ত্রুটি) { throw 예외변환.ইনপুট_আউটপুট(ত্রুটি); }
         catch (RuntimeException ত্রুটি) { throw 예외변환.কার্যকর_করুন_আদেশ(ত্রুটি); }
     }
-    public 입력흐름 입력() throws ইনপুট_আউটপুট_ব্যতিক্রম {
+    public 입력흐름 ইনপুট() throws ইনপুট_আউটপুট_ব্যতিক্রম {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException ত্রুটি) { throw 예외변환.ইনপুট_আউটপুট(ত্রুটি); }
         catch (RuntimeException ত্রুটি) { throw 예외변환.কার্যকর_করুন_আদেশ(ত্রুটি); }
@@ -21,8 +21,8 @@ public final class সংযোগ {
         } catch (java.io.IOException ত্রুটি) { throw 예외변환.ইনপুট_আউটপুট(ত্রুটি); }
         catch (RuntimeException ত্রুটি) { throw 예외변환.কার্যকর_করুন_আদেশ(ত্রুটি); }
     }
-    public void টাইমআউট(int 밀리초) throws ইনপুট_আউটপুট_ব্যতিক্রম {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void টাইমআউট(int মিলিসেকেন্ড) throws ইনপুট_আউটপুট_ব্যতিক্রম {
+        try { 표준연결.setSoTimeout(মিলিসেকেন্ড);
         } catch (java.io.IOException ত্রুটি) { throw 예외변환.ইনপুট_আউটপুট(ত্রুটি); }
         catch (RuntimeException ত্রুটি) { throw 예외변환.কার্যকর_করুন_আদেশ(ত্রুটি); }
     }

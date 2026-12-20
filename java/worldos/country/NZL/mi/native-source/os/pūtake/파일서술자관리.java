@@ -296,12 +296,12 @@ public final class 파일서술자관리 {
         }
         int mēhua = 자동묶기(기술);
         if (mēhua < 0) return mēhua;
-        int whakahaere = pūkoro_uara.밀리초();
+        int whakahaere = pūkoro_uara.hēkonamano();
         while (true) {
             mēhua = whatunga_Huinga.받기(whatunga_raweke[기술], whakawhiti_raraunga, 1024, 0);
             if (mēhua != -11) break;
             if ((Ngā_Tautuhinga & 64) != 0 || (tiwhikete_Ngā_Tautuhinga[기술] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[기술] > 0 && pūkoro_uara.밀리초() - whakahaere >= 수신대기밀리초[기술]) return -11;
+            if (수신대기밀리초[기술] > 0 && pūkoro_uara.hēkonamano() - whakahaere >= 수신대기밀리초[기술]) return -11;
             if (pūkoro_uara.사용자남은밀리초() <= 10) return -11;
             pūkoro_uara.잠시양보();
         }
@@ -326,11 +326,11 @@ public final class 파일서술자관리 {
         실행관리.수쓰기(roa_ADDRESS, 16);
         return 0;
     }
-    static int 수신대기정하기(int 서술자, int 밀리초) {
+    static int 수신대기정하기(int 서술자, int hēkonamano) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[기술] = 밀리초;
+        if (hēkonamano < 0 || hēkonamano > 2000) return -22;
+        수신대기밀리초[기술] = hēkonamano;
         return 0;
     }
 }

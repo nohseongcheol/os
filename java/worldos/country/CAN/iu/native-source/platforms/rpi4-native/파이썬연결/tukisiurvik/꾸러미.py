@@ -25,7 +25,7 @@ def titiraq_papattivik(aqqut, titiqqat):
 
 def qaujigiarli_aqqut(aqqut):
     if not isinstance(aqqut, str) or not aqqut.endswith(".py"):
-        raise ValueError("Python 소스만 설치할 수 있습니다.")
+        raise ValueError("Python 소스만 설치할 ᓈᓴᐅᑦ 있습니다.")
     if any(부분 in ("", ".", "..") or 부분.startswith(".") for 부분 in aqqut.split("/")):
         raise ValueError("허용하지 않는 꾸러미 aqqut")
     if "\\" in aqqut or any(ord(immikkuuqtuq_atuutilik) < 32 or ord(immikkuuqtuq_atuutilik) == 127 for immikkuuqtuq_atuutilik in aqqut):
@@ -148,8 +148,8 @@ def ilili_atuutilik(요청, 접속번호):
     try:
         for aqqut, titiqqat in 파일들.items():
             부분들 = aqqut.split("/")
-            for 수 in range(2, len(부분들)):
-                tukimuagutiit_atuutilik = "/".join(부분들[:수])
+            for ᓈᓴᐅᑦ in range(2, len(부분들)):
+                tukimuagutiit_atuutilik = "/".join(부분들[:ᓈᓴᐅᑦ])
                 종류 = qarasaujakkut_aulattijjut.path_kind(tukimuagutiit_atuutilik)
                 if 종류 == 0:
                     qarasaujakkut_aulattijjut.mkdir(tukimuagutiit_atuutilik)

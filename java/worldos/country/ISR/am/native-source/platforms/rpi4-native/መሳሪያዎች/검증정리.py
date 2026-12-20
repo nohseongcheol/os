@@ -24,7 +24,7 @@ def ማስኬጃ():
         상대경로 = 'report.json' if ስም == 'boot' else ስም+'/report.json'
         ውሂብ = json.loads((ማረጋገጥ_ዱካ/상대경로).read_text())
         if not ውሂብ.get('passed') or ውሂብ.get('kernel_sha256') != ዓንኳር_ሃሽ:
-            raise SystemExit('현재 커널에 대한 성공 기록이 필요합니다: '+상대경로)
+            raise SystemExit('현재 커널에 대한 የተሳካ 기록이 필요합니다: '+상대경로)
         기록들[ስም] = {'passed': True, 'report': 상대경로}
     ቼክ_ስም = json.loads((ማረጋገጥ_ዱካ/'naming/report.json').read_text())
     if not ቼክ_ስም['passed'] or not ቼክ_ስም['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -32,7 +32,7 @@ def ማስኬጃ():
         if ሃሽ_ፋይል(አሳይ_ስር/መተላለፊያ) != 기대값: raise SystemExit('명명 검사 ተመለስ_እሴት 바뀐 C ምንጭ: '+መተላለፊያ)
     자바검사 = json.loads((ማረጋገጥ_ዱካ/'jvm/report.json').read_text())
     직접화면 = json.loads((ማረጋገጥ_ዱካ/'swing/report.json').read_text())
-    if not 직접화면.get('direct_korean_gui'): raise SystemExit('አማርኛ 직접 화면 ፈጽም_ትእዛዝ 시험 필요')
+    if not 직접화면.get('direct_korean_gui'): raise SystemExit('አማርኛ 직접 እስክሪን ፈጽም_ትእዛዝ 시험 필요')
     ቼክ_ባይት_እሴት = json.loads((ማረጋገጥ_ዱካ/'naming/direct-bytecode.json').read_text())
     if not ቼክ_ባይት_እሴት['passed'] or ቼክ_ባይት_እሴት['jar_sha256'] != ሃሽ_ፋይል(አሳይ_ስር/'dist/jkoros-native-korean.jar'):
         raise SystemExit('현재 አማርኛ 라이브러리의 직접 호출 바이트코드 አረጋግጥ 필요')
@@ -49,35 +49,35 @@ def ማስኬጃ():
     if sorted(ቼክ_መጠን_ቀይር['resolutions']) != [[640,480],[1920,1080]]:
         raise SystemExit('두 해상도의 모서리 መጠን 조절 시험 필요')
     if not 예제검사.get('swing_example_korean_input_button_label_and_close') or 예제검사['examples_executed'] != 13:
-        raise SystemExit('አማርኛ Swing 창을 포함한 예제 13개 시험 필요')
+        raise SystemExit('አማርኛ Swing 창을 포함한 ፈለግ 13개 시험 필요')
     if sorted(ቼክ_ጥራት['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
-        raise SystemExit('640×480, 1280×720, 1920×1080 ትክክለኛ_ውሂብ 화면 시험 필요')
+        raise SystemExit('640×480, 1280×720, 1920×1080 ትክክለኛ_ውሂብ እስክሪን 시험 필요')
     if 자바검사['korean_library_sha256'] != ሃሽ_ፋይል(አሳይ_ስር/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 ተመለስ_እሴት 라이브러리가 바뀌었습니다.')
+        raise SystemExit('ጃቫ 시험 ተመለስ_እሴት 라이브러리가 바뀌었습니다.')
     for ስም in ('한국어통신시험','한국어예외시험'):
         if not any(ምዝግብ_እሴት['name']==ስም and ምዝግብ_እሴት.get('openjdk_output_equal') for ምዝግብ_እሴት in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+ስም)
     ልዩነት_ዝርዝር = sorted(መተላለፊያ.stem for መተላለፊያ in (አሳይ_ስር/'한국어자바/አማርኛ/자체').glob('*ልዩነት.java'))
     ልዩነት_መዝግብ = (ማረጋገጥ_ዱካ/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for ስም in ልዩነት_ዝርዝር:
-        if '\n'+ስም+'\n' not in ልዩነት_መዝግብ: raise SystemExit('ልዩነት አዘጋጅ·잡기·설명 시험 필요: '+ስም)
+        if '\n'+ስም+'\n' not in ልዩነት_መዝግብ: raise SystemExit('ልዩነት አዘጋጅ·잡기·ማጠቃለያ 시험 필요: '+ስም)
     명세 = json.loads((አሳይ_ስር/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != ሃሽ_ፋይል(አሳይ_ስር/'dist/jkoros-native-rpi4.img'):
-        raise SystemExit('배포 ምስል_እሴት ሃሽ_ፋይል 불일치')
+        raise SystemExit('ስርጭት ምስል_እሴት ሃሽ_ፋይል 불일치')
     with zipfile.ZipFile(str(አሳይ_ስር/'dist/jkoros-native-rpi4-boot.zip')) as ቀርቅብ:
         if hashlib.sha256(ቀርቅብ.read('kernel8.img')).hexdigest() != ዓንኳር_ሃሽ:
             raise SystemExit('부팅 ZIP ዓንኳር_እሴት 불일치')
         부팅설정 = ቀርቅብ.read('config.txt')
         for ስም, መጠን in zip(('width', 'height'), 명세['framebuffer_resolution']):
             if 'framebuffer_'+ስም+'='+str(መጠን) not in 부팅설정.decode().splitlines():
-                raise SystemExit('부팅 ZIP 화면 ማሰናጃዎች 불일치')
+                raise SystemExit('부팅 ZIP እስክሪን ማሰናጃዎች 불일치')
     with tempfile.TemporaryDirectory(prefix='release-check-', dir=str(አሳይ_ስር/'build')) as 임시:
         복사본 = Path(임시)/'kernel8.img'
         subprocess.check_call(['mcopy','-i',str(አሳይ_ስር/'dist/jkoros-native-rpi4.img')+'@@1048576','::/kernel8.img',str(복사본)])
         if ሃሽ_ፋይል(복사본) != ዓንኳር_ሃሽ: raise SystemExit('SD ምስል_እሴት ዓንኳር_እሴት 불일치')
         ቅዳ_ቅንብሮች = Path(임시)/'config.txt'
         subprocess.check_call(['mcopy','-i',str(አሳይ_ስር/'dist/jkoros-native-rpi4.img')+'@@1048576','::/config.txt',str(ቅዳ_ቅንብሮች)])
-        if ቅዳ_ቅንብሮች.read_bytes() != 부팅설정: raise SystemExit('SD 영상과 ZIP 화면 ማሰናጃዎች 불일치')
+        if ቅዳ_ቅንብሮች.read_bytes() != 부팅설정: raise SystemExit('SD 영상과 ZIP እስክሪን ማሰናጃዎች 불일치')
     መዝግብ_ረድፍ = {'passed': True, 'verified_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
             'target': 'own Java AOT kernel, Raspberry Pi 4 ARM64', 'kernel_sha256': ዓንኳር_ሃሽ,
             'linux_kernel_loaded': False, 'physical_board_tested': False,

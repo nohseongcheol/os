@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define kurema_dosiye open
-#define kurema_dosiye_e47823fb creat
-#define 파일자료읽기 read
-#define kwandika_dosiye_amakurushingiro write
-#define gufunga_dosiye close
-#define 파일위치옮기기 lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define gukuramo_dosiye_icyinjizwa_izina unlink
-#define itsinda_dosiye_uburebure ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int kurema_dosiye(const char *dosiye_icyinjizwa_izina, int kurema_Amagenamiterere, ...);
+int kurema_dosiye_e47823fb(const char *dosiye_icyinjizwa_izina, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *amakurushingiro, size_t 바이트수);
+ssize_t kwandika_dosiye_amakurushingiro(int 파일서술자, const void *amakurushingiro, size_t 바이트수);
+int gufunga_dosiye(int 파일서술자);
+off_t 파일위치옮기기(int 파일서술자, off_t Ofuseti_agaciro, int 기준);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int gukuramo_dosiye_icyinjizwa_izina(const char *dosiye_icyinjizwa_izina);
+int itsinda_dosiye_uburebure(int 파일서술자, off_t 바이트수);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *imimerere_agaciro);
+int 파일서술자제어(int 파일서술자, int Icyo_wifuza, ...);
+#ifdef __cplusplus
+}
+#endif
 #define soma_gusa_agaciro O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define gusoma_kwandika O_RDWR

@@ -92,3 +92,5 @@ int démarrerUtilisateur(int inutilisé) {
     }
     mp_deinit(); return valeurÉtatValeur;
 }
+
+extern __typeof__(démarrerUtilisateur) user_start __attribute__((alias("démarrerUtilisateur")));

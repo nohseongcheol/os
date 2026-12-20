@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import Slovenský.자바.*;
+import Slovenský.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -47,7 +47,7 @@ public class test_integrácia {
                     soket_VALUE.getOutputStream().write(základný_text);
                 } catch (IOException chyba) { throw new UncheckedIOException(chyba); }
             });
-            overiť(통신.TAKE_VALUE(URI.create("http://127.0.0.1:" + server_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(Spracovanie_textu), "HTTP_TCP");
+            overiť(Komunikácia.TAKE_VALUE(URI.create("http://127.0.0.1:" + server_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(Spracovanie_textu), "HTTP_TCP");
             odozva.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         overiť(new ProcessBuilder("/bin/echo", "Proces_VALUE").start().waitFor() == 0, "PROCESS");
@@ -58,7 +58,7 @@ public class test_integrácia {
                 overiť(písmo_VALUE.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea textové_pole_d6e55852 = new JTextArea(Spracovanie_textu);
                 textové_pole_d6e55852.setFont(písmo_VALUE);
-                JFrame Okno = 화면.Okno("그래픽 overiť_5fb2b747", textové_pole_d6e55852, 800, 240);
+                JFrame Okno = obrazovka.Okno("그래픽 overiť_5fb2b747", textové_pole_d6e55852, 800, 240);
                 BufferedImage kresba_VALUE = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = kresba_VALUE.createGraphics();
                 Okno.paint(붓); 붓.dispose();

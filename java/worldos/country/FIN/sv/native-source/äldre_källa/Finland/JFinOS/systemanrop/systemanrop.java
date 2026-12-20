@@ -78,8 +78,8 @@ public final class systemanrop {
         return aktuellt_Process.파일서술자().Stäng(서술자);
     }
 
-    public int flytta_placera(Process_värde aktuellt_Process, int 서술자, int 거리, int åtgärd_rot) {
-        return aktuellt_Process.파일서술자().flytta_placera(서술자, 거리, åtgärd_rot);
+    public int flytta_placera(Process_värde aktuellt_Process, int 서술자, int distans, int åtgärd_rot) {
+        return aktuellt_Process.파일서술자().flytta_placera(서술자, distans, åtgärd_rot);
     }
 
     public int 서술자복제(Process_värde aktuellt_Process, int 서술자) {

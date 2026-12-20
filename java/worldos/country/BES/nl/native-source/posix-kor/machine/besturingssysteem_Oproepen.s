@@ -1,7 +1,7 @@
 .code32
 .text
 .globl jkoros_syscall, _exit
-# i386 cdecl 호출 grens_WAARDE. kernel_WAARDE ABI EAX/EBX/ECX/EDX/ESI/EDI와 변환한다.
+# i386 cdecl roepAan grens_WAARDE. kernel_WAARDE ABI EAX/EBX/ECX/EDX/ESI/EDI와 변환한다.
 jkoros_syscall:
     pushl %ebp
     movl %esp, %ebp

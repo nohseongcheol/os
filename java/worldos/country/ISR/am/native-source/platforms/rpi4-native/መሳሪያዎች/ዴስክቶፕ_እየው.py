@@ -17,10 +17,10 @@ from ፈጽም_ትእዛዝ import ትእዛዝ
 from local_input import create
 
 
-def 정확한값(소켓, መጠን):
+def 정확한값(ተሰኪ, መጠን):
     ውሂብ = bytearray()
     while len(ውሂብ) < መጠን:
-        조각 = 소켓.recv(መጠን - len(ውሂብ))
+        조각 = ተሰኪ.recv(መጠን - len(ውሂብ))
         if not 조각: raise EOFError()
         ውሂብ.extend(조각)
     return bytes(ውሂብ)
@@ -96,11 +96,11 @@ class የቁልፍ_ሰሌዳ:
 
 class አገናኝ_ዴስክቶፕ:
     def __init__(자신, ሂደቶች):
-        자신.ሂደቶች=ሂደቶች; 자신.잠금=threading.Lock(); 자신.준비완료=False; 자신.ተርሚናል=False; 자신.시작화면=False; 자신.닫힘=False
+        자신.ሂደቶች=ሂደቶች; 자신.መቆለፊያ=threading.Lock(); 자신.준비완료=False; 자신.ተርሚናል=False; 자신.시작화면=False; 자신.닫힘=False
 
     def ላክ(자신, ውሂብ):
         if not ውሂብ or 자신.닫힘: return
-        with 자신.잠금:
+        with 자신.መቆለፊያ:
             try: 자신.ሂደቶች.stdin.write(ውሂብ); 자신.ሂደቶች.stdin.flush()
             except (BrokenPipeError, ValueError): pass
 
@@ -129,14 +129,14 @@ class አገናኝ_ዴስክቶፕ:
             አገልጋይ_እሴት.connect(str(መተላለፊያ))
             # 초기 협상은 순서대로 끝낸다. 이후 ውጤት 가닥만 클라이언트에 쓴다.
             ተገልጋይ.sendall(정확한값(አገልጋይ_እሴት,12))
-            판번호=정확한값(ተገልጋይ,12)
-            if 판번호 not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
-            አገልጋይ_እሴት.sendall(판번호)
+            ዝርያ=정확한값(ተገልጋይ,12)
+            if ዝርያ not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
+            አገልጋይ_እሴት.sendall(ዝርያ)
             개수=정확한값(አገልጋይ_እሴት,1);ተገልጋይ.sendall(개수+정확한값(አገልጋይ_እሴት,개수[0]))
             መድህን=정확한값(ተገልጋይ,1)
             if መድህን!=b'\x01': raise ValueError('unexpected security type')
             አገልጋይ_እሴት.sendall(መድህን)
-            if 판번호==b'RFB 003.008\n':ተገልጋይ.sendall(정확한값(አገልጋይ_እሴት,4))
+            if ዝርያ==b'RFB 003.008\n':ተገልጋይ.sendall(정확한값(አገልጋይ_እሴት,4))
             አገልጋይ_እሴት.sendall(정확한값(ተገልጋይ,1))
             초기값=정확한값(አገልጋይ_እሴት,24)
             ተገልጋይ.sendall(초기값+정확한값(አገልጋይ_እሴት,struct.unpack('>I',초기값[20:])[0]))
@@ -153,10 +153,10 @@ class አገናኝ_ዴስክቶፕ:
                             if ድብቅ_እሴት:ተገልጋይ.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             ተገልጋይ.sendall(bytes([ምድብ_እሴት])+머리)
                             for _ in range(항목수):
-                                사각형=정확한값(አገልጋይ_እሴት,12);가로,ቋሚ_በቦታ_አስቀመጠ,폭,높이,በኮድ_መክተት_እሴት=struct.unpack('>HHHHi',사각형)
+                                사각형=정확한값(አገልጋይ_እሴት,12);가로,ቋሚ_በቦታ_አስቀመጠ,폭,ቁመት,በኮድ_መክተት_እሴት=struct.unpack('>HHHHi',사각형)
                                 if በኮድ_መክተት_እሴት!=0:raise ValueError('unexpected framebuffer encoding: '+str(በኮድ_መክተት_እሴት))
                                 ተገልጋይ.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                남음=폭*ቁመት*화소바이트
                                 while 남음:
                                     ውሂብ=정확한값(አገልጋይ_እሴት,min(남음,65536));ተገልጋይ.sendall(ውሂብ);남음-=len(ውሂብ)
                         elif ምድብ_እሴት==1:
@@ -208,7 +208,7 @@ class አገናኝ_ዴስክቶፕ:
                     if 항목수>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(항목수)+'i',정확한값(ተገልጋይ,항목수*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 ነባሪ_እሴት Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 እስክሪን 중계는 ነባሪ_እሴት Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     የጽሁፍ_አካል=struct.pack('>BHi',0,1,0)
                 elif ምድብ_እሴት in (3,150): የጽሁፍ_አካል=정확한값(ተገልጋይ,9)
                 elif ምድብ_እሴት==248:
@@ -225,10 +225,10 @@ class አገናኝ_ዴስክቶፕ:
         except (OSError,EOFError,ValueError) as ስህተት:
             if str(ስህተት): print('VNC client:',ስህተት,file=sys.stderr,flush=True)
         finally:
-            for 소켓 in (ተገልጋይ,አገልጋይ_እሴት):
-                try: 소켓.shutdown(socket.SHUT_RDWR)
+            for ተሰኪ in (ተገልጋይ,አገልጋይ_እሴት):
+                try: ተሰኪ.shutdown(socket.SHUT_RDWR)
                 except OSError: pass
-                소켓.close()
+                ተሰኪ.close()
 
 
 def አሂድ_ዴስክቶፕ(የወደብ_ቁጥር=5902, መረብ=False, ፋይል_ትልልፍ_የወደብ_ቁጥር=2121, 전달규칙들=(), ጥራት_እሴት=(640, 480), እንግዳ_አድራሻ=None, አዘጋጅ_አድራሻ='127.0.0.1'):

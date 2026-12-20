@@ -215,7 +215,7 @@ class 꾸러미중계:
         자신.nit_VALUE.start()
         return 자신
 
-    def __exit__(자신, *인수):
+    def __exit__(자신, *Argumenti):
         자신.server_VALUE.shutdown()
         자신.server_VALUE.server_close()
         자신.nit_VALUE.join(timeout=2)
@@ -227,12 +227,12 @@ def koristiti():
     analizator_48ee4b1b.add_argument('--cache', type=Path, default=radnja_koren/'build/pip-cache')
     analizator_48ee4b1b.add_argument('--offline', action='store_true')
     analizator_48ee4b1b.add_argument('--fetch', help='Izvrši_komanda 없이 호환 배포 파일을 내려받아 검사·Store_VALUE')
-    인수 = analizator_48ee4b1b.parse_args()
-    if 인수.fetch:
-        podaci = komplet_depo(인수.cache, 인수.offline).Pripremi(인수.fetch)
-        print('komplet Pripremi 완료:', 인수.fetch, len(podaci), 'bajt_VALUE')
+    Argumenti = analizator_48ee4b1b.parse_args()
+    if Argumenti.fetch:
+        podaci = komplet_depo(Argumenti.cache, Argumenti.offline).Pripremi(Argumenti.fetch)
+        print('komplet Pripremi 완료:', Argumenti.fetch, len(podaci), 'bajt_VALUE')
         return
-    with 꾸러미중계(인수.port, 인수.cache, 인수.offline) as 중계:
+    with 꾸러미중계(Argumenti.port, Argumenti.cache, Argumenti.offline) as 중계:
         print('komplet 중계: 127.0.0.1:' + str(중계.broj_porta), flush=True)
         try:
             중계.nit_VALUE.join()

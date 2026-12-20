@@ -8,17 +8,17 @@ import java.util.List;
 /** DOS MBR의 네 nilai_lalai 분할 영역을 읽는다. */
 public final class 기본분할영역표 {
     public static final class petak_VALUE {
-        private final int 종류;
+        private final int jenis;
         private final long Mula_seksyen;
         private final long seksyen_COUNT;
 
-        petak_VALUE(int 종류, long Mula_seksyen, long seksyen_COUNT) {
-            this.종류 = 종류;
+        petak_VALUE(int jenis, long Mula_seksyen, long seksyen_COUNT) {
+            this.jenis = jenis;
             this.Mula_seksyen = Mula_seksyen;
             this.seksyen_COUNT = seksyen_COUNT;
         }
 
-        public int 종류() { return 종류; }
+        public int jenis() { return jenis; }
         public long Mula_seksyen() { return Mula_seksyen; }
         public long seksyen_COUNT() { return seksyen_COUNT; }
     }
@@ -31,11 +31,11 @@ public final class 기본분할영역표 {
         List<petak_VALUE> ukuran = new ArrayList<petak_VALUE>();
         for (int INDEX = 0; INDEX < 4; INDEX++) {
             int Kedudukan = 446 + INDEX * 16;
-            int 종류 = 첫구역[Kedudukan + 4] & 0xff;
+            int jenis = 첫구역[Kedudukan + 4] & 0xff;
             long Jalan = little_endian_integer(첫구역, Kedudukan + 8);
             long Saiz = little_endian_integer(첫구역, Kedudukan + 12);
-            if (종류 != 0 && Saiz != 0) {
-                ukuran.add(new petak_VALUE(종류, Jalan, Saiz));
+            if (jenis != 0 && Saiz != 0) {
+                ukuran.add(new petak_VALUE(jenis, Jalan, Saiz));
             }
         }
         return Collections.unmodifiableList(ukuran);

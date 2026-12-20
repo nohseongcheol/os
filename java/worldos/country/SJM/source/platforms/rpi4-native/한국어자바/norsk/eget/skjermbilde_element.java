@@ -4,5 +4,5 @@ package norsk.eget;
 public abstract class skjermbilde_element {
     public native String 글읽기();
     public native void skrive_SMS(String Tekst);
-    public native void 자리정하기(int 가로, int vertikal_plassere, int 폭, int 높이);
+    public native void 자리정하기(int 가로, int vertikal_plassere, int 폭, int høyde);
 }

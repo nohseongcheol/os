@@ -92,3 +92,5 @@ int kiy_jariñoo_internet_Door(int 미사용값) {
     }
     mp_deinit(); return nekkin_xëyma;
 }
+
+extern __typeof__(kiy_jariñoo_internet_Door) user_start __attribute__((alias("kiy_jariñoo_internet_Door")));

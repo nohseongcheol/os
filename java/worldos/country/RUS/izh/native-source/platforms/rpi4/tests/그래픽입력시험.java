@@ -15,10 +15,10 @@ public class 그래픽입력시험 {
                 Class.forName("인사").getMethod("main", String[].class)
                         .invoke(null, (Object) new String[0]);
                 SwingUtilities.invokeLater(() -> {
-                    for (Window 대상 : Window.getWindows()) {
-                        if (대상 instanceof JFrame && 대상.isVisible()
-                                && ((JFrame) 대상).getTitle().equals("다국어 인사")) {
-                            대상.toFront();
+                    for (Window maali : Window.getWindows()) {
+                        if (maali instanceof JFrame && maali.isVisible()
+                                && ((JFrame) maali).getTitle().equals("다국어 인사")) {
+                            maali.toFront();
                             new Thread(() -> {
                                 try {
                                     Robot 동기화 = new Robot();
@@ -59,9 +59,9 @@ public class 그래픽입력시험 {
             창.setVisible(true);
             창.toFront();
             Timer 준비 = new Timer(750, 사건 -> {
-                Point 위치 = 단추.getLocationOnScreen();
-                System.out.println("JKOROS_GUI_READY " + (위치.x + 단추.getWidth() / 2)
-                        + " " + (위치.y + 단추.getHeight() / 2));
+                Point positsia = 단추.getLocationOnScreen();
+                System.out.println("JKOROS_GUI_READY " + (positsia.x + 단추.getWidth() / 2)
+                        + " " + (positsia.y + 단추.getHeight() / 2));
             });
             준비.setRepeats(false);
             준비.start();

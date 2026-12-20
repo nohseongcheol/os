@@ -100,14 +100,14 @@ public final class میموری_فائل_نظام {
         }
     }
 
-    static void 예제(String فائل_کا_نام, String مشمول_قدر) {
+    static void ندرشن(String فائل_کا_نام, String مشمول_قدر) {
         for (int 수 = 0; 수 < 64; 수++) نام[수] = 수 < فائل_کا_نام.length() ? فائل_کا_نام.charAt(수) : 0;
         for (int 수 = 0; 수 < مشمول_قدر.length(); 수++) تدوین_قدر[수] = مشمول_قدر.charAt(수);
         ذخیرہ_کریں_قدر(نام, فائل_کا_نام.length(), تدوین_قدر, مشمول_قدر.length());
     }
 
     static void تیار_کریں() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        ندرشن("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int گروپ_قدر = آلہ_قدر.자바파일묶음(), حجم = آلہ_قدر.자바파일묶음크기();
         if (حجم < 8 || 실행관리.수(گروپ_قدر) != 0x464a4b4a) { متن_ٹرمینل.لکھیں("올바르지 않은 Java فائل_کا_نام گروپ_قدر\n"); return; }
         int 개수 = 실행관리.수(گروپ_قدر + 4);

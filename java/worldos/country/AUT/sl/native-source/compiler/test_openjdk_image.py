@@ -14,10 +14,10 @@ import java.io.*;
 import javax.swing.*;
 public class 자체빌드시험 {
     public static void main(String[] Argumenti) throws Exception {
-        Path 문서 = Files.createTempFile("한글-", ".txt");
-        Files.writeString(문서, "안녕하세요 😀", StandardCharsets.UTF_8);
-        if (!Files.readString(문서).equals("안녕하세요 😀")) throw new AssertionError("file");
-        Files.delete(문서);
+        Path dokumentacija = Files.createTempFile("한글-", ".txt");
+        Files.writeString(dokumentacija, "안녕하세요 😀", StandardCharsets.UTF_8);
+        if (!Files.readString(dokumentacija).equals("안녕하세요 😀")) throw new AssertionError("file");
+        Files.delete(dokumentacija);
         long 수 = 0x123456789abcdef0L;
         if (Long.reverseBytes(Long.reverseBytes(수)) != 수 || Math.sqrt(81.0) != 9.0)
             throw new AssertionError("numeric");

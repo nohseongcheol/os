@@ -61,8 +61,8 @@ public final class 핵심 {
         확인(작업합[1] == 155 && 작업합[2] == 265, 23);
         단말.쓰기("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int 세로, int 너비, int 높이, int 색) {
-        for (int 세로좌표 = 세로; 세로좌표 < 세로 + 높이; 세로좌표++)
+    static void 사각형(int 가로, int 세로, int 너비, int kɔkɔme, int 색) {
+        for (int 세로좌표 = 세로; 세로좌표 < 세로 + kɔkɔme; 세로좌표++)
             for (int 가로좌표 = 가로; 가로좌표 < 가로 + 너비; 가로좌표++) 보드.화면점(가로좌표, 세로좌표, 색);
     }
     static void 화면() {

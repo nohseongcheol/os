@@ -25,7 +25,7 @@ def Jalankan_perintah():
     # buat AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Sambung 이름만 유지한다.
     kepala_VALUE = ['/* Indonesia sumber_pohon 이름과 기존 mesin Sambung kasus_VALUE. 자동 buat: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
-    kepala_VALUE += ['#define '+새이름+' '+옛이름 for 옛이름,새이름 in sorted(koneksi_tabel.items())]
+    kepala_VALUE += ['#define '+Nama_baru+' '+옛이름 for 옛이름,Nama_baru in sorted(koneksi_tabel.items())]
     kepala_VALUE += ['#endif','']
     (Tugas_akar/'명명/기계연결이름.h').write_text('\n'.join(kepala_VALUE))
     Perubahan_Daftar = defaultdict(dict)
@@ -36,12 +36,12 @@ def Jalankan_perintah():
     abaikan_VALUE = []
     for berkas,ubah_VALUE in Perubahan_Daftar.items():
         jalur = Path(berkas); 원본 = jalur.read_bytes(); data = 원본
-        for OFFSET_VALUE,(옛이름,새이름) in sorted(ubah_VALUE.items(),reverse=True):
+        for OFFSET_VALUE,(옛이름,Nama_baru) in sorted(ubah_VALUE.items(),reverse=True):
             끝 = OFFSET_VALUE+len(옛이름.encode())
             if 원본[OFFSET_VALUE:끝] != 옛이름.encode():
                 abaikan_VALUE.append((str(jalur.relative_to(Tugas_akar)),OFFSET_VALUE,옛이름));continue
-            data = data[:OFFSET_VALUE]+새이름.encode()+data[끝:]
-            LOG_baris.append('{}\t{}\t{}\t{}'.format(jalur.relative_to(Tugas_akar),OFFSET_VALUE,옛이름,새이름))
+            data = data[:OFFSET_VALUE]+Nama_baru.encode()+data[끝:]
+            LOG_baris.append('{}\t{}\t{}\t{}'.format(jalur.relative_to(Tugas_akar),OFFSET_VALUE,옛이름,Nama_baru))
         jalur.write_bytes(data)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')

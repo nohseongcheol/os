@@ -52,7 +52,7 @@ long double strtold(const char*string_data,char**tapusin_OFFSET){
     for(;;){int character_code=*string_data,patutunguhan_data=character_code>='0'&&character_code<='9'?character_code-'0':character_code>='a'&&character_code<='f'?character_code-'a'+10:character_code>='A'&&character_code<='F'?character_code-'A'+10:99;
         if(character_code=='.'&&!소수부){소수부=1;string_data++;continue;}if(patutunguhan_data>=wallpaper_VALUE)break;하나라도=1;string_data++;임시값=임시값*wallpaper_VALUE+patutunguhan_data;if(소수부)mag_eskala*=wallpaper_VALUE;
     }임시값/=mag_eskala;
-    if((wallpaper_VALUE==10&&(*string_data=='e'||*string_data=='E'))||(wallpaper_VALUE==16&&(*string_data=='p'||*string_data=='P'))){const char*ipakita_VALUE=string_data++;int 빼기=0;if(*string_data=='-'||*string_data=='+')빼기=*string_data++=='-';int item_COUNT=0,pagpasok_COUNT=0;while(*string_data>='0'&&*string_data<='9'){pagpasok_COUNT++;if(item_COUNT<20000)item_COUNT=item_COUNT*10+*string_data-'0';string_data++;}if(!pagpasok_COUNT)string_data=ipakita_VALUE;else{long double factor=wallpaper_VALUE==16?2:10;while(item_COUNT-->0&&item_COUNT<200000)임시값=빼기?임시값/factor:임시값*factor;}}
+    if((wallpaper_VALUE==10&&(*string_data=='e'||*string_data=='E'))||(wallpaper_VALUE==16&&(*string_data=='p'||*string_data=='P'))){const char*ipakita_VALUE=string_data++;int minus=0;if(*string_data=='-'||*string_data=='+')minus=*string_data++=='-';int item_COUNT=0,pagpasok_COUNT=0;while(*string_data>='0'&&*string_data<='9'){pagpasok_COUNT++;if(item_COUNT<20000)item_COUNT=item_COUNT*10+*string_data-'0';string_data++;}if(!pagpasok_COUNT)string_data=ipakita_VALUE;else{long double factor=wallpaper_VALUE==16?2:10;while(item_COUNT-->0&&item_COUNT<200000)임시값=minus?임시값/factor:임시값*factor;}}
     if(tapusin_OFFSET)*tapusin_OFFSET=(char*)(하나라도?string_data:Start_OFFSET);return 음수여부?-임시값:임시값;
 }
 double strtod(const char*string_data,char**보조항목){return (double)strtold(string_data,보조항목);}float strtof(const char*string_data,char**보조항목){return (float)strtold(string_data,보조항목);}
@@ -127,3 +127,5 @@ int sprintf(char*sukat_data,const char*file_pagpasok,...){va_list 첫째값;va_s
 int vfprintf(FILE*Stream_VALUE,const char*file_pagpasok,va_list 첫째값){char SECOND_VALUE[2048];int item_COUNT=vsnprintf(SECOND_VALUE,sizeof(SECOND_VALUE),file_pagpasok,첫째값);if(item_COUNT>2047)item_COUNT=2047;return fwrite(SECOND_VALUE,1,item_COUNT,Stream_VALUE)==(size_t)item_COUNT?item_COUNT:-1;}
 int fprintf(FILE*Stream_VALUE,const char*file_pagpasok,...){va_list 첫째값;va_start(첫째값,file_pagpasok);int 반환값=vfprintf(Stream_VALUE,file_pagpasok,첫째값);va_end(첫째값);return 반환값;}
 int printf(const char*file_pagpasok,...){va_list 첫째값;va_start(첫째값,file_pagpasok);int 반환값=vfprintf(stdout,file_pagpasok,첫째값);va_end(첫째값);return 반환값;}
+
+extern __typeof__(시언어출력) cc_output __attribute__((alias("시언어출력")));

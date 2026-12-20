@@ -124,7 +124,7 @@ static void kompilere_metode(unsigned Opslag_INDEKS){
         else if(kirurgi_VÆRDI==108||kirurgi_VÆRDI==112)내보내기("q=Q();r=Q();P((unsigned)jdivide((int)r,(int)q,%d));",kirurgi_VÆRDI==112);
         else if(kirurgi_VÆRDI==116)내보내기("P(0U-(unsigned)Q());");
         else if(kirurgi_VÆRDI==122)내보내기("q=Q();r=Q();P((unsigned)((int)r>>((unsigned)q&31)));");
-        else if(kirurgi_VÆRDI==132){unsigned 순번=byte_data();int 차이=(int8_t)byte_data();if(순번>=gruppe_tilpasse_størrelse->지역변수들)it_ugyldig=1;내보내기("v[%u]=(unsigned)v[%u]+%uU;",순번,순번,(unsigned)차이);}
+        else if(kirurgi_VÆRDI==132){unsigned 순번=byte_data();int differens=(int8_t)byte_data();if(순번>=gruppe_tilpasse_størrelse->지역변수들)it_ugyldig=1;내보내기("v[%u]=(unsigned)v[%u]+%uU;",순번,순번,(unsigned)differens);}
         else if(kirurgi_VÆRDI>=145&&kirurgi_VÆRDI<=147)내보내기("P((unsigned)(%s)Q());",kirurgi_VÆRDI==145?"signed char":kirurgi_VÆRDI==146?"unsigned short":"short");
         else if(kirurgi_VÆRDI>=153&&kirurgi_VÆRDI<=166){int mål=(int)kommando_placere+(int16_t)절반값();const char*Sammenligning_VÆRDI[]={"==","!=","<",">=",">","<="};if(mål<0||mål>=(int)gruppe_tilpasse_størrelse->Størrelse){it_ugyldig=1;break;}if(kirurgi_VÆRDI<159)내보내기("if((int)Q()%s0)goto L%d;",Sammenligning_VÆRDI[kirurgi_VÆRDI-153],mål);else if(kirurgi_VÆRDI<165)내보내기("q=Q();r=Q();if((int)r%s(int)q)goto L%d;",Sammenligning_VÆRDI[kirurgi_VÆRDI-159],mål);else 내보내기("q=Q();r=Q();if(r%sq)goto L%d;",kirurgi_VÆRDI==165?"==":"!=",mål);}
         else if(kirurgi_VÆRDI==167){int mål=(int)kommando_placere+(int16_t)절반값();if(mål<0||mål>=(int)gruppe_tilpasse_størrelse->Størrelse)it_ugyldig=1;내보내기("goto L%d;",mål);}
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Navn){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",indgangspunkt);
     return it_ugyldig?0:Tekst;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

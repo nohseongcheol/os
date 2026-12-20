@@ -257,8 +257,8 @@ public final class 파일서술자관리 {
         if (dĺžka_VALUE < 0 || dĺžka_VALUE > 1024) return -90;
         if (dĺžka_VALUE != 0 && !실행관리.klip(údaje_adresa, dĺžka_VALUE)) return -14;
         if (!실행관리.klip(요청주소, 8)) return -14;
-        int adresa = 실행관리.수(요청주소);
-        int KR = skontrolovať_adresa(adresa, 실행관리.수(요청주소 + 4));
+        int adresa = 실행관리.číslo(요청주소);
+        int KR = skontrolovať_adresa(adresa, 실행관리.číslo(요청주소 + 4));
         if (KR < 0) return KR;
         int číslo_portu = telefón_VALUE.기억읽기(adresa + 2) << 8 | telefón_VALUE.기억읽기(adresa + 3);
         if (číslo_portu == 0) return -22;
@@ -286,22 +286,22 @@ public final class 파일서술자관리 {
         int adresa = 0, adresa_dĺžka_adresa = 0, adresa_dĺžka = 0;
         if (요청주소 != 0) {
             if (!실행관리.klip(요청주소, 8)) return -14;
-            adresa = 실행관리.수(요청주소); adresa_dĺžka_adresa = 실행관리.수(요청주소 + 4);
+            adresa = 실행관리.číslo(요청주소); adresa_dĺžka_adresa = 실행관리.číslo(요청주소 + 4);
             if (adresa != 0) {
                 if (!실행관리.klip(adresa_dĺžka_adresa, 4)) return -14;
-                adresa_dĺžka = 실행관리.수(adresa_dĺžka_adresa);
+                adresa_dĺžka = 실행관리.číslo(adresa_dĺžka_adresa);
                 if (adresa_dĺžka < 0) return -22;
                 if (!실행관리.klip(adresa, adresa_dĺžka < 16 ? adresa_dĺžka : 16)) return -14;
             }
         }
         int KR = Auto_BIND(기술);
         if (KR < 0) return KR;
-        int Spustiť_2 = telefón_VALUE.밀리초();
+        int Spustiť_2 = telefón_VALUE.milisekunda();
         while (true) {
             KR = sieť_Vrstvy.dostať(sieť_rukoväť[기술], prenos_údaje, 1024, 0);
             if (KR != -11) break;
             if ((Nastavenia & 64) != 0 || (otvoriť_Nastavenia[기술] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[기술] > 0 && telefón_VALUE.밀리초() - Spustiť_2 >= 수신대기밀리초[기술]) return -11;
+            if (수신대기밀리초[기술] > 0 && telefón_VALUE.milisekunda() - Spustiť_2 >= 수신대기밀리초[기술]) return -11;
             if (telefón_VALUE.사용자남은밀리초() <= 10) return -11;
             telefón_VALUE.잠시양보();
         }
@@ -318,7 +318,7 @@ public final class 파일서술자관리 {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
         if (!실행관리.klip(dĺžka_adresa, 4)) return -14;
-        int dĺžka_VALUE = 실행관리.수(dĺžka_adresa);
+        int dĺžka_VALUE = 실행관리.číslo(dĺžka_adresa);
         if (dĺžka_VALUE < 0) return -22;
         if (!실행관리.klip(adresa, dĺžka_VALUE < 16 ? dĺžka_VALUE : 16)) return -14;
         int 칸 = sieť_Vrstvy.INDEX(sieť_rukoväť[기술]);
@@ -326,11 +326,11 @@ public final class 파일서술자관리 {
         실행관리.수쓰기(dĺžka_adresa, 16);
         return 0;
     }
-    static int množina_dostať_TIMEOUT(int 서술자, int 밀리초) {
+    static int množina_dostať_TIMEOUT(int 서술자, int milisekunda) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[기술] = 밀리초;
+        if (milisekunda < 0 || milisekunda > 2000) return -22;
+        수신대기밀리초[기술] = milisekunda;
         return 0;
     }
 }

@@ -1,0 +1,141 @@
+original	lemma	evidence
+가상기계	virtual machine	technical
+가상주소	virtual address	technical
+가운데	centre	common
+가운데	middle	common
+개입중단번호	interrupt number	technical
+개입중단처리기	interrupt handler	technical
+거리	distance	common
+결과	result	common
+경계	boundary	common
+구문나무	syntax tree	technical
+글	text	common
+글꼴	computer font	technical
+글쇠판	computer keyboard	technical
+기억	computer memory	technical
+기억공간	memory region	technical
+기억장벽	memory barrier	technical
+기호	symbol	common
+길이	length	common
+깊이	depth	common
+까닭	cause	common
+나라	country	common
+낱말해석기	lexer	technical
+너비	width	common
+넷째	fourth	common
+높이	height	common
+다섯째	fifth	common
+단어	word	common
+단위	unit	common
+동작	action	common
+둘	two	common
+둘째	second	common
+뜻	meaning	common
+라이브러리	library (software)	common
+라이브러리	software library	technical
+량	quantity	common
+망	computer network	technical
+망주소	network address	technical
+명령줄	command line	technical
+명령해석기	command interpreter	technical
+모양	shape	common
+문자열상수	string literal	technical
+밀리초	millisecond	technical
+바이트	byte	common
+바이트코드	bytecode	technical
+반환형	return type	technical
+방향	direction	common
+배열길이	array length	technical
+변경	change	common
+변수이름	variable name	technical
+붙임판	clipboard	technical
+붙임판	clipboard (computing)	technical
+비트	bit (computing)	common
+사각형	rectangle	common
+상대경로	relative path	technical
+상수모음	constant pool	technical
+색	color	common
+색	colour	common
+설명	description	common
+성공	success	common
+셋째	third	common
+소유자	owner	common
+소켓	network socket	technical
+속도	speed	common
+수	number	common
+스택	operand stack	technical
+시간	time	common
+실패	failure	common
+실행권한	execute permission	technical
+아이피	IP address	technical
+암호	password	technical
+언어	language	common
+열	column	common
+예제	example	common
+오류	error	common
+오류값	error code	technical
+오른쪽	right side	common
+왼쪽	left side	common
+용량	capacity	common
+원문	source code	technical
+위치	location	common
+위치	position	common
+이더넷틀	ethernet frame	technical
+이름	name	common
+이유	reason	common
+인터넷주소	IPv4 address	technical
+입력흐름	input stream	technical
+자료	data	common
+자료형	data type	technical
+작업문맥바꾸기	context switch	technical
+저장기	computer register	technical
+저장기	processor register	technical
+전문	datagram	technical
+점	point	common
+접근권한	access permissions	technical
+접속번호	port number	technical
+정보	information	common
+정수	integer	common
+정의	definition	common
+조건	condition	common
+주소공간	address space	technical
+주소범위	address range	technical
+진입	entry point	technical
+쪽표	page table	technical
+첫째	first	common
+체계	operating system	technical
+체계호출	system call	technical
+최대	maximum	common
+최소	minimum	common
+출력흐름	output stream	technical
+커널중단	kernel panic	technical
+컴파일러	compiler (computing)	technical
+크기	size	common
+큰끝	big endian	technical
+클래스명	class name	technical
+통신	communication	common
+통신주소	socket address	technical
+파일	computer file	technical
+파일기술자	file handle	technical
+파일명	file name	technical
+파일명	filename	technical
+파일상태	file status	technical
+파일서술자	file descriptor	technical
+파일전송	file transfer	technical
+파일체계	file system	technical
+파일크기	file size	technical
+편집기	text editor	technical
+포인터	pointer (computing)	technical
+프로그램	computer program	technical
+필드이름	field name	technical
+하나	one	common
+하드웨어	computer hardware	technical
+함수형식	method descriptor	technical
+행	row	common
+화면	computer screen	technical
+화면크기	screen size	technical
+화면해상도	screen resolution	technical
+화상	bitmap	technical
+화소	pixel	technical
+환경	environment	common
+후보	candidate	common

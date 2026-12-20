@@ -35,7 +35,7 @@ def ruith():
     cruth_clò_dàta = (tilg_freumh / 'vendor/terminal-font.bin').read_bytes()
     if len(cruth_clò_dàta) != 65616 * 32 or hashlib.sha256(cruth_clò_dàta).hexdigest() != cruth_clò_fios['sha256']:
         raise SystemExit('tèirmineal cruth_clò_VALUE atharraich_am_meud/SHA256 불일치')
-    às_phortaich_clàr = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.입력', 'java_task': 'eitean.작업', 'jfs_path_start': 'cuimhne_faidhlichean.slighe_Start',
+    às_phortaich_clàr = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.às_chur', 'jshell_input': '셸입출력.Innteart', 'java_task': 'eitean.작업', 'jfs_path_start': 'cuimhne_faidhlichean.slighe_Start',
                'jfs_path_byte': 'cuimhne_faidhlichean.slighe_baidht', 'jfs_open': 'cuimhne_faidhlichean.fosgail',
                'jfs_read': 'cuimhne_faidhlichean.읽기', 'jfs_write': 'cuimhne_faidhlichean.sgrìobh',
                'jfs_seek': 'cuimhne_faidhlichean.sir_suidhich', 'jfs_close': 'cuimhne_faidhlichean.dùin',
@@ -58,7 +58,7 @@ def ruith():
         if samhla_VALUE.startswith('jstream_') or samhla_VALUE.startswith('jnet_') and samhla_VALUE not in ('jnet_put', 'jnet_get'):
             às_phortaich_clàr[samhla_VALUE.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = às_phortaich_clàr.pop(samhla_VALUE)
     예제들 = ['public final class trusgan { public static void Ullaich() {']
-    for Slighe in sorted((tilg_freumh / '예제').iterdir()):
+    for Slighe in sorted((tilg_freumh / 'Buill_eisimpleir').iterdir()):
         if Slighe.is_file():
             예제들.append('명령해석기.stadaigeach_faidhle(%s, %s);' %
                 (json.dumps(Slighe.name), json.dumps(Slighe.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def ruith():
         clas_slighe = Path(작업경로)
         gnìomhaich_àithne(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', clas_slighe, '-sourcepath', clas_slighe, '-d', clas_slighe] + sorted((tilg_freumh / 'tùs').glob('*.java')) + [tog_slighe / 'trusgan.java', tog_slighe / '예제꾸러미.java'])
-        # faidhle·slige·uinneag 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # faidhle·slige·uinneag 세션·통신과 Java sgàilean 합성 배열을 모두 수용한다.
         argamaid_ARRAY = ['sh', 저장소 / 'compiler/미리번역.sh', '--entry', 'eitean.ruith', '--heap-words', '1048576', '-o', tog_slighe / 'kernel-java.c']
         for samhla_VALUE, dòigh_cur_a_steach in sorted(às_phortaich_clàr.items()):
             argamaid_ARRAY += ['--export', samhla_VALUE + '=' + dòigh_cur_a_steach]

@@ -48,7 +48,7 @@ public final class файл_тутуму {
         if (Аты == null) {
             throw new NullPointerException("Файл 이름이 없습니다.");
         }
-        String 결과 = Аты.startsWith("/") ? Аты.substring(1) : Аты;
-        return 결과.toUpperCase(Locale.ROOT);
+        String натыйжа = Аты.startsWith("/") ? Аты.substring(1) : Аты;
+        return натыйжа.toUpperCase(Locale.ROOT);
     }
 }

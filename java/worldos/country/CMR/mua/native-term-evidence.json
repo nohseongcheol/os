@@ -38,5 +38,96 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "둘": "gwa",
+      "초": "Cok_comme_ma_laŋ_tǝ_biŋ",
+      "하나": "vaŋno",
+      "계속": "cee_gahpel_ne_yebɓe",
+      "성공": "yeb_mai_mu_cii_ɓo",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "계속": [
+      "cee gahpel ne yebɓe",
+      "commonvoice/mua/pages/contribute/common.ftl#continue"
+    ],
+    "둘": [
+      "gwa",
+      "number-tables/mundang.htm"
+    ],
+    "성공": [
+      "yeb mai mu cii ɓo",
+      "commonvoice/mua/pages/contribute/common.ftl#success"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "초": [
+      "Cok comme ma laŋ tǝ biŋ",
+      "cldr/date-field-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "vaŋno",
+      "number-tables/mundang.htm"
+    ]
+  },
+  "dictionary_sources": {
+    "commonvoice/mua/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mua/pages/contribute/common.ftl"
+    },
+    "number-tables/mundang.htm": {
+      "language": "Mundang",
+      "sha256": "0c3176876704cacb2046e171ee9de3f71ddc4bfd64600d5a1c81e7a546dd91ac",
+      "url": "https://www.omniglot.com/language/numbers/mundang.htm"
+    },
+    "commonvoice/mua/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mua/pages/contribute/common.ftl"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
   }
 }

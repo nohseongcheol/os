@@ -228,9 +228,9 @@ err_t ਤਿਆਰ_ਕਰੋ_ਸਖ਼ਤ_ਮੇਹਨਤੀ_ਨੈਟਵਰਕ(
 }
 void 유선망살피기(struct netif *ਤਜਵੀਜ_ਕੀਮਤ) {
     if (!ਸਖ਼ਤ_ਮੇਹਨਤੀ_ਕੀਮਤ.ਤਿਆਰ_ਕਰੋ) return;
-    uintptr_t 지금 = 보드밀리초();
-    if (지금 >= ਸਖ਼ਤ_ਮੇਹਨਤੀ_ਕੀਮਤ.ਤਸਦੀਕ_ਅਗਲਾ_ਆਇਟਮ) {
-        ਸਖ਼ਤ_ਮੇਹਨਤੀ_ਕੀਮਤ.ਤਸਦੀਕ_ਅਗਲਾ_ਆਇਟਮ = 지금 + 500;
+    uintptr_t ਹੁਣੇ = 보드밀리초();
+    if (ਹੁਣੇ >= ਸਖ਼ਤ_ਮੇਹਨਤੀ_ਕੀਮਤ.ਤਸਦੀਕ_ਅਗਲਾ_ਆਇਟਮ) {
+        ਸਖ਼ਤ_ਮੇਹਨਤੀ_ਕੀਮਤ.ਤਸਦੀਕ_ਅਗਲਾ_ਆਇਟਮ = ਹੁਣੇ + 500;
         물리읽기(BRGPHY_MII_BMSR);
         int ਸਥਿਤੀ_ਕੀਮਤ = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned ਮੈਥਡ_ਮੋਡ = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
@@ -253,8 +253,8 @@ void 유선망살피기(struct netif *ਤਜਵੀਜ_ਕੀਮਤ) {
         ਸਿੰਕ_ਕਰੋ();
         uint32_t ਸਥਿਤੀ_ਕੀਮਤ = 유선저장기(GENET_RX_DESC_STATUS(ਸਥਿਤੀ_ਬਦਲੋ_ਅਨੁਕ੍ਰਮਣਿਕਾ));
         unsigned ਲੰਬਾਈ_ਕੀਮਤ = (ਸਥਿਤੀ_ਕੀਮਤ & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((ਸਥਿਤੀ_ਕੀਮਤ & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || ਲੰਬਾਈ_ਕੀਮਤ < 16 || ਲੰਬਾਈ_ਕੀਮਤ > 1538) ਸਖ਼ਤ_ਮੇਹਨਤੀ_ਕੀਮਤ.집계[4]++;
+        uint32_t ਸੀਂ = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((ਸਥਿਤੀ_ਕੀਮਤ & (ਸੀਂ | GENET_RX_DESC_STATUS_RX_ERROR)) != ਸੀਂ || ਲੰਬਾਈ_ਕੀਮਤ < 16 || ਲੰਬਾਈ_ਕੀਮਤ > 1538) ਸਖ਼ਤ_ਮੇਹਨਤੀ_ਕੀਮਤ.집계[4]++;
         else {
             ਸਾਫ਼_ਕੈਸ਼(ਸਖ਼ਤ_ਮੇਹਨਤੀ_ਕੀਮਤ.받기[ਸਥਿਤੀ_ਬਦਲੋ_ਅਨੁਕ੍ਰਮਣਿਕਾ], ਲੰਬਾਈ_ਕੀਮਤ, 1);
             struct pbuf *ਸਮੱਗਰੀ = pbuf_alloc(PBUF_RAW, ਲੰਬਾਈ_ਕੀਮਤ - 2, PBUF_POOL);

@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_اکھر	functional-proposal
+test_언어	test_بولی	functional-proposal
 가닥	لڑی_قدر	functional-proposal
 가닥객체	لڑی_آبجیکٹ	functional-proposal
 가닥대상	لڑی_ہدف	functional-proposal
@@ -38,6 +40,7 @@ original	localized	status
 게스트주소	مہمان_پتا_4bde7f91	functional-proposal
 게스트파일	مہمان_فائل	functional-proposal
 게시	چھاپو_قدر	functional-proposal
+결과	نَتِیجَہ	functional-proposal
 겹	پوشش_قدر	functional-proposal
 경로	راہ	functional-proposal
 경로검사	پڑتال_راہ	functional-proposal
@@ -51,6 +54,7 @@ original	localized	status
 경로이름	راہ_ناں	functional-proposal
 경로인수	راہ_دلیل	functional-proposal
 경로확인	تریخ_دے_مطابق_کرو_راہ	functional-proposal
+계산	لیکھا	functional-proposal
 계승	فیکٹوریل	functional-proposal
 계층	پرت_قدر	functional-proposal
 고객	گاہک_قدر	functional-proposal
@@ -161,6 +165,8 @@ original	localized	status
 끝점	ختم_کرو_مقام	functional-proposal
 끝주소	ختم_کرو_پتا	functional-proposal
 끼워넣기	شامل_کرو	functional-proposal
+나누기	وڈی_تقسیم_دی_علامت	functional-proposal
+나라	ملک	functional-proposal
 내려받기	ڈاؤن_لوڈ	functional-proposal
 내보낼함수	برآمد_طریقہ	functional-proposal
 내부값	مقامی	functional-proposal
@@ -170,6 +176,7 @@ original	localized	status
 내용자료	پے_لوڈ_کوائف	functional-proposal
 넘침	اوور_فلو_قدر	functional-proposal
 넘침여부	اوور_فلو	functional-proposal
+높이	بوٹا	functional-proposal
 누르기	کلک_کرو_بٹن	functional-proposal
 다리	برج_قدر	functional-proposal
 다리형	برج_ٹائپ_کرو	functional-proposal
@@ -187,6 +194,7 @@ original	localized	status
 대화	متعامل_سیشن	functional-proposal
 대화허용	اجازت_متعامل	functional-proposal
 대화형	متعامل	functional-proposal
+더하기	وڈی_جمع_دی_علامت	functional-proposal
 도구	اوزار	functional-proposal
 도구글자	ٹول_کریکٹر	functional-proposal
 도구닫기	ٹول_بند_کرو	functional-proposal
@@ -207,6 +215,8 @@ original	localized	status
 되돌림변경	کالعدم_تبدیلیاں	functional-proposal
 되돌림자료	کالعدم_کوائف	functional-proposal
 되돌림저장	پڑتال_جگہ	functional-proposal
+둘	دو	functional-proposal
+둘째	دوجا	functional-proposal
 뒤	پیچھے_قدر	functional-proposal
 뒤길이	پیچھے_قدر_لمبائی	functional-proposal
 뒤형	پیچھے_قدر_ٹائپ_کرو	functional-proposal
@@ -392,6 +402,7 @@ original	localized	status
 빌드	بلڈ_نظام	functional-proposal
 빌드경로	بلڈ_راہ	functional-proposal
 빌드하기	بلڈ	functional-proposal
+빼기	وڈی_منفی_دی_علامت	functional-proposal
 사건	واقعہ	functional-proposal
 사건들	ایونٹس_فرست	functional-proposal
 사건목록	واقعہ_فرست	functional-proposal
@@ -469,6 +480,7 @@ original	localized	status
 설치경로	تنصیب_کاری_راہ	functional-proposal
 세로이동	عمودی	functional-proposal
 셈통	شمار_کرنڑ_آلا_قدر	functional-proposal
+셋째	تیجا	functional-proposal
 셸	شیل	functional-proposal
 셸도구	شیل_اوزار	functional-proposal
 셸암호	شیل_لفظی_کنجی	functional-proposal
@@ -686,6 +698,7 @@ original	localized	status
 자르기	کاٹو_قدر	functional-proposal
 자리값	اشاریہ_قدر	functional-proposal
 자릿값	عدد_2b3a32b5	functional-proposal
+자바	Java	functional-proposal
 자식	بچہ_قدر	functional-proposal
 자식공간	بچہ_جگہ	functional-proposal
 자식식별자	بچہ_شناخت_کرنڑ_آلا	functional-proposal
@@ -771,6 +784,7 @@ original	localized	status
 종가닥	درجہ_لڑی	functional-proposal
 종료	خارج_کرو_ایپ	functional-proposal
 종료정책	پالیسی	functional-proposal
+종류	قسم	functional-proposal
 종상태	درجہ_تعریف_حالت	functional-proposal
 종이름	درجہ_تعریف_ناں	functional-proposal
 종적재	لوڈ_کرو_درجہ_تعریف	functional-proposal
@@ -861,6 +875,7 @@ original	localized	status
 처리	عمل_قدر_داخلہ	functional-proposal
 처리방식	عمل_موڈ	functional-proposal
 첨자	ذیلی_نوشتہ_قدر	functional-proposal
+첫째	پہلا	functional-proposal
 체계	آپریٹنگ_سسٹم_قدر	functional-proposal
 체계도구	نظام_ٹول	functional-proposal
 체계이름	نظام_ناں	functional-proposal
@@ -948,6 +963,7 @@ original	localized	status
 틀처리	عمل_فریم	functional-proposal
 틀초기화	آغاز_کرو_فریم	functional-proposal
 틀함수	فریم_طریقہ	functional-proposal
+파이썬	Python	functional-proposal
 파일	فائل	functional-proposal
 파일객체열기	بنڑاؤ_فائل_آبجیکٹ	functional-proposal
 파일기술자	فائل_نبٹنا	functional-proposal
@@ -1030,6 +1046,7 @@ original	localized	status
 필드	قطعہ_قدر	functional-proposal
 필드상수	قطعہ_مستقل	functional-proposal
 필드이름	قطعہ_ناں	functional-proposal
+하나	ہک	functional-proposal
 한국	پاکستان	functional-proposal
 할당	مختص_کرو_ذخیرہ	functional-proposal
 할일	ٹاسک_کم	functional-proposal

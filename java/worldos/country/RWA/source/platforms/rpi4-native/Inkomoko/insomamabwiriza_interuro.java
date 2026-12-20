@@ -4,7 +4,7 @@ public final class insomamabwiriza_interuro {
     static int[] Inkomoko = new int[4 * 4096], 종류 = new int[4 * 128], ihuriro = new int[4 * 128], 끝 = new int[4 * 128];
     static int[] 변수이름 = new int[16 * 32], 변수값 = new int[16 * 256], 이름길이 = new int[16], agaciro_uburebure = new int[16];
     static int[] sikiributi_agaciro = new int[4 * 16384];
-    static int imimerere_agaciro, 깊이, 쓴수;
+    static int imimerere_agaciro, Ubujyakuzimu, 쓴수;
     static boolean 연결중, sikiributi_kurangiza, umugereka_ikosa;
     static boolean izina_inyuguti(int 문자값) { return 문자값 >= 'a' && 문자값 <= 'z' || 문자값 >= 'A' && 문자값 <= 'Z' || 문자값 == '_' || 문자값 >= 128; }
     static boolean 이름뒤(int 문자값) { return izina_inyuguti(문자값) || 문자값 >= '0' && 문자값 <= '9'; }
@@ -25,7 +25,7 @@ public final class insomamabwiriza_interuro {
                 int 따옴표 = 0;
                 while (현재자리 < 항목수) {
                     문자값 = Inkomoko[기준자리 + 현재자리];
-                    if (문자값 == '`' && 따옴표 != 39 || 문자값 == '$' && 따옴표 != 39 && 현재자리 + 1 < 항목수 && Inkomoko[기준자리 + 현재자리 + 1] == '(') { IKOSA("Icyo_wifuza 결과 치환은 지원하지 않습니다"); return -1; }
+                    if (문자값 == '`' && 따옴표 != 39 || 문자값 == '$' && 따옴표 != 39 && 현재자리 + 1 < 항목수 && Inkomoko[기준자리 + 현재자리 + 1] == '(') { IKOSA("Icyo_wifuza Igisubizo 치환은 지원하지 않습니다"); return -1; }
                     if (문자값 == '\\' && 따옴표 != 39) { if (++현재자리 == 항목수) { IKOSA("umurongo 끝의 역빗금 뒤에 문자가 필요합니다"); return -1; } 현재자리++; continue; }
                     if (문자값 == 따옴표) { 따옴표 = 0; 현재자리++; continue; }
                     if (따옴표 == 0 && (문자값 == 39 || 문자값 == 34)) { 따옴표 = 문자값; 현재자리++; continue; }
@@ -136,7 +136,7 @@ public final class insomamabwiriza_interuro {
                     명령해석기.토큰수 = 0; 쓴수 = 0; umugereka_ikosa = false;
                     for (int gukora_mu_matsinda_umugerekashakiro = 읽는자리; gukora_mu_matsinda_umugerekashakiro < 다음자리; gukora_mu_matsinda_umugerekashakiro++) {
                         int 자료종류 = 종류[중첩깊이 * 128 + gukora_mu_matsinda_umugerekashakiro];
-                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { IKOSA("입력 전환이 겹쳤습니다"); return; } 입력쪽 = ++gukora_mu_matsinda_umugerekashakiro; } else { if (출력쪽 >= 0) { IKOSA("출력 전환이 겹쳤습니다"); return; } 출력쪽 = ++gukora_mu_matsinda_umugerekashakiro; 출력방식 = 자료종류; } continue; }
+                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { IKOSA("Iyinjiza 전환이 겹쳤습니다"); return; } 입력쪽 = ++gukora_mu_matsinda_umugerekashakiro; } else { if (출력쪽 >= 0) { IKOSA("출력 전환이 겹쳤습니다"); return; } 출력쪽 = ++gukora_mu_matsinda_umugerekashakiro; 출력방식 = 자료종류; } continue; }
                         if (명령해석기.토큰수 == 32) { IKOSA("인수가 너무 많습니다"); return; }
                         int ingingo_umugerekashakiro = 명령해석기.토큰수++; 명령해석기.시작점[ingingo_umugerekashakiro] = 쓴수;
                         if (!Ijambo_agaciro(gukora_mu_matsinda_umugerekashakiro, 중첩깊이)) return;
@@ -155,10 +155,10 @@ public final class insomamabwiriza_interuro {
                         if (입출력바꿈 == 0) 셸입출력.입력파일 = 처리값; else 셸입출력.dosiye_yasohotse = 처리값;
                     }
                     셸입출력.Kwemerera_interfacebikorana = 중첩깊이 == 0 && 읽는자리 == 0 && 다음자리 == 총수;
-                    깊이 = 중첩깊이; 명령해석기.결과 = 0; 보드.입출력전환(1);
+                    Ubujyakuzimu = 중첩깊이; 명령해석기.Igisubizo = 0; 보드.입출력전환(1);
                     명령해석기.Icyo_wifuza();
                     보드.터미널(3);
-                    int 반환값 = 명령해석기.결과, Stream_ikosa = 셸입출력.kudakora_agaciro;
+                    int 반환값 = 명령해석기.Igisubizo, Stream_ikosa = 셸입출력.kudakora_agaciro;
                     셸입출력.끝(); 연결중 = false;
                     imimerere_agaciro = Stream_ikosa < 0 ? 1 : 반환값;
                     if (Stream_ikosa < 0) { 명령해석기.IKOSA(Stream_ikosa); return; }
@@ -171,8 +171,8 @@ public final class insomamabwiriza_interuro {
         }
     }
     static void gukora_dosiye() {
-        if (명령해석기.토큰수 != 2 || 깊이 >= 3) { 명령해석기.결과 = 2; 단말.kwandika("사용법: sh Idosiye (중첩 깊이 <= 3)\n"); return; }
-        int 중첩깊이 = 깊이 + 1, 처리값 = 명령해석기.Inzira(1); if (처리값 >= 0) 처리값 = ububiko_Dosiye.Gufungura(0);
+        if (명령해석기.토큰수 != 2 || Ubujyakuzimu >= 3) { 명령해석기.Igisubizo = 2; 단말.kwandika("사용법: sh Idosiye (중첩 Ubujyakuzimu <= 3)\n"); return; }
+        int 중첩깊이 = Ubujyakuzimu + 1, 처리값 = 명령해석기.Inzira(1); if (처리값 >= 0) 처리값 = ububiko_Dosiye.Gufungura(0);
         if (처리값 < 0) { 명령해석기.IKOSA(처리값); return; }
         int 항목수 = 0, bayiti_amakurushingiro;
         while ((bayiti_amakurushingiro = ububiko_Dosiye.읽기(처리값)) != 256 && bayiti_amakurushingiro >= 0 && 항목수 < 16384) sikiributi_agaciro[중첩깊이 * 16384 + 항목수++] = bayiti_amakurushingiro;
@@ -182,6 +182,6 @@ public final class insomamabwiriza_interuro {
             int 유효길이 = 끝자리 - 읽는자리; if (유효길이 > 0 && sikiributi_agaciro[중첩깊이 * 16384 + 끝자리 - 1] == 13) 유효길이--;
             gukora_ibwiriza(sikiributi_agaciro, 중첩깊이 * 16384 + 읽는자리, 유효길이, 중첩깊이); 읽는자리 = 끝자리 + 1;
         }
-        명령해석기.결과 = imimerere_agaciro; sikiributi_kurangiza = false; 깊이 = 중첩깊이 - 1;
+        명령해석기.Igisubizo = imimerere_agaciro; sikiributi_kurangiza = false; Ubujyakuzimu = 중첩깊이 - 1;
     }
 }

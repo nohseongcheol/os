@@ -9,17 +9,17 @@ from pathlib import Path
 구현 = 씨.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
 class мөр_утга_6ca8363c(씨.Structure): _fields_ = [('өгөгдөл',씨.c_void_p),('үзүүлэх_утга',씨.c_uint)]
 class курсор_утга(씨.Structure): _fields_ = [('종류',씨.c_uint),('보조',씨.c_int),('өгөгдөл',씨.c_void_p*3)]
-class 위치(씨.Structure): _fields_ = [('өгөгдөл',씨.c_void_p*2),('Оффсет_утга',씨.c_uint)]
+class Байрлал(씨.Structure): _fields_ = [('өгөгдөл',씨.c_void_p*2),('Оффсет_утга',씨.c_uint)]
 def ФУНКЦ_утга(Нэр, 반환, *인수):
     оролт_утга = getattr(구현, Нэр); оролт_утга.restype = 반환; оролт_утга.argtypes = list(인수); return оролт_утга
 글얻기 = ФУНКЦ_утга('clang_getCString',씨.c_char_p,мөр_утга_6ca8363c)
 гарц_Бичвэр = ФУНКЦ_утга('clang_disposeString',None,мөр_утга_6ca8363c)
 def Бичвэр(утга):
-    결과 = (글얻기(утга) or b'').decode('utf-8'); гарц_Бичвэр(утга); return 결과
+    дүн = (글얻기(утга) or b'').decode('utf-8'); гарц_Бичвэр(утга); return дүн
 이름얻기 = ФУНКЦ_утга('clang_getCursorSpelling',мөр_утга_6ca8363c,курсор_утга)
 참조얻기 = ФУНКЦ_утга('clang_getCursorReferenced',курсор_утга,курсор_утга)
-위치얻기 = ФУНКЦ_утга('clang_getCursorLocation',위치,курсор_утга)
-파일위치 = ФУНКЦ_утга('clang_getFileLocation',None,위치,씨.POINTER(씨.c_void_p),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint))
+위치얻기 = ФУНКЦ_утга('clang_getCursorLocation',Байрлал,курсор_утга)
+파일위치 = ФУНКЦ_утга('clang_getFileLocation',None,Байрлал,씨.POINTER(씨.c_void_p),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint))
 файл_оролт_нэр = ФУНКЦ_утга('clang_getFileName',мөр_утга_6ca8363c,씨.c_void_p)
 ЦОР_ГАНЦ_нэр = ФУНКЦ_утга('clang_getCursorUSR',мөр_утга_6ca8363c,курсор_утга)
 연결종류 = ФУНКЦ_утга('clang_getCursorLinkage',씨.c_uint,курсор_утга)
@@ -43,7 +43,7 @@ def 자리(оролт_утга):
 def Гүйцэтгэх_команд():
     색인 = 생성(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # 번역기.c는 자체 선언 없이 TinyCC 외부 단일 Орчуулах_эх 단위만 포함한다.
-    # 외부 선언을 자체 이름으로 세지 않으며, бодит_өгөгдөл 빌드에서는 계속 컴파일한다.
+    # 외부 선언을 자체 이름으로 세지 않으며, бодит_өгөгдөл 빌드에서는 Үргэлжлүүлэх 컴파일한다.
     소유파일 = {str(ЗАМ.resolve()) for ЗАМ in 기준.rglob('*') if ЗАМ.suffix in ('.c','.h','.cpp','.inc')
               and not set(ЗАМ.relative_to(기준).parts)&{'build','dist','vendor','__pycache__'}
               and ЗАМ.relative_to(기준).as_posix() != '시언어번역기/번역기.c'}

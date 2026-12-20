@@ -16,8 +16,8 @@ def चलाउनुहोस्():
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('--sdk', type=Path, default=परियोजना_रूट.parent / 'rpi4/build/rootfs')
     तर्क = 해석기.parse_args()
-    출력 = परियोजना_रूट / 'build/verification/cosl-relink'
-    출력.mkdir(parents=True, exist_ok=True)
+    आगत = परियोजना_रूट / 'build/verification/cosl-relink'
+    आगत.mkdir(parents=True, exist_ok=True)
     रिपोर्ट_मान = {'passed': False, 'physical_board_tested': False, 'checks': [],
           'kernel_sha256': hashlib.sha256((परियोजना_रूट / 'build/kernel8.img').read_bytes()).hexdigest()}
     try:
@@ -30,7 +30,7 @@ def चलाउनुहोस्():
                 समूह_मान.extractall(str(मार्ग))
             स्रोत = मार्ग / 'jkoros-native-relink'
             def 재연결(नाम, 인수들):
-                with (출력 / नाम).open('wb') as लग_रेकर्ड:
+                with (आगत / नाम).open('wb') as लग_रेकर्ड:
                     subprocess.run(['python3', 'relink.py'] + 인수들, cwd=str(स्रोत),
                                    stdout=लग_रेकर्ड, stderr=subprocess.STDOUT, check=True, timeout=180)
             재연결('original.log', ['--verify'])
@@ -90,11 +90,11 @@ def चलाउनुहोस्():
                     except subprocess.TimeoutExpired:
                         प्रक्रिया_मान.kill()
                         प्रक्रिया_मान.wait()
-                (출력 / 'guest.log').write_bytes(लग_रेकर्ड)
+                (आगत / 'guest.log').write_bytes(लग_रेकर्ड)
         रिपोर्ट_मान['passed'] = True
         print(json.dumps(रिपोर्ट_मान, ensure_ascii=False, indent=2))
     finally:
-        (출력 / 'report.json').write_text(json.dumps(रिपोर्ट_मान, ensure_ascii=False, indent=2) + '\n')
+        (आगत / 'report.json').write_text(json.dumps(रिपोर्ट_मान, ensure_ascii=False, indent=2) + '\n')
 
 
 if __name__ == '__main__':

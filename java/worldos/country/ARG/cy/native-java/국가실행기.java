@@ -53,7 +53,7 @@ public final class 국가실행기 {
     }
     static String hash_ffeil(Path LLWYBR) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] data = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(LLWYBR)) { for (int hyd_VALUE; (hyd_VALUE = 입력.read(data)) >= 0;) 계산.update(data,0,hyd_VALUE); }
+        try (InputStream mewnbwn = Files.newInputStream(LLWYBR)) { for (int hyd_VALUE; (hyd_VALUE = mewnbwn.read(data)) >= 0;) 계산.update(data,0,hyd_VALUE); }
         return hash_SMS(계산.digest());
     }
     static String hash_SMS(byte[] data) {
@@ -76,14 +76,14 @@ public final class 국가실행기 {
     static void echdynnu(Path Archif_VALUE, Path cyrchfan_VALUE) throws Exception {
         for (String Enw : 명령출력(Arrays.asList("tar","-tzf",Archif_VALUE.toString())).split("\n")) 내부경로(cyrchfan_VALUE, Enw);
         for (String llinell : 명령출력(Arrays.asList("tar","-tvzf",Archif_VALUE.toString())).split("\n"))
-            if (!llinell.isEmpty() && llinell.charAt(0) != '-' && llinell.charAt(0) != 'd') throw new IOException("외부 링크 또는 특수 파일을 포함한 의존성");
+            if (!llinell.isEmpty() && llinell.charAt(0) != '-' && llinell.charAt(0) != 'd') throw new IOException("외부 링크 또는 Arbennig 파일을 포함한 의존성");
         Files.createDirectories(cyrchfan_VALUE);
         int cyflwr_VALUE = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",Archif_VALUE.toString(),"-C",cyrchfan_VALUE.toString()).inheritIO().start().waitFor();
         if (cyflwr_VALUE != 0) throw new IOException("의존성 Archif_VALUE rhyddhau_Storio methiant_VALUE");
     }
-    static void 호출(Path 작업경로, Path Offer, List<String> 인수, Map<String,String> 환경) throws Exception {
+    static void 호출(Path 작업경로, Path Offer, List<String> 인수, Map<String,String> amgylchedd) throws Exception {
         List<String> Gorchymyn = new ArrayList<>(Arrays.asList("python3", Offer.toString())); Gorchymyn.addAll(인수);
-        ProcessBuilder Gweithredu_gorchymyn = new ProcessBuilder(Gorchymyn).directory(작업경로.toFile()).inheritIO(); Gweithredu_gorchymyn.environment().putAll(환경);
+        ProcessBuilder Gweithredu_gorchymyn = new ProcessBuilder(Gorchymyn).directory(작업경로.toFile()).inheritIO(); Gweithredu_gorchymyn.environment().putAll(amgylchedd);
         int cyflwr_VALUE = Gweithredu_gorchymyn.start().waitFor(); if (cyflwr_VALUE != 0) throw new IOException("Offer methiant_VALUE: " + Offer + " (" + cyflwr_VALUE + ")");
     }
     @SuppressWarnings("unchecked")
@@ -104,40 +104,40 @@ public final class 국가실행기 {
         if (!hash_ffeil(Archif_VALUE).equals(기대해시)) throw new IOException("의존성 SHA-256 불일치");
         Path 표식 = ffynhonnell_coeden.resolve(".vendor-sha256");
         if (!Files.isRegularFile(표식) || !Files.readString(표식).trim().equals(기대해시)) { echdynnu(Archif_VALUE, ffynhonnell_coeden); Files.writeString(표식,기대해시 + "\n"); }
-        Map<String,String> 환경 = new HashMap<>(System.getenv());
+        Map<String,String> amgylchedd = new HashMap<>(System.getenv());
         Path ipConfig = null;
-        if (환경.containsKey("IP_CONFIG")) ipConfig = Paths.get(환경.get("IP_CONFIG")).toAbsolutePath().normalize();
+        if (amgylchedd.containsKey("IP_CONFIG")) ipConfig = Paths.get(amgylchedd.get("IP_CONFIG")).toAbsolutePath().normalize();
         else for (Path parent = prosiect_gwraidd; parent != null; parent = parent.getParent()) {
             if (Files.isRegularFile(parent.resolve("ip.conf"))) { ipConfig = parent.resolve("ip.conf"); break; }
         }
         if (ipConfig == null) ipConfig = ffynhonnell_coeden.resolve("ip.conf");
         if (!Files.isRegularFile(ipConfig)) throw new IOException("Missing ip.conf: " + ipConfig);
-        환경.put("IP_CONFIG", ipConfig.toString());
-        if (Arrays.asList("run","desktop","test-system").contains(Gweithrediad) && !환경.containsKey("QEMU_AARCH64")) {
+        amgylchedd.put("IP_CONFIG", ipConfig.toString());
+        if (Arrays.asList("run","desktop","test-system").contains(Gweithrediad) && !amgylchedd.containsKey("QEMU_AARCH64")) {
             Path Rhaglen_lansiwr = adnodd_VALUE.resolve("host/qemu"), 실행기표식 = adnodd_VALUE.resolve("host/.qemu-sha256");
             String lansiwr_hash = (String)Gosodiadau.get("qemu_sha256");
             if (!Files.isRegularFile(Rhaglen_lansiwr) || !Files.isRegularFile(실행기표식) || !Files.readString(실행기표식).trim().equals(lansiwr_hash)) {
                 Path lansiwr_Archif = adnodd_VALUE.resolve("qemu-host.tar.gz"); if (!hash_ffeil(lansiwr_Archif).equals(lansiwr_hash)) throw new IOException("QEMU SHA-256 불일치");
                 echdynnu(lansiwr_Archif,adnodd_VALUE.resolve("host")); Files.writeString(실행기표식,lansiwr_hash + "\n");
             }
-            환경.put("QEMU_AARCH64",Rhaglen_lansiwr.toString());
+            amgylchedd.put("QEMU_AARCH64",Rhaglen_lansiwr.toString());
         }
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
         for (String Enw : 소유파일들) { 계산.update(Enw.getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(내부경로(ffynhonnell_coeden,Enw))); }
         계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
         String ffynhonnell_hash = hash_SMS(계산.digest()); Path 빌드표식 = cnewyllyn_VALUE.resolve("build/worldos-source.sha256");
         if (Gweithrediad.equals("build") || !Files.isRegularFile(빌드표식) || !Files.readString(빌드표식).trim().equals(ffynhonnell_hash)) {
-            호출(cnewyllyn_VALUE,내부경로(cnewyllyn_VALUE,(String)Gosodiadau.get("builder")),Collections.emptyList(),환경);
+            호출(cnewyllyn_VALUE,내부경로(cnewyllyn_VALUE,(String)Gosodiadau.get("builder")),Collections.emptyList(),amgylchedd);
             Files.writeString(빌드표식,ffynhonnell_hash + "\n");
         }
         List<String> 추가인수 = new ArrayList<>(Arrays.asList(인수).subList(1,인수.length));
         if (Gweithrediad.equals("run") || Gweithrediad.equals("desktop")) {
             if (Gweithrediad.equals("desktop")) 추가인수.add(0,"--desktop");
-            호출(cnewyllyn_VALUE,내부경로(cnewyllyn_VALUE,(String)Gosodiadau.get("runner")),추가인수,환경);
-        } else if (Gweithrediad.equals("image")) 호출(cnewyllyn_VALUE,내부경로(cnewyllyn_VALUE,(String)Gosodiadau.get("image_builder")),추가인수,환경);
+            호출(cnewyllyn_VALUE,내부경로(cnewyllyn_VALUE,(String)Gosodiadau.get("runner")),추가인수,amgylchedd);
+        } else if (Gweithrediad.equals("image")) 호출(cnewyllyn_VALUE,내부경로(cnewyllyn_VALUE,(String)Gosodiadau.get("image_builder")),추가인수,amgylchedd);
         else if (Gweithrediad.equals("test-system")) {
             추가인수.add(0,prosiect_gwraidd.toString()); 추가인수.add(0,"--edition");
-            호출(cnewyllyn_VALUE,내부경로(cnewyllyn_VALUE,(String)Gosodiadau.get("system_tester")),추가인수,환경);
+            호출(cnewyllyn_VALUE,내부경로(cnewyllyn_VALUE,(String)Gosodiadau.get("system_tester")),추가인수,amgylchedd);
         }
     }
 }

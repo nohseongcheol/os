@@ -11,7 +11,7 @@ public final class веза {
         } catch (java.io.IOException ГРЕШКА) { throw конвертовати_изузетак.У_И(ГРЕШКА); }
         catch (RuntimeException ГРЕШКА) { throw конвертовати_изузетак.Изврши_команда(ГРЕШКА); }
     }
-    public 입력흐름 입력() throws У_И_изузетак {
+    public 입력흐름 Унос() throws У_И_изузетак {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException ГРЕШКА) { throw конвертовати_изузетак.У_И(ГРЕШКА); }
         catch (RuntimeException ГРЕШКА) { throw конвертовати_изузетак.Изврши_команда(ГРЕШКА); }
@@ -21,15 +21,15 @@ public final class веза {
         } catch (java.io.IOException ГРЕШКА) { throw конвертовати_изузетак.У_И(ГРЕШКА); }
         catch (RuntimeException ГРЕШКА) { throw конвертовати_изузетак.Изврши_команда(ГРЕШКА); }
     }
-    public void 대기시간(int 밀리초) throws У_И_изузетак {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void 대기시간(int милисекунда) throws У_И_изузетак {
+        try { 표준연결.setSoTimeout(милисекунда);
         } catch (java.io.IOException ГРЕШКА) { throw конвертовати_изузетак.У_И(ГРЕШКА); }
         catch (RuntimeException ГРЕШКА) { throw конвертовати_изузетак.Изврши_команда(ГРЕШКА); }
     }
     public int број_порта() { return 표준연결.getPort(); }
     public int локални_број_порта() { return 표준연결.getLocalPort(); }
     public boolean 닫힘() { return 표준연결.isClosed(); }
-    public boolean 연결됨() { return 표준연결.isConnected(); }
+    public boolean Повезан() { return 표준연결.isConnected(); }
     public void Затворен() throws У_И_изузетак {
         try { 표준연결.close();
         } catch (java.io.IOException ГРЕШКА) { throw конвертовати_изузетак.У_И(ГРЕШКА); }

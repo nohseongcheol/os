@@ -43,7 +43,7 @@ def pozičný_index(položka_VALUE):
 def Vykonať_príkaz():
     LOOKUP_INDEX = generovať(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # kompilátor_nástroj.c는 vlastné deklarácia 없이 TinyCC externý_VALUE 단일 Preložiť_zdroj 단위만 포함한다.
-    # externý_VALUE 선언을 vlastné 이름으로 세지 않으며, skutočný_údaje 빌드에서는 계속 컴파일한다.
+    # externý_VALUE 선언을 vlastné 이름으로 세지 않으며, skutočný_údaje 빌드에서는 Pokračovať 컴파일한다.
     소유파일 = {str(Cesta.resolve()) for Cesta in akcia_koreň.rglob('*') if Cesta.suffix in ('.c','.h','.cpp','.inc')
               and not set(Cesta.relative_to(akcia_koreň).parts)&{'build','dist','vendor','__pycache__'}
               and Cesta.relative_to(akcia_koreň).as_posix() != 'C_kompilátor/kompilátor_nástroj.c'}
@@ -63,7 +63,7 @@ def Vykonať_príkaz():
             Argumenty += ['-I'+str(akcia_koreň/'PYTHON_most'),'-I'+str(akcia_koreň/'build/micropython-1.24.1'),'-I'+str(akcia_koreň/'build/python'),'-isystem','/usr/include/newlib']
         if 'vzdialený_VALUE' in Cesta.parts:
             Argumenty += ['-isystem', '/usr/include/newlib']
-        if '배포' in Cesta.parts: Argumenty += ['-D__JKOROS__=1']
+        if 'Rozloženie' in Cesta.parts: Argumenty += ['-D__JKOROS__=1']
         if Cesta.name=='zväzok.c': Argumenty += ['-I'+str(akcia_koreň/'vendor/uzlib'),'-DUZLIB_CONF_PARANOID_CHECKS=1']
         Skupina_VALUE = (C_zdroj.c_char_p*len(Argumenty))(*[položka_VALUE.encode() for položka_VALUE in Argumenty])
         Preklad_lekcia = Analýza_VALUE(LOOKUP_INDEX,str(Cesta).encode(),Skupina_VALUE,len(Argumenty),None,0,1)

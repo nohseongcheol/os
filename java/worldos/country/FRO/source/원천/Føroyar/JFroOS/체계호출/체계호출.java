@@ -41,11 +41,11 @@ public final class 체계호출 {
         return 현재과정.부모식별자();
     }
 
-    public int 열기(과정 현재과정, String Navn, int 깃발) {
+    public int Opna(과정 현재과정, String Navn, int 깃발) {
         if (깃발 != 읽기만) {
             return -30;
         }
-        return 현재과정.파일서술자().열기(Navn);
+        return 현재과정.파일서술자().Opna(Navn);
     }
 
     public int 읽기(과정 현재과정, int 서술자, byte[] 받을곳, int Stødd) {
@@ -63,23 +63,23 @@ public final class 체계호출 {
         return 현재과정.파일서술자().읽기(서술자, 받을곳, Stødd);
     }
 
-    public int 쓰기(과정 현재과정, int 서술자, byte[] 자료, int Stødd) {
+    public int 쓰기(과정 현재과정, int 서술자, byte[] dáta, int Stødd) {
         if (서술자 != 1 && 서술자 != 2) {
             return 현재과정.파일서술자().열려있음(서술자) ? -30 : -9;
         }
-        if (Stødd < 0 || Stødd > 자료.length) {
+        if (Stødd < 0 || Stødd > dáta.length) {
             return -22;
         }
-        장치.직렬출력(new String(자료, 0, Stødd, java.nio.charset.StandardCharsets.UTF_8));
+        장치.직렬출력(new String(dáta, 0, Stødd, java.nio.charset.StandardCharsets.UTF_8));
         return Stødd;
     }
 
-    public int 닫기(과정 현재과정, int 서술자) {
-        return 현재과정.파일서술자().닫기(서술자);
+    public int Lat_aftur(과정 현재과정, int 서술자) {
+        return 현재과정.파일서술자().Lat_aftur(서술자);
     }
 
-    public int 위치옮기기(과정 현재과정, int 서술자, int 거리, int 기준) {
-        return 현재과정.파일서술자().위치옮기기(서술자, 거리, 기준);
+    public int 위치옮기기(과정 현재과정, int 서술자, int skeið, int 기준) {
+        return 현재과정.파일서술자().위치옮기기(서술자, skeið, 기준);
     }
 
     public int 서술자복제(과정 현재과정, int 서술자) {
@@ -91,11 +91,11 @@ public final class 체계호출 {
     }
 
     public int 접근가능(String Navn, int 방식) {
-        파일정보 정보 = 파일체계.정보(Navn);
-        if (정보 == null) {
+        파일정보 upplýsing = 파일체계.upplýsing(Navn);
+        if (upplýsing == null) {
             return -2;
         }
-        if ((방식 & 1) != 0 && (정보.형태() & 0111) == 0) {
+        if ((방식 & 1) != 0 && (upplýsing.형태() & 0111) == 0) {
             return -13;
         }
         if ((방식 & 2) != 0) {
@@ -118,7 +118,7 @@ public final class 체계호출 {
     public int 유효무리식별자() { return 0; }
 
     public int 파일동기화(과정 현재과정, int 서술자) {
-        return 현재과정.파일서술자().정보(서술자) == null ? -9 : 0;
+        return 현재과정.파일서술자().upplýsing(서술자) == null ? -9 : 0;
     }
 
     public void 모두동기화() {
@@ -126,8 +126,8 @@ public final class 체계호출 {
     }
 
     public boolean 단말인가(과정 현재과정, int 서술자) {
-        파일정보 정보 = 현재과정.파일서술자().정보(서술자);
-        return 정보 != null && (정보.형태() & 0170000) == 0020000;
+        파일정보 upplýsing = 현재과정.파일서술자().upplýsing(서술자);
+        return upplýsing != null && (upplýsing.형태() & 0170000) == 0020000;
     }
 
     public int 파일제어(과정 현재과정, int 서술자, int Stýriboð, int 인자) {
@@ -141,7 +141,7 @@ public final class 체계호출 {
             return 현재과정.파일서술자().실행시닫기설정(서술자, (인자 & 1) != 0);
         }
         if (Stýriboð == 3) {
-            return 현재과정.파일서술자().정보(서술자) == null ? -9 : 읽기만;
+            return 현재과정.파일서술자().upplýsing(서술자) == null ? -9 : 읽기만;
         }
         if (Stýriboð == 4) {
             return 인자 == 읽기만 ? 0 : -30;
@@ -154,7 +154,7 @@ public final class 체계호출 {
     }
 
     public 파일정보 서술자정보(과정 현재과정, int 서술자) {
-        return 현재과정.파일서술자().정보(서술자);
+        return 현재과정.파일서술자().upplýsing(서술자);
     }
 
     public 체계정보 체계정보() {
@@ -162,7 +162,7 @@ public final class 체계호출 {
     }
 
     public 파일정보 파일정보(String Navn) {
-        return 파일체계.정보(Navn);
+        return 파일체계.upplýsing(Navn);
     }
 
     public 과정 과정복제(과정 부모) {
@@ -199,22 +199,22 @@ public final class 체계호출 {
 
     public int 프로그램끝늘리기(과정 현재과정, int 증가량) {
         int 이전끝 = 현재과정.프로그램끝();
-        int 결과 = 프로그램끝(현재과정, 이전끝 + 증가량);
-        return 결과 < 0 ? 결과 : 이전끝;
+        int úrslit = 프로그램끝(현재과정, 이전끝 + 증가량);
+        return úrslit < 0 ? úrslit : 이전끝;
     }
 
     public int 실행(과정 현재과정, byte[] 실행파일) {
         return 실행(현재과정, 실행파일, new String[0], new String[0]);
     }
 
-    public int 실행(과정 현재과정, byte[] 실행파일, String[] 인자, String[] 환경) {
+    public int 실행(과정 현재과정, byte[] 실행파일, String[] 인자, String[] umhvørvi) {
         실행파일적재기.실행영상 영상;
         try {
             영상 = 적재기.검사(실행파일);
         } catch (IllegalArgumentException Brek) {
             return -8;
         }
-        if (인자 == null || 환경 == null || 인자.length > 16 || 환경.length > 16) {
+        if (인자 == null || umhvørvi == null || 인자.length > 16 || umhvørvi.length > 16) {
             return -7;
         }
         for (실행파일적재기.구역 구역 : 영상.구역들()) {
@@ -233,11 +233,11 @@ public final class 체계호출 {
                 }
             }
             for (int 번호 = 0; 번호 < 구역.Stødd(); 번호++) {
-                byte 값 = 구역.종류() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
-                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.주소() + 번호, 값);
+                byte Virði = 구역.종류() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
+                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.주소() + 번호, Virði);
             }
         }
-        현재과정.실행문맥설정(영상.시작주소(), 인자, 환경);
+        현재과정.실행문맥설정(영상.시작주소(), 인자, umhvørvi);
         현재과정.파일서술자().실행시닫기();
         return 0;
     }

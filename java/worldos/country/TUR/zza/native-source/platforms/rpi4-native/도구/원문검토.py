@@ -13,9 +13,9 @@ def 시작():
     제외 = {'build', 'dist', 'vendor', '.git', '.vbox', '__pycache__', '.venv'}
     기록 = []
     for 폴더, 하위들, 파일들 in os.walk(str(저장소)):
-        하위들[:] = sorted(이름 for 이름 in 하위들 if 이름 not in 제외)
-        for 이름 in sorted(파일들):
-            경로 = Path(폴더)/이름
+        하위들[:] = sorted(name for name in 하위들 if name not in 제외)
+        for name in sorted(파일들):
+            경로 = Path(폴더)/name
             if 경로.suffix not in ('.java', '.c', '.h', '.cpp', '.py'): continue
             자료 = 경로.read_bytes()
             항목 = {'path': str(경로.relative_to(저장소)), 'sha256': hashlib.sha256(자료).hexdigest(),

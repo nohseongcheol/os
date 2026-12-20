@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""الفعلي_بيانات ring 3 ELF/مضيف UDP 왕복/يحمي_قيمة خطأ/قيمة_الوقت 제한/잘못된 ELF를 검증한다."""
+"""الفعلي_بيانات ring 3 ELF/مضيف UDP 왕복/يحمي_قيمة خطأ/قيمة_الوقت قيمة_الحد/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -16,61 +16,61 @@ import time
 
 
 class جهاز_ظاهري:
-    def __init__(self, مسار, 종류='elf', شبكة_قيمة=True, تخزين_متوسط=None):
-        self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
-        دليل_قيمة = Path(self.임시.name)
+    def __init__(self, مسار, قيمة_النوع='elf', شبكة_قيمة=True, تخزين_متوسط=None):
+        self.قيمة_مؤقتة = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
+        دليل_قيمة = Path(self.قيمة_مؤقتة.name)
         self.سجل_سجل = bytearray()
-        self.직렬 = socket.socket(socket.AF_UNIX)
+        self.قيمة_تسلسلية = socket.socket(socket.AF_UNIX)
         self.يراقب_قيمة = socket.socket(socket.AF_UNIX)
-        직렬경로, يراقب_مسار = دليل_قيمة / 'serial.sock', دليل_قيمة / 'monitor.sock'
+        المسار_التسلسلي, يراقب_مسار = دليل_قيمة / 'serial.sock', دليل_قيمة / 'monitor.sock'
         أمر = ['qemu-system-i386', '-m', '64M', '-display', 'none', '-no-reboot', '-S',
-                '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
+                '-serial', 'unix:' + str(المسار_التسلسلي) + ',server,nowait',
                 '-monitor', 'unix:' + str(يراقب_مسار) + ',server,nowait']
         أمر += ['-netdev', 'user,id=net0', '-device', 'rtl8139,netdev=net0'] if شبكة_قيمة else ['-net', 'none']
-        أمر += ['-kernel', str(مسار)] if 종류 == 'elf' else ['-cdrom', str(مسار), '-boot', 'd']
+        أمر += ['-kernel', str(مسار)] if قيمة_النوع == 'elf' else ['-cdrom', str(مسار), '-boot', 'd']
         if تخزين_متوسط is not None:
             أمر += ['-drive', 'file=' + str(تخزين_متوسط) + ',format=raw,if=ide,index=0']
         self.عملية_قيمة = subprocess.Popen(أمر, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         try:
-            끝 = time.monotonic() + 10
-            while not (직렬경로.exists() and يراقب_مسار.exists()):
+            النهاية = time.monotonic() + 10
+            while not (المسار_التسلسلي.exists() and يراقب_مسار.exists()):
                 if self.عملية_قيمة.poll() is not None:
                     raise AssertionError(self.عملية_قيمة.stderr.read().decode())
-                if time.monotonic() > 끝: raise AssertionError('QEMU تشغيل قيمة_الوقت 초과')
+                if time.monotonic() > النهاية: raise AssertionError('QEMU تشغيل قيمة_الوقت 초과')
                 time.sleep(0.03)
-            self.직렬.connect(str(직렬경로))
+            self.قيمة_تسلسلية.connect(str(المسار_التسلسلي))
             self.يراقب_قيمة.connect(str(يراقب_مسار))
-            self.직렬.setblocking(False)
+            self.قيمة_تسلسلية.setblocking(False)
             self.يراقب_قيمة.sendall(b'cont\n')
             self.حالة_انتظار('jkoros> ')
         except BaseException:
             self.إغلاق()
             raise
 
-    def حالة_انتظار(self, 문구, تشغيل=0, 제한=15):
-        끝 = time.monotonic() + 제한
-        while time.monotonic() < 끝:
-            if 문구.encode() in self.سجل_سجل[تشغيل:]:
+    def حالة_انتظار(self, عبارة_نصية, تشغيل=0, قيمة_الحد=15):
+        النهاية = time.monotonic() + قيمة_الحد
+        while time.monotonic() < النهاية:
+            if عبارة_نصية.encode() in self.سجل_سجل[تشغيل:]:
                 return self.سجل_سجل[تشغيل:].decode('utf-8', 'replace')
-            قراءة, _, _ = select.select([self.직렬], [], [], 0.1)
+            قراءة, _, _ = select.select([self.قيمة_تسلسلية], [], [], 0.1)
             if قراءة:
-                بيانات = self.직렬.recv(65536)
+                بيانات = self.قيمة_تسلسلية.recv(65536)
                 if not بيانات: break
                 self.سجل_سجل.extend(بيانات)
             if self.عملية_قيمة.poll() is not None: break
-        raise AssertionError('انتظر_قيمة فشل_قيمة: ' + 문구 + '\n' + self.سجل_سجل.decode('utf-8', 'replace'))
+        raise AssertionError('انتظر_قيمة فشل_قيمة: ' + عبارة_نصية + '\n' + self.سجل_سجل.decode('utf-8', 'replace'))
 
-    def أمر(self, سلسلة_قيمة, 기대):
+    def أمر(self, سلسلة_قيمة, المتوقع):
         تشغيل = len(self.سجل_سجل)
-        self.직렬.sendall((سلسلة_قيمة + '\n').encode())
+        self.قيمة_تسلسلية.sendall((سلسلة_قيمة + '\n').encode())
         نتيجة = self.حالة_انتظار('jkoros> ', تشغيل)
-        for 문구 in 기대:
-            assert 문구 in نتيجة, (سلسلة_قيمة, 문구, نتيجة)
+        for عبارة_نصية in المتوقع:
+            assert عبارة_نصية in نتيجة, (سلسلة_قيمة, عبارة_نصية, نتيجة)
         assert 'PANIC' not in نتيجة, نتيجة
         return نتيجة
 
     def إغلاق(self):
-        self.직렬.close()
+        self.قيمة_تسلسلية.close()
         self.يراقب_قيمة.close()
         if self.عملية_قيمة.poll() is None:
             self.عملية_قيمة.terminate()
@@ -79,11 +79,11 @@ class جهاز_ظاهري:
                 self.عملية_قيمة.kill()
                 self.عملية_قيمة.wait()
         self.عملية_قيمة.communicate()
-        self.임시.cleanup()
+        self.قيمة_مؤقتة.cleanup()
 
 
-def 보호커널(دليل_قيمة):
-    사례들 = {
+def نواة_محمية(دليل_قيمة):
+    قائمة_الحالات = {
         'badmem': 'movl $7, 0x00100000',
         'badport': 'movw $0x3f8, %dx\noutb %al, %dx',
         'spin': '1: jmp 1b',
@@ -137,26 +137,26 @@ def 보호커널(دليل_قيمة):
         negative: .long -1
         ''',
     }
-    항목들 = ['hello=' + str(موضع / 'build/apps/hello.elf')]
-    for اسم, محتوى_قيمة in 사례들.items():
+    قائمة_المدخلات = ['hello=' + str(موضع / 'build/apps/hello.elf')]
+    for اسم, محتوى_قيمة in قائمة_الحالات.items():
         مصدر = دليل_قيمة / (اسم + '.s')
         مصدر.write_text('.code32\n.text\n.globl _start\n_start:\n' + محتوى_قيمة +
                        '\nmovl $99,%ebx\nxorl %eax,%eax\nint $0x80\n.section .note.GNU-stack,"",@progbits\n')
         subprocess.run(['as', '--32', '-o', str(دليل_قيمة / (اسم + '.o')), str(مصدر)], check=True)
         subprocess.run(['ld', '-m', 'elf_i386', '-T', str(موضع.parent / 'compiler/مستخدم_ربط_تخطيط.ld'),
                         '-o', str(دليل_قيمة / (اسم + '.elf')), str(دليل_قيمة / (اسم + '.o'))], check=True)
-        항목들.append(اسم + '=' + str(دليل_قيمة / (اسم + '.elf')))
+        قائمة_المدخلات.append(اسم + '=' + str(دليل_قيمة / (اسم + '.elf')))
     أنظمة_المعلومات_عادي = bytearray((موضع / 'build/apps/hello.elf').read_bytes())
-    변형들 = {}
-    غير_صالح_مقياس = bytearray(أنظمة_المعلومات_عادي); غير_صالح_مقياس[0] = 0; 변형들['badelf'] = غير_صالح_مقياس
-    غير_صالح_مقياس = bytearray(أنظمة_المعلومات_عادي); struct.pack_into('<I', غير_صالح_مقياس, 24, 0x00100000); 변형들['badentry'] = غير_صالح_مقياس
-    غير_صالح_مقياس = bytearray(أنظمة_المعلومات_عادي); struct.pack_into('<I', غير_صالح_مقياس, 28, 0x7fffffff); 변형들['badtable'] = غير_صالح_مقياس
+    قائمة_البدائل = {}
+    غير_صالح_مقياس = bytearray(أنظمة_المعلومات_عادي); غير_صالح_مقياس[0] = 0; قائمة_البدائل['badelf'] = غير_صالح_مقياس
+    غير_صالح_مقياس = bytearray(أنظمة_المعلومات_عادي); struct.pack_into('<I', غير_صالح_مقياس, 24, 0x00100000); قائمة_البدائل['badentry'] = غير_صالح_مقياس
+    غير_صالح_مقياس = bytearray(أنظمة_المعلومات_عادي); struct.pack_into('<I', غير_صالح_مقياس, 28, 0x7fffffff); قائمة_البدائل['badtable'] = غير_صالح_مقياس
     غير_صالح_مقياس = bytearray(أنظمة_المعلومات_عادي); جدول_البحث = struct.unpack_from('<I', غير_صالح_مقياس, 28)[0]
-    struct.pack_into('<I', غير_صالح_مقياس, جدول_البحث + 20, 0x7fffffff); 변형들['badsize'] = غير_صالح_مقياس
-    for اسم, بيانات in 변형들.items():
+    struct.pack_into('<I', غير_صالح_مقياس, جدول_البحث + 20, 0x7fffffff); قائمة_البدائل['badsize'] = غير_صالح_مقياس
+    for اسم, بيانات in قائمة_البدائل.items():
         ملف = دليل_قيمة / (اسم + '.elf'); ملف.write_bytes(بيانات)
-        항목들.append(اسم + '=' + str(ملف))
-    subprocess.run([sys.executable, str(موضع / 'أدوات/يربط_المشارك.py'), '-o', str(دليل_قيمة / 'apps.bin')] + 항목들, check=True)
+        قائمة_المدخلات.append(اسم + '=' + str(ملف))
+    subprocess.run([sys.executable, str(موضع / 'أدوات/يربط_المشارك.py'), '-o', str(دليل_قيمة / 'apps.bin')] + قائمة_المدخلات, check=True)
     مصدر = دليل_قيمة / 'apps.s'
     مصدر.write_text('.section .rodata.apps,"a"\n.globl app_blob_start,app_blob_end\napp_blob_start:\n.incbin "' +
                    str(دليل_قيمة / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')
@@ -173,19 +173,19 @@ def ينفذ_أمر():
     خادم_قيمة.bind(('127.0.0.1', 0))
     خادم_قيمة.settimeout(0.1)
     منفذ_قيمة = خادم_قيمة.getsockname()[1]
-    받은것 = []
+    العنصر_المستلم = []
     خروج_تطبيق = threading.Event()
     def ارتداد_رد():
         while not خروج_تطبيق.is_set():
             try: بيانات, نظير_قيمة = خادم_قيمة.recvfrom(4096)
             except socket.timeout: continue
-            받은것.append(بيانات)
+            العنصر_المستلم.append(بيانات)
             if بيانات != b'drop-me': خادم_قيمة.sendto(بيانات, نظير_قيمة)
     عامل_قيمة = threading.Thread(target=ارتداد_رد, daemon=True)
     عامل_قيمة.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            جهاز = جهاز_ظاهري(موضع / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+        for قيمة_النوع in ('elf', 'iso'):
+            جهاز = جهاز_ظاهري(موضع / ('build/kernel.elf' if قيمة_النوع == 'elf' else 'build/kernel.iso'), قيمة_النوع)
             try:
                 جهاز.أمر('apps', ['hello', 'udp', 'netcheck', 'stress'])
                 جهاز.أمر('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
@@ -194,12 +194,12 @@ def ينفذ_أمر():
                 جهاز.أمر('run netcheck', ['UDP API CHECK PASS', 'Exit: 0'])
                 for محتوى_قيمة in ('hello-network', 'odd', 'even', 'repeat-123'):
                     جهاز.أمر('run udp 10.0.2.2 {} {}'.format(منفذ_قيمة, محتوى_قيمة), ['UDP SENT', 'UDP ECHO PASS', 'Exit: 0'])
-                    assert محتوى_قيمة.encode() in 받은것, 'مضيف 서버에서 자료를 받지 못함'
+                    assert محتوى_قيمة.encode() in العنصر_المستلم, 'مضيف 서버에서 자료를 받지 못함'
                 جهاز.أمر('run stress {}'.format(منفذ_قيمة), ['UDP STRESS PASS', 'Exit: 0'])
                 جهاز.أمر('run udp 10.0.2.2 {} drop-me'.format(منفذ_قيمة), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 جهاز.أمر('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                نتيجة[종류] = جهاز.سجل_سجل.decode('utf-8', 'replace')
-                print('PASS: {} فضاء_المستخدم ELF/ring 3/وسائط/UDP مضيف 왕복/قيمة_الوقت 초과/셸 복귀'.format(종류), flush=True)
+                نتيجة[قيمة_النوع] = جهاز.سجل_سجل.decode('utf-8', 'replace')
+                print('PASS: {} فضاء_المستخدم ELF/ring 3/وسائط/UDP مضيف 왕복/قيمة_الوقت 초과/الصدفة 복귀'.format(قيمة_النوع), flush=True)
             finally:
                 try: جهاز.أمر('net', [])
                 except Exception: pass
@@ -212,15 +212,15 @@ def ينفذ_أمر():
             جهاز.أمر('run hello', ['USER MODE ring 3', 'Exit: 0'])
             نتيجة['no_nic'] = جهاز.سجل_سجل.decode()
         finally: جهاز.إغلاق()
-        with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as 임시:
-            جهاز = جهاز_ظاهري(보호커널(Path(임시)), شبكة_قيمة=False)
+        with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as قيمة_مؤقتة:
+            جهاز = جهاز_ظاهري(نواة_محمية(Path(قيمة_مؤقتة)), شبكة_قيمة=False)
             try:
                 for اسم, حالة_قيمة in [('badmem', 142), ('badport', 141), ('badptr', 0), ('badfile', 0), ('fault', 134),
                                    ('spin', 124), ('badelf', -8), ('badentry', -8), ('badtable', -8), ('badsize', -8)]:
                     جهاز.أمر('run ' + اسم, ['Exit: ' + str(حالة_قيمة)])
                     جهاز.أمر('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 نتيجة['protection'] = جهاز.سجل_سجل.decode()
-                print('PASS: فضاء_المستخدم ذاكرة_بيانات/أجهزة_منفذ 격리, 잘못된 مؤشر/ELF, CPU استثناء, 무한 تكرار_قيمة 제한', flush=True)
+                print('PASS: فضاء_المستخدم ذاكرة_بيانات/أجهزة_منفذ 격리, 잘못된 مؤشر/ELF, CPU استثناء, 무한 تكرار_قيمة قيمة_الحد', flush=True)
             finally:
                 (موضع / 'build/حماية_يختبر-last.log').write_bytes(جهاز.سجل_سجل)
                 جهاز.إغلاق()
@@ -228,7 +228,7 @@ def ينفذ_أمر():
         خروج_تطبيق.set()
         عامل_قيمة.join(timeout=2)
         خادم_قيمة.close()
-    نتيجة['host_udp_received'] = [{'length': len(بيانات), 'sha256': hashlib.sha256(بيانات).hexdigest()} for بيانات in 받은것]
+    نتيجة['host_udp_received'] = [{'length': len(بيانات), 'sha256': hashlib.sha256(بيانات).hexdigest()} for بيانات in العنصر_المستلم]
     (موضع / 'build/يختبر_مستخدم_شبكة.json').write_text(json.dumps(نتيجة, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 

@@ -53,7 +53,7 @@ public final class 국가실행기 {
     }
     static String හෑෂ්_ගොනුව(Path මාර්_ගය) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] දත්ත = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(මාර්_ගය)) { for (int දිග_අගය; (දිග_අගය = 입력.read(දත්ත)) >= 0;) 계산.update(දත්ත,0,දිග_අගය); }
+        try (InputStream ආදානය = Files.newInputStream(මාර්_ගය)) { for (int දිග_අගය; (දිග_අගය = ආදානය.read(දත්ත)) >= 0;) 계산.update(දත්ත,0,දිග_අගය); }
         return හෑෂ්_පෙළ(계산.digest());
     }
     static String හෑෂ්_පෙළ(byte[] දත්ත) {
@@ -76,7 +76,7 @@ public final class 국가실행기 {
     static void උපුටා_ගන්න(Path සංරක්ෂිතය_අගය, Path ගමනාන්තය_අගය) throws Exception {
         for (String නම : 명령출력(Arrays.asList("tar","-tzf",සංරක්ෂිතය_අගය.toString())).split("\n")) 내부경로(ගමනාන්තය_අගය, නම);
         for (String පේළිය : 명령출력(Arrays.asList("tar","-tvzf",සංරක්ෂිතය_අගය.toString())).split("\n"))
-            if (!පේළිය.isEmpty() && පේළිය.charAt(0) != '-' && පේළිය.charAt(0) != 'd') throw new IOException("외부 링크 또는 특수 파일을 포함한 의존성");
+            if (!පේළිය.isEmpty() && පේළිය.charAt(0) != '-' && පේළිය.charAt(0) != 'd') throw new IOException("외부 링크 또는 විශේෂ 파일을 포함한 의존성");
         Files.createDirectories(ගමනාන්තය_අගය);
         int තත්වය_අගය = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",සංරක්ෂිතය_අගය.toString(),"-C",ගමනාන්තය_අගය.toString()).inheritIO().start().waitFor();
         if (තත්වය_අගය != 0) throw new IOException("의존성 සංරක්ෂිතය_අගය මුදාහැරීම_ගබඩාව අසමත්වීම_අගය");
@@ -90,7 +90,7 @@ public final class 국가실행기 {
     public static void main(String[] විස්තාරක) throws Exception {
         if (විස්තාරක.length < 1) throw new IllegalArgumentException("build, run, desktop, image, check, test-system 중 동작을 지정하세요");
         String ක්_රීයාව = විස්තාරක[0];
-        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(ක්_රීයාව)) throw new IllegalArgumentException("알 수 없는 ක්_රීයාව");
+        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(ක්_රීයාව)) throw new IllegalArgumentException("알 අංක 없는 ක්_රීයාව");
         Path 기준 = Paths.get(System.getProperty("worldos.edition.root")).toAbsolutePath().normalize();
         Map<String,Object> සැකසුම් = (Map<String,Object>)new 자료해석기(Files.readString(기준.resolve("native.json"),StandardCharsets.UTF_8)).කියවීම();
         Path මූලය_රුක = 내부경로(기준,(String)සැකසුම්.get("source")), කර්නලය_අගය = 내부경로(මූලය_රුක,(String)සැකසුම්.get("native"));

@@ -20,8 +20,8 @@ public final class 수신창구 {
         catch (RuntimeException Gwall) { throw CONVERT_eithriad.Gweithredu_gorchymyn(Gwall); }
     }
     public int rhif_porth() { return 표준창구.getLocalPort(); }
-    public void TIMEOUT(int 밀리초) throws I_O_eithriad {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void TIMEOUT(int milieiliad) throws I_O_eithriad {
+        try { 표준창구.setSoTimeout(milieiliad);
         } catch (java.io.IOException Gwall) { throw CONVERT_eithriad.I_O(Gwall); }
         catch (RuntimeException Gwall) { throw CONVERT_eithriad.Gweithredu_gorchymyn(Gwall); }
     }

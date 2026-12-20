@@ -11,7 +11,7 @@ def BIND_deltagare():
     parsa_värde.add_argument('files', nargs='+', help='Namn=ELF경로')
     parameter_argument = parsa_värde.parse_args()
     if len(parameter_argument.files) > 32:
-        parsa_värde.error('app_f5044b9b 최대 32개')
+        parsa_värde.error('app_f5044b9b maximum 32개')
     항목들 = []
     이름들 = set()
     for post_värde in parameter_argument.files:

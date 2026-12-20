@@ -8,7 +8,7 @@ import java.util.Map;
 public final class ชั้นเครือข่าย {
     @FunctionalInterface
     public interface 자료처리기 {
-        void กระบวนการ_ค่า_รายการ(byte[] ข้อมูล, int เรียกใช้งาน, int 길이);
+        void กระบวนการ_ค่า_รายการ(byte[] ข้อมูล, int เรียกใช้งาน, int ความยาว);
     }
 
     private final Map<Integer, 자료처리기> 이더넷처리기 = new HashMap<Integer, 자료처리기>();

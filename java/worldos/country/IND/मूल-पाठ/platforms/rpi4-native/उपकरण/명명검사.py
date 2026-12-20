@@ -22,7 +22,7 @@ def चलाएँ():
     가변매개함수 = set()
     나무들 = {}
     공용번역기들 = [संग्रह_मूल/'compiler/कंपाइलर.py', संग्रह_मूल/'compiler/पूर्वसंकलक.py']
-    for पथ in list((प्रोजेक्ट_करें_मूल/'उपकरण').glob('*.py')) + list((प्रोजेक्ट_करें_मूल/'예제').rglob('*.py')) + 공용번역기들:
+    for पथ in list((प्रोजेक्ट_करें_मूल/'उपकरण').glob('*.py')) + list((प्रोजेक्ट_करें_मूल/'उदाहरण').rglob('*.py')) + 공용번역기들:
         if पथ.name.endswith(('이름반영.py', '이름분석.py')): continue
         파일수 += 1
         나무 = ast.parse(पथ.read_text()); 나무들[पथ] = 나무
@@ -52,9 +52,9 @@ def चलाएँ():
         이전, अद्यतित_आइटम, प्रक्रिया_मान_एन्ट्री = पंक्ति.split('\t')
         if not (प्रोजेक्ट_करें_मूल/अद्यतित_आइटम).is_file(): 실패들.append('ले_जाएँ_मान संचिका 없음: '+अद्यतित_आइटम)
         if प्रक्रिया_मान_एन्ट्री == '호환진입점유지' and not (प्रोजेक्ट_करें_मूल/이전).is_file(): 실패들.append('호환 प्रवेश_बिदुं 없음: '+이전)
-    예제 = (प्रोजेक्ट_करें_मूल.parents[1]/'example/java/जालउदाहरण.java').read_text()
+    उदाहरण = (प्रोजेक्ट_करें_मूल.parents[1]/'example/java/जालउदाहरण.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in उदाहरण: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for पथ in sorted((प्रोजेक्ट_करें_मूल.parents[1]/'example/java').glob('*.java')):
@@ -69,14 +69,14 @@ def चलाएँ():
             실패들.append(नाम+': हिंदी 직접 구현에 표준 ऑब्जेक्ट_मान 래퍼가 남았습니다.')
     시언어예제 = (प्रोजेक्ट_करें_मूल.parents[1]/'example/c/जालउदाहरण.c').read_text()
     for नाम in ('AF_INET', 'SOCK_DGRAM', 'IPPROTO_UDP', 'pk_sockaddr', 'sin_family', 'sin_port', 'sin_addr', 's_addr'):
-        if नाम in 시언어예제: 실패들.append('C 통신 예제에 남은 표준 नाम: '+नाम)
+        if नाम in 시언어예제: 실패들.append('C संचार 예제에 남은 표준 नाम: '+नाम)
     파이썬예제 = (प्रोजेक्ट_करें_मूल.parents[1]/'example/python/जालउदाहरण.py').read_text()
-    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python 통신 예제에 남은 표준 अपवाद 직접 사용')
+    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python संचार 예제에 남은 표준 अपवाद 직접 사용')
     머리 = (प्रोजेक्ट_करें_मूल.parents[1]/'posix-kor/arm64-native/포함/통신규약.h').read_text()
     for नाम in ('क्लाउड_समूह', '전문통신', '전문전송규약', 'सॉकेट_पता', 'क्लाउड_सॉकेट_पता', 'बनाएँ_एंडपॉइंट', '자료전문보내기'):
-        if re.search(r'^#define\s+'+नाम+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 मैक्रो_मान 사용: '+नाम)
+        if re.search(r'^#define\s+'+नाम+r'\b', 머리, re.M): 실패들.append('C 직접 कार्यान्वयन 대신 मैक्रो_मान 사용: '+नाम)
     자바파일수 = 0
-    for मूल_मान in ('स्रोत', 'उपयोगकर्ता/자바', '한국어자바'):
+    for मूल_मान in ('स्रोत', 'उपयोगकर्ता/जावा', '한국어자바'):
         for पथ in (प्रोजेक्ट_करें_मूल/मूल_मान).rglob('*.java'):
             자바파일수 += 1
             स्रोत = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', पथ.read_text())
@@ -112,6 +112,6 @@ def चलाएँ():
     गंतव्य_मान = प्रोजेक्ट_करें_मूल/'build/verification/naming'; गंतव्य_मान.mkdir(parents=True, exist_ok=True)
     (गंतव्य_मान/'report.json').write_text(json.dumps(लॉग_रिकॉर्ड, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: हिंदी घोषणा·संचिका पथ·호환 प्रवेश_बिदुं·통신 예제')
+    print('PASS: हिंदी घोषणा·संचिका पथ·호환 प्रवेश_बिदुं·संचार उदाहरण')
 
 if __name__ == '__main__': चलाएँ()

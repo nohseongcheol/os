@@ -31,7 +31,7 @@ def validera_väg(Namn, installation_väg=True):
     if '\\' in Namn or any(ord(tecken_värde) < 32 or ord(tecken_värde) == 127 for tecken_värde in Namn):
         raise ValueError('잘못된 bunt sökväg_2 문자')
     if installation_väg and (len(('/lib/' + Namn).encode()) > 63 or Namn in ('Svenska.py', 'bunt.py')):
-        raise ValueError('bunt sökväg_2 제한 또는 standardvärde bibliotek 충돌: ' + Namn)
+        raise ValueError('bunt sökväg_2 Gräns 또는 standardvärde bibliotek 충돌: ' + Namn)
     return Namn
 
 
@@ -43,7 +43,7 @@ def dekomprimera(fil_post_namn, data, Namn, version_värde):
         if sökväg_2 in 파일들:
             raise ValueError('중복 bunt sökväg_2: ' + sökväg_2)
         if len(Innehåll_värde) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + sökväg_2)
+            raise ValueError('파일당 16 KiB Gräns 초과: ' + sökväg_2)
         Innehåll_värde.decode('utf-8')
         파일들[sökväg_2] = Innehåll_värde
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def dekomprimera(fil_post_namn, data, Namn, version_värde):
         with zipfile.ZipFile(io.BytesIO(data)) as bunt:
             항목들 = bunt.infolist()
             if len(항목들) > 256 or sum(post_värde.file_size for post_värde in 항목들) > 1048576:
-                raise ValueError('Arkiv_värde släppa_minne Storlek 제한 초과')
+                raise ValueError('Arkiv_värde släppa_minne Storlek Gräns 초과')
             jobb_ange = [post_värde for post_värde in 항목들 if post_värde.filename.endswith('.dist-info/WHEEL')]
             if len(jobb_ange) != 1:
                 raise ValueError('wheel kontraktsvärde 명세가 필요합니다.')
@@ -83,7 +83,7 @@ def dekomprimera(fil_post_namn, data, Namn, version_värde):
                 post_ANTAL += 1
                 summa_storlek += post_värde.size
                 if post_ANTAL > 256 or summa_storlek > 1048576:
-                    raise ValueError('Arkiv_värde släppa_minne Storlek 제한 초과')
+                    raise ValueError('Arkiv_värde släppa_minne Storlek Gräns 초과')
                 validera_väg(post_värde.name, False)
                 부분들 = post_värde.name.split('/')
                 뿌리들.add(부분들[0])
@@ -121,7 +121,7 @@ def läsa_W3(Adress, 한도):
             raise ValueError('예상하지 않은 fördelning_värde Adress flytta_värde')
         data = svara.read(한도 + 1)
     if len(data) > 한도:
-        raise ValueError('fördelning_värde filnamn Storlek 제한 초과')
+        raise ValueError('fördelning_värde filnamn Storlek Gräns 초과')
     return data
 
 

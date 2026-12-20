@@ -8,7 +8,7 @@ struct 초기화시험 { 초기화시험() { 초기화값 = 초기화씨 + 1; } 
 class 자동파일 {
     int 번호;
 public:
-    explicit 자동파일(const char *Navn) : 번호(파일열기(Navn, 읽고쓰기 | 없으면만들기 | 내용비우기, 0600)) {}
+    explicit 자동파일(const char *Navn) : 번호(Opna_fílu(Navn, 읽고쓰기 | 없으면만들기 | 내용비우기, 0600)) {}
     ~자동파일() { if (번호 >= 0) 파일닫기(번호); 소멸횟수++; }
     int 서술자() const { return 번호; }
 };
@@ -29,10 +29,10 @@ extern "C" int 사용자시작(int) {
     if (파일자료쓰기(1, 내용, sizeof(내용) - 1) != sizeof(내용) - 1) return 6;
     uintptr_t 바닥 = 사용자기억끝(0);
     if (바닥 != 0x02c00000 || 사용자기억끝(바닥 + 8192) != (intptr_t)(바닥 + 8192)) return 7;
-    volatile unsigned char *기억 = (volatile unsigned char *)바닥;
-    if (기억[0] || 기억[8191]) return 8;
-    기억[8191] = 137;
-    if (사용자기억끝(바닥) != (intptr_t)바닥 || 사용자기억끝(바닥 + 8192) != (intptr_t)(바닥 + 8192) || 기억[8191]) return 9;
+    volatile unsigned char *minni = (volatile unsigned char *)바닥;
+    if (minni[0] || minni[8191]) return 8;
+    minni[8191] = 137;
+    if (사용자기억끝(바닥) != (intptr_t)바닥 || 사용자기억끝(바닥 + 8192) != (intptr_t)(바닥 + 8192) || minni[8191]) return 9;
     // 잘못된 사용자 포인터/번호는 오류이며 커널을 중단하지 않는다.
     if (파일자료쓰기(1, (const void *)0x80000, 8) != -1 || 오류번호 != 14) return 10;
     if (파일자료읽기(0, (void *)내용, 1) != -1 || 오류번호 != 14) return 11;
@@ -41,6 +41,6 @@ extern "C" int 사용자시작(int) {
     if (화면폭 <= 0 || 화면길이 <= 0 || 사용자호출(13, 화면폭-1, 화면길이-1, 0, 2, 2, 0) != -22) return 13;
     if (화면사각형(470, 310, 80, 60, 0x40c050)) return 14;
     // 프로세스 종료 시 열린 서술자가 자동 정리되어야 한다.
-    if (파일열기("사용자.txt", 읽기전용) < 0) return 15;
+    if (Opna_fílu("사용자.txt", 읽기전용) < 0) return 15;
     return 0;
 }

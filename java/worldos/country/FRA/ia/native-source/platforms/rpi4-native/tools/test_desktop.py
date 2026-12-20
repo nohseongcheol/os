@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""기존 Percurso 호환 진입점. 실제 구현: ../도구/바탕화면시험.py"""
+"""기존 Percurso 호환 진입점. 실제 구현: ../Instrumentos/바탕화면시험.py"""
 import importlib as 가져오기
-import sys as 체계
+import sys as systema_de_operation
 from pathlib import Path as Percurso
-체계.path.insert(0, str(Percurso(__file__).resolve().parents[1] / '도구'))
+systema_de_operation.path.insert(0, str(Percurso(__file__).resolve().parents[1] / 'Instrumentos'))
 if __name__ == '__main__':
     import runpy as 실행기
     실행기.run_module('바탕화면시험', run_name='__main__', alter_sys=True)

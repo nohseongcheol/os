@@ -100,14 +100,14 @@ public final class Minne_filsystem {
         }
     }
 
-    static void 예제(String Fil, String Innhold_VERDI) {
+    static void Eksempler(String Fil, String Innhold_VERDI) {
         for (int nummer = 0; nummer < 64; nummer++) Navn[nummer] = nummer < Fil.length() ? Fil.charAt(nummer) : 0;
         for (int nummer = 0; nummer < Innhold_VERDI.length(); nummer++) Rediger_VERDI[nummer] = Innhold_VERDI.charAt(nummer);
         Store_VERDI(Navn, Fil.length(), Rediger_VERDI, Innhold_VERDI.length());
     }
 
     static void Forbered() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        Eksempler("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int gruppe_VERDI = enhet_VERDI.자바파일묶음(), Størrelse = enhet_VERDI.자바파일묶음크기();
         if (Størrelse < 8 || kjøring_overordnet.nummer(gruppe_VERDI) != 0x464a4b4a) { SMS_Terminal.Skriv("올바르지 않은 Java Fil gruppe_VERDI\n"); return; }
         int vare_ANTALL = kjøring_overordnet.nummer(gruppe_VERDI + 4);

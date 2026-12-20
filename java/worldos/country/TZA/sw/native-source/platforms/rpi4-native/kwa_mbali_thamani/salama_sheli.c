@@ -45,12 +45,12 @@ static assh_status_t Andaa_kumbukumbu(void *data,void **anwani,size_t panga_ukub
     if(!새주소)return ASSH_ERR_MEM;*anwani=새주소;return ASSH_OK;
 }
 static assh_status_t 난수준비(struct assh_context_s *data,const struct assh_buffer_s *pakia_thamani) {
-    (void)data;(void)pakia_thamani;unsigned char 시험[32];int 결과=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
-    return 결과?ASSH_ERR_CRYPTO:ASSH_OK;
+    (void)data;(void)pakia_thamani;unsigned char Majaribio[32];int tokeo=원격난수(Majaribio,sizeof(Majaribio));memset(Majaribio,0,sizeof(Majaribio));
+    return tokeo?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *data,uint8_t *결과,size_t urefu_thamani,uint_fast8_t 종류) {
+static assh_status_t 난수받기(struct assh_context_s *data,uint8_t *tokeo,size_t urefu_thamani,uint_fast8_t 종류) {
     (void)data;(void)종류;if(urefu_thamani>65536)return ASSH_ERR_CRYPTO;
-    return 원격난수(결과,urefu_thamani)?ASSH_ERR_CRYPTO:ASSH_OK;
+    return 원격난수(tokeo,urefu_thamani)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *data){(void)data;}
 static const struct assh_prng_s 난수기={난수준비,난수받기,난수끝};
@@ -97,8 +97,8 @@ static int Andaa_sheli(void) {
         if(kosa){진단("SSH init error ",kosa);assh_context_release(Muktadha_thamani);Muktadha_thamani=0;return -5;}
     }
     int kituo_thamani=통신끝점만들기(1);if(kituo_thamani<0)return kituo_thamani;통신주소재사용(kituo_thamani);
-    int 결과=망주소묶기(kituo_thamani,0,22);if(!결과)결과=연결기다리기(kituo_thamani);
-    if(결과<0){funga_Mtandao(kituo_thamani);return 결과;}듣는곳=kituo_thamani;return 0;
+    int tokeo=망주소묶기(kituo_thamani,0,22);if(!tokeo)tokeo=연결기다리기(kituo_thamani);
+    if(tokeo<0){funga_Mtandao(kituo_thamani);return tokeo;}듣는곳=kituo_thamani;return 0;
 }
 uintptr_t 보드원격제어(uintptr_t 종류,uintptr_t Kitendo) {
     if(종류==1)return(uint32_t)udhibiti_kwa_mbali_onyesha(Kitendo);

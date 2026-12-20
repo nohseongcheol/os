@@ -61,17 +61,17 @@ class 실행시험(unittest.TestCase):
         self.diragatsa_Taelo = 모듈.Tiriso_llae_ya_sediriso(self.뿌리, 'jkoros operating system', Taelo=self.상자)
 
     def tlhama_tsenyo(self):
-        결과 = self.diragatsa_Taelo.diragatsa_Taelo()
+        botso = self.diragatsa_Taelo.diragatsa_Taelo()
         self.상자.명령들.clear()
-        return self.상자.가상기계들[결과['uuid']]
+        return self.상자.가상기계들[botso['uuid']]
 
     def 변경없음(self):
         self.assertTrue(all(Taelo[0] == 'VBoxManage' and Taelo[1] in ('list', 'showvminfo', 'getextradata') for Taelo in self.상자.명령들))
 
     def test_첫생성과광학부팅(self):
-        결과 = self.diragatsa_Taelo.diragatsa_Taelo()
-        self.assertEqual(결과['state'], 'running')
-        self.assertTrue(Path(결과['iso']).is_file())
+        botso = self.diragatsa_Taelo.diragatsa_Taelo()
+        self.assertEqual(botso['state'], 'running')
+        self.assertTrue(Path(botso['iso']).is_file())
         self.assertTrue(any('--nic1' in Taelo and 'none' in Taelo for Taelo in self.상자.명령들))
         self.assertFalse(any('hdd' in Taelo or 'discardstate' in Taelo or 'createmedium' in Taelo for Taelo in self.상자.명령들))
 
@@ -160,9 +160,9 @@ class 실행시험(unittest.TestCase):
         with self.assertRaises(모듈.실행오류): self.diragatsa_Taelo.tsela('media/kernel.iso')
 
     def test_VirtualBox52복합속성(self):
-        결과 = 모듈.nonofo_Boleng('VMState="running"\nVideoMode="720,400,0"@0,0 1\n"IDE-0-0"="/a b.iso"')
-        self.assertEqual(결과['VMState'], 'running')
-        self.assertEqual(결과['IDE-0-0'], '/a b.iso')
+        botso = 모듈.nonofo_Boleng('VMState="running"\nVideoMode="720,400,0"@0,0 1\n"IDE-0-0"="/a b.iso"')
+        self.assertEqual(botso['VMState'], 'running')
+        self.assertEqual(botso['IDE-0-0'], '/a b.iso')
 
 
 if __name__ == '__main__': unittest.main()

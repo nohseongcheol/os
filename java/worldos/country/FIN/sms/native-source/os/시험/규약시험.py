@@ -43,7 +43,7 @@ def 실행():
                 기계.명령('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 기계.명령('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 결과[종류] = 기계.기록.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX 파일/공유 위치/삭제 수명/주소 보호/UDP/표준 입력/기존 Java', flush=True)
+                print('PASS:', 종류, 'POSIX teâttõs/공유 위치/삭제 수명/주소 보호/UDP/표준 입력/기존 Java', flush=True)
             finally:
                 기계.닫기()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료

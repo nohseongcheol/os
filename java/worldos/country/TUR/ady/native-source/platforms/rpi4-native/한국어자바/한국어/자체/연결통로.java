@@ -30,7 +30,7 @@ public final class 연결통로 {
     public int 지역접속번호() { return 표준연결.getLocalPort(); }
     public boolean 닫힘() { return 표준연결.isClosed(); }
     public boolean 연결됨() { return 표준연결.isConnected(); }
-    public void 닫기() throws 입출력예외 {
+    public void Фэшӏ() throws 입출력예외 {
         try { 표준연결.close();
         } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
         catch (RuntimeException 오류) { throw 예외변환.실행(오류); }

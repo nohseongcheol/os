@@ -77,18 +77,18 @@ static mp_obj_t UDP_saatma(mp_obj_t Fail_pide, mp_obj_t pordinumber, mp_obj_t Si
 }
 static MP_DEFINE_CONST_FUN_OBJ_3(UDP_saatma_OBJ, UDP_saatma);
 static uint32_t 인터넷주소읽기(mp_obj_t VALUE) {
-    size_t 길이; const char *Tekst=mp_obj_str_get_data(VALUE,&길이);
+    size_t pikkus; const char *Tekst=mp_obj_str_get_data(VALUE,&pikkus);
     unsigned tähtaja_piires_ametikoht=0; uint32_t ADDRESS=0;
     for(unsigned 부분=0;부분<4;부분++) {
         unsigned VALUE=0,number_COUNT=0;
-        while(tähtaja_piires_ametikoht<길이&&Tekst[tähtaja_piires_ametikoht]>='0'&&Tekst[tähtaja_piires_ametikoht]<='9') {
+        while(tähtaja_piires_ametikoht<pikkus&&Tekst[tähtaja_piires_ametikoht]>='0'&&Tekst[tähtaja_piires_ametikoht]<='9') {
             VALUE=VALUE*10+Tekst[tähtaja_piires_ametikoht++]-'0'; if(++number_COUNT>3||VALUE>255)mp_raise_OSError(MP_EINVAL);
         }
         if(!number_COUNT)mp_raise_OSError(MP_EINVAL);
         ADDRESS=ADDRESS<<8|VALUE;
-        if(부분<3&&(tähtaja_piires_ametikoht>=길이||Tekst[tähtaja_piires_ametikoht++]!='.'))mp_raise_OSError(MP_EINVAL);
+        if(부분<3&&(tähtaja_piires_ametikoht>=pikkus||Tekst[tähtaja_piires_ametikoht++]!='.'))mp_raise_OSError(MP_EINVAL);
     }
-    if(tähtaja_piires_ametikoht!=길이)mp_raise_OSError(MP_EINVAL);
+    if(tähtaja_piires_ametikoht!=pikkus)mp_raise_OSError(MP_EINVAL);
     return ADDRESS;
 }
 static mp_obj_t 전문주소전송(size_t kirje_COUNT, const mp_obj_t *argument_ARRAY) {
@@ -121,9 +121,9 @@ static mp_obj_t Ühenda_voog(mp_obj_t osaleja,mp_obj_t ADDRESS_SMS,mp_obj_t INDE
 }
 static MP_DEFINE_CONST_FUN_OBJ_3(voog_liitmik_objekt,Ühenda_voog);
 static mp_obj_t 흐름읽기(mp_obj_t osaleja,mp_obj_t 한도) {
-    int 길이=mp_obj_get_int(한도); if(길이<1||길이>512)mp_raise_OSError(MP_EINVAL);
+    int pikkus=mp_obj_get_int(한도); if(pikkus<1||pikkus>512)mp_raise_OSError(MP_EINVAL);
     unsigned char andmed[512];
-    intptr_t kaup_COUNT=결과검사(사용자호출(2,mp_obj_get_int(osaleja),(uintptr_t)andmed,길이,0,0,0));
+    intptr_t kaup_COUNT=결과검사(사용자호출(2,mp_obj_get_int(osaleja),(uintptr_t)andmed,pikkus,0,0,0));
     return mp_obj_new_bytes(andmed,kaup_COUNT);
 }
 static MP_DEFINE_CONST_FUN_OBJ_2(voog_Reader_objekt,흐름읽기);

@@ -92,3 +92,5 @@ int erabiltzaile_HASI(int 미사용값) {
     }
     mp_deinit(); return Egoera_balio;
 }
+
+extern __typeof__(erabiltzaile_HASI) user_start __attribute__((alias("erabiltzaile_HASI")));

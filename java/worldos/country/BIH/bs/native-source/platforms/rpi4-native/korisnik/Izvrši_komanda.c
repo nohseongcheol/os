@@ -11,3 +11,5 @@ int korisnik_START(int 전달값) {
 }
 void *memset(void *podaci_položaj, int VALUE, size_t unos_COUNT) { unsigned char *odredište_podaci = podaci_položaj; while (unos_COUNT--) *odredište_podaci++ = VALUE; return podaci_položaj; }
 void *memcpy(void *odredište_podaci, const void *string_podaci, size_t unos_COUNT) { unsigned char *첫째값 = odredište_podaci; const unsigned char *SECOND_VALUE = string_podaci; while (unos_COUNT--) *첫째값++ = *SECOND_VALUE++; return odredište_podaci; }
+
+extern __typeof__(korisnik_START) user_start __attribute__((alias("korisnik_START")));

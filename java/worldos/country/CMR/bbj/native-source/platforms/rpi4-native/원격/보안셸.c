@@ -48,9 +48,9 @@ static assh_status_t 난수준비(struct assh_context_s *자료,const struct ass
     (void)자료;(void)씨앗;unsigned char 시험[32];int 결과=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
     return 결과?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *자료,uint8_t *결과,size_t 길이,uint_fast8_t 종류) {
-    (void)자료;(void)종류;if(길이>65536)return ASSH_ERR_CRYPTO;
-    return 원격난수(결과,길이)?ASSH_ERR_CRYPTO:ASSH_OK;
+static assh_status_t 난수받기(struct assh_context_s *자료,uint8_t *결과,size_t sák,uint_fast8_t 종류) {
+    (void)자료;(void)종류;if(sák>65536)return ASSH_ERR_CRYPTO;
+    return 원격난수(결과,sák)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *자료){(void)자료;}
 static const struct assh_prng_s 난수기={난수준비,난수받기,난수끝};
@@ -108,14 +108,14 @@ uintptr_t 보드원격제어(uintptr_t 종류,uintptr_t 동작) {
 }
 void 원격준비(void){시작오류=셸준비();원격화면제어(1);}
 static int 같은말(const struct assh_cbuffer_s *자료,const char *말) {
-    size_t 길이=strlen(말);return 자료->size==길이&&!memcmp(자료->data,말,길이);
+    size_t sák=strlen(말);return 자료->size==sák&&!memcmp(자료->data,말,sák);
 }
 static int 터미널요청(const struct assh_cbuffer_s *자료) {
     if(자료->size<24)return 0;
-    const unsigned char *자료위치=자료->data;unsigned 길이=assh_load_u32(자료위치);
-    if(길이>128||자료->size<길이+24)return 0;
-    unsigned 모드=assh_load_u32(자료위치+4+길이+16);
-    return 모드<=2048&&자료->size==길이+24+모드;
+    const unsigned char *자료위치=자료->data;unsigned sák=assh_load_u32(자료위치);
+    if(sák>128||자료->size<sák+24)return 0;
+    unsigned 모드=assh_load_u32(자료위치+4+sák+16);
+    return 모드<=2048&&자료->size==sák+24+모드;
 }
 static void 요청처리(struct assh_event_request_s *사건) {
     if(!인증됨||사건->ch!=통로||!통로)return;
@@ -128,18 +128,18 @@ static void 요청처리(struct assh_event_request_s *사건) {
         return;
     }
     if(셸시작됨||!셸대기중)return;
-    const unsigned char *명령=0;unsigned 길이=0;
+    const unsigned char *명령=0;unsigned sák=0;
     if(같은말(&사건->type,"exec")) {
         if(사건->rq_data.size<4)return;
-        길이=assh_load_u32(사건->rq_data.data);
-        if(!길이||길이>2048||사건->rq_data.size!=길이+4)return;
+        sák=assh_load_u32(사건->rq_data.data);
+        if(!sák||sák>2048||사건->rq_data.size!=sák+4)return;
         명령=사건->rq_data.data+4;
-        for(unsigned 순번=0;순번<길이;순번++)if(!명령[순번])return;
+        for(unsigned 순번=0;순번<sák;순번++)if(!명령[순번])return;
         명령형=1;
     }else if(!같은말(&사건->type,"shell")||사건->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<길이+2)return;
+    if(sizeof(입력줄)-입력수<sák+2)return;
     const unsigned char 지움=21,끝=13;
-    원격입력넣기(&지움,1);if(길이)원격입력넣기(명령,길이);원격입력넣기(&끝,1);
+    원격입력넣기(&지움,1);if(sák)원격입력넣기(명령,sák);원격입력넣기(&끝,1);
     셸시작됨=1;사건->reply=ASSH_CONNECTION_REPLY_SUCCESS;
     if(!명령형){const char *안내="\r\njkoros SSH: shared native console; Ctrl-D disconnects.\r\n";while(*안내)원격출력(*안내++);}
 }

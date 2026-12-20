@@ -13,38 +13,38 @@ import java.net.*;
 import java.io.*;
 import javax.swing.*;
 public class 자체빌드시험 {
-    public static void main(String[] 인수) throws Exception {
-        Path 문서 = Files.createTempFile("한글-", ".txt");
-        Files.writeString(문서, "안녕하세요 😀", StandardCharsets.UTF_8);
-        if (!Files.readString(문서).equals("안녕하세요 😀")) throw new AssertionError("file");
-        Files.delete(문서);
+    public static void main(String[] Ifukal) throws Exception {
+        Path Isemli = Files.createTempFile("한글-", ".txt");
+        Files.writeString(Isemli, "안녕하세요 😀", StandardCharsets.UTF_8);
+        if (!Files.readString(Isemli).equals("안녕하세요 😀")) throw new AssertionError("file");
+        Files.delete(Isemli);
         long 수 = 0x123456789abcdef0L;
         if (Long.reverseBytes(Long.reverseBytes(수)) != 수 || Math.sqrt(81.0) != 9.0)
             throw new AssertionError("numeric");
-        try (ServerSocket 서버 = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
-            Throwable[] 오류 = new Throwable[1];
+        try (ServerSocket Aqeddac = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
+            Throwable[] Agul = new Throwable[1];
             Thread 작업 = new Thread(() -> {
-                try (Socket 연결 = new Socket(InetAddress.getLoopbackAddress(), 서버.getLocalPort())) {
-                    new DataOutputStream(연결.getOutputStream()).writeUTF("한글 소켓");
-                } catch (Throwable e) { 오류[0] = e; }
+                try (Socket Qqen = new Socket(InetAddress.getLoopbackAddress(), Aqeddac.getLocalPort())) {
+                    new DataOutputStream(Qqen.getOutputStream()).writeUTF("한글 Socket");
+                } catch (Throwable e) { Agul[0] = e; }
             });
-            서버.setSoTimeout(10000); 작업.start();
-            try (Socket 받은연결 = 서버.accept()) {
+            Aqeddac.setSoTimeout(10000); 작업.start();
+            try (Socket 받은연결 = Aqeddac.accept()) {
                 받은연결.setSoTimeout(10000);
-                if (!new DataInputStream(받은연결.getInputStream()).readUTF().equals("한글 소켓"))
+                if (!new DataInputStream(받은연결.getInputStream()).readUTF().equals("한글 Socket"))
                     throw new AssertionError("socket");
             }
             작업.join(10000);
-            if (작업.isAlive() || 오류[0] != null) throw new AssertionError("thread", 오류[0]);
+            if (작업.isAlive() || Agul[0] != null) throw new AssertionError("thread", Agul[0]);
         }
         SwingUtilities.invokeAndWait(() -> {
             boolean[] 눌림 = {false};
             JButton 단추 = new JButton("한글 단추");
             단추.addActionListener(e -> 눌림[0] = true); 단추.doClick();
             if (!눌림[0] || !SwingUtilities.isEventDispatchThread()) throw new AssertionError("Swing");
-            if (인수.length != 0) {
-                JFrame 창 = new JFrame("OpenJDK 자체 빌드 시험");
-                창.add(단추); 창.pack(); 창.setVisible(true); 창.dispose();
+            if (Ifukal.length != 0) {
+                JFrame Asfaylu = new JFrame("OpenJDK 자체 빌드 시험");
+                Asfaylu.add(단추); Asfaylu.pack(); Asfaylu.setVisible(true); Asfaylu.dispose();
             }
         });
         System.out.println("OpenJDK SOURCE SMOKE PASS");

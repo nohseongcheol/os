@@ -72,11 +72,11 @@ def Rọ́ọ̀nù():
             ṣẹ́ẹ̀lì('echo recovered | wc -c','10\n')
             ṣẹ́ẹ̀lì("python -c 'import jkoros; print(jkoros.read("+'"/작업/àtòjọ_ètò_f5044b9b.txt"'+"))'",'456','exit 0')
             ṣẹ́ẹ̀lì('cd /; javac Hello.java','Compiled:','exit 0')
-            ṣẹ́ẹ̀lì('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Fáìlì('/작업/자바.txt')
+            ṣẹ́ẹ̀lì('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Fáìlì('/작업/Java.txt')
             ṣẹ́ẹ̀lì('cd 작업; echo "echo script > 실행결과" > Àṣẹ.sh; echo "false || echo recovered >> 실행결과" >> Àṣẹ.sh; sh Àṣẹ.sh')
             assert Fáìlì('실행결과')==b'script\nrecovered\n'
             ṣẹ́ẹ̀lì('rm 실행결과; echo "exit 7" > jáde_àtòjọ_ètò.sh; sh jáde_àtòjọ_ètò.sh; echo $?','7\n')
-            ṣẹ́ẹ̀lì('rm jáde_àtòjọ_ètò.sh Àṣẹ.sh àtòjọ_ètò_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            ṣẹ́ẹ̀lì('rm jáde_àtòjọ_ètò.sh Àṣẹ.sh àtòjọ_ètò_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             Àfọwọ́sí_ìjábọ̀['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             ṣẹ́ẹ̀lì('echo history-proof','history-proof')
             결과=í_meèlì(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert 결과.count('history-proof')>=2, 결과

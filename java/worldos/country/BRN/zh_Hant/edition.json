@@ -52,7 +52,7 @@
     "port": "通訊埠號碼",
     "position": "位置",
     "process": "行程",
-    "read": "讀取",
+    "read": "讀取位元組",
     "reader": "讀取器",
     "remove": "刪除",
     "result": "結果",
@@ -73,6 +73,16 @@
     "worker": "工作執行緒",
     "workspace": "工作坊",
     "write": "寫入"
+  },
+  "posix_identifiers": {
+    "open": "開啟",
+    "read": "讀取位元組",
+    "write": "寫入",
+    "close": "關閉",
+    "seek": "定位",
+    "sync": "同步",
+    "remove": "刪除",
+    "connect": "連線"
   },
   "untranslated": [],
   "native_review": "pending",

@@ -56,13 +56,13 @@ public final class Memoria_fitxategi_sistema {
             : "임시 Fitxategia 8칸, 파일당 16384바이트; 다시 시작하면 사라짐\n");
     }
 
-    static void Komandoa(int[] 입력, int Exekutatu_2, int luzera_balio, int Ekintza) {
-        while (Exekutatu_2 < luzera_balio && 입력[Exekutatu_2] == ' ') Exekutatu_2++;
+    static void Komandoa(int[] Sarrera, int Exekutatu_2, int luzera_balio, int Ekintza) {
+        while (Exekutatu_2 < luzera_balio && Sarrera[Exekutatu_2] == ' ') Exekutatu_2++;
         int 끝 = luzera_balio;
-        while (끝 > Exekutatu_2 && 입력[끝 - 1] == ' ') 끝--;
+        while (끝 > Exekutatu_2 && Sarrera[끝 - 1] == ' ') 끝--;
         int 수 = 끝 - Exekutatu_2;
         if (수 < 1 || 수 > 63) { SMS_Terminal.Idatzi("올바르지 않은 Fitxategia Izena\n"); return; }
-        for (int 칸 = 0; 칸 < 64; 칸++) Izena[칸] = 칸 < 수 ? 입력[Exekutatu_2 + 칸] : 0;
+        for (int 칸 = 0; 칸 < 64; 칸++) Izena[칸] = 칸 < 수 ? Sarrera[Exekutatu_2 + 칸] : 0;
         int INDIZE = Bilatu_sarrera(Izena, 수);
         if (INDIZE == -22) { SMS_Terminal.Idatzi("올바르지 않은 Fitxategia Izena\n"); return; }
         if (Ekintza == 0) {
@@ -76,16 +76,16 @@ public final class Memoria_fitxategi_sistema {
         } else { 이름들[INDIZE * 64] = 0; 크기들[INDIZE] = 0; SMS_Terminal.Idatzi("파일을 지웠습니다\n"); }
     }
 
-    static boolean informatika_BERDIN(int[] 입력, int luzera_balio, String 문구) {
+    static boolean informatika_BERDIN(int[] Sarrera, int luzera_balio, String 문구) {
         if (luzera_balio != 문구.length()) return false;
-        for (int 칸 = 0; 칸 < luzera_balio; 칸++) if (입력[칸] != 문구.charAt(칸)) return false;
+        for (int 칸 = 0; 칸 < luzera_balio; 칸++) if (Sarrera[칸] != 문구.charAt(칸)) return false;
         return true;
     }
 
-    static void Editatutakoak_lerro(int[] 입력, int luzera_balio, boolean 줄넘침) {
-        if (informatika_BERDIN(입력, luzera_balio, ".cancel")) {
+    static void Editatutakoak_lerro(int[] Sarrera, int luzera_balio, boolean 줄넘침) {
+        if (informatika_BERDIN(Sarrera, luzera_balio, ".cancel")) {
             편집중 = false; SMS_Terminal.Idatzi("취소했습니다. 원래 파일은 그대로입니다\n");
-        } else if (informatika_BERDIN(입력, luzera_balio, ".save")) {
+        } else if (informatika_BERDIN(Sarrera, luzera_balio, ".save")) {
             편집중 = false;
             if (넘침) { SMS_Terminal.Idatzi("입력이 너무 깁니다. 원래 파일은 그대로입니다\n"); return; }
             int 수 = 0;
@@ -95,19 +95,19 @@ public final class Memoria_fitxategi_sistema {
             SMS_Terminal.수쓰기(EMAITZA); SMS_Terminal.문자(10);
         } else if (줄넘침 || luzera_balio + 1 > 최대크기 - 편집크기) 넘침 = true;
         else {
-            for (int 수 = 0; 수 < luzera_balio; 수++) edizio_balio[편집크기++] = 입력[수];
+            for (int 수 = 0; 수 < luzera_balio; 수++) edizio_balio[편집크기++] = Sarrera[수];
             edizio_balio[편집크기++] = 10;
         }
     }
 
-    static void 예제(String Fitxategia, String eduki_balio) {
+    static void adibide(String Fitxategia, String eduki_balio) {
         for (int 수 = 0; 수 < 64; 수++) Izena[수] = 수 < Fitxategia.length() ? Fitxategia.charAt(수) : 0;
         for (int 수 = 0; 수 < eduki_balio.length(); 수++) edizio_balio[수] = eduki_balio.charAt(수);
         Store_balio(Izena, Fitxategia.length(), edizio_balio, eduki_balio.length());
     }
 
     static void 준비() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        adibide("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int talde_balio = gailu_balio.자바파일묶음(), Tamaina = gailu_balio.자바파일묶음크기();
         if (Tamaina < 8 || 실행관리.수(talde_balio) != 0x464a4b4a) { SMS_Terminal.Idatzi("올바르지 않은 Java Fitxategia talde_balio\n"); return; }
         int elementu_ZENBATU = 실행관리.수(talde_balio + 4);

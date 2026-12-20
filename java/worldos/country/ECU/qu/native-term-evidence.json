@@ -38,5 +38,360 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Churasqakuna",
+      "오류": "Pantasqa",
+      "크기": "Hatun_kay",
+      "파일": "antañiqiq_khipu",
+      "도구": "Llamk_anakuna",
+      "취소": "Ama_niy",
+      "파일명": "Willañiqip_sutin",
+      "값": "Chani",
+      "글쇠판": "ñitina",
+      "길이": "karu_kay",
+      "둘": "iskay",
+      "밀리초": "milisegundo",
+      "사각형": "wask_a",
+      "색": "llimphi",
+      "설명": "T_iktuna",
+      "암호": "Yaykuna_rima",
+      "오른쪽": "paña",
+      "왼쪽": "lluq_i",
+      "이름": "Suti",
+      "첫째": "hukñiqin",
+      "초": "segundo",
+      "판번호": "Musuqchasqa",
+      "하나": "huk",
+      "한쌍": "t_inki",
+      "합": "qullu",
+      "화소": "pixels",
+      "그림": "siq_iy",
+      "기호": "unancha",
+      "나누기": "rakiy",
+      "나라": "mama_llaqta",
+      "단어": "simi",
+      "더하기": "yapana",
+      "둘째": "iskay_ñiqi",
+      "빼기": "qhichuna",
+      "셋째": "kimsa_ñiqi",
+      "수": "yupana",
+      "시간": "pacha",
+      "언어": "qallu",
+      "예제": "hina",
+      "종류": "t_aqa",
+      "폴더": "willañiqi_qillqana_maytʼu",
+      "확장": "aysay",
+      "환경": "allpa_kawsay",
+      "test_낱말": "test_simi",
+      "test_언어": "test_qallu",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Chani",
+      "mw/redirect-value"
+    ],
+    "그림": [
+      "siq'iy",
+      "wikt-native/Quechua"
+    ],
+    "글쇠판": [
+      "ñitina",
+      "cldr/keyboard"
+    ],
+    "기호": [
+      "unancha",
+      "wikt-native/Quechua"
+    ],
+    "길이": [
+      "karu kay",
+      "wikt/length"
+    ],
+    "나누기": [
+      "rakiy",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "mama llaqta",
+      "wikt-native/Quechua"
+    ],
+    "단어": [
+      "simi",
+      "wikt-native/Quechua"
+    ],
+    "더하기": [
+      "yapana",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "Llamk'anakuna",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "iskay",
+      "wikt/two"
+    ],
+    "둘째": [
+      "iskay ñiqi",
+      "wikt-native/Quechua"
+    ],
+    "밀리초": [
+      "milisegundo",
+      "cldr/duration-millisecond"
+    ],
+    "빼기": [
+      "qhichuna",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "wask'a",
+      "wikt/rectangle"
+    ],
+    "색": [
+      "llimphi",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "T'iktuna",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "kimsa ñiqi",
+      "wikt-native/Quechua"
+    ],
+    "수": [
+      "yupana",
+      "plm/37301377/que-000"
+    ],
+    "시간": [
+      "pacha",
+      "plm/37301444/que-000"
+    ],
+    "암호": [
+      "Yaykuna rima",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "qallu",
+      "wikt-native/Quechua"
+    ],
+    "예제": [
+      "hina",
+      "wikt-native/Quechua"
+    ],
+    "오른쪽": [
+      "paña",
+      "wikt/right"
+    ],
+    "왼쪽": [
+      "lluq'i",
+      "wikt/left"
+    ],
+    "이름": [
+      "Suti",
+      "wd/Q82799"
+    ],
+    "자바": [
+      "Java",
+      "wd/Q251"
+    ],
+    "종류": [
+      "t'aqa",
+      "wikt-native/Quechua"
+    ],
+    "첫째": [
+      "hukñiqin",
+      "wikt/first"
+    ],
+    "초": [
+      "segundo",
+      "cldr/duration-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Musuqchasqa",
+      "mw/version-software-version"
+    ],
+    "폴더": [
+      "willañiqi qillqana maytʼu",
+      "cldr/annotation-📁"
+    ],
+    "하나": [
+      "huk",
+      "wikt/one"
+    ],
+    "한쌍": [
+      "t'inki",
+      "wikt/pair"
+    ],
+    "합": [
+      "qullu",
+      "wikt/sum"
+    ],
+    "화소": [
+      "pixels",
+      "cldr/graphics-pixel"
+    ],
+    "확장": [
+      "aysay",
+      "wikt-native/Quechua"
+    ],
+    "환경": [
+      "allpa kawsay",
+      "plm/98161/que-000"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Quechua/siq'iy": {
+      "url": "https://en.wiktionary.org/wiki/siq%27iy#Quechua",
+      "language": "qu"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/Quechua/unancha": {
+      "url": "https://en.wiktionary.org/wiki/unancha#Quechua",
+      "language": "qu"
+    },
+    "wikt/length": {
+      "url": "https://en.wiktionary.org/wiki/length#English"
+    },
+    "wikt-native/Quechua/mama llaqta": {
+      "url": "https://en.wiktionary.org/wiki/mama_llaqta#Quechua",
+      "language": "qu"
+    },
+    "wikt-native/Quechua/simi": {
+      "url": "https://en.wiktionary.org/wiki/simi#Quechua",
+      "language": "qu"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Quechua/iskay ñiqi": {
+      "url": "https://en.wiktionary.org/wiki/iskay_%C3%B1iqi#Quechua",
+      "language": "qu"
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt-native/Quechua/kimsa ñiqi": {
+      "url": "https://en.wiktionary.org/wiki/kimsa_%C3%B1iqi#Quechua",
+      "language": "qu"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt-native/Quechua/qallu": {
+      "url": "https://en.wiktionary.org/wiki/qallu#Quechua",
+      "language": "qu"
+    },
+    "wikt-native/Quechua/hina": {
+      "url": "https://en.wiktionary.org/wiki/hina#Quechua",
+      "language": "qu"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "wd/Q251": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q251.json",
+      "revision": 2582093256
+    },
+    "wikt-native/Quechua/t'aqa": {
+      "url": "https://en.wiktionary.org/wiki/t%27aqa#Quechua",
+      "language": "qu"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "wikt/sum": {
+      "url": "https://en.wiktionary.org/wiki/sum#English"
+    },
+    "wikt-native/Quechua/aysay": {
+      "url": "https://en.wiktionary.org/wiki/aysay#Quechua",
+      "language": "qu"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_simi",
+      "subject_role": "단어",
+      "attestation": [
+        "simi",
+        "wikt-native/Quechua"
+      ],
+      "sources": {
+        "wikt-native/Quechua/simi": {
+          "url": "https://en.wiktionary.org/wiki/simi#Quechua",
+          "language": "qu"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_qallu",
+      "subject_role": "언어",
+      "attestation": [
+        "qallu",
+        "wikt-native/Quechua"
+      ],
+      "sources": {
+        "wikt-native/Quechua/qallu": {
+          "url": "https://en.wiktionary.org/wiki/qallu#Quechua",
+          "language": "qu"
+        }
+      }
+    }
   }
 }

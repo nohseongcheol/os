@@ -21,15 +21,15 @@ public final class yhteys {
         } catch (java.io.IOException VIRHE) { throw MUUNNA_poikkeus.I_O(VIRHE); }
         catch (RuntimeException VIRHE) { throw MUUNNA_poikkeus.Suorita_komento(VIRHE); }
     }
-    public void AIKAKATKAISU(int 밀리초) throws I_O_poikkeus {
-        try { Vakio_kirjasto_silta.setSoTimeout(밀리초);
+    public void AIKAKATKAISU(int millisekunti) throws I_O_poikkeus {
+        try { Vakio_kirjasto_silta.setSoTimeout(millisekunti);
         } catch (java.io.IOException VIRHE) { throw MUUNNA_poikkeus.I_O(VIRHE); }
         catch (RuntimeException VIRHE) { throw MUUNNA_poikkeus.Suorita_komento(VIRHE); }
     }
     public int portin_numero() { return Vakio_kirjasto_silta.getPort(); }
     public int paikallinen_portin_numero() { return Vakio_kirjasto_silta.getLocalPort(); }
     public boolean tietojärjestelmät_suljettu() { return Vakio_kirjasto_silta.isClosed(); }
-    public boolean 연결됨() { return Vakio_kirjasto_silta.isConnected(); }
+    public boolean Yhdistetty() { return Vakio_kirjasto_silta.isConnected(); }
     public void Sulje() throws I_O_poikkeus {
         try { Vakio_kirjasto_silta.close();
         } catch (java.io.IOException VIRHE) { throw MUUNNA_poikkeus.I_O(VIRHE); }

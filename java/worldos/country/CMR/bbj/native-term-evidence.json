@@ -38,5 +38,134 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "길이": "sák",
+      "둘": "yaə́pʉə́ə",
+      "언어": "ghɔ̀m",
+      "이름": "tsǒ",
+      "하나": "mu",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_ghɔ̀m",
+      "계속": "Nə́_nə́_dɔ́kɛ",
+      "성공": "Fa_tsɔ̌_gaə́_cyə_pəpúŋ"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "계속": [
+      "Nə́ nə́ dɔ́kɛ",
+      "commonvoice/bbj/pages/contribute/common.ftl#continue"
+    ],
+    "길이": [
+      "sák",
+      "wikt-native/Ghomala'"
+    ],
+    "둘": [
+      "yaə́pʉə́ə",
+      "wikt-native/Ghomala'"
+    ],
+    "성공": [
+      "Fa' tsɔ̌ gaə́ cyə pəpúŋ",
+      "commonvoice/bbj/pages/contribute/common.ftl#success"
+    ],
+    "언어": [
+      "ghɔ̀m",
+      "wikt-native/Ghomala'"
+    ],
+    "이름": [
+      "tsǒ",
+      "wikt-native/Ghomala'"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "mu'",
+      "wikt-native/Ghomala'"
+    ]
+  },
+  "dictionary_sources": {
+    "commonvoice/bbj/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/bbj/pages/contribute/common.ftl"
+    },
+    "wikt-native/Ghomala'/sák": {
+      "url": "https://en.wiktionary.org/wiki/s%C3%A1k#Ghomala%27",
+      "language": "bbj"
+    },
+    "wikt-native/Ghomala'/yaə́pʉə́ə": {
+      "url": "https://en.wiktionary.org/wiki/ya%C9%99%CC%81p%CA%89%C9%99%CC%81%C9%99#Ghomala%27",
+      "language": "bbj"
+    },
+    "commonvoice/bbj/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/bbj/pages/contribute/common.ftl"
+    },
+    "wikt-native/Ghomala'/ghɔ̀m": {
+      "url": "https://en.wiktionary.org/wiki/gh%C9%94%CC%80m#Ghomala%27",
+      "language": "bbj"
+    },
+    "wikt-native/Ghomala'/tsǒ": {
+      "url": "https://en.wiktionary.org/wiki/ts%C7%92#Ghomala%27",
+      "language": "bbj"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt-native/Ghomala'/mu'": {
+      "url": "https://en.wiktionary.org/wiki/mu%27#Ghomala%27",
+      "language": "bbj"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_ghɔ̀m",
+      "subject_role": "언어",
+      "attestation": [
+        "ghɔ̀m",
+        "wikt-native/Ghomala'"
+      ],
+      "sources": {
+        "wikt-native/Ghomala'/ghɔ̀m": {
+          "url": "https://en.wiktionary.org/wiki/gh%C9%94%CC%80m#Ghomala%27",
+          "language": "bbj"
+        }
+      }
+    }
   }
 }

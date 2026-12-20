@@ -12,8 +12,8 @@ import zipfile
 
 def les_invoer_naam(path):
     """Read this_class, accepting all current constant-pool tags."""
-    from compiler import 자료읽기, 수정유티에프해독, compilatiefout
-    r = 자료읽기(Path(path).read_bytes())
+    from compiler import leesGegevens, decodeerGewijzigdUTF8, compilatiefout
+    r = leesGegevens(Path(path).read_bytes())
     if r.nummer('I') != 0xcafebabe:
         raise compilatiefout('Java les_WAARDE 표식이 아님: ' + str(path))
     r.Lezen(4)
@@ -22,7 +22,7 @@ def les_invoer_naam(path):
     while i < len(pool):
         tag = r.nummer('B')
         if tag == 1:
-            pool[i] = 수정유티에프해독(r.Lezen(r.nummer('H')))
+            pool[i] = decodeerGewijzigdUTF8(r.Lezen(r.nummer('H')))
         elif tag in (7, 8, 16, 19, 20):
             pool[i] = r.nummer('H')
         elif tag in (3, 4, 9, 10, 11, 12, 17, 18):
@@ -61,7 +61,7 @@ def maken_invoer(args):
     inputs = [Path(p).resolve() for p in args.sources]
     dependencies = [Path(p).resolve() for p in args.classpath]
     if output.resolve() in inputs + dependencies:
-        raise compilatiefout('출력이 입력과 같음')
+        raise compilatiefout('출력이 입력과 gelijkeTekst')
     for p in inputs + dependencies:
         if not p.exists():
             raise compilatiefout('입력이 없음: ' + str(p))

@@ -11,14 +11,14 @@ import time
 위치 = Path(__file__).resolve().parents[1]
 
 
-def 기다리기(검사, 설명, 제한=15):
+def 기다리기(검사, Kwatanci, 제한=15):
     끝 = time.monotonic() + 제한
     while time.monotonic() < 끝:
         결과 = 검사()
         if 결과:
             return 결과
         time.sleep(0.05)
-    raise AssertionError('lokaci_Daraja 초과: ' + 설명)
+    raise AssertionError('lokaci_Daraja 초과: ' + Kwatanci)
 
 
 def 시험(종류):
@@ -67,7 +67,7 @@ def 시험(종류):
 
             기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
             assert b'JAVA SELFTEST PASS' in logu_naɗa
-            assert '자바 기계어 Kwara_Daraja Tafiyar_da'.encode() in logu_naɗa
+            assert 'Java_programming_language 기계어 Kwara_Daraja Tafiyar_da'.encode() in logu_naɗa
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')

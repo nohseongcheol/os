@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** Baca 전용 laksanakan_perintah 묶음의 ELF32 sahkan, 인수 Mara_VALUE, 한 번에 한 ruang_pengguna Proses_VALUE laksanakan_perintah. */
+/** Baca 전용 laksanakan_perintah 묶음의 ELF32 sahkan, Argumen Mara_VALUE, 한 번에 한 ruang_pengguna Proses_VALUE laksanakan_perintah. */
 public final class 실행관리 {
     static final int Mula_pengguna_aplikasi = 0x04000000;
     static final int pengguna_tamat = 0x04400000;
@@ -59,9 +59,9 @@ public final class 실행관리 {
         boolean teknologi_maklumat_fail_boleh_laku = false;
         for (int INDEX = 0; INDEX < item_COUNT; INDEX++) {
             int Carian_jadual = Fail + jadual_jawatan + INDEX * 32;
-            int 종류 = 수(Carian_jadual);
-            if (종류 == 2 || 종류 == 3) return -8; // 동적 Sambung/penghurai_48ee4b1b 미지원
-            if (종류 != 1) continue;
+            int jenis = 수(Carian_jadual);
+            if (jenis == 2 || jenis == 3) return -8; // 동적 Sambung/penghurai_48ee4b1b 미지원
+            if (jenis != 1) continue;
             int Kedudukan = 수(Carian_jadual + 4), e_mel = 수(Carian_jadual + 8), saiz_fail = 수(Carian_jadual + 16), Memori_saiz = 수(Carian_jadual + 20);
             int jajar_VALUE = 수(Carian_jadual + 28);
             if (e_mel < Mula_pengguna_aplikasi || e_mel >= imej_tamat_e_mel || Memori_saiz < 0 || Memori_saiz > imej_tamat_e_mel - e_mel

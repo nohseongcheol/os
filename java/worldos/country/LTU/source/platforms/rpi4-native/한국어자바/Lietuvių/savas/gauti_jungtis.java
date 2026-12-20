@@ -20,8 +20,8 @@ public final class gauti_jungtis {
         catch (RuntimeException KLAIDA) { throw CONVERT_išimtis.Vykdyti_komanda(KLAIDA); }
     }
     public int prievado_numeris() { return 표준창구.getLocalPort(); }
-    public void SKIRTASIS_LAIKAS(int 밀리초) throws Į_I_išimtis {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void SKIRTASIS_LAIKAS(int milisekundė) throws Į_I_išimtis {
+        try { 표준창구.setSoTimeout(milisekundė);
         } catch (java.io.IOException KLAIDA) { throw CONVERT_išimtis.Į_I(KLAIDA); }
         catch (RuntimeException KLAIDA) { throw CONVERT_išimtis.Vykdyti_komanda(KLAIDA); }
     }

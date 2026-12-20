@@ -38,5 +38,151 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "둘": "malruk",
+      "언어": "qaneryaraq",
+      "이름": "ateq",
+      "하나": "atauciq",
+      "나라": "nuna",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_qaneryaraq",
+      "계속": "Tua_llu",
+      "성공": "Assirtuq"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "계속": [
+      "Tua-llu",
+      "commonvoice/esu/pages/contribute/common.ftl#continue"
+    ],
+    "나라": [
+      "nuna",
+      "wikt-native/Yup'ik",
+      {
+        "entry_language": "Yup'ik",
+        "form": "*nuna",
+        "language": "ypk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘": [
+      "malruk",
+      "wikt/two",
+      {
+        "entry_language": "Yup'ik",
+        "form": "*malʀuɣ",
+        "language": "esx-esk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "성공": [
+      "Assirtuq",
+      "commonvoice/esu/pages/contribute/common.ftl#success"
+    ],
+    "언어": [
+      "qaneryaraq",
+      "wikt/language"
+    ],
+    "이름": [
+      "ateq",
+      "wikt/name"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "atauciq",
+      "wikt/one",
+      {
+        "entry_language": "Yup'ik",
+        "form": "*ataʀuciʀ",
+        "language": "esx-esk-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "commonvoice/esu/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/esu/pages/contribute/common.ftl"
+    },
+    "wikt-native/Yup'ik/nuna": {
+      "url": "https://en.wiktionary.org/wiki/nuna#Yup%27ik",
+      "language": "esu"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "commonvoice/esu/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/esu/pages/contribute/common.ftl"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_qaneryaraq",
+      "subject_role": "언어",
+      "attestation": [
+        "qaneryaraq",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

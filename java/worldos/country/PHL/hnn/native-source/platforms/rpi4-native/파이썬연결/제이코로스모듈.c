@@ -77,18 +77,18 @@ static mp_obj_t 전문전송(mp_obj_t 파일기술자, mp_obj_t 접속번호, mp
 }
 static MP_DEFINE_CONST_FUN_OBJ_3(전문전송객체, 전문전송);
 static uint32_t 인터넷주소읽기(mp_obj_t 값) {
-    size_t 길이; const char *글=mp_obj_str_get_data(값,&길이);
+    size_t aba; const char *글=mp_obj_str_get_data(값,&aba);
     unsigned 현재위치=0; uint32_t 주소=0;
     for(unsigned 부분=0;부분<4;부분++) {
         unsigned 값=0,숫자수=0;
-        while(현재위치<길이&&글[현재위치]>='0'&&글[현재위치]<='9') {
+        while(현재위치<aba&&글[현재위치]>='0'&&글[현재위치]<='9') {
             값=값*10+글[현재위치++]-'0'; if(++숫자수>3||값>255)mp_raise_OSError(MP_EINVAL);
         }
         if(!숫자수)mp_raise_OSError(MP_EINVAL);
         주소=주소<<8|값;
-        if(부분<3&&(현재위치>=길이||글[현재위치++]!='.'))mp_raise_OSError(MP_EINVAL);
+        if(부분<3&&(현재위치>=aba||글[현재위치++]!='.'))mp_raise_OSError(MP_EINVAL);
     }
-    if(현재위치!=길이)mp_raise_OSError(MP_EINVAL);
+    if(현재위치!=aba)mp_raise_OSError(MP_EINVAL);
     return 주소;
 }
 static mp_obj_t 전문주소전송(size_t 항목수, const mp_obj_t *인수배열) {
@@ -121,9 +121,9 @@ static mp_obj_t 흐름연결(mp_obj_t 종단,mp_obj_t 주소글,mp_obj_t 번호)
 }
 static MP_DEFINE_CONST_FUN_OBJ_3(흐름연결객체,흐름연결);
 static mp_obj_t 흐름읽기(mp_obj_t 종단,mp_obj_t 한도) {
-    int 길이=mp_obj_get_int(한도); if(길이<1||길이>512)mp_raise_OSError(MP_EINVAL);
+    int aba=mp_obj_get_int(한도); if(aba<1||aba>512)mp_raise_OSError(MP_EINVAL);
     unsigned char 자료[512];
-    intptr_t 개수=결과검사(사용자호출(2,mp_obj_get_int(종단),(uintptr_t)자료,길이,0,0,0));
+    intptr_t 개수=결과검사(사용자호출(2,mp_obj_get_int(종단),(uintptr_t)자료,aba,0,0,0));
     return mp_obj_new_bytes(자료,개수);
 }
 static MP_DEFINE_CONST_FUN_OBJ_2(흐름읽기객체,흐름읽기);

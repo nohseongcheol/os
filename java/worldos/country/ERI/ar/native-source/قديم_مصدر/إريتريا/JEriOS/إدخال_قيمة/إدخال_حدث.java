@@ -2,34 +2,34 @@
 package إريتريا.JEriOS.إدخال_قيمة;
 
 public final class إدخال_حدث {
-    public enum 종류 {
+    public enum قيمة_النوع {
         مفتاح_متوقف_عن_التشغيل,
-        키놓음,
-        쥐이동,
-        쥐단추누름,
-        쥐단추놓음
+        تحرير_المفتاح,
+        حركة_الفأرة,
+        زر_الفأرة_المضغوط,
+        زر_الفأرة_المحرر
     }
 
-    private final 종류 نوع_الحدث;
-    private final int 첫째값;
-    private final int 둘째값;
+    private final قيمة_النوع نوع_الحدث;
+    private final int القيمة_الأولى;
+    private final int القيمة_الثانية;
 
-    public إدخال_حدث(종류 نوع_الحدث, int 첫째값, int 둘째값) {
+    public إدخال_حدث(قيمة_النوع نوع_الحدث, int القيمة_الأولى, int القيمة_الثانية) {
         this.نوع_الحدث = نوع_الحدث;
-        this.첫째값 = 첫째값;
-        this.둘째값 = 둘째값;
+        this.القيمة_الأولى = القيمة_الأولى;
+        this.القيمة_الثانية = القيمة_الثانية;
     }
 
-    public 종류 نوع_الحدث() {
+    public قيمة_النوع نوع_الحدث() {
         return نوع_الحدث;
     }
 
-    public int 첫째값() {
-        return 첫째값;
+    public int القيمة_الأولى() {
+        return القيمة_الأولى;
     }
 
-    public int 둘째값() {
-        return 둘째값;
+    public int القيمة_الثانية() {
+        return القيمة_الثانية;
     }
 }
 

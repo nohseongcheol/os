@@ -16,7 +16,7 @@ from 예제되돌림서버 import 되돌림서버
 from tekeleza_amri import 기준
 
 
-def test_언어(Lugha,되돌림서버항목,결과자료):
+def test_Lugha(Lugha,되돌림서버항목,결과자료):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));faili_hamisha_namba_ya_kituo=임시자원.getsockname()[1]
     Mchakato=subprocess.Popen(['python3',str(기준/'Zana/tekeleza_amri.py'),'--desktop','--network','--port','0','--ftp-port',str(faili_hamisha_namba_ya_kituo)],
@@ -107,13 +107,13 @@ def test_언어(Lugha,되돌림서버항목,결과자료):
         elif Lugha=='c':
             for Jina,전달값,예상결과 in [('출력','', 'C 출력: 안녕하세요 😀'),('faili','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.전문접속번호),'C 네트워크 thibitisha: UDP 한글')]:
-                tekeleza_amri('cc '+Jina+'예제.c -o tekeleza_amri','Compiled native ARM64 ELF:')
+                tekeleza_amri('cc '+Jina+'mifano.c -o tekeleza_amri','Compiled native ARM64 ELF:')
                 tekeleza_amri('./tekeleza_amri'+전달값,예상결과)
             tekeleza_amri('cc 그래픽예제.c -o tekeleza_amri','Compiled native ARM64 ELF:');그림명령='./tekeleza_amri'
         else:
             for Jina,전달값,예상결과 in [('출력','','PYTHON 출력: 안녕하세요 😀'),('faili','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.전문접속번호),'PYTHON 네트워크 thibitisha: UDP 한글')]:
-                tekeleza_amri('python '+Jina+'예제.py'+전달값,예상결과)
+                tekeleza_amri('python '+Jina+'mifano.py'+전달값,예상결과)
             그림명령='python 그래픽예제.py'
         Anza_mchoro=Anza_Chipua(그림명령)
         SMS=수신하기('그림을 확인한 Nyuma_thamani Enter를 누르세요.\r\n'.encode(),Anza_mchoro)
@@ -130,7 +130,7 @@ def test_언어(Lugha,되돌림서버항목,결과자료):
         assert 'exit 0' in 수신하기(b'jkoros-native> ',Anza_mchoro)
         if Lugha=='java':
             Anza_dirisha=Anza_Chipua('java 창예제')
-            수신하기('GUI 예제 Andaa: 창예제'.encode(),Anza_dirisha)
+            수신하기('GUI mifano Andaa: 창예제'.encode(),Anza_dirisha)
             def bofya_thamani(가로,세로):
                 for kitufe in (1,0):teja.sendall(struct.pack('>BBHH',5,kitufe,가로,세로))
             time.sleep(.3)
@@ -176,7 +176,7 @@ def endesha():
     try:
         with 되돌림서버() as 되돌림서버항목:
             for Lugha in ('java','c','python'):
-                test_언어(Lugha,되돌림서버항목,결과자료);uhakikishi_ripoti['languages'].append(Lugha)
+                test_Lugha(Lugha,되돌림서버항목,결과자료);uhakikishi_ripoti['languages'].append(Lugha)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert 되돌림서버항목.수신됨==[(kategoria_thamani,data.encode()) for kategoria_thamani,data in 예상결과],되돌림서버항목.수신됨
             uhakikishi_ripoti['host_network_payloads']=[{'protocol':kategoria_thamani,'text':data.decode()} for kategoria_thamani,data in 되돌림서버항목.수신됨]

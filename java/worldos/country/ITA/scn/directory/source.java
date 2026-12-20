@@ -5,7 +5,7 @@ import java.nio.file.*;
 
 public class source {
     public static void main(String[] arguments) throws Exception {
-        Path file = Path.of("text.txt");
+        Path file = Path.of("Testu.txt");
         Files.writeString(file, "Hello from WorldOS!\n");
         System.out.print(Files.readString(file));
         SwingUtilities.invokeLater(() -> {

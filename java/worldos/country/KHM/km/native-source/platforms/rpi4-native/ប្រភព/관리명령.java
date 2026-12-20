@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (សន្ទស្សន៏==10) return "បិទម៉ាស៊ីន";
         return "ជំនួយ";
     }
-    static String 설명(int សន្ទស្សន៏) {
+    static String ការពិពណ៌នា(int សន្ទស្សន៏) {
         if (សន្ទស្សន៏==0) return "IPv4 settings: address, netmask, gateway";
         if (សន្ទស្សន៏==1) return "IPv4 interface and route tools";
         if (សន្ទស្សន៏==2) return "ICMP echo and round-trip time";

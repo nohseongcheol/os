@@ -14,8 +14,8 @@ from COSL배포 import جێمەبەست_ناو, کتێبخانە
 
 
 def ڕادان():
-    출력 = 기준 / 'build/verification/password-length'
-    출력.mkdir(parents=True, exist_ok=True)
+    دەرخستە = 기준 / 'build/verification/password-length'
+    دەرخستە.mkdir(parents=True, exist_ok=True)
     ڕێککردنە_شەخسییەکان = 기준 / 'build/remote/access.json'
     원래설정 = ڕێککردنە_شەخسییەکان.read_bytes()
     ڕاپۆرت_نرخ = {'passed': False, 'checks': [], 'physical_board_tested': False}
@@ -64,9 +64,9 @@ def ڕادان():
             for ناو, توێکڵ, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + ناو, flush=True)
                 سەلماندن_ڕێكبەندەكان(توێکڵ, 화면)
-                결과 = 출력 / ناو
-                결과.mkdir(exist_ok=True)
-                with (결과 / 'build.log').open('wb') as تۆمار_ڕزن:
+                ئەنجام = دەرخستە / ناو
+                ئەنجام.mkdir(exist_ok=True)
+                with (ئەنجام / 'build.log').open('wb') as تۆمار_ڕزن:
                     목적들 = []
                     for 원본 in sorted((기준 / 'دوورەدەس_نرخ').glob('*.c')):
                         جێمەبەست_نرخ = 시험터 / (원본.stem + '.o')
@@ -82,10 +82,10 @@ def ڕادان():
                          [دوورەدەس_گورزە if گوزەر == 'remote/libremote.a' else 기준 / 'build' / گوزەر for گوزەر in کتێبخانە] + ['--end-group'], تۆمار_ڕزن)
                     جێبەجێکردن_فەرمان([os.environ.get('ARM64_OBJCOPY', 'aarch64-linux-gnu-objcopy'), '-O', 'binary',
                          시험터 / 'kernel.elf', 시험터 / 'kernel8.img'], تۆمار_ڕزن)
-                with (결과 / 'remote-test.log').open('wb') as تۆمار_ڕزن:
+                with (ئەنجام / 'remote-test.log').open('wb') as تۆمار_ڕزن:
                     جێبەجێکردن_فەرمان(['python3', 기준 / 'ئامرازەکان/원격접속시험.py', '--kernel', 시험터 / 'kernel8.img',
-                         '--access', ڕێكبەندەكان_فایل, '--output', 결과], تۆمار_ڕزن)
-                ڕەوایی = json.loads((결과 / 'report.json').read_text())
+                         '--access', ڕێكبەندەكان_فایل, '--output', ئەنجام], تۆمار_ڕزن)
+                ڕەوایی = json.loads((ئەنجام / 'report.json').read_text())
                 assert ڕەوایی['passed']
                 ڕاپۆرت_نرخ['checks'].append(ناو + ': actual OpenSSH authentication/exec and VNC authentication/framebuffer/input passed; wrong passwords rejected')
         ڕاپۆرت_نرخ['passed'] = True
@@ -94,7 +94,7 @@ def ڕادان():
         if not ڕاپۆرت_نرخ['personal_settings_unchanged']:
             ڕاپۆرت_نرخ['passed'] = False
         ڕاپۆرت_نرخ['kernel_sha256'] = hashlib.sha256((기준 / 'build/kernel8.img').read_bytes()).hexdigest()
-        (출력 / 'report.json').write_text(json.dumps(ڕاپۆرت_نرخ, ensure_ascii=False, indent=2) + '\n')
+        (دەرخستە / 'report.json').write_text(json.dumps(ڕاپۆرت_نرخ, ensure_ascii=False, indent=2) + '\n')
     assert ڕاپۆرت_نرخ['personal_settings_unchanged'], 'Personal settings unexpectedly changed'
     print(json.dumps(ڕاپۆرت_نرخ, ensure_ascii=False, indent=2))
 

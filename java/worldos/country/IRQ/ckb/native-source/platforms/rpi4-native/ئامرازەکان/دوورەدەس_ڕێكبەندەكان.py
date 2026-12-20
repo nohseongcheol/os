@@ -47,7 +47,7 @@ def ئامادە_کردن_9ce364fc(기준=기준):
     # The native DES code must always receive exactly eight bytes, even for "".
     화면열쇠 = 화면암호[:8].ljust(8, b'\0')
     def ڕیزی_داتا_نرخ(ناو, نرخ):
-        return 'static const unsigned char '+ناو+'[] = {'+','.join(str(수) for 수 in نرخ)+'};\n'
+        return 'static const unsigned char '+ناو+'[] = {'+','.join(str(زمارە) for زمارە in نرخ)+'};\n'
     머리 = ڕیزی_داتا_نرخ('ئامێر_کلیل', کلیل_نرخ.read_bytes())
     머리 += ڕیزی_داتا_نرخ('셸암호요약', hashlib.sha256(توێکڵ_نهێنوشە).digest())
     머리 += ڕیزی_داتا_نرخ('화면암호', 화면열쇠)

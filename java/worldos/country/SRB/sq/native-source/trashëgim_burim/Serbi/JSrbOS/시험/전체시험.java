@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import Serbi.JSrbOS.기억공간.Memorie_menaxher;
 import Serbi.JSrbOS.기억공간.faqe_menaxher;
-import Serbi.JSrbOS.입력.입력사건;
+import Serbi.JSrbOS.Hyrje.입력사건;
 import Serbi.JSrbOS.작업.Proces_VALUE;
 import Serbi.JSrbOS.체계호출.체계호출;
 import Serbi.JSrbOS.sistemi_i_skedarëve.실행파일적재기;
@@ -19,7 +19,7 @@ import Serbi.JSrbOS.rrjet_Stivë.rrjet_Mjete;
 import Serbi.JSrbOS.rrjet_Stivë.rrjet_Shtresë;
 import Serbi.JSrbOS.pajisje_VALUE.Ora;
 import Serbi.JSrbOS.서술자.detyrë_status_segment;
-import Serbi.JSrbOS.화면.karakter_afishim;
+import Serbi.JSrbOS.ekran.karakter_afishim;
 import Serbi.JSrbOS.sistemi_i_skedarëve.기본분할영역표;
 
 public final class 전체시험 {
@@ -126,7 +126,7 @@ public final class 전체시험 {
         verifikoj(bërthamë_VALUE.체계호출().skedar_kontroll(bërthamë_VALUE.첫과정(), 서술자, 2, 1) == 0, "zbatoj_komandë 시 Mbyll Rregullime");
         verifikoj(bërthamë_VALUE.체계호출().zbatoj_komandë(bërthamë_VALUE.첫과정(), të_dhëna, new String[] {"시험", "값"}, new String[] {"Gjuha=한국어"}) == 0, "ELF zbatoj_komandë IMAGE_VALUE 적재");
         verifikoj(bërthamë_VALUE.첫과정().실행시작주소() == 0x04001000, "zbatoj_komandë Ekzekuto email 반영");
-        verifikoj(bërthamë_VALUE.첫과정().실행인자().length == 2 && bërthamë_VALUE.첫과정().환경값().length == 1, "zbatoj_komandë 인자와 환경");
+        verifikoj(bërthamë_VALUE.첫과정().실행인자().length == 2 && bërthamë_VALUE.첫과정().환경값().length == 1, "zbatoj_komandë 인자와 ajër");
         verifikoj(!bërthamë_VALUE.첫과정().파일서술자().teknologjia_e_informacionit_hap(서술자), "zbatoj_komandë 시 서술자 Mbyll");
         verifikoj(bërthamë_VALUE.쪽관리().바이트읽기(bërthamë_VALUE.첫과정().email_HAPËSIRË(), 0x04002000) == 0, "빈 të_dhëna seksion_VALUE 영 filloj");
     }
@@ -207,9 +207,9 @@ public final class 전체시험 {
     }
 
     private static void 화면과시계시험() {
-        karakter_afishim 화면 = new karakter_afishim();
-        화면.출력("가나\n다");
-        verifikoj(화면.문자(0, 0) == '가' && 화면.문자(0, 1) == '다', "문자 화면 출력");
+        karakter_afishim ekran = new karakter_afishim();
+        ekran.출력("가나\n다");
+        verifikoj(ekran.문자(0, 0) == '가' && ekran.문자(0, 1) == '다', "문자 ekran 출력");
         Ora Ora = new Ora(100);
         for (int INDEX = 0; INDEX < 10; INDEX++) {
             Ora.틱();

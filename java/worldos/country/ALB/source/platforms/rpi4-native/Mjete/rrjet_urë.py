@@ -73,10 +73,10 @@ class rrjet_urë:
     def 실행틀(자신, paketë_të_dhëna):
         자신.teknologjia_e_informacionit_në_pritje[1] += struct.pack('!I', len(paketë_të_dhëna)) + paketë_të_dhëna
 
-    def gjurmë_paketë(자신, 방향, paketë_të_dhëna):
+    def gjurmë_paketë(자신, drejtim, paketë_të_dhëna):
         if not 자신.kap or len(paketë_të_dhëna)<20: return
         OFFSET_VALUE=(paketë_të_dhëna[0]&15)*4
-        futje_VALUE={'time':time.monotonic(),'direction':방향,'bytes':len(paketë_të_dhëna),'protocol':paketë_të_dhëna[9]}
+        futje_VALUE={'time':time.monotonic(),'direction':drejtim,'bytes':len(paketë_të_dhëna),'protocol':paketë_të_dhëna[9]}
         if paketë_të_dhëna[9]==6 and len(paketë_të_dhëna)>=OFFSET_VALUE+20:
             원본자료,vendmbërritje_të_dhëna_email,순서번호,확인번호,konfigurim_Shërbimi_i_transferimit_inteligjent_në_sfond,Dritare=struct.unpack_from('!HHIIHH',paketë_të_dhëna,OFFSET_VALUE)
             futje_VALUE.update(source=원본자료,destination=vendmbërritje_të_dhëna_email,seq=순서번호,ack=확인번호,flags=konfigurim_Shërbimi_i_transferimit_inteligjent_në_sfond&255,window=Dritare,

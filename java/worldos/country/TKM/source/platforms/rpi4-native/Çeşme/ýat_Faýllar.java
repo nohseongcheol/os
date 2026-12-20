@@ -44,9 +44,9 @@ public final class ýat_Faýllar {
         if (ýol_dowamlylyk == 0 || (플래그 & ~0x6c3) != 0 || (플래그 & 3) == 3) return -22;
         for (int sikl_indeks = 0; sikl_indeks < ýol_dowamlylyk; sikl_indeks++) if (Ýol[sikl_indeks] == 0) return -22;
         if ((플래그 & 0x200) != 0 && (플래그 & 3) == 0) return -22;
-        int 결과 = adaty_ýagdaýa_getir_baha(); if (결과 < 0) return 결과;
+        int netije = adaty_ýagdaýa_getir_baha(); if (netije < 0) return netije;
         if (tap_katalog(정규길이) >= 0) return -21;
-        결과 = 부모확인(); if (결과 < 0) return 결과;
+        netije = 부모확인(); if (netije < 0) return netije;
         int Faýl = tap_girizmeklik();
         if (Faýl >= 0 && (플래그 & 0xc0) == 0xc0) return -17;
         if (Faýl < 0 && (플래그 & 0x40) == 0) return -2;
@@ -86,11 +86,11 @@ public final class ýat_Faýllar {
         if (dowamlylyk_baha[Faýl] < 위치[ýer_girizmeklik]) dowamlylyk_baha[Faýl] = 위치[ýer_girizmeklik];
         return 1;
     }
-    public static int 옮기기(int 서술자, int 거리, int 기준) {
+    public static int 옮기기(int 서술자, int aralyk, int 기준) {
         int ýer_girizmeklik = barla(서술자);
         if (ýer_girizmeklik < 0) return -9;
-        if (기준 < 0 || 기준 > 2 || 거리 < -16384 || 거리 > 16384) return -22;
-        int 새위치 = 거리 + (기준 == 0 ? 0 : 기준 == 1 ? 위치[ýer_girizmeklik] : dowamlylyk_baha[niýet[ýer_girizmeklik]]);
+        if (기준 < 0 || 기준 > 2 || aralyk < -16384 || aralyk > 16384) return -22;
+        int 새위치 = aralyk + (기준 == 0 ? 0 : 기준 == 1 ? 위치[ýer_girizmeklik] : dowamlylyk_baha[niýet[ýer_girizmeklik]]);
         if (새위치 < 0 || 새위치 > 16384) return -22;
         위치[ýer_girizmeklik] = 새위치; return 새위치;
     }
@@ -112,9 +112,9 @@ public final class ýat_Faýllar {
     }
     public static int 지우기() {
         if (ýol_dowamlylyk == 0) return -22;
-        int 결과 = adaty_ýagdaýa_getir_baha(); if (결과 < 0) return 결과;
+        int netije = adaty_ýagdaýa_getir_baha(); if (netije < 0) return netije;
         if (tap_katalog(정규길이) >= 0) return -21;
-        결과 = 부모확인(); if (결과 < 0) return 결과;
+        netije = 부모확인(); if (netije < 0) return netije;
         int Faýl = tap_girizmeklik();
         if (Faýl < 0) return -2;
         이름길이[Faýl] = 0; return 0; // 열려 있는 파일은 마지막 close까지 유지

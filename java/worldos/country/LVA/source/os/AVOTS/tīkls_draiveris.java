@@ -31,9 +31,9 @@ public final class tīkls_draiveris {
 
     static boolean atiestatīt_VALUE() {
         ierīce_VALUE.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int Palaist = ierīce_VALUE.밀리초();
+        int Palaist = ierīce_VALUE.milisekunde();
         while ((ierīce_VALUE.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (ierīce_VALUE.밀리초() - Palaist > 100) return false;
+            if (ierīce_VALUE.milisekunde() - Palaist > 100) return false;
         saņemt_amats = 0; 송신칸 = 0;
         ierīce_VALUE.입출력정수쓰기(입출력기준주소 + 0x30, ierīce_VALUE.tīkls_atmiņa());
         for (int INDEX = 0; INDEX < 4; INDEX++) ierīce_VALUE.입출력정수쓰기(입출력기준주소 + 0x20 + INDEX * 4, ierīce_VALUE.tīkls_atmiņa() + 12288);
@@ -45,24 +45,24 @@ public final class tīkls_draiveris {
         return true;
     }
 
-    static int sūtīt(int[] dati, int 길이) {
+    static int sūtīt(int[] dati, int garums) {
         if (입출력기준주소 == 0) return -19;
-        if (길이 < 14 || 길이 > 1514) return -90;
+        if (garums < 14 || garums > 1514) return -90;
         int statuss_ports = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int Palaist = ierīce_VALUE.밀리초();
+        int Palaist = ierīce_VALUE.milisekunde();
         while ((ierīce_VALUE.입출력정수읽기(statuss_ports) & 0x2000) == 0)
-            if (ierīce_VALUE.밀리초() - Palaist > 100) return -110;
-        int Izmērs = 길이 < 60 ? 60 : 길이;
+            if (ierīce_VALUE.milisekunde() - Palaist > 100) return -110;
+        int Izmērs = garums < 60 ? 60 : garums;
         for (int INDEX = 0; INDEX < Izmērs; INDEX++)
-            ierīce_VALUE.rakstīšana_atmiņa(ierīce_VALUE.tīkls_atmiņa() + 12288 + INDEX, INDEX < 길이 ? dati[INDEX] : 0);
+            ierīce_VALUE.rakstīšana_atmiņa(ierīce_VALUE.tīkls_atmiņa() + 12288 + INDEX, INDEX < garums ? dati[INDEX] : 0);
         ierīce_VALUE.입출력정수쓰기(statuss_ports, Izmērs | 0x00080000);
-        Palaist = ierīce_VALUE.밀리초();
+        Palaist = ierīce_VALUE.milisekunde();
         while ((ierīce_VALUE.입출력정수읽기(statuss_ports) & 0xe0008000) == 0)
-            if (ierīce_VALUE.밀리초() - Palaist > 100) return -110;
+            if (ierīce_VALUE.milisekunde() - Palaist > 100) return -110;
         if ((ierīce_VALUE.입출력정수읽기(statuss_ports) & 0x8000) == 0) { kļūda_COUNT++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;
-        return 길이;
+        return garums;
     }
 
     static int saņemt(int[] dati) {
@@ -81,15 +81,15 @@ public final class tīkls_draiveris {
             if (!atiestatīt_VALUE()) 입출력기준주소 = 0;
             return 0;
         }
-        int 길이 = Izmērs - 4;
+        int garums = Izmērs - 4;
         if ((Statuss_VALUE & 1) != 0) {
-            for (int INDEX = 0; INDEX < 길이; INDEX++) dati[INDEX] = ierīce_VALUE.기억읽기(머리 + 4 + INDEX);
+            for (int INDEX = 0; INDEX < garums; INDEX++) dati[INDEX] = ierīce_VALUE.기억읽기(머리 + 4 + INDEX);
             saņemt_COUNT++;
-        } else { 길이 = 0; kļūda_COUNT++; }
+        } else { garums = 0; kļūda_COUNT++; }
         saņemt_amats = (saņemt_amats + Izmērs + 4 + 3) & ~3;
         saņemt_amats &= 8191;
         ierīce_VALUE.입출력짧은수쓰기(입출력기준주소 + 0x38, (saņemt_amats - 16) & 65535);
         ierīce_VALUE.입출력짧은수쓰기(입출력기준주소 + 0x3e, 0x000f);
-        return 길이;
+        return garums;
     }
 }

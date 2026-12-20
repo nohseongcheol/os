@@ -9,6 +9,6 @@ if __name__ == '__main__':
     program_Launcher.run_module('BLD_ağ', run_name='__main__', alter_sys=True)
 else:
     gerçekleme = AL_değer.import_module('BLD_ağ')
-    eşleme_değer = {'obj': 'hedef_dosya', 'objects': 'hedef_Dosyalar', 'library': 'kitaplık', 'output': 'çıktı', 'port': 'bağlantı_noktası_numarası', 'root': 'kök_ADRES', 'files': 'dosya_listesi', 'source': '원본자료', 'run': 'yürütmek_komut', 'flags': 'Yapılandırma_BITS', 'path': 'yol', 'build_network': 'açmak_ağ', 'cc': 'C_derleyici', 'ar': 'Arşiv_araç'}
+    eşleme_değer = {'obj': 'hedef_dosya', 'objects': 'hedef_Dosyalar', 'library': 'kitaplık', 'output': 'çıktı', 'port': 'bağlantı_noktası_numarası', 'root': 'kök_ADRES', 'files': 'dosya_listesi', 'source': 'özgünVeri', 'run': 'yürütmek_komut', 'flags': 'Yapılandırma_BITS', 'path': 'yol', 'build_network': 'açmak_ağ', 'cc': 'C_derleyici', 'ar': 'Arşiv_araç'}
     for Önceki_öğe, geçerli_öğe in eşleme_değer.items():
         if hasattr(gerçekleme, geçerli_öğe): globals()[Önceki_öğe] = getattr(gerçekleme, geçerli_öğe)

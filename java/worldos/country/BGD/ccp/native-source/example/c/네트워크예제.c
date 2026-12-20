@@ -13,11 +13,11 @@ int main(int 인수수,char **인수) {
     주소.접속번호=망차례짧은수(창구);주소.인터넷주소.주소값=망차례정수(0x0a000202);
     const char 전문[]="C UDP ccp";
     if(자료전문보내기(종단,전문,sizeof(전문)-1,0,(struct 통신주소 *)&주소,sizeof(주소))!=sizeof(전문)-1)return 5;
-    char 응답[512];unsigned 시작=밀리초();int 받은수;
+    char 응답[512];unsigned 시작=𑄟𑄨𑄣𑄨𑄥𑄬𑄇𑄬𑄚𑄳𑄓𑄴();int 받은수;
     do {
         받은수=자료전문받기(종단,응답,sizeof(응답),0,0,0);
         if(받은수<0&&오류번호!=다시시도오류)return 6;
-    } while(받은수<0&&(unsigned)(밀리초()-시작)<700);
+    } while(받은수<0&&(unsigned)(𑄟𑄨𑄣𑄨𑄥𑄬𑄇𑄬𑄚𑄳𑄓𑄴()-시작)<700);
     파일닫기(종단);if(받은수!=sizeof(전문)-1)return 7;
     for(int 수=0;수<받은수;수++)if(전문[수]!=응답[수])return 8;
     return 출력("C 네트워크 확인: UDP ccp\n");

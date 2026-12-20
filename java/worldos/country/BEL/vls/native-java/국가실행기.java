@@ -5,7 +5,7 @@ import java.nio.file.*;
 import java.security.MessageDigest;
 import java.util.*;
 
-/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */
+/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java Ulpmiddeln. */
 public final class 국가실행기 {
     static final class 자료해석기 {
         final String 원문; int 위치;
@@ -14,34 +14,34 @@ public final class 국가실행기 {
         Object 읽기() {
             빈칸(); char 글자 = 원문.charAt(위치++);
             if (글자 == '{') {
-                Map<String,Object> 결과 = new LinkedHashMap<>(); 빈칸();
-                if (원문.charAt(위치) == '}') { 위치++; return 결과; }
+                Map<String,Object> resultaat = new LinkedHashMap<>(); 빈칸();
+                if (원문.charAt(위치) == '}') { 위치++; return resultaat; }
                 while (true) {
                     String 이름 = (String)읽기(); 빈칸(); if (원문.charAt(위치++) != ':') throw new IllegalArgumentException("자료 구분 오류");
-                    결과.put(이름, 읽기()); 빈칸(); char 구분 = 원문.charAt(위치++);
-                    if (구분 == '}') return 결과; if (구분 != ',') throw new IllegalArgumentException("자료 구분 오류");
+                    resultaat.put(이름, 읽기()); 빈칸(); char 구분 = 원문.charAt(위치++);
+                    if (구분 == '}') return resultaat; if (구분 != ',') throw new IllegalArgumentException("자료 구분 오류");
                 }
             }
             if (글자 == '[') {
-                List<Object> 결과 = new ArrayList<>(); 빈칸();
-                if (원문.charAt(위치) == ']') { 위치++; return 결과; }
+                List<Object> resultaat = new ArrayList<>(); 빈칸();
+                if (원문.charAt(위치) == ']') { 위치++; return resultaat; }
                 while (true) {
-                    결과.add(읽기()); 빈칸(); char 구분 = 원문.charAt(위치++);
-                    if (구분 == ']') return 결과; if (구분 != ',') throw new IllegalArgumentException("자료 구분 오류");
+                    resultaat.add(읽기()); 빈칸(); char 구분 = 원문.charAt(위치++);
+                    if (구분 == ']') return resultaat; if (구분 != ',') throw new IllegalArgumentException("자료 구분 오류");
                 }
             }
             if (글자 == '"') {
-                StringBuilder 결과 = new StringBuilder();
+                StringBuilder resultaat = new StringBuilder();
                 while (true) {
-                    char 다음 = 원문.charAt(위치++); if (다음 == '"') return 결과.toString();
+                    char 다음 = 원문.charAt(위치++); if (다음 == '"') return resultaat.toString();
                     if (다음 == '\\') {
                         다음 = 원문.charAt(위치++);
-                        if (다음 == 'u') { 결과.append((char)Integer.parseInt(원문.substring(위치, 위치 + 4),16)); 위치 += 4; continue; }
+                        if (다음 == 'u') { resultaat.append((char)Integer.parseInt(원문.substring(위치, 위치 + 4),16)); 위치 += 4; continue; }
                         if (다음 == 'n') 다음 = '\n'; else if (다음 == 'r') 다음 = '\r'; else if (다음 == 't') 다음 = '\t';
                         else if (다음 == 'b') 다음 = '\b'; else if (다음 == 'f') 다음 = '\f';
                         else if (다음 != '"' && 다음 != '\\' && 다음 != '/') throw new IllegalArgumentException("문자 이스케이프 오류");
                     }
-                    결과.append(다음);
+                    resultaat.append(다음);
                 }
             }
             int 시작 = 위치 - 1;
@@ -60,18 +60,18 @@ public final class 국가실행기 {
         StringBuilder 글 = new StringBuilder(); for (byte 값 : 자료) 글.append(String.format(Locale.ROOT,"%02x",값 & 255)); return 글.toString();
     }
     static Path 내부경로(Path 기준, String 이름) {
-        Path 결과 = 기준.resolve(이름).normalize();
-        if (이름.isEmpty() || Paths.get(이름).isAbsolute() || !결과.startsWith(기준) || 이름.indexOf('\\') >= 0)
+        Path resultaat = 기준.resolve(이름).normalize();
+        if (이름.isEmpty() || Paths.get(이름).isAbsolute() || !resultaat.startsWith(기준) || 이름.indexOf('\\') >= 0)
             throw new IllegalArgumentException("범위를 벗어난 경로: " + 이름);
         for (Path 부분 : Paths.get(이름)) if (부분.toString().equals("..")) throw new IllegalArgumentException("상위 경로 금지: " + 이름);
-        for (Path 현재 = 결과; 현재 != null && 현재.startsWith(기준); 현재 = 현재.getParent())
+        for (Path 현재 = resultaat; 현재 != null && 현재.startsWith(기준); 현재 = 현재.getParent())
             if (Files.isSymbolicLink(현재)) throw new IllegalArgumentException("의존성 경로의 링크 금지: " + 이름);
-        return 결과;
+        return resultaat;
     }
     static String 명령출력(List<String> 명령) throws Exception {
         Process 과정 = new ProcessBuilder(명령).redirectError(ProcessBuilder.Redirect.INHERIT).start();
-        String 결과 = new String(과정.getInputStream().readAllBytes(),StandardCharsets.UTF_8);
-        if (과정.waitFor() != 0) throw new IOException("명령 실패: " + 명령.get(0)); return 결과;
+        String resultaat = new String(과정.getInputStream().readAllBytes(),StandardCharsets.UTF_8);
+        if (과정.waitFor() != 0) throw new IOException("명령 실패: " + 명령.get(0)); return resultaat;
     }
     static void 풀기(Path 압축, Path 목적) throws Exception {
         for (String 이름 : 명령출력(Arrays.asList("tar","-tzf",압축.toString())).split("\n")) 내부경로(목적, 이름);
@@ -81,10 +81,10 @@ public final class 국가실행기 {
         int 상태 = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",압축.toString(),"-C",목적.toString()).inheritIO().start().waitFor();
         if (상태 != 0) throw new IOException("의존성 압축 해제 실패");
     }
-    static void 호출(Path 작업경로, Path 도구, List<String> 인수, Map<String,String> 환경) throws Exception {
-        List<String> 명령 = new ArrayList<>(Arrays.asList("python3", 도구.toString())); 명령.addAll(인수);
+    static void 호출(Path 작업경로, Path Ulpmiddeln, List<String> 인수, Map<String,String> 환경) throws Exception {
+        List<String> 명령 = new ArrayList<>(Arrays.asList("python3", Ulpmiddeln.toString())); 명령.addAll(인수);
         ProcessBuilder 실행 = new ProcessBuilder(명령).directory(작업경로.toFile()).inheritIO(); 실행.environment().putAll(환경);
-        int 상태 = 실행.start().waitFor(); if (상태 != 0) throw new IOException("도구 실패: " + 도구 + " (" + 상태 + ")");
+        int 상태 = 실행.start().waitFor(); if (상태 != 0) throw new IOException("Ulpmiddeln 실패: " + Ulpmiddeln + " (" + 상태 + ")");
     }
     @SuppressWarnings("unchecked")
     public static void main(String[] 인수) throws Exception {

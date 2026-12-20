@@ -69,13 +69,13 @@ void uzaq_xülasə(const void *verilənlər, size_t uzunluq_VALUE, unsigned char
 }
 #define 난수저장기(yerinə_qoymaq) (*(volatile uint32_t*)(uintptr_t)(0xfe104000ul+(yerinə_qoymaq)))
 int 원격난수(unsigned char *təyinat_VALUE_a0fbc067,unsigned uzunluq_VALUE){
-    if(!mənbə_vəziyyət){volatile unsigned char *verilənlər=(void*)0x01ff0000ul;const char *표식="JKRENRG1";unsigned 차이=0;
-        for(unsigned 순번=0;순번<8;순번++)차이|=verilənlər[순번]^(unsigned char)표식[순번];
-        if(!차이){for(unsigned 순번=0;순번<32;순번++)모의씨앗[순번]=verilənlər[8+순번];for(unsigned 순번=0;순번<40;순번++)verilənlər[순번]=0;mənbə_vəziyyət=2;}
+    if(!mənbə_vəziyyət){volatile unsigned char *verilənlər=(void*)0x01ff0000ul;const char *표식="JKRENRG1";unsigned fərq=0;
+        for(unsigned 순번=0;순번<8;순번++)fərq|=verilənlər[순번]^(unsigned char)표식[순번];
+        if(!fərq){for(unsigned 순번=0;순번<32;순번++)모의씨앗[순번]=verilənlər[8+순번];for(unsigned 순번=0;순번<40;순번++)verilənlər[순번]=0;mənbə_vəziyyət=2;}
         else {mənbə_vəziyyət=1;난수저장기(0)=(난수저장기(0)&~0x1fffu)|1;}
     }
-    if(mənbə_vəziyyət==2){while(uzunluq_VALUE){unsigned char Sonrakı_element[32],입력[33];memcpy(입력,모의씨앗,32);입력[32]=0;uzaq_xülasə(입력,33,Sonrakı_element);
-        입력[32]=1;uzaq_xülasə(입력,33,모의씨앗);memset(입력,0,33);
+    if(mənbə_vəziyyət==2){while(uzunluq_VALUE){unsigned char Sonrakı_element[32],giriş[33];memcpy(giriş,모의씨앗,32);giriş[32]=0;uzaq_xülasə(giriş,33,Sonrakı_element);
+        giriş[32]=1;uzaq_xülasə(giriş,33,모의씨앗);memset(giriş,0,33);
         unsigned 수=uzunluq_VALUE<32?uzunluq_VALUE:32;memcpy(təyinat_VALUE_a0fbc067,Sonrakı_element,수);memset(Sonrakı_element,0,32);təyinat_VALUE_a0fbc067+=수;uzunluq_VALUE-=수;}return 0;}
     uintptr_t 제한=보드밀리초()+1000;
     while(uzunluq_VALUE){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>제한)return -1;

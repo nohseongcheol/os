@@ -30,7 +30,7 @@ def koristiti():
     if oblast_VALUE not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         analizator.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(argument_niz.arguments) > 7 or any(len(niska_podaci.encode('utf-8')) > 255 or '\n' in niska_podaci or '\r' in niska_podaci for niska_podaci in argument_niz.arguments):
-        analizator.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        analizator.error('인수는 Maksimum 7개, 각각 UTF-8 255바이트 이하입니다.')
     Opcije = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if argument_niz.vnc: Opcije += ['-vnc', argument_niz.vnc]
     Proces = subprocess.Popen(komanda() + Opcije, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)

@@ -67,8 +67,8 @@ public final class isiniki_myalelo_Izixhobo {
         int 바이트수 = 0, 줄수 = 0, 낱말수 = 0, ibhayithi_iingcombolo; boolean 낱말 = false;
         while ((ibhayithi_iingcombolo = Funda()) >= 0 && ibhayithi_iingcombolo != 256) { 바이트수++; if (ibhayithi_iingcombolo == 10) 줄수++; boolean isithuba = ibhayithi_iingcombolo == 32 || ibhayithi_iingcombolo >= 9 && ibhayithi_iingcombolo <= 13; if (!isithuba && !낱말) 낱말수++; 낱말 = !isithuba; }
         Vala(); if (ibhayithi_iingcombolo < 0) { 명령해석기.Impazamo(ibhayithi_iingcombolo); return; }
-        if (선택번호 != 0) 단말.수(선택번호 == 1 ? 바이트수 : 선택번호 == 2 ? 줄수 : 낱말수);
-        else { 단말.수(줄수); 단말.문자(' '); 단말.수(낱말수); 단말.문자(' '); 단말.수(바이트수); } 단말.문자(10);
+        if (선택번호 != 0) 단말.inamba(선택번호 == 1 ? 바이트수 : 선택번호 == 2 ? 줄수 : 낱말수);
+        else { 단말.inamba(줄수); 단말.문자(' '); 단말.inamba(낱말수); 단말.문자(' '); 단말.inamba(바이트수); } 단말.문자(10);
     }
     static void fumana_ufako_nkcukacha() {
         if (명령해석기.토큰수 < 2 || 명령해석기.토큰수 > 3) { 명령해석기.결과 = 2; 단말.Bhala("사용법: grep 찾을문구 [iFayili]\n"); return; }

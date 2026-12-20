@@ -4,6 +4,6 @@ package Indonesia.Asli;
 /** 한국어로 deklarasi_4f4f026b·던지기·잡기를 할 수 있는 I_O_pengecualian. */
 public class I_O_pengecualian extends java.io.IOException {
     public I_O_pengecualian() { super(); }
-    public I_O_pengecualian(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public I_O_pengecualian(String Deskripsi) { super(Deskripsi); }
+    public String Deskripsi() { return getMessage(); }
 }

@@ -17,37 +17,37 @@ class 가짜상자:
         self.가상기계들 = {}
         self.error_VALOR = None
 
-    def __call__(self, 인수):
-        인수 = list(map(str, 인수))
-        self.명령들.append(인수)
-        if self.error_VALOR == 인수[1] or (인수[0] == 'make' and self.error_VALOR == 'make'):
+    def __call__(self, argument):
+        argument = list(map(str, argument))
+        self.명령들.append(argument)
+        if self.error_VALOR == argument[1] or (argument[0] == 'make' and self.error_VALOR == 'make'):
             self.error_VALOR = None
             raise mòdul_VALOR.실행오류('시험용 error_VALOR')
-        if 인수[0] == 'make':
+        if argument[0] == 'make':
             Camí = self.rel_VALOR / 'os/build/kernel.iso'
             Camí.parent.mkdir(parents=True, exist_ok=True)
             Camí.write_bytes(b'fake-iso-for-launcher-test')
             return 'build complete\n'
-        Acció = 인수[1]
+        Acció = argument[1]
         if Acció == 'list':
             return '\n'.join('"{}" {{{}}}'.format(VALOR['name'], INDEX) for INDEX, VALOR in self.가상기계들.items())
         if Acció == 'createvm':
-            INDEX, Nom = 인수[인수.index('--uuid') + 1], 인수[인수.index('--name') + 1]
+            INDEX, Nom = argument[argument.index('--uuid') + 1], argument[argument.index('--name') + 1]
             self.가상기계들[INDEX] = {'UUID': INDEX, 'name': Nom, 'VMState': 'poweroff',
                 'CfgFile': str(self.rel_VALOR / '.vbox/machines' / Nom / (Nom + '.vbox')), 'owner': None}
             return ''
-        màquina = self.가상기계들[인수[2]]
+        màquina = self.가상기계들[argument[2]]
         if Acció == 'showvminfo':
             return '\n'.join('{}={}'.format(json.dumps(Nom), json.dumps(VALOR)) for Nom, VALOR in màquina.items() if Nom != 'owner')
         if Acció == 'getextradata': return 'Value: ' + màquina['owner'] if màquina['owner'] else 'No value set!'
-        if Acció == 'setextradata': màquina['owner'] = 인수[4]
+        if Acció == 'setextradata': màquina['owner'] = argument[4]
         elif Acció == 'storagectl': màquina['storagecontrollername0'] = 'JKOROS IDE'
-        elif Acció == 'storageattach': màquina['JKOROS IDE-0-0'] = 인수[인수.index('--medium') + 1]
+        elif Acció == 'storageattach': màquina['JKOROS IDE-0-0'] = argument[argument.index('--medium') + 1]
         elif Acció == 'startvm': màquina['VMState'] = 'running'
         elif Acció == 'controlvm':
-            assert 인수[3] == 'resume'
+            assert argument[3] == 'resume'
             màquina['VMState'] = 'running'
-        elif Acció != 'modifyvm': raise AssertionError(인수)
+        elif Acció != 'modifyvm': raise AssertionError(argument)
         return ''
 
 

@@ -309,3 +309,20 @@ int leerPruebaRespuestaRetorno(unsigned valorEntradaElemento) {
     inspeccionarRed();
     return valorEntradaElemento == 0 ? estadoValorRespuestaRetorno : valorEntradaElemento == 1 ? (int)tiempoRespuestaRetorno : valorEntradaElemento == 2 ? (int)secuenciaRespuestaRetorno : -22;
 }
+
+extern __typeof__(aceptarRedCorta) net_accept __attribute__((alias("aceptarRedCorta")));
+extern __typeof__(asociarRedCorta) net_bind __attribute__((alias("asociarRedCorta")));
+extern __typeof__(cerrarRed) net_close __attribute__((alias("cerrarRed")));
+extern __typeof__(conectarRedCorta) net_connect __attribute__((alias("conectarRedCorta")));
+extern __typeof__(crearExtremoConectorRed) net_socket __attribute__((alias("crearExtremoConectorRed")));
+extern __typeof__(direcciónConectorRedReutilizar) net_reuse __attribute__((alias("direcciónConectorRedReutilizar")));
+extern __typeof__(direcciónParRedRedCorta) net_peer_address __attribute__((alias("direcciónParRedRedCorta")));
+extern __typeof__(enviarDatagrama) net_sendto __attribute__((alias("enviarDatagrama")));
+extern __typeof__(escribirRedCorta) net_write __attribute__((alias("escribirRedCorta")));
+extern __typeof__(escucharRedCorta) net_listen __attribute__((alias("escucharRedCorta")));
+extern __typeof__(inspeccionarRed) network_poll __attribute__((alias("inspeccionarRed")));
+extern __typeof__(leerRedCorta) net_read __attribute__((alias("leerRedCorta")));
+extern __typeof__(númeroPuertoParRed) net_peer_port __attribute__((alias("númeroPuertoParRed")));
+extern __typeof__(númeroPuertoRed) net_port __attribute__((alias("númeroPuertoRed")));
+extern __typeof__(prepararRed) network_init __attribute__((alias("prepararRed")));
+extern __typeof__(recibirDatagrama) net_recvfrom __attribute__((alias("recibirDatagrama")));

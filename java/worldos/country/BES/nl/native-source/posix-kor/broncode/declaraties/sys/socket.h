@@ -10,12 +10,12 @@ struct sockaddr { sa_family_t sa_family; char sa_data[14]; };
 #define MSG_DONTWAIT 64
 #define SOL_SOCKET 1
 #define SO_RCVTIMEO 20
-int socket(int 주소체계, int net_soort, int taak_nummer);
-int bind(int 파일서술자, const struct sockaddr *ADRES, socklen_t ADRES_tijdsduur);
-ssize_t sendto(int 파일서술자, const void *gegevens, size_t byte_AANTAL, int Instellingen,
+int socket(int adresseringsschema, int net_soort, int taak_nummer);
+int bind(int bestandsdescriptor, const struct sockaddr *ADRES, socklen_t ADRES_tijdsduur);
+ssize_t sendto(int bestandsdescriptor, const void *gegevens, size_t byte_AANTAL, int Instellingen,
                const struct sockaddr *ADRES, socklen_t ADRES_tijdsduur);
-ssize_t recvfrom(int 파일서술자, void *gegevens, size_t byte_AANTAL, int Instellingen,
+ssize_t recvfrom(int bestandsdescriptor, void *gegevens, size_t byte_AANTAL, int Instellingen,
                  struct sockaddr *ADRES, socklen_t *ADRES_tijdsduur);
-int getsockname(int 파일서술자, struct sockaddr *ADRES, socklen_t *ADRES_tijdsduur);
-int setsockopt(int 파일서술자, int laag_WAARDE, int Instellingen_naam, const void *WAARDE, socklen_t WAARDE_tijdsduur);
+int getsockname(int bestandsdescriptor, struct sockaddr *ADRES, socklen_t *ADRES_tijdsduur);
+int setsockopt(int bestandsdescriptor, int laag_WAARDE, int Instellingen_naam, const void *WAARDE, socklen_t WAARDE_tijdsduur);
 #endif

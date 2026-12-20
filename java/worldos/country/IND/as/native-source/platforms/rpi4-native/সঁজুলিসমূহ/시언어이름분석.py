@@ -10,8 +10,8 @@ from pathlib import Path
 class ষ্ট্ৰিং_মান(씨.Structure): _fields_ = [('ডাটা',씨.c_void_p),('শ্ব_মান',씨.c_uint)]
 class কাৰ্ছৰ_মান(씨.Structure): _fields_ = [('종류',씨.c_uint),('보조',씨.c_int),('ডাটা',씨.c_void_p*3)]
 class অৱস্থান(씨.Structure): _fields_ = [('ডাটা',씨.c_void_p*2),('অফছেট_মান',씨.c_uint)]
-def ফাংছন_মান(নাম, 반환, *인수):
-    প্রবিষ্ট_মান = getattr(구현, নাম); প্রবিষ্ট_মান.restype = 반환; প্রবিষ্ট_মান.argtypes = list(인수); return প্রবিষ্ট_মান
+def ফাংছন_মান(নাম, 반환, *তৰ্কসমূহ):
+    প্রবিষ্ট_মান = getattr(구현, নাম); প্রবিষ্ট_মান.restype = 반환; প্রবিষ্ট_মান.argtypes = list(তৰ্কসমূহ); return প্রবিষ্ট_মান
 글얻기 = ফাংছন_মান('clang_getCString',씨.c_char_p,ষ্ট্ৰিং_মান)
 ৰিলিজ_পাঠ = ফাংছন_মান('clang_disposeString',None,ষ্ট্ৰিং_মান)
 def টেক্সট(মান):
@@ -43,7 +43,7 @@ def স্থান_সলনি_কৰক_ইনডেক্স(প্রবি
 def নিষ্পাদন_আদেশ():
     লুকআপ_ইনডেক্স = সৃষ্টি_কৰক(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # 번역기.c는 자체 선언 없이 TinyCC 외부 단일 অনুবাদ_উৎস 단위만 포함한다.
-    # 외부 선언을 자체 이름으로 세지 않으며, প্ৰকৃত_ডাটা 빌드에서는 계속 컴파일한다.
+    # 외부 선언을 자체 이름으로 세지 않으며, প্ৰকৃত_ডাটা 빌드에서는 অব্যাহত_ৰাখক 컴파일한다.
     소유파일 = {str(পথ.resolve()) for পথ in 기준.rglob('*') if পথ.suffix in ('.c','.h','.cpp','.inc')
               and not set(পথ.relative_to(기준).parts)&{'build','dist','vendor','__pycache__'}
               and পথ.relative_to(기준).as_posix() != '시언어번역기/번역기.c'}
@@ -54,19 +54,19 @@ def নিষ্পাদন_আদেশ():
           '-I'+str(기준/'vendor/lwip/src/include'),'-I'+str(기준/'নেটৱৰ্ক_ষ্টেক'),
           '-I'+str(기준/'দূৰবৰ্তী_মান'),'-I'+str(기준/'시언어번역기')]
     for পথ in sorted(Path(নাম) for নাম in 소유파일 if নাম.endswith(('.c','.cpp'))):
-        인수 = 공통 + ['-std=c++11' if পথ.suffix=='.cpp' else '-std=c11']
-        if 'নেটৱৰ্ক_ষ্টেক' in পথ.parts: 인수 += ['-I'+str(기준/'নেটৱৰ্ক_ষ্টেক'),'-I'+str(기준/'vendor/lwip/src/include')]
+        তৰ্কসমূহ = 공통 + ['-std=c++11' if পথ.suffix=='.cpp' else '-std=c11']
+        if 'নেটৱৰ্ক_ষ্টেক' in পথ.parts: তৰ্কসমূহ += ['-I'+str(기준/'নেটৱৰ্ক_ষ্টেক'),'-I'+str(기준/'vendor/lwip/src/include')]
         if '시언어번역기' in পথ.parts:
-            인수 += ['-I'+str(기준/'시언어번역기'),'-I'+str(기준/'vendor/tinycc'),'-I'+str(기준/'build/ccompiler'),
+            তৰ্কসমূহ += ['-I'+str(기준/'시언어번역기'),'-I'+str(기준/'vendor/tinycc'),'-I'+str(기준/'build/ccompiler'),
                     '-isystem',str(기준.parent/'rpi4/build/rootfs/usr/include')]
         if '파이썬연결' in পথ.parts:
-            인수 += ['-I'+str(기준/'파이썬연결'),'-I'+str(기준/'build/micropython-1.24.1'),'-I'+str(기준/'build/python'),'-isystem','/usr/include/newlib']
+            তৰ্কসমূহ += ['-I'+str(기준/'파이썬연결'),'-I'+str(기준/'build/micropython-1.24.1'),'-I'+str(기준/'build/python'),'-isystem','/usr/include/newlib']
         if 'দূৰবৰ্তী_মান' in পথ.parts:
-            인수 += ['-isystem', '/usr/include/newlib']
-        if '배포' in পথ.parts: 인수 += ['-D__JKOROS__=1']
-        if পথ.name=='বাণ্ডল.c': 인수 += ['-I'+str(기준/'vendor/uzlib'),'-DUZLIB_CONF_PARANOID_CHECKS=1']
-        দল_মান = (씨.c_char_p*len(인수))(*[প্রবিষ্ট_মান.encode() for প্রবিষ্ট_মান in 인수])
-        অনুবাদ_কৰক_পাঠ্য = 분석(লুকআপ_ইনডেক্স,str(পথ).encode(),দল_মান,len(인수),None,0,1)
+            তৰ্কসমূহ += ['-isystem', '/usr/include/newlib']
+        if '배포' in পথ.parts: তৰ্কসমূহ += ['-D__JKOROS__=1']
+        if পথ.name=='বাণ্ডল.c': তৰ্কসমূহ += ['-I'+str(기준/'vendor/uzlib'),'-DUZLIB_CONF_PARANOID_CHECKS=1']
+        দল_মান = (씨.c_char_p*len(তৰ্কসমূহ))(*[প্রবিষ্ট_মান.encode() for প্রবিষ্ট_মান in তৰ্কসমূহ])
+        অনুবাদ_কৰক_পাঠ্য = 분석(লুকআপ_ইনডেক্স,str(পথ).encode(),দল_মান,len(তৰ্কসমূহ),None,0,1)
         for ইনডেক্স in range(진단수(অনুবাদ_কৰক_পাঠ্য)):
             진단 = 진단얻기(অনুবাদ_কৰক_পাঠ্য,ইনডেক্স)
             if গুৰুত্ব_মান(진단)>=3: 오류들.append((str(পথ.relative_to(기준)),টেক্সট(진단문(진단))))

@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 같은 RAM VFS와 표준 입출력을 쓰는 셸 내장 도구. */
+/** 같은 RAM VFS와 표준 입출력을 쓰는 셸 내장 Tins_wey_you_go_yuz_wok. */
 public final class 셸도구 {
     static int[] 자료 = new int[16384];
     static int 입력파일 = -1;

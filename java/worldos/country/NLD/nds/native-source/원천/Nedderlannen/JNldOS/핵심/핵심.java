@@ -7,15 +7,15 @@ import Nedderlannen.JNldOS.입력.입력관리자;
 import Nedderlannen.JNldOS.작업.과정;
 import Nedderlannen.JNldOS.작업.배정기;
 import Nedderlannen.JNldOS.체계호출.체계호출;
-import Nedderlannen.JNldOS.파일체계.파일서술자표;
-import Nedderlannen.JNldOS.파일체계.파일체계;
+import Nedderlannen.JNldOS.Dateisystem.파일서술자표;
+import Nedderlannen.JNldOS.Dateisystem.Dateisystem;
 
 /** Java 관리 커널의 조립과 시작을 담당한다. */
 public final class 핵심 {
     private final 하드웨어 장치;
     private final 기억공간관리자 기억공간 = new 기억공간관리자(32 * 1024 * 1024);
     private final 쪽관리자 쪽관리 = new 쪽관리자();
-    private final 파일체계 파일체계 = new 파일체계();
+    private final Dateisystem Dateisystem = new Dateisystem();
     private final 배정기 배정기 = new 배정기(쪽관리);
     private final 입력관리자 입력관리 = new 입력관리자(256);
     private final 과정 첫과정;
@@ -23,8 +23,8 @@ public final class 핵심 {
 
     public 핵심(하드웨어 장치) {
         this.장치 = 장치;
-        첫과정 = 배정기.첫과정(new 파일서술자표(파일체계));
-        체계호출 = new 체계호출(파일체계, 쪽관리, 배정기, 장치, 입력관리);
+        첫과정 = 배정기.첫과정(new 파일서술자표(Dateisystem));
+        체계호출 = new 체계호출(Dateisystem, 쪽관리, 배정기, 장치, 입력관리);
     }
 
     public void Starte() {
@@ -43,8 +43,8 @@ public final class 핵심 {
         return 쪽관리;
     }
 
-    public 파일체계 파일체계() {
-        return 파일체계;
+    public Dateisystem Dateisystem() {
+        return Dateisystem;
     }
 
     public 배정기 배정기() {

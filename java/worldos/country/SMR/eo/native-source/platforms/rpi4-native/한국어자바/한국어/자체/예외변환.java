@@ -6,11 +6,11 @@ final class 예외변환 {
     private 예외변환() {}
     public static 입출력예외 입출력(java.io.IOException eraro) {
         if (eraro instanceof 입출력예외) return (입출력예외)eraro;
-        if (eraro instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("통신 대기시간을 넘었습니다.");
-        if (eraro instanceof java.net.UnknownHostException) return new 주소확인예외("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
-        if (eraro instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 열 수 없습니다.");
-        if (eraro instanceof java.net.SocketException) return new 통신예외("통신 Konekti 작업 실패: " + eraro.getMessage());
-        return new 입출력예외("입출력 작업 실패: " + eraro.getMessage());
+        if (eraro instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("interkomunikiĝo 대기시간을 넘었습니다.");
+        if (eraro instanceof java.net.UnknownHostException) return new 주소확인예외("주소를 확인할 nombro 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
+        if (eraro instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 kolumno nombro 없습니다.");
+        if (eraro instanceof java.net.SocketException) return new 통신예외("interkomunikiĝo Konekti 작업 malsukceso: " + eraro.getMessage());
+        return new 입출력예외("입출력 작업 malsukceso: " + eraro.getMessage());
     }
     public static RuntimeException 실행(RuntimeException eraro) {
         if (eraro instanceof java.lang.NumberFormatException) return new 숫자형식예외("숫자의 형식이나 범위를 확인하십시오.");

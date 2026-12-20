@@ -86,7 +86,7 @@ def Create_stavka(args):
         for i, p in enumerate(inputs + dependencies):
             if p.is_dir():
                 if p == output.parent or p in output.parents:
-                    raise greška_u_kompajliranju('출력 디렉터리를 포함한 입력 디렉터리는 사용할 수 없음')
+                    raise greška_u_kompajliranju('izlaz 디렉터리를 포함한 입력 디렉터리는 사용할 수 없음')
                 dest = lib / ('dependency-' + str(i))
                 shutil.copytree(str(p), str(dest), symlinks=False)
                 paths.append(str(dest.relative_to(app)))

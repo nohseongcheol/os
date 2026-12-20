@@ -11,3 +11,5 @@ int defnyddiwr_START(int 전달값) {
 }
 void *memset(void *data_safle, int VALUE, size_t cofnod_COUNT) { unsigned char *cyrchfan_data = data_safle; while (cofnod_COUNT--) *cyrchfan_data++ = VALUE; return data_safle; }
 void *memcpy(void *cyrchfan_data, const void *testun_data, size_t cofnod_COUNT) { unsigned char *첫째값 = cyrchfan_data; const unsigned char *SECOND_VALUE = testun_data; while (cofnod_COUNT--) *첫째값++ = *SECOND_VALUE++; return cyrchfan_data; }
+
+extern __typeof__(defnyddiwr_START) user_start __attribute__((alias("defnyddiwr_START")));

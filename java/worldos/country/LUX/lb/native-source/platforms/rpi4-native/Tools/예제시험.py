@@ -16,7 +16,7 @@ from 예제되돌림서버 import 되돌림서버
 from ausféieren_Befeel import projezéieren_Racinn
 
 
-def test_언어(Sprooch,되돌림서버항목,Mooss_Daten):
+def test_Sprooch(Sprooch,되돌림서버항목,Mooss_Daten):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));파일전송접속번호=임시자원.getsockname()[1]
     Prozess=subprocess.Popen(['python3',str(projezéieren_Racinn/'Tools/ausféieren_Befeel.py'),'--desktop','--network','--port','0','--ftp-port',str(파일전송접속번호)],
@@ -107,13 +107,13 @@ def test_언어(Sprooch,되돌림서버항목,Mooss_Daten):
         elif Sprooch=='c':
             for Numm,전달값,예상결과 in [('출력','', 'C 출력: 안녕하세요 😀'),('Fichier','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.UDP_Port),'C 네트워크 verifizéieren: UDP 한글')]:
-                ausféieren_Befeel('cc '+Numm+'예제.c -o ausféieren_Befeel','Compiled native ARM64 ELF:')
+                ausféieren_Befeel('cc '+Numm+'Beispill.c -o ausféieren_Befeel','Compiled native ARM64 ELF:')
                 ausféieren_Befeel('./ausféieren_Befeel'+전달값,예상결과)
             ausféieren_Befeel('cc 그래픽예제.c -o ausféieren_Befeel','Compiled native ARM64 ELF:');Grafiken_Befeel='./ausféieren_Befeel'
         else:
             for Numm,전달값,예상결과 in [('출력','','PYTHON 출력: 안녕하세요 😀'),('Fichier','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.UDP_Port),'PYTHON 네트워크 verifizéieren: UDP 한글')]:
-                ausféieren_Befeel('python '+Numm+'예제.py'+전달값,예상결과)
+                ausféieren_Befeel('python '+Numm+'Beispill.py'+전달값,예상결과)
             Grafiken_Befeel='python 그래픽예제.py'
         Start_Zeechnung=Start_OFFSET(Grafiken_Befeel)
         SMS=수신하기('그림을 확인한 Zeréck_VALUE Enter를 누르세요.\r\n'.encode(),Start_Zeechnung)
@@ -130,7 +130,7 @@ def test_언어(Sprooch,되돌림서버항목,Mooss_Daten):
         assert 'exit 0' in 수신하기(b'jkoros-native> ',Start_Zeechnung)
         if Sprooch=='java':
             Start_Fënster=Start_OFFSET('java 창예제')
-            수신하기('GUI 예제 Préparéieren: 창예제'.encode(),Start_Fënster)
+            수신하기('GUI Beispill Préparéieren: 창예제'.encode(),Start_Fënster)
             def klicken_VALUE(가로,Vertikal_positionéieren):
                 for Tast in (1,0):Client.sendall(struct.pack('>BBHH',5,Tast,가로,Vertikal_positionéieren))
             time.sleep(.3)
@@ -176,7 +176,7 @@ def Laf():
     try:
         with 되돌림서버() as 되돌림서버항목:
             for Sprooch in ('java','c','python'):
-                test_언어(Sprooch,되돌림서버항목,Mooss_Daten);Validatioun_mellen['languages'].append(Sprooch)
+                test_Sprooch(Sprooch,되돌림서버항목,Mooss_Daten);Validatioun_mellen['languages'].append(Sprooch)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert 되돌림서버항목.수신됨==[(Kategorie_VALUE,Daten.encode()) for Kategorie_VALUE,Daten in 예상결과],되돌림서버항목.수신됨
             Validatioun_mellen['host_network_payloads']=[{'protocol':Kategorie_VALUE,'text':Daten.decode()} for Kategorie_VALUE,Daten in 되돌림서버항목.수신됨]

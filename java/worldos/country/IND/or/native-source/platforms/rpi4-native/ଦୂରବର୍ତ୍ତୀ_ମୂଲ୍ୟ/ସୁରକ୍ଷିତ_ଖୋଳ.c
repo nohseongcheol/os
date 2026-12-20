@@ -31,15 +31,15 @@ static struct assh_session_s *ସଂଯୋଗ_e05f319b;
 static struct assh_channel_s *ଚ୍ୟାନେଲ୍_ଏଣ୍ଟ୍ରି;
 static int 듣는곳=-1,ସମକକ୍ଷ_ମୂଲ୍ୟ=-1,인증됨,셸시작됨,ନିର୍ଦ୍ଦେଶ_ଟାଇପ୍_କରିବା,ଶେଷ_କରନ୍ତୁ_ସ୍ଥିତି_2bce2943=-1,닫을예정,ଷ୍ଟାର୍ଟଅପ୍_ତ୍ରୁଟି,ଖୋଳ_ୱଇଟିଙ୍ଗ୍;
 static uintptr_t ସଂଯୋଗ_ସମୟ,재접속시각,닫는시각;
-static unsigned char 입력줄[8192],출력줄[65536];
+static unsigned char ନିବେଶ_ରେଖା[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *말,unsigned ମୂଲ୍ୟ) {
     while(*말)보드글자쓰기(*말++);
     char ଅଙ୍କ_ମୂଲ୍ୟ[12];unsigned 수=0;do{ଅଙ୍କ_ମୂଲ୍ୟ[수++]='0'+ମୂଲ୍ୟ%10;ମୂଲ୍ୟ/=10;}while(ମୂଲ୍ୟ);
     while(수)보드글자쓰기(ଅଙ୍କ_ମୂଲ୍ୟ[--수]);보드글자쓰기(10);
 }
-static assh_status_t ପ୍ରସ୍ତୁତ_ମୋମରୀ(void *ଡାଟା,void **ଠିକଣା,size_t ଆକାର,enum assh_alloc_type_e 종류) {
-    (void)ଡାଟା;(void)종류;
+static assh_status_t ପ୍ରସ୍ତୁତ_ମୋମରୀ(void *ଡାଟା,void **ଠିକଣା,size_t ଆକାର,enum assh_alloc_type_e ଲେଖ) {
+    (void)ଡାଟା;(void)ଲେଖ;
     if(!ଆକାର){ରିଲିଜ୍_ଦୂରବର୍ତ୍ତୀ(*ଠିକଣା);*ଠିକଣା=0;return ASSH_OK;}
     void *새주소=원격재할당(*ଠିକଣା,ଆକାର);
     if(!새주소)return ASSH_ERR_MEM;*ଠିକଣା=새주소;return ASSH_OK;
@@ -48,8 +48,8 @@ static assh_status_t 난수준비(struct assh_context_s *ଡାଟା,const stru
     (void)ଡାଟା;(void)ସିଡ୍_ମୂଲ୍ୟ;unsigned char 시험[32];int ମାପ=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
     return ମାପ?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *ଡାଟା,uint8_t *ମାପ,size_t ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ,uint_fast8_t 종류) {
-    (void)ଡାଟା;(void)종류;if(ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ>65536)return ASSH_ERR_CRYPTO;
+static assh_status_t 난수받기(struct assh_context_s *ଡାଟା,uint8_t *ମାପ,size_t ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ,uint_fast8_t ଲେଖ) {
+    (void)ଡାଟା;(void)ଲେଖ;if(ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ>65536)return ASSH_ERR_CRYPTO;
     return 원격난수(ମାପ,ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *ଡାଟା){(void)ଡାଟା;}
@@ -61,11 +61,11 @@ static void ବନ୍ଦ_ସଂଯୋଗ(void) {
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
 int 원격입력넣기(const unsigned char *ଡାଟା,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=ଡାଟା[순번];return 수;
+    if(수>sizeof(ନିବେଶ_ରେଖା)-입력수)return -11;
+    for(unsigned 순번=0;순번<수;순번++)ନିବେଶ_ରେଖା[(입력앞+입력수++)%sizeof(ନିବେଶ_ରେଖା)]=ଡାଟା[순번];return 수;
 }
 int 원격입력(void) {
-    if(!입력수)return -1;int ବର୍ଣ୍ଣ_ମୂଲ୍ୟ=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return ବର୍ଣ୍ଣ_ମୂଲ୍ୟ;
+    if(!입력수)return -1;int ବର୍ଣ୍ଣ_ମୂଲ୍ୟ=ନିବେଶ_ରେଖା[입력앞];입력앞=(입력앞+1)%sizeof(ନିବେଶ_ରେଖା);입력수--;return ବର୍ଣ୍ଣ_ମୂଲ୍ୟ;
 }
 void 원격출력(unsigned char ବର୍ଣ୍ଣ_ମୂଲ୍ୟ) {
     if(!셸시작됨||닫을예정)return;
@@ -100,8 +100,8 @@ static int ପ୍ରସ୍ତୁତ_ଖୋଳ(void) {
     int ମାପ=망주소묶기(ପୋର୍ଟ_ମୂଲ୍ୟ,0,22);if(!ମାପ)ମାପ=연결기다리기(ପୋର୍ଟ_ମୂଲ୍ୟ);
     if(ମାପ<0){ବନ୍ଦ_ନେଟ୍_ୱାର୍କ୍(ପୋର୍ଟ_ମୂଲ୍ୟ);return ମାପ;}듣는곳=ପୋର୍ଟ_ମୂଲ୍ୟ;return 0;
 }
-uintptr_t ବୋର୍ଡ୍_ସେଡୋଇଂ(uintptr_t 종류,uintptr_t କାମ) {
-    if(종류==1)return(uint32_t)ନିୟନ୍ତ୍ରଣ_ଦୂରବର୍ତ୍ତୀ_ଦେଖାଇବା(କାମ);
+uintptr_t ବୋର୍ଡ୍_ସେଡୋଇଂ(uintptr_t ଲେଖ,uintptr_t କାମ) {
+    if(ଲେଖ==1)return(uint32_t)ନିୟନ୍ତ୍ରଣ_ଦୂରବର୍ତ୍ତୀ_ଦେଖାଇବା(କାମ);
     if(କାମ==0){ବନ୍ଦ_ସଂଯୋଗ();if(듣는곳>=0)ବନ୍ଦ_ନେଟ୍_ୱାର୍କ୍(듣는곳);듣는곳=-1;return 0;}
     if(କାମ==1){ଷ୍ଟାର୍ଟଅପ୍_ତ୍ରୁଟି=ପ୍ରସ୍ତୁତ_ଖୋଳ();return(uint32_t)ଷ୍ଟାର୍ଟଅପ୍_ତ୍ରୁଟି;}
     return(uint32_t)(듣는곳>=0?1:ଷ୍ଟାର୍ଟଅପ୍_ତ୍ରୁଟି);
@@ -137,7 +137,7 @@ static void 요청처리(struct assh_event_request_s *ଘଟଣା) {
         for(unsigned 순번=0;순번<ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ;순번++)if(!ନିର୍ଦ୍ଦେଶ[순번])return;
         ନିର୍ଦ୍ଦେଶ_ଟାଇପ୍_କରିବା=1;
     }else if(!같은말(&ଘଟଣା->type,"shell")||ଘଟଣା->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ+2)return;
+    if(sizeof(ନିବେଶ_ରେଖା)-입력수<ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ+2)return;
     const unsigned char 지움=21,끝=13;
     원격입력넣기(&지움,1);if(ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ)원격입력넣기(ନିର୍ଦ୍ଦେଶ,ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ);원격입력넣기(&끝,1);
     셸시작됨=1;ଘଟଣା->reply=ASSH_CONNECTION_REPLY_SUCCESS;
@@ -146,11 +146,11 @@ static void 요청처리(struct assh_event_request_s *ଘଟଣା) {
 void 원격살피기(void) {
     원격화면살피기();
     if(듣는곳<0)return;
-    uintptr_t 지금=보드밀리초();
-    if(ସମକକ୍ଷ_ମୂଲ୍ୟ<0){if(지금<재접속시각)return;ସମକକ୍ଷ_ମୂଲ୍ୟ=망연결받기(듣는곳);if(ସମକକ୍ଷ_ମୂଲ୍ୟ<0)return;
-        ସଂଯୋଗ_ସମୟ=지금;assh_status_t ତ୍ରୁଟି=assh_session_create(ପ୍ରସଙ୍ଗ_ମୂଲ୍ୟ,&ସଂଯୋଗ_e05f319b);
+    uintptr_t ବର୍ତମାନ=보드밀리초();
+    if(ସମକକ୍ଷ_ମୂଲ୍ୟ<0){if(ବର୍ତମାନ<재접속시각)return;ସମକକ୍ଷ_ମୂଲ୍ୟ=망연결받기(듣는곳);if(ସମକକ୍ଷ_ମୂଲ୍ୟ<0)return;
+        ସଂଯୋଗ_ସମୟ=ବର୍ତମାନ;assh_status_t ତ୍ରୁଟି=assh_session_create(ପ୍ରସଙ୍ଗ_ମୂଲ୍ୟ,&ସଂଯୋଗ_e05f319b);
         if(ତ୍ରୁଟି){ସଂଯୋଗ_e05f319b=0;진단("SSH session error ",ତ୍ରୁଟି);ବନ୍ଦ_ସଂଯୋଗ();return;}}
-    if((!인증됨&&지금-ସଂଯୋଗ_ସମୟ>30000)||닫을예정==2||(닫을예정&&지금>=닫는시각)){ବନ୍ଦ_ସଂଯୋଗ();return;}
+    if((!인증됨&&ବର୍ତମାନ-ସଂଯୋଗ_ସମୟ>30000)||닫을예정==2||(닫을예정&&ବର୍ତମାନ>=닫는시각)){ବନ୍ଦ_ସଂଯୋଗ();return;}
     if(ଚ୍ୟାନେଲ୍_ଏଣ୍ଟ୍ରି&&셸시작됨&&!닫을예정) {
         if(출력수){size_t 수=sizeof(출력줄)-출력앞;if(수>출력수)수=출력수;if(수>2048)수=2048;
             assh_status_t ତ୍ରୁଟି=assh_channel_data(ଚ୍ୟାନେଲ୍_ଏଣ୍ଟ୍ରି,출력줄+출력앞,&수);
@@ -159,12 +159,12 @@ void 원격살피기(void) {
         }
         if(ଶେଷ_କରନ୍ତୁ_ସ୍ଥିତି_2bce2943>=0&&!출력수){unsigned char ସ୍ଥିତି_ମୂଲ୍ୟ_e10195a1[4];assh_store_u32(ସ୍ଥିତି_ମୂଲ୍ୟ_e10195a1,(uint32_t)ଶେଷ_କରନ୍ତୁ_ସ୍ଥିତି_2bce2943);
             if(assh_request(ସଂଯୋଗ_e05f319b,ଚ୍ୟାନେଲ୍_ଏଣ୍ଟ୍ରି,"exit-status",11,ସ୍ଥିତି_ମୂଲ୍ୟ_e10195a1,4,0)||assh_channel_eof(ଚ୍ୟାନେଲ୍_ଏଣ୍ଟ୍ରି)||assh_channel_close(ଚ୍ୟାନେଲ୍_ଏଣ୍ଟ୍ରି)) {ବନ୍ଦ_ସଂଯୋଗ();return;}
-            닫을예정=1;닫는시각=지금+3000;
+            닫을예정=1;닫는시각=ବର୍ତମାନ+3000;
         }
     }
     for(unsigned 차례=0;차례<16;차례++) {
         struct assh_event_s ଘଟଣା;
-        if(!assh_event_get(ସଂଯୋଗ_e05f319b,&ଘଟଣା,지금/1000)){ବନ୍ଦ_ସଂଯୋଗ();return;}
+        if(!assh_event_get(ସଂଯୋଗ_e05f319b,&ଘଟଣା,ବର୍ତମାନ/1000)){ବନ୍ଦ_ସଂଯୋଗ();return;}
         assh_status_t ତ୍ରୁଟି=ASSH_OK;int 쉬기=0,끊기=0;
         switch(ଘଟଣା.id) {
         case ASSH_EVENT_READ: {
@@ -203,7 +203,7 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *ଡାଟା=&ଘଟଣା.connection.channel_data;
             if(!셸시작됨||ଡାଟା->ch!=ଚ୍ୟାନେଲ୍_ଏଣ୍ଟ୍ରି||ଡାଟା->ext){끊기=1;break;}
-            unsigned 수=ଡାଟା->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
+            unsigned 수=ଡାଟା->data.size;if(수>sizeof(ନିବେଶ_ରେଖା)-입력수)수=sizeof(ନିବେଶ_ରେଖା)-입력수;
             for(unsigned 순번=0;순번<수;순번++)if(ଡାଟା->data.data[순번]==4){ଶେଷ_କରନ୍ତୁ_ସ୍ଥିତି_2bce2943=0;수=순번;ଡାଟା->transferred=ଡାଟା->data.size;break;}
             원격입력넣기(ଡାଟା->data.data,수);if(!ଡାଟା->transferred)ଡାଟା->transferred=수;
             if(!수&&ଶେଷ_କରନ୍ତୁ_ସ୍ଥିତି_2bce2943<0)쉬기=1;
@@ -211,7 +211,7 @@ void 원격살피기(void) {
         }
         case ASSH_EVENT_CHANNEL_EOF: break; /* stdin EOF does not close stdout. */
         case ASSH_EVENT_CHANNEL_CLOSE:
-        case ASSH_EVENT_CHANNEL_ABORT: ଚ୍ୟାନେଲ୍_ଏଣ୍ଟ୍ରି=0;셸시작됨=0;닫을예정=1;닫는시각=지금+1000;break;
+        case ASSH_EVENT_CHANNEL_ABORT: ଚ୍ୟାନେଲ୍_ଏଣ୍ଟ୍ରି=0;셸시작됨=0;닫을예정=1;닫는시각=ବର୍ତମାନ+1000;break;
         case ASSH_EVENT_SESSION_ERROR: 인증됨=셸시작됨=0;진단("SSH error ",ଘଟଣା.session.error.code);끊기=1;break;
         case ASSH_EVENT_DISCONNECT: 끊기=1;break;
         default: break;

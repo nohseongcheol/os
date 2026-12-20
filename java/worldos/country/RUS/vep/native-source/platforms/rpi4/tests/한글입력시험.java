@@ -22,7 +22,7 @@ public class 한글입력시험 {
                 String 결과 = 입력.getText().trim();
                 try {
                     Files.writeString(Path.of(System.getProperty("user.home"), "한글입력검증.txt"), 결과, StandardCharsets.UTF_8);
-                } catch (Exception 오류) { throw new RuntimeException(오류); }
+                } catch (Exception Viga) { throw new RuntimeException(Viga); }
                 System.out.println("JKOROS_HANGUL_RESULT " + Base64.getEncoder().encodeToString(결과.getBytes(StandardCharsets.UTF_8)));
             });
             판.add(안내, BorderLayout.NORTH); 판.add(입력, BorderLayout.CENTER);

@@ -19,14 +19,14 @@ Linux 없이 부팅하는 **자체 Java ARM64 커널의 초기 이식판**은 [r
 | `manifest.json`, `java-runtimes.json` | 이미지/런타임 SHA256, 아키텍처와 구성 |
 | `packages.lock.json`, `sources.lock.json` | 실제 설치된 패키지 버전·출처·라이선스 정보 |
 
-JDK/JRE는 이 실행판과 같은 **Linux ARM64 + musl** 환경용이다. 다른 libc/CPU/운영체제에서 단독 실행을 보장하지 않는다. 네이티브 의존 라이브러리는 운영체제 이미지에 함께 들어 있다. JRE는 Java SE와 문자셋·다국어·암호·ZIP 파일체계 등 선택 모듈을 포함하고, 전체 개발 도구는 JDK에 있다.
+JDK/JRE는 이 실행판과 같은 **Linux ARM64 + musl** 환경용이다. 다른 libc/CPU/운영체제에서 단독 실행을 보장하지 않는다. 네이티브 의존 라이브러리는 운영체제 이미지에 함께 들어 있다. JRE는 Java SE와 문자셋·다국어·Taguri_n_uzray·ZIP 파일체계 등 선택 모듈을 포함하고, 전체 개발 도구는 JDK에 있다.
 
 ## 설치와 실행
 
 1. Raspberry Pi Imager의 사용자 지정 이미지 기능으로 `jkoros-rpi4-system.img`를 microSD에 기록한다.
 2. **별도 USB 저장장치**에 `jkoros-user.img`를 기록한다. 이미지가 4 GiB이므로 그보다 큰 장치가 필요하다. 장치의 기존 데이터는 이미지 기록 시 지워진다.
 3. microSD와 USB 자료 장치, HDMI 화면, USB 키보드·마우스를 Raspberry Pi 4에 연결하고 부팅한다.
-4. 사용자 이름은 `user`, 홈은 `/home/user`, UID는 1000이다. 로컬 콘솔은 자동 로그인하며, `sudo`로 개발 도구·시스템 패키지를 설치할 수 있다. SSH 서버는 기본 제공하지 않는다.
+4. 사용자 이름은 `user`, 홈은 `/home/user`, UID는 1000이다. 로컬 콘솔은 자동 로그인하며, `sudo`로 개발 Imassn·시스템 패키지를 설치할 수 있다. SSH 서버는 기본 제공하지 않는다.
 
 압축 파일을 받은 경우 먼저 `gzip -dk 파일이름.img.gz`로 풀어 기록할 수 있다. 배포 파일이 모두 같은 폴더에 있으면 `sha256sum -c SHA256SUMS`로 무결성을 확인한다.
 

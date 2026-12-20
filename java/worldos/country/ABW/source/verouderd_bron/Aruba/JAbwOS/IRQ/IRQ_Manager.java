@@ -3,28 +3,28 @@ package Aruba.JAbwOS.IRQ;
 
 import java.util.Arrays;
 
-/** IDT의 Java 관리 측 처리기 등록과 분배를 담당한다. */
+/** IDT의 Java 관리 측 Afhandelaar 등록과 분배를 담당한다. */
 public final class IRQ_Manager {
-    private final 개입중단처리기[] 처리기들 = new 개입중단처리기[256];
+    private final Onderbrekingsafhandelaar[] afhandelaarslijst = new Onderbrekingsafhandelaar[256];
     private boolean Actief;
 
-    public void register_invoer(int INDEX, 개입중단처리기 처리기) {
+    public void register_invoer(int INDEX, Onderbrekingsafhandelaar Afhandelaar) {
         bevestigen_nummer(INDEX);
-        처리기들[INDEX] = 처리기;
+        afhandelaarslijst[INDEX] = Afhandelaar;
     }
 
     public void versie_Opslag(int INDEX) {
         bevestigen_nummer(INDEX);
-        처리기들[INDEX] = null;
+        afhandelaarslijst[INDEX] = null;
     }
 
-    public int verdelen_WAARDE(int INDEX, int 저장된쌓임주소) {
+    public int verdelen_WAARDE(int INDEX, int bewaardStapeladres) {
         bevestigen_nummer(INDEX);
         if (!Actief) {
-            return 저장된쌓임주소;
+            return bewaardStapeladres;
         }
-        개입중단처리기 처리기 = 처리기들[INDEX];
-        return 처리기 == null ? 저장된쌓임주소 : 처리기.Proces_WAARDE_invoer(저장된쌓임주소);
+        Onderbrekingsafhandelaar Afhandelaar = afhandelaarslijst[INDEX];
+        return Afhandelaar == null ? bewaardStapeladres : Afhandelaar.Proces_WAARDE_invoer(bewaardStapeladres);
     }
 
     public void inschakelen() {
@@ -39,12 +39,12 @@ public final class IRQ_Manager {
         return Actief;
     }
 
-    public void 모두해제() {
-        Arrays.fill(처리기들, null);
+    public void geefAllesVrij() {
+        Arrays.fill(afhandelaarslijst, null);
     }
 
     private void bevestigen_nummer(int INDEX) {
-        if (INDEX < 0 || INDEX >= 처리기들.length) {
+        if (INDEX < 0 || INDEX >= afhandelaarslijst.length) {
             throw new IllegalArgumentException("IRQ 번호가 올바르지 않습니다.");
         }
     }

@@ -4,6 +4,6 @@ package Íslenska.eigin;
 /** 한국어로 skýrsla·던지기·잡기를 할 númer 있는 staða_undantekning. */
 public class staða_undantekning extends java.lang.IllegalStateException {
     public staða_undantekning() { super(); }
-    public staða_undantekning(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public staða_undantekning(String Lýsing) { super(Lýsing); }
+    public String Lýsing() { return getMessage(); }
 }

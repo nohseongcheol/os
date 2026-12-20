@@ -7,7 +7,7 @@ from laksanakan_perintah import projek_akar,Perintah
 def Jalan():
     destinasi_VALUE_jawatan=projek_akar/'build/verification/swing';destinasi_VALUE_jawatan.mkdir(parents=True,exist_ok=True)
     Kelas_laluan=projek_akar/'build/verification/new-java';Kelas_laluan.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(projek_akar/'dist/jkoros-native-korean.jar'),'-d',str(Kelas_laluan),str(projek_akar/'ujian/자바/스윙시험.java'),str(projek_akar/'ujian/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(projek_akar/'dist/jkoros-native-korean.jar'),'-d',str(Kelas_laluan),str(projek_akar/'ujian/Java/스윙시험.java'),str(projek_akar/'ujian/Java/한글창시험.java')])
     pensahihan_lapor={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((projek_akar/'build/kernel8.img').read_bytes()).hexdigest()};LOG_baris=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

@@ -139,22 +139,22 @@ def Bido():
             akụkọ_valuu['checks'].append('VNC incorrect password rejected')
             Banye,ọnọdụ_valuu=화면인증(Mwube['vnc_password']);assert ọnọdụ_valuu==0
             with Banye:
-                Banye.sendall(b'\x01');초기=정확히(Banye,24);너비,높이=struct.unpack('!HH',초기[:4]);Aha=정확히(Banye,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Aha
+                Banye.sendall(b'\x01');초기=정확히(Banye,24);obosara,Ogo_Ogologo=struct.unpack('!HH',초기[:4]);Aha=정확히(Banye,struct.unpack('!I',초기[20:24])[0])
+                assert (obosara,Ogo_Ogologo)==(640,480) and b'jkoros native'==Aha
                 def 화면(증분=0):
-                    Banye.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(Banye,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    osise_valuu=bytearray(너비*높이*4)
+                    Banye.sendall(struct.pack('!BBHHHH',3,증분,0,0,obosara,Ogo_Ogologo));머리=정확히(Banye,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    osise_valuu=bytearray(obosara*Ogo_Ogologo*4)
                     for _ in range(수):
-                        ngakọrịta_x,세로좌표,영역너비,영역높이,usoro_moòdù=struct.unpack('!HHHHi',정확히(Banye,12));assert usoro_moòdù==0 and ngakọrịta_x+영역너비<=너비 and 세로좌표+영역높이<=높이
+                        ngakọrịta_x,세로좌표,영역너비,영역높이,usoro_moòdù=struct.unpack('!HHHHi',정확히(Banye,12));assert usoro_moòdù==0 and ngakọrịta_x+영역너비<=obosara and 세로좌표+영역높이<=Ogo_Ogologo
                         pel=정확히(Banye,영역너비*영역높이*4);합계+=len(pel)
-                        for ahịrī in range(영역높이):osise_valuu[((세로좌표+ahịrī)*너비+ngakọrịta_x)*4:((세로좌표+ahịrī)*너비+ngakọrịta_x+영역너비)*4]=pel[ahịrī*영역너비*4:(ahịrī+1)*영역너비*4]
+                        for ahịrī in range(영역높이):osise_valuu[((세로좌표+ahịrī)*obosara+ngakọrịta_x)*4:((세로좌표+ahịrī)*obosara+ngakọrịta_x+영역너비)*4]=pel[ahịrī*영역너비*4:(ahịrī+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(osise_valuu),'raw','BGRX').save(str(출력/'native-vnc.png'))
+                        Image.frombytes('RGB',(obosara,Ogo_Ogologo),bytes(osise_valuu),'raw','BGRX').save(str(출력/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=화면();assert 수>0 and 합계==obosara*Ogo_Ogologo*4
                 akụkọ_valuu['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=화면(1);assert 합계<obosara*Ogo_Ogologo*4
                 akụkọ_valuu['checks'].append('RFB incremental update')
                 처음=len(ndekọ_NDEKỌ)
                 for mkpụrụedemede_valuu in 'echo VNC_NATIVE_PASS\r':

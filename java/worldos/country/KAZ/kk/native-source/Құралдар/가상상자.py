@@ -19,9 +19,9 @@ class 실행오류(RuntimeError):
 
 
 def орындау_қоршам_пәрмен(Аргументтер):
-    환경 = dict(os.environ, LC_ALL='C')
+    Қоршам = dict(os.environ, LC_ALL='C')
     НӘТИЖЕ = subprocess.run([str(мән) for мән in Аргументтер], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+                         env=Қоршам, timeout=180)
     мазмұн_мән = НӘТИЖЕ.stdout.decode('utf-8', 'replace')
     if НӘТИЖЕ.returncode:
         raise 실행오류('Команда қате_мән: ' + ' '.join(str(мән) for мән in Аргументтер) + '\n' + мазмұн_мән[-10000:])

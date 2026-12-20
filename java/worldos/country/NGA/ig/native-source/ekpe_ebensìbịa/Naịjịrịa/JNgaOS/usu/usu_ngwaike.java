@@ -29,7 +29,7 @@ public final class usu_ngwaike implements ngwaike_valuu {
 
     @Override
     public void 중앙처리장치멈춤() {
-        // usu 시험에서는 다음 사건을 기다리지 않고 즉시 반환한다.
+        // usu 시험에서는 Òsòtè 사건을 기다리지 않고 즉시 반환한다.
     }
 
     public String 직렬기록() {

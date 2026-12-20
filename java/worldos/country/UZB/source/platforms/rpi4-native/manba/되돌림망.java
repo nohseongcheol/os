@@ -28,9 +28,9 @@ public final class 되돌림망 {
         }
         return -98;
     }
-    public static int Yaratish_kiritish(int 영역, int 종류, int murojaat_VALUE) {
+    public static int Yaratish_kiritish(int 영역, int jins, int murojaat_VALUE) {
         if (영역 != 2) return -97;
-        if (종류 != 2 || (murojaat_VALUE != 0 && murojaat_VALUE != 17)) return -93;
+        if (jins != 2 || (murojaat_VALUE != 0 && murojaat_VALUE != 17)) return -93;
         for (int in_kiritish = 0; in_kiritish < 8; in_kiritish++) if (사용[in_kiritish] == 0) {
             사용[in_kiritish] = 1; port_VALUE[in_kiritish] = 0; manzil[in_kiritish] = 0; old_kamera_VALUE[in_kiritish] = 0; element_COUNT[in_kiritish] = 0; RECEIVED_port[in_kiritish] = 0;
             return in_kiritish + 32;

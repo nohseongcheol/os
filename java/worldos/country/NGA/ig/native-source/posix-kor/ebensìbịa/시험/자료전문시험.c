@@ -21,11 +21,11 @@ int main(int 인수개수, char **agụment_ndepụta) {
     nkwàdo_eziokwū(JIKỌNYE_àdreèsì(종단점, (struct sockaddr *)&otù_ebe_ọgba, sizeof otù_ebe_ọgba) == 0);
     nkwàdo_eziokwū(통신주소읽기(종단점, (struct sockaddr *)&otù_ebe_ọgba, &ogologo_valuu) == 0 && ntohs(otù_ebe_ọgba.sin_port) >= 49152);
     nkwàdo_eziokwū(JIKỌNYE_àdreèsì(종단점, (struct sockaddr *)&otù_ebe_ọgba, sizeof otù_ebe_ọgba) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    nkwàdo_eziokwū(bind(둘째, (struct sockaddr *)&otù_ebe_ọgba, sizeof otù_ebe_ọgba) == -1 && errno == EADDRINUSE);
-    nkwàdo_eziokwū(close(둘째) == 0);
-    둘째 = dup(종단점);
-    nkwàdo_eziokwū(close(종단점) == 0); 종단점 = 둘째;
+    int nke_abụọ = socket(AF_INET, SOCK_DGRAM, 0);
+    nkwàdo_eziokwū(bind(nke_abụọ, (struct sockaddr *)&otù_ebe_ọgba, sizeof otù_ebe_ọgba) == -1 && errno == EADDRINUSE);
+    nkwàdo_eziokwū(close(nke_abụọ) == 0);
+    nke_abụọ = dup(종단점);
+    nkwàdo_eziokwū(close(종단점) == 0); 종단점 = nke_abụọ;
     ibè_valuu.sin_family = AF_INET; ibè_valuu.sin_port = 망차례짧은수(접속번호);
     nkwàdo_eziokwū(kerìsịa_Netwọọkụ_àdreèsì(AF_INET, "10.0.2.2", &ibè_valuu.sin_addr) == 1);
     struct timeval 대기 = {0, 200000};

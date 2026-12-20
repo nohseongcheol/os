@@ -131,9 +131,9 @@ class 네이티브시험(unittest.TestCase):
 
     def test_wide지역변수(self):
         선언 = '\n'.join('int atuutilik{} = {};'.format(nalunaiqsimavik, nalunaiqsimavik) for nalunaiqsimavik in range(270))
-        덧셈 = '+'.join('atuutilik{}'.format(nalunaiqsimavik) for nalunaiqsimavik in range(270))
+        ᑲᑎᑎᕆᓂᖅ = '+'.join('atuutilik{}'.format(nalunaiqsimavik) for nalunaiqsimavik in range(270))
         self.자바대조('public class 시험 { public static int 시작() {' + 선언 +
-                    'atuutilik_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'atuutilik269 += 300; return (' + ᑲᑎᑎᕆᓂᖅ + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [

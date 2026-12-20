@@ -12,7 +12,7 @@ public class Uppruni {
             JFrame Gluggi = new JFrame("WorldOS · OpenJDK · Swing");
             JButton hnappur = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
             hnappur.setFont(new Font("Dialog", Font.PLAIN, 24));
-            hnappur.addActionListener(event -> JOptionPane.showMessageDialog(Gluggi, "Swing is running inside Linux."));
+            hnappur.addActionListener(atburður -> JOptionPane.showMessageDialog(Gluggi, "Swing is running inside Linux."));
             Gluggi.add(hnappur);
             Gluggi.setSize(720, 200);
             Gluggi.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);

@@ -6,5 +6,5 @@ from pathlib import Path
 بيانات=وسيطة_صفيف.file.read_bytes();اسم=وسيطة_صفيف.name or وسيطة_صفيف.file.name
 if len(بيانات)>16384 or not 1<=len(اسم.encode('utf-8'))<=63 or any(ord(رمز_الحرف)<32 for رمز_الحرف in اسم):بيانات_منصب.error('RAM file <=16384 bytes and UTF-8 name <=63 bytes required')
 print('load '+shlex.quote(اسم))
-for 순번 in range(0,len(بيانات),64):print(بيانات[순번:순번+64].hex())
+for الفهرس_الترتيبي in range(0,len(بيانات),64):print(بيانات[الفهرس_الترتيبي:الفهرس_الترتيبي+64].hex())
 print('.')

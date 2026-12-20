@@ -54,10 +54,10 @@ public final class Indawo_yokugcina_idivayisi_uxhumano {
         idivayisi_inani.입출력바이트쓰기(0x1f7, 0xe7); 잠깐기다리기();
         return 준비기다리기(false);
     }
-    static int zawula_inamba(int 위치) {
-        return isigaba_imininingwane[위치] | isigaba_imininingwane[위치 + 1] << 8 | isigaba_imininingwane[위치 + 2] << 16 | isigaba_imininingwane[위치 + 3] << 24;
+    static int zawula_inamba(int Isimo) {
+        return isigaba_imininingwane[Isimo] | isigaba_imininingwane[Isimo + 1] << 8 | isigaba_imininingwane[Isimo + 2] << 16 | isigaba_imininingwane[Isimo + 3] << 24;
     }
-    static void bhala_inamba_inani(int 위치, int inani) {
-        for (int thola_inkomba = 0; thola_inkomba < 4; thola_inkomba++) isigaba_imininingwane[위치 + thola_inkomba] = (inani >>> (thola_inkomba * 8)) & 255;
+    static void bhala_inamba_inani(int Isimo, int inani) {
+        for (int thola_inkomba = 0; thola_inkomba < 4; thola_inkomba++) isigaba_imininingwane[Isimo + thola_inkomba] = (inani >>> (thola_inkomba * 8)) & 255;
     }
 }

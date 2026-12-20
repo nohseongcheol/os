@@ -84,7 +84,7 @@ def Εκτέλεση_2():
             Κείμενο = κέλυφος('./인사.jar 세상')
             assert 'JAR εκτελώ_εντολή: 세상' in Κείμενο and 'exit 0' in Κείμενο, Κείμενο
             επικύρωση_έκθεση['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct δεδομένα { int 수; double 비율; };\nint Διαχείριση_ενημερώσεων_λογισμικού_τιμή(int n) { return n ? n + Διαχείριση_ενημερώσεων_λογισμικού_τιμή(n-1) : 0; }\nint main(void) { struct δεδομένα τιμή = {Διαχείριση_ενημερώσεων_λογισμικού_τιμή(10), 1.25}; if (τιμή.수 != 55 || τιμή.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = ανοίγω_Αρχείο("cc.txt", 읽고쓰기 | 없으면만들기 | περικοπή_Περιεχόμενα, 0600); if (문서 < 0) return 1; εγγράφω_Αρχείο_δεδομένα(문서, 인사, sizeof(인사)-1); κλείνω_Αρχείο(문서); εγγράφω_Αρχείο_δεδομένα(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct δεδομένα { int αριθμός; double 비율; };\nint Διαχείριση_ενημερώσεων_λογισμικού_τιμή(int n) { return n ? n + Διαχείριση_ενημερώσεων_λογισμικού_τιμή(n-1) : 0; }\nint main(void) { struct δεδομένα τιμή = {Διαχείριση_ενημερώσεων_λογισμικού_τιμή(10), 1.25}; if (τιμή.αριθμός != 55 || τιμή.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int Τεκμηρίωση = ανοίγω_Αρχείο("cc.txt", 읽고쓰기 | 없으면만들기 | περικοπή_Περιεχόμενα, 0600); if (Τεκμηρίωση < 0) return 1; εγγράφω_Αρχείο_δεδομένα(Τεκμηρίωση, 인사, sizeof(인사)-1); κλείνω_Αρχείο(Τεκμηρίωση); εγγράφω_Αρχείο_δεδομένα(1, 인사, sizeof(인사)-1); return 0; }\n'
             μεταφορά_αρχείων_σύνδεση.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             Κείμενο = κέλυφος('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in Κείμενο and 'exit 0' in Κείμενο, Κείμενο
             Κείμενο = κέλυφος('run 한글.elf'); assert 'CC NATIVE PASS' in Κείμενο and 'exit 0' in Κείμενο, Κείμενο
@@ -104,7 +104,7 @@ def Εκτέλεση_2():
             assert 'LINUX ELF FILE IO' in κέλυφος('cat linux.txt')
             μεταφορά_αρχείων_σύνδεση.delete('리눅스인사');μεταφορά_αρχείων_σύνδεση.delete('linux.txt')
             μεταφορά_αρχείων_σύνδεση.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in κέλυφος('./거짓.elf');μεταφορά_αρχείων_σύνδεση.delete('거짓.elf')
+            assert '실행할 αριθμός 없습니다:' in κέλυφος('./거짓.elf');μεταφορά_αρχείων_σύνδεση.delete('거짓.elf')
             επικύρωση_έκθεση['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as ηχώ_διακομιστής_καταχώρηση:
                 통신원문 = μέτρηση_δεδομένα/'바깥통신.java'
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] ΠΗΓΗ = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<ΠΗΓΗ.length;i++) if (Σύνδεση.getInputStream().read() != (ΠΗΓΗ[i]&255)) throw new RuntimeException("TCP mismatch");
  Σύνδεση.close();
- DatagramSocket τελικό_σημείο = ελληνικά.ίδιο.통신.Άνοιγμα(0); ελληνικά.ίδιο.통신.ΤΕΛΟΣ_ΧΡΟΝΟΥ(τελικό_σημείο, 500);
- ελληνικά.ίδιο.통신.στέλνω(τελικό_σημείο, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!ελληνικά.ίδιο.통신.λαμβάνω(τελικό_σημείο).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket τελικό_σημείο = ελληνικά.ίδιο.συνεννόηση.Άνοιγμα(0); ελληνικά.ίδιο.συνεννόηση.ΤΕΛΟΣ_ΧΡΟΝΟΥ(τελικό_σημείο, 500);
+ ελληνικά.ίδιο.συνεννόηση.στέλνω(τελικό_σημείο, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!ελληνικά.ίδιο.συνεννόηση.λαμβάνω(τελικό_σημείο).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  τελικό_σημείο.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(έργο_ρίζα/'build/java-library/classes'),'-d',str(μέτρηση_δεδομένα),str(통신원문)])
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             Κείμενο=λαμβάνω_μήνυμα();assert 'INBOUND TCP UDP PASS' in Κείμενο and 'exit 0' in Κείμενο,Κείμενο
             επικύρωση_έκθεση['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             μεταφορά_αρχείων_σύνδεση.delete('διακομιστής_δοκιμή.class')
-            명령열 = 'public class 빛 { public static void main(String[] Παράμετροι) throws Exception { int Διαχείριση_ενημερώσεων_λογισμικού_τιμή = 0; int 수 = 1; while (수 <= 10) { Διαχείριση_ενημερώσεων_λογισμικού_τιμή = Διαχείριση_ενημερώσεων_λογισμικού_τιμή + 수; 수 = 수 + 1; } ελληνικά.ίδιο.Έξοδος.수쓰기(Διαχείριση_ενημερώσεων_λογισμικού_τιμή); ελληνικά.ίδιο.Αρχείο.Εγγραφή("aot.txt", "한글 AOT Αρχείο 😀"); ελληνικά.ίδιο.Έξοδος.εγγράφω_γραμμή(ελληνικά.ίδιο.Αρχείο.Ανάγνωση("aot.txt")); } }'
+            명령열 = 'public class 빛 { public static void main(String[] Παράμετροι) throws Exception { int Διαχείριση_ενημερώσεων_λογισμικού_τιμή = 0; int αριθμός = 1; while (αριθμός <= 10) { Διαχείριση_ενημερώσεων_λογισμικού_τιμή = Διαχείριση_ενημερώσεων_λογισμικού_τιμή + αριθμός; αριθμός = αριθμός + 1; } ελληνικά.ίδιο.Έξοδος.수쓰기(Διαχείριση_ενημερώσεων_λογισμικού_τιμή); ελληνικά.ίδιο.Αρχείο.Εγγραφή("aot.txt", "한글 AOT Αρχείο 😀"); ελληνικά.ίδιο.Έξοδος.εγγράφω_γραμμή(ελληνικά.ίδιο.Αρχείο.Ανάγνωση("aot.txt")); } }'
             μεταφορά_αρχείων_σύνδεση.storbinary('STOR 빛.java', io.BytesIO(명령열.encode()))
             Κείμενο = κέλυφος('javac 빛.java'); assert 'exit 0' in Κείμενο and 'Compiled:' in Κείμενο, Κείμενο
             Κείμενο = κέλυφος('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in Κείμενο and 'exit 0' in Κείμενο, Κείμενο

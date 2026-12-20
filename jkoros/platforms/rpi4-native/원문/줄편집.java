@@ -5,7 +5,7 @@ public final class 줄편집 {
     static int[] 기록 = new int[16 * 1024], 기록길이 = new int[16], 저장 = new int[4096], 후보 = new int[64];
     static int 기록수, 기록끝, 탐색, 저장길이, 크기, 커서, 후보수, 후보길이, 창시작;
     static boolean 가로보기;
-    static String 명령들 = "help info pwd cd ls mkdir rmdir touch cp mv rm cat edit load hex echo clear wc grep head tail tee env export unset history sh source true false exit terminal gui vi javac java python pip jaot cc tcc ftpd sshd vncd 보안셸 원격화면 run samples example tasks selftest ipconfig ip ifconfig ping route netstat ss ps top free df uptime poweroff";
+    static String 명령들 = "help info whoami id who publish unpublish pwd cd ls mkdir rmdir touch cp mv rm cat edit load hex echo clear wc grep head tail tee env export unset history sh source true false exit terminal gui vi javac java python pip jaot cc tcc ftpd sshd vncd 보안셸 원격화면 run samples example tasks selftest ipconfig ip ifconfig ping route netstat ss ps top free df uptime poweroff";
     static int[] 명령후보 = new int[128];
     static void 명령후보넣기(String 목록, int 시작자리, int 끝자리, int 입력길이) {
         int 바이트수=0;
@@ -97,7 +97,7 @@ public final class 줄편집 {
                 int 시작자리 = 기억파일.항목시작(기억파일.이름, 반복자리 * 64, 기억파일.이름길이[반복자리]);
                 if (시작자리 >= 0) 후보넣기(기억파일.이름, 반복자리 * 64 + 시작자리, 기억파일.이름길이[반복자리] - 시작자리, 시작점, 항목수, false);
             }
-            for (int 반복자리 = 0; 반복자리 < 16; 반복자리++) {
+            for (int 반복자리 = 0; 반복자리 < 기억파일.폴더수; 반복자리++) {
                 int 시작자리 = 기억파일.항목시작(기억파일.폴더이름, 반복자리 * 64, 기억파일.폴더길이[반복자리]);
                 if (시작자리 >= 0) 후보넣기(기억파일.폴더이름, 반복자리 * 64 + 시작자리, 기억파일.폴더길이[반복자리] - 시작자리, 시작점, 항목수, true);
             }
@@ -134,12 +134,12 @@ public final class 줄편집 {
         if (!창세션.이어읽기) { 크기 = 커서 = 탐색 = 창시작 = 0; 가로보기 = false; }
         else { 창세션.이어읽기 = false; 다시(); } boolean 넘침여부 = false;
         while (true) {
-            int 바이트값 = 보드.직렬읽기(); if (바이트값 == -4096) return -3;
-            if (보드.터미널(14) != 0) 다시(); if (바이트값 < 0) { 보드.양보(); continue; }
+            int 바이트값 = 보드.직렬읽기(); if (바이트값 == -4097 || 바이트값 == -4096) return -3;
+            if (다중사용자.사용자 == 0 && 보드.터미널(14) != 0) 다시(); if (바이트값 < 0) { 보드.양보(); continue; }
             if (바이트값 == 10 && 명령해석기.앞줄) { 명령해석기.앞줄 = false; continue; } 명령해석기.앞줄 = 바이트값 == 13;
             if (바이트값 == 27) { 탈출(); continue; }
             if (바이트값 == 3) { 단말.쓰기("^C\n"); return -1; }
-            if (바이트값 == 4 && 크기 == 0 && 명령줄) { if (보드.터미널(2) != 0) 명령해석기.터미널(true); return -1; }
+            if (바이트값 == 4 && 크기 == 0 && 명령줄) { if (다중사용자.사용자 != 0) 보드.원격제어(2, 4); else if (보드.터미널(2) != 0) 명령해석기.터미널(true); return -1; }
             if (바이트값 == 13 || 바이트값 == 10) { 단말.문자(10); if (!넘침여부) 기록넣기(); return 넘침여부 ? -2 : 크기; }
             if (바이트값 == 9 && 명령줄) { 완성(); continue; }
             if (바이트값 == 1 || 바이트값 == 5) { 커서 = 바이트값 == 1 ? 0 : 크기; 다시(); continue; }

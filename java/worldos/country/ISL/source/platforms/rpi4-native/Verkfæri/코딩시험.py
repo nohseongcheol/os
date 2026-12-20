@@ -25,9 +25,9 @@ def Keyra_2():
             keyra_skipun('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=mæld_stærð_gögn/'Stream_VALUE.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/Stream_VALUE.c'),'-o',str(실행파일)])
-        keyra_skipun('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        keyra_skipun('korean-python',verk_rót/'예제/한글코딩/인사.py',['--include',str(verk_rót/'예제/한글코딩/Íslenska.py')],'안녕하세요 누리')
-        keyra_skipun('guest-korean-javac',verk_rót/'예제/한글코딩/인사.java',[],'안녕하세요 · samtala_VALUE=42')
+        keyra_skipun('c-stream-queues',실행파일,[],'C posix-kor 연결형 Samskipti PASS')
+        keyra_skipun('korean-python',verk_rót/'Dæmi/한글코딩/인사.py',['--include',str(verk_rót/'Dæmi/한글코딩/Íslenska.py')],'안녕하세요 누리')
+        keyra_skipun('guest-korean-javac',verk_rót/'Dæmi/한글코딩/인사.java',[],'안녕하세요 · samtala_VALUE=42')
         prófun_skrá['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(mæld_stærð_gögn/'report.json').write_text(json.dumps(prófun_skrá,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':Keyra_2()

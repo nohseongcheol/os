@@ -26,7 +26,7 @@ def 점검():
             raise SystemExit('COSL paskirstymas_VALUE Sustabdyti: 이전 GPL nuotolinis_VALUE 구현이 šaltinis_medis 트리에 남아 있습니다: ' + Pavadinimas_2)
     laidinis_VALUE = (Project_šaknis / 'tinklas_eilė/laidinis_tinklas.c').read_text()
     if 'BSD-2-Clause AND BSD-4-Clause' not in laidinis_VALUE or 'SPDX-License-Identifier: GPL' in laidinis_VALUE:
-        raise SystemExit('COSL paskirstymas_VALUE Sustabdyti: BSD GENET 구현·고지 patvirtinti 필요')
+        raise SystemExit('COSL paskirstymas_VALUE Sustabdyti: BSD GENET įgyvendinimas·고지 patvirtinti 필요')
     for Pavadinimas_2 in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
         if not (saugykla_šaknis / Pavadinimas_2).is_file():
             raise SystemExit('COSL paskirstymas_VALUE 고지 없음: ' + Pavadinimas_2)
@@ -35,7 +35,7 @@ def 점검():
         raise SystemExit('COSL paskirstymas_VALUE Sustabdyti: 커널에 이전 GPL slaptažodis_VALUE/SSH 심볼이 남아 있습니다. kartoti_VALUE 빌드하세요.')
     for Pavadinimas_2 in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
         if not re.search(r'\b' + Pavadinimas_2 + r'$', simbolis_VALUE, re.M):
-            raise SystemExit('COSL 대체 구현 누락: ' + Pavadinimas_2)
+            raise SystemExit('COSL 대체 įgyvendinimas 누락: ' + Pavadinimas_2)
     with tempfile.TemporaryDirectory(dir=str(Project_šaknis / 'build')) as 임시:
         IMAGE_VALUE = Path(임시) / 'kernel.img'
         subprocess.check_call(['aarch64-linux-gnu-objcopy', '-O', 'binary', str(Project_šaknis / 'build/kernel.elf'), str(IMAGE_VALUE)])

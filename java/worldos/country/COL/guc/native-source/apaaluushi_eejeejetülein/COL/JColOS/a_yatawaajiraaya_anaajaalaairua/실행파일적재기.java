@@ -12,14 +12,14 @@ public final class 실행파일적재기 {
         private final int panteera_ajutuu;
         private final int ejepüsee;
         private final int 파일위치;
-        private final int 크기;
+        private final int Ajaꞌapüin;
 
-        alüjalee_ajutuu(int 종류, int panteera_ajutuu, int ejepüsee, int 파일위치, int 크기) {
+        alüjalee_ajutuu(int 종류, int panteera_ajutuu, int ejepüsee, int 파일위치, int Ajaꞌapüin) {
             this.종류 = 종류;
             this.panteera_ajutuu = panteera_ajutuu;
             this.ejepüsee = ejepüsee;
             this.파일위치 = 파일위치;
-            this.크기 = 크기;
+            this.Ajaꞌapüin = Ajaꞌapüin;
         }
 
         public int 종류() {
@@ -38,8 +38,8 @@ public final class 실행파일적재기 {
             return 파일위치;
         }
 
-        public int 크기() {
-            return 크기;
+        public int Ajaꞌapüin() {
+            return Ajaꞌapüin;
         }
     }
 
@@ -84,11 +84,11 @@ public final class 실행파일적재기 {
             int panteera_ajutuu = akatajaa_waneepiasü(atijaaya, 위치 + 8);
             int ejepüsee = akatajaa_waneepiasü(atijaaya, 위치 + 12);
             int 파일위치 = akatajaa_waneepiasü(atijaaya, 위치 + 16);
-            int 크기 = akatajaa_waneepiasü(atijaaya, 위치 + 20);
-            if (크기 < 0 || (종류 != 8 && ((long) 파일위치 + 크기 > atijaaya.length || 파일위치 < 0))) {
+            int Ajaꞌapüin = akatajaa_waneepiasü(atijaaya, 위치 + 20);
+            if (Ajaꞌapüin < 0 || (종류 != 8 && ((long) 파일위치 + Ajaꞌapüin > atijaaya.length || 파일위치 < 0))) {
                 throw new IllegalArgumentException("ELF alüjalee_ajutuu atijaaya 범위가 올바르지 않습니다.");
             }
-            구역들.add(new alüjalee_ajutuu(종류, panteera_ajutuu, ejepüsee, 파일위치, 크기));
+            구역들.add(new alüjalee_ajutuu(종류, panteera_ajutuu, ejepüsee, 파일위치, Ajaꞌapüin));
         }
         return new ayaakuaa(achuwalaa_ejepüsee, 구역들);
     }

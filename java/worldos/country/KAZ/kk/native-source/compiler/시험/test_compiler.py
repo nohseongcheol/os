@@ -5,7 +5,7 @@ import sys
 import tempfile
 import unittest
 
-컴파일러 = Path(__file__).resolve().parents[1] / '컴파일러.py'
+компилятор = Path(__file__).resolve().parents[1] / 'компилятор.py'
 
 
 class 네이티브시험(unittest.TestCase):
@@ -14,17 +14,17 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.каталог_мән = Path(self.임시.name)
 
-    def құрастыру_көз(self, Неден, қосу_енгізу=None, 성공=True, мақсатты_мән='linux', 내보냄=None):
+    def құрастыру_көз(self, Неден, қосу_енгізу=None, жетістік=True, мақсатты_мән='linux', 내보냄=None):
         жол_Тізім_4d1a5003 = []
         for Аты, мазмұн_мән in dict({'시험': Неден}, **(қосу_енгізу or {})).items():
             Жол_2 = self.каталог_мән / (Аты + '.java')
             Жол_2.write_text(мазмұн_мән, encoding='utf-8')
             жол_Тізім_4d1a5003.append(str(Жол_2))
-        Команда = [sys.executable, str(컴파일러), '--target', мақсатты_мән, '--entry', '시험.Орындау_2', '-o', str(self.каталог_мән / 'native')]
+        Команда = [sys.executable, str(компилятор), '--target', мақсатты_мән, '--entry', '시험.Орындау_2', '-o', str(self.каталог_мән / 'native')]
         if 내보냄 is not None: Команда += ['--export', 내보냄]
         НӘТИЖЕ = subprocess.run(Команда + жол_Тізім_4d1a5003,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if жетістік:
             self.assertEqual(НӘТИЖЕ.returncode, 0, НӘТИЖЕ.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(НӘТИЖЕ.returncode, 0)
@@ -42,7 +42,7 @@ class 네이티브시험(unittest.TestCase):
                        [str(Жол_2) for Жол_2 in self.каталог_мән.glob('*.java')], check=True, timeout=30)
         기대 = subprocess.run(['java', '-cp', str(self.каталог_мән), 'орналастыру'], timeout=5).returncode
         нақты_деректер = self.실행결과()
-        self.assertGreaterEqual(нақты_деректер, 0, '신호로 종료됨 (샌드박스의 32비트 syscall 제한 여부 тексеру)')
+        self.assertGreaterEqual(нақты_деректер, 0, '신호로 종료됨 (샌드박스의 32비트 syscall Шегі 여부 тексеру)')
         self.assertEqual(нақты_деректер, 기대)
 
     def test_정수연산과이동(self):
@@ -52,14 +52,14 @@ class 네이티브시험(unittest.TestCase):
                     + (가 << 나) + (가 >> 나) + (가 >>> 나);
             }
             public static int Орындау_2() {
-                int 합 = 7;
+                int Қосынды = 7;
                 int мән = 12345;
                 for (int индекс = -65; индекс <= 65; индекс++) {
                     мән = мән * 1664525 + 1013904223;
-                    합 = 합 * 31 + 섞기(мән, индекс);
-                    합 += (byte)мән + (short)мән + (char)мән;
+                    Қосынды = Қосынды * 31 + 섞기(мән, индекс);
+                    Қосынды += (byte)мән + (short)мән + (char)мән;
                 }
-                return (합 & 0x7fffffff) % 251;
+                return (Қосынды & 0x7fffffff) % 251;
             }
         }''')
 
@@ -67,11 +67,11 @@ class 네이티브시험(unittest.TestCase):
         self.자바대조('''public class 시험 {
             static int[] мән = {0, 1, -1, 7, -7, 2147483647, -2147483648};
             public static int Орындау_2() {
-                int 합 = 13;
+                int Қосынды = 13;
                 for (int 가 = 0; 가 < мән.length; 가++)
                     for (int 나 = 1; 나 < мән.length; 나++)
-                        합 = 합 * 31 + мән[가] / мән[나] + мән[가] % мән[나];
-                return (합 & 0x7fffffff) % 251;
+                        Қосынды = Қосынды * 31 + мән[가] / мән[나] + мән[가] % мән[나];
+                return (Қосынды & 0x7fffffff) % 251;
             }
         }''')
 
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         мәлімдеме = '\n'.join('int мән{} = {};'.format(индекс, индекс) for индекс in range(270))
         덧셈 = '+'.join('мән{}'.format(индекс) for индекс in range(270))
         self.자바대조('public class 시험 { public static int Орындау_2() {' + мәлімдеме +
-                    'мән_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'мән269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for негізгі_мәтін_мән in 경우들:
             with self.subTest(негізгі_мәтін_мән=негізгі_мәтін_мән):
-                self.құрастыру_көз('public class 시험 { ' + негізгі_мәтін_мән + ' }', 성공=False)
+                self.құрастыру_көз('public class 시험 { ' + негізгі_мәтін_мән + ' }', жетістік=False)
 
     def test_실패시기존출력보존(self):
         Шығысы = self.каталог_мән / 'native'
         Шығысы.write_bytes(b'original-output')
-        self.құрастыру_көз('public class 시험 { public static int Орындау_2() { return missing; } }', 성공=False)
+        self.құрастыру_көз('public class 시험 { public static int Орындау_2() { return missing; } }', жетістік=False)
         self.assertEqual(Шығысы.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.каталог_мән / 'native')]))
         # пайдаланушы ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.құрастыру_көз('public class 시험 { public static int Орындау_2() { return құрылғы_мән.포트읽기(1); } }',
-                    {'құрылғы_мән': 'public class құрылғы_мән { public static native int 포트읽기(int мән); }'}, 성공=False, мақсатты_мән='user')
+                    {'құрылғы_мән': 'public class құрылғы_мән { public static native int 포트읽기(int мән); }'}, жетістік=False, мақсатты_мән='user')
 
     def test_내보내기검증(self):
         Неден = 'public class 시험 { public static int Орындау_2() { return 0; } static int 호출(int мән) { return мән; } }'
         self.құрастыру_көз(Неден, мақсатты_мән='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.каталог_мән / 'native')]))
-        self.құрастыру_көз(Неден, 성공=False, 내보냄='bad;name=시험.호출')
-        self.құрастыру_көз(Неден, 성공=False, 내보냄='missing=시험.없음')
+        self.құрастыру_көз(Неден, жетістік=False, 내보냄='bad;name=시험.호출')
+        self.құрастыру_көз(Неден, жетістік=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

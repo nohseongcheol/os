@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""хост 루프백 주소에만 바인딩하는 UDP 시험 сървър_стойност. Ctrl+C로 종료한다."""
+"""хост 루프백 주소에만 바인딩하는 UDP Тестове сървър_стойност. Ctrl+C로 종료한다."""
 import argparse
 import socket
 

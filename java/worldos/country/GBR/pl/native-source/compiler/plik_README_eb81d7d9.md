@@ -20,10 +20,10 @@ BLD_System host: Linux, Python 3.6 이상, JDK 11 이상(`javac --release 8`), G
 cd /home/user/jkoros/compiler
 make
 ./build/계산
-echo $?                  # 0이면 예제 testy 성공
+echo $?                  # 0이면 przykład testy powodzenie
 
 python3 kompilator.py --target linux --entry 계산.Uruchom_2 \
-    -o build/계산 예제/계산.java
+    -o build/계산 przykład/계산.java
 
 make test
 ```
@@ -50,14 +50,14 @@ Java 파일은 필요한 클래스들을 한꺼번에 전달한다. pozycja_wyj�
 - `int`, `boolean`, `byte`, `short`, `char`의 32비트 계산 및 TYP_WARTOŚĆ KONWERTUJ_WARTOŚĆ.
 - statyczny_WARTOŚĆ 필드와 statyczny_WARTOŚĆ FUNKCJA_WARTOŚĆ, 매개변수·반환값, 재귀, 클래스별 지연 초기화와 inicjuj Cykl_WARTOŚĆ.
 - 조건문, 반복문, 단락 평가, 삼항식, liczba_całkowita `switch`, 넓은 lokalny_Scope zmienna_WARTOŚĆ 인덱스.
-- 덧셈·뺄셈·곱셈·나눗셈·나머지·bit_WARTOŚĆ 연산과 przenosić_WARTOŚĆ. Java의 오버플로 및 `MIN_VALUE / -1` 동작을 유지한다.
+- dodawanie·뺄셈·곱셈·dzielenie·나머지·bit_WARTOŚĆ 연산과 przenosić_WARTOŚĆ. Java의 오버플로 및 `MIN_VALUE / -1` 동작을 유지한다.
 - `int[]` generować·초기값 0·długość_WARTOŚĆ·Odczyt·Zapis·odwołanie 비교. 256KiB 고정 TABLICA_WARTOŚĆ region_WARTOŚĆ, 널/indeks_dolny_WARTOŚĆ/Rozmiar/ADRES_region 검사.
 - ciąg_WARTOŚĆ 리터럴과 `String` odwołanie, `length()` 및 `charAt()`. 문자열은 UTF-16 KOD_WARTOŚĆ 단위로 저장하고 같은 리터럴은 공유한다. NUL 및 대리쌍도 시험한다.
 - polski Klasa_WARTOŚĆ·FUNKCJA_WARTOŚĆ·zmienna_WARTOŚĆ·nazwa_pliku Nazwa.
 
 `new Object`, 인스턴스 wartość_pola/FUNKCJA_WARTOŚĆ, 상속/인터페이스, `long/float/double` Wykonaj_polecenie zabieg_WARTOŚĆ, `int[]` 이외 TABLICA_WARTOŚĆ, ciąg_WARTOŚĆ 동적 결합, Java 표준 biblioteka, wyjątek Proces_WARTOŚĆ_wpis, 스레드·synchronizować·GC는 미지원이다. 실행에 필요한 미지원 바이트코드나 zewnętrzny_WARTOŚĆ 호출을 발견하면 실패한다. 사용되지 않는 wartość_domyślna 생성자는 Wykonaj_polecenie 코드로 만들지 않는다. Java 8 문법이어도 모든 프로그램을 컴파일할 identyfikator 있다는 뜻은 아니다.
 
-wyjątek obiekt_WARTOŚĆ 대신 런타임 błąd 번호로 중단한다. Linux와 jkoros przestrzeń_użytkownika 대상에서는 `100 + INDEKS`로 종료하고 jądro_WARTOŚĆ 대상에서는 `JKOROS PANIC INDEKS`를 출력하고 정지한다. przestrzeń_użytkownika 프로그램만 종료한 경우 셸은 계속 실행된다.
+wyjątek obiekt_WARTOŚĆ 대신 런타임 błąd 번호로 중단한다. Linux와 jkoros przestrzeń_użytkownika 대상에서는 `100 + INDEKS`로 종료하고 jądro_WARTOŚĆ 대상에서는 `JKOROS PANIC INDEKS`를 출력하고 정지한다. przestrzeń_użytkownika 프로그램만 종료한 경우 셸은 Kontynuuj 실행된다.
 
 | INDEKS | 원인 |
 | --- | --- |

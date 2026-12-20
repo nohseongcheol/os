@@ -38,5 +38,1437 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "글표지": "Etichete",
+      "창": "Barcon",
+      "파일": "Figure",
+      "도구": "imprescj",
+      "취소": "Scancele",
+      "파일명": "Non_dal_file",
+      "가운데": "mieç",
+      "값": "Valôr",
+      "글쇠판": "tastiere",
+      "높이": "altece",
+      "둘": "doi",
+      "비트": "Bit",
+      "색": "colôr",
+      "설명": "Descrizion",
+      "소유자": "paron",
+      "암호": "Password",
+      "언어": "lenghe",
+      "왼쪽": "çampe",
+      "첫째": "prin",
+      "초": "secont",
+      "판번호": "Version",
+      "하나": "un",
+      "한쌍": "pâr",
+      "간격": "Spaziadure",
+      "거리": "trat",
+      "결과": "ôfrin",
+      "글꼴": "Caratar",
+      "까닭": "cause",
+      "나라": "paîs",
+      "너비": "Largjece",
+      "단어": "peraule",
+      "단위": "Unitât",
+      "대상": "Obietîf",
+      "뜻": "significât",
+      "라이브러리": "Librarie",
+      "량": "cuantitât",
+      "명령줄": "Rie_di_comant",
+      "모드": "Modalitât",
+      "바꾸기": "Sostituìs",
+      "방향": "Direzion",
+      "변수": "Variabile",
+      "변환": "Convertìs",
+      "보기": "Viodude",
+      "복사": "Copie",
+      "붙여넣기": "Tache",
+      "상태": "Stât",
+      "선언": "Declarazion",
+      "선택": "Selezion",
+      "성공": "Sucès",
+      "셋째": "tierç",
+      "속도": "buride",
+      "속성": "Atribût",
+      "수": "numar",
+      "숨김": "platât",
+      "시간": "timp",
+      "압축": "Archivi",
+      "연결끊기": "Disconet",
+      "연결됨": "Colegât",
+      "예제": "Esemplis",
+      "오른쪽": "Diestre",
+      "운영체제": "Sisteme_Operatîf",
+      "이유": "reson",
+      "인수": "Argoments",
+      "장치": "Dispositîf",
+      "정의": "definizion",
+      "조건": "cundizion",
+      "줄": "Rie",
+      "지금": "Cumò",
+      "채움": "Jemple",
+      "최근": "Resint",
+      "커서": "Cursôr",
+      "파일열기": "Vierç_file",
+      "파일체계": "File_System",
+      "패턴": "Model",
+      "편집": "Modifiche",
+      "풀기": "Tire_fûr",
+      "프로그램": "Program",
+      "플래그": "Opzions",
+      "함수": "Funzion",
+      "해상도": "Risoluzion",
+      "화면": "Schermi",
+      "환경": "Ambient",
+      "활성": "Atîf",
+      "거짓": "Fals",
+      "기본": "Predefinide",
+      "동기화": "Sincronize",
+      "새라이브러리": "Gnove_Librarie",
+      "새이름": "Gnûf_non",
+      "설치": "Instale",
+      "열": "Colone",
+      "요소": "Element",
+      "이후": "Dopo",
+      "자바": "Java",
+      "참": "Vêr",
+      "파이썬": "Python",
+      "표": "Tabele",
+      "필드": "Cjamp",
+      "확장": "Estension",
+      "활성화": "Abilite",
+      "test_낱말": "test_peraule",
+      "test_언어": "test_lenghe"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "mieç",
+      "wikt/middle"
+    ],
+    "간격": [
+      "Spaziadure",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "값": [
+      "Valôr",
+      "mw/redirect-value",
+      {
+        "entry_language_code": "fur",
+        "form": "valōrem",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "거리": [
+      "trat",
+      "wikt-native/Friulian",
+      {
+        "entry_language": "Friulian",
+        "form": "tractus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "거짓": [
+      "Fals",
+      "ui/libreoffice/6b1ce6e34b2305b9"
+    ],
+    "결과": [
+      "ôfrin",
+      "plm/126756/fur-000"
+    ],
+    "경로": [
+      "Percors",
+      "ui/gtk/696dcda53f7e14ba"
+    ],
+    "글꼴": [
+      "Caratar",
+      "ui/gtk/ad2dbca791c67614"
+    ],
+    "글쇠판": [
+      "tastiere",
+      "wd/Q250"
+    ],
+    "기본": [
+      "Predefinide",
+      "ui/libreoffice/ec9af7a9f2979c43"
+    ],
+    "까닭": [
+      "cause",
+      "plm/28592122/fur-000"
+    ],
+    "나라": [
+      "paîs",
+      "wikt-native/Friulian",
+      {
+        "entry_language": "Friulian",
+        "form": "pāgēnsis",
+        "language": "la-lat",
+        "relation": "inherited"
+      }
+    ],
+    "너비": [
+      "Largjece",
+      "ui/gtk/d8431b59d8094cdf"
+    ],
+    "높이": [
+      "altece",
+      "wikt/height"
+    ],
+    "단어": [
+      "peraule",
+      "wikt-native/Friulian",
+      {
+        "entry_language": "Friulian",
+        "form": "-",
+        "language": "la-lat",
+        "relation": "inherited"
+      }
+    ],
+    "단위": [
+      "Unitât",
+      "ui/gtk/05ba1407caa14510"
+    ],
+    "닫기": [
+      "Siere",
+      "ui/gtk/5aed754f0aa692e2"
+    ],
+    "대상": [
+      "Obietîf",
+      "ui/gtk/36abc913b9ba5188"
+    ],
+    "도구": [
+      "imprescj",
+      "mw/toolbox"
+    ],
+    "동기화": [
+      "Sincronize",
+      "ui/libreoffice/0765ddf50e17f654"
+    ],
+    "동작": [
+      "Azion",
+      "ui/gtk/deb5f0947cc1e3f4"
+    ],
+    "둘": [
+      "doi",
+      "wikt/two",
+      {
+        "entry_language": "Friulian",
+        "form": "duo",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "뜻": [
+      "significât",
+      "wikt-native/Friulian"
+    ],
+    "라이브러리": [
+      "Librarie",
+      "ui/gnome-builder/082e5901231d2767"
+    ],
+    "량": [
+      "cuantitât",
+      "plm/28558354/fur-000"
+    ],
+    "명령줄": [
+      "Rie di comant",
+      "ui/gtk/0e4d38536d49d9ad"
+    ],
+    "모드": [
+      "Modalitât",
+      "ui/gtk/6833f4017cad01a8"
+    ],
+    "바꾸기": [
+      "Sostituìs",
+      "ui/gtk/51c7679061863427"
+    ],
+    "방향": [
+      "Direzion",
+      "ui/gtk/60041dd87409b06f"
+    ],
+    "변수": [
+      "Variabile",
+      "ui/gnome-builder/2e4ccfc79b3aa5bd"
+    ],
+    "변환": [
+      "Convertìs",
+      "ui/gtk/c3d9f540b5890330"
+    ],
+    "보기": [
+      "Viodude",
+      "ui/nautilus/1e47823200252a28"
+    ],
+    "복사": [
+      "Copie",
+      "ui/gtk/97807e05d1b96ec9"
+    ],
+    "붙여넣기": [
+      "Tache",
+      "ui/gtk/36bfcea686b4d451"
+    ],
+    "비트": [
+      "Bit",
+      "wd/Q8805"
+    ],
+    "상태": [
+      "Stât",
+      "ui/gtk/1b11abb1df03d180",
+      {
+        "entry_language_code": "fur",
+        "form": "stātus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "새라이브러리": [
+      "Gnove Librarie",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "Gnûf non",
+      "ui/libreoffice/2fd63ad46ce3f4b2"
+    ],
+    "색": [
+      "colôr",
+      "wd/Q1075",
+      {
+        "entry_language": "Friulian",
+        "form": "color",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "선언": [
+      "Declarazion",
+      "ui/gnome-builder/36befdc988bb98fc"
+    ],
+    "선택": [
+      "Selezion",
+      "ui/gtk/c89a6cb738c2139e"
+    ],
+    "설명": [
+      "Descrizion",
+      "mw/listfiles_description"
+    ],
+    "설정": [
+      "Impostazions",
+      "ui/gtk/2762d4edf524f1a9"
+    ],
+    "설치": [
+      "Instale",
+      "ui/libreoffice/a7ca6ea83488dcbc"
+    ],
+    "성공": [
+      "Sucès",
+      "ui/gnome-builder/f346cacb6df5cc7e"
+    ],
+    "셋째": [
+      "tierç",
+      "plm/28612062/fur-000"
+    ],
+    "소유자": [
+      "paron",
+      "wikt/owner",
+      {
+        "entry_language": "Friulian",
+        "form": "patrōnus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "속도": [
+      "buride",
+      "plm/28602793/fur-000"
+    ],
+    "속성": [
+      "Atribût",
+      "ui/gtk/832bd684f18747aa"
+    ],
+    "수": [
+      "numar",
+      "plm/27917043/fur-000",
+      {
+        "entry_language_code": "fur",
+        "form": "numerus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "숨김": [
+      "platât",
+      "ui/glib/853cc8a32692dc34"
+    ],
+    "시간": [
+      "timp",
+      "plm/27951667/fur-000"
+    ],
+    "암호": [
+      "Password",
+      "mw/userlogin-yourpassword"
+    ],
+    "압축": [
+      "Archivi",
+      "ui/gtk/4e642b4da3cc3aaa"
+    ],
+    "언어": [
+      "lenghe",
+      "wd/Q34770",
+      {
+        "entry_language": "Friulian",
+        "form": "lingua",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "연결끊기": [
+      "Disconet",
+      "ui/gtk/70056d64bcdbfcce"
+    ],
+    "연결됨": [
+      "Colegât",
+      "ui/gtk/f357a636d8d50424"
+    ],
+    "열": [
+      "Colone",
+      "ui/libreoffice/0eeabe0bf77c5562"
+    ],
+    "열기": [
+      "Vierç",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "예제": [
+      "Esemplis",
+      "ui/nautilus/9538a137951cd508"
+    ],
+    "오류": [
+      "Erôr",
+      "ui/gtk/dc45e90c35588b8b"
+    ],
+    "오른쪽": [
+      "Diestre",
+      "ui/gtk/4a89e5ce60013949"
+    ],
+    "왼쪽": [
+      "çampe",
+      "panlex/207/fur-000/200"
+    ],
+    "요소": [
+      "Element",
+      "ui/libreoffice/8e3ece23ad8ca0ac"
+    ],
+    "운영체제": [
+      "Sisteme Operatîf",
+      "ui/nautilus/520c20785188294a"
+    ],
+    "위치": [
+      "Posizion",
+      "ui/gtk/0b99c5b0c00a3636"
+    ],
+    "이유": [
+      "reson",
+      "wikt-native/Friulian",
+      {
+        "entry_language": "Friulian",
+        "form": "ratiō",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "이후": [
+      "Dopo",
+      "ui/libreoffice/b47c51753ad55bac"
+    ],
+    "인수": [
+      "Argoments",
+      "ui/glib/ba23e6e8b44596bf"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "장치": [
+      "Dispositîf",
+      "ui/nautilus/a4cb068647386f3d"
+    ],
+    "정의": [
+      "definizion",
+      "plm/28379212/fur-000"
+    ],
+    "조건": [
+      "cundizion",
+      "wikt-native/Friulian"
+    ],
+    "줄": [
+      "Rie",
+      "ui/gnome-builder/9fdd8e72d6da9130"
+    ],
+    "중지": [
+      "Ferme",
+      "ui/gtk/6ffda5fd75fe43e2"
+    ],
+    "지금": [
+      "Cumò",
+      "ui/gtk/14b30289393fb03b"
+    ],
+    "참": [
+      "Vêr",
+      "ui/libreoffice/9f9fa95c9ef33971"
+    ],
+    "창": [
+      "Barcon",
+      "ui/gtk/528cf8107333e52d"
+    ],
+    "채움": [
+      "Jemple",
+      "ui/gtk/fa54b9a80dc68ae8"
+    ],
+    "첫째": [
+      "prin",
+      "wikt/first",
+      {
+        "entry_language": "Friulian",
+        "form": "prīmus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "secont",
+      "cldr/duration-second"
+    ],
+    "최근": [
+      "Resint",
+      "ui/gtk/010719367df85f87"
+    ],
+    "커서": [
+      "Cursôr",
+      "ui/gtk/3b3402d08fc2b652"
+    ],
+    "크기": [
+      "Dimension",
+      "ui/gtk/00d9ea57eea249ec"
+    ],
+    "터미널": [
+      "Terminâl",
+      "ui/gnome-builder/e996a4f0adf18a4c"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일열기": [
+      "Vierç file",
+      "ui/nautilus/bb6e6b5c05b9dc6d"
+    ],
+    "파일체계": [
+      "File System",
+      "ui/gtk/beed4b8dd9c53e3d"
+    ],
+    "판번호": [
+      "Version",
+      "mw/version-software-version"
+    ],
+    "패턴": [
+      "Model",
+      "ui/gtk/1c2b451e803c1111"
+    ],
+    "편집": [
+      "Modifiche",
+      "ui/gtk/2f7f01430546bc23"
+    ],
+    "표": [
+      "Tabele",
+      "ui/libreoffice/8146468e04babc2b"
+    ],
+    "풀기": [
+      "Tire fûr",
+      "ui/nautilus/1fe92e9817463eb4"
+    ],
+    "프로그램": [
+      "Program",
+      "ui/gtk/8a960605601e9239",
+      {
+        "entry_language_code": "fur",
+        "form": "programma",
+        "language": "la-lat",
+        "relation": "derived"
+      }
+    ],
+    "플래그": [
+      "Opzions",
+      "ui/gtk/c2bab480a2dd1121"
+    ],
+    "필드": [
+      "Cjamp",
+      "ui/libreoffice/b427a068e777aff7"
+    ],
+    "하나": [
+      "un",
+      "wikt/one",
+      {
+        "entry_language": "Friulian",
+        "form": "ūnus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "한쌍": [
+      "pâr",
+      "wikt/pair"
+    ],
+    "함수": [
+      "Funzion",
+      "ui/gnome-builder/d5ca90ac94770d52"
+    ],
+    "해상도": [
+      "Risoluzion",
+      "ui/gtk/85dfa12d3fe480f7"
+    ],
+    "화면": [
+      "Schermi",
+      "ui/gtk/ae7e01f36b8da1ac"
+    ],
+    "확장": [
+      "Estension",
+      "ui/libreoffice/106c083572856f38"
+    ],
+    "환경": [
+      "Ambient",
+      "ui/gnome-builder/1f1229ebc81258ef"
+    ],
+    "활성": [
+      "Atîf",
+      "ui/gtk/bf46653e269a7507"
+    ],
+    "활성화": [
+      "Abilite",
+      "ui/libreoffice/9b8c49f563888432"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Friulian/trat": {
+      "url": "https://en.wiktionary.org/wiki/trat#Friulian",
+      "language": "fur"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/6b1ce6e34b2305b9": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_FALSE",
+      "korean": "거짓",
+      "msgid": "False",
+      "roles": [
+        "거짓"
+      ]
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "ui/gtk/696dcda53f7e14ba": {
+      "component": "po",
+      "context": "",
+      "korean": "경로",
+      "msgid": "Path",
+      "roles": [
+        "경로"
+      ]
+    },
+    "ui/gtk/ad2dbca791c67614": {
+      "component": "po",
+      "context": "",
+      "korean": "글꼴",
+      "msgid": "Font",
+      "roles": [
+        "글꼴"
+      ]
+    },
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "ui/libreoffice/ec9af7a9f2979c43": {
+      "component": "basctl",
+      "context": "managelanguages|default",
+      "korean": "기본",
+      "msgid": "Default",
+      "roles": [
+        "기본"
+      ]
+    },
+    "wikt-native/Friulian/paîs": {
+      "url": "https://en.wiktionary.org/wiki/pa%C3%AEs#Friulian",
+      "language": "fur"
+    },
+    "ui/gtk/d8431b59d8094cdf": {
+      "component": "po",
+      "context": "",
+      "korean": "너비",
+      "msgid": "Width",
+      "roles": [
+        "너비"
+      ]
+    },
+    "wikt/height": {
+      "url": "https://en.wiktionary.org/wiki/height#English"
+    },
+    "wikt-native/Friulian/peraule": {
+      "url": "https://en.wiktionary.org/wiki/peraule#Friulian",
+      "language": "fur"
+    },
+    "ui/gtk/05ba1407caa14510": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "단위",
+      "msgid": "Unit",
+      "roles": [
+        "단위"
+      ]
+    },
+    "ui/gtk/5aed754f0aa692e2": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기",
+      "msgid": "Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "ui/gtk/36abc913b9ba5188": {
+      "component": "po",
+      "context": "",
+      "korean": "대상",
+      "msgid": "Target",
+      "roles": [
+        "대상"
+      ]
+    },
+    "ui/libreoffice/0765ddf50e17f654": {
+      "component": "cui",
+      "context": "borderpage|sync",
+      "korean": "동기화",
+      "msgid": "Synchronize",
+      "roles": [
+        "동기화"
+      ]
+    },
+    "ui/gtk/deb5f0947cc1e3f4": {
+      "component": "po",
+      "context": "",
+      "korean": "동작",
+      "msgid": "Action",
+      "roles": [
+        "동작"
+      ]
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Friulian/significât": {
+      "url": "https://en.wiktionary.org/wiki/signific%C3%A2t#Friulian",
+      "language": "fur"
+    },
+    "ui/gnome-builder": {
+      "sha256": "4687b93c47cd1e33665a2dc503790b6213ee827872fc004d978d14bcbfa9b495",
+      "url": "https://download.gnome.org/sources/gnome-builder/47/gnome-builder-47.2.tar.xz"
+    },
+    "ui/gnome-builder/082e5901231d2767": {
+      "component": "po",
+      "context": "",
+      "korean": "라이브러리",
+      "msgid": "Library",
+      "roles": [
+        "라이브러리"
+      ]
+    },
+    "ui/gtk/0e4d38536d49d9ad": {
+      "component": "po",
+      "context": "",
+      "korean": "명령행",
+      "msgid": "Command Line",
+      "roles": [
+        "명령줄"
+      ]
+    },
+    "ui/gtk/6833f4017cad01a8": {
+      "component": "po",
+      "context": "",
+      "korean": "모드",
+      "msgid": "Mode",
+      "roles": [
+        "모드"
+      ]
+    },
+    "ui/gtk/51c7679061863427": {
+      "component": "po",
+      "context": "",
+      "korean": "바꾸기(_R)",
+      "msgid": "_Replace",
+      "roles": [
+        "바꾸기"
+      ]
+    },
+    "ui/gtk/60041dd87409b06f": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "ui/gnome-builder/2e4ccfc79b3aa5bd": {
+      "component": "po",
+      "context": "",
+      "korean": "변수",
+      "msgid": "Variable",
+      "roles": [
+        "변수"
+      ]
+    },
+    "ui/gtk/c3d9f540b5890330": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "변환(_C)",
+      "msgid": "_Convert",
+      "roles": [
+        "변환"
+      ]
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/1e47823200252a28": {
+      "component": "po",
+      "context": "shortcut window",
+      "korean": "보기",
+      "msgid": "View",
+      "roles": [
+        "보기"
+      ]
+    },
+    "ui/gtk/97807e05d1b96ec9": {
+      "component": "po",
+      "context": "",
+      "korean": "복사",
+      "msgid": "Copy",
+      "roles": [
+        "복사"
+      ]
+    },
+    "ui/gtk/36bfcea686b4d451": {
+      "component": "po",
+      "context": "",
+      "korean": "붙여넣기",
+      "msgid": "Paste",
+      "roles": [
+        "붙여넣기"
+      ]
+    },
+    "wd/Q8805": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q8805.json",
+      "revision": 2576960840
+    },
+    "ui/gtk/1b11abb1df03d180": {
+      "component": "po",
+      "context": "",
+      "korean": "상태",
+      "msgid": "State",
+      "roles": [
+        "상태"
+      ]
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/2fd63ad46ce3f4b2": {
+      "component": "cui",
+      "context": "RID_SVXSTR_LABEL_NEW_NAME",
+      "korean": "새 이름(~N)",
+      "msgid": "~New name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/gnome-builder/36befdc988bb98fc": {
+      "component": "po",
+      "context": "",
+      "korean": "선언",
+      "msgid": "Declaration",
+      "roles": [
+        "선언"
+      ]
+    },
+    "ui/gtk/c89a6cb738c2139e": {
+      "component": "po",
+      "context": "",
+      "korean": "선택(_L)",
+      "msgid": "Se_lection",
+      "roles": [
+        "선택"
+      ]
+    },
+    "ui/gtk/2762d4edf524f1a9": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "설정",
+      "msgid": "Settings",
+      "roles": [
+        "설정"
+      ]
+    },
+    "ui/libreoffice/a7ca6ea83488dcbc": {
+      "component": "cui",
+      "context": "RID_SVXSTR_ADDITIONS_INSTALLBUTTON",
+      "korean": "설치",
+      "msgid": "Install",
+      "roles": [
+        "설치"
+      ]
+    },
+    "ui/gnome-builder/f346cacb6df5cc7e": {
+      "component": "po",
+      "context": "",
+      "korean": "성공",
+      "msgid": "Success",
+      "roles": [
+        "성공"
+      ]
+    },
+    "wikt/owner": {
+      "url": "https://en.wiktionary.org/wiki/owner#English"
+    },
+    "ui/gtk/832bd684f18747aa": {
+      "component": "po",
+      "context": "",
+      "korean": "속성",
+      "msgid": "Attribute",
+      "roles": [
+        "속성"
+      ]
+    },
+    "ui/glib": {
+      "sha256": "05c2031f9bdf6b5aba7a06ca84f0b4aced28b19bf1b50c6ab25cc675277cbc3f",
+      "url": "https://download.gnome.org/sources/glib/2.82/glib-2.82.5.tar.xz"
+    },
+    "ui/glib/853cc8a32692dc34": {
+      "component": "po",
+      "context": "",
+      "korean": "숨김\n",
+      "msgid": "hidden\n",
+      "roles": [
+        "숨김"
+      ]
+    },
+    "ui/gtk/4e642b4da3cc3aaa": {
+      "component": "po",
+      "context": "",
+      "korean": "압축",
+      "msgid": "Archive",
+      "roles": [
+        "압축"
+      ]
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "ui/gtk/70056d64bcdbfcce": {
+      "component": "po",
+      "context": "",
+      "korean": "연결 끊기",
+      "msgid": "Disconnect",
+      "roles": [
+        "연결끊기"
+      ]
+    },
+    "ui/gtk/f357a636d8d50424": {
+      "component": "po",
+      "context": "",
+      "korean": "연결됨",
+      "msgid": "Connected",
+      "roles": [
+        "연결됨"
+      ]
+    },
+    "ui/libreoffice/0eeabe0bf77c5562": {
+      "component": "cui",
+      "context": "imagetabpage|tileofflb",
+      "korean": "열",
+      "msgid": "Column",
+      "roles": [
+        "열"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "ui/nautilus/9538a137951cd508": {
+      "component": "po",
+      "context": "",
+      "korean": "예제: ",
+      "msgid": "Examples: ",
+      "roles": [
+        "예제"
+      ]
+    },
+    "ui/gtk/dc45e90c35588b8b": {
+      "component": "po",
+      "context": "",
+      "korean": "오류",
+      "msgid": "Error",
+      "roles": [
+        "오류"
+      ]
+    },
+    "ui/gtk/4a89e5ce60013949": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "오른쪽(_R)",
+      "msgid": "_Right",
+      "roles": [
+        "오른쪽"
+      ]
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "ui/libreoffice/8e3ece23ad8ca0ac": {
+      "component": "cui",
+      "context": "baselinksdialog|LINKS",
+      "korean": "요소",
+      "msgid": "Element",
+      "roles": [
+        "요소"
+      ]
+    },
+    "ui/nautilus/520c20785188294a": {
+      "component": "po",
+      "context": "",
+      "korean": "운영체제",
+      "msgid": "Operating System",
+      "roles": [
+        "운영체제",
+        "체계"
+      ]
+    },
+    "ui/gtk/0b99c5b0c00a3636": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "위치",
+      "msgid": "Position",
+      "roles": [
+        "위치"
+      ]
+    },
+    "wikt-native/Friulian/reson": {
+      "url": "https://en.wiktionary.org/wiki/reson#Friulian",
+      "language": "fur"
+    },
+    "ui/libreoffice/b47c51753ad55bac": {
+      "component": "cui",
+      "context": "numberingoptionspage|suffixft",
+      "korean": "이후:",
+      "msgid": "After:",
+      "roles": [
+        "이후"
+      ]
+    },
+    "ui/glib/ba23e6e8b44596bf": {
+      "component": "po",
+      "context": "",
+      "korean": "인수:\n",
+      "msgid": "Arguments:\n",
+      "roles": [
+        "인수"
+      ]
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "ui/nautilus/a4cb068647386f3d": {
+      "component": "po",
+      "context": "",
+      "korean": "장치",
+      "msgid": "Device",
+      "roles": [
+        "장치"
+      ]
+    },
+    "wikt-native/Friulian/cundizion": {
+      "url": "https://en.wiktionary.org/wiki/cundizion#Friulian",
+      "language": "fur"
+    },
+    "ui/gnome-builder/9fdd8e72d6da9130": {
+      "component": "po",
+      "context": "",
+      "korean": "줄",
+      "msgid": "Line",
+      "roles": [
+        "줄"
+      ]
+    },
+    "ui/gtk/6ffda5fd75fe43e2": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "ui/gtk/14b30289393fb03b": {
+      "component": "po",
+      "context": "",
+      "korean": "지금(_N)",
+      "msgid": "_Now",
+      "roles": [
+        "지금"
+      ]
+    },
+    "ui/libreoffice/9f9fa95c9ef33971": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_TRUE",
+      "korean": "참",
+      "msgid": "True",
+      "roles": [
+        "참"
+      ]
+    },
+    "ui/gtk/528cf8107333e52d": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "창",
+      "msgid": "Window",
+      "roles": [
+        "창"
+      ]
+    },
+    "ui/gtk/fa54b9a80dc68ae8": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "채움",
+      "msgid": "Fill",
+      "roles": [
+        "채움"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "ui/gtk/010719367df85f87": {
+      "component": "po",
+      "context": "",
+      "korean": "최근",
+      "msgid": "Recent",
+      "roles": [
+        "최근"
+      ]
+    },
+    "ui/gtk/3b3402d08fc2b652": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "커서",
+      "msgid": "Cursor",
+      "roles": [
+        "커서"
+      ]
+    },
+    "ui/gtk/00d9ea57eea249ec": {
+      "component": "po",
+      "context": "",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "ui/gnome-builder/e996a4f0adf18a4c": {
+      "component": "po",
+      "context": "",
+      "korean": "터미널",
+      "msgid": "Terminal",
+      "roles": [
+        "터미널"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "ui/nautilus/bb6e6b5c05b9dc6d": {
+      "component": "po",
+      "context": "",
+      "korean": "파일 열기",
+      "msgid": "Open File",
+      "roles": [
+        "파일열기"
+      ]
+    },
+    "ui/gtk/beed4b8dd9c53e3d": {
+      "component": "po",
+      "context": "",
+      "korean": "파일시스템",
+      "msgid": "File System",
+      "roles": [
+        "파일체계"
+      ]
+    },
+    "ui/gtk/1c2b451e803c1111": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "패턴",
+      "msgid": "Pattern",
+      "roles": [
+        "패턴"
+      ]
+    },
+    "ui/gtk/2f7f01430546bc23": {
+      "component": "po",
+      "context": "Action name",
+      "korean": "편집",
+      "msgid": "Edit",
+      "roles": [
+        "편집"
+      ]
+    },
+    "ui/libreoffice/8146468e04babc2b": {
+      "component": "sfx2",
+      "context": "STR_GID_TABLE",
+      "korean": "표",
+      "msgid": "Table",
+      "roles": [
+        "표"
+      ]
+    },
+    "ui/nautilus/1fe92e9817463eb4": {
+      "component": "po",
+      "context": "",
+      "korean": "풀기",
+      "msgid": "Extract",
+      "roles": [
+        "풀기"
+      ]
+    },
+    "ui/gtk/8a960605601e9239": {
+      "component": "po",
+      "context": "",
+      "korean": "프로그램",
+      "msgid": "Program",
+      "roles": [
+        "프로그램"
+      ]
+    },
+    "ui/gtk/c2bab480a2dd1121": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "ui/libreoffice/b427a068e777aff7": {
+      "component": "xmlsecurity",
+      "context": "certdetails|field",
+      "korean": "필드",
+      "msgid": "Field",
+      "roles": [
+        "필드"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "ui/gnome-builder/d5ca90ac94770d52": {
+      "component": "po",
+      "context": "",
+      "korean": "함수",
+      "msgid": "Function",
+      "roles": [
+        "함수"
+      ]
+    },
+    "ui/gtk/85dfa12d3fe480f7": {
+      "component": "po",
+      "context": "printing option",
+      "korean": "해상도",
+      "msgid": "Resolution",
+      "roles": [
+        "해상도"
+      ]
+    },
+    "ui/gtk/ae7e01f36b8da1ac": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "화면",
+      "msgid": "Screen",
+      "roles": [
+        "화면"
+      ]
+    },
+    "ui/libreoffice/106c083572856f38": {
+      "component": "desktop",
+      "context": "RID_STR_PACKAGE_BUNDLE",
+      "korean": "확장",
+      "msgid": "Extension",
+      "roles": [
+        "확장"
+      ]
+    },
+    "ui/gnome-builder/1f1229ebc81258ef": {
+      "component": "po",
+      "context": "",
+      "korean": "환경",
+      "msgid": "Environment",
+      "roles": [
+        "환경"
+      ]
+    },
+    "ui/gtk/bf46653e269a7507": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "활성",
+      "msgid": "Active",
+      "roles": [
+        "활성"
+      ]
+    },
+    "ui/libreoffice/9b8c49f563888432": {
+      "component": "desktop",
+      "context": "RID_CTX_ITEM_ENABLE",
+      "korean": "활성화(~E)",
+      "msgid": "~Enable",
+      "roles": [
+        "활성화"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_peraule",
+      "subject_role": "단어",
+      "attestation": [
+        "peraule",
+        "wikt-native/Friulian",
+        {
+          "entry_language": "Friulian",
+          "form": "-",
+          "language": "la-lat",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Friulian/peraule": {
+          "url": "https://en.wiktionary.org/wiki/peraule#Friulian",
+          "language": "fur"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_lenghe",
+      "subject_role": "언어",
+      "attestation": [
+        "lenghe",
+        "wd/Q34770",
+        {
+          "entry_language": "Friulian",
+          "form": "lingua",
+          "language": "la",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

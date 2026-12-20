@@ -4,11 +4,11 @@ package 한국어.자체;
 public final class 문자 {
     public static int 바이트수(byte[] 자료) { return 자료.length; }
     private 문자() {}
-    public static int 길이(String 글) { return 글.length(); }
+    public static int სიგჷნძა(String 글) { return 글.length(); }
     public static boolean 같음(String 앞, String 뒤) { return 앞 == null ? 뒤 == null : 앞.equals(뒤); }
     public static String 붙이기(String 앞, String 뒤) { return 앞.concat(뒤); }
     public static String 자르기(String 글, int 시작, int 끝) { return 글.substring(시작, 끝); }
-    public static int 정수읽기(String 글) { try { return Integer.parseInt(글); } catch (NumberFormatException 오류) { throw new 숫자형식예외("숫자의 형식이나 범위를 확인하십시오."); } }
+    public static int 정수읽기(String 글) { try { return Integer.parseInt(글); } catch (NumberFormatException ჩილათა) { throw new 숫자형식예외("숫자의 형식이나 범위를 확인하십시오."); } }
     public static String 정수쓰기(int 수) { return Integer.toString(수); }
     public static int 코드포인트수(String 글) {
         int 수 = 0;

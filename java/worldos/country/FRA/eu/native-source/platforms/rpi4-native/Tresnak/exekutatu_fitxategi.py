@@ -30,7 +30,7 @@ def Exekutatu_2():
     if Kategoria_balio not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         analizatzaile.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(arg_matrize.arguments) > 7 or any(len(kate_datuak.encode('utf-8')) > 255 or '\n' in kate_datuak or '\r' in kate_datuak for kate_datuak in arg_matrize.arguments):
-        analizatzaile.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        analizatzaile.error('인수는 Gehienekoa 7개, 각각 UTF-8 255바이트 이하입니다.')
     aukerak = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if arg_matrize.vnc: aukerak += ['-vnc', arg_matrize.vnc]
     Prozesua = subprocess.Popen(Komandoa() + aukerak, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -64,7 +64,7 @@ def Exekutatu_2():
         fitxategi_Zerrenda = [(elementu_ZENBATU, helburu_datuak) for elementu_ZENBATU, helburu_datuak in fitxategi_Zerrenda if elementu_ZENBATU != Izena] + [(Izena, datuak)]
         for Upload_izen, Upload_datuak in fitxategi_Zerrenda:
             if len(Upload_datuak) > 16384 or len(Upload_izen.encode('utf-8')) > 63 or '\n' in Upload_izen or '\r' in Upload_izen:
-                raise ValueError('Erantsi_sarrera 파일의 Izena/Tamaina 제한 초과: ' + Upload_izen)
+                raise ValueError('Erantsi_sarrera 파일의 Izena/Tamaina Muga 초과: ' + Upload_izen)
             bidali('load ' + shlex.quote(Upload_izen), b'hex> ')
             for 순번 in range(0, len(Upload_datuak), 64): bidali(Upload_datuak[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in bidali('.'): raise RuntimeError('upload failed: ' + Upload_izen)

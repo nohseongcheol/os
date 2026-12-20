@@ -16,8 +16,8 @@ public final class Alásopọ̀_ìpele {
     private final Map<Integer, 자료처리기> 사용자자료단위처리기 = new HashMap<Integer, 자료처리기>();
     private final Map<Integer, 자료처리기> 전송제어처리기 = new HashMap<Integer, 자료처리기>();
 
-    public void forúkọsílẹ̀_Ethernet(int 종류, 자료처리기 처리기) {
-        이더넷처리기.put(Integer.valueOf(종류 & 0xffff), 처리기);
+    public void forúkọsílẹ̀_Ethernet(int ẹka, 자료처리기 처리기) {
+        이더넷처리기.put(Integer.valueOf(ẹka & 0xffff), 처리기);
     }
 
     public void forúkọsílẹ̀_IP(int iṣẹ́_iye, 자료처리기 처리기) {
@@ -36,13 +36,13 @@ public final class Alásopọ̀_ìpele {
         if (!Alásopọ̀_Àwọn_irinṣẹ́.이더넷틀인가(férèmù_wá_atọ̀ka_àkóónú)) {
             return false;
         }
-        int 종류 = Alásopọ̀_Àwọn_irinṣẹ́.이더넷상위규약(férèmù_wá_atọ̀ka_àkóónú);
-        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(종류));
+        int ẹka = Alásopọ̀_Àwọn_irinṣẹ́.이더넷상위규약(férèmù_wá_atọ̀ka_àkóónú);
+        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(ẹka));
         if (직접처리기 != null) {
             직접처리기.Ìlànà_iye_ìgbéwọlé(férèmù_wá_atọ̀ka_àkóónú, 14, férèmù_wá_atọ̀ka_àkóónú.length - 14);
             return true;
         }
-        return 종류 == 0x0800 && 상호통신망받기(férèmù_wá_atọ̀ka_àkóónú, 14);
+        return ẹka == 0x0800 && 상호통신망받기(férèmù_wá_atọ̀ka_àkóónú, 14);
     }
 
     private boolean 상호통신망받기(byte[] détà, int Rọ́ọ̀nù) {

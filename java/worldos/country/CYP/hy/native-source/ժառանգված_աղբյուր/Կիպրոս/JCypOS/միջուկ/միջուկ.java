@@ -3,7 +3,7 @@ package Կիպրոս.JCypOS.միջուկ;
 
 import Կիպրոս.JCypOS.기억공간.Հիշողություն_կառավարիչ;
 import Կիպրոս.JCypOS.기억공간.էջ_կառավարիչ;
-import Կիպրոս.JCypOS.입력.입력관리자;
+import Կիպրոս.JCypOS.Մուտք.입력관리자;
 import Կիպրոս.JCypOS.작업.Ընթացք_արժեք;
 import Կիպրոս.JCypOS.작업.Ծրագրող;
 import Կիպրոս.JCypOS.체계호출.체계호출;

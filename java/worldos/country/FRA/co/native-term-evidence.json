@@ -38,5 +38,401 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Preferenze",
+      "오류": "Errore",
+      "파일": "Schedariu",
+      "도구": "Arnesi",
+      "취소": "Annullà",
+      "파일명": "Nome_di_u_schedariu",
+      "값": "Valore",
+      "동작": "azzione",
+      "둘": "dui",
+      "비트": "Bit",
+      "암호": "Parolla_secreta",
+      "언어": "Lingua",
+      "이름": "nomu",
+      "체계": "sistema_operativu",
+      "하나": "unu",
+      "결과": "risultatu",
+      "계층": "solu",
+      "그림": "disegnu",
+      "넷째": "quartu",
+      "다섯째": "qunitu",
+      "단어": "parolla",
+      "셋째": "terzu",
+      "수": "numeru",
+      "시간": "tempu",
+      "첫째": "primu",
+      "초": "seconda",
+      "크기": "grussezza",
+      "통신": "cumunicazione",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_parolla",
+      "test_언어": "test_Lingua",
+      "계속": "Cuntinuate",
+      "내려받기": "Scaricà",
+      "다음": "Seguita",
+      "닫기": "Sarrà",
+      "도움말": "Aiutu",
+      "뒤로": "Nanzu",
+      "성공": "Successu",
+      "저장": "Arrighjistrà",
+      "판번호": "Versione"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Valore",
+      "mw/redirect-value"
+    ],
+    "결과": [
+      "risultatu",
+      "plm/28493536/cos-000"
+    ],
+    "계속": [
+      "Cuntinuate",
+      "commonvoice/co/pages/contribute/common.ftl#continue"
+    ],
+    "계층": [
+      "solu",
+      "wikt-native/Corsican",
+      {
+        "entry_language": "Corsican",
+        "form": "solum",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "그림": [
+      "disegnu",
+      "wikt-native/Corsican"
+    ],
+    "내려받기": [
+      "Scaricà",
+      "commonvoice/co/pages/datasets.ftl#download"
+    ],
+    "넷째": [
+      "quartu",
+      "number-tables/corsican.htm"
+    ],
+    "다섯째": [
+      "qunitu",
+      "number-tables/corsican.htm"
+    ],
+    "다음": [
+      "Seguita",
+      "commonvoice/co/pages/demo.ftl#card-button-next"
+    ],
+    "단어": [
+      "parolla",
+      "plm/28603212/cos-000"
+    ],
+    "닫기": [
+      "Sarrà",
+      "commonvoice/co/pages/profile/info.ftl#profile-close"
+    ],
+    "도구": [
+      "Arnesi",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "Aiutu",
+      "commonvoice/co/pages/common.ftl#help"
+    ],
+    "동작": [
+      "azzione",
+      "wikt/action"
+    ],
+    "둘": [
+      "dui",
+      "wikt/two",
+      {
+        "entry_language": "Corsican",
+        "form": "duo",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "뒤로": [
+      "Nanzu",
+      "commonvoice/co/pages/demo.ftl#card-button-back"
+    ],
+    "비트": [
+      "Bit",
+      "wd/Q8805"
+    ],
+    "성공": [
+      "Successu",
+      "commonvoice/co/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "terzu",
+      "number-tables/corsican.htm"
+    ],
+    "수": [
+      "numeru",
+      "plm/37301377/cos-000"
+    ],
+    "시간": [
+      "tempu",
+      "plm/28534963/cos-000"
+    ],
+    "암호": [
+      "Parolla secreta",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Lingua",
+      "wd/Q34770",
+      {
+        "entry_language_code": "co",
+        "form": "lingua",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "이름": [
+      "nomu",
+      "wikt/name"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Arrighjistrà",
+      "commonvoice/co/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "첫째": [
+      "primu",
+      "number-tables/corsican.htm"
+    ],
+    "체계": [
+      "sistema operativu",
+      "wikt/operating system"
+    ],
+    "초": [
+      "seconda",
+      "cldr/date-field-second"
+    ],
+    "크기": [
+      "grussezza",
+      "wikt-native/Corsican"
+    ],
+    "통신": [
+      "cumunicazione",
+      "wikt-native/Corsican",
+      {
+        "entry_language": "Corsican",
+        "form": "communicatio",
+        "language": "la",
+        "relation": "borrowed"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Versione",
+      "commonvoice/co/pages/datasets.ftl#dataset-version"
+    ],
+    "하나": [
+      "unu",
+      "wikt/one",
+      {
+        "entry_language": "Corsican",
+        "form": "unus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "commonvoice/co/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/co/pages/contribute/common.ftl"
+    },
+    "wikt-native/Corsican/solu": {
+      "url": "https://en.wiktionary.org/wiki/solu#Corsican",
+      "language": "co"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Corsican/disegnu": {
+      "url": "https://en.wiktionary.org/wiki/disegnu#Corsican",
+      "language": "co"
+    },
+    "commonvoice/co/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/co/pages/datasets.ftl"
+    },
+    "number-tables/corsican.htm": {
+      "language": "Corsican",
+      "sha256": "ca9e1178dcb650b34d29df94b811edda44ad0481e3ee5e0fa662e0c9c1dc0e88",
+      "url": "https://www.omniglot.com/language/numbers/corsican.htm"
+    },
+    "commonvoice/co/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/co/pages/demo.ftl"
+    },
+    "commonvoice/co/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/co/pages/profile/info.ftl"
+    },
+    "commonvoice/co/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/co/pages/common.ftl"
+    },
+    "wikt/action": {
+      "url": "https://en.wiktionary.org/wiki/action#English"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "commonvoice/co/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/co/pages/demo.ftl"
+    },
+    "wd/Q8805": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q8805.json",
+      "revision": 2576960840
+    },
+    "commonvoice/co/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/co/pages/contribute/common.ftl"
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/co/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/co/pages/profile/info.ftl"
+    },
+    "wikt/operating system": {
+      "url": "https://en.wiktionary.org/wiki/operating%20system#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/Corsican/grussezza": {
+      "url": "https://en.wiktionary.org/wiki/grussezza#Corsican",
+      "language": "co"
+    },
+    "wikt-native/Corsican/cumunicazione": {
+      "url": "https://en.wiktionary.org/wiki/cumunicazione#Corsican",
+      "language": "co"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "commonvoice/co/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/co/pages/datasets.ftl"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_parolla",
+      "subject_role": "단어",
+      "attestation": [
+        "parolla",
+        "plm/28603212/cos-000"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Lingua",
+      "subject_role": "언어",
+      "attestation": [
+        "Lingua",
+        "wd/Q34770",
+        {
+          "entry_language_code": "co",
+          "form": "lingua",
+          "language": "la",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

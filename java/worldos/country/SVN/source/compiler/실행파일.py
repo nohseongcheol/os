@@ -33,7 +33,7 @@ def Razred_vnos_ime(path):
         elif tag == 15:
             r.Branje(3)
         else:
-            raise napaka_pri_prevajanju('알 수 없는 konstanta_VALUE 종류: ' + str(tag))
+            raise napaka_pri_prevajanju('알 수 없는 konstanta_VALUE vrsta: ' + str(tag))
         i += 1
     r.Branje(2)
     try:
@@ -86,7 +86,7 @@ def Ustvari_vnos(args):
         for i, p in enumerate(inputs + dependencies):
             if p.is_dir():
                 if p == output.parent or p in output.parents:
-                    raise napaka_pri_prevajanju('Izpis 디렉터리를 포함한 입력 디렉터리는 사용할 수 없음')
+                    raise napaka_pri_prevajanju('Izpis 디렉터리를 포함한 Vnos 디렉터리는 사용할 수 없음')
                 dest = lib / ('dependency-' + str(i))
                 shutil.copytree(str(p), str(dest), symlinks=False)
                 paths.append(str(dest.relative_to(app)))
@@ -106,7 +106,7 @@ def Ustvari_vnos(args):
                 shutil.copy2(str(p), str(dest))
                 paths.append(str(dest.relative_to(app)))
             else:
-                raise napaka_pri_prevajanju('Podpora_VALUE 입력: .java, .class, .jar, Razred_VALUE/리소스 디렉터리')
+                raise napaka_pri_prevajanju('Podpora_VALUE Vnos: .java, .class, .jar, Razred_VALUE/리소스 디렉터리')
             if p.is_file():
                 digests[str(p)] = hashlib.sha256(p.read_bytes()).hexdigest()
         if sources:

@@ -31,12 +31,12 @@ static struct assh_session_s *verbinding_e05f319b;
 static struct assh_channel_s *kanaal_inskrywing;
 static int 듣는곳=-1,portuur_VALUE=-1,인증됨,셸시작됨,bevel_TYPE,beëindig_stand=-1,닫을예정,selflaai_fout,dop_Besig_om_te_wag;
 static uintptr_t verbinding_tyd,재접속시각,닫는시각;
-static unsigned char 입력줄[8192],출력줄[65536];
+static unsigned char Toevoerreël[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *Word_SMS,unsigned VALUE) {
     while(*Word_SMS)보드글자쓰기(*Word_SMS++);
-    char syfer_VALUE[12];unsigned 수=0;do{syfer_VALUE[수++]='0'+VALUE%10;VALUE/=10;}while(VALUE);
-    while(수)보드글자쓰기(syfer_VALUE[--수]);보드글자쓰기(10);
+    char syfer_VALUE[12];unsigned aantal=0;do{syfer_VALUE[aantal++]='0'+VALUE%10;VALUE/=10;}while(VALUE);
+    while(aantal)보드글자쓰기(syfer_VALUE[--aantal]);보드글자쓰기(10);
 }
 static assh_status_t Maak_gereed_Geheue(void *data,void **adres,size_t Grootte,enum assh_alloc_type_e 종류) {
     (void)data;(void)종류;
@@ -60,12 +60,12 @@ static void sluit_verbinding(void) {
     if(portuur_VALUE>=0)sluit_Netwerk(portuur_VALUE);portuur_VALUE=-1;bevel_TYPE=0;beëindig_stand=-1;닫을예정=0;
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
-int 원격입력넣기(const unsigned char *data,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=data[순번];return 수;
+int 원격입력넣기(const unsigned char *data,unsigned aantal) {
+    if(aantal>sizeof(Toevoerreël)-입력수)return -11;
+    for(unsigned 순번=0;순번<aantal;순번++)Toevoerreël[(입력앞+입력수++)%sizeof(Toevoerreël)]=data[순번];return aantal;
 }
 int 원격입력(void) {
-    if(!입력수)return -1;int karakter_VALUE=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return karakter_VALUE;
+    if(!입력수)return -1;int karakter_VALUE=Toevoerreël[입력앞];입력앞=(입력앞+1)%sizeof(Toevoerreël);입력수--;return karakter_VALUE;
 }
 void 원격출력(unsigned char karakter_VALUE) {
     if(!셸시작됨||닫을예정)return;
@@ -137,7 +137,7 @@ static void 요청처리(struct assh_event_request_s *gebeurtenis) {
         for(unsigned 순번=0;순번<lengte_VALUE;순번++)if(!Opdrag[순번])return;
         bevel_TYPE=1;
     }else if(!같은말(&gebeurtenis->type,"shell")||gebeurtenis->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<lengte_VALUE+2)return;
+    if(sizeof(Toevoerreël)-입력수<lengte_VALUE+2)return;
     const unsigned char 지움=21,끝=13;
     원격입력넣기(&지움,1);if(lengte_VALUE)원격입력넣기(Opdrag,lengte_VALUE);원격입력넣기(&끝,1);
     셸시작됨=1;gebeurtenis->reply=ASSH_CONNECTION_REPLY_SUCCESS;
@@ -152,9 +152,9 @@ void 원격살피기(void) {
         if(Fout){verbinding_e05f319b=0;진단("SSH session error ",Fout);sluit_verbinding();return;}}
     if((!인증됨&&NOU_VALUE-verbinding_tyd>30000)||닫을예정==2||(닫을예정&&NOU_VALUE>=닫는시각)){sluit_verbinding();return;}
     if(kanaal_inskrywing&&셸시작됨&&!닫을예정) {
-        if(출력수){size_t 수=sizeof(출력줄)-출력앞;if(수>출력수)수=출력수;if(수>2048)수=2048;
-            assh_status_t Fout=assh_channel_data(kanaal_inskrywing,출력줄+출력앞,&수);
-            if(!Fout){출력앞=(출력앞+수)%sizeof(출력줄);출력수-=수;}
+        if(출력수){size_t aantal=sizeof(출력줄)-출력앞;if(aantal>출력수)aantal=출력수;if(aantal>2048)aantal=2048;
+            assh_status_t Fout=assh_channel_data(kanaal_inskrywing,출력줄+출력앞,&aantal);
+            if(!Fout){출력앞=(출력앞+aantal)%sizeof(출력줄);출력수-=aantal;}
             else if(Fout!=ASSH_NO_DATA){sluit_verbinding();return;}
         }
         if(beëindig_stand>=0&&!출력수){unsigned char stand_VALUE[4];assh_store_u32(stand_VALUE,(uint32_t)beëindig_stand);
@@ -168,15 +168,15 @@ void 원격살피기(void) {
         assh_status_t Fout=ASSH_OK;int 쉬기=0,끊기=0;
         switch(gebeurtenis.id) {
         case ASSH_EVENT_READ: {
-            int 수=통신읽기(portuur_VALUE,gebeurtenis.transport.read.buf.data,gebeurtenis.transport.read.buf.size);
-            if(수>0)gebeurtenis.transport.read.transferred=수;
-            else if(수==-11)쉬기=1;else 끊기=1;
+            int aantal=통신읽기(portuur_VALUE,gebeurtenis.transport.read.buf.data,gebeurtenis.transport.read.buf.size);
+            if(aantal>0)gebeurtenis.transport.read.transferred=aantal;
+            else if(aantal==-11)쉬기=1;else 끊기=1;
             break;
         }
         case ASSH_EVENT_WRITE: {
-            int 수=통신쓰기(portuur_VALUE,gebeurtenis.transport.write.buf.data,gebeurtenis.transport.write.buf.size);
-            if(수>0)gebeurtenis.transport.write.transferred=수;
-            else if(수==-11)쉬기=1;else 끊기=1;
+            int aantal=통신쓰기(portuur_VALUE,gebeurtenis.transport.write.buf.data,gebeurtenis.transport.write.buf.size);
+            if(aantal>0)gebeurtenis.transport.write.transferred=aantal;
+            else if(aantal==-11)쉬기=1;else 끊기=1;
             break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_METHODS:
@@ -203,10 +203,10 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *data=&gebeurtenis.connection.channel_data;
             if(!셸시작됨||data->ch!=kanaal_inskrywing||data->ext){끊기=1;break;}
-            unsigned 수=data->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
-            for(unsigned 순번=0;순번<수;순번++)if(data->data.data[순번]==4){beëindig_stand=0;수=순번;data->transferred=data->data.size;break;}
-            원격입력넣기(data->data.data,수);if(!data->transferred)data->transferred=수;
-            if(!수&&beëindig_stand<0)쉬기=1;
+            unsigned aantal=data->data.size;if(aantal>sizeof(Toevoerreël)-입력수)aantal=sizeof(Toevoerreël)-입력수;
+            for(unsigned 순번=0;순번<aantal;순번++)if(data->data.data[순번]==4){beëindig_stand=0;aantal=순번;data->transferred=data->data.size;break;}
+            원격입력넣기(data->data.data,aantal);if(!data->transferred)data->transferred=aantal;
+            if(!aantal&&beëindig_stand<0)쉬기=1;
             break;
         }
         case ASSH_EVENT_CHANNEL_EOF: break; /* stdin EOF does not close stdout. */

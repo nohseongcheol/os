@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 정적 IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** 정적 IPv4/ARP/UDP. mascima 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class 통신망 {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int 망경계 = 0xffffff00; /* ip.conf:NETMASK */
@@ -9,15 +9,15 @@ public final class 통신망 {
     static int[] 받은자료 = new int[4096], 찾은장치 = new int[6];
     static int 찾을주소 = 0, 찾은주소 = 0, 식별자 = 0, 폐기수 = 0;
 
-    static int 수16(int[] 틀, int 위치) { return (틀[위치] << 8) | 틀[위치 + 1]; }
-    static int 수32(int[] 틀, int 위치) { return (수16(틀, 위치) << 16) | 수16(틀, 위치 + 2); }
-    static void 넣기16(int[] 틀, int 위치, int 값) { 틀[위치] = (값 >>> 8) & 255; 틀[위치 + 1] = 값 & 255; }
-    static void 넣기32(int[] 틀, int 위치, int 값) { 넣기16(틀, 위치, 값 >>> 16); 넣기16(틀, 위치 + 2, 값); }
-    static int 합(int[] 틀, int 시작, int 길이, int 값) {
+    static int 수16(int[] 틀, int cèria) { return (틀[cèria] << 8) | 틀[cèria + 1]; }
+    static int 수32(int[] 틀, int cèria) { return (수16(틀, cèria) << 16) | 수16(틀, cèria + 2); }
+    static void 넣기16(int[] 틀, int cèria, int Valur) { 틀[cèria] = (Valur >>> 8) & 255; 틀[cèria + 1] = Valur & 255; }
+    static void 넣기32(int[] 틀, int cèria, int Valur) { 넣기16(틀, cèria, Valur >>> 16); 넣기16(틀, cèria + 2, Valur); }
+    static int 합(int[] 틀, int 시작, int 길이, int Valur) {
         for (int 번호 = 0; 번호 < 길이; 번호 += 2)
-            값 += (틀[시작 + 번호] << 8) | (번호 + 1 < 길이 ? 틀[시작 + 번호 + 1] : 0);
-        while ((값 >>> 16) != 0) 값 = (값 & 65535) + (값 >>> 16);
-        return 값;
+            Valur += (틀[시작 + 번호] << 8) | (번호 + 1 < 길이 ? 틀[시작 + 번호 + 1] : 0);
+        while ((Valur >>> 16) != 0) Valur = (Valur & 65535) + (Valur >>> 16);
+        return Valur;
     }
     static int 가상머리합(int 출발, int 도착, int 길이) {
         return (출발 >>> 16) + (출발 & 65535) + (도착 >>> 16) + (도착 & 65535) + 17 + 길이;

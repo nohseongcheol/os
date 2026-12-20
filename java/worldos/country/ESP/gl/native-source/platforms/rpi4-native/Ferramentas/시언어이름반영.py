@@ -20,12 +20,12 @@ def executar_comando():
     바꿀선언 = {ÚNICO_VALOR:nome_táboa[introdución_VALOR['Nome']] for ÚNICO_VALOR,introdución_VALOR in declaración_táboa.items()
                 if introdución_VALOR['Nome'] in nome_táboa and introdución_VALOR['Nome'] not in SD}
     conexión_táboa = {introdución_VALOR['Nome']:nome_táboa[introdución_VALOR['Nome']] for introdución_VALOR in declaración_táboa.values()
-              if introdución_VALOR.get('Conectar')==4 and introdución_VALOR['종류'] in (8,9)
+              if introdución_VALOR.get('Conectar')==4 and introdución_VALOR['tipo'] in (8,9)
               and introdución_VALOR['Nome'] in nome_táboa and introdución_VALOR['Nome'] not in SD}
     # xerar AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Conectar 이름만 유지한다.
     머리 = ['/* Galego fonte_árbore 이름과 기존 máquina Conectar caso_VALOR. 자동 xerar: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
-    머리 += ['#define '+새이름+' '+옛이름 for 옛이름,새이름 in sorted(conexión_táboa.items())]
+    머리 += ['#define '+Novo_nome+' '+옛이름 for 옛이름,Novo_nome in sorted(conexión_táboa.items())]
     머리 += ['#endif','']
     (Project_raíz/'명명/기계연결이름.h').write_text('\n'.join(머리))
     Modificacións_Lista = defaultdict(dict)
@@ -36,17 +36,17 @@ def executar_comando():
     ignorar_VALOR = []
     for Ficheiro,modificar_VALOR in Modificacións_Lista.items():
         CAMIÑO = Path(Ficheiro); 원본 = CAMIÑO.read_bytes(); datos = 원본
-        for DESPRAZAMENTO_VALOR,(옛이름,새이름) in sorted(modificar_VALOR.items(),reverse=True):
+        for DESPRAZAMENTO_VALOR,(옛이름,Novo_nome) in sorted(modificar_VALOR.items(),reverse=True):
             끝 = DESPRAZAMENTO_VALOR+len(옛이름.encode())
             if 원본[DESPRAZAMENTO_VALOR:끝] != 옛이름.encode():
                 ignorar_VALOR.append((str(CAMIÑO.relative_to(Project_raíz)),DESPRAZAMENTO_VALOR,옛이름));continue
-            datos = datos[:DESPRAZAMENTO_VALOR]+새이름.encode()+datos[끝:]
-            LOG_fila.append('{}\t{}\t{}\t{}'.format(CAMIÑO.relative_to(Project_raíz),DESPRAZAMENTO_VALOR,옛이름,새이름))
+            datos = datos[:DESPRAZAMENTO_VALOR]+Novo_nome.encode()+datos[끝:]
+            LOG_fila.append('{}\t{}\t{}\t{}'.format(CAMIÑO.relative_to(Project_raíz),DESPRAZAMENTO_VALOR,옛이름,Novo_nome))
         CAMIÑO.write_bytes(datos)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')
     macro_VALOR = {introdución_VALOR['Nome']:nome_táboa[introdución_VALOR['Nome']] for introdución_VALOR in declaración_táboa.values()
-              if introdución_VALOR['종류']==501 and introdución_VALOR['Nome'] in nome_táboa and introdución_VALOR['Nome'] not in SD}
+              if introdución_VALOR['tipo']==501 and introdución_VALOR['Nome'] in nome_táboa and introdución_VALOR['Nome'] not in SD}
     for CAMIÑO in sorted({Path(introdución_VALOR['Ficheiro']) for introdución_VALOR in declaración_táboa.values()}):
         liña_Lista = CAMIÑO.read_text().splitlines(True); 이어짐 = False
         for ÍNDICE,Liña in enumerate(liña_Lista):

@@ -2,10 +2,10 @@
 public class 빛 {
     public static void main(String[] 인수) throws Exception {
         int 합 = 0;
-        int 수 = 1;
-        while (수 <= 10) {
-            합 = 합 + 수;
-            수 = 수 + 1;
+        int ᏎᏍᏗ = 1;
+        while (ᏎᏍᏗ <= 10) {
+            합 = 합 + ᏎᏍᏗ;
+            ᏎᏍᏗ = ᏎᏍᏗ + 1;
         }
         한국어.자체.출력.수쓰기(합);
         한국어.자체.ᎠᏍᏆᏂᎪᏙᏗ.ᎪᏪᎶᏗ("aot.txt", "한글 AOT ᎠᏍᏆᏂᎪᏙᏗ 😀");

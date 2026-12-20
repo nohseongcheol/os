@@ -1,6 +1,6 @@
 #include "파일규약.h"
-int 사용자시작(int 인수) {
-    (void)인수;
+int 사용자시작(int oberadow) {
+    (void)oberadow;
     const char 인사말[] = "C에서 한글 이름과 posix-kor 호출\n";
     int 문서 = 파일열기("C인사.txt", 읽고쓰기 | 없으면만들기 | 내용비우기, 0600);
     if (문서 < 0) return 1;

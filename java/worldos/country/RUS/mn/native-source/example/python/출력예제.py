@@ -1,3 +1,3 @@
-from Монгол import 출력
-출력("PYTHON 출력: mn 😀")
-출력(6 * 7)
+from Монгол import Хариу
+Хариу("PYTHON Хариу: mn 😀")
+Хариу(6 * 7)

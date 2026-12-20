@@ -6,7 +6,16 @@
     "WorldOS native/terms.py (current implementation roles)"
   ],
   "review": "Native-speaker review pending; proposals are not official standard terminology.",
-  "lexical_evidence": [],
+  "lexical_evidence": [
+    {
+      "lexeme": "hingoa",
+      "role": "Name of a file or a named object",
+      "reference": "https://pollex.eva.mpg.de/entry/higoa/",
+      "verified": "comparative dictionary attestation and historical reconstruction",
+      "historical_etymology": "POLLEX lists this reflex under Proto-Polynesian *higoa.",
+      "compound_status": "lexeme attestation"
+    }
+  ],
   "thread_example": {
     "name": "작업가닥",
     "meaning": "An independently scheduled execution sequence; current kernel schedules cooperatively.",
@@ -38,5 +47,227 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "Halaʻi",
+      "크기": "Hono_lahi_ʻū_valu",
+      "파일": "Faitā",
+      "도구": "Puha_meʻangāue",
+      "취소": "Kaniseli",
+      "파일명": "Ko_e_faile_hono_hingoa",
+      "글쇠판": "ngaahi_foʻi_kī",
+      "둘": "ua",
+      "밀리초": "milisekoni_ʻe",
+      "설명": "Fakamahino",
+      "언어": "lea_faka",
+      "왼쪽": "hema",
+      "이름": "hingoa",
+      "초": "sekoni_ʻe",
+      "하나": "taha",
+      "나누기": "vahevahe_mamafa",
+      "더하기": "tānaki_mamafa",
+      "둘째": "sekoni",
+      "빼기": "kole_mamafa",
+      "색": "lanu",
+      "정보": "fakamatala",
+      "폴더": "takafi_faile",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_lea_faka"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "글쇠판": [
+      "ngaahi foʻi kī",
+      "cldr/keyboard"
+    ],
+    "나누기": [
+      "vahevahe mamafa",
+      "cldr/annotation-➗"
+    ],
+    "더하기": [
+      "tānaki mamafa",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "Puha meʻangāue",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "ua",
+      "wikt/two",
+      {
+        "comparative_evidence": {
+          "etymon_id": "30558",
+          "form": "*duSa",
+          "language": "PAN",
+          "reference": "https://github.com/lexibank/acd/blob/16085f25f14b43878d3d84d484ee1092f9e40335/cldf/cognatesets.csv",
+          "relation": "cognate in reconstructed set"
+        },
+        "entry_language": "Tongan",
+        "form": "*rua",
+        "language": "poz-pol-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "sekoni",
+      "number-tables/tongan.htm"
+    ],
+    "밀리초": [
+      "milisekoni ʻe",
+      "cldr/duration-millisecond"
+    ],
+    "빼기": [
+      "kole mamafa",
+      "cldr/annotation-➖"
+    ],
+    "색": [
+      "lanu",
+      "wikt-native/Tongan",
+      {
+        "entry_language": "Tongan",
+        "form": "*lanu",
+        "language": "poz-pol-pro",
+        "relation": "inherited"
+      }
+    ],
+    "설명": [
+      "Fakamahino",
+      "mw/listfiles_description"
+    ],
+    "언어": [
+      "lea faka",
+      "wikt/language"
+    ],
+    "왼쪽": [
+      "hema",
+      "wikt/left"
+    ],
+    "이름": [
+      "hingoa",
+      "wikt/name",
+      {
+        "form": "*higoa",
+        "language": "Proto-Polynesian",
+        "reference": "https://pollex.eva.mpg.de/entry/higoa/",
+        "relation": "reflex of reconstructed form"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정보": [
+      "fakamatala",
+      "wikt-native/Tongan"
+    ],
+    "초": [
+      "sekoni ʻe",
+      "cldr/duration-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "폴더": [
+      "takafi faile",
+      "cldr/annotation-📁"
+    ],
+    "하나": [
+      "taha",
+      "wikt/one",
+      {
+        "entry_language": "Tongan",
+        "form": "*tasi",
+        "language": "poz-pol-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "number-tables/tongan.htm": {
+      "language": "Tongan",
+      "sha256": "853b6db984f2c3f338eb8072e245505762cc61a1971e8c6902225b284c24ceda",
+      "url": "https://www.omniglot.com/language/numbers/tongan.htm"
+    },
+    "wikt-native/Tongan/lanu": {
+      "url": "https://en.wiktionary.org/wiki/lanu#Tongan",
+      "language": "to"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Tongan/fakamatala": {
+      "url": "https://en.wiktionary.org/wiki/fakamatala#Tongan",
+      "language": "to"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_lea_faka",
+      "subject_role": "언어",
+      "attestation": [
+        "lea faka",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

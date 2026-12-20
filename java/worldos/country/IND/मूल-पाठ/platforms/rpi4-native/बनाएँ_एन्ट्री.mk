@@ -14,7 +14,7 @@ test-passwords: build
 .PHONY: test-genet
 test-genet:
 	mkdir -p build
-	clang -std=c11 -Wall -Wextra -Werror -idirafter नेटवर्क_स्टैक -I vendor/lwip/src/include 시험/유선망시험.c -o build/genet-mock-test
+	clang -std=c11 -Wall -Wextra -Werror -idirafter नेटवर्क_स्टैक -I vendor/lwip/src/include परीक्षण/유선망시험.c -o build/genet-mock-test
 	build/genet-mock-test
 build:
 	$(PYTHON) उपकरण/बिल्ड_सिस्टम.py
@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) उपकरण/निर्यात_करें_सॉफ़्टवेयर_डेवलपमेंट_किट.py
 
-.PHONY: 모두 बिल्ड_सिस्टम निष्पादित_करें_आदेश 시험 통신 डेस्कटॉप_दृश्य छवि_मान डेवलपमेंट_किट
+.PHONY: 모두 बिल्ड_सिस्टम निष्पादित_करें_आदेश परीक्षण संचार डेस्कटॉप_दृश्य छवि_मान डेवलपमेंट_किट
 모두: all
 बिल्ड_सिस्टम: build
 निष्पादित_करें_आदेश: run
-시험: test
-통신: network
+परीक्षण: test
+संचार: network
 डेस्कटॉप_दृश्य: desktop
 छवि_मान: image
 डेवलपमेंट_किट: sdk

@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(Texto):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', Texto):
         raise argparse.ArgumentTypeError('resolución_VALOR formato_VALOR: 1920x1080')
-    너비, 높이 = map(int, Texto.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('soporte_VALOR clip: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    ancho, altura = map(int, Texto.split('x'))
+    if not (640 <= ancho <= 1920 and 480 <= altura <= 1080):
+        raise argparse.ArgumentTypeError('soporte_VALOR clip: ancho 640~1920, altura 480~1080')
+    return ancho, altura
 
 
 def Orde(resolución_VALOR=(640, 480)):
@@ -61,10 +61,10 @@ def Orde(resolución_VALOR=(640, 480)):
     지원목록 = subprocess.check_output(Fondo_VALOR + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = 해상도읽기('{}x{}'.format(*resolución_VALOR))
+    ancho, altura = 해상도읽기('{}x{}'.format(*resolución_VALOR))
     return Fondo_VALOR + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
-                   '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
+                   '-global', 'bcm2835-fb.xres=' + str(ancho),
+                   '-global', 'bcm2835-fb.yres=' + str(altura), '-kernel',
                    str(Project_raíz / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
 
@@ -84,7 +84,7 @@ def Executar_2():
     analizador.add_argument('--pip', action='store_true', help='PyPI fonte_árbore paquete 중계 Executar_2 (--network 필요, MicroPython 호환 소스만)')
     analizador.add_argument('--pip-port', type=int, default=8027, help='paquete 중계의 localhost TCP 포트')
     analizador.add_argument('--pip-cache', type=Path, default=Project_raíz/'build/pip-cache')
-    analizador.add_argument('--pip-offline', action='store_true', help='이미 받은 배포 파일만 제공')
+    analizador.add_argument('--pip-offline', action='store_true', help='이미 받은 Distribución 파일만 제공')
     argumento_MATRIZ = analizador.parse_args()
     if argumento_MATRIZ.remote:
         argumento_MATRIZ.network=True

@@ -38,5 +38,347 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Impostazzion",
+      "오류": "Eror",
+      "이름": "Nom",
+      "크기": "Grandezza_in_bait",
+      "도구": "Istrument",
+      "취소": "Lassa_perder",
+      "파일명": "Nom_de_l_archivi",
+      "가운데": "mezz",
+      "값": "Valor",
+      "길이": "longhezza",
+      "너비": "larghezza",
+      "높이": "altezza",
+      "둘": "du",
+      "비트": "bit",
+      "사각형": "retàngol",
+      "색": "culur",
+      "설명": "Descrizzion",
+      "셋째": "terz",
+      "암호": "Parolla_ciav",
+      "언어": "Lengua",
+      "오른쪽": "dèstra",
+      "왼쪽": "sinistra",
+      "정수": "nümar_intreegh",
+      "초": "segond",
+      "판번호": "Version",
+      "폴더": "Directory",
+      "하나": "vun",
+      "거리": "distanza",
+      "규칙": "lege",
+      "나라": "paes",
+      "다섯째": "cinquen",
+      "량": "mesüra",
+      "수량": "quantità",
+      "통신": "cumünicazziun",
+      "test_언어": "test_Lengua",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "mezz",
+      "wikt/middle",
+      {
+        "entry_language_code": "lmo",
+        "form": "medius",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "값": [
+      "Valor",
+      "mw/redirect-value"
+    ],
+    "거리": [
+      "distanza",
+      "wikt-native/Lombard"
+    ],
+    "규칙": [
+      "lege",
+      "wikt-native/Lombard",
+      {
+        "entry_language": "Lombard",
+        "form": "lex",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "길이": [
+      "longhezza",
+      "wd/P2043"
+    ],
+    "나라": [
+      "paes",
+      "wikt-native/Lombard",
+      {
+        "entry_language": "Lombard",
+        "form": "pāgēnsis",
+        "language": "la-lat",
+        "relation": "inherited"
+      }
+    ],
+    "너비": [
+      "larghezza",
+      "wd/P2049"
+    ],
+    "높이": [
+      "altezza",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "cinquen",
+      "wikt-native/Lombard"
+    ],
+    "도구": [
+      "Istrument",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "du",
+      "wikt/two"
+    ],
+    "량": [
+      "mesüra",
+      "plm/31716964/lmo-006"
+    ],
+    "비트": [
+      "bit",
+      "wd/Q8805"
+    ],
+    "사각형": [
+      "retàngol",
+      "wikt/rectangle"
+    ],
+    "색": [
+      "culur",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Descrizzion",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "terz",
+      "wikt/third"
+    ],
+    "수량": [
+      "quantità",
+      "wikt-native/Lombard"
+    ],
+    "암호": [
+      "Parolla ciav",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Lengua",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "lmo",
+        "form": "lingua",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "오른쪽": [
+      "dèstra",
+      "panlex/207/lmo-005/199"
+    ],
+    "왼쪽": [
+      "sinistra",
+      "panlex/207/lmo-005/200"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정수": [
+      "nümar intreegh",
+      "wd/Q12503"
+    ],
+    "초": [
+      "segond",
+      "wd/Q11574"
+    ],
+    "통신": [
+      "cumünicazziun",
+      "wikt-native/Lombard",
+      {
+        "entry_language": "Lombard",
+        "form": "commūnicātiō",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Version",
+      "mw/version-software-version"
+    ],
+    "폴더": [
+      "Directory",
+      "wd/Q201456"
+    ],
+    "하나": [
+      "vun",
+      "wikt/one",
+      {
+        "entry_language": "Lombard",
+        "form": "ūnus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Lombard/distanza": {
+      "url": "https://en.wiktionary.org/wiki/distanza#Lombard",
+      "language": "lmo"
+    },
+    "wikt-native/Lombard/lege": {
+      "url": "https://en.wiktionary.org/wiki/lege#Lombard",
+      "language": "lmo"
+    },
+    "wd/P2043": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2043.json",
+      "revision": 2581058780
+    },
+    "wikt-native/Lombard/paes": {
+      "url": "https://en.wiktionary.org/wiki/paes#Lombard",
+      "language": "lmo"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt-native/Lombard/cinquen": {
+      "url": "https://en.wiktionary.org/wiki/cinquen#Lombard",
+      "language": "lmo"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wd/Q8805": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q8805.json",
+      "revision": 2576960840
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt-native/Lombard/quantità": {
+      "url": "https://en.wiktionary.org/wiki/quantit%C3%A0#Lombard",
+      "language": "lmo"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "wikt-native/Lombard/cumünicazziun": {
+      "url": "https://en.wiktionary.org/wiki/cum%C3%BCnicazziun#Lombard",
+      "language": "lmo"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wd/Q201456": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q201456.json",
+      "revision": 2566836789
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_Lengua",
+      "subject_role": "언어",
+      "attestation": [
+        "Lengua",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "lmo",
+          "form": "lingua",
+          "language": "la",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

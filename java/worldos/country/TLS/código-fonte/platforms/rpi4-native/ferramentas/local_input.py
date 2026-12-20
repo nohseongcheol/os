@@ -28,7 +28,7 @@ class LocalInput:
         self.pending = self.visible = self.accent = ''
         self.candidate = 0
 
-    def 앞글자지우기(self):
+    def apagarCarácterAnterior(self):
         if self.accent:
             self.accent = ''
             return True
@@ -85,6 +85,6 @@ def create(send, directory):
     profile = json.loads(path.read_text(encoding='utf-8'))
     if profile['kind'] == 'hangul':
         # This import is adapted when the edition's source names are generated.
-        from 한글입력 import 한글조합
-        return 한글조합(send)
+        from EntradaEmHangul import comporHangul
+        return comporHangul(send)
     return LocalInput(send, profile)

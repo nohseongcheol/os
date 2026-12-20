@@ -10,7 +10,7 @@ public final class Skrá {
         FileInputStream Stream_VALUE = new FileInputStream(Heiti);
         try {
             byte[] 임시 = new byte[16384]; int númer = 0, VALUE;
-            while ((VALUE = Stream_VALUE.read()) != -1) { if (númer == 임시.length) throw new I_Ú_undantekning("Skrá Stærð 제한"); 임시[númer++] = (byte)VALUE; }
+            while ((VALUE = Stream_VALUE.read()) != -1) { if (númer == 임시.length) throw new I_Ú_undantekning("Skrá Stærð Takmörk"); 임시[númer++] = (byte)VALUE; }
             byte[] NIÐURSTAÐA = new byte[númer]; System.arraycopy(임시, 0, NIÐURSTAÐA, 0, númer); return NIÐURSTAÐA;
         } finally { Stream_VALUE.close(); }
         } catch (java.io.IOException Villa) { throw CONVERT_undantekning.I_Ú(Villa); }

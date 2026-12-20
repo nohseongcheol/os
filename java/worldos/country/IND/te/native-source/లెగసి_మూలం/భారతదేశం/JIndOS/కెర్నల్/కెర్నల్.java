@@ -3,7 +3,7 @@ package భారతదేశం.JIndOS.కెర్నల్;
 
 import భారతదేశం.JIndOS.기억공간.మెమరీ_కార్యనిర్వాహి;
 import భారతదేశం.JIndOS.기억공간.పుట_కార్యనిర్వాహి;
-import భారతదేశం.JIndOS.입력.입력관리자;
+import భారతదేశం.JIndOS.ఎగుబడి.입력관리자;
 import భారతదేశం.JIndOS.작업.విధానం_మూల్యం;
 import భారతదేశం.JIndOS.작업.షెడ్యూల్_చేసే_వారు;
 import భారతదేశం.JIndOS.체계호출.체계호출;

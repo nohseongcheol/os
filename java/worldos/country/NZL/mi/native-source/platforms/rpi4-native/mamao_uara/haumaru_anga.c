@@ -187,8 +187,8 @@ void 원격살피기(void) {
             struct assh_event_userauth_server_password_s *raraunga=&hui.userauth_server.password;
             if(같은말(&raraunga->username,"user")&&raraunga->password.size<=256&&!raraunga->new_password.size) {
                 unsigned char whakarāpoto_uara[32];mamao_whakarāpoto(raraunga->password.data,raraunga->password.size,whakarāpoto_uara);
-                unsigned 차이=0;for(unsigned 순번=0;순번<32;순번++)차이|=whakarāpoto_uara[순번]^anga_kupuhipa_whakarāpoto[순번];memset(whakarāpoto_uara,0,32);
-                if(!차이)raraunga->result=ASSH_SERVER_PWSTATUS_SUCCESS;
+                unsigned huatango=0;for(unsigned 순번=0;순번<32;순번++)huatango|=whakarāpoto_uara[순번]^anga_kupuhipa_whakarāpoto[순번];memset(whakarāpoto_uara,0,32);
+                if(!huatango)raraunga->result=ASSH_SERVER_PWSTATUS_SUCCESS;
             }break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_SUCCESS: 인증됨=1;break;

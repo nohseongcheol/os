@@ -37,9 +37,9 @@ int strncasecmp(const char *가,const char *SEKUNDA_operand,size_t délka_HODNOT
 int strcasecmp(const char *가,const char *SEKUNDA_operand){return strncasecmp(가,SEKUNDA_operand,(size_t)-1);}
 char *strtok_r(char *Word_SMS,const char *oddělovač_HODNOTA_d8ba4873,char **Další_zboží){if(!Word_SMS)Word_SMS=*Další_zboží;while(*Word_SMS&&strchr(oddělovač_HODNOTA_d8ba4873,*Word_SMS))Word_SMS++;if(!*Word_SMS){*Další_zboží=Word_SMS;return 0;}char *처음=Word_SMS;while(*Word_SMS&&!strchr(oddělovač_HODNOTA_d8ba4873,*Word_SMS))Word_SMS++;if(*Word_SMS)*Word_SMS++=0;*Další_zboží=Word_SMS;return 처음;}
 unsigned long strtoul(const char *Word_SMS, char **끝, int BASE_HODNOTA) {
-    const char *zdrojový_soubor=Word_SMS;unsigned long HODNOTA=0;int 음수=0,přetečení_HODNOTA=0;
+    const char *zdrojový_soubor=Word_SMS;unsigned long HODNOTA=0;int Záporné=0,přetečení_HODNOTA=0;
     while(*Word_SMS==' '||(*Word_SMS>=9&&*Word_SMS<=13))Word_SMS++;
-    if(*Word_SMS=='-'||*Word_SMS=='+')음수=*Word_SMS++=='-';
+    if(*Word_SMS=='-'||*Word_SMS=='+')Záporné=*Word_SMS++=='-';
     if((BASE_HODNOTA==0||BASE_HODNOTA==16)&&Word_SMS[0]=='0'&&(Word_SMS[1]=='x'||Word_SMS[1]=='X')&&
        ((Word_SMS[2]>='0'&&Word_SMS[2]<='9')||(Word_SMS[2]>='a'&&Word_SMS[2]<='f')||(Word_SMS[2]>='A'&&Word_SMS[2]<='F'))) {BASE_HODNOTA=16;Word_SMS+=2;}
     if(!BASE_HODNOTA)BASE_HODNOTA=*Word_SMS=='0'?8:10;
@@ -53,7 +53,7 @@ unsigned long strtoul(const char *Word_SMS, char **끝, int BASE_HODNOTA) {
         if(!přetečení_HODNOTA)HODNOTA=HODNOTA*(unsigned)BASE_HODNOTA+číslo;
     }
     if(끝)*끝=(char*)(Word_SMS==처음?zdrojový_soubor:Word_SMS);
-    return přetečení_HODNOTA?~0ul:음수?0ul-HODNOTA:HODNOTA;
+    return přetečení_HODNOTA?~0ul:Záporné?0ul-HODNOTA:HODNOTA;
 }
 
 /* RNG200: BCM2711 peripheral map, health errors cause fail-closed.
@@ -69,16 +69,16 @@ void vzdálený_souhrn(const void *data, size_t délka_HODNOTA, unsigned char V�
 }
 #define 난수저장기(pozice) (*(volatile uint32_t*)(uintptr_t)(0xfe104000ul+(pozice)))
 int 원격난수(unsigned char *cíl_HODNOTA,unsigned délka_HODNOTA){
-    if(!přidat_Stav){volatile unsigned char *data=(void*)0x01ff0000ul;const char *značka_HODNOTA_7e8f90bd="JKRENRG1";unsigned 차이=0;
-        for(unsigned 순번=0;순번<8;순번++)차이|=data[순번]^(unsigned char)značka_HODNOTA_7e8f90bd[순번];
-        if(!차이){for(unsigned 순번=0;순번<32;순번++)모의씨앗[순번]=data[8+순번];for(unsigned 순번=0;순번<40;순번++)data[순번]=0;přidat_Stav=2;}
+    if(!přidat_Stav){volatile unsigned char *data=(void*)0x01ff0000ul;const char *značka_HODNOTA_7e8f90bd="JKRENRG1";unsigned rozdíl=0;
+        for(unsigned 순번=0;순번<8;순번++)rozdíl|=data[순번]^(unsigned char)značka_HODNOTA_7e8f90bd[순번];
+        if(!rozdíl){for(unsigned 순번=0;순번<32;순번++)모의씨앗[순번]=data[8+순번];for(unsigned 순번=0;순번<40;순번++)data[순번]=0;přidat_Stav=2;}
         else {přidat_Stav=1;난수저장기(0)=(난수저장기(0)&~0x1fffu)|1;}
     }
     if(přidat_Stav==2){while(délka_HODNOTA){unsigned char Další_zboží[32],vstup_HODNOTA[33];memcpy(vstup_HODNOTA,모의씨앗,32);vstup_HODNOTA[32]=0;vzdálený_souhrn(vstup_HODNOTA,33,Další_zboží);
         vstup_HODNOTA[32]=1;vzdálený_souhrn(vstup_HODNOTA,33,모의씨앗);memset(vstup_HODNOTA,0,33);
         unsigned číslo=délka_HODNOTA<32?délka_HODNOTA:32;memcpy(cíl_HODNOTA,Další_zboží,číslo);memset(Další_zboží,0,32);cíl_HODNOTA+=číslo;délka_HODNOTA-=číslo;}return 0;}
-    uintptr_t 제한=보드밀리초()+1000;
-    while(délka_HODNOTA){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>제한)return -1;
+    uintptr_t Limit=보드밀리초()+1000;
+    while(délka_HODNOTA){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>Limit)return -1;
         if(!(난수저장기(0x24)&255))continue;uint32_t HODNOTA=난수저장기(0x20);
         for(unsigned 순번=0;순번<4&&délka_HODNOTA;순번++,délka_HODNOTA--){*cíl_HODNOTA++=HODNOTA&255;HODNOTA>>=8;}}
     return 0;

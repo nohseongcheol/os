@@ -38,5 +38,164 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "둘": "ᰉᰬᰳ",
+      "언어": "ᰣᰦᰛᰧᰵᰶ",
+      "하나": "ᰀᰦᰳ",
+      "test_낱말": "test_ᰘᰪᰭᰎᰩᰳ",
+      "test_언어": "test_ᰣᰦᰛᰧᰵᰶ",
+      "가운데": "ᰣᰦᰓᰬᰭ",
+      "단어": "ᰘᰪᰭᰎᰩᰳ",
+      "둘째": "ᰉᰬᰳᰑᰤᰩᰰᰓᰫ",
+      "예제": "ᰇᰧᰶ",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "ᰣᰦᰓᰬᰭ",
+      "wikt-fr/39819629/0"
+    ],
+    "단어": [
+      "ᰘᰪᰭᰎᰩᰳ",
+      "wikt-fr/40087846/0"
+    ],
+    "둘": [
+      "ᰉᰬᰳ",
+      "wikt-native/Lepcha",
+      {
+        "entry_language": "Lepcha",
+        "form": "*kV-ni-s",
+        "language": "sit-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "ᰉᰬᰳᰑᰤᰩᰰᰓᰫ",
+      "number-tables/lepcha.htm"
+    ],
+    "언어": [
+      "ᰣᰦᰛᰧᰵᰶ",
+      "wikt-native/Lepcha"
+    ],
+    "예제": [
+      "ᰇᰧᰶ",
+      "wikt-fr/39821753/0"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ᰀᰦᰳ",
+      "wikt-native/Lepcha"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-fr/39819629/0": {
+      "entry": "milieu",
+      "role": "가운데",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39819629"
+    },
+    "wikt-fr/40087846/0": {
+      "entry": "mot",
+      "role": "단어",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40087846"
+    },
+    "wikt-native/Lepcha/ᰉᰬᰳ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%B0%89%E1%B0%AC%E1%B0%B3#Lepcha",
+      "language": "lep"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "number-tables/lepcha.htm": {
+      "language": "Lepcha",
+      "sha256": "1eff5c9826499f8b7d6010faa7edfe8971c698ab4677aab6e8bd48701106ccbd",
+      "url": "https://www.omniglot.com/language/numbers/lepcha.htm"
+    },
+    "wikt-native/Lepcha/ᰣᰦᰛᰧᰵᰶ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%B0%A3%E1%B0%A6%E1%B0%9B%E1%B0%A7%E1%B0%B5%E1%B0%B6#Lepcha",
+      "language": "lep"
+    },
+    "wikt-fr/39821753/0": {
+      "entry": "exemple",
+      "role": "예제",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39821753"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt-native/Lepcha/ᰀᰦᰳ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%B0%80%E1%B0%A6%E1%B0%B3#Lepcha",
+      "language": "lep"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ᰘᰪᰭᰎᰩᰳ",
+      "subject_role": "단어",
+      "attestation": [
+        "ᰘᰪᰭᰎᰩᰳ",
+        "wikt-fr/40087846/0"
+      ],
+      "sources": {
+        "wikt-fr/40087846/0": {
+          "entry": "mot",
+          "role": "단어",
+          "translation_section": 0,
+          "url": "https://fr.wiktionary.org/w/index.php?oldid=40087846"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_ᰣᰦᰛᰧᰵᰶ",
+      "subject_role": "언어",
+      "attestation": [
+        "ᰣᰦᰛᰧᰵᰶ",
+        "wikt-native/Lepcha"
+      ],
+      "sources": {
+        "wikt-native/Lepcha/ᰣᰦᰛᰧᰵᰶ": {
+          "url": "https://en.wiktionary.org/wiki/%E1%B0%A3%E1%B0%A6%E1%B0%9B%E1%B0%A7%E1%B0%B5%E1%B0%B6#Lepcha",
+          "language": "lep"
+        }
+      }
+    }
   }
 }

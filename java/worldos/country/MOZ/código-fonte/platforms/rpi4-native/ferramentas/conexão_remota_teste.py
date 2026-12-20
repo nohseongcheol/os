@@ -36,33 +36,33 @@ def iniciar():
     LOG_linha = bytearray()
     Processo_VALOR = None
     try:
-        with tempfile.TemporaryDirectory(prefix='jkoros-remote-') as 임시, ponte_3de4fe3a(porta_de_arquivo,
+        with tempfile.TemporaryDirectory(prefix='jkoros-remote-') as valorTemporário, ponte_3de4fe3a(porta_de_arquivo,
                 ['tcp:{}:22'.format(shell_porta), 'tcp:{}:5900'.format(tela_porta)], ID_do_host='127.0.0.5') as ponte_VALOR:
-            실행인수 = comando()
-            실행인수[실행인수.index('-kernel') + 1] = str(argumentos.kernel.resolve())
-            Processo_VALOR = subprocess.Popen(실행인수 + ['-display','none','-monitor','none','-serial','stdio'] + ponte_VALOR.전달인수(),
+            ArgumentosDeExecução = comando()
+            ArgumentosDeExecução[ArgumentosDeExecução.index('-kernel') + 1] = str(argumentos.kernel.resolve())
+            Processo_VALOR = subprocess.Popen(ArgumentosDeExecução + ['-display','none','-monitor','none','-serial','stdio'] + ponte_VALOR.argumentoEncaminhado(),
                     stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
-            def 수집():
+            def recolherValores():
                 while True:
                     dados = Processo_VALOR.stdout.read(4096)
                     if not dados: break
                     LOG_linha.extend(dados)
-            thread_VALOR = threading.Thread(target=수집, daemon=True)
+            thread_VALOR = threading.Thread(target=recolherValores, daemon=True)
             thread_VALOR.start()
-            def estado_de_espera(Word_SMS, 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
-                while Word_SMS not in LOG_linha[처음:]:
-                    if time.monotonic()>끝 or Processo_VALOR.poll() is not None:
-                        raise AssertionError('Missing '+repr(Word_SMS)+'\n'+LOG_linha[처음:].decode('utf-8','replace'))
+            def estado_de_espera(Word_SMS, elementoInicial=0, valorLimite=60):
+                extremoFinal = time.monotonic() + valorLimite
+                while Word_SMS not in LOG_linha[elementoInicial:]:
+                    if time.monotonic()>extremoFinal or Processo_VALOR.poll() is not None:
+                        raise AssertionError('Missing '+repr(Word_SMS)+'\n'+LOG_linha[elementoInicial:].decode('utf-8','replace'))
                     time.sleep(.02)
             estado_de_espera(b'jkoros-native> ')
-            auxiliar_VALOR = Path(임시)/'askpass'
+            auxiliar_VALOR = Path(valorTemporário)/'askpass'
             auxiliar_VALOR.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             auxiliar_VALOR.chmod(0o700)
             ambiente = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(auxiliar_VALOR), SSH_ASKPASS_REQUIRE='force')
             def SSH(senha_VALOR, instrução_VALOR_4c26ea1b, Acrescentar_entrada=()):
                 ambiente['JKOROS_TEST_PASSWORD']=senha_VALOR
-                argumentos=['ssh','-v']+list(Acrescentar_entrada)+['-p',str(shell_porta),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
+                argumentos=['ssh','-v']+list(Acrescentar_entrada)+['-p',str(shell_porta),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(valorTemporário)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',instrução_VALOR_4c26ea1b]
                 resultado=subprocess.run(argumentos,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
@@ -96,9 +96,9 @@ def iniciar():
             assert resultado.stderr.count(b'SSH2_MSG_NEWKEYS received')>=2, resultado.stderr
             relatar_VALOR['checks'].append('OpenSSH rekey during native command output')
             time.sleep(.3)
-            대화인수=['ssh','-tt','-p',str(shell_porta),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
+            argumentosInterativos=['ssh','-tt','-p',str(shell_porta),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(valorTemporário)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            interativo_sessão=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=ambiente,start_new_session=True,bufsize=0)
+            interativo_sessão=subprocess.Popen(argumentosInterativos,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=ambiente,start_new_session=True,bufsize=0)
             transcrição=bytearray();seleção_VALOR=selectors.DefaultSelector();seleção_VALOR.register(interativo_sessão.stdout,selectors.EVENT_READ)
             def leitura_interativo(mostrar_VALOR):
                 data_limite_VALOR=time.monotonic()+30
@@ -110,14 +110,14 @@ def iniciar():
             try:
                 leitura_interativo(b'shared native console')
                 interativo_sessão.stdin.write(b'echo SSH_INTERACTIVE_PASS\r');interativo_sessão.stdin.flush();leitura_interativo(b'\r\nSSH_INTERACTIVE_PASS\r\n')
-                interativo_sessão.stdin.write(b'\x04');interativo_sessão.stdin.flush();나머지,erro=interativo_sessão.communicate(timeout=15)
+                interativo_sessão.stdin.write(b'\x04');interativo_sessão.stdin.flush();valorDoResto,erro=interativo_sessão.communicate(timeout=15)
                 assert interativo_sessão.returncode==0 and b'PTY allocation request failed' not in erro,(interativo_sessão.returncode,erro)
-                (saídaTexto/'ssh-interactive.txt').write_bytes(transcrição+나머지)
+                (saídaTexto/'ssh-interactive.txt').write_bytes(transcrição+valorDoResto)
             finally:
                 seleção_VALOR.close()
                 if interativo_sessão.poll() is None:interativo_sessão.kill();interativo_sessão.wait()
             relatar_VALOR['checks'].append('SSH interactive terminal request, command, Ctrl-D disconnect')
-            def 정확히(Ligar, número):
+            def valorExato(Ligar, número):
                 dados=bytearray()
                 while len(dados)<número:
                     parte_VALOR=Ligar.recv(número-len(dados))
@@ -126,49 +126,49 @@ def iniciar():
                 return bytes(dados)
             def tela_autenticação(senha_VALOR):
                 Ligar=socket.create_connection(('127.0.0.5',tela_porta),10);Ligar.settimeout(30)
-                assert 정확히(Ligar,12)==b'RFB 003.008\n'
-                Ligar.sendall(b'RFB 003.008\n');assert 정확히(Ligar,2)==b'\x01\x02'
-                Ligar.sendall(b'\x02');desafio_VALOR=정확히(Ligar,16)
+                assert valorExato(Ligar,12)==b'RFB 003.008\n'
+                Ligar.sendall(b'RFB 003.008\n');assert valorExato(Ligar,2)==b'\x01\x02'
+                Ligar.sendall(b'\x02');desafio_VALOR=valorExato(Ligar,16)
                 entrada_senha=senha_VALOR.encode('ascii')[:8].ljust(8, b'\0')
                 Chave_material=bytes(int('{:08b}'.format(número)[::-1],2) for número in entrada_senha)
                 Ligar.sendall(DES.new(Chave_material,DES.MODE_ECB).encrypt(desafio_VALOR))
-                Estado_VALOR=struct.unpack('!I',정확히(Ligar,4))[0]
+                Estado_VALOR=struct.unpack('!I',valorExato(Ligar,4))[0]
                 return Ligar,Estado_VALOR
             inválido_senha='!' if not Definições['vnc_password'].startswith('!') else '?'
             Ligar,Estado_VALOR=tela_autenticação(inválido_senha);assert Estado_VALOR==1;Ligar.close();time.sleep(.6)
             relatar_VALOR['checks'].append('VNC incorrect password rejected')
             Ligar,Estado_VALOR=tela_autenticação(Definições['vnc_password']);assert Estado_VALOR==0
             with Ligar:
-                Ligar.sendall(b'\x01');estado_inicial=정확히(Ligar,24);너비,altura_VALOR=struct.unpack('!HH',estado_inicial[:4]);Nome=정확히(Ligar,struct.unpack('!I',estado_inicial[20:24])[0])
-                assert (너비,altura_VALOR)==(640,480) and b'jkoros native'==Nome
+                Ligar.sendall(b'\x01');estado_inicial=valorExato(Ligar,24);valorDaLargura,altura_VALOR=struct.unpack('!HH',estado_inicial[:4]);Nome=valorExato(Ligar,struct.unpack('!I',estado_inicial[20:24])[0])
+                assert (valorDaLargura,altura_VALOR)==(640,480) and b'jkoros native'==Nome
                 def tela(incremento_etapa=0):
-                    Ligar.sendall(struct.pack('!BBHHHH',3,incremento_etapa,0,0,너비,altura_VALOR));HEAD_VALOR=정확히(Ligar,4);número=struct.unpack('!H',HEAD_VALOR[2:])[0];total_VALOR=0
-                    desenho_VALOR=bytearray(너비*altura_VALOR*4)
+                    Ligar.sendall(struct.pack('!BBHHHH',3,incremento_etapa,0,0,valorDaLargura,altura_VALOR));HEAD_VALOR=valorExato(Ligar,4);número=struct.unpack('!H',HEAD_VALOR[2:])[0];total_VALOR=0
+                    desenho_VALOR=bytearray(valorDaLargura*altura_VALOR*4)
                     for _ in range(número):
-                        coordenada_X,Y_coordenada,영역너비,região_altura,método_MODO=struct.unpack('!HHHHi',정확히(Ligar,12));assert método_MODO==0 and coordenada_X+영역너비<=너비 and Y_coordenada+região_altura<=altura_VALOR
-                        pixel=정확히(Ligar,영역너비*região_altura*4);total_VALOR+=len(pixel)
-                        for linha_de_entrada in range(região_altura):desenho_VALOR[((Y_coordenada+linha_de_entrada)*너비+coordenada_X)*4:((Y_coordenada+linha_de_entrada)*너비+coordenada_X+영역너비)*4]=pixel[linha_de_entrada*영역너비*4:(linha_de_entrada+1)*영역너비*4]
+                        coordenada_X,Y_coordenada,larguraDaRegião,região_altura,método_MODO=struct.unpack('!HHHHi',valorExato(Ligar,12));assert método_MODO==0 and coordenada_X+larguraDaRegião<=valorDaLargura and Y_coordenada+região_altura<=altura_VALOR
+                        pixel=valorExato(Ligar,larguraDaRegião*região_altura*4);total_VALOR+=len(pixel)
+                        for linha_de_entrada in range(região_altura):desenho_VALOR[((Y_coordenada+linha_de_entrada)*valorDaLargura+coordenada_X)*4:((Y_coordenada+linha_de_entrada)*valorDaLargura+coordenada_X+larguraDaRegião)*4]=pixel[linha_de_entrada*larguraDaRegião*4:(linha_de_entrada+1)*larguraDaRegião*4]
                     if not incremento_etapa:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,altura_VALOR),bytes(desenho_VALOR),'raw','BGRX').save(str(saídaTexto/'native-vnc.png'))
+                        Image.frombytes('RGB',(valorDaLargura,altura_VALOR),bytes(desenho_VALOR),'raw','BGRX').save(str(saídaTexto/'native-vnc.png'))
                     return número,total_VALOR
-                número,total_VALOR=tela();assert número>0 and total_VALOR==너비*altura_VALOR*4
+                número,total_VALOR=tela();assert número>0 and total_VALOR==valorDaLargura*altura_VALOR*4
                 relatar_VALOR['checks'].append('Native framebuffer RFB full update {} bytes'.format(total_VALOR))
-                número,total_VALOR=tela(1);assert total_VALOR<너비*altura_VALOR*4
+                número,total_VALOR=tela(1);assert total_VALOR<valorDaLargura*altura_VALOR*4
                 relatar_VALOR['checks'].append('RFB incremental update')
-                처음=len(LOG_linha)
+                elementoInicial=len(LOG_linha)
                 for caractere_VALOR in 'echo VNC_NATIVE_PASS\r':
                     símbolo=0xff0d if caractere_VALOR=='\r' else ord(caractere_VALOR)
                     Ligar.sendall(struct.pack('!BBHI',4,1,0,símbolo));Ligar.sendall(struct.pack('!BBHI',4,0,0,símbolo))
-                estado_de_espera(b'VNC_NATIVE_PASS',처음)
+                estado_de_espera(b'VNC_NATIVE_PASS',elementoInicial)
                 relatar_VALOR['checks'].append('Authenticated VNC keyboard executes guest shell command')
-                def Chave_traço(símbolo,누름=1):Ligar.sendall(struct.pack('!BBHI',4,누름,0,símbolo))
-                처음=len(LOG_linha)
+                def Chave_traço(símbolo,pressãoDaTecla=1):Ligar.sendall(struct.pack('!BBHI',4,pressãoDaTecla,0,símbolo))
+                elementoInicial=len(LOG_linha)
                 for caractere_VALOR in 'echo ':Chave_traço(ord(caractere_VALOR))
                 Chave_traço(0xffc6)
                 for caractere_VALOR in 'gksrmf':Chave_traço(ord(caractere_VALOR))
                 Chave_traço(0xffc6);Chave_traço(0xff0d)
-                estado_de_espera('\r\n한글\r\n'.encode(),처음)
+                estado_de_espera('\r\n한글\r\n'.encode(),elementoInicial)
                 relatar_VALOR['checks'].append('Native VNC F9 two-set Hangul composition')
                 Ligar.sendall(struct.pack('!BBHH',5,0,120,100))
                 relatar_VALOR['checks'].append('VNC pointer input accepted')

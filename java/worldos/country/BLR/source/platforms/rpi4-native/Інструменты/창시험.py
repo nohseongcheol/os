@@ -34,7 +34,7 @@ def Выканаць():
             기다리기(b'jkoros-native> ',0)
             абалонка('terminal');маркер_падзея(.3)
             абалонка('mkdir first; cd first; export NAME=one')
-            адправіць('vi 첫째.py\n'.encode(),b'NORMAL')
+            адправіць('vi першы.py\n'.encode(),b'NORMAL')
             адправіць('i값 = 21\nprint(значэнне * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             скончыць_Зрух=time.monotonic()+3
@@ -42,22 +42,22 @@ def Выканаць():
             адправіць(ярлык_значэнне(1),b'TERMINAL FOCUS 2');маркер_падзея(.2)
             assert b'/\r\n' in абалонка('pwd')
             абалонка('export NAME=two')
-            адправіць('vi 둘째.txt\n'.encode(),b'NORMAL')
+            адправіць('vi другі.txt\n'.encode(),b'NORMAL')
             адправіць('i두 번째 акно\n'.encode(),b'INSERT')
             адправіць(націснуць_кнопка(180,12),b'TERMINAL FOCUS 1');маркер_падзея(.2)
             каманда_рэжым();адправіць(b':wq\r')
             assert b'one:/first' in абалонка('echo "$NAME:$PWD"')
-            assert 'значэнне = 21\r\nprint(значэнне * 2)'.encode() in абалонка('cat 첫째.py')
-            결과=абалонка('python 첫째.py');assert b'42\r\n' in 결과,결과
+            assert 'значэнне = 21\r\nprint(значэнне * 2)'.encode() in абалонка('cat першы.py')
+            рэзультат=абалонка('python першы.py');assert b'42\r\n' in рэзультат,рэзультат
             # Close the first shell with its actual title-bar X; second editor resumes.
             адправіць(націснуць_кнопка(560,63),b'TERMINAL FOCUS 2');маркер_падзея(.2)
             каманда_рэжым();адправіць(b':wq\r')
             assert b'two:/' in абалонка('echo "$NAME:$PWD"')
-            assert '두 번째 акно'.encode() in абалонка('cat 둘째.txt')
+            assert '두 번째 акно'.encode() in абалонка('cat другі.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            адправіць('vi 둘째.txt\n'.encode(),b'NORMAL');адправіць(b'xu',b'NORMAL')
+            адправіць('vi другі.txt\n'.encode(),b'NORMAL');адправіць(b'xu',b'NORMAL')
             адправіць(b'iX',b'INSERT');каманда_рэжым();адправіць(b':q\r',b'Unsaved')
-            адправіць(b':q!\r');assert '두 번째 акно'.encode() in абалонка('cat 둘째.txt')
+            адправіць(b':q!\r');assert '두 번째 акно'.encode() in абалонка('cat другі.txt')
             адправіць(ярлык_значэнне(1),b'TERMINAL FOCUS 1');маркер_падзея(.2)
             адправіць(ярлык_значэнне(1),b'TERMINAL FOCUS 3');маркер_падзея(.2)
             адправіць(ярлык_значэнне(1),b'TERMINAL FOCUS 4');маркер_падзея(.2)

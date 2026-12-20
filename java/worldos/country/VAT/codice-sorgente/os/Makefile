@@ -3,8 +3,8 @@ QEMU ?= qemu-system-i386
 AS ?= as
 LD ?= ld
 SOURCES := $(sort $(wildcard codiceSorgente/*.java))
-COMPILER := ../compiler/미리번역.sh
-COMPILER_SOURCES := $(wildcard ../compiler/자바도구/*)
+COMPILER := ../compiler/compilaInAnticipo.sh
+COMPILER_SOURCES := $(wildcard ../compiler/StrumentiJava/*)
 IP_CONFIG_TOOL := ../platforms/rpi4-native/tools/ip_config.py
 NET_ARGS ?= -netdev user,id=net0,$(shell $(PYTHON) $(IP_CONFIG_TOOL) --root .. --qemu) -device rtl8139,netdev=net0
 JAVA_FILES ?=
@@ -29,8 +29,8 @@ build/java.o: $(SOURCES) $(COMPILER) $(COMPILER_SOURCES) ../compiler/CLR_Support
 build/boot.o: avvio_macchina/punto_di_ingresso_VALORE.s | build
 	$(AS) --32 -o $@ $<
 
-build/java-files.bin: FORCE strumenti/자바파일묶기.py | build
-	$(PYTHON) strumenti/자바파일묶기.py -o $@ $(JAVA_FILES)
+build/java-files.bin: FORCE strumenti/raggruppaFileJava.py | build
+	$(PYTHON) strumenti/raggruppaFileJava.py -o $@ $(JAVA_FILES)
 
 build/user.o: avvio_macchina/spazio_utente.s build/java-files.bin | build
 	$(AS) --32 -o $@ $<
@@ -49,7 +49,7 @@ build/posix-ready: FORCE
 	cp -u ../posix-kor/build/File_ABI_test.elf build/apps/posixcheck.elf
 	cp -u ../posix-kor/build/datagramma_test.elf build/apps/posixudp.elf
 	cp -u ../posix-kor/build/STDIN_test.elf build/apps/posixinput.elf
-	cp -u ../posix-kor/build/파일보존시험.elf build/apps/posixstore.elf
+	cp -u ../posix-kor/build/VerificaPersistenzaFile.elf build/apps/posixstore.elf
 
 $(POSIX_OBJECTS): build/posix-ready
 	@test -f $@
@@ -95,23 +95,23 @@ vbox-status:
 test: build/kernel.iso
 	$(MAKE) -C ../posix-kor test-tools
 	$(PYTHON) prove/pacchetto_test.py
-	$(PYTHON) prove/부팅시험.py
+	$(PYTHON) prove/verificaAvvio.py
 	$(PYTHON) prove/test_Usenet.py
-	$(PYTHON) prove/자바시험.py
-	$(PYTHON) prove/자바파일시험.py
+	$(PYTHON) prove/verificaJava.py
+	$(PYTHON) prove/VerificaFileJava.py
 	$(PYTHON) prove/caso_test.py
-	$(PYTHON) prove/보존시험.py
+	$(PYTHON) prove/VerificaPersistenza.py
 
 .PHONY: test-posix
 test-posix: build/kernel.iso
 	$(MAKE) -C ../posix-kor test-tools
 	$(PYTHON) prove/caso_test.py
-	$(PYTHON) prove/보존시험.py
-	$(PYTHON) prove/자바파일시험.py
+	$(PYTHON) prove/VerificaPersistenza.py
+	$(PYTHON) prove/VerificaFileJava.py
 
 test-java: build/kernel.iso
-	$(PYTHON) prove/자바시험.py
-	$(PYTHON) prove/자바파일시험.py
+	$(PYTHON) prove/verificaJava.py
+	$(PYTHON) prove/VerificaFileJava.py
 
 test-network: build/kernel.iso
 	$(PYTHON) prove/test_Usenet.py

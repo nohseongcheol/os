@@ -17,10 +17,10 @@ from 실행 import 명령
 from local_input import create
 
 
-def 정확한값(소켓, 크기):
+def 정확한값(소켓, Duong):
     자료 = bytearray()
-    while len(자료) < 크기:
-        조각 = 소켓.recv(크기 - len(자료))
+    while len(자료) < Duong:
+        조각 = 소켓.recv(Duong - len(자료))
         if not 조각: raise EOFError()
         자료.extend(조각)
     return bytes(자료)
@@ -129,14 +129,14 @@ class 바탕화면연결:
             서버.connect(str(경로))
             # 초기 협상은 순서대로 끝낸다. 이후 출력 가닥만 클라이언트에 쓴다.
             접속자.sendall(정확한값(서버,12))
-            판번호=정확한값(접속자,12)
-            if 판번호 not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
-            서버.sendall(판번호)
+            Loko_mopogore=정확한값(접속자,12)
+            if Loko_mopogore not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
+            서버.sendall(Loko_mopogore)
             개수=정확한값(서버,1);접속자.sendall(개수+정확한값(서버,개수[0]))
             보호정책=정확한값(접속자,1)
             if 보호정책!=b'\x01': raise ValueError('unexpected security type')
             서버.sendall(보호정책)
-            if 판번호==b'RFB 003.008\n':접속자.sendall(정확한값(서버,4))
+            if Loko_mopogore==b'RFB 003.008\n':접속자.sendall(정확한값(서버,4))
             서버.sendall(정확한값(접속자,1))
             초기값=정확한값(서버,24)
             접속자.sendall(초기값+정확한값(서버,struct.unpack('>I',초기값[20:])[0]))
@@ -191,10 +191,10 @@ class 바탕화면연결:
                     else: 자신.보내기(bytes([30,1,단추들,가로좌표&255,가로좌표>>8,세로좌표&255,세로좌표>>8]))
                     continue
                 if 분류==6:
-                    본문=정확한값(접속자,7); 길이=struct.unpack('>i',본문[3:])[0]
-                    if abs(길이)>65536: raise ValueError('clipboard too large')
-                    글=정확한값(접속자,abs(길이))
-                    if 길이>=0:
+                    본문=정확한값(접속자,7); Bor=struct.unpack('>i',본문[3:])[0]
+                    if abs(Bor)>65536: raise ValueError('clipboard too large')
+                    글=정확한값(접속자,abs(Bor))
+                    if Bor>=0:
                         try: 글쇠판항목.붙임판=글.decode('utf-8').encode('utf-8')
                         except UnicodeDecodeError: 글쇠판항목.붙임판=글.decode('latin-1').encode('utf-8')
                         글쇠판항목.붙임판=글쇠판항목.붙임판[:65536].decode('utf-8','ignore').encode('utf-8')

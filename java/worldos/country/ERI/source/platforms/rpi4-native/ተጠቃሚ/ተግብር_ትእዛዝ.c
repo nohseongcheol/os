@@ -11,3 +11,5 @@ int ተጠቃሚ_ጀምር(int 전달값) {
 }
 void *memset(void *자료위치, int ዋጋ, size_t 항목수) { unsigned char *መዓልቦ_ሓበሬታ = 자료위치; while (항목수--) *መዓልቦ_ሓበሬታ++ = ዋጋ; return 자료위치; }
 void *memcpy(void *መዓልቦ_ሓበሬታ, const void *ሕብረ_ቁምፊ_ሓበሬታ, size_t 항목수) { unsigned char *첫째값 = መዓልቦ_ሓበሬታ; const unsigned char *둘째값 = ሕብረ_ቁምፊ_ሓበሬታ; while (항목수--) *첫째값++ = *둘째값++; return መዓልቦ_ሓበሬታ; }
+
+extern __typeof__(ተጠቃሚ_ጀምር) user_start __attribute__((alias("ተጠቃሚ_ጀምር")));

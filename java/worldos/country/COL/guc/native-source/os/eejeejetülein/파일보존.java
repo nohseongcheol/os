@@ -16,14 +16,14 @@ public final class 파일보존 {
     static boolean cheeke_taapüla() {
         for (int anaajaalaa = 0; anaajaalaa < 8; anaajaalaa++) {
             int akaliaa_ajutuu = 0;
-            for (int 칸 = 0; 칸 < 64; 칸++) 주기억파일체계.이름[칸] = anaajaalaa_taapüla[anaajaalaa * 72 + 칸];
-            while (akaliaa_ajutuu < 64 && 주기억파일체계.이름[akaliaa_ajutuu] != 0) akaliaa_ajutuu++;
+            for (int 칸 = 0; 칸 < 64; 칸++) 주기억파일체계.anülia[칸] = anaajaalaa_taapüla[anaajaalaa * 72 + 칸];
+            while (akaliaa_ajutuu < 64 && 주기억파일체계.anülia[akaliaa_ajutuu] != 0) akaliaa_ajutuu++;
             if (akaliaa_ajutuu == 0) continue;
-            if (!주기억파일체계.이름검사(주기억파일체계.이름, akaliaa_ajutuu)
+            if (!주기억파일체계.이름검사(주기억파일체계.anülia, akaliaa_ajutuu)
                 || taapüla_waneepiasü(anaajaalaa * 72 + 64) < 0 || taapüla_waneepiasü(anaajaalaa * 72 + 64) > 16384) return false;
             for (int 앞 = 0; 앞 < anaajaalaa; 앞++) {
                 boolean 같음 = anaajaalaa_taapüla[앞 * 72 + akaliaa_ajutuu] == 0;
-                for (int 칸 = 0; 칸 < akaliaa_ajutuu; 칸++) if (anaajaalaa_taapüla[앞 * 72 + 칸] != 주기억파일체계.이름[칸]) 같음 = false;
+                for (int 칸 = 0; 칸 < akaliaa_ajutuu; 칸++) if (anaajaalaa_taapüla[앞 * 72 + 칸] != 주기억파일체계.anülia[칸]) 같음 = false;
                 if (같음) return false;
             }
         }

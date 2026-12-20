@@ -36,7 +36,7 @@ extern int kaiwhakamahi_tāuru(uintptr_t tāurunga_ira, uintptr_t Huinga_Rokirok
 extern void 사용자복귀(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t pūtake_ADDRESS[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t pokapū[4][512] __attribute__((aligned(4096)));
 static uint64_t whārangi_Rārangi[kaiwhakamahi_whārangi_COUNT] __attribute__((aligned(4096)));
 static uint8_t whakaaetanga_Rārangi[kaiwhakamahi_whārangi_COUNT];
 static int hohe, kōnae_Rārangi[16], 리눅스규약;
@@ -107,16 +107,16 @@ static void Start_KUA_PAU_TE_WĀ(void) {
 }
 void 사용자체계준비(void) {
     for (unsigned raraunga_aukati = 0; raraunga_aukati < 4; raraunga_aukati++) {
-        pūtake_ADDRESS[raraunga_aukati] = (uintptr_t)가운데[raraunga_aukati] | 3;
+        pūtake_ADDRESS[raraunga_aukati] = (uintptr_t)pokapū[raraunga_aukati] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t ADDRESS = ((uintptr_t)raraunga_aukati << 30) | ((uintptr_t)순번 << 21);
-            가운데[raraunga_aukati][순번] = ADDRESS | 1 | 접근표시 | 사용자실행금지;
-            if (ADDRESS >= 0xfc000000ul) 가운데[raraunga_aukati][순번] |= 권한실행금지; // Device-nGnRnE
-            else 가운데[raraunga_aukati][순번] |= 보통기억; // Normal, non-cacheable
+            pokapū[raraunga_aukati][순번] = ADDRESS | 1 | 접근표시 | 사용자실행금지;
+            if (ADDRESS >= 0xfc000000ul) pokapū[raraunga_aukati][순번] |= 권한실행금지; // Device-nGnRnE
+            else pokapū[raraunga_aukati][순번] |= 보통기억; // Normal, non-cacheable
         }
     }
     for (unsigned SECOND_uara = 0; SECOND_uara < kaiwhakamahi_whārangi_COUNT / 512; SECOND_uara++)
-        가운데[0][(kaiwhakamahi_BASE >> 21) + SECOND_uara] = (uintptr_t)(whārangi_Rārangi + SECOND_uara * 512) | 3;
+        pokapū[0][(kaiwhakamahi_BASE >> 21) + SECOND_uara] = (uintptr_t)(whārangi_Rārangi + SECOND_uara * 512) | 3;
     for (unsigned 순번 = 0; 순번 < kaiwhakamahi_whārangi_COUNT; 순번++) whārangi_Rārangi[순번] = (kaiwhakamahi_BASE + 순번 * rahinga_whārangi) | kākano_whārangi;
     uint64_t Pūmahara_huanga_rēhita = 0x4400, ADDRESS_Whakawhiti_Reo_mana = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -261,7 +261,7 @@ static intptr_t 자체체계호출(kaiwhakamahi_tāpare *kōnae_tāurunga) {
     int kōnae_raweke, mēhua;
     switch (kōnae_tāurunga->rēhita_raraunga[8]) {
     case 0: return 1; // 자체 ABI 버전
-    case 1: // write: atatohu 전체를 검사한 Hoki_uara 출력/Kōnae huri_uara
+    case 1: // write: atatohu 전체를 검사한 Hoki_uara huaputa/Kōnae huri_uara
         if (waehere_pūāhua > 65536) return -22;
         if (!사용자범위(SECOND_uara, waehere_pūāhua, 0)) return -14;
         if (첫째값 == 1 || 첫째값 == 2) {
@@ -384,7 +384,7 @@ static intptr_t 자체체계호출(kaiwhakamahi_tāpare *kōnae_tāurunga) {
     case 21:
         if(waehere_pūāhua>127)return -22;if(!사용자범위(SECOND_uara,waehere_pūāhua*sizeof(uint32_t),0))return -14;
         return 화면글(kaipupuri_ahanoa,첫째값,(const uint32_t *)SECOND_uara,waehere_pūāhua);
-    case 22: // 화면 rahi uiui_uara: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // mata rahi uiui_uara: 0=너비, 1=tiketike. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(kaiwhakamahi_tāpare *kōnae_tāurunga) {
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(kaiwhakamahi_tāpare *kōnae_tāurunga) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(kōnae_tāurunga) : 자체체계호출(kōnae_tāurunga);
 }
 static void 커널돌아가기(kaiwhakamahi_tāpare *kōnae_tāurunga, int mēhua) {
@@ -581,3 +581,14 @@ uintptr_t papa_kaiwhakamahi_whakamana(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].raraunga, 잘못된실행항목들[순번].rahi) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(papa_kaiwhakamahi_kōnae) board_user_file __attribute__((alias("papa_kaiwhakamahi_kōnae")));
+extern __typeof__(papa_kaiwhakamahi_whakahaere) board_user_run __attribute__((alias("papa_kaiwhakamahi_whakahaere")));
+extern __typeof__(papa_kaiwhakamahi_whakamana) board_user_validate __attribute__((alias("papa_kaiwhakamahi_whakamana")));
+extern __typeof__(papa_mana_kaiwhakamahi) board_user_control __attribute__((alias("papa_mana_kaiwhakamahi")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자예외) user_exception __attribute__((alias("사용자예외")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

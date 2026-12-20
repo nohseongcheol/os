@@ -18,3 +18,14 @@ void javaAusgabe(maschineMaschinenwort datenPosition,int numerischWert,int zeile
 }
 maschineMaschinenwort javaDateischreiben(maschineMaschinenwort pfad,maschineMaschinenwort Wert){const char*zeichenketteDaten=(const char*)Wert;unsigned elementeintragAnzahl=Länge(zeichenketteDaten);int dateiKennwert=dateiÖffnen((const char*)pfad,ausschließlichWertSchreiben|ErstellenFallsFehlend|KürzenInhalt,0600);if(dateiKennwert<0)javaFehlprobe();int zurückgegebenWert=dateiDatenSchreiben(dateiKennwert,zeichenketteDaten,elementeintragAnzahl);dateiSchließen(dateiKennwert);if(zurückgegebenWert!=(int)elementeintragAnzahl)javaFehlprobe();return 0;}
 maschineMaschinenwort javaDateilesen(maschineMaschinenwort pfad){int dateiKennwert=dateiÖffnen((const char*)pfad,ausschließlichWertLesen,0);if(dateiKennwert<0)javaFehlprobe();int elementeintragAnzahl=dateiGröße(dateiKennwert);if(elementeintragAnzahl<0||elementeintragAnzahl>16384||(unsigned)(elementeintragAnzahl+8)/8>8192-benutztKapazität)javaFehlprobe();char*datenPosition=(char*)(speicherhaldeSpeichergerät+benutztKapazität);benutztKapazität+=(elementeintragAnzahl+8)/8;int zurückgegebenWert=dateiDatenLesen(dateiKennwert,datenPosition,elementeintragAnzahl);dateiSchließen(dateiKennwert);if(zurückgegebenWert!=elementeintragAnzahl)javaFehlprobe();datenPosition[elementeintragAnzahl]=0;return (maschineMaschinenwort)datenPosition;}
+
+extern __typeof__(javaAusgabe) jprint __attribute__((alias("javaAusgabe")));
+extern __typeof__(javaDateilesen) jfread __attribute__((alias("javaDateilesen")));
+extern __typeof__(javaDateischreiben) jfwrite __attribute__((alias("javaDateischreiben")));
+extern __typeof__(javaDivision) jdivide __attribute__((alias("javaDivision")));
+extern __typeof__(javaEntstapelnWert) jpop __attribute__((alias("javaEntstapelnWert")));
+extern __typeof__(javaFehlprobe) jfail __attribute__((alias("javaFehlprobe")));
+extern __typeof__(javaFeld) jarray __attribute__((alias("javaFeld")));
+extern __typeof__(javaIndex) jindex __attribute__((alias("javaIndex")));
+extern __typeof__(javaLänge) jlength __attribute__((alias("javaLänge")));
+extern __typeof__(javaStapeln) jpush __attribute__((alias("javaStapeln")));

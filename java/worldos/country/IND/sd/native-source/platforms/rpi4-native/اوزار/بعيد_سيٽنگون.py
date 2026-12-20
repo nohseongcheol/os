@@ -47,7 +47,7 @@ def تياري_ڪريو(기준=기준):
     # The native DES code must always receive exactly eight bytes, even for "".
     화면열쇠 = 화면암호[:8].ljust(8, b'\0')
     def ترتيب_قدر_ed437109(نالو, قدر):
-        return 'static const unsigned char '+نالو+'[] = {'+','.join(str(수) for 수 in قدر)+'};\n'
+        return 'static const unsigned char '+نالو+'[] = {'+','.join(str(عَدَدُ) for عَدَدُ in قدر)+'};\n'
     머리 = ترتيب_قدر_ed437109('آلو_ڪليد', ڪليد_قدر.read_bytes())
     머리 += ترتيب_قدر_ed437109('셸암호요약', hashlib.sha256(شيل_پاس_ورڊ).digest())
     머리 += ترتيب_قدر_ed437109('화면암호', 화면열쇠)

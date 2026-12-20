@@ -38,5 +38,179 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "How_you_like_am",
+      "이름": "Nem",
+      "도구": "Tins_wey_you_go_yuz_wok",
+      "취소": "Kansu_am",
+      "값": "Valu",
+      "글쇠판": "Kíbọd",
+      "둘": "tu",
+      "비트": "bit",
+      "암호": "Paswod",
+      "파일명": "File_nem",
+      "하나": "wọ́n",
+      "나누기": "Divaid",
+      "나라": "kontri",
+      "더하기": "Plọs",
+      "빼기": "Maínọs",
+      "초": "Sẹ́kọn",
+      "폴더": "Faíl_Fólda",
+      "계속": "Kontinu",
+      "성공": "Sukses",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Valu",
+      "mw/redirect-value"
+    ],
+    "계속": [
+      "Kontinu",
+      "commonvoice/pcm/pages/contribute/common.ftl#continue"
+    ],
+    "글쇠판": [
+      "Kíbọd",
+      "cldr/keyboard"
+    ],
+    "나누기": [
+      "Divaid",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "kontri",
+      "wikt-native/Nigerian Pidgin",
+      {
+        "entry_language": "Nigerian Pidgin",
+        "form": "country",
+        "language": "en",
+        "relation": "inherited"
+      }
+    ],
+    "더하기": [
+      "Plọs",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "Tins wey you go yuz wok",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "tu",
+      "wikt/two",
+      {
+        "entry_language": "Nigerian Pidgin",
+        "form": "two",
+        "language": "en",
+        "relation": "derived"
+      }
+    ],
+    "비트": [
+      "bit",
+      "cldr/digital-bit"
+    ],
+    "빼기": [
+      "Maínọs",
+      "cldr/annotation-➖"
+    ],
+    "성공": [
+      "Sukses",
+      "commonvoice/pcm/pages/contribute/common.ftl#success"
+    ],
+    "암호": [
+      "Paswod",
+      "mw/userlogin-yourpassword"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "초": [
+      "Sẹ́kọn",
+      "cldr/date-field-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "File nem",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "폴더": [
+      "Faíl Fólda",
+      "cldr/annotation-📁"
+    ],
+    "하나": [
+      "wọ́n",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/pcm/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/pcm/pages/contribute/common.ftl"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/Nigerian Pidgin/kontri": {
+      "url": "https://en.wiktionary.org/wiki/kontri#Nigerian_Pidgin",
+      "language": "pcm"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "commonvoice/pcm/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/pcm/pages/contribute/common.ftl"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
   }
 }

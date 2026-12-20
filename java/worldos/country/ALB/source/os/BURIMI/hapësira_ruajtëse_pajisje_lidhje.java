@@ -7,8 +7,8 @@ public final class hapësira_ruajtëse_pajisje_lidhje {
         for (int INDEX = 0; INDEX < 4; INDEX++) pajisje_VALUE.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int Ekzekuto = pajisje_VALUE.밀리초();
-        while (pajisje_VALUE.밀리초() - Ekzekuto < 500) {
+        int Ekzekuto = pajisje_VALUE.milisekondë();
+        while (pajisje_VALUE.milisekondë() - Ekzekuto < 500) {
             int status_VALUE = pajisje_VALUE.입출력바이트읽기(0x1f7);
             if (status_VALUE == 0 || status_VALUE == 255) return -19;
             if ((status_VALUE & 128) == 0) {

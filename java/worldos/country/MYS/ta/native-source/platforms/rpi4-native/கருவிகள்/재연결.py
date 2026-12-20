@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배포 묶음에서 libassh/TinyCC를 교체하고 자체 커널을 다시 연결한다."""
+"""விநியோகம் 묶음에서 libassh/TinyCC를 교체하고 자체 커널을 다시 연결한다."""
 import argparse
 import hashlib
 import json
@@ -19,7 +19,7 @@ def இயக்கு_கட்டளை(சொல்_உரை):
 def செயல்படுத்துக():
     பார்சர்_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     பார்சர்_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 சரிபார்')
-    பார்சர்_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
+    பார்சர்_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 மாற்றியமை·컴파일한 libassh.a 사용')
     பார்சர்_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     பார்சர்_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     செயலுருபுகள் = பார்சர்_48ee4b1b.parse_args()
@@ -50,15 +50,15 @@ def செயல்படுத்துக():
     if செயலுருபுகள்.tinycc:
         if not செயலுருபுகள்.sdk:
             பார்சர்_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = செயலுருபுகள்.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        ஆக்கம் = செயலுருபுகள்.sdk.resolve()
+        산술 = sorted((ஆக்கம் / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (ஆக்கம் / 'usr/include/stdio.h').is_file():
             பார்சர்_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [தேர்வு_மதிப்பு for தேர்வு_மதிப்பு in அமைப்புகள் if தேர்வு_மதிப்பு != '-mgeneral-regs-only']
         இலக்கு_மதிப்பு = 새묶음 / '번역기.o'
         இயக்கு_கட்டளை([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', திட்டப்பணி_மூலம் / '시언어번역기', '-I', திட்டப்பணி_மூலம் / 'vendor/tinycc', '-I', திட்டப்பணி_மூலம் / 'பயனர்',
-             '-I', தொகு_முறைமை / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', திட்டப்பணி_மூலம் / '시언어번역기/번역기.c', '-o', இலக்கு_மதிப்பு])
+             '-I', தொகு_முறைமை / 'ccompiler', '-isystem', ஆக்கம் / 'usr/include', '-c', திட்டப்பணி_மூலம் / '시언어번역기/번역기.c', '-o', இலக்கு_மதிப்பு])
         இயக்கு_கட்டளை([இணைப்பான், '--gc-sections', '-T', திட்டப்பணி_மூலம் / 'பயனர்/இணை_லேஅவுட்.ld', '-z', 'max-page-size=4096',
              '-o', தொகு_முறைமை / 'user/cc.elf', தொகு_முறைமை / 'user/start.o', தொகு_முறைமை / 'user/runtime.o', இலக்கு_மதிப்பு] +
              [தொகு_முறைமை / 'ccompiler' / (பெயர் + '.o') for பெயர் in ('பொது_மொழி_இயக்க_நேரம்_ஆதரவு', 'செயல்படுத்துக', '미리번역', '되돌림')] +

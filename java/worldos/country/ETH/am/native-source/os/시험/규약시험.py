@@ -43,7 +43,7 @@ def ፈጽም_ትእዛዝ():
                 ማሽን.ትእዛዝ('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 ማሽን.ትእዛዝ('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 ልኬት[종류] = ማሽን.መዝግብ_ረድፍ.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX ፋይል/공유 አካባቢ/삭제 수명/አድራሻ ጠብቅ_እሴት/UDP/표준 입력/기존 Java', flush=True)
+                print('PASS:', 종류, 'POSIX ፋይል/공유 አካባቢ/삭제 수명/አድራሻ ጠብቅ_እሴት/UDP/표준 ማስገቢያ/기존 Java', flush=True)
             finally:
                 ማሽን.መዝጊያ()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료

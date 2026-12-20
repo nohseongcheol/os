@@ -13,7 +13,7 @@ def 시작():
     출력결과 = 기준 / 'build/verification/jvm'
     naliannuungavik_aqqut = 출력결과 / 'classes'; naliannuungavik_aqqut.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = 기준 / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((기준 / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((기준 / '시험/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(naliannuungavik_aqqut)] + [str(qimiaq_titiqqat) for qimiaq_titiqqat in 원문목록])
     시험목록 = [('객체시험', ['ungataa_atuutilik', 'avalangajuq_atuutilik', '계산가능']), ('예외시험', []), ('모음시험', []),
              ('가닥시험', ['셈통', 'sujassaq_sugiarut', 'aqqusiqtarvik_atuutilik']), ('한글시험', []), ('통신시험', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('naammannirarli.꾸러미시험', []), ('진입호환시험', [])]
@@ -27,7 +27,7 @@ def 시작():
             명령인수 = ['python3', str(기준 / '도구/파일실행.py'), str(naliannuungavik_aqqut / (atiq.replace('.', '/') + '.class'))]
             if '.' in atiq: 명령인수 += ['--class-name', atiq]
             for 포함항목 in 포함인수: 명령인수 += ['--include', str(naliannuungavik_aqqut / (포함항목 + '.class'))]
-            if atiq == '한글소스': 명령인수[2] = str(기준 / '시험/자바/한글소스.java')
+            if atiq == '한글소스': 명령인수[2] = str(기준 / '시험/Java/한글소스.java')
             완료량 = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             실제결과 = 완료량.stdout.decode('utf-8').replace('\r\n', '\n')
             (출력결과 / (atiq + '.log')).write_text(실제결과, encoding='utf-8')

@@ -51,5 +51,773 @@
     "etymology_review": "pending",
     "whole_roles": 1121,
     "pending_roles": 2513
+  },
+  "residual_names": {
+    "global_roles": {
+      "둘": "bini",
+      "하나": "inye",
+      "간격": "Ukunika_izithuba",
+      "거리": "umgama",
+      "까닭": "ubangwa",
+      "나누기": "uphawu_lolwahlulo_olungqindilili",
+      "나라": "ilizwe",
+      "너비": "Ububanzi",
+      "넷째": "okwesine",
+      "높이": "Umphakamo",
+      "다섯째": "okwesihlanu",
+      "더하기": "uphawu_lokudibanisa_olungqindilili",
+      "둘째": "okwesibini",
+      "빼기": "uphawu_lokuthabatha_olungqindilili",
+      "사각형": "uxande",
+      "색": "umbala",
+      "설명": "Inkcazo",
+      "성공": "impumelelo",
+      "셋째": "okwesithathu",
+      "속도": "amendu",
+      "수": "inamba",
+      "시간": "ixesha",
+      "예제": "umzekelo",
+      "위치": "Indawo",
+      "이유": "imbangi",
+      "종류": "udidi",
+      "채움": "Zalisa",
+      "첫째": "okokuqala",
+      "초": "umzuzwana",
+      "화면": "Iskrini",
+      "test_낱말": "test_ilizwi",
+      "test_언어": "test_ulwimi",
+      "거짓": "Asiyonyaniso",
+      "계속": "Qhubeka",
+      "깊이": "Ubunzulu",
+      "다음": "Elandelayo",
+      "뒤로": "Buya_umva",
+      "방향": "Intsingiselo",
+      "새라이브러리": "Ilayibrari_Entsha",
+      "수정": "Hlenga_hlengisa",
+      "아래": "Emazantsi",
+      "오른쪽": "Ekunene",
+      "왼쪽": "Ekhohlo",
+      "위": "Phezulu",
+      "입력": "Igalelo",
+      "자바": "Java",
+      "참": "Yinyaniso",
+      "최대": "Okona_kuninzi",
+      "최소": "Okona_kuncinci",
+      "통신": "Unxibelelwano",
+      "특수": "Okohlobo_Olulodwa",
+      "파이썬": "Python",
+      "판번호": "Inguqulelo",
+      "표": "Itheyibhile",
+      "플래그": "Iiflegi",
+      "합": "Isixa_esipheleleyo"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "간격": [
+      "Ukunika izithuba",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "거리": [
+      "umgama",
+      "wikt-native/Xhosa"
+    ],
+    "거짓": [
+      "Asiyonyaniso",
+      "ui/libreoffice/6b1ce6e34b2305b9"
+    ],
+    "계속": [
+      "Qhubeka",
+      "commonvoice/xh/pages/contribute/common.ftl#continue"
+    ],
+    "글쇠판": [
+      "ikhibhodi",
+      "cldr/keyboard"
+    ],
+    "깊이": [
+      "Ubunzulu",
+      "ui/libreoffice/81f12a100b2e348a"
+    ],
+    "까닭": [
+      "ubangwa",
+      "wikt-native/Xhosa"
+    ],
+    "나누기": [
+      "uphawu lolwahlulo olungqindilili",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "ilizwe",
+      "wikt-native/Xhosa"
+    ],
+    "너비": [
+      "Ububanzi",
+      "ui/gtk/35b93ae761a78831"
+    ],
+    "넷째": [
+      "okwesine",
+      "number-tables/xhosa.htm"
+    ],
+    "높이": [
+      "Umphakamo",
+      "ui/gtk/60ccd6be51c892a8"
+    ],
+    "다섯째": [
+      "okwesihlanu",
+      "number-tables/xhosa.htm"
+    ],
+    "다음": [
+      "Elandelayo",
+      "commonvoice/xh/pages/demo.ftl#card-button-next"
+    ],
+    "닫기": [
+      "Vala",
+      "ui/nautilus/7034d1f8cb1ea033"
+    ],
+    "더하기": [
+      "uphawu lokudibanisa olungqindilili",
+      "cldr/annotation-➕"
+    ],
+    "둘": [
+      "bini",
+      "wikt/two",
+      {
+        "entry_language_code": "xh",
+        "form": "*-bàdɪ́",
+        "language": "bnt-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "okwesibini",
+      "number-tables/xhosa.htm"
+    ],
+    "뒤로": [
+      "Buya umva",
+      "commonvoice/xh/pages/demo.ftl#card-button-back"
+    ],
+    "방향": [
+      "Intsingiselo",
+      "ui/libreoffice/10083f0d7768a0dd"
+    ],
+    "빼기": [
+      "uphawu lokuthabatha olungqindilili",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "uxande",
+      "wikt-native/Xhosa"
+    ],
+    "새라이브러리": [
+      "Ilayibrari Entsha",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "색": [
+      "umbala",
+      "wikt-native/Xhosa"
+    ],
+    "설명": [
+      "Inkcazo",
+      "ui/nautilus/e12d1cce9c3a0ac3"
+    ],
+    "설정": [
+      "Imimiselo",
+      "ui/libreoffice/19af9411bbfe36a2"
+    ],
+    "성공": [
+      "impumelelo",
+      "wikt-native/Xhosa"
+    ],
+    "셋째": [
+      "okwesithathu",
+      "number-tables/xhosa.htm"
+    ],
+    "속도": [
+      "amendu",
+      "wikt-native/Xhosa"
+    ],
+    "수": [
+      "inamba",
+      "plm/37301377/xho-000"
+    ],
+    "수정": [
+      "Hlenga-hlengisa",
+      "ui/libreoffice/e7f16165711fa81c"
+    ],
+    "시간": [
+      "ixesha",
+      "plm/28534963/xho-000"
+    ],
+    "아래": [
+      "Emazantsi",
+      "ui/libreoffice/e8c409463dc8b4bc"
+    ],
+    "연결": [
+      "Nxulumanisa",
+      "ui/nautilus/bfdc4be015b68425"
+    ],
+    "열기": [
+      "Vula",
+      "ui/nautilus/d704d29068fbb8ba"
+    ],
+    "예제": [
+      "umzekelo",
+      "wikt-native/Xhosa"
+    ],
+    "오른쪽": [
+      "Ekunene",
+      "ui/libreoffice/b7d81ff3022e008d"
+    ],
+    "왼쪽": [
+      "Ekhohlo",
+      "ui/libreoffice/66987b005f92fa4e"
+    ],
+    "위": [
+      "Phezulu",
+      "ui/libreoffice/e10f0320b9fe4034"
+    ],
+    "위치": [
+      "Indawo",
+      "ui/gtk/0b99c5b0c00a3636"
+    ],
+    "이유": [
+      "imbangi",
+      "wikt-native/Xhosa"
+    ],
+    "입력": [
+      "Igalelo",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "종류": [
+      "udidi",
+      "wikt-native/Xhosa"
+    ],
+    "중지": [
+      "Yima",
+      "ui/nautilus/4efdc7308a32ade8"
+    ],
+    "참": [
+      "Yinyaniso",
+      "ui/libreoffice/9f9fa95c9ef33971"
+    ],
+    "참조": [
+      "Isalathiso",
+      "ui/libreoffice/f1ed8142e63429c0"
+    ],
+    "채움": [
+      "Zalisa",
+      "ui/gtk/fa54b9a80dc68ae8"
+    ],
+    "첫째": [
+      "okokuqala",
+      "number-tables/xhosa.htm"
+    ],
+    "초": [
+      "umzuzwana",
+      "cldr/date-field-second"
+    ],
+    "최대": [
+      "Okona kuninzi",
+      "ui/libreoffice/96fe0a9efb7f4407"
+    ],
+    "최소": [
+      "Okona kuncinci",
+      "ui/libreoffice/3d5c810b82a592d0"
+    ],
+    "통신": [
+      "Unxibelelwano",
+      "ui/libreoffice/38d789ae55867e43"
+    ],
+    "특수": [
+      "Okohlobo Olulodwa",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Inguqulelo",
+      "commonvoice/xh/pages/datasets.ftl#dataset-version"
+    ],
+    "표": [
+      "Itheyibhile",
+      "ui/libreoffice/976fe587f6e22673"
+    ],
+    "플래그": [
+      "Iiflegi",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "하나": [
+      "inye",
+      "wikt/one"
+    ],
+    "합": [
+      "Isixa esipheleleyo",
+      "ui/libreoffice/31cc81ab3ef514dc"
+    ],
+    "화면": [
+      "Iskrini",
+      "ui/gtk/ae7e01f36b8da1ac"
+    ]
+  },
+  "dictionary_sources": {
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "wikt-native/Xhosa/umgama": {
+      "url": "https://en.wiktionary.org/wiki/umgama#Xhosa",
+      "language": "xh"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/6b1ce6e34b2305b9": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_FALSE",
+      "korean": "거짓",
+      "msgid": "False",
+      "roles": [
+        "거짓"
+      ]
+    },
+    "commonvoice/xh/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/xh/pages/contribute/common.ftl"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "ui/libreoffice/81f12a100b2e348a": {
+      "component": "svx",
+      "context": "extrustiondepthdialog|label2",
+      "korean": "깊이",
+      "msgid": "Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wikt-native/Xhosa/ubangwa": {
+      "url": "https://en.wiktionary.org/wiki/ubangwa#Xhosa",
+      "language": "xh"
+    },
+    "wikt-native/Xhosa/ilizwe": {
+      "url": "https://en.wiktionary.org/wiki/ilizwe#Xhosa",
+      "language": "xh"
+    },
+    "ui/gtk/35b93ae761a78831": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "너비",
+      "msgid": "Width",
+      "roles": [
+        "너비"
+      ]
+    },
+    "number-tables/xhosa.htm": {
+      "language": "Xhosa",
+      "sha256": "02d6fb2c4c67d67959bae7cc2819601b90471b2f0eaa248587c8d7e0b6ee33ea",
+      "url": "https://www.omniglot.com/language/numbers/xhosa.htm"
+    },
+    "ui/gtk/60ccd6be51c892a8": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "높이",
+      "msgid": "Height",
+      "roles": [
+        "높이"
+      ]
+    },
+    "commonvoice/xh/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/xh/pages/demo.ftl"
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/7034d1f8cb1ea033": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기(_C)",
+      "msgid": "_Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "commonvoice/xh/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/xh/pages/demo.ftl"
+    },
+    "ui/libreoffice/10083f0d7768a0dd": {
+      "component": "sc",
+      "context": "filldlg|label1",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "wikt-native/Xhosa/uxande": {
+      "url": "https://en.wiktionary.org/wiki/uxande#Xhosa",
+      "language": "xh"
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "wikt-native/Xhosa/umbala": {
+      "url": "https://en.wiktionary.org/wiki/umbala#Xhosa",
+      "language": "xh"
+    },
+    "ui/nautilus/e12d1cce9c3a0ac3": {
+      "component": "po",
+      "context": "",
+      "korean": "설명",
+      "msgid": "Description",
+      "roles": [
+        "설명"
+      ]
+    },
+    "ui/libreoffice/19af9411bbfe36a2": {
+      "component": "sc",
+      "context": "solveroptionsdialog|label1",
+      "korean": "설정:",
+      "msgid": "Settings:",
+      "roles": [
+        "설정"
+      ]
+    },
+    "wikt-native/Xhosa/impumelelo": {
+      "url": "https://en.wiktionary.org/wiki/impumelelo#Xhosa",
+      "language": "xh"
+    },
+    "wikt-native/Xhosa/amendu": {
+      "url": "https://en.wiktionary.org/wiki/amendu#Xhosa",
+      "language": "xh"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "ui/libreoffice/e7f16165711fa81c": {
+      "component": "sfx2",
+      "context": "STR_GID_MODIFY",
+      "korean": "수정",
+      "msgid": "Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/e8c409463dc8b4bc": {
+      "component": "svx",
+      "context": "STR_ItemValTEXTVADJBOTTOM",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/nautilus/bfdc4be015b68425": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_C)",
+      "msgid": "_Connect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/nautilus/d704d29068fbb8ba": {
+      "component": "po",
+      "context": "",
+      "korean": "열기",
+      "msgid": "Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt-native/Xhosa/umzekelo": {
+      "url": "https://en.wiktionary.org/wiki/umzekelo#Xhosa",
+      "language": "xh"
+    },
+    "ui/libreoffice/b7d81ff3022e008d": {
+      "component": "svx",
+      "context": "RID_SVXITEMS_PAGE_USAGE_RIGHT",
+      "korean": "오른쪽",
+      "msgid": "Right",
+      "roles": [
+        "오른쪽"
+      ]
+    },
+    "ui/libreoffice/66987b005f92fa4e": {
+      "component": "svx",
+      "context": "RID_SVXITEMS_PAGE_USAGE_LEFT",
+      "korean": "왼쪽",
+      "msgid": "Left",
+      "roles": [
+        "왼쪽"
+      ]
+    },
+    "ui/libreoffice/e10f0320b9fe4034": {
+      "component": "svx",
+      "context": "STR_ItemValTEXTVADJTOP",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/gtk/0b99c5b0c00a3636": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "위치",
+      "msgid": "Position",
+      "roles": [
+        "위치"
+      ]
+    },
+    "wikt-native/Xhosa/imbangi": {
+      "url": "https://en.wiktionary.org/wiki/imbangi#Xhosa",
+      "language": "xh"
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Xhosa/udidi": {
+      "url": "https://en.wiktionary.org/wiki/udidi#Xhosa",
+      "language": "xh"
+    },
+    "ui/nautilus/4efdc7308a32ade8": {
+      "component": "po",
+      "context": "",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "ui/libreoffice/9f9fa95c9ef33971": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_TRUE",
+      "korean": "참",
+      "msgid": "True",
+      "roles": [
+        "참"
+      ]
+    },
+    "ui/libreoffice/f1ed8142e63429c0": {
+      "component": "svx",
+      "context": "RID_STR_DATANAV_SUBM_REF",
+      "korean": "참조: ",
+      "msgid": "Reference: ",
+      "roles": [
+        "참조"
+      ]
+    },
+    "ui/gtk/fa54b9a80dc68ae8": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "채움",
+      "msgid": "Fill",
+      "roles": [
+        "채움"
+      ]
+    },
+    "ui/libreoffice/96fe0a9efb7f4407": {
+      "component": "svx",
+      "context": "functionmenu|max",
+      "korean": "최대",
+      "msgid": "Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "ui/libreoffice/3d5c810b82a592d0": {
+      "component": "svx",
+      "context": "functionmenu|min",
+      "korean": "최소",
+      "msgid": "Minimum",
+      "roles": [
+        "최소"
+      ]
+    },
+    "ui/libreoffice/38d789ae55867e43": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_COMMUNICATION",
+      "korean": "통신",
+      "msgid": "Communication",
+      "roles": [
+        "통신"
+      ]
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "commonvoice/xh/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/xh/pages/datasets.ftl"
+    },
+    "ui/libreoffice/976fe587f6e22673": {
+      "component": "svx",
+      "context": "RID_RSC_TABWIN_PREFIX",
+      "korean": "표",
+      "msgid": "Table",
+      "roles": [
+        "표"
+      ]
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "ui/libreoffice/31cc81ab3ef514dc": {
+      "component": "svx",
+      "context": "functionmenu|sum",
+      "korean": "합",
+      "msgid": "Sum",
+      "roles": [
+        "합"
+      ]
+    },
+    "ui/gtk/ae7e01f36b8da1ac": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "화면",
+      "msgid": "Screen",
+      "roles": [
+        "화면"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ilizwi",
+      "subject_role": "단어",
+      "attestation": [
+        "ilizwi",
+        "wikt-native/Xhosa",
+        {
+          "entry_language": "Xhosa",
+          "form": "*ìjʊ́ì",
+          "language": "bnt-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Xhosa/ilizwi": {
+          "url": "https://en.wiktionary.org/wiki/ilizwi#Xhosa",
+          "language": "xh"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_ulwimi",
+      "subject_role": "언어",
+      "attestation": [
+        "ulwimi",
+        "wikt/language",
+        {
+          "entry_language_code": "xh",
+          "form": "*dʊ̀dɪ́mì",
+          "language": "bnt-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

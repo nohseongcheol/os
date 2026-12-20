@@ -74,9 +74,9 @@ public final class प्रणाली_साधन {
         }
         단말.बरोवचें("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
-    static boolean 기다림(int 밀리초) {
-        int चलोवप=बोर्ड.밀리초();
-        while(बोर्ड.밀리초()-चलोवप<밀리초) {
+    static boolean 기다림(int मिलीसॅकंड) {
+        int चलोवप=बोर्ड.मिलीसॅकंड();
+        while(बोर्ड.मिलीसॅकंड()-चलोवप<मिलीसॅकंड) {
             if(셸입출력.대화가능()!=0){int वर्ण_मोल=बोर्ड.직렬읽기();if(वर्ण_मोल==3 || वर्ण_मोल=='q' || वर्ण_मोल=='Q' || वर्ण_मोल==27 || वर्ण_मोल==-4096)return false;}
             बोर्ड.YIELD_CPU();
         }
@@ -87,7 +87,7 @@ public final class प्रणाली_साधन {
         for(int स्थिती_INDEX=1;स्थिती_INDEX<आयटम_COUNT();स्थिती_INDEX++) {
             if(같음(स्थिती_INDEX,"-c")){횟수=अंक_मोल(++स्थिती_INDEX,100);if(횟수<1){अपेस_मोल("ping: -c 1..100");return;}}
             else if(같음(स्थिती_INDEX,"-W")){제한=अंक_मोल(++स्थिती_INDEX,10);if(제한<1){अपेस_मोल("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(लक्ष्य<0)लक्ष्य=स्थिती_INDEX;else{अपेस_मोल("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(लक्ष्य<0)लक्ष्य=स्थिती_INDEX;else{अपेस_मोल("사용법: ping [-c 횟수] [-W सॅकंड] IPv4");return;}
         }
         if(लक्ष्य<0 || !주소읽기(लक्ष्य)){अपेस_मोल("ping: an IPv4 address is required (DNS is not configured)");return;}
         int नामो=नामो_मोल, 보낸수=0, RECEIVED_COUNT=0, 누적=0, 최솟값=100000, 최댓값=0;
@@ -96,8 +96,8 @@ public final class प्रणाली_साधन {
         for(int क्रम_मोल=1;क्रम_मोल<=횟수 && 계속;क्रम_मोल++) {
             int 처리값=बोर्ड.응답보내기(नामो,क्रम_मोल);
             if(처리값<0){चूक(처리값);break;}보낸수++;
-            int चलोवप=बोर्ड.밀리초();
-            while(बोर्ड.응답읽기(0)==-11 && बोर्ड.밀리초()-चलोवप<제한)if(!기다림(1)){계속=false;break;}
+            int चलोवप=बोर्ड.मिलीसॅकंड();
+            while(बोर्ड.응답읽기(0)==-11 && बोर्ड.मिलीसॅकंड()-चलोवप<제한)if(!기다림(1)){계속=false;break;}
             if(!계속)break;
             if(बोर्ड.응답읽기(0)==0){
                 int TIME_मोल=बोर्ड.응답읽기(1);RECEIVED_COUNT++;누적+=TIME_मोल;if(TIME_मोल<최솟값)최솟값=TIME_मोल;if(TIME_मोल>최댓값)최댓값=TIME_मोल;
@@ -109,7 +109,7 @@ public final class प्रणाली_साधन {
         if(RECEIVED_COUNT>0){단말.बरोवचें("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/RECEIVED_COUNT);단말.문자('/');단말.수(최댓값);단말.बरोवचें(" ms\n");}
         명령해석기.मेजप=계속?(RECEIVED_COUNT==0?1:0):130;
     }
-    static void शो_कृती() { 단말.बरोवचें("up ");단말.수(बोर्ड.밀리초()/1000);단말.बरोवचें(" seconds\n"); }
+    static void शो_कृती() { 단말.बरोवचें("up ");단말.수(बोर्ड.मिलीसॅकंड()/1000);단말.बरोवचें(" seconds\n"); }
     static void शो_मेमरी() {
         수항목("ARM RAM KiB (firmware): ",बोर्ड.क्वॅरी_प्रणाली(0,0));
         수항목("Kernel image+BSS+stack KiB: ",बोर्ड.क्वॅरी_प्रणाली(1,0));
@@ -123,7 +123,7 @@ public final class प्रणाली_साधन {
     }
     static void शो_Tasks() {
         단말.बरोवचें("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.बरोवचें("1 - RUN - - ");단말.수(बोर्ड.밀리초());단말.बरोवचें(" kernel/shell\n");
+        단말.बरोवचें("1 - RUN - - ");단말.수(बोर्ड.मिलीसॅकंड());단말.बरोवचें(" kernel/shell\n");
         for(int INDEX=1;INDEX<3;INDEX++)if(बोर्ड.कार्य_स्थिती(INDEX)>0){단말.수(INDEX+1);단말.बरोवचें(" - READY 64 - - kernel-task\n");}
         for(int INDEX=0;INDEX<4;INDEX++){
             int स्थिती_मोल_e10195a1=बोर्ड.क्वॅरी_प्रणाली(20,INDEX);if(स्थिती_मोल_e10195a1==0)continue;
@@ -153,7 +153,7 @@ public final class प्रणाली_साधन {
     }
     static void शो_आदार() {
         단말.बरोवचें("--- Network / system commands ---\n");
-        for(int INDEX=0;INDEX<12;INDEX++){단말.बरोवचें(표준말(INDEX));단말.बरोवचें(" / ");단말.बरोवचें(관리명령.Word_SMS(INDEX));단말.बरोवचें(" : ");단말.बरोवचें(관리명령.설명(INDEX));단말.문자(10);}
+        for(int INDEX=0;INDEX<12;INDEX++){단말.बरोवचें(표준말(INDEX));단말.बरोवचें(" / ");단말.बरोवचें(관리명령.Word_SMS(INDEX));단말.बरोवचें(" : ");단말.बरोवचें(관리명령.विवरण(INDEX));단말.문자(10);}
         단말.बरोवचें("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.बरोवचें("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.बरोवचें("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

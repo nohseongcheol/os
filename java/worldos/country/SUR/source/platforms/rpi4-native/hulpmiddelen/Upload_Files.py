@@ -6,5 +6,5 @@ gegevens_functie=argparse.ArgumentParser(description=__doc__);gegevens_functie.a
 gegevens=argument_MATRIX.file.read_bytes();Naam=argument_MATRIX.name or argument_MATRIX.file.name
 if len(gegevens)>16384 or not 1<=len(Naam.encode('utf-8'))<=63 or any(ord(codepoint)<32 for codepoint in Naam):gegevens_functie.error('RAM file <=16384 bytes and UTF-8 name <=63 bytes required')
 print('load '+shlex.quote(Naam))
-for 순번 in range(0,len(gegevens),64):print(gegevens[순번:순번+64].hex())
+for rangindex in range(0,len(gegevens),64):print(gegevens[rangindex:rangindex+64].hex())
 print('.')

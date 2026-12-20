@@ -38,5 +38,333 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "검사합": "sjekksum",
+      "구현": "iverksetting",
+      "글쇠판": "tastatur",
+      "까닭": "årsak",
+      "넷째": "fjerde",
+      "다섯째": "femte",
+      "둘째": "andre",
+      "밀리초": "millisekund",
+      "반복": "iterasjon",
+      "변수": "variabel",
+      "비트": "bit",
+      "사각형": "rektangel",
+      "왼쪽": "venstre",
+      "입력": "inndata",
+      "초": "sekund",
+      "판": "utgave",
+      "화소": "piksel",
+      "나누기": "dele",
+      "더하기": "pluss",
+      "둘": "to",
+      "빼기": "minus",
+      "셋째": "tredje",
+      "첫째": "første",
+      "폴더": "arkivmappe",
+      "test_언어": "test_språk",
+      "가운데": "midt",
+      "규칙": "regel",
+      "나눗셈": "divisjon",
+      "나라": "land",
+      "서버": "tjener",
+      "성공": "suksess",
+      "언어": "språk",
+      "오른쪽": "høyre",
+      "이름": "navn",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "midt",
+      "wikt-fr/39819629/0"
+    ],
+    "검사합": [
+      "sjekksum",
+      "wikt/checksum"
+    ],
+    "구현": [
+      "iverksetting",
+      "wikt/implementation"
+    ],
+    "규칙": [
+      "regel",
+      "wikt-fr/40062121/1"
+    ],
+    "글쇠판": [
+      "tastatur",
+      "cldr/keyboard"
+    ],
+    "까닭": [
+      "årsak",
+      "wikt/cause"
+    ],
+    "나누기": [
+      "dele",
+      "cldr/annotation-➗"
+    ],
+    "나눗셈": [
+      "divisjon",
+      "wikt-fr/40102092/2"
+    ],
+    "나라": [
+      "land",
+      "wikt-fr/40057039/0"
+    ],
+    "넷째": [
+      "fjerde",
+      "wikt/fourth"
+    ],
+    "다섯째": [
+      "femte",
+      "wikt/fifth"
+    ],
+    "더하기": [
+      "pluss",
+      "cldr/annotation-➕"
+    ],
+    "둘": [
+      "to",
+      "number-tables/norwegian.htm"
+    ],
+    "둘째": [
+      "andre",
+      "wikt/second"
+    ],
+    "밀리초": [
+      "millisekund",
+      "cldr/duration-millisecond"
+    ],
+    "반복": [
+      "iterasjon",
+      "wikt/iteration"
+    ],
+    "변수": [
+      "variabel",
+      "wikt/variable"
+    ],
+    "비트": [
+      "bit",
+      "cldr/digital-bit"
+    ],
+    "빼기": [
+      "minus",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "rektangel",
+      "wikt/rectangle"
+    ],
+    "서버": [
+      "tjener",
+      "wikt-fr/39921280/1"
+    ],
+    "성공": [
+      "suksess",
+      "wikt-fr/39320838/0"
+    ],
+    "셋째": [
+      "tredje",
+      "number-tables/norwegian.htm"
+    ],
+    "언어": [
+      "språk",
+      "wikt-fr/40091513/2"
+    ],
+    "오른쪽": [
+      "høyre",
+      "wikt-fr/39873729/0"
+    ],
+    "왼쪽": [
+      "venstre",
+      "wikt/left"
+    ],
+    "이름": [
+      "navn",
+      "wikt-fr/39970471/0"
+    ],
+    "입력": [
+      "inndata",
+      "wikt/input"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "første",
+      "number-tables/norwegian.htm"
+    ],
+    "초": [
+      "sekund",
+      "cldr/duration-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판": [
+      "utgave",
+      "wikt/version"
+    ],
+    "폴더": [
+      "arkivmappe",
+      "cldr/annotation-📁"
+    ],
+    "화소": [
+      "piksel",
+      "cldr/graphics-pixel"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-fr/39819629/0": {
+      "entry": "milieu",
+      "role": "가운데",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39819629"
+    },
+    "wikt/checksum": {
+      "url": "https://en.wiktionary.org/wiki/checksum#English"
+    },
+    "wikt/implementation": {
+      "url": "https://en.wiktionary.org/wiki/implementation#English"
+    },
+    "wikt-fr/40062121/1": {
+      "entry": "règle",
+      "role": "규칙",
+      "translation_section": 1,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40062121"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "wikt-fr/40102092/2": {
+      "entry": "division",
+      "role": "나눗셈",
+      "translation_section": 2,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40102092"
+    },
+    "wikt-fr/40057039/0": {
+      "entry": "pays",
+      "role": "나라",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40057039"
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "number-tables/norwegian.htm": {
+      "language": "Norwegian",
+      "sha256": "9ff7c23ff268cb8d26cb98c0c83ba8ca362323917a38f6ba41cace75683c7145",
+      "url": "https://www.omniglot.com/language/numbers/norwegian.htm"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "wikt/iteration": {
+      "url": "https://en.wiktionary.org/wiki/iteration#English"
+    },
+    "wikt/variable": {
+      "url": "https://en.wiktionary.org/wiki/variable#English"
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wikt-fr/39921280/1": {
+      "entry": "serveur",
+      "role": "서버",
+      "translation_section": 1,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39921280"
+    },
+    "wikt-fr/39320838/0": {
+      "entry": "succès",
+      "role": "성공",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39320838"
+    },
+    "wikt-fr/40091513/2": {
+      "entry": "langue",
+      "role": "언어",
+      "translation_section": 2,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40091513"
+    },
+    "wikt-fr/39873729/0": {
+      "entry": "droite",
+      "role": "오른쪽",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39873729"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt-fr/39970471/0": {
+      "entry": "nom",
+      "role": "이름",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39970471"
+    },
+    "wikt/input": {
+      "url": "https://en.wiktionary.org/wiki/input#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/version": {
+      "url": "https://en.wiktionary.org/wiki/version#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_språk",
+      "subject_role": "언어",
+      "attestation": [
+        "språk",
+        "wikt-fr/40091513/2"
+      ],
+      "sources": {
+        "wikt-fr/40091513/2": {
+          "entry": "langue",
+          "role": "언어",
+          "translation_section": 2,
+          "url": "https://fr.wiktionary.org/w/index.php?oldid=40091513"
+        }
+      }
+    }
   }
 }

@@ -28,3 +28,7 @@ void 板结束操作绘图(void){Java绘图结束();}
 uintptr_t 板像素(uintptr_t 水平位置,uintptr_t 垂直位置,uintptr_t 颜色值){return (unsigned)Java绘图像素((int)水平位置,(int)垂直位置,(int)颜色值);}
 void 板矩形填充(int 水平位置,int 垂直位置,int 宽度跨度,int 长度,uint32_t 颜色值){Java绘图矩形(水平位置,垂直位置,宽度跨度,长度,(int)颜色值);}
 void 板指针(int 水平位置,int 垂直位置,unsigned 形状值){Java绘图指针(水平位置,垂直位置,(int)形状值);}
+
+extern __typeof__(板像素) board_pixel __attribute__((alias("板像素")));
+extern __typeof__(板帧缓冲写入) board_framebuffer_write __attribute__((alias("板帧缓冲写入")));
+extern __typeof__(板帧缓冲读取) board_framebuffer_read __attribute__((alias("板帧缓冲读取")));

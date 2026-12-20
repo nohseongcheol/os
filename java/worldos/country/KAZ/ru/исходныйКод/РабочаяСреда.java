@@ -34,8 +34,8 @@ public final class РабочаяСреда {
         });
     }
 
-    private void ошибка(Exception exception) {
-        добавить_в_конец_списка(Метка("error") + ": " + exception.toString() + "\n");
+    private void ошибка(Exception исключение) {
+        добавить_в_конец_списка(Метка("error") + ": " + исключение.toString() + "\n");
     }
 
     private void кнопка(JPanel Панель, String Ключ, Runnable Действие) {
@@ -48,7 +48,7 @@ public final class РабочаяСреда {
         try {
             исходныйКод.setText(Files.readString(каталог.resolve(путь.getText()), StandardCharsets.UTF_8));
             исходныйКод.setCaretPosition(0);
-        } catch (Exception exception) { ошибка(exception); }
+        } catch (Exception исключение) { ошибка(исключение); }
     }
 
     private boolean Сохранить() {
@@ -58,7 +58,7 @@ public final class РабочаяСреда {
             Files.writeString(файл, исходныйКод.getText(), StandardCharsets.UTF_8);
             добавить_в_конец_списка(Метка("save") + ": " + файл + "\n");
             return true;
-        } catch (Exception exception) { ошибка(exception); return false; }
+        } catch (Exception исключение) { ошибка(исключение); return false; }
     }
 
     private int Выполнить(List<String> команда) throws Exception {
@@ -92,7 +92,7 @@ public final class РабочаяСреда {
                     while (анализаторАргументов.nextToken() != StreamTokenizer.TT_EOF) команда.add(анализаторАргументов.sval);
                     Выполнить(команда);
                 }
-            } catch (Exception exception) { ошибка(exception); }
+            } catch (Exception исключение) { ошибка(исключение); }
         });
     }
 
@@ -107,13 +107,13 @@ public final class РабочаяСреда {
     private void терминал() {
         try { new ProcessBuilder("xterm", "-fa", "monospace", "-fs", "12", "-e", "/bin/sh")
                 .directory(каталог.toFile()).start(); }
-        catch (Exception exception) { ошибка(exception); }
+        catch (Exception исключение) { ошибка(исключение); }
     }
 
     private void выберите() {
-        JFileChooser chooser = new JFileChooser(каталог.toFile());
-        if (chooser.showOpenDialog(Окно) == JFileChooser.APPROVE_OPTION) {
-            путь.setText(chooser.getSelectedFile().getAbsolutePath());
+        JFileChooser диалогВыбораФайла = new JFileChooser(каталог.toFile());
+        if (диалогВыбораФайла.showOpenDialog(Окно) == JFileChooser.APPROVE_OPTION) {
+            путь.setText(диалогВыбораФайла.getSelectedFile().getAbsolutePath());
             загрузитьИсходник();
         }
     }
@@ -122,7 +122,7 @@ public final class РабочаяСреда {
         try (Reader считывательТекста = new InputStreamReader(РабочаяСреда.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
             сообщения.load(считывательТекста);
             Files.createDirectories(каталог);
-        } catch (Exception exception) { throw new IllegalStateException(exception); }
+        } catch (Exception исключение) { throw new IllegalStateException(исключение); }
         Окно.setTitle(Метка("workspace") + " · WorldOS " + Метка("identity"));
         Окно.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
         Окно.addWindowListener(new WindowAdapter() {
@@ -150,12 +150,12 @@ public final class РабочаяСреда {
         Настройки.add(new JLabel(Метка("class"))); Настройки.add(Название);
         Настройки.add(new JLabel(Метка("arguments"))); Настройки.add(аргументы);
         Панель.add(Настройки);
-        JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(исходныйКод), new JScrollPane(текстовыйВывод));
-        split.setResizeWeight(0.72);
+        JSplitPane разделённаяПанель = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(исходныйКод), new JScrollPane(текстовыйВывод));
+        разделённаяПанель.setResizeWeight(0.72);
         Окно.add(Панель, BorderLayout.NORTH);
-        Окно.add(split, BorderLayout.CENTER);
+        Окно.add(разделённаяПанель, BorderLayout.CENTER);
         Панель.applyComponentOrientation(ComponentOrientation.getOrientation(Locale.forLanguageTag(Метка("locale"))));
-        split.applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
+        разделённаяПанель.applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         исходныйКод.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         текстовыйВывод.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
@@ -164,7 +164,7 @@ public final class РабочаяСреда {
         Окно.setLocationRelativeTo(null);
         Окно.setVisible(true);
         загрузитьИсходник();
-        split.setDividerLocation(0.72);
+        разделённаяПанель.setDividerLocation(0.72);
         добавить_в_конец_списка("OpenJDK " + System.getProperty("java.version") + " · " + System.getProperty("os.name") + "\n");
         добавить_в_конец_списка(Метка("help") + "\n");
     }

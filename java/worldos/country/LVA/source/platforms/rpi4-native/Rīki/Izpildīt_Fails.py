@@ -30,7 +30,7 @@ def Palaist():
     if joma_VALUE not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         parsētājs.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(arg_ARRAY.arguments) > 7 or any(len(virkne_dati.encode('utf-8')) > 255 or '\n' in virkne_dati or '\r' in virkne_dati for virkne_dati in arg_ARRAY.arguments):
-        parsētājs.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        parsētājs.error('인수는 Maksimums 7개, 각각 UTF-8 255바이트 이하입니다.')
     Opcijas = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if arg_ARRAY.vnc: Opcijas += ['-vnc', arg_ARRAY.vnc]
     Process = subprocess.Popen(Komanda() + Opcijas, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -64,7 +64,7 @@ def Palaist():
         Fails_Saraksts = [(krājums_COUNT, mērķis_dati) for krājums_COUNT, mērķis_dati in Fails_Saraksts if krājums_COUNT != Nosaukums] + [(Nosaukums, dati)]
         for Upload_nosaukums, Upload_dati in Fails_Saraksts:
             if len(Upload_dati) > 16384 or len(Upload_nosaukums.encode('utf-8')) > 63 or '\n' in Upload_nosaukums or '\r' in Upload_nosaukums:
-                raise ValueError('Pievienot_ievade 파일의 Nosaukums/Izmērs 제한 초과: ' + Upload_nosaukums)
+                raise ValueError('Pievienot_ievade 파일의 Nosaukums/Izmērs Robeža 초과: ' + Upload_nosaukums)
             sūtīt('load ' + shlex.quote(Upload_nosaukums), b'hex> ')
             for 순번 in range(0, len(Upload_dati), 64): sūtīt(Upload_dati[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in sūtīt('.'): raise RuntimeError('upload failed: ' + Upload_nosaukums)

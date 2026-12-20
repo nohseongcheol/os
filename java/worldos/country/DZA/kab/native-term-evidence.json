@@ -38,5 +38,2413 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "글표지": "Aglam",
+      "설정": "Iɣewwaṛen",
+      "오류": "Agul",
+      "이름": "Isem",
+      "창": "Asfaylu",
+      "크기": "Teɣzi",
+      "파일": "Afaylu",
+      "도구": "Ifecka",
+      "취소": "Semmet",
+      "파일명": "Isem_n_ufaylu",
+      "값": "Azal",
+      "글쇠판": "anasiw",
+      "밀리초": "n_tmilisint",
+      "바이트": "aṭamdan",
+      "색": "llun",
+      "암호": "Awal_uffir",
+      "언어": "Tutlayt",
+      "첫째": "amezwaru",
+      "초": "n_tsint",
+      "판번호": "Lqem",
+      "하나": "yiwen",
+      "화소": "n_upiksil",
+      "간격": "Tallunt",
+      "경로": "Abrid",
+      "글꼴": "Tasefsit",
+      "나누기": "beṭṭu",
+      "나라": "tamurt",
+      "너비": "Tehri",
+      "단어": "awal",
+      "단위": "Aferdis",
+      "닫기": "Mdel",
+      "대상": "Asaḍas",
+      "더하기": "timerna",
+      "도움": "afus",
+      "동작": "Tigawt",
+      "둘": "sin",
+      "라이브러리": "Tamkarḍit",
+      "명령줄": "Izirig_n_inezḍayen",
+      "모드": "Askar",
+      "문서": "Isemli",
+      "바꾸기": "Semselsi",
+      "방향": "Tanila",
+      "변환": "Selket",
+      "보기": "Tamuɣli",
+      "복사": "Nɣel",
+      "붙여넣기": "Senṭeḍ",
+      "붙임판": "Tacfawt",
+      "빼기": "asenɣes",
+      "사용자": "Aseqdac",
+      "상태": "Addad",
+      "선택": "Tafrant",
+      "설치": "Sebded",
+      "성공": "Yedda",
+      "소유자": "Bab_is",
+      "속성": "Ayla",
+      "숨김": "yeffer",
+      "아이피": "Tansa_IP",
+      "압축": "Aɣbar",
+      "여백": "Tama",
+      "연결": "Qqen",
+      "연결끊기": "Senser_tuqqna",
+      "연결됨": "Iqqen",
+      "열기": "Ldi",
+      "예제": "Imedyaten",
+      "오른쪽": "Ayeffus",
+      "왼쪽": "Azelmaḍ",
+      "요약": "Agzul",
+      "운영체제": "Anagraw_n_wammud",
+      "웹": "Web",
+      "위치": "Adeg",
+      "인수": "Ifukal",
+      "장치": "Ibenk",
+      "주소": "Tansa",
+      "줄": "Izirig",
+      "중지": "Bedd",
+      "지금": "Tura",
+      "채움": "Aččar",
+      "최근": "Melmi_kan",
+      "출력": "tuffɣa",
+      "출력파일": "Afaylu_n_tuffɣa",
+      "커서": "Taḥnaccaḍt",
+      "터미널": "Tadiwent",
+      "파일열기": "Ldi_afaylu",
+      "파일체계": "Anagraw_n_yifuyla",
+      "패턴": "Udlif",
+      "편집": "Ẓreg",
+      "편집기": "Amaẓrag_n_yiḍrisen",
+      "폴더": "akaram_n_ufaylu",
+      "풀기": "Ssef",
+      "프로그램": "Ahil",
+      "플래그": "Anayen",
+      "함수": "Tasɣent",
+      "해상도": "Afray",
+      "화면": "Agdil",
+      "활성": "Urmid",
+      "test_낱말": "test_awal",
+      "test_언어": "test_Tutlayt",
+      "가운데": "Talmast",
+      "거리": "Ameccaq",
+      "거부": "Agi",
+      "거짓": "Aruzɣan",
+      "결과": "Agmuḍ",
+      "계속": "Kemmel",
+      "고객": "Amsaɣ",
+      "고유": "Asuf",
+      "그림": "Unuɣ",
+      "글자": "Asekkil",
+      "기본": "lexṣas",
+      "기본값설정": "Asbadu_n_lexṣas",
+      "길이": "Tanzagt",
+      "깊이": "Telqey",
+      "나중에": "Tcki",
+      "내려받기": "Sader",
+      "내용": "Agbur",
+      "다음": "Ɣer_zdat",
+      "도움말": "Tallelt",
+      "동기화": "Mtawi",
+      "뒤로": "Ɣer_deffir",
+      "마침": "Fak",
+      "매크로": "Amakṛu",
+      "목록": "Tabdart",
+      "무시": "Ttu",
+      "문맥": "Asatal",
+      "문자": "asekkil",
+      "배열": "Isirew",
+      "배포": "Tussiwin",
+      "변수": "Amutti",
+      "보내기": "Azen",
+      "보호": "Mesten",
+      "사전": "Amawal",
+      "새라이브러리": "Tamkarḍit_tamaynutt",
+      "새이름": "Isemamaynut",
+      "서버": "Aqeddac",
+      "서식": "Amasal",
+      "선택사항": "Tinefrunin",
+      "소켓": "Socket",
+      "수정": "Snifel",
+      "순서": "Amizzwer",
+      "시간": "Asrag",
+      "아래": "Ddaw",
+      "열": "Tigejdit",
+      "오류값": "Tangalt_n_unezri",
+      "원문": "Tangalt_taɣbalut",
+      "위": "Asawen",
+      "유니코드": "Unicode",
+      "음수": "Uzdir",
+      "이동": "Senkez",
+      "이유": "Taɣzint",
+      "이후": "Sdat",
+      "입력": "Anekcam",
+      "자료형": "Anaw_n_yisefka",
+      "자바": "Java",
+      "잘못된암호": "Awal_n_uɛeddi_d_urmeɣtu",
+      "잠금": "Sekkeṛ",
+      "저장": "Sekles",
+      "접속번호": "Uṭṭun_n_tewwurt",
+      "정수": "Ummid",
+      "정의": "Tabadut",
+      "제한": "Talast",
+      "조건": "Tawtilt",
+      "줄간격": "Talunt_gar_ijerriḍen",
+      "지우기": "Kkes",
+      "쪽": "Asebter",
+      "참": "Uzɣan",
+      "참조": "Tamselɣut",
+      "찾기": "Nadi",
+      "최대": "Afellay",
+      "최소": "Adday",
+      "클래스경로": "Abrid_n_tserkemt",
+      "통신": "Taɣwalt",
+      "특수": "Uslig",
+      "특수문자": "Isekkilen_uzzigen",
+      "파이썬": "Python",
+      "표": "Tadabut",
+      "필드이름": "Isem_n_wurti",
+      "합": "Timernit",
+      "행": "Adur",
+      "호스트": "Asneftaɣ",
+      "화상": "Bitmap",
+      "확장": "Asiɣzef",
+      "환경": "Tawnaḍt",
+      "활성화": "Rmed"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "Talmast",
+      "ui/libreoffice/afed4dae060b4504"
+    ],
+    "간격": [
+      "Tallunt",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "값": [
+      "Azal",
+      "mw/redirect-value"
+    ],
+    "거리": [
+      "Ameccaq",
+      "ui/libreoffice/37855705d734b2a5"
+    ],
+    "거부": [
+      "Agi",
+      "ui/libreoffice/ec9d2f305865973c"
+    ],
+    "거짓": [
+      "Aruzɣan",
+      "ui/libreoffice/6b1ce6e34b2305b9"
+    ],
+    "결과": [
+      "Agmuḍ",
+      "ui/libreoffice/6323aada9addc500"
+    ],
+    "경로": [
+      "Abrid",
+      "ui/gtk/696dcda53f7e14ba"
+    ],
+    "계속": [
+      "Kemmel",
+      "commonvoice/kab/pages/contribute/common.ftl#continue"
+    ],
+    "고객": [
+      "Amsaɣ",
+      "ui/libreoffice/17e07a1dc6a36c83"
+    ],
+    "고유": [
+      "Asuf",
+      "ui/libreoffice/89ddbb084cd20ae5"
+    ],
+    "그림": [
+      "Unuɣ",
+      "ui/libreoffice/f842b752840728ae"
+    ],
+    "글꼴": [
+      "Tasefsit",
+      "ui/gtk/ad2dbca791c67614"
+    ],
+    "글쇠판": [
+      "anasiw",
+      "cldr/keyboard"
+    ],
+    "글자": [
+      "Asekkil",
+      "ui/libreoffice/64c92fb6ba8ba473"
+    ],
+    "기본": [
+      "lexṣas",
+      "ui/libreoffice/5c9c93d4e79f013e"
+    ],
+    "기본값설정": [
+      "Asbadu n lexṣas",
+      "ui/libreoffice/f5c84436515557c6"
+    ],
+    "길이": [
+      "Tanzagt",
+      "ui/libreoffice/97a030089de14e24"
+    ],
+    "깊이": [
+      "Telqey",
+      "ui/libreoffice/dbef70447901f730"
+    ],
+    "나누기": [
+      "beṭṭu",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "tamurt",
+      "wikt-native/Kabyle",
+      {
+        "entry_language": "Kabyle",
+        "form": "*ta-mur-t",
+        "language": "ber-pro",
+        "relation": "inherited"
+      }
+    ],
+    "나중에": [
+      "Tcki",
+      "ui/libreoffice/fd798b6e034b7a70"
+    ],
+    "내려받기": [
+      "Sader",
+      "commonvoice/kab/pages/datasets.ftl#download"
+    ],
+    "내용": [
+      "Agbur",
+      "ui/libreoffice/3d4a13fea62a09d9"
+    ],
+    "너비": [
+      "Tehri",
+      "ui/gtk/d8431b59d8094cdf"
+    ],
+    "다음": [
+      "Ɣer zdat",
+      "commonvoice/kab/pages/demo.ftl#card-button-next"
+    ],
+    "단어": [
+      "awal",
+      "wikt-native/Kabyle",
+      {
+        "entry_language": "Kabyle",
+        "form": "*a-βwal",
+        "language": "ber-pro",
+        "relation": "inherited"
+      }
+    ],
+    "단위": [
+      "Aferdis",
+      "ui/gtk/05ba1407caa14510"
+    ],
+    "닫기": [
+      "Mdel",
+      "ui/gtk/5aed754f0aa692e2"
+    ],
+    "대상": [
+      "Asaḍas",
+      "ui/gtk/36abc913b9ba5188"
+    ],
+    "더하기": [
+      "timerna",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "Ifecka",
+      "mw/toolbox"
+    ],
+    "도움": [
+      "afus",
+      "wikt-native/Kabyle",
+      {
+        "entry_language": "Kabyle",
+        "form": "*a-fuʔs",
+        "language": "ber-pro",
+        "relation": "inherited"
+      }
+    ],
+    "도움말": [
+      "Tallelt",
+      "commonvoice/kab/pages/common.ftl#help"
+    ],
+    "동기화": [
+      "Mtawi",
+      "ui/libreoffice/0765ddf50e17f654"
+    ],
+    "동작": [
+      "Tigawt",
+      "ui/gtk/deb5f0947cc1e3f4"
+    ],
+    "둘": [
+      "sin",
+      "wikt-native/Kabyle",
+      {
+        "entry_language": "Kabyle",
+        "form": "*ăssin",
+        "language": "ber-pro",
+        "relation": "inherited"
+      }
+    ],
+    "뒤로": [
+      "Ɣer deffir",
+      "commonvoice/kab/pages/demo.ftl#card-button-back"
+    ],
+    "라이브러리": [
+      "Tamkarḍit",
+      "ui/gnome-builder/082e5901231d2767"
+    ],
+    "마침": [
+      "Fak",
+      "ui/libreoffice/7fd4c35f8df13346"
+    ],
+    "매크로": [
+      "Amakṛu",
+      "ui/libreoffice/63719ece4f25dcdf"
+    ],
+    "명령줄": [
+      "Izirig n inezḍayen",
+      "ui/gtk/0e4d38536d49d9ad"
+    ],
+    "모드": [
+      "Askar",
+      "ui/gtk/6833f4017cad01a8"
+    ],
+    "목록": [
+      "Tabdart",
+      "ui/libreoffice/26202130f57b1dd5"
+    ],
+    "무시": [
+      "Ttu",
+      "ui/libreoffice/e61d92fa4781193b"
+    ],
+    "문맥": [
+      "Asatal",
+      "ui/libreoffice/26e52601a5874f73"
+    ],
+    "문서": [
+      "Isemli",
+      "ui/gnome-builder/6a68a41e40649ed4"
+    ],
+    "문자": [
+      "asekkil",
+      "wikt-fr/40026968/3"
+    ],
+    "밀리초": [
+      "n tmilisint",
+      "cldr/duration-millisecond"
+    ],
+    "바꾸기": [
+      "Semselsi",
+      "ui/gtk/51c7679061863427"
+    ],
+    "바이트": [
+      "aṭamdan",
+      "cldr/digital-byte"
+    ],
+    "방향": [
+      "Tanila",
+      "ui/gtk/60041dd87409b06f"
+    ],
+    "배열": [
+      "Isirew",
+      "ui/libreoffice/c6f7f203368189ec"
+    ],
+    "배포": [
+      "Tussiwin",
+      "ui/libreoffice/955a34cb783ae2f2"
+    ],
+    "변수": [
+      "Amutti",
+      "ui/libreoffice/f610103f1760dc15"
+    ],
+    "변환": [
+      "Selket",
+      "ui/gtk/c3d9f540b5890330"
+    ],
+    "보기": [
+      "Tamuɣli",
+      "ui/nautilus/1e47823200252a28"
+    ],
+    "보내기": [
+      "Azen",
+      "ui/libreoffice/1bac23feaf43a440"
+    ],
+    "보호": [
+      "Mesten",
+      "ui/libreoffice/d3f370c7ab487442"
+    ],
+    "복사": [
+      "Nɣel",
+      "ui/gtk/97807e05d1b96ec9"
+    ],
+    "붙여넣기": [
+      "Senṭeḍ",
+      "ui/gtk/36bfcea686b4d451"
+    ],
+    "붙임판": [
+      "Tacfawt",
+      "ui/gnome-builder/ffd8b8240dc4a926"
+    ],
+    "빼기": [
+      "asenɣes",
+      "cldr/annotation-➖"
+    ],
+    "사용자": [
+      "Aseqdac",
+      "ui/gnome-builder/10c8df11ffcf6506"
+    ],
+    "사전": [
+      "Amawal",
+      "ui/libreoffice/6115ee9293292e86"
+    ],
+    "상태": [
+      "Addad",
+      "ui/gtk/1b11abb1df03d180"
+    ],
+    "새라이브러리": [
+      "Tamkarḍit tamaynutt",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "Isemamaynut",
+      "ui/libreoffice/4db13c920910af6d"
+    ],
+    "색": [
+      "llun",
+      "wd/Q1075"
+    ],
+    "서버": [
+      "Aqeddac",
+      "ui/libreoffice/02de2a3293f4deb6"
+    ],
+    "서식": [
+      "Amasal",
+      "ui/libreoffice/74ec0397d624d287"
+    ],
+    "선택": [
+      "Tafrant",
+      "ui/gtk/c89a6cb738c2139e"
+    ],
+    "선택사항": [
+      "Tinefrunin",
+      "ui/libreoffice/29c4cb07d8bf5f46"
+    ],
+    "설정": [
+      "Iɣewwaṛen",
+      "ui/gtk/2762d4edf524f1a9"
+    ],
+    "설치": [
+      "Sebded",
+      "ui/gnome-builder/546f77ba6c19bf7a"
+    ],
+    "성공": [
+      "Yedda",
+      "ui/gnome-builder/f346cacb6df5cc7e"
+    ],
+    "소유자": [
+      "Bab-is",
+      "ui/nautilus/3e28ea53311746cb"
+    ],
+    "소켓": [
+      "Socket",
+      "ui/libreoffice/c195335caddc066e"
+    ],
+    "속성": [
+      "Ayla",
+      "ui/gtk/832bd684f18747aa"
+    ],
+    "수정": [
+      "Snifel",
+      "ui/libreoffice/c9c4ca6370b242f4"
+    ],
+    "순서": [
+      "Amizzwer",
+      "ui/libreoffice/9e8ba9fd344febf1"
+    ],
+    "숨김": [
+      "yeffer",
+      "ui/glib/853cc8a32692dc34"
+    ],
+    "시간": [
+      "Asrag",
+      "ui/libreoffice/e57a31703aa1b1e8"
+    ],
+    "아래": [
+      "Ddaw",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "아이피": [
+      "Tansa IP",
+      "plm/28077299/kab-000"
+    ],
+    "암호": [
+      "Awal uffir",
+      "mw/userlogin-yourpassword"
+    ],
+    "압축": [
+      "Aɣbar",
+      "ui/gtk/4e642b4da3cc3aaa"
+    ],
+    "언어": [
+      "Tutlayt",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "kab",
+        "form": "tutlayt",
+        "language": "shy",
+        "relation": "learned borrowing"
+      }
+    ],
+    "여백": [
+      "Tama",
+      "ui/gtk/dfc52eff96d05161"
+    ],
+    "연결": [
+      "Qqen",
+      "ui/gtk/4785f10a2c018e65"
+    ],
+    "연결끊기": [
+      "Senser tuqqna",
+      "ui/gtk/70056d64bcdbfcce"
+    ],
+    "연결됨": [
+      "Iqqen",
+      "ui/gtk/f357a636d8d50424"
+    ],
+    "열": [
+      "Tigejdit",
+      "ui/libreoffice/03661cf47f52b89e"
+    ],
+    "열기": [
+      "Ldi",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "예제": [
+      "Imedyaten",
+      "ui/nautilus/9538a137951cd508"
+    ],
+    "오류값": [
+      "Tangalt n unezri",
+      "ui/libreoffice/a676c1110a71c34f"
+    ],
+    "오른쪽": [
+      "Ayeffus",
+      "ui/gtk/4a89e5ce60013949"
+    ],
+    "왼쪽": [
+      "Azelmaḍ",
+      "ui/gtk/ee2d65d716bcff19"
+    ],
+    "요약": [
+      "Agzul",
+      "ui/gnome-builder/11d41ea092170f62"
+    ],
+    "운영체제": [
+      "Anagraw n wammud",
+      "ui/nautilus/520c20785188294a"
+    ],
+    "원문": [
+      "Tangalt taɣbalut",
+      "ui/libreoffice/406d822ed797f31f"
+    ],
+    "웹": [
+      "Web",
+      "ui/gnome-builder/fc37207c12ba0519"
+    ],
+    "위": [
+      "Asawen",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "위치": [
+      "Adeg",
+      "ui/gtk/0b99c5b0c00a3636"
+    ],
+    "유니코드": [
+      "Unicode",
+      "ui/libreoffice/680f90bb786e8f2c"
+    ],
+    "음수": [
+      "Uzdir",
+      "ui/libreoffice/c2742fbd8c63866e"
+    ],
+    "이동": [
+      "Senkez",
+      "ui/libreoffice/e8848168f6e0cb7d"
+    ],
+    "이유": [
+      "Taɣzint",
+      "ui/libreoffice/cb85db0002355232"
+    ],
+    "이후": [
+      "Sdat",
+      "ui/libreoffice/b47c51753ad55bac"
+    ],
+    "인수": [
+      "Ifukal",
+      "ui/glib/ba23e6e8b44596bf"
+    ],
+    "입력": [
+      "Anekcam",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "자료형": [
+      "Anaw n yisefka",
+      "ui/libreoffice/412b3fe9613cb700"
+    ],
+    "자바": [
+      "Java",
+      "wd/Q251"
+    ],
+    "잘못된암호": [
+      "Awal n uɛeddi d urmeɣtu",
+      "ui/libreoffice/95fd8b8a9332b1a8"
+    ],
+    "잠금": [
+      "Sekkeṛ",
+      "ui/libreoffice/976c9c2982d4019a"
+    ],
+    "장치": [
+      "Ibenk",
+      "ui/gnome-builder/a4cb068647386f3d"
+    ],
+    "저장": [
+      "Sekles",
+      "commonvoice/kab/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "접속번호": [
+      "Uṭṭun n tewwurt",
+      "ui/libreoffice/9eb54facc7255ac2"
+    ],
+    "정수": [
+      "Ummid",
+      "ui/libreoffice/e1869bf0d3273a21"
+    ],
+    "정의": [
+      "Tabadut",
+      "ui/libreoffice/abce44ecd0e1a9de"
+    ],
+    "제한": [
+      "Talast",
+      "ui/libreoffice/407d857343cd6c8e"
+    ],
+    "조건": [
+      "Tawtilt",
+      "ui/libreoffice/63e3e04968c904ad"
+    ],
+    "주소": [
+      "Tansa",
+      "ui/gtk/aa70ae276ed11a54"
+    ],
+    "줄": [
+      "Izirig",
+      "ui/gnome-builder/9fdd8e72d6da9130"
+    ],
+    "줄간격": [
+      "Talunt gar ijerriḍen",
+      "ui/libreoffice/ad92a177b87bc511"
+    ],
+    "중지": [
+      "Bedd",
+      "ui/gtk/6ffda5fd75fe43e2"
+    ],
+    "지금": [
+      "Tura",
+      "ui/gtk/14b30289393fb03b"
+    ],
+    "지우기": [
+      "Kkes",
+      "commonvoice/kab/pages/common.ftl#delete"
+    ],
+    "쪽": [
+      "Asebter",
+      "ui/libreoffice/d13f933c25dfef3f"
+    ],
+    "참": [
+      "Uzɣan",
+      "ui/libreoffice/9f9fa95c9ef33971"
+    ],
+    "참조": [
+      "Tamselɣut",
+      "ui/libreoffice/f1ed8142e63429c0"
+    ],
+    "창": [
+      "Asfaylu",
+      "ui/gtk/528cf8107333e52d"
+    ],
+    "찾기": [
+      "Nadi",
+      "commonvoice/kab/pages/common.ftl#searchbox-default-aria-label"
+    ],
+    "채움": [
+      "Aččar",
+      "ui/gtk/fa54b9a80dc68ae8"
+    ],
+    "첫째": [
+      "amezwaru",
+      "wikt/first",
+      {
+        "entry_language": "Kabyle",
+        "form": "-",
+        "language": "ber-pro",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "n tsint",
+      "cldr/duration-second"
+    ],
+    "최근": [
+      "Melmi kan",
+      "ui/gtk/010719367df85f87"
+    ],
+    "최대": [
+      "Afellay",
+      "ui/libreoffice/d9b6bb85e0bebf57"
+    ],
+    "최소": [
+      "Adday",
+      "ui/libreoffice/5ff2eba703adde53"
+    ],
+    "출력": [
+      "tuffɣa",
+      "ui/gtk/84220478db5f0902"
+    ],
+    "출력파일": [
+      "Afaylu n tuffɣa",
+      "ui/glib/df7ac0f6ee5997a1"
+    ],
+    "커서": [
+      "Taḥnaccaḍt",
+      "ui/gtk/3b3402d08fc2b652"
+    ],
+    "크기": [
+      "Teɣzi",
+      "ui/gtk/00d9ea57eea249ec"
+    ],
+    "클래스경로": [
+      "Abrid n tserkemt",
+      "ui/libreoffice/0fff8db88926b4da"
+    ],
+    "터미널": [
+      "Tadiwent",
+      "ui/gnome-builder/e996a4f0adf18a4c"
+    ],
+    "통신": [
+      "Taɣwalt",
+      "ui/libreoffice/38d789ae55867e43"
+    ],
+    "특수": [
+      "Uslig",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "특수문자": [
+      "Isekkilen uzzigen",
+      "ui/libreoffice/a923eaa06550fd8c"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일": [
+      "Afaylu",
+      "ui/gtk/ba8235817b8cc2e5"
+    ],
+    "파일명": [
+      "Isem n ufaylu",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "파일열기": [
+      "Ldi afaylu",
+      "ui/nautilus/bb6e6b5c05b9dc6d"
+    ],
+    "파일체계": [
+      "Anagraw n yifuyla",
+      "ui/gtk/beed4b8dd9c53e3d"
+    ],
+    "판번호": [
+      "Lqem",
+      "mw/version-software-version"
+    ],
+    "패턴": [
+      "Udlif",
+      "ui/gtk/1c2b451e803c1111"
+    ],
+    "편집": [
+      "Ẓreg",
+      "ui/gtk/2f7f01430546bc23"
+    ],
+    "편집기": [
+      "Amaẓrag n yiḍrisen",
+      "ui/gnome-builder/dcb58c629eaee4d2"
+    ],
+    "폴더": [
+      "akaram n ufaylu",
+      "cldr/annotation-📁"
+    ],
+    "표": [
+      "Tadabut",
+      "ui/libreoffice/976fe587f6e22673"
+    ],
+    "풀기": [
+      "Ssef",
+      "ui/nautilus/1fe92e9817463eb4"
+    ],
+    "프로그램": [
+      "Ahil",
+      "ui/gtk/8a960605601e9239"
+    ],
+    "플래그": [
+      "Anayen",
+      "ui/gtk/c2bab480a2dd1121"
+    ],
+    "필드이름": [
+      "Isem n wurti",
+      "ui/libreoffice/776ce4b391d532c3"
+    ],
+    "하나": [
+      "yiwen",
+      "wikt/one",
+      {
+        "entry_language": "Kabyle",
+        "form": "*yiwăʔ-ăn",
+        "language": "ber-pro",
+        "relation": "inherited"
+      }
+    ],
+    "함수": [
+      "Tasɣent",
+      "ui/gnome-builder/d5ca90ac94770d52"
+    ],
+    "합": [
+      "Timernit",
+      "ui/libreoffice/31cc81ab3ef514dc"
+    ],
+    "해상도": [
+      "Afray",
+      "ui/gtk/85dfa12d3fe480f7"
+    ],
+    "행": [
+      "Adur",
+      "ui/libreoffice/7168b46f550d4995"
+    ],
+    "호스트": [
+      "Asneftaɣ",
+      "ui/libreoffice/0d95b52504a64ea2"
+    ],
+    "화면": [
+      "Agdil",
+      "ui/gtk/ae7e01f36b8da1ac"
+    ],
+    "화상": [
+      "Bitmap",
+      "ui/libreoffice/2af532a5d4e475c2"
+    ],
+    "화소": [
+      "n upiksil",
+      "cldr/graphics-pixel"
+    ],
+    "확장": [
+      "Asiɣzef",
+      "ui/libreoffice/106c083572856f38"
+    ],
+    "환경": [
+      "Tawnaḍt",
+      "ui/libreoffice/d397b7025ae62fa7"
+    ],
+    "활성": [
+      "Urmid",
+      "ui/gtk/bf46653e269a7507"
+    ],
+    "활성화": [
+      "Rmed",
+      "ui/libreoffice/9b8c49f563888432"
+    ]
+  },
+  "dictionary_sources": {
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/afed4dae060b4504": {
+      "component": "sc",
+      "context": "databaroptions|axis_pos",
+      "korean": "가운데",
+      "msgid": "Middle",
+      "roles": [
+        "가운데"
+      ]
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "ui/libreoffice/37855705d734b2a5": {
+      "component": "svx",
+      "context": "docking3deffects|label14",
+      "korean": "거리(_D)",
+      "msgid": "_Distance",
+      "roles": [
+        "거리"
+      ]
+    },
+    "ui/libreoffice/ec9d2f305865973c": {
+      "component": "svx",
+      "context": "acceptrejectchangesdialog|reject",
+      "korean": "거부(_R)",
+      "msgid": "_Reject",
+      "roles": [
+        "거부"
+      ]
+    },
+    "ui/libreoffice/6b1ce6e34b2305b9": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_FALSE",
+      "korean": "거짓",
+      "msgid": "False",
+      "roles": [
+        "거짓"
+      ]
+    },
+    "ui/libreoffice/6323aada9addc500": {
+      "component": "sc",
+      "context": "SC_OPCODE_IFS_MS",
+      "korean": "결과",
+      "msgid": "Result",
+      "roles": [
+        "결과"
+      ]
+    },
+    "ui/gtk/696dcda53f7e14ba": {
+      "component": "po",
+      "context": "",
+      "korean": "경로",
+      "msgid": "Path",
+      "roles": [
+        "경로"
+      ]
+    },
+    "commonvoice/kab/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kab/pages/contribute/common.ftl"
+    },
+    "ui/libreoffice/17e07a1dc6a36c83": {
+      "component": "sfx2",
+      "context": "SFX_CB_PROPERTY_STRINGARRAY",
+      "korean": "고객",
+      "msgid": "Client",
+      "roles": [
+        "고객"
+      ]
+    },
+    "ui/libreoffice/89ddbb084cd20ae5": {
+      "component": "dbaccess",
+      "context": "indexdesigndialog|UNIQUE",
+      "korean": "고유(_U)",
+      "msgid": "_Unique",
+      "roles": [
+        "고유"
+      ]
+    },
+    "ui/libreoffice/f842b752840728ae": {
+      "component": "svtools",
+      "context": "STR_DESCRIPTION_FACTORY_DRAW",
+      "korean": "그림",
+      "msgid": "Drawing",
+      "roles": [
+        "그림"
+      ]
+    },
+    "ui/gtk/ad2dbca791c67614": {
+      "component": "po",
+      "context": "",
+      "korean": "글꼴",
+      "msgid": "Font",
+      "roles": [
+        "글꼴"
+      ]
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "ui/libreoffice/64c92fb6ba8ba473": {
+      "component": "cui",
+      "context": "bulletandposition|bulletft",
+      "korean": "글자:",
+      "msgid": "Character:",
+      "roles": [
+        "글자"
+      ]
+    },
+    "ui/libreoffice/5c9c93d4e79f013e": {
+      "component": "vcl",
+      "context": "SV_APP_DEFAULT",
+      "korean": "기본",
+      "msgid": "default",
+      "roles": [
+        "기본"
+      ]
+    },
+    "ui/libreoffice/f5c84436515557c6": {
+      "component": "dbaccess",
+      "context": "relationdialog|adddefault",
+      "korean": "기본값 설정(_D)",
+      "msgid": "Set _default",
+      "roles": [
+        "기본값설정"
+      ]
+    },
+    "ui/libreoffice/97a030089de14e24": {
+      "component": "sc",
+      "context": "SC_OPCODE_REPLACE",
+      "korean": "길이",
+      "msgid": "Length",
+      "roles": [
+        "길이"
+      ]
+    },
+    "ui/libreoffice/dbef70447901f730": {
+      "component": "svx",
+      "context": "docking3deffects|depthft",
+      "korean": "깊이(_D)",
+      "msgid": "_Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wikt-native/Kabyle/tamurt": {
+      "url": "https://en.wiktionary.org/wiki/tamurt#Kabyle",
+      "language": "kab"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/libreoffice/fd798b6e034b7a70": {
+      "component": "dbaccess",
+      "context": "migrationwarndialog|later",
+      "korean": "나중에(_L)",
+      "msgid": "_Later",
+      "roles": [
+        "나중에"
+      ]
+    },
+    "commonvoice/kab/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kab/pages/datasets.ftl"
+    },
+    "ui/libreoffice/3d4a13fea62a09d9": {
+      "component": "svx",
+      "context": "classificationdialog|label-Content",
+      "korean": "내용",
+      "msgid": "Content",
+      "roles": [
+        "내용"
+      ]
+    },
+    "ui/gtk/d8431b59d8094cdf": {
+      "component": "po",
+      "context": "",
+      "korean": "너비",
+      "msgid": "Width",
+      "roles": [
+        "너비"
+      ]
+    },
+    "commonvoice/kab/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kab/pages/demo.ftl"
+    },
+    "wikt-native/Kabyle/awal": {
+      "url": "https://en.wiktionary.org/wiki/awal#Kabyle",
+      "language": "kab"
+    },
+    "ui/gtk/05ba1407caa14510": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "단위",
+      "msgid": "Unit",
+      "roles": [
+        "단위"
+      ]
+    },
+    "ui/gtk/5aed754f0aa692e2": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기",
+      "msgid": "Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "ui/gtk/36abc913b9ba5188": {
+      "component": "po",
+      "context": "",
+      "korean": "대상",
+      "msgid": "Target",
+      "roles": [
+        "대상"
+      ]
+    },
+    "wikt-native/Kabyle/afus": {
+      "url": "https://en.wiktionary.org/wiki/afus#Kabyle",
+      "language": "kab"
+    },
+    "commonvoice/kab/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kab/pages/common.ftl"
+    },
+    "ui/libreoffice/0765ddf50e17f654": {
+      "component": "cui",
+      "context": "borderpage|sync",
+      "korean": "동기화",
+      "msgid": "Synchronize",
+      "roles": [
+        "동기화"
+      ]
+    },
+    "ui/gtk/deb5f0947cc1e3f4": {
+      "component": "po",
+      "context": "",
+      "korean": "동작",
+      "msgid": "Action",
+      "roles": [
+        "동작"
+      ]
+    },
+    "wikt-native/Kabyle/sin": {
+      "url": "https://en.wiktionary.org/wiki/sin#Kabyle",
+      "language": "kab"
+    },
+    "commonvoice/kab/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kab/pages/demo.ftl"
+    },
+    "ui/gnome-builder": {
+      "sha256": "4687b93c47cd1e33665a2dc503790b6213ee827872fc004d978d14bcbfa9b495",
+      "url": "https://download.gnome.org/sources/gnome-builder/47/gnome-builder-47.2.tar.xz"
+    },
+    "ui/gnome-builder/082e5901231d2767": {
+      "component": "po",
+      "context": "",
+      "korean": "라이브러리",
+      "msgid": "Library",
+      "roles": [
+        "라이브러리"
+      ]
+    },
+    "ui/libreoffice/7fd4c35f8df13346": {
+      "component": "svx",
+      "context": "RID_SVXSTR_RECOVERYONLY_FINISH",
+      "korean": "마침(~F)",
+      "msgid": "~Finish",
+      "roles": [
+        "마침"
+      ]
+    },
+    "ui/libreoffice/63719ece4f25dcdf": {
+      "component": "svx",
+      "context": "imapdialog|TBI_MACRO",
+      "korean": "매크로...",
+      "msgid": "Macro...",
+      "roles": [
+        "매크로"
+      ]
+    },
+    "ui/gtk/0e4d38536d49d9ad": {
+      "component": "po",
+      "context": "",
+      "korean": "명령행",
+      "msgid": "Command Line",
+      "roles": [
+        "명령줄"
+      ]
+    },
+    "ui/gtk/6833f4017cad01a8": {
+      "component": "po",
+      "context": "",
+      "korean": "모드",
+      "msgid": "Mode",
+      "roles": [
+        "모드"
+      ]
+    },
+    "ui/libreoffice/26202130f57b1dd5": {
+      "component": "svx",
+      "context": "redlinecontrol|view",
+      "korean": "목록",
+      "msgid": "List",
+      "roles": [
+        "목록"
+      ]
+    },
+    "ui/libreoffice/e61d92fa4781193b": {
+      "component": "vcl",
+      "context": "SV_BUTTONTEXT_IGNORE",
+      "korean": "무시(~I)",
+      "msgid": "~Ignore",
+      "roles": [
+        "무시"
+      ]
+    },
+    "ui/libreoffice/26e52601a5874f73": {
+      "component": "cui",
+      "context": "optctlpage|numerals",
+      "korean": "문맥",
+      "msgid": "Context",
+      "roles": [
+        "문맥"
+      ]
+    },
+    "ui/gnome-builder/6a68a41e40649ed4": {
+      "component": "po",
+      "context": "",
+      "korean": "문서",
+      "msgid": "Documentation",
+      "roles": [
+        "문서"
+      ]
+    },
+    "wikt-fr/40026968/3": {
+      "entry": "caractère",
+      "role": "문자",
+      "translation_section": 3,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40026968"
+    },
+    "ui/gtk/51c7679061863427": {
+      "component": "po",
+      "context": "",
+      "korean": "바꾸기(_R)",
+      "msgid": "_Replace",
+      "roles": [
+        "바꾸기"
+      ]
+    },
+    "ui/gtk/60041dd87409b06f": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "ui/libreoffice/c6f7f203368189ec": {
+      "component": "sc",
+      "context": "RID_FUNCTION_CATEGORIES",
+      "korean": "배열",
+      "msgid": "Array",
+      "roles": [
+        "배열"
+      ]
+    },
+    "ui/libreoffice/955a34cb783ae2f2": {
+      "component": "sc",
+      "context": "randomnumbergenerator|distribution-label",
+      "korean": "배포:",
+      "msgid": "Distribution:",
+      "roles": [
+        "배포"
+      ]
+    },
+    "ui/libreoffice/f610103f1760dc15": {
+      "component": "basctl",
+      "context": "dockingwatch|RID_STR_WATCHVARIABLE",
+      "korean": "변수",
+      "msgid": "Variable",
+      "roles": [
+        "변수"
+      ]
+    },
+    "ui/gtk/c3d9f540b5890330": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "변환(_C)",
+      "msgid": "_Convert",
+      "roles": [
+        "변환"
+      ]
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/1e47823200252a28": {
+      "component": "po",
+      "context": "shortcut window",
+      "korean": "보기",
+      "msgid": "View",
+      "roles": [
+        "보기"
+      ]
+    },
+    "ui/libreoffice/1bac23feaf43a440": {
+      "component": "sfx2",
+      "context": "STR_PDF_EXPORT_SEND",
+      "korean": "보내기",
+      "msgid": "Send",
+      "roles": [
+        "보내기"
+      ]
+    },
+    "ui/libreoffice/d3f370c7ab487442": {
+      "component": "sfx2",
+      "context": "securityinfopage|protect",
+      "korean": "보호...",
+      "msgid": "Protect...",
+      "roles": [
+        "보호"
+      ]
+    },
+    "ui/gtk/97807e05d1b96ec9": {
+      "component": "po",
+      "context": "",
+      "korean": "복사",
+      "msgid": "Copy",
+      "roles": [
+        "복사"
+      ]
+    },
+    "ui/gtk/36bfcea686b4d451": {
+      "component": "po",
+      "context": "",
+      "korean": "붙여넣기",
+      "msgid": "Paste",
+      "roles": [
+        "붙여넣기"
+      ]
+    },
+    "ui/gnome-builder/ffd8b8240dc4a926": {
+      "component": "po",
+      "context": "",
+      "korean": "클립보드",
+      "msgid": "Clipboard",
+      "roles": [
+        "붙임판"
+      ]
+    },
+    "ui/gnome-builder/10c8df11ffcf6506": {
+      "component": "po",
+      "context": "",
+      "korean": "사용자",
+      "msgid": "User",
+      "roles": [
+        "사용자"
+      ]
+    },
+    "ui/libreoffice/6115ee9293292e86": {
+      "component": "svtools",
+      "context": "STR_SVT_COLLATE_DICTIONARY",
+      "korean": "사전",
+      "msgid": "Dictionary",
+      "roles": [
+        "사전"
+      ]
+    },
+    "ui/gtk/1b11abb1df03d180": {
+      "component": "po",
+      "context": "",
+      "korean": "상태",
+      "msgid": "State",
+      "roles": [
+        "상태"
+      ]
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/4db13c920910af6d": {
+      "component": "sc",
+      "context": "movecopysheet|newNameLabel",
+      "korean": "새 이름(_N)",
+      "msgid": "New _name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/libreoffice/02de2a3293f4deb6": {
+      "component": "sc",
+      "context": "SC_OPCODE_DDE",
+      "korean": "서버",
+      "msgid": "Server",
+      "roles": [
+        "서버"
+      ]
+    },
+    "ui/libreoffice/74ec0397d624d287": {
+      "component": "sfx2",
+      "context": "STR_GID_FORMAT",
+      "korean": "서식",
+      "msgid": "Format",
+      "roles": [
+        "서식"
+      ]
+    },
+    "ui/gtk/c89a6cb738c2139e": {
+      "component": "po",
+      "context": "",
+      "korean": "선택(_L)",
+      "msgid": "Se_lection",
+      "roles": [
+        "선택"
+      ]
+    },
+    "ui/libreoffice/29c4cb07d8bf5f46": {
+      "component": "sfx2",
+      "context": "STR_GID_OPTIONS",
+      "korean": "선택사항",
+      "msgid": "Options",
+      "roles": [
+        "선택사항"
+      ]
+    },
+    "ui/gtk/2762d4edf524f1a9": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "설정",
+      "msgid": "Settings",
+      "roles": [
+        "설정"
+      ]
+    },
+    "ui/gnome-builder/546f77ba6c19bf7a": {
+      "component": "po",
+      "context": "",
+      "korean": "설치(_I)",
+      "msgid": "_Install",
+      "roles": [
+        "설치"
+      ]
+    },
+    "ui/gnome-builder/f346cacb6df5cc7e": {
+      "component": "po",
+      "context": "",
+      "korean": "성공",
+      "msgid": "Success",
+      "roles": [
+        "성공"
+      ]
+    },
+    "ui/nautilus/3e28ea53311746cb": {
+      "component": "po",
+      "context": "",
+      "korean": "소유자",
+      "msgid": "Owner",
+      "roles": [
+        "소유자"
+      ]
+    },
+    "ui/libreoffice/c195335caddc066e": {
+      "component": "dbaccess",
+      "context": "generalspecialjdbcdetailspage|socketLabel",
+      "korean": "소켓:",
+      "msgid": "Socket:",
+      "roles": [
+        "소켓"
+      ]
+    },
+    "ui/gtk/832bd684f18747aa": {
+      "component": "po",
+      "context": "",
+      "korean": "속성",
+      "msgid": "Attribute",
+      "roles": [
+        "속성"
+      ]
+    },
+    "ui/libreoffice/c9c4ca6370b242f4": {
+      "component": "svx",
+      "context": "chinesedictionary|modify",
+      "korean": "수정(_M)",
+      "msgid": "_Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/9e8ba9fd344febf1": {
+      "component": "dbaccess",
+      "context": "sortdialog|label6",
+      "korean": "순서",
+      "msgid": "Order",
+      "roles": [
+        "순서"
+      ]
+    },
+    "ui/glib": {
+      "sha256": "05c2031f9bdf6b5aba7a06ca84f0b4aced28b19bf1b50c6ab25cc675277cbc3f",
+      "url": "https://download.gnome.org/sources/glib/2.82/glib-2.82.5.tar.xz"
+    },
+    "ui/glib/853cc8a32692dc34": {
+      "component": "po",
+      "context": "",
+      "korean": "숨김\n",
+      "msgid": "hidden\n",
+      "roles": [
+        "숨김"
+      ]
+    },
+    "ui/libreoffice/e57a31703aa1b1e8": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_TIME",
+      "korean": "시간",
+      "msgid": "Time",
+      "roles": [
+        "시간"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "ui/gtk/4e642b4da3cc3aaa": {
+      "component": "po",
+      "context": "",
+      "korean": "압축",
+      "msgid": "Archive",
+      "roles": [
+        "압축"
+      ]
+    },
+    "ui/gtk/dfc52eff96d05161": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "여백",
+      "msgid": "Margin",
+      "roles": [
+        "여백"
+      ]
+    },
+    "ui/gtk/4785f10a2c018e65": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_N)",
+      "msgid": "Co_nnect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/gtk/70056d64bcdbfcce": {
+      "component": "po",
+      "context": "",
+      "korean": "연결 끊기",
+      "msgid": "Disconnect",
+      "roles": [
+        "연결끊기"
+      ]
+    },
+    "ui/gtk/f357a636d8d50424": {
+      "component": "po",
+      "context": "",
+      "korean": "연결됨",
+      "msgid": "Connected",
+      "roles": [
+        "연결됨"
+      ]
+    },
+    "ui/libreoffice/03661cf47f52b89e": {
+      "component": "svx",
+      "context": "colsmenu|column",
+      "korean": "열...",
+      "msgid": "Column...",
+      "roles": [
+        "열"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "ui/nautilus/9538a137951cd508": {
+      "component": "po",
+      "context": "",
+      "korean": "예제: ",
+      "msgid": "Examples: ",
+      "roles": [
+        "예제"
+      ]
+    },
+    "ui/libreoffice/a676c1110a71c34f": {
+      "component": "dbaccess",
+      "context": "STR_EXCEPTION_ERRORCODE",
+      "korean": "오류 코드",
+      "msgid": "Error code",
+      "roles": [
+        "오류값"
+      ]
+    },
+    "ui/gtk/4a89e5ce60013949": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "오른쪽(_R)",
+      "msgid": "_Right",
+      "roles": [
+        "오른쪽"
+      ]
+    },
+    "ui/gtk/ee2d65d716bcff19": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "왼쪽(_L)",
+      "msgid": "_Left",
+      "roles": [
+        "왼쪽"
+      ]
+    },
+    "ui/gnome-builder/11d41ea092170f62": {
+      "component": "po",
+      "context": "",
+      "korean": "요약",
+      "msgid": "Summary",
+      "roles": [
+        "요약"
+      ]
+    },
+    "ui/nautilus/520c20785188294a": {
+      "component": "po",
+      "context": "",
+      "korean": "운영체제",
+      "msgid": "Operating System",
+      "roles": [
+        "운영체제",
+        "체계"
+      ]
+    },
+    "ui/libreoffice/406d822ed797f31f": {
+      "component": "svtools",
+      "context": "STR_DESCRIPTION_SOURCEFILE",
+      "korean": "원본 코드",
+      "msgid": "Source code",
+      "roles": [
+        "원문"
+      ]
+    },
+    "ui/gnome-builder/fc37207c12ba0519": {
+      "component": "po",
+      "context": "",
+      "korean": "웹",
+      "msgid": "Web",
+      "roles": [
+        "웹"
+      ]
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/gtk/0b99c5b0c00a3636": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "위치",
+      "msgid": "Position",
+      "roles": [
+        "위치"
+      ]
+    },
+    "ui/libreoffice/680f90bb786e8f2c": {
+      "component": "svtools",
+      "context": "STR_SVT_COLLATE_UNICODE",
+      "korean": "유니코드",
+      "msgid": "Unicode",
+      "roles": [
+        "유니코드"
+      ]
+    },
+    "ui/libreoffice/c2742fbd8c63866e": {
+      "component": "sfx2",
+      "context": "editdurationdialog|negative",
+      "korean": "음수(_N)",
+      "msgid": "_Negative",
+      "roles": [
+        "음수"
+      ]
+    },
+    "ui/libreoffice/e8848168f6e0cb7d": {
+      "component": "sc",
+      "context": "STR_UNDO_MOVE",
+      "korean": "이동",
+      "msgid": "Move",
+      "roles": [
+        "이동"
+      ]
+    },
+    "ui/libreoffice/cb85db0002355232": {
+      "component": "filter",
+      "context": "pdfsignpage|label14",
+      "korean": "이유:",
+      "msgid": "Reason:",
+      "roles": [
+        "이유"
+      ]
+    },
+    "ui/libreoffice/b47c51753ad55bac": {
+      "component": "cui",
+      "context": "numberingoptionspage|suffixft",
+      "korean": "이후:",
+      "msgid": "After:",
+      "roles": [
+        "이후"
+      ]
+    },
+    "ui/glib/ba23e6e8b44596bf": {
+      "component": "po",
+      "context": "",
+      "korean": "인수:\n",
+      "msgid": "Arguments:\n",
+      "roles": [
+        "인수"
+      ]
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "ui/libreoffice/412b3fe9613cb700": {
+      "component": "svx",
+      "context": "adddataitemdialog|datatypeft",
+      "korean": "데이터 형식(_D):",
+      "msgid": "_Data type:",
+      "roles": [
+        "자료형"
+      ]
+    },
+    "wd/Q251": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q251.json",
+      "revision": 2582093256
+    },
+    "ui/libreoffice/95fd8b8a9332b1a8": {
+      "component": "svx",
+      "context": "RID_SVXSTR_ERR_OLD_PASSWD",
+      "korean": "잘못된 암호",
+      "msgid": "Invalid password",
+      "roles": [
+        "잘못된암호"
+      ]
+    },
+    "ui/libreoffice/976c9c2982d4019a": {
+      "component": "sc",
+      "context": "notebookbar_groups|lockb",
+      "korean": "잠금",
+      "msgid": "Lock",
+      "roles": [
+        "잠금"
+      ]
+    },
+    "ui/gnome-builder/a4cb068647386f3d": {
+      "component": "po",
+      "context": "",
+      "korean": "장치",
+      "msgid": "Device",
+      "roles": [
+        "장치"
+      ]
+    },
+    "commonvoice/kab/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kab/pages/profile/info.ftl"
+    },
+    "ui/libreoffice/9eb54facc7255ac2": {
+      "component": "dbaccess",
+      "context": "generalspecialjdbcdetailspage|label3",
+      "korean": "포트 번호(_P):",
+      "msgid": "_Port number:",
+      "roles": [
+        "접속번호"
+      ]
+    },
+    "ui/libreoffice/e1869bf0d3273a21": {
+      "component": "sc",
+      "context": "SC_OPCODE_GCD",
+      "korean": "정수 ",
+      "msgid": "Integer ",
+      "roles": [
+        "정수"
+      ]
+    },
+    "ui/libreoffice/abce44ecd0e1a9de": {
+      "component": "dbaccess",
+      "context": "copytablepage|def",
+      "korean": "정의(_I)",
+      "msgid": "Def_inition",
+      "roles": [
+        "정의"
+      ]
+    },
+    "ui/libreoffice/407d857343cd6c8e": {
+      "component": "dbaccess",
+      "context": "querypropertiesdialog|limit-label",
+      "korean": "제한:",
+      "msgid": "Limit:",
+      "roles": [
+        "제한"
+      ]
+    },
+    "ui/libreoffice/63e3e04968c904ad": {
+      "component": "svx",
+      "context": "adddataitemdialog|calculatecond",
+      "korean": "조건",
+      "msgid": "Condition",
+      "roles": [
+        "조건"
+      ]
+    },
+    "ui/gtk/aa70ae276ed11a54": {
+      "component": "po",
+      "context": "",
+      "korean": "주소",
+      "msgid": "Address",
+      "roles": [
+        "주소"
+      ]
+    },
+    "ui/gnome-builder/9fdd8e72d6da9130": {
+      "component": "po",
+      "context": "",
+      "korean": "줄",
+      "msgid": "Line",
+      "roles": [
+        "줄"
+      ]
+    },
+    "ui/libreoffice/ad92a177b87bc511": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "줄 간격",
+      "msgid": "Line spacing",
+      "roles": [
+        "줄간격"
+      ]
+    },
+    "ui/gtk/6ffda5fd75fe43e2": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "ui/gtk/14b30289393fb03b": {
+      "component": "po",
+      "context": "",
+      "korean": "지금(_N)",
+      "msgid": "_Now",
+      "roles": [
+        "지금"
+      ]
+    },
+    "commonvoice/kab/pages/common.ftl#delete": {
+      "key": "delete",
+      "english": "Delete",
+      "korean": "삭제",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kab/pages/common.ftl"
+    },
+    "ui/libreoffice/d13f933c25dfef3f": {
+      "component": "sc",
+      "context": "pagetemplatedialog|page",
+      "korean": "쪽",
+      "msgid": "Page",
+      "roles": [
+        "쪽"
+      ]
+    },
+    "ui/libreoffice/9f9fa95c9ef33971": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_TRUE",
+      "korean": "참",
+      "msgid": "True",
+      "roles": [
+        "참"
+      ]
+    },
+    "ui/libreoffice/f1ed8142e63429c0": {
+      "component": "svx",
+      "context": "RID_STR_DATANAV_SUBM_REF",
+      "korean": "참조: ",
+      "msgid": "Reference: ",
+      "roles": [
+        "참조"
+      ]
+    },
+    "ui/gtk/528cf8107333e52d": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "창",
+      "msgid": "Window",
+      "roles": [
+        "창"
+      ]
+    },
+    "commonvoice/kab/pages/common.ftl#searchbox-default-aria-label": {
+      "key": "searchbox-default-aria-label",
+      "english": "Search",
+      "korean": "검색",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kab/pages/common.ftl"
+    },
+    "ui/gtk/fa54b9a80dc68ae8": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "채움",
+      "msgid": "Fill",
+      "roles": [
+        "채움"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "ui/gtk/010719367df85f87": {
+      "component": "po",
+      "context": "",
+      "korean": "최근",
+      "msgid": "Recent",
+      "roles": [
+        "최근"
+      ]
+    },
+    "ui/libreoffice/d9b6bb85e0bebf57": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최대",
+      "msgid": "Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "ui/libreoffice/5ff2eba703adde53": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최소",
+      "msgid": "Minimum",
+      "roles": [
+        "최소"
+      ]
+    },
+    "ui/gtk/84220478db5f0902": {
+      "component": "po",
+      "context": "",
+      "korean": "출력",
+      "msgid": "output",
+      "roles": [
+        "출력"
+      ]
+    },
+    "ui/glib/df7ac0f6ee5997a1": {
+      "component": "po",
+      "context": "",
+      "korean": "출력 파일",
+      "msgid": "Output file",
+      "roles": [
+        "출력파일"
+      ]
+    },
+    "ui/gtk/3b3402d08fc2b652": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "커서",
+      "msgid": "Cursor",
+      "roles": [
+        "커서"
+      ]
+    },
+    "ui/gtk/00d9ea57eea249ec": {
+      "component": "po",
+      "context": "",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "ui/libreoffice/0fff8db88926b4da": {
+      "component": "cui",
+      "context": "javaclasspathdialog|JavaClassPath",
+      "korean": "클래스 경로",
+      "msgid": "Class Path",
+      "roles": [
+        "클래스경로"
+      ]
+    },
+    "ui/gnome-builder/e996a4f0adf18a4c": {
+      "component": "po",
+      "context": "",
+      "korean": "터미널",
+      "msgid": "Terminal",
+      "roles": [
+        "터미널"
+      ]
+    },
+    "ui/libreoffice/38d789ae55867e43": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_COMMUNICATION",
+      "korean": "통신",
+      "msgid": "Communication",
+      "roles": [
+        "통신"
+      ]
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "ui/libreoffice/a923eaa06550fd8c": {
+      "component": "cui",
+      "context": "spellingdialog|insert",
+      "korean": "특수 문자",
+      "msgid": "Special Character",
+      "roles": [
+        "특수문자"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "ui/gtk/ba8235817b8cc2e5": {
+      "component": "po",
+      "context": "",
+      "korean": "파일",
+      "msgid": "File",
+      "roles": [
+        "파일"
+      ]
+    },
+    "ui/nautilus/bb6e6b5c05b9dc6d": {
+      "component": "po",
+      "context": "",
+      "korean": "파일 열기",
+      "msgid": "Open File",
+      "roles": [
+        "파일열기"
+      ]
+    },
+    "ui/gtk/beed4b8dd9c53e3d": {
+      "component": "po",
+      "context": "",
+      "korean": "파일시스템",
+      "msgid": "File System",
+      "roles": [
+        "파일체계"
+      ]
+    },
+    "ui/gtk/1c2b451e803c1111": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "패턴",
+      "msgid": "Pattern",
+      "roles": [
+        "패턴"
+      ]
+    },
+    "ui/gtk/2f7f01430546bc23": {
+      "component": "po",
+      "context": "Action name",
+      "korean": "편집",
+      "msgid": "Edit",
+      "roles": [
+        "편집"
+      ]
+    },
+    "ui/gnome-builder/dcb58c629eaee4d2": {
+      "component": "po",
+      "context": "",
+      "korean": "텍스트 편집기",
+      "msgid": "Text Editor",
+      "roles": [
+        "편집기"
+      ]
+    },
+    "ui/libreoffice/976fe587f6e22673": {
+      "component": "svx",
+      "context": "RID_RSC_TABWIN_PREFIX",
+      "korean": "표",
+      "msgid": "Table",
+      "roles": [
+        "표"
+      ]
+    },
+    "ui/nautilus/1fe92e9817463eb4": {
+      "component": "po",
+      "context": "",
+      "korean": "풀기",
+      "msgid": "Extract",
+      "roles": [
+        "풀기"
+      ]
+    },
+    "ui/gtk/8a960605601e9239": {
+      "component": "po",
+      "context": "",
+      "korean": "프로그램",
+      "msgid": "Program",
+      "roles": [
+        "프로그램"
+      ]
+    },
+    "ui/gtk/c2bab480a2dd1121": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "ui/libreoffice/776ce4b391d532c3": {
+      "component": "sc",
+      "context": "pivotfilterdialog|label3",
+      "korean": "필드명",
+      "msgid": "Field name",
+      "roles": [
+        "필드이름"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "ui/gnome-builder/d5ca90ac94770d52": {
+      "component": "po",
+      "context": "",
+      "korean": "함수",
+      "msgid": "Function",
+      "roles": [
+        "함수"
+      ]
+    },
+    "ui/libreoffice/31cc81ab3ef514dc": {
+      "component": "svx",
+      "context": "functionmenu|sum",
+      "korean": "합",
+      "msgid": "Sum",
+      "roles": [
+        "합"
+      ]
+    },
+    "ui/gtk/85dfa12d3fe480f7": {
+      "component": "po",
+      "context": "printing option",
+      "korean": "해상도",
+      "msgid": "Resolution",
+      "roles": [
+        "해상도"
+      ]
+    },
+    "ui/libreoffice/7168b46f550d4995": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "행",
+      "msgid": "Row",
+      "roles": [
+        "행"
+      ]
+    },
+    "ui/libreoffice/0d95b52504a64ea2": {
+      "component": "svtools",
+      "context": "STR_SVT_HOST",
+      "korean": "호스트",
+      "msgid": "host",
+      "roles": [
+        "호스트"
+      ]
+    },
+    "ui/gtk/ae7e01f36b8da1ac": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "화면",
+      "msgid": "Screen",
+      "roles": [
+        "화면"
+      ]
+    },
+    "ui/libreoffice/2af532a5d4e475c2": {
+      "component": "svx",
+      "context": "RID_SVXSTR_BITMAP",
+      "korean": "비트맵",
+      "msgid": "Bitmap",
+      "roles": [
+        "화상"
+      ]
+    },
+    "ui/libreoffice/106c083572856f38": {
+      "component": "desktop",
+      "context": "RID_STR_PACKAGE_BUNDLE",
+      "korean": "확장",
+      "msgid": "Extension",
+      "roles": [
+        "확장"
+      ]
+    },
+    "ui/libreoffice/d397b7025ae62fa7": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_ENVIRONMENT",
+      "korean": "환경",
+      "msgid": "Environment",
+      "roles": [
+        "환경"
+      ]
+    },
+    "ui/gtk/bf46653e269a7507": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "활성",
+      "msgid": "Active",
+      "roles": [
+        "활성"
+      ]
+    },
+    "ui/libreoffice/9b8c49f563888432": {
+      "component": "desktop",
+      "context": "RID_CTX_ITEM_ENABLE",
+      "korean": "활성화(~E)",
+      "msgid": "~Enable",
+      "roles": [
+        "활성화"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_awal",
+      "subject_role": "단어",
+      "attestation": [
+        "awal",
+        "wikt-native/Kabyle",
+        {
+          "entry_language": "Kabyle",
+          "form": "*a-βwal",
+          "language": "ber-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Kabyle/awal": {
+          "url": "https://en.wiktionary.org/wiki/awal#Kabyle",
+          "language": "kab"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Tutlayt",
+      "subject_role": "언어",
+      "attestation": [
+        "Tutlayt",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "kab",
+          "form": "tutlayt",
+          "language": "shy",
+          "relation": "learned borrowing"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

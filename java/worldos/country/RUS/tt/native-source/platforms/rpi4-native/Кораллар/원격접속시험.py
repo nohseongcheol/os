@@ -139,22 +139,22 @@ def эшләтү():
             отчет_VALUE['checks'].append('VNC incorrect password rejected')
             ялгау,халәт_VALUE=화면인증(Caylaw['vnc_password']);assert халәт_VALUE==0
             with ялгау:
-                ялгау.sendall(b'\x01');초기=정확히(ялгау,24);너비,높이=struct.unpack('!HH',초기[:4]);исем=정확히(ялгау,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==исем
+                ялгау.sendall(b'\x01');초기=정확히(ялгау,24);киңлек,Биеклек=struct.unpack('!HH',초기[:4]);исем=정확히(ялгау,struct.unpack('!I',초기[20:24])[0])
+                assert (киңлек,Биеклек)==(640,480) and b'jkoros native'==исем
                 def 화면(증분=0):
-                    ялгау.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(ялгау,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    сызым_VALUE=bytearray(너비*높이*4)
+                    ялгау.sendall(struct.pack('!BBHHHH',3,증분,0,0,киңлек,Биеклек));머리=정확히(ялгау,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    сызым_VALUE=bytearray(киңлек*Биеклек*4)
                     for _ in range(수):
-                        X_координатасы,세로좌표,영역너비,영역높이,ысул_MODE=struct.unpack('!HHHHi',정확히(ялгау,12));assert ысул_MODE==0 and X_координатасы+영역너비<=너비 and 세로좌표+영역높이<=높이
+                        X_координатасы,세로좌표,영역너비,영역높이,ысул_MODE=struct.unpack('!HHHHi',정확히(ялгау,12));assert ысул_MODE==0 and X_координатасы+영역너비<=киңлек and 세로좌표+영역높이<=Биеклек
                         нокта=정확히(ялгау,영역너비*영역높이*4);합계+=len(нокта)
-                        for юл in range(영역높이):сызым_VALUE[((세로좌표+юл)*너비+X_координатасы)*4:((세로좌표+юл)*너비+X_координатасы+영역너비)*4]=нокта[юл*영역너비*4:(юл+1)*영역너비*4]
+                        for юл in range(영역높이):сызым_VALUE[((세로좌표+юл)*киңлек+X_координатасы)*4:((세로좌표+юл)*киңлек+X_координатасы+영역너비)*4]=нокта[юл*영역너비*4:(юл+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(сызым_VALUE),'raw','BGRX').save(str(출력/'native-vnc.png'))
+                        Image.frombytes('RGB',(киңлек,Биеклек),bytes(сызым_VALUE),'raw','BGRX').save(str(출력/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=화면();assert 수>0 and 합계==киңлек*Биеклек*4
                 отчет_VALUE['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=화면(1);assert 합계<киңлек*Биеклек*4
                 отчет_VALUE['checks'].append('RFB incremental update')
                 처음=len(LOG_юл)
                 for символ_VALUE_068c2631 in 'echo VNC_NATIVE_PASS\r':

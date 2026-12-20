@@ -38,5 +38,219 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Səbəro",
+      "오류": "Xəto",
+      "크기": "Pamjə",
+      "파일": "Fajl",
+      "도구": "Diləgon",
+      "취소": "Ohašte",
+      "값": "Məno",
+      "높이": "Hündürlük",
+      "둘": "dı",
+      "색": "rang",
+      "설명": "Təsvir",
+      "암호": "Parol",
+      "언어": "Zıvon",
+      "오른쪽": "rost",
+      "하나": "i",
+      "계층": "ğat",
+      "규칙": "ğanün",
+      "길이": "dırozi",
+      "단어": "qəp",
+      "둘째": "dıminci",
+      "test_낱말": "test_qəp",
+      "test_언어": "test_Zıvon",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Məno",
+      "mw/redirect-value"
+    ],
+    "계층": [
+      "ğat",
+      "wikt-native/Talysh",
+      {
+        "entry_language": "Talysh",
+        "form": "qat",
+        "language": "az",
+        "relation": "borrowed"
+      }
+    ],
+    "규칙": [
+      "ğanün",
+      "wikt-native/Talysh",
+      {
+        "entry_language": "Talysh",
+        "form": "قانون",
+        "language": "ar",
+        "relation": "derived"
+      }
+    ],
+    "길이": [
+      "dırozi",
+      "wikt-native/Talysh"
+    ],
+    "높이": [
+      "Hündürlük",
+      "wd/P2048"
+    ],
+    "단어": [
+      "qəp",
+      "wikt-native/Talysh"
+    ],
+    "도구": [
+      "Diləgon",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "dı",
+      "wikt/two"
+    ],
+    "둘째": [
+      "dıminci",
+      "wikt-native/Talysh"
+    ],
+    "색": [
+      "rang",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Təsvir",
+      "mw/listfiles_description"
+    ],
+    "암호": [
+      "Parol",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Zıvon",
+      "mw/pagelang-language"
+    ],
+    "오른쪽": [
+      "rost",
+      "wikt/right"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "i",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Talysh/ğat": {
+      "url": "https://en.wiktionary.org/wiki/%C4%9Fat#Talysh",
+      "language": "tly"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Talysh/ğanün": {
+      "url": "https://en.wiktionary.org/wiki/%C4%9Fan%C3%BCn#Talysh",
+      "language": "tly"
+    },
+    "wikt-native/Talysh/dırozi": {
+      "url": "https://en.wiktionary.org/wiki/d%C4%B1rozi#Talysh",
+      "language": "tly"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt-native/Talysh/qəp": {
+      "url": "https://en.wiktionary.org/wiki/q%C9%99p#Talysh",
+      "language": "tly"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Talysh/dıminci": {
+      "url": "https://en.wiktionary.org/wiki/d%C4%B1minci#Talysh",
+      "language": "tly"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_qəp",
+      "subject_role": "단어",
+      "attestation": [
+        "qəp",
+        "wikt-native/Talysh"
+      ],
+      "sources": {
+        "wikt-native/Talysh/qəp": {
+          "url": "https://en.wiktionary.org/wiki/q%C9%99p#Talysh",
+          "language": "tly"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Zıvon",
+      "subject_role": "언어",
+      "attestation": [
+        "Zıvon",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

@@ -22,7 +22,7 @@ def Kør_2():
     가변매개함수 = set()
     나무들 = {}
     공용번역기들 = [lager_rod/'compiler/compiler.py', lager_rod/'compiler/기계어미리번역.py']
-    for Sti in list((To_do_rod/'Værktøjer').glob('*.py')) + list((To_do_rod/'예제').rglob('*.py')) + 공용번역기들:
+    for Sti in list((To_do_rod/'Værktøjer').glob('*.py')) + list((To_do_rod/'Eksempler').rglob('*.py')) + 공용번역기들:
         if Sti.name.endswith(('이름반영.py', '이름분석.py')): continue
         fil_TÆL += 1
         나무 = ast.parse(Sti.read_text()); 나무들[Sti] = 나무
@@ -52,9 +52,9 @@ def Kør_2():
         Forrige_vare, aktuel_vare, Proces_VÆRDI_post = Linje.split('\t')
         if not (To_do_rod/aktuel_vare).is_file(): 실패들.append('flytte_VÆRDI_83b651b8 Fil 없음: '+aktuel_vare)
         if Proces_VÆRDI_post == '호환진입점유지' and not (To_do_rod/Forrige_vare).is_file(): 실패들.append('호환 indgangspunkt 없음: '+Forrige_vare)
-    예제 = (To_do_rod.parents[1]/'example/java/Netværkseksempel.java').read_text()
+    Eksempler = (To_do_rod.parents[1]/'example/java/Netværkseksempel.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in Eksempler: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for Sti in sorted((To_do_rod.parents[1]/'example/java').glob('*.java')):
@@ -69,14 +69,14 @@ def Kør_2():
             실패들.append(Navn+': Dansk 직접 구현에 표준 objekt_VÆRDI 래퍼가 남았습니다.')
     시언어예제 = (To_do_rod.parents[1]/'example/c/Netværkseksempel.c').read_text()
     for Navn in ('AF_INET', 'SOCK_DGRAM', 'IPPROTO_UDP', 'pk_sockaddr', 'sin_family', 'sin_port', 'sin_addr', 's_addr'):
-        if Navn in 시언어예제: 실패들.append('C 통신 예제에 남은 표준 Navn: '+Navn)
+        if Navn in 시언어예제: 실패들.append('C kommunikation 예제에 남은 표준 Navn: '+Navn)
     파이썬예제 = (To_do_rod.parents[1]/'example/python/Netværkseksempel.py').read_text()
-    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python 통신 예제에 남은 표준 undtagelse 직접 brug_VÆRDI')
+    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python kommunikation 예제에 남은 표준 undtagelse 직접 brug_VÆRDI')
     머리 = (To_do_rod.parents[1]/'posix-kor/arm64-native/포함/통신규약.h').read_text()
     for Navn in ('net_serie', 'datagram_socket', 'datagram_protokol', 'socket_mail', 'net_socket_mail', 'åbne_slutpunkt', 'maile_datagram_data'):
-        if re.search(r'^#define\s+'+Navn+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 makro_VÆRDI brug_VÆRDI: '+Navn)
+        if re.search(r'^#define\s+'+Navn+r'\b', 머리, re.M): 실패들.append('C 직접 implementering 대신 makro_VÆRDI brug_VÆRDI: '+Navn)
     자바파일수 = 0
-    for rod_VÆRDI in ('KILDE', 'bruger/자바', '한국어자바'):
+    for rod_VÆRDI in ('KILDE', 'bruger/Java', '한국어자바'):
         for Sti in (To_do_rod/rod_VÆRDI).rglob('*.java'):
             자바파일수 += 1
             KILDE = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', Sti.read_text())
@@ -112,6 +112,6 @@ def Kør_2():
     destination_VÆRDI = To_do_rod/'build/verification/naming'; destination_VÆRDI.mkdir(parents=True, exist_ok=True)
     (destination_VÆRDI/'report.json').write_text(json.dumps(LOG_post, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: Dansk erklæring·Fil Sti·호환 indgangspunkt·통신 예제')
+    print('PASS: Dansk erklæring·Fil Sti·호환 indgangspunkt·kommunikation Eksempler')
 
 if __name__ == '__main__': Kør_2()

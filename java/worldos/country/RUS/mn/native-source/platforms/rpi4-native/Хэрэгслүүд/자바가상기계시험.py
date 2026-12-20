@@ -13,7 +13,7 @@ def Ажиллуулах():
     출력결과 = 기준 / 'build/verification/jvm'
     класс_зам = 출력결과 / 'classes'; класс_зам.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = 기준 / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((기준 / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((기준 / '시험/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(класс_зам)] + [str(мөр_өгөгдөл) for мөр_өгөгдөл in 원문목록])
     시험목록 = [('객체시험', ['Дэвсгэр_утга', 'салбар_утга', '계산가능']), ('예외시험', []), ('모음시험', []),
              ('가닥시험', ['Тоологч_утга', 'даалгавар_үйлдэл', 'яриа_утга']), ('한글시험', []), ('통신시험', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('баталгаажуулах.꾸러미시험', []), ('진입호환시험', [])]
@@ -27,22 +27,22 @@ def Ажиллуулах():
             명령인수 = ['python3', str(기준 / 'Хэрэгслүүд/Гүйцэтгэх_файл.py'), str(класс_зам / (Нэр.replace('.', '/') + '.class'))]
             if '.' in Нэр: 명령인수 += ['--class-name', Нэр]
             for 포함항목 in 포함인수: 명령인수 += ['--include', str(класс_зам / (포함항목 + '.class'))]
-            if Нэр == '한글소스': 명령인수[2] = str(기준 / '시험/자바/한글소스.java')
+            if Нэр == '한글소스': 명령인수[2] = str(기준 / '시험/Java/한글소스.java')
             완료량 = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             실제결과 = 완료량.stdout.decode('utf-8').replace('\r\n', '\n')
             (출력결과 / (Нэр + '.log')).write_text(실제결과, encoding='utf-8')
             일치 = re.search(r"(?:^|\n)jkoros-native> java [^\n]+\n(.*?)\nexit 0\n|^java [^\n]+\n(.*?)\nexit 0\n", 실제결과, re.S)
             assert 완료량.returncode == 0 and 일치, (Нэр, 실제결과)
-            결과 = next(мөр_өгөгдөл for мөр_өгөгдөл in 일치.groups() if мөр_өгөгдөл is not None) + '\n'
-            assert 결과 == 예상결과, (Нэр, 예상결과, 결과)
+            дүн = next(мөр_өгөгдөл for мөр_өгөгдөл in 일치.groups() if мөр_өгөгдөл is not None) + '\n'
+            assert дүн == 예상결과, (Нэр, 예상결과, дүн)
             баталгаажуулалт_тайлан['tests'].append({'name': Нэр, 'passed': True, 'openjdk_output_equal': True})
             print('PASS:', Нэр, flush=True)
         # 자체 JVM에 직접 연결한 Монгол яриа_утга/진입점은 OpenJDK용 래퍼가 아니다.
         완료량 = subprocess.run(['python3', str(기준/'Хэрэгслүүд/Гүйцэтгэх_файл.py'), str(класс_зам/'한국어가닥시험.class')],
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
-        결과 = 완료량.stdout.decode('utf-8').replace('\r\n', '\n')
-        (출력결과/'한국어가닥시험.log').write_text(결과)
-        assert 완료량.returncode == 0 and 'Монгол 직접 яриа_утга 통과\n' in 결과 and '\nexit 0\n' in 결과, 결과
+        дүн = 완료량.stdout.decode('utf-8').replace('\r\n', '\n')
+        (출력결과/'한국어가닥시험.log').write_text(дүн)
+        assert 완료량.returncode == 0 and 'Монгол 직접 яриа_утга 통과\n' in дүн and '\nexit 0\n' in дүн, дүн
         баталгаажуулалт_тайлан['direct_korean_thread_and_entry'] = True
         print('PASS: Монгол 직접 яриа_утга·Гүйцэтгэх_даалгавар·Ажиллуулах оролт_цэг', flush=True)
         유효함 = (класс_зам / '객체시험.class').read_bytes()

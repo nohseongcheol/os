@@ -9,6 +9,6 @@ if __name__ == '__main__':
     app_Launcher.run_module('BLD_Terminale_tipo_di_carattere', run_name='__main__', alter_sys=True)
 else:
     implementazione = INCLUDI_VALORE.import_module('BLD_Terminale_tipo_di_carattere')
-    mapping_VALORE = {'data': 'dati', 'img': 'disegno_VALORE', 'bits': 'BITS_elenco', 'x': 'coordinata_x', 'draw': 'Disegno_schermata', 'licences': '이용허락목록', 'paths': 'percorso_elenco', 'y': 'Y_coordinata', 'main': 'avvia', 'src': '원본주소', 'fonts': 'tipo_di_carattere_elenco', 'ROOT': 'azione_radice', 'p': 'dati_funzione', 'cp': 'codifica_dei_caratteri', 'target': 'target'}
+    mapping_VALORE = {'data': 'dati', 'img': 'disegno_VALORE', 'bits': 'BITS_elenco', 'x': 'coordinata_x', 'draw': 'Disegno_schermata', 'licences': 'licenzeDiUtilizzo', 'paths': 'percorso_elenco', 'y': 'Y_coordinata', 'main': 'avvia', 'src': 'indirizzoDiOrigine', 'fonts': 'tipo_di_carattere_elenco', 'ROOT': 'azione_radice', 'p': 'dati_funzione', 'cp': 'codifica_dei_caratteri', 'target': 'target'}
     for Indietro_articolo, Regolari_articolo in mapping_VALORE.items():
         if hasattr(implementazione, Regolari_articolo): globals()[Indietro_articolo] = getattr(implementazione, Regolari_articolo)

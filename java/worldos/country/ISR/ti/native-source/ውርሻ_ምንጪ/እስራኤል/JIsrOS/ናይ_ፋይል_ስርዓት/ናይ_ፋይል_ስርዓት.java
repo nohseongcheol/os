@@ -10,7 +10,7 @@ import java.util.Map;
 public final class ናይ_ፋይል_ስርዓት {
     static final class 열린파일 {
         final byte[] ሓበሬታ;
-        int 위치;
+        int ኣቀማምጣ;
         int 참조수 = 1;
 
         열린파일(byte[] ሓበሬታ) {

@@ -3,7 +3,7 @@
 public final class Stream_Tor {
     static int[] ýagdaý_baha = new int[16], port_baha = new int[16], 짝 = new int[16], deň_derejeli_düwün_port = new int[16], 대기 = new int[16], 묶임 = new int[16];
     static int[] 앞 = new int[16], 수 = new int[16], maglumat = new int[16 * 1024];
-    static int 다음 = 50000;
+    static int Indiki = 50000;
     static int barla(int 열린파일번호) { return 열린파일번호 >= 40 && 열린파일번호 < 56 && ýagdaý_baha[열린파일번호 - 40] != 0 ? 열린파일번호 - 40 : -1; }
     static boolean 사용중(int 접속번호) { for (int sikl_indeks = 0; sikl_indeks < 16; sikl_indeks++) if (ýagdaý_baha[sikl_indeks] != 0 && 묶임[sikl_indeks] != 0 && port_baha[sikl_indeks] == 접속번호) return true; return false; }
     public static int döretmek_girizmeklik() {
@@ -14,7 +14,7 @@ public final class Stream_Tor {
         int sikl_indeks = barla(열린파일번호); if (sikl_indeks < 0) return -9;
         if (통신주소 != 0 && 통신주소 != 0x7f000001) return -99;
         if (ýagdaý_baha[sikl_indeks] != 1 || 접속번호 < 0 || 접속번호 > 65535) return -22;
-        if (접속번호 == 0) { do { 접속번호 = 다음++; if (다음 > 65535) 다음 = 50000; } while (사용중(접속번호)); }
+        if (접속번호 == 0) { do { 접속번호 = Indiki++; if (Indiki > 65535) Indiki = 50000; } while (사용중(접속번호)); }
         if (사용중(접속번호)) return -98; port_baha[sikl_indeks] = 접속번호; 묶임[sikl_indeks] = 1; ýagdaý_baha[sikl_indeks] = 2; return 0;
     }
     public static int 듣기(int 열린파일번호, int 연결대기한도) { int sikl_indeks = barla(열린파일번호); if (sikl_indeks < 0) return -9; if (ýagdaý_baha[sikl_indeks] != 2 || 연결대기한도 < 1) return -22; ýagdaý_baha[sikl_indeks] = 3; return 0; }

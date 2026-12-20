@@ -55,5 +55,1031 @@
     "verified_lexeme_history": null,
     "whole_roles": 1460,
     "pending_roles": 2174
+  },
+  "residual_names": {
+    "global_roles": {
+      "가운데": "midde",
+      "개발": "outwikkeling",
+      "거리": "afstand",
+      "검사합": "kontrolesom",
+      "글쇠": "sleutel",
+      "까닭": "oorsaak",
+      "너비": "breedte",
+      "넷째": "vierde",
+      "높이": "hoogte",
+      "다섯째": "vyfde",
+      "둘": "twee",
+      "둘째": "tweede",
+      "밀리초": "millisekonde",
+      "색": "kleur",
+      "설명": "Beskrywing",
+      "성공": "sukses",
+      "셋째": "derde",
+      "왼쪽": "links",
+      "입력": "toevoer",
+      "접두": "Voorvoegsel",
+      "첫째": "eerste",
+      "초": "sekonde",
+      "판번호": "Weergawe",
+      "하나": "een",
+      "간격": "Spasiëring",
+      "나누기": "deel",
+      "단말": "rekenaarterminaal",
+      "더하기": "plus",
+      "방향": "rigting",
+      "빼기": "minus",
+      "속도": "vaart",
+      "연결됨": "Gekoppel",
+      "예제": "Voorbeelde",
+      "후보": "kandidaat",
+      "거부": "Verwerp",
+      "깊이": "Diepte",
+      "나라": "land",
+      "나중에": "Later",
+      "배포": "Verdeling",
+      "변수": "Veranderlike",
+      "새라이브러리": "Nuwe_Biblioteek",
+      "새이름": "Nuwe_naam",
+      "소켓": "Sok",
+      "수": "aantal",
+      "수정": "Wysig",
+      "아래": "Onderkant",
+      "위": "Bokant",
+      "음수": "Negatief",
+      "이유": "Rede",
+      "이후": "Ná",
+      "입력줄": "Toevoerreël",
+      "자바": "Java",
+      "잠금": "Grendel",
+      "접속번호": "Poortnommer",
+      "제한": "Limiet",
+      "최대": "Maksimum",
+      "최소": "Minimum",
+      "통신": "Kommunikasie",
+      "특수": "Spesiaal",
+      "플래그": "Vlaggies",
+      "환경": "Omgewing",
+      "test_낱말": "test_woord",
+      "test_언어": "test_Taal",
+      "계속": "Gaan_voort",
+      "뒤로": "Terug"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "midde",
+      "wikt/middle"
+    ],
+    "간격": [
+      "Spasiëring",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "개발": [
+      "outwikkeling",
+      "wikt/development"
+    ],
+    "거리": [
+      "afstand",
+      "wikt/distance",
+      {
+        "entry_language": "Afrikaans",
+        "form": "afstand",
+        "language": "nl",
+        "relation": "inherited"
+      }
+    ],
+    "거부": [
+      "Verwerp",
+      "ui/libreoffice/ec9d2f305865973c"
+    ],
+    "검사합": [
+      "kontrolesom",
+      "wikt/checksum"
+    ],
+    "경로": [
+      "Pad",
+      "ui/gtk/696dcda53f7e14ba",
+      {
+        "entry_language_code": "af",
+        "form": "pad",
+        "language": "nl",
+        "relation": "inherited"
+      }
+    ],
+    "계속": [
+      "Gaan voort",
+      "commonvoice/af/pages/contribute/common.ftl#continue"
+    ],
+    "글쇠": [
+      "sleutel",
+      "wikt/key",
+      {
+        "entry_language_code": "af",
+        "form": "sleutel",
+        "language": "nl",
+        "relation": "inherited"
+      }
+    ],
+    "글쇠판": [
+      "sleutelbord",
+      "cldr/keyboard"
+    ],
+    "기계": [
+      "masjien",
+      "wikt/machine"
+    ],
+    "기호": [
+      "simbool",
+      "wikt/symbol"
+    ],
+    "깊이": [
+      "Diepte",
+      "ui/libreoffice/dbef70447901f730"
+    ],
+    "까닭": [
+      "oorsaak",
+      "wikt/cause"
+    ],
+    "나누기": [
+      "deel",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "land",
+      "wikt-fr/40057039/0"
+    ],
+    "나중에": [
+      "Later",
+      "ui/libreoffice/fd798b6e034b7a70"
+    ],
+    "너비": [
+      "breedte",
+      "wd/P2049"
+    ],
+    "넷째": [
+      "vierde",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "hoogte",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "vyfde",
+      "wikt/fifth",
+      {
+        "entry_language": "Afrikaans",
+        "form": "vijfde",
+        "language": "nl",
+        "relation": "inherited"
+      }
+    ],
+    "단말": [
+      "rekenaarterminaal",
+      "wikt-native/Afrikaans"
+    ],
+    "단추": [
+      "knoppie",
+      "wikt/button"
+    ],
+    "닫기": [
+      "Sluit",
+      "ui/gtk/5aed754f0aa692e2"
+    ],
+    "더하기": [
+      "plus",
+      "cldr/annotation-➕"
+    ],
+    "둘": [
+      "twee",
+      "wikt/two",
+      {
+        "entry_language": "Afrikaans",
+        "form": "twee",
+        "language": "nl",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "tweede",
+      "wikt/second"
+    ],
+    "뒤로": [
+      "Terug",
+      "commonvoice/af/pages/demo.ftl#card-button-back"
+    ],
+    "마침": [
+      "Klaar",
+      "ui/libreoffice/7fd4c35f8df13346"
+    ],
+    "밀리초": [
+      "millisekonde",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "rigting",
+      "wikt-native/Afrikaans"
+    ],
+    "배포": [
+      "Verdeling",
+      "ui/libreoffice/955a34cb783ae2f2"
+    ],
+    "변수": [
+      "Veranderlike",
+      "ui/libreoffice/f610103f1760dc15"
+    ],
+    "빼기": [
+      "minus",
+      "cldr/annotation-➖"
+    ],
+    "새라이브러리": [
+      "Nuwe Biblioteek",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "Nuwe naam",
+      "ui/libreoffice/4db13c920910af6d"
+    ],
+    "색": [
+      "kleur",
+      "wd/Q1075",
+      {
+        "entry_language_code": "af",
+        "form": "kleur",
+        "language": "nl",
+        "relation": "inherited"
+      }
+    ],
+    "설명": [
+      "Beskrywing",
+      "mw/listfiles_description",
+      {
+        "entry_language_code": "af",
+        "form": "beschrijving",
+        "language": "nl",
+        "relation": "inherited"
+      }
+    ],
+    "설정": [
+      "Instellings",
+      "ui/libreoffice/71c3cc03e54a78d6"
+    ],
+    "성공": [
+      "sukses",
+      "wikt/success"
+    ],
+    "셋째": [
+      "derde",
+      "wikt/third"
+    ],
+    "소켓": [
+      "Sok",
+      "ui/libreoffice/c195335caddc066e"
+    ],
+    "속도": [
+      "vaart",
+      "wikt-native/Afrikaans",
+      {
+        "entry_language": "Afrikaans",
+        "form": "vāert",
+        "language": "dum",
+        "relation": "inherited"
+      }
+    ],
+    "수": [
+      "aantal",
+      "wikt-fr/39864643/0"
+    ],
+    "수정": [
+      "Wysig",
+      "ui/libreoffice/c9c4ca6370b242f4"
+    ],
+    "아래": [
+      "Onderkant",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "언어": [
+      "Taal",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "af",
+        "form": "taal",
+        "language": "nl",
+        "relation": "inherited"
+      }
+    ],
+    "연결": [
+      "Koppel",
+      "ui/gtk/4785f10a2c018e65"
+    ],
+    "연결됨": [
+      "Gekoppel",
+      "ui/gtk/f357a636d8d50424"
+    ],
+    "예제": [
+      "Voorbeelde",
+      "ui/nautilus/9538a137951cd508"
+    ],
+    "왼쪽": [
+      "links",
+      "wikt/left"
+    ],
+    "위": [
+      "Bokant",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "위치": [
+      "Posisie",
+      "ui/gtk/0b99c5b0c00a3636"
+    ],
+    "음수": [
+      "Negatief",
+      "ui/libreoffice/c2742fbd8c63866e"
+    ],
+    "이유": [
+      "Rede",
+      "ui/libreoffice/cb85db0002355232"
+    ],
+    "이후": [
+      "Ná",
+      "ui/libreoffice/b47c51753ad55bac"
+    ],
+    "입력": [
+      "toevoer",
+      "wikt/input"
+    ],
+    "입력줄": [
+      "Toevoerreël",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자료": [
+      "data",
+      "wikt/data"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "잠금": [
+      "Grendel",
+      "ui/libreoffice/976c9c2982d4019a"
+    ],
+    "접두": [
+      "Voorvoegsel",
+      "mw/interwiki-prefix-label"
+    ],
+    "접속번호": [
+      "Poortnommer",
+      "ui/libreoffice/9eb54facc7255ac2"
+    ],
+    "정수": [
+      "heelgetal",
+      "wd/Q12503"
+    ],
+    "제한": [
+      "Limiet",
+      "ui/libreoffice/407d857343cd6c8e"
+    ],
+    "중지": [
+      "Stop",
+      "ui/gtk/6ffda5fd75fe43e2"
+    ],
+    "창": [
+      "venster",
+      "wikt/window",
+      {
+        "entry_language_code": "af",
+        "form": "venster",
+        "language": "nl",
+        "relation": "inherited"
+      }
+    ],
+    "첫째": [
+      "eerste",
+      "wikt/first"
+    ],
+    "초": [
+      "sekonde",
+      "cldr/duration-second",
+      {
+        "entry_language": "Afrikaans",
+        "form": "seconde",
+        "language": "nl",
+        "relation": "inherited"
+      }
+    ],
+    "최대": [
+      "Maksimum",
+      "ui/libreoffice/d9b6bb85e0bebf57"
+    ],
+    "최소": [
+      "Minimum",
+      "ui/libreoffice/5ff2eba703adde53"
+    ],
+    "크기": [
+      "Grootte",
+      "ui/gtk/00d9ea57eea249ec"
+    ],
+    "통신": [
+      "Kommunikasie",
+      "ui/libreoffice/38d789ae55867e43"
+    ],
+    "특수": [
+      "Spesiaal",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "판번호": [
+      "Weergawe",
+      "mw/version-software-version",
+      {
+        "entry_language_code": "af",
+        "form": "weergave",
+        "language": "nl",
+        "relation": "inherited"
+      }
+    ],
+    "플래그": [
+      "Vlaggies",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "하나": [
+      "een",
+      "wikt/one",
+      {
+        "entry_language": "Afrikaans",
+        "form": "een",
+        "language": "nl",
+        "relation": "inherited"
+      }
+    ],
+    "화소": [
+      "pieksel",
+      "cldr/graphics-pixel"
+    ],
+    "환경": [
+      "Omgewing",
+      "ui/libreoffice/d397b7025ae62fa7"
+    ],
+    "활성": [
+      "Aktief",
+      "ui/gtk/bf46653e269a7507",
+      {
+        "entry_language_code": "af",
+        "form": "actief",
+        "language": "nl",
+        "relation": "inherited"
+      }
+    ],
+    "후보": [
+      "kandidaat",
+      "wikt-native/Afrikaans",
+      {
+        "entry_language": "Afrikaans",
+        "form": "kandidaat",
+        "language": "nl",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/ec9d2f305865973c": {
+      "component": "svx",
+      "context": "acceptrejectchangesdialog|reject",
+      "korean": "거부(_R)",
+      "msgid": "_Reject",
+      "roles": [
+        "거부"
+      ]
+    },
+    "wikt/checksum": {
+      "url": "https://en.wiktionary.org/wiki/checksum#English"
+    },
+    "ui/gtk/696dcda53f7e14ba": {
+      "component": "po",
+      "context": "",
+      "korean": "경로",
+      "msgid": "Path",
+      "roles": [
+        "경로"
+      ]
+    },
+    "commonvoice/af/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/af/pages/contribute/common.ftl"
+    },
+    "wikt/key": {
+      "url": "https://en.wiktionary.org/wiki/key#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "wikt/symbol": {
+      "url": "https://en.wiktionary.org/wiki/symbol#English"
+    },
+    "ui/libreoffice/dbef70447901f730": {
+      "component": "svx",
+      "context": "docking3deffects|depthft",
+      "korean": "깊이(_D)",
+      "msgid": "_Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "wikt-fr/40057039/0": {
+      "entry": "pays",
+      "role": "나라",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40057039"
+    },
+    "ui/libreoffice/fd798b6e034b7a70": {
+      "component": "dbaccess",
+      "context": "migrationwarndialog|later",
+      "korean": "나중에(_L)",
+      "msgid": "_Later",
+      "roles": [
+        "나중에"
+      ]
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt-native/Afrikaans/rekenaarterminaal": {
+      "url": "https://en.wiktionary.org/wiki/rekenaarterminaal#Afrikaans",
+      "language": "af"
+    },
+    "wikt/button": {
+      "url": "https://en.wiktionary.org/wiki/button#English"
+    },
+    "ui/gtk/5aed754f0aa692e2": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기",
+      "msgid": "Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/af/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/af/pages/demo.ftl"
+    },
+    "ui/libreoffice/7fd4c35f8df13346": {
+      "component": "svx",
+      "context": "RID_SVXSTR_RECOVERYONLY_FINISH",
+      "korean": "마침(~F)",
+      "msgid": "~Finish",
+      "roles": [
+        "마침"
+      ]
+    },
+    "wikt-native/Afrikaans/rigting": {
+      "url": "https://en.wiktionary.org/wiki/rigting#Afrikaans",
+      "language": "af"
+    },
+    "ui/libreoffice/955a34cb783ae2f2": {
+      "component": "sc",
+      "context": "randomnumbergenerator|distribution-label",
+      "korean": "배포:",
+      "msgid": "Distribution:",
+      "roles": [
+        "배포"
+      ]
+    },
+    "ui/libreoffice/f610103f1760dc15": {
+      "component": "basctl",
+      "context": "dockingwatch|RID_STR_WATCHVARIABLE",
+      "korean": "변수",
+      "msgid": "Variable",
+      "roles": [
+        "변수"
+      ]
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/4db13c920910af6d": {
+      "component": "sc",
+      "context": "movecopysheet|newNameLabel",
+      "korean": "새 이름(_N)",
+      "msgid": "New _name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "ui/libreoffice/71c3cc03e54a78d6": {
+      "component": "svx",
+      "context": "adddataitemdialog|label4",
+      "korean": "설정",
+      "msgid": "Settings",
+      "roles": [
+        "설정"
+      ]
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "ui/libreoffice/c195335caddc066e": {
+      "component": "dbaccess",
+      "context": "generalspecialjdbcdetailspage|socketLabel",
+      "korean": "소켓:",
+      "msgid": "Socket:",
+      "roles": [
+        "소켓"
+      ]
+    },
+    "wikt-native/Afrikaans/vaart": {
+      "url": "https://en.wiktionary.org/wiki/vaart#Afrikaans",
+      "language": "af"
+    },
+    "wikt-fr/39864643/0": {
+      "entry": "nombre",
+      "role": "수",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39864643"
+    },
+    "ui/libreoffice/c9c4ca6370b242f4": {
+      "component": "svx",
+      "context": "chinesedictionary|modify",
+      "korean": "수정(_M)",
+      "msgid": "_Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/gtk/4785f10a2c018e65": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_N)",
+      "msgid": "Co_nnect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/gtk/f357a636d8d50424": {
+      "component": "po",
+      "context": "",
+      "korean": "연결됨",
+      "msgid": "Connected",
+      "roles": [
+        "연결됨"
+      ]
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/9538a137951cd508": {
+      "component": "po",
+      "context": "",
+      "korean": "예제: ",
+      "msgid": "Examples: ",
+      "roles": [
+        "예제"
+      ]
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/gtk/0b99c5b0c00a3636": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "위치",
+      "msgid": "Position",
+      "roles": [
+        "위치"
+      ]
+    },
+    "ui/libreoffice/c2742fbd8c63866e": {
+      "component": "sfx2",
+      "context": "editdurationdialog|negative",
+      "korean": "음수(_N)",
+      "msgid": "_Negative",
+      "roles": [
+        "음수"
+      ]
+    },
+    "ui/libreoffice/cb85db0002355232": {
+      "component": "filter",
+      "context": "pdfsignpage|label14",
+      "korean": "이유:",
+      "msgid": "Reason:",
+      "roles": [
+        "이유"
+      ]
+    },
+    "ui/libreoffice/b47c51753ad55bac": {
+      "component": "cui",
+      "context": "numberingoptionspage|suffixft",
+      "korean": "이후:",
+      "msgid": "After:",
+      "roles": [
+        "이후"
+      ]
+    },
+    "wikt/input": {
+      "url": "https://en.wiktionary.org/wiki/input#English"
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "wikt/data": {
+      "url": "https://en.wiktionary.org/wiki/data#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "ui/libreoffice/976c9c2982d4019a": {
+      "component": "sc",
+      "context": "notebookbar_groups|lockb",
+      "korean": "잠금",
+      "msgid": "Lock",
+      "roles": [
+        "잠금"
+      ]
+    },
+    "ui/libreoffice/9eb54facc7255ac2": {
+      "component": "dbaccess",
+      "context": "generalspecialjdbcdetailspage|label3",
+      "korean": "포트 번호(_P):",
+      "msgid": "_Port number:",
+      "roles": [
+        "접속번호"
+      ]
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "ui/libreoffice/407d857343cd6c8e": {
+      "component": "dbaccess",
+      "context": "querypropertiesdialog|limit-label",
+      "korean": "제한:",
+      "msgid": "Limit:",
+      "roles": [
+        "제한"
+      ]
+    },
+    "ui/gtk/6ffda5fd75fe43e2": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "wikt/window": {
+      "url": "https://en.wiktionary.org/wiki/window#English"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "ui/libreoffice/d9b6bb85e0bebf57": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최대",
+      "msgid": "Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "ui/libreoffice/5ff2eba703adde53": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최소",
+      "msgid": "Minimum",
+      "roles": [
+        "최소"
+      ]
+    },
+    "ui/gtk/00d9ea57eea249ec": {
+      "component": "po",
+      "context": "",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "ui/libreoffice/38d789ae55867e43": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_COMMUNICATION",
+      "korean": "통신",
+      "msgid": "Communication",
+      "roles": [
+        "통신"
+      ]
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "ui/libreoffice/d397b7025ae62fa7": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_ENVIRONMENT",
+      "korean": "환경",
+      "msgid": "Environment",
+      "roles": [
+        "환경"
+      ]
+    },
+    "ui/gtk/bf46653e269a7507": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "활성",
+      "msgid": "Active",
+      "roles": [
+        "활성"
+      ]
+    },
+    "wikt-native/Afrikaans/kandidaat": {
+      "url": "https://en.wiktionary.org/wiki/kandidaat#Afrikaans",
+      "language": "af"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_woord",
+      "subject_role": "단어",
+      "attestation": [
+        "woord",
+        "wikt-native/Afrikaans",
+        {
+          "entry_language": "Afrikaans",
+          "form": "woord",
+          "language": "nl",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Afrikaans/woord": {
+          "url": "https://en.wiktionary.org/wiki/woord#Afrikaans",
+          "language": "af"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Taal",
+      "subject_role": "언어",
+      "attestation": [
+        "Taal",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "af",
+          "form": "taal",
+          "language": "nl",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

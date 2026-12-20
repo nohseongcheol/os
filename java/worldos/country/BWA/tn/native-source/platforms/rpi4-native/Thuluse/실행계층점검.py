@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(rekota_mola)
                 romela('java 창예제\n'.encode())
-                받기('GUI 예제 Baakanya: 창예제\r\n'.encode(), 처음)
+                받기('GUI Sekai Baakanya: 창예제\r\n'.encode(), 처음)
                 처음 = len(rekota_mola)
                 romela(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

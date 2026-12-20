@@ -28,13 +28,16 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 가상주소	alamat_maya	functional-proposal
 가상표시장치	maya_papar	functional-proposal
 가상호출	maya_CALL	functional-proposal
+가운데	pusat	functional-proposal
 가져오기	TAKE_VALUE	functional-proposal
 가지	cabang_VALUE	functional-proposal
+간격	Jarak	functional-proposal
 감시	pantau_VALUE	functional-proposal
 감시경로	pantau_laluan	functional-proposal
 값	VALUE	functional-proposal
 값269	VALUE_269	functional-proposal
 값길이	VALUE_kepanjangan	functional-proposal
+개발	perkembangan	functional-proposal
 개발꾸러미내보내기	Eksport_SDK	functional-proposal
 개발꾸러미번역	SDK_bina	functional-proposal
 개수	item_COUNT	functional-proposal
@@ -47,6 +50,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 객체유효	teknologi_maklumat_sah_objek	functional-proposal
 객체참조	objek_Rujukan	functional-proposal
 갱신	segar_semula	functional-proposal
+거리	jarak	functional-proposal
 거부	tolak_VALUE	functional-proposal
 거짓	FALSE_VALUE	functional-proposal
 검사수	cek_COUNT	functional-proposal
@@ -67,6 +71,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 결과자료	ukuran_data	functional-proposal
 겹	tindihan_VALUE	functional-proposal
 겹찾기	Cari_Pendua	functional-proposal
+경계	had	functional-proposal
 경로	LALUAN	functional-proposal
 경로검사	cek_laluan	functional-proposal
 경로길이	laluan_kepanjangan	functional-proposal
@@ -79,6 +84,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 경로이름	laluan_nama	functional-proposal
 경로인수	laluan_argumen	functional-proposal
 경로확인	sahkan_laluan	functional-proposal
+계속	Teruskan	functional-proposal
 계승	faktorial	functional-proposal
 계층	lapisan_VALUE	functional-proposal
 고객	klien_VALUE	functional-proposal
@@ -149,6 +155,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 글바이트	SMS_bait	functional-proposal
 글보내기	hantar_SMS	functional-proposal
 글상자	kotak_teks	functional-proposal
+글쇠	kekunci	functional-proposal
 글쇠기호	Kunci_simbol	functional-proposal
 글쇠넣기	suapan_Kunci	functional-proposal
 글쇠누르기	tekan_Kunci	functional-proposal
@@ -218,6 +225,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 길이주소	kepanjangan_e_mel	functional-proposal
 길이포인터	kepanjangan_penuding	functional-proposal
 깃발	bendera_VALUE	functional-proposal
+까닭	sebab	functional-proposal
 꺼내기	POP_VALUE	functional-proposal
 꼬리표들	Tag_Senarai	functional-proposal
 꾸러미	pakej	functional-proposal
@@ -243,7 +251,9 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 끝주소	tamat_e_mel	functional-proposal
 끝표시	tamat_penanda	functional-proposal
 끼워넣기	Sisip	functional-proposal
+나누기	bahagi	functional-proposal
 나눔	divisyen_ukuran	functional-proposal
+나라	desa	functional-proposal
 난수기	rawak_penjana	functional-proposal
 난수끝	rawak_tamat	functional-proposal
 난수씨	rawak_semai	functional-proposal
@@ -256,16 +266,20 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 내용비우기	potong_TOC	functional-proposal
 내용시작	Kandungan_Mula	functional-proposal
 내용자료	muat_beban_data	functional-proposal
+너비	lebar	functional-proposal
 넓은글자	aksara_lebar	functional-proposal
 넘침	limpahan_VALUE	functional-proposal
 넘침여부	limpahan	functional-proposal
 네모그리기	Lukis_segi_empat_tepat	functional-proposal
 네이티브시험	ujian_asal	functional-proposal
 네트워크예제	ContohRangkaian	functional-proposal
+넷째	keempat	functional-proposal
+높이	tinggi	functional-proposal
 누르기	klik_butang	functional-proposal
 누름	tekan_VALUE	functional-proposal
 다리	penghubung_VALUE	functional-proposal
 다리형	penghubung_TYPE	functional-proposal
+다섯째	kelima	functional-proposal
 다음	Seterusnya_item	functional-proposal
 다음가닥	Seterusnya_urutan	functional-proposal
 다음과정	Seterusnya_Proses	functional-proposal
@@ -300,9 +314,11 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 대화가능	teknologi_maklumat_interaktif	functional-proposal
 대화허용	Izin_interaktif	functional-proposal
 대화형	interaktif	functional-proposal
+더하기	tambah	functional-proposal
 덧붙이기	Tambah_VALUE	functional-proposal
 덧붙임	Tambah_mod	functional-proposal
 덧붙임여부	Tambah	functional-proposal
+덧셈	penambahan	functional-proposal
 덩이	cebis_VALUE	functional-proposal
 도구	alat	functional-proposal
 도구글자	alat_aksara	functional-proposal
@@ -337,6 +353,8 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 되돌림변경	buat_asal_Perubahan	functional-proposal
 되돌림자료	buat_asal_data	functional-proposal
 되돌림저장	titik_semak	functional-proposal
+둘	dua	functional-proposal
+둘째	kedua	functional-proposal
 둘째값	SECOND_VALUE	functional-proposal
 둘째글자	SECOND_aksara	functional-proposal
 둘째사건	SECOND_acara	functional-proposal
@@ -345,6 +363,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 둘째화면	SECOND_GUI	functional-proposal
 뒤	BACK_VALUE	functional-proposal
 뒤길이	BACK_VALUE_kepanjangan	functional-proposal
+뒤로	Undur	functional-proposal
 뒤형	BACK_jenis_nilai	functional-proposal
 듣기	dengar_peserta	functional-proposal
 듣는곳	Mendengar_peserta	functional-proposal
@@ -353,6 +372,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 들어온연결	Masuk_hubungan	functional-proposal
 등록	daftar_pemasukan	functional-proposal
 따옴표	Petikan	functional-proposal
+뜻	erti	functional-proposal
 라이브러리	pustaka	functional-proposal
 라이선스검토	lesenkan_ulasan	functional-proposal
 로그	LOG_VALUE	functional-proposal
@@ -449,6 +469,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 묶인주소	sempadan_e_mel	functional-proposal
 묶임	teknologi_maklumat_sempadan	functional-proposal
 문맥	konteks_VALUE	functional-proposal
+문서	dokumentasi	functional-proposal
 문서관리	dokumen_pengurus	functional-proposal
 문자값	titik_kod	functional-proposal
 문자단말	SMS_Terminal	functional-proposal
@@ -467,6 +488,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 문자자료	aksara_penimbal	functional-proposal
 문자화면	aksara_papar	functional-proposal
 문장	kenyataan_VALUE	functional-proposal
+밀리초	milisaat	functional-proposal
 밀어올리기	skrol	functional-proposal
 밑	BASE_VALUE	functional-proposal
 바꾸기	ganti_VALUE	functional-proposal
@@ -504,6 +526,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 받음	terima_hubungan	functional-proposal
 방송	siaran_VALUE	functional-proposal
 방식	kaedah_mod	functional-proposal
+방향	Arah	functional-proposal
 배열	ARRAY_VALUE	functional-proposal
 배열길이	ARRAY_kepanjangan	functional-proposal
 배열돌려주기	kembalikan_ARRAY	functional-proposal
@@ -623,6 +646,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 빌드하기	bina	functional-proposal
 빨강이동	merah_anjak	functional-proposal
 빨이	merah_Saluran_anjak	functional-proposal
+빼기	tolak	functional-proposal
 뿌리	akar_VALUE	functional-proposal
 뿌리주소	akar_e_mel	functional-proposal
 사각그림	segi_empat_tepat_isi	functional-proposal
@@ -710,6 +734,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 상태예외	status_pengecualian	functional-proposal
 상태포트	status_port	functional-proposal
 상호통신망등록	daftar_IP	functional-proposal
+색	warna	functional-proposal
 색인	Carian_INDEX	functional-proposal
 생성	jana	functional-proposal
 서버	pelayan_VALUE	functional-proposal
@@ -722,6 +747,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 선언허용	Izin_pengisytiharan	functional-proposal
 선택	pilihan_VALUE	functional-proposal
 선택사항	Opsyen	functional-proposal
+설명	Keterangan	functional-proposal
 설정	Tetapan	functional-proposal
 설정값	Seting_VALUE	functional-proposal
 설정경로	Seting_laluan	functional-proposal
@@ -733,9 +759,11 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 설정확인	tentu_sahkan_Seting	functional-proposal
 설치	pasang_VALUE	functional-proposal
 설치경로	pemasangan_laluan	functional-proposal
+성공	Berjaya	functional-proposal
 세로	Menegak_jawatan	functional-proposal
 세로이동	Menegak	functional-proposal
 세로좌표	Y_koordinat	functional-proposal
+셋째	ketiga	functional-proposal
 셸	cangkerang	functional-proposal
 셸과터미널	cangkerang_AND_Terminal	functional-proposal
 셸대기중	cangkerang_Menunggu	functional-proposal
@@ -753,6 +781,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 소유자	pemilik_objek	functional-proposal
 소유종	pemilik	functional-proposal
 소유표식	Pemilikan_penanda	functional-proposal
+속도	lari	functional-proposal
 속성	atribut_VALUE	functional-proposal
 속성값	atribut_data	functional-proposal
 속성건너	langkau_atribut	functional-proposal
@@ -769,6 +798,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 수동연결	manual_hubungan	functional-proposal
 수동연결준비	Sediakan_manual_hubungan	functional-proposal
 수들	COUNT_Senarai	functional-proposal
+수량	kuantiti	functional-proposal
 수문자	digit_aksara	functional-proposal
 수용량	penimbal_kapasiti	functional-proposal
 순서	tertib_VALUE	functional-proposal
@@ -910,6 +940,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 연결다리	penghubung	functional-proposal
 연결닫기	Tutup_hubungan	functional-proposal
 연결대기한도	tunggakan	functional-proposal
+연결됨	Bersambung	functional-proposal
 연결요청처리	pemegang_hubungan_permintaan	functional-proposal
 연결장치	hubungan_peranti	functional-proposal
 연결접속번호	TCP_port	functional-proposal
@@ -945,6 +976,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 예외종	pengecualian_Kelas	functional-proposal
 예외참조	pengecualian_Rujukan	functional-proposal
 예외처리	pemegang_pengecualian	functional-proposal
+예제	contoh	functional-proposal
 오류	RALAT	functional-proposal
 오류값	kod_ralat	functional-proposal
 오류수	ralat_COUNT	functional-proposal
@@ -968,6 +1000,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 외부참조	rujukan_luaran	functional-proposal
 왼	LEFT_VALUE	functional-proposal
 왼올림	anjak_LEFT	functional-proposal
+왼쪽	kiri	functional-proposal
 요소	unsur_VALUE	functional-proposal
 요약	ringkasan_VALUE	functional-proposal
 요청	permintaan	functional-proposal
@@ -1068,6 +1101,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 이미지	bina_imej	functional-proposal
 이용허락파일	lesenkan	functional-proposal
 이파일대응	pemetaan_fail	functional-proposal
+인수	Argumen	functional-proposal
 인수기억	argumen_Memori	functional-proposal
 인수목록	argumen_Senarai	functional-proposal
 인수바이트	argumen_bait	functional-proposal
@@ -1124,6 +1158,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 자리	jawatan_INDEX	functional-proposal
 자리값	INDEX_VALUE	functional-proposal
 자릿값	digit	functional-proposal
+자바	Java	functional-proposal
 자식	anak_VALUE	functional-proposal
 자식공간	anak_SPACE	functional-proposal
 자식요소	anak	functional-proposal
@@ -1221,6 +1256,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 접근값	capai_VALUE	functional-proposal
 접근권한	keizinan	functional-proposal
 접근표시	capai_penanda	functional-proposal
+접두	Awalan	functional-proposal
 접면수	antara_muka_COUNT	functional-proposal
 접속	hubungan_e05f319b	functional-proposal
 접속번호	nombor_port	functional-proposal
@@ -1257,6 +1293,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 제어열처리	pemegang_kawalan_jujukan	functional-proposal
 제이코로스	JIdnOS	functional-proposal
 제한시간	had_masa	functional-proposal
+조각	serpih	functional-proposal
 조건	syarat	functional-proposal
 조회	pertanyaan_VALUE	functional-proposal
 종	Kelas_Takrif	functional-proposal
@@ -1267,6 +1304,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 종료값	Keluar_kod	functional-proposal
 종료시키기	batal	functional-proposal
 종료정책	dasar	functional-proposal
+종류	jenis	functional-proposal
 종상태	Kelas_Takrif_status	functional-proposal
 종수	Kelas_Takrif_COUNT	functional-proposal
 종이름	Kelas_Takrif_nama	functional-proposal
@@ -1296,6 +1334,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 주소길이주소	e_mel_kepanjangan_e_mel	functional-proposal
 주소문자	e_mel_aksara	functional-proposal
 주소바이트	e_mel_bait	functional-proposal
+주소범위	Julat_Alamat	functional-proposal
 주소변환제어	e_mel_Terjemahan_kawalan	functional-proposal
 주소설정	set_e_mel	functional-proposal
 주소쓰기	tulis_e_mel	functional-proposal
@@ -1395,6 +1434,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 처리차례	pemprosesan_tertib	functional-proposal
 처리한도	belanjawan_diperuntukkan	functional-proposal
 첨자	subskrip_VALUE	functional-proposal
+첫째	pertama	functional-proposal
 체계	sistem_pengendalian_VALUE	functional-proposal
 체계도구	sistem_alat	functional-proposal
 체계도구시험	ujian_sistem_Alat	functional-proposal
@@ -1402,6 +1442,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 체계정보	sistem_Butiran	functional-proposal
 체계조회	pertanyaan_sistem	functional-proposal
 체계호출	panggilan_sistem	functional-proposal
+초	saat	functional-proposal
 초기화	mengasal	functional-proposal
 초기화시험	ujian_pengawalan	functional-proposal
 초록이동	hijau_anjak	functional-proposal
@@ -1412,6 +1453,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 최근	terbaru_VALUE	functional-proposal
 추가	Tambah_pemasukan	functional-proposal
 추적기록	jejak_LOG	functional-proposal
+출력	output	functional-proposal
 출력예제	ContohKeluaran	functional-proposal
 출력흐름	strim_output	functional-proposal
 취소	Batal_operasi	functional-proposal
@@ -1425,6 +1467,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 커널해시	kernel_cincangan	functional-proposal
 커서	kursor_VALUE	functional-proposal
 컴파일	bina_sumber	functional-proposal
+컴파일러	Pengkompil	functional-proposal
 컴파일오류	ralat_kompilasi	functional-proposal
 코드	kod_VALUE	functional-proposal
 코드길이	kod_kepanjangan	functional-proposal
@@ -1482,6 +1525,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 통과수	hantar_COUNT	functional-proposal
 통로	Saluran_pemasukan	functional-proposal
 통로번호	Saluran	functional-proposal
+통신	komunikasi	functional-proposal
 통신기억	rangkaian_Memori	functional-proposal
 통신다리	rangkaian_penghubung	functional-proposal
 통신다리항목	rangkaian_penghubung_pemasukan	functional-proposal
@@ -1636,10 +1680,13 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 프로그램머리크기	aplikasi_Pengepala_saiz	functional-proposal
 프로그램머리항목크기	aplikasi_Pengepala_pemasukan_saiz	functional-proposal
 프로그램실행	jalankan_aplikasi	functional-proposal
+플래그	Bendera	functional-proposal
 필드	medan_VALUE	functional-proposal
 필드상수	medan_pemalar	functional-proposal
 필드수	medan_COUNT	functional-proposal
 필드이름	nama_medan_98daa19b	functional-proposal
+하나	satu	functional-proposal
+하드웨어	perkakasan	functional-proposal
 한국	Indonesia	functional-proposal
 한국어	Melayu	functional-proposal
 한단계실행	laksanakan_langkah	functional-proposal
@@ -1707,6 +1754,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 호스트시작	hos_butstrap	functional-proposal
 호스트주소	hos_e_mel	functional-proposal
 호출틀	bingkai	functional-proposal
+화면	skrin	functional-proposal
 화면갈무리	syot_layar	functional-proposal
 화면마당	meja	functional-proposal
 화면요소	unsur_skrin	functional-proposal
@@ -1733,6 +1781,7 @@ test_초기화순환	ujian_pengawalan_Kitaran	functional-proposal
 활성인가	teknologi_maklumat_Ada	functional-proposal
 활성화	mendayakan	functional-proposal
 회전	putaran_COUNT	functional-proposal
+후보	calon	functional-proposal
 흐름	strim_VALUE	functional-proposal
 흐름목록	Strim	functional-proposal
 흐름시험	ujian_strim	functional-proposal

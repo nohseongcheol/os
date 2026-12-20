@@ -18,7 +18,7 @@ public final class gabyjak_Gurallar {
         if (입력파일 >= 3) return ýat_Faýllar.Oka(입력파일);
         while (true) {
             int baýt_maglumat = 보드.직렬읽기(); if (baýt_maglumat == -2 || baýt_maglumat == 4) return 256;
-            if (baýt_maglumat == 3) { 명령해석기.결과 = 130; return 256; }
+            if (baýt_maglumat == 3) { 명령해석기.netije = 130; return 256; }
             if (baýt_maglumat >= 0) return baýt_maglumat; 보드.togtatmak_CPU();
         }
     }
@@ -32,7 +32,7 @@ public final class gabyjak_Gurallar {
         }
     }
     static void faýl_ýumuş(String 동작번호) {
-        if (명령해석기.토큰수 != 2) { 명령해석기.결과 = 2; 단말.Ýaz("사용법: mkdir/rmdir/touch Faýl\n"); return; }
+        if (명령해석기.토큰수 != 2) { 명령해석기.netije = 2; 단말.Ýaz("사용법: mkdir/rmdir/touch Faýl\n"); return; }
         int 처리값 = 명령해석기.Ýol(1);
         if (처리값 >= 0) {
             if (동작번호.charAt(0) == 'm') 처리값 = ýat_Faýllar.döretmek_katalog();
@@ -42,7 +42,7 @@ public final class gabyjak_Gurallar {
         if (처리값 < 0) 명령해석기.Hata(처리값);
     }
     static void synp_baha(boolean 이동여부) {
-        if (명령해석기.토큰수 != 3) { 명령해석기.결과 = 2; 단말.Ýaz("사용법: cp/mv 원본 목적지 (Faýl)\n"); return; }
+        if (명령해석기.토큰수 != 3) { 명령해석기.netije = 2; 단말.Ýaz("사용법: cp/mv 원본 목적지 (Faýl)\n"); return; }
         int 처리값 = 명령해석기.Ýol(1); if (처리값 >= 0) 처리값 = ýat_Faýllar.adaty_ýagdaýa_getir_baha();
         if (처리값 < 0) { 명령해석기.Hata(처리값); return; }
         int 원본번호 = ýat_Faýllar.tap_girizmeklik(); if (원본번호 < 0) { 명령해석기.Hata(-2); return; }
@@ -62,7 +62,7 @@ public final class gabyjak_Gurallar {
     static void 세기() {
         int argument_indeks = 1, opsiýa = 0;
         if (명령해석기.같음(1, "-c") || 명령해석기.같음(1, "-l") || 명령해석기.같음(1, "-w")) { opsiýa = 명령해석기.같음(1, "-c") ? 1 : 명령해석기.같음(1, "-l") ? 2 : 3; argument_indeks++; }
-        if (명령해석기.토큰수 > argument_indeks + 1) { 명령해석기.결과 = 2; 단말.Ýaz("사용법: wc [-c|-l|-w] [Faýl]\n"); return; }
+        if (명령해석기.토큰수 > argument_indeks + 1) { 명령해석기.netije = 2; 단말.Ýaz("사용법: wc [-c|-l|-w] [Faýl]\n"); return; }
         if (!입력준비(argument_indeks)) return;
         int 바이트수 = 0, 줄수 = 0, 낱말수 = 0, baýt_maglumat; boolean 낱말 = false;
         while ((baýt_maglumat = Oka()) >= 0 && baýt_maglumat != 256) { 바이트수++; if (baýt_maglumat == 10) 줄수++; boolean ýer = baýt_maglumat == 32 || baýt_maglumat >= 9 && baýt_maglumat <= 13; if (!ýer && !낱말) 낱말수++; 낱말 = !ýer; }
@@ -71,7 +71,7 @@ public final class gabyjak_Gurallar {
         else { 단말.수(줄수); 단말.문자(' '); 단말.수(낱말수); 단말.문자(' '); 단말.수(바이트수); } 단말.문자(10);
     }
     static void tap_girizmeklik() {
-        if (명령해석기.토큰수 < 2 || 명령해석기.토큰수 > 3) { 명령해석기.결과 = 2; 단말.Ýaz("사용법: grep 찾을문구 [Faýl]\n"); return; }
+        if (명령해석기.토큰수 < 2 || 명령해석기.토큰수 > 3) { 명령해석기.netije = 2; 단말.Ýaz("사용법: grep 찾을문구 [Faýl]\n"); return; }
         if (!입력준비(2)) return;
         int 항목수 = 0, baýt_maglumat, 일치수 = 0;
         while (true) {
@@ -87,12 +87,12 @@ public final class gabyjak_Gurallar {
             } else if (항목수 < maglumat.length) maglumat[항목수++] = baýt_maglumat;
             else { 명령해석기.Hata(-28); Ýap(); return; }
         }
-        Ýap(); if (baýt_maglumat < 0) 명령해석기.Hata(baýt_maglumat); else if (명령해석기.결과 == 0) 명령해석기.결과 = 일치수 == 0 ? 1 : 0;
+        Ýap(); if (baýt_maglumat < 0) 명령해석기.Hata(baýt_maglumat); else if (명령해석기.netije == 0) 명령해석기.netije = 일치수 == 0 ? 1 : 0;
     }
     static void 머리(boolean 뒤쪽자리) {
         int argument_indeks = 1, 줄수 = 10;
         if (명령해석기.같음(1, "-n")) { 줄수 = san_baha(2); argument_indeks = 3; }
-        if (줄수 < 0 || 명령해석기.토큰수 > argument_indeks + 1) { 명령해석기.결과 = 2; 단말.Ýaz("사용법: head/tail [-n 줄수] [Faýl]\n"); return; }
+        if (줄수 < 0 || 명령해석기.토큰수 > argument_indeks + 1) { 명령해석기.netije = 2; 단말.Ýaz("사용법: head/tail [-n 줄수] [Faýl]\n"); return; }
         if (!입력준비(argument_indeks)) return;
         int 항목수 = 0, baýt_maglumat;
         while ((baýt_maglumat = Oka()) != 256 && baýt_maglumat >= 0) { if (항목수 == maglumat.length) { 명령해석기.Hata(-28); Ýap(); return; } maglumat[항목수++] = baýt_maglumat; }
@@ -105,7 +105,7 @@ public final class gabyjak_Gurallar {
     }
     static void 함께쓰기() {
         boolean 덧붙임여부 = 명령해석기.같음(1, "-a"); int argument_indeks = 덧붙임여부 ? 2 : 1;
-        if (명령해석기.토큰수 != argument_indeks + 1) { 명령해석기.결과 = 2; 단말.Ýaz("사용법: tee [-a] Faýl\n"); return; }
+        if (명령해석기.토큰수 != argument_indeks + 1) { 명령해석기.netije = 2; 단말.Ýaz("사용법: tee [-a] Faýl\n"); return; }
         int 열린파일번호 = aç_faýl(argument_indeks, 덧붙임여부 ? 1089 : 577); if (열린파일번호 < 0) { 명령해석기.Hata(열린파일번호); return; }
         입력파일 = -1; int baýt_maglumat;
         while ((baýt_maglumat = Oka()) != 256 && baýt_maglumat >= 0) { int 처리값 = ýat_Faýllar.Ýaz(열린파일번호, baýt_maglumat); if (처리값 < 0) { 명령해석기.Hata(처리값); break; } 보드.직렬쓰기(baýt_maglumat); }

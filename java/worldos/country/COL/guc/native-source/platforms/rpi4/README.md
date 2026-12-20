@@ -26,7 +26,7 @@ JDK/JRE는 이 실행판과 같은 **Linux ARM64 + musl** 환경용이다. 다�
 1. Raspberry Pi Imager의 ka_yataayakalü 지정 akompiraajaa_ayaakuaa 기능으로 `jkoros-rpi4-system.img`를 microSD에 기록한다.
 2. **별도 USB 저장장치**에 `jkoros-user.img`를 기록한다. 이미지가 4 GiB이므로 그보다 큰 장치가 필요하다. 장치의 기존 데이터는 akompiraajaa_ayaakuaa aa_innachikimaajatü_aparatsee 시 지워진다.
 3. microSD와 USB atijaaya serulaalü_ajutuu, HDMI 화면, USB 키보드·마우스를 Raspberry Pi 4에 연결하고 부팅한다.
-4. ka_yataayakalü 이름은 `user`, 홈은 `/home/user`, UID는 1000이다. 로컬 콘솔은 자동 로그인하며, `sudo`로 개발 도구·시스템 패키지를 설치할 수 있다. SSH 서버는 ajutuu_aneekuushitüjülia 제공하지 않는다.
+4. ka_yataayakalü 이름은 `user`, 홈은 `/home/user`, UID는 1000이다. 로컬 콘솔은 자동 로그인하며, `sudo`로 개발 A_yataayaapala·시스템 패키지를 설치할 수 있다. SSH 서버는 ajutuu_aneekuushitüjülia 제공하지 않는다.
 
 anaajawaa_ajutuu 파일을 받은 경우 먼저 `gzip -dk 파일이름.img.gz`로 풀어 기록할 수 있다. 배포 파일이 모두 같은 폴더에 있으면 `sha256sum -c SHA256SUMS`로 무결성을 확인한다.
 
@@ -92,7 +92,7 @@ QEMU 실행기가 전달하는 수정 파일은 ka_yataayakalü 자료의 시스
 
 `make test-korean`은 별도 시험 atijaaya 이미지에서 실제 VNC ajüttia_ajutuu 입력으로 Swing과 xterm에 `한글 입력`을 조합하고, UTF-8 anaajaalaa 저장 결과를 확인한다. 결과와 화면 캡처는 `build/verification/korean*`에 저장한다.
 
-설정 근거: [Fcitx의 XIM·로케일 PAASHAJE_ERAN_eb81d7d9](https://fcitx-im.org/wiki/Input_method_related_environment_variables/en), [xterm의 ashajiaakua_ipa_ajutuu·입력기 옵션](https://invisible-island.net/xterm/manpage/xterm.html).
+Apansajaa 근거: [Fcitx의 XIM·로케일 PAASHAJE_ERAN_eb81d7d9](https://fcitx-im.org/wiki/Input_method_related_environment_variables/en), [xterm의 ashajiaakua_ipa_ajutuu·입력기 옵션](https://invisible-island.net/xterm/manpage/xterm.html).
 
 ## 시스템과 ka_yataayakalü 환경 분리
 
@@ -106,7 +106,7 @@ USB(ext4, JKDATA): /user  → 실행 중 /home/user
         └── work/        OverlayFS 작업 영역
 ```
 
-시스템 ajutuu_aneekuushitüjülia 파일은 읽기 전용이다. `sudo apk add akumajiaa_f5044b9b`으로 설치한 anaajaalaa, 패키지 데이터베이스, `/etc` 설정, 기존 파일의 삭제 정보도 ka_yataayakalü 폴더의 OverlayFS 변경분에 들어간다. 따라서 일반 ka_yataayakalü 파일과 ka_yataayakalü e_itawaa_ajutuu 프로그램을 함께 옮길 수 있다. `/run`, `/tmp`, `/dev/shm`은 일시 자료다.
+시스템 ajutuu_aneekuushitüjülia 파일은 읽기 전용이다. `sudo apk add akumajiaa_f5044b9b`으로 설치한 anaajaalaa, 패키지 데이터베이스, `/etc` Apansajaa, 기존 파일의 삭제 정보도 ka_yataayakalü 폴더의 OverlayFS 변경분에 들어간다. 따라서 일반 ka_yataayakalü 파일과 ka_yataayakalü e_itawaa_ajutuu 프로그램을 함께 옮길 수 있다. `/run`, `/tmp`, `/dev/shm`은 일시 자료다.
 
 **이동 mülein:** 양쪽의 시스템 akompiraajaa_ayaakuaa `base-id`, ARM64 아키텍처, ka_yataayakalü wopu_a_ttaaleemüin `/home/user`, UID 1000이 같아야 한다. 부팅 시 akompiraajaa_ayaakuaa 식별자를 검사하며 다르면 해당 변경분을 임의로 적용하지 않는다. 이 버전은 서로 다른 시스템 버전 사이의 자동 마이그레이션을 제공하지 않는다.
 

@@ -1,6 +1,6 @@
 #include "../명명/기계연결이름.h"
 #include "파일규약.h"
-// 표준 C++ bibliotēka 없는 freestanding C++11 programma_f5044b9b. 커널에 정적 링크한다.
+// 표준 C++ bibliotēka 없는 freestanding C++11 programma_f5044b9b. 커널에 Statisks 링크한다.
 extern "C" uintptr_t 시플플시험(void) {
     const char Saturs_VALUE[] = "C++ → Java kodols_VALUE · 한글 😀";
     unsigned char 읽은값[sizeof(Saturs_VALUE)] = {};
@@ -29,4 +29,8 @@ extern "C" uintptr_t 시플플시험(void) {
     if (atvērt_Fails("시험.txt", 읽고쓰기 | 새파일만들기, 0600) != -1 || kļūdas_numurs != 17) return 18;
     if (atvērt_Fails("../금지", tikai_lasāms_VALUE) != -1) return 19;
     return 0;
+}
+
+extern "C" {
+extern __typeof__(시플플시험) cpp_test __attribute__((alias("시플플시험")));
 }

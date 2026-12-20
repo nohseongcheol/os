@@ -31,7 +31,7 @@ static struct assh_session_s *врска_e05f319b;
 static struct assh_channel_s *канал_внес;
 static int 듣는곳=-1,рамноправен_уред_VALUE=-1,인증됨,셸시작됨,наредба_TYPE,крај_статус=-1,닫을예정,подигање_грешка,обвивка_Чекам;
 static uintptr_t врска_TIME,재접속시각,닫는시각;
-static unsigned char 입력줄[8192],출력줄[65536];
+static unsigned char Линија_за_внес[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *Word_СМС,unsigned VALUE) {
     while(*Word_СМС)보드글자쓰기(*Word_СМС++);
@@ -61,11 +61,11 @@ static void затвори_врска(void) {
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
 int 원격입력넣기(const unsigned char *податоци,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=податоци[순번];return 수;
+    if(수>sizeof(Линија_за_внес)-입력수)return -11;
+    for(unsigned 순번=0;순번<수;순번++)Линија_за_внес[(입력앞+입력수++)%sizeof(Линија_за_внес)]=податоци[순번];return 수;
 }
 int 원격입력(void) {
-    if(!입력수)return -1;int знак_VALUE=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return знак_VALUE;
+    if(!입력수)return -1;int знак_VALUE=Линија_за_внес[입력앞];입력앞=(입력앞+1)%sizeof(Линија_за_внес);입력수--;return знак_VALUE;
 }
 void 원격출력(unsigned char знак_VALUE) {
     if(!셸시작됨||닫을예정)return;
@@ -137,7 +137,7 @@ static void рачка_Барање_на_HTTP(struct assh_event_request_s *на�
         for(unsigned 순번=0;순번<должина_VALUE;순번++)if(!Команда[순번])return;
         наредба_TYPE=1;
     }else if(!같은말(&настан->type,"shell")||настан->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<должина_VALUE+2)return;
+    if(sizeof(Линија_за_внес)-입력수<должина_VALUE+2)return;
     const unsigned char 지움=21,끝=13;
     원격입력넣기(&지움,1);if(должина_VALUE)원격입력넣기(Команда,должина_VALUE);원격입력넣기(&끝,1);
     셸시작됨=1;настан->reply=ASSH_CONNECTION_REPLY_SUCCESS;
@@ -187,8 +187,8 @@ void 원격살피기(void) {
             struct assh_event_userauth_server_password_s *податоци=&настан.userauth_server.password;
             if(같은말(&податоци->username,"user")&&податоци->password.size<=256&&!податоци->new_password.size) {
                 unsigned char резиме_VALUE[32];далечинскo_резиме(податоци->password.data,податоци->password.size,резиме_VALUE);
-                unsigned 차이=0;for(unsigned 순번=0;순번<32;순번++)차이|=резиме_VALUE[순번]^обвивка_лозинка_резиме[순번];memset(резиме_VALUE,0,32);
-                if(!차이)податоци->result=ASSH_SERVER_PWSTATUS_SUCCESS;
+                unsigned разлика=0;for(unsigned 순번=0;순번<32;순번++)разлика|=резиме_VALUE[순번]^обвивка_лозинка_резиме[순번];memset(резиме_VALUE,0,32);
+                if(!разлика)податоци->result=ASSH_SERVER_PWSTATUS_SUCCESS;
             }break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_SUCCESS: 인증됨=1;break;
@@ -203,7 +203,7 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *податоци=&настан.connection.channel_data;
             if(!셸시작됨||податоци->ch!=канал_внес||податоци->ext){끊기=1;break;}
-            unsigned 수=податоци->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
+            unsigned 수=податоци->data.size;if(수>sizeof(Линија_за_внес)-입력수)수=sizeof(Линија_за_внес)-입력수;
             for(unsigned 순번=0;순번<수;순번++)if(податоци->data.data[순번]==4){крај_статус=0;수=순번;податоци->transferred=податоци->data.size;break;}
             원격입력넣기(податоци->data.data,수);if(!податоци->transferred)податоци->transferred=수;
             if(!수&&крај_статус<0)쉬기=1;

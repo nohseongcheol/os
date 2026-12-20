@@ -6,7 +6,7 @@ import java.nio.file.*;
 import java.util.Base64;
 
 public class 한글입력시험 {
-    public static void main(String[] 인수) throws Exception {
+    public static void main(String[] Argumen) throws Exception {
         System.setProperty("awt.useSystemAAFontSettings", "on");
         System.setProperty("swing.aatext", "true");
         SwingUtilities.invokeLater(() -> {

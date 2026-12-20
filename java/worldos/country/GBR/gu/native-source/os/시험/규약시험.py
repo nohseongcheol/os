@@ -43,7 +43,7 @@ def અમલ_કરો_આદેશ():
                 મશીન.આદેશ('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 મશીન.આદેશ('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 પરિમાણ[종류] = મશીન.લૉગ_પંક્તિ.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX ફાઈલ/공유 સ્થાન/삭제 수명/સરનામું રક્ષણ_કરો_મૂલ્ય/UDP/표준 입력/기존 Java', flush=True)
+                print('PASS:', 종류, 'POSIX ફાઈલ/공유 સ્થાન/삭제 수명/સરનામું રક્ષણ_કરો_મૂલ્ય/UDP/표준 ઈનપુટ/기존 Java', flush=True)
             finally:
                 મશીન.બંધ_કરો()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료

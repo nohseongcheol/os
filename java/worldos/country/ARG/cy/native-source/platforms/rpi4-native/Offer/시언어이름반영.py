@@ -25,7 +25,7 @@ def Gweithredu_gorchymyn():
     # cynhyrchu AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Cysylltu 이름만 유지한다.
     머리 = ['/* Cymraeg ffynhonnell_coeden 이름과 기존 peiriant Cysylltu tasg_VALUE. 자동 cynhyrchu: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
-    머리 += ['#define '+새이름+' '+옛이름 for 옛이름,새이름 in sorted(cyswllt_tabl.items())]
+    머리 += ['#define '+Enw_newydd+' '+옛이름 for 옛이름,Enw_newydd in sorted(cyswllt_tabl.items())]
     머리 += ['#endif','']
     (prosiect_gwraidd/'명명/기계연결이름.h').write_text('\n'.join(머리))
     Newidiadau_Rhestr = defaultdict(dict)
@@ -36,12 +36,12 @@ def Gweithredu_gorchymyn():
     anwybyddu_VALUE = []
     for Ffeil,newid_VALUE in Newidiadau_Rhestr.items():
         LLWYBR = Path(Ffeil); 원본 = LLWYBR.read_bytes(); data = 원본
-        for OFFSET_VALUE,(옛이름,새이름) in sorted(newid_VALUE.items(),reverse=True):
+        for OFFSET_VALUE,(옛이름,Enw_newydd) in sorted(newid_VALUE.items(),reverse=True):
             끝 = OFFSET_VALUE+len(옛이름.encode())
             if 원본[OFFSET_VALUE:끝] != 옛이름.encode():
                 anwybyddu_VALUE.append((str(LLWYBR.relative_to(prosiect_gwraidd)),OFFSET_VALUE,옛이름));continue
-            data = data[:OFFSET_VALUE]+새이름.encode()+data[끝:]
-            LOG_rhes.append('{}\t{}\t{}\t{}'.format(LLWYBR.relative_to(prosiect_gwraidd),OFFSET_VALUE,옛이름,새이름))
+            data = data[:OFFSET_VALUE]+Enw_newydd.encode()+data[끝:]
+            LOG_rhes.append('{}\t{}\t{}\t{}'.format(LLWYBR.relative_to(prosiect_gwraidd),OFFSET_VALUE,옛이름,Enw_newydd))
         LLWYBR.write_bytes(data)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')

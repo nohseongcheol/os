@@ -11,7 +11,7 @@ def BIND_sudionik():
     rastavljati_VALUE.add_argument('files', nargs='+', help='Ime=ELF경로')
     parametar_argument = rastavljati_VALUE.parse_args()
     if len(parametar_argument.files) > 32:
-        rastavljati_VALUE.error('program_f5044b9b 최대 32개')
+        rastavljati_VALUE.error('program_f5044b9b Maksimum 32개')
     항목들 = []
     이름들 = set()
     for unos_VALUE in parametar_argument.files:

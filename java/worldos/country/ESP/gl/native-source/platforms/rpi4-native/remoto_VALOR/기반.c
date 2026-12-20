@@ -11,22 +11,22 @@ void *atribuír_remoto(size_t duración_VALOR) {
     if (!duración_VALOR || duración_VALOR>sizeof(Memoria_Arena)-64) return 0;
     duración_VALOR=(duración_VALOR+15)&~(size_t)15;
     if(!첫조각){첫조각=(void*)Memoria_Arena;첫조각->duración_VALOR=sizeof(Memoria_Arena)-32;}
-    for(Memoria_bloquear *조각=첫조각;조각;조각=조각->Seguinte_elemento)if(!조각->사용&&조각->duración_VALOR>=duración_VALOR){
-        if(조각->duración_VALOR>=duración_VALOR+64){Memoria_bloquear *새조각=(void*)((char*)조각+32+duración_VALOR);
-            새조각->duración_VALOR=조각->duración_VALOR-duración_VALOR-32;새조각->Seguinte_elemento=조각->Seguinte_elemento;새조각->사용=0;조각->Seguinte_elemento=새조각;조각->duración_VALOR=duración_VALOR;}
-        조각->사용=1;return(char*)조각+32;
+    for(Memoria_bloquear *fragmento=첫조각;fragmento;fragmento=fragmento->Seguinte_elemento)if(!fragmento->사용&&fragmento->duración_VALOR>=duración_VALOR){
+        if(fragmento->duración_VALOR>=duración_VALOR+64){Memoria_bloquear *새조각=(void*)((char*)fragmento+32+duración_VALOR);
+            새조각->duración_VALOR=fragmento->duración_VALOR-duración_VALOR-32;새조각->Seguinte_elemento=fragmento->Seguinte_elemento;새조각->사용=0;fragmento->Seguinte_elemento=새조각;fragmento->duración_VALOR=duración_VALOR;}
+        fragmento->사용=1;return(char*)fragmento+32;
     }return 0;
 }
 void liberar_remoto(void *ENDEREZO) {
-    if(!ENDEREZO)return;Memoria_bloquear *조각=(void*)((char*)ENDEREZO-32);
-    volatile unsigned char *지움=ENDEREZO;for(size_t 순번=0;순번<조각->duración_VALOR;순번++)지움[순번]=0;
-    조각->사용=0;
-    for(조각=첫조각;조각&&조각->Seguinte_elemento;){if(!조각->사용&&!조각->Seguinte_elemento->사용){조각->duración_VALOR+=32+조각->Seguinte_elemento->duración_VALOR;조각->Seguinte_elemento=조각->Seguinte_elemento->Seguinte_elemento;}else 조각=조각->Seguinte_elemento;}
+    if(!ENDEREZO)return;Memoria_bloquear *fragmento=(void*)((char*)ENDEREZO-32);
+    volatile unsigned char *지움=ENDEREZO;for(size_t 순번=0;순번<fragmento->duración_VALOR;순번++)지움[순번]=0;
+    fragmento->사용=0;
+    for(fragmento=첫조각;fragmento&&fragmento->Seguinte_elemento;){if(!fragmento->사용&&!fragmento->Seguinte_elemento->사용){fragmento->duración_VALOR+=32+fragmento->Seguinte_elemento->duración_VALOR;fragmento->Seguinte_elemento=fragmento->Seguinte_elemento->Seguinte_elemento;}else fragmento=fragmento->Seguinte_elemento;}
 }
 void *원격재할당(void *ENDEREZO,size_t duración_VALOR){
     if(!ENDEREZO)return atribuír_remoto(duración_VALOR);if(!duración_VALOR){liberar_remoto(ENDEREZO);return 0;}
-    Memoria_bloquear *조각=(void*)((char*)ENDEREZO-32);void *새주소=atribuír_remoto(duración_VALOR);
-    if(새주소){memcpy(새주소,ENDEREZO,duración_VALOR<조각->duración_VALOR?duración_VALOR:조각->duración_VALOR);liberar_remoto(ENDEREZO);}return 새주소;
+    Memoria_bloquear *fragmento=(void*)((char*)ENDEREZO-32);void *새주소=atribuír_remoto(duración_VALOR);
+    if(새주소){memcpy(새주소,ENDEREZO,duración_VALOR<fragmento->duración_VALOR?duración_VALOR:fragmento->duración_VALOR);liberar_remoto(ENDEREZO);}return 새주소;
 }
 int strcmp(const char *가,const char *나){while(*가&&*가==*나){가++;나++;}return(unsigned char)*가-(unsigned char)*나;}
 char *strchr(const char *Word_SMS,int carácter_VALOR){for(;;Word_SMS++){if(*Word_SMS==(char)carácter_VALOR)return(char*)Word_SMS;if(!*Word_SMS)return 0;}}
@@ -37,9 +37,9 @@ int strncasecmp(const char *가,const char *나,size_t duración_VALOR){while(du
 int strcasecmp(const char *가,const char *나){return strncasecmp(가,나,(size_t)-1);}
 char *strtok_r(char *Word_SMS,const char *delimitador_VALOR,char **Seguinte_elemento){if(!Word_SMS)Word_SMS=*Seguinte_elemento;while(*Word_SMS&&strchr(delimitador_VALOR,*Word_SMS))Word_SMS++;if(!*Word_SMS){*Seguinte_elemento=Word_SMS;return 0;}char *처음=Word_SMS;while(*Word_SMS&&!strchr(delimitador_VALOR,*Word_SMS))Word_SMS++;if(*Word_SMS)*Word_SMS++=0;*Seguinte_elemento=Word_SMS;return 처음;}
 unsigned long strtoul(const char *Word_SMS, char **끝, int BASE_VALOR) {
-    const char *FONTE=Word_SMS;unsigned long VALOR=0;int 음수=0,넘침=0;
+    const char *FONTE=Word_SMS;unsigned long VALOR=0;int Negativa=0,넘침=0;
     while(*Word_SMS==' '||(*Word_SMS>=9&&*Word_SMS<=13))Word_SMS++;
-    if(*Word_SMS=='-'||*Word_SMS=='+')음수=*Word_SMS++=='-';
+    if(*Word_SMS=='-'||*Word_SMS=='+')Negativa=*Word_SMS++=='-';
     if((BASE_VALOR==0||BASE_VALOR==16)&&Word_SMS[0]=='0'&&(Word_SMS[1]=='x'||Word_SMS[1]=='X')&&
        ((Word_SMS[2]>='0'&&Word_SMS[2]<='9')||(Word_SMS[2]>='a'&&Word_SMS[2]<='f')||(Word_SMS[2]>='A'&&Word_SMS[2]<='F'))) {BASE_VALOR=16;Word_SMS+=2;}
     if(!BASE_VALOR)BASE_VALOR=*Word_SMS=='0'?8:10;
@@ -53,7 +53,7 @@ unsigned long strtoul(const char *Word_SMS, char **끝, int BASE_VALOR) {
         if(!넘침)VALOR=VALOR*(unsigned)BASE_VALOR+수;
     }
     if(끝)*끝=(char*)(Word_SMS==처음?FONTE:Word_SMS);
-    return 넘침?~0ul:음수?0ul-VALOR:VALOR;
+    return 넘침?~0ul:Negativa?0ul-VALOR:VALOR;
 }
 
 /* RNG200: BCM2711 peripheral map, health errors cause fail-closed.
@@ -63,22 +63,22 @@ unsigned long strtoul(const char *Word_SMS, char **끝, int BASE_VALOR) {
 static unsigned char 모의씨앗[32];
 static int fornecer_Estado;
 void remoto_resumo(const void *datos, size_t duración_VALOR, unsigned char RESULTANTE[32]) {
-    br_sha256_context 문맥;
-    br_sha256_init(&문맥); br_sha256_update(&문맥, datos, duración_VALOR); br_sha256_out(&문맥, RESULTANTE);
-    memset(&문맥, 0, sizeof(문맥));
+    br_sha256_context Contexto;
+    br_sha256_init(&Contexto); br_sha256_update(&Contexto, datos, duración_VALOR); br_sha256_out(&Contexto, RESULTANTE);
+    memset(&Contexto, 0, sizeof(Contexto));
 }
 #define 난수저장기(Posición) (*(volatile uint32_t*)(uintptr_t)(0xfe104000ul+(Posición)))
 int 원격난수(unsigned char *destino_VALOR,unsigned duración_VALOR){
-    if(!fornecer_Estado){volatile unsigned char *datos=(void*)0x01ff0000ul;const char *표식="JKRENRG1";unsigned 차이=0;
-        for(unsigned 순번=0;순번<8;순번++)차이|=datos[순번]^(unsigned char)표식[순번];
-        if(!차이){for(unsigned 순번=0;순번<32;순번++)모의씨앗[순번]=datos[8+순번];for(unsigned 순번=0;순번<40;순번++)datos[순번]=0;fornecer_Estado=2;}
+    if(!fornecer_Estado){volatile unsigned char *datos=(void*)0x01ff0000ul;const char *표식="JKRENRG1";unsigned diferenza=0;
+        for(unsigned 순번=0;순번<8;순번++)diferenza|=datos[순번]^(unsigned char)표식[순번];
+        if(!diferenza){for(unsigned 순번=0;순번<32;순번++)모의씨앗[순번]=datos[8+순번];for(unsigned 순번=0;순번<40;순번++)datos[순번]=0;fornecer_Estado=2;}
         else {fornecer_Estado=1;난수저장기(0)=(난수저장기(0)&~0x1fffu)|1;}
     }
-    if(fornecer_Estado==2){while(duración_VALOR){unsigned char Seguinte_elemento[32],입력[33];memcpy(입력,모의씨앗,32);입력[32]=0;remoto_resumo(입력,33,Seguinte_elemento);
-        입력[32]=1;remoto_resumo(입력,33,모의씨앗);memset(입력,0,33);
+    if(fornecer_Estado==2){while(duración_VALOR){unsigned char Seguinte_elemento[32],Entrada[33];memcpy(Entrada,모의씨앗,32);Entrada[32]=0;remoto_resumo(Entrada,33,Seguinte_elemento);
+        Entrada[32]=1;remoto_resumo(Entrada,33,모의씨앗);memset(Entrada,0,33);
         unsigned 수=duración_VALOR<32?duración_VALOR:32;memcpy(destino_VALOR,Seguinte_elemento,수);memset(Seguinte_elemento,0,32);destino_VALOR+=수;duración_VALOR-=수;}return 0;}
-    uintptr_t 제한=보드밀리초()+1000;
-    while(duración_VALOR){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>제한)return -1;
+    uintptr_t Límite=보드밀리초()+1000;
+    while(duración_VALOR){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>Límite)return -1;
         if(!(난수저장기(0x24)&255))continue;uint32_t VALOR=난수저장기(0x20);
         for(unsigned 순번=0;순번<4&&duración_VALOR;순번++,duración_VALOR--){*destino_VALOR++=VALOR&255;VALOR>>=8;}}
     return 0;

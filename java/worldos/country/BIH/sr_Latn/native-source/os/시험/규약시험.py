@@ -37,8 +37,8 @@ def Izvrši_komanda():
                 računar.직렬.sendall(b'run posixinput\n')
                 računar.stanje_čekanja('POSIX INPUT READY', koristiti)
                 računar.직렬.sendall(b'abcdef')
-                출력 = računar.stanje_čekanja('jkoros> ', koristiti)
-                assert 'POSIX INPUT PASS' in 출력 and 'Exit: 0' in 출력, 출력
+                izlaz = računar.stanje_čekanja('jkoros> ', koristiti)
+                assert 'POSIX INPUT PASS' in izlaz and 'Exit: 0' in izlaz, izlaz
                 računar.komanda('javac Hello.java', ['Exit: 0'])
                 računar.komanda('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 računar.komanda('run hello recovered', ['arg: recovered', 'Exit: 0'])

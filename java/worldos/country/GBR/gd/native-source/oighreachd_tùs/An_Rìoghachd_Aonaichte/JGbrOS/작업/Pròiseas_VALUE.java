@@ -67,10 +67,10 @@ public final class Pròiseas_VALUE {
         프로그램끝 = 새끝;
     }
 
-    public void 실행문맥설정(int Start_ADDRESS, String[] 인자, String[] 환경) {
+    public void 실행문맥설정(int Start_ADDRESS, String[] 인자, String[] àrainneachd) {
         실행시작주소 = Start_ADDRESS;
         실행인자 = 인자.clone();
-        환경값 = 환경.clone();
+        환경값 = àrainneachd.clone();
     }
 
     public int 실행시작주소() { return 실행시작주소; }

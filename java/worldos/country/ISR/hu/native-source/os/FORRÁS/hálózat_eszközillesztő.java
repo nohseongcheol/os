@@ -31,9 +31,9 @@ public final class hálózat_eszközillesztő {
 
     static boolean átállít_ÉRTÉK() {
         mobil_ÉRTÉK.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int Futtatás = mobil_ÉRTÉK.밀리초();
+        int Futtatás = mobil_ÉRTÉK.ezredmásodperc();
         while ((mobil_ÉRTÉK.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (mobil_ÉRTÉK.밀리초() - Futtatás > 100) return false;
+            if (mobil_ÉRTÉK.ezredmásodperc() - Futtatás > 100) return false;
         fogad_pozíció = 0; 송신칸 = 0;
         mobil_ÉRTÉK.입출력정수쓰기(입출력기준주소 + 0x30, mobil_ÉRTÉK.hálózat_Memória());
         for (int INDEX = 0; INDEX < 4; INDEX++) mobil_ÉRTÉK.입출력정수쓰기(입출력기준주소 + 0x20 + INDEX * 4, mobil_ÉRTÉK.hálózat_Memória() + 12288);
@@ -49,16 +49,16 @@ public final class hálózat_eszközillesztő {
         if (입출력기준주소 == 0) return -19;
         if (hossz_ÉRTÉK < 14 || hossz_ÉRTÉK > 1514) return -90;
         int állapot_port = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int Futtatás = mobil_ÉRTÉK.밀리초();
+        int Futtatás = mobil_ÉRTÉK.ezredmásodperc();
         while ((mobil_ÉRTÉK.입출력정수읽기(állapot_port) & 0x2000) == 0)
-            if (mobil_ÉRTÉK.밀리초() - Futtatás > 100) return -110;
+            if (mobil_ÉRTÉK.ezredmásodperc() - Futtatás > 100) return -110;
         int Méret = hossz_ÉRTÉK < 60 ? 60 : hossz_ÉRTÉK;
         for (int INDEX = 0; INDEX < Méret; INDEX++)
             mobil_ÉRTÉK.ír_Memória(mobil_ÉRTÉK.hálózat_Memória() + 12288 + INDEX, INDEX < hossz_ÉRTÉK ? adat[INDEX] : 0);
         mobil_ÉRTÉK.입출력정수쓰기(állapot_port, Méret | 0x00080000);
-        Futtatás = mobil_ÉRTÉK.밀리초();
+        Futtatás = mobil_ÉRTÉK.ezredmásodperc();
         while ((mobil_ÉRTÉK.입출력정수읽기(állapot_port) & 0xe0008000) == 0)
-            if (mobil_ÉRTÉK.밀리초() - Futtatás > 100) return -110;
+            if (mobil_ÉRTÉK.ezredmásodperc() - Futtatás > 100) return -110;
         if ((mobil_ÉRTÉK.입출력정수읽기(állapot_port) & 0x8000) == 0) { hiba_DARAB++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;

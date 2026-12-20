@@ -18,3 +18,14 @@ void 자바출력(ማሽን_ናይ_ቃል_ጸወታ 자료위치,int 수치,int 
 }
 ማሽን_ናይ_ቃል_ጸወታ 자바파일쓰기(ማሽን_ናይ_ቃል_ጸወታ መገዲ,ማሽን_ናይ_ቃል_ጸወታ ዋጋ){const char*ሕብረ_ቁምፊ_ሓበሬታ=(const char*)ዋጋ;unsigned 개수=ንውሓት_ዋጋ(ሕብረ_ቁምፊ_ሓበሬታ);int ፋይል_መትሓዚ=ክፈት_ፋይል((const char*)መገዲ,쓰기전용|없으면만들기|내용비우기,0600);if(ፋይል_መትሓዚ<0)자바실패();int 반환값=ጸሓፍ_ፋይል_ሓበሬታ(ፋይል_መትሓዚ,ሕብረ_ቁምፊ_ሓበሬታ,개수);ዕጸው_ፋይል(ፋይል_መትሓዚ);if(반환값!=(int)개수)자바실패();return 0;}
 ማሽን_ናይ_ቃል_ጸወታ 자바파일읽기(ማሽን_ናይ_ቃል_ጸወታ መገዲ){int ፋይል_መትሓዚ=ክፈት_ፋይል((const char*)መገዲ,ንምንባብ_ጥራይ_ዋጋ,0);if(ፋይል_መትሓዚ<0)자바실패();int 개수=ፋይል_መጠን(ፋይል_መትሓዚ);if(개수<0||개수>16384||(unsigned)(개수+8)/8>8192-사용량)자바실패();char*자료위치=(char*)(동적기억공간+사용량);사용량+=(개수+8)/8;int 반환값=파일자료읽기(ፋይል_መትሓዚ,자료위치,개수);ዕጸው_ፋይል(ፋይል_መትሓዚ);if(반환값!=개수)자바실패();자료위치[개수]=0;return (ማሽን_ናይ_ቃል_ጸወታ)자료위치;}
+
+extern __typeof__(자바길이) jlength __attribute__((alias("자바길이")));
+extern __typeof__(자바꺼내기) jpop __attribute__((alias("자바꺼내기")));
+extern __typeof__(자바나누기) jdivide __attribute__((alias("자바나누기")));
+extern __typeof__(자바배열) jarray __attribute__((alias("자바배열")));
+extern __typeof__(자바색인) jindex __attribute__((alias("자바색인")));
+extern __typeof__(자바실패) jfail __attribute__((alias("자바실패")));
+extern __typeof__(자바쌓기) jpush __attribute__((alias("자바쌓기")));
+extern __typeof__(자바출력) jprint __attribute__((alias("자바출력")));
+extern __typeof__(자바파일쓰기) jfwrite __attribute__((alias("자바파일쓰기")));
+extern __typeof__(자바파일읽기) jfread __attribute__((alias("자바파일읽기")));

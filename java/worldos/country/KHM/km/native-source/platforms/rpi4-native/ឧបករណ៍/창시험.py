@@ -34,7 +34,7 @@ def រត់():
             기다리기(b'jkoros-native> ',0)
             셸('terminal');ការកាន់កាប់_ព្រឹត្តិការណ៍(.3)
             셸('mkdir first; cd first; export NAME=one')
-            ផ្ញើ('vi 첫째.py\n'.encode(),b'NORMAL')
+            ផ្ញើ('vi ទីមួយ.py\n'.encode(),b'NORMAL')
             ផ្ញើ('i값 = 21\nprint(តំលៃ * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             បញ្ចប់_ការបែង_ភាគ=time.monotonic()+3
@@ -42,22 +42,22 @@ def រត់():
             ផ្ញើ(ផ្លូវកាត់_តំលៃ(1),b'TERMINAL FOCUS 2');ការកាន់កាប់_ព្រឹត្តិការណ៍(.2)
             assert b'/\r\n' in 셸('pwd')
             셸('export NAME=two')
-            ផ្ញើ('vi 둘째.txt\n'.encode(),b'NORMAL')
+            ផ្ញើ('vi ទីពីរ.txt\n'.encode(),b'NORMAL')
             ផ្ញើ('i두 번째 វីនដូ\n'.encode(),b'INSERT')
             ផ្ញើ(ចុច_ប៊ូតុង(180,12),b'TERMINAL FOCUS 1');ការកាន់កាប់_ព្រឹត្តិការណ៍(.2)
             ពាក្យបញ្ជា_ម៉ូដ();ផ្ញើ(b':wq\r')
             assert b'one:/first' in 셸('echo "$NAME:$PWD"')
-            assert 'តំលៃ = 21\r\nprint(តំលៃ * 2)'.encode() in 셸('cat 첫째.py')
-            ការវាស់វែង=셸('python 첫째.py');assert b'42\r\n' in ការវាស់វែង,ការវាស់វែង
+            assert 'តំលៃ = 21\r\nprint(តំលៃ * 2)'.encode() in 셸('cat ទីមួយ.py')
+            ការវាស់វែង=셸('python ទីមួយ.py');assert b'42\r\n' in ការវាស់វែង,ការវាស់វែង
             # Close the first shell with its actual title-bar X; second editor resumes.
             ផ្ញើ(ចុច_ប៊ូតុង(560,63),b'TERMINAL FOCUS 2');ការកាន់កាប់_ព្រឹត្តិការណ៍(.2)
             ពាក្យបញ្ជា_ម៉ូដ();ផ្ញើ(b':wq\r')
             assert b'two:/' in 셸('echo "$NAME:$PWD"')
-            assert '두 번째 វីនដូ'.encode() in 셸('cat 둘째.txt')
+            assert '두 번째 វីនដូ'.encode() in 셸('cat ទីពីរ.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            ផ្ញើ('vi 둘째.txt\n'.encode(),b'NORMAL');ផ្ញើ(b'xu',b'NORMAL')
+            ផ្ញើ('vi ទីពីរ.txt\n'.encode(),b'NORMAL');ផ្ញើ(b'xu',b'NORMAL')
             ផ្ញើ(b'iX',b'INSERT');ពាក្យបញ្ជា_ម៉ូដ();ផ្ញើ(b':q\r',b'Unsaved')
-            ផ្ញើ(b':q!\r');assert '두 번째 វីនដូ'.encode() in 셸('cat 둘째.txt')
+            ផ្ញើ(b':q!\r');assert '두 번째 វីនដូ'.encode() in 셸('cat ទីពីរ.txt')
             ផ្ញើ(ផ្លូវកាត់_តំលៃ(1),b'TERMINAL FOCUS 1');ការកាន់កាប់_ព្រឹត្តិការណ៍(.2)
             ផ្ញើ(ផ្លូវកាត់_តំលៃ(1),b'TERMINAL FOCUS 3');ការកាន់កាប់_ព្រឹត្តិការណ៍(.2)
             ផ្ញើ(ផ្លូវកាត់_តំលៃ(1),b'TERMINAL FOCUS 4');ការកាន់កាប់_ព្រឹត្តិការណ៍(.2)

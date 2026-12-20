@@ -24,7 +24,7 @@ def Paleisti():
         santykinis_kelias = 'report.json' if Pavadinimas_2 == 'boot' else Pavadinimas_2+'/report.json'
         duomenys = json.loads((tikrinimas_kelias/santykinis_kelias).read_text())
         if not duomenys.get('passed') or duomenys.get('kernel_sha256') != branduolys_maiša:
-            raise SystemExit('dabartinis_prekė 커널에 대한 성공 기록이 필요합니다: '+santykinis_kelias)
+            raise SystemExit('dabartinis_prekė 커널에 대한 sėkmė 기록이 필요합니다: '+santykinis_kelias)
         기록들[Pavadinimas_2] = {'passed': True, 'report': santykinis_kelias}
     čekis_pavadinimas = json.loads((tikrinimas_kelias/'naming/report.json').read_text())
     if not čekis_pavadinimas['passed'] or not čekis_pavadinimas['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -49,11 +49,11 @@ def Paleisti():
     if sorted(čekis_dydis['resolutions']) != [[640,480],[1920,1080]]:
         raise SystemExit('두 해상도의 모서리 Dydis 조절 시험 필요')
     if not 예제검사.get('swing_example_korean_input_button_label_and_close') or 예제검사['examples_executed'] != 13:
-        raise SystemExit('Lietuvių Swing 창을 포함한 예제 13개 시험 필요')
+        raise SystemExit('Lietuvių Swing 창을 포함한 Pavyzdžiai 13개 시험 필요')
     if sorted(čekis_skiriamoji_geba['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
         raise SystemExit('640×480, 1280×720, 1920×1080 faktinis_duomenys 화면 시험 필요')
     if 자바검사['korean_library_sha256'] != maiša_Failas(Project_šaknis/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 ATGAL_VALUE 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java 시험 ATGAL_VALUE 라이브러리가 바뀌었습니다.')
     for Pavadinimas_2 in ('한국어통신시험','한국어예외시험'):
         if not any(įrašas_VALUE['name']==Pavadinimas_2 and įrašas_VALUE.get('openjdk_output_equal') for įrašas_VALUE in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+Pavadinimas_2)

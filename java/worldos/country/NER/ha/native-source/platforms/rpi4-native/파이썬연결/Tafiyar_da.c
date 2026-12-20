@@ -92,3 +92,5 @@ int Mai_anfani_da_kwamfuta_Fara(int 미사용값) {
     }
     mp_deinit(); return Matsayi_Daraja;
 }
+
+extern __typeof__(Mai_anfani_da_kwamfuta_Fara) user_start __attribute__((alias("Mai_anfani_da_kwamfuta_Fara")));

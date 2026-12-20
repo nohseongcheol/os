@@ -9,6 +9,6 @@ if __name__ == '__main__':
     एप्लिकेशन_ऍप्लिकेशन_ड्रॉवर.run_module('한글입력시험', run_name='__main__', alter_sys=True)
 else:
     구현 = TAKE_मोल.import_module('한글입력시험')
-    대응 = {'expected': '예상결과', 'Keyboard': 'किबोर्ड', 'press': '글쇠누르기', 'self': '자신', 'test_modes_repeat_and_commit': 'test_전환반복확정', 'keys': '누름열', 'test_paste_and_unicode': 'test_붙이기유니코드', 'data': 'डेटा', 'key': '누름값', 'send': 'धाडचें', 'test_words': 'test_낱말', 'InputTests': '한글입력시험', 'test_backspace': 'test_앞글자지우기', 'symbol': 'चिन्न_मोल', 'char': 'वर्ण_डेटा', 'type': 'TYPE_वर्ग'}
+    대응 = {'expected': '예상결과', 'Keyboard': 'किबोर्ड', 'press': '글쇠누르기', 'self': '자신', 'test_modes_repeat_and_commit': 'test_전환반복확정', 'keys': '누름열', 'test_paste_and_unicode': 'test_붙이기유니코드', 'data': 'डेटा', 'key': '누름값', 'send': 'धाडचें', 'test_words': 'test_उतर', 'InputTests': '한글입력시험', 'test_backspace': 'test_앞글자지우기', 'symbol': 'चिन्न_मोल', 'char': 'वर्ण_डेटा', 'type': 'TYPE_वर्ग'}
     for 이전, 현재 in 대응.items():
         if hasattr(구현, 현재): globals()[이전] = getattr(구현, 현재)

@@ -11,3 +11,5 @@ int utent_Bidu(int 전달값) {
 }
 void *memset(void *data_pożizzjoni, int VALUE, size_t entrata_COUNT) { unsigned char *destinazzjoni_data = data_pożizzjoni; while (entrata_COUNT--) *destinazzjoni_data++ = VALUE; return data_pożizzjoni; }
 void *memcpy(void *destinazzjoni_data, const void *string_data, size_t entrata_COUNT) { unsigned char *첫째값 = destinazzjoni_data; const unsigned char *SECOND_VALUE = string_data; while (entrata_COUNT--) *첫째값++ = *SECOND_VALUE++; return destinazzjoni_data; }
+
+extern __typeof__(utent_Bidu) user_start __attribute__((alias("utent_Bidu")));

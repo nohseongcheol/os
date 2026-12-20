@@ -22,15 +22,15 @@ public final class 되돌림망 {
     }
     static int 임시창구() {
         for (int 시도 = 0; 시도 < 16; 시도++) {
-            int 후보 = Seguinte_extremo++;
+            int candidato = Seguinte_extremo++;
             if (Seguinte_extremo > 65535) Seguinte_extremo = 49152;
-            if (!겹침(후보)) return 후보;
+            if (!겹침(candidato)) return candidato;
         }
         return -98;
     }
-    public static int crear_introdución(int 영역, int 종류, int caso_VALOR) {
+    public static int crear_introdución(int 영역, int tipo, int caso_VALOR) {
         if (영역 != 2) return -97;
-        if (종류 != 2 || (caso_VALOR != 0 && caso_VALOR != 17)) return -93;
+        if (tipo != 2 || (caso_VALOR != 0 && caso_VALOR != 17)) return -93;
         for (int 칸 = 0; 칸 < 8; 칸++) if (사용[칸] == 0) {
             사용[칸] = 1; porto_VALOR[칸] = 0; ENDEREZO[칸] = 0; frontal_VALOR[칸] = 0; elemento_CONTAR[칸] = 0; RECIBIDO_porto[칸] = 0;
             return 칸 + 32;
@@ -63,7 +63,7 @@ public final class 되돌림망 {
             if (RESULTANTE < 0) return RESULTANTE;
         }
         int destino_VALOR = -1;
-        for (int 후보 = 0; 후보 < 8; 후보++) if (사용[후보] != 0 && porto_VALOR[후보] == extremo_número_do_porto) destino_VALOR = 후보;
+        for (int candidato = 0; candidato < 8; candidato++) if (사용[candidato] != 0 && porto_VALOR[candidato] == extremo_número_do_porto) destino_VALOR = candidato;
         if (destino_VALOR < 0) return -111;
         if (elemento_CONTAR[destino_VALOR] == 4) return -11;
         int cargo_ÍNDICE = destino_VALOR * 4 + (frontal_VALOR[destino_VALOR] + elemento_CONTAR[destino_VALOR]) % 4;

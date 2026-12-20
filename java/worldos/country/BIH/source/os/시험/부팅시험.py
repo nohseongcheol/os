@@ -67,7 +67,7 @@ def 시험(종류):
 
             기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
             assert b'JAVA SELFTEST PASS' in дневник_рада_ред
-            assert '자바 기계어 језгро_вриједност 시작'.encode() in дневник_рада_ред
+            assert 'Java 기계어 језгро_вриједност 시작'.encode() in дневник_рада_ред
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')

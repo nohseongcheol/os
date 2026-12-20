@@ -21,11 +21,11 @@ int main(int 인수개수, char **argumentti_luettelo) {
     tarkistaa(BIND_OSOITE(päätepiste_ARVO, (struct sockaddr *)&paikallinen_laajuus, sizeof paikallinen_laajuus) == 0);
     tarkistaa(lukea_vastake_OSOITE(päätepiste_ARVO, (struct sockaddr *)&paikallinen_laajuus, &kesto_ARVO) == 0 && ntohs(paikallinen_laajuus.sin_port) >= 49152);
     tarkistaa(BIND_OSOITE(päätepiste_ARVO, (struct sockaddr *)&paikallinen_laajuus, sizeof paikallinen_laajuus) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    tarkistaa(bind(둘째, (struct sockaddr *)&paikallinen_laajuus, sizeof paikallinen_laajuus) == -1 && errno == EADDRINUSE);
-    tarkistaa(close(둘째) == 0);
-    둘째 = dup(päätepiste_ARVO);
-    tarkistaa(close(päätepiste_ARVO) == 0); päätepiste_ARVO = 둘째;
+    int toinen = socket(AF_INET, SOCK_DGRAM, 0);
+    tarkistaa(bind(toinen, (struct sockaddr *)&paikallinen_laajuus, sizeof paikallinen_laajuus) == -1 && errno == EADDRINUSE);
+    tarkistaa(close(toinen) == 0);
+    toinen = dup(päätepiste_ARVO);
+    tarkistaa(close(päätepiste_ARVO) == 0); päätepiste_ARVO = toinen;
     vertaissolmu_ARVO.sin_family = AF_INET; vertaissolmu_ARVO.sin_port = 망차례짧은수(portin_numero);
     tarkistaa(jäsentää_verkkotunnus(AF_INET, "10.0.2.2", &vertaissolmu_ARVO.sin_addr) == 1);
     struct timeval odottaa_ARVO = {0, 200000};

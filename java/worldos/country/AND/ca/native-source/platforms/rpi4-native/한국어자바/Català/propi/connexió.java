@@ -11,7 +11,7 @@ public final class connexió {
         } catch (java.io.IOException s_ha_produït_un_error) { throw CONVERT_excepció.E_S(s_ha_produït_un_error); }
         catch (RuntimeException s_ha_produït_un_error) { throw CONVERT_excepció.Executa_ordre(s_ha_produït_un_error); }
     }
-    public 입력흐름 입력() throws E_S_excepció {
+    public 입력흐름 Entrada() throws E_S_excepció {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException s_ha_produït_un_error) { throw CONVERT_excepció.E_S(s_ha_produït_un_error); }
         catch (RuntimeException s_ha_produït_un_error) { throw CONVERT_excepció.Executa_ordre(s_ha_produït_un_error); }
@@ -29,7 +29,7 @@ public final class connexió {
     public int número_de_port() { return 표준연결.getPort(); }
     public int local_número_de_port() { return 표준연결.getLocalPort(); }
     public boolean 닫힘() { return 표준연결.isClosed(); }
-    public boolean 연결됨() { return 표준연결.isConnected(); }
+    public boolean Connectat() { return 표준연결.isConnected(); }
     public void Tanca() throws E_S_excepció {
         try { 표준연결.close();
         } catch (java.io.IOException s_ha_produït_un_error) { throw CONVERT_excepció.E_S(s_ha_produït_un_error); }

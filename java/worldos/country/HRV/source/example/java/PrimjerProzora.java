@@ -9,7 +9,7 @@ import hrvatski.vlastiti.실행할일;
 import hrvatski.vlastiti.동작받이;
 import hrvatski.vlastiti.akcija_obavijest;
 
-/** vlastiti 커널의 Swing Prozor: hrvatski 입력 → gumb → 안내 Tekst osvježiti. */
+/** vlastiti 커널의 Swing Prozor: hrvatski Unos → gumb → 안내 Tekst osvježiti. */
 public class PrimjerProzora implements 실행할일, 동작받이 {
     private Prozor 인사창;
     private tekstno_polje naziv_polje;
@@ -26,7 +26,7 @@ public class PrimjerProzora implements 실행할일, 동작받이 {
         인사창.Dodaj_element(인사말);
         인사창.Dodaj_element(new Natpis("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.emisija_prozor();
-        Izlaz.zapisivanje_red("GUI 예제 Pripremi: PrimjerProzora");
+        Izlaz.zapisivanje_red("GUI Primjeri Pripremi: PrimjerProzora");
     }
 
     public void 인사하기() {

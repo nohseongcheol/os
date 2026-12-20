@@ -8,7 +8,7 @@ import java.util.Map;
 public final class tinklo_funkcionavimo_lygmuo {
     @FunctionalInterface
     public interface 자료처리기 {
-        void Procesas_VALUE_įrašas(byte[] duomenys, int Paleisti, int 길이);
+        void Procesas_VALUE_įrašas(byte[] duomenys, int Paleisti, int ilgis);
     }
 
     private final Map<Integer, 자료처리기> 이더넷처리기 = new HashMap<Integer, 자료처리기>();

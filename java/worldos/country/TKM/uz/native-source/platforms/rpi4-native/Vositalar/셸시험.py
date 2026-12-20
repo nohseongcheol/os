@@ -72,11 +72,11 @@ def Bajarish():
             qobiq('echo recovered | wc -c','10\n')
             qobiq("python -c 'import jkoros; print(jkoros.read("+'"/작업/ilova_f5044b9b.txt"'+"))'",'456','exit 0')
             qobiq('cd /; javac Hello.java','Compiled:','exit 0')
-            qobiq('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Fayl('/작업/자바.txt')
+            qobiq('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Fayl('/작업/Java.txt')
             qobiq('cd 작업; echo "echo script > 실행결과" > Buyruq.sh; echo "false || echo recovered >> 실행결과" >> Buyruq.sh; sh Buyruq.sh')
             assert Fayl('실행결과')==b'script\nrecovered\n'
             qobiq('rm 실행결과; echo "exit 7" > Chiqish_ilova.sh; sh Chiqish_ilova.sh; echo $?','7\n')
-            qobiq('rm Chiqish_ilova.sh Buyruq.sh ilova_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            qobiq('rm Chiqish_ilova.sh Buyruq.sh ilova_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             tasdiq_hisobot['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             qobiq('echo history-proof','history-proof')
             o_lchov=yuborish(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert o_lchov.count('history-proof')>=2, o_lchov

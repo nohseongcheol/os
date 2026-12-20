@@ -53,8 +53,8 @@ def gukora_ibwiriza():
             전처리 = 이어짐 or bool(re.match(r'\s*#',umurongo))
             이어짐 = 전처리 and umurongo.rstrip().endswith('\\')
             if 전처리:
-                표 = izina_imbonerahamwe if re.match(r'\s*#\s*define\b',umurongo) or 이어짐 else makoro_agaciro
-                umurongo_Urutonde[umugerekashakiro] = 낱말.sub(lambda 맞음: 표.get(맞음[0],맞음[0]) if 맞음[0] not in SD else 맞음[0],umurongo)
+                Imbonerahamwe = izina_imbonerahamwe if re.match(r'\s*#\s*define\b',umurongo) or 이어짐 else makoro_agaciro
+                umurongo_Urutonde[umugerekashakiro] = 낱말.sub(lambda 맞음: Imbonerahamwe.get(맞음[0],맞음[0]) if 맞음[0] not in SD else 맞음[0],umurongo)
         Inzira.write_text(''.join(umurongo_Urutonde))
     # 각 자체 Gusemura_inkomoko 단위에만 연결표를 넣는다. 외부 배포본에는 전파하지 않는다.
     for Inzira in sorted({Path(icyinjizwa_agaciro['Idosiye']) for icyinjizwa_agaciro in 선언표.values()}):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""실제 ring 3 ELF/호스트 UDP 왕복/보호 오류/시간 제한/잘못된 ELF를 검증한다."""
+"""실제 ring 3 ELF/호스트 UDP 왕복/보호 오류/mezhe 제한/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -36,7 +36,7 @@ class 가상기계:
             while not (직렬경로.exists() and 감시경로.exists()):
                 if self.과정.poll() is not None:
                     raise AssertionError(self.과정.stderr.read().decode())
-                if time.monotonic() > 끝: raise AssertionError('QEMU 시작 시간 초과')
+                if time.monotonic() > 끝: raise AssertionError('QEMU 시작 mezhe 초과')
                 time.sleep(0.03)
             self.직렬.connect(str(직렬경로))
             self.감시.connect(str(감시경로))
@@ -199,7 +199,7 @@ def 실행():
                 기계.명령('run udp 10.0.2.2 {} drop-me'.format(창구), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 기계.명령('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 결과[종류] = 기계.기록.decode('utf-8', 'replace')
-                print('PASS: {} 사용자 ELF/ring 3/인수/UDP 호스트 왕복/시간 초과/셸 복귀'.format(종류), flush=True)
+                print('PASS: {} 사용자 ELF/ring 3/인수/UDP 호스트 왕복/mezhe 초과/셸 복귀'.format(종류), flush=True)
             finally:
                 try: 기계.명령('net', [])
                 except Exception: pass

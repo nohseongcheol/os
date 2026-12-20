@@ -59,9 +59,9 @@ public class 그래픽입력시험 {
             창.setVisible(true);
             창.toFront();
             Timer 준비 = new Timer(750, 사건 -> {
-                Point 위치 = 단추.getLocationOnScreen();
-                System.out.println("JKOROS_GUI_READY " + (위치.x + 단추.getWidth() / 2)
-                        + " " + (위치.y + 단추.getHeight() / 2));
+                Point baab = 단추.getLocationOnScreen();
+                System.out.println("JKOROS_GUI_READY " + (baab.x + 단추.getWidth() / 2)
+                        + " " + (baab.y + 단추.getHeight() / 2));
             });
             준비.setRepeats(false);
             준비.start();

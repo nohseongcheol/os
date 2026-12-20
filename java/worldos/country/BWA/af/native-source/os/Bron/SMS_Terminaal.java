@@ -2,7 +2,7 @@
 /** COM1 직렬 출력과 VGA 80x25 문자 화면. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class SMS_Terminaal {
     static int gleuf_inskrywing = 0;
-    static int 색 = 7;
+    static int kleur = 7;
 
     static void Maak_gereed() {
         mobiel_VALUE.입출력바이트쓰기(0x3f9, 0);
@@ -24,7 +24,7 @@ public final class SMS_Terminaal {
     static void vee_uit_inskrywing() {
         for (int INDEX = 0; INDEX < 2000; INDEX++) {
             mobiel_VALUE.skryf_Geheue(0xb8000 + INDEX * 2, 32);
-            mobiel_VALUE.skryf_Geheue(0xb8001 + INDEX * 2, 색);
+            mobiel_VALUE.skryf_Geheue(0xb8001 + INDEX * 2, kleur);
         }
         gleuf_inskrywing = 0;
         loper_VALUE();
@@ -48,7 +48,7 @@ public final class SMS_Terminaal {
             }
         } else {
             mobiel_VALUE.skryf_Geheue(0xb8000 + gleuf_inskrywing * 2, VALUE < 128 ? VALUE : '?');
-            mobiel_VALUE.skryf_Geheue(0xb8001 + gleuf_inskrywing * 2, 색);
+            mobiel_VALUE.skryf_Geheue(0xb8001 + gleuf_inskrywing * 2, kleur);
             gleuf_inskrywing++;
         }
         if (gleuf_inskrywing >= 2000) {
@@ -56,7 +56,7 @@ public final class SMS_Terminaal {
                 mobiel_VALUE.skryf_Geheue(0xb8000 + INDEX, mobiel_VALUE.기억읽기(0xb80a0 + INDEX));
             for (int INDEX = 1920; INDEX < 2000; INDEX++) {
                 mobiel_VALUE.skryf_Geheue(0xb8000 + INDEX * 2, 32);
-                mobiel_VALUE.skryf_Geheue(0xb8001 + INDEX * 2, 색);
+                mobiel_VALUE.skryf_Geheue(0xb8001 + INDEX * 2, kleur);
             }
             gleuf_inskrywing = 1920;
         }

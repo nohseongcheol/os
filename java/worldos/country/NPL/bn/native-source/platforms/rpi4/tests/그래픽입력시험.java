@@ -41,10 +41,10 @@ public class 그래픽입력시험 {
     }
 
     public static void main(String[] আর্গুমেন্ট_তালিকা) throws Exception {
-        if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 화면 없음");
+        if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 পর্দা 없음");
         SwingUtilities.invokeAndWait(() -> {
             উইন্ডো = new JFrame("QEMU 키보드·마우스 시험");
-            JButton বোতাম = new JButton("한글 화면 · 이 단추를 누르고 K를 입력");
+            JButton বোতাম = new JButton("한글 পর্দা · 이 단추를 누르고 K를 ইনপুট");
             বোতাম.addActionListener(ঘটনা -> { 누름 = true; যাচাই_করা(); });
             উইন্ডো.getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
                     .put(KeyStroke.getKeyStroke('k'), "키시험");

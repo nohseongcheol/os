@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* हिंदी 자료형은 मैक्रो_मान 별칭이 아닌 독립된 구조체다.
- * पता(住所)는 도착할 곳, 갈래는 पता ऑपरेटिंग_सिस्टम_मान, स्वतंत्रसंदेश(電文)은 경계 있는 통신 자료다. */
+ * पता(住所)는 도착할 곳, 갈래는 पता ऑपरेटिंग_सिस्टम_मान, स्वतंत्रसंदेश(電文)은 सीमा 있는 संचार 자료다. */
 enum नेटवर्क_अचर {
     क्लाउड_समूह = 2, स्ट्रीम_नेटवर्क = 1, 전문통신 = 2,
     स्ट्रीम_ट्रांसपोर्ट_प्रोटोकॉल = 6, 전문전송규약 = 17,
@@ -38,22 +38,22 @@ typedef char जाँचें_क्लाउड_सॉकेट_पता_ल
 extern "C" {
 #endif
 int बनाएँ_एंडपॉइंट(int पता_समूह, int 통신방식, int हस्तांतरण_प्रोटोकॉल);
-int बाइंड_करें_पता(int एंडपॉइंट, const struct सॉकेट_पता *पता, 통신주소길이형 길이);
-intptr_t 자료전문보내기(int एंडपॉइंट, const void *आँकड़े, size_t 개수, int चयन_मान, const struct सॉकेट_पता *पता, 통신주소길이형 길이);
-intptr_t 자료전문받기(int एंडपॉइंट, void *आँकड़े, size_t 개수, int चयन_मान, struct सॉकेट_पता *पता, 통신주소길이형 *길이);
-int पढें_सॉकेट_पता(int एंडपॉइंट, struct सॉकेट_पता *पता, 통신주소길이형 *길이);
-int कनेक्ट_नेटवर्क(int एंडपॉइंट, const struct सॉकेट_पता *पता, 통신주소길이형 길이);
+int बाइंड_करें_पता(int एंडपॉइंट, const struct सॉकेट_पता *पता, 통신주소길이형 लंबाई);
+intptr_t 자료전문보내기(int एंडपॉइंट, const void *आँकड़े, size_t 개수, int चयन_मान, const struct सॉकेट_पता *पता, 통신주소길이형 लंबाई);
+intptr_t 자료전문받기(int एंडपॉइंट, void *आँकड़े, size_t 개수, int चयन_मान, struct सॉकेट_पता *पता, 통신주소길이형 *लंबाई);
+int पढें_सॉकेट_पता(int एंडपॉइंट, struct सॉकेट_पता *पता, 통신주소길이형 *लंबाई);
+int कनेक्ट_नेटवर्क(int एंडपॉइंट, const struct सॉकेट_पता *पता, 통신주소길이형 लंबाई);
 int 통신연결기다리기(int एंडपॉइंट, int 대기수);
-int स्वीकार_करें_नेटवर्क_कनेक्शन(int एंडपॉइंट, struct सॉकेट_पता *पता, 통신주소길이형 *길이);
+int स्वीकार_करें_नेटवर्क_कनेक्शन(int एंडपॉइंट, struct सॉकेट_पता *पता, 통신주소길이형 *लंबाई);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
+int pk_connect(int fd, const struct pk_sockaddr *पता, pk_socklen_t length);
 int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_accept(int fd, struct pk_sockaddr *पता, pk_socklen_t *length);
+int pk_socket(int पता_समूह, int type, int हस्तांतरण_प्रोटोकॉल);
+int pk_bind(int fd, const struct pk_sockaddr *पता, pk_socklen_t length);
+intptr_t pk_sendto(int fd, const void *आँकड़े, size_t count, int विन्यास, const struct pk_sockaddr *पता, pk_socklen_t length);
+intptr_t pk_recvfrom(int fd, void *आँकड़े, size_t count, int विन्यास, struct pk_sockaddr *पता, pk_socklen_t *length);
+int pk_getsockname(int fd, struct pk_sockaddr *पता, pk_socklen_t *length);
 #ifdef __cplusplus
 }
 #endif

@@ -26,7 +26,7 @@ static unsigned char 송신자료[32768];
 static unsigned 송신앞자리, 송신개수;
 static uint32_t 받은전문수, 보낸전문수, CANTIDAD_RECIBIDA_byte_COMPT, 보낸바이트수, 버린전문수;
 typedef struct {
-    int TIPUS_Categoria, rebre_port, tecnologies_de_la_informació_pendent, 연결됨, arxiu_finalitzar, s_ha_produït_un_error;
+    int TIPUS_Categoria, rebre_port, tecnologies_de_la_informació_pendent, Connectat, arxiu_finalitzar, s_ha_produït_un_error;
     struct tcp_pcb *connexió_control;
     struct udp_pcb *전문제어;
     unsigned frontal_introducció, introducció_COMPT;
@@ -86,13 +86,13 @@ static err_t 수신됨(void *부가인수, struct tcp_pcb *transmissió_control_
 }
 static void 실패여부(void *부가인수, err_t s_ha_produït_un_error) { 통신끝점 *cadena_dades = 부가인수; cadena_dades->connexió_control = 0; cadena_dades->s_ha_produït_un_error = número_d_error(s_ha_produït_un_error); }
 static void 되부름목록(통신끝점 *cadena_dades) { tcp_arg(cadena_dades->connexió_control, cadena_dades); tcp_recv(cadena_dades->connexió_control, 수신됨); tcp_err(cadena_dades->connexió_control, 실패여부); }
-static err_t 연결됨(void *부가인수, struct tcp_pcb *transmissió_control_bloquejar, err_t s_ha_produït_un_error) {
-    통신끝점 *cadena_dades = 부가인수; (void)transmissió_control_bloquejar; if (s_ha_produït_un_error) cadena_dades->s_ha_produït_un_error = número_d_error(s_ha_produït_un_error); else cadena_dades->연결됨 = 1; return ERR_OK;
+static err_t Connectat(void *부가인수, struct tcp_pcb *transmissió_control_bloquejar, err_t s_ha_produït_un_error) {
+    통신끝점 *cadena_dades = 부가인수; (void)transmissió_control_bloquejar; if (s_ha_produït_un_error) cadena_dades->s_ha_produït_un_error = número_d_error(s_ha_produït_un_error); else cadena_dades->Connectat = 1; return ERR_OK;
 }
 static err_t 연결받음(void *부가인수, struct tcp_pcb *transmissió_control_bloquejar, err_t s_ha_produït_un_error) {
     통신끝점 *부모항목 = 부가인수; if (s_ha_produït_un_error) return s_ha_produït_un_error;
     int arxiu_control_7f4cdfd5 = 예약하기(1); if (arxiu_control_7f4cdfd5 < 0) return ERR_MEM;
-    통신끝점 *cadena_dades = &통신끝점들[arxiu_control_7f4cdfd5]; cadena_dades->connexió_control = transmissió_control_bloquejar; cadena_dades->연결됨 = 1; cadena_dades->tecnologies_de_la_informació_pendent = (int)(부모항목 - 통신끝점들);
+    통신끝점 *cadena_dades = &통신끝점들[arxiu_control_7f4cdfd5]; cadena_dades->connexió_control = transmissió_control_bloquejar; cadena_dades->Connectat = 1; cadena_dades->tecnologies_de_la_informació_pendent = (int)(부모항목 - 통신끝점들);
     cadena_dades->homòleg_ADREÇA = lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(&transmissió_control_bloquejar->remote_ip))); cadena_dades->상대창구번호 = transmissió_control_bloquejar->remote_port;
     되부름목록(cadena_dades); return ERR_OK;
 }
@@ -131,12 +131,12 @@ int 연결기다리기(int arxiu_control_7f4cdfd5) {
 int 망연결하기(int arxiu_control_7f4cdfd5, uint32_t Adreça, unsigned número_de_port) {
     통신끝점 *cadena_dades = obtenir_VALOR(arxiu_control_7f4cdfd5); if (!cadena_dades || cadena_dades->TIPUS_Categoria != 1) return -9;
     if (cadena_dades->s_ha_produït_un_error) return cadena_dades->s_ha_produït_un_error;
-    if (cadena_dades->연결됨) return 0;
+    if (cadena_dades->Connectat) return 0;
     if (cadena_dades->상대창구번호) return -115;
     if (!número_de_port || número_de_port > 65535 || !Adreça) return -22;
     ip_addr_t adreça_d_Internet; ip_addr_set_ip4_u32(&adreça_d_Internet, lwip_htonl(Adreça));
     cadena_dades->homòleg_ADREÇA = Adreça; cadena_dades->상대창구번호 = número_de_port;
-    err_t 보조항목 = tcp_connect(cadena_dades->connexió_control, &adreça_d_Internet, número_de_port, 연결됨); return 보조항목 ? número_d_error(보조항목) : -115;
+    err_t 보조항목 = tcp_connect(cadena_dades->connexió_control, &adreça_d_Internet, número_de_port, Connectat); return 보조항목 ? número_d_error(보조항목) : -115;
 }
 int 망연결받기(int arxiu_control_7f4cdfd5) {
     통신끝점 *cadena_dades = obtenir_VALOR(arxiu_control_7f4cdfd5); if (!cadena_dades || !cadena_dades->rebre_port) return -22;
@@ -152,7 +152,7 @@ int 통신읽기(int arxiu_control_7f4cdfd5, void *dades, unsigned element_COMPT
 }
 int 통신쓰기(int arxiu_control_7f4cdfd5, const void *dades, unsigned element_COMPT) {
     통신끝점 *cadena_dades = obtenir_VALOR(arxiu_control_7f4cdfd5); if (!cadena_dades || cadena_dades->TIPUS_Categoria != 1) return -9;
-    if (cadena_dades->s_ha_produït_un_error) return cadena_dades->s_ha_produït_un_error; if (!cadena_dades->connexió_control || !cadena_dades->연결됨) return -107;
+    if (cadena_dades->s_ha_produït_un_error) return cadena_dades->s_ha_produït_un_error; if (!cadena_dades->connexió_control || !cadena_dades->Connectat) return -107;
     if (!element_COMPT) return 0; if (element_COMPT > tcp_sndbuf(cadena_dades->connexió_control)) element_COMPT = tcp_sndbuf(cadena_dades->connexió_control);
     if (!element_COMPT) return -11; if (element_COMPT > 1024) element_COMPT = 1024;
     err_t 보조항목 = tcp_write(cadena_dades->connexió_control, dades, element_COMPT, TCP_WRITE_FLAG_COPY); if (보조항목) return número_d_error(보조항목);
@@ -233,7 +233,7 @@ uint32_t tancar_xarxa_estat(unsigned introducció_VALOR, unsigned INDEX) {
     if (introducció_VALOR == 11) return xarxa_número_de_port(INDEX);
     if (introducció_VALOR == 12) return finalitzar_p->homòleg_ADREÇA;
     if (introducció_VALOR == 13) return finalitzar_p->상대창구번호;
-    if (introducció_VALOR == 14) return finalitzar_p->rebre_port ? 1 : finalitzar_p->arxiu_finalitzar ? 3 : finalitzar_p->s_ha_produït_un_error ? 4 : finalitzar_p->연결됨 ? 2 : 0;
+    if (introducció_VALOR == 14) return finalitzar_p->rebre_port ? 1 : finalitzar_p->arxiu_finalitzar ? 3 : finalitzar_p->s_ha_produït_un_error ? 4 : finalitzar_p->Connectat ? 2 : 0;
     if (introducció_VALOR == 15) return finalitzar_p->introducció_COMPT;
     if (introducció_VALOR == 16) {
         const ip_addr_t *Adreça = finalitzar_p->TIPUS_Categoria == 1 && finalitzar_p->connexió_control ? &finalitzar_p->connexió_control->local_ip :
@@ -269,8 +269,8 @@ static struct raw_pcb *resposta_extrem;
 static uint32_t 시험주소, 시험시각, resposta_Hora;
 static unsigned 시험순서, 시험식별자, resposta_SEQÜÈNCIA;
 static int resposta_Estat;
-static u8_t 응답받음(void *인수, struct raw_pcb *finalitzar_p, struct pbuf *dades, const ip_addr_t *Adreça) {
-    (void)인수; (void)finalitzar_p;
+static u8_t 응답받음(void *argument, struct raw_pcb *finalitzar_p, struct pbuf *dades, const ip_addr_t *Adreça) {
+    (void)argument; (void)finalitzar_p;
     unsigned char 머리[20], resposta[16];
     if (resposta_Estat != -11 || dades->tot_len < 36 ||
         lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(Adreça))) != 시험주소 || pbuf_copy_partial(dades, 머리, 20, 0) != 20) return 0;
@@ -309,3 +309,20 @@ int 응답시험읽기(unsigned introducció_VALOR) {
     통신망살피기();
     return introducció_VALOR == 0 ? resposta_Estat : introducció_VALOR == 1 ? (int)resposta_Hora : introducció_VALOR == 2 ? (int)resposta_SEQÜÈNCIA : -22;
 }
+
+extern __typeof__(Prepara_xarxa) network_init __attribute__((alias("Prepara_xarxa")));
+extern __typeof__(Tanca_xarxa) net_close __attribute__((alias("Tanca_xarxa")));
+extern __typeof__(homòleg_número_de_port) net_peer_port __attribute__((alias("homòleg_número_de_port")));
+extern __typeof__(xarxa_número_de_port) net_port __attribute__((alias("xarxa_número_de_port")));
+extern __typeof__(망연결받기) net_accept __attribute__((alias("망연결받기")));
+extern __typeof__(망연결하기) net_connect __attribute__((alias("망연결하기")));
+extern __typeof__(망주소묶기) net_bind __attribute__((alias("망주소묶기")));
+extern __typeof__(상대통신주소) net_peer_address __attribute__((alias("상대통신주소")));
+extern __typeof__(연결기다리기) net_listen __attribute__((alias("연결기다리기")));
+extern __typeof__(전문받기) net_recvfrom __attribute__((alias("전문받기")));
+extern __typeof__(전문보내기) net_sendto __attribute__((alias("전문보내기")));
+extern __typeof__(통신끝점만들기) net_socket __attribute__((alias("통신끝점만들기")));
+extern __typeof__(통신망살피기) network_poll __attribute__((alias("통신망살피기")));
+extern __typeof__(통신쓰기) net_write __attribute__((alias("통신쓰기")));
+extern __typeof__(통신읽기) net_read __attribute__((alias("통신읽기")));
+extern __typeof__(통신주소재사용) net_reuse __attribute__((alias("통신주소재사용")));

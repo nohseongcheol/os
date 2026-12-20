@@ -73,10 +73,10 @@ class Nettverk_bru:
     def 실행틀(자신, pakke_data):
         자신.informasjonsteknologi_ventande[1] += struct.pack('!I', len(pakke_data)) + pakke_data
 
-    def spor_pakke(자신, 방향, pakke_data):
+    def spor_pakke(자신, lei, pakke_data):
         if not 자신.ta_opp or len(pakke_data)<20: return
         OFFSET_VALUE=(pakke_data[0]&15)*4
-        oppføring_VALUE={'time':time.monotonic(),'direction':방향,'bytes':len(pakke_data),'protocol':pakke_data[9]}
+        oppføring_VALUE={'time':time.monotonic(),'direction':lei,'bytes':len(pakke_data),'protocol':pakke_data[9]}
         if pakke_data[9]==6 and len(pakke_data)>=OFFSET_VALUE+20:
             원본자료,mål_data_ADDRESS,순서번호,확인번호,설정비트,vindauge=struct.unpack_from('!HHIIHH',pakke_data,OFFSET_VALUE)
             oppføring_VALUE.update(source=원본자료,destination=mål_data_ADDRESS,seq=순서번호,ack=확인번호,flags=설정비트&255,window=vindauge,

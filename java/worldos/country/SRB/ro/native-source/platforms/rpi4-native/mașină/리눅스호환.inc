@@ -32,7 +32,7 @@ static intptr_t 리눅스체계호출(utilizator_cadru *Fișier_intrare) {
     case 113: {                           /* clock_gettime, MONOTONIC only */
         if (Fișier_intrare->registru_date[0] != 1) return -22;
         if (!utilizator_zonă(Fișier_intrare->registru_date[1], 16, 1)) return -14;
-        uint64_t 밀리초 = 보드밀리초(), VALUE[2] = {밀리초 / 1000, (밀리초 % 1000) * 1000000};
+        uint64_t milisecundă = 보드밀리초(), VALUE[2] = {milisecundă / 1000, (milisecundă % 1000) * 1000000};
         memcpy((void *)Fișier_intrare->registru_date[1], VALUE, sizeof(VALUE)); return 0;
     }
     case 172:                             /* getpid */

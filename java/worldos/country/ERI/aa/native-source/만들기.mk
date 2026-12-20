@@ -1,7 +1,7 @@
 자바컴파일러 ?= javac
 자바실행기 ?= java
 원천파일 := $(shell find 원천 -type f -name '*.java' | sort)
-클래스위치 := 결과/클래스
+클래스위치 := xalu/클래스
 완료표시 := $(클래스위치)/.완료
 
 .PHONY: 모두 검사 호스트 한글검사 정리 이미지
@@ -28,4 +28,4 @@ $(완료표시): $(원천파일)
 	$(MAKE) -C os iso
 
 정리:
-	rm -rf 결과
+	rm -rf xalu

@@ -17,12 +17,12 @@ from executa_comandă import Comandă
 from local_input import create
 
 
-def EXACT_VALUE(소켓, Mărime):
+def EXACT_VALUE(Socket, Mărime):
     date = bytearray()
     while len(date) < Mărime:
-        조각 = 소켓.recv(Mărime - len(date))
-        if not 조각: raise EOFError()
-        date.extend(조각)
+        crâmpei = Socket.recv(Mărime - len(date))
+        if not crâmpei: raise EOFError()
+        date.extend(crâmpei)
     return bytes(date)
 
 
@@ -127,7 +127,7 @@ class conecta_desktop:
         이전단추=0
         try:
             server_VALUE.connect(str(Cale))
-            # stare_inițială 협상은 순서대로 끝낸다. 이후 Rezultat 가닥만 클라이언트에 쓴다.
+            # stare_inițială 협상은 순서대로 끝낸다. După Rezultat 가닥만 클라이언트에 쓴다.
             client.sendall(EXACT_VALUE(server_VALUE,12))
             număr_de_versiune=EXACT_VALUE(client,12)
             if număr_de_versiune not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
@@ -153,10 +153,10 @@ class conecta_desktop:
                             if Ascunsă_VALUE:client.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             client.sendall(bytes([zonă_VALUE])+머리)
                             for _ in range(intrare_COUNT):
-                                dreptunghi=EXACT_VALUE(server_VALUE,12);가로,Verticală_poziție,폭,높이,codificare_VALUE=struct.unpack('>HHHHi',dreptunghi)
+                                dreptunghi=EXACT_VALUE(server_VALUE,12);가로,Verticală_poziție,폭,înălțime,codificare_VALUE=struct.unpack('>HHHHi',dreptunghi)
                                 if codificare_VALUE!=0:raise ValueError('unexpected framebuffer encoding: '+str(codificare_VALUE))
                                 client.sendall(dreptunghi)
-                                남음=폭*높이*화소바이트
+                                남음=폭*înălțime*화소바이트
                                 while 남음:
                                     date=EXACT_VALUE(server_VALUE,min(남음,65536));client.sendall(date);남음-=len(date)
                         elif zonă_VALUE==1:
@@ -208,7 +208,7 @@ class conecta_desktop:
                     if intrare_COUNT>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(intrare_COUNT)+'i',EXACT_VALUE(client,intrare_COUNT*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 valoare_implicită Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 ecran 중계는 valoare_implicită Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     text_corp=struct.pack('>BHi',0,1,0)
                 elif zonă_VALUE in (3,150): text_corp=EXACT_VALUE(client,9)
                 elif zonă_VALUE==248:
@@ -225,10 +225,10 @@ class conecta_desktop:
         except (OSError,EOFError,ValueError) as eroare:
             if str(eroare): print('VNC client:',eroare,file=sys.stderr,flush=True)
         finally:
-            for 소켓 in (client,server_VALUE):
-                try: 소켓.shutdown(socket.SHUT_RDWR)
+            for Socket in (client,server_VALUE):
+                try: Socket.shutdown(socket.SHUT_RDWR)
                 except OSError: pass
-                소켓.close()
+                Socket.close()
 
 
 def rula_desktop(număr_port=5902, rețea=False, transfer_de_fișiere_număr_port=2121, 전달규칙들=(), rezoluție_VALUE=(640, 480), invitat_adresa=None, gazdă_adresa='127.0.0.1'):

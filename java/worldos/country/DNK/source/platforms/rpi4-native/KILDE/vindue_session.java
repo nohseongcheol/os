@@ -13,7 +13,7 @@ public final class vindue_session {
         MATRIX_VÆRDI(Hukommelse_Filer.aktuel_vare, 저장여부); Hukommelse_Filer.aktuel_varighed = VÆRDI(Hukommelse_Filer.aktuel_varighed, 저장여부);
         MATRIX_VÆRDI(Shell_syntaks.variabel_navn, 저장여부); MATRIX_VÆRDI(Shell_syntaks.variabel_data, 저장여부); MATRIX_VÆRDI(Shell_syntaks.이름길이, 저장여부); MATRIX_VÆRDI(Shell_syntaks.VÆRDI_varighed, 저장여부);
         Shell_syntaks.status_VÆRDI = VÆRDI(Shell_syntaks.status_VÆRDI, 저장여부);
-        MATRIX_VÆRDI(linjeeditor.LOG_post, 저장여부); MATRIX_VÆRDI(linjeeditor.LOG_varighed, 저장여부); MATRIX_VÆRDI(linjeeditor.Store_VÆRDI, 저장여부); MATRIX_VÆRDI(명령해석기.Linje, 저장여부);
+        MATRIX_VÆRDI(linjeeditor.LOG_post, 저장여부); MATRIX_VÆRDI(linjeeditor.LOG_varighed, 저장여부); MATRIX_VÆRDI(linjeeditor.Store_VÆRDI, 저장여부); MATRIX_VÆRDI(skal.Linje, 저장여부);
         linjeeditor.LOG_TÆL = VÆRDI(linjeeditor.LOG_TÆL, 저장여부); linjeeditor.LOG_post_afslutte_et_opkald = VÆRDI(linjeeditor.LOG_post_afslutte_et_opkald, 저장여부);
         linjeeditor.SØG_VÆRDI = VÆRDI(linjeeditor.SØG_VÆRDI, 저장여부); linjeeditor.저장길이 = VÆRDI(linjeeditor.저장길이, 저장여부);
         linjeeditor.Størrelse = VÆRDI(linjeeditor.Størrelse, 저장여부); linjeeditor.markør_VÆRDI = VÆRDI(linjeeditor.markør_VÆRDI, 저장여부); linjeeditor.START_vindue = VÆRDI(linjeeditor.START_vindue, 저장여부);

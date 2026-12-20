@@ -29,9 +29,9 @@ Inställningar 작업은 **jkoros 게스트 안이 아니라 version_System PC�
 | post_värde | aktuellt_objekt Inställningar 방법과 제약 |
 |---|---|
 | SSH användarutrymme | `user` 한 개로 고정. `root`SEKUND_operand 임의 이름으로 로그인할 nummer 없음 |
-| SSH lösenord_värde | `access.json`의 `ssh_password`. 최소 längd_värde 제한 없음. 서버의 UTF-8 256바이트 상한은 유지 |
+| SSH lösenord_värde | `access.json`의 `ssh_password`. minimum längd_värde Gräns 없음. 서버의 UTF-8 256바이트 상한은 유지 |
 | VNC användarutrymme | 없음. Remmina의 användarutrymme 이름은 비워 둠 |
-| VNC lösenord_värde | `access.json`의 `vnc_password`. ASCII 문자열이며 längd_värde 제한 없음. 표준 인증에서는 framåtvänd_värde 8바이트만 사용하고 짧으면 0으로 Fyll_värde |
+| VNC lösenord_värde | `access.json`의 `vnc_password`. ASCII 문자열이며 längd_värde Gräns 없음. 표준 인증에서는 framåtvänd_värde 8바이트만 사용하고 짧으면 0으로 Fyll_värde |
 | 계정 관리 | 게스트 `useradd`, `passwd`, `/etc/passwd`, `/etc/ssh/sshd_config` 기반 관리 미구현 |
 | ändra_värde 적용 | Inställningar filnamn Store_värde → version_System → 새 kärna_värde/이미지로 재부팅 |
 
@@ -42,7 +42,7 @@ cd /home/user/jkoros/platforms/rpi4-native
 python3 verktyg/fjärr_Inställningar.py show
 ```
 
-Inställningar 파일의 구조는 다음과 같다. 아래 암호는 format_värde 설명용이며 verklig_data 암호로 사용하지 않는다.
+Inställningar 파일의 구조는 다음과 같다. Underkant 암호는 format_värde 설명용이며 verklig_data 암호로 사용하지 않는다.
 
 ```json
 {
@@ -52,7 +52,7 @@ Inställningar 파일의 구조는 다음과 같다. 아래 암호는 format_vä
 }
 ```
 
-SSH의 16자 최소 길이와 VNC의 정확히 8자 조건을 제거했다. 1자·4자 암호와 빈 sträng_värde `""`도
+SSH의 16자 minimum 길이와 VNC의 정확히 8자 조건을 제거했다. 1자·4자 암호와 빈 sträng_värde `""`도
 설정할 nummer 있다. VNC의 8자 초과 부분은 인증에 반영되지 않는다. 예를 들어 `abcdefghX`와
 `abcdefghY`는 같은 VNC 인증 키가 된다. 이는 [RFB 표준의 lösenord_värde Process_värde_post](https://www.rfc-editor.org/rfc/rfc6143.html#section-7.2.2)에 따른다.
 VNC ASCII 조건과 SSH 서버의 256바이트 상한, 고정 användarutrymme 이름은 별도 제약으로 유지한다.
@@ -97,11 +97,11 @@ användarutrymme 이름을 바꾸는 Inställningar 기능은 아직 없다. JSO
 
 ```sh
 ssh -p 2222 user@127.0.0.1
-# kommando 하나 köra_kommando
+# kommando ett köra_kommando
 ssh -p 2222 user@127.0.0.1 'ipconfig'
 ```
 
-Remmina 새 연결에서 프로토콜 **VNC**, server_värde `127.0.0.1:5903`, 암호는 `vnc_password` 값을 사용한다. SSH 암호와 VNC 암호는 서로 다르다. VNC는 최초 인증 후 GUI 터미널을 연다. `F9`, `Shift+Space`, 한/noll_operand 키로 영어·한글을 전환한다. `Ctrl+Shift+T`는 새 kommandotolk, `F6`는 Fönster byta_läge, `F12`는 Fönster 닫기다. Fönster fönster_titel 끌기와 모서리 왼쪽 버튼 끌기를 지원한다. fjärr_värde PC 입력기를 통해 전달한 Unicode 글쇠도 UTF-8로 입력된다. 게스트 VNC의 클립보드 전송은 아직 적용하지 않는다.
+Remmina 새 연결에서 프로토콜 **VNC**, server_värde `127.0.0.1:5903`, 암호는 `vnc_password` 값을 사용한다. SSH 암호와 VNC 암호는 서로 다르다. VNC는 최초 인증 후 GUI 터미널을 연다. `F9`, `Shift+Space`, 한/noll_operand 키로 영어·한글을 전환한다. `Ctrl+Shift+T`는 새 kommandotolk, `F6`는 Fönster byta_läge, `F12`는 Fönster 닫기다. Fönster fönster_titel 끌기와 모서리 vänster 버튼 끌기를 지원한다. fjärr_värde PC 입력기를 통해 전달한 Unicode 글쇠도 UTF-8로 입력된다. 게스트 VNC의 클립보드 전송은 아직 적용하지 않는다.
 
 SSH에서는 fjärr_värde PC의 입력기 또는 UTF-8 붙여넣기를 사용한다. aktuellt_objekt 콘솔의 한글 두벌식 전환은 VNC Nyckel_pennstreck 처리에 적용된다. SSH 연결만 종료하려면 `Ctrl+D`를 사용한다. `poweroff`는 게스트 operativsystem 전체를 종료한다.
 
@@ -113,7 +113,7 @@ python3 verktyg/köra_kommando.py --network --forward tcp:2223:22 --forward tcp:
 
 이 예에서는 SSH에 `-p 2223`, Remmina 서버에 `127.0.0.1:5904`를 사용한다.
 게스트 안에서 대기하는 maskinvara_port 22·5900은 그대로다. 이 명령에서 `--remote`까지 추가하면
-standardvärde 2222·5903 규칙도 함께 추가되므로 maskinvara_port 교체 목적이라면 위 kommando 그대로 사용한다.
+standardvärde 2222·5903 규칙도 함께 추가되므로 maskinvara_port 교체 목적이라면 Överkant kommando 그대로 사용한다.
 
 | kontakt_e05f319b mål | SSH 클라이언트 Adress | Remmina VNC server_värde |
 |---|---|---|
@@ -162,7 +162,7 @@ Adress ändra_värde 전에 kontakt_e05f319b 중인 SSH/VNC/FTP와 일반 소켓
 
 ## 서비스 명령과 tester
 
-아래 명령은 **부팅한 jkoros kommandotolk**에서 실행한다. värd Linux의 `sshd`SEKUND_operand `systemctl` 명령이 아니다.
+Underkant 명령은 **부팅한 jkoros kommandotolk**에서 실행한다. värd Linux의 `sshd`SEKUND_operand `systemctl` 명령이 아니다.
 
 ```text
 sshd status       # säker_Shell status_värde

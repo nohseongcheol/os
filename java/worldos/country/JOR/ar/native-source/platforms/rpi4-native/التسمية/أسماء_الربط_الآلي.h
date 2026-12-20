@@ -1,0 +1,71 @@
+/* العربية مصدر_شجرة 이름과 기존 جهاز اتصال قيمة_العقد. 자동 إنشاء: التسمية/أسماء_لغة_C.json */
+#ifndef ترويسة_أسماء_ربط_الآلة_الأصلية
+#define ترويسة_أسماء_ربط_الآلة_الأصلية
+
+#pragma redefine_extname تبديل_السياق context_switch
+
+#pragma redefine_extname مدخل_جافا java_entry
+#pragma redefine_extname مهمة_جافا java_task
+
+#pragma redefine_extname بايت_مدخل_جافا jfs_entry_byte
+#pragma redefine_extname عدد_مدخلات_جافا jfs_entry_count
+#pragma redefine_extname طول_مدخل_جافا jfs_entry_length
+#pragma redefine_extname حجم_مدخل_جافا jfs_entry_size
+
+#pragma redefine_extname بداية_مسار_جافا jfs_path_start
+#pragma redefine_extname بايت_مسار_جافا jfs_path_byte
+#pragma redefine_extname إنشاء_مجلد_بجافا jfs_mkdir
+#pragma redefine_extname حذف_مجلد_بجافا jfs_rmdir
+#pragma redefine_extname نوع_مدخل_جافا jfs_kind
+
+#pragma redefine_extname عنوان_مقبس_الرزم_المحلي jloopnet_address
+#pragma redefine_extname ربط_مقبس_الرزم_المحلي jloopnet_bind
+#pragma redefine_extname إغلاق_مقبس_الرزم_المحلي jloopnet_close
+#pragma redefine_extname نظير_مقبس_الرزم_المحلي jloopnet_peer
+#pragma redefine_extname منفذ_مقبس_الرزم_المحلي jloopnet_port
+#pragma redefine_extname استلام_رزمة_محلية jloopnet_recv
+#pragma redefine_extname إرسال_رزمة_محلية jloopnet_send
+#pragma redefine_extname إنشاء_مقبس_الرزم_المحلي jloopnet_socket
+#pragma redefine_extname قبول_اتصال_المجرى_المحلي jloopstream_accept
+#pragma redefine_extname ربط_المجرى_المحلي jloopstream_bind
+#pragma redefine_extname إغلاق_المجرى_المحلي jloopstream_close
+#pragma redefine_extname الاتصال_بالمجرى_المحلي jloopstream_connect
+#pragma redefine_extname إنشاء_مجرى_محلي jloopstream_create
+#pragma redefine_extname الإصغاء_إلى_المجرى_المحلي jloopstream_listen
+#pragma redefine_extname نظير_المجرى_المحلي jloopstream_peer
+#pragma redefine_extname منفذ_المجرى_المحلي jloopstream_port
+#pragma redefine_extname القراءة_من_المجرى_المحلي jloopstream_read
+#pragma redefine_extname الكتابة_في_المجرى_المحلي jloopstream_write
+
+#pragma redefine_extname قراءة_شبكية_في_جافا jnet_get
+
+#pragma redefine_extname كتابة_شبكية_في_جافا jnet_put
+
+#pragma redefine_extname دخل_مفسر_جافا jshell_input
+#pragma redefine_extname مفسر_جافا_التفاعلي jshell_interactive
+#pragma redefine_extname خرج_مفسر_جافا jshell_output
+
+#pragma redefine_extname الوحدة_الطرفية_خط terminal_font
+
+#pragma redefine_extname مستخدم_يدخل user_enter
+
+#pragma redefine_extname حفظ_حالة_الفاصلة_العائمة_للمستخدم user_fp_save
+#pragma redefine_extname مستخدم_استئناف user_resume
+#pragma redefine_extname مستخدم_إرجاع user_return
+
+#pragma redefine_extname شجرة_مكونات_البرنامج_ذاكرة_البحث aot_heap_info
+#pragma redefine_extname قمة_المكدس __stack_top
+
+#pragma redefine_extname تهيئة_رسم_جافا jdraw_prepare
+#pragma redefine_extname إنهاء_رسم_جافا jdraw_end
+#pragma redefine_extname رسم_مستطيل_في_جافا jdraw_rectangle
+#pragma redefine_extname رسم_مؤشر_في_جافا jdraw_pointer
+#pragma redefine_extname عرض_رسم_جافا jdraw_width
+#pragma redefine_extname ارتفاع_رسم_جافا jdraw_height
+#pragma redefine_extname النصف_الأدنى_لعداد_رسم_جافا jdraw_count_low
+#pragma redefine_extname النصف_الأعلى_لعداد_رسم_جافا jdraw_count_high
+#pragma redefine_extname قص_رسم_جافا jdraw_clip
+#pragma redefine_extname قيمة_قص_جافا jdraw_clip_value
+#pragma redefine_extname بدء_رسم_جافا jdraw_begin
+#pragma redefine_extname رسم_بكسل_في_جافا jdraw_pixel
+#endif

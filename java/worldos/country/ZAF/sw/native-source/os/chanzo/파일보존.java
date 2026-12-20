@@ -70,9 +70,9 @@ public final class 파일보존 {
             문자단말.andika("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         Hifadhi_kifaa_muunganisho.teknolojia_ya_maelezo_Amilifu_9e72441a = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { 문자단말.andika("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int a_kwanza = 보존본검사(0), ya_pili = 보존본검사(1);
+        if (a_kwanza < 0 && ya_pili < 0) { 문자단말.andika("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = a_kwanza >= ya_pili ? 0 : 1; 세대번호 = a_kwanza >= ya_pili ? a_kwanza : ya_pili;
         if (pakia(현재보존본) < 0) {
             문자단말.andika("STORE read failed; halted to preserve files\n"); kifaa_thamani.정지();
         }
@@ -81,7 +81,7 @@ public final class 파일보존 {
     static int landanisha() {
         if (!Hifadhi_kifaa_muunganisho.teknolojia_ya_maelezo_Amilifu_9e72441a) return -19;
         if (세대번호 == 2147483647) return -75;
-        int 다음 = 현재보존본 == 0 ? 1 : 0, Anza_sehemu = 1 + 다음 * 259;
+        int Mbele = 현재보존본 == 0 ? 1 : 0, Anza_sehemu = 1 + Mbele * 259;
         // 새 본문보다 먼저 이전 commit을 무효화하고 kifaa_thamani 캐시를 비운다.
         ondoa_data();
         if (Hifadhi_kifaa_muunganisho.andika(Anza_sehemu) < 0 || Hifadhi_kifaa_muunganisho.밀어쓰기() < 0) return -5;
@@ -110,7 +110,7 @@ public final class 파일보존 {
         Hifadhi_kifaa_muunganisho.andika_namba_kamili_thamani(4, 세대번호 + 1); Hifadhi_kifaa_muunganisho.andika_namba_kamili_thamani(8, kali_faili);
         Hifadhi_kifaa_muunganisho.andika_namba_kamili_thamani(12, (세대번호 + 1) ^ kali_faili ^ 0x4a4b534e);
         if (Hifadhi_kifaa_muunganisho.andika(Anza_sehemu) < 0 || Hifadhi_kifaa_muunganisho.밀어쓰기() < 0) return -5;
-        현재보존본 = 다음; 세대번호++;
+        현재보존본 = Mbele; 세대번호++;
         return 0;
     }
 }

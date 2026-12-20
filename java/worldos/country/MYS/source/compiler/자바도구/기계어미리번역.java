@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java Kelas_VALUE 파일에서 독립 ARM64 커널용 C 원문을 만든다. hos JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Terjemahan_ralat extends RuntimeException {
-        Terjemahan_ralat(String 설명) { super(설명); }
+        Terjemahan_ralat(String Keterangan) { super(Keterangan); }
     }
     static final class data_Pembaca {
         final byte[] data;
@@ -56,8 +56,8 @@ public final class 기계어미리번역 {
             Pembaca_VALUE.Baca(4);
             int item_COUNT = Pembaca_VALUE.두바이트(); 상수종류 = new int[item_COUNT]; pemalar_data = new Object[item_COUNT];
             for (int 순번 = 1; 순번 < item_COUNT; 순번++) {
-                int 종류 = Pembaca_VALUE.한바이트(); 상수종류[순번] = 종류;
-                switch (종류) {
+                int jenis = Pembaca_VALUE.한바이트(); 상수종류[순번] = jenis;
+                switch (jenis) {
                     case 1:
                         int kepanjangan_VALUE = Pembaca_VALUE.두바이트();
                         byte[] aksara_penimbal = Pembaca_VALUE.Baca(kepanjangan_VALUE), 길이붙인자료 = new byte[kepanjangan_VALUE + 2];
@@ -71,7 +71,7 @@ public final class 기계어미리번역 {
                     case 9: case 10: case 11: case 12: case 18:
                         pemalar_data[순번] = new int[]{Pembaca_VALUE.두바이트(), Pembaca_VALUE.두바이트()}; break;
                     case 15: pemalar_data[순번] = new int[]{Pembaca_VALUE.한바이트(), Pembaca_VALUE.두바이트()}; break;
-                    default: throw new Terjemahan_ralat("지원하지 않는 pemalar_VALUE 종류: " + 종류);
+                    default: throw new Terjemahan_ralat("지원하지 않는 pemalar_VALUE jenis: " + jenis);
                 }
             }
             Pembaca_VALUE.두바이트(); Nama = nama_kelas(Pembaca_VALUE.두바이트());
@@ -112,14 +112,14 @@ public final class 기계어미리번역 {
         }
     }
     static final class 함수형식 {
-        final List<String> 인수 = new ArrayList<>();
+        final List<String> Argumen = new ArrayList<>();
         final String kembalikan_ukuran;
         함수형식(String 서술) {
             if (!서술.startsWith("(")) throw new Terjemahan_ralat("fungsi_VALUE 서술 RALAT: " + 서술);
             int 끝 = 서술.indexOf(')'); if (끝 < 0) throw new Terjemahan_ralat("fungsi_VALUE 서술 RALAT: " + 서술);
-            인수.addAll(형식읽기(서술.substring(1, 끝)));
+            Argumen.addAll(형식읽기(서술.substring(1, 끝)));
             List<String> 반환들 = 형식읽기(서술.substring(끝 + 1));
-            if (인수.contains("V") || 반환들.size() != 1) throw new Terjemahan_ralat("fungsi_VALUE 서술 RALAT: " + 서술);
+            if (Argumen.contains("V") || 반환들.size() != 1) throw new Terjemahan_ralat("fungsi_VALUE 서술 RALAT: " + 서술);
             kembalikan_ukuran = 반환들.get(0);
         }
     }
@@ -134,10 +134,10 @@ public final class 기계어미리번역 {
         }
         return ukuran;
     }
-    static String simbol(String 종류, String... 부분들) {
+    static String simbol(String jenis, String... 부분들) {
         try {
             byte[] cincangan_fail = MessageDigest.getInstance("SHA-256").digest(String.join("\0", 부분들).getBytes(StandardCharsets.UTF_8));
-            StringBuilder Teks = new StringBuilder("j_" + 종류 + "_");
+            StringBuilder Teks = new StringBuilder("j_" + jenis + "_");
             for (int 순번 = 0; 순번 < 12; 순번++) Teks.append(String.format(Locale.ROOT, "%02x", cincangan_fail[순번] & 255));
             return Teks.toString();
         } catch (Exception RALAT) { throw new Terjemahan_ralat(RALAT.toString()); }
@@ -181,111 +181,111 @@ public final class 기계어미리번역 {
         throw new Terjemahan_ralat("정수와 rentetan_VALUE 상수만 Sokongan_VALUE");
     }
     String kaedah_prototaip(kaedah_Rujukan Rujukan) {
-        List<String> 인수들 = new ArrayList<>(); int item_COUNT = new 함수형식(Rujukan.서술).인수.size();
+        List<String> 인수들 = new ArrayList<>(); int item_COUNT = new 함수형식(Rujukan.서술).Argumen.size();
         for (int 순번 = 0; 순번 < item_COUNT; 순번++) 인수들.add("word a" + 순번);
         return "static word " + simbol("method", Rujukan.부분들()) + "(" + (item_COUNT == 0 ? "void" : String.join(", ", 인수들)) + ")";
     }
     void cek_setempat(int INDEX, int setempat_pemboleh_ubah_COUNT) { if (INDEX < 0 || INDEX >= setempat_pemboleh_ubah_COUNT) throw new Terjemahan_ralat("setempat_Skop pemboleh_ubah_VALUE INDEX klip RALAT"); }
-    void 분기넣기(List<String> 출력, Set<Integer> cabang_Senarai, int Kedudukan, int 이동량, String syarat) {
+    void 분기넣기(List<String> output, Set<Integer> cabang_Senarai, int Kedudukan, int 이동량, String syarat) {
         int destinasi_VALUE = Kedudukan + 이동량; cabang_Senarai.add(destinasi_VALUE);
-        출력.add((syarat == null ? "" : "if (" + syarat + ") ") + "goto b" + destinasi_VALUE + ";");
+        output.add((syarat == null ? "" : "if (" + syarat + ") ") + "goto b" + destinasi_VALUE + ";");
     }
     String kaedah_isi(kaedah_Rujukan fungsi_VALUE, ahli_data data) {
         byte[] isi_data = data.atribut_VALUE.get("Code"); if (isi_data == null) throw new Terjemahan_ralat("fungsi_VALUE 몸체가 없음: " + fungsi_VALUE.Nama);
         data_Pembaca Pembaca_VALUE = new data_Pembaca(isi_data); int 쌓임깊이 = Pembaca_VALUE.두바이트(), setempat_pemboleh_ubah_COUNT = Pembaca_VALUE.두바이트();
         data_Pembaca perintah_data = new data_Pembaca(Pembaca_VALUE.Baca(Pembaca_VALUE.네바이트()));
         if (Pembaca_VALUE.두바이트() != 0) throw new Terjemahan_ralat("try/catch/finally 미지원");
-        함수형식 format_VALUE = new 함수형식(fungsi_VALUE.서술); if (setempat_pemboleh_ubah_COUNT < format_VALUE.인수.size()) throw new Terjemahan_ralat("매개변수보다 적은 setempat_Skop pemboleh_ubah_VALUE");
+        함수형식 format_VALUE = new 함수형식(fungsi_VALUE.서술); if (setempat_pemboleh_ubah_COUNT < format_VALUE.Argumen.size()) throw new Terjemahan_ralat("매개변수보다 적은 setempat_Skop pemboleh_ubah_VALUE");
         Kelas_data Kelas_VALUE = 클래스들.get(fungsi_VALUE.pemilik_VALUE);
-        List<String> 출력 = new ArrayList<>(); 출력.add(kaedah_prototaip(fungsi_VALUE) + " {");
-        출력.add("word s[" + Math.max(쌓임깊이, 1) + "], l[" + Math.max(setempat_pemboleh_ubah_COUNT, 1) + "] = {0}, a,b,c,d; size_t sp = 0;");
-        for (int 순번 = 0; 순번 < format_VALUE.인수.size(); 순번++) 출력.add("l[" + 순번 + "] = a" + 순번 + ";");
+        List<String> output = new ArrayList<>(); output.add(kaedah_prototaip(fungsi_VALUE) + " {");
+        output.add("word s[" + Math.max(쌓임깊이, 1) + "], l[" + Math.max(setempat_pemboleh_ubah_COUNT, 1) + "] = {0}, a,b,c,d; size_t sp = 0;");
+        for (int 순번 = 0; 순번 < format_VALUE.Argumen.size(); 순번++) output.add("l[" + 순번 + "] = a" + 순번 + ";");
         Set<Integer> 경계들 = new HashSet<>(), cabang_Senarai = new HashSet<>();
         String[] 비교들 = {"==", "!=", "<", ">=", ">", "<=", "==", "!="};
         while (perintah_data.Kedudukan < perintah_data.data.length) {
-            int Kedudukan = perintah_data.Kedudukan, Perintah = perintah_data.한바이트(); 경계들.add(Kedudukan); 출력.add("b" + Kedudukan + ":;");
+            int Kedudukan = perintah_data.Kedudukan, Perintah = perintah_data.한바이트(); 경계들.add(Kedudukan); output.add("b" + Kedudukan + ":;");
             if (Perintah == 0) continue;
-            if (Perintah == 1) 출력.add("PUSH(0);");
-            else if (Perintah >= 2 && Perintah <= 8) 출력.add("PUSH((uint32_t)(" + (Perintah - 3) + "));");
-            else if (Perintah == 16 || Perintah == 17) 출력.add("PUSH((uint32_t)(" + (Perintah == 16 ? perintah_data.부호한바이트() : perintah_data.부호두바이트()) + "));");
-            else if (Perintah == 18 || Perintah == 19) 출력.add("PUSH(" + pemalar_ungkapan(Kelas_VALUE, Perintah == 18 ? perintah_data.한바이트() : perintah_data.두바이트()) + ");");
+            if (Perintah == 1) output.add("PUSH(0);");
+            else if (Perintah >= 2 && Perintah <= 8) output.add("PUSH((uint32_t)(" + (Perintah - 3) + "));");
+            else if (Perintah == 16 || Perintah == 17) output.add("PUSH((uint32_t)(" + (Perintah == 16 ? perintah_data.부호한바이트() : perintah_data.부호두바이트()) + "));");
+            else if (Perintah == 18 || Perintah == 19) output.add("PUSH(" + pemalar_ungkapan(Kelas_VALUE, Perintah == 18 ? perintah_data.한바이트() : perintah_data.두바이트()) + ");");
             else if (Perintah == 21 || Perintah == 25 || (Perintah >= 26 && Perintah <= 29) || (Perintah >= 42 && Perintah <= 45)) {
                 int INDEX = Perintah == 21 || Perintah == 25 ? perintah_data.한바이트() : Perintah - (Perintah <= 29 ? 26 : 42);
-                cek_setempat(INDEX, setempat_pemboleh_ubah_COUNT); 출력.add("PUSH(l[" + INDEX + "]);");
+                cek_setempat(INDEX, setempat_pemboleh_ubah_COUNT); output.add("PUSH(l[" + INDEX + "]);");
             } else if (Perintah == 54 || Perintah == 58 || (Perintah >= 59 && Perintah <= 62) || (Perintah >= 75 && Perintah <= 78)) {
                 int INDEX = Perintah == 54 || Perintah == 58 ? perintah_data.한바이트() : Perintah - (Perintah <= 62 ? 59 : 75);
-                cek_setempat(INDEX, setempat_pemboleh_ubah_COUNT); 출력.add("l[" + INDEX + "] = POP();");
-            } else if (Perintah == 46) 출력.add("b = POP(); a = POP(); PUSH(*checked(a,(int32_t)b));");
-            else if (Perintah == 79) 출력.add("c = POP(); b = POP(); a = POP(); *checked(a,(int32_t)b) = (uint32_t)c;");
-            else if (Perintah == 87 || Perintah == 88) 출력.add(Perintah == 87 ? "(void)POP();" : "(void)POP(); (void)POP();");
+                cek_setempat(INDEX, setempat_pemboleh_ubah_COUNT); output.add("l[" + INDEX + "] = POP();");
+            } else if (Perintah == 46) output.add("b = POP(); a = POP(); PUSH(*checked(a,(int32_t)b));");
+            else if (Perintah == 79) output.add("c = POP(); b = POP(); a = POP(); *checked(a,(int32_t)b) = (uint32_t)c;");
+            else if (Perintah == 87 || Perintah == 88) output.add(Perintah == 87 ? "(void)POP();" : "(void)POP(); (void)POP();");
             else if (Perintah >= 89 && Perintah <= 95) {
                 int[] 개수들 = {1,2,3,2,3,4,2}; String[] tertib_Senarai = {"aa","aba","acba","baba","bacba","badcba","ab"};
-                for (int 순번 = 0; 순번 < 개수들[Perintah - 89]; 순번++) 출력.add("abcd".charAt(순번) + " = POP();");
-                for (char VALUE : tertib_Senarai[Perintah - 89].toCharArray()) 출력.add("PUSH(" + VALUE + ");");
+                for (int 순번 = 0; 순번 < 개수들[Perintah - 89]; 순번++) output.add("abcd".charAt(순번) + " = POP();");
+                for (char VALUE : tertib_Senarai[Perintah - 89].toCharArray()) output.add("PUSH(" + VALUE + ");");
             } else if (Perintah == 96 || Perintah == 100 || Perintah == 104 || Perintah == 126 || Perintah == 128 || Perintah == 130) {
                 String operasi_VALUE = Perintah == 96 ? "+" : Perintah == 100 ? "-" : Perintah == 104 ? "*" : Perintah == 126 ? "&" : Perintah == 128 ? "|" : "^";
-                출력.add("b = POP(); a = POP(); PUSH((uint32_t)a " + operasi_VALUE + " (uint32_t)b);");
-            } else if (Perintah == 108 || Perintah == 112) 출력.add("b = POP(); a = POP(); PUSH(divide(a,b," + (Perintah == 112 ? 1 : 0) + "));");
-            else if (Perintah == 116) 출력.add("a = POP(); PUSH(0u-(uint32_t)a);");
+                output.add("b = POP(); a = POP(); PUSH((uint32_t)a " + operasi_VALUE + " (uint32_t)b);");
+            } else if (Perintah == 108 || Perintah == 112) output.add("b = POP(); a = POP(); PUSH(divide(a,b," + (Perintah == 112 ? 1 : 0) + "));");
+            else if (Perintah == 116) output.add("a = POP(); PUSH(0u-(uint32_t)a);");
             else if (Perintah == 120 || Perintah == 122 || Perintah == 124) {
-                출력.add("b = POP(); a = POP();"); 출력.add("PUSH(" + (Perintah == 122 ? "arithmetic_shift(a,b)" : "(uint32_t)a " + (Perintah == 120 ? "<<" : ">>") + " ((uint32_t)b & 31)") + ");");
+                output.add("b = POP(); a = POP();"); output.add("PUSH(" + (Perintah == 122 ? "arithmetic_shift(a,b)" : "(uint32_t)a " + (Perintah == 120 ? "<<" : ">>") + " ((uint32_t)b & 31)") + ");");
             } else if (Perintah == 132) {
                 int INDEX = perintah_data.한바이트(), tokokan_amaun = perintah_data.부호한바이트(); cek_setempat(INDEX, setempat_pemboleh_ubah_COUNT);
-                출력.add("l[" + INDEX + "] = (uint32_t)l[" + INDEX + "] + (uint32_t)(" + tokokan_amaun + ");");
-            } else if (Perintah >= 145 && Perintah <= 147) 출력.add("a = POP(); PUSH((uint32_t)(" + (Perintah == 145 ? "int8_t" : Perintah == 146 ? "uint16_t" : "int16_t") + ")a);");
+                output.add("l[" + INDEX + "] = (uint32_t)l[" + INDEX + "] + (uint32_t)(" + tokokan_amaun + ");");
+            } else if (Perintah >= 145 && Perintah <= 147) output.add("a = POP(); PUSH((uint32_t)(" + (Perintah == 145 ? "int8_t" : Perintah == 146 ? "uint16_t" : "int16_t") + ")a);");
             else if (Perintah >= 153 && Perintah <= 158) {
-                출력.add("a = POP();"); 분기넣기(출력, cabang_Senarai, Kedudukan, perintah_data.부호두바이트(), "(int32_t)a " + 비교들[Perintah - 153] + " 0");
+                output.add("a = POP();"); 분기넣기(output, cabang_Senarai, Kedudukan, perintah_data.부호두바이트(), "(int32_t)a " + 비교들[Perintah - 153] + " 0");
             } else if (Perintah >= 159 && Perintah <= 166) {
-                출력.add("b = POP(); a = POP();"); 분기넣기(출력, cabang_Senarai, Kedudukan, perintah_data.부호두바이트(), Perintah >= 165 ? "a " + 비교들[Perintah - 159] + " b" : "(int32_t)a " + 비교들[Perintah - 159] + " (int32_t)b");
-            } else if (Perintah == 167 || Perintah == 200) 분기넣기(출력, cabang_Senarai, Kedudukan, Perintah == 167 ? perintah_data.부호두바이트() : perintah_data.네바이트(), null);
+                output.add("b = POP(); a = POP();"); 분기넣기(output, cabang_Senarai, Kedudukan, perintah_data.부호두바이트(), Perintah >= 165 ? "a " + 비교들[Perintah - 159] + " b" : "(int32_t)a " + 비교들[Perintah - 159] + " (int32_t)b");
+            } else if (Perintah == 167 || Perintah == 200) 분기넣기(output, cabang_Senarai, Kedudukan, Perintah == 167 ? perintah_data.부호두바이트() : perintah_data.네바이트(), null);
             else if (Perintah == 170 || Perintah == 171) {
                 while (perintah_data.Kedudukan % 4 != 0) perintah_data.한바이트();
-                int nilai_lalai = perintah_data.네바이트(); 출력.add("a = POP();");
+                int nilai_lalai = perintah_data.네바이트(); output.add("a = POP();");
                 if (Perintah == 170) {
                     int 아래 = perintah_data.네바이트(), 위 = perintah_data.네바이트(); long item_COUNT = (long)위 - 아래 + 1;
                     if (item_COUNT < 1 || item_COUNT > (perintah_data.data.length - perintah_data.Kedudukan) / 4) throw new Terjemahan_ralat("switch klip RALAT");
-                    for (long VALUE = 아래; VALUE <= 위; VALUE++) 분기넣기(출력, cabang_Senarai, Kedudukan, perintah_data.네바이트(), "(int32_t)a == (" + VALUE + ")");
+                    for (long VALUE = 아래; VALUE <= 위; VALUE++) 분기넣기(output, cabang_Senarai, Kedudukan, perintah_data.네바이트(), "(int32_t)a == (" + VALUE + ")");
                 } else {
                     int item_COUNT = perintah_data.네바이트(), hadapan_data = 0;
                     if (item_COUNT < 0 || item_COUNT > (perintah_data.data.length - perintah_data.Kedudukan) / 8) throw new Terjemahan_ralat("switch Saiz RALAT");
                     for (int 순번 = 0; 순번 < item_COUNT; 순번++) {
                         int VALUE = perintah_data.네바이트(); if (순번 > 0 && VALUE <= hadapan_data) throw new Terjemahan_ralat("switch tertib_VALUE RALAT"); hadapan_data = VALUE;
-                        분기넣기(출력, cabang_Senarai, Kedudukan, perintah_data.네바이트(), "(int32_t)a == (" + VALUE + ")");
+                        분기넣기(output, cabang_Senarai, Kedudukan, perintah_data.네바이트(), "(int32_t)a == (" + VALUE + ")");
                     }
                 }
-                분기넣기(출력, cabang_Senarai, Kedudukan, nilai_lalai, null);
-            } else if (Perintah == 172 || Perintah == 176 || Perintah == 177) 출력.add("return " + (Perintah == 177 ? "0" : "POP()") + ";");
+                분기넣기(output, cabang_Senarai, Kedudukan, nilai_lalai, null);
+            } else if (Perintah == 172 || Perintah == 176 || Perintah == 177) output.add("return " + (Perintah == 177 ? "0" : "POP()") + ";");
             else if (Perintah == 178 || Perintah == 179) {
                 kaedah_Rujukan Rujukan = Kelas_VALUE.Rujukan(perintah_data.두바이트()); if (!필드들.containsKey(Rujukan)) throw new Terjemahan_ralat("알 수 없는 medan_VALUE");
-                출력.add(simbol("init", Rujukan.pemilik_VALUE) + "();"); String medan_VALUE = simbol("field", Rujukan.부분들());
-                출력.add(Perintah == 178 ? "PUSH(" + medan_VALUE + ");" : medan_VALUE + " = POP();");
+                output.add(simbol("init", Rujukan.pemilik_VALUE) + "();"); String medan_VALUE = simbol("field", Rujukan.부분들());
+                output.add(Perintah == 178 ? "PUSH(" + medan_VALUE + ");" : medan_VALUE + " = POP();");
             } else if (Perintah == 184) {
                 kaedah_Rujukan Rujukan = Kelas_VALUE.Rujukan(perintah_data.두바이트()); if (!함수들.containsKey(Rujukan)) throw new Terjemahan_ralat("알 수 없는 fungsi_VALUE");
-                함수형식 호출형식 = new 함수형식(Rujukan.서술); int item_COUNT = 호출형식.인수.size();
-                출력.add(simbol("init", Rujukan.pemilik_VALUE) + "();"); 출력.add("if(sp < " + item_COUNT + ") kernel_panic(\"call stack underflow\"); sp -= " + item_COUNT + ";");
+                함수형식 호출형식 = new 함수형식(Rujukan.서술); int item_COUNT = 호출형식.Argumen.size();
+                output.add(simbol("init", Rujukan.pemilik_VALUE) + "();"); output.add("if(sp < " + item_COUNT + ") kernel_panic(\"call stack underflow\"); sp -= " + item_COUNT + ";");
                 List<String> 호출인수 = new ArrayList<>(); for (int 순번 = 0; 순번 < item_COUNT; 순번++) 호출인수.add("s[sp + " + 순번 + "]");
-                출력.add("a = " + simbol("method", Rujukan.부분들()) + "(" + String.join(",", 호출인수) + ");");
-                if (!호출형식.kembalikan_ukuran.equals("V")) 출력.add("PUSH(a);");
+                output.add("a = " + simbol("method", Rujukan.부분들()) + "(" + String.join(",", 호출인수) + ");");
+                if (!호출형식.kembalikan_ukuran.equals("V")) output.add("PUSH(a);");
             } else if (Perintah == 182) {
                 kaedah_Rujukan Rujukan = Kelas_VALUE.Rujukan(perintah_data.두바이트());
-                if (Rujukan.equals(new kaedah_Rujukan("java/lang/String", "length", "()I"))) 출력.add("a = POP(); PUSH(length(a));");
-                else if (Rujukan.equals(new kaedah_Rujukan("java/lang/String", "charAt", "(I)C"))) 출력.add("b = POP(); a = POP(); PUSH(*checked(a,(int32_t)b));");
+                if (Rujukan.equals(new kaedah_Rujukan("java/lang/String", "length", "()I"))) output.add("a = POP(); PUSH(length(a));");
+                else if (Rujukan.equals(new kaedah_Rujukan("java/lang/String", "charAt", "(I)C"))) output.add("b = POP(); a = POP(); PUSH(*checked(a,(int32_t)b));");
                 else throw new Terjemahan_ralat("가상 fungsi_VALUE 호출 미지원");
             } else if (Perintah == 188) {
-                if (perintah_data.한바이트() != 10) throw new Terjemahan_ralat("new int[]만 Sokongan_VALUE"); 출력.add("a = POP(); PUSH(new_array((int32_t)a));");
-            } else if (Perintah == 190) 출력.add("a = POP(); PUSH(length(a));");
+                if (perintah_data.한바이트() != 10) throw new Terjemahan_ralat("new int[]만 Sokongan_VALUE"); output.add("a = POP(); PUSH(new_array((int32_t)a));");
+            } else if (Perintah == 190) output.add("a = POP(); PUSH(length(a));");
             else if (Perintah == 196) {
                 int sambungan_VALUE = perintah_data.한바이트(), INDEX = perintah_data.두바이트(); cek_setempat(INDEX, setempat_pemboleh_ubah_COUNT);
-                if (sambungan_VALUE == 21 || sambungan_VALUE == 25) 출력.add("PUSH(l[" + INDEX + "]);");
-                else if (sambungan_VALUE == 54 || sambungan_VALUE == 58) 출력.add("l[" + INDEX + "] = POP();");
-                else if (sambungan_VALUE == 132) 출력.add("l[" + INDEX + "] = (uint32_t)l[" + INDEX + "] + (uint32_t)(" + perintah_data.부호두바이트() + ");");
+                if (sambungan_VALUE == 21 || sambungan_VALUE == 25) output.add("PUSH(l[" + INDEX + "]);");
+                else if (sambungan_VALUE == 54 || sambungan_VALUE == 58) output.add("l[" + INDEX + "] = POP();");
+                else if (sambungan_VALUE == 132) output.add("l[" + INDEX + "] = (uint32_t)l[" + INDEX + "] + (uint32_t)(" + perintah_data.부호두바이트() + ");");
                 else throw new Terjemahan_ralat("미지원 wide Perintah");
             } else if (Perintah == 198 || Perintah == 199) {
-                출력.add("a = POP();"); 분기넣기(출력, cabang_Senarai, Kedudukan, perintah_data.부호두바이트(), "a " + (Perintah == 198 ? "==" : "!=") + " 0");
+                output.add("a = POP();"); 분기넣기(output, cabang_Senarai, Kedudukan, perintah_data.부호두바이트(), "a " + (Perintah == 198 ? "==" : "!=") + " 0");
             } else throw new Terjemahan_ralat(fungsi_VALUE.pemilik_VALUE + "." + fungsi_VALUE.Nama + ", bait_VALUE " + Kedudukan + ": 미지원 Perintah " + Perintah);
         }
         if (!경계들.containsAll(cabang_Senarai)) throw new Terjemahan_ralat("Perintah 경계가 아닌 곳으로 cabang");
-        출력.add("kernel_panic(\"method fell through\"); }"); return String.join("\n", 출력);
+        output.add("kernel_panic(\"method fell through\"); }"); return String.join("\n", output);
     }
     String Eksport_kaedah(String paut_simbol, String sasaran, boolean 진입점여부) {
         int jawatan_INDEX = sasaran.lastIndexOf('.'); if (jawatan_INDEX < 0 || !paut_simbol.matches("[A-Za-z_][A-Za-z0-9_]*")) throw new Terjemahan_ralat("내보내기 Tugaskan_VALUE RALAT");
@@ -295,10 +295,10 @@ public final class 기계어미리번역 {
         }
         if (pilihan_VALUE == null || (함수들.get(pilihan_VALUE).capai_pemasukan & 0x100) != 0) throw new Terjemahan_ralat("내보낼 함수가 없음 또는 native fungsi_VALUE");
         함수형식 format_VALUE = new 함수형식(pilihan_VALUE.서술);
-        if ((진입점여부 && !format_VALUE.인수.isEmpty()) || !Arrays.asList("V", "I").contains(format_VALUE.kembalikan_ukuran)) throw new Terjemahan_ralat("titik_permulaan_VALUE 또는 C 경계 format_VALUE RALAT");
+        if ((진입점여부 && !format_VALUE.Argumen.isEmpty()) || !Arrays.asList("V", "I").contains(format_VALUE.kembalikan_ukuran)) throw new Terjemahan_ralat("titik_permulaan_VALUE 또는 C had format_VALUE RALAT");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
-        for (int 순번 = 0; 순번 < format_VALUE.인수.size(); 순번++) {
-            if (!format_VALUE.인수.get(순번).equals("I")) throw new Terjemahan_ralat("C 경계는 int 인수만 Sokongan_VALUE");
+        for (int 순번 = 0; 순번 < format_VALUE.Argumen.size(); 순번++) {
+            if (!format_VALUE.Argumen.get(순번).equals("I")) throw new Terjemahan_ralat("C 경계는 int 인수만 Sokongan_VALUE");
             인수들.add("int32_t a" + 순번); 호출인수.add("(uint32_t)a" + 순번);
         }
         return (format_VALUE.kembalikan_ukuran.equals("V") ? "void " : "int32_t ") + paut_simbol + "(" + (인수들.isEmpty() ? "void" : String.join(",", 인수들)) + ") { " + simbol("init", pilihan_VALUE.pemilik_VALUE) + "(); " + (format_VALUE.kembalikan_ukuran.equals("V") ? "" : "return (int32_t)") + simbol("method", pilihan_VALUE.부분들()) + "(" + String.join(",", 호출인수) + "); }";
@@ -310,7 +310,7 @@ public final class 기계어미리번역 {
             if ((data.capai_pemasukan & 0x100) != 0) {
                 String Sambung = mesin_Fungsi_Azure_c3a8e64a.get(Rujukan.Nama + Rujukan.서술);
                 if (!Rujukan.pemilik_VALUE.equals(mesin_Kelas) || Sambung == null) throw new Terjemahan_ralat("허용되지 않은 native fungsi_VALUE: " + Rujukan.Nama);
-                int item_COUNT = new 함수형식(Rujukan.서술).인수.size(); List<String> 인수들 = new ArrayList<>();
+                int item_COUNT = new 함수형식(Rujukan.서술).Argumen.size(); List<String> 인수들 = new ArrayList<>();
                 for (int 순번 = 0; 순번 < item_COUNT; 순번++) 인수들.add("a" + 순번);
                 선언들.add("extern word " + Sambung + "(" + (item_COUNT == 0 ? "void" : String.join(",", Collections.nCopies(item_COUNT, "word"))) + ");");
                 몸체들.add(kaedah_prototaip(Rujukan) + " { return " + Sambung + "(" + String.join(",", 인수들) + "); }");
@@ -352,7 +352,7 @@ public final class 기계어미리번역 {
             String Nama = 찾개.group(), 새이름 = Nama;
             if (!Nama.startsWith("//") && !Nama.startsWith("/*") && !Nama.startsWith("\"") && !Nama.startsWith("'") && !공개이름.contains(Nama)) {
                 새이름 = nama_jadual.getOrDefault(Nama, Nama);
-                if (Nama.matches("a[0-9]+")) 새이름 = "인수" + Nama.substring(1);
+                if (Nama.matches("a[0-9]+")) 새이름 = "Argumen" + Nama.substring(1);
                 if (Nama.matches("b[0-9]+")) 새이름 = "cabang" + Nama.substring(1);
                 if (범용표기) {
                     StringBuilder notasi_VALUE = new StringBuilder();
@@ -376,9 +376,9 @@ public final class 기계어미리번역 {
         data_Pembaca Pembaca_VALUE = new data_Pembaca(teks_jasad); Pembaca_VALUE.두바이트(); int setempat_COUNT = Pembaca_VALUE.두바이트();
         data_Pembaca perintah_data = new data_Pembaca(Pembaca_VALUE.Baca(Pembaca_VALUE.네바이트()));
         if (Pembaca_VALUE.두바이트() != 0) throw new Terjemahan_ralat("try/catch/finally 미지원");
-        함수형식 format_VALUE = new 함수형식(fungsi_VALUE.서술); if (setempat_COUNT < format_VALUE.인수.size()) throw new Terjemahan_ralat("매개변수보다 적은 setempat_Skop pemboleh_ubah_VALUE");
+        함수형식 format_VALUE = new 함수형식(fungsi_VALUE.서술); if (setempat_COUNT < format_VALUE.Argumen.size()) throw new Terjemahan_ralat("매개변수보다 적은 setempat_Skop pemboleh_ubah_VALUE");
         Collections.addAll(baris,".text",".globl " + penanda_VALUE,".type " + penanda_VALUE + ", @function",penanda_VALUE + ":","pushl %ebp","movl %esp, %ebp","subl $" + setempat_COUNT * 4 + ", %esp");
-        for (int 순번 = 0; 순번 < format_VALUE.인수.size(); 순번++) Collections.addAll(baris,"movl " + (8 + 4 * (format_VALUE.인수.size() - 순번 - 1)) + "(%ebp), %eax","movl %eax, -" + (4 * (순번 + 1)) + "(%ebp)");
+        for (int 순번 = 0; 순번 < format_VALUE.Argumen.size(); 순번++) Collections.addAll(baris,"movl " + (8 + 4 * (format_VALUE.Argumen.size() - 순번 - 1)) + "(%ebp), %eax","movl %eax, -" + (4 * (순번 + 1)) + "(%ebp)");
         Kelas_data Kelas_VALUE = 클래스들.get(fungsi_VALUE.pemilik_VALUE); Set<Integer> 경계들 = new HashSet<>(), cabang_Senarai = new HashSet<>();
         String[] 비교들 = {"je","jne","jl","jge","jg","jle","je","jne"};
         while (perintah_data.Kedudukan < perintah_data.data.length) {
@@ -435,7 +435,7 @@ public final class 기계어미리번역 {
             } else if (Perintah == 184) {
                 kaedah_Rujukan Rujukan = Kelas_VALUE.Rujukan(perintah_data.두바이트()); if (!함수들.containsKey(Rujukan)) throw new Terjemahan_ralat("알 수 없는 fungsi_VALUE");
                 함수형식 호출형식 = new 함수형식(Rujukan.서술); Collections.addAll(baris,"call " + simbol("init",Rujukan.pemilik_VALUE),"call " + simbol("method",Rujukan.부분들()));
-                if (!호출형식.인수.isEmpty()) baris.add("addl $" + 호출형식.인수.size() * 4 + ", %esp");
+                if (!호출형식.Argumen.isEmpty()) baris.add("addl $" + 호출형식.Argumen.size() * 4 + ", %esp");
                 if (!호출형식.kembalikan_ukuran.equals("V")) baris.add("pushl %eax");
             } else if (Perintah == 182) {
                 kaedah_Rujukan Rujukan = Kelas_VALUE.Rujukan(perintah_data.두바이트());
@@ -503,13 +503,13 @@ public final class 기계어미리번역 {
         if (new ProcessBuilder(Perintah).inheritIO().start().waitFor() != 0) throw new Terjemahan_ralat("bina_sumber RALAT: " + Perintah.get(0));
     }
     static String data_rentetan(String Teks) { return "\"" + Teks.replace("\\","\\\\").replace("\"","\\\"").replace("\n","\\n").replace("\r","\\r").replace("\t","\\t") + "\""; }
-    static void X_86_Terjemahan(List<Path> 입력들, String sasaran, String titik_permulaan, List<String> 내보냄, Path 출력, Path sumber_VALUE) throws Exception {
+    static void X_86_Terjemahan(List<Path> 입력들, String sasaran, String titik_permulaan, List<String> 내보냄, Path output, Path sumber_VALUE) throws Exception {
         Path 임시 = Files.createTempDirectory("jkoros-java-x86-"), Kelas_laluan = 임시.resolve("classes"); Files.createDirectory(Kelas_laluan);
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",Kelas_laluan.toString(),"-sourcepath",Kelas_laluan.toString(),"-d",Kelas_laluan.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int sumber_COUNT = 0;
             for (Path 입력 : 입력들) {
-                if (출력.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new Terjemahan_ralat("출력 파일과 입력이 같음");
+                if (output.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new Terjemahan_ralat("output 파일과 입력이 같음");
                 if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); sumber_COUNT++; }
                 else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
                 else throw new Terjemahan_ralat(".java 또는 .class만 Sokongan_VALUE");
@@ -529,35 +529,35 @@ public final class 기계어미리번역 {
                 if (sasaran.equals("user")) Collections.addAll(Sambung,"-T",alat_jawatan.resolve("pengguna_paut_Navigasi.ld").toString());
             }
             Collections.addAll(Sambung,"-o",임시.resolve("result").toString(),임시.resolve("program.o").toString(),임시.resolve("runtime.o").toString()); laksanakan_alat(Sambung);
-            출력 = 출력.toAbsolutePath(); Files.createDirectories(출력.getParent()); Path terbit_VALUE = Files.createTempFile(출력.getParent(),".elf-",".tmp");
-            try { Files.copy(임시.resolve("result"),terbit_VALUE,StandardCopyOption.REPLACE_EXISTING); Files.move(terbit_VALUE,출력,StandardCopyOption.REPLACE_EXISTING); } finally { Files.deleteIfExists(terbit_VALUE); }
-            Files.setPosixFilePermissions(출력,java.nio.file.attribute.PosixFilePermissions.fromString(sasaran.equals("linux") ? "rwxr-xr-x" : "rw-r--r--"));
-            Files.writeString(Paths.get(출력 + ".s"),조립,StandardCharsets.UTF_8);
+            output = output.toAbsolutePath(); Files.createDirectories(output.getParent()); Path terbit_VALUE = Files.createTempFile(output.getParent(),".elf-",".tmp");
+            try { Files.copy(임시.resolve("result"),terbit_VALUE,StandardCopyOption.REPLACE_EXISTING); Files.move(terbit_VALUE,output,StandardCopyOption.REPLACE_EXISTING); } finally { Files.deleteIfExists(terbit_VALUE); }
+            Files.setPosixFilePermissions(output,java.nio.file.attribute.PosixFilePermissions.fromString(sasaran.equals("linux") ? "rwxr-xr-x" : "rw-r--r--"));
+            Files.writeString(Paths.get(output + ".s"),조립,StandardCharsets.UTF_8);
             List<String> simbol_data = new ArrayList<>(), data_sumber = new ArrayList<>();
             for (kaedah_Rujukan Rujukan : tukar_VALUE.함수들.keySet()) simbol_data.add(data_rentetan(simbol("method",Rujukan.부분들())) + ":" + data_rentetan(Rujukan.pemilik_VALUE + "." + Rujukan.Nama + Rujukan.서술));
             for (Path 입력 : 입력들) {
                 byte[] cincangan_fail = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder Teks = new StringBuilder(); for (byte VALUE : cincangan_fail) Teks.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
                 data_sumber.add(data_rentetan(입력.toAbsolutePath().toString()) + ":" + data_rentetan(Teks.toString()));
             }
-            Files.writeString(Paths.get(출력 + ".json"),"{\"target\":" + data_rentetan(sasaran) + ",\"entry\":" + data_rentetan(titik_permulaan) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",simbol_data) + "},\"sources\":{" + String.join(",",data_sumber) + "}}\n",StandardCharsets.UTF_8);
+            Files.writeString(Paths.get(output + ".json"),"{\"target\":" + data_rentetan(sasaran) + ",\"entry\":" + data_rentetan(titik_permulaan) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",simbol_data) + "},\"sources\":{" + String.join(",",data_sumber) + "}}\n",StandardCharsets.UTF_8);
         } finally {
             try (java.util.stream.Stream<Path> laluan_Senarai = Files.walk(임시)) { for (Path LALUAN : (Iterable<Path>)laluan_Senarai.sorted(Comparator.reverseOrder())::iterator) Files.deleteIfExists(LALUAN); }
         }
     }
-    public static void main(String[] 인수) {
+    public static void main(String[] Argumen) {
         try {
             String titik_permulaan = null, sasaran = "kernel", X_86_sasaran = null; Path 출력경로 = null; int 낱말수 = 262144; boolean 범용표기 = false;
             List<String> 내보냄 = new ArrayList<>(); List<Path> laluan_Senarai = new ArrayList<>();
-            for (int 순번 = 0; 순번 < 인수.length; 순번++) {
-                String VALUE = 인수[순번];
+            for (int 순번 = 0; 순번 < Argumen.length; 순번++) {
+                String VALUE = Argumen[순번];
                 switch (VALUE) {
-                    case "--target": X_86_sasaran = 인수[++순번]; break;
-                    case "--help": case "-h": System.out.println("사용법: --entry Kelas_VALUE.fungsi_VALUE -o 출력 [--target linux|kernel|user] [--profile kernel|user] [--export simbol=Kelas_VALUE.fungsi_VALUE] 클래스파일 또는 Java원문"); return;
-                    case "--entry": titik_permulaan = 인수[++순번]; break;
-                    case "--profile": sasaran = 인수[++순번]; break;
-                    case "--heap-words": 낱말수 = Integer.parseInt(인수[++순번]); break;
-                    case "--export": 내보냄.add(인수[++순번]); break;
-                    case "-o": 출력경로 = Paths.get(인수[++순번]); break;
+                    case "--target": X_86_sasaran = Argumen[++순번]; break;
+                    case "--help": case "-h": System.out.println("사용법: --entry Kelas_VALUE.fungsi_VALUE -o output [--target linux|kernel|user] [--profile kernel|user] [--export simbol=Kelas_VALUE.fungsi_VALUE] 클래스파일 또는 Java원문"); return;
+                    case "--entry": titik_permulaan = Argumen[++순번]; break;
+                    case "--profile": sasaran = Argumen[++순번]; break;
+                    case "--heap-words": 낱말수 = Integer.parseInt(Argumen[++순번]); break;
+                    case "--export": 내보냄.add(Argumen[++순번]); break;
+                    case "-o": 출력경로 = Paths.get(Argumen[++순번]); break;
                     case "--ucn": 범용표기 = true; break;
                     default: if (VALUE.startsWith("-")) throw new Terjemahan_ralat("알 수 없는 옵션: " + VALUE); laluan_Senarai.add(Paths.get(VALUE));
                 }

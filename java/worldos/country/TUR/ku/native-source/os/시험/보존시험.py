@@ -9,11 +9,11 @@ import tempfile
 from 사용자통신시험 import 가상기계
 
 Cih = Path(__file__).resolve().parents[1]
-명세 = importlib.util.spec_from_file_location('매체도구', Cih / '도구/저장매체만들기.py')
+명세 = importlib.util.spec_from_file_location('매체도구', Cih / 'Qutiya_amûran/저장매체만들기.py')
 매체도구 = importlib.util.module_from_spec(명세)
 명세.loader.exec_module(매체도구)
 
-def 편집(기계, 내용):
+def Sererastkirin(기계, 내용):
     Bimeşîne = len(기계.기록)
     기계.직렬.sendall(('edit note.txt\n' + 내용 + '\n.save\n').encode())
     return 기계.기다림('jkoros> ', Bimeşîne)
@@ -26,11 +26,11 @@ def 실행():
         기계 = 가상기계(Cih / 'build/kernel.elf', 저장매체=매체)
         try:
             기계.Ferman('run posixstore', ['POSIX FSYNC PASS', 'Exit: 0'])
-            편집(기계, 'generation-one')
+            Sererastkirin(기계, 'generation-one')
             기계.Ferman('sync', ['Sync: 0'])
-            편집(기계, 'generation-two')
+            Sererastkirin(기계, 'generation-two')
             기계.Ferman('sync', ['Sync: 0'])
-            편집(기계, 'unsynced-three')
+            Sererastkirin(기계, 'unsynced-three')
             결과['save'] = 기계.기록.decode('utf-8', 'replace')
         finally:
             기계.Bigire()

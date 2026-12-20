@@ -9,8 +9,8 @@ extern int 자바그림범위(int,int,int,int),자바그림범위값(int),자바
 uintptr_t 보드표시화소읽기(uintptr_t 가로,uintptr_t Lodret_placere){
     return 화소들&&가로<화면너비&&Lodret_placere<화면높이?화소들[Lodret_placere*skærmbillede_post_Ord_TÆL+가로]:0;
 }
-void 보드표시화소쓰기(uintptr_t 가로,uintptr_t Lodret_placere,uintptr_t 색){
-    if(화소들&&가로<화면너비&&Lodret_placere<화면높이)화소들[Lodret_placere*skærmbillede_post_Ord_TÆL+가로]=(uint32_t)색;
+void 보드표시화소쓰기(uintptr_t 가로,uintptr_t Lodret_placere,uintptr_t farve){
+    if(화소들&&가로<화면너비&&Lodret_placere<화면높이)화소들[Lodret_placere*skærmbillede_post_Ord_TÆL+가로]=(uint32_t)farve;
 }
 void Tavle_Tilrettelæg_tegning(volatile uint32_t *data,unsigned 폭,unsigned varighed_VÆRDI,unsigned skydning_VÆRDI){
     화소들=data;화면너비=폭;화면높이=varighed_VÆRDI;skærmbillede_post_Ord_TÆL=skydning_VÆRDI/4;자바그림준비((int)폭,(int)varighed_VÆRDI);
@@ -25,6 +25,10 @@ int 보드그림범위(int *가로,int *Lodret_placere,int *폭,int *varighed_V�
 }
 int Tavle_START_tegning(int 가로,int Lodret_placere,int 폭,int varighed_VÆRDI){return 자바그림시작(가로,Lodret_placere,폭,varighed_VÆRDI);}
 void Tavle_Udfør_tegning(void){자바그림마침();}
-uintptr_t Tavle_pixel(uintptr_t 가로,uintptr_t Lodret_placere,uintptr_t 색){return (unsigned)자바그림화소((int)가로,(int)Lodret_placere,(int)색);}
-void Tavle_rektangel_udfyld(int 가로,int Lodret_placere,int 폭,int varighed_VÆRDI,uint32_t 색){자바사각그림(가로,Lodret_placere,폭,varighed_VÆRDI,(int)색);}
+uintptr_t Tavle_pixel(uintptr_t 가로,uintptr_t Lodret_placere,uintptr_t farve){return (unsigned)자바그림화소((int)가로,(int)Lodret_placere,(int)farve);}
+void Tavle_rektangel_udfyld(int 가로,int Lodret_placere,int 폭,int varighed_VÆRDI,uint32_t farve){자바사각그림(가로,Lodret_placere,폭,varighed_VÆRDI,(int)farve);}
 void Tavle_markør(int 가로,int Lodret_placere,unsigned figur_VÆRDI){자바포인터(가로,Lodret_placere,(int)figur_VÆRDI);}
+
+extern __typeof__(Tavle_pixel) board_pixel __attribute__((alias("Tavle_pixel")));
+extern __typeof__(보드표시화소쓰기) board_framebuffer_write __attribute__((alias("보드표시화소쓰기")));
+extern __typeof__(보드표시화소읽기) board_framebuffer_read __attribute__((alias("보드표시화소읽기")));

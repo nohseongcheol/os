@@ -6,10 +6,10 @@ final class CONVERT_eisceacht {
     private CONVERT_eisceacht() {}
     public static I_O_eisceacht I_O(java.io.IOException ERREÁID) {
         if (ERREÁID instanceof I_O_eisceacht) return (I_O_eisceacht)ERREÁID;
-        if (ERREÁID instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("통신 대기시간을 넘었습니다.");
+        if (ERREÁID instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("cumarsáid 대기시간을 넘었습니다.");
         if (ERREÁID instanceof java.net.UnknownHostException) return new ADDRESS_LOOKUP_eisceacht("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (ERREÁID instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 colún_VALUE 수 없습니다.");
-        if (ERREÁID instanceof java.net.SocketException) return new 통신예외("통신 Nasc 작업 teip_VALUE: " + ERREÁID.getMessage());
+        if (ERREÁID instanceof java.net.SocketException) return new 통신예외("cumarsáid Nasc 작업 teip_VALUE: " + ERREÁID.getMessage());
         return new I_O_eisceacht("I_O 작업 teip_VALUE: " + ERREÁID.getMessage());
     }
     public static RuntimeException Rith_ordú(RuntimeException ERREÁID) {

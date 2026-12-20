@@ -3,7 +3,7 @@ package மலேசியா.JMysOS.கரு;
 
 import மலேசியா.JMysOS.기억공간.நினைவகம்_மேலாளர்;
 import மலேசியா.JMysOS.기억공간.பக்கம்_மேலாளர்;
-import மலேசியா.JMysOS.입력.입력관리자;
+import மலேசியா.JMysOS.உள்ளீடு.입력관리자;
 import மலேசியா.JMysOS.작업.செயலகம்_மதிப்பு;
 import மலேசியா.JMysOS.작업.திட்டமிடுநர்;
 import மலேசியா.JMysOS.체계호출.체계호출;

@@ -1,4 +1,4 @@
-"""hakyky_maglumat ELF ýerine_ýetir_buýruk + OpenJDK 결과 대조. 임시 시험 자료만 생성한다."""
+"""hakyky_maglumat ELF ýerine_ýetir_buýruk + OpenJDK netije 대조. 임시 시험 자료만 생성한다."""
 from pathlib import Path
 import subprocess
 import sys
@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.katalog_baha = Path(self.임시.name)
 
-    def düz_gor(self, Çeşme, 추가=None, 성공=True, niýet='linux', 내보냄=None):
+    def düz_gor(self, Çeşme, 추가=None, üstünlik=True, niýet='linux', 내보냄=None):
         ýol_Sanaw = []
         for Ad, Mazmun_baha in dict({'시험': Çeşme}, **(추가 or {})).items():
             Ýol = self.katalog_baha / (Ad + '.java')
@@ -22,14 +22,14 @@ class 네이티브시험(unittest.TestCase):
             ýol_Sanaw.append(str(Ýol))
         buýruk = [sys.executable, str(컴파일러), '--target', niýet, '--entry', '시험.Bitir', '-o', str(self.katalog_baha / 'native')]
         if 내보냄 is not None: buýruk += ['--export', 내보냄]
-        결과 = subprocess.run(buýruk + ýol_Sanaw,
+        netije = subprocess.run(buýruk + ýol_Sanaw,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
-            self.assertEqual(결과.returncode, 0, 결과.stderr.decode('utf-8'))
+        if üstünlik:
+            self.assertEqual(netije.returncode, 0, netije.stderr.decode('utf-8'))
         else:
-            self.assertNotEqual(결과.returncode, 0)
-            self.assertIn('düz_gor Hata'.encode(), 결과.stderr)
-        return 결과
+            self.assertNotEqual(netije.returncode, 0)
+            self.assertIn('düz_gor Hata'.encode(), netije.stderr)
+        return netije
 
     def 실행결과(self):
         return subprocess.run([str(self.katalog_baha / 'native')], timeout=5).returncode
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         선언 = '\n'.join('int baha{} = {};'.format(indeks, indeks) for indeks in range(270))
         덧셈 = '+'.join('baha{}'.format(indeks) for indeks in range(270))
         self.자바대조('public class 시험 { public static int Bitir() {' + 선언 +
-                    'baha_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'baha269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
-                self.düz_gor('public class 시험 { ' + 몸체 + ' }', 성공=False)
+                self.düz_gor('public class 시험 { ' + 몸체 + ' }', üstünlik=False)
 
     def test_실패시기존출력보존(self):
         출력 = self.katalog_baha / 'native'
         출력.write_bytes(b'original-output')
-        self.düz_gor('public class 시험 { public static int Bitir() { return missing; } }', 성공=False)
+        self.düz_gor('public class 시험 { public static int Bitir() { return missing; } }', üstünlik=False)
         self.assertEqual(출력.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.katalog_baha / 'native')]))
         # ulanyjy ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.düz_gor('public class 시험 { public static int Bitir() { return enjam_baha.포트읽기(1); } }',
-                    {'enjam_baha': 'public class enjam_baha { public static native int 포트읽기(int baha); }'}, 성공=False, niýet='user')
+                    {'enjam_baha': 'public class enjam_baha { public static native int 포트읽기(int baha); }'}, üstünlik=False, niýet='user')
 
     def test_내보내기검증(self):
         Çeşme = 'public class 시험 { public static int Bitir() { return 0; } static int 호출(int baha) { return baha; } }'
         self.düz_gor(Çeşme, niýet='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.katalog_baha / 'native')]))
-        self.düz_gor(Çeşme, 성공=False, 내보냄='bad;name=시험.호출')
-        self.düz_gor(Çeşme, 성공=False, 내보냄='missing=시험.없음')
+        self.düz_gor(Çeşme, üstünlik=False, 내보냄='bad;name=시험.호출')
+        self.düz_gor(Çeşme, üstünlik=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

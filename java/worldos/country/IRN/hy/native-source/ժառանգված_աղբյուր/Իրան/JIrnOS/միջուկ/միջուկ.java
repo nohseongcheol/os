@@ -3,7 +3,7 @@ package Իրան.JIrnOS.միջուկ;
 
 import Իրան.JIrnOS.기억공간.Հիշողություն_կառավարիչ;
 import Իրան.JIrnOS.기억공간.էջ_կառավարիչ;
-import Իրան.JIrnOS.입력.입력관리자;
+import Իրան.JIrnOS.Մուտք.입력관리자;
 import Իրան.JIrnOS.작업.Ընթացք_արժեք;
 import Իրան.JIrnOS.작업.Ծրագրող;
 import Իրան.JIrnOS.체계호출.체계호출;

@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 import unittest
 from arm64 import ARM64
-from محول_برمجي import فئة_قيمة_55654bf1, 컴파일오류
+from محول_برمجي import فئة_قيمة_55654bf1, خطأ_الترجمة
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = r'''
@@ -109,20 +109,20 @@ class BackendTest(unittest.TestCase):
             'public static native int escape(); public static int entry() { return escape(); }']
         for methods in fixtures:
             with self.subTest(methods=methods):
-                with self.assertRaises(컴파일오류):
+                with self.assertRaises(خطأ_الترجمة):
                     ARM64(self.compile_java('public final class Sample {' + methods + '}')).generate('Sample.entry', [])
 
     def test_native_profiles_are_separate(self):
-        classes = self.compile_java('final class لوحة { static native int 직렬읽기(); } '
-            'public final class Sample { public static int entry() { return لوحة.직렬읽기(); } }')
+        classes = self.compile_java('final class لوحة { static native int القراءة_من_المنفذ_التسلسلي(); } '
+            'public final class Sample { public static int entry() { return لوحة.القراءة_من_المنفذ_التسلسلي(); } }')
         ARM64(classes, 'kernel').generate('Sample.entry', [])
-        with self.assertRaises(컴파일오류):
+        with self.assertRaises(خطأ_الترجمة):
             ARM64(classes, 'user').generate('Sample.entry', [])
         self.path = self.path / 'user'; self.path.mkdir()
         classes = self.compile_java('final class فضاء_المستخدم { static native int أداة_رقم(); } '
             'public final class Sample { public static int entry() { return فضاء_المستخدم.أداة_رقم(); } }')
         ARM64(classes, 'user').generate('Sample.entry', [])
-        with self.assertRaises(컴파일오류):
+        with self.assertRaises(خطأ_الترجمة):
             ARM64(classes, 'kernel').generate('Sample.entry', [])
 
 

@@ -20,16 +20,16 @@ class 실행오류(RuntimeError):
 
 def gukora_insomamabwiriza_ibwiriza(인수):
     환경 = dict(os.environ, LC_ALL='C')
-    결과 = subprocess.run([str(agaciro) for agaciro in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    Igisubizo = subprocess.run([str(agaciro) for agaciro in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                          env=환경, timeout=180)
-    Ibirimo_agaciro = 결과.stdout.decode('utf-8', 'replace')
-    if 결과.returncode:
+    Ibirimo_agaciro = Igisubizo.stdout.decode('utf-8', 'replace')
+    if Igisubizo.returncode:
         raise 실행오류('Icyo_wifuza kudakora_agaciro: ' + ' '.join(str(agaciro) for agaciro in 인수) + '\n' + Ibirimo_agaciro[-10000:])
     return Ibirimo_agaciro
 
 
 def ikiranga_agaciro(Ibirimo_agaciro):
-    결과 = {}
+    Igisubizo = {}
     for umurongo in Ibirimo_agaciro.splitlines():
         if '=' not in umurongo:
             continue
@@ -43,16 +43,16 @@ def ikiranga_agaciro(Ibirimo_agaciro):
                 if 끝 == len(agaciro): agaciro = 읽은값
             except ValueError:
                 raise 실행오류('VirtualBox ikiranga_agaciro imiterere_agaciro IKOSA: ' + umurongo)
-        결과[Izina] = agaciro
-    return 결과
+        Igisubizo[Izina] = agaciro
+    return Igisubizo
 
 
 def 등록목록(Ibirimo_agaciro):
-    결과 = {}
+    Igisubizo = {}
     for umurongo in Ibirimo_agaciro.splitlines():
         일치 = re.fullmatch(r'"(.*)" \{([0-9a-fA-F-]{36})\}', umurongo)
-        if 일치: 결과[일치.group(2).lower()] = 일치.group(1)
-    return 결과
+        if 일치: Igisubizo[일치.group(2).lower()] = 일치.group(1)
+    return Igisubizo
 
 
 def 검사합(Inzira):
@@ -74,12 +74,12 @@ class porogaramu_umukozi:
     def Inzira(self, Mugenzi_agaciro):
         if Path(Mugenzi_agaciro).is_absolute() or '..' in Path(Mugenzi_agaciro).parts:
             raise 실행오류('잘못된 관리 Inzira: ' + str(Mugenzi_agaciro))
-        결과 = self.보관
+        Igisubizo = self.보관
         for 부분 in ['.vbox'] + list(Path(Mugenzi_agaciro).parts):
-            if 부분 == '.vbox': 결과 = self.보관
-            else: 결과 = 결과 / 부분
-            if 결과.is_symlink(): raise 실행오류('Guhuza 경로는 사용하지 않습니다: ' + str(결과))
-        return 결과
+            if 부분 == '.vbox': Igisubizo = self.보관
+            else: Igisubizo = Igisubizo / 부분
+            if Igisubizo.is_symlink(): raise 실행오류('Guhuza 경로는 사용하지 않습니다: ' + str(Igisubizo))
+        return Igisubizo
 
     def 읽기(self):
         Inzira = self.Inzira('state.json')
@@ -103,8 +103,8 @@ class porogaramu_umukozi:
         if imimerere_agaciro['uuid'] not in 등록됨:
             raise 실행오류('관리 VM이 등록되어 있지 않습니다. 기존 .vbox/machines 안의 VM 등록을 복구하세요. 새 VM으로 덮어쓰지 않습니다.')
         msinfo32_exe = ikiranga_agaciro(self.Icyo_wifuza(['VBoxManage', 'showvminfo', imimerere_agaciro['uuid'], '--machinereadable']))
-        위치 = Path(msinfo32_exe.get('CfgFile', '')).resolve()
-        if self.Inzira('machines').resolve() not in 위치.parents or msinfo32_exe.get('UUID') != imimerere_agaciro['uuid']:
+        umwanya = Path(msinfo32_exe.get('CfgFile', '')).resolve()
+        if self.Inzira('machines').resolve() not in umwanya.parents or msinfo32_exe.get('UUID') != imimerere_agaciro['uuid']:
             raise 실행오류('이 프로젝트의 VM Amagenamiterere Inzira/UUID와 일치하지 않아 변경하지 않습니다.')
         표식 = self.Icyo_wifuza(['VBoxManage', 'getextradata', imimerere_agaciro['uuid'], 'JKOROS/Owner']).strip()
         if 표식 != 'Value: ' + imimerere_agaciro['owner']:

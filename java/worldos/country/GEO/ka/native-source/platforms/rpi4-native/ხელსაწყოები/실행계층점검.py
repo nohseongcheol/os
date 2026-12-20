@@ -18,22 +18,22 @@ from 되돌림시험서버 import 되돌림시험서버
 
 
 def გაშვება():
-    출력 = პროეცირება_ფესვი / 'build/verification/execution-network-review'
-    출력.mkdir(parents=True, exist_ok=True)
+    გამოტანა = პროეცირება_ფესვი / 'build/verification/execution-network-review'
+    გამოტანა.mkdir(parents=True, exist_ok=True)
     ანგარიში_მნიშვნელობა = {'passed': False, 'linux_loaded': False, 'checks': [],
           'kernel_sha256': hashlib.sha256((პროეცირება_ფესვი / 'build/kernel8.img').read_bytes()).hexdigest(),
           'network_scope': 'QEMU guest <-> independent host TCP/UDP peers; not a public Internet or remote LAN test'}
     წყარო_ფაილები = {
         'ნებართვა_შემოწმება': '''public class ნებართვა_შემოწმება {
- public static void main(String[] 인수) {
+ public static void main(String[] არგუმენტები) {
   System.out.println("EL0_PROBE_READY");
   int 수 = 0; while (true) { 수++; }
  }
 }''',
         'ქსელი_შემოწმება': '''import java.net.*;
 public class ქსელი_შემოწმება {
- public static void main(String[] 인수) throws Exception {
-  Socket დაკავშირება = new Socket("10.0.2.2", Integer.parseInt(인수[0]));
+ public static void main(String[] არგუმენტები) throws Exception {
+  Socket დაკავშირება = new Socket("10.0.2.2", Integer.parseInt(არგუმენტები[0]));
   დაკავშირება.setSoTimeout(3000);
   byte[] ტექსტი = "TCP 한글\\n".getBytes("UTF-8");
   დაკავშირება.getOutputStream().write(ტექსტი);
@@ -42,7 +42,7 @@ public class ქსელი_შემოწმება {
   დაკავშირება.close();
   DatagramSocket 종단 = new DatagramSocket(); 종단.setSoTimeout(3000);
   ტექსტი = "UDP 한글".getBytes("UTF-8");
-  종단.send(new DatagramPacket(ტექსტი, ტექსტი.length, InetAddress.getByName("10.0.2.2"), Integer.parseInt(인수[1])));
+  종단.send(new DatagramPacket(ტექსტი, ტექსტი.length, InetAddress.getByName("10.0.2.2"), Integer.parseInt(არგუმენტები[1])));
   byte[] პასუხი = new byte[64]; DatagramPacket 전문 = new DatagramPacket(პასუხი, პასუხი.length);
   종단.receive(전문);
   if (전문.getLength() != ტექსტი.length) throw new RuntimeException("UDP length");
@@ -53,7 +53,7 @@ public class ქსელი_შემოწმება {
 }''',
         '수신점검': '''import java.net.*;
 public class 수신점검 {
- public static void main(String[] 인수) throws Exception {
+ public static void main(String[] არგუმენტები) throws Exception {
   ServerSocket სერვერი_მნიშვნელობა = new ServerSocket(9300); სერვერი_მნიშვნელობა.setSoTimeout(5000);
   DatagramSocket 종단 = new DatagramSocket(9301); 종단.setSoTimeout(5000);
   System.out.println("INBOUND_READY");
@@ -67,9 +67,9 @@ public class 수신점검 {
 }''',
     }
     for სახელი, წყარო in წყარო_ფაილები.items():
-        (출력 / (სახელი + '.java')).write_text(წყარო, encoding='utf-8')
-    subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(출력)] +
-                          [str(출력 / (სახელი + '.java')) for სახელი in წყარო_ფაილები])
+        (გამოტანა / (სახელი + '.java')).write_text(წყარო, encoding='utf-8')
+    subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(გამოტანა)] +
+                          [str(გამოტანა / (სახელი + '.java')) for სახელი in წყარო_ფაილები])
     ჟურნალი_ჩაწერა = bytearray()
     def 빈접속번호(აკრეფა_კატეგორია=socket.SOCK_STREAM):
         with socket.socket(socket.AF_INET, აკრეფა_კატეგორია) as ძებნა_მნიშვნელობა:
@@ -87,15 +87,15 @@ public class 수신점검 {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             არჩევა_ელემენტი = selectors.DefaultSelector()
             არჩევა_ელემენტი.register(პროცესი_მნიშვნელობა.stdout, selectors.EVENT_READ)
-            def 받기(ჩვენება_მნიშვნელობა=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def 받기(ჩვენება_მნიშვნელობა=b'jkoros-native> ', 처음=0, ზღვარი=60):
+                끝 = time.monotonic() + ზღვარი
                 while ჩვენება_მნიშვნელობა not in ჟურნალი_ჩაწერა[처음:]:
                     if time.monotonic() > 끝 or პროცესი_მნიშვნელობა.poll() is not None:
                         raise AssertionError('Missing ' + repr(ჩვენება_მნიშვნელობა) + '\n' + ჟურნალი_ჩაწერა[처음:].decode('utf-8', 'replace'))
                     for კლავიში_მნიშვნელობა, _ in არჩევა_ელემენტი.select(.05):
-                        조각 = კლავიში_მნიშვნელობა.fileobj.read(65536)
-                        if 조각:
-                            ჟურნალი_ჩაწერა.extend(조각)
+                        ფარჩა = კლავიში_მნიშვნელობა.fileobj.read(65536)
+                        if ფარჩა:
+                            ჟურნალი_ჩაწერა.extend(ფარჩა)
                 return ჟურნალი_ჩაწერა[처음:].decode('utf-8', 'replace').replace('\r\n', '\n')
             def გაგზავნა(მონაცემები):
                 პროცესი_მნიშვნელობა.stdin.write(მონაცემები)
@@ -111,10 +111,10 @@ public class 수신점검 {
                 მართვა_მნიშვნელობა.connect(str(მართვა_მდებარეობა))
                 ნაკადი_მნიშვნელობა = მართვა_მნიშვნელობა.makefile('rwb')
                 json.loads(ნაკადი_მნიშვნელობა.readline())
-                def 요청(ინსტრუქცია_მნიშვნელობა, 인수=None):
+                def 요청(ინსტრუქცია_მნიშვნელობა, არგუმენტები=None):
                     მონაცემები = {'execute': ინსტრუქცია_მნიშვნელობა}
-                    if 인수 is not None:
-                        მონაცემები['arguments'] = 인수
+                    if არგუმენტები is not None:
+                        მონაცემები['arguments'] = არგუმენტები
                     ნაკადი_მნიშვნელობა.write((json.dumps(მონაცემები) + '\n').encode())
                     ნაკადი_მნიშვნელობა.flush()
                     while True:
@@ -144,7 +144,7 @@ public class 수신점검 {
                     გადატანა_მნიშვნელობა_630ba093.connect('127.0.0.4', 파일접속번호, timeout=20)
                     გადატანა_მნიშვნელობა_630ba093.login()
                     for სახელი in წყარო_ფაილები:
-                        გადატანა_მნიშვნელობა_630ba093.storbinary('STOR ' + სახელი + '.class', io.BytesIO((출력 / (სახელი + '.class')).read_bytes()))
+                        გადატანა_მნიშვნელობა_630ba093.storbinary('STOR ' + სახელი + '.class', io.BytesIO((გამოტანა / (სახელი + '.class')).read_bytes()))
                 처음 = len(ჟურნალი_ჩაწერა)
                 გაგზავნა('java ნებართვა_შემოწმება\n'.encode())
                 받기(b'EL0_PROBE_READY\r\n', 처음)
@@ -164,7 +164,7 @@ public class 수신점검 {
                     assert 'OUTBOUND_TCP_UDP_PASS' in ტექსტი and 'exit 0' in ტექსტი, ტექსტი
                     assert კვანძი_მნიშვნელობა_6a3b6fa7.수신됨 == {'tcp': 'TCP 한글\n'.encode(), 'udp': 'UDP 한글'.encode()}, კვანძი_მნიშვნელობა_6a3b6fa7.수신됨
                     assert not კვანძი_მნიშვნელობა_6a3b6fa7.오류들, კვანძი_მნიშვნელობა_6a3b6fa7.오류들
-                    ანგარიში_მნიშვნელობა['outbound_peers'] = {종류: მონაცემები.decode() for 종류, მონაცემები in კვანძი_მნიშვნელობა_6a3b6fa7.수신됨.items()}
+                    ანგარიში_მნიშვნელობა['outbound_peers'] = {ტიპი: მონაცემები.decode() for ტიპი, მონაცემები in კვანძი_მნიშვნელობა_6a3b6fa7.수신됨.items()}
                 처음 = len(ჟურნალი_ჩაწერა)
                 გაგზავნა('java 수신점검\n'.encode())
                 받기(b'INBOUND_READY\r\n', 처음)
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(ჟურნალი_ჩაწერა)
                 გაგზავნა('java 창예제\n'.encode())
-                받기('GUI 예제 მომზადება: 창예제\r\n'.encode(), 처음)
+                받기('GUI მაგალითები მომზადება: 창예제\r\n'.encode(), 처음)
                 처음 = len(ჟურნალი_ჩაწერა)
                 გაგზავნა(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)
@@ -210,8 +210,8 @@ public class 수신점검 {
             except subprocess.TimeoutExpired:
                 პროცესი_მნიშვნელობა.kill()
                 პროცესი_მნიშვნელობა.wait()
-        (출력 / 'serial.log').write_bytes(ჟურნალი_ჩაწერა)
-        (출력 / 'report.json').write_text(json.dumps(ანგარიში_მნიშვნელობა, ensure_ascii=False, indent=2) + '\n')
+        (გამოტანა / 'serial.log').write_bytes(ჟურნალი_ჩაწერა)
+        (გამოტანა / 'report.json').write_text(json.dumps(ანგარიში_მნიშვნელობა, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps({კლავიში_მნიშვნელობა: ანგარიში_მნიშვნელობა[კლავიში_მნიშვნელობა] for კლავიში_მნიშვნელობა in ('passed', 'checks', 'network_scope')}, ensure_ascii=False, indent=2))
 
 

@@ -22,8 +22,8 @@ Sinf_VALUE 라이브러리의 C/C++ 구현, ilova_ilovalar_paneli, modul_VALUE n
 ## manba_daraxt nashr_tizim Buyruq
 
 호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ 컴파일러·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux kutubxona 빌드에는 X11·shrift_VALUE 등의
-개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
+taraqqiyot 헤더를 준비한다. Swing/AWT의 Linux kutubxona 빌드에는 X11·shrift_VALUE 등의
+taraqqiyot 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
 cd /home/user/jkoros
@@ -40,7 +40,7 @@ manba_daraxt·nashr_tizim·부트 JDK 경로에 공백을 허용하지 않는다
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI kutubxona
-- `jkoros-openjdk-build.json`: bosqich_VALUE·Buyruq·manba_daraxt 식별 tasodifiy_ma_lumot_fayl·성공/to_xtab_qolish_VALUE·ABI 검사
+- `jkoros-openjdk-build.json`: bosqich_VALUE·Buyruq·manba_daraxt 식별 tasodifiy_ma_lumot_fayl·muvaffaqiyat/to_xtab_qolish_VALUE·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 LOG_VALUE
 
 실패하면 Chiqish_ilova 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -141,8 +141,8 @@ ELF 호환성 검사는 real_ma_lumotlar o_zak_VALUE 로더의 모든 검증을 
 
 real_ma_lumotlar ARM64 이미지의 `libjvm.so`는 19,708,720바이트, `lib/modules`는
 146,199,951바이트다. 커널의 현재 제한은
-[ELF 로더](../platforms/rpi4-native/기계/foydalanuvchi.c),
-[manzil 공간 Izoh_VALUE](../platforms/rpi4-native/기계/foydalanuvchi.h),
+[ELF 로더](../platforms/rpi4-native/mashina/foydalanuvchi.c),
+[manzil 공간 Izoh_VALUE](../platforms/rpi4-native/mashina/foydalanuvchi.h),
 [RAM Fayl 구현](../platforms/rpi4-native/manba/Xotira_Fayllar.java),
 [foydalanuvchi ABI](../platforms/rpi4-native/USER-ABI.md)에서 확인할 수 있다.
 큰 내장 프로그램을 커널에 묶는 기존 경로는 RAM Fayl 업로드 제한을 피하지만,
@@ -164,7 +164,7 @@ OpenJDK의 네이티브 VM도 operatsion_tizim ABI를 갖춘 foydalanuvchi 프�
    표준 Fayl/Soat 인터페이스, Xato INDEX·C 런타임·nishon sysroot를 구현한다.
 2. **real_ma_lumotlar 네이티브 스레드와 sinxronlashtirish**: pthread에 대응하는 스케줄링·TLS·뮤텍스·holat 변수,
    원자 jarrohlik_VALUE·Xotira_ma_lumotlar tartib_VALUE·중단/깨우기, 신호/istisno 문맥과 가드 페이지를 제공한다.
-   현재 vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
+   현재 vi/Swing의 Kiritish 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 kutubxona·TLS 또는 이식에 맞는 statik_VALUE Ulanish,
    JVM 네이티브 ramz 해결, 영속 Fayl 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
 4. **HotSpot OS 포트**: nashr_tizim 시스템과 `src/hotspot/os`, `os_cpu`에 자체 OS/AArch64 경계를
@@ -172,7 +172,7 @@ OpenJDK의 네이티브 VM도 operatsion_tizim ABI를 갖춘 foydalanuvchi 프�
    첫 bajarmoq_buyruq 목표는 `java -Xint -version`과 작은 HelloWorld다.
 5. **Sinf_VALUE kutubxona·javac**: java.base의 JNI/Fayl/네트워크/프로세스 연결과 modul_VALUE 적재를
    구현한 Orqaga_VALUE 자체 o_zak_VALUE 안에서 `javac Hello.java`, `java Hello`를 확인한다.
-6. **GUI와 외부 네트워크**: AWT/Java2D의 oyna·입력·shrift_VALUE 백엔드와 real_ma_lumotlar NIC/TCP/IP를
+6. **GUI와 외부 네트워크**: AWT/Java2D의 oyna·Kiritish·shrift_VALUE 백엔드와 real_ma_lumotlar NIC/TCP/IP를
    이식한다. 현재 자체 Swing 부분집합이나 루프백 API가 OpenJDK의 구현을 대신하지 않는다.
 7. **tasdiqlash**: 단계별 OS ABI 시험, OpenJDK jtreg 시험, GUI/한글/네트워크 부하 시험,
    real_ma_lumotlar Pi4 검증을 수행한다. 일부 시험 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.

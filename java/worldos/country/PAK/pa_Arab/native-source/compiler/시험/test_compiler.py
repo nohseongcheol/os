@@ -1,4 +1,4 @@
-"""اصلی_کوائف ELF نفاذ_کرو_حکم + OpenJDK 결과 대조. 임시 시험 자료만 생성한다."""
+"""اصلی_کوائف ELF نفاذ_کرو_حکم + OpenJDK نَتِیجَہ 대조. 임시 시험 자료만 생성한다."""
 from pathlib import Path
 import subprocess
 import sys
@@ -22,14 +22,14 @@ class 네이티브시험(unittest.TestCase):
             راہ_فرست.append(str(راہ))
         حکم = [sys.executable, str(컴파일러), '--target', ہدف, '--entry', '시험.چلاؤ', '-o', str(self.ڈائریکٹری_قدر / 'native')]
         if 내보냄 is not None: حکم += ['--export', 내보냄]
-        결과 = subprocess.run(حکم + راہ_فرست,
+        نَتِیجَہ = subprocess.run(حکم + راہ_فرست,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
         if 성공:
-            self.assertEqual(결과.returncode, 0, 결과.stderr.decode('utf-8'))
+            self.assertEqual(نَتِیجَہ.returncode, 0, نَتِیجَہ.stderr.decode('utf-8'))
         else:
-            self.assertNotEqual(결과.returncode, 0)
-            self.assertIn('تیار_کرو_ماخذ نقص'.encode(), 결과.stderr)
-        return 결과
+            self.assertNotEqual(نَتِیجَہ.returncode, 0)
+            self.assertIn('تیار_کرو_ماخذ نقص'.encode(), نَتِیجَہ.stderr)
+        return نَتِیجَہ
 
     def 실행결과(self):
         return subprocess.run([str(self.ڈائریکٹری_قدر / 'native')], timeout=5).returncode
@@ -89,10 +89,10 @@ class 네이티브시험(unittest.TestCase):
     def test_정적필드와인수순서(self):
         self.자바대조('''public class 시험 {
             static int قدر = 보조.초기값();
-            static int 계산(int 가, int 나, int 다, int 라, int 마) {
+            static int لیکھا(int 가, int 나, int 다, int 라, int 마) {
                 return 가 + 나 * 2 + 다 * 3 + 라 * 4 + 마 * 5;
             }
-            public static int چلاؤ() { return 계산(1, 2, 3, 4, قدر) + 보조.읽기(); }
+            public static int چلاؤ() { return لیکھا(1, 2, 3, 4, قدر) + 보조.읽기(); }
         }''', {'보조': '''public class 보조 {
             static int قدر = 3;
             static int 초기값() { return ++قدر; }
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         선언 = '\n'.join('int قدر{} = {};'.format(اشاریہ, اشاریہ) for اشاریہ in range(270))
         덧셈 = '+'.join('قدر{}'.format(اشاریہ) for اشاریہ in range(270))
         self.자바대조('public class 시험 { public static int چلاؤ() {' + 선언 +
-                    'قدر_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'قدر269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [

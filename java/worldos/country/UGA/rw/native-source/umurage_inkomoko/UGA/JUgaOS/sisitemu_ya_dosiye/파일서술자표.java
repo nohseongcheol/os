@@ -45,10 +45,10 @@ public final class 파일서술자표 {
         if (Ingano < 0 || Ingano > 받을곳.length) {
             return -22;
         }
-        int 남음 = icyinjizwa_agaciro.열린파일.amakurushingiro.length - icyinjizwa_agaciro.열린파일.위치;
+        int 남음 = icyinjizwa_agaciro.열린파일.amakurushingiro.length - icyinjizwa_agaciro.열린파일.umwanya;
         int 읽을크기 = Math.min(Ingano, Math.max(남음, 0));
-        System.arraycopy(icyinjizwa_agaciro.열린파일.amakurushingiro, icyinjizwa_agaciro.열린파일.위치, 받을곳, 0, 읽을크기);
-        icyinjizwa_agaciro.열린파일.위치 += 읽을크기;
+        System.arraycopy(icyinjizwa_agaciro.열린파일.amakurushingiro, icyinjizwa_agaciro.열린파일.umwanya, 받을곳, 0, 읽을크기);
+        icyinjizwa_agaciro.열린파일.umwanya += 읽을크기;
         return 읽을크기;
     }
 
@@ -61,7 +61,7 @@ public final class 파일서술자표 {
         if (기준 == 0) {
             Imbuganyuma_agaciro = 0;
         } else if (기준 == 1) {
-            Imbuganyuma_agaciro = icyinjizwa_agaciro.열린파일.위치;
+            Imbuganyuma_agaciro = icyinjizwa_agaciro.열린파일.umwanya;
         } else if (기준 == 2) {
             Imbuganyuma_agaciro = icyinjizwa_agaciro.열린파일.amakurushingiro.length;
         } else {
@@ -71,7 +71,7 @@ public final class 파일서술자표 {
         if (새위치 < 0) {
             return -22;
         }
-        icyinjizwa_agaciro.열린파일.위치 = 새위치;
+        icyinjizwa_agaciro.열린파일.umwanya = 새위치;
         return 새위치;
     }
 
@@ -160,14 +160,14 @@ public final class 파일서술자표 {
     }
 
     public 파일서술자표 복제() {
-        파일서술자표 결과 = new 파일서술자표(sisitemu_ya_dosiye);
+        파일서술자표 Igisubizo = new 파일서술자표(sisitemu_ya_dosiye);
         for (Map.Entry<Integer, 서술자> icyinjizwa_agaciro : 서술자들.entrySet()) {
             icyinjizwa_agaciro.getValue().열린파일.참조수++;
             서술자 새서술자 = new 서술자(icyinjizwa_agaciro.getValue().열린파일);
             새서술자.실행시닫기 = icyinjizwa_agaciro.getValue().실행시닫기;
-            결과.서술자들.put(icyinjizwa_agaciro.getKey(), 새서술자);
+            Igisubizo.서술자들.put(icyinjizwa_agaciro.getKey(), 새서술자);
         }
-        return 결과;
+        return Igisubizo;
     }
 
     private int irimo_ubusa_umugerekashakiro(int 최소번호) {

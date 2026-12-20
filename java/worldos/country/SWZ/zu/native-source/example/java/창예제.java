@@ -9,7 +9,7 @@ import Isi_Zulu.자체.실행할일;
 import Isi_Zulu.자체.동작받이;
 import Isi_Zulu.자체.동작알림;
 
-/** 자체 커널의 Swing ifasitela: zu 입력 → inkinobho → NGIFUNDE_eb81d7d9 Itekisi vuselela. */
+/** 자체 커널의 Swing ifasitela: zu Umfakela → inkinobho → NGIFUNDE_eb81d7d9 Itekisi vuselela. */
 public class 창예제 implements 실행할일, 동작받이 {
     private ifasitela 인사창;
     private I_SMS_inkundla_indawana igama_inkundla_indawana;
@@ -26,7 +26,7 @@ public class 창예제 implements 실행할일, 동작받이 {
         인사창.hlanganisa_ilungu(인사말);
         인사창.hlanganisa_ilungu(new uphawu("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.khombisa_ifasitela();
-        출력.bhala_umugqa("GUI 예제 Hlela: 창예제");
+        출력.bhala_umugqa("GUI umzekelo Hlela: 창예제");
     }
 
     public void 인사하기() {

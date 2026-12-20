@@ -53,8 +53,8 @@ public class Main extends Base implements Number {
         output = self.package([classes])
         moved = self.root / '다른 장소'
         output.parent.rename(moved)
-        actual = self.run_command([moved / output.name, '인수 $() `그대로`'])
-        self.assertEqual(actual.strip(), '한글😀:42.5:인수 $() `그대로`')
+        actual = self.run_command([moved / output.name, 'oberadow $() `그대로`'])
+        self.assertEqual(actual.strip(), '한글😀:42.5:oberadow $() `그대로`')
         metadata = json.loads((moved / (output.name + '.app') / 'jkoros-application.json').read_text())
         self.assertTrue(metadata['runtime_jvm'])
         self.assertFalse(metadata['bytecode_aot'])

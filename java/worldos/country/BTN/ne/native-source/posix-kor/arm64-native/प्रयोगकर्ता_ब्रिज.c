@@ -5,31 +5,31 @@
 static int त्रुटिकोड;
 int *pk_errno_location(void) { return &त्रुटिकोड; }
 static intptr_t 결과검사(intptr_t मापन) { if (मापन < 0) { त्रुटिकोड = -मापन; return -1; } return मापन; }
-int pk_open(const char *path, int flags, ...) { return 결과검사(사용자호출(3, (uintptr_t)path, flags, 0, 0, 0, 0)); }
-입출력결과형 pk_read(int fd, void *p, size_t n) { return 결과검사(사용자호출(2, fd, (uintptr_t)p, n, 0, 0, 0)); }
-입출력결과형 pk_write(int fd, const void *p, size_t n) { return 결과검사(사용자호출(1, fd, (uintptr_t)p, n, 0, 0, 0)); }
+int pk_open(const char *मार्ग, int सिर्जना_सेटिङहरू, ...) { return 결과검사(사용자호출(3, (uintptr_t)मार्ग, सिर्जना_सेटिङहरू, 0, 0, 0, 0)); }
+입출력결과형 pk_read(int fd, void *लगत_राख्नुहोस्, size_t n) { return 결과검사(사용자호출(2, fd, (uintptr_t)लगत_राख्नुहोस्, n, 0, 0, 0)); }
+입출력결과형 pk_write(int fd, const void *लगत_राख्नुहोस्, size_t n) { return 결과검사(사용자호출(1, fd, (uintptr_t)लगत_राख्नुहोस्, n, 0, 0, 0)); }
 int pk_close(int fd) { return 결과검사(사용자호출(4, fd, 0, 0, 0, 0, 0)); }
-फाइल_अफसेट_प्रकार pk_lseek(int fd, फाइल_अफसेट_प्रकार offset, int origin) { return 결과검사(사용자호출(5, fd, offset, origin, 0, 0, 0)); }
-int pk_unlink(const char *path) { return 결과검사(사용자호출(11, (uintptr_t)path, 0, 0, 0, 0, 0)); }
-int pk_ftruncate(int fd, फाइल_अफसेट_प्रकार size) { return 결과검사(사용자호출(10, fd, size, 0, 0, 0, 0)); }
+फाइल_अफसेट_प्रकार pk_lseek(int fd, फाइल_अफसेट_प्रकार अफसेट_मान, int origin) { return 결과검사(사용자호출(5, fd, अफसेट_मान, origin, 0, 0, 0)); }
+int pk_unlink(const char *मार्ग) { return 결과검사(사용자호출(11, (uintptr_t)मार्ग, 0, 0, 0, 0, 0)); }
+int pk_ftruncate(int fd, फाइल_अफसेट_प्रकार आकार) { return 결과검사(사용자호출(10, fd, आकार, 0, 0, 0, 0)); }
 int pk_fsync(int fd) { return 결과검사(사용자호출(12, fd, 0, 0, 0, 0, 0)); }
 int pk_size(int fd) { return 결과검사(사용자호출(9, fd, 0, 0, 0, 0, 0)); }
-int pk_socket(int domain, int type, int protocol) { return 결과검사(사용자호출(32, domain, type, protocol, 0, 0, 0)); }
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return 결과검사(사용자호출(33, fd, (uintptr_t)address, length, 0, 0, 0));
+int pk_socket(int ठेगाना_परिवार, int type, int ट्रान्सफर_प्रोटोकल) { return 결과검사(사용자호출(32, ठेगाना_परिवार, type, ट्रान्सफर_प्रोटोकल, 0, 0, 0)); }
+int pk_bind(int fd, const struct pk_sockaddr *ठेगाना, pk_socklen_t लम्बाइ_मान) {
+    return 결과검사(사용자호출(33, fd, (uintptr_t)ठेगाना, लम्बाइ_मान, 0, 0, 0));
 }
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return 결과검사(사용자호출(34, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, length));
+intptr_t pk_sendto(int fd, const void *लगत, size_t count, int सेटिङ, const struct pk_sockaddr *ठेगाना, pk_socklen_t लम्बाइ_मान) {
+    return 결과검사(사용자호출(34, fd, (uintptr_t)लगत, count, सेटिङ, (uintptr_t)ठेगाना, लम्बाइ_मान));
 }
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return 결과검사(사용자호출(35, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, (uintptr_t)length));
+intptr_t pk_recvfrom(int fd, void *लगत, size_t count, int सेटिङ, struct pk_sockaddr *ठेगाना, pk_socklen_t *लम्बाइ_मान) {
+    return 결과검사(사용자호출(35, fd, (uintptr_t)लगत, count, सेटिङ, (uintptr_t)ठेगाना, (uintptr_t)लम्बाइ_मान));
 }
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return 결과검사(사용자호출(36, fd, (uintptr_t)address, (uintptr_t)length, 0, 0, 0));
+int pk_getsockname(int fd, struct pk_sockaddr *ठेगाना, pk_socklen_t *लम्बाइ_मान) {
+    return 결과검사(사용자호출(36, fd, (uintptr_t)ठेगाना, (uintptr_t)लम्बाइ_मान, 0, 0, 0));
 }
-int pk_connect(int fd,const struct pk_sockaddr *address,pk_socklen_t length){return 결과검사(사용자호출(37,fd,(uintptr_t)address,length,0,0,0));}
+int pk_connect(int fd,const struct pk_sockaddr *ठेगाना,pk_socklen_t लम्बाइ_मान){return 결과검사(사용자호출(37,fd,(uintptr_t)ठेगाना,लम्बाइ_मान,0,0,0));}
 int pk_listen(int fd,int backlog){return 결과검사(사용자호출(38,fd,backlog,0,0,0,0));}
-int pk_accept(int fd,struct pk_sockaddr *address,pk_socklen_t *length){return 결과검사(사용자호출(39,fd,(uintptr_t)address,(uintptr_t)length,0,0,0));}
+int pk_accept(int fd,struct pk_sockaddr *ठेगाना,pk_socklen_t *लम्बाइ_मान){return 결과검사(사용자호출(39,fd,(uintptr_t)ठेगाना,(uintptr_t)लम्बाइ_मान,0,0,0));}
 
 /* नेपाली 공개 함수의 वास्तविक_लगत EL0 구현. 구조체는 SVC에서 उद्धरण_मान_37b3d3b1·검증한다. */
 int 통신종단점만들기(int ठेगाना_परिवार,int 통신방식,int ट्रान्सफर_प्रोटोकल) {

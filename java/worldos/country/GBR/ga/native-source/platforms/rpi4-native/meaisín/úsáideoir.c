@@ -36,7 +36,7 @@ extern int úsáideoir_iontráil(uintptr_t iontráil_pointe, uintptr_t Cruach_St
 extern void úsáideoir_return(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t fréamh_ADDRESS[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t lár[4][512] __attribute__((aligned(4096)));
 static uint64_t leathanach_Liosta[úsáideoir_leathanach_COUNT] __attribute__((aligned(4096)));
 static uint8_t ceadanna_rochtana_Liosta[úsáideoir_leathanach_COUNT];
 static int gníomhach, comhad_Liosta[16], 리눅스규약;
@@ -101,22 +101,22 @@ static void stop_TIMEOUT(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void Start_TIMEOUT(void) {
-    uint64_t 간격 = FREQUENCY * 2, cas_air = 1;
-    마감시각 = Clog_VALUE() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(cas_air) : "memory");
+    uint64_t Spásáil = FREQUENCY * 2, cas_air = 1;
+    마감시각 = Clog_VALUE() + Spásáil;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(Spásáil), "r"(cas_air) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned sonraí_bac = 0; sonraí_bac < 4; sonraí_bac++) {
-        fréamh_ADDRESS[sonraí_bac] = (uintptr_t)가운데[sonraí_bac] | 3;
+        fréamh_ADDRESS[sonraí_bac] = (uintptr_t)lár[sonraí_bac] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t ADDRESS = ((uintptr_t)sonraí_bac << 30) | ((uintptr_t)순번 << 21);
-            가운데[sonraí_bac][순번] = ADDRESS | 1 | 접근표시 | 사용자실행금지;
-            if (ADDRESS >= 0xfc000000ul) 가운데[sonraí_bac][순번] |= 권한실행금지; // Device-nGnRnE
-            else 가운데[sonraí_bac][순번] |= 보통기억; // Normal, non-cacheable
+            lár[sonraí_bac][순번] = ADDRESS | 1 | 접근표시 | 사용자실행금지;
+            if (ADDRESS >= 0xfc000000ul) lár[sonraí_bac][순번] |= 권한실행금지; // Device-nGnRnE
+            else lár[sonraí_bac][순번] |= 보통기억; // Normal, non-cacheable
         }
     }
     for (unsigned SECOND_VALUE = 0; SECOND_VALUE < úsáideoir_leathanach_COUNT / 512; SECOND_VALUE++)
-        가운데[0][(úsáideoir_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(leathanach_Liosta + SECOND_VALUE * 512) | 3;
+        lár[0][(úsáideoir_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(leathanach_Liosta + SECOND_VALUE * 512) | 3;
     for (unsigned 순번 = 0; 순번 < úsáideoir_leathanach_COUNT; 순번++) leathanach_Liosta[순번] = (úsáideoir_BASE + 순번 * méid_leathanaigh) | eithne_leathanach;
     uint64_t Cuimhne_tréith_cláraigh = 0x4400, ADDRESS_Aistriúchán_rialú = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -363,7 +363,7 @@ static intptr_t 자체체계호출(úsáideoir_fráma *comhad_iontráil) {
         tomhas=(int32_t)보드글자읽기();
         if(tomhas==-4096)return tomhas;
         Start_TIMEOUT();return tomhas<0?-11:tomhas;
-    case 17: { // 유한한 협력 대기: 통신 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
+    case 17: { // 유한한 협력 대기: cumarsáid 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
         if (첫째값 > 100) return -22;
         uint64_t cuir_deireadh_le_TIME = Clog_VALUE() + FREQUENCY * 첫째값 / 1000;
         do { 통신망살피기(); 파일전송살피기(); __asm__ volatile("yield"); } while (Clog_VALUE() < cuir_deireadh_le_TIME);
@@ -384,7 +384,7 @@ static intptr_t 자체체계호출(úsáideoir_fráma *comhad_iontráil) {
     case 21:
         if(pointe_cóid>127)return -22;if(!사용자범위(SECOND_VALUE,pointe_cóid*sizeof(uint32_t),0))return -14;
         return 화면글(úinéir_oibiacht,첫째값,(const uint32_t *)SECOND_VALUE,pointe_cóid);
-    case 22: // 화면 Méid iarratas_VALUE: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // scáileán Méid iarratas_VALUE: 0=leithead, 1=airde. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(úsáideoir_fráma *comhad_iontráil) {
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(úsáideoir_fráma *comhad_iontráil) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(comhad_iontráil) : 자체체계호출(comhad_iontráil);
 }
 static void return_eithne(úsáideoir_fráma *comhad_iontráil, int tomhas) {
@@ -581,3 +581,14 @@ uintptr_t clár_úsáideoir_bailíochtaigh(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].sonraí, 잘못된실행항목들[순번].Méid) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(clár_rialtán_úsáideora) board_user_control __attribute__((alias("clár_rialtán_úsáideora")));
+extern __typeof__(clár_úsáideoir_bailíochtaigh) board_user_validate __attribute__((alias("clár_úsáideoir_bailíochtaigh")));
+extern __typeof__(clár_úsáideoir_comhad) board_user_file __attribute__((alias("clár_úsáideoir_comhad")));
+extern __typeof__(clár_úsáideoir_rith) board_user_run __attribute__((alias("clár_úsáideoir_rith")));
+extern __typeof__(úsáideoir_eisceacht) user_exception __attribute__((alias("úsáideoir_eisceacht")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

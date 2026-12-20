@@ -38,5 +38,338 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "Era",
+      "도구": "Special_function",
+      "취소": "Kiansl",
+      "가운데": "miggle",
+      "색": "kola",
+      "암호": "Paaswod",
+      "언어": "langwij",
+      "오른쪽": "raɩt",
+      "왼쪽": "lɛf",
+      "정수": "intiga",
+      "초": "sekan",
+      "기계": "mashiin",
+      "까닭": "kaaz",
+      "넷째": "fuot",
+      "다섯째": "fif",
+      "둘": "tuu",
+      "셋째": "tod",
+      "소유자": "uona",
+      "이름": "niem",
+      "정보": "infamieshan",
+      "정의": "definishan",
+      "첫째": "fos",
+      "하나": "wan",
+      "test_언어": "test_langwij",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "miggle",
+      "wikt/middle",
+      {
+        "entry_language": "Jamaican Creole",
+        "form": "middle",
+        "language": "en",
+        "relation": "derived"
+      }
+    ],
+    "기계": [
+      "mashiin",
+      "wikt-native/Jamaican Creole",
+      {
+        "entry_language": "Jamaican Creole",
+        "form": "machine",
+        "language": "en",
+        "relation": "inherited"
+      }
+    ],
+    "까닭": [
+      "kaaz",
+      "wikt-native/Jamaican Creole",
+      {
+        "entry_language": "Jamaican Creole",
+        "form": "cause",
+        "language": "en",
+        "relation": "derived"
+      }
+    ],
+    "넷째": [
+      "fuot",
+      "wikt-native/Jamaican Creole",
+      {
+        "entry_language": "Jamaican Creole",
+        "form": "fourth",
+        "language": "en",
+        "relation": "inherited"
+      }
+    ],
+    "다섯째": [
+      "fif",
+      "wikt-native/Jamaican Creole",
+      {
+        "entry_language": "Jamaican Creole",
+        "form": "fifth",
+        "language": "en",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "Special function",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "tuu",
+      "wikt-native/Jamaican Creole",
+      {
+        "entry_language": "Jamaican Creole",
+        "form": "two",
+        "language": "en",
+        "relation": "inherited"
+      }
+    ],
+    "색": [
+      "kola",
+      "wd/Q1075"
+    ],
+    "셋째": [
+      "tod",
+      "wikt-native/Jamaican Creole",
+      {
+        "entry_language": "Jamaican Creole",
+        "form": "third",
+        "language": "en",
+        "relation": "inherited"
+      }
+    ],
+    "소유자": [
+      "uona",
+      "wikt-native/Jamaican Creole",
+      {
+        "entry_language": "Jamaican Creole",
+        "form": "owner",
+        "language": "en",
+        "relation": "inherited"
+      }
+    ],
+    "암호": [
+      "Paaswod",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "langwij",
+      "wd/Q34770"
+    ],
+    "오른쪽": [
+      "raɩt",
+      "panlex/207/jam-000/199"
+    ],
+    "왼쪽": [
+      "lɛf",
+      "panlex/207/jam-000/200"
+    ],
+    "이름": [
+      "niem",
+      "wikt-native/Jamaican Creole",
+      {
+        "entry_language": "Jamaican Creole",
+        "form": "name",
+        "language": "en",
+        "relation": "derived"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정보": [
+      "infamieshan",
+      "wikt-native/Jamaican Creole",
+      {
+        "entry_language": "Jamaican Creole",
+        "form": "information",
+        "language": "en",
+        "relation": "derived"
+      }
+    ],
+    "정수": [
+      "intiga",
+      "wd/Q12503"
+    ],
+    "정의": [
+      "definishan",
+      "wikt-native/Jamaican Creole",
+      {
+        "entry_language": "Jamaican Creole",
+        "form": "definition",
+        "language": "en",
+        "relation": "inherited"
+      }
+    ],
+    "첫째": [
+      "fos",
+      "wikt-native/Jamaican Creole",
+      {
+        "entry_language": "Jamaican Creole",
+        "form": "first",
+        "language": "en",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "sekan",
+      "wd/Q11574",
+      {
+        "entry_language_code": "jam",
+        "form": "second",
+        "language": "en",
+        "relation": "inherited"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "wan",
+      "wikt-native/Jamaican Creole",
+      {
+        "entry_language": "Jamaican Creole",
+        "form": "one",
+        "language": "en",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Jamaican Creole/mashiin": {
+      "url": "https://en.wiktionary.org/wiki/mashiin#Jamaican_Creole",
+      "language": "jam"
+    },
+    "wikt-native/Jamaican Creole/kaaz": {
+      "url": "https://en.wiktionary.org/wiki/kaaz#Jamaican_Creole",
+      "language": "jam"
+    },
+    "wikt-native/Jamaican Creole/fuot": {
+      "url": "https://en.wiktionary.org/wiki/fuot#Jamaican_Creole",
+      "language": "jam"
+    },
+    "wikt-native/Jamaican Creole/fif": {
+      "url": "https://en.wiktionary.org/wiki/fif#Jamaican_Creole",
+      "language": "jam"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Jamaican Creole/tuu": {
+      "url": "https://en.wiktionary.org/wiki/tuu#Jamaican_Creole",
+      "language": "jam"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt-native/Jamaican Creole/tod": {
+      "url": "https://en.wiktionary.org/wiki/tod#Jamaican_Creole",
+      "language": "jam"
+    },
+    "wikt-native/Jamaican Creole/uona": {
+      "url": "https://en.wiktionary.org/wiki/uona#Jamaican_Creole",
+      "language": "jam"
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt-native/Jamaican Creole/niem": {
+      "url": "https://en.wiktionary.org/wiki/niem#Jamaican_Creole",
+      "language": "jam"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Jamaican Creole/infamieshan": {
+      "url": "https://en.wiktionary.org/wiki/infamieshan#Jamaican_Creole",
+      "language": "jam"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "wikt-native/Jamaican Creole/definishan": {
+      "url": "https://en.wiktionary.org/wiki/definishan#Jamaican_Creole",
+      "language": "jam"
+    },
+    "wikt-native/Jamaican Creole/fos": {
+      "url": "https://en.wiktionary.org/wiki/fos#Jamaican_Creole",
+      "language": "jam"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt-native/Jamaican Creole/wan": {
+      "url": "https://en.wiktionary.org/wiki/wan#Jamaican_Creole",
+      "language": "jam"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_langwij",
+      "subject_role": "언어",
+      "attestation": [
+        "langwij",
+        "wd/Q34770"
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        }
+      }
+    }
   }
 }

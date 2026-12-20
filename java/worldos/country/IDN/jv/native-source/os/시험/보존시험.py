@@ -9,11 +9,11 @@ import tempfile
 from 사용자통신시험 import 가상기계
 
 위치 = Path(__file__).resolve().parents[1]
-명세 = importlib.util.spec_from_file_location('매체도구', 위치 / '도구/저장매체만들기.py')
+명세 = importlib.util.spec_from_file_location('매체도구', 위치 / 'Piranti/저장매체만들기.py')
 매체도구 = importlib.util.module_from_spec(명세)
 명세.loader.exec_module(매체도구)
 
-def 편집(기계, 내용):
+def Sunting(기계, 내용):
     시작 = len(기계.기록)
     기계.직렬.sendall(('edit note.txt\n' + 내용 + '\n.save\n').encode())
     return 기계.기다림('jkoros> ', 시작)
@@ -26,11 +26,11 @@ def 실행():
         기계 = 가상기계(위치 / 'build/kernel.elf', 저장매체=매체)
         try:
             기계.명령('run posixstore', ['POSIX FSYNC PASS', 'Exit: 0'])
-            편집(기계, 'generation-one')
+            Sunting(기계, 'generation-one')
             기계.명령('sync', ['Sync: 0'])
-            편집(기계, 'generation-two')
+            Sunting(기계, 'generation-two')
             기계.명령('sync', ['Sync: 0'])
-            편집(기계, 'unsynced-three')
+            Sunting(기계, 'unsynced-three')
             결과['save'] = 기계.기록.decode('utf-8', 'replace')
         finally:
             기계.Nutup()
@@ -65,7 +65,7 @@ def 실행():
         assert hashlib.sha256(다른매체.read_bytes()).hexdigest() == 이전
         결과['foreign_disk_unchanged'] = True
     (위치 / 'build/보존시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
-    print('PASS: POSIX fsync/IDE 저장/ISO 재부팅/검사합 복구/다른 매체 비변경', flush=True)
+    print('PASS: POSIX fsync/IDE Simpen/ISO 재부팅/검사합 복구/다른 매체 비변경', flush=True)
 
 if __name__ == '__main__':
     실행()

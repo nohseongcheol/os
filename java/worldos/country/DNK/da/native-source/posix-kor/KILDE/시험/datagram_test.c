@@ -21,11 +21,11 @@ int main(int 인수개수, char **argument_Liste) {
     bekræfte(BIND_mail(slutpunkt_VÆRDI, (struct sockaddr *)&lokal_Omfang, sizeof lokal_Omfang) == 0);
     bekræfte(통신주소읽기(slutpunkt_VÆRDI, (struct sockaddr *)&lokal_Omfang, &varighed_VÆRDI) == 0 && ntohs(lokal_Omfang.sin_port) >= 49152);
     bekræfte(BIND_mail(slutpunkt_VÆRDI, (struct sockaddr *)&lokal_Omfang, sizeof lokal_Omfang) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    bekræfte(bind(둘째, (struct sockaddr *)&lokal_Omfang, sizeof lokal_Omfang) == -1 && errno == EADDRINUSE);
-    bekræfte(close(둘째) == 0);
-    둘째 = dup(slutpunkt_VÆRDI);
-    bekræfte(close(slutpunkt_VÆRDI) == 0); slutpunkt_VÆRDI = 둘째;
+    int anden = socket(AF_INET, SOCK_DGRAM, 0);
+    bekræfte(bind(anden, (struct sockaddr *)&lokal_Omfang, sizeof lokal_Omfang) == -1 && errno == EADDRINUSE);
+    bekræfte(close(anden) == 0);
+    anden = dup(slutpunkt_VÆRDI);
+    bekræfte(close(slutpunkt_VÆRDI) == 0); slutpunkt_VÆRDI = anden;
     peer_VÆRDI.sin_family = AF_INET; peer_VÆRDI.sin_port = 망차례짧은수(portnummer);
     bekræfte(opdele_tekst_netværks_id(AF_INET, "10.0.2.2", &peer_VÆRDI.sin_addr) == 1);
     struct timeval vent_VÆRDI = {0, 200000};

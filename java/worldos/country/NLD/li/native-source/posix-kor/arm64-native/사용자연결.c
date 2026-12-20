@@ -4,25 +4,25 @@
 #include "통신규약.h"
 static int 오류값;
 int *pk_errno_location(void) { return &오류값; }
-static intptr_t 결과검사(intptr_t 결과) { if (결과 < 0) { 오류값 = -결과; return -1; } return 결과; }
-int pk_open(const char *path, int flags, ...) { return 결과검사(사용자호출(3, (uintptr_t)path, flags, 0, 0, 0, 0)); }
+static intptr_t 결과검사(intptr_t autkoms) { if (autkoms < 0) { 오류값 = -autkoms; return -1; } return autkoms; }
+int pk_open(const char *Paad, int flags, ...) { return 결과검사(사용자호출(3, (uintptr_t)Paad, flags, 0, 0, 0, 0)); }
 입출력결과형 pk_read(int fd, void *p, size_t n) { return 결과검사(사용자호출(2, fd, (uintptr_t)p, n, 0, 0, 0)); }
 입출력결과형 pk_write(int fd, const void *p, size_t n) { return 결과검사(사용자호출(1, fd, (uintptr_t)p, n, 0, 0, 0)); }
 int pk_close(int fd) { return 결과검사(사용자호출(4, fd, 0, 0, 0, 0, 0)); }
 파일위치형 pk_lseek(int fd, 파일위치형 offset, int origin) { return 결과검사(사용자호출(5, fd, offset, origin, 0, 0, 0)); }
-int pk_unlink(const char *path) { return 결과검사(사용자호출(11, (uintptr_t)path, 0, 0, 0, 0, 0)); }
-int pk_ftruncate(int fd, 파일위치형 size) { return 결과검사(사용자호출(10, fd, size, 0, 0, 0, 0)); }
+int pk_unlink(const char *Paad) { return 결과검사(사용자호출(11, (uintptr_t)Paad, 0, 0, 0, 0, 0)); }
+int pk_ftruncate(int fd, 파일위치형 Gruutde) { return 결과검사(사용자호출(10, fd, Gruutde, 0, 0, 0, 0)); }
 int pk_fsync(int fd) { return 결과검사(사용자호출(12, fd, 0, 0, 0, 0, 0)); }
 int pk_size(int fd) { return 결과검사(사용자호출(9, fd, 0, 0, 0, 0, 0)); }
 int pk_socket(int domain, int type, int protocol) { return 결과검사(사용자호출(32, domain, type, protocol, 0, 0, 0)); }
 int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length) {
     return 결과검사(사용자호출(33, fd, (uintptr_t)address, length, 0, 0, 0));
 }
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return 결과검사(사용자호출(34, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, length));
+intptr_t pk_sendto(int fd, const void *buffer, size_t count, int Insjtèllinge, const struct pk_sockaddr *address, pk_socklen_t length) {
+    return 결과검사(사용자호출(34, fd, (uintptr_t)buffer, count, Insjtèllinge, (uintptr_t)address, length));
 }
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return 결과검사(사용자호출(35, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, (uintptr_t)length));
+intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int Insjtèllinge, struct pk_sockaddr *address, pk_socklen_t *length) {
+    return 결과검사(사용자호출(35, fd, (uintptr_t)buffer, count, Insjtèllinge, (uintptr_t)address, (uintptr_t)length));
 }
 int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length) {
     return 결과검사(사용자호출(36, fd, (uintptr_t)address, (uintptr_t)length, 0, 0, 0));
@@ -62,7 +62,7 @@ int 파일열기(const char *Paad,int 방식,...) { return 결과검사(사용�
 입출력결과형 파일자료읽기(int Besjtandj,void *자료,size_t 개수) { return 결과검사(사용자호출(2,Besjtandj,(uintptr_t)자료,개수,0,0,0)); }
 입출력결과형 파일자료쓰기(int Besjtandj,const void *자료,size_t 개수) { return 결과검사(사용자호출(1,Besjtandj,(uintptr_t)자료,개수,0,0,0)); }
 int 파일닫기(int Besjtandj) { return 결과검사(사용자호출(4,Besjtandj,0,0,0,0,0)); }
-파일위치형 파일위치옮기기(int Besjtandj,파일위치형 거리,int 기준) { return 결과검사(사용자호출(5,Besjtandj,거리,기준,0,0,0)); }
+파일위치형 파일위치옮기기(int Besjtandj,파일위치형 aafstandj,int 기준) { return 결과검사(사용자호출(5,Besjtandj,aafstandj,기준,0,0,0)); }
 int 파일이름지우기(const char *Paad) { return 결과검사(사용자호출(11,(uintptr_t)Paad,0,0,0,0,0)); }
 int 파일길이정하기(int Besjtandj,파일위치형 Gruutde) { return 결과검사(사용자호출(10,Besjtandj,Gruutde,0,0,0,0)); }
 int 파일저장확정(int Besjtandj) { return 결과검사(사용자호출(12,Besjtandj,0,0,0,0,0)); }

@@ -36,8 +36,8 @@ def Изврши_наредба():
             машина.Затвори()
         машина = виртуелен_машина(Позиција / 'build/kernel.iso', 'iso', 저장매체=매체)
         try:
-            출력 = машина.Команда('cat note.txt', ['generation-two'])
-            assert 'unsynced-three' not in 출력
+            излезен_податок = машина.Команда('cat note.txt', ['generation-two'])
+            assert 'unsynced-three' not in излезен_податок
             машина.Команда('cat stored.txt', ['saved-from-C'])
             мерка['restore'] = машина.LOG_ред.decode('utf-8', 'replace')
         finally:

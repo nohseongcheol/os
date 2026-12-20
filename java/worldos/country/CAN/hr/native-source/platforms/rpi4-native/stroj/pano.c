@@ -16,8 +16,18 @@ static volatile uint32_t poštanski_sandučić_podaci[64] __attribute__((aligned
 static unsigned 화면준비됨;
 static uint32_t 팔기억킬로바이트;
 
-void *memset(void *podaci_položaj, int kodna_točka, size_t artikl_COUNT) { unsigned char *Dalje_pomak = podaci_položaj; while (artikl_COUNT--) *Dalje_pomak++ = kodna_točka; return podaci_položaj; }
-void *memcpy(void *odredište_podaci, const void *niz_podaci, size_t artikl_COUNT) { unsigned char *첫째값 = odredište_podaci; const unsigned char *SECOND_VALUE = niz_podaci; while (artikl_COUNT--) *첫째값++ = *SECOND_VALUE++; return odredište_podaci; }
+void *ispuniBajtoveMemorije(void *odredišnaAdresa, int vrijednostIspune, size_t brojBajtova) {
+    for (size_t indeksBajta = 0; indeksBajta < brojBajtova; ++indeksBajta) {
+        ((unsigned char *)odredišnaAdresa)[indeksBajta] = (unsigned char)vrijednostIspune;
+    }
+    return odredišnaAdresa;
+}
+void *kopirajBajtoveMemorije(void *odredišnaAdresa, const void *izvorišnaAdresa, size_t brojBajtova) {
+    for (size_t indeksBajta = 0; indeksBajta < brojBajtova; ++indeksBajta) {
+        ((unsigned char *)odredišnaAdresa)[indeksBajta] = ((const unsigned char *)izvorišnaAdresa)[indeksBajta];
+    }
+    return odredišnaAdresa;
+}
 
 static int poštanski_sandučić(void) {
     uint32_t zahtjev = (uint32_t)(uintptr_t)poštanski_sandučić_podaci | 8;
@@ -66,7 +76,7 @@ stroj_Word 보드원시글자읽기(void) {
     return VALUE & 255;
 }
 stroj_Word 보드글자읽기(void) {
-    network_poll();
+    통신망살피기();
     static unsigned 꾸러미안쪽,사용량; static unsigned char paket_podaci[6];
     if(Terminal_na_čekanju())return (uint32_t)-4096;
     if(Tokovi){int32_t kodna_točka=자바셸입력();if(kodna_točka!=-3)return (uint32_t)kodna_točka;}
@@ -88,8 +98,8 @@ stroj_Word pano_Stani(stroj_Word Stanje_VALUE) {
     직렬글출력("\r\nHALTED "); 직렬열여섯진출력(Stanje_VALUE); 직렬글출력("\r\n");
     for (;;) __asm__ volatile("wfe");
 }
-void 커널중단(const char *까닭) __attribute__((noreturn));
-void 커널중단(const char *까닭) { 직렬글출력("\r\nPANIC: "); 직렬글출력(까닭); pano_Stani(1); __builtin_unreachable(); }
+void 커널중단(const char *razlog) __attribute__((noreturn));
+void 커널중단(const char *razlog) { 직렬글출력("\r\nPANIC: "); 직렬글출력(razlog); pano_Stani(1); __builtin_unreachable(); }
 void pano_iznimka(stroj_Word iznimka_Stanje, stroj_Word naredba_položaj, stroj_Word nevaljan_adresa) {
     직렬글출력("\r\nEXCEPTION ESR="); 직렬열여섯진출력(iznimka_Stanje);
     직렬글출력(" PC="); 직렬열여섯진출력(naredba_položaj); 직렬글출력(" FAR="); 직렬열여섯진출력(nevaljan_adresa);
@@ -118,11 +128,11 @@ void 보드준비(void) {
     poštanski_sandučić_podaci[0] = 36; poštanski_sandučić_podaci[1] = 0; poštanski_sandučić_podaci[2] = 0x38002; poštanski_sandučić_podaci[3] = 12;
     poštanski_sandučić_podaci[4] = 0; poštanski_sandučić_podaci[5] = 2; poštanski_sandučić_podaci[6] = 48000000; poštanski_sandučić_podaci[7] = 0; poštanski_sandučić_podaci[8] = 0;
     int 시계정상 = poštanski_sandučić();
-    uint32_t 속도 = 시계정상 && poštanski_sandučić_podaci[6] >= 1843200 ? poštanski_sandučić_podaci[6] : 48000000;
+    uint32_t brzina = 시계정상 && poštanski_sandučić_podaci[6] >= 1843200 ? poštanski_sandučić_podaci[6] : 48000000;
     poštanski_sandučić_podaci[0]=32; poštanski_sandučić_podaci[1]=0; poštanski_sandučić_podaci[2]=0x10005; poštanski_sandučić_podaci[3]=8; poštanski_sandučić_podaci[4]=0;
     poštanski_sandučić_podaci[5]=poštanski_sandučić_podaci[6]=poštanski_sandučić_podaci[7]=0;
     if (poštanski_sandučić() && poštanski_sandučić_podaci[4]==0x80000008u) 팔기억킬로바이트=poštanski_sandučić_podaci[6]/1024;
-    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)속도 * 4 + 57600) / 115200);
+    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)brzina * 4 + 57600) / 115200);
     stroj_registar(직렬장치 + 0x44) = 0x7ff;
     stroj_registar(직렬장치 + 0x24) = 육십사배나눔수 / 64;
     stroj_registar(직렬장치 + 0x28) = 육십사배나눔수 % 64;
@@ -132,15 +142,15 @@ void 보드준비(void) {
     기억장벽();
     직렬글출력("JKOROS AARCH64 BARE METAL\r\n");
     사용자체계준비();
-    network_init();
+    Pripremi_mreža();
 }
-stroj_Word pano_FTP(stroj_Word Aktivnost) { return (uint32_t)ftp_control((int)Aktivnost); }
+stroj_Word pano_FTP(stroj_Word Aktivnost) { return (uint32_t)prijenos_datoteka_kontrola((int)Aktivnost); }
 stroj_Word pano_mreža_stanje(stroj_Word unos_VALUE, stroj_Word INDEX) { return 망상태읽기(unos_VALUE, INDEX); }
 stroj_Word pano_mreža_Postavke(stroj_Word Aktivnost, stroj_Word adresa, stroj_Word maska_VALUE, stroj_Word pristupnik_VALUE) { return (uint32_t)망설정하기(Aktivnost, adresa, maska_VALUE, pristupnik_VALUE); }
 stroj_Word pano_slati_odgovor(stroj_Word adresa, stroj_Word narudžba_VALUE) { return (uint32_t)응답시험시작(adresa, narudžba_VALUE); }
 stroj_Word 보드응답읽기(stroj_Word unos_VALUE) { return (uint32_t)응답시험읽기(unos_VALUE); }
 stroj_Word 보드전원끄기(void) {
-    ftp_control(0);
+    prijenos_datoteka_kontrola(0);
     for (unsigned INDEX=0; INDEX<32; INDEX++) Zatvori_mreža(INDEX);
     for (unsigned INDEX=0; INDEX<4; INDEX++) pano_korisnička_kontrola(32+INDEX);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -177,7 +187,7 @@ stroj_Word 보드화면기억공간(void) {
         0
     };
     for (size_t 순번 = 0; 순번 < sizeof(zahtjev)/4; 순번++) poštanski_sandučić_podaci[순번] = zahtjev[순번];
-    // 위 메시지의 stvaran_podaci 길이를 uporaba_VALUE: 태그 dodati_unos 시 길이 불일치를 방지한다.
+    // Vrh 메시지의 stvaran_podaci 길이를 uporaba_VALUE: 태그 dodati_unos 시 duljina 불일치를 방지한다.
     poštanski_sandučić_podaci[0] = sizeof(zahtjev);
     if (!poštanski_sandučić()) return 0;
     const unsigned 응답들[] = {4, 9, 14, 18, 22, 27, 32};
@@ -207,7 +217,7 @@ static int redovno_obaveza;
 extern void promjena_konteksta(작업문맥 *, 작업문맥 *);
 extern void 자바작업(int32_t);
 stroj_Word pano_YIELD(void) {
-    network_poll();
+    통신망살피기();
     int 이전 = redovno_obaveza, Dalje_artikl = (이전 + 1) % 3;
     while (Dalje_artikl != 이전 && !odjel_informacijske_tehnologije_Trčim[Dalje_artikl]) Dalje_artikl = (Dalje_artikl + 1) % 3;
     if (Dalje_artikl != 이전) {
@@ -227,7 +237,7 @@ static void obaveza_pokretanje(void) {
 }
 stroj_Word pano_obaveza_Create(stroj_Word identifikator_VALUE) {
     if (identifikator_VALUE < 1 || identifikator_VALUE > 2 || odjel_informacijske_tehnologije_Trčim[identifikator_VALUE]) return (uint32_t)-1;
-    memset(&작업문맥들[identifikator_VALUE], 0, sizeof(작업문맥));
+    ispuniBajtoveMemorije(&작업문맥들[identifikator_VALUE], 0, sizeof(작업문맥));
     *(uint64_t *)쌓임공간들[identifikator_VALUE - 1] = 0x6b6f726f7373746bull;
     작업문맥들[identifikator_VALUE].저장값[11] = (uintptr_t)obaveza_pokretanje;
     작업문맥들[identifikator_VALUE].저장값[12] = (uintptr_t)(쌓임공간들[identifikator_VALUE - 1] + sizeof(쌓임공간들[0]));
@@ -248,3 +258,22 @@ stroj_Word pano_upit_sustav(stroj_Word unos_VALUE, stroj_Word INDEX) {
     return 0;
 }
 int *pk_errno_location(void) { static int 오류들[3]; return &오류들[redovno_obaveza]; }
+
+extern __typeof__(pano_FTP) board_ftp __attribute__((alias("pano_FTP")));
+extern __typeof__(pano_Stani) board_stop __attribute__((alias("pano_Stani")));
+extern __typeof__(pano_Tokovi) board_streams __attribute__((alias("pano_Tokovi")));
+extern __typeof__(pano_YIELD) board_yield __attribute__((alias("pano_YIELD")));
+extern __typeof__(pano_iznimka) board_exception __attribute__((alias("pano_iznimka")));
+extern __typeof__(pano_kanal) board_channel __attribute__((alias("pano_kanal")));
+extern __typeof__(pano_obaveza_Create) board_task_create __attribute__((alias("pano_obaveza_Create")));
+extern __typeof__(pano_obaveza_Stanje) board_task_state __attribute__((alias("pano_obaveza_Stanje")));
+extern __typeof__(보드글자쓰기) board_putc __attribute__((alias("보드글자쓰기")));
+extern __typeof__(보드글자읽기) board_getc __attribute__((alias("보드글자읽기")));
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));
+extern __typeof__(보드예외수준) board_el __attribute__((alias("보드예외수준")));
+extern __typeof__(보드원시글자읽기) board_raw_getc __attribute__((alias("보드원시글자읽기")));
+extern __typeof__(보드준비) board_init __attribute__((alias("보드준비")));
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));
+extern __typeof__(ispuniBajtoveMemorije) memset __attribute__((alias("ispuniBajtoveMemorije")));
+extern __typeof__(kopirajBajtoveMemorije) memcpy __attribute__((alias("kopirajBajtoveMemorije")));

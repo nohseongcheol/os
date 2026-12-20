@@ -9,8 +9,8 @@ extern int 자바그림범위(int,int,int,int),자바그림범위값(int),자바
 uintptr_t 보드표시화소읽기(uintptr_t 가로,uintptr_t vertikalvising_plassere){
     return 화소들&&가로<화면너비&&vertikalvising_plassere<화면높이?화소들[vertikalvising_plassere*화면줄낱말수+가로]:0;
 }
-void 보드표시화소쓰기(uintptr_t 가로,uintptr_t vertikalvising_plassere,uintptr_t 색){
-    if(화소들&&가로<화면너비&&vertikalvising_plassere<화면높이)화소들[vertikalvising_plassere*화면줄낱말수+가로]=(uint32_t)색;
+void 보드표시화소쓰기(uintptr_t 가로,uintptr_t vertikalvising_plassere,uintptr_t farge){
+    if(화소들&&가로<화면너비&&vertikalvising_plassere<화면높이)화소들[vertikalvising_plassere*화면줄낱말수+가로]=(uint32_t)farge;
 }
 void Tavle_Klargjer_teikning(volatile uint32_t *data,unsigned 폭,unsigned lengd_VALUE,unsigned lineavstand_VALUE){
     화소들=data;화면너비=폭;화면높이=lengd_VALUE;화면줄낱말수=lineavstand_VALUE/4;자바그림준비((int)폭,(int)lengd_VALUE);
@@ -25,6 +25,10 @@ int 보드그림범위(int *가로,int *vertikalvising_plassere,int *폭,int *le
 }
 int Tavle_START_teikning(int 가로,int vertikalvising_plassere,int 폭,int lengd_VALUE){return 자바그림시작(가로,vertikalvising_plassere,폭,lengd_VALUE);}
 void Tavle_Ferdig_teikning(void){자바그림마침();}
-uintptr_t Tavle_piksel(uintptr_t 가로,uintptr_t vertikalvising_plassere,uintptr_t 색){return (unsigned)자바그림화소((int)가로,(int)vertikalvising_plassere,(int)색);}
-void 보드사각그림(int 가로,int vertikalvising_plassere,int 폭,int lengd_VALUE,uint32_t 색){자바사각그림(가로,vertikalvising_plassere,폭,lengd_VALUE,(int)색);}
+uintptr_t Tavle_piksel(uintptr_t 가로,uintptr_t vertikalvising_plassere,uintptr_t farge){return (unsigned)자바그림화소((int)가로,(int)vertikalvising_plassere,(int)farge);}
+void 보드사각그림(int 가로,int vertikalvising_plassere,int 폭,int lengd_VALUE,uint32_t farge){자바사각그림(가로,vertikalvising_plassere,폭,lengd_VALUE,(int)farge);}
 void Tavle_peikar(int 가로,int vertikalvising_plassere,unsigned figur_VALUE){자바포인터(가로,vertikalvising_plassere,(int)figur_VALUE);}
+
+extern __typeof__(Tavle_piksel) board_pixel __attribute__((alias("Tavle_piksel")));
+extern __typeof__(보드표시화소쓰기) board_framebuffer_write __attribute__((alias("보드표시화소쓰기")));
+extern __typeof__(보드표시화소읽기) board_framebuffer_read __attribute__((alias("보드표시화소읽기")));

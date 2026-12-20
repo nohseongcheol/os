@@ -1,4 +1,4 @@
-"""독립된 निज ABI ELF64와 로더 अस्वीकृत_करें_मान 시험 자료를 만든다."""
+"""독립된 निज ABI ELF64와 로더 अस्वीकृत_करें_मान परीक्षण 자료를 만든다."""
 import struct
 import tempfile
 from pathlib import Path
@@ -34,7 +34,7 @@ def बनाएँ_उपयोगकर्ता_स्थान(मूल_प
         कक्षा_पथ = Path(작업경로)
         निष्पादित_करें_आदेश(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', कक्षा_पथ, '-sourcepath', कक्षा_पथ, '-d', कक्षा_पथ] +
-            [डेटा_पद for डेटा_पद in sorted((संग्रह_पथ / 'os/उपयोगकर्ता/자바').glob('*.java')) if डेटा_पद.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [डेटा_पद for डेटा_पद in sorted((संग्रह_पथ / 'os/उपयोगकर्ता/जावा').glob('*.java')) if डेटा_पद.name != '자바가상기계.java'] + sorted((원본자료 / 'जावा').glob('*.java')))
         निष्पादित_करें_आदेश(['sh', संग्रह_पथ / 'compiler/미리번역.sh', '--entry', 'उपकरण_एन्ट्री.चलाएँ',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(कक्षा_पथ.glob('*.class')))
     압축해제경로 = मूल_पथ / 'vendor/uzlib'

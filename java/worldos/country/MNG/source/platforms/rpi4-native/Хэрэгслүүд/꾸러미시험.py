@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 자체 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 Оролт·RAM 되돌림을 자체 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -46,9 +46,9 @@ def чек_хост():
 
 
 def 빈접속번호():
-    with socket.socket() as 소켓:
-        소켓.bind(('127.0.0.1', 0))
-        return 소켓.getsockname()[1]
+    with socket.socket() as Залгуур:
+        Залгуур.bind(('127.0.0.1', 0))
+        return Залгуур.getsockname()[1]
 
 
 def Ажиллуулах():
@@ -69,7 +69,7 @@ def Ажиллуулах():
     실물기록 = json.loads((Санах_ой_зам/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Нэр, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import нэмэх\n', '검증꾸러미/계산.py': 'def нэмэх(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'утга=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         өгөгдөл = 시험휠(Нэр, 파일들)
@@ -78,9 +78,9 @@ def Ажиллуулах():
             'filename': Нэр.replace('-', '_')+'-1.0-py3-none-any.whl', 'url': 'test-fixture-only', 'sha256': hashlib.sha256(өгөгдөл).hexdigest()}))
     баталгаажуулах = {'passed': False, 'kernel_sha256': hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest(),
             'external_package': 실물기록, 'checks': []}
-    접속번호 = 빈접속번호()
+    Портын_дугаар = 빈접속번호()
     үйл_явц = subprocess.Popen(['python3', str(기준/'Хэрэгслүүд/Гүйцэтгэх_команд.py'), '--network', '--pip', '--pip-offline',
-                '--pip-port', str(접속번호), '--pip-cache', str(Санах_ой_зам), '--ftp-port', str(빈접속번호())],
+                '--pip-port', str(Портын_дугаар), '--pip-cache', str(Санах_ой_зам), '--ftp-port', str(빈접속번호())],
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
     сонгогч_a916db4e = selectors.DefaultSelector()
     сонгогч_a916db4e.register(үйл_явц.stdout, selectors.EVENT_READ)
@@ -113,18 +113,18 @@ def Ажиллуулах():
     try:
         기다리기()
         Гүйцэтгэх_команд('pip --help', 'MicroPython эх_мод 설치기')
-        байршуулах_Файлууд('오류시험.py', (기준/'시험/파이썬/한국어오류시험.py').read_bytes())
+        байршуулах_Файлууд('오류시험.py', (기준/'시험/Python/한국어오류시험.py').read_bytes())
         Гүйцэтгэх_команд('python 오류시험.py', '한국어 Файл 예외 шалгах')
-        Гүйцэтгэх_команд('pip install micropython-bisect==3.3.3 --port '+str(접속번호), 'суулгах_утга 완료: micropython-bisect 3.3.3')
+        Гүйцэтгэх_команд('pip install micropython-bisect==3.3.3 --port '+str(Портын_дугаар), 'суулгах_утга 완료: micropython-bisect 3.3.3')
         Гүйцэтгэх_команд('python -c \'from bisect import insort as 순서대로넣기; утга=[1,5]; 순서대로넣기(утга,3); print(утга)\'', '[1, 3, 5]')
         Гүйцэтгэх_команд('python -m pip list', 'micropython-bisect 3.3.3')
-        Гүйцэтгэх_команд('pip install micropython-bisect==3.3.3 --port '+str(접속번호), '이미 설치됨:')
-        Гүйцэтгэх_команд('pip install jkoros-fixture==1.0 --port '+str(접속번호), 'суулгах_утга 완료: jkoros-fixture')
-        Гүйцэтгэх_команд('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
-        Гүйцэтгэх_команд('pip install jkoros-syntax==1.0 --port '+str(접속번호), 'багц Алдаа:', 1)
+        Гүйцэтгэх_команд('pip install micropython-bisect==3.3.3 --port '+str(Портын_дугаар), '이미 설치됨:')
+        Гүйцэтгэх_команд('pip install jkoros-fixture==1.0 --port '+str(Портын_дугаар), 'суулгах_утга 완료: jkoros-fixture')
+        Гүйцэтгэх_команд('python -c \'from 검증꾸러미 import нэмэх; print(нэмэх(20,22))\'', '\n42\n')
+        Гүйцэтгэх_команд('pip install jkoros-syntax==1.0 --port '+str(Портын_дугаар), 'багц Алдаа:', 1)
         Гүйцэтгэх_команд('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 Алдаа 보존")\'', '구문 Алдаа 보존')
-        байршуулах_Файлууд('공간시험.py', (기준/'시험/파이썬/꾸러미공간시험.py').read_bytes())
-        Гүйцэтгэх_команд('python 공간시험.py '+str(접속번호), 'багц 공간 부족 되돌림 шалгах')
+        байршуулах_Файлууд('공간시험.py', (기준/'시험/Python/꾸러미공간시험.py').read_bytes())
+        Гүйцэтгэх_команд('python 공간시험.py '+str(Портын_дугаар), 'багц 공간 부족 되돌림 шалгах')
         Гүйцэтгэх_команд('pip uninstall jkoros-fixture', 'арилгах_оролт 완료: jkoros-fixture')
         Гүйцэтгэх_команд('pip uninstall micropython-bisect', 'арилгах_оролт 완료: micropython-bisect')
         Гүйцэтгэх_команд('python -c \'import jkoros; assert jkoros.path_kind("/lib/bisect.py")==0; print("арилгах_оролт шалгах")\'', 'арилгах_оролт шалгах')

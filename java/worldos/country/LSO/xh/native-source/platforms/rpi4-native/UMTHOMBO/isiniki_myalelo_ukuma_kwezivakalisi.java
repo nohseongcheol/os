@@ -1,10 +1,10 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** 제한된 esebenzisana_nomsebenzi isiniki_myalelo 문법. 파이프는 순차 ukwenza_umyalelo, 환경은 같은 셸에서 공유한다. */
 public final class isiniki_myalelo_ukuma_kwezivakalisi {
-    static int[] UMTHOMBO = new int[4 * 4096], 종류 = new int[4 * 128], Phumeza = new int[4 * 128], 끝 = new int[4 * 128];
+    static int[] UMTHOMBO = new int[4 * 4096], udidi = new int[4 * 128], Phumeza = new int[4 * 128], 끝 = new int[4 * 128];
     static int[] 변수이름 = new int[16 * 32], 변수값 = new int[16 * 256], 이름길이 = new int[16], ixabiso_ubude = new int[16];
     static int[] iskripthi_ixabiso = new int[4 * 16384];
-    static int imo_ixabiso, 깊이, 쓴수;
+    static int imo_ixabiso, Ubunzulu, 쓴수;
     static boolean 연결중, iskripthi_phela, isongezelelo_impazamo;
     static boolean igama_ikharakhtha(int ikhowudi_yekharakhtha) { return ikhowudi_yekharakhtha >= 'a' && ikhowudi_yekharakhtha <= 'z' || ikhowudi_yekharakhtha >= 'A' && ikhowudi_yekharakhtha <= 'Z' || ikhowudi_yekharakhtha == '_' || ikhowudi_yekharakhtha >= 128; }
     static boolean 이름뒤(int ikhowudi_yekharakhtha) { return igama_ikharakhtha(ikhowudi_yekharakhtha) || ikhowudi_yekharakhtha >= '0' && ikhowudi_yekharakhtha <= '9'; }
@@ -39,16 +39,16 @@ public final class isiniki_myalelo_ukuma_kwezivakalisi {
                     if (수치) { Impazamo("번호를 지정한 iFayili 서술자 i_I_O 전환은 지원하지 않습니다"); return -1; }
                 }
             }
-            종류[ikharakhtha_ekhethekileyo + 총수] = 자료종류; Phumeza[ikharakhtha_ekhethekileyo + 총수] = 시작자리; 끝[ikharakhtha_ekhethekileyo + 총수] = 현재자리; 총수++;
+            udidi[ikharakhtha_ekhethekileyo + 총수] = 자료종류; Phumeza[ikharakhtha_ekhethekileyo + 총수] = 시작자리; 끝[ikharakhtha_ekhethekileyo + 총수] = 현재자리; 총수++;
         }
         boolean 낱말 = false;
         for (int iluphu_indeksa = 0; iluphu_indeksa < 총수; iluphu_indeksa++) {
-            int 임시값 = 종류[ikharakhtha_ekhethekileyo + iluphu_indeksa];
+            int 임시값 = udidi[ikharakhtha_ekhethekileyo + iluphu_indeksa];
             if (임시값 == 0) 낱말 = true;
-            else if (임시값 >= 5) { if (++iluphu_indeksa == 총수 || 종류[ikharakhtha_ekhethekileyo + iluphu_indeksa] != 0) { Impazamo("i_I_O 전환에 iFayili 이름이 필요합니다"); return -1; } }
+            else if (임시값 >= 5) { if (++iluphu_indeksa == 총수 || udidi[ikharakhtha_ekhethekileyo + iluphu_indeksa] != 0) { Impazamo("i_I_O 전환에 iFayili 이름이 필요합니다"); return -1; } }
             else { if (!낱말 || iluphu_indeksa == 총수 - 1 && 임시값 != 1) { Impazamo("명령이 빠졌습니다"); return -1; } 낱말 = false; }
         }
-        if (총수 > 0 && !낱말 && 종류[ikharakhtha_ekhethekileyo + 총수 - 1] != 1) { Impazamo("명령이 빠졌습니다"); return -1; }
+        if (총수 > 0 && !낱말 && udidi[ikharakhtha_ekhethekileyo + 총수 - 1] != 1) { Impazamo("명령이 빠졌습니다"); return -1; }
         return 총수;
     }
     static boolean 구간말(int[] iingcombolo_ULUHLU, int eyale_ndawo_qala, int 항목수, String 문자위치) {
@@ -126,24 +126,24 @@ public final class isiniki_myalelo_ukuma_kwezivakalisi {
         int 읽는자리 = 0, 조건성립 = 1;
         while (읽는자리 < 총수) {
             int iqela_phela = 읽는자리;
-            while (iqela_phela < 총수 && (종류[중첩깊이 * 128 + iqela_phela] == 0 || 종류[중첩깊이 * 128 + iqela_phela] >= 4)) iqela_phela++;
+            while (iqela_phela < 총수 && (udidi[중첩깊이 * 128 + iqela_phela] == 0 || udidi[중첩깊이 * 128 + iqela_phela] >= 4)) iqela_phela++;
             boolean ukwenza = 조건성립 == 1 || 조건성립 == 2 && imo_ixabiso == 0 || 조건성립 == 3 && imo_ixabiso != 0;
             if (ukwenza) {
                 boolean 이전자리 = false;
                 while (읽는자리 < iqela_phela) {
-                    int 다음자리 = 읽는자리; while (다음자리 < iqela_phela && 종류[중첩깊이 * 128 + 다음자리] != 4) 다음자리++;
+                    int 다음자리 = 읽는자리; while (다음자리 < iqela_phela && udidi[중첩깊이 * 128 + 다음자리] != 4) 다음자리++;
                     boolean I_Connect_Stream = 다음자리 < iqela_phela; int 입력쪽 = -1, 출력쪽 = -1, 출력방식 = 0;
                     명령해석기.토큰수 = 0; 쓴수 = 0; isongezelelo_impazamo = false;
                     for (int iluphu_indeksa = 읽는자리; iluphu_indeksa < 다음자리; iluphu_indeksa++) {
-                        int 자료종류 = 종류[중첩깊이 * 128 + iluphu_indeksa];
-                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { Impazamo("입력 전환이 겹쳤습니다"); return; } 입력쪽 = ++iluphu_indeksa; } else { if (출력쪽 >= 0) { Impazamo("출력 전환이 겹쳤습니다"); return; } 출력쪽 = ++iluphu_indeksa; 출력방식 = 자료종류; } continue; }
+                        int 자료종류 = udidi[중첩깊이 * 128 + iluphu_indeksa];
+                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { Impazamo("Igalelo 전환이 겹쳤습니다"); return; } 입력쪽 = ++iluphu_indeksa; } else { if (출력쪽 >= 0) { Impazamo("출력 전환이 겹쳤습니다"); return; } 출력쪽 = ++iluphu_indeksa; 출력방식 = 자료종류; } continue; }
                         if (명령해석기.토큰수 == 32) { Impazamo("인수가 너무 많습니다"); return; }
                         int isiniki_myalelo_indeksa = 명령해석기.토큰수++; 명령해석기.시작점[isiniki_myalelo_indeksa] = 쓴수;
                         if (!Igama_ixabiso(iluphu_indeksa, 중첩깊이)) return;
                         명령해석기.ubude_ixabiso[isiniki_myalelo_indeksa] = 쓴수 - 명령해석기.시작점[isiniki_myalelo_indeksa];
                     }
                     연결중 = 이전자리 || I_Connect_Stream || 입력쪽 >= 0 || 출력쪽 >= 0;
-                    if (연결중 && (명령해석기.같음(0, "vi") || 명령해석기.같음(0, "edit") || 명령해석기.같음(0, "load") || 명령해석기.같음(0, "gui") || 명령해석기.같음(0, "terminal") || 명령해석기.같음(0, "sh") || 명령해석기.같음(0, "source"))) { Impazamo("esebenzisana_nomsebenzi 명령과 Umyalelo 파일은 i_I_O 전환이나 Stream_ixabiso 연결에 쓸 수 없습니다"); return; }
+                    if (연결중 && (명령해석기.같음(0, "vi") || 명령해석기.같음(0, "edit") || 명령해석기.같음(0, "load") || 명령해석기.같음(0, "gui") || 명령해석기.같음(0, "terminal") || 명령해석기.같음(0, "sh") || 명령해석기.같음(0, "source"))) { Impazamo("esebenzisana_nomsebenzi 명령과 Umyalelo 파일은 i_I_O 전환이나 Stream_ixabiso 연결에 쓸 inamba 없습니다"); return; }
                     셸입출력.Phumeza(이전자리, I_Connect_Stream);
                     for (int 입출력바꿈 = 0; 입출력바꿈 < 2; 입출력바꿈++) {
                         int 항목자리 = 입출력바꿈 == 0 ? 입력쪽 : 출력쪽; if (항목자리 < 0) continue;
@@ -155,7 +155,7 @@ public final class isiniki_myalelo_ukuma_kwezivakalisi {
                         if (입출력바꿈 == 0) 셸입출력.입력파일 = 처리값; else 셸입출력.ifayile_yemveliso = 처리값;
                     }
                     셸입출력.vumela_esebenzisana_nomsebenzi = 중첩깊이 == 0 && 읽는자리 == 0 && 다음자리 == 총수;
-                    깊이 = 중첩깊이; 명령해석기.결과 = 0; 보드.입출력전환(1);
+                    Ubunzulu = 중첩깊이; 명령해석기.결과 = 0; 보드.입출력전환(1);
                     명령해석기.Umyalelo();
                     보드.i_Terminal(3);
                     int 반환값 = 명령해석기.결과, Stream_impazamo = 셸입출력.ukungaphumeleli_ixabiso;
@@ -166,13 +166,13 @@ public final class isiniki_myalelo_ukuma_kwezivakalisi {
                     이전자리 = true; 읽는자리 = 다음자리 + 1;
                 }
             }
-            if (iqela_phela < 총수) 조건성립 = 종류[중첩깊이 * 128 + iqela_phela];
+            if (iqela_phela < 총수) 조건성립 = udidi[중첩깊이 * 128 + iqela_phela];
             읽는자리 = iqela_phela + 1;
         }
     }
     static void ukwenza_ifayile() {
-        if (명령해석기.토큰수 != 2 || 깊이 >= 3) { 명령해석기.결과 = 2; 단말.Bhala("사용법: sh iFayili (중첩 깊이 <= 3)\n"); return; }
-        int 중첩깊이 = 깊이 + 1, 처리값 = 명령해석기.INDLELA(1); if (처리값 >= 0) 처리값 = imemori_Iifayile.Vula(0);
+        if (명령해석기.토큰수 != 2 || Ubunzulu >= 3) { 명령해석기.결과 = 2; 단말.Bhala("사용법: sh iFayili (중첩 Ubunzulu <= 3)\n"); return; }
+        int 중첩깊이 = Ubunzulu + 1, 처리값 = 명령해석기.INDLELA(1); if (처리값 >= 0) 처리값 = imemori_Iifayile.Vula(0);
         if (처리값 < 0) { 명령해석기.Impazamo(처리값); return; }
         int 항목수 = 0, ibhayithi_iingcombolo;
         while ((ibhayithi_iingcombolo = imemori_Iifayile.Funda(처리값)) != 256 && ibhayithi_iingcombolo >= 0 && 항목수 < 16384) iskripthi_ixabiso[중첩깊이 * 16384 + 항목수++] = ibhayithi_iingcombolo;
@@ -182,6 +182,6 @@ public final class isiniki_myalelo_ukuma_kwezivakalisi {
             int 유효길이 = 끝자리 - 읽는자리; if (유효길이 > 0 && iskripthi_ixabiso[중첩깊이 * 16384 + 끝자리 - 1] == 13) 유효길이--;
             ukwenza_umyalelo(iskripthi_ixabiso, 중첩깊이 * 16384 + 읽는자리, 유효길이, 중첩깊이); 읽는자리 = 끝자리 + 1;
         }
-        명령해석기.결과 = imo_ixabiso; iskripthi_phela = false; 깊이 = 중첩깊이 - 1;
+        명령해석기.결과 = imo_ixabiso; iskripthi_phela = false; Ubunzulu = 중첩깊이 - 1;
     }
 }

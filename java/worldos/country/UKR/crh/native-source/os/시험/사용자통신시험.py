@@ -156,7 +156,7 @@ def 보호커널(폴더):
     for İsim, 자료 in 변형들.items():
         Dosya = 폴더 / (İsim + '.elf'); Dosya.write_bytes(자료)
         항목들.append(İsim + '=' + str(Dosya))
-    subprocess.run([sys.executable, str(위치 / '도구/묶기.py'), '-o', str(폴더 / 'apps.bin')] + 항목들, check=True)
+    subprocess.run([sys.executable, str(위치 / 'Алетлер/묶기.py'), '-o', str(폴더 / 'apps.bin')] + 항목들, check=True)
     Kaynak = 폴더 / 'apps.s'
     Kaynak.write_text('.section .rodata.apps,"a"\n.globl app_blob_start,app_blob_end\napp_blob_start:\n.incbin "' +
                    str(폴더 / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')

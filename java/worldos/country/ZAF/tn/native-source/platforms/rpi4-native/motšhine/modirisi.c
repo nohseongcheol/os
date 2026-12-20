@@ -101,9 +101,9 @@ static void 시간제한멈춤(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void 시간제한시작(void) {
-    uint64_t 간격 = 진동수 * 2, kgontsha = 1;
-    마감시각 = tshupanako_Boleng() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(kgontsha) : "memory");
+    uint64_t Pulophatlha = 진동수 * 2, kgontsha = 1;
+    마감시각 = tshupanako_Boleng() + Pulophatlha;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(Pulophatlha), "r"(kgontsha) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned tshedimosetso_thibela = 0; tshedimosetso_thibela < 4; tshedimosetso_thibela++) {
@@ -147,7 +147,7 @@ void 사용자체계준비(void) {
 }
 
 typedef struct {
-    unsigned char 형식식별[16]; uint16_t tlanya_setlhopha, motšhine_tlanya; uint32_t 판번호;
+    unsigned char 형식식별[16]; uint16_t tlanya_setlhopha, motšhine_tlanya; uint32_t Thanolelo;
     uint64_t tsenyo_ntlha, Tiriso_setlhogo_Baya_ka_Tekatekanyo, karolo_setlhogo_Baya_ka_Tekatekanyo; uint32_t 설정비트;
     uint16_t 실행머리크기, Tiriso_setlhogo_tsenyo_lekanya, 프로그램머리개수, karolo_setlhogo_tsenyo_lekanya, 구역머리개수, karolo_leina_lenaneothalo_tshupane;
 } 실행파일머리;
@@ -167,9 +167,9 @@ static int 부가정보검사(const unsigned char *자료위치, size_t lekanya)
         const unsigned char leina[] = {'J','K','O','R','O','S',0};
         int 일치 = 낱말들[0] == sizeof(leina) && 낱말들[1] == 4 && 낱말들[2] == 1;
         if (일치) for (unsigned 순번 = 0; 순번 < sizeof(leina); 순번++) if (자료위치[현재위치 + 순번] != leina[순번]) 일치 = 0;
-        uint32_t 판번호 = 0;
-        if (일치) memcpy(&판번호, 자료위치 + 현재위치 + 이름영역크기, 4);
-        if (일치 && 판번호 == 1) return 1;
+        uint32_t Thanolelo = 0;
+        if (일치) memcpy(&Thanolelo, 자료위치 + 현재위치 + 이름영역크기, 4);
+        if (일치 && Thanolelo == 1) return 1;
         현재위치 += 이름영역크기 + 설명크기;
     }
     return 0;
@@ -179,7 +179,7 @@ static int 실행파일검사(const unsigned char *tshedimosetso, size_t lekanya
     실행파일머리 실행머리; memcpy(&실행머리, tshedimosetso, sizeof(실행머리));
     if (실행머리.형식식별[0] != 127 || 실행머리.형식식별[1] != 'E' || 실행머리.형식식별[2] != 'L' || 실행머리.형식식별[3] != 'F' ||
         실행머리.형식식별[4] != 2 || 실행머리.형식식별[5] != 1 || 실행머리.형식식별[6] != 1 || (실행머리.형식식별[7] != 0 && (!리눅스방식 || 실행머리.형식식별[7] != 3)) ||
-        실행머리.tlanya_setlhopha != 2 || 실행머리.motšhine_tlanya != 183 || 실행머리.판번호 != 1 || 실행머리.설정비트 || 실행머리.실행머리크기 != sizeof(실행머리) ||
+        실행머리.tlanya_setlhopha != 2 || 실행머리.motšhine_tlanya != 183 || 실행머리.Thanolelo != 1 || 실행머리.설정비트 || 실행머리.실행머리크기 != sizeof(실행머리) ||
         실행머리.Tiriso_setlhogo_tsenyo_lekanya != sizeof(실행파일구획) || !실행머리.프로그램머리개수 || 실행머리.프로그램머리개수 > 16 ||
         실행머리.Tiriso_setlhogo_Baya_ka_Tekatekanyo < sizeof(실행머리) || !포함된범위(실행머리.Tiriso_setlhogo_Baya_ka_Tekatekanyo, (uint64_t)실행머리.프로그램머리개수 * sizeof(실행파일구획), lekanya)) return 사용자실행파일오류;
     uint8_t 사용량[(modirisi_Setshwantsho_kgaola - 사용자바탕) / bogolo_jwa_tsebe] = {0};
@@ -232,7 +232,7 @@ static int leloko_tsela(uintptr_t aterese, char *tsela) {
     }
     return -36;
 }
-static intptr_t 커널결과(intptr_t 결과) { return 결과 < 0 ? -오류번호 : 결과; }
+static intptr_t 커널결과(intptr_t botso) { return botso < 0 ? -오류번호 : botso; }
 static int 대응파일기술자(uint64_t faele_mokgwakamogelo) { return faele_mokgwakamogelo >= 3 && faele_mokgwakamogelo < 19 ? faele_lenaane[faele_mokgwakamogelo - 3] : -1; }
 static int 통신끝점소유(uint64_t faele_mokgwakamogelo) { return faele_mokgwakamogelo >= 32 && faele_mokgwakamogelo < 56 && 통신끝점들[faele_mokgwakamogelo - 32]; }
 static int 주소입력(uintptr_t 가리킴값, size_t boleele_Boleng, struct pk_sockaddr_in *aterese) {
@@ -258,7 +258,7 @@ extern uintptr_t 보드통로(uintptr_t, uintptr_t);
 static intptr_t 자체체계호출(modirisi_Foreimi *faele_tsenyo) {
     uintptr_t 첫째값 = faele_tsenyo->kwadisa_tshedimosetso[0], 둘째값 = faele_tsenyo->kwadisa_tshedimosetso[1], khoutuletshwao = faele_tsenyo->kwadisa_tshedimosetso[2];
     char tsela[65];
-    int faele_mokgwakamogelo, 결과;
+    int faele_mokgwakamogelo, botso;
     switch (faele_tsenyo->kwadisa_tshedimosetso[8]) {
     case 0: return 1; // 자체 ABI 버전
     case 1: // write: sesupi 전체를 검사한 Morago_Boleng 출력/faele fetola_Boleng
@@ -291,12 +291,12 @@ static intptr_t 자체체계호출(modirisi_Foreimi *faele_tsenyo) {
             return 개수 ? (intptr_t)개수 : (khoutuletshwao ? -11 : 0);
         }
         if(첫째값>=40&&통신끝점소유(첫째값)){
-            결과=자바흐름읽기(첫째값,khoutuletshwao>512?512:khoutuletshwao);if(결과>0)for(int 순번=0;순번<결과;순번++)((unsigned char *)둘째값)[순번]=자바전문얻기(순번);return 결과;
+            botso=자바흐름읽기(첫째값,khoutuletshwao>512?512:khoutuletshwao);if(botso>0)for(int 순번=0;순번<botso;순번++)((unsigned char *)둘째값)[순번]=자바전문얻기(순번);return botso;
         }
         faele_mokgwakamogelo = 대응파일기술자(첫째값); if (faele_mokgwakamogelo < 0) return -9;
         return 커널결과(pk_read(faele_mokgwakamogelo, (void *)둘째값, khoutuletshwao));
     case 3:
-        결과 = leloko_tsela(첫째값, tsela); if (결과) return 결과;
+        botso = leloko_tsela(첫째값, tsela); if (botso) return botso;
         if (둘째값 > 0x7ff) return -22;
         for (unsigned 순번 = 0; 순번 < 16; 순번++) if (faele_lenaane[순번] < 0) {
             faele_mokgwakamogelo = pk_open(tsela, (int)둘째값, 0600);
@@ -305,10 +305,10 @@ static intptr_t 자체체계호출(modirisi_Foreimi *faele_tsenyo) {
         }
         return -24;
     case 4:
-        if (통신끝점소유(첫째값)) { 결과 = 통신끝점닫기(첫째값); if (!결과) 통신끝점들[첫째값 - 32] = 0; return 결과; }
+        if (통신끝점소유(첫째값)) { botso = 통신끝점닫기(첫째값); if (!botso) 통신끝점들[첫째값 - 32] = 0; return botso; }
         faele_mokgwakamogelo = 대응파일기술자(첫째값); if (faele_mokgwakamogelo < 0) return -9;
-        결과 = pk_close(faele_mokgwakamogelo); if (!결과) faele_lenaane[첫째값 - 3] = -1;
-        return 커널결과(결과);
+        botso = pk_close(faele_mokgwakamogelo); if (!botso) faele_lenaane[첫째값 - 3] = -1;
+        return 커널결과(botso);
     case 5:
         faele_mokgwakamogelo = 대응파일기술자(첫째값); if (faele_mokgwakamogelo < 0) return -9;
         if (khoutuletshwao > 2) return -22;
@@ -336,7 +336,7 @@ static intptr_t 자체체계호출(modirisi_Foreimi *faele_tsenyo) {
     case 10:
         faele_mokgwakamogelo = 대응파일기술자(첫째값); return faele_mokgwakamogelo < 0 ? -9 : 커널결과(pk_ftruncate(faele_mokgwakamogelo, (int64_t)둘째값));
     case 11:
-        결과 = leloko_tsela(첫째값, tsela); return 결과 ? 결과 : 커널결과(pk_unlink(tsela));
+        botso = leloko_tsela(첫째값, tsela); return botso ? botso : 커널결과(pk_unlink(tsela));
     case 12:
         faele_mokgwakamogelo = 대응파일기술자(첫째값); return faele_mokgwakamogelo < 0 ? -9 : 커널결과(pk_fsync(faele_mokgwakamogelo));
     case 13: { // 그래픽 기초 API: modirisi 포인터로 MMIO/framebuffer를 직접 노출하지 않음
@@ -360,9 +360,9 @@ static intptr_t 자체체계호출(modirisi_Foreimi *faele_tsenyo) {
         if(첫째값==2){Tirisano=0;return 0;}
         if(첫째값==3)return 보드터미널(13);
         if(첫째값!=1||!Tirisano)return -22;
-        결과=(int32_t)보드글자읽기();
-        if(결과==-4096)return 결과;
-        시간제한시작();return 결과<0?-11:결과;
+        botso=(int32_t)보드글자읽기();
+        if(botso==-4096)return botso;
+        시간제한시작();return botso<0?-11:botso;
     case 17: { // 유한한 협력 대기: 통신 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
         if (첫째값 > 100) return -22;
         uint64_t 끝시각 = tshupanako_Boleng() + 진동수 * 첫째값 / 1000;
@@ -371,9 +371,9 @@ static intptr_t 자체체계호출(modirisi_Foreimi *faele_tsenyo) {
     }
     case 18: { // kind(0), mkdir(1), rmdir(2); VFS가 경로와 부모·빈 폴더를 검사한다.
         if (둘째값 > 2) return -22;
-        결과 = leloko_tsela(첫째값, tsela); if (결과) return 결과;
+        botso = leloko_tsela(첫째값, tsela); if (botso) return botso;
         unsigned boleele_Boleng = 0; while (tsela[boleele_Boleng]) boleele_Boleng++;
-        결과 = 자바경로시작(boleele_Boleng); if (결과 < 0) return 결과;
+        botso = 자바경로시작(boleele_Boleng); if (botso < 0) return botso;
         for (unsigned 순번 = 0; 순번 < boleele_Boleng; 순번++) 자바경로바이트(순번, (unsigned char)tsela[순번]);
         return 둘째값 == 0 ? 자바항목종류() : 둘째값 == 1 ? 자바폴더만들기() : 자바폴더지우기();
     }
@@ -384,21 +384,21 @@ static intptr_t 자체체계호출(modirisi_Foreimi *faele_tsenyo) {
     case 21:
         if(khoutuletshwao>127)return -22;if(!사용자범위(둘째값,khoutuletshwao*sizeof(uint32_t),0))return -14;
         return 화면글(mong_selwana,첫째값,(const uint32_t *)둘째값,khoutuletshwao);
-    case 22: // 화면 lekanya fenenkolola_Boleng: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // 화면 lekanya fenenkolola_Boleng: 0=Bophara, 1=Bogodimo. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
     case 32:
         if (첫째값 != AF_INET) return -97;
-        if(둘째값==SOCK_STREAM&&(khoutuletshwao==0||khoutuletshwao==6))결과=자바흐름만들기();
-        else if(둘째값==SOCK_DGRAM&&(khoutuletshwao==0||khoutuletshwao==IPPROTO_UDP))결과=자바전문만들기(첫째값,둘째값,khoutuletshwao);
+        if(둘째값==SOCK_STREAM&&(khoutuletshwao==0||khoutuletshwao==6))botso=자바흐름만들기();
+        else if(둘째값==SOCK_DGRAM&&(khoutuletshwao==0||khoutuletshwao==IPPROTO_UDP))botso=자바전문만들기(첫째값,둘째값,khoutuletshwao);
         else return -93;
-        if (결과 >= 32 && 결과 < 56) 통신끝점들[결과 - 32] = 1;
-        return 결과;
+        if (botso >= 32 && botso < 56) 통신끝점들[botso - 32] = 1;
+        return botso;
     case 33: {
         if (!통신끝점소유(첫째값)) return -9;
         struct pk_sockaddr_in aterese;
-        결과 = 주소입력(둘째값, khoutuletshwao, &aterese); if (결과) return 결과;
+        botso = 주소입력(둘째값, khoutuletshwao, &aterese); if (botso) return botso;
         return 첫째값>=40?자바흐름묶기(첫째값,pk_htonl(aterese.sin_addr.s_addr),pk_htons(aterese.sin_port)):자바전문묶기(첫째값, pk_htonl(aterese.sin_addr.s_addr), pk_htons(aterese.sin_port));
     }
     case 34: {
@@ -408,7 +408,7 @@ static intptr_t 자체체계호출(modirisi_Foreimi *faele_tsenyo) {
         if (khoutuletshwao > 512) return -90;
         if (khoutuletshwao && !사용자범위(둘째값, khoutuletshwao, 0)) return -14;
         struct pk_sockaddr_in aterese;
-        결과 = 주소입력(faele_tsenyo->kwadisa_tshedimosetso[4], faele_tsenyo->kwadisa_tshedimosetso[5], &aterese); if (결과) return 결과;
+        botso = 주소입력(faele_tsenyo->kwadisa_tshedimosetso[4], faele_tsenyo->kwadisa_tshedimosetso[5], &aterese); if (botso) return botso;
         for (unsigned 순번 = 0; 순번 < khoutuletshwao; 순번++) 자바전문넣기(순번, ((const unsigned char *)둘째값)[순번]);
         return 자바전문보내기(첫째값, pk_htonl(aterese.sin_addr.s_addr), pk_htons(aterese.sin_port), khoutuletshwao);
     }
@@ -419,39 +419,39 @@ static intptr_t 자체체계호출(modirisi_Foreimi *faele_tsenyo) {
         if (khoutuletshwao > 512) return -90;
         if (khoutuletshwao && !사용자범위(둘째값, khoutuletshwao, 1)) return -14;
         pk_socklen_t 수용량 = 0;
-        if (faele_tsenyo->kwadisa_tshedimosetso[4]) { 결과 = 주소출력검사(faele_tsenyo->kwadisa_tshedimosetso[4], faele_tsenyo->kwadisa_tshedimosetso[5], &수용량); if (결과) return 결과; }
-        결과 = 자바전문받기(첫째값, khoutuletshwao); if (결과 < 0) return 결과;
-        for (int 순번 = 0; 순번 < 결과; 순번++) ((unsigned char *)둘째값)[순번] = 자바전문얻기(순번);
+        if (faele_tsenyo->kwadisa_tshedimosetso[4]) { botso = 주소출력검사(faele_tsenyo->kwadisa_tshedimosetso[4], faele_tsenyo->kwadisa_tshedimosetso[5], &수용량); if (botso) return botso; }
+        botso = 자바전문받기(첫째값, khoutuletshwao); if (botso < 0) return botso;
+        for (int 순번 = 0; 순번 < botso; 순번++) ((unsigned char *)둘째값)[순번] = 자바전문얻기(순번);
         if (faele_tsenyo->kwadisa_tshedimosetso[4]) 주소출력(faele_tsenyo->kwadisa_tshedimosetso[4], faele_tsenyo->kwadisa_tshedimosetso[5], 수용량, 자바전문원격주소(첫째값), 자바전문상대(첫째값));
-        return 결과;
+        return botso;
     }
     case 36: {
         if (!통신끝점소유(첫째값)) return -9;
         pk_socklen_t 수용량;
-        결과 = 주소출력검사(둘째값, khoutuletshwao, &수용량); if (결과) return 결과;
+        botso = 주소출력검사(둘째값, khoutuletshwao, &수용량); if (botso) return botso;
         주소출력(둘째값,khoutuletshwao,수용량,첫째값>=40?자바흐름주소(첫째값):자바전문주소(첫째값),첫째값>=40?자바흐름접속번호(첫째값):자바전문접속번호(첫째값)); return 0;
     }
     case 37: {
         if(첫째값<40||!통신끝점소유(첫째값))return -9;struct pk_sockaddr_in aterese;
-        결과=주소입력(둘째값,khoutuletshwao,&aterese);if(결과)return 결과;
+        botso=주소입력(둘째값,khoutuletshwao,&aterese);if(botso)return botso;
         return 자바흐름연결(첫째값,pk_htonl(aterese.sin_addr.s_addr),pk_htons(aterese.sin_port));
     }
     case 38: return 첫째값>=40&&통신끝점소유(첫째값)?자바흐름듣기(첫째값,둘째값):-9;
     case 39:
         if(첫째값<40||!통신끝점소유(첫째값))return -9;
-        if(둘째값||khoutuletshwao)return -95;결과=자바흐름연결받기(첫째값);if(결과>=40&&결과<56)통신끝점들[결과-32]=1;return 결과;
+        if(둘째값||khoutuletshwao)return -95;botso=자바흐름연결받기(첫째값);if(botso>=40&&botso<56)통신끝점들[botso-32]=1;return botso;
     case 40: return 첫째값>=40&&통신끝점소유(첫째값)?자바흐름상대(첫째값):-9;
     default: return -38; // 미지원 기능을 성공으로 가장하지 않음
     }
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(modirisi_Foreimi *faele_tsenyo) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(faele_tsenyo) : 자체체계호출(faele_tsenyo);
 }
-static void 커널돌아가기(modirisi_Foreimi *faele_tsenyo, int 결과) {
+static void 커널돌아가기(modirisi_Foreimi *faele_tsenyo, int botso) {
     시간제한멈춤();
-    faele_tsenyo->kwadisa_tshedimosetso[0] = (uint64_t)(int64_t)결과;
+    faele_tsenyo->kwadisa_tshedimosetso[0] = (uint64_t)(int64_t)botso;
     faele_tsenyo->명령위치 = (uintptr_t)사용자복귀;
     faele_tsenyo->상태값 = 0x3c5; // EL1h, DAIF masked
 }
@@ -469,11 +469,11 @@ int 사용자예외(modirisi_Foreimi *faele_tsenyo, unsigned 가로채기) {
     if (예외분류 == 0x15 && (예외상태 & 0xffff) == 0) {
         if (리눅스규약 ? faele_tsenyo->kwadisa_tshedimosetso[8] == 93 || faele_tsenyo->kwadisa_tshedimosetso[8] == 94 : faele_tsenyo->kwadisa_tshedimosetso[8] == 6) 커널돌아가기(faele_tsenyo, (int)(faele_tsenyo->kwadisa_tshedimosetso[0] & 255));
         else {
-            intptr_t 결과=체계호출(faele_tsenyo);
-            if(결과==-4096&&Tirisano){
+            intptr_t botso=체계호출(faele_tsenyo);
+            if(botso==-4096&&Tirisano){
                 저장값[mong_selwana].실행틀=*faele_tsenyo;저장값[mong_selwana].실행틀.명령위치-=4;
                 사용자실수보관(저장값[mong_selwana].실수저장상태);커널돌아가기(faele_tsenyo,사용자중단됨);
-            }else faele_tsenyo->kwadisa_tshedimosetso[0]=(uint64_t)결과;
+            }else faele_tsenyo->kwadisa_tshedimosetso[0]=(uint64_t)botso;
         }
     } else 커널돌아가기(faele_tsenyo, 예외분류 == 0x24 ? modirisi_tshedimosetso_phoso : 예외분류 == 0x20 ? 사용자실행오류 : modirisi_Ga_e_a_siama_taelo);
     return 1;
@@ -483,10 +483,10 @@ int 사용자예외(modirisi_Foreimi *faele_tsenyo, unsigned 가로채기) {
 typedef struct { const unsigned char *tshedimosetso; size_t lekanya; unsigned 전달값; } Tiriso;
 #include "programs.h"
 static void *tseosenepe(unsigned 자리){return (void *)(0x04000000ul+자리*(modirisi_kgaola-사용자바탕));}
-static int Fetsa_Tiriso(int 결과){
+static int Fetsa_Tiriso(int botso){
     사용자누적시각[mong_selwana]+=(uint32_t)보드밀리초()-사용자실행시각[mong_selwana];
     시간제한멈춤();e_e_dirisiwang=0;
-    if(결과==사용자중단됨){
+    if(botso==사용자중단됨){
         저장된작업 *dikwalwa_tshedimosetso=&저장값[mong_selwana];dikwalwa_tshedimosetso->멈춤상태=1;dikwalwa_tshedimosetso->Tirisano=Tirisano;dikwalwa_tshedimosetso->리눅스규약=리눅스규약;dikwalwa_tshedimosetso->동적기억공간=동적기억끝;dikwalwa_tshedimosetso->인수개수=전달인수개수;
         memcpy(dikwalwa_tshedimosetso->ditetla_lenaane,ditetla_lenaane,sizeof(ditetla_lenaane));memcpy(dikwalwa_tshedimosetso->faele_lenaane,faele_lenaane,sizeof(faele_lenaane));memcpy(dikwalwa_tshedimosetso->통신끝점들,통신끝점들,sizeof(통신끝점들));
         memcpy(dikwalwa_tshedimosetso->Thulaganyo_setlhopha,전달인수,sizeof(전달인수));memcpy(dikwalwa_tshedimosetso->인수길이,전달인수길이,sizeof(전달인수길이));
@@ -496,7 +496,7 @@ static int Fetsa_Tiriso(int 결과){
         for(unsigned 순번=0;순번<16;순번++)if(faele_lenaane[순번]>=0)pk_close(faele_lenaane[순번]);
         for(unsigned 순번=0;순번<24;순번++)if(통신끝점들[순번])통신끝점닫기(순번+32);
     }
-    for(unsigned 순번=0;순번<사용자쪽수;순번++){tsebe_lenaane[순번]=0;ditetla_lenaane[순번]=0;}변환표맞추기();return 결과;
+    for(unsigned 순번=0;순번<사용자쪽수;순번++){tsebe_lenaane[순번]=0;ditetla_lenaane[순번]=0;}변환표맞추기();return botso;
 }
 uintptr_t 보드사용자제어(uintptr_t tiro){
     unsigned 자리=tiro&15;if(자리>=4||e_e_dirisiwang)return (uint32_t)-22;
@@ -555,8 +555,8 @@ static int dirisa_Tiriso(const unsigned char *tshedimosetso, size_t lekanya, uns
     동적기억끝 = modirisi_Setshwantsho_kgaola;
     e_e_dirisiwang = 1; 시간제한시작();
     사용자실행시각[mong_selwana]=보드밀리초();
-    int 결과 = modirisi_kwadisa(실행머리.tsenyo_ntlha, 초기쌓임공간, 전달값);
-    return Fetsa_Tiriso(결과);
+    int botso = modirisi_kwadisa(실행머리.tsenyo_ntlha, 초기쌓임공간, 전달값);
+    return Fetsa_Tiriso(botso);
 }
 uintptr_t 보드사용자실행(uintptr_t 색인) {
     if (색인 >= sizeof(실행항목들) / sizeof(실행항목들[0])) return (uint32_t)-22;
@@ -581,3 +581,14 @@ uintptr_t 보드사용자검사(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].tshedimosetso, 잘못된실행항목들[순번].lekanya) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(보드사용자검사) board_user_validate __attribute__((alias("보드사용자검사")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드사용자실행) board_user_run __attribute__((alias("보드사용자실행")));
+extern __typeof__(보드사용자제어) board_user_control __attribute__((alias("보드사용자제어")));
+extern __typeof__(보드사용자파일) board_user_file __attribute__((alias("보드사용자파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자예외) user_exception __attribute__((alias("사용자예외")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

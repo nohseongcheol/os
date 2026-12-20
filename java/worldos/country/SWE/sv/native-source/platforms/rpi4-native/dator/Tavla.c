@@ -16,8 +16,18 @@ static volatile uint32_t postlåda_data[64] __attribute__((aligned(16)));
 static unsigned 화면준비됨;
 static uint32_t 팔기억킬로바이트;
 
-void *memset(void *data_placera, int kodpunkt, size_t objekt_ANTAL) { unsigned char *Nästa_FÖRSKJUTNING = data_placera; while (objekt_ANTAL--) *Nästa_FÖRSKJUTNING++ = kodpunkt; return data_placera; }
-void *memcpy(void *mål_data, const void *sträng_data, size_t objekt_ANTAL) { unsigned char *첫째값 = mål_data; const unsigned char *SEKUND_värde = sträng_data; while (objekt_ANTAL--) *첫째값++ = *SEKUND_värde++; return mål_data; }
+void *fyllMinnesbyte(void *måladress, int fyllnadsvärde, size_t antalByte) {
+    for (size_t byteindex = 0; byteindex < antalByte; ++byteindex) {
+        ((unsigned char *)måladress)[byteindex] = (unsigned char)fyllnadsvärde;
+    }
+    return måladress;
+}
+void *kopieraMinnesbyte(void *måladress, const void *källadress, size_t antalByte) {
+    for (size_t byteindex = 0; byteindex < antalByte; ++byteindex) {
+        ((unsigned char *)måladress)[byteindex] = ((const unsigned char *)källadress)[byteindex];
+    }
+    return måladress;
+}
 
 static int postlåda(void) {
     uint32_t begäran = (uint32_t)(uintptr_t)postlåda_data | 8;
@@ -66,7 +76,7 @@ dator_Ord 보드원시글자읽기(void) {
     return värde & 255;
 }
 dator_Ord 보드글자읽기(void) {
-    network_poll();
+    통신망살피기();
     static unsigned 꾸러미안쪽,사용량; static unsigned char paket_data[6];
     if(Terminal_väntar())return (uint32_t)-4096;
     if(Flöden){int32_t kodpunkt=자바셸입력();if(kodpunkt!=-3)return (uint32_t)kodpunkt;}
@@ -88,8 +98,8 @@ dator_Ord Tavla_Stopp(dator_Ord status_värde) {
     직렬글출력("\r\nHALTED "); 직렬열여섯진출력(status_värde); 직렬글출력("\r\n");
     for (;;) __asm__ volatile("wfe");
 }
-void 커널중단(const char *까닭) __attribute__((noreturn));
-void 커널중단(const char *까닭) { 직렬글출력("\r\nPANIC: "); 직렬글출력(까닭); Tavla_Stopp(1); __builtin_unreachable(); }
+void 커널중단(const char *orsak) __attribute__((noreturn));
+void 커널중단(const char *orsak) { 직렬글출력("\r\nPANIC: "); 직렬글출력(orsak); Tavla_Stopp(1); __builtin_unreachable(); }
 void Tavla_fel(dator_Ord fel_status, dator_Ord kommando_placera, dator_Ord ogiltig_ADRESS) {
     직렬글출력("\r\nEXCEPTION ESR="); 직렬열여섯진출력(fel_status);
     직렬글출력(" PC="); 직렬열여섯진출력(kommando_placera); 직렬글출력(" FAR="); 직렬열여섯진출력(ogiltig_ADRESS);
@@ -118,11 +128,11 @@ void 보드준비(void) {
     postlåda_data[0] = 36; postlåda_data[1] = 0; postlåda_data[2] = 0x38002; postlåda_data[3] = 12;
     postlåda_data[4] = 0; postlåda_data[5] = 2; postlåda_data[6] = 48000000; postlåda_data[7] = 0; postlåda_data[8] = 0;
     int Klocka_felfri = postlåda();
-    uint32_t 속도 = Klocka_felfri && postlåda_data[6] >= 1843200 ? postlåda_data[6] : 48000000;
+    uint32_t hastighet = Klocka_felfri && postlåda_data[6] >= 1843200 ? postlåda_data[6] : 48000000;
     postlåda_data[0]=32; postlåda_data[1]=0; postlåda_data[2]=0x10005; postlåda_data[3]=8; postlåda_data[4]=0;
     postlåda_data[5]=postlåda_data[6]=postlåda_data[7]=0;
     if (postlåda() && postlåda_data[4]==0x80000008u) 팔기억킬로바이트=postlåda_data[6]/1024;
-    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)속도 * 4 + 57600) / 115200);
+    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)hastighet * 4 + 57600) / 115200);
     dator_register(직렬장치 + 0x44) = 0x7ff;
     dator_register(직렬장치 + 0x24) = 육십사배나눔수 / 64;
     dator_register(직렬장치 + 0x28) = 육십사배나눔수 % 64;
@@ -132,15 +142,15 @@ void 보드준비(void) {
     기억장벽();
     직렬글출력("JKOROS AARCH64 BARE METAL\r\n");
     사용자체계준비();
-    network_init();
+    Förbereda_nätverk();
 }
-dator_Ord Tavla_FTP(dator_Ord Åtgärd) { return (uint32_t)ftp_control((int)Åtgärd); }
+dator_Ord Tavla_FTP(dator_Ord Åtgärd) { return (uint32_t)filöverföring_kontroll((int)Åtgärd); }
 dator_Ord Tavla_nätverk_status(dator_Ord post_värde, dator_Ord INDEX) { return läsa_nätverk_status(post_värde, INDEX); }
 dator_Ord Tavla_nätverk_Inställningar(dator_Ord Åtgärd, dator_Ord Adress, dator_Ord mask_värde, dator_Ord gateway_värde) { return (uint32_t)konfigurera_nätverk(Åtgärd, Adress, mask_värde, gateway_värde); }
 dator_Ord Tavla_skicka_svar(dator_Ord Adress, dator_Ord order_värde) { return (uint32_t)START_svar_test(Adress, order_värde); }
 dator_Ord Tavla_läsa_svar(dator_Ord post_värde) { return (uint32_t)läsa_svar_test(post_värde); }
 dator_Ord 보드전원끄기(void) {
-    ftp_control(0);
+    filöverföring_kontroll(0);
     for (unsigned INDEX=0; INDEX<32; INDEX++) Stäng_nätverk(INDEX);
     for (unsigned INDEX=0; INDEX<4; INDEX++) Tavla_användarkontroll(32+INDEX);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -177,7 +187,7 @@ dator_Ord 보드화면기억공간(void) {
         0
     };
     for (size_t 순번 = 0; 순번 < sizeof(begäran)/4; 순번++) postlåda_data[순번] = begäran[순번];
-    // 위 메시지의 verklig_data 길이를 använda_värde: 태그 Lägga_till_post 시 längd_värde 불일치를 방지한다.
+    // Överkant 메시지의 verklig_data 길이를 använda_värde: 태그 Lägga_till_post 시 längd_värde 불일치를 방지한다.
     postlåda_data[0] = sizeof(begäran);
     if (!postlåda()) return 0;
     const unsigned 응답들[] = {4, 9, 14, 18, 22, 27, 32};
@@ -207,7 +217,7 @@ static int aktuellt_uppgift;
 extern void kontextbyte(sammanhang *, sammanhang *);
 extern void 자바작업(int32_t);
 dator_Ord Tavla_NOMAVK(void) {
-    network_poll();
+    통신망살피기();
     int Föregående_objekt = aktuellt_uppgift, Nästa_objekt = (Föregående_objekt + 1) % 3;
     while (Nästa_objekt != Föregående_objekt && !informationsteknik_Löpning[Nästa_objekt]) Nästa_objekt = (Nästa_objekt + 1) % 3;
     if (Nästa_objekt != Föregående_objekt) {
@@ -227,7 +237,7 @@ static void uppgift_start(void) {
 }
 dator_Ord Tavla_uppgift_Skapa(dator_Ord identifierare_värde) {
     if (identifierare_värde < 1 || identifierare_värde > 2 || informationsteknik_Löpning[identifierare_värde]) return (uint32_t)-1;
-    memset(&작업문맥들[identifierare_värde], 0, sizeof(sammanhang));
+    fyllMinnesbyte(&작업문맥들[identifierare_värde], 0, sizeof(sammanhang));
     *(uint64_t *)쌓임공간들[identifierare_värde - 1] = 0x6b6f726f7373746bull;
     작업문맥들[identifierare_värde].저장값[11] = (uintptr_t)uppgift_start;
     작업문맥들[identifierare_värde].저장값[12] = (uintptr_t)(쌓임공간들[identifierare_värde - 1] + sizeof(쌓임공간들[0]));
@@ -248,3 +258,22 @@ dator_Ord Tavla_fråga_System(dator_Ord post_värde, dator_Ord INDEX) {
     return 0;
 }
 int *pk_errno_location(void) { static int 오류들[3]; return &오류들[aktuellt_uppgift]; }
+
+extern __typeof__(Tavla_FTP) board_ftp __attribute__((alias("Tavla_FTP")));
+extern __typeof__(Tavla_Flöden) board_streams __attribute__((alias("Tavla_Flöden")));
+extern __typeof__(Tavla_Kanal) board_channel __attribute__((alias("Tavla_Kanal")));
+extern __typeof__(Tavla_NOMAVK) board_yield __attribute__((alias("Tavla_NOMAVK")));
+extern __typeof__(Tavla_Stopp) board_stop __attribute__((alias("Tavla_Stopp")));
+extern __typeof__(Tavla_fel) board_exception __attribute__((alias("Tavla_fel")));
+extern __typeof__(Tavla_uppgift_Skapa) board_task_create __attribute__((alias("Tavla_uppgift_Skapa")));
+extern __typeof__(Tavla_uppgift_status) board_task_state __attribute__((alias("Tavla_uppgift_status")));
+extern __typeof__(보드글자쓰기) board_putc __attribute__((alias("보드글자쓰기")));
+extern __typeof__(보드글자읽기) board_getc __attribute__((alias("보드글자읽기")));
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));
+extern __typeof__(보드예외수준) board_el __attribute__((alias("보드예외수준")));
+extern __typeof__(보드원시글자읽기) board_raw_getc __attribute__((alias("보드원시글자읽기")));
+extern __typeof__(보드준비) board_init __attribute__((alias("보드준비")));
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));
+extern __typeof__(fyllMinnesbyte) memset __attribute__((alias("fyllMinnesbyte")));
+extern __typeof__(kopieraMinnesbyte) memcpy __attribute__((alias("kopieraMinnesbyte")));

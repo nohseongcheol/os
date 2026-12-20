@@ -28,9 +28,9 @@ public final class 되돌림망 {
         }
         return -98;
     }
-    public static int yila_ufako_nkcukacha(int 영역, int 종류, int isiganeko_ixabiso) {
+    public static int yila_ufako_nkcukacha(int 영역, int udidi, int isiganeko_ixabiso) {
         if (영역 != 2) return -97;
-        if (종류 != 2 || (isiganeko_ixabiso != 0 && isiganeko_ixabiso != 17)) return -93;
+        if (udidi != 2 || (isiganeko_ixabiso != 0 && isiganeko_ixabiso != 17)) return -93;
         for (int isithuba_ufako_nkcukacha = 0; isithuba_ufako_nkcukacha < 8; isithuba_ufako_nkcukacha++) if (사용[isithuba_ufako_nkcukacha] == 0) {
             사용[isithuba_ufako_nkcukacha] = 1; iphothi_ixabiso[isithuba_ufako_nkcukacha] = 0; idilesi[isithuba_ufako_nkcukacha] = 0; 앞[isithuba_ufako_nkcukacha] = 0; 개수[isithuba_ufako_nkcukacha] = 0; 받은창구[isithuba_ufako_nkcukacha] = 0;
             return isithuba_ufako_nkcukacha + 32;

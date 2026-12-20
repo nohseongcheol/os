@@ -11,7 +11,7 @@ def povezati_učesnik():
     raščlaniti_VALUE.add_argument('files', nargs='+', help='ime=ELF경로')
     parametar_argument = raščlaniti_VALUE.parse_args()
     if len(parametar_argument.files) > 32:
-        raščlaniti_VALUE.error('program_f5044b9b 최대 32개')
+        raščlaniti_VALUE.error('program_f5044b9b Maksimum 32개')
     항목들 = []
     이름들 = set()
     for stavka_VALUE in parametar_argument.files:

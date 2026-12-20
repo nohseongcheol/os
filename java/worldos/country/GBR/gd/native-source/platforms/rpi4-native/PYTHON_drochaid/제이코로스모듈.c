@@ -60,8 +60,8 @@ static mp_obj_t 화면입력기다리기(void) { return mp_obj_new_int(결과검
 static MP_DEFINE_CONST_FUN_OBJ_0(화면기다림객체, 화면입력기다리기);
 static mp_obj_t cleoc_VALUE(void) { return mp_obj_new_int_from_uint(사용자호출(7, 0, 0, 0, 0, 0, 0)); }
 static MP_DEFINE_CONST_FUN_OBJ_0(cleoc_nì, cleoc_VALUE);
-static mp_obj_t UDP_fosgail(mp_obj_t 접속번호) {
-    int dàta_suidhich = mp_obj_get_int(접속번호); if (dàta_suidhich < 0 || dàta_suidhich > 65535) mp_raise_OSError(MP_EINVAL);
+static mp_obj_t UDP_fosgail(mp_obj_t Àireamh_a_phuirt) {
+    int dàta_suidhich = mp_obj_get_int(Àireamh_a_phuirt); if (dàta_suidhich < 0 || dàta_suidhich > 65535) mp_raise_OSError(MP_EINVAL);
     intptr_t faidhle_làmhrachan = 결과검사(사용자호출(32, AF_INET, SOCK_DGRAM, 0, 0, 0, 0));
     struct pk_sockaddr_in 첫째값 = {0}; 첫째값.sin_family = AF_INET; 첫째값.sin_port = pk_htons(dàta_suidhich); 첫째값.sin_addr.s_addr = 0;
     intptr_t tomhas = 사용자호출(33, faidhle_làmhrachan, (uintptr_t)&첫째값, sizeof(첫째값), 0, 0, 0);
@@ -69,8 +69,8 @@ static mp_obj_t UDP_fosgail(mp_obj_t 접속번호) {
     return mp_obj_new_int(faidhle_làmhrachan);
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(전문열기객체, UDP_fosgail);
-static mp_obj_t UDP_cuir(mp_obj_t faidhle_làmhrachan, mp_obj_t 접속번호, mp_obj_t susbaint_VALUE) {
-    int dàta_suidhich = mp_obj_get_int(접속번호); if (dàta_suidhich < 1 || dàta_suidhich > 65535) mp_raise_OSError(MP_EINVAL);
+static mp_obj_t UDP_cuir(mp_obj_t faidhle_làmhrachan, mp_obj_t Àireamh_a_phuirt, mp_obj_t susbaint_VALUE) {
+    int dàta_suidhich = mp_obj_get_int(Àireamh_a_phuirt); if (dàta_suidhich < 1 || dàta_suidhich > 65535) mp_raise_OSError(MP_EINVAL);
     mp_buffer_info_t dàta; mp_get_buffer_raise(susbaint_VALUE, &dàta, MP_BUFFER_READ);
     struct pk_sockaddr_in 첫째값 = {0}; 첫째값.sin_family = AF_INET; 첫째값.sin_port = pk_htons(dàta_suidhich); 첫째값.sin_addr.s_addr = pk_htonl(0x7f000001);
     return mp_obj_new_int(결과검사(사용자호출(34, mp_obj_get_int(faidhle_làmhrachan), (uintptr_t)dàta.buf, dàta.len, 0, (uintptr_t)&첫째값, sizeof(첫째값))));
@@ -93,9 +93,9 @@ static uint32_t 인터넷주소읽기(mp_obj_t VALUE) {
 }
 static mp_obj_t 전문주소전송(size_t cur_a_steach_COUNT, const mp_obj_t *argamaid_ARRAY) {
     (void)cur_a_steach_COUNT; uint32_t ADDRESS=인터넷주소읽기(argamaid_ARRAY[1]);
-    int 접속번호=mp_obj_get_int(argamaid_ARRAY[2]);if(접속번호<1||접속번호>65535)mp_raise_OSError(MP_EINVAL);
+    int Àireamh_a_phuirt=mp_obj_get_int(argamaid_ARRAY[2]);if(Àireamh_a_phuirt<1||Àireamh_a_phuirt>65535)mp_raise_OSError(MP_EINVAL);
     mp_buffer_info_t dàta;mp_get_buffer_raise(argamaid_ARRAY[3],&dàta,MP_BUFFER_READ);
-    struct pk_sockaddr_in targaid={0};targaid.sin_family=AF_INET;targaid.sin_port=pk_htons(접속번호);targaid.sin_addr.s_addr=pk_htonl(ADDRESS);
+    struct pk_sockaddr_in targaid={0};targaid.sin_family=AF_INET;targaid.sin_port=pk_htons(Àireamh_a_phuirt);targaid.sin_addr.s_addr=pk_htonl(ADDRESS);
     return mp_obj_new_int(결과검사(사용자호출(34,mp_obj_get_int(argamaid_ARRAY[0]),(uintptr_t)dàta.buf,dàta.len,0,(uintptr_t)&targaid,sizeof(targaid))));
 }
 static MP_DEFINE_CONST_FUN_OBJ_VAR_BETWEEN(전문주소전송객체,4,4,전문주소전송);
@@ -113,9 +113,9 @@ static mp_obj_t fosgail_sruth(void) {
 }
 static MP_DEFINE_CONST_FUN_OBJ_0(흐름열기객체,fosgail_sruth);
 static mp_obj_t CONNECT_sruth(mp_obj_t 종단,mp_obj_t ADDRESS_SMS,mp_obj_t INDEX) {
-    int 접속번호=mp_obj_get_int(INDEX); if(접속번호<1||접속번호>65535)mp_raise_OSError(MP_EINVAL);
+    int Àireamh_a_phuirt=mp_obj_get_int(INDEX); if(Àireamh_a_phuirt<1||Àireamh_a_phuirt>65535)mp_raise_OSError(MP_EINVAL);
     struct 인터넷통신주소 ADDRESS={0}; ADDRESS.ADDRESS_teaghlach=neul_teaghlach;
-    ADDRESS.접속번호=망차례짧은수(접속번호); ADDRESS.Seòladh_eadar_lìn.ADDRESS_VALUE=lìonra_àireamh_shlàn(인터넷주소읽기(ADDRESS_SMS));
+    ADDRESS.Àireamh_a_phuirt=망차례짧은수(Àireamh_a_phuirt); ADDRESS.Seòladh_eadar_lìn.ADDRESS_VALUE=lìonra_àireamh_shlàn(인터넷주소읽기(ADDRESS_SMS));
     결과검사(사용자호출(37,mp_obj_get_int(종단),(uintptr_t)&ADDRESS,sizeof(ADDRESS),0,0,0));
     return mp_const_none;
 }

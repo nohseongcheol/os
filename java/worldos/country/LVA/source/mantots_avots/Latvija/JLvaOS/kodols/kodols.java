@@ -3,7 +3,7 @@ package Latvija.JLvaOS.kodols;
 
 import Latvija.JLvaOS.atmiņa_reģions.기억공간관리자;
 import Latvija.JLvaOS.atmiņa_reģions.쪽관리자;
-import Latvija.JLvaOS.입력.입력관리자;
+import Latvija.JLvaOS.Ievade.입력관리자;
 import Latvija.JLvaOS.작업.Process_VALUE;
 import Latvija.JLvaOS.작업.plānotājs;
 import Latvija.JLvaOS.체계호출.체계호출;
@@ -12,7 +12,7 @@ import Latvija.JLvaOS.failu_sistēma.failu_sistēma;
 
 /** Java 관리 커널의 조립과 시작을 담당한다. */
 public final class kodols {
-    private final 하드웨어 ierīce_VALUE;
+    private final aparatūra ierīce_VALUE;
     private final 기억공간관리자 atmiņa_reģions = new 기억공간관리자(32 * 1024 * 1024);
     private final 쪽관리자 쪽관리 = new 쪽관리자();
     private final failu_sistēma failu_sistēma = new failu_sistēma();
@@ -21,7 +21,7 @@ public final class kodols {
     private final Process_VALUE 첫과정;
     private final 체계호출 체계호출;
 
-    public kodols(하드웨어 ierīce_VALUE) {
+    public kodols(aparatūra ierīce_VALUE) {
         this.ierīce_VALUE = ierīce_VALUE;
         첫과정 = plānotājs.첫과정(new 파일서술자표(failu_sistēma));
         체계호출 = new 체계호출(failu_sistēma, 쪽관리, plānotājs, ierīce_VALUE, 입력관리);

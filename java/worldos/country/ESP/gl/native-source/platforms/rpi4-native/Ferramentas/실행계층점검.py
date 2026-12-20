@@ -87,15 +87,15 @@ public class 수신점검 {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             ESCOLLER_elemento = selectors.DefaultSelector()
             ESCOLLER_elemento.register(Proceso_VALOR.stdout, selectors.EVENT_READ)
-            def 받기(mostrar_VALOR=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def 받기(mostrar_VALOR=b'jkoros-native> ', 처음=0, Límite=60):
+                끝 = time.monotonic() + Límite
                 while mostrar_VALOR not in LOG_fila[처음:]:
                     if time.monotonic() > 끝 or Proceso_VALOR.poll() is not None:
                         raise AssertionError('Missing ' + repr(mostrar_VALOR) + '\n' + LOG_fila[처음:].decode('utf-8', 'replace'))
                     for Chave_VALOR, _ in ESCOLLER_elemento.select(.05):
-                        조각 = Chave_VALOR.fileobj.read(65536)
-                        if 조각:
-                            LOG_fila.extend(조각)
+                        fragmento = Chave_VALOR.fileobj.read(65536)
+                        if fragmento:
+                            LOG_fila.extend(fragmento)
                 return LOG_fila[처음:].decode('utf-8', 'replace').replace('\r\n', '\n')
             def enviar(datos):
                 Proceso_VALOR.stdin.write(datos)
@@ -164,7 +164,7 @@ public class 수신점검 {
                     assert 'OUTBOUND_TCP_UDP_PASS' in Texto and 'exit 0' in Texto, Texto
                     assert punto_VALOR.수신됨 == {'tcp': 'TCP 한글\n'.encode(), 'udp': 'UDP 한글'.encode()}, punto_VALOR.수신됨
                     assert not punto_VALOR.오류들, punto_VALOR.오류들
-                    informe_VALOR['outbound_peers'] = {종류: datos.decode() for 종류, datos in punto_VALOR.수신됨.items()}
+                    informe_VALOR['outbound_peers'] = {tipo: datos.decode() for tipo, datos in punto_VALOR.수신됨.items()}
                 처음 = len(LOG_fila)
                 enviar('java 수신점검\n'.encode())
                 받기(b'INBOUND_READY\r\n', 처음)
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOG_fila)
                 enviar('java 창예제\n'.encode())
-                받기('GUI 예제 준비: 창예제\r\n'.encode(), 처음)
+                받기('GUI exemplo 준비: 창예제\r\n'.encode(), 처음)
                 처음 = len(LOG_fila)
                 enviar(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

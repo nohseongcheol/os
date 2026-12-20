@@ -3,7 +3,7 @@ package Молдова.JMdaOS.Ядро;
 
 import Молдова.JMdaOS.Пам_ять_область.기억공간관리자;
 import Молдова.JMdaOS.Пам_ять_область.쪽관리자;
-import Молдова.JMdaOS.입력.입력관리자;
+import Молдова.JMdaOS.вхід.입력관리자;
 import Молдова.JMdaOS.작업.процес_значення;
 import Молдова.JMdaOS.작업.планувальник;
 import Молдова.JMdaOS.системний_виклик.системний_виклик;

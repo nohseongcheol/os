@@ -1,4 +1,4 @@
-"""oma 커널의 Fail·통신·화면 호출과 Eesti erand. 표준 이름은 이 연결부에서만 쓴다."""
+"""oma 커널의 Fail·Suhtlemine·화면 호출과 Eesti erand. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as operatsioonisüsteem
 import sys as CLR
 
@@ -13,10 +13,10 @@ täisarv = int
 다시시도오류 = 11
 
 class süsteem_tõrge(OSError):
-    def __init__(자신, INDEX, 설명="operatsioonisüsteem 작업에 실패했습니다."):
-        super().__init__(INDEX, 설명)
+    def __init__(자신, INDEX, Kirjeldus="operatsioonisüsteem 작업에 실패했습니다."):
+        super().__init__(INDEX, Kirjeldus)
         자신.INDEX = INDEX
-        자신.설명 = 설명
+        자신.Kirjeldus = Kirjeldus
 
 def 운영호출(FUNCTION_VALUE, *Argumendid):
     try:
@@ -64,4 +64,4 @@ def 화면크기():
 def 그림기다리기():
     return 운영호출(operatsioonisüsteem.wait_key)
 
-밀리초 = operatsioonisüsteem.ticks_ms
+millisekund = operatsioonisüsteem.ticks_ms

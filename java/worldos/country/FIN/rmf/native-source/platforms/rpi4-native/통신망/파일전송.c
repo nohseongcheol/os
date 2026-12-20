@@ -40,12 +40,12 @@ int 파일전송제어(int 동작) {
     int 반환값 = 망주소묶기(수신창구, 망상태읽기(0,0), 21); if (!반환값) 반환값 = 연결기다리기(수신창구);
     if (반환값 < 0) { 통신닫기(수신창구); 수신창구 = -1; } return 반환값;
 }
-static int 경로(const char *이름) {
-    unsigned 개수 = 0; if (*이름 == '/') 이름++;
-    if (!*이름 || 같은지(이름, ".") || 같은지(이름, "..")) return 0;
+static int 경로(const char *nau) {
+    unsigned 개수 = 0; if (*nau == '/') nau++;
+    if (!*nau || 같은지(nau, ".") || 같은지(nau, "..")) return 0;
     파일이름[개수++] = '/';
-    while (*이름) {
-        unsigned char 문자값 = *이름++;
+    while (*nau) {
+        unsigned char 문자값 = *nau++;
         if (개수 >= 63 || 문자값 < 32 || 문자값 == 127 || 문자값 == '/' || 문자값 == '\\') return 0;
         파일이름[개수++] = 문자값;
     }
@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == 응답크기) { 응답크기 = 응답전송량 = 0; if (끝내기) 연결끊기(); }
 }
+
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));
+extern __typeof__(파일전송제어) ftp_control __attribute__((alias("파일전송제어")));

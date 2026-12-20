@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ھەقىقىي_مەلۇمات raspi4b 부팅, UART 입력, 재실행, framebuffer 픽셀을 검사한다."""
+"""ھەقىقىي_مەلۇمات raspi4b 부팅, UART كىرگۈز, 재실행, framebuffer 픽셀을 검사한다."""
 import hashlib
 import json
 from pathlib import Path
@@ -47,7 +47,7 @@ def ئىجرا_قىل_2():
                        '안녕하세요 · 日本語 · العربية · 😀'.encode('utf-8'), b'NATIVE READY']
             for 확인표시 in 확인표시들:
                 assert 확인표시 in 대화기록, 확인표시
-            # GTK 없는 현재 호스트에서도 VNC로 ھەقىقىي_مەلۇمات GUI를 볼 수 있어야 한다.
+            # GTK 없는 현재 호스트에서도 VNC로 ھەقىقىي_مەلۇمات GUI를 볼 سان 있어야 한다.
             with socket.socket(socket.AF_UNIX) as 화면접속자:
                 화면접속자.settimeout(5); 화면접속자.connect(str(Path(작업경로) / 'vnc.sock'))
                 def 정확한값(چوڭلۇقى):
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             قاپ('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             سىزىش_يول = 출력결과 / 'java-framebuffer'; سىزىش_يول.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(كۆرسىتىش_يىلتىز / 'dist/jkoros-native-korean.jar'), '-d', str(سىزىش_يول), str(كۆرسىتىش_يىلتىز / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(كۆرسىتىش_يىلتىز / 'dist/jkoros-native-korean.jar'), '-d', str(سىزىش_يول), str(كۆرسىتىش_يىلتىز / '시험/Java/화면시험.java')])
             يۈكلىمەك_ھۆججەت('화면시험.class', (سىزىش_يول / '화면시험.class').read_bytes())
-            قاپ('java 화면시험', ['화면 كەسمە 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            قاپ('java 화면시험', ['ئېكران كەسمە رەت_قىل', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             قاپ('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as ئابۇنىتېر:
                 ئابۇنىتېر.settimeout(10)

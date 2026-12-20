@@ -53,9 +53,9 @@ def Suorita_2():
                 def VERTAA_ARVO(Koko):
                     TULOS = b''
                     while len(TULOS) < Koko:
-                        조각 = 화면접속자.recv(Koko - len(TULOS))
-                        if not 조각: raise AssertionError('VNC disconnected')
-                        TULOS += 조각
+                        fragmentti = 화면접속자.recv(Koko - len(TULOS))
+                        if not fragmentti: raise AssertionError('VNC disconnected')
+                        TULOS += fragmentti
                     return TULOS
                 assert VERTAA_ARVO(12) == b'RFB 003.008\n'
                 화면접속자.sendall(b'RFB 003.008\n')
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             liittymä('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             piirustus_polku = tulos / 'java-framebuffer'; piirustus_polku.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(aloite_juuri / 'dist/jkoros-native-korean.jar'), '-d', str(piirustus_polku), str(aloite_juuri / 'testit/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(aloite_juuri / 'dist/jkoros-native-korean.jar'), '-d', str(piirustus_polku), str(aloite_juuri / 'testit/Java/화면시험.java')])
             Upload_Files('화면시험.class', (piirustus_polku / '화면시험.class').read_bytes())
-            liittymä('java 화면시험', ['화면 leikata hylkää_ARVO_e3ecc00b', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            liittymä('java 화면시험', ['kuvaruutu leikata hylkää_ARVO_e3ecc00b', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             liittymä('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as asiakas:
                 asiakas.settimeout(10)

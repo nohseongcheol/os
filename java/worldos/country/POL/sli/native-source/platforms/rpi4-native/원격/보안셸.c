@@ -33,15 +33,15 @@ static int 듣는곳=-1,상대=-1,인증됨,셸시작됨,명령형,끝상태=-1,
 static uintptr_t 접속시각,재접속시각,닫는시각;
 static unsigned char 입력줄[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
-static void 진단(const char *말,unsigned 값) {
+static void 진단(const char *말,unsigned Kennung_oder_Dateinoame) {
     while(*말)보드글자쓰기(*말++);
-    char 숫자[12];unsigned 수=0;do{숫자[수++]='0'+값%10;값/=10;}while(값);
+    char 숫자[12];unsigned 수=0;do{숫자[수++]='0'+Kennung_oder_Dateinoame%10;Kennung_oder_Dateinoame/=10;}while(Kennung_oder_Dateinoame);
     while(수)보드글자쓰기(숫자[--수]);보드글자쓰기(10);
 }
-static assh_status_t 기억마련(void *자료,void **주소,size_t 크기,enum assh_alloc_type_e 종류) {
+static assh_status_t 기억마련(void *자료,void **주소,size_t Greeße,enum assh_alloc_type_e 종류) {
     (void)자료;(void)종류;
-    if(!크기){원격해제(*주소);*주소=0;return ASSH_OK;}
-    void *새주소=원격재할당(*주소,크기);
+    if(!Greeße){원격해제(*주소);*주소=0;return ASSH_OK;}
+    void *새주소=원격재할당(*주소,Greeße);
     if(!새주소)return ASSH_ERR_MEM;*주소=새주소;return ASSH_OK;
 }
 static assh_status_t 난수준비(struct assh_context_s *자료,const struct assh_buffer_s *씨앗) {

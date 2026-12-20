@@ -1,7 +1,7 @@
 #include <string.h>
 #include <stdio.h>
 #include <unistd.h>
-size_t strlen(const char *virkne_VALUE) { size_t 길이 = 0; while (virkne_VALUE[길이]) 길이++; return 길이; }
+size_t strlen(const char *virkne_VALUE) { size_t garums = 0; while (virkne_VALUE[garums]) garums++; return garums; }
 int strcmp(const char *priekšējā_VALUE, const char *ATPAKAĻ_VALUE) {
     while (*priekšējā_VALUE && *priekšējā_VALUE == *ATPAKAĻ_VALUE) { priekšējā_VALUE++; ATPAKAĻ_VALUE++; }
     return (unsigned char)*priekšējā_VALUE - (unsigned char)*ATPAKAĻ_VALUE;
@@ -23,7 +23,7 @@ void *memset(void *mērķis_VALUE, int VALUE, size_t byte_COUNT) {
 }
 int putchar(int 문자) { unsigned char VALUE = 문자; return write(1, &VALUE, 1) == 1 ? VALUE : EOF; }
 int puts(const char *virkne_VALUE) {
-    size_t 길이 = strlen(virkne_VALUE), Novietojums = 0;
-    while (Novietojums < 길이) { ssize_t mērs = write(1, virkne_VALUE + Novietojums, 길이 - Novietojums); if (mērs <= 0) return EOF; Novietojums += mērs; }
+    size_t garums = strlen(virkne_VALUE), Novietojums = 0;
+    while (Novietojums < garums) { ssize_t mērs = write(1, virkne_VALUE + Novietojums, garums - Novietojums); if (mērs <= 0) return EOF; Novietojums += mērs; }
     return putchar('\n') == EOF ? EOF : 0;
 }

@@ -38,5 +38,457 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Ӗнерлевсем",
+      "오류": "Йăнăш",
+      "이름": "Ят",
+      "크기": "Виҫи",
+      "파일": "файл",
+      "도구": "Хатĕрсем",
+      "취소": "Çырмасăр_хăвар",
+      "파일명": "Файл_ячĕ",
+      "값": "Пӗлтерӗш",
+      "글쇠판": "пускӑч_хӑми",
+      "길이": "тӑршшӗ",
+      "너비": "сарлакӑшӗ",
+      "높이": "ҫӳллӗшӗ",
+      "둘": "иккӗ",
+      "밀리초": "мҫ",
+      "색": "тӗс",
+      "설명": "Ӑнлантарни",
+      "셋째": "виҫҫӗмӗш",
+      "소유자": "хуҫа",
+      "암호": "Пароль",
+      "언어": "Чӗлхе",
+      "왼쪽": "сулахай",
+      "자료": "панӑлӑхсем",
+      "접두": "Префикс",
+      "정수": "тулли_хисеп",
+      "첫째": "пӗрремӗш",
+      "초": "ҫ",
+      "판번호": "Верси",
+      "하나": "пӗрре",
+      "화소": "пкс",
+      "가운데": "вар",
+      "나누기": "пайлану_шултра_палли",
+      "나라": "ҫӗршыв",
+      "넷째": "тӑваттӑмӗш",
+      "다섯째": "пиллӗкмӗш",
+      "단계": "сыпӑк",
+      "단어": "сӑмах",
+      "더하기": "кӗлетке_палли",
+      "둘째": "иккӗмӗш",
+      "량": "им_сум",
+      "목표": "вир",
+      "빼기": "вулав_палли",
+      "수": "номер",
+      "시간": "вӑхӑт",
+      "위치": "вырӑн",
+      "폴더": "папка",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_сӑмах",
+      "test_언어": "test_Чӗлхе",
+      "닫기": "Хуп",
+      "도움말": "Пулӑшу"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "вар",
+      "wikt-native/Chuvash",
+      {
+        "entry_language": "Chuvash",
+        "form": "*ȫŕ",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "값": [
+      "Пӗлтерӗш",
+      "mw/redirect-value"
+    ],
+    "글쇠판": [
+      "пускӑч хӑми",
+      "cldr/keyboard"
+    ],
+    "길이": [
+      "тӑршшӗ",
+      "wd/P2043"
+    ],
+    "나누기": [
+      "пайлану шултра палли",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "ҫӗршыв",
+      "wikt-native/Chuvash",
+      {
+        "entry_language": "Chuvash",
+        "form": "*yẹr",
+        "language": "trk-pro",
+        "relation": "derived"
+      }
+    ],
+    "너비": [
+      "сарлакӑшӗ",
+      "wd/P2049"
+    ],
+    "넷째": [
+      "тӑваттӑмӗш",
+      "wikt-native/Chuvash"
+    ],
+    "높이": [
+      "ҫӳллӗшӗ",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "пиллӗкмӗш",
+      "wikt-native/Chuvash"
+    ],
+    "단계": [
+      "сыпӑк",
+      "wikt-native/Chuvash"
+    ],
+    "단어": [
+      "сӑмах",
+      "wikt-native/Chuvash"
+    ],
+    "닫기": [
+      "Хуп",
+      "commonvoice/cv/pages/profile/info.ftl#profile-close"
+    ],
+    "더하기": [
+      "кӗлетке палли",
+      "cldr/annotation-➕"
+    ],
+    "도움말": [
+      "Пулӑшу",
+      "commonvoice/cv/pages/common.ftl#help"
+    ],
+    "둘": [
+      "иккӗ",
+      "wikt/two",
+      {
+        "entry_language": "Chuvash",
+        "form": "اك",
+        "language": "xbo-vol",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "иккӗмӗш",
+      "wikt-native/Chuvash"
+    ],
+    "량": [
+      "им-сум",
+      "plm/28558354/chv-000"
+    ],
+    "목표": [
+      "вир",
+      "wikt-native/Chuvash"
+    ],
+    "밀리초": [
+      "мҫ",
+      "cldr/duration-millisecond"
+    ],
+    "빼기": [
+      "вулав палли",
+      "cldr/annotation-➖"
+    ],
+    "색": [
+      "тӗс",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Ӑнлантарни",
+      "mw/listfiles_description"
+    ],
+    "설정": [
+      "Ӗнерлевсем",
+      "commonvoice/cv/pages/profile/info.ftl#settings"
+    ],
+    "셋째": [
+      "виҫҫӗмӗш",
+      "wikt/third"
+    ],
+    "소유자": [
+      "хуҫа",
+      "wikt/owner"
+    ],
+    "수": [
+      "номер",
+      "plm/37301377/chv-000"
+    ],
+    "시간": [
+      "вӑхӑт",
+      "plm/27951667/chv-000",
+      {
+        "entry_language_code": "cv",
+        "form": "وَقْت",
+        "language": "ar",
+        "relation": "derived"
+      }
+    ],
+    "암호": [
+      "Пароль",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Чӗлхе",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "cv",
+        "form": "*til",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "сулахай",
+      "panlex/207/chv-000/200"
+    ],
+    "위치": [
+      "вырӑн",
+      "plm/28568461/chv-000"
+    ],
+    "이름": [
+      "Ят",
+      "wd/Q82799",
+      {
+        "entry_language_code": "cv",
+        "form": "*āt",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자료": [
+      "панӑлӑхсем",
+      "wikt/data"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "Префикс",
+      "mw/interwiki-prefix-label"
+    ],
+    "정수": [
+      "тулли хисеп",
+      "wd/Q12503"
+    ],
+    "첫째": [
+      "пӗрремӗш",
+      "wikt/first"
+    ],
+    "초": [
+      "ҫ",
+      "cldr/duration-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Верси",
+      "mw/version-software-version"
+    ],
+    "폴더": [
+      "папка",
+      "cldr/annotation-📁"
+    ],
+    "하나": [
+      "пӗрре",
+      "wikt/one"
+    ],
+    "화소": [
+      "пкс",
+      "cldr/graphics-pixel"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Chuvash/вар": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B2%D0%B0%D1%80#Chuvash",
+      "language": "cv"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wd/P2043": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2043.json",
+      "revision": 2581058780
+    },
+    "wikt-native/Chuvash/ҫӗршыв": {
+      "url": "https://en.wiktionary.org/wiki/%D2%AB%D3%97%D1%80%D1%88%D1%8B%D0%B2#Chuvash",
+      "language": "cv"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt-native/Chuvash/тӑваттӑмӗш": {
+      "url": "https://en.wiktionary.org/wiki/%D1%82%D3%91%D0%B2%D0%B0%D1%82%D1%82%D3%91%D0%BC%D3%97%D1%88#Chuvash",
+      "language": "cv"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt-native/Chuvash/пиллӗкмӗш": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BF%D0%B8%D0%BB%D0%BB%D3%97%D0%BA%D0%BC%D3%97%D1%88#Chuvash",
+      "language": "cv"
+    },
+    "wikt-native/Chuvash/сыпӑк": {
+      "url": "https://en.wiktionary.org/wiki/%D1%81%D1%8B%D0%BF%D3%91%D0%BA#Chuvash",
+      "language": "cv"
+    },
+    "wikt-native/Chuvash/сӑмах": {
+      "url": "https://en.wiktionary.org/wiki/%D1%81%D3%91%D0%BC%D0%B0%D1%85#Chuvash",
+      "language": "cv"
+    },
+    "commonvoice/cv/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/cv/pages/profile/info.ftl"
+    },
+    "commonvoice/cv/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/cv/pages/common.ftl"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Chuvash/иккӗмӗш": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B8%D0%BA%D0%BA%D3%97%D0%BC%D3%97%D1%88#Chuvash",
+      "language": "cv"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt-native/Chuvash/вир": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B2%D0%B8%D1%80#Chuvash",
+      "language": "cv"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "commonvoice/cv/pages/profile/info.ftl#settings": {
+      "key": "settings",
+      "english": "Settings",
+      "korean": "설정",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/cv/pages/profile/info.ftl"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt/owner": {
+      "url": "https://en.wiktionary.org/wiki/owner#English"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "wikt/data": {
+      "url": "https://en.wiktionary.org/wiki/data#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_сӑмах",
+      "subject_role": "단어",
+      "attestation": [
+        "сӑмах",
+        "wikt-native/Chuvash"
+      ],
+      "sources": {
+        "wikt-native/Chuvash/сӑмах": {
+          "url": "https://en.wiktionary.org/wiki/%D1%81%D3%91%D0%BC%D0%B0%D1%85#Chuvash",
+          "language": "cv"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Чӗлхе",
+      "subject_role": "언어",
+      "attestation": [
+        "Чӗлхе",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "cv",
+          "form": "*til",
+          "language": "trk-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

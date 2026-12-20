@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int nuku_tūranga(int INDEX, int 거리, int whakaatu_pūtake) {
+    public int nuku_tūranga(int INDEX, int mataratanga, int whakaatu_pūtake) {
         서술자 tāurunga_uara = 서술자들.get(Integer.valueOf(INDEX));
         if (tāurunga_uara == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = Papamuri_uara + 거리;
+        int 새위치 = Papamuri_uara + mataratanga;
         if (새위치 < 0) {
             return -22;
         }

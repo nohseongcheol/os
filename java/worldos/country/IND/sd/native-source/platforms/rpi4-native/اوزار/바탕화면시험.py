@@ -61,7 +61,7 @@ def هلائڻ():
             까지('한글 읽'.encode(),آف_سيٽ_قدر); 까지(b'jkoros-native> ',آف_سيٽ_قدر)
             آف_سيٽ_قدر=len(대화기록); 글자입력('help ko\n')
             까지('한/영 ڪليد_قدر, Shift+Space 또는 F9'.encode(),آف_سيٽ_قدر); 까지(b'jkoros-native> ',آف_سيٽ_قدر)
-            آف_سيٽ_قدر=len(대화기록); 글자입력('clear\necho "VNC 한글 입력 😀"\n'); 까지('VNC 한글 입력 😀\r\n'.encode(),آف_سيٽ_قدر)
+            آف_سيٽ_قدر=len(대화기록); 글자입력('clear\necho "VNC 한글 اِن_پُٽ 😀"\n'); 까지('VNC 한글 اِن_پُٽ 😀\r\n'.encode(),آف_سيٽ_قدر)
             آف_سيٽ_قدر=len(대화기록); 누름값(0xffe3); 누름값(ord('u')); 누름값(ord('u'),False); 누름값(0xffe3,False); 글자입력('echo CONTROL_OK\n'); 까지(b'\r\nCONTROL_OK\r\n',آف_سيٽ_قدر)
             # A shared clipboard is not a paste command. Require explicit Ctrl+Shift+V.
             تراشه_تختو_قدر='echo "چپڪايو_قدر 완료"\n'.encode(); آف_سيٽ_قدر=len(대화기록)

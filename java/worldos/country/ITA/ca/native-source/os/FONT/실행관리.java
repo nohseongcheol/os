@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** Lectura 전용 Executa_ordre 묶음의 ELF32 validar, 인수 desviar_VALOR, 한 번에 한 usuari Procés_VALOR Executa_ordre. */
+/** Lectura 전용 Executa_ordre 묶음의 ELF32 validar, argument desviar_VALOR, 한 번에 한 usuari Procés_VALOR Executa_ordre. */
 public final class 실행관리 {
     static final int Inici_usuari_programa = 0x04000000;
     static final int usuari_finalitzar = 0x04400000;
@@ -35,13 +35,13 @@ public final class 실행관리 {
         }
     }
 
-    static int BUSCA_introducció(int[] 입력, int Executa_2, int durada_VALOR) {
+    static int BUSCA_introducció(int[] Entrada, int Executa_2, int durada_VALOR) {
         if (durada_VALOR <= 0 || durada_VALOR >= 16) return 0;
         for (int INDEX = 0; INDEX < Grup_COMPT(); INDEX++) {
             int introducció_VALOR = dispositiu_VALOR.실행묶음() + 8 + INDEX * 24;
             boolean 같음 = dispositiu_VALOR.tancar_Memòria(introducció_VALOR + durada_VALOR) == 0;
             for (int caràcter_VALOR = 0; caràcter_VALOR < durada_VALOR; caràcter_VALOR++)
-                if (입력[Executa_2 + caràcter_VALOR] != dispositiu_VALOR.tancar_Memòria(introducció_VALOR + caràcter_VALOR)) 같음 = false;
+                if (Entrada[Executa_2 + caràcter_VALOR] != dispositiu_VALOR.tancar_Memòria(introducció_VALOR + caràcter_VALOR)) 같음 = false;
             if (같음) return introducció_VALOR;
         }
         return 0;
@@ -78,11 +78,11 @@ public final class 실행관리 {
         return 실행가능 ? introducció_p_VALOR : -8;
     }
 
-    static int Executa_ordre(int[] 입력, int Executa_2, int durada_VALOR) {
-        while (Executa_2 < durada_VALOR && 입력[Executa_2] == ' ') Executa_2++;
+    static int Executa_ordre(int[] Entrada, int Executa_2, int durada_VALOR) {
+        while (Executa_2 < durada_VALOR && Entrada[Executa_2] == ' ') Executa_2++;
         int 끝 = Executa_2;
-        while (끝 < durada_VALOR && 입력[끝] != ' ') 끝++;
-        int introducció_VALOR = BUSCA_introducció(입력, Executa_2, 끝 - Executa_2);
+        while (끝 < durada_VALOR && Entrada[끝] != ' ') 끝++;
+        int introducció_VALOR = BUSCA_introducció(Entrada, Executa_2, 끝 - Executa_2);
         if (introducció_VALOR == 0) return -2;
         int Posició = 수(introducció_VALOR + 16), Mida = 수(introducció_VALOR + 20);
         if (Posició < 8 + Grup_COMPT() * 24 || Mida < 52 || Posició > dispositiu_VALOR.실행묶음크기() - Mida) return -8;
@@ -100,14 +100,14 @@ public final class 실행관리 {
         arg_COMPT = 0;
         int Store_VALOR = arg_Inici;
         while (끝 < durada_VALOR) {
-            while (끝 < durada_VALOR && 입력[끝] == ' ') 끝++;
+            while (끝 < durada_VALOR && Entrada[끝] == ' ') 끝++;
             if (끝 == durada_VALOR) break;
             if (arg_COMPT == arg_ADREÇA.length) return -22;
             Executa_2 = 끝;
-            while (끝 < durada_VALOR && 입력[끝] != ' ') 끝++;
+            while (끝 < durada_VALOR && Entrada[끝] != ' ') 끝++;
             arg_ADREÇA[arg_COMPT++] = Store_VALOR;
             수쓰기(Store_VALOR, 끝 - Executa_2);
-            for (int caràcter_VALOR = Executa_2; caràcter_VALOR < 끝; caràcter_VALOR++) 수쓰기(Store_VALOR + 4 + (caràcter_VALOR - Executa_2) * 4, 입력[caràcter_VALOR]);
+            for (int caràcter_VALOR = Executa_2; caràcter_VALOR < 끝; caràcter_VALOR++) 수쓰기(Store_VALOR + 4 + (caràcter_VALOR - Executa_2) * 4, Entrada[caràcter_VALOR]);
             Store_VALOR += 4 + (끝 - Executa_2) * 4;
         }
         xarxa_Pila.NETEJA_Procés();

@@ -25,7 +25,7 @@ def Izvrši_naredba():
     # generirati AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Spoji_se 이름만 유지한다.
     머리 = ['/* hrvatski izvor_stablo 이름과 기존 stroj Spoji_se slučaj_VALUE. 자동 generirati: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
-    머리 += ['#define '+새이름+' '+옛이름 for 옛이름,새이름 in sorted(veza_tablica.items())]
+    머리 += ['#define '+Novi_naziv+' '+옛이름 for 옛이름,Novi_naziv in sorted(veza_tablica.items())]
     머리 += ['#endif','']
     (akcija_korijen/'명명/기계연결이름.h').write_text('\n'.join(머리))
     Promjene_Popis = defaultdict(dict)
@@ -36,12 +36,12 @@ def Izvrši_naredba():
     odbaci_VALUE = []
     for Datoteka,promijeniti_VALUE in Promjene_Popis.items():
         PUTANJA = Path(Datoteka); 원본 = PUTANJA.read_bytes(); podaci = 원본
-        for pomak_VALUE,(옛이름,새이름) in sorted(promijeniti_VALUE.items(),reverse=True):
+        for pomak_VALUE,(옛이름,Novi_naziv) in sorted(promijeniti_VALUE.items(),reverse=True):
             끝 = pomak_VALUE+len(옛이름.encode())
             if 원본[pomak_VALUE:끝] != 옛이름.encode():
                 odbaci_VALUE.append((str(PUTANJA.relative_to(akcija_korijen)),pomak_VALUE,옛이름));continue
-            podaci = podaci[:pomak_VALUE]+새이름.encode()+podaci[끝:]
-            LOG_zapis.append('{}\t{}\t{}\t{}'.format(PUTANJA.relative_to(akcija_korijen),pomak_VALUE,옛이름,새이름))
+            podaci = podaci[:pomak_VALUE]+Novi_naziv.encode()+podaci[끝:]
+            LOG_zapis.append('{}\t{}\t{}\t{}'.format(PUTANJA.relative_to(akcija_korijen),pomak_VALUE,옛이름,Novi_naziv))
         PUTANJA.write_bytes(podaci)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')

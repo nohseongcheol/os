@@ -27,8 +27,8 @@ def Izvedi_ukaz():
     일꾼 = threading.Thread(target=odmev_odgovor, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            računalnik = navidezni_računalnik(Položaj / ('build/kernel.' + 종류), 종류)
+        for vrsta in ('elf', 'iso'):
+            računalnik = navidezni_računalnik(Položaj / ('build/kernel.' + vrsta), vrsta)
             try:
                 for sprint_VALUE in range(2):
                     računalnik.Ukaz('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
@@ -42,8 +42,8 @@ def Izvedi_ukaz():
                 računalnik.Ukaz('javac Hello.java', ['Exit: 0'])
                 računalnik.Ukaz('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 računalnik.Ukaz('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                REZULTAT[종류] = računalnik.LOG_zapis.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX Datoteka/공유 Položaj/삭제 수명/naslov zaščititi_VALUE/UDP/표준 입력/기존 Java', flush=True)
+                REZULTAT[vrsta] = računalnik.LOG_zapis.decode('utf-8', 'replace')
+                print('PASS:', vrsta, 'POSIX Datoteka/공유 Položaj/삭제 수명/naslov zaščititi_VALUE/UDP/표준 Vnos/기존 Java', flush=True)
             finally:
                 računalnik.Zapri()
         assert b'posix-udp' in RECEIVED_podatki and b'truncate' in RECEIVED_podatki and b'' in RECEIVED_podatki

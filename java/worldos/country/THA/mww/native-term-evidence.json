@@ -38,5 +38,207 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "test_낱말": "test_lo_lus",
+      "test_언어": "test_lus",
+      "기계": "tshuab",
+      "길이": "qhov_ntev",
+      "높이": "qhov_siab",
+      "단어": "lo_lus",
+      "둘": "ob",
+      "색": "xim",
+      "언어": "lus",
+      "이름": "lub_npe",
+      "자바": "Java",
+      "파이썬": "Python",
+      "하나": "ib"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "기계": [
+      "tshuab",
+      "community/mww/기계"
+    ],
+    "길이": [
+      "qhov ntev",
+      "community/mww/길이"
+    ],
+    "높이": [
+      "qhov siab",
+      "community/mww/높이"
+    ],
+    "단어": [
+      "lo lus",
+      "community/mww/단어"
+    ],
+    "둘": [
+      "ob",
+      "community/mww/둘"
+    ],
+    "색": [
+      "xim",
+      "community/mww/색"
+    ],
+    "언어": [
+      "lus",
+      "community/mww/언어"
+    ],
+    "이름": [
+      "lub npe",
+      "community/mww/이름"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ib",
+      "community/mww/하나"
+    ]
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_lo_lus",
+      "subject_role": "단어",
+      "attestation": [
+        "lo lus",
+        "community/mww/단어"
+      ],
+      "sources": {
+        "community/mww/단어": {
+          "language": "mww",
+          "orthography": "Romanized Popular Alphabet",
+          "orthography_source": "https://arhiiv.eki.ee/knab/lat/kblhmn2.pdf",
+          "script": "Latn",
+          "spelling": "lo lus",
+          "url": "https://en.wiktionary.org/wiki/lo_lus#White_Hmong"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_lus",
+      "subject_role": "언어",
+      "attestation": [
+        "lus",
+        "community/mww/언어"
+      ],
+      "sources": {
+        "community/mww/언어": {
+          "language": "mww",
+          "orthography": "Romanized Popular Alphabet",
+          "orthography_source": "https://arhiiv.eki.ee/knab/lat/kblhmn2.pdf",
+          "script": "Latn",
+          "spelling": "lus",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/blob/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/mww.tsv"
+        }
+      }
+    }
+  },
+  "dictionary_sources": {
+    "community/mww/기계": {
+      "language": "mww",
+      "orthography": "Romanized Popular Alphabet",
+      "orthography_source": "https://arhiiv.eki.ee/knab/lat/kblhmn2.pdf",
+      "script": "Latn",
+      "spelling": "tshuab",
+      "url": "https://en.wiktionary.org/wiki/tshuab#White_Hmong"
+    },
+    "community/mww/길이": {
+      "language": "mww",
+      "orthography": "Romanized Popular Alphabet",
+      "orthography_source": "https://arhiiv.eki.ee/knab/lat/kblhmn2.pdf",
+      "script": "Latn",
+      "spelling": "qhov ntev",
+      "url": "https://en.wiktionary.org/wiki/qhov_ntev#White_Hmong"
+    },
+    "community/mww/높이": {
+      "language": "mww",
+      "orthography": "Romanized Popular Alphabet",
+      "orthography_source": "https://arhiiv.eki.ee/knab/lat/kblhmn2.pdf",
+      "script": "Latn",
+      "spelling": "qhov siab",
+      "url": "https://en.wiktionary.org/wiki/qhov_siab#White_Hmong"
+    },
+    "community/mww/단어": {
+      "language": "mww",
+      "orthography": "Romanized Popular Alphabet",
+      "orthography_source": "https://arhiiv.eki.ee/knab/lat/kblhmn2.pdf",
+      "script": "Latn",
+      "spelling": "lo lus",
+      "url": "https://en.wiktionary.org/wiki/lo_lus#White_Hmong"
+    },
+    "community/mww/둘": {
+      "language": "mww",
+      "orthography": "Romanized Popular Alphabet",
+      "orthography_source": "https://arhiiv.eki.ee/knab/lat/kblhmn2.pdf",
+      "script": "Latn",
+      "spelling": "ob",
+      "url": "https://hmonglessons.com/wp-content/uploads/2010/03/Beginner-Vocabulary-Lesson-1-5.pdf#page=7"
+    },
+    "community/mww/색": {
+      "language": "mww",
+      "orthography": "Romanized Popular Alphabet",
+      "orthography_source": "https://arhiiv.eki.ee/knab/lat/kblhmn2.pdf",
+      "script": "Latn",
+      "spelling": "xim",
+      "url": "https://en.wiktionary.org/wiki/xim#White_Hmong"
+    },
+    "community/mww/언어": {
+      "language": "mww",
+      "orthography": "Romanized Popular Alphabet",
+      "orthography_source": "https://arhiiv.eki.ee/knab/lat/kblhmn2.pdf",
+      "script": "Latn",
+      "spelling": "lus",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/blob/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/mww.tsv"
+    },
+    "community/mww/이름": {
+      "language": "mww",
+      "orthography": "Romanized Popular Alphabet",
+      "orthography_source": "https://arhiiv.eki.ee/knab/lat/kblhmn2.pdf",
+      "script": "Latn",
+      "spelling": "lub npe",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/blob/0422f0e60f39a5ed9306ee637555789fdc5b5837/data/mww.tsv"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "community/mww/하나": {
+      "language": "mww",
+      "orthography": "Romanized Popular Alphabet",
+      "orthography_source": "https://arhiiv.eki.ee/knab/lat/kblhmn2.pdf",
+      "script": "Latn",
+      "spelling": "ib",
+      "url": "https://hmonglessons.com/wp-content/uploads/2010/03/Beginner-Vocabulary-Lesson-1-5.pdf#page=7"
+    }
   }
 }

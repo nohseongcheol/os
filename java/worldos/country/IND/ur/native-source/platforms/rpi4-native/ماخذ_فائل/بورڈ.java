@@ -1,19 +1,19 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** ARM64 مشین 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
+/** ARM64 مشین حلقہ. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class بورڈ {
     public static native int 표시화소읽기(int 가로, int عمودی_پوزیشن_ٹھیک_کریں);
-    public static native void لکھیں_ڈسپلے_پکسل(int 가로, int عمودی_پوزیشن_ٹھیک_کریں, int 색);
+    public static native void لکھیں_ڈسپلے_پکسل(int 가로, int عمودی_پوزیشن_ٹھیک_کریں, int رنگ);
     public static native int سایہ_کاری(int 종류, int عمل);
     public static native void اختتام_بعید_حکم(int حالت_قدر);
     public static native void بعید_انتظار(int حالت_قدر);
     public static native void 직렬쓰기(int قدر);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int ملی_سیکنڈ();
     public static native int پراسیسر_اجازت_سطح();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int عمودی_پوزیشن_ٹھیک_کریں, int 색);
+    public static native void 화면점(int 가로, int عمودی_پوزیشن_ٹھیک_کریں, int رنگ);
     public static native void معطل_کریں_پراسیسر();
     public static native int بنائیں_ٹاسک(int اشاریہ);
     public static native int ٹاسک_حالت(int اشاریہ);

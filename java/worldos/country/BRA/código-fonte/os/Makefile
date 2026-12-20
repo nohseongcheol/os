@@ -3,7 +3,7 @@ QEMU ?= qemu-system-i386
 AS ?= as
 LD ?= ld
 SOURCES := $(sort $(wildcard códigoFonte/*.java))
-COMPILER := ../compiler/미리번역.sh
+COMPILER := ../compiler/compilarAntecipadamente.sh
 COMPILER_SOURCES := $(wildcard ../compiler/FerramentasJava/*)
 IP_CONFIG_TOOL := ../platforms/rpi4-native/tools/ip_config.py
 NET_ARGS ?= -netdev user,id=net0,$(shell $(PYTHON) $(IP_CONFIG_TOOL) --root .. --qemu) -device rtl8139,netdev=net0
@@ -29,8 +29,8 @@ build/java.o: $(SOURCES) $(COMPILER) $(COMPILER_SOURCES) ../compiler/SuporteExec
 build/boot.o: arranque_da_máquina/ponto_de_entrada_VALOR.s | build
 	$(AS) --32 -o $@ $<
 
-build/java-files.bin: FORCE ferramentas/자바파일묶기.py | build
-	$(PYTHON) ferramentas/자바파일묶기.py -o $@ $(JAVA_FILES)
+build/java-files.bin: FORCE ferramentas/agruparArquivosJava.py | build
+	$(PYTHON) ferramentas/agruparArquivosJava.py -o $@ $(JAVA_FILES)
 
 build/user.o: arranque_da_máquina/espaço_do_utilizador.s build/java-files.bin | build
 	$(AS) --32 -o $@ $<
@@ -49,7 +49,7 @@ build/posix-ready: FORCE
 	cp -u ../posix-kor/build/Arquivo_ABI_teste.elf build/apps/posixcheck.elf
 	cp -u ../posix-kor/build/datagrama_teste.elf build/apps/posixudp.elf
 	cp -u ../posix-kor/build/STDIN_teste.elf build/apps/posixinput.elf
-	cp -u ../posix-kor/build/파일보존시험.elf build/apps/posixstore.elf
+	cp -u ../posix-kor/build/TesteDePersistênciaDoArquivo.elf build/apps/posixstore.elf
 
 $(POSIX_OBJECTS): build/posix-ready
 	@test -f $@
@@ -95,23 +95,23 @@ vbox-status:
 test: build/kernel.iso
 	$(MAKE) -C ../posix-kor test-tools
 	$(PYTHON) testes/pacote_teste.py
-	$(PYTHON) testes/부팅시험.py
+	$(PYTHON) testes/testarArranque.py
 	$(PYTHON) testes/teste_Usenet.py
-	$(PYTHON) testes/자바시험.py
-	$(PYTHON) testes/자바파일시험.py
+	$(PYTHON) testes/testarJava.py
+	$(PYTHON) testes/TesteDeArquivosJava.py
 	$(PYTHON) testes/contrato_teste.py
-	$(PYTHON) testes/보존시험.py
+	$(PYTHON) testes/TesteDePersistência.py
 
 .PHONY: test-posix
 test-posix: build/kernel.iso
 	$(MAKE) -C ../posix-kor test-tools
 	$(PYTHON) testes/contrato_teste.py
-	$(PYTHON) testes/보존시험.py
-	$(PYTHON) testes/자바파일시험.py
+	$(PYTHON) testes/TesteDePersistência.py
+	$(PYTHON) testes/TesteDeArquivosJava.py
 
 test-java: build/kernel.iso
-	$(PYTHON) testes/자바시험.py
-	$(PYTHON) testes/자바파일시험.py
+	$(PYTHON) testes/testarJava.py
+	$(PYTHON) testes/TesteDeArquivosJava.py
 
 test-network: build/kernel.iso
 	$(PYTHON) testes/teste_Usenet.py

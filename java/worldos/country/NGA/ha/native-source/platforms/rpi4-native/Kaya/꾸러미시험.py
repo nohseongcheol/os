@@ -69,7 +69,7 @@ def Tafiyar_da():
     kayan_haɗi_na_kwamfuta_logu = json.loads((Wurin_adana_Hanyar_shiga/'micropython-bisect==3.3.3.json').read_text())
     assert kayan_haɗi_na_kwamfuta_logu['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Suna, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import tarawa\n', '검증꾸러미/계산.py': 'def tarawa(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'Daraja=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         Tarin_bayani = 시험휠(Suna, 파일들)
@@ -113,17 +113,17 @@ def Tafiyar_da():
     try:
         기다리기()
         gudanar_Umarni('pip --help', 'MicroPython tushe_Li_irabin_tarin_bayanai 설치기')
-        lodawa_Fayiloli('오류시험.py', (기준/'시험/파이썬/한국어오류시험.py').read_bytes())
+        lodawa_Fayiloli('오류시험.py', (기준/'시험/Python_programming_language/한국어오류시험.py').read_bytes())
         gudanar_Umarni('python 오류시험.py', '한국어 Fayil banbanchi Tabbatar_da')
         gudanar_Umarni('pip install micropython-bisect==3.3.3 --port '+str(lambar_kafa), 'Girka_Daraja 완료: micropython-bisect 3.3.3')
         gudanar_Umarni('python -c \'from bisect import insort as 순서대로넣기; Daraja=[1,5]; 순서대로넣기(Daraja,3); print(Daraja)\'', '[1, 3, 5]')
         gudanar_Umarni('python -m pip list', 'micropython-bisect 3.3.3')
         gudanar_Umarni('pip install micropython-bisect==3.3.3 --port '+str(lambar_kafa), '이미 설치됨:')
         gudanar_Umarni('pip install jkoros-fixture==1.0 --port '+str(lambar_kafa), 'Girka_Daraja 완료: jkoros-fixture')
-        gudanar_Umarni('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        gudanar_Umarni('python -c \'from 검증꾸러미 import tarawa; print(tarawa(20,22))\'', '\n42\n')
         gudanar_Umarni('pip install jkoros-syntax==1.0 --port '+str(lambar_kafa), 'dami Kuskure:', 1)
         gudanar_Umarni('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 Kuskure 보존")\'', '구문 Kuskure 보존')
-        lodawa_Fayiloli('공간시험.py', (기준/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        lodawa_Fayiloli('공간시험.py', (기준/'시험/Python_programming_language/꾸러미공간시험.py').read_bytes())
         gudanar_Umarni('python 공간시험.py '+str(lambar_kafa), 'dami 공간 부족 되돌림 Tabbatar_da')
         gudanar_Umarni('pip uninstall jkoros-fixture', 'Cire_Mashigar_bayanai 완료: jkoros-fixture')
         gudanar_Umarni('pip uninstall micropython-bisect', 'Cire_Mashigar_bayanai 완료: micropython-bisect')

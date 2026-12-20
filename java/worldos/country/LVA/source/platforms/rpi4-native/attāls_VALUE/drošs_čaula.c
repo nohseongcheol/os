@@ -31,7 +31,7 @@ static struct assh_session_s *paziņa_e05f319b;
 static struct assh_channel_s *Kanāls_ievade;
 static int Klausīšanās_dalībnieks=-1,vienranga_VALUE=-1,인증됨,셸시작됨,komanda_TYPE,beigt_zvanu_Statuss=-1,닫을예정,palaišana_kļūda,čaula_Gaidu;
 static uintptr_t paziņa_TIME,재접속시각,slēgšana_TIME;
-static unsigned char 입력줄[8192],ražojums_līnija[65536];
+static unsigned char Ievades_rinda[8192],ražojums_līnija[65536];
 static unsigned 입력앞,입력수,출력앞,ražojums_COUNT,이전출력;
 static void 진단(const char *Word_SMS,unsigned VALUE) {
     while(*Word_SMS)보드글자쓰기(*Word_SMS++);
@@ -48,9 +48,9 @@ static assh_status_t Sagatavot_nejaušs(struct assh_context_s *dati,const struct
     (void)dati;(void)sākotnējā_vērtība;unsigned char 시험[32];int mērs=attāls_nejaušs(시험,sizeof(시험));memset(시험,0,sizeof(시험));
     return mērs?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *dati,uint8_t *mērs,size_t 길이,uint_fast8_t 종류) {
-    (void)dati;(void)종류;if(길이>65536)return ASSH_ERR_CRYPTO;
-    return attāls_nejaušs(mērs,길이)?ASSH_ERR_CRYPTO:ASSH_OK;
+static assh_status_t 난수받기(struct assh_context_s *dati,uint8_t *mērs,size_t garums,uint_fast8_t 종류) {
+    (void)dati;(void)종류;if(garums>65536)return ASSH_ERR_CRYPTO;
+    return attāls_nejaušs(mērs,garums)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void nejaušs_beigt_zvanu(struct assh_context_s *dati){(void)dati;}
 static const struct assh_prng_s nejaušs_ģenerētājs={Sagatavot_nejaušs,난수받기,nejaušs_beigt_zvanu};
@@ -61,11 +61,11 @@ static void Aizvērt_paziņa(void) {
     입력앞=입력수=출력앞=ražojums_COUNT=이전출력=0;재접속시각=보드밀리초()+250;
 }
 int 원격입력넣기(const unsigned char *dati,unsigned numurs) {
-    if(numurs>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<numurs;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=dati[순번];return numurs;
+    if(numurs>sizeof(Ievades_rinda)-입력수)return -11;
+    for(unsigned 순번=0;순번<numurs;순번++)Ievades_rinda[(입력앞+입력수++)%sizeof(Ievades_rinda)]=dati[순번];return numurs;
 }
 int 원격입력(void) {
-    if(!입력수)return -1;int rakstzīme_VALUE=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return rakstzīme_VALUE;
+    if(!입력수)return -1;int rakstzīme_VALUE=Ievades_rinda[입력앞];입력앞=(입력앞+1)%sizeof(Ievades_rinda);입력수--;return rakstzīme_VALUE;
 }
 void attāls_ražojums(unsigned char rakstzīme_VALUE) {
     if(!셸시작됨||닫을예정)return;
@@ -108,14 +108,14 @@ uintptr_t Panelis_attālā_vadība(uintptr_t 종류,uintptr_t Darbība) {
 }
 void Sagatavot_attāls(void){palaišana_kļūda=Sagatavot_čaula();vadība_attāls_rādīt(1);}
 static int 같은말(const struct assh_cbuffer_s *dati,const char *Word_SMS) {
-    size_t 길이=strlen(Word_SMS);return dati->size==길이&&!memcmp(dati->data,Word_SMS,길이);
+    size_t garums=strlen(Word_SMS);return dati->size==garums&&!memcmp(dati->data,Word_SMS,garums);
 }
 static int Terminālis_pieprasījums(const struct assh_cbuffer_s *dati) {
     if(dati->size<24)return 0;
-    const unsigned char *dati_amats=dati->data;unsigned 길이=assh_load_u32(dati_amats);
-    if(길이>128||dati->size<길이+24)return 0;
-    unsigned MODE_VALUE=assh_load_u32(dati_amats+4+길이+16);
-    return MODE_VALUE<=2048&&dati->size==길이+24+MODE_VALUE;
+    const unsigned char *dati_amats=dati->data;unsigned garums=assh_load_u32(dati_amats);
+    if(garums>128||dati->size<garums+24)return 0;
+    unsigned MODE_VALUE=assh_load_u32(dati_amats+4+garums+16);
+    return MODE_VALUE<=2048&&dati->size==garums+24+MODE_VALUE;
 }
 static void turis_pieprasījums(struct assh_event_request_s *Notikums) {
     if(!인증됨||Notikums->ch!=Kanāls_ievade||!Kanāls_ievade)return;
@@ -128,18 +128,18 @@ static void turis_pieprasījums(struct assh_event_request_s *Notikums) {
         return;
     }
     if(셸시작됨||!čaula_Gaidu)return;
-    const unsigned char *Komanda=0;unsigned 길이=0;
+    const unsigned char *Komanda=0;unsigned garums=0;
     if(같은말(&Notikums->type,"exec")) {
         if(Notikums->rq_data.size<4)return;
-        길이=assh_load_u32(Notikums->rq_data.data);
-        if(!길이||길이>2048||Notikums->rq_data.size!=길이+4)return;
+        garums=assh_load_u32(Notikums->rq_data.data);
+        if(!garums||garums>2048||Notikums->rq_data.size!=garums+4)return;
         Komanda=Notikums->rq_data.data+4;
-        for(unsigned 순번=0;순번<길이;순번++)if(!Komanda[순번])return;
+        for(unsigned 순번=0;순번<garums;순번++)if(!Komanda[순번])return;
         komanda_TYPE=1;
     }else if(!같은말(&Notikums->type,"shell")||Notikums->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<길이+2)return;
+    if(sizeof(Ievades_rinda)-입력수<garums+2)return;
     const unsigned char 지움=21,끝=13;
-    원격입력넣기(&지움,1);if(길이)원격입력넣기(Komanda,길이);원격입력넣기(&끝,1);
+    원격입력넣기(&지움,1);if(garums)원격입력넣기(Komanda,garums);원격입력넣기(&끝,1);
     셸시작됨=1;Notikums->reply=ASSH_CONNECTION_REPLY_SUCCESS;
     if(!komanda_TYPE){const char *fails_Lasi_mani_eb81d7d9="\r\njkoros SSH: shared native console; Ctrl-D disconnects.\r\n";while(*fails_Lasi_mani_eb81d7d9)attāls_ražojums(*fails_Lasi_mani_eb81d7d9++);}
 }
@@ -203,7 +203,7 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *dati=&Notikums.connection.channel_data;
             if(!셸시작됨||dati->ch!=Kanāls_ievade||dati->ext){atvienot_dalībnieks=1;break;}
-            unsigned numurs=dati->data.size;if(numurs>sizeof(입력줄)-입력수)numurs=sizeof(입력줄)-입력수;
+            unsigned numurs=dati->data.size;if(numurs>sizeof(Ievades_rinda)-입력수)numurs=sizeof(Ievades_rinda)-입력수;
             for(unsigned 순번=0;순번<numurs;순번++)if(dati->data.data[순번]==4){beigt_zvanu_Statuss=0;numurs=순번;dati->transferred=dati->data.size;break;}
             원격입력넣기(dati->data.data,numurs);if(!dati->transferred)dati->transferred=numurs;
             if(!numurs&&beigt_zvanu_Statuss<0)쉬기=1;

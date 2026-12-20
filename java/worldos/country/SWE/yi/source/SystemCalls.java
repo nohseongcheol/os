@@ -29,7 +29,7 @@ public final class SystemCalls {
     public static void פֿאַרמאַך(RandomAccessFile טעקע) throws IOException {
         טעקע.close();
     }
-    public static void remove(String path) throws IOException {
+    public static void מעק_אויס_טעקע(String path) throws IOException {
         Files.delete(Paths.get(path));
     }
     public static long גרײס(String path) throws IOException {

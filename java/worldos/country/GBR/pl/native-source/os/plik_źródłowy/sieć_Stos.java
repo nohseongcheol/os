@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** statyczny_WARTOŚĆ IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** statyczny_WARTOŚĆ IPv4/ARP/UDP. maksimum 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class sieć_Stos {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int maska_sieci = 0xffffff00; /* ip.conf:NETMASK */
@@ -140,9 +140,9 @@ public final class sieć_Stos {
         int Dalej_towar = (Adres & maska_sieci) == (내주소 & maska_sieci) ? Adres : brama_WARTOŚĆ;
         if (Dalej_towar == 찾은주소) return 0;
         찾을주소 = Dalej_towar;
-        int Uruchom_2 = urządzenie_WARTOŚĆ.밀리초(), Dalej_żądanie = Uruchom_2;
-        while (urządzenie_WARTOŚĆ.밀리초() - Uruchom_2 < 1000) {
-            if (urządzenie_WARTOŚĆ.밀리초() - Dalej_żądanie >= 0) { żądanie_ADRES(Dalej_towar); Dalej_żądanie += 300; }
+        int Uruchom_2 = urządzenie_WARTOŚĆ.milisekunda(), Dalej_żądanie = Uruchom_2;
+        while (urządzenie_WARTOŚĆ.milisekunda() - Uruchom_2 < 1000) {
+            if (urządzenie_WARTOŚĆ.milisekunda() - Dalej_żądanie >= 0) { żądanie_ADRES(Dalej_towar); Dalej_żądanie += 300; }
             확인();
             if (찾은주소 == Dalej_towar) return 0;
             urządzenie_WARTOŚĆ.잠시양보();
@@ -170,10 +170,10 @@ public final class sieć_Stos {
         WYNIK = sieć_sterownik.wysłać(produkt_wyjściowy_kadr, długość_WARTOŚĆ + 42);
         return WYNIK < 0 ? WYNIK : długość_WARTOŚĆ;
     }
-    static int odbierać(int uchwyt_WARTOŚĆ, int[] dane, int pojemność_WARTOŚĆ, int 제한) {
+    static int odbierać(int uchwyt_WARTOŚĆ, int[] dane, int pojemność_WARTOŚĆ, int Ograniczenie) {
         int gniazdo_wpis = INDEKS(uchwyt_WARTOŚĆ);
         if (gniazdo_wpis < 0) return -9;
-        int Uruchom_2 = urządzenie_WARTOŚĆ.밀리초();
+        int Uruchom_2 = urządzenie_WARTOŚĆ.milisekunda();
         while (true) {
             확인();
             int długość_WARTOŚĆ = KWOTA_WYKUP_długość[gniazdo_wpis];
@@ -183,8 +183,8 @@ public final class sieć_Stos {
                 for (int INDEKS = 0; INDEKS < długość_WARTOŚĆ; INDEKS++) dane[INDEKS] = KWOTA_WYKUP_dane[gniazdo_wpis * 1024 + INDEKS];
                 return długość_WARTOŚĆ;
             }
-            if (제한 == 0) return -11;
-            if (urządzenie_WARTOŚĆ.밀리초() - Uruchom_2 >= 제한) return -110;
+            if (Ograniczenie == 0) return -11;
+            if (urządzenie_WARTOŚĆ.milisekunda() - Uruchom_2 >= Ograniczenie) return -110;
             urządzenie_WARTOŚĆ.잠시양보();
         }
     }

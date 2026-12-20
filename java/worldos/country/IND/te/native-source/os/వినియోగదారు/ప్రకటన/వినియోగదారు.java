@@ -11,7 +11,7 @@ public final class వినియోగదారు {
     public static native int వ్రాయి_ఫైలు(int[] పేరు, int[] డేటా, int పొడవు_మూల్యం);
     public static native int వ్రాయుము(String విషయం_మూల్యం);
     public static native int 인수개수();
-    public static native String 인수(int సూచీ);
+    public static native String వాదనలు(int సూచీ);
     public static native int 실행권한();
     public static native int తెరువు_నెట్_వర్క్(int స్థానిక_పోర్టు);
     public static native int పంపు_డేటా(int నిర్వాహకం_మూల్యం, int ఇమెయిల్, int గమ్యం_పోర్టు, int[] డేటా, int పొడవు_మూల్యం);

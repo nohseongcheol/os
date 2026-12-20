@@ -2,18 +2,18 @@
 /** ARM64 મશીન 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class બોર્ડ {
     public static native int 표시화소읽기(int 가로, int ઊભી_સ્થિતિ);
-    public static native void લખો_પ્રદર્શન_પેલ(int 가로, int ઊભી_સ્થિતિ, int 색);
+    public static native void લખો_પ્રદર્શન_પેલ(int 가로, int ઊભી_સ્થિતિ, int રંગ);
     public static native int છાયાંકિત(int 종류, int ક્રિયા);
     public static native void અંત_કરો_રિમોટ_આદેશ(int સ્થિતિ_મૂલ્ય_e10195a1);
     public static native void રિમોટ_પ્રતીક્ષા(int સ્થિતિ_મૂલ્ય_e10195a1);
     public static native void 직렬쓰기(int મૂલ્ય);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int મિલિસેકન્ડ();
     public static native int 시피유권한();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int ઊભી_સ્થિતિ, int 색);
+    public static native void 화면점(int 가로, int ઊભી_સ્થિતિ, int રંગ);
     public static native void સ્થગિત_કરો_પ્રોસેસર();
     public static native int બનાવો_કાર્ય(int અનુક્રમણિકા);
     public static native int કાર્ય_સ્થિતિ(int અનુક્રમણિકા);

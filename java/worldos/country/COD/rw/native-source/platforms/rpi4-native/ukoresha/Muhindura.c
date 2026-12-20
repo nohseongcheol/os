@@ -3,7 +3,7 @@
 #include "파일규약.h"
 #define 편집용량 16384
 static unsigned char Umwandiko[편집용량],kugaruraho_amakurushingiro[편집용량],복사자료[편집용량],결과자료[1024];
-static int uburebure_agaciro,umugerekashakiro_agaciro,맨위,왼쪽,변경됨,kongeramo,kugaruraho_uburebure,위쪽,kugaruraho_Ibyahinduwe,되돌림있음,kopi_uburebure,사용량,열수=68,행수=19;
+static int uburebure_agaciro,umugerekashakiro_agaciro,맨위,Ibumoso,변경됨,kongeramo,kugaruraho_uburebure,위쪽,kugaruraho_Ibyahinduwe,되돌림있음,kopi_uburebure,사용량,열수=68,행수=19;
 static char dosiye_icyinjizwa_izina[64],Icyo_wifuza[128],gushaka_icyinjizwa[128];
 static const char *알림문="NORMAL  i:insert  :w:save  :q:quit";
 static unsigned gitegereje_buto;
@@ -17,24 +17,24 @@ static int 이전항목(int 자료위치){if(자료위치){자료위치--;while(
 static int 다음(int 자료위치){if(자료위치<uburebure_agaciro){자료위치++;while(자료위치<uburebure_agaciro&&(Umwandiko[자료위치]&192)==128)자료위치++;}return 자료위치;}
 static int ihuriro(int 자료위치){while(자료위치>0&&Umwandiko[자료위치-1]!='\n')자료위치--;return 자료위치;}
 static int kurangiza_Ofuseti(int 자료위치){while(자료위치<uburebure_agaciro&&Umwandiko[자료위치]!='\n')자료위치++;return 자료위치;}
-static int 너비(unsigned 문자값){return 문자값>=196?2:1;}
-static int inkingi(int 자료위치){int 문자값=0;for(int 순번=ihuriro(자료위치);순번<자료위치;순번=다음(순번))문자값+=Umwandiko[순번]=='\t'?4-문자값%4:너비(Umwandiko[순번]);return 문자값;}
+static int Akarambararo(unsigned 문자값){return 문자값>=196?2:1;}
+static int inkingi(int 자료위치){int 문자값=0;for(int 순번=ihuriro(자료위치);순번<자료위치;순번=다음(순번))문자값+=Umwandiko[순번]=='\t'?4-문자값%4:Akarambararo(Umwandiko[순번]);return 문자값;}
 static void ah_igenzura(void){for(int 순번=0;순번<uburebure_agaciro;순번++)kugaruraho_amakurushingiro[순번]=Umwandiko[순번];kugaruraho_uburebure=uburebure_agaciro;위쪽=umugerekashakiro_agaciro;kugaruraho_Ibyahinduwe=변경됨;되돌림있음=1;}
 static void 바이트지우기(int 출발위치,int 도착위치){ah_igenzura();for(int 순번=도착위치;순번<uburebure_agaciro;순번++)Umwandiko[출발위치+순번-도착위치]=Umwandiko[순번];uburebure_agaciro-=도착위치-출발위치;umugerekashakiro_agaciro=출발위치;변경됨=1;}
 static int 덧붙이기(const unsigned char *igicenteruro_amakurushingiro,int 개수){if(개수>편집용량-uburebure_agaciro){알림문="File full (16384 bytes)";return 0;}ah_igenzura();for(int 순번=uburebure_agaciro-1;순번>=umugerekashakiro_agaciro;순번--)Umwandiko[순번+개수]=Umwandiko[순번];for(int 순번=0;순번<개수;순번++)Umwandiko[umugerekashakiro_agaciro+순번]=igicenteruro_amakurushingiro[순번];uburebure_agaciro+=개수;umugerekashakiro_agaciro+=개수;변경됨=1;return 1;}
-static void Impagarike(int 차이){int 열위치=inkingi(umugerekashakiro_agaciro),자료위치=ihuriro(umugerekashakiro_agaciro);if(차이<0){if(!자료위치)return;자료위치=ihuriro(자료위치-1);}else{자료위치=kurangiza_Ofuseti(자료위치);if(자료위치==uburebure_agaciro)return;자료위치++;}int 문자값=0;while(자료위치<uburebure_agaciro&&Umwandiko[자료위치]!='\n'&&문자값<열위치){문자값+=Umwandiko[자료위치]=='\t'?4-문자값%4:너비(Umwandiko[자료위치]);자료위치=다음(자료위치);}umugerekashakiro_agaciro=자료위치;}
+static void Impagarike(int 차이){int 열위치=inkingi(umugerekashakiro_agaciro),자료위치=ihuriro(umugerekashakiro_agaciro);if(차이<0){if(!자료위치)return;자료위치=ihuriro(자료위치-1);}else{자료위치=kurangiza_Ofuseti(자료위치);if(자료위치==uburebure_agaciro)return;자료위치++;}int 문자값=0;while(자료위치<uburebure_agaciro&&Umwandiko[자료위치]!='\n'&&문자값<열위치){문자값+=Umwandiko[자료위치]=='\t'?4-문자값%4:Akarambararo(Umwandiko[자료위치]);자료위치=다음(자료위치);}umugerekashakiro_agaciro=자료위치;}
 static void 화면그리기(void){
     if(umugerekashakiro_agaciro>uburebure_agaciro)umugerekashakiro_agaciro=uburebure_agaciro;if(맨위>umugerekashakiro_agaciro)맨위=ihuriro(umugerekashakiro_agaciro);맨위=ihuriro(맨위);
     int 행위치=0;for(int 순번=맨위;순번<umugerekashakiro_agaciro;순번++)if(Umwandiko[순번]=='\n')행위치++;
     while(행위치>=행수-1){맨위=kurangiza_Ofuseti(맨위);if(맨위<uburebure_agaciro)맨위++;행위치--;}
-    int 열위치=inkingi(umugerekashakiro_agaciro);if(열위치<왼쪽)왼쪽=열위치;if(열위치-왼쪽>=열수-1)왼쪽=열위치-열수+2;
+    int 열위치=inkingi(umugerekashakiro_agaciro);if(열위치<Ibumoso)Ibumoso=열위치;if(열위치-Ibumoso>=열수-1)Ibumoso=열위치-열수+2;
     글내보내기("\033[?25l");int 자료위치=맨위;
     for(int 반환값=0;반환값<행수-1;반환값++){
         kwimura_agaciro(반환값+1,1);글내보내기("\033[0m\033[2K");int 문자값=0,그려진상태=0;
         if(자료위치>=uburebure_agaciro&&반환값>행위치){글내보내기("\033[90m~\033[0m");continue;}
         while(자료위치<uburebure_agaciro&&Umwandiko[자료위치]!='\n'){
-            int 다음위치=다음(자료위치),너비값=Umwandiko[자료위치]=='\t'?4-문자값%4:너비(Umwandiko[자료위치]);
-            if(문자값>=왼쪽&&문자값-왼쪽+너비값<열수){
+            int 다음위치=다음(자료위치),너비값=Umwandiko[자료위치]=='\t'?4-문자값%4:Akarambararo(Umwandiko[자료위치]);
+            if(문자값>=Ibumoso&&문자값-Ibumoso+너비값<열수){
                 if(Umwandiko[자료위치]=='\t'){for(int 안쪽순번=0;안쪽순번<너비값;안쪽순번++)bayiti_amakurushingiro(' ');}else if(Umwandiko[자료위치]<32||Umwandiko[자료위치]==127){bayiti_amakurushingiro('?');}else for(int 안쪽순번=자료위치;안쪽순번<다음위치;안쪽순번++)bayiti_amakurushingiro(Umwandiko[안쪽순번]);그려진상태+=너비값;
             }문자값+=너비값;자료위치=다음위치;
         }
@@ -45,7 +45,7 @@ static void 화면그리기(void){
     글내보내기("L");int umurongo=1;for(int 순번=0;순번<umugerekashakiro_agaciro;순번++)if(Umwandiko[순번]=='\n')umurongo++;수치(umurongo);글내보내기(" ");
     // A second status is printed only when it fits; command/message is ASCII.
     if(알림문){int 개수=0;글내보내기(" | ");while(알림문[개수]&&개수<20)bayiti_amakurushingiro(알림문[개수++]);}
-    imimerere_ishusho=0;글내보내기("\033[0m");kwimura_agaciro(행위치+1,열위치-왼쪽+1);글내보내기("\033[?25h");출력비우기();
+    imimerere_ishusho=0;글내보내기("\033[0m");kwimura_agaciro(행위치+1,열위치-Ibumoso+1);글내보내기("\033[?25h");출력비우기();
 }
 static int 누름값(void){
     if(gitegereje_buto){int 셋째순번=gitegereje_buto;gitegereje_buto=0;return 셋째순번;}

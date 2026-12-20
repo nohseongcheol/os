@@ -68,12 +68,12 @@ int 꾸러미열기(const char *faele_tsenyo_leina) {
     unsigned 현재위치=중앙목록;
     for(unsigned 순번=0;순번<항목수;순번++) {
         if(!faelekhutshwe_ya_media(현재위치,46,kgaola_Baya_ka_Tekatekanyo)||네바이트읽기(현재위치)!=0x02014b50||두바이트읽기(현재위치+34))return -8;
-        unsigned 이름길이=두바이트읽기(현재위치+28),다음=46+이름길이+두바이트읽기(현재위치+30)+두바이트읽기(현재위치+32);
-        if(!이름길이||이름길이>511||!faelekhutshwe_ya_media(현재위치,다음,kgaola_Baya_ka_Tekatekanyo)||네바이트읽기(현재위치+24)>16384)return -8;
+        unsigned 이름길이=두바이트읽기(현재위치+28),E_e_Latelang=46+이름길이+두바이트읽기(현재위치+30)+두바이트읽기(현재위치+32);
+        if(!이름길이||이름길이>511||!faelekhutshwe_ya_media(현재위치,E_e_Latelang,kgaola_Baya_ka_Tekatekanyo)||네바이트읽기(현재위치+24)>16384)return -8;
         for(unsigned 안쪽순번=0;안쪽순번<이름길이;안쪽순번++)if(!boloka[현재위치+46+안쪽순번])return -8;
         unsigned 다른항목=중앙목록;
         for(unsigned 안쪽순번=0;안쪽순번<순번;안쪽순번++){unsigned boleele_tshedimosetso=두바이트읽기(다른항목+28);if(boleele_tshedimosetso==이름길이&&같음(boloka+다른항목+46,boloka+현재위치+46,boleele_tshedimosetso))return -8;다른항목+=46+boleele_tshedimosetso+두바이트읽기(다른항목+30)+두바이트읽기(다른항목+32);}
-        현재위치+=다음;
+        현재위치+=E_e_Latelang;
     }
     if(현재위치!=kgaola_Baya_ka_Tekatekanyo)return -8;항목들=항목수;
     unsigned char 꾸러미명세[4096];int setlhopha_lekanya=꾸러미읽기("META-INF/MANIFEST.MF",꾸러미명세,sizeof(꾸러미명세)-1);if(setlhopha_lekanya<0){항목들=0;return -8;}
@@ -84,13 +84,17 @@ int 꾸러미열기(const char *faele_tsenyo_leina) {
         unsigned boleele_tshedimosetso=tshupane_Boleng-dirisa;if(tshupane_Boleng<(unsigned)setlhopha_lekanya)tshupane_Boleng++;if(boleele_tshedimosetso && 꾸러미명세[dirisa+boleele_tshedimosetso-1]=='\r')boleele_tshedimosetso--;
         if(사용량 && boleele_tshedimosetso && 꾸러미명세[dirisa]==' ') {dirisa++;boleele_tshedimosetso--;}
         else {
-            int 결과=nonofo_tshedimosetso(논리크기,사용량,&진입점있음);if(결과)return 결과;
+            int botso=nonofo_tshedimosetso(논리크기,사용량,&진입점있음);if(botso)return botso;
             사용량=0;if(!boleele_tshedimosetso)break;
         }
         if(boleele_tshedimosetso>sizeof(논리크기)-사용량)return -8;
         for(unsigned 순번=0;순번<boleele_tshedimosetso;순번++)논리크기[사용량++]=꾸러미명세[dirisa+순번];
     }
     /* The last attribute may be followed by only one newline. */
-    int 결과=nonofo_tshedimosetso(논리크기,사용량,&진입점있음);if(결과)return 결과;
+    int botso=nonofo_tshedimosetso(논리크기,사용량,&진입점있음);if(botso)return botso;
     return 진입점있음?0:-8;
 }
+
+extern __typeof__(꾸러미열기) jar_open __attribute__((alias("꾸러미열기")));
+extern __typeof__(꾸러미읽기) jar_read __attribute__((alias("꾸러미읽기")));
+extern __typeof__(꾸러미진입클래스) jar_main __attribute__((alias("꾸러미진입클래스")));

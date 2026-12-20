@@ -11,7 +11,7 @@ public final class دوتنه {
         try {
             byte[] 임시 = new byte[16384]; int 수 = 0, ارزښت;
             while ((ارزښت = بهنګ_ارزښت.read()) != -1) { if (수 == 임시.length) throw new 입출력예외("دوتنه کچ 제한"); 임시[수++] = (byte)ارزښت; }
-            byte[] 결과 = new byte[수]; System.arraycopy(임시, 0, 결과, 0, 수); return 결과;
+            byte[] نتيجه = new byte[수]; System.arraycopy(임시, 0, نتيجه, 0, 수); return نتيجه;
         } finally { بهنګ_ارزښت.close(); }
         } catch (java.io.IOException تېروتنه) { throw 예외변환.ننوتنی_وتنی(تېروتنه); }
         catch (RuntimeException تېروتنه) { throw 예외변환.실행(تېروتنه); }

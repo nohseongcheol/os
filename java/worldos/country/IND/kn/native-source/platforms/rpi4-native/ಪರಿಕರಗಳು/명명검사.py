@@ -14,7 +14,7 @@ import subprocess
 def ಚಲಾಯಿಸು_2():
     ಪಾರ್ಸರ್_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     ಪಾರ್ಸರ್_48ee4b1b.add_argument('--시언어', action='store_true')
-    인수 = ಪಾರ್ಸರ್_48ee4b1b.parse_args()
+    ಆರ್ಗ್ಯುಮೆಂಟುಗಳು = ಪಾರ್ಸರ್_48ee4b1b.parse_args()
     실패들 = []
     ಕೆಲಸ_ಮೌಲ್ಯ = {'_', '__init__', '__enter__', '__exit__', 'setUp', 'handle'}
     파일수 = 0
@@ -22,7 +22,7 @@ def ಚಲಾಯಿಸು_2():
     가변매개함수 = set()
     나무들 = {}
     공용번역기들 = [ಸಂಗ್ರಹಣೆ_ಮೂಲ/'compiler/컴파일러.py', ಸಂಗ್ರಹಣೆ_ಮೂಲ/'compiler/기계어미리번역.py']
-    for ಮಾರ್ಗ in list((ಬಿಂಬಿಸು_ಮೂಲ/'ಪರಿಕರಗಳು').glob('*.py')) + list((ಬಿಂಬಿಸು_ಮೂಲ/'예제').rglob('*.py')) + 공용번역기들:
+    for ಮಾರ್ಗ in list((ಬಿಂಬಿಸು_ಮೂಲ/'ಪರಿಕರಗಳು').glob('*.py')) + list((ಬಿಂಬಿಸು_ಮೂಲ/'ಉದಾಹರಣೆಗಳು').rglob('*.py')) + 공용번역기들:
         if ಮಾರ್ಗ.name.endswith(('이름반영.py', '이름분석.py')): continue
         파일수 += 1
         나무 = ast.parse(ಮಾರ್ಗ.read_text()); 나무들[ಮಾರ್ಗ] = 나무
@@ -52,9 +52,9 @@ def ಚಲಾಯಿಸು_2():
         이전, 현재, ಪ್ರಕ್ರಿಯೆ_ಮೌಲ್ಯ_ನಮೂದು = ಸಾಲು.split('\t')
         if not (ಬಿಂಬಿಸು_ಮೂಲ/현재).is_file(): 실패들.append('ಸರಿಸು_ಮೌಲ್ಯ ಕಡತ 없음: '+현재)
         if ಪ್ರಕ್ರಿಯೆ_ಮೌಲ್ಯ_ನಮೂದು == '호환진입점유지' and not (ಬಿಂಬಿಸು_ಮೂಲ/이전).is_file(): 실패들.append('호환 ನಮೂದು_ಬಿಂದು 없음: '+이전)
-    예제 = (ಬಿಂಬಿಸು_ಮೂಲ.parents[1]/'example/java/네트워크예제.java').read_text()
+    ಉದಾಹರಣೆಗಳು = (ಬಿಂಬಿಸು_ಮೂಲ.parents[1]/'example/java/네트워크예제.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in ಉದಾಹರಣೆಗಳು: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for ಮಾರ್ಗ in sorted((ಬಿಂಬಿಸು_ಮೂಲ.parents[1]/'example/java').glob('*.java')):
@@ -76,7 +76,7 @@ def ಚಲಾಯಿಸು_2():
     for ಹೆಸರು in ('ಕ್ಲೌಡ್_ಕುಟುಂಬ', '전문통신', '전문전송규약', '통신주소', '인터넷통신주소', '통신종단점만들기', '자료전문보내기'):
         if re.search(r'^#define\s+'+ಹೆಸರು+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 ಮ್ಯಾಕ್ರೊ_ಮೌಲ್ಯ 사용: '+ಹೆಸರು)
     자바파일수 = 0
-    for ಮೂಲ_ಮೌಲ್ಯ in ('ಮೂಲ', 'ಬಳಕೆದಾರ/자바', '한국어자바'):
+    for ಮೂಲ_ಮೌಲ್ಯ in ('ಮೂಲ', 'ಬಳಕೆದಾರ/ಜಾವಾ', '한국어자바'):
         for ಮಾರ್ಗ in (ಬಿಂಬಿಸು_ಮೂಲ/ಮೂಲ_ಮೌಲ್ಯ).rglob('*.java'):
             자바파일수 += 1
             ಮೂಲ = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', ಮಾರ್ಗ.read_text())
@@ -95,7 +95,7 @@ def ಚಲಾಯಿಸು_2():
     ಲಾಗ್_ದಾಖಲೆ = {'passed': False, 'python_files': 파일수, 'java_files': 자바파일수,
           'x86_java_files': x86자바파일수, 'host_compiler_python_files': len(공용번역기들), 'c_semantic_checked': False,
           'java_examples_korean_identifiers': True, 'direct_korean_gui_thread_without_standard_wrappers': True}
-    if 인수.시언어:
+    if ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.시언어:
         subprocess.check_call(['python3', str(ಬಿಂಬಿಸು_ಮೂಲ/'ಪರಿಕರಗಳು/시언어이름분석.py')])
         분석 = json.loads((ಬಿಂಬಿಸು_ಮೂಲ/'build/한국어화/시언어분석.json').read_text())
         실패들.extend(str(ದೋಷ) for ದೋಷ in 분석['ದೋಷ'])
@@ -112,6 +112,6 @@ def ಚಲಾಯಿಸು_2():
     ಗಮ್ಯಸ್ಥಾನ_ಮೌಲ್ಯ = ಬಿಂಬಿಸು_ಮೂಲ/'build/verification/naming'; ಗಮ್ಯಸ್ಥಾನ_ಮೌಲ್ಯ.mkdir(parents=True, exist_ok=True)
     (ಗಮ್ಯಸ್ಥಾನ_ಮೌಲ್ಯ/'report.json').write_text(json.dumps(ಲಾಗ್_ದಾಖಲೆ, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: ಕನ್ನಡ ದೃಢೀಕರಣ·ಕಡತ ಮಾರ್ಗ·호환 ನಮೂದು_ಬಿಂದು·통신 예제')
+    print('PASS: ಕನ್ನಡ ದೃಢೀಕರಣ·ಕಡತ ಮಾರ್ಗ·호환 ನಮೂದು_ಬಿಂದು·통신 ಉದಾಹರಣೆಗಳು')
 
 if __name__ == '__main__': ಚಲಾಯಿಸು_2()

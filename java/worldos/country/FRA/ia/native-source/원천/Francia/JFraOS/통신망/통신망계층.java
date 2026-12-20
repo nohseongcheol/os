@@ -8,7 +8,7 @@ import java.util.Map;
 public final class 통신망계층 {
     @FunctionalInterface
     public interface 자료처리기 {
-        void 처리(byte[] 자료, int Exeque, int 길이);
+        void 처리(byte[] 자료, int Exeque, int longitude);
     }
 
     private final Map<Integer, 자료처리기> 이더넷처리기 = new HashMap<Integer, 자료처리기>();
@@ -16,8 +16,8 @@ public final class 통신망계층 {
     private final Map<Integer, 자료처리기> 사용자자료단위처리기 = new HashMap<Integer, 자료처리기>();
     private final Map<Integer, 자료처리기> 전송제어처리기 = new HashMap<Integer, 자료처리기>();
 
-    public void 이더넷등록(int 종류, 자료처리기 처리기) {
-        이더넷처리기.put(Integer.valueOf(종류 & 0xffff), 처리기);
+    public void 이더넷등록(int typo, 자료처리기 처리기) {
+        이더넷처리기.put(Integer.valueOf(typo & 0xffff), 처리기);
     }
 
     public void 상호통신망등록(int 규약, 자료처리기 처리기) {
@@ -36,13 +36,13 @@ public final class 통신망계층 {
         if (!통신망도구.이더넷틀인가(틀)) {
             return false;
         }
-        int 종류 = 통신망도구.이더넷상위규약(틀);
-        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(종류));
+        int typo = 통신망도구.이더넷상위규약(틀);
+        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(typo));
         if (직접처리기 != null) {
             직접처리기.처리(틀, 14, 틀.length - 14);
             return true;
         }
-        return 종류 == 0x0800 && 상호통신망받기(틀, 14);
+        return typo == 0x0800 && 상호통신망받기(틀, 14);
     }
 
     private boolean 상호통신망받기(byte[] 자료, int Exeque) {

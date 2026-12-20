@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""वास्तविक_डेटा raspi4b 부팅, UART 입력, 재실행, framebuffer 픽셀을 검사한다."""
+"""वास्तविक_डेटा raspi4b 부팅, UART इनपुट, 재실행, framebuffer 픽셀을 검사한다."""
 import hashlib
 import json
 from pathlib import Path
@@ -47,15 +47,15 @@ def चलाएँ():
                        '안녕하세요 · 日本語 · العربية · 😀'.encode('utf-8'), b'NATIVE READY']
             for मार्कर in 확인표시들:
                 assert मार्कर in बोला_गया_पाठ, मार्कर
-            # GTK 없는 अद्यतित_आइटम 호스트에서도 VNC로 वास्तविक_डेटा GUI를 볼 수 있어야 한다.
+            # GTK 없는 अद्यतित_आइटम 호스트에서도 VNC로 वास्तविक_डेटा GUI를 볼 संख्या 있어야 한다.
             with socket.socket(socket.AF_UNIX) as 화면접속자:
                 화면접속자.settimeout(5); 화면접속자.connect(str(Path(작업경로) / 'vnc.sock'))
                 def 정확한값(आकार):
                     परिणाम = b''
                     while len(परिणाम) < आकार:
-                        조각 = 화면접속자.recv(आकार - len(परिणाम))
-                        if not 조각: raise AssertionError('VNC disconnected')
-                        परिणाम += 조각
+                        खंडा = 화면접속자.recv(आकार - len(परिणाम))
+                        if not खंडा: raise AssertionError('VNC disconnected')
+                        परिणाम += खंडा
                     return परिणाम
                 assert 정확한값(12) == b'RFB 003.008\n'
                 화면접속자.sendall(b'RFB 003.008\n')
@@ -68,7 +68,7 @@ def चलाएँ():
             for आदेश_बाइट, मार्कर in [(b'c', b'C++ POSIX-KOR PASS')] * 20 + [(b't', b'TASK PASS')] * 3 + [
                     (b'e', b'ELF DEMO PASS')] * 20 + [(b'n', b'EL0 UDP LOOPBACK PASS')] * 12 + [
                     (b'u', b'USER PROTECTION PASS'),
-                    (b'f', '시험.txt'.encode('utf-8')), (b'i', b'Java subset + MicroPython; no full OpenJDK/CPython/Swing.')]:
+                    (b'f', 'परीक्षण.txt'.encode('utf-8')), (b'i', b'Java subset + MicroPython; no full OpenJDK/CPython/Swing.')]:
                 ऑफ़सेट_मान = len(बोला_गया_पाठ)
                 प्रक्रिया.stdin.write(आदेश_बाइट + b'\n')
                 प्रक्रिया.stdin.flush()
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             शेल('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             ड्रॉइंग_पथ = 출력결과 / 'java-framebuffer'; ड्रॉइंग_पथ.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(प्रोजेक्ट_करें_मूल / 'dist/jkoros-native-korean.jar'), '-d', str(ड्रॉइंग_पथ), str(प्रोजेक्ट_करें_मूल / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(प्रोजेक्ट_करें_मूल / 'dist/jkoros-native-korean.jar'), '-d', str(ड्रॉइंग_पथ), str(प्रोजेक्ट_करें_मूल / 'परीक्षण/जावा/화면시험.java')])
             अपलोड_फ़ाइलें('화면시험.class', (ड्रॉइंग_पथ / '화면시험.class').read_bytes())
-            शेल('java 화면시험', ['화면 क्लिप अस्वीकृत_करें_मान', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            शेल('java 화면시험', ['स्क्रीन क्लिप अस्वीकृत_करें_मान', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             शेल('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as क्लायंट:
                 क्लायंट.settimeout(10)

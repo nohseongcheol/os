@@ -13,7 +13,7 @@ def Spustit_2():
     výstup = akce_kořen / 'build/verification/jvm'
     Třída_cesta = výstup / 'classes'; Třída_cesta.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = akce_kořen / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((akce_kořen / 'zkoušky/자바').rglob('*.java'))
+    원문목록 = sorted((akce_kořen / 'zkoušky/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(Třída_cesta)] + [str(řetězec_data) for řetězec_data in 원문목록])
     seznam_testů = [('객체시험', ['Pozadí_HODNOTA', 'větev_HODNOTA', '계산가능']), ('예외시험', []), ('inkaso_test', []),
              ('가닥시험', ['čítač_HODNOTA', 'úkol_Akce', 'vlákno_HODNOTA']), ('한글시험', []), ('test_Sítě', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('ověřit_5fb2b747.test_sada', []), ('položka_kompatibilita_test', [])]
@@ -27,7 +27,7 @@ def Spustit_2():
             명령인수 = ['python3', str(akce_kořen / 'nástroje/Provést_Soubor.py'), str(Třída_cesta / (Název.replace('.', '/') + '.class'))]
             if '.' in Název: 명령인수 += ['--class-name', Název]
             for zahrnout in 포함인수: 명령인수 += ['--include', str(Třída_cesta / (zahrnout + '.class'))]
-            if Název == '한글소스': 명령인수[2] = str(akce_kořen / 'zkoušky/자바/한글소스.java')
+            if Název == '한글소스': 명령인수[2] = str(akce_kořen / 'zkoušky/Java/한글소스.java')
             dokončeno_částka = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             skutečný_KV = dokončeno_částka.stdout.decode('utf-8').replace('\r\n', '\n')
             (výstup / (Název + '.log')).write_text(skutečný_KV, encoding='utf-8')

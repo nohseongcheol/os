@@ -30,3 +30,7 @@ extern "C" uintptr_t Cppプログラム一覧試験(void) {
     if (ファイル開放("../禁止対象値", 専用値読取) != -1) return 19;
     return 0;
 }
+
+extern "C" {
+extern __typeof__(Cppプログラム一覧試験) cpp_test __attribute__((alias("Cppプログラム一覧試験")));
+}

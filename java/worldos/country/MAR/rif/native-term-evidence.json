@@ -38,5 +38,242 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "이름": "Isem",
+      "파일": "Afaylu",
+      "도구": "Imassen",
+      "취소": "Sbedd",
+      "설명": "Aglam",
+      "언어": "Tutlayt",
+      "왼쪽": "aẓermaḍ",
+      "판번호": "Tunɣilt",
+      "가운데": "azyen",
+      "나라": "tammurt",
+      "높이": "ajenna",
+      "둘": "tnayen",
+      "색": "kulur",
+      "정보": "řexbar",
+      "초": "tsigunt",
+      "하나": "ijjen",
+      "test_언어": "test_Tutlayt",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "azyen",
+      "wikt-native/Tarifit",
+      {
+        "entry_language": "Tarifit",
+        "form": "-",
+        "language": "ber-pro",
+        "relation": "inherited"
+      }
+    ],
+    "나라": [
+      "tammurt",
+      "wikt-native/Tarifit",
+      {
+        "entry_language": "Tarifit",
+        "form": "*ta-mur-t",
+        "language": "ber-pro",
+        "relation": "inherited"
+      }
+    ],
+    "높이": [
+      "ajenna",
+      "wikt-native/Tarifit",
+      {
+        "entry_language": "Tarifit",
+        "form": "*a-gĭnna",
+        "language": "ber-pro",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "Imassen",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "tnayen",
+      "wikt-native/Tarifit",
+      {
+        "entry_language": "Tarifit",
+        "form": "تنين",
+        "language": "ary",
+        "relation": "borrowed"
+      }
+    ],
+    "색": [
+      "kulur",
+      "wikt-native/Tarifit",
+      {
+        "comparative_evidence": {
+          "form": "color",
+          "language": "Spanish",
+          "reference": "https://wold.clld.org/word/7212059387308526",
+          "relation": "documented borrowing"
+        },
+        "entry_language": "Tarifit",
+        "form": "color",
+        "language": "es",
+        "relation": "borrowed"
+      }
+    ],
+    "설명": [
+      "Aglam",
+      "mw/listfiles_description"
+    ],
+    "언어": [
+      "Tutlayt",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "rif",
+        "form": "tutlayt",
+        "language": "kab",
+        "relation": "learned borrowing"
+      }
+    ],
+    "왼쪽": [
+      "aẓermaḍ",
+      "wikt/left"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정보": [
+      "řexbar",
+      "wikt-native/Tarifit",
+      {
+        "entry_language": "Tarifit",
+        "form": "خبر",
+        "language": "ary",
+        "relation": "borrowed"
+      }
+    ],
+    "초": [
+      "tsigunt",
+      "cldr/date-field-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Tunɣilt",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "ijjen",
+      "wikt-native/Tarifit",
+      {
+        "entry_language": "Tarifit",
+        "form": "*yiwăʔ-ăn",
+        "language": "ber-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Tarifit/azyen": {
+      "url": "https://en.wiktionary.org/wiki/azyen#Tarifit",
+      "language": "rif"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Tarifit/tammurt": {
+      "url": "https://en.wiktionary.org/wiki/tammurt#Tarifit",
+      "language": "rif"
+    },
+    "wikt-native/Tarifit/ajenna": {
+      "url": "https://en.wiktionary.org/wiki/ajenna#Tarifit",
+      "language": "rif"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Tarifit/tnayen": {
+      "url": "https://en.wiktionary.org/wiki/tnayen#Tarifit",
+      "language": "rif"
+    },
+    "wikt-native/Tarifit/kulur": {
+      "url": "https://en.wiktionary.org/wiki/kulur#Tarifit",
+      "language": "rif"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Tarifit/řexbar": {
+      "url": "https://en.wiktionary.org/wiki/%C5%99exbar#Tarifit",
+      "language": "rif"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt-native/Tarifit/ijjen": {
+      "url": "https://en.wiktionary.org/wiki/ijjen#Tarifit",
+      "language": "rif"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_Tutlayt",
+      "subject_role": "언어",
+      "attestation": [
+        "Tutlayt",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "rif",
+          "form": "tutlayt",
+          "language": "kab",
+          "relation": "learned borrowing"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

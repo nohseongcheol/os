@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Latviešu 네트워크 예제용 viesot TCP/UDP 응답기 (localhost)."""
+"""Latviešu datortīkls 예제용 viesot TCP/UDP 응답기 (localhost)."""
 import argparse
 import socketserver
 import threading
@@ -20,7 +20,7 @@ class atbalss_Serveri:
                 수신됨.append(('tcp',bytes(dati)));자신.request.sendall(dati)
         class datogramma_turis_pieprasījums(socketserver.BaseRequestHandler):
             def handle(자신):
-                dati,소켓=자신.request;수신됨.append(('udp',dati));소켓.sendto(dati,자신.client_address)
+                dati,Ligzda=자신.request;수신됨.append(('udp',dati));Ligzda.sendto(dati,자신.client_address)
         자신.paziņa_vadība=socketserver.ThreadingTCPServer(('127.0.0.1',TCP_ports),turis_paziņa_pieprasījums)
         try:자신.datogramma_vadība=socketserver.ThreadingUDPServer(('127.0.0.1',UDP_ports),datogramma_turis_pieprasījums)
         except Exception:자신.paziņa_vadība.server_close();raise

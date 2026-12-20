@@ -38,5 +38,247 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "Çilata",
+      "파일": "Dosya",
+      "도구": "Oxmaronepe",
+      "취소": "İpʼtʼali_qʼvi",
+      "암호": "Pʼarola_skani",
+      "길이": "gunbżenoba",
+      "단어": "nena",
+      "수": "k_oreʒxala",
+      "시간": "ora",
+      "예제": "evula",
+      "이름": "coxo",
+      "test_낱말": "test_nena",
+      "계속": "Golvayoni",
+      "내려받기": "Kogeiği",
+      "다음": "Uǩaçxeni",
+      "닫기": "Genǩoli",
+      "도움말": "Memişvelit",
+      "뒤로": "ǩap̌ula_ǩele",
+      "설정": "Getzopxi",
+      "성공": "Gecginoba",
+      "자바": "Java",
+      "저장": "Şinaxi",
+      "크기": "Boyut̆i",
+      "파이썬": "Python",
+      "판번호": "Versioni"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "계속": [
+      "Golvayoni",
+      "commonvoice/lzz/pages/contribute/common.ftl#continue"
+    ],
+    "길이": [
+      "gunbżenoba",
+      "wikt-native/Laz"
+    ],
+    "내려받기": [
+      "Kogeiği",
+      "commonvoice/lzz/pages/datasets.ftl#download"
+    ],
+    "다음": [
+      "Uǩaçxeni",
+      "commonvoice/lzz/pages/demo.ftl#card-button-next"
+    ],
+    "단어": [
+      "nena",
+      "plm/37301475/lzz-000"
+    ],
+    "닫기": [
+      "Genǩoli",
+      "commonvoice/lzz/pages/profile/info.ftl#profile-close"
+    ],
+    "도구": [
+      "Oxmaronepe",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "Memişvelit",
+      "commonvoice/lzz/pages/common.ftl#help"
+    ],
+    "뒤로": [
+      "ǩap̌ula ǩele",
+      "commonvoice/lzz/pages/demo.ftl#card-button-back"
+    ],
+    "설정": [
+      "Getzopxi",
+      "commonvoice/lzz/pages/profile/info.ftl#settings"
+    ],
+    "성공": [
+      "Gecginoba",
+      "commonvoice/lzz/pages/contribute/common.ftl#success"
+    ],
+    "수": [
+      "k’oreʒxala",
+      "plm/37301377/lzz-000"
+    ],
+    "시간": [
+      "ora",
+      "plm/37301444/lzz-000"
+    ],
+    "암호": [
+      "Pʼarola-skani",
+      "mw/userlogin-yourpassword"
+    ],
+    "예제": [
+      "evula",
+      "wikt-native/Laz"
+    ],
+    "이름": [
+      "coxo",
+      "plm/37301370/lzz-000"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Şinaxi",
+      "commonvoice/lzz/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "크기": [
+      "Boyut̆i",
+      "commonvoice/lzz/pages/datasets.ftl#size"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Versioni",
+      "commonvoice/lzz/pages/datasets.ftl#dataset-version"
+    ]
+  },
+  "dictionary_sources": {
+    "commonvoice/lzz/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lzz/pages/contribute/common.ftl"
+    },
+    "wikt-native/Laz/gunbżenoba": {
+      "url": "https://en.wiktionary.org/wiki/gunb%C5%BCenoba#Laz",
+      "language": "lzz"
+    },
+    "commonvoice/lzz/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lzz/pages/datasets.ftl"
+    },
+    "commonvoice/lzz/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lzz/pages/demo.ftl"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "commonvoice/lzz/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lzz/pages/profile/info.ftl"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/lzz/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lzz/pages/common.ftl"
+    },
+    "commonvoice/lzz/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lzz/pages/demo.ftl"
+    },
+    "commonvoice/lzz/pages/profile/info.ftl#settings": {
+      "key": "settings",
+      "english": "Settings",
+      "korean": "설정",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lzz/pages/profile/info.ftl"
+    },
+    "commonvoice/lzz/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lzz/pages/contribute/common.ftl"
+    },
+    "wikt-native/Laz/evula": {
+      "url": "https://en.wiktionary.org/wiki/evula#Laz",
+      "language": "lzz"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/lzz/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lzz/pages/profile/info.ftl"
+    },
+    "commonvoice/lzz/pages/datasets.ftl#size": {
+      "key": "size",
+      "english": "Size",
+      "korean": "크기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lzz/pages/datasets.ftl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "commonvoice/lzz/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lzz/pages/datasets.ftl"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_nena",
+      "subject_role": "단어",
+      "attestation": [
+        "nena",
+        "plm/37301475/lzz-000"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    }
   }
 }

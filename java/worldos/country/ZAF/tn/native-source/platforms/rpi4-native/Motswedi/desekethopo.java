@@ -17,16 +17,16 @@ public final class desekethopo {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int dijite_Boleng(int Letshwao_Boleng) { return Letshwao_Boleng <= '9' ? Letshwao_Boleng - '0' : Letshwao_Boleng - 'A' + 10; }
-    static void SMS(int 가로, int 세로, String Diteng_Boleng, int 색) {
+    static void SMS(int 가로, int 세로, String Diteng_Boleng, int mmala) {
         for (int Letshwao_Boleng = 0; Letshwao_Boleng < Diteng_Boleng.length(); Letshwao_Boleng++) {
             int 찾음 = -1;
             for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == Diteng_Boleng.charAt(Letshwao_Boleng)) 찾음 = 후보;
             if (찾음 < 0) continue;
             for (int mola_Boleng = 0; mola_Boleng < 7; mola_Boleng++) {
-                int 위치 = 찾음 * 14 + mola_Boleng * 2;
-                int bit_Boleng = dijite_Boleng(모양들.charAt(위치)) * 16 + dijite_Boleng(모양들.charAt(위치 + 1));
+                int felo = 찾음 * 14 + mola_Boleng * 2;
+                int bit_Boleng = dijite_Boleng(모양들.charAt(felo)) * 16 + dijite_Boleng(모양들.charAt(felo + 1));
                 for (int Kholomo_Boleng = 0; Kholomo_Boleng < 5; Kholomo_Boleng++) if ((bit_Boleng & (16 >> Kholomo_Boleng)) != 0)
-                    Khenele.사각형(가로 + Letshwao_Boleng * 12 + Kholomo_Boleng * 2, 세로 + mola_Boleng * 2, 2, 2, 색);
+                    Khenele.사각형(가로 + Letshwao_Boleng * 12 + Kholomo_Boleng * 2, 세로 + mola_Boleng * 2, 2, 2, mmala);
             }
         }
     }
@@ -50,26 +50,26 @@ public final class desekethopo {
         그리기(tlhopho_Boleng, kemo_Boleng);
         단말.kwala("GUI READY: UART TAB selects, ENTER runs, Q exits\n");
         while (true) {
-            int 입력 = 보드.직렬읽기();
-            if (입력 < 0) { 보드.emisa_ka_nakwana_CPU(); continue; }
-            if (입력 == 10 && 앞줄) { 앞줄 = false; continue; }
-            앞줄 = 입력 == 13;
-            if (입력 >= '1' && 입력 <= '5') { tlhopho_Boleng = 입력 - '1'; 입력 = 13; }
-            if (입력 == 't' || 입력 == 'T') { 명령해석기.터미널(false); return; }
-            if (입력 == 'q' || 입력 == 'Q' || 입력 == 27) break;
-            if (입력 == 9 || 입력 == 'j') {
+            int Tsenya = 보드.직렬읽기();
+            if (Tsenya < 0) { 보드.emisa_ka_nakwana_CPU(); continue; }
+            if (Tsenya == 10 && 앞줄) { 앞줄 = false; continue; }
+            앞줄 = Tsenya == 13;
+            if (Tsenya >= '1' && Tsenya <= '5') { tlhopho_Boleng = Tsenya - '1'; Tsenya = 13; }
+            if (Tsenya == 't' || Tsenya == 'T') { 명령해석기.터미널(false); return; }
+            if (Tsenya == 'q' || Tsenya == 'Q' || Tsenya == 27) break;
+            if (Tsenya == 9 || Tsenya == 'j') {
                 tlhopho_Boleng = (tlhopho_Boleng + 1) % 5; 그리기(tlhopho_Boleng, kemo_Boleng); 단말.kwala("GUI FOCUS "); 단말.수(tlhopho_Boleng); 단말.문자(10);
-            } else if (입력 == 13 || 입력 == 10) {
+            } else if (Tsenya == 13 || Tsenya == 10) {
                 if (tlhopho_Boleng == 4) { 명령해석기.터미널(false); return; }
-                int 결과;
-                if (tlhopho_Boleng < 2) 결과 = 보드.dirisa_modirisi_Tiriso(tlhopho_Boleng == 0 ? 0 : 9);
+                int botso;
+                if (tlhopho_Boleng < 2) botso = 보드.dirisa_modirisi_Tiriso(tlhopho_Boleng == 0 ? 0 : 9);
                 else if (tlhopho_Boleng == 2) {
-                    결과 = 명령해석기.예제실행(10, "Hello.java");
-                    if (결과 == 0) 결과 = 명령해석기.예제실행(11, "Hello");
-                } else 결과 = 명령해석기.예제실행(12, "hello.py");
-                kemo_Boleng = 결과 != 0 ? "PROGRAM FAILED" : tlhopho_Boleng == 0 ? "C++ FILE OK" : tlhopho_Boleng == 1 ? "UDP LOOPBACK OK" : tlhopho_Boleng == 2 ? "JAVA OK" : "MICROPYTHON OK";
+                    botso = 명령해석기.예제실행(10, "Hello.java");
+                    if (botso == 0) botso = 명령해석기.예제실행(11, "Hello");
+                } else botso = 명령해석기.예제실행(12, "hello.py");
+                kemo_Boleng = botso != 0 ? "PROGRAM FAILED" : tlhopho_Boleng == 0 ? "C++ FILE OK" : tlhopho_Boleng == 1 ? "UDP LOOPBACK OK" : tlhopho_Boleng == 2 ? "JAVA OK" : "MICROPYTHON OK";
                 그리기(tlhopho_Boleng, kemo_Boleng);
-                단말.kwala("GUI ACTION "); 단말.수(tlhopho_Boleng); 단말.kwala(" RESULT "); 단말.수(결과); 단말.문자(10);
+                단말.kwala("GUI ACTION "); 단말.수(tlhopho_Boleng); 단말.kwala(" RESULT "); 단말.수(botso); 단말.문자(10);
             }
         }
         Khenele.화면();

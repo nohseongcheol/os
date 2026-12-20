@@ -23,12 +23,12 @@ int 보드기계주소(unsigned char *ناونیشان){const unsigned char نر
 void netif_set_link_up(struct netif *ئامێر_نرخ){ئامێر_نرخ->flags|=NETIF_FLAG_LINK_UP;}
 void netif_set_link_down(struct netif *ئامێر_نرخ){ئامێر_نرخ->flags&=~NETIF_FLAG_LINK_UP;}
 err_t etharp_output(struct netif *ئامێر_نرخ,struct pbuf *전문,const ip4_addr_t *ناونیشان){(void)ئامێر_نرخ;(void)전문;(void)ناونیشان;return ERR_OK;}
-struct pbuf *pbuf_alloc(pbuf_layer چین_پێرست,u16_t 수,pbuf_type 종류){
-    (void)چین_پێرست;(void)종류;struct pbuf *دەیتا=calloc(1,sizeof(*دەیتا)+수);assert(دەیتا);دەیتا->payload=دەیتا+1;دەیتا->len=دەیتا->tot_len=수;return دەیتا;
+struct pbuf *pbuf_alloc(pbuf_layer چین_پێرست,u16_t زمارە,pbuf_type 종류){
+    (void)چین_پێرست;(void)종류;struct pbuf *دەیتا=calloc(1,sizeof(*دەیتا)+زمارە);assert(دەیتا);دەیتا->payload=دەیتا+1;دەیتا->len=دەیتا->tot_len=زمارە;return دەیتا;
 }
 u8_t pbuf_free(struct pbuf *دەیتا){free(دەیتا);return 1;}
-err_t pbuf_take(struct pbuf *دەیتا,const void *원본,u16_t 수){assert(수<=دەیتا->len);memcpy(دەیتا->payload,원본,수);return ERR_OK;}
-u16_t pbuf_copy_partial(const struct pbuf *دەیتا,void *جێمەبەست_نرخ,u16_t 수,u16_t ڕادان){assert(ڕادان+수<=دەیتا->len);memcpy(جێمەبەست_نرخ,(char*)دەیتا->payload+ڕادان,수);return 수;}
+err_t pbuf_take(struct pbuf *دەیتا,const void *원본,u16_t زمارە){assert(زمارە<=دەیتا->len);memcpy(دەیتا->payload,원본,زمارە);return ERR_OK;}
+u16_t pbuf_copy_partial(const struct pbuf *دەیتا,void *جێمەبەست_نرخ,u16_t زمارە,u16_t ڕادان){assert(ڕادان+زمارە<=دەیتا->len);memcpy(جێمەبەست_نرخ,(char*)دەیتا->payload+ڕادان,زمارە);return زمارە;}
 static err_t قەبووڵکردن_گرێدان(struct pbuf *دەیتا,struct netif *ئامێر_نرخ){(void)ئامێر_نرخ;assert(دەیتا->len==60);assert(((unsigned char*)دەیتا->payload)[0]==0x42);들어온수++;pbuf_free(دەیتا);return ERR_OK;}
 int main(void){
     struct netif ئامێر_نرخ;memset(&ئامێر_نرخ,0,sizeof(ئامێر_نرخ));ئامێر_نرخ.input=قەبووڵکردن_گرێدان;
@@ -52,3 +52,5 @@ int main(void){
     물리작동=0;assert(물리전송(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));

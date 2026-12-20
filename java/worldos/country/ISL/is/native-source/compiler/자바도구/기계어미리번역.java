@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java klasi_VALUE 파일에서 독립 ARM64 커널용 C 원문을 만든다. hýsa JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Þýðing_villa extends RuntimeException {
-        Þýðing_villa(String 설명) { super(설명); }
+        Þýðing_villa(String Lýsing) { super(Lýsing); }
     }
     static final class gögn_Lesari {
         final byte[] gögn;
@@ -56,8 +56,8 @@ public final class 기계어미리번역 {
             Lesari_VALUE.Lestur(4);
             int vara_COUNT = Lesari_VALUE.두바이트(); 상수종류 = new int[vara_COUNT]; fasti_gögn = new Object[vara_COUNT];
             for (int 순번 = 1; 순번 < vara_COUNT; 순번++) {
-                int 종류 = Lesari_VALUE.한바이트(); 상수종류[순번] = 종류;
-                switch (종류) {
+                int stíll = Lesari_VALUE.한바이트(); 상수종류[순번] = stíll;
+                switch (stíll) {
                     case 1:
                         int lengd_VALUE = Lesari_VALUE.두바이트();
                         byte[] stafur_biðminni = Lesari_VALUE.Lestur(lengd_VALUE), 길이붙인자료 = new byte[lengd_VALUE + 2];
@@ -71,7 +71,7 @@ public final class 기계어미리번역 {
                     case 9: case 10: case 11: case 12: case 18:
                         fasti_gögn[순번] = new int[]{Lesari_VALUE.두바이트(), Lesari_VALUE.두바이트()}; break;
                     case 15: fasti_gögn[순번] = new int[]{Lesari_VALUE.한바이트(), Lesari_VALUE.두바이트()}; break;
-                    default: throw new Þýðing_villa("지원하지 않는 fasti_VALUE 종류: " + 종류);
+                    default: throw new Þýðing_villa("지원하지 않는 fasti_VALUE stíll: " + stíll);
                 }
             }
             Lesari_VALUE.두바이트(); Heiti = klasi_heiti(Lesari_VALUE.두바이트());
@@ -134,10 +134,10 @@ public final class 기계어미리번역 {
         }
         return NIÐURSTAÐA;
     }
-    static String tákn(String 종류, String... 부분들) {
+    static String tákn(String stíll, String... 부분들) {
         try {
             byte[] tæting_skrá = MessageDigest.getInstance("SHA-256").digest(String.join("\0", 부분들).getBytes(StandardCharsets.UTF_8));
-            StringBuilder Texti = new StringBuilder("j_" + 종류 + "_");
+            StringBuilder Texti = new StringBuilder("j_" + stíll + "_");
             for (int 순번 = 0; 순번 < 12; 순번++) Texti.append(String.format(Locale.ROOT, "%02x", tæting_skrá[순번] & 255));
             return Texti.toString();
         } catch (Exception Villa) { throw new Þýðing_villa(Villa.toString()); }
@@ -185,7 +185,7 @@ public final class 기계어미리번역 {
         for (int 순번 = 0; 순번 < vara_COUNT; 순번++) 인수들.add("word a" + 순번);
         return "static word " + tákn("method", tilvísun.부분들()) + "(" + (vara_COUNT == 0 ? "void" : String.join(", ", 인수들)) + ")";
     }
-    void athuga_staðbundið(int INDEX, int 지역변수수) { if (INDEX < 0 || INDEX >= 지역변수수) throw new Þýðing_villa("staðbundið_umfang 변수 INDEX miðlaskrá Villa"); }
+    void athuga_staðbundið(int INDEX, int 지역변수수) { if (INDEX < 0 || INDEX >= 지역변수수) throw new Þýðing_villa("staðbundið_umfang Breyta INDEX miðlaskrá Villa"); }
     void 분기넣기(List<String> úttak, Set<Integer> grein_Listi, int Staðsetning, int 이동량, String skilyrði) {
         int endastaður_VALUE = Staðsetning + 이동량; grein_Listi.add(endastaður_VALUE);
         úttak.add((skilyrði == null ? "" : "if (" + skilyrði + ") ") + "goto b" + endastaður_VALUE + ";");
@@ -195,7 +195,7 @@ public final class 기계어미리번역 {
         gögn_Lesari Lesari_VALUE = new gögn_Lesari(meginmál_gögn); int 쌓임깊이 = Lesari_VALUE.두바이트(), 지역변수수 = Lesari_VALUE.두바이트();
         gögn_Lesari skipun_gögn = new gögn_Lesari(Lesari_VALUE.Lestur(Lesari_VALUE.네바이트()));
         if (Lesari_VALUE.두바이트() != 0) throw new Þýðing_villa("try/catch/finally 미지원");
-        함수형식 snið_VALUE = new 함수형식(fall_VALUE.서술); if (지역변수수 < snið_VALUE.Viðföng.size()) throw new Þýðing_villa("매개변수보다 적은 staðbundið_umfang 변수");
+        함수형식 snið_VALUE = new 함수형식(fall_VALUE.서술); if (지역변수수 < snið_VALUE.Viðföng.size()) throw new Þýðing_villa("매개변수보다 적은 staðbundið_umfang Breyta");
         klasi_gögn klasi_VALUE = 클래스들.get(fall_VALUE.eigandi_VALUE);
         List<String> úttak = new ArrayList<>(); úttak.add(함수원형(fall_VALUE) + " {");
         úttak.add("word s[" + Math.max(쌓임깊이, 1) + "], l[" + Math.max(지역변수수, 1) + "] = {0}, a,b,c,d; size_t sp = 0;");
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (skipun_gögn.Staðsetning % 4 != 0) skipun_gögn.한바이트();
                 int sjálfgildi = skipun_gögn.네바이트(); úttak.add("a = POP();");
                 if (Skipun == 170) {
-                    int 아래 = skipun_gögn.네바이트(), 위 = skipun_gögn.네바이트(); long vara_COUNT = (long)위 - 아래 + 1;
+                    int Neðst = skipun_gögn.네바이트(), Efst = skipun_gögn.네바이트(); long vara_COUNT = (long)Efst - Neðst + 1;
                     if (vara_COUNT < 1 || vara_COUNT > (skipun_gögn.gögn.length - skipun_gögn.Staðsetning) / 4) throw new Þýðing_villa("switch miðlaskrá Villa");
-                    for (long VALUE = 아래; VALUE <= 위; VALUE++) 분기넣기(úttak, grein_Listi, Staðsetning, skipun_gögn.네바이트(), "(int32_t)a == (" + VALUE + ")");
+                    for (long VALUE = Neðst; VALUE <= Efst; VALUE++) 분기넣기(úttak, grein_Listi, Staðsetning, skipun_gögn.네바이트(), "(int32_t)a == (" + VALUE + ")");
                 } else {
                     int vara_COUNT = skipun_gögn.네바이트(), myndavél_að_framan_gögn = 0;
                     if (vara_COUNT < 0 || vara_COUNT > (skipun_gögn.gögn.length - skipun_gögn.Staðsetning) / 8) throw new Þýðing_villa("switch Stærð Villa");
@@ -295,7 +295,7 @@ public final class 기계어미리번역 {
         }
         if (val_VALUE == null || (함수들.get(val_VALUE).aðgangur_færsla & 0x100) != 0) throw new Þýðing_villa("내보낼 함수가 없음 또는 native fall_VALUE");
         함수형식 snið_VALUE = new 함수형식(val_VALUE.서술);
-        if ((진입점여부 && !snið_VALUE.Viðföng.isEmpty()) || !Arrays.asList("V", "I").contains(snið_VALUE.skila_mæld_stærð)) throw new Þýðing_villa("færsla_P_VALUE 또는 C 경계 snið_VALUE Villa");
+        if ((진입점여부 && !snið_VALUE.Viðföng.isEmpty()) || !Arrays.asList("V", "I").contains(snið_VALUE.skila_mæld_stærð)) throw new Þýðing_villa("færsla_P_VALUE 또는 C jaðar snið_VALUE Villa");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
         for (int 순번 = 0; 순번 < snið_VALUE.Viðföng.size(); 순번++) {
             if (!snið_VALUE.Viðföng.get(순번).equals("I")) throw new Þýðing_villa("C 경계는 int 인수만 Aðstoð_VALUE");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = 토막식.matcher(Uppruni); StringBuffer NIÐURSTAÐA = new StringBuffer();
         while (찾개.find()) {
-            String Heiti = 찾개.group(), 새이름 = Heiti;
+            String Heiti = 찾개.group(), Nýtt_heiti = Heiti;
             if (!Heiti.startsWith("//") && !Heiti.startsWith("/*") && !Heiti.startsWith("\"") && !Heiti.startsWith("'") && !공개이름.contains(Heiti)) {
-                새이름 = heiti_tafla.getOrDefault(Heiti, Heiti);
-                if (Heiti.matches("a[0-9]+")) 새이름 = "Viðföng" + Heiti.substring(1);
-                if (Heiti.matches("b[0-9]+")) 새이름 = "grein" + Heiti.substring(1);
+                Nýtt_heiti = heiti_tafla.getOrDefault(Heiti, Heiti);
+                if (Heiti.matches("a[0-9]+")) Nýtt_heiti = "Viðföng" + Heiti.substring(1);
+                if (Heiti.matches("b[0-9]+")) Nýtt_heiti = "grein" + Heiti.substring(1);
                 if (범용표기) {
                     StringBuilder táknun_VALUE = new StringBuilder();
-                    for (char stafur_VALUE : 새이름.toCharArray()) táknun_VALUE.append(stafur_VALUE < 128 ? Character.toString(stafur_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)stafur_VALUE));
-                    새이름 = táknun_VALUE.toString();
+                    for (char stafur_VALUE : Nýtt_heiti.toCharArray()) táknun_VALUE.append(stafur_VALUE < 128 ? Character.toString(stafur_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)stafur_VALUE));
+                    Nýtt_heiti = táknun_VALUE.toString();
                 }
             }
-            찾개.appendReplacement(NIÐURSTAÐA, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(NIÐURSTAÐA, Matcher.quoteReplacement(Nýtt_heiti));
         }
         찾개.appendTail(NIÐURSTAÐA); return NIÐURSTAÐA.toString();
     }
@@ -376,7 +376,7 @@ public final class 기계어미리번역 {
         gögn_Lesari Lesari_VALUE = new gögn_Lesari(meginmál); Lesari_VALUE.두바이트(); int staðbundið_COUNT = Lesari_VALUE.두바이트();
         gögn_Lesari skipun_gögn = new gögn_Lesari(Lesari_VALUE.Lestur(Lesari_VALUE.네바이트()));
         if (Lesari_VALUE.두바이트() != 0) throw new Þýðing_villa("try/catch/finally 미지원");
-        함수형식 snið_VALUE = new 함수형식(fall_VALUE.서술); if (staðbundið_COUNT < snið_VALUE.Viðföng.size()) throw new Þýðing_villa("매개변수보다 적은 staðbundið_umfang 변수");
+        함수형식 snið_VALUE = new 함수형식(fall_VALUE.서술); if (staðbundið_COUNT < snið_VALUE.Viðföng.size()) throw new Þýðing_villa("매개변수보다 적은 staðbundið_umfang Breyta");
         Collections.addAll(Lína,".text",".globl " + 표식,".type " + 표식 + ", @function",표식 + ":","pushl %ebp","movl %esp, %ebp","subl $" + staðbundið_COUNT * 4 + ", %esp");
         for (int 순번 = 0; 순번 < snið_VALUE.Viðföng.size(); 순번++) Collections.addAll(Lína,"movl " + (8 + 4 * (snið_VALUE.Viðföng.size() - 순번 - 1)) + "(%ebp), %eax","movl %eax, -" + (4 * (순번 + 1)) + "(%ebp)");
         klasi_gögn klasi_VALUE = 클래스들.get(fall_VALUE.eigandi_VALUE); Set<Integer> 경계들 = new HashSet<>(), grein_Listi = new HashSet<>();
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (Skipun == 170 || Skipun == 171) {
                 while (skipun_gögn.Staðsetning % 4 != 0) skipun_gögn.한바이트();
                 int sjálfgildi = Staðsetning + skipun_gögn.네바이트(); grein_Listi.add(sjálfgildi); Lína.add("popl %eax");
-                int vara_COUNT, 아래 = 0;
-                if (Skipun == 170) { 아래 = skipun_gögn.네바이트(); int 위 = skipun_gögn.네바이트(); long lengd_VALUE = (long)위 - 아래 + 1; if (lengd_VALUE < 1 || lengd_VALUE > (skipun_gögn.gögn.length - skipun_gögn.Staðsetning) / 4) throw new Þýðing_villa("switch miðlaskrá Villa"); vara_COUNT = (int)lengd_VALUE; }
+                int vara_COUNT, Neðst = 0;
+                if (Skipun == 170) { Neðst = skipun_gögn.네바이트(); int Efst = skipun_gögn.네바이트(); long lengd_VALUE = (long)Efst - Neðst + 1; if (lengd_VALUE < 1 || lengd_VALUE > (skipun_gögn.gögn.length - skipun_gögn.Staðsetning) / 4) throw new Þýðing_villa("switch miðlaskrá Villa"); vara_COUNT = (int)lengd_VALUE; }
                 else { vara_COUNT = skipun_gögn.네바이트(); if (vara_COUNT < 0 || vara_COUNT > (skipun_gögn.gögn.length - skipun_gögn.Staðsetning) / 8) throw new Þýðing_villa("switch Stærð Villa"); }
                 for (int 순번 = 0; 순번 < vara_COUNT; 순번++) {
-                    int VALUE = Skipun == 170 ? 아래 + 순번 : skipun_gögn.네바이트(), endastaður_VALUE = Staðsetning + skipun_gögn.네바이트(); grein_Listi.add(endastaður_VALUE);
+                    int VALUE = Skipun == 170 ? Neðst + 순번 : skipun_gögn.네바이트(), endastaður_VALUE = Staðsetning + skipun_gögn.네바이트(); grein_Listi.add(endastaður_VALUE);
                     Collections.addAll(Lína,"cmpl $" + VALUE + ", %eax","je " + 표식 + "_b" + endastaður_VALUE);
                 }
                 Lína.add("jmp " + 표식 + "_b" + sjálfgildi);
@@ -508,10 +508,10 @@ public final class 기계어미리번역 {
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",klasi_slóð.toString(),"-sourcepath",klasi_slóð.toString(),"-d",klasi_slóð.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int uppruni_COUNT = 0;
-            for (Path 입력 : 입력들) {
-                if (úttak.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new Þýðing_villa("úttak 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); uppruni_COUNT++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path Inntak : 입력들) {
+                if (úttak.toAbsolutePath().normalize().equals(Inntak.toAbsolutePath().normalize())) throw new Þýðing_villa("úttak 파일과 입력이 같음");
+                if (Inntak.toString().endsWith(".java")) { 자바명령.add(Inntak.toString()); uppruni_COUNT++; }
+                else if (Inntak.toString().endsWith(".class")) 바이트코드.add(Inntak);
                 else throw new Þýðing_villa(".java 또는 .class만 Aðstoð_VALUE");
             }
             if (uppruni_COUNT > 0) keyra_verkfæri(자바명령);
@@ -535,9 +535,9 @@ public final class 기계어미리번역 {
             Files.writeString(Paths.get(úttak + ".s"),조립,StandardCharsets.UTF_8);
             List<String> tákn_gögn = new ArrayList<>(), frumgögn = new ArrayList<>();
             for (aðferð_tilvísun tilvísun : CONVERT_VALUE.함수들.keySet()) tákn_gögn.add(gögn_strengur(tákn("method",tilvísun.부분들())) + ":" + gögn_strengur(tilvísun.eigandi_VALUE + "." + tilvísun.Heiti + tilvísun.서술));
-            for (Path 입력 : 입력들) {
-                byte[] tæting_skrá = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder Texti = new StringBuilder(); for (byte VALUE : tæting_skrá) Texti.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
-                frumgögn.add(gögn_strengur(입력.toAbsolutePath().toString()) + ":" + gögn_strengur(Texti.toString()));
+            for (Path Inntak : 입력들) {
+                byte[] tæting_skrá = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(Inntak)); StringBuilder Texti = new StringBuilder(); for (byte VALUE : tæting_skrá) Texti.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
+                frumgögn.add(gögn_strengur(Inntak.toAbsolutePath().toString()) + ":" + gögn_strengur(Texti.toString()));
             }
             Files.writeString(Paths.get(úttak + ".json"),"{\"target\":" + gögn_strengur(markmið) + ",\"entry\":" + gögn_strengur(færsla_P) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",tákn_gögn) + "},\"sources\":{" + String.join(",",frumgögn) + "}}\n",StandardCharsets.UTF_8);
         } finally {

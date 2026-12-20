@@ -9,7 +9,7 @@ final class 예외변환 {
         if (Kiremya instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("통신 대기시간을 넘었습니다.");
         if (Kiremya instanceof java.net.UnknownHostException) return new 주소확인예외("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (Kiremya instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 열 수 없습니다.");
-        if (Kiremya instanceof java.net.SocketException) return new 통신예외("통신 연결 작업 실패: " + Kiremya.getMessage());
+        if (Kiremya instanceof java.net.SocketException) return new 통신예외("통신 Weyungeko 작업 실패: " + Kiremya.getMessage());
         return new 입출력예외("입출력 작업 실패: " + Kiremya.getMessage());
     }
     public static RuntimeException 실행(RuntimeException Kiremya) {

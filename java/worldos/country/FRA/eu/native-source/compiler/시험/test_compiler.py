@@ -5,7 +5,7 @@ import sys
 import tempfile
 import unittest
 
-컴파일러 = Path(__file__).resolve().parents[1] / '컴파일러.py'
+Konpilatzailea = Path(__file__).resolve().parents[1] / 'Konpilatzailea.py'
 
 
 class 네이티브시험(unittest.TestCase):
@@ -14,17 +14,17 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.direktorio_balio = Path(self.임시.name)
 
-    def eraiki_iturburu(self, ITURBURUA, Erantsi_sarrera=None, 성공=True, helburu_balio='linux', 내보냄=None):
+    def eraiki_iturburu(self, ITURBURUA, Erantsi_sarrera=None, arrakasta=True, helburu_balio='linux', 내보냄=None):
         bide_izen_Zerrenda = []
         for Izena, eduki_balio in dict({'시험': ITURBURUA}, **(Erantsi_sarrera or {})).items():
             Bide_izena = self.direktorio_balio / (Izena + '.java')
             Bide_izena.write_text(eduki_balio, encoding='utf-8')
             bide_izen_Zerrenda.append(str(Bide_izena))
-        Komandoa = [sys.executable, str(컴파일러), '--target', helburu_balio, '--entry', '시험.Exekutatu_2', '-o', str(self.direktorio_balio / 'native')]
+        Komandoa = [sys.executable, str(Konpilatzailea), '--target', helburu_balio, '--entry', '시험.Exekutatu_2', '-o', str(self.direktorio_balio / 'native')]
         if 내보냄 is not None: Komandoa += ['--export', 내보냄]
         EMAITZA = subprocess.run(Komandoa + bide_izen_Zerrenda,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if arrakasta:
             self.assertEqual(EMAITZA.returncode, 0, EMAITZA.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(EMAITZA.returncode, 0)
@@ -42,7 +42,7 @@ class 네이티브시험(unittest.TestCase):
                        [str(Bide_izena) for Bide_izena in self.direktorio_balio.glob('*.java')], check=True, timeout=30)
         기대 = subprocess.run(['java', '-cp', str(self.direktorio_balio), 'Ostalari'], timeout=5).returncode
         benetako_datuak = self.실행결과()
-        self.assertGreaterEqual(benetako_datuak, 0, '신호로 종료됨 (샌드박스의 32비트 syscall 제한 여부 egiaztatu)')
+        self.assertGreaterEqual(benetako_datuak, 0, '신호로 종료됨 (샌드박스의 32비트 syscall Muga 여부 egiaztatu)')
         self.assertEqual(benetako_datuak, 기대)
 
     def test_정수연산과이동(self):
@@ -131,9 +131,9 @@ class 네이티브시험(unittest.TestCase):
 
     def test_wide지역변수(self):
         deklarazio = '\n'.join('int balio{} = {};'.format(INDIZE, INDIZE) for INDIZE in range(270))
-        덧셈 = '+'.join('balio{}'.format(INDIZE) for INDIZE in range(270))
+        batuketa = '+'.join('balio{}'.format(INDIZE) for INDIZE in range(270))
         self.자바대조('public class 시험 { public static int Exekutatu_2() {' + deklarazio +
-                    'balio_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'balio269 += 300; return (' + batuketa + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for gorputz_balio in 경우들:
             with self.subTest(gorputz_balio=gorputz_balio):
-                self.eraiki_iturburu('public class 시험 { ' + gorputz_balio + ' }', 성공=False)
+                self.eraiki_iturburu('public class 시험 { ' + gorputz_balio + ' }', arrakasta=False)
 
     def test_실패시기존출력보존(self):
         Irteera = self.direktorio_balio / 'native'
         Irteera.write_bytes(b'original-output')
-        self.eraiki_iturburu('public class 시험 { public static int Exekutatu_2() { return missing; } }', 성공=False)
+        self.eraiki_iturburu('public class 시험 { public static int Exekutatu_2() { return missing; } }', arrakasta=False)
         self.assertEqual(Irteera.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.direktorio_balio / 'native')]))
         # erabiltzaile ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.eraiki_iturburu('public class 시험 { public static int Exekutatu_2() { return gailu_balio.포트읽기(1); } }',
-                    {'gailu_balio': 'public class gailu_balio { public static native int 포트읽기(int balio); }'}, 성공=False, helburu_balio='user')
+                    {'gailu_balio': 'public class gailu_balio { public static native int 포트읽기(int balio); }'}, arrakasta=False, helburu_balio='user')
 
     def test_내보내기검증(self):
         ITURBURUA = 'public class 시험 { public static int Exekutatu_2() { return 0; } static int 호출(int balio) { return balio; } }'
         self.eraiki_iturburu(ITURBURUA, helburu_balio='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.direktorio_balio / 'native')]))
-        self.eraiki_iturburu(ITURBURUA, 성공=False, 내보냄='bad;name=시험.호출')
-        self.eraiki_iturburu(ITURBURUA, 성공=False, 내보냄='missing=시험.없음')
+        self.eraiki_iturburu(ITURBURUA, arrakasta=False, 내보냄='bad;name=시험.호출')
+        self.eraiki_iturburu(ITURBURUA, arrakasta=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

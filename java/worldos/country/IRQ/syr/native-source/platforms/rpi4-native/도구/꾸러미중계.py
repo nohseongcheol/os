@@ -226,11 +226,11 @@ def 시작():
     해석기.add_argument('--port', type=int, default=8027)
     해석기.add_argument('--cache', type=Path, default=기준/'build/pip-cache')
     해석기.add_argument('--offline', action='store_true')
-    해석기.add_argument('--fetch', help='실행 없이 호환 배포 파일을 내려받아 검사·저장')
+    해석기.add_argument('--fetch', help='실행 없이 호환 배포 파일을 내려받아 검사·ܐܚܕ')
     인수 = 해석기.parse_args()
     if 인수.fetch:
         자료 = 꾸러미저장소(인수.cache, 인수.offline).준비(인수.fetch)
-        print('꾸러미 준비 완료:', 인수.fetch, len(자료), '바이트')
+        print('꾸러미 준비 완료:', 인수.fetch, len(자료), 'ܒܐܝܬ')
         return
     with 꾸러미중계(인수.port, 인수.cache, 인수.offline) as 중계:
         print('꾸러미 중계: 127.0.0.1:' + str(중계.접속번호), flush=True)

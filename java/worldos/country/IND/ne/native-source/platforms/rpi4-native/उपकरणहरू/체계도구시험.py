@@ -22,10 +22,10 @@ def चलाउनुहोस्():
     해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');तर्क=해석기.parse_args()
     परियोजना_रूट=Path(__file__).resolve().parents[1];सेटिङ={};नाम_तालिका={}
     if तर्क.edition:
-        나라=तर्क.edition.resolve();सेटिङ=json.loads((나라/'native.json').read_text());नाम_तालिका=सेटिङ['identifiers'];परियोजना_रूट=나라/सेटिङ['source']/सेटिङ['native']
+        मुलुक=तर्क.edition.resolve();सेटिङ=json.loads((मुलुक/'native.json').read_text());नाम_तालिका=सेटिङ['identifiers'];परियोजना_रूट=मुलुक/सेटिङ['source']/सेटिङ['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        होस्ट=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(मुलुक/'native-edition.py'),'check'])
+        होस्ट=मुलुक/'host/qemu'
         if होस्ट.is_file():os.environ['QEMU_AARCH64']=str(होस्ट)
     उपकरणहरू=परियोजना_रूट/Path(सेटिङ.get('runner','उपकरणहरू/कार्यान्वयन_गर्नुहोस्_आदेश.py')).parent
     sys.path.insert(0,str(उपकरणहरू))
@@ -43,7 +43,7 @@ def चलाउनुहोस्():
                '10.0.2.2':ipSettings['GATEWAY'],'255.255.255.0':ipSettings['NETMASK']}
     def ipTestText(text):
         return re.sub(r'10\.0\.2\.(?:254|15|20|21|0|2)(?![0-9])|255\.255\.255\.0',lambda match:ipTestMap[match.group()],text)
-    출력=तर्क.output or परियोजना_रूट/'build/verification/system-tools';출력.mkdir(parents=True,exist_ok=True)
+    आगत=तर्क.output or परियोजना_रूट/'build/verification/system-tools';आगत.mkdir(parents=True,exist_ok=True)
     रिपोर्ट_मान={'passed':False,'country':सेटिङ.get('country','jkoros'),'linux_loaded':False,'kernel_sha256':hashlib.sha256((परियोजना_रूट/'build/kernel8.img').read_bytes()).hexdigest(),'checks':[]}
     लग_रेकर्ड=bytearray();차례=[0]
     with tempfile.TemporaryDirectory(prefix='native-system-') as 임시:
@@ -137,7 +137,7 @@ def चलाउनुहोस्():
                 if प्रक्रिया_मान.poll() is None:os.killpg(प्रक्रिया_मान.pid,signal.SIGTERM)
                 try:प्रक्रिया_मान.wait(timeout=10)
                 except subprocess.TimeoutExpired:प्रक्रिया_मान.kill();प्रक्रिया_मान.wait()
-                छान्नुहोस्_वस्तु.close();(출력/'serial.log').write_bytes(लग_रेकर्ड);(출력/'report.json').write_text(json.dumps(रिपोर्ट_मान,ensure_ascii=False,indent=2)+'\n')
+                छान्नुहोस्_वस्तु.close();(आगत/'serial.log').write_bytes(लग_रेकर्ड);(आगत/'report.json').write_text(json.dumps(रिपोर्ट_मान,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({कुञ्जी_मान:मान for कुञ्जी_मान,मान in रिपोर्ट_मान.items() if कुञ्जी_मान!='network_trace'},ensure_ascii=False),flush=True)
 
 

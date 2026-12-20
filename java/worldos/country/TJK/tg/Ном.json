@@ -35,18 +35,36 @@
     "native_review": "pending"
   },
   "button": {
-    "text": "button",
-    "identifier": "button",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "тугма",
+    "identifier": "тугма",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/tg.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "button",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "choose": {
-    "text": "choose",
-    "identifier": "choose",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Интихоб кардани файл",
+    "identifier": "Интихоб_кардани_файл",
+    "status": "proposal",
+    "source": "GTK 3.24.43 / po/tg.po#Select a File",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "choose",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    ]
   },
   "chooser": {
     "text": "chooser",
@@ -70,11 +88,20 @@
     "native_review": "pending"
   },
   "command": {
-    "text": "command",
-    "identifier": "command",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "фармон",
+    "identifier": "фармон",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/tg.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "command",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "compile": {
     "text": "compile",
@@ -98,11 +125,20 @@
     "native_review": "pending"
   },
   "data": {
-    "text": "data",
-    "identifier": "data",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "иттилоот",
+    "identifier": "иттилоот",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/tg.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "data",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "datagram": {
     "text": "datagram",
@@ -126,11 +162,20 @@
     "native_review": "pending"
   },
   "event": {
-    "text": "event",
-    "identifier": "event",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "рӯйдод",
+    "identifier": "рӯйдод",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/tg.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "event",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "exception": {
     "text": "exception",
@@ -154,11 +199,20 @@
     "native_review": "pending"
   },
   "initialize": {
-    "text": "initialize",
-    "identifier": "initialize",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "оғоз_додан",
+    "identifier": "оғоз_додан",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/tg.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "initialize",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "key": {
     "text": "key",
@@ -168,18 +222,36 @@
     "native_review": "pending"
   },
   "label": {
-    "text": "label",
-    "identifier": "label",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Барчасп",
+    "identifier": "Барчасп",
+    "status": "proposal",
+    "source": "GTK 3.24.43 / po-properties/tg.po#Label",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "label",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    ]
   },
   "line": {
-    "text": "line",
-    "identifier": "line",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "хат",
+    "identifier": "хат",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/tg.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "line",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "load": {
     "text": "load",
@@ -210,11 +282,20 @@
     "native_review": "pending"
   },
   "open": {
-    "text": "open",
-    "identifier": "open",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Кушодан",
+    "identifier": "Кушодан",
+    "status": "proposal",
+    "source": "GTK 3.24.43 / po/tg.po#_Open",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "open",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    ]
   },
   "output": {
     "text": "output",
@@ -238,11 +319,20 @@
     "native_review": "pending"
   },
   "path": {
-    "text": "path",
-    "identifier": "path",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "масир",
+    "identifier": "масир",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/tg.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "path",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "port": {
     "text": "port",
@@ -259,11 +349,20 @@
     "native_review": "pending"
   },
   "process": {
-    "text": "process",
-    "identifier": "process",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Раванд",
+    "identifier": "Раванд",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/tg.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "process",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "read": {
     "text": "Хондан",
@@ -301,11 +400,20 @@
     "native_review": "pending"
   },
   "save": {
-    "text": "save",
-    "identifier": "save",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Захир кардан",
+    "identifier": "Захир_кардан",
+    "status": "proposal",
+    "source": "GTK 3.24.43 / po/tg.po#_Save",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "save",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    ]
   },
   "seek": {
     "text": "seek",
@@ -315,25 +423,52 @@
     "native_review": "pending"
   },
   "settings": {
-    "text": "settings",
-    "identifier": "settings",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Танзимот",
+    "identifier": "Танзимот",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/tg.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "settings",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "size": {
-    "text": "size",
-    "identifier": "size",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Андоза",
+    "identifier": "Андоза",
+    "status": "proposal",
+    "source": "GTK 3.24.43 / po/tg.po#Size",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "size",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    ]
   },
   "source": {
-    "text": "source",
-    "identifier": "source",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Коди манбаъ",
+    "identifier": "Коди_манбаъ",
+    "status": "proposal",
+    "source": "Wikidata Q128751",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "source",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://www.wikidata.org/wiki/Special:PermanentLink/2556558987"
+    ]
   },
   "split": {
     "text": "split",
@@ -343,11 +478,20 @@
     "native_review": "pending"
   },
   "stop": {
-    "text": "stop",
-    "identifier": "stop",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "қатъ_кардан",
+    "identifier": "қатъ_кардан",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/tg.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "stop",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "sync": {
     "text": "sync",
@@ -364,11 +508,20 @@
     "native_review": "pending"
   },
   "text": {
-    "text": "text",
-    "identifier": "text",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "Матн",
+    "identifier": "Матн",
+    "status": "proposal",
+    "source": "GTK 3.24.43 / po-properties/tg.po#Text",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "text",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    ]
   },
   "thread": {
     "text": "thread",
@@ -385,11 +538,20 @@
     "native_review": "pending"
   },
   "window": {
-    "text": "window",
-    "identifier": "window",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "равзана",
+    "identifier": "равзана",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/tg.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "window",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
   },
   "worker": {
     "text": "worker",

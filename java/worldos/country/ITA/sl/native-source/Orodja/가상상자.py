@@ -19,9 +19,9 @@ class 실행오류(RuntimeError):
 
 
 def Izvedi_lupina_ukaz(Argumenti):
-    환경 = dict(os.environ, LC_ALL='C')
+    Okolje = dict(os.environ, LC_ALL='C')
     REZULTAT = subprocess.run([str(VALUE) for VALUE in Argumenti], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+                         env=Okolje, timeout=180)
     vsebina_VALUE = REZULTAT.stdout.decode('utf-8', 'replace')
     if REZULTAT.returncode:
         raise 실행오류('Ukaz napaka_VALUE: ' + ' '.join(str(VALUE) for VALUE in Argumenti) + '\n' + vsebina_VALUE[-10000:])

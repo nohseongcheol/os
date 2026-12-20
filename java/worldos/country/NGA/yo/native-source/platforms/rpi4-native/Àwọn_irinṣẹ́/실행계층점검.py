@@ -164,7 +164,7 @@ public class 수신점검 {
                     assert 'OUTBOUND_TCP_UDP_PASS' in SMS and 'exit 0' in SMS, SMS
                     assert ọ̀gbà_iye.수신됨 == {'tcp': 'TCP 한글\n'.encode(), 'udp': 'UDP 한글'.encode()}, ọ̀gbà_iye.수신됨
                     assert not ọ̀gbà_iye.오류들, ọ̀gbà_iye.오류들
-                    ìjábọ̀_iye['outbound_peers'] = {종류: détà.decode() for 종류, détà in ọ̀gbà_iye.수신됨.items()}
+                    ìjábọ̀_iye['outbound_peers'] = {ẹka: détà.decode() for ẹka, détà in ọ̀gbà_iye.수신됨.items()}
                 처음 = len(àkọsílẹ̀_ìṣe_ìlà_ìbú)
                 í_meèlì('java 수신점검\n'.encode())
                 받기(b'INBOUND_READY\r\n', 처음)

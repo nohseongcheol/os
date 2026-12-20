@@ -38,5 +38,146 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "나라": "nunaat",
+      "단어": "oqaaseq",
+      "둘": "marluk",
+      "색": "qalipaat",
+      "셋째": "pingajuat",
+      "수": "naahaut",
+      "시간": "piffissaq",
+      "암호": "isissutissaq",
+      "언어": "uqausit",
+      "이름": "atiq",
+      "통신": "attaveqaqatigiinneq",
+      "하나": "ataaseq",
+      "test_낱말": "test_oqaaseq",
+      "test_언어": "test_uqausit",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "나라": [
+      "nunaat",
+      "plm/27872404/iku-001"
+    ],
+    "단어": [
+      "oqaaseq",
+      "plm/27961480/iku-001"
+    ],
+    "둘": [
+      "marluk",
+      "plm/27954831/iku-001"
+    ],
+    "색": [
+      "qalipaat",
+      "plm/27869143/iku-001"
+    ],
+    "셋째": [
+      "pingajuat",
+      "plm/28612062/iku-001"
+    ],
+    "수": [
+      "naahaut",
+      "plm/37301377/iku-001"
+    ],
+    "시간": [
+      "piffissaq",
+      "plm/28534963/iku-001"
+    ],
+    "암호": [
+      "isissutissaq",
+      "plm/27921702/iku-001"
+    ],
+    "언어": [
+      "uqausit",
+      "plm/28626773/iku-001"
+    ],
+    "이름": [
+      "atiq",
+      "plm/28551973/iku-001"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "통신": [
+      "attaveqaqatigiinneq",
+      "plm/27869665/iku-001"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ataaseq",
+      "plm/27918368/iku-001"
+    ]
+  },
+  "dictionary_sources": {
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_oqaaseq",
+      "subject_role": "단어",
+      "attestation": [
+        "oqaaseq",
+        "plm/27961480/iku-001"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_uqausit",
+      "subject_role": "언어",
+      "attestation": [
+        "uqausit",
+        "plm/28626773/iku-001"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    }
   }
 }

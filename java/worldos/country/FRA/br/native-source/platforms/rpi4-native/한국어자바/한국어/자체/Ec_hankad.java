@@ -5,5 +5,5 @@ public final class Ec_hankad {
     private Ec_hankad() {}
     public static void Skrivañ(String Testenn) { System.out.print(Testenn); }
     public static void 줄쓰기(String Testenn) { System.out.println(Testenn); }
-    public static void 수쓰기(int 수) { System.out.println(수); }
+    public static void 수쓰기(int niver) { System.out.println(niver); }
 }

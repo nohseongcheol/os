@@ -20,8 +20,8 @@ public final class 수신창구 {
         catch (RuntimeException ስህተት) { throw 예외변환.ፈጽም_ትእዛዝ(ስህተት); }
     }
     public int የወደብ_ቁጥር() { return 표준창구.getLocalPort(); }
-    public void 대기시간(int 밀리초) throws ግቤት_ውጤት_ልዩነት {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void 대기시간(int ሚሊሰከንድ) throws ግቤት_ውጤት_ልዩነት {
+        try { 표준창구.setSoTimeout(ሚሊሰከንድ);
         } catch (java.io.IOException ስህተት) { throw 예외변환.ግቤት_ውጤት(ስህተት); }
         catch (RuntimeException ስህተት) { throw 예외변환.ፈጽም_ትእዛዝ(ስህተት); }
     }

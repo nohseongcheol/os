@@ -11,18 +11,18 @@ public final class hononga_d584d28a {
         } catch (java.io.IOException Pōhēhē) { throw 예외변환.I_O(Pōhēhē); }
         catch (RuntimeException Pōhēhē) { throw 예외변환.kawe_tono(Pōhēhē); }
     }
-    public 입력흐름 입력() throws 입출력예외 {
+    public 입력흐름 kōkuhunga() throws 입출력예외 {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException Pōhēhē) { throw 예외변환.I_O(Pōhēhē); }
         catch (RuntimeException Pōhēhē) { throw 예외변환.kawe_tono(Pōhēhē); }
     }
-    public 출력흐름 출력() throws 입출력예외 {
+    public 출력흐름 huaputa() throws 입출력예외 {
         try { return new 출력흐름(표준연결.getOutputStream());
         } catch (java.io.IOException Pōhēhē) { throw 예외변환.I_O(Pōhēhē); }
         catch (RuntimeException Pōhēhē) { throw 예외변환.kawe_tono(Pōhēhē); }
     }
-    public void KUA_PAU_TE_WĀ(int 밀리초) throws 입출력예외 {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void KUA_PAU_TE_WĀ(int hēkonamano) throws 입출력예외 {
+        try { 표준연결.setSoTimeout(hēkonamano);
         } catch (java.io.IOException Pōhēhē) { throw 예외변환.I_O(Pōhēhē); }
         catch (RuntimeException Pōhēhē) { throw 예외변환.kawe_tono(Pōhēhē); }
     }

@@ -34,8 +34,8 @@ public final class Werkruimte {
         });
     }
 
-    private void fout(Exception exception) {
-        achteraan_toevoegen(Etiket("error") + ": " + exception.toString() + "\n");
+    private void fout(Exception uitzondering) {
+        achteraan_toevoegen(Etiket("error") + ": " + uitzondering.toString() + "\n");
     }
 
     private void knop(JPanel Paneel, String Sleutel, Runnable Actie) {
@@ -48,7 +48,7 @@ public final class Werkruimte {
         try {
             broncode.setText(Files.readString(map.resolve(pad.getText()), StandardCharsets.UTF_8));
             broncode.setCaretPosition(0);
-        } catch (Exception exception) { fout(exception); }
+        } catch (Exception uitzondering) { fout(uitzondering); }
     }
 
     private boolean Opslaan() {
@@ -58,7 +58,7 @@ public final class Werkruimte {
             Files.writeString(bestand, broncode.getText(), StandardCharsets.UTF_8);
             achteraan_toevoegen(Etiket("save") + ": " + bestand + "\n");
             return true;
-        } catch (Exception exception) { fout(exception); return false; }
+        } catch (Exception uitzondering) { fout(uitzondering); return false; }
     }
 
     private int Uitvoeren(List<String> opdracht) throws Exception {
@@ -92,7 +92,7 @@ public final class Werkruimte {
                     while (argumentenOntleder.nextToken() != StreamTokenizer.TT_EOF) opdracht.add(argumentenOntleder.sval);
                     Uitvoeren(opdracht);
                 }
-            } catch (Exception exception) { fout(exception); }
+            } catch (Exception uitzondering) { fout(uitzondering); }
         });
     }
 
@@ -107,13 +107,13 @@ public final class Werkruimte {
     private void terminal() {
         try { new ProcessBuilder("xterm", "-fa", "monospace", "-fs", "12", "-e", "/bin/sh")
                 .directory(map.toFile()).start(); }
-        catch (Exception exception) { fout(exception); }
+        catch (Exception uitzondering) { fout(uitzondering); }
     }
 
     private void kies() {
-        JFileChooser chooser = new JFileChooser(map.toFile());
-        if (chooser.showOpenDialog(Venster) == JFileChooser.APPROVE_OPTION) {
-            pad.setText(chooser.getSelectedFile().getAbsolutePath());
+        JFileChooser bestandskiezer = new JFileChooser(map.toFile());
+        if (bestandskiezer.showOpenDialog(Venster) == JFileChooser.APPROVE_OPTION) {
+            pad.setText(bestandskiezer.getSelectedFile().getAbsolutePath());
             broncodeLaden();
         }
     }
@@ -122,7 +122,7 @@ public final class Werkruimte {
         try (Reader tekstlezer = new InputStreamReader(Werkruimte.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
             meldingen.load(tekstlezer);
             Files.createDirectories(map);
-        } catch (Exception exception) { throw new IllegalStateException(exception); }
+        } catch (Exception uitzondering) { throw new IllegalStateException(uitzondering); }
         Venster.setTitle(Etiket("workspace") + " · WorldOS " + Etiket("identity"));
         Venster.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
         Venster.addWindowListener(new WindowAdapter() {
@@ -150,12 +150,12 @@ public final class Werkruimte {
         Instellingen.add(new JLabel(Etiket("class"))); Instellingen.add(Naam);
         Instellingen.add(new JLabel(Etiket("arguments"))); Instellingen.add(argumenten);
         Paneel.add(Instellingen);
-        JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(broncode), new JScrollPane(tekstuitvoer));
-        split.setResizeWeight(0.72);
+        JSplitPane gesplitstPaneel = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(broncode), new JScrollPane(tekstuitvoer));
+        gesplitstPaneel.setResizeWeight(0.72);
         Venster.add(Paneel, BorderLayout.NORTH);
-        Venster.add(split, BorderLayout.CENTER);
+        Venster.add(gesplitstPaneel, BorderLayout.CENTER);
         Paneel.applyComponentOrientation(ComponentOrientation.getOrientation(Locale.forLanguageTag(Etiket("locale"))));
-        split.applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
+        gesplitstPaneel.applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         broncode.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         tekstuitvoer.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
@@ -164,7 +164,7 @@ public final class Werkruimte {
         Venster.setLocationRelativeTo(null);
         Venster.setVisible(true);
         broncodeLaden();
-        split.setDividerLocation(0.72);
+        gesplitstPaneel.setDividerLocation(0.72);
         achteraan_toevoegen("OpenJDK " + System.getProperty("java.version") + " · " + System.getProperty("os.name") + "\n");
         achteraan_toevoegen(Etiket("help") + "\n");
     }

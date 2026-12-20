@@ -167,7 +167,9 @@
       "/** HTTP 오류 상태도 호출자가 판단할 수 있도록 응답 전체를 반환한다. */": "/** ခေါ်ဆိုသူက HTTP အမှားအခြေအနေကိုလည်း ဆုံးဖြတ်နိုင်ရန် တုံ့ပြန်ချက်တစ်ခုလုံး ပြန်ပေးသည်။ */",
       "/** 표준 Path와 IOException을 그대로 사용하는 UTF-8 파일 도우미. */": "/** စံ Path နှင့် IOException ကို တိုက်ရိုက် သုံးသော UTF-8 ဖိုင်အကူ။ */",
       "/** Swing 이벤트 처리 가닥에서 호출한다. */": "/** Swing ဖြစ်ရပ်ကိုင်တွယ်အလုပ်ကြိုးမှ ခေါ်ပါ။ */",
-      "/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */": "/** သီးခြားနိုင်ငံမူ၏ မှီခိုပစ္စည်းစစ်ဆေးမှု၊ ပြန်လည်ရယူမှု၊ တည်ဆောက်မှုနှင့် လုပ်ဆောင်မှုကို တာဝန်ယူသော အိမ်ရှင် Java ကိရိယာ။ */"
+      "/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */": "/** သီးခြားနိုင်ငံမူ၏ မှီခိုပစ္စည်းစစ်ဆေးမှု၊ ပြန်လည်ရယူမှု၊ တည်ဆောက်မှုနှင့် လုပ်ဆောင်မှုကို တာဝန်ယူသော အိမ်ရှင် Java ကိရိယာ။ */",
+      "/** 로컬 네 터미널과 원격 네 셸의 문맥. 명령 사이와 명령줄 입력 중에만 전환한다. */": "/** စက်တွင်း တာမီနယ် လေးခုနှင့် အဝေးမှ ရှဲလ် လေးခု၏ အခြေအနေကို ထိန်းသိမ်းသည်။ အမိန့်နှစ်ခုကြား သို့မဟုတ် အမိန့်စာကြောင်း ရိုက်နေစဉ်၌သာ အခြေအနေ ပြောင်းသည်။ */",
+      "/** 네이티브 DNS와 그래픽 웹브라우저를 셸에 연결한다. */": "/** စက်တွင်း DNS အမည်ရှာဖွေစနစ်နှင့် ရုပ်ပုံပြ ဝဘ်ဘရောက်ဇာကို ရှဲလ်နှင့် ချိတ်ဆက်သည်။ */"
     },
     "en": {
       "/** ARM64 EL0 자바 도구 전용 SVC 연결. 기존 x86 도구 원문을 함께 빌드한다. */": "/** SVC bridge for ARM64 EL0 Java tools. Built together with the existing x86 tool sources. */",
@@ -300,7 +302,9 @@
       "/** HTTP 오류 상태도 호출자가 판단할 수 있도록 응답 전체를 반환한다. */": "/** Returns the full response so the caller can also inspect HTTP error status codes. */",
       "/** 표준 Path와 IOException을 그대로 사용하는 UTF-8 파일 도우미. */": "/** UTF-8 file helper using standard Path and IOException directly. */",
       "/** Swing 이벤트 처리 가닥에서 호출한다. */": "/** Call on the Swing event dispatch thread. */",
-      "/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */": "/** Host Java tool for checking and restoring dependencies, building and running an independent country edition. */"
+      "/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */": "/** Host Java tool for checking and restoring dependencies, building and running an independent country edition. */",
+      "/** 로컬 네 터미널과 원격 네 셸의 문맥. 명령 사이와 명령줄 입력 중에만 전환한다. */": "/** Tracks four local terminals and four remote shells. Switches contexts only between commands or during command-line input. */",
+      "/** 네이티브 DNS와 그래픽 웹브라우저를 셸에 연결한다. */": "/** Connects the native DNS resolver and graphical web browser to the shell. */"
     },
     "ja": {
       "/** ARM64 EL0 자바 도구 전용 SVC 연결. 기존 x86 도구 원문을 함께 빌드한다. */": "/** ARM64 EL0 の Java 道具専用の SVC 接続。既存の x86 道具のソースと一緒にビルドする。 */",
@@ -433,7 +437,9 @@
       "/** HTTP 오류 상태도 호출자가 판단할 수 있도록 응답 전체를 반환한다. */": "/** HTTP エラー状態も呼出し元が判断できるよう、応答全体を返す。 */",
       "/** 표준 Path와 IOException을 그대로 사용하는 UTF-8 파일 도우미. */": "/** 標準 Path と IOException をそのまま使う UTF-8 ファイル補助機能。 */",
       "/** Swing 이벤트 처리 가닥에서 호출한다. */": "/** Swing の事象処理スレッドから呼び出す。 */",
-      "/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */": "/** 独立した国別版の依存関係の検査・復元、ビルド、実行を担うホスト Java 道具。 */"
+      "/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */": "/** 独立した国別版の依存関係の検査・復元、ビルド、実行を担うホスト Java 道具。 */",
+      "/** 로컬 네 터미널과 원격 네 셸의 문맥. 명령 사이와 명령줄 입력 중에만 전환한다. */": "/** 四つのローカル端末と四つのリモートシェルの状態を管理する。切り替えはコマンド間とコマンド行の入力中に限る。 */",
+      "/** 네이티브 DNS와 그래픽 웹브라우저를 셸에 연결한다. */": "/** 組み込みの DNS 名前解決器とグラフィカルなウェブブラウザーをシェルに接続する。 */"
     },
     "vi": {
       "/** ARM64 EL0 자바 도구 전용 SVC 연결. 기존 x86 도구 원문을 함께 빌드한다. */": "/** Cầu nối SVC dành cho công cụ Java ở ARM64 EL0. Được biên dịch cùng mã nguồn công cụ x86 hiện có. */",
@@ -566,7 +572,9 @@
       "/** HTTP 오류 상태도 호출자가 판단할 수 있도록 응답 전체를 반환한다. */": "/** Trả toàn bộ phản hồi để bên gọi cũng đánh giá được mã trạng thái lỗi HTTP. */",
       "/** 표준 Path와 IOException을 그대로 사용하는 UTF-8 파일 도우미. */": "/** Công cụ tệp UTF-8 dùng trực tiếp Path và IOException tiêu chuẩn. */",
       "/** Swing 이벤트 처리 가닥에서 호출한다. */": "/** Gọi trên luồng phân phối sự kiện của Swing. */",
-      "/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */": "/** Công cụ Java trên máy chủ kiểm tra, khôi phục phụ thuộc, biên dịch và chạy bản quốc gia độc lập. */"
+      "/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */": "/** Công cụ Java trên máy chủ kiểm tra, khôi phục phụ thuộc, biên dịch và chạy bản quốc gia độc lập. */",
+      "/** 로컬 네 터미널과 원격 네 셸의 문맥. 명령 사이와 명령줄 입력 중에만 전환한다. */": "/** Quản lý ngữ cảnh của bốn thiết bị đầu cuối cục bộ và bốn trình thông dịch lệnh từ xa. Chỉ chuyển ngữ cảnh giữa các lệnh hoặc trong lúc nhập dòng lệnh. */",
+      "/** 네이티브 DNS와 그래픽 웹브라우저를 셸에 연결한다. */": "/** Kết nối bộ phân giải DNS tích hợp và trình duyệt web đồ họa với trình thông dịch lệnh. */"
     },
     "zh_Hans": {
       "/** ARM64 EL0 자바 도구 전용 SVC 연결. 기존 x86 도구 원문을 함께 빌드한다. */": "/** ARM64 EL0 Java 工具专用的 SVC 桥接，与现有 x86 工具源码一同构建。 */",
@@ -699,7 +707,9 @@
       "/** HTTP 오류 상태도 호출자가 판단할 수 있도록 응답 전체를 반환한다. */": "/** 返回完整响应，让调用者也能判断 HTTP 错误状态。 */",
       "/** 표준 Path와 IOException을 그대로 사용하는 UTF-8 파일 도우미. */": "/** 直接使用标准 Path 和 IOException 的 UTF-8 文件辅助工具。 */",
       "/** Swing 이벤트 처리 가닥에서 호출한다. */": "/** 在 Swing 事件分派线程中调用。 */",
-      "/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */": "/** 负责独立国家版依赖检查、恢复、构建和运行的宿主 Java 工具。 */"
+      "/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */": "/** 负责独立国家版依赖检查、恢复、构建和运行的宿主 Java 工具。 */",
+      "/** 로컬 네 터미널과 원격 네 셸의 문맥. 명령 사이와 명령줄 입력 중에만 전환한다. */": "/** 管理四个本地终端和四个远程命令行的上下文。仅在命令之间或输入命令行时切换。 */",
+      "/** 네이티브 DNS와 그래픽 웹브라우저를 셸에 연결한다. */": "/** 将内置 DNS 解析器和图形网页浏览器接入命令行。 */"
     },
     "zh": {
       "/** ARM64 EL0 자바 도구 전용 SVC 연결. 기존 x86 도구 원문을 함께 빌드한다. */": "/** ARM64 EL0 Java 工具专用的 SVC 桥接，与现有 x86 工具源码一同构建。 */",
@@ -832,7 +842,9 @@
       "/** HTTP 오류 상태도 호출자가 판단할 수 있도록 응답 전체를 반환한다. */": "/** 返回完整响应，让调用者也能判断 HTTP 错误状态。 */",
       "/** 표준 Path와 IOException을 그대로 사용하는 UTF-8 파일 도우미. */": "/** 直接使用标准 Path 和 IOException 的 UTF-8 文件辅助工具。 */",
       "/** Swing 이벤트 처리 가닥에서 호출한다. */": "/** 在 Swing 事件分派线程中调用。 */",
-      "/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */": "/** 负责独立国家版依赖检查、恢复、构建和运行的宿主 Java 工具。 */"
+      "/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */": "/** 负责独立国家版依赖检查、恢复、构建和运行的宿主 Java 工具。 */",
+      "/** 로컬 네 터미널과 원격 네 셸의 문맥. 명령 사이와 명령줄 입력 중에만 전환한다. */": "/** 管理四个本地终端和四个远程命令行的上下文。仅在命令之间或输入命令行时切换。 */",
+      "/** 네이티브 DNS와 그래픽 웹브라우저를 셸에 연결한다. */": "/** 将内置 DNS 解析器和图形网页浏览器接入命令行。 */"
     },
     "zh_Hant": {
       "/** ARM64 EL0 자바 도구 전용 SVC 연결. 기존 x86 도구 원문을 함께 빌드한다. */": "/** ARM64 EL0 Java 工具專用的 SVC 橋接，與現有 x86 工具原始碼一同建置。 */",
@@ -965,7 +977,9 @@
       "/** HTTP 오류 상태도 호출자가 판단할 수 있도록 응답 전체를 반환한다. */": "/** 回傳完整回應，讓呼叫者也能判斷 HTTP 錯誤狀態。 */",
       "/** 표준 Path와 IOException을 그대로 사용하는 UTF-8 파일 도우미. */": "/** 直接使用標準 Path 與 IOException 的 UTF-8 檔案輔助工具。 */",
       "/** Swing 이벤트 처리 가닥에서 호출한다. */": "/** 在 Swing 事件分派執行緒中呼叫。 */",
-      "/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */": "/** 負責獨立國家版相依性檢查、還原、建置與執行的主機 Java 工具。 */"
+      "/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */": "/** 負責獨立國家版相依性檢查、還原、建置與執行的主機 Java 工具。 */",
+      "/** 로컬 네 터미널과 원격 네 셸의 문맥. 명령 사이와 명령줄 입력 중에만 전환한다. */": "/** 管理四個本機終端機和四個遠端命令列的執行環境。僅在指令之間或輸入指令時切換。 */",
+      "/** 네이티브 DNS와 그래픽 웹브라우저를 셸에 연결한다. */": "/** 將內建 DNS 解析器和圖形網頁瀏覽器接到命令列。 */"
     },
     "de": {
       "/** ARM64 EL0 자바 도구 전용 SVC 연결. 기존 x86 도구 원문을 함께 빌드한다. */": "/** SVC-Anbindung für Java-Werkzeuge auf ARM64 EL0. Wird mit den vorhandenen x86-Werkzeugquellen gebaut. */",
@@ -1098,7 +1112,9 @@
       "/** HTTP 오류 상태도 호출자가 판단할 수 있도록 응답 전체를 반환한다. */": "/** Gibt die vollständige Antwort zurück, damit der Aufrufer auch HTTP-Fehlerstatus beurteilen kann. */",
       "/** 표준 Path와 IOException을 그대로 사용하는 UTF-8 파일 도우미. */": "/** UTF-8-Dateihilfe, die standardmäßige Path und IOException unmittelbar verwendet. */",
       "/** Swing 이벤트 처리 가닥에서 호출한다. */": "/** Auf dem Swing-Ereignisverteilungsfaden aufrufen. */",
-      "/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */": "/** Java-Hostwerkzeug zum Prüfen und Wiederherstellen von Abhängigkeiten sowie Bauen und Starten einer unabhängigen Länderausgabe. */"
+      "/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */": "/** Java-Hostwerkzeug zum Prüfen und Wiederherstellen von Abhängigkeiten sowie Bauen und Starten einer unabhängigen Länderausgabe. */",
+      "/** 로컬 네 터미널과 원격 네 셸의 문맥. 명령 사이와 명령줄 입력 중에만 전환한다. */": "/** Verwaltet die Kontexte von vier lokalen Terminals und vier entfernten Shells. Ein Wechsel erfolgt nur zwischen Befehlen oder während der Eingabe einer Befehlszeile. */",
+      "/** 네이티브 DNS와 그래픽 웹브라우저를 셸에 연결한다. */": "/** Bindet die native DNS-Auflösung und den grafischen Webbrowser in die Shell ein. */"
     },
     "fr": {
       "/** ARM64 EL0 자바 도구 전용 SVC 연결. 기존 x86 도구 원문을 함께 빌드한다. */": "/** Liaison SVC réservée aux outils Java ARM64 EL0, construite avec les sources des outils x86 existants. */",
@@ -1231,7 +1247,9 @@
       "/** HTTP 오류 상태도 호출자가 판단할 수 있도록 응답 전체를 반환한다. */": "/** Renvoie la réponse entière pour permettre aussi à l’appelant d’évaluer les états d’erreur HTTP. */",
       "/** 표준 Path와 IOException을 그대로 사용하는 UTF-8 파일 도우미. */": "/** Outil de fichiers UTF-8 utilisant directement Path et IOException standard. */",
       "/** Swing 이벤트 처리 가닥에서 호출한다. */": "/** Appeler sur le fil de répartition des événements Swing. */",
-      "/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */": "/** Outil Java hôte chargé de vérifier et restaurer les dépendances, construire et exécuter une édition nationale indépendante. */"
+      "/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */": "/** Outil Java hôte chargé de vérifier et restaurer les dépendances, construire et exécuter une édition nationale indépendante. */",
+      "/** 로컬 네 터미널과 원격 네 셸의 문맥. 명령 사이와 명령줄 입력 중에만 전환한다. */": "/** Gère le contexte de quatre terminaux locaux et de quatre interpréteurs distants. Le changement de contexte se fait uniquement entre deux commandes ou pendant la saisie de la ligne de commande. */",
+      "/** 네이티브 DNS와 그래픽 웹브라우저를 셸에 연결한다. */": "/** Relie le résolveur DNS natif et le navigateur web graphique à l’interpréteur de commandes. */"
     },
     "es": {
       "/** ARM64 EL0 자바 도구 전용 SVC 연결. 기존 x86 도구 원문을 함께 빌드한다. */": "/** Enlace SVC exclusivo para herramientas Java de ARM64 EL0. Se construye junto con las fuentes existentes de herramientas x86. */",
@@ -1364,7 +1382,9 @@
       "/** HTTP 오류 상태도 호출자가 판단할 수 있도록 응답 전체를 반환한다. */": "/** Devuelve la respuesta completa para que el llamante también pueda evaluar los estados de error HTTP. */",
       "/** 표준 Path와 IOException을 그대로 사용하는 UTF-8 파일 도우미. */": "/** Herramienta de archivos UTF-8 que usa directamente Path e IOException estándar. */",
       "/** Swing 이벤트 처리 가닥에서 호출한다. */": "/** Invocar en el hilo de distribución de eventos de Swing. */",
-      "/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */": "/** Herramienta Java anfitriona para comprobar y restaurar dependencias, construir y ejecutar una edición nacional independiente. */"
+      "/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */": "/** Herramienta Java anfitriona para comprobar y restaurar dependencias, construir y ejecutar una edición nacional independiente. */",
+      "/** 로컬 네 터미널과 원격 네 셸의 문맥. 명령 사이와 명령줄 입력 중에만 전환한다. */": "/** Gestiona el contexto de cuatro terminales locales y cuatro intérpretes remotos. Solo cambia de contexto entre órdenes o durante la entrada de una línea de órdenes. */",
+      "/** 네이티브 DNS와 그래픽 웹브라우저를 셸에 연결한다. */": "/** Conecta el servicio nativo de resolución DNS y el navegador web gráfico al intérprete de órdenes. */"
     },
     "mr": {
       "/** ARM64 EL0 자바 도구 전용 SVC 연결. 기존 x86 도구 원문을 함께 빌드한다. */": "/** ARM64 EL0 वरील Java साधनांसाठी स्वतंत्र SVC जोडणी. विद्यमान x86 साधनांच्या स्रोतासोबत बांधणी होते. */",
@@ -1497,7 +1517,9 @@
       "/** HTTP 오류 상태도 호출자가 판단할 수 있도록 응답 전체를 반환한다. */": "/** आवाहकाला HTTP त्रुटिस्थितीही तपासता यावी म्हणून पूर्ण प्रतिसाद परत करते. */",
       "/** 표준 Path와 IOException을 그대로 사용하는 UTF-8 파일 도우미. */": "/** प्रमाणित Path आणि IOException थेट वापरणारे UTF-8 संचिका साहाय्यक. */",
       "/** Swing 이벤트 처리 가닥에서 호출한다. */": "/** Swing घटना-वितरण धाग्यावरून आवाहन करावे. */",
-      "/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */": "/** स्वतंत्र देशीय आवृत्तीच्या अवलंबित्वांची तपासणी व पुनर्स्थापना, बांधणी आणि कार्यान्वयन करणारे यजमान Java साधन. */"
+      "/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */": "/** स्वतंत्र देशीय आवृत्तीच्या अवलंबित्वांची तपासणी व पुनर्स्थापना, बांधणी आणि कार्यान्वयन करणारे यजमान Java साधन. */",
+      "/** 로컬 네 터미널과 원격 네 셸의 문맥. 명령 사이와 명령줄 입력 중에만 전환한다. */": "/** चार स्थानिक टर्मिनल आणि चार दूरस्थ शेल यांची स्थिती सांभाळतो. दोन आज्ञांदरम्यान किंवा आज्ञा लिहितानाच संदर्भ बदलतो. */",
+      "/** 네이티브 DNS와 그래픽 웹브라우저를 셸에 연결한다. */": "/** अंगभूत डीएनएस नाव निराकरण सेवा आणि आलेखीय वेब ब्राउझर शेलशी जोडतो. */"
     }
   },
   "library_messages": {

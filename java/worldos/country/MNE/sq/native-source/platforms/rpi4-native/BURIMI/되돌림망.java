@@ -22,9 +22,9 @@ public final class 되돌림망 {
     }
     static int 임시창구() {
         for (int 시도 = 0; 시도 < 16; 시도++) {
-            int 후보 = 다음창구++;
+            int kandidat = 다음창구++;
             if (다음창구 > 65535) 다음창구 = 49152;
-            if (!겹침(후보)) return 후보;
+            if (!겹침(kandidat)) return kandidat;
         }
         return -98;
     }
@@ -63,7 +63,7 @@ public final class 되돌림망 {
             if (llogaritje < 0) return llogaritje;
         }
         int vendmbërritje_VALUE = -1;
-        for (int 후보 = 0; 후보 < 8; 후보++) if (사용[후보] != 0 && portë_VALUE[후보] == 창구번호) vendmbërritje_VALUE = 후보;
+        for (int kandidat = 0; kandidat < 8; kandidat++) if (사용[kandidat] != 0 && portë_VALUE[kandidat] == 창구번호) vendmbërritje_VALUE = kandidat;
         if (vendmbërritje_VALUE < 0) return -111;
         if (njësi_COUNT[vendmbërritje_VALUE] == 4) return -11;
         int pozicioni_INDEX = vendmbërritje_VALUE * 4 + (e_përparme_VALUE[vendmbërritje_VALUE] + njësi_COUNT[vendmbërritje_VALUE]) % 4;
@@ -71,13 +71,13 @@ public final class 되돌림망 {
         gjatësi_VALUE[pozicioni_INDEX] = Madhësi; 보낸창구[pozicioni_INDEX] = portë_VALUE[hapësirë_për_tekst_futje]; njësi_COUNT[vendmbërritje_VALUE]++;
         return Madhësi;
     }
-    public static int 받기(int INDEX, int 용량) {
+    public static int 받기(int INDEX, int nxënësi) {
         int hapësirë_për_tekst_futje = verifikoj(INDEX);
         if (hapësirë_për_tekst_futje < 0) return -9;
-        if (용량 < 0 || 용량 > 512) return -22;
+        if (nxënësi < 0 || nxënësi > 512) return -22;
         if (njësi_COUNT[hapësirë_për_tekst_futje] == 0) return -11;
         int pozicioni_INDEX = hapësirë_për_tekst_futje * 4 + e_përparme_VALUE[hapësirë_për_tekst_futje];
-        int Madhësi = gjatësi_VALUE[pozicioni_INDEX] < 용량 ? gjatësi_VALUE[pozicioni_INDEX] : 용량;
+        int Madhësi = gjatësi_VALUE[pozicioni_INDEX] < nxënësi ? gjatësi_VALUE[pozicioni_INDEX] : nxënësi;
         for (int bajt_VALUE = 0; bajt_VALUE < Madhësi; bajt_VALUE++) paso_VALUE[bajt_VALUE] = të_dhëna[pozicioni_INDEX * 512 + bajt_VALUE];
         RECEIVED_portë[hapësirë_për_tekst_futje] = 보낸창구[pozicioni_INDEX]; e_përparme_VALUE[hapësirë_për_tekst_futje] = (e_përparme_VALUE[hapësirë_për_tekst_futje] + 1) % 4; njësi_COUNT[hapësirë_për_tekst_futje]--;
         return Madhësi;

@@ -26,7 +26,7 @@ public class UkážkaOkna implements 실행할일, 동작받이 {
         인사창.Pridať_prvok(인사말);
         인사창.Pridať_prvok(new Nápis("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.zobraziť_okno();
-        Výstup.zapísať_linka("GUI 예제 Pripraviť: UkážkaOkna");
+        Výstup.zapísať_linka("GUI príklad Pripraviť: UkážkaOkna");
     }
 
     public void 인사하기() {

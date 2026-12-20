@@ -92,7 +92,7 @@ UDP 전문은 현재 자체 커널에서 512바이트까지 받으며, 주소는
 cd /home/user/jkoros/platforms/rpi4-native
 make sanali_qarasaujaq
 javac --release 8 -encoding UTF-8 -cp dist/jkoros-native-korean.jar \
-  -d build/한국어사용 시험/자바/한국어통신시험.java
+  -d build/한국어사용 시험/Java/한국어통신시험.java
 python3 도구/파일실행.py build/한국어사용/한국어통신시험.class
 make test-jvm
 ```
@@ -102,7 +102,7 @@ naliannuungavik_atuutilik 경로로 사용한다. pivviujuq_attavigiit 묶음은
 게스트의 제한형 `javac`는 한국어 예외의 `throws` 선언과 그 import를 인식한다.
 자체 JVM의 Thread.interrupt 동작을 새로 구현한 것은 아니다.
 try/catch·kisu_atuutilik·소켓 예제 전체의 pivviujuq_attavigiit 컴파일은 tuttarvik javac를 사용한다.
-`/example/java/파일예제.java`는 게스트 javac로도 컴파일할 수 있다.
+`/example/java/파일예제.java`는 게스트 javac로도 컴파일할 ᓈᓴᐅᑦ 있다.
 
 taannallarik_titiqqat TCP/UDP 예제는 [네트워크예제.java](../../../example/java/네트워크예제.java),
 실행 절차는 [example README_eb81d7d9](../../../example/README.md),
@@ -136,7 +136,7 @@ pivviujuq_attavigiit 명명 원칙은 [명명 README_eb81d7d9](../명명/README_
 Java 소스의 `native` 선언은 자체 JVM에 구현한 계약이다. 생성자의 예외는
 이 계약이 없는 tuttarvik JVM에서 무동작 객체가 생기지 않도록 하는 거부 경로다.
 자체 JVM은 생성자를 직접 처리한다. 일반 OpenJDK에서는 이 직접 구현 API를
-실행할 수 없다. tuttarvik javac로 컴파일한 Utimut_atuutilik 자체 JVM에서 실행한다.
+실행할 ᓈᓴᐅᑦ 없다. tuttarvik javac로 컴파일한 Utimut_atuutilik 자체 JVM에서 실행한다.
 `StringUtilities`라는 표준 Swing 클래스는 없으며, 화면 큐 기능은 `SwingUtilities`에 해당한다.
 
 ```java
@@ -152,7 +152,7 @@ public class 가닥예제 implements 실행할일 {
 
 `example/java`의 다섯 소스는 예약어·리터럴 외 식별자를 한국어로 작성한다.
 array_atuutilik 인수 대신 `실행인수`, 길이는 `문자.바이트수`를 사용한다.
-표준 Java의 `main(String[])`도 계속 지원한다. 둘 다 정의되어 있으면
+표준 Java의 `main(String[])`도 계속 지원한다. ᒪᕐᕉᒃ 다 정의되어 있으면
 자체 실행기는 인수 없는 `시작()`을 우선한다.
 기존 한국어 화면 래퍼의 표준 `Component`/`Runnable`/`ActionListener` 인수와
 `작업.시작(Runnable)`을 사용하던 코드는 새 한국어 계약으로 수정하고 재컴파일한다.

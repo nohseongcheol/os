@@ -38,5 +38,202 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "ᨠᩣ᩠ᩁᨲᩢ᩠᩶ᨦᨣ᩵ᩤ",
+      "파일": "ᨼᩱᩃ᩼",
+      "도구": "ᨣᩕᩮᩬᩥ᩵ᨦᨾᩨ",
+      "취소": "ᩃᩮᩥ᩠ᨠ_ᩃ᩶ᩣ᩠ᨦ",
+      "값": "ᨣ᩵ᩤ",
+      "둘": "ᩈᩬᨦ",
+      "바이트": "ᨷᩱ",
+      "색": "ᩈᩦ",
+      "암호": "ᩁᩉᩢ᩠ᩈ",
+      "언어": "ᨽᩣᩈᩣ",
+      "하나": "ᨶᩧ᩠᩵ᨦ",
+      "단어": "ᨣᩤᩴ",
+      "이름": "ᨩᩨ᩵",
+      "test_낱말": "test_ᨣᩤᩴ",
+      "test_언어": "test_ᨽᩣᩈᩣ",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "ᨣ᩵ᩤ",
+      "mw/redirect-value"
+    ],
+    "단어": [
+      "ᨣᩤᩴ",
+      "wikt-native/Northern Thai",
+      {
+        "entry_language": "Northern Thai",
+        "form": "*ɡamᴬ⁴",
+        "language": "tai-swe-pro",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "ᨣᩕᩮᩬᩥ᩵ᨦᨾᩨ",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "ᩈᩬᨦ",
+      "wikt/two"
+    ],
+    "바이트": [
+      "ᨷᩱ",
+      "wikt/byte"
+    ],
+    "색": [
+      "ᩈᩦ",
+      "wd/Q1075"
+    ],
+    "암호": [
+      "ᩁᩉᩢ᩠ᩈ",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "ᨽᩣᩈᩣ",
+      "mw/pagelang-language",
+      {
+        "entry_language": "Northern Thai",
+        "form": "bhāsā",
+        "language": "pi",
+        "relation": "borrowed"
+      }
+    ],
+    "이름": [
+      "ᨩᩨ᩵",
+      "wikt-native/Northern Thai",
+      {
+        "entry_language": "Northern Thai",
+        "form": "*ɟɤːᴮ",
+        "language": "tai-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ᨶᩧ᩠᩵ᨦ",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Northern Thai/ᨣᩤᩴ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%A8%A3%E1%A9%A4%E1%A9%B4#Northern_Thai",
+      "language": "nod"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/byte": {
+      "url": "https://en.wiktionary.org/wiki/byte#English"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt-native/Northern Thai/ᨩᩨ᩵": {
+      "url": "https://en.wiktionary.org/wiki/%E1%A8%A9%E1%A9%A8%E1%A9%B5#Northern_Thai",
+      "language": "nod"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ᨣᩤᩴ",
+      "subject_role": "단어",
+      "attestation": [
+        "ᨣᩤᩴ",
+        "wikt-native/Northern Thai",
+        {
+          "entry_language": "Northern Thai",
+          "form": "*ɡamᴬ⁴",
+          "language": "tai-swe-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Northern Thai/ᨣᩤᩴ": {
+          "url": "https://en.wiktionary.org/wiki/%E1%A8%A3%E1%A9%A4%E1%A9%B4#Northern_Thai",
+          "language": "nod"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_ᨽᩣᩈᩣ",
+      "subject_role": "언어",
+      "attestation": [
+        "ᨽᩣᩈᩣ",
+        "mw/pagelang-language",
+        {
+          "entry_language": "Northern Thai",
+          "form": "bhāsā",
+          "language": "pi",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

@@ -21,11 +21,11 @@ int main(int 인수개수, char **arg_Llista) {
     verificar(enllaçar_ADREÇA(extrem_VALOR, (struct sockaddr *)&local_Àmbit, sizeof local_Àmbit) == 0);
     verificar(통신주소읽기(extrem_VALOR, (struct sockaddr *)&local_Àmbit, &durada_VALOR) == 0 && ntohs(local_Àmbit.sin_port) >= 49152);
     verificar(enllaçar_ADREÇA(extrem_VALOR, (struct sockaddr *)&local_Àmbit, sizeof local_Àmbit) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    verificar(bind(둘째, (struct sockaddr *)&local_Àmbit, sizeof local_Àmbit) == -1 && errno == EADDRINUSE);
-    verificar(close(둘째) == 0);
-    둘째 = dup(extrem_VALOR);
-    verificar(close(extrem_VALOR) == 0); extrem_VALOR = 둘째;
+    int segon = socket(AF_INET, SOCK_DGRAM, 0);
+    verificar(bind(segon, (struct sockaddr *)&local_Àmbit, sizeof local_Àmbit) == -1 && errno == EADDRINUSE);
+    verificar(close(segon) == 0);
+    segon = dup(extrem_VALOR);
+    verificar(close(extrem_VALOR) == 0); extrem_VALOR = segon;
     homòleg_VALOR.sin_family = AF_INET; homòleg_VALOR.sin_port = 망차례짧은수(número_de_port);
     verificar(analitzar_xarxa_ADREÇA(AF_INET, "10.0.2.2", &homòleg_VALOR.sin_addr) == 1);
     struct timeval Espera_VALOR = {0, 200000};

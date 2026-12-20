@@ -60,9 +60,9 @@ def Падрыхтаваць(기준=기준):
 if __name__ == '__main__':
     аналізатар_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     аналізатар_48ee4b1b.add_argument('Дзеянне', choices=['show', 'prepare'], nargs='?', default='prepare')
-    인수 = аналізатар_48ee4b1b.parse_args()
+    Аргументы = аналізатар_48ee4b1b.parse_args()
     дадзеныя = Падрыхтаваць()
-    if 인수.Дзеянне == 'show':
+    if Аргументы.Дзеянне == 'show':
         print(json.dumps(дадзеныя, ensure_ascii=False, indent=2))
     else:
         print('장치별 аддалены_значэнне кантакт_e05f319b Усталёўкі 준비됨. пароль_значэнне праверыць: python3 Інструменты/аддалены_Налады.py show')

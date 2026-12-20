@@ -1,6 +1,7 @@
 original	localized	status
 c문자열	C_niz	functional-proposal
 test_switch와재귀	preskusiti_SWITCH_AND_rekurzija	functional-proposal
+test_낱말	test_Beseda	functional-proposal
 test_내보내기검증	preskusiti_izvoziti_preverjanje_veljavnosti	functional-proposal
 test_다른VM이름충돌	preskusiti_Drugo_navidezni_računalnik_ime_spor	functional-proposal
 test_붙이기유니코드	preskusiti_prilepiti_AND_UNICODE	functional-proposal
@@ -28,12 +29,15 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 가상주소	navidezni_naslov	functional-proposal
 가상표시장치	navidezen_zaslon	functional-proposal
 가상호출	navidezen_CALL	functional-proposal
+가운데	sredina	functional-proposal
 가져오기	TAKE_VALUE	functional-proposal
 가지	veja_VALUE	functional-proposal
+간격	Razmik	functional-proposal
 감시	monitor_VALUE	functional-proposal
 감시경로	monitor_pot	functional-proposal
 값	VALUE	functional-proposal
 값269	VALUE_269	functional-proposal
+개발	razvoj	functional-proposal
 개발꾸러미	razvijalski_komplet	functional-proposal
 개발꾸러미내보내기	izvoziti_komplet_za_razvoj_programske_opreme	functional-proposal
 개발꾸러미번역	komplet_za_razvoj_programske_opreme_prevajati	functional-proposal
@@ -46,6 +50,7 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 객체	predmet_VALUE	functional-proposal
 객체참조	predmet_Gradiva	functional-proposal
 갱신	osvežiti	functional-proposal
+거리	oddaljenost	functional-proposal
 거부	zavrniti_VALUE	functional-proposal
 거짓	FALSE_VALUE	functional-proposal
 검사수	preveriti_COUNT	functional-proposal
@@ -78,6 +83,7 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 경로이름	pot_ime	functional-proposal
 경로인수	pot_argument	functional-proposal
 경로확인	preveriti_veljavnost_pot	functional-proposal
+계속	Nadaljuj	functional-proposal
 계승	fakulteta	functional-proposal
 계층	sloj_VALUE	functional-proposal
 고객	odjemalec_VALUE	functional-proposal
@@ -214,7 +220,10 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 기호	simbol	functional-proposal
 기호자료	simbol_podatki	functional-proposal
 길	pot_VALUE	functional-proposal
+길이	dolžina	functional-proposal
 깃발	zastavica_VALUE	functional-proposal
+깊이	Globina	functional-proposal
+까닭	vzrok	functional-proposal
 꺼내기	POP_VALUE	functional-proposal
 꼬리표들	Zvrsti_Seznam	functional-proposal
 꾸러미	sveženj	functional-proposal
@@ -240,8 +249,11 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 끝표시	končati_klic_oznaka	functional-proposal
 끼워넣기	Vstavljanje	functional-proposal
 나	SECOND_operand	functional-proposal
+나누기	deli	functional-proposal
 나눔	sektor_KR	functional-proposal
+나눗셈	deljenje	functional-proposal
 나라	Country_VALUE	functional-proposal
+나중에	Kasneje	functional-proposal
 나형	SECOND_operand_Tip	functional-proposal
 내려받기	prenos	functional-proposal
 내보낼함수	izvoziti_metoda	functional-proposal
@@ -250,11 +262,13 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 내용	vsebina_VALUE	functional-proposal
 내용시작	vsebina_Start	functional-proposal
 내용자료	koristna_vsebina_podatki	functional-proposal
+너비	širina	functional-proposal
 넓은글자	širok_znak	functional-proposal
 넘침	presežek_VALUE	functional-proposal
 넘침여부	presežek	functional-proposal
 네모그리기	risati_pravokotnik	functional-proposal
 네트워크예제	PrimerOmrežja	functional-proposal
+넷째	četrti	functional-proposal
 논리곱	logični_IN	functional-proposal
 높이	višina_VALUE	functional-proposal
 높이얻기	dobiti_višina	functional-proposal
@@ -265,6 +279,7 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 다른항목	Drugo_vnos	functional-proposal
 다리	most_VALUE	functional-proposal
 다리형	most_Tip	functional-proposal
+다섯째	pêti	functional-proposal
 다시	znova_poskusiti_VALUE	functional-proposal
 다음	Naprej_element	functional-proposal
 다음가닥	Naprej_nit	functional-proposal
@@ -302,9 +317,11 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 대화기록	prepis	functional-proposal
 대화허용	Dovoli_interaktiven	functional-proposal
 대화형	interaktiven	functional-proposal
+더하기	plus	functional-proposal
 덧붙이기	dodati_VALUE	functional-proposal
 덧붙임	dodati_MODE	functional-proposal
 덧붙임여부	dodati	functional-proposal
+덧셈	seštevanje	functional-proposal
 덩이	košček_VALUE	functional-proposal
 도구	Orodja	functional-proposal
 도구글자	orodje_znak	functional-proposal
@@ -346,6 +363,8 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 되돌림저장	točka_preverjanja	functional-proposal
 되돌림주소	naslov_povratne_zanke	functional-proposal
 되보내기	odmev_odgovor	functional-proposal
+둘	dvá	functional-proposal
+둘째	drúgi	functional-proposal
 둘째값	SECOND_VALUE	functional-proposal
 둘째글자	SECOND_znak	functional-proposal
 둘째사건	SECOND_dogodek	functional-proposal
@@ -353,6 +372,7 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 둘째형식	SECOND_oblika	functional-proposal
 둘째화면	SECOND_grafični_uporabniški_vmesnik	functional-proposal
 뒤	ZAJ_VALUE	functional-proposal
+뒤로	Nazaj	functional-proposal
 뒤형	ZAJ_VALUE_Tip	functional-proposal
 듣기	poslušati_končna_točka	functional-proposal
 듣는곳	Poslušanje_končna_točka	functional-proposal
@@ -463,6 +483,8 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 묶음수	Skupina_spremeniti_velikost	functional-proposal
 묶인주소	meja_naslov	functional-proposal
 묶임	informacijska_tehnologija_meja	functional-proposal
+문맥	Kontekst	functional-proposal
+문서	dokumentacija	functional-proposal
 문서관리	dokument_Upravitelj	functional-proposal
 문자값	koda_znaka	functional-proposal
 문자단말	SMS_Terminal	functional-proposal
@@ -480,6 +502,7 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 문자자료	znak_medpomnilnik	functional-proposal
 문자화면	znak_zaslon	functional-proposal
 문장	izjava_VALUE	functional-proposal
+밀리초	milisekunda	functional-proposal
 밀어올리기	drseti	functional-proposal
 밑	BASE_VALUE	functional-proposal
 바깥전문보내기	poslati_zunanji_datagram	functional-proposal
@@ -523,6 +546,7 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 받음	sprejeti_povezava	functional-proposal
 방송	oddaja_VALUE	functional-proposal
 방식	metoda_MODE	functional-proposal
+방향	Smer	functional-proposal
 배열	ARRAY_VALUE	functional-proposal
 배열돌려주기	vrni_ARRAY	functional-proposal
 배열만들기	dodeliti_ARRAY	functional-proposal
@@ -538,6 +562,7 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 배치정책	Krmarjenje_pravilnik	functional-proposal
 배치조건	Krmarjenje_pogoj	functional-proposal
 배치참조	Krmarjenje_Gradiva	functional-proposal
+배포	Porazdelitev	functional-proposal
 배포판	izdaja_VALUE	functional-proposal
 번역	prevesti_vir	functional-proposal
 번역기	prevajalnik_orodje	functional-proposal
@@ -555,6 +580,7 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 벡터	vektor_VALUE	functional-proposal
 변경	spremeniti_VALUE	functional-proposal
 변경들	Spremembe_Seznam	functional-proposal
+변수	Spremenljivka	functional-proposal
 변위	odmik_VALUE	functional-proposal
 변화량	DELTA_VALUE	functional-proposal
 변환	CONVERT_VALUE	functional-proposal
@@ -662,6 +688,7 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 빌드경로	graditev_pot	functional-proposal
 빌드표식	graditev_oznaka	functional-proposal
 빌드하기	graditev	functional-proposal
+빼기	minus	functional-proposal
 뿌리	koren_VALUE	functional-proposal
 뿌리주소	koren_naslov	functional-proposal
 사각그림	pravokotnik_polnilo	functional-proposal
@@ -749,7 +776,10 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 상태포트	stanje_vrata	functional-proposal
 상호통신망등록	register_IP	functional-proposal
 상호통신망받기	sprejeti_sprejemati_prejeti_prejemati_oblak_paket	functional-proposal
+새라이브러리	Nova_knjižnica	functional-proposal
 새번호	Nova_številka	functional-proposal
+새이름	Novo_ime	functional-proposal
+색	barva	functional-proposal
 색인	LOOKUP_INDEX	functional-proposal
 생성	ustvariti	functional-proposal
 서버	strežnik_VALUE	functional-proposal
@@ -764,6 +794,7 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 선택	izbor_VALUE	functional-proposal
 선택기	izbirnik_a916db4e	functional-proposal
 선택사항	Možnosti	functional-proposal
+설명	Opis	functional-proposal
 설정	Nastavitve	functional-proposal
 설정값	Nastavitve_VALUE	functional-proposal
 설정경로	Nastavitve_pot	functional-proposal
@@ -774,9 +805,11 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 설정파일	Nastavitve_Datoteka	functional-proposal
 설치	namesti_VALUE	functional-proposal
 설치경로	namestitev_pot	functional-proposal
+성공	uspeh	functional-proposal
 세로	Navpično_položaj	functional-proposal
 세로이동	Navpično	functional-proposal
 셈통	števec_VALUE	functional-proposal
+셋째	tretji	functional-proposal
 셸	lupina	functional-proposal
 셸과터미널	lupina_AND_Terminal	functional-proposal
 셸대기중	lupina_Čakanje	functional-proposal
@@ -798,6 +831,7 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 소켓	vtičnica_VALUE	functional-proposal
 소켓연결	vtičnica_most	functional-proposal
 소켓준비	Pripravi_vtičnica	functional-proposal
+속도	hitrost	functional-proposal
 속성	atribut_VALUE	functional-proposal
 속성값	atribut_podatki	functional-proposal
 속성들	lastnosti	functional-proposal
@@ -827,6 +861,7 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 수신하기	sprejeti_sprejemati_prejeti_prejemati_e_pošta	functional-proposal
 수신흐름	sprejeti_sprejemati_prejeti_prejemati_tok	functional-proposal
 수용량	medpomnilnik_zmogljivost	functional-proposal
+수정	Spremeni	functional-proposal
 순서	naročilo_VALUE	functional-proposal
 순서들	naročilo_Seznam	functional-proposal
 순환	Krog_VALUE	functional-proposal
@@ -927,6 +962,7 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 씨시험	preskusiti_C	functional-proposal
 씨앗	začetna_vrednost	functional-proposal
 씨앗상태	seme_stanje	functional-proposal
+아래	Spodaj	functional-proposal
 아이피	naslov_IP	functional-proposal
 안내문	poziv	functional-proposal
 안내분류	spletna_pomoč_območje	functional-proposal
@@ -969,6 +1005,7 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 연결끊기	prekiniti_povezavo	functional-proposal
 연결다리	most	functional-proposal
 연결닫기	Zapri_povezava	functional-proposal
+연결됨	Povezano	functional-proposal
 연결요청처리	ročica_povezava_zahteva	functional-proposal
 연결장치	povezava_naprava	functional-proposal
 연결접속번호	TCP_vrata	functional-proposal
@@ -1010,6 +1047,7 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 예외종	izjema_Razred	functional-proposal
 예외참조	izjema_Gradiva	functional-proposal
 예외처리	ročica_izjema	functional-proposal
+예제	primer	functional-proposal
 오류	NAPAKA	functional-proposal
 오류값	koda_napake	functional-proposal
 오류번호	številka_napake	functional-proposal
@@ -1032,6 +1070,7 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 외부접속안내	zunanji_povezava_vodnik	functional-proposal
 외부참조	zunanji_Gradiva	functional-proposal
 왼	LEFT_VALUE	functional-proposal
+왼쪽	levi	functional-proposal
 요구	zahteva_VALUE	functional-proposal
 요소	element_VALUE	functional-proposal
 요약	povzetek_VALUE	functional-proposal
@@ -1078,6 +1117,8 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 원소형식	komponenta	functional-proposal
 원천	starejši_vir	functional-proposal
 원천파일	starejši_vir_Datoteke	functional-proposal
+웹	Splet	functional-proposal
+위	Zgoraj	functional-proposal
 위쪽기억크기	UPPER_pomnilnik_spremeniti_velikost	functional-proposal
 위치	Položaj	functional-proposal
 위치값	položaj_VALUE	functional-proposal
@@ -1094,6 +1135,7 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 유형	Tip_območje	functional-proposal
 유효무리식별자	učinkovito_Skupina_identifikator	functional-proposal
 유효사용자식별자	učinkovito_ID_uporabnika	functional-proposal
+음수	Negativno	functional-proposal
 응답	odgovor	functional-proposal
 응답끝점	odziv_končna_točka	functional-proposal
 응답보내기	poslati_odziv	functional-proposal
@@ -1134,6 +1176,7 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 이미지	graditev_IMAGE	functional-proposal
 이용허락파일	licenca	functional-proposal
 이파일대응	preslikava_datoteke	functional-proposal
+이후	Za	functional-proposal
 인수	Argumenti	functional-proposal
 인수기억	argument_pomnilnik	functional-proposal
 인수목록	argument_Seznam	functional-proposal
@@ -1167,6 +1210,8 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 읽기전용	samo_za_branje_VALUE	functional-proposal
 읽기전용값	samo_za_branje_CODE	functional-proposal
 임시파일	začasna_datoteka	functional-proposal
+입력	Vnos	functional-proposal
+입력줄	Vnosna_vrstica	functional-proposal
 입력칸	SMS_polje	functional-proposal
 입력파일	vhodna_datoteka	functional-proposal
 입력흐름	vhodni_tok	functional-proposal
@@ -1200,6 +1245,7 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 자리	kazalec_mesta	functional-proposal
 자리값	INDEX_VALUE	functional-proposal
 자릿값	številka	functional-proposal
+자바	Java	functional-proposal
 자바가상기계시험	preskusiti_Javanski_navidezni_mehanizem	functional-proposal
 자식	otrok_VALUE	functional-proposal
 자식공간	otrok_Space	functional-proposal
@@ -1299,6 +1345,7 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 접근값	dostop_VALUE	functional-proposal
 접근권한	dovoljenja	functional-proposal
 접근표시	dostop_oznaka	functional-proposal
+접두	Predpona	functional-proposal
 접면수	vmesnik_COUNT	functional-proposal
 접속	povezava_e05f319b	functional-proposal
 접속번호	številka_vrat	functional-proposal
@@ -1335,6 +1382,7 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 제어연결	nadzor	functional-proposal
 제어열처리	ročica_nadzor_SEQUENCE	functional-proposal
 제이코로스	JAutOS	functional-proposal
+제한	Meja	functional-proposal
 제한시간	omejitev_časa	functional-proposal
 조건	pogoj	functional-proposal
 조립	sestaviti_VALUE	functional-proposal
@@ -1346,6 +1394,7 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 종료	Izhod_aplikacija	functional-proposal
 종료값	izhodna_koda	functional-proposal
 종료정책	pravilnik	functional-proposal
+종류	vrsta	functional-proposal
 종부모	Razred_definicija_nadrejen	functional-proposal
 종상태	Razred_definicija_stanje	functional-proposal
 종수	Razred_definicija_COUNT	functional-proposal
@@ -1373,6 +1422,7 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 주소글	naslov_SMS	functional-proposal
 주소문자	naslov_znak	functional-proposal
 주소바이트	naslov_bajt	functional-proposal
+주소범위	Obseg_naslova	functional-proposal
 주소변환제어	naslov_Prevod_nadzor	functional-proposal
 주소설정	nabor_naslov	functional-proposal
 주소쓰기	pisati_naslov	functional-proposal
@@ -1433,6 +1483,7 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 쪽크기	velikost_strani	functional-proposal
 쪽표	stran_tabela	functional-proposal
 차례	SEQUENCE_VALUE	functional-proposal
+차이	razlika	functional-proposal
 참	TRUE_VALUE	functional-proposal
 참거짓	logičen_VALUE	functional-proposal
 참조	Gradiva	functional-proposal
@@ -1468,12 +1519,14 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 처리차례	obdelava_naročilo	functional-proposal
 처리한도	proračun	functional-proposal
 첨자	podpisano_VALUE	functional-proposal
+첫째	pŕvi	functional-proposal
 체계	operacijski_sistem_VALUE	functional-proposal
 체계도구	sistem_orodje	functional-proposal
 체계도구시험	preskusiti_sistem_Orodja	functional-proposal
 체계이름	sistem_ime	functional-proposal
 체계정보	sistem_Podrobnosti	functional-proposal
 체계조회	poizvedba_sistem	functional-proposal
+초	sekunda	functional-proposal
 초기	začetno_stanje	functional-proposal
 초기화	inicializirati	functional-proposal
 초기화시험	preskusiti_inicializacija	functional-proposal
@@ -1483,6 +1536,8 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 총량	skupaj_zmogljivost	functional-proposal
 총수	skupaj_COUNT	functional-proposal
 최근	Nedavno_VALUE	functional-proposal
+최대	Maximum	functional-proposal
+최소	Minimum	functional-proposal
 추가	dodati_vnos	functional-proposal
 추적기록	dnevnik_sledenja	functional-proposal
 출력	Izpis	functional-proposal
@@ -1558,6 +1613,7 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 통과수	posredovati_COUNT	functional-proposal
 통로	Kanal_vnos	functional-proposal
 통로번호	Kanal	functional-proposal
+통신	Komunikacija	functional-proposal
 통신기억	mreža_pomnilnik	functional-proposal
 통신끝점	vtičnica_končna_točka_3db661a2	functional-proposal
 통신끝점닫기	Zapri_vtičnica_končna_točka	functional-proposal
@@ -1596,6 +1652,7 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 통신주소형	vtičnica_naslov_Tip	functional-proposal
 통신창구	mreža_vrata	functional-proposal
 통합시험	preskusiti_integracija	functional-proposal
+특수	Posebno	functional-proposal
 특수문자	poseben_znak	functional-proposal
 틀	okvir_INDEX	functional-proposal
 틀명령	okvir_navodilo	functional-proposal
@@ -1728,15 +1785,18 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 프로그램머리크기	aplikacija_Glava_spremeniti_velikost	functional-proposal
 프로그램머리항목크기	aplikacija_Glava_vnos_spremeniti_velikost	functional-proposal
 프로그램실행	izvajati_aplikacija	functional-proposal
+플래그	Zastavice	functional-proposal
 필드	polje_VALUE	functional-proposal
 필드상수	polje_konstanta	functional-proposal
 필드수	polje_COUNT	functional-proposal
 필드이름	ime_polja	functional-proposal
+하나	èn	functional-proposal
 하드웨어	strojna_oprema_VALUE	functional-proposal
 하드웨어시험	preskusiti_strojna_oprema	functional-proposal
 한국	Avstrija	functional-proposal
 한국어	slovenščina	functional-proposal
 한단계실행	Izvedi_korak	functional-proposal
+한쌍	par	functional-proposal
 할당	dodeliti_Senzor_prostora	functional-proposal
 할당마당	dodelitev_Arena	functional-proposal
 할일	opravek_akcija	functional-proposal
@@ -1813,6 +1873,7 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 호스트주소	gostiti_naslov	functional-proposal
 호스트하드웨어	gostiti_strojna_oprema	functional-proposal
 호출틀	okvir	functional-proposal
+화면	ekran	functional-proposal
 화면갈무리	izrezek_zaslona	functional-proposal
 화면마당	namizje	functional-proposal
 화면요소	pripomoček	functional-proposal
@@ -1831,6 +1892,7 @@ test_초기화순환	preskusiti_inicializacija_Krog	functional-proposal
 확인합	preverjanje_kontrolna_vsota	functional-proposal
 확장	pripona_VALUE	functional-proposal
 확정	potrjevanje_VALUE	functional-proposal
+환경	Okolje	functional-proposal
 활동시각	Dejavnost	functional-proposal
 활성	Dejaven	functional-proposal
 활성인가	informacijska_tehnologija_Dejaven	functional-proposal

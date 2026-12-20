@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 자체 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 Innteart·RAM 되돌림을 자체 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -42,34 +42,34 @@ def seic_òstair():
             pass
         else:
             raise AssertionError('지원하지 않는 wheel을 받아들였습니다.')
-    print('PASS: wheel Slighe·atharraich_am_meud·C leudachan_VALUE·의존성 거부')
+    print('PASS: wheel Slighe·atharraich_am_meud·C leudachan_VALUE·의존성 Diùlt')
 
 
 def 빈접속번호():
-    with socket.socket() as 소켓:
-        소켓.bind(('127.0.0.1', 0))
-        return 소켓.getsockname()[1]
+    with socket.socket() as Socaid:
+        Socaid.bind(('127.0.0.1', 0))
+        return Socaid.getsockname()[1]
 
 
 def ruith():
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('--host-only', action='store_true')
-    인수 = 해석기.parse_args()
+    Argamaidean = 해석기.parse_args()
     seic_òstair()
-    if 인수.host_only:
+    if Argamaidean.host_only:
         return
     tomhas_slighe = tilg_freumh/'build/verification/pip'
     tomhas_slighe.mkdir(parents=True, exist_ok=True)
     stòras_slighe = tomhas_slighe/'cache'
     stòras_slighe.mkdir(exist_ok=True)
-    # dearbh_dàta PyPI 배포 faidhle. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
+    # dearbh_dàta PyPI Sgaoileadh faidhle. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
     꾸러미저장소(tilg_freumh/'build/pip-cache').Ullaich('micropython-bisect==3.3.3')
     for earball_VALUE in ('.archive', '.json'):
         shutil.copyfile(str(tilg_freumh/'build/pip-cache'/('micropython-bisect==3.3.3'+earball_VALUE)), str(stòras_slighe/('micropython-bisect==3.3.3'+earball_VALUE)))
     실물기록 = json.loads((stòras_slighe/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Ainm, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import cuir_ris\n', '검증꾸러미/계산.py': 'def cuir_ris(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'VALUE=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         dàta = 시험휠(Ainm, 파일들)
@@ -78,9 +78,9 @@ def ruith():
             'filename': Ainm.replace('-', '_')+'-1.0-py3-none-any.whl', 'url': 'test-fixture-only', 'sha256': hashlib.sha256(dàta).hexdigest()}))
     dearbh_5fb2b747 = {'passed': False, 'kernel_sha256': hashlib.sha256((tilg_freumh/'build/kernel8.img').read_bytes()).hexdigest(),
             'external_package': 실물기록, 'checks': []}
-    접속번호 = 빈접속번호()
+    Àireamh_a_phuirt = 빈접속번호()
     Pròiseas = subprocess.Popen(['python3', str(tilg_freumh/'innealan/gnìomhaich_àithne.py'), '--network', '--pip', '--pip-offline',
-                '--pip-port', str(접속번호), '--pip-cache', str(stòras_slighe), '--ftp-port', str(빈접속번호())],
+                '--pip-port', str(Àireamh_a_phuirt), '--pip-cache', str(stòras_slighe), '--ftp-port', str(빈접속번호())],
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
     roghnaichear_a916db4e = selectors.DefaultSelector()
     roghnaichear_a916db4e.register(Pròiseas.stdout, selectors.EVENT_READ)
@@ -115,16 +115,16 @@ def ruith():
         gnìomhaich_àithne('pip --help', 'MicroPython tùs_craobh 설치기')
         luchdaich_suas_faidhlichean('오류시험.py', (tilg_freumh/'시험/PYTHON/한국어오류시험.py').read_bytes())
         gnìomhaich_àithne('python 오류시험.py', '한국어 faidhle 예외 dearbh')
-        gnìomhaich_àithne('pip install micropython-bisect==3.3.3 --port '+str(접속번호), 'stàlaich_VALUE 완료: micropython-bisect 3.3.3')
+        gnìomhaich_àithne('pip install micropython-bisect==3.3.3 --port '+str(Àireamh_a_phuirt), 'stàlaich_VALUE 완료: micropython-bisect 3.3.3')
         gnìomhaich_àithne('python -c \'from bisect import insort as 순서대로넣기; VALUE=[1,5]; 순서대로넣기(VALUE,3); print(VALUE)\'', '[1, 3, 5]')
         gnìomhaich_àithne('python -m pip list', 'micropython-bisect 3.3.3')
-        gnìomhaich_àithne('pip install micropython-bisect==3.3.3 --port '+str(접속번호), '이미 설치됨:')
-        gnìomhaich_àithne('pip install jkoros-fixture==1.0 --port '+str(접속번호), 'stàlaich_VALUE 완료: jkoros-fixture')
-        gnìomhaich_àithne('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
-        gnìomhaich_àithne('pip install jkoros-syntax==1.0 --port '+str(접속번호), 'trusgan Mearachd:', 1)
+        gnìomhaich_àithne('pip install micropython-bisect==3.3.3 --port '+str(Àireamh_a_phuirt), '이미 설치됨:')
+        gnìomhaich_àithne('pip install jkoros-fixture==1.0 --port '+str(Àireamh_a_phuirt), 'stàlaich_VALUE 완료: jkoros-fixture')
+        gnìomhaich_àithne('python -c \'from 검증꾸러미 import cuir_ris; print(cuir_ris(20,22))\'', '\n42\n')
+        gnìomhaich_àithne('pip install jkoros-syntax==1.0 --port '+str(Àireamh_a_phuirt), 'trusgan Mearachd:', 1)
         gnìomhaich_àithne('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 Mearachd 보존")\'', '구문 Mearachd 보존')
         luchdaich_suas_faidhlichean('공간시험.py', (tilg_freumh/'시험/PYTHON/꾸러미공간시험.py').read_bytes())
-        gnìomhaich_àithne('python 공간시험.py '+str(접속번호), 'trusgan 공간 부족 return_drochaid dearbh')
+        gnìomhaich_àithne('python 공간시험.py '+str(Àireamh_a_phuirt), 'trusgan 공간 부족 return_drochaid dearbh')
         gnìomhaich_àithne('pip uninstall jkoros-fixture', 'thoir_air_falbh_cur_a_steach 완료: jkoros-fixture')
         gnìomhaich_àithne('pip uninstall micropython-bisect', 'thoir_air_falbh_cur_a_steach 완료: micropython-bisect')
         gnìomhaich_àithne('python -c \'import jkoros; assert jkoros.path_kind("/lib/bisect.py")==0; print("thoir_air_falbh_cur_a_steach dearbh")\'', 'thoir_air_falbh_cur_a_steach dearbh')

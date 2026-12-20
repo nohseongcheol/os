@@ -38,5 +38,285 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Ϩⲁⲛϫⲓⲛⲥⲉⲙⲛⲓ",
+      "파일": "Ⲡⲕⲟⲓϩⲓ",
+      "도구": "Ϩⲁⲛⲥⲉⲑⲃⲁⲓⲟⲩ",
+      "취소": "Ⲕⲱⲣϥ",
+      "암호": "Ⲡⲥⲁϫⲓ_ϣⲁⲉ̀ϧⲟⲩⲛ",
+      "언어": "Ⲁⲥⲡⲓ",
+      "이름": "ⲣⲁⲛ",
+      "크기": "ⲙⲁⲓⲏ",
+      "기계": "ϩⲟⲓ",
+      "길이": "ⲱⲟⲩ",
+      "나라": "ⲭⲱⲣⲁ",
+      "너비": "ⲟⲩⲱϣⲥ",
+      "단어": "ⲥⲁϫⲓ",
+      "둘": "ⲥⲛⲁⲩ",
+      "색": "ⲁⲟⲩⲁⲛ",
+      "초": "ⲙⲁϩⲥ̀ⲛⲁⲩ",
+      "하나": "ⲟⲩⲁ",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_ⲥⲁϫⲓ",
+      "test_언어": "test_Ⲁⲥⲡⲓ"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "기계": [
+      "ϩⲟⲓ",
+      "wikt-native/Coptic",
+      {
+        "entry_language": "Coptic",
+        "form": "ḥy",
+        "language": "egy",
+        "relation": "inherited"
+      }
+    ],
+    "길이": [
+      "ⲱⲟⲩ",
+      "wikt-native/Coptic",
+      {
+        "entry_language": "Coptic",
+        "form": "ꜥw",
+        "language": "egx-dem",
+        "relation": "inherited"
+      }
+    ],
+    "나라": [
+      "ⲭⲱⲣⲁ",
+      "wikt-native/Coptic",
+      {
+        "entry_language": "Coptic",
+        "form": "χώρα",
+        "language": "grc",
+        "relation": "borrowed"
+      }
+    ],
+    "너비": [
+      "ⲟⲩⲱϣⲥ",
+      "wikt-native/Coptic",
+      {
+        "entry_language": "Coptic",
+        "form": "wsh̭",
+        "language": "egx-dem",
+        "relation": "inherited"
+      }
+    ],
+    "단어": [
+      "ⲥⲁϫⲓ",
+      "wikt-native/Coptic",
+      {
+        "entry_language": "Coptic",
+        "form": "sḏy",
+        "language": "egx-dem",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "Ϩⲁⲛⲥⲉⲑⲃⲁⲓⲟⲩ",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "ⲥⲛⲁⲩ",
+      "wikt-native/Coptic",
+      {
+        "entry_language": "Coptic",
+        "form": "snwj",
+        "language": "egy",
+        "relation": "inherited"
+      }
+    ],
+    "색": [
+      "ⲁⲟⲩⲁⲛ",
+      "wikt-native/Coptic",
+      {
+        "entry_language": "Coptic",
+        "form": "jwn",
+        "language": "egy",
+        "relation": "inherited"
+      }
+    ],
+    "암호": [
+      "Ⲡⲥⲁϫⲓ ϣⲁⲉ̀ϧⲟⲩⲛ",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Ⲁⲥⲡⲓ",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "cop",
+        "form": "jspt",
+        "language": "egy",
+        "relation": "inherited"
+      }
+    ],
+    "이름": [
+      "ⲣⲁⲛ",
+      "wikt/name",
+      {
+        "entry_language": "Coptic",
+        "form": "rn",
+        "language": "egx-dem",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "초": [
+      "ⲙⲁϩⲥ̀ⲛⲁⲩ",
+      "cldr/date-field-second"
+    ],
+    "크기": [
+      "ⲙⲁⲓⲏ",
+      "wikt/size"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ⲟⲩⲁ",
+      "wikt-native/Coptic",
+      {
+        "entry_language": "Coptic",
+        "form": "wꜥ",
+        "language": "egx-dem",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Coptic/ϩⲟⲓ": {
+      "url": "https://en.wiktionary.org/wiki/%CF%A9%E2%B2%9F%E2%B2%93#Coptic",
+      "language": "cop"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Coptic/ⲱⲟⲩ": {
+      "url": "https://en.wiktionary.org/wiki/%E2%B2%B1%E2%B2%9F%E2%B2%A9#Coptic",
+      "language": "cop"
+    },
+    "wikt-native/Coptic/ⲭⲱⲣⲁ": {
+      "url": "https://en.wiktionary.org/wiki/%E2%B2%AD%E2%B2%B1%E2%B2%A3%E2%B2%81#Coptic",
+      "language": "cop"
+    },
+    "wikt-native/Coptic/ⲟⲩⲱϣⲥ": {
+      "url": "https://en.wiktionary.org/wiki/%E2%B2%9F%E2%B2%A9%E2%B2%B1%CF%A3%E2%B2%A5#Coptic",
+      "language": "cop"
+    },
+    "wikt-native/Coptic/ⲥⲁϫⲓ": {
+      "url": "https://en.wiktionary.org/wiki/%E2%B2%A5%E2%B2%81%CF%AB%E2%B2%93#Coptic",
+      "language": "cop"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Coptic/ⲥⲛⲁⲩ": {
+      "url": "https://en.wiktionary.org/wiki/%E2%B2%A5%E2%B2%9B%E2%B2%81%E2%B2%A9#Coptic",
+      "language": "cop"
+    },
+    "wikt-native/Coptic/ⲁⲟⲩⲁⲛ": {
+      "url": "https://en.wiktionary.org/wiki/%E2%B2%81%E2%B2%9F%E2%B2%A9%E2%B2%81%E2%B2%9B#Coptic",
+      "language": "cop"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/size": {
+      "url": "https://en.wiktionary.org/wiki/size#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt-native/Coptic/ⲟⲩⲁ": {
+      "url": "https://en.wiktionary.org/wiki/%E2%B2%9F%E2%B2%A9%E2%B2%81#Coptic",
+      "language": "cop"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ⲥⲁϫⲓ",
+      "subject_role": "단어",
+      "attestation": [
+        "ⲥⲁϫⲓ",
+        "wikt-native/Coptic",
+        {
+          "entry_language": "Coptic",
+          "form": "sḏy",
+          "language": "egx-dem",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Coptic/ⲥⲁϫⲓ": {
+          "url": "https://en.wiktionary.org/wiki/%E2%B2%A5%E2%B2%81%CF%AB%E2%B2%93#Coptic",
+          "language": "cop"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Ⲁⲥⲡⲓ",
+      "subject_role": "언어",
+      "attestation": [
+        "Ⲁⲥⲡⲓ",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "cop",
+          "form": "jspt",
+          "language": "egy",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

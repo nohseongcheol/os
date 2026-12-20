@@ -22,10 +22,10 @@ def készít_távoli(teendő_gyök, fordítóprogram_eszköz, archív_eszköz, B
     Argumentumok = Beállítások + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', teendő_gyök / 'távoli_ÉRTÉK', '-I', Kimenet, '-I', biztonságos_felület,
                     '-I', jelszó_ÉRTÉK / 'inc', '-I', jelszó_ÉRTÉK / 'src', '-isystem', '/usr/include/newlib']
-    def BIND_végpont(Név, útvonal_Lista, 접두):
+    def BIND_végpont(Név, útvonal_Lista, Előtag):
         목적들 = []
         for ÚTVONAL in útvonal_Lista:
-            cél_ÉRTÉK = Kimenet / (접두 + ÚTVONAL.stem + '.o')
+            cél_ÉRTÉK = Kimenet / (Előtag + ÚTVONAL.stem + '.o')
             végrehajt_parancs([fordítóprogram_eszköz] + Argumentumok + ['-c', ÚTVONAL, '-o', cél_ÉRTÉK])
             목적들.append(cél_ÉRTÉK)
         with tempfile.TemporaryDirectory(dir=str(Kimenet)) as 임시:

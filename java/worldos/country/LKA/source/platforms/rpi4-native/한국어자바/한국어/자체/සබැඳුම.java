@@ -11,7 +11,7 @@ public final class සබැඳුම {
         } catch (java.io.IOException දෝෂය) { throw 예외변환.ආදාන_ප්_රතිදාන(දෝෂය); }
         catch (RuntimeException දෝෂය) { throw 예외변환.ක්_රියාත්මක_කරන්න_විධානය(දෝෂය); }
     }
-    public 입력흐름 입력() throws 입출력예외 {
+    public 입력흐름 ආදානය() throws 입출력예외 {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException දෝෂය) { throw 예외변환.ආදාන_ප්_රතිදාන(දෝෂය); }
         catch (RuntimeException දෝෂය) { throw 예외변환.ක්_රියාත්මක_කරන්න_විධානය(දෝෂය); }
@@ -21,8 +21,8 @@ public final class සබැඳුම {
         } catch (java.io.IOException දෝෂය) { throw 예외변환.ආදාන_ප්_රතිදාන(දෝෂය); }
         catch (RuntimeException දෝෂය) { throw 예외변환.ක්_රියාත්මක_කරන්න_විධානය(දෝෂය); }
     }
-    public void 대기시간(int 밀리초) throws 입출력예외 {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void 대기시간(int මිලිතත්පර) throws 입출력예외 {
+        try { 표준연결.setSoTimeout(මිලිතත්පර);
         } catch (java.io.IOException දෝෂය) { throw 예외변환.ආදාන_ප්_රතිදාන(දෝෂය); }
         catch (RuntimeException දෝෂය) { throw 예외변환.ක්_රියාත්මක_කරන්න_විධානය(දෝෂය); }
     }

@@ -6,7 +6,7 @@ heap_end:
 heap_cursor: .long 0
 
 .text
-# 내부 ABI: eax=صفيف_قيمة, ecx=منخفض_قيمة. 성공 시 eax/ecx/edx를 보존한다.
+# 내부 ABI: eax=صفيف_قيمة, ecx=منخفض_قيمة. نَجَاح 시 eax/ecx/edx를 보존한다.
 .globl rt_array_check
 rt_array_check:
     testl %eax, %eax

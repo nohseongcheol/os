@@ -47,7 +47,7 @@ def lungisa(기준=기준):
     # The native DES code must always receive exactly eight bytes, even for "".
     화면열쇠 = 화면암호[:8].ljust(8, b'\0')
     def ULUHLU_ixabiso(Igama, ixabiso):
-        return 'static const unsigned char '+Igama+'[] = {'+','.join(str(수) for 수 in ixabiso)+'};\n'
+        return 'static const unsigned char '+Igama+'[] = {'+','.join(str(inamba) for inamba in ixabiso)+'};\n'
     머리 = ULUHLU_ixabiso('isixhobo_iqhosha', iqhosha_ixabiso.read_bytes())
     머리 += ULUHLU_ixabiso('isiniki_myalelo_iphaswedi_ushwankathelo', hashlib.sha256(isiniki_myalelo_iphaswedi).digest())
     머리 += ULUHLU_ixabiso('화면암호', 화면열쇠)

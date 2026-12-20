@@ -54,8 +54,8 @@ def Futtatás():
         with híd_beír(portszám,kioszt=True,vendég_CÍM=ipTestText('10.0.2.20'),gazda_CÍM='127.0.0.2') as híd_ÉRTÉK:
             folyamat_ÉRTÉK=subprocess.Popen(Parancs()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(vezérlő_útvonal)]+híd_ÉRTÉK.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             VÁLASZT_cikk=selectors.DefaultSelector();VÁLASZT_cikk.register(folyamat_ÉRTÉK.stdout,selectors.EVENT_READ)
-            def fogad(bemutató_ÉRTÉK,Futtatás=0,제한=45):
-                끝=time.monotonic()+제한
+            def fogad(bemutató_ÉRTÉK,Futtatás=0,Korlát=45):
+                끝=time.monotonic()+Korlát
                 while bemutató_ÉRTÉK not in LOG_REKORD[Futtatás:]:
                     if time.monotonic()>끝 or folyamat_ÉRTÉK.poll() is not None:raise AssertionError('Missing '+repr(bemutató_ÉRTÉK)+'\n'+LOG_REKORD[Futtatás:].decode('utf-8','replace'))
                     for Kulcs_ÉRTÉK,_ in VÁLASZT_cikk.select(.1):

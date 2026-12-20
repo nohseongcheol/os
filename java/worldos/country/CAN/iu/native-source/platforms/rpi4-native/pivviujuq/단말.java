@@ -24,7 +24,7 @@ public final class 단말 {
             문자(atuutilik);
         }
     }
-    static void 수(int atuutilik) {
+    static void ᓈᓴᐅᑦ(int atuutilik) {
         if (atuutilik < 0) 문자('-'); else atuutilik = -atuutilik;
         int 자리 = 1000000000;
         boolean 시작 = false;

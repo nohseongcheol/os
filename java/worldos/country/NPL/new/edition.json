@@ -35,7 +35,7 @@
     "event": "event",
     "exception": "exception",
     "execute": "execute",
-    "file": "file",
+    "file": "फाइल",
     "initialize": "initialize",
     "key": "key",
     "label": "label",
@@ -74,6 +74,16 @@
     "workspace": "Workspace",
     "write": "write"
   },
+  "posix_identifiers": {
+    "open": "SystemCalls_open",
+    "read": "SystemCalls_read",
+    "write": "SystemCalls_write",
+    "close": "SystemCalls_close",
+    "seek": "seek",
+    "sync": "SystemCalls_sync",
+    "remove": "SystemCalls_remove",
+    "connect": "SystemCalls_connect"
+  },
   "untranslated": [
     "action",
     "address",
@@ -96,7 +106,6 @@
     "event",
     "exception",
     "execute",
-    "file",
     "initialize",
     "key",
     "label",

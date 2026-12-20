@@ -5,19 +5,19 @@ import java.nio.file.*;
 
 public class source {
     public static void main(String[] arguments) throws Exception {
-        Path file = Path.of("text.txt");
-        Files.writeString(file, "Hello from WorldOS!\n");
-        System.out.print(Files.readString(file));
+        Path فائل = Path.of("متن.txt");
+        Files.writeString(فائل, "Hello from WorldOS!\n");
+        System.out.print(Files.readString(فائل));
         SwingUtilities.invokeLater(() -> {
-            JFrame window = new JFrame("WorldOS · OpenJDK · Swing");
-            JButton button = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
-            button.setFont(new Font("Dialog", Font.PLAIN, 24));
-            button.addActionListener(event -> JOptionPane.showMessageDialog(window, "Swing is running inside Linux."));
-            window.add(button);
-            window.setSize(720, 200);
-            window.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-            window.setLocationRelativeTo(null);
-            window.setVisible(true);
+            JFrame دري = new JFrame("WorldOS · OpenJDK · Swing");
+            JButton بٽن = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
+            بٽن.setFont(new Font("Dialog", Font.PLAIN, 24));
+            بٽن.addActionListener(واقعو -> JOptionPane.showMessageDialog(دري, "Swing is running inside Linux."));
+            دري.add(بٽن);
+            دري.setSize(720, 200);
+            دري.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+            دري.setLocationRelativeTo(null);
+            دري.setVisible(true);
         });
     }
 }

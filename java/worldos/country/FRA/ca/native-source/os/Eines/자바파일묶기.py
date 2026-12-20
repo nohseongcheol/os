@@ -36,10 +36,10 @@ if __name__ == '__main__':
     analitzar_VALOR = argparse.ArgumentParser(description=__doc__)
     analitzar_VALOR.add_argument('-o', required=True)
     analitzar_VALOR.add_argument('files', nargs='*', help='NAME=PATH')
-    인수 = analitzar_VALOR.parse_args()
+    argument = analitzar_VALOR.parse_args()
     try:
-        dades = enllaçar_extrem(인수.files)
-        destinació_VALOR = Path(인수.o)
+        dades = enllaçar_extrem(argument.files)
+        destinació_VALOR = Path(argument.o)
         if not destinació_VALOR.exists() or destinació_VALOR.read_bytes() != dades:
             임시 = destinació_VALOR.with_name(destinació_VALOR.name + '.tmp')
             임시.write_bytes(dades)

@@ -15,7 +15,7 @@ kernel	입출력짧은수읽기	(I)I	rt_in16
 kernel	ପ୍ରସ୍ତୁତ_ଉପଭୋକ୍ତା_ଅନୁପ୍ରୟୋଗ	()V	rt_user_setup
 kernel	ଉପଭୋକ୍ତା_ଖାଲି_କରନ୍ତୁ_ସୂଚୀ_ସମୂହ	()V	rt_user_clear
 kernel	ରନ୍_ଉପଭୋକ୍ତା_ଅନୁପ୍ରୟୋଗ	(II)I	rt_enter_user
-kernel	밀리초	()I	rt_millis
+kernel	ମିଲିସେକେଣ୍ଡ	()I	rt_millis
 kernel	사용자남은밀리초	()I	rt_user_remaining
 kernel	실행묶음	()I	rt_app_blob
 kernel	실행묶음크기	()I	rt_app_blob_size
@@ -30,7 +30,7 @@ user	파일서술자닫기	(I)I	us_fd_close
 user	파일저장확정	(I)I	us_fd_sync
 user	ଲେଖନ୍ତୁ	(Ljava/lang/String;)I	us_write
 user	인수개수	()I	us_argc
-user	인수	(I)Ljava/lang/String;	us_argv
+user	ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ	(I)Ljava/lang/String;	us_argv
 user	ଖୋଲିବା_ନେଟ୍_ୱାର୍କ୍	(I)I	us_open
 user	ପଠାନ୍ତୁ_ଡାଟା	(III[II)I	us_send
 user	자료받기	(I[II)I	us_recv

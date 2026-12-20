@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int አንቀሳቅስ_በቦታ_አስቀመጠ(int መረጃ_ጠቆመ, int 거리, int አሳይ_ስር) {
+    public int አንቀሳቅስ_በቦታ_አስቀመጠ(int መረጃ_ጠቆመ, int እርቀት, int አሳይ_ስር) {
         서술자 ምዝግብ_እሴት = 서술자들.get(Integer.valueOf(መረጃ_ጠቆመ));
         if (ምዝግብ_እሴት == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = ልጣፍ_እሴት + 거리;
+        int 새위치 = ልጣፍ_እሴት + እርቀት;
         if (새위치 < 0) {
             return -22;
         }

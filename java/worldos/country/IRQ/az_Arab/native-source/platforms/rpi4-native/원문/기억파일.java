@@ -119,7 +119,7 @@ public final class 기억파일 {
         if (파일 < 0) return -2;
         이름길이[파일] = 0; return 0; // 열려 있는 파일은 마지막 close까지 유지
     }
-    static void 목록() {
+    static void سیاهه() {
         경로시작(1); 경로바이트(0, '.'); 경로목록();
     }
     public static int 공개이름길이(int 번호) {

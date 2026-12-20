@@ -11,7 +11,7 @@ def BIND_participant():
     analiza_VALUE.add_argument('files', nargs='+', help='Nume=ELF경로')
     parametru_argument = analiza_VALUE.parse_args()
     if len(parametru_argument.files) > 32:
-        analiza_VALUE.error('program_f5044b9b 최대 32개')
+        analiza_VALUE.error('program_f5044b9b maxim 32개')
     항목들 = []
     이름들 = set()
     for intrare_VALUE in parametru_argument.files:

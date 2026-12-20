@@ -1,8 +1,8 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** COM1 직렬 출력과 VGA 80x25 문자 화면. 한글은 직렬 단말에 UTF-8로 출력한다. */
+/** COM1 직렬 출력과 VGA 80x25 문자 ekrāns. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class SMS_Terminālis {
     static int 칸 = 0;
-    static int 색 = 7;
+    static int krāsa = 7;
 
     static void Sagatavot() {
         ierīce_VALUE.입출력바이트쓰기(0x3f9, 0);
@@ -24,7 +24,7 @@ public final class SMS_Terminālis {
     static void dzēst_ievade() {
         for (int INDEX = 0; INDEX < 2000; INDEX++) {
             ierīce_VALUE.rakstīšana_atmiņa(0xb8000 + INDEX * 2, 32);
-            ierīce_VALUE.rakstīšana_atmiņa(0xb8001 + INDEX * 2, 색);
+            ierīce_VALUE.rakstīšana_atmiņa(0xb8001 + INDEX * 2, krāsa);
         }
         칸 = 0;
         kursors_VALUE();
@@ -48,7 +48,7 @@ public final class SMS_Terminālis {
             }
         } else {
             ierīce_VALUE.rakstīšana_atmiņa(0xb8000 + 칸 * 2, VALUE < 128 ? VALUE : '?');
-            ierīce_VALUE.rakstīšana_atmiņa(0xb8001 + 칸 * 2, 색);
+            ierīce_VALUE.rakstīšana_atmiņa(0xb8001 + 칸 * 2, krāsa);
             칸++;
         }
         if (칸 >= 2000) {
@@ -56,7 +56,7 @@ public final class SMS_Terminālis {
                 ierīce_VALUE.rakstīšana_atmiņa(0xb8000 + INDEX, ierīce_VALUE.기억읽기(0xb80a0 + INDEX));
             for (int INDEX = 1920; INDEX < 2000; INDEX++) {
                 ierīce_VALUE.rakstīšana_atmiņa(0xb8000 + INDEX * 2, 32);
-                ierīce_VALUE.rakstīšana_atmiņa(0xb8001 + INDEX * 2, 색);
+                ierīce_VALUE.rakstīšana_atmiņa(0xb8001 + INDEX * 2, krāsa);
             }
             칸 = 1920;
         }

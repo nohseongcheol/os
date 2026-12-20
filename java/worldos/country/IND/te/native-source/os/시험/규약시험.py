@@ -43,7 +43,7 @@ def అమలు_చేయి_ఆదేశం():
                 యంత్రం.ఆదేశము('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 యంత్రం.ఆదేశము('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 ప్రమాణం[종류] = యంత్రం.లాగ్_వరుస.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX దస్త్రం/공유 స్థానము/삭제 수명/ఇమెయిల్ రక్షించు_మూల్యం/UDP/표준 입력/기존 Java', flush=True)
+                print('PASS:', 종류, 'POSIX దస్త్రం/공유 స్థానము/삭제 수명/ఇమెయిల్ రక్షించు_మూల్యం/UDP/표준 ఎగుబడి/기존 Java', flush=True)
             finally:
                 యంత్రం.మూసివేయి()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료

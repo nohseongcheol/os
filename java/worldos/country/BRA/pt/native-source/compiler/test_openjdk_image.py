@@ -14,34 +14,34 @@ import java.io.*;
 import javax.swing.*;
 public class nativo_BLD_teste {
     public static void main(String[] argumentos) throws Exception {
-        Path 문서 = Files.createTempFile("한글-", ".txt");
-        Files.writeString(문서, "안녕하세요 😀", StandardCharsets.UTF_8);
-        if (!Files.readString(문서).equals("안녕하세요 😀")) throw new AssertionError("file");
-        Files.delete(문서);
+        Path Documentação = Files.createTempFile("한글-", ".txt");
+        Files.writeString(Documentação, "안녕하세요 😀", StandardCharsets.UTF_8);
+        if (!Files.readString(Documentação).equals("안녕하세요 😀")) throw new AssertionError("file");
+        Files.delete(Documentação);
         long número = 0x123456789abcdef0L;
         if (Long.reverseBytes(Long.reverseBytes(número)) != número || Math.sqrt(81.0) != 9.0)
             throw new AssertionError("numeric");
         try (ServerSocket servidor_VALOR = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Throwable[] erro = new Throwable[1];
-            Thread 작업 = new Thread(() -> {
+            Thread Tarefas = new Thread(() -> {
                 try (Socket Ligar = new Socket(InetAddress.getLoopbackAddress(), servidor_VALOR.getLocalPort())) {
                     new DataOutputStream(Ligar.getOutputStream()).writeUTF("한글 soquete_VALOR");
                 } catch (Throwable e) { erro[0] = e; }
             });
-            servidor_VALOR.setSoTimeout(10000); 작업.start();
+            servidor_VALOR.setSoTimeout(10000); Tarefas.start();
             try (Socket 받은연결 = servidor_VALOR.accept()) {
                 받은연결.setSoTimeout(10000);
                 if (!new DataInputStream(받은연결.getInputStream()).readUTF().equals("한글 soquete_VALOR"))
                     throw new AssertionError("socket");
             }
-            작업.join(10000);
-            if (작업.isAlive() || erro[0] != null) throw new AssertionError("thread", erro[0]);
+            Tarefas.join(10000);
+            if (Tarefas.isAlive() || erro[0] != null) throw new AssertionError("thread", erro[0]);
         }
         SwingUtilities.invokeAndWait(() -> {
-            boolean[] 눌림 = {false};
+            boolean[] estáPressionada = {false};
             JButton botão = new JButton("한글 botão");
-            botão.addActionListener(e -> 눌림[0] = true); botão.doClick();
-            if (!눌림[0] || !SwingUtilities.isEventDispatchThread()) throw new AssertionError("Swing");
+            botão.addActionListener(e -> estáPressionada[0] = true); botão.doClick();
+            if (!estáPressionada[0] || !SwingUtilities.isEventDispatchThread()) throw new AssertionError("Swing");
             if (argumentos.length != 0) {
                 JFrame Janela = new JFrame("OpenJDK nativo construir testes");
                 Janela.add(botão); Janela.pack(); Janela.setVisible(true); Janela.dispose();

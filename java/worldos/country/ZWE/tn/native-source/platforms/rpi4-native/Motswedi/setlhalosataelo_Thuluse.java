@@ -18,7 +18,7 @@ public final class setlhalosataelo_Thuluse {
         if (입력파일 >= 3) return memori_Difaele.읽기(입력파일);
         while (true) {
             int baete_tshedimosetso = 보드.직렬읽기(); if (baete_tshedimosetso == -2 || baete_tshedimosetso == 4) return 256;
-            if (baete_tshedimosetso == 3) { 명령해석기.결과 = 130; return 256; }
+            if (baete_tshedimosetso == 3) { 명령해석기.botso = 130; return 256; }
             if (baete_tshedimosetso >= 0) return baete_tshedimosetso; 보드.emisa_ka_nakwana_CPU();
         }
     }
@@ -32,7 +32,7 @@ public final class setlhalosataelo_Thuluse {
         }
     }
     static void faele_Tiro(String 동작번호) {
-        if (명령해석기.토큰수 != 2) { 명령해석기.결과 = 2; 단말.kwala("사용법: mkdir/rmdir/touch faele\n"); return; }
+        if (명령해석기.토큰수 != 2) { 명령해석기.botso = 2; 단말.kwala("사용법: mkdir/rmdir/touch faele\n"); return; }
         int 처리값 = 명령해석기.tsela(1);
         if (처리값 >= 0) {
             if (동작번호.charAt(0) == 'm') 처리값 = memori_Difaele.tlhama_Lenaneofaele();
@@ -42,7 +42,7 @@ public final class setlhalosataelo_Thuluse {
         if (처리값 < 0) 명령해석기.phoso(처리값);
     }
     static void leloko_Boleng(boolean 이동여부) {
-        if (명령해석기.토큰수 != 3) { 명령해석기.결과 = 2; 단말.kwala("사용법: cp/mv 원본 목적지 (faele)\n"); return; }
+        if (명령해석기.토큰수 != 3) { 명령해석기.botso = 2; 단말.kwala("사용법: cp/mv 원본 목적지 (faele)\n"); return; }
         int 처리값 = 명령해석기.tsela(1); if (처리값 >= 0) 처리값 = memori_Difaele.fokotsa_ntsifatso_Boleng();
         if (처리값 < 0) { 명령해석기.phoso(처리값); return; }
         int 원본번호 = memori_Difaele.batla_tsenyo(); if (원본번호 < 0) { 명령해석기.phoso(-2); return; }
@@ -62,7 +62,7 @@ public final class setlhalosataelo_Thuluse {
     static void 세기() {
         int Thulaganyo_tshupane = 1, 선택번호 = 0;
         if (명령해석기.같음(1, "-c") || 명령해석기.같음(1, "-l") || 명령해석기.같음(1, "-w")) { 선택번호 = 명령해석기.같음(1, "-c") ? 1 : 명령해석기.같음(1, "-l") ? 2 : 3; Thulaganyo_tshupane++; }
-        if (명령해석기.토큰수 > Thulaganyo_tshupane + 1) { 명령해석기.결과 = 2; 단말.kwala("사용법: wc [-c|-l|-w] [faele]\n"); return; }
+        if (명령해석기.토큰수 > Thulaganyo_tshupane + 1) { 명령해석기.botso = 2; 단말.kwala("사용법: wc [-c|-l|-w] [faele]\n"); return; }
         if (!입력준비(Thulaganyo_tshupane)) return;
         int 바이트수 = 0, 줄수 = 0, 낱말수 = 0, baete_tshedimosetso; boolean 낱말 = false;
         while ((baete_tshedimosetso = 읽기()) >= 0 && baete_tshedimosetso != 256) { 바이트수++; if (baete_tshedimosetso == 10) 줄수++; boolean sebaka = baete_tshedimosetso == 32 || baete_tshedimosetso >= 9 && baete_tshedimosetso <= 13; if (!sebaka && !낱말) 낱말수++; 낱말 = !sebaka; }
@@ -71,7 +71,7 @@ public final class setlhalosataelo_Thuluse {
         else { 단말.수(줄수); 단말.문자(' '); 단말.수(낱말수); 단말.문자(' '); 단말.수(바이트수); } 단말.문자(10);
     }
     static void batla_tsenyo() {
-        if (명령해석기.토큰수 < 2 || 명령해석기.토큰수 > 3) { 명령해석기.결과 = 2; 단말.kwala("사용법: grep 찾을문구 [faele]\n"); return; }
+        if (명령해석기.토큰수 < 2 || 명령해석기.토큰수 > 3) { 명령해석기.botso = 2; 단말.kwala("사용법: grep 찾을문구 [faele]\n"); return; }
         if (!입력준비(2)) return;
         int 항목수 = 0, baete_tshedimosetso, 일치수 = 0;
         while (true) {
@@ -87,12 +87,12 @@ public final class setlhalosataelo_Thuluse {
             } else if (항목수 < tshedimosetso.length) tshedimosetso[항목수++] = baete_tshedimosetso;
             else { 명령해석기.phoso(-28); tswala(); return; }
         }
-        tswala(); if (baete_tshedimosetso < 0) 명령해석기.phoso(baete_tshedimosetso); else if (명령해석기.결과 == 0) 명령해석기.결과 = 일치수 == 0 ? 1 : 0;
+        tswala(); if (baete_tshedimosetso < 0) 명령해석기.phoso(baete_tshedimosetso); else if (명령해석기.botso == 0) 명령해석기.botso = 일치수 == 0 ? 1 : 0;
     }
     static void 머리(boolean 뒤쪽자리) {
         int Thulaganyo_tshupane = 1, 줄수 = 10;
         if (명령해석기.같음(1, "-n")) { 줄수 = dijite_Boleng(2); Thulaganyo_tshupane = 3; }
-        if (줄수 < 0 || 명령해석기.토큰수 > Thulaganyo_tshupane + 1) { 명령해석기.결과 = 2; 단말.kwala("사용법: head/tail [-n 줄수] [faele]\n"); return; }
+        if (줄수 < 0 || 명령해석기.토큰수 > Thulaganyo_tshupane + 1) { 명령해석기.botso = 2; 단말.kwala("사용법: head/tail [-n 줄수] [faele]\n"); return; }
         if (!입력준비(Thulaganyo_tshupane)) return;
         int 항목수 = 0, baete_tshedimosetso;
         while ((baete_tshedimosetso = 읽기()) != 256 && baete_tshedimosetso >= 0) { if (항목수 == tshedimosetso.length) { 명령해석기.phoso(-28); tswala(); return; } tshedimosetso[항목수++] = baete_tshedimosetso; }
@@ -105,7 +105,7 @@ public final class setlhalosataelo_Thuluse {
     }
     static void 함께쓰기() {
         boolean 덧붙임여부 = 명령해석기.같음(1, "-a"); int Thulaganyo_tshupane = 덧붙임여부 ? 2 : 1;
-        if (명령해석기.토큰수 != Thulaganyo_tshupane + 1) { 명령해석기.결과 = 2; 단말.kwala("사용법: tee [-a] faele\n"); return; }
+        if (명령해석기.토큰수 != Thulaganyo_tshupane + 1) { 명령해석기.botso = 2; 단말.kwala("사용법: tee [-a] faele\n"); return; }
         int 열린파일번호 = bula_faele(Thulaganyo_tshupane, 덧붙임여부 ? 1089 : 577); if (열린파일번호 < 0) { 명령해석기.phoso(열린파일번호); return; }
         입력파일 = -1; int baete_tshedimosetso;
         while ((baete_tshedimosetso = 읽기()) != 256 && baete_tshedimosetso >= 0) { int 처리값 = memori_Difaele.kwala(열린파일번호, baete_tshedimosetso); if (처리값 < 0) { 명령해석기.phoso(처리값); break; } 보드.직렬쓰기(baete_tshedimosetso); }

@@ -121,7 +121,7 @@ public final class 전체시험 {
 
         eksekverbar_fil_indlæsningsfunktion.Image Image_VÆRDI = new eksekverbar_fil_indlæsningsfunktion().검사(data);
         bekræfte(Image_VÆRDI.START_mail() == 0x04001000, "ELF Kør_2 mail");
-        bekræfte(Image_VÆRDI.구역들().size() == 1 && Image_VÆRDI.구역들().get(0).종류() == 8, "ELF 빈 data sektion_VÆRDI");
+        bekræfte(Image_VÆRDI.구역들().size() == 1 && Image_VÆRDI.구역들().get(0).art() == 8, "ELF 빈 data sektion_VÆRDI");
         int 서술자 = kerne_VÆRDI.체계호출().Åbn(kerne_VÆRDI.첫과정(), "시험", 체계호출.skrivebeskyttet_flag);
         bekræfte(kerne_VÆRDI.체계호출().fil_kontrol(kerne_VÆRDI.첫과정(), 서술자, 2, 1) == 0, "Udfør_kommando 시 Luk Indstillinger");
         bekræfte(kerne_VÆRDI.체계호출().Udfør_kommando(kerne_VÆRDI.첫과정(), data, new String[] {"시험", "값"}, new String[] {"Sprog=Dansk"}) == 0, "ELF Udfør_kommando Image_VÆRDI 적재");
@@ -136,7 +136,7 @@ public final class 전체시험 {
         kerne_VÆRDI.입력관리().쥐이동(3, -2);
         inputhændelse 첫사건 = kerne_VÆRDI.입력관리().Næste_hændelse();
         inputhændelse SEKUND_hændelse = kerne_VÆRDI.입력관리().Næste_hændelse();
-        bekræfte(첫사건.hændelsestype() == inputhændelse.종류.tast_nede, "자판 hændelse");
+        bekræfte(첫사건.hændelsestype() == inputhændelse.art.tast_nede, "자판 hændelse");
         bekræfte(SEKUND_hændelse.첫째값() == 3 && SEKUND_hændelse.SEKUND_VÆRDI() == -2, "쥐 flytte_VÆRDI_83b651b8 hændelse");
     }
 

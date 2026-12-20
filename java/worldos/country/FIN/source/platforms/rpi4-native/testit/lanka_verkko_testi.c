@@ -38,7 +38,7 @@ int main(void){
     assert(Valmistele_lanka_verkko(&laite_ARVO)==ERR_OK);assert(lanka_ARVO.물리주소==1);
     assert(유선저장기(GENET_RX_DMA_CTRL)==0x20001&&유선저장기(GENET_TX_DMA_CTRL)==0x20001);
     assert(유선저장기(0x80c)==0x02010203&&유선저장기(0x810)==0x0405);
-    유선망살피기(&laite_ARVO);assert(netif_is_link_up(&laite_ARVO));assert(lanka_ARVO.속도==1000);
+    유선망살피기(&laite_ARVO);assert(netif_is_link_up(&laite_ARVO));assert(lanka_ARVO.vauhti==1000);
     lanka_ARVO.생산=lanka_ARVO.käyttää_ARVO=65534;유선저장기(GENET_TX_DMA_CONS_INDEX(16))=65534;
     struct pbuf *datagrammi=pbuf_alloc(PBUF_RAW,40,PBUF_RAM);memset(datagrammi->payload,0x42,40);
     for(unsigned 순번=0;순번<3;순번++){assert(lähettää_datagrammi(&laite_ARVO,datagrammi)==ERR_OK);유선저장기(GENET_TX_DMA_CONS_INDEX(16))=lanka_ARVO.생산;}
@@ -52,3 +52,5 @@ int main(void){
     물리작동=0;assert(물리전송(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));

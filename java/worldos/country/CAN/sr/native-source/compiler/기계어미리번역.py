@@ -4,13 +4,13 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
-from 컴파일러 import 컴파일오류
+from Компајлер import 컴파일오류
 
 기준 = Path(__file__).resolve().parent
 
 class 기계어번역기:
     def __init__(자신, 입력클래스들, 실행대상='kernel', 동적기억낱말수=262144):
-        자신.경로들 = [자료.ПУТАЊА for 자료 in 입력클래스들]
+        자신.경로들 = [податак.ПУТАЊА for податак in 입력클래스들]
         자신.실행대상 = 실행대상
         자신.동적기억낱말수 = 동적기억낱말수
 

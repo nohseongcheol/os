@@ -2,18 +2,18 @@
 /** ARM64 gailu 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class arbel {
     public static native int 표시화소읽기(int 가로, int Bertikala_kargu);
-    public static native void idatzi_pantaila_pixel(int 가로, int Bertikala_kargu, int 색);
+    public static native void idatzi_pantaila_pixel(int 가로, int Bertikala_kargu, int kolore);
     public static native int aldi_bereko_saio(int 종류, int Ekintza);
     public static native void amaitu_urruneko_komando(int Egoera_balio);
     public static native void urruneko_itxaron(int Egoera_balio);
     public static native void 직렬쓰기(int balio);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int milisegundo();
     public static native int PUZ_baimen_maila();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int Bertikala_kargu, int 색);
+    public static native void 화면점(int 가로, int Bertikala_kargu, int kolore);
     public static native void YIELD_PUZ();
     public static native int sortu_ataza(int INDIZE);
     public static native int ataza_Egoera(int INDIZE);

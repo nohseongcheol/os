@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 자체 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 Ulaz·RAM 되돌림을 자체 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -69,7 +69,7 @@ def Pokreni():
     hardver_LOG = json.loads((Pohrana_put/'micropython-bisect==3.3.3.json').read_text())
     assert hardver_LOG['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Naziv, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,SECOND_operand):\n return 가+SECOND_operand\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import znak_plus\n', '검증꾸러미/계산.py': 'def znak_plus(가,SECOND_operand):\n return 가+SECOND_operand\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'VALUE=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         podaci = 시험휠(Naziv, 파일들)
@@ -120,7 +120,7 @@ def Pokreni():
         Izvrši_komanda('python -m pip list', 'micropython-bisect 3.3.3')
         Izvrši_komanda('pip install micropython-bisect==3.3.3 --port '+str(broj_priključka), '이미 설치됨:')
         Izvrši_komanda('pip install jkoros-fixture==1.0 --port '+str(broj_priključka), 'instalirati_VALUE 완료: jkoros-fixture')
-        Izvrši_komanda('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        Izvrši_komanda('python -c \'from 검증꾸러미 import znak_plus; print(znak_plus(20,22))\'', '\n42\n')
         Izvrši_komanda('pip install jkoros-syntax==1.0 --port '+str(broj_priključka), 'paket GRESKA:', 1)
         Izvrši_komanda('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 GRESKA 보존")\'', '구문 GRESKA 보존')
         Upload_Fajlovi('공간시험.py', (projicirati_koijen/'시험/PYTHON/꾸러미공간시험.py').read_bytes())

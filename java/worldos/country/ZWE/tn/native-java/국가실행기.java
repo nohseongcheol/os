@@ -8,75 +8,75 @@ import java.util.*;
 /** 독립 국가판의 의존성 검사·복원·aga_tsamaiso·실행을 맡는 pinagare Java Thuluse. */
 public final class 국가실행기 {
     static final class 자료해석기 {
-        final String Motswedi; int 위치;
+        final String Motswedi; int felo;
         자료해석기(String SMS) { Motswedi = SMS; }
-        void 빈칸() { while (위치 < Motswedi.length() && Character.isWhitespace(Motswedi.charAt(위치))) 위치++; }
+        void 빈칸() { while (felo < Motswedi.length() && Character.isWhitespace(Motswedi.charAt(felo))) felo++; }
         Object 읽기() {
-            빈칸(); char Letshwao_Boleng = Motswedi.charAt(위치++);
+            빈칸(); char Letshwao_Boleng = Motswedi.charAt(felo++);
             if (Letshwao_Boleng == '{') {
-                Map<String,Object> 결과 = new LinkedHashMap<>(); 빈칸();
-                if (Motswedi.charAt(위치) == '}') { 위치++; return 결과; }
+                Map<String,Object> botso = new LinkedHashMap<>(); 빈칸();
+                if (Motswedi.charAt(felo) == '}') { felo++; return botso; }
                 while (true) {
-                    String leina = (String)읽기(); 빈칸(); if (Motswedi.charAt(위치++) != ':') throw new IllegalArgumentException("tshedimosetso sekgaoganyi_Boleng phoso");
-                    결과.put(leina, 읽기()); 빈칸(); char sekgaoganyi_Boleng = Motswedi.charAt(위치++);
-                    if (sekgaoganyi_Boleng == '}') return 결과; if (sekgaoganyi_Boleng != ',') throw new IllegalArgumentException("tshedimosetso sekgaoganyi_Boleng phoso");
+                    String leina = (String)읽기(); 빈칸(); if (Motswedi.charAt(felo++) != ':') throw new IllegalArgumentException("tshedimosetso sekgaoganyi_Boleng phoso");
+                    botso.put(leina, 읽기()); 빈칸(); char sekgaoganyi_Boleng = Motswedi.charAt(felo++);
+                    if (sekgaoganyi_Boleng == '}') return botso; if (sekgaoganyi_Boleng != ',') throw new IllegalArgumentException("tshedimosetso sekgaoganyi_Boleng phoso");
                 }
             }
             if (Letshwao_Boleng == '[') {
-                List<Object> 결과 = new ArrayList<>(); 빈칸();
-                if (Motswedi.charAt(위치) == ']') { 위치++; return 결과; }
+                List<Object> botso = new ArrayList<>(); 빈칸();
+                if (Motswedi.charAt(felo) == ']') { felo++; return botso; }
                 while (true) {
-                    결과.add(읽기()); 빈칸(); char sekgaoganyi_Boleng = Motswedi.charAt(위치++);
-                    if (sekgaoganyi_Boleng == ']') return 결과; if (sekgaoganyi_Boleng != ',') throw new IllegalArgumentException("tshedimosetso sekgaoganyi_Boleng phoso");
+                    botso.add(읽기()); 빈칸(); char sekgaoganyi_Boleng = Motswedi.charAt(felo++);
+                    if (sekgaoganyi_Boleng == ']') return botso; if (sekgaoganyi_Boleng != ',') throw new IllegalArgumentException("tshedimosetso sekgaoganyi_Boleng phoso");
                 }
             }
             if (Letshwao_Boleng == '"') {
-                StringBuilder 결과 = new StringBuilder();
+                StringBuilder botso = new StringBuilder();
                 while (true) {
-                    char 다음 = Motswedi.charAt(위치++); if (다음 == '"') return 결과.toString();
-                    if (다음 == '\\') {
-                        다음 = Motswedi.charAt(위치++);
-                        if (다음 == 'u') { 결과.append((char)Integer.parseInt(Motswedi.substring(위치, 위치 + 4),16)); 위치 += 4; continue; }
-                        if (다음 == 'n') 다음 = '\n'; else if (다음 == 'r') 다음 = '\r'; else if (다음 == 't') 다음 = '\t';
-                        else if (다음 == 'b') 다음 = '\b'; else if (다음 == 'f') 다음 = '\f';
-                        else if (다음 != '"' && 다음 != '\\' && 다음 != '/') throw new IllegalArgumentException("문자 이스케이프 phoso");
+                    char E_e_Latelang = Motswedi.charAt(felo++); if (E_e_Latelang == '"') return botso.toString();
+                    if (E_e_Latelang == '\\') {
+                        E_e_Latelang = Motswedi.charAt(felo++);
+                        if (E_e_Latelang == 'u') { botso.append((char)Integer.parseInt(Motswedi.substring(felo, felo + 4),16)); felo += 4; continue; }
+                        if (E_e_Latelang == 'n') E_e_Latelang = '\n'; else if (E_e_Latelang == 'r') E_e_Latelang = '\r'; else if (E_e_Latelang == 't') E_e_Latelang = '\t';
+                        else if (E_e_Latelang == 'b') E_e_Latelang = '\b'; else if (E_e_Latelang == 'f') E_e_Latelang = '\f';
+                        else if (E_e_Latelang != '"' && E_e_Latelang != '\\' && E_e_Latelang != '/') throw new IllegalArgumentException("문자 이스케이프 phoso");
                     }
-                    결과.append(다음);
+                    botso.append(E_e_Latelang);
                 }
             }
-            int dirisa = 위치 - 1;
-            while (위치 < Motswedi.length() && ",]} \t\r\n".indexOf(Motswedi.charAt(위치)) < 0) 위치++;
-            String Boleng = Motswedi.substring(dirisa, 위치);
+            int dirisa = felo - 1;
+            while (felo < Motswedi.length() && ",]} \t\r\n".indexOf(Motswedi.charAt(felo)) < 0) felo++;
+            String Boleng = Motswedi.substring(dirisa, felo);
             if (Boleng.equals("true")) return Boolean.TRUE; if (Boleng.equals("false")) return Boolean.FALSE; if (Boleng.equals("null")) return null;
             return Double.valueOf(Boleng);
         }
     }
     static String heše_faele(Path tsela) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] tshedimosetso = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(tsela)) { for (int boleele_Boleng; (boleele_Boleng = 입력.read(tshedimosetso)) >= 0;) 계산.update(tshedimosetso,0,boleele_Boleng); }
+        try (InputStream Tsenya = Files.newInputStream(tsela)) { for (int boleele_Boleng; (boleele_Boleng = Tsenya.read(tshedimosetso)) >= 0;) 계산.update(tshedimosetso,0,boleele_Boleng); }
         return heše_SMS(계산.digest());
     }
     static String heše_SMS(byte[] tshedimosetso) {
         StringBuilder SMS = new StringBuilder(); for (byte Boleng : tshedimosetso) SMS.append(String.format(Locale.ROOT,"%02x",Boleng & 255)); return SMS.toString();
     }
     static Path 내부경로(Path 기준, String leina) {
-        Path 결과 = 기준.resolve(leina).normalize();
-        if (leina.isEmpty() || Paths.get(leina).isAbsolute() || !결과.startsWith(기준) || leina.indexOf('\\') >= 0)
+        Path botso = 기준.resolve(leina).normalize();
+        if (leina.isEmpty() || Paths.get(leina).isAbsolute() || !botso.startsWith(기준) || leina.indexOf('\\') >= 0)
             throw new IllegalArgumentException("범위를 벗어난 tsela: " + leina);
         for (Path 부분 : Paths.get(leina)) if (부분.toString().equals("..")) throw new IllegalArgumentException("상위 tsela 금지: " + leina);
-        for (Path ga_jaana_selwana = 결과; ga_jaana_selwana != null && ga_jaana_selwana.startsWith(기준); ga_jaana_selwana = ga_jaana_selwana.getParent())
+        for (Path ga_jaana_selwana = botso; ga_jaana_selwana != null && ga_jaana_selwana.startsWith(기준); ga_jaana_selwana = ga_jaana_selwana.getParent())
             if (Files.isSymbolicLink(ga_jaana_selwana)) throw new IllegalArgumentException("의존성 경로의 링크 금지: " + leina);
-        return 결과;
+        return botso;
     }
     static String 명령출력(List<String> Taelo) throws Exception {
         Process Thulaganyo_Boleng = new ProcessBuilder(Taelo).redirectError(ProcessBuilder.Redirect.INHERIT).start();
-        String 결과 = new String(Thulaganyo_Boleng.getInputStream().readAllBytes(),StandardCharsets.UTF_8);
-        if (Thulaganyo_Boleng.waitFor() != 0) throw new IOException("Taelo palelo_Boleng: " + Taelo.get(0)); return 결과;
+        String botso = new String(Thulaganyo_Boleng.getInputStream().readAllBytes(),StandardCharsets.UTF_8);
+        if (Thulaganyo_Boleng.waitFor() != 0) throw new IOException("Taelo palelo_Boleng: " + Taelo.get(0)); return botso;
     }
     static void somola(Path boloka_Boleng, Path bogorogelo_Boleng) throws Exception {
         for (String leina : 명령출력(Arrays.asList("tar","-tzf",boloka_Boleng.toString())).split("\n")) 내부경로(bogorogelo_Boleng, leina);
         for (String Mola : 명령출력(Arrays.asList("tar","-tvzf",boloka_Boleng.toString())).split("\n"))
-            if (!Mola.isEmpty() && Mola.charAt(0) != '-' && Mola.charAt(0) != 'd') throw new IOException("외부 링크 또는 특수 파일을 포함한 의존성");
+            if (!Mola.isEmpty() && Mola.charAt(0) != '-' && Mola.charAt(0) != 'd') throw new IOException("외부 링크 또는 E_e_kgethegileng 파일을 포함한 의존성");
         Files.createDirectories(bogorogelo_Boleng);
         int kemo_Boleng = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",boloka_Boleng.toString(),"-C",bogorogelo_Boleng.toString()).inheritIO().start().waitFor();
         if (kemo_Boleng != 0) throw new IOException("의존성 boloka_Boleng ntsha_Polokelo palelo_Boleng");

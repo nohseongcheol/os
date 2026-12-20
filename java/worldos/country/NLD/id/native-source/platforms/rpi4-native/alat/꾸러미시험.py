@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 Asli 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 Masukan·RAM 되돌림을 Asli 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -46,9 +46,9 @@ def cek_host():
 
 
 def kosong_nomor_port():
-    with socket.socket() as 소켓:
-        소켓.bind(('127.0.0.1', 0))
-        return 소켓.getsockname()[1]
+    with socket.socket() as Soket:
+        Soket.bind(('127.0.0.1', 0))
+        return Soket.getsockname()[1]
 
 
 def jalankan():
@@ -62,14 +62,14 @@ def jalankan():
     KR_jalur.mkdir(parents=True, exist_ok=True)
     Storage_jalur = KR_jalur/'cache'
     Storage_jalur.mkdir(exist_ok=True)
-    # aktual_data PyPI 배포 berkas. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
+    # aktual_data PyPI Distribusi berkas. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
     paket_repositori(Tugas_akar/'build/pip-cache').Siapkan('micropython-bisect==3.3.3')
     for ekor_VALUE in ('.archive', '.json'):
         shutil.copyfile(str(Tugas_akar/'build/pip-cache'/('micropython-bisect==3.3.3'+ekor_VALUE)), str(Storage_jalur/('micropython-bisect==3.3.3'+ekor_VALUE)))
     실물기록 = json.loads((Storage_jalur/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Nama_2, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,SECOND_operand):\n return 가+SECOND_operand\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .hisab import 더하기\n', '검증꾸러미/hisab.py': 'def 더하기(가,SECOND_operand):\n return 가+SECOND_operand\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'VALUE=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         data = 시험휠(Nama_2, 파일들)
@@ -92,9 +92,9 @@ def jalankan():
             if time.monotonic() > 끝 or Proses.poll() is not None:
                 raise AssertionError('게스트 balas 없음: '+Isi_VALUE.decode('utf-8','replace'))
             for entri_VALUE, _ in pemilih_a916db4e.select(.1):
-                조각 = entri_VALUE.fileobj.read(4096)
-                Isi_VALUE.extend(조각)
-                transkrip.extend(조각)
+                fragmen = entri_VALUE.fileobj.read(4096)
+                Isi_VALUE.extend(fragmen)
+                transkrip.extend(fragmen)
         return Isi_VALUE.decode('utf-8', 'replace').replace('\r\n','\n')
     def shell(perintah, show_VALUE=b'jkoros-native> '):
         Proses.stdin.write(perintah.encode()+b'\n')

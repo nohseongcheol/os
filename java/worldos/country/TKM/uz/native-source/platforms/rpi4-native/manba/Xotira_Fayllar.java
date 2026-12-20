@@ -40,16 +40,16 @@ public final class Xotira_Fayllar {
         for (int fayl_INDEX = 0; fayl_INDEX < fayl_COUNT; fayl_INDEX++) if (이름길이[fayl_INDEX] > 0 && 이름길이[fayl_INDEX] == 정규길이 && 접두(Nomi, fayl_INDEX * 64, 이름길이[fayl_INDEX], 정규, 정규길이)) return fayl_INDEX;
         return -1;
     }
-    public static int Ochish(int 플래그) {
-        if (yo_l_uzunlik == 0 || (플래그 & ~0x6c3) != 0 || (플래그 & 3) == 3) return -22;
+    public static int Ochish(int Bayroqlar) {
+        if (yo_l_uzunlik == 0 || (Bayroqlar & ~0x6c3) != 0 || (Bayroqlar & 3) == 3) return -22;
         for (int Loop_INDEX = 0; Loop_INDEX < yo_l_uzunlik; Loop_INDEX++) if (yo_l[Loop_INDEX] == 0) return -22;
-        if ((플래그 & 0x200) != 0 && (플래그 & 3) == 0) return -22;
+        if ((Bayroqlar & 0x200) != 0 && (Bayroqlar & 3) == 0) return -22;
         int o_lchov = normallashtirmoq_VALUE(); if (o_lchov < 0) return o_lchov;
         if (FIND_katalog(정규길이) >= 0) return -21;
         o_lchov = 부모확인(); if (o_lchov < 0) return o_lchov;
         int Fayl = FIND_kiritish();
-        if (Fayl >= 0 && (플래그 & 0xc0) == 0xc0) return -17;
-        if (Fayl < 0 && (플래그 & 0x40) == 0) return -2;
+        if (Fayl >= 0 && (Bayroqlar & 0xc0) == 0xc0) return -17;
+        if (Fayl < 0 && (Bayroqlar & 0x40) == 0) return -2;
         int 서술자 = -1;
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) if (사용[Loop_INDEX] == 0) { 서술자 = Loop_INDEX; break; }
         if (서술자 < 0) return -24;
@@ -60,8 +60,8 @@ public final class Xotira_Fayllar {
             for (int Loop_INDEX = 0; Loop_INDEX < 정규길이; Loop_INDEX++) Nomi[Fayl * 64 + Loop_INDEX] = 정규[Loop_INDEX];
             uzunlik_VALUE[Fayl] = 0;
         }
-        if ((플래그 & 0x200) != 0) uzunlik_VALUE[Fayl] = 0;
-        사용[서술자] = 1; nishon[서술자] = Fayl; Holati[서술자] = 0; uslub_MODE[서술자] = 플래그;
+        if ((Bayroqlar & 0x200) != 0) uzunlik_VALUE[Fayl] = 0;
+        사용[서술자] = 1; nishon[서술자] = Fayl; Holati[서술자] = 0; uslub_MODE[서술자] = Bayroqlar;
         Ma_lumotnomalar_COUNT[Fayl]++;
         return 서술자 + 3;
     }
@@ -86,11 +86,11 @@ public final class Xotira_Fayllar {
         if (uzunlik_VALUE[Fayl] < Holati[in_kiritish]) uzunlik_VALUE[Fayl] = Holati[in_kiritish];
         return 1;
     }
-    public static int izlamoq_holat(int 서술자, int 거리, int Project_ildiz) {
+    public static int izlamoq_holat(int 서술자, int masofa, int Project_ildiz) {
         int in_kiritish = tasdiqlamoq(서술자);
         if (in_kiritish < 0) return -9;
-        if (Project_ildiz < 0 || Project_ildiz > 2 || 거리 < -16384 || 거리 > 16384) return -22;
-        int 새위치 = 거리 + (Project_ildiz == 0 ? 0 : Project_ildiz == 1 ? Holati[in_kiritish] : uzunlik_VALUE[nishon[in_kiritish]]);
+        if (Project_ildiz < 0 || Project_ildiz > 2 || masofa < -16384 || masofa > 16384) return -22;
+        int 새위치 = masofa + (Project_ildiz == 0 ? 0 : Project_ildiz == 1 ? Holati[in_kiritish] : uzunlik_VALUE[nishon[in_kiritish]]);
         if (새위치 < 0 || 새위치 > 16384) return -22;
         Holati[in_kiritish] = 새위치; return 새위치;
     }

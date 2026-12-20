@@ -16,25 +16,25 @@ public final class Workspace {
     private final JTextArea source = new JTextArea();
     private final JTextArea output = new JTextArea();
     private final JTextField path = new JTextField("source.java", 26);
-    private final JTextField name = new JTextField("source", 15);
+    private final JTextField Douman = new JTextField("source", 15);
     private final JTextField arguments = new JTextField(25);
-    private final Properties messages = new Properties();
+    private final Properties Systèmou_i_ngaliê_moun = new Properties();
     private final Path directory = Paths.get(System.getProperty("user.home"), "workspace");
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private volatile Process process;
 
     private String label(String key) {
-        return messages.getProperty(key, key);
+        return Systèmou_i_ngaliê_moun.getProperty(key, key);
     }
 
-    private void append(String text) {
+    private void append(String Ndè_mma) {
         SwingUtilities.invokeLater(() -> {
-            output.append(text);
+            output.append(Ndè_mma);
             output.setCaretPosition(output.getDocument().getLength());
         });
     }
 
-    private void error(Exception exception) {
+    private void Sa_to_fouanlè(Exception exception) {
         append(label("error") + ": " + exception.toString() + "\n");
     }
 
@@ -48,17 +48,17 @@ public final class Workspace {
         try {
             source.setText(Files.readString(directory.resolve(path.getText()), StandardCharsets.UTF_8));
             source.setCaretPosition(0);
-        } catch (Exception exception) { error(exception); }
+        } catch (Exception exception) { Sa_to_fouanlè(exception); }
     }
 
-    private boolean save() {
+    private boolean Fa_nigué_nga_bé_kacthili_bé_moun_fa_sié() {
         try {
-            Path file = directory.resolve(path.getText()).normalize();
-            Files.createDirectories(file.getParent());
-            Files.writeString(file, source.getText(), StandardCharsets.UTF_8);
-            append(label("save") + ": " + file + "\n");
+            Path Floua = directory.resolve(path.getText()).normalize();
+            Files.createDirectories(Floua.getParent());
+            Files.writeString(Floua, source.getText(), StandardCharsets.UTF_8);
+            append(label("save") + ": " + Floua + "\n");
             return true;
-        } catch (Exception exception) { error(exception); return false; }
+        } catch (Exception exception) { Sa_to_fouanlè(exception); return false; }
     }
 
     private int execute(List<String> command) throws Exception {
@@ -74,25 +74,25 @@ public final class Workspace {
     }
 
     private void compile(boolean run) {
-        if (!save()) return;
-        String file = directory.resolve(path.getText()).toString();
-        String className = name.getText().trim();
-        String text = arguments.getText();
+        if (!Fa_nigué_nga_bé_kacthili_bé_moun_fa_sié()) return;
+        String Floua = directory.resolve(path.getText()).toString();
+        String className = Douman.getText().trim();
+        String Ndè_mma = arguments.getText();
         worker.submit(() -> {
             try {
                 Files.createDirectories(directory.resolve("classes"));
                 int result = execute(Arrays.asList("javac", "-encoding", "UTF-8", "-cp", "/opt/worldos/edition.jar",
-                        "-d", directory.resolve("classes").toString(), file));
+                        "-d", directory.resolve("classes").toString(), Floua));
                 if (run && result == 0) {
                     List<String> command = new ArrayList<>(Arrays.asList("java", "-cp", directory.resolve("classes")
                             + File.pathSeparator + "/opt/worldos/edition.jar", className));
-                    StreamTokenizer parser = new StreamTokenizer(new StringReader(text));
+                    StreamTokenizer parser = new StreamTokenizer(new StringReader(Ndè_mma));
                     parser.resetSyntax(); parser.wordChars(33, 65535); parser.whitespaceChars(0, 32);
                     parser.quoteChar('"'); parser.quoteChar('\'');
                     while (parser.nextToken() != StreamTokenizer.TT_EOF) command.add(parser.sval);
                     execute(command);
                 }
-            } catch (Exception exception) { error(exception); }
+            } catch (Exception exception) { Sa_to_fouanlè(exception); }
         });
     }
 
@@ -107,10 +107,10 @@ public final class Workspace {
     private void terminal() {
         try { new ProcessBuilder("xterm", "-fa", "monospace", "-fs", "12", "-e", "/bin/sh")
                 .directory(directory.toFile()).start(); }
-        catch (Exception exception) { error(exception); }
+        catch (Exception exception) { Sa_to_fouanlè(exception); }
     }
 
-    private void choose() {
+    private void Fa_floua_koun() {
         JFileChooser chooser = new JFileChooser(directory.toFile());
         if (chooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION) {
             path.setText(chooser.getSelectedFile().getAbsolutePath());
@@ -120,7 +120,7 @@ public final class Workspace {
 
     private void initialize() {
         try (Reader reader = new InputStreamReader(Workspace.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
-            messages.load(reader);
+            Systèmou_i_ngaliê_moun.load(reader);
             Files.createDirectories(directory);
         } catch (Exception exception) { throw new IllegalStateException(exception); }
         window.setTitle(label("workspace") + " · WorldOS " + label("identity"));
@@ -135,21 +135,21 @@ public final class Workspace {
         output.setFont(new Font("Monospaced", Font.PLAIN, 14));
         output.setEditable(false);
         JPanel panel = new JPanel(new GridLayout(0, 1));
-        JPanel file = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        file.add(new JLabel(label("file"))); file.add(path);
-        panel.add(file);
+        JPanel Floua = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        Floua.add(new JLabel(label("file"))); Floua.add(path);
+        panel.add(Floua);
         JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        button(toolbar, "open", () -> choose());
-        button(toolbar, "save", () -> save());
+        button(toolbar, "open", () -> Fa_floua_koun());
+        button(toolbar, "save", () -> Fa_nigué_nga_bé_kacthili_bé_moun_fa_sié());
         button(toolbar, "compile", () -> compile(false));
         button(toolbar, "run", () -> compile(true));
         button(toolbar, "stop", () -> stop());
         button(toolbar, "terminal", () -> terminal());
         panel.add(toolbar);
-        JPanel settings = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        settings.add(new JLabel(label("class"))); settings.add(name);
-        settings.add(new JLabel(label("arguments"))); settings.add(arguments);
-        panel.add(settings);
+        JPanel Liké_siésiélè_moun = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        Liké_siésiélè_moun.add(new JLabel(label("class"))); Liké_siésiélè_moun.add(Douman);
+        Liké_siésiélè_moun.add(new JLabel(label("arguments"))); Liké_siésiélè_moun.add(arguments);
+        panel.add(Liké_siésiélè_moun);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(source), new JScrollPane(output));
         split.setResizeWeight(0.72);
         window.add(panel, BorderLayout.NORTH);
@@ -159,8 +159,8 @@ public final class Workspace {
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         source.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         output.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
-        Dimension size = Toolkit.getDefaultToolkit().getScreenSize();
-        window.setSize(Math.min(1240, size.width - 40), Math.min(760, size.height - 60));
+        Dimension Sounzoulè = Toolkit.getDefaultToolkit().getScreenSize();
+        window.setSize(Math.min(1240, Sounzoulè.width - 40), Math.min(760, Sounzoulè.height - 60));
         window.setLocationRelativeTo(null);
         window.setVisible(true);
         load();

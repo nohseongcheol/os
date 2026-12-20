@@ -78,7 +78,7 @@ rt_test_exit:
     outl %eax, %dx
     ret
 
-# يسترد_حالة 가능한 Java استثناء 대신 خطأ 번호를 직렬 단말로 알리고 중단한다.
+# يسترد_حالة 가능한 Java استثناء 대신 خطأ 번호를 قيمة_تسلسلية 단말로 알리고 중단한다.
 .globl rt_panic
 rt_panic:
     movl %eax, %ebp

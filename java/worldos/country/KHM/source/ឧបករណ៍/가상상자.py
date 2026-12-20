@@ -19,9 +19,9 @@ class 실행오류(RuntimeError):
 
 
 def 명령실행(អាគុយម៉ង់):
-    환경 = dict(os.environ, LC_ALL='C')
+    បរិស្ថាន = dict(os.environ, LC_ALL='C')
     ការវាស់វែង = subprocess.run([str(តំលៃ) for តំលៃ in អាគុយម៉ង់], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+                         env=បរិស្ថាន, timeout=180)
     មាតិកា_តំលៃ = ការវាស់វែង.stdout.decode('utf-8', 'replace')
     if ការវាស់វែង.returncode:
         raise 실행오류('ពាក្យ_បញ្ជា បរាជ័យ_តំលៃ: ' + ' '.join(str(តំលៃ) for តំលៃ in អាគុយម៉ង់) + '\n' + មាតិកា_តំលៃ[-10000:])

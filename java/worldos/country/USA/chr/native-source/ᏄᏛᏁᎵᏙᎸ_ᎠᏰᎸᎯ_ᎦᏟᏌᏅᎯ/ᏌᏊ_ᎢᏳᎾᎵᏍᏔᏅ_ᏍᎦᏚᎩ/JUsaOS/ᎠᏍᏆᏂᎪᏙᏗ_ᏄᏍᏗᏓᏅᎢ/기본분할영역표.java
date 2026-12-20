@@ -8,17 +8,17 @@ import java.util.List;
 /** DOS MBR의 네 ᎠᏓᏁᏟᏴᏍᏗᏍᎩ_ᏧᎬᏩᎶᏗᏯ 분할 영역을 읽는다. */
 public final class 기본분할영역표 {
     public static final class ᏓᏓᏓᎴᏛᎢ_ᏧᎬᏩᎶᏗᏯ {
-        private final int 종류;
+        private final int ᎢᏳᏍᏗ;
         private final long ᎭᏂᎩᏍᏓ_ᎤᏓᎯᏢᎢ;
         private final long 구역수;
 
-        ᏓᏓᏓᎴᏛᎢ_ᏧᎬᏩᎶᏗᏯ(int 종류, long ᎭᏂᎩᏍᏓ_ᎤᏓᎯᏢᎢ, long 구역수) {
-            this.종류 = 종류;
+        ᏓᏓᏓᎴᏛᎢ_ᏧᎬᏩᎶᏗᏯ(int ᎢᏳᏍᏗ, long ᎭᏂᎩᏍᏓ_ᎤᏓᎯᏢᎢ, long 구역수) {
+            this.ᎢᏳᏍᏗ = ᎢᏳᏍᏗ;
             this.ᎭᏂᎩᏍᏓ_ᎤᏓᎯᏢᎢ = ᎭᏂᎩᏍᏓ_ᎤᏓᎯᏢᎢ;
             this.구역수 = 구역수;
         }
 
-        public int 종류() { return 종류; }
+        public int ᎢᏳᏍᏗ() { return ᎢᏳᏍᏗ; }
         public long ᎭᏂᎩᏍᏓ_ᎤᏓᎯᏢᎢ() { return ᎭᏂᎩᏍᏓ_ᎤᏓᎯᏢᎢ; }
         public long 구역수() { return 구역수; }
     }
@@ -31,11 +31,11 @@ public final class 기본분할영역표 {
         List<ᏓᏓᏓᎴᏛᎢ_ᏧᎬᏩᎶᏗᏯ> 결과 = new ArrayList<ᏓᏓᏓᎴᏛᎢ_ᏧᎬᏩᎶᏗᏯ>();
         for (int ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ = 0; ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ < 4; ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ++) {
             int 위치 = 446 + ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ * 16;
-            int 종류 = 첫구역[위치 + 4] & 0xff;
+            int ᎢᏳᏍᏗ = 첫구역[위치 + 4] & 0xff;
             long ᎠᎢᏎᏍᏗ = 작은순서정수(첫구역, 위치 + 8);
             long ᎢᎩᏓ = 작은순서정수(첫구역, 위치 + 12);
-            if (종류 != 0 && ᎢᎩᏓ != 0) {
-                결과.add(new ᏓᏓᏓᎴᏛᎢ_ᏧᎬᏩᎶᏗᏯ(종류, ᎠᎢᏎᏍᏗ, ᎢᎩᏓ));
+            if (ᎢᏳᏍᏗ != 0 && ᎢᎩᏓ != 0) {
+                결과.add(new ᏓᏓᏓᎴᏛᎢ_ᏧᎬᏩᎶᏗᏯ(ᎢᏳᏍᏗ, ᎠᎢᏎᏍᏗ, ᎢᎩᏓ));
             }
         }
         return Collections.unmodifiableList(결과);

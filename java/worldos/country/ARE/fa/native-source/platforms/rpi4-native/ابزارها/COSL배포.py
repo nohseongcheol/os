@@ -26,7 +26,7 @@ def 점검():
             raise SystemExit('COSL 배포 توقف: 이전 GPL راه_دور_مقدار 구현이 منبع_درخت 트리에 남아 있습니다: ' + نام)
     سیم_دار_مقدار = (نمایش_دادن_جذر / 'شبکه_پشته/سیم_دار_شبکه.c').read_text()
     if 'BSD-2-Clause AND BSD-4-Clause' not in سیم_دار_مقدار or 'SPDX-License-Identifier: GPL' in سیم_دار_مقدار:
-        raise SystemExit('COSL 배포 توقف: BSD GENET 구현·고지 تأیید_صحت 필요')
+        raise SystemExit('COSL 배포 توقف: BSD GENET پیادهسازی·고지 تأیید_صحت 필요')
     for نام in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
         if not (مخزن_جذر / نام).is_file():
             raise SystemExit('COSL 배포 고지 없음: ' + نام)
@@ -35,7 +35,7 @@ def 점검():
         raise SystemExit('COSL 배포 توقف: 커널에 이전 GPL رمز_عبور_مقدار/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
     for نام in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
         if not re.search(r'\b' + نام + r'$', نماد_مقدار, re.M):
-            raise SystemExit('COSL 대체 구현 누락: ' + نام)
+            raise SystemExit('COSL 대체 پیادهسازی 누락: ' + نام)
     with tempfile.TemporaryDirectory(dir=str(نمایش_دادن_جذر / 'build')) as 임시:
         عکس_مقدار = Path(임시) / 'kernel.img'
         subprocess.check_call(['aarch64-linux-gnu-objcopy', '-O', 'binary', str(نمایش_دادن_جذر / 'build/kernel.elf'), str(عکس_مقدار)])

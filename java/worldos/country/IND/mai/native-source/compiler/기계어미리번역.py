@@ -22,8 +22,8 @@ class 기계어번역기:
             if 범용문자표기: कमांड.append('--ucn')
             for 지정 in 내보내기목록: कमांड.extend(['--export', 지정])
             कमांड.extend(str(पथ) for पथ in 자신.경로들)
-            결과 = subprocess.run(कमांड, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-            if 결과.returncode: raise 컴파일오류(결과.stderr.decode('utf-8', 'replace'))
+            नतीजा = subprocess.run(कमांड, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            if नतीजा.returncode: raise 컴파일오류(नतीजा.stderr.decode('utf-8', 'replace'))
             return 결과경로.read_text()
 
 def चलाबू():

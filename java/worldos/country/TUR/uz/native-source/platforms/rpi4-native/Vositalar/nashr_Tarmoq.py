@@ -24,7 +24,7 @@ def Yaratish_Tarmoq(ildiz_yo_l, 시언어번역기, Arxiv_vosita, tarkibiy_tuzil
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        bajarmoq_buyruq([Arxiv_vosita, 'rcs', 새라이브러리] + ko_chirish_joyi_Fayllar)
-        새라이브러리.replace(kutubxona)
+        Yangi_kutubxona=Path(임시경로)/'libnetwork.a'
+        bajarmoq_buyruq([Arxiv_vosita, 'rcs', Yangi_kutubxona] + ko_chirish_joyi_Fayllar)
+        Yangi_kutubxona.replace(kutubxona)
     return kutubxona

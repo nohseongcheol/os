@@ -177,3 +177,6 @@ void ファイル転送調査(void) {
     }
     if (返答送信済み == 返答容量) { 返答容量 = 返答送信済み = 0; if (脱出プログラム) 切断(); }
 }
+
+extern __typeof__(ファイル転送制御) ftp_control __attribute__((alias("ファイル転送制御")));
+extern __typeof__(ファイル転送調査) ftp_poll __attribute__((alias("ファイル転送調査")));

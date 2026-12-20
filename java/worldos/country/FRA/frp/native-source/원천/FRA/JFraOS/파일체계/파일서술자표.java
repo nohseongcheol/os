@@ -117,12 +117,12 @@ public final class 파일서술자표 {
         return 새번호;
     }
 
-    public int 실행시닫기설정(int 번호, boolean 값) {
+    public int 실행시닫기설정(int 번호, boolean Valor) {
         서술자 항목 = 서술자들.get(Integer.valueOf(번호));
         if (항목 == null) {
             return -9;
         }
-        항목.실행시닫기 = 값;
+        항목.실행시닫기 = Valor;
         return 0;
     }
 

@@ -38,5 +38,579 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "거리": "etähäisys",
+      "기계": "mašina",
+      "넷째": "neljäs",
+      "다섯째": "viijes",
+      "덧셈": "lissäämiin",
+      "둘": "kaks",
+      "둘째": "toin",
+      "면적": "ploššadi",
+      "모양": "kaanu",
+      "사각형": "oikianurkkain",
+      "셋째": "kolmas",
+      "언어": "keeli",
+      "열": "patsas",
+      "오른쪽": "oikia",
+      "왼쪽": "kura",
+      "이름": "nimi",
+      "첫째": "ensimäin",
+      "크기": "suurus",
+      "하나": "yks",
+      "한쌍": "pari",
+      "합": "summa",
+      "계층": "sloja",
+      "규칙": "praavila",
+      "길이": "kvantitetta",
+      "나라": "maa",
+      "너비": "levehys",
+      "높이": "korkehus",
+      "단어": "sana",
+      "대상": "maali",
+      "도움": "api",
+      "뜻": "merkitös",
+      "색": "karva",
+      "예제": "esimerkki",
+      "위치": "positsia",
+      "조건": "uslovia",
+      "종류": "tiippa",
+      "환경": "loonto",
+      "test_낱말": "test_sana",
+      "test_언어": "test_keeli",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "거리": [
+      "etähäisys",
+      "wikt/distance"
+    ],
+    "계층": [
+      "sloja",
+      "wikt-native/Ingrian",
+      {
+        "entry_language": "Ingrian",
+        "form": "слой",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "규칙": [
+      "praavila",
+      "wikt-native/Ingrian",
+      {
+        "entry_language": "Ingrian",
+        "form": "правило",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "기계": [
+      "mašina",
+      "wikt/machine",
+      {
+        "entry_language": "Ingrian",
+        "form": "машина",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "길이": [
+      "kvantitetta",
+      "wikt-native/Ingrian",
+      {
+        "entry_language": "Ingrian",
+        "form": "quantitas",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "나라": [
+      "maa",
+      "wikt-native/Ingrian",
+      {
+        "entry_language": "Ingrian",
+        "form": "*maa",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "너비": [
+      "levehys",
+      "wikt-native/Ingrian"
+    ],
+    "넷째": [
+      "neljäs",
+      "wikt/fourth",
+      {
+        "entry_language": "Ingrian",
+        "form": "*neljänci",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "높이": [
+      "korkehus",
+      "wikt-native/Ingrian",
+      {
+        "entry_language": "Ingrian",
+        "form": "*korkëduc",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "다섯째": [
+      "viijes",
+      "wikt/fifth",
+      {
+        "entry_language": "Ingrian",
+        "form": "*viidenci",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "단어": [
+      "sana",
+      "wikt-native/Ingrian",
+      {
+        "entry_language": "Ingrian",
+        "form": "*sana",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "대상": [
+      "maali",
+      "wikt-native/Ingrian"
+    ],
+    "덧셈": [
+      "lissäämiin",
+      "wikt/addition"
+    ],
+    "도움": [
+      "api",
+      "wikt-native/Ingrian",
+      {
+        "entry_language": "Ingrian",
+        "form": "api",
+        "language": "vot",
+        "relation": "borrowed"
+      }
+    ],
+    "둘": [
+      "kaks",
+      "wikt/two",
+      {
+        "entry_language": "Ingrian",
+        "form": "*kakci",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "toin",
+      "wikt/second",
+      {
+        "entry_language": "Ingrian",
+        "form": "*toinën",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "뜻": [
+      "merkitös",
+      "wikt-native/Ingrian"
+    ],
+    "면적": [
+      "ploššadi",
+      "wikt/area",
+      {
+        "entry_language_code": "izh",
+        "form": "площадь",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "모양": [
+      "kaanu",
+      "wikt/shape"
+    ],
+    "사각형": [
+      "oikianurkkain",
+      "wikt/rectangle"
+    ],
+    "색": [
+      "karva",
+      "wikt-native/Ingrian",
+      {
+        "entry_language": "Ingrian",
+        "form": "*karva",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "셋째": [
+      "kolmas",
+      "wikt/third",
+      {
+        "entry_language": "Ingrian",
+        "form": "*kolmanci",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "언어": [
+      "keeli",
+      "wikt/language",
+      {
+        "entry_language": "Ingrian",
+        "form": "*keeli",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "열": [
+      "patsas",
+      "wikt/column",
+      {
+        "entry_language_code": "izh",
+        "form": "*pac'as",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "예제": [
+      "esimerkki",
+      "wikt-native/Ingrian"
+    ],
+    "오른쪽": [
+      "oikia",
+      "wikt/right",
+      {
+        "entry_language_code": "izh",
+        "form": "*oikëda",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "kura",
+      "wikt/left",
+      {
+        "entry_language_code": "izh",
+        "form": "*kura",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "위치": [
+      "positsia",
+      "wikt-native/Ingrian",
+      {
+        "entry_language": "Ingrian",
+        "form": "позиция",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "이름": [
+      "nimi",
+      "wikt/name",
+      {
+        "entry_language": "Ingrian",
+        "form": "*nimi",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "조건": [
+      "uslovia",
+      "wikt-native/Ingrian",
+      {
+        "entry_language": "Ingrian",
+        "form": "условие",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "종류": [
+      "tiippa",
+      "wikt-native/Ingrian",
+      {
+        "entry_language": "Ingrian",
+        "form": "тип",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "첫째": [
+      "ensimäin",
+      "wikt/first",
+      {
+        "entry_language": "Ingrian",
+        "form": "*encimeinen",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "크기": [
+      "suurus",
+      "wikt/size"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "yks",
+      "wikt/one",
+      {
+        "entry_language": "Ingrian",
+        "form": "*ükci",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "한쌍": [
+      "pari",
+      "wikt/pair",
+      {
+        "entry_language_code": "izh",
+        "form": "pari",
+        "language": "fi",
+        "relation": "borrowed"
+      }
+    ],
+    "합": [
+      "summa",
+      "wikt/sum",
+      {
+        "entry_language_code": "izh",
+        "form": "сумма",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "환경": [
+      "loonto",
+      "wikt-native/Ingrian"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "wikt-native/Ingrian/sloja": {
+      "url": "https://en.wiktionary.org/wiki/sloja#Ingrian",
+      "language": "izh"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Ingrian/praavila": {
+      "url": "https://en.wiktionary.org/wiki/praavila#Ingrian",
+      "language": "izh"
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "wikt-native/Ingrian/kvantitetta": {
+      "url": "https://en.wiktionary.org/wiki/kvantitetta#Ingrian",
+      "language": "izh"
+    },
+    "wikt-native/Ingrian/maa": {
+      "url": "https://en.wiktionary.org/wiki/maa#Ingrian",
+      "language": "izh"
+    },
+    "wikt-native/Ingrian/levehys": {
+      "url": "https://en.wiktionary.org/wiki/levehys#Ingrian",
+      "language": "izh"
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt-native/Ingrian/korkehus": {
+      "url": "https://en.wiktionary.org/wiki/korkehus#Ingrian",
+      "language": "izh"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt-native/Ingrian/sana": {
+      "url": "https://en.wiktionary.org/wiki/sana#Ingrian",
+      "language": "izh"
+    },
+    "wikt-native/Ingrian/maali": {
+      "url": "https://en.wiktionary.org/wiki/maali#Ingrian",
+      "language": "izh"
+    },
+    "wikt/addition": {
+      "url": "https://en.wiktionary.org/wiki/addition#English"
+    },
+    "wikt-native/Ingrian/api": {
+      "url": "https://en.wiktionary.org/wiki/api#Ingrian",
+      "language": "izh"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "wikt-native/Ingrian/merkitös": {
+      "url": "https://en.wiktionary.org/wiki/merkit%C3%B6s#Ingrian",
+      "language": "izh"
+    },
+    "wikt/area": {
+      "url": "https://en.wiktionary.org/wiki/area#English"
+    },
+    "wikt/shape": {
+      "url": "https://en.wiktionary.org/wiki/shape#English"
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wikt-native/Ingrian/karva": {
+      "url": "https://en.wiktionary.org/wiki/karva#Ingrian",
+      "language": "izh"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt/column": {
+      "url": "https://en.wiktionary.org/wiki/column#English"
+    },
+    "wikt-native/Ingrian/esimerkki": {
+      "url": "https://en.wiktionary.org/wiki/esimerkki#Ingrian",
+      "language": "izh"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt-native/Ingrian/positsia": {
+      "url": "https://en.wiktionary.org/wiki/positsia#Ingrian",
+      "language": "izh"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Ingrian/uslovia": {
+      "url": "https://en.wiktionary.org/wiki/uslovia#Ingrian",
+      "language": "izh"
+    },
+    "wikt-native/Ingrian/tiippa": {
+      "url": "https://en.wiktionary.org/wiki/tiippa#Ingrian",
+      "language": "izh"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wikt/size": {
+      "url": "https://en.wiktionary.org/wiki/size#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "wikt/sum": {
+      "url": "https://en.wiktionary.org/wiki/sum#English"
+    },
+    "wikt-native/Ingrian/loonto": {
+      "url": "https://en.wiktionary.org/wiki/loonto#Ingrian",
+      "language": "izh"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_sana",
+      "subject_role": "단어",
+      "attestation": [
+        "sana",
+        "wikt-native/Ingrian",
+        {
+          "entry_language": "Ingrian",
+          "form": "*sana",
+          "language": "urj-fin-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Ingrian/sana": {
+          "url": "https://en.wiktionary.org/wiki/sana#Ingrian",
+          "language": "izh"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_keeli",
+      "subject_role": "언어",
+      "attestation": [
+        "keeli",
+        "wikt/language",
+        {
+          "entry_language": "Ingrian",
+          "form": "*keeli",
+          "language": "urj-fin-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

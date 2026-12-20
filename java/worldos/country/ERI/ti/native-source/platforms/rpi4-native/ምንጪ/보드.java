@@ -8,7 +8,7 @@ public final class 보드 {
     public static native void 원격대기(int ደረጃ_ዋጋ);
     public static native void 직렬쓰기(int ዋጋ);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int ሚሊሴኮንድ();
     public static native int 시피유권한();
     public static native int 화면준비();
     public static native int 화면너비();
@@ -24,7 +24,7 @@ public final class 보드 {
     public static native int 인수준비(int 개수);
     public static native int ተግብር_ተጠቃሚ_ፋይል();
     public static native int 리눅스파일실행();
-    public static native int ሓባሪ_ቁጽሪ_ባይት(int መሐበሪ, int 위치, int ዋጋ);
+    public static native int ሓባሪ_ቁጽሪ_ባይት(int መሐበሪ, int ኣቀማምጣ, int ዋጋ);
     public static native int 터미널(int ስጉምቲ);
     public static native int ቁጽጽር_ተጠቃሚ_መተግበሪ(int ስጉምቲ);
     public static native void 입출력전환(int ስጉምቲ);

@@ -446,7 +446,7 @@ static intptr_t स्वकीय_सिस्टम_कॉल(प्रयो�
 }
 #include "लिनक्स_सुसंगती.inc"
 static intptr_t सिस्टम_कॉल_आवाहन(प्रयोक्ता_फ्रेम *संचिका_प्रविष्टी) {
-    network_poll();
+    तपासा_संचारजाळे();
     return लिनक्स_द्विमानजोडणी ? लिनक्स_सिस्टम_कॉल(संचिका_प्रविष्टी) : स्वकीय_सिस्टम_कॉल(संचिका_प्रविष्टी);
 }
 static void परतकरा_गाभा(प्रयोक्ता_फ्रेम *संचिका_प्रविष्टी, int मोजमाप) {
@@ -581,3 +581,14 @@ uintptr_t बोर्ड_प्रयोक्ता_प्रमाणित(v
         if (प्रयोक्ता_प्रमाणित_ईएलएफ(अवैध_निष्पादनीयसंचिका[क्रमांक_अनुक्रमणिका].डेटा, अवैध_निष्पादनीयसंचिका[क्रमांक_अनुक्रमणिका].आकार) != प्रयोक्ता_निष्पादनीय_त्रुटी) return क्रमांक_अनुक्रमणिका + 1;
     return 0;
 }
+
+extern __typeof__(प्रयोक्ता_अपवाद) user_exception __attribute__((alias("प्रयोक्ता_अपवाद")));
+extern __typeof__(प्रयोक्ता_प्रमाणित_ईएलएफ) user_validate_elf __attribute__((alias("प्रयोक्ता_प्रमाणित_ईएलएफ")));
+extern __typeof__(प्रयोक्ता_सिस्टम_आरंभ) user_system_init __attribute__((alias("प्रयोक्ता_सिस्टम_आरंभ")));
+extern __typeof__(बोर्ड_प्रयोक्ता_प्रमाणित) board_user_validate __attribute__((alias("बोर्ड_प्रयोक्ता_प्रमाणित")));
+extern __typeof__(बोर्ड_प्रयोक्ता_रन) board_user_run __attribute__((alias("बोर्ड_प्रयोक्ता_रन")));
+extern __typeof__(बोर्ड_प्रयोक्ता_लिनक्स_संचिका) board_user_linux_file __attribute__((alias("बोर्ड_प्रयोक्ता_लिनक्स_संचिका")));
+extern __typeof__(बोर्ड_प्रयोक्ता_संचिका) board_user_file __attribute__((alias("बोर्ड_प्रयोक्ता_संचिका")));
+extern __typeof__(बोर्ड_वापरकर्ता_नियंत्रण) board_user_control __attribute__((alias("बोर्ड_वापरकर्ता_नियंत्रण")));
+extern __typeof__(बोर्ड_वितर्क_आरंभ) board_args_begin __attribute__((alias("बोर्ड_वितर्क_आरंभ")));
+extern __typeof__(बोर्ड_वितर्क_बाइट) board_args_byte __attribute__((alias("बोर्ड_वितर्क_बाइट")));

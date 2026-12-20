@@ -12,7 +12,7 @@ import javax.swing.*;
 
 /** WorldOS project-owned source. Standard Java API names are preserved. */
 public final class Workspace {
-    private final JFrame window = new JFrame();
+    private final JFrame Pencere = new JFrame();
     private final JTextArea Kaynak = new JTextArea();
     private final JTextArea output = new JTextArea();
     private final JTextField Yolçıq = new JTextField("Kaynak.java", 26);
@@ -110,9 +110,9 @@ public final class Workspace {
         catch (Exception exception) { Hata(exception); }
     }
 
-    private void choose() {
+    private void Bir_Dosye_Sayla() {
         JFileChooser chooser = new JFileChooser(cilbent.toFile());
-        if (chooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION) {
+        if (chooser.showOpenDialog(Pencere) == JFileChooser.APPROVE_OPTION) {
             Yolçıq.setText(chooser.getSelectedFile().getAbsolutePath());
             Yük();
         }
@@ -123,9 +123,9 @@ public final class Workspace {
             messages.load(reader);
             Files.createDirectories(cilbent);
         } catch (Exception exception) { throw new IllegalStateException(exception); }
-        window.setTitle(Etiket("workspace") + " · WorldOS " + Etiket("identity"));
-        window.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-        window.addWindowListener(new WindowAdapter() {
+        Pencere.setTitle(Etiket("workspace") + " · WorldOS " + Etiket("identity"));
+        Pencere.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        Pencere.addWindowListener(new WindowAdapter() {
             @Override public void windowClosed(WindowEvent event) {
                 Toqtat(); worker.shutdownNow(); System.exit(0);
             }
@@ -139,7 +139,7 @@ public final class Workspace {
         Dosya.add(new JLabel(Etiket("file"))); Dosya.add(Yolçıq);
         panel.add(Dosya);
         JPanel Alet_çubuğı = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        button(Alet_çubuğı, "open", () -> choose());
+        button(Alet_çubuğı, "open", () -> Bir_Dosye_Sayla());
         button(Alet_çubuğı, "save", () -> Saqla());
         button(Alet_çubuğı, "compile", () -> compile(false));
         button(Alet_çubuğı, "run", () -> compile(true));
@@ -152,17 +152,17 @@ public final class Workspace {
         panel.add(Tesbitler);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(Kaynak), new JScrollPane(output));
         split.setResizeWeight(0.72);
-        window.add(panel, BorderLayout.NORTH);
-        window.add(split, BorderLayout.CENTER);
+        Pencere.add(panel, BorderLayout.NORTH);
+        Pencere.add(split, BorderLayout.CENTER);
         panel.applyComponentOrientation(ComponentOrientation.getOrientation(Locale.forLanguageTag(Etiket("locale"))));
         split.applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         Kaynak.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         output.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         Dimension Boyut = Toolkit.getDefaultToolkit().getScreenSize();
-        window.setSize(Math.min(1240, Boyut.width - 40), Math.min(760, Boyut.height - 60));
-        window.setLocationRelativeTo(null);
-        window.setVisible(true);
+        Pencere.setSize(Math.min(1240, Boyut.width - 40), Math.min(760, Boyut.height - 60));
+        Pencere.setLocationRelativeTo(null);
+        Pencere.setVisible(true);
         Yük();
         split.setDividerLocation(0.72);
         append("OpenJDK " + System.getProperty("java.version") + " · " + System.getProperty("os.name") + "\n");

@@ -5,7 +5,7 @@ public final class 파일서술자관리 {
     static final int tí_a_lè_kà_tí_a_lè_kọ_ipe_àkíyèsí_sí = 2, Ṣẹ̀dá_ìgbéwọlé = 64, 독점생성 = 128, mú_kúrò_TOC = 512;
     static final int 이어쓰기 = 1024, 기다리지않기 = 2048, 실행시닫기 = 524288;
     static int[] ṣí_èkù = new int[서술자한도], 서술자설정 = new int[서술자한도];
-    static int[] 종류 = new int[서술자한도], àfojúsùn = new int[서술자한도];
+    static int[] ẹka = new int[서술자한도], àfojúsùn = new int[서술자한도];
     static int[] 파일위치 = new int[서술자한도], ṣí_Àwọn_ààtò = new int[서술자한도], 참조수 = new int[서술자한도];
     static int[] Alásopọ̀_èkù = new int[서술자한도], 수신대기밀리초 = new int[서술자한도];
     static int[] ọ̀nà_orúkọ = new int[64], ṣàgbélọ_détà = new int[1024];
@@ -24,7 +24,7 @@ public final class 파일서술자관리 {
     }
     static int Darapọ̀(int 서술자, int 기술, int 파일종류, int fáìlì_àfojúsùn, int Àwọn_ààtò) {
         ṣí_èkù[서술자] = 기술 + 1; 서술자설정[서술자] = (Àwọn_ààtò & 실행시닫기) != 0 ? 1 : 0;
-        종류[기술] = 파일종류; àfojúsùn[기술] = fáìlì_àfojúsùn; 참조수[기술] = 1;
+        ẹka[기술] = 파일종류; àfojúsùn[기술] = fáìlì_àfojúsùn; 참조수[기술] = 1;
         ṣí_Àwọn_ààtò[기술] = Àwọn_ààtò & (3 | 이어쓰기 | 기다리지않기); 파일위치[기술] = 0;
         Alásopọ̀_èkù[기술] = 0; 수신대기밀리초[기술] = 0;
         return 서술자;
@@ -42,9 +42,9 @@ public final class 파일서술자관리 {
         ṣí_èkù[서술자] = 0; 서술자설정[서술자] = 0;
         참조수[기술]--;
         if (참조수[기술] == 0) {
-            if (종류[기술] == 2) ibi_ìpamọ́_ìlànà_ètò_fáìlì.열림수[àfojúsùn[기술]]--;
-            if (종류[기술] == 3 && Alásopọ̀_èkù[기술] != 0) Alásopọ̀_kójọ.Ti(Alásopọ̀_èkù[기술]);
-            종류[기술] = 0;
+            if (ẹka[기술] == 2) ibi_ìpamọ́_ìlànà_ètò_fáìlì.열림수[àfojúsùn[기술]]--;
+            if (ẹka[기술] == 3 && Alásopọ̀_èkù[기술] != 0) Alásopọ̀_kójọ.Ti(Alásopọ̀_èkù[기술]);
+            ẹka[기술] = 0;
         }
         return 0;
     }
@@ -88,8 +88,8 @@ public final class 파일서술자관리 {
         if (gígùn_iye < 0) return -22;
         if (gígùn_iye == 0) return 0;
         if (!실행관리.ní_ṣókí(détà_àdírẹ́ẹ̀sì, gígùn_iye)) return -14;
-        if (종류[기술] == 3) return 자료전문받기(서술자, détà_àdírẹ́ẹ̀sì, gígùn_iye, 0, 0);
-        if (종류[기술] == 1) {
+        if (ẹka[기술] == 3) return 자료전문받기(서술자, détà_àdírẹ́ẹ̀sì, gígùn_iye, 0, 0);
+        if (ẹka[기술] == 1) {
             int 받은수 = 0;
             while (받은수 < gígùn_iye) {
                 int iye = 문자단말.직렬읽기();
@@ -119,8 +119,8 @@ public final class 파일서술자관리 {
         if (gígùn_iye < 0) return -22;
         if (gígùn_iye == 0) return 0;
         if (!실행관리.ní_ṣókí(détà_àdírẹ́ẹ̀sì, gígùn_iye)) return -14;
-        if (종류[기술] == 3) return -89; // 연결하지 않은 자료전문 종단점에는 èbúté_iye 주소가 필요하다.
-        if (종류[기술] == 1) {
+        if (ẹka[기술] == 3) return -89; // 연결하지 않은 자료전문 종단점에는 èbúté_iye 주소가 필요하다.
+        if (ẹka[기술] == 1) {
             if (gígùn_iye > 16384) gígùn_iye = 16384;
             for (int wá_atọ̀ka_àkóónú = 0; wá_atọ̀ka_àkóónú < gígùn_iye; wá_atọ̀ka_àkóónú++) {
                 int iye = ohun_èlò_iye.기억읽기(détà_àdírẹ́ẹ̀sì + wá_atọ̀ka_àkóónú);
@@ -142,7 +142,7 @@ public final class 파일서술자관리 {
     static int ṣàwárí_fáìlì(int 서술자, int Ìtayọ_iye, int 기준) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        if (종류[기술] != 2) return -29;
+        if (ẹka[기술] != 2) return -29;
         if (기준 < 0 || 기준 > 2) return -22;
         int Àgbétẹ́lẹ̀_iye = 기준 == 0 ? 0 : (기준 == 1 ? 파일위치[기술] : ibi_ìpamọ́_ìlànà_ètò_fáìlì.ìwọn_Àtòkọ[àfojúsùn[기술]]);
         if (Ìtayọ_iye > 0 && Àgbétẹ́lẹ̀_iye > 2147483647 - Ìtayọ_iye) return -75;
@@ -171,7 +171,7 @@ public final class 파일서술자관리 {
     static int ọ̀wọ̀_fáìlì_gígùn(int 서술자, int gígùn_iye) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        if (종류[기술] != 2 || (ṣí_Àwọn_ààtò[기술] & 3) == 0 || gígùn_iye < 0) return -22;
+        if (ẹka[기술] != 2 || (ṣí_Àwọn_ààtò[기술] & 3) == 0 || gígùn_iye < 0) return -22;
         if (gígùn_iye > ibi_ìpamọ́_ìlànà_ètò_fáìlì.최대크기) return -27;
         int Fáìlì = àfojúsùn[기술], àdírẹ́ẹ̀sì = ohun_èlò_iye.fáìlì_ibi_ìpamọ́() + Fáìlì * ibi_ìpamọ́_ìlànà_ètò_fáìlì.최대크기;
         for (int wá_atọ̀ka_àkóónú = ibi_ìpamọ́_ìlànà_ètò_fáìlì.ìwọn_Àtòkọ[Fáìlì]; wá_atọ̀ka_àkóónú < gígùn_iye; wá_atọ̀ka_àkóónú++) ohun_èlò_iye.kọ_ibi_ìpamọ́(àdírẹ́ẹ̀sì + wá_atọ̀ka_àkóónú, 0);
@@ -183,12 +183,12 @@ public final class 파일서술자관리 {
         if (기술 < 0) return -9;
         if (!실행관리.ní_ṣókí(àdírẹ́ẹ̀sì, 48)) return -14;
         for (int wá_atọ̀ka_àkóónú = 0; wá_atọ̀ka_àkóónú < 12; wá_atọ̀ka_àkóónú++) 실행관리.수쓰기(àdírẹ́ẹ̀sì + wá_atọ̀ka_àkóónú * 4, 0);
-        int Fáìlì = àfojúsùn[기술], Ìwọ̀n = 종류[기술] == 2 ? ibi_ìpamọ́_ìlànà_ètò_fáìlì.ìwọn_Àtòkọ[Fáìlì] : 0;
-        int 허가 = 종류[기술] == 2 ? ibi_ìpamọ́_ìlànà_ètò_fáìlì.허가들[Fáìlì] : 438;
+        int Fáìlì = àfojúsùn[기술], Ìwọ̀n = ẹka[기술] == 2 ? ibi_ìpamọ́_ìlànà_ètò_fáìlì.ìwọn_Àtòkọ[Fáìlì] : 0;
+        int 허가 = ẹka[기술] == 2 ? ibi_ìpamọ́_ìlànà_ètò_fáìlì.허가들[Fáìlì] : 438;
         실행관리.수쓰기(àdírẹ́ẹ̀sì, 1);
-        실행관리.수쓰기(àdírẹ́ẹ̀sì + 4, 종류[기술] == 2 ? Fáìlì + 1 : 100 + 기술);
-        실행관리.수쓰기(àdírẹ́ẹ̀sì + 8, (종류[기술] == 2 ? 32768 : (종류[기술] == 1 ? 8192 : 49152)) | 허가);
-        실행관리.수쓰기(àdírẹ́ẹ̀sì + 12, 종류[기술] == 2 && ibi_ìpamọ́_ìlànà_ètò_fáìlì.이름들[Fáìlì * 64] == 0 ? 0 : 1);
+        실행관리.수쓰기(àdírẹ́ẹ̀sì + 4, ẹka[기술] == 2 ? Fáìlì + 1 : 100 + 기술);
+        실행관리.수쓰기(àdírẹ́ẹ̀sì + 8, (ẹka[기술] == 2 ? 32768 : (ẹka[기술] == 1 ? 8192 : 49152)) | 허가);
+        실행관리.수쓰기(àdírẹ́ẹ̀sì + 12, ẹka[기술] == 2 && ibi_ìpamọ́_ìlànà_ètò_fáìlì.이름들[Fáìlì * 64] == 0 ? 0 : 1);
         실행관리.수쓰기(àdírẹ́ẹ̀sì + 28, Ìwọ̀n); 실행관리.수쓰기(àdírẹ́ẹ̀sì + 32, 512);
         실행관리.수쓰기(àdírẹ́ẹ̀sì + 36, (Ìwọ̀n + 511) / 512);
         return 0;
@@ -217,7 +217,7 @@ public final class 파일서술자관리 {
     static int 종단점기술(int 서술자) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        return 종류[기술] == 3 ? 기술 : -88;
+        return ẹka[기술] == 3 ? 기술 : -88;
     }
     static int àdírẹ́ẹ̀sì_32(int àdírẹ́ẹ̀sì) {
         return ohun_èlò_iye.기억읽기(àdírẹ́ẹ̀sì) << 24 | ohun_èlò_iye.기억읽기(àdírẹ́ẹ̀sì + 1) << 16

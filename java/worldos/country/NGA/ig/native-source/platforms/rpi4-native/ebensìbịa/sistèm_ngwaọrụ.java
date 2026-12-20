@@ -87,27 +87,27 @@ public final class sistèm_ngwaọrụ {
         for(int 자리=1;자리<개수();자리++) {
             if(같음(자리,"-c")){횟수=ọbula_valuu(++자리,100);if(횟수<1){ọdịdà_valuu("ping: -c 1..100");return;}}
             else if(같음(자리,"-W")){제한=ọbula_valuu(++자리,10);if(제한<1){ọdịdà_valuu("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(ebenlereanya<0)ebenlereanya=자리;else{ọdịdà_valuu("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(ebenlereanya<0)ebenlereanya=자리;else{ọdịdà_valuu("사용법: ping [-c 횟수] [-W sekọnd] IPv4");return;}
         }
         if(ebenlereanya<0 || !주소읽기(ebenlereanya)){ọdịdà_valuu("ping: an IPv4 address is required (DNS is not configured)");return;}
         int àdreèsì=àdreèsì_valuu, 보낸수=0, 받은수=0, 누적=0, 최솟값=100000, 최댓값=0;
         단말.Chekwaa_ozi("PING ");dee_àdreèsì(àdreèsì);단말.Chekwaa_ozi(" 32 ICMP bytes\n");
-        boolean 계속=true;
-        for(int ùsòrò_valuu=1;ùsòrò_valuu<=횟수 && 계속;ùsòrò_valuu++) {
+        boolean Gàá_n_íhú=true;
+        for(int ùsòrò_valuu=1;ùsòrò_valuu<=횟수 && Gàá_n_íhú;ùsòrò_valuu++) {
             int 처리값=보드.응답보내기(àdreèsì,ùsòrò_valuu);
             if(처리값<0){mmejọ(처리값);break;}보낸수++;
             int Bido=보드.밀리초();
-            while(보드.응답읽기(0)==-11 && 보드.밀리초()-Bido<제한)if(!기다림(1)){계속=false;break;}
-            if(!계속)break;
+            while(보드.응답읽기(0)==-11 && 보드.밀리초()-Bido<제한)if(!기다림(1)){Gàá_n_íhú=false;break;}
+            if(!Gàá_n_íhú)break;
             if(보드.응답읽기(0)==0){
                 int 시간=보드.응답읽기(1);받은수++;누적+=시간;if(시간<최솟값)최솟값=시간;if(시간>최댓값)최댓값=시간;
                 단말.Chekwaa_ozi("32 bytes from ");dee_àdreèsì(àdreèsì);단말.Chekwaa_ozi(" seq=");단말.수(ùsòrò_valuu);단말.Chekwaa_ozi(" ttl=");단말.수(보드.응답읽기(2));단말.Chekwaa_ozi(" time=");단말.수(시간);단말.Chekwaa_ozi(" ms\n");
             }else{단말.Chekwaa_ozi("Request timeout seq=");단말.수(ùsòrò_valuu);단말.문자(10);}
-            if(ùsòrò_valuu<횟수)계속=기다림(200);
+            if(ùsòrò_valuu<횟수)Gàá_n_íhú=기다림(200);
         }
         단말.수(보낸수);단말.Chekwaa_ozi(" transmitted, ");단말.수(받은수);단말.Chekwaa_ozi(" received, ");단말.수(보낸수==0?100:(보낸수-받은수)*100/보낸수);단말.Chekwaa_ozi("% packet loss\n");
         if(받은수>0){단말.Chekwaa_ozi("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/받은수);단말.문자('/');단말.수(최댓값);단말.Chekwaa_ozi(" ms\n");}
-        명령해석기.결과=계속?(받은수==0?1:0):130;
+        명령해석기.결과=Gàá_n_íhú?(받은수==0?1:0):130;
     }
     static void gòsi_Mmèmmè() { 단말.Chekwaa_ozi("up ");단말.수(보드.밀리초()/1000);단말.Chekwaa_ozi(" seconds\n"); }
     static void gòsi_memọrị() {
@@ -153,7 +153,7 @@ public final class sistèm_ngwaọrụ {
     }
     static void gòsi_ènyèmaka() {
         단말.Chekwaa_ozi("--- Network / system commands ---\n");
-        for(int indèks=0;indèks<12;indèks++){단말.Chekwaa_ozi(표준말(indèks));단말.Chekwaa_ozi(" / ");단말.Chekwaa_ozi(관리명령.Mkpụrụokwu_SMS(indèks));단말.Chekwaa_ozi(" : ");단말.Chekwaa_ozi(관리명령.설명(indèks));단말.문자(10);}
+        for(int indèks=0;indèks<12;indèks++){단말.Chekwaa_ozi(표준말(indèks));단말.Chekwaa_ozi(" / ");단말.Chekwaa_ozi(관리명령.Mkpụrụokwu_SMS(indèks));단말.Chekwaa_ozi(" : ");단말.Chekwaa_ozi(관리명령.Nkówá(indèks));단말.문자(10);}
         단말.Chekwaa_ozi("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.Chekwaa_ozi("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.Chekwaa_ozi("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

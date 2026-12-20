@@ -14,13 +14,13 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.폴더 = Path(self.임시.name)
 
-    def 컴파일(self, 원문, 추가=None, 성공=True, 대상='linux', 내보냄=None):
+    def 컴파일(self, 원문, 추가=None, 성공=True, maali='linux', 내보냄=None):
         경로들 = []
-        for 이름, 내용 in dict({'시험': 원문}, **(추가 or {})).items():
-            경로 = self.폴더 / (이름 + '.java')
+        for nimi, 내용 in dict({'시험': 원문}, **(추가 or {})).items():
+            경로 = self.폴더 / (nimi + '.java')
             경로.write_text(내용, encoding='utf-8')
             경로들.append(str(경로))
-        명령 = [sys.executable, str(컴파일러), '--target', 대상, '--entry', '시험.시작', '-o', str(self.폴더 / 'native')]
+        명령 = [sys.executable, str(컴파일러), '--target', maali, '--entry', '시험.시작', '-o', str(self.폴더 / 'native')]
         if 내보냄 is not None: 명령 += ['--export', 내보냄]
         결과 = subprocess.run(명령 + 경로들,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
@@ -52,14 +52,14 @@ class 네이티브시험(unittest.TestCase):
                     + (가 << 나) + (가 >> 나) + (가 >>> 나);
             }
             public static int 시작() {
-                int 합 = 7;
+                int summa = 7;
                 int 값 = 12345;
                 for (int 번호 = -65; 번호 <= 65; 번호++) {
                     값 = 값 * 1664525 + 1013904223;
-                    합 = 합 * 31 + 섞기(값, 번호);
-                    합 += (byte)값 + (short)값 + (char)값;
+                    summa = summa * 31 + 섞기(값, 번호);
+                    summa += (byte)값 + (short)값 + (char)값;
                 }
-                return (합 & 0x7fffffff) % 251;
+                return (summa & 0x7fffffff) % 251;
             }
         }''')
 
@@ -67,17 +67,17 @@ class 네이티브시험(unittest.TestCase):
         self.자바대조('''public class 시험 {
             static int[] 값 = {0, 1, -1, 7, -7, 2147483647, -2147483648};
             public static int 시작() {
-                int 합 = 13;
+                int summa = 13;
                 for (int 가 = 0; 가 < 값.length; 가++)
                     for (int 나 = 1; 나 < 값.length; 나++)
-                        합 = 합 * 31 + 값[가] / 값[나] + 값[가] % 값[나];
-                return (합 & 0x7fffffff) % 251;
+                        summa = summa * 31 + 값[가] / 값[나] + 값[가] % 값[나];
+                return (summa & 0x7fffffff) % 251;
             }
         }''')
 
     def test_배열과참조(self):
         self.자바대조('''public class 시험 {
-            static int[] 만들기(int 크기) { return new int[크기]; }
+            static int[] 만들기(int suurus) { return new int[suurus]; }
             public static int 시작() {
                 int[] 가 = 만들기(8); int[] 나 = 가; int[] 빈것 = new int[0];
                 if (가 != 나 || 가 == null || 빈것.length != 0 || 가[7] != 0) return 99;
@@ -131,9 +131,9 @@ class 네이티브시험(unittest.TestCase):
 
     def test_wide지역변수(self):
         선언 = '\n'.join('int 값{} = {};'.format(번호, 번호) for 번호 in range(270))
-        덧셈 = '+'.join('값{}'.format(번호) for 번호 in range(270))
+        lissäämiin = '+'.join('값{}'.format(번호) for 번호 in range(270))
         self.자바대조('public class 시험 { public static int 시작() {' + 선언 +
-                    '값269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    '값269 += 300; return (' + lissäämiin + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -180,7 +180,7 @@ class 네이티브시험(unittest.TestCase):
 
     def test_사용자ELF와ABI분리(self):
         self.컴파일('public class 시험 { public static int 시작() { return 사용자.실행권한(); } }',
-                    {'사용자': 'public class 사용자 { public static native int 실행권한(); }'}, 대상='user')
+                    {'사용자': 'public class 사용자 { public static native int 실행권한(); }'}, maali='user')
         자료 = (self.폴더 / 'native').read_bytes()
         self.assertEqual(자료[:5], b'\x7fELF\x01')
         import struct
@@ -188,11 +188,11 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.폴더 / 'native')]))
         # 사용자 ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.컴파일('public class 시험 { public static int 시작() { return 장치.포트읽기(1); } }',
-                    {'장치': 'public class 장치 { public static native int 포트읽기(int 값); }'}, 성공=False, 대상='user')
+                    {'장치': 'public class 장치 { public static native int 포트읽기(int 값); }'}, 성공=False, maali='user')
 
     def test_내보내기검증(self):
         원문 = 'public class 시험 { public static int 시작() { return 0; } static int 호출(int 값) { return 값; } }'
-        self.컴파일(원문, 대상='kernel', 내보냄='kernel_dispatch=시험.호출')
+        self.컴파일(원문, maali='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.폴더 / 'native')]))
         self.컴파일(원문, 성공=False, 내보냄='bad;name=시험.호출')
         self.컴파일(원문, 성공=False, 내보냄='missing=시험.없음')

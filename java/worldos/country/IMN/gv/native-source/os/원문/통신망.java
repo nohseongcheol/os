@@ -30,7 +30,7 @@ public final class 통신망 {
         for (int 번호 = 0; 번호 < 64; 번호++) if (망장치구동기.받기(입력틀) == 0) break;
     }
     static int 번호(int 손잡이) { return 손잡이 >= 3 && 손잡이 < 7 && 접속번호들[손잡이 - 3] != 0 ? 손잡이 - 3 : -1; }
-    static int 열기(int 접속번호) {
+    static int Foashley(int 접속번호) {
         if (망장치구동기.입출력기준주소 == 0) return -19;
         if (접속번호 < 0 || 접속번호 > 65535) return -22;
         if (접속번호 != 0) for (int 번호 = 0; 번호 < 4; 번호++) if (접속번호들[번호] == 접속번호) return -98;
@@ -49,7 +49,7 @@ public final class 통신망 {
         }
         return -24;
     }
-    static int 닫기(int 손잡이) {
+    static int Dooiney(int 손잡이) {
         int 칸 = 번호(손잡이);
         if (칸 < 0) return -9;
         접속번호들[칸] = 0; 받은길이[칸] = -1;
@@ -149,7 +149,7 @@ public final class 통신망 {
         }
         return -110;
     }
-    static int 보내기(int 손잡이, int 주소, int 접속번호, int[] 자료, int 길이) {
+    static int 보내기(int 손잡이, int 주소, int 접속번호, int[] nheeghyn, int 길이) {
         int 칸 = 번호(손잡이);
         if (칸 < 0) return -9;
         if (망장치구동기.입출력기준주소 == 0) return -19;
@@ -164,13 +164,13 @@ public final class 통신망 {
         넣기16(출력틀, 24, ~합(출력틀, 14, 20, 0));
         넣기16(출력틀, 34, 접속번호들[칸]); 넣기16(출력틀, 36, 접속번호);
         넣기16(출력틀, 38, 길이 + 8); 넣기16(출력틀, 40, 0);
-        for (int 번호 = 0; 번호 < 길이; 번호++) 출력틀[42 + 번호] = 자료[번호] & 255;
+        for (int 번호 = 0; 번호 < 길이; 번호++) 출력틀[42 + 번호] = nheeghyn[번호] & 255;
         int 검사합 = (~합(출력틀, 34, 길이 + 8, 가상머리합(내주소, 주소, 길이 + 8))) & 65535;
         넣기16(출력틀, 40, 검사합 == 0 ? 65535 : 검사합);
         결과 = 망장치구동기.보내기(출력틀, 길이 + 42);
         return 결과 < 0 ? 결과 : 길이;
     }
-    static int 받기(int 손잡이, int[] 자료, int 용량, int 제한) {
+    static int 받기(int 손잡이, int[] nheeghyn, int 용량, int 제한) {
         int 칸 = 번호(손잡이);
         if (칸 < 0) return -9;
         int Roie = 장치.밀리초();
@@ -180,7 +180,7 @@ public final class 통신망 {
             if (길이 >= 0) {
                 받은길이[칸] = -1;
                 if (길이 > 용량) return -90;
-                for (int 번호 = 0; 번호 < 길이; 번호++) 자료[번호] = 받은자료[칸 * 1024 + 번호];
+                for (int 번호 = 0; 번호 < 길이; 번호++) nheeghyn[번호] = 받은자료[칸 * 1024 + 번호];
                 return 길이;
             }
             if (제한 == 0) return -11;

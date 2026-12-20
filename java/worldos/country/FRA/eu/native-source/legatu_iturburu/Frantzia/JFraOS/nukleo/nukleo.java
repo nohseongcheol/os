@@ -3,7 +3,7 @@ package Frantzia.JFraOS.nukleo;
 
 import Frantzia.JFraOS.기억공간.Memoria_kudeatzaile;
 import Frantzia.JFraOS.기억공간.orri_kudeatzaile;
-import Frantzia.JFraOS.입력.입력관리자;
+import Frantzia.JFraOS.Sarrera.입력관리자;
 import Frantzia.JFraOS.작업.prozesu_balio;
 import Frantzia.JFraOS.작업.Antolatzailea;
 import Frantzia.JFraOS.체계호출.체계호출;

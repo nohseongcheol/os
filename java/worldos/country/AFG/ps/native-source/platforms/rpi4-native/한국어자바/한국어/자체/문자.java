@@ -1,6 +1,6 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package 한국어.자체;
-/** 문자(文字), کوډييزونه_ارزښت(符號): UTF-8 바이트와 UTF-16 문자열의 변환. لیوی_کول_ارزښت/조합 입력기는 별개다. */
+/** 문자(文字), کوډييزونه_ارزښت(符號): UTF-8 바이트와 UTF-16 문자열의 اړول. لیوی_کول_ارزښت/조합 입력기는 별개다. */
 public final class 문자 {
     public static int 바이트수(byte[] اومتوک) { return اومتوک.length; }
     private 문자() {}
@@ -29,11 +29,11 @@ public final class 문자 {
             else if (문자값 < 65536) { 임시[쓴수++] = (byte)(224 | 문자값 >> 12); 임시[쓴수++] = (byte)(128 | 문자값 >> 6 & 63); 임시[쓴수++] = (byte)(128 | 문자값 & 63); }
             else { 임시[쓴수++] = (byte)(240 | 문자값 >> 18); 임시[쓴수++] = (byte)(128 | 문자값 >> 12 & 63); 임시[쓴수++] = (byte)(128 | 문자값 >> 6 & 63); 임시[쓴수++] = (byte)(128 | 문자값 & 63); }
         }
-        byte[] 결과 = new byte[쓴수]; System.arraycopy(임시, 0, 결과, 0, 쓴수); return 결과;
+        byte[] نتيجه = new byte[쓴수]; System.arraycopy(임시, 0, نتيجه, 0, 쓴수); return نتيجه;
     }
     /** 잘못된 UTF-8은 잘못된인수예외으로 거부한다. */
     public static String کوډ_پرانېستل_اومتوک(byte[] بايټ_ارزښت) {
-        StringBuilder 결과 = new StringBuilder();
+        StringBuilder نتيجه = new StringBuilder();
         for (int کړۍ_لړیال = 0; کړۍ_لړیال < بايټ_ارزښت.length;) {
             int 문자값 = بايټ_ارزښت[کړۍ_لړیال++] & 255, 수 = 문자값 < 128 ? 0 : 문자값 >= 194 && 문자값 < 224 ? 1 : 문자값 >= 224 && 문자값 < 240 ? 2 : 문자값 >= 240 && 문자값 <= 244 ? 3 : -1;
             if (수 < 0 || بايټ_ارزښت.length - کړۍ_لړیال < 수) throw new 잘못된인수예외("잘못된 UTF-8");
@@ -41,9 +41,9 @@ public final class 문자 {
             if (수 > 0) 문자값 &= (1 << (6 - 수)) - 1;
             for (int 안쪽자리 = 0; 안쪽자리 < 수; 안쪽자리++) { int 뒤 = بايټ_ارزښت[کړۍ_لړیال++] & 255; if ((뒤 & 192) != 128) throw new 잘못된인수예외("잘못된 UTF-8"); 문자값 = 문자값 << 6 | 뒤 & 63; }
             if (문자값 < 최소 || 문자값 > 0x10ffff || 문자값 >= 0xd800 && 문자값 <= 0xdfff) throw new 잘못된인수예외("잘못된 UTF-8");
-            if (문자값 < 65536) 결과.append((char)문자값);
-            else { 문자값 -= 65536; 결과.append((char)(0xd800 | 문자값 >> 10)); 결과.append((char)(0xdc00 | 문자값 & 1023)); }
+            if (문자값 < 65536) نتيجه.append((char)문자값);
+            else { 문자값 -= 65536; نتيجه.append((char)(0xd800 | 문자값 >> 10)); نتيجه.append((char)(0xdc00 | 문자값 & 1023)); }
         }
-        return 결과.toString();
+        return نتيجه.toString();
     }
 }

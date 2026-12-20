@@ -33,9 +33,9 @@ static int 듣는곳=-1,상대=-1,인증됨,셸시작됨,명령형,끝상태=-1,
 static uintptr_t 접속시각,재접속시각,닫는시각;
 static unsigned char 입력줄[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
-static void 진단(const char *말,unsigned 값) {
+static void 진단(const char *말,unsigned Nirx) {
     while(*말)보드글자쓰기(*말++);
-    char 숫자[12];unsigned 수=0;do{숫자[수++]='0'+값%10;값/=10;}while(값);
+    char 숫자[12];unsigned 수=0;do{숫자[수++]='0'+Nirx%10;Nirx/=10;}while(Nirx);
     while(수)보드글자쓰기(숫자[--수]);보드글자쓰기(10);
 }
 static assh_status_t 기억마련(void *자료,void **주소,size_t Mezinahî,enum assh_alloc_type_e 종류) {
@@ -48,9 +48,9 @@ static assh_status_t 난수준비(struct assh_context_s *자료,const struct ass
     (void)자료;(void)씨앗;unsigned char 시험[32];int 결과=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
     return 결과?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *자료,uint8_t *결과,size_t 길이,uint_fast8_t 종류) {
-    (void)자료;(void)종류;if(길이>65536)return ASSH_ERR_CRYPTO;
-    return 원격난수(결과,길이)?ASSH_ERR_CRYPTO:ASSH_OK;
+static assh_status_t 난수받기(struct assh_context_s *자료,uint8_t *결과,size_t dirêjahî,uint_fast8_t 종류) {
+    (void)자료;(void)종류;if(dirêjahî>65536)return ASSH_ERR_CRYPTO;
+    return 원격난수(결과,dirêjahî)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *자료){(void)자료;}
 static const struct assh_prng_s 난수기={난수준비,난수받기,난수끝};
@@ -108,14 +108,14 @@ uintptr_t 보드원격제어(uintptr_t 종류,uintptr_t Çalakî) {
 }
 void 원격준비(void){시작오류=셸준비();원격화면제어(1);}
 static int 같은말(const struct assh_cbuffer_s *자료,const char *말) {
-    size_t 길이=strlen(말);return 자료->size==길이&&!memcmp(자료->data,말,길이);
+    size_t dirêjahî=strlen(말);return 자료->size==dirêjahî&&!memcmp(자료->data,말,dirêjahî);
 }
 static int 터미널요청(const struct assh_cbuffer_s *자료) {
     if(자료->size<24)return 0;
-    const unsigned char *자료위치=자료->data;unsigned 길이=assh_load_u32(자료위치);
-    if(길이>128||자료->size<길이+24)return 0;
-    unsigned 모드=assh_load_u32(자료위치+4+길이+16);
-    return 모드<=2048&&자료->size==길이+24+모드;
+    const unsigned char *자료위치=자료->data;unsigned dirêjahî=assh_load_u32(자료위치);
+    if(dirêjahî>128||자료->size<dirêjahî+24)return 0;
+    unsigned Mod=assh_load_u32(자료위치+4+dirêjahî+16);
+    return Mod<=2048&&자료->size==dirêjahî+24+Mod;
 }
 static void 요청처리(struct assh_event_request_s *사건) {
     if(!인증됨||사건->ch!=통로||!통로)return;
@@ -128,29 +128,29 @@ static void 요청처리(struct assh_event_request_s *사건) {
         return;
     }
     if(셸시작됨||!셸대기중)return;
-    const unsigned char *Ferman=0;unsigned 길이=0;
+    const unsigned char *Ferman=0;unsigned dirêjahî=0;
     if(같은말(&사건->type,"exec")) {
         if(사건->rq_data.size<4)return;
-        길이=assh_load_u32(사건->rq_data.data);
-        if(!길이||길이>2048||사건->rq_data.size!=길이+4)return;
+        dirêjahî=assh_load_u32(사건->rq_data.data);
+        if(!dirêjahî||dirêjahî>2048||사건->rq_data.size!=dirêjahî+4)return;
         Ferman=사건->rq_data.data+4;
-        for(unsigned 순번=0;순번<길이;순번++)if(!Ferman[순번])return;
+        for(unsigned 순번=0;순번<dirêjahî;순번++)if(!Ferman[순번])return;
         명령형=1;
     }else if(!같은말(&사건->type,"shell")||사건->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<길이+2)return;
+    if(sizeof(입력줄)-입력수<dirêjahî+2)return;
     const unsigned char 지움=21,끝=13;
-    원격입력넣기(&지움,1);if(길이)원격입력넣기(Ferman,길이);원격입력넣기(&끝,1);
+    원격입력넣기(&지움,1);if(dirêjahî)원격입력넣기(Ferman,dirêjahî);원격입력넣기(&끝,1);
     셸시작됨=1;사건->reply=ASSH_CONNECTION_REPLY_SUCCESS;
     if(!명령형){const char *안내="\r\njkoros SSH: shared native console; Ctrl-D disconnects.\r\n";while(*안내)원격출력(*안내++);}
 }
 void 원격살피기(void) {
     원격화면살피기();
     if(듣는곳<0)return;
-    uintptr_t 지금=보드밀리초();
-    if(상대<0){if(지금<재접속시각)return;상대=망연결받기(듣는곳);if(상대<0)return;
-        접속시각=지금;assh_status_t Çewtî=assh_session_create(문맥,&접속);
+    uintptr_t Niha=보드밀리초();
+    if(상대<0){if(Niha<재접속시각)return;상대=망연결받기(듣는곳);if(상대<0)return;
+        접속시각=Niha;assh_status_t Çewtî=assh_session_create(문맥,&접속);
         if(Çewtî){접속=0;진단("SSH session error ",Çewtî);연결닫기();return;}}
-    if((!인증됨&&지금-접속시각>30000)||닫을예정==2||(닫을예정&&지금>=닫는시각)){연결닫기();return;}
+    if((!인증됨&&Niha-접속시각>30000)||닫을예정==2||(닫을예정&&Niha>=닫는시각)){연결닫기();return;}
     if(통로&&셸시작됨&&!닫을예정) {
         if(출력수){size_t 수=sizeof(출력줄)-출력앞;if(수>출력수)수=출력수;if(수>2048)수=2048;
             assh_status_t Çewtî=assh_channel_data(통로,출력줄+출력앞,&수);
@@ -159,12 +159,12 @@ void 원격살피기(void) {
         }
         if(끝상태>=0&&!출력수){unsigned char 상태[4];assh_store_u32(상태,(uint32_t)끝상태);
             if(assh_request(접속,통로,"exit-status",11,상태,4,0)||assh_channel_eof(통로)||assh_channel_close(통로)) {연결닫기();return;}
-            닫을예정=1;닫는시각=지금+3000;
+            닫을예정=1;닫는시각=Niha+3000;
         }
     }
     for(unsigned 차례=0;차례<16;차례++) {
         struct assh_event_s 사건;
-        if(!assh_event_get(접속,&사건,지금/1000)){연결닫기();return;}
+        if(!assh_event_get(접속,&사건,Niha/1000)){연결닫기();return;}
         assh_status_t Çewtî=ASSH_OK;int 쉬기=0,끊기=0;
         switch(사건.id) {
         case ASSH_EVENT_READ: {
@@ -211,7 +211,7 @@ void 원격살피기(void) {
         }
         case ASSH_EVENT_CHANNEL_EOF: break; /* stdin EOF does not close stdout. */
         case ASSH_EVENT_CHANNEL_CLOSE:
-        case ASSH_EVENT_CHANNEL_ABORT: 통로=0;셸시작됨=0;닫을예정=1;닫는시각=지금+1000;break;
+        case ASSH_EVENT_CHANNEL_ABORT: 통로=0;셸시작됨=0;닫을예정=1;닫는시각=Niha+1000;break;
         case ASSH_EVENT_SESSION_ERROR: 인증됨=셸시작됨=0;진단("SSH error ",사건.session.error.code);끊기=1;break;
         case ASSH_EVENT_DISCONNECT: 끊기=1;break;
         default: break;

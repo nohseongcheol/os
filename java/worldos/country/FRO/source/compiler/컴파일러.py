@@ -16,24 +16,24 @@ class 컴파일오류(Exception):
 
 
 class 자료읽기:
-    def __init__(자신, 자료):
-        자신.자료 = 자료
-        자신.위치 = 0
+    def __init__(자신, dáta):
+        자신.dáta = dáta
+        자신.støða = 0
 
-    def 읽기(자신, 길이):
-        if 길이 < 0 or 자신.위치 + 길이 > len(자신.자료):
-            raise 컴파일오류('잘린 클래스 또는 Stýriboð 자료')
-        결과 = 자신.자료[자신.위치:자신.위치 + 길이]
-        자신.위치 += 길이
-        return 결과
+    def 읽기(자신, longd):
+        if longd < 0 or 자신.støða + longd > len(자신.dáta):
+            raise 컴파일오류('잘린 클래스 또는 Stýriboð dáta')
+        úrslit = 자신.dáta[자신.støða:자신.støða + longd]
+        자신.støða += longd
+        return úrslit
 
-    def 수(자신, 형식):
+    def tal(자신, 형식):
         return struct.unpack('>' + 형식, 자신.읽기(struct.calcsize('>' + 형식)))[0]
 
 
-def 수정유티에프해독(자료):
+def 수정유티에프해독(dáta):
     # CONSTANT_Utf8은 NUL 및 UTF-16 대리쌍을 사용하는 modified UTF-8이다.
-    문자열 = 자료.replace(b'\xc0\x80', b'\x00').decode('utf-8', 'surrogatepass')
+    문자열 = dáta.replace(b'\xc0\x80', b'\x00').decode('utf-8', 'surrogatepass')
     return 문자열.encode('utf-16-le', 'surrogatepass').decode('utf-16-le', 'surrogatepass')
 
 
@@ -41,36 +41,36 @@ class 클래스:
     def __init__(자신, 경로):
         자신.경로 = 경로
         읽개 = 자료읽기(경로.read_bytes())
-        if 읽개.수('I') != 0xcafebabe:
+        if 읽개.tal('I') != 0xcafebabe:
             raise 컴파일오류('Java 클래스 표식이 아님')
         읽개.읽기(4)
-        개수 = 읽개.수('H')
+        개수 = 읽개.tal('H')
         자신.상수 = [None] * 개수
         번호 = 1
         while 번호 < 개수:
-            종류 = 읽개.수('B')
+            종류 = 읽개.tal('B')
             if 종류 == 1:
-                값 = 수정유티에프해독(읽개.읽기(읽개.수('H')))
+                Virði = 수정유티에프해독(읽개.읽기(읽개.tal('H')))
             elif 종류 == 3:
-                값 = 읽개.수('i')
+                Virði = 읽개.tal('i')
             elif 종류 == 4:
-                값 = 읽개.읽기(4)
+                Virði = 읽개.읽기(4)
             elif 종류 in (5, 6):
-                값 = 읽개.읽기(8)
+                Virði = 읽개.읽기(8)
             elif 종류 in (7, 8, 16):
-                값 = 읽개.수('H')
+                Virði = 읽개.tal('H')
             elif 종류 in (9, 10, 11, 12, 18):
-                값 = (읽개.수('H'), 읽개.수('H'))
+                Virði = (읽개.tal('H'), 읽개.tal('H'))
             elif 종류 == 15:
-                값 = (읽개.수('B'), 읽개.수('H'))
+                Virði = (읽개.tal('B'), 읽개.tal('H'))
             else:
                 raise 컴파일오류('지원하지 않는 상수 종류: {}'.format(종류))
-            자신.상수[번호] = (종류, 값)
+            자신.상수[번호] = (종류, Virði)
             번호 += 2 if 종류 in (5, 6) else 1
-        자신.접근 = 읽개.수('H')
-        자신.Navn = 자신.클래스명(읽개.수('H'))
-        부모 = 읽개.수('H')
-        if 자신.클래스명(부모) != 'java/lang/Object' or 읽개.수('H') != 0:
+        자신.접근 = 읽개.tal('H')
+        자신.Navn = 자신.클래스명(읽개.tal('H'))
+        부모 = 읽개.tal('H')
+        if 자신.클래스명(부모) != 'java/lang/Object' or 읽개.tal('H') != 0:
             raise 컴파일오류(자신.Navn + ': 상속 및 인터페이스는 아직 지원하지 않음')
         자신.필드 = 자신.멤버읽기(읽개)
         자신.함수 = 자신.멤버읽기(읽개)
@@ -90,34 +90,34 @@ class 클래스:
         return 자신.클래스명(소유), 자신.문자(Navn), 자신.문자(형식)
 
     def 속성읽기(자신, 읽개):
-        결과 = {}
-        for _ in range(읽개.수('H')):
-            Navn = 자신.문자(읽개.수('H'))
-            결과[Navn] = 읽개.읽기(읽개.수('I'))
-        return 결과
+        úrslit = {}
+        for _ in range(읽개.tal('H')):
+            Navn = 자신.문자(읽개.tal('H'))
+            úrslit[Navn] = 읽개.읽기(읽개.tal('I'))
+        return úrslit
 
     def 멤버읽기(자신, 읽개):
-        결과 = []
-        for _ in range(읽개.수('H')):
-            접근 = 읽개.수('H')
-            Navn = 자신.문자(읽개.수('H'))
-            형식 = 자신.문자(읽개.수('H'))
-            결과.append((접근, Navn, 형식, 자신.속성읽기(읽개)))
-        return 결과
+        úrslit = []
+        for _ in range(읽개.tal('H')):
+            접근 = 읽개.tal('H')
+            Navn = 자신.문자(읽개.tal('H'))
+            형식 = 자신.문자(읽개.tal('H'))
+            úrslit.append((접근, Navn, 형식, 자신.속성읽기(읽개)))
+        return úrslit
 
 
 def 형식읽기(문자열):
-    결과 = []
-    위치 = 0
-    while 위치 < len(문자열):
+    úrslit = []
+    støða = 0
+    while støða < len(문자열):
         for 형식 in ('Ljava/lang/String;', '[I', 'I', 'Z', 'B', 'C', 'S', 'V'):
-            if 문자열.startswith(형식, 위치):
-                결과.append(형식)
-                위치 += len(형식)
+            if 문자열.startswith(형식, støða):
+                úrslit.append(형식)
+                støða += len(형식)
                 break
         else:
             raise 컴파일오류('지원하지 않는 자료형: ' + 문자열)
-    return 결과
+    return úrslit
 
 
 def 함수형식(서술):
@@ -143,7 +143,7 @@ def 실행(인수=None):
     해석기.add_argument('--bundle-runtime', help='실행 파일과 함께 제공할 같은 CPU/OS용 JDK/JRE 디렉터리')
     해석기.add_argument('--cc', default='cc', help='OpenJDK 실행기/소스 빌드의 C 컴파일러')
     해석기.add_argument('--cxx', help='openjdk-build의 C++ 컴파일러')
-    해석기.add_argument('--jobs', type=int, default=2, help='openjdk-build의 빌드 작업 수')
+    해석기.add_argument('--jobs', type=int, default=2, help='openjdk-build의 빌드 작업 tal')
     해석기.add_argument('--openjdk-target', help='공식 OpenJDK 교차 빌드 대상 (예: aarch64-linux-gnu)')
     해석기.add_argument('--sysroot', help='교차 빌드 대상의 libc/헤더/라이브러리 루트')
     해석기.add_argument('--configure-arg', action='append', default=[], help='공식 configure에 전달할 옵션; --configure-arg=--옵션 형식')

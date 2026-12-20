@@ -15,8 +15,8 @@ def iniciar():
     kit_de_desenvolvimento = Path(__file__).resolve().parent
     saída = argumento_MATRIZ.output.resolve()
     saída.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix='jkoros-sdk-', dir=str(saída.parent)) as 작업경로:
-        arquivo_de_destino, executável = Path(작업경로) / 'program.o', Path(작업경로) / 'program.elf'
+    with tempfile.TemporaryDirectory(prefix='jkoros-sdk-', dir=str(saída.parent)) as caminhoDeTrabalho:
+        arquivo_de_destino, executável = Path(caminhoDeTrabalho) / 'program.o', Path(caminhoDeTrabalho) / 'program.elf'
         TI_C_Idioma = argumento_MATRIZ.source.suffix == '.c'
         compilador_ferramenta = os.environ.get('ARM64_CC', 'clang') if TI_C_Idioma else os.environ.get('ARM64_CXX', 'clang++')
         Idioma = ['-std=c11'] if TI_C_Idioma else ['-std=c++11', '-fno-exceptions', '-fno-rtti']

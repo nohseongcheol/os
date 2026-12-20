@@ -13,8 +13,8 @@ static intptr_t 리눅스체계호출(사용자실행틀 *파일항목) {
     case 82: 변환값.저장기값[8] = 12; break;  /* fsync */
     case 56:                              /* openat */
     case 35: {                            /* unlinkat, ordinary files */
-        char 경로[65]; int 반환값 = 경로복사(파일항목->저장기값[1], 경로); if (반환값) return 반환값;
-        if ((int)파일항목->저장기값[0] != -100 && 경로[0] != '/') return -95;
+        char Abrid[65]; int 반환값 = 경로복사(파일항목->저장기값[1], Abrid); if (반환값) return 반환값;
+        if ((int)파일항목->저장기값[0] != -100 && Abrid[0] != '/') return -95;
         if (수치 == 35 && 파일항목->저장기값[2]) return -95;
         if (수치 == 56 && (파일항목->저장기값[2] & ~(0x7fful | 0x80000ul))) return -95;
         변환값.저장기값[8] = 수치 == 56 ? 3 : 11;
@@ -32,11 +32,11 @@ static intptr_t 리눅스체계호출(사용자실행틀 *파일항목) {
     case 113: {                           /* clock_gettime, MONOTONIC only */
         if (파일항목->저장기값[0] != 1) return -22;
         if (!사용자범위(파일항목->저장기값[1], 16, 1)) return -14;
-        uint64_t 밀리초 = 보드밀리초(), 값[2] = {밀리초 / 1000, (밀리초 % 1000) * 1000000};
-        memcpy((void *)파일항목->저장기값[1], 값, sizeof(값)); return 0;
+        uint64_t n_tmilisint = 보드밀리초(), Azal[2] = {n_tmilisint / 1000, (n_tmilisint % 1000) * 1000000};
+        memcpy((void *)파일항목->저장기값[1], Azal, sizeof(Azal)); return 0;
     }
     case 172:                             /* getpid */
-    case 178: return 소유자 + 1;            /* gettid: one native thread */
+    case 178: return Bab_is + 1;            /* gettid: one native thread */
     default: return -38;                   /* ENOSYS; never use native numbers */
     }
     return 자체체계호출(&변환값);

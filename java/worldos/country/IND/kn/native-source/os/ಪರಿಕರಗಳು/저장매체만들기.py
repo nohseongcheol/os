@@ -14,5 +14,5 @@ def ರಚಿಸು_ನಮೂದು(ಮಾರ್ಗ):
 if __name__ == '__main__':
     ಪಾರ್ಸರ್_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     ಪಾರ್ಸರ್_48ee4b1b.add_argument('ಮಾರ್ಗ')
-    인수 = ಪಾರ್ಸರ್_48ee4b1b.parse_args()
-    ರಚಿಸು_ನಮೂದು(인수.ಮಾರ್ಗ)
+    ಆರ್ಗ್ಯುಮೆಂಟುಗಳು = ಪಾರ್ಸರ್_48ee4b1b.parse_args()
+    ರಚಿಸು_ನಮೂದು(ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.ಮಾರ್ಗ)

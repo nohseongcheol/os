@@ -1,12 +1,12 @@
-#include "호출.h"
+#include "çağrıYap.h"
 extern void _start(void);
 int Start_kullanıcı_program(int alan_değer) {
     switch (alan_değer) {
     case 0: *(volatile unsigned *)0x80000 = 1; break; // çekirdek_değer Yazma
     case 1: *(volatile unsigned *)(uintptr_t)_start = 0; break; // RX text Yazma
     case 2: { // NX stack yürütmek_komut
-        volatile unsigned 명령어 = 0xd65f03c0; // ret
-        ((void (*)(void))(uintptr_t)&명령어)(); break;
+        volatile unsigned komutDeğeri = 0xd65f03c0; // ret
+        ((void (*)(void))(uintptr_t)&komutDeğeri)(); break;
     }
     case 3: return *(volatile unsigned *)0x02eff000; // stack guard
     case 4: __asm__ volatile("msr sctlr_el1, xzr"); break;

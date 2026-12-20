@@ -37,9 +37,9 @@ int strncasecmp(const char *가,const char *MPERC_operandus,size_t hossz_ÉRTÉK
 int strcasecmp(const char *가,const char *MPERC_operandus){return strncasecmp(가,MPERC_operandus,(size_t)-1);}
 char *strtok_r(char *szó_SMS,const char *elválasztó_karakter_ÉRTÉK,char **Tovább_cikk){if(!szó_SMS)szó_SMS=*Tovább_cikk;while(*szó_SMS&&strchr(elválasztó_karakter_ÉRTÉK,*szó_SMS))szó_SMS++;if(!*szó_SMS){*Tovább_cikk=szó_SMS;return 0;}char *처음=szó_SMS;while(*szó_SMS&&!strchr(elválasztó_karakter_ÉRTÉK,*szó_SMS))szó_SMS++;if(*szó_SMS)*szó_SMS++=0;*Tovább_cikk=szó_SMS;return 처음;}
 unsigned long strtoul(const char *szó_SMS, char **끝, int ALAP_ÉRTÉK) {
-    const char *FORRÁS=szó_SMS;unsigned long ÉRTÉK=0;int 음수=0,túlfolyás_ÉRTÉK=0;
+    const char *FORRÁS=szó_SMS;unsigned long ÉRTÉK=0;int Negatív=0,túlfolyás_ÉRTÉK=0;
     while(*szó_SMS==' '||(*szó_SMS>=9&&*szó_SMS<=13))szó_SMS++;
-    if(*szó_SMS=='-'||*szó_SMS=='+')음수=*szó_SMS++=='-';
+    if(*szó_SMS=='-'||*szó_SMS=='+')Negatív=*szó_SMS++=='-';
     if((ALAP_ÉRTÉK==0||ALAP_ÉRTÉK==16)&&szó_SMS[0]=='0'&&(szó_SMS[1]=='x'||szó_SMS[1]=='X')&&
        ((szó_SMS[2]>='0'&&szó_SMS[2]<='9')||(szó_SMS[2]>='a'&&szó_SMS[2]<='f')||(szó_SMS[2]>='A'&&szó_SMS[2]<='F'))) {ALAP_ÉRTÉK=16;szó_SMS+=2;}
     if(!ALAP_ÉRTÉK)ALAP_ÉRTÉK=*szó_SMS=='0'?8:10;
@@ -53,7 +53,7 @@ unsigned long strtoul(const char *szó_SMS, char **끝, int ALAP_ÉRTÉK) {
         if(!túlfolyás_ÉRTÉK)ÉRTÉK=ÉRTÉK*(unsigned)ALAP_ÉRTÉK+szám;
     }
     if(끝)*끝=(char*)(szó_SMS==처음?FORRÁS:szó_SMS);
-    return túlfolyás_ÉRTÉK?~0ul:음수?0ul-ÉRTÉK:ÉRTÉK;
+    return túlfolyás_ÉRTÉK?~0ul:Negatív?0ul-ÉRTÉK:ÉRTÉK;
 }
 
 /* RNG200: BCM2711 peripheral map, health errors cause fail-closed.
@@ -77,8 +77,8 @@ int távoli_véletlenszerű(unsigned char *cél_ÉRTÉK,unsigned hossz_ÉRTÉK){
     if(beültet_Állapot==2){while(hossz_ÉRTÉK){unsigned char Tovább_cikk[32],bevitel_ÉRTÉK[33];memcpy(bevitel_ÉRTÉK,모의씨앗,32);bevitel_ÉRTÉK[32]=0;távoli_összegzés(bevitel_ÉRTÉK,33,Tovább_cikk);
         bevitel_ÉRTÉK[32]=1;távoli_összegzés(bevitel_ÉRTÉK,33,모의씨앗);memset(bevitel_ÉRTÉK,0,33);
         unsigned szám=hossz_ÉRTÉK<32?hossz_ÉRTÉK:32;memcpy(cél_ÉRTÉK,Tovább_cikk,szám);memset(Tovább_cikk,0,32);cél_ÉRTÉK+=szám;hossz_ÉRTÉK-=szám;}return 0;}
-    uintptr_t 제한=보드밀리초()+1000;
-    while(hossz_ÉRTÉK){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>제한)return -1;
+    uintptr_t Korlát=보드밀리초()+1000;
+    while(hossz_ÉRTÉK){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>Korlát)return -1;
         if(!(난수저장기(0x24)&255))continue;uint32_t ÉRTÉK=난수저장기(0x20);
         for(unsigned 순번=0;순번<4&&hossz_ÉRTÉK;순번++,hossz_ÉRTÉK--){*cél_ÉRTÉK++=ÉRTÉK&255;ÉRTÉK>>=8;}}
     return 0;

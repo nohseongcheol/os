@@ -28,8 +28,8 @@ def Выканаць():
             def напісаць_Налады(дадзеныя):
                 Налады_файл.write_text(json.dumps(дадзеныя, ensure_ascii=False) + '\n')
                 Налады_файл.chmod(0o600)
-            def праверыць_Налады(абалонка, 화면):
-                напісаць_Налады({'user': 'user', 'ssh_password': абалонка, 'vnc_password': 화면})
+            def праверыць_Налады(абалонка, экран):
+                напісаць_Налады({'user': 'user', 'ssh_password': абалонка, 'vnc_password': экран})
                 원본 = Налады_файл.read_bytes()
                 Падрыхтаваць(시험터)
                 assert Налады_файл.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def Выканаць():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (Налады_шлях / 'Профіль.h').stat().st_mode & 0o777 == 0o600
-            for абалонка, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for абалонка, экран in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                праверыць_Налады(абалонка, 화면)
+                праверыць_Налады(абалонка, экран)
             справаздача_значэнне['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for змяніць_значэнне, увядзенне_значэнне in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -58,15 +58,15 @@ def Выканаць():
             번역기 = os.environ.get('ARM64_CC', 'clang')
             злучальнік = os.environ.get('ARM64_LD', 'aarch64-linux-gnu-ld')
             Архіў_інструмент = os.environ.get('ARM64_AR', 'aarch64-linux-gnu-ar')
-            def выканаць_каманда(인수, журнал_запіс):
-                subprocess.run(list(map(str, 인수)), cwd=str(기준), stdout=журнал_запіс,
+            def выканаць_каманда(Аргументы, журнал_запіс):
+                subprocess.run(list(map(str, Аргументы)), cwd=str(기준), stdout=журнал_запіс,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for Назва, абалонка, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for Назва, абалонка, экран in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + Назва, flush=True)
-                праверыць_Налады(абалонка, 화면)
-                결과 = Выхад / Назва
-                결과.mkdir(exist_ok=True)
-                with (결과 / 'build.log').open('wb') as журнал_запіс:
+                праверыць_Налады(абалонка, экран)
+                рэзультат = Выхад / Назва
+                рэзультат.mkdir(exist_ok=True)
+                with (рэзультат / 'build.log').open('wb') as журнал_запіс:
                     목적들 = []
                     for 원본 in sorted((기준 / 'аддалены_значэнне').glob('*.c')):
                         прызначэнне_значэнне_a0fbc067 = 시험터 / (원본.stem + '.o')
@@ -82,10 +82,10 @@ def Выканаць():
                          [аддалены_пакет if ШЛЯХ == 'remote/libremote.a' else 기준 / 'build' / ШЛЯХ for ШЛЯХ in бібліятэка] + ['--end-group'], журнал_запіс)
                     выканаць_каманда([os.environ.get('ARM64_OBJCOPY', 'aarch64-linux-gnu-objcopy'), '-O', 'binary',
                          시험터 / 'kernel.elf', 시험터 / 'kernel8.img'], журнал_запіс)
-                with (결과 / 'remote-test.log').open('wb') as журнал_запіс:
+                with (рэзультат / 'remote-test.log').open('wb') as журнал_запіс:
                     выканаць_каманда(['python3', 기준 / 'Інструменты/원격접속시험.py', '--kernel', 시험터 / 'kernel8.img',
-                         '--access', Налады_файл, '--output', 결과], журнал_запіс)
-                праверыць_5fb2b747 = json.loads((결과 / 'report.json').read_text())
+                         '--access', Налады_файл, '--output', рэзультат], журнал_запіс)
+                праверыць_5fb2b747 = json.loads((рэзультат / 'report.json').read_text())
                 assert праверыць_5fb2b747['passed']
                 справаздача_значэнне['checks'].append(Назва + ': actual OpenSSH authentication/exec and VNC authentication/framebuffer/input passed; wrong passwords rejected')
         справаздача_значэнне['passed'] = True

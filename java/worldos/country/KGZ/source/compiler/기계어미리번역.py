@@ -22,8 +22,8 @@ class 기계어번역기:
             if 범용문자표기: Команда.append('--ucn')
             for 지정 in 내보내기목록: Команда.extend(['--export', 지정])
             Команда.extend(str(ЖОЛ) for ЖОЛ in 자신.жол_Тизме)
-            결과 = subprocess.run(Команда, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-            if 결과.returncode: raise 컴파일오류(결과.stderr.decode('utf-8', 'replace'))
+            натыйжа = subprocess.run(Команда, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            if натыйжа.returncode: raise 컴파일오류(натыйжа.stderr.decode('utf-8', 'replace'))
             return 결과경로.read_text()
 
 def Жүргүзүү():

@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -47,7 +47,7 @@ public class 통합시험 {
                     소켓.getOutputStream().write(본문);
                 } catch (IOException juumre) { throw new UncheckedIOException(juumre); }
             });
-            ƴeewtaade(통신.가져오기(URI.create("http://127.0.0.1:" + sarworde_njaru.getLocalPort()), Duration.ofSeconds(30)).body().equals(binndi), "HTTP_TCP");
+            ƴeewtaade(jokkondiral.가져오기(URI.create("http://127.0.0.1:" + sarworde_njaru.getLocalPort()), Duration.ofSeconds(30)).body().equals(binndi), "HTTP_TCP");
             응답.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         ƴeewtaade(new ProcessBuilder("/bin/echo", "Yuɓɓo_golle_njaru").start().waitFor() == 0, "PROCESS");
@@ -58,7 +58,7 @@ public class 통합시험 {
                 ƴeewtaade(fontere_njaru.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea 글상자 = new JTextArea(binndi);
                 글상자.setFont(fontere_njaru);
-                JFrame falanteere = 화면.falanteere("그래픽 검증", 글상자, 800, 240);
+                JFrame falanteere = peewnoowo.falanteere("그래픽 검증", 글상자, 800, 240);
                 BufferedImage natal_njaru_c143fe9e = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = natal_njaru_c143fe9e.createGraphics();
                 falanteere.paint(붓); 붓.dispose();

@@ -34,7 +34,7 @@ def түзүү_колдонуучу_АРАЛЫК(기준경로, 저장소경로, 
         класс_жол = Path(작업경로)
         аткаруу_буйрук(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', класс_жол, '-sourcepath', класс_жол, '-d', класс_жол] +
-            [자료위치 for 자료위치 in sorted((저장소경로 / 'os/колдонуучу/자바').glob('*.java')) if 자료위치.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [자료위치 for 자료위치 in sorted((저장소경로 / 'os/колдонуучу/Java').glob('*.java')) if 자료위치.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         аткаруу_буйрук(['sh', 저장소경로 / 'compiler/미리번역.sh', '--entry', 'курал_киргизме_жазуу.Жүргүзүү',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(класс_жол.glob('*.class')))
     압축해제경로 = 기준경로 / 'vendor/uzlib'

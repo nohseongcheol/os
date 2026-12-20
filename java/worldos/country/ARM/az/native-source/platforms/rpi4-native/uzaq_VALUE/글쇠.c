@@ -2,7 +2,7 @@
 #include <string.h>
 #include "두벌식표.h"
 static unsigned nəzarət_VALUE,SHIFT_düyməsi,한글;
-typedef struct {unsigned 첫,가운데,끝;} 조합상태;
+typedef struct {unsigned 첫,orta,끝;} 조합상태;
 static 조합상태 조합,LOG_yaz[16];
 static unsigned LOG_COUNT;
 void 원격글쇠확정(void){memset(&조합,0,sizeof(조합));LOG_COUNT=0;}
@@ -17,8 +17,8 @@ static void 글넣기(unsigned VALUE){
 static int FIND_daxiletmə(const unsigned *daxiletmə_Siyahı,unsigned 수,unsigned VALUE){for(unsigned 순번=0;순번<수;순번++)if(daxiletmə_Siyahı[순번]==VALUE)return 순번;return -1;}
 static unsigned 겹찾기(const unsigned LOOKUP_cədvəl[][3],unsigned 수,unsigned 가,unsigned 나){for(unsigned 순번=0;순번<수;순번++)if(LOOKUP_cədvəl[순번][0]==가&&LOOKUP_cədvəl[순번][1]==나)return LOOKUP_cədvəl[순번][2];return 0;}
 static unsigned 조합글(void){
-    if(조합.첫&&조합.가운데)return 0xac00+(FIND_daxiletmə(첫소리목록,19,조합.첫)*21+FIND_daxiletmə(가운뎃소리목록,21,조합.가운데))*28+(조합.끝?FIND_daxiletmə(끝소리목록,28,조합.끝):0);
-    return 조합.첫?조합.첫:조합.가운데;
+    if(조합.첫&&조합.orta)return 0xac00+(FIND_daxiletmə(첫소리목록,19,조합.첫)*21+FIND_daxiletmə(가운뎃소리목록,21,조합.orta))*28+(조합.끝?FIND_daxiletmə(끝소리목록,28,조합.끝):0);
+    return 조합.첫?조합.첫:조합.orta;
 }
 static int 한글넣기(unsigned 글쇠){
     unsigned 자모=0;for(unsigned 순번=0;순번<sizeof(Açar_Düzüm)/sizeof(Açar_Düzüm[0]);순번++)if(Açar_Düzüm[순번][0]==글쇠)자모=Açar_Düzüm[순번][1];
@@ -26,16 +26,16 @@ static int 한글넣기(unsigned 글쇠){
     unsigned 이전=조합글(),확정=0;조합상태 전=조합;
     if(LOG_COUNT<16)LOG_yaz[LOG_COUNT++]=전;
     if(FIND_daxiletmə(첫소리목록,19,자모)>=0){
-        if(조합.첫&&조합.가운데&&!조합.끝&&FIND_daxiletmə(끝소리목록,28,자모)>=0)조합.끝=자모;
+        if(조합.첫&&조합.orta&&!조합.끝&&FIND_daxiletmə(끝소리목록,28,자모)>=0)조합.끝=자모;
         else{unsigned yardımçı_qrafik_VALUE=겹찾기(겹끝소리,11,조합.끝,자모);if(조합.끝&&yardımçı_qrafik_VALUE)조합.끝=yardımçı_qrafik_VALUE;
             else{확정=이전;원격글쇠확정();조합.첫=자모;LOG_COUNT=1;memset(LOG_yaz,0,sizeof(조합상태));}}
     }else if(조합.끝){
-        unsigned 왼쪽=0,RIGHT=조합.끝;for(unsigned 순번=0;순번<11;순번++)if(겹끝소리[순번][2]==조합.끝){왼쪽=겹끝소리[순번][0];RIGHT=겹끝소리[순번][1];break;}
-        조합.끝=왼쪽;확정=조합글();원격글쇠확정();조합.첫=RIGHT;조합.가운데=자모;LOG_COUNT=2;
+        unsigned sol=0,RIGHT=조합.끝;for(unsigned 순번=0;순번<11;순번++)if(겹끝소리[순번][2]==조합.끝){sol=겹끝소리[순번][0];RIGHT=겹끝소리[순번][1];break;}
+        조합.끝=sol;확정=조합글();원격글쇠확정();조합.첫=RIGHT;조합.orta=자모;LOG_COUNT=2;
         memset(LOG_yaz,0,2*sizeof(조합상태));LOG_yaz[1].첫=RIGHT;
-    }else if(조합.가운데){unsigned yardımçı_qrafik_VALUE=겹찾기(겹가운뎃소리,7,조합.가운데,자모);
-        if(yardımçı_qrafik_VALUE)조합.가운데=yardımçı_qrafik_VALUE;else{확정=이전;원격글쇠확정();조합.가운데=자모;LOG_COUNT=1;memset(LOG_yaz,0,sizeof(조합상태));}
-    }else 조합.가운데=자모;
+    }else if(조합.orta){unsigned yardımçı_qrafik_VALUE=겹찾기(겹가운뎃소리,7,조합.orta,자모);
+        if(yardımçı_qrafik_VALUE)조합.orta=yardımçı_qrafik_VALUE;else{확정=이전;원격글쇠확정();조합.orta=자모;LOG_COUNT=1;memset(LOG_yaz,0,sizeof(조합상태));}
+    }else 조합.orta=자모;
     if(이전)글넣기(127);if(확정)글넣기(확정);unsigned NOW_VALUE=조합글();if(NOW_VALUE)글넣기(NOW_VALUE);return 1;
 }
 void 원격글쇠(unsigned simvol,int bas_VALUE){

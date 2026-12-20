@@ -16,8 +16,18 @@ static volatile uint32_t skrzynka_pocztowa_dane[64] __attribute__((aligned(16)))
 static unsigned 화면준비됨;
 static uint32_t 팔기억킬로바이트;
 
-void *memset(void *dane_stanowisko, int kod_znaku, size_t towar_ILE_LICZB) { unsigned char *Dalej_przesunąć = dane_stanowisko; while (towar_ILE_LICZB--) *Dalej_przesunąć++ = kod_znaku; return dane_stanowisko; }
-void *memcpy(void *cel_dane, const void *ciąg_dane, size_t towar_ILE_LICZB) { unsigned char *첫째값 = cel_dane; const unsigned char *SEKUNDA_WARTOŚĆ = ciąg_dane; while (towar_ILE_LICZB--) *첫째값++ = *SEKUNDA_WARTOŚĆ++; return cel_dane; }
+void *wypełnijBajtyPamięci(void *adresDocelowy, int wartośćWypełnienia, size_t liczbaBajtów) {
+    for (size_t indeksBajtu = 0; indeksBajtu < liczbaBajtów; ++indeksBajtu) {
+        ((unsigned char *)adresDocelowy)[indeksBajtu] = (unsigned char)wartośćWypełnienia;
+    }
+    return adresDocelowy;
+}
+void *kopiujBajtyPamięci(void *adresDocelowy, const void *adresŹródłowy, size_t liczbaBajtów) {
+    for (size_t indeksBajtu = 0; indeksBajtu < liczbaBajtów; ++indeksBajtu) {
+        ((unsigned char *)adresDocelowy)[indeksBajtu] = ((const unsigned char *)adresŹródłowy)[indeksBajtu];
+    }
+    return adresDocelowy;
+}
 
 static int skrzynka_pocztowa(void) {
     uint32_t żądanie = (uint32_t)(uintptr_t)skrzynka_pocztowa_dane | 8;
@@ -66,7 +76,7 @@ maszyna_Word 보드원시글자읽기(void) {
     return WARTOŚĆ & 255;
 }
 maszyna_Word 보드글자읽기(void) {
-    network_poll();
+    통신망살피기();
     static unsigned 꾸러미안쪽,사용량; static unsigned char pakiet_dane[6];
     if(Terminal_oczekujący())return (uint32_t)-4096;
     if(Strumienie){int32_t kod_znaku=자바셸입력();if(kod_znaku!=-3)return (uint32_t)kod_znaku;}
@@ -88,8 +98,8 @@ maszyna_Word Tablica_Stop(maszyna_Word Stan_WARTOŚĆ) {
     직렬글출력("\r\nHALTED "); 직렬열여섯진출력(Stan_WARTOŚĆ); 직렬글출력("\r\n");
     for (;;) __asm__ volatile("wfe");
 }
-void 커널중단(const char *까닭) __attribute__((noreturn));
-void 커널중단(const char *까닭) { 직렬글출력("\r\nPANIC: "); 직렬글출력(까닭); Tablica_Stop(1); __builtin_unreachable(); }
+void 커널중단(const char *przyczyna) __attribute__((noreturn));
+void 커널중단(const char *przyczyna) { 직렬글출력("\r\nPANIC: "); 직렬글출력(przyczyna); Tablica_Stop(1); __builtin_unreachable(); }
 void Tablica_wyjątek(maszyna_Word wyjątek_Stan, maszyna_Word polecenie_stanowisko, maszyna_Word nieważny_ADRES) {
     직렬글출력("\r\nEXCEPTION ESR="); 직렬열여섯진출력(wyjątek_Stan);
     직렬글출력(" PC="); 직렬열여섯진출력(polecenie_stanowisko); 직렬글출력(" FAR="); 직렬열여섯진출력(nieważny_ADRES);
@@ -118,11 +128,11 @@ void 보드준비(void) {
     skrzynka_pocztowa_dane[0] = 36; skrzynka_pocztowa_dane[1] = 0; skrzynka_pocztowa_dane[2] = 0x38002; skrzynka_pocztowa_dane[3] = 12;
     skrzynka_pocztowa_dane[4] = 0; skrzynka_pocztowa_dane[5] = 2; skrzynka_pocztowa_dane[6] = 48000000; skrzynka_pocztowa_dane[7] = 0; skrzynka_pocztowa_dane[8] = 0;
     int Zegar_w_dobrej_kondycji = skrzynka_pocztowa();
-    uint32_t 속도 = Zegar_w_dobrej_kondycji && skrzynka_pocztowa_dane[6] >= 1843200 ? skrzynka_pocztowa_dane[6] : 48000000;
+    uint32_t szybkość = Zegar_w_dobrej_kondycji && skrzynka_pocztowa_dane[6] >= 1843200 ? skrzynka_pocztowa_dane[6] : 48000000;
     skrzynka_pocztowa_dane[0]=32; skrzynka_pocztowa_dane[1]=0; skrzynka_pocztowa_dane[2]=0x10005; skrzynka_pocztowa_dane[3]=8; skrzynka_pocztowa_dane[4]=0;
     skrzynka_pocztowa_dane[5]=skrzynka_pocztowa_dane[6]=skrzynka_pocztowa_dane[7]=0;
     if (skrzynka_pocztowa() && skrzynka_pocztowa_dane[4]==0x80000008u) 팔기억킬로바이트=skrzynka_pocztowa_dane[6]/1024;
-    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)속도 * 4 + 57600) / 115200);
+    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)szybkość * 4 + 57600) / 115200);
     maszyna_rejestr(직렬장치 + 0x44) = 0x7ff;
     maszyna_rejestr(직렬장치 + 0x24) = 육십사배나눔수 / 64;
     maszyna_rejestr(직렬장치 + 0x28) = 육십사배나눔수 % 64;
@@ -132,15 +142,15 @@ void 보드준비(void) {
     기억장벽();
     직렬글출력("JKOROS AARCH64 BARE METAL\r\n");
     사용자체계준비();
-    network_init();
+    Przygotuj_sieć();
 }
-maszyna_Word Tablica_FTP(maszyna_Word Akcja) { return (uint32_t)ftp_control((int)Akcja); }
+maszyna_Word Tablica_FTP(maszyna_Word Akcja) { return (uint32_t)transfer_plików_kontrola((int)Akcja); }
 maszyna_Word Tablica_sieć_stan(maszyna_Word wpis_WARTOŚĆ, maszyna_Word INDEKS) { return 망상태읽기(wpis_WARTOŚĆ, INDEKS); }
 maszyna_Word Tablica_sieć_Ustawienia(maszyna_Word Akcja, maszyna_Word Adres, maszyna_Word maska_WARTOŚĆ, maszyna_Word brama_WARTOŚĆ) { return (uint32_t)konfigurować_sieć(Akcja, Adres, maska_WARTOŚĆ, brama_WARTOŚĆ); }
 maszyna_Word Tablica_wysłać_odpowiedź(maszyna_Word Adres, maszyna_Word zamówić_WARTOŚĆ) { return (uint32_t)START_odpowiedź_test(Adres, zamówić_WARTOŚĆ); }
 maszyna_Word 보드응답읽기(maszyna_Word wpis_WARTOŚĆ) { return (uint32_t)응답시험읽기(wpis_WARTOŚĆ); }
 maszyna_Word 보드전원끄기(void) {
-    ftp_control(0);
+    transfer_plików_kontrola(0);
     for (unsigned INDEKS=0; INDEKS<32; INDEKS++) Zamknij_sieć(INDEKS);
     for (unsigned INDEKS=0; INDEKS<4; INDEKS++) Tablica_formant_użytkownika(32+INDEKS);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -177,7 +187,7 @@ maszyna_Word 보드화면기억공간(void) {
         0
     };
     for (size_t 순번 = 0; 순번 < sizeof(żądanie)/4; 순번++) skrzynka_pocztowa_dane[순번] = żądanie[순번];
-    // 위 메시지의 rzeczywisty_dane 길이를 używać_WARTOŚĆ: 태그 dołączać_wpis 시 długość_WARTOŚĆ 불일치를 방지한다.
+    // Do_góry 메시지의 rzeczywisty_dane 길이를 używać_WARTOŚĆ: 태그 dołączać_wpis 시 długość_WARTOŚĆ 불일치를 방지한다.
     skrzynka_pocztowa_dane[0] = sizeof(żądanie);
     if (!skrzynka_pocztowa()) return 0;
     const unsigned 응답들[] = {4, 9, 14, 18, 22, 27, 32};
@@ -207,7 +217,7 @@ static int bieżący_zadanie;
 extern void przełączanie_kontekstu(kontekst *, kontekst *);
 extern void 자바작업(int32_t);
 maszyna_Word Tablica_Dochód(void) {
-    network_poll();
+    통신망살피기();
     int Wstecz_towar = bieżący_zadanie, Dalej_towar = (Wstecz_towar + 1) % 3;
     while (Dalej_towar != Wstecz_towar && !systemy_informacyjne_Bieganie[Dalej_towar]) Dalej_towar = (Dalej_towar + 1) % 3;
     if (Dalej_towar != Wstecz_towar) {
@@ -227,7 +237,7 @@ static void zadanie_uruchomienie(void) {
 }
 maszyna_Word Tablica_zadanie_Twórca(maszyna_Word identyfikator_WARTOŚĆ) {
     if (identyfikator_WARTOŚĆ < 1 || identyfikator_WARTOŚĆ > 2 || systemy_informacyjne_Bieganie[identyfikator_WARTOŚĆ]) return (uint32_t)-1;
-    memset(&작업문맥들[identyfikator_WARTOŚĆ], 0, sizeof(kontekst));
+    wypełnijBajtyPamięci(&작업문맥들[identyfikator_WARTOŚĆ], 0, sizeof(kontekst));
     *(uint64_t *)쌓임공간들[identyfikator_WARTOŚĆ - 1] = 0x6b6f726f7373746bull;
     작업문맥들[identyfikator_WARTOŚĆ].저장값[11] = (uintptr_t)zadanie_uruchomienie;
     작업문맥들[identyfikator_WARTOŚĆ].저장값[12] = (uintptr_t)(쌓임공간들[identyfikator_WARTOŚĆ - 1] + sizeof(쌓임공간들[0]));
@@ -248,3 +258,22 @@ maszyna_Word Tablica_zapytanie_System(maszyna_Word wpis_WARTOŚĆ, maszyna_Word 
     return 0;
 }
 int *pk_errno_location(void) { static int 오류들[3]; return &오류들[bieżący_zadanie]; }
+
+extern __typeof__(Tablica_Dochód) board_yield __attribute__((alias("Tablica_Dochód")));
+extern __typeof__(Tablica_FTP) board_ftp __attribute__((alias("Tablica_FTP")));
+extern __typeof__(Tablica_Kanał) board_channel __attribute__((alias("Tablica_Kanał")));
+extern __typeof__(Tablica_Stop) board_stop __attribute__((alias("Tablica_Stop")));
+extern __typeof__(Tablica_Strumienie) board_streams __attribute__((alias("Tablica_Strumienie")));
+extern __typeof__(Tablica_wyjątek) board_exception __attribute__((alias("Tablica_wyjątek")));
+extern __typeof__(Tablica_zadanie_Stan) board_task_state __attribute__((alias("Tablica_zadanie_Stan")));
+extern __typeof__(Tablica_zadanie_Twórca) board_task_create __attribute__((alias("Tablica_zadanie_Twórca")));
+extern __typeof__(보드글자쓰기) board_putc __attribute__((alias("보드글자쓰기")));
+extern __typeof__(보드글자읽기) board_getc __attribute__((alias("보드글자읽기")));
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));
+extern __typeof__(보드예외수준) board_el __attribute__((alias("보드예외수준")));
+extern __typeof__(보드원시글자읽기) board_raw_getc __attribute__((alias("보드원시글자읽기")));
+extern __typeof__(보드준비) board_init __attribute__((alias("보드준비")));
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));
+extern __typeof__(wypełnijBajtyPamięci) memset __attribute__((alias("wypełnijBajtyPamięci")));
+extern __typeof__(kopiujBajtyPamięci) memcpy __attribute__((alias("kopiujBajtyPamięci")));

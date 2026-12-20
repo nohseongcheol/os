@@ -296,12 +296,12 @@ public final class 파일서술자관리 {
         }
         int mesur = 자동묶기(기술);
         if (mesur < 0) return mesur;
-        int Gweithredu_2 = dyfais_VALUE.밀리초();
+        int Gweithredu_2 = dyfais_VALUE.milieiliad();
         while (true) {
             mesur = Rhwydwaith_pentwr.받기(Rhwydwaith_dolen[기술], trosglwyddo_data, 1024, 0);
             if (mesur != -11) break;
             if ((Gosodiadau & 64) != 0 || (agor_Gosodiadau[기술] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[기술] > 0 && dyfais_VALUE.밀리초() - Gweithredu_2 >= 수신대기밀리초[기술]) return -11;
+            if (수신대기밀리초[기술] > 0 && dyfais_VALUE.milieiliad() - Gweithredu_2 >= 수신대기밀리초[기술]) return -11;
             if (dyfais_VALUE.사용자남은밀리초() <= 10) return -11;
             dyfais_VALUE.잠시양보();
         }
@@ -326,11 +326,11 @@ public final class 파일서술자관리 {
         실행관리.수쓰기(hyd_ADDRESS, 16);
         return 0;
     }
-    static int 수신대기정하기(int 서술자, int 밀리초) {
+    static int 수신대기정하기(int 서술자, int milieiliad) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[기술] = 밀리초;
+        if (milieiliad < 0 || milieiliad > 2000) return -22;
+        수신대기밀리초[기술] = milieiliad;
         return 0;
     }
 }

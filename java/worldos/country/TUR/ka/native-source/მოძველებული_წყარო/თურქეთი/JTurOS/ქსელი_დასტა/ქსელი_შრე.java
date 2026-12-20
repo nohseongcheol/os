@@ -16,8 +16,8 @@ public final class ქსელი_შრე {
     private final Map<Integer, 자료처리기> 사용자자료단위처리기 = new HashMap<Integer, 자료처리기>();
     private final Map<Integer, 자료처리기> 전송제어처리기 = new HashMap<Integer, 자료처리기>();
 
-    public void დარეგისტრირება_ეთერნეთი(int 종류, 자료처리기 처리기) {
-        이더넷처리기.put(Integer.valueOf(종류 & 0xffff), 처리기);
+    public void დარეგისტრირება_ეთერნეთი(int ტიპი, 자료처리기 처리기) {
+        이더넷처리기.put(Integer.valueOf(ტიპი & 0xffff), 처리기);
     }
 
     public void დარეგისტრირება_ინტერნეტ_პროტოკოლი(int დავალება_მნიშვნელობა, 자료처리기 처리기) {
@@ -36,13 +36,13 @@ public final class ქსელი_შრე {
         if (!ქსელი_ხელსაწყოები.이더넷틀인가(ჩარჩო_ინდექსი)) {
             return false;
         }
-        int 종류 = ქსელი_ხელსაწყოები.이더넷상위규약(ჩარჩო_ინდექსი);
-        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(종류));
+        int ტიპი = ქსელი_ხელსაწყოები.이더넷상위규약(ჩარჩო_ინდექსი);
+        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(ტიპი));
         if (직접처리기 != null) {
             직접처리기.პროცესი_მნიშვნელობა_შენატანი(ჩარჩო_ინდექსი, 14, ჩარჩო_ინდექსი.length - 14);
             return true;
         }
-        return 종류 == 0x0800 && 상호통신망받기(ჩარჩო_ინდექსი, 14);
+        return ტიპი == 0x0800 && 상호통신망받기(ჩარჩო_ინდექსი, 14);
     }
 
     private boolean 상호통신망받기(byte[] მონაცემები, int გაშვება) {

@@ -24,6 +24,6 @@ void *memset(void *موخه_ارزښت, int ارزښت, size_t 바이트수) {
 int putchar(int 문자) { unsigned char ارزښت = 문자; return write(1, &ارزښت, 1) == 1 ? ارزښت : EOF; }
 int puts(const char *مزى_ارزښت_6ca8363c) {
     size_t اوږدوالى_ارزښت = strlen(مزى_ارزښت_6ca8363c), ځای = 0;
-    while (ځای < اوږدوالى_ارزښت) { ssize_t 결과 = write(1, مزى_ارزښت_6ca8363c + ځای, اوږدوالى_ارزښت - ځای); if (결과 <= 0) return EOF; ځای += 결과; }
+    while (ځای < اوږدوالى_ارزښت) { ssize_t نتيجه = write(1, مزى_ارزښت_6ca8363c + ځای, اوږدوالى_ارزښت - ځای); if (نتيجه <= 0) return EOF; ځای += نتيجه; }
     return putchar('\n') == EOF ? EOF : 0;
 }

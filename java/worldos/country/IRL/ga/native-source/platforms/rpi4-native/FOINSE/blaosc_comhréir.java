@@ -4,7 +4,7 @@ public final class blaosc_comhréir {
     static int[] FOINSE = new int[4 * 4096], 종류 = new int[4 * 128], Rith_2 = new int[4 * 128], 끝 = new int[4 * 128];
     static int[] 변수이름 = new int[16 * 32], 변수값 = new int[16 * 256], 이름길이 = new int[16], VALUE_fad = new int[16];
     static int[] script_VALUE = new int[4 * 16384];
-    static int staid_VALUE, 깊이, 쓴수;
+    static int staid_VALUE, Doimhneacht, 쓴수;
     static boolean 연결중, script_cuir_deireadh_le, breisiú_earráid;
     static boolean ainm_carachtar(int pointe_cóid) { return pointe_cóid >= 'a' && pointe_cóid <= 'z' || pointe_cóid >= 'A' && pointe_cóid <= 'Z' || pointe_cóid == '_' || pointe_cóid >= 128; }
     static boolean 이름뒤(int pointe_cóid) { return ainm_carachtar(pointe_cóid) || pointe_cóid >= '0' && pointe_cóid <= '9'; }
@@ -58,7 +58,7 @@ public final class blaosc_comhréir {
         if (쓴수 >= 명령해석기.licín_VALUE.length) { if (!breisiú_earráid) ERREÁID("변수를 펼친 명령이 너무 깁니다"); breisiú_earráid = true; return; }
         명령해석기.licín_VALUE[쓴수++] = beart_sonraí;
     }
-    static void 변수(int[] sonraí_ARRAY, int Start_suíomh, int iontráil_COUNT) {
+    static void Inathraitheach(int[] sonraí_ARRAY, int Start_suíomh, int iontráil_COUNT) {
         if (구간말(sonraí_ARRAY, Start_suíomh, iontráil_COUNT, "PWD")) { 넣기('/'); for (int lúb_INDEX = 0; lúb_INDEX < Cuimhne_Comhaid.현재길이; lúb_INDEX++) 넣기(Cuimhne_Comhaid.현재[lúb_INDEX]); return; }
         if (구간말(sonraí_ARRAY, Start_suíomh, iontráil_COUNT, "HOME")) { 넣기('/'); return; }
         if (구간말(sonraí_ARRAY, Start_suíomh, iontráil_COUNT, "?")) {
@@ -85,7 +85,7 @@ public final class blaosc_comhréir {
                 else while (읽는자리 < cuir_deireadh_le_suíomh && 이름뒤(FOINSE[BASE_suíomh + 읽는자리])) 읽는자리++;
                 if (중괄호자리 && (읽는자리 == cuir_deireadh_le_suíomh || FOINSE[BASE_suíomh + 읽는자리] != '}')) { ERREÁID("변수의 중괄호가 닫히지 않았습니다"); return false; }
                 if (읽는자리 == 처음자리 && !중괄호자리) { 넣기('$'); continue; }
-                변수(FOINSE, BASE_suíomh + 처음자리, 읽는자리 - 처음자리); if (중괄호자리) 읽는자리++; continue;
+                Inathraitheach(FOINSE, BASE_suíomh + 처음자리, 읽는자리 - 처음자리); if (중괄호자리) 읽는자리++; continue;
             }
             넣기(pointe_cóid);
         }
@@ -136,7 +136,7 @@ public final class blaosc_comhréir {
                     명령해석기.licín_COUNT = 0; 쓴수 = 0; breisiú_earráid = false;
                     for (int lúb_INDEX = 읽는자리; lúb_INDEX < Ar_aghaidh_suíomh; lúb_INDEX++) {
                         int 자료종류 = 종류[중첩깊이 * 128 + lúb_INDEX];
-                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { ERREÁID("입력 전환이 겹쳤습니다"); return; } 입력쪽 = ++lúb_INDEX; } else { if (출력쪽 >= 0) { ERREÁID("Aschur 전환이 겹쳤습니다"); return; } 출력쪽 = ++lúb_INDEX; 출력방식 = 자료종류; } continue; }
+                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { ERREÁID("ionchur 전환이 겹쳤습니다"); return; } 입력쪽 = ++lúb_INDEX; } else { if (출력쪽 >= 0) { ERREÁID("Aschur 전환이 겹쳤습니다"); return; } 출력쪽 = ++lúb_INDEX; 출력방식 = 자료종류; } continue; }
                         if (명령해석기.licín_COUNT == 32) { ERREÁID("인수가 너무 많습니다"); return; }
                         int argóint_INDEX = 명령해석기.licín_COUNT++; 명령해석기.시작점[argóint_INDEX] = 쓴수;
                         if (!Word_VALUE(lúb_INDEX, 중첩깊이)) return;
@@ -155,7 +155,7 @@ public final class blaosc_comhréir {
                         if (입출력바꿈 == 0) 셸입출력.입력파일 = 처리값; else 셸입출력.comhad_aschuir = 처리값;
                     }
                     셸입출력.Ceadaigh_idirghníomhach = 중첩깊이 == 0 && 읽는자리 == 0 && Ar_aghaidh_suíomh == 총수;
-                    깊이 = 중첩깊이; 명령해석기.tomhas = 0; clár.입출력전환(1);
+                    Doimhneacht = 중첩깊이; 명령해석기.tomhas = 0; clár.입출력전환(1);
                     명령해석기.Ordú();
                     clár.Teirminéal(3);
                     int 반환값 = 명령해석기.tomhas, sruth_earráid = 셸입출력.teip_VALUE;
@@ -171,8 +171,8 @@ public final class blaosc_comhréir {
         }
     }
     static void Rith_comhad() {
-        if (명령해석기.licín_COUNT != 2 || 깊이 >= 3) { 명령해석기.tomhas = 2; 단말.Scríobh("사용법: sh Comhad (중첩 깊이 <= 3)\n"); return; }
-        int 중첩깊이 = 깊이 + 1, 처리값 = 명령해석기.CONAIR(1); if (처리값 >= 0) 처리값 = Cuimhne_Comhaid.Oscail(0);
+        if (명령해석기.licín_COUNT != 2 || Doimhneacht >= 3) { 명령해석기.tomhas = 2; 단말.Scríobh("사용법: sh Comhad (중첩 Doimhneacht <= 3)\n"); return; }
+        int 중첩깊이 = Doimhneacht + 1, 처리값 = 명령해석기.CONAIR(1); if (처리값 >= 0) 처리값 = Cuimhne_Comhaid.Oscail(0);
         if (처리값 < 0) { 명령해석기.ERREÁID(처리값); return; }
         int iontráil_COUNT = 0, beart_sonraí;
         while ((beart_sonraí = Cuimhne_Comhaid.Léigh(처리값)) != 256 && beart_sonraí >= 0 && iontráil_COUNT < 16384) script_VALUE[중첩깊이 * 16384 + iontráil_COUNT++] = beart_sonraí;
@@ -182,6 +182,6 @@ public final class blaosc_comhréir {
             int 유효길이 = cuir_deireadh_le_suíomh - 읽는자리; if (유효길이 > 0 && script_VALUE[중첩깊이 * 16384 + cuir_deireadh_le_suíomh - 1] == 13) 유효길이--;
             Rith_ordú(script_VALUE, 중첩깊이 * 16384 + 읽는자리, 유효길이, 중첩깊이); 읽는자리 = cuir_deireadh_le_suíomh + 1;
         }
-        명령해석기.tomhas = staid_VALUE; script_cuir_deireadh_le = false; 깊이 = 중첩깊이 - 1;
+        명령해석기.tomhas = staid_VALUE; script_cuir_deireadh_le = false; Doimhneacht = 중첩깊이 - 1;
     }
 }

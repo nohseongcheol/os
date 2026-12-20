@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""기존 경로 호환 진입점. 실제 구현: ../도구/실행.py"""
+"""기존 경로 호환 진입점. 실제 구현: ../Ramramit/실행.py"""
 import importlib as 가져오기
-import sys as 체계
+import sys as Sistema_ti_panangpaandar
 from pathlib import Path as 경로
-체계.path.insert(0, str(경로(__file__).resolve().parents[1] / '도구'))
+Sistema_ti_panangpaandar.path.insert(0, str(경로(__file__).resolve().parents[1] / 'Ramramit'))
 if __name__ == '__main__':
     import runpy as 실행기
     실행기.run_module('실행', run_name='__main__', alter_sys=True)

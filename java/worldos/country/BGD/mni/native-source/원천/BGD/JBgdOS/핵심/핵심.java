@@ -3,7 +3,7 @@ package BGD.JBgdOS.핵심;
 
 import BGD.JBgdOS.기억공간.기억공간관리자;
 import BGD.JBgdOS.기억공간.쪽관리자;
-import BGD.JBgdOS.입력.입력관리자;
+import BGD.JBgdOS.ইনপুত.입력관리자;
 import BGD.JBgdOS.작업.과정;
 import BGD.JBgdOS.작업.배정기;
 import BGD.JBgdOS.체계호출.체계호출;

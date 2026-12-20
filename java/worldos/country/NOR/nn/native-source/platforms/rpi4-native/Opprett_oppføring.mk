@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) Verktøy/개발꾸러미내보내기.py
 
-.PHONY: 모두 bygg_system Utfør_kommando 시험 통신 stasjonær_vise IMAGE_VALUE 개발꾸러미
+.PHONY: 모두 bygg_system Utfør_kommando 시험 kommunikasjon stasjonær_vise IMAGE_VALUE 개발꾸러미
 모두: all
 bygg_system: build
 Utfør_kommando: run
 시험: test
-통신: network
+kommunikasjon: network
 stasjonær_vise: desktop
 IMAGE_VALUE: image
 개발꾸러미: sdk

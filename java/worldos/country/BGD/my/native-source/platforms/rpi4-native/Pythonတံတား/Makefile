@@ -18,9 +18,9 @@ INC = -I. -I$(TOP) -I$(BUILD) -I../သုံးစွဲသူ -I../../../posix-
 CFLAGS = --target=aarch64-none-elf -mcpu=cortex-a72 -mgeneral-regs-only -std=gnu11 -Os -g \
     -ffreestanding -fno-builtin -fno-stack-protector -fno-pic -fno-unwind-tables \
     -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -DNDEBUG $(INC)
-SRC_C = လုပ်ဆောင်.c 제이코로스모듈.c shared/libc/string0.c shared/libc/printf.c shared/runtime/gchelper_native.c extmod/modhashlib.c extmod/modjson.c
-SRC_QSTR += လုပ်ဆောင်.c 제이코로스모듈.c extmod/modhashlib.c extmod/modjson.c
-OBJ = $(PY_CORE_O) $(addprefix $(BUILD)/,$(SRC_C:.c=.o)) $(BUILD)/수거저장기.o
+SRC_C = လုပ်ဆောင်.c JKorOSမော်ဂျူး.c shared/libc/string0.c shared/libc/printf.c shared/runtime/gchelper_native.c extmod/modhashlib.c extmod/modjson.c
+SRC_QSTR += လုပ်ဆောင်.c JKorOSမော်ဂျူး.c extmod/modhashlib.c extmod/modjson.c
+OBJ = $(PY_CORE_O) $(addprefix $(BUILD)/,$(SRC_C:.c=.o)) $(BUILD)/မှတ်ဉာဏ်ပြန်သိမ်းရေးရက်ဂျစ်စတာများ.o
 all: ../build/user/python.elf
 ../build/user/python.elf: $(OBJ) ../build/user/start.o ../သုံးစွဲသူ/နေရာချထားပုံ.ld
 	$(ECHO) "LINK $@"

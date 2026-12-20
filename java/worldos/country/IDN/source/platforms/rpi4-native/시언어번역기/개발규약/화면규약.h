@@ -4,8 +4,8 @@
 int pk_rectangle(unsigned x,unsigned y,unsigned width,unsigned height,unsigned color);
 unsigned pk_ticks_ms(void);
 int pk_graphics_wait(void);
-int Gambar_persegi(unsigned 가로,unsigned Vertikal_posisi,unsigned 너비,unsigned 높이,unsigned 색상);
-unsigned 밀리초(void);
+int Gambar_persegi(unsigned 가로,unsigned Vertikal_posisi,unsigned lebar,unsigned tinggi,unsigned 색상);
+unsigned milidetik(void);
 int 그림기다리기(void);
 int 화면너비(void);
 int 화면높이(void);

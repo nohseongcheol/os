@@ -13,7 +13,7 @@ def 리눅스예제(o_lchov_ma_lumotlar):
         subprocess.check_call(['clang', '--target=aarch64-linux-gnu', '-mcpu=cortex-a72',
             '-ffreestanding', '-fno-builtin', '-fno-stack-protector', '-fno-pic',
             '-fno-unwind-tables', '-fno-asynchronous-unwind-tables', '-O2',
-            '-c', str(Project_ildiz/'예제/리눅스ABI'/원본자료), '-o', str(o_lchov_ma_lumotlar/Nomi)])
+            '-c', str(Project_ildiz/'misol/리눅스ABI'/원본자료), '-o', str(o_lchov_ma_lumotlar/Nomi)])
     실행가능파일 = o_lchov_ma_lumotlar/'리눅스인사'
     subprocess.check_call(['aarch64-linux-gnu-ld', '-static', '-z', 'max-page-size=4096',
         '-Ttext-segment=0x02000000', '-s', '-o', str(실행가능파일), str(o_lchov_ma_lumotlar/'start.o'), str(o_lchov_ma_lumotlar/'hello.o')])

@@ -71,13 +71,13 @@ public final class 되돌림망 {
         roa_uara[tūranga_INDEX] = rahi; 보낸창구[tūranga_INDEX] = kawe_uara[kāniwha_tāurunga]; tuemi_COUNT[ūnga_uara]++;
         return rahi;
     }
-    public static int 받기(int INDEX, int 용량) {
+    public static int 받기(int INDEX, int kītanga) {
         int kāniwha_tāurunga = manatoko(INDEX);
         if (kāniwha_tāurunga < 0) return -9;
-        if (용량 < 0 || 용량 > 512) return -22;
+        if (kītanga < 0 || kītanga > 512) return -22;
         if (tuemi_COUNT[kāniwha_tāurunga] == 0) return -11;
         int tūranga_INDEX = kāniwha_tāurunga * 4 + 앞[kāniwha_tāurunga];
-        int rahi = roa_uara[tūranga_INDEX] < 용량 ? roa_uara[tūranga_INDEX] : 용량;
+        int rahi = roa_uara[tūranga_INDEX] < kītanga ? roa_uara[tūranga_INDEX] : kītanga;
         for (int paita_uara = 0; paita_uara < rahi; paita_uara++) Whakamua_uara[paita_uara] = raraunga[tūranga_INDEX * 512 + paita_uara];
         RECEIVED_kawe[kāniwha_tāurunga] = 보낸창구[tūranga_INDEX]; 앞[kāniwha_tāurunga] = (앞[kāniwha_tāurunga] + 1) % 4; tuemi_COUNT[kāniwha_tāurunga]--;
         return rahi;

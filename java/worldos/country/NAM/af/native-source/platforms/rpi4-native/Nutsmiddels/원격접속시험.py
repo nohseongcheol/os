@@ -49,8 +49,8 @@ def Loop():
                     LOG_ry.extend(data)
             draad_VALUE = threading.Thread(target=수집, daemon=True)
             draad_VALUE.start()
-            def wag_stand(Word_SMS, 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def wag_stand(Word_SMS, 처음=0, Limiet=60):
+                끝 = time.monotonic() + Limiet
                 while Word_SMS not in LOG_ry[처음:]:
                     if time.monotonic()>끝 or Proses_VALUE.poll() is not None:
                         raise AssertionError('Missing '+repr(Word_SMS)+'\n'+LOG_ry[처음:].decode('utf-8','replace'))
@@ -59,14 +59,14 @@ def Loop():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            Omgewing = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def beveiligde_dop(wagwoord_VALUE, instruksie_VALUE, 추가=()):
-                환경['JKOROS_TEST_PASSWORD']=wagwoord_VALUE
+                Omgewing['JKOROS_TEST_PASSWORD']=wagwoord_VALUE
                 인수=['ssh','-v']+list(추가)+['-p',str(dop_ombou),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',instruksie_VALUE]
                 maatreël=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                                    env=Omgewing,start_new_session=True,timeout=50)
                 return maatreël
             maatreël=beveiligde_dop('!' + Instellings['ssh_password'], 'echo SHOULD_NOT_RUN')
             (Afvoer/'ssh-rejected.log').write_bytes(maatreël.stderr)
@@ -98,7 +98,7 @@ def Loop():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(dop_ombou),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            interaktief_sessie=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            interaktief_sessie=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=Omgewing,start_new_session=True,bufsize=0)
             대화기록=bytearray();seleksie_VALUE=selectors.DefaultSelector();seleksie_VALUE.register(interaktief_sessie.stdout,selectors.EVENT_READ)
             def 대화읽기(wys_VALUE):
                 마감=time.monotonic()+30
@@ -117,10 +117,10 @@ def Loop():
                 seleksie_VALUE.close()
                 if interaktief_sessie.poll() is None:interaktief_sessie.kill();interaktief_sessie.wait()
             verslag_VALUE['checks'].append('SSH interactive terminal request, command, Ctrl-D disconnect')
-            def 정확히(Koppel, 수):
+            def 정확히(Koppel, aantal):
                 data=bytearray()
-                while len(data)<수:
-                    덩이=Koppel.recv(수-len(data))
+                while len(data)<aantal:
+                    덩이=Koppel.recv(aantal-len(data))
                     if not 덩이: raise AssertionError('RFB EOF')
                     data.extend(덩이)
                 return bytes(data)
@@ -130,7 +130,7 @@ def Loop():
                 Koppel.sendall(b'RFB 003.008\n');assert 정확히(Koppel,2)==b'\x01\x02'
                 Koppel.sendall(b'\x02');uitdaging_VALUE=정확히(Koppel,16)
                 입력암호=wagwoord_VALUE.encode('ascii')[:8].ljust(8, b'\0')
-                열쇠=bytes(int('{:08b}'.format(수)[::-1],2) for 수 in 입력암호)
+                열쇠=bytes(int('{:08b}'.format(aantal)[::-1],2) for aantal in 입력암호)
                 Koppel.sendall(DES.new(열쇠,DES.MODE_ECB).encrypt(uitdaging_VALUE))
                 stand_VALUE=struct.unpack('!I',정확히(Koppel,4))[0]
                 return Koppel,stand_VALUE
@@ -139,22 +139,22 @@ def Loop():
             verslag_VALUE['checks'].append('VNC incorrect password rejected')
             Koppel,stand_VALUE=화면인증(Instellings['vnc_password']);assert stand_VALUE==0
             with Koppel:
-                Koppel.sendall(b'\x01');초기=정확히(Koppel,24);너비,높이=struct.unpack('!HH',초기[:4]);Naam=정확히(Koppel,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Naam
+                Koppel.sendall(b'\x01');초기=정확히(Koppel,24);breedte,hoogte=struct.unpack('!HH',초기[:4]);Naam=정확히(Koppel,struct.unpack('!I',초기[20:24])[0])
+                assert (breedte,hoogte)==(640,480) and b'jkoros native'==Naam
                 def 화면(증분=0):
-                    Koppel.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(Koppel,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    tekening_VALUE=bytearray(너비*높이*4)
-                    for _ in range(수):
-                        x_koördinaat,Y_koördinaat,영역너비,영역높이,metode_MODE=struct.unpack('!HHHHi',정확히(Koppel,12));assert metode_MODE==0 and x_koördinaat+영역너비<=너비 and Y_koördinaat+영역높이<=높이
+                    Koppel.sendall(struct.pack('!BBHHHH',3,증분,0,0,breedte,hoogte));머리=정확히(Koppel,4);aantal=struct.unpack('!H',머리[2:])[0];합계=0
+                    tekening_VALUE=bytearray(breedte*hoogte*4)
+                    for _ in range(aantal):
+                        x_koördinaat,Y_koördinaat,영역너비,영역높이,metode_MODE=struct.unpack('!HHHHi',정확히(Koppel,12));assert metode_MODE==0 and x_koördinaat+영역너비<=breedte and Y_koördinaat+영역높이<=hoogte
                         pieksel=정확히(Koppel,영역너비*영역높이*4);합계+=len(pieksel)
-                        for lyn in range(영역높이):tekening_VALUE[((Y_koördinaat+lyn)*너비+x_koördinaat)*4:((Y_koördinaat+lyn)*너비+x_koördinaat+영역너비)*4]=pieksel[lyn*영역너비*4:(lyn+1)*영역너비*4]
+                        for lyn in range(영역높이):tekening_VALUE[((Y_koördinaat+lyn)*breedte+x_koördinaat)*4:((Y_koördinaat+lyn)*breedte+x_koördinaat+영역너비)*4]=pieksel[lyn*영역너비*4:(lyn+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(tekening_VALUE),'raw','BGRX').save(str(Afvoer/'native-vnc.png'))
-                    return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                        Image.frombytes('RGB',(breedte,hoogte),bytes(tekening_VALUE),'raw','BGRX').save(str(Afvoer/'native-vnc.png'))
+                    return aantal,합계
+                aantal,합계=화면();assert aantal>0 and 합계==breedte*hoogte*4
                 verslag_VALUE['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                aantal,합계=화면(1);assert 합계<breedte*hoogte*4
                 verslag_VALUE['checks'].append('RFB incremental update')
                 처음=len(LOG_ry)
                 for karakter_VALUE in 'echo VNC_NATIVE_PASS\r':
@@ -162,12 +162,12 @@ def Loop():
                     Koppel.sendall(struct.pack('!BBHI',4,1,0,simbool));Koppel.sendall(struct.pack('!BBHI',4,0,0,simbool))
                 wag_stand(b'VNC_NATIVE_PASS',처음)
                 verslag_VALUE['checks'].append('Authenticated VNC keyboard executes guest shell command')
-                def 글쇠(simbool,druk_VALUE=1):Koppel.sendall(struct.pack('!BBHI',4,druk_VALUE,0,simbool))
+                def sleutel(simbool,druk_VALUE=1):Koppel.sendall(struct.pack('!BBHI',4,druk_VALUE,0,simbool))
                 처음=len(LOG_ry)
-                for karakter_VALUE in 'echo ':글쇠(ord(karakter_VALUE))
-                글쇠(0xffc6)
-                for karakter_VALUE in 'gksrmf':글쇠(ord(karakter_VALUE))
-                글쇠(0xffc6);글쇠(0xff0d)
+                for karakter_VALUE in 'echo ':sleutel(ord(karakter_VALUE))
+                sleutel(0xffc6)
+                for karakter_VALUE in 'gksrmf':sleutel(ord(karakter_VALUE))
+                sleutel(0xffc6);sleutel(0xff0d)
                 wag_stand('\r\n한글\r\n'.encode(),처음)
                 verslag_VALUE['checks'].append('Native VNC F9 two-set Hangul composition')
                 Koppel.sendall(struct.pack('!BBHH',5,0,120,100))

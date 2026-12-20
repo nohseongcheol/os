@@ -4,7 +4,7 @@
 #include "py/mperrno.h"
 #include "호출.h"
 #include "통신규약.h"
-static intptr_t 결과검사(intptr_t 결과) { if (결과 < 0) mp_raise_OSError(-결과); return 결과; }
+static intptr_t 결과검사(intptr_t натиҷа) { if (натиҷа < 0) mp_raise_OSError(-натиҷа); return натиҷа; }
 static const char *масир_аргумент(mp_obj_t қимат) {
     size_t 개수; const char *масир = mp_obj_str_get_data(қимат, &개수);
     if (!개수 || 개수 > 63) mp_raise_OSError(36 /* ENAMETOOLONG */);
@@ -18,8 +18,8 @@ static mp_obj_t 파일읽기(mp_obj_t Ном) {
     if (nlr_push(&비지역복귀) == 0) {
         size_t андоза_кардан = 결과검사(사용자호출(9, файл_дастак, 0, 0, 0, 0, 0));
         vstr_t иттилоот; vstr_init_len(&иттилоот, андоза_кардан);
-        intptr_t 결과 = 사용자호출(2, файл_дастак, (uintptr_t)иттилоот.buf, андоза_кардан, 0, 0, 0);
-        결과검사(결과); иттилоот.len = 결과;
+        intptr_t натиҷа = 사용자호출(2, файл_дастак, (uintptr_t)иттилоот.buf, андоза_кардан, 0, 0, 0);
+        결과검사(натиҷа); иттилоот.len = натиҷа;
         mp_obj_t қимат = mp_obj_new_bytes_from_vstr(&иттилоот);
         nlr_pop(); 사용자호출(4, файл_дастак, 0, 0, 0, 0, 0); return қимат;
     }
@@ -64,8 +64,8 @@ static mp_obj_t 전문열기(mp_obj_t 접속번호) {
     int 자료위치 = mp_obj_get_int(접속번호); if (자료위치 < 0 || 자료위치 > 65535) mp_raise_OSError(MP_EINVAL);
     intptr_t файл_дастак = 결과검사(사용자호출(32, AF_INET, SOCK_DGRAM, 0, 0, 0, 0));
     struct pk_sockaddr_in 첫째값 = {0}; 첫째값.sin_family = AF_INET; 첫째값.sin_port = pk_htons(자료위치); 첫째값.sin_addr.s_addr = 0;
-    intptr_t 결과 = 사용자호출(33, файл_дастак, (uintptr_t)&첫째값, sizeof(첫째값), 0, 0, 0);
-    if (결과 < 0) { 사용자호출(4, файл_дастак, 0, 0, 0, 0, 0); 결과검사(결과); }
+    intptr_t натиҷа = 사용자호출(33, файл_дастак, (uintptr_t)&첫째값, sizeof(첫째값), 0, 0, 0);
+    if (натиҷа < 0) { 사용자호출(4, файл_дастак, 0, 0, 0, 0, 0); 결과검사(натиҷа); }
     return mp_obj_new_int(файл_дастак);
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(전문열기객체, 전문열기);
@@ -132,8 +132,8 @@ static mp_obj_t навиштан_ҷараён(mp_obj_t 종단,mp_obj_t Мӯҳт�
     return mp_obj_new_int(결과검사(사용자호출(1,mp_obj_get_int(종단),(uintptr_t)иттилоот.buf,иттилоот.len,0,0,0)));
 }
 static MP_DEFINE_CONST_FUN_OBJ_2(ҷараён_Нависанда_объект,навиштан_ҷараён);
-static mp_obj_t 잠시기다리기(mp_obj_t 시간) {
-    결과검사(사용자호출(17,mp_obj_get_int(시간),0,0,0,0,0)); return mp_const_none;
+static mp_obj_t 잠시기다리기(mp_obj_t замон) {
+    결과검사(사용자호출(17,mp_obj_get_int(замон),0,0,0,0,0)); return mp_const_none;
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(기다림객체,잠시기다리기);
 static mp_obj_t 항목종류(mp_obj_t Ном) {

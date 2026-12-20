@@ -38,5 +38,272 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Mpustaziune",
+      "오류": "Sbaglio",
+      "이름": "Nomme",
+      "크기": "Dimenzione",
+      "도구": "Strumente",
+      "취소": "Sfaje",
+      "파일명": "Nomme_d_o_file",
+      "값": "Valore",
+      "기계": "macchena",
+      "둘": "dùie",
+      "설명": "Descrizzione",
+      "암호": "Password",
+      "언어": "Lengua",
+      "오른쪽": "destra",
+      "왼쪽": "sinisto",
+      "판번호": "Verziona",
+      "하나": "uno",
+      "한쌍": "paro",
+      "가운데": "centro",
+      "결과": "resultato",
+      "넷째": "quarto",
+      "다섯째": "quinto",
+      "도움": "ajuto",
+      "둘째": "seconno",
+      "색": "culore",
+      "셋째": "tiérzo",
+      "시간": "tiempo",
+      "이유": "pecché",
+      "정보": "nfromma",
+      "첫째": "primmo",
+      "test_언어": "test_Lengua",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "centro",
+      "plm/31737684/nap-000"
+    ],
+    "값": [
+      "Valore",
+      "mw/redirect-value"
+    ],
+    "결과": [
+      "resultato",
+      "plm/28493536/nap-000"
+    ],
+    "기계": [
+      "macchena",
+      "wikt/machine"
+    ],
+    "넷째": [
+      "quarto",
+      "number-tables/neapolitan.htm",
+      {
+        "entry_language_code": "nap",
+        "form": "cuarto",
+        "language": "es",
+        "relation": "borrowed"
+      }
+    ],
+    "다섯째": [
+      "quinto",
+      "number-tables/neapolitan.htm"
+    ],
+    "도구": [
+      "Strumente",
+      "mw/toolbox"
+    ],
+    "도움": [
+      "ajuto",
+      "wikt-native/Neapolitan"
+    ],
+    "둘": [
+      "dùie",
+      "wikt/two"
+    ],
+    "둘째": [
+      "seconno",
+      "number-tables/neapolitan.htm"
+    ],
+    "색": [
+      "culore",
+      "plm/27869143/nap-000"
+    ],
+    "설명": [
+      "Descrizzione",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "tiérzo",
+      "number-tables/neapolitan.htm"
+    ],
+    "시간": [
+      "tiempo",
+      "plm/28502418/nap-000",
+      {
+        "entry_language_code": "nap",
+        "form": "tempus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "암호": [
+      "Password",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Lengua",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "nap",
+        "form": "lingua",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "오른쪽": [
+      "destra",
+      "panlex/207/nap-003/199"
+    ],
+    "왼쪽": [
+      "sinisto",
+      "wikt/left"
+    ],
+    "이유": [
+      "pecché",
+      "plm/31739822/nap-000"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정보": [
+      "nfromma",
+      "plm/31730394/nap-000"
+    ],
+    "첫째": [
+      "primmo",
+      "number-tables/neapolitan.htm"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Nomme d' 'o file",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "Verziona",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "uno",
+      "wikt/one",
+      {
+        "entry_language": "Neapolitan",
+        "form": "ūnus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "한쌍": [
+      "paro",
+      "wikt/pair"
+    ]
+  },
+  "dictionary_sources": {
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "number-tables/neapolitan.htm": {
+      "language": "Neapolitan",
+      "sha256": "ff598e3a7b12079e2338b243f509cbc048f9ce3f7ddd324a798960cc9ea02c0f",
+      "url": "https://www.omniglot.com/language/numbers/neapolitan.htm"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Neapolitan/ajuto": {
+      "url": "https://en.wiktionary.org/wiki/ajuto#Neapolitan",
+      "language": "nap"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_Lengua",
+      "subject_role": "언어",
+      "attestation": [
+        "Lengua",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "nap",
+          "form": "lingua",
+          "language": "la",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

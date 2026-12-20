@@ -98,8 +98,8 @@ def 실행시험(종류):
         मेशिन.आदेश('javac Calc.java', ['Compiled: Calc.class', 'Exit: 0'])
         기대 = ['720', '21', '0', 'true', 'false', 'true', '-2147483648', 'guest', '5', '2',
                 'sum=21', '12xfalse', 'logic=true', 'b', 'letter=b', '20']
-        출력 = मेशिन.आदेश('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
-        मापन['guest_output'] = 출력
+        आगत = मेशिन.आदेश('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
+        मापन['guest_output'] = आगत
         प्रविष्टि_सूची = मेशिन.आदेश('ls', ['Calc.class'])
         आकार = int(re.search(r'Calc\.class\s+(\d+) bytes', प्रविष्टि_सूची).group(1))
         with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as डाइरेक्टरी_मान:

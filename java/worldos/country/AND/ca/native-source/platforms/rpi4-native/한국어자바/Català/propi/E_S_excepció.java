@@ -4,6 +4,6 @@ package Català.propi;
 /** 한국어로 declaració·던지기·잡기를 할 수 있는 E_S_excepció. */
 public class E_S_excepció extends java.io.IOException {
     public E_S_excepció() { super(); }
-    public E_S_excepció(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public E_S_excepció(String Descripció) { super(Descripció); }
+    public String Descripció() { return getMessage(); }
 }

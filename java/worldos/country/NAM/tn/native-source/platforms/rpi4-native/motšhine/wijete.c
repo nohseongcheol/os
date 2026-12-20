@@ -14,13 +14,13 @@ static wijete_kemo *tlhakakaelo_Boleng(int mong_selwana,int setlhaodi_Boleng){re
 static void 사각영역(int kgokagano_ya_x,int 세로좌표,int 너비값,int 높이값,unsigned 색상){보드사각그림(kgokagano_ya_x,세로좌표,너비값,높이값,색상);}
 int 화면보임(int mong_selwana){if(mong_selwana<0||mong_selwana>=4)return 0;for(int 순번=0;순번<32;순번++)if(요소들[mong_selwana][순번].setlhopha_Boleng_4b6d6445==1&&요소들[mong_selwana][순번].보이는지)return 1;return 0;}
 void 화면초기화(int mong_selwana){memset(요소들[mong_selwana],0,sizeof(요소들[mong_selwana]));항목수[mong_selwana]=첫항목[mong_selwana]=Tlhomameng[mong_selwana]=긴부호없는값[mong_selwana]=0;}
-static void 위치(int mong_selwana,wijete_kemo *너비값,int *kgokagano_ya_x,int *세로좌표){*kgokagano_ya_x=너비값->kgokagano_ya_x;*세로좌표=너비값->세로좌표;int 자료위치=너비값->부모항목;for(int 개수=0;자료위치&&개수<32;개수++){wijete_kemo *위쪽=tlhakakaelo_Boleng(mong_selwana,자료위치);if(!위쪽)break;*kgokagano_ya_x+=위쪽->kgokagano_ya_x;*세로좌표+=위쪽->세로좌표+(위쪽->setlhopha_Boleng_4b6d6445==1?30:0);자료위치=위쪽->부모항목;}}
+static void felo(int mong_selwana,wijete_kemo *너비값,int *kgokagano_ya_x,int *세로좌표){*kgokagano_ya_x=너비값->kgokagano_ya_x;*세로좌표=너비값->세로좌표;int 자료위치=너비값->부모항목;for(int 개수=0;자료위치&&개수<32;개수++){wijete_kemo *위쪽=tlhakakaelo_Boleng(mong_selwana,자료위치);if(!위쪽)break;*kgokagano_ya_x+=위쪽->kgokagano_ya_x;*세로좌표+=위쪽->세로좌표+(위쪽->setlhopha_Boleng_4b6d6445==1?30:0);자료위치=위쪽->부모항목;}}
 static int 표시됨(int mong_selwana,wijete_kemo *너비값){for(int 개수=0;개수<32;개수++){if(!너비값->보이는지)return 0;if(너비값->setlhopha_Boleng_4b6d6445==1)return 1;너비값=tlhakakaelo_Boleng(mong_selwana,너비값->부모항목);if(!너비값)return 0;}return 0;}
-static void SMS(int kgokagano_ya_x,int 세로좌표,wijete_kemo *너비값,int 최대값,unsigned 색상,unsigned 배경색){int 현재위치=0;for(unsigned 순번=0;순번<너비값->boleele_Boleng;순번++){unsigned Letshwao_khoutufatso=너비값->SMS[순번],너비=Letshwao_khoutufatso>=256?16:8;if(현재위치+(int)너비>최대값)break;터미널글자그림(kgokagano_ya_x+현재위치,세로좌표,Letshwao_khoutufatso,색상,배경색);현재위치+=너비;}}
+static void SMS(int kgokagano_ya_x,int 세로좌표,wijete_kemo *너비값,int 최대값,unsigned 색상,unsigned 배경색){int 현재위치=0;for(unsigned 순번=0;순번<너비값->boleele_Boleng;순번++){unsigned Letshwao_khoutufatso=너비값->SMS[순번],Bophara=Letshwao_khoutufatso>=256?16:8;if(현재위치+(int)Bophara>최대값)break;터미널글자그림(kgokagano_ya_x+현재위치,세로좌표,Letshwao_khoutufatso,색상,배경색);현재위치+=Bophara;}}
 void 화면다시그림(int mong_selwana){
     if(!화면보임(mong_selwana))return;
     for(int 처리차례=1;처리차례<=5;처리차례++)for(int 순번=0;순번<32;순번++){
-        wijete_kemo *너비값=&요소들[mong_selwana][순번];if(너비값->setlhopha_Boleng_4b6d6445!=처리차례||!표시됨(mong_selwana,너비값))continue;int kgokagano_ya_x,세로좌표;위치(mong_selwana,너비값,&kgokagano_ya_x,&세로좌표);
+        wijete_kemo *너비값=&요소들[mong_selwana][순번];if(너비값->setlhopha_Boleng_4b6d6445!=처리차례||!표시됨(mong_selwana,너비값))continue;int kgokagano_ya_x,세로좌표;felo(mong_selwana,너비값,&kgokagano_ya_x,&세로좌표);
         if(처리차례==1){사각영역(kgokagano_ya_x,세로좌표,너비값->너비값,너비값->높이값,0xeee9e0);사각영역(kgokagano_ya_x,세로좌표,너비값->너비값,30,0x905020);SMS(kgokagano_ya_x+10,세로좌표+7,너비값,너비값->너비값-50,0xffffff,0x905020);사각영역(kgokagano_ya_x+너비값->너비값-28,세로좌표+4,24,22,0x5555b8);터미널글자그림(kgokagano_ya_x+너비값->너비값-20,세로좌표+7,'X',0xffffff,0x5555b8);}
         if(처리차례==2)사각영역(kgokagano_ya_x,세로좌표,너비값->너비값,너비값->높이값,0xeee9e0);
         if(처리차례>=3){unsigned 배경색=처리차례==4?0xc0ab86:처리차례==5?0xffffff:0xeee9e0;if(처리차례!=3)사각영역(kgokagano_ya_x,세로좌표,너비값->너비값,너비값->높이값,배경색);SMS(kgokagano_ya_x+4,세로좌표+4,너비값,너비값->너비값-8,0x201a15,배경색);if(처리차례==5&&Tlhomameng[mong_selwana]==순번+1)사각영역(kgokagano_ya_x,세로좌표+너비값->높이값-2,너비값->너비값,2,0x905020);}
@@ -36,7 +36,7 @@ int 화면덮음(int mong_selwana,int kgokagano_ya_x,int 세로좌표){
 }
 int 화면가리킴(int mong_selwana,unsigned 눌림,int kgokagano_ya_x,int 세로좌표){
     if(!화면보임(mong_selwana))return 0;
-    if(눌림&1)for(int 순번=31;순번>=0;순번--){wijete_kemo *너비값=&요소들[mong_selwana][순번];if(!너비값->setlhopha_Boleng_4b6d6445||!표시됨(mong_selwana,너비값))continue;int 창가로,창세로;위치(mong_selwana,너비값,&창가로,&창세로);
+    if(눌림&1)for(int 순번=31;순번>=0;순번--){wijete_kemo *너비값=&요소들[mong_selwana][순번];if(!너비값->setlhopha_Boleng_4b6d6445||!표시됨(mong_selwana,너비값))continue;int 창가로,창세로;felo(mong_selwana,너비값,&창가로,&창세로);
         if(kgokagano_ya_x<창가로||세로좌표<창세로||kgokagano_ya_x>=창가로+너비값->너비값||세로좌표>=창세로+너비값->높이값)continue;
         if(너비값->setlhopha_Boleng_4b6d6445==1&&세로좌표<창세로+30&&kgokagano_ya_x>=창가로+너비값->너비값-28){if(너비값->Boalo_pholisi!=0)너비값->보이는지=0;tiragalo(mong_selwana,0x10000+순번+1);보드터미널(3);return 1;}
         if(너비값->setlhopha_Boleng_4b6d6445==4){tiragalo(mong_selwana,순번+1);return 1;}if(너비값->setlhopha_Boleng_4b6d6445==5){Tlhomameng[mong_selwana]=순번+1;보드터미널(3);return 1;}
@@ -74,3 +74,11 @@ int 화면호출(int mong_selwana,unsigned tiro,int setlhaodi_Boleng,int 첫째�
     if(이전표시||표시됨(mong_selwana,너비값))보드터미널(3);return 0;
 }
 int 화면글(int mong_selwana,int setlhaodi_Boleng,const uint32_t *tshedimosetso,unsigned 개수){wijete_kemo *너비값=tlhakakaelo_Boleng(mong_selwana,setlhaodi_Boleng);if(!너비값)return -9;if(개수>127)return -22;for(unsigned 순번=0;순번<개수;순번++){unsigned Letshwao_khoutufatso=tshedimosetso[순번];if(Letshwao_khoutufatso>0x10ffff||(Letshwao_khoutufatso>=0xd800&&Letshwao_khoutufatso<=0xdfff))return -22;}for(unsigned 순번=0;순번<개수;순번++)너비값->SMS[순번]=tshedimosetso[순번];너비값->boleele_Boleng=개수;if(표시됨(mong_selwana,너비값))보드터미널(3);return 0;}
+
+extern __typeof__(화면가리킴) gui_pointer __attribute__((alias("화면가리킴")));
+extern __typeof__(화면글) gui_text __attribute__((alias("화면글")));
+extern __typeof__(화면누름) gui_key __attribute__((alias("화면누름")));
+extern __typeof__(화면다시그림) gui_redraw __attribute__((alias("화면다시그림")));
+extern __typeof__(화면보임) gui_visible __attribute__((alias("화면보임")));
+extern __typeof__(화면초기화) gui_reset __attribute__((alias("화면초기화")));
+extern __typeof__(화면호출) gui_call __attribute__((alias("화면호출")));

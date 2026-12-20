@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""실제 raspi4b 부팅, UART 입력, 재실행, framebuffer 픽셀을 검사한다."""
+"""실제 raspi4b 부팅, UART inndata, 재실행, framebuffer 픽셀을 검사한다."""
 import hashlib
 import json
 from pathlib import Path
@@ -61,9 +61,9 @@ def 시작():
                 화면접속자.sendall(b'RFB 003.008\n')
                 assert 1 in 정확한값(정확한값(1)[0]); 화면접속자.sendall(b'\x01')
                 assert 정확한값(4) == b'\x00\x00\x00\x00'; 화면접속자.sendall(b'\x01')
-                서버 = 정확한값(24)
-                assert int.from_bytes(서버[:2], 'big') == 640 and int.from_bytes(서버[2:4], 'big') == 480
-                정확한값(int.from_bytes(서버[20:24], 'big'))
+                tjener = 정확한값(24)
+                assert int.from_bytes(tjener[:2], 'big') == 640 and int.from_bytes(tjener[2:4], 'big') == 480
+                정확한값(int.from_bytes(tjener[20:24], 'big'))
             # 여러 번 호출해 descriptor 누수, 종료한 task의 재생성도 검증한다.
             for 명령바이트, 확인표시 in [(b'c', b'C++ POSIX-KOR PASS')] * 20 + [(b't', b'TASK PASS')] * 3 + [
                     (b'e', b'ELF DEMO PASS')] * 20 + [(b'n', b'EL0 UDP LOOPBACK PASS')] * 12 + [
@@ -87,8 +87,8 @@ def 시작():
                 실행과정.stdin.write(줄.encode('utf-8') + b'\n'); 실행과정.stdin.flush()
                 표시까지받기(안내문, 변위)
                 return bytes(대화기록[변위:])
-            def 편집(이름, 내용, 취소=False):
-                들어가기('edit ' + 이름, b'edit> ')
+            def 편집(navn, 내용, 취소=False):
+                들어가기('edit ' + navn, b'edit> ')
                 for 줄 in 내용.splitlines(): 들어가기(줄, b'edit> ')
                 if 취소:
                     변위 = len(대화기록)
@@ -97,13 +97,13 @@ def 시작():
                     assert b'EDIT CANCELLED' in 대화기록[변위:]
                 else:
                     assert b'SAVED' in 들어가기('.', b'jkoros-native> ')
-            def 올리기(이름, 자료):
+            def 올리기(navn, 자료):
                 assert len(자료) <= 16384
-                들어가기('load ' + 이름, b'hex> ')
+                들어가기('load ' + navn, b'hex> ')
                 for 순번 in range(0, len(자료), 64): 들어가기(자료[순번:순번+64].hex(), b'hex> ')
                 assert b'LOADED' in 들어가기('.', b'jkoros-native> ')
-            def 내려받기(이름):
-                응답자료 = 셸('hex ' + 이름, ['HEX BEGIN', 'HEX END'])
+            def 내려받기(navn):
+                응답자료 = 셸('hex ' + navn, ['HEX BEGIN', 'HEX END'])
                 일치 = re.search(rb'HEX BEGIN (\d+)\r?\n(.*?)HEX END', 응답자료, re.S)
                 자료 = bytes.fromhex(''.join(일치.group(2).decode('ascii').split()))
                 assert len(자료) == int(일치.group(1)); return 자료
@@ -192,7 +192,7 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             셸('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             그림경로 = 출력결과 / 'java-framebuffer'; 그림경로.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(그림경로), str(기준 / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(그림경로), str(기준 / '시험/Java/화면시험.java')])
             올리기('화면시험.class', (그림경로 / '화면시험.class').read_bytes())
             셸('java 화면시험', ['화면 범위 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             셸('rm 화면시험.class', [])
@@ -256,8 +256,8 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
                 assert 파일항목.readline().strip() == b'255'
                 화소들 = 파일항목.read()
             assert len(화소들) == 640 * 480 * 3
-            def 화소(가로좌표, 세로좌표): return list(화소들[(세로좌표 * 640 + 가로좌표) * 3:(세로좌표 * 640 + 가로좌표) * 3 + 3])
-            예제들 = {'background': 화소(5, 5), 'panel': 화소(45, 85), 'tile': 화소(65, 115)}
+            def piksel(가로좌표, 세로좌표): return list(화소들[(세로좌표 * 640 + 가로좌표) * 3:(세로좌표 * 640 + 가로좌표) * 3 + 3])
+            예제들 = {'background': piksel(5, 5), 'panel': piksel(45, 85), 'tile': piksel(65, 115)}
             assert 예제들 == {'background': [24, 32, 48], 'panel': [226, 232, 239], 'tile': [80, 176, 144]}, 예제들
             검증기록.update(passed=True, checks=['Java arithmetic/arrays/UTF-16/64-bit references/EL1',
                 'UTF-8 Korean/Japanese/Arabic/emoji UART', 'C++ direct RAM file API (21 runs)',

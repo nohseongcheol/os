@@ -35,7 +35,7 @@ def നടപ്പിലാക്കുക():
     ഫോണ്ട്_ഡാറ്റാ = (പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം / 'vendor/terminal-font.bin').read_bytes()
     if len(ഫോണ്ട്_ഡാറ്റാ) != 65616 * 32 or hashlib.sha256(ഫോണ്ട്_ഡാറ്റാ).hexdigest() != ഫോണ്ട്_വിവരം['sha256']:
         raise SystemExit('ടെ_ര്മിനല് ഫോണ്ട്_മൂല്യം വലിപ്പം/SHA256 불일치')
-    എക്_സ്_പോർട്ടുചെയ്യുക_పట్టిక = {'jshell_interactive': '셸입출력.വിവര_സാങ്കേതികവിദ്യ_ഇടപെടാനുതകുന്ന', 'jshell_output': '셸입출력.ഫലം', 'jshell_input': '셸입출력.입력', 'java_task': 'കെര്_ണല്.작업', 'jfs_path_start': 'മെമ്മറി_ഫയലുകൾ.പാത_ആരംഭം',
+    എക്_സ്_പോർട്ടുചെയ്യുക_పట్టిక = {'jshell_interactive': '셸입출력.വിവര_സാങ്കേതികവിദ്യ_ഇടപെടാനുതകുന്ന', 'jshell_output': '셸입출력.ഫലം', 'jshell_input': '셸입출력.ഇന്പുട്ട്', 'java_task': 'കെര്_ണല്.작업', 'jfs_path_start': 'മെമ്മറി_ഫയലുകൾ.പാത_ആരംഭം',
                'jfs_path_byte': 'മെമ്മറി_ഫയലുകൾ.പാത_బైట్', 'jfs_open': 'മെമ്മറി_ഫയലുകൾ.തുറക്കുക',
                'jfs_read': 'മെമ്മറി_ഫയലുകൾ.വായന', 'jfs_write': 'മെമ്മറി_ഫയലുകൾ.എഴുത്തു്',
                'jfs_seek': 'മെമ്മറി_ഫയലുകൾ.തിരയുക_പദവി', 'jfs_close': 'മെമ്മറി_ഫയലുകൾ.അടയ്ക്കു',
@@ -58,7 +58,7 @@ def നടപ്പിലാക്കുക():
         if nbsp_ചിഹ്നം_മൂല്യം.startswith('jstream_') or nbsp_ചിഹ്നം_മൂല്യം.startswith('jnet_') and nbsp_ചിഹ്നം_മൂല്യം not in ('jnet_put', 'jnet_get'):
             എക്_സ്_പോർട്ടുചെയ്യുക_పట్టిక[nbsp_ചിഹ്നം_മൂല്യം.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = എക്_സ്_പോർട്ടുചെയ്യുക_పట్టిక.pop(nbsp_ചിഹ്നം_മൂല്യം)
     예제들 = ['public final class ബണ്ടിൽ { public static void തയ്യാറാക്കുക() {']
-    for വഴി in sorted((പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം / '예제').iterdir()):
+    for വഴി in sorted((പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം / 'ഉദാഹരണം').iterdir()):
         if വഴി.is_file():
             예제들.append('명령해석기.സ്ഥിരമായ_ഫയല്(%s, %s);' %
                 (json.dumps(വഴി.name), json.dumps(വഴി.read_text(encoding='utf-8'), ensure_ascii=True)))

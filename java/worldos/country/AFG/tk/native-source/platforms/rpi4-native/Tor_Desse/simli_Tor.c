@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[고리개수][bufer_ölçegi_üýtget];
     unsigned char iber[고리개수][bufer_ölçegi_üýtget];
     uint16_t 소비, 생산;
-    int 물리주소, Taýýarla, 속도;
+    int 물리주소, Taýýarla, tizlik;
     uint32_t 집계[5];
     uintptr_t 다음확인;
 } simli_baha __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *enjam_baha) {
         물리읽기(BRGPHY_MII_BMSR);
         int ýagdaý_baha = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned usul_reje = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = usul_reje == 7 ? 1000 : usul_reje == 5 ? 100 : usul_reje == 2 ? 10 : 0;
-        simli_baha.속도 = ýagdaý_baha >= 0 && (ýagdaý_baha & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (simli_baha.속도) {
+        int tizlik = usul_reje == 7 ? 1000 : usul_reje == 5 ? 100 : usul_reje == 2 ? 10 : 0;
+        simli_baha.tizlik = ýagdaý_baha >= 0 && (ýagdaý_baha & BRGPHY_BMSR_LINK) ? tizlik : 0;
+        if (simli_baha.tizlik) {
             uint32_t Düzümler = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Düzümler &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Düzümler | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Düzümler = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Düzümler | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Düzümler | (tizlik == 1000 ? GENET_UMAC_CMD_SPEED_1000 : tizlik == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(enjam_baha)) netif_set_link_up(enjam_baha);
         } else if (netif_is_link_up(enjam_baha)) netif_set_link_down(enjam_baha);
     }
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *enjam_baha) {
     }
 }
 uint32_t 유선망집계(unsigned girizmeklik_baha) {
-    return girizmeklik_baha < 5 ? simli_baha.집계[girizmeklik_baha] : girizmeklik_baha == 5 ? simli_baha.속도 : girizmeklik_baha == 6 ? simli_baha.Taýýarla : 0;
+    return girizmeklik_baha < 5 ? simli_baha.집계[girizmeklik_baha] : girizmeklik_baha == 5 ? simli_baha.tizlik : girizmeklik_baha == 6 ? simli_baha.Taýýarla : 0;
 }

@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) Verktøy/eksportere_SDK.py
 
-.PHONY: 모두 bygg_System Utfør_kommando 시험 통신 stasjonær_vise BILDE_VERDI utviklingspakke
+.PHONY: 모두 bygg_System Utfør_kommando 시험 kommunikasjon stasjonær_vise BILDE_VERDI utviklingspakke
 모두: all
 bygg_System: build
 Utfør_kommando: run
 시험: test
-통신: network
+kommunikasjon: network
 stasjonær_vise: desktop
 BILDE_VERDI: image
 utviklingspakke: sdk

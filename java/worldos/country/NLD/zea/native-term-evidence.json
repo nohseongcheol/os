@@ -38,5 +38,154 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "Fout",
+      "파일": "Bestand",
+      "도구": "Ulpmiddels",
+      "취소": "Afbreke",
+      "파일명": "Bestandsnaem",
+      "둘": "tweê",
+      "색": "kleur",
+      "암호": "Wachtwoôrd",
+      "오른쪽": "rechts",
+      "왼쪽": "lienks",
+      "이름": "naem",
+      "하나": "eên",
+      "둘째": "twìdes",
+      "셋째": "derde",
+      "첫째": "êêsten",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "도구": [
+      "Ulpmiddels",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "tweê",
+      "wikt/two",
+      {
+        "entry_language": "Zealandic",
+        "form": "twêe",
+        "language": "dum",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "twìdes",
+      "number-tables/zeelandic.htm"
+    ],
+    "색": [
+      "kleur",
+      "wd/Q1075"
+    ],
+    "셋째": [
+      "derde",
+      "number-tables/zeelandic.htm"
+    ],
+    "암호": [
+      "Wachtwoôrd",
+      "mw/userlogin-yourpassword"
+    ],
+    "오른쪽": [
+      "rechts",
+      "wikt/right"
+    ],
+    "왼쪽": [
+      "lienks",
+      "wikt/left"
+    ],
+    "이름": [
+      "naem",
+      "wd/Q82799"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "êêsten",
+      "number-tables/zeelandic.htm"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "eên",
+      "wikt/one",
+      {
+        "entry_language": "Zealandic",
+        "form": "êen",
+        "language": "dum",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "number-tables/zeelandic.htm": {
+      "language": "Zeelandic",
+      "sha256": "810f627be01237ce997793f9f188fcc78fcb7229e2110f04d571d8a5ef693c66",
+      "url": "https://www.omniglot.com/language/numbers/zeelandic.htm"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
   }
 }

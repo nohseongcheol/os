@@ -34,7 +34,7 @@ def tlhama_modirisi_sebaka(기준경로, 저장소경로, 시언어번역기, �
         mofuta_tsela = Path(작업경로)
         diragatsa_Taelo(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', mofuta_tsela, '-sourcepath', mofuta_tsela, '-d', mofuta_tsela] +
-            [자료위치 for 자료위치 in sorted((저장소경로 / 'os/modirisi/자바').glob('*.java')) if 자료위치.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [자료위치 for 자료위치 in sorted((저장소경로 / 'os/modirisi/Java').glob('*.java')) if 자료위치.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         diragatsa_Taelo(['sh', 저장소경로 / 'compiler/미리번역.sh', '--entry', 'sediriswa_tsenyo.dirisa',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(mofuta_tsela.glob('*.class')))
     압축해제경로 = 기준경로 / 'vendor/uzlib'

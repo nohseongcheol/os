@@ -35,48 +35,48 @@ def 시작():
             결과=보내기(줄.encode()+b'\n')
             for 값 in 예상결과: assert 값 in 결과, (줄,값,결과)
             return 결과
-        def 파일(이름):
-            글=셸('hex '+이름,'HEX BEGIN','HEX END'); 찾은결과=re.search(r'HEX BEGIN (\d+)\n(.*?)HEX END',글,re.S)
+        def Failo(rĩĩtwa):
+            글=셸('hex '+rĩĩtwa,'HEX BEGIN','HEX END'); 찾은결과=re.search(r'HEX BEGIN (\d+)\n(.*?)HEX END',글,re.S)
             자료=bytes.fromhex(''.join(찾은결과.group(2).split())); assert len(자료)==int(찾은결과.group(1)); return 자료
         try:
             수신하기(b'jkoros-native> ')
             셸('mkdir 작업; cd 작업; pwd','/작업')
             셸('mkdir 하위; echo "한글 자료 😀" > 인사.txt')
-            assert 파일('인사.txt')=='한글 자료 😀\n'.encode()
+            assert Failo('인사.txt')=='한글 자료 😀\n'.encode()
             셸('cp 인사.txt 복사.txt; mv 복사.txt 하위/옮김.txt; cat 하위/옮김.txt','한글 자료 😀')
             셸('cd 하위; cat ../인사.txt; cat /작업/인사.txt; pwd','한글 자료 😀','/작업/하위')
             셸('cd ..; rmdir 하위; echo $?','1\n')
             셸('rm 하위/옮김.txt; rmdir 하위; touch 빈파일; wc -c 빈파일','0\n')
-            셸('cp 인사.txt 인사.txt; echo $?','1\n'); assert 파일('인사.txt')=='한글 자료 😀\n'.encode()
+            셸('cp 인사.txt 인사.txt; echo $?','1\n'); assert Failo('인사.txt')=='한글 자료 😀\n'.encode()
             셸('export 인사=누리; echo "$인사:${PWD}"; false && echo BAD || echo GOOD','누리:/작업','GOOD')
-            assert b'BAD\n' not in 파일('인사.txt')
+            assert b'BAD\n' not in Failo('인사.txt')
             셸("echo '$인사' > 리터럴; echo $인사 >> 리터럴")
-            assert 파일('리터럴')=='$인사\n누리\n'.encode()
+            assert Failo('리터럴')=='$인사\n누리\n'.encode()
             셸('echo one > 문장; echo two >> 문장; echo three >> 문장')
-            셸('cat < 문장 | grep t | tee 추림 | wc -l','2\n'); assert 파일('추림')==b'two\nthree\n'
-            셸('head -n 1 문장 > 앞; tail -n 1 문장 > 뒤'); assert 파일('앞')==b'one\n'; assert 파일('뒤')==b'three\n'
+            셸('cat < 문장 | grep t | tee 추림 | wc -l','2\n'); assert Failo('추림')==b'two\nthree\n'
+            셸('head -n 1 문장 > 앞; tail -n 1 문장 > 뒤'); assert Failo('앞')==b'one\n'; assert Failo('뒤')==b'three\n'
             셸('grep absent 문장; echo $?','1\n')
             셸('echo untouched > 보호')
-            셸('echo destroyed > 보호 |','명령이 빠졌습니다'); assert 파일('보호')==b'untouched\n'
+            셸('echo destroyed > 보호 |','명령이 빠졌습니다'); assert Failo('보호')==b'untouched\n'
             셸('echo "oops','따옴표가 닫히지 않았습니다')
             셸('echo bad &','뒤에서 실행하는 작업은 지원하지 않습니다')
-            셸('echo bad 2> 보호','번호를 지정한 파일 서술자 입출력 전환'); assert 파일('보호')==b'untouched\n'
+            셸('echo bad 2> 보호','번호를 지정한 Failo 서술자 입출력 전환'); assert Failo('보호')==b'untouched\n'
             셸('rm 빈파일 리터럴 문장 추림 앞 뒤 보호')
             검증기록['checks'].append('directories/relative and absolute paths/cp/mv/unlink/rmdir/variables/conditions/redirects/pipes/filters/errors')
             # EL0 stdout reaches pipeline, without the shell exit marker leaking into data.
             셸("python -c 'print(123)' | wc -c",'4\n')
-            셸("python -c 'print(456)' > 프로그램.txt"); assert 파일('프로그램.txt')==b'456\n'
+            셸("python -c 'print(456)' > 프로그램.txt"); assert Failo('프로그램.txt')==b'456\n'
             셸("echo input | python -c 'import jkoros; print(jkoros.stdin(64)); print(jkoros.stdin(64))'", "b'input\\n'", "b''")
             셸("python -c 'import jkoros; print(jkoros.stdin(64)); print(jkoros.stdin(64))' < 프로그램.txt", "b'456\\n'", "b''")
             셸("python -c 'print(\"x\"*17000)' | wc -c", '오류 -28')
             셸('echo recovered | wc -c','10\n')
             셸("python -c 'import jkoros; print(jkoros.read("+'"/작업/프로그램.txt"'+"))'",'456','exit 0')
             셸('cd /; javac Hello.java','Compiled:','exit 0')
-            셸('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in 파일('/작업/자바.txt')
+            셸('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Failo('/작업/Java.txt')
             셸('cd 작업; echo "echo script > 실행결과" > 명령.sh; echo "false || echo recovered >> 실행결과" >> 명령.sh; sh 명령.sh')
-            assert 파일('실행결과')==b'script\nrecovered\n'
+            assert Failo('실행결과')==b'script\nrecovered\n'
             셸('rm 실행결과; echo "exit 7" > 종료.sh; sh 종료.sh; echo $?','7\n')
-            셸('rm 종료.sh 명령.sh 프로그램.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            셸('rm 종료.sh 명령.sh 프로그램.txt Java.txt 인사.txt; cd /; rmdir 작업')
             검증기록['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             셸('echo history-proof','history-proof')
             결과=보내기(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert 결과.count('history-proof')>=2, 결과
@@ -93,8 +93,8 @@ def 시작():
                 접속자.settimeout(10); 접속자.connect(str(모의제어접속))
                 with 접속자.makefile('rwb') as 흐름:
                     json.loads(흐름.readline())
-                    def 호출(이름,인수배열=None):
-                        통신문={'execute':이름}
+                    def 호출(rĩĩtwa,인수배열=None):
+                        통신문={'execute':rĩĩtwa}
                         if 인수배열: 통신문['arguments']=인수배열
                         흐름.write((json.dumps(통신문)+'\n').encode()); 흐름.flush()
                         while True:

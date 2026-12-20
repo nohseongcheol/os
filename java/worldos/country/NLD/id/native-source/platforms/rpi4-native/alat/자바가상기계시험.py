@@ -13,7 +13,7 @@ def jalankan():
     출력결과 = Tugas_akar / 'build/verification/jvm'
     Kelas_jalur = 출력결과 / 'classes'; Kelas_jalur.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = Tugas_akar / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((Tugas_akar / 'pengujian/자바').rglob('*.java'))
+    원문목록 = sorted((Tugas_akar / 'pengujian/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(Kelas_jalur)] + [str(string_data) for string_data in 원문목록])
     시험목록 = [('객체시험', ['wallpaper_VALUE', 'cabang_VALUE', '계산가능']), ('예외시험', []), ('모음시험', []),
              ('가닥시험', ['penghitung_VALUE', 'tugas_Tugas', 'alur_VALUE']), ('한글시험', []), ('통신시험', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('validasi.꾸러미시험', []), ('진입호환시험', [])]
@@ -27,7 +27,7 @@ def jalankan():
             명령인수 = ['python3', str(Tugas_akar / 'alat/Jalankan_file.py'), str(Kelas_jalur / (Nama_2.replace('.', '/') + '.class'))]
             if '.' in Nama_2: 명령인수 += ['--class-name', Nama_2]
             for sertakan in 포함인수: 명령인수 += ['--include', str(Kelas_jalur / (sertakan + '.class'))]
-            if Nama_2 == '한글소스': 명령인수[2] = str(Tugas_akar / 'pengujian/자바/한글소스.java')
+            if Nama_2 == '한글소스': 명령인수[2] = str(Tugas_akar / 'pengujian/Java/한글소스.java')
             Selesai_jumlah = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             aktual_KR = Selesai_jumlah.stdout.decode('utf-8').replace('\r\n', '\n')
             (출력결과 / (Nama_2 + '.log')).write_text(aktual_KR, encoding='utf-8')

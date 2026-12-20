@@ -5,9 +5,9 @@ import java.util.Arrays;
 
 /** VGA 문자 방식과 같은 80x25 문자 skærmbillede 모형이다. */
 public final class tegn_vise {
-    public static final int 너비 = 80;
-    public static final int 높이 = 25;
-    private final char[] 문자들 = new char[너비 * 높이];
+    public static final int bredde = 80;
+    public static final int højde = 25;
+    private final char[] 문자들 = new char[bredde * højde];
     private int 가로;
     private int Lodret_placere;
 
@@ -24,11 +24,11 @@ public final class tegn_vise {
             } else {
                 문자출력(가로++, Lodret_placere, 문자);
             }
-            if (가로 >= 너비) {
+            if (가로 >= bredde) {
                 가로 = 0;
                 Lodret_placere++;
             }
-            if (Lodret_placere >= 높이) {
+            if (Lodret_placere >= højde) {
                 위로밀기();
             }
         }
@@ -36,7 +36,7 @@ public final class tegn_vise {
 
     public char 문자(int 가로, int Lodret_placere) {
         bekræfte_placere(가로, Lodret_placere);
-        return 문자들[Lodret_placere * 너비 + 가로];
+        return 문자들[Lodret_placere * bredde + 가로];
     }
 
     public void slette_post() {
@@ -47,17 +47,17 @@ public final class tegn_vise {
 
     private void 문자출력(int 가로, int Lodret_placere, char 문자) {
         bekræfte_placere(가로, Lodret_placere);
-        문자들[Lodret_placere * 너비 + 가로] = 문자;
+        문자들[Lodret_placere * bredde + 가로] = 문자;
     }
 
     private void 위로밀기() {
-        System.arraycopy(문자들, 너비, 문자들, 0, 너비 * (높이 - 1));
-        Arrays.fill(문자들, 너비 * (높이 - 1), 문자들.length, ' ');
-        Lodret_placere = 높이 - 1;
+        System.arraycopy(문자들, bredde, 문자들, 0, bredde * (højde - 1));
+        Arrays.fill(문자들, bredde * (højde - 1), 문자들.length, ' ');
+        Lodret_placere = højde - 1;
     }
 
     private void bekræfte_placere(int 가로, int Lodret_placere) {
-        if (가로 < 0 || 가로 >= 너비 || Lodret_placere < 0 || Lodret_placere >= 높이) {
+        if (가로 < 0 || 가로 >= bredde || Lodret_placere < 0 || Lodret_placere >= højde) {
             throw new IllegalArgumentException("skærmbillede 위치가 올바르지 않습니다.");
         }
     }

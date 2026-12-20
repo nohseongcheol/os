@@ -20,8 +20,8 @@ static mp_obj_t unda_faili_kipengee(size_t 개수, const mp_obj_t *인수, mp_ma
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, unda_faili_kipengee);
 
 mp_uint_t mp_hal_stdout_tx_strn(const char *SMS, size_t urefu_thamani) {
-    intptr_t 결과 = 사용자호출(1, 1, (uintptr_t)SMS, urefu_thamani, 0, 0, 0);
-    return 결과 < 0 ? 0 : 결과;
+    intptr_t tokeo = 사용자호출(1, 1, (uintptr_t)SMS, urefu_thamani, 0, 0, 0);
+    return tokeo < 0 ? 0 : tokeo;
 }
 void mp_hal_stdout_tx_str(const char *tungo_data) { mp_hal_stdout_tx_strn(tungo_data, strlen(tungo_data)); }
 void mp_hal_stdout_tx_strn_cooked(const char *tungo_data, size_t 개수) { mp_hal_stdout_tx_strn(tungo_data, 개수); }
@@ -92,3 +92,5 @@ int mtumiaji_Anza(int 미사용값) {
     }
     mp_deinit(); return hali_thamani;
 }
+
+extern __typeof__(mtumiaji_Anza) user_start __attribute__((alias("mtumiaji_Anza")));

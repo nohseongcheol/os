@@ -30,7 +30,7 @@ def നടപ്പിലാക്കുക():
     if വകുപ്പ്_മൂല്യം not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         പാഴ്_സർ.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(ആര്_ഗ്യുമെന്_റ്_അരേ.arguments) > 7 or any(len(സ്ട്രിംഗ്_ഡാറ്റാ.encode('utf-8')) > 255 or '\n' in സ്ട്രിംഗ്_ഡാറ്റാ or '\r' in സ്ട്രിംഗ്_ഡാറ്റാ for സ്ട്രിംഗ്_ഡാറ്റാ in ആര്_ഗ്യുമെന്_റ്_അരേ.arguments):
-        പാഴ്_സർ.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        പാഴ്_സർ.error('인수는 ഏറ്റവും_കൂടിയ 7개, 각각 UTF-8 255바이트 이하입니다.')
     ഐച്ഛികങ്ങള് = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if ആര്_ഗ്യുമെന്_റ്_അരേ.vnc: ഐച്ഛികങ്ങള് += ['-vnc', ആര്_ഗ്യുമെന്_റ്_അരേ.vnc]
     പ്രക്രിയ = subprocess.Popen(ആജ്ഞ() + ഐച്ഛികങ്ങള്, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)

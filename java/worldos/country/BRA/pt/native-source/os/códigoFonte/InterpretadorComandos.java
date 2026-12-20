@@ -1,9 +1,9 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 디스크 Escrita 없이 동작하는 작은 직렬/PS2 InterpretadorComandos. */
+/** 디스크 Escrita 없이 동작하는 작은 valorDaPortaSérie/PS2 InterpretadorComandos. */
 public final class InterpretadorComandos {
     static int[] entrada_VALOR = new int[128];
     static int duração_VALOR = 0;
-    static boolean 앞줄복귀 = false;
+    static boolean voltarÀLinhaAnterior = false;
     static boolean linha_estouro = false;
 
     static boolean comando(String Nome) {
@@ -24,8 +24,8 @@ public final class InterpretadorComandos {
         if (duração_VALOR == 0) return;
         if (comando("help")) mostrar_ajuda();
         else if (comando("sync")) {
-            int resultado = 파일보존.sincronizar();
-            SMS_Terminal.Escrita("Sync: "); SMS_Terminal.gravar_número(resultado); SMS_Terminal.문자(10);
+            int resultado = preservarArquivo.sincronizar();
+            SMS_Terminal.Escrita("Sync: "); SMS_Terminal.gravar_número(resultado); SMS_Terminal.Caracteres(10);
         }
         else if (comando("ls")) Memória_sistema_de_arquivos.entrada_Lista_f07b3200();
         else if (comando("edit")) Memória_sistema_de_arquivos.comando(entrada_VALOR, 4, duração_VALOR, 0);
@@ -33,7 +33,7 @@ public final class InterpretadorComandos {
         else if (comando("rm")) Memória_sistema_de_arquivos.comando(entrada_VALOR, 2, duração_VALOR, 2);
         else if (comando("java") || comando("javac")) {
             int resultado = execução_gerente.Executar_comando(entrada_VALOR, 0, duração_VALOR);
-            SMS_Terminal.Escrita("Exit: "); SMS_Terminal.gravar_número(resultado); SMS_Terminal.문자(10);
+            SMS_Terminal.Escrita("Exit: "); SMS_Terminal.gravar_número(resultado); SMS_Terminal.Caracteres(10);
         }
         else if (comando("apps")) execução_gerente.entrada_Lista_f07b3200();
         else if (comando("net")) rede_pilha.Estado_VALOR();
@@ -43,9 +43,9 @@ public final class InterpretadorComandos {
         } else if (comando("info")) {
             SMS_Terminal.Escrita("JKOROS: Java AOT / x86 32-bit / embedded subset JVM / polling kernel\n");
         } else if (comando("mem")) {
-            SMS_Terminal.Escrita("위쪽 Memória_VALOR email_região(KiB): "); SMS_Terminal.gravar_número(Memória_região.MAIÚSCULA_Memória_dimensionar());
+            SMS_Terminal.Escrita("ladoSuperior Memória_VALOR email_região(KiB): "); SMS_Terminal.gravar_número(Memória_região.MAIÚSCULA_Memória_dimensionar());
             SMS_Terminal.Escrita("\n배열 동적 Memória_VALOR email_região(byte_VALOR): "); SMS_Terminal.gravar_número(celular_VALOR.MATRIZ_uso());
-            SMS_Terminal.Escrita(" / 262144\n작업 email_região seção_VALOR: "); SMS_Terminal.gravar_número(Memória_região.사용개수());
+            SMS_Terminal.Escrita(" / 262144\n작업 email_região seção_VALOR: "); SMS_Terminal.gravar_número(Memória_região.númeroDeEntradasUsadas());
             SMS_Terminal.Escrita(" / 8 (각 4096바이트)\n");
         } else if (comando("alloc")) {
             int ÍNDICE = Memória_região.alocar_Armazenamento();
@@ -55,35 +55,35 @@ public final class InterpretadorComandos {
                 SMS_Terminal.Escrita(Memória_região.devolver_RC(entrada_VALOR[5] - '0') ? "반환됨\n" : "할당되지 않은 seção_VALOR\n");
             } else SMS_Terminal.Escrita("사용법: free 0..7\n");
         } else if (comando("echo")) {
-            for (int ÍNDICE = 5; ÍNDICE < duração_VALOR; ÍNDICE++) SMS_Terminal.문자(entrada_VALOR[ÍNDICE]);
-            SMS_Terminal.문자(10);
+            for (int ÍNDICE = 5; ÍNDICE < duração_VALOR; ÍNDICE++) SMS_Terminal.Caracteres(entrada_VALOR[ÍNDICE]);
+            SMS_Terminal.Caracteres(10);
         } else if (comando("clear")) SMS_Terminal.apagar_entrada();
         else if (comando("test")) Núcleo.testes();
         else if (comando("halt")) {
             SMS_Terminal.Escrita("HALTED\n");
-            celular_VALOR.정지();
+            celular_VALOR.pararExecução();
         } else SMS_Terminal.Escrita("알 número 없는 명령입니다. help를 입력하세요.\n");
     }
 
     static void aceitar_E_gravar(int VALOR) {
-        if (VALOR == 10 && 앞줄복귀) { 앞줄복귀 = false; return; }
-        앞줄복귀 = VALOR == 13;
+        if (VALOR == 10 && voltarÀLinhaAnterior) { voltarÀLinhaAnterior = false; return; }
+        voltarÀLinhaAnterior = VALOR == 13;
         if (VALOR == 10 || VALOR == 13) {
-            SMS_Terminal.문자(10);
-            if (Memória_sistema_de_arquivos.편집중) Memória_sistema_de_arquivos.Editado_linha(entrada_VALOR, duração_VALOR, linha_estouro);
+            SMS_Terminal.Caracteres(10);
+            if (Memória_sistema_de_arquivos.emEdição) Memória_sistema_de_arquivos.Editado_linha(entrada_VALOR, duração_VALOR, linha_estouro);
             else Processo_VALOR_entrada();
             duração_VALOR = 0;
             linha_estouro = false;
-            SMS_Terminal.Escrita(Memória_sistema_de_arquivos.편집중 ? "...> " : "jkoros> ");
+            SMS_Terminal.Escrita(Memória_sistema_de_arquivos.emEdição ? "...> " : "jkoros> ");
         } else if (VALOR == 8 || VALOR == 127) {
             if (duração_VALOR > 0) {
                 duração_VALOR--;
-                SMS_Terminal.직렬바이트(8); SMS_Terminal.직렬바이트(32); SMS_Terminal.직렬바이트(8);
+                SMS_Terminal.byteDaPortaSérie(8); SMS_Terminal.byteDaPortaSérie(32); SMS_Terminal.byteDaPortaSérie(8);
                 SMS_Terminal.tela_caractere(8);
             }
         } else if (VALOR >= 32 && VALOR < 127 && duração_VALOR < entrada_VALOR.length) {
             entrada_VALOR[duração_VALOR++] = VALOR;
-            SMS_Terminal.문자(VALOR);
+            SMS_Terminal.Caracteres(VALOR);
         } else if (VALOR >= 32 && VALOR < 127) linha_estouro = true;
     }
 
@@ -91,10 +91,10 @@ public final class InterpretadorComandos {
         mostrar_ajuda();
         SMS_Terminal.Escrita("READY\njkoros> ");
         while (true) {
-            int VALOR = SMS_Terminal.직렬읽기();
+            int VALOR = SMS_Terminal.lerDaPortaSérie();
             if (VALOR < 0) VALOR = teclado.Leitura();
             if (VALOR >= 0) aceitar_E_gravar(VALOR);
-            else { rede_pilha.verificar(); celular_VALOR.잠시양보(); }
+            else { rede_pilha.verificar(); celular_VALOR.cederPorInstantes(); }
         }
     }
 }

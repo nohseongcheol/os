@@ -12,7 +12,7 @@ import zipfile
 
 def klasi_færsla_heiti(path):
     """Read this_class, accepting all current constant-pool tags."""
-    from 컴파일러 import 자료읽기, 수정유티에프해독, 컴파일오류
+    from þýðandi import 자료읽기, 수정유티에프해독, 컴파일오류
     r = 자료읽기(Path(path).read_bytes())
     if r.númer('I') != 0xcafebabe:
         raise 컴파일오류('Java klasi_VALUE 표식이 아님: ' + str(path))
@@ -33,7 +33,7 @@ def klasi_færsla_heiti(path):
         elif tag == 15:
             r.Lestur(3)
         else:
-            raise 컴파일오류('알 númer 없는 fasti_VALUE 종류: ' + str(tag))
+            raise 컴파일오류('알 númer 없는 fasti_VALUE stíll: ' + str(tag))
         i += 1
     r.Lestur(2)
     try:
@@ -52,7 +52,7 @@ def c문자열(text):
 
 
 def stofna_færsla(args):
-    from 컴파일러 import 컴파일오류
+    from þýðandi import 컴파일오류
     output = Path(args.output).absolute()
     if ':' in str(output):
         raise 컴파일오류('keyra_skipun Skrá 경로에는 Java klasi_VALUE SLÓÐ 구분자인 콜론(:)을 사용할 númer 없음')
@@ -86,7 +86,7 @@ def stofna_færsla(args):
         for i, p in enumerate(inputs + dependencies):
             if p.is_dir():
                 if p == output.parent or p in output.parents:
-                    raise 컴파일오류('úttak 디렉터리를 포함한 입력 디렉터리는 사용할 númer 없음')
+                    raise 컴파일오류('úttak 디렉터리를 포함한 Inntak 디렉터리는 사용할 númer 없음')
                 dest = lib / ('dependency-' + str(i))
                 shutil.copytree(str(p), str(dest), symlinks=False)
                 paths.append(str(dest.relative_to(app)))
@@ -106,7 +106,7 @@ def stofna_færsla(args):
                 shutil.copy2(str(p), str(dest))
                 paths.append(str(dest.relative_to(app)))
             else:
-                raise 컴파일오류('Aðstoð_VALUE 입력: .java, .class, .jar, klasi_VALUE/리소스 디렉터리')
+                raise 컴파일오류('Aðstoð_VALUE Inntak: .java, .class, .jar, klasi_VALUE/리소스 디렉터리')
             if p.is_file():
                 digests[str(p)] = hashlib.sha256(p.read_bytes()).hexdigest()
         if sources:

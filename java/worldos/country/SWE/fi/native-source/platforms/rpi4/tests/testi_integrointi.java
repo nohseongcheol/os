@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import suomi.자바.*;
+import suomi.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -47,7 +47,7 @@ public class testi_integrointi {
                     vastake_ARVO.getOutputStream().write(leipäteksti);
                 } catch (IOException VIRHE) { throw new UncheckedIOException(VIRHE); }
             });
-            tarkistaa(통신.OTA_ARVO(URI.create("http://127.0.0.1:" + palvelin_ARVO.getLocalPort()), Duration.ofSeconds(30)).body().equals(teksti), "HTTP_TCP");
+            tarkistaa(kommunikaatio.OTA_ARVO(URI.create("http://127.0.0.1:" + palvelin_ARVO.getLocalPort()), Duration.ofSeconds(30)).body().equals(teksti), "HTTP_TCP");
             palaute.get(30, TimeUnit.SECONDS);
         } finally { työntekijä_ARVO.shutdownNow(); }
         tarkistaa(new ProcessBuilder("/bin/echo", "prosessi_ARVO").start().waitFor() == 0, "PROCESS");
@@ -58,7 +58,7 @@ public class testi_integrointi {
                 tarkistaa(fontti_ARVO.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea tekstiruutu = new JTextArea(teksti);
                 tekstiruutu.setFont(fontti_ARVO);
-                JFrame Ikkuna = 화면.Ikkuna("그래픽 vahvista", tekstiruutu, 800, 240);
+                JFrame Ikkuna = kuvaruutu.Ikkuna("그래픽 vahvista", tekstiruutu, 800, 240);
                 BufferedImage piirustus_ARVO = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D sivellin_ARVO = piirustus_ARVO.createGraphics();
                 Ikkuna.paint(sivellin_ARVO); sivellin_ARVO.dispose();

@@ -7,8 +7,8 @@ public final class 핵심 {
     static int 작업오류;
     static int 난수씨 = 17;
 
-    static void 확인(boolean 조건, int 번호) {
-        if (!조건) { 단말.쓰기("FAIL "); 단말.수(번호); 보드.중지(번호); }
+    static void 확인(boolean wäch, int 번호) {
+        if (!wäch) { 단말.쓰기("FAIL "); 단말.수(번호); 보드.중지(번호); }
     }
     static int 분기(int 값) {
         switch (값) { case -100: return 7; case 2: return 9; case 1000: return 11; default: return 3; }

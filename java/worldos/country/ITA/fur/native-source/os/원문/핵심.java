@@ -25,17 +25,17 @@ public final class 핵심 {
     public static void Eseguis() {
         문자단말.준비();
         문자단말.Scrivi("JKOROS NATIVE JAVA\n");
-        문자단말.Scrivi("자바 기계어 커널 Eseguis\n");
-        if (장치.부팅표식() != 0x2badb002) {
+        문자단말.Scrivi("Java 기계어 커널 Eseguis\n");
+        if (Dispositîf.부팅표식() != 0x2badb002) {
             문자단말.Scrivi("BAD MULTIBOOT MAGIC\n");
-            장치.정지();
+            Dispositîf.정지();
         }
-        if (!시험()) 장치.정지();
+        if (!시험()) Dispositîf.정지();
         if (기억공간.위쪽기억크기() < 15360) {
             문자단말.Scrivi("At least 16 MiB RAM required\n");
-            장치.정지();
+            Dispositîf.정지();
         }
-        장치.사용자준비();
+        Dispositîf.사용자준비();
         문자단말.Scrivi("USER ELF: ring 3 / paging / int 0x80\n");
         망장치구동기.준비();
         통신망.과정정리();

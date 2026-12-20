@@ -25,9 +25,9 @@ def הפעלה():
             לבצע_פקודה('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=תוצאה_נתונים/'זרם_ערך.elf'
         subprocess.check_call(['python3',str(ערכת_פיתוח/'compile.py'),str(ערכת_פיתוח/'examples/זרם_ערך.c'),'-o',str(실행파일)])
-        לבצע_פקודה('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        לבצע_פקודה('korean-python',לשקף_בסיס/'예제/한글코딩/인사.py',['--include',str(לשקף_בסיס/'예제/한글코딩/עברית.py')],'안녕하세요 누리')
-        לבצע_פקודה('guest-korean-javac',לשקף_בסיס/'예제/한글코딩/인사.java',[],'안녕하세요 · סך_הכל_ערך=42')
+        לבצע_פקודה('c-stream-queues',실행파일,[],'C posix-kor 연결형 תקשורת PASS')
+        לבצע_פקודה('korean-python',לשקף_בסיס/'דוגמאות/한글코딩/인사.py',['--include',str(לשקף_בסיס/'דוגמאות/한글코딩/עברית.py')],'안녕하세요 누리')
+        לבצע_פקודה('guest-korean-javac',לשקף_בסיס/'דוגמאות/한글코딩/인사.java',[],'안녕하세요 · סך_הכל_ערך=42')
         אימות_דוח['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(תוצאה_נתונים/'report.json').write_text(json.dumps(אימות_דוח,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':הפעלה()

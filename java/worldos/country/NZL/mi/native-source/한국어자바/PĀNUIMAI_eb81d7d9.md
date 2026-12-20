@@ -11,12 +11,12 @@ OpenJDK 11 이상과 함께 쓰는 프로젝트 kaipupuri_uara API다. 표준 Ja
 | tauaha_uara | 제공 기능 |
 |---|---|
 | Kōnae | UTF-8 텍스트·paita_uara Pānuitia/Tuhia, 디렉터리·tāurunga_Rārangi |
-| 문자 | UTF-8 CONVERT_uara, NFC whakanoa_uara, CODE_uara 포인트 수, 언어별 낱말 경계 |
+| 문자 | UTF-8 CONVERT_uara, NFC whakanoa_uara, CODE_uara 포인트 수, 언어별 낱말 kotinga |
 | 통신 | HTTP(S) 요청, 제한시간을 가진 TCP TŪHONO |
 | 작업 | 스레드 whakahaere·합류·대기, 작업 kaupapa_pūwhiri_taupānga |
-| 화면 | Swing 이벤트 처리와 matapihi waihanga |
-| wāhimahi | pūtake whakatika_uara·hanga_pūtake·kawe_tono·kawe_tono Kōnae waihanga 화면 |
+| mata | Swing 이벤트 처리와 matapihi waihanga |
+| wāhimahi | pūtake whakatika_uara·hanga_pūtake·kawe_tono·kawe_tono Kōnae waihanga mata |
 
-`char`는 UTF-16 CODE_uara 단위이므로 이모지 등을 한 글자로 처리할 때 CODE_uara 포인트 또는 문자 경계 API를 사용한다. 파일은 UTF-8로 저장한다. OpenJDK의 모든 Java2D/momotuhi_uara/입력기 조합을 각각 검증한 것은 아니다.
+`char`는 UTF-16 CODE_uara 단위이므로 이모지 등을 한 글자로 처리할 때 CODE_uara 포인트 또는 문자 kotinga API를 사용한다. 파일은 UTF-8로 저장한다. OpenJDK의 모든 Java2D/momotuhi_uara/입력기 조합을 각각 검증한 것은 아니다.
 
 이름은 현재 의미가 분명한 Reo_Māori 용례를 사용했다. 개별 명칭의 역사적 어원 검토를 완료했다고 주장하지 않는다. rauemi_uara 종료와 예외 처리는 표준 API의 계약을 따른다.

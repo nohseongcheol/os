@@ -24,8 +24,8 @@ public final class 전문통로 {
         } catch (java.io.IOException ስህተት) { throw 예외변환.ግቤት_ውጤት(ስህተት); }
         catch (RuntimeException ስህተት) { throw 예외변환.ፈጽም_ትእዛዝ(ስህተት); }
     }
-    public void 대기시간(int 밀리초) throws ግቤት_ውጤት_ልዩነት {
-        try { 통신.대기시간(표준종단, 밀리초);
+    public void 대기시간(int ሚሊሰከንድ) throws ግቤት_ውጤት_ልዩነት {
+        try { 통신.대기시간(표준종단, ሚሊሰከንድ);
         } catch (java.io.IOException ስህተት) { throw 예외변환.ግቤት_ውጤት(ስህተት); }
         catch (RuntimeException ስህተት) { throw 예외변환.ፈጽም_ትእዛዝ(ስህተት); }
     }

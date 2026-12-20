@@ -54,8 +54,8 @@ def порча():
             файл_интиқол_пайваст = ftplib.FTP(); файл_интиқол_пайваст.encoding = 'utf-8'; файл_интиқол_пайваст.connect('127.0.0.1', 접속번호, timeout=20); файл_интиқол_пайваст.login()
             қобилият_иттилоот = bytes(range(256)) * 32
             файл_интиқол_пайваст.storbinary('STOR binary.dat', io.BytesIO(қобилият_иттилоот))
-            결과 = bytearray(); файл_интиқол_пайваст.retrbinary('RETR binary.dat', 결과.extend)
-            assert 결과 == қобилият_иттилоот; assert файл_интиқол_пайваст.size('binary.dat') == len(қобилият_иттилоот)
+            натиҷа = bytearray(); файл_интиқол_пайваст.retrbinary('RETR binary.dat', натиҷа.extend)
+            assert натиҷа == қобилият_иттилоот; assert файл_интиқол_пайваст.size('binary.dat') == len(қобилият_иттилоот)
             санҷиши_эътибор_гузориш['checks'].append('real TCP PASV binary STOR/RETR and SIZE, 8192 bytes including SLIP escapes')
             файл_интиқол_пайваст.storbinary('STOR 한글.txt', io.BytesIO('안녕하세요 😀\n'.encode()))
             assert '안녕하세요 😀' in восит('cat 한글.txt')
@@ -65,17 +65,17 @@ def порча():
             try: файл_интиқол_пайваст.storbinary('STOR binary.dat', io.BytesIO(b'x' * 16385))
             except ftplib.error_perm as 보조항목: assert str(보조항목).startswith('552'), str(보조항목)
             else: raise AssertionError('oversized upload accepted')
-            결과 = bytearray(); файл_интиқол_пайваст.retrbinary('RETR binary.dat', 결과.extend); assert 결과 == қобилият_иттилоот
+            натиҷа = bytearray(); файл_интиқол_пайваст.retrbinary('RETR binary.dat', натиҷа.extend); assert натиҷа == қобилият_иттилоот
             санҷиши_эътибор_гузориш['checks'].append('oversized replacement rejected; previous file preserved')
             with файл_интиқол_пайваст.transfercmd('STOR pending.txt') as бор_кардан_Файлҳо:
                 # A control command must not change the active upload's destination.
                 assert файл_интиқол_пайваст.size('binary.dat') == len(қобилият_иттилоот)
                 бор_кардан_Файлҳо.sendall(b'UPLOAD TARGET PRESERVED')
             assert файл_интиқол_пайваст.voidresp().startswith('226')
-            결과 = bytearray(); файл_интиқол_пайваст.retrbinary('RETR pending.txt', 결과.extend)
-            assert 결과 == b'UPLOAD TARGET PRESERVED'
-            결과 = bytearray(); файл_интиқол_пайваст.retrbinary('RETR binary.dat', 결과.extend)
-            assert 결과 == қобилият_иттилоот
+            натиҷа = bytearray(); файл_интиқол_пайваст.retrbinary('RETR pending.txt', натиҷа.extend)
+            assert натиҷа == b'UPLOAD TARGET PRESERVED'
+            натиҷа = bytearray(); файл_интиқол_пайваст.retrbinary('RETR binary.dat', натиҷа.extend)
+            assert натиҷа == қобилият_иттилоот
             файл_интиқол_пайваст.delete('pending.txt')
             санҷиши_эътибор_гузориш['checks'].append('interleaved SIZE cannot change the active STOR destination')
             файл_интиқол_пайваст.storbinary('STOR 인사.jar', io.BytesIO(Бойгонӣ.getvalue()))
@@ -84,7 +84,7 @@ def порча():
             Матн = восит('./인사.jar 세상')
             assert 'JAR иҷро_кардан_фармон: 세상' in Матн and 'exit 0' in Матн, Матн
             санҷиши_эътибор_гузориш['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct иттилоот { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct иттилоот қимат = {합(10), 1.25}; if (қимат.수 != 55 || қимат.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = кушодан_файл("cc.txt", хондан_навиштан | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; навиштан_файл_иттилоот(문서, 인사, sizeof(인사)-1); пӯшидан_файл(문서); навиштан_файл_иттилоот(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct иттилоот { int 수; double 비율; };\nint Ҳамагӣ(int n) { return n ? n + Ҳамагӣ(n-1) : 0; }\nint main(void) { struct иттилоот қимат = {Ҳамагӣ(10), 1.25}; if (қимат.수 != 55 || қимат.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int санадҳо = кушодан_файл("cc.txt", хондан_навиштан | 없으면만들기 | 내용비우기, 0600); if (санадҳо < 0) return 1; навиштан_файл_иттилоот(санадҳо, 인사, sizeof(인사)-1); пӯшидан_файл(санадҳо); навиштан_файл_иттилоот(1, 인사, sizeof(인사)-1); return 0; }\n'
             файл_интиқол_пайваст.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             Матн = восит('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in Матн and 'exit 0' in Матн, Матн
             Матн = восит('run 한글.elf'); assert 'CC NATIVE PASS' in Матн and 'exit 0' in Матн, Матн
@@ -103,8 +103,8 @@ def порча():
             Матн=восит('run --linux 리눅스인사 한글인수');assert 예상결과+'exit 0' in Матн,Матн
             assert 'LINUX ELF FILE IO' in восит('cat linux.txt')
             файл_интиқол_пайваст.delete('리눅스인사');файл_интиқол_пайваст.delete('linux.txt')
-            файл_интиқол_пайваст.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in восит('./거짓.elf');файл_интиқол_пайваст.delete('거짓.elf')
+            файл_интиқол_пайваст.storbinary('STOR ҚАЛБАКӢ.elf',io.BytesIO(b'plain text'))
+            assert '실행할 수 없습니다:' in восит('./ҚАЛБАКӢ.elf');файл_интиқол_пайваст.delete('ҚАЛБАКӢ.elf')
             санҷиши_эътибор_гузориш['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as 되돌림서버항목:
                 통신원문 = 결과자료/'바깥통신.java'
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] манбаъ = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<манбаъ.length;i++) if (ПАЙВАСТ.getInputStream().read() != (манбаъ[i]&255)) throw new RuntimeException("TCP mismatch");
  ПАЙВАСТ.close();
- DatagramSocket 종단 = 한국어.자체.통신.кушодан(0); 한국어.자체.통신.대기시간(종단, 500);
- 한국어.자체.통신.фиристодан(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!한국어.자체.통신.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket 종단 = 한국어.자체.Алоқа.кушодан(0); 한국어.자체.Алоқа.대기시간(종단, 500);
+ 한국어.자체.Алоқа.фиристодан(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!한국어.자체.Алоқа.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  종단.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(기준/'build/java-library/classes'),'-d',str(결과자료),str(통신원문)])
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             Матн=수신하기();assert 'INBOUND TCP UDP PASS' in Матн and 'exit 0' in Матн,Матн
             санҷиши_эътибор_гузориш['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             файл_интиқол_пайваст.delete('서버시험.class')
-            명령열 = 'public class 빛 { public static void main(String[] 인수) throws Exception { int 합 = 0; int 수 = 1; while (수 <= 10) { 합 = 합 + 수; 수 = 수 + 1; } 한국어.자체.출력.수쓰기(합); 한국어.자체.Файл.Навиштан("aot.txt", "한글 AOT Файл 😀"); 한국어.자체.출력.навиштан_хат(한국어.자체.Файл.Хондан("aot.txt")); } }'
+            명령열 = 'public class 빛 { public static void main(String[] 인수) throws Exception { int Ҳамагӣ = 0; int 수 = 1; while (수 <= 10) { Ҳамагӣ = Ҳамагӣ + 수; 수 = 수 + 1; } 한국어.자체.출력.수쓰기(Ҳамагӣ); 한국어.자체.Файл.Навиштан("aot.txt", "한글 AOT Файл 😀"); 한국어.자체.출력.навиштан_хат(한국어.자체.Файл.Хондан("aot.txt")); } }'
             файл_интиқол_пайваст.storbinary('STOR 빛.java', io.BytesIO(명령열.encode()))
             Матн = восит('javac 빛.java'); assert 'exit 0' in Матн and 'Compiled:' in Матн, Матн
             Матн = восит('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in Матн and 'exit 0' in Матн, Матн
@@ -169,9 +169,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             собит_манбаъ=결과자료/'정적시험.java'
             собит_манбаъ.write_text('''public class 정적시험 {
  static int 기준 = 3;
- static int 합(int n) { return n == 0 ? 0 : n + 합(n-1); }
+ static int Ҳамагӣ(int n) { return n == 0 ? 0 : n + Ҳамагӣ(n-1); }
  public static void main(String[] 인수) {
-  int[] қимат = new int[] {기준, 합(10)};
+  int[] қимат = new int[] {기준, Ҳамагӣ(10)};
   System.out.println(қимат[0] + қимат[1]); System.out.println(인수[0]);
  }
 }''',encoding='utf-8')

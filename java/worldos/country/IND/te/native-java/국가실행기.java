@@ -53,7 +53,7 @@ public final class 국가실행기 {
     }
     static String హాష్_ఫైలు(Path పాత్) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] డేటా = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(పాత్)) { for (int పొడవు_మూల్యం; (పొడవు_మూల్యం = 입력.read(డేటా)) >= 0;) 계산.update(డేటా,0,పొడవు_మూల్యం); }
+        try (InputStream ఎగుబడి = Files.newInputStream(పాత్)) { for (int పొడవు_మూల్యం; (పొడవు_మూల్యం = ఎగుబడి.read(డేటా)) >= 0;) 계산.update(డేటా,0,పొడవు_మూల్యం); }
         return హాష్_పాఠం(계산.digest());
     }
     static String హాష్_పాఠం(byte[] డేటా) {
@@ -76,20 +76,20 @@ public final class 국가실행기 {
     static void ఉద్ధరణ(Path ఆర్కైవ్_మూల్యం, Path గమ్యం_మూల్యం) throws Exception {
         for (String పేరు : 명령출력(Arrays.asList("tar","-tzf",ఆర్కైవ్_మూల్యం.toString())).split("\n")) 내부경로(గమ్యం_మూల్యం, పేరు);
         for (String పంక్తి : 명령출력(Arrays.asList("tar","-tvzf",ఆర్కైవ్_మూల్యం.toString())).split("\n"))
-            if (!పంక్తి.isEmpty() && పంక్తి.charAt(0) != '-' && పంక్తి.charAt(0) != 'd') throw new IOException("외부 링크 또는 특수 파일을 포함한 의존성");
+            if (!పంక్తి.isEmpty() && పంక్తి.charAt(0) != '-' && పంక్తి.charAt(0) != 'd') throw new IOException("외부 링크 또는 ప్రత్యేకమైన 파일을 포함한 의존성");
         Files.createDirectories(గమ్యం_మూల్యం);
         int స్థితి_మూల్యం = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",ఆర్కైవ్_మూల్యం.toString(),"-C",గమ్యం_మూల్యం.toString()).inheritIO().start().waitFor();
         if (స్థితి_మూల్యం != 0) throw new IOException("의존성 ఆర్కైవ్_మూల్యం విడుదల_నిల్వ వైఫల్యం_మూల్యం");
     }
-    static void 호출(Path 작업경로, Path ఉపకరణాలు, List<String> 인수, Map<String,String> 환경) throws Exception {
-        List<String> ఆదేశము = new ArrayList<>(Arrays.asList("python3", ఉపకరణాలు.toString())); ఆదేశము.addAll(인수);
-        ProcessBuilder అమలు_చేయి_ఆదేశం = new ProcessBuilder(ఆదేశము).directory(작업경로.toFile()).inheritIO(); అమలు_చేయి_ఆదేశం.environment().putAll(환경);
+    static void 호출(Path 작업경로, Path ఉపకరణాలు, List<String> వాదనలు, Map<String,String> పరిసరం) throws Exception {
+        List<String> ఆదేశము = new ArrayList<>(Arrays.asList("python3", ఉపకరణాలు.toString())); ఆదేశము.addAll(వాదనలు);
+        ProcessBuilder అమలు_చేయి_ఆదేశం = new ProcessBuilder(ఆదేశము).directory(작업경로.toFile()).inheritIO(); అమలు_చేయి_ఆదేశం.environment().putAll(పరిసరం);
         int స్థితి_మూల్యం = అమలు_చేయి_ఆదేశం.start().waitFor(); if (స్థితి_మూల్యం != 0) throw new IOException("ఉపకరణాలు వైఫల్యం_మూల్యం: " + ఉపకరణాలు + " (" + స్థితి_మూల్యం + ")");
     }
     @SuppressWarnings("unchecked")
-    public static void main(String[] 인수) throws Exception {
-        if (인수.length < 1) throw new IllegalArgumentException("build, run, desktop, image, check, test-system 중 동작을 지정하세요");
-        String చర్య = 인수[0];
+    public static void main(String[] వాదనలు) throws Exception {
+        if (వాదనలు.length < 1) throw new IllegalArgumentException("build, run, desktop, image, check, test-system 중 동작을 지정하세요");
+        String చర్య = వాదనలు[0];
         if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(చర్య)) throw new IllegalArgumentException("알 수 없는 చర్య");
         Path ప్రొజెక్ట్_మూలం = Paths.get(System.getProperty("worldos.edition.root")).toAbsolutePath().normalize();
         Map<String,Object> అమరికలు = (Map<String,Object>)new డేటా_పార్సర్(Files.readString(ప్రొజెక్ట్_మూలం.resolve("native.json"),StandardCharsets.UTF_8)).చదువు();
@@ -104,40 +104,40 @@ public final class 국가실행기 {
         if (!హాష్_ఫైలు(ఆర్కైవ్_మూల్యం).equals(기대해시)) throw new IOException("의존성 SHA-256 불일치");
         Path 표식 = మూలం_వృక్షాకృతి.resolve(".vendor-sha256");
         if (!Files.isRegularFile(표식) || !Files.readString(표식).trim().equals(기대해시)) { ఉద్ధరణ(ఆర్కైవ్_మూల్యం, మూలం_వృక్షాకృతి); Files.writeString(표식,기대해시 + "\n"); }
-        Map<String,String> 환경 = new HashMap<>(System.getenv());
+        Map<String,String> పరిసరం = new HashMap<>(System.getenv());
         Path ipConfig = null;
-        if (환경.containsKey("IP_CONFIG")) ipConfig = Paths.get(환경.get("IP_CONFIG")).toAbsolutePath().normalize();
+        if (పరిసరం.containsKey("IP_CONFIG")) ipConfig = Paths.get(పరిసరం.get("IP_CONFIG")).toAbsolutePath().normalize();
         else for (Path parent = ప్రొజెక్ట్_మూలం; parent != null; parent = parent.getParent()) {
             if (Files.isRegularFile(parent.resolve("ip.conf"))) { ipConfig = parent.resolve("ip.conf"); break; }
         }
         if (ipConfig == null) ipConfig = మూలం_వృక్షాకృతి.resolve("ip.conf");
         if (!Files.isRegularFile(ipConfig)) throw new IOException("Missing ip.conf: " + ipConfig);
-        환경.put("IP_CONFIG", ipConfig.toString());
-        if (Arrays.asList("run","desktop","test-system").contains(చర్య) && !환경.containsKey("QEMU_AARCH64")) {
+        పరిసరం.put("IP_CONFIG", ipConfig.toString());
+        if (Arrays.asList("run","desktop","test-system").contains(చర్య) && !పరిసరం.containsKey("QEMU_AARCH64")) {
             Path అనువర్తనం_లాంచర్ = వనరు_మూల్యం.resolve("host/qemu"), 실행기표식 = వనరు_మూల్యం.resolve("host/.qemu-sha256");
             String లాంచర్_హాష్ = (String)అమరికలు.get("qemu_sha256");
             if (!Files.isRegularFile(అనువర్తనం_లాంచర్) || !Files.isRegularFile(실행기표식) || !Files.readString(실행기표식).trim().equals(లాంచర్_హాష్)) {
                 Path లాంచర్_ఆర్కైవ్ = వనరు_మూల్యం.resolve("qemu-host.tar.gz"); if (!హాష్_ఫైలు(లాంచర్_ఆర్కైవ్).equals(లాంచర్_హాష్)) throw new IOException("QEMU SHA-256 불일치");
                 ఉద్ధరణ(లాంచర్_ఆర్కైవ్,వనరు_మూల్యం.resolve("host")); Files.writeString(실행기표식,లాంచర్_హాష్ + "\n");
             }
-            환경.put("QEMU_AARCH64",అనువర్తనం_లాంచర్.toString());
+            పరిసరం.put("QEMU_AARCH64",అనువర్తనం_లాంచర్.toString());
         }
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
         for (String పేరు : 소유파일들) { 계산.update(పేరు.getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(내부경로(మూలం_వృక్షాకృతి,పేరు))); }
         계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
         String మూలం_హాష్ = హాష్_పాఠం(계산.digest()); Path 빌드표식 = కెర్నల్_మూల్యం.resolve("build/worldos-source.sha256");
         if (చర్య.equals("build") || !Files.isRegularFile(빌드표식) || !Files.readString(빌드표식).trim().equals(మూలం_హాష్)) {
-            호출(కెర్నల్_మూల్యం,내부경로(కెర్నల్_మూల్యం,(String)అమరికలు.get("builder")),Collections.emptyList(),환경);
+            호출(కెర్నల్_మూల్యం,내부경로(కెర్నల్_మూల్యం,(String)అమరికలు.get("builder")),Collections.emptyList(),పరిసరం);
             Files.writeString(빌드표식,మూలం_హాష్ + "\n");
         }
-        List<String> 추가인수 = new ArrayList<>(Arrays.asList(인수).subList(1,인수.length));
+        List<String> 추가인수 = new ArrayList<>(Arrays.asList(వాదనలు).subList(1,వాదనలు.length));
         if (చర్య.equals("run") || చర్య.equals("desktop")) {
             if (చర్య.equals("desktop")) 추가인수.add(0,"--desktop");
-            호출(కెర్నల్_మూల్యం,내부경로(కెర్నల్_మూల్యం,(String)అమరికలు.get("runner")),추가인수,환경);
-        } else if (చర్య.equals("image")) 호출(కెర్నల్_మూల్యం,내부경로(కెర్నల్_మూల్యం,(String)అమరికలు.get("image_builder")),추가인수,환경);
+            호출(కెర్నల్_మూల్యం,내부경로(కెర్నల్_మూల్యం,(String)అమరికలు.get("runner")),추가인수,పరిసరం);
+        } else if (చర్య.equals("image")) 호출(కెర్నల్_మూల్యం,내부경로(కెర్నల్_మూల్యం,(String)అమరికలు.get("image_builder")),추가인수,పరిసరం);
         else if (చర్య.equals("test-system")) {
             추가인수.add(0,ప్రొజెక్ట్_మూలం.toString()); 추가인수.add(0,"--edition");
-            호출(కెర్నల్_మూల్యం,내부경로(కెర్నల్_మూల్యం,(String)అమరికలు.get("system_tester")),추가인수,환경);
+            호출(కెర్నల్_మూల్యం,내부경로(కెర్నల్_మూల్యం,(String)అమరికలు.get("system_tester")),추가인수,పరిసరం);
         }
     }
 }

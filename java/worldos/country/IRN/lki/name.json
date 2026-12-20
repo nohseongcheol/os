@@ -42,11 +42,20 @@
     "native_review": "pending"
   },
   "choose": {
-    "text": "choose",
-    "identifier": "choose",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "فایلئ انتخاب کۀ",
+    "identifier": "فایلئ_انتخاب_کۀ",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / resources/lib/ooui/i18n/lki.json / ooui-selectfile-button-select",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "choose",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "chooser": {
     "text": "chooser",
@@ -119,11 +128,20 @@
     "native_review": "pending"
   },
   "error": {
-    "text": "error",
-    "identifier": "error",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "خطا",
+    "identifier": "خطا",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/lki.json / error",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "error",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "event": {
     "text": "event",
@@ -147,11 +165,20 @@
     "native_review": "pending"
   },
   "file": {
-    "text": "file",
-    "identifier": "file",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "فایل",
+    "identifier": "فایل",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/lki.json / nstab-image",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "file",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "initialize": {
     "text": "initialize",
@@ -189,11 +216,20 @@
     "native_review": "pending"
   },
   "messages": {
-    "text": "messages",
-    "identifier": "messages",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "پیغام‌های سامانه",
+    "identifier": "پیغام_های_سامانه",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/lki.json / allmessages",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "messages",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "mode": {
     "text": "mode",
@@ -280,11 +316,20 @@
     "native_review": "pending"
   },
   "remove": {
-    "text": "remove",
-    "identifier": "remove",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "حذف پرونده",
+    "identifier": "حذف_پرونده",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/lki.json / filedelete-legend",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "remove",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "result": {
     "text": "result",
@@ -301,11 +346,20 @@
     "native_review": "pending"
   },
   "save": {
-    "text": "save",
-    "identifier": "save",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "تغییراتی قید بکه",
+    "identifier": "تغییراتی_قید_بکه",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/lki.json / savechanges",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "save",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "seek": {
     "text": "seek",
@@ -315,18 +369,36 @@
     "native_review": "pending"
   },
   "settings": {
-    "text": "settings",
-    "identifier": "settings",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "تنظیمۀل",
+    "identifier": "تنظیمۀل",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / skins/MinervaNeue/i18n/lki.json / mobile-frontend-main-menu-settings",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "settings",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "size": {
-    "text": "size",
-    "identifier": "size",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "اندازۀ",
+    "identifier": "اندازۀ",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/lki.json / listfiles_size",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "size",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "source": {
     "text": "source",
@@ -378,11 +450,20 @@
     "native_review": "pending"
   },
   "toolbar": {
-    "text": "toolbar",
-    "identifier": "toolbar",
-    "status": "untranslated",
-    "source": "English fallback; language review required",
-    "native_review": "pending"
+    "text": "نوار ابزار ویرایش",
+    "identifier": "نوار_ابزار_ویرایش",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / extensions/WikiEditor/i18n/lki.json / wikieditor-toolbar",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "toolbar",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
   },
   "window": {
     "text": "window",

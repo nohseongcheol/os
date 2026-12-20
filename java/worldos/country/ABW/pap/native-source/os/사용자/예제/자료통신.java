@@ -1,31 +1,31 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 public final class 자료통신 {
-    static int 숫자(String 글) {
-        if (글 == null || 글.length() == 0) return -1;
-        int 결과 = 0;
-        for (int 번호 = 0; 번호 < 글.length(); 번호++) {
-            int 값 = 글.charAt(번호) - '0';
-            if (값 < 0 || 값 > 9 || 결과 > 6553) return -1;
-            결과 = 결과 * 10 + 값;
-            if (결과 > 65535) return -1;
+    static int 숫자(String teksto) {
+        if (teksto == null || teksto.length() == 0) return -1;
+        int resultado = 0;
+        for (int 번호 = 0; 번호 < teksto.length(); 번호++) {
+            int Balor = teksto.charAt(번호) - '0';
+            if (Balor < 0 || Balor > 9 || resultado > 6553) return -1;
+            resultado = resultado * 10 + Balor;
+            if (resultado > 65535) return -1;
         }
-        return 결과;
+        return resultado;
     }
-    static int 주소(String 글) {
-        if (글 == null) return 0;
-        int 값 = 0, 결과 = 0, 부분 = 0, 자릿수 = 0;
-        for (int 번호 = 0; 번호 <= 글.length(); 번호++) {
-            int 문자 = 번호 == 글.length() ? '.' : 글.charAt(번호);
+    static int 주소(String teksto) {
+        if (teksto == null) return 0;
+        int Balor = 0, resultado = 0, 부분 = 0, 자릿수 = 0;
+        for (int 번호 = 0; 번호 <= teksto.length(); 번호++) {
+            int 문자 = 번호 == teksto.length() ? '.' : teksto.charAt(번호);
             if (문자 == '.') {
                 if (자릿수 == 0 || 부분 == 4) return 0;
-                결과 = (결과 << 8) | 값; 부분++; 값 = 0; 자릿수 = 0;
+                resultado = (resultado << 8) | Balor; 부분++; Balor = 0; 자릿수 = 0;
             } else {
                 if (문자 < '0' || 문자 > '9') return 0;
-                값 = 값 * 10 + 문자 - '0';
-                if (++자릿수 > 3 || 값 > 255) return 0;
+                Balor = Balor * 10 + 문자 - '0';
+                if (++자릿수 > 3 || Balor > 255) return 0;
             }
         }
-        return 부분 == 4 ? 결과 : 0;
+        return 부분 == 4 ? resultado : 0;
     }
     public static int 시작() {
         if (사용자.인수개수() != 3) { 사용자.쓰기("Usage: run udp IP PORT TEXT\n"); return 2; }

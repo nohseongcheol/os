@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""실제 ring 3 ELF/호스트 UDP 왕복/보호 Fallu/시간 제한/잘못된 ELF를 검증한다."""
+"""실제 ring 3 ELF/agospiu UDP 왕복/Protexer Fallu/Tiempu Llende/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -16,7 +16,7 @@ Posición = Path(__file__).resolve().parents[1]
 
 
 class 가상기계:
-    def __init__(self, Camín, 종류='elf', 망=True, 저장매체=None):
+    def __init__(self, Camín, clas='elf', 망=True, 저장매체=None):
         self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
         폴더 = Path(self.임시.name)
         self.기록 = bytearray()
@@ -27,7 +27,7 @@ class 가상기계:
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(감시경로) + ',server,nowait']
         Comandu += ['-netdev', 'user,id=net0', '-device', 'rtl8139,netdev=net0'] if 망 else ['-net', 'none']
-        Comandu += ['-kernel', str(Camín)] if 종류 == 'elf' else ['-cdrom', str(Camín), '-boot', 'd']
+        Comandu += ['-kernel', str(Camín)] if clas == 'elf' else ['-cdrom', str(Camín), '-boot', 'd']
         if 저장매체 is not None:
             Comandu += ['-drive', 'file=' + str(저장매체) + ',format=raw,if=ide,index=0']
         self.과정 = subprocess.Popen(Comandu, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -36,7 +36,7 @@ class 가상기계:
             while not (직렬경로.exists() and 감시경로.exists()):
                 if self.과정.poll() is not None:
                     raise AssertionError(self.과정.stderr.read().decode())
-                if time.monotonic() > 끝: raise AssertionError('QEMU Executar_2 시간 초과')
+                if time.monotonic() > 끝: raise AssertionError('QEMU Executar_2 Tiempu 초과')
                 time.sleep(0.03)
             self.직렬.connect(str(직렬경로))
             self.감시.connect(str(감시경로))
@@ -47,8 +47,8 @@ class 가상기계:
             self.Zarrar()
             raise
 
-    def 기다림(self, 문구, Executar_2=0, 제한=15):
-        끝 = time.monotonic() + 제한
+    def 기다림(self, 문구, Executar_2=0, Llende=15):
+        끝 = time.monotonic() + Llende
         while time.monotonic() < 끝:
             if 문구.encode() in self.기록[Executar_2:]:
                 return self.기록[Executar_2:].decode('utf-8', 'replace')
@@ -58,16 +58,16 @@ class 가상기계:
                 if not 자료: break
                 self.기록.extend(자료)
             if self.과정.poll() is not None: break
-        raise AssertionError('대기 실패: ' + 문구 + '\n' + self.기록.decode('utf-8', 'replace'))
+        raise AssertionError('대기 fallu: ' + 문구 + '\n' + self.기록.decode('utf-8', 'replace'))
 
     def Comandu(self, 문자열, 기대):
         Executar_2 = len(self.기록)
         self.직렬.sendall((문자열 + '\n').encode())
-        결과 = self.기다림('jkoros> ', Executar_2)
+        resultáu = self.기다림('jkoros> ', Executar_2)
         for 문구 in 기대:
-            assert 문구 in 결과, (문자열, 문구, 결과)
-        assert 'PANIC' not in 결과, 결과
-        return 결과
+            assert 문구 in resultáu, (문자열, 문구, resultáu)
+        assert 'PANIC' not in resultáu, resultáu
+        return resultáu
 
     def Zarrar(self):
         self.직렬.close()
@@ -138,9 +138,9 @@ def 보호커널(폴더):
         ''',
     }
     항목들 = ['hello=' + str(Posición / 'build/apps/hello.elf')]
-    for Nome, 내용 in 사례들.items():
+    for Nome, Conteníu in 사례들.items():
         FONTE = 폴더 / (Nome + '.s')
-        FONTE.write_text('.code32\n.text\n.globl _start\n_start:\n' + 내용 +
+        FONTE.write_text('.code32\n.text\n.globl _start\n_start:\n' + Conteníu +
                        '\nmovl $99,%ebx\nxorl %eax,%eax\nint $0x80\n.section .note.GNU-stack,"",@progbits\n')
         subprocess.run(['as', '--32', '-o', str(폴더 / (Nome + '.o')), str(FONTE)], check=True)
         subprocess.run(['ld', '-m', 'elf_i386', '-T', str(Posición.parent / 'compiler/사용자배치.ld'),
@@ -151,12 +151,12 @@ def 보호커널(폴더):
     잘못 = bytearray(정상); 잘못[0] = 0; 변형들['badelf'] = 잘못
     잘못 = bytearray(정상); struct.pack_into('<I', 잘못, 24, 0x00100000); 변형들['badentry'] = 잘못
     잘못 = bytearray(정상); struct.pack_into('<I', 잘못, 28, 0x7fffffff); 변형들['badtable'] = 잘못
-    잘못 = bytearray(정상); 표 = struct.unpack_from('<I', 잘못, 28)[0]
-    struct.pack_into('<I', 잘못, 표 + 20, 0x7fffffff); 변형들['badsize'] = 잘못
+    잘못 = bytearray(정상); Tabla = struct.unpack_from('<I', 잘못, 28)[0]
+    struct.pack_into('<I', 잘못, Tabla + 20, 0x7fffffff); 변형들['badsize'] = 잘못
     for Nome, 자료 in 변형들.items():
         Ficheru = 폴더 / (Nome + '.elf'); Ficheru.write_bytes(자료)
         항목들.append(Nome + '=' + str(Ficheru))
-    subprocess.run([sys.executable, str(Posición / '도구/묶기.py'), '-o', str(폴더 / 'apps.bin')] + 항목들, check=True)
+    subprocess.run([sys.executable, str(Posición / 'Ferramientes/묶기.py'), '-o', str(폴더 / 'apps.bin')] + 항목들, check=True)
     FONTE = 폴더 / 'apps.s'
     FONTE.write_text('.section .rodata.apps,"a"\n.globl app_blob_start,app_blob_end\napp_blob_start:\n.incbin "' +
                    str(폴더 / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')
@@ -168,7 +168,7 @@ def 보호커널(폴더):
 
 
 def 실행():
-    결과 = {}
+    resultáu = {}
     서버 = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     서버.bind(('127.0.0.1', 0))
     서버.settimeout(0.1)
@@ -184,52 +184,52 @@ def 실행():
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            기계 = 가상기계(Posición / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+        for clas in ('elf', 'iso'):
+            máquina = 가상기계(Posición / ('build/kernel.elf' if clas == 'elf' else 'build/kernel.iso'), clas)
             try:
-                기계.Comandu('apps', ['hello', 'udp', 'netcheck', 'stress'])
-                기계.Comandu('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
-                기계.Comandu('run missing', ['Exit: -2'])
-                기계.Comandu('net', ['NET RTL8139'])
-                기계.Comandu('run netcheck', ['UDP API CHECK PASS', 'Exit: 0'])
-                for 내용 in ('hello-network', 'odd', 'even', 'repeat-123'):
-                    기계.Comandu('run udp 10.0.2.2 {} {}'.format(창구, 내용), ['UDP SENT', 'UDP ECHO PASS', 'Exit: 0'])
-                    assert 내용.encode() in 받은것, '호스트 서버에서 자료를 받지 못함'
-                기계.Comandu('run stress {}'.format(창구), ['UDP STRESS PASS', 'Exit: 0'])
-                기계.Comandu('run udp 10.0.2.2 {} drop-me'.format(창구), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
-                기계.Comandu('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                결과[종류] = 기계.기록.decode('utf-8', 'replace')
-                print('PASS: {} 사용자 ELF/ring 3/Argumentu/UDP 호스트 왕복/시간 초과/셸 복귀'.format(종류), flush=True)
+                máquina.Comandu('apps', ['hello', 'udp', 'netcheck', 'stress'])
+                máquina.Comandu('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
+                máquina.Comandu('run missing', ['Exit: -2'])
+                máquina.Comandu('net', ['NET RTL8139'])
+                máquina.Comandu('run netcheck', ['UDP API CHECK PASS', 'Exit: 0'])
+                for Conteníu in ('hello-network', 'odd', 'even', 'repeat-123'):
+                    máquina.Comandu('run udp 10.0.2.2 {} {}'.format(창구, Conteníu), ['UDP SENT', 'UDP ECHO PASS', 'Exit: 0'])
+                    assert Conteníu.encode() in 받은것, 'agospiu 서버에서 자료를 받지 못함'
+                máquina.Comandu('run stress {}'.format(창구), ['UDP STRESS PASS', 'Exit: 0'])
+                máquina.Comandu('run udp 10.0.2.2 {} drop-me'.format(창구), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
+                máquina.Comandu('run hello recovered', ['arg: recovered', 'Exit: 0'])
+                resultáu[clas] = máquina.기록.decode('utf-8', 'replace')
+                print('PASS: {} Usuariu ELF/ring 3/Argumentu/UDP agospiu 왕복/Tiempu 초과/셸 복귀'.format(clas), flush=True)
             finally:
-                try: 기계.Comandu('net', [])
+                try: máquina.Comandu('net', [])
                 except Exception: pass
-                (Posición / 'build/사용자통신-last.log').write_bytes(기계.기록)
-                기계.Zarrar()
-        기계 = 가상기계(Posición / 'build/kernel.elf', 망=False)
+                (Posición / 'build/사용자통신-last.log').write_bytes(máquina.기록)
+                máquina.Zarrar()
+        máquina = 가상기계(Posición / 'build/kernel.elf', 망=False)
         try:
-            기계.Comandu('net', ['NET unavailable'])
-            기계.Comandu('run udp 10.0.2.2 9 hello', ['UDP OPEN FAILED', 'Exit: 3'])
-            기계.Comandu('run hello', ['USER MODE ring 3', 'Exit: 0'])
-            결과['no_nic'] = 기계.기록.decode()
-        finally: 기계.Zarrar()
+            máquina.Comandu('net', ['NET unavailable'])
+            máquina.Comandu('run udp 10.0.2.2 9 hello', ['UDP OPEN FAILED', 'Exit: 3'])
+            máquina.Comandu('run hello', ['USER MODE ring 3', 'Exit: 0'])
+            resultáu['no_nic'] = máquina.기록.decode()
+        finally: máquina.Zarrar()
         with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as 임시:
-            기계 = 가상기계(보호커널(Path(임시)), 망=False)
+            máquina = 가상기계(보호커널(Path(임시)), 망=False)
             try:
                 for Nome, 상태 in [('badmem', 142), ('badport', 141), ('badptr', 0), ('badfile', 0), ('fault', 134),
                                    ('spin', 124), ('badelf', -8), ('badentry', -8), ('badtable', -8), ('badsize', -8)]:
-                    기계.Comandu('run ' + Nome, ['Exit: ' + str(상태)])
-                    기계.Comandu('run hello', ['USER MODE ring 3', 'Exit: 0'])
-                결과['protection'] = 기계.기록.decode()
-                print('PASS: 사용자 메모리/포트 격리, 잘못된 포인터/ELF, CPU 예외, 무한 반복 제한', flush=True)
+                    máquina.Comandu('run ' + Nome, ['Exit: ' + str(상태)])
+                    máquina.Comandu('run hello', ['USER MODE ring 3', 'Exit: 0'])
+                resultáu['protection'] = máquina.기록.decode()
+                print('PASS: Usuariu 메모리/포트 격리, 잘못된 포인터/ELF, CPU 예외, 무한 반복 Llende', flush=True)
             finally:
-                (Posición / 'build/보호시험-last.log').write_bytes(기계.기록)
-                기계.Zarrar()
+                (Posición / 'build/보호시험-last.log').write_bytes(máquina.기록)
+                máquina.Zarrar()
     finally:
         종료.set()
         일꾼.join(timeout=2)
         서버.close()
-    결과['host_udp_received'] = [{'length': len(자료), 'sha256': hashlib.sha256(자료).hexdigest()} for 자료 in 받은것]
-    (Posición / 'build/사용자통신시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    resultáu['host_udp_received'] = [{'length': len(자료), 'sha256': hashlib.sha256(자료).hexdigest()} for 자료 in 받은것]
+    (Posición / 'build/사용자통신시험.json').write_text(json.dumps(resultáu, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

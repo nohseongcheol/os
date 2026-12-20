@@ -11,14 +11,14 @@ import java.util.*;
 /** Local-language Java entry points into the real JDK/Linux implementation. */
 public final class SystemCalls {
     private SystemCalls() { }
-    public static RandomAccessFile Mepee(String path, String mode) throws IOException {
-        return new RandomAccessFile(path, mode);
+    public static RandomAccessFile Mepee(String ụzọ_ozi, String mode) throws IOException {
+        return new RandomAccessFile(ụzọ_ozi, mode);
     }
-    public static int Wepụta_ọzi(RandomAccessFile Faịlụ, byte[] data) throws IOException {
-        return Faịlụ.read(data);
+    public static int Wepụta_ọzi(RandomAccessFile Faịlụ, byte[] datà) throws IOException {
+        return Faịlụ.read(datà);
     }
-    public static void Chekwaa_ozi(RandomAccessFile Faịlụ, byte[] data) throws IOException {
-        Faịlụ.write(data);
+    public static void Chekwaa_ozi(RandomAccessFile Faịlụ, byte[] datà) throws IOException {
+        Faịlụ.write(datà);
     }
     public static void seek(RandomAccessFile Faịlụ, long position) throws IOException {
         Faịlụ.seek(position);
@@ -29,11 +29,11 @@ public final class SystemCalls {
     public static void Mechie(RandomAccessFile Faịlụ) throws IOException {
         Faịlụ.close();
     }
-    public static void Wepụ(String path) throws IOException {
-        Files.delete(Paths.get(path));
+    public static void Wepụ(String ụzọ_ozi) throws IOException {
+        Files.delete(Paths.get(ụzọ_ozi));
     }
-    public static long Ụhara(String path) throws IOException {
-        return Files.size(Paths.get(path));
+    public static long Ụhara(String ụzọ_ozi) throws IOException {
+        return Files.size(Paths.get(ụzọ_ozi));
     }
     public static Socket Banye(String address, int port) throws IOException {
         return new Socket(address, port);

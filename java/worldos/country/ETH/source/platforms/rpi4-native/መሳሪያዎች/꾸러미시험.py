@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 자체 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 ማስገቢያ·RAM 되돌림을 자체 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -46,9 +46,9 @@ def ቼክ_አዘጋጅ():
 
 
 def ባዶ_የወደብ_ቁጥር():
-    with socket.socket() as 소켓:
-        소켓.bind(('127.0.0.1', 0))
-        return 소켓.getsockname()[1]
+    with socket.socket() as ተሰኪ:
+        ተሰኪ.bind(('127.0.0.1', 0))
+        return ተሰኪ.getsockname()[1]
 
 
 def ማስኬጃ():
@@ -62,15 +62,15 @@ def ማስኬጃ():
     ልኬት_ዱካ.mkdir(parents=True, exist_ok=True)
     ማከማቻ_ዱካ_02e62bb7 = ልኬት_ዱካ/'cache'
     ማከማቻ_ዱካ_02e62bb7.mkdir(exist_ok=True)
-    # ትክክለኛ_ውሂብ PyPI 배포 ፋይል. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
+    # ትክክለኛ_ውሂብ PyPI ስርጭት ፋይል. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
     ቀርቅብ_ማከማቻ(አሳይ_ስር/'build/pip-cache').አዘጋጅ_9ce364fc('micropython-bisect==3.3.3')
     for ጭራ_እሴት in ('.archive', '.json'):
         shutil.copyfile(str(አሳይ_ስር/'build/pip-cache'/('micropython-bisect==3.3.3'+ጭራ_እሴት)), str(ማከማቻ_ዱካ_02e62bb7/('micropython-bisect==3.3.3'+ጭራ_እሴት)))
     실물기록 = json.loads((ማከማቻ_ዱካ_02e62bb7/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for ስም, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
-            ('jkoros-space', {'space%d.py' % 수: 'እሴት=1\n' for 수 in range(4)}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import ወፍራም_የመደመር_ምልክት\n', '검증꾸러미/계산.py': 'def ወፍራም_የመደመር_ምልክት(가,나):\n return 가+나\n'}),
+            ('jkoros-space', {'space%d.py' % ቁጥር: 'እሴት=1\n' for ቁጥር in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         ውሂብ = 시험휠(ስም, 파일들)
         (ማከማቻ_ዱካ_02e62bb7/(ስም+'==1.0.archive')).write_bytes(ውሂብ)
@@ -113,17 +113,17 @@ def ማስኬጃ():
     try:
         기다리기()
         ፈጽም_ትእዛዝ('pip --help', 'MicroPython ምንጭ_ዛፍ 설치기')
-        መጫን_ፋይሎች('오류시험.py', (አሳይ_ስር/'시험/파이썬/한국어오류시험.py').read_bytes())
+        መጫን_ፋይሎች('오류시험.py', (አሳይ_ስር/'시험/Python/한국어오류시험.py').read_bytes())
         ፈጽም_ትእዛዝ('python 오류시험.py', 'አማርኛ ፋይል ልዩነት አረጋግጥ')
         ፈጽም_ትእዛዝ('pip install micropython-bisect==3.3.3 --port '+str(የወደብ_ቁጥር), 'ጫን_እሴት 완료: micropython-bisect 3.3.3')
         ፈጽም_ትእዛዝ('python -c \'from bisect import insort as 순서대로넣기; እሴት=[1,5]; 순서대로넣기(እሴት,3); print(እሴት)\'', '[1, 3, 5]')
         ፈጽም_ትእዛዝ('python -m pip list', 'micropython-bisect 3.3.3')
         ፈጽም_ትእዛዝ('pip install micropython-bisect==3.3.3 --port '+str(የወደብ_ቁጥር), '이미 설치됨:')
         ፈጽም_ትእዛዝ('pip install jkoros-fixture==1.0 --port '+str(የወደብ_ቁጥር), 'ጫን_እሴት 완료: jkoros-fixture')
-        ፈጽም_ትእዛዝ('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        ፈጽም_ትእዛዝ('python -c \'from 검증꾸러미 import ወፍራም_የመደመር_ምልክት; print(ወፍራም_የመደመር_ምልክት(20,22))\'', '\n42\n')
         ፈጽም_ትእዛዝ('pip install jkoros-syntax==1.0 --port '+str(የወደብ_ቁጥር), 'ቀርቅብ ስህተት:', 1)
         ፈጽም_ትእዛዝ('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 ስህተት 보존")\'', '구문 ስህተት 보존')
-        መጫን_ፋይሎች('공간시험.py', (አሳይ_ስር/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        መጫን_ፋይሎች('공간시험.py', (አሳይ_ስር/'시험/Python/꾸러미공간시험.py').read_bytes())
         ፈጽም_ትእዛዝ('python 공간시험.py '+str(የወደብ_ቁጥር), 'ቀርቅብ 공간 부족 되돌림 አረጋግጥ')
         ፈጽም_ትእዛዝ('pip uninstall jkoros-fixture', 'አስወግድ_ምዝግብ 완료: jkoros-fixture')
         ፈጽም_ትእዛዝ('pip uninstall micropython-bisect', 'አስወግድ_ምዝግብ 완료: micropython-bisect')

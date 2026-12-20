@@ -4,7 +4,7 @@
 #include "통신규약.h"
 static int 오류값;
 int *pk_errno_location(void) { return &오류값; }
-static intptr_t 결과검사(intptr_t 결과) { if (결과 < 0) { 오류값 = -결과; return -1; } return 결과; }
+static intptr_t 결과검사(intptr_t resultato) { if (resultato < 0) { 오류값 = -resultato; return -1; } return resultato; }
 int pk_open(const char *path, int flags, ...) { return 결과검사(사용자호출(3, (uintptr_t)path, flags, 0, 0, 0, 0)); }
 입출력결과형 pk_read(int fd, void *p, size_t n) { return 결과검사(사용자호출(2, fd, (uintptr_t)p, n, 0, 0, 0)); }
 입출력결과형 pk_write(int fd, const void *p, size_t n) { return 결과검사(사용자호출(1, fd, (uintptr_t)p, n, 0, 0, 0)); }
@@ -64,6 +64,6 @@ int 파일열기(const char *경로,int 방식,...) { return 결과검사(사용
 int 파일닫기(int 파일) { return 결과검사(사용자호출(4,파일,0,0,0,0,0)); }
 파일위치형 파일위치옮기기(int 파일,파일위치형 거리,int 기준) { return 결과검사(사용자호출(5,파일,거리,기준,0,0,0)); }
 int 파일이름지우기(const char *경로) { return 결과검사(사용자호출(11,(uintptr_t)경로,0,0,0,0,0)); }
-int 파일길이정하기(int 파일,파일위치형 크기) { return 결과검사(사용자호출(10,파일,크기,0,0,0,0)); }
+int 파일길이정하기(int 파일,파일위치형 Dimenzione) { return 결과검사(사용자호출(10,파일,Dimenzione,0,0,0,0)); }
 int 파일저장확정(int 파일) { return 결과검사(사용자호출(12,파일,0,0,0,0,0)); }
 int 파일크기(int 파일) { return 결과검사(사용자호출(9,파일,0,0,0,0,0)); }

@@ -1,4 +1,4 @@
-#include "통신규약.h"
+#include "통신호출규약.h"
 
 int 사용자시작(int 인수) {
     (void)인수;

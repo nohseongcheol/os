@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** 디스크 Skriv 없이 동작하는 작은 직렬/PS2 명령해석기. */
 public final class 명령해석기 {
-    static int[] 입력 = new int[128];
+    static int[] Inndata = new int[128];
     static int lengd_VALUE = 0;
     static boolean 앞줄복귀 = false;
     static boolean line_overflyt = false;
@@ -9,8 +9,8 @@ public final class 명령해석기 {
     static boolean Kommando(String Namn) {
         if (lengd_VALUE < Namn.length()) return false;
         for (int INDEX = 0; INDEX < Namn.length(); INDEX++)
-            if (입력[INDEX] != Namn.charAt(INDEX)) return false;
-        return lengd_VALUE == Namn.length() || 입력[Namn.length()] == ' ';
+            if (Inndata[INDEX] != Namn.charAt(INDEX)) return false;
+        return lengd_VALUE == Namn.length() || Inndata[Namn.length()] == ' ';
     }
 
     static void vise_hjelp() {
@@ -28,17 +28,17 @@ public final class 명령해석기 {
             SMS_Terminal.Skriv("Sync: "); SMS_Terminal.수쓰기(forretningsmål); SMS_Terminal.문자(10);
         }
         else if (Kommando("ls")) Minne_filsystem.oppføring_Liste();
-        else if (Kommando("edit")) Minne_filsystem.Kommando(입력, 4, lengd_VALUE, 0);
-        else if (Kommando("cat")) Minne_filsystem.Kommando(입력, 3, lengd_VALUE, 1);
-        else if (Kommando("rm")) Minne_filsystem.Kommando(입력, 2, lengd_VALUE, 2);
+        else if (Kommando("edit")) Minne_filsystem.Kommando(Inndata, 4, lengd_VALUE, 0);
+        else if (Kommando("cat")) Minne_filsystem.Kommando(Inndata, 3, lengd_VALUE, 1);
+        else if (Kommando("rm")) Minne_filsystem.Kommando(Inndata, 2, lengd_VALUE, 2);
         else if (Kommando("java") || Kommando("javac")) {
-            int forretningsmål = 실행관리.Utfør_kommando(입력, 0, lengd_VALUE);
+            int forretningsmål = 실행관리.Utfør_kommando(Inndata, 0, lengd_VALUE);
             SMS_Terminal.Skriv("Exit: "); SMS_Terminal.수쓰기(forretningsmål); SMS_Terminal.문자(10);
         }
         else if (Kommando("apps")) 실행관리.oppføring_Liste();
         else if (Kommando("net")) Nettverk_Stabel.status_VALUE();
         else if (Kommando("run")) {
-            int forretningsmål = 실행관리.Utfør_kommando(입력, 3, lengd_VALUE);
+            int forretningsmål = 실행관리.Utfør_kommando(Inndata, 3, lengd_VALUE);
             SMS_Terminal.Skriv("Exit: "); SMS_Terminal.수쓰기(forretningsmål); SMS_Terminal.Skriv("\n");
         } else if (Kommando("info")) {
             SMS_Terminal.Skriv("JKOROS: Java AOT / x86 32-bit / embedded subset JVM / polling kernel\n");
@@ -51,11 +51,11 @@ public final class 명령해석기 {
             int INDEX = 기억공간.tildele_Lagring();
             SMS_Terminal.Skriv("del_VALUE INDEX: "); SMS_Terminal.수쓰기(INDEX); SMS_Terminal.Skriv("\n");
         } else if (Kommando("free")) {
-            if (lengd_VALUE == 6 && 입력[4] == ' ' && 입력[5] >= '0' && 입력[5] <= '7') {
-                SMS_Terminal.Skriv(기억공간.levere_tilbake_forretningsmål(입력[5] - '0') ? "반환됨\n" : "할당되지 않은 del_VALUE\n");
+            if (lengd_VALUE == 6 && Inndata[4] == ' ' && Inndata[5] >= '0' && Inndata[5] <= '7') {
+                SMS_Terminal.Skriv(기억공간.levere_tilbake_forretningsmål(Inndata[5] - '0') ? "반환됨\n" : "할당되지 않은 del_VALUE\n");
             } else SMS_Terminal.Skriv("사용법: free 0..7\n");
         } else if (Kommando("echo")) {
-            for (int INDEX = 5; INDEX < lengd_VALUE; INDEX++) SMS_Terminal.문자(입력[INDEX]);
+            for (int INDEX = 5; INDEX < lengd_VALUE; INDEX++) SMS_Terminal.문자(Inndata[INDEX]);
             SMS_Terminal.문자(10);
         } else if (Kommando("clear")) SMS_Terminal.지우기();
         else if (Kommando("test")) kjerne.시험();
@@ -70,7 +70,7 @@ public final class 명령해석기 {
         앞줄복귀 = VALUE == 13;
         if (VALUE == 10 || VALUE == 13) {
             SMS_Terminal.문자(10);
-            if (Minne_filsystem.편집중) Minne_filsystem.Redigert_line(입력, lengd_VALUE, line_overflyt);
+            if (Minne_filsystem.편집중) Minne_filsystem.Redigert_line(Inndata, lengd_VALUE, line_overflyt);
             else Prosess_VALUE_oppføring();
             lengd_VALUE = 0;
             line_overflyt = false;
@@ -81,8 +81,8 @@ public final class 명령해석기 {
                 SMS_Terminal.직렬바이트(8); SMS_Terminal.직렬바이트(32); SMS_Terminal.직렬바이트(8);
                 SMS_Terminal.화면문자(8);
             }
-        } else if (VALUE >= 32 && VALUE < 127 && lengd_VALUE < 입력.length) {
-            입력[lengd_VALUE++] = VALUE;
+        } else if (VALUE >= 32 && VALUE < 127 && lengd_VALUE < Inndata.length) {
+            Inndata[lengd_VALUE++] = VALUE;
             SMS_Terminal.문자(VALUE);
         } else if (VALUE >= 32 && VALUE < 127) line_overflyt = true;
     }

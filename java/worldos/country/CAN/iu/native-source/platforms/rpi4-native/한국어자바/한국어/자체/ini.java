@@ -9,9 +9,9 @@ public final class ini {
         try {
         FileInputStream ingirrania_aulataup_atuutilik = new FileInputStream(atiq);
         try {
-            byte[] 임시 = new byte[16384]; int 수 = 0, atuutilik;
-            while ((atuutilik = ingirrania_aulataup_atuutilik.read()) != -1) { if (수 == 임시.length) throw new 입출력예외("ini anininga 제한"); 임시[수++] = (byte)atuutilik; }
-            byte[] 결과 = new byte[수]; System.arraycopy(임시, 0, 결과, 0, 수); return 결과;
+            byte[] 임시 = new byte[16384]; int ᓈᓴᐅᑦ = 0, atuutilik;
+            while ((atuutilik = ingirrania_aulataup_atuutilik.read()) != -1) { if (ᓈᓴᐅᑦ == 임시.length) throw new 입출력예외("ini anininga 제한"); 임시[ᓈᓴᐅᑦ++] = (byte)atuutilik; }
+            byte[] 결과 = new byte[ᓈᓴᐅᑦ]; System.arraycopy(임시, 0, 결과, 0, ᓈᓴᐅᑦ); return 결과;
         } finally { ingirrania_aulataup_atuutilik.close(); }
         } catch (java.io.IOException tammarniq) { throw 예외변환.I_O(tammarniq); }
         catch (RuntimeException tammarniq) { throw 예외변환.실행(tammarniq); }

@@ -28,8 +28,8 @@ def चलाएँ():
             def लिखना_सेटिंग(आँकड़े):
                 सेटिंग_फ़ाइल.write_text(json.dumps(आँकड़े, ensure_ascii=False) + '\n')
                 सेटिंग_फ़ाइल.chmod(0o600)
-            def सत्यापित_करें_सेटिंग(शेल, 화면):
-                लिखना_सेटिंग({'user': 'user', 'ssh_password': शेल, 'vnc_password': 화면})
+            def सत्यापित_करें_सेटिंग(शेल, स्क्रीन):
+                लिखना_सेटिंग({'user': 'user', 'ssh_password': शेल, 'vnc_password': स्क्रीन})
                 원본 = सेटिंग_फ़ाइल.read_bytes()
                 준비(시험터)
                 assert सेटिंग_फ़ाइल.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def चलाएँ():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (सेटिंग_पथ / 'प्रोफ़ाइल.h').stat().st_mode & 0o777 == 0o600
-            for शेल, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for शेल, स्क्रीन in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                सत्यापित_करें_सेटिंग(शेल, 화면)
+                सत्यापित_करें_सेटिंग(शेल, स्क्रीन)
             रिपोर्ट_मान['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for परिवर्तित_करें_मान, एन्ट्री_मान in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,9 +61,9 @@ def चलाएँ():
             def निष्पादित_करें_आदेश(तर्क, लॉग_रिकॉर्ड):
                 subprocess.run(list(map(str, तर्क)), cwd=str(प्रोजेक्ट_करें_मूल), stdout=लॉग_रिकॉर्ड,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for नाम, शेल, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for नाम, शेल, स्क्रीन in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + नाम, flush=True)
-                सत्यापित_करें_सेटिंग(शेल, 화면)
+                सत्यापित_करें_सेटिंग(शेल, स्क्रीन)
                 परिणाम = निर्गम / नाम
                 परिणाम.mkdir(exist_ok=True)
                 with (परिणाम / 'build.log').open('wb') as लॉग_रिकॉर्ड:

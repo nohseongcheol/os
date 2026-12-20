@@ -34,7 +34,7 @@ static int 서술자(unsigned ਤਫ਼ਤੀਸ਼_ਕਰਨ_ਵਾਲਾ_ਕ�
 }
 static void 속성들(void){unsigned 개수=절반값();for(unsigned 순번=0;순번<개수&&!잘못됨;순번++){절반값();unsigned ਆਕਾਰ=가득참();가져오기(ਆਕਾਰ);}}
 static int 해석하기(void){
-    if(가득참()!=0xcafebabe)return -1;unsigned ਨਾਬਾਲਗ_ਵਰਜ਼ਨ=절반값(),판번호=절반값();if(ਨਾਬਾਲਗ_ਵਰਜ਼ਨ||판번호<45||판번호>52)return -1;
+    if(가득참()!=0xcafebabe)return -1;unsigned ਨਾਬਾਲਗ_ਵਰਜ਼ਨ=절반값(),ਵਰਜਨ=절반값();if(ਨਾਬਾਲਗ_ਵਰਜ਼ਨ||ਵਰਜਨ<45||ਵਰਜਨ>52)return -1;
     상수모음=절반값();if(상수모음<1||상수모음>512)return -1;
     for(unsigned 순번=1;순번<상수모음&&!잘못됨;순번++){
         ਟੈਗ_ਸੂਚੀ[순번]=ਬਾਈਟ_ਸਮੱਗਰੀ();switch(ਟੈਗ_ਸੂਚੀ[순번]){
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*ਨਾਂ){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",ਦਾਖਲਾ_ਪੌਇੰਟ);
     return 잘못됨?0:ਟੈਕਸਟ;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

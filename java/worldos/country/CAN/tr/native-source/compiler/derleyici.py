@@ -15,98 +15,98 @@ class derleme_hatası(Exception):
     pass
 
 
-class 자료읽기:
-    def __init__(자신, veri):
-        자신.veri = veri
-        자신.konum = 0
+class veriyiOku:
+    def __init__(özDeğer, veri):
+        özDeğer.veri = veri
+        özDeğer.konum = 0
 
-    def Okuma(자신, süre_değer):
-        if süre_değer < 0 or 자신.konum + süre_değer > len(자신.veri):
+    def Okuma(özDeğer, süre_değer):
+        if süre_değer < 0 or özDeğer.konum + süre_değer > len(özDeğer.veri):
             raise derleme_hatası('잘린 Sınıf_değer 또는 komut veri')
-        sonuç = 자신.veri[자신.konum:자신.konum + süre_değer]
-        자신.konum += süre_değer
+        sonuç = özDeğer.veri[özDeğer.konum:özDeğer.konum + süre_değer]
+        özDeğer.konum += süre_değer
         return sonuç
 
-    def 수(자신, biçim_değer):
-        return struct.unpack('>' + biçim_değer, 자신.Okuma(struct.calcsize('>' + biçim_değer)))[0]
+    def sayı(özDeğer, biçim_değer):
+        return struct.unpack('>' + biçim_değer, özDeğer.Okuma(struct.calcsize('>' + biçim_değer)))[0]
 
 
-def 수정유티에프해독(veri):
+def değiştirilmişUTF8Çöz(veri):
     # CONSTANT_Utf8은 NUL 및 UTF-16 대리쌍을 사용하는 modified UTF-8이다.
     dize_değer = veri.replace(b'\xc0\x80', b'\x00').decode('utf-8', 'surrogatepass')
     return dize_değer.encode('utf-16-le', 'surrogatepass').decode('utf-16-le', 'surrogatepass')
 
 
 class Sınıf_değer:
-    def __init__(자신, yol):
-        자신.yol = yol
-        Okuyucu_değer = 자료읽기(yol.read_bytes())
-        if Okuyucu_değer.수('I') != 0xcafebabe:
+    def __init__(özDeğer, yol):
+        özDeğer.yol = yol
+        Okuyucu_değer = veriyiOku(yol.read_bytes())
+        if Okuyucu_değer.sayı('I') != 0xcafebabe:
             raise derleme_hatası('Java Sınıf_değer 표식이 아님')
         Okuyucu_değer.Okuma(4)
-        öğe_BAĞ_DEĞ_SAY = Okuyucu_değer.수('H')
-        자신.sabit_değer = [None] * öğe_BAĞ_DEĞ_SAY
+        öğe_BAĞ_DEĞ_SAY = Okuyucu_değer.sayı('H')
+        özDeğer.sabit_değer = [None] * öğe_BAĞ_DEĞ_SAY
         Dizin = 1
         while Dizin < öğe_BAĞ_DEĞ_SAY:
-            Tip_değer = Okuyucu_değer.수('B')
+            Tip_değer = Okuyucu_değer.sayı('B')
             if Tip_değer == 1:
-                değer = 수정유티에프해독(Okuyucu_değer.Okuma(Okuyucu_değer.수('H')))
+                değer = değiştirilmişUTF8Çöz(Okuyucu_değer.Okuma(Okuyucu_değer.sayı('H')))
             elif Tip_değer == 3:
-                değer = Okuyucu_değer.수('i')
+                değer = Okuyucu_değer.sayı('i')
             elif Tip_değer == 4:
                 değer = Okuyucu_değer.Okuma(4)
             elif Tip_değer in (5, 6):
                 değer = Okuyucu_değer.Okuma(8)
             elif Tip_değer in (7, 8, 16):
-                değer = Okuyucu_değer.수('H')
+                değer = Okuyucu_değer.sayı('H')
             elif Tip_değer in (9, 10, 11, 12, 18):
-                değer = (Okuyucu_değer.수('H'), Okuyucu_değer.수('H'))
+                değer = (Okuyucu_değer.sayı('H'), Okuyucu_değer.sayı('H'))
             elif Tip_değer == 15:
-                değer = (Okuyucu_değer.수('B'), Okuyucu_değer.수('H'))
+                değer = (Okuyucu_değer.sayı('B'), Okuyucu_değer.sayı('H'))
             else:
                 raise derleme_hatası('지원하지 않는 sabit_değer Tip_değer: {}'.format(Tip_değer))
-            자신.sabit_değer[Dizin] = (Tip_değer, değer)
+            özDeğer.sabit_değer[Dizin] = (Tip_değer, değer)
             Dizin += 2 if Tip_değer in (5, 6) else 1
-        자신.erişim_girdi = Okuyucu_değer.수('H')
-        자신.İsim = 자신.sınıf_adı(Okuyucu_değer.수('H'))
-        ana_değer = Okuyucu_değer.수('H')
-        if 자신.sınıf_adı(ana_değer) != 'java/lang/Object' or Okuyucu_değer.수('H') != 0:
-            raise derleme_hatası(자신.İsim + ': 상속 및 인터페이스는 아직 지원하지 않음')
-        자신.alan_değeri = 자신.멤버읽기(Okuyucu_değer)
-        자신.işlev_değer = 자신.멤버읽기(Okuyucu_değer)
-        자신.속성읽기(Okuyucu_değer)
+        özDeğer.erişim_girdi = Okuyucu_değer.sayı('H')
+        özDeğer.İsim = özDeğer.sınıf_adı(Okuyucu_değer.sayı('H'))
+        ana_değer = Okuyucu_değer.sayı('H')
+        if özDeğer.sınıf_adı(ana_değer) != 'java/lang/Object' or Okuyucu_değer.sayı('H') != 0:
+            raise derleme_hatası(özDeğer.İsim + ': 상속 및 인터페이스는 아직 지원하지 않음')
+        özDeğer.alan_değeri = özDeğer.üyeleriOku(Okuyucu_değer)
+        özDeğer.işlev_değer = özDeğer.üyeleriOku(Okuyucu_değer)
+        özDeğer.öznitelikleriOku(Okuyucu_değer)
 
-    def 문자(자신, Dizin):
-        if 자신.sabit_değer[Dizin][0] != 1:
+    def Karakterler(özDeğer, Dizin):
+        if özDeğer.sabit_değer[Dizin][0] != 1:
             raise derleme_hatası('dize_değer sabit_değer biçim_değer hata')
-        return 자신.sabit_değer[Dizin][1]
+        return özDeğer.sabit_değer[Dizin][1]
 
-    def sınıf_adı(자신, Dizin):
-        return 자신.문자(자신.sabit_değer[Dizin][1])
+    def sınıf_adı(özDeğer, Dizin):
+        return özDeğer.Karakterler(özDeğer.sabit_değer[Dizin][1])
 
-    def Başvuru(자신, Dizin):
-        sahip_değer, ad_biçim = 자신.sabit_değer[Dizin][1]
-        İsim, biçim_değer = 자신.sabit_değer[ad_biçim][1]
-        return 자신.sınıf_adı(sahip_değer), 자신.문자(İsim), 자신.문자(biçim_değer)
+    def Başvuru(özDeğer, Dizin):
+        sahip_değer, ad_biçim = özDeğer.sabit_değer[Dizin][1]
+        İsim, biçim_değer = özDeğer.sabit_değer[ad_biçim][1]
+        return özDeğer.sınıf_adı(sahip_değer), özDeğer.Karakterler(İsim), özDeğer.Karakterler(biçim_değer)
 
-    def 속성읽기(자신, Okuyucu_değer):
+    def öznitelikleriOku(özDeğer, Okuyucu_değer):
         sonuç = {}
-        for _ in range(Okuyucu_değer.수('H')):
-            İsim = 자신.문자(Okuyucu_değer.수('H'))
-            sonuç[İsim] = Okuyucu_değer.Okuma(Okuyucu_değer.수('I'))
+        for _ in range(Okuyucu_değer.sayı('H')):
+            İsim = özDeğer.Karakterler(Okuyucu_değer.sayı('H'))
+            sonuç[İsim] = Okuyucu_değer.Okuma(Okuyucu_değer.sayı('I'))
         return sonuç
 
-    def 멤버읽기(자신, Okuyucu_değer):
+    def üyeleriOku(özDeğer, Okuyucu_değer):
         sonuç = []
-        for _ in range(Okuyucu_değer.수('H')):
-            erişim_girdi = Okuyucu_değer.수('H')
-            İsim = 자신.문자(Okuyucu_değer.수('H'))
-            biçim_değer = 자신.문자(Okuyucu_değer.수('H'))
-            sonuç.append((erişim_girdi, İsim, biçim_değer, 자신.속성읽기(Okuyucu_değer)))
+        for _ in range(Okuyucu_değer.sayı('H')):
+            erişim_girdi = Okuyucu_değer.sayı('H')
+            İsim = özDeğer.Karakterler(Okuyucu_değer.sayı('H'))
+            biçim_değer = özDeğer.Karakterler(Okuyucu_değer.sayı('H'))
+            sonuç.append((erişim_girdi, İsim, biçim_değer, özDeğer.öznitelikleriOku(Okuyucu_değer)))
         return sonuç
 
 
-def 형식읽기(dize_değer):
+def türleriAyrıştır(dize_değer):
     sonuç = []
     konum = 0
     while konum < len(dize_değer):
@@ -120,17 +120,17 @@ def 형식읽기(dize_değer):
     return sonuç
 
 
-def metot_tanımlayıcı(서술):
-    bağımsız_değişkenler, İade_KR = 서술[1:].split(')')
-    bağımsız_değişkenler = 형식읽기(bağımsız_değişkenler)
-    dönüş_türü = 형식읽기(İade_KR)
+def metot_tanımlayıcı(açıklamaDeğeri):
+    bağımsız_değişkenler, İade_KR = açıklamaDeğeri[1:].split(')')
+    bağımsız_değişkenler = türleriAyrıştır(bağımsız_değişkenler)
+    dönüş_türü = türleriAyrıştır(İade_KR)
     if 'V' in bağımsız_değişkenler or len(dönüş_türü) != 1:
-        raise derleme_hatası('işlev_değer 서술 biçim_değer hata: ' + 서술)
+        raise derleme_hatası('işlev_değer açıklamaDeğeri biçim_değer hata: ' + açıklamaDeğeri)
     return bağımsız_değişkenler, İade_KR
 
 
-def simge(Tip_değer, *부분):
-    kaynakKod = '\x00'.join(부분).encode('utf-8')
+def simge(Tip_değer, *altParçaDeğeri):
+    kaynakKod = '\x00'.join(altParçaDeğeri).encode('utf-8')
     return 'j_{}_{}'.format(Tip_değer, hashlib.sha256(kaynakKod).hexdigest()[:24])
 
 
@@ -143,12 +143,12 @@ def yürütmek_komut(bağımsız_değişkenler=None):
     ayrıştırıcı_48ee4b1b.add_argument('--bundle-runtime', help='yürütmek_komut 파일과 함께 제공할 같은 CPU/OS용 JDK/JRE 디렉터리')
     ayrıştırıcı_48ee4b1b.add_argument('--cc', default='cc', help='OpenJDK program_Launcher/kaynak_ağaç 빌드의 C derleyici')
     ayrıştırıcı_48ee4b1b.add_argument('--cxx', help='openjdk-build의 C++ derleyici')
-    ayrıştırıcı_48ee4b1b.add_argument('--jobs', type=int, default=2, help='openjdk-build의 oluştur 작업 수')
+    ayrıştırıcı_48ee4b1b.add_argument('--jobs', type=int, default=2, help='openjdk-build의 oluştur göreviYap sayı')
     ayrıştırıcı_48ee4b1b.add_argument('--openjdk-target', help='공식 OpenJDK 교차 oluştur hedef (예: aarch64-linux-gnu)')
     ayrıştırıcı_48ee4b1b.add_argument('--sysroot', help='교차 oluştur 대상의 libc/헤더/kitaplık 루트')
     ayrıştırıcı_48ee4b1b.add_argument('--configure-arg', action='append', default=[], help='공식 configure에 전달할 옵션; --configure-arg=--옵션 biçim_değer')
     ayrıştırıcı_48ee4b1b.add_argument('--export', action='append', default=[], help='외부기호=Sınıf_değer.işlev_değer (Öz işlenen_Yığın ABI)')
-    ayrıştırıcı_48ee4b1b.add_argument('--entry', help='예: 계산.çalıştır (openjdk-build 이외 대상에서 필수)')
+    ayrıştırıcı_48ee4b1b.add_argument('--entry', help='예: hesap.çalıştır (openjdk-build 이외 대상에서 gerekliMi)')
     ayrıştırıcı_48ee4b1b.add_argument('-o', '--output', required=True, help='yürütmek_komut ELF/.o metinÇıktısı; openjdk-build는 전용 oluştur 디렉터리')
     ayrıştırıcı_48ee4b1b.add_argument('sources', nargs='+')
     parametre_bağımsız_değişken = ayrıştırıcı_48ee4b1b.parse_args(bağımsız_değişkenler)
@@ -173,10 +173,10 @@ def yürütmek_komut(bağımsız_değişkenler=None):
         return
     if parametre_bağımsız_değişken.classpath or parametre_bağımsız_değişken.java_home or parametre_bağımsız_değişken.bundle_runtime or parametre_bağımsız_değişken.cc != 'cc':
         raise derleme_hatası('classpath/java-home/bundle-runtime/cc 옵션은 openjdk hedef 전용')
-    자바명령 = ['sh', str(Path(__file__).resolve().parent/'미리번역.sh'),
+    javaKomutu = ['sh', str(Path(__file__).resolve().parent/'öncedenDerleme.sh'),
                 '--target', parametre_bağımsız_değişken.target, '--entry', parametre_bağımsız_değişken.entry, '-o', parametre_bağımsız_değişken.output]
-    for Ata_değer in parametre_bağımsız_değişken.export: 자바명령.extend(['--export', Ata_değer])
-    subprocess.run(자바명령+parametre_bağımsız_değişken.sources, check=True)
+    for Ata_değer in parametre_bağımsız_değişken.export: javaKomutu.extend(['--export', Ata_değer])
+    subprocess.run(javaKomutu+parametre_bağımsız_değişken.sources, check=True)
     return
 
 

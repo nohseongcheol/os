@@ -61,9 +61,9 @@ public final class kernel {
         vverifika(attività_SUM[1] == 155 && attività_SUM[2] == 265, 23);
         단말.kiteb("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int Vertikali_pożizzjoni, int 너비, int 높이, int 색) {
+    static void 사각형(int 가로, int Vertikali_pożizzjoni, int 너비, int 높이, int kulur) {
         for (int 세로좌표 = Vertikali_pożizzjoni; 세로좌표 < Vertikali_pożizzjoni + 높이; 세로좌표++)
-            for (int koordinat_x = 가로; koordinat_x < 가로 + 너비; koordinat_x++) bord.화면점(koordinat_x, 세로좌표, 색);
+            for (int koordinat_x = 가로; koordinat_x < 가로 + 너비; koordinat_x++) bord.화면점(koordinat_x, 세로좌표, kulur);
     }
     static void 화면() {
         if (bord.화면준비() == 0) { 단말.kiteb("FRAMEBUFFER unavailable\n"); return; }

@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* 한국어 자료형은 ម៉ាក្រូ_តំលៃ 별칭이 아닌 독립된 구조체다.
- * អ៊ីម៉ែល(住所)는 도착할 곳, 갈래는 អ៊ីម៉ែល ប្រព័ន្ធប្រតិបត្តិការណ៏_តំលៃ, 전문(電文)은 경계 있는 통신 자료다. */
+ * អ៊ីម៉ែល(住所)는 도착할 곳, 갈래는 អ៊ីម៉ែល ប្រព័ន្ធប្រតិបត្តិការណ៏_តំលៃ, 전문(電文)은 경계 있는 គមនាគមន៍ 자료다. */
 enum ណិតវឺក_តំលៃថេរ {
     អ៊ីនធឺណិត_គ្រួសារ = 2, ស្ទ្រីម_ណិតវឺក = 1, 전문통신 = 2,
     흐름전송규약 = 6, 전문전송규약 = 17,
@@ -46,14 +46,14 @@ int ភ្ជាប់_ណិតវឺក(int 종단, const struct 통신주소 
 int 통신연결기다리기(int 종단, int 대기수);
 int ទទួល_យក_ភ្ជាប់_បណ្ដាញ(int 종단, struct 통신주소 *អ៊ីម៉ែល, 통신주소길이형 *ប្រវែង_តំលៃ);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
+int pk_connect(int fd, const struct pk_sockaddr *អ៊ីម៉ែល, pk_socklen_t ប្រវែង_តំលៃ);
 int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_accept(int fd, struct pk_sockaddr *អ៊ីម៉ែល, pk_socklen_t *ប្រវែង_តំលៃ);
+int pk_socket(int អ៊ីម៉ែល_គ្រួសារ, int type, int ផ្ទេរ_ប្រូតូកូល);
+int pk_bind(int fd, const struct pk_sockaddr *អ៊ីម៉ែល, pk_socklen_t ប្រវែង_តំលៃ);
+intptr_t pk_sendto(int fd, const void *ទិន្នន័យ, size_t count, int ការកំណត់, const struct pk_sockaddr *អ៊ីម៉ែល, pk_socklen_t ប្រវែង_តំលៃ);
+intptr_t pk_recvfrom(int fd, void *ទិន្នន័យ, size_t count, int ការកំណត់, struct pk_sockaddr *អ៊ីម៉ែល, pk_socklen_t *ប្រវែង_តំលៃ);
+int pk_getsockname(int fd, struct pk_sockaddr *អ៊ីម៉ែល, pk_socklen_t *ប្រវែង_តំលៃ);
 #ifdef __cplusplus
 }
 #endif

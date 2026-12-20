@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** x86 명령과 물리 پتہ 접근만 담당하는 컴파일러의 제한된 native 경계. */
+/** x86 명령과 물리 پتہ 접근만 담당하는 컴파일러의 제한된 native حلقہ. */
 public final class آلہ_قدر {
     public static native int فائل_میموری();
     public static native int 자바파일묶음();
@@ -21,7 +21,7 @@ public final class آلہ_قدر {
     public static native void تیار_کریں_صارف_ایپ();
     public static native void صارف_صاف_مشمولات();
     public static native int چلائیں_صارف_ایپ(int اندراج_پتہ, int 스택주소);
-    public static native int 밀리초();
+    public static native int ملی_سیکنڈ();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

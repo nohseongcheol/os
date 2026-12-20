@@ -24,7 +24,7 @@ public final class 단말 {
             문자(xëyma);
         }
     }
-    static void 수(int xëyma) {
+    static void lim(int xëyma) {
         if (xëyma < 0) 문자('-'); else xëyma = -xëyma;
         int 자리 = 1000000000;
         boolean daw = false;

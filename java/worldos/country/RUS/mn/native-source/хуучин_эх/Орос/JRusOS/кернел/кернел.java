@@ -3,7 +3,7 @@ package Орос.JRusOS.кернел;
 
 import Орос.JRusOS.기억공간.санах_ой_менежер;
 import Орос.JRusOS.기억공간.хуудас_менежер;
-import Орос.JRusOS.입력.입력관리자;
+import Орос.JRusOS.Оролт.입력관리자;
 import Орос.JRusOS.작업.үйл_явц_утга;
 import Орос.JRusOS.작업.배정기;
 import Орос.JRusOS.체계호출.체계호출;

@@ -28,12 +28,12 @@ static void 사각영역(unsigned ibi_ìtọ́kasí_x,unsigned 세로좌표,unsi
 }
 void 터미널글자그림(unsigned ibi_ìtọ́kasí_x,unsigned 세로좌표,unsigned kóòdù_ẹyọ_ọ̀rọ̀,unsigned 전경색,unsigned 배경색){
     unsigned 너비=넓은글자(kóòdù_ẹyọ_ọ̀rọ̀)*8;if(kóòdù_ẹyọ_ọ̀rọ̀==0xffffffffu)return;
-    int 왼쪽=ibi_ìtọ́kasí_x,위쪽=세로좌표,폭=너비,gígùn_iye=16;
-    if(!보드그림범위(&왼쪽,&위쪽,&폭,&gígùn_iye))return;
-    if(kóòdù_ẹyọ_ọ̀rọ̀==' '){보드사각그림(왼쪽,위쪽,폭,gígùn_iye,배경색);return;}
+    int òsì=ibi_ìtọ́kasí_x,위쪽=세로좌표,폭=너비,gígùn_iye=16;
+    if(!보드그림범위(&òsì,&위쪽,&폭,&gígùn_iye))return;
+    if(kóòdù_ẹyọ_ọ̀rọ̀==' '){보드사각그림(òsì,위쪽,폭,gígùn_iye,배경색);return;}
     unsigned 색인=kóòdù_ẹyọ_ọ̀rọ̀<65536?kóòdù_ẹyọ_ọ̀rọ̀:kóòdù_ẹyọ_ọ̀rọ̀>=0x1f600&&kóòdù_ẹyọ_ọ̀rọ̀<0x1f650?65536+kóòdù_ẹyọ_ọ̀rọ̀-0x1f600:0xfffd;
     const unsigned char *ìrísí_lẹ́tà_iye=터미널글꼴자료+색인*32;
-    for(int ìlà=위쪽;ìlà<위쪽+gígùn_iye;ìlà++){unsigned 비트들=ìrísí_lẹ́tà_iye[(ìlà-세로좌표)*2]*256+ìrísí_lẹ́tà_iye[(ìlà-세로좌표)*2+1];for(int ààyè_ìfàyọkàsí_ìgbéwọlé=왼쪽;ààyè_ìfàyọkàsí_ìgbéwọlé<왼쪽+폭;ààyè_ìfàyọkàsí_ìgbéwọlé++)보드화소(ààyè_ìfàyọkàsí_ìgbéwọlé,ìlà,(비트들&(0x8000>>(ààyè_ìfàyọkàsí_ìgbéwọlé-ibi_ìtọ́kasí_x)))?전경색:배경색);}
+    for(int ìlà=위쪽;ìlà<위쪽+gígùn_iye;ìlà++){unsigned 비트들=ìrísí_lẹ́tà_iye[(ìlà-세로좌표)*2]*256+ìrísí_lẹ́tà_iye[(ìlà-세로좌표)*2+1];for(int ààyè_ìfàyọkàsí_ìgbéwọlé=òsì;ààyè_ìfàyọkàsí_ìgbéwọlé<òsì+폭;ààyè_ìfàyọkàsí_ìgbéwọlé++)보드화소(ààyè_ìfàyọkàsí_ìgbéwọlé,ìlà,(비트들&(0x8000>>(ààyè_ìfàyọkàsí_ìgbéwọlé-ibi_ìtọ́kasí_x)))?전경색:배경색);}
 }
 static void orúkọ_atọ́ka(unsigned ibi_ìtọ́kasí_x,unsigned 세로좌표,const char *fọ́nrán_détà,unsigned 전경색,unsigned 배경색){while(*fọ́nrán_détà){unsigned kóòdù_ẹyọ_ọ̀rọ̀=(unsigned char)*fọ́nrán_détà++, 남은수=0;if(kóòdù_ẹyọ_ọ̀rọ̀>=0xc0){남은수=kóòdù_ẹyọ_ọ̀rọ̀<0xe0?1:kóòdù_ẹyọ_ọ̀rọ̀<0xf0?2:3;kóòdù_ẹyọ_ọ̀rọ̀&=(1u<<(6-남은수))-1;while(남은수--&&*fọ́nrán_détà)kóòdù_ẹyọ_ọ̀rọ̀=(kóòdù_ẹyọ_ọ̀rọ̀<<6)|((unsigned char)*fọ́nrán_détà++&63);}터미널글자그림(ibi_ìtọ́kasí_x,세로좌표,kóòdù_ẹyọ_ọ̀rọ̀,전경색,배경색);ibi_ìtọ́kasí_x+=넓은글자(kóòdù_ẹyọ_ọ̀rọ̀)*8;}}
 static unsigned 첫항목(void){return 터미널항목->맨위;}
@@ -90,16 +90,16 @@ static void 영역그리기(int 가로,int 세로,int 폭,int gígùn_iye){
 static void 다시그리기(void){영역그리기(0,0,보드화면너비(),보드화면높이());}
 /* 서로 겹치지 않는 새 wínńdò 영역과 이전 자리의 네 띠를 복구한다. */
 static void 창자리그리기(int 가로,int 세로,int 폭,int gígùn_iye,터미널상태 *wínńdò){
-    int 왼쪽=가로>(int)wínńdò->ibi_ìtọ́kasí_x?가로:(int)wínńdò->ibi_ìtọ́kasí_x;
+    int òsì=가로>(int)wínńdò->ibi_ìtọ́kasí_x?가로:(int)wínńdò->ibi_ìtọ́kasí_x;
     int 위쪽=세로>(int)wínńdò->세로좌표?세로:(int)wínńdò->세로좌표;
-    int 오른쪽=가로+폭<(int)(wínńdò->ibi_ìtọ́kasí_x+wínńdò->너비)?가로+폭:(int)(wínńdò->ibi_ìtọ́kasí_x+wínńdò->너비);
+    int ɔ̀tṹ=가로+폭<(int)(wínńdò->ibi_ìtọ́kasí_x+wínńdò->너비)?가로+폭:(int)(wínńdò->ibi_ìtọ́kasí_x+wínńdò->너비);
     int 아래쪽=세로+gígùn_iye<(int)(wínńdò->세로좌표+wínńdò->높이)?세로+gígùn_iye:(int)(wínńdò->세로좌표+wínńdò->높이);
     영역그리기(wínńdò->ibi_ìtọ́kasí_x,wínńdò->세로좌표,wínńdò->너비,wínńdò->높이);
-    if(왼쪽>=오른쪽||위쪽>=아래쪽){영역그리기(가로,세로,폭,gígùn_iye);return;}
+    if(òsì>=ɔ̀tṹ||위쪽>=아래쪽){영역그리기(가로,세로,폭,gígùn_iye);return;}
     영역그리기(가로,세로,폭,위쪽-세로);
     영역그리기(가로,아래쪽,폭,세로+gígùn_iye-아래쪽);
-    영역그리기(가로,위쪽,왼쪽-가로,아래쪽-위쪽);
-    영역그리기(오른쪽,위쪽,가로+폭-오른쪽,아래쪽-위쪽);
+    영역그리기(가로,위쪽,òsì-가로,아래쪽-위쪽);
+    영역그리기(ɔ̀tṹ,위쪽,가로+폭-ɔ̀tṹ,아래쪽-위쪽);
 }
 static void 초점알리기(void){대기중=(대기중&~15u)|(unsigned)(ìdojúkọ+1)|0x10000;}
 void 터미널입력방식(unsigned 한글여부){
@@ -174,18 +174,18 @@ static int 가리킨창(int 가로,int 세로) {
 }
 static int 모서리찾기(int Àfidámọ̀_iye,int 가로,int 세로) {
     if(Àfidámọ̀_iye<0)return 0;터미널상태 *wínńdò=&창들[Àfidámọ̀_iye];
-    int 왼쪽=가로<(int)wínńdò->ibi_ìtọ́kasí_x+8,오른쪽=가로>=(int)(wínńdò->ibi_ìtọ́kasí_x+wínńdò->너비)-8;
+    int òsì=가로<(int)wínńdò->ibi_ìtọ́kasí_x+8,ɔ̀tṹ=가로>=(int)(wínńdò->ibi_ìtọ́kasí_x+wínńdò->너비)-8;
     int 위쪽=세로<(int)wínńdò->세로좌표+8,아래쪽=세로>=(int)(wínńdò->세로좌표+wínńdò->높이)-8;
-    return (왼쪽||오른쪽)&&(위쪽||아래쪽)?1+오른쪽+아래쪽*2:0;
+    return (òsì||ɔ̀tṹ)&&(위쪽||아래쪽)?1+ɔ̀tṹ+아래쪽*2:0;
 }
 static int ayàsọ́tọ̀_iye(int iye,int 최소,int 최대){return iye<최소?최소:iye>최대?최대:iye;}
 static void gbé_ìṣòdíwọ̀n(int 가로,int 세로) {
-    터미널상태 *wínńdò=&창들[ìṣòdíwọ̀n_wọ́];int 왼쪽=처음가로,위쪽=처음세로,오른쪽=처음가로+처음너비,아래쪽=처음세로+처음높이;
-    if(잡은모서리==1||잡은모서리==3)왼쪽=ayàsọ́tọ̀_iye(처음가로+가로-잡은가로,0,오른쪽-360);
-    else 오른쪽=ayàsọ́tọ̀_iye(처음가로+처음너비+가로-잡은가로,왼쪽+360,보드화면너비());
+    터미널상태 *wínńdò=&창들[ìṣòdíwọ̀n_wọ́];int òsì=처음가로,위쪽=처음세로,ɔ̀tṹ=처음가로+처음너비,아래쪽=처음세로+처음높이;
+    if(잡은모서리==1||잡은모서리==3)òsì=ayàsọ́tọ̀_iye(처음가로+가로-잡은가로,0,ɔ̀tṹ-360);
+    else ɔ̀tṹ=ayàsọ́tọ̀_iye(처음가로+처음너비+가로-잡은가로,òsì+360,보드화면너비());
     if(잡은모서리<=2)위쪽=ayàsọ́tọ̀_iye(처음세로+세로-잡은세로,34,아래쪽-216);
     else 아래쪽=ayàsọ́tọ̀_iye(처음세로+처음높이+세로-잡은세로,위쪽+216,보드화면높이());
-    unsigned 열수=(오른쪽-왼쪽-24)/8,행수=(아래쪽-위쪽-56)/16;
+    unsigned 열수=(ɔ̀tṹ-òsì-24)/8,행수=(아래쪽-위쪽-56)/16;
     if(wínńdò->열수!=열수||wínńdò->행수!=행수){
         wínńdò->크기바뀜=1;wínńdò->열수=열수;wínńdò->행수=행수;
         if(wínńdò->열위치>=열수)wínńdò->열위치=열수-1;
@@ -194,8 +194,8 @@ static void gbé_ìṣòdíwọ̀n(int 가로,int 세로) {
         if(wínńdò->ṣàyíjáde>한도)wínńdò->ṣàyíjáde=한도;
     }
     int 옛가로=wínńdò->ibi_ìtọ́kasí_x,옛세로=wínńdò->세로좌표,옛폭=wínńdò->너비,옛길이=wínńdò->높이;
-    if(옛가로==왼쪽&&옛세로==위쪽&&옛폭==오른쪽-왼쪽&&옛길이==아래쪽-위쪽)return;
-    wínńdò->ibi_ìtọ́kasí_x=왼쪽;wínńdò->세로좌표=위쪽;wínńdò->너비=오른쪽-왼쪽;wínńdò->높이=아래쪽-위쪽;
+    if(옛가로==òsì&&옛세로==위쪽&&옛폭==ɔ̀tṹ-òsì&&옛길이==아래쪽-위쪽)return;
+    wínńdò->ibi_ìtọ́kasí_x=òsì;wínńdò->세로좌표=위쪽;wínńdò->너비=ɔ̀tṹ-òsì;wínńdò->높이=아래쪽-위쪽;
     창자리그리기(옛가로,옛세로,옛폭,옛길이,wínńdò);
 }
 void 터미널가리킴(unsigned 다음,int ibi_ìtọ́kasí_x,int 세로좌표){
@@ -251,3 +251,11 @@ maṣíìnì_Ọ̀rọ̀ 보드터미널(maṣíìnì_Ọ̀rọ̀ ìṣe){
     if(ìṣe==3){다시그리기();return 0;}터미널항목=&창들[출력결과];if(!터미널항목->살아있음)return 0;
     if(ìṣe==4)mú_kúrò_TOC();if(ìṣe==5||ìṣe==6){unsigned 이전=단추들;터미널가리킴(ìṣe==5?8:16,0,0);단추들=이전;}return 1;
 }
+
+extern __typeof__(보드터미널) board_terminal __attribute__((alias("보드터미널")));
+extern __typeof__(터미널가리킴) terminal_pointer __attribute__((alias("터미널가리킴")));
+extern __typeof__(터미널글자그림) terminal_glyph __attribute__((alias("터미널글자그림")));
+extern __typeof__(터미널대기) terminal_pending __attribute__((alias("터미널대기")));
+extern __typeof__(터미널바로가기키) terminal_hotkey __attribute__((alias("터미널바로가기키")));
+extern __typeof__(터미널바이트) terminal_byte __attribute__((alias("터미널바이트")));
+extern __typeof__(터미널입력방식) terminal_input_mode __attribute__((alias("터미널입력방식")));

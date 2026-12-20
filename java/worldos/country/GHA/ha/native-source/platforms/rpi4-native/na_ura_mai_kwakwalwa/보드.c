@@ -66,7 +66,7 @@ na_ura_mai_kwakwalwa_Microsoft_Word 보드원시글자읽기(void) {
     return Daraja & 255;
 }
 na_ura_mai_kwakwalwa_Microsoft_Word 보드글자읽기(void) {
-    network_poll();
+    통신망살피기();
     static unsigned 꾸러미안쪽,사용량; static unsigned char makunshi_Tarin_bayani[6];
     if(터미널대기())return (uint32_t)-4096;
     if(흐름목록){int32_t Lambar_sirrin_harafi=자바셸입력();if(Lambar_sirrin_harafi!=-3)return (uint32_t)Lambar_sirrin_harafi;}
@@ -88,8 +88,8 @@ na_ura_mai_kwakwalwa_Microsoft_Word 보드멈추기(na_ura_mai_kwakwalwa_Microso
     직렬글출력("\r\nHALTED "); 직렬열여섯진출력(Matsayi_Daraja); 직렬글출력("\r\n");
     for (;;) __asm__ volatile("wfe");
 }
-void 커널중단(const char *까닭) __attribute__((noreturn));
-void 커널중단(const char *까닭) { 직렬글출력("\r\nPANIC: "); 직렬글출력(까닭); 보드멈추기(1); __builtin_unreachable(); }
+void 커널중단(const char *sila) __attribute__((noreturn));
+void 커널중단(const char *sila) { 직렬글출력("\r\nPANIC: "); 직렬글출력(sila); 보드멈추기(1); __builtin_unreachable(); }
 void 보드예외(na_ura_mai_kwakwalwa_Microsoft_Word banbanchi_Matsayi, na_ura_mai_kwakwalwa_Microsoft_Word 명령위치, na_ura_mai_kwakwalwa_Microsoft_Word mara_ƙarfi_imel) {
     직렬글출력("\r\nEXCEPTION ESR="); 직렬열여섯진출력(banbanchi_Matsayi);
     직렬글출력(" PC="); 직렬열여섯진출력(명령위치); 직렬글출력(" FAR="); 직렬열여섯진출력(mara_ƙarfi_imel);
@@ -132,15 +132,15 @@ void 보드준비(void) {
     기억장벽();
     직렬글출력("JKOROS AARCH64 BARE METAL\r\n");
     사용자체계준비();
-    network_init();
+    Shirya_Hanyar_sadarwa();
 }
-na_ura_mai_kwakwalwa_Microsoft_Word 보드파일전송(na_ura_mai_kwakwalwa_Microsoft_Word Aiki) { return (uint32_t)ftp_control((int)Aiki); }
+na_ura_mai_kwakwalwa_Microsoft_Word 보드파일전송(na_ura_mai_kwakwalwa_Microsoft_Word Aiki) { return (uint32_t)Fayil_Gusar_da_masarrafa((int)Aiki); }
 na_ura_mai_kwakwalwa_Microsoft_Word 보드망상태(na_ura_mai_kwakwalwa_Microsoft_Word Mashigar_bayanai_Daraja, na_ura_mai_kwakwalwa_Microsoft_Word Indes) { return 망상태읽기(Mashigar_bayanai_Daraja, Indes); }
 na_ura_mai_kwakwalwa_Microsoft_Word 보드망설정(na_ura_mai_kwakwalwa_Microsoft_Word Aiki, na_ura_mai_kwakwalwa_Microsoft_Word imel, na_ura_mai_kwakwalwa_Microsoft_Word Burtu_Daraja, na_ura_mai_kwakwalwa_Microsoft_Word Mashiga_Daraja) { return (uint32_t)hada_kayan_Hanyar_sadarwa(Aiki, imel, Burtu_Daraja, Mashiga_Daraja); }
 na_ura_mai_kwakwalwa_Microsoft_Word 보드응답보내기(na_ura_mai_kwakwalwa_Microsoft_Word imel, na_ura_mai_kwakwalwa_Microsoft_Word Hanyar_jejjerawa_Daraja) { return (uint32_t)응답시험시작(imel, Hanyar_jejjerawa_Daraja); }
 na_ura_mai_kwakwalwa_Microsoft_Word 보드응답읽기(na_ura_mai_kwakwalwa_Microsoft_Word Mashigar_bayanai_Daraja) { return (uint32_t)응답시험읽기(Mashigar_bayanai_Daraja); }
 na_ura_mai_kwakwalwa_Microsoft_Word 보드전원끄기(void) {
-    ftp_control(0);
+    Fayil_Gusar_da_masarrafa(0);
     for (unsigned Indes=0; Indes<32; Indes++) Rufe_Hanyar_sadarwa(Indes);
     for (unsigned Indes=0; Indes<4; Indes++) 보드사용자제어(32+Indes);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -207,15 +207,15 @@ static int 현재작업;
 extern void Kwaryar_rubutu_Sauya(Kwaryar_rubutu *, Kwaryar_rubutu *);
 extern void 자바작업(int32_t);
 na_ura_mai_kwakwalwa_Microsoft_Word 보드양보(void) {
-    network_poll();
-    int 이전 = 현재작업, 다음 = (이전 + 1) % 3;
-    while (다음 != 이전 && !kimiyar_bayanai_Gudu[다음]) 다음 = (다음 + 1) % 3;
-    if (다음 != 이전) {
+    통신망살피기();
+    int 이전 = 현재작업, Na_gaba = (이전 + 1) % 3;
+    while (Na_gaba != 이전 && !kimiyar_bayanai_Gudu[Na_gaba]) Na_gaba = (Na_gaba + 1) % 3;
+    if (Na_gaba != 이전) {
         for (unsigned 순번 = 0; 순번 < 2; 순번++)
             if (kimiyar_bayanai_Gudu[순번 + 1] && *(uint64_t *)쌓임공간들[순번] != 0x6b6f726f7373746bull)
                 커널중단("task stack guard");
-        현재작업 = 다음;
-        Kwaryar_rubutu_Sauya(&작업문맥들[이전], &작업문맥들[다음]);
+        현재작업 = Na_gaba;
+        Kwaryar_rubutu_Sauya(&작업문맥들[이전], &작업문맥들[Na_gaba]);
     }
     return 0;
 }
@@ -248,3 +248,20 @@ na_ura_mai_kwakwalwa_Microsoft_Word 보드체계조회(na_ura_mai_kwakwalwa_Micr
     return 0;
 }
 int *pk_errno_location(void) { static int 오류들[3]; return &오류들[현재작업]; }
+
+extern __typeof__(보드글자쓰기) board_putc __attribute__((alias("보드글자쓰기")));
+extern __typeof__(보드글자읽기) board_getc __attribute__((alias("보드글자읽기")));
+extern __typeof__(보드멈추기) board_stop __attribute__((alias("보드멈추기")));
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));
+extern __typeof__(보드양보) board_yield __attribute__((alias("보드양보")));
+extern __typeof__(보드예외) board_exception __attribute__((alias("보드예외")));
+extern __typeof__(보드예외수준) board_el __attribute__((alias("보드예외수준")));
+extern __typeof__(보드원시글자읽기) board_raw_getc __attribute__((alias("보드원시글자읽기")));
+extern __typeof__(보드작업만들기) board_task_create __attribute__((alias("보드작업만들기")));
+extern __typeof__(보드작업상태) board_task_state __attribute__((alias("보드작업상태")));
+extern __typeof__(보드준비) board_init __attribute__((alias("보드준비")));
+extern __typeof__(보드통로) board_channel __attribute__((alias("보드통로")));
+extern __typeof__(보드파일전송) board_ftp __attribute__((alias("보드파일전송")));
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(보드흐름설정) board_streams __attribute__((alias("보드흐름설정")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

@@ -25,7 +25,7 @@ def ᎪᏪᎶᏗ_ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ(ᎠᏍᏓᏩᏛᏍᏗ, ᎦᏟᏌ�
 
 def ᎪᎯᏳᏔᏅ_ᎠᏍᏓᏩᏛᏍᏗ(ᎠᏍᏓᏩᏛᏍᏗ):
     if not isinstance(ᎠᏍᏓᏩᏛᏍᏗ, str) or not ᎠᏍᏓᏩᏛᏍᏗ.endswith(".py"):
-        raise ValueError("Python 소스만 설치할 수 있습니다.")
+        raise ValueError("Python 소스만 설치할 ᏎᏍᏗ 있습니다.")
     if any(부분 in ("", ".", "..") or 부분.startswith(".") for 부분 in ᎠᏍᏓᏩᏛᏍᏗ.split("/")):
         raise ValueError("허용하지 않는 ᎦᏇᏅᎯ ᎠᏍᏓᏩᏛᏍᏗ")
     if "\\" in ᎠᏍᏓᏩᏛᏍᏗ or any(ord(ᎪᏪᎸ_ᏧᎬᏩᎶᏗᏯ) < 32 or ord(ᎪᏪᎸ_ᏧᎬᏩᎶᏗᏯ) == 127 for ᎪᏪᎸ_ᏧᎬᏩᎶᏗᏯ in ᎠᏍᏓᏩᏛᏍᏗ):
@@ -46,7 +46,7 @@ class 수신흐름:
         ᎦᏟᏌᏅᎯ = bytearray()
         while len(ᎦᏟᏌᏅᎯ) < ᏱᎦᏅᎯᏓ_ᏧᎬᏩᎶᏗᏯ:
             if ᎢᏯᏛᏁᏗ_ᏄᏍᏗᏓᏅᎢ.ticks_ms() - 자신.ᎠᎢᏎᏍᏗ > 90000:
-                raise ValueError("ᎦᏇᏅᎯ 중계 응답 시간 초과")
+                raise ValueError("ᎦᏇᏅᎯ 중계 응답 ᎠᎴᏰᏑ 초과")
             if not 자신.남은자료:
                 try:
                     자신.남은자료 = ᎢᏯᏛᏁᏗ_ᏄᏍᏗᏓᏅᎢ.tcp_read(자신.종단, 512)
@@ -90,7 +90,7 @@ def ᎡᎳᏓᎪᏘ_ᎦᏢᏍᎬᎢ(요청, 접속번호):
                     raise
                 ᎢᏯᏛᏁᏗ_ᏄᏍᏗᏓᏅᎢ.sleep_ms(10)
                 if ᎢᏯᏛᏁᏗ_ᏄᏍᏗᏓᏅᎢ.ticks_ms() - ᎠᎢᏎᏍᏗ > 10000:
-                    raise ValueError("ᎦᏇᏅᎯ 요청 ᎠᎲᏍᏗ_ᏧᎬᏩᎶᏗᏯ 시간 초과")
+                    raise ValueError("ᎦᏇᏅᎯ 요청 ᎠᎲᏍᏗ_ᏧᎬᏩᎶᏗᏯ ᎠᎴᏰᏑ 초과")
         ᎤᏪᎬ_ᏧᎬᏩᎶᏗᏯ = 수신흐름(종단)
         머리 = ᎤᏪᎬ_ᏧᎬᏩᎶᏗᏯ.정확히읽기(8)
         if 머리[:4] != b"JKP1":
@@ -148,13 +148,13 @@ def ᎯᏘᏅᏛᎦ_ᏧᎬᏩᎶᏗᏯ(요청, 접속번호):
     try:
         for ᎠᏍᏓᏩᏛᏍᏗ, ᎦᏟᏌᏅᎯ in 파일들.items():
             부분들 = ᎠᏍᏓᏩᏛᏍᏗ.split("/")
-            for 수 in range(2, len(부분들)):
-                ᎠᏓᏎᎮᎯ_ᏫᎦᎷᎯᏍᏗ_ᏧᎬᏩᎶᏗᏯ = "/".join(부분들[:수])
-                종류 = ᎢᏯᏛᏁᏗ_ᏄᏍᏗᏓᏅᎢ.path_kind(ᎠᏓᏎᎮᎯ_ᏫᎦᎷᎯᏍᏗ_ᏧᎬᏩᎶᏗᏯ)
-                if 종류 == 0:
+            for ᏎᏍᏗ in range(2, len(부분들)):
+                ᎠᏓᏎᎮᎯ_ᏫᎦᎷᎯᏍᏗ_ᏧᎬᏩᎶᏗᏯ = "/".join(부분들[:ᏎᏍᏗ])
+                ᎢᏳᏍᏗ = ᎢᏯᏛᏁᏗ_ᏄᏍᏗᏓᏅᎢ.path_kind(ᎠᏓᏎᎮᎯ_ᏫᎦᎷᎯᏍᏗ_ᏧᎬᏩᎶᏗᏯ)
+                if ᎢᏳᏍᏗ == 0:
                     ᎢᏯᏛᏁᏗ_ᏄᏍᏗᏓᏅᎢ.mkdir(ᎠᏓᏎᎮᎯ_ᏫᎦᎷᎯᏍᏗ_ᏧᎬᏩᎶᏗᏯ)
                     만든폴더.append(ᎠᏓᏎᎮᎯ_ᏫᎦᎷᎯᏍᏗ_ᏧᎬᏩᎶᏗᏯ)
-                elif 종류 != 2:
+                elif ᎢᏳᏍᏗ != 2:
                     raise ValueError("ᎠᏓᏎᎮᎯ_ᏫᎦᎷᎯᏍᏗ_ᏧᎬᏩᎶᏗᏯ 경로에 파일이 있습니다: " + ᎠᏓᏎᎮᎯ_ᏫᎦᎷᎯᏍᏗ_ᏧᎬᏩᎶᏗᏯ)
             만든파일.append(ᎠᏍᏓᏩᏛᏍᏗ)
             ᎪᏪᎶᏗ_ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ(ᎠᏍᏓᏩᏛᏍᏗ, ᎦᏟᏌᏅᎯ)
@@ -202,7 +202,7 @@ def ᎠᎢᏎᏍᏗ(인수):
     elif not 인수 or 인수 in (["--help"], ["--version"]):
         print("jkoros pip 1 / MicroPython ᎦᏟᏌᏅᎯ_ᏡᎬ 설치기 (PyPA pip 전체가 아님)")
         print("pip install ᏚᏙᎥᎢ[==버전] [--port 8027] | pip list | pip uninstall ᏚᏙᎥᎢ")
-        print("ᎠᏁᏢᏍᎩ: 도구/ᎠᎴᏅᏗᏱ_ᎤᏁᏤᎸᎩ.py --network --pip; /lib는 재부팅 때 사라지는 RAM입니다.")
+        print("ᎠᏁᏢᏍᎩ: ᎪᎱᏍᏗ_ᎬᏔᏂᏓᏍᏗ_ᎧᏁᏌᎢ/ᎠᎴᏅᏗᏱ_ᎤᏁᏤᎸᎩ.py --network --pip; /lib는 재부팅 때 사라지는 RAM입니다.")
     else:
         raise ValueError("pip --help로 사용법을 확인하십시오.")
 

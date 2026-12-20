@@ -5,9 +5,9 @@ import java.util.Arrays;
 
 /** VGA 문자 방식과 같은 80x25 문자 화면 모형이다. */
 public final class karaktere_pantaila {
-    public static final int 너비 = 80;
-    public static final int 높이 = 25;
-    private final char[] 문자들 = new char[너비 * 높이];
+    public static final int zabalera = 80;
+    public static final int altuera = 25;
+    private final char[] 문자들 = new char[zabalera * altuera];
     private int 가로;
     private int Bertikala_kargu;
 
@@ -24,11 +24,11 @@ public final class karaktere_pantaila {
             } else {
                 inprimatu_karaktere(가로++, Bertikala_kargu, 문자);
             }
-            if (가로 >= 너비) {
+            if (가로 >= zabalera) {
                 가로 = 0;
                 Bertikala_kargu++;
             }
-            if (Bertikala_kargu >= 높이) {
+            if (Bertikala_kargu >= altuera) {
                 위로밀기();
             }
         }
@@ -36,7 +36,7 @@ public final class karaktere_pantaila {
 
     public char 문자(int 가로, int Bertikala_kargu) {
         egiaztatu_kargu(가로, Bertikala_kargu);
-        return 문자들[Bertikala_kargu * 너비 + 가로];
+        return 문자들[Bertikala_kargu * zabalera + 가로];
     }
 
     public void ezabatu_sarrera() {
@@ -47,17 +47,17 @@ public final class karaktere_pantaila {
 
     private void inprimatu_karaktere(int 가로, int Bertikala_kargu, char 문자) {
         egiaztatu_kargu(가로, Bertikala_kargu);
-        문자들[Bertikala_kargu * 너비 + 가로] = 문자;
+        문자들[Bertikala_kargu * zabalera + 가로] = 문자;
     }
 
     private void 위로밀기() {
-        System.arraycopy(문자들, 너비, 문자들, 0, 너비 * (높이 - 1));
-        Arrays.fill(문자들, 너비 * (높이 - 1), 문자들.length, ' ');
-        Bertikala_kargu = 높이 - 1;
+        System.arraycopy(문자들, zabalera, 문자들, 0, zabalera * (altuera - 1));
+        Arrays.fill(문자들, zabalera * (altuera - 1), 문자들.length, ' ');
+        Bertikala_kargu = altuera - 1;
     }
 
     private void egiaztatu_kargu(int 가로, int Bertikala_kargu) {
-        if (가로 < 0 || 가로 >= 너비 || Bertikala_kargu < 0 || Bertikala_kargu >= 높이) {
+        if (가로 < 0 || 가로 >= zabalera || Bertikala_kargu < 0 || Bertikala_kargu >= altuera) {
             throw new IllegalArgumentException("화면 위치가 올바르지 않습니다.");
         }
     }

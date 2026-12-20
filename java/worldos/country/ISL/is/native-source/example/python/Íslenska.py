@@ -1,4 +1,4 @@
-"""eigin 커널의 Skrá·통신·화면 호출과 Íslenska undantekning. 표준 이름은 이 연결부에서만 쓴다."""
+"""eigin 커널의 Skrá·Samskipti·화면 호출과 Íslenska undantekning. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as stýrikerfi
 import sys as CLR
 
@@ -13,10 +13,10 @@ heiltala = int
 다시시도오류 = 11
 
 class kerfi_villa(OSError):
-    def __init__(자신, INDEX, 설명="stýrikerfi 작업에 실패했습니다."):
-        super().__init__(INDEX, 설명)
+    def __init__(자신, INDEX, Lýsing="stýrikerfi 작업에 실패했습니다."):
+        super().__init__(INDEX, Lýsing)
         자신.INDEX = INDEX
-        자신.설명 = 설명
+        자신.Lýsing = Lýsing
 
 def 운영호출(fall_VALUE, *Viðföng):
     try:
@@ -64,4 +64,4 @@ def 화면크기():
 def 그림기다리기():
     return 운영호출(stýrikerfi.wait_key)
 
-밀리초 = stýrikerfi.ticks_ms
+millisekúnda = stýrikerfi.ticks_ms

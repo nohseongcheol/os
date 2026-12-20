@@ -74,3 +74,11 @@ int 画面呼出(int 所有者オブジェクト,unsigned 動作,int 識別子�
     if(過去状態表示済み||判定表示済状態(所有者オブジェクト,要求済み幅値))基板端末(3);return 0;
 }
 int 画面本文(int 所有者オブジェクト,int 識別子値,const uint32_t *データ,unsigned 項目個数){操作部品状況 *要求済み幅値=要素値(所有者オブジェクト,識別子値);if(!要求済み幅値)return -9;if(項目個数>127)return -22;for(unsigned 序数添字=0;序数添字<項目個数;序数添字++){unsigned 文字符号化状態=データ[序数添字];if(文字符号化状態>0x10ffff||(文字符号化状態>=0xd800&&文字符号化状態<=0xdfff))return -22;}for(unsigned 序数添字=0;序数添字<項目個数;序数添字++)要求済み幅値->文[序数添字]=データ[序数添字];要求済み幅値->長さ=項目個数;if(判定表示済状態(所有者オブジェクト,要求済み幅値))基板端末(3);return 0;}
+
+extern __typeof__(再描画画面) gui_redraw __attribute__((alias("再描画画面")));
+extern __typeof__(画面ポインタ) gui_pointer __attribute__((alias("画面ポインタ")));
+extern __typeof__(画面初期化) gui_reset __attribute__((alias("画面初期化")));
+extern __typeof__(画面可視) gui_visible __attribute__((alias("画面可視")));
+extern __typeof__(画面呼出) gui_call __attribute__((alias("画面呼出")));
+extern __typeof__(画面押下) gui_key __attribute__((alias("画面押下")));
+extern __typeof__(画面本文) gui_text __attribute__((alias("画面本文")));

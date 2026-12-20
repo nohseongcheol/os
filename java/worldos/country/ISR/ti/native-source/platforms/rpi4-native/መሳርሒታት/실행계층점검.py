@@ -27,7 +27,7 @@ def ኣኺድ():
         '권한점검': '''public class 권한점검 {
  public static void main(String[] 인수) {
   System.out.println("EL0_PROBE_READY");
-  int 수 = 0; while (true) { 수++; }
+  int ቁጽሪ = 0; while (true) { ቁጽሪ++; }
  }
 }''',
         'ማሕበራዊ_ኔትወርክ_ፈትሽ': '''import java.net.*;

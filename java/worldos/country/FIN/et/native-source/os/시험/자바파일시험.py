@@ -11,8 +11,8 @@ from 자바시험 import muudatus_VALUE, külaline_Fail
 def Täida_käsk():
     TULEMUS = {}
     ALLIKAS = (Asukoht.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
-    for 종류 in ('elf', 'iso'):
-        arvuti = VM(Asukoht / ('build/kernel.' + 종류), 종류, võrk_VALUE=False)
+    for tüüp in ('elf', 'iso'):
+        arvuti = VM(Asukoht / ('build/kernel.' + tüüp), tüüp, võrk_VALUE=False)
         try:
             muudatus_VALUE(arvuti, 'FileDemo.java', ALLIKAS)
             arvuti.Käsk('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
@@ -38,10 +38,10 @@ public class FileDemo {
             arvuti.Käsk('javac FileDemo.java', ['Exit: 0'])
             arvuti.Käsk('java FileDemo', ['FileNotFoundException', 'Exit: 1'])
             arvuti.Käsk('run hello recovered', ['Exit: 0'])
-            TULEMUS[종류] = arvuti.LOG_kirje.decode('utf-8', 'replace')
+            TULEMUS[tüüp] = arvuti.LOG_kirje.decode('utf-8', 'replace')
         finally:
             arvuti.Suletud()
-        print('PASS:', 종류, '게스트 Java Fail genereerima/이어쓰기/bait_VALUE/EOF/infotehnoloogia_suletud/tõrge_VALUE/OpenJDK 교차 Täida_käsk', flush=True)
+        print('PASS:', tüüp, '게스트 Java Fail genereerima/이어쓰기/bait_VALUE/EOF/infotehnoloogia_suletud/tõrge_VALUE/OpenJDK 교차 Täida_käsk', flush=True)
     (Asukoht / 'build/자바파일시험.json').write_text(json.dumps(TULEMUS, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':

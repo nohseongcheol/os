@@ -251,3 +251,11 @@ palabraMáquina terminalPlaca(palabraMáquina acción){
     if(acción==3){redibujar();return 0;}entradaElementoTerminal=&listaVentanas[salida];if(!entradaElementoTerminal->esEnVida)return 0;
     if(acción==4)borrarContenidoContenido();if(acción==5||acción==6){unsigned elementoListaElementoPrevio=botones;punteroTerminal(acción==5?8:16,0,0);botones=elementoListaElementoPrevio;}return 1;
 }
+
+extern __typeof__(atajoTecladoTerminal) terminal_hotkey __attribute__((alias("atajoTecladoTerminal")));
+extern __typeof__(byteTerminal) terminal_byte __attribute__((alias("byteTerminal")));
+extern __typeof__(glifoTerminal) terminal_glyph __attribute__((alias("glifoTerminal")));
+extern __typeof__(modoEntradaTerminal) terminal_input_mode __attribute__((alias("modoEntradaTerminal")));
+extern __typeof__(pendienteTerminal) terminal_pending __attribute__((alias("pendienteTerminal")));
+extern __typeof__(punteroTerminal) terminal_pointer __attribute__((alias("punteroTerminal")));
+extern __typeof__(terminalPlaca) board_terminal __attribute__((alias("terminalPlaca")));

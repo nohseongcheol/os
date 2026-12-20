@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* slovenščina 자료형은 makro_VALUE 별칭이 아닌 독립된 구조체다.
- * naslov(住所)는 도착할 곳, 갈래는 naslov operacijski_sistem_VALUE, datagram(電文)은 경계 있는 통신 자료다. */
+ * naslov(住所)는 도착할 곳, 갈래는 naslov operacijski_sistem_VALUE, datagram(電文)은 경계 있는 Komunikacija 자료다. */
 enum mreža_konstanta {
     oblak_Družina = 2, tok_mreža = 1, vtičnica_za_prenos_datagramov = 2,
     tok_protokol_prenosa = 6, datagram_protokol = 17,
@@ -38,22 +38,22 @@ typedef char preveriti_oblak_vtičnica_naslov_Krmarjenje[(offsetof(struct oblak_
 extern "C" {
 #endif
 int Ustvari_končna_točka(int naslov_Družina, int 통신방식, int Prenos_protokol);
-int BIND_naslov(int končna_točka, const struct vtičnica_naslov *naslov, 통신주소길이형 길이);
-intptr_t poslati_datagram_podatki(int končna_točka, const void *podatki, size_t element_COUNT, int izbor_VALUE, const struct vtičnica_naslov *naslov, 통신주소길이형 길이);
-intptr_t sprejeti_sprejemati_prejeti_prejemati_datagram_podatki(int končna_točka, void *podatki, size_t element_COUNT, int izbor_VALUE, struct vtičnica_naslov *naslov, 통신주소길이형 *길이);
-int 통신주소읽기(int končna_točka, struct vtičnica_naslov *naslov, 통신주소길이형 *길이);
-int POVEŽI_mreža(int končna_točka, const struct vtičnica_naslov *naslov, 통신주소길이형 길이);
+int BIND_naslov(int končna_točka, const struct vtičnica_naslov *naslov, 통신주소길이형 dolžina);
+intptr_t poslati_datagram_podatki(int končna_točka, const void *podatki, size_t element_COUNT, int izbor_VALUE, const struct vtičnica_naslov *naslov, 통신주소길이형 dolžina);
+intptr_t sprejeti_sprejemati_prejeti_prejemati_datagram_podatki(int končna_točka, void *podatki, size_t element_COUNT, int izbor_VALUE, struct vtičnica_naslov *naslov, 통신주소길이형 *dolžina);
+int 통신주소읽기(int končna_točka, struct vtičnica_naslov *naslov, 통신주소길이형 *dolžina);
+int POVEŽI_mreža(int končna_točka, const struct vtičnica_naslov *naslov, 통신주소길이형 dolžina);
 int 통신연결기다리기(int končna_točka, int Čakanje_COUNT);
-int sprejeti_omrežna_povezava(int končna_točka, struct vtičnica_naslov *naslov, 통신주소길이형 *길이);
+int sprejeti_omrežna_povezava(int končna_točka, struct vtičnica_naslov *naslov, 통신주소길이형 *dolžina);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_connect(int fd, const struct pk_sockaddr *naslov, pk_socklen_t length);
+int pk_listen(int fd, int Čakanje_COUNT);
+int pk_accept(int fd, struct pk_sockaddr *naslov, pk_socklen_t *length);
+int pk_socket(int naslov_Družina, int type, int Prenos_protokol);
+int pk_bind(int fd, const struct pk_sockaddr *naslov, pk_socklen_t length);
+intptr_t pk_sendto(int fd, const void *podatki, size_t bajt_COUNT, int Nastavitve, const struct pk_sockaddr *naslov, pk_socklen_t length);
+intptr_t pk_recvfrom(int fd, void *podatki, size_t bajt_COUNT, int Nastavitve, struct pk_sockaddr *naslov, pk_socklen_t *length);
+int pk_getsockname(int fd, struct pk_sockaddr *naslov, pk_socklen_t *length);
 #ifdef __cplusplus
 }
 #endif

@@ -24,7 +24,7 @@ def crea_rețea_48d29d6d(rădăcină_cale, C_compilator, Arhivă_instrument, con
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        executa_comandă([Arhivă_instrument, 'rcs', 새라이브러리] + destinație_Fișiere)
-        새라이브러리.replace(bibliotecă)
+        Bibliotecă_nouă=Path(임시경로)/'libnetwork.a'
+        executa_comandă([Arhivă_instrument, 'rcs', Bibliotecă_nouă] + destinație_Fișiere)
+        Bibliotecă_nouă.replace(bibliotecă)
     return bibliotecă

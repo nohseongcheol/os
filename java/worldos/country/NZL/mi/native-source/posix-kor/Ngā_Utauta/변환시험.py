@@ -10,14 +10,14 @@ const char *kōnae_tāurunga_ingoa = "한글 \\" aho_uara";
 char pūāhua_uara = '가';
 int 파일열기_횟수 = 1;
 '''
-출력 = CONVERT_uara(pūtake)
-assert '#include <파일규약.h>' in 출력
-assert '#include "통신규약.h"' in 출력
-assert '// tiwhikete_kōnae 라는 주석' in 출력
-assert '/* 자료이름 */' in 출력
-assert '"한글 \\" aho_uara"' in 출력
-assert "'가'" in 출력
-assert '\\ud30c\\uc77c\\uc774\\ub984' in 출력
-assert '파일열기_횟수' not in 출력
-assert CONVERT_uara(출력) == 출력
+huaputa = CONVERT_uara(pūtake)
+assert '#include <파일규약.h>' in huaputa
+assert '#include "통신규약.h"' in huaputa
+assert '// tiwhikete_kōnae 라는 주석' in huaputa
+assert '/* 자료이름 */' in huaputa
+assert '"한글 \\" aho_uara"' in huaputa
+assert "'가'" in huaputa
+assert '\\ud30c\\uc77c\\uc774\\ub984' in huaputa
+assert '파일열기_횟수' not in huaputa
+assert CONVERT_uara(huaputa) == huaputa
 print('PASS: Reo_Māori pūtāutu_uara CONVERT_uara/aho_uara·주석·ara 보존')

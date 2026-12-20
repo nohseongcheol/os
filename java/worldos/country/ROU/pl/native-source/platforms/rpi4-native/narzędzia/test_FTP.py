@@ -84,7 +84,7 @@ def Uruchom_2():
             tekst = powłoka('./인사.jar 세상')
             assert 'JAR Wykonaj_polecenie: 세상' in tekst and 'exit 0' in tekst, tekst
             walidacja_Raport['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <Plik_ABI.h>\nstruct dane { int identyfikator; double 비율; };\nint SUMA_WARTOŚĆ(int n) { return n ? n + SUMA_WARTOŚĆ(n-1) : 0; }\nint main(void) { struct dane WARTOŚĆ = {SUMA_WARTOŚĆ(10), 1.25}; if (WARTOŚĆ.identyfikator != 55 || WARTOŚĆ.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = otwarty_Plik("cc.txt", R_W | 없으면만들기 | obcinać_Spis_treści, 0600); if (문서 < 0) return 1; zapis_Plik_dane(문서, 인사, sizeof(인사)-1); Zamknij_Plik(문서); zapis_Plik_dane(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <Plik_ABI.h>\nstruct dane { int identyfikator; double 비율; };\nint SUMA_WARTOŚĆ(int n) { return n ? n + SUMA_WARTOŚĆ(n-1) : 0; }\nint main(void) { struct dane WARTOŚĆ = {SUMA_WARTOŚĆ(10), 1.25}; if (WARTOŚĆ.identyfikator != 55 || WARTOŚĆ.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int Dokumentacja = otwarty_Plik("cc.txt", R_W | 없으면만들기 | obcinać_Spis_treści, 0600); if (Dokumentacja < 0) return 1; zapis_Plik_dane(Dokumentacja, 인사, sizeof(인사)-1); Zamknij_Plik(Dokumentacja); zapis_Plik_dane(1, 인사, sizeof(인사)-1); return 0; }\n'
             transfer_plików_połączenie.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             tekst = powłoka('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in tekst and 'exit 0' in tekst, tekst
             tekst = powłoka('run 한글.elf'); assert 'CC NATIVE PASS' in tekst and 'exit 0' in tekst, tekst

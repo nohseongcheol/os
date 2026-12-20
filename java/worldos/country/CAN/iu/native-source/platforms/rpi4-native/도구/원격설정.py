@@ -47,7 +47,7 @@ def Parnalli(기준=기준):
     # The native DES code must always receive exactly eight bytes, even for "".
     화면열쇠 = 화면암호[:8].ljust(8, b'\0')
     def array_atuutilik(atiq, atuutilik):
-        return 'static const unsigned char '+atiq+'[] = {'+','.join(str(수) for 수 in atuutilik)+'};\n'
+        return 'static const unsigned char '+atiq+'[] = {'+','.join(str(ᓈᓴᐅᑦ) for ᓈᓴᐅᑦ in atuutilik)+'};\n'
     머리 = array_atuutilik('sunakkutaaq_naqigaq', naqigaq_atuutilik.read_bytes())
     머리 += array_atuutilik('piqujijjutiliriji_isirut_naiglitiqsimajuq', hashlib.sha256(piqujijjutiliriji_isirut).digest())
     머리 += array_atuutilik('화면암호', 화면열쇠)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""իրական_տվյալ ring 3 ELF/հոստ UDP 왕복/պաշտպանել_արժեք Սխալ/시간 제한/잘못된 ELF를 검증한다."""
+"""իրական_տվյալ ring 3 ELF/հոստ UDP 왕복/պաշտպանել_արժեք Սխալ/ժամանակ Սահմանափակում/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -16,7 +16,7 @@ import time
 
 
 class վիրտուալ_մեքենա:
-    def __init__(self, Ճանապարհ, 종류='elf', Ցանց_արժեք=True, 저장매체=None):
+    def __init__(self, Ճանապարհ, տեսակ='elf', Ցանց_արժեք=True, 저장매체=None):
         self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
         գրացուցակ_արժեք = Path(self.임시.name)
         self.մատյան_տող = bytearray()
@@ -27,7 +27,7 @@ class վիրտուալ_մեքենա:
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(մոնիտոր_ուղի) + ',server,nowait']
         Հրահանգ += ['-netdev', 'user,id=net0', '-device', 'rtl8139,netdev=net0'] if Ցանց_արժեք else ['-net', 'none']
-        Հրահանգ += ['-kernel', str(Ճանապարհ)] if 종류 == 'elf' else ['-cdrom', str(Ճանապարհ), '-boot', 'd']
+        Հրահանգ += ['-kernel', str(Ճանապարհ)] if տեսակ == 'elf' else ['-cdrom', str(Ճանապարհ), '-boot', 'd']
         if 저장매체 is not None:
             Հրահանգ += ['-drive', 'file=' + str(저장매체) + ',format=raw,if=ide,index=0']
         self.Ընթացք_արժեք = subprocess.Popen(Հրահանգ, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -36,7 +36,7 @@ class վիրտուալ_մեքենա:
             while not (직렬경로.exists() and մոնիտոր_ուղի.exists()):
                 if self.Ընթացք_արժեք.poll() is not None:
                     raise AssertionError(self.Ընթացք_արժեք.stderr.read().decode())
-                if time.monotonic() > 끝: raise AssertionError('QEMU Գործարկել 시간 초과')
+                if time.monotonic() > 끝: raise AssertionError('QEMU Գործարկել ժամանակ 초과')
                 time.sleep(0.03)
             self.직렬.connect(str(직렬경로))
             self.մոնիտոր_արժեք.connect(str(մոնիտոր_ուղի))
@@ -47,8 +47,8 @@ class վիրտուալ_մեքենա:
             self.Փակ()
             raise
 
-    def 기다림(self, 문구, Գործարկել=0, 제한=15):
-        끝 = time.monotonic() + 제한
+    def 기다림(self, 문구, Գործարկել=0, Սահմանափակում=15):
+        끝 = time.monotonic() + Սահմանափակում
         while time.monotonic() < 끝:
             if 문구.encode() in self.մատյան_տող[Գործարկել:]:
                 return self.մատյան_տող[Գործարկել:].decode('utf-8', 'replace')
@@ -184,8 +184,8 @@ def կատարել_հրաման():
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            մեքենա = վիրտուալ_մեքենա(Դիրք / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+        for տեսակ in ('elf', 'iso'):
+            մեքենա = վիրտուալ_մեքենա(Դիրք / ('build/kernel.elf' if տեսակ == 'elf' else 'build/kernel.iso'), տեսակ)
             try:
                 մեքենա.Հրահանգ('apps', ['hello', 'udp', 'netcheck', 'stress'])
                 մեքենա.Հրահանգ('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
@@ -198,8 +198,8 @@ def կատարել_հրաման():
                 մեքենա.Հրահանգ('run stress {}'.format(միացք_արժեք), ['UDP STRESS PASS', 'Exit: 0'])
                 մեքենա.Հրահանգ('run udp 10.0.2.2 {} drop-me'.format(միացք_արժեք), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 մեքենա.Հրահանգ('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                չափ[종류] = մեքենա.մատյան_տող.decode('utf-8', 'replace')
-                print('PASS: {} օգտվող ELF/ring 3/인수/UDP հոստ 왕복/시간 초과/խեցի 복귀'.format(종류), flush=True)
+                չափ[տեսակ] = մեքենա.մատյան_տող.decode('utf-8', 'replace')
+                print('PASS: {} օգտվող ELF/ring 3/արգումենտ/UDP հոստ 왕복/ժամանակ 초과/խեցի 복귀'.format(տեսակ), flush=True)
             finally:
                 try: մեքենա.Հրահանգ('net', [])
                 except Exception: pass
@@ -220,7 +220,7 @@ def կատարել_հրաման():
                     մեքենա.Հրահանգ('run ' + Անուն, ['Exit: ' + str(վիճակ_արժեք)])
                     մեքենա.Հրահանգ('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 չափ['protection'] = մեքենա.մատյան_տող.decode()
-                print('PASS: օգտվող Հիշողություն_տվյալ/포트 격리, 잘못된 նշորդ/ELF, CPU 예외, 무한 բազմակրկնություն_արժեք 제한', flush=True)
+                print('PASS: օգտվող Հիշողություն_տվյալ/포트 격리, 잘못된 նշորդ/ELF, CPU 예외, 무한 բազմակրկնություն_արժեք Սահմանափակում', flush=True)
             finally:
                 (Դիրք / 'build/보호시험-last.log').write_bytes(մեքենա.մատյան_տող)
                 մեքենա.Փակ()

@@ -82,7 +82,7 @@ static struct {
     unsigned char odbierać[Loop_ILE_LICZB][rozmiar_buforu];
     unsigned char wysłać[Loop_ILE_LICZB][rozmiar_buforu];
     uint16_t zużycie_WARTOŚĆ, 생산;
-    int 물리주소, Przygotuj, 속도;
+    int 물리주소, Przygotuj, szybkość;
     uint32_t Statystyka_WARTOŚĆ[5];
     uintptr_t 다음확인;
 } przewodowy_WARTOŚĆ __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *urządzenie_WARTOŚĆ) {
         물리읽기(BRGPHY_MII_BMSR);
         int Stan_WARTOŚĆ = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned metoda_tryb = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = metoda_tryb == 7 ? 1000 : metoda_tryb == 5 ? 100 : metoda_tryb == 2 ? 10 : 0;
-        przewodowy_WARTOŚĆ.속도 = Stan_WARTOŚĆ >= 0 && (Stan_WARTOŚĆ & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (przewodowy_WARTOŚĆ.속도) {
+        int szybkość = metoda_tryb == 7 ? 1000 : metoda_tryb == 5 ? 100 : metoda_tryb == 2 ? 10 : 0;
+        przewodowy_WARTOŚĆ.szybkość = Stan_WARTOŚĆ >= 0 && (Stan_WARTOŚĆ & BRGPHY_BMSR_LINK) ? szybkość : 0;
+        if (przewodowy_WARTOŚĆ.szybkość) {
             uint32_t Ustawienia = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Ustawienia &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Ustawienia | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Ustawienia = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Ustawienia | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Ustawienia | (szybkość == 1000 ? GENET_UMAC_CMD_SPEED_1000 : szybkość == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(urządzenie_WARTOŚĆ)) netif_set_link_up(urządzenie_WARTOŚĆ);
         } else if (netif_is_link_up(urządzenie_WARTOŚĆ)) netif_set_link_down(urządzenie_WARTOŚĆ);
     }
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *urządzenie_WARTOŚĆ) {
     }
 }
 uint32_t przewodowy_sieć_Statystyka(unsigned wpis_WARTOŚĆ) {
-    return wpis_WARTOŚĆ < 5 ? przewodowy_WARTOŚĆ.Statystyka_WARTOŚĆ[wpis_WARTOŚĆ] : wpis_WARTOŚĆ == 5 ? przewodowy_WARTOŚĆ.속도 : wpis_WARTOŚĆ == 6 ? przewodowy_WARTOŚĆ.Przygotuj : 0;
+    return wpis_WARTOŚĆ < 5 ? przewodowy_WARTOŚĆ.Statystyka_WARTOŚĆ[wpis_WARTOŚĆ] : wpis_WARTOŚĆ == 5 ? przewodowy_WARTOŚĆ.szybkość : wpis_WARTOŚĆ == 6 ? przewodowy_WARTOŚĆ.Przygotuj : 0;
 }

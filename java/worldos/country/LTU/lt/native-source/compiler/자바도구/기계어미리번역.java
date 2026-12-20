@@ -15,9 +15,9 @@ public final class 기계어미리번역 {
         final byte[] duomenys;
         int Pozicija;
         duomenys_Skaitytuvė(byte[] 입력자료) { duomenys = 입력자료; }
-        byte[] Skaitymas(int 길이) {
-            if (길이 < 0 || 길이 > duomenys.length - Pozicija) throw new 번역오류("잘린 klasė_VALUE 또는 Komanda duomenys");
-            byte[] REZULTATAS = Arrays.copyOfRange(duomenys, Pozicija, Pozicija + 길이); Pozicija += 길이; return REZULTATAS;
+        byte[] Skaitymas(int ilgis) {
+            if (ilgis < 0 || ilgis > duomenys.length - Pozicija) throw new 번역오류("잘린 klasė_VALUE 또는 Komanda duomenys");
+            byte[] REZULTATAS = Arrays.copyOfRange(duomenys, Pozicija, Pozicija + ilgis); Pozicija += ilgis; return REZULTATAS;
         }
         int 한바이트() { if (Pozicija >= duomenys.length) throw new 번역오류("잘린 Komanda duomenys"); return duomenys[Pozicija++] & 255; }
         int 두바이트() { return (한바이트() << 8) | 한바이트(); }
@@ -59,10 +59,10 @@ public final class 기계어미리번역 {
                 int 종류 = Skaitytuvė_VALUE.한바이트(); 상수종류[순번] = 종류;
                 switch (종류) {
                     case 1:
-                        int 길이 = Skaitytuvė_VALUE.두바이트();
-                        byte[] simbolis_kaupti = Skaitytuvė_VALUE.Skaitymas(길이), 길이붙인자료 = new byte[길이 + 2];
-                        길이붙인자료[0] = (byte)(길이 >> 8); 길이붙인자료[1] = (byte)길이;
-                        System.arraycopy(simbolis_kaupti, 0, 길이붙인자료, 2, 길이);
+                        int ilgis = Skaitytuvė_VALUE.두바이트();
+                        byte[] simbolis_kaupti = Skaitytuvė_VALUE.Skaitymas(ilgis), 길이붙인자료 = new byte[ilgis + 2];
+                        길이붙인자료[0] = (byte)(ilgis >> 8); 길이붙인자료[1] = (byte)ilgis;
+                        System.arraycopy(simbolis_kaupti, 0, 길이붙인자료, 2, ilgis);
                         konstanta_duomenys[순번] = new DataInputStream(new ByteArrayInputStream(길이붙인자료)).readUTF(); break;
                     case 3: konstanta_duomenys[순번] = Skaitytuvė_VALUE.네바이트(); break;
                     case 4: Skaitytuvė_VALUE.Skaitymas(4); break;
@@ -162,12 +162,12 @@ public final class 기계어미리번역 {
             klasė_duomenys duomenys = new klasė_duomenys(KELIAS);
             if (클래스들.put(duomenys.Pavadinimas_2, duomenys) != null) throw new 번역오류("중복 klasė_VALUE: " + duomenys.Pavadinimas_2);
             for (narys_duomenys lauko_reikšmė : duomenys.lauko_reikšmė) {
-                if ((lauko_reikšmė.prieiga_įrašas & 8) == 0 || 형식읽기(lauko_reikšmė.aprašas_VALUE).equals(Collections.singletonList("V"))) throw new 번역오류("정적 필드만 pagalba_VALUE");
+                if ((lauko_reikšmė.prieiga_įrašas & 8) == 0 || 형식읽기(lauko_reikšmė.aprašas_VALUE).equals(Collections.singletonList("V"))) throw new 번역오류("Statinė 필드만 pagalba_VALUE");
                 if (필드들.put(new metodas_nuoroda(duomenys.Pavadinimas_2, lauko_reikšmė.Pavadinimas_2, lauko_reikšmė.aprašas_VALUE), lauko_reikšmė) != null) throw new 번역오류("중복 lauko_reikšmė");
             }
             for (narys_duomenys FUNCTION_VALUE : duomenys.FUNCTION_VALUE) {
                 if (FUNCTION_VALUE.Pavadinimas_2.equals("<init>")) continue;
-                if ((FUNCTION_VALUE.prieiga_įrašas & 8) == 0 || (FUNCTION_VALUE.prieiga_įrašas & (0x20 | 0x400)) != 0) throw new 번역오류("정적 비동기화 함수만 pagalba_VALUE");
+                if ((FUNCTION_VALUE.prieiga_įrašas & 8) == 0 || (FUNCTION_VALUE.prieiga_įrašas & (0x20 | 0x400)) != 0) throw new 번역오류("Statinė 비동기화 함수만 pagalba_VALUE");
                 new 함수형식(FUNCTION_VALUE.aprašas_VALUE);
                 if (함수들.put(new metodas_nuoroda(duomenys.Pavadinimas_2, FUNCTION_VALUE.Pavadinimas_2, FUNCTION_VALUE.aprašas_VALUE), FUNCTION_VALUE) != null) throw new 번역오류("중복 FUNCTION_VALUE");
             }
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (komanda_duomenys.Pozicija % 4 != 0) komanda_duomenys.한바이트();
                 int numatytoji_reikšmė = komanda_duomenys.네바이트(); Išvestis.add("a = POP();");
                 if (Komanda == 170) {
-                    int 아래 = komanda_duomenys.네바이트(), 위 = komanda_duomenys.네바이트(); long prekė_COUNT = (long)위 - 아래 + 1;
+                    int Apačioje = komanda_duomenys.네바이트(), Viršuje = komanda_duomenys.네바이트(); long prekė_COUNT = (long)Viršuje - Apačioje + 1;
                     if (prekė_COUNT < 1 || prekė_COUNT > (komanda_duomenys.duomenys.length - komanda_duomenys.Pozicija) / 4) throw new 번역오류("switch klipas KLAIDA");
-                    for (long VALUE = 아래; VALUE <= 위; VALUE++) 분기넣기(Išvestis, šaka_Sąrašas, Pozicija, komanda_duomenys.네바이트(), "(int32_t)a == (" + VALUE + ")");
+                    for (long VALUE = Apačioje; VALUE <= Viršuje; VALUE++) 분기넣기(Išvestis, šaka_Sąrašas, Pozicija, komanda_duomenys.네바이트(), "(int32_t)a == (" + VALUE + ")");
                 } else {
                     int prekė_COUNT = komanda_duomenys.네바이트(), priekinis_duomenys = 0;
                     if (prekė_COUNT < 0 || prekė_COUNT > (komanda_duomenys.duomenys.length - komanda_duomenys.Pozicija) / 8) throw new 번역오류("switch Dydis KLAIDA");
@@ -295,7 +295,7 @@ public final class 기계어미리번역 {
         }
         if (žymėjimas_VALUE == null || (함수들.get(žymėjimas_VALUE).prieiga_įrašas & 0x100) != 0) throw new 번역오류("내보낼 함수가 없음 또는 native FUNCTION_VALUE");
         함수형식 formatas_VALUE = new 함수형식(žymėjimas_VALUE.aprašas_VALUE);
-        if ((진입점여부 && !formatas_VALUE.Argumentai.isEmpty()) || !Arrays.asList("V", "I").contains(formatas_VALUE.grąžinti_KR)) throw new 번역오류("įrašas_p_VALUE 또는 C 경계 formatas_VALUE KLAIDA");
+        if ((진입점여부 && !formatas_VALUE.Argumentai.isEmpty()) || !Arrays.asList("V", "I").contains(formatas_VALUE.grąžinti_KR)) throw new 번역오류("įrašas_p_VALUE 또는 C riba formatas_VALUE KLAIDA");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
         for (int 순번 = 0; 순번 < formatas_VALUE.Argumentai.size(); 순번++) {
             if (!formatas_VALUE.Argumentai.get(순번).equals("I")) throw new 번역오류("C 경계는 int 인수만 pagalba_VALUE");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern segmentas_reiškinys = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = segmentas_reiškinys.matcher(ŠALTINIS); StringBuffer REZULTATAS = new StringBuffer();
         while (찾개.find()) {
-            String Pavadinimas_2 = 찾개.group(), 새이름 = Pavadinimas_2;
+            String Pavadinimas_2 = 찾개.group(), Naujas_pavadinimas = Pavadinimas_2;
             if (!Pavadinimas_2.startsWith("//") && !Pavadinimas_2.startsWith("/*") && !Pavadinimas_2.startsWith("\"") && !Pavadinimas_2.startsWith("'") && !공개이름.contains(Pavadinimas_2)) {
-                새이름 = pavadinimas_lentelė.getOrDefault(Pavadinimas_2, Pavadinimas_2);
-                if (Pavadinimas_2.matches("a[0-9]+")) 새이름 = "Argumentai" + Pavadinimas_2.substring(1);
-                if (Pavadinimas_2.matches("b[0-9]+")) 새이름 = "šaka" + Pavadinimas_2.substring(1);
+                Naujas_pavadinimas = pavadinimas_lentelė.getOrDefault(Pavadinimas_2, Pavadinimas_2);
+                if (Pavadinimas_2.matches("a[0-9]+")) Naujas_pavadinimas = "Argumentai" + Pavadinimas_2.substring(1);
+                if (Pavadinimas_2.matches("b[0-9]+")) Naujas_pavadinimas = "šaka" + Pavadinimas_2.substring(1);
                 if (범용표기) {
                     StringBuilder notacija_VALUE = new StringBuilder();
-                    for (char simbolis_VALUE_068c2631 : 새이름.toCharArray()) notacija_VALUE.append(simbolis_VALUE_068c2631 < 128 ? Character.toString(simbolis_VALUE_068c2631) : String.format(Locale.ROOT, "\\u%04x", (int)simbolis_VALUE_068c2631));
-                    새이름 = notacija_VALUE.toString();
+                    for (char simbolis_VALUE_068c2631 : Naujas_pavadinimas.toCharArray()) notacija_VALUE.append(simbolis_VALUE_068c2631 < 128 ? Character.toString(simbolis_VALUE_068c2631) : String.format(Locale.ROOT, "\\u%04x", (int)simbolis_VALUE_068c2631));
+                    Naujas_pavadinimas = notacija_VALUE.toString();
                 }
             }
-            찾개.appendReplacement(REZULTATAS, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(REZULTATAS, Matcher.quoteReplacement(Naujas_pavadinimas));
         }
         찾개.appendTail(REZULTATAS); return REZULTATAS.toString();
     }
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (Komanda == 170 || Komanda == 171) {
                 while (komanda_duomenys.Pozicija % 4 != 0) komanda_duomenys.한바이트();
                 int numatytoji_reikšmė = Pozicija + komanda_duomenys.네바이트(); šaka_Sąrašas.add(numatytoji_reikšmė); Eilutė.add("popl %eax");
-                int prekė_COUNT, 아래 = 0;
-                if (Komanda == 170) { 아래 = komanda_duomenys.네바이트(); int 위 = komanda_duomenys.네바이트(); long 길이 = (long)위 - 아래 + 1; if (길이 < 1 || 길이 > (komanda_duomenys.duomenys.length - komanda_duomenys.Pozicija) / 4) throw new 번역오류("switch klipas KLAIDA"); prekė_COUNT = (int)길이; }
+                int prekė_COUNT, Apačioje = 0;
+                if (Komanda == 170) { Apačioje = komanda_duomenys.네바이트(); int Viršuje = komanda_duomenys.네바이트(); long ilgis = (long)Viršuje - Apačioje + 1; if (ilgis < 1 || ilgis > (komanda_duomenys.duomenys.length - komanda_duomenys.Pozicija) / 4) throw new 번역오류("switch klipas KLAIDA"); prekė_COUNT = (int)ilgis; }
                 else { prekė_COUNT = komanda_duomenys.네바이트(); if (prekė_COUNT < 0 || prekė_COUNT > (komanda_duomenys.duomenys.length - komanda_duomenys.Pozicija) / 8) throw new 번역오류("switch Dydis KLAIDA"); }
                 for (int 순번 = 0; 순번 < prekė_COUNT; 순번++) {
-                    int VALUE = Komanda == 170 ? 아래 + 순번 : komanda_duomenys.네바이트(), vieta_VALUE = Pozicija + komanda_duomenys.네바이트(); šaka_Sąrašas.add(vieta_VALUE);
+                    int VALUE = Komanda == 170 ? Apačioje + 순번 : komanda_duomenys.네바이트(), vieta_VALUE = Pozicija + komanda_duomenys.네바이트(); šaka_Sąrašas.add(vieta_VALUE);
                     Collections.addAll(Eilutė,"cmpl $" + VALUE + ", %eax","je " + žymeklis_VALUE + "_b" + vieta_VALUE);
                 }
                 Eilutė.add("jmp " + žymeklis_VALUE + "_b" + numatytoji_reikšmė);
@@ -508,10 +508,10 @@ public final class 기계어미리번역 {
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",klasė_kelias.toString(),"-sourcepath",klasė_kelias.toString(),"-d",klasė_kelias.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int šaltinis_COUNT = 0;
-            for (Path 입력 : 입력들) {
-                if (Išvestis.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new 번역오류("Išvestis 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); šaltinis_COUNT++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path Įvesti : 입력들) {
+                if (Išvestis.toAbsolutePath().normalize().equals(Įvesti.toAbsolutePath().normalize())) throw new 번역오류("Išvestis 파일과 입력이 같음");
+                if (Įvesti.toString().endsWith(".java")) { 자바명령.add(Įvesti.toString()); šaltinis_COUNT++; }
+                else if (Įvesti.toString().endsWith(".class")) 바이트코드.add(Įvesti);
                 else throw new 번역오류(".java 또는 .class만 pagalba_VALUE");
             }
             if (šaltinis_COUNT > 0) Vykdyti_įrankis(자바명령);
@@ -535,9 +535,9 @@ public final class 기계어미리번역 {
             Files.writeString(Paths.get(Išvestis + ".s"),조립,StandardCharsets.UTF_8);
             List<String> simbolis_duomenys = new ArrayList<>(), šaltinis_duomenys = new ArrayList<>();
             for (metodas_nuoroda nuoroda : CONVERT_VALUE.함수들.keySet()) simbolis_duomenys.add(duomenys_eilutė(simbolis("method",nuoroda.부분들())) + ":" + duomenys_eilutė(nuoroda.savininkas_VALUE + "." + nuoroda.Pavadinimas_2 + nuoroda.aprašas_VALUE));
-            for (Path 입력 : 입력들) {
-                byte[] maiša_Failas = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder Tekstas = new StringBuilder(); for (byte VALUE : maiša_Failas) Tekstas.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
-                šaltinis_duomenys.add(duomenys_eilutė(입력.toAbsolutePath().toString()) + ":" + duomenys_eilutė(Tekstas.toString()));
+            for (Path Įvesti : 입력들) {
+                byte[] maiša_Failas = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(Įvesti)); StringBuilder Tekstas = new StringBuilder(); for (byte VALUE : maiša_Failas) Tekstas.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
+                šaltinis_duomenys.add(duomenys_eilutė(Įvesti.toAbsolutePath().toString()) + ":" + duomenys_eilutė(Tekstas.toString()));
             }
             Files.writeString(Paths.get(Išvestis + ".json"),"{\"target\":" + duomenys_eilutė(tikslas) + ",\"entry\":" + duomenys_eilutė(įrašas_p) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",simbolis_duomenys) + "},\"sources\":{" + String.join(",",šaltinis_duomenys) + "}}\n",StandardCharsets.UTF_8);
         } finally {

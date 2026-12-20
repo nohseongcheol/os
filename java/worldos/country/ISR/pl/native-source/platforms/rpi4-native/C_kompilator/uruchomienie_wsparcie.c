@@ -11,11 +11,13 @@ int użytkownik_START(int 미사용값){
 void *memset(void*dane_stanowisko,int kod_znaku,size_t towar_ILE_LICZB){unsigned char*cel_dane=dane_stanowisko;while(towar_ILE_LICZB--)*cel_dane++=kod_znaku;return dane_stanowisko;}
 void *memcpy(void*cel_dane,const void*ciąg_dane,size_t towar_ILE_LICZB){unsigned char*첫째값=cel_dane;const unsigned char*SEKUNDA_WARTOŚĆ=ciąg_dane;while(towar_ILE_LICZB--)*첫째값++=*SEKUNDA_WARTOŚĆ++;return cel_dane;}
 /* 게스트 ELF는 16 KiB 이하: 두 이름이 같은 SVC 본문을 복제하지 않게 한다. */
-__attribute__((noinline)) int pk_rectangle(unsigned współrzędna_X,unsigned Y_współrzędna,unsigned 너비,unsigned wysokość_WARTOŚĆ,unsigned 색상){return 화면사각형(współrzędna_X,Y_współrzędna,너비,wysokość_WARTOŚĆ,색상);}
+__attribute__((noinline)) int pk_rectangle(unsigned współrzędna_X,unsigned Y_współrzędna,unsigned szerokość,unsigned wysokość_WARTOŚĆ,unsigned 색상){return 화면사각형(współrzędna_X,Y_współrzędna,szerokość,wysokość_WARTOŚĆ,색상);}
 __attribute__((noinline)) unsigned pk_ticks_ms(void){return 사용자호출(7,0,0,0,0,0,0);}
 __attribute__((noinline)) int pk_graphics_wait(void){return 화면키기다리기();}
-int rysować_prostokąt(unsigned 가로,unsigned gałąź_stanowisko,unsigned 너비,unsigned wysokość_WARTOŚĆ,unsigned 색상){return pk_rectangle(가로,gałąź_stanowisko,너비,wysokość_WARTOŚĆ,색상);}
-unsigned 밀리초(void){return pk_ticks_ms();}
+int rysować_prostokąt(unsigned 가로,unsigned gałąź_stanowisko,unsigned szerokość,unsigned wysokość_WARTOŚĆ,unsigned 색상){return pk_rectangle(가로,gałąź_stanowisko,szerokość,wysokość_WARTOŚĆ,색상);}
+unsigned milisekunda(void){return pk_ticks_ms();}
 int 그림기다리기(void){return pk_graphics_wait();}
 int 화면너비(void){return 화면너비읽기();}
 int 화면높이(void){return 화면높이읽기();}
+
+extern __typeof__(użytkownik_START) user_start __attribute__((alias("użytkownik_START")));

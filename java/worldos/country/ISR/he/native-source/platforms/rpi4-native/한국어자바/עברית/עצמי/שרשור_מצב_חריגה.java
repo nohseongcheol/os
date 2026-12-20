@@ -4,6 +4,6 @@ package עברית.עצמי;
 /** 한국어로 הצהרה·던지기·잡기를 할 수 있는 שרשור_מצב_חריגה. */
 public class שרשור_מצב_חריגה extends java.lang.IllegalThreadStateException {
     public שרשור_מצב_חריגה() { super(); }
-    public שרשור_מצב_חריגה(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public שרשור_מצב_חריגה(String תיאור) { super(תיאור); }
+    public String תיאור() { return getMessage(); }
 }

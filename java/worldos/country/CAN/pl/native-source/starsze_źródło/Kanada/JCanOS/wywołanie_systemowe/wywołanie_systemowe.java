@@ -78,8 +78,8 @@ public final class wywołanie_systemowe {
         return bieżący_Proces.Plik_deskryptor().Zamknięte(deskryptor_wpis);
     }
 
-    public int przenosić_stanowisko(Proces_WARTOŚĆ bieżący_Proces, int deskryptor_wpis, int 거리, int Project_korzeń) {
-        return bieżący_Proces.Plik_deskryptor().przenosić_stanowisko(deskryptor_wpis, 거리, Project_korzeń);
+    public int przenosić_stanowisko(Proces_WARTOŚĆ bieżący_Proces, int deskryptor_wpis, int dystans, int Project_korzeń) {
+        return bieżący_Proces.Plik_deskryptor().przenosić_stanowisko(deskryptor_wpis, dystans, Project_korzeń);
     }
 
     public int Duplikuj_deskryptor(Proces_WARTOŚĆ bieżący_Proces, int deskryptor_wpis) {

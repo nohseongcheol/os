@@ -8,7 +8,7 @@ from pathlib import Path
 pobuda_koren = Path(__file__).resolve().parents[1]
 구현 = C_vir.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
 class niz_VALUE(C_vir.Structure): _fields_ = [('podatki',C_vir.c_void_p),('oddaja_VALUE_487749b8',C_vir.c_uint)]
-class kazalec_VALUE(C_vir.Structure): _fields_ = [('종류',C_vir.c_uint),('보조',C_vir.c_int),('podatki',C_vir.c_void_p*3)]
+class kazalec_VALUE(C_vir.Structure): _fields_ = [('vrsta',C_vir.c_uint),('보조',C_vir.c_int),('podatki',C_vir.c_void_p*3)]
 class Položaj(C_vir.Structure): _fields_ = [('podatki',C_vir.c_void_p*2),('odmik_VALUE',C_vir.c_uint)]
 def FUNCTION_VALUE(Ime, vrni_KR, *Argumenti):
     vnos_VALUE = getattr(구현, Ime); vnos_VALUE.restype = vrni_KR; vnos_VALUE.argtypes = list(Argumenti); return vnos_VALUE
@@ -43,7 +43,7 @@ def kazalec_mesta(vnos_VALUE):
 def Izvedi_ukaz():
     LOOKUP_INDEX = ustvariti(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # prevajalnik_orodje.c는 lastno deklaracija 없이 TinyCC zunanji_VALUE 단일 prevesti_vir 단위만 포함한다.
-    # zunanji_VALUE 선언을 lastno 이름으로 세지 않으며, dejanski_podatki 빌드에서는 계속 컴파일한다.
+    # zunanji_VALUE 선언을 lastno 이름으로 세지 않으며, dejanski_podatki 빌드에서는 Nadaljuj 컴파일한다.
     소유파일 = {str(POT.resolve()) for POT in pobuda_koren.rglob('*') if POT.suffix in ('.c','.h','.cpp','.inc')
               and not set(POT.relative_to(pobuda_koren).parts)&{'build','dist','vendor','__pycache__'}
               and POT.relative_to(pobuda_koren).as_posix() != 'C_prevajalnik/prevajalnik_orodje.c'}
@@ -63,7 +63,7 @@ def Izvedi_ukaz():
             Argumenti += ['-I'+str(pobuda_koren/'PYTHON_most'),'-I'+str(pobuda_koren/'build/micropython-1.24.1'),'-I'+str(pobuda_koren/'build/python'),'-isystem','/usr/include/newlib']
         if 'oddaljen_VALUE' in POT.parts:
             Argumenti += ['-isystem', '/usr/include/newlib']
-        if '배포' in POT.parts: Argumenti += ['-D__JKOROS__=1']
+        if 'Porazdelitev' in POT.parts: Argumenti += ['-D__JKOROS__=1']
         if POT.name=='sveženj.c': Argumenti += ['-I'+str(pobuda_koren/'vendor/uzlib'),'-DUZLIB_CONF_PARANOID_CHECKS=1']
         Skupina_VALUE = (C_vir.c_char_p*len(Argumenti))(*[vnos_VALUE.encode() for vnos_VALUE in Argumenti])
         Prevod_enota = analiza_VALUE(LOOKUP_INDEX,str(POT).encode(),Skupina_VALUE,len(Argumenti),None,0,1)
@@ -74,12 +74,12 @@ def Izvedi_ukaz():
         @방문형
         def 살피기(vnos_VALUE,nadrejen_VALUE,podatki):
             Datoteka,odmik_VALUE,Črtni = kazalec_mesta(vnos_VALUE)
-            if Datoteka not in 소유파일: return 2 if vnos_VALUE.종류==300 else 1
+            if Datoteka not in 소유파일: return 2 if vnos_VALUE.vrsta==300 else 1
             낱말 = Besedilo(dobiti_ime(vnos_VALUE))
             if not 낱말 or any(ord(znak_VALUE)>127 for znak_VALUE in 낱말): return 2
-            if vnos_VALUE.종류 in (2,3,4,5,6,7,8,9,10,20,21,501):
+            if vnos_VALUE.vrsta in (2,3,4,5,6,7,8,9,10,20,21,501):
                 UNIQUE_VALUE = Besedilo(UNIQUE_ime(vnos_VALUE)) or Datoteka+':'+str(odmik_VALUE)
-                선언들[UNIQUE_VALUE] = {'Datoteka':Datoteka,'odmik_VALUE':odmik_VALUE,'Črtni':Črtni,'종류':vnos_VALUE.종류,'Ime':낱말,'Poveži':연결종류(vnos_VALUE)}
+                선언들[UNIQUE_VALUE] = {'Datoteka':Datoteka,'odmik_VALUE':odmik_VALUE,'Črtni':Črtni,'vrsta':vnos_VALUE.vrsta,'Ime':낱말,'Poveži':연결종류(vnos_VALUE)}
                 참조들.append((Datoteka,odmik_VALUE,낱말,UNIQUE_VALUE))
             else:
                 Gradiva = dobiti_Gradiva(vnos_VALUE)

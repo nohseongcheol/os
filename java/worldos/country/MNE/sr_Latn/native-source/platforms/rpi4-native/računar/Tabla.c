@@ -16,8 +16,18 @@ static volatile uint32_t poštansko_sanduče_podaci[64] __attribute__((aligned(1
 static unsigned 화면준비됨;
 static uint32_t 팔기억킬로바이트;
 
-void *memset(void *podaci_pozicija, int kôd_znaka, size_t stavka_COUNT) { unsigned char *Dalje_Pomak = podaci_pozicija; while (stavka_COUNT--) *Dalje_Pomak++ = kôd_znaka; return podaci_pozicija; }
-void *memcpy(void *odredište_podaci, const void *niska_podaci, size_t stavka_COUNT) { unsigned char *첫째값 = odredište_podaci; const unsigned char *SECOND_VALUE = niska_podaci; while (stavka_COUNT--) *첫째값++ = *SECOND_VALUE++; return odredište_podaci; }
+void *popuniBajtoveMemorije(void *odredišnaAdresa, int vrednostPopune, size_t brojBajtova) {
+    for (size_t indeksBajta = 0; indeksBajta < brojBajtova; ++indeksBajta) {
+        ((unsigned char *)odredišnaAdresa)[indeksBajta] = (unsigned char)vrednostPopune;
+    }
+    return odredišnaAdresa;
+}
+void *kopirajBajtoveMemorije(void *odredišnaAdresa, const void *izvornaAdresa, size_t brojBajtova) {
+    for (size_t indeksBajta = 0; indeksBajta < brojBajtova; ++indeksBajta) {
+        ((unsigned char *)odredišnaAdresa)[indeksBajta] = ((const unsigned char *)izvornaAdresa)[indeksBajta];
+    }
+    return odredišnaAdresa;
+}
 
 static int poštansko_sanduče(void) {
     uint32_t zahtev = (uint32_t)(uintptr_t)poštansko_sanduče_podaci | 8;
@@ -66,7 +76,7 @@ računar_Word 보드원시글자읽기(void) {
     return VALUE & 255;
 }
 računar_Word 보드글자읽기(void) {
-    network_poll();
+    통신망살피기();
     static unsigned 꾸러미안쪽,사용량; static unsigned char paket_podaci[6];
     if(Terminal_na_čekanju())return (uint32_t)-4096;
     if(Tokovi){int32_t kôd_znaka=자바셸입력();if(kôd_znaka!=-3)return (uint32_t)kôd_znaka;}
@@ -118,11 +128,11 @@ void 보드준비(void) {
     poštansko_sanduče_podaci[0] = 36; poštansko_sanduče_podaci[1] = 0; poštansko_sanduče_podaci[2] = 0x38002; poštansko_sanduče_podaci[3] = 12;
     poštansko_sanduče_podaci[4] = 0; poštansko_sanduče_podaci[5] = 2; poštansko_sanduče_podaci[6] = 48000000; poštansko_sanduče_podaci[7] = 0; poštansko_sanduče_podaci[8] = 0;
     int 시계정상 = poštansko_sanduče();
-    uint32_t 속도 = 시계정상 && poštansko_sanduče_podaci[6] >= 1843200 ? poštansko_sanduče_podaci[6] : 48000000;
+    uint32_t brzina = 시계정상 && poštansko_sanduče_podaci[6] >= 1843200 ? poštansko_sanduče_podaci[6] : 48000000;
     poštansko_sanduče_podaci[0]=32; poštansko_sanduče_podaci[1]=0; poštansko_sanduče_podaci[2]=0x10005; poštansko_sanduče_podaci[3]=8; poštansko_sanduče_podaci[4]=0;
     poštansko_sanduče_podaci[5]=poštansko_sanduče_podaci[6]=poštansko_sanduče_podaci[7]=0;
     if (poštansko_sanduče() && poštansko_sanduče_podaci[4]==0x80000008u) 팔기억킬로바이트=poštansko_sanduče_podaci[6]/1024;
-    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)속도 * 4 + 57600) / 115200);
+    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)brzina * 4 + 57600) / 115200);
     računar_registar(직렬장치 + 0x44) = 0x7ff;
     računar_registar(직렬장치 + 0x24) = 육십사배나눔수 / 64;
     računar_registar(직렬장치 + 0x28) = 육십사배나눔수 % 64;
@@ -132,15 +142,15 @@ void 보드준비(void) {
     기억장벽();
     직렬글출력("JKOROS AARCH64 BARE METAL\r\n");
     사용자체계준비();
-    network_init();
+    Pripremi_Mreža();
 }
-računar_Word Tabla_FTP(računar_Word radnja) { return (uint32_t)ftp_control((int)radnja); }
+računar_Word Tabla_FTP(računar_Word radnja) { return (uint32_t)prenos_datoteka_kontrola((int)radnja); }
 računar_Word Tabla_Mreža_status(računar_Word stavka_VALUE, računar_Word INDEX) { return 망상태읽기(stavka_VALUE, INDEX); }
 računar_Word Tabla_Mreža_Postavke(računar_Word radnja, računar_Word adresa, računar_Word maska_VALUE, računar_Word mrežni_prolaz_VALUE) { return (uint32_t)konfigurisati_Mreža(radnja, adresa, maska_VALUE, mrežni_prolaz_VALUE); }
 računar_Word Tabla_poslati_odgovor(računar_Word adresa, računar_Word poručiti_VALUE) { return (uint32_t)응답시험시작(adresa, poručiti_VALUE); }
 računar_Word 보드응답읽기(računar_Word stavka_VALUE) { return (uint32_t)응답시험읽기(stavka_VALUE); }
 računar_Word 보드전원끄기(void) {
-    ftp_control(0);
+    prenos_datoteka_kontrola(0);
     for (unsigned INDEX=0; INDEX<32; INDEX++) Zatvori_Mreža(INDEX);
     for (unsigned INDEX=0; INDEX<4; INDEX++) Tabla_korisnička_kontrola(32+INDEX);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -177,7 +187,7 @@ računar_Word 보드화면기억공간(void) {
         0
     };
     for (size_t 순번 = 0; 순번 < sizeof(zahtev)/4; 순번++) poštansko_sanduče_podaci[순번] = zahtev[순번];
-    // 위 메시지의 stvarni_podaci 길이를 koristiti_VALUE: 태그 dodati_stavka 시 길이 불일치를 방지한다.
+    // Vrh 메시지의 stvarni_podaci 길이를 koristiti_VALUE: 태그 dodati_stavka 시 길이 불일치를 방지한다.
     poštansko_sanduče_podaci[0] = sizeof(zahtev);
     if (!poštansko_sanduče()) return 0;
     const unsigned 응답들[] = {4, 9, 14, 18, 22, 27, 32};
@@ -207,7 +217,7 @@ static int aktuelno_obaveza;
 extern void promena_konteksta(작업문맥 *, 작업문맥 *);
 extern void 자바작업(int32_t);
 računar_Word Tabla_YIELD(void) {
-    network_poll();
+    통신망살피기();
     int 이전 = aktuelno_obaveza, Dalje_stavka = (이전 + 1) % 3;
     while (Dalje_stavka != 이전 && !informatičko_odeljenje_Trčanje[Dalje_stavka]) Dalje_stavka = (Dalje_stavka + 1) % 3;
     if (Dalje_stavka != 이전) {
@@ -227,7 +237,7 @@ static void 작업첫시작(void) {
 }
 računar_Word Tabla_obaveza_Create(računar_Word identifikator_VALUE) {
     if (identifikator_VALUE < 1 || identifikator_VALUE > 2 || informatičko_odeljenje_Trčanje[identifikator_VALUE]) return (uint32_t)-1;
-    memset(&작업문맥들[identifikator_VALUE], 0, sizeof(작업문맥));
+    popuniBajtoveMemorije(&작업문맥들[identifikator_VALUE], 0, sizeof(작업문맥));
     *(uint64_t *)쌓임공간들[identifikator_VALUE - 1] = 0x6b6f726f7373746bull;
     작업문맥들[identifikator_VALUE].저장값[11] = (uintptr_t)작업첫시작;
     작업문맥들[identifikator_VALUE].저장값[12] = (uintptr_t)(쌓임공간들[identifikator_VALUE - 1] + sizeof(쌓임공간들[0]));
@@ -248,3 +258,22 @@ računar_Word Tabla_upit_sistem(računar_Word stavka_VALUE, računar_Word INDEX)
     return 0;
 }
 int *pk_errno_location(void) { static int 오류들[3]; return &오류들[aktuelno_obaveza]; }
+
+extern __typeof__(Tabla_FTP) board_ftp __attribute__((alias("Tabla_FTP")));
+extern __typeof__(Tabla_Kanal) board_channel __attribute__((alias("Tabla_Kanal")));
+extern __typeof__(Tabla_Stani) board_stop __attribute__((alias("Tabla_Stani")));
+extern __typeof__(Tabla_Tokovi) board_streams __attribute__((alias("Tabla_Tokovi")));
+extern __typeof__(Tabla_YIELD) board_yield __attribute__((alias("Tabla_YIELD")));
+extern __typeof__(Tabla_izuzetak) board_exception __attribute__((alias("Tabla_izuzetak")));
+extern __typeof__(Tabla_obaveza_Create) board_task_create __attribute__((alias("Tabla_obaveza_Create")));
+extern __typeof__(Tabla_obaveza_Status) board_task_state __attribute__((alias("Tabla_obaveza_Status")));
+extern __typeof__(보드글자쓰기) board_putc __attribute__((alias("보드글자쓰기")));
+extern __typeof__(보드글자읽기) board_getc __attribute__((alias("보드글자읽기")));
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));
+extern __typeof__(보드예외수준) board_el __attribute__((alias("보드예외수준")));
+extern __typeof__(보드원시글자읽기) board_raw_getc __attribute__((alias("보드원시글자읽기")));
+extern __typeof__(보드준비) board_init __attribute__((alias("보드준비")));
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));
+extern __typeof__(popuniBajtoveMemorije) memset __attribute__((alias("popuniBajtoveMemorije")));
+extern __typeof__(kopirajBajtoveMemorije) memcpy __attribute__((alias("kopirajBajtoveMemorije")));

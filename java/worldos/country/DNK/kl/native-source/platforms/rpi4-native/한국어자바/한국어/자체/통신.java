@@ -6,7 +6,7 @@ import java.net.InetAddress;
 /** 통신(通信): IPv4 UDP 전문. 외부 주소는 숫자 주소를 사용한다. */
 public final class 통신 {
     private 통신() {}
-    public static DatagramSocket 열기(int 창구) throws 입출력예외 {
+    public static DatagramSocket Ammaruk(int 창구) throws 입출력예외 {
         try { return new DatagramSocket(창구);
         } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
         catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
@@ -31,10 +31,10 @@ public final class 통신 {
         } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
         catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
     }
-    public static void 대기시간(DatagramSocket 종단, int 밀리초) throws 입출력예외 {
-        try { 종단.setSoTimeout(밀리초);
+    public static void 대기시간(DatagramSocket 종단, int millisekundi) throws 입출력예외 {
+        try { 종단.setSoTimeout(millisekundi);
         } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
         catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
     }
-    public static void 닫기(DatagramSocket 종단) { 종단.close(); }
+    public static void Matuuk(DatagramSocket 종단) { 종단.close(); }
 }

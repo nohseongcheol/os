@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java वर्ग_मोल_55654bf1 파일에서 독립 ARM64 커널용 C 원문을 만든다. येजमान JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class अणकार_चूक extends RuntimeException {
-        अणकार_चूक(String 설명) { super(설명); }
+        अणकार_चूक(String विवरण) { super(विवरण); }
     }
     static final class डेटा_वाचक {
         final byte[] डेटा;
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (आदेश_डेटा.स्थिती % 4 != 0) आदेश_डेटा.한바이트();
                 int डिफॉल्ट_मोल = आदेश_डेटा.네바이트(); 출력.add("a = POP();");
                 if (आदेश == 170) {
-                    int 아래 = आदेश_डेटा.네바이트(), 위 = आदेश_डेटा.네바이트(); long आयटम_COUNT = (long)위 - 아래 + 1;
+                    int तळ = आदेश_डेटा.네바이트(), वयर = आदेश_डेटा.네바이트(); long आयटम_COUNT = (long)वयर - तळ + 1;
                     if (आयटम_COUNT < 1 || आयटम_COUNT > (आदेश_डेटा.डेटा.length - आदेश_डेटा.स्थिती) / 4) throw new अणकार_चूक("switch क्लिप चूक");
-                    for (long मोल = 아래; मोल <= 위; मोल++) 분기넣기(출력, शाखा_सुची, स्थिती, आदेश_डेटा.네바이트(), "(int32_t)a == (" + मोल + ")");
+                    for (long मोल = तळ; मोल <= वयर; मोल++) 분기넣기(출력, शाखा_सुची, स्थिती, आदेश_डेटा.네바이트(), "(int32_t)a == (" + मोल + ")");
                 } else {
                     int आयटम_COUNT = आदेश_डेटा.네바이트(), 앞값 = 0;
                     if (आयटम_COUNT < 0 || आयटम_COUNT > (आदेश_डेटा.डेटा.length - आदेश_डेटा.स्थिती) / 8) throw new अणकार_चूक("switch आवाठ चूक");
@@ -295,7 +295,7 @@ public final class 기계어미리번역 {
         }
         if (निवड_मोल == null || (함수들.get(निवड_मोल).ऍक्सॅस_प्रवेश & 0x100) != 0) throw new अणकार_चूक("내보낼 함수가 없음 또는 native फंक्शन_मोल");
         함수형식 स्वरूप_मोल = new 함수형식(निवड_मोल.서술);
-        if ((진입점여부 && !स्वरूप_मोल.인수.isEmpty()) || !Arrays.asList("V", "I").contains(स्वरूप_मोल.return_मेजप)) throw new अणकार_चूक("प्रवेश_पॉयंट_मोल 또는 C 경계 स्वरूप_मोल चूक");
+        if ((진입점여부 && !स्वरूप_मोल.인수.isEmpty()) || !Arrays.asList("V", "I").contains(स्वरूप_मोल.return_मेजप)) throw new अणकार_चूक("प्रवेश_पॉयंट_मोल 또는 C शीम स्वरूप_मोल चूक");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
         for (int 순번 = 0; 순번 < स्वरूप_मोल.인수.size(); 순번++) {
             if (!स्वरूप_मोल.인수.get(순번).equals("I")) throw new अणकार_चूक("C 경계는 int 인수만 तेंको_मोल");
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (आदेश == 170 || आदेश == 171) {
                 while (आदेश_डेटा.स्थिती % 4 != 0) आदेश_डेटा.한바이트();
                 int डिफॉल्ट_मोल = स्थिती + आदेश_डेटा.네바이트(); शाखा_सुची.add(डिफॉल्ट_मोल); रेग.add("popl %eax");
-                int आयटम_COUNT, 아래 = 0;
-                if (आदेश == 170) { 아래 = आदेश_डेटा.네바이트(); int 위 = आदेश_डेटा.네바이트(); long लांबाय_मोल = (long)위 - 아래 + 1; if (लांबाय_मोल < 1 || लांबाय_मोल > (आदेश_डेटा.डेटा.length - आदेश_डेटा.स्थिती) / 4) throw new अणकार_चूक("switch क्लिप चूक"); आयटम_COUNT = (int)लांबाय_मोल; }
+                int आयटम_COUNT, तळ = 0;
+                if (आदेश == 170) { तळ = आदेश_डेटा.네바이트(); int वयर = आदेश_डेटा.네바이트(); long लांबाय_मोल = (long)वयर - तळ + 1; if (लांबाय_मोल < 1 || लांबाय_मोल > (आदेश_डेटा.डेटा.length - आदेश_डेटा.स्थिती) / 4) throw new अणकार_चूक("switch क्लिप चूक"); आयटम_COUNT = (int)लांबाय_मोल; }
                 else { आयटम_COUNT = आदेश_डेटा.네바이트(); if (आयटम_COUNT < 0 || आयटम_COUNT > (आदेश_डेटा.डेटा.length - आदेश_डेटा.स्थिती) / 8) throw new अणकार_चूक("switch आवाठ चूक"); }
                 for (int 순번 = 0; 순번 < आयटम_COUNT; 순번++) {
-                    int मोल = आदेश == 170 ? 아래 + 순번 : आदेश_डेटा.네바이트(), नियुक्त_स्थान_मोल = स्थिती + आदेश_डेटा.네바이트(); शाखा_सुची.add(नियुक्त_स्थान_मोल);
+                    int मोल = आदेश == 170 ? तळ + 순번 : आदेश_डेटा.네바이트(), नियुक्त_स्थान_मोल = स्थिती + आदेश_डेटा.네바이트(); शाखा_सुची.add(नियुक्त_स्थान_मोल);
                     Collections.addAll(रेग,"cmpl $" + मोल + ", %eax","je " + 표식 + "_b" + नियुक्त_स्थान_मोल);
                 }
                 रेग.add("jmp " + 표식 + "_b" + डिफॉल्ट_मोल);
@@ -508,10 +508,10 @@ public final class 기계어미리번역 {
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",वर्ग_पाथ.toString(),"-sourcepath",वर्ग_पाथ.toString(),"-d",वर्ग_पाथ.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int स्त्रोत_COUNT = 0;
-            for (Path 입력 : 입력들) {
-                if (출력.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new अणकार_चूक("출력 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); स्त्रोत_COUNT++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path आदान : 입력들) {
+                if (출력.toAbsolutePath().normalize().equals(आदान.toAbsolutePath().normalize())) throw new अणकार_चूक("출력 파일과 입력이 같음");
+                if (आदान.toString().endsWith(".java")) { 자바명령.add(आदान.toString()); स्त्रोत_COUNT++; }
+                else if (आदान.toString().endsWith(".class")) 바이트코드.add(आदान);
                 else throw new अणकार_चूक(".java 또는 .class만 तेंको_मोल");
             }
             if (स्त्रोत_COUNT > 0) पाळो_दिवचो_साधन(자바명령);
@@ -535,9 +535,9 @@ public final class 기계어미리번역 {
             Files.writeString(Paths.get(출력 + ".s"),조립,StandardCharsets.UTF_8);
             List<String> चिन्न_डेटा = new ArrayList<>(), स्त्रोत_डेटा = new ArrayList<>();
             for (पद्दत_संदर्भ संदर्भ : CONVERT_मोल.함수들.keySet()) चिन्न_डेटा.add(डेटा_स्ट्रिंग(चिन्न("method",संदर्भ.부분들())) + ":" + डेटा_स्ट्रिंग(संदर्भ.धनी_मोल + "." + संदर्भ.नांव + संदर्भ.서술));
-            for (Path 입력 : 입력들) {
-                byte[] हॅश_फायल = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder SMS = new StringBuilder(); for (byte मोल : हॅश_फायल) SMS.append(String.format(Locale.ROOT,"%02x",मोल & 255));
-                स्त्रोत_डेटा.add(डेटा_स्ट्रिंग(입력.toAbsolutePath().toString()) + ":" + डेटा_स्ट्रिंग(SMS.toString()));
+            for (Path आदान : 입력들) {
+                byte[] हॅश_फायल = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(आदान)); StringBuilder SMS = new StringBuilder(); for (byte मोल : हॅश_फायल) SMS.append(String.format(Locale.ROOT,"%02x",मोल & 255));
+                स्त्रोत_डेटा.add(डेटा_स्ट्रिंग(आदान.toAbsolutePath().toString()) + ":" + डेटा_स्ट्रिंग(SMS.toString()));
             }
             Files.writeString(Paths.get(출력 + ".json"),"{\"target\":" + डेटा_स्ट्रिंग(लक्ष्य) + ",\"entry\":" + डेटा_स्ट्रिंग(प्रवेश_पॉयंट) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",चिन्न_डेटा) + "},\"sources\":{" + String.join(",",स्त्रोत_डेटा) + "}}\n",StandardCharsets.UTF_8);
         } finally {

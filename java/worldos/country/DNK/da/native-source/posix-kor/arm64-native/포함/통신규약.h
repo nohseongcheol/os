@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* Dansk 자료형은 makro_VÆRDI 별칭이 아닌 독립된 구조체다.
- * mail(住所)는 도착할 곳, 갈래는 mail operativsystem_VÆRDI, datagram(電文)은 grænse_VÆRDI 있는 통신 자료다. */
+ * mail(住所)는 도착할 곳, 갈래는 mail operativsystem_VÆRDI, datagram(電文)은 grænse_VÆRDI 있는 kommunikation 자료다. */
 enum netværk_konstant {
     net_serie = 2, strøm_netværk = 1, datagram_socket = 2,
     strøm_transportprotokol = 6, datagram_protokol = 17,
@@ -46,14 +46,14 @@ int Forbind_netværk(int slutpunkt, const struct socket_mail *mail, socket_mail_
 int 통신연결기다리기(int slutpunkt, int Venter_TÆL);
 int acceptere_netværksforbindelse(int slutpunkt, struct socket_mail *mail, socket_mail_varighed_Type *varighed_VÆRDI);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_connect(int fd, const struct pk_sockaddr *mail, pk_socklen_t varighed_VÆRDI);
+int pk_listen(int fd, int Venter_TÆL);
+int pk_accept(int fd, struct pk_sockaddr *mail, pk_socklen_t *varighed_VÆRDI);
+int pk_socket(int mail_serie, int type, int overføre_protokol);
+int pk_bind(int fd, const struct pk_sockaddr *mail, pk_socklen_t varighed_VÆRDI);
+intptr_t pk_sendto(int fd, const void *data, size_t byte_TÆL, int Indstillinger, const struct pk_sockaddr *mail, pk_socklen_t varighed_VÆRDI);
+intptr_t pk_recvfrom(int fd, void *data, size_t byte_TÆL, int Indstillinger, struct pk_sockaddr *mail, pk_socklen_t *varighed_VÆRDI);
+int pk_getsockname(int fd, struct pk_sockaddr *mail, pk_socklen_t *varighed_VÆRDI);
 #ifdef __cplusplus
 }
 #endif

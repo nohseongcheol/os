@@ -150,11 +150,11 @@ def setja_upp_VALUE(요청, tengisnúmer):
             부분들 = SLÓÐ.split("/")
             for númer in range(2, len(부분들)):
                 skráasafn_VALUE = "/".join(부분들[:númer])
-                종류 = stýrikerfi.path_kind(skráasafn_VALUE)
-                if 종류 == 0:
+                stíll = stýrikerfi.path_kind(skráasafn_VALUE)
+                if stíll == 0:
                     stýrikerfi.mkdir(skráasafn_VALUE)
                     만든폴더.append(skráasafn_VALUE)
-                elif 종류 != 2:
+                elif stíll != 2:
                     raise ValueError("skráasafn_VALUE 경로에 파일이 있습니다: " + skráasafn_VALUE)
             만든파일.append(SLÓÐ)
             skrifa_LOG(SLÓÐ, gögn)

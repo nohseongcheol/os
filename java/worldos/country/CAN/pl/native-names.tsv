@@ -2,6 +2,7 @@ original	localized	status
 _난수파일들	losowy_Files	functional-proposal
 c문자열	C_ciąg	functional-proposal
 test_switch와재귀	test_zmiana_ORAZ_rekursja	functional-proposal
+test_낱말	test_słowo	functional-proposal
 test_내보내기검증	test_eksportować_walidacja	functional-proposal
 test_다른VM이름충돌	test_Inne_maszyna_wirtualna_nazwa_kolizja	functional-proposal
 test_붙이기유니코드	test_wkleić_ORAZ_UNICODE	functional-proposal
@@ -28,12 +29,17 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 가변매개함수	ze_zmienną_liczbą_argumentów_FUNKCJA	functional-proposal
 가상기계	maszyna_wirtualna	functional-proposal
 가상기계들	Virtual_Machines	functional-proposal
+가상상자	ZarządcaVirtualBox	functional-proposal
+가상상자실행	UruchamianiePrzezVirtualBox	functional-proposal
 가상입력도구	wirtualny_wejście_narzędzie	functional-proposal
 가상주소	adres_wirtualny	functional-proposal
 가상표시장치	wirtualny_wyświetlać	functional-proposal
 가상호출	wirtualny_Połącz	functional-proposal
+가운데	środek	functional-proposal
 가져오기	WYCINEK_WARTOŚĆ	functional-proposal
 가지	gałąź_WARTOŚĆ	functional-proposal
+가짜상자	AtrapaVirtualBox	functional-proposal
+간격	Odstępy	functional-proposal
 감시	monitor_WARTOŚĆ	functional-proposal
 감시경로	monitor_ścieżka	functional-proposal
 값	WARTOŚĆ	functional-proposal
@@ -56,6 +62,7 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 객체유효	systemy_informacyjne_prawidłowy_obiekt	functional-proposal
 객체참조	obiekt_odwołanie	functional-proposal
 갱신	odświeżyć	functional-proposal
+거리	dystans	functional-proposal
 거부	odrzucić_WARTOŚĆ	functional-proposal
 거짓	FAŁSZ_WARTOŚĆ	functional-proposal
 검사수	czek_ILE_LICZB	functional-proposal
@@ -91,6 +98,7 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 경로이름	ścieżka_nazwa	functional-proposal
 경로인수	ścieżka_argument	functional-proposal
 경로확인	walidować_ścieżka	functional-proposal
+계속	Kontynuuj	functional-proposal
 계승	silnia	functional-proposal
 계층	warstwa_WARTOŚĆ	functional-proposal
 고객	klient_WARTOŚĆ	functional-proposal
@@ -249,6 +257,8 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 길이주소	długość_ADRES	functional-proposal
 길이포인터	długość_wskaźnik	functional-proposal
 깃발	flaga_WARTOŚĆ	functional-proposal
+깊이	Głębia	functional-proposal
+까닭	przyczyna	functional-proposal
 꺼내기	POP_WARTOŚĆ	functional-proposal
 꼬리표들	Tagi_Lista	functional-proposal
 꾸러미	pakiet	functional-proposal
@@ -277,8 +287,11 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 끝표시	Koniec_pisak	functional-proposal
 끼워넣기	Wstawianie	functional-proposal
 나	SEKUNDA_operand	functional-proposal
+나누기	znak_dzielenia	functional-proposal
 나눔	Dywizja_KR	functional-proposal
+나눗셈	dzielenie	functional-proposal
 나라	Country_WARTOŚĆ	functional-proposal
+나중에	Później	functional-proposal
 나형	SEKUNDA_operand_TYP	functional-proposal
 난수기	losowy_generator	functional-proposal
 난수끝	losowy_Koniec	functional-proposal
@@ -293,12 +306,14 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 내용비우기	obcinać_Spis_treści	functional-proposal
 내용시작	treść_START	functional-proposal
 내용자료	ładunek_dane	functional-proposal
+너비	szerokość	functional-proposal
 넓은글자	znak_dwubajtowy	functional-proposal
 넘침	przepełnienie_WARTOŚĆ	functional-proposal
 넘침여부	przepełnienie	functional-proposal
 네모그리기	rysować_prostokąt	functional-proposal
 네이티브시험	test_natywny	functional-proposal
 네트워크예제	PrzykładSieci	functional-proposal
+넷째	czwarty	functional-proposal
 논리곱	ORAZ	functional-proposal
 높이	wysokość_WARTOŚĆ	functional-proposal
 높이값	wymagane_wysokość_WARTOŚĆ	functional-proposal
@@ -309,6 +324,7 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 다른항목	Inne_wpis	functional-proposal
 다리	mostek_WARTOŚĆ	functional-proposal
 다리형	mostek_TYP	functional-proposal
+다섯째	piąty	functional-proposal
 다음	Dalej_towar	functional-proposal
 다음가닥	Dalej_wątek	functional-proposal
 다음과정	Dalej_Proces	functional-proposal
@@ -323,6 +339,7 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 다음찾기	ZNAJDŹ_Dalej	functional-proposal
 단계	etap_WARTOŚĆ	functional-proposal
 단계수	etap_ILE_LICZB	functional-proposal
+단말	terminal	functional-proposal
 단말인가	systemy_informacyjne_Terminal	functional-proposal
 단어	Word_WARTOŚĆ	functional-proposal
 단어값	Word_dane	functional-proposal
@@ -347,9 +364,11 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 대화기록	transkrypcja	functional-proposal
 대화허용	Zezwalaj_interakcyjny	functional-proposal
 대화형	interakcyjny	functional-proposal
+더하기	znak_plus	functional-proposal
 덧붙이기	dołączać_WARTOŚĆ	functional-proposal
 덧붙임	dołączać_tryb	functional-proposal
 덧붙임여부	dołączać	functional-proposal
+덧셈	dodawanie	functional-proposal
 덩이	fragment_WARTOŚĆ	functional-proposal
 도구	narzędzia	functional-proposal
 도구글자	narzędzie_znak	functional-proposal
@@ -397,6 +416,8 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 되돌림저장	punkt_kontrolny	functional-proposal
 되돌림주소	adres_sprzężenia_zwrotnego	functional-proposal
 되보내기	echo_odpowiedź	functional-proposal
+둘	dwa	functional-proposal
+둘째	drugi	functional-proposal
 둘째값	SEKUNDA_WARTOŚĆ	functional-proposal
 둘째글자	SEKUNDA_znak	functional-proposal
 둘째사건	SEKUNDA_konkurs	functional-proposal
@@ -412,12 +433,14 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 들어온수	przychodzące_ILE_LICZB	functional-proposal
 들어온연결	przychodzące_połączenie	functional-proposal
 등록	rejestr_wpis	functional-proposal
+등록목록	odczytajListęZarejestrowanychMaszyn	functional-proposal
 따옴표	Cytat	functional-proposal
 띠높이	pasek_wysokość	functional-proposal
 라이브러리	biblioteka	functional-proposal
 라이선스검토	licencja_przegląd	functional-proposal
 량	ilość_WARTOŚĆ	functional-proposal
 로그	LOG_WARTOŚĆ	functional-proposal
+리눅스시작	PunktWejściaProcesuLinux	functional-proposal
 마감	termin_ostateczny_WARTOŚĆ	functional-proposal
 마감시각	termin_ostateczny_CZAS	functional-proposal
 마디	węzeł_WARTOŚĆ	functional-proposal
@@ -526,6 +549,7 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 묶인주소	granica_ADRES	functional-proposal
 묶임	systemy_informacyjne_granica	functional-proposal
 문맥	kontekst_WARTOŚĆ	functional-proposal
+문서	Dokumentacja	functional-proposal
 문서관리	dokument_Menedżer	functional-proposal
 문자값	kod_znaku	functional-proposal
 문자단말	SMS_Terminal	functional-proposal
@@ -547,6 +571,7 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 미리번역기억조회	drzewo_obiektów_aplikacji_Pamięć_WYSZUKAJ	functional-proposal
 미리번역실행	drzewo_obiektów_aplikacji_CLR	functional-proposal
 미리번역원문	drzewo_obiektów_aplikacji_źródło	functional-proposal
+밀리초	milisekunda	functional-proposal
 밀어쓰기	opróżnić_produkt_wyjściowy	functional-proposal
 밀어올리기	przewijać	functional-proposal
 밑	baza_WARTOŚĆ	functional-proposal
@@ -593,6 +618,7 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 받음	akceptować_połączenie	functional-proposal
 방송	emisja_WARTOŚĆ	functional-proposal
 방식	metoda_tryb	functional-proposal
+방향	Kierunek	functional-proposal
 배열	TABLICA_WARTOŚĆ	functional-proposal
 배열길이	TABLICA_długość	functional-proposal
 배열돌려주기	Zwrot_TABLICA	functional-proposal
@@ -737,6 +763,7 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 빌드하기	BLD	functional-proposal
 빨강이동	czerwony_przesunąć	functional-proposal
 빨이	czerwony_Kanał_przesunąć	functional-proposal
+빼기	znak_minus	functional-proposal
 뿌리	korzeń_WARTOŚĆ	functional-proposal
 뿌리주소	korzeń_ADRES	functional-proposal
 사각그림	prostokąt_Wypełnij	functional-proposal
@@ -837,7 +864,10 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 상호통신망등록	rejestr_IP	functional-proposal
 상호통신망받기	odbierać_chmura_pakiet	functional-proposal
 상호통신망처리기	IP_procedura_obsługi	functional-proposal
+새라이브러리	Nowa_biblioteka	functional-proposal
 새번호	Nowy_numer	functional-proposal
+새이름	Nowa_nazwa	functional-proposal
+색	barwa	functional-proposal
 색인	WYSZUKAJ_INDEKS	functional-proposal
 생성	generować	functional-proposal
 서버	serwer_WARTOŚĆ	functional-proposal
@@ -861,6 +891,7 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 선택	zaznaczenie_WARTOŚĆ	functional-proposal
 선택기	selektor_a916db4e	functional-proposal
 선택사항	Opcje	functional-proposal
+설명	Opis	functional-proposal
 설정	Ustawienia	functional-proposal
 설정값	Ustawienia_WARTOŚĆ	functional-proposal
 설정경로	Ustawienia_ścieżka	functional-proposal
@@ -871,10 +902,12 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 설정파일	Ustawienia_Plik	functional-proposal
 설치	instalować_WARTOŚĆ	functional-proposal
 설치경로	instalacja_ścieżka	functional-proposal
+성공	powodzenie	functional-proposal
 세로	gałąź_stanowisko	functional-proposal
 세로이동	gałąź	functional-proposal
 세로좌표	Y_współrzędna	functional-proposal
 셈통	licznik_WARTOŚĆ	functional-proposal
+셋째	trzeci	functional-proposal
 셸	powłoka	functional-proposal
 셸과터미널	powłoka_ORAZ_Terminal	functional-proposal
 셸대기중	powłoka_Czekam	functional-proposal
@@ -896,6 +929,7 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 소켓	gniazdo_WARTOŚĆ	functional-proposal
 소켓연결	gniazdo_mostek	functional-proposal
 소켓준비	Przygotuj_gniazdo	functional-proposal
+속도	szybkość	functional-proposal
 속성	wartość_atrybutu	functional-proposal
 속성값	atrybut_dane	functional-proposal
 속성건너	pominąć_atrybut	functional-proposal
@@ -926,6 +960,7 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 수신흐름	odbierać_Stream	functional-proposal
 수쓰기	zapis_identyfikator	functional-proposal
 수용량	bufor_pojemność	functional-proposal
+수정	Modyfikuj	functional-proposal
 수항목	identyfikator_wpis	functional-proposal
 순서	zamówić_WARTOŚĆ	functional-proposal
 순서들	zamówić_Lista	functional-proposal
@@ -1060,6 +1095,7 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 씨시험	test_C	functional-proposal
 씨앗	wartość_inicjatora	functional-proposal
 씨앗상태	umieścić_Stan	functional-proposal
+아래	Do_dołu	functional-proposal
 아래경계	LITERY_MAŁE_granica_WARTOŚĆ	functional-proposal
 아이피	adres_IP	functional-proposal
 안내	plik_README_eb81d7d9	functional-proposal
@@ -1111,6 +1147,7 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 연결다리	mostek	functional-proposal
 연결닫기	Zamknij_połączenie	functional-proposal
 연결대기한도	lista_prac	functional-proposal
+연결됨	Połączone	functional-proposal
 연결요청처리	uchwyt_połączenie_żądanie	functional-proposal
 연결장치	połączenie_urządzenie	functional-proposal
 연결접속번호	port_TCP	functional-proposal
@@ -1156,6 +1193,7 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 예외종	wyjątek_Klasa	functional-proposal
 예외참조	wyjątek_odwołanie	functional-proposal
 예외처리	uchwyt_wyjątek	functional-proposal
+예제	przykład	functional-proposal
 오류	błąd	functional-proposal
 오류값	kod_błędu	functional-proposal
 오류번호	numer_błędu	functional-proposal
@@ -1186,6 +1224,7 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 왼	LEWY_WARTOŚĆ	functional-proposal
 왼경계	LEWY_granica_WARTOŚĆ	functional-proposal
 왼올림	przesunąć_LEWY	functional-proposal
+왼쪽	lewy	functional-proposal
 요구	wymaganie_WARTOŚĆ	functional-proposal
 요소	element_WARTOŚĆ	functional-proposal
 요약	podsumowanie_WARTOŚĆ	functional-proposal
@@ -1242,6 +1281,7 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 원소형식	składnik	functional-proposal
 원천	starsze_źródło	functional-proposal
 원천파일	starsze_źródło_Files	functional-proposal
+위	Do_góry	functional-proposal
 위경계	LITERY_WIELKIE_granica	functional-proposal
 위쪽기억크기	LITERY_WIELKIE_Pamięć_zmienić_rozmiar	functional-proposal
 위치	pozycja	functional-proposal
@@ -1320,6 +1360,7 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 이전토막	Wstecz_fragment	functional-proposal
 이전항목	Wstecz	functional-proposal
 이파일대응	mapowanie_pliku	functional-proposal
+이후	Po	functional-proposal
 인수	argumenty	functional-proposal
 인수기억	argument_Pamięć	functional-proposal
 인수목록	argument_Lista	functional-proposal
@@ -1353,6 +1394,7 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 읽기작업	Czytnik	functional-proposal
 읽기전용	tylko_do_odczytu_WARTOŚĆ	functional-proposal
 읽기전용값	tylko_do_odczytu_KOD	functional-proposal
+읽은값	odczytanaWartość	functional-proposal
 임시파일	plik_tymczasowy	functional-proposal
 입력	wejście_WARTOŚĆ	functional-proposal
 입력값	wejście_argument_WARTOŚĆ	functional-proposal
@@ -1407,6 +1449,7 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 자리	indeks_pozycji	functional-proposal
 자리값	INDEKS_WARTOŚĆ	functional-proposal
 자릿값	cyfra	functional-proposal
+자바	Java	functional-proposal
 자바가상기계시험	test_JVM	functional-proposal
 자바개발환경	IDE_Java	functional-proposal
 자식	dziecko_WARTOŚĆ	functional-proposal
@@ -1530,6 +1573,7 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 접근값	dostęp_WARTOŚĆ	functional-proposal
 접근권한	uprawnienia	functional-proposal
 접근표시	dostęp_pisak	functional-proposal
+접두	Przedrostek	functional-proposal
 접면수	interfejs_ILE_LICZB	functional-proposal
 접속	połączenie_e05f319b	functional-proposal
 접속번호	numer_portu	functional-proposal
@@ -1569,6 +1613,7 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 제어연결	kontrola	functional-proposal
 제어열처리	uchwyt_kontrola_SEKWENCJA	functional-proposal
 제이코로스	JCanOS	functional-proposal
+제한	Ograniczenie	functional-proposal
 제한시간	limit_czasu	functional-proposal
 조각	fragment_WARTOŚĆ_652d4b53	functional-proposal
 조건	choroba	functional-proposal
@@ -1619,6 +1664,7 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 주소길이주소	ADRES_długość_ADRES	functional-proposal
 주소문자	ADRES_znak	functional-proposal
 주소바이트	ADRES_bajt	functional-proposal
+주소범위	Zakres_adresów	functional-proposal
 주소변환제어	ADRES_translacja_kontrola	functional-proposal
 주소설정	set_ADRES	functional-proposal
 주소쓰기	zapis_ADRES	functional-proposal
@@ -1646,6 +1692,7 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 줄읽기	odczytaj_wiersz_wejścia	functional-proposal
 줄편집	edytor_wierszowy	functional-proposal
 중계	Przekazywanie_WARTOŚĆ	functional-proposal
+중앙처리장치	procesor	functional-proposal
 중지	Zatrzymaj	functional-proposal
 중첩	zagnieżdżenie_WARTOŚĆ	functional-proposal
 증가	przyrost_WARTOŚĆ	functional-proposal
@@ -1695,6 +1742,7 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 쪽크기	rozmiar_strony	functional-proposal
 쪽표	strona_tabela	functional-proposal
 차례	SEKWENCJA_WARTOŚĆ	functional-proposal
+차이	różnica	functional-proposal
 참	PRAWDA_WARTOŚĆ	functional-proposal
 참거짓	logiczny_WARTOŚĆ	functional-proposal
 참조	odwołanie	functional-proposal
@@ -1734,6 +1782,7 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 처리차례	przetwarzanie_zamówić	functional-proposal
 처리한도	budżet	functional-proposal
 첨자	indeks_dolny_WARTOŚĆ	functional-proposal
+첫째	pierwszy	functional-proposal
 체계	system_operacyjny_WARTOŚĆ	functional-proposal
 체계도구	System_narzędzie	functional-proposal
 체계도구시험	test_System_Narzędzia	functional-proposal
@@ -1741,6 +1790,7 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 체계정보	System_Szczegóły	functional-proposal
 체계조회	zapytanie_System	functional-proposal
 체계호출	wywołanie_systemowe	functional-proposal
+초	sekunda	functional-proposal
 초기	stan_początkowy	functional-proposal
 초기화	inicjuj	functional-proposal
 초기화값	inicjator_WARTOŚĆ	functional-proposal
@@ -1756,6 +1806,8 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 총량	suma_pojemność	functional-proposal
 총수	suma_ILE_LICZB	functional-proposal
 최근	ostatnio_WARTOŚĆ	functional-proposal
+최대	maksimum	functional-proposal
+최소	minimum	functional-proposal
 추가	dołączać_wpis	functional-proposal
 추적기록	dziennik_śledzenia	functional-proposal
 출력	pozycja_wyjścia	functional-proposal
@@ -1903,6 +1955,7 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 통신주소형	gniazdo_ADRES_TYP	functional-proposal
 통신창구	sieć_port	functional-proposal
 통합시험	test_całkowanie	functional-proposal
+특수	Symbole_specjalne	functional-proposal
 특수문자	znak_specjalny	functional-proposal
 틀	kadr_INDEKS	functional-proposal
 틀명령	kadr_instrukcja	functional-proposal
@@ -2057,16 +2110,19 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 프로그램머리크기	program_Nagłówek_zmienić_rozmiar	functional-proposal
 프로그램머리항목크기	program_Nagłówek_wpis_zmienić_rozmiar	functional-proposal
 프로그램실행	przebieg_program	functional-proposal
+플래그	Flagi	functional-proposal
 필드	wartość_pola	functional-proposal
 필드상수	pole_stała	functional-proposal
 필드서술	pole_deskryptor	functional-proposal
 필드수	pole_ILE_LICZB	functional-proposal
 필드이름	nazwa_pola	functional-proposal
+하나	jeden	functional-proposal
 하드웨어	sprzęt_WARTOŚĆ	functional-proposal
 하드웨어시험	test_sprzęt	functional-proposal
 한국	Kanada	functional-proposal
 한국어	polski	functional-proposal
 한단계실행	Wykonaj_krok	functional-proposal
+한쌍	para	functional-proposal
 할당	przydzielić_Pamięć	functional-proposal
 할당마당	alokacja_Arena	functional-proposal
 할일	zadanie_akcja	functional-proposal
@@ -2158,6 +2214,7 @@ test_초기화순환	test_inicjowanie_Cykl	functional-proposal
 호출규약	Połącz_ABI	functional-proposal
 호출규약정상	ABI_OK	functional-proposal
 호출틀	kadr	functional-proposal
+화면	ekran	functional-proposal
 화면갈무리	zrzut_ekranu	functional-proposal
 화면마당	Pulpit	functional-proposal
 화면요소	element_ekranu	functional-proposal

@@ -56,13 +56,13 @@ public final class Memorie_sistemi_i_skedarëve {
             : "임시 Kartelë 8칸, 파일당 16384바이트; 다시 시작하면 사라짐\n");
     }
 
-    static void Komanda(int[] 입력, int Ekzekuto, int gjatësi_VALUE, int Veprim) {
-        while (Ekzekuto < gjatësi_VALUE && 입력[Ekzekuto] == ' ') Ekzekuto++;
+    static void Komanda(int[] Hyrje, int Ekzekuto, int gjatësi_VALUE, int Veprim) {
+        while (Ekzekuto < gjatësi_VALUE && Hyrje[Ekzekuto] == ' ') Ekzekuto++;
         int 끝 = gjatësi_VALUE;
-        while (끝 > Ekzekuto && 입력[끝 - 1] == ' ') 끝--;
+        while (끝 > Ekzekuto && Hyrje[끝 - 1] == ' ') 끝--;
         int 수 = 끝 - Ekzekuto;
         if (수 < 1 || 수 > 63) { SMS_Terminali.Shkrimi("올바르지 않은 Kartelë Emër\n"); return; }
-        for (int hapësirë_për_tekst_futje = 0; hapësirë_për_tekst_futje < 64; hapësirë_për_tekst_futje++) Emër[hapësirë_për_tekst_futje] = hapësirë_për_tekst_futje < 수 ? 입력[Ekzekuto + hapësirë_për_tekst_futje] : 0;
+        for (int hapësirë_për_tekst_futje = 0; hapësirë_për_tekst_futje < 64; hapësirë_për_tekst_futje++) Emër[hapësirë_për_tekst_futje] = hapësirë_për_tekst_futje < 수 ? Hyrje[Ekzekuto + hapësirë_për_tekst_futje] : 0;
         int INDEX = FIND_futje(Emër, 수);
         if (INDEX == -22) { SMS_Terminali.Shkrimi("올바르지 않은 Kartelë Emër\n"); return; }
         if (Veprim == 0) {
@@ -76,16 +76,16 @@ public final class Memorie_sistemi_i_skedarëve {
         } else { 이름들[INDEX * 64] = 0; ndryshoj_përmasat_Listë[INDEX] = 0; SMS_Terminali.Shkrimi("파일을 지웠습니다\n"); }
     }
 
-    static boolean teknologjia_e_informacionit_EXACT(int[] 입력, int gjatësi_VALUE, String 문구) {
+    static boolean teknologjia_e_informacionit_EXACT(int[] Hyrje, int gjatësi_VALUE, String 문구) {
         if (gjatësi_VALUE != 문구.length()) return false;
-        for (int hapësirë_për_tekst_futje = 0; hapësirë_për_tekst_futje < gjatësi_VALUE; hapësirë_për_tekst_futje++) if (입력[hapësirë_për_tekst_futje] != 문구.charAt(hapësirë_për_tekst_futje)) return false;
+        for (int hapësirë_për_tekst_futje = 0; hapësirë_për_tekst_futje < gjatësi_VALUE; hapësirë_për_tekst_futje++) if (Hyrje[hapësirë_për_tekst_futje] != 문구.charAt(hapësirë_për_tekst_futje)) return false;
         return true;
     }
 
-    static void 편집줄(int[] 입력, int gjatësi_VALUE, boolean linjë_tejkalim) {
-        if (teknologjia_e_informacionit_EXACT(입력, gjatësi_VALUE, ".cancel")) {
+    static void 편집줄(int[] Hyrje, int gjatësi_VALUE, boolean linjë_tejkalim) {
+        if (teknologjia_e_informacionit_EXACT(Hyrje, gjatësi_VALUE, ".cancel")) {
             편집중 = false; SMS_Terminali.Shkrimi("취소했습니다. 원래 파일은 그대로입니다\n");
-        } else if (teknologjia_e_informacionit_EXACT(입력, gjatësi_VALUE, ".save")) {
+        } else if (teknologjia_e_informacionit_EXACT(Hyrje, gjatësi_VALUE, ".save")) {
             편집중 = false;
             if (tejkalim_VALUE) { SMS_Terminali.Shkrimi("입력이 너무 깁니다. 원래 파일은 그대로입니다\n"); return; }
             int 수 = 0;
@@ -95,19 +95,19 @@ public final class Memorie_sistemi_i_skedarëve {
             SMS_Terminali.수쓰기(llogaritje); SMS_Terminali.문자(10);
         } else if (linjë_tejkalim || gjatësi_VALUE + 1 > 최대크기 - redaktim_ndryshoj_përmasat) tejkalim_VALUE = true;
         else {
-            for (int 수 = 0; 수 < gjatësi_VALUE; 수++) redaktim_VALUE[redaktim_ndryshoj_përmasat++] = 입력[수];
+            for (int 수 = 0; 수 < gjatësi_VALUE; 수++) redaktim_VALUE[redaktim_ndryshoj_përmasat++] = Hyrje[수];
             redaktim_VALUE[redaktim_ndryshoj_përmasat++] = 10;
         }
     }
 
-    static void 예제(String Kartelë, String Përmbajtje_VALUE) {
+    static void ibret(String Kartelë, String Përmbajtje_VALUE) {
         for (int 수 = 0; 수 < 64; 수++) Emër[수] = 수 < Kartelë.length() ? Kartelë.charAt(수) : 0;
         for (int 수 = 0; 수 < Përmbajtje_VALUE.length(); 수++) redaktim_VALUE[수] = Përmbajtje_VALUE.charAt(수);
         Store_VALUE(Emër, Kartelë.length(), redaktim_VALUE, Përmbajtje_VALUE.length());
     }
 
     static void Përgatit() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        ibret("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int grup_VALUE = pajisje_VALUE.자바파일묶음(), Madhësi = pajisje_VALUE.자바파일묶음크기();
         if (Madhësi < 8 || 실행관리.수(grup_VALUE) != 0x464a4b4a) { SMS_Terminali.Shkrimi("올바르지 않은 Java Kartelë grup_VALUE\n"); return; }
         int njësi_COUNT = 실행관리.수(grup_VALUE + 4);

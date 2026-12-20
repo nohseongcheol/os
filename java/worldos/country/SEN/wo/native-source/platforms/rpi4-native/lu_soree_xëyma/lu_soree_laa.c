@@ -27,8 +27,8 @@ static uint32_t 읽기32(const unsigned char *자료위치){return(uint32_t)자�
 static void biir_16(unsigned char *자료위치,unsigned xëyma){자료위치[0]=xëyma>>8;자료위치[1]=xëyma;}
 static void biir_32(unsigned char *자료위치,uint32_t xëyma){자료위치[0]=xëyma>>24;자료위치[1]=xëyma>>16;자료위치[2]=xëyma>>8;자료위치[3]=xëyma;}
 static void Tej(void){if(Nàttangoo_xëyma>=0)Tej_mbaal(Nàttangoo_xëyma);Nàttangoo_xëyma=-1;pàcc_xëyma=0;입력수=출력수=보낸수=0;타일수=타일자리=0;닫을예정=0;원격글쇠초기화();다시받을때=보드밀리초()+500;}
-static void 내보내기(const void *mbir,unsigned 수){memcpy(출력,mbir,수);출력수=수;보낸수=0;}
-static void 소비(unsigned 수){입력수-=수;memmove(입력,입력+수,입력수);}
+static void 내보내기(const void *mbir,unsigned lim){memcpy(출력,mbir,lim);출력수=lim;보낸수=0;}
+static void 소비(unsigned lim){입력수-=lim;memmove(입력,입력+lim,입력수);}
 int Saytu_doxinu_ordinateur_lu_soree_laa(unsigned jëf){
     if(jëf==0){Tej();if(듣는곳>=0)Tej_mbaal(듣는곳);듣는곳=-1;return 0;}
     if(jëf!=1)return 듣는곳>=0;
@@ -65,8 +65,8 @@ static void Yónnee_kër(void){
     biir_16(출력,가로);biir_16(출력+2,세로);biir_16(출력+4,끝가로-가로);biir_16(출력+6,끝세로-세로);biir_32(출력+8,0);
     출력수=12;보낸수=0;
     for(unsigned 세로좌표=세로;세로좌표<끝세로;세로좌표++)for(unsigned rëddu_iks_yi=가로;rëddu_iks_yi<끝가로;rëddu_iks_yi++){
-        uint32_t 색=보드화면읽기(rëddu_iks_yi,세로좌표),xëyma=(((색>>16)&255)*빨강최대/255)<<빨강이동|
-            (((색>>8)&255)*초록최대/255)<<초록이동|((색&255)*파랑최대/255)<<파랑이동;
+        uint32_t melo=보드화면읽기(rëddu_iks_yi,세로좌표),xëyma=(((melo>>16)&255)*빨강최대/255)<<빨강이동|
+            (((melo>>8)&255)*초록최대/255)<<초록이동|((melo&255)*파랑최대/255)<<파랑이동;
         for(unsigned 순번=0;순번<piksel_tolluwaay;순번++)출력[출력수++]=xëyma>>(8*(큰끝?piksel_tolluwaay-1-순번:순번));
     }
 }
@@ -76,7 +76,7 @@ void 원격화면살피기(void){
         접속시각=보드밀리초();pàcc_xëyma=1;내보내기("RFB 003.008\n",12);memset(지난요약,0,sizeof(지난요약));
         piksel_tolluwaay=4;큰끝=0;빨강최대=초록최대=파랑최대=255;빨강이동=16;초록이동=8;파랑이동=0;}
     if(pàcc_xëyma<5&&보드밀리초()-접속시각>15000){Tej();return;}
-    if(출력수){int 수=통신쓰기(Nàttangoo_xëyma,출력+보낸수,출력수-보낸수);if(수>0){보낸수+=수;if(보낸수==출력수)출력수=보낸수=0;}else if(수!=-11){Tej();return;}}
+    if(출력수){int lim=통신쓰기(Nàttangoo_xëyma,출력+보낸수,출력수-보낸수);if(lim>0){보낸수+=lim;if(보낸수==출력수)출력수=보낸수=0;}else if(lim!=-11){Tej();return;}}
     if(!출력수&&닫을예정){Tej();return;}
     if(!출력수&&타일자리<타일수)Yónnee_kër();
     if(입력수==sizeof(입력)){Tej();return;}
@@ -100,13 +100,13 @@ void 원격화면살피기(void){
     if(pàcc_xëyma!=5||!입력수)return;
     unsigned xeet_ngiir=입력[0],필요=xeet_ngiir==0?20:xeet_ngiir==2?4:xeet_ngiir==3?10:xeet_ngiir==4?8:xeet_ngiir==5?6:xeet_ngiir==6?8:0;
     if(!필요){Tej();return;}if(입력수<필요)return;
-    if(xeet_ngiir==2){unsigned 수=읽기16(입력+2);if(수>128){Tej();return;}필요+=수*4;}
-    if(xeet_ngiir==6){unsigned 수=읽기32(입력+4);if(수>4096){Tej();return;}필요+=수;}
+    if(xeet_ngiir==2){unsigned lim=읽기16(입력+2);if(lim>128){Tej();return;}필요+=lim*4;}
+    if(xeet_ngiir==6){unsigned lim=읽기32(입력+4);if(lim>4096){Tej();return;}필요+=lim;}
     if(입력수<필요)return;
-    if(xeet_ngiir==0){unsigned bit_xëyma=입력[4],빨=읽기16(입력+8),초=읽기16(입력+10),파=읽기16(입력+12),빨이=입력[14],초이=입력[15],파이=입력[16];
-        if((bit_xëyma!=16&&bit_xëyma!=32)||!입력[7]||입력[6]>1||!빨||!초||!파||빨>255||초>255||파>255||빨이>24||초이>24||파이>24||
-           ((uint64_t)빨<<빨이)>((1ull<<bit_xëyma)-1)||((uint64_t)초<<초이)>((1ull<<bit_xëyma)-1)||((uint64_t)파<<파이)>((1ull<<bit_xëyma)-1)){Tej();return;}
-        piksel_tolluwaay=bit_xëyma/8;큰끝=입력[6];빨강최대=빨;초록최대=초;파랑최대=파;빨강이동=빨이;초록이동=초이;파랑이동=파이;memset(지난요약,0,sizeof(지난요약));
+    if(xeet_ngiir==0){unsigned bit_xëyma=입력[4],빨=읽기16(입력+8),saa=읽기16(입력+10),파=읽기16(입력+12),빨이=입력[14],초이=입력[15],파이=입력[16];
+        if((bit_xëyma!=16&&bit_xëyma!=32)||!입력[7]||입력[6]>1||!빨||!saa||!파||빨>255||saa>255||파>255||빨이>24||초이>24||파이>24||
+           ((uint64_t)빨<<빨이)>((1ull<<bit_xëyma)-1)||((uint64_t)saa<<초이)>((1ull<<bit_xëyma)-1)||((uint64_t)파<<파이)>((1ull<<bit_xëyma)-1)){Tej();return;}
+        piksel_tolluwaay=bit_xëyma/8;큰끝=입력[6];빨강최대=빨;초록최대=saa;파랑최대=파;빨강이동=빨이;초록이동=초이;파랑이동=파이;memset(지난요약,0,sizeof(지난요약));
     }else if(xeet_ngiir==3)화면요청(입력);
     else if(xeet_ngiir==4)원격글쇠(읽기32(입력+4),입력[1]!=0);
     else if(xeet_ngiir==5){unsigned rëddu_iks_yi=읽기16(입력+2),세로좌표=읽기16(입력+4);if(rëddu_iks_yi>=너비)rëddu_iks_yi=너비-1;if(세로좌표>=높이)세로좌표=높이-1;

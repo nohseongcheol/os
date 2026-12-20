@@ -24,6 +24,6 @@ void *memset(void *منزل_مقصود_قدر, int قدر, size_t 바이트수) 
 int putchar(int 문자) { unsigned char قدر = 문자; return write(1, &قدر, 1) == 1 ? قدر : EOF; }
 int puts(const char *سٹرنگ_قدر) {
     size_t لمبائی_قدر = strlen(سٹرنگ_قدر), 위치 = 0;
-    while (위치 < لمبائی_قدر) { ssize_t 결과 = write(1, سٹرنگ_قدر + 위치, لمبائی_قدر - 위치); if (결과 <= 0) return EOF; 위치 += 결과; }
+    while (위치 < لمبائی_قدر) { ssize_t نَتِیجَہ = write(1, سٹرنگ_قدر + 위치, لمبائی_قدر - 위치); if (نَتِیجَہ <= 0) return EOF; 위치 += نَتِیجَہ; }
     return putchar('\n') == EOF ? EOF : 0;
 }

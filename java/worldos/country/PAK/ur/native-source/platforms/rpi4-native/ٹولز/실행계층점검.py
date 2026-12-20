@@ -93,9 +93,9 @@ public class 수신점검 {
                     if time.monotonic() > 끝 or عمل_قدر.poll() is not None:
                         raise AssertionError('Missing ' + repr(دکھانا_قدر) + '\n' + لاگ_صف[처음:].decode('utf-8', 'replace'))
                     for کلید_قدر, _ in انتخاب_کریں_شے.select(.05):
-                        조각 = کلید_قدر.fileobj.read(65536)
-                        if 조각:
-                            لاگ_صف.extend(조각)
+                        پارچہ = کلید_قدر.fileobj.read(65536)
+                        if پارچہ:
+                            لاگ_صف.extend(پارچہ)
                 return لاگ_صف[처음:].decode('utf-8', 'replace').replace('\r\n', '\n')
             def بھیجیں(کوائف):
                 عمل_قدر.stdin.write(کوائف)
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(لاگ_صف)
                 بھیجیں('java کھڑکیمثال\n'.encode())
-                받기('GUI 예제 تیار_کریں: کھڑکیمثال\r\n'.encode(), 처음)
+                받기('GUI ندرشن تیار_کریں: کھڑکیمثال\r\n'.encode(), 처음)
                 처음 = len(لاگ_صف)
                 بھیجیں(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

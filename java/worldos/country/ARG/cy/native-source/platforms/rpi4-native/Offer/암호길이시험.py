@@ -28,8 +28,8 @@ def Gweithredu_2():
             def ysgrifennu_Gosodiadau(data):
                 Gosodiadau_ffeil.write_text(json.dumps(data, ensure_ascii=False) + '\n')
                 Gosodiadau_ffeil.chmod(0o600)
-            def dilysu_Gosodiadau(cragen, 화면):
-                ysgrifennu_Gosodiadau({'user': 'user', 'ssh_password': cragen, 'vnc_password': 화면})
+            def dilysu_Gosodiadau(cragen, Sgrin):
+                ysgrifennu_Gosodiadau({'user': 'user', 'ssh_password': cragen, 'vnc_password': Sgrin})
                 원본 = Gosodiadau_ffeil.read_bytes()
                 Paratoi(시험터)
                 assert Gosodiadau_ffeil.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def Gweithredu_2():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (Gosodiadau_llwybr / 'Proffil.h').stat().st_mode & 0o777 == 0o600
-            for cragen, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for cragen, Sgrin in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                dilysu_Gosodiadau(cragen, 화면)
+                dilysu_Gosodiadau(cragen, Sgrin)
             adrodd_VALUE['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for newid_VALUE, cofnod_VALUE in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,9 +61,9 @@ def Gweithredu_2():
             def Gweithredu_gorchymyn(인수, LOG_rhes):
                 subprocess.run(list(map(str, 인수)), cwd=str(prosiect_gwraidd), stdout=LOG_rhes,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for Enw, cragen, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for Enw, cragen, Sgrin in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + Enw, flush=True)
-                dilysu_Gosodiadau(cragen, 화면)
+                dilysu_Gosodiadau(cragen, Sgrin)
                 mesur = Allbwn / Enw
                 mesur.mkdir(exist_ok=True)
                 with (mesur / 'build.log').open('wb') as LOG_rhes:

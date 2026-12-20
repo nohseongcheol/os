@@ -5,73 +5,73 @@ ARGS ?=
 all: build
 .PHONY: remote test-remote test-passwords 원격접속
 remote: build
-	$(PYTHON) 도구/실행.py --remote --resolution $(RESOLUTION) $(ARGS)
+	$(PYTHON) علبة_العده/실행.py --remote --resolution $(RESOLUTION) $(ARGS)
 원격접속: remote
 test-remote: build
-	$(PYTHON) 도구/원격접속시험.py
+	$(PYTHON) علبة_العده/원격접속시험.py
 test-passwords: build
-	$(PYTHON) 도구/암호길이시험.py
+	$(PYTHON) علبة_العده/암호길이시험.py
 .PHONY: test-genet
 test-genet:
 	mkdir -p build
 	clang -std=c11 -Wall -Wextra -Werror -idirafter 통신망 -I vendor/lwip/src/include 시험/유선망시험.c -o build/genet-mock-test
 	build/genet-mock-test
 build:
-	$(PYTHON) 도구/빌드.py
+	$(PYTHON) علبة_العده/빌드.py
 .PHONY: cosl-check cosl-dist test-relink
 cosl-check:
-	$(PYTHON) 도구/COSL배포.py check
+	$(PYTHON) علبة_العده/COSL배포.py check
 cosl-dist: build
-	$(PYTHON) 도구/영상만들기.py --resolution $(RESOLUTION)
+	$(PYTHON) علبة_العده/영상만들기.py --resolution $(RESOLUTION)
 test-relink:
-	$(PYTHON) 도구/COSL배포.py bundle
-	$(PYTHON) 도구/재연결시험.py
+	$(PYTHON) علبة_العده/COSL배포.py bundle
+	$(PYTHON) علبة_العده/재연결시험.py
 desktop: build
-	$(PYTHON) 도구/실행.py --desktop --resolution $(RESOLUTION) $(ARGS)
+	$(PYTHON) علبة_العده/실행.py --desktop --resolution $(RESOLUTION) $(ARGS)
 test-shell: build
-	$(PYTHON) 도구/셸시험.py
+	$(PYTHON) علبة_العده/셸시험.py
 test-windows: build
-	$(PYTHON) 도구/창시험.py
+	$(PYTHON) علبة_العده/창시험.py
 test-swing: build
-	$(PYTHON) 도구/화면요소시험.py
+	$(PYTHON) علبة_العده/화면요소시험.py
 test-stream: build
-	$(PYTHON) 도구/흐름시험.py
+	$(PYTHON) علبة_العده/흐름시험.py
 test-ftp: build
-	$(PYTHON) 도구/파일전송시험.py
+	$(PYTHON) علبة_العده/파일전송시험.py
 test-elf: build
-	$(PYTHON) 도구/실행파일시험.py
+	$(PYTHON) علبة_العده/실행파일시험.py
 test-examples: build
-	$(PYTHON) 도구/예제시험.py
+	$(PYTHON) علبة_العده/예제시험.py
 network: build
-	$(PYTHON) 도구/실행.py --network --resolution $(RESOLUTION) $(ARGS)
+	$(PYTHON) علبة_العده/실행.py --network --resolution $(RESOLUTION) $(ARGS)
 test-coding: build
-	$(PYTHON) 도구/코딩시험.py
+	$(PYTHON) علبة_العده/코딩시험.py
 test-desktop: build
-	$(PYTHON) 도구/바탕화면시험.py
+	$(PYTHON) علبة_العده/바탕화면시험.py
 run: build
-	$(PYTHON) 도구/실행.py --resolution $(RESOLUTION) $(ARGS)
+	$(PYTHON) علبة_العده/실행.py --resolution $(RESOLUTION) $(ARGS)
 test-compiler:
 	$(PYTHON) ../../compiler/test_arm64.py
 test-jvm: build
-	$(PYTHON) 도구/자바가상기계시험.py
+	$(PYTHON) علبة_العده/자바가상기계시험.py
 test: build test-compiler
-	$(PYTHON) 도구/한글입력시험.py
-	$(PYTHON) 도구/셸시험.py
-	$(PYTHON) 도구/바탕화면시험.py
-	$(PYTHON) 도구/창시험.py
-	$(PYTHON) 도구/화면요소시험.py
-	$(PYTHON) 도구/흐름시험.py
-	$(PYTHON) 도구/코딩시험.py
-	$(PYTHON) 도구/자바가상기계시험.py
-	$(PYTHON) 도구/부팅시험.py
-	$(PYTHON) 도구/꾸러미시험.py
-	$(PYTHON) 도구/해상도시험.py
-	$(PYTHON) 도구/창크기시험.py
+	$(PYTHON) علبة_العده/한글입력시험.py
+	$(PYTHON) علبة_العده/셸시험.py
+	$(PYTHON) علبة_العده/바탕화면시험.py
+	$(PYTHON) علبة_العده/창시험.py
+	$(PYTHON) علبة_العده/화면요소시험.py
+	$(PYTHON) علبة_العده/흐름시험.py
+	$(PYTHON) علبة_العده/코딩시험.py
+	$(PYTHON) علبة_العده/자바가상기계시험.py
+	$(PYTHON) علبة_العده/부팅시험.py
+	$(PYTHON) علبة_العده/꾸러미시험.py
+	$(PYTHON) علبة_العده/해상도시험.py
+	$(PYTHON) علبة_العده/창크기시험.py
 image: build
-	$(PYTHON) 도구/영상만들기.py --resolution $(RESOLUTION)
-	$(PYTHON) 도구/개발꾸러미내보내기.py
+	$(PYTHON) علبة_العده/영상만들기.py --resolution $(RESOLUTION)
+	$(PYTHON) علبة_العده/개발꾸러미내보내기.py
 sdk: build
-	$(PYTHON) 도구/개발꾸러미내보내기.py
+	$(PYTHON) علبة_العده/개발꾸러미내보내기.py
 
 .PHONY: 모두 빌드 실행 시험 통신 바탕화면 영상 개발꾸러미
 모두: all
@@ -85,37 +85,37 @@ sdk: build
 
 .PHONY: test-boot test-remmina test-naming
 test-boot: build
-	$(PYTHON) 도구/부팅시험.py
+	$(PYTHON) علبة_العده/부팅시험.py
 test-remmina: build
-	$(PYTHON) 도구/원격한글시험.py
+	$(PYTHON) علبة_العده/원격한글시험.py
 test-naming:
-	$(PYTHON) 도구/명명검사.py --시언어
-	$(PYTHON) 도구/직접호출검사.py
-	$(PYTHON) 도구/원문검토.py
+	$(PYTHON) علبة_العده/명명검사.py --시언어
+	$(PYTHON) علبة_العده/직접호출검사.py
+	$(PYTHON) علبة_العده/원문검토.py
 
 .PHONY: test-pip
 test-pip: build
-	$(PYTHON) 도구/꾸러미시험.py
+	$(PYTHON) علبة_العده/꾸러미시험.py
 
 .PHONY: test-resolution
 test-resolution: build
-	$(PYTHON) 도구/해상도시험.py
+	$(PYTHON) علبة_العده/해상도시험.py
 
 .PHONY: test-resize
 test-resize: build
-	$(PYTHON) 도구/창크기시험.py
+	$(PYTHON) علبة_العده/창크기시험.py
 
 .PHONY: test-redraw
 test-redraw: build
-	$(PYTHON) 도구/화면갱신시험.py
+	$(PYTHON) علبة_العده/화면갱신시험.py
 
 .PHONY: test-system
 test-system: build
-	$(PYTHON) 도구/체계도구시험.py
+	$(PYTHON) علبة_العده/체계도구시험.py
 
 .PHONY: test-layers
 test-layers: build
-	$(PYTHON) 도구/실행계층점검.py
+	$(PYTHON) علبة_العده/실행계층점검.py
 
 .PHONY: clean
 clean:

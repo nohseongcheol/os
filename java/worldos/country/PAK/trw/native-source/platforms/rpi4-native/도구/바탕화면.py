@@ -17,10 +17,10 @@ from 실행 import 명령
 from local_input import create
 
 
-def 정확한값(소켓, 크기):
+def 정확한값(소켓, سیز):
     자료 = bytearray()
-    while len(자료) < 크기:
-        조각 = 소켓.recv(크기 - len(자료))
+    while len(자료) < سیز:
+        조각 = 소켓.recv(سیز - len(자료))
         if not 조각: raise EOFError()
         자료.extend(조각)
     return bytes(자료)
@@ -191,10 +191,10 @@ class 바탕화면연결:
                     else: 자신.보내기(bytes([30,1,단추들,가로좌표&255,가로좌표>>8,세로좌표&255,세로좌표>>8]))
                     continue
                 if 분류==6:
-                    본문=정확한값(접속자,7); 길이=struct.unpack('>i',본문[3:])[0]
-                    if abs(길이)>65536: raise ValueError('clipboard too large')
-                    글=정확한값(접속자,abs(길이))
-                    if 길이>=0:
+                    본문=정확한값(접속자,7); ڙیگا_چا=struct.unpack('>i',본문[3:])[0]
+                    if abs(ڙیگا_چا)>65536: raise ValueError('clipboard too large')
+                    글=정확한값(접속자,abs(ڙیگا_چا))
+                    if ڙیگا_چا>=0:
                         try: 글쇠판항목.붙임판=글.decode('utf-8').encode('utf-8')
                         except UnicodeDecodeError: 글쇠판항목.붙임판=글.decode('latin-1').encode('utf-8')
                         글쇠판항목.붙임판=글쇠판항목.붙임판[:65536].decode('utf-8','ignore').encode('utf-8')

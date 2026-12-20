@@ -4,9 +4,9 @@ public final class 체계도구 {
     static int 주소값;
     static boolean 같음(int 번호, String 말) { return 명령해석기.같음(번호, 말); }
     static int 개수() { return 명령해석기.토큰수; }
-    static void 실패(String 안내) { 명령해석기.결과=2; 단말.쓰기(안내); 단말.문자(10); }
+    static void vipatti(String 안내) { 명령해석기.결과=2; 단말.쓰기(안내); 단말.문자(10); }
     static void 오류(int 값) { 명령해석기.오류(값); }
-    static void 수항목(String 이름, int 값) { 단말.쓰기(이름); 단말.수(값); 단말.문자(10); }
+    static void 수항목(String nāma, int 값) { 단말.쓰기(nāma); 단말.수(값); 단말.문자(10); }
     static int 숫자(int 번호, int 한도) {
         if (번호>=개수() || 명령해석기.길이[번호]==0) return -1;
         int 값=0;
@@ -42,10 +42,10 @@ public final class 체계도구 {
         수항목("  dropped ",보드.망상태(8,0));
     }
     static void 주소설정(int 시작) {
-        if (개수()!=시작+3 || !주소읽기(시작)) { 실패("사용법: ipconfig set 주소 주소가림 관문"); return; }
+        if (개수()!=시작+3 || !주소읽기(시작)) { vipatti("사용법: ipconfig set 주소 주소가림 관문"); return; }
         int 주소=주소값;
-        if(!주소읽기(시작+1)){실패("Invalid IPv4 netmask");return;} int 가림=주소값;
-        if(!주소읽기(시작+2)){실패("Invalid IPv4 gateway");return;}
+        if(!주소읽기(시작+1)){vipatti("Invalid IPv4 netmask");return;} int 가림=주소값;
+        if(!주소읽기(시작+2)){vipatti("Invalid IPv4 gateway");return;}
         int 결과=보드.망설정(0,주소,가림,주소값);
         if(결과<0) { 오류(결과); if(결과==-16)단말.쓰기("Close sockets and stop ftpd before changing address.\n"); }
         else { 단말.쓰기("IPv4 configuration applied (until reboot)\n"); 망보기(); }
@@ -56,7 +56,7 @@ public final class 체계도구 {
         if (같음(1,"set")) { 주소설정(2);return; }
         if (개수()==2 && (같음(1,"up") || 같음(1,"down"))) { 보드.망설정(같음(1,"up")?1:2,0,0,0);망보기();return; }
         if (아이피 && 개수()==6 && 같음(1,"link") && 같음(2,"set") && 같음(3,"dev") && (같음(4,"sl0")||같음(4,"en0")) && (같음(5,"up") || 같음(5,"down"))) { 보드.망설정(같음(5,"up")?1:2,0,0,0);망보기();return; }
-        실패("사용법: ip [addr show|route show|set 주소 주소가림 관문|link set dev sl0 up|down]");
+        vipatti("사용법: ip [addr show|route show|set 주소 주소가림 관문|link set dev sl0 up|down]");
     }
     static void 경로보기() {
         단말.쓰기("Destination Netmask Gateway Interface\n");
@@ -85,11 +85,11 @@ public final class 체계도구 {
     static void 응답시험() {
         int 횟수=4, 제한=1000, 대상=-1;
         for(int 자리=1;자리<개수();자리++) {
-            if(같음(자리,"-c")){횟수=숫자(++자리,100);if(횟수<1){실패("ping: -c 1..100");return;}}
-            else if(같음(자리,"-W")){제한=숫자(++자리,10);if(제한<1){실패("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(대상<0)대상=자리;else{실패("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            if(같음(자리,"-c")){횟수=숫자(++자리,100);if(횟수<1){vipatti("ping: -c 1..100");return;}}
+            else if(같음(자리,"-W")){제한=숫자(++자리,10);if(제한<1){vipatti("ping: -W 1..10 seconds");return;}제한*=1000;}
+            else if(대상<0)대상=자리;else{vipatti("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
         }
-        if(대상<0 || !주소읽기(대상)){실패("ping: an IPv4 address is required (DNS is not configured)");return;}
+        if(대상<0 || !주소읽기(대상)){vipatti("ping: an IPv4 address is required (DNS is not configured)");return;}
         int 주소=주소값, 보낸수=0, 받은수=0, 누적=0, 최솟값=100000, 최댓값=0;
         단말.쓰기("PING ");주소쓰기(주소);단말.쓰기(" 32 ICMP bytes\n");
         boolean 계속=true;
@@ -100,8 +100,8 @@ public final class 체계도구 {
             while(보드.응답읽기(0)==-11 && 보드.밀리초()-시작<제한)if(!기다림(1)){계속=false;break;}
             if(!계속)break;
             if(보드.응답읽기(0)==0){
-                int 시간=보드.응답읽기(1);받은수++;누적+=시간;if(시간<최솟값)최솟값=시간;if(시간>최댓값)최댓값=시간;
-                단말.쓰기("32 bytes from ");주소쓰기(주소);단말.쓰기(" seq=");단말.수(순서);단말.쓰기(" ttl=");단말.수(보드.응답읽기(2));단말.쓰기(" time=");단말.수(시간);단말.쓰기(" ms\n");
+                int kāla=보드.응답읽기(1);받은수++;누적+=kāla;if(kāla<최솟값)최솟값=kāla;if(kāla>최댓값)최댓값=kāla;
+                단말.쓰기("32 bytes from ");주소쓰기(주소);단말.쓰기(" seq=");단말.수(순서);단말.쓰기(" ttl=");단말.수(보드.응답읽기(2));단말.쓰기(" time=");단말.수(kāla);단말.쓰기(" ms\n");
             }else{단말.쓰기("Request timeout seq=");단말.수(순서);단말.문자(10);}
             if(순서<횟수)계속=기다림(200);
         }
@@ -139,7 +139,7 @@ public final class 체계도구 {
     }
     static void 현황보기() {
         int 횟수=셸입출력.대화가능()!=0?0:1;
-        if(개수()>1){if(개수()!=3 || !같음(1,"-n") || (횟수=숫자(2,1000))<1){실패("사용법: top [-n 1..1000]; q/Ctrl+C로 끝내기");return;}}
+        if(개수()>1){if(개수()!=3 || !같음(1,"-n") || (횟수=숫자(2,1000))<1){vipatti("사용법: top [-n 1..1000]; q/Ctrl+C로 끝내기");return;}}
         for(int 차례=0;횟수==0 || 차례<횟수;차례++){
             if(셸입출력.대화가능()!=0 && 횟수==0)단말.쓰기("\u001b[2J\u001b[H");
             가동보기();기억보기();작업보기();
@@ -167,7 +167,7 @@ public final class 체계도구 {
         if(명령==0 || 명령==1)망명령(명령==1);
         else if(명령==2)응답시험();
         else if(명령==6)현황보기();
-        else if(개수()!=1){실패("This command takes no arguments; help system");}
+        else if(개수()!=1){vipatti("This command takes no arguments; help system");}
         else if(명령==3)경로보기();else if(명령==4)통신보기();else if(명령==5)작업보기();else if(명령==7)기억보기();else if(명령==8)저장보기();else if(명령==9)가동보기();
         else if(명령==10)보드.전원끄기();
         return true;

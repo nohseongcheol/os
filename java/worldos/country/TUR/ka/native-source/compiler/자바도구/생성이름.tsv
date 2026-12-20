@@ -4,7 +4,7 @@ heap_used	동적기억사용량
 new_array	გამოყოფა_მასივი
 checked	შემოწმება_მასივი_ინდექსი
 length	길이얻기
-divide	나누기
+divide	გაყოფა
 remainder	나머지여부
 arithmetic_shift	부호유지옮기기
 count	개수

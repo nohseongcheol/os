@@ -22,10 +22,10 @@ def Create_extern(projezéieren_Racinn, 번역기, Archiv_Tool, Astellungen, aus
     인수 = Astellungen + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', projezéieren_Racinn / 'extern_VALUE', '-I', 출력, '-I', sécher_Shell,
                     '-I', Passwuert_VALUE / 'inc', '-I', Passwuert_VALUE / 'src', '-isystem', '/usr/include/newlib']
-    def 묶기(Numm, Wee_Lëscht, 접두):
+    def 묶기(Numm, Wee_Lëscht, Prefix):
         목적들 = []
         for Wee in Wee_Lëscht:
-            Zil_VALUE = 출력 / (접두 + Wee.stem + '.o')
+            Zil_VALUE = 출력 / (Prefix + Wee.stem + '.o')
             ausféieren_Befeel([번역기] + 인수 + ['-c', Wee, '-o', Zil_VALUE])
             목적들.append(Zil_VALUE)
         with tempfile.TemporaryDirectory(dir=str(출력)) as 임시:

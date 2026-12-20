@@ -21,7 +21,7 @@ public final class mowbajl_VALUE {
     public static native void Ħejji_utent_programm();
     public static native void utent_neħħa_TOC();
     public static native int serje_utent_programm(int entrata_ADDRESS, int 스택주소);
-    public static native int 밀리초();
+    public static native int millisekonda();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

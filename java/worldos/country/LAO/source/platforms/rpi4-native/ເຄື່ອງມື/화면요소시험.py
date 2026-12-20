@@ -7,7 +7,7 @@ from ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ import ໂຄງ_ການ_�
 def ແລ່ນ():
     ປາຍທາງ_ຄ່າ_ຈັດຕໍາແຫນ່ງ=ໂຄງ_ການ_ເລກຮາກ/'build/verification/swing';ປາຍທາງ_ຄ່າ_ຈັດຕໍາແຫນ່ງ.mkdir(parents=True,exist_ok=True)
     ປະເພດສິ່ງຂອງ_ທາງໂຄຈອນ=ໂຄງ_ການ_ເລກຮາກ/'build/verification/new-java';ປະເພດສິ່ງຂອງ_ທາງໂຄຈອນ.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(ໂຄງ_ການ_ເລກຮາກ/'dist/jkoros-native-korean.jar'),'-d',str(ປະເພດສິ່ງຂອງ_ທາງໂຄຈອນ),str(ໂຄງ_ການ_ເລກຮາກ/'시험/자바/스윙시험.java'),str(ໂຄງ_ການ_ເລກຮາກ/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(ໂຄງ_ການ_ເລກຮາກ/'dist/jkoros-native-korean.jar'),'-d',str(ປະເພດສິ່ງຂອງ_ທາງໂຄຈອນ),str(ໂຄງ_ການ_ເລກຮາກ/'시험/ພາສາຈາວາ/스윙시험.java'),str(ໂຄງ_ການ_ເລກຮາກ/'시험/ພາສາຈາວາ/한글창시험.java')])
     ໃຊ້ໄດ້_ລາຍງານ={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((ໂຄງ_ການ_ເລກຮາກ/'build/kernel8.img').read_bytes()).hexdigest()};ບັນທຶກ_ແຖວ=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

@@ -57,3 +57,6 @@ int main(void){
     printf("PASS: 80 moves, 40 resizes, 4 overlapping windows; %.3f ms/move; %llu framebuffer writes/move\n",tempsMouvement*1000/80,(unsigned long long)(journalDéplacer/80));
     return 0;
 }
+
+extern __typeof__(arrêtFatalNoyau) kernel_panic __attribute__((alias("arrêtFatalNoyau")));
+extern __typeof__(tamponImageCarteMatérielle) board_framebuffer __attribute__((alias("tamponImageCarteMatérielle")));

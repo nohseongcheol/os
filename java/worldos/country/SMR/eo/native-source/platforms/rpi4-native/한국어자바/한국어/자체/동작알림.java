@@ -5,5 +5,5 @@ public final class 동작알림 {
     private 동작알림() {}
     public native String 명령글();
     public native 화면구성요소 일어난곳();
-    public native int 번호();
+    public native int indekso();
 }

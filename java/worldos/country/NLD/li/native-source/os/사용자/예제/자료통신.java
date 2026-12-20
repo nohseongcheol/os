@@ -2,30 +2,30 @@
 public final class 자료통신 {
     static int 숫자(String Teks) {
         if (Teks == null || Teks.length() == 0) return -1;
-        int 결과 = 0;
+        int autkoms = 0;
         for (int 번호 = 0; 번호 < Teks.length(); 번호++) {
-            int 값 = Teks.charAt(번호) - '0';
-            if (값 < 0 || 값 > 9 || 결과 > 6553) return -1;
-            결과 = 결과 * 10 + 값;
-            if (결과 > 65535) return -1;
+            int Waerd = Teks.charAt(번호) - '0';
+            if (Waerd < 0 || Waerd > 9 || autkoms > 6553) return -1;
+            autkoms = autkoms * 10 + Waerd;
+            if (autkoms > 65535) return -1;
         }
-        return 결과;
+        return autkoms;
     }
     static int 주소(String Teks) {
         if (Teks == null) return 0;
-        int 값 = 0, 결과 = 0, 부분 = 0, 자릿수 = 0;
+        int Waerd = 0, autkoms = 0, 부분 = 0, 자릿수 = 0;
         for (int 번호 = 0; 번호 <= Teks.length(); 번호++) {
             int 문자 = 번호 == Teks.length() ? '.' : Teks.charAt(번호);
             if (문자 == '.') {
                 if (자릿수 == 0 || 부분 == 4) return 0;
-                결과 = (결과 << 8) | 값; 부분++; 값 = 0; 자릿수 = 0;
+                autkoms = (autkoms << 8) | Waerd; 부분++; Waerd = 0; 자릿수 = 0;
             } else {
                 if (문자 < '0' || 문자 > '9') return 0;
-                값 = 값 * 10 + 문자 - '0';
-                if (++자릿수 > 3 || 값 > 255) return 0;
+                Waerd = Waerd * 10 + 문자 - '0';
+                if (++자릿수 > 3 || Waerd > 255) return 0;
             }
         }
-        return 부분 == 4 ? 결과 : 0;
+        return 부분 == 4 ? autkoms : 0;
     }
     public static int Oetveure() {
         if (사용자.인수개수() != 3) { 사용자.Sjrieve("Usage: run udp IP PORT TEXT\n"); return 2; }

@@ -5,7 +5,7 @@ kernel	원격명령끝	(I)V	보드원격명령끝
 kernel	원격대기	(I)V	보드원격대기
 kernel	직렬쓰기	(I)V	board_putc
 kernel	직렬읽기	()I	board_getc
-kernel	밀리초	()I	board_millis
+kernel	n_tmilisint	()I	board_millis
 kernel	화면준비	()I	board_framebuffer
 kernel	화면너비	()I	보드화면너비
 kernel	화면높이	()I	보드화면높이
@@ -13,9 +13,9 @@ kernel	화면점	(III)V	board_pixel
 kernel	양보	()V	board_yield
 kernel	작업만들기	(I)I	board_task_create
 kernel	작업상태	(I)I	board_task_state
-kernel	중지	(I)V	board_stop
+kernel	Bedd	(I)V	board_stop
 kernel	시피유권한	()I	board_el
-kernel	터미널	(I)I	board_terminal
+kernel	Tadiwent	(I)I	board_terminal
 kernel	사용자제어	(I)I	board_user_control
 kernel	입출력전환	(I)V	board_streams
 kernel	파일전송서비스	(I)I	board_ftp
@@ -43,7 +43,7 @@ user	파일쓰기	([I[II)I	tool_write
 user	쓰기	(Ljava/lang/String;)I	tool_print
 user	문자쓰기	(I)I	tool_character
 user	인수개수	()I	tool_argc
-user	인수	(I)Ljava/lang/String;	tool_argument
+user	Ifukal	(I)Ljava/lang/String;	tool_argument
 user	도구번호	()I	tool_kind
 user	화면연결	(IIIIII)I	tool_gui
 user	화면글	(I[II)I	tool_gui_text
@@ -54,6 +54,6 @@ user	통신보내기	(II[II)I	tool_udp_send
 user	통신보내기	(III[II)I	tool_udp_send_address
 user	통신받기	(I[II)I	tool_udp_recv
 user	통신창구	(I)I	tool_udp_port
-user	밀리초	()I	tool_millis
+user	n_tmilisint	()I	tool_millis
 user	그림대기	()I	tool_graphics_wait
 user	사각형	(IIIII)I	tool_rectangle

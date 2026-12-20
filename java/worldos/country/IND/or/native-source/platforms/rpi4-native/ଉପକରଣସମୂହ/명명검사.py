@@ -14,7 +14,7 @@ import subprocess
 def ଚଳାନ୍ତୁ():
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('--시언어', action='store_true')
-    인수 = 해석기.parse_args()
+    ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ = 해석기.parse_args()
     실패들 = []
     କର୍ମ_ମୂଲ୍ୟ = {'_', '__init__', '__enter__', '__exit__', 'setUp', 'handle'}
     파일수 = 0
@@ -22,7 +22,7 @@ def ଚଳାନ୍ତୁ():
     가변매개함수 = set()
     나무들 = {}
     공용번역기들 = [저장소/'compiler/컴파일러.py', 저장소/'compiler/기계어미리번역.py']
-    for ପଥ in list((ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/'ଉପକରଣସମୂହ').glob('*.py')) + list((ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/'예제').rglob('*.py')) + 공용번역기들:
+    for ପଥ in list((ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/'ଉପକରଣସମୂହ').glob('*.py')) + list((ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/'ଉଦାହରଣଗୁଡ଼ିକ').rglob('*.py')) + 공용번역기들:
         if ପଥ.name.endswith(('이름반영.py', '이름분석.py')): continue
         파일수 += 1
         나무 = ast.parse(ପଥ.read_text()); 나무들[ପଥ] = 나무
@@ -52,9 +52,9 @@ def ଚଳାନ୍ତୁ():
         이전, 현재, ପ୍ରୋସେସ୍_ମୂଲ୍ୟ_ଏଣ୍ଟ୍ରି = ରେଖା.split('\t')
         if not (ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/현재).is_file(): 실패들.append('ଘୁଞ୍ଚାଇବା_ମୂଲ୍ୟ ଫାଇଲ 없음: '+현재)
         if ପ୍ରୋସେସ୍_ମୂଲ୍ୟ_ଏଣ୍ଟ୍ରି == '호환진입점유지' and not (ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/이전).is_file(): 실패들.append('호환 ଏଣ୍ଟ୍ରି_ପଏଣ୍ଟ୍ 없음: '+이전)
-    예제 = (ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍.parents[1]/'example/java/네트워크예제.java').read_text()
+    ଉଦାହରଣଗୁଡ଼ିକ = (ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍.parents[1]/'example/java/네트워크예제.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in ଉଦାହରଣଗୁଡ଼ିକ: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for ପଥ in sorted((ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍.parents[1]/'example/java').glob('*.java')):
@@ -69,14 +69,14 @@ def ଚଳାନ୍ତୁ():
             실패들.append(ନାମ+': 한국어 직접 구현에 표준 ଅବଜେକ୍ଟ_ମୂଲ୍ୟ 래퍼가 남았습니다.')
     시언어예제 = (ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍.parents[1]/'example/c/네트워크예제.c').read_text()
     for ନାମ in ('AF_INET', 'SOCK_DGRAM', 'IPPROTO_UDP', 'pk_sockaddr', 'sin_family', 'sin_port', 'sin_addr', 's_addr'):
-        if ନାମ in 시언어예제: 실패들.append('C 통신 예제에 남은 표준 ନାମ: '+ନାମ)
+        if ନାମ in 시언어예제: 실패들.append('C ୟୋଗାୟୋଗ 예제에 남은 표준 ନାମ: '+ନାମ)
     파이썬예제 = (ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍.parents[1]/'example/python/네트워크예제.py').read_text()
-    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python 통신 예제에 남은 표준 ବ୍ୟତିକ୍ରମ 직접 사용')
+    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python ୟୋଗାୟୋଗ 예제에 남은 표준 ବ୍ୟତିକ୍ରମ 직접 사용')
     머리 = (ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍.parents[1]/'posix-kor/arm64-native/포함/통신규약.h').read_text()
     for ନାମ in ('କ୍ଲାଉଡ୍_ପରିବାର', '전문통신', '전문전송규약', '통신주소', '인터넷통신주소', '통신종단점만들기', '자료전문보내기'):
         if re.search(r'^#define\s+'+ନାମ+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 ମାକ୍ରୋ_ମୂଲ୍ୟ 사용: '+ନାମ)
     자바파일수 = 0
-    for ରୁଟ୍_ମୂଲ୍ୟ in ('ଉତ୍ସ', 'ଉପଭୋକ୍ତା/자바', '한국어자바'):
+    for ରୁଟ୍_ମୂଲ୍ୟ in ('ଉତ୍ସ', 'ଉପଭୋକ୍ତା/ଜାଭା', '한국어자바'):
         for ପଥ in (ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/ରୁଟ୍_ମୂଲ୍ୟ).rglob('*.java'):
             자바파일수 += 1
             ଉତ୍ସ = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', ପଥ.read_text())
@@ -95,7 +95,7 @@ def ଚଳାନ୍ତୁ():
     ଲଗ୍_ଧାଡ଼ି = {'passed': False, 'python_files': 파일수, 'java_files': 자바파일수,
           'x86_java_files': x86자바파일수, 'host_compiler_python_files': len(공용번역기들), 'c_semantic_checked': False,
           'java_examples_korean_identifiers': True, 'direct_korean_gui_thread_without_standard_wrappers': True}
-    if 인수.시언어:
+    if ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.시언어:
         subprocess.check_call(['python3', str(ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/'ଉପକରଣସମୂହ/시언어이름분석.py')])
         분석 = json.loads((ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/'build/한국어화/시언어분석.json').read_text())
         실패들.extend(str(ତ୍ରୁଟି) for ତ୍ରୁଟି in 분석['ତ୍ରୁଟି'])
@@ -112,6 +112,6 @@ def ଚଳାନ୍ତୁ():
     ଲକ୍ଷସ୍ଥଳ_ମୂଲ୍ୟ = ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/'build/verification/naming'; ଲକ୍ଷସ୍ଥଳ_ମୂଲ୍ୟ.mkdir(parents=True, exist_ok=True)
     (ଲକ୍ଷସ୍ଥଳ_ମୂଲ୍ୟ/'report.json').write_text(json.dumps(ଲଗ୍_ଧାଡ଼ି, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: 한국어 선언·ଫାଇଲ ପଥ·호환 ଏଣ୍ଟ୍ରି_ପଏଣ୍ଟ୍·통신 예제')
+    print('PASS: 한국어 선언·ଫାଇଲ ପଥ·호환 ଏଣ୍ଟ୍ରି_ପଏଣ୍ଟ୍·ୟୋଗାୟୋଗ ଉଦାହରଣଗୁଡ଼ିକ')
 
 if __name__ == '__main__': ଚଳାନ୍ତୁ()

@@ -31,7 +31,7 @@ public final class 체계호출 {
         if (ÍNDICE == 47) {
             int 기술 = 파일서술자관리.기술찾기(가);
             if (기술 < 0) return -9;
-            if (파일서술자관리.종류[기술] != 2) return -22;
+            if (파일서술자관리.tipo[기술] != 2) return -22;
             return 파일보존.sinc();
         }
         if (ÍNDICE == 1) {

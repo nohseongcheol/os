@@ -41,7 +41,7 @@ GUI와 네트워크는 `python3 Kaya/gudanar_Umarni.py --desktop --network`로 �
 
 gudanar_Umarni 버튼 화면은 5×7 영문 글꼴을 쓰며, 터미널 창은 Noto CJK/DejaVu에서 생성한 한글·Unicode 비트맵 글꼴을 쓴다. UART와 Na_hakika_Tarin_bayani 프레임버퍼의 한글 표시를 시험한다. 루프백은 동일 Kwara_Daraja 내부의 전문 전달이며 IP 패킷을 Ethernet으로 내보내는 드라이버가 아니다. 바깥 IPv4는 lwIP TCP/UDP 스택으로 보조 UART SLIP 경로를 사용한다. `python3 Kaya/gudanar_Umarni.py --network`로 QEMU NAT를 연결하고 `ftpd start`로 서비스를 시작한다.
 
-Java의 정확한 API·문법·gudanar_Umarni 제한과 한국어 사용법은 [자체 JVM과 한국어 laburare](자바실행환경.md)에 정리했다. Aji_Daraja Fayil/JAR 배포는 [한국어자바](한국어자바) 소스에서 재현한다. 기존 Linux판 `한국어.자바`와 별도인 `한국어.자체` 패키지다.
+Java의 정확한 API·문법·gudanar_Umarni 제한과 한국어 사용법은 [자체 JVM과 한국어 laburare](자바실행환경.md)에 정리했다. Aji_Daraja Fayil/JAR 배포는 [한국어자바](한국어자바) 소스에서 재현한다. 기존 Linux판 `한국어.Java_programming_language`와 별도인 `한국어.자체` 패키지다.
 
 **vi·여러 taga·Swing·한글 Java/Python/C/C++·posix-kor 예제는 [한글 개발 매뉴얼](개발안내.md)에 정리했다.**
 
@@ -55,7 +55,7 @@ make test
 make run
 ```
 
-Mafita_Shiri: **Ctrl+A 다음 X**. 게스트 C/AOT Kaya 빌드에는 `make rpi-prepare`로 준비한 ARM64 SDK 헤더와 libgcc 산술 보조 함수도 필요하다. libc나 Linux 커널을 게스트에 넣는 것은 아니다. sauka 도구는 JDK 11 이상, Python 3.6 이상, Clang/Clang++, AArch64 GNU binutils, Make, `libnewlib-dev` 헤더다. MicroPython은 `/usr/include/newlib` 헤더를 사용하며 다른 위치는 `NEWLIB_INCLUDE`로 지정한다. newlib 런타임을 이식·링크한 것은 아니다. 컴파일러 의미 비교에는 GCC/UBSan도 사용한다. 기존 `../rpi4/build/host`의 QEMU 11.0.3이 있으면 이용하며, 그렇지 않으면 PATH의 QEMU를 사용한다. `QEMU_AARCH64=/절대/Hanyar_shiga/qemu-system-aarch64`로 지정할 수도 있다. `raspi4b` taimako_Daraja 여부를 확인한 후 실행한다.
+Mafita_Shiri: **Ctrl+A Na_gaba X**. 게스트 C/AOT Kaya 빌드에는 `make rpi-prepare`로 준비한 ARM64 SDK 헤더와 libgcc 산술 보조 함수도 필요하다. libc나 Linux 커널을 게스트에 넣는 것은 아니다. sauka 도구는 JDK 11 이상, Python 3.6 이상, Clang/Clang++, AArch64 GNU binutils, Make, `libnewlib-dev` 헤더다. MicroPython은 `/usr/include/newlib` 헤더를 사용하며 다른 위치는 `NEWLIB_INCLUDE`로 지정한다. newlib 런타임을 이식·링크한 것은 아니다. 컴파일러 의미 비교에는 GCC/UBSan도 사용한다. 기존 `../rpi4/build/host`의 QEMU 11.0.3이 있으면 이용하며, 그렇지 않으면 PATH의 QEMU를 사용한다. `QEMU_AARCH64=/절대/Hanyar_shiga/qemu-system-aarch64`로 지정할 수도 있다. `raspi4b` taimako_Daraja 여부를 확인한 후 실행한다.
 
 명령은 **Enter를 눌러 gudanar_Umarni**한다. 기존 한 Harafi_Daraja 명령도 Enter가 필요하다.
 
@@ -85,13 +85,13 @@ gui
 | `gui` / `terminal` | gudanar_Umarni 화면 / 한글 GUI 터미널; F12로 터미널 Buɗe·Rufe |
 | `samples` | 삭제한 Tanadaddiyar_daraja 예제 dawo_da_martaba_Matsayi; 기존 파일은 보존 |
 
-예를 들어 `edit 인사.java`를 입력한 다음 아래 소스를 입력한다.
+예를 들어 `edit 인사.java`를 입력한 Na_gaba 아래 소스를 입력한다.
 
 ```java
 public class 인사 { public static void main(String[] args) { int Daraja = 7; System.out.println("한글=" + Daraja); } }
 ```
 
-그다음 단독 `.` 줄로 저장하고 `javac 인사.java`, `java 인사`를 실행한다. 편집기는 기존 파일에 커서를 이동하는 방식이 아니라 전체 교체 방식이다. Soke_aiki·잘못된 16진수·용량 초과는 원본을 보존한다. 줄은 4096바이트, 파일은 16384바이트, gudanar_Umarni 인수는 최대 8개·각각 UTF-8 255바이트다. 일반 Umarni 인수는 최대 32개다. 따옴표·백슬래시·Mai_fayyace_umani 변수·파이프·리다이렉션 범위는 [Mai_fayyace_umani 설명](셸과터미널.md)을 참고한다.
+그다음 단독 `.` 줄로 저장하고 `javac 인사.java`, `java 인사`를 실행한다. 편집기는 기존 파일에 커서를 이동하는 방식이 아니라 전체 교체 방식이다. Soke_aiki·잘못된 16진수·용량 초과는 원본을 보존한다. 줄은 4096바이트, 파일은 16384바이트, gudanar_Umarni 인수는 최대 8개·각각 UTF-8 255바이트다. 일반 Umarni 인수는 최대 32개다. 따옴표·백슬래시·Mai_fayyace_umani 변수·파이프·리다이렉션 범위는 [Mai_fayyace_umani Kwatanci](셸과터미널.md)을 참고한다.
 
 GUI 터미널은 다음과 같이 실행하고 Remmina에서 **VNC**, imel **127.0.0.1:5902**로 연결한다. 키보드·한글 Unicode 입력·명시적 manna_Daraja·gudanar_Umarni 버튼의 마우스 클릭을 QEMU 도구가 UART에 전달한다.
 
@@ -164,7 +164,7 @@ extern "C" int Fara_Mai_anfani_da_kwamfuta_Shiri(int) {
 
 [Fayil 예제](Mai_anfani_da_kwamfuta/파일예제.cpp)와 [통신 예제](Mai_anfani_da_kwamfuta/통신예제.cpp)가 Na_hakika_Tarin_bayani 부팅 시험 대상이다. `파일규약.h`의 이름은 커널용/사용자용 모두 같지만 **링크하는 라이브러리가 다르다**. 사용자용은 `svc #0`으로 호출하고 Fayil haryar_aikin_na_ura_Daraja_Mashigar_bayanai 및 루프백 전달은 Java 커널에서 실행한다. `통신규약.h`의 소켓 함수는 현재 사용자용 라이브러리에 구현돼 있다.
 
-새 프로그램은 Kwara_Daraja 재빌드 없이 `load FILE.elf`와 `run FILE.elf`로 실행한다. 호스트에서 다음 도구를 사용하면 **새 QEMU를 부팅해 업로드한 Na_hakika_Tarin_bayani 바이트를 재확인한 Baya_Daraja 게스트에서 gudanar_Umarni**하고 종료한다. 이 도구의 새 VM에서 만든 RAM 자료는 종료할 때 사라진다.
+새 프로그램은 Kwara_Daraja 재빌드 없이 `load FILE.elf`와 `run FILE.elf`로 실행한다. 호스트에서 Na_gaba 도구를 사용하면 **새 QEMU를 부팅해 업로드한 Na_hakika_Tarin_bayani 바이트를 재확인한 Baya_Daraja 게스트에서 gudanar_Umarni**하고 종료한다. 이 도구의 새 VM에서 만든 RAM 자료는 종료할 때 사라진다.
 
 ```sh
 cd /home/user/jkoros/platforms/rpi4-native
@@ -203,11 +203,11 @@ RAM 파일은 재부팅 시 사라진다. `파일저장확정`은 -1과 ENOSYS�
 
 ## Java와 Python의 정확한 darfi
 
-자체 `javac`는 버전 49 `.class`를 생성하며 JVM은 taimako_Daraja 명령으로 구성된 버전 45–52 클래스를 실행한다. Tsaye_cik_Daraja AIKI_Daraja·재귀·int/boolean/char/String·Yanayi/sifirint_Daraja·Zare_Daraja 결합과 일부 Fayil 스트림을 지원한다. UTF-8 문자열과 문자 리터럴, ASCII 및 현대 한글 음절/조합 자모 식별자를 처리한다. Unicode mai_ganewa_Daraja 전체 표·Unicode tushe_Li_irabin_tarin_bayanai 이스케이프는 구현하지 않았다. 게스트 tushe_Li_irabin_tarin_bayanai 컴파일러는 일반 abu_Daraja·banbanchi·Thread 구문을 아직 컴파일하지 못한다. sauka `javac --release 8`로 만든 taimako_Daraja 부분집합 클래스는 자체 JVM 0.4의 abu_Daraja·banbanchi·Thread·UDP와 한국어 API를 사용할 수 있다. Swing은 문서화한 자체 API 부분집합을 제공하며 JAR 로더는 제공하지만 전체 AWT/Swing·JDK 표준 라이브러리는 없다. 정확한 범위는 [자체 JVM 설명](자바실행환경.md)이 기준이다. 상세 yare 범위는 [공유 Java Kaya 설명](../../문서/자바개발환경.md)을 참고하되, 그 문서의 x86 Mai_fayyace_umani/Ajiye_Daraja/실행시간과 이 ARM64 판의 차이에 유의한다.
+자체 `javac`는 버전 49 `.class`를 생성하며 JVM은 taimako_Daraja 명령으로 구성된 버전 45–52 클래스를 실행한다. Tsaye_cik_Daraja AIKI_Daraja·재귀·int/boolean/char/String·Yanayi/sifirint_Daraja·Zare_Daraja 결합과 일부 Fayil 스트림을 지원한다. UTF-8 문자열과 문자 리터럴, ASCII 및 현대 한글 음절/조합 자모 식별자를 처리한다. Unicode mai_ganewa_Daraja 전체 표·Unicode tushe_Li_irabin_tarin_bayanai 이스케이프는 구현하지 않았다. 게스트 tushe_Li_irabin_tarin_bayanai 컴파일러는 일반 abu_Daraja·banbanchi·Thread 구문을 아직 컴파일하지 못한다. sauka `javac --release 8`로 만든 taimako_Daraja 부분집합 클래스는 자체 JVM 0.4의 abu_Daraja·banbanchi·Thread·UDP와 한국어 API를 사용할 수 있다. Swing은 문서화한 자체 API 부분집합을 제공하며 JAR 로더는 제공하지만 전체 AWT/Swing·JDK 표준 라이브러리는 없다. 정확한 범위는 [자체 JVM Kwatanci](자바실행환경.md)이 기준이다. 상세 yare 범위는 [공유 Java Kaya Kwatanci](../../문서/자바개발환경.md)을 참고하되, 그 문서의 x86 Mai_fayyace_umani/Ajiye_Daraja/실행시간과 이 ARM64 판의 차이에 유의한다.
 
-MicroPython은 공식 **1.24.1 tushe_Li_irabin_tarin_bayanai**를 자체 AArch64 EL0/SVC 대상으로 빌드했다. Python 문법의 AIKI_Daraja·Aji_Daraja·banbanchi·리스트/kamus·Unicode·GC·가변 정밀도 정수를 제공한다. 현재 구성은 Lamba_mara 빌드로 `float`, `complex`, `math`가 없으며 CPython 전체 표준 laburare, pip, subprocess, threading, 일반 socket과 Tanadaddiyar_daraja `open()` Fayil 객체는 제공하지 않는다. `python FILE.py` 및 `-c` 실행만 제공하며 REPL은 아직 없다. 각 실행의 abu_Daraja·모듈은 Mafita_Shiri 시 회수되고 RAM 파일만 다음 실행에 남는다.
+MicroPython은 공식 **1.24.1 tushe_Li_irabin_tarin_bayanai**를 자체 AArch64 EL0/SVC 대상으로 빌드했다. Python 문법의 AIKI_Daraja·Aji_Daraja·banbanchi·리스트/kamus·Unicode·GC·가변 정밀도 정수를 제공한다. 현재 구성은 Lamba_mara 빌드로 `float`, `complex`, `math`가 없으며 CPython 전체 표준 laburare, pip, subprocess, threading, 일반 socket과 Tanadaddiyar_daraja `open()` Fayil 객체는 제공하지 않는다. `python FILE.py` 및 `-c` 실행만 제공하며 REPL은 아직 없다. 각 실행의 abu_Daraja·모듈은 Mafita_Shiri 시 회수되고 RAM 파일만 Na_gaba 실행에 남는다.
 
-`import jkoros`로 다음 시스템 연결을 쓴다. 모두 SVC를 통해 자체 Java 커널에 접근한다.
+`import jkoros`로 Na_gaba 시스템 연결을 쓴다. 모두 SVC를 통해 자체 Java 커널에 접근한다.
 
 | AIKI_Daraja | Aiki |
 |---|---|
@@ -216,7 +216,7 @@ MicroPython은 공식 **1.24.1 tushe_Li_irabin_tarin_bayanai**를 자체 AArch64
 | `write(name, data)` | str/bytes 버퍼를 RAM 파일에 새로 Ajiye_Daraja, 쓴 bayit_Daraja 수 반환 |
 | `remove(name)` | RAM Fayil 삭제 |
 | `rect(x, y, w, h, color)` | 선택한 Na_hakika_Tarin_bayani 화면 Girma 안의 사각형 zane_Daraja; 기존 보드의 RGB32 Daraja |
-| `ticks_ms()` | 부팅 후 밀리초, 32비트 Aikin_na_ura_a_kai_a_kai_Daraja |
+| `ticks_ms()` | 부팅 후 millisakan, 32비트 Aikin_na_ura_a_kai_a_kai_Daraja |
 | `udp_open(port)` | 127.0.0.1의 UDP 소켓 Buɗe/묶기; 0은 자동 kayan_haɗi_na_kwamfuta_fot |
 | `udp_send(fd, port, data)` | 루프백 Zangon_ƙarshe_Daraja 포트에 str/bytes 버퍼 Gusar_da_Daraja |
 | `udp_recv(fd)` | `(bytes, 보낸포트)` 반환; 비어 있으면 `OSError(11)` |
@@ -236,7 +236,7 @@ jkoros.udp_close(second)
 
 ## 남은 작업
 
-| 다음 mumbari_Daraja | 완료 기준 |
+| Na_gaba mumbari_Daraja | 완료 기준 |
 |---|---|
 | 영속 Ajiye_Daraja·gudanar_Umarni Fayil 입력 | SD/MMC 및 디스크 Fayil 시스템, 시스템/Mai_anfani_da_kwamfuta 볼륨; 현재 ELF Fayil 실행은 RAM에 한정 |
 | 일반 프로세스·스레드 | 프로세스별 imel 공간, 선점 스케줄러, TLS, daidaita/jira_Daraja, 신호, mmap/mprotect |
@@ -255,7 +255,7 @@ kayan_haɗi_na_kwamfuta_Daraja 및 ABI 참고: [BCM2711 yan_hadin_kwamfuta](http
 
 C 네트워크 API는 `struct 인터넷통신주소`, enum 상수와 Na_hakika_Tarin_bayani 한국어 함수로
 구현한다. Makullin_gargadi_Daraja 별칭을 사용하지 않으며 이전 pk_* ABI도 유지한다.
-Python 예제는 `na_ura_Kuskure`, `Kuskure.Indes`, `Kuskure.설명`을 사용한다.
+Python 예제는 `na_ura_Kuskure`, `Kuskure.Indes`, `Kuskure.Kwatanci`을 사용한다.
 
 `python3 Kaya/gudanar_Umarni.py --desktop --network --pip`로 시작하면 게스트에서
 `pip install micropython-bisect==3.3.3`을 사용할 수 있다. 현재는 sauka 중계를
@@ -275,5 +275,5 @@ Python 예제는 `na_ura_Kuskure`, `Kuskure.Indes`, `Kuskure.설명`을 사용�
 [한국어 Java API](한국어자바/README_eb81d7d9.md)를 본다.
 
 터미널 Matsar_da_Daraja·Girma 변경은 바뀐 영역만 합성하고 달라진 화소만 표시한다.
-[화면 Wartsakewa 설명](자바실행환경.md#터미널-부분-Wartsakewa),
+[화면 Wartsakewa Kwatanci](자바실행환경.md#터미널-부분-Wartsakewa),
 [부분 Wartsakewa 검사](build/verification/redraw/report.json)를 참고한다.

@@ -15,8 +15,8 @@ public final class вихідний_потік {
         } catch (java.io.IOException ПОМИЛКА) { throw перетворити_виняток.ввід_вивід(ПОМИЛКА); }
         catch (RuntimeException ПОМИЛКА) { throw перетворити_виняток.Виконати_команда(ПОМИЛКА); }
     }
-    public void Запис(byte[] дані, int запустити, int 길이) throws ввід_вивід_виняток {
-        try { 표준흐름.write(дані, запустити, 길이);
+    public void Запис(byte[] дані, int запустити, int довжина_або_відстань) throws ввід_вивід_виняток {
+        try { 표준흐름.write(дані, запустити, довжина_або_відстань);
         } catch (java.io.IOException ПОМИЛКА) { throw перетворити_виняток.ввід_вивід(ПОМИЛКА); }
         catch (RuntimeException ПОМИЛКА) { throw перетворити_виняток.Виконати_команда(ПОМИЛКА); }
     }

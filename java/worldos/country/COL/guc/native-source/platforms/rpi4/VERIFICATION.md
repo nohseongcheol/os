@@ -8,7 +8,7 @@
 
 ## 배포물
 
-| anaajaalaa | 크기(waai_ajutuu) | 설명 |
+| anaajaalaa | Ajaꞌapüin(waai_ajutuu) | 설명 |
 |---|---:|---|
 | `dist/jkoros-rpi4-system.img.gz` | 1,218,093,871 | anaajawaa_ajutuu 시스템 akompiraajaa_ayaakuaa; 해제 후 1,475,747,840 waai_ajutuu |
 | `dist/jkoros-user.img.gz` | 18,761,147 | 빈 ka_yataayakalü atijaaya akompiraajaa_ayaakuaa; 해제 후 4 GiB |
@@ -29,7 +29,7 @@ ARM64 게스트에서 직접 확인한 버전은 OpenJDK/Javac 25.0.4, Python 3.
 | ARM64 JDK/JRE | 아카이브 해시와 ELF 아키텍처 검사, 부팅 후 두 런타임의 실제 실행 | [런타임 aa_innachikimaajatü_aparatsee](dist/java-runtimes.json), [seed.log](build/verification/seed.log) |
 | 첫 부팅 | 읽기 전용 시스템, Java anaajaalaa·Unikoote_ajutuu·예외·객체·스레드·HTTP/TCP·apüshii_achiiruajatü_ajutuu 프로세스, Swing, CJK·아랍어·데바나가리 ashajiaakua_ipa_ajutuu, Python anaajaalaa·스레드·소켓·가상환경·pip, GCC pthread | [seed.log](build/verification/seed.log) |
 | ARM64 실행 anaajaalaa 생성 | 게스트의 javac/GCC로 Java 프로그램을 ELF 실행기로 묶고 JRE를 동봉; 유효한 JAVA_HOME 없이 실행 성공 | [seed.log](build/verification/seed.log) |
-| 재부팅 복원 | ka_yataayakalü atijaaya, `/etc` 설정, `/usr/local/bin` akumajiaa_f5044b9b, APK로 설치한 tree, pip 패키지, anaajaalaa 삭제 정보, 소유권, sudo, Java 실행 anaajaalaa 유지 | [restore.log](build/verification/restore.log) |
+| 재부팅 복원 | ka_yataayakalü atijaaya, `/etc` Apansajaa, `/usr/local/bin` akumajiaa_f5044b9b, APK로 설치한 tree, pip 패키지, anaajaalaa 삭제 정보, 소유권, sudo, Java 실행 anaajaalaa 유지 | [restore.log](build/verification/restore.log) |
 | 오프라인 홈 이동 | 기존 환경을 사용하지 않는 유지보수 부팅에서 `/user` 전체를 새 ext4 이미지에 `cp -a`로 ashataa_ajutuu | [migrate.log](build/verification/migrate.log) |
 | 이동 후 부팅 | 새 atijaaya 이미지로 부팅하여 재부팅 복원 항목을 다시 확인 | [migrated-restore.log](build/verification/migrated-restore.log) |
 | 정상 aju_itaa_akumajiaa 및 atijaaya 무결성 | 일반 부팅 3회 모두 OverlayFS/atijaaya serulaalü_ajutuu 읽기 전용 전환 성공; 원본·복사본 ext4의 `e2fsck -fn` aju_itaa_akumajiaa 코드 0 | [원본 검사](build/verification/fsck-original.log), [복사본 검사](build/verification/fsck-migrated.log) |
@@ -60,13 +60,13 @@ eejeejetülein 예제에는 `GraphicsEnvironment.isHeadless()` 분기를 추가�
 
 터미널 ashajiaakua_ipa_ajutuu 진단에서 영문 DejaVu Sans Mono와 한글 Noto Sans Mono CJK KR의 실제 anaajaalaa 로딩을 확인했다. 한글용으로 요청한 글꼴이 영문 전용 글꼴로 대체되던 Fontconfig 규칙의 우선순위도 수정했다. 화면 캡처에서 한글·영문 표시, Java 작업마당의 확대된 글꼴과 안티앨리어싱을 확인했다.
 
-수정은 QEMU 전용 initramfs를 통해 ka_yataayakalü 시스템 변경분에 적용하며 배포 ajutuu_aneekuushitüjülia 이미지와 base-id는 유지한다. 기존 anaajaalaa 백업, 동일 수정의 a_lakaa_ajutuu 적용 방지, 손상된 수정 anaajaalaa 및 다른 base-id 거부, ka_yataayakalü 입력기 설정 병합에 대한 epiajatü 시험 4개도 통과했다. 원래 ka_yataayakalü atijaaya akompiraajaa_ayaakuaa `build/manual-user.img`는 시험에 사용하지 않았다.
+수정은 QEMU 전용 initramfs를 통해 ka_yataayakalü 시스템 변경분에 적용하며 배포 ajutuu_aneekuushitüjülia 이미지와 base-id는 유지한다. 기존 anaajaalaa 백업, 동일 수정의 a_lakaa_ajutuu 적용 방지, 손상된 수정 anaajaalaa 및 다른 base-id 거부, ka_yataayakalü 입력기 Apansajaa 병합에 대한 epiajatü 시험 4개도 통과했다. 원래 ka_yataayakalü atijaaya akompiraajaa_ayaakuaa `build/manual-user.img`는 시험에 사용하지 않았다.
 
 - [한글 입력·ashajiaakua_ipa_ajutuu 시험 결과](build/verification/korean.json)
 - [입력·실제 ashajiaakua_ipa_ajutuu 로딩 aa_innachikimaajatü_ajutuu](build/verification/korean.log)
 - [Swing·터미널 한글 화면](build/verification/korean-desktop.png)
 - [Java 작업마당 ashajiaakua_ipa_ajutuu 화면](build/verification/korean-workbench.png)
-- [설정 보존 시험](build/verification/desktop-update-tests.log)
+- [Apansajaa 보존 시험](build/verification/desktop-update-tests.log)
 
 ### 남은 külipü_ayaakuaapijana
 

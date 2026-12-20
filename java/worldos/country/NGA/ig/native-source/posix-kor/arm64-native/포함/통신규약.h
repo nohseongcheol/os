@@ -46,14 +46,14 @@ int JIKỌ_Netwọọkụ(int 종단, const struct 통신주소 *àdreèsì, 통
 int 통신연결기다리기(int 종단, int 대기수);
 int nabata_njikọ_netwọk(int 종단, struct 통신주소 *àdreèsì, 통신주소길이형 *ogologo_valuu);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
+int pk_connect(int fd, const struct pk_sockaddr *àdreèsì, pk_socklen_t ogologo_valuu);
 int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_accept(int fd, struct pk_sockaddr *àdreèsì, pk_socklen_t *ogologo_valuu);
+int pk_socket(int àdreèsì_Ezinụlọ, int type, int dògharịa_iwùùsòrò);
+int pk_bind(int fd, const struct pk_sockaddr *àdreèsì, pk_socklen_t ogologo_valuu);
+intptr_t pk_sendto(int fd, const void *datà, size_t count, int Mwube, const struct pk_sockaddr *àdreèsì, pk_socklen_t ogologo_valuu);
+intptr_t pk_recvfrom(int fd, void *datà, size_t count, int Mwube, struct pk_sockaddr *àdreèsì, pk_socklen_t *ogologo_valuu);
+int pk_getsockname(int fd, struct pk_sockaddr *àdreèsì, pk_socklen_t *ogologo_valuu);
 #ifdef __cplusplus
 }
 #endif

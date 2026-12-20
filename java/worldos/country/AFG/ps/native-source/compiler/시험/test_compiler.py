@@ -1,4 +1,4 @@
-"""실제 ELF 실행 + OpenJDK 결과 대조. 임시 시험 자료만 생성한다."""
+"""실제 ELF 실행 + OpenJDK نتيجه 대조. 임시 시험 자료만 생성한다."""
 from pathlib import Path
 import subprocess
 import sys
@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.نوملړ_ارزښت = Path(self.임시.name)
 
-    def جوړول_سرچینه(self, سرچينه, 추가=None, 성공=True, 대상='linux', 내보냄=None):
+    def جوړول_سرچینه(self, سرچينه, 추가=None, کامراني=True, 대상='linux', 내보냄=None):
         경로들 = []
         for نوم, منځپانګه_ارزښت in dict({'시험': سرچينه}, **(추가 or {})).items():
             يونلور = self.نوملړ_ارزښت / (نوم + '.java')
@@ -22,14 +22,14 @@ class 네이티브시험(unittest.TestCase):
             경로들.append(str(يونلور))
         بولۍ = [sys.executable, str(컴파일러), '--target', 대상, '--entry', '시험.ځغلول', '-o', str(self.نوملړ_ارزښت / 'native')]
         if 내보냄 is not None: بولۍ += ['--export', 내보냄]
-        결과 = subprocess.run(بولۍ + 경로들,
+        نتيجه = subprocess.run(بولۍ + 경로들,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
-            self.assertEqual(결과.returncode, 0, 결과.stderr.decode('utf-8'))
+        if کامراني:
+            self.assertEqual(نتيجه.returncode, 0, نتيجه.stderr.decode('utf-8'))
         else:
-            self.assertNotEqual(결과.returncode, 0)
-            self.assertIn('جوړول_سرچینه تېروتنه'.encode(), 결과.stderr)
-        return 결과
+            self.assertNotEqual(نتيجه.returncode, 0)
+            self.assertIn('جوړول_سرچینه تېروتنه'.encode(), نتيجه.stderr)
+        return نتيجه
 
     def 실행결과(self):
         return subprocess.run([str(self.نوملړ_ارزښت / 'native')], timeout=5).returncode
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         선언 = '\n'.join('int ارزښت{} = {};'.format(لړیال, لړیال) for لړیال in range(270))
         덧셈 = '+'.join('ارزښت{}'.format(لړیال) for لړیال in range(270))
         self.자바대조('public class 시험 { public static int ځغلول() {' + 선언 +
-                    'ارزښت_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'ارزښت269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
-                self.جوړول_سرچینه('public class 시험 { ' + 몸체 + ' }', 성공=False)
+                self.جوړول_سرچینه('public class 시험 { ' + 몸체 + ' }', کامراني=False)
 
     def test_실패시기존출력보존(self):
         출력 = self.نوملړ_ارزښت / 'native'
         출력.write_bytes(b'original-output')
-        self.جوړول_سرچینه('public class 시험 { public static int ځغلول() { return missing; } }', 성공=False)
+        self.جوړول_سرچینه('public class 시험 { public static int ځغلول() { return missing; } }', کامراني=False)
         self.assertEqual(출력.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.نوملړ_ارزښت / 'native')]))
         # کارن ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.جوړول_سرچینه('public class 시험 { public static int ځغلول() { return وزله_ارزښت.포트읽기(1); } }',
-                    {'وزله_ارزښت': 'public class وزله_ارزښت { public static native int 포트읽기(int ارزښت); }'}, 성공=False, 대상='user')
+                    {'وزله_ارزښت': 'public class وزله_ارزښت { public static native int 포트읽기(int ارزښت); }'}, کامراني=False, 대상='user')
 
     def test_내보내기검증(self):
         سرچينه = 'public class 시험 { public static int ځغلول() { return 0; } static int 호출(int ارزښت) { return ارزښت; } }'
         self.جوړول_سرچینه(سرچينه, 대상='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.نوملړ_ارزښت / 'native')]))
-        self.جوړول_سرچینه(سرچينه, 성공=False, 내보냄='bad;name=시험.호출')
-        self.جوړول_سرچینه(سرچينه, 성공=False, 내보냄='missing=시험.없음')
+        self.جوړول_سرچینه(سرچينه, کامراني=False, 내보냄='bad;name=시험.호출')
+        self.جوړول_سرچینه(سرچينه, کامراني=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

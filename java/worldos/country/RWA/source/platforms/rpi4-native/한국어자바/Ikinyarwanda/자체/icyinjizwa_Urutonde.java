@@ -4,7 +4,7 @@ import java.util.ArrayList;
 /** icyinjizwa_Urutonde(目錄): 순서가 있는 항목의 모음. 이 판은 igicenteruro_agaciro 목록을 제공한다. */
 public final class icyinjizwa_Urutonde {
     private final ArrayList<String> icyinjizwa_agaciro = new ArrayList<String>();
-    public void 더하기(String agaciro) { icyinjizwa_agaciro.add(agaciro); }
+    public void ikimenyetso_kinini_cyo_guteranya(String agaciro) { icyinjizwa_agaciro.add(agaciro); }
     public String 읽기(int umujyo_agaciro) { return icyinjizwa_agaciro.get(umujyo_agaciro); }
     public String gusimbuza_agaciro(int umujyo_agaciro, String agaciro) { return icyinjizwa_agaciro.set(umujyo_agaciro, agaciro); }
     public String 지우기(int umujyo_agaciro) { return icyinjizwa_agaciro.remove(umujyo_agaciro); }

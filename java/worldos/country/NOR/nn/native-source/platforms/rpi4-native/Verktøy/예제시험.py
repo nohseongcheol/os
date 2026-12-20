@@ -16,7 +16,7 @@ from 예제되돌림서버 import 되돌림서버
 from Utfør_kommando import spegle_rot
 
 
-def test_언어(Språk,되돌림서버항목,forretningsmål_data):
+def test_Språk(Språk,되돌림서버항목,forretningsmål_data):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));fil_Overfør_portnummer=임시자원.getsockname()[1]
     Prosess=subprocess.Popen(['python3',str(spegle_rot/'Verktøy/Utfør_kommando.py'),'--desktop','--network','--port','0','--ftp-port',str(fil_Overfør_portnummer)],
@@ -107,13 +107,13 @@ def test_언어(Språk,되돌림서버항목,forretningsmål_data):
         elif Språk=='c':
             for Namn,전달값,예상결과 in [('Utdata','', 'C Utdata: 안녕하세요 😀'),('Fil','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.전문접속번호),'C 네트워크 stadfeste: UDP 한글')]:
-                Utfør_kommando('cc '+Namn+'예제.c -o Utfør_kommando','Compiled native ARM64 ELF:')
+                Utfør_kommando('cc '+Namn+'Døme.c -o Utfør_kommando','Compiled native ARM64 ELF:')
                 Utfør_kommando('./Utfør_kommando'+전달값,예상결과)
             Utfør_kommando('cc 그래픽예제.c -o Utfør_kommando','Compiled native ARM64 ELF:');grafikk_kommando='./Utfør_kommando'
         else:
             for Namn,전달값,예상결과 in [('Utdata','','PYTHON Utdata: 안녕하세요 😀'),('Fil','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.전문접속번호),'PYTHON 네트워크 stadfeste: UDP 한글')]:
-                Utfør_kommando('python '+Namn+'예제.py'+전달값,예상결과)
+                Utfør_kommando('python '+Namn+'Døme.py'+전달값,예상결과)
             grafikk_kommando='python 그래픽예제.py'
         START_teikning=START_OFFSET(grafikk_kommando)
         Tekst=수신하기('그림을 확인한 TILBAKE_VALUE Enter를 누르세요.\r\n'.encode(),START_teikning)
@@ -130,7 +130,7 @@ def test_언어(Språk,되돌림서버항목,forretningsmål_data):
         assert 'exit 0' in 수신하기(b'jkoros-native> ',START_teikning)
         if Språk=='java':
             START_vindauge=START_OFFSET('java 창예제')
-            수신하기('GUI 예제 Klargjer: 창예제'.encode(),START_vindauge)
+            수신하기('GUI Døme Klargjer: 창예제'.encode(),START_vindauge)
             def klikk_VALUE(가로,vertikalvising_plassere):
                 for knapp in (1,0):klient.sendall(struct.pack('>BBHH',5,knapp,가로,vertikalvising_plassere))
             time.sleep(.3)
@@ -176,7 +176,7 @@ def Køyr_2():
     try:
         with 되돌림서버() as 되돌림서버항목:
             for Språk in ('java','c','python'):
-                test_언어(Språk,되돌림서버항목,forretningsmål_data);validering_rapport['languages'].append(Språk)
+                test_Språk(Språk,되돌림서버항목,forretningsmål_data);validering_rapport['languages'].append(Språk)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert 되돌림서버항목.수신됨==[(kategori_VALUE,data.encode()) for kategori_VALUE,data in 예상결과],되돌림서버항목.수신됨
             validering_rapport['host_network_payloads']=[{'protocol':kategori_VALUE,'text':data.decode()} for kategori_VALUE,data in 되돌림서버항목.수신됨]

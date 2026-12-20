@@ -34,7 +34,7 @@ def dirisa():
             기다리기(b'jkoros-native> ',0)
             setlhalosataelo('terminal');mokgwakamogelo_tiragalo(.3)
             setlhalosataelo('mkdir first; cd first; export NAME=one')
-            romela('vi 첫째.py\n'.encode(),b'NORMAL')
+            romela('vi ntlha.py\n'.encode(),b'NORMAL')
             romela('i값 = 21\nprint(Boleng * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             kgaola_Baya_ka_Tekatekanyo=time.monotonic()+3
@@ -42,22 +42,22 @@ def dirisa():
             romela(tlhabanyetso_Boleng(1),b'TERMINAL FOCUS 2');mokgwakamogelo_tiragalo(.2)
             assert b'/\r\n' in setlhalosataelo('pwd')
             setlhalosataelo('export NAME=two')
-            romela('vi 둘째.txt\n'.encode(),b'NORMAL')
+            romela('vi bopedi.txt\n'.encode(),b'NORMAL')
             romela('i두 번째 fensetere\n'.encode(),b'INSERT')
             romela(tobetsa_konopo(180,12),b'TERMINAL FOCUS 1');mokgwakamogelo_tiragalo(.2)
             Taelo_mokgwa();romela(b':wq\r')
             assert b'one:/first' in setlhalosataelo('echo "$NAME:$PWD"')
-            assert 'Boleng = 21\r\nprint(Boleng * 2)'.encode() in setlhalosataelo('cat 첫째.py')
-            결과=setlhalosataelo('python 첫째.py');assert b'42\r\n' in 결과,결과
+            assert 'Boleng = 21\r\nprint(Boleng * 2)'.encode() in setlhalosataelo('cat ntlha.py')
+            botso=setlhalosataelo('python ntlha.py');assert b'42\r\n' in botso,botso
             # Close the first shell with its actual title-bar X; second editor resumes.
             romela(tobetsa_konopo(560,63),b'TERMINAL FOCUS 2');mokgwakamogelo_tiragalo(.2)
             Taelo_mokgwa();romela(b':wq\r')
             assert b'two:/' in setlhalosataelo('echo "$NAME:$PWD"')
-            assert '두 번째 fensetere'.encode() in setlhalosataelo('cat 둘째.txt')
+            assert '두 번째 fensetere'.encode() in setlhalosataelo('cat bopedi.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            romela('vi 둘째.txt\n'.encode(),b'NORMAL');romela(b'xu',b'NORMAL')
+            romela('vi bopedi.txt\n'.encode(),b'NORMAL');romela(b'xu',b'NORMAL')
             romela(b'iX',b'INSERT');Taelo_mokgwa();romela(b':q\r',b'Unsaved')
-            romela(b':q!\r');assert '두 번째 fensetere'.encode() in setlhalosataelo('cat 둘째.txt')
+            romela(b':q!\r');assert '두 번째 fensetere'.encode() in setlhalosataelo('cat bopedi.txt')
             romela(tlhabanyetso_Boleng(1),b'TERMINAL FOCUS 1');mokgwakamogelo_tiragalo(.2)
             romela(tlhabanyetso_Boleng(1),b'TERMINAL FOCUS 3');mokgwakamogelo_tiragalo(.2)
             romela(tlhabanyetso_Boleng(1),b'TERMINAL FOCUS 4');mokgwakamogelo_tiragalo(.2)

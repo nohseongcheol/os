@@ -34,15 +34,15 @@ def ڕادان():
                 except (SyntaxError, UnicodeError) as هەڵە:
                     تێنووسین_نرخ['parse_error'] = str(هەڵە)
             تۆمار_ڕزن.append(تێنووسین_نرخ)
-    결과 = {'scope': 'first-party Java/C/C++/Python, entire jkoros repository',
+    ئەنجام = {'scope': 'first-party Java/C/C++/Python, entire jkoros repository',
           'excluded_directory_names': sorted(제외), 'files': تۆمار_ڕزن,
           'file_count': len(تۆمار_ڕزن), 'ascii_filename_count': sum(تێنووسین_نرخ['ascii_filename'] for تێنووسین_نرخ in تۆمار_ڕزن),
           'python_files_with_ascii_declarations': sum(bool(تێنووسین_نرخ.get('ascii_python_declarations')) for تێنووسین_نرخ in تۆمار_ڕزن),
           'all_repository_identifiers_korean': False,
           'note': '표준 لكاندن 계약과 호환 진입점도 목록에 포함한다. ASCII가 곧 결함이라는 뜻은 아니다. C 의미 분석은 naming/report.json을 본다.'}
     جێمەبەست_نرخ = 기준/'build/verification/naming'; جێمەبەست_نرخ.mkdir(parents=True, exist_ok=True)
-    (جێمەبەست_نرخ/'source-review.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2)+'\n')
-    print('ژێدەر', 결과['file_count'], '개; ASCII فایل_ناو_دەق', 결과['ascii_filename_count'],
-          '개; 영어 선언이 남은 Python فایل', 결과['python_files_with_ascii_declarations'], '개')
+    (جێمەبەست_نرخ/'source-review.json').write_text(json.dumps(ئەنجام, ensure_ascii=False, indent=2)+'\n')
+    print('ژێدەر', ئەنجام['file_count'], '개; ASCII فایل_ناو_دەق', ئەنجام['ascii_filename_count'],
+          '개; 영어 선언이 남은 Python فایل', ئەنجام['python_files_with_ascii_declarations'], '개')
 
 if __name__ == '__main__': ڕادان()

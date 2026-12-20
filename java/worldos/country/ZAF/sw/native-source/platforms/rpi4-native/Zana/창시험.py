@@ -34,7 +34,7 @@ def endesha():
             기다리기(b'jkoros-native> ',0)
             sheli('terminal');kishiko_tukio(.3)
             sheli('mkdir first; cd first; export NAME=one')
-            tuma('vi 첫째.py\n'.encode(),b'NORMAL')
+            tuma('vi a_kwanza.py\n'.encode(),b'NORMAL')
             tuma('i값 = 21\nprint(thamani * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             tamatia_Chipua=time.monotonic()+3
@@ -42,22 +42,22 @@ def endesha():
             tuma(njia_ya_mkato_thamani(1),b'TERMINAL FOCUS 2');kishiko_tukio(.2)
             assert b'/\r\n' in sheli('pwd')
             sheli('export NAME=two')
-            tuma('vi 둘째.txt\n'.encode(),b'NORMAL')
+            tuma('vi ya_pili.txt\n'.encode(),b'NORMAL')
             tuma('i두 번째 dirisha\n'.encode(),b'INSERT')
             tuma(bofya_kitufe(180,12),b'TERMINAL FOCUS 1');kishiko_tukio(.2)
             amri_hali_tumizi();tuma(b':wq\r')
             assert b'one:/first' in sheli('echo "$NAME:$PWD"')
-            assert 'thamani = 21\r\nprint(thamani * 2)'.encode() in sheli('cat 첫째.py')
-            결과=sheli('python 첫째.py');assert b'42\r\n' in 결과,결과
+            assert 'thamani = 21\r\nprint(thamani * 2)'.encode() in sheli('cat a_kwanza.py')
+            tokeo=sheli('python a_kwanza.py');assert b'42\r\n' in tokeo,tokeo
             # Close the first shell with its actual title-bar X; second editor resumes.
             tuma(bofya_kitufe(560,63),b'TERMINAL FOCUS 2');kishiko_tukio(.2)
             amri_hali_tumizi();tuma(b':wq\r')
             assert b'two:/' in sheli('echo "$NAME:$PWD"')
-            assert '두 번째 dirisha'.encode() in sheli('cat 둘째.txt')
+            assert '두 번째 dirisha'.encode() in sheli('cat ya_pili.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            tuma('vi 둘째.txt\n'.encode(),b'NORMAL');tuma(b'xu',b'NORMAL')
+            tuma('vi ya_pili.txt\n'.encode(),b'NORMAL');tuma(b'xu',b'NORMAL')
             tuma(b'iX',b'INSERT');amri_hali_tumizi();tuma(b':q\r',b'Unsaved')
-            tuma(b':q!\r');assert '두 번째 dirisha'.encode() in sheli('cat 둘째.txt')
+            tuma(b':q!\r');assert '두 번째 dirisha'.encode() in sheli('cat ya_pili.txt')
             tuma(njia_ya_mkato_thamani(1),b'TERMINAL FOCUS 1');kishiko_tukio(.2)
             tuma(njia_ya_mkato_thamani(1),b'TERMINAL FOCUS 3');kishiko_tukio(.2)
             tuma(njia_ya_mkato_thamani(1),b'TERMINAL FOCUS 4');kishiko_tukio(.2)

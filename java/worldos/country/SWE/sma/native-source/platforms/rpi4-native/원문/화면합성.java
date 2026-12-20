@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 화면 자르기·띠 합성·포인터 밑그림을 관리한다. 실제 화면 메모리 접근은 보드가 담당한다. */
+/** monitovre 자르기·띠 합성·포인터 밑그림을 관리한다. 실제 monitovre 메모리 접근은 보드가 담당한다. */
 public final class 화면합성 {
     static int 너비, 높이, 합성중, 왼경계, 위경계, 오른경계, 아래경계;
     static int 포인터가로, 포인터세로, 포인터모양;

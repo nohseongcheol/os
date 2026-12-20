@@ -14,7 +14,7 @@ test-passwords: build
 .PHONY: test-genet
 test-genet:
 	mkdir -p build
-	clang -std=c11 -Wall -Wextra -Werror -idirafter hálózat_Sor -I vendor/lwip/src/include 시험/vezetékes_hálózat_teszt.c -o build/genet-mock-test
+	clang -std=c11 -Wall -Wextra -Werror -idirafter hálózat_Sor -I vendor/lwip/src/include Tesztek/vezetékes_hálózat_teszt.c -o build/genet-mock-test
 	build/genet-mock-test
 build:
 	$(PYTHON) Eszközök/épít_Rendszer.py
@@ -73,11 +73,11 @@ image: build
 sdk: build
 	$(PYTHON) Eszközök/exportál_SDK.py
 
-.PHONY: 모두 épít_Rendszer végrehajt_parancs 시험 kommunikáció Asztal_Nézet KÉP_ÉRTÉK fejlesztőkészlet
+.PHONY: 모두 épít_Rendszer végrehajt_parancs Tesztek kommunikáció Asztal_Nézet KÉP_ÉRTÉK fejlesztőkészlet
 모두: all
 épít_Rendszer: build
 végrehajt_parancs: run
-시험: test
+Tesztek: test
 kommunikáció: network
 Asztal_Nézet: desktop
 KÉP_ÉRTÉK: image

@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define ariichten_Fichier open
-#define Create_Fichier creat
-#define 파일자료읽기 read
-#define schreiwen_Fichier_Daten write
-#define Clôture_Fichier close
-#define sichen_Fichier lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define ewechhuelen_Fichier_Agab_Numm unlink
-#define Saz_Fichier_Längt ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int ariichten_Fichier(const char *Fichier_Agab_Numm, int ariichten_Astellungen, ...);
+int Create_Fichier(const char *Fichier_Agab_Numm, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *Daten, size_t Byte_COUNT);
+ssize_t schreiwen_Fichier_Daten(int 파일서술자, const void *Daten, size_t Byte_COUNT);
+int Clôture_Fichier(int 파일서술자);
+off_t sichen_Fichier(int 파일서술자, off_t OFFSET_VALUE, int projezéieren_Racinn);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int ewechhuelen_Fichier_Agab_Numm(const char *Fichier_Agab_Numm);
+int Saz_Fichier_Längt(int 파일서술자, off_t Byte_COUNT);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *Status_VALUE);
+int 파일서술자제어(int 파일서술자, int Befeel, ...);
+#ifdef __cplusplus
+}
+#endif
 #define schreifgeschützt_VALUE O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define lies_schreiffäeg O_RDWR

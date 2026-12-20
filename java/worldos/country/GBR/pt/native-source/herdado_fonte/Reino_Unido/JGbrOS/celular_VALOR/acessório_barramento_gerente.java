@@ -10,25 +10,25 @@ public final class acessório_barramento_gerente {
     public static final class celular_VALOR {
         private final int fornecedor_identificador;
         private final int celular_identificador;
-        private final int 입출력바탕;
+        private final int baseDeEntradaSaída;
         private final int IRQ_número;
 
-        public celular_VALOR(int fornecedor_identificador, int celular_identificador, int 입출력바탕, int IRQ_número) {
+        public celular_VALOR(int fornecedor_identificador, int celular_identificador, int baseDeEntradaSaída, int IRQ_número) {
             this.fornecedor_identificador = fornecedor_identificador;
             this.celular_identificador = celular_identificador;
-            this.입출력바탕 = 입출력바탕;
+            this.baseDeEntradaSaída = baseDeEntradaSaída;
             this.IRQ_número = IRQ_número;
         }
 
         public int fornecedor_identificador() { return fornecedor_identificador; }
         public int celular_identificador() { return celular_identificador; }
-        public int 입출력바탕() { return 입출력바탕; }
+        public int baseDeEntradaSaída() { return baseDeEntradaSaída; }
         public int IRQ_número() { return IRQ_número; }
     }
 
     private final List<celular_VALOR> Dispositivos_Lista = new ArrayList<celular_VALOR>();
 
-    public void 발견(celular_VALOR celular_VALOR) {
+    public void valorDescoberto(celular_VALOR celular_VALOR) {
         Dispositivos_Lista.add(celular_VALOR);
     }
 

@@ -127,7 +127,7 @@ def 실행시험(종류):
             મશીન.આદેશ('javac Calc.java', ['javac error:', 'Exit: 1'])
             મશીન.આદેશ('java Calc 6 guest', ['\r\n720\r\n', 'Exit: 0'])
         # પુનરાવર્તન_મૂલ્ય 실행은 ઉપયોગકર્તા 힙/프레임을 매번 초기화한다.
-        for 수 in range(12):
+        for નંબર in range(12):
             મશીન.આદેશ('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         મશીન.આદેશ('java Calc nope guest', ['NumberFormatException', 'Exit: 1'])
         મશીન.આદેશ('java Calc 6', ['ArrayIndexOutOfBoundsException', 'Exit: 1'])
@@ -151,8 +151,8 @@ def 실행시험(종류):
         મશીન.આદેશ('.save', ['Too much input; original preserved'])
         મશીન.આદેશ('javac Hello.java', ['Compiled:', 'Exit: 0'])
         સંપાદન_મૂલ્ય(મશીન, 'Full.java', 'public class Full { public static void main(String[] args) {} }')
-        for 수 in range(3):
-            સંપાદન_મૂલ્ય(મશીન, 'f' + str(수), 'occupied')
+        for નંબર in range(3):
+            સંપાદન_મૂલ્ય(મશીન, 'f' + str(નંબર), 'occupied')
         મશીન.આદેશ('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
         મશીન.આદેશ('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in મશીન.લૉગ_પંક્તિ.decode('utf-8', 'replace')
@@ -177,12 +177,12 @@ def 주코드(ડેટા):
         સ્થિતિ_મૂલ્ય += 4
         return મૂલ્ય
     문자들 = {}
-    for 수 in range(1, 짧()):
+    for નંબર in range(1, 짧()):
         종류 = ડેટા[સ્થિતિ_મૂલ્ય]
         સ્થિતિ_મૂલ્ય += 1
         if 종류 == 1:
             લંબાઈ_મૂલ્ય = 짧()
-            문자들[수] = ડેટા[સ્થિતિ_મૂલ્ય:સ્થિતિ_મૂલ્ય + લંબાઈ_મૂલ્ય]
+            문자들[નંબર] = ડેટા[સ્થિતિ_મૂલ્ય:સ્થિતિ_મૂલ્ય + લંબાઈ_મૂલ્ય]
             સ્થિતિ_મૂલ્ય += લંબાઈ_મૂલ્ય
         elif 종류 in (7, 8): સ્થિતિ_મૂલ્ય += 2
         elif 종류 in (3, 9, 10, 12): સ્થિતિ_મૂલ્ય += 4
@@ -191,11 +191,11 @@ def 주코드(ડેટા):
     개수 = 짧()
     સ્થિતિ_મૂલ્ય += 개수 * 2
     assert 짧() == 0
-    for 수 in range(짧()):
+    for નંબર in range(짧()):
         짧()
         નામ = 짧()
         짧()
-        for 수 in range(짧()):
+        for નંબર in range(짧()):
             વિશેષતા_મૂલ્ય = 짧()
             માપ = 정()
             if 문자들[નામ] == b'main' and 문자들[વિશેષતા_મૂલ્ય] == b'Code':

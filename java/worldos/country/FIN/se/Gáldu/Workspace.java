@@ -18,13 +18,13 @@ public final class Workspace {
     private final JTextField path = new JTextField("Gáldu.java", 26);
     private final JTextField Namma = new JTextField("Gáldu", 15);
     private final JTextField Argumeanttat = new JTextField(25);
-    private final Properties messages = new Properties();
+    private final Properties Vuogádatdieđáhusat = new Properties();
     private final Path Máhppa = Paths.get(System.getProperty("user.home"), "workspace");
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private volatile Process process;
 
     private String label(String key) {
-        return messages.getProperty(key, key);
+        return Vuogádatdieđáhusat.getProperty(key, key);
     }
 
     private void append(String teaksta) {
@@ -51,7 +51,7 @@ public final class Workspace {
         } catch (Exception exception) { Meattáhus(exception); }
     }
 
-    private boolean save() {
+    private boolean Vurke_rievdadusaid() {
         try {
             Path Fiila = Máhppa.resolve(path.getText()).normalize();
             Files.createDirectories(Fiila.getParent());
@@ -74,7 +74,7 @@ public final class Workspace {
     }
 
     private void compile(boolean run) {
-        if (!save()) return;
+        if (!Vurke_rievdadusaid()) return;
         String Fiila = Máhppa.resolve(path.getText()).toString();
         String Luohkká = Namma.getText().trim();
         String teaksta = Argumeanttat.getText();
@@ -110,7 +110,7 @@ public final class Workspace {
         catch (Exception exception) { Meattáhus(exception); }
     }
 
-    private void choose() {
+    private void Vállje_fiilla() {
         JFileChooser chooser = new JFileChooser(Máhppa.toFile());
         if (chooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION) {
             path.setText(chooser.getSelectedFile().getAbsolutePath());
@@ -120,7 +120,7 @@ public final class Workspace {
 
     private void initialize() {
         try (Reader reader = new InputStreamReader(Workspace.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
-            messages.load(reader);
+            Vuogádatdieđáhusat.load(reader);
             Files.createDirectories(Máhppa);
         } catch (Exception exception) { throw new IllegalStateException(exception); }
         window.setTitle(label("workspace") + " · WorldOS " + label("identity"));
@@ -138,18 +138,18 @@ public final class Workspace {
         JPanel Fiila = new JPanel(new FlowLayout(FlowLayout.LEADING));
         Fiila.add(new JLabel(label("file"))); Fiila.add(path);
         panel.add(Fiila);
-        JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        button(toolbar, "open", () -> choose());
-        button(toolbar, "save", () -> save());
-        button(toolbar, "compile", () -> compile(false));
-        button(toolbar, "run", () -> compile(true));
-        button(toolbar, "stop", () -> Bisset());
-        button(toolbar, "terminal", () -> terminal());
-        panel.add(toolbar);
-        JPanel settings = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        settings.add(new JLabel(label("class"))); settings.add(Namma);
-        settings.add(new JLabel(label("arguments"))); settings.add(Argumeanttat);
-        panel.add(settings);
+        JPanel Reaidoholga_rievdadeapmái = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        button(Reaidoholga_rievdadeapmái, "open", () -> Vállje_fiilla());
+        button(Reaidoholga_rievdadeapmái, "save", () -> Vurke_rievdadusaid());
+        button(Reaidoholga_rievdadeapmái, "compile", () -> compile(false));
+        button(Reaidoholga_rievdadeapmái, "run", () -> compile(true));
+        button(Reaidoholga_rievdadeapmái, "stop", () -> Bisset());
+        button(Reaidoholga_rievdadeapmái, "terminal", () -> terminal());
+        panel.add(Reaidoholga_rievdadeapmái);
+        JPanel Ásahusat = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        Ásahusat.add(new JLabel(label("class"))); Ásahusat.add(Namma);
+        Ásahusat.add(new JLabel(label("arguments"))); Ásahusat.add(Argumeanttat);
+        panel.add(Ásahusat);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(Gáldu), new JScrollPane(output));
         split.setResizeWeight(0.72);
         window.add(panel, BorderLayout.NORTH);
@@ -159,8 +159,8 @@ public final class Workspace {
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         Gáldu.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         output.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
-        Dimension size = Toolkit.getDefaultToolkit().getScreenSize();
-        window.setSize(Math.min(1240, size.width - 40), Math.min(760, size.height - 60));
+        Dimension Sturrodat = Toolkit.getDefaultToolkit().getScreenSize();
+        window.setSize(Math.min(1240, Sturrodat.width - 40), Math.min(760, Sturrodat.height - 60));
         window.setLocationRelativeTo(null);
         window.setVisible(true);
         load();

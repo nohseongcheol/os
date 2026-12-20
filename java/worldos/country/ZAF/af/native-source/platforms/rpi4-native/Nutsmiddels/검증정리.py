@@ -24,7 +24,7 @@ def Loop():
         상대경로 = 'report.json' if Naam == 'boot' else Naam+'/report.json'
         data = json.loads((validering_pad/상대경로).read_text())
         if not data.get('passed') or data.get('kernel_sha256') != kern_huts:
-            raise SystemExit('현재 커널에 대한 성공 기록이 필요합니다: '+상대경로)
+            raise SystemExit('현재 커널에 대한 sukses 기록이 필요합니다: '+상대경로)
         기록들[Naam] = {'passed': True, 'report': 상대경로}
     tjek_naam = json.loads((validering_pad/'naming/report.json').read_text())
     if not tjek_naam['passed'] or not tjek_naam['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -49,21 +49,21 @@ def Loop():
     if sorted(tjek_verstel['resolutions']) != [[640,480],[1920,1080]]:
         raise SystemExit('두 해상도의 모서리 Grootte 조절 시험 필요')
     if not 예제검사.get('swing_example_korean_input_button_label_and_close') or 예제검사['examples_executed'] != 13:
-        raise SystemExit('한국어 Swing 창을 포함한 예제 13개 시험 필요')
+        raise SystemExit('한국어 Swing 창을 포함한 Voorbeelde 13개 시험 필요')
     if sorted(tjek_resolusie['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
         raise SystemExit('640×480, 1280×720, 1920×1080 werklik_data 화면 시험 필요')
     if 자바검사['korean_library_sha256'] != huts_lêer(Project_wortel/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 TERUG_VALUE 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java 시험 TERUG_VALUE 라이브러리가 바뀌었습니다.')
     for Naam in ('한국어통신시험','한국어예외시험'):
         if not any(inskrywing_VALUE['name']==Naam and inskrywing_VALUE.get('openjdk_output_equal') for inskrywing_VALUE in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+Naam)
     uitsondering_Lys = sorted(Pad.stem for Pad in (Project_wortel/'한국어자바/한국어/자체').glob('*uitsondering.java'))
     uitsondering_LOG = (validering_pad/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for Naam in uitsondering_Lys:
-        if '\n'+Naam+'\n' not in uitsondering_LOG: raise SystemExit('uitsondering genereer·잡기·설명 시험 필요: '+Naam)
+        if '\n'+Naam+'\n' not in uitsondering_LOG: raise SystemExit('uitsondering genereer·잡기·Beskrywing 시험 필요: '+Naam)
     명세 = json.loads((Project_wortel/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != huts_lêer(Project_wortel/'dist/jkoros-native-rpi4.img'):
-        raise SystemExit('배포 foto_VALUE huts_lêer 불일치')
+        raise SystemExit('Verdeling foto_VALUE huts_lêer 불일치')
     with zipfile.ZipFile(str(Project_wortel/'dist/jkoros-native-rpi4-boot.zip')) as bondel:
         if hashlib.sha256(bondel.read('kernel8.img')).hexdigest() != kern_huts:
             raise SystemExit('부팅 ZIP kern_VALUE 불일치')

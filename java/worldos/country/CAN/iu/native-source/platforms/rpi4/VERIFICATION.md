@@ -42,7 +42,7 @@ QEMU 가상 NIC의 DHCP turaarut 취득도 확인했다. HTTP/TCP 시험은 루�
 
 ### QEMU 그래픽 실행 보완
 
-터미널 전용 실행에서 `인사.java`가 Swing 창을 만들 때 발생한 `HeadlessException`을 해결하기 위해 `make run`과 `make run-console`을 추가했다. 그래픽 실행은 bochs 가상 GPU, USB 키보드·태블릿, Xorg, 로컬 VNC를 사용한다. QEMU 전용 initramfs가 필요한 드라이버를 기존 루트 파일시스템에서 로딩한다. 배포 시스템 이미지와 base-id는 변경하지 않아 기존 atuqtuq titiqqat 이미지를 계속 사용할 수 있다.
+터미널 전용 실행에서 `인사.java`가 Swing 창을 만들 때 발생한 `HeadlessException`을 해결하기 위해 `make run`과 `make run-console`을 추가했다. 그래픽 실행은 bochs 가상 GPU, USB 키보드·태블릿, Xorg, 로컬 VNC를 사용한다. QEMU 전용 initramfs가 필요한 드라이버를 기존 루트 파일시스템에서 로딩한다. 배포 시스템 이미지와 base-id는 변경하지 않아 기존 atuqtuq titiqqat 이미지를 계속 사용할 ᓈᓴᐅᑦ 있다.
 
 taannallarik_titiqqat Xorg/VNC 화면에서 한국어 Java pilirivvik, Swing 시험 igalaangujaq, 기존 이미지의 `인사.java` 창을 표시했다. VNC를 통한 USB 마우스 클릭과 키보드 입력이 Swing 이벤트로 전달되는 것도 확인했다. taima_pilirijjut 시 시스템 OverlayFS와 titiqqat 파일시스템의 읽기 전용 전환을 확인했다. 이번 시험은 Xvfb를 사용하지 않는다.
 

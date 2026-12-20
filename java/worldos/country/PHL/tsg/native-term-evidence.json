@@ -38,5 +38,267 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Kahatulan",
+      "가운데": "tungaan",
+      "높이": "tas",
+      "둘": "duwa",
+      "언어": "bahasa",
+      "오른쪽": "tū",
+      "왼쪽": "ha_lawah",
+      "이름": "ngan",
+      "하나": "hambuuk",
+      "한쌍": "pasang",
+      "나라": "hula",
+      "모양": "bantuk",
+      "사각형": "mustatil",
+      "색": "walna",
+      "소유자": "tagdapu",
+      "수량": "taud",
+      "크기": "sukuran",
+      "test_언어": "test_bahasa",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "tungaan",
+      "wikt/middle"
+    ],
+    "나라": [
+      "hula'",
+      "wikt-native/Tausug"
+    ],
+    "높이": [
+      "tas",
+      "wikt/height"
+    ],
+    "둘": [
+      "duwa",
+      "wikt/two",
+      {
+        "comparative_evidence": {
+          "etymon_id": "30558",
+          "form": "*duSa",
+          "language": "PAN",
+          "reference": "https://github.com/lexibank/acd/blob/16085f25f14b43878d3d84d484ee1092f9e40335/cldf/cognatesets.csv",
+          "relation": "cognate in reconstructed set"
+        },
+        "entry_language": "Tausug",
+        "form": "*duha",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ],
+    "모양": [
+      "bantuk",
+      "wikt-native/Tausug",
+      {
+        "entry_language": "Tausug",
+        "form": "bentuk",
+        "language": "ms",
+        "relation": "borrowed"
+      }
+    ],
+    "사각형": [
+      "mustatil",
+      "wikt-native/Tausug",
+      {
+        "entry_language": "Tausug",
+        "form": "مُسْتَطِيل",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "색": [
+      "walna'",
+      "wikt-native/Tausug",
+      {
+        "entry_language": "Tausug",
+        "form": "warna",
+        "language": "ms",
+        "relation": "borrowed"
+      }
+    ],
+    "소유자": [
+      "tagdapu",
+      "wikt-native/Tausug"
+    ],
+    "수량": [
+      "taud",
+      "wikt-native/Tausug"
+    ],
+    "언어": [
+      "bahasa",
+      "wikt/language",
+      {
+        "entry_language": "Tausug",
+        "form": "bahasa",
+        "language": "ms",
+        "relation": "borrowed"
+      }
+    ],
+    "오른쪽": [
+      "tū",
+      "wikt/right",
+      {
+        "entry_language_code": "tsg",
+        "form": "*təlu",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "ha lawah",
+      "panlex/207/tsg-000/200"
+    ],
+    "이름": [
+      "ngan",
+      "wikt/name"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "크기": [
+      "sukuran",
+      "wikt-native/Tausug"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "hambuuk",
+      "wikt/one"
+    ],
+    "한쌍": [
+      "pasang",
+      "wikt/pair",
+      {
+        "entry_language_code": "tsg",
+        "form": "*pasaŋ",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "wikt-native/Tausug/hula'": {
+      "url": "https://en.wiktionary.org/wiki/hula%27#Tausug",
+      "language": "tsg"
+    },
+    "wikt/height": {
+      "url": "https://en.wiktionary.org/wiki/height#English"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Tausug/bantuk": {
+      "url": "https://en.wiktionary.org/wiki/bantuk#Tausug",
+      "language": "tsg"
+    },
+    "wikt-native/Tausug/mustatil": {
+      "url": "https://en.wiktionary.org/wiki/mustatil#Tausug",
+      "language": "tsg"
+    },
+    "wikt-native/Tausug/walna'": {
+      "url": "https://en.wiktionary.org/wiki/walna%27#Tausug",
+      "language": "tsg"
+    },
+    "wikt-native/Tausug/tagdapu": {
+      "url": "https://en.wiktionary.org/wiki/tagdapu#Tausug",
+      "language": "tsg"
+    },
+    "wikt-native/Tausug/taud": {
+      "url": "https://en.wiktionary.org/wiki/taud#Tausug",
+      "language": "tsg"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Tausug/sukuran": {
+      "url": "https://en.wiktionary.org/wiki/sukuran#Tausug",
+      "language": "tsg"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_bahasa",
+      "subject_role": "언어",
+      "attestation": [
+        "bahasa",
+        "wikt/language",
+        {
+          "entry_language": "Tausug",
+          "form": "bahasa",
+          "language": "ms",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

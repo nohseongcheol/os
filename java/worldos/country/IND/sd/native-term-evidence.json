@@ -51,5 +51,743 @@
     "etymology_review": "pending",
     "whole_roles": 1088,
     "pending_roles": 2568
+  },
+  "residual_names": {
+    "global_roles": {
+      "둘": "ٻَه",
+      "색": "رنگ",
+      "설명": "تشريح",
+      "접두": "اڳياڙي",
+      "첫째": "پهريون",
+      "초": "في_سيڪنڊ",
+      "판번호": "ورجاءُ",
+      "하나": "هڪ",
+      "결과": "نتيجو",
+      "나누기": "ونڊ",
+      "나라": "ملڪ",
+      "더하기": "واڌو_جي_نشاني",
+      "둘째": "ٻيو",
+      "빼기": "ڪاٽو_جي_نشاني",
+      "셋째": "ٽيون",
+      "수": "عَدَدُ",
+      "시간": "وقت",
+      "예제": "نمونو",
+      "종류": "قسم",
+      "test_낱말": "test_لفظ",
+      "test_언어": "test_ٻولي",
+      "가운데": "وچ",
+      "간격": "وٿي_ڏيڻ",
+      "거짓": "غلط",
+      "계속": "جاري_رکو",
+      "깊이": "اونهائي",
+      "너비": "ويڪر",
+      "높이": "اوچائي",
+      "다음": "اڳيان_هلو",
+      "뒤로": "واپس_وڃو",
+      "방향": "طرف",
+      "새라이브러리": "نئين_لائبرري",
+      "성공": "ڪاميابي",
+      "수정": "بدل_سدل_ڪريو",
+      "아래": "ترُ",
+      "오류값": "چوڪ_جو_ڪوڊ",
+      "오른쪽": "ساڄو",
+      "왼쪽": "کاٻو",
+      "위": "مَٿ",
+      "위치": "بيهڪ",
+      "유니코드": "يونيڪوڊ",
+      "입력": "اِن_پُٽ",
+      "입력줄": "ان_پوٽ_ليڪ",
+      "자바": "جاوا",
+      "참": "صحيح",
+      "출력": "آئوٽ_پٽ",
+      "통신": "سنچار",
+      "특수": "خاص",
+      "파이썬": "Python",
+      "표": "تختي",
+      "플래그": "جهنڊيون",
+      "합": "جوڙ"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "وچ",
+      "ui/libreoffice/afed4dae060b4504"
+    ],
+    "간격": [
+      "وٿي ڏيڻ",
+      "ui/libreoffice/e94cca7ab8b39a8e"
+    ],
+    "값": [
+      "قدر",
+      "mw/redirect-value"
+    ],
+    "거짓": [
+      "غلط",
+      "ui/libreoffice/6b1ce6e34b2305b9"
+    ],
+    "결과": [
+      "نتيجو",
+      "wikt-native/Sindhi",
+      {
+        "entry_language": "Sindhi",
+        "form": "نَتِيجَة",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "계속": [
+      "جاري رکو",
+      "commonvoice/sd/pages/contribute/common.ftl#continue"
+    ],
+    "깊이": [
+      "اونهائي",
+      "ui/libreoffice/81f12a100b2e348a"
+    ],
+    "나누기": [
+      "ونڊ",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "ملڪ",
+      "wikt-native/Sindhi",
+      {
+        "entry_language": "Sindhi",
+        "form": "مُلْک",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "너비": [
+      "ويڪر",
+      "ui/libreoffice/dc80f64ce14149bb"
+    ],
+    "높이": [
+      "اوچائي",
+      "ui/libreoffice/b73fd14ac6541efd"
+    ],
+    "다음": [
+      "اڳيان هلو",
+      "commonvoice/sd/pages/demo.ftl#card-button-next"
+    ],
+    "더하기": [
+      "واڌو جي نشاني",
+      "cldr/annotation-➕"
+    ],
+    "둘": [
+      "ٻَه",
+      "wikt/two"
+    ],
+    "둘째": [
+      "ٻيو",
+      "wikt-native/Sindhi",
+      {
+        "entry_language": "Sindhi",
+        "form": "𑀩𑀻𑀅",
+        "language": "pra",
+        "relation": "inherited"
+      }
+    ],
+    "뒤로": [
+      "واپس وڃو",
+      "commonvoice/sd/pages/demo.ftl#card-button-back"
+    ],
+    "방향": [
+      "طرف",
+      "ui/libreoffice/10083f0d7768a0dd"
+    ],
+    "빼기": [
+      "ڪاٽو جي نشاني",
+      "cldr/annotation-➖"
+    ],
+    "사전": [
+      "ڊڪشنري",
+      "ui/libreoffice/6115ee9293292e86"
+    ],
+    "새라이브러리": [
+      "نئين لائبرري",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "색": [
+      "رنگ",
+      "wd/Q1075",
+      {
+        "entry_language": "Sindhi",
+        "form": "𑀭𑀁𑀕",
+        "language": "pra",
+        "relation": "inherited"
+      }
+    ],
+    "설명": [
+      "تشريح",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "ڪاميابي",
+      "commonvoice/sd/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "ٽيون",
+      "plm/28612062/snd-000"
+    ],
+    "수": [
+      "عَدَدُ",
+      "plm/37301377/snd-000"
+    ],
+    "수정": [
+      "بدل سدل ڪريو",
+      "ui/libreoffice/e7f16165711fa81c"
+    ],
+    "시간": [
+      "وقت",
+      "plm/28534963/snd-000",
+      {
+        "entry_language_code": "sd",
+        "form": "وَقْت",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "아래": [
+      "ترُ",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "언어": [
+      "ٻولي",
+      "mw/pagelang-language"
+    ],
+    "예제": [
+      "نمونو",
+      "wikt-native/Sindhi",
+      {
+        "entry_language": "Sindhi",
+        "form": "نمونه",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "오류값": [
+      "چوڪ جو ڪوڊ",
+      "ui/libreoffice/a676c1110a71c34f"
+    ],
+    "오른쪽": [
+      "ساڄو",
+      "ui/libreoffice/b7d81ff3022e008d"
+    ],
+    "왼쪽": [
+      "کاٻو",
+      "ui/libreoffice/66987b005f92fa4e"
+    ],
+    "위": [
+      "مَٿ",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "위치": [
+      "بيهڪ",
+      "ui/libreoffice/eeb059cb9a8c43fc"
+    ],
+    "유니코드": [
+      "يونيڪوڊ",
+      "ui/libreoffice/680f90bb786e8f2c"
+    ],
+    "이름": [
+      "نالو",
+      "wd/Q82799",
+      {
+        "entry_language": "Sindhi",
+        "form": "नामन्",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "입력": [
+      "اِن پُٽ",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "입력줄": [
+      "ان پوٽ ليڪ",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자바": [
+      "جاوا",
+      "wd/Q251"
+    ],
+    "접두": [
+      "اڳياڙي",
+      "mw/interwiki-prefix-label"
+    ],
+    "조건": [
+      "حالت",
+      "ui/libreoffice/63e3e04968c904ad"
+    ],
+    "종류": [
+      "قسم",
+      "wikt-native/Sindhi",
+      {
+        "entry_language": "Sindhi",
+        "form": "قِسْم",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "참": [
+      "صحيح",
+      "ui/libreoffice/9f9fa95c9ef33971"
+    ],
+    "참조": [
+      "حوالو",
+      "ui/libreoffice/f1ed8142e63429c0"
+    ],
+    "첫째": [
+      "پهريون",
+      "wikt/first"
+    ],
+    "초": [
+      "في سيڪنڊ",
+      "cldr/duration-second"
+    ],
+    "출력": [
+      "آئوٽ پٽ",
+      "ui/libreoffice/5da14f20831f17a5"
+    ],
+    "통신": [
+      "سنچار",
+      "ui/libreoffice/38d789ae55867e43"
+    ],
+    "특수": [
+      "خاص",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "ورجاءُ",
+      "mw/version-software-version"
+    ],
+    "표": [
+      "تختي",
+      "ui/libreoffice/976fe587f6e22673"
+    ],
+    "플래그": [
+      "جهنڊيون",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "하나": [
+      "هڪ",
+      "wikt/one",
+      {
+        "entry_language": "Sindhi",
+        "form": "एक्क",
+        "language": "inc-apa",
+        "relation": "inherited"
+      }
+    ],
+    "합": [
+      "جوڙ",
+      "ui/libreoffice/7c479273f4bb9e78"
+    ]
+  },
+  "dictionary_sources": {
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/afed4dae060b4504": {
+      "component": "sc",
+      "context": "databaroptions|axis_pos",
+      "korean": "가운데",
+      "msgid": "Middle",
+      "roles": [
+        "가운데"
+      ]
+    },
+    "ui/libreoffice/e94cca7ab8b39a8e": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "ui/libreoffice/6b1ce6e34b2305b9": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_FALSE",
+      "korean": "거짓",
+      "msgid": "False",
+      "roles": [
+        "거짓"
+      ]
+    },
+    "wikt-native/Sindhi/نتيجو": {
+      "url": "https://en.wiktionary.org/wiki/%D9%86%D8%AA%D9%8A%D8%AC%D9%88#Sindhi",
+      "language": "sd"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "commonvoice/sd/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sd/pages/contribute/common.ftl"
+    },
+    "ui/libreoffice/81f12a100b2e348a": {
+      "component": "svx",
+      "context": "extrustiondepthdialog|label2",
+      "korean": "깊이",
+      "msgid": "Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/Sindhi/ملڪ": {
+      "url": "https://en.wiktionary.org/wiki/%D9%85%D9%84%DA%AA#Sindhi",
+      "language": "sd"
+    },
+    "ui/libreoffice/dc80f64ce14149bb": {
+      "component": "svx",
+      "context": "compressgraphicdialog|label3",
+      "korean": "너비:",
+      "msgid": "Width:",
+      "roles": [
+        "너비"
+      ]
+    },
+    "ui/libreoffice/b73fd14ac6541efd": {
+      "component": "svx",
+      "context": "compressgraphicdialog|label4",
+      "korean": "높이:",
+      "msgid": "Height:",
+      "roles": [
+        "높이"
+      ]
+    },
+    "commonvoice/sd/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sd/pages/demo.ftl"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Sindhi/ٻيو": {
+      "url": "https://en.wiktionary.org/wiki/%D9%BB%D9%8A%D9%88#Sindhi",
+      "language": "sd"
+    },
+    "commonvoice/sd/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sd/pages/demo.ftl"
+    },
+    "ui/libreoffice/10083f0d7768a0dd": {
+      "component": "sc",
+      "context": "filldlg|label1",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "ui/libreoffice/6115ee9293292e86": {
+      "component": "svtools",
+      "context": "STR_SVT_COLLATE_DICTIONARY",
+      "korean": "사전",
+      "msgid": "Dictionary",
+      "roles": [
+        "사전"
+      ]
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "commonvoice/sd/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sd/pages/contribute/common.ftl"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "ui/libreoffice/e7f16165711fa81c": {
+      "component": "sfx2",
+      "context": "STR_GID_MODIFY",
+      "korean": "수정",
+      "msgid": "Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "wikt-native/Sindhi/نمونو": {
+      "url": "https://en.wiktionary.org/wiki/%D9%86%D9%85%D9%88%D9%86%D9%88#Sindhi",
+      "language": "sd"
+    },
+    "ui/libreoffice/a676c1110a71c34f": {
+      "component": "dbaccess",
+      "context": "STR_EXCEPTION_ERRORCODE",
+      "korean": "오류 코드",
+      "msgid": "Error code",
+      "roles": [
+        "오류값"
+      ]
+    },
+    "ui/libreoffice/b7d81ff3022e008d": {
+      "component": "svx",
+      "context": "RID_SVXITEMS_PAGE_USAGE_RIGHT",
+      "korean": "오른쪽",
+      "msgid": "Right",
+      "roles": [
+        "오른쪽"
+      ]
+    },
+    "ui/libreoffice/66987b005f92fa4e": {
+      "component": "svx",
+      "context": "RID_SVXITEMS_PAGE_USAGE_LEFT",
+      "korean": "왼쪽",
+      "msgid": "Left",
+      "roles": [
+        "왼쪽"
+      ]
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/libreoffice/eeb059cb9a8c43fc": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "위치",
+      "msgid": "Position",
+      "roles": [
+        "위치"
+      ]
+    },
+    "ui/libreoffice/680f90bb786e8f2c": {
+      "component": "svtools",
+      "context": "STR_SVT_COLLATE_UNICODE",
+      "korean": "유니코드",
+      "msgid": "Unicode",
+      "roles": [
+        "유니코드"
+      ]
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "wd/Q251": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q251.json",
+      "revision": 2582093256
+    },
+    "ui/libreoffice/63e3e04968c904ad": {
+      "component": "svx",
+      "context": "adddataitemdialog|calculatecond",
+      "korean": "조건",
+      "msgid": "Condition",
+      "roles": [
+        "조건"
+      ]
+    },
+    "wikt-native/Sindhi/قسم": {
+      "url": "https://en.wiktionary.org/wiki/%D9%82%D8%B3%D9%85#Sindhi",
+      "language": "sd"
+    },
+    "ui/libreoffice/9f9fa95c9ef33971": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_TRUE",
+      "korean": "참",
+      "msgid": "True",
+      "roles": [
+        "참"
+      ]
+    },
+    "ui/libreoffice/f1ed8142e63429c0": {
+      "component": "svx",
+      "context": "RID_STR_DATANAV_SUBM_REF",
+      "korean": "참조: ",
+      "msgid": "Reference: ",
+      "roles": [
+        "참조"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "ui/libreoffice/5da14f20831f17a5": {
+      "component": "dbaccess",
+      "context": "directsqldialog|label3",
+      "korean": "출력",
+      "msgid": "Output",
+      "roles": [
+        "출력"
+      ]
+    },
+    "ui/libreoffice/38d789ae55867e43": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_COMMUNICATION",
+      "korean": "통신",
+      "msgid": "Communication",
+      "roles": [
+        "통신"
+      ]
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "ui/libreoffice/976fe587f6e22673": {
+      "component": "svx",
+      "context": "RID_RSC_TABWIN_PREFIX",
+      "korean": "표",
+      "msgid": "Table",
+      "roles": [
+        "표"
+      ]
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "ui/libreoffice/7c479273f4bb9e78": {
+      "component": "sc",
+      "context": "consolidatedialog|func",
+      "korean": "합",
+      "msgid": "Sum",
+      "roles": [
+        "합"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_لفظ",
+      "subject_role": "단어",
+      "attestation": [
+        "لفظ",
+        "wikt-native/Sindhi",
+        {
+          "entry_language": "Sindhi",
+          "form": "لَفْظ",
+          "language": "fa-cls",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "wikt-native/Sindhi/لفظ": {
+          "url": "https://en.wiktionary.org/wiki/%D9%84%D9%81%D8%B8#Sindhi",
+          "language": "sd"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_ٻولي",
+      "subject_role": "언어",
+      "attestation": [
+        "ٻولي",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

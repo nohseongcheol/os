@@ -11,7 +11,7 @@ public final class nasc {
         } catch (java.io.IOException ERREÁID) { throw CONVERT_eisceacht.I_O(ERREÁID); }
         catch (RuntimeException ERREÁID) { throw CONVERT_eisceacht.Rith_ordú(ERREÁID); }
     }
-    public 입력흐름 입력() throws I_O_eisceacht {
+    public 입력흐름 ionchur() throws I_O_eisceacht {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException ERREÁID) { throw CONVERT_eisceacht.I_O(ERREÁID); }
         catch (RuntimeException ERREÁID) { throw CONVERT_eisceacht.Rith_ordú(ERREÁID); }

@@ -1,0 +1,353 @@
+{
+  "status_definitions": {
+    "fully_localized": "No Hangul identifiers, file basenames or directory components in the hash-checked shipped source.",
+    "partially_localized": "Additional functional naming work was applied; Hangul names remain.",
+    "published_language_names_only": "The only roles added were Java or Python spellings, and no other name was corrected.",
+    "undetermined_language": "The distribution declares its language as und.",
+    "unchanged": "No applicable functional or programming-language name change was published."
+  },
+  "remaining_roles": "verification/dictionary-remaining-roles.tsv",
+  "distinct_remaining_names_by_kind": {
+    "directories": 43,
+    "filenames": 392,
+    "identifiers": 3438
+  },
+  "date": "2026-12-14",
+  "baseline": "verification/korean-names-after.tsv",
+  "actual_after": "verification/dictionary-names-after.tsv",
+  "edition_differences": "verification/dictionary-name-changes.tsv",
+  "display_labels": "Unicode CLDR 48 Korean territory and language names, using English CLDR or ISO 639-3 as needed.",
+  "scope": "Native source layers outside KOR with a non-ko language and at least one Hangul identifier or path component in the baseline.",
+  "baseline_scope": {
+    "editions": 1389,
+    "territories": 205,
+    "language_script_tags": 775
+  },
+  "changed": {
+    "editions": 1383,
+    "territories": 202,
+    "language_script_tags": 774
+  },
+  "changed_editions_with_lower_hangul_name_counts": 1383,
+  "fully_localized": {
+    "editions": 156,
+    "territories": 91,
+    "language_script_tags": 6
+  },
+  "still_with_hangul_names": {
+    "editions": 1233,
+    "territories": 199,
+    "language_script_tags": 769
+  },
+  "completion_by_language": {
+    "nl": 15,
+    "pt": 24,
+    "ar": 60,
+    "ru": 26,
+    "it": 18,
+    "tr": 13
+  },
+  "status_counts": {
+    "fully_localized": 156,
+    "partially_localized": 1058,
+    "published_language_names_only": 169,
+    "undetermined_language": 6
+  },
+  "untargeted_native_editions": 438,
+  "untargeted_name_counts_changed": [],
+  "baseline_per_edition_unique_sums": {
+    "korean_identifiers": 3938402,
+    "korean_filenames": 392960,
+    "korean_directories": 46940
+  },
+  "actual_per_edition_unique_sums": {
+    "korean_identifiers": 3691463,
+    "korean_filenames": 379136,
+    "korean_directories": 41803
+  },
+  "removed_per_edition_unique_sums": {
+    "korean_identifiers": 246939,
+    "korean_filenames": 13824,
+    "korean_directories": 5137
+  },
+  "files_verified_in_target": 729101,
+  "all_native_editions_audited": 1827,
+  "all_native_files_verified": 958944,
+  "historical_and_modern_evidence": {
+    "source_snapshot": "naming/native-dictionary-terms.json",
+    "languages_with_attested_local_vocabulary_in_snapshot": 626,
+    "attested_local_role_pairs_in_snapshot": 25937,
+    "historical_relations_in_snapshot": 4798,
+    "matched_role_pairs_by_source_family": {
+      "cldr": 911,
+      "commonvoice": 956,
+      "community": 57,
+      "comparative": 5,
+      "mw": 1299,
+      "number-tables": 555,
+      "panlex": 214,
+      "plm": 631,
+      "pollex": 1,
+      "technology": 1431,
+      "ui": 5130,
+      "wd": 878,
+      "wikt": 3304,
+      "wikt-fr": 186,
+      "wikt-native": 1726
+    },
+    "local_role_spellings_in_deployed_name_tables": 15783,
+    "evidence_count_basis": "Distinct language, role and spelling matches in shipped native.json identifier tables. Source presence is independently counted by the before/after code and path audit.",
+    "language_tags_with_attested_local_mappings": 626,
+    "matched_lexemes_with_historical_evidence": 2970,
+    "language_tags_with_matched_historical_evidence": 353,
+    "lexical_notes_with_attested_word_histories": 29,
+    "locally_named_test_subjects": 662,
+    "programming_language_role_pairs_matched": 1501
+  },
+  "checks": {
+    "changed_editions": {
+      "editions": 1383,
+      "distinct_launchers_compiled": 467,
+      "distinct_managed_suites_with_47_assertions": 1065,
+      "distinct_virtualbox_suites_passed": 465,
+      "editions_with_zero_hangul_in_launcher": 261
+    },
+    "production_arm64_boots": {
+      "country/BFA/dyu": {
+        "source_sha256": "44ef27953b26f20237eaaf6322879e5146d9a011965e9d9ded033050aae4243f",
+        "launcher_sha256": "012397ca093adc01abaae984e991638906e1c6c31050f5773299ce87bc27509f",
+        "kernel_sha256": "7741aca0a15672398a17bb7d6d31b4707ce7c78c1c3b66875ea21235ebe08c5a",
+        "booted": true,
+        "locale_sample_utf8_file_roundtrip": true,
+        "localized_guest_javac_java": true,
+        "localized_guest_python": true,
+        "localized_guest_c": true
+      },
+      "country/BGR": {
+        "source_sha256": "ce16927b4f892cd00278d55660fcfe3e205a9a5b9d5ed91242710fa05d263dd6",
+        "launcher_sha256": "bb718b362ccf051afb8cb9d45bc83a5a6ba653d37ff4eed94aab9e066fb75b86",
+        "kernel_sha256": "cc7f82271dd9565ebf218f39da037344f5e906f72fd4154c0cc90841ebe3c5d9",
+        "booted": true,
+        "locale_sample_utf8_file_roundtrip": true,
+        "localized_guest_javac_java": true,
+        "localized_guest_python": true,
+        "localized_guest_c": true
+      },
+      "country/BLR": {
+        "source_sha256": "4971b2030c16495e7487115a04ce59e6a2185646d53c2bc3e3d16f08c94daf1d",
+        "launcher_sha256": "9dee549802e1c25dbb0baa0aa9fa16a7a64c549abc517aae0657badb3312e181",
+        "kernel_sha256": "6cd4bbaf6f3d3218f5368f267b8c4bc52f56f2041cfb178b7a2d216f44ac841c",
+        "booted": true,
+        "locale_sample_utf8_file_roundtrip": true,
+        "localized_guest_javac_java": true,
+        "localized_guest_python": true,
+        "localized_guest_c": true
+      },
+      "country/BRA": {
+        "source_sha256": "eebe42ac8c76beda4def047e7c25a673459ba6970f254b3775fcbafb0521f0a9",
+        "launcher_sha256": "2108dd3253f1610b244e6b68be77a4ad1feda53ca13f5698e43ed8f966d5375a",
+        "kernel_sha256": "2c308f88a7f653de8d638c0e4c864502fed34e0a6d49dd96105897edd807cc43",
+        "booted": true,
+        "locale_sample_utf8_file_roundtrip": true,
+        "localized_guest_javac_java": true,
+        "localized_guest_python": true,
+        "localized_guest_c": true
+      },
+      "country/CAN/crk": {
+        "source_sha256": "d2ae3b7d1970a9a8e0da6e457986a88cb6c63ee0fb6ac7bf1a90e59e7c9ad03a",
+        "launcher_sha256": "35b5824fa963a0bdbe993ee98bc9a762ba684d046fb699fde72e83d1b887bbc8",
+        "kernel_sha256": "b18cf0379fe8d2184a1affca3728e5895e01f0e90e4bcf6136f19c22de172d33",
+        "booted": true,
+        "locale_sample_utf8_file_roundtrip": true,
+        "localized_guest_javac_java": true,
+        "localized_guest_python": true,
+        "localized_guest_c": true
+      },
+      "country/EGY": {
+        "source_sha256": "3cfa715e0c6bd9e8bfe74d02b0bcd9335e697041616131a6d64b4fee1cf7fb36",
+        "launcher_sha256": "0257942c5c0616bff7052c93420480b2e23daeeabffb7c18fb6305d85635b8ce",
+        "kernel_sha256": "94016cb7bd0b59e280832f43531468b25263da7aa0393a50a6f8752c4c8d65ad",
+        "booted": true,
+        "locale_sample_utf8_file_roundtrip": true,
+        "localized_guest_javac_java": true,
+        "localized_guest_python": true,
+        "localized_guest_c": true
+      },
+      "country/ITA": {
+        "source_sha256": "1f491d4cf54a838f3256a7d07dbdf99ac5ab6d17b38186c91897dd18b8ee7783",
+        "launcher_sha256": "dbed1d396285a72a7bc6b65be7719883dbf65a5be0adb17f37d60d0ebd7b21ee",
+        "kernel_sha256": "c7bbd229e2a3debcedb362a1b720d1ff5bfaf1daac8598b955d318c69ef6a158",
+        "booted": true,
+        "locale_sample_utf8_file_roundtrip": true,
+        "localized_guest_javac_java": true,
+        "localized_guest_python": true,
+        "localized_guest_c": true
+      },
+      "country/NLD": {
+        "source_sha256": "ae6de1395760753de2466e8c5659c73f5139664dd3f5b8711aa8e3ebd6b418d8",
+        "launcher_sha256": "d1351e61e8f4e7ec075305215913e73d19e2bb4ad56c33c5eb35d4b3bd422542",
+        "kernel_sha256": "bb75a4a85b81ed0bcc11791ca8191c46729943fb67ab677b024b9b15eee0c682",
+        "booted": true,
+        "locale_sample_utf8_file_roundtrip": true,
+        "localized_guest_javac_java": true,
+        "localized_guest_python": true,
+        "localized_guest_c": true
+      },
+      "country/PRT": {
+        "source_sha256": "9da6c035622083619d5cdc1012f5b9a69411812d77060b8f8dd26e4e31c28730",
+        "launcher_sha256": "c136f591be2ae5a56f0f4d6d94628ee4eb9df5fa0b9590c22e95b52f47e80918",
+        "kernel_sha256": "473ed6d3c4c7755f91b470436253b1399489e69fae6ab0297fafc3ca2702e2a8",
+        "booted": true,
+        "locale_sample_utf8_file_roundtrip": true,
+        "localized_guest_javac_java": true,
+        "localized_guest_python": true,
+        "localized_guest_c": true
+      },
+      "country/RUS": {
+        "source_sha256": "2c11d19c36702ba4cda8f2ef0975b50f60c4df2fd11d042bdf19a9b2d3625bf9",
+        "launcher_sha256": "302c749b3c4e260db3aaa42d1d640c439c6aa57a58f560fb2a8811f20a7eaf4c",
+        "kernel_sha256": "fe2dbee8c0b80d54cc9f3743036d7d1c13221719c3cc112ec0078ffd336dcf4b",
+        "booted": true,
+        "locale_sample_utf8_file_roundtrip": true,
+        "localized_guest_javac_java": true,
+        "localized_guest_python": true,
+        "localized_guest_c": true
+      },
+      "country/SLV/ccr": {
+        "source_sha256": "c738708a1ffc5dbc1ef0f099bd7ecb66106e54dbee796d04c3a8ea15f60015c9",
+        "launcher_sha256": "35b5824fa963a0bdbe993ee98bc9a762ba684d046fb699fde72e83d1b887bbc8",
+        "kernel_sha256": "478a69341fdb5abeebbdca2a233400c9befae78b68bc13ef70e5e249ef74e893",
+        "booted": true,
+        "locale_sample_utf8_file_roundtrip": true,
+        "localized_guest_javac_java": true,
+        "localized_guest_python": true,
+        "localized_guest_c": true
+      },
+      "country/TUR": {
+        "source_sha256": "afbce68efaa088cc6c6215bb355a258ab3e472d0d7ef737e1603194901899a5a",
+        "launcher_sha256": "f11807fd87fa5a004c9d2ecfd36da0c6bae1e17f90e06c1df42dae95b84769c0",
+        "kernel_sha256": "134574554012b1d86fee6d362d8e8390dce03b4b05ae9ce0d6f53d29c0843e9f",
+        "booted": true,
+        "locale_sample_utf8_file_roundtrip": true,
+        "localized_guest_javac_java": true,
+        "localized_guest_python": true,
+        "localized_guest_c": true
+      },
+      "country/UGA/ach": {
+        "source_sha256": "ab71920ea9253f82146c49b0434c9c5417a99a20d2bda4c927e8a095f50fa289",
+        "launcher_sha256": "35b5824fa963a0bdbe993ee98bc9a762ba684d046fb699fde72e83d1b887bbc8",
+        "kernel_sha256": "498dd4e913c426cb8bbf09efce8702a77b61975d6ccba43fddbf36774c053423",
+        "booted": true,
+        "locale_sample_utf8_file_roundtrip": true,
+        "localized_guest_javac_java": true,
+        "localized_guest_python": true,
+        "localized_guest_c": true
+      },
+      "country/UKR": {
+        "source_sha256": "3bd4b167617eb4e28c2f6e0209bcd5302008340ead98f8c9e424e992dde8624f",
+        "launcher_sha256": "0ed48a261b7b4d71ed05d79f95fd6558ae31aa230029f4f19eafb7c866f7e548",
+        "kernel_sha256": "9feb28213c058ca85f98ee9dfcde8596543d56ffc707b00f01fe4d5df375686a",
+        "booted": true,
+        "locale_sample_utf8_file_roundtrip": true,
+        "localized_guest_javac_java": true,
+        "localized_guest_python": true,
+        "localized_guest_c": true
+      },
+      "country/USA/mww": {
+        "source_sha256": "1978aff1cc2d069791232f7681f462adc53cd45d7978b2609435a19fda67c764",
+        "launcher_sha256": "999291595996268ad36d6abbcc569cb401ff98bedd244c3d585060cbceb50887",
+        "kernel_sha256": "de2e4799280dfdd4fa4b13230c0654f5cdd61b2a14ad7c96b8098a8292776dd7",
+        "booted": true,
+        "locale_sample_utf8_file_roundtrip": true,
+        "localized_guest_javac_java": true,
+        "localized_guest_python": true,
+        "localized_guest_c": true
+      }
+    },
+    "python_source_syntax": {
+      "editions": 1383,
+      "python_files": 201918,
+      "distinct_python_files_compiled": 48847,
+      "errors": []
+    },
+    "regression_tests": {
+      "worldos": 69,
+      "native": 9
+    },
+    "compiler_regressions": {
+      "BRA": {
+        "passed": true,
+        "tests": 25
+      },
+      "EGY": {
+        "passed": true,
+        "tests": 25
+      },
+      "ITA": {
+        "passed": true,
+        "tests": 25
+      },
+      "NLD": {
+        "passed": true,
+        "tests": 25
+      },
+      "PRT": {
+        "passed": true,
+        "tests": 25
+      },
+      "RUS": {
+        "passed": true,
+        "tests": 25
+      },
+      "TUR": {
+        "passed": true,
+        "tests": 25
+      }
+    },
+    "posix_cross_compilation": {
+      "editions": 1827,
+      "translation_units": 7308,
+      "distinct_compilations": 1689,
+      "failures": []
+    },
+    "machine_entry_points": {
+      "editions": 1827,
+      "compatibility_exports": 231785,
+      "distinct_board_objects": 407,
+      "function_address_pairs": 6643
+    },
+    "names_still_applicable_on_second_pass": 0,
+    "editions_requiring_additional_test_discovery_repair_after_application": 0,
+    "editions_with_reconciled_evidence": 1383,
+    "repeated_guest_probes": {
+      "country/UGA/ach": {
+        "original_exit": -1004,
+        "passed_on_sequential_retry": true,
+        "same_kernel_and_source": true
+      }
+    }
+  },
+  "language_undetermined_editions": [
+    "country/ATA",
+    "country/ATA/und",
+    "country/BVT",
+    "country/HMD",
+    "country/HMD/und",
+    "country/SGS"
+  ],
+  "snapshot_sha256": "327990f6ef581b748bdf91ebe544762bd5da81fd6c71e52f26c828e23b8a36bd",
+  "naming_input_sha256": {
+    "native/inputs/arabic-kernel-roles.tsv": "81d61902b2e00937d3227dfb4f2ee1ff54a30143fe376f5c516bc2b53fabee99",
+    "native/inputs/dutch-kernel-roles.tsv": "c0b02f53c470c59a25259abd1d61f6f9da009eb9bccd08e2ee82a14ecba5f261",
+    "native/inputs/italian-kernel-roles.tsv": "e130ea03d7ce224728a9006984a62de81a4ccb0679b4512871949548ec9a21e7",
+    "native/inputs/portuguese-kernel-roles.tsv": "40332fdc28e804e95d03fec706563d2ab509d5b55fdbd43ebf78b1a77c00f957",
+    "native/inputs/russian-kernel-roles.tsv": "adb0efad60c54db6dca0d6e9434d4d7a89728bed1732a2f6ea9f50c1c370c035",
+    "native/inputs/turkish-kernel-roles.tsv": "7ab0872ed145e889274cf7ec17c2b191c392f275a6cedb3b8a41208d4d15605d",
+    "native/inputs/kernel-role-corrections.tsv": "90b8d2b606970c27e90841843f6c32e987b143e577236ad8360c01961cc5c763",
+    "native/inputs/kernel-community-terms.tsv": "6a2a4e6b23dd46902dd149fc2f4bb8a69e6c6ca18e30ef7fcd860ef866e151bf",
+    "native/inputs/kernel-dictionary-senses.tsv": "1502626d06af707fd237a8ced562b58968ed9a88b1bdacbc00090ca9c0c8f8fc",
+    "native/inputs/kernel-french-senses.tsv": "05f016b18239056faeb5539345404ad4480cc611303c0c8c62f75cb14683a495",
+    "native/inputs/kernel-semantic-concepts.tsv": "e226258523472958a517b6b67c5a674afd78fd89ec7c03eb4d7d1be3c79c1fc6",
+    "native/inputs/term-evidence.json": "b0e9d2cce4e87f03f08759c21ce32383cf0ef0c1b9a0f36a36495dd004141c5b"
+  }
+}

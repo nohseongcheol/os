@@ -21,19 +21,19 @@ def Ажиллуулах():
               'kernel_sha256': hashlib.sha256((기준 / 'build/kernel8.img').read_bytes()).hexdigest()}
     대화기록 = bytearray()
     자바원문 = 결과자료 / '꾸러미시험.java'
-    자바원문.write_text('public class 꾸러미시험 { public static void main(String[] 인수) throws Exception { 한국어.자체.출력.бичих_мөр("JAR Гүйцэтгэх_команд: " + 인수[0]); 한국어.자체.Файл.Бичих("jar.txt", "자체 кернел_утга Файл"); 한국어.자체.출력.бичих_мөр(한국어.자체.Файл.Унших("jar.txt")); } }', encoding='utf-8')
+    자바원문.write_text('public class 꾸러미시험 { public static void main(String[] 인수) throws Exception { 한국어.자체.Хариу.бичих_мөр("JAR Гүйцэтгэх_команд: " + 인수[0]); 한국어.자체.Файл.Бичих("jar.txt", "자체 кернел_утга Файл"); 한국어.자체.Хариу.бичих_мөр(한국어.자체.Файл.Унших("jar.txt")); } }', encoding='utf-8')
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준/'build/java-library/classes'), '-d', str(결과자료), str(자바원문)])
     Архив = io.BytesIO()
     with zipfile.ZipFile(Архив, 'w', zipfile.ZIP_DEFLATED) as 자바꾸러미:
         자바꾸러미.writestr('META-INF/MANIFEST.MF', 'Manifest-Version: 1.0\r\nMain-Class: 꾸러미시험\r\n\r\n')
         자바꾸러미.write(str(결과자료/'꾸러미시험.class'), '꾸러미시험.class')
     with socket.socket() as 임시자원:
-        임시자원.bind(('127.0.0.1', 0)); 접속번호 = 임시자원.getsockname()[1]
+        임시자원.bind(('127.0.0.1', 0)); Портын_дугаар = 임시자원.getsockname()[1]
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1', 0)); сервер_урсгал_порт = 임시자원.getsockname()[1]
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as 임시자원:
         임시자원.bind(('127.0.0.1', 0)); 서버전문접속번호 = 임시자원.getsockname()[1]
-    with 통신다리(접속번호, ['tcp:{}:9300'.format(сервер_урсгал_порт), 'udp:{}:9301'.format(서버전문접속번호)], авах=True) as 연결다리:
+    with 통신다리(Портын_дугаар, ['tcp:{}:9300'.format(сервер_урсгал_порт), 'udp:{}:9301'.format(서버전문접속번호)], авах=True) as 연결다리:
         үйл_явц = subprocess.Popen(Тушаал() + ['-display', 'none', '-monitor', 'none', '-serial', 'stdio'] + 연결다리.전달인수(),
                                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
         сонгогч = selectors.DefaultSelector(); сонгогч.register(үйл_явц.stdout, selectors.EVENT_READ)
@@ -51,11 +51,11 @@ def Ажиллуулах():
             үйл_явц.stdin.write(Шугам.encode() + b'\n'); үйл_явц.stdin.flush(); return 수신하기()
         try:
             수신하기(); assert 'FTP listening' in бүрхүүл('ftpd start')
-            файл_дамжуулах_холболт = ftplib.FTP(); файл_дамжуулах_холболт.encoding = 'utf-8'; файл_дамжуулах_холболт.connect('127.0.0.1', 접속번호, timeout=20); файл_дамжуулах_холболт.login()
+            файл_дамжуулах_холболт = ftplib.FTP(); файл_дамжуулах_холболт.encoding = 'utf-8'; файл_дамжуулах_холболт.connect('127.0.0.1', Портын_дугаар, timeout=20); файл_дамжуулах_холболт.login()
             ашигтай_ачаалал_өгөгдөл = bytes(range(256)) * 32
             файл_дамжуулах_холболт.storbinary('STOR binary.dat', io.BytesIO(ашигтай_ачаалал_өгөгдөл))
-            결과 = bytearray(); файл_дамжуулах_холболт.retrbinary('RETR binary.dat', 결과.extend)
-            assert 결과 == ашигтай_ачаалал_өгөгдөл; assert файл_дамжуулах_холболт.size('binary.dat') == len(ашигтай_ачаалал_өгөгдөл)
+            дүн = bytearray(); файл_дамжуулах_холболт.retrbinary('RETR binary.dat', дүн.extend)
+            assert дүн == ашигтай_ачаалал_өгөгдөл; assert файл_дамжуулах_холболт.size('binary.dat') == len(ашигтай_ачаалал_өгөгдөл)
             баталгаажуулалт_тайлан['checks'].append('real TCP PASV binary STOR/RETR and SIZE, 8192 bytes including SLIP escapes')
             файл_дамжуулах_холболт.storbinary('STOR 한글.txt', io.BytesIO('안녕하세요 😀\n'.encode()))
             assert '안녕하세요 😀' in бүрхүүл('cat 한글.txt')
@@ -65,17 +65,17 @@ def Ажиллуулах():
             try: файл_дамжуулах_холболт.storbinary('STOR binary.dat', io.BytesIO(b'x' * 16385))
             except ftplib.error_perm as 보조항목: assert str(보조항목).startswith('552'), str(보조항목)
             else: raise AssertionError('oversized upload accepted')
-            결과 = bytearray(); файл_дамжуулах_холболт.retrbinary('RETR binary.dat', 결과.extend); assert 결과 == ашигтай_ачаалал_өгөгдөл
+            дүн = bytearray(); файл_дамжуулах_холболт.retrbinary('RETR binary.dat', дүн.extend); assert дүн == ашигтай_ачаалал_өгөгдөл
             баталгаажуулалт_тайлан['checks'].append('oversized replacement rejected; previous file preserved')
             with файл_дамжуулах_холболт.transfercmd('STOR pending.txt') as байршуулах_Файлууд:
                 # A control command must not change the active upload's destination.
                 assert файл_дамжуулах_холболт.size('binary.dat') == len(ашигтай_ачаалал_өгөгдөл)
                 байршуулах_Файлууд.sendall(b'UPLOAD TARGET PRESERVED')
             assert файл_дамжуулах_холболт.voidresp().startswith('226')
-            결과 = bytearray(); файл_дамжуулах_холболт.retrbinary('RETR pending.txt', 결과.extend)
-            assert 결과 == b'UPLOAD TARGET PRESERVED'
-            결과 = bytearray(); файл_дамжуулах_холболт.retrbinary('RETR binary.dat', 결과.extend)
-            assert 결과 == ашигтай_ачаалал_өгөгдөл
+            дүн = bytearray(); файл_дамжуулах_холболт.retrbinary('RETR pending.txt', дүн.extend)
+            assert дүн == b'UPLOAD TARGET PRESERVED'
+            дүн = bytearray(); файл_дамжуулах_холболт.retrbinary('RETR binary.dat', дүн.extend)
+            assert дүн == ашигтай_ачаалал_өгөгдөл
             файл_дамжуулах_холболт.delete('pending.txt')
             баталгаажуулалт_тайлан['checks'].append('interleaved SIZE cannot change the active STOR destination')
             файл_дамжуулах_холболт.storbinary('STOR 인사.jar', io.BytesIO(Архив.getvalue()))
@@ -84,7 +84,7 @@ def Ажиллуулах():
             Бичвэр = бүрхүүл('./인사.jar 세상')
             assert 'JAR Гүйцэтгэх_команд: 세상' in Бичвэр and 'exit 0' in Бичвэр, Бичвэр
             баталгаажуулалт_тайлан['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct өгөгдөл { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct өгөгдөл утга = {합(10), 1.25}; if (утга.수 != 55 || утга.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = нээх_файл("cc.txt", унших_бичих | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; бичих_файл_өгөгдөл(문서, 인사, sizeof(인사)-1); хаах_файл(문서); бичих_файл_өгөгдөл(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct өгөгдөл { int 수; double 비율; };\nint Нийлбэр(int n) { return n ? n + Нийлбэр(n-1) : 0; }\nint main(void) { struct өгөгдөл утга = {Нийлбэр(10), 1.25}; if (утга.수 != 55 || утга.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = нээх_файл("cc.txt", унших_бичих | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; бичих_файл_өгөгдөл(문서, 인사, sizeof(인사)-1); хаах_файл(문서); бичих_файл_өгөгдөл(1, 인사, sizeof(인사)-1); return 0; }\n'
             файл_дамжуулах_холболт.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             Бичвэр = бүрхүүл('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in Бичвэр and 'exit 0' in Бичвэр, Бичвэр
             Бичвэр = бүрхүүл('run 한글.elf'); assert 'CC NATIVE PASS' in Бичвэр and 'exit 0' in Бичвэр, Бичвэр
@@ -103,8 +103,8 @@ def Ажиллуулах():
             Бичвэр=бүрхүүл('run --linux 리눅스인사 한글인수');assert 예상결과+'exit 0' in Бичвэр,Бичвэр
             assert 'LINUX ELF FILE IO' in бүрхүүл('cat linux.txt')
             файл_дамжуулах_холболт.delete('리눅스인사');файл_дамжуулах_холболт.delete('linux.txt')
-            файл_дамжуулах_холболт.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in бүрхүүл('./거짓.elf');файл_дамжуулах_холболт.delete('거짓.elf')
+            файл_дамжуулах_холболт.storbinary('STOR Худал.elf',io.BytesIO(b'plain text'))
+            assert '실행할 수 없습니다:' in бүрхүүл('./Худал.elf');файл_дамжуулах_холболт.delete('Худал.elf')
             баталгаажуулалт_тайлан['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as 되돌림서버항목:
                 통신원문 = 결과자료/'바깥통신.java'
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] ЭХ = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<ЭХ.length;i++) if (Холбох.getInputStream().read() != (ЭХ[i]&255)) throw new RuntimeException("TCP mismatch");
  Холбох.close();
- DatagramSocket 종단 = 한국어.자체.통신.Нээх(0); 한국어.자체.통신.대기시간(종단, 500);
- 한국어.자체.통신.илгээх(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!한국어.자체.통신.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket 종단 = 한국어.자체.Харилцаа.Нээх(0); 한국어.자체.Харилцаа.대기시간(종단, 500);
+ 한국어.자체.Харилцаа.илгээх(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!한국어.자체.Харилцаа.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  종단.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(기준/'build/java-library/classes'),'-d',str(결과자료),str(통신원문)])
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             Бичвэр=수신하기();assert 'INBOUND TCP UDP PASS' in Бичвэр and 'exit 0' in Бичвэр,Бичвэр
             баталгаажуулалт_тайлан['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             файл_дамжуулах_холболт.delete('서버시험.class')
-            заавар_ДАРААЛАЛ = 'public class 빛 { public static void main(String[] 인수) throws Exception { int 합 = 0; int 수 = 1; while (수 <= 10) { 합 = 합 + 수; 수 = 수 + 1; } 한국어.자체.출력.수쓰기(합); 한국어.자체.Файл.Бичих("aot.txt", "한글 AOT Файл 😀"); 한국어.자체.출력.бичих_мөр(한국어.자체.Файл.Унших("aot.txt")); } }'
+            заавар_ДАРААЛАЛ = 'public class 빛 { public static void main(String[] 인수) throws Exception { int Нийлбэр = 0; int 수 = 1; while (수 <= 10) { Нийлбэр = Нийлбэр + 수; 수 = 수 + 1; } 한국어.자체.Хариу.수쓰기(Нийлбэр); 한국어.자체.Файл.Бичих("aot.txt", "한글 AOT Файл 😀"); 한국어.자체.Хариу.бичих_мөр(한국어.자체.Файл.Унших("aot.txt")); } }'
             файл_дамжуулах_холболт.storbinary('STOR 빛.java', io.BytesIO(заавар_ДАРААЛАЛ.encode()))
             Бичвэр = бүрхүүл('javac 빛.java'); assert 'exit 0' in Бичвэр and 'Compiled:' in Бичвэр, Бичвэр
             Бичвэр = бүрхүүл('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in Бичвэр and 'exit 0' in Бичвэр, Бичвэр
@@ -169,9 +169,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             статик_эх=결과자료/'정적시험.java'
             статик_эх.write_text('''public class 정적시험 {
  static int 기준 = 3;
- static int 합(int n) { return n == 0 ? 0 : n + 합(n-1); }
+ static int Нийлбэр(int n) { return n == 0 ? 0 : n + Нийлбэр(n-1); }
  public static void main(String[] 인수) {
-  int[] утга = new int[] {기준, 합(10)};
+  int[] утга = new int[] {기준, Нийлбэр(10)};
   System.out.println(утга[0] + утга[1]); System.out.println(인수[0]);
  }
 }''',encoding='utf-8')

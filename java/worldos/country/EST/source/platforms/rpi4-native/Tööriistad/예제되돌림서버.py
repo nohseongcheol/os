@@ -20,7 +20,7 @@ class kaja_Serverid:
                 수신됨.append(('tcp',bytes(andmed)));자신.request.sendall(andmed)
         class datagramm_pide_päring(socketserver.BaseRequestHandler):
             def handle(자신):
-                andmed,소켓=자신.request;수신됨.append(('udp',andmed));소켓.sendto(andmed,자신.client_address)
+                andmed,Pesa=자신.request;수신됨.append(('udp',andmed));Pesa.sendto(andmed,자신.client_address)
         자신.ühendus_meede=socketserver.ThreadingTCPServer(('127.0.0.1',TCP_port),pide_ühendus_päring)
         try:자신.datagramm_meede=socketserver.ThreadingUDPServer(('127.0.0.1',UDP_port),datagramm_pide_päring)
         except Exception:자신.ühendus_meede.server_close();raise

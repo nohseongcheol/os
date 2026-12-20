@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == nzaghachi_ụha) { nzaghachi_ụha = 응답전송량 = 0; if (끝내기) wepụ_njikọ(); }
 }
+
+extern __typeof__(ọbọakwụkwọ_dògharịa_njizi) ftp_control __attribute__((alias("ọbọakwụkwọ_dògharịa_njizi")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

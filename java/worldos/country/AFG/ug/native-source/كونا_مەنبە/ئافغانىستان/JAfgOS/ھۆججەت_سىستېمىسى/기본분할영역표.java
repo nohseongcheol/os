@@ -8,17 +8,17 @@ import java.util.List;
 /** DOS MBR의 네 سۈكۈتتىكى_قىممەت 분할 영역을 읽는다. */
 public final class 기본분할영역표 {
     public static final class رايون_قىممىتى {
-        private final int 종류;
+        private final int تۈر;
         private final long باشلاش_بۆلۈم;
         private final long 구역수;
 
-        رايون_قىممىتى(int 종류, long باشلاش_بۆلۈم, long 구역수) {
-            this.종류 = 종류;
+        رايون_قىممىتى(int تۈر, long باشلاش_بۆلۈم, long 구역수) {
+            this.تۈر = تۈر;
             this.باشلاش_بۆلۈم = باشلاش_بۆلۈم;
             this.구역수 = 구역수;
         }
 
-        public int 종류() { return 종류; }
+        public int تۈر() { return تۈر; }
         public long باشلاش_بۆلۈم() { return باشلاش_بۆلۈم; }
         public long 구역수() { return 구역수; }
     }
@@ -31,11 +31,11 @@ public final class 기본분할영역표 {
         List<رايون_قىممىتى> ئۆلچەم = new ArrayList<رايون_قىممىتى>();
         for (int ئىندېكس = 0; ئىندېكس < 4; ئىندېكس++) {
             int ئورۇن = 446 + ئىندېكس * 16;
-            int 종류 = 첫구역[ئورۇن + 4] & 0xff;
+            int تۈر = 첫구역[ئورۇن + 4] & 0xff;
             long ئىجرا_قىل_2 = 작은순서정수(첫구역, ئورۇن + 8);
             long چوڭلۇقى = 작은순서정수(첫구역, ئورۇن + 12);
-            if (종류 != 0 && چوڭلۇقى != 0) {
-                ئۆلچەم.add(new رايون_قىممىتى(종류, ئىجرا_قىل_2, چوڭلۇقى));
+            if (تۈر != 0 && چوڭلۇقى != 0) {
+                ئۆلچەم.add(new رايون_قىممىتى(تۈر, ئىجرا_قىل_2, چوڭلۇقى));
             }
         }
         return Collections.unmodifiableList(ئۆلچەم);

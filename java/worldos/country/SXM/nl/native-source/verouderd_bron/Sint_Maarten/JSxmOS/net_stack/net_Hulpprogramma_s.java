@@ -6,7 +6,7 @@ public final class net_Hulpprogramma_s {
     private net_Hulpprogramma_s() {
     }
 
-    public static int 큰순서짧은정수(byte[] gegevens, int positie) {
+    public static int kortGetalInBigEndian(byte[] gegevens, int positie) {
         cheque_bereik(gegevens, positie, 2);
         return ((gegevens[positie] & 0xff) << 8) | (gegevens[positie + 1] & 0xff);
     }
@@ -22,13 +22,13 @@ public final class net_Hulpprogramma_s {
     public static int mesh_controlesom(byte[] gegevens, int starten, int tijdsduur_WAARDE) {
         cheque_bereik(gegevens, starten, tijdsduur_WAARDE);
         long SOM_WAARDE = 0;
-        int 끝 = starten + tijdsduur_WAARDE;
+        int einde = starten + tijdsduur_WAARDE;
         int positie = starten;
-        while (positie + 1 < 끝) {
-            SOM_WAARDE += 큰순서짧은정수(gegevens, positie);
+        while (positie + 1 < einde) {
+            SOM_WAARDE += kortGetalInBigEndian(gegevens, positie);
             positie += 2;
         }
-        if (positie < 끝) {
+        if (positie < einde) {
             SOM_WAARDE += (gegevens[positie] & 0xff) << 8;
         }
         while ((SOM_WAARDE >>> 16) != 0) {
@@ -45,7 +45,7 @@ public final class net_Hulpprogramma_s {
         if (!informatie_Ethernet_frame(gegevens)) {
             throw new IllegalArgumentException("이더넷 틀이 너무 짧습니다.");
         }
-        return 큰순서짧은정수(gegevens, 12);
+        return kortGetalInBigEndian(gegevens, 12);
     }
 
     public static boolean informatie_FPA_4_protocol(byte[] gegevens, int positie) {

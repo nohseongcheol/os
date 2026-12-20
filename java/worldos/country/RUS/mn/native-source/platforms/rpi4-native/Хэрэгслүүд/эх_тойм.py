@@ -34,15 +34,15 @@ def Ажиллуулах():
                 except (SyntaxError, UnicodeError) as Алдаа:
                     оролт_утга['parse_error'] = str(Алдаа)
             бичих_мөр_6e8b375a.append(оролт_утга)
-    결과 = {'scope': 'first-party Java/C/C++/Python, entire jkoros repository',
+    дүн = {'scope': 'first-party Java/C/C++/Python, entire jkoros repository',
           'excluded_directory_names': sorted(제외), 'files': бичих_мөр_6e8b375a,
           'file_count': len(бичих_мөр_6e8b375a), 'ascii_filename_count': sum(оролт_утга['ascii_filename'] for оролт_утга in бичих_мөр_6e8b375a),
           'python_files_with_ascii_declarations': sum(bool(оролт_утга.get('ascii_python_declarations')) for оролт_утга in бичих_мөр_6e8b375a),
           'all_repository_identifiers_korean': False,
           'note': '표준 Холбох 계약과 호환 진입점도 목록에 포함한다. ASCII가 곧 결함이라는 뜻은 아니다. C 의미 분석은 naming/report.json을 본다.'}
     товлосон_газар_утга = 기준/'build/verification/naming'; товлосон_газар_утга.mkdir(parents=True, exist_ok=True)
-    (товлосон_газар_утга/'source-review.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2)+'\n')
-    print('ЭХ', 결과['file_count'], '개; ASCII файл_нэр_Бичвэр', 결과['ascii_filename_count'],
-          '개; 영어 선언이 남은 Python Файл', 결과['python_files_with_ascii_declarations'], '개')
+    (товлосон_газар_утга/'source-review.json').write_text(json.dumps(дүн, ensure_ascii=False, indent=2)+'\n')
+    print('ЭХ', дүн['file_count'], '개; ASCII файл_нэр_Бичвэр', дүн['ascii_filename_count'],
+          '개; 영어 선언이 남은 Python Файл', дүн['python_files_with_ascii_declarations'], '개')
 
 if __name__ == '__main__': Ажиллуулах()

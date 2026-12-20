@@ -6,7 +6,7 @@
 #include <stdint.h>
 extern const unsigned char *시언어출력(size_t *);
 extern const char *자바미리번역원문(const char *);
-typedef struct { unsigned char aithnichear_VALUE[16];uint16_t TYPE_roinn_seòrsa,inneal_TYPE;uint32_t 판번호;uint64_t cur_a_steach_puing,ap_bann_cinn_OFFSET,earrann_bann_cinn_OFFSET;uint32_t 설정비트;uint16_t atharraich_am_meud,ap_bann_cinn_atharraich_am_meud,ap_bann_cinn_COUNT,earrann_bann_cinn_atharraich_am_meud,earrann_bann_cinn_COUNT,earrann_ainm_clàr; } bann_cinn_VALUE;
+typedef struct { unsigned char aithnichear_VALUE[16];uint16_t TYPE_roinn_seòrsa,inneal_TYPE;uint32_t Tionndadh;uint64_t cur_a_steach_puing,ap_bann_cinn_OFFSET,earrann_bann_cinn_OFFSET;uint32_t 설정비트;uint16_t atharraich_am_meud,ap_bann_cinn_atharraich_am_meud,ap_bann_cinn_COUNT,earrann_bann_cinn_atharraich_am_meud,earrann_bann_cinn_COUNT,earrann_ainm_clàr; } bann_cinn_VALUE;
 typedef struct {uint32_t TYPE_roinn_seòrsa,설정비트;uint64_t OFFSET_VALUE,ADDRESS,물리주소,파일영역크기,기억영역크기,맞춤;} gearradh_VALUE;
 static unsigned char IMAGE[16384];
 static int foillsich_cur_a_steach(const char *Ainm){

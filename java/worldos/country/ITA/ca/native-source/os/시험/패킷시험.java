@@ -35,7 +35,7 @@ public final class 패킷시험 {
         xarxa_Pila.넣기16(marc_INDEX, 40, SUMA_VALOR == 0 ? 65535 : SUMA_VALOR);
     }
     static void rebutjar_VALOR(int durada_VALOR) { xarxa_Pila.Procés_marc(durada_VALOR); verificar(xarxa_Pila.CANTIDAD_RECIBIDA_durada[0] == -1); }
-    public static void main(String[] 인수) {
+    public static void main(String[] argument) {
         for (int durada_VALOR : new int[]{0, 1, 2, 7, 1023, 1024}) {
             Prepara(durada_VALOR); xarxa_Pila.Procés_marc(durada_VALOR + 42);
             verificar(xarxa_Pila.CANTIDAD_RECIBIDA_durada[0] == durada_VALOR);

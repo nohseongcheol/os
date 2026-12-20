@@ -5,9 +5,9 @@ public final class 체계호출 {
 
     static int 배열길이(int adrese) {
         if (!실행관리.klips(adrese, 4)) return -14;
-        int 길이 = 실행관리.numurs(adrese);
-        if (길이 < 0 || 길이 > (실행관리.lietotājs_beigt_zvanu - adrese - 4) / 4) return -14;
-        return 길이;
+        int garums = 실행관리.numurs(adrese);
+        if (garums < 0 || garums > (실행관리.lietotājs_beigt_zvanu - adrese - 4) / 4) return -14;
+        return garums;
     }
 
     public static int Process_VALUE_ievade(int INDEX, int 가, int SECOND_operands, int 다, int 라, int 마) {
@@ -35,27 +35,27 @@ public final class 체계호출 {
             return 파일보존.sinhronizēt();
         }
         if (INDEX == 1) {
-            int 길이 = 배열길이(가);
-            if (길이 < 0) return 길이;
-            if (길이 > 4096) return -90;
-            for (int rakstzīme_VALUE = 0; rakstzīme_VALUE < 길이; rakstzīme_VALUE++) SMS_Terminālis.문자(실행관리.numurs(가 + 4 + rakstzīme_VALUE * 4) & 65535);
-            return 길이;
+            int garums = 배열길이(가);
+            if (garums < 0) return garums;
+            if (garums > 4096) return -90;
+            for (int rakstzīme_VALUE = 0; rakstzīme_VALUE < garums; rakstzīme_VALUE++) SMS_Terminālis.문자(실행관리.numurs(가 + 4 + rakstzīme_VALUE * 4) & 65535);
+            return garums;
         }
         if (INDEX == 2) return 실행관리.arg_COUNT;
         if (INDEX == 3) return 가 >= 0 && 가 < 실행관리.arg_COUNT ? 실행관리.arg_adrese[가] : 0;
         if (INDEX == 10) return tīkls_kopa.Atvērt(가);
         if (INDEX == 11) {
-            int 길이 = 배열길이(라);
-            if (길이 < 0) return 길이;
-            if (마 < 0 || 마 > 길이 || 마 > 1024) return -90;
+            int garums = 배열길이(라);
+            if (garums < 0) return garums;
+            if (마 < 0 || 마 > garums || 마 > 1024) return -90;
             for (int Novietojums = 0; Novietojums < 마; Novietojums++) 임시자료[Novietojums] = 실행관리.numurs(라 + 4 + Novietojums * 4) & 255;
             return tīkls_kopa.sūtīt(가, SECOND_operands, 다, 임시자료, 마);
         }
         if (INDEX == 12) {
-            int 길이 = 배열길이(SECOND_operands);
-            if (길이 < 0) return 길이;
+            int garums = 배열길이(SECOND_operands);
+            if (garums < 0) return garums;
             if (다 < 0 || 다 > 2000) return -22;
-            int mērs = tīkls_kopa.saņemt(가, 임시자료, 길이 < 1024 ? 길이 : 1024, 다);
+            int mērs = tīkls_kopa.saņemt(가, 임시자료, garums < 1024 ? garums : 1024, 다);
             if (mērs >= 0) for (int Novietojums = 0; Novietojums < mērs; Novietojums++) 실행관리.rakstīšana_numurs(SECOND_operands + 4 + Novietojums * 4, 임시자료[Novietojums]);
             return mērs;
         }
@@ -71,14 +71,14 @@ public final class 체계호출 {
             int nosaukums_mainīt_izmērus = 배열길이(가), dati_mainīt_izmērus = 배열길이(SECOND_operands);
             if (nosaukums_mainīt_izmērus < 0 || dati_mainīt_izmērus < 0) return -14;
             if (nosaukums_mainīt_izmērus < 1 || nosaukums_mainīt_izmērus > 64) return -22;
-            int 길이 = 0;
-            while (길이 < nosaukums_mainīt_izmērus && 실행관리.numurs(가 + 4 + 길이 * 4) != 0) {
-                atmiņa_failu_sistēma.Nosaukums[길이] = 실행관리.numurs(가 + 4 + 길이 * 4);
-                길이++;
+            int garums = 0;
+            while (garums < nosaukums_mainīt_izmērus && 실행관리.numurs(가 + 4 + garums * 4) != 0) {
+                atmiņa_failu_sistēma.Nosaukums[garums] = 실행관리.numurs(가 + 4 + garums * 4);
+                garums++;
             }
-            if (!atmiņa_failu_sistēma.čeks_nosaukums(atmiņa_failu_sistēma.Nosaukums, 길이)) return -22;
+            if (!atmiņa_failu_sistēma.čeks_nosaukums(atmiņa_failu_sistēma.Nosaukums, garums)) return -22;
             if (INDEX == 20) {
-                int Fails = atmiņa_failu_sistēma.FIND_ievade(atmiņa_failu_sistēma.Nosaukums, 길이);
+                int Fails = atmiņa_failu_sistēma.FIND_ievade(atmiņa_failu_sistēma.Nosaukums, garums);
                 if (Fails < 0) return Fails;
                 int Izmērs = atmiņa_failu_sistēma.mainīt_izmērus_Saraksts[Fails];
                 if (Izmērs > dati_mainīt_izmērus) return -90;
@@ -89,7 +89,7 @@ public final class 체계호출 {
             if (다 < 0 || 다 > dati_mainīt_izmērus) return -22;
             if (다 > atmiņa_failu_sistēma.최대크기) return -90;
             for (int numurs = 0; numurs < 다; numurs++) atmiņa_failu_sistēma.Rediģēt_VALUE[numurs] = 실행관리.numurs(SECOND_operands + 4 + numurs * 4) & 255;
-            return atmiņa_failu_sistēma.Store_VALUE(atmiņa_failu_sistēma.Nosaukums, 길이, atmiņa_failu_sistēma.Rediģēt_VALUE, 다);
+            return atmiņa_failu_sistēma.Store_VALUE(atmiņa_failu_sistēma.Nosaukums, garums, atmiņa_failu_sistēma.Rediģēt_VALUE, 다);
         }
         return -38;
     }

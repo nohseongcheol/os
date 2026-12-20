@@ -38,8 +38,8 @@ static void 진단(const char *Ord_sms,unsigned VÆRDI) {
     char ciffer_VÆRDI[12];unsigned tal=0;do{ciffer_VÆRDI[tal++]='0'+VÆRDI%10;VÆRDI/=10;}while(VÆRDI);
     while(tal)보드글자쓰기(ciffer_VÆRDI[--tal]);보드글자쓰기(10);
 }
-static assh_status_t Tilrettelæg_Hukommelse(void *data,void **mail,size_t Størrelse,enum assh_alloc_type_e 종류) {
-    (void)data;(void)종류;
+static assh_status_t Tilrettelæg_Hukommelse(void *data,void **mail,size_t Størrelse,enum assh_alloc_type_e art) {
+    (void)data;(void)art;
     if(!Størrelse){udgive_fjern(*mail);*mail=0;return ASSH_OK;}
     void *새주소=원격재할당(*mail,Størrelse);
     if(!새주소)return ASSH_ERR_MEM;*mail=새주소;return ASSH_OK;
@@ -48,8 +48,8 @@ static assh_status_t Tilrettelæg_vilkårlig(struct assh_context_s *data,const s
     (void)data;(void)basisværdi;unsigned char 시험[32];int KR=fjern_vilkårlig(시험,sizeof(시험));memset(시험,0,sizeof(시험));
     return KR?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *data,uint8_t *KR,size_t varighed_VÆRDI,uint_fast8_t 종류) {
-    (void)data;(void)종류;if(varighed_VÆRDI>65536)return ASSH_ERR_CRYPTO;
+static assh_status_t 난수받기(struct assh_context_s *data,uint8_t *KR,size_t varighed_VÆRDI,uint_fast8_t art) {
+    (void)data;(void)art;if(varighed_VÆRDI>65536)return ASSH_ERR_CRYPTO;
     return fjern_vilkårlig(KR,varighed_VÆRDI)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void vilkårlig_afslutte_et_opkald(struct assh_context_s *data){(void)data;}
@@ -100,8 +100,8 @@ static int Tilrettelæg_Shell(void) {
     int KR=NET_BIND(port_VÆRDI,0,22);if(!KR)KR=NET_lytte(port_VÆRDI);
     if(KR<0){Luk_netværk(port_VÆRDI);return KR;}Lytter_slutpunkt=port_VÆRDI;return 0;
 }
-uintptr_t Tavle_skygning(uintptr_t 종류,uintptr_t Handling) {
-    if(종류==1)return(uint32_t)kontrol_fjern_vise(Handling);
+uintptr_t Tavle_skygning(uintptr_t art,uintptr_t Handling) {
+    if(art==1)return(uint32_t)kontrol_fjern_vise(Handling);
     if(Handling==0){Luk_forbindelse();if(Lytter_slutpunkt>=0)Luk_netværk(Lytter_slutpunkt);Lytter_slutpunkt=-1;return 0;}
     if(Handling==1){IPL_fejl=Tilrettelæg_Shell();return(uint32_t)IPL_fejl;}
     return(uint32_t)(Lytter_slutpunkt>=0?1:IPL_fejl);
@@ -187,8 +187,8 @@ void 원격살피기(void) {
             struct assh_event_userauth_server_password_s *data=&hændelse.userauth_server.password;
             if(afstemning_Ord(&data->username,"user")&&data->password.size<=256&&!data->new_password.size) {
                 unsigned char resume_VÆRDI[32];fjern_resume(data->password.data,data->password.size,resume_VÆRDI);
-                unsigned 차이=0;for(unsigned 순번=0;순번<32;순번++)차이|=resume_VÆRDI[순번]^Shell_adgangskode_resume[순번];memset(resume_VÆRDI,0,32);
-                if(!차이)data->result=ASSH_SERVER_PWSTATUS_SUCCESS;
+                unsigned differens=0;for(unsigned 순번=0;순번<32;순번++)differens|=resume_VÆRDI[순번]^Shell_adgangskode_resume[순번];memset(resume_VÆRDI,0,32);
+                if(!differens)data->result=ASSH_SERVER_PWSTATUS_SUCCESS;
             }break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_SUCCESS: 인증됨=1;break;

@@ -36,7 +36,7 @@ def type_hangul(client, x, y):
         client.sock.sendall(struct.pack('!BBHH', 5, mask, x, y))
         time.sleep(.2)
     toggle(client)
-    for char in 'gksrmf dlqfur ':  # Korean Dubeolsik: 한글 входные_данные_ЗНАЧЕН
+    for char in 'gksrmf dlqfur ':  # Korean Dubeolsik: текстНаХангыле входные_данные_ЗНАЧЕН
         press(client, ord(char))
     toggle(client)
     press(client, 0xff0d)
@@ -86,12 +86,12 @@ def main():
             send('export DISPLAY=:0 XAUTHORITY=/run/user/1000/Xauthority; . /etc/profile.d/jkoros.sh')
             send("export DBUS_SESSION_BUS_ADDRESS=$(tr '\\0' '\\n' < /proc/$(pgrep -u 1000 -f '^/usr/bin/fcitx5$')/environ | sed -n 's/^DBUS_SESSION_BUS_ADDRESS=//p')")
             send("fcitx5-remote -c; fcitx5-remote -q; printf 'LOCALE %s %s; XIM %s\\n' \"$LANG\" \"$LC_CTYPE\" \"$XMODIFIERS\"; fc-match monospace; fc-match sans-serif")
-            code = base64.b64encode((ROOT / 'tests/한글입력시험.java').read_bytes()).decode()
-            send("base64 -d > /tmp/한글입력시험.java <<'JKOROS_SOURCE'")
+            code = base64.b64encode((ROOT / 'tests/ПроверкаВводаХангыля.java').read_bytes()).decode()
+            send("base64 -d > /tmp/ПроверкаВводаХангыля.java <<'JKOROS_SOURCE'")
             for offset in range(0, len(code), 64): send(code[offset:offset + 64])
             send('JKOROS_SOURCE')
-            send('javac -encoding UTF-8 -d /tmp /tmp/한글입력시험.java')
-            send('java -cp /tmp 한글입력시험 &')
+            send('javac -encoding UTF-8 -d /tmp /tmp/ПроверкаВводаХангыля.java')
+            send('java -cp /tmp ПроверкаВводаХангыля &')
             ready = wait(r'JKOROS_HANGUL_READY (\d+) (\d+)')
             client = VNC(args.port)
             time.sleep(3)
@@ -103,7 +103,7 @@ def main():
             script = "import pathlib; value=input('Ctrl+Space: '); pathlib.Path('/home/user/터미널입력검증.txt').write_text(value.strip(),encoding='utf-8'); print('входные_данные_ЗНАЧЕН результат:',value); input('Enter to close: ')"
             encoded = base64.b64encode(script.encode()).decode()
             send("printf '%s' '" + encoded + "' | base64 -d > /tmp/terminal-input.py")
-            send('jkoros-terminal -report-fonts -geometry 88x8+120+420 -title "한글 терминал" -e python3 /tmp/terminal-input.py >/tmp/xterm-fonts.log 2>&1 &')
+            send('jkoros-terminal -report-fonts -geometry 88x8+120+420 -title "текстНаХангыле терминал" -e python3 /tmp/terminal-input.py >/tmp/xterm-fonts.log 2>&1 &')
             time.sleep(10)
             type_hangul(client, 250, 480)
             send('for n in $(seq 1 60); do [ -f ~/터미널입력검증.txt ] && break; sleep 1; done')
@@ -115,8 +115,8 @@ def main():
             send('cat /var/log/desktop.log | tail -n 15')
             send('sudo poweroff')
             assert process.wait(timeout=60) == 0
-            assert swing == '한글 входные_данные_ЗНАЧЕН', repr(swing)
-            assert terminal == '한글 входные_данные_ЗНАЧЕН', repr(terminal)
+            assert swing == 'текстНаХангыле входные_данные_ЗНАЧЕН', repr(swing)
+            assert terminal == 'текстНаХангыле входные_данные_ЗНАЧЕН', repr(terminal)
             content = log.read_text(errors='replace')
             assert 'JKOROS_OVERLAY_READONLY' in content and 'JKOROS_DATA_READONLY' in content
             wide = content.split('Loaded XftFonts(Noto Sans Mono CJK KR[wide])', 1)[1]

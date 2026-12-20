@@ -4,7 +4,7 @@ public final class cragen_cystrawen {
     static int[] FFYNHONNELL = new int[4 * 4096], 종류 = new int[4 * 128], Gweithredu_2 = new int[4 * 128], 끝 = new int[4 * 128];
     static int[] 변수이름 = new int[16 * 32], 변수값 = new int[16 * 256], 이름길이 = new int[16], VALUE_hyd = new int[16];
     static int[] sgript_VALUE = new int[4 * 16384];
-    static int cyflwr_VALUE, 깊이, 쓴수;
+    static int cyflwr_VALUE, Dyfnder, 쓴수;
     static boolean 연결중, sgript_gorffen, estyniad_gwall;
     static boolean enw_nod(int cod_nod) { return cod_nod >= 'a' && cod_nod <= 'z' || cod_nod >= 'A' && cod_nod <= 'Z' || cod_nod == '_' || cod_nod >= 128; }
     static boolean 이름뒤(int cod_nod) { return enw_nod(cod_nod) || cod_nod >= '0' && cod_nod <= '9'; }
@@ -58,7 +58,7 @@ public final class cragen_cystrawen {
         if (쓴수 >= 명령해석기.tocyn_VALUE_eb540501.length) { if (!estyniad_gwall) Gwall("변수를 펼친 명령이 너무 깁니다"); estyniad_gwall = true; return; }
         명령해석기.tocyn_VALUE_eb540501[쓴수++] = beit_data;
     }
-    static void 변수(int[] data_ARAE, int START_safle, int cofnod_COUNT) {
+    static void Newidyn(int[] data_ARAE, int START_safle, int cofnod_COUNT) {
         if (구간말(data_ARAE, START_safle, cofnod_COUNT, "PWD")) { 넣기('/'); for (int Loop_INDEX = 0; Loop_INDEX < Cof_Ffeil.현재길이; Loop_INDEX++) 넣기(Cof_Ffeil.현재[Loop_INDEX]); return; }
         if (구간말(data_ARAE, START_safle, cofnod_COUNT, "HOME")) { 넣기('/'); return; }
         if (구간말(data_ARAE, START_safle, cofnod_COUNT, "?")) {
@@ -85,7 +85,7 @@ public final class cragen_cystrawen {
                 else while (읽는자리 < gorffen_safle && 이름뒤(FFYNHONNELL[BASE_safle + 읽는자리])) 읽는자리++;
                 if (중괄호자리 && (읽는자리 == gorffen_safle || FFYNHONNELL[BASE_safle + 읽는자리] != '}')) { Gwall("변수의 중괄호가 닫히지 않았습니다"); return false; }
                 if (읽는자리 == 처음자리 && !중괄호자리) { 넣기('$'); continue; }
-                변수(FFYNHONNELL, BASE_safle + 처음자리, 읽는자리 - 처음자리); if (중괄호자리) 읽는자리++; continue;
+                Newidyn(FFYNHONNELL, BASE_safle + 처음자리, 읽는자리 - 처음자리); if (중괄호자리) 읽는자리++; continue;
             }
             넣기(cod_nod);
         }
@@ -136,7 +136,7 @@ public final class cragen_cystrawen {
                     명령해석기.tocyn_COUNT_3176ee99 = 0; 쓴수 = 0; estyniad_gwall = false;
                     for (int Loop_INDEX = 읽는자리; Loop_INDEX < Nesaf_safle; Loop_INDEX++) {
                         int 자료종류 = 종류[중첩깊이 * 128 + Loop_INDEX];
-                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { Gwall("입력 전환이 겹쳤습니다"); return; } 입력쪽 = ++Loop_INDEX; } else { if (출력쪽 >= 0) { Gwall("Allbwn 전환이 겹쳤습니다"); return; } 출력쪽 = ++Loop_INDEX; 출력방식 = 자료종류; } continue; }
+                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { Gwall("mewnbwn 전환이 겹쳤습니다"); return; } 입력쪽 = ++Loop_INDEX; } else { if (출력쪽 >= 0) { Gwall("Allbwn 전환이 겹쳤습니다"); return; } 출력쪽 = ++Loop_INDEX; 출력방식 = 자료종류; } continue; }
                         if (명령해석기.tocyn_COUNT_3176ee99 == 32) { Gwall("인수가 너무 많습니다"); return; }
                         int arg_INDEX = 명령해석기.tocyn_COUNT_3176ee99++; 명령해석기.시작점[arg_INDEX] = 쓴수;
                         if (!Word_VALUE(Loop_INDEX, 중첩깊이)) return;
@@ -155,7 +155,7 @@ public final class cragen_cystrawen {
                         if (입출력바꿈 == 0) 셸입출력.입력파일 = 처리값; else 셸입출력.ffeil_allbwn = 처리값;
                     }
                     셸입출력.Caniatáu_rhyngweithiol = 중첩깊이 == 0 && 읽는자리 == 0 && Nesaf_safle == 총수;
-                    깊이 = 중첩깊이; 명령해석기.mesur = 0; bwrdd.입출력전환(1);
+                    Dyfnder = 중첩깊이; 명령해석기.mesur = 0; bwrdd.입출력전환(1);
                     명령해석기.Gorchymyn();
                     bwrdd.Terfynell(3);
                     int 반환값 = 명령해석기.mesur, ffrwd_gwall = 셸입출력.methiant_VALUE;
@@ -171,8 +171,8 @@ public final class cragen_cystrawen {
         }
     }
     static void Gweithredu_ffeil() {
-        if (명령해석기.tocyn_COUNT_3176ee99 != 2 || 깊이 >= 3) { 명령해석기.mesur = 2; 단말.Ysgrifennu("사용법: sh Ffeil (중첩 깊이 <= 3)\n"); return; }
-        int 중첩깊이 = 깊이 + 1, 처리값 = 명령해석기.LLWYBR(1); if (처리값 >= 0) 처리값 = Cof_Ffeil.Agor(0);
+        if (명령해석기.tocyn_COUNT_3176ee99 != 2 || Dyfnder >= 3) { 명령해석기.mesur = 2; 단말.Ysgrifennu("사용법: sh Ffeil (중첩 Dyfnder <= 3)\n"); return; }
+        int 중첩깊이 = Dyfnder + 1, 처리값 = 명령해석기.LLWYBR(1); if (처리값 >= 0) 처리값 = Cof_Ffeil.Agor(0);
         if (처리값 < 0) { 명령해석기.Gwall(처리값); return; }
         int cofnod_COUNT = 0, beit_data;
         while ((beit_data = Cof_Ffeil.Darllen(처리값)) != 256 && beit_data >= 0 && cofnod_COUNT < 16384) sgript_VALUE[중첩깊이 * 16384 + cofnod_COUNT++] = beit_data;
@@ -182,6 +182,6 @@ public final class cragen_cystrawen {
             int 유효길이 = gorffen_safle - 읽는자리; if (유효길이 > 0 && sgript_VALUE[중첩깊이 * 16384 + gorffen_safle - 1] == 13) 유효길이--;
             Gweithredu_gorchymyn(sgript_VALUE, 중첩깊이 * 16384 + 읽는자리, 유효길이, 중첩깊이); 읽는자리 = gorffen_safle + 1;
         }
-        명령해석기.mesur = cyflwr_VALUE; sgript_gorffen = false; 깊이 = 중첩깊이 - 1;
+        명령해석기.mesur = cyflwr_VALUE; sgript_gorffen = false; Dyfnder = 중첩깊이 - 1;
     }
 }

@@ -4,6 +4,6 @@ package Svenska.eget;
 /** 한국어로 deklaration·던지기·잡기를 할 nummer 있는 null_referens_fel. */
 public class null_referens_fel extends java.lang.NullPointerException {
     public null_referens_fel() { super(); }
-    public null_referens_fel(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public null_referens_fel(String Beskrivning) { super(Beskrivning); }
+    public String Beskrivning() { return getMessage(); }
 }

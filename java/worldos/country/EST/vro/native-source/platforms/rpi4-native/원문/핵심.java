@@ -10,26 +10,26 @@ public final class 핵심 {
     static void 확인(boolean 조건, int 번호) {
         if (!조건) { 단말.쓰기("FAIL "); 단말.수(번호); 보드.중지(번호); }
     }
-    static int 분기(int 값) {
-        switch (값) { case -100: return 7; case 2: return 9; case 1000: return 11; default: return 3; }
+    static int 분기(int Väärtüs) {
+        switch (Väärtüs) { case -100: return 7; case 2: return 9; case 1000: return 11; default: return 3; }
     }
-    static int 촘촘분기(int 값) {
-        switch (값) { case 0: return 9; case 1: return 12; case 2: return 17; case 3: return 20; default: return -1; }
+    static int 촘촘분기(int Väärtüs) {
+        switch (Väärtüs) { case 0: return 9; case 1: return 12; case 2: return 17; case 3: return 20; default: return -1; }
     }
     static int[] 배열돌려주기(int[] 배열) { return 배열; }
     static void 계산시험() {
-        int 값 = 난수씨;
-        확인(값 * 7 - 값 == 102 && 값 / 3 == 5 && 값 % 3 == 2, 1);
+        int Väärtüs = 난수씨;
+        확인(Väärtüs * 7 - Väärtüs == 102 && Väärtüs / 3 == 5 && Väärtüs % 3 == 2, 1);
         int 작은수 = 0x80000000, 마이너스 = -1;
         확인(작은수 / 마이너스 == 작은수 && 작은수 % 마이너스 == 0, 2);
         확인(작은수 + 작은수 == 0 && -작은수 == 작은수, 3);
-        확인((-값 >> 2) == -5 && (-값 >>> 2) == 1073741819 && (값 << 33) == 34, 4);
-        확인((byte)(값 * 16) == 16 && (short)65535 == -1 && (char)마이너스 == 65535, 5);
+        확인((-Väärtüs >> 2) == -5 && (-Väärtüs >>> 2) == 1073741819 && (Väärtüs << 33) == 34, 4);
+        확인((byte)(Väärtüs * 16) == 16 && (short)65535 == -1 && (char)마이너스 == 65535, 5);
         int[] 배열 = new int[5];
-        for (int 반복자리 = 0; 반복자리 < 배열.length; 반복자리++) 배열[반복자리] = 반복자리 * 값;
+        for (int 반복자리 = 0; 반복자리 < 배열.length; 반복자리++) 배열[반복자리] = 반복자리 * Väärtüs;
         배열[2]++;
         확인(배열돌려주기(배열) == 배열 && 배열[2] == 35 && 배열[4] == 68, 6);
-        확인(분기(값 - 117) == 7 && 분기(값 - 15) == 9 && 분기(값) == 3 && 촘촘분기(값 - 15) == 17, 7);
+        확인(분기(Väärtüs - 117) == 7 && 분기(Väärtüs - 15) == 9 && 분기(Väärtüs) == 3 && 촘촘분기(Väärtüs - 15) == 17, 7);
         String 글 = "한글 😀";
         확인(글.length() == 5 && 글.charAt(0) == '한' && 글.charAt(3) == 0xd83d, 8);
         확인(보드.시피유권한() == 1, 9);
@@ -52,18 +52,18 @@ public final class 핵심 {
         작업순서 = 0; 작업오류 = 0;
         작업횟수[1] = 0; 작업횟수[2] = 0;
         확인(보드.작업만들기(1) == 0 && 보드.작업만들기(2) == 0, 20);
-        int 회전 = 0;
+        int püür = 0;
         while (보드.작업상태(1) != 0 || 보드.작업상태(2) != 0) {
             보드.양보();
-            확인(++회전 < 100, 21);
+            확인(++püür < 100, 21);
         }
         확인(작업횟수[1] == 10 && 작업횟수[2] == 10 && 작업순서 == 20 && 작업오류 == 0, 22);
         확인(작업합[1] == 155 && 작업합[2] == 265, 23);
         단말.쓰기("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int 세로, int 너비, int 높이, int 색) {
-        for (int 세로좌표 = 세로; 세로좌표 < 세로 + 높이; 세로좌표++)
-            for (int 가로좌표 = 가로; 가로좌표 < 가로 + 너비; 가로좌표++) 보드.화면점(가로좌표, 세로좌표, 색);
+    static void 사각형(int 가로, int 세로, int 너비, int korgus, int värm) {
+        for (int 세로좌표 = 세로; 세로좌표 < 세로 + korgus; 세로좌표++)
+            for (int 가로좌표 = 가로; 가로좌표 < 가로 + 너비; 가로좌표++) 보드.화면점(가로좌표, 세로좌표, värm);
     }
     static void 화면() {
         if (보드.화면준비() == 0) { 단말.쓰기("FRAMEBUFFER unavailable\n"); return; }

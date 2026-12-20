@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 프레임버퍼 위의 작은 laksanakan_perintah 화면. 입력은 UART의 TAB/ENTER/Q를 사용한다.
+/** 프레임버퍼 위의 작은 laksanakan_perintah skrin. 입력은 UART의 TAB/ENTER/Q를 사용한다.
  * Asli 5x7 영문 글꼴의 제한된 UI이며 Swing, USB HID, 한글 입력기는 아니다.
  */
 public final class meja {
@@ -17,16 +17,16 @@ public final class meja {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int digit_VALUE(int aksara_VALUE) { return aksara_VALUE <= '9' ? aksara_VALUE - '0' : aksara_VALUE - 'A' + 10; }
-    static void Teks(int 가로, int Menegak_jawatan, String Kandungan_VALUE, int 색) {
+    static void Teks(int 가로, int Menegak_jawatan, String Kandungan_VALUE, int warna) {
         for (int aksara_VALUE = 0; aksara_VALUE < Kandungan_VALUE.length(); aksara_VALUE++) {
             int 찾음 = -1;
-            for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == Kandungan_VALUE.charAt(aksara_VALUE)) 찾음 = 후보;
+            for (int calon = 0; calon < 문자들.length(); calon++) if (문자들.charAt(calon) == Kandungan_VALUE.charAt(aksara_VALUE)) 찾음 = calon;
             if (찾음 < 0) continue;
             for (int ROW_VALUE = 0; ROW_VALUE < 7; ROW_VALUE++) {
                 int Kedudukan = 찾음 * 14 + ROW_VALUE * 2;
                 int bit_VALUE = digit_VALUE(모양들.charAt(Kedudukan)) * 16 + digit_VALUE(모양들.charAt(Kedudukan + 1));
                 for (int lajur_VALUE = 0; lajur_VALUE < 5; lajur_VALUE++) if ((bit_VALUE & (16 >> lajur_VALUE)) != 0)
-                    kernel.segi_empat_tepat(가로 + aksara_VALUE * 12 + lajur_VALUE * 2, Menegak_jawatan + ROW_VALUE * 2, 2, 2, 색);
+                    kernel.segi_empat_tepat(가로 + aksara_VALUE * 12 + lajur_VALUE * 2, Menegak_jawatan + ROW_VALUE * 2, 2, 2, warna);
             }
         }
     }
@@ -72,7 +72,7 @@ public final class meja {
                 단말.Tulis("GUI ACTION "); 단말.수(pilihan_VALUE); 단말.Tulis(" RESULT "); 단말.수(ukuran); 단말.문자(10);
             }
         }
-        kernel.화면();
+        kernel.skrin();
         단말.Tulis("GUI EXIT\n");
     }
 }

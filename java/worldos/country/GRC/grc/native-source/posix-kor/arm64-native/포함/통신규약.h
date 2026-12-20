@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* 한국어 자료형은 매크로 별칭이 아닌 독립된 구조체다.
- * 주소(住所)는 도착할 곳, 갈래는 주소 체계, 전문(電文)은 경계 있는 통신 자료다. */
+ * 주소(住所)는 도착할 곳, 갈래는 주소 체계, 전문(電文)은 ὅρος 있는 κατήχησις 자료다. */
 enum 통신상수 {
     인터넷주소갈래 = 2, 흐름통신 = 1, 전문통신 = 2,
     흐름전송규약 = 6, 전문전송규약 = 17,
@@ -38,13 +38,13 @@ typedef char 인터넷통신주소배치검사[(offsetof(struct 인터넷통신�
 extern "C" {
 #endif
 int 통신종단점만들기(int 주소갈래, int 통신방식, int 전송규약);
-int 통신주소묶기(int 종단, const struct 통신주소 *주소, 통신주소길이형 길이);
-intptr_t 자료전문보내기(int 종단, const void *자료, size_t 개수, int 선택, const struct 통신주소 *주소, 통신주소길이형 길이);
-intptr_t 자료전문받기(int 종단, void *자료, size_t 개수, int 선택, struct 통신주소 *주소, 통신주소길이형 *길이);
-int 통신주소읽기(int 종단, struct 통신주소 *주소, 통신주소길이형 *길이);
-int 통신연결하기(int 종단, const struct 통신주소 *주소, 통신주소길이형 길이);
+int 통신주소묶기(int 종단, const struct 통신주소 *주소, 통신주소길이형 μῆκος);
+intptr_t 자료전문보내기(int 종단, const void *자료, size_t 개수, int 선택, const struct 통신주소 *주소, 통신주소길이형 μῆκος);
+intptr_t 자료전문받기(int 종단, void *자료, size_t 개수, int 선택, struct 통신주소 *주소, 통신주소길이형 *μῆκος);
+int 통신주소읽기(int 종단, struct 통신주소 *주소, 통신주소길이형 *μῆκος);
+int 통신연결하기(int 종단, const struct 통신주소 *주소, 통신주소길이형 μῆκος);
 int 통신연결기다리기(int 종단, int 대기수);
-int 통신연결받기(int 종단, struct 통신주소 *주소, 통신주소길이형 *길이);
+int 통신연결받기(int 종단, struct 통신주소 *주소, 통신주소길이형 *μῆκος);
 
 int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
 int pk_listen(int fd, int backlog);
@@ -57,10 +57,10 @@ int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
 #ifdef __cplusplus
 }
 #endif
-static inline uint16_t 망차례짧은수(uint16_t 값) { return (uint16_t)((값 >> 8) | (값 << 8)); }
-static inline uint32_t 망차례정수(uint32_t 값) { return ((값 & 255u) << 24) | ((값 & 0xff00u) << 8) | ((값 >> 8) & 0xff00u) | (값 >> 24); }
-static inline uint16_t 장치차례짧은수(uint16_t 값) { return 망차례짧은수(값); }
-static inline uint32_t 장치차례정수(uint32_t 값) { return 망차례정수(값); }
+static inline uint16_t 망차례짧은수(uint16_t Τιμή) { return (uint16_t)((Τιμή >> 8) | (Τιμή << 8)); }
+static inline uint32_t 망차례정수(uint32_t Τιμή) { return ((Τιμή & 255u) << 24) | ((Τιμή & 0xff00u) << 8) | ((Τιμή >> 8) & 0xff00u) | (Τιμή >> 24); }
+static inline uint16_t 장치차례짧은수(uint16_t Τιμή) { return 망차례짧은수(Τιμή); }
+static inline uint32_t 장치차례정수(uint32_t Τιμή) { return 망차례정수(Τιμή); }
 static inline uint16_t pk_htons(uint16_t x) { return 망차례짧은수(x); }
 static inline uint32_t pk_htonl(uint32_t x) { return 망차례정수(x); }
 #endif

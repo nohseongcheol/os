@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return tancar_canviar_la_mida;
     }
 
-    public int moure_càrrec(int INDEX, int 거리, int Project_rel) {
+    public int moure_càrrec(int INDEX, int distància, int Project_rel) {
         서술자 introducció_VALOR = 서술자들.get(Integer.valueOf(INDEX));
         if (introducció_VALOR == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = Fons_VALOR + 거리;
+        int 새위치 = Fons_VALOR + distància;
         if (새위치 < 0) {
             return -22;
         }

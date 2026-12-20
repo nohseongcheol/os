@@ -9,59 +9,59 @@ import tempfile
 from 사용자통신시험 import 가상기계
 
 위치 = Path(__file__).resolve().parents[1]
-명세 = importlib.util.spec_from_file_location('매체도구', 위치 / '도구/저장매체만들기.py')
+명세 = importlib.util.spec_from_file_location('매체도구', 위치 / 'Strumèint/저장매체만들기.py')
 매체도구 = importlib.util.module_from_spec(명세)
 명세.loader.exec_module(매체도구)
 
-def 편집(기계, 내용):
-    시작 = len(기계.기록)
-    기계.직렬.sendall(('edit note.txt\n' + 내용 + '\n.save\n').encode())
-    return 기계.기다림('jkoros> ', 시작)
+def 편집(mâchina, 내용):
+    시작 = len(mâchina.기록)
+    mâchina.직렬.sendall(('edit note.txt\n' + 내용 + '\n.save\n').encode())
+    return mâchina.기다림('jkoros> ', 시작)
 
 def 실행():
     결과 = {}
     with tempfile.TemporaryDirectory(prefix='jkoros-store-') as 임시:
         매체 = Path(임시) / 'files.img'
         매체도구.만들기(매체)
-        기계 = 가상기계(위치 / 'build/kernel.elf', 저장매체=매체)
+        mâchina = 가상기계(위치 / 'build/kernel.elf', 저장매체=매체)
         try:
-            기계.명령('run posixstore', ['POSIX FSYNC PASS', 'Exit: 0'])
-            편집(기계, 'generation-one')
-            기계.명령('sync', ['Sync: 0'])
-            편집(기계, 'generation-two')
-            기계.명령('sync', ['Sync: 0'])
-            편집(기계, 'unsynced-three')
-            결과['save'] = 기계.기록.decode('utf-8', 'replace')
+            mâchina.명령('run posixstore', ['POSIX FSYNC PASS', 'Exit: 0'])
+            편집(mâchina, 'generation-one')
+            mâchina.명령('sync', ['Sync: 0'])
+            편집(mâchina, 'generation-two')
+            mâchina.명령('sync', ['Sync: 0'])
+            편집(mâchina, 'unsynced-three')
+            결과['save'] = mâchina.기록.decode('utf-8', 'replace')
         finally:
-            기계.닫기()
-        기계 = 가상기계(위치 / 'build/kernel.iso', 'iso', 저장매체=매체)
+            mâchina.닫기()
+        mâchina = 가상기계(위치 / 'build/kernel.iso', 'iso', 저장매체=매체)
         try:
-            출력 = 기계.명령('cat note.txt', ['generation-two'])
+            출력 = mâchina.명령('cat note.txt', ['generation-two'])
             assert 'unsynced-three' not in 출력
-            기계.명령('cat stored.txt', ['saved-from-C'])
-            결과['restore'] = 기계.기록.decode('utf-8', 'replace')
+            mâchina.명령('cat stored.txt', ['saved-from-C'])
+            결과['restore'] = mâchina.기록.decode('utf-8', 'replace')
         finally:
-            기계.닫기()
+            mâchina.닫기()
         자료 = bytearray(매체.read_bytes())
         세대들 = [struct.unpack_from('<I', 자료, (1 + 번호 * 259) * 512 + 4)[0] for 번호 in (0, 1)]
         최신 = 0 if 세대들[0] > 세대들[1] else 1
         자료[(1 + 최신 * 259 + 3) * 512] ^= 1
         매체.write_bytes(자료)
-        기계 = 가상기계(위치 / 'build/kernel.elf', 저장매체=매체)
+        mâchina = 가상기계(위치 / 'build/kernel.elf', 저장매체=매체)
         try:
-            기계.명령('cat note.txt', ['generation-one'])
-            기계.명령('cat stored.txt', ['saved-from-C'])
-            결과['checksum_fallback'] = 기계.기록.decode('utf-8', 'replace')
+            mâchina.명령('cat note.txt', ['generation-one'])
+            mâchina.명령('cat stored.txt', ['saved-from-C'])
+            결과['checksum_fallback'] = mâchina.기록.decode('utf-8', 'replace')
         finally:
-            기계.닫기()
+            mâchina.닫기()
         다른매체 = Path(임시) / 'foreign.img'
         다른매체.write_bytes(bytes([0x5a]) * (2048 * 512))
         이전 = hashlib.sha256(다른매체.read_bytes()).hexdigest()
-        기계 = 가상기계(위치 / 'build/kernel.elf', 저장매체=다른매체)
+        mâchina = 가상기계(위치 / 'build/kernel.elf', 저장매체=다른매체)
         try:
-            기계.명령('sync', ['Sync: -19'])
+            mâchina.명령('sync', ['Sync: -19'])
         finally:
-            기계.닫기()
+            mâchina.닫기()
         assert hashlib.sha256(다른매체.read_bytes()).hexdigest() == 이전
         결과['foreign_disk_unchanged'] = True
     (위치 / 'build/보존시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))

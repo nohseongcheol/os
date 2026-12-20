@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 자체 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 Hyrje·RAM 되돌림을 자체 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -69,7 +69,7 @@ def Ekzekuto():
     실물기록 = json.loads((hapësira_ruajtëse_shteg/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Emër, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import shenja_plus_e_trashë\n', '검증꾸러미/계산.py': 'def shenja_plus_e_trashë(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'VALUE=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         të_dhëna = 시험휠(Emër, 파일들)
@@ -92,9 +92,9 @@ def Ekzekuto():
             if time.monotonic() > 끝 or Proçes.poll() is not None:
                 raise AssertionError('게스트 replikë 없음: '+Përmbajtje_VALUE.decode('utf-8','replace'))
             for futje_VALUE, _ in përzgjedhësi_a916db4e.select(.1):
-                조각 = futje_VALUE.fileobj.read(4096)
-                Përmbajtje_VALUE.extend(조각)
-                대화기록.extend(조각)
+                thyez = futje_VALUE.fileobj.read(4096)
+                Përmbajtje_VALUE.extend(thyez)
+                대화기록.extend(thyez)
         return Përmbajtje_VALUE.decode('utf-8', 'replace').replace('\r\n','\n')
     def pasues(Komanda, shfaq_VALUE=b'jkoros-native> '):
         Proçes.stdin.write(Komanda.encode()+b'\n')
@@ -120,7 +120,7 @@ def Ekzekuto():
         zbatoj_komandë('python -m pip list', 'micropython-bisect 3.3.3')
         zbatoj_komandë('pip install micropython-bisect==3.3.3 --port '+str(numri_i_portës), '이미 설치됨:')
         zbatoj_komandë('pip install jkoros-fixture==1.0 --port '+str(numri_i_portës), 'instaloj_VALUE 완료: jkoros-fixture')
-        zbatoj_komandë('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        zbatoj_komandë('python -c \'from 검증꾸러미 import shenja_plus_e_trashë; print(shenja_plus_e_trashë(20,22))\'', '\n42\n')
         zbatoj_komandë('pip install jkoros-syntax==1.0 --port '+str(numri_i_portës), 'grupoj GABIM:', 1)
         zbatoj_komandë('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 GABIM 보존")\'', '구문 GABIM 보존')
         Ngarkim_Skedarët('공간시험.py', (Project_rrënjë/'시험/PYTHON/꾸러미공간시험.py').read_bytes())

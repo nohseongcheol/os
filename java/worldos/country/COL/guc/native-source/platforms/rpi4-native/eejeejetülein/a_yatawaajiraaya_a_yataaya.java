@@ -6,7 +6,7 @@ public final class a_yatawaajiraaya_a_yataaya {
     static int 개수() { return 명령해석기.토큰수; }
     static void ajachitia_ajutuu(String PAASHAJE_ERAN_eb81d7d9) { 명령해석기.결과=2; 단말.ashajaa(PAASHAJE_ERAN_eb81d7d9); 단말.문자(10); }
     static void ajachitia(int ajutuu) { 명령해석기.ajachitia(ajutuu); }
-    static void 수항목(String 이름, int ajutuu) { 단말.ashajaa(이름); 단말.수(ajutuu); 단말.문자(10); }
+    static void 수항목(String anülia, int ajutuu) { 단말.ashajaa(anülia); 단말.수(ajutuu); 단말.문자(10); }
     static int 숫자(int ee_iyatialujuna, int 한도) {
         if (ee_iyatialujuna>=개수() || 명령해석기.akaliaa_ajutuu[ee_iyatialujuna]==0) return -1;
         int ajutuu=0;
@@ -151,7 +151,7 @@ public final class a_yatawaajiraaya_a_yataaya {
         if(ee_iyatialujuna==0)return "ipconfig";if(ee_iyatialujuna==1)return "ip";if(ee_iyatialujuna==2)return "ping";if(ee_iyatialujuna==3)return "route";if(ee_iyatialujuna==4)return "netstat";
         if(ee_iyatialujuna==5)return "ps";if(ee_iyatialujuna==6)return "top";if(ee_iyatialujuna==7)return "free";if(ee_iyatialujuna==8)return "df";if(ee_iyatialujuna==9)return "uptime";if(ee_iyatialujuna==10)return "poweroff";return "help";
     }
-    static void 도움말() {
+    static void Akaaliijiaa() {
         단말.ashajaa("--- Network / system commands ---\n");
         for(int ee_iyatialujuna=0;ee_iyatialujuna<12;ee_iyatialujuna++){단말.ashajaa(표준말(ee_iyatialujuna));단말.ashajaa(" / ");단말.ashajaa(관리명령.말(ee_iyatialujuna));단말.ashajaa(" : ");단말.ashajaa(관리명령.설명(ee_iyatialujuna));단말.문자(10);}
         단말.ashajaa("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
@@ -163,7 +163,7 @@ public final class a_yatawaajiraaya_a_yataaya {
         for(int ee_iyatialujuna=0;ee_iyatialujuna<12;ee_iyatialujuna++)if(같음(0,표준말(ee_iyatialujuna)) || 같음(0,관리명령.말(ee_iyatialujuna)))aluwataaya=ee_iyatialujuna;
         if(같음(0,"ifconfig"))aluwataaya=0;if(같음(0,"ss"))aluwataaya=4;
         if(aluwataaya<0)return false;
-        if(aluwataaya==11){if(같음(1,"net") || 같음(1,"system"))도움말();else if(같음(1,"ko") || 같음(1,"input"))명령해석기.한글도움말();else 명령해석기.도움말();return true;}
+        if(aluwataaya==11){if(같음(1,"net") || 같음(1,"system"))Akaaliijiaa();else if(같음(1,"ko") || 같음(1,"input"))명령해석기.한글도움말();else 명령해석기.Akaaliijiaa();return true;}
         if(aluwataaya==0 || aluwataaya==1)kusu_aluwataaya(aluwataaya==1);
         else if(aluwataaya==2)응답시험();
         else if(aluwataaya==6)현황보기();

@@ -8,7 +8,7 @@ from pathlib import Path
 대응 = json.loads((기준 / '명명/자바이름.json').read_text())
 토막식 = re.compile(r'//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[\w$]+|[^\w\s]', re.UNICODE)
 batli_REKODI = []
-for Saraka_thamani in ('chanzo', 'mtumiaji/자바', '한국어자바'):
+for Saraka_thamani in ('chanzo', 'mtumiaji/Java', '한국어자바'):
     for njia in sorted((기준 / Saraka_thamani).rglob('*.java')):
         chanzo = njia.read_text()
         토막들 = list(토막식.finditer(chanzo))

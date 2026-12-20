@@ -1,7 +1,7 @@
-# Íslenska Java 통신·I_Ú·undantekning API
+# Íslenska Java Samskipti·I_Ú·undantekning API
 
 패키지는 `Íslenska.eigin`다. hýsa `javac --release 8`로 컴파일한 class를
-eigin ARM64 커널의 JVM에서 실행한다. 통신·Skrá·undantekning API는 OpenJDK와 대조한다. 아래의 직접 구현한 화면·작업 þráður_VALUE API는 eigin JVM 전용이다.
+eigin ARM64 커널의 JVM에서 실행한다. Samskipti·Skrá·undantekning API는 OpenJDK와 대조한다. 아래의 직접 구현한 화면·작업 þráður_VALUE API는 eigin JVM 전용이다.
 기존 표준 Java safn 전체의 Íslenska 번역판은 아니다.
 
 ```java
@@ -13,10 +13,10 @@ public class Net {
         try {
             Tengjast.TIMEOUT(700);
             Tengjast.úttak().Skrift(문자.부호화("안녕하세요\n"));
-            입력흐름 입력 = Tengjast.입력();
-            úttak.skrifa_númer(입력.Lestur());
+            입력흐름 Inntak = Tengjast.Inntak();
+            úttak.skrifa_númer(Inntak.Lestur());
         } catch (Bíddu_TIMEOUT_undantekning Villa) {
-            úttak.skrifa_lína(Villa.설명());
+            úttak.skrifa_lína(Villa.Lýsing());
         } finally {
             Tengjast.Loka();
         }
@@ -31,13 +31,13 @@ notandi 예제에서 직접 호출할 필요가 없다. `try/catch/throws` 등 J
 
 | klasi_VALUE | Íslenska 호출 |
 |---|---|
-| tenging | `Opna(slóð, tengisnúmer)`, `입력()`, `úttak()`, `TIMEOUT(밀리초)`, `tengisnúmer()`, `staðbundið_tengisnúmer()`, `연결됨()`, `upplýsingatækni_lokað()`, `Loka()` |
-| 수신창구 | `Opna(tengisnúmer)`, `받기()`, `tengisnúmer()`, `TIMEOUT(밀리초)`, `upplýsingatækni_lokað()`, `Loka()` |
+| tenging | `Opna(slóð, tengisnúmer)`, `Inntak()`, `úttak()`, `TIMEOUT(millisekúnda)`, `tengisnúmer()`, `staðbundið_tengisnúmer()`, `연결됨()`, `upplýsingatækni_lokað()`, `Loka()` |
+| 수신창구 | `Opna(tengisnúmer)`, `받기()`, `tengisnúmer()`, `TIMEOUT(millisekúnda)`, `upplýsingatækni_lokað()`, `Loka()` |
 | 입력흐름 | `Lestur()`, `Lestur(byte[])`, `Lestur(byte[], Keyra_2, lengd_VALUE)`, `Loka()` |
 | úttak_Stream | `Skrift(int)`, `Skrift(byte[])`, `Skrift(byte[], Keyra_2, lengd_VALUE)`, `내보내기()`, `Loka()` |
-| 전문통로 | `Opna(tengisnúmer)`, `senda(slóð, tengisnúmer, Texti)`, `받기()`, `TIMEOUT(밀리초)`, `tengisnúmer()`, `upplýsingatækni_lokað()`, `Loka()` |
-| tenging_flutningur | `Opna(...)`, `수신열기(...)`는 위 Íslenska 객체를 skila_mæld_stærð |
-| 검사 | `참인지(skilyrði, 까닭)` |
+| 전문통로 | `Opna(tengisnúmer)`, `senda(slóð, tengisnúmer, Texti)`, `받기()`, `TIMEOUT(millisekúnda)`, `tengisnúmer()`, `upplýsingatækni_lokað()`, `Loka()` |
+| tenging_flutningur | `Opna(...)`, `수신열기(...)`는 Efst Íslenska 객체를 skila_mæld_stærð |
+| 검사 | `참인지(skilyrði, orsök)` |
 
 TCP 입력은 한 번에 요청한 모든 바이트가 도착한다고 가정하지 않는다.
 `Lestur()`의 Skrá 끝은 -1, ARRAY_VALUE 읽기의 반환값은 raun_gögn 읽은 길이다.
@@ -45,20 +45,20 @@ TCP 입력은 한 번에 요청한 모든 바이트가 도착한다고 가정하
 UDP 전문은 현재 eigin 커널에서 512바이트까지 받으며, 주소는 tölustafur_VALUE IPv4를 사용한다.
 `localhost` 루프백 외의 Heiti 풀이(DNS)는 eigin 커널에 아직 없다.
 
-기존 `tenging_flutningur.Tengjast/hlusta_endastöð/받기`, `통신.Opna/senda/받기`는 표준 Java 객체를
+기존 `tenging_flutningur.Tengjast/hlusta_endastöð/받기`, `Samskipti.Opna/senda/받기`는 표준 Java 객체를
 사용하던 코드와의 연결용이다. 새 코드는 `tenging`, `수신창구`, `전문통로`를 쓴다.
 
 ## Íslenska undantekning
 
-모든 아래 클래스는 sjálfgildi 생성자, `새예외("설명")` 형태의 strengur_VALUE 생성자와
-`설명()`을 제공한다. raun_gögn skapa 문법은 `new Bíddu_TIMEOUT_undantekning("Bíddu_staða 끝")`이다.
+모든 Neðst 클래스는 sjálfgildi 생성자, `새예외("Lýsing")` 형태의 strengur_VALUE 생성자와
+`Lýsing()`을 제공한다. raun_gögn skapa 문법은 `new Bíddu_TIMEOUT_undantekning("Bíddu_staða 끝")`이다.
 
 | Íslenska undantekning | 상위 klasi_VALUE / 용도 |
 |---|---|
 | undantekning | `java.lang.Exception`, 직접 던지는 일반 검사 undantekning |
 | 실행예외 | `java.lang.RuntimeException` |
-| I_Ú_undantekning | `java.io.IOException`, Íslenska Skrá·통신 API의 검사 undantekning |
-| Bíddu_TIMEOUT_undantekning | `I_Ú_undantekning`, 통신 TIMEOUT 초과 |
+| I_Ú_undantekning | `java.io.IOException`, Íslenska Skrá·Samskipti API의 검사 undantekning |
+| Bíddu_TIMEOUT_undantekning | `I_Ú_undantekning`, Samskipti TIMEOUT 초과 |
 | slóð_LOOKUP_undantekning | `I_Ú_undantekning`, slóð sannprófa bilun_VALUE |
 | 파일없음예외 | `I_Ú_undantekning`, Skrá Opna bilun_VALUE |
 | 통신예외 | `I_Ú_undantekning`, 표준 SocketException CONVERT_VALUE |
@@ -75,10 +75,10 @@ UDP 전문은 현재 eigin 커널에서 512바이트까지 받으며, 주소는 
 | þráður_staða_undantekning | `java.lang.IllegalThreadStateException` |
 | 대기중단예외 | `java.lang.InterruptedException`, `작업.기다리기`의 Bíddu_VALUE 중단 |
 
-`undantekning`와 `실행예외`는 모든 Íslenska 예외의 공통 부모가 아니다. 위 상속 관계를
-사용하며, Skrá·통신 전체를 잡으려면 `catch (I_Ú_undantekning Villa)`를 쓴다.
+`undantekning`와 `실행예외`는 모든 Íslenska 예외의 공통 부모가 아니다. Efst 상속 관계를
+사용하며, Skrá·Samskipti 전체를 잡으려면 `catch (I_Ú_undantekning Villa)`를 쓴다.
 Íslenska API가 표준 I_Ú 오류를 Íslenska 예외로 변환한다.
-기존 Íslenska 통신 호출에서 `SocketTimeoutException`을 잡던 코드는
+기존 Íslenska Samskipti 호출에서 `SocketTimeoutException`을 잡던 코드는
 `Bíddu_TIMEOUT_undantekning`를 잡도록 옮긴다. 표준 `java.net`을 직접 사용하는 코드의
 undantekning 유형은 기존 Java 규약을 따른다.
 일반 Java 연산이 자동으로 던지는 표준 예외까지 이름을 바꾸지는 않는다.
@@ -92,7 +92,7 @@ undantekning 유형은 기존 Java 규약을 따른다.
 cd /home/user/jkoros/platforms/rpi4-native
 make smíð_kerfi
 javac --release 8 -encoding UTF-8 -cp dist/jkoros-native-korean.jar \
-  -d build/한국어사용 시험/자바/한국어통신시험.java
+  -d build/한국어사용 시험/Java/한국어통신시험.java
 python3 Verkfæri/keyra_skrá.py build/한국어사용/한국어통신시험.class
 make test-jvm
 ```
@@ -101,17 +101,17 @@ make test-jvm
 klasi_VALUE 경로로 사용한다. uppruni_tré 묶음은 `dist/jkoros-native-korean-sources.zip`이다.
 게스트의 제한형 `javac`는 Íslenska 예외의 `throws` 선언과 그 import를 인식한다.
 eigin JVM의 Thread.interrupt 동작을 새로 구현한 것은 아니다.
-try/catch·hlutur_VALUE·소켓 예제 전체의 uppruni_tré 컴파일은 hýsa javac를 사용한다.
+try/catch·hlutur_VALUE·Sökkull Dæmi 전체의 uppruni_tré 컴파일은 hýsa javac를 사용한다.
 `/example/java/Skráardæmi.java`는 게스트 javac로도 컴파일할 númer 있다.
 
 raun_gögn TCP/UDP 예제는 [Netdæmi.java](../../../example/java/Netdæmi.java),
 keyra_skipun 절차는 [example LESTUMIG_eb81d7d9](../../../example/README.md),
 uppruni_tré 명명 원칙은 [명명 LESTUMIG_eb81d7d9](../명명/LESTUMIG_eb81d7d9.md)에 있다.
 
-## Swing Gluggi 예제
+## Swing Gluggi Dæmi
 
 `/example/java/Gluggadæmi.java`와 컴파일된 `.class`가 부팅 시 준비된다.
-`cd /example/java` Áfram_vara `java Gluggadæmi`로 연다. Heiti 입력, 인사하기 버튼,
+`cd /example/java` Áfram_vara `java Gluggadæmi`로 연다. Heiti Inntak, 인사하기 버튼,
 인사말과 smella_VALUE 횟수 uppfæra, X 닫기를 지원한다.
 
 | 기능 | Íslenska 직접 API |
@@ -119,15 +119,15 @@ uppruni_tré 명명 원칙은 [명명 LESTUMIG_eb81d7d9](../명명/LESTUMIG_eb81
 | Runnable / run | `실행할일.Keyra()` |
 | ActionListener / actionPerformed | `동작받이.동작받기(동작알림 알림)` |
 | ActionEvent | `동작알림.skipun_SMS()`, `atvik_uppruni()`, `INDEX()` |
-| JFrame | `Gluggi(gluggi_Titill, 폭, 높이)`, `bæta_við_eining(화면구성요소)`, `sýna_gluggi()`, `Loka()`, `보이는가()` |
-| JButton | `hnappur(Texti, 가로, Lóðrétt_staða, 폭, 높이, 받이)`, `동작맡기기(받이)` |
+| JFrame | `Gluggi(gluggi_Titill, 폭, hæð)`, `bæta_við_eining(화면구성요소)`, `sýna_gluggi()`, `Loka()`, `보이는가()` |
+| JButton | `hnappur(Texti, 가로, Lóðrétt_staða, 폭, hæð, 받이)`, `동작맡기기(받이)` |
 | JLabel / JTextField | `Skýring(...)`, `SMS_reitur(...)` |
-| 공통 화면 eining_VALUE | `화면구성요소.글읽기()`, `skrifa_SMS(Texti)`, `자리정하기(가로, Lóðrétt_staða, 폭, 높이)` |
+| 공통 화면 eining_VALUE | `화면구성요소.글읽기()`, `skrifa_SMS(Texti)`, `자리정하기(가로, Lóðrétt_staða, 폭, hæð)` |
 | SwingUtilities.invokeLater | `atvik_biðröð.나중에실행(실행할일)`, `사건처리중인가()` |
 | Thread | `starfskraftur(실행할일)`, `Opna_verk()`, `기다리기()`, `살아있는가()`, `YIELD_verk()` |
 | 명령행 | `Keyra_2()`, `실행인수.vara_COUNT()`, `실행인수.Texti(순번)` |
 
-위 클래스들은 `JButton`·`Thread` 등의 객체를 만들거나 보관하지 않는다.
+Efst 클래스들은 `JButton`·`Thread` 등의 객체를 만들거나 보관하지 않는다.
 eigin JVM의 `한국어화면호출`, `Ferli_þráður`가 Íslenska klasi_VALUE·aðferð_VALUE·서술자를
 해석해 화면 요소와 keyra_skipun 가닥을 직접 만든다. Aðgerð 알림도 eigin 객체이며
 콜백으로 `Keyra`와 `동작받기`를 직접 찾는다. 표준 Swing/Thread를
@@ -152,7 +152,7 @@ public class 가닥예제 implements 실행할일 {
 
 `example/java`의 다섯 소스는 예약어·리터럴 외 식별자를 한국어로 작성한다.
 ARRAY_VALUE Viðföng 대신 `실행인수`, 길이는 `문자.bæti_COUNT`를 사용한다.
-표준 Java의 `main(String[])`도 계속 지원한다. 둘 다 정의되어 있으면
+표준 Java의 `main(String[])`도 Halda_áfram 지원한다. tveir 다 정의되어 있으면
 eigin 실행기는 Viðföng 없는 `Keyra_2()`을 우선한다.
 기존 Íslenska 화면 래퍼의 표준 `Component`/`Runnable`/`ActionListener` 인수와
 `작업.Keyra_2(Runnable)`을 사용하던 코드는 새 Íslenska 계약으로 수정하고 재컴파일한다.

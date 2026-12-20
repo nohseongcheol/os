@@ -23,8 +23,8 @@ public final class Polokelo_mobaele_Kgolagano {
         if (karolo_Boleng < 0 || karolo_Boleng >= 2048) return -22;
         mobaele_Boleng.입출력바이트쓰기(0x3f6, 2); // polling; IDE IRQ 사용 안 함
         mobaele_Boleng.입출력바이트쓰기(0x1f6, 0xe0); 잠깐기다리기();
-        int 결과 = 준비기다리기(false);
-        if (결과 < 0) return 결과;
+        int botso = 준비기다리기(false);
+        if (botso < 0) return botso;
         mobaele_Boleng.입출력바이트쓰기(0x1f2, 1);
         mobaele_Boleng.입출력바이트쓰기(0x1f3, karolo_Boleng & 255);
         mobaele_Boleng.입출력바이트쓰기(0x1f4, (karolo_Boleng >>> 8) & 255);
@@ -33,8 +33,8 @@ public final class Polokelo_mobaele_Kgolagano {
         return 준비기다리기(true);
     }
     static int 읽기(int karolo_Boleng) {
-        int 결과 = 요청(karolo_Boleng, 0x20);
-        if (결과 < 0) return 결과;
+        int botso = 요청(karolo_Boleng, 0x20);
+        if (botso < 0) return botso;
         for (int tshupane = 0; tshupane < 256; tshupane++) {
             int Boleng = mobaele_Boleng.입출력짧은수읽기(0x1f0);
             karolo_tshedimosetso_93985c38[tshupane * 2] = Boleng & 255; karolo_tshedimosetso_93985c38[tshupane * 2 + 1] = Boleng >>> 8;
@@ -43,8 +43,8 @@ public final class Polokelo_mobaele_Kgolagano {
     }
     static int kwala(int karolo_Boleng) {
         if (!사용가능 || karolo_Boleng < 1 || karolo_Boleng > 518) return -19;
-        int 결과 = 요청(karolo_Boleng, 0x30);
-        if (결과 < 0) return 결과;
+        int botso = 요청(karolo_Boleng, 0x30);
+        if (botso < 0) return botso;
         for (int tshupane = 0; tshupane < 256; tshupane++)
             mobaele_Boleng.입출력짧은수쓰기(0x1f0, karolo_tshedimosetso_93985c38[tshupane * 2] | karolo_tshedimosetso_93985c38[tshupane * 2 + 1] << 8);
         잠깐기다리기(); return 준비기다리기(false);
@@ -54,10 +54,10 @@ public final class Polokelo_mobaele_Kgolagano {
         mobaele_Boleng.입출력바이트쓰기(0x1f7, 0xe7); 잠깐기다리기();
         return 준비기다리기(false);
     }
-    static int go_lokolola_Palotlalo(int 위치) {
-        return karolo_tshedimosetso_93985c38[위치] | karolo_tshedimosetso_93985c38[위치 + 1] << 8 | karolo_tshedimosetso_93985c38[위치 + 2] << 16 | karolo_tshedimosetso_93985c38[위치 + 3] << 24;
+    static int go_lokolola_Palotlalo(int felo) {
+        return karolo_tshedimosetso_93985c38[felo] | karolo_tshedimosetso_93985c38[felo + 1] << 8 | karolo_tshedimosetso_93985c38[felo + 2] << 16 | karolo_tshedimosetso_93985c38[felo + 3] << 24;
     }
-    static void kwala_Palotlalo_Boleng(int 위치, int Boleng) {
-        for (int tshupane = 0; tshupane < 4; tshupane++) karolo_tshedimosetso_93985c38[위치 + tshupane] = (Boleng >>> (tshupane * 8)) & 255;
+    static void kwala_Palotlalo_Boleng(int felo, int Boleng) {
+        for (int tshupane = 0; tshupane < 4; tshupane++) karolo_tshedimosetso_93985c38[felo + tshupane] = (Boleng >>> (tshupane * 8)) & 255;
     }
 }

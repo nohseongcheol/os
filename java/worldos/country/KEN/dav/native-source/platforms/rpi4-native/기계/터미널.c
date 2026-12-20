@@ -198,10 +198,10 @@ static void 크기옮기기(int 가로,int 세로) {
     창->가로좌표=왼쪽;창->세로좌표=위쪽;창->너비=오른쪽-왼쪽;창->높이=아래쪽-위쪽;
     창자리그리기(옛가로,옛세로,옛폭,옛길이,창);
 }
-void 터미널가리킴(unsigned 다음,int 가로좌표,int 세로좌표){
-    unsigned 눌림=다음&~단추들;단추들=다음;
+void 터미널가리킴(unsigned Chenugha,int 가로좌표,int 세로좌표){
+    unsigned 눌림=Chenugha&~단추들;단추들=Chenugha;
     if(!바탕화면){끌기=-1;크기끌기=-1;보드포인터(가로좌표,세로좌표,1);return;}
-    if(!(다음&1)){끌기=-1;크기끌기=-1;}
+    if(!(Chenugha&1)){끌기=-1;크기끌기=-1;}
     if(크기끌기>=0&&!창들[크기끌기].살아있음)크기끌기=-1;
     if(끌기>=0&&!창들[끌기].살아있음)끌기=-1;
     if(크기끌기>=0){
@@ -251,3 +251,11 @@ void 터미널바로가기키(unsigned 누름값){if(누름값==1)만들기();if
     if(동작==3){다시그리기();return 0;}터미널항목=&창들[출력결과];if(!터미널항목->살아있음)return 0;
     if(동작==4)비우기();if(동작==5||동작==6){unsigned 이전=단추들;터미널가리킴(동작==5?8:16,0,0);단추들=이전;}return 1;
 }
+
+extern __typeof__(보드터미널) board_terminal __attribute__((alias("보드터미널")));
+extern __typeof__(터미널가리킴) terminal_pointer __attribute__((alias("터미널가리킴")));
+extern __typeof__(터미널글자그림) terminal_glyph __attribute__((alias("터미널글자그림")));
+extern __typeof__(터미널대기) terminal_pending __attribute__((alias("터미널대기")));
+extern __typeof__(터미널바로가기키) terminal_hotkey __attribute__((alias("터미널바로가기키")));
+extern __typeof__(터미널바이트) terminal_byte __attribute__((alias("터미널바이트")));
+extern __typeof__(터미널입력방식) terminal_input_mode __attribute__((alias("터미널입력방식")));

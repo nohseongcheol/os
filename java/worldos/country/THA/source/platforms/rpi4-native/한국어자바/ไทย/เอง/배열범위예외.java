@@ -4,6 +4,6 @@ package ไทย.เอง;
 /** 한국어로 การประกาศ·던지기·잡기를 할 หมายเลข 있는 배열범위예외. */
 public class 배열범위예외 extends 범위예외 {
     public 배열범위예외() { super(); }
-    public 배열범위예외(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public 배열범위예외(String คําอธิบาย) { super(คําอธิบาย); }
+    public String คําอธิบาย() { return getMessage(); }
 }

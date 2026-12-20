@@ -9,7 +9,7 @@ from 사용자통신시험 import 가상기계
 जाय_प्य्यटठ = Path(__file__).resolve().parents[1]
 
 def 실행():
-    결과 = {}
+    نتیجئ = {}
     서버 = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     서버.bind(('127.0.0.1', 0))
     서버.settimeout(0.1)
@@ -19,11 +19,11 @@ def 실행():
     def 되보내기():
         while not 끝냄.is_set():
             try:
-                자료, 주소 = 서버.recvfrom(4096)
+                자료, ایڈریس = 서버.recvfrom(4096)
             except socket.timeout:
                 continue
             받은자료.append(자료)
-            서버.sendto(자료, 주소)
+            서버.sendto(자료, ایڈریس)
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
@@ -42,15 +42,15 @@ def 실행():
                 기계.명령('javac Hello.java', ['Exit: 0'])
                 기계.명령('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 기계.명령('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                결과[종류] = 기계.기록.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX फ़ाइल/공유 जाय_प्य्यटठ/삭제 수명/주소 보호/UDP/표준 입력/기존 Java', flush=True)
+                نتیجئ[종류] = 기계.기록.decode('utf-8', 'replace')
+                print('PASS:', 종류, 'POSIX फ़ाइल/공유 जाय_प्य्यटठ/삭제 수명/ایڈریس 보호/UDP/표준 ان_پٹ/기존 Java', flush=True)
             finally:
                 기계.बंद_करिव()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료
     finally:
         끝냄.set(); 일꾼.join(timeout=2); 서버.close()
-    결과['host_datagrams'] = [자료.decode() for 자료 in 받은자료]
-    (जाय_प्य्यटठ / 'build/규약시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+    نتیجئ['host_datagrams'] = [자료.decode() for 자료 in 받은자료]
+    (जाय_प्य्यटठ / 'build/규약시험.json').write_text(json.dumps(نتیجئ, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':
     실행()

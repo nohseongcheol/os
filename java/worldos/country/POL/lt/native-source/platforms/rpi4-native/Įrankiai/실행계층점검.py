@@ -87,8 +87,8 @@ public class gauti_čekis {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             CHOOSE_prekė = selectors.DefaultSelector()
             CHOOSE_prekė.register(Procesas_VALUE.stdout, selectors.EVENT_READ)
-            def gauti(laida_VALUE=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def gauti(laida_VALUE=b'jkoros-native> ', 처음=0, Riba=60):
+                끝 = time.monotonic() + Riba
                 while laida_VALUE not in LOG_RECORD[처음:]:
                     if time.monotonic() > 끝 or Procesas_VALUE.poll() is not None:
                         raise AssertionError('Missing ' + repr(laida_VALUE) + '\n' + LOG_RECORD[처음:].decode('utf-8', 'replace'))
@@ -184,7 +184,7 @@ public class gauti_čekis {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOG_RECORD)
                 siųsti('java LangoPavyzdys\n'.encode())
-                gauti('GUI 예제 Parengti: LangoPavyzdys\r\n'.encode(), 처음)
+                gauti('GUI Pavyzdžiai Parengti: LangoPavyzdys\r\n'.encode(), 처음)
                 처음 = len(LOG_RECORD)
                 siųsti(bytes([30, 2, 1, 0, 0, 0, 0]))
                 gauti(처음=처음)

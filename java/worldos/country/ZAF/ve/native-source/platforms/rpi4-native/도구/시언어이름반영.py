@@ -13,15 +13,15 @@ from pathlib import Path
 
 def 실행():
     분석 = json.loads((기준/'build/한국어화/시언어분석.json').read_text())
-    if 분석['오류']: raise SystemExit('분석 오류를 먼저 해결해야 합니다.')
+    if 분석['Vhukhakhi']: raise SystemExit('분석 오류를 먼저 해결해야 합니다.')
     이름표 = json.loads((기준/'명명/시언어이름.json').read_text())
     규격 = set(json.loads((기준/'명명/규격이름.json').read_text()))
     선언표 = 분석['선언']
-    바꿀선언 = {고유:이름표[항목['이름']] for 고유,항목 in 선언표.items()
-                if 항목['이름'] in 이름표 and 항목['이름'] not in 규격}
-    연결표 = {항목['이름']:이름표[항목['이름']] for 항목 in 선언표.values()
+    바꿀선언 = {고유:이름표[항목['dzina']] for 고유,항목 in 선언표.items()
+                if 항목['dzina'] in 이름표 and 항목['dzina'] not in 규격}
+    연결표 = {항목['dzina']:이름표[항목['dzina']] for 항목 in 선언표.values()
               if 항목.get('연결')==4 and 항목['종류'] in (8,9)
-              and 항목['이름'] in 이름표 and 항목['이름'] not in 규격}
+              and 항목['dzina'] in 이름표 and 항목['dzina'] not in 규격}
     # 생성 AOT C·어셈블리·공개 SDK가 공유하는 바이너리 연결 이름만 유지한다.
     머리 = ['/* 한국어 소스 이름과 기존 기계 연결 규약. 자동 생성: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
@@ -29,40 +29,40 @@ def 실행():
     머리 += ['#endif','']
     (기준/'명명/기계연결이름.h').write_text('\n'.join(머리))
     변경들 = defaultdict(dict)
-    for 파일,변위,이름,고유 in 분석['참조']:
+    for Faila,변위,dzina,고유 in 분석['Mabulwa']:
         if 고유 in 바꿀선언:
-            변경들[파일][변위] = (이름,바꿀선언[고유])
-    기록 = ['파일\t원래바이트위치\t이전이름\t한국어이름']
-    무시 = []
-    for 파일,변경 in 변경들.items():
-        경로 = Path(파일); 원본 = 경로.read_bytes(); 자료 = 원본
+            변경들[Faila][변위] = (dzina,바꿀선언[고유])
+    기록 = ['Faila\t원래바이트위치\t이전이름\t한국어이름']
+    Litshani = []
+    for Faila,변경 in 변경들.items():
+        경로 = Path(Faila); 원본 = 경로.read_bytes(); 자료 = 원본
         for 변위,(옛이름,새이름) in sorted(변경.items(),reverse=True):
             끝 = 변위+len(옛이름.encode())
             if 원본[변위:끝] != 옛이름.encode():
-                무시.append((str(경로.relative_to(기준)),변위,옛이름));continue
+                Litshani.append((str(경로.relative_to(기준)),변위,옛이름));continue
             자료 = 자료[:변위]+새이름.encode()+자료[끝:]
             기록.append('{}\t{}\t{}\t{}'.format(경로.relative_to(기준),변위,옛이름,새이름))
         경로.write_bytes(자료)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')
-    매크로 = {항목['이름']:이름표[항목['이름']] for 항목 in 선언표.values()
-              if 항목['종류']==501 and 항목['이름'] in 이름표 and 항목['이름'] not in 규격}
-    for 경로 in sorted({Path(항목['파일']) for 항목 in 선언표.values()}):
+    Guṱe = {항목['dzina']:이름표[항목['dzina']] for 항목 in 선언표.values()
+              if 항목['종류']==501 and 항목['dzina'] in 이름표 and 항목['dzina'] not in 규격}
+    for 경로 in sorted({Path(항목['Faila']) for 항목 in 선언표.values()}):
         줄들 = 경로.read_text().splitlines(True); 이어짐 = False
         for 번호,줄 in enumerate(줄들):
             전처리 = 이어짐 or bool(re.match(r'\s*#',줄))
             이어짐 = 전처리 and 줄.rstrip().endswith('\\')
             if 전처리:
-                표 = 이름표 if re.match(r'\s*#\s*define\b',줄) or 이어짐 else 매크로
-                줄들[번호] = 낱말.sub(lambda 맞음: 표.get(맞음[0],맞음[0]) if 맞음[0] not in 규격 else 맞음[0],줄)
+                Thebulu = 이름표 if re.match(r'\s*#\s*define\b',줄) or 이어짐 else Guṱe
+                줄들[번호] = 낱말.sub(lambda 맞음: Thebulu.get(맞음[0],맞음[0]) if 맞음[0] not in 규격 else 맞음[0],줄)
         경로.write_text(''.join(줄들))
     # 각 자체 번역 단위에만 연결표를 넣는다. 외부 배포본에는 전파하지 않는다.
-    for 경로 in sorted({Path(항목['파일']) for 항목 in 선언표.values()}):
+    for 경로 in sorted({Path(항목['Faila']) for 항목 in 선언표.values()}):
         if 경로.suffix not in ('.c','.cpp'):continue
         상대 = '../' * len(경로.relative_to(기준).parts[:-1]) + '명명/기계연결이름.h'
         경로.write_text('#include "'+상대+'"\n'+경로.read_text())
     (기준/'명명/시언어이름대응.tsv').write_text('\n'.join(기록)+'\n')
-    (기준/'build/한국어화/전처리참조.json').write_text(json.dumps(무시,ensure_ascii=False,indent=2)+'\n')
-    print('변경',len(기록)-1,'전처리 재검토',len(무시),'기계 연결',len(연결표))
+    (기준/'build/한국어화/전처리참조.json').write_text(json.dumps(Litshani,ensure_ascii=False,indent=2)+'\n')
+    print('변경',len(기록)-1,'전처리 재검토',len(Litshani),'기계 연결',len(연결표))
 
 if __name__=='__main__': 실행()

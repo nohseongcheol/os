@@ -6,7 +6,7 @@
 #include <string.h>
 #include <time.h>
 #include <stdlib.h>
-void 커널중단(const char *설명){fputs(설명,stderr);abort();}
+void 커널중단(const char *Beskrivning){fputs(Beskrivning,stderr);abort();}
 extern uintptr_t Tavla_Terminal(uintptr_t),Tavla_bildpunkt(uintptr_t,uintptr_t,uintptr_t);
 extern void Terminal_markör(unsigned,int,int),Terminal_byte(unsigned);
 extern int 화면호출(int,unsigned,int,int,int,int,int);
@@ -24,7 +24,7 @@ int main(void){
     Tavla_Terminal(300);skriva_SMS("첫 창의 한글 data\n");
     for(int INDEX=1;INDEX<4;INDEX++){Tavla_Terminal(1);Tavla_Terminal(100+INDEX);skriva_SMS("겹친 창의 한글 data\n\033[41m색칠한 빈칸     \033[0m\n");}
     전체와비교();
-    int 가로=60,bransch_placera=102,폭=568,높이=360;
+    int 가로=60,bransch_placera=102,폭=568,höjd=360;
     uint64_t flytta_LOG=0;double 이동시간=0;
     for(int SEKVENS_värde=0;SEKVENS_värde<80;SEKVENS_värde++){
         Terminal_markör(1,가로+100,bransch_placera+15);
@@ -34,7 +34,7 @@ int main(void){
         Terminal_markör(1,새가로+100,새세로+15);
         이동시간+=(double)(clock()-Kör)/CLOCKS_PER_SEC;
         flytta_LOG+=Tavla_ritning_ANTAL()-Föregående_objekt;
-        assert(Tavla_ritning_ANTAL()-Föregående_objekt<=2u*폭*높이);
+        assert(Tavla_ritning_ANTAL()-Föregående_objekt<=2u*폭*höjd);
         assert(skärmbild[1050][1900]==0x123456);
         Tavla_bildpunkt(1900,1050,0x302018);
         Terminal_markör(0,새가로+100,새세로+15);가로=새가로;bransch_placera=새세로;
@@ -43,12 +43,12 @@ int main(void){
     for(int SEKVENS_värde=0;SEKVENS_värde<40;SEKVENS_värde++){
         int 새폭=360+(SEKVENS_värde*29)%700,새높이=216+(SEKVENS_värde*17)%350;
         if(새폭>1920-가로)새폭=1920-가로;if(새높이>1080-bransch_placera)새높이=1080-bransch_placera;
-        Terminal_markör(1,가로+폭-4,bransch_placera+높이-4);
+        Terminal_markör(1,가로+폭-4,bransch_placera+höjd-4);
         Terminal_markör(1,가로+새폭-4,bransch_placera+새높이-4);
         uint64_t Föregående_objekt=Tavla_ritning_ANTAL();
         Terminal_markör(1,가로+새폭-4,bransch_placera+새높이-4);
         assert(Tavla_ritning_ANTAL()==Föregående_objekt); /* 같은 좌표의 중복 Händelse */
-        Terminal_markör(0,가로+새폭-4,bransch_placera+새높이-4);폭=새폭;높이=새높이;
+        Terminal_markör(0,가로+새폭-4,bransch_placera+새높이-4);폭=새폭;höjd=새높이;
         전체와비교();
     }
     /* 잘린 범위와 verklig_data inmatningsrad 간격을 지킨다. */
@@ -57,3 +57,6 @@ int main(void){
     printf("PASS: 80 moves, 40 resizes, 4 overlapping windows; %.3f ms/move; %llu framebuffer writes/move\n",이동시간*1000/80,(unsigned long long)(flytta_LOG/80));
     return 0;
 }
+
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

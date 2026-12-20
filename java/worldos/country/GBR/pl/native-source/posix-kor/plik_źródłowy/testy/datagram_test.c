@@ -21,11 +21,11 @@ int main(int 인수개수, char **argument_Lista) {
     확인(BIND_ADRES(uczestnik_WARTOŚĆ, (struct sockaddr *)&lokalny_Scope, sizeof lokalny_Scope) == 0);
     확인(통신주소읽기(uczestnik_WARTOŚĆ, (struct sockaddr *)&lokalny_Scope, &długość_WARTOŚĆ) == 0 && ntohs(lokalny_Scope.sin_port) >= 49152);
     확인(BIND_ADRES(uczestnik_WARTOŚĆ, (struct sockaddr *)&lokalny_Scope, sizeof lokalny_Scope) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    확인(bind(둘째, (struct sockaddr *)&lokalny_Scope, sizeof lokalny_Scope) == -1 && errno == EADDRINUSE);
-    확인(close(둘째) == 0);
-    둘째 = dup(uczestnik_WARTOŚĆ);
-    확인(close(uczestnik_WARTOŚĆ) == 0); uczestnik_WARTOŚĆ = 둘째;
+    int drugi = socket(AF_INET, SOCK_DGRAM, 0);
+    확인(bind(drugi, (struct sockaddr *)&lokalny_Scope, sizeof lokalny_Scope) == -1 && errno == EADDRINUSE);
+    확인(close(drugi) == 0);
+    drugi = dup(uczestnik_WARTOŚĆ);
+    확인(close(uczestnik_WARTOŚĆ) == 0); uczestnik_WARTOŚĆ = drugi;
     węzeł_równorzędny_WARTOŚĆ.sin_family = AF_INET; węzeł_równorzędny_WARTOŚĆ.sin_port = 망차례짧은수(numer_portu);
     확인(analizować_identyfikator_sieciowy(AF_INET, "10.0.2.2", &węzeł_równorzędny_WARTOŚĆ.sin_addr) == 1);
     struct timeval chwileczkę_WARTOŚĆ = {0, 200000};

@@ -49,8 +49,8 @@ def Zaženi():
                     LOG_zapis.extend(podatki)
             nit_VALUE = threading.Thread(target=수집, daemon=True)
             nit_VALUE.start()
-            def čakalno_stanje(Word_SMS, 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def čakalno_stanje(Word_SMS, 처음=0, Meja=60):
+                끝 = time.monotonic() + Meja
                 while Word_SMS not in LOG_zapis[처음:]:
                     if time.monotonic()>끝 or Proces_VALUE.poll() is not None:
                         raise AssertionError('Missing '+repr(Word_SMS)+'\n'+LOG_zapis[처음:].decode('utf-8','replace'))
@@ -59,14 +59,14 @@ def Zaženi():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            Okolje = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def varen_lupina(geslo_VALUE, navodilo_VALUE, dodati_vnos=()):
-                환경['JKOROS_TEST_PASSWORD']=geslo_VALUE
+                Okolje['JKOROS_TEST_PASSWORD']=geslo_VALUE
                 Argumenti=['ssh','-v']+list(dodati_vnos)+['-p',str(lupina_vrata),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',navodilo_VALUE]
                 REZULTAT=subprocess.run(Argumenti,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                                    env=Okolje,start_new_session=True,timeout=50)
                 return REZULTAT
             REZULTAT=varen_lupina('!' + Nastavitve['ssh_password'], 'echo SHOULD_NOT_RUN')
             (Izpis/'ssh-rejected.log').write_bytes(REZULTAT.stderr)
@@ -98,7 +98,7 @@ def Zaženi():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(lupina_vrata),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            interaktiven_seja=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            interaktiven_seja=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=Okolje,start_new_session=True,bufsize=0)
             prepis=bytearray();izbor_VALUE=selectors.DefaultSelector();izbor_VALUE.register(interaktiven_seja.stdout,selectors.EVENT_READ)
             def 대화읽기(oddaja_VALUE_487749b8):
                 rok_VALUE=time.monotonic()+30
@@ -139,22 +139,22 @@ def Zaženi():
             prijavi_VALUE['checks'].append('VNC incorrect password rejected')
             Poveži,stanje_VALUE=화면인증(Nastavitve['vnc_password']);assert stanje_VALUE==0
             with Poveži:
-                Poveži.sendall(b'\x01');začetno_stanje=정확히(Poveži,24);너비,višina_VALUE=struct.unpack('!HH',začetno_stanje[:4]);Ime=정확히(Poveži,struct.unpack('!I',začetno_stanje[20:24])[0])
-                assert (너비,višina_VALUE)==(640,480) and b'jkoros native'==Ime
-                def 화면(증분=0):
-                    Poveži.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,višina_VALUE));머리=정확히(Poveži,4);수=struct.unpack('!H',머리[2:])[0];skupaj_VALUE=0
-                    risba_VALUE=bytearray(너비*višina_VALUE*4)
+                Poveži.sendall(b'\x01');začetno_stanje=정확히(Poveži,24);širina,višina_VALUE=struct.unpack('!HH',začetno_stanje[:4]);Ime=정확히(Poveži,struct.unpack('!I',začetno_stanje[20:24])[0])
+                assert (širina,višina_VALUE)==(640,480) and b'jkoros native'==Ime
+                def ekran(증분=0):
+                    Poveži.sendall(struct.pack('!BBHHHH',3,증분,0,0,širina,višina_VALUE));머리=정확히(Poveži,4);수=struct.unpack('!H',머리[2:])[0];skupaj_VALUE=0
+                    risba_VALUE=bytearray(širina*višina_VALUE*4)
                     for _ in range(수):
-                        koordinata_x,세로좌표,영역너비,območje_višina,metoda_MODE=struct.unpack('!HHHHi',정확히(Poveži,12));assert metoda_MODE==0 and koordinata_x+영역너비<=너비 and 세로좌표+območje_višina<=višina_VALUE
+                        koordinata_x,세로좌표,영역너비,območje_višina,metoda_MODE=struct.unpack('!HHHHi',정확히(Poveži,12));assert metoda_MODE==0 and koordinata_x+영역너비<=širina and 세로좌표+območje_višina<=višina_VALUE
                         slikovna_pika=정확히(Poveži,영역너비*območje_višina*4);skupaj_VALUE+=len(slikovna_pika)
-                        for Črtni in range(območje_višina):risba_VALUE[((세로좌표+Črtni)*너비+koordinata_x)*4:((세로좌표+Črtni)*너비+koordinata_x+영역너비)*4]=slikovna_pika[Črtni*영역너비*4:(Črtni+1)*영역너비*4]
+                        for Črtni in range(območje_višina):risba_VALUE[((세로좌표+Črtni)*širina+koordinata_x)*4:((세로좌표+Črtni)*širina+koordinata_x+영역너비)*4]=slikovna_pika[Črtni*영역너비*4:(Črtni+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,višina_VALUE),bytes(risba_VALUE),'raw','BGRX').save(str(Izpis/'native-vnc.png'))
+                        Image.frombytes('RGB',(širina,višina_VALUE),bytes(risba_VALUE),'raw','BGRX').save(str(Izpis/'native-vnc.png'))
                     return 수,skupaj_VALUE
-                수,skupaj_VALUE=화면();assert 수>0 and skupaj_VALUE==너비*višina_VALUE*4
+                수,skupaj_VALUE=ekran();assert 수>0 and skupaj_VALUE==širina*višina_VALUE*4
                 prijavi_VALUE['checks'].append('Native framebuffer RFB full update {} bytes'.format(skupaj_VALUE))
-                수,skupaj_VALUE=화면(1);assert skupaj_VALUE<너비*višina_VALUE*4
+                수,skupaj_VALUE=ekran(1);assert skupaj_VALUE<širina*višina_VALUE*4
                 prijavi_VALUE['checks'].append('RFB incremental update')
                 처음=len(LOG_zapis)
                 for znak_VALUE in 'echo VNC_NATIVE_PASS\r':

@@ -13,7 +13,7 @@ def Spustiť_2():
     출력결과 = akcia_koreň / 'build/verification/jvm'
     lekcia_cesta = 출력결과 / 'classes'; lekcia_cesta.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = akcia_koreň / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((akcia_koreň / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((akcia_koreň / '시험/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(lekcia_cesta)] + [str(reťazec_údaje) for reťazec_údaje in 원문목록])
     test_Zoznam = [('객체시험', ['tapeta_VALUE', 'vetva_VALUE', '계산가능']), ('예외시험', []), ('Kolekcia_test', []),
              ('가닥시험', ['počítadlo_VALUE', 'úloha_Akcia', 'vlákno_VALUE']), ('한글시험', []), ('test_Siete', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('overiť_5fb2b747.test_zväzok', []), ('položka_kompatibilita_test', [])]
@@ -27,7 +27,7 @@ def Spustiť_2():
             명령인수 = ['python3', str(akcia_koreň / 'Nástroje/Vykonať_Súbor.py'), str(lekcia_cesta / (Názov.replace('.', '/') + '.class'))]
             if '.' in Názov: 명령인수 += ['--class-name', Názov]
             for zahrnúť in 포함인수: 명령인수 += ['--include', str(lekcia_cesta / (zahrnúť + '.class'))]
-            if Názov == '한글소스': 명령인수[2] = str(akcia_koreň / '시험/자바/한글소스.java')
+            if Názov == '한글소스': 명령인수[2] = str(akcia_koreň / '시험/Java/한글소스.java')
             Dokončené_úlohy_suma = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             skutočný_KR = Dokončené_úlohy_suma.stdout.decode('utf-8').replace('\r\n', '\n')
             (출력결과 / (Názov + '.log')).write_text(skutočný_KR, encoding='utf-8')

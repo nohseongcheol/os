@@ -1,13 +1,13 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** UART UTF-8 komandrinda. Citāts, Backspace, Ctrl-U, Ctrl-C와 RAM 편집기를 제공한다. */
 public final class 명령해석기 {
-    static int[] Līniju = new int[4096], daļiņa_VALUE = new int[4096], 시작점 = new int[32], 길이 = new int[32];
+    static int[] Līniju = new int[4096], daļiņa_VALUE = new int[4096], 시작점 = new int[32], garums = new int[32];
     static int[] Rediģētie_Satura_rādītājs = new int[16384], Rediģēt_nosaukums = new int[63];
     static int daļiņa_COUNT, 편집이름길이, mērs;
     static boolean 앞줄;
     static void 원바이트(int VALUE) { Panelis.직렬쓰기(VALUE); }
     static int 줄읽기() { return rindiņas_redaktors.Lasīt(); }
-    static boolean 나누기(int Izmērs) {
+    static boolean dalīt(int Izmērs) {
         int Novietojums = 0, 끝 = 0; daļiņa_COUNT = 0;
         while (Novietojums < Izmērs) {
             while (Novietojums < Izmērs && (Līniju[Novietojums] == 32 || Līniju[Novietojums] == 9)) Novietojums++;
@@ -22,7 +22,7 @@ public final class 명령해석기 {
                 daļiņa_VALUE[끝++] = VALUE;
             }
             if (Citāts_VALUE != 0) { 단말.Rakstīt("Komanda parsēt_VALUE: 따옴표가 닫히지 않았습니다\n"); return false; }
-            길이[daļiņa_COUNT] = 끝 - 시작점[daļiņa_COUNT]; daļiņa_COUNT++;
+            garums[daļiņa_COUNT] = 끝 - 시작점[daļiņa_COUNT]; daļiņa_COUNT++;
         }
         return true;
     }
@@ -35,15 +35,15 @@ public final class 명령해석기 {
             int byte_COUNT=koda_punkts<128?1:koda_punkts<2048?2:koda_punkts<65536?3:4;
             for (int SEQUENCE_VALUE=byte_COUNT-1; SEQUENCE_VALUE>=0; SEQUENCE_VALUE--) {
                 int VALUE=byte_COUNT==1?koda_punkts:SEQUENCE_VALUE==byte_COUNT-1?(byte_COUNT==2?0xc0:byte_COUNT==3?0xe0:0xf0)|(koda_punkts>>(6*SEQUENCE_VALUE)):0x80|((koda_punkts>>(6*SEQUENCE_VALUE))&63);
-                if (pozīcijas_indekss>=길이[INDEX] || daļiņa_VALUE[시작점[INDEX]+pozīcijas_indekss++]!=VALUE) return false;
+                if (pozīcijas_indekss>=garums[INDEX] || daļiņa_VALUE[시작점[INDEX]+pozīcijas_indekss++]!=VALUE) return false;
             }
         }
-        return pozīcijas_indekss==길이[INDEX];
+        return pozīcijas_indekss==garums[INDEX];
     }
     static int CEĻŠ(int INDEX) {
         if (INDEX >= daļiņa_COUNT) return -22;
-        int mērs = atmiņa_Faili.ceļš_Sākt(길이[INDEX]); if (mērs < 0) return mērs;
-        for (int Loop_INDEX = 0; Loop_INDEX < 길이[INDEX]; Loop_INDEX++) {
+        int mērs = atmiņa_Faili.ceļš_Sākt(garums[INDEX]); if (mērs < 0) return mērs;
+        for (int Loop_INDEX = 0; Loop_INDEX < garums[INDEX]; Loop_INDEX++) {
             mērs = atmiņa_Faili.ceļš_byte(Loop_INDEX, daļiņa_VALUE[시작점[INDEX] + Loop_INDEX]); if (mērs < 0) return mērs;
         }
         return 0;
@@ -59,16 +59,16 @@ public final class 명령해석기 {
     static void Rediģēt_VALUE() {
         if (daļiņa_COUNT != 2) { 단말.Rakstīt("사용법: edit Fails\n"); return; }
         int mērs = CEĻŠ(1); if (mērs < 0) { Kļūda(mērs); return; }
-        편집이름길이 = 길이[1];
+        편집이름길이 = garums[1];
         for (int Loop_INDEX = 0; Loop_INDEX < 편집이름길이; Loop_INDEX++) Rediģēt_nosaukums[Loop_INDEX] = daļiņa_VALUE[시작점[1] + Loop_INDEX];
-        단말.Rakstīt("EDIT: Fails 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
+        단말.Rakstīt("EDIT: Fails 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(Maksimums 16384바이트)\n");
         int Izmērs = 0;
         while (true) {
-            단말.Rakstīt("edit> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Rakstīt("EDIT CANCELLED\n"); return; }
-            if (입력 == 1 && Līniju[0] == '.') break;
-            if (입력 + 1 > Rediģētie_Satura_rādītājs.length - Izmērs) { 단말.Rakstīt("EDIT CANCELLED: file too large\n"); return; }
-            for (int Loop_INDEX = 0; Loop_INDEX < 입력; Loop_INDEX++) Rediģētie_Satura_rādītājs[Izmērs++] = Līniju[Loop_INDEX];
+            단말.Rakstīt("edit> "); int Ievade = 줄읽기();
+            if (Ievade < 0) { 단말.Rakstīt("EDIT CANCELLED\n"); return; }
+            if (Ievade == 1 && Līniju[0] == '.') break;
+            if (Ievade + 1 > Rediģētie_Satura_rādītājs.length - Izmērs) { 단말.Rakstīt("EDIT CANCELLED: file too large\n"); return; }
+            for (int Loop_INDEX = 0; Loop_INDEX < Ievade; Loop_INDEX++) Rediģētie_Satura_rādītājs[Izmērs++] = Līniju[Loop_INDEX];
             Rediģētie_Satura_rādītājs[Izmērs++] = 10;
         }
         atmiņa_Faili.ceļš_Sākt(편집이름길이);
@@ -98,16 +98,16 @@ public final class 명령해석기 {
             if (ievade_COUNT % 32 != 0) 단말.문자(10);
             atmiņa_Faili.Aizvērt(Fails); 단말.Rakstīt("HEX END\n"); return;
         }
-        편집이름길이 = 길이[1];
+        편집이름길이 = garums[1];
         for (int Loop_INDEX = 0; Loop_INDEX < 편집이름길이; Loop_INDEX++) Rediģēt_nosaukums[Loop_INDEX] = daļiņa_VALUE[시작점[1] + Loop_INDEX];
         단말.Rakstīt("LOAD: 두 자리씩 십육진수를 입력하세요. .은 보존, Ctrl-C는 취소합니다\n");
         int Izmērs = 0;
         while (true) {
-            단말.Rakstīt("hex> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Rakstīt("LOAD CANCELLED\n"); return; }
-            if (입력 == 1 && Līniju[0] == '.') break;
+            단말.Rakstīt("hex> "); int Ievade = 줄읽기();
+            if (Ievade < 0) { 단말.Rakstīt("LOAD CANCELLED\n"); return; }
+            if (Ievade == 1 && Līniju[0] == '.') break;
             int priekšējā_VALUE = -1;
-            for (int Loop_INDEX = 0; Loop_INDEX < 입력; Loop_INDEX++) {
+            for (int Loop_INDEX = 0; Loop_INDEX < Ievade; Loop_INDEX++) {
                 if (Līniju[Loop_INDEX] == 32 || Līniju[Loop_INDEX] == 9) continue;
                 int VALUE = heksadecimāls_VALUE(Līniju[Loop_INDEX]);
                 if (VALUE < 0 || Izmērs >= Rediģētie_Satura_rādītājs.length) { 단말.Rakstīt("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
@@ -128,8 +128,8 @@ public final class 명령해석기 {
         if (daļiņa_COUNT - Palaist > 8) return -22;
         Panelis.인수준비(daļiņa_COUNT - Palaist);
         for (int 첫값 = Palaist; 첫값 < daļiņa_COUNT; 첫값++) {
-            if (길이[첫값] > 255) return -36;
-            for (int Loop_INDEX = 0; Loop_INDEX < 길이[첫값]; Loop_INDEX++) Panelis.arg_byte(첫값 - Palaist, Loop_INDEX, daļiņa_VALUE[시작점[첫값] + Loop_INDEX]);
+            if (garums[첫값] > 255) return -36;
+            for (int Loop_INDEX = 0; Loop_INDEX < garums[첫값]; Loop_INDEX++) Panelis.arg_byte(첫값 - Palaist, Loop_INDEX, daļiņa_VALUE[시작점[첫값] + Loop_INDEX]);
         }
         return INDEX == -2 ? Panelis.리눅스파일실행() : INDEX < 0 ? Panelis.Izpildīt_lietotājs_Fails() : Panelis.virkne_lietotājs_programma(INDEX);
     }
@@ -145,8 +145,8 @@ public final class 명령해석기 {
             else { Panelis.arg_byte(0, pozīcijas_indekss++, 0xe0 | (rakstzīme_VALUE >> 12)); Panelis.arg_byte(0, pozīcijas_indekss++, 0x80 | ((rakstzīme_VALUE >> 6) & 63)); Panelis.arg_byte(0, pozīcijas_indekss++, 0x80 | (rakstzīme_VALUE & 63)); }
         }
         for (int 순번 = 1; 순번 < daļiņa_COUNT; 순번++) {
-            if (길이[순번] > 255) return -36;
-            for (int rakstzīme_VALUE = 0; rakstzīme_VALUE < 길이[순번]; rakstzīme_VALUE++) Panelis.arg_byte(순번, rakstzīme_VALUE, daļiņa_VALUE[시작점[순번] + rakstzīme_VALUE]);
+            if (garums[순번] > 255) return -36;
+            for (int rakstzīme_VALUE = 0; rakstzīme_VALUE < garums[순번]; rakstzīme_VALUE++) Panelis.arg_byte(순번, rakstzīme_VALUE, daļiņa_VALUE[시작점[순번] + rakstzīme_VALUE]);
         }
         return Panelis.virkne_lietotājs_programma(12);
     }
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.Rakstīt("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.Rakstīt("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.Rakstīt("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.Rakstīt("모서리 + 왼쪽 버튼 vilkt_VALUE: Terminālis Izmērs mainīt_VALUE; terminal size: COLUMN_VALUE/ROW_VALUE\n");
+        단말.Rakstīt("모서리 + kreiss 버튼 vilkt_VALUE: Terminālis Izmērs mainīt_VALUE; terminal size: COLUMN_VALUE/ROW_VALUE\n");
         단말.Rakstīt("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.Rakstīt("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.Rakstīt("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -280,14 +280,14 @@ public final class 명령해석기 {
         else if (같음(0, "env")) čaula_sintakse.환경보기();
         else if (같음(0, "export") || 같음(0, "unset")) {
             if (daļiņa_COUNT == 1) čaula_sintakse.환경보기();
-            for (int Loop_INDEX = 1; Loop_INDEX < daļiņa_COUNT; Loop_INDEX++) { int 처리값 = čaula_sintakse.환경설정(Loop_INDEX, 같음(0, "unset")); if (처리값 != 0) { mērs = 처리값; 단말.Rakstīt("Komanda parsēt_VALUE: mainīgais_VALUE 이름이 잘못되었거나 예약된 이름이거나 환경 공간이 가득 찼습니다\n"); } }
+            for (int Loop_INDEX = 1; Loop_INDEX < daļiņa_COUNT; Loop_INDEX++) { int 처리값 = čaula_sintakse.환경설정(Loop_INDEX, 같음(0, "unset")); if (처리값 != 0) { mērs = 처리값; 단말.Rakstīt("Komanda parsēt_VALUE: mainīgais_VALUE 이름이 잘못되었거나 예약된 이름이거나 Vide 공간이 가득 찼습니다\n"); } }
         }
         else if (같음(0, "sh") || 같음(0, "source")) čaula_sintakse.Izpildīt_Fails();
         else if (같음(0, "true")) mērs = 0;
         else if (같음(0, "false")) mērs = 1;
         else if (같음(0, "history")) rindiņas_redaktors.rādīt_LOG();
         else if (같음(0, "exit")) {
-            if (čaula_sintakse.깊이 > 0) { mērs = daļiņa_COUNT == 1 ? čaula_sintakse.Statuss_VALUE : čaula_Rīki.cipars_VALUE(1); if (mērs < 0 || mērs > 255) mērs = 2; čaula_sintakse.skripts_beigt_zvanu = true; }
+            if (čaula_sintakse.Dziļums > 0) { mērs = daļiņa_COUNT == 1 ? čaula_sintakse.Statuss_VALUE : čaula_Rīki.cipars_VALUE(1); if (mērs < 0 || mērs > 255) mērs = 2; čaula_sintakse.skripts_beigt_zvanu = true; }
             else if (Panelis.Terminālis(2) != 0) Terminālis(true);
             else 단말.Rakstīt("Use Ctrl+A then X to stop QEMU.\n");
         }
@@ -299,7 +299,7 @@ public final class 명령해석기 {
         }
         else if (같음(0, "echo")) {
             int Sākt_amats = 같음(1, "-n") ? 2 : 1;
-            for (int 첫값 = Sākt_amats; 첫값 < daļiņa_COUNT; 첫값++) { if (첫값 > Sākt_amats) 단말.문자(32); for (int Loop_INDEX = 0; Loop_INDEX < 길이[첫값]; Loop_INDEX++) Panelis.직렬쓰기(daļiņa_VALUE[시작점[첫값] + Loop_INDEX]); }
+            for (int 첫값 = Sākt_amats; 첫값 < daļiņa_COUNT; 첫값++) { if (첫값 > Sākt_amats) 단말.문자(32); for (int Loop_INDEX = 0; Loop_INDEX < garums[첫값]; Loop_INDEX++) Panelis.직렬쓰기(daļiņa_VALUE[시작점[첫값] + Loop_INDEX]); }
             if (Sākt_amats == 1) 단말.문자(10);
         }
         else if (같음(0, "clear")) 단말.Rakstīt("\u001b[2J\u001b[H");
@@ -317,7 +317,7 @@ public final class 명령해석기 {
         else if (같음(0, "gui") || 같음(0, "v")) { Panelis.Terminālis(9); dators.Izpildīt_komanda(); }
         else if (같음(0, "c")) kodols.씨시험();
         else if (같음(0, "tasks") || 같음(0, "t")) kodols.작업시험();
-        else if (같음(0, "g")) kodols.화면();
+        else if (같음(0, "g")) kodols.ekrāns();
         else if (같음(0, "selftest") || 같음(0, "u")) kodols.사용자시험();
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = Panelis.virkne_lietotājs_programma(0); if (처리값 == 0) 단말.Rakstīt("ELF DEMO PASS\n"); else Kļūda(처리값);
@@ -332,7 +332,7 @@ public final class 명령해석기 {
         else if (같음(0, "samples")) { saistīt.Sagatavot(); 단말.Rakstīt("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
             int Valodas = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (daļiņa_COUNT != 2 || Valodas < 0) 단말.Rakstīt("example java|c|python: Izvade, Fails, 네트워크, 그래픽, Java Swing Logs 예제\n");
+            if (daļiņa_COUNT != 2 || Valodas < 0) 단말.Rakstīt("example java|c|python: Izvade, Fails, datortīkls, 그래픽, Java Swing Logs piemērs\n");
             else { int 처리값 = 예제꾸러미.instalēt_VALUE(Valodas); if (처리값 < 0) { Kļūda(처리값); if (처리값 == -28) 단말.Rakstīt("RAM full: remove unused files, then retry example\n"); } else 단말.Rakstīt("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {

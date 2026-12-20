@@ -107,13 +107,13 @@ def teszt_Nyelv(Nyelv,visszhang_kiszolgáló_bejegyzés,KR_adat):
         elif Nyelv=='c':
             for Név,전달값,예상결과 in [('Kimenet','', 'C Kimenet: 안녕하세요 😀'),('Fájl','',예상파일),
                     ('네트워크',' '+str(visszhang_kiszolgáló_bejegyzés.UDP_port),'C 네트워크 igazol: UDP 한글')]:
-                végrehajt_parancs('cc '+Név+'예제.c -o végrehajt_parancs','Compiled native ARM64 ELF:')
+                végrehajt_parancs('cc '+Név+'példa.c -o végrehajt_parancs','Compiled native ARM64 ELF:')
                 végrehajt_parancs('./végrehajt_parancs'+전달값,예상결과)
             végrehajt_parancs('cc RajzPélda.c -o végrehajt_parancs','Compiled native ARM64 ELF:');grafika_parancs='./végrehajt_parancs'
         else:
             for Név,전달값,예상결과 in [('Kimenet','','PYTHON Kimenet: 안녕하세요 😀'),('Fájl','',예상파일),
                     ('네트워크',' '+str(visszhang_kiszolgáló_bejegyzés.UDP_port),'PYTHON 네트워크 igazol: UDP 한글')]:
-                végrehajt_parancs('python '+Név+'예제.py'+전달값,예상결과)
+                végrehajt_parancs('python '+Név+'példa.py'+전달값,예상결과)
             grafika_parancs='python RajzPélda.py'
         START_rajz=START_Ofszet(grafika_parancs)
         Szöveg=fogad_e_mail('그림을 확인한 BACK_ÉRTÉK Enter를 누르세요.\r\n'.encode(),START_rajz)
@@ -130,7 +130,7 @@ def teszt_Nyelv(Nyelv,visszhang_kiszolgáló_bejegyzés,KR_adat):
         assert 'exit 0' in fogad_e_mail(b'jkoros-native> ',START_rajz)
         if Nyelv=='java':
             START_ablak=START_Ofszet('java AblakPélda')
-            fogad_e_mail('GUI 예제 Előkészítés: AblakPélda'.encode(),START_ablak)
+            fogad_e_mail('GUI példa Előkészítés: AblakPélda'.encode(),START_ablak)
             def kattint_ÉRTÉK(가로,szektor_pozíció):
                 for gomb in (1,0):kliens.sendall(struct.pack('>BBHH',5,gomb,가로,szektor_pozíció))
             time.sleep(.3)

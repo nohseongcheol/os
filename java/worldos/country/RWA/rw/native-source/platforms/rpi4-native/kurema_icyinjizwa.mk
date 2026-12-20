@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) Ibikoresho/개발꾸러미내보내기.py
 
-.PHONY: 모두 gusohora_sisitemu gukora_ibwiriza 시험 통신 biro_igaragaza ishusho_agaciro 개발꾸러미
+.PHONY: 모두 gusohora_sisitemu gukora_ibwiriza 시험 Itumanaho biro_igaragaza ishusho_agaciro 개발꾸러미
 모두: all
 gusohora_sisitemu: build
 gukora_ibwiriza: run
 시험: test
-통신: network
+Itumanaho: network
 biro_igaragaza: desktop
 ishusho_agaciro: image
 개발꾸러미: sdk

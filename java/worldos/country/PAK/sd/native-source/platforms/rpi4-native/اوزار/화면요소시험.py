@@ -7,7 +7,7 @@ from تعميل_ڪرڻ_حڪم import 기준,حڪم
 def هلائڻ():
     목적위치=기준/'build/verification/swing';목적위치.mkdir(parents=True,exist_ok=True)
     درجو_راههه=기준/'build/verification/new-java';درجو_راههه.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(기준/'dist/jkoros-native-korean.jar'),'-d',str(درجو_راههه),str(기준/'시험/자바/스윙시험.java'),str(기준/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(기준/'dist/jkoros-native-korean.jar'),'-d',str(درجو_راههه),str(기준/'시험/جاوا/스윙시험.java'),str(기준/'시험/جاوا/한글창시험.java')])
     ڪارگر_رپورٽ={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest()};لاگ_صف=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'
@@ -47,10 +47,10 @@ def هلائڻ():
             자료위치.stdin.write('누리'.encode());자료위치.stdin.flush()
             ختم_ڪريو_آف_سيٽ=time.monotonic()+.3
             while time.monotonic()<ختم_ڪريو_آف_سيٽ:منهن_ڏيڻ_واقعو(.05)
-            결과=اي_ميل(ڪلڪ_ڪريو_بٽن(200,255),'SWING CLICK 이름누리'.encode())
-            기다리기(b'true',len(لاگ_صف)-len(결과))
+            نتيجو=اي_ميل(ڪلڪ_ڪريو_بٽن(200,255),'SWING CLICK 이름누리'.encode())
+            기다리기(b'true',len(لاگ_صف)-len(نتيجو))
             اي_ميل(تيز_راهه_قدر(1),b'TERMINAL FOCUS 2')
-            결과=شيل('echo GUI_SUSPENDED_OK');assert b'GUI_SUSPENDED_OK' in 결과
+            نتيجو=شيل('echo GUI_SUSPENDED_OK');assert b'GUI_SUSPENDED_OK' in نتيجو
             اي_ميل(ڪلڪ_ڪريو_بٽن(180,12),b'TERMINAL FOCUS 1')
             ختم_ڪريو_آف_سيٽ=time.monotonic()+.3
             while time.monotonic()<ختم_ڪريو_آف_سيٽ:منهن_ڏيڻ_واقعو(.05)

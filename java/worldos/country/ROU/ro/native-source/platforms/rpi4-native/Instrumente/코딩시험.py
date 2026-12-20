@@ -25,9 +25,9 @@ def Pornește():
             executa_comandă('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=KR_date/'flux_VALUE.elf'
         subprocess.check_call(['python3',str(kit_de_dezvoltare/'compile.py'),str(kit_de_dezvoltare/'examples/flux_VALUE.c'),'-o',str(실행파일)])
-        executa_comandă('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        executa_comandă('korean-python',Project_rădăcină/'예제/한글코딩/인사.py',['--include',str(Project_rădăcină/'예제/한글코딩/Română.py')],'안녕하세요 누리')
-        executa_comandă('guest-korean-javac',Project_rădăcină/'예제/한글코딩/인사.java',[],'안녕하세요 · total_VALUE=42')
+        executa_comandă('c-stream-queues',실행파일,[],'C posix-kor 연결형 chinologhie PASS')
+        executa_comandă('korean-python',Project_rădăcină/'exemplu/한글코딩/인사.py',['--include',str(Project_rădăcină/'exemplu/한글코딩/Română.py')],'안녕하세요 누리')
+        executa_comandă('guest-korean-javac',Project_rădăcină/'exemplu/한글코딩/인사.java',[],'안녕하세요 · total_VALUE=42')
         validare_raport['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(KR_date/'report.json').write_text(json.dumps(validare_raport,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':Pornește()

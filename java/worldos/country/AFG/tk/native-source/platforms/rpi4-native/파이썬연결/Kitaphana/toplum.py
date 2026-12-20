@@ -30,10 +30,10 @@ def derňe_ýol(Ýol):
         raise ValueError("허용하지 않는 toplum Ýol")
     if "\\" in Ýol or any(ord(nyşan_baha_068c2631) < 32 or ord(nyşan_baha_068c2631) == 127 for nyşan_baha_068c2631 in Ýol):
         raise ValueError("잘못된 Ýol 문자")
-    결과 = "/lib/" + Ýol
-    if len(결과.encode("utf-8")) > 63 or Ýol in ("한국어.py", "toplum.py"):
+    netije = "/lib/" + Ýol
+    if len(netije.encode("utf-8")) > 63 or Ýol in ("한국어.py", "toplum.py"):
         raise ValueError("toplum 경로가 너무 길거나 öňünden_kabul_edilen_baha 라이브러리와 겹칩니다.")
-    return 결과
+    return netije
 
 
 class 수신흐름:

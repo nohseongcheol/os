@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java maas_xëyma 파일에서 독립 ARM64 커널용 C 원문을 만든다. dalal JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Tekki_njumte extends RuntimeException {
-        Tekki_njumte(String 설명) { super(설명); }
+        Tekki_njumte(String Faramfacce) { super(Faramfacce); }
     }
     static final class mbir_jangkat {
         final byte[] mbir;
@@ -256,11 +256,11 @@ public final class 기계어미리번역 {
                 분기넣기(출력, car_lim, 위치, xayma_bi_teew, null);
             } else if (ndigel == 172 || ndigel == 176 || ndigel == 177) 출력.add("return " + (ndigel == 177 ? "0" : "POP()") + ";");
             else if (ndigel == 178 || ndigel == 179) {
-                doxalin_Royukaay Royukaay = maas_xëyma.Royukaay(ndigel_mbir.두바이트()); if (!필드들.containsKey(Royukaay)) throw new Tekki_njumte("알 수 없는 barabu_denc_ab_joxe_xëyma");
+                doxalin_Royukaay Royukaay = maas_xëyma.Royukaay(ndigel_mbir.두바이트()); if (!필드들.containsKey(Royukaay)) throw new Tekki_njumte("알 lim 없는 barabu_denc_ab_joxe_xëyma");
                 출력.add(sembóol("init", Royukaay.boroom_xëyma) + "();"); String barabu_denc_ab_joxe_xëyma = sembóol("field", Royukaay.부분들());
                 출력.add(ndigel == 178 ? "PUSH(" + barabu_denc_ab_joxe_xëyma + ");" : barabu_denc_ab_joxe_xëyma + " = POP();");
             } else if (ndigel == 184) {
-                doxalin_Royukaay Royukaay = maas_xëyma.Royukaay(ndigel_mbir.두바이트()); if (!함수들.containsKey(Royukaay)) throw new Tekki_njumte("알 수 없는 liëey_xëyma");
+                doxalin_Royukaay Royukaay = maas_xëyma.Royukaay(ndigel_mbir.두바이트()); if (!함수들.containsKey(Royukaay)) throw new Tekki_njumte("알 lim 없는 liëey_xëyma");
                 함수형식 호출형식 = new 함수형식(Royukaay.서술); int 개수 = 호출형식.인수.size();
                 출력.add(sembóol("init", Royukaay.boroom_xëyma) + "();"); 출력.add("if(sp < " + 개수 + ") kernel_panic(\"call stack underflow\"); sp -= " + 개수 + ";");
                 List<String> 호출인수 = new ArrayList<>(); for (int 순번 = 0; 순번 < 개수; 순번++) 호출인수.add("s[sp + " + 순번 + "]");
@@ -430,10 +430,10 @@ public final class 기계어미리번역 {
             } else if (ndigel == 172 || ndigel == 176 || ndigel == 177) {
                 if (ndigel != 177) buum.add("popl %eax"); Collections.addAll(buum,"leave","ret");
             } else if (ndigel == 178 || ndigel == 179) {
-                doxalin_Royukaay Royukaay = maas_xëyma.Royukaay(ndigel_mbir.두바이트()); if (!필드들.containsKey(Royukaay)) throw new Tekki_njumte("알 수 없는 barabu_denc_ab_joxe_xëyma");
+                doxalin_Royukaay Royukaay = maas_xëyma.Royukaay(ndigel_mbir.두바이트()); if (!필드들.containsKey(Royukaay)) throw new Tekki_njumte("알 lim 없는 barabu_denc_ab_joxe_xëyma");
                 Collections.addAll(buum,"call " + sembóol("init",Royukaay.boroom_xëyma),(ndigel == 178 ? "pushl " : "popl ") + sembóol("field",Royukaay.부분들()));
             } else if (ndigel == 184) {
-                doxalin_Royukaay Royukaay = maas_xëyma.Royukaay(ndigel_mbir.두바이트()); if (!함수들.containsKey(Royukaay)) throw new Tekki_njumte("알 수 없는 liëey_xëyma");
+                doxalin_Royukaay Royukaay = maas_xëyma.Royukaay(ndigel_mbir.두바이트()); if (!함수들.containsKey(Royukaay)) throw new Tekki_njumte("알 lim 없는 liëey_xëyma");
                 함수형식 호출형식 = new 함수형식(Royukaay.서술); Collections.addAll(buum,"call " + sembóol("init",Royukaay.boroom_xëyma),"call " + sembóol("method",Royukaay.부분들()));
                 if (!호출형식.인수.isEmpty()) buum.add("addl $" + 호출형식.인수.size() * 4 + ", %esp");
                 if (!호출형식.반환.equals("V")) buum.add("pushl %eax");
@@ -559,13 +559,13 @@ public final class 기계어미리번역 {
                     case "--export": 내보냄.add(인수[++순번]); break;
                     case "-o": 출력경로 = Paths.get(인수[++순번]); break;
                     case "--ucn": 범용표기 = true; break;
-                    default: if (xëyma.startsWith("-")) throw new Tekki_njumte("알 수 없는 옵션: " + xëyma); Yoonu_jëmale_lim.add(Paths.get(xëyma));
+                    default: if (xëyma.startsWith("-")) throw new Tekki_njumte("알 lim 없는 옵션: " + xëyma); Yoonu_jëmale_lim.add(Paths.get(xëyma));
                 }
             }
             if (dugal_xabaar_Tomb == null || 출력경로 == null || Yoonu_jëmale_lim.isEmpty()) throw new Tekki_njumte("--entry, -o, maas_xëyma 파일이 필요합니다");
             Path Kàttan_xëyma = Paths.get(System.getProperty("jkoros.compiler.resources"));
             if (엑스대상 != null) {
-                if (!Arrays.asList("linux","kernel","user").contains(엑스대상)) throw new Tekki_njumte("알 수 없는 def_ndigel luñu_name");
+                if (!Arrays.asList("linux","kernel","user").contains(엑스대상)) throw new Tekki_njumte("알 lim 없는 def_ndigel luñu_name");
                 엑스번역(Yoonu_jëmale_lim,엑스대상,dugal_xabaar_Tomb,내보냄,출력경로,Kàttan_xëyma); return;
             }
             String Cosaan = new 기계어미리번역(Yoonu_jëmale_lim, luñu_name, 낱말수, Kàttan_xëyma).생성(dugal_xabaar_Tomb, 내보냄, 범용표기);

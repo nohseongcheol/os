@@ -11,7 +11,7 @@ public final class kontakt {
         } catch (java.io.IOException FEIL) { throw CONVERT_unntak.I_U(FEIL); }
         catch (RuntimeException FEIL) { throw CONVERT_unntak.Utfør_kommando(FEIL); }
     }
-    public 입력흐름 입력() throws I_U_unntak {
+    public 입력흐름 Inndata() throws I_U_unntak {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException FEIL) { throw CONVERT_unntak.I_U(FEIL); }
         catch (RuntimeException FEIL) { throw CONVERT_unntak.Utfør_kommando(FEIL); }
@@ -21,8 +21,8 @@ public final class kontakt {
         } catch (java.io.IOException FEIL) { throw CONVERT_unntak.I_U(FEIL); }
         catch (RuntimeException FEIL) { throw CONVERT_unntak.Utfør_kommando(FEIL); }
     }
-    public void TIMEOUT(int 밀리초) throws I_U_unntak {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void TIMEOUT(int millisekund) throws I_U_unntak {
+        try { 표준연결.setSoTimeout(millisekund);
         } catch (java.io.IOException FEIL) { throw CONVERT_unntak.I_U(FEIL); }
         catch (RuntimeException FEIL) { throw CONVERT_unntak.Utfør_kommando(FEIL); }
     }

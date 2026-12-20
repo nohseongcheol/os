@@ -28,9 +28,9 @@ public final class 되돌림망 {
         }
         return -98;
     }
-    public static int Ṣẹ̀dá_ìgbéwọlé(int 영역, int 종류, int iṣẹ́_iye) {
+    public static int Ṣẹ̀dá_ìgbéwọlé(int 영역, int ẹka, int iṣẹ́_iye) {
         if (영역 != 2) return -97;
-        if (종류 != 2 || (iṣẹ́_iye != 0 && iṣẹ́_iye != 17)) return -93;
+        if (ẹka != 2 || (iṣẹ́_iye != 0 && iṣẹ́_iye != 17)) return -93;
         for (int ààyè_ìfàyọkàsí_ìgbéwọlé = 0; ààyè_ìfàyọkàsí_ìgbéwọlé < 8; ààyè_ìfàyọkàsí_ìgbéwọlé++) if (사용[ààyè_ìfàyọkàsí_ìgbéwọlé] == 0) {
             사용[ààyè_ìfàyọkàsí_ìgbéwọlé] = 1; ojú_iye[ààyè_ìfàyọkàsí_ìgbéwọlé] = 0; àdírẹ́ẹ̀sì[ààyè_ìfàyọkàsí_ìgbéwọlé] = 0; 앞[ààyè_ìfàyọkàsí_ìgbéwọlé] = 0; 개수[ààyè_ìfàyọkàsí_ìgbéwọlé] = 0; 받은창구[ààyè_ìfàyọkàsí_ìgbéwọlé] = 0;
             return ààyè_ìfàyọkàsí_ìgbéwọlé + 32;

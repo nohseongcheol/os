@@ -4,10 +4,10 @@ package USA.JUsaOS.체계호출;
 import USA.JUsaOS.기억공간.쪽관리자;
 import USA.JUsaOS.작업.과정;
 import USA.JUsaOS.작업.배정기;
-import USA.JUsaOS.파일체계.실행파일적재기;
-import USA.JUsaOS.파일체계.파일체계;
-import USA.JUsaOS.파일체계.파일정보;
-import USA.JUsaOS.핵심.하드웨어;
+import USA.JUsaOS.Dokumenta_Sistemo.실행파일적재기;
+import USA.JUsaOS.Dokumenta_Sistemo.Dokumenta_Sistemo;
+import USA.JUsaOS.Dokumenta_Sistemo.파일정보;
+import USA.JUsaOS.핵심.hardwaro;
 import USA.JUsaOS.입력.입력관리자;
 import USA.JUsaOS.입력.입력사건;
 
@@ -18,15 +18,15 @@ public final class 체계호출 {
     public static final int 찾기현재 = 1;
     public static final int 찾기끝 = 2;
 
-    private final 파일체계 파일체계;
+    private final Dokumenta_Sistemo Dokumenta_Sistemo;
     private final 쪽관리자 쪽관리;
     private final 배정기 배정기;
     private final 실행파일적재기 적재기 = new 실행파일적재기();
-    private final 하드웨어 장치;
+    private final hardwaro 장치;
     private final 입력관리자 입력관리;
 
-    public 체계호출(파일체계 파일체계, 쪽관리자 쪽관리, 배정기 배정기, 하드웨어 장치, 입력관리자 입력관리) {
-        this.파일체계 = 파일체계;
+    public 체계호출(Dokumenta_Sistemo Dokumenta_Sistemo, 쪽관리자 쪽관리, 배정기 배정기, hardwaro 장치, 입력관리자 입력관리) {
+        this.Dokumenta_Sistemo = Dokumenta_Sistemo;
         this.쪽관리 = 쪽관리;
         this.배정기 = 배정기;
         this.장치 = 장치;
@@ -41,41 +41,41 @@ public final class 체계호출 {
         return 현재과정.부모식별자();
     }
 
-    public int 열기(과정 현재과정, String Nomo, int 깃발) {
+    public int Apertez(과정 현재과정, String Nomo, int 깃발) {
         if (깃발 != 읽기만) {
             return -30;
         }
-        return 현재과정.파일서술자().열기(Nomo);
+        return 현재과정.파일서술자().Apertez(Nomo);
     }
 
-    public int 읽기(과정 현재과정, int 서술자, byte[] 받을곳, int 크기) {
+    public int 읽기(과정 현재과정, int 서술자, byte[] 받을곳, int Grandeso) {
         if (서술자 == 0) {
-            if (크기 <= 0 || 받을곳.length == 0) {
+            if (Grandeso <= 0 || 받을곳.length == 0) {
                 return 0;
             }
             입력사건 사건 = 입력관리.다음사건();
-            if (사건 == null || 사건.사건종류() != 입력사건.종류.키누름) {
+            if (사건 == null || 사건.사건종류() != 입력사건.speco.키누름) {
                 return -11;
             }
             받을곳[0] = (byte) 사건.첫째값();
             return 1;
         }
-        return 현재과정.파일서술자().읽기(서술자, 받을곳, 크기);
+        return 현재과정.파일서술자().읽기(서술자, 받을곳, Grandeso);
     }
 
-    public int 쓰기(과정 현재과정, int 서술자, byte[] 자료, int 크기) {
+    public int 쓰기(과정 현재과정, int 서술자, byte[] datumi, int Grandeso) {
         if (서술자 != 1 && 서술자 != 2) {
             return 현재과정.파일서술자().열려있음(서술자) ? -30 : -9;
         }
-        if (크기 < 0 || 크기 > 자료.length) {
+        if (Grandeso < 0 || Grandeso > datumi.length) {
             return -22;
         }
-        장치.직렬출력(new String(자료, 0, 크기, java.nio.charset.StandardCharsets.UTF_8));
-        return 크기;
+        장치.직렬출력(new String(datumi, 0, Grandeso, java.nio.charset.StandardCharsets.UTF_8));
+        return Grandeso;
     }
 
-    public int 닫기(과정 현재과정, int 서술자) {
-        return 현재과정.파일서술자().닫기(서술자);
+    public int Klozez(과정 현재과정, int 서술자) {
+        return 현재과정.파일서술자().Klozez(서술자);
     }
 
     public int 위치옮기기(과정 현재과정, int 서술자, int 거리, int 기준) {
@@ -91,11 +91,11 @@ public final class 체계호출 {
     }
 
     public int 접근가능(String Nomo, int 방식) {
-        파일정보 정보 = 파일체계.정보(Nomo);
-        if (정보 == null) {
+        파일정보 informo = Dokumenta_Sistemo.informo(Nomo);
+        if (informo == null) {
             return -2;
         }
-        if ((방식 & 1) != 0 && (정보.형태() & 0111) == 0) {
+        if ((방식 & 1) != 0 && (informo.형태() & 0111) == 0) {
             return -13;
         }
         if ((방식 & 2) != 0) {
@@ -118,7 +118,7 @@ public final class 체계호출 {
     public int 유효무리식별자() { return 0; }
 
     public int 파일동기화(과정 현재과정, int 서술자) {
-        return 현재과정.파일서술자().정보(서술자) == null ? -9 : 0;
+        return 현재과정.파일서술자().informo(서술자) == null ? -9 : 0;
     }
 
     public void 모두동기화() {
@@ -126,8 +126,8 @@ public final class 체계호출 {
     }
 
     public boolean 단말인가(과정 현재과정, int 서술자) {
-        파일정보 정보 = 현재과정.파일서술자().정보(서술자);
-        return 정보 != null && (정보.형태() & 0170000) == 0020000;
+        파일정보 informo = 현재과정.파일서술자().informo(서술자);
+        return informo != null && (informo.형태() & 0170000) == 0020000;
     }
 
     public int 파일제어(과정 현재과정, int 서술자, int 명령, int 인자) {
@@ -141,7 +141,7 @@ public final class 체계호출 {
             return 현재과정.파일서술자().실행시닫기설정(서술자, (인자 & 1) != 0);
         }
         if (명령 == 3) {
-            return 현재과정.파일서술자().정보(서술자) == null ? -9 : 읽기만;
+            return 현재과정.파일서술자().informo(서술자) == null ? -9 : 읽기만;
         }
         if (명령 == 4) {
             return 인자 == 읽기만 ? 0 : -30;
@@ -154,7 +154,7 @@ public final class 체계호출 {
     }
 
     public 파일정보 서술자정보(과정 현재과정, int 서술자) {
-        return 현재과정.파일서술자().정보(서술자);
+        return 현재과정.파일서술자().informo(서술자);
     }
 
     public 체계정보 체계정보() {
@@ -162,7 +162,7 @@ public final class 체계호출 {
     }
 
     public 파일정보 파일정보(String Nomo) {
-        return 파일체계.정보(Nomo);
+        return Dokumenta_Sistemo.informo(Nomo);
     }
 
     public 과정 과정복제(과정 부모) {
@@ -188,7 +188,7 @@ public final class 체계호출 {
                 int 주소 = 번호 * 쪽관리자.쪽크기;
                 try {
                     쪽관리.바이트읽기(현재과정.주소공간(), 주소);
-                } catch (IllegalStateException 오류) {
+                } catch (IllegalStateException Eroro) {
                     쪽관리.쪽연결(현재과정.주소공간(), 주소, true);
                 }
             }
@@ -199,8 +199,8 @@ public final class 체계호출 {
 
     public int 프로그램끝늘리기(과정 현재과정, int 증가량) {
         int 이전끝 = 현재과정.프로그램끝();
-        int 결과 = 프로그램끝(현재과정, 이전끝 + 증가량);
-        return 결과 < 0 ? 결과 : 이전끝;
+        int rezultajo = 프로그램끝(현재과정, 이전끝 + 증가량);
+        return rezultajo < 0 ? rezultajo : 이전끝;
     }
 
     public int 실행(과정 현재과정, byte[] 실행파일) {
@@ -211,30 +211,30 @@ public final class 체계호출 {
         실행파일적재기.실행영상 영상;
         try {
             영상 = 적재기.검사(실행파일);
-        } catch (IllegalArgumentException 오류) {
+        } catch (IllegalArgumentException Eroro) {
             return -8;
         }
         if (인자 == null || 환경 == null || 인자.length > 16 || 환경.length > 16) {
             return -7;
         }
         for (실행파일적재기.구역 구역 : 영상.구역들()) {
-            if ((구역.깃발() & 2) == 0 || 구역.크기() == 0) {
+            if ((구역.깃발() & 2) == 0 || 구역.Grandeso() == 0) {
                 continue;
             }
             int 첫쪽 = 구역.주소() / 쪽관리자.쪽크기;
-            int 끝쪽 = (구역.주소() + 구역.크기() + 쪽관리자.쪽크기 - 1) / 쪽관리자.쪽크기;
+            int 끝쪽 = (구역.주소() + 구역.Grandeso() + 쪽관리자.쪽크기 - 1) / 쪽관리자.쪽크기;
             for (int 번호 = 첫쪽; 번호 < 끝쪽; 번호++) {
                 int 주소 = 번호 * 쪽관리자.쪽크기;
                 try {
                     쪽관리.바이트읽기(현재과정.주소공간(), 주소);
                     쪽관리.범위개인쓰기(현재과정.주소공간(), 주소, 쪽관리자.쪽크기);
-                } catch (IllegalStateException 오류) {
+                } catch (IllegalStateException Eroro) {
                     쪽관리.쪽연결(현재과정.주소공간(), 주소, true);
                 }
             }
-            for (int 번호 = 0; 번호 < 구역.크기(); 번호++) {
-                byte 값 = 구역.종류() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
-                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.주소() + 번호, 값);
+            for (int 번호 = 0; 번호 < 구역.Grandeso(); 번호++) {
+                byte Valoro = 구역.speco() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
+                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.주소() + 번호, Valoro);
             }
         }
         현재과정.실행문맥설정(영상.시작주소(), 인자, 환경);

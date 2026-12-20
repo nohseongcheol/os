@@ -7,40 +7,40 @@ import java.util.Queue;
 /** 인터럽트와 관리 valor_do_código 사이에서 entrada_VALOR 사건을 안전하게 넘긴다. */
 public final class entrada_gerente {
     private final Queue<entrada_Evento> Eventos_Lista = new ArrayDeque<entrada_Evento>();
-    private final int 최대사건수;
-    private int 버린사건수;
+    private final int númeroMáximoDeEventos;
+    private int eventosDescartados;
 
-    public entrada_gerente(int 최대사건수) {
-        if (최대사건수 <= 0) {
+    public entrada_gerente(int númeroMáximoDeEventos) {
+        if (númeroMáximoDeEventos <= 0) {
             throw new IllegalArgumentException("Evento 수가 올바르지 않습니다.");
         }
-        this.최대사건수 = 최대사건수;
+        this.númeroMáximoDeEventos = númeroMáximoDeEventos;
     }
 
     public synchronized void Chave_inoperante(int Chave_dados) {
-        넣기(new entrada_Evento(entrada_Evento.Tipo_VALOR.Chave_inoperante, Chave_dados & 0xff, 0));
+        inserirValor(new entrada_Evento(entrada_Evento.Tipo_VALOR.Chave_inoperante, Chave_dados & 0xff, 0));
     }
 
-    public synchronized void 키놓음(int Chave_dados) {
-        넣기(new entrada_Evento(entrada_Evento.Tipo_VALOR.키놓음, Chave_dados & 0xff, 0));
+    public synchronized void teclaLibertada(int Chave_dados) {
+        inserirValor(new entrada_Evento(entrada_Evento.Tipo_VALOR.teclaLibertada, Chave_dados & 0xff, 0));
     }
 
-    public synchronized void 쥐이동(int 가로, int Vertical_cargo) {
-        넣기(new entrada_Evento(entrada_Evento.Tipo_VALOR.쥐이동, 가로, Vertical_cargo));
+    public synchronized void movimentoDoRato(int posiçãoHorizontal, int Vertical_cargo) {
+        inserirValor(new entrada_Evento(entrada_Evento.Tipo_VALOR.movimentoDoRato, posiçãoHorizontal, Vertical_cargo));
     }
 
     public synchronized entrada_Evento Avançar_Evento() {
         return Eventos_Lista.poll();
     }
 
-    public synchronized int 버린사건수() {
-        return 버린사건수;
+    public synchronized int eventosDescartados() {
+        return eventosDescartados;
     }
 
-    private void 넣기(entrada_Evento Evento) {
-        if (Eventos_Lista.size() == 최대사건수) {
+    private void inserirValor(entrada_Evento Evento) {
+        if (Eventos_Lista.size() == númeroMáximoDeEventos) {
             Eventos_Lista.poll();
-            버린사건수++;
+            eventosDescartados++;
         }
         Eventos_Lista.offer(Evento);
     }

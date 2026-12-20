@@ -6,7 +6,7 @@ import re
 
 ଟୋକନ୍_ମୂଲ୍ୟ = re.compile(r'(?P<보존>//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|^[ \t]*#[ \t]*include[ \t]*<[^>]*>)|(?P<ପରିଚାୟକ_ମୂଲ୍ୟ>[^\W\d]\w*)', re.S | re.M)
 
-def 변환(ଉତ୍ସ):
+def ରୂପାନ୍ତରିତ_କରନ୍ତୁ(ଉତ୍ସ):
     def ପ୍ରତିସ୍ଥାପନ_ମୂଲ୍ୟ(일치):
         if 일치.lastgroup == '보존':
             return 일치[0]
@@ -19,13 +19,13 @@ def ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ():
     해석기 = argparse.ArgumentParser()
     해석기.add_argument('원본', type=Path)
     해석기.add_argument('ନିର୍ଗମ', type=Path)
-    인수 = 해석기.parse_args()
-    for ଫାଇଲ in sorted(인수.원본.rglob('*')):
+    ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ = 해석기.parse_args()
+    for ଫାଇଲ in sorted(ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.원본.rglob('*')):
         if ଫାଇଲ.suffix not in ('.c', '.h'):
             continue
-        ନିର୍ଗମ = 인수.ନିର୍ଗମ / ଫାଇଲ.relative_to(인수.원본)
+        ନିର୍ଗମ = ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.ନିର୍ଗମ / ଫାଇଲ.relative_to(ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.원본)
         ନିର୍ଗମ.parent.mkdir(parents=True, exist_ok=True)
-        새원문 = 변환(ଫାଇଲ.read_text())
+        새원문 = ରୂପାନ୍ତରିତ_କରନ୍ତୁ(ଫାଇଲ.read_text())
         if not ନିର୍ଗମ.exists() or ନିର୍ଗମ.read_text() != 새원문:
             ନିର୍ଗମ.write_text(새원문)
 

@@ -25,9 +25,9 @@ def 시작():
             실행('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=결과자료/'흐름.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/흐름.c'),'-o',str(실행파일)])
-        실행('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        실행('korean-python',기준/'예제/한글코딩/인사.py',['--include',str(기준/'예제/한글코딩/한국어.py')],'안녕하세요 누리')
-        실행('guest-korean-javac',기준/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        실행('c-stream-queues',실행파일,[],'C posix-kor 연결형 फोनांजाब PASS')
+        실행('korean-python',기준/'बिदिन्थि/한글코딩/인사.py',['--include',str(기준/'बिदिन्थि/한글코딩/한국어.py')],'안녕하세요 누리')
+        실행('guest-korean-javac',기준/'बिदिन्थि/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         검증기록['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(결과자료/'report.json').write_text(json.dumps(검증기록,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':시작()

@@ -87,15 +87,15 @@ public class saada_sekki {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             valita_kohde = selectors.DefaultSelector()
             valita_kohde.register(prosessi_ARVO.stdout, selectors.EVENT_READ)
-            def saada(näyttää_ARVO=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def saada(näyttää_ARVO=b'jkoros-native> ', 처음=0, Rajattu_määrä=60):
+                끝 = time.monotonic() + Rajattu_määrä
                 while näyttää_ARVO not in LOG_TIETUE[처음:]:
                     if time.monotonic() > 끝 or prosessi_ARVO.poll() is not None:
                         raise AssertionError('Missing ' + repr(näyttää_ARVO) + '\n' + LOG_TIETUE[처음:].decode('utf-8', 'replace'))
                     for Avain_ARVO, _ in valita_kohde.select(.05):
-                        조각 = Avain_ARVO.fileobj.read(65536)
-                        if 조각:
-                            LOG_TIETUE.extend(조각)
+                        fragmentti = Avain_ARVO.fileobj.read(65536)
+                        if fragmentti:
+                            LOG_TIETUE.extend(fragmentti)
                 return LOG_TIETUE[처음:].decode('utf-8', 'replace').replace('\r\n', '\n')
             def lähettää(data):
                 prosessi_ARVO.stdin.write(data)
@@ -184,7 +184,7 @@ public class saada_sekki {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOG_TIETUE)
                 lähettää('java Ikkunaesimerkki\n'.encode())
-                saada('GUI 예제 Valmistele: Ikkunaesimerkki\r\n'.encode(), 처음)
+                saada('GUI esimerkki Valmistele: Ikkunaesimerkki\r\n'.encode(), 처음)
                 처음 = len(LOG_TIETUE)
                 lähettää(bytes([30, 2, 1, 0, 0, 0, 0]))
                 saada(처음=처음)

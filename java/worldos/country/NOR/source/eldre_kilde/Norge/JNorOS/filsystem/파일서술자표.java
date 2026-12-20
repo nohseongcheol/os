@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int flytte_plassere(int INDEKS, int 거리, int speile_rot) {
+    public int flytte_plassere(int INDEKS, int avstand, int speile_rot) {
         서술자 oppføring_VERDI = 서술자들.get(Integer.valueOf(INDEKS));
         if (oppføring_VERDI == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = bakgrunn_VERDI + 거리;
+        int 새위치 = bakgrunn_VERDI + avstand;
         if (새위치 < 0) {
             return -22;
         }

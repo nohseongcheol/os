@@ -7,9 +7,9 @@ import Regatul_Unit.JGbrOS.작업.Planificator;
 import Regatul_Unit.JGbrOS.sistem_de_fișiere.실행파일적재기;
 import Regatul_Unit.JGbrOS.sistem_de_fișiere.sistem_de_fișiere;
 import Regatul_Unit.JGbrOS.sistem_de_fișiere.Fișier_info;
-import Regatul_Unit.JGbrOS.nucleu.하드웨어;
-import Regatul_Unit.JGbrOS.입력.입력관리자;
-import Regatul_Unit.JGbrOS.입력.입력사건;
+import Regatul_Unit.JGbrOS.nucleu.hardware;
+import Regatul_Unit.JGbrOS.intrare.입력관리자;
+import Regatul_Unit.JGbrOS.intrare.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {
@@ -22,10 +22,10 @@ public final class 체계호출 {
     private final 쪽관리자 쪽관리;
     private final Planificator Planificator;
     private final 실행파일적재기 încărcător = new 실행파일적재기();
-    private final 하드웨어 mobil_VALUE;
+    private final hardware mobil_VALUE;
     private final 입력관리자 입력관리;
 
-    public 체계호출(sistem_de_fișiere sistem_de_fișiere, 쪽관리자 쪽관리, Planificator Planificator, 하드웨어 mobil_VALUE, 입력관리자 입력관리) {
+    public 체계호출(sistem_de_fișiere sistem_de_fișiere, 쪽관리자 쪽관리, Planificator Planificator, hardware mobil_VALUE, 입력관리자 입력관리) {
         this.sistem_de_fișiere = sistem_de_fișiere;
         this.쪽관리 = 쪽관리;
         this.Planificator = Planificator;
@@ -54,7 +54,7 @@ public final class 체계호출 {
                 return 0;
             }
             입력사건 Eveniment = 입력관리.Următorul_eveniment();
-            if (Eveniment == null || Eveniment.natură_eveniment() != 입력사건.종류.Cheie_nefuncțional) {
+            if (Eveniment == null || Eveniment.natură_eveniment() != 입력사건.tipar.Cheie_nefuncțional) {
                 return -11;
             }
             primi_destinație[0] = (byte) Eveniment.첫째값();
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return curent_Proces.파일서술자().Închide(서술자);
     }
 
-    public int muta_poziție(Proces_VALUE curent_Proces, int 서술자, int 거리, int Project_rădăcină) {
-        return curent_Proces.파일서술자().muta_poziție(서술자, 거리, Project_rădăcină);
+    public int muta_poziție(Proces_VALUE curent_Proces, int 서술자, int distanță, int Project_rădăcină) {
+        return curent_Proces.파일서술자().muta_poziție(서술자, distanță, Project_rădăcină);
     }
 
     public int 서술자복제(Proces_VALUE curent_Proces, int 서술자) {
@@ -207,14 +207,14 @@ public final class 체계호출 {
         return executa_comandă(curent_Proces, 실행파일, new String[0], new String[0]);
     }
 
-    public int executa_comandă(Proces_VALUE curent_Proces, byte[] 실행파일, String[] parametru_argument, String[] 환경) {
+    public int executa_comandă(Proces_VALUE curent_Proces, byte[] 실행파일, String[] parametru_argument, String[] Mediu) {
         실행파일적재기.IMAGE IMAGE_VALUE;
         try {
             IMAGE_VALUE = încărcător.검사(실행파일);
         } catch (IllegalArgumentException eroare) {
             return -8;
         }
-        if (parametru_argument == null || 환경 == null || parametru_argument.length > 16 || 환경.length > 16) {
+        if (parametru_argument == null || Mediu == null || parametru_argument.length > 16 || Mediu.length > 16) {
             return -7;
         }
         for (실행파일적재기.secțiune_VALUE secțiune_VALUE : IMAGE_VALUE.구역들()) {
@@ -233,11 +233,11 @@ public final class 체계호출 {
                 }
             }
             for (int INDEX = 0; INDEX < secțiune_VALUE.Mărime(); INDEX++) {
-                byte VALUE = secțiune_VALUE.종류() == 8 ? 0 : 실행파일[secțiune_VALUE.Fișier_poziție() + INDEX];
+                byte VALUE = secțiune_VALUE.tipar() == 8 ? 0 : 실행파일[secțiune_VALUE.Fișier_poziție() + INDEX];
                 쪽관리.scriere_byte_VALUE(curent_Proces.adresa_SPAȚIU(), secțiune_VALUE.adresa() + INDEX, VALUE);
             }
         }
-        curent_Proces.set_executare_context(IMAGE_VALUE.buta_adresa(), parametru_argument, 환경);
+        curent_Proces.set_executare_context(IMAGE_VALUE.buta_adresa(), parametru_argument, Mediu);
         curent_Proces.파일서술자().실행시닫기();
         return 0;
     }

@@ -22,7 +22,7 @@ def Стартиране():
     가변매개함수 = set()
     나무들 = {}
     공용번역기들 = [хранилище_корен/'compiler/компилатор.py', хранилище_корен/'compiler/기계어미리번역.py']
-    for ПЪТ in list((проект_корен/'Инструменти').glob('*.py')) + list((проект_корен/'예제').rglob('*.py')) + 공용번역기들:
+    for ПЪТ in list((проект_корен/'Инструменти').glob('*.py')) + list((проект_корен/'пример').rglob('*.py')) + 공용번역기들:
         if ПЪТ.name.endswith(('이름반영.py', '이름분석.py')): continue
         파일수 += 1
         나무 = ast.parse(ПЪТ.read_text()); 나무들[ПЪТ] = 나무
@@ -52,9 +52,9 @@ def Стартиране():
         이전, в_срок_артикул, Процес_стойност_запис = ред.split('\t')
         if not (проект_корен/в_срок_артикул).is_file(): 실패들.append('движа_се_стойност Файл 없음: '+в_срок_артикул)
         if Процес_стойност_запис == '호환진입점유지' and not (проект_корен/이전).is_file(): 실패들.append('호환 запис_пункт 없음: '+이전)
-    예제 = (проект_корен.parents[1]/'example/java/네트워크예제.java').read_text()
+    пример = (проект_корен.parents[1]/'example/java/네트워크예제.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in пример: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for ПЪТ in sorted((проект_корен.parents[1]/'example/java').glob('*.java')):
@@ -69,14 +69,14 @@ def Стартиране():
             실패들.append(Име+': Български 직접 구현에 표준 обект_стойност 래퍼가 남았습니다.')
     시언어예제 = (проект_корен.parents[1]/'example/c/네트워크예제.c').read_text()
     for Име in ('AF_INET', 'SOCK_DGRAM', 'IPPROTO_UDP', 'pk_sockaddr', 'sin_family', 'sin_port', 'sin_addr', 's_addr'):
-        if Име in 시언어예제: 실패들.append('C 통신 예제에 남은 표준 Име: '+Име)
+        if Име in 시언어예제: 실패들.append('C Връзка 예제에 남은 표준 Име: '+Име)
     파이썬예제 = (проект_корен.parents[1]/'example/python/네트워크예제.py').read_text()
-    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python 통신 예제에 남은 표준 изключение 직접 използвам_стойност')
+    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python Връзка 예제에 남은 표준 изключение 직접 използвам_стойност')
     머리 = (проект_корен.parents[1]/'posix-kor/arm64-native/포함/통신규약.h').read_text()
     for Име in ('облак_семейни', 'дейтаграмно_гнездо', 'дейтаграма_протокол', '통신주소', '인터넷통신주소', 'Създаване_участник', 'изпращам_дейтаграма_данни'):
-        if re.search(r'^#define\s+'+Име+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 макрос_стойност използвам_стойност: '+Име)
+        if re.search(r'^#define\s+'+Име+r'\b', 머리, re.M): 실패들.append('C 직접 изпълнение 대신 макрос_стойност използвам_стойност: '+Име)
     자바파일수 = 0
-    for корен_стойност in ('ИЗТОЧНИК', 'потребител/자바', '한국어자바'):
+    for корен_стойност in ('ИЗТОЧНИК', 'потребител/Java', '한국어자바'):
         for ПЪТ in (проект_корен/корен_стойност).rglob('*.java'):
             자바파일수 += 1
             ИЗТОЧНИК = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', ПЪТ.read_text())
@@ -112,6 +112,6 @@ def Стартиране():
     местоназначение_стойност = проект_корен/'build/verification/naming'; местоназначение_стойност.mkdir(parents=True, exist_ok=True)
     (местоназначение_стойност/'report.json').write_text(json.dumps(регистрирам_запис, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: Български декларация·Файл ПЪТ·호환 запис_пункт·통신 예제')
+    print('PASS: Български декларация·Файл ПЪТ·호환 запис_пункт·Връзка пример')
 
 if __name__ == '__main__': Стартиране()

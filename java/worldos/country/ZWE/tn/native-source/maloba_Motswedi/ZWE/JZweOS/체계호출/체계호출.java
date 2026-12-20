@@ -8,8 +8,8 @@ import ZWE.JZweOS.setsamaisadifaele.실행파일적재기;
 import ZWE.JZweOS.setsamaisadifaele.setsamaisadifaele;
 import ZWE.JZweOS.setsamaisadifaele.faele_tshedimosetso;
 import ZWE.JZweOS.Khenele.하드웨어;
-import ZWE.JZweOS.입력.입력관리자;
-import ZWE.JZweOS.입력.입력사건;
+import ZWE.JZweOS.Tsenya.입력관리자;
+import ZWE.JZweOS.Tsenya.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return ga_jaana_Thulaganyo.파일서술자().tswala(서술자);
     }
 
-    public int 위치옮기기(Thulaganyo_Boleng ga_jaana_Thulaganyo, int 서술자, int 거리, int 기준) {
-        return ga_jaana_Thulaganyo.파일서술자().위치옮기기(서술자, 거리, 기준);
+    public int 위치옮기기(Thulaganyo_Boleng ga_jaana_Thulaganyo, int 서술자, int kgala, int 기준) {
+        return ga_jaana_Thulaganyo.파일서술자().위치옮기기(서술자, kgala, 기준);
     }
 
     public int 서술자복제(Thulaganyo_Boleng ga_jaana_Thulaganyo, int 서술자) {
@@ -199,8 +199,8 @@ public final class 체계호출 {
 
     public int 프로그램끝늘리기(Thulaganyo_Boleng ga_jaana_Thulaganyo, int 증가량) {
         int 이전끝 = ga_jaana_Thulaganyo.프로그램끝();
-        int 결과 = 프로그램끝(ga_jaana_Thulaganyo, 이전끝 + 증가량);
-        return 결과 < 0 ? 결과 : 이전끝;
+        int botso = 프로그램끝(ga_jaana_Thulaganyo, 이전끝 + 증가량);
+        return botso < 0 ? botso : 이전끝;
     }
 
     public int diragatsa_Taelo(Thulaganyo_Boleng ga_jaana_Thulaganyo, byte[] 실행파일) {

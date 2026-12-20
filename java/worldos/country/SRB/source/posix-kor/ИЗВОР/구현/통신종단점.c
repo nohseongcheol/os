@@ -2,26 +2,26 @@
 #include <errno.h>
 #include "호출경계.h"
 
-int socket(int 주소체계, int 통신종류, int 규약번호) {
+int Направи_крајња_тачка(int 주소체계, int 통신종류, int 규약번호) {
     return 호출결과(jkoros_syscall(41, 주소체계, 통신종류, 규약번호, 0, 0));
 }
-int bind(int 파일서술자, const struct sockaddr *адреса, socklen_t адреса_дужина) {
+int повезати_адреса(int 파일서술자, const struct sockaddr *адреса, socklen_t адреса_дужина) {
     return 호출결과(jkoros_syscall(42, 파일서술자, (int)адреса, адреса_дужина, 0, 0));
 }
-ssize_t sendto(int 파일서술자, const void *подаци, size_t 바이트수, int Поставке,
+ssize_t 자료전문보내기(int 파일서술자, const void *подаци, size_t 바이트수, int Поставке,
                const struct sockaddr *адреса, socklen_t адреса_дужина) {
     int захтев[2] = {(int)адреса, адреса_дужина};
     return 호출결과(jkoros_syscall(43, 파일서술자, (int)подаци, 바이트수, Поставке, (int)захтев));
 }
-ssize_t recvfrom(int 파일서술자, void *подаци, size_t 바이트수, int Поставке,
+ssize_t 자료전문받기(int 파일서술자, void *подаци, size_t 바이트수, int Поставке,
                  struct sockaddr *адреса, socklen_t *адреса_дужина) {
     int захтев[2] = {(int)адреса, (int)адреса_дужина};
     return 호출결과(jkoros_syscall(44, 파일서술자, (int)подаци, 바이트수, Поставке, (int)захтев));
 }
-int getsockname(int 파일서술자, struct sockaddr *адреса, socklen_t *адреса_дужина) {
+int 통신주소읽기(int 파일서술자, struct sockaddr *адреса, socklen_t *адреса_дужина) {
     return 호출결과(jkoros_syscall(45, 파일서술자, (int)адреса, (int)адреса_дужина, 0, 0));
 }
-int setsockopt(int 파일서술자, int слој_вриједност, int Поставке_име, const void *вриједност, socklen_t вриједност_дужина) {
+int промијенити_Мрежа_Поставке(int 파일서술자, int слој_вриједност, int Поставке_име, const void *вриједност, socklen_t вриједност_дужина) {
     if (слој_вриједност != SOL_SOCKET || Поставке_име != SO_RCVTIMEO) { errno = ENOPROTOOPT; return -1; }
     if (!вриједност) { errno = EFAULT; return -1; }
     if (вриједност_дужина != sizeof(struct timeval)) { errno = EINVAL; return -1; }
@@ -29,16 +29,16 @@ int setsockopt(int 파일서술자, int слој_вриједност, int По�
     if (време_вриједност->tv_sec < 0 || време_вриједност->tv_sec > 2 || време_вриједност->tv_usec < 0 || време_вриједност->tv_usec >= 1000000) {
         errno = EINVAL; return -1;
     }
-    int 밀리초 = време_вриједност->tv_sec * 1000 + (време_вриједност->tv_usec + 999) / 1000;
-    return 호출결과(jkoros_syscall(46, 파일서술자, 밀리초, 0, 0, 0));
+    int милисекунда = време_вриједност->tv_sec * 1000 + (време_вриједност->tv_usec + 999) / 1000;
+    return 호출결과(jkoros_syscall(46, 파일서술자, милисекунда, 0, 0, 0));
 }
-uint16_t htons(uint16_t вриједност) { return (вриједност << 8) | (вриједност >> 8); }
-uint16_t ntohs(uint16_t вриједност) { return htons(вриједност); }
-uint32_t htonl(uint32_t вриједност) {
+uint16_t 망차례짧은수(uint16_t вриједност) { return (вриједност << 8) | (вриједност >> 8); }
+uint16_t 장치차례짧은수(uint16_t вриједност) { return 망차례짧은수(вриједност); }
+uint32_t Мрежа_цијели_број(uint32_t вриједност) {
     return (вриједност << 24) | ((вриједност << 8) & 0xff0000U) | ((вриједност >> 8) & 0xff00U) | (вриједност >> 24);
 }
-uint32_t ntohl(uint32_t вриједност) { return htonl(вриједност); }
-int inet_pton(int 주소체계, const char *ниска_вриједност, void *адреса) {
+uint32_t уређај_поредати_цијели_број(uint32_t вриједност) { return Мрежа_цијели_број(вриједност); }
+int рашчланити_Мрежа_адреса(int 주소체계, const char *ниска_вриједност, void *адреса) {
     if (주소체계 != AF_INET) { errno = EAFNOSUPPORT; return -1; }
     if (!ниска_вриједност || !адреса) { errno = EFAULT; return -1; }
     unsigned char 임시[4];
@@ -57,13 +57,13 @@ int inet_pton(int 주소체계, const char *ниска_вриједност, voi
     for (int простор_за_унос_унос = 0; простор_за_унос_унос < 4; простор_за_унос_унос++) ((unsigned char *)адреса)[простор_за_унос_унос] = 임시[простор_за_унос_унос];
     return 1;
 }
-const char *inet_ntop(int 주소체계, const void *адреса, char *ниска_вриједност, socklen_t капацитет_вриједност) {
+const char *формат_Мрежа_адреса(int 주소체계, const void *адреса, char *ниска_вриједност, socklen_t капацитет_вриједност) {
     if (주소체계 != AF_INET) { errno = EAFNOSUPPORT; return 0; }
     if (!адреса || !ниска_вриједност) { errno = EFAULT; return 0; }
-    const unsigned char *수 = адреса;
+    const unsigned char *број = адреса;
     char 임시[16]; unsigned int дужина_вриједност = 0;
     for (int простор_за_унос_унос = 0; простор_за_унос_унос < 4; простор_за_унос_унос++) {
-        unsigned int вриједност = 수[простор_за_унос_унос];
+        unsigned int вриједност = број[простор_за_унос_унос];
         if (вриједност >= 100) 임시[дужина_вриједност++] = '0' + вриједност / 100;
         if (вриједност >= 10) 임시[дужина_вриједност++] = '0' + вриједност / 10 % 10;
         임시[дужина_вриједност++] = '0' + вриједност % 10;
@@ -73,4 +73,43 @@ const char *inet_ntop(int 주소체계, const void *адреса, char *ниск
     if (капацитет_вриједност < дужина_вриједност) { errno = ENOSPC; return 0; }
     for (unsigned int простор_за_унос_унос = 0; простор_за_унос_унос < дужина_вриједност; простор_за_унос_унос++) ниска_вриједност[простор_за_унос_унос] = 임시[простор_за_унос_унос];
     return ниска_вриједност;
+}
+
+int socket(int 주소체계, int 통신종류, int 규약번호) {
+    return Направи_крајња_тачка(주소체계, 통신종류, 규약번호);
+}
+int bind(int 파일서술자, const struct sockaddr *адреса, socklen_t адреса_дужина) {
+    return повезати_адреса(파일서술자, адреса, адреса_дужина);
+}
+ssize_t sendto(int 파일서술자, const void *подаци, size_t 바이트수, int Поставке,
+               const struct sockaddr *адреса, socklen_t адреса_дужина) {
+    return 자료전문보내기(파일서술자, подаци, 바이트수, Поставке, адреса, адреса_дужина);
+}
+ssize_t recvfrom(int 파일서술자, void *подаци, size_t 바이트수, int Поставке,
+                 struct sockaddr *адреса, socklen_t *адреса_дужина) {
+    return 자료전문받기(파일서술자, подаци, 바이트수, Поставке, адреса, адреса_дужина);
+}
+int getsockname(int 파일서술자, struct sockaddr *адреса, socklen_t *адреса_дужина) {
+    return 통신주소읽기(파일서술자, адреса, адреса_дужина);
+}
+int setsockopt(int 파일서술자, int слој_вриједност, int Поставке_име, const void *вриједност, socklen_t вриједност_дужина) {
+    return промијенити_Мрежа_Поставке(파일서술자, слој_вриједност, Поставке_име, вриједност, вриједност_дужина);
+}
+int inet_pton(int 주소체계, const char *ниска_вриједност, void *адреса) {
+    return рашчланити_Мрежа_адреса(주소체계, ниска_вриједност, адреса);
+}
+const char *inet_ntop(int 주소체계, const void *адреса, char *ниска_вриједност, socklen_t капацитет_вриједност) {
+    return формат_Мрежа_адреса(주소체계, адреса, ниска_вриједност, капацитет_вриједност);
+}
+uint16_t htons(uint16_t вриједност) {
+    return 망차례짧은수(вриједност);
+}
+uint32_t htonl(uint32_t вриједност) {
+    return Мрежа_цијели_број(вриједност);
+}
+uint16_t ntohs(uint16_t вриједност) {
+    return 장치차례짧은수(вриједност);
+}
+uint32_t ntohl(uint32_t вриједност) {
+    return уређај_поредати_цијели_број(вриједност);
 }

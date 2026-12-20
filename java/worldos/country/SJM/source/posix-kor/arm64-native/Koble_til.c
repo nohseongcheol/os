@@ -11,74 +11,74 @@ extern int32_t jfs_unlink(void);
 extern int32_t jfs_truncate(int32_t, int32_t);
 extern int32_t jfs_size(int32_t);
 
-static int result(int value) {
-    if (value < 0) { feilnummer = -value; return -1; }
-    return value;
+static int result(int VERDI) {
+    if (VERDI < 0) { feilnummer = -VERDI; return -1; }
+    return VERDI;
 }
-static int path_set(const char *path) {
-    if (!path) return result(-14);
-    size_t length = 0;
-    while (length < 64 && path[length]) length++;
-    if (result(jfs_path_start((int32_t)length)) < 0) return -1;
-    for (size_t i = 0; i < length; i++)
-        if (result(jfs_path_byte(i, (unsigned char)path[i])) < 0) return -1;
+static int sendStiTilKjernen(const char *Sti) {
+    if (!Sti) return result(-14);
+    size_t lengde_VERDI = 0;
+    while (lengde_VERDI < 64 && Sti[lengde_VERDI]) lengde_VERDI++;
+    if (result(jfs_path_start((int32_t)lengde_VERDI)) < 0) return -1;
+    for (size_t senket_skrift_VERDI = 0; senket_skrift_VERDI < lengde_VERDI; senket_skrift_VERDI++)
+        if (result(jfs_path_byte(senket_skrift_VERDI, (unsigned char)Sti[senket_skrift_VERDI])) < 0) return -1;
     return 0;
 }
-int pk_open(const char *path, int flags, ...) {
+int åpen_Fil(const char *Sti, int åpen_Innstillinger, ...) {
     // betalt_vare 파일에는 tillatelse 메타데이터가 없다. 가변 mode 인수는 저장하지 않는다.
-    if (path_set(path) < 0) return -1;
-    return result(jfs_open(flags));
+    if (sendStiTilKjernen(Sti) < 0) return -1;
+    return result(jfs_open(åpen_Innstillinger));
 }
-입출력결과형 pk_read(int fd, void *buffer, size_t count) {
-    if (count > INTPTR_MAX) return result(-22);
-    if (!buffer && count) return result(-14);
-    if (!count) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
-    unsigned char *p = buffer;
-    size_t done = 0;
-    while (done < count) {
-        int value = jfs_read(fd);
-        if (value < 0) return done ? (입출력결과형)done : result(value);
-        if (value == 256) break;
-        p[done++] = value;
+입출력결과형 파일자료읽기(int fd, void *data, size_t byte_ANTALL) {
+    if (byte_ANTALL > INTPTR_MAX) return result(-22);
+    if (!data && byte_ANTALL) return result(-14);
+    if (!byte_ANTALL) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
+    unsigned char *data_plassere = data;
+    size_t Fullført_ANTALL = 0;
+    while (Fullført_ANTALL < byte_ANTALL) {
+        int VERDI = jfs_read(fd);
+        if (VERDI < 0) return Fullført_ANTALL ? (입출력결과형)Fullført_ANTALL : result(VERDI);
+        if (VERDI == 256) break;
+        data_plassere[Fullført_ANTALL++] = VERDI;
     }
-    return done;
+    return Fullført_ANTALL;
 }
-입출력결과형 pk_write(int fd, const void *buffer, size_t count) {
-    if (count > INTPTR_MAX) return result(-22);
-    if (!buffer && count) return result(-14);
-    if (!count) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
-    const unsigned char *p = buffer;
-    size_t done = 0;
-    while (done < count) {
-        int value = jfs_write(fd, p[done]);
-        if (value < 0) return done ? (입출력결과형)done : result(value);
-        done++;
+입출력결과형 skrive_Fil_data(int fd, const void *data, size_t byte_ANTALL) {
+    if (byte_ANTALL > INTPTR_MAX) return result(-22);
+    if (!data && byte_ANTALL) return result(-14);
+    if (!byte_ANTALL) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
+    const unsigned char *data_plassere = data;
+    size_t Fullført_ANTALL = 0;
+    while (Fullført_ANTALL < byte_ANTALL) {
+        int VERDI = jfs_write(fd, data_plassere[Fullført_ANTALL]);
+        if (VERDI < 0) return Fullført_ANTALL ? (입출력결과형)Fullført_ANTALL : result(VERDI);
+        Fullført_ANTALL++;
     }
-    return done;
+    return Fullført_ANTALL;
 }
-int pk_close(int fd) { return result(jfs_close(fd)); }
-Fil_FORSKYVNING_Type pk_lseek(int fd, Fil_FORSKYVNING_Type offset, int origin) {
-    if (offset < -16384 || offset > 16384) return result(-22);
-    return result(jfs_seek(fd, (int32_t)offset, origin));
+int Lukk_Fil(int fd) { return result(jfs_close(fd)); }
+Fil_FORSKYVNING_Type søk_Fil(int fd, Fil_FORSKYVNING_Type FORSKYVNING_VERDI, int søk_origo) {
+    if (FORSKYVNING_VERDI < -16384 || FORSKYVNING_VERDI > 16384) return result(-22);
+    return result(jfs_seek(fd, (int32_t)FORSKYVNING_VERDI, søk_origo));
 }
-int pk_unlink(const char *path) { return path_set(path) < 0 ? -1 : result(jfs_unlink()); }
-int pk_ftruncate(int fd, Fil_FORSKYVNING_Type size) {
-    if (size < 0 || size > 16384) return result(-22);
-    return result(jfs_truncate(fd, (int32_t)size));
+int fjerne_Fil_oppføring_navn(const char *Sti) { return sendStiTilKjernen(Sti) < 0 ? -1 : result(jfs_unlink()); }
+int sett_Fil_lengde(int fd, Fil_FORSKYVNING_Type Størrelse) {
+    if (Størrelse < 0 || Størrelse > 16384) return result(-22);
+    return result(jfs_truncate(fd, (int32_t)Størrelse));
 }
-int pk_fsync(int fd) {
+int 파일저장확정(int fd) {
     if (result(jfs_size(fd)) < 0) return -1;
     return result(-38); // ENOSYS: RAM 내용이 디스크에 저장되었다고 USANN_VERDI 응답하지 않는다.
 }
-int pk_size(int fd) { return result(jfs_size(fd)); }
+int filstørrelse(int fd) { return result(jfs_size(fd)); }
 
 /* Fil 함수도 독립된 norsk FUNKSJON_VERDI 심볼로 제공한다. */
-int åpen_Fil(const char *Sti,int metode_MODUS,...) { return pk_open(Sti,metode_MODUS); }
-입출력결과형 파일자료읽기(int Fil,void *data,size_t vare_ANTALL) { return pk_read(Fil,data,vare_ANTALL); }
-입출력결과형 skrive_Fil_data(int Fil,const void *data,size_t vare_ANTALL) { return pk_write(Fil,data,vare_ANTALL); }
-int Lukk_Fil(int Fil) { return pk_close(Fil); }
-Fil_FORSKYVNING_Type søk_Fil(int Fil,Fil_FORSKYVNING_Type 거리,int speile_rot) { return pk_lseek(Fil,거리,speile_rot); }
-int fjerne_Fil_oppføring_navn(const char *Sti) { return pk_unlink(Sti); }
-int sett_Fil_lengde(int Fil,Fil_FORSKYVNING_Type Størrelse) { return pk_ftruncate(Fil,Størrelse); }
-int 파일저장확정(int Fil) { return pk_fsync(Fil); }
-int filstørrelse(int Fil) { return pk_size(Fil); }
+int pk_open(const char *Sti,int metode_MODUS,...) { return åpen_Fil(Sti,metode_MODUS); }
+입출력결과형 pk_read(int Fil,void *data,size_t vare_ANTALL) { return 파일자료읽기(Fil,data,vare_ANTALL); }
+입출력결과형 pk_write(int Fil,const void *data,size_t vare_ANTALL) { return skrive_Fil_data(Fil,data,vare_ANTALL); }
+int pk_close(int Fil) { return Lukk_Fil(Fil); }
+Fil_FORSKYVNING_Type pk_lseek(int Fil,Fil_FORSKYVNING_Type avstand,int speile_rot) { return søk_Fil(Fil,avstand,speile_rot); }
+int pk_unlink(const char *Sti) { return fjerne_Fil_oppføring_navn(Sti); }
+int pk_ftruncate(int Fil,Fil_FORSKYVNING_Type Størrelse) { return sett_Fil_lengde(Fil,Størrelse); }
+int pk_fsync(int Fil) { return 파일저장확정(Fil); }
+int pk_size(int Fil) { return filstørrelse(Fil); }

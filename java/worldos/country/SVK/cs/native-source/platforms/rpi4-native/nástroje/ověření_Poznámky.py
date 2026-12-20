@@ -11,10 +11,10 @@ import zipfile
 akce_kořen = Path(__file__).resolve().parents[1]
 
 def hodnota_hash_Soubor(cesta_2):
-    계산 = hashlib.sha256()
+    kalkulace = hashlib.sha256()
     with cesta_2.open('rb') as název_souboru:
-        for data in iter(lambda: název_souboru.read(1048576), b''): 계산.update(data)
-    return 계산.hexdigest()
+        for data in iter(lambda: název_souboru.read(1048576), b''): kalkulace.update(data)
+    return kalkulace.hexdigest()
 
 def Spustit_2():
     ověření_cesta = akce_kořen/'build/verification'
@@ -24,7 +24,7 @@ def Spustit_2():
         relativní_cesta = 'report.json' if Název == 'boot' else Název+'/report.json'
         data = json.loads((ověření_cesta/relativní_cesta).read_text())
         if not data.get('passed') or data.get('kernel_sha256') != jádro_hodnota_hash:
-            raise SystemExit('dobrá_zboží 커널에 대한 성공 기록이 필요합니다: '+relativní_cesta)
+            raise SystemExit('dobrá_zboží 커널에 대한 úspěch 기록이 필요합니다: '+relativní_cesta)
         기록들[Název] = {'passed': True, 'report': relativní_cesta}
     šek_název = json.loads((ověření_cesta/'naming/report.json').read_text())
     if not šek_název['passed'] or not šek_název['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -32,7 +32,7 @@ def Spustit_2():
         if hodnota_hash_Soubor(akce_kořen/cesta_2) != 기대값: raise SystemExit('명명 검사 BACK_HODNOTA 바뀐 C zdrojový_soubor: '+cesta_2)
     자바검사 = json.loads((ověření_cesta/'jvm/report.json').read_text())
     직접화면 = json.loads((ověření_cesta/'swing/report.json').read_text())
-    if not 직접화면.get('direct_korean_gui'): raise SystemExit('čeština 직접 화면 Provést_příkaz zkoušky 필요')
+    if not 직접화면.get('direct_korean_gui'): raise SystemExit('čeština 직접 obrazovka Provést_příkaz zkoušky 필요')
     šek_bajt_HODNOTA = json.loads((ověření_cesta/'naming/direct-bytecode.json').read_text())
     if not šek_bajt_HODNOTA['passed'] or šek_bajt_HODNOTA['jar_sha256'] != hodnota_hash_Soubor(akce_kořen/'dist/jkoros-native-korean.jar'):
         raise SystemExit('dobrá_zboží čeština 라이브러리의 직접 호출 바이트코드 ověřit 필요')
@@ -49,18 +49,18 @@ def Spustit_2():
     if sorted(šek_změnit_velikost['resolutions']) != [[640,480],[1920,1080]]:
         raise SystemExit('두 해상도의 모서리 Velikost 조절 zkoušky 필요')
     if not 예제검사.get('swing_example_korean_input_button_label_and_close') or 예제검사['examples_executed'] != 13:
-        raise SystemExit('čeština Swing 창을 포함한 예제 13개 zkoušky 필요')
+        raise SystemExit('čeština Swing 창을 포함한 příklad 13개 zkoušky 필요')
     if sorted(šek_řešení['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
-        raise SystemExit('640×480, 1280×720, 1920×1080 skutečný_data 화면 zkoušky 필요')
+        raise SystemExit('640×480, 1280×720, 1920×1080 skutečný_data obrazovka zkoušky 필요')
     if 자바검사['korean_library_sha256'] != hodnota_hash_Soubor(akce_kořen/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 zkoušky BACK_HODNOTA 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java zkoušky BACK_HODNOTA 라이브러리가 바뀌었습니다.')
     for Název in ('한국어통신시험','한국어예외시험'):
         if not any(položka_HODNOTA['name']==Název and položka_HODNOTA.get('openjdk_output_equal') for položka_HODNOTA in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 zkoušky 필요: '+Název)
     výjimka_Seznam = sorted(cesta_2.stem for cesta_2 in (akce_kořen/'한국어자바/čeština/vlastní').glob('*výjimka.java'))
     výjimka_LOGZ = (ověření_cesta/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for Název in výjimka_Seznam:
-        if '\n'+Název+'\n' not in výjimka_LOGZ: raise SystemExit('výjimka generovat·잡기·설명 zkoušky 필요: '+Název)
+        if '\n'+Název+'\n' not in výjimka_LOGZ: raise SystemExit('výjimka generovat·잡기·Popis zkoušky 필요: '+Název)
     명세 = json.loads((akce_kořen/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != hodnota_hash_Soubor(akce_kořen/'dist/jkoros-native-rpi4.img'):
         raise SystemExit('distribuce_HODNOTA image_HODNOTA hodnota_hash_Soubor 불일치')
@@ -70,14 +70,14 @@ def Spustit_2():
         부팅설정 = sada.read('config.txt')
         for Název, Velikost in zip(('width', 'height'), 명세['framebuffer_resolution']):
             if 'framebuffer_'+Název+'='+str(Velikost) not in 부팅설정.decode().splitlines():
-                raise SystemExit('spuštění_stroje ZIP 화면 Nastavení 불일치')
+                raise SystemExit('spuštění_stroje ZIP obrazovka Nastavení 불일치')
     with tempfile.TemporaryDirectory(prefix='release-check-', dir=str(akce_kořen/'build')) as 임시:
         복사본 = Path(임시)/'kernel8.img'
         subprocess.check_call(['mcopy','-i',str(akce_kořen/'dist/jkoros-native-rpi4.img')+'@@1048576','::/kernel8.img',str(복사본)])
         if hodnota_hash_Soubor(복사본) != jádro_hodnota_hash: raise SystemExit('SD image_HODNOTA jádro_HODNOTA 불일치')
         instance_Nastavení = Path(임시)/'config.txt'
         subprocess.check_call(['mcopy','-i',str(akce_kořen/'dist/jkoros-native-rpi4.img')+'@@1048576','::/config.txt',str(instance_Nastavení)])
-        if instance_Nastavení.read_bytes() != 부팅설정: raise SystemExit('SD 영상과 ZIP 화면 Nastavení 불일치')
+        if instance_Nastavení.read_bytes() != 부팅설정: raise SystemExit('SD 영상과 ZIP obrazovka Nastavení 불일치')
     LOGZ_ZÁZNAM = {'passed': True, 'verified_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
             'target': 'own Java AOT kernel, Raspberry Pi 4 ARM64', 'kernel_sha256': jádro_hodnota_hash,
             'linux_kernel_loaded': False, 'physical_board_tested': False,

@@ -2,16 +2,16 @@
 package မိူင်းထႆး.JThaOS.파일체계;
 
 public final class 파일정보 {
-    private final int 크기;
+    private final int သႅၼ်း;
     private final int 형태;
 
-    public 파일정보(int 크기, int 형태) {
-        this.크기 = 크기;
+    public 파일정보(int သႅၼ်း, int 형태) {
+        this.သႅၼ်း = သႅၼ်း;
         this.형태 = 형태;
     }
 
-    public int 크기() {
-        return 크기;
+    public int သႅၼ်း() {
+        return သႅၼ်း;
     }
 
     public int 형태() {

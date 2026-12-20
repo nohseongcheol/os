@@ -25,9 +25,9 @@ def Ekzekuto():
             zbatoj_komandë('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=llogaritje_të_dhëna/'Stream_VALUE.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/Stream_VALUE.c'),'-o',str(실행파일)])
-        zbatoj_komandë('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        zbatoj_komandë('korean-python',Project_rrënjë/'예제/한글코딩/인사.py',['--include',str(Project_rrënjë/'예제/한글코딩/한국어.py')],'안녕하세요 누리')
-        zbatoj_komandë('guest-korean-javac',Project_rrënjë/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        zbatoj_komandë('c-stream-queues',실행파일,[],'C posix-kor 연결형 Komunikimi PASS')
+        zbatoj_komandë('korean-python',Project_rrënjë/'ibret/한글코딩/인사.py',['--include',str(Project_rrënjë/'ibret/한글코딩/한국어.py')],'안녕하세요 누리')
+        zbatoj_komandë('guest-korean-javac',Project_rrënjë/'ibret/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         miratim_raport['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(llogaritje_të_dhëna/'report.json').write_text(json.dumps(miratim_raport,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':Ekzekuto()

@@ -92,3 +92,5 @@ int utent_Bidu(int 미사용값) {
     }
     mp_deinit(); return stat_VALUE;
 }
+
+extern __typeof__(utent_Bidu) user_start __attribute__((alias("utent_Bidu")));

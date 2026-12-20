@@ -7,8 +7,8 @@ public final class Hifadhi_kifaa_muunganisho {
         for (int kielezo = 0; kielezo < 4; kielezo++) kifaa_thamani.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int endesha = kifaa_thamani.밀리초();
-        while (kifaa_thamani.밀리초() - endesha < 500) {
+        int endesha = kifaa_thamani.millisekunde();
+        while (kifaa_thamani.millisekunde() - endesha < 500) {
             int hali_thamani = kifaa_thamani.입출력바이트읽기(0x1f7);
             if (hali_thamani == 0 || hali_thamani == 255) return -19;
             if ((hali_thamani & 128) == 0) {
@@ -23,8 +23,8 @@ public final class Hifadhi_kifaa_muunganisho {
         if (sehemu_thamani < 0 || sehemu_thamani >= 2048) return -22;
         kifaa_thamani.입출력바이트쓰기(0x3f6, 2); // polling; IDE IRQ 사용 안 함
         kifaa_thamani.입출력바이트쓰기(0x1f6, 0xe0); 잠깐기다리기();
-        int 결과 = 준비기다리기(false);
-        if (결과 < 0) return 결과;
+        int tokeo = 준비기다리기(false);
+        if (tokeo < 0) return tokeo;
         kifaa_thamani.입출력바이트쓰기(0x1f2, 1);
         kifaa_thamani.입출력바이트쓰기(0x1f3, sehemu_thamani & 255);
         kifaa_thamani.입출력바이트쓰기(0x1f4, (sehemu_thamani >>> 8) & 255);
@@ -33,8 +33,8 @@ public final class Hifadhi_kifaa_muunganisho {
         return 준비기다리기(true);
     }
     static int 읽기(int sehemu_thamani) {
-        int 결과 = 요청(sehemu_thamani, 0x20);
-        if (결과 < 0) return 결과;
+        int tokeo = 요청(sehemu_thamani, 0x20);
+        if (tokeo < 0) return tokeo;
         for (int kielezo = 0; kielezo < 256; kielezo++) {
             int thamani = kifaa_thamani.입출력짧은수읽기(0x1f0);
             sehemu_data[kielezo * 2] = thamani & 255; sehemu_data[kielezo * 2 + 1] = thamani >>> 8;
@@ -43,8 +43,8 @@ public final class Hifadhi_kifaa_muunganisho {
     }
     static int andika(int sehemu_thamani) {
         if (!teknolojia_ya_maelezo_Amilifu_9e72441a || sehemu_thamani < 1 || sehemu_thamani > 518) return -19;
-        int 결과 = 요청(sehemu_thamani, 0x30);
-        if (결과 < 0) return 결과;
+        int tokeo = 요청(sehemu_thamani, 0x30);
+        if (tokeo < 0) return tokeo;
         for (int kielezo = 0; kielezo < 256; kielezo++)
             kifaa_thamani.입출력짧은수쓰기(0x1f0, sehemu_data[kielezo * 2] | sehemu_data[kielezo * 2 + 1] << 8);
         잠깐기다리기(); return 준비기다리기(false);

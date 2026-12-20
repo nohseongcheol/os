@@ -20,7 +20,7 @@ class 한글입력시험(unittest.TestCase):
     def 유형(자신, 누름열):
         for 누름값 in 누름열: 자신.글쇠누르기(ord(누름값))
 
-    def test_낱말(자신):
+    def test_ilizwi(자신):
         for 누름열,예상결과 in [('gksrmf','한글'),('dkssudgktpdy','안녕하세요'),
                 ('rhk','과'),('rhos','괜'),('dml','의'),('rkqt','값'),
                 ('rkqtk','갑사'),('dkswdk','앉아'),('qkfrk','발가'),
@@ -51,7 +51,7 @@ class 한글입력시험(unittest.TestCase):
 
     def test_붙이기유니코드(자신):
         자신.글쇠누르기(0xffc6); 자신.유형('rk')
-        자신.글쇠판항목.붙임판='붙여넣기'.encode()
+        자신.글쇠판항목.붙임판='Namathisela'.encode()
         자신.글쇠판항목.누름값(True,0xffe3); 자신.글쇠판항목.누름값(True,0xffe1)
         자신.글쇠누르기(ord('v'))
         자신.글쇠판항목.누름값(False,0xffe1); 자신.글쇠판항목.누름값(False,0xffe3)

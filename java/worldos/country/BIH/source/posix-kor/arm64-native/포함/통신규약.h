@@ -46,14 +46,14 @@ int повезати_Мрежа(int крајња_тачка, const struct 통신
 int 통신연결기다리기(int крајња_тачка, int 대기수);
 int 통신연결받기(int крајња_тачка, struct 통신주소 *адреса, 통신주소길이형 *дужина_вриједност);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
+int pk_connect(int fd, const struct pk_sockaddr *адреса, pk_socklen_t дужина_вриједност);
 int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_accept(int fd, struct pk_sockaddr *адреса, pk_socklen_t *дужина_вриједност);
+int pk_socket(int адреса_породица, int type, int пријенос_протокол);
+int pk_bind(int fd, const struct pk_sockaddr *адреса, pk_socklen_t дужина_вриједност);
+intptr_t pk_sendto(int fd, const void *подаци, size_t count, int Подешавања, const struct pk_sockaddr *адреса, pk_socklen_t дужина_вриједност);
+intptr_t pk_recvfrom(int fd, void *подаци, size_t count, int Подешавања, struct pk_sockaddr *адреса, pk_socklen_t *дужина_вриједност);
+int pk_getsockname(int fd, struct pk_sockaddr *адреса, pk_socklen_t *дужина_вриједност);
 #ifdef __cplusplus
 }
 #endif

@@ -34,7 +34,7 @@ public final class 고급기술결합장치 {
         System.arraycopy(쓸자료, 0, мәгълүмат, өлеш_INDEX * өлеш_үлчәмен_үзгәртү, өлеш_үлчәмен_үзгәртү);
     }
 
-    public void 지우기() {
+    public void Бетерү() {
         if (укымалы_гына_VALUE) {
             throw new IllegalStateException("읽기 전용 장치입니다.");
         }

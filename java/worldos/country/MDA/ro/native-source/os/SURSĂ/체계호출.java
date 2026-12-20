@@ -5,7 +5,7 @@ public final class 체계호출 {
 
     static int ARRAY_lungime(int adresa) {
         if (!실행관리.clip(adresa, 4)) return -14;
-        int lungime_VALUE = 실행관리.수(adresa);
+        int lungime_VALUE = 실행관리.număr(adresa);
         if (lungime_VALUE < 0 || lungime_VALUE > (실행관리.utilizator_termina_un_apel - adresa - 4) / 4) return -14;
         return lungime_VALUE;
     }
@@ -31,14 +31,14 @@ public final class 체계호출 {
         if (INDEX == 47) {
             int 기술 = 파일서술자관리.기술찾기(가);
             if (기술 < 0) return -9;
-            if (파일서술자관리.종류[기술] != 2) return -22;
+            if (파일서술자관리.tipar[기술] != 2) return -22;
             return 파일보존.sincroniz();
         }
         if (INDEX == 1) {
             int lungime_VALUE = ARRAY_lungime(가);
             if (lungime_VALUE < 0) return lungime_VALUE;
             if (lungime_VALUE > 4096) return -90;
-            for (int caracter_VALUE = 0; caracter_VALUE < lungime_VALUE; caracter_VALUE++) SMS_Terminal.문자(실행관리.수(가 + 4 + caracter_VALUE * 4) & 65535);
+            for (int caracter_VALUE = 0; caracter_VALUE < lungime_VALUE; caracter_VALUE++) SMS_Terminal.문자(실행관리.număr(가 + 4 + caracter_VALUE * 4) & 65535);
             return lungime_VALUE;
         }
         if (INDEX == 2) return 실행관리.argument_COUNT;
@@ -48,7 +48,7 @@ public final class 체계호출 {
             int lungime_VALUE = ARRAY_lungime(라);
             if (lungime_VALUE < 0) return lungime_VALUE;
             if (마 < 0 || 마 > lungime_VALUE || 마 > 1024) return -90;
-            for (int Poziție = 0; Poziție < 마; Poziție++) 임시자료[Poziție] = 실행관리.수(라 + 4 + Poziție * 4) & 255;
+            for (int Poziție = 0; Poziție < 마; Poziție++) 임시자료[Poziție] = 실행관리.număr(라 + 4 + Poziție * 4) & 255;
             return rețea_Teanc.trimite(가, SECOND_operand, 다, 임시자료, 마);
         }
         if (INDEX == 12) {
@@ -72,8 +72,8 @@ public final class 체계호출 {
             if (nume_dimensiona < 0 || date_dimensiona < 0) return -14;
             if (nume_dimensiona < 1 || nume_dimensiona > 64) return -22;
             int lungime_VALUE = 0;
-            while (lungime_VALUE < nume_dimensiona && 실행관리.수(가 + 4 + lungime_VALUE * 4) != 0) {
-                Memorie_sistem_de_fișiere.Nume[lungime_VALUE] = 실행관리.수(가 + 4 + lungime_VALUE * 4);
+            while (lungime_VALUE < nume_dimensiona && 실행관리.număr(가 + 4 + lungime_VALUE * 4) != 0) {
+                Memorie_sistem_de_fișiere.Nume[lungime_VALUE] = 실행관리.număr(가 + 4 + lungime_VALUE * 4);
                 lungime_VALUE++;
             }
             if (!Memorie_sistem_de_fișiere.verifica_nume(Memorie_sistem_de_fișiere.Nume, lungime_VALUE)) return -22;
@@ -83,12 +83,12 @@ public final class 체계호출 {
                 int Mărime = Memorie_sistem_de_fișiere.dimensiona_Listă[Fișier];
                 if (Mărime > date_dimensiona) return -90;
                 int adresa = mobil_VALUE.Fișier_Memorie() + Fișier * Memorie_sistem_de_fișiere.최대크기;
-                for (int 수 = 0; 수 < Mărime; 수++) 실행관리.수쓰기(SECOND_operand + 4 + 수 * 4, mobil_VALUE.기억읽기(adresa + 수));
+                for (int număr = 0; număr < Mărime; număr++) 실행관리.수쓰기(SECOND_operand + 4 + număr * 4, mobil_VALUE.기억읽기(adresa + număr));
                 return Mărime;
             }
             if (다 < 0 || 다 > date_dimensiona) return -22;
             if (다 > Memorie_sistem_de_fișiere.최대크기) return -90;
-            for (int 수 = 0; 수 < 다; 수++) Memorie_sistem_de_fișiere.edita_VALUE[수] = 실행관리.수(SECOND_operand + 4 + 수 * 4) & 255;
+            for (int număr = 0; număr < 다; număr++) Memorie_sistem_de_fișiere.edita_VALUE[număr] = 실행관리.număr(SECOND_operand + 4 + număr * 4) & 255;
             return Memorie_sistem_de_fișiere.Store_VALUE(Memorie_sistem_de_fișiere.Nume, lungime_VALUE, Memorie_sistem_de_fișiere.edita_VALUE, 다);
         }
         return -38;

@@ -6,7 +6,7 @@ import re
 
 رمز_مقدار = re.compile(r'(?P<보존>//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|^[ \t]*#[ \t]*include[ \t]*<[^>]*>)|(?P<شناسه_مقدار>[^\W\d]\w*)', re.S | re.M)
 
-def 변환(مبداء):
+def تبدیل(مبداء):
     def تغییر_مکان_مقدار(일치):
         if 일치.lastgroup == '보존':
             return 일치[0]
@@ -25,7 +25,7 @@ def اجرا_فرمان():
             continue
         خروجی = نشانوندها.خروجی / پرونده.relative_to(نشانوندها.원본)
         خروجی.parent.mkdir(parents=True, exist_ok=True)
-        새원문 = 변환(پرونده.read_text())
+        새원문 = تبدیل(پرونده.read_text())
         if not خروجی.exists() or خروجی.read_text() != 새원문:
             خروجی.write_text(새원문)
 

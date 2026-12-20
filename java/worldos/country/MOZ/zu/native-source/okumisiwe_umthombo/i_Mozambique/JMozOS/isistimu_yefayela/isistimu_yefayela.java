@@ -10,7 +10,7 @@ import java.util.Map;
 public final class isistimu_yefayela {
     static final class 열린파일 {
         final byte[] imininingwane;
-        int 위치;
+        int Isimo;
         int 참조수 = 1;
 
         열린파일(byte[] imininingwane) {

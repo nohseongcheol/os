@@ -11,28 +11,28 @@ import java.util.*;
 /** Local-language Java entry points into the real JDK/Linux implementation. */
 public final class SystemCalls {
     private SystemCalls() { }
-    public static RandomAccessFile open(String path, String mode) throws IOException {
+    public static RandomAccessFile Аартра(String path, String mode) throws IOException {
         return new RandomAccessFile(path, mode);
     }
-    public static int read(RandomAccessFile file, byte[] data) throws IOException {
-        return file.read(data);
+    public static int read(RandomAccessFile Афаил, byte[] data) throws IOException {
+        return Афаил.read(data);
     }
-    public static void write(RandomAccessFile file, byte[] data) throws IOException {
-        file.write(data);
+    public static void write(RandomAccessFile Афаил, byte[] data) throws IOException {
+        Афаил.write(data);
     }
-    public static void seek(RandomAccessFile file, long position) throws IOException {
-        file.seek(position);
+    public static void seek(RandomAccessFile Афаил, long position) throws IOException {
+        Афаил.seek(position);
     }
-    public static void sync(RandomAccessFile file) throws IOException {
-        file.getFD().sync();
+    public static void sync(RandomAccessFile Афаил) throws IOException {
+        Афаил.getFD().sync();
     }
-    public static void close(RandomAccessFile file) throws IOException {
-        file.close();
+    public static void close(RandomAccessFile Афаил) throws IOException {
+        Афаил.close();
     }
     public static void remove(String path) throws IOException {
         Files.delete(Paths.get(path));
     }
-    public static long size(String path) throws IOException {
+    public static long Ашәагаа(String path) throws IOException {
         return Files.size(Paths.get(path));
     }
     public static Socket connect(String address, int port) throws IOException {
@@ -41,8 +41,8 @@ public final class SystemCalls {
     public static DatagramSocket datagram(int port) throws SocketException {
         return new DatagramSocket(port);
     }
-    public static Thread thread(Runnable action) {
-        Thread thread = new Thread(action);
+    public static Thread thread(Runnable Аҟаҵара) {
+        Thread thread = new Thread(Аҟаҵара);
         thread.start();
         return thread;
     }

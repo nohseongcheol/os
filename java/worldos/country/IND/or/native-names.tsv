@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_କଥା	functional-proposal
+test_언어	test_ଭାଷା	functional-proposal
 가닥	ଧାରା_ମୂଲ୍ୟ	functional-proposal
 가닥객체	ଧାରା_ଅବଜେକ୍ଟ	functional-proposal
 가닥대상	ଧାରା_ଲକ୍ଷ୍ୟସ୍ଥଳ	functional-proposal
@@ -19,7 +21,9 @@ original	localized	status
 가상주소	ବାସ୍ତବ_ଠିକଣା	functional-proposal
 가상표시장치	ବାସ୍ତବ_ଦେଖାଇବା	functional-proposal
 가상호출	ବାସ୍ତବ_କଲ୍	functional-proposal
+가운데	ମଝି	functional-proposal
 가지	ଶାଖା_ମୂଲ୍ୟ	functional-proposal
+간격	ବ୍ଯବଧାନ	functional-proposal
 감시	ମନିଟର୍_ମୂଲ୍ୟ	functional-proposal
 감시경로	ମନିଟର୍_ପଥ	functional-proposal
 값	ମୂଲ୍ୟ	functional-proposal
@@ -33,7 +37,9 @@ original	localized	status
 객체	ଅବଜେକ୍ଟ_ମୂଲ୍ୟ	functional-proposal
 객체참조	ଅବଜେକ୍ଟ_ପ୍ରସଙ୍ଗ	functional-proposal
 갱신	ସତେଜ_କରନ୍ତୁ	functional-proposal
+거리	ବାଟ	functional-proposal
 거부	ପ୍ରତ୍ୟାକ୍ଷାନ_ମୂଲ୍ୟ	functional-proposal
+거짓	ମିଥ୍ଯା	functional-proposal
 검사식	ପରୀକ୍ଷିତ_ଅଭିବ୍ୟକ୍ତି	functional-proposal
 검사자리	ପରୀକ୍ଷିତ_ସ୍ଥିତି	functional-proposal
 검사합	ଚେକସୁମ୍	functional-proposal
@@ -51,6 +57,7 @@ original	localized	status
 결과경로	ମାପ_ପଥ	functional-proposal
 결과자료	ମାପ_ଡାଟା	functional-proposal
 겹	ଓଭର୍_ଲେ_ମୂଲ୍ୟ	functional-proposal
+경계	ପ୍ରତିଷ୍ଠା	functional-proposal
 경로	ପଥ	functional-proposal
 경로검사	ପରୀକ୍ଷିତ_ପଥ	functional-proposal
 경로길이	ପଥ_ଦୈର୍ଘ୍ୟ	functional-proposal
@@ -63,12 +70,14 @@ original	localized	status
 경로이름	ପଥ_ନାମ	functional-proposal
 경로인수	ପଥ_ଯୁକ୍ତି	functional-proposal
 경로확인	ବୈଧକରଣ_ପଥ_f98b46e1	functional-proposal
+계속	ଆଗକୁ_ବଢ଼ନ୍ତୁ	functional-proposal
 계승	ଫ୍ୟାକ୍ଟୋରିଆଲ୍	functional-proposal
 계층	ସ୍ତର_ମୂଲ୍ୟ	functional-proposal
 고객	କ୍ଲାଏଣ୍ଟ_ମୂଲ୍ୟ	functional-proposal
 고르기	ମନୋନୟନ_ଆଇଟମ୍	functional-proposal
 고리	ଲୁପ୍_ମୂଲ୍ୟ	functional-proposal
 고리준비	ପ୍ରସ୍ତୁତ_ଲୁପ୍	functional-proposal
+고유	ଅନନ୍ୟ	functional-proposal
 공개목록	ରପ୍ତାନି_କରନ୍ତୁ_ସାରଣୀ	functional-proposal
 공개하기	ପ୍ରକାଶନ_ଏଣ୍ଟ୍ରି	functional-proposal
 과정	ପ୍ରୋସେସ୍_ମୂଲ୍ୟ	functional-proposal
@@ -174,6 +183,7 @@ original	localized	status
 길이주소	ଦୈର୍ଘ୍ୟ_ଠିକଣା	functional-proposal
 길이포인터	ଦୈର୍ଘ୍ୟ_ପଏଣ୍ଟର୍	functional-proposal
 깃발	ପତାକା_ମୂଲ୍ୟ	functional-proposal
+깊이	ଗଭୀରତା	functional-proposal
 꺼내기	Office_ପରବର୍ତ୍ତୀ_ପ୍ରୋଟୋକଲ୍_ମୂଲ୍ୟ	functional-proposal
 꼬리	ପୁଚ୍ଛ_ମୂଲ୍ୟ	functional-proposal
 꼬리표들	ଟ୍ୟାଗସ୍_ତାଲିକା	functional-proposal
@@ -189,7 +199,9 @@ original	localized	status
 끝점	ଶେଷ_କରନ୍ତୁ_ପଏଣ୍ଟ୍	functional-proposal
 끝주소	ଶେଷ_କରନ୍ତୁ_ଠିକଣା	functional-proposal
 끼워넣기	ସନ୍ନିବେଶ_କରନ୍ତୁ	functional-proposal
+나누기	ହରଣ_କରିବା	functional-proposal
 나눔	ହରଣ_ମାପ	functional-proposal
+나라	ମୁଲକ	functional-proposal
 내려받기	ଡାଉନ୍_ଲୋଡ଼	functional-proposal
 내보낼함수	ରପ୍ତାନି_କରନ୍ତୁ_ପଦ୍ଧତି	functional-proposal
 내부값	ସ୍ଥାନୀୟ	functional-proposal
@@ -197,8 +209,10 @@ original	localized	status
 내용길이	ବିଷୟ_ଦୈର୍ଘ୍ୟ	functional-proposal
 내용시작	ବିଷୟ_ଆରମ୍ଭ	functional-proposal
 내용자료	ପେଲୋଡ୍_ଡାଟା	functional-proposal
+너비	ପ୍ରସ୍ଥ	functional-proposal
 넘침	ଅଧିକ୍ରମଣ_ମୂଲ୍ୟ	functional-proposal
 넘침여부	ଅଧିକ୍ରମଣ	functional-proposal
+높이	ଉଚ୍ଚତା	functional-proposal
 누르기	କ୍ଲିକ୍_କରିବା_ବଟନ୍	functional-proposal
 다리	ବ୍ରିଜ୍_ମୂଲ୍ୟ	functional-proposal
 다리형	ବ୍ରିଜ୍_ଟାଇପ୍_କରିବା	functional-proposal
@@ -215,6 +229,7 @@ original	localized	status
 다음확인	ଯାଞ୍ଚ୍_କରିବା_ପରବର୍ତ୍ତୀ_ଆଇଟମ୍	functional-proposal
 단계	ଷ୍ଟେଜ୍_ମୂଲ୍ୟ	functional-proposal
 단말인가	ସୂଚନା_ପ୍ରଯୁକ୍ତିବିଦ୍ୟା_ଟର୍ମିନାଲ୍	functional-proposal
+단어	କଥା	functional-proposal
 단위	ଶିକ୍ଷା_ମୂଲ୍ୟ	functional-proposal
 단추	ବଟନ୍	functional-proposal
 닫기	ବନ୍ଦ_କରନ୍ତୁ	functional-proposal
@@ -229,6 +244,8 @@ original	localized	status
 대화가능	ସୂଚନା_ପ୍ରଯୁକ୍ତିବିଦ୍ୟା_ଆଦାନ_ପ୍ରଦାନ_ଯୋଗ୍ୟ	functional-proposal
 대화허용	ମଞ୍ଜୁର_ଆଦାନ_ପ୍ରଦାନ_ଯୋଗ୍ୟ	functional-proposal
 대화형	ଆଦାନ_ପ୍ରଦାନ_ଯୋଗ୍ୟ	functional-proposal
+더하기	ଯୁକ୍ତ_ଚିହ୍ନ	functional-proposal
+덧셈	ମିଶାଣ	functional-proposal
 도구	ଉପକରଣସମୂହ	functional-proposal
 도구글자	ଉପକରଣ_ବର୍ଣ୍ଣ	functional-proposal
 도구닫기	ଉପକରଣ_ବନ୍ଦ	functional-proposal
@@ -253,12 +270,15 @@ original	localized	status
 되돌림변경	ପୂର୍ବବତ୍_କରନ୍ତୁ_ପରିବର୍ତ୍ତନଗୁଡିକ	functional-proposal
 되돌림자료	ପୂର୍ବବତ୍_କରନ୍ତୁ_ଡାଟା	functional-proposal
 되돌림저장	ପରୀକ୍ଷିତ_ବିନ୍ଦୁ	functional-proposal
+둘	ଦୁଇ	functional-proposal
 뒤	ପଛ_ମୂଲ୍ୟ	functional-proposal
 뒤길이	ପଛ_ମୂଲ୍ୟ_ଦୈର୍ଘ୍ୟ	functional-proposal
+뒤로	ପୂର୍ବ	functional-proposal
 뒤형	ପଛ_ମୂଲ୍ୟ_ଟାଇପ୍_କରିବା	functional-proposal
 들어가기	ଏଣ୍ଟର୍_କରନ୍ତୁ	functional-proposal
 등록	ପଞ୍ଜିକରଣ_କରନ୍ତୁ_ଏଣ୍ଟ୍ରି	functional-proposal
 따옴표	କ୍ୟୁଏଟ୍	functional-proposal
+뜻	ମାନେ	functional-proposal
 라이브러리	ଲାଇବ୍ରେରୀ	functional-proposal
 라이선스검토	ଲାଇସେନ୍ସ_କରିବା_ସମୀକ୍ଷା	functional-proposal
 로그	ଲଗ୍_ମୂଲ୍ୟ	functional-proposal
@@ -342,6 +362,7 @@ original	localized	status
 묶음도구	ଅଭିଲେଖାଗାର_ଉପକରଣ	functional-proposal
 묶음수	ଗୋଷ୍ଠୀ_ଅକାର	functional-proposal
 문맥	ପ୍ରସଙ୍ଗ_ମୂଲ୍ୟ	functional-proposal
+문서	ଦଲିଲଗୁଡ଼ିକ	functional-proposal
 문서관리	ଡକ୍ୟୁମେଣ୍ଟ_ପରିଚାଳକ	functional-proposal
 문자값	ବର୍ଣ୍ଣ_କୋଡ଼୍	functional-proposal
 문자단말	ପାଠ_ଟର୍ମିନାଲ୍	functional-proposal
@@ -360,6 +381,7 @@ original	localized	status
 문자자료	ବର୍ଣ୍ଣ_ବଫର୍	functional-proposal
 문자화면	ବର୍ଣ୍ଣ_ଦେଖାଇବା	functional-proposal
 문장	ବିବୃତି_ମୂଲ୍ୟ	functional-proposal
+밀리초	ମିଲିସେକେଣ୍ଡ	functional-proposal
 밀어올리기	ସ୍କ୍ରୋଲ୍_କରିବା	functional-proposal
 바꾸기	ପ୍ରତିସ୍ଥାପନ_ମୂଲ୍ୟ	functional-proposal
 바로가기	ସର୍ଟକଟ୍_ମୂଲ୍ୟ	functional-proposal
@@ -377,6 +399,7 @@ original	localized	status
 받음	ସ୍ୱୀକାର_କରିବା_ସଂଯୋଗ	functional-proposal
 방송	ବ୍ରଡକାଷ୍ଟ_ମୂଲ୍ୟ	functional-proposal
 방식	ପଦ୍ଧତି_ମୋଡ୍	functional-proposal
+방향	ଦିଗ	functional-proposal
 배열	ଆରେ_ମୂଲ୍ୟ	functional-proposal
 배열길이	ଆରେ_ଦୈର୍ଘ୍ୟ	functional-proposal
 배열만들기	ବଣ୍ଟନ_ଆରେ	functional-proposal
@@ -403,6 +426,7 @@ original	localized	status
 변경	ପରିବର୍ତ୍ତନ_ମୂଲ୍ୟ	functional-proposal
 변경들	ପରିବର୍ତ୍ତନଗୁଡିକ_ତାଲିକା	functional-proposal
 변위	ଅଫ୍_ସେଟ୍_ମୂଲ୍ୟ	functional-proposal
+변환	ରୂପାନ୍ତରିତ_କରନ୍ତୁ	functional-proposal
 별명	ଛଦ୍ମନାମ_ମୂଲ୍ୟ	functional-proposal
 보고	ରିପୋର୍ଟ_ମୂଲ୍ୟ	functional-proposal
 보기	ଭିୟୁ_ମୂଲ୍ୟ	functional-proposal
@@ -479,6 +503,7 @@ original	localized	status
 빌드	ବିଲ୍ଡ୍_ସିଷ୍ଟମ	functional-proposal
 빌드경로	ବିଲ୍ଡ୍_ପଥ	functional-proposal
 빌드하기	ବିଲ୍ଡ୍	functional-proposal
+빼기	ଫେଡାଣ_ଚିହ୍ନ	functional-proposal
 뿌리	ରୁଟ୍_ମୂଲ୍ୟ	functional-proposal
 뿌리주소	ରୁଟ୍_ଠିକଣା	functional-proposal
 사건	ଘଟଣା	functional-proposal
@@ -546,6 +571,9 @@ original	localized	status
 상태예외	ସ୍ଥିତି_ବ୍ୟତିକ୍ରମ	functional-proposal
 상태포트	ସ୍ଥିତି_ପୋର୍ଟ	functional-proposal
 상호통신망등록	ପଞ୍ଜିକରଣ_କରନ୍ତୁ_ଇଣ୍ଟର୍ନେଟ୍_ପ୍ରୋଟୋକଲ୍	functional-proposal
+새라이브러리	ନୂଆ_ଲାଇବ୍ରେରୀ	functional-proposal
+새이름	ନୂତନ_ନାମ	functional-proposal
+색	ରଙ୍ଗ	functional-proposal
 색인	ଦୃଷ୍ଟିପାତ_ଅନୁକ୍ରମଣିକା	functional-proposal
 생성	ସୃଷ୍ଟି_କରିବା	functional-proposal
 서버	ସର୍ଭର୍_ମୂଲ୍ୟ	functional-proposal
@@ -555,6 +583,7 @@ original	localized	status
 선택	ଚୟନ_ମୂଲ୍ୟ	functional-proposal
 선택기	ଚୟନକାରୀ_a916db4e	functional-proposal
 선택사항	ବିକଳ୍ପ_ସମୂହ	functional-proposal
+설명	ବିବରଣୀ	functional-proposal
 설정	ବିନ୍ଯାସ	functional-proposal
 설정값	ସେଟିଂସ୍_ମୂଲ୍ୟ	functional-proposal
 설정경로	ସେଟିଂସ୍_ପଥ	functional-proposal
@@ -565,9 +594,11 @@ original	localized	status
 설정확인	ଯାଞ୍ଚ୍_କରିବା_ସେଟିଂସ୍	functional-proposal
 설치	ସଂସ୍ଥାପନ_ମୂଲ୍ୟ	functional-proposal
 설치경로	ସଂସ୍ଥାପନୀକରଣ_ପଥ	functional-proposal
+성공	ଜୟ	functional-proposal
 세로	ଅନୁଲମ୍ବ_ସ୍ଥିତି	functional-proposal
 세로이동	ଅନୁଲମ୍ବ	functional-proposal
 셈통	ଗଣନାକାରୀ_ମୂଲ୍ୟ	functional-proposal
+셋째	ତୃତୀୟାଂଶ	functional-proposal
 셸	ଖୋଳ	functional-proposal
 셸대기중	ଖୋଳ_ୱଇଟିଙ୍ଗ୍	functional-proposal
 셸도구	ଖୋଳ_ଉପକରଣସମୂହ	functional-proposal
@@ -581,6 +612,7 @@ original	localized	status
 소유	ମାଲିକ_ମୂଲ୍ୟ	functional-proposal
 소유자	ମାଲିକ_ଅବଜେକ୍ଟ	functional-proposal
 소유종	ମାଲିକ	functional-proposal
+속도	ଚାଲି	functional-proposal
 속성	ଗୁଣ_ମୂଲ୍ୟ	functional-proposal
 속성값	ଗୁଣ_ଡାଟା	functional-proposal
 속성이름	ଗୁଣ_ନାମ	functional-proposal
@@ -592,7 +624,9 @@ original	localized	status
 수동배치	ମାନ୍ୟୁଆଲ_ଲେଆଉଟ୍	functional-proposal
 수동연결	ମାନ୍ୟୁଆଲ_ସଂଯୋଗ	functional-proposal
 수동연결준비	ପ୍ରସ୍ତୁତ_ମାନ୍ୟୁଆଲ_ସଂଯୋଗ	functional-proposal
+수량	ମାନ	functional-proposal
 수문자	ଅଙ୍କ_ବର୍ଣ୍ଣ	functional-proposal
+수정	ପରିବର୍ତ୍ତନ_କର	functional-proposal
 순서	କ୍ରମ_ମୂଲ୍ୟ	functional-proposal
 순서들	କ୍ରମ_ତାଲିକା	functional-proposal
 순환	ଚକ୍ରାକାର_ମୂଲ୍ୟ	functional-proposal
@@ -658,6 +692,7 @@ original	localized	status
 쓰기위치	ଲିଖନ_ସ୍ଥିତି	functional-proposal
 씨앗	ସିଡ୍_ମୂଲ୍ୟ	functional-proposal
 씨앗상태	ସିଡ୍_ସ୍ଥିତି	functional-proposal
+아래	ତଳ	functional-proposal
 아이피	IP_ଠିକଣା	functional-proposal
 안내	ମତେପଢନ୍ତୁ_eb81d7d9	functional-proposal
 안내문	ତୁରନ୍ତ	functional-proposal
@@ -709,9 +744,11 @@ original	localized	status
 예외종	ବ୍ୟତିକ୍ରମ_ଶ୍ରେଣୀ	functional-proposal
 예외참조	ବ୍ୟତିକ୍ରମ_ପ୍ରସଙ୍ଗ	functional-proposal
 예외처리	ହାଣ୍ଡେଲ୍_ବ୍ୟତିକ୍ରମ	functional-proposal
+예제	ଉଦାହରଣଗୁଡ଼ିକ	functional-proposal
 오류	ତ୍ରୁଟି	functional-proposal
 오류값	ତୃଟି_କୋଡ୍	functional-proposal
 오류참조	ତ୍ରୁଟି_ପ୍ରସଙ୍ଗ	functional-proposal
+오른쪽	ଡାହାଣ	functional-proposal
 오프라인	ସୂଚନା_ପ୍ରଯୁକ୍ତିବିଦ୍ୟା_ଅଫଲାଇନ୍	functional-proposal
 올리기	ଅପଲୋଡ୍_ଫାଇଲ୍_ଗୁଡିକ	functional-proposal
 올릴이름	ଅପଲୋଡ୍_ନାମ	functional-proposal
@@ -719,6 +756,7 @@ original	localized	status
 옮기기	ସୀକ୍_ସ୍ଥିତି	functional-proposal
 완충공간	ବଫର୍_ଷ୍ଟୋରେଜ୍	functional-proposal
 완충크기	ବଫର୍_ଅକାର	functional-proposal
+왼쪽	ବାମ	functional-proposal
 요소	ଉପାଦାନ_ମୂଲ୍ୟ	functional-proposal
 요약	ସାରାଂଶ_ମୂଲ୍ୟ	functional-proposal
 우편자료	ମେଲ୍_ବକ୍ସ_ଡାଟା	functional-proposal
@@ -753,6 +791,7 @@ original	localized	status
 원소형식	ଉପାଦାନ	functional-proposal
 원천	ଲିଗାସୀ_ଉତ୍ସ	functional-proposal
 원천파일	ଲିଗାସୀ_ଉତ୍ସ_ଫାଇଲ୍_ଗୁଡିକ	functional-proposal
+위	ଉପର	functional-proposal
 위치	ଅବସ୍ଥାନ	functional-proposal
 위치값	ସ୍ଥିତି_ମୂଲ୍ୟ	functional-proposal
 위치옮기기	ଘୁଞ୍ଚାଇବା_ସ୍ଥିତି	functional-proposal
@@ -766,6 +805,7 @@ original	localized	status
 유형	ଟାଇପ୍_କରିବା_ବର୍ଗ	functional-proposal
 유효무리식별자	କାର୍ଯ୍ୟକାରୀ_ଗୋଷ୍ଠୀ_ପରିଚାୟକ	functional-proposal
 유효사용자식별자	କାର୍ଯ୍ୟକାରୀ_ଉପଭୋକ୍ତା_ପରିଚାୟକ	functional-proposal
+음수	ଋଣାତ୍ମକ	functional-proposal
 응답	ପ୍ରତ୍ୟୁତ୍ତର_କରନ୍ତୁ	functional-proposal
 응답크기	ପ୍ରତ୍ୟୁତ୍ତର_କରନ୍ତୁ_ଅକାର	functional-proposal
 이더넷등록	ପଞ୍ଜିକରଣ_କରନ୍ତୁ_ଇଥରନେଟ୍	functional-proposal
@@ -791,6 +831,9 @@ original	localized	status
 이름형식	ନାମ_ଫର୍ମାଟ୍	functional-proposal
 이미지	ବିଲ୍ଡ୍_ଚିତ୍ର	functional-proposal
 이용허락파일	ଲାଇସେନ୍ସ_କରିବା	functional-proposal
+이유	କାରଣ	functional-proposal
+이후	ପରେ	functional-proposal
+인수	ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ	functional-proposal
 인수기억	ଯୁକ୍ତି_ମୋମରୀ	functional-proposal
 인수목록	ଯୁକ୍ତି_ତାଲିକା	functional-proposal
 인수바이트	ଯୁକ୍ତି_ବାଇଟ୍	functional-proposal
@@ -813,6 +856,8 @@ original	localized	status
 읽기쓰기	ପଢିବା_ଲେଖିବା_ପତାକା	functional-proposal
 읽기작업	ପାଠକ	functional-proposal
 읽기전용	ରିଡ଼୍_ଓନ୍ଲି_ମୂଲ୍ୟ	functional-proposal
+입력	ଇନପୁଟ	functional-proposal
+입력줄	ନିବେଶ_ରେଖା	functional-proposal
 입력칸	ପାଠ୍ୟ_କ୍ଷେତ୍ର	functional-proposal
 입출력	ଇନପୁଟ୍_ଆଉଟପୁଟ୍	functional-proposal
 입출력예외	ଇନପୁଟ୍_ଆଉଟପୁଟ୍_ବ୍ୟତିକ୍ରମ	functional-proposal
@@ -837,6 +882,7 @@ original	localized	status
 자리	ସ୍ଥିତି_ଅନୁକ୍ରମଣିକା	functional-proposal
 자리값	ଅନୁକ୍ରମଣିକା_ମୂଲ୍ୟ	functional-proposal
 자릿값	ଅଙ୍କ	functional-proposal
+자바	ଜାଭା	functional-proposal
 자식	ଶିଶୁ_ମୂଲ୍ୟ	functional-proposal
 자식공간	ଶିଶୁ_ସ୍ଥାନ	functional-proposal
 자식식별자	ଶିଶୁ_ପରିଚାୟକ	functional-proposal
@@ -932,6 +978,7 @@ original	localized	status
 종가닥	ଶ୍ରେଣୀ_ଧାରା	functional-proposal
 종료	ପ୍ରସ୍ଥାନ_ଅନୁପ୍ରୟୋଗ	functional-proposal
 종료정책	ପଲିସି	functional-proposal
+종류	ଲେଖ	functional-proposal
 종상태	ଶ୍ରେଣୀ_ବ୍ୟାଖ୍ୟା_ସ୍ଥିତି	functional-proposal
 종이름	ଶ୍ରେଣୀ_ବ୍ୟାଖ୍ୟା_ନାମ	functional-proposal
 종적재	ଲୋଡ୍_ଶ୍ରେଣୀ_ବ୍ୟାଖ୍ୟା	functional-proposal
@@ -979,6 +1026,7 @@ original	localized	status
 줄쓰기	ଲିଖନ_ରେଖା	functional-proposal
 줄편집	ରେଖା_ସଂପାଦକ	functional-proposal
 중지	ଅଟକାନ୍ତୁ	functional-proposal
+지금	ବର୍ତମାନ	functional-proposal
 지난기록	ଇତିହାସ	functional-proposal
 지역	ସ୍ଥାନୀୟ_ପରିସର	functional-proposal
 지역값	ସ୍ଥାନୀୟ_ମୂଲ୍ୟ	functional-proposal
@@ -1007,6 +1055,7 @@ original	localized	status
 쪽찾기	ଖୋଜିବା_ପେଜ୍	functional-proposal
 쪽크기	ପୃଷ୍ଠା_ଆକାର	functional-proposal
 쪽표	ପେଜ୍_ସାରଣୀ	functional-proposal
+참	ସତ୍ଯ	functional-proposal
 참조	ପ୍ରସଙ୍ଗ	functional-proposal
 참조이름	ପ୍ରସଙ୍ଗ_ନାମ	functional-proposal
 참조파일	ପ୍ରସଙ୍ଗ_ଫାଇଲ୍	functional-proposal
@@ -1032,10 +1081,13 @@ original	localized	status
 체계도구	ସିଷ୍ଟମ_ଉପକରଣ	functional-proposal
 체계이름	ସିଷ୍ଟମ_ନାମ	functional-proposal
 체계조회	ଜିଜ୍ଞାସା_ସିଷ୍ଟମ	functional-proposal
+초	ସେକେଣ୍ଡ୍	functional-proposal
 초기화	ପ୍ରାରମ୍ଭିକରଣ	functional-proposal
 초점	ଫୋକସ୍	functional-proposal
 초점요소	କେନ୍ଦ୍ରିକ_f7e69dab	functional-proposal
 최근	ବର୍ତ୍ତମାନ_ମୂଲ୍ୟ	functional-proposal
+최대	ସର୍ବାଧିକ	functional-proposal
+최소	ସର୍ବନିମ୍ନ	functional-proposal
 추적기록	ଚିହ୍ନଟ_ଲଗ୍	functional-proposal
 출력	ନିର୍ଗମ	functional-proposal
 출력파일	ଆଉଟ୍_ପୁଟ୍_ଫାଇଲ୍	functional-proposal
@@ -1101,6 +1153,7 @@ original	localized	status
 통과	ପାସ୍_କରନ୍ତୁ_ମୂଲ୍ୟ	functional-proposal
 통로	ଚ୍ୟାନେଲ୍_ଏଣ୍ଟ୍ରି	functional-proposal
 통로번호	ଚ୍ୟାନେଲ୍	functional-proposal
+통신	ୟୋଗାୟୋଗ	functional-proposal
 통신기억	ନେଟ୍_ୱାର୍କ୍_ମୋମରୀ	functional-proposal
 통신다리	ନେଟ୍_ୱାର୍କ୍_ବ୍ରିଜ୍	functional-proposal
 통신다리항목	ନେଟ୍_ୱାର୍କ୍_ବ୍ରିଜ୍_ଏଣ୍ଟ୍ରି	functional-proposal
@@ -1127,6 +1180,7 @@ original	localized	status
 통신제어블록	ପ୍ରେରଣ_ନିୟନ୍ତ୍ରଣ_ଅବରୋଧ_କରିବା	functional-proposal
 통신주소묶기	ବନ୍ଧନ_ଠିକଣା	functional-proposal
 통신창구	ନେଟ୍_ୱାର୍କ୍_ପୋର୍ଟ	functional-proposal
+특수	ବିଶେଷ	functional-proposal
 특수문자	ସ୍ଵତନ୍ତ୍ର_ବର୍ଣ୍ଣ	functional-proposal
 틀	ଫ୍ରେମ୍_ଅନୁକ୍ରମଣିକା	functional-proposal
 틀명령	ଫ୍ରେମ୍_ପରାମର୍ଶ	functional-proposal
@@ -1135,6 +1189,7 @@ original	localized	status
 틀처리	ପ୍ରୋସେସ୍_ଫ୍ରେମ୍	functional-proposal
 틀초기화	ପ୍ରାରମ୍ଭିକରଣ_ଫ୍ରେମ୍	functional-proposal
 틀함수	ଫ୍ରେମ୍_ପଦ୍ଧତି	functional-proposal
+파이썬	ପାଇଥନ୍	functional-proposal
 파일	ଫାଇଲ	functional-proposal
 파일객체열기	ଖୋଲିବା_ଫାଇଲ୍_ଅବଜେକ୍ଟ	functional-proposal
 파일기술자	ଫାଇଲ୍_ହାଣ୍ଡେଲ୍	functional-proposal
@@ -1180,6 +1235,7 @@ original	localized	status
 파일호출	ଫାଇଲ୍_କଲ୍ସ	functional-proposal
 파일흐름호출	ଫାଇଲ୍_ଷ୍ଟ୍ରିମ୍_କଲ୍	functional-proposal
 판	ସଂସ୍କରଣ_ମୂଲ୍ୟ	functional-proposal
+판번호	ସଂସ୍କରଣ	functional-proposal
 판이름	ସଂସ୍କରଣ_ନାମ	functional-proposal
 패턴	ପାଟର୍ନ_ମୂଲ୍ୟ	functional-proposal
 편집	ସଂପାଦନା_ମୂଲ୍ୟ	functional-proposal
@@ -1225,11 +1281,14 @@ original	localized	status
 프로그램머리크기	ଅନୁପ୍ରୟୋଗ_ଶୀର୍ଷକ_ଅକାର	functional-proposal
 프로그램머리항목크기	ଅନୁପ୍ରୟୋଗ_ଶୀର୍ଷକ_ଏଣ୍ଟ୍ରି_ଅକାର	functional-proposal
 프로그램실행	ରନ୍_ଅନୁପ୍ରୟୋଗ	functional-proposal
+플래그	ପତାକାଗୁଡିକ	functional-proposal
 필드	ଫିଲ୍ଡ_ମୂଲ୍ୟ	functional-proposal
 필드상수	ଫିଲ୍ଡ_ସ୍ଥିରାଙ୍କ	functional-proposal
 필드이름	ଫିଲ୍ଡ_ନାମ	functional-proposal
+하나	ଏକ	functional-proposal
 하드웨어	ହାର୍ଡୱେର୍_ମୂଲ୍ୟ	functional-proposal
 한국	ଭାରତ	functional-proposal
+한쌍	ଜୋଡା	functional-proposal
 할당	ବଣ୍ଟନ_ଷ୍ଟୋରେଜ୍	functional-proposal
 할일	ଟାସ୍କ_କ୍ରିୟା	functional-proposal
 함수	Excel_ଟେବଲ୍_ମୂଲ୍ୟ	functional-proposal
@@ -1250,6 +1309,7 @@ original	localized	status
 함수찾기	ଖୋଜିବା_ପଦ୍ଧତି	functional-proposal
 함수형	ପଦ୍ଧତି_ଟାଇପ୍_କରିବା	functional-proposal
 함수호출	କଲ୍_ପଦ୍ଧତି	functional-proposal
+합	ସମଷ୍ଟି	functional-proposal
 항목	ଏଣ୍ଟ୍ରି_ମୂଲ୍ୟ	functional-proposal
 항목시작	ଏଣ୍ଟ୍ରି_ଆରମ୍ଭ	functional-proposal
 항목자리	ଏଣ୍ଟ୍ରି_ସ୍ଥିତି	functional-proposal
@@ -1281,6 +1341,7 @@ original	localized	status
 호스트주소	ଆୟୋଜକ_ଠିକଣା	functional-proposal
 호스트하드웨어	ଆୟୋଜକ_ହାର୍ଡୱେର୍	functional-proposal
 호출틀	ଫ୍ରେମ୍	functional-proposal
+화면	ପରଦା	functional-proposal
 화면갈무리	ସ୍କ୍ରିନ୍_କ୍ଲିପିଂ	functional-proposal
 화면마당	ଡେସ୍କଟପ୍	functional-proposal
 화면요소	ୱିଜାର୍ଡ୍	functional-proposal
@@ -1296,6 +1357,7 @@ original	localized	status
 확인합	ଯାଞ୍ଚ_କରିବା_ଚେକସୁମ୍	functional-proposal
 확장	ଏକ୍ସଟେନସନ୍_ମୂଲ୍ୟ	functional-proposal
 확장오류	ଏକ୍ସଟେନସନ୍_ତ୍ରୁଟି	functional-proposal
+환경	ପରିବେଶ	functional-proposal
 활동시각	କାର୍ଯ୍ୟକଳାପ	functional-proposal
 활성	ସକ୍ରିୟ	functional-proposal
 활성인가	ସୂଚନା_ପ୍ରଯୁକ୍ତିବିଦ୍ୟା_ସକ୍ରିୟ	functional-proposal

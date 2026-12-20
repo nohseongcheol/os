@@ -4,7 +4,7 @@
 
 자체 ARM64 판의 `ipconfig`/`ip`, `ping`, `ps`/`top`, `free`/`df`, `poweroff`와 Malti 명령은 [네트워크·sistema_operattiva_VALUE kmand AQRANI_eb81d7d9](platforms/rpi4-native/네트워크와체계명령.md)를 참고한다. 새 커널을 부팅한 Lura_VALUE `help system`으로 볼 수 있다.
 
-Raspberry Pi 4 **자체 Java ARM64 kernel_VALUE**은 [자체 Pi4 AQRANI_eb81d7d9](platforms/rpi4-native/AQRANI_eb81d7d9.md)에 있다. Linux 없이 부팅하며 GUI Terminal·vi, 자체 JVM의 Swing 일부 API, TCP/UDP·FTP, 게스트 TinyCC·MicroPython, C/C++의 posix-kor 호출을 제공한다. [Malti Java 통신·예외 API](platforms/rpi4-native/한국어자바/AQRANI_eb81d7d9.md)와 [Malti sors_siġra 명명](platforms/rpi4-native/명명/AQRANI_eb81d7d9.md)을 지원한다. [자체 SSH·VNC 및 GENET 드라이버](platforms/rpi4-native/외부접속안내.md)를 포함하며, 네트워크는 QEMU의 UART SLIP 경로로 검증했다. attwali_data Pi 4 GENET 동작은 미검증이고, USB 입력·영속 저장과 전체 OpenJDK·Swing은 아직 Appoġġ_VALUE klipp 밖이다.
+Raspberry Pi 4 **자체 Java ARM64 kernel_VALUE**은 [자체 Pi4 AQRANI_eb81d7d9](platforms/rpi4-native/AQRANI_eb81d7d9.md)에 있다. Linux 없이 부팅하며 GUI Terminal·vi, 자체 JVM의 Swing 일부 API, TCP/UDP·FTP, 게스트 TinyCC·MicroPython, C/C++의 posix-kor 호출을 제공한다. [Malti Java komunikazzjoni·예외 API](platforms/rpi4-native/한국어자바/AQRANI_eb81d7d9.md)와 [Malti sors_siġra 명명](platforms/rpi4-native/명명/AQRANI_eb81d7d9.md)을 지원한다. [자체 SSH·VNC 및 GENET 드라이버](platforms/rpi4-native/외부접속안내.md)를 포함하며, 네트워크는 QEMU의 UART SLIP 경로로 검증했다. attwali_data Pi 4 GENET 동작은 미검증이고, USB 입력·영속 저장과 전체 OpenJDK·Swing은 아직 Appoġġ_VALUE klipp 밖이다.
 
 Raspberry Pi 4용 Linux·OpenJDK 실행판과 utent 환경 mexxi_VALUE 기능은 [라즈베리파이 실행판](platforms/rpi4/README.md)에 있다. attwali_data ARM64 JDK/JRE와 시스템·utent bena_IMAGE bena_sistema 경로를 제공한다. 기존 자체 x86 커널과는 별도 eżegwixxa_kmand 기반이다. 일반 Java `.class`/JAR의 eżegwixxa_kmand fajl 생성은 [OpenJDK eżegwixxa_kmand fajl](compiler/OpenJDK-실행파일.md), Malti API는 [Malti Java librerija](한국어자바/AQRANI_eb81d7d9.md)를 참고한다.
 
@@ -20,7 +20,7 @@ Raspberry Pi 4용 Linux·OpenJDK 실행판과 utent 환경 mexxi_VALUE 기능은
 - 과정별 fajl 서술자, open/read/seek/dup/close
 - ELF32 식별 및 taqsima_VALUE_366e0bfa 검사
 - 키보드·마우스 입력 avveniment 대기열
-- 직렬 단말과 네이티브 하드웨어 경계
+- 직렬 단말과 네이티브 ħardwer 경계
 - 관리 kernel_VALUE 전체 자동 시험
 
 세부 대응 범위와 아직 필요한 네이티브 연결은 [기능 대응표](문서/기능대응.md)에 기록한다.
@@ -31,7 +31,7 @@ Raspberry Pi 4용 Linux·OpenJDK 실행판과 utent 환경 mexxi_VALUE 기능은
 
 ```sh
 cd /home/user/jkoros
-make                 # 네이티브 계산 예제 + Java kernel_VALUE ELF
+make                 # 네이티브 계산 eżempju + Java kernel_VALUE ELF
 make iso             # os/build/kernel.iso
 make run             # QEMU 직렬 단말; help 입력 (종료는 Ctrl+A, X)
 make run-gui         # ISO를 QEMU 화면/PS2 키보드로 eżegwixxa_kmand

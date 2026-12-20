@@ -10,9 +10,9 @@ import subprocess
 import time
 import zipfile
 from мост_3de4fe3a import мост_3de4fe3a
-from 실행 import задача_корень, команда
+from ВыполнитьСистемнуюКоманду import задача_корень, команда
 from вывод_на_экран_средство import вывод_на_экран_средство
-from 실행파일시험 import 리눅스예제
+from проверитьИсполняемыйФайлELF import примерLinux
 
 
 def запустить():
@@ -20,21 +20,21 @@ def запустить():
     проверка_Отчет = {'passed': False, 'linux_loaded': False, 'checks': [],
               'kernel_sha256': hashlib.sha256((задача_корень / 'build/kernel8.img').read_bytes()).hexdigest()}
     расшифровка = bytearray()
-    자바원문 = KR_данные / 'тест_пакет.java'
-    자바원문.write_text('public class тест_пакет { public static void main(String[] аргументы) throws Exception { русский.свой.текстовыйВывод.запись_линия("JAR 실행: " + аргументы[0]); русский.свой.файл.Запись("jar.txt", "свой ядро_ЗНАЧЕН файл"); русский.свой.текстовыйВывод.запись_линия(русский.свой.файл.Чтение("jar.txt")); } }', encoding='utf-8')
-    subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(задача_корень/'build/java-library/classes'), '-d', str(KR_данные), str(자바원문)])
+    исходныйКодJava = KR_данные / 'тест_пакет.java'
+    исходныйКодJava.write_text('public class тест_пакет { public static void main(String[] аргументы) throws Exception { русский.свой.текстовыйВывод.запись_линия("JAR ВыполнитьСистемнуюКоманду: " + аргументы[0]); русский.свой.файл.Запись("jar.txt", "свой ядро_ЗНАЧЕН файл"); русский.свой.текстовыйВывод.запись_линия(русский.свой.файл.Чтение("jar.txt")); } }', encoding='utf-8')
+    subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(задача_корень/'build/java-library/classes'), '-d', str(KR_данные), str(исходныйКодJava)])
     Архив = io.BytesIO()
-    with zipfile.ZipFile(Архив, 'w', zipfile.ZIP_DEFLATED) as 자바꾸러미:
-        자바꾸러미.writestr('META-INF/MANIFEST.MF', 'Manifest-Version: 1.0\r\nMain-Class: тест_пакет\r\n\r\n')
-        자바꾸러미.write(str(KR_данные/'тест_пакет.class'), 'тест_пакет.class')
-    with socket.socket() as 임시자원:
-        임시자원.bind(('127.0.0.1', 0)); номер_порта = 임시자원.getsockname()[1]
-    with socket.socket() as 임시자원:
-        임시자원.bind(('127.0.0.1', 0)); сервер_поток_порт = 임시자원.getsockname()[1]
-    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as 임시자원:
-        임시자원.bind(('127.0.0.1', 0)); сервер_датаграмма_порт = 임시자원.getsockname()[1]
+    with zipfile.ZipFile(Архив, 'w', zipfile.ZIP_DEFLATED) as пакетJava:
+        пакетJava.writestr('META-INF/MANIFEST.MF', 'Manifest-Version: 1.0\r\nMain-Class: тест_пакет\r\n\r\n')
+        пакетJava.write(str(KR_данные/'тест_пакет.class'), 'тест_пакет.class')
+    with socket.socket() as временный:
+        временный.bind(('127.0.0.1', 0)); номер_порта = временный.getsockname()[1]
+    with socket.socket() as временный:
+        временный.bind(('127.0.0.1', 0)); сервер_поток_порт = временный.getsockname()[1]
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as временный:
+        временный.bind(('127.0.0.1', 0)); сервер_датаграмма_порт = временный.getsockname()[1]
     with мост_3de4fe3a(номер_порта, ['tcp:{}:9300'.format(сервер_поток_порт), 'udp:{}:9301'.format(сервер_датаграмма_порт)], Сбор=True) as мост:
-        Процесс = subprocess.Popen(команда() + ['-display', 'none', '-monitor', 'none', '-serial', 'stdio'] + мост.전달인수(),
+        Процесс = subprocess.Popen(команда() + ['-display', 'none', '-monitor', 'none', '-serial', 'stdio'] + мост.пересланныйАргумент(),
                                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
         селектор = selectors.DefaultSelector(); селектор.register(Процесс.stdout, selectors.EVENT_READ)
         def получить_письмо(метка=b'jkoros-native> ', выполнение_ТАЙМАУТ=60):
@@ -42,8 +42,8 @@ def запустить():
             while метка not in данные:
                 if time.monotonic() > элемент_СМЕЩ or Процесс.poll() is not None:
                     raise AssertionError('UART timeout/exit: ' + данные.decode('utf-8', 'replace'))
-                for 누름값, _ in селектор.select(.1):
-                    блок_ЗНАЧЕН_652d4b53 = 누름값.fileobj.read(4096)
+                for значениеНажатойКлавиши, _ in селектор.select(.1):
+                    блок_ЗНАЧЕН_652d4b53 = значениеНажатойКлавиши.fileobj.read(4096)
                     if блок_ЗНАЧЕН_652d4b53: данные.extend(блок_ЗНАЧЕН_652d4b53); расшифровка.extend(блок_ЗНАЧЕН_652d4b53)
                 if b'PANIC:' in данные or b'FAIL ' in данные: raise AssertionError(данные)
             return данные.decode('utf-8', 'replace').replace('\r\n', '\n')
@@ -63,7 +63,7 @@ def запустить():
             assert dict(передача_файла_контакт.mlsd())['한글.txt']['size'] == str(len('안녕하세요 😀\n'.encode()))
             проверка_Отчет['checks'].append('UTF-8 filename and content visible in guest shell')
             try: передача_файла_контакт.storbinary('STOR binary.dat', io.BytesIO(b'x' * 16385))
-            except ftplib.error_perm as 보조항목: assert str(보조항목).startswith('552'), str(보조항목)
+            except ftplib.error_perm as вспомогательнаяЗапись: assert str(вспомогательнаяЗапись).startswith('552'), str(вспомогательнаяЗапись)
             else: raise AssertionError('oversized upload accepted')
             результат = bytearray(); передача_файла_контакт.retrbinary('RETR binary.dat', результат.extend); assert результат == полезные_данные_данные
             проверка_Отчет['checks'].append('oversized replacement rejected; previous file preserved')
@@ -80,31 +80,31 @@ def запустить():
             проверка_Отчет['checks'].append('interleaved SIZE cannot change the active STOR destination')
             передача_файла_контакт.storbinary('STOR приветствие_ae353e94.jar', io.BytesIO(Архив.getvalue()))
             текст = оболочка('java -jar приветствие_ae353e94.jar 누리')
-            assert 'JAR 실행: 누리' in текст and 'свой ядро_ЗНАЧЕН файл' in текст and 'exit 0' in текст, текст
+            assert 'JAR ВыполнитьСистемнуюКоманду: 누리' in текст and 'свой ядро_ЗНАЧЕН файл' in текст and 'exit 0' in текст, текст
             текст = оболочка('./приветствие_ae353e94.jar 세상')
-            assert 'JAR 실행: 세상' in текст and 'exit 0' in текст, текст
+            assert 'JAR ВыполнитьСистемнуюКоманду: 세상' in текст and 'exit 0' in текст, текст
             проверка_Отчет['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <файл_ABI.h>\nstruct данные { int 수; double 비율; };\nint SUM_ЗНАЧЕН(int n) { return n ? n + SUM_ЗНАЧЕН(n-1) : 0; }\nint main(void) { struct данные ЗНАЧЕН = {SUM_ЗНАЧЕН(10), 1.25}; if (ЗНАЧЕН.수 != 55 || ЗНАЧЕН.비율 * 2 != 2.5) return 3; const char приветствие_ae353e94[] = "CC NATIVE PASS\\n"; int 문서 = открыть_файл("cc.txt", для_чтения_и_записи | 없으면만들기 | усечь_Оглавление, 0600); if (문서 < 0) return 1; запись_файл_данные(문서, приветствие_ae353e94, sizeof(приветствие_ae353e94)-1); Close_файл(문서); запись_файл_данные(1, приветствие_ae353e94, sizeof(приветствие_ae353e94)-1); return 0; }\n'
-            передача_файла_контакт.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
-            текст = оболочка('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in текст and 'exit 0' in текст, текст
-            текст = оболочка('run 한글.elf'); assert 'CC NATIVE PASS' in текст and 'exit 0' in текст, текст
+            исходныеДанные = '#include <файл_ABI.h>\nstruct данные { int числоЗаписи; double 비율; };\nint SUM_ЗНАЧЕН(int n) { return n ? n + SUM_ЗНАЧЕН(n-1) : 0; }\nint main(void) { struct данные ЗНАЧЕН = {SUM_ЗНАЧЕН(10), 1.25}; if (ЗНАЧЕН.числоЗаписи != 55 || ЗНАЧЕН.비율 * 2 != 2.5) return 3; const char приветствие_ae353e94[] = "CC NATIVE PASS\\n"; int Документация = открыть_файл("cc.txt", для_чтения_и_записи | СоздатьПриОтсутствии | усечь_Оглавление, 0600); if (Документация < 0) return 1; запись_файл_данные(Документация, приветствие_ae353e94, sizeof(приветствие_ae353e94)-1); Close_файл(Документация); запись_файл_данные(1, приветствие_ae353e94, sizeof(приветствие_ae353e94)-1); return 0; }\n'
+            передача_файла_контакт.storbinary('STOR текстНаХангыле.c', io.BytesIO(исходныеДанные.encode()))
+            текст = оболочка('cc текстНаХангыле.c -o текстНаХангыле.elf'); assert 'Compiled native ARM64 ELF:' in текст and 'exit 0' in текст, текст
+            текст = оболочка('run текстНаХангыле.elf'); assert 'CC NATIVE PASS' in текст and 'exit 0' in текст, текст
             assert 'CC NATIVE PASS' in оболочка('cat cc.txt')
-            исполняемый_файл = bytearray(); передача_файла_контакт.retrbinary('RETR 한글.elf', исполняемый_файл.extend)
+            исполняемый_файл = bytearray(); передача_файла_контакт.retrbinary('RETR текстНаХангыле.elf', исполняемый_файл.extend)
             assert исполняемый_файл[:4] == b'\x7fELF' and исполняемый_файл[18:20] == b'\xb7\x00'
             передача_файла_контакт.storbinary('STOR экземпляр_ЗНАЧЕН.elf', io.BytesIO(исполняемый_файл)); текст = оболочка('run экземпляр_ЗНАЧЕН.elf'); assert 'CC NATIVE PASS' in текст and 'exit 0' in текст, текст
-            передача_файла_контакт.storbinary('STOR 실행', io.BytesIO(исполняемый_файл)); текст=оболочка('./실행');assert 'CC NATIVE PASS' in текст and 'exit 0' in текст,текст
+            передача_файла_контакт.storbinary('STOR ВыполнитьСистемнуюКоманду', io.BytesIO(исполняемый_файл)); текст=оболочка('./ВыполнитьСистемнуюКоманду');assert 'CC NATIVE PASS' in текст and 'exit 0' in текст,текст
             передача_файла_контакт.storbinary('STOR Название.txt', io.BytesIO(исполняемый_файл)); текст=оболочка('./Название.txt');assert 'CC NATIVE PASS' in текст and 'exit 0' in текст,текст
-            оболочка('rm 실행 Название.txt')
+            оболочка('rm ВыполнитьСистемнуюКоманду Название.txt')
             проверка_Отчет['checks'].append('guest TinyCC compiles UTF-8 C with recursion/struct/double and Korean POSIX; ELF64 download, re-upload and EL0 execution')
-            оболочка('rm binary.dat 한글.txt 한글.c 한글.elf экземпляр_ЗНАЧЕН.elf cc.txt jar.txt')
-            리눅스파일,예상결과=리눅스예제(KR_данные/'linux-reference')
-            передача_файла_контакт.storbinary('STOR 리눅스인사',io.BytesIO(리눅스파일.read_bytes()))
+            оболочка('rm binary.dat текстНаХангыле.txt текстНаХангыле.c текстНаХангыле.elf экземпляр_ЗНАЧЕН.elf cc.txt jar.txt')
+            файлLinux,ожидаемыйРезультат=примерLinux(KR_данные/'linux-reference')
+            передача_файла_контакт.storbinary('STOR 리눅스인사',io.BytesIO(файлLinux.read_bytes()))
             текст=оболочка('./리눅스인사');assert 'exit -8' in текст,текст
-            текст=оболочка('run --linux 리눅스인사 한글인수');assert 예상결과+'exit 0' in текст,текст
+            текст=оболочка('run --linux 리눅스인사 한글인수');assert ожидаемыйРезультат+'exit 0' in текст,текст
             assert 'LINUX ELF FILE IO' in оболочка('cat linux.txt')
             передача_файла_контакт.delete('리눅스인사');передача_файла_контакт.delete('linux.txt')
             передача_файла_контакт.storbinary('STOR ЛОЖЬ_ЗНАЧЕН.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in оболочка('./ЛОЖЬ_ЗНАЧЕН.elf');передача_файла_контакт.delete('ЛОЖЬ_ЗНАЧЕН.elf')
+            assert '실행할 числоЗаписи 없습니다:' in оболочка('./ЛОЖЬ_ЗНАЧЕН.elf');передача_файла_контакт.delete('ЛОЖЬ_ЗНАЧЕН.elf')
             проверка_Отчет['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with вывод_на_экран_средство() as вывод_на_экран_сервер_ввод:
                 NET_источник = KR_данные/'внешний_коммуникация.java'
@@ -124,8 +124,8 @@ public class внешний_коммуникация { public static void main(S
                 передача_файла_контакт.storbinary('STOR внешний_коммуникация.class', io.BytesIO((KR_данные/'внешний_коммуникация.class').read_bytes()))
                 текст = оболочка('java внешний_коммуникация {} {}'.format(вывод_на_экран_сервер_ввод.TCP_порт, вывод_на_экран_сервер_ввод.UDP_порт))
                 assert 'EXTERNAL TCP UDP PASS' in текст and '10.0.2.2' in текст and 'exit 0' in текст, текст
-                assert вывод_на_экран_сервер_ввод.수신됨 == {'tcp':'TCP 한글\n'.encode(), 'udp':'UDP 한글'.encode()}, вывод_на_экран_сервер_ввод.수신됨
-                assert not вывод_на_экран_сервер_ввод.오류들, вывод_на_экран_сервер_ввод.오류들
+                assert вывод_на_экран_сервер_ввод.ужеПолучено == {'tcp':'TCP 한글\n'.encode(), 'udp':'UDP 한글'.encode()}, вывод_на_экран_сервер_ввод.ужеПолучено
+                assert not вывод_на_экран_сервер_ввод.списокОшибок, вывод_на_экран_сервер_ввод.списокОшибок
             проверка_Отчет['checks'].append('guest Java/Korean Socket and DatagramSocket send real IPv4 TCP/UDP to independent host peers')
             передача_файла_контакт.delete('внешний_коммуникация.class')
             сервер_источник=KR_данные/'сервер_тест.java'
@@ -148,22 +148,22 @@ public class внешний_коммуникация { public static void main(S
             текст=получить_письмо();assert 'INBOUND TCP UDP PASS' in текст and 'exit 0' in текст,текст
             проверка_Отчет['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             передача_файла_контакт.delete('сервер_тест.class')
-            명령열 = 'public class 빛 { public static void main(String[] аргументы) throws Exception { int SUM_ЗНАЧЕН = 0; int 수 = 1; while (수 <= 10) { SUM_ЗНАЧЕН = SUM_ЗНАЧЕН + 수; 수 = 수 + 1; } русский.свой.текстовыйВывод.수쓰기(SUM_ЗНАЧЕН); русский.свой.файл.Запись("aot.txt", "한글 AOT файл 😀"); русский.свой.текстовыйВывод.запись_линия(русский.свой.файл.Чтение("aot.txt")); } }'
-            передача_файла_контакт.storbinary('STOR 빛.java', io.BytesIO(명령열.encode()))
-            текст = оболочка('javac 빛.java'); assert 'exit 0' in текст and 'Compiled:' in текст, текст
-            текст = оболочка('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in текст and 'exit 0' in текст, текст
-            текст = оболочка('run 빛.elf'); assert '\n55\n' in текст and '한글 AOT файл 😀' in текст and 'exit 0' in текст, текст
-            собственный = bytearray(); передача_файла_контакт.retrbinary('RETR 빛.elf', собственный.extend)
-            текст = оболочка('jaot приветствие_ae353e94.jar -o 빛.elf'); assert 'exit 1' in текст and 'unsupported' in текст, текст
-            보존자료 = bytearray(); передача_файла_контакт.retrbinary('RETR 빛.elf', 보존자료.extend); assert собственный == 보존자료
-            바이트코드 = bytearray(); передача_файла_контакт.retrbinary('RETR 빛.class', 바이트코드.extend)
-            묶인자료 = io.BytesIO()
-            with zipfile.ZipFile(묶인자료, 'w', zipfile.ZIP_DEFLATED) as 자바꾸러미:
-                자바꾸러미.writestr('META-INF/MANIFEST.MF', 'Manifest-Version: 1.0\r\nMain-Class: 빛\r\n\r\n')
-                자바꾸러미.writestr('빛.class', 바이트코드)
-            передача_файла_контакт.storbinary('STOR 빛.jar', io.BytesIO(묶인자료.getvalue()))
-            текст = оболочка('jaot 빛.jar -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in текст and 'exit 0' in текст, текст
-            текст = оболочка('run 빛.elf'); assert '\n55\n' in текст and '한글 AOT файл 😀' in текст and 'exit 0' in текст, текст
+            последовательностьИнструкций = 'public class ЦветПикселя { public static void main(String[] аргументы) throws Exception { int SUM_ЗНАЧЕН = 0; int числоЗаписи = 1; while (числоЗаписи <= 10) { SUM_ЗНАЧЕН = SUM_ЗНАЧЕН + числоЗаписи; числоЗаписи = числоЗаписи + 1; } русский.свой.текстовыйВывод.записатьЧисло(SUM_ЗНАЧЕН); русский.свой.файл.Запись("aot.txt", "한글 AOT файл 😀"); русский.свой.текстовыйВывод.запись_линия(русский.свой.файл.Чтение("aot.txt")); } }'
+            передача_файла_контакт.storbinary('STOR ЦветПикселя.java', io.BytesIO(последовательностьИнструкций.encode()))
+            текст = оболочка('javac ЦветПикселя.java'); assert 'exit 0' in текст and 'Compiled:' in текст, текст
+            текст = оболочка('jaot ЦветПикселя.class -o ЦветПикселя.elf'); assert 'AOT compiled native ARM64 ELF:' in текст and 'exit 0' in текст, текст
+            текст = оболочка('run ЦветПикселя.elf'); assert '\n55\n' in текст and '한글 AOT файл 😀' in текст and 'exit 0' in текст, текст
+            собственный = bytearray(); передача_файла_контакт.retrbinary('RETR ЦветПикселя.elf', собственный.extend)
+            текст = оболочка('jaot приветствие_ae353e94.jar -o ЦветПикселя.elf'); assert 'exit 1' in текст and 'unsupported' in текст, текст
+            сохранённыеДанные = bytearray(); передача_файла_контакт.retrbinary('RETR ЦветПикселя.elf', сохранённыеДанные.extend); assert собственный == сохранённыеДанные
+            инструкцииБайткода = bytearray(); передача_файла_контакт.retrbinary('RETR ЦветПикселя.class', инструкцииБайткода.extend)
+            упаковано = io.BytesIO()
+            with zipfile.ZipFile(упаковано, 'w', zipfile.ZIP_DEFLATED) as пакетJava:
+                пакетJava.writestr('META-INF/MANIFEST.MF', 'Manifest-Version: 1.0\r\nMain-Class: ЦветПикселя\r\n\r\n')
+                пакетJava.writestr('ЦветПикселя.class', инструкцииБайткода)
+            передача_файла_контакт.storbinary('STOR ЦветПикселя.jar', io.BytesIO(упаковано.getvalue()))
+            текст = оболочка('jaot ЦветПикселя.jar -o ЦветПикселя.elf'); assert 'AOT compiled native ARM64 ELF:' in текст and 'exit 0' in текст, текст
+            текст = оболочка('run ЦветПикселя.elf'); assert '\n55\n' in текст and '한글 AOT файл 😀' in текст and 'exit 0' in текст, текст
             проверка_Отчет['checks'].append('guest javac -> guest jaot -> native ARM64 ELF executes arithmetic and Korean file/print intrinsics')
             проверка_Отчет['checks'].append('guest JAR -> native AOT ELF; unsupported bytecode rejected without overwriting previous ELF; MUTF-8 emoji')
             статический_источник=KR_данные/'статический_тест.java'
@@ -181,17 +181,17 @@ public class внешний_коммуникация { public static void main(S
             текст=оболочка('run статический_тест.elf 한글인수');assert '\n58\n한글인수\nexit 0' in текст,текст
             передача_файла_контакт.delete('статический_тест.class');передача_файла_контакт.delete('статический_тест.elf')
             проверка_Отчет['checks'].append('native AOT static initialization, recursion, arrays and Unicode arguments')
-            손상자료=bytearray(Архив.getvalue());손상자료[14]^=1
-            передача_файла_контакт.storbinary('STOR приветствие_ae353e94.jar',io.BytesIO(손상자료))
+            повреждён=bytearray(Архив.getvalue());повреждён[14]^=1
+            передача_файла_контакт.storbinary('STOR приветствие_ae353e94.jar',io.BytesIO(повреждён))
             текст=оболочка('java -jar приветствие_ae353e94.jar');assert 'Main-Class\nexit 1' in текст,текст
             проверка_Отчет['checks'].append('tampered ZIP metadata rejected by guest JAR loader')
             передача_файла_контакт.quit(); assert 'FTP stopped' in оболочка('ftpd stop')
             assert not мост.ошибка, мост.ошибка
-            проверка_Отчет.update(passed=True, frames_to_guest=мост.커널수신틀수, frames_from_guest=мост.커널발신틀수)
+            проверка_Отчет.update(passed=True, frames_to_guest=мост.кадрыДляГостевойСистемы, frames_from_guest=мост.кадрыОтГостевойСистемы)
             print('PASS native ARM64 TCP/FTP upload, download, Unicode, failed overwrite preservation')
         finally:
-            for 누름값,_ in селектор.select(0):
-                блок_ЗНАЧЕН_652d4b53=누름값.fileobj.read(65536)
+            for значениеНажатойКлавиши,_ in селектор.select(0):
+                блок_ЗНАЧЕН_652d4b53=значениеНажатойКлавиши.fileobj.read(65536)
                 if блок_ЗНАЧЕН_652d4b53: расшифровка.extend(блок_ЗНАЧЕН_652d4b53)
             мост.пауза_Событие.set()
             Процесс.terminate()
@@ -199,7 +199,7 @@ public class внешний_коммуникация { public static void main(S
             except subprocess.TimeoutExpired: Процесс.kill(); Процесс.wait()
             селектор.close(); Процесс.stdin.close(); Процесс.stdout.close()
             проверка_Отчет['bridge_error'] = мост.ошибка
-            проверка_Отчет['frames_to_guest'] = мост.커널수신틀수; проверка_Отчет['frames_from_guest'] = мост.커널발신틀수
+            проверка_Отчет['frames_to_guest'] = мост.кадрыДляГостевойСистемы; проверка_Отчет['frames_from_guest'] = мост.кадрыОтГостевойСистемы
             (KR_данные/'packets.json').write_text(json.dumps(мост.журнал_трассировки,indent=2)+'\n')
             (KR_данные / 'serial.log').write_bytes(расшифровка)
             (KR_данные / 'report.json').write_text(json.dumps(проверка_Отчет, ensure_ascii=False, indent=2) + '\n')

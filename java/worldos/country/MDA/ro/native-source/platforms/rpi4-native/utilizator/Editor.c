@@ -3,7 +3,7 @@
 #include "파일규약.h"
 #define Editor_capacitate 16384
 static unsigned char SMS[Editor_capacitate],anulare_date[Editor_capacitate],복사자료[Editor_capacitate],KR_date[1024];
-static int lungime_VALUE,INDEX_VALUE,맨위,왼쪽,변경됨,Inserare,anulare_lungime,위쪽,anulare_Modificări,되돌림있음,copia_lungime,사용량,COLUMNS=68,ROW_COUNT=19;
+static int lungime_VALUE,INDEX_VALUE,맨위,stâng,변경됨,Inserare,anulare_lungime,위쪽,anulare_Modificări,되돌림있음,copia_lungime,사용량,COLUMNS=68,ROW_COUNT=19;
 static char Fișier_intrare_nume[64],Comandă[128],FIND_intrare[128];
 static const char *înștiințare_SMS="NORMAL  i:insert  :w:save  :q:quit";
 static unsigned în_așteptare_Cheie;
@@ -17,24 +17,24 @@ static int Anteriorul(int date_poziție){if(date_poziție){date_poziție--;while
 static int Următorul_element(int date_poziție){if(date_poziție<lungime_VALUE){date_poziție++;while(date_poziție<lungime_VALUE&&(SMS[date_poziție]&192)==128)date_poziție++;}return date_poziție;}
 static int Pornește(int date_poziție){while(date_poziție>0&&SMS[date_poziție-1]!='\n')date_poziție--;return date_poziție;}
 static int termina_un_apel_OFFSET(int date_poziție){while(date_poziție<lungime_VALUE&&SMS[date_poziție]!='\n')date_poziție++;return date_poziție;}
-static int 너비(unsigned cod_caracter){return cod_caracter>=196?2:1;}
-static int COLUMN(int date_poziție){int cod_caracter=0;for(int 순번=Pornește(date_poziție);순번<date_poziție;순번=Următorul_element(순번))cod_caracter+=SMS[순번]=='\t'?4-cod_caracter%4:너비(SMS[순번]);return cod_caracter;}
+static int lățime(unsigned cod_caracter){return cod_caracter>=196?2:1;}
+static int COLUMN(int date_poziție){int cod_caracter=0;for(int 순번=Pornește(date_poziție);순번<date_poziție;순번=Următorul_element(순번))cod_caracter+=SMS[순번]=='\t'?4-cod_caracter%4:lățime(SMS[순번]);return cod_caracter;}
 static void punct_de_control(void){for(int 순번=0;순번<lungime_VALUE;순번++)anulare_date[순번]=SMS[순번];anulare_lungime=lungime_VALUE;위쪽=INDEX_VALUE;anulare_Modificări=변경됨;되돌림있음=1;}
 static void 바이트지우기(int 출발위치,int 도착위치){punct_de_control();for(int 순번=도착위치;순번<lungime_VALUE;순번++)SMS[출발위치+순번-도착위치]=SMS[순번];lungime_VALUE-=도착위치-출발위치;INDEX_VALUE=출발위치;변경됨=1;}
 static int adăuga_VALUE(const unsigned char *șir_date,int element_COUNT){if(element_COUNT>Editor_capacitate-lungime_VALUE){înștiințare_SMS="File full (16384 bytes)";return 0;}punct_de_control();for(int 순번=lungime_VALUE-1;순번>=INDEX_VALUE;순번--)SMS[순번+element_COUNT]=SMS[순번];for(int 순번=0;순번<element_COUNT;순번++)SMS[INDEX_VALUE+순번]=șir_date[순번];lungime_VALUE+=element_COUNT;INDEX_VALUE+=element_COUNT;변경됨=1;return 1;}
-static void Verticală(int 차이){int COLUMN_poziție=COLUMN(INDEX_VALUE),date_poziție=Pornește(INDEX_VALUE);if(차이<0){if(!date_poziție)return;date_poziție=Pornește(date_poziție-1);}else{date_poziție=termina_un_apel_OFFSET(date_poziție);if(date_poziție==lungime_VALUE)return;date_poziție++;}int cod_caracter=0;while(date_poziție<lungime_VALUE&&SMS[date_poziție]!='\n'&&cod_caracter<COLUMN_poziție){cod_caracter+=SMS[date_poziție]=='\t'?4-cod_caracter%4:너비(SMS[date_poziție]);date_poziție=Următorul_element(date_poziție);}INDEX_VALUE=date_poziție;}
+static void Verticală(int diferență){int COLUMN_poziție=COLUMN(INDEX_VALUE),date_poziție=Pornește(INDEX_VALUE);if(diferență<0){if(!date_poziție)return;date_poziție=Pornește(date_poziție-1);}else{date_poziție=termina_un_apel_OFFSET(date_poziție);if(date_poziție==lungime_VALUE)return;date_poziție++;}int cod_caracter=0;while(date_poziție<lungime_VALUE&&SMS[date_poziție]!='\n'&&cod_caracter<COLUMN_poziție){cod_caracter+=SMS[date_poziție]=='\t'?4-cod_caracter%4:lățime(SMS[date_poziție]);date_poziție=Următorul_element(date_poziție);}INDEX_VALUE=date_poziție;}
 static void 화면그리기(void){
     if(INDEX_VALUE>lungime_VALUE)INDEX_VALUE=lungime_VALUE;if(맨위>INDEX_VALUE)맨위=Pornește(INDEX_VALUE);맨위=Pornește(맨위);
     int ROW_poziție=0;for(int 순번=맨위;순번<INDEX_VALUE;순번++)if(SMS[순번]=='\n')ROW_poziție++;
     while(ROW_poziție>=ROW_COUNT-1){맨위=termina_un_apel_OFFSET(맨위);if(맨위<lungime_VALUE)맨위++;ROW_poziție--;}
-    int COLUMN_poziție=COLUMN(INDEX_VALUE);if(COLUMN_poziție<왼쪽)왼쪽=COLUMN_poziție;if(COLUMN_poziție-왼쪽>=COLUMNS-1)왼쪽=COLUMN_poziție-COLUMNS+2;
+    int COLUMN_poziție=COLUMN(INDEX_VALUE);if(COLUMN_poziție<stâng)stâng=COLUMN_poziție;if(COLUMN_poziție-stâng>=COLUMNS-1)stâng=COLUMN_poziție-COLUMNS+2;
     글내보내기("\033[?25l");int date_poziție=맨위;
     for(int 반환값=0;반환값<ROW_COUNT-1;반환값++){
         muta_VALUE_83b651b8(반환값+1,1);글내보내기("\033[0m\033[2K");int cod_caracter=0,그려진상태=0;
         if(date_poziție>=lungime_VALUE&&반환값>ROW_poziție){글내보내기("\033[90m~\033[0m");continue;}
         while(date_poziție<lungime_VALUE&&SMS[date_poziție]!='\n'){
-            int Următorul_OFFSET=Următorul_element(date_poziție),너비값=SMS[date_poziție]=='\t'?4-cod_caracter%4:너비(SMS[date_poziție]);
-            if(cod_caracter>=왼쪽&&cod_caracter-왼쪽+너비값<COLUMNS){
+            int Următorul_OFFSET=Următorul_element(date_poziție),너비값=SMS[date_poziție]=='\t'?4-cod_caracter%4:lățime(SMS[date_poziție]);
+            if(cod_caracter>=stâng&&cod_caracter-stâng+너비값<COLUMNS){
                 if(SMS[date_poziție]=='\t'){for(int 안쪽순번=0;안쪽순번<너비값;안쪽순번++)byte_date(' ');}else if(SMS[date_poziție]<32||SMS[date_poziție]==127){byte_date('?');}else for(int 안쪽순번=date_poziție;안쪽순번<Următorul_OFFSET;안쪽순번++)byte_date(SMS[안쪽순번]);그려진상태+=너비값;
             }cod_caracter+=너비값;date_poziție=Următorul_OFFSET;
         }
@@ -45,7 +45,7 @@ static void 화면그리기(void){
     글내보내기("L");int Linie=1;for(int 순번=0;순번<INDEX_VALUE;순번++)if(SMS[순번]=='\n')Linie++;수치(Linie);글내보내기(" ");
     // A second status is printed only when it fits; command/message is ASCII.
     if(înștiințare_SMS){int element_COUNT=0;글내보내기(" | ");while(înștiințare_SMS[element_COUNT]&&element_COUNT<20)byte_date(înștiințare_SMS[element_COUNT++]);}
-    Stare_IMAGE=0;글내보내기("\033[0m");muta_VALUE_83b651b8(ROW_poziție+1,COLUMN_poziție-왼쪽+1);글내보내기("\033[?25h");출력비우기();
+    Stare_IMAGE=0;글내보내기("\033[0m");muta_VALUE_83b651b8(ROW_poziție+1,COLUMN_poziție-stâng+1);글내보내기("\033[?25h");출력비우기();
 }
 static int 누름값(void){
     if(în_așteptare_Cheie){int 셋째순번=în_așteptare_Cheie;în_așteptare_Cheie=0;return 셋째순번;}

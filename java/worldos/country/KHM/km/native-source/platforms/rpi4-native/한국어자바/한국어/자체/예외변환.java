@@ -6,10 +6,10 @@ final class 예외변환 {
     private 예외변환() {}
     public static ចូល_ចេញ_ការលើកលែង ចូល_ចេញ(java.io.IOException កំហុស) {
         if (កំហុស instanceof ចូល_ចេញ_ការលើកលែង) return (ចូល_ចេញ_ការលើកលែង)កំហុស;
-        if (កំហុស instanceof java.net.SocketTimeoutException) return new រង់ចាំ_អស់ម៉ោង_ការលើកលែង("통신 대기시간을 넘었습니다.");
+        if (កំហុស instanceof java.net.SocketTimeoutException) return new រង់ចាំ_អស់ម៉ោង_ការលើកលែង("គមនាគមន៍ 대기시간을 넘었습니다.");
         if (កំហុស instanceof java.net.UnknownHostException) return new អ៊ីម៉ែល_រុករក_ការលើកលែង("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (កំហុស instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 ជួរឈរ_តំលៃ 수 없습니다.");
-        if (កំហុស instanceof java.net.SocketException) return new 통신예외("통신 ភ្ជាប់ 작업 បរាជ័យ_តំលៃ: " + កំហុស.getMessage());
+        if (កំហុស instanceof java.net.SocketException) return new 통신예외("គមនាគមន៍ ភ្ជាប់ 작업 បរាជ័យ_តំលៃ: " + កំហុស.getMessage());
         return new ចូល_ចេញ_ការលើកលែង("ចូល_ចេញ 작업 បរាជ័យ_តំលៃ: " + កំហុស.getMessage());
     }
     public static RuntimeException អនុវត្ត_ពាក្យបញ្ជា(RuntimeException កំហុស) {

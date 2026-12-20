@@ -2,18 +2,18 @@
 /** ARM64 na_ura_mai_kwakwalwa 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class 보드 {
     public static native int 표시화소읽기(int 가로, int 세로);
-    public static native void Rubuta_Nuna_pel(int 가로, int 세로, int 색);
+    public static native void Rubuta_Nuna_pel(int 가로, int 세로, int launi);
     public static native int yin_inuwa(int 종류, int Aiki);
     public static native void Ƙarshe_na_nesa_Umarni(int Matsayi_Daraja);
     public static native void na_nesa_jira(int Matsayi_Daraja);
     public static native void 직렬쓰기(int Daraja);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int millisakan();
     public static native int CPU_izini_mataki();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int 세로, int 색);
+    public static native void 화면점(int 가로, int 세로, int launi);
     public static native void ɗan_tsai_da_CPU();
     public static native int ƙirƙíra_aiki(int Indes);
     public static native int aiki_Matsayi(int Indes);

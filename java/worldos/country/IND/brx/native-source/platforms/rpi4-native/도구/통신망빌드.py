@@ -20,11 +20,11 @@ def 통신망만들기(기준경로, 시언어번역기, 묶음도구, 설정비
         실행([시언어번역기] + 설정비트 + ['-include', 출력결과 / 'ip_config.h', '-std=c11', '-I', 접속번호, '-I', 원본자료 / 'include',
              '-I', 기준경로.parents[1] / 'posix-kor/arm64-native/포함', '-c', 경로, '-o', 목적파일])
         목적파일들.append(목적파일)
-    라이브러리 = 출력결과 / 'libnetwork.a'
+    बिजाब_बाख्रि = 출력결과 / 'libnetwork.a'
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        실행([묶음도구, 'rcs', 새라이브러리] + 목적파일들)
-        새라이브러리.replace(라이브러리)
-    return 라이브러리
+        गोदान_बिजाब_बाख्रि=Path(임시경로)/'libnetwork.a'
+        실행([묶음도구, 'rcs', गोदान_बिजाब_बाख्रि] + 목적파일들)
+        गोदान_बिजाब_बाख्रि.replace(बिजाब_बाख्रि)
+    return बिजाब_बाख्रि

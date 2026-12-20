@@ -9,7 +9,7 @@ import Română.propriu.실행할일;
 import Română.propriu.동작받이;
 import Română.propriu.Acțiune_înștiințare;
 
-/** propriu 커널의 Swing Fereastră: ro 입력 → buton → 안내 SMS reîmprospăta. */
+/** propriu 커널의 Swing Fereastră: ro intrare → buton → 안내 SMS reîmprospăta. */
 public class ExempluFereastră implements 실행할일, 동작받이 {
     private Fereastră 인사창;
     private câmp_text nume_câmp;
@@ -26,7 +26,7 @@ public class ExempluFereastră implements 실행할일, 동작받이 {
         인사창.adăuga_element(인사말);
         인사창.adăuga_element(new Etichetă("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.afișa_fereastră();
-        Rezultat.scriere_linie("GUI 예제 Pregătiți: ExempluFereastră");
+        Rezultat.scriere_linie("GUI exemplu Pregătiți: ExempluFereastră");
     }
 
     public void 인사하기() {

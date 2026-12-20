@@ -22,7 +22,7 @@ def Εκτέλεση_2():
     가변매개함수 = set()
     나무들 = {}
     공용번역기들 = [αποθετήριο_ρίζα/'compiler/πρόγραμμα_μεταγλώττισης.py', αποθετήριο_ρίζα/'compiler/기계어미리번역.py']
-    for ΔΙΑΔΡΟΜΗ in list((έργο_ρίζα/'Εργαλεία').glob('*.py')) + list((έργο_ρίζα/'예제').rglob('*.py')) + 공용번역기들:
+    for ΔΙΑΔΡΟΜΗ in list((έργο_ρίζα/'Εργαλεία').glob('*.py')) + list((έργο_ρίζα/'παράδειγμα').rglob('*.py')) + 공용번역기들:
         if ΔΙΑΔΡΟΜΗ.name.endswith(('이름반영.py', '이름분석.py')): continue
         파일수 += 1
         나무 = ast.parse(ΔΙΑΔΡΟΜΗ.read_text()); 나무들[ΔΙΑΔΡΟΜΗ] = 나무
@@ -52,9 +52,9 @@ def Εκτέλεση_2():
         이전, τρέχων_στοιχείο, διεργασία_τιμή_καταχώρηση = Γραμμή.split('\t')
         if not (έργο_ρίζα/τρέχων_στοιχείο).is_file(): 실패들.append('μετακινώ_τιμή_83b651b8 Αρχείο 없음: '+τρέχων_στοιχείο)
         if διεργασία_τιμή_καταχώρηση == '호환진입점유지' and not (έργο_ρίζα/이전).is_file(): 실패들.append('호환 σημείο_εισόδου 없음: '+이전)
-    예제 = (έργο_ρίζα.parents[1]/'example/java/ΠαράδειγμαΔικτύου.java').read_text()
+    παράδειγμα = (έργο_ρίζα.parents[1]/'example/java/ΠαράδειγμαΔικτύου.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in παράδειγμα: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for ΔΙΑΔΡΟΜΗ in sorted((έργο_ρίζα.parents[1]/'example/java').glob('*.java')):
@@ -69,14 +69,14 @@ def Εκτέλεση_2():
             실패들.append(Όνομα+': ελληνικά 직접 구현에 표준 αντικείμενο_τιμή 래퍼가 남았습니다.')
     시언어예제 = (έργο_ρίζα.parents[1]/'example/c/ΠαράδειγμαΔικτύου.c').read_text()
     for Όνομα in ('AF_INET', 'SOCK_DGRAM', 'IPPROTO_UDP', 'pk_sockaddr', 'sin_family', 'sin_port', 'sin_addr', 's_addr'):
-        if Όνομα in 시언어예제: 실패들.append('C 통신 예제에 남은 표준 Όνομα: '+Όνομα)
+        if Όνομα in 시언어예제: 실패들.append('C συνεννόηση 예제에 남은 표준 Όνομα: '+Όνομα)
     파이썬예제 = (έργο_ρίζα.parents[1]/'example/python/ΠαράδειγμαΔικτύου.py').read_text()
-    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python 통신 예제에 남은 표준 εξαίρεση 직접 χρήση_τιμή')
+    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python συνεννόηση 예제에 남은 표준 εξαίρεση 직접 χρήση_τιμή')
     머리 = (έργο_ρίζα.parents[1]/'posix-kor/arm64-native/포함/통신규약.h').read_text()
     for Όνομα in ('πλέγμα_παιδικά', 'υποδοχή_αυτοδύναμου_πακέτου', 'αυτοδύναμο_πακέτο_πρωτόκολλο', 'υποδοχή_διεύθυνση', 'πλέγμα_υποδοχή_διεύθυνση', 'ανοίγω_τελικό_σημείο', 'στέλνω_αυτοδύναμο_πακέτο_δεδομένα'):
-        if re.search(r'^#define\s+'+Όνομα+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 μακροεντολή_τιμή χρήση_τιμή: '+Όνομα)
+        if re.search(r'^#define\s+'+Όνομα+r'\b', 머리, re.M): 실패들.append('C 직접 υλοποίηση 대신 μακροεντολή_τιμή χρήση_τιμή: '+Όνομα)
     자바파일수 = 0
-    for ρίζα_τιμή in ('ΠΗΓΗ', 'χρήστης/자바', '한국어자바'):
+    for ρίζα_τιμή in ('ΠΗΓΗ', 'χρήστης/Java', '한국어자바'):
         for ΔΙΑΔΡΟΜΗ in (έργο_ρίζα/ρίζα_τιμή).rglob('*.java'):
             자바파일수 += 1
             ΠΗΓΗ = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', ΔΙΑΔΡΟΜΗ.read_text())
@@ -112,6 +112,6 @@ def Εκτέλεση_2():
     προορισμός_τιμή = έργο_ρίζα/'build/verification/naming'; προορισμός_τιμή.mkdir(parents=True, exist_ok=True)
     (προορισμός_τιμή/'report.json').write_text(json.dumps(καταγράφω_ρεκόρ, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: ελληνικά δήλωση·Αρχείο ΔΙΑΔΡΟΜΗ·호환 σημείο_εισόδου·통신 예제')
+    print('PASS: ελληνικά δήλωση·Αρχείο ΔΙΑΔΡΟΜΗ·호환 σημείο_εισόδου·συνεννόηση παράδειγμα')
 
 if __name__ == '__main__': Εκτέλεση_2()

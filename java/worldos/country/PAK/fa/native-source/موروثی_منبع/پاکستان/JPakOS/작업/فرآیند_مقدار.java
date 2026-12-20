@@ -67,10 +67,10 @@ public final class فرآیند_مقدار {
         프로그램끝 = 새끝;
     }
 
-    public void 실행문맥설정(int شروع_آدرس, String[] پارامتر_آرگومان, String[] 환경) {
+    public void 실행문맥설정(int شروع_آدرس, String[] پارامتر_آرگومان, String[] محیط) {
         실행시작주소 = شروع_آدرس;
         실행인자 = پارامتر_آرگومان.clone();
-        환경값 = 환경.clone();
+        환경값 = محیط.clone();
     }
 
     public int 실행시작주소() { return 실행시작주소; }

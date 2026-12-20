@@ -92,3 +92,5 @@ int صارف_ابتدا(int 미사용값) {
     }
     mp_deinit(); return حالت_قدر;
 }
+
+extern __typeof__(صارف_ابتدا) user_start __attribute__((alias("صارف_ابتدا")));

@@ -2,7 +2,7 @@
 /** COM1 직렬 출력과 VGA 80x25 문자 화면. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class 문자단말 {
     static int isikhala_okufakwayo = 0;
-    static int 색 = 7;
+    static int Umbala = 7;
 
     static void Hlela() {
         idivayisi_inani.입출력바이트쓰기(0x3f9, 0);
@@ -24,7 +24,7 @@ public final class 문자단말 {
     static void 지우기() {
         for (int thola_inkomba = 0; thola_inkomba < 2000; thola_inkomba++) {
             idivayisi_inani.bhala_inkumbulo(0xb8000 + thola_inkomba * 2, 32);
-            idivayisi_inani.bhala_inkumbulo(0xb8001 + thola_inkomba * 2, 색);
+            idivayisi_inani.bhala_inkumbulo(0xb8001 + thola_inkomba * 2, Umbala);
         }
         isikhala_okufakwayo = 0;
         isikhombisi_inani();
@@ -48,7 +48,7 @@ public final class 문자단말 {
             }
         } else {
             idivayisi_inani.bhala_inkumbulo(0xb8000 + isikhala_okufakwayo * 2, inani < 128 ? inani : '?');
-            idivayisi_inani.bhala_inkumbulo(0xb8001 + isikhala_okufakwayo * 2, 색);
+            idivayisi_inani.bhala_inkumbulo(0xb8001 + isikhala_okufakwayo * 2, Umbala);
             isikhala_okufakwayo++;
         }
         if (isikhala_okufakwayo >= 2000) {
@@ -56,7 +56,7 @@ public final class 문자단말 {
                 idivayisi_inani.bhala_inkumbulo(0xb8000 + thola_inkomba, idivayisi_inani.기억읽기(0xb80a0 + thola_inkomba));
             for (int thola_inkomba = 1920; thola_inkomba < 2000; thola_inkomba++) {
                 idivayisi_inani.bhala_inkumbulo(0xb8000 + thola_inkomba * 2, 32);
-                idivayisi_inani.bhala_inkumbulo(0xb8001 + thola_inkomba * 2, 색);
+                idivayisi_inani.bhala_inkumbulo(0xb8001 + thola_inkomba * 2, Umbala);
             }
             isikhala_okufakwayo = 1920;
         }

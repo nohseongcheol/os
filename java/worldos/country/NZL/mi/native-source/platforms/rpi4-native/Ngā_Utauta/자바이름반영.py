@@ -8,7 +8,7 @@ whakaatu_pūtake = Path(__file__).resolve().parents[1]
 대응 = json.loads((whakaatu_pūtake / '명명/자바이름.json').read_text())
 토막식 = re.compile(r'//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[\w$]+|[^\w\s]', re.UNICODE)
 LOG_RECORD = []
-for whaiaronga_uara in ('pūtake', 'kaiwhakamahi/자바', '한국어자바'):
+for whaiaronga_uara in ('pūtake', 'kaiwhakamahi/Java', '한국어자바'):
     for ara in sorted((whakaatu_pūtake / whaiaronga_uara).rglob('*.java')):
         pūtake = ara.read_text()
         토막들 = list(토막식.finditer(pūtake))

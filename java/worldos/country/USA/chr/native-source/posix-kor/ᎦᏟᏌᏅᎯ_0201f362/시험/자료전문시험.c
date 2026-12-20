@@ -21,11 +21,11 @@ int main(int 인수개수, char **ᏗᏓᎦᏘᎸᏍᏗ_ᏕᎦᏅᏅᏛ) {
     ᎰᎯᏳᏓ(BIND_ᎪᏪᎵ_ᏫᏗᎦᏅᏗ(종단점, (struct sockaddr *)&ᎡᏍᎦᏂ_ᎢᎦᎢ, sizeof ᎡᏍᎦᏂ_ᎢᎦᎢ) == 0);
     ᎰᎯᏳᏓ(통신주소읽기(종단점, (struct sockaddr *)&ᎡᏍᎦᏂ_ᎢᎦᎢ, &ᏱᎦᏅᎯᏓ_ᏧᎬᏩᎶᏗᏯ) == 0 && ntohs(ᎡᏍᎦᏂ_ᎢᎦᎢ.sin_port) >= 49152);
     ᎰᎯᏳᏓ(BIND_ᎪᏪᎵ_ᏫᏗᎦᏅᏗ(종단점, (struct sockaddr *)&ᎡᏍᎦᏂ_ᎢᎦᎢ, sizeof ᎡᏍᎦᏂ_ᎢᎦᎢ) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    ᎰᎯᏳᏓ(bind(둘째, (struct sockaddr *)&ᎡᏍᎦᏂ_ᎢᎦᎢ, sizeof ᎡᏍᎦᏂ_ᎢᎦᎢ) == -1 && errno == EADDRINUSE);
-    ᎰᎯᏳᏓ(close(둘째) == 0);
-    둘째 = dup(종단점);
-    ᎰᎯᏳᏓ(close(종단점) == 0); 종단점 = 둘째;
+    int ᏔᎵᏁ = socket(AF_INET, SOCK_DGRAM, 0);
+    ᎰᎯᏳᏓ(bind(ᏔᎵᏁ, (struct sockaddr *)&ᎡᏍᎦᏂ_ᎢᎦᎢ, sizeof ᎡᏍᎦᏂ_ᎢᎦᎢ) == -1 && errno == EADDRINUSE);
+    ᎰᎯᏳᏓ(close(ᏔᎵᏁ) == 0);
+    ᏔᎵᏁ = dup(종단점);
+    ᎰᎯᏳᏓ(close(종단점) == 0); 종단점 = ᏔᎵᏁ;
     ᏱᎦᏲᎩᎾᏛᏂ_ᏧᎬᏩᎶᏗᏯ.sin_family = AF_INET; ᏱᎦᏲᎩᎾᏛᏂ_ᏧᎬᏩᎶᏗᏯ.sin_port = 망차례짧은수(접속번호);
     ᎰᎯᏳᏓ(망주소해석하기(AF_INET, "10.0.2.2", &ᏱᎦᏲᎩᎾᏛᏂ_ᏧᎬᏩᎶᏗᏯ.sin_addr) == 1);
     struct timeval 대기 = {0, 200000};

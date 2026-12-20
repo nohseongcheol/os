@@ -2,16 +2,16 @@
 package Latveja.JLvaOS.파일체계;
 
 public final class 파일정보 {
-    private final int 크기;
+    private final int Mārs;
     private final int 형태;
 
-    public 파일정보(int 크기, int 형태) {
-        this.크기 = 크기;
+    public 파일정보(int Mārs, int 형태) {
+        this.Mārs = Mārs;
         this.형태 = 형태;
     }
 
-    public int 크기() {
-        return 크기;
+    public int Mārs() {
+        return Mārs;
     }
 
     public int 형태() {

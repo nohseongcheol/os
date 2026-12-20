@@ -1,16 +1,16 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** 디스크 Pisanje 없이 동작하는 작은 직렬/PS2 명령해석기. */
 public final class 명령해석기 {
-    static int[] 입력 = new int[128];
-    static int 길이 = 0;
+    static int[] Vnos = new int[128];
+    static int dolžina = 0;
     static boolean 앞줄복귀 = false;
     static boolean linija_presežek = false;
 
     static boolean Ukaz(String Ime) {
-        if (길이 < Ime.length()) return false;
+        if (dolžina < Ime.length()) return false;
         for (int INDEX = 0; INDEX < Ime.length(); INDEX++)
-            if (입력[INDEX] != Ime.charAt(INDEX)) return false;
-        return 길이 == Ime.length() || 입력[Ime.length()] == ' ';
+            if (Vnos[INDEX] != Ime.charAt(INDEX)) return false;
+        return dolžina == Ime.length() || Vnos[Ime.length()] == ' ';
     }
 
     static void oddaja_spletna_pomoč() {
@@ -21,24 +21,24 @@ public final class 명령해석기 {
     }
 
     static void Proces_VALUE_vnos() {
-        if (길이 == 0) return;
+        if (dolžina == 0) return;
         if (Ukaz("help")) oddaja_spletna_pomoč();
         else if (Ukaz("sync")) {
             int REZULTAT = 파일보존.sinhronizirati();
             SMS_Terminal.Pisanje("Sync: "); SMS_Terminal.수쓰기(REZULTAT); SMS_Terminal.문자(10);
         }
         else if (Ukaz("ls")) pomnilnik_datotečni_sistem.vnos_Seznam();
-        else if (Ukaz("edit")) pomnilnik_datotečni_sistem.Ukaz(입력, 4, 길이, 0);
-        else if (Ukaz("cat")) pomnilnik_datotečni_sistem.Ukaz(입력, 3, 길이, 1);
-        else if (Ukaz("rm")) pomnilnik_datotečni_sistem.Ukaz(입력, 2, 길이, 2);
+        else if (Ukaz("edit")) pomnilnik_datotečni_sistem.Ukaz(Vnos, 4, dolžina, 0);
+        else if (Ukaz("cat")) pomnilnik_datotečni_sistem.Ukaz(Vnos, 3, dolžina, 1);
+        else if (Ukaz("rm")) pomnilnik_datotečni_sistem.Ukaz(Vnos, 2, dolžina, 2);
         else if (Ukaz("java") || Ukaz("javac")) {
-            int REZULTAT = 실행관리.Izvedi_ukaz(입력, 0, 길이);
+            int REZULTAT = 실행관리.Izvedi_ukaz(Vnos, 0, dolžina);
             SMS_Terminal.Pisanje("Exit: "); SMS_Terminal.수쓰기(REZULTAT); SMS_Terminal.문자(10);
         }
         else if (Ukaz("apps")) 실행관리.vnos_Seznam();
         else if (Ukaz("net")) mreža_Sklad.stanje_VALUE();
         else if (Ukaz("run")) {
-            int REZULTAT = 실행관리.Izvedi_ukaz(입력, 3, 길이);
+            int REZULTAT = 실행관리.Izvedi_ukaz(Vnos, 3, dolžina);
             SMS_Terminal.Pisanje("Exit: "); SMS_Terminal.수쓰기(REZULTAT); SMS_Terminal.Pisanje("\n");
         } else if (Ukaz("info")) {
             SMS_Terminal.Pisanje("JKOROS: Java AOT / x86 32-bit / embedded subset JVM / polling kernel\n");
@@ -51,11 +51,11 @@ public final class 명령해석기 {
             int INDEX = pomnilnik_območje.dodeliti_Senzor_prostora();
             SMS_Terminal.Pisanje("odsek_VALUE INDEX: "); SMS_Terminal.수쓰기(INDEX); SMS_Terminal.Pisanje("\n");
         } else if (Ukaz("free")) {
-            if (길이 == 6 && 입력[4] == ' ' && 입력[5] >= '0' && 입력[5] <= '7') {
-                SMS_Terminal.Pisanje(pomnilnik_območje.vrni_KR(입력[5] - '0') ? "반환됨\n" : "할당되지 않은 odsek_VALUE\n");
+            if (dolžina == 6 && Vnos[4] == ' ' && Vnos[5] >= '0' && Vnos[5] <= '7') {
+                SMS_Terminal.Pisanje(pomnilnik_območje.vrni_KR(Vnos[5] - '0') ? "반환됨\n" : "할당되지 않은 odsek_VALUE\n");
             } else SMS_Terminal.Pisanje("사용법: free 0..7\n");
         } else if (Ukaz("echo")) {
-            for (int INDEX = 5; INDEX < 길이; INDEX++) SMS_Terminal.문자(입력[INDEX]);
+            for (int INDEX = 5; INDEX < dolžina; INDEX++) SMS_Terminal.문자(Vnos[INDEX]);
             SMS_Terminal.문자(10);
         } else if (Ukaz("clear")) SMS_Terminal.izbrisati_vnos();
         else if (Ukaz("test")) jedro.시험();
@@ -70,19 +70,19 @@ public final class 명령해석기 {
         앞줄복귀 = VALUE == 13;
         if (VALUE == 10 || VALUE == 13) {
             SMS_Terminal.문자(10);
-            if (pomnilnik_datotečni_sistem.편집중) pomnilnik_datotečni_sistem.Urejeno_linija(입력, 길이, linija_presežek);
+            if (pomnilnik_datotečni_sistem.편집중) pomnilnik_datotečni_sistem.Urejeno_linija(Vnos, dolžina, linija_presežek);
             else Proces_VALUE_vnos();
-            길이 = 0;
+            dolžina = 0;
             linija_presežek = false;
             SMS_Terminal.Pisanje(pomnilnik_datotečni_sistem.편집중 ? "...> " : "jkoros> ");
         } else if (VALUE == 8 || VALUE == 127) {
-            if (길이 > 0) {
-                길이--;
+            if (dolžina > 0) {
+                dolžina--;
                 SMS_Terminal.직렬바이트(8); SMS_Terminal.직렬바이트(32); SMS_Terminal.직렬바이트(8);
                 SMS_Terminal.화면문자(8);
             }
-        } else if (VALUE >= 32 && VALUE < 127 && 길이 < 입력.length) {
-            입력[길이++] = VALUE;
+        } else if (VALUE >= 32 && VALUE < 127 && dolžina < Vnos.length) {
+            Vnos[dolžina++] = VALUE;
             SMS_Terminal.문자(VALUE);
         } else if (VALUE >= 32 && VALUE < 127) linija_presežek = true;
     }

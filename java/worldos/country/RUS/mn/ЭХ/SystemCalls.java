@@ -14,11 +14,11 @@ public final class SystemCalls {
     public static RandomAccessFile Нээх(String ЗАМ, String Горим) throws IOException {
         return new RandomAccessFile(ЗАМ, Горим);
     }
-    public static int Унших(RandomAccessFile Файл, byte[] data) throws IOException {
-        return Файл.read(data);
+    public static int Унших(RandomAccessFile Файл, byte[] өгөгдөл) throws IOException {
+        return Файл.read(өгөгдөл);
     }
-    public static void Бичих(RandomAccessFile Файл, byte[] data) throws IOException {
-        Файл.write(data);
+    public static void Бичих(RandomAccessFile Файл, byte[] өгөгдөл) throws IOException {
+        Файл.write(өгөгдөл);
     }
     public static void seek(RandomAccessFile Файл, long position) throws IOException {
         Файл.seek(position);

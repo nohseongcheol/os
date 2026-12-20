@@ -7,7 +7,7 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 
 ## тургузуу_башат 경로의 бөлгүч_маани
 
-| максат | 입력과 결과 | аткаруу_буйрук шарт |
+| максат | 입력과 натыйжа | аткаруу_буйрук шарт |
 |---|---|---|
 | `linux`, `kernel`, `user` | 제한된 Java → 자체 x86 AOT → ELF32 | 해당 CPU·자체 ABI |
 | `arm64.py` | 제한된 Java class → freestanding C → AArch64 | 자체 ARM64 өзөк_маани/колдонуучу ABI |
@@ -22,8 +22,8 @@ OpenJDK는 Java Файл 묶음만으로 이루어져 있지 않다. HotSpot VM,
 ## башат_дарак курам_тутум Команда
 
 호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ 컴파일러·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux жыйнак 빌드에는 X11·арип_маани 등의
-개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
+өнүгүү 헤더를 준비한다. Swing/AWT의 Linux жыйнак 빌드에는 X11·арип_маани 등의
+өнүгүү 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
 cd /home/user/jkoros
@@ -40,7 +40,7 @@ python3 compiler/컴파일러.py --target openjdk-build \
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI жыйнак
-- `jkoros-openjdk-build.json`: стадия_маани·Команда·башат_дарак 식별 хэш_файл·성공/натыйжасыз_маани·ABI 검사
+- `jkoros-openjdk-build.json`: стадия_маани·Команда·башат_дарак 식별 хэш_файл·ийгилик/натыйжасыз_маани·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 жазуу_маани
 
 실패하면 Чыгуу_програм 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -82,7 +82,7 @@ java·libjvm 해시가 일치하는지도 확인한 결과다.
 [аткаруу_буйрук 시험](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 аткаруу_буйрук 시험은 새로 빌드한 java/javac로 한글 башат_дарак, long/double, UTF-8 Файл,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 актуалдуу_берилмелер JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 актуалдуу_берилмелер JFrame экран 시험을 뜻하지 않는다.
 Linux에서 한 시험이 자체 өзөк_маани 시험으로 바뀌는 것은 아니다.
 
 ```sh

@@ -38,5 +38,2019 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Sztelōnki",
+      "오류": "Feler",
+      "크기": "Rozmior_bajty",
+      "파일": "Zbiōr",
+      "도구": "Werkcojgi",
+      "취소": "Ôdciep",
+      "파일명": "Mjano_pliku",
+      "값": "Werta",
+      "글쇠판": "tastatura",
+      "길이": "dugość",
+      "밀리초": "milisekundy",
+      "바이트": "bajta",
+      "비트": "bitu",
+      "사각형": "prostokůnt",
+      "설명": "Uopis",
+      "암호": "Hasło",
+      "언어": "gŏdka",
+      "이름": "miano",
+      "이유": "prziczyna",
+      "정수": "Cołkowito_nůmera",
+      "초": "sekundy",
+      "판번호": "Wersjo",
+      "화소": "piksela",
+      "규칙": "regiel",
+      "기계": "maszyna",
+      "넷째": "sztwŏrty",
+      "높이": "wysokość",
+      "다섯째": "piōnty",
+      "단어": "suowo",
+      "동작": "akcyjŏ",
+      "둘": "dwa",
+      "둘째": "drugi",
+      "방향": "richtōng",
+      "성공": "sukces",
+      "셋째": "trzeci",
+      "수": "ličba",
+      "시간": "czas",
+      "예제": "przikłŏd",
+      "첫째": "piyrszy",
+      "하나": "jedyn",
+      "환경": "strzodowisko",
+      "test_낱말": "test_suowo",
+      "test_언어": "test_gŏdka",
+      "가운데": "Postrzodek",
+      "간격": "Ôdstympy",
+      "객체": "Ôbiekt",
+      "거리": "Ôdległość",
+      "거짓": "Fałsz",
+      "결과": "Wynik",
+      "계승": "Faktorial",
+      "고객": "Klijynt",
+      "고유": "Unikatowy",
+      "그림": "Rysōnek",
+      "글꼴": "Fōnt",
+      "글자": "Znak",
+      "기본": "wychodny",
+      "기본값설정": "Nasztaluj_wychodne",
+      "깊이": "Głymbia",
+      "나중에": "Niyskorzij",
+      "내용": "Zawartość",
+      "너비": "Szyrokość",
+      "다음찾기": "Znojdź_dalsze",
+      "닫기": "Zawrzij",
+      "대상": "Cyl",
+      "동기화": "Synchrōnizuj",
+      "라이브러리": "Bibliotyka",
+      "마침": "Skōńcz",
+      "매크로": "Makro",
+      "모드": "Tryb",
+      "목록": "Wykoz",
+      "무시": "Ignoruj",
+      "문맥": "Kōntekst",
+      "바꾸기": "Zastōmp",
+      "배열": "Macierz",
+      "배포": "Rozkłod",
+      "보기": "Widok",
+      "보내기": "Wyślij",
+      "보호": "Chrōń",
+      "복사": "Skopiuj",
+      "붙여넣기": "Wraź",
+      "붙임판": "Skrytka",
+      "사용자": "Używocz",
+      "사전": "Słownik",
+      "새라이브러리": "Nowo_bibliotyka",
+      "새이름": "Nowe_miano",
+      "색": "Farba",
+      "서버": "Serwer",
+      "서식": "Format",
+      "선택": "Zaznaczynie",
+      "선택사항": "Ôpcyje",
+      "설치": "Zainstaluj",
+      "소유자": "Posiedziciel",
+      "소켓": "Gniozdo",
+      "속성": "Atrybut",
+      "수정": "Modyfikuj",
+      "순서": "Porzōndek",
+      "아래": "Spodek",
+      "여백": "Margines",
+      "열": "Kolumna",
+      "열기": "Ôtwōrz",
+      "오류값": "Kod_błyndu",
+      "오른쪽": "Z_prawyj",
+      "왼쪽": "Z_lewyj",
+      "요소": "Elymynt",
+      "원문": "Kod_zdrzōdłowy",
+      "위": "Wiyrch",
+      "위치": "Położynie",
+      "유니코드": "Unikod",
+      "음수": "Ujymne",
+      "이동": "Przeniyś",
+      "이후": "Po",
+      "입력": "Wkludzanie",
+      "입력줄": "Wiersz_wkludzanio",
+      "자료형": "Zorta_danych",
+      "자바": "Java",
+      "잘못된암호": "Niynoleżne_hasło",
+      "잠금": "Zablokuj",
+      "장치": "Maszina",
+      "접속번호": "Numer_portu",
+      "정의": "Definicyjo",
+      "제한": "Limit",
+      "조건": "Warōnek",
+      "주소": "Adresa",
+      "줄간격": "Interlinijo",
+      "중지": "Zastow",
+      "쪽": "Strōna",
+      "참": "Prowda",
+      "참조": "Referyncyjo",
+      "창": "Ôkno",
+      "최근": "Niydowno_używane",
+      "최대": "Maksimum",
+      "최소": "Minimum",
+      "출력": "Wychōd",
+      "클래스경로": "Drōga_do_klas",
+      "통신": "Kōmunikacyjo",
+      "특수": "Ekstra_symbole",
+      "특수문자": "Znak_ekstra",
+      "파이썬": "Python",
+      "파일열기": "Ôtwōrz_zbiōr",
+      "패턴": "Muster",
+      "편집": "Edycyjo",
+      "표": "Tabula",
+      "플래그": "Fany",
+      "필드": "Pole",
+      "필드이름": "Miano_pola",
+      "함수": "Funkcyjo",
+      "합": "Suma",
+      "해상도": "Rozdzielczość",
+      "행": "Rzōnd",
+      "호스트": "host",
+      "화상": "Mapa_bitowo",
+      "확장": "Rozszyrzynie",
+      "활성": "Aktywno",
+      "활성화": "Włōncz"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "Postrzodek",
+      "ui/libreoffice/afed4dae060b4504"
+    ],
+    "간격": [
+      "Ôdstympy",
+      "ui/libreoffice/e94cca7ab8b39a8e"
+    ],
+    "값": [
+      "Werta",
+      "mw/redirect-value"
+    ],
+    "객체": [
+      "Ôbiekt",
+      "ui/libreoffice/b001ad042857ffca"
+    ],
+    "거리": [
+      "Ôdległość",
+      "ui/libreoffice/37855705d734b2a5"
+    ],
+    "거짓": [
+      "Fałsz",
+      "ui/libreoffice/6b1ce6e34b2305b9"
+    ],
+    "결과": [
+      "Wynik",
+      "ui/libreoffice/6323aada9addc500"
+    ],
+    "계승": [
+      "Faktorial",
+      "ui/libreoffice/311a447e7f828ad1"
+    ],
+    "고객": [
+      "Klijynt",
+      "ui/libreoffice/17e07a1dc6a36c83"
+    ],
+    "고유": [
+      "Unikatowy",
+      "ui/libreoffice/89ddbb084cd20ae5"
+    ],
+    "규칙": [
+      "regiel",
+      "wikt-native/Silesian",
+      {
+        "entry_language": "Silesian",
+        "form": "Regel",
+        "language": "de",
+        "relation": "borrowed"
+      }
+    ],
+    "그림": [
+      "Rysōnek",
+      "ui/libreoffice/f842b752840728ae"
+    ],
+    "글꼴": [
+      "Fōnt",
+      "ui/libreoffice/ca6a426d56096c7a"
+    ],
+    "글쇠판": [
+      "tastatura",
+      "wd/Q250"
+    ],
+    "글자": [
+      "Znak",
+      "ui/libreoffice/64c92fb6ba8ba473"
+    ],
+    "기계": [
+      "maszyna",
+      "wikt-native/Silesian",
+      {
+        "entry_language": "Silesian",
+        "form": "Maschine",
+        "language": "de",
+        "relation": "borrowed"
+      }
+    ],
+    "기본": [
+      "wychodny",
+      "ui/libreoffice/5c9c93d4e79f013e"
+    ],
+    "기본값설정": [
+      "Nasztaluj wychodne",
+      "ui/libreoffice/f5c84436515557c6"
+    ],
+    "길이": [
+      "dugość",
+      "wd/P2043"
+    ],
+    "깊이": [
+      "Głymbia",
+      "ui/libreoffice/dbef70447901f730"
+    ],
+    "나중에": [
+      "Niyskorzij",
+      "ui/libreoffice/fd798b6e034b7a70"
+    ],
+    "내용": [
+      "Zawartość",
+      "ui/libreoffice/3d4a13fea62a09d9"
+    ],
+    "너비": [
+      "Szyrokość",
+      "ui/libreoffice/dc80f64ce14149bb"
+    ],
+    "넷째": [
+      "sztwŏrty",
+      "wikt-native/Silesian",
+      {
+        "entry_language": "Silesian",
+        "form": "cztwarty",
+        "language": "zlw-opl",
+        "relation": "inherited"
+      }
+    ],
+    "높이": [
+      "wysokość",
+      "wikt-native/Silesian"
+    ],
+    "다섯째": [
+      "piōnty",
+      "wikt-native/Silesian",
+      {
+        "entry_language": "Silesian",
+        "form": "piąty",
+        "language": "zlw-opl",
+        "relation": "inherited"
+      }
+    ],
+    "다음찾기": [
+      "Znojdź dalsze",
+      "ui/libreoffice/ad2a02f968f0eecc"
+    ],
+    "단어": [
+      "suowo",
+      "plm/28603212/szl-000"
+    ],
+    "닫기": [
+      "Zawrzij",
+      "ui/libreoffice/c524b245de422074"
+    ],
+    "대상": [
+      "Cyl",
+      "ui/libreoffice/449782fd8055d2a5"
+    ],
+    "도구": [
+      "Werkcojgi",
+      "mw/toolbox"
+    ],
+    "동기화": [
+      "Synchrōnizuj",
+      "ui/libreoffice/0765ddf50e17f654"
+    ],
+    "동작": [
+      "akcyjŏ",
+      "wikt-native/Silesian",
+      {
+        "entry_language": "Silesian",
+        "form": "Aktion",
+        "language": "de",
+        "relation": "borrowed"
+      }
+    ],
+    "둘": [
+      "dwa",
+      "wikt-native/Silesian",
+      {
+        "entry_language": "Silesian",
+        "form": "dwa",
+        "language": "zlw-opl",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "drugi",
+      "wikt-native/Silesian",
+      {
+        "entry_language": "Silesian",
+        "form": "drugi",
+        "language": "zlw-opl",
+        "relation": "inherited"
+      }
+    ],
+    "라이브러리": [
+      "Bibliotyka",
+      "ui/libreoffice/cb76cac3151e6a0b"
+    ],
+    "마침": [
+      "Skōńcz",
+      "ui/libreoffice/7fd4c35f8df13346"
+    ],
+    "매크로": [
+      "Makro",
+      "ui/libreoffice/63719ece4f25dcdf"
+    ],
+    "모드": [
+      "Tryb",
+      "ui/libreoffice/cfc8eb5420b43b26"
+    ],
+    "목록": [
+      "Wykoz",
+      "ui/libreoffice/26202130f57b1dd5"
+    ],
+    "무시": [
+      "Ignoruj",
+      "ui/libreoffice/e61d92fa4781193b"
+    ],
+    "문맥": [
+      "Kōntekst",
+      "ui/libreoffice/26e52601a5874f73"
+    ],
+    "밀리초": [
+      "milisekundy",
+      "cldr/duration-millisecond"
+    ],
+    "바꾸기": [
+      "Zastōmp",
+      "ui/libreoffice/e0ece8cfb85858ef"
+    ],
+    "바이트": [
+      "bajta",
+      "cldr/digital-byte"
+    ],
+    "방향": [
+      "richtōng",
+      "wikt-native/Silesian",
+      {
+        "entry_language": "Silesian",
+        "form": "Richtung",
+        "language": "de",
+        "relation": "borrowed"
+      }
+    ],
+    "배열": [
+      "Macierz",
+      "ui/libreoffice/c6f7f203368189ec"
+    ],
+    "배포": [
+      "Rozkłod",
+      "ui/libreoffice/955a34cb783ae2f2"
+    ],
+    "보기": [
+      "Widok",
+      "ui/libreoffice/65cceef74cf3d153"
+    ],
+    "보내기": [
+      "Wyślij",
+      "ui/libreoffice/1bac23feaf43a440"
+    ],
+    "보호": [
+      "Chrōń",
+      "ui/libreoffice/d3f370c7ab487442"
+    ],
+    "복사": [
+      "Skopiuj",
+      "ui/libreoffice/92f9781e5414ce2e"
+    ],
+    "붙여넣기": [
+      "Wraź",
+      "ui/libreoffice/135f3c292146c005"
+    ],
+    "붙임판": [
+      "Skrytka",
+      "ui/libreoffice/1fdb33ce9779ef52"
+    ],
+    "비트": [
+      "bitu",
+      "cldr/digital-bit"
+    ],
+    "사각형": [
+      "prostokůnt",
+      "wikt/rectangle"
+    ],
+    "사용자": [
+      "Używocz",
+      "ui/libreoffice/9cd3d59b8cc3afb0"
+    ],
+    "사전": [
+      "Słownik",
+      "ui/libreoffice/6115ee9293292e86"
+    ],
+    "새라이브러리": [
+      "Nowo bibliotyka",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "Nowe miano",
+      "ui/libreoffice/4db13c920910af6d"
+    ],
+    "색": [
+      "Farba",
+      "ui/libreoffice/3dde9a55dec2e4c9"
+    ],
+    "서버": [
+      "Serwer",
+      "ui/libreoffice/02de2a3293f4deb6"
+    ],
+    "서식": [
+      "Format",
+      "ui/libreoffice/74ec0397d624d287"
+    ],
+    "선택": [
+      "Zaznaczynie",
+      "ui/libreoffice/6a214e6919b31503"
+    ],
+    "선택사항": [
+      "Ôpcyje",
+      "ui/libreoffice/29c4cb07d8bf5f46"
+    ],
+    "설명": [
+      "Uopis",
+      "mw/listfiles_description"
+    ],
+    "설정": [
+      "Sztelōnki",
+      "ui/libreoffice/71c3cc03e54a78d6"
+    ],
+    "설치": [
+      "Zainstaluj",
+      "ui/libreoffice/0b15d9e8d32e2b4e"
+    ],
+    "성공": [
+      "sukces",
+      "wikt-native/Silesian",
+      {
+        "entry_language": "Silesian",
+        "form": "sukces",
+        "language": "pl",
+        "relation": "borrowed"
+      }
+    ],
+    "셋째": [
+      "trzeci",
+      "wikt-native/Silesian",
+      {
+        "entry_language": "Silesian",
+        "form": "trzeci",
+        "language": "zlw-opl",
+        "relation": "inherited"
+      }
+    ],
+    "소유자": [
+      "Posiedziciel",
+      "ui/libreoffice/ea2203320abc4eca"
+    ],
+    "소켓": [
+      "Gniozdo",
+      "ui/libreoffice/c195335caddc066e"
+    ],
+    "속성": [
+      "Atrybut",
+      "ui/libreoffice/54690b309ef065c6"
+    ],
+    "수": [
+      "ličba",
+      "plm/37301377/szl-000"
+    ],
+    "수정": [
+      "Modyfikuj",
+      "ui/libreoffice/c9c4ca6370b242f4"
+    ],
+    "순서": [
+      "Porzōndek",
+      "ui/libreoffice/9e8ba9fd344febf1"
+    ],
+    "시간": [
+      "czas",
+      "plm/28534963/szl-000"
+    ],
+    "아래": [
+      "Spodek",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "암호": [
+      "Hasło",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "gŏdka",
+      "wikt/language",
+      {
+        "entry_language": "Silesian",
+        "form": "gadka",
+        "language": "zlw-opl",
+        "relation": "inherited"
+      }
+    ],
+    "여백": [
+      "Margines",
+      "ui/libreoffice/b4e1982b0a284b03"
+    ],
+    "열": [
+      "Kolumna",
+      "ui/libreoffice/03661cf47f52b89e"
+    ],
+    "열기": [
+      "Ôtwōrz",
+      "ui/libreoffice/9a1a02a3c88d7952"
+    ],
+    "예제": [
+      "przikłŏd",
+      "wikt-native/Silesian"
+    ],
+    "오류": [
+      "Feler",
+      "ui/libreoffice/b50a6e41412bb184"
+    ],
+    "오류값": [
+      "Kod błyndu",
+      "ui/libreoffice/a676c1110a71c34f"
+    ],
+    "오른쪽": [
+      "Z prawyj",
+      "ui/libreoffice/b7d81ff3022e008d"
+    ],
+    "왼쪽": [
+      "Z lewyj",
+      "ui/libreoffice/66987b005f92fa4e"
+    ],
+    "요소": [
+      "Elymynt",
+      "ui/libreoffice/31ec6a2b1bad5b01"
+    ],
+    "원문": [
+      "Kod zdrzōdłowy",
+      "ui/libreoffice/406d822ed797f31f"
+    ],
+    "위": [
+      "Wiyrch",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "위치": [
+      "Położynie",
+      "ui/libreoffice/eeb059cb9a8c43fc"
+    ],
+    "유니코드": [
+      "Unikod",
+      "ui/libreoffice/680f90bb786e8f2c"
+    ],
+    "음수": [
+      "Ujymne",
+      "ui/libreoffice/c2742fbd8c63866e"
+    ],
+    "이동": [
+      "Przeniyś",
+      "ui/libreoffice/e8848168f6e0cb7d"
+    ],
+    "이름": [
+      "miano",
+      "wikt/name",
+      {
+        "entry_language": "Silesian",
+        "form": "*jьměno",
+        "language": "sla-pro",
+        "relation": "inherited"
+      }
+    ],
+    "이유": [
+      "prziczyna",
+      "wikt/reason"
+    ],
+    "이후": [
+      "Po",
+      "ui/libreoffice/b47c51753ad55bac"
+    ],
+    "입력": [
+      "Wkludzanie",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "입력줄": [
+      "Wiersz wkludzanio",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자료형": [
+      "Zorta danych",
+      "ui/libreoffice/412b3fe9613cb700"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "잘못된암호": [
+      "Niynoleżne hasło",
+      "ui/libreoffice/95fd8b8a9332b1a8"
+    ],
+    "잠금": [
+      "Zablokuj",
+      "ui/libreoffice/976c9c2982d4019a"
+    ],
+    "장치": [
+      "Maszina",
+      "ui/libreoffice/a0dbd79a3f0cdad9"
+    ],
+    "접속번호": [
+      "Numer portu",
+      "ui/libreoffice/9eb54facc7255ac2"
+    ],
+    "정수": [
+      "Cołkowito nůmera",
+      "wd/Q12503"
+    ],
+    "정의": [
+      "Definicyjo",
+      "ui/libreoffice/abce44ecd0e1a9de"
+    ],
+    "제한": [
+      "Limit",
+      "ui/libreoffice/407d857343cd6c8e"
+    ],
+    "조건": [
+      "Warōnek",
+      "ui/libreoffice/63e3e04968c904ad"
+    ],
+    "주소": [
+      "Adresa",
+      "ui/libreoffice/79baa0bea50b3651"
+    ],
+    "줄간격": [
+      "Interlinijo",
+      "ui/libreoffice/ad92a177b87bc511"
+    ],
+    "중지": [
+      "Zastow",
+      "ui/libreoffice/ce744045a2aecd35"
+    ],
+    "쪽": [
+      "Strōna",
+      "ui/libreoffice/d13f933c25dfef3f"
+    ],
+    "참": [
+      "Prowda",
+      "ui/libreoffice/9f9fa95c9ef33971"
+    ],
+    "참조": [
+      "Referyncyjo",
+      "ui/libreoffice/f1ed8142e63429c0"
+    ],
+    "창": [
+      "Ôkno",
+      "ui/libreoffice/a808b3d31c394191"
+    ],
+    "첫째": [
+      "piyrszy",
+      "wikt-native/Silesian"
+    ],
+    "초": [
+      "sekundy",
+      "cldr/duration-second"
+    ],
+    "최근": [
+      "Niydowno używane",
+      "ui/libreoffice/53b4b0deeccb5648"
+    ],
+    "최대": [
+      "Maksimum",
+      "ui/libreoffice/d9b6bb85e0bebf57"
+    ],
+    "최소": [
+      "Minimum",
+      "ui/libreoffice/5ff2eba703adde53"
+    ],
+    "출력": [
+      "Wychōd",
+      "ui/libreoffice/5da14f20831f17a5"
+    ],
+    "클래스경로": [
+      "Drōga do klas",
+      "ui/libreoffice/0fff8db88926b4da"
+    ],
+    "통신": [
+      "Kōmunikacyjo",
+      "ui/libreoffice/38d789ae55867e43"
+    ],
+    "특수": [
+      "Ekstra symbole",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "특수문자": [
+      "Znak ekstra",
+      "ui/libreoffice/a923eaa06550fd8c"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일": [
+      "Zbiōr",
+      "ui/libreoffice/bdd1944fbf2007a3"
+    ],
+    "파일열기": [
+      "Ôtwōrz zbiōr",
+      "ui/libreoffice/8ae1d0eb97097689"
+    ],
+    "판번호": [
+      "Wersjo",
+      "mw/version-software-version"
+    ],
+    "패턴": [
+      "Muster",
+      "ui/libreoffice/0003b802e13f5b90"
+    ],
+    "편집": [
+      "Edycyjo",
+      "ui/libreoffice/c56eb8ee6b09557b"
+    ],
+    "표": [
+      "Tabula",
+      "ui/libreoffice/976fe587f6e22673"
+    ],
+    "플래그": [
+      "Fany",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "필드": [
+      "Pole",
+      "ui/libreoffice/b427a068e777aff7"
+    ],
+    "필드이름": [
+      "Miano pola",
+      "ui/libreoffice/776ce4b391d532c3"
+    ],
+    "하나": [
+      "jedyn",
+      "wikt-native/Silesian",
+      {
+        "entry_language": "Silesian",
+        "form": "jeden",
+        "language": "zlw-opl",
+        "relation": "inherited"
+      }
+    ],
+    "함수": [
+      "Funkcyjo",
+      "ui/libreoffice/083119b3cf3092d6"
+    ],
+    "합": [
+      "Suma",
+      "ui/libreoffice/31cc81ab3ef514dc"
+    ],
+    "해상도": [
+      "Rozdzielczość",
+      "ui/libreoffice/e0edd315e51d9912"
+    ],
+    "행": [
+      "Rzōnd",
+      "ui/libreoffice/7168b46f550d4995"
+    ],
+    "호스트": [
+      "host",
+      "ui/libreoffice/0d95b52504a64ea2"
+    ],
+    "화상": [
+      "Mapa bitowo",
+      "ui/libreoffice/2af532a5d4e475c2"
+    ],
+    "화소": [
+      "piksela",
+      "cldr/graphics-pixel"
+    ],
+    "확장": [
+      "Rozszyrzynie",
+      "ui/libreoffice/106c083572856f38"
+    ],
+    "환경": [
+      "strzodowisko",
+      "wikt-native/Silesian"
+    ],
+    "활성": [
+      "Aktywno",
+      "ui/libreoffice/b6bf8199b6f7a122"
+    ],
+    "활성화": [
+      "Włōncz",
+      "ui/libreoffice/9b8c49f563888432"
+    ]
+  },
+  "dictionary_sources": {
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/afed4dae060b4504": {
+      "component": "sc",
+      "context": "databaroptions|axis_pos",
+      "korean": "가운데",
+      "msgid": "Middle",
+      "roles": [
+        "가운데"
+      ]
+    },
+    "ui/libreoffice/e94cca7ab8b39a8e": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "ui/libreoffice/b001ad042857ffca": {
+      "component": "sc",
+      "context": "CalcNotebookbar|FrameLabel",
+      "korean": "객체(~O)",
+      "msgid": "~Object",
+      "roles": [
+        "객체"
+      ]
+    },
+    "ui/libreoffice/37855705d734b2a5": {
+      "component": "svx",
+      "context": "docking3deffects|label14",
+      "korean": "거리(_D)",
+      "msgid": "_Distance",
+      "roles": [
+        "거리"
+      ]
+    },
+    "ui/libreoffice/6b1ce6e34b2305b9": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_FALSE",
+      "korean": "거짓",
+      "msgid": "False",
+      "roles": [
+        "거짓"
+      ]
+    },
+    "ui/libreoffice/6323aada9addc500": {
+      "component": "sc",
+      "context": "SC_OPCODE_IFS_MS",
+      "korean": "결과",
+      "msgid": "Result",
+      "roles": [
+        "결과"
+      ]
+    },
+    "ui/libreoffice/311a447e7f828ad1": {
+      "component": "starmath",
+      "context": "RID_FACTX_HELP",
+      "korean": "계승",
+      "msgid": "Factorial",
+      "roles": [
+        "계승"
+      ]
+    },
+    "ui/libreoffice/17e07a1dc6a36c83": {
+      "component": "sfx2",
+      "context": "SFX_CB_PROPERTY_STRINGARRAY",
+      "korean": "고객",
+      "msgid": "Client",
+      "roles": [
+        "고객"
+      ]
+    },
+    "ui/libreoffice/89ddbb084cd20ae5": {
+      "component": "dbaccess",
+      "context": "indexdesigndialog|UNIQUE",
+      "korean": "고유(_U)",
+      "msgid": "_Unique",
+      "roles": [
+        "고유"
+      ]
+    },
+    "wikt-native/Silesian/regiel": {
+      "url": "https://en.wiktionary.org/wiki/regiel#Silesian",
+      "language": "szl"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/libreoffice/f842b752840728ae": {
+      "component": "svtools",
+      "context": "STR_DESCRIPTION_FACTORY_DRAW",
+      "korean": "그림",
+      "msgid": "Drawing",
+      "roles": [
+        "그림"
+      ]
+    },
+    "ui/libreoffice/ca6a426d56096c7a": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "글꼴",
+      "msgid": "Font",
+      "roles": [
+        "글꼴"
+      ]
+    },
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "ui/libreoffice/64c92fb6ba8ba473": {
+      "component": "cui",
+      "context": "bulletandposition|bulletft",
+      "korean": "글자:",
+      "msgid": "Character:",
+      "roles": [
+        "글자"
+      ]
+    },
+    "wikt-native/Silesian/maszyna": {
+      "url": "https://en.wiktionary.org/wiki/maszyna#Silesian",
+      "language": "szl"
+    },
+    "ui/libreoffice/5c9c93d4e79f013e": {
+      "component": "vcl",
+      "context": "SV_APP_DEFAULT",
+      "korean": "기본",
+      "msgid": "default",
+      "roles": [
+        "기본"
+      ]
+    },
+    "ui/libreoffice/f5c84436515557c6": {
+      "component": "dbaccess",
+      "context": "relationdialog|adddefault",
+      "korean": "기본값 설정(_D)",
+      "msgid": "Set _default",
+      "roles": [
+        "기본값설정"
+      ]
+    },
+    "wd/P2043": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2043.json",
+      "revision": 2581058780
+    },
+    "ui/libreoffice/dbef70447901f730": {
+      "component": "svx",
+      "context": "docking3deffects|depthft",
+      "korean": "깊이(_D)",
+      "msgid": "_Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "ui/libreoffice/fd798b6e034b7a70": {
+      "component": "dbaccess",
+      "context": "migrationwarndialog|later",
+      "korean": "나중에(_L)",
+      "msgid": "_Later",
+      "roles": [
+        "나중에"
+      ]
+    },
+    "ui/libreoffice/3d4a13fea62a09d9": {
+      "component": "svx",
+      "context": "classificationdialog|label-Content",
+      "korean": "내용",
+      "msgid": "Content",
+      "roles": [
+        "내용"
+      ]
+    },
+    "ui/libreoffice/dc80f64ce14149bb": {
+      "component": "svx",
+      "context": "compressgraphicdialog|label3",
+      "korean": "너비:",
+      "msgid": "Width:",
+      "roles": [
+        "너비"
+      ]
+    },
+    "wikt-native/Silesian/sztwŏrty": {
+      "url": "https://en.wiktionary.org/wiki/sztw%C5%8Frty#Silesian",
+      "language": "szl"
+    },
+    "wikt-native/Silesian/wysokość": {
+      "url": "https://en.wiktionary.org/wiki/wysoko%C5%9B%C4%87#Silesian",
+      "language": "szl"
+    },
+    "wikt-native/Silesian/piōnty": {
+      "url": "https://en.wiktionary.org/wiki/pi%C5%8Dnty#Silesian",
+      "language": "szl"
+    },
+    "ui/libreoffice/ad2a02f968f0eecc": {
+      "component": "svx",
+      "context": "findreplacedialog|search",
+      "korean": "다음 찾기(_X)",
+      "msgid": "Find Ne_xt",
+      "roles": [
+        "다음찾기"
+      ]
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "ui/libreoffice/c524b245de422074": {
+      "component": "xmlsecurity",
+      "context": "stock",
+      "korean": "닫기(_C)",
+      "msgid": "_Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "ui/libreoffice/449782fd8055d2a5": {
+      "component": "sc",
+      "context": "SC_OPCODE_FORECAST_ETS_ADD",
+      "korean": "대상",
+      "msgid": "Target",
+      "roles": [
+        "대상"
+      ]
+    },
+    "ui/libreoffice/0765ddf50e17f654": {
+      "component": "cui",
+      "context": "borderpage|sync",
+      "korean": "동기화",
+      "msgid": "Synchronize",
+      "roles": [
+        "동기화"
+      ]
+    },
+    "wikt-native/Silesian/akcyjŏ": {
+      "url": "https://en.wiktionary.org/wiki/akcyj%C5%8F#Silesian",
+      "language": "szl"
+    },
+    "wikt-native/Silesian/dwa": {
+      "url": "https://en.wiktionary.org/wiki/dwa#Silesian",
+      "language": "szl"
+    },
+    "wikt-native/Silesian/drugi": {
+      "url": "https://en.wiktionary.org/wiki/drugi#Silesian",
+      "language": "szl"
+    },
+    "ui/libreoffice/cb76cac3151e6a0b": {
+      "component": "cui",
+      "context": "STR_LIBRARY",
+      "korean": "라이브러리",
+      "msgid": "Library",
+      "roles": [
+        "라이브러리"
+      ]
+    },
+    "ui/libreoffice/7fd4c35f8df13346": {
+      "component": "svx",
+      "context": "RID_SVXSTR_RECOVERYONLY_FINISH",
+      "korean": "마침(~F)",
+      "msgid": "~Finish",
+      "roles": [
+        "마침"
+      ]
+    },
+    "ui/libreoffice/63719ece4f25dcdf": {
+      "component": "svx",
+      "context": "imapdialog|TBI_MACRO",
+      "korean": "매크로...",
+      "msgid": "Macro...",
+      "roles": [
+        "매크로"
+      ]
+    },
+    "ui/libreoffice/cfc8eb5420b43b26": {
+      "component": "svx",
+      "context": "docking3deffects|label22",
+      "korean": "모드(_M)",
+      "msgid": "_Mode",
+      "roles": [
+        "모드"
+      ]
+    },
+    "ui/libreoffice/26202130f57b1dd5": {
+      "component": "svx",
+      "context": "redlinecontrol|view",
+      "korean": "목록",
+      "msgid": "List",
+      "roles": [
+        "목록"
+      ]
+    },
+    "ui/libreoffice/e61d92fa4781193b": {
+      "component": "vcl",
+      "context": "SV_BUTTONTEXT_IGNORE",
+      "korean": "무시(~I)",
+      "msgid": "~Ignore",
+      "roles": [
+        "무시"
+      ]
+    },
+    "ui/libreoffice/26e52601a5874f73": {
+      "component": "cui",
+      "context": "optctlpage|numerals",
+      "korean": "문맥",
+      "msgid": "Context",
+      "roles": [
+        "문맥"
+      ]
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "ui/libreoffice/e0ece8cfb85858ef": {
+      "component": "svx",
+      "context": "RID_STR_DATANAV_SUBM_REPLACE",
+      "korean": "바꾸기: ",
+      "msgid": "Replace: ",
+      "roles": [
+        "바꾸기"
+      ]
+    },
+    "wikt-native/Silesian/richtōng": {
+      "url": "https://en.wiktionary.org/wiki/richt%C5%8Dng#Silesian",
+      "language": "szl"
+    },
+    "ui/libreoffice/c6f7f203368189ec": {
+      "component": "sc",
+      "context": "RID_FUNCTION_CATEGORIES",
+      "korean": "배열",
+      "msgid": "Array",
+      "roles": [
+        "배열"
+      ]
+    },
+    "ui/libreoffice/955a34cb783ae2f2": {
+      "component": "sc",
+      "context": "randomnumbergenerator|distribution-label",
+      "korean": "배포:",
+      "msgid": "Distribution:",
+      "roles": [
+        "배포"
+      ]
+    },
+    "ui/libreoffice/65cceef74cf3d153": {
+      "component": "sfx2",
+      "context": "STR_GID_VIEW",
+      "korean": "보기",
+      "msgid": "View",
+      "roles": [
+        "보기"
+      ]
+    },
+    "ui/libreoffice/1bac23feaf43a440": {
+      "component": "sfx2",
+      "context": "STR_PDF_EXPORT_SEND",
+      "korean": "보내기",
+      "msgid": "Send",
+      "roles": [
+        "보내기"
+      ]
+    },
+    "ui/libreoffice/d3f370c7ab487442": {
+      "component": "sfx2",
+      "context": "securityinfopage|protect",
+      "korean": "보호...",
+      "msgid": "Protect...",
+      "roles": [
+        "보호"
+      ]
+    },
+    "ui/libreoffice/92f9781e5414ce2e": {
+      "component": "vcl",
+      "context": "editmenu|copy",
+      "korean": "복사(_C)",
+      "msgid": "_Copy",
+      "roles": [
+        "복사"
+      ]
+    },
+    "ui/libreoffice/135f3c292146c005": {
+      "component": "vcl",
+      "context": "editmenu|paste",
+      "korean": "붙여넣기(_P)",
+      "msgid": "_Paste",
+      "roles": [
+        "붙여넣기"
+      ]
+    },
+    "ui/libreoffice/1fdb33ce9779ef52": {
+      "component": "sc",
+      "context": "notebookbar_groups|clipboardgrouplabel",
+      "korean": "클립보드",
+      "msgid": "Clipboard",
+      "roles": [
+        "붙임판"
+      ]
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "ui/libreoffice/9cd3d59b8cc3afb0": {
+      "component": "svx",
+      "context": "RID_SVXSTRARY_PAPERSIZE_DRAW",
+      "korean": "사용자",
+      "msgid": "User",
+      "roles": [
+        "사용자"
+      ]
+    },
+    "ui/libreoffice/6115ee9293292e86": {
+      "component": "svtools",
+      "context": "STR_SVT_COLLATE_DICTIONARY",
+      "korean": "사전",
+      "msgid": "Dictionary",
+      "roles": [
+        "사전"
+      ]
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/4db13c920910af6d": {
+      "component": "sc",
+      "context": "movecopysheet|newNameLabel",
+      "korean": "새 이름(_N)",
+      "msgid": "New _name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "ui/libreoffice/3dde9a55dec2e4c9": {
+      "component": "sc",
+      "context": "databaroptions|fill_type",
+      "korean": "색",
+      "msgid": "Color",
+      "roles": [
+        "색"
+      ]
+    },
+    "ui/libreoffice/02de2a3293f4deb6": {
+      "component": "sc",
+      "context": "SC_OPCODE_DDE",
+      "korean": "서버",
+      "msgid": "Server",
+      "roles": [
+        "서버"
+      ]
+    },
+    "ui/libreoffice/74ec0397d624d287": {
+      "component": "sfx2",
+      "context": "STR_GID_FORMAT",
+      "korean": "서식",
+      "msgid": "Format",
+      "roles": [
+        "서식"
+      ]
+    },
+    "ui/libreoffice/6a214e6919b31503": {
+      "component": "vcl",
+      "context": "printdialog|rbRangeSelection",
+      "korean": "선택(_S)",
+      "msgid": "_Selection",
+      "roles": [
+        "선택"
+      ]
+    },
+    "ui/libreoffice/29c4cb07d8bf5f46": {
+      "component": "sfx2",
+      "context": "STR_GID_OPTIONS",
+      "korean": "선택사항",
+      "msgid": "Options",
+      "roles": [
+        "선택사항"
+      ]
+    },
+    "ui/libreoffice/71c3cc03e54a78d6": {
+      "component": "svx",
+      "context": "adddataitemdialog|label4",
+      "korean": "설정",
+      "msgid": "Settings",
+      "roles": [
+        "설정"
+      ]
+    },
+    "ui/libreoffice/0b15d9e8d32e2b4e": {
+      "component": "desktop",
+      "context": "updatedialog|INSTALL",
+      "korean": "설치(_I)",
+      "msgid": "_Install",
+      "roles": [
+        "설치"
+      ]
+    },
+    "wikt-native/Silesian/sukces": {
+      "url": "https://en.wiktionary.org/wiki/sukces#Silesian",
+      "language": "szl"
+    },
+    "wikt-native/Silesian/trzeci": {
+      "url": "https://en.wiktionary.org/wiki/trzeci#Silesian",
+      "language": "szl"
+    },
+    "ui/libreoffice/ea2203320abc4eca": {
+      "component": "sfx2",
+      "context": "SFX_CB_PROPERTY_STRINGARRAY",
+      "korean": "소유자",
+      "msgid": "Owner",
+      "roles": [
+        "소유자"
+      ]
+    },
+    "ui/libreoffice/c195335caddc066e": {
+      "component": "dbaccess",
+      "context": "generalspecialjdbcdetailspage|socketLabel",
+      "korean": "소켓:",
+      "msgid": "Socket:",
+      "roles": [
+        "소켓"
+      ]
+    },
+    "ui/libreoffice/54690b309ef065c6": {
+      "component": "svx",
+      "context": "RID_STR_ATTRIBUTE",
+      "korean": "속성",
+      "msgid": "Attribute",
+      "roles": [
+        "속성"
+      ]
+    },
+    "ui/libreoffice/c9c4ca6370b242f4": {
+      "component": "svx",
+      "context": "chinesedictionary|modify",
+      "korean": "수정(_M)",
+      "msgid": "_Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/9e8ba9fd344febf1": {
+      "component": "dbaccess",
+      "context": "sortdialog|label6",
+      "korean": "순서",
+      "msgid": "Order",
+      "roles": [
+        "순서"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "ui/libreoffice/b4e1982b0a284b03": {
+      "component": "cui",
+      "context": "qrcodegen|label_margin",
+      "korean": "여백:",
+      "msgid": "Margin:",
+      "roles": [
+        "여백"
+      ]
+    },
+    "ui/libreoffice/03661cf47f52b89e": {
+      "component": "svx",
+      "context": "colsmenu|column",
+      "korean": "열...",
+      "msgid": "Column...",
+      "roles": [
+        "열"
+      ]
+    },
+    "ui/libreoffice/9a1a02a3c88d7952": {
+      "component": "vcl",
+      "context": "SV_BUTTONTEXT_OPEN",
+      "korean": "열기(_O)",
+      "msgid": "~Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt-native/Silesian/przikłŏd": {
+      "url": "https://en.wiktionary.org/wiki/przik%C5%82%C5%8Fd#Silesian",
+      "language": "szl"
+    },
+    "ui/libreoffice/b50a6e41412bb184": {
+      "component": "vcl",
+      "context": "SV_MSGBOX_ERROR",
+      "korean": "오류",
+      "msgid": "Error",
+      "roles": [
+        "오류"
+      ]
+    },
+    "ui/libreoffice/a676c1110a71c34f": {
+      "component": "dbaccess",
+      "context": "STR_EXCEPTION_ERRORCODE",
+      "korean": "오류 코드",
+      "msgid": "Error code",
+      "roles": [
+        "오류값"
+      ]
+    },
+    "ui/libreoffice/b7d81ff3022e008d": {
+      "component": "svx",
+      "context": "RID_SVXITEMS_PAGE_USAGE_RIGHT",
+      "korean": "오른쪽",
+      "msgid": "Right",
+      "roles": [
+        "오른쪽"
+      ]
+    },
+    "ui/libreoffice/66987b005f92fa4e": {
+      "component": "svx",
+      "context": "RID_SVXITEMS_PAGE_USAGE_LEFT",
+      "korean": "왼쪽",
+      "msgid": "Left",
+      "roles": [
+        "왼쪽"
+      ]
+    },
+    "ui/libreoffice/31ec6a2b1bad5b01": {
+      "component": "svx",
+      "context": "RID_STR_ELEMENT",
+      "korean": "요소",
+      "msgid": "Element",
+      "roles": [
+        "요소"
+      ]
+    },
+    "ui/libreoffice/406d822ed797f31f": {
+      "component": "svtools",
+      "context": "STR_DESCRIPTION_SOURCEFILE",
+      "korean": "원본 코드",
+      "msgid": "Source code",
+      "roles": [
+        "원문"
+      ]
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/libreoffice/eeb059cb9a8c43fc": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "위치",
+      "msgid": "Position",
+      "roles": [
+        "위치"
+      ]
+    },
+    "ui/libreoffice/680f90bb786e8f2c": {
+      "component": "svtools",
+      "context": "STR_SVT_COLLATE_UNICODE",
+      "korean": "유니코드",
+      "msgid": "Unicode",
+      "roles": [
+        "유니코드"
+      ]
+    },
+    "ui/libreoffice/c2742fbd8c63866e": {
+      "component": "sfx2",
+      "context": "editdurationdialog|negative",
+      "korean": "음수(_N)",
+      "msgid": "_Negative",
+      "roles": [
+        "음수"
+      ]
+    },
+    "ui/libreoffice/e8848168f6e0cb7d": {
+      "component": "sc",
+      "context": "STR_UNDO_MOVE",
+      "korean": "이동",
+      "msgid": "Move",
+      "roles": [
+        "이동"
+      ]
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "wikt/reason": {
+      "url": "https://en.wiktionary.org/wiki/reason#English"
+    },
+    "ui/libreoffice/b47c51753ad55bac": {
+      "component": "cui",
+      "context": "numberingoptionspage|suffixft",
+      "korean": "이후:",
+      "msgid": "After:",
+      "roles": [
+        "이후"
+      ]
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "ui/libreoffice/412b3fe9613cb700": {
+      "component": "svx",
+      "context": "adddataitemdialog|datatypeft",
+      "korean": "데이터 형식(_D):",
+      "msgid": "_Data type:",
+      "roles": [
+        "자료형"
+      ]
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "ui/libreoffice/95fd8b8a9332b1a8": {
+      "component": "svx",
+      "context": "RID_SVXSTR_ERR_OLD_PASSWD",
+      "korean": "잘못된 암호",
+      "msgid": "Invalid password",
+      "roles": [
+        "잘못된암호"
+      ]
+    },
+    "ui/libreoffice/976c9c2982d4019a": {
+      "component": "sc",
+      "context": "notebookbar_groups|lockb",
+      "korean": "잠금",
+      "msgid": "Lock",
+      "roles": [
+        "잠금"
+      ]
+    },
+    "ui/libreoffice/a0dbd79a3f0cdad9": {
+      "component": "vcl",
+      "context": "printerpropertiesdialog|device",
+      "korean": "장치",
+      "msgid": "Device",
+      "roles": [
+        "장치"
+      ]
+    },
+    "ui/libreoffice/9eb54facc7255ac2": {
+      "component": "dbaccess",
+      "context": "generalspecialjdbcdetailspage|label3",
+      "korean": "포트 번호(_P):",
+      "msgid": "_Port number:",
+      "roles": [
+        "접속번호"
+      ]
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "ui/libreoffice/abce44ecd0e1a9de": {
+      "component": "dbaccess",
+      "context": "copytablepage|def",
+      "korean": "정의(_I)",
+      "msgid": "Def_inition",
+      "roles": [
+        "정의"
+      ]
+    },
+    "ui/libreoffice/407d857343cd6c8e": {
+      "component": "dbaccess",
+      "context": "querypropertiesdialog|limit-label",
+      "korean": "제한:",
+      "msgid": "Limit:",
+      "roles": [
+        "제한"
+      ]
+    },
+    "ui/libreoffice/63e3e04968c904ad": {
+      "component": "svx",
+      "context": "adddataitemdialog|calculatecond",
+      "korean": "조건",
+      "msgid": "Condition",
+      "roles": [
+        "조건"
+      ]
+    },
+    "ui/libreoffice/79baa0bea50b3651": {
+      "component": "svx",
+      "context": "imapdialog|urlft",
+      "korean": "주소:",
+      "msgid": "Address:",
+      "roles": [
+        "주소"
+      ]
+    },
+    "ui/libreoffice/ad92a177b87bc511": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "줄 간격",
+      "msgid": "Line spacing",
+      "roles": [
+        "줄간격"
+      ]
+    },
+    "ui/libreoffice/ce744045a2aecd35": {
+      "component": "sc",
+      "context": "erroralerttabpage|actionCB",
+      "korean": "중지",
+      "msgid": "Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "ui/libreoffice/d13f933c25dfef3f": {
+      "component": "sc",
+      "context": "pagetemplatedialog|page",
+      "korean": "쪽",
+      "msgid": "Page",
+      "roles": [
+        "쪽"
+      ]
+    },
+    "ui/libreoffice/9f9fa95c9ef33971": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_TRUE",
+      "korean": "참",
+      "msgid": "True",
+      "roles": [
+        "참"
+      ]
+    },
+    "ui/libreoffice/f1ed8142e63429c0": {
+      "component": "svx",
+      "context": "RID_STR_DATANAV_SUBM_REF",
+      "korean": "참조: ",
+      "msgid": "Reference: ",
+      "roles": [
+        "참조"
+      ]
+    },
+    "ui/libreoffice/a808b3d31c394191": {
+      "component": "sc",
+      "context": "tpviewpage|label5",
+      "korean": "창",
+      "msgid": "Window",
+      "roles": [
+        "창"
+      ]
+    },
+    "wikt-native/Silesian/piyrszy": {
+      "url": "https://en.wiktionary.org/wiki/piyrszy#Silesian",
+      "language": "szl"
+    },
+    "ui/libreoffice/53b4b0deeccb5648": {
+      "component": "sfx2",
+      "context": "charmapcontrol|label2",
+      "korean": "최근",
+      "msgid": "Recent",
+      "roles": [
+        "최근"
+      ]
+    },
+    "ui/libreoffice/d9b6bb85e0bebf57": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최대",
+      "msgid": "Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "ui/libreoffice/5ff2eba703adde53": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최소",
+      "msgid": "Minimum",
+      "roles": [
+        "최소"
+      ]
+    },
+    "ui/libreoffice/5da14f20831f17a5": {
+      "component": "dbaccess",
+      "context": "directsqldialog|label3",
+      "korean": "출력",
+      "msgid": "Output",
+      "roles": [
+        "출력"
+      ]
+    },
+    "ui/libreoffice/0fff8db88926b4da": {
+      "component": "cui",
+      "context": "javaclasspathdialog|JavaClassPath",
+      "korean": "클래스 경로",
+      "msgid": "Class Path",
+      "roles": [
+        "클래스경로"
+      ]
+    },
+    "ui/libreoffice/38d789ae55867e43": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_COMMUNICATION",
+      "korean": "통신",
+      "msgid": "Communication",
+      "roles": [
+        "통신"
+      ]
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "ui/libreoffice/a923eaa06550fd8c": {
+      "component": "cui",
+      "context": "spellingdialog|insert",
+      "korean": "특수 문자",
+      "msgid": "Special Character",
+      "roles": [
+        "특수문자"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "ui/libreoffice/bdd1944fbf2007a3": {
+      "component": "svtools",
+      "context": "STR_DESCRIPTION_FILE",
+      "korean": "파일",
+      "msgid": "File",
+      "roles": [
+        "파일"
+      ]
+    },
+    "ui/libreoffice/8ae1d0eb97097689": {
+      "component": "sfx2",
+      "context": "startcenter|open_all",
+      "korean": "파일 열기(_O)",
+      "msgid": "_Open File",
+      "roles": [
+        "파일열기"
+      ]
+    },
+    "ui/libreoffice/0003b802e13f5b90": {
+      "component": "svx",
+      "context": "RID_SVXSTR_PATTERN",
+      "korean": "패턴",
+      "msgid": "Pattern",
+      "roles": [
+        "패턴"
+      ]
+    },
+    "ui/libreoffice/c56eb8ee6b09557b": {
+      "component": "xmlsecurity",
+      "context": "stock",
+      "korean": "편집(_E)",
+      "msgid": "_Edit",
+      "roles": [
+        "편집"
+      ]
+    },
+    "ui/libreoffice/976fe587f6e22673": {
+      "component": "svx",
+      "context": "RID_RSC_TABWIN_PREFIX",
+      "korean": "표",
+      "msgid": "Table",
+      "roles": [
+        "표"
+      ]
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "ui/libreoffice/b427a068e777aff7": {
+      "component": "xmlsecurity",
+      "context": "certdetails|field",
+      "korean": "필드",
+      "msgid": "Field",
+      "roles": [
+        "필드"
+      ]
+    },
+    "ui/libreoffice/776ce4b391d532c3": {
+      "component": "sc",
+      "context": "pivotfilterdialog|label3",
+      "korean": "필드명",
+      "msgid": "Field name",
+      "roles": [
+        "필드이름"
+      ]
+    },
+    "wikt-native/Silesian/jedyn": {
+      "url": "https://en.wiktionary.org/wiki/jedyn#Silesian",
+      "language": "szl"
+    },
+    "ui/libreoffice/083119b3cf3092d6": {
+      "component": "sc",
+      "context": "SC_OPCODE_AGGREGATE",
+      "korean": "함수",
+      "msgid": "Function",
+      "roles": [
+        "함수"
+      ]
+    },
+    "ui/libreoffice/31cc81ab3ef514dc": {
+      "component": "svx",
+      "context": "functionmenu|sum",
+      "korean": "합",
+      "msgid": "Sum",
+      "roles": [
+        "합"
+      ]
+    },
+    "ui/libreoffice/e0edd315e51d9912": {
+      "component": "svx",
+      "context": "compressgraphicdialog|label22",
+      "korean": "해상도",
+      "msgid": "Resolution",
+      "roles": [
+        "해상도"
+      ]
+    },
+    "ui/libreoffice/7168b46f550d4995": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "행",
+      "msgid": "Row",
+      "roles": [
+        "행"
+      ]
+    },
+    "ui/libreoffice/0d95b52504a64ea2": {
+      "component": "svtools",
+      "context": "STR_SVT_HOST",
+      "korean": "호스트",
+      "msgid": "host",
+      "roles": [
+        "호스트"
+      ]
+    },
+    "ui/libreoffice/2af532a5d4e475c2": {
+      "component": "svx",
+      "context": "RID_SVXSTR_BITMAP",
+      "korean": "비트맵",
+      "msgid": "Bitmap",
+      "roles": [
+        "화상"
+      ]
+    },
+    "ui/libreoffice/106c083572856f38": {
+      "component": "desktop",
+      "context": "RID_STR_PACKAGE_BUNDLE",
+      "korean": "확장",
+      "msgid": "Extension",
+      "roles": [
+        "확장"
+      ]
+    },
+    "wikt-native/Silesian/strzodowisko": {
+      "url": "https://en.wiktionary.org/wiki/strzodowisko#Silesian",
+      "language": "szl"
+    },
+    "ui/libreoffice/b6bf8199b6f7a122": {
+      "component": "svx",
+      "context": "imapdialog|TBI_ACTIVE",
+      "korean": "활성",
+      "msgid": "Active",
+      "roles": [
+        "활성"
+      ]
+    },
+    "ui/libreoffice/9b8c49f563888432": {
+      "component": "desktop",
+      "context": "RID_CTX_ITEM_ENABLE",
+      "korean": "활성화(~E)",
+      "msgid": "~Enable",
+      "roles": [
+        "활성화"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_suowo",
+      "subject_role": "단어",
+      "attestation": [
+        "suowo",
+        "plm/28603212/szl-000"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_gŏdka",
+      "subject_role": "언어",
+      "attestation": [
+        "gŏdka",
+        "wikt/language",
+        {
+          "entry_language": "Silesian",
+          "form": "gadka",
+          "language": "zlw-opl",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

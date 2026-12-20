@@ -18,3 +18,14 @@ void 자바출력(kompjuter_Word data_pożizzjoni,int 수치,int 줄바꿈){
 }
 kompjuter_Word 자바파일쓰기(kompjuter_Word mogħdija,kompjuter_Word VALUE){const char*string_data=(const char*)VALUE;unsigned element_COUNT=tul_VALUE(string_data);int fajl_handle=fetaħ_fajl((const char*)mogħdija,쓰기전용|없으면만들기|내용비우기,0600);if(fajl_handle<0)자바실패();int 반환값=kiteb_fajl_data(fajl_handle,string_data,element_COUNT);agħlaq_fajl(fajl_handle);if(반환값!=(int)element_COUNT)자바실패();return 0;}
 kompjuter_Word 자바파일읽기(kompjuter_Word mogħdija){int fajl_handle=fetaħ_fajl((const char*)mogħdija,qari_biss_VALUE,0);if(fajl_handle<0)자바실패();int element_COUNT=fajl_daqqas(fajl_handle);if(element_COUNT<0||element_COUNT>16384||(unsigned)(element_COUNT+8)/8>8192-사용량)자바실패();char*data_pożizzjoni=(char*)(동적기억공간+사용량);사용량+=(element_COUNT+8)/8;int 반환값=파일자료읽기(fajl_handle,data_pożizzjoni,element_COUNT);agħlaq_fajl(fajl_handle);if(반환값!=element_COUNT)자바실패();data_pożizzjoni[element_COUNT]=0;return (kompjuter_Word)data_pożizzjoni;}
+
+extern __typeof__(자바길이) jlength __attribute__((alias("자바길이")));
+extern __typeof__(자바꺼내기) jpop __attribute__((alias("자바꺼내기")));
+extern __typeof__(자바나누기) jdivide __attribute__((alias("자바나누기")));
+extern __typeof__(자바배열) jarray __attribute__((alias("자바배열")));
+extern __typeof__(자바색인) jindex __attribute__((alias("자바색인")));
+extern __typeof__(자바실패) jfail __attribute__((alias("자바실패")));
+extern __typeof__(자바쌓기) jpush __attribute__((alias("자바쌓기")));
+extern __typeof__(자바출력) jprint __attribute__((alias("자바출력")));
+extern __typeof__(자바파일쓰기) jfwrite __attribute__((alias("자바파일쓰기")));
+extern __typeof__(자바파일읽기) jfread __attribute__((alias("자바파일읽기")));

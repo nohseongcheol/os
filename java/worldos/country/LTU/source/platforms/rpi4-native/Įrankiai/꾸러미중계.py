@@ -31,7 +31,7 @@ def tikrinti_kelias(Pavadinimas_2, diegimas_kelias=True):
     if '\\' in Pavadinimas_2 or any(ord(simbolis_VALUE_068c2631) < 32 or ord(simbolis_VALUE_068c2631) == 127 for simbolis_VALUE_068c2631 in Pavadinimas_2):
         raise ValueError('잘못된 paketas KELIAS 문자')
     if diegimas_kelias and (len(('/lib/' + Pavadinimas_2).encode()) > 63 or Pavadinimas_2 in ('Lietuvių.py', 'paketas.py')):
-        raise ValueError('paketas KELIAS 제한 또는 numatytoji_reikšmė biblioteka 충돌: ' + Pavadinimas_2)
+        raise ValueError('paketas KELIAS Riba 또는 numatytoji_reikšmė biblioteka 충돌: ' + Pavadinimas_2)
     return Pavadinimas_2
 
 
@@ -43,7 +43,7 @@ def išskleisti_794097ae(Failas_įrašas_pavadinimas, duomenys, Pavadinimas_2, v
         if KELIAS in 파일들:
             raise ValueError('중복 paketas KELIAS: ' + KELIAS)
         if len(Turinys_VALUE) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + KELIAS)
+            raise ValueError('파일당 16 KiB Riba 초과: ' + KELIAS)
         Turinys_VALUE.decode('utf-8')
         파일들[KELIAS] = Turinys_VALUE
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def išskleisti_794097ae(Failas_įrašas_pavadinimas, duomenys, Pavadinimas_2, v
         with zipfile.ZipFile(io.BytesIO(duomenys)) as paketas:
             항목들 = paketas.infolist()
             if len(항목들) > 256 or sum(įrašas_VALUE.file_size for įrašas_VALUE in 항목들) > 1048576:
-                raise ValueError('Archyvas_VALUE išleisti_Saugykla Dydis 제한 초과')
+                raise ValueError('Archyvas_VALUE išleisti_Saugykla Dydis Riba 초과')
             atvejis_Sąrašas = [įrašas_VALUE for įrašas_VALUE in 항목들 if įrašas_VALUE.filename.endswith('.dist-info/WHEEL')]
             if len(atvejis_Sąrašas) != 1:
                 raise ValueError('wheel sutarties_vertė 명세가 필요합니다.')
@@ -83,7 +83,7 @@ def išskleisti_794097ae(Failas_įrašas_pavadinimas, duomenys, Pavadinimas_2, v
                 įrašas_COUNT += 1
                 bendras_dydis += įrašas_VALUE.size
                 if įrašas_COUNT > 256 or bendras_dydis > 1048576:
-                    raise ValueError('Archyvas_VALUE išleisti_Saugykla Dydis 제한 초과')
+                    raise ValueError('Archyvas_VALUE išleisti_Saugykla Dydis Riba 초과')
                 tikrinti_kelias(įrašas_VALUE.name, False)
                 부분들 = įrašas_VALUE.name.split('/')
                 뿌리들.add(부분들[0])
@@ -121,7 +121,7 @@ def 웹읽기(ADDRESS, 한도):
             raise ValueError('예상하지 않은 paskirstymas_VALUE ADDRESS judėti_VALUE')
         duomenys = atsakyti.read(한도 + 1)
     if len(duomenys) > 한도:
-        raise ValueError('paskirstymas_VALUE Failas Dydis 제한 초과')
+        raise ValueError('paskirstymas_VALUE Failas Dydis Riba 초과')
     return duomenys
 
 

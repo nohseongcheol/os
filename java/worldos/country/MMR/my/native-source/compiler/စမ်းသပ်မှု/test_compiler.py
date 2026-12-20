@@ -119,14 +119,14 @@ class ကိုယ်ပိုင်စမ်းသပ်(unittest.TestCase):
 
     def test_switch와재귀(self):
         self.자바대조('''public class စမ်းသပ်မှု {
-            static int 계승(int တန်ဖိုး) { return တန်ဖိုး <= 1 ? 1 : တန်ဖိုး * 계승(တန်ဖိုး - 1); }
+            static int ဖက်တိုရီရယ်(int တန်ဖိုး) { return တန်ဖိုး <= 1 ? 1 : တန်ဖိုး * ဖက်တိုရီရယ်(တန်ဖိုး - 1); }
             static int 연속(int တန်ဖိုး) {
                 switch (တန်ဖိုး) { case 0: return 3; case 1: return 5; case 2: return 7; default: return 11; }
             }
             static int 드문(int တန်ဖိုး) {
                 switch (တန်ဖိုး) { case -1000: return 17; case 5000: return 23; default: return 31; }
             }
-            public static int လုပ်ဆောင်() { return (계승(5) + 연속(0) + 연속(2) + 연속(9) + 드문(-1000) + 드문(0)) % 251; }
+            public static int လုပ်ဆောင်() { return (ဖက်တိုရီရယ်(5) + 연속(0) + 연속(2) + 연속(9) + 드문(-1000) + 드문(0)) % 251; }
         }''')
 
     def test_wide지역변수(self):
@@ -197,6 +197,9 @@ class ကိုယ်ပိုင်စမ်းသပ်(unittest.TestCase):
         self.မူရင်းကုဒ်ဘာသာပြန်(မူရင်းကုဒ်, အောင်မြင်မှုတန်ဖိုး=False, ထုတ်ပေးတန်ဖိုး='bad;name=စမ်းသပ်မှု.ခေါ်လုပ်')
         self.မူရင်းကုဒ်ဘာသာပြန်(မူရင်းကုဒ်, အောင်မြင်မှုတန်ဖိုး=False, ထုတ်ပေးတန်ဖိုး='missing=စမ်းသပ်မှု.없음')
 
+
+
+ကိုယ်ပိုင်စမ်းသပ်.test_ELFနှင့်သီးခြားလုပ်ဆောင်မှုစမ်းသပ် = ကိုယ်ပိုင်စမ်းသပ်.ELFနှင့်သီးခြားလုပ်ဆောင်မှုစမ်းသပ်
 
 if __name__ == '__main__':
     unittest.main()

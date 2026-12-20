@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""нақты_деректер ring 3 ELF/орналастыру UDP 왕복/қорғау_мән Қате/уақыт_мән 제한/잘못된 ELF를 검증한다."""
+"""нақты_деректер ring 3 ELF/орналастыру UDP 왕복/қорғау_мән Қате/уақыт_мән Шегі/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -47,8 +47,8 @@ class виртуалды_машина:
             self.Жабу()
             raise
 
-    def күту_күйі(self, 문구, Орындау_2=0, 제한=15):
-        끝 = time.monotonic() + 제한
+    def күту_күйі(self, 문구, Орындау_2=0, Шегі=15):
+        끝 = time.monotonic() + Шегі
         while time.monotonic() < 끝:
             if 문구.encode() in self.журнал_жол[Орындау_2:]:
                 return self.журнал_жол[Орындау_2:].decode('utf-8', 'replace')
@@ -220,7 +220,7 @@ def орындау_пәрмен():
                     компьютер.Команда('run ' + Аты, ['Exit: ' + str(күй_мән)])
                     компьютер.Команда('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 НӘТИЖЕ['protection'] = компьютер.журнал_жол.decode()
-                print('PASS: пайдаланушы Жад_деректер/포트 격리, 잘못된 меңзер/ELF, CPU ерекшелік, 무한 спринт_мән 제한', flush=True)
+                print('PASS: пайдаланушы Жад_деректер/포트 격리, 잘못된 меңзер/ELF, CPU ерекшелік, 무한 спринт_мән Шегі', flush=True)
             finally:
                 (Орны / 'build/보호시험-last.log').write_bytes(компьютер.журнал_жол)
                 компьютер.Жабу()

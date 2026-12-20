@@ -38,5 +38,87 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "둘": "bɛ́pay",
+      "하나": "ɛ́mɔt",
+      "오른쪽": "awɔ́_nnɛ́m",
+      "이름": "nyɛ́n",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "둘": [
+      "bɛ́pay",
+      "number-tables/kenyang.htm"
+    ],
+    "오른쪽": [
+      "awɔ́ nnɛ́m",
+      "wikt-fr/39873729/0"
+    ],
+    "이름": [
+      "nyɛ́n",
+      "wikt-fr/39970471/0"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ɛ́mɔt",
+      "number-tables/kenyang.htm"
+    ]
+  },
+  "dictionary_sources": {
+    "number-tables/kenyang.htm": {
+      "language": "Kenyang",
+      "sha256": "5e0b5ee47d708b38eaf3c2865a82951e59bae9bf03225c8212998127f2f38f89",
+      "url": "https://www.omniglot.com/language/numbers/kenyang.htm"
+    },
+    "wikt-fr/39873729/0": {
+      "entry": "droite",
+      "role": "오른쪽",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39873729"
+    },
+    "wikt-fr/39970471/0": {
+      "entry": "nom",
+      "role": "이름",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39970471"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
   }
 }

@@ -54,8 +54,8 @@ def Kör():
         with brygga_Typ(portnummer,Capture=True,gäst_ADRESS=ipTestText('10.0.2.20'),värd_ADRESS='127.0.0.2') as brygga_värde:
             Process_värde=subprocess.Popen(kommando()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(kontroll_väg)]+brygga_värde.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             VÄLJ_objekt=selectors.DefaultSelector();VÄLJ_objekt.register(Process_värde.stdout,selectors.EVENT_READ)
-            def få(visa_värde,Kör=0,제한=45):
-                끝=time.monotonic()+제한
+            def få(visa_värde,Kör=0,Gräns=45):
+                끝=time.monotonic()+Gräns
                 while visa_värde not in LOG_POST[Kör:]:
                     if time.monotonic()>끝 or Process_värde.poll() is not None:raise AssertionError('Missing '+repr(visa_värde)+'\n'+LOG_POST[Kör:].decode('utf-8','replace'))
                     for Nyckel_värde,_ in VÄLJ_objekt.select(.1):

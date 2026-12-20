@@ -26,8 +26,8 @@ def Futtatás():
         végrehajtható_Fájl=KR_adat/'Stream_ÉRTÉK.elf'
         subprocess.check_call(['python3',str(fejlesztőkészlet/'compile.py'),str(fejlesztőkészlet/'examples/Stream_ÉRTÉK.c'),'-o',str(végrehajtható_Fájl)])
         végrehajt_parancs('c-stream-queues',végrehajtható_Fájl,[],'C posix-kor 연결형 kommunikáció PASS')
-        végrehajt_parancs('korean-python',teendő_gyök/'예제/한글코딩/인사.py',['--include',str(teendő_gyök/'예제/한글코딩/magyar.py')],'안녕하세요 누리')
-        végrehajt_parancs('guest-korean-javac',teendő_gyök/'예제/한글코딩/인사.java',[],'안녕하세요 · összesen_ÉRTÉK=42')
+        végrehajt_parancs('korean-python',teendő_gyök/'példa/한글코딩/인사.py',['--include',str(teendő_gyök/'példa/한글코딩/magyar.py')],'안녕하세요 누리')
+        végrehajt_parancs('guest-korean-javac',teendő_gyök/'példa/한글코딩/인사.java',[],'안녕하세요 · összesen_ÉRTÉK=42')
         ellenőrzés_jelent['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(KR_adat/'report.json').write_text(json.dumps(ellenőrzés_jelent,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':Futtatás()

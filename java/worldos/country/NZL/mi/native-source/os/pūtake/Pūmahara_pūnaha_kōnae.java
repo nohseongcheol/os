@@ -56,13 +56,13 @@ public final class Pūmahara_pūnaha_kōnae {
             : "임시 Kōnae 8칸, 파일당 16384바이트; 다시 시작하면 사라짐\n");
     }
 
-    static void tono(int[] 입력, int whakahaere, int roa_uara, int hohenga) {
-        while (whakahaere < roa_uara && 입력[whakahaere] == ' ') whakahaere++;
+    static void tono(int[] kōkuhunga, int whakahaere, int roa_uara, int hohenga) {
+        while (whakahaere < roa_uara && kōkuhunga[whakahaere] == ' ') whakahaere++;
         int 끝 = roa_uara;
-        while (끝 > whakahaere && 입력[끝 - 1] == ' ') 끝--;
+        while (끝 > whakahaere && kōkuhunga[끝 - 1] == ' ') 끝--;
         int 수 = 끝 - whakahaere;
         if (수 < 1 || 수 > 63) { TEXT_Tauranga.Tuhia("올바르지 않은 Kōnae Ingoa\n"); return; }
-        for (int kāniwha_tāurunga = 0; kāniwha_tāurunga < 64; kāniwha_tāurunga++) Ingoa[kāniwha_tāurunga] = kāniwha_tāurunga < 수 ? 입력[whakahaere + kāniwha_tāurunga] : 0;
+        for (int kāniwha_tāurunga = 0; kāniwha_tāurunga < 64; kāniwha_tāurunga++) Ingoa[kāniwha_tāurunga] = kāniwha_tāurunga < 수 ? kōkuhunga[whakahaere + kāniwha_tāurunga] : 0;
         int INDEX = FIND_tāurunga(Ingoa, 수);
         if (INDEX == -22) { TEXT_Tauranga.Tuhia("올바르지 않은 Kōnae Ingoa\n"); return; }
         if (hohenga == 0) {
@@ -76,16 +76,16 @@ public final class Pūmahara_pūnaha_kōnae {
         } else { 이름들[INDEX * 64] = 0; rahi_Rārangi[INDEX] = 0; TEXT_Tauranga.Tuhia("파일을 지웠습니다\n"); }
     }
 
-    static boolean 정확(int[] 입력, int roa_uara, String 문구) {
+    static boolean 정확(int[] kōkuhunga, int roa_uara, String 문구) {
         if (roa_uara != 문구.length()) return false;
-        for (int kāniwha_tāurunga = 0; kāniwha_tāurunga < roa_uara; kāniwha_tāurunga++) if (입력[kāniwha_tāurunga] != 문구.charAt(kāniwha_tāurunga)) return false;
+        for (int kāniwha_tāurunga = 0; kāniwha_tāurunga < roa_uara; kāniwha_tāurunga++) if (kōkuhunga[kāniwha_tāurunga] != 문구.charAt(kāniwha_tāurunga)) return false;
         return true;
     }
 
-    static void 편집줄(int[] 입력, int roa_uara, boolean hononga_waipuke) {
-        if (정확(입력, roa_uara, ".cancel")) {
+    static void 편집줄(int[] kōkuhunga, int roa_uara, boolean hononga_waipuke) {
+        if (정확(kōkuhunga, roa_uara, ".cancel")) {
             편집중 = false; TEXT_Tauranga.Tuhia("취소했습니다. 원래 파일은 그대로입니다\n");
-        } else if (정확(입력, roa_uara, ".save")) {
+        } else if (정확(kōkuhunga, roa_uara, ".save")) {
             편집중 = false;
             if (waipuke_uara) { TEXT_Tauranga.Tuhia("입력이 너무 깁니다. 원래 파일은 그대로입니다\n"); return; }
             int 수 = 0;
@@ -95,7 +95,7 @@ public final class Pūmahara_pūnaha_kōnae {
             TEXT_Tauranga.수쓰기(mēhua); TEXT_Tauranga.문자(10);
         } else if (hononga_waipuke || roa_uara + 1 > 최대크기 - whakatika_rahi) waipuke_uara = true;
         else {
-            for (int 수 = 0; 수 < roa_uara; 수++) whakatika_uara[whakatika_rahi++] = 입력[수];
+            for (int 수 = 0; 수 < roa_uara; 수++) whakatika_uara[whakatika_rahi++] = kōkuhunga[수];
             whakatika_uara[whakatika_rahi++] = 10;
         }
     }

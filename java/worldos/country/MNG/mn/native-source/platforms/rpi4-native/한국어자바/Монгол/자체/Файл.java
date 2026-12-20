@@ -10,8 +10,8 @@ public final class Файл {
         FileInputStream урсгал_утга = new FileInputStream(Нэр);
         try {
             byte[] 임시 = new byte[16384]; int 수 = 0, утга;
-            while ((утга = урсгал_утга.read()) != -1) { if (수 == 임시.length) throw new 입출력예외("Файл Хэмжээ 제한"); 임시[수++] = (byte)утга; }
-            byte[] 결과 = new byte[수]; System.arraycopy(임시, 0, 결과, 0, 수); return 결과;
+            while ((утга = урсгал_утга.read()) != -1) { if (수 == 임시.length) throw new 입출력예외("Файл Хэмжээ Хязгаарлалт"); 임시[수++] = (byte)утга; }
+            byte[] дүн = new byte[수]; System.arraycopy(임시, 0, дүн, 0, 수); return дүн;
         } finally { урсгал_утга.close(); }
         } catch (java.io.IOException Алдаа) { throw 예외변환.оролт_гаралт(Алдаа); }
         catch (RuntimeException Алдаа) { throw 예외변환.Гүйцэтгэх_команд(Алдаа); }

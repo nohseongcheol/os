@@ -5,14 +5,14 @@
 void Maak_gereed_Netwerk(void);
 void 통신망살피기(void);
 int 통신끝점만들기(int TYPE_kategorie);
-int 망주소묶기(int lêer_handvatsel, uint32_t adres, unsigned 접속번호);
+int 망주소묶기(int lêer_handvatsel, uint32_t adres, unsigned Poortnommer);
 int 연결기다리기(int lêer_handvatsel);
 void 통신주소재사용(int lêer_handvatsel);
-int 망연결하기(int lêer_handvatsel, uint32_t adres, unsigned 접속번호);
+int 망연결하기(int lêer_handvatsel, uint32_t adres, unsigned Poortnommer);
 int 망연결받기(int lêer_handvatsel);
 int 통신읽기(int lêer_handvatsel, void *data, unsigned item_COUNT);
 int 통신쓰기(int lêer_handvatsel, const void *data, unsigned item_COUNT);
-int 전문보내기(int lêer_handvatsel, const void *data, unsigned item_COUNT, uint32_t adres, unsigned 접속번호);
+int 전문보내기(int lêer_handvatsel, const void *data, unsigned item_COUNT, uint32_t adres, unsigned Poortnommer);
 int 전문받기(int lêer_handvatsel, void *data, unsigned item_COUNT);
 unsigned 통신접속번호(int lêer_handvatsel);
 unsigned 상대접속번호(int lêer_handvatsel);

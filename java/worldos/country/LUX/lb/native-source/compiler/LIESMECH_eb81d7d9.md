@@ -20,10 +20,10 @@ Build_System Host: Linux, Python 3.6 이상, JDK 11 이상(`javac --release 8`),
 cd /home/user/jkoros/compiler
 make
 ./build/계산
-echo $?                  # 0이면 예제 시험 성공
+echo $?                  # 0이면 Beispill 시험 Erfolleg
 
 python3 컴파일러.py --target linux --entry 계산.Laf \
-    -o build/계산 예제/계산.java
+    -o build/계산 Beispill/계산.java
 
 make test
 ```
@@ -50,7 +50,7 @@ Java 파일은 필요한 클래스들을 한꺼번에 전달한다. 출력 옆�
 - `int`, `boolean`, `byte`, `short`, `char`의 32비트 계산 및 TYPE_VALUE CONVERT_VALUE.
 - statesch_VALUE 필드와 statesch_VALUE FUNCTION_VALUE, 매개변수·반환값, 재귀, 클래스별 지연 초기화와 initialiséieren Zyklus_VALUE.
 - 조건문, 반복문, 단락 평가, 삼항식, Ganzzuel `switch`, 넓은 lokal_Beräich 변수 인덱스.
-- 덧셈·뺄셈·곱셈·나눗셈·나머지·Bit_VALUE 연산과 verréckelen_VALUE. Java의 오버플로 및 `MIN_VALUE / -1` 동작을 유지한다.
+- Additioun·뺄셈·곱셈·나눗셈·나머지·Bit_VALUE 연산과 verréckelen_VALUE. Java의 오버플로 및 `MIN_VALUE / -1` 동작을 유지한다.
 - `int[]` generéieren·초기값 0·Längt_VALUE·읽기·schreiwen·Referenzen 비교. 256KiB 고정 ARRAY_VALUE 영역, 널/déifstellen_VALUE/d_Gréisst_veränneren/공간 검사.
 - Zeechefolleg_VALUE 리터럴과 `String` Referenzen, `length()` 및 `charAt()`. 문자열은 UTF-16 CODE_VALUE 단위로 저장하고 같은 리터럴은 공유한다. NUL 및 대리쌍도 시험한다.
 - 한국어 Klass_VALUE·FUNCTION_VALUE·변수·Fichier Numm.

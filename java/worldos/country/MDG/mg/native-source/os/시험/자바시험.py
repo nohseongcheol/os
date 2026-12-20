@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 실행, 실패/자원 경계 시험."""
+"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 실행, diso/자원 경계 시험."""
 import argparse
 import hashlib
 import json
@@ -10,27 +10,27 @@ import subprocess
 import sys
 import tempfile
 import time
-from 사용자통신시험 import 가상기계, 위치
+from 사용자통신시험 import 가상기계, petraka
 
 
-def 편집(기계, Anarana, 내용, 저장=True):
+def 편집(기계, Anarana, finaritra, 저장=True):
     Alefaso = len(기계.기록)
     기계.직렬.sendall(('edit ' + Anarana + '\n').encode())
     기계.기다림('...> ', Alefaso)
-    for 줄 in 내용.splitlines():
+    for 줄 in finaritra.splitlines():
         assert len(줄) <= 128
         Alefaso = len(기계.기록)
         기계.직렬.sendall((줄 + '\n').encode())
         기계.기다림('...> ', Alefaso)
     Alefaso = len(기계.기록)
     기계.직렬.sendall(b'.save\n' if 저장 else b'.cancel\n')
-    결과 = 기계.기다림('jkoros> ', Alefaso)
-    assert ('Saved:' if 저장 else 'Cancelled; original preserved') in 결과, 결과
+    vokatra = 기계.기다림('jkoros> ', Alefaso)
+    assert ('Saved:' if 저장 else 'Cancelled; original preserved') in vokatra, vokatra
 
 
 def 파일주소():
-    결과 = subprocess.check_output(['nm', '-n', str(위치 / 'build/kernel.elf')], universal_newlines=True)
-    for 줄 in 결과.splitlines():
+    vokatra = subprocess.check_output(['nm', '-n', str(petraka / 'build/kernel.elf')], universal_newlines=True)
+    for 줄 in vokatra.splitlines():
         if 줄.endswith(' ram_files'):
             return int(줄.split()[0], 16)
     raise AssertionError('ram_files symbol missing')
@@ -48,9 +48,9 @@ def 게스트파일(기계, 슬롯, Habe, LALANA):
     raise AssertionError('guest file export failed')
 
 
-def 실행시험(종류):
-    기계 = 가상기계(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, 망=False)
-    결과 = {}
+def 실행시험(lohavy):
+    기계 = 가상기계(petraka / ('build/kernel.elf' if lohavy == 'elf' else 'build/kernel.iso'), lohavy, tambajotra_informatika=False)
+    vokatra = {}
     try:
         기계.Baiko('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
         기계.Baiko('java -version', ['class 45..52 subset; not OpenJDK', 'Exit: 0'])
@@ -59,7 +59,7 @@ def 실행시험(종류):
         기계.Baiko('java Missing', ['cannot read class: -2', 'Exit: 1'])
         기계.Baiko('javac Missing.java', ['cannot read source: -2', 'Exit: 1'])
         기계.Baiko('javac Hello.class', ['expected FILE.java', 'Exit: 2'])
-        내용 = '''public class Calc {
+        finaritra = '''public class Calc {
  public static int fact(int n) {
   if (n <= 1) { return 1; } else { return n * fact(n - 1); }
  }
@@ -94,12 +94,12 @@ def 실행시험(종류):
   System.out.println(extra);
  }
 }'''
-        편집(기계, 'Calc.java', 내용)
+        편집(기계, 'Calc.java', finaritra)
         기계.Baiko('javac Calc.java', ['Compiled: Calc.class', 'Exit: 0'])
         기대 = ['720', '21', '0', 'true', 'false', 'true', '-2147483648', 'guest', '5', '2',
                 'sum=21', '12xfalse', 'logic=true', 'b', 'letter=b', '20']
         출력 = 기계.Baiko('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
-        결과['guest_output'] = 출력
+        vokatra['guest_output'] = 출력
         목록 = 기계.Baiko('ls', ['Calc.class'])
         Habe = int(re.search(r'Calc\.class\s+(\d+) bytes', 목록).group(1))
         with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as 폴더:
@@ -107,8 +107,8 @@ def 실행시험(종류):
             자료 = 게스트파일(기계, 3, Habe, LALANA)
             실제 = subprocess.check_output(['java', '-Xverify:all', '-cp', 폴더, 'Calc', '6', 'guest'], universal_newlines=True)
             assert 실제.splitlines() == 기대, 실제
-            결과['class_sha256'] = hashlib.sha256(자료).hexdigest()
-            결과['openjdk_output'] = 실제
+            vokatra['class_sha256'] = hashlib.sha256(자료).hexdigest()
+            vokatra['openjdk_output'] = 실제
         # 실패한 편집/컴파일은 기존 class를 보존한다.
         편집(기계, 'Calc.java', 'not Java at all', 저장=False)
         기계.Baiko('javac Calc.java', ['Compiled:', 'Exit: 0'])
@@ -127,7 +127,7 @@ def 실행시험(종류):
             기계.Baiko('javac Calc.java', ['javac error:', 'Exit: 1'])
             기계.Baiko('java Calc 6 guest', ['\r\n720\r\n', 'Exit: 0'])
         # 반복 실행은 사용자 힙/프레임을 매번 초기화한다.
-        for 수 in range(12):
+        for nomerao in range(12):
             기계.Baiko('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         기계.Baiko('java Calc nope guest', ['NumberFormatException', 'Exit: 1'])
         기계.Baiko('java Calc 6', ['ArrayIndexOutOfBoundsException', 'Exit: 1'])
@@ -151,14 +151,14 @@ def 실행시험(종류):
         기계.Baiko('.save', ['Too much input; original preserved'])
         기계.Baiko('javac Hello.java', ['Compiled:', 'Exit: 0'])
         편집(기계, 'Full.java', 'public class Full { public static void main(String[] args) {} }')
-        for 수 in range(3):
-            편집(기계, 'f' + str(수), 'occupied')
+        for nomerao in range(3):
+            편집(기계, 'f' + str(nomerao), 'occupied')
         기계.Baiko('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
         기계.Baiko('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in 기계.기록.decode('utf-8', 'replace')
-        결과['serial'] = 기계.기록.decode('utf-8', 'replace')
-        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
-        return 결과
+        vokatra['serial'] = 기계.기록.decode('utf-8', 'replace')
+        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(lohavy))
+        return vokatra
     finally:
         기계.hidio()
 
@@ -168,34 +168,34 @@ def 주코드(자료):
     위치값 = 8
     def 짧():
         nonlocal 위치값
-        값 = struct.unpack_from('>H', 자료, 위치값)[0]
+        Sanda = struct.unpack_from('>H', 자료, 위치값)[0]
         위치값 += 2
-        return 값
+        return Sanda
     def 정():
         nonlocal 위치값
-        값 = struct.unpack_from('>I', 자료, 위치값)[0]
+        Sanda = struct.unpack_from('>I', 자료, 위치값)[0]
         위치값 += 4
-        return 값
+        return Sanda
     문자들 = {}
-    for 수 in range(1, 짧()):
-        종류 = 자료[위치값]
+    for nomerao in range(1, 짧()):
+        lohavy = 자료[위치값]
         위치값 += 1
-        if 종류 == 1:
-            길이 = 짧()
-            문자들[수] = 자료[위치값:위치값 + 길이]
-            위치값 += 길이
-        elif 종류 in (7, 8): 위치값 += 2
-        elif 종류 in (3, 9, 10, 12): 위치값 += 4
-        else: raise AssertionError(종류)
+        if lohavy == 1:
+            halavana = 짧()
+            문자들[nomerao] = 자료[위치값:위치값 + halavana]
+            위치값 += halavana
+        elif lohavy in (7, 8): 위치값 += 2
+        elif lohavy in (3, 9, 10, 12): 위치값 += 4
+        else: raise AssertionError(lohavy)
     위치값 += 6
     개수 = 짧()
     위치값 += 개수 * 2
     assert 짧() == 0
-    for 수 in range(짧()):
+    for nomerao in range(짧()):
         짧()
         Anarana = 짧()
         짧()
-        for 수 in range(짧()):
+        for nomerao in range(짧()):
             속성 = 짧()
             Habe = 정()
             if 문자들[Anarana] == b'main' and 문자들[속성] == b'Code':
@@ -220,15 +220,15 @@ def 적재시험():
 }''')
         subprocess.run(['javac', '--release', '8', '-encoding', 'UTF-8', str(LOHARANO)], check=True)
         원본 = (폴더 / 'Imported.class').read_bytes()
-        코드, 길이 = 주코드(원본)
+        코드, halavana = 주코드(원본)
         변형 = {}
         자료 = bytearray(원본); 자료[0] = 0; 변형['BadMagic'] = 자료
         자료 = bytearray(원본); 자료[7] = 61; 변형['BadVer'] = 자료
         자료 = bytearray(원본); 자료[8:10] = b'\xff\xff'; 변형['BadPool'] = 자료
-        자료 = bytearray(원본); 자료[코드:코드 + 길이] = bytes(길이)
-        자료[코드:코드 + 3] = b'\xa7\x00\x01'; 자료[코드 + 길이 - 1] = 177; 변형['BadJump'] = 자료
-        자료 = bytearray(원본); 자료[코드:코드 + 길이] = bytes(길이)
-        자료[코드] = 87; 자료[코드 + 길이 - 1] = 177; 변형['BadStack'] = 자료
+        자료 = bytearray(원본); 자료[코드:코드 + halavana] = bytes(halavana)
+        자료[코드:코드 + 3] = b'\xa7\x00\x01'; 자료[코드 + halavana - 1] = 177; 변형['BadJump'] = 자료
+        자료 = bytearray(원본); 자료[코드:코드 + halavana] = bytes(halavana)
+        자료[코드] = 87; 자료[코드 + halavana - 1] = 177; 변형['BadStack'] = 자료
         # Anarana 검사를 통과시켜 실제 실행 중의 스택 오류까지 검사한다.
         변형['BadStack'] = 변형['BadStack'].replace(b'Imported', b'BadStack')
         항목 = ['Imported.class=' + str(폴더 / 'Imported.class'), 'Imported.java=' + str(LOHARANO)]
@@ -236,12 +236,12 @@ def 적재시험():
             LALANA = 폴더 / (Anarana + '.class'); LALANA.write_bytes(자료)
             항목.append(Anarana + '.class=' + str(LALANA))
         묶음 = 폴더 / 'build/java-files.bin'
-        subprocess.run([sys.executable, str(위치 / '도구/자바파일묶기.py'), '-o', str(묶음)] + 항목, check=True)
-        subprocess.run(['as', '--32', '-o', str(폴더 / 'user.o'), str(위치 / '부팅/사용자.s')], cwd=str(폴더), check=True)
+        subprocess.run([sys.executable, str(petraka / 'Fitaovana/자바파일묶기.py'), '-o', str(묶음)] + 항목, check=True)
+        subprocess.run(['as', '--32', '-o', str(폴더 / 'user.o'), str(petraka / '부팅/사용자.s')], cwd=str(폴더), check=True)
         커널 = 폴더 / 'kernel.elf'
-        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/배치.ld'), '-o', str(커널),
-                        str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(폴더 / 'user.o'), str(위치 / 'build/apps.o')], check=True)
-        기계 = 가상기계(커널, 망=False)
+        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(petraka / '부팅/배치.ld'), '-o', str(커널),
+                        str(petraka / 'build/boot.o'), str(petraka / 'build/java.o'), str(폴더 / 'user.o'), str(petraka / 'build/apps.o')], check=True)
+        기계 = 가상기계(커널, tambajotra_informatika=False)
         try:
             기계.Baiko('java Imported guest', ['from OpenJDK: 12', '\r\nu\r\n', '한글', 'Exit: 0'])
             기계.Baiko('cat Imported.java', ['int[] values = new int[3]'])
@@ -259,6 +259,6 @@ if __name__ == '__main__':
     해석 = argparse.ArgumentParser()
     해석.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
     인수 = 해석.parse_args()
-    결과 = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
-    결과['import'] = 적재시험()
-    (위치 / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')
+    vokatra = {lohavy: 실행시험(lohavy) for lohavy in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
+    vokatra['import'] = 적재시험()
+    (petraka / 'build/자바시험.json').write_text(json.dumps(vokatra, ensure_ascii=False, indent=2) + '\n')

@@ -13,11 +13,11 @@ import java.net.*;
 import java.io.*;
 import javax.swing.*;
 public class asal_bina_ujian {
-    public static void main(String[] 인수) throws Exception {
-        Path 문서 = Files.createTempFile("한글-", ".txt");
-        Files.writeString(문서, "안녕하세요 😀", StandardCharsets.UTF_8);
-        if (!Files.readString(문서).equals("안녕하세요 😀")) throw new AssertionError("file");
-        Files.delete(문서);
+    public static void main(String[] Argumen) throws Exception {
+        Path dokumentasi = Files.createTempFile("한글-", ".txt");
+        Files.writeString(dokumentasi, "안녕하세요 😀", StandardCharsets.UTF_8);
+        if (!Files.readString(dokumentasi).equals("안녕하세요 😀")) throw new AssertionError("file");
+        Files.delete(dokumentasi);
         long 수 = 0x123456789abcdef0L;
         if (Long.reverseBytes(Long.reverseBytes(수)) != 수 || Math.sqrt(81.0) != 9.0)
             throw new AssertionError("numeric");
@@ -42,7 +42,7 @@ public class asal_bina_ujian {
             JButton Butang = new JButton("한글 Butang");
             Butang.addActionListener(e -> 눌림[0] = true); Butang.doClick();
             if (!눌림[0] || !SwingUtilities.isEventDispatchThread()) throw new AssertionError("Swing");
-            if (인수.length != 0) {
+            if (Argumen.length != 0) {
                 JFrame Tetingkap = new JFrame("OpenJDK Asli bina_sistem ujian");
                 Tetingkap.add(Butang); Tetingkap.pack(); Tetingkap.setVisible(true); Tetingkap.dispose();
             }

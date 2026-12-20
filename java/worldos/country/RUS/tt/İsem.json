@@ -1,0 +1,550 @@
+{
+  "action": {
+    "text": "Гамәл",
+    "identifier": "Гамәл",
+    "status": "proposal",
+    "source": "GNU gettext catalogue /usr/share/locale/tt/LC_MESSAGES/kxmlgui5.mo",
+    "native_review": "pending"
+  },
+  "address": {
+    "text": "челтәр адресы",
+    "identifier": "челтәр_адресы",
+    "status": "proposal",
+    "source": "Wikidata Q4418000",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "address",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://www.wikidata.org/wiki/Special:PermanentLink/2581338073"
+    ]
+  },
+  "api": {
+    "text": "SystemCalls",
+    "identifier": "SystemCalls",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "append": {
+    "text": "append",
+    "identifier": "append",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "arguments": {
+    "text": "arguments",
+    "identifier": "arguments",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "button": {
+    "text": "button",
+    "identifier": "button",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "choose": {
+    "text": "choose",
+    "identifier": "choose",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "chooser": {
+    "text": "chooser",
+    "identifier": "chooser",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "class": {
+    "text": "className",
+    "identifier": "className",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "close": {
+    "text": "Ya_p",
+    "identifier": "Yap",
+    "status": "proposal",
+    "source": "GNU gettext catalogue /usr/share/locale/tt/LC_MESSAGES/libgnomeui-2.0.mo",
+    "native_review": "pending"
+  },
+  "command": {
+    "text": "команда",
+    "identifier": "команда",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/tt.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "command",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
+  },
+  "compile": {
+    "text": "compile",
+    "identifier": "compile",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "connect": {
+    "text": "connect",
+    "identifier": "connect",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "current": {
+    "text": "current",
+    "identifier": "current",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "data": {
+    "text": "мәгълүмат",
+    "identifier": "мәгълүмат",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/tt.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "data",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
+  },
+  "datagram": {
+    "text": "datagram",
+    "identifier": "datagram",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "directory": {
+    "text": "directory",
+    "identifier": "directory",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "error": {
+    "text": "Хата",
+    "identifier": "Хата",
+    "status": "proposal",
+    "source": "GNU gettext catalogue /usr/share/locale/tt/LC_MESSAGES/knewstuff5.mo",
+    "native_review": "pending"
+  },
+  "event": {
+    "text": "вакыйга",
+    "identifier": "вакыйга",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/tt.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "event",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
+  },
+  "exception": {
+    "text": "exception",
+    "identifier": "exception",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "execute": {
+    "text": "Башкару",
+    "identifier": "Башкару",
+    "status": "proposal",
+    "source": "GNU gettext catalogue /usr/share/locale/tt/LC_MESSAGES/kparts5.mo",
+    "native_review": "pending"
+  },
+  "file": {
+    "text": "_Birem",
+    "identifier": "Birem",
+    "status": "proposal",
+    "source": "GNU gettext catalogue /usr/share/locale/tt/LC_MESSAGES/libgnomeui-2.0.mo",
+    "native_review": "pending"
+  },
+  "initialize": {
+    "text": "инициализацияләү",
+    "identifier": "инициализацияләү",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/tt.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "initialize",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
+  },
+  "key": {
+    "text": "key",
+    "identifier": "key",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "label": {
+    "text": "Yazma",
+    "identifier": "Yazma",
+    "status": "proposal",
+    "source": "GTK 3.24.43 / po-properties/tt.po#Label",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "label",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    ]
+  },
+  "line": {
+    "text": "юл",
+    "identifier": "юл",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/tt.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "line",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
+  },
+  "load": {
+    "text": "load",
+    "identifier": "load",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "messages": {
+    "text": "messages",
+    "identifier": "messages",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "mode": {
+    "text": "Isul",
+    "identifier": "Isul",
+    "status": "proposal",
+    "source": "GNU gettext catalogue /usr/share/locale/tt/LC_MESSAGES/libgnomeui-2.0.mo",
+    "native_review": "pending"
+  },
+  "name": {
+    "text": "İsem",
+    "identifier": "İsem",
+    "status": "proposal",
+    "source": "GTK 3.24.43 / po/tt.po#Name",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "name",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    ]
+  },
+  "open": {
+    "text": "open",
+    "identifier": "open",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "output": {
+    "text": "output",
+    "identifier": "output",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "panel": {
+    "text": "panel",
+    "identifier": "panel",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "parser": {
+    "text": "parser",
+    "identifier": "parser",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "path": {
+    "text": "Yul",
+    "identifier": "Yul",
+    "status": "proposal",
+    "source": "GNU gettext catalogue /usr/share/locale/tt/LC_MESSAGES/libgnomeui-2.0.mo",
+    "native_review": "pending"
+  },
+  "port": {
+    "text": "port",
+    "identifier": "port",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "position": {
+    "text": "position",
+    "identifier": "position",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "process": {
+    "text": "Процесс",
+    "identifier": "Процесс",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/tt.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "process",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
+  },
+  "read": {
+    "text": "read",
+    "identifier": "read",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "reader": {
+    "text": "reader",
+    "identifier": "reader",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "remove": {
+    "text": "Бетерү",
+    "identifier": "Бетерү",
+    "status": "proposal",
+    "source": "GNU gettext catalogue /usr/share/locale/tt/LC_MESSAGES/kxmlgui5.mo",
+    "native_review": "pending"
+  },
+  "result": {
+    "text": "result",
+    "identifier": "result",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "run": {
+    "text": "run",
+    "identifier": "run",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "save": {
+    "text": "_Saqla",
+    "identifier": "Saqla",
+    "status": "proposal",
+    "source": "GNU gettext catalogue /usr/share/locale/tt/LC_MESSAGES/libgnomeui-2.0.mo",
+    "native_review": "pending"
+  },
+  "seek": {
+    "text": "seek",
+    "identifier": "seek",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "settings": {
+    "text": "_Caylaw",
+    "identifier": "Caylaw",
+    "status": "proposal",
+    "source": "GNU gettext catalogue /usr/share/locale/tt/LC_MESSAGES/libgnomeui-2.0.mo",
+    "native_review": "pending"
+  },
+  "size": {
+    "text": "Olılıq",
+    "identifier": "Olılıq",
+    "status": "proposal",
+    "source": "GTK 3.24.43 / po/tt.po#Size",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "size",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    ]
+  },
+  "source": {
+    "text": "чыганак код",
+    "identifier": "чыганак_код",
+    "status": "proposal",
+    "source": "Wikidata Q128751",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "source",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://www.wikidata.org/wiki/Special:PermanentLink/2556558987"
+    ]
+  },
+  "split": {
+    "text": "split",
+    "identifier": "split",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "stop": {
+    "text": "туктату",
+    "identifier": "туктату",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/tt.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "stop",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
+  },
+  "sync": {
+    "text": "sync",
+    "identifier": "sync",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "terminal": {
+    "text": "terminal",
+    "identifier": "terminal",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "text": {
+    "text": "Mäten",
+    "identifier": "Mäten",
+    "status": "proposal",
+    "source": "GNU gettext catalogue /usr/share/locale/tt/LC_MESSAGES/libgnomeui-2.0.mo",
+    "native_review": "pending"
+  },
+  "thread": {
+    "text": "thread",
+    "identifier": "thread",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "toolbar": {
+    "text": "кораллар паниле",
+    "identifier": "кораллар_паниле",
+    "status": "proposal",
+    "source": "Wikidata Q371434",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "toolbar",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://www.wikidata.org/wiki/Special:PermanentLink/2539558199"
+    ]
+  },
+  "window": {
+    "text": "тәрәз",
+    "identifier": "тәрәз",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/tt.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "window",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
+  },
+  "worker": {
+    "text": "worker",
+    "identifier": "worker",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "workspace": {
+    "text": "Workspace",
+    "identifier": "Workspace",
+    "status": "untranslated",
+    "source": "English fallback; language review required",
+    "native_review": "pending"
+  },
+  "write": {
+    "text": "язу",
+    "identifier": "язу",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/tt.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "write",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
+  }
+}

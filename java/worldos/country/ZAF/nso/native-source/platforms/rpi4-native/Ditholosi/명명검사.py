@@ -22,7 +22,7 @@ def Diriša():
     가변매개함수 = set()
     나무들 = {}
     공용번역기들 = [저장소/'compiler/컴파일러.py', 저장소/'compiler/기계어미리번역.py']
-    for Tsejana in list((기준/'Ditholosi').glob('*.py')) + list((기준/'예제').rglob('*.py')) + 공용번역기들:
+    for Tsejana in list((기준/'Ditholosi').glob('*.py')) + list((기준/'Mohlala').rglob('*.py')) + 공용번역기들:
         if Tsejana.name.endswith(('이름반영.py', '이름분석.py')): continue
         파일수 += 1
         나무 = ast.parse(Tsejana.read_text()); 나무들[Tsejana] = 나무
@@ -52,9 +52,9 @@ def Diriša():
         이전, 현재, tiragalo_boleng_go_tsenya_tshedimošo = mothaladi.split('\t')
         if not (기준/현재).is_file(): 실패들.append('šuthiša_boleng Faele 없음: '+현재)
         if tiragalo_boleng_go_tsenya_tshedimošo == '호환진입점유지' and not (기준/이전).is_file(): 실패들.append('호환 go_tsenya_tshedimošo_ntlha 없음: '+이전)
-    예제 = (기준.parents[1]/'example/java/네트워크예제.java').read_text()
+    Mohlala = (기준.parents[1]/'example/java/네트워크예제.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in Mohlala: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for Tsejana in sorted((기준.parents[1]/'example/java').glob('*.java')):
@@ -69,14 +69,14 @@ def Diriša():
             실패들.append(Leina+': 한국어 직접 구현에 표준 selo_boleng 래퍼가 남았습니다.')
     시언어예제 = (기준.parents[1]/'example/c/네트워크예제.c').read_text()
     for Leina in ('AF_INET', 'SOCK_DGRAM', 'IPPROTO_UDP', 'pk_sockaddr', 'sin_family', 'sin_port', 'sin_addr', 's_addr'):
-        if Leina in 시언어예제: 실패들.append('C 통신 예제에 남은 표준 Leina: '+Leina)
+        if Leina in 시언어예제: 실패들.append('C Poledišano 예제에 남은 표준 Leina: '+Leina)
     파이썬예제 = (기준.parents[1]/'example/python/네트워크예제.py').read_text()
-    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python 통신 예제에 남은 표준 예외 직접 사용')
+    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python Poledišano 예제에 남은 표준 예외 직접 사용')
     머리 = (기준.parents[1]/'posix-kor/arm64-native/포함/통신규약.h').read_text()
     for Leina in ('Inthanete_Lapa', '전문통신', '전문전송규약', '통신주소', '인터넷통신주소', '통신종단점만들기', '자료전문보내기'):
         if re.search(r'^#define\s+'+Leina+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 makhro_boleng 사용: '+Leina)
     자바파일수 = 0
-    for 뿌리 in ('mohlodi', 'mošomiši/자바', '한국어자바'):
+    for 뿌리 in ('mohlodi', 'mošomiši/Java', '한국어자바'):
         for Tsejana in (기준/뿌리).rglob('*.java'):
             자바파일수 += 1
             mohlodi = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', Tsejana.read_text())
@@ -112,6 +112,6 @@ def Diriša():
     boyo_boleng = 기준/'build/verification/naming'; boyo_boleng.mkdir(parents=True, exist_ok=True)
     (boyo_boleng/'report.json').write_text(json.dumps(pego_rei, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: 한국어 선언·Faele Tsejana·호환 go_tsenya_tshedimošo_ntlha·통신 예제')
+    print('PASS: 한국어 선언·Faele Tsejana·호환 go_tsenya_tshedimošo_ntlha·Poledišano Mohlala')
 
 if __name__ == '__main__': Diriša()

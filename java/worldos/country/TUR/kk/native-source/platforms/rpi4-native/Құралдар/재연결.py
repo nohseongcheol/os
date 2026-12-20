@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배포 묶음에서 libassh/TinyCC를 교체하고 자체 커널을 다시 연결한다."""
+"""Үлестірім 묶음에서 libassh/TinyCC를 교체하고 자체 커널을 다시 연결한다."""
 import argparse
 import hashlib
 import json
@@ -19,7 +19,7 @@ def орындау_пәрмен(Сөз_Мәтін):
 def Орындау_2():
     талдау_құралы_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     талдау_құралы_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 тексеру')
-    талдау_құралы_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
+    талдау_құралы_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 Іске_асыру·컴파일한 libassh.a 사용')
     талдау_құралы_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     талдау_құралы_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     Аргументтер = талдау_құралы_48ee4b1b.parse_args()
@@ -50,15 +50,15 @@ def Орындау_2():
     if Аргументтер.tinycc:
         if not Аргументтер.sdk:
             талдау_құралы_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = Аргументтер.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        даму = Аргументтер.sdk.resolve()
+        산술 = sorted((даму / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (даму / 'usr/include/stdio.h').is_file():
             талдау_құралы_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [таңдау_мән for таңдау_мән in Баптаулар if таңдау_мән != '-mgeneral-regs-only']
         тағайындау_мән = 새묶음 / '번역기.o'
         орындау_пәрмен([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', жоба_түбір / '시언어번역기', '-I', жоба_түбір / 'vendor/tinycc', '-I', жоба_түбір / 'пайдаланушы',
-             '-I', құрастыру_жүйе / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', жоба_түбір / '시언어번역기/번역기.c', '-o', тағайындау_мән])
+             '-I', құрастыру_жүйе / 'ccompiler', '-isystem', даму / 'usr/include', '-c', жоба_түбір / '시언어번역기/번역기.c', '-o', тағайындау_мән])
         орындау_пәрмен([Қосқыш, '--gc-sections', '-T', жоба_түбір / 'пайдаланушы/Cілтеме_макет.ld', '-z', 'max-page-size=4096',
              '-o', құрастыру_жүйе / 'user/cc.elf', құрастыру_жүйе / 'user/start.o', құрастыру_жүйе / 'user/runtime.o', тағайындау_мән] +
              [құрастыру_жүйе / 'ccompiler' / (Аты + '.o') for Аты in ('CLR_ортасы_тіреу', 'Орындау_2', '미리번역', 'қайтару_көпір')] +

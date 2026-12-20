@@ -110,8 +110,8 @@ public final class 줄편집 {
         커서 = 크기; 다시();
     }
     static int 탈출읽기() {
-        int 시작점 = 보드.밀리초();
-        while (보드.밀리초() - 시작점 < 80) { int 바이트값 = 보드.직렬읽기(); if (바이트값 >= 0) return 바이트값; 보드.양보(); }
+        int 시작점 = 보드.mĩrisigũnu();
+        while (보드.mĩrisigũnu() - 시작점 < 80) { int 바이트값 = 보드.직렬읽기(); if (바이트값 >= 0) return 바이트값; 보드.양보(); }
         return -1;
     }
     static void 탈출() {

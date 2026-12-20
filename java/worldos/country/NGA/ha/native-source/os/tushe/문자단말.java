@@ -2,7 +2,7 @@
 /** COM1 직렬 출력과 VGA 80x25 문자 화면. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class 문자단말 {
     static int rami_Mashigar_bayanai = 0;
-    static int 색 = 7;
+    static int launi = 7;
 
     static void Shirya() {
         na_ura_Daraja.입출력바이트쓰기(0x3f9, 0);
@@ -24,7 +24,7 @@ public final class 문자단말 {
     static void share_Mashigar_bayanai() {
         for (int Indes = 0; Indes < 2000; Indes++) {
             na_ura_Daraja.Rubuta_Mahardatar_kwamfuta(0xb8000 + Indes * 2, 32);
-            na_ura_Daraja.Rubuta_Mahardatar_kwamfuta(0xb8001 + Indes * 2, 색);
+            na_ura_Daraja.Rubuta_Mahardatar_kwamfuta(0xb8001 + Indes * 2, launi);
         }
         rami_Mashigar_bayanai = 0;
         Ɗan_jagora_Daraja();
@@ -48,7 +48,7 @@ public final class 문자단말 {
             }
         } else {
             na_ura_Daraja.Rubuta_Mahardatar_kwamfuta(0xb8000 + rami_Mashigar_bayanai * 2, Daraja < 128 ? Daraja : '?');
-            na_ura_Daraja.Rubuta_Mahardatar_kwamfuta(0xb8001 + rami_Mashigar_bayanai * 2, 색);
+            na_ura_Daraja.Rubuta_Mahardatar_kwamfuta(0xb8001 + rami_Mashigar_bayanai * 2, launi);
             rami_Mashigar_bayanai++;
         }
         if (rami_Mashigar_bayanai >= 2000) {
@@ -56,7 +56,7 @@ public final class 문자단말 {
                 na_ura_Daraja.Rubuta_Mahardatar_kwamfuta(0xb8000 + Indes, na_ura_Daraja.기억읽기(0xb80a0 + Indes));
             for (int Indes = 1920; Indes < 2000; Indes++) {
                 na_ura_Daraja.Rubuta_Mahardatar_kwamfuta(0xb8000 + Indes * 2, 32);
-                na_ura_Daraja.Rubuta_Mahardatar_kwamfuta(0xb8001 + Indes * 2, 색);
+                na_ura_Daraja.Rubuta_Mahardatar_kwamfuta(0xb8001 + Indes * 2, launi);
             }
             rami_Mashigar_bayanai = 1920;
         }

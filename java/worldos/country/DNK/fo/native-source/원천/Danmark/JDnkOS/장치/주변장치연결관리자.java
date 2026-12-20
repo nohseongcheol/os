@@ -37,9 +37,9 @@ public final class 주변장치연결관리자 {
     }
 
     public 장치 찾기(int 판매자식별자, int 장치식별자) {
-        for (장치 후보 : 장치들) {
-            if (후보.판매자식별자 == 판매자식별자 && 후보.장치식별자 == 장치식별자) {
-                return 후보;
+        for (장치 evni : 장치들) {
+            if (evni.판매자식별자 == 판매자식별자 && evni.장치식별자 == 장치식별자) {
+                return evni;
             }
         }
         return null;

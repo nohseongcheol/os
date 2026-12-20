@@ -215,7 +215,7 @@ class 꾸러미중계:
         자신.ଧାରା_ମୂଲ୍ୟ.start()
         return 자신
 
-    def __exit__(자신, *인수):
+    def __exit__(자신, *ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ):
         자신.ସର୍ଭର୍_ମୂଲ୍ୟ.shutdown()
         자신.ସର୍ଭର୍_ମୂଲ୍ୟ.server_close()
         자신.ଧାରା_ମୂଲ୍ୟ.join(timeout=2)
@@ -227,12 +227,12 @@ def ଚଳାନ୍ତୁ():
     해석기.add_argument('--cache', type=Path, default=ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/'build/pip-cache')
     해석기.add_argument('--offline', action='store_true')
     해석기.add_argument('--fetch', help='ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ 없이 호환 배포 파일을 내려받아 검사·ସଞ୍ଚୟ_କରିବା_ମୂଲ୍ୟ')
-    인수 = 해석기.parse_args()
-    if 인수.fetch:
-        ଡାଟା = 꾸러미저장소(인수.cache, 인수.offline).ପ୍ରସ୍ତୁତ(인수.fetch)
-        print('ବଣ୍ଡଲ୍ ପ୍ରସ୍ତୁତ 완료:', 인수.fetch, len(ଡାଟା), 'ବାଇଟ୍_ମୂଲ୍ୟ')
+    ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ = 해석기.parse_args()
+    if ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.fetch:
+        ଡାଟା = 꾸러미저장소(ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.cache, ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.offline).ପ୍ରସ୍ତୁତ(ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.fetch)
+        print('ବଣ୍ଡଲ୍ ପ୍ରସ୍ତୁତ 완료:', ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.fetch, len(ଡାଟା), 'ବାଇଟ୍_ମୂଲ୍ୟ')
         return
-    with 꾸러미중계(인수.port, 인수.cache, 인수.offline) as 중계:
+    with 꾸러미중계(ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.port, ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.cache, ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.offline) as 중계:
         print('ବଣ୍ଡଲ୍ 중계: 127.0.0.1:' + str(중계.ପୋର୍ଟ୍_ନମ୍ଵର୍), flush=True)
         try:
             중계.ଧାରା_ମୂଲ୍ୟ.join()

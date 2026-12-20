@@ -110,8 +110,8 @@ public final class red_Uređivač {
         kursor_VALUE = promeniti_veličinu; pokušati_ponovo_VALUE();
     }
     static int 탈출읽기() {
-        int 시작점 = Tabla.밀리초();
-        while (Tabla.밀리초() - 시작점 < 80) { int bajt_podaci = Tabla.직렬읽기(); if (bajt_podaci >= 0) return bajt_podaci; Tabla.YIELD_CPU(); }
+        int 시작점 = Tabla.milisekunda();
+        while (Tabla.milisekunda() - 시작점 < 80) { int bajt_podaci = Tabla.직렬읽기(); if (bajt_podaci >= 0) return bajt_podaci; Tabla.YIELD_CPU(); }
         return -1;
     }
     static void 탈출() {

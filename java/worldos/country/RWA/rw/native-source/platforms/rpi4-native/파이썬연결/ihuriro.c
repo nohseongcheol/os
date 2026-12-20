@@ -20,8 +20,8 @@ static mp_obj_t kurema_dosiye_ikintu(size_t 개수, const mp_obj_t *인수, mp_m
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, kurema_dosiye_ikintu);
 
 mp_uint_t mp_hal_stdout_tx_strn(const char *Umwandiko, size_t uburebure_agaciro) {
-    intptr_t 결과 = 사용자호출(1, 1, (uintptr_t)Umwandiko, uburebure_agaciro, 0, 0, 0);
-    return 결과 < 0 ? 0 : 결과;
+    intptr_t Igisubizo = 사용자호출(1, 1, (uintptr_t)Umwandiko, uburebure_agaciro, 0, 0, 0);
+    return Igisubizo < 0 ? 0 : Igisubizo;
 }
 void mp_hal_stdout_tx_str(const char *igicenteruro_amakurushingiro) { mp_hal_stdout_tx_strn(igicenteruro_amakurushingiro, strlen(igicenteruro_amakurushingiro)); }
 void mp_hal_stdout_tx_strn_cooked(const char *igicenteruro_amakurushingiro, size_t 개수) { mp_hal_stdout_tx_strn(igicenteruro_amakurushingiro, 개수); }
@@ -92,3 +92,5 @@ int ukoresha_Itangira(int 미사용값) {
     }
     mp_deinit(); return imimerere_agaciro;
 }
+
+extern __typeof__(ukoresha_Itangira) user_start __attribute__((alias("ukoresha_Itangira")));

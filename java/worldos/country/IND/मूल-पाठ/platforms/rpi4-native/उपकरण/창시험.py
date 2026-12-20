@@ -34,7 +34,7 @@ def चलाएँ():
             기다리기(b'jkoros-native> ',0)
             शेल('terminal');हैंडल_घटना(.3)
             शेल('mkdir first; cd first; export NAME=one')
-            भेजें('vi 첫째.py\n'.encode(),b'NORMAL')
+            भेजें('vi पहला.py\n'.encode(),b'NORMAL')
             भेजें('i값 = 21\nprint(मान * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             समाप्त_करें_ऑफ़सेट=time.monotonic()+3
@@ -42,22 +42,22 @@ def चलाएँ():
             भेजें(हॉट_की_मान(1),b'TERMINAL FOCUS 2');हैंडल_घटना(.2)
             assert b'/\r\n' in शेल('pwd')
             शेल('export NAME=two')
-            भेजें('vi 둘째.txt\n'.encode(),b'NORMAL')
+            भेजें('vi दूसरा.txt\n'.encode(),b'NORMAL')
             भेजें('i두 번째 खिड़की\n'.encode(),b'INSERT')
             भेजें(क्लिक_करना_बटन(180,12),b'TERMINAL FOCUS 1');हैंडल_घटना(.2)
             आदेश_मोड();भेजें(b':wq\r')
             assert b'one:/first' in शेल('echo "$NAME:$PWD"')
-            assert 'मान = 21\r\nprint(मान * 2)'.encode() in शेल('cat 첫째.py')
-            परिणाम=शेल('python 첫째.py');assert b'42\r\n' in परिणाम,परिणाम
+            assert 'मान = 21\r\nprint(मान * 2)'.encode() in शेल('cat पहला.py')
+            परिणाम=शेल('python पहला.py');assert b'42\r\n' in परिणाम,परिणाम
             # Close the first shell with its actual title-bar X; second editor resumes.
             भेजें(क्लिक_करना_बटन(560,63),b'TERMINAL FOCUS 2');हैंडल_घटना(.2)
             आदेश_मोड();भेजें(b':wq\r')
             assert b'two:/' in शेल('echo "$NAME:$PWD"')
-            assert '두 번째 खिड़की'.encode() in शेल('cat 둘째.txt')
+            assert '두 번째 खिड़की'.encode() in शेल('cat दूसरा.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            भेजें('vi 둘째.txt\n'.encode(),b'NORMAL');भेजें(b'xu',b'NORMAL')
+            भेजें('vi दूसरा.txt\n'.encode(),b'NORMAL');भेजें(b'xu',b'NORMAL')
             भेजें(b'iX',b'INSERT');आदेश_मोड();भेजें(b':q\r',b'Unsaved')
-            भेजें(b':q!\r');assert '두 번째 खिड़की'.encode() in शेल('cat 둘째.txt')
+            भेजें(b':q!\r');assert '두 번째 खिड़की'.encode() in शेल('cat दूसरा.txt')
             भेजें(हॉट_की_मान(1),b'TERMINAL FOCUS 1');हैंडल_घटना(.2)
             भेजें(हॉट_की_मान(1),b'TERMINAL FOCUS 3');हैंडल_घटना(.2)
             भेजें(हॉट_की_मान(1),b'TERMINAL FOCUS 4');हैंडल_घटना(.2)

@@ -119,14 +119,14 @@ def configure():
             target.symlink_to('../bin/busybox')
     run('make', '-C', PROJECT / '한국어자바')
     copy(PROJECT / '한국어자바/build/한국어자바.jar', 'opt/jkoros/lib/한국어자바.jar')
-    examples = PROJECT / '한국어자바/예제'
+    examples = PROJECT / '한국어자바/Dæmi'
     for source in examples.rglob('*'):
         if source.is_file():
             copy(source, Path('etc/skel/workspace') / source.relative_to(examples))
     for source in (PROJECT / 'compiler').iterdir():
         if source.suffix in ('.py', '.s', '.c', '.ld', '.md'):
             copy(source, 'opt/jkoros/compiler/' + source.name)
-    put('usr/local/bin/jclassc', '#!/bin/sh\nexec python3 /opt/jkoros/compiler/컴파일러.py "$@"\n', 0o755)
+    put('usr/local/bin/jclassc', '#!/bin/sh\nexec python3 /opt/jkoros/compiler/þýðandi.py "$@"\n', 0o755)
     for source in (ROOT / 'tests').iterdir():
         if source.is_file():
             copy(source, 'opt/jkoros/tests/' + source.name, 0o755 if source.suffix == '.sh' else 0o644)

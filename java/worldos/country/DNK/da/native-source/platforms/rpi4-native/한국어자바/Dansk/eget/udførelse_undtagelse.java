@@ -4,6 +4,6 @@ package Dansk.eget;
 /** 한국어로 erklæring·던지기·잡기를 할 tal 있는 udførelse_undtagelse. */
 public class udførelse_undtagelse extends java.lang.RuntimeException {
     public udførelse_undtagelse() { super(); }
-    public udførelse_undtagelse(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public udførelse_undtagelse(String Beskrivelse) { super(Beskrivelse); }
+    public String Beskrivelse() { return getMessage(); }
 }

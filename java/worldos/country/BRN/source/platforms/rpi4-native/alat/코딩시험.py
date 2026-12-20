@@ -25,9 +25,9 @@ def Jalan():
             laksanakan_perintah('korean-'+뒷부분,fail_boleh_laku,[],'posix-kor 호출')
         fail_boleh_laku=ukuran_data/'strim_VALUE.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/strim_VALUE.c'),'-o',str(fail_boleh_laku)])
-        laksanakan_perintah('c-stream-queues',fail_boleh_laku,[],'C posix-kor 연결형 통신 PASS')
-        laksanakan_perintah('korean-python',projek_akar/'예제/한글코딩/인사.py',['--include',str(projek_akar/'예제/한글코딩/Melayu.py')],'안녕하세요 누리')
-        laksanakan_perintah('guest-korean-javac',projek_akar/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        laksanakan_perintah('c-stream-queues',fail_boleh_laku,[],'C posix-kor 연결형 komunikasi PASS')
+        laksanakan_perintah('korean-python',projek_akar/'contoh/한글코딩/인사.py',['--include',str(projek_akar/'contoh/한글코딩/Melayu.py')],'안녕하세요 누리')
+        laksanakan_perintah('guest-korean-javac',projek_akar/'contoh/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         pensahihan_lapor['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(ukuran_data/'report.json').write_text(json.dumps(pensahihan_lapor,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':Jalan()

@@ -4,6 +4,6 @@ package Cymraeg.자체;
 /** 한국어로 선언·던지기·잡기를 할 수 있는 ADDRESS_LOOKUP_eithriad. */
 public class ADDRESS_LOOKUP_eithriad extends I_O_eithriad {
     public ADDRESS_LOOKUP_eithriad() { super(); }
-    public ADDRESS_LOOKUP_eithriad(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public ADDRESS_LOOKUP_eithriad(String Disgrifiad) { super(Disgrifiad); }
+    public String Disgrifiad() { return getMessage(); }
 }

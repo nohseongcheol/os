@@ -61,11 +61,11 @@ public final class jedro {
         확인(opravek_SUM[1] == 155 && opravek_SUM[2] == 265, 23);
         단말.Pisanje("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void pravokotnik(int 가로, int Navpično_položaj, int 너비, int višina_VALUE, int 색) {
+    static void pravokotnik(int 가로, int Navpično_položaj, int širina, int višina_VALUE, int barva) {
         for (int 세로좌표 = Navpično_položaj; 세로좌표 < Navpično_položaj + višina_VALUE; 세로좌표++)
-            for (int koordinata_x = 가로; koordinata_x < 가로 + 너비; koordinata_x++) Tabla.화면점(koordinata_x, 세로좌표, 색);
+            for (int koordinata_x = 가로; koordinata_x < 가로 + širina; koordinata_x++) Tabla.화면점(koordinata_x, 세로좌표, barva);
     }
-    static void 화면() {
+    static void ekran() {
         if (Tabla.화면준비() == 0) { 단말.Pisanje("FRAMEBUFFER unavailable\n"); return; }
         pravokotnik(0, 0, Tabla.화면너비(), Tabla.화면높이(), 0x302018);
         pravokotnik(40, 40, 560, 400, 0xefe8e2);
@@ -115,7 +115,7 @@ public final class jedro {
         계산시험();
         preskusiti_C();
         preskusiti_Tasks();
-        화면();
+        ekran();
         사용자시험();
         preskusiti_Uporaba_omrežij();
         단말.Pisanje("NATIVE READY\n");

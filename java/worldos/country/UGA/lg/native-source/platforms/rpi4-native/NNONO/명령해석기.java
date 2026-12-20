@@ -56,7 +56,7 @@ public final class 명령해석기 {
         while (true) { int 값 = 기억파일.읽기(Fayiro); if (값 == 256) break; if (값 < 0) { Kiremya(값); break; } 원바이트(값); }
         기억파일.Bikka(Fayiro); 단말.문자(10);
     }
-    static void 편집() {
+    static void Kyusa() {
         if (토큰수 != 2) { 단말.쓰기("사용법: edit Fayiro\n"); return; }
         int KIGENDERWA = 경로(1); if (KIGENDERWA < 0) { Kiremya(KIGENDERWA); return; }
         편집이름길이 = 길이[1];
@@ -121,7 +121,7 @@ public final class 명령해석기 {
         for (int 반복자리 = 0; 반복자리 < Bunene; 반복자리++) 기억파일.쓰기(Fayiro, 편집내용[반복자리]);
         기억파일.Bikka(Fayiro); 단말.쓰기("LOADED "); 단말.수(Bunene); 단말.쓰기("바이트(주기억 Fayiro)\n");
     }
-    static int 도구(int 번호) {
+    static int Ebikozesebwa(int 번호) {
         return 도구시작(번호, 1);
     }
     static int 도구시작(int 번호, int Tandika) {
@@ -216,16 +216,16 @@ public final class 명령해석기 {
         }
         return 기억파일.Bikka(Fayiro);
     }
-    static void 도움말() {
-        체계도구.도움말();
-        단말.쓰기("sshd / 보안셸 start|stop|status: SSH :22 (user, 장치별 암호)\n");
-        단말.쓰기("vncd / 원격화면 start|stop|status: VNC :5900 (장치별 암호)\n");
+    static void Yamba() {
+        체계도구.Yamba();
+        단말.쓰기("sshd / 보안셸 start|stop|status: SSH :22 (user, 장치별 Ekigambo_ekikuumi)\n");
+        단말.쓰기("vncd / 원격화면 start|stop|status: VNC :5900 (장치별 Ekigambo_ekikuumi)\n");
         단말.쓰기("SSH는 기존 콘솔 공유. RDP 서버는 아직 지원하지 않습니다.\n");
         단말.쓰기("help info pwd cd ls mkdir rmdir touch cp mv rm cat edit vi echo clear\n");
         단말.쓰기("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.쓰기("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.쓰기("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.쓰기("모서리 + 왼쪽 버튼 끌기: Kiwandikiro Bunene 변경; terminal size: 열/행\n");
+        단말.쓰기("모서리 + Kkono 버튼 끌기: Kiwandikiro Bunene 변경; terminal size: 열/행\n");
         단말.쓰기("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.쓰기("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.쓰기("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -257,7 +257,7 @@ public final class 명령해석기 {
             int 상태=보드.원격제어(종류,동작);
             if(상태<0)Kiremya(상태);else 단말.쓰기(보드.원격제어(종류,2)>0?"RUNNING\n":"STOPPED\n");return;
         }
-        if (같음(0, "help") || 같음(0, "h")) { if (같음(1, "ko") || 같음(1, "input")) 한글도움말(); else 도움말(); }
+        if (같음(0, "help") || 같음(0, "h")) { if (같음(1, "ko") || 같음(1, "input")) 한글도움말(); else Yamba(); }
         else if (같음(0, "info") || 같음(0, "i")) 핵심.정보();
         else if (같음(0, "pwd")) { 기억파일.현재쓰기(); 단말.문자(10); }
         else if (같음(0, "cd")) {
@@ -271,7 +271,7 @@ public final class 명령해석기 {
             if (처리값 >= 0) 처리값 = 기억파일.경로목록(); if (처리값 < 0) Kiremya(처리값);
         }
         else if (같음(0, "mkdir") || 같음(0, "rmdir") || 같음(0, "touch")) 셸도구.파일일(같음(0, "mkdir") ? "mkdir" : 같음(0, "rmdir") ? "rmdir" : "touch");
-        else if (같음(0, "cp") || 같음(0, "mv")) 셸도구.복사(같음(0, "mv"));
+        else if (같음(0, "cp") || 같음(0, "mv")) 셸도구.Koppa(같음(0, "mv"));
         else if (같음(0, "cat")) 셸도구.보기();
         else if (같음(0, "wc")) 셸도구.세기();
         else if (같음(0, "grep")) 셸도구.찾기();
@@ -291,7 +291,7 @@ public final class 명령해석기 {
             else if (보드.Kiwandikiro(2) != 0) Kiwandikiro(true);
             else 단말.쓰기("Use Ctrl+A then X to stop QEMU.\n");
         }
-        else if (같음(0, "edit")) 편집();
+        else if (같음(0, "edit")) Kyusa();
         else if (같음(0, "load") || 같음(0, "hex")) 이진입출력(같음(0, "load"));
         else if (같음(0, "rm")) {
             if (토큰수 < 2) { KIGENDERWA = 2; 단말.쓰기("사용법: rm Fayiro...\n"); }
@@ -304,12 +304,12 @@ public final class 명령해석기 {
         }
         else if (같음(0, "clear")) 단말.쓰기("\u001b[2J\u001b[H");
         else if (같음(0, "javac") || 같음(0, "java") || 같음(0, "python") || 같음(0, "pip")) {
-            int 처리값 = 같음(0, "pip") ? 파이썬꾸러미() : 도구(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); KIGENDERWA = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
+            int 처리값 = 같음(0, "pip") ? 파이썬꾸러미() : Ebikozesebwa(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); KIGENDERWA = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
             if (처리값 != -1005 && !셸문법.연결중) { 단말.쓰기("exit "); 단말.수(처리값); 단말.문자(10); }
         }
-        else if (같음(0, "vi")) { int 처리값 = 도구(13); KIGENDERWA = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
-        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = 도구(15); KIGENDERWA = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.쓰기("exit "); 단말.수(처리값); 단말.문자(10); } }
-        else if (같음(0, "jaot")) { int 처리값 = 도구(16); KIGENDERWA = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.쓰기("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "vi")) { int 처리값 = Ebikozesebwa(13); KIGENDERWA = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
+        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = Ebikozesebwa(15); KIGENDERWA = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.쓰기("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "jaot")) { int 처리값 = Ebikozesebwa(16); KIGENDERWA = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.쓰기("exit "); 단말.수(처리값); 단말.문자(10); } }
         else if (같음(0, "terminal")) {
             if (같음(1, "size")) { int Bunene = 보드.Kiwandikiro(13); 단말.쓰기("TERMINAL SIZE "); 단말.수(Bunene & 65535); 단말.문자('x'); 단말.수(Bunene >>> 16); 단말.문자(10); }
             else Kiwandikiro(false);
@@ -322,7 +322,7 @@ public final class 명령해석기 {
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = 보드.사용자실행(0); if (처리값 == 0) 단말.쓰기("ELF DEMO PASS\n"); else Kiremya(처리값);
         }
-        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? 도구시작(-2, 2) : 도구(-1); KIGENDERWA = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !셸문법.연결중) { 단말.쓰기("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? 도구시작(-2, 2) : Ebikozesebwa(-1); KIGENDERWA = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !셸문법.연결중) { 단말.쓰기("exit "); 단말.수(처리값); 단말.문자(10); } }
         else if (같음(0, "n") || (같음(0, "net") && 같음(1, "test"))) 핵심.통신시험();
         else if (같음(0, "ftpd")) {
             if (같음(1, "start")) { int 처리값 = 보드.파일전송서비스(1); if (처리값 < 0) Kiremya(처리값); else { 단말.쓰기("FTP listening "); 체계도구.주소쓰기(보드.망상태(0,0)); 단말.쓰기(":21 (SLIP / anonymous / RAM)\n"); } }
@@ -331,9 +331,9 @@ public final class 명령해석기 {
         }
         else if (같음(0, "samples")) { 꾸러미.준비(); 단말.쓰기("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
-            int 언어 = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (토큰수 != 2 || 언어 < 0) 단말.쓰기("example java|c|python: 출력, Fayiro, 네트워크, 그래픽, Java Swing 창 예제\n");
-            else { int 처리값 = 예제꾸러미.설치(언어); if (처리값 < 0) { Kiremya(처리값); if (처리값 == -28) 단말.쓰기("RAM full: remove unused files, then retry example\n"); } else 단말.쓰기("EXAMPLES READY /example (existing files kept)\n"); }
+            int olurimi = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
+            if (토큰수 != 2 || olurimi < 0) 단말.쓰기("example java|c|python: 출력, Fayiro, 네트워크, 그래픽, Java Swing 창 예제\n");
+            else { int 처리값 = 예제꾸러미.설치(olurimi); if (처리값 < 0) { Kiremya(처리값); if (처리값 == -28) 단말.쓰기("RAM full: remove unused files, then retry example\n"); } else 단말.쓰기("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {
             int 형식 = 실행형식();
@@ -346,8 +346,8 @@ public final class 명령해석기 {
     }
     public static void 실행() {
         꾸러미.준비();
-        for (int 언어 = 0; 언어 < 3; 언어++) { int 처리값 = 예제꾸러미.설치(언어); if (처리값 < 0) Kiremya(처리값); }
-        도움말();
+        for (int olurimi = 0; olurimi < 3; olurimi++) { int 처리값 = 예제꾸러미.설치(olurimi); if (처리값 < 0) Kiremya(처리값); }
+        Yamba();
         while (true) {
             창세션.처리(); if (창세션.재개()) continue;
             if (!창세션.이어읽기) 단말.쓰기("jkoros-native> "); 줄편집.명령줄 = true; 보드.원격대기(1); int Bunene = 줄읽기(); 보드.원격대기(0); 줄편집.명령줄 = false;

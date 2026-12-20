@@ -2,7 +2,7 @@
 package Indonesia.JIdnOS.입력;
 
 public final class 입력사건 {
-    public enum 종류 {
+    public enum jenis {
         Kunci_bawah,
         키놓음,
         쥐이동,
@@ -10,17 +10,17 @@ public final class 입력사건 {
         쥐단추놓음
     }
 
-    private final 종류 jenis_peristiwa;
+    private final jenis jenis_peristiwa;
     private final int 첫째값;
     private final int SECOND_VALUE;
 
-    public 입력사건(종류 jenis_peristiwa, int 첫째값, int SECOND_VALUE) {
+    public 입력사건(jenis jenis_peristiwa, int 첫째값, int SECOND_VALUE) {
         this.jenis_peristiwa = jenis_peristiwa;
         this.첫째값 = 첫째값;
         this.SECOND_VALUE = SECOND_VALUE;
     }
 
-    public 종류 jenis_peristiwa() {
+    public jenis jenis_peristiwa() {
         return jenis_peristiwa;
     }
 

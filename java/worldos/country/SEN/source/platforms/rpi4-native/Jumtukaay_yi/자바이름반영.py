@@ -8,7 +8,7 @@ from pathlib import Path
 대응 = json.loads((기준 / '명명/자바이름.json').read_text())
 토막식 = re.compile(r'//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[\w$]+|[^\w\s]', re.UNICODE)
 làq_Dënk = []
-for dàmb_xëyma in ('Cosaan', 'kiy_jariñoo_internet/자바', '한국어자바'):
+for dàmb_xëyma in ('Cosaan', 'kiy_jariñoo_internet/Java', '한국어자바'):
     for Yoonu_jëmale in sorted((기준 / dàmb_xëyma).rglob('*.java')):
         Cosaan = Yoonu_jëmale.read_text()
         토막들 = list(토막식.finditer(Cosaan))

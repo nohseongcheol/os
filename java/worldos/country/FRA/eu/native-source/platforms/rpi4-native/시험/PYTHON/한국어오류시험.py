@@ -7,7 +7,7 @@ try:
         raise AssertionError("비어 있는 전문 대기에서 예외가 필요합니다.")
     except sistema_errore as errorea:
         assert errorea.INDIZE == 다시시도오류
-        assert errorea.설명 == "sistema_eragile 작업에 실패했습니다."
+        assert errorea.Deskribapena == "sistema_eragile 작업에 실패했습니다."
         Irteera("Euskara 전문 salbuespen egiaztatu")
 finally:
     itxi_sare(amaiera_puntu)

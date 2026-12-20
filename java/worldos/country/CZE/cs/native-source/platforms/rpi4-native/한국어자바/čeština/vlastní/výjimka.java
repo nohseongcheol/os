@@ -4,6 +4,6 @@ package čeština.vlastní;
 /** 한국어로 deklarace_4f4f026b·던지기·잡기를 할 číslo 있는 výjimka. */
 public class výjimka extends java.lang.Exception {
     public výjimka() { super(); }
-    public výjimka(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public výjimka(String Popis) { super(Popis); }
+    public String Popis() { return getMessage(); }
 }

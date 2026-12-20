@@ -43,7 +43,7 @@ def sijainti(merkintä_ARVO_962f286b):
 def Suorita_komento():
     HAKU_INDEKSI = generoida(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # kääntäjä_työkalu.c는 oma esittely 없이 TinyCC ulkoinen_ARVO 단일 KÄÄNNÄ_lähde 단위만 포함한다.
-    # ulkoinen_ARVO 선언을 oma 이름으로 세지 않으며, todellinen_data 빌드에서는 계속 컴파일한다.
+    # ulkoinen_ARVO 선언을 oma 이름으로 세지 않으며, todellinen_data 빌드에서는 Jatka 컴파일한다.
     소유파일 = {str(polku_2.resolve()) for polku_2 in aloite_juuri.rglob('*') if polku_2.suffix in ('.c','.h','.cpp','.inc')
               and not set(polku_2.relative_to(aloite_juuri).parts)&{'build','dist','vendor','__pycache__'}
               and polku_2.relative_to(aloite_juuri).as_posix() != 'C_kääntäjä/kääntäjä_työkalu.c'}

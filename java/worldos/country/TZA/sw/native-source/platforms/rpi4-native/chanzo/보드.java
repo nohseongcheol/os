@@ -1,19 +1,19 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** ARM64 mashine 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
+/** ARM64 mashine mpaka. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class 보드 {
     public static native int 표시화소읽기(int 가로, int 세로);
-    public static native void andika_onyesha_elepi(int 가로, int 세로, int 색);
+    public static native void andika_onyesha_elepi(int 가로, int 세로, int rangi);
     public static native int mtagusano(int 종류, int Kitendo);
     public static native void tamatia_kwa_mbali_amri(int hali_thamani);
     public static native void kwa_mbali_subiri(int hali_thamani);
     public static native void 직렬쓰기(int thamani);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int millisekunde();
     public static native int CPU_kibali_kiwango();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int 세로, int 색);
+    public static native void 화면점(int 가로, int 세로, int rangi);
     public static native void ahirisha_CPU();
     public static native int unda_kazi(int kielezo);
     public static native int kazi_hali(int kielezo);

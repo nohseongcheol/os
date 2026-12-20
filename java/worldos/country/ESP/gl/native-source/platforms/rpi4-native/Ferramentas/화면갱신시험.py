@@ -23,12 +23,12 @@ def Executar_2():
             'jdraw_count_low': '기록아래얻기', 'jdraw_count_high': '기록위얻기', 'jdraw_clip': 'clip',
             'jdraw_clip_value': 'clip_VALOR', 'jdraw_begin': 'Executar_2', 'jdraw_end': 'fin',
             'jdraw_pixel': 'píxel', 'jdraw_rectangle': '사각그림', 'jdraw_pointer': 'punteiro'}
-        번역명령 = ['sh', str(Project_raíz.parents[1]/'compiler/미리번역.sh'), '--entry', '화면합성.너비얻기', '-o', str(destino_VALOR/'그림.c')]
+        번역명령 = ['sh', str(Project_raíz.parents[1]/'compiler/미리번역.sh'), '--entry', '화면합성.너비얻기', '-o', str(destino_VALOR/'risco.c')]
         for Conectar, FUNCIÓN_VALOR in exportar_táboa.items(): 번역명령.extend(['--export', Conectar+'=화면합성.'+FUNCIÓN_VALOR])
         subprocess.check_call(번역명령+[str(CAMIÑO) for CAMIÑO in sorted(Clase_camiño.glob('*.class'))])
         Orde = ['clang', '-std=c11', '-O2', '-Wall', '-Wextra', '-Werror'] + fonte_Ficheiros
-        그림목적 = destino_VALOR/'그림.o'
-        subprocess.check_call(['clang', '-std=c11', '-O2', '-c', str(destino_VALOR/'그림.c'), '-o', str(그림목적)])
+        그림목적 = destino_VALOR/'risco.o'
+        subprocess.check_call(['clang', '-std=c11', '-O2', '-c', str(destino_VALOR/'risco.c'), '-o', str(그림목적)])
         subprocess.check_call(Orde+[str(그림목적), 'build/terminal-font.S', '-o', str(destino_VALOR/'화면갱신시험')], cwd=str(Project_raíz))
         RESULTANTE = subprocess.check_output([str(destino_VALOR/'화면갱신시험')], timeout=30).decode()
         (destino_VALOR/'validar.log').write_text(RESULTANTE)

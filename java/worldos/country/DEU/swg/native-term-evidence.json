@@ -38,5 +38,112 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "언어": "Sproch",
+      "하나": "oe",
+      "넷째": "viertens",
+      "다섯째": "fünftens",
+      "둘째": "zwoetens",
+      "셋째": "drittens",
+      "첫째": "erschtens",
+      "test_언어": "test_Sproch",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "넷째": [
+      "viertens",
+      "number-tables/swabian.htm"
+    ],
+    "다섯째": [
+      "fünftens",
+      "number-tables/swabian.htm"
+    ],
+    "둘째": [
+      "zwoetens",
+      "number-tables/swabian.htm"
+    ],
+    "셋째": [
+      "drittens",
+      "number-tables/swabian.htm"
+    ],
+    "언어": [
+      "Sproch",
+      "wikt/language"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "erschtens",
+      "number-tables/swabian.htm"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "oe",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "number-tables/swabian.htm": {
+      "language": "Swabian",
+      "sha256": "a502f9e5aa14040a3087dffe2875eb726365e5c58c58799ad5f25274e5a27f4b",
+      "url": "https://www.omniglot.com/language/numbers/swabian.htm"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_Sproch",
+      "subject_role": "언어",
+      "attestation": [
+        "Sproch",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

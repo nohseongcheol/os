@@ -19,10 +19,10 @@ public final class mreža_Orodja {
                 | (podatki[Položaj + 3] & 0xffL);
     }
 
-    public static int oblak_kontrolna_vsota(byte[] podatki, int Zaženi, int 길이) {
-        preveriti_obseg(podatki, Zaženi, 길이);
+    public static int oblak_kontrolna_vsota(byte[] podatki, int Zaženi, int dolžina) {
+        preveriti_obseg(podatki, Zaženi, dolžina);
         long SUM_VALUE = 0;
-        int 끝 = Zaženi + 길이;
+        int 끝 = Zaženi + dolžina;
         int Položaj = Zaženi;
         while (Položaj + 1 < 끝) {
             SUM_VALUE += 큰순서짧은정수(podatki, Položaj);
@@ -57,8 +57,8 @@ public final class mreža_Orodja {
         return različica_VALUE == 4 && 머리길이 >= 20 && podatki.length - Položaj >= 머리길이;
     }
 
-    private static void preveriti_obseg(byte[] podatki, int Zaženi, int 길이) {
-        if (podatki == null || Zaženi < 0 || 길이 < 0 || Zaženi > podatki.length - 길이) {
+    private static void preveriti_obseg(byte[] podatki, int Zaženi, int dolžina) {
+        if (podatki == null || Zaženi < 0 || dolžina < 0 || Zaženi > podatki.length - dolžina) {
             throw new IllegalArgumentException("mreža_Sklad podatki 범위를 벗어났습니다.");
         }
     }

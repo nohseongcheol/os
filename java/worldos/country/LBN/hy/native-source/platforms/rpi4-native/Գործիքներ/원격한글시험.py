@@ -29,21 +29,21 @@ def Գործարկել():
             else:
                 뿌리파일계층=արձակել_արմատ.parent/'rpi4/build/rootfs'
                 սպասարկիչ_արժեք=['qemu-aarch64','-L',str(뿌리파일계층),str(뿌리파일계층/'usr/bin/Xvfb')]
-            def Գործարկել(արգումենտ_ԶԱՆԳՎԱԾ,환경=None,**이름붙인인수):
+            def Գործարկել(արգումենտ_ԶԱՆԳՎԱԾ,Միջավայր=None,**이름붙인인수):
                 մատյան_տող=(չափ_տվյալ/('process-%d.log'%len(기록들))).open('wb');기록들.append(մատյան_տող)
-                տվյալ_դիրք=subprocess.Popen(արգումենտ_ԶԱՆԳՎԱԾ,env=환경,stdout=մատյան_տող,stderr=subprocess.STDOUT,**이름붙인인수)
+                տվյալ_դիրք=subprocess.Popen(արգումենտ_ԶԱՆԳՎԱԾ,env=Միջավայր,stdout=մատյան_տող,stderr=subprocess.STDOUT,**이름붙인인수)
                 실행과정들.append(տվյալ_դիրք);return տվյալ_դիրք
-            환경=dict(os.environ)
-            for Անուն in ('DISPLAY','WAYLAND_DISPLAY','DBUS_SESSION_BUS_ADDRESS','XAUTHORITY'):환경.pop(Անուն,None)
-            환경.update(GTK_IM_MODULE='gtk-im-context-simple',NO_AT_BRIDGE='1',
+            Միջավայր=dict(os.environ)
+            for Անուն in ('DISPLAY','WAYLAND_DISPLAY','DBUS_SESSION_BUS_ADDRESS','XAUTHORITY'):Միջավայր.pop(Անուն,None)
+            Միջավայր.update(GTK_IM_MODULE='gtk-im-context-simple',NO_AT_BRIDGE='1',
                 XDG_CONFIG_HOME=str(작업경로/'config'),XDG_DATA_HOME=str(작업경로/'data'),XDG_CACHE_HOME=str(작업경로/'cache'))
             수치=next(개수 for 개수 in range(80,200) if not Path('/tmp/.X11-unix/X'+str(개수)).exists() and not Path('/tmp/.X%d-lock'%개수).exists())
-            환경['DISPLAY']=':'+str(수치)
-            ցուցադրիչ=Գործարկել(սպասարկիչ_արժեք+[환경['DISPLAY'],'-screen','0','1024x768x24','-nolisten','tcp','-ac','-noreset','-extension','GLX'],환경=환경)
+            Միջավայր['DISPLAY']=':'+str(수치)
+            ցուցադրիչ=Գործարկել(սպասարկիչ_արժեք+[Միջավայր['DISPLAY'],'-screen','0','1024x768x24','-nolisten','tcp','-ac','-noreset','-extension','GLX'],Միջավայր=Միջավայր)
             마감시각=time.monotonic()+30
             while True:
                 assert ցուցադրիչ.poll() is None and time.monotonic()<마감시각,'Xvfb failed; see process-0.log'
-                준비완료=subprocess.run(['xdotool','getdisplaygeometry'],env=환경,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                준비완료=subprocess.run(['xdotool','getdisplaygeometry'],env=Միջավայր,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
                 if 준비완료.returncode==0:break
                 time.sleep(.1)
             հյուր=subprocess.Popen(['python3',str(արձակել_արմատ/'Գործիքներ/կատարել_հրաման.py'),'--desktop','--port','0'],
@@ -57,19 +57,19 @@ def Գործարկել():
                         տվյալ=누름값.fileobj.read(65536)
                         if տվյալ:직렬입출력.extend(տվյալ)
             기다리기(b'TERMINAL READY');기다리기(b'jkoros-native> ',직렬입출력.rfind(b'TERMINAL READY'))
-            접속번호=int(re.search(rb'DESKTOP VNC 127.0.0.1:(\d+)',직렬입출력).group(1))
+            Հանգույցի_թիվը=int(re.search(rb'DESKTOP VNC 127.0.0.1:(\d+)',직렬입출력).group(1))
             Հատկագիր=작업경로/'test.remmina'
-            Հատկագիր.write_text('[remmina]\nname=JKOROS_KOREAN_TEST\nprotocol=VNC\nserver=127.0.0.1:%d\nviewmode=1\nquality=9\ncolordepth=32\nscale=0\nviewonly=0\n'%접속번호)
-            Գործարկել(['dbus-run-session','--','remmina','-c',str(Հատկագիր)],환경=환경,start_new_session=True)
-            def 가상입력도구(*արգումենտ_ԶԱՆԳՎԱԾ):return subprocess.check_output(['xdotool']+list(արգումենտ_ԶԱՆԳՎԱԾ),env=환경,stderr=subprocess.STDOUT)
+            Հատկագիր.write_text('[remmina]\nname=JKOROS_KOREAN_TEST\nprotocol=VNC\nserver=127.0.0.1:%d\nviewmode=1\nquality=9\ncolordepth=32\nscale=0\nviewonly=0\n'%Հանգույցի_թիվը)
+            Գործարկել(['dbus-run-session','--','remmina','-c',str(Հատկագիր)],Միջավայր=Միջավայր,start_new_session=True)
+            def 가상입력도구(*արգումենտ_ԶԱՆԳՎԱԾ):return subprocess.check_output(['xdotool']+list(արգումենտ_ԶԱՆԳՎԱԾ),env=Միջավայր,stderr=subprocess.STDOUT)
             마감시각=time.monotonic()+60;պատուհան=None
             while time.monotonic()<마감시각:
-                որոնել_չափ=subprocess.run(['xdotool','search','--onlyvisible','--name','JKOROS_KOREAN_TEST'],env=환경,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
+                որոնել_չափ=subprocess.run(['xdotool','search','--onlyvisible','--name','JKOROS_KOREAN_TEST'],env=Միջավայր,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
                 if որոնել_չափ.returncode==0:
-                    후보=որոնել_չափ.stdout.splitlines()[-1].decode()
+                    թեկնածու=որոնել_չափ.stdout.splitlines()[-1].decode()
                     time.sleep(.5)
-                    Կարեւոր_գործարքներ=subprocess.run(['xdotool','windowfocus','--sync',후보],env=환경,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
-                    if Կարեւոր_գործարքներ.returncode==0:պատուհան=후보;break
+                    Կարեւոր_գործարքներ=subprocess.run(['xdotool','windowfocus','--sync',թեկնածու],env=Միջավայր,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+                    if Կարեւոր_գործարքներ.returncode==0:պատուհան=թեկնածու;break
                 time.sleep(.1)
             assert պատուհան,'Remmina window not found'
             # Click the VNC surface, away from its toolbar and title bar.
@@ -85,10 +85,10 @@ def Գործարկել():
             기다리기('한/영 ստեղն_արժեք, Shift+Space 또는 F9'.encode(),Տեղաշարժում_արժեք);기다리기(b'jkoros-native> ',Տեղաշարժում_արժեք)
             Տեղաշարժում_արժեք=len(직렬입출력);글자입력('echo ');누름값('F9');글자입력('gksrmf dlfr')
             기다리기('읽'.encode(),Տեղաշարժում_արժեք)
-            subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',պատուհան,str(չափ_տվյալ/'remmina-korean.png')])
+            subprocess.check_call(['import','-display',Միջավայր['DISPLAY'],'-window',պատուհան,str(չափ_տվյալ/'remmina-korean.png')])
             누름값('F9','Return')
             기다리기(b'jkoros-native> ',Տեղաշարժում_արժեք)
-            # իրական_տվյալ Remmina의 화면 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
+            # իրական_տվյալ Remmina의 էկրան 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
             from PIL import Image
             նկար_արժեք_c143fe9e=Image.open(str(չափ_տվյալ/'remmina-korean.png')).convert('RGB')
             անվանագոտի=None
@@ -99,12 +99,12 @@ def Գործարկել():
             가로,Ուղղահայաց_դիրք=անվանագոտի[0]+564,անվանագոտի[1]+356
             가상입력도구('mousemove','--window',պատուհան,str(가로),str(Ուղղահայաց_դիրք))
             def 화상기다리기(Անուն,점들):
-                마감=time.monotonic()+15
+                վերջնաժամկետ=time.monotonic()+15
                 while True:
-                    subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',պատուհան,str(չափ_տվյալ/Անուն)])
+                    subprocess.check_call(['import','-display',Միջավայր['DISPLAY'],'-window',պատուհան,str(չափ_տվյալ/Անուն)])
                     կետապատկեր_նկար=Image.open(str(չափ_տվյալ/Անուն)).convert('RGB')
                     if all(կետապատկեր_նկար.getpixel(Դիրք)==빛 for Դիրք,빛 in 점들):return
-                    assert time.monotonic()<마감,'Remmina framebuffer did not settle: '+Անուն
+                    assert time.monotonic()<վերջնաժամկետ,'Remmina framebuffer did not settle: '+Անուն
                     time.sleep(.1)
             화상기다리기('remmina-resize-cursor.png',[
                 ((가로-7,Ուղղահայաց_դիրք-7),(255,255,255)),((가로+7,Ուղղահայաց_դիրք+7),(255,255,255))])
@@ -116,10 +116,10 @@ def Գործարկել():
             화상기다리기('remmina-resized.png',[
                 ((անվանագոտի[0]+447,անվանագոտի[1]+279),(39,49,64)),((가로,Ուղղահայաց_դիրք),(24,32,48))])
             if shutil.which('dpkg-query'):
-                판번호=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
+                Տարբերակ=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
             else:
-                판번호=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
-            վավերացում_զեկույց.update(passed=True,display=환경['DISPLAY'],remmina_version=판번호,
+                Տարբերակ=subprocess.check_output(['remmina','--version'],env=Միջավայր,stderr=subprocess.STDOUT).decode('utf-8','replace')
+            վավերացում_զեկույց.update(passed=True,display=Միջավայր['DISPLAY'],remmina_version=Տարբերակ,
                 checks=['actual Remmina VNC client, isolated X display and D-Bus',
                         'English ASCII keys -> F9 -> Korean composition -> English',
                         'Shift+Space toggles with compound vowels/final splitting',
@@ -127,9 +127,9 @@ def Գործարկել():
                         'actual Remmina left-button corner resize changes grid to 53x14'])
             print('PASS: actual Remmina F9/Shift+Space Korean input and help',flush=True)
         finally:
-            if not վավերացում_զեկույց['passed'] and '환경' in locals() and 환경.get('DISPLAY','').startswith(':'):
+            if not վավերացում_զեկույց['passed'] and 'Միջավայր' in locals() and Միջավայր.get('DISPLAY','').startswith(':'):
                 try:
-                    subprocess.run(['import','-display',환경['DISPLAY'],'-window','root',str(չափ_տվյալ/'failure.png')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10)
+                    subprocess.run(['import','-display',Միջավայր['DISPLAY'],'-window','root',str(չափ_տվյալ/'failure.png')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10)
                 except (OSError,subprocess.TimeoutExpired):pass
             for տվյալ_դիրք in reversed(실행과정들):
                 if տվյալ_դիրք.poll() is None:

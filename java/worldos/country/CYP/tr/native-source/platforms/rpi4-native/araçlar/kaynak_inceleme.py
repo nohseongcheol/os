@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""depo_kök 전체의 Öz 원문을 목록화한다. dış_değer/oluşturmak 코드는 세기 전에 제외한다."""
+"""depo_kök 전체의 Öz 원문을 목록화한다. dış_değer/oluşturmak 코드는 sayımDeğeri 전에 제외한다."""
 import ast
 import hashlib
 import json
@@ -10,32 +10,32 @@ işlem_kök = Path(__file__).resolve().parents[1]
 depo_kök = işlem_kök.parents[1]
 
 def çalıştır():
-    제외 = {'build', 'dist', 'vendor', '.git', '.vbox', '__pycache__', '.venv'}
+    değeriDışla = {'build', 'dist', 'vendor', '.git', '.vbox', '__pycache__', '.venv'}
     LOG_KAYIT = []
-    for dizin_değer, 하위들, 파일들 in os.walk(str(depo_kök)):
-        하위들[:] = sorted(İsim for İsim in 하위들 if İsim not in 제외)
-        for İsim in sorted(파일들):
+    for dizin_değer, altÖgeListesi, dosyaGirdileri in os.walk(str(depo_kök)):
+        altÖgeListesi[:] = sorted(İsim for İsim in altÖgeListesi if İsim not in değeriDışla)
+        for İsim in sorted(dosyaGirdileri):
             yol = Path(dizin_değer)/İsim
             if yol.suffix not in ('.java', '.c', '.h', '.cpp', '.py'): continue
             veri = yol.read_bytes()
             girdi_değer = {'path': str(yol.relative_to(depo_kök)), 'sha256': hashlib.sha256(veri).hexdigest(),
                   'ascii_filename': all(ord(karakter_değer)<128 for karakter_değer in yol.stem)}
             if yol.suffix == '.py':
-                남은선언 = []
+                kalanBildirimler = []
                 try:
                     for düğüm_değer in ast.walk(ast.parse(veri.decode('utf-8-sig'))):
-                        낱말 = ''
-                        if isinstance(düğüm_değer, (ast.FunctionDef, ast.ClassDef)): 낱말 = düğüm_değer.name
-                        elif isinstance(düğüm_değer, ast.arg): 낱말 = düğüm_değer.arg
-                        elif isinstance(düğüm_değer, ast.Name) and isinstance(düğüm_değer.ctx, ast.Store): 낱말 = düğüm_değer.id
-                        if 낱말 and all(ord(karakter_değer)<128 for karakter_değer in 낱말) and 낱말 != '_' and not 낱말.startswith('__'):
-                            남은선언.append({'name': 낱말, 'line': düğüm_değer.lineno})
-                    girdi_değer['ascii_python_declarations'] = 남은선언
+                        sözBirimi = ''
+                        if isinstance(düğüm_değer, (ast.FunctionDef, ast.ClassDef)): sözBirimi = düğüm_değer.name
+                        elif isinstance(düğüm_değer, ast.arg): sözBirimi = düğüm_değer.arg
+                        elif isinstance(düğüm_değer, ast.Name) and isinstance(düğüm_değer.ctx, ast.Store): sözBirimi = düğüm_değer.id
+                        if sözBirimi and all(ord(karakter_değer)<128 for karakter_değer in sözBirimi) and sözBirimi != '_' and not sözBirimi.startswith('__'):
+                            kalanBildirimler.append({'name': sözBirimi, 'line': düğüm_değer.lineno})
+                    girdi_değer['ascii_python_declarations'] = kalanBildirimler
                 except (SyntaxError, UnicodeError) as hata:
                     girdi_değer['parse_error'] = str(hata)
             LOG_KAYIT.append(girdi_değer)
     sonuç = {'scope': 'first-party Java/C/C++/Python, entire jkoros repository',
-          'excluded_directory_names': sorted(제외), 'files': LOG_KAYIT,
+          'excluded_directory_names': sorted(değeriDışla), 'files': LOG_KAYIT,
           'file_count': len(LOG_KAYIT), 'ascii_filename_count': sum(girdi_değer['ascii_filename'] for girdi_değer in LOG_KAYIT),
           'python_files_with_ascii_declarations': sum(bool(girdi_değer.get('ascii_python_declarations')) for girdi_değer in LOG_KAYIT),
           'all_repository_identifiers_korean': False,

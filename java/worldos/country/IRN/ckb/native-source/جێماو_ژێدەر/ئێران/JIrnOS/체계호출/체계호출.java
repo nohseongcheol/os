@@ -8,8 +8,8 @@ import ئێران.JIrnOS.سیستمی_فایل.실행파일적재기;
 import ئێران.JIrnOS.سیستمی_فایل.سیستمی_فایل;
 import ئێران.JIrnOS.سیستمی_فایل.فایل_زانیاری;
 import ئێران.JIrnOS.کوورەک.하드웨어;
-import ئێران.JIrnOS.입력.입력관리자;
-import ئێران.JIrnOS.입력.입력사건;
+import ئێران.JIrnOS.تێخستە.입력관리자;
+import ئێران.JIrnOS.تێخستە.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().داخستن(서술자);
     }
 
-    public int 위치옮기기(پرۆسە_نرخ 현재과정, int 서술자, int 거리, int 기준) {
-        return 현재과정.파일서술자().위치옮기기(서술자, 거리, 기준);
+    public int 위치옮기기(پرۆسە_نرخ 현재과정, int 서술자, int دووری, int 기준) {
+        return 현재과정.파일서술자().위치옮기기(서술자, دووری, 기준);
     }
 
     public int 서술자복제(پرۆسە_نرخ 현재과정, int 서술자) {
@@ -199,8 +199,8 @@ public final class 체계호출 {
 
     public int 프로그램끝늘리기(پرۆسە_نرخ 현재과정, int 증가량) {
         int 이전끝 = 현재과정.프로그램끝();
-        int 결과 = 프로그램끝(현재과정, 이전끝 + 증가량);
-        return 결과 < 0 ? 결과 : 이전끝;
+        int ئەنجام = 프로그램끝(현재과정, 이전끝 + 증가량);
+        return ئەنجام < 0 ? ئەنجام : 이전끝;
     }
 
     public int جێبەجێکردن_فەرمان(پرۆسە_نرخ 현재과정, byte[] 실행파일) {

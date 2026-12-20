@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -15,9 +15,9 @@ public class 통합시험 {
     interface 값 { long 읽기(); }
     static class 부모 { protected long 값 = 42; }
     static class 자식 extends 부모 implements 값 { public long 읽기() { return 값; } }
-    private static void 확인(boolean 조건, String 이름) {
-        if (!조건) throw new AssertionError(이름);
-        System.out.println("PASS " + 이름);
+    private static void 확인(boolean uslovia, String nimi) {
+        if (!uslovia) throw new AssertionError(nimi);
+        System.out.println("PASS " + nimi);
     }
     public static void main(String[] 인수) throws Exception {
         String 글 = "한글 日本語 العربية हिन्दी 😀";
@@ -31,10 +31,10 @@ public class 통합시험 {
         확인(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("검증"); }
         catch (IOException 예외) { 확인(예외.getMessage().equals("검증"), "EXCEPTION"); }
-        AtomicInteger 합 = new AtomicInteger();
-        Thread 가닥 = 작업.시작("한글 가닥", () -> 합.set(123));
+        AtomicInteger summa = new AtomicInteger();
+        Thread 가닥 = 작업.시작("한글 가닥", () -> summa.set(123));
         작업.기다리기(가닥);
-        확인(합.get() == 123, "THREAD");
+        확인(summa.get() == 123, "THREAD");
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
         try (ServerSocket 서버 = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> 응답 = 일꾼.submit(() -> {

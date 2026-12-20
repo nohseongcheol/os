@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ପ୍ରକୃତ_ଡାଟା RFB 클라이언트로 QEMU 창의 한글/କୀ_ମୂଲ୍ୟ/클립보드/마우스와 화면 전송을 검사한다."""
+"""ପ୍ରକୃତ_ଡାଟା RFB 클라이언트로 QEMU 창의 한글/କୀ_ମୂଲ୍ୟ/클립보드/마우스와 ପରଦା 전송을 검사한다."""
 import hashlib
 import json
 import re
@@ -61,7 +61,7 @@ def ଚଳାନ୍ତୁ():
             까지('한글 읽'.encode(),ଅଫ୍_ସେଟ୍_ମୂଲ୍ୟ); 까지(b'jkoros-native> ',ଅଫ୍_ସେଟ୍_ମୂଲ୍ୟ)
             ଅଫ୍_ସେଟ୍_ମୂଲ୍ୟ=len(대화기록); 글자입력('help ko\n')
             까지('한/영 କୀ_ମୂଲ୍ୟ, Shift+Space 또는 F9'.encode(),ଅଫ୍_ସେଟ୍_ମୂଲ୍ୟ); 까지(b'jkoros-native> ',ଅଫ୍_ସେଟ୍_ମୂଲ୍ୟ)
-            ଅଫ୍_ସେଟ୍_ମୂଲ୍ୟ=len(대화기록); 글자입력('clear\necho "VNC 한글 입력 😀"\n'); 까지('VNC 한글 입력 😀\r\n'.encode(),ଅଫ୍_ସେଟ୍_ମୂଲ୍ୟ)
+            ଅଫ୍_ସେଟ୍_ମୂଲ୍ୟ=len(대화기록); 글자입력('clear\necho "VNC 한글 ଇନପୁଟ 😀"\n'); 까지('VNC 한글 ଇନପୁଟ 😀\r\n'.encode(),ଅଫ୍_ସେଟ୍_ମୂଲ୍ୟ)
             ଅଫ୍_ସେଟ୍_ମୂଲ୍ୟ=len(대화기록); 누름값(0xffe3); 누름값(ord('u')); 누름값(ord('u'),False); 누름값(0xffe3,False); 글자입력('echo CONTROL_OK\n'); 까지(b'\r\nCONTROL_OK\r\n',ଅଫ୍_ସେଟ୍_ମୂଲ୍ୟ)
             # A shared clipboard is not a paste command. Require explicit Ctrl+Shift+V.
             କ୍ଲିପ୍_ବୋର୍ଡ଼_ମୂଲ୍ୟ='echo "ଲେପନ_କରିବା_ମୂଲ୍ୟ 완료"\n'.encode(); ଅଫ୍_ସେଟ୍_ମୂଲ୍ୟ=len(대화기록)

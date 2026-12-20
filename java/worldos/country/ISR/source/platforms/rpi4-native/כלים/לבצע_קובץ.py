@@ -30,7 +30,7 @@ def הפעלה():
     if אזור_ערך not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         מנתח.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(ארגומנט_מערך.arguments) > 7 or any(len(מחרוזת_נתונים.encode('utf-8')) > 255 or '\n' in מחרוזת_נתונים or '\r' in מחרוזת_נתונים for מחרוזת_נתונים in ארגומנט_מערך.arguments):
-        מנתח.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        מנתח.error('인수는 מקסימום 7개, 각각 UTF-8 255바이트 이하입니다.')
     אפשרויות = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if ארגומנט_מערך.vnc: אפשרויות += ['-vnc', ארגומנט_מערך.vnc]
     תהליך = subprocess.Popen(פקודה() + אפשרויות, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)

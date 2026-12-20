@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java time_VALUE 파일에서 독립 ARM64 커널용 C 원문을 만든다. vert JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Omsetjing_feil extends RuntimeException {
-        Omsetjing_feil(String 설명) { super(설명); }
+        Omsetjing_feil(String Skildring) { super(Skildring); }
     }
     static final class data_Lesar {
         final byte[] data;
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (kommando_data.Posisjon % 4 != 0) kommando_data.한바이트();
                 int standardverdi = kommando_data.네바이트(); Utdata.add("a = POP();");
                 if (Kommando == 170) {
-                    int 아래 = kommando_data.네바이트(), 위 = kommando_data.네바이트(); long vare_COUNT = (long)위 - 아래 + 1;
+                    int Nedst = kommando_data.네바이트(), Øvst = kommando_data.네바이트(); long vare_COUNT = (long)Øvst - Nedst + 1;
                     if (vare_COUNT < 1 || vare_COUNT > (kommando_data.data.length - kommando_data.Posisjon) / 4) throw new Omsetjing_feil("switch klipp FEIL");
-                    for (long VALUE = 아래; VALUE <= 위; VALUE++) 분기넣기(Utdata, grein_Liste, Posisjon, kommando_data.네바이트(), "(int32_t)a == (" + VALUE + ")");
+                    for (long VALUE = Nedst; VALUE <= Øvst; VALUE++) 분기넣기(Utdata, grein_Liste, Posisjon, kommando_data.네바이트(), "(int32_t)a == (" + VALUE + ")");
                 } else {
                     int vare_COUNT = kommando_data.네바이트(), 앞값 = 0;
                     if (vare_COUNT < 0 || vare_COUNT > (kommando_data.data.length - kommando_data.Posisjon) / 8) throw new Omsetjing_feil("switch Storleik FEIL");
@@ -295,7 +295,7 @@ public final class 기계어미리번역 {
         }
         if (merkt_område_VALUE == null || (함수들.get(merkt_område_VALUE).tilgang_oppføring & 0x100) != 0) throw new Omsetjing_feil("내보낼 함수가 없음 또는 native FUNCTION_VALUE");
         함수형식 format_VALUE = new 함수형식(merkt_område_VALUE.서술);
-        if ((진입점여부 && !format_VALUE.Argument.isEmpty()) || !Arrays.asList("V", "I").contains(format_VALUE.levere_tilbake_forretningsmål)) throw new Omsetjing_feil("oppføring_p_VALUE 또는 C 경계 format_VALUE FEIL");
+        if ((진입점여부 && !format_VALUE.Argument.isEmpty()) || !Arrays.asList("V", "I").contains(format_VALUE.levere_tilbake_forretningsmål)) throw new Omsetjing_feil("oppføring_p_VALUE 또는 C grense format_VALUE FEIL");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
         for (int 순번 = 0; 순번 < format_VALUE.Argument.size(); 순번++) {
             if (!format_VALUE.Argument.get(순번).equals("I")) throw new Omsetjing_feil("C 경계는 int 인수만 støtte_VALUE");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = 토막식.matcher(KJELDE); StringBuffer forretningsmål = new StringBuffer();
         while (찾개.find()) {
-            String Namn = 찾개.group(), 새이름 = Namn;
+            String Namn = 찾개.group(), Nytt_namn = Namn;
             if (!Namn.startsWith("//") && !Namn.startsWith("/*") && !Namn.startsWith("\"") && !Namn.startsWith("'") && !공개이름.contains(Namn)) {
-                새이름 = namn_tabell.getOrDefault(Namn, Namn);
-                if (Namn.matches("a[0-9]+")) 새이름 = "Argument" + Namn.substring(1);
-                if (Namn.matches("b[0-9]+")) 새이름 = "grein" + Namn.substring(1);
+                Nytt_namn = namn_tabell.getOrDefault(Namn, Namn);
+                if (Namn.matches("a[0-9]+")) Nytt_namn = "Argument" + Namn.substring(1);
+                if (Namn.matches("b[0-9]+")) Nytt_namn = "grein" + Namn.substring(1);
                 if (범용표기) {
                     StringBuilder 표기 = new StringBuilder();
-                    for (char teikn_VALUE : 새이름.toCharArray()) 표기.append(teikn_VALUE < 128 ? Character.toString(teikn_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)teikn_VALUE));
-                    새이름 = 표기.toString();
+                    for (char teikn_VALUE : Nytt_namn.toCharArray()) 표기.append(teikn_VALUE < 128 ? Character.toString(teikn_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)teikn_VALUE));
+                    Nytt_namn = 표기.toString();
                 }
             }
-            찾개.appendReplacement(forretningsmål, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(forretningsmål, Matcher.quoteReplacement(Nytt_namn));
         }
         찾개.appendTail(forretningsmål); return forretningsmål.toString();
     }
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (Kommando == 170 || Kommando == 171) {
                 while (kommando_data.Posisjon % 4 != 0) kommando_data.한바이트();
                 int standardverdi = Posisjon + kommando_data.네바이트(); grein_Liste.add(standardverdi); linje.add("popl %eax");
-                int vare_COUNT, 아래 = 0;
-                if (Kommando == 170) { 아래 = kommando_data.네바이트(); int 위 = kommando_data.네바이트(); long lengd_VALUE = (long)위 - 아래 + 1; if (lengd_VALUE < 1 || lengd_VALUE > (kommando_data.data.length - kommando_data.Posisjon) / 4) throw new Omsetjing_feil("switch klipp FEIL"); vare_COUNT = (int)lengd_VALUE; }
+                int vare_COUNT, Nedst = 0;
+                if (Kommando == 170) { Nedst = kommando_data.네바이트(); int Øvst = kommando_data.네바이트(); long lengd_VALUE = (long)Øvst - Nedst + 1; if (lengd_VALUE < 1 || lengd_VALUE > (kommando_data.data.length - kommando_data.Posisjon) / 4) throw new Omsetjing_feil("switch klipp FEIL"); vare_COUNT = (int)lengd_VALUE; }
                 else { vare_COUNT = kommando_data.네바이트(); if (vare_COUNT < 0 || vare_COUNT > (kommando_data.data.length - kommando_data.Posisjon) / 8) throw new Omsetjing_feil("switch Storleik FEIL"); }
                 for (int 순번 = 0; 순번 < vare_COUNT; 순번++) {
-                    int VALUE = Kommando == 170 ? 아래 + 순번 : kommando_data.네바이트(), mål_VALUE = Posisjon + kommando_data.네바이트(); grein_Liste.add(mål_VALUE);
+                    int VALUE = Kommando == 170 ? Nedst + 순번 : kommando_data.네바이트(), mål_VALUE = Posisjon + kommando_data.네바이트(); grein_Liste.add(mål_VALUE);
                     Collections.addAll(linje,"cmpl $" + VALUE + ", %eax","je " + 표식 + "_b" + mål_VALUE);
                 }
                 linje.add("jmp " + 표식 + "_b" + standardverdi);
@@ -508,10 +508,10 @@ public final class 기계어미리번역 {
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",time_bane.toString(),"-sourcepath",time_bane.toString(),"-d",time_bane.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int kjelde_COUNT = 0;
-            for (Path 입력 : 입력들) {
-                if (Utdata.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new Omsetjing_feil("Utdata 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); kjelde_COUNT++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path Inndata : 입력들) {
+                if (Utdata.toAbsolutePath().normalize().equals(Inndata.toAbsolutePath().normalize())) throw new Omsetjing_feil("Utdata 파일과 입력이 같음");
+                if (Inndata.toString().endsWith(".java")) { 자바명령.add(Inndata.toString()); kjelde_COUNT++; }
+                else if (Inndata.toString().endsWith(".class")) 바이트코드.add(Inndata);
                 else throw new Omsetjing_feil(".java 또는 .class만 støtte_VALUE");
             }
             if (kjelde_COUNT > 0) Utfør_verktøy(자바명령);
@@ -535,9 +535,9 @@ public final class 기계어미리번역 {
             Files.writeString(Paths.get(Utdata + ".s"),조립,StandardCharsets.UTF_8);
             List<String> symbol_data = new ArrayList<>(), kjeldedata = new ArrayList<>();
             for (metode_Oppslagsverk Oppslagsverk : CONVERT_VALUE.함수들.keySet()) symbol_data.add(data_streng(symbol("method",Oppslagsverk.부분들())) + ":" + data_streng(Oppslagsverk.eigar_VALUE + "." + Oppslagsverk.Namn + Oppslagsverk.서술));
-            for (Path 입력 : 입력들) {
-                byte[] hash_fil = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder Tekst = new StringBuilder(); for (byte VALUE : hash_fil) Tekst.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
-                kjeldedata.add(data_streng(입력.toAbsolutePath().toString()) + ":" + data_streng(Tekst.toString()));
+            for (Path Inndata : 입력들) {
+                byte[] hash_fil = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(Inndata)); StringBuilder Tekst = new StringBuilder(); for (byte VALUE : hash_fil) Tekst.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
+                kjeldedata.add(data_streng(Inndata.toAbsolutePath().toString()) + ":" + data_streng(Tekst.toString()));
             }
             Files.writeString(Paths.get(Utdata + ".json"),"{\"target\":" + data_streng(mål) + ",\"entry\":" + data_streng(oppføring_p) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",symbol_data) + "},\"sources\":{" + String.join(",",kjeldedata) + "}}\n",StandardCharsets.UTF_8);
         } finally {

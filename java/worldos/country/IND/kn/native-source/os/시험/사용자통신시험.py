@@ -199,7 +199,7 @@ def ಪೂರೈಸು_ಆದೇಶ():
                 ಯಂತ್ರ.ಆಜ್ಞೆ('run udp 10.0.2.2 {} drop-me'.format(ಪೋರ್ಟ್_ಮೌಲ್ಯ), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 ಯಂತ್ರ.ಆಜ್ಞೆ('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 ಮಾಪನ[종류] = ಯಂತ್ರ.ಲಾಗ್_ದಾಖಲೆ.decode('utf-8', 'replace')
-                print('PASS: {} ಬಳಕೆದಾರ ELF/ring 3/인수/UDP ಹೋಸ್ಟ್ 왕복/ಸಮಯ_ಮೌಲ್ಯ 초과/ಶೆಲ್ 복귀'.format(종류), flush=True)
+                print('PASS: {} ಬಳಕೆದಾರ ELF/ring 3/ಆರ್ಗ್ಯುಮೆಂಟುಗಳು/UDP ಹೋಸ್ಟ್ 왕복/ಸಮಯ_ಮೌಲ್ಯ 초과/ಶೆಲ್ 복귀'.format(종류), flush=True)
             finally:
                 try: ಯಂತ್ರ.ಆಜ್ಞೆ('net', [])
                 except Exception: pass

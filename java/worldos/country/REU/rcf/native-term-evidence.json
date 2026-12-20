@@ -38,5 +38,150 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "둘": "dé",
+      "하나": "inn",
+      "단어": "mo",
+      "이름": "non",
+      "test_낱말": "test_mo",
+      "나라": "péyi",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "나라": [
+      "péyi",
+      "wikt-fr/40057039/0"
+    ],
+    "단어": [
+      "mo",
+      "wikt-native/Réunion Creole French",
+      {
+        "entry_language": "Réunion Creole French",
+        "form": "mot",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "둘": [
+      "dé",
+      "wikt/two",
+      {
+        "entry_language": "Réunion Creole French",
+        "form": "deux",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "이름": [
+      "non",
+      "wikt-native/Réunion Creole French",
+      {
+        "entry_language": "Réunion Creole French",
+        "form": "nom",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "inn",
+      "wikt/one",
+      {
+        "entry_language": "Réunion Creole French",
+        "form": "un",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-fr/40057039/0": {
+      "entry": "pays",
+      "role": "나라",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40057039"
+    },
+    "wikt-native/Réunion Creole French/mo": {
+      "url": "https://en.wiktionary.org/wiki/mo#R%C3%A9union_Creole_French",
+      "language": "rcf"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Réunion Creole French/non": {
+      "url": "https://en.wiktionary.org/wiki/non#R%C3%A9union_Creole_French",
+      "language": "rcf"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_mo",
+      "subject_role": "단어",
+      "attestation": [
+        "mo",
+        "wikt-native/Réunion Creole French",
+        {
+          "entry_language": "Réunion Creole French",
+          "form": "mot",
+          "language": "fr",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Réunion Creole French/mo": {
+          "url": "https://en.wiktionary.org/wiki/mo#R%C3%A9union_Creole_French",
+          "language": "rcf"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

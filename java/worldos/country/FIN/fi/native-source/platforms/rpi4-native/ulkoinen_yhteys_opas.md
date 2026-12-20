@@ -1,6 +1,6 @@
 # oma ARM64 Java 커널의 ulkoinen_ARVO yhteys_e05f319b
 
-대상은 `jkoros/platforms/rpi4-native`이다. Linux를 실행하지 않는다. SSH와 VNC의 TCP Yhdistä·인증·komento prosessi_ARVO_merkintä·화면 전송은 게스트 커널에서 수행한다. QEMU는 SLIP 통신로와 NAT만 제공한다. 기존 `--desktop`의 QEMU VNC 중계와 별개의 구현이다.
+대상은 `jkoros/platforms/rpi4-native`이다. Linux를 실행하지 않는다. SSH와 VNC의 TCP Yhdistä·인증·komento prosessi_ARVO_merkintä·kuvaruutu 전송은 게스트 커널에서 수행한다. QEMU는 SLIP 통신로와 NAT만 제공한다. 기존 `--desktop`의 QEMU VNC 중계와 별개의 구현이다.
 
 | 기능 | nykyinen_kohde toteutus | vahvista leikata |
 |---|---|---|
@@ -9,7 +9,7 @@
 | VNC | TCP 5900, RFB 3.8, salasana_ARVO 인증, todellinen_data 프레임버퍼·muuttaa_ARVO 타일, 키보드·마우스·두벌식 syöte_ARVO | todellinen_data RFB 전문을 주고받는 클라이언트로 QEMU 게스트 testit |
 | RDP | 미구현 | Remmina에서 **VNC**를 선택한다 |
 
-SSH는 nykyinen_kohde ydin_ARVO liittymä 콘솔을 공유하며 별도 käyttäjätila·독립 프로세스·POSIX PTY를 만들지 않는다. 한 번에 SSH 한 Yhdistä, VNC 한 연결을 받는다. 로컬 셸이 komento/vi/프로그램을 Suorita_komento 중이면 새 SSH liittymä 요청은 거절한다. 콘솔을 조작하는 사람은 한 명으로 운영한다. SFTP/SCP, SSH laitteisto_portti siirrä_ARVO_24592b8a, 공개키 käyttäjätila 인증은 아직 지원하지 않는다. VNC 화면 자료는 암호화되지 않으므로 신뢰하는 LAN 또는 VPN 안에서 사용한다.
+SSH는 nykyinen_kohde ydin_ARVO liittymä 콘솔을 공유하며 별도 käyttäjätila·독립 프로세스·POSIX PTY를 만들지 않는다. 한 번에 SSH 한 Yhdistä, VNC 한 연결을 받는다. 로컬 셸이 komento/vi/프로그램을 Suorita_komento 중이면 새 SSH liittymä 요청은 거절한다. 콘솔을 조작하는 사람은 한 명으로 운영한다. SFTP/SCP, SSH laitteisto_portti siirrä_ARVO_24592b8a, 공개키 käyttäjätila 인증은 아직 지원하지 않는다. VNC kuvaruutu 자료는 암호화되지 않으므로 신뢰하는 LAN 또는 VPN 안에서 사용한다.
 
 ## nykyinen_kohde PC에서 Suorita_komento
 
@@ -29,9 +29,9 @@ Asetukset 작업은 **jkoros 게스트 안이 아니라 kääntää_Järjestelm�
 | merkintä_ARVO_962f286b | nykyinen_kohde Asetukset 방법과 제약 |
 |---|---|
 | SSH käyttäjätila | `user` 한 개로 고정. `root`SEKUNNIT_operandi 임의 이름으로 로그인할 numero 없음 |
-| SSH salasana_ARVO | `access.json`의 `ssh_password`. 최소 kesto_ARVO 제한 없음. 서버의 UTF-8 256바이트 상한은 유지 |
+| SSH salasana_ARVO | `access.json`의 `ssh_password`. minimi kesto_ARVO Rajattu_määrä 없음. 서버의 UTF-8 256바이트 상한은 유지 |
 | VNC käyttäjätila | 없음. Remmina의 käyttäjätila 이름은 비워 둠 |
-| VNC salasana_ARVO | `access.json`의 `vnc_password`. ASCII 문자열이며 kesto_ARVO 제한 없음. 표준 인증에서는 etukamera_ARVO 8바이트만 사용하고 짧으면 0으로 täyttö_ARVO |
+| VNC salasana_ARVO | `access.json`의 `vnc_password`. ASCII 문자열이며 kesto_ARVO Rajattu_määrä 없음. 표준 인증에서는 etukamera_ARVO 8바이트만 사용하고 짧으면 0으로 täyttö_ARVO |
 | 계정 관리 | 게스트 `useradd`, `passwd`, `/etc/passwd`, `/etc/ssh/sshd_config` 기반 관리 미구현 |
 | muuttaa_ARVO 적용 | Asetukset tiedoston_nimi Store_ARVO → kääntää_Järjestelmä → 새 ydin_ARVO/이미지로 재부팅 |
 
@@ -42,7 +42,7 @@ cd /home/user/jkoros/platforms/rpi4-native
 python3 työkalut/etä_Asetukset.py show
 ```
 
-Asetukset 파일의 구조는 다음과 같다. 아래 암호는 muoto_ARVO 설명용이며 todellinen_data 암호로 사용하지 않는다.
+Asetukset 파일의 구조는 다음과 같다. Alalaita 암호는 muoto_ARVO 설명용이며 todellinen_data 암호로 사용하지 않는다.
 
 ```json
 {
@@ -52,7 +52,7 @@ Asetukset 파일의 구조는 다음과 같다. 아래 암호는 muoto_ARVO 설�
 }
 ```
 
-SSH의 16자 최소 길이와 VNC의 정확히 8자 조건을 제거했다. 1자·4자 암호와 빈 merkkijono_ARVO `""`도
+SSH의 16자 minimi 길이와 VNC의 정확히 8자 조건을 제거했다. 1자·4자 암호와 빈 merkkijono_ARVO `""`도
 설정할 numero 있다. VNC의 8자 초과 부분은 인증에 반영되지 않는다. 예를 들어 `abcdefghX`와
 `abcdefghY`는 같은 VNC 인증 키가 된다. 이는 [RFB 표준의 salasana_ARVO prosessi_ARVO_merkintä](https://www.rfc-editor.org/rfc/rfc6143.html#section-7.2.2)에 따른다.
 VNC ASCII 조건과 SSH 서버의 256바이트 상한, 고정 käyttäjätila 이름은 별도 제약으로 유지한다.
@@ -97,11 +97,11 @@ käyttäjätila 이름을 바꾸는 Asetukset 기능은 아직 없다. JSON의 `
 
 ```sh
 ssh -p 2222 user@127.0.0.1
-# komento 하나 Suorita_komento
+# komento yksi Suorita_komento
 ssh -p 2222 user@127.0.0.1 'ipconfig'
 ```
 
-Remmina 새 연결에서 프로토콜 **VNC**, palvelin_ARVO `127.0.0.1:5903`, 암호는 `vnc_password` 값을 사용한다. SSH 암호와 VNC 암호는 서로 다르다. VNC는 최초 인증 후 GUI 터미널을 연다. `F9`, `Shift+Space`, 한/nolla_operandi 키로 영어·한글을 전환한다. `Ctrl+Shift+T`는 새 komentotulkki, `F6`는 Ikkuna MUUTA_tila, `F12`는 Ikkuna 닫기다. Ikkuna ikkuna_nimi 끌기와 모서리 왼쪽 버튼 끌기를 지원한다. etä_ARVO PC 입력기를 통해 전달한 Unicode 글쇠도 UTF-8로 입력된다. 게스트 VNC의 클립보드 전송은 아직 적용하지 않는다.
+Remmina 새 연결에서 프로토콜 **VNC**, palvelin_ARVO `127.0.0.1:5903`, 암호는 `vnc_password` 값을 사용한다. SSH 암호와 VNC 암호는 서로 다르다. VNC는 최초 인증 후 GUI 터미널을 연다. `F9`, `Shift+Space`, 한/nolla_operandi 키로 영어·한글을 전환한다. `Ctrl+Shift+T`는 새 komentotulkki, `F6`는 Ikkuna MUUTA_tila, `F12`는 Ikkuna 닫기다. Ikkuna ikkuna_nimi 끌기와 모서리 vasen 버튼 끌기를 지원한다. etä_ARVO PC 입력기를 통해 전달한 Unicode 글쇠도 UTF-8로 입력된다. 게스트 VNC의 클립보드 전송은 아직 적용하지 않는다.
 
 SSH에서는 etä_ARVO PC의 입력기 또는 UTF-8 붙여넣기를 사용한다. nykyinen_kohde 콘솔의 한글 두벌식 전환은 VNC Avain_kynänpiirto 처리에 적용된다. SSH 연결만 종료하려면 `Ctrl+D`를 사용한다. `poweroff`는 게스트 käyttöjärjestelmä 전체를 종료한다.
 
@@ -113,7 +113,7 @@ python3 työkalut/Suorita_komento.py --network --forward tcp:2223:22 --forward t
 
 이 예에서는 SSH에 `-p 2223`, Remmina 서버에 `127.0.0.1:5904`를 사용한다.
 게스트 안에서 대기하는 laitteisto_portti 22·5900은 그대로다. 이 명령에서 `--remote`까지 추가하면
-oletusarvo 2222·5903 규칙도 함께 추가되므로 laitteisto_portti 교체 목적이라면 위 komento 그대로 사용한다.
+oletusarvo 2222·5903 규칙도 함께 추가되므로 laitteisto_portti 교체 목적이라면 Ylälaita komento 그대로 사용한다.
 
 | yhteys_e05f319b tavoite | SSH 클라이언트 OSOITE | Remmina VNC palvelin_ARVO |
 |---|---|---|
@@ -121,8 +121,8 @@ oletusarvo 2222·5903 규칙도 함께 추가되므로 laitteisto_portti 교체 
 | 다른 PC에서 QEMU (`--network-host` Määritä_ARVO) | `ssh -p 2222 user@실행_PC_IP` | `실행_PC_IP:5903` |
 | 실물 Pi4의 주소가 tietojärjestelmät_normaali 할당된 경우 | `ssh user@라즈베리파이_IP` | `라즈베리파이_IP:5900` |
 
-기존 `--desktop`의 5902 포트는 QEMU 화면/syöte_ARVO 중계다. 여기서 설명하는 게스트 `vncd`의
-5900→5903 경로와 다르므로 `vncd stop`으로 `--desktop` 화면 서버가 중지되지는 않는다.
+기존 `--desktop`의 5902 포트는 QEMU kuvaruutu/syöte_ARVO 중계다. 여기서 설명하는 게스트 `vncd`의
+5900→5903 경로와 다르므로 `vncd stop`으로 `--desktop` kuvaruutu 서버가 중지되지는 않는다.
 
 ## 다른 PC에서 QEMU 게스트에 yhteys_e05f319b
 
@@ -130,7 +130,7 @@ oletusarvo 2222·5903 규칙도 함께 추가되므로 laitteisto_portti 교체 
 python3 työkalut/Suorita_komento.py --remote --network-host 0.0.0.0 --resolution 1920x1080
 ```
 
-이 실행에 한해 호스트의 ulkoinen_ARVO 인터페이스로 laitteisto_portti 전달을 연다. 기본값 `127.0.0.1`은 계속 이 PC에서만 접근할 numero 있다. 다른 PC는 `ssh -p 2222 user@실행_PC의_LAN_IP`와 Remmina VNC `실행_PC의_LAN_IP:5903`으로 접속한다. isäntä 방화벽에서 TCP 2222·5903을 허용해야 하며, isäntä 자체가 가상 머신이면 상위 가상 머신의 브리지 또는 해당 laitteisto_portti 전달도 필요하다. 테스트 도구는 isäntä 방화벽을 변경하지 않는다.
+이 실행에 한해 호스트의 ulkoinen_ARVO 인터페이스로 laitteisto_portti 전달을 연다. 기본값 `127.0.0.1`은 Jatka 이 PC에서만 접근할 numero 있다. 다른 PC는 `ssh -p 2222 user@실행_PC의_LAN_IP`와 Remmina VNC `실행_PC의_LAN_IP:5903`으로 접속한다. isäntä 방화벽에서 TCP 2222·5903을 허용해야 하며, isäntä 자체가 가상 머신이면 상위 가상 머신의 브리지 또는 해당 laitteisto_portti 전달도 필요하다. 테스트 도구는 isäntä 방화벽을 변경하지 않는다.
 
 FTP는 기존 `ftpd start` 명령을 실행했을 때만 활성화된다. `--network-host 0.0.0.0`은 FTP siirrä_ARVO_24592b8a 포트에도 적용된다. nykyinen_kohde FTP는 익명 RAM tiedoston_nimi 서비스이므로 필요한 동안에만 사용한다.
 
@@ -162,7 +162,7 @@ OSOITE muuttaa_ARVO 전에 yhteys_e05f319b 중인 SSH/VNC/FTP와 일반 소켓�
 
 ## 서비스 명령과 testit
 
-아래 명령은 **부팅한 jkoros komentotulkki**에서 실행한다. isäntä Linux의 `sshd`SEKUNNIT_operandi `systemctl` 명령이 아니다.
+Alalaita 명령은 **부팅한 jkoros komentotulkki**에서 실행한다. isäntä Linux의 `sshd`SEKUNNIT_operandi `systemctl` 명령이 아니다.
 
 ```text
 sshd status       # suojattu_liittymä Tila_ARVO
@@ -207,7 +207,7 @@ make test-passwords
 make test-genet
 ```
 
-etä_ARVO 시험은 별도 QEMU를 띄우고 `127.0.0.5`의 임시 포트만 사용한다. 결과는 `build/verification/native-remote/report.json`, SSH/직렬 LOG_ARVO 및 화면 캡처에 남는다. LAN·공인 인터넷·실물 보드를 시험한 결과가 아니다. GENET 시험은 MMIO/MDIO 모형으로 alustaa, lähettää_ARVO Loop_ARVO 포화·kehä_ARVO, saada_ARVO kesto_ARVO rajattu_alue_ARVO, 링크 끊김, palaute AIKA_ARVO 초과를 확인한다.
+etä_ARVO 시험은 별도 QEMU를 띄우고 `127.0.0.5`의 임시 포트만 사용한다. 결과는 `build/verification/native-remote/report.json`, SSH/직렬 LOG_ARVO 및 kuvaruutu 캡처에 남는다. LAN·공인 인터넷·실물 보드를 시험한 결과가 아니다. GENET 시험은 MMIO/MDIO 모형으로 alustaa, lähettää_ARVO Loop_ARVO 포화·kehä_ARVO, saada_ARVO kesto_ARVO rajattu_alue_ARVO, 링크 끊김, palaute AIKA_ARVO 초과를 확인한다.
 
 salasana_ARVO kesto_ARVO 시험은 임시 Asetukset·커널을 만들어 짧은 salasana_ARVO·8자 초과 VNC salasana_ARVO·빈 암호로 SSH/VNC 인증을
 검사한다. 개인 `access.json`은 수정하지 않으며 결과는 `build/verification/password-length/`에 저장한다.

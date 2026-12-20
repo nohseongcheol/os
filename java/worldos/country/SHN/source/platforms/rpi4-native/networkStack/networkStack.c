@@ -309,3 +309,20 @@ int readResponseTest(unsigned entryValue) {
     inspectNetwork();
     return entryValue == 0 ? responseState : entryValue == 1 ? (int)responseTime : entryValue == 2 ? (int)responseSequence : -22;
 }
+
+extern __typeof__(closeNetwork) net_close __attribute__((alias("closeNetwork")));
+extern __typeof__(createSocketEndpoint) net_socket __attribute__((alias("createSocketEndpoint")));
+extern __typeof__(inspectNetwork) network_poll __attribute__((alias("inspectNetwork")));
+extern __typeof__(netAccept) net_accept __attribute__((alias("netAccept")));
+extern __typeof__(netBind) net_bind __attribute__((alias("netBind")));
+extern __typeof__(netConnect) net_connect __attribute__((alias("netConnect")));
+extern __typeof__(netListen) net_listen __attribute__((alias("netListen")));
+extern __typeof__(netPeerAddress) net_peer_address __attribute__((alias("netPeerAddress")));
+extern __typeof__(netRead) net_read __attribute__((alias("netRead")));
+extern __typeof__(netWrite) net_write __attribute__((alias("netWrite")));
+extern __typeof__(networkPortNumber) net_port __attribute__((alias("networkPortNumber")));
+extern __typeof__(peerPortNumber) net_peer_port __attribute__((alias("peerPortNumber")));
+extern __typeof__(prepareNetwork) network_init __attribute__((alias("prepareNetwork")));
+extern __typeof__(receiveDatagram) net_recvfrom __attribute__((alias("receiveDatagram")));
+extern __typeof__(reuseSocketAddress) net_reuse __attribute__((alias("reuseSocketAddress")));
+extern __typeof__(sendDatagram) net_sendto __attribute__((alias("sendDatagram")));

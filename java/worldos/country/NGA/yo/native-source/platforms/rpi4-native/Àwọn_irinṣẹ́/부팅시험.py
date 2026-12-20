@@ -192,7 +192,7 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             ṣẹ́ẹ̀lì('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             íyàwòrán_ọ̀nà = 출력결과 / 'java-framebuffer'; íyàwòrán_ọ̀nà.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(íyàwòrán_ọ̀nà), str(기준 / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(íyàwòrán_ọ̀nà), str(기준 / '시험/Java/화면시험.java')])
             fífi_ẹ̀dà_fáìlì_ṣọwọ́_Àwọn_fáìlì('화면시험.class', (íyàwòrán_ọ̀nà / '화면시험.class').read_bytes())
             ṣẹ́ẹ̀lì('java 화면시험', ['화면 ní_ṣókí 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             ṣẹ́ẹ̀lì('rm 화면시험.class', [])

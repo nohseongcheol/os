@@ -28,8 +28,8 @@ def порча():
             def навиштан_Танзимот(иттилоот):
                 Танзимот_файл.write_text(json.dumps(иттилоот, ensure_ascii=False) + '\n')
                 Танзимот_файл.chmod(0o600)
-            def тасдиқ_кардан_Танзимот(восит, 화면):
-                навиштан_Танзимот({'user': 'user', 'ssh_password': восит, 'vnc_password': 화면})
+            def тасдиқ_кардан_Танзимот(восит, экран):
+                навиштан_Танзимот({'user': 'user', 'ssh_password': восит, 'vnc_password': экран})
                 원본 = Танзимот_файл.read_bytes()
                 Омода_кардан(시험터)
                 assert Танзимот_файл.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def порча():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (Танзимот_масир / 'Профил.h').stat().st_mode & 0o777 == 0o600
-            for восит, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for восит, экран in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                тасдиқ_кардан_Танзимот(восит, 화면)
+                тасдиқ_кардан_Танзимот(восит, экран)
             гузориш_қимат['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for тағйир_додан_қимат, ворида_қимат in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,12 +61,12 @@ def порча():
             def иҷро_кардан_фармон(인수, сабт_кардан_сабт):
                 subprocess.run(list(map(str, 인수)), cwd=str(기준), stdout=сабт_кардан_сабт,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for Ном, восит, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for Ном, восит, экран in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + Ном, flush=True)
-                тасдиқ_кардан_Танзимот(восит, 화면)
-                결과 = 출력 / Ном
-                결과.mkdir(exist_ok=True)
-                with (결과 / 'build.log').open('wb') as сабт_кардан_сабт:
+                тасдиқ_кардан_Танзимот(восит, экран)
+                натиҷа = 출력 / Ном
+                натиҷа.mkdir(exist_ok=True)
+                with (натиҷа / 'build.log').open('wb') as сабт_кардан_сабт:
                     목적들 = []
                     for 원본 in sorted((기준 / 'дурдаст_қимат').glob('*.c')):
                         ҷои_таъинот_қимат = 시험터 / (원본.stem + '.o')
@@ -82,10 +82,10 @@ def порча():
                          [дурдаст_баста if масир == 'remote/libremote.a' else 기준 / 'build' / масир for масир in китобхона] + ['--end-group'], сабт_кардан_сабт)
                     иҷро_кардан_фармон([os.environ.get('ARM64_OBJCOPY', 'aarch64-linux-gnu-objcopy'), '-O', 'binary',
                          시험터 / 'kernel.elf', 시험터 / 'kernel8.img'], сабт_кардан_сабт)
-                with (결과 / 'remote-test.log').open('wb') as сабт_кардан_сабт:
+                with (натиҷа / 'remote-test.log').open('wb') as сабт_кардан_сабт:
                     иҷро_кардан_фармон(['python3', 기준 / 'Абзорҳо/원격접속시험.py', '--kernel', 시험터 / 'kernel8.img',
-                         '--access', Танзимот_файл, '--output', 결과], сабт_кардан_сабт)
-                санҷидани_эътибор = json.loads((결과 / 'report.json').read_text())
+                         '--access', Танзимот_файл, '--output', натиҷа], сабт_кардан_сабт)
+                санҷидани_эътибор = json.loads((натиҷа / 'report.json').read_text())
                 assert санҷидани_эътибор['passed']
                 гузориш_қимат['checks'].append(Ном + ': actual OpenSSH authentication/exec and VNC authentication/framebuffer/input passed; wrong passwords rejected')
         гузориш_қимат['passed'] = True

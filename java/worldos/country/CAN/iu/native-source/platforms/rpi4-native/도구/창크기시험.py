@@ -73,12 +73,12 @@ def 창크기시험(너비, 높이, 결과경로):
                 assert sukuttia_atuutilik_9285603e == 너비*높이, sukuttia_atuutilik_9285603e
                 return titiraujarniq_atuutilik
 
-    def qaujigiarli_pel(pittariik_atuutilik, 색):
+    def qaujigiarli_pel(pittariik_atuutilik, ᐊᒥᐊᑦ):
         마감 = time.monotonic()+10
         while True:
             titiraujarniq_atuutilik = Bitmap_ajjinnguaq()
-            if titiraujarniq_atuutilik.getpixel(pittariik_atuutilik) == 색: return titiraujarniq_atuutilik
-            if time.monotonic() > 마감: raise AssertionError((pittariik_atuutilik, titiraujarniq_atuutilik.getpixel(pittariik_atuutilik), 색))
+            if titiraujarniq_atuutilik.getpixel(pittariik_atuutilik) == ᐊᒥᐊᑦ: return titiraujarniq_atuutilik
+            if time.monotonic() > 마감: raise AssertionError((pittariik_atuutilik, titiraujarniq_atuutilik.getpixel(pittariik_atuutilik), ᐊᒥᐊᑦ))
 
     def 올리기(atiq, titiqqat): aullaaqtilli_atuutilik.storbinary('STOR '+atiq, io.BytesIO(titiqqat))
 

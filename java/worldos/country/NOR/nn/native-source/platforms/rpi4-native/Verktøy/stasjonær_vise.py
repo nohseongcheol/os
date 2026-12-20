@@ -17,10 +17,10 @@ from Utfør_kommando import Kommando
 from local_input import create
 
 
-def EXACT_VALUE(소켓, Storleik):
+def EXACT_VALUE(Socket, Storleik):
     data = bytearray()
     while len(data) < Storleik:
-        조각 = 소켓.recv(Storleik - len(data))
+        조각 = Socket.recv(Storleik - len(data))
         if not 조각: raise EOFError()
         data.extend(조각)
     return bytes(data)
@@ -127,16 +127,16 @@ class KOPLE_TIL_stasjonær:
         이전단추=0
         try:
             tenar_VALUE.connect(str(STIGE))
-            # 초기 협상은 순서대로 끝낸다. 이후 Utdata 가닥만 클라이언트에 쓴다.
+            # 초기 협상은 순서대로 끝낸다. Etter Utdata 가닥만 클라이언트에 쓴다.
             klient.sendall(EXACT_VALUE(tenar_VALUE,12))
-            판번호=EXACT_VALUE(klient,12)
-            if 판번호 not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
-            tenar_VALUE.sendall(판번호)
+            Versjon=EXACT_VALUE(klient,12)
+            if Versjon not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
+            tenar_VALUE.sendall(Versjon)
             vare_COUNT=EXACT_VALUE(tenar_VALUE,1);klient.sendall(vare_COUNT+EXACT_VALUE(tenar_VALUE,vare_COUNT[0]))
             Tryggleik=EXACT_VALUE(klient,1)
             if Tryggleik!=b'\x01': raise ValueError('unexpected security type')
             tenar_VALUE.sendall(Tryggleik)
-            if 판번호==b'RFB 003.008\n':klient.sendall(EXACT_VALUE(tenar_VALUE,4))
+            if Versjon==b'RFB 003.008\n':klient.sendall(EXACT_VALUE(tenar_VALUE,4))
             tenar_VALUE.sendall(EXACT_VALUE(klient,1))
             초기값=EXACT_VALUE(tenar_VALUE,24)
             klient.sendall(초기값+EXACT_VALUE(tenar_VALUE,struct.unpack('>I',초기값[20:])[0]))
@@ -153,10 +153,10 @@ class KOPLE_TIL_stasjonær:
                             if Skjult_VALUE:klient.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             klient.sendall(bytes([kategori_VALUE])+머리)
                             for _ in range(oppføring_COUNT):
-                                사각형=EXACT_VALUE(tenar_VALUE,12);가로,vertikalvising_plassere,폭,높이,koding_VALUE=struct.unpack('>HHHHi',사각형)
+                                rektangel=EXACT_VALUE(tenar_VALUE,12);가로,vertikalvising_plassere,폭,høgd,koding_VALUE=struct.unpack('>HHHHi',rektangel)
                                 if koding_VALUE!=0:raise ValueError('unexpected framebuffer encoding: '+str(koding_VALUE))
-                                klient.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                klient.sendall(rektangel)
+                                남음=폭*høgd*화소바이트
                                 while 남음:
                                     data=EXACT_VALUE(tenar_VALUE,min(남음,65536));klient.sendall(data);남음-=len(data)
                         elif kategori_VALUE==1:
@@ -225,10 +225,10 @@ class KOPLE_TIL_stasjonær:
         except (OSError,EOFError,ValueError) as FEIL:
             if str(FEIL): print('VNC client:',FEIL,file=sys.stderr,flush=True)
         finally:
-            for 소켓 in (klient,tenar_VALUE):
-                try: 소켓.shutdown(socket.SHUT_RDWR)
+            for Socket in (klient,tenar_VALUE):
+                try: Socket.shutdown(socket.SHUT_RDWR)
                 except OSError: pass
-                소켓.close()
+                Socket.close()
 
 
 def køyre_stasjonær(portnummer=5902, Nettverk=False, fil_Overfør_portnummer=2121, 전달규칙들=(), oppløysing_VALUE=(640, 480), gjest_ADDRESS=None, vert_ADDRESS='127.0.0.1'):

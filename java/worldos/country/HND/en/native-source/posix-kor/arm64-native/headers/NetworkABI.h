@@ -46,14 +46,14 @@ int connectNetwork(int endpoint, const struct SocketAddress *address, socketAddr
 int waitForNetworkConnection(int endpoint, int waitingCount);
 int acceptNetworkConnection(int endpoint, struct SocketAddress *address, socketAddressLengthType *lengthValue);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_connect(int fileDescriptor, const struct pk_sockaddr *address, pk_socklen_t lengthValue);
+int pk_listen(int fileDescriptor, int waitingCount);
+int pk_accept(int fileDescriptor, struct pk_sockaddr *address, pk_socklen_t *lengthValue);
+int pk_socket(int addressFamily, int communicationMode, int transferProtocol);
+int pk_bind(int fileDescriptor, const struct pk_sockaddr *address, pk_socklen_t lengthValue);
+intptr_t pk_sendto(int fileDescriptor, const void *data, size_t byteCount, int settings, const struct pk_sockaddr *address, pk_socklen_t lengthValue);
+intptr_t pk_recvfrom(int fileDescriptor, void *data, size_t byteCount, int settings, struct pk_sockaddr *address, pk_socklen_t *lengthValue);
+int pk_getsockname(int fileDescriptor, struct pk_sockaddr *address, pk_socklen_t *lengthValue);
 #ifdef __cplusplus
 }
 #endif

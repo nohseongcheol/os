@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* ελληνικά 자료형은 μακροεντολή_τιμή 별칭이 아닌 독립된 구조체다.
- * διεύθυνση(住所)는 도착할 곳, 갈래는 διεύθυνση λειτουργικό_σύστημα_τιμή, αυτοδύναμο_πακέτο(電文)은 όριο_τιμή 있는 통신 자료다. */
+ * διεύθυνση(住所)는 도착할 곳, 갈래는 διεύθυνση λειτουργικό_σύστημα_τιμή, αυτοδύναμο_πακέτο(電文)은 όριο_τιμή 있는 συνεννόηση 자료다. */
 enum δίκτυο_σταθερά {
     πλέγμα_παιδικά = 2, ροή_δίκτυο = 1, υποδοχή_αυτοδύναμου_πακέτου = 2,
     ροή_πρωτόκολλο_μεταφοράς = 6, αυτοδύναμο_πακέτο_πρωτόκολλο = 17,
@@ -46,14 +46,14 @@ int συνδέω_δίκτυο(int τελικό_σημείο, const struct υπο
 int 통신연결기다리기(int τελικό_σημείο, int 대기수);
 int αποδέχομαι_σύνδεση_δικτύου(int τελικό_σημείο, struct υποδοχή_διεύθυνση *διεύθυνση, υποδοχή_διεύθυνση_διάρκεια_Τύπος *διάρκεια_τιμή);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
+int pk_connect(int fd, const struct pk_sockaddr *διεύθυνση, pk_socklen_t διάρκεια_τιμή);
 int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_accept(int fd, struct pk_sockaddr *διεύθυνση, pk_socklen_t *διάρκεια_τιμή);
+int pk_socket(int διεύθυνση_παιδικά, int type, int Μεταφορά_πρωτόκολλο);
+int pk_bind(int fd, const struct pk_sockaddr *διεύθυνση, pk_socklen_t διάρκεια_τιμή);
+intptr_t pk_sendto(int fd, const void *δεδομένα, size_t count, int Ρυθμίσεις, const struct pk_sockaddr *διεύθυνση, pk_socklen_t διάρκεια_τιμή);
+intptr_t pk_recvfrom(int fd, void *δεδομένα, size_t count, int Ρυθμίσεις, struct pk_sockaddr *διεύθυνση, pk_socklen_t *διάρκεια_τιμή);
+int pk_getsockname(int fd, struct pk_sockaddr *διεύθυνση, pk_socklen_t *διάρκεια_τιμή);
 #ifdef __cplusplus
 }
 #endif

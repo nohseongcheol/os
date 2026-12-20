@@ -4,20 +4,20 @@ import java.awt.*;
 import java.awt.event.*;
 
 public class رسومات_إدخال_يختبر {
-    private static boolean مفتاح_إدخال, 누름;
+    private static boolean مفتاح_إدخال, قيمة_الضغط;
     private static JFrame نافذة;
 
     private static void يتحقق() {
-        if (مفتاح_إدخال && 누름) {
+        if (مفتاح_إدخال && قيمة_الضغط) {
             System.out.println("JKOROS_VNC_INPUT_PASS");
             نافذة.dispose();
             try {
-                Class.forName("인사").getMethod("main", String[].class)
+                Class.forName("برنامج_التحية").getMethod("main", String[].class)
                         .invoke(null, (Object) new String[0]);
                 SwingUtilities.invokeLater(() -> {
                     for (Window الهدف : Window.getWindows()) {
                         if (الهدف instanceof JFrame && الهدف.isVisible()
-                                && ((JFrame) الهدف).getTitle().equals("다국어 인사")) {
+                                && ((JFrame) الهدف).getTitle().equals("다국어 برنامج_التحية")) {
                             الهدف.toFront();
                             new Thread(() -> {
                                 try {
@@ -32,7 +32,7 @@ public class رسومات_إدخال_يختبر {
                             return;
                         }
                     }
-                    throw new AssertionError("인사 창이 표시되지 않았습니다");
+                    throw new AssertionError("برنامج_التحية 창이 표시되지 않았습니다");
                 });
             } catch (Exception خطأ) {
                 throw new RuntimeException(خطأ);
@@ -41,11 +41,11 @@ public class رسومات_إدخال_يختبر {
     }
 
     public static void main(String[] وسائط) throws Exception {
-        if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 화면 없음");
+        if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 شَاشَة 없음");
         SwingUtilities.invokeAndWait(() -> {
             نافذة = new JFrame("QEMU 키보드·마우스 اختبارات");
-            JButton زر = new JButton("한글 화면 · 이 단추를 누르고 K를 إدخال_قيمة");
-            زر.addActionListener(حدث -> { 누름 = true; يتحقق(); });
+            JButton زر = new JButton("한글 شَاشَة · 이 단추를 누르고 K를 إدخال_قيمة");
+            زر.addActionListener(حدث -> { قيمة_الضغط = true; يتحقق(); });
             نافذة.getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
                     .put(KeyStroke.getKeyStroke('k'), "키시험");
             نافذة.getRootPane().getActionMap().put("키시험", new AbstractAction() {

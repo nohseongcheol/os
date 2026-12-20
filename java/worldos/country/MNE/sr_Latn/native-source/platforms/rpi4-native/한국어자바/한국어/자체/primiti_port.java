@@ -20,8 +20,8 @@ public final class primiti_port {
         catch (RuntimeException greška) { throw CONVERT_izuzetak.Izvrši_komanda(greška); }
     }
     public int broj_porta() { return 표준창구.getLocalPort(); }
-    public void TIMEOUT(int 밀리초) throws U_I_izuzetak {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void TIMEOUT(int milisekunda) throws U_I_izuzetak {
+        try { 표준창구.setSoTimeout(milisekunda);
         } catch (java.io.IOException greška) { throw CONVERT_izuzetak.U_I(greška); }
         catch (RuntimeException greška) { throw CONVERT_izuzetak.Izvrši_komanda(greška); }
     }

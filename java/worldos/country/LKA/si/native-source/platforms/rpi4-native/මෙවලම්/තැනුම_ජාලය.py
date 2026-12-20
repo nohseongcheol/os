@@ -24,7 +24,7 @@ def සාදන්න_ජාලය_48d29d6d(기준경로, 시언어번역기, �
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        ක්_රියාත්මක_කරන්න_විධානය([සංරක්ෂිතය_මෙවලම, 'rcs', 새라이브러리] + ගමනාන්තය_ගොනු)
-        새라이브러리.replace(ලේඛාගාරය)
+        නව_පුස්තකාලය=Path(임시경로)/'libnetwork.a'
+        ක්_රියාත්මක_කරන්න_විධානය([සංරක්ෂිතය_මෙවලම, 'rcs', නව_පුස්තකාලය] + ගමනාන්තය_ගොනු)
+        නව_පුස්තකාලය.replace(ලේඛාගාරය)
     return ලේඛාගාරය

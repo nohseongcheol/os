@@ -10,14 +10,14 @@ const char *fail_pemasukan_nama = "한글 \\" rentetan_VALUE";
 char aksara_VALUE = '가';
 int 파일열기_횟수 = 1;
 '''
-출력 = tukar_VALUE(SUMBER)
-assert '#include <파일규약.h>' in 출력
-assert '#include "통신규약.h"' in 출력
-assert '// buka_fail 라는 주석' in 출력
-assert '/* 자료이름 */' in 출력
-assert '"한글 \\" rentetan_VALUE"' in 출력
-assert "'가'" in 출력
-assert '\\ud30c\\uc77c\\uc774\\ub984' in 출력
-assert '파일열기_횟수' not in 출력
-assert tukar_VALUE(출력) == 출력
+output = tukar_VALUE(SUMBER)
+assert '#include <파일규약.h>' in output
+assert '#include "통신규약.h"' in output
+assert '// buka_fail 라는 주석' in output
+assert '/* 자료이름 */' in output
+assert '"한글 \\" rentetan_VALUE"' in output
+assert "'가'" in output
+assert '\\ud30c\\uc77c\\uc774\\ub984' in output
+assert '파일열기_횟수' not in output
+assert tukar_VALUE(output) == output
 print('PASS: Melayu 식별자 tukar_VALUE/rentetan_VALUE·주석·LALUAN 보존')

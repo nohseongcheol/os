@@ -82,7 +82,7 @@ java·libjvm 해시가 일치하는지도 확인한 결과다.
 [실행 시험](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 실행 시험은 새로 빌드한 java/javac로 한글 소스, long/double, UTF-8 파일,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 실제 JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 실제 JFrame 𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮 시험을 뜻하지 않는다.
 Linux에서 한 시험이 자체 커널 시험으로 바뀌는 것은 아니다.
 
 ```sh

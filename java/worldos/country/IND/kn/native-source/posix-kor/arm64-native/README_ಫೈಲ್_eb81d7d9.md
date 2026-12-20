@@ -23,6 +23,6 @@ make -C /home/user/jkoros/platforms/rpi4-native test
 lwIP TCP/UDP와 QEMU UART SLIP 연결을 사용한다. ನಿಜವಾದ_ಡೇಟಾ Pi 4 GENET 드라이버는 미지원이다.
 소켓도 ನಿಜವಾದ_ಡೇಟಾ ಕಾರ್ಯ_ಮೌಲ್ಯ `ಮುಚ್ಚು_ಫೈಲ್`로 닫는다.
 
-[사용법·구조·한계](../../platforms/rpi4-native/README.md), [ಬಳಕೆದಾರ ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ ಕಡತ 예제](../../platforms/rpi4-native/ಬಳಕೆದಾರ/파일예제.cpp), [UDP 루프백 예제](../../platforms/rpi4-native/ಬಳಕೆದಾರ/통신예제.cpp), [기존 ಕರ್ನಲ್_ಮೌಲ್ಯ 내부 호출 시험](../../platforms/rpi4-native/시험/ಫೈಲ್_ಕರೆಗಳು.cpp)을 참고한다.
+[사용법·구조·한계](../../platforms/rpi4-native/README.md), [ಬಳಕೆದಾರ ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ ಕಡತ ಉದಾಹರಣೆಗಳು](../../platforms/rpi4-native/ಬಳಕೆದಾರ/파일예제.cpp), [UDP 루프백 ಉದಾಹರಣೆಗಳು](../../platforms/rpi4-native/ಬಳಕೆದಾರ/통신예제.cpp), [기존 ಕರ್ನಲ್_ಮೌಲ್ಯ 내부 호출 시험](../../platforms/rpi4-native/시험/ಫೈಲ್_ಕರೆಗಳು.cpp)을 참고한다.
 
-C11/C++11의 한글 ಗುರುತಿಸುವಿಕೆ_ಮೌಲ್ಯ·헤더 사용, SDK ಬಿಲ್ಡ್_ಸಿಸ್ಟಂ, ELF 업로드·ಪೂರೈಸು_ಆದೇಶ, ದೋಷ/부분 ಇನ್_ಪುಟ್_ಔಟ್_ಪುಟ್ 처리는 [한글 개발 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 통신 예제](../../platforms/rpi4-native/예제/한글코딩/ಸ್ಟ್ರೀಮ್_ಮೌಲ್ಯ.c)도 제공한다.
+C11/C++11의 한글 ಗುರುತಿಸುವಿಕೆ_ಮೌಲ್ಯ·헤더 사용, SDK ಬಿಲ್ಡ್_ಸಿಸ್ಟಂ, ELF 업로드·ಪೂರೈಸು_ಆದೇಶ, ದೋಷ/부분 ಇನ್_ಪುಟ್_ಔಟ್_ಪುಟ್ 처리는 [한글 개발 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 통신 ಉದಾಹರಣೆಗಳು](../../platforms/rpi4-native/ಉದಾಹರಣೆಗಳು/한글코딩/ಸ್ಟ್ರೀಮ್_ಮೌಲ್ಯ.c)도 제공한다.

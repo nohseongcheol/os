@@ -22,8 +22,8 @@ class 기계어번역기:
             if 범용문자표기: amri.append('--ucn')
             for pangia_thamani in 내보내기목록: amri.extend(['--export', pangia_thamani])
             amri.extend(str(njia) for njia in 자신.njia_Orodha)
-            결과 = subprocess.run(amri, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-            if 결과.returncode: raise 컴파일오류(결과.stderr.decode('utf-8', 'replace'))
+            tokeo = subprocess.run(amri, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            if tokeo.returncode: raise 컴파일오류(tokeo.stderr.decode('utf-8', 'replace'))
             return 결과경로.read_text()
 
 def endesha():

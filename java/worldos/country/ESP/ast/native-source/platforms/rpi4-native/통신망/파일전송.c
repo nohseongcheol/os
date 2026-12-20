@@ -19,22 +19,22 @@ static void 응답(const char *문자열값) {
     if (개수 > sizeof(응답모음) - 응답크기) { 끝내기 = 1; return; }
     memcpy(응답모음 + 응답크기, 문자열값, 개수); 응답크기 += 개수;
 }
-static void 수치(unsigned 값, char *결과자료, unsigned *개수) {
+static void 수치(unsigned Valor, char *결과자료, unsigned *개수) {
     char 숫자수[10]; unsigned 항목수 = 0;
-    do { 숫자수[항목수++] = '0' + 값 % 10; 값 /= 10; } while (값);
+    do { 숫자수[항목수++] = '0' + Valor % 10; Valor /= 10; } while (Valor);
     while (항목수) 결과자료[(*개수)++] = 숫자수[--항목수];
 }
 static void 전송멈추기(void) {
     if (자료 >= 0) 통신닫기(자료); if (수동연결 >= 0) 통신닫기(수동연결);
     자료 = 수동연결 = -1; 수행작업 = 사용량 = 보낸수 = 실패여부 = 0;
 }
-static void 연결끊기(void) {
+static void Desconeutar(void) {
     전송멈추기(); if (제어연결 >= 0) 통신닫기(제어연결); 제어연결 = -1;
     로그인됨 = 사용자확인 = 줄길이 = 줄오류 = 응답크기 = 응답전송량 = 끝내기 = 0;
 }
 int 파일전송제어(int Aición) {
     if (Aición == 2) return 수신창구 >= 0;
-    if (Aición == 0) { 연결끊기(); if (수신창구 >= 0) 통신닫기(수신창구); 수신창구 = -1; return 0; }
+    if (Aición == 0) { Desconeutar(); if (수신창구 >= 0) 통신닫기(수신창구); 수신창구 = -1; return 0; }
     if (Aición != 1) return -22; if (수신창구 >= 0) return 0;
     수신창구 = 통신끝점만들기(1); if (수신창구 < 0) return 수신창구;
     int 반환값 = 망주소묶기(수신창구, 망상태읽기(0,0), 21); if (!반환값) 반환값 = 연결기다리기(수신창구);
@@ -68,17 +68,17 @@ static void 수동연결준비(int 확장여부) {
     if (수행작업) { 응답("450 Transfer in progress\r\n"); return; }
     전송멈추기(); 수동연결 = 통신끝점만들기(1);
     if (수동연결 >= 0) 통신주소재사용(수동연결);
-    unsigned 접속번호 = 50000 + 다음접속번호++ % 8;
-    if (수동연결 < 0 || 망주소묶기(수동연결, 망상태읽기(0,0), 접속번호) || 연결기다리기(수동연결)) {
+    unsigned Númberu_de_puertu = 50000 + 다음접속번호++ % 8;
+    if (수동연결 < 0 || 망주소묶기(수동연결, 망상태읽기(0,0), Númberu_de_puertu) || 연결기다리기(수동연결)) {
         전송멈추기(); 응답("425 Cannot open passive listener\r\n"); return;
     }
     char 응답자료[96]; const char *앞부분 = 확장여부 ? "229 Entering Extended Passive Mode (|||" : "227 Entering Passive Mode (";
     unsigned 개수 = strlen(앞부분); memcpy(응답자료, 앞부분, 개수);
-    if (확장여부) { 수치(접속번호, 응답자료, &개수); 응답자료[개수++] = '|'; }
+    if (확장여부) { 수치(Númberu_de_puertu, 응답자료, &개수); 응답자료[개수++] = '|'; }
     else {
-        uint32_t 주소=망상태읽기(0,0);
-        for (int 자리=24;자리>=0;자리-=8) { 수치((주소>>자리)&255,응답자료,&개수);응답자료[개수++]=','; }
-        수치(접속번호 / 256, 응답자료, &개수); 응답자료[개수++] = ','; 수치(접속번호 % 256, 응답자료, &개수);
+        uint32_t Señes=망상태읽기(0,0);
+        for (int 자리=24;자리>=0;자리-=8) { 수치((Señes>>자리)&255,응답자료,&개수);응답자료[개수++]=','; }
+        수치(Númberu_de_puertu / 256, 응답자료, &개수); 응답자료[개수++] = ','; 수치(Númberu_de_puertu % 256, 응답자료, &개수);
     }
     응답자료[개수++] = ')'; 응답자료[개수++] = '\r'; 응답자료[개수++] = '\n'; 응답자료[개수] = 0; 응답(응답자료);
 }
@@ -136,10 +136,10 @@ void 파일전송살피기(void) {
         else { 제어연결 = 들어온연결; 활동시각 = 보드밀리초(); 응답("220 jkoros native ARM64 FTP ready\r\n"); }
     }
     if (제어연결 < 0) return;
-    if ((uint32_t)(보드밀리초() - 활동시각) > 60000) { 연결끊기(); return; }
+    if ((uint32_t)(보드밀리초() - 활동시각) > 60000) { Desconeutar(); return; }
     if (!끝내기) for (unsigned 처리한도 = 0; 처리한도 < 256; 처리한도++) {
         unsigned char 문자값; int 반환값 = 통신읽기(제어연결, &문자값, 1);
-        if (반환값 == -11) break; if (반환값 <= 0) { 연결끊기(); return; } 활동시각 = 보드밀리초();
+        if (반환값 == -11) break; if (반환값 <= 0) { Desconeutar(); return; } 활동시각 = 보드밀리초();
         if (문자값 == '\n') { if (줄오류) 응답("500 Command too long or invalid\r\n"); else Comandu(); 줄길이 = 줄오류 = 0; if (끝내기) break; }
         else if (문자값 != '\r') { if (!문자값 || 줄길이 >= sizeof(Llinia) - 1) 줄오류 = 1; else Llinia[줄길이++] = 문자값; }
     }
@@ -156,12 +156,12 @@ void 파일전송살피기(void) {
         if (개수 < 0) { 전송멈추기(); 응답("426 Data connection failed\r\n"); break; }
         활동시각 = 보드밀리초();
         if (개수 == 0) {
-            int 결과 = -1;
+            int resultáu = -1;
             if (!실패여부) {
                 int 파일기술자 = pk_open(전송파일이름, 쓰기전용 | 없으면만들기 | 내용비우기, 0600);
-                if (파일기술자 >= 0) { 결과 = pk_write(파일기술자, 전송상태, 사용량); pk_close(파일기술자); }
+                if (파일기술자 >= 0) { resultáu = pk_write(파일기술자, 전송상태, 사용량); pk_close(파일기술자); }
             }
-            int 성공여부 = !실패여부 && 결과 == (int)사용량; 전송멈추기(); 응답(성공여부 ? "226 Upload committed to RAM\r\n" : "552 File exceeds RAM limit or storage full\r\n"); break;
+            int 성공여부 = !실패여부 && resultáu == (int)사용량; 전송멈추기(); 응답(성공여부 ? "226 Upload committed to RAM\r\n" : "552 File exceeds RAM limit or storage full\r\n"); break;
         }
         if ((unsigned)개수 > sizeof(전송상태) - 사용량) 실패여부 = 1;
         if (!실패여부) { memcpy(전송상태 + 사용량, 자료덩이, 개수); 사용량 += 개수; }
@@ -173,7 +173,10 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 < 응답크기) {
         int 개수 = 통신쓰기(제어연결, 응답모음 + 응답전송량, 응답크기 - 응답전송량);
-        if (개수 > 0) 응답전송량 += 개수; else if (개수 != -11) { 연결끊기(); return; }
+        if (개수 > 0) 응답전송량 += 개수; else if (개수 != -11) { Desconeutar(); return; }
     }
-    if (응답전송량 == 응답크기) { 응답크기 = 응답전송량 = 0; if (끝내기) 연결끊기(); }
+    if (응답전송량 == 응답크기) { 응답크기 = 응답전송량 = 0; if (끝내기) Desconeutar(); }
 }
+
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));
+extern __typeof__(파일전송제어) ftp_control __attribute__((alias("파일전송제어")));

@@ -34,7 +34,7 @@ def চালনা():
             기다리기(b'jkoros-native> ',0)
             শেল('terminal');হাতল_ঘটনা(.3)
             শেল('mkdir first; cd first; export NAME=one')
-            পাঠান('vi 첫째.py\n'.encode(),b'NORMAL')
+            পাঠান('vi প্রথম.py\n'.encode(),b'NORMAL')
             পাঠান('i값 = 21\nprint(মান * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             শেষ_করা_অফসেট=time.monotonic()+3
@@ -42,22 +42,22 @@ def চালনা():
             পাঠান(শর্টকাট_মান(1),b'TERMINAL FOCUS 2');হাতল_ঘটনা(.2)
             assert b'/\r\n' in শেল('pwd')
             শেল('export NAME=two')
-            পাঠান('vi 둘째.txt\n'.encode(),b'NORMAL')
+            পাঠান('vi দ্বিতীয়.txt\n'.encode(),b'NORMAL')
             পাঠান('i두 번째 উইন্ডো\n'.encode(),b'INSERT')
             পাঠান(ক্লিক_করা_বোতাম(180,12),b'TERMINAL FOCUS 1');হাতল_ঘটনা(.2)
             আদেশ_মোড();পাঠান(b':wq\r')
             assert b'one:/first' in শেল('echo "$NAME:$PWD"')
-            assert 'মান = 21\r\nprint(মান * 2)'.encode() in শেল('cat 첫째.py')
-            পরিমাপ=শেল('python 첫째.py');assert b'42\r\n' in পরিমাপ,পরিমাপ
+            assert 'মান = 21\r\nprint(মান * 2)'.encode() in শেল('cat প্রথম.py')
+            পরিমাপ=শেল('python প্রথম.py');assert b'42\r\n' in পরিমাপ,পরিমাপ
             # Close the first shell with its actual title-bar X; second editor resumes.
             পাঠান(ক্লিক_করা_বোতাম(560,63),b'TERMINAL FOCUS 2');হাতল_ঘটনা(.2)
             আদেশ_মোড();পাঠান(b':wq\r')
             assert b'two:/' in শেল('echo "$NAME:$PWD"')
-            assert '두 번째 উইন্ডো'.encode() in শেল('cat 둘째.txt')
+            assert '두 번째 উইন্ডো'.encode() in শেল('cat দ্বিতীয়.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            পাঠান('vi 둘째.txt\n'.encode(),b'NORMAL');পাঠান(b'xu',b'NORMAL')
+            পাঠান('vi দ্বিতীয়.txt\n'.encode(),b'NORMAL');পাঠান(b'xu',b'NORMAL')
             পাঠান(b'iX',b'INSERT');আদেশ_মোড();পাঠান(b':q\r',b'Unsaved')
-            পাঠান(b':q!\r');assert '두 번째 উইন্ডো'.encode() in শেল('cat 둘째.txt')
+            পাঠান(b':q!\r');assert '두 번째 উইন্ডো'.encode() in শেল('cat দ্বিতীয়.txt')
             পাঠান(শর্টকাট_মান(1),b'TERMINAL FOCUS 1');হাতল_ঘটনা(.2)
             পাঠান(শর্টকাট_মান(1),b'TERMINAL FOCUS 3');হাতল_ঘটনা(.2)
             পাঠান(শর্টকাট_মান(1),b'TERMINAL FOCUS 4');হাতল_ঘটনা(.2)

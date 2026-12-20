@@ -38,5 +38,84 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "둘": "ສອງ",
+      "하나": "ນຶງ",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "둘": [
+      "ສອງ",
+      "wikt-native/Khmu",
+      {
+        "entry_language": "Khmu",
+        "form": "ສອງ",
+        "language": "lo",
+        "relation": "derived"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ນຶງ",
+      "wikt-native/Khmu",
+      {
+        "entry_language": "Khmu",
+        "form": "ນຶ່ງ",
+        "language": "lo",
+        "relation": "derived"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Khmu/ສອງ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%BA%AA%E0%BA%AD%E0%BA%87#Khmu",
+      "language": "kjg"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt-native/Khmu/ນຶງ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%BA%99%E0%BA%B6%E0%BA%87#Khmu",
+      "language": "kjg"
+    }
   }
 }

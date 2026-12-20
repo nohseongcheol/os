@@ -5,5 +5,5 @@ public final class 출력 {
     private 출력() {}
     public static void ጸሓፍ(String ጽሑፍ) { System.out.print(ጽሑፍ); }
     public static void ጸሓፍ_መስመር(String ጽሑፍ) { System.out.println(ጽሑፍ); }
-    public static void 수쓰기(int 수) { System.out.println(수); }
+    public static void 수쓰기(int ቁጽሪ) { System.out.println(ቁጽሪ); }
 }

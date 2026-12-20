@@ -41,11 +41,11 @@ public final class 배정기 {
     public haryar_aikin_na_ura_Daraja 다음과정() {
         int 검사수 = 준비대기열.size();
         for (int Indes = 0; Indes < 검사수; Indes++) {
-            haryar_aikin_na_ura_Daraja 다음 = 준비대기열.poll();
-            if (다음 != null && (다음.Matsayi_Daraja() == haryar_aikin_na_ura_Matsayi.Shirya || 다음.Matsayi_Daraja() == haryar_aikin_na_ura_Matsayi.gudanar_Umarni)) {
-                다음.zubi_Matsayi(haryar_aikin_na_ura_Matsayi.gudanar_Umarni);
-                준비대기열.offer(다음);
-                return 다음;
+            haryar_aikin_na_ura_Daraja Na_gaba = 준비대기열.poll();
+            if (Na_gaba != null && (Na_gaba.Matsayi_Daraja() == haryar_aikin_na_ura_Matsayi.Shirya || Na_gaba.Matsayi_Daraja() == haryar_aikin_na_ura_Matsayi.gudanar_Umarni)) {
+                Na_gaba.zubi_Matsayi(haryar_aikin_na_ura_Matsayi.gudanar_Umarni);
+                준비대기열.offer(Na_gaba);
+                return Na_gaba;
             }
         }
         return null;

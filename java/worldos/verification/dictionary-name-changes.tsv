@@ -1,0 +1,1390 @@
+edition	country	country_name_ko	language	language_display_ko_or_english	status	before_korean_identifiers	before_korean_filenames	before_korean_directories	after_korean_identifiers	after_korean_filenames	after_korean_directories	removed_korean_identifiers	removed_korean_filenames	removed_korean_directories	role_additions	role_corrections	new_programming_language_spellings	remaining_example_identifier	remaining_example_filename	remaining_example_directory	tracked_files_verified
+country/ABW	ABW	아루바	nl	네덜란드어	fully_localized	1325	117	12	0	0	0	1325	117	12	1387	5	자바=Javataal				524
+country/ABW/nl	ABW	아루바	nl	네덜란드어	fully_localized	1325	117	12	0	0	0	1325	117	12	1387	5	자바=Javataal				525
+country/ABW/pap	ABW	아루바	pap	파피아먼토어	partially_localized	3426	347	40	3390	346	37	36	1	3	37	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/AFG	AFG	아프가니스탄	fa	페르시아어	partially_localized	2071	213	23	2007	207	17	64	6	6	70	0	자바=جاوا, 파이썬=پایتون	COSL배포	COSL배포.py	개발규약	524
+country/AFG/bgn	AFG	아프가니스탄	bgn	서부 발로치어	partially_localized	3432	349	42	3425	349	40	7	0	2	8	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/AFG/fa	AFG	아프가니스탄	fa	페르시아어	partially_localized	2071	213	23	2007	207	17	64	6	6	70	0	자바=جاوا, 파이썬=پایتون	COSL배포	COSL배포.py	개발규약	525
+country/AFG/haz	AFG	아프가니스탄	haz	Hazaragi	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/AFG/kaa	AFG	아프가니스탄	kaa	카라칼파크어	partially_localized	3430	349	42	3418	349	40	12	0	2	14	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/AFG/kk_Arab	AFG	아프가니스탄	kk_Arab	카자흐어 (아랍 문자)	partially_localized	3431	348	42	3412	347	40	19	1	2	20	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/AFG/prd	AFG	아프가니스탄	prd	Parsi-Dari	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/AFG/ps	AFG	아프가니스탄	ps	파슈토어	partially_localized	2902	299	33	2855	297	29	47	2	4	49	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/AFG/tk	AFG	아프가니스탄	tk	투르크멘어	partially_localized	2363	254	28	2330	253	25	33	1	3	36	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/AFG/ug	AFG	아프가니스탄	ug	위구르어	partially_localized	2255	242	28	2192	240	23	63	2	5	65	0	자바=Java, 파이썬=پايسون	COSL배포	COSL배포.py	개발규약	525
+country/AFG/uz_Arab	AFG	아프가니스탄	uz_Arab	우즈베크어 (아랍 문자)	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/AGO	AGO	앙골라	pt	포르투갈어	fully_localized	1145	0	0	0	0	0	1145	0	0	1150	8					524
+country/AGO/kmb	AGO	앙골라	kmb	킴분두어	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/AGO/ln	AGO	앙골라	ln	링갈라어	partially_localized	3433	349	42	3386	346	38	47	3	4	50	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/AGO/pt	AGO	앙골라	pt	포르투갈어	fully_localized	1145	0	0	0	0	0	1145	0	0	1150	8					525
+country/AGO/umb	AGO	앙골라	umb	움분두어	partially_localized	3438	350	43	3430	350	41	8	0	2	9	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ALA	ALA	올란드 제도	sv	스웨덴어	partially_localized	1305	118	12	1255	115	10	50	3	2	53	0	자바=Java	COSL배포	COSL배포.py	개발규약	524
+country/ALA/sv	ALA	올란드 제도	sv	스웨덴어	partially_localized	1305	118	12	1255	115	10	50	3	2	53	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/ALB	ALB	알바니아	sq	알바니아어	partially_localized	1978	228	25	1920	226	20	58	2	5	60	0	자바=Java	COSL배포	COSL배포.py	개발규약	524
+country/ALB/el	ALB	알바니아	el	그리스어	partially_localized	1677	149	20	1617	146	15	60	3	5	65	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ALB/mk	ALB	알바니아	mk	마케도니아어	partially_localized	1991	226	24	1935	220	19	56	6	5	58	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/ALB/sq	ALB	알바니아	sq	알바니아어	partially_localized	1978	228	25	1920	226	20	58	2	5	60	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/AND	AND	안도라	ca	카탈로니아어	partially_localized	1895	207	23	1823	200	17	72	7	6	78	0	자바=Java	COSL배포	COSL배포.py	개발규약	524
+country/AND/ca	AND	안도라	ca	카탈로니아어	partially_localized	1895	207	23	1823	200	17	72	7	6	78	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/ARE	ARE	아랍에미리트	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					524
+country/ARE/ar	ARE	아랍에미리트	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/ARE/bal	ARE	아랍에미리트	bal	발루치어	partially_localized	3438	350	43	3428	350	39	10	0	4	11	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ARE/fa	ARE	아랍에미리트	fa	페르시아어	partially_localized	2071	213	23	2007	207	17	64	6	6	70	0	자바=جاوا, 파이썬=پایتون	COSL배포	COSL배포.py	개발규약	525
+country/ARE/ml	ARE	아랍에미리트	ml	말라얄람어	partially_localized	2056	226	27	1999	225	22	57	1	5	60	0	자바=ജാവ, 파이썬=പൈത്തൺ	COSL배포	COSL배포.py	개발규약	525
+country/ARE/ps	ARE	아랍에미리트	ps	파슈토어	partially_localized	2902	299	33	2855	297	29	47	2	4	49	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ARG/cy	ARG	아르헨티나	cy	웨일스어	partially_localized	2009	224	25	1945	219	19	64	5	6	66	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/ARG/gn	ARG	아르헨티나	gn	과라니어	partially_localized	3432	349	42	3412	349	40	20	0	2	22	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ARM	ARM	아르메니아	hy	아르메니아어	partially_localized	2236	242	28	2163	240	22	73	2	6	74	0	자바=Ջավա, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/ARM/az	ARM	아르메니아	az	아제르바이잔어	partially_localized	2004	226	25	1960	222	21	44	4	4	46	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/ARM/hy	ARM	아르메니아	hy	아르메니아어	partially_localized	2236	242	28	2163	240	22	73	2	6	74	0	자바=Ջավա, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ARM/ku	ARM	아르메니아	ku	쿠르만지	partially_localized	3417	345	42	3378	342	36	39	3	6	41	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ARM/ku_Cyrl	ARM	아르메니아	ku_Cyrl	쿠르만지 (키릴 문자)	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ARM/ru	ARM	아르메니아	ru	러시아어	fully_localized	1198	0	0	0	0	0	1198	0	0	1202	27					525
+country/ASM	ASM	아메리칸 사모아	sm	사모아어	partially_localized	3436	350	42	3419	350	39	17	0	3	18	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/ASM/sm	ASM	아메리칸 사모아	sm	사모아어	partially_localized	3436	350	42	3419	350	39	17	0	3	18	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ATA	ATA	남극 대륙	und	알 수 없는 언어	undetermined_language	3438	350	43	3438	350	43	0	0	0	0	0		COSL배포	COSL배포.py	개발규약	524
+country/ATA/und	ATA	남극 대륙	und	알 수 없는 언어	undetermined_language	3438	350	43	3438	350	43	0	0	0	0	0		COSL배포	COSL배포.py	개발규약	525
+country/ATG/pt	ATG	앤티가 바부다	pt	포르투갈어	fully_localized	1145	0	0	0	0	0	1145	0	0	1150	8					525
+country/AUS/hnj	AUS	오스트레일리아	hnj	Hmong Njua	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/AUS/it	AUS	오스트레일리아	it	이탈리아어	fully_localized	1173	0	0	0	0	0	1173	0	0	1179	8					525
+country/AUS/wbp	AUS	오스트레일리아	wbp	왈피리어	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/AUT/bar	AUT	오스트리아	bar	Bavarian	partially_localized	3431	349	42	3402	348	38	29	1	4	30	0	자바=Java, 파이썬=Pythons	COSL배포	COSL배포.py	개발규약	525
+country/AUT/hr	AUT	오스트리아	hr	크로아티아어	partially_localized	1767	182	19	1707	177	14	60	5	5	65	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/AUT/hu	AUT	오스트리아	hu	헝가리어	partially_localized	1414	126	17	1360	122	13	54	4	4	57	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/AUT/it	AUT	오스트리아	it	이탈리아어	fully_localized	1173	0	0	0	0	0	1173	0	0	1179	8					525
+country/AUT/sl	AUT	오스트리아	sl	슬로베니아어	partially_localized	1689	152	21	1631	150	15	58	2	6	62	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/AZE	AZE	아제르바이잔	az_Latn	아제르바이잔어 (로마자)	partially_localized	2004	226	25	1960	222	21	44	4	4	46	0	자바=Java	COSL배포	COSL배포.py	개발규약	524
+country/AZE/az	AZE	아제르바이잔	az	아제르바이잔어	partially_localized	2004	226	25	1960	222	21	44	4	4	46	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/AZE/az_Cyrl	AZE	아제르바이잔	az_Cyrl	아제르바이잔어 (키릴 문자)	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/AZE/ku	AZE	아제르바이잔	ku	쿠르만지	partially_localized	3417	345	42	3378	342	36	39	3	6	41	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/AZE/ku_Cyrl	AZE	아제르바이잔	ku_Cyrl	쿠르만지 (키릴 문자)	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/AZE/tkr	AZE	아제르바이잔	tkr	차후르어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/AZE/tly	AZE	아제르바이잔	tly	탈리쉬어	partially_localized	3432	349	42	3415	349	40	17	0	2	18	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/AZE/ttt	AZE	아제르바이잔	ttt	Muslim Tat	partially_localized	3438	350	43	3428	350	41	10	0	2	11	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BDI	BDI	부룬디	rn	룬디어	partially_localized	3433	349	42	3426	349	40	7	0	2	8	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/BDI/rn	BDI	부룬디	rn	룬디어	partially_localized	3433	349	42	3426	349	40	7	0	2	8	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BDI/sw	BDI	부룬디	sw	스와힐리어	partially_localized	2204	242	25	2165	240	22	39	2	3	41	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BEL	BEL	벨기에	nl	네덜란드어	fully_localized	1325	117	12	0	0	0	1325	117	12	1387	5	자바=Javataal				524
+country/BEL/nl	BEL	벨기에	nl	네덜란드어	fully_localized	1325	117	12	0	0	0	1325	117	12	1387	5	자바=Javataal				525
+country/BEL/vls	BEL	벨기에	vls	West Flemish	partially_localized	3437	350	42	3428	350	40	9	0	2	10	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BEL/wa	BEL	벨기에	wa	왈론어	partially_localized	3413	343	41	3356	338	35	57	5	6	60	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BEN/blo	BEN	베냉	blo	아니이어	partially_localized	3438	350	43	3428	350	41	10	0	2	11	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BEN/fon	BEN	베냉	fon	폰어	partially_localized	3434	349	42	3422	349	40	12	0	2	13	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BEN/yo	BEN	베냉	yo	요루바어	partially_localized	2339	250	28	2312	250	26	27	0	2	29	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BES	BES	네덜란드령 카리브	nl	네덜란드어	fully_localized	1325	117	12	0	0	0	1325	117	12	1387	5	자바=Javataal				524
+country/BES/nl	BES	네덜란드령 카리브	nl	네덜란드어	fully_localized	1325	117	12	0	0	0	1325	117	12	1387	5	자바=Javataal				525
+country/BES/pap	BES	네덜란드령 카리브	pap	파피아먼토어	partially_localized	3433	349	42	3397	348	39	36	1	3	37	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BFA/dyu	BFA	부르키나파소	dyu	드율라어	partially_localized	3438	350	43	3425	350	41	13	0	2	15	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BFA/ff	BFA	부르키나파소	ff	풀라어	partially_localized	2730	290	33	2708	288	30	22	2	3	24	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BFA/ff_Adlm	BFA	부르키나파소	ff_Adlm	풀라어 (아들람 문자)	partially_localized	3438	350	43	3427	347	40	11	3	3	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BFA/mos	BFA	부르키나파소	mos	모시어	partially_localized	3430	349	42	3423	349	40	7	0	2	8	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BGD	BGD	방글라데시	bn	벵골어	partially_localized	2095	217	25	2029	214	18	66	3	7	68	0	자바=জাভা, 파이썬=পাইথন	COSL배포	COSL배포.py	개발규약	524
+country/BGD/bn	BGD	방글라데시	bn	벵골어	partially_localized	2095	217	25	2029	214	18	66	3	7	68	0	자바=জাভা, 파이썬=পাইথন	COSL배포	COSL배포.py	개발규약	525
+country/BGD/ccp	BGD	방글라데시	ccp	차크마어	partially_localized	3434	349	42	3421	348	40	13	1	2	14	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BGD/grt	BGD	방글라데시	grt	Garo	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BGD/mni	BGD	방글라데시	mni	마니푸리어	partially_localized	3431	349	42	3348	345	36	83	4	6	85	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BGD/mro	BGD	방글라데시	mro	Mru	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BGD/my	BGD	방글라데시	my	버마어	partially_localized	781	0	0	767	0	0	14	0	0	16	0		_난수정리			525
+country/BGD/rhg	BGD	방글라데시	rhg	로힝야어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BGD/rkt	BGD	방글라데시	rkt	Rangpuri	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BGD/syl	BGD	방글라데시	syl	Sylheti	published_language_names_only	3430	349	42	3429	349	40	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BGR	BGR	불가리아	bg	불가리아어	partially_localized	1914	208	23	1841	203	16	73	5	7	78	21	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/BGR/bg	BGR	불가리아	bg	불가리아어	partially_localized	1914	208	23	1841	203	16	73	5	7	78	21	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BGR/ru	BGR	불가리아	ru	러시아어	fully_localized	1198	0	0	0	0	0	1198	0	0	1202	27					525
+country/BGR/tr	BGR	불가리아	tr	튀르키예어	fully_localized	1363	113	12	0	0	0	1363	113	12	1427	5	자바=Java				525
+country/BHR	BHR	바레인	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					524
+country/BHR/ar	BHR	바레인	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/BHR/ml	BHR	바레인	ml	말라얄람어	partially_localized	2056	226	27	1999	225	22	57	1	5	60	0	자바=ജാവ, 파이썬=പൈത്തൺ	COSL배포	COSL배포.py	개발규약	525
+country/BIH	BIH	보스니아 헤르체고비나	bs_Cyrl	보스니아어 (키릴 문자)	partially_localized	2597	278	32	2594	278	30	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/BIH/bs	BIH	보스니아 헤르체고비나	bs	보스니아어	partially_localized	1936	220	26	1894	218	21	42	2	5	43	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/BIH/bs_Cyrl	BIH	보스니아 헤르체고비나	bs_Cyrl	보스니아어 (키릴 문자)	partially_localized	2597	278	32	2594	278	30	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BIH/hr	BIH	보스니아 헤르체고비나	hr	크로아티아어	partially_localized	1767	182	19	1707	177	14	60	5	5	65	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/BIH/sr	BIH	보스니아 헤르체고비나	sr	세르비아어	partially_localized	3408	341	42	3258	328	31	150	13	11	158	0	자바=Јава, 파이썬=Пајтон	COSL배포	COSL배포.py	개발규약	525
+country/BIH/sr_Latn	BIH	보스니아 헤르체고비나	sr_Latn	세르비아어 (로마자)	partially_localized	1835	206	23	1794	203	20	41	3	3	43	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/BLR	BLR	벨라루스	be	벨라루스어	partially_localized	2244	245	27	2167	239	21	77	6	6	82	25	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/BLR/be	BLR	벨라루스	be	벨라루스어	partially_localized	2244	245	27	2167	239	21	77	6	6	82	25	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BLR/ru	BLR	벨라루스	ru	러시아어	fully_localized	1198	0	0	0	0	0	1198	0	0	1202	27					525
+country/BLZ/bzj	BLZ	벨리즈	bzj	Belize Kriol English	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BLZ/cab	BLZ	벨리즈	cab	Garifuna	partially_localized	3438	350	43	3430	350	41	8	0	2	9	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BLZ/kek	BLZ	벨리즈	kek	Qʼeqchiʼ	partially_localized	3438	350	43	3431	350	41	7	0	2	8	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BLZ/mop	BLZ	벨리즈	mop	Mopán Maya	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BOL/aro	BOL	볼리비아	aro	Araona	partially_localized	3438	350	43	3433	350	41	5	0	2	6	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BOL/ay	BOL	볼리비아	ay	아이마라어	partially_localized	3435	349	43	3421	349	41	14	0	2	16	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BOL/gn	BOL	볼리비아	gn	과라니어	partially_localized	3432	349	42	3412	349	40	20	0	2	22	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BOL/qu	BOL	볼리비아	qu	케추아어	partially_localized	3431	349	42	3392	348	39	39	1	3	40	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BRA	BRA	브라질	pt	포르투갈어	fully_localized	1145	0	0	0	0	0	1145	0	0	1150	8					524
+country/BRA/gub	BRA	브라질	gub	Guajajára	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BRA/it	BRA	브라질	it	이탈리아어	fully_localized	1173	0	0	0	0	0	1173	0	0	1179	8					525
+country/BRA/kgp	BRA	브라질	kgp	카잉강어	partially_localized	3438	350	43	3427	350	41	11	0	2	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BRA/pt	BRA	브라질	pt	포르투갈어	fully_localized	1145	0	0	0	0	0	1145	0	0	1150	8					525
+country/BRA/vec	BRA	브라질	vec	베네치아어	partially_localized	3432	350	42	3280	338	32	152	12	10	156	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BRA/xav	BRA	브라질	xav	Xavánte	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BRA/yrl	BRA	브라질	yrl	넨가투어	partially_localized	3432	349	42	3412	349	40	20	0	2	21	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BRN	BRN	브루나이	ms_Latn	말레이어 (로마자)	partially_localized	1774	175	17	1728	169	13	46	6	4	49	0	자바=Java	COSL배포	COSL배포.py	개발규약	524
+country/BRN/ms	BRN	브루나이	ms	말레이어	partially_localized	1774	175	17	1728	169	13	46	6	4	49	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/BRN/ms_Arab	BRN	브루나이	ms_Arab	말레이어 (아랍 문자)	partially_localized	3430	348	42	3415	347	40	15	1	2	16	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BTN	BTN	부탄	dz	종카어	partially_localized	3414	344	41	3403	344	39	11	0	2	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/BTN/dz	BTN	부탄	dz	종카어	partially_localized	3414	344	41	3403	344	39	11	0	2	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BTN/lep	BTN	부탄	lep	Lepcha	partially_localized	3438	350	43	3428	350	40	10	0	3	11	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BTN/ne	BTN	부탄	ne	네팔어	partially_localized	2214	226	26	2163	223	21	51	3	5	53	0	자바=जावा, 파이썬=पाइथन_प्रोग्रामिङ्ग_भाषा	COSL배포	COSL배포.py	개발규약	525
+country/BTN/tsj	BTN	부탄	tsj	Tshangla	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BVT	BVT	부베섬	und	알 수 없는 언어	undetermined_language	3438	350	43	3438	350	43	0	0	0	0	0		COSL배포	COSL배포.py	개발규약	524
+country/BVT/no	BVT	부베섬	no	노르웨이어	partially_localized	3436	350	43	3402	349	39	34	1	4	36	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/BWA/af	BWA	보츠와나	af	아프리칸스어	partially_localized	2017	225	25	1953	222	21	64	3	4	65	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/BWA/tn	BWA	보츠와나	tn	츠와나어	partially_localized	2329	252	28	2286	252	24	43	0	4	45	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAF/ln	CAF	중앙 아프리카 공화국	ln	링갈라어	partially_localized	3433	349	42	3386	346	38	47	3	4	50	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAF/sg	CAF	중앙 아프리카 공화국	sg	산고어	partially_localized	3434	349	42	3424	348	40	10	1	2	11	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/ar	CAN	캐나다	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/CAN/atj	CAN	캐나다	atj	아티카메쿠어	partially_localized	3434	349	42	3425	349	40	9	0	2	10	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/bla	CAN	캐나다	bla	식시카어	partially_localized	3438	350	43	3433	350	41	5	0	2	6	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/bn	CAN	캐나다	bn	벵골어	partially_localized	2095	217	25	2029	214	18	66	3	7	68	0	자바=জাভা, 파이썬=পাইথন	COSL배포	COSL배포.py	개발규약	525
+country/CAN/chp	CAN	캐나다	chp	치페우얀	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/clc	CAN	캐나다	clc	칠코틴어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/cr	CAN	캐나다	cr	크리어	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/crg	CAN	캐나다	crg	미치프어	partially_localized	3438	350	43	3426	350	41	12	0	2	13	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/crk	CAN	캐나다	crk	평원 크리어	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/crl	CAN	캐나다	crl	북동부 크리어	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/csw	CAN	캐나다	csw	습지 크리어	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/dak	CAN	캐나다	dak	다코타어	partially_localized	3438	350	43	3428	350	41	10	0	2	11	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/den	CAN	캐나다	den	슬라브어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/dgr	CAN	캐나다	dgr	도그리브어	partially_localized	3438	350	43	3433	350	41	5	0	2	6	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/el	CAN	캐나다	el	그리스어	partially_localized	1677	149	20	1617	146	15	60	3	5	65	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/fa	CAN	캐나다	fa	페르시아어	partially_localized	2071	213	23	2007	207	17	64	6	6	70	0	자바=جاوا, 파이썬=پایتون	COSL배포	COSL배포.py	개발규약	525
+country/CAN/fil	CAN	캐나다	fil	필리핀어	partially_localized	1993	227	25	1985	227	24	8	0	1	8	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/CAN/gu	CAN	캐나다	gu	구자라트어	partially_localized	2191	239	27	2135	236	21	56	3	6	57	0	자바=જાવા, 파이썬=પાયથોન	COSL배포	COSL배포.py	개발규약	525
+country/CAN/gwi	CAN	캐나다	gwi	그위친어	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/hi	CAN	캐나다	hi	힌디어	partially_localized	1841	175	20	1777	171	14	64	4	6	68	0	자바=जावा, 파이썬=पाइथन	COSL배포	COSL배포.py	개발규약	525
+country/CAN/hr	CAN	캐나다	hr	크로아티아어	partially_localized	1767	182	19	1707	177	14	60	5	5	65	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/CAN/hu	CAN	캐나다	hu	헝가리어	partially_localized	1414	126	17	1360	122	13	54	4	4	57	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/CAN/hur	CAN	캐나다	hur	할코멜렘어	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/it	CAN	캐나다	it	이탈리아어	fully_localized	1173	0	0	0	0	0	1173	0	0	1179	8					525
+country/CAN/iu	CAN	캐나다	iu	이눅티투트어	partially_localized	2625	285	32	2614	285	30	11	0	2	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/iu_Latn	CAN	캐나다	iu_Latn	이눅티투트어 (로마자)	partially_localized	3438	350	43	3423	349	41	15	1	2	16	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/kwk	CAN	캐나다	kwk	곽왈라어	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/lil	CAN	캐나다	lil	릴루엣어	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/mic	CAN	캐나다	mic	미크맥어	partially_localized	3438	350	43	3433	350	41	5	0	2	6	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/moe	CAN	캐나다	moe	이누아문	partially_localized	3438	350	43	3432	350	41	6	0	2	7	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/moh	CAN	캐나다	moh	모호크어	partially_localized	3438	350	43	3433	350	41	5	0	2	6	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/nl	CAN	캐나다	nl	네덜란드어	fully_localized	1325	117	12	0	0	0	1325	117	12	1387	5	자바=Javataal				525
+country/CAN/nsk	CAN	캐나다	nsk	Naskapi	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/oj	CAN	캐나다	oj	오지브와어	partially_localized	3438	350	43	3430	350	41	8	0	2	9	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/ojs	CAN	캐나다	ojs	오지 크리어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/ojw	CAN	캐나다	ojw	서부 오지브와어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/oka	CAN	캐나다	oka	오카나간어	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/pa	CAN	캐나다	pa	펀자브어	partially_localized	2237	241	27	2199	240	22	38	1	5	40	0	자바=ਜਾਵਾ_ਪ੍ਰੋਗਰਾਮਿੰਗ_ਭਾਸ਼ਾ, 파이썬=ਪਾਈਥਨ	COSL배포	COSL배포.py	개발규약	525
+country/CAN/pdt	CAN	캐나다	pdt	Plautdietsch	partially_localized	3434	349	42	3412	349	39	22	0	3	23	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/pl	CAN	캐나다	pl	폴란드어	partially_localized	1344	109	12	1297	107	9	47	2	3	50	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/CAN/pqm	CAN	캐나다	pqm	말리시트 파사마쿼디어	partially_localized	3438	350	43	3432	350	41	6	0	2	7	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/pt	CAN	캐나다	pt	포르투갈어	fully_localized	1145	0	0	0	0	0	1145	0	0	1150	8					525
+country/CAN/ro	CAN	캐나다	ro	루마니아어	partially_localized	1698	182	19	1631	177	14	67	5	5	71	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/CAN/ru	CAN	캐나다	ru	러시아어	fully_localized	1198	0	0	0	0	0	1198	0	0	1202	27					525
+country/CAN/so	CAN	캐나다	so	소말리아어	partially_localized	3432	349	42	3395	347	40	37	2	2	39	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/sr	CAN	캐나다	sr	세르비아어	partially_localized	3408	341	42	3258	328	31	150	13	11	158	0	자바=Јава, 파이썬=Пајтон	COSL배포	COSL배포.py	개발규약	525
+country/CAN/ta	CAN	캐나다	ta	타밀어	partially_localized	2056	226	26	1994	224	19	62	2	7	65	0	자바=ஜாவா, 파이썬=பைத்தான்	COSL배포	COSL배포.py	개발규약	525
+country/CAN/tr	CAN	캐나다	tr	튀르키예어	fully_localized	1363	113	12	0	0	0	1363	113	12	1427	5	자바=Java				525
+country/CAN/uk	CAN	캐나다	uk	우크라이나어	partially_localized	1857	185	18	1788	182	12	69	3	6	73	21	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/ur	CAN	캐나다	ur	우르두어	partially_localized	2160	217	26	2112	215	22	48	2	4	51	0	자바=جاوا, 파이썬=پائیتھن	COSL배포	COSL배포.py	개발규약	525
+country/CAN/war	CAN	캐나다	war	와라이어	partially_localized	3430	349	42	3409	348	40	21	1	2	23	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CAN/yue	CAN	캐나다	yue	광둥어	partially_localized	3436	348	43	3408	347	40	28	1	3	29	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CCK/ms_Arab	CCK	코코스 제도	ms_Arab	말레이어 (아랍 문자)	partially_localized	3430	348	42	3415	347	40	15	1	2	16	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CHE/gsw	CHE	스위스	gsw	독일어(스위스)	partially_localized	3431	349	42	3399	347	39	32	2	3	34	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CHE/it	CHE	스위스	it	이탈리아어	fully_localized	1173	0	0	0	0	0	1173	0	0	1179	8					525
+country/CHE/lmo	CHE	스위스	lmo	롬바르드어	partially_localized	3431	350	42	3403	349	40	28	1	2	30	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CHE/pt	CHE	스위스	pt	포르투갈어	fully_localized	1145	0	0	0	0	0	1145	0	0	1150	8					525
+country/CHE/rm	CHE	스위스	rm	로만시어	partially_localized	3432	349	42	3392	348	38	40	1	4	41	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CHE/rmo	CHE	스위스	rmo	Sinte Romani	partially_localized	3438	350	43	3432	350	41	6	0	2	7	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CHE/wae	CHE	스위스	wae	월저어	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CHL/arn	CHL	칠레	arn	마푸둥군어	partially_localized	3433	349	42	3416	349	40	17	0	2	18	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CHN/bo	CHN	중국	bo	티베트어	partially_localized	3431	349	42	3411	348	40	20	1	2	21	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CHN/gan	CHN	중국	gan	간어	partially_localized	3438	350	43	3431	350	40	7	0	3	8	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CHN/hak	CHN	중국	hak	하카어	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CHN/hnj	CHN	중국	hnj	Hmong Njua	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CHN/hsn	CHN	중국	hsn	샹어	partially_localized	3433	349	42	3430	349	40	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CHN/ii	CHN	중국	ii	쓰촨 이어	partially_localized	3438	350	43	3428	350	41	10	0	2	11	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CHN/khb	CHN	중국	khb	Lü	partially_localized	3438	350	43	3426	350	41	12	0	2	13	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CHN/kk_Arab	CHN	중국	kk_Arab	카자흐어 (아랍 문자)	partially_localized	3431	348	42	3412	347	40	19	1	2	20	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CHN/ky_Arab	CHN	중국	ky_Arab	키르기스어 (아랍 문자)	partially_localized	3438	350	43	3430	350	41	8	0	2	9	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CHN/lcp	CHN	중국	lcp	Western Lawa	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CHN/lis	CHN	중국	lis	Lisu	partially_localized	3438	350	43	3433	350	41	5	0	2	6	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CHN/lzh	CHN	중국	lzh	Literary Chinese	partially_localized	3430	348	42	3420	348	40	10	0	2	11	0	자바=爪哇程式語, 파이썬=蟒語	COSL배포	COSL배포.py	개발규약	525
+country/CHN/mn_Mong	CHN	중국	mn_Mong	몽골어 (몽골 문자)	partially_localized	3438	350	43	3433	350	41	5	0	2	6	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CHN/mww	CHN	중국	mww	Hmong Daw	partially_localized	3438	350	43	3426	350	40	12	0	3	13	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CHN/nan	CHN	중국	nan	민난어	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CHN/nxq	CHN	중국	nxq	Naxi	partially_localized	3438	350	43	3431	350	41	7	0	2	8	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CHN/ru	CHN	중국	ru	러시아어	fully_localized	1198	0	0	0	0	0	1198	0	0	1202	27					525
+country/CHN/stu_Tale	CHN	중국	stu_Tale	Samtao (타이 레 문자)	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CHN/tdd	CHN	중국	tdd	Tai Nüa	partially_localized	3431	349	42	3420	349	40	11	0	2	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CHN/ug	CHN	중국	ug	위구르어	partially_localized	2255	242	28	2192	240	23	63	2	5	65	0	자바=Java, 파이썬=پايسون	COSL배포	COSL배포.py	개발규약	525
+country/CHN/uz_Cyrl	CHN	중국	uz_Cyrl	우즈베크어 (키릴 문자)	partially_localized	3417	343	42	3375	341	38	42	2	4	44	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CHN/wuu	CHN	중국	wuu	우어	partially_localized	3437	349	43	3422	348	40	15	1	3	16	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CHN/yue	CHN	중국	yue	광둥어	partially_localized	3436	348	43	3408	347	40	28	1	3	29	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CHN/yue_Hans	CHN	중국	yue_Hans	광둥어 (간체)	partially_localized	3438	350	43	3429	349	41	9	1	2	10	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CHN/za	CHN	중국	za	주앙어	partially_localized	3434	349	42	3414	349	39	20	0	3	21	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CIV/bci	CIV	코트디부아르	bci	Baoulé	partially_localized	3430	349	42	3416	349	40	14	0	2	15	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CIV/bqv	CIV	코트디부아르	bqv	Koro Wachi	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CIV/dnj	CIV	코트디부아르	dnj	Dan	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CIV/kfo	CIV	코트디부아르	kfo	코로어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CIV/sef	CIV	코트디부아르	sef	Cebaara Senoufo	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CMR/agq	CMR	카메룬	agq	아그햄어	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CMR/ar	CMR	카메룬	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/CMR/bas	CMR	카메룬	bas	바사어	partially_localized	3438	350	43	3424	350	41	14	0	2	16	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CMR/bax	CMR	카메룬	bax	바문어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CMR/bbj	CMR	카메룬	bbj	고말라어	partially_localized	3438	350	43	3429	350	41	9	0	2	10	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CMR/bfd	CMR	카메룬	bfd	바푸트어	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CMR/bkm	CMR	카메룬	bkm	콤어	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CMR/bss	CMR	카메룬	bss	아쿠즈어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CMR/bum	CMR	카메룬	bum	불루어	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CMR/byv	CMR	카메룬	byv	메둠바어	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CMR/dua	CMR	카메룬	dua	두알라어	partially_localized	3433	349	42	3422	349	40	11	0	2	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CMR/ewo	CMR	카메룬	ewo	이원도어	partially_localized	3438	350	43	3431	350	41	7	0	2	8	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CMR/ff	CMR	카메룬	ff	풀라어	partially_localized	2730	290	33	2708	288	30	22	2	3	24	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CMR/ff_Adlm	CMR	카메룬	ff_Adlm	풀라어 (아들람 문자)	partially_localized	3438	350	43	3427	347	40	11	3	3	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CMR/ha_Arab	CMR	카메룬	ha_Arab	하우사어 (아랍 문자)	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CMR/jgo	CMR	카메룬	jgo	응곰바어	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CMR/ken	CMR	카메룬	ken	Kenyang	partially_localized	3438	350	43	3433	350	41	5	0	2	6	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CMR/kkj	CMR	카메룬	kkj	카코어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CMR/ksf	CMR	카메룬	ksf	바피아어	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CMR/maf	CMR	카메룬	maf	마파어	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CMR/mgo	CMR	카메룬	mgo	메타어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CMR/mua	CMR	카메룬	mua	문당어	partially_localized	3438	350	43	3432	350	41	6	0	2	7	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CMR/nmg	CMR	카메룬	nmg	크와시오어	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CMR/nnh	CMR	카메룬	nnh	느기엠본어	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CMR/yav	CMR	카메룬	yav	양본어	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CMR/ybb	CMR	카메룬	ybb	옘바어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/COD/kg	COD	콩고-킨샤사	kg	콩고어	partially_localized	3430	348	42	3398	345	37	32	3	5	34	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/COD/ln	COD	콩고-킨샤사	ln	링갈라어	partially_localized	3433	349	42	3386	346	38	47	3	4	50	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/COD/lol	COD	콩고-킨샤사	lol	몽고어	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/COD/lu	COD	콩고-킨샤사	lu	루바-카탄가어	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/COD/lua	COD	콩고-킨샤사	lua	루바-룰루아어	partially_localized	3433	349	42	3425	349	40	8	0	2	9	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/COD/rw	COD	콩고-킨샤사	rw	르완다어	partially_localized	2390	254	27	2351	252	22	39	2	5	40	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/COD/sw	COD	콩고-킨샤사	sw	스와힐리어	partially_localized	2204	242	25	2165	240	22	39	2	3	41	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/COG/ln	COG	콩고-브라자빌	ln	링갈라어	partially_localized	3433	349	42	3386	346	38	47	3	4	50	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/COL/guc	COL	콜롬비아	guc	Wayuu	partially_localized	2914	302	33	2906	302	31	8	0	2	9	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/COL/yrl	COL	콜롬비아	yrl	넨가투어	partially_localized	3432	349	42	3412	349	40	20	0	2	21	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/COM	COM	코모로	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					524
+country/COM/ar	COM	코모로	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/COM/wni	COM	코모로	wni	Ndzwani Comorian	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/COM/zdj	COM	코모로	zdj	Ngazidja Comorian	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CPV	CPV	카보베르데	pt	포르투갈어	fully_localized	1145	0	0	0	0	0	1145	0	0	1150	8					524
+country/CPV/kea	CPV	카보베르데	kea	크리올어	partially_localized	3433	349	42	3420	349	40	13	0	2	14	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CPV/pt	CPV	카보베르데	pt	포르투갈어	fully_localized	1145	0	0	0	0	0	1145	0	0	1150	8					525
+country/CUW	CUW	퀴라소	pap	파피아먼토어	partially_localized	3433	349	42	3397	348	39	36	1	3	37	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/CUW/nl	CUW	퀴라소	nl	네덜란드어	fully_localized	1325	117	12	0	0	0	1325	117	12	1387	5	자바=Javataal				525
+country/CUW/pap	CUW	퀴라소	pap	파피아먼토어	partially_localized	3433	349	42	3397	348	39	36	1	3	37	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CYP	CYP	키프로스	el	그리스어	partially_localized	1677	149	20	1617	146	15	60	3	5	65	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/CYP/ar	CYP	키프로스	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/CYP/ecy	CYP	키프로스	ecy	Eteocypriot	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CYP/el	CYP	키프로스	el	그리스어	partially_localized	1677	149	20	1617	146	15	60	3	5	65	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CYP/hy	CYP	키프로스	hy	아르메니아어	partially_localized	2236	242	28	2163	240	22	73	2	6	74	0	자바=Ջավա, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/CYP/tr	CYP	키프로스	tr	튀르키예어	fully_localized	1363	113	12	0	0	0	1363	113	12	1427	5	자바=Java				525
+country/CZE	CZE	체코	cs	체코어	partially_localized	1361	117	12	1309	114	9	52	3	3	57	0	자바=Java	COSL배포	COSL배포.py	개발규약	524
+country/CZE/cs	CZE	체코	cs	체코어	partially_localized	1361	117	12	1309	114	9	52	3	3	57	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/CZE/pl	CZE	체코	pl	폴란드어	partially_localized	1344	109	12	1297	107	9	47	2	3	50	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/CZE/sk	CZE	체코	sk	슬로바키아어	partially_localized	1630	157	20	1574	154	15	56	3	5	59	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/DEU/bar	DEU	독일	bar	Bavarian	partially_localized	3431	349	42	3402	348	38	29	1	4	30	0	자바=Java, 파이썬=Pythons	COSL배포	COSL배포.py	개발규약	525
+country/DEU/da	DEU	독일	da	덴마크어	partially_localized	1412	127	18	1358	124	14	54	3	4	59	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/DEU/dsb	DEU	독일	dsb	저지 소르비아어	partially_localized	3431	349	42	3271	338	31	160	11	11	164	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/DEU/el	DEU	독일	el	그리스어	partially_localized	1677	149	20	1617	146	15	60	3	5	65	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/DEU/frr	DEU	독일	frr	북부 프리지아어	partially_localized	3431	349	42	3397	348	40	34	1	2	35	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/DEU/frs	DEU	독일	frs	동부 프리슬란드어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/DEU/gsw	DEU	독일	gsw	독일어(스위스)	partially_localized	3431	349	42	3399	347	39	32	2	3	34	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/DEU/hr	DEU	독일	hr	크로아티아어	partially_localized	1767	182	19	1707	177	14	60	5	5	65	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/DEU/hsb	DEU	독일	hsb	고지 소르비아어	partially_localized	3424	349	42	3272	338	32	152	11	10	156	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/DEU/it	DEU	독일	it	이탈리아어	fully_localized	1173	0	0	0	0	0	1173	0	0	1179	8					525
+country/DEU/ksh	DEU	독일	ksh	콜로그니안어	partially_localized	3432	349	42	3412	349	40	20	0	2	21	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/DEU/ku	DEU	독일	ku	쿠르만지	partially_localized	3417	345	42	3378	342	36	39	3	6	41	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/DEU/nds	DEU	독일	nds	저지 독일어	partially_localized	3409	342	41	3357	339	35	52	3	6	54	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/DEU/nl	DEU	독일	nl	네덜란드어	fully_localized	1325	117	12	0	0	0	1325	117	12	1387	5	자바=Javataal				525
+country/DEU/pfl	DEU	독일	pfl	Palatine German	partially_localized	3433	349	42	3430	349	40	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/DEU/pl	DEU	독일	pl	폴란드어	partially_localized	1344	109	12	1297	107	9	47	2	3	50	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/DEU/ru	DEU	독일	ru	러시아어	fully_localized	1198	0	0	0	0	0	1198	0	0	1202	27					525
+country/DEU/stq	DEU	독일	stq	Saterland Frisian	partially_localized	3431	349	42	3410	349	39	21	0	3	22	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/DEU/swg	DEU	독일	swg	Swabian	partially_localized	3438	350	43	3429	350	41	9	0	2	10	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/DEU/tr	DEU	독일	tr	튀르키예어	fully_localized	1363	113	12	0	0	0	1363	113	12	1427	5	자바=Java				525
+country/DEU/vmf	DEU	독일	vmf	Main-Franconian	partially_localized	3434	349	42	3431	349	40	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/DJI	DJI	지부티	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					524
+country/DJI/aa	DJI	지부티	aa	아파르어	partially_localized	3438	350	43	3421	350	40	17	0	3	18	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/DJI/ar	DJI	지부티	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/DJI/so	DJI	지부티	so	소말리아어	partially_localized	3432	349	42	3395	347	40	37	2	2	39	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/DNK	DNK	덴마크	da	덴마크어	partially_localized	1412	127	18	1358	124	14	54	3	4	59	0	자바=Java	COSL배포	COSL배포.py	개발규약	524
+country/DNK/da	DNK	덴마크	da	덴마크어	partially_localized	1412	127	18	1358	124	14	54	3	4	59	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/DNK/fo	DNK	덴마크	fo	페로어	partially_localized	3425	344	42	3354	341	38	71	3	4	74	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/DNK/jut	DNK	덴마크	jut	Jutish	partially_localized	3434	349	42	3432	349	40	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/DNK/kl	DNK	덴마크	kl	그린란드어	partially_localized	3435	349	42	3391	348	38	44	1	4	45	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/DNK/sv	DNK	덴마크	sv	스웨덴어	partially_localized	1305	118	12	1255	115	10	50	3	2	53	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/DZA	DZA	알제리	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					524
+country/DZA/ar	DZA	알제리	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/DZA/arq	DZA	알제리	arq	알제리 아랍어	partially_localized	3434	349	42	3431	349	40	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/DZA/grr	DZA	알제리	grr	Taznatit	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/DZA/kab	DZA	알제리	kab	커바일어	partially_localized	3428	347	42	3262	330	29	166	17	13	172	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/DZA/mey	DZA	알제리	mey	Hassaniyya	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/DZA/mzb	DZA	알제리	mzb	Tumzabt	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ECU/qu	ECU	에콰도르	qu	케추아어	partially_localized	3431	349	42	3392	348	39	39	1	3	40	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ECU/qug	ECU	에콰도르	qug	Chimborazo Highland Quichua	partially_localized	3434	349	42	3431	349	40	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/EGY	EGY	이집트	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					524
+country/EGY/ar	EGY	이집트	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/EGY/arz	EGY	이집트	arz	이집트 아랍어	partially_localized	3431	349	42	3395	349	39	36	0	3	38	0	자바=جافا, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/EGY/cop	EGY	이집트	cop	콥트어	partially_localized	3434	349	42	3418	349	39	16	0	3	17	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/EGY/el	EGY	이집트	el	그리스어	partially_localized	1677	149	20	1617	146	15	60	3	5	65	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ERI	ERI	에리트리아	ti	티그리냐어	partially_localized	2402	254	27	2379	254	25	23	0	2	25	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/ERI/aa	ERI	에리트리아	aa	아파르어	partially_localized	3438	350	43	3421	350	40	17	0	3	18	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ERI/ar	ERI	에리트리아	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/ERI/byn	ERI	에리트리아	byn	브린어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ERI/ssy	ERI	에리트리아	ssy	사호어	partially_localized	3438	350	43	3431	350	41	7	0	2	8	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ERI/ti	ERI	에리트리아	ti	티그리냐어	partially_localized	2402	254	27	2379	254	25	23	0	2	25	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ERI/tig	ERI	에리트리아	tig	티그레어	partially_localized	3431	349	42	3414	349	40	17	0	2	19	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ESH	ESH	서사하라	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					524
+country/ESH/ar	ESH	서사하라	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/ESH/mey	ESH	서사하라	mey	Hassaniyya	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ESP/an	ESP	스페인	an	아라곤어	partially_localized	3431	348	42	3334	341	35	97	7	7	102	0	자바=Luengache_de_programación_Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ESP/ast	ESP	스페인	ast	아스투리아어	partially_localized	3408	342	41	3247	329	28	161	13	13	167	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ESP/ca	ESP	스페인	ca	카탈로니아어	partially_localized	1895	207	23	1823	200	17	72	7	6	78	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/ESP/eu	ESP	스페인	eu	바스크어	partially_localized	2014	224	24	1947	221	19	67	3	5	72	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/ESP/ext	ESP	스페인	ext	Extremaduran	partially_localized	3431	349	42	3415	349	40	16	0	2	17	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ESP/gl	ESP	스페인	gl	갈리시아어	partially_localized	1987	223	24	1916	219	19	71	4	5	75	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/ESP/oc	ESP	스페인	oc	오크어	partially_localized	3410	342	41	3241	327	27	169	15	14	178	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/EST	EST	에스토니아	et	에스토니아어	partially_localized	1724	186	20	1668	185	17	56	1	3	56	0	자바=Java	COSL배포	COSL배포.py	개발규약	524
+country/EST/et	EST	에스토니아	et	에스토니아어	partially_localized	1724	186	20	1668	185	17	56	1	3	56	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/EST/fi	EST	에스토니아	fi	핀란드어	partially_localized	1373	130	13	1322	127	10	51	3	3	56	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/EST/ie	EST	에스토니아	ie	인테르링구에	partially_localized	3428	347	42	3374	343	37	54	4	5	57	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/EST/ru	EST	에스토니아	ru	러시아어	fully_localized	1198	0	0	0	0	0	1198	0	0	1202	27					525
+country/EST/vro	EST	에스토니아	vro	Võro	partially_localized	3431	349	42	3407	349	40	24	0	2	25	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ETH	ETH	에티오피아	am	암하라어	partially_localized	2147	234	26	2091	233	20	56	1	6	58	0	자바=ጃቫ, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/ETH/aa	ETH	에티오피아	aa	아파르어	partially_localized	3438	350	43	3421	350	40	17	0	3	18	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ETH/am	ETH	에티오피아	am	암하라어	partially_localized	2147	234	26	2091	233	20	56	1	6	58	0	자바=ጃቫ, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ETH/gez	ETH	에티오피아	gez	게이즈어	partially_localized	3438	350	43	3427	350	41	11	0	2	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ETH/om	ETH	에티오피아	om	오로모어	partially_localized	3434	349	42	3323	345	35	111	4	7	115	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ETH/sid	ETH	에티오피아	sid	시다모어	partially_localized	3438	350	43	3339	342	36	99	8	7	102	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ETH/so	ETH	에티오피아	so	소말리아어	partially_localized	3432	349	42	3395	347	40	37	2	2	39	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ETH/ti	ETH	에티오피아	ti	티그리냐어	partially_localized	2402	254	27	2379	254	25	23	0	2	25	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ETH/wal	ETH	에티오피아	wal	월라이타어	published_language_names_only	3433	349	42	3432	349	40	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/FIN	FIN	핀란드	fi	핀란드어	partially_localized	1373	130	13	1322	127	10	51	3	3	56	0	자바=Java	COSL배포	COSL배포.py	개발규약	524
+country/FIN/et	FIN	핀란드	et	에스토니아어	partially_localized	1724	186	20	1668	185	17	56	1	3	56	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/FIN/fi	FIN	핀란드	fi	핀란드어	partially_localized	1373	130	13	1322	127	10	51	3	3	56	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/FIN/rmf	FIN	핀란드	rmf	Kalo Finnish Romani	partially_localized	3438	350	43	3425	350	41	13	0	2	14	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/FIN/ru	FIN	핀란드	ru	러시아어	fully_localized	1198	0	0	0	0	0	1198	0	0	1202	27					525
+country/FIN/se	FIN	핀란드	se	북부 사미어	partially_localized	3419	349	41	3368	343	35	51	6	6	53	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/FIN/smn	FIN	핀란드	smn	이나리 사미어	partially_localized	3430	349	42	3407	348	40	23	1	2	24	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/FIN/sms	FIN	핀란드	sms	스콜트 사미어	partially_localized	3430	349	42	3410	348	40	20	1	2	21	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/FIN/sv	FIN	핀란드	sv	스웨덴어	partially_localized	1305	118	12	1255	115	10	50	3	2	53	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/FJI/fj	FJI	피지	fj	피지어	partially_localized	3436	350	42	3425	350	40	11	0	2	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/FJI/hi	FJI	피지	hi	힌디어	partially_localized	1841	175	20	1777	171	14	64	4	6	68	0	자바=जावा, 파이썬=पाइथन	COSL배포	COSL배포.py	개발규약	525
+country/FJI/hif	FJI	피지	hif	피지 힌디어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/FJI/rtm	FJI	피지	rtm	Rotuman	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/FRA/br	FRA	프랑스	br	브르타뉴어	partially_localized	3410	342	41	3252	330	30	158	12	11	163	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/FRA/ca	FRA	프랑스	ca	카탈로니아어	partially_localized	1895	207	23	1823	200	17	72	7	6	78	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/FRA/co	FRA	프랑스	co	코르시카어	partially_localized	3432	349	42	3399	348	40	33	1	2	35	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/FRA/eu	FRA	프랑스	eu	바스크어	partially_localized	2014	224	24	1947	221	19	67	3	5	72	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/FRA/frp	FRA	프랑스	frp	Arpitan	partially_localized	3426	346	42	3409	346	40	17	0	2	18	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/FRA/gsw	FRA	프랑스	gsw	독일어(스위스)	partially_localized	3431	349	42	3399	347	39	32	2	3	34	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/FRA/hnj	FRA	프랑스	hnj	Hmong Njua	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/FRA/ia	FRA	프랑스	ia	인터링구아	partially_localized	3418	347	41	3345	343	36	73	4	5	77	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/FRA/it	FRA	프랑스	it	이탈리아어	fully_localized	1173	0	0	0	0	0	1173	0	0	1179	8					525
+country/FRA/mww	FRA	프랑스	mww	Hmong Daw	partially_localized	3438	350	43	3426	350	40	12	0	3	13	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/FRA/nl	FRA	프랑스	nl	네덜란드어	fully_localized	1325	117	12	0	0	0	1325	117	12	1387	5	자바=Javataal				525
+country/FRA/oc	FRA	프랑스	oc	오크어	partially_localized	3410	342	41	3241	327	27	169	15	14	178	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/FRA/pcd	FRA	프랑스	pcd	Picard	partially_localized	3434	349	42	3420	348	40	14	1	2	15	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/FRA/pt	FRA	프랑스	pt	포르투갈어	fully_localized	1145	0	0	0	0	0	1145	0	0	1150	8					525
+country/FRO	FRO	페로 제도	fo	페로어	partially_localized	3425	344	42	3354	341	38	71	3	4	74	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/FRO/fo	FRO	페로 제도	fo	페로어	partially_localized	3425	344	42	3354	341	38	71	3	4	74	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/FSM/chk	FSM	미크로네시아	chk	추크어	partially_localized	3438	350	43	3421	350	41	17	0	2	18	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/FSM/kos	FSM	미크로네시아	kos	코스라이엔어	partially_localized	3438	350	43	3429	350	41	9	0	2	10	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/FSM/pon	FSM	미크로네시아	pon	폼페이어	partially_localized	3438	350	43	3427	350	41	11	0	2	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/FSM/uli	FSM	미크로네시아	uli	Ulithian	partially_localized	3438	350	43	3428	350	41	10	0	2	11	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/FSM/yap	FSM	미크로네시아	yap	얍페세어	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GAB/puu	GAB	가봉	puu	Punu	partially_localized	3438	350	43	3432	350	41	6	0	2	7	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GBR/ar	GBR	영국	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/GBR/bn	GBR	영국	bn	벵골어	partially_localized	2095	217	25	2029	214	18	66	3	7	68	0	자바=জাভা, 파이썬=পাইথন	COSL배포	COSL배포.py	개발규약	525
+country/GBR/cy	GBR	영국	cy	웨일스어	partially_localized	2009	224	25	1945	219	19	64	5	6	66	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/GBR/en_Shaw	GBR	영국	en_Shaw	영어 (샤비안 문자)	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GBR/ga	GBR	영국	ga	아일랜드어	partially_localized	2023	221	23	1960	216	18	63	5	5	64	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/GBR/gd	GBR	영국	gd	스코틀랜드 게일어	partially_localized	2125	241	26	2058	237	21	67	4	5	67	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/GBR/gu	GBR	영국	gu	구자라트어	partially_localized	2191	239	27	2135	236	21	56	3	6	57	0	자바=જાવા, 파이썬=પાયથોન	COSL배포	COSL배포.py	개발규약	525
+country/GBR/it	GBR	영국	it	이탈리아어	fully_localized	1173	0	0	0	0	0	1173	0	0	1179	8					525
+country/GBR/kw	GBR	영국	kw	콘월어	partially_localized	3431	349	42	3384	349	39	47	0	3	49	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GBR/lt	GBR	영국	lt	리투아니아어	partially_localized	1716	183	20	1659	182	15	57	1	5	61	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/GBR/pa	GBR	영국	pa	펀자브어	partially_localized	2237	241	27	2199	240	22	38	1	5	40	0	자바=ਜਾਵਾ_ਪ੍ਰੋਗਰਾਮਿੰਗ_ਭਾਸ਼ਾ, 파이썬=ਪਾਈਥਨ	COSL배포	COSL배포.py	개발규약	525
+country/GBR/pi	GBR	영국	pi	팔리어	partially_localized	3438	350	43	3407	350	40	31	0	3	32	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GBR/pl	GBR	영국	pl	폴란드어	partially_localized	1344	109	12	1297	107	9	47	2	3	50	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/GBR/pt	GBR	영국	pt	포르투갈어	fully_localized	1145	0	0	0	0	0	1145	0	0	1150	8					525
+country/GBR/ro	GBR	영국	ro	루마니아어	partially_localized	1698	182	19	1631	177	14	67	5	5	71	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/GBR/sco	GBR	영국	sco	스코틀랜드어	partially_localized	3434	349	42	3400	348	39	34	1	3	35	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GBR/so	GBR	영국	so	소말리아어	partially_localized	3432	349	42	3395	347	40	37	2	2	39	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GBR/ta	GBR	영국	ta	타밀어	partially_localized	2056	226	26	1994	224	19	62	2	7	65	0	자바=ஜாவா, 파이썬=பைத்தான்	COSL배포	COSL배포.py	개발규약	525
+country/GBR/tr	GBR	영국	tr	튀르키예어	fully_localized	1363	113	12	0	0	0	1363	113	12	1427	5	자바=Java				525
+country/GBR/ur	GBR	영국	ur	우르두어	partially_localized	2160	217	26	2112	215	22	48	2	4	51	0	자바=جاوا, 파이썬=پائیتھن	COSL배포	COSL배포.py	개발규약	525
+country/GEO	GEO	조지아	ka	조지아어	partially_localized	2198	242	28	2118	236	21	80	6	7	84	0	자바=ჯავა, 파이썬=პითონი	COSL배포	COSL배포.py	개발규약	524
+country/GEO/ab	GEO	조지아	ab	압카즈어	partially_localized	3428	347	42	3279	333	31	149	14	11	154	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GEO/hy	GEO	조지아	hy	아르메니아어	partially_localized	2236	242	28	2163	240	22	73	2	6	74	0	자바=Ջավա, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GEO/ka	GEO	조지아	ka	조지아어	partially_localized	2198	242	28	2118	236	21	80	6	7	84	0	자바=ჯავა, 파이썬=პითონი	COSL배포	COSL배포.py	개발규약	525
+country/GEO/ku_Cyrl	GEO	조지아	ku_Cyrl	쿠르만지 (키릴 문자)	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GEO/lzz_Geor	GEO	조지아	lzz_Geor	Laz (조지아 문자)	partially_localized	3438	350	43	3424	350	40	14	0	3	15	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GEO/os	GEO	조지아	os	오세트어	partially_localized	3431	349	42	3404	349	40	27	0	2	29	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GEO/ru	GEO	조지아	ru	러시아어	fully_localized	1198	0	0	0	0	0	1198	0	0	1202	27					525
+country/GEO/xmf	GEO	조지아	xmf	Mingrelian	partially_localized	3430	349	42	3404	348	40	26	1	2	28	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GHA/abr	GHA	가나	abr	Abron	partially_localized	3437	350	43	3433	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GHA/ada	GHA	가나	ada	아당메어	partially_localized	3438	350	43	3430	350	41	8	0	2	9	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GHA/ak	GHA	가나	ak	아칸어	partially_localized	3438	350	43	3416	348	41	22	2	2	23	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GHA/ee	GHA	가나	ee	에웨어	partially_localized	3433	349	42	3411	349	40	22	0	2	23	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GHA/ff	GHA	가나	ff	풀라어	partially_localized	2730	290	33	2708	288	30	22	2	3	24	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GHA/ff_Adlm	GHA	가나	ff_Adlm	풀라어 (아들람 문자)	partially_localized	3438	350	43	3427	347	40	11	3	3	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GHA/gaa	GHA	가나	gaa	가어	partially_localized	3434	349	42	3420	349	40	14	0	2	15	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GHA/gur	GHA	가나	gur	Frafra	partially_localized	3432	349	42	3421	349	40	11	0	2	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GHA/ha	GHA	가나	ha	하우사어	partially_localized	2231	244	27	2210	244	25	21	0	2	24	0	자바=Java_programming_language, 파이썬=Python_programming_language	COSL배포	COSL배포.py	개발규약	525
+country/GHA/nzi	GHA	가나	nzi	느지마어	partially_localized	3437	350	43	3435	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GHA/saf	GHA	가나	saf	Safaliba	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GIN/ff	GIN	기니	ff	풀라어	partially_localized	2730	290	33	2708	288	30	22	2	3	24	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GIN/ff_Adlm	GIN	기니	ff_Adlm	풀라어 (아들람 문자)	partially_localized	3438	350	43	3427	347	40	11	3	3	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GIN/kpe	GIN	기니	kpe	크펠레어	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GIN/man	GIN	기니	man	만딩고어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GIN/man_Nkoo	GIN	기니	man_Nkoo	만딩고어 (응코 문자)	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GIN/nqo	GIN	기니	nqo	응코어	partially_localized	3430	349	42	3418	349	40	12	0	2	13	0	자바=Java, 파이썬=ߓߊߦߌߕߐߣ	COSL배포	COSL배포.py	개발규약	525
+country/GIN/sus	GIN	기니	sus	수수어	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GMB/ff	GMB	감비아	ff	풀라어	partially_localized	2730	290	33	2708	288	30	22	2	3	24	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GMB/ff_Adlm	GMB	감비아	ff_Adlm	풀라어 (아들람 문자)	partially_localized	3438	350	43	3427	347	40	11	3	3	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GMB/man	GMB	감비아	man	만딩고어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GMB/man_Nkoo	GMB	감비아	man_Nkoo	만딩고어 (응코 문자)	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GNB	GNB	기니비사우	pt	포르투갈어	fully_localized	1145	0	0	0	0	0	1145	0	0	1150	8					524
+country/GNB/ff	GNB	기니비사우	ff	풀라어	partially_localized	2730	290	33	2708	288	30	22	2	3	24	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GNB/ff_Adlm	GNB	기니비사우	ff_Adlm	풀라어 (아들람 문자)	partially_localized	3438	350	43	3427	347	40	11	3	3	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GNB/knf	GNB	기니비사우	knf	Mankanya	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GNB/pt	GNB	기니비사우	pt	포르투갈어	fully_localized	1145	0	0	0	0	0	1145	0	0	1150	8					525
+country/GNQ/bvb	GNQ	적도 기니	bvb	Bube	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GNQ/fan	GNQ	적도 기니	fan	팡그어	partially_localized	3438	350	43	3433	350	41	5	0	2	6	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GNQ/pt	GNQ	적도 기니	pt	포르투갈어	fully_localized	1145	0	0	0	0	0	1145	0	0	1150	8					525
+country/GRC	GRC	그리스	el	그리스어	partially_localized	1677	149	20	1617	146	15	60	3	5	65	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/GRC/bg	GRC	그리스	bg	불가리아어	partially_localized	1914	208	23	1841	203	16	73	5	7	78	21	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GRC/el	GRC	그리스	el	그리스어	partially_localized	1677	149	20	1617	146	15	60	3	5	65	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GRC/gmy	GRC	그리스	gmy	Mycenaean Greek	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GRC/grc	GRC	그리스	grc	고대 그리스어	partially_localized	3431	349	42	3381	346	38	50	3	4	52	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GRC/mk	GRC	그리스	mk	마케도니아어	partially_localized	1991	226	24	1935	220	19	56	6	5	58	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/GRC/pnt	GRC	그리스	pnt	폰틱어	partially_localized	3432	349	42	3426	349	40	6	0	2	7	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GRC/sq	GRC	그리스	sq	알바니아어	partially_localized	1978	228	25	1920	226	20	58	2	5	60	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/GRC/tr	GRC	그리스	tr	튀르키예어	fully_localized	1363	113	12	0	0	0	1363	113	12	1427	5	자바=Java				525
+country/GRC/tsd	GRC	그리스	tsd	Tsakonian	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GRL	GRL	그린란드	kl	그린란드어	partially_localized	3435	349	42	3391	348	38	44	1	4	45	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/GRL/da	GRL	그린란드	da	덴마크어	partially_localized	1412	127	18	1358	124	14	54	3	4	59	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/GRL/kl	GRL	그린란드	kl	그린란드어	partially_localized	3435	349	42	3391	348	38	44	1	4	45	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GTM/acr	GTM	과테말라	acr	Achi	partially_localized	3438	350	43	3430	350	41	8	0	2	9	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GTM/agu	GTM	과테말라	agu	Aguacateco	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GTM/caa	GTM	과테말라	caa	Chortí	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GTM/cab	GTM	과테말라	cab	Garifuna	partially_localized	3438	350	43	3430	350	41	8	0	2	9	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GTM/cac	GTM	과테말라	cac	Chuj	partially_localized	3438	350	43	3429	350	41	9	0	2	10	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GTM/cak	GTM	과테말라	cak	Kaqchikel	partially_localized	3438	350	43	3420	350	41	18	0	2	19	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GTM/ckz	GTM	과테말라	ckz	Cakchiquel-Quiché Mixed Language	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GTM/itz	GTM	과테말라	itz	Itzá	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GTM/ixl	GTM	과테말라	ixl	Ixil	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GTM/jac	GTM	과테말라	jac	Popti'	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GTM/kek	GTM	과테말라	kek	Qʼeqchiʼ	partially_localized	3438	350	43	3431	350	41	7	0	2	8	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GTM/kjb	GTM	과테말라	kjb	Q'anjob'al	partially_localized	3438	350	43	3430	350	41	8	0	2	9	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GTM/knj	GTM	과테말라	knj	Western Kanjobal	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GTM/mam	GTM	과테말라	mam	Mam	partially_localized	3438	350	43	3429	350	41	9	0	2	10	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GTM/mop	GTM	과테말라	mop	Mopán Maya	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GTM/poc	GTM	과테말라	poc	Poqomam	partially_localized	3438	350	43	3430	350	41	8	0	2	9	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GTM/poh	GTM	과테말라	poh	Poqomchi'	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GTM/quc	GTM	과테말라	quc	키체어	partially_localized	3438	350	43	3424	349	41	14	1	2	15	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GTM/qum	GTM	과테말라	qum	Sipacapense	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GTM/quv	GTM	과테말라	quv	Sacapulteco	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GTM/ttc	GTM	과테말라	ttc	Tektiteko	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GTM/tzj	GTM	과테말라	tzj	Tz'utujil	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GTM/usp	GTM	과테말라	usp	Uspanteco	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GTM/xin	GTM	과테말라	xin	Xinca	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GUF/gcr	GUF	프랑스령 기아나	gcr	Guianese Creole French	partially_localized	3433	349	42	3420	349	40	13	0	2	14	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GUF/hnj	GUF	프랑스령 기아나	hnj	Hmong Njua	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/GUM/ch	GUM	괌	ch	차모로어	partially_localized	3434	349	42	3418	349	40	16	0	2	17	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/HKG/yue	HKG	홍콩(중국 특별행정구)	yue	광둥어	partially_localized	3436	348	43	3408	347	40	28	1	3	29	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/HMD	HMD	허드 맥도널드 제도	und	알 수 없는 언어	undetermined_language	3438	350	43	3438	350	43	0	0	0	0	0		COSL배포	COSL배포.py	개발규약	524
+country/HMD/und	HMD	허드 맥도널드 제도	und	알 수 없는 언어	undetermined_language	3438	350	43	3438	350	43	0	0	0	0	0		COSL배포	COSL배포.py	개발규약	525
+country/HND/cab	HND	온두라스	cab	Garifuna	partially_localized	3438	350	43	3430	350	41	8	0	2	9	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/HRV	HRV	크로아티아	hr	크로아티아어	partially_localized	1767	182	19	1707	177	14	60	5	5	65	0	자바=Java	COSL배포	COSL배포.py	개발규약	524
+country/HRV/hr	HRV	크로아티아	hr	크로아티아어	partially_localized	1767	182	19	1707	177	14	60	5	5	65	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/HRV/it	HRV	크로아티아	it	이탈리아어	fully_localized	1173	0	0	0	0	0	1173	0	0	1179	8					525
+country/HRV/vec	HRV	크로아티아	vec	베네치아어	partially_localized	3432	350	42	3280	338	32	152	12	10	156	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/HTI	HTI	아이티	ht	아이티어	partially_localized	3433	349	42	3381	347	38	52	2	4	55	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/HTI/ht	HTI	아이티	ht	아이티어	partially_localized	3433	349	42	3381	347	38	52	2	4	55	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/HUN	HUN	헝가리	hu	헝가리어	partially_localized	1414	126	17	1360	122	13	54	4	4	57	0	자바=Java	COSL배포	COSL배포.py	개발규약	524
+country/HUN/hr	HUN	헝가리	hr	크로아티아어	partially_localized	1767	182	19	1707	177	14	60	5	5	65	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/HUN/hu	HUN	헝가리	hu	헝가리어	partially_localized	1414	126	17	1360	122	13	54	4	4	57	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/HUN/ro	HUN	헝가리	ro	루마니아어	partially_localized	1698	182	19	1631	177	14	67	5	5	71	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/HUN/sk	HUN	헝가리	sk	슬로바키아어	partially_localized	1630	157	20	1574	154	15	56	3	5	59	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/HUN/sl	HUN	헝가리	sl	슬로베니아어	partially_localized	1689	152	21	1631	150	15	58	2	6	62	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/IDN	IDN	인도네시아	id	인도네시아어	partially_localized	1718	187	16	1656	183	11	62	4	5	67	0	자바=Java	COSL배포	COSL배포.py	개발규약	524
+country/IDN/ace	IDN	인도네시아	ace	아체어	partially_localized	3431	349	42	3417	349	40	14	0	2	15	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IDN/aoz	IDN	인도네시아	aoz	Uab Meto	partially_localized	3438	350	43	3431	350	41	7	0	2	8	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IDN/ban	IDN	인도네시아	ban	발리어	partially_localized	3430	349	42	3402	349	40	28	0	2	29	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IDN/ban_Bali	IDN	인도네시아	ban_Bali	발리어 (발리 문자)	partially_localized	3437	350	43	3434	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IDN/bbc	IDN	인도네시아	bbc	Batak Toba	partially_localized	3438	350	43	3429	350	40	9	0	3	10	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IDN/bew	IDN	인도네시아	bew	Betawi	partially_localized	3430	349	42	3412	348	39	18	1	3	19	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IDN/bjn	IDN	인도네시아	bjn	Banjar	partially_localized	3431	349	42	3419	349	40	12	0	2	13	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IDN/bug	IDN	인도네시아	bug	부기어	partially_localized	3433	349	42	3423	349	40	10	0	2	11	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IDN/gay	IDN	인도네시아	gay	가요어	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IDN/gor	IDN	인도네시아	gor	고론탈로어	partially_localized	3433	349	42	3421	349	40	12	0	2	13	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IDN/id	IDN	인도네시아	id	인도네시아어	partially_localized	1718	187	16	1656	183	11	62	4	5	67	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/IDN/jv	IDN	인도네시아	jv	자바어	partially_localized	3429	349	42	3374	347	39	55	2	3	57	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IDN/kaw	IDN	인도네시아	kaw	카위어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IDN/kge	IDN	인도네시아	kge	Komering	partially_localized	3430	349	42	3421	349	40	9	0	2	10	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IDN/kvr	IDN	인도네시아	kvr	Kerinci	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IDN/lbw	IDN	인도네시아	lbw	Tolaki	partially_localized	3438	350	43	3430	350	41	8	0	2	9	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IDN/ljp	IDN	인도네시아	ljp	Lampung Api	partially_localized	3432	349	42	3430	349	40	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IDN/mad	IDN	인도네시아	mad	마두라어	partially_localized	3433	349	42	3419	349	39	14	0	3	15	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IDN/mak	IDN	인도네시아	mak	마카사어	partially_localized	3437	350	43	3419	350	40	18	0	3	19	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IDN/mdr	IDN	인도네시아	mdr	만다르어	partially_localized	3438	350	43	3432	350	41	6	0	2	7	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IDN/min	IDN	인도네시아	min	미낭카바우어	partially_localized	3430	349	42	3412	349	40	18	0	2	19	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IDN/ms	IDN	인도네시아	ms	말레이어	partially_localized	1774	175	17	1728	169	13	46	6	4	49	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/IDN/ms_Arab	IDN	인도네시아	ms_Arab	말레이어 (아랍 문자)	partially_localized	3430	348	42	3415	347	40	15	1	2	16	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IDN/mwv	IDN	인도네시아	mwv	Mentawai	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IDN/nij	IDN	인도네시아	nij	Ngaju	partially_localized	3438	350	43	3433	350	41	5	0	2	6	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IDN/rej	IDN	인도네시아	rej	Rejang	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IDN/rob	IDN	인도네시아	rob	Tae'	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IDN/sas	IDN	인도네시아	sas	사사크어	partially_localized	3438	350	43	3432	350	41	6	0	2	7	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IDN/sly	IDN	인도네시아	sly	Selayar	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IDN/su	IDN	인도네시아	su	순다어	partially_localized	3430	349	42	3389	349	39	41	0	3	43	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IDN/sxn	IDN	인도네시아	sxn	Sangir	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IMN/gv	IMN	맨섬	gv	맹크스어	partially_localized	3431	347	42	3394	344	40	37	3	2	38	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND	IND	인도	hi	힌디어	partially_localized	1841	175	20	1777	171	14	64	4	6	68	0	자바=जावा, 파이썬=पाइथन	COSL배포	COSL배포.py	개발규약	524
+country/IND/as	IND	인도	as	아삼어	partially_localized	2265	243	28	2204	240	22	61	3	6	63	0	자바=জাভা, 파이썬=পাইথন	COSL배포	COSL배포.py	개발규약	525
+country/IND/awa	IND	인도	awa	아와히어	partially_localized	3430	349	42	3423	349	40	7	0	2	8	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/bfq	IND	인도	bfq	Badaga	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/bft	IND	인도	bft	Balti	partially_localized	3438	350	43	3424	350	41	14	0	2	16	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/bfy	IND	인도	bfy	Bagheli	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/bgc	IND	인도	bgc	하리안비어	partially_localized	3434	349	42	3430	349	40	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/bhb	IND	인도	bhb	Bhili	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/bhi	IND	인도	bhi	Bhilali	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/bho	IND	인도	bho	호즈푸리어	partially_localized	3432	349	42	3424	348	40	8	1	2	9	0	자바=Java, 파이썬=पाइथन	COSL배포	COSL배포.py	개발규약	525
+country/IND/bjj	IND	인도	bjj	Kanauji	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/bn	IND	인도	bn	벵골어	partially_localized	2095	217	25	2029	214	18	66	3	7	68	0	자바=জাভা, 파이썬=পাইথন	COSL배포	COSL배포.py	개발규약	525
+country/IND/bo	IND	인도	bo	티베트어	partially_localized	3431	349	42	3411	348	40	20	1	2	21	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/bpy	IND	인도	bpy	Bishnupriya	partially_localized	3432	349	42	3426	349	40	6	0	2	7	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/bra	IND	인도	bra	브라지어	partially_localized	3438	350	43	3433	350	41	5	0	2	6	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/brx	IND	인도	brx	보도어	partially_localized	3437	350	43	3358	346	37	79	4	6	81	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/btv	IND	인도	btv	Bateri	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/ccp	IND	인도	ccp	차크마어	partially_localized	3434	349	42	3421	348	40	13	1	2	14	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/dcc	IND	인도	dcc	Deccan	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/doi	IND	인도	doi	도그리어	partially_localized	3438	350	43	3433	350	41	5	0	2	6	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/dv	IND	인도	dv	디베히어	partially_localized	3434	349	42	3413	349	40	21	0	2	22	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/dz	IND	인도	dz	종카어	partially_localized	3414	344	41	3403	344	39	11	0	2	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/gbm	IND	인도	gbm	Garhwali	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/gon	IND	인도	gon	곤디어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/grt	IND	인도	grt	Garo	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/gu	IND	인도	gu	구자라트어	partially_localized	2191	239	27	2135	236	21	56	3	6	57	0	자바=જાવા, 파이썬=પાયથોન	COSL배포	COSL배포.py	개발규약	525
+country/IND/hi	IND	인도	hi	힌디어	partially_localized	1841	175	20	1777	171	14	64	4	6	68	0	자바=जावा, 파이썬=पाइथन	COSL배포	COSL배포.py	개발규약	525
+country/IND/hi_Latn	IND	인도	hi_Latn	힌디어 (로마자)	partially_localized	3438	350	43	3433	350	41	5	0	2	6	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/hne	IND	인도	hne	Chhattisgarhi	partially_localized	3434	350	43	3431	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/hoc	IND	인도	hoc	Ho	published_language_names_only	3437	350	43	3436	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/hoj	IND	인도	hoj	Hadothi	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/kfr	IND	인도	kfr	Kachhi	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/kfy	IND	인도	kfy	Kumaoni	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/kha	IND	인도	kha	카시어	partially_localized	3438	350	43	3424	350	41	14	0	2	15	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/khn	IND	인도	khn	Khandesi	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/kht	IND	인도	kht	Khamti	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/kn	IND	인도	kn	칸나다어	partially_localized	2125	233	26	2075	233	22	50	0	4	53	0	자바=ಜಾವಾ, 파이썬=ಪೈಥಾನ್_ಪ್ರೋಗ್ರಾಮಿಂಗ್_ಭಾಷೆ	COSL배포	COSL배포.py	개발규약	525
+country/IND/knn	IND	인도	knn	Konkani (individual language)	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/kok	IND	인도	kok	코카니어	partially_localized	2108	237	26	2076	236	23	32	1	3	32	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/IND/kru	IND	인도	kru	쿠르크어	partially_localized	3438	350	43	3432	350	41	6	0	2	7	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/ks	IND	인도	ks	카슈미르어	partially_localized	3428	349	42	3354	345	36	74	4	6	76	0	자바=جاوا, 파이썬=پایتھَن	COSL배포	COSL배포.py	개발규약	525
+country/IND/kxv	IND	인도	kxv	쿠비어	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/lah	IND	인도	lah	라한다어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/lep	IND	인도	lep	Lepcha	partially_localized	3438	350	43	3428	350	40	10	0	3	11	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/lif	IND	인도	lif	Limbu	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/lmn	IND	인도	lmn	Lambadi	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/mag	IND	인도	mag	마가히어	partially_localized	3430	349	42	3424	349	40	6	0	2	7	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/mai	IND	인도	mai	마이틸리어	partially_localized	3409	342	41	3323	336	34	86	6	7	89	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/ml	IND	인도	ml	말라얄람어	partially_localized	2056	226	27	1999	225	22	57	1	5	60	0	자바=ജാവ, 파이썬=പൈത്തൺ	COSL배포	COSL배포.py	개발규약	525
+country/IND/mni	IND	인도	mni	마니푸리어	partially_localized	3431	349	42	3348	345	36	83	4	6	85	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/mtr	IND	인도	mtr	Mewari	partially_localized	3438	350	43	3425	350	41	13	0	2	14	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/mwr	IND	인도	mwr	마르와리어	partially_localized	3438	350	43	3431	350	41	7	0	2	8	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/ne	IND	인도	ne	네팔어	partially_localized	2214	226	26	2163	223	21	51	3	5	53	0	자바=जावा, 파이썬=पाइथन_प्रोग्रामिङ्ग_भाषा	COSL배포	COSL배포.py	개발규약	525
+country/IND/njo	IND	인도	njo	Ao Naga	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/noe	IND	인도	noe	Nimadi	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/or	IND	인도	or	오리야어	partially_localized	2176	232	28	2117	230	22	59	2	6	62	0	자바=ଜାଭା, 파이썬=ପାଇଥନ୍	COSL배포	COSL배포.py	개발규약	525
+country/IND/pa	IND	인도	pa	펀자브어	partially_localized	2237	241	27	2199	240	22	38	1	5	40	0	자바=ਜਾਵਾ_ਪ੍ਰੋਗਰਾਮਿੰਗ_ਭਾਸ਼ਾ, 파이썬=ਪਾਈਥਨ	COSL배포	COSL배포.py	개발규약	525
+country/IND/pi_Deva	IND	인도	pi_Deva	팔리어 (데바나가리 문자)	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/raj	IND	인도	raj	라자스탄어	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/ria	IND	인도	ria	Riang (India)	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/rkt	IND	인도	rkt	Rangpuri	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/sa	IND	인도	sa	산스크리트어	partially_localized	3432	349	42	3386	347	39	46	2	3	47	0	자바=जावा, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/sat	IND	인도	sat	산탈리어	partially_localized	3431	349	42	3405	349	38	26	0	4	28	0	자바=Java, 파이썬=ᱯᱟᱭᱛᱷᱚᱱ	COSL배포	COSL배포.py	개발규약	525
+country/IND/saz	IND	인도	saz	Saurashtra	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/sck	IND	인도	sck	Sadri	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/sd	IND	인도	sd	신디어	partially_localized	2390	257	28	2340	255	24	50	2	4	52	0	자바=جاوا, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/sd_Deva	IND	인도	sd_Deva	신디어 (데바나가리 문자)	partially_localized	3438	350	43	3424	349	41	14	1	2	15	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/srx	IND	인도	srx	Sirmauri	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/swv	IND	인도	swv	Shekhawati	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/ta	IND	인도	ta	타밀어	partially_localized	2056	226	26	1994	224	19	62	2	7	65	0	자바=ஜாவா, 파이썬=பைத்தான்	COSL배포	COSL배포.py	개발규약	525
+country/IND/tcy	IND	인도	tcy	Tulu	partially_localized	3430	349	42	3419	348	40	11	1	2	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/te	IND	인도	te	텔루구어	partially_localized	2130	234	27	2068	232	21	62	2	6	65	0	자바=జావా, 파이썬=పైథాన్	COSL배포	COSL배포.py	개발규약	525
+country/IND/unr	IND	인도	unr	Mundari	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/unx	IND	인도	unx	Munda	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/ur	IND	인도	ur	우르두어	partially_localized	2160	217	26	2112	215	22	48	2	4	51	0	자바=جاوا, 파이썬=پائیتھن	COSL배포	COSL배포.py	개발규약	525
+country/IND/wbq	IND	인도	wbq	Waddar	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/wbr	IND	인도	wbr	Wagdi	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/wtm	IND	인도	wtm	Mewati	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IND/xnr	IND	인도	xnr	캉리어	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IRL/ga	IRL	아일랜드	ga	아일랜드어	partially_localized	2023	221	23	1960	216	18	63	5	5	64	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/IRN	IRN	이란	fa	페르시아어	partially_localized	2071	213	23	2007	207	17	64	6	6	70	0	자바=جاوا, 파이썬=پایتون	COSL배포	COSL배포.py	개발규약	524
+country/IRN/ar	IRN	이란	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/IRN/az_Arab	IRN	이란	az_Arab	아제르바이잔어 (아랍 문자)	partially_localized	3438	350	43	3432	349	41	6	1	2	7	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IRN/bal	IRN	이란	bal	발루치어	partially_localized	3438	350	43	3428	350	39	10	0	4	11	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IRN/bgn	IRN	이란	bgn	서부 발로치어	partially_localized	3432	349	42	3425	349	40	7	0	2	8	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IRN/bqi	IRN	이란	bqi	Bakhtiari	partially_localized	3431	349	42	3422	349	40	9	0	2	10	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IRN/ckb	IRN	이란	ckb	소라니 쿠르드어	partially_localized	2373	256	28	2321	255	23	52	1	5	54	0	자바=جاڤا, 파이썬=پایتۆن	COSL배포	COSL배포.py	개발규약	525
+country/IRN/fa	IRN	이란	fa	페르시아어	partially_localized	2071	213	23	2007	207	17	64	6	6	70	0	자바=جاوا, 파이썬=پایتون	COSL배포	COSL배포.py	개발규약	525
+country/IRN/gbz	IRN	이란	gbz	조로아스터 다리어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IRN/glk	IRN	이란	glk	길라키어	partially_localized	3434	349	42	3427	349	40	7	0	2	8	0	자바=Java, 파이썬=پايتؤن	COSL배포	COSL배포.py	개발규약	525
+country/IRN/hy	IRN	이란	hy	아르메니아어	partially_localized	2236	242	28	2163	240	22	73	2	6	74	0	자바=Ջավա, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IRN/ka	IRN	이란	ka	조지아어	partially_localized	2198	242	28	2118	236	21	80	6	7	84	0	자바=ჯავა, 파이썬=პითონი	COSL배포	COSL배포.py	개발규약	525
+country/IRN/kaa	IRN	이란	kaa	카라칼파크어	partially_localized	3430	349	42	3418	349	40	12	0	2	14	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IRN/kk_Arab	IRN	이란	kk_Arab	카자흐어 (아랍 문자)	partially_localized	3431	348	42	3412	347	40	19	1	2	20	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IRN/ku_Arab	IRN	이란	ku_Arab	쿠르만지 (아랍 문자)	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IRN/lki	IRN	이란	lki	Laki	partially_localized	3431	349	42	3421	349	40	10	0	2	11	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IRN/lrc	IRN	이란	lrc	북부 루리어	partially_localized	3431	349	42	3421	349	40	10	0	2	11	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IRN/luz	IRN	이란	luz	Southern Luri	partially_localized	3433	349	42	3428	349	40	5	0	2	6	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IRN/mzn	IRN	이란	mzn	마잔데라니어	partially_localized	3432	349	42	3417	349	40	15	0	2	16	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IRN/prd	IRN	이란	prd	Parsi-Dari	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IRN/ps	IRN	이란	ps	파슈토어	partially_localized	2902	299	33	2855	297	29	47	2	4	49	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IRN/rmt	IRN	이란	rmt	Domari	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IRN/sdh	IRN	이란	sdh	남부 쿠르드어	partially_localized	3430	349	42	3421	349	40	9	0	2	10	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IRN/tk	IRN	이란	tk	투르크멘어	partially_localized	2363	254	28	2330	253	25	33	1	3	36	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IRQ	IRQ	이라크	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					524
+country/IRQ/ar	IRQ	이라크	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/IRQ/az_Arab	IRQ	이라크	az_Arab	아제르바이잔어 (아랍 문자)	partially_localized	3438	350	43	3432	349	41	6	1	2	7	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IRQ/ckb	IRQ	이라크	ckb	소라니 쿠르드어	partially_localized	2373	256	28	2321	255	23	52	1	5	54	0	자바=جاڤا, 파이썬=پایتۆن	COSL배포	COSL배포.py	개발규약	525
+country/IRQ/fa	IRQ	이라크	fa	페르시아어	partially_localized	2071	213	23	2007	207	17	64	6	6	70	0	자바=جاوا, 파이썬=پایتون	COSL배포	COSL배포.py	개발규약	525
+country/IRQ/ku_Arab	IRQ	이라크	ku_Arab	쿠르만지 (아랍 문자)	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IRQ/lrc	IRQ	이라크	lrc	북부 루리어	partially_localized	3431	349	42	3421	349	40	10	0	2	11	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/IRQ/syr	IRQ	이라크	syr	시리아어	partially_localized	3438	350	43	3428	350	41	10	0	2	11	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ISL	ISL	아이슬란드	is	아이슬란드어	partially_localized	1857	203	22	1791	198	18	66	5	4	67	0	자바=Java	COSL배포	COSL배포.py	개발규약	524
+country/ISL/da	ISL	아이슬란드	da	덴마크어	partially_localized	1412	127	18	1358	124	14	54	3	4	59	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/ISL/is	ISL	아이슬란드	is	아이슬란드어	partially_localized	1857	203	22	1791	198	18	66	5	4	67	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/ISR	ISR	이스라엘	he	히브리어	partially_localized	1692	153	19	1635	150	14	57	3	5	62	0	자바=Java, 파이썬=פייתון	COSL배포	COSL배포.py	개발규약	524
+country/ISR/am	ISR	이스라엘	am	암하라어	partially_localized	2147	234	26	2091	233	20	56	1	6	58	0	자바=ጃቫ, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ISR/apc	ISR	이스라엘	apc	North Levantine Arabic	partially_localized	3433	349	42	3424	349	39	9	0	3	10	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ISR/ar	ISR	이스라엘	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/ISR/he	ISR	이스라엘	he	히브리어	partially_localized	1692	153	19	1635	150	14	57	3	5	62	0	자바=Java, 파이썬=פייתון	COSL배포	COSL배포.py	개발규약	525
+country/ISR/hu	ISR	이스라엘	hu	헝가리어	partially_localized	1414	126	17	1360	122	13	54	4	4	57	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/ISR/lad	ISR	이스라엘	lad	라디노어	partially_localized	3431	349	42	3419	349	40	12	0	2	13	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ISR/ml	ISR	이스라엘	ml	말라얄람어	partially_localized	2056	226	27	1999	225	22	57	1	5	60	0	자바=ജാവ, 파이썬=പൈത്തൺ	COSL배포	COSL배포.py	개발규약	525
+country/ISR/pl	ISR	이스라엘	pl	폴란드어	partially_localized	1344	109	12	1297	107	9	47	2	3	50	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/ISR/ro	ISR	이스라엘	ro	루마니아어	partially_localized	1698	182	19	1631	177	14	67	5	5	71	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/ISR/ru	ISR	이스라엘	ru	러시아어	fully_localized	1198	0	0	0	0	0	1198	0	0	1202	27					525
+country/ISR/ti	ISR	이스라엘	ti	티그리냐어	partially_localized	2402	254	27	2379	254	25	23	0	2	25	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ISR/yi	ISR	이스라엘	yi	이디시어	partially_localized	3425	348	42	3360	343	37	65	5	5	68	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ITA	ITA	이탈리아	it	이탈리아어	fully_localized	1173	0	0	0	0	0	1173	0	0	1179	8					524
+country/ITA/ca	ITA	이탈리아	ca	카탈로니아어	partially_localized	1895	207	23	1823	200	17	72	7	6	78	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/ITA/egl	ITA	이탈리아	egl	Emilian	partially_localized	3434	350	42	3413	350	39	21	0	3	22	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ITA/el	ITA	이탈리아	el	그리스어	partially_localized	1677	149	20	1617	146	15	60	3	5	65	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ITA/fur	ITA	이탈리아	fur	프리울리어	partially_localized	3414	342	42	3322	337	34	92	5	8	95	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ITA/hr	ITA	이탈리아	hr	크로아티아어	partially_localized	1767	182	19	1707	177	14	60	5	5	65	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/ITA/it	ITA	이탈리아	it	이탈리아어	fully_localized	1173	0	0	0	0	0	1173	0	0	1179	8					525
+country/ITA/lij	ITA	이탈리아	lij	리구리아어	partially_localized	3431	350	42	3395	349	40	36	1	2	38	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ITA/lld	ITA	이탈리아	lld	Ladin	partially_localized	3432	349	42	3398	348	40	34	1	2	36	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ITA/lmo	ITA	이탈리아	lmo	롬바르드어	partially_localized	3431	350	42	3403	349	40	28	1	2	30	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ITA/mhn	ITA	이탈리아	mhn	Mócheno	partially_localized	3438	350	43	3432	350	41	6	0	2	7	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ITA/nap	ITA	이탈리아	nap	나폴리어	partially_localized	3431	350	42	3406	350	39	25	0	3	26	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ITA/pms	ITA	이탈리아	pms	Piedmontese	partially_localized	3428	349	42	3398	347	39	30	2	3	31	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ITA/rgn	ITA	이탈리아	rgn	Romagnol	partially_localized	3436	350	42	3425	350	40	11	0	2	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ITA/sc	ITA	이탈리아	sc	사르디니아어	partially_localized	3429	349	42	3386	348	40	43	1	2	45	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ITA/scn	ITA	이탈리아	scn	시칠리아어	partially_localized	3431	350	42	3381	349	40	50	1	2	53	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ITA/sdc	ITA	이탈리아	sdc	Sassarese Sardinian	partially_localized	3431	349	42	3422	349	40	9	0	2	10	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ITA/sl	ITA	이탈리아	sl	슬로베니아어	partially_localized	1689	152	21	1631	150	15	58	2	6	62	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/ITA/vec	ITA	이탈리아	vec	베네치아어	partially_localized	3432	350	42	3280	338	32	152	12	10	156	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/JAM/jam	JAM	자메이카	jam	Jamaican Creole English	partially_localized	3435	350	42	3413	350	39	22	0	3	23	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/JOR	JOR	요르단	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					524
+country/JOR/apc	JOR	요르단	apc	North Levantine Arabic	partially_localized	3433	349	42	3424	349	39	9	0	3	10	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/JOR/ar	JOR	요르단	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/JPN/ryu	JPN	일본	ryu	Central Okinawan	partially_localized	3434	349	42	3430	349	40	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/KAZ	KAZ	카자흐스탄	ru	러시아어	fully_localized	1198	0	0	0	0	0	1198	0	0	1202	27					524
+country/KAZ/kaa	KAZ	카자흐스탄	kaa	카라칼파크어	partially_localized	3430	349	42	3418	349	40	12	0	2	14	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/KAZ/kk	KAZ	카자흐스탄	kk	카자흐어	partially_localized	1969	224	27	1905	221	20	64	3	7	68	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/KAZ/ru	KAZ	카자흐스탄	ru	러시아어	fully_localized	1198	0	0	0	0	0	1198	0	0	1202	27					525
+country/KAZ/ug_Cyrl	KAZ	카자흐스탄	ug_Cyrl	위구르어 (키릴 문자)	partially_localized	3438	350	43	3429	350	41	9	0	2	10	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/KEN	KEN	케냐	sw	스와힐리어	partially_localized	2204	242	25	2165	240	22	39	2	3	41	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/KEN/ar	KEN	케냐	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/KEN/dav	KEN	케냐	dav	타이타어	partially_localized	3438	350	43	3417	350	41	21	0	2	23	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/KEN/ebu	KEN	케냐	ebu	엠부어	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/KEN/gu	KEN	케냐	gu	구자라트어	partially_localized	2191	239	27	2135	236	21	56	3	6	57	0	자바=જાવા, 파이썬=પાયથોન	COSL배포	COSL배포.py	개발규약	525
+country/KEN/guz	KEN	케냐	guz	구시어	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/KEN/kam	KEN	케냐	kam	캄바어	partially_localized	3438	350	43	3433	350	41	5	0	2	6	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/KEN/ki	KEN	케냐	ki	키쿠유어	partially_localized	3437	349	43	3421	349	41	16	0	2	17	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/KEN/kln	KEN	케냐	kln	칼렌진어	partially_localized	3438	350	43	3422	349	40	16	1	3	18	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/KEN/luo	KEN	케냐	luo	루오어	partially_localized	3438	350	43	3421	350	41	17	0	2	19	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/KEN/luy	KEN	케냐	luy	루야어	partially_localized	3438	350	43	3432	350	41	6	0	2	7	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/KEN/mas	KEN	케냐	mas	마사이어	partially_localized	3438	350	43	3429	350	41	9	0	2	10	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/KEN/mer	KEN	케냐	mer	메루어	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/KEN/om	KEN	케냐	om	오로모어	partially_localized	3434	349	42	3323	345	35	111	4	7	115	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/KEN/pa	KEN	케냐	pa	펀자브어	partially_localized	2237	241	27	2199	240	22	38	1	5	40	0	자바=ਜਾਵਾ_ਪ੍ਰੋਗਰਾਮਿੰਗ_ਭਾਸ਼ਾ, 파이썬=ਪਾਈਥਨ	COSL배포	COSL배포.py	개발규약	525
+country/KEN/pko	KEN	케냐	pko	Pökoot	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/KEN/saq	KEN	케냐	saq	삼부루어	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/KEN/so	KEN	케냐	so	소말리아어	partially_localized	3432	349	42	3395	347	40	37	2	2	39	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/KEN/sw	KEN	케냐	sw	스와힐리어	partially_localized	2204	242	25	2165	240	22	39	2	3	41	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/KEN/teo	KEN	케냐	teo	테조어	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/KGZ	KGZ	키르기스스탄	ky_Cyrl	키르기스어 (키릴 문자)	partially_localized	2363	253	28	2323	252	24	40	1	4	41	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/KGZ/kaa	KGZ	키르기스스탄	kaa	카라칼파크어	partially_localized	3430	349	42	3418	349	40	12	0	2	14	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/KGZ/ky	KGZ	키르기스스탄	ky	키르기스어	partially_localized	2363	253	28	2323	252	24	40	1	4	41	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/KGZ/ru	KGZ	키르기스스탄	ru	러시아어	fully_localized	1198	0	0	0	0	0	1198	0	0	1202	27					525
+country/KHM	KHM	캄보디아	km	크메르어	partially_localized	2139	239	27	2083	236	22	56	3	5	58	0	자바=Java, 파이썬=ផាយថុន	COSL배포	COSL배포.py	개발규약	524
+country/KHM/cja	KHM	캄보디아	cja	Western Cham	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/KHM/kdt	KHM	캄보디아	kdt	Kuy	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/KHM/km	KHM	캄보디아	km	크메르어	partially_localized	2139	239	27	2083	236	22	56	3	5	58	0	자바=Java, 파이썬=ផាយថុន	COSL배포	COSL배포.py	개발규약	525
+country/KIR/gil	KIR	키리바시	gil	키리바시어	partially_localized	3438	350	43	3430	350	41	8	0	2	9	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/KWT	KWT	쿠웨이트	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					524
+country/KWT/ar	KWT	쿠웨이트	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/LAO	LAO	라오스	lo	라오어	partially_localized	2154	242	27	2100	240	22	54	2	5	57	0	자바=ພາສາຈາວາ, 파이썬=ໄພທອນ	COSL배포	COSL배포.py	개발규약	524
+country/LAO/hnj	LAO	라오스	hnj	Hmong Njua	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LAO/kdt	LAO	라오스	kdt	Kuy	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LAO/kjg	LAO	라오스	kjg	Khmu	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LAO/lo	LAO	라오스	lo	라오어	partially_localized	2154	242	27	2100	240	22	54	2	5	57	0	자바=ພາສາຈາວາ, 파이썬=ໄພທອນ	COSL배포	COSL배포.py	개발규약	525
+country/LAO/mww	LAO	라오스	mww	Hmong Daw	partially_localized	3438	350	43	3426	350	40	12	0	3	13	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LBN	LBN	레바논	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					524
+country/LBN/apc	LBN	레바논	apc	North Levantine Arabic	partially_localized	3433	349	42	3424	349	39	9	0	3	10	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LBN/ar	LBN	레바논	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/LBN/hy	LBN	레바논	hy	아르메니아어	partially_localized	2236	242	28	2163	240	22	73	2	6	74	0	자바=Ջավա, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LBN/ku_Arab	LBN	레바논	ku_Arab	쿠르만지 (아랍 문자)	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LBR/bsq	LBR	라이베리아	bsq	Bassa	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LBR/bza	LBR	라이베리아	bza	Bandi	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LBR/dnj	LBR	라이베리아	dnj	Dan	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LBR/ff	LBR	라이베리아	ff	풀라어	partially_localized	2730	290	33	2708	288	30	22	2	3	24	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LBR/ff_Adlm	LBR	라이베리아	ff_Adlm	풀라어 (아들람 문자)	partially_localized	3438	350	43	3427	347	40	11	3	3	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LBR/grb	LBR	라이베리아	grb	게르보어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LBR/kpe	LBR	라이베리아	kpe	크펠레어	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LBR/kro	LBR	라이베리아	kro	kro	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LBR/kss	LBR	라이베리아	kss	Southern Kisi	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LBR/lir	LBR	라이베리아	lir	Liberian English	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LBR/men	LBR	라이베리아	men	멘데어	partially_localized	3438	350	43	3433	350	41	5	0	2	6	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LBR/mev	LBR	라이베리아	mev	Mano	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LBR/vai	LBR	라이베리아	vai	바이어	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LBR/vai_Latn	LBR	라이베리아	vai_Latn	바이어 (로마자)	partially_localized	3438	350	43	3431	350	41	7	0	2	8	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LBY	LBY	리비아	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					524
+country/LBY/ar	LBY	리비아	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/LIE/gsw	LIE	리히텐슈타인	gsw	독일어(스위스)	partially_localized	3431	349	42	3399	347	39	32	2	3	34	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LIE/wae	LIE	리히텐슈타인	wae	월저어	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LKA	LKA	스리랑카	si	싱할라어	partially_localized	2346	251	28	2295	249	23	51	2	5	52	0	자바=ජාවා, 파이썬=පයිතන්	COSL배포	COSL배포.py	개발규약	524
+country/LKA/pi_Sinh	LKA	스리랑카	pi_Sinh	팔리어 (신할라 문자)	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LKA/si	LKA	스리랑카	si	싱할라어	partially_localized	2346	251	28	2295	249	23	51	2	5	52	0	자바=ජාවා, 파이썬=පයිතන්	COSL배포	COSL배포.py	개발규약	525
+country/LKA/ta	LKA	스리랑카	ta	타밀어	partially_localized	2056	226	26	1994	224	19	62	2	7	65	0	자바=ஜாவா, 파이썬=பைத்தான்	COSL배포	COSL배포.py	개발규약	525
+country/LSO	LSO	레소토	st	남부 소토어	partially_localized	3436	349	42	3350	346	36	86	3	6	92	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/LSO/ss	LSO	레소토	ss	시스와티어	partially_localized	3436	350	42	3348	347	35	88	3	7	92	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LSO/st	LSO	레소토	st	남부 소토어	partially_localized	3436	349	42	3350	346	36	86	3	6	92	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LSO/xh	LSO	레소토	xh	코사어	partially_localized	2338	250	27	2284	248	22	54	2	5	56	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LSO/zu	LSO	레소토	zu	줄루어	partially_localized	2336	250	27	2284	249	23	52	1	4	54	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LTU	LTU	리투아니아	lt	리투아니아어	partially_localized	1716	183	20	1659	182	15	57	1	5	61	0	자바=Java	COSL배포	COSL배포.py	개발규약	524
+country/LTU/lt	LTU	리투아니아	lt	리투아니아어	partially_localized	1716	183	20	1659	182	15	57	1	5	61	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/LTU/ru	LTU	리투아니아	ru	러시아어	fully_localized	1198	0	0	0	0	0	1198	0	0	1202	27					525
+country/LTU/sgs	LTU	리투아니아	sgs	Samogitian	partially_localized	3432	349	42	3413	349	40	19	0	2	20	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LUX/lb	LUX	룩셈부르크	lb	룩셈부르크어	partially_localized	2104	240	26	2060	238	23	44	2	3	45	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/LUX/pt	LUX	룩셈부르크	pt	포르투갈어	fully_localized	1145	0	0	0	0	0	1145	0	0	1150	8					525
+country/LVA	LVA	라트비아	lv	라트비아어	partially_localized	1696	180	20	1635	177	15	61	3	5	66	0	자바=Java	COSL배포	COSL배포.py	개발규약	524
+country/LVA/ltg	LVA	라트비아	ltg	Latgalian	partially_localized	3433	349	42	3403	349	40	30	0	2	32	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/LVA/lv	LVA	라트비아	lv	라트비아어	partially_localized	1696	180	20	1635	177	15	61	3	5	66	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/LVA/ru	LVA	라트비아	ru	러시아어	fully_localized	1198	0	0	0	0	0	1198	0	0	1202	27					525
+country/MAC/fil	MAC	마카오(중국 특별행정구)	fil	필리핀어	partially_localized	1993	227	25	1985	227	24	8	0	1	8	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/MAC/nan_Hant	MAC	마카오(중국 특별행정구)	nan_Hant	민난어 (번체)	partially_localized	3433	349	42	3428	349	40	5	0	2	6	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MAC/pt	MAC	마카오(중국 특별행정구)	pt	포르투갈어	fully_localized	1145	0	0	0	0	0	1145	0	0	1150	8					525
+country/MAC/yue	MAC	마카오(중국 특별행정구)	yue	광둥어	partially_localized	3436	348	43	3408	347	40	28	1	3	29	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MAR	MAR	모로코	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					524
+country/MAR/ar	MAR	모로코	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/MAR/ary	MAR	모로코	ary	모로코 아랍어	partially_localized	3430	349	42	3406	349	40	24	0	2	25	0	자바=جاڤا, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MAR/mey	MAR	모로코	mey	Hassaniyya	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MAR/rif	MAR	모로코	rif	Riffian	partially_localized	3434	349	42	3420	349	40	14	0	2	15	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MAR/rif_Tfng	MAR	모로코	rif_Tfng	Riffian (티피나그 문자)	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MAR/shi	MAR	모로코	shi	타셸히트어	partially_localized	3431	349	42	3422	349	40	9	0	2	10	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MAR/shi_Latn	MAR	모로코	shi_Latn	타셸히트어 (로마자)	partially_localized	3438	350	43	3419	350	40	19	0	3	20	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MAR/tzm	MAR	모로코	tzm	중앙 모로코 타마지트어	partially_localized	3433	349	42	3423	349	40	10	0	2	11	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MAR/zgh	MAR	모로코	zgh	표준 모로코 타마지트어	partially_localized	3432	349	42	3412	349	40	20	0	2	22	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MDA	MDA	몰도바	ro	루마니아어	partially_localized	1698	182	19	1631	177	14	67	5	5	71	0	자바=Java	COSL배포	COSL배포.py	개발규약	524
+country/MDA/bg	MDA	몰도바	bg	불가리아어	partially_localized	1914	208	23	1841	203	16	73	5	7	78	21	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MDA/gag	MDA	몰도바	gag	가가우스어	partially_localized	3434	349	42	3413	349	40	21	0	2	22	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MDA/ro	MDA	몰도바	ro	루마니아어	partially_localized	1698	182	19	1631	177	14	67	5	5	71	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/MDA/ru	MDA	몰도바	ru	러시아어	fully_localized	1198	0	0	0	0	0	1198	0	0	1202	27					525
+country/MDA/uk	MDA	몰도바	uk	우크라이나어	partially_localized	1857	185	18	1788	182	12	69	3	6	73	21	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MDG	MDG	마다가스카르	mg	말라가시어	partially_localized	3417	345	41	3371	344	38	46	1	3	47	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/MDG/mg	MDG	마다가스카르	mg	말라가시어	partially_localized	3417	345	41	3371	344	38	46	1	3	47	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MDV	MDV	몰디브	dv	디베히어	partially_localized	3434	349	42	3413	349	40	21	0	2	22	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/MDV/dv	MDV	몰디브	dv	디베히어	partially_localized	3434	349	42	3413	349	40	21	0	2	22	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MEX/maz	MEX	멕시코	maz	Central Mazahua	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MEX/nch	MEX	멕시코	nch	Central Huasteca Nahuatl	partially_localized	3438	350	43	3432	350	41	6	0	2	7	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MEX/nhe	MEX	멕시코	nhe	Eastern Huasteca Nahuatl	partially_localized	3438	350	43	3418	350	41	20	0	2	22	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MEX/nhw	MEX	멕시코	nhw	Western Huasteca Nahuatl	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MEX/sei	MEX	멕시코	sei	Seri	partially_localized	3432	349	42	3426	349	40	6	0	2	7	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MEX/vec	MEX	멕시코	vec	베네치아어	partially_localized	3432	350	42	3280	338	32	152	12	10	156	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MEX/yua	MEX	멕시코	yua	Yucateco	partially_localized	3433	349	42	3415	349	40	18	0	2	19	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MHL/mh	MHL	마셜 제도	mh	마셜어	partially_localized	3438	350	43	3420	349	40	18	1	3	19	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MKD	MKD	북마케도니아	mk	마케도니아어	partially_localized	1991	226	24	1935	220	19	56	6	5	58	0	자바=Java	COSL배포	COSL배포.py	개발규약	524
+country/MKD/mk	MKD	북마케도니아	mk	마케도니아어	partially_localized	1991	226	24	1935	220	19	56	6	5	58	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/MKD/sq	MKD	북마케도니아	sq	알바니아어	partially_localized	1978	228	25	1920	226	20	58	2	5	60	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/MKD/tr	MKD	북마케도니아	tr	튀르키예어	fully_localized	1363	113	12	0	0	0	1363	113	12	1427	5	자바=Java				525
+country/MLI/ar	MLI	말리	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/MLI/bm	MLI	말리	bm	밤바라어	partially_localized	3435	349	42	3414	349	39	21	0	3	23	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MLI/bm_Nkoo	MLI	말리	bm_Nkoo	밤바라어 (응코 문자)	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MLI/bmq	MLI	말리	bmq	Bomu	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MLI/bze	MLI	말리	bze	Jenaama Bozo	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MLI/dtm	MLI	말리	dtm	Tomo Kan Dogon	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MLI/ffm	MLI	말리	ffm	Maasina Fulfulde	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MLI/kao	MLI	말리	kao	Xaasongaxango	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MLI/khq	MLI	말리	khq	코이라 친니어	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MLI/mwk	MLI	말리	mwk	Kita Maninkakan	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MLI/ses	MLI	말리	ses	코이야보로 세니어	partially_localized	3432	349	42	3414	349	40	18	0	2	19	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MLI/snk	MLI	말리	snk	소닌케어	partially_localized	3438	350	43	3432	350	41	6	0	2	7	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MLI/tmh	MLI	말리	tmh	타마섹어	partially_localized	3438	350	43	3432	350	41	6	0	2	7	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MLT	MLT	몰타	mt	몰타어	partially_localized	2117	238	25	2087	236	23	30	2	2	30	0	자바=Java	COSL배포	COSL배포.py	개발규약	524
+country/MLT/it	MLT	몰타	it	이탈리아어	fully_localized	1173	0	0	0	0	0	1173	0	0	1179	8					525
+country/MLT/mt	MLT	몰타	mt	몰타어	partially_localized	2117	238	25	2087	236	23	30	2	2	30	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/MMR	MMR	미얀마	my	버마어	partially_localized	781	0	0	767	0	0	14	0	0	16	0		_난수정리			524
+country/MMR/hnj	MMR	미얀마	hnj	Hmong Njua	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MMR/kac	MMR	미얀마	kac	카친어	partially_localized	3437	350	43	3430	350	41	7	0	2	8	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MMR/kht	MMR	미얀마	kht	Khamti	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MMR/mnw	MMR	미얀마	mnw	Mon	partially_localized	3430	349	42	3402	348	40	28	1	2	30	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MMR/my	MMR	미얀마	my	버마어	partially_localized	781	0	0	767	0	0	14	0	0	16	0		_난수정리			525
+country/MMR/pi_Mymr	MMR	미얀마	pi_Mymr	팔리어 (미얀마 문자)	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MMR/rhg	MMR	미얀마	rhg	로힝야어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MMR/shn	MMR	미얀마	shn	샨어	partially_localized	3430	349	42	3390	348	40	40	1	2	42	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MMR/stu	MMR	미얀마	stu	Samtao	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MNE	MNE	몬테네그로	sr_Latn	세르비아어 (로마자)	partially_localized	1835	206	23	1794	203	20	41	3	3	43	0	자바=Java	COSL배포	COSL배포.py	개발규약	524
+country/MNE/sq	MNE	몬테네그로	sq	알바니아어	partially_localized	1978	228	25	1920	226	20	58	2	5	60	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/MNE/sr	MNE	몬테네그로	sr	세르비아어	partially_localized	3408	341	42	3258	328	31	150	13	11	158	0	자바=Јава, 파이썬=Пајтон	COSL배포	COSL배포.py	개발규약	525
+country/MNE/sr_Latn	MNE	몬테네그로	sr_Latn	세르비아어 (로마자)	partially_localized	1835	206	23	1794	203	20	41	3	3	43	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/MNG	MNG	몽골	mn_Cyrl	몽골어 (키릴 문자)	partially_localized	2363	254	28	2298	252	24	65	2	4	66	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/MNG/kk_Arab	MNG	몽골	kk_Arab	카자흐어 (아랍 문자)	partially_localized	3431	348	42	3412	347	40	19	1	2	20	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MNG/mn	MNG	몽골	mn	몽골어	partially_localized	2362	253	27	2297	251	23	65	2	4	66	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MNG/ru	MNG	몽골	ru	러시아어	fully_localized	1198	0	0	0	0	0	1198	0	0	1202	27					525
+country/MNG/ug_Cyrl	MNG	몽골	ug_Cyrl	위구르어 (키릴 문자)	partially_localized	3438	350	43	3429	350	41	9	0	2	10	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MNP/ch	MNP	북마리아나제도	ch	차모로어	partially_localized	3434	349	42	3418	349	40	16	0	2	17	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MOZ	MOZ	모잠비크	pt	포르투갈어	fully_localized	1145	0	0	0	0	0	1145	0	0	1150	8					524
+country/MOZ/mgh	MOZ	모잠비크	mgh	마크후와-메토어	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MOZ/ndc	MOZ	모잠비크	ndc	Ndau	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MOZ/ngl	MOZ	모잠비크	ngl	Lomwe	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MOZ/ny	MOZ	모잠비크	ny	냔자어	partially_localized	3437	350	42	3413	350	39	24	0	3	26	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MOZ/pt	MOZ	모잠비크	pt	포르투갈어	fully_localized	1145	0	0	0	0	0	1145	0	0	1150	8					525
+country/MOZ/rng	MOZ	모잠비크	rng	Ronga	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MOZ/seh	MOZ	모잠비크	seh	세나어	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MOZ/sw	MOZ	모잠비크	sw	스와힐리어	partially_localized	2204	242	25	2165	240	22	39	2	3	41	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MOZ/ts	MOZ	모잠비크	ts	총가어	partially_localized	3434	349	42	3346	347	36	88	2	6	91	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MOZ/vmw	MOZ	모잠비크	vmw	마쿠와어	partially_localized	3432	349	42	3416	349	40	16	0	2	18	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MOZ/yao	MOZ	모잠비크	yao	야오족어	partially_localized	3438	350	43	3431	350	41	7	0	2	8	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MOZ/zu	MOZ	모잠비크	zu	줄루어	partially_localized	2336	250	27	2284	249	23	52	1	4	54	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MRT	MRT	모리타니	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					524
+country/MRT/ar	MRT	모리타니	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/MRT/ff	MRT	모리타니	ff	풀라어	partially_localized	2730	290	33	2708	288	30	22	2	3	24	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MRT/ff_Adlm	MRT	모리타니	ff_Adlm	풀라어 (아들람 문자)	partially_localized	3438	350	43	3427	347	40	11	3	3	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MRT/mey	MRT	모리타니	mey	Hassaniyya	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MRT/wo	MRT	모리타니	wo	월로프어	partially_localized	2345	249	28	2321	249	26	24	0	2	26	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MUS/bho	MUS	모리셔스	bho	호즈푸리어	partially_localized	3432	349	42	3424	348	40	8	1	2	9	0	자바=Java, 파이썬=पाइथन	COSL배포	COSL배포.py	개발규약	525
+country/MUS/mfe	MUS	모리셔스	mfe	모리스얀어	partially_localized	3438	350	43	3418	350	40	20	0	3	21	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MUS/ta	MUS	모리셔스	ta	타밀어	partially_localized	2056	226	26	1994	224	19	62	2	7	65	0	자바=ஜாவா, 파이썬=பைத்தான்	COSL배포	COSL배포.py	개발규약	525
+country/MUS/ur	MUS	모리셔스	ur	우르두어	partially_localized	2160	217	26	2112	215	22	48	2	4	51	0	자바=جاوا, 파이썬=پائیتھن	COSL배포	COSL배포.py	개발규약	525
+country/MWI/ny	MWI	말라위	ny	냔자어	partially_localized	3437	350	42	3413	350	39	24	0	3	26	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MWI/tog	MWI	말라위	tog	니아사 통가어	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MWI/tum	MWI	말라위	tum	툼부카어	partially_localized	3434	350	42	3421	350	39	13	0	3	14	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MWI/zu	MWI	말라위	zu	줄루어	partially_localized	2336	250	27	2284	249	23	52	1	4	54	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MYS	MYS	말레이시아	ms_Latn	말레이어 (로마자)	partially_localized	1774	175	17	1728	169	13	46	6	4	49	0	자바=Java	COSL배포	COSL배포.py	개발규약	524
+country/MYS/bjn	MYS	말레이시아	bjn	Banjar	partially_localized	3431	349	42	3419	349	40	12	0	2	13	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MYS/bug	MYS	말레이시아	bug	부기어	partially_localized	3433	349	42	3423	349	40	10	0	2	11	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MYS/dtp	MYS	말레이시아	dtp	Central Dusun	partially_localized	3430	349	42	3411	349	40	19	0	2	20	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MYS/iba	MYS	말레이시아	iba	이반어	partially_localized	3432	349	42	3404	348	38	28	1	4	29	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MYS/jv	MYS	말레이시아	jv	자바어	partially_localized	3429	349	42	3374	347	39	55	2	3	57	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MYS/ml	MYS	말레이시아	ml	말라얄람어	partially_localized	2056	226	27	1999	225	22	57	1	5	60	0	자바=ജാവ, 파이썬=പൈത്തൺ	COSL배포	COSL배포.py	개발규약	525
+country/MYS/ms	MYS	말레이시아	ms	말레이어	partially_localized	1774	175	17	1728	169	13	46	6	4	49	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/MYS/ta	MYS	말레이시아	ta	타밀어	partially_localized	2056	226	26	1994	224	19	62	2	7	65	0	자바=ஜாவா, 파이썬=பைத்தான்	COSL배포	COSL배포.py	개발규약	525
+country/MYS/zmi	MYS	말레이시아	zmi	Negeri Sembilan Malay	partially_localized	3437	350	43	3434	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MYT/buc	MYT	마요트	buc	Bushi	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MYT/sw	MYT	마요트	sw	스와힐리어	partially_localized	2204	242	25	2165	240	22	39	2	3	41	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/MYT/swb	MYT	마요트	swb	코모로어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NAM/af	NAM	나미비아	af	아프리칸스어	partially_localized	2017	225	25	1953	222	21	64	3	4	65	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/NAM/hz	NAM	나미비아	hz	헤레로어	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NAM/kj	NAM	나미비아	kj	쿠안야마어	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NAM/naq	NAM	나미비아	naq	나마어	partially_localized	3438	350	43	3433	350	41	5	0	2	6	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NAM/ng	NAM	나미비아	ng	느동가어	partially_localized	3437	350	43	3434	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NAM/tn	NAM	나미비아	tn	츠와나어	partially_localized	2329	252	28	2286	252	24	43	0	4	45	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NER/ar	NER	니제르	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/NER/dje	NER	니제르	dje	자르마어	partially_localized	3438	350	43	3428	350	41	10	0	2	11	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NER/ff	NER	니제르	ff	풀라어	partially_localized	2730	290	33	2708	288	30	22	2	3	24	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NER/ff_Adlm	NER	니제르	ff_Adlm	풀라어 (아들람 문자)	partially_localized	3438	350	43	3427	347	40	11	3	3	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NER/fuq	NER	니제르	fuq	Central-Eastern Niger Fulfulde	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NER/ha	NER	니제르	ha	하우사어	partially_localized	2231	244	27	2210	244	25	21	0	2	24	0	자바=Java_programming_language, 파이썬=Python_programming_language	COSL배포	COSL배포.py	개발규약	525
+country/NER/tmh	NER	니제르	tmh	타마섹어	partially_localized	3438	350	43	3432	350	41	6	0	2	7	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NER/twq	NER	니제르	twq	타사와크어	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NGA/amo	NGA	나이지리아	amo	Amo	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NGA/ann	NGA	나이지리아	ann	오볼로어	partially_localized	3433	349	42	3420	349	40	13	0	2	14	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NGA/ar	NGA	나이지리아	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/NGA/bin	NGA	나이지리아	bin	비니어	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NGA/cch	NGA	나이지리아	cch	앗삼어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NGA/efi	NGA	나이지리아	efi	이픽어	partially_localized	3434	349	42	3423	349	40	11	0	2	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NGA/ff	NGA	나이지리아	ff	풀라어	partially_localized	2730	290	33	2708	288	30	22	2	3	24	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NGA/ff_Adlm	NGA	나이지리아	ff_Adlm	풀라어 (아들람 문자)	partially_localized	3438	350	43	3427	347	40	11	3	3	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NGA/fuv	NGA	나이지리아	fuv	Nigerian Fulfulde	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NGA/ha	NGA	나이지리아	ha	하우사어	partially_localized	2231	244	27	2210	244	25	21	0	2	24	0	자바=Java_programming_language, 파이썬=Python_programming_language	COSL배포	COSL배포.py	개발규약	525
+country/NGA/ha_Arab	NGA	나이지리아	ha_Arab	하우사어 (아랍 문자)	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NGA/ibb	NGA	나이지리아	ibb	이비비오어	partially_localized	3434	349	42	3422	349	40	12	0	2	13	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NGA/ig	NGA	나이지리아	ig	이그보어	partially_localized	2356	251	28	2336	251	26	20	0	2	22	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NGA/kaj	NGA	나이지리아	kaj	까꼬토끄어	partially_localized	3437	350	43	3435	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NGA/kcg	NGA	나이지리아	kcg	티얍어	partially_localized	3430	349	42	3420	348	40	10	1	2	11	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NGA/pcm	NGA	나이지리아	pcm	나이지리아 피진어	partially_localized	3434	350	42	3418	349	40	16	1	2	17	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NGA/tiv	NGA	나이지리아	tiv	티브어	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NGA/yo	NGA	나이지리아	yo	요루바어	partially_localized	2339	250	28	2312	250	26	27	0	2	29	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NIU/niu	NIU	니우에	niu	니웨언어	partially_localized	3436	350	42	3425	350	40	11	0	2	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NLD	NLD	네덜란드	nl	네덜란드어	fully_localized	1325	117	12	0	0	0	1325	117	12	1387	5	자바=Javataal				524
+country/NLD/fy	NLD	네덜란드	fy	서부 프리지아어	partially_localized	3419	347	42	3272	334	32	147	13	10	150	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NLD/gos	NLD	네덜란드	gos	Gronings	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NLD/id	NLD	네덜란드	id	인도네시아어	partially_localized	1718	187	16	1656	183	11	62	4	5	67	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/NLD/li	NLD	네덜란드	li	림버거어	partially_localized	3421	346	42	3379	344	38	42	2	4	43	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NLD/nds	NLD	네덜란드	nds	저지 독일어	partially_localized	3409	342	41	3357	339	35	52	3	6	54	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NLD/nl	NLD	네덜란드	nl	네덜란드어	fully_localized	1325	117	12	0	0	0	1325	117	12	1387	5	자바=Javataal				525
+country/NLD/rif	NLD	네덜란드	rif	Riffian	partially_localized	3434	349	42	3420	349	40	14	0	2	15	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NLD/tr	NLD	네덜란드	tr	튀르키예어	fully_localized	1363	113	12	0	0	0	1363	113	12	1427	5	자바=Java				525
+country/NLD/zea	NLD	네덜란드	zea	Zeelandic	partially_localized	3433	349	42	3422	349	40	11	0	2	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NOR	NOR	노르웨이	nb	노르웨이어(보크말)	partially_localized	1419	125	18	1372	123	14	47	2	4	50	0	자바=Java	COSL배포	COSL배포.py	개발규약	524
+country/NOR/nb	NOR	노르웨이	nb	노르웨이어(보크말)	partially_localized	1419	125	18	1372	123	14	47	2	4	50	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/NOR/nn	NOR	노르웨이	nn	노르웨이어(니노르스크)	partially_localized	1967	224	25	1906	220	20	61	4	5	62	0	자바=Programmeringsspråket_Java	COSL배포	COSL배포.py	개발규약	525
+country/NOR/no	NOR	노르웨이	no	노르웨이어	partially_localized	3436	350	43	3402	349	39	34	1	4	36	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NOR/se	NOR	노르웨이	se	북부 사미어	partially_localized	3419	349	41	3368	343	35	51	6	6	53	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NPL	NPL	네팔	ne	네팔어	partially_localized	2214	226	26	2163	223	21	51	3	5	53	0	자바=जावा, 파이썬=पाइथन_प्रोग्रामिङ्ग_भाषा	COSL배포	COSL배포.py	개발규약	524
+country/NPL/awa	NPL	네팔	awa	아와히어	partially_localized	3430	349	42	3423	349	40	7	0	2	8	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NPL/bap	NPL	네팔	bap	Bantawa	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NPL/bfy	NPL	네팔	bfy	Bagheli	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NPL/bho	NPL	네팔	bho	호즈푸리어	partially_localized	3432	349	42	3424	348	40	8	1	2	9	0	자바=Java, 파이썬=पाइथन	COSL배포	COSL배포.py	개발규약	525
+country/NPL/bn	NPL	네팔	bn	벵골어	partially_localized	2095	217	25	2029	214	18	66	3	7	68	0	자바=জাভা, 파이썬=পাইথন	COSL배포	COSL배포.py	개발규약	525
+country/NPL/bo	NPL	네팔	bo	티베트어	partially_localized	3431	349	42	3411	348	40	20	1	2	21	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NPL/dty	NPL	네팔	dty	Dotyali	partially_localized	3433	349	42	3429	349	40	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NPL/gvr	NPL	네팔	gvr	Gurung	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NPL/hi	NPL	네팔	hi	힌디어	partially_localized	1841	175	20	1777	171	14	64	4	6	68	0	자바=जावा, 파이썬=पाइथन	COSL배포	COSL배포.py	개발규약	525
+country/NPL/jml	NPL	네팔	jml	Jumli	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NPL/lep	NPL	네팔	lep	Lepcha	partially_localized	3438	350	43	3428	350	40	10	0	3	11	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NPL/lif	NPL	네팔	lif	Limbu	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NPL/mai	NPL	네팔	mai	마이틸리어	partially_localized	3409	342	41	3323	336	34	86	6	7	89	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NPL/mgp	NPL	네팔	mgp	Eastern Magar	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NPL/mrd	NPL	네팔	mrd	Western Magar	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NPL/ne	NPL	네팔	ne	네팔어	partially_localized	2214	226	26	2163	223	21	51	3	5	53	0	자바=जावा, 파이썬=पाइथन_प्रोग्रामिङ्ग_भाषा	COSL배포	COSL배포.py	개발규약	525
+country/NPL/new	NPL	네팔	new	네와르어	partially_localized	3436	349	42	3422	349	40	14	0	2	15	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NPL/rjs	NPL	네팔	rjs	Rajbanshi	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NPL/suz	NPL	네팔	suz	Sunwar	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NPL/taj	NPL	네팔	taj	Eastern Tamang	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NPL/tdg	NPL	네팔	tdg	Western Tamang	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NPL/tdh	NPL	네팔	tdh	Thulung	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NPL/thl	NPL	네팔	thl	Dangaura Tharu	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NPL/thq	NPL	네팔	thq	Kochila Tharu	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NPL/thr	NPL	네팔	thr	Rana Tharu	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NPL/tkt	NPL	네팔	tkt	Kathoriya Tharu	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NPL/unr_Deva	NPL	네팔	unr_Deva	Mundari (데바나가리 문자)	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NPL/xsr	NPL	네팔	xsr	Sherpa	partially_localized	3438	350	43	3430	350	41	8	0	2	9	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NRU/na	NRU	나우루	na	나우루어	partially_localized	3438	350	43	3428	350	41	10	0	2	11	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/NZL/mi	NZL	뉴질랜드	mi	마오리어	partially_localized	2116	238	25	2074	234	21	42	4	4	42	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/OMN	OMN	오만	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					524
+country/OMN/ar	OMN	오만	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/OMN/bal	OMN	오만	bal	발루치어	partially_localized	3438	350	43	3428	350	39	10	0	4	11	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/OMN/fa	OMN	오만	fa	페르시아어	partially_localized	2071	213	23	2007	207	17	64	6	6	70	0	자바=جاوا, 파이썬=پایتون	COSL배포	COSL배포.py	개발규약	525
+country/PAK	PAK	파키스탄	ur	우르두어	partially_localized	2160	217	26	2112	215	22	48	2	4	51	0	자바=جاوا, 파이썬=پائیتھن	COSL배포	COSL배포.py	개발규약	524
+country/PAK/bal	PAK	파키스탄	bal	발루치어	partially_localized	3438	350	43	3428	350	39	10	0	4	11	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PAK/bft	PAK	파키스탄	bft	Balti	partially_localized	3438	350	43	3424	350	41	14	0	2	16	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PAK/bgn	PAK	파키스탄	bgn	서부 발로치어	partially_localized	3432	349	42	3425	349	40	7	0	2	8	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PAK/brh	PAK	파키스탄	brh	브라후이어	partially_localized	3435	349	42	3415	349	40	20	0	2	22	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PAK/btv	PAK	파키스탄	btv	Bateri	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PAK/fa	PAK	파키스탄	fa	페르시아어	partially_localized	2071	213	23	2007	207	17	64	6	6	70	0	자바=جاوا, 파이썬=پایتون	COSL배포	COSL배포.py	개발규약	525
+country/PAK/gjk	PAK	파키스탄	gjk	Kachi Koli	partially_localized	3438	350	43	3425	350	41	13	0	2	15	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PAK/gju	PAK	파키스탄	gju	Gujari	partially_localized	3438	350	43	3424	350	41	14	0	2	16	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PAK/hnd	PAK	파키스탄	hnd	Southern Hindko	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PAK/hno	PAK	파키스탄	hno	Northern Hindko	partially_localized	3430	349	42	3417	349	40	13	0	2	15	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PAK/khw	PAK	파키스탄	khw	코와르어	partially_localized	3433	349	42	3416	349	40	17	0	2	19	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PAK/ks	PAK	파키스탄	ks	카슈미르어	partially_localized	3428	349	42	3354	345	36	74	4	6	76	0	자바=جاوا, 파이썬=پایتھَن	COSL배포	COSL배포.py	개발규약	525
+country/PAK/kvx	PAK	파키스탄	kvx	Parkari Koli	partially_localized	3438	350	43	3424	350	41	14	0	2	16	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PAK/kxp	PAK	파키스탄	kxp	Wadiyara Koli	partially_localized	3438	350	43	3425	350	41	13	0	2	15	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PAK/lah	PAK	파키스탄	lah	라한다어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PAK/mvy	PAK	파키스탄	mvy	Indus Kohistani	partially_localized	3438	350	43	3426	350	41	12	0	2	14	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PAK/pa_Arab	PAK	파키스탄	pa_Arab	펀자브어 (아랍 문자)	partially_localized	2374	255	28	2358	254	26	16	1	2	17	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PAK/ps	PAK	파키스탄	ps	파슈토어	partially_localized	2902	299	33	2855	297	29	47	2	4	49	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PAK/sd	PAK	파키스탄	sd	신디어	partially_localized	2390	257	28	2340	255	24	50	2	4	52	0	자바=جاوا, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PAK/skr	PAK	파키스탄	skr	Saraiki	partially_localized	3438	350	43	3411	350	40	27	0	3	29	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PAK/tg_Arab	PAK	파키스탄	tg_Arab	타지크어 (아랍 문자)	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PAK/trw	PAK	파키스탄	trw	Torwali	partially_localized	3438	350	43	3420	350	41	18	0	2	20	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PAK/ur	PAK	파키스탄	ur	우르두어	partially_localized	2160	217	26	2112	215	22	48	2	4	51	0	자바=جاوا, 파이썬=پائیتھن	COSL배포	COSL배포.py	개발규약	525
+country/PER/ay	PER	페루	ay	아이마라어	partially_localized	3435	349	43	3421	349	41	14	0	2	16	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PER/qu	PER	페루	qu	케추아어	partially_localized	3431	349	42	3392	348	39	39	1	3	40	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PHL/bik	PHL	필리핀	bik	비콜어	partially_localized	3438	350	43	3433	350	41	5	0	2	6	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PHL/bku	PHL	필리핀	bku	Buhid	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PHL/bto	PHL	필리핀	bto	Rinconada Bikol	partially_localized	3434	350	42	3429	350	40	5	0	2	6	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PHL/ceb	PHL	필리핀	ceb	세부아노어	partially_localized	3433	349	42	3396	349	38	37	0	4	38	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PHL/cps	PHL	필리핀	cps	Capiznon	partially_localized	3434	349	42	3430	349	40	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PHL/fbl	PHL	필리핀	fbl	West Albay Bikol	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PHL/fil	PHL	필리핀	fil	필리핀어	partially_localized	1993	227	25	1985	227	24	8	0	1	8	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/PHL/hil	PHL	필리핀	hil	헤리가뇬어	partially_localized	3430	349	42	3405	349	38	25	0	4	26	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PHL/hnn	PHL	필리핀	hnn	Hanunoo	partially_localized	3438	350	43	3429	350	41	9	0	2	10	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PHL/ilo	PHL	필리핀	ilo	이로코어	partially_localized	3430	349	42	3400	348	39	30	1	3	31	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PHL/krj	PHL	필리핀	krj	Kinaray-a	partially_localized	3433	349	42	3420	349	40	13	0	2	14	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PHL/mdh	PHL	필리핀	mdh	Maguindanaon	partially_localized	3437	350	43	3429	350	41	8	0	2	9	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PHL/pag	PHL	필리핀	pag	판가시난어	partially_localized	3432	349	42	3419	349	40	13	0	2	14	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PHL/pam	PHL	필리핀	pam	팜팡가어	partially_localized	3431	349	42	3421	349	40	10	0	2	11	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PHL/tbw	PHL	필리핀	tbw	Tagbanwa	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PHL/tsg	PHL	필리핀	tsg	Tausug	partially_localized	3437	350	43	3420	350	41	17	0	2	19	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PHL/war	PHL	필리핀	war	와라이어	partially_localized	3430	349	42	3409	348	40	21	1	2	23	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PLW	PLW	팔라우	pau	팔라우어	partially_localized	3438	350	43	3425	350	41	13	0	2	14	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/PLW/pau	PLW	팔라우	pau	팔라우어	partially_localized	3438	350	43	3425	350	41	13	0	2	14	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PNG	PNG	파푸아뉴기니	tpi	토크 피신어	partially_localized	3433	349	42	3408	348	40	25	1	2	26	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/PNG/ho	PNG	파푸아뉴기니	ho	히리 모투어	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PNG/tpi	PNG	파푸아뉴기니	tpi	토크 피신어	partially_localized	3433	349	42	3408	348	40	25	1	2	26	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/POL	POL	폴란드	pl	폴란드어	partially_localized	1344	109	12	1297	107	9	47	2	3	50	0	자바=Java	COSL배포	COSL배포.py	개발규약	524
+country/POL/be	POL	폴란드	be	벨라루스어	partially_localized	2244	245	27	2167	239	21	77	6	6	82	25	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/POL/csb	POL	폴란드	csb	카슈비아어	partially_localized	3425	349	42	3396	348	39	29	1	3	30	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/POL/lt	POL	폴란드	lt	리투아니아어	partially_localized	1716	183	20	1659	182	15	57	1	5	61	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/POL/pl	POL	폴란드	pl	폴란드어	partially_localized	1344	109	12	1297	107	9	47	2	3	50	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/POL/prg	POL	폴란드	prg	프러시아어	partially_localized	3431	349	42	3411	349	40	20	0	2	21	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/POL/ru	POL	폴란드	ru	러시아어	fully_localized	1198	0	0	0	0	0	1198	0	0	1202	27					525
+country/POL/sli	POL	폴란드	sli	Lower Silesian	partially_localized	3433	349	42	3430	349	40	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/POL/szl	POL	폴란드	szl	실레시아어	partially_localized	3431	349	42	3287	338	31	144	11	11	147	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/POL/uk	POL	폴란드	uk	우크라이나어	partially_localized	1857	185	18	1788	182	12	69	3	6	73	21	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PRT	PRT	포르투갈	pt	포르투갈어	fully_localized	1145	0	0	0	0	0	1145	0	0	1150	8					524
+country/PRT/gl	PRT	포르투갈	gl	갈리시아어	partially_localized	1987	223	24	1916	219	19	71	4	5	75	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/PRT/pt	PRT	포르투갈	pt	포르투갈어	fully_localized	1145	0	0	0	0	0	1145	0	0	1150	8					525
+country/PRY	PRY	파라과이	gn	과라니어	partially_localized	3432	349	42	3412	349	40	20	0	2	22	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/PRY/gn	PRY	파라과이	gn	과라니어	partially_localized	3432	349	42	3412	349	40	20	0	2	22	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PSE	PSE	팔레스타인 지구	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					524
+country/PSE/apc	PSE	팔레스타인 지구	apc	North Levantine Arabic	partially_localized	3433	349	42	3424	349	39	9	0	3	10	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/PSE/ar	PSE	팔레스타인 지구	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/PYF/ty	PYF	프랑스령 폴리네시아	ty	타히티어	partially_localized	3437	349	43	3418	349	41	19	0	2	20	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/QAT	QAT	카타르	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					524
+country/QAT/ar	QAT	카타르	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/QAT/fa	QAT	카타르	fa	페르시아어	partially_localized	2071	213	23	2007	207	17	64	6	6	70	0	자바=جاوا, 파이썬=پایتون	COSL배포	COSL배포.py	개발규약	525
+country/QAT/ml	QAT	카타르	ml	말라얄람어	partially_localized	2056	226	27	1999	225	22	57	1	5	60	0	자바=ജാവ, 파이썬=പൈത്തൺ	COSL배포	COSL배포.py	개발규약	525
+country/REU/rcf	REU	레위니옹	rcf	Réunion Creole French	partially_localized	3438	350	43	3431	350	41	7	0	2	8	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/REU/ta	REU	레위니옹	ta	타밀어	partially_localized	2056	226	26	1994	224	19	62	2	7	65	0	자바=ஜாவா, 파이썬=பைத்தான்	COSL배포	COSL배포.py	개발규약	525
+country/ROU	ROU	루마니아	ro	루마니아어	partially_localized	1698	182	19	1631	177	14	67	5	5	71	0	자바=Java	COSL배포	COSL배포.py	개발규약	524
+country/ROU/bg	ROU	루마니아	bg	불가리아어	partially_localized	1914	208	23	1841	203	16	73	5	7	78	21	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ROU/el	ROU	루마니아	el	그리스어	partially_localized	1677	149	20	1617	146	15	60	3	5	65	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ROU/hu	ROU	루마니아	hu	헝가리어	partially_localized	1414	126	17	1360	122	13	54	4	4	57	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/ROU/pl	ROU	루마니아	pl	폴란드어	partially_localized	1344	109	12	1297	107	9	47	2	3	50	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/ROU/ro	ROU	루마니아	ro	루마니아어	partially_localized	1698	182	19	1631	177	14	67	5	5	71	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/ROU/sr_Latn	ROU	루마니아	sr_Latn	세르비아어 (로마자)	partially_localized	1835	206	23	1794	203	20	41	3	3	43	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/ROU/tr	ROU	루마니아	tr	튀르키예어	fully_localized	1363	113	12	0	0	0	1363	113	12	1427	5	자바=Java				525
+country/RUS	RUS	러시아	ru	러시아어	fully_localized	1198	0	0	0	0	0	1198	0	0	1202	27					524
+country/RUS/abq	RUS	러시아	abq	Abaza	partially_localized	3438	350	43	3428	350	41	10	0	2	11	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/ady	RUS	러시아	ady	아디게어	partially_localized	3438	350	43	3393	350	38	45	0	5	47	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/alt	RUS	러시아	alt	남부 알타이어	partially_localized	3430	349	42	3387	349	39	43	0	3	44	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/av	RUS	러시아	av	아바릭어	partially_localized	3432	349	42	3413	349	39	19	0	3	21	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/az_Cyrl	RUS	러시아	az_Cyrl	아제르바이잔어 (키릴 문자)	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/ba	RUS	러시아	ba	바슈키르어	partially_localized	3430	349	42	3363	345	38	67	4	4	69	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/bua	RUS	러시아	bua	부리아타	partially_localized	3438	350	43	3421	350	41	17	0	2	18	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/ce	RUS	러시아	ce	체첸어	partially_localized	3430	349	42	3394	348	40	36	1	2	38	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/chm	RUS	러시아	chm	마리어	partially_localized	3438	350	43	3427	350	41	11	0	2	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/cu	RUS	러시아	cu	교회 슬라브어	partially_localized	3431	349	42	3400	348	39	31	1	3	32	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/cv	RUS	러시아	cv	추바시어	partially_localized	3430	349	42	3387	348	40	43	1	2	44	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/dar	RUS	러시아	dar	다르그와어	partially_localized	3437	350	43	3419	350	41	18	0	2	19	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/fi	RUS	러시아	fi	핀란드어	partially_localized	1373	130	13	1322	127	10	51	3	3	56	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/RUS/hy	RUS	러시아	hy	아르메니아어	partially_localized	2236	242	28	2163	240	22	73	2	6	74	0	자바=Ջավա, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/inh	RUS	러시아	inh	인귀시어	partially_localized	3430	349	42	3406	349	40	24	0	2	25	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/izh	RUS	러시아	izh	Ingrian	partially_localized	3438	350	43	3398	350	39	40	0	4	41	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/kaa	RUS	러시아	kaa	카라칼파크어	partially_localized	3430	349	42	3418	349	40	12	0	2	14	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/kbd	RUS	러시아	kbd	카바르디어	partially_localized	3438	350	43	3415	350	40	23	0	3	25	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/koi	RUS	러시아	koi	코미페르먀크어	partially_localized	3430	349	42	3407	348	40	23	1	2	24	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/krc	RUS	러시아	krc	카라챠이-발카르어	partially_localized	3430	349	42	3403	349	40	27	0	2	28	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/krl	RUS	러시아	krl	카렐리야어	partially_localized	3433	349	42	3417	349	40	16	0	2	17	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/kum	RUS	러시아	kum	쿠믹어	partially_localized	3431	349	42	3402	349	39	29	0	3	31	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/kv	RUS	러시아	kv	코미어	partially_localized	3430	349	42	3422	348	40	8	1	2	9	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/lbe	RUS	러시아	lbe	Lak	partially_localized	3434	349	42	3415	349	40	19	0	2	20	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/lez	RUS	러시아	lez	레즈기안어	partially_localized	3431	349	42	3408	349	40	23	0	2	24	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/mdf	RUS	러시아	mdf	모크샤어	partially_localized	3430	349	42	3395	348	40	35	1	2	37	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/mn	RUS	러시아	mn	몽골어	partially_localized	2362	253	27	2297	251	23	65	2	4	66	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/mrj	RUS	러시아	mrj	서부 마리어	partially_localized	3430	349	42	3413	348	40	17	1	2	19	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/myv	RUS	러시아	myv	엘즈야어	partially_localized	3430	349	42	3390	349	40	40	0	2	42	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/os	RUS	러시아	os	오세트어	partially_localized	3431	349	42	3404	349	40	27	0	2	29	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/pnt_Cyrl	RUS	러시아	pnt_Cyrl	폰틱어 (키릴 문자)	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/ru	RUS	러시아	ru	러시아어	fully_localized	1198	0	0	0	0	0	1198	0	0	1202	27					525
+country/RUS/sah	RUS	러시아	sah	야쿠트어	partially_localized	3430	349	42	3379	348	38	51	1	4	53	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/sr	RUS	러시아	sr	세르비아어	partially_localized	3408	341	42	3258	328	31	150	13	11	158	0	자바=Јава, 파이썬=Пајтон	COSL배포	COSL배포.py	개발규약	525
+country/RUS/tt	RUS	러시아	tt	타타르어	partially_localized	2115	237	25	2078	237	23	37	0	2	38	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/RUS/tyv	RUS	러시아	tyv	투비니안어	partially_localized	3430	349	42	3401	349	40	29	0	2	30	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/udm	RUS	러시아	udm	우드말트어	partially_localized	3430	349	42	3401	349	39	29	0	3	30	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/vep	RUS	러시아	vep	Veps	partially_localized	3430	349	42	3396	349	39	34	0	3	35	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RUS/vot	RUS	러시아	vot	보틱어	partially_localized	3438	350	43	3411	350	40	27	0	3	28	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/RWA	RWA	르완다	rw	르완다어	partially_localized	2390	254	27	2351	252	22	39	2	5	40	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/RWA/rw	RWA	르완다	rw	르완다어	partially_localized	2390	254	27	2351	252	22	39	2	5	40	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SAU	SAU	사우디아라비아	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					524
+country/SAU/ar	SAU	사우디아라비아	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/SAU/ars	SAU	사우디아라비아	ars	아랍어(나즈디)	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SDN	SDN	수단	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					524
+country/SDN/apd	SDN	수단	apd	Sudanese Arabic	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SDN/ar	SDN	수단	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/SDN/bej	SDN	수단	bej	베자어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SDN/fia	SDN	수단	fia	Nobiin	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SDN/fvr	SDN	수단	fvr	Fur	partially_localized	3434	349	42	3427	349	40	7	0	2	8	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SDN/ha_Arab	SDN	수단	ha_Arab	하우사어 (아랍 문자)	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SDN/mls	SDN	수단	mls	Masalit	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SDN/zag	SDN	수단	zag	Zaghawa	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SEN	SEN	세네갈	wo	월로프어	partially_localized	2345	249	28	2321	249	26	24	0	2	26	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/SEN/bjt	SEN	세네갈	bjt	Balanta-Ganja	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SEN/bsc	SEN	세네갈	bsc	Bassari	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SEN/dyo	SEN	세네갈	dyo	졸라 포니어	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SEN/ff	SEN	세네갈	ff	풀라어	partially_localized	2730	290	33	2708	288	30	22	2	3	24	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SEN/ff_Adlm	SEN	세네갈	ff_Adlm	풀라어 (아들람 문자)	partially_localized	3438	350	43	3427	347	40	11	3	3	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SEN/knf	SEN	세네갈	knf	Mankanya	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SEN/mey_Latn	SEN	세네갈	mey_Latn	Hassaniyya (로마자)	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SEN/mfv	SEN	세네갈	mfv	Mandjak	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SEN/sav	SEN	세네갈	sav	Saafi-Saafi	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SEN/snf	SEN	세네갈	snf	Noon	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SEN/srr	SEN	세네갈	srr	세레르어	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SEN/tnr	SEN	세네갈	tnr	Ménik	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SEN/wo	SEN	세네갈	wo	월로프어	partially_localized	2345	249	28	2321	249	26	24	0	2	26	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SGP/ml	SGP	싱가포르	ml	말라얄람어	partially_localized	2056	226	27	1999	225	22	57	1	5	60	0	자바=ജാവ, 파이썬=പൈത്തൺ	COSL배포	COSL배포.py	개발규약	525
+country/SGP/ms	SGP	싱가포르	ms	말레이어	partially_localized	1774	175	17	1728	169	13	46	6	4	49	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/SGP/pa	SGP	싱가포르	pa	펀자브어	partially_localized	2237	241	27	2199	240	22	38	1	5	40	0	자바=ਜਾਵਾ_ਪ੍ਰੋਗਰਾਮਿੰਗ_ਭਾਸ਼ਾ, 파이썬=ਪਾਈਥਨ	COSL배포	COSL배포.py	개발규약	525
+country/SGP/ta	SGP	싱가포르	ta	타밀어	partially_localized	2056	226	26	1994	224	19	62	2	7	65	0	자바=ஜாவா, 파이썬=பைத்தான்	COSL배포	COSL배포.py	개발규약	525
+country/SGS	SGS	사우스조지아 사우스샌드위치 제도	und	알 수 없는 언어	undetermined_language	3438	350	43	3438	350	43	0	0	0	0	0		COSL배포	COSL배포.py	개발규약	524
+country/SJM	SJM	스발바르제도-얀마웬섬	nb	노르웨이어(보크말)	partially_localized	1419	125	18	1372	123	14	47	2	4	50	0	자바=Java	COSL배포	COSL배포.py	개발규약	524
+country/SJM/nb	SJM	스발바르제도-얀마웬섬	nb	노르웨이어(보크말)	partially_localized	1419	125	18	1372	123	14	47	2	4	50	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/SJM/ru	SJM	스발바르제도-얀마웬섬	ru	러시아어	fully_localized	1198	0	0	0	0	0	1198	0	0	1202	27					525
+country/SLB/pis	SLB	솔로몬 제도	pis	피진어	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SLB/rug	SLB	솔로몬 제도	rug	Roviana	partially_localized	3438	350	43	3430	350	41	8	0	2	9	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SLE/ff	SLE	시에라리온	ff	풀라어	partially_localized	2730	290	33	2708	288	30	22	2	3	24	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SLE/ff_Adlm	SLE	시에라리온	ff_Adlm	풀라어 (아들람 문자)	partially_localized	3438	350	43	3427	347	40	11	3	3	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SLE/kri	SLE	시에라리온	kri	Krio	partially_localized	3434	349	42	3432	349	40	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SLE/men	SLE	시에라리온	men	멘데어	partially_localized	3438	350	43	3433	350	41	5	0	2	6	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SLE/tem	SLE	시에라리온	tem	팀니어	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SLV/ccr	SLV	엘살바도르	ccr	Cacaopera	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SLV/len	SLV	엘살바도르	len	Lenca	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SLV/ppl	SLV	엘살바도르	ppl	Pipil	partially_localized	3437	350	43	3431	350	41	6	0	2	7	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SMR	SMR	산마리노	it	이탈리아어	fully_localized	1173	0	0	0	0	0	1173	0	0	1179	8					524
+country/SMR/eo	SMR	산마리노	eo	에스페란토어	partially_localized	3408	341	41	3204	322	26	204	19	15	215	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SMR/it	SMR	산마리노	it	이탈리아어	fully_localized	1173	0	0	0	0	0	1173	0	0	1179	8					525
+country/SOM	SOM	소말리아	so	소말리아어	partially_localized	3432	349	42	3395	347	40	37	2	2	39	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/SOM/ar	SOM	소말리아	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/SOM/om	SOM	소말리아	om	오로모어	partially_localized	3434	349	42	3323	345	35	111	4	7	115	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SOM/so	SOM	소말리아	so	소말리아어	partially_localized	3432	349	42	3395	347	40	37	2	2	39	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SOM/sw	SOM	소말리아	sw	스와힐리어	partially_localized	2204	242	25	2165	240	22	39	2	3	41	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SRB	SRB	세르비아	sr_Cyrl	세르비아어 (키릴 문자)	partially_localized	2005	229	27	1950	226	22	55	3	5	60	0	자바=Јава, 파이썬=Пајтон	COSL배포	COSL배포.py	개발규약	524
+country/SRB/hr	SRB	세르비아	hr	크로아티아어	partially_localized	1767	182	19	1707	177	14	60	5	5	65	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/SRB/hu	SRB	세르비아	hu	헝가리어	partially_localized	1414	126	17	1360	122	13	54	4	4	57	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/SRB/ro	SRB	세르비아	ro	루마니아어	partially_localized	1698	182	19	1631	177	14	67	5	5	71	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/SRB/sk	SRB	세르비아	sk	슬로바키아어	partially_localized	1630	157	20	1574	154	15	56	3	5	59	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/SRB/sq	SRB	세르비아	sq	알바니아어	partially_localized	1978	228	25	1920	226	20	58	2	5	60	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/SRB/sr	SRB	세르비아	sr	세르비아어	partially_localized	3408	341	42	3258	328	31	150	13	11	158	0	자바=Јава, 파이썬=Пајтон	COSL배포	COSL배포.py	개발규약	525
+country/SRB/sr_Latn	SRB	세르비아	sr_Latn	세르비아어 (로마자)	partially_localized	1835	206	23	1794	203	20	41	3	3	43	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/SRB/uk	SRB	세르비아	uk	우크라이나어	partially_localized	1857	185	18	1788	182	12	69	3	6	73	21	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SSD/ar	SSD	남수단	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/SSD/nus	SSD	남수단	nus	누에르어	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/STP	STP	상투메 프린시페	pt	포르투갈어	fully_localized	1145	0	0	0	0	0	1145	0	0	1150	8					524
+country/STP/pt	STP	상투메 프린시페	pt	포르투갈어	fully_localized	1145	0	0	0	0	0	1145	0	0	1150	8					525
+country/SUR	SUR	수리남	nl	네덜란드어	fully_localized	1325	117	12	0	0	0	1325	117	12	1387	5	자바=Javataal				524
+country/SUR/hnj	SUR	수리남	hnj	Hmong Njua	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SUR/nl	SUR	수리남	nl	네덜란드어	fully_localized	1325	117	12	0	0	0	1325	117	12	1387	5	자바=Javataal				525
+country/SUR/srn	SUR	수리남	srn	스라난 통가어	partially_localized	3433	350	42	3415	350	39	18	0	3	19	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SVK	SVK	슬로바키아	sk	슬로바키아어	partially_localized	1630	157	20	1574	154	15	56	3	5	59	0	자바=Java	COSL배포	COSL배포.py	개발규약	524
+country/SVK/cs	SVK	슬로바키아	cs	체코어	partially_localized	1361	117	12	1309	114	9	52	3	3	57	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/SVK/hu	SVK	슬로바키아	hu	헝가리어	partially_localized	1414	126	17	1360	122	13	54	4	4	57	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/SVK/pl	SVK	슬로바키아	pl	폴란드어	partially_localized	1344	109	12	1297	107	9	47	2	3	50	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/SVK/sk	SVK	슬로바키아	sk	슬로바키아어	partially_localized	1630	157	20	1574	154	15	56	3	5	59	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/SVK/uk	SVK	슬로바키아	uk	우크라이나어	partially_localized	1857	185	18	1788	182	12	69	3	6	73	21	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SVN	SVN	슬로베니아	sl	슬로베니아어	partially_localized	1689	152	21	1631	150	15	58	2	6	62	0	자바=Java	COSL배포	COSL배포.py	개발규약	524
+country/SVN/hr	SVN	슬로베니아	hr	크로아티아어	partially_localized	1767	182	19	1707	177	14	60	5	5	65	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/SVN/hu	SVN	슬로베니아	hu	헝가리어	partially_localized	1414	126	17	1360	122	13	54	4	4	57	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/SVN/it	SVN	슬로베니아	it	이탈리아어	fully_localized	1173	0	0	0	0	0	1173	0	0	1179	8					525
+country/SVN/sl	SVN	슬로베니아	sl	슬로베니아어	partially_localized	1689	152	21	1631	150	15	58	2	6	62	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/SVN/vec	SVN	슬로베니아	vec	베네치아어	partially_localized	3432	350	42	3280	338	32	152	12	10	156	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SWE	SWE	스웨덴	sv	스웨덴어	partially_localized	1305	118	12	1255	115	10	50	3	2	53	0	자바=Java	COSL배포	COSL배포.py	개발규약	524
+country/SWE/fi	SWE	스웨덴	fi	핀란드어	partially_localized	1373	130	13	1322	127	10	51	3	3	56	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/SWE/fit	SWE	스웨덴	fit	Tornedalen Finnish	partially_localized	3432	349	42	3426	349	40	6	0	2	7	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SWE/ia	SWE	스웨덴	ia	인터링구아	partially_localized	3418	347	41	3345	343	36	73	4	5	77	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SWE/rmu	SWE	스웨덴	rmu	Tavringer Romani	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SWE/se	SWE	스웨덴	se	북부 사미어	partially_localized	3419	349	41	3368	343	35	51	6	6	53	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SWE/sma	SWE	스웨덴	sma	남부 사미어	partially_localized	3436	349	43	3425	347	40	11	2	3	12	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SWE/smj	SWE	스웨덴	smj	룰레 사미어	partially_localized	3437	349	43	3423	348	41	14	1	2	15	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SWE/sv	SWE	스웨덴	sv	스웨덴어	partially_localized	1305	118	12	1255	115	10	50	3	2	53	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/SWE/yi	SWE	스웨덴	yi	이디시어	partially_localized	3425	348	42	3360	343	37	65	5	5	68	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SWZ/ss	SWZ	에스와티니	ss	시스와티어	partially_localized	3436	350	42	3348	347	35	88	3	7	92	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SWZ/ts	SWZ	에스와티니	ts	총가어	partially_localized	3434	349	42	3346	347	36	88	2	6	91	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SWZ/zu	SWZ	에스와티니	zu	줄루어	partially_localized	2336	250	27	2284	249	23	52	1	4	54	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SXM/nl	SXM	신트마르턴	nl	네덜란드어	fully_localized	1325	117	12	0	0	0	1325	117	12	1387	5	자바=Javataal				525
+country/SXM/vic	SXM	신트마르턴	vic	Virgin Islands Creole English	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SYC/crs	SYC	세이셸	crs	세이셸 크리올 프랑스어	partially_localized	3438	350	43	3432	350	41	6	0	2	7	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SYR	SYR	시리아	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					524
+country/SYR/apc	SYR	시리아	apc	North Levantine Arabic	partially_localized	3433	349	42	3424	349	39	9	0	3	10	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SYR/ar	SYR	시리아	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/SYR/hy	SYR	시리아	hy	아르메니아어	partially_localized	2236	242	28	2163	240	22	73	2	6	74	0	자바=Ջավա, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SYR/ku	SYR	시리아	ku	쿠르만지	partially_localized	3417	345	42	3378	342	36	39	3	6	41	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/SYR/syr	SYR	시리아	syr	시리아어	partially_localized	3438	350	43	3428	350	41	10	0	2	11	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TCD/ar	TCD	차드	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/TGO/blo	TGO	토고	blo	아니이어	partially_localized	3438	350	43	3428	350	41	10	0	2	11	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TGO/ee	TGO	토고	ee	에웨어	partially_localized	3433	349	42	3411	349	40	22	0	2	23	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TGO/ife	TGO	토고	ife	Ifè	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/THA	THA	태국	th	태국어	partially_localized	1810	167	23	1745	164	17	65	3	6	70	0	자바=ภาษาจาวา, 파이썬=ภาษาไพทอน	COSL배포	COSL배포.py	개발규약	524
+country/THA/hnj	THA	태국	hnj	Hmong Njua	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/THA/kdt	THA	태국	kdt	Kuy	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/THA/kxm	THA	태국	kxm	Northern Khmer	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/THA/lcp	THA	태국	lcp	Western Lawa	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/THA/lwl	THA	태국	lwl	Eastern Lawa	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/THA/mfa	THA	태국	mfa	Pattani Malay	partially_localized	3437	350	43	3433	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/THA/mnw	THA	태국	mnw	Mon	partially_localized	3430	349	42	3402	348	40	28	1	2	30	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/THA/mww	THA	태국	mww	Hmong Daw	partially_localized	3438	350	43	3426	350	40	12	0	3	13	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/THA/nod	THA	태국	nod	Northern Thai	partially_localized	3434	349	42	3422	349	40	12	0	2	13	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/THA/pi_Thai	THA	태국	pi_Thai	팔리어 (타이 문자)	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/THA/shn	THA	태국	shn	샨어	partially_localized	3430	349	42	3390	348	40	40	1	2	42	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/THA/sou	THA	태국	sou	Southern Thai	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/THA/th	THA	태국	th	태국어	partially_localized	1810	167	23	1745	164	17	65	3	6	70	0	자바=ภาษาจาวา, 파이썬=ภาษาไพทอน	COSL배포	COSL배포.py	개발규약	525
+country/THA/tts	THA	태국	tts	Northeastern Thai	partially_localized	3438	350	43	3433	350	41	5	0	2	6	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TJK	TJK	타지키스탄	tg_Cyrl	타지크어 (키릴 문자)	partially_localized	2376	255	28	2310	253	22	66	2	6	68	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/TJK/ar	TJK	타지키스탄	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/TJK/fa	TJK	타지키스탄	fa	페르시아어	partially_localized	2071	213	23	2007	207	17	64	6	6	70	0	자바=جاوا, 파이썬=پایتون	COSL배포	COSL배포.py	개발규약	525
+country/TJK/ru	TJK	타지키스탄	ru	러시아어	fully_localized	1198	0	0	0	0	0	1198	0	0	1202	27					525
+country/TJK/tg	TJK	타지키스탄	tg	타지크어	partially_localized	2376	255	28	2310	253	22	66	2	6	68	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TKL/sm	TKL	토켈라우	sm	사모아어	partially_localized	3436	350	42	3419	350	39	17	0	3	18	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TKL/tkl	TKL	토켈라우	tkl	토켈라우제도어	partially_localized	3438	350	43	3425	350	41	13	0	2	14	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TKM	TKM	투르크메니스탄	tk_Latn	투르크멘어 (로마자)	partially_localized	2363	254	28	2330	253	25	33	1	3	36	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/TKM/kaa	TKM	투르크메니스탄	kaa	카라칼파크어	partially_localized	3430	349	42	3418	349	40	12	0	2	14	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TKM/ku_Cyrl	TKM	투르크메니스탄	ku_Cyrl	쿠르만지 (키릴 문자)	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TKM/ru	TKM	투르크메니스탄	ru	러시아어	fully_localized	1198	0	0	0	0	0	1198	0	0	1202	27					525
+country/TKM/tk	TKM	투르크메니스탄	tk	투르크멘어	partially_localized	2363	254	28	2330	253	25	33	1	3	36	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TKM/uz	TKM	투르크메니스탄	uz	우즈베크어	partially_localized	2062	233	27	2011	231	23	51	2	4	52	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/TLS	TLS	동티모르	pt	포르투갈어	fully_localized	1145	0	0	0	0	0	1145	0	0	1150	8					524
+country/TLS/pt	TLS	동티모르	pt	포르투갈어	fully_localized	1145	0	0	0	0	0	1145	0	0	1150	8					525
+country/TLS/tet	TLS	동티모르	tet	테툼어	partially_localized	3433	349	42	3413	348	39	20	1	3	21	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TON	TON	통가	to	통가어	partially_localized	3432	349	42	3414	348	40	18	1	2	19	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/TON/to	TON	통가	to	통가어	partially_localized	3432	349	42	3414	348	40	18	1	2	19	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TUN	TUN	튀니지	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					524
+country/TUN/aeb	TUN	튀니지	aeb	튀니지 아랍어	partially_localized	3438	350	43	3429	350	40	9	0	3	10	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TUN/ar	TUN	튀니지	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/TUR	TUR	튀르키예	tr	튀르키예어	fully_localized	1363	113	12	0	0	0	1363	113	12	1427	5	자바=Java				524
+country/TUR/ab	TUR	튀르키예	ab	압카즈어	partially_localized	3428	347	42	3279	333	31	149	14	11	154	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TUR/abq_Latn	TUR	튀르키예	abq_Latn	Abaza (로마자)	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TUR/ady	TUR	튀르키예	ady	아디게어	partially_localized	3438	350	43	3393	350	38	45	0	5	47	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TUR/apc	TUR	튀르키예	apc	North Levantine Arabic	partially_localized	3433	349	42	3424	349	39	9	0	3	10	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TUR/ar	TUR	튀르키예	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/TUR/az	TUR	튀르키예	az	아제르바이잔어	partially_localized	2004	226	25	1960	222	21	44	4	4	46	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/TUR/az_Arab	TUR	튀르키예	az_Arab	아제르바이잔어 (아랍 문자)	partially_localized	3438	350	43	3432	349	41	6	1	2	7	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TUR/bg	TUR	튀르키예	bg	불가리아어	partially_localized	1914	208	23	1841	203	16	73	5	7	78	21	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TUR/bgx	TUR	튀르키예	bgx	Balkan Gagauz Turkish	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TUR/el	TUR	튀르키예	el	그리스어	partially_localized	1677	149	20	1617	146	15	60	3	5	65	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TUR/hy	TUR	튀르키예	hy	아르메니아어	partially_localized	2236	242	28	2163	240	22	73	2	6	74	0	자바=Ջավա, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TUR/ka	TUR	튀르키예	ka	조지아어	partially_localized	2198	242	28	2118	236	21	80	6	7	84	0	자바=ჯავა, 파이썬=პითონი	COSL배포	COSL배포.py	개발규약	525
+country/TUR/kaa	TUR	튀르키예	kaa	카라칼파크어	partially_localized	3430	349	42	3418	349	40	12	0	2	14	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TUR/kbd	TUR	튀르키예	kbd	카바르디어	partially_localized	3438	350	43	3415	350	40	23	0	3	25	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TUR/kiu	TUR	튀르키예	kiu	Kirmanjki	partially_localized	3432	349	42	3423	349	40	9	0	2	10	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TUR/kk	TUR	튀르키예	kk	카자흐어	partially_localized	1969	224	27	1905	221	20	64	3	7	68	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TUR/ku	TUR	튀르키예	ku	쿠르만지	partially_localized	3417	345	42	3378	342	36	39	3	6	41	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TUR/ky_Latn	TUR	튀르키예	ky_Latn	키르기스어 (로마자)	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TUR/lzz	TUR	튀르키예	lzz	Laz	partially_localized	3434	349	42	3415	349	39	19	0	3	21	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TUR/pnt_Latn	TUR	튀르키예	pnt_Latn	폰틱어 (로마자)	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TUR/sq	TUR	튀르키예	sq	알바니아어	partially_localized	1978	228	25	1920	226	20	58	2	5	60	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/TUR/sr_Latn	TUR	튀르키예	sr_Latn	세르비아어 (로마자)	partially_localized	1835	206	23	1794	203	20	41	3	3	43	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/TUR/tr	TUR	튀르키예	tr	튀르키예어	fully_localized	1363	113	12	0	0	0	1363	113	12	1427	5	자바=Java				525
+country/TUR/tru	TUR	튀르키예	tru	Turoyo	partially_localized	3434	349	42	3432	349	40	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TUR/uz	TUR	튀르키예	uz	우즈베크어	partially_localized	2062	233	27	2011	231	23	51	2	4	52	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/TUR/zza	TUR	튀르키예	zza	자자어	partially_localized	3438	350	43	3411	349	40	27	1	3	29	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TUV	TUV	투발루	tvl	투발루어	partially_localized	3438	350	43	3431	350	41	7	0	2	8	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/TUV/tvl	TUV	투발루	tvl	투발루어	partially_localized	3438	350	43	3431	350	41	7	0	2	8	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TWN/hak_Hant	TWN	대만	hak_Hant	하카어 (번체)	partially_localized	3436	350	43	3434	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TWN/nan_Hant	TWN	대만	nan_Hant	민난어 (번체)	partially_localized	3433	349	42	3428	349	40	5	0	2	6	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TWN/trv	TWN	대만	trv	타로코어	partially_localized	3432	349	42	3423	349	40	9	0	2	10	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TZA	TZA	탄자니아	sw	스와힐리어	partially_localized	2204	242	25	2165	240	22	39	2	3	41	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/TZA/asa	TZA	탄자니아	asa	아수어	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TZA/bez	TZA	탄자니아	bez	베나어	partially_localized	3438	350	43	3432	350	41	6	0	2	7	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TZA/jmc	TZA	탄자니아	jmc	마차메어	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TZA/kde	TZA	탄자니아	kde	마콘데어	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TZA/ksb	TZA	탄자니아	ksb	샴발라어	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TZA/lag	TZA	탄자니아	lag	랑기어	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TZA/mas	TZA	탄자니아	mas	마사이어	partially_localized	3438	350	43	3429	350	41	9	0	2	10	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TZA/mgy	TZA	탄자니아	mgy	Mbunga	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TZA/nym	TZA	탄자니아	nym	니암웨지어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TZA/rof	TZA	탄자니아	rof	롬보어	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TZA/rwk	TZA	탄자니아	rwk	르와어	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TZA/sbp	TZA	탄자니아	sbp	상구어	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TZA/suk	TZA	탄자니아	suk	수쿠마어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TZA/sw	TZA	탄자니아	sw	스와힐리어	partially_localized	2204	242	25	2165	240	22	39	2	3	41	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/TZA/vun	TZA	탄자니아	vun	분조어	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/UGA	UGA	우간다	sw	스와힐리어	partially_localized	2204	242	25	2165	240	22	39	2	3	41	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/UGA/ach	UGA	우간다	ach	아콜리어	partially_localized	3438	350	43	3430	350	41	8	0	2	9	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/UGA/cgg	UGA	우간다	cgg	치가어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/UGA/hi	UGA	우간다	hi	힌디어	partially_localized	1841	175	20	1777	171	14	64	4	6	68	0	자바=जावा, 파이썬=पाइथन	COSL배포	COSL배포.py	개발규약	525
+country/UGA/laj	UGA	우간다	laj	Lango (Uganda)	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/UGA/lg	UGA	우간다	lg	간다어	partially_localized	3420	344	41	3396	342	38	24	2	3	26	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/UGA/myx	UGA	우간다	myx	Masaaba	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/UGA/nyn	UGA	우간다	nyn	니안콜어	partially_localized	3434	349	42	3429	349	40	5	0	2	6	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/UGA/rw	UGA	우간다	rw	르완다어	partially_localized	2390	254	27	2351	252	22	39	2	5	40	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/UGA/sw	UGA	우간다	sw	스와힐리어	partially_localized	2204	242	25	2165	240	22	39	2	3	41	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/UGA/teo	UGA	우간다	teo	테조어	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/UGA/ttj	UGA	우간다	ttj	Tooro	partially_localized	3433	349	42	3421	349	40	12	0	2	13	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/UGA/xog	UGA	우간다	xog	소가어	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/UKR	UKR	우크라이나	uk	우크라이나어	partially_localized	1857	185	18	1788	182	12	69	3	6	73	21	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/UKR/be	UKR	우크라이나	be	벨라루스어	partially_localized	2244	245	27	2167	239	21	77	6	6	82	25	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/UKR/bg	UKR	우크라이나	bg	불가리아어	partially_localized	1914	208	23	1841	203	16	73	5	7	78	21	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/UKR/crh	UKR	우크라이나	crh	크리민 터키어; 크리민 타타르어	partially_localized	3417	344	42	3405	344	39	12	0	3	13	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/UKR/el	UKR	우크라이나	el	그리스어	partially_localized	1677	149	20	1617	146	15	60	3	5	65	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/UKR/hu	UKR	우크라이나	hu	헝가리어	partially_localized	1414	126	17	1360	122	13	54	4	4	57	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/UKR/pl	UKR	우크라이나	pl	폴란드어	partially_localized	1344	109	12	1297	107	9	47	2	3	50	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/UKR/ro	UKR	우크라이나	ro	루마니아어	partially_localized	1698	182	19	1631	177	14	67	5	5	71	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/UKR/ru	UKR	우크라이나	ru	러시아어	fully_localized	1198	0	0	0	0	0	1198	0	0	1202	27					525
+country/UKR/rue	UKR	우크라이나	rue	루신어	partially_localized	3430	349	42	3406	349	40	24	0	2	25	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/UKR/tr	UKR	우크라이나	tr	튀르키예어	fully_localized	1363	113	12	0	0	0	1363	113	12	1427	5	자바=Java				525
+country/UKR/uk	UKR	우크라이나	uk	우크라이나어	partially_localized	1857	185	18	1788	182	12	69	3	6	73	21	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/UKR/yi	UKR	우크라이나	yi	이디시어	partially_localized	3425	348	42	3360	343	37	65	5	5	68	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/USA/cad	USA	미국	cad	카도어	partially_localized	3438	350	43	3433	350	41	5	0	2	6	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/USA/cho	USA	미국	cho	촉토어	partially_localized	3438	350	43	3423	350	41	15	0	2	16	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/USA/chr	USA	미국	chr	체로키어	partially_localized	2585	265	31	2560	265	28	25	0	3	26	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/USA/cic	USA	미국	cic	Chickasaw	partially_localized	3438	350	43	3425	350	41	13	0	2	14	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/USA/dak	USA	미국	dak	다코타어	partially_localized	3438	350	43	3428	350	41	10	0	2	11	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/USA/esu	USA	미국	esu	Central Yupik	partially_localized	3438	350	43	3429	350	41	9	0	2	10	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/USA/fil	USA	미국	fil	필리핀어	partially_localized	1993	227	25	1985	227	24	8	0	1	8	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/USA/frc	USA	미국	frc	케이준 프랑스어	partially_localized	3432	349	42	3429	349	40	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/USA/haw	USA	미국	haw	하와이어	partially_localized	3432	349	42	3394	349	39	38	0	3	39	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/USA/hnj	USA	미국	hnj	Hmong Njua	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/USA/ik	USA	미국	ik	이누피아크어	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/USA/io	USA	미국	io	이도어	partially_localized	3429	348	42	3359	339	35	70	9	7	74	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/USA/it	USA	미국	it	이탈리아어	fully_localized	1173	0	0	0	0	0	1173	0	0	1179	8					525
+country/USA/jbo	USA	미국	jbo	로반어	partially_localized	3434	349	42	3411	349	40	23	0	2	24	0	자바=Java, 파이썬=paiton	COSL배포	COSL배포.py	개발규약	525
+country/USA/lkt	USA	미국	lkt	라코타어	partially_localized	3438	350	43	3420	350	41	18	0	2	19	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/USA/mus	USA	미국	mus	크리크어	partially_localized	3438	350	43	3433	350	41	5	0	2	6	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/USA/mww	USA	미국	mww	Hmong Daw	partially_localized	3438	350	43	3426	350	40	12	0	3	13	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/USA/nv	USA	미국	nv	나바호어	partially_localized	3435	349	42	3411	349	40	24	0	2	25	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/USA/oka	USA	미국	oka	오카나간어	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/USA/osa	USA	미국	osa	오세이지어	partially_localized	3438	350	43	3433	350	41	5	0	2	6	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/USA/pdc	USA	미국	pdc	Pennsylvania German	partially_localized	3432	349	42	3411	349	40	21	0	2	22	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/USA/ru	USA	미국	ru	러시아어	fully_localized	1198	0	0	0	0	0	1198	0	0	1202	27					525
+country/USA/yi	USA	미국	yi	이디시어	partially_localized	3425	348	42	3360	343	37	65	5	5	68	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/UZB	UZB	우즈베키스탄	uz_Latn	우즈베크어 (로마자)	partially_localized	2062	233	27	2011	231	23	51	2	4	52	0	자바=Java	COSL배포	COSL배포.py	개발규약	524
+country/UZB/kaa	UZB	우즈베키스탄	kaa	카라칼파크어	partially_localized	3430	349	42	3418	349	40	12	0	2	14	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/UZB/ru	UZB	우즈베키스탄	ru	러시아어	fully_localized	1198	0	0	0	0	0	1198	0	0	1202	27					525
+country/UZB/tr	UZB	우즈베키스탄	tr	튀르키예어	fully_localized	1363	113	12	0	0	0	1363	113	12	1427	5	자바=Java				525
+country/UZB/uz	UZB	우즈베키스탄	uz	우즈베크어	partially_localized	2062	233	27	2011	231	23	51	2	4	52	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/UZB/uz_Cyrl	UZB	우즈베키스탄	uz_Cyrl	우즈베크어 (키릴 문자)	partially_localized	3417	343	42	3375	341	38	42	2	4	44	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/VAT	VAT	바티칸 시국	it	이탈리아어	fully_localized	1173	0	0	0	0	0	1173	0	0	1179	8					524
+country/VAT/it	VAT	바티칸 시국	it	이탈리아어	fully_localized	1173	0	0	0	0	0	1173	0	0	1179	8					525
+country/VAT/la	VAT	바티칸 시국	la	라틴어	partially_localized	3429	347	42	3362	344	37	67	3	5	69	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/VEN/yrl	VEN	베네수엘라	yrl	넨가투어	partially_localized	3432	349	42	3412	349	40	20	0	2	21	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/VNM/blt	VNM	베트남	blt	Tai Dam	partially_localized	3438	350	43	3430	350	41	8	0	2	9	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/VNM/cjm	VNM	베트남	cjm	Eastern Cham	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/VNM/hnj	VNM	베트남	hnj	Hmong Njua	partially_localized	3438	350	43	3435	350	41	3	0	2	4	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/VNM/mww	VNM	베트남	mww	Hmong Daw	partially_localized	3438	350	43	3426	350	40	12	0	3	13	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/VUT	VUT	바누아투	bi	비슬라마어	partially_localized	3438	350	43	3430	350	41	8	0	2	9	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/VUT/bi	VUT	바누아투	bi	비슬라마어	partially_localized	3438	350	43	3430	350	41	8	0	2	9	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/WLF/fud	WLF	왈리스-푸투나 제도	fud	East Futuna	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/WLF/wls	WLF	왈리스-푸투나 제도	wls	Wallisian	partially_localized	3433	349	42	3425	349	40	8	0	2	9	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/WSM	WSM	사모아	sm	사모아어	partially_localized	3436	350	42	3419	350	39	17	0	3	18	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/WSM/sm	WSM	사모아	sm	사모아어	partially_localized	3436	350	42	3419	350	39	17	0	3	18	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/YEM	YEM	예멘	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					524
+country/YEM/ar	YEM	예멘	ar	아랍어	fully_localized	1592	149	15	0	0	0	1592	149	15	1670	15					525
+country/ZAF/af	ZAF	남아프리카	af	아프리칸스어	partially_localized	2017	225	25	1953	222	21	64	3	4	65	0	자바=Java	COSL배포	COSL배포.py	개발규약	525
+country/ZAF/hi	ZAF	남아프리카	hi	힌디어	partially_localized	1841	175	20	1777	171	14	64	4	6	68	0	자바=जावा, 파이썬=पाइथन	COSL배포	COSL배포.py	개발규약	525
+country/ZAF/nr	ZAF	남아프리카	nr	남부 은데벨레어	partially_localized	3437	350	43	3358	347	37	79	3	6	83	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ZAF/nso	ZAF	남아프리카	nso	북부 소토어	partially_localized	2350	254	28	2310	252	23	40	2	5	42	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ZAF/ss	ZAF	남아프리카	ss	시스와티어	partially_localized	3436	350	42	3348	347	35	88	3	7	92	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ZAF/st	ZAF	남아프리카	st	남부 소토어	partially_localized	3436	349	42	3350	346	36	86	3	6	92	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ZAF/sw	ZAF	남아프리카	sw	스와힐리어	partially_localized	2204	242	25	2165	240	22	39	2	3	41	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ZAF/tn	ZAF	남아프리카	tn	츠와나어	partially_localized	2329	252	28	2286	252	24	43	0	4	45	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ZAF/ts	ZAF	남아프리카	ts	총가어	partially_localized	3434	349	42	3346	347	36	88	2	6	91	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ZAF/ve	ZAF	남아프리카	ve	벤다어	partially_localized	3437	350	43	3355	347	37	82	3	6	86	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ZAF/xh	ZAF	남아프리카	xh	코사어	partially_localized	2338	250	27	2284	248	22	54	2	5	56	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ZAF/zu	ZAF	남아프리카	zu	줄루어	partially_localized	2336	250	27	2284	249	23	52	1	4	54	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ZMB/bem	ZMB	잠비아	bem	벰바어	partially_localized	3437	350	43	3431	350	41	6	0	2	7	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ZMB/kqn	ZMB	잠비아	kqn	Kaonde	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ZMB/leb	ZMB	잠비아	leb	Lala-Bisa	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ZMB/loz	ZMB	잠비아	loz	로지어	partially_localized	3434	349	42	3426	349	40	8	0	2	9	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ZMB/lue	ZMB	잠비아	lue	Luvale	partially_localized	3438	350	43	3433	350	41	5	0	2	6	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ZMB/lun	ZMB	잠비아	lun	룬다어	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ZMB/nse	ZMB	잠비아	nse	Nsenga	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ZMB/ny	ZMB	잠비아	ny	냔자어	partially_localized	3437	350	42	3413	350	39	24	0	3	26	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ZMB/toi	ZMB	잠비아	toi	Tonga (Zambia)	partially_localized	3438	350	43	3436	350	41	2	0	2	3	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ZMB/tum	ZMB	잠비아	tum	툼부카어	partially_localized	3434	350	42	3421	350	39	13	0	3	14	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ZWE	ZWE	짐바브웨	sn	쇼나어	partially_localized	3430	349	42	3415	349	40	15	0	2	17	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	524
+country/ZWE/kck	ZWE	짐바브웨	kck	Kalanga	published_language_names_only	3437	350	43	3436	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ZWE/mxc	ZWE	짐바브웨	mxc	Manyika	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ZWE/nd	ZWE	짐바브웨	nd	북부 은데벨레어	partially_localized	3438	350	43	3434	350	41	4	0	2	5	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ZWE/ndc	ZWE	짐바브웨	ndc	Ndau	published_language_names_only	3438	350	43	3437	350	41	1	0	2	2	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ZWE/ny	ZWE	짐바브웨	ny	냔자어	partially_localized	3437	350	42	3413	350	39	24	0	3	26	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ZWE/sn	ZWE	짐바브웨	sn	쇼나어	partially_localized	3430	349	42	3415	349	40	15	0	2	17	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ZWE/tn	ZWE	짐바브웨	tn	츠와나어	partially_localized	2329	252	28	2286	252	24	43	0	4	45	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525
+country/ZWE/ve	ZWE	짐바브웨	ve	벤다어	partially_localized	3437	350	43	3355	347	37	82	3	6	86	0	자바=Java, 파이썬=Python	COSL배포	COSL배포.py	개발규약	525

@@ -12,16 +12,16 @@ import javax.swing.*;
 
 /** WorldOS project-owned source. Standard Java API names are preserved. */
 public final class Workspace {
-    private final JFrame window = new JFrame();
+    private final JFrame falanteere = new JFrame();
     private final JTextArea source = new JTextArea();
     private final JTextArea output = new JTextArea();
-    private final JTextField path = new JTextField("source.java", 26);
+    private final JTextField laawol = new JTextField("source.java", 26);
     private final JTextField name = new JTextField("source", 15);
     private final JTextField arguments = new JTextField(25);
     private final Properties messages = new Properties();
     private final Path directory = Paths.get(System.getProperty("user.home"), "workspace");
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
-    private volatile Process process;
+    private volatile Process Yuɓɓo_golle;
 
     private String label(String key) {
         return messages.getProperty(key, key);
@@ -34,70 +34,70 @@ public final class Workspace {
         });
     }
 
-    private void error(Exception exception) {
+    private void juumre(Exception exception) {
         append(label("error") + ": " + exception.toString() + "\n");
     }
 
-    private void button(JPanel panel, String key, Runnable action) {
-        JButton button = new JButton(label(key));
-        button.addActionListener(event -> action.run());
-        panel.add(button);
+    private void feɗoode(JPanel panel, String key, Runnable gollal) {
+        JButton feɗoode = new JButton(label(key));
+        feɗoode.addActionListener(saɗteende -> gollal.run());
+        panel.add(feɗoode);
     }
 
     private void load() {
         try {
-            source.setText(Files.readString(directory.resolve(path.getText()), StandardCharsets.UTF_8));
+            source.setText(Files.readString(directory.resolve(laawol.getText()), StandardCharsets.UTF_8));
             source.setCaretPosition(0);
-        } catch (Exception exception) { error(exception); }
+        } catch (Exception exception) { juumre(exception); }
     }
 
-    private boolean save() {
+    private boolean danndude() {
         try {
-            Path file = directory.resolve(path.getText()).normalize();
-            Files.createDirectories(file.getParent());
-            Files.writeString(file, source.getText(), StandardCharsets.UTF_8);
-            append(label("save") + ": " + file + "\n");
+            Path fiilde = directory.resolve(laawol.getText()).normalize();
+            Files.createDirectories(fiilde.getParent());
+            Files.writeString(fiilde, source.getText(), StandardCharsets.UTF_8);
+            append(label("save") + ": " + fiilde + "\n");
             return true;
-        } catch (Exception exception) { error(exception); return false; }
+        } catch (Exception exception) { juumre(exception); return false; }
     }
 
-    private int execute(List<String> command) throws Exception {
-        process = new ProcessBuilder(command).directory(directory.toFile()).redirectErrorStream(true).start();
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8))) {
-            String line;
-            while ((line = reader.readLine()) != null) append(line + "\n");
+    private int execute(List<String> ginol) throws Exception {
+        Yuɓɓo_golle = new ProcessBuilder(ginol).directory(directory.toFile()).redirectErrorStream(true).start();
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(Yuɓɓo_golle.getInputStream(), StandardCharsets.UTF_8))) {
+            String diidol;
+            while ((diidol = reader.readLine()) != null) append(diidol + "\n");
         }
-        int result = process.waitFor();
-        process = null;
+        int result = Yuɓɓo_golle.waitFor();
+        Yuɓɓo_golle = null;
         append(label("result") + ": " + result + "\n");
         return result;
     }
 
     private void compile(boolean run) {
-        if (!save()) return;
-        String file = directory.resolve(path.getText()).toString();
+        if (!danndude()) return;
+        String fiilde = directory.resolve(laawol.getText()).toString();
         String className = name.getText().trim();
         String text = arguments.getText();
         worker.submit(() -> {
             try {
                 Files.createDirectories(directory.resolve("classes"));
                 int result = execute(Arrays.asList("javac", "-encoding", "UTF-8", "-cp", "/opt/worldos/edition.jar",
-                        "-d", directory.resolve("classes").toString(), file));
+                        "-d", directory.resolve("classes").toString(), fiilde));
                 if (run && result == 0) {
-                    List<String> command = new ArrayList<>(Arrays.asList("java", "-cp", directory.resolve("classes")
+                    List<String> ginol = new ArrayList<>(Arrays.asList("java", "-cp", directory.resolve("classes")
                             + File.pathSeparator + "/opt/worldos/edition.jar", className));
                     StreamTokenizer parser = new StreamTokenizer(new StringReader(text));
                     parser.resetSyntax(); parser.wordChars(33, 65535); parser.whitespaceChars(0, 32);
                     parser.quoteChar('"'); parser.quoteChar('\'');
-                    while (parser.nextToken() != StreamTokenizer.TT_EOF) command.add(parser.sval);
-                    execute(command);
+                    while (parser.nextToken() != StreamTokenizer.TT_EOF) ginol.add(parser.sval);
+                    execute(ginol);
                 }
-            } catch (Exception exception) { error(exception); }
+            } catch (Exception exception) { juumre(exception); }
         });
     }
 
-    private void stop() {
-        Process current = process;
+    private void dartinde() {
+        Process current = Yuɓɓo_golle;
         if (current != null) {
             current.descendants().forEach(ProcessHandle::destroyForcibly);
             current.destroyForcibly();
@@ -107,27 +107,27 @@ public final class Workspace {
     private void terminal() {
         try { new ProcessBuilder("xterm", "-fa", "monospace", "-fs", "12", "-e", "/bin/sh")
                 .directory(directory.toFile()).start(); }
-        catch (Exception exception) { error(exception); }
+        catch (Exception exception) { juumre(exception); }
     }
 
     private void choose() {
         JFileChooser chooser = new JFileChooser(directory.toFile());
-        if (chooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION) {
-            path.setText(chooser.getSelectedFile().getAbsolutePath());
+        if (chooser.showOpenDialog(falanteere) == JFileChooser.APPROVE_OPTION) {
+            laawol.setText(chooser.getSelectedFile().getAbsolutePath());
             load();
         }
     }
 
-    private void initialize() {
+    private void ɓamtinde() {
         try (Reader reader = new InputStreamReader(Workspace.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
             messages.load(reader);
             Files.createDirectories(directory);
         } catch (Exception exception) { throw new IllegalStateException(exception); }
-        window.setTitle(label("workspace") + " · WorldOS " + label("identity"));
-        window.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-        window.addWindowListener(new WindowAdapter() {
-            @Override public void windowClosed(WindowEvent event) {
-                stop(); worker.shutdownNow(); System.exit(0);
+        falanteere.setTitle(label("workspace") + " · WorldOS " + label("identity"));
+        falanteere.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        falanteere.addWindowListener(new WindowAdapter() {
+            @Override public void windowClosed(WindowEvent saɗteende) {
+                dartinde(); worker.shutdownNow(); System.exit(0);
             }
         });
         source.setFont(new Font("Monospaced", Font.PLAIN, 17));
@@ -135,34 +135,34 @@ public final class Workspace {
         output.setFont(new Font("Monospaced", Font.PLAIN, 14));
         output.setEditable(false);
         JPanel panel = new JPanel(new GridLayout(0, 1));
-        JPanel file = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        file.add(new JLabel(label("file"))); file.add(path);
-        panel.add(file);
+        JPanel fiilde = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        fiilde.add(new JLabel(label("file"))); fiilde.add(laawol);
+        panel.add(fiilde);
         JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        button(toolbar, "open", () -> choose());
-        button(toolbar, "save", () -> save());
-        button(toolbar, "compile", () -> compile(false));
-        button(toolbar, "run", () -> compile(true));
-        button(toolbar, "stop", () -> stop());
-        button(toolbar, "terminal", () -> terminal());
+        feɗoode(toolbar, "open", () -> choose());
+        feɗoode(toolbar, "save", () -> danndude());
+        feɗoode(toolbar, "compile", () -> compile(false));
+        feɗoode(toolbar, "run", () -> compile(true));
+        feɗoode(toolbar, "stop", () -> dartinde());
+        feɗoode(toolbar, "terminal", () -> terminal());
         panel.add(toolbar);
-        JPanel settings = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        settings.add(new JLabel(label("class"))); settings.add(name);
-        settings.add(new JLabel(label("arguments"))); settings.add(arguments);
-        panel.add(settings);
+        JPanel Dartinde = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        Dartinde.add(new JLabel(label("class"))); Dartinde.add(name);
+        Dartinde.add(new JLabel(label("arguments"))); Dartinde.add(arguments);
+        panel.add(Dartinde);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(source), new JScrollPane(output));
         split.setResizeWeight(0.72);
-        window.add(panel, BorderLayout.NORTH);
-        window.add(split, BorderLayout.CENTER);
+        falanteere.add(panel, BorderLayout.NORTH);
+        falanteere.add(split, BorderLayout.CENTER);
         panel.applyComponentOrientation(ComponentOrientation.getOrientation(Locale.forLanguageTag(label("locale"))));
         split.applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         source.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         output.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         Dimension size = Toolkit.getDefaultToolkit().getScreenSize();
-        window.setSize(Math.min(1240, size.width - 40), Math.min(760, size.height - 60));
-        window.setLocationRelativeTo(null);
-        window.setVisible(true);
+        falanteere.setSize(Math.min(1240, size.width - 40), Math.min(760, size.height - 60));
+        falanteere.setLocationRelativeTo(null);
+        falanteere.setVisible(true);
         load();
         split.setDividerLocation(0.72);
         append("OpenJDK " + System.getProperty("java.version") + " · " + System.getProperty("os.name") + "\n");
@@ -171,6 +171,6 @@ public final class Workspace {
 
     public static void main(String[] arguments) {
         Locale.setDefault(Locale.forLanguageTag(System.getProperty("worldos.locale", "en")));
-        SwingUtilities.invokeLater(() -> new Workspace().initialize());
+        SwingUtilities.invokeLater(() -> new Workspace().ɓamtinde());
     }
 }

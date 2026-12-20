@@ -12,7 +12,7 @@ import zipfile
 
 def оқу_енгізу_аты(path):
     """Read this_class, accepting all current constant-pool tags."""
-    from 컴파일러 import 자료읽기, 수정유티에프해독, құрастыру_қатесі
+    from компилятор import 자료읽기, 수정유티에프해독, құрастыру_қатесі
     r = 자료읽기(Path(path).read_bytes())
     if r.수('I') != 0xcafebabe:
         raise құрастыру_қатесі('Java оқу_мән 표식이 아님: ' + str(path))
@@ -52,7 +52,7 @@ def c문자열(text):
 
 
 def жасау_енгізу(args):
-    from 컴파일러 import құрастыру_қатесі
+    from компилятор import құрастыру_қатесі
     output = Path(args.output).absolute()
     if ':' in str(output):
         raise құрастыру_қатесі('орындау_пәрмен Файл 경로에는 Java оқу_мән Жол_2 구분자인 콜론(:)을 사용할 수 없음')
@@ -86,7 +86,7 @@ def жасау_енгізу(args):
         for i, p in enumerate(inputs + dependencies):
             if p.is_dir():
                 if p == output.parent or p in output.parents:
-                    raise құрастыру_қатесі('Шығысы 디렉터리를 포함한 입력 디렉터리는 사용할 수 없음')
+                    raise құрастыру_қатесі('Шығысы 디렉터리를 포함한 Кіріс 디렉터리는 사용할 수 없음')
                 dest = lib / ('dependency-' + str(i))
                 shutil.copytree(str(p), str(dest), symlinks=False)
                 paths.append(str(dest.relative_to(app)))
@@ -106,7 +106,7 @@ def жасау_енгізу(args):
                 shutil.copy2(str(p), str(dest))
                 paths.append(str(dest.relative_to(app)))
             else:
-                raise құрастыру_қатесі('тіреу_мән 입력: .java, .class, .jar, оқу_мән/리소스 디렉터리')
+                raise құрастыру_қатесі('тіреу_мән Кіріс: .java, .class, .jar, оқу_мән/리소스 디렉터리')
             if p.is_file():
                 digests[str(p)] = hashlib.sha256(p.read_bytes()).hexdigest()
         if sources:

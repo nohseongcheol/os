@@ -5,7 +5,7 @@
 #include <string.h>
 #include <stdint.h>
 static uint32_t 저장기[0x10000/4];
-#define 유선저장기(주소) 저장기[(주소)/4]
+#define 유선저장기(Adresse) 저장기[(Adresse)/4]
 #define JKOROS_GENET_TEST 1
 #include "../통신망/유선망.c"
 static uintptr_t 시각;
@@ -13,16 +13,16 @@ static int 물리작동=1,실물=1,들어온수;
 static unsigned short 물리값[32];
 uintptr_t 보드밀리초(void){
     uint32_t 말=유선저장기(0xe14);
-    if(물리작동&&(말&(1u<<29))){unsigned 주소=(말>>21)&31,번호=(말>>16)&31;
-        if(주소!=1)유선저장기(0xe14)=1<<28;
+    if(물리작동&&(말&(1u<<29))){unsigned Adresse=(말>>21)&31,번호=(말>>16)&31;
+        if(Adresse!=1)유선저장기(0xe14)=1<<28;
         else{if(((말>>26)&3)==1)물리값[번호]=말&65535;유선저장기(0xe14)=물리값[번호];}}
     return 시각++;
 }
 int 보드실물(void){return 실물;}
-int 보드기계주소(unsigned char *주소){const unsigned char 값[]={2,1,2,3,4,5};memcpy(주소,값,6);return 1;}
+int 보드기계주소(unsigned char *Adresse){const unsigned char Valore[]={2,1,2,3,4,5};memcpy(Adresse,Valore,6);return 1;}
 void netif_set_link_up(struct netif *장치){장치->flags|=NETIF_FLAG_LINK_UP;}
 void netif_set_link_down(struct netif *장치){장치->flags&=~NETIF_FLAG_LINK_UP;}
-err_t etharp_output(struct netif *장치,struct pbuf *전문,const ip4_addr_t *주소){(void)장치;(void)전문;(void)주소;return ERR_OK;}
+err_t etharp_output(struct netif *장치,struct pbuf *전문,const ip4_addr_t *Adresse){(void)장치;(void)전문;(void)Adresse;return ERR_OK;}
 struct pbuf *pbuf_alloc(pbuf_layer 층,u16_t 수,pbuf_type 종류){
     (void)층;(void)종류;struct pbuf *자료=calloc(1,sizeof(*자료)+수);assert(자료);자료->payload=자료+1;자료->len=자료->tot_len=수;return 자료;
 }
@@ -52,3 +52,5 @@ int main(void){
     물리작동=0;assert(물리전송(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));

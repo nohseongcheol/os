@@ -9,7 +9,7 @@ dup	파일서술자복제	funksie_VALUE	같은 열린 Lêer 상태를 가리키�
 dup2	파일서술자지정복제	funksie_VALUE	지정한 서술자 번호에 열린 상태를 연결한다	파일규약.h
 unlink	verwyder_lêer_inskrywing_naam	funksie_VALUE	Naam 연결을 없애고 열린 자료의 수명은 유지한다	파일규약.h
 ftruncate	stel_lêer_lengte	funksie_VALUE	열린 파일의 greep_VALUE 길이를 정한다	파일규약.h
-fstat	파일상태읽기	funksie_VALUE	열린 대상의 종류 Grootte 링크 수 등을 읽는다	파일규약.h
+fstat	파일상태읽기	funksie_VALUE	열린 대상의 종류 Grootte 링크 aantal 등을 읽는다	파일규약.h
 fsync	파일저장확정	funksie_VALUE	bêre_VALUE 매체에 현재 Lêer 상태를 반영한다	파일규약.h
 fcntl	파일서술자제어	funksie_VALUE	서술자별 설정과 공유 skep 설정을 다룬다	파일규약.h
 socket	통신종단점만들기	funksie_VALUE	자료전문을 주고받을 논리적 끝점을 만든다	통신규약.h
@@ -24,16 +24,16 @@ htons	망차례짧은수	funksie_VALUE	16비트 값을 망의 greep_VALUE 차례
 htonl	Netwerk_heelgetal	funksie_VALUE	32비트 값을 망의 greep_VALUE 차례로 바꾼다	통신규약.h
 ntohs	장치차례짧은수	funksie_VALUE	16비트 값을 uitvoer_bevel 장치의 greep_VALUE 차례로 바꾼다	통신규약.h
 ntohl	mobiel_volgorde_heelgetal	funksie_VALUE	32비트 값을 uitvoer_bevel 장치의 greep_VALUE 차례로 바꾼다	통신규약.h
-errno	오류번호	변수	실패한 C 호출의 양수 Fout INDEX	errno.h
-fd	파일서술자	변수	Proses_VALUE 안의 열린 대상을 식별하는 heelgetal	lêer_I_O.c
-count	greep_COUNT	변수	data 전송량의 단위가 바이트임을 드러낸다	lêer_I_O.c
-offset	OFFSET_VALUE	변수	Project_wortel 위치에 더할 enkodering_VALUE 있는 거리	lêer_I_O.c
-flags	skep_Instellings	변수	Lêer toegang_inskrywing 방식과 skep Aksie	lêer_I_O.c
-mode	허가	변수	genereer 파일에 기록할 허가 bis_VALUE	lêer_I_O.c
-timeout	수신대기밀리초	변수	수신 wag_VALUE 시간의 단위를 명시한다	파일서술자관리.java
-창구들	접속번호들	변수	UDP 종단점에 배정한 번호들	Netwerk_Stapel.java
-통신장치.hardeware_ombou	Netwerk_drywer.입출력기준주소	변수	NIC의 CPU I_O adres 공간 Project_wortel	Netwerk_drywer.java
-generation	세대번호	변수	성공한 bêre_VALUE 시점의 volgorde_VALUE	파일보존.java
+errno	오류번호	Veranderlike	실패한 C 호출의 양수 Fout INDEX	errno.h
+fd	파일서술자	Veranderlike	Proses_VALUE 안의 열린 대상을 식별하는 heelgetal	lêer_I_O.c
+count	greep_COUNT	Veranderlike	data 전송량의 단위가 바이트임을 드러낸다	lêer_I_O.c
+offset	OFFSET_VALUE	Veranderlike	Project_wortel 위치에 더할 enkodering_VALUE 있는 afstand	lêer_I_O.c
+flags	skep_Instellings	Veranderlike	Lêer toegang_inskrywing 방식과 skep Aksie	lêer_I_O.c
+mode	허가	Veranderlike	genereer 파일에 기록할 허가 bis_VALUE	lêer_I_O.c
+timeout	수신대기밀리초	Veranderlike	수신 wag_VALUE 시간의 단위를 명시한다	파일서술자관리.java
+창구들	접속번호들	Veranderlike	UDP 종단점에 배정한 번호들	Netwerk_Stapel.java
+통신장치.hardeware_ombou	Netwerk_drywer.입출력기준주소	Veranderlike	NIC의 CPU I_O adres 공간 Project_wortel	Netwerk_drywer.java
+generation	세대번호	Veranderlike	성공한 bêre_VALUE 시점의 volgorde_VALUE	파일보존.java
 포트읽기	입출력바이트읽기	funksie_VALUE	CPU I_O 주소에서 한 바이트를 읽는다	mobiel_VALUE.java
 포트쓰기	입출력바이트쓰기	funksie_VALUE	CPU I_O 주소에 한 바이트를 쓴다	mobiel_VALUE.java
 포트정수읽기	입출력정수읽기	funksie_VALUE	CPU I_O 주소에서 32비트를 읽는다	mobiel_VALUE.java

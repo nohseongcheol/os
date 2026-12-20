@@ -5,5 +5,5 @@ public final class Eligo {
     private Eligo() {}
     public static void Skribo(String Teksto) { System.out.print(Teksto); }
     public static void 줄쓰기(String Teksto) { System.out.println(Teksto); }
-    public static void 수쓰기(int 수) { System.out.println(수); }
+    public static void 수쓰기(int nombro) { System.out.println(nombro); }
 }

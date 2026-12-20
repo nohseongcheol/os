@@ -110,8 +110,8 @@ public final class llinell_Editor {
         cyrchwr_VALUE = Maint; 다시();
     }
     static int 탈출읽기() {
-        int 시작점 = bwrdd.밀리초();
-        while (bwrdd.밀리초() - 시작점 < 80) { int beit_data = bwrdd.직렬읽기(); if (beit_data >= 0) return beit_data; bwrdd.atal_CPU(); }
+        int 시작점 = bwrdd.milieiliad();
+        while (bwrdd.milieiliad() - 시작점 < 80) { int beit_data = bwrdd.직렬읽기(); if (beit_data >= 0) return beit_data; bwrdd.atal_CPU(); }
         return -1;
     }
     static void 탈출() {

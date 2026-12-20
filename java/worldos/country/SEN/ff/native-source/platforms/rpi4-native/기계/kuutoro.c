@@ -36,7 +36,7 @@ extern int kuutoro_naatnude(uintptr_t naatnugol_toɓɓere, uintptr_t 쌓임공�
 extern void 사용자복귀(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t 뿌리주소[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t hakkunde[4][512] __attribute__((aligned(4096)));
 static uint64_t hello_Doggol[사용자쪽수] __attribute__((aligned(4096)));
 static uint8_t ɗaccitanɗe_Doggol[사용자쪽수];
 static int gonaa, fiilde_Doggol[16], 리눅스규약;
@@ -107,16 +107,16 @@ static void 시간제한시작(void) {
 }
 void 사용자체계준비(void) {
     for (unsigned 자료덩이 = 0; 자료덩이 < 4; 자료덩이++) {
-        뿌리주소[자료덩이] = (uintptr_t)가운데[자료덩이] | 3;
+        뿌리주소[자료덩이] = (uintptr_t)hakkunde[자료덩이] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t ñiiɓirde = ((uintptr_t)자료덩이 << 30) | ((uintptr_t)순번 << 21);
-            가운데[자료덩이][순번] = ñiiɓirde | 1 | 접근표시 | 사용자실행금지;
-            if (ñiiɓirde >= 0xfc000000ul) 가운데[자료덩이][순번] |= 권한실행금지; // Device-nGnRnE
-            else 가운데[자료덩이][순번] |= 보통기억; // Normal, non-cacheable
+            hakkunde[자료덩이][순번] = ñiiɓirde | 1 | 접근표시 | 사용자실행금지;
+            if (ñiiɓirde >= 0xfc000000ul) hakkunde[자료덩이][순번] |= 권한실행금지; // Device-nGnRnE
+            else hakkunde[자료덩이][순번] |= 보통기억; // Normal, non-cacheable
         }
     }
     for (unsigned 둘째값 = 0; 둘째값 < 사용자쪽수 / 512; 둘째값++)
-        가운데[0][(사용자바탕 >> 21) + 둘째값] = (uintptr_t)(hello_Doggol + 둘째값 * 512) | 3;
+        hakkunde[0][(사용자바탕 >> 21) + 둘째값] = (uintptr_t)(hello_Doggol + 둘째값 * 512) | 3;
     for (unsigned 순번 = 0; 순번 < 사용자쪽수; 순번++) hello_Doggol[순번] = (사용자바탕 + 순번 * hello_waylude_etannde) | aaluude_hello;
     uint64_t 기억속성저장값 = 0x4400, 주소변환제어 = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -147,7 +147,7 @@ void 사용자체계준비(void) {
 }
 
 typedef struct {
-    unsigned char 형식식별[16]; uint16_t 유형, 기계유형; uint32_t 판번호;
+    unsigned char 형식식별[16]; uint16_t 유형, 기계유형; uint32_t Yamre;
     uint64_t naatnugol_toɓɓere, 프로그램머리변위, 구역머리변위; uint32_t 설정비트;
     uint16_t 실행머리크기, tafirde_meetalol_hello_naatnugol_waylude_etannde, 프로그램머리개수, taƴre_meetalol_hello_naatnugol_waylude_etannde, 구역머리개수, taƴre_innde_taabal_joopirdu;
 } 실행파일머리;
@@ -167,9 +167,9 @@ static int 부가정보검사(const unsigned char *자료위치, size_t waylude_
         const unsigned char innde[] = {'J','K','O','R','O','S',0};
         int 일치 = 낱말들[0] == sizeof(innde) && 낱말들[1] == 4 && 낱말들[2] == 1;
         if (일치) for (unsigned 순번 = 0; 순번 < sizeof(innde); 순번++) if (자료위치[현재위치 + 순번] != innde[순번]) 일치 = 0;
-        uint32_t 판번호 = 0;
-        if (일치) memcpy(&판번호, 자료위치 + 현재위치 + 이름영역크기, 4);
-        if (일치 && 판번호 == 1) return 1;
+        uint32_t Yamre = 0;
+        if (일치) memcpy(&Yamre, 자료위치 + 현재위치 + 이름영역크기, 4);
+        if (일치 && Yamre == 1) return 1;
         현재위치 += 이름영역크기 + 설명크기;
     }
     return 0;
@@ -179,7 +179,7 @@ static int 실행파일검사(const unsigned char *keɓe, size_t waylude_etannde
     실행파일머리 실행머리; memcpy(&실행머리, keɓe, sizeof(실행머리));
     if (실행머리.형식식별[0] != 127 || 실행머리.형식식별[1] != 'E' || 실행머리.형식식별[2] != 'L' || 실행머리.형식식별[3] != 'F' ||
         실행머리.형식식별[4] != 2 || 실행머리.형식식별[5] != 1 || 실행머리.형식식별[6] != 1 || (실행머리.형식식별[7] != 0 && (!리눅스방식 || 실행머리.형식식별[7] != 3)) ||
-        실행머리.유형 != 2 || 실행머리.기계유형 != 183 || 실행머리.판번호 != 1 || 실행머리.설정비트 || 실행머리.실행머리크기 != sizeof(실행머리) ||
+        실행머리.유형 != 2 || 실행머리.기계유형 != 183 || 실행머리.Yamre != 1 || 실행머리.설정비트 || 실행머리.실행머리크기 != sizeof(실행머리) ||
         실행머리.tafirde_meetalol_hello_naatnugol_waylude_etannde != sizeof(실행파일구획) || !실행머리.프로그램머리개수 || 실행머리.프로그램머리개수 > 16 ||
         실행머리.프로그램머리변위 < sizeof(실행머리) || !포함된범위(실행머리.프로그램머리변위, (uint64_t)실행머리.프로그램머리개수 * sizeof(실행파일구획), waylude_etannde)) return 사용자실행파일오류;
     uint8_t 사용량[(kuutoro_natal_taƴde - 사용자바탕) / hello_waylude_etannde] = {0};
@@ -363,7 +363,7 @@ static intptr_t 자체체계호출(kuutoro_taƴtinnde *fiilde_naatnugol) {
         결과=(int32_t)보드글자읽기();
         if(결과==-4096)return 결과;
         시간제한시작();return 결과<0?-11:결과;
-    case 17: { // 유한한 협력 대기: 통신 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
+    case 17: { // 유한한 협력 대기: jokkondiral 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
         if (첫째값 > 100) return -22;
         uint64_t 끝시각 = montor_njaru() + 진동수 * 첫째값 / 1000;
         do { 통신망살피기(); 파일전송살피기(); __asm__ volatile("yield"); } while (montor_njaru() < 끝시각);
@@ -384,7 +384,7 @@ static intptr_t 자체체계호출(kuutoro_taƴtinnde *fiilde_naatnugol) {
     case 21:
         if(문자값>127)return -22;if(!사용자범위(둘째값,문자값*sizeof(uint32_t),0))return -14;
         return 화면글(소유자,첫째값,(const uint32_t *)둘째값,문자값);
-    case 22: // 화면 waylude_etannde ɗaɓɓal_njaru: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // peewnoowo waylude_etannde ɗaɓɓal_njaru: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(kuutoro_taƴtinnde *fiilde_naatnugol) {
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(kuutoro_taƴtinnde *fiilde_naatnugol) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(fiilde_naatnugol) : 자체체계호출(fiilde_naatnugol);
 }
 static void 커널돌아가기(kuutoro_taƴtinnde *fiilde_naatnugol, int 결과) {
@@ -581,3 +581,14 @@ uintptr_t 보드사용자검사(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].keɓe, 잘못된실행항목들[순번].waylude_etannde) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(보드사용자검사) board_user_validate __attribute__((alias("보드사용자검사")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드사용자실행) board_user_run __attribute__((alias("보드사용자실행")));
+extern __typeof__(보드사용자제어) board_user_control __attribute__((alias("보드사용자제어")));
+extern __typeof__(보드사용자파일) board_user_file __attribute__((alias("보드사용자파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자예외) user_exception __attribute__((alias("사용자예외")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

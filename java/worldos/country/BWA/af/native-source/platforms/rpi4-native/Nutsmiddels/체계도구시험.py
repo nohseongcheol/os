@@ -22,10 +22,10 @@ def Loop():
     ontleder_48ee4b1b=argparse.ArgumentParser();ontleder_48ee4b1b.add_argument('--edition',type=Path);ontleder_48ee4b1b.add_argument('--output',type=Path);ontleder_48ee4b1b.add_argument('--poweroff-only',action='store_true');인수=ontleder_48ee4b1b.parse_args()
     Project_wortel=Path(__file__).resolve().parents[1];Instellings={};naam_tabel={}
     if 인수.edition:
-        나라=인수.edition.resolve();Instellings=json.loads((나라/'native.json').read_text());naam_tabel=Instellings['identifiers'];Project_wortel=나라/Instellings['source']/Instellings['native']
+        land=인수.edition.resolve();Instellings=json.loads((land/'native.json').read_text());naam_tabel=Instellings['identifiers'];Project_wortel=land/Instellings['source']/Instellings['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        hou=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(land/'native-edition.py'),'check'])
+        hou=land/'host/qemu'
         if hou.is_file():os.environ['QEMU_AARCH64']=str(hou)
     Nutsmiddels=Project_wortel/Path(Instellings.get('runner','Nutsmiddels/uitvoer_bevel.py')).parent
     sys.path.insert(0,str(Nutsmiddels))
@@ -49,13 +49,13 @@ def Loop():
     with tempfile.TemporaryDirectory(prefix='native-system-') as 임시:
         kontrole_pad=Path(임시)/'qmp.sock'
         while True:
-            with socket.socket() as Soek_VALUE:Soek_VALUE.bind(('127.0.0.1',0));접속번호=Soek_VALUE.getsockname()[1]
-            if not 50000<=접속번호<=50007:break
-        with brug_TYPE(접속번호,lê_vas=True,gas_adres=ipTestText('10.0.2.20'),hou_adres='127.0.0.2') as brug_VALUE:
+            with socket.socket() as Soek_VALUE:Soek_VALUE.bind(('127.0.0.1',0));Poortnommer=Soek_VALUE.getsockname()[1]
+            if not 50000<=Poortnommer<=50007:break
+        with brug_TYPE(Poortnommer,lê_vas=True,gas_adres=ipTestText('10.0.2.20'),hou_adres='127.0.0.2') as brug_VALUE:
             Proses_VALUE=subprocess.Popen(Opdrag()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(kontrole_pad)]+brug_VALUE.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             kies_item=selectors.DefaultSelector();kies_item.register(Proses_VALUE.stdout,selectors.EVENT_READ)
-            def 받기(wys_VALUE,Loop=0,제한=45):
-                끝=time.monotonic()+제한
+            def 받기(wys_VALUE,Loop=0,Limiet=45):
+                끝=time.monotonic()+Limiet
                 while wys_VALUE not in LOG_ry[Loop:]:
                     if time.monotonic()>끝 or Proses_VALUE.poll() is not None:raise AssertionError('Missing '+repr(wys_VALUE)+'\n'+LOG_ry[Loop:].decode('utf-8','replace'))
                     for Sleutel_VALUE,_ in kies_item.select(.1):
@@ -98,7 +98,7 @@ def Loop():
                     verifieer(alias_VALUE['netstat'],'10.0.2.20:21','LISTEN');verifieer('ss','LISTEN')
                     verifieer('ipconfig set 10.0.2.21 255.255.255.0 10.0.2.2','Fout -16')
                     with ftplib.FTP() as kliënt_VALUE:
-                        kliënt_VALUE.connect('127.0.0.2',접속번호,timeout=20);kliënt_VALUE.login();data=b'Network address was changed in the guest.\n'
+                        kliënt_VALUE.connect('127.0.0.2',Poortnommer,timeout=20);kliënt_VALUE.login();data=b'Network address was changed in the guest.\n'
                         kliënt_VALUE.storbinary('STOR net-state.txt',io.BytesIO(data));RECEIVED_data=bytearray();kliënt_VALUE.retrbinary('RETR net-state.txt',RECEIVED_data.extend);assert RECEIVED_data==data;kliënt_VALUE.delete('net-state.txt')
                     verifieer('ftpd stop','FTP stopped');verifieer('ipconfig set 10.0.2.15 255.255.255.0 10.0.2.2','inet 10.0.2.15')
                     verslag_VALUE['checks'].append('IPv4 validation, real address/link/route changes, ICMP success/timeout, FTP after IP change, socket table')

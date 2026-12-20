@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** 제한된 interaktiv örtük 문법. 파이프는 순차 icra_etmək_əmr, 환경은 같은 셸에서 공유한다. */
 public final class örtük_sintaksis {
-    static int[] QAYNAQ = new int[4 * 4096], 종류 = new int[4 * 128], İcra_Et = new int[4 * 128], 끝 = new int[4 * 128];
+    static int[] QAYNAQ = new int[4 * 4096], tip = new int[4 * 128], İcra_Et = new int[4 * 128], 끝 = new int[4 * 128];
     static int[] 변수이름 = new int[16 * 32], 변수값 = new int[16 * 256], 이름길이 = new int[16], VALUE_uzunluq = new int[16];
     static int[] skript_VALUE = new int[4 * 16384];
     static int vəziyyət_VALUE, 깊이, 쓴수;
@@ -39,16 +39,16 @@ public final class örtük_sintaksis {
                     if (수치) { XƏTA("번호를 지정한 FAYL 서술자 giriş_çıxış 전환은 지원하지 않습니다"); return -1; }
                 }
             }
-            종류[xüsusi_simvol + 총수] = 자료종류; İcra_Et[xüsusi_simvol + 총수] = Başla_yerinə_qoymaq; 끝[xüsusi_simvol + 총수] = 현재자리; 총수++;
+            tip[xüsusi_simvol + 총수] = 자료종류; İcra_Et[xüsusi_simvol + 총수] = Başla_yerinə_qoymaq; 끝[xüsusi_simvol + 총수] = 현재자리; 총수++;
         }
         boolean 낱말 = false;
         for (int Loop_INDEX = 0; Loop_INDEX < 총수; Loop_INDEX++) {
-            int 임시값 = 종류[xüsusi_simvol + Loop_INDEX];
+            int 임시값 = tip[xüsusi_simvol + Loop_INDEX];
             if (임시값 == 0) 낱말 = true;
-            else if (임시값 >= 5) { if (++Loop_INDEX == 총수 || 종류[xüsusi_simvol + Loop_INDEX] != 0) { XƏTA("giriş_çıxış 전환에 FAYL 이름이 필요합니다"); return -1; } }
+            else if (임시값 >= 5) { if (++Loop_INDEX == 총수 || tip[xüsusi_simvol + Loop_INDEX] != 0) { XƏTA("giriş_çıxış 전환에 FAYL 이름이 필요합니다"); return -1; } }
             else { if (!낱말 || Loop_INDEX == 총수 - 1 && 임시값 != 1) { XƏTA("명령이 빠졌습니다"); return -1; } 낱말 = false; }
         }
-        if (총수 > 0 && !낱말 && 종류[xüsusi_simvol + 총수 - 1] != 1) { XƏTA("명령이 빠졌습니다"); return -1; }
+        if (총수 > 0 && !낱말 && tip[xüsusi_simvol + 총수 - 1] != 1) { XƏTA("명령이 빠졌습니다"); return -1; }
         return 총수;
     }
     static boolean 구간말(int[] verilənlər_ARRAY, int lokal_Başla, int daxiletmə_COUNT, String simvol_yerinə_qoymaq) {
@@ -126,17 +126,17 @@ public final class örtük_sintaksis {
         int 읽는자리 = 0, 조건성립 = 1;
         while (읽는자리 < 총수) {
             int Qrup_bitirmək = 읽는자리;
-            while (Qrup_bitirmək < 총수 && (종류[중첩깊이 * 128 + Qrup_bitirmək] == 0 || 종류[중첩깊이 * 128 + Qrup_bitirmək] >= 4)) Qrup_bitirmək++;
+            while (Qrup_bitirmək < 총수 && (tip[중첩깊이 * 128 + Qrup_bitirmək] == 0 || tip[중첩깊이 * 128 + Qrup_bitirmək] >= 4)) Qrup_bitirmək++;
             boolean icra_etmək = 조건성립 == 1 || 조건성립 == 2 && vəziyyət_VALUE == 0 || 조건성립 == 3 && vəziyyət_VALUE != 0;
             if (icra_etmək) {
                 boolean 이전자리 = false;
                 while (읽는자리 < Qrup_bitirmək) {
-                    int Sonrakı_yerinə_qoymaq = 읽는자리; while (Sonrakı_yerinə_qoymaq < Qrup_bitirmək && 종류[중첩깊이 * 128 + Sonrakı_yerinə_qoymaq] != 4) Sonrakı_yerinə_qoymaq++;
+                    int Sonrakı_yerinə_qoymaq = 읽는자리; while (Sonrakı_yerinə_qoymaq < Qrup_bitirmək && tip[중첩깊이 * 128 + Sonrakı_yerinə_qoymaq] != 4) Sonrakı_yerinə_qoymaq++;
                     boolean QOŞUN_axın = Sonrakı_yerinə_qoymaq < Qrup_bitirmək; int 입력쪽 = -1, 출력쪽 = -1, 출력방식 = 0;
                     명령해석기.nişan_COUNT = 0; 쓴수 = 0; genişlənmə_səhv = false;
                     for (int Loop_INDEX = 읽는자리; Loop_INDEX < Sonrakı_yerinə_qoymaq; Loop_INDEX++) {
-                        int 자료종류 = 종류[중첩깊이 * 128 + Loop_INDEX];
-                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { XƏTA("입력 전환이 겹쳤습니다"); return; } 입력쪽 = ++Loop_INDEX; } else { if (출력쪽 >= 0) { XƏTA("출력 전환이 겹쳤습니다"); return; } 출력쪽 = ++Loop_INDEX; 출력방식 = 자료종류; } continue; }
+                        int 자료종류 = tip[중첩깊이 * 128 + Loop_INDEX];
+                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { XƏTA("giriş 전환이 겹쳤습니다"); return; } 입력쪽 = ++Loop_INDEX; } else { if (출력쪽 >= 0) { XƏTA("çıxış 전환이 겹쳤습니다"); return; } 출력쪽 = ++Loop_INDEX; 출력방식 = 자료종류; } continue; }
                         if (명령해석기.nişan_COUNT == 32) { XƏTA("인수가 너무 많습니다"); return; }
                         int arqument_INDEX = 명령해석기.nişan_COUNT++; 명령해석기.시작점[arqument_INDEX] = 쓴수;
                         if (!Söz_VALUE(Loop_INDEX, 중첩깊이)) return;
@@ -166,7 +166,7 @@ public final class örtük_sintaksis {
                     이전자리 = true; 읽는자리 = Sonrakı_yerinə_qoymaq + 1;
                 }
             }
-            if (Qrup_bitirmək < 총수) 조건성립 = 종류[중첩깊이 * 128 + Qrup_bitirmək];
+            if (Qrup_bitirmək < 총수) 조건성립 = tip[중첩깊이 * 128 + Qrup_bitirmək];
             읽는자리 = Qrup_bitirmək + 1;
         }
     }

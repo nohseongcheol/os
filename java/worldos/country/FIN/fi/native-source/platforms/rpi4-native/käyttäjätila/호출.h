@@ -2,7 +2,7 @@
 #define alkuperäinen_käyttäjä_KUTSU_otsikko
 #include <stdint.h>
 #include <stddef.h>
-// JKOROS ABI v1: x8=호출 INDEKSI, x0..x5=argumentit, x0=TULOS/음수 VIRHE. Linux ABI 아님.
+// JKOROS ABI v1: x8=호출 INDEKSI, x0..x5=argumentit, x0=TULOS/Negatiivinen VIRHE. Linux ABI 아님.
 static inline intptr_t 사용자호출(uintptr_t INDEKSI, uintptr_t 가, uintptr_t SEKUNNIT_operandi, uintptr_t 다,
                                 uintptr_t 라, uintptr_t 마, uintptr_t 바) {
     register uintptr_t rekisteri_nolla __asm__("x0") = 가;

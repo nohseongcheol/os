@@ -51,10 +51,10 @@ public final class 파일서술자관리 {
     // C 경로는 NUL 끝 baete_Boleng 문자열이다. 루트의 한 이름만 지원한다.
     static int 경로읽기(int aterese) {
         if (!실행관리.faelekhutshwe_ya_media(aterese, 1)) return -14;
-        int 위치 = mobaele_Boleng.기억읽기(aterese) == '/' ? 1 : 0;
+        int felo = mobaele_Boleng.기억읽기(aterese) == '/' ? 1 : 0;
         for (int boleele_Boleng = 0; boleele_Boleng < 64; boleele_Boleng++) {
-            if (!실행관리.faelekhutshwe_ya_media(aterese + 위치 + boleele_Boleng, 1)) return -14;
-            int Boleng = mobaele_Boleng.기억읽기(aterese + 위치 + boleele_Boleng);
+            if (!실행관리.faelekhutshwe_ya_media(aterese + felo + boleele_Boleng, 1)) return -14;
+            int Boleng = mobaele_Boleng.기억읽기(aterese + felo + boleele_Boleng);
             tsela_leina[boleele_Boleng] = Boleng;
             if (Boleng == 0) return boleele_Boleng == 0 ? -2 : (memori_setsamaisadifaele.tlhola_leina(tsela_leina, boleele_Boleng) ? boleele_Boleng : -22);
             if (Boleng == '/') return -20;
@@ -72,8 +72,8 @@ public final class 파일서술자관리 {
         int 서술자 = 빈서술자(0), 기술 = lolea_mokgwakamogelo();
         if (서술자 < 0 || 기술 < 0) return -24;
         if (faele == -2) {
-            int 결과 = memori_setsamaisadifaele.Store_Boleng(tsela_leina, boleele_Boleng, tsela_leina, 0);
-            if (결과 < 0) return 결과;
+            int botso = memori_setsamaisadifaele.Store_Boleng(tsela_leina, boleele_Boleng, tsela_leina, 0);
+            if (botso < 0) return botso;
             faele = memori_setsamaisadifaele.batla_tsenyo(tsela_leina, boleele_Boleng);
             memori_setsamaisadifaele.허가들[faele] = 허가 & 511;
         }
@@ -105,10 +105,10 @@ public final class 파일서술자관리 {
             }
             return 받은수;
         }
-        int faele = setotwa[기술], 위치 = 파일위치[기술];
-        if (위치 >= memori_setsamaisadifaele.lekanya_lenaane[faele]) return 0;
-        if (boleele_Boleng > memori_setsamaisadifaele.lekanya_lenaane[faele] - 위치) boleele_Boleng = memori_setsamaisadifaele.lekanya_lenaane[faele] - 위치;
-        int 원본주소 = mobaele_Boleng.faele_memori() + faele * memori_setsamaisadifaele.최대크기 + 위치;
+        int faele = setotwa[기술], felo = 파일위치[기술];
+        if (felo >= memori_setsamaisadifaele.lekanya_lenaane[faele]) return 0;
+        if (boleele_Boleng > memori_setsamaisadifaele.lekanya_lenaane[faele] - felo) boleele_Boleng = memori_setsamaisadifaele.lekanya_lenaane[faele] - felo;
+        int 원본주소 = mobaele_Boleng.faele_memori() + faele * memori_setsamaisadifaele.최대크기 + felo;
         for (int tshupane = 0; tshupane < boleele_Boleng; tshupane++) mobaele_Boleng.kwala_memori(tshedimosetso_aterese + tshupane, mobaele_Boleng.기억읽기(원본주소 + tshupane));
         파일위치[기술] += boleele_Boleng;
         return boleele_Boleng;
@@ -129,14 +129,14 @@ public final class 파일서술자관리 {
             return boleele_Boleng;
         }
         int faele = setotwa[기술], lekanya = memori_setsamaisadifaele.lekanya_lenaane[faele];
-        int 위치 = (bula_Diseting[기술] & 이어쓰기) != 0 ? lekanya : 파일위치[기술];
-        if (위치 >= memori_setsamaisadifaele.최대크기) return -27;
-        if (boleele_Boleng > memori_setsamaisadifaele.최대크기 - 위치) boleele_Boleng = memori_setsamaisadifaele.최대크기 - 위치;
+        int felo = (bula_Diseting[기술] & 이어쓰기) != 0 ? lekanya : 파일위치[기술];
+        if (felo >= memori_setsamaisadifaele.최대크기) return -27;
+        if (boleele_Boleng > memori_setsamaisadifaele.최대크기 - felo) boleele_Boleng = memori_setsamaisadifaele.최대크기 - felo;
         int bogorogelo_aterese = mobaele_Boleng.faele_memori() + faele * memori_setsamaisadifaele.최대크기;
-        for (int tshupane = lekanya; tshupane < 위치; tshupane++) mobaele_Boleng.kwala_memori(bogorogelo_aterese + tshupane, 0);
-        for (int tshupane = 0; tshupane < boleele_Boleng; tshupane++) mobaele_Boleng.kwala_memori(bogorogelo_aterese + 위치 + tshupane, mobaele_Boleng.기억읽기(tshedimosetso_aterese + tshupane));
-        파일위치[기술] = 위치 + boleele_Boleng;
-        if (위치 + boleele_Boleng > lekanya) memori_setsamaisadifaele.lekanya_lenaane[faele] = 위치 + boleele_Boleng;
+        for (int tshupane = lekanya; tshupane < felo; tshupane++) mobaele_Boleng.kwala_memori(bogorogelo_aterese + tshupane, 0);
+        for (int tshupane = 0; tshupane < boleele_Boleng; tshupane++) mobaele_Boleng.kwala_memori(bogorogelo_aterese + felo + tshupane, mobaele_Boleng.기억읽기(tshedimosetso_aterese + tshupane));
+        파일위치[기술] = felo + boleele_Boleng;
+        if (felo + boleele_Boleng > lekanya) memori_setsamaisadifaele.lekanya_lenaane[faele] = felo + boleele_Boleng;
         return boleele_Boleng;
     }
     static int batla_faele(int 서술자, int Baya_ka_Tekatekanyo_Boleng, int 기준) {
@@ -231,22 +231,22 @@ public final class 파일서술자관리 {
     static int BIND_aterese(int 서술자, int aterese, int boleele_Boleng) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        int 결과 = tlhola_aterese(aterese, boleele_Boleng);
-        if (결과 < 0) return 결과;
+        int botso = tlhola_aterese(aterese, boleele_Boleng);
+        if (botso < 0) return botso;
         if (Neteweke_mokgwakamogelo[기술] != 0) return -22;
         int Neteweke_aterese = aterese_32(aterese + 4);
         if (Neteweke_aterese != 0 && Neteweke_aterese != Neteweke_kokoanyodinepe.내주소) return -99;
         int 접속번호 = mobaele_Boleng.기억읽기(aterese + 2) << 8 | mobaele_Boleng.기억읽기(aterese + 3);
-        결과 = Neteweke_kokoanyodinepe.bula(접속번호);
-        if (결과 < 0) return 결과;
-        Neteweke_mokgwakamogelo[기술] = 결과; setotwa[기술] = Neteweke_aterese;
+        botso = Neteweke_kokoanyodinepe.bula(접속번호);
+        if (botso < 0) return botso;
+        Neteweke_mokgwakamogelo[기술] = botso; setotwa[기술] = Neteweke_aterese;
         return 0;
     }
     static int 자동묶기(int 기술) {
         if (Neteweke_mokgwakamogelo[기술] != 0) return 0;
-        int 결과 = Neteweke_kokoanyodinepe.bula(0);
-        if (결과 < 0) return 결과;
-        Neteweke_mokgwakamogelo[기술] = 결과;
+        int botso = Neteweke_kokoanyodinepe.bula(0);
+        if (botso < 0) return botso;
+        Neteweke_mokgwakamogelo[기술] = botso;
         return 0;
     }
     // sendto/recvfrom의 마지막 두 인자는 8바이트 요청 구조체로 전달한다.
@@ -258,12 +258,12 @@ public final class 파일서술자관리 {
         if (boleele_Boleng != 0 && !실행관리.faelekhutshwe_ya_media(tshedimosetso_aterese, boleele_Boleng)) return -14;
         if (!실행관리.faelekhutshwe_ya_media(요청주소, 8)) return -14;
         int aterese = 실행관리.수(요청주소);
-        int 결과 = tlhola_aterese(aterese, 실행관리.수(요청주소 + 4));
-        if (결과 < 0) return 결과;
+        int botso = tlhola_aterese(aterese, 실행관리.수(요청주소 + 4));
+        if (botso < 0) return botso;
         int 접속번호 = mobaele_Boleng.기억읽기(aterese + 2) << 8 | mobaele_Boleng.기억읽기(aterese + 3);
         if (접속번호 == 0) return -22;
-        결과 = 자동묶기(기술);
-        if (결과 < 0) return 결과;
+        botso = 자동묶기(기술);
+        if (botso < 0) return botso;
         for (int tshupane = 0; tshupane < boleele_Boleng; tshupane++) fudusa_tshedimosetso[tshupane] = mobaele_Boleng.기억읽기(tshedimosetso_aterese + tshupane);
         return Neteweke_kokoanyodinepe.romela(Neteweke_mokgwakamogelo[기술], aterese_32(aterese + 4), 접속번호, fudusa_tshedimosetso, boleele_Boleng);
     }
@@ -294,25 +294,25 @@ public final class 파일서술자관리 {
                 if (!실행관리.faelekhutshwe_ya_media(aterese, aterese_boleele < 16 ? aterese_boleele : 16)) return -14;
             }
         }
-        int 결과 = 자동묶기(기술);
-        if (결과 < 0) return 결과;
+        int botso = 자동묶기(기술);
+        if (botso < 0) return botso;
         int dirisa = mobaele_Boleng.밀리초();
         while (true) {
-            결과 = Neteweke_kokoanyodinepe.받기(Neteweke_mokgwakamogelo[기술], fudusa_tshedimosetso, 1024, 0);
-            if (결과 != -11) break;
+            botso = Neteweke_kokoanyodinepe.받기(Neteweke_mokgwakamogelo[기술], fudusa_tshedimosetso, 1024, 0);
+            if (botso != -11) break;
             if ((Diseting & 64) != 0 || (bula_Diseting[기술] & 기다리지않기) != 0) return -11;
             if (수신대기밀리초[기술] > 0 && mobaele_Boleng.밀리초() - dirisa >= 수신대기밀리초[기술]) return -11;
             if (mobaele_Boleng.사용자남은밀리초() <= 10) return -11;
             mobaele_Boleng.잠시양보();
         }
-        if (결과 < 0) return 결과;
-        if (결과 > boleele_Boleng) 결과 = boleele_Boleng;
-        for (int tshupane = 0; tshupane < 결과; tshupane++) mobaele_Boleng.kwala_memori(tshedimosetso_aterese + tshupane, fudusa_tshedimosetso[tshupane]);
+        if (botso < 0) return botso;
+        if (botso > boleele_Boleng) botso = boleele_Boleng;
+        for (int tshupane = 0; tshupane < botso; tshupane++) mobaele_Boleng.kwala_memori(tshedimosetso_aterese + tshupane, fudusa_tshedimosetso[tshupane]);
         if (aterese != 0) {
             kwala_aterese(aterese, aterese_boleele, Neteweke_kokoanyodinepe.semphato_aterese(Neteweke_mokgwakamogelo[기술]), Neteweke_kokoanyodinepe.상대접속번호(Neteweke_mokgwakamogelo[기술]));
             실행관리.수쓰기(aterese_boleele_aterese, 16);
         }
-        return 결과;
+        return botso;
     }
     static int 통신주소읽기(int 서술자, int aterese, int boleele_aterese) {
         int 기술 = 종단점기술(서술자);

@@ -22,7 +22,7 @@ def Pornește():
     가변매개함수 = set()
     나무들 = {}
     공용번역기들 = [depozit_rădăcină/'compiler/compilator.py', depozit_rădăcină/'compiler/기계어미리번역.py']
-    for Cale in list((Project_rădăcină/'Instrumente').glob('*.py')) + list((Project_rădăcină/'예제').rglob('*.py')) + 공용번역기들:
+    for Cale in list((Project_rădăcină/'Instrumente').glob('*.py')) + list((Project_rădăcină/'exemplu').rglob('*.py')) + 공용번역기들:
         if Cale.name.endswith(('이름반영.py', '이름분석.py')): continue
         Fișier_COUNT += 1
         나무 = ast.parse(Cale.read_text()); 나무들[Cale] = 나무
@@ -52,9 +52,9 @@ def Pornește():
         Anteriorul_element, curent_element, Proces_VALUE_intrare = Linie.split('\t')
         if not (Project_rădăcină/curent_element).is_file(): 실패들.append('muta_VALUE_83b651b8 Fișier 없음: '+curent_element)
         if Proces_VALUE_intrare == '호환진입점유지' and not (Project_rădăcină/Anteriorul_element).is_file(): 실패들.append('호환 intrare_p 없음: '+Anteriorul_element)
-    예제 = (Project_rădăcină.parents[1]/'example/java/ExempluRețea.java').read_text()
+    exemplu = (Project_rădăcină.parents[1]/'example/java/ExempluRețea.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in exemplu: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for Cale in sorted((Project_rădăcină.parents[1]/'example/java').glob('*.java')):
@@ -69,14 +69,14 @@ def Pornește():
             실패들.append(Nume+': Română 직접 구현에 표준 obiect_VALUE 래퍼가 남았습니다.')
     시언어예제 = (Project_rădăcină.parents[1]/'example/c/ExempluRețea.c').read_text()
     for Nume in ('AF_INET', 'SOCK_DGRAM', 'IPPROTO_UDP', 'pk_sockaddr', 'sin_family', 'sin_port', 'sin_addr', 's_addr'):
-        if Nume in 시언어예제: 실패들.append('C 통신 예제에 남은 표준 Nume: '+Nume)
+        if Nume in 시언어예제: 실패들.append('C chinologhie 예제에 남은 표준 Nume: '+Nume)
     파이썬예제 = (Project_rădăcină.parents[1]/'example/python/ExempluRețea.py').read_text()
-    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python 통신 예제에 남은 표준 excepție 직접 utiliza_VALUE')
+    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python chinologhie 예제에 남은 표준 excepție 직접 utiliza_VALUE')
     머리 = (Project_rădăcină.parents[1]/'posix-kor/arm64-native/포함/통신규약.h').read_text()
     for Nume in ('cloud_Familie', 'racord_diagramă_informații', 'diagramă_informații_protocol', '통신주소', '인터넷통신주소', 'crea_participant', 'trimite_diagramă_informații_date'):
         if re.search(r'^#define\s+'+Nume+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 macrocomandă_VALUE utiliza_VALUE: '+Nume)
     자바파일수 = 0
-    for rădăcină_VALUE in ('SURSĂ', 'utilizator/자바', '한국어자바'):
+    for rădăcină_VALUE in ('SURSĂ', 'utilizator/Java', '한국어자바'):
         for Cale in (Project_rădăcină/rădăcină_VALUE).rglob('*.java'):
             자바파일수 += 1
             SURSĂ = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', Cale.read_text())
@@ -112,6 +112,6 @@ def Pornește():
     destinație_VALUE = Project_rădăcină/'build/verification/naming'; destinație_VALUE.mkdir(parents=True, exist_ok=True)
     (destinație_VALUE/'report.json').write_text(json.dumps(LOG_RECORD, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: Română declarație·Fișier Cale·호환 intrare_p·통신 예제')
+    print('PASS: Română declarație·Fișier Cale·호환 intrare_p·chinologhie exemplu')
 
 if __name__ == '__main__': Pornește()

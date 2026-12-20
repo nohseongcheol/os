@@ -7,7 +7,7 @@ public final class 명령해석기 {
     static boolean 앞줄;
     static void 원바이트(int VALUE) { bòrd.직렬쓰기(VALUE); }
     static int 줄읽기() { return loidhne_deasaiche.읽기(); }
-    static boolean 나누기(int atharraich_am_meud) {
+    static boolean roinn(int atharraich_am_meud) {
         int suidhich = 0, 끝 = 0; tòcan_COUNT = 0;
         while (suidhich < atharraich_am_meud) {
             while (suidhich < atharraich_am_meud && (loidhne[suidhich] == 32 || loidhne[suidhich] == 9)) suidhich++;
@@ -61,14 +61,14 @@ public final class 명령해석기 {
         int tomhas = Slighe(1); if (tomhas < 0) { Mearachd(tomhas); return; }
         deasaich_ainm_faid = faid_VALUE[1];
         for (int lùb_INDEX = 0; lùb_INDEX < deasaich_ainm_faid; lùb_INDEX++) deasaich_ainm[lùb_INDEX] = tòcan_VALUE[시작점[1] + lùb_INDEX];
-        단말.sgrìobh("EDIT: faidhle 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
+        단말.sgrìobh("EDIT: faidhle 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(Meud_as_motha 16384바이트)\n");
         int atharraich_am_meud = 0;
         while (true) {
-            단말.sgrìobh("edit> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.sgrìobh("EDIT CANCELLED\n"); return; }
-            if (입력 == 1 && loidhne[0] == '.') break;
-            if (입력 + 1 > 편집내용.length - atharraich_am_meud) { 단말.sgrìobh("EDIT CANCELLED: file too large\n"); return; }
-            for (int lùb_INDEX = 0; lùb_INDEX < 입력; lùb_INDEX++) 편집내용[atharraich_am_meud++] = loidhne[lùb_INDEX];
+            단말.sgrìobh("edit> "); int Innteart = 줄읽기();
+            if (Innteart < 0) { 단말.sgrìobh("EDIT CANCELLED\n"); return; }
+            if (Innteart == 1 && loidhne[0] == '.') break;
+            if (Innteart + 1 > 편집내용.length - atharraich_am_meud) { 단말.sgrìobh("EDIT CANCELLED: file too large\n"); return; }
+            for (int lùb_INDEX = 0; lùb_INDEX < Innteart; lùb_INDEX++) 편집내용[atharraich_am_meud++] = loidhne[lùb_INDEX];
             편집내용[atharraich_am_meud++] = 10;
         }
         cuimhne_faidhlichean.slighe_Start(deasaich_ainm_faid);
@@ -103,11 +103,11 @@ public final class 명령해석기 {
         단말.sgrìobh("LOAD: 두 자리씩 십육진수를 입력하세요. .은 보존, Ctrl-C는 취소합니다\n");
         int atharraich_am_meud = 0;
         while (true) {
-            단말.sgrìobh("hex> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.sgrìobh("LOAD CANCELLED\n"); return; }
-            if (입력 == 1 && loidhne[0] == '.') break;
+            단말.sgrìobh("hex> "); int Innteart = 줄읽기();
+            if (Innteart < 0) { 단말.sgrìobh("LOAD CANCELLED\n"); return; }
+            if (Innteart == 1 && loidhne[0] == '.') break;
             int 앞 = -1;
-            for (int lùb_INDEX = 0; lùb_INDEX < 입력; lùb_INDEX++) {
+            for (int lùb_INDEX = 0; lùb_INDEX < Innteart; lùb_INDEX++) {
                 if (loidhne[lùb_INDEX] == 32 || loidhne[lùb_INDEX] == 9) continue;
                 int VALUE = hex_VALUE(loidhne[lùb_INDEX]);
                 if (VALUE < 0 || atharraich_am_meud >= 편집내용.length) { 단말.sgrìobh("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
@@ -137,7 +137,7 @@ public final class 명령해석기 {
         if (tòcan_COUNT > 8) return -22;
         bòrd.인수준비(tòcan_COUNT);
         String Slighe = "/lib/trusgan.py";
-        // Java 문자열을 셸의 UTF-8 인수 버퍼에 기록한다.
+        // Java 문자열을 셸의 UTF-8 Argamaidean 버퍼에 기록한다.
         int suidhich_INDEX = 0;
         for (int 순번 = 0; 순번 < Slighe.length(); 순번++) {
             int caractar_VALUE = Slighe.charAt(순번);
@@ -159,9 +159,9 @@ public final class 명령해석기 {
         if (첫값 == 'P' && baidht_dàta == 'K' && còd_a_charactair == 3 && 뒷값 == 4) return 2;
         return 0;
     }
-    static int 예제실행(int INDEX, String 인수) {
+    static int 예제실행(int INDEX, String Argamaidean) {
         bòrd.인수준비(1);
-        for (int lùb_INDEX = 0; lùb_INDEX < 인수.length(); lùb_INDEX++) bòrd.argamaid_baidht(0, lùb_INDEX, 인수.charAt(lùb_INDEX));
+        for (int lùb_INDEX = 0; lùb_INDEX < Argamaidean.length(); lùb_INDEX++) bòrd.argamaid_baidht(0, lùb_INDEX, Argamaidean.charAt(lùb_INDEX));
         return bòrd.ruith_cleachdaiche_ap(INDEX);
     }
     static void SMS_baidht(int faidhle, int VALUE) { cuimhne_faidhlichean.sgrìobh(faidhle, VALUE); }
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.sgrìobh("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.sgrìobh("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.sgrìobh("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.sgrìobh("모서리 + 왼쪽 버튼 slaod_VALUE: tèirmineal atharraich_am_meud atharraich_VALUE; terminal size: colbh_VALUE/ROW_VALUE\n");
+        단말.sgrìobh("모서리 + ceàrr 버튼 slaod_VALUE: tèirmineal atharraich_am_meud atharraich_VALUE; terminal size: colbh_VALUE/ROW_VALUE\n");
         단말.sgrìobh("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.sgrìobh("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.sgrìobh("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -252,10 +252,10 @@ public final class 명령해석기 {
         if (tòcan_COUNT == 0) return;
         if (siostam_inneal.gnìomhaich_àithne()) return;
         if (같음(0,"sshd") || 같음(0,"tèarainte_slige") || 같음(0,"vncd") || 같음(0,"cian_taisbean")) {
-            int 종류=같음(0,"vncd")||같음(0,"cian_taisbean")?1:0;
+            int clò=같음(0,"vncd")||같음(0,"cian_taisbean")?1:0;
             int Gnìomh=같음(1,"start")||같음(1,"ruith")?1:같음(1,"stop")||같음(1,"Stad")?0:2;
-            int cor_VALUE=bòrd.co_sheisean(종류,Gnìomh);
-            if(cor_VALUE<0)Mearachd(cor_VALUE);else 단말.sgrìobh(bòrd.co_sheisean(종류,2)>0?"RUNNING\n":"STOPPED\n");return;
+            int cor_VALUE=bòrd.co_sheisean(clò,Gnìomh);
+            if(cor_VALUE<0)Mearachd(cor_VALUE);else 단말.sgrìobh(bòrd.co_sheisean(clò,2)>0?"RUNNING\n":"STOPPED\n");return;
         }
         if (같음(0, "help") || 같음(0, "h")) { if (같음(1, "ko") || 같음(1, "input")) 한글도움말(); else show_cuideachadh(); }
         else if (같음(0, "info") || 같음(0, "i")) eitean.msinfo32_exe();
@@ -280,14 +280,14 @@ public final class 명령해석기 {
         else if (같음(0, "env")) 셸문법.환경보기();
         else if (같음(0, "export") || 같음(0, "unset")) {
             if (tòcan_COUNT == 1) 셸문법.환경보기();
-            for (int lùb_INDEX = 1; lùb_INDEX < tòcan_COUNT; lùb_INDEX++) { int 처리값 = 셸문법.환경설정(lùb_INDEX, 같음(0, "unset")); if (처리값 != 0) { tomhas = 처리값; 단말.sgrìobh("àithne 해석: 변수 이름이 잘못되었거나 예약된 이름이거나 환경 공간이 가득 찼습니다\n"); } }
+            for (int lùb_INDEX = 1; lùb_INDEX < tòcan_COUNT; lùb_INDEX++) { int 처리값 = 셸문법.환경설정(lùb_INDEX, 같음(0, "unset")); if (처리값 != 0) { tomhas = 처리값; 단말.sgrìobh("àithne 해석: Caochladair 이름이 잘못되었거나 예약된 이름이거나 àrainneachd 공간이 가득 찼습니다\n"); } }
         }
         else if (같음(0, "sh") || 같음(0, "source")) 셸문법.gnìomhaich_faidhle();
         else if (같음(0, "true")) tomhas = 0;
         else if (같음(0, "false")) tomhas = 1;
         else if (같음(0, "history")) loidhne_deasaiche.show_LOG();
         else if (같음(0, "exit")) {
-            if (셸문법.깊이 > 0) { tomhas = tòcan_COUNT == 1 ? 셸문법.cor_VALUE : slige_innealan.figear_VALUE(1); if (tomhas < 0 || tomhas > 255) tomhas = 2; 셸문법.sgriobt_crìochnaich = true; }
+            if (셸문법.Doimhne > 0) { tomhas = tòcan_COUNT == 1 ? 셸문법.cor_VALUE : slige_innealan.figear_VALUE(1); if (tomhas < 0 || tomhas > 255) tomhas = 2; 셸문법.sgriobt_crìochnaich = true; }
             else if (bòrd.tèirmineal(2) != 0) tèirmineal(true);
             else 단말.sgrìobh("Use Ctrl+A then X to stop QEMU.\n");
         }
@@ -317,7 +317,7 @@ public final class 명령해석기 {
         else if (같음(0, "gui") || 같음(0, "v")) { bòrd.tèirmineal(9); deasg.gnìomhaich_àithne(); }
         else if (같음(0, "c")) eitean.씨시험();
         else if (같음(0, "tasks") || 같음(0, "t")) eitean.작업시험();
-        else if (같음(0, "g")) eitean.화면();
+        else if (같음(0, "g")) eitean.sgàilean();
         else if (같음(0, "selftest") || 같음(0, "u")) eitean.사용자시험();
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = bòrd.ruith_cleachdaiche_ap(0); if (처리값 == 0) 단말.sgrìobh("ELF DEMO PASS\n"); else Mearachd(처리값);
@@ -332,7 +332,7 @@ public final class 명령해석기 {
         else if (같음(0, "samples")) { trusgan.Ullaich(); 단말.sgrìobh("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
             int cànan = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (tòcan_COUNT != 2 || cànan < 0) 단말.sgrìobh("example java|c|python: 출력, faidhle, 네트워크, 그래픽, Java Swing uinneag 예제\n");
+            if (tòcan_COUNT != 2 || cànan < 0) 단말.sgrìobh("example java|c|python: às_chur, faidhle, 네트워크, 그래픽, Java Swing uinneag Buill_eisimpleir\n");
             else { int 처리값 = 예제꾸러미.stàlaich_VALUE(cànan); if (처리값 < 0) { Mearachd(처리값); if (처리값 == -28) 단말.sgrìobh("RAM full: remove unused files, then retry example\n"); } else 단말.sgrìobh("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {

@@ -34,7 +34,7 @@ def Create_korisnik_prostor(koren_putanja, depo_putanja, C_kompajler, 시플플�
         Razred_putanja = Path(작업경로)
         Izvrši_komanda(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', Razred_putanja, '-sourcepath', Razred_putanja, '-d', Razred_putanja] +
-            [podaci_pozicija for podaci_pozicija in sorted((depo_putanja / 'os/korisnik/자바').glob('*.java')) if podaci_pozicija.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [podaci_pozicija for podaci_pozicija in sorted((depo_putanja / 'os/korisnik/Java').glob('*.java')) if podaci_pozicija.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         Izvrši_komanda(['sh', depo_putanja / 'compiler/미리번역.sh', '--entry', 'alatka_stavka.koristiti',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(Razred_putanja.glob('*.class')))
     압축해제경로 = koren_putanja / 'vendor/uzlib'

@@ -10,20 +10,20 @@ from 사용자통신시험 import 가상기계
 
 def 실행():
     ИСХОД = {}
-    서버 = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    서버.bind(('127.0.0.1', 0))
-    서버.settimeout(0.1)
-    접속번호 = 서버.getsockname()[1]
+    Сервер = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    Сервер.bind(('127.0.0.1', 0))
+    Сервер.settimeout(0.1)
+    접속번호 = Сервер.getsockname()[1]
     받은자료 = []
     끝냄 = threading.Event()
     def 되보내기():
         while not 끝냄.is_set():
             try:
-                자료, 주소 = 서버.recvfrom(4096)
+                податак, Адреса = Сервер.recvfrom(4096)
             except socket.timeout:
                 continue
-            받은자료.append(자료)
-            서버.sendto(자료, 주소)
+            받은자료.append(податак)
+            Сервер.sendto(податак, Адреса)
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
@@ -43,13 +43,13 @@ def 실행():
                 기계.Наредба('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 기계.Наредба('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 ИСХОД[종류] = 기계.기록.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX Датотека/공유 Положај/삭제 수명/주소 보호/UDP/표준 입력/기존 Java', flush=True)
+                print('PASS:', 종류, 'POSIX Датотека/공유 Положај/삭제 수명/Адреса Заштити/UDP/표준 Унос/기존 Java', flush=True)
             finally:
                 기계.Затворен()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료
     finally:
-        끝냄.set(); 일꾼.join(timeout=2); 서버.close()
-    ИСХОД['host_datagrams'] = [자료.decode() for 자료 in 받은자료]
+        끝냄.set(); 일꾼.join(timeout=2); Сервер.close()
+    ИСХОД['host_datagrams'] = [податак.decode() for податак in 받은자료]
     (Положај / 'build/규약시험.json').write_text(json.dumps(ИСХОД, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':

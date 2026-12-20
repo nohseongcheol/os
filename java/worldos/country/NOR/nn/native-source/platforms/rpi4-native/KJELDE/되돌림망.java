@@ -71,13 +71,13 @@ public final class 되돌림망 {
         lengd_VALUE[plassere_INDEX] = Storleik; 보낸창구[plassere_INDEX] = port_VALUE[felt_oppføring]; vare_COUNT[mål_VALUE]++;
         return Storleik;
     }
-    public static int 받기(int INDEX, int 용량) {
+    public static int 받기(int INDEX, int kapasitet) {
         int felt_oppføring = stadfeste(INDEX);
         if (felt_oppføring < 0) return -9;
-        if (용량 < 0 || 용량 > 512) return -22;
+        if (kapasitet < 0 || kapasitet > 512) return -22;
         if (vare_COUNT[felt_oppføring] == 0) return -11;
         int plassere_INDEX = felt_oppføring * 4 + 앞[felt_oppføring];
-        int Storleik = lengd_VALUE[plassere_INDEX] < 용량 ? lengd_VALUE[plassere_INDEX] : 용량;
+        int Storleik = lengd_VALUE[plassere_INDEX] < kapasitet ? lengd_VALUE[plassere_INDEX] : kapasitet;
         for (int byte_VALUE = 0; byte_VALUE < Storleik; byte_VALUE++) Fram_VALUE[byte_VALUE] = data[plassere_INDEX * 512 + byte_VALUE];
         RECEIVED_port[felt_oppføring] = 보낸창구[plassere_INDEX]; 앞[felt_oppføring] = (앞[felt_oppføring] + 1) % 4; vare_COUNT[felt_oppføring]--;
         return Storleik;

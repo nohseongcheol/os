@@ -37,10 +37,10 @@ public final class 문자 {
         for (int lùb_INDEX = 0; lùb_INDEX < baidht_VALUE.length;) {
             int còd_a_charactair = baidht_VALUE[lùb_INDEX++] & 255, 수 = còd_a_charactair < 128 ? 0 : còd_a_charactair >= 194 && còd_a_charactair < 224 ? 1 : còd_a_charactair >= 224 && còd_a_charactair < 240 ? 2 : còd_a_charactair >= 240 && còd_a_charactair <= 244 ? 3 : -1;
             if (수 < 0 || baidht_VALUE.length - lùb_INDEX < 수) throw new 잘못된인수예외("잘못된 UTF-8");
-            int 최소 = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
+            int Meud_as_lugha = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
             if (수 > 0) còd_a_charactair &= (1 << (6 - 수)) - 1;
             for (int Inner_Join_suidhich = 0; Inner_Join_suidhich < 수; Inner_Join_suidhich++) { int Air_ais_VALUE = baidht_VALUE[lùb_INDEX++] & 255; if ((Air_ais_VALUE & 192) != 128) throw new 잘못된인수예외("잘못된 UTF-8"); còd_a_charactair = còd_a_charactair << 6 | Air_ais_VALUE & 63; }
-            if (còd_a_charactair < 최소 || còd_a_charactair > 0x10ffff || còd_a_charactair >= 0xd800 && còd_a_charactair <= 0xdfff) throw new 잘못된인수예외("잘못된 UTF-8");
+            if (còd_a_charactair < Meud_as_lugha || còd_a_charactair > 0x10ffff || còd_a_charactair >= 0xd800 && còd_a_charactair <= 0xdfff) throw new 잘못된인수예외("잘못된 UTF-8");
             if (còd_a_charactair < 65536) tomhas.append((char)còd_a_charactair);
             else { còd_a_charactair -= 65536; tomhas.append((char)(0xd800 | còd_a_charactair >> 10)); tomhas.append((char)(0xdc00 | còd_a_charactair & 1023)); }
         }

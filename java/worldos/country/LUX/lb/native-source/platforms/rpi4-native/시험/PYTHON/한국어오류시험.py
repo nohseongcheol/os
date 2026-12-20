@@ -7,7 +7,7 @@ try:
         raise AssertionError("비어 있는 전문 대기에서 예외가 필요합니다.")
     except System_Feeler as Feeler:
         assert Feeler.INDEX == 다시시도오류
-        assert Feeler.설명 == "Betribssystem 작업에 실패했습니다."
+        assert Feeler.Beschreiwung == "Betribssystem 작업에 실패했습니다."
         출력("한국어 전문 예외 verifizéieren")
 finally:
     Clôture_Reseau(종단)

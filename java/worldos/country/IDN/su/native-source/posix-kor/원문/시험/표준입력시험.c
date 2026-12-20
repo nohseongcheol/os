@@ -3,14 +3,14 @@
 #include <string.h>
 int main(int 개수, char **목록) {
     (void)개수; (void)목록;
-    char 자료[6]; int 길이 = 0;
+    char data[6]; int Panjangna = 0;
     puts("POSIX INPUT READY");
-    while (길이 < 6) {
-        int 결과 = 파일자료읽기(0, 자료 + 길이, 6 - 길이);
+    while (Panjangna < 6) {
+        int 결과 = 파일자료읽기(0, data + Panjangna, 6 - Panjangna);
         if (결과 <= 0) return 1;
-        길이 += 결과;
+        Panjangna += 결과;
     }
-    if (memcmp(자료, "abcdef", 6)) return 2;
+    if (memcmp(data, "abcdef", 6)) return 2;
     puts("POSIX INPUT PASS");
     return 0;
 }

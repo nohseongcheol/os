@@ -41,11 +41,11 @@ public final class 배정기 {
     public Thulaganyo_Boleng 다음과정() {
         int 검사수 = 준비대기열.size();
         for (int tshupane = 0; tshupane < 검사수; tshupane++) {
-            Thulaganyo_Boleng 다음 = 준비대기열.poll();
-            if (다음 != null && (다음.kemo_Boleng() == Thulaganyo_kemo.Baakanya || 다음.kemo_Boleng() == Thulaganyo_kemo.diragatsa_Taelo)) {
-                다음.sete_kemo(Thulaganyo_kemo.diragatsa_Taelo);
-                준비대기열.offer(다음);
-                return 다음;
+            Thulaganyo_Boleng E_e_Latelang = 준비대기열.poll();
+            if (E_e_Latelang != null && (E_e_Latelang.kemo_Boleng() == Thulaganyo_kemo.Baakanya || E_e_Latelang.kemo_Boleng() == Thulaganyo_kemo.diragatsa_Taelo)) {
+                E_e_Latelang.sete_kemo(Thulaganyo_kemo.diragatsa_Taelo);
+                준비대기열.offer(E_e_Latelang);
+                return E_e_Latelang;
             }
         }
         return null;
@@ -60,9 +60,9 @@ public final class 배정기 {
                 continue;
             }
             if (후보.kemo_Boleng() == Thulaganyo_kemo.tswaya_Tiriso) {
-                int 결과 = (후보.종료값() & 0xff) << 8;
+                int botso = (후보.종료값() & 0xff) << 8;
                 Lenaanetsamaiso.remove(Integer.valueOf(후보.setlhaodi_Boleng()));
-                return 결과;
+                return botso;
             }
             return 기다리지않음 ? 0 : -11;
         }

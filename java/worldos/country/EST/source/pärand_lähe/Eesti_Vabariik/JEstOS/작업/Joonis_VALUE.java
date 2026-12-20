@@ -67,10 +67,10 @@ public final class Joonis_VALUE {
         programm_vaheaeg = 새끝;
     }
 
-    public void 실행문맥설정(int START_ADDRESS, String[] parameeter_argument, String[] 환경) {
+    public void 실행문맥설정(int START_ADDRESS, String[] parameeter_argument, String[] keskkond) {
         실행시작주소 = START_ADDRESS;
         실행인자 = parameeter_argument.clone();
-        환경값 = 환경.clone();
+        환경값 = keskkond.clone();
     }
 
     public int 실행시작주소() { return 실행시작주소; }

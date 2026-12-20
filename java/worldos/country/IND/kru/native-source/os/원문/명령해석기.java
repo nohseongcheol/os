@@ -6,11 +6,11 @@ public final class 명령해석기 {
     static boolean 앞줄복귀 = false;
     static boolean 줄넘침 = false;
 
-    static boolean 명령(String 이름) {
-        if (길이 < 이름.length()) return false;
-        for (int 번호 = 0; 번호 < 이름.length(); 번호++)
-            if (입력[번호] != 이름.charAt(번호)) return false;
-        return 길이 == 이름.length() || 입력[이름.length()] == ' ';
+    static boolean 명령(String नामे) {
+        if (길이 < नामे.length()) return false;
+        for (int 번호 = 0; 번호 < नामे.length(); 번호++)
+            if (입력[번호] != नामे.charAt(번호)) return false;
+        return 길이 == नामे.length() || 입력[नामे.length()] == ' ';
     }
 
     static void 도움말() {
@@ -24,22 +24,22 @@ public final class 명령해석기 {
         if (길이 == 0) return;
         if (명령("help")) 도움말();
         else if (명령("sync")) {
-            int 결과 = 파일보존.동기화();
-            문자단말.쓰기("Sync: "); 문자단말.수쓰기(결과); 문자단말.문자(10);
+            int ख़ंजपा = 파일보존.동기화();
+            문자단말.쓰기("Sync: "); 문자단말.수쓰기(ख़ंजपा); 문자단말.문자(10);
         }
         else if (명령("ls")) 주기억파일체계.목록();
         else if (명령("edit")) 주기억파일체계.명령(입력, 4, 길이, 0);
         else if (명령("cat")) 주기억파일체계.명령(입력, 3, 길이, 1);
         else if (명령("rm")) 주기억파일체계.명령(입력, 2, 길이, 2);
         else if (명령("java") || 명령("javac")) {
-            int 결과 = 실행관리.실행(입력, 0, 길이);
-            문자단말.쓰기("Exit: "); 문자단말.수쓰기(결과); 문자단말.문자(10);
+            int ख़ंजपा = 실행관리.실행(입력, 0, 길이);
+            문자단말.쓰기("Exit: "); 문자단말.수쓰기(ख़ंजपा); 문자단말.문자(10);
         }
         else if (명령("apps")) 실행관리.목록();
         else if (명령("net")) 통신망.상태();
         else if (명령("run")) {
-            int 결과 = 실행관리.실행(입력, 3, 길이);
-            문자단말.쓰기("Exit: "); 문자단말.수쓰기(결과); 문자단말.쓰기("\n");
+            int ख़ंजपा = 실행관리.실행(입력, 3, 길이);
+            문자단말.쓰기("Exit: "); 문자단말.수쓰기(ख़ंजपा); 문자단말.쓰기("\n");
         } else if (명령("info")) {
             문자단말.쓰기("JKOROS: Java AOT / x86 32-bit / embedded subset JVM / polling kernel\n");
         } else if (명령("mem")) {

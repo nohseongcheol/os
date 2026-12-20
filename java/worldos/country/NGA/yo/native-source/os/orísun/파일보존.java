@@ -70,9 +70,9 @@ public final class 파일보존 {
             문자단말.Kọ("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         Ibi_ìpamọ́_ohun_èlò_Ìsomọ́.사용가능 = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { 문자단말.Kọ("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int àkọ́kọ́ = 보존본검사(0), kéjì = 보존본검사(1);
+        if (àkọ́kọ́ < 0 && kéjì < 0) { 문자단말.Kọ("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = àkọ́kọ́ >= kéjì ? 0 : 1; 세대번호 = àkọ́kọ́ >= kéjì ? àkọ́kọ́ : kéjì;
         if (ki(현재보존본) < 0) {
             문자단말.Kọ("STORE read failed; halted to preserve files\n"); ohun_èlò_iye.정지();
         }

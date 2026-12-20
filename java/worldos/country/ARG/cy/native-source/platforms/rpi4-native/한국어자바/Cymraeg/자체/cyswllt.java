@@ -11,7 +11,7 @@ public final class cyswllt {
         } catch (java.io.IOException Gwall) { throw CONVERT_eithriad.I_O(Gwall); }
         catch (RuntimeException Gwall) { throw CONVERT_eithriad.Gweithredu_gorchymyn(Gwall); }
     }
-    public 입력흐름 입력() throws I_O_eithriad {
+    public 입력흐름 mewnbwn() throws I_O_eithriad {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException Gwall) { throw CONVERT_eithriad.I_O(Gwall); }
         catch (RuntimeException Gwall) { throw CONVERT_eithriad.Gweithredu_gorchymyn(Gwall); }
@@ -21,8 +21,8 @@ public final class cyswllt {
         } catch (java.io.IOException Gwall) { throw CONVERT_eithriad.I_O(Gwall); }
         catch (RuntimeException Gwall) { throw CONVERT_eithriad.Gweithredu_gorchymyn(Gwall); }
     }
-    public void TIMEOUT(int 밀리초) throws I_O_eithriad {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void TIMEOUT(int milieiliad) throws I_O_eithriad {
+        try { 표준연결.setSoTimeout(milieiliad);
         } catch (java.io.IOException Gwall) { throw CONVERT_eithriad.I_O(Gwall); }
         catch (RuntimeException Gwall) { throw CONVERT_eithriad.Gweithredu_gorchymyn(Gwall); }
     }

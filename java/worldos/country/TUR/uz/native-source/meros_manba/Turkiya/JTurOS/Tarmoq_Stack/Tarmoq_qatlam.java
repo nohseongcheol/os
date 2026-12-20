@@ -16,8 +16,8 @@ public final class Tarmoq_qatlam {
     private final Map<Integer, 자료처리기> 사용자자료단위처리기 = new HashMap<Integer, 자료처리기>();
     private final Map<Integer, 자료처리기> 전송제어처리기 = new HashMap<Integer, 자료처리기>();
 
-    public void 이더넷등록(int 종류, 자료처리기 처리기) {
-        이더넷처리기.put(Integer.valueOf(종류 & 0xffff), 처리기);
+    public void 이더넷등록(int jins, 자료처리기 처리기) {
+        이더넷처리기.put(Integer.valueOf(jins & 0xffff), 처리기);
     }
 
     public void 상호통신망등록(int murojaat_VALUE, 자료처리기 처리기) {
@@ -36,13 +36,13 @@ public final class Tarmoq_qatlam {
         if (!Tarmoq_Vositalar.이더넷틀인가(kadr_INDEX)) {
             return false;
         }
-        int 종류 = Tarmoq_Vositalar.Ethernet_UPPER_bayonnoma(kadr_INDEX);
-        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(종류));
+        int jins = Tarmoq_Vositalar.Ethernet_UPPER_bayonnoma(kadr_INDEX);
+        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(jins));
         if (직접처리기 != null) {
             직접처리기.Jarayon_VALUE_kiritish(kadr_INDEX, 14, kadr_INDEX.length - 14);
             return true;
         }
-        return 종류 == 0x0800 && 상호통신망받기(kadr_INDEX, 14);
+        return jins == 0x0800 && 상호통신망받기(kadr_INDEX, 14);
     }
 
     private boolean 상호통신망받기(byte[] ma_lumotlar, int Bajarish) {

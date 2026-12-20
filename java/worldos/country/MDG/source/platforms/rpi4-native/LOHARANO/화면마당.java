@@ -17,16 +17,16 @@ public final class 화면마당 {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int 숫자(int 글자) { return 글자 <= '9' ? 글자 - '0' : 글자 - 'A' + 10; }
-    static void Soratra(int 가로, int 세로, String 내용, int 색) {
-        for (int 글자 = 0; 글자 < 내용.length(); 글자++) {
+    static void Soratra(int 가로, int 세로, String finaritra, int loko) {
+        for (int 글자 = 0; 글자 < finaritra.length(); 글자++) {
             int 찾음 = -1;
-            for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == 내용.charAt(글자)) 찾음 = 후보;
+            for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == finaritra.charAt(글자)) 찾음 = 후보;
             if (찾음 < 0) continue;
             for (int 행 = 0; 행 < 7; 행++) {
-                int 위치 = 찾음 * 14 + 행 * 2;
-                int 비트 = 숫자(모양들.charAt(위치)) * 16 + 숫자(모양들.charAt(위치 + 1));
+                int petraka = 찾음 * 14 + 행 * 2;
+                int 비트 = 숫자(모양들.charAt(petraka)) * 16 + 숫자(모양들.charAt(petraka + 1));
                 for (int 열 = 0; 열 < 5; 열++) if ((비트 & (16 >> 열)) != 0)
-                    핵심.사각형(가로 + 글자 * 12 + 열 * 2, 세로 + 행 * 2, 2, 2, 색);
+                    핵심.사각형(가로 + 글자 * 12 + 열 * 2, 세로 + 행 * 2, 2, 2, loko);
             }
         }
     }
@@ -58,18 +58,18 @@ public final class 화면마당 {
             if (입력 == 't' || 입력 == 'T') { 명령해석기.터미널(false); return; }
             if (입력 == 'q' || 입력 == 'Q' || 입력 == 27) break;
             if (입력 == 9 || 입력 == 'j') {
-                선택 = (선택 + 1) % 5; 그리기(선택, 상태); 단말.Manoratra("GUI FOCUS "); 단말.수(선택); 단말.문자(10);
+                선택 = (선택 + 1) % 5; 그리기(선택, 상태); 단말.Manoratra("GUI FOCUS "); 단말.nomerao(선택); 단말.문자(10);
             } else if (입력 == 13 || 입력 == 10) {
                 if (선택 == 4) { 명령해석기.터미널(false); return; }
-                int 결과;
-                if (선택 < 2) 결과 = 보드.사용자실행(선택 == 0 ? 0 : 9);
+                int vokatra;
+                if (선택 < 2) vokatra = 보드.사용자실행(선택 == 0 ? 0 : 9);
                 else if (선택 == 2) {
-                    결과 = 명령해석기.예제실행(10, "Hello.java");
-                    if (결과 == 0) 결과 = 명령해석기.예제실행(11, "Hello");
-                } else 결과 = 명령해석기.예제실행(12, "hello.py");
-                상태 = 결과 != 0 ? "PROGRAM FAILED" : 선택 == 0 ? "C++ FILE OK" : 선택 == 1 ? "UDP LOOPBACK OK" : 선택 == 2 ? "JAVA OK" : "MICROPYTHON OK";
+                    vokatra = 명령해석기.예제실행(10, "Hello.java");
+                    if (vokatra == 0) vokatra = 명령해석기.예제실행(11, "Hello");
+                } else vokatra = 명령해석기.예제실행(12, "hello.py");
+                상태 = vokatra != 0 ? "PROGRAM FAILED" : 선택 == 0 ? "C++ FILE OK" : 선택 == 1 ? "UDP LOOPBACK OK" : 선택 == 2 ? "JAVA OK" : "MICROPYTHON OK";
                 그리기(선택, 상태);
-                단말.Manoratra("GUI ACTION "); 단말.수(선택); 단말.Manoratra(" RESULT "); 단말.수(결과); 단말.문자(10);
+                단말.Manoratra("GUI ACTION "); 단말.nomerao(선택); 단말.Manoratra(" RESULT "); 단말.nomerao(vokatra); 단말.문자(10);
             }
         }
         핵심.화면();

@@ -5,8 +5,8 @@ package 한국어.자체;
 public final class 출력흐름 {
     private final java.io.OutputStream 표준흐름;
     출력흐름(java.io.OutputStream 표준흐름) { this.표준흐름 = 표준흐름; }
-    public void Schrieven(int 값) throws 입출력예외 {
-        try { 표준흐름.write(값);
+    public void Schrieven(int Wert) throws 입출력예외 {
+        try { 표준흐름.write(Wert);
         } catch (java.io.IOException Fehler) { throw 예외변환.입출력(Fehler); }
         catch (RuntimeException Fehler) { throw 예외변환.실행(Fehler); }
     }
@@ -15,8 +15,8 @@ public final class 출력흐름 {
         } catch (java.io.IOException Fehler) { throw 예외변환.입출력(Fehler); }
         catch (RuntimeException Fehler) { throw 예외변환.실행(Fehler); }
     }
-    public void Schrieven(byte[] 자료, int Starte, int 길이) throws 입출력예외 {
-        try { 표준흐름.write(자료, Starte, 길이);
+    public void Schrieven(byte[] 자료, int Starte, int Längd) throws 입출력예외 {
+        try { 표준흐름.write(자료, Starte, Längd);
         } catch (java.io.IOException Fehler) { throw 예외변환.입출력(Fehler); }
         catch (RuntimeException Fehler) { throw 예외변환.실행(Fehler); }
     }

@@ -43,7 +43,7 @@ def Utfør_kommando():
                 maskin.Kommando('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 maskin.Kommando('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 forretningsmål[종류] = maskin.LOG_rad.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX Fil/공유 Posisjon/삭제 수명/ADDRESS verne_VALUE/UDP/표준 입력/기존 Java', flush=True)
+                print('PASS:', 종류, 'POSIX Fil/공유 Posisjon/삭제 수명/ADDRESS verne_VALUE/UDP/표준 Inndata/기존 Java', flush=True)
             finally:
                 maskin.Lukk()
         assert b'posix-udp' in RECEIVED_data and b'truncate' in RECEIVED_data and b'' in RECEIVED_data

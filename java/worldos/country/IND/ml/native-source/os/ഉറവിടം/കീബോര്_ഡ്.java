@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** PC/AT PS/2 വിവർത്തനം_ചെയ്യുക_ഉറവിടം 집합 1 폴링 입력. സ്ഥിരസ്ഥിതി_മൂല്യം 미국식 자판, Shift, Backspace, Enter. */
+/** PC/AT PS/2 വിവർത്തനം_ചെയ്യുക_ഉറവിടം 집합 1 폴링 ഇന്പുട്ട്. സ്ഥിരസ്ഥിതി_മൂല്യം 미국식 자판, Shift, Backspace, Enter. */
 public final class കീബോര്_ഡ് {
     static boolean 왼올림 = false;
     static boolean 오른올림 = false;

@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define ouvrirFichier open
-#define créerFichier creat
-#define lireDonnéesFichier read
-#define écrireDonnéesFichier write
-#define fermerFichier close
-#define positionnerFichier lseek
-#define descripteurFichierDuplicata dup
-#define àPositionDescripteurFichierDuplicata dup2
-#define supprimerNomEntréeÉlémentFichier unlink
-#define définirLongueurFichier ftruncate
-#define stockageFichierConfirmer fsync
-#define lireÉtatFichier fstat
-#define descripteurFichierContrôle fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int ouvrirFichier(const char *nomEntréeÉlémentFichier, int ouvrirRéglages, ...);
+int créerFichier(const char *nomEntréeÉlémentFichier, mode_t accorderPermission);
+ssize_t lireDonnéesFichier(int descripteurFichier, void *Données, size_t nombreÉlémentsOctet);
+ssize_t écrireDonnéesFichier(int descripteurFichier, const void *Données, size_t nombreÉlémentsOctet);
+int fermerFichier(int descripteurFichier);
+off_t positionnerFichier(int descripteurFichier, off_t valeurDécalage, int racineProjet);
+int descripteurFichierDuplicata(int descripteurFichier);
+int àPositionDescripteurFichierDuplicata(int descripteurFichier, int descripteurNouveau);
+int supprimerNomEntréeÉlémentFichier(const char *nomEntréeÉlémentFichier);
+int définirLongueurFichier(int descripteurFichier, off_t nombreÉlémentsOctet);
+int stockageFichierConfirmer(int descripteurFichier);
+int lireÉtatFichier(int descripteurFichier, struct stat *valeurÉtatValeur);
+int descripteurFichierContrôle(int descripteurFichier, int commande, ...);
+#ifdef __cplusplus
+}
+#endif
 #define lireValeurSeulement O_RDONLY
 #define écrireValeurSeulement O_WRONLY
 #define ÉcrireLire O_RDWR

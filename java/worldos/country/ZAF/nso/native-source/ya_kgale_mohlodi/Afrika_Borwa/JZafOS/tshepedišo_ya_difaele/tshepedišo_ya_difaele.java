@@ -10,7 +10,7 @@ import java.util.Map;
 public final class tshepedišo_ya_difaele {
     static final class 열린파일 {
         final byte[] data;
-        int 위치;
+        int Boemo;
         int 참조수 = 1;
 
         열린파일(byte[] data) {

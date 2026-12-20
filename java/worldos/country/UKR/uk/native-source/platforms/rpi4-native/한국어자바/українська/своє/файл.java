@@ -9,9 +9,9 @@ public final class файл {
         try {
         FileInputStream потік_значення = new FileInputStream(Назва);
         try {
-            byte[] 임시 = new byte[16384]; int 수 = 0, значення;
-            while ((значення = потік_значення.read()) != -1) { if (수 == 임시.length) throw new ввід_вивід_виняток("файл Розмір 제한"); 임시[수++] = (byte)значення; }
-            byte[] результат = new byte[수]; System.arraycopy(임시, 0, результат, 0, 수); return результат;
+            byte[] 임시 = new byte[16384]; int числівник = 0, значення;
+            while ((значення = потік_значення.read()) != -1) { if (числівник == 임시.length) throw new ввід_вивід_виняток("файл Розмір Обмеження"); 임시[числівник++] = (byte)значення; }
+            byte[] результат = new byte[числівник]; System.arraycopy(임시, 0, результат, 0, числівник); return результат;
         } finally { потік_значення.close(); }
         } catch (java.io.IOException ПОМИЛКА) { throw перетворити_виняток.ввід_вивід(ПОМИЛКА); }
         catch (RuntimeException ПОМИЛКА) { throw перетворити_виняток.Виконати_команда(ПОМИЛКА); }

@@ -55,9 +55,9 @@ public final class 체계호출 {
             int 길이 = 배열길이(나);
             if (길이 < 0) return 길이;
             if (다 < 0 || 다 > 2000) return -22;
-            int 결과 = 통신망.받기(가, 임시자료, 길이 < 1024 ? 길이 : 1024, 다);
-            if (결과 >= 0) for (int 위치 = 0; 위치 < 결과; 위치++) 실행관리.수쓰기(나 + 4 + 위치 * 4, 임시자료[위치]);
-            return 결과;
+            int arzultà = 통신망.받기(가, 임시자료, 길이 < 1024 ? 길이 : 1024, 다);
+            if (arzultà >= 0) for (int 위치 = 0; 위치 < arzultà; 위치++) 실행관리.수쓰기(나 + 4 + 위치 * 4, 임시자료[위치]);
+            return arzultà;
         }
         if (번호 == 13) return 통신망.닫기(가);
         if (번호 == 14) return 통신망.내주소;
@@ -78,13 +78,13 @@ public final class 체계호출 {
             }
             if (!주기억파일체계.이름검사(주기억파일체계.Nòm, 길이)) return -22;
             if (번호 == 20) {
-                int 파일 = 주기억파일체계.찾기(주기억파일체계.Nòm, 길이);
-                if (파일 < 0) return 파일;
-                int 크기 = 주기억파일체계.크기들[파일];
-                if (크기 > 자료크기) return -90;
-                int 주소 = 장치.파일기억() + 파일 * 주기억파일체계.최대크기;
-                for (int 수 = 0; 수 < 크기; 수++) 실행관리.수쓰기(나 + 4 + 수 * 4, 장치.기억읽기(주소 + 수));
-                return 크기;
+                int Archivi = 주기억파일체계.찾기(주기억파일체계.Nòm, 길이);
+                if (Archivi < 0) return Archivi;
+                int Amzura_an_otet = 주기억파일체계.크기들[Archivi];
+                if (Amzura_an_otet > 자료크기) return -90;
+                int 주소 = 장치.파일기억() + Archivi * 주기억파일체계.최대크기;
+                for (int 수 = 0; 수 < Amzura_an_otet; 수++) 실행관리.수쓰기(나 + 4 + 수 * 4, 장치.기억읽기(주소 + 수));
+                return Amzura_an_otet;
             }
             if (다 < 0 || 다 > 자료크기) return -22;
             if (다 > 주기억파일체계.최대크기) return -90;

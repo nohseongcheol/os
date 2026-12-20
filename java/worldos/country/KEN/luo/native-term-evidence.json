@@ -38,5 +38,239 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "둘": "ariyo",
+      "초": "nyiriri_mar_saa",
+      "하나": "achiel",
+      "test_언어": "test_Dhok",
+      "계속": "dhi_nyime",
+      "길이": "Bor",
+      "내려받기": "Gol",
+      "다음": "Machielo",
+      "닫기": "Lor",
+      "도움말": "Kony",
+      "뒤로": "chien",
+      "설정": "chenro",
+      "성공": "Ber",
+      "언어": "Dhok",
+      "자바": "Java",
+      "저장": "Kan",
+      "크기": "Duong",
+      "파이썬": "Python",
+      "판번호": "Loko_mopogore"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "계속": [
+      "dhi nyime",
+      "commonvoice/luo/pages/contribute/common.ftl#continue"
+    ],
+    "길이": [
+      "Bor",
+      "commonvoice/luo/pages/guidelines.ftl#adding-sentences-subheader-length"
+    ],
+    "내려받기": [
+      "Gol",
+      "commonvoice/luo/pages/datasets.ftl#download"
+    ],
+    "다음": [
+      "Machielo",
+      "commonvoice/luo/pages/demo.ftl#card-button-next"
+    ],
+    "닫기": [
+      "Lor",
+      "commonvoice/luo/pages/profile/info.ftl#profile-close"
+    ],
+    "도움말": [
+      "Kony",
+      "commonvoice/luo/pages/common.ftl#help"
+    ],
+    "둘": [
+      "ariyo",
+      "wikt-native/Luo"
+    ],
+    "뒤로": [
+      "chien",
+      "commonvoice/luo/pages/demo.ftl#card-button-back"
+    ],
+    "설정": [
+      "chenro",
+      "commonvoice/luo/pages/profile/info.ftl#settings"
+    ],
+    "성공": [
+      "Ber",
+      "commonvoice/luo/pages/contribute/common.ftl#success"
+    ],
+    "언어": [
+      "Dhok",
+      "commonvoice/luo/pages/datasets.ftl#language"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Kan",
+      "commonvoice/luo/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "초": [
+      "nyiriri mar saa",
+      "cldr/date-field-second"
+    ],
+    "크기": [
+      "Duong'",
+      "commonvoice/luo/pages/datasets.ftl#size"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Loko mopogore",
+      "commonvoice/luo/pages/datasets.ftl#dataset-version"
+    ],
+    "하나": [
+      "achiel",
+      "wikt-native/Luo"
+    ]
+  },
+  "dictionary_sources": {
+    "commonvoice/luo/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/luo/pages/contribute/common.ftl"
+    },
+    "commonvoice/luo/pages/guidelines.ftl#adding-sentences-subheader-length": {
+      "key": "adding-sentences-subheader-length",
+      "english": "Length",
+      "korean": "길이",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/luo/pages/guidelines.ftl"
+    },
+    "commonvoice/luo/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/luo/pages/datasets.ftl"
+    },
+    "commonvoice/luo/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/luo/pages/demo.ftl"
+    },
+    "commonvoice/luo/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/luo/pages/profile/info.ftl"
+    },
+    "commonvoice/luo/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/luo/pages/common.ftl"
+    },
+    "wikt-native/Luo/ariyo": {
+      "url": "https://en.wiktionary.org/wiki/ariyo#Luo",
+      "language": "luo"
+    },
+    "commonvoice/luo/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/luo/pages/demo.ftl"
+    },
+    "commonvoice/luo/pages/profile/info.ftl#settings": {
+      "key": "settings",
+      "english": "Settings",
+      "korean": "설정",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/luo/pages/profile/info.ftl"
+    },
+    "commonvoice/luo/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/luo/pages/contribute/common.ftl"
+    },
+    "commonvoice/luo/pages/datasets.ftl#language": {
+      "key": "language",
+      "english": "Language",
+      "korean": "언어",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/luo/pages/datasets.ftl"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/luo/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/luo/pages/profile/info.ftl"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "commonvoice/luo/pages/datasets.ftl#size": {
+      "key": "size",
+      "english": "Size",
+      "korean": "크기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/luo/pages/datasets.ftl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "commonvoice/luo/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/luo/pages/datasets.ftl"
+    },
+    "wikt-native/Luo/achiel": {
+      "url": "https://en.wiktionary.org/wiki/achiel#Luo",
+      "language": "luo"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_Dhok",
+      "subject_role": "언어",
+      "attestation": [
+        "Dhok",
+        "commonvoice/luo/pages/datasets.ftl#language"
+      ],
+      "sources": {
+        "commonvoice/luo/pages/datasets.ftl#language": {
+          "key": "language",
+          "english": "Language",
+          "korean": "언어",
+          "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/luo/pages/datasets.ftl"
+        }
+      }
+    }
   }
 }

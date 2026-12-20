@@ -13,11 +13,11 @@ int main(int argumento_CONTAR,char **Argumentos) {
     ENDEREZO.número_do_porto=망차례짧은수(porto_VALOR);ENDEREZO.enderezo_de_internet.ENDEREZO_VALOR=Rede_número_enteiro(0x0a000202);
     const char 전문[]="C UDP gl";
     if(자료전문보내기(extremo,전문,sizeof(전문)-1,0,(struct 통신주소 *)&ENDEREZO,sizeof(ENDEREZO))!=sizeof(전문)-1)return 5;
-    char resposta[512];unsigned Executar_2=밀리초();int RECIBIDO_CONTAR;
+    char resposta[512];unsigned Executar_2=milisegundo();int RECIBIDO_CONTAR;
     do {
         RECIBIDO_CONTAR=자료전문받기(extremo,resposta,sizeof(resposta),0,0,0);
         if(RECIBIDO_CONTAR<0&&número_de_erro!=다시시도오류)return 6;
-    } while(RECIBIDO_CONTAR<0&&(unsigned)(밀리초()-Executar_2)<700);
+    } while(RECIBIDO_CONTAR<0&&(unsigned)(milisegundo()-Executar_2)<700);
     peche_Ficheiro(extremo);if(RECIBIDO_CONTAR!=sizeof(전문)-1)return 7;
     for(int 수=0;수<RECIBIDO_CONTAR;수++)if(전문[수]!=resposta[수])return 8;
     return Saída("C 네트워크 verificar: UDP gl\n");

@@ -20,8 +20,8 @@ public final class 수신창구 {
         catch (RuntimeException GRESKA) { throw CONVERT_izuzetak.Izvrši_komanda(GRESKA); }
     }
     public int broj_priključka() { return 표준창구.getLocalPort(); }
-    public void TIMEOUT(int 밀리초) throws U_I_izuzetak {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void TIMEOUT(int milisekunda) throws U_I_izuzetak {
+        try { 표준창구.setSoTimeout(milisekunda);
         } catch (java.io.IOException GRESKA) { throw CONVERT_izuzetak.U_I(GRESKA); }
         catch (RuntimeException GRESKA) { throw CONVERT_izuzetak.Izvrši_komanda(GRESKA); }
     }

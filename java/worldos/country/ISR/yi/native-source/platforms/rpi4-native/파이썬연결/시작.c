@@ -19,14 +19,14 @@ static mp_obj_t 파일객체열기(size_t 개수, const mp_obj_t *인수, mp_map
 }
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, 파일객체열기);
 
-mp_uint_t mp_hal_stdout_tx_strn(const char *טעקסט, size_t 길이) {
-    intptr_t 결과 = 사용자호출(1, 1, (uintptr_t)טעקסט, 길이, 0, 0, 0);
-    return 결과 < 0 ? 0 : 결과;
+mp_uint_t mp_hal_stdout_tx_strn(const char *טעקסט, size_t לענג) {
+    intptr_t רעזולטאַט = 사용자호출(1, 1, (uintptr_t)טעקסט, לענג, 0, 0, 0);
+    return רעזולטאַט < 0 ? 0 : רעזולטאַט;
 }
 void mp_hal_stdout_tx_str(const char *문자열값) { mp_hal_stdout_tx_strn(문자열값, strlen(문자열값)); }
 void mp_hal_stdout_tx_strn_cooked(const char *문자열값, size_t 개수) { mp_hal_stdout_tx_strn(문자열값, 개수); }
-void nlr_jump_fail(void *값) {
-    (void)값;
+void nlr_jump_fail(void *ווערט) {
+    (void)ווערט;
     mp_hal_stdout_tx_str("MicroPython fatal exception\n");
     사용자호출(6, 1, 0, 0, 0, 0, 0); for (;;) {}
 }
@@ -86,9 +86,11 @@ int 사용자진입연결(int 미사용값) {
     } else {
         mp_obj_t 예외 = MP_OBJ_FROM_PTR(비지역복귀.ret_val);
         if (mp_obj_is_subclass_fast(MP_OBJ_FROM_PTR(mp_obj_get_type(예외)), MP_OBJ_FROM_PTR(&mp_type_SystemExit))) {
-            mp_obj_t 값 = mp_obj_exception_get_value(예외);
-            상태 = 값 == mp_const_none ? 0 : mp_obj_is_int(값) ? mp_obj_get_int(값) : 1;
+            mp_obj_t ווערט = mp_obj_exception_get_value(예외);
+            상태 = ווערט == mp_const_none ? 0 : mp_obj_is_int(ווערט) ? mp_obj_get_int(ווערט) : 1;
         } else { mp_obj_print_exception(&mp_plat_print, 예외); 상태 = 1; }
     }
     mp_deinit(); return 상태;
 }
+
+extern __typeof__(사용자진입연결) user_start __attribute__((alias("사용자진입연결")));

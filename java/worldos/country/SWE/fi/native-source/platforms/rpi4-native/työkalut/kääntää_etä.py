@@ -22,10 +22,10 @@ def Luo_etä(aloite_juuri, kääntäjä_työkalu, Arkisto_työkalu, Asetukset, S
     argumentit = Asetukset + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', aloite_juuri / 'etä_ARVO', '-I', tulostuspaikka, '-I', suojattu_liittymä,
                     '-I', salasana_ARVO / 'inc', '-I', salasana_ARVO / 'src', '-isystem', '/usr/include/newlib']
-    def BIND_päätepiste(Nimi, polku_luettelo, 접두):
+    def BIND_päätepiste(Nimi, polku_luettelo, Etuliite):
         목적들 = []
         for polku_2 in polku_luettelo:
-            kohde_ARVO = tulostuspaikka / (접두 + polku_2.stem + '.o')
+            kohde_ARVO = tulostuspaikka / (Etuliite + polku_2.stem + '.o')
             Suorita_komento([kääntäjä_työkalu] + argumentit + ['-c', polku_2, '-o', kohde_ARVO])
             목적들.append(kohde_ARVO)
         with tempfile.TemporaryDirectory(dir=str(tulostuspaikka)) as 임시:

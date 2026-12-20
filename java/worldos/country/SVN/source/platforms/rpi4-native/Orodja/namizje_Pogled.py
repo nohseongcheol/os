@@ -127,7 +127,7 @@ class POVEŽI_namizje:
         이전단추=0
         try:
             strežnik_VALUE.connect(str(POT))
-            # začetno_stanje 협상은 순서대로 끝낸다. 이후 Izpis 가닥만 클라이언트에 쓴다.
+            # začetno_stanje 협상은 순서대로 끝낸다. Za Izpis 가닥만 클라이언트에 쓴다.
             odjemalec.sendall(EXACT_VALUE(strežnik_VALUE,12))
             številka_različice=EXACT_VALUE(odjemalec,12)
             if številka_različice not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
@@ -191,10 +191,10 @@ class POVEŽI_namizje:
                     else: 자신.poslati(bytes([30,1,단추들,koordinata_x&255,koordinata_x>>8,세로좌표&255,세로좌표>>8]))
                     continue
                 if območje_VALUE==6:
-                    telo_besedila=EXACT_VALUE(odjemalec,7); 길이=struct.unpack('>i',telo_besedila[3:])[0]
-                    if abs(길이)>65536: raise ValueError('clipboard too large')
-                    Besedilo=EXACT_VALUE(odjemalec,abs(길이))
-                    if 길이>=0:
+                    telo_besedila=EXACT_VALUE(odjemalec,7); dolžina=struct.unpack('>i',telo_besedila[3:])[0]
+                    if abs(dolžina)>65536: raise ValueError('clipboard too large')
+                    Besedilo=EXACT_VALUE(odjemalec,abs(dolžina))
+                    if dolžina>=0:
                         try: tipkovnica_vnos.odložišče_VALUE=Besedilo.decode('utf-8').encode('utf-8')
                         except UnicodeDecodeError: tipkovnica_vnos.odložišče_VALUE=Besedilo.decode('latin-1').encode('utf-8')
                         tipkovnica_vnos.odložišče_VALUE=tipkovnica_vnos.odložišče_VALUE[:65536].decode('utf-8','ignore').encode('utf-8')
@@ -208,7 +208,7 @@ class POVEŽI_namizje:
                     if vnos_COUNT>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(vnos_COUNT)+'i',EXACT_VALUE(odjemalec,vnos_COUNT*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 privzeta_vrednost Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 ekran 중계는 privzeta_vrednost Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     telo_besedila=struct.pack('>BHi',0,1,0)
                 elif območje_VALUE in (3,150): telo_besedila=EXACT_VALUE(odjemalec,9)
                 elif območje_VALUE==248:

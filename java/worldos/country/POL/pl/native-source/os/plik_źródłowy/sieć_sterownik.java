@@ -31,9 +31,9 @@ public final class sieć_sterownik {
 
     static boolean resetować_WARTOŚĆ() {
         urządzenie_WARTOŚĆ.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int Uruchom_2 = urządzenie_WARTOŚĆ.밀리초();
+        int Uruchom_2 = urządzenie_WARTOŚĆ.milisekunda();
         while ((urządzenie_WARTOŚĆ.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (urządzenie_WARTOŚĆ.밀리초() - Uruchom_2 > 100) return false;
+            if (urządzenie_WARTOŚĆ.milisekunda() - Uruchom_2 > 100) return false;
         odbierać_stanowisko = 0; 송신칸 = 0;
         urządzenie_WARTOŚĆ.입출력정수쓰기(입출력기준주소 + 0x30, urządzenie_WARTOŚĆ.sieć_Pamięć());
         for (int INDEKS = 0; INDEKS < 4; INDEKS++) urządzenie_WARTOŚĆ.입출력정수쓰기(입출력기준주소 + 0x20 + INDEKS * 4, urządzenie_WARTOŚĆ.sieć_Pamięć() + 12288);
@@ -49,16 +49,16 @@ public final class sieć_sterownik {
         if (입출력기준주소 == 0) return -19;
         if (długość_WARTOŚĆ < 14 || długość_WARTOŚĆ > 1514) return -90;
         int stan_port = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int Uruchom_2 = urządzenie_WARTOŚĆ.밀리초();
+        int Uruchom_2 = urządzenie_WARTOŚĆ.milisekunda();
         while ((urządzenie_WARTOŚĆ.입출력정수읽기(stan_port) & 0x2000) == 0)
-            if (urządzenie_WARTOŚĆ.밀리초() - Uruchom_2 > 100) return -110;
+            if (urządzenie_WARTOŚĆ.milisekunda() - Uruchom_2 > 100) return -110;
         int Rozmiar = długość_WARTOŚĆ < 60 ? 60 : długość_WARTOŚĆ;
         for (int INDEKS = 0; INDEKS < Rozmiar; INDEKS++)
             urządzenie_WARTOŚĆ.zapis_Pamięć(urządzenie_WARTOŚĆ.sieć_Pamięć() + 12288 + INDEKS, INDEKS < długość_WARTOŚĆ ? dane[INDEKS] : 0);
         urządzenie_WARTOŚĆ.입출력정수쓰기(stan_port, Rozmiar | 0x00080000);
-        Uruchom_2 = urządzenie_WARTOŚĆ.밀리초();
+        Uruchom_2 = urządzenie_WARTOŚĆ.milisekunda();
         while ((urządzenie_WARTOŚĆ.입출력정수읽기(stan_port) & 0xe0008000) == 0)
-            if (urządzenie_WARTOŚĆ.밀리초() - Uruchom_2 > 100) return -110;
+            if (urządzenie_WARTOŚĆ.milisekunda() - Uruchom_2 > 100) return -110;
         if ((urządzenie_WARTOŚĆ.입출력정수읽기(stan_port) & 0x8000) == 0) { błąd_ILE_LICZB++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;

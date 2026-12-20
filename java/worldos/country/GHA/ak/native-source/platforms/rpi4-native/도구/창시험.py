@@ -34,7 +34,7 @@ def 시작():
             기다리기(b'jkoros-native> ',0)
             셸('terminal');사건처리(.3)
             셸('mkdir first; cd first; export NAME=one')
-            보내기('vi 첫째.py\n'.encode(),b'NORMAL')
+            보내기('vi a_ɛ_di_kane.py\n'.encode(),b'NORMAL')
             보내기('i값 = 21\nprint(값 * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             끝위치=time.monotonic()+3
@@ -47,8 +47,8 @@ def 시작():
             보내기(누르기(180,12),b'TERMINAL FOCUS 1');사건처리(.2)
             명령방식();보내기(b':wq\r')
             assert b'one:/first' in 셸('echo "$NAME:$PWD"')
-            assert '값 = 21\r\nprint(값 * 2)'.encode() in 셸('cat 첫째.py')
-            결과=셸('python 첫째.py');assert b'42\r\n' in 결과,결과
+            assert '값 = 21\r\nprint(값 * 2)'.encode() in 셸('cat a_ɛ_di_kane.py')
+            결과=셸('python a_ɛ_di_kane.py');assert b'42\r\n' in 결과,결과
             # Close the first shell with its actual title-bar X; second editor resumes.
             보내기(누르기(560,63),b'TERMINAL FOCUS 2');사건처리(.2)
             명령방식();보내기(b':wq\r')

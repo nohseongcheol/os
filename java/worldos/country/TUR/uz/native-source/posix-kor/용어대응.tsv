@@ -1,4 +1,4 @@
-기존이름또는개념	한국어이름	종류	기능에따른뜻	적용위치
+기존이름또는개념	한국어이름	jins	기능에따른뜻	적용위치
 open	ochmoq_fayl	FUNCTION_VALUE	이름으로 파일을 열어 서술자를 얻는다	파일규약.h
 creat	Yaratish_fayl	FUNCTION_VALUE	Yozish 전용 generatsiiyalash 또는 tarkib_VALUE tozalamoq_TOC	파일규약.h
 read	파일자료읽기	FUNCTION_VALUE	열린 대상에서 bayt_VALUE 자료를 읽는다	파일규약.h
@@ -9,7 +9,7 @@ dup	파일서술자복제	FUNCTION_VALUE	같은 열린 Fayl 상태를 가리키�
 dup2	파일서술자지정복제	FUNCTION_VALUE	지정한 서술자 번호에 열린 상태를 연결한다	파일규약.h
 unlink	olib_tashlamoq_fayl_kiritish_nom	FUNCTION_VALUE	Nomi 연결을 없애고 열린 자료의 수명은 유지한다	파일규약.h
 ftruncate	to_plam_fayl_uzunlik	FUNCTION_VALUE	열린 파일의 bayt_VALUE 길이를 정한다	파일규약.h
-fstat	파일상태읽기	FUNCTION_VALUE	열린 대상의 종류 Hajmi 링크 수 등을 읽는다	파일규약.h
+fstat	파일상태읽기	FUNCTION_VALUE	열린 대상의 jins Hajmi 링크 수 등을 읽는다	파일규약.h
 fsync	파일저장확정	FUNCTION_VALUE	Store_VALUE 매체에 현재 Fayl 상태를 반영한다	파일규약.h
 fcntl	파일서술자제어	FUNCTION_VALUE	서술자별 설정과 공유 Ochish 설정을 다룬다	파일규약.h
 socket	통신종단점만들기	FUNCTION_VALUE	자료전문을 주고받을 논리적 끝점을 만든다	통신규약.h
@@ -27,7 +27,7 @@ ntohl	qurilma_tartib_butun_son	FUNCTION_VALUE	32비트 값을 bajarmoq_buyruq �
 errno	오류번호	변수	실패한 C 호출의 양수 Xato INDEX	errno.h
 fd	파일서술자	변수	Jarayon_VALUE 안의 열린 대상을 식별하는 butun_son	fayl_I_O.c
 count	bayt_COUNT	변수	ma_lumotlar 전송량의 단위가 바이트임을 드러낸다	fayl_I_O.c
-offset	OFFSET_VALUE	변수	Project_ildiz 위치에 더할 kodlash_VALUE 있는 거리	fayl_I_O.c
+offset	OFFSET_VALUE	변수	Project_ildiz 위치에 더할 kodlash_VALUE 있는 masofa	fayl_I_O.c
 flags	ochmoq_Sozlamalar	변수	Fayl kirish_huquqi_kiritish 방식과 Ochish Amal	fayl_I_O.c
 mode	허가	변수	generatsiiyalash 파일에 기록할 허가 bit_VALUE	fayl_I_O.c
 timeout	수신대기밀리초	변수	수신 bir_daqiqa_VALUE 시간의 단위를 명시한다	파일서술자관리.java
@@ -43,5 +43,5 @@ generation	세대번호	변수	성공한 Store_VALUE 시점의 tartib_VALUE	파�
 통신장치.java	Tarmoq_drayver.java	Fayl·format_VALUE	PCI 망장치를 찾아 초기화하고 송수신한다	os/manba
 file I/O	fayl_I_O.c	Fayl	C 호출과 o_zak_VALUE 파일서술자 호출의 경계	posix-kor/manba/구현
 socket interface	통신종단점.c	Fayl	C 소켓과 o_zak_VALUE 자료전문 기능의 경계	posix-kor/manba/구현
-syscall bridge	operatsion_tizim_Qo_ng_iroqlar.s	Fayl	C 호출 규약과 o_zak_VALUE 레지스터 규약의 경계	posix-kor/기계
-startup	Start_foydalanuvchi_ilova.s	Fayl	foydalanuvchi 진입점에서 C main을 시작한다	posix-kor/기계
+syscall bridge	operatsion_tizim_Qo_ng_iroqlar.s	Fayl	C 호출 규약과 o_zak_VALUE 레지스터 규약의 경계	posix-kor/mashina
+startup	Start_foydalanuvchi_ilova.s	Fayl	foydalanuvchi 진입점에서 C main을 시작한다	posix-kor/mashina

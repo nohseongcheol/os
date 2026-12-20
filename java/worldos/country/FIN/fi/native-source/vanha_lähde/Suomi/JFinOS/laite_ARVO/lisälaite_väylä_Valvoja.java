@@ -37,9 +37,9 @@ public final class lisälaite_väylä_Valvoja {
     }
 
     public laite_ARVO ETSI_merkintä(int myyjä_tunniste, int laite_tunniste) {
-        for (laite_ARVO 후보 : Laitteet_luettelo) {
-            if (후보.myyjä_tunniste == myyjä_tunniste && 후보.laite_tunniste == laite_tunniste) {
-                return 후보;
+        for (laite_ARVO kandidaatti : Laitteet_luettelo) {
+            if (kandidaatti.myyjä_tunniste == myyjä_tunniste && kandidaatti.laite_tunniste == laite_tunniste) {
+                return kandidaatti;
             }
         }
         return null;

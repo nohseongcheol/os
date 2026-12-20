@@ -11,14 +11,14 @@ import time
 Орны = Path(__file__).resolve().parents[1]
 
 
-def 기다리기(검사, 설명, 제한=15):
-    끝 = time.monotonic() + 제한
+def 기다리기(검사, Сипаттамасы, Шегі=15):
+    끝 = time.monotonic() + Шегі
     while time.monotonic() < 끝:
         НӘТИЖЕ = 검사()
         if НӘТИЖЕ:
             return НӘТИЖЕ
         time.sleep(0.05)
-    raise AssertionError('уақыт_мән 초과: ' + 설명)
+    raise AssertionError('уақыт_мән 초과: ' + Сипаттамасы)
 
 
 def 시험(종류):
@@ -42,7 +42,7 @@ def 시험(종류):
                 if Процесс_мән.poll() is not None:
                     raise AssertionError(Процесс_мән.stderr.read().decode('utf-8', 'replace'))
                 return 직렬경로.exists() and бақылау_жол.exists()
-            기다리기(소켓준비, 'QEMU 소켓')
+            기다리기(소켓준비, 'QEMU Сокет')
             직렬.connect(str(직렬경로))
             бақылау_мән.connect(str(бақылау_жол))
             직렬.setblocking(False)
@@ -59,15 +59,15 @@ def 시험(종류):
                     raise AssertionError('QEMU 비정상 Шығу_бағдарлама: ' + str(Процесс_мән.returncode))
                 return жол_мән_6ca8363c.encode('utf-8') in журнал_жол[Орындау_2:]
 
-            def 명령시험(입력, 기대):
+            def 명령시험(Кіріс, 기대):
                 Орындау_2 = len(журнал_жол)
-                직렬.sendall(입력.encode('ascii'))
+                직렬.sendall(Кіріс.encode('ascii'))
                 기다리기(lambda: 포함(기대, Орындау_2), 기대)
                 기다리기(lambda: 포함('jkoros> ', Орындау_2), 'Команда 후 프롬프트')
 
             기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
             assert b'JAVA SELFTEST PASS' in журнал_жол
-            assert '자바 기계어 ядро_мән Орындау_2'.encode() in журнал_жол
+            assert 'Java 기계어 ядро_мән Орындау_2'.encode() in журнал_жол
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')
@@ -89,12 +89,12 @@ def 시험(종류):
             for Кілт_мән in ('i', 'n', 'f', 'o', 'ret'):
                 бақылау_мән.sendall(('sendkey ' + Кілт_мән + ' 30\n').encode())
                 time.sleep(0.09)
-            기다리기(lambda: 포함('embedded subset JVM / polling kernel', Орындау_2), 'PS/2 info 입력')
+            기다리기(lambda: 포함('embedded subset JVM / polling kernel', Орындау_2), 'PS/2 info Кіріс')
             명령시험('echo ' + 'a' * 150 + '\n', 'a' * 123)
             직렬.sendall(b'halt\n')
             기다리기(lambda: 포함('HALTED'), '정지 Команда')
             assert b'PANIC' not in журнал_жол and b'SELFTEST FAIL' not in журнал_жол
-            print('PASS: {} 부팅, Java 자체 시험, 직렬 Команда, PS/2 입력, бекіту_Жад/қайтару_өлшем, 정지'.format(종류))
+            print('PASS: {} 부팅, Java 자체 시험, 직렬 Команда, PS/2 Кіріс, бекіту_Жад/қайтару_өлшем, 정지'.format(종류))
             return журнал_жол.decode('utf-8', 'replace')
         finally:
             직렬.close()

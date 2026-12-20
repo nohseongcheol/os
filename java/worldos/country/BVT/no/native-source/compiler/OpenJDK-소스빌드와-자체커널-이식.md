@@ -15,7 +15,7 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 | **`openjdk-build`** | OpenJDK 전체 소스 → 공식 configure/make → JDK 이미지 | **빌드 대상 OS/CPU의 실행 규약** |
 
 OpenJDK는 Java 파일 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI 연결,
-클래스 라이브러리의 C/C++ 구현, 실행기, 모듈 이미지 및 생성 도구를 함께 빌드한다.
+클래스 라이브러리의 C/C++ iverksetting, 실행기, 모듈 이미지 및 생성 도구를 함께 빌드한다.
 따라서 자체 AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
 공식 절차는 [OpenJDK 빌드 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
 
@@ -40,7 +40,7 @@ python3 compiler/컴파일러.py --target openjdk-build \
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI 라이브러리
-- `jkoros-openjdk-build.json`: 단계·명령·소스 식별 해시·성공/실패·ABI 검사
+- `jkoros-openjdk-build.json`: 단계·명령·소스 식별 해시·suksess/실패·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 로그
 
 실패하면 종료 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -143,7 +143,7 @@ ELF 호환성 검사는 실제 커널 로더의 모든 검증을 대체하지 �
 146,199,951바이트다. 커널의 현재 제한은
 [ELF 로더](../platforms/rpi4-native/기계/사용자.c),
 [주소 공간 정의](../platforms/rpi4-native/기계/사용자.h),
-[RAM 파일 구현](../platforms/rpi4-native/원문/기억파일.java),
+[RAM 파일 iverksetting](../platforms/rpi4-native/원문/기억파일.java),
 [사용자 ABI](../platforms/rpi4-native/USER-ABI.md)에서 확인할 수 있다.
 큰 내장 프로그램을 커널에 묶는 기존 경로는 RAM 파일 업로드 제한을 피하지만,
 OpenJDK에 필요한 주소 공간·스레드·동적 연결 기능까지 제공하지는 않는다.
@@ -162,9 +162,9 @@ OpenJDK의 네이티브 VM도 운영체제 ABI를 갖춘 사용자 프로그램�
 
 1. **운영체제 ABI와 libc 기반**: 큰 파일·주소 공간, 페이지 예약/확정/해제와 보호 변경,
    표준 파일/시계 인터페이스, 오류 번호·C 런타임·대상 sysroot를 구현한다.
-2. **실제 네이티브 스레드와 동기화**: pthread에 대응하는 스케줄링·TLS·뮤텍스·조건 변수,
+2. **실제 네이티브 스레드와 동기화**: pthread에 대응하는 스케줄링·TLS·뮤텍스·조건 variabel,
    원자 연산·메모리 순서·중단/깨우기, 신호/예외 문맥과 가드 페이지를 제공한다.
-   현재 vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
+   현재 vi/Swing의 inndata 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 라이브러리·TLS 또는 이식에 맞는 정적 연결,
    JVM 네이티브 기호 해결, 영속 파일 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
 4. **HotSpot OS 포트**: 빌드 시스템과 `src/hotspot/os`, `os_cpu`에 자체 OS/AArch64 경계를
@@ -172,13 +172,13 @@ OpenJDK의 네이티브 VM도 운영체제 ABI를 갖춘 사용자 프로그램�
    첫 실행 목표는 `java -Xint -version`과 작은 HelloWorld다.
 5. **클래스 라이브러리·javac**: java.base의 JNI/파일/네트워크/프로세스 연결과 모듈 적재를
    구현한 뒤 자체 커널 안에서 `javac Hello.java`, `java Hello`를 확인한다.
-6. **GUI와 외부 네트워크**: AWT/Java2D의 창·입력·글꼴 백엔드와 실제 NIC/TCP/IP를
+6. **GUI와 외부 네트워크**: AWT/Java2D의 창·inndata·글꼴 백엔드와 실제 NIC/TCP/IP를
    이식한다. 현재 자체 Swing 부분집합이나 루프백 API가 OpenJDK의 구현을 대신하지 않는다.
 7. **검증**: 단계별 OS ABI 시험, OpenJDK jtreg 시험, GUI/한글/네트워크 부하 시험,
    실제 Pi4 검증을 수행한다. 일부 시험 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.
 
 근거가 되는 OpenJDK 코드:
-[POSIX 메모리·OS 구현](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/posix/os_posix.cpp),
+[POSIX 메모리·OS iverksetting](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/posix/os_posix.cpp),
 [Linux AArch64 OS 경계](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
 [Linux 스레드·신호·메모리 처리](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/linux/os_linux.cpp).
 

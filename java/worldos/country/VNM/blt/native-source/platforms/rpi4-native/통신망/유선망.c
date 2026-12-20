@@ -253,8 +253,8 @@ void 유선망살피기(struct netif *장치) {
         동기화();
         uint32_t 상태 = 유선저장기(GENET_RX_DESC_STATUS(자리));
         unsigned 길이 = (상태 & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((상태 & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || 길이 < 16 || 길이 > 1538) 유선.집계[4]++;
+        uint32_t ꪵꪒꪙꪒꪲꪙ = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((상태 & (ꪵꪒꪙꪒꪲꪙ | GENET_RX_DESC_STATUS_RX_ERROR)) != ꪵꪒꪙꪒꪲꪙ || 길이 < 16 || 길이 > 1538) 유선.집계[4]++;
         else {
             캐시정리(유선.받기[자리], 길이, 1);
             struct pbuf *자료 = pbuf_alloc(PBUF_RAW, 길이 - 2, PBUF_POOL);

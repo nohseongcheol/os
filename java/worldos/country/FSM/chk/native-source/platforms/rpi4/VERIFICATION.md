@@ -22,7 +22,7 @@ ARM64 게스트에서 직접 확인한 버전은 OpenJDK/Javac 25.0.4, Python 3.
 
 ## 통과한 검사
 
-| 검사 | 실제 확인 내용 | 기록 |
+| 검사 | 실제 확인 masou | 기록 |
 |---|---|---|
 | 호스트 컴파일러 시험 19개 | 기존 AOT 회귀 시험, `.class` 직접 입력, OpenJDK ELF 실행기, JAR 의존성, 상속·리플렉션·람다·스레드·리소스, 경로 이동, 실패 시 기존 출력 보존 | [compiler-tests.log](build/compiler-tests.log) |
 | Pi 이미지 구조 | MBR 경계, FAT 부팅 파티션, Pi 펌웨어, ARM64 커널, Pi 4 DTB, initramfs, SquashFS 및 해시 | [image.json](build/verification/image.json) |

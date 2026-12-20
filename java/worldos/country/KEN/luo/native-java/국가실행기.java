@@ -33,15 +33,15 @@ public final class 국가실행기 {
             if (글자 == '"') {
                 StringBuilder 결과 = new StringBuilder();
                 while (true) {
-                    char 다음 = 원문.charAt(위치++); if (다음 == '"') return 결과.toString();
-                    if (다음 == '\\') {
-                        다음 = 원문.charAt(위치++);
-                        if (다음 == 'u') { 결과.append((char)Integer.parseInt(원문.substring(위치, 위치 + 4),16)); 위치 += 4; continue; }
-                        if (다음 == 'n') 다음 = '\n'; else if (다음 == 'r') 다음 = '\r'; else if (다음 == 't') 다음 = '\t';
-                        else if (다음 == 'b') 다음 = '\b'; else if (다음 == 'f') 다음 = '\f';
-                        else if (다음 != '"' && 다음 != '\\' && 다음 != '/') throw new IllegalArgumentException("문자 이스케이프 오류");
+                    char Machielo = 원문.charAt(위치++); if (Machielo == '"') return 결과.toString();
+                    if (Machielo == '\\') {
+                        Machielo = 원문.charAt(위치++);
+                        if (Machielo == 'u') { 결과.append((char)Integer.parseInt(원문.substring(위치, 위치 + 4),16)); 위치 += 4; continue; }
+                        if (Machielo == 'n') Machielo = '\n'; else if (Machielo == 'r') Machielo = '\r'; else if (Machielo == 't') Machielo = '\t';
+                        else if (Machielo == 'b') Machielo = '\b'; else if (Machielo == 'f') Machielo = '\f';
+                        else if (Machielo != '"' && Machielo != '\\' && Machielo != '/') throw new IllegalArgumentException("문자 이스케이프 오류");
                     }
-                    결과.append(다음);
+                    결과.append(Machielo);
                 }
             }
             int 시작 = 위치 - 1;
@@ -53,7 +53,7 @@ public final class 국가실행기 {
     }
     static String 해시(Path 경로) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] 자료 = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(경로)) { for (int 길이; (길이 = 입력.read(자료)) >= 0;) 계산.update(자료,0,길이); }
+        try (InputStream 입력 = Files.newInputStream(경로)) { for (int Bor; (Bor = 입력.read(자료)) >= 0;) 계산.update(자료,0,Bor); }
         return 해시글(계산.digest());
     }
     static String 해시글(byte[] 자료) {
@@ -92,15 +92,15 @@ public final class 국가실행기 {
         String 동작 = 인수[0];
         if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(동작)) throw new IllegalArgumentException("알 수 없는 동작");
         Path 기준 = Paths.get(System.getProperty("worldos.edition.root")).toAbsolutePath().normalize();
-        Map<String,Object> 설정 = (Map<String,Object>)new 자료해석기(Files.readString(기준.resolve("native.json"),StandardCharsets.UTF_8)).읽기();
-        Path 소스 = 내부경로(기준,(String)설정.get("source")), 커널 = 내부경로(소스,(String)설정.get("native"));
-        List<String> 소유파일들 = (List<String>)(List<?>)설정.get("owned_files");
+        Map<String,Object> chenro = (Map<String,Object>)new 자료해석기(Files.readString(기준.resolve("native.json"),StandardCharsets.UTF_8)).읽기();
+        Path 소스 = 내부경로(기준,(String)chenro.get("source")), 커널 = 내부경로(소스,(String)chenro.get("native"));
+        List<String> 소유파일들 = (List<String>)(List<?>)chenro.get("owned_files");
         for (String 이름 : 소유파일들) if (!Files.isRegularFile(내부경로(소스,이름))) throw new IOException("소스 없음: " + 이름);
-        if (동작.equals("check")) { System.out.println(설정.get("country") + " " + 설정.get("language") + " 독립 소스 확인 완료"); return; }
-        String 자원상대 = (String)설정.getOrDefault("resource_root", ".");
+        if (동작.equals("check")) { System.out.println(chenro.get("country") + " " + chenro.get("language") + " 독립 소스 확인 완료"); return; }
+        String 자원상대 = (String)chenro.getOrDefault("resource_root", ".");
         if (!자원상대.equals(".") && !자원상대.equals("..")) throw new IllegalArgumentException("의존성 기준 경로 오류");
         Path 자원 = 기준.resolve(자원상대).normalize(); Path 압축 = 자원.resolve("native-vendor.tar.gz");
-        String 기대해시 = (String)설정.get("vendor_sha256");
+        String 기대해시 = (String)chenro.get("vendor_sha256");
         if (!해시(압축).equals(기대해시)) throw new IOException("의존성 SHA-256 불일치");
         Path 표식 = 소스.resolve(".vendor-sha256");
         if (!Files.isRegularFile(표식) || !Files.readString(표식).trim().equals(기대해시)) { 풀기(압축, 소스); Files.writeString(표식,기대해시 + "\n"); }
@@ -115,7 +115,7 @@ public final class 국가실행기 {
         환경.put("IP_CONFIG", ipConfig.toString());
         if (Arrays.asList("run","desktop","test-system").contains(동작) && !환경.containsKey("QEMU_AARCH64")) {
             Path 실행기 = 자원.resolve("host/qemu"), 실행기표식 = 자원.resolve("host/.qemu-sha256");
-            String 실행기해시 = (String)설정.get("qemu_sha256");
+            String 실행기해시 = (String)chenro.get("qemu_sha256");
             if (!Files.isRegularFile(실행기) || !Files.isRegularFile(실행기표식) || !Files.readString(실행기표식).trim().equals(실행기해시)) {
                 Path 실행기압축 = 자원.resolve("qemu-host.tar.gz"); if (!해시(실행기압축).equals(실행기해시)) throw new IOException("QEMU SHA-256 불일치");
                 풀기(실행기압축,자원.resolve("host")); Files.writeString(실행기표식,실행기해시 + "\n");
@@ -127,17 +127,17 @@ public final class 국가실행기 {
         계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
         String 소스해시 = 해시글(계산.digest()); Path 빌드표식 = 커널.resolve("build/worldos-source.sha256");
         if (동작.equals("build") || !Files.isRegularFile(빌드표식) || !Files.readString(빌드표식).trim().equals(소스해시)) {
-            호출(커널,내부경로(커널,(String)설정.get("builder")),Collections.emptyList(),환경);
+            호출(커널,내부경로(커널,(String)chenro.get("builder")),Collections.emptyList(),환경);
             Files.writeString(빌드표식,소스해시 + "\n");
         }
         List<String> 추가인수 = new ArrayList<>(Arrays.asList(인수).subList(1,인수.length));
         if (동작.equals("run") || 동작.equals("desktop")) {
             if (동작.equals("desktop")) 추가인수.add(0,"--desktop");
-            호출(커널,내부경로(커널,(String)설정.get("runner")),추가인수,환경);
-        } else if (동작.equals("image")) 호출(커널,내부경로(커널,(String)설정.get("image_builder")),추가인수,환경);
+            호출(커널,내부경로(커널,(String)chenro.get("runner")),추가인수,환경);
+        } else if (동작.equals("image")) 호출(커널,내부경로(커널,(String)chenro.get("image_builder")),추가인수,환경);
         else if (동작.equals("test-system")) {
             추가인수.add(0,기준.toString()); 추가인수.add(0,"--edition");
-            호출(커널,내부경로(커널,(String)설정.get("system_tester")),추가인수,환경);
+            호출(커널,내부경로(커널,(String)chenro.get("system_tester")),추가인수,환경);
         }
     }
 }

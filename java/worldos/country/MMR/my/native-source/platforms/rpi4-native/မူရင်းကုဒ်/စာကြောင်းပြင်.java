@@ -5,7 +5,7 @@ public final class စာကြောင်းပြင် {
     static int[] မှတ်တမ်းမှတ်တမ်းတစ်ခု = new int[16 * 1024], မှတ်တမ်းအလျား = new int[16], သိုလှောင်တန်ဖိုး = new int[4096], အဆိုပြုချက် = new int[64];
     static int မှတ်တမ်းအရေအတွက်, မှတ်တမ်းမှတ်တမ်းတစ်ခုအဆုံး, တန်ဖိုးရှာဖွေ, သိုထားအရှည်, အရွယ်, စာညွှန်းတန်ဖိုး, အဆိုပြုအရေအတွက်, အဆိုပြုအရှည်, ဝင်းစတင်;
     static boolean အလျားတည်နေရာပြ;
-    static String အမိန့်များစာရင်း = "help info pwd cd ls mkdir rmdir touch cp mv rm cat edit load hex echo clear wc grep head tail tee env export unset history sh source true false exit terminal gui vi javac java python pip jaot cc tcc ftpd sshd vncd 보안셸 အဝေးမြင်ကွင်း run samples example tasks selftest ipconfig ip ifconfig ping route netstat ss ps top free df uptime poweroff";
+    static String အမိန့်များစာရင်း = "help info pwd cd ls mkdir rmdir touch cp mv rm cat edit load hex echo clear wc grep head tail tee env export unset history sh source true false exit terminal gui vi javac java python pip jaot cc tcc ftpd sshd vncd လုံခြုံသောအမိန့်ခွံ အဝေးမြင်ကွင်း run samples example tasks selftest ipconfig ip ifconfig ping route netstat ss ps top free df uptime poweroff";
     static int[] အမိန့်အဆိုပြုချက် = new int[128];
     static void အမိန့်အဆိုထည့်(String အချက်စာရင်း, int နေရာစတင်, int အဆုံးနေရာ, int အဝင်အလျား) {
         int ဘိုက်အရေအတွက်=0;

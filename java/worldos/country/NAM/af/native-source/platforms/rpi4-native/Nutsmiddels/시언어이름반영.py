@@ -25,7 +25,7 @@ def uitvoer_bevel():
     # genereer AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Koppel 이름만 유지한다.
     머리 = ['/* 한국어 bron_boom 이름과 기존 masjien Koppel saak_VALUE. 자동 genereer: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
-    머리 += ['#define '+새이름+' '+옛이름 for 옛이름,새이름 in sorted(verbinding_tabel.items())]
+    머리 += ['#define '+Nuwe_naam+' '+옛이름 for 옛이름,Nuwe_naam in sorted(verbinding_tabel.items())]
     머리 += ['#endif','']
     (Project_wortel/'명명/기계연결이름.h').write_text('\n'.join(머리))
     Veranderings_Lys = defaultdict(dict)
@@ -36,12 +36,12 @@ def uitvoer_bevel():
     ignoreer_VALUE = []
     for Lêer,verander_VALUE in Veranderings_Lys.items():
         Pad = Path(Lêer); 원본 = Pad.read_bytes(); data = 원본
-        for OFFSET_VALUE,(옛이름,새이름) in sorted(verander_VALUE.items(),reverse=True):
+        for OFFSET_VALUE,(옛이름,Nuwe_naam) in sorted(verander_VALUE.items(),reverse=True):
             끝 = OFFSET_VALUE+len(옛이름.encode())
             if 원본[OFFSET_VALUE:끝] != 옛이름.encode():
                 ignoreer_VALUE.append((str(Pad.relative_to(Project_wortel)),OFFSET_VALUE,옛이름));continue
-            data = data[:OFFSET_VALUE]+새이름.encode()+data[끝:]
-            LOG_ry.append('{}\t{}\t{}\t{}'.format(Pad.relative_to(Project_wortel),OFFSET_VALUE,옛이름,새이름))
+            data = data[:OFFSET_VALUE]+Nuwe_naam.encode()+data[끝:]
+            LOG_ry.append('{}\t{}\t{}\t{}'.format(Pad.relative_to(Project_wortel),OFFSET_VALUE,옛이름,Nuwe_naam))
         Pad.write_bytes(data)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')

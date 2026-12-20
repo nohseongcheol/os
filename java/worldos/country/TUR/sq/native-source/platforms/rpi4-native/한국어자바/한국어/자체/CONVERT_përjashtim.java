@@ -6,10 +6,10 @@ final class CONVERT_përjashtim {
     private CONVERT_përjashtim() {}
     public static I_O_përjashtim I_O(java.io.IOException GABIM) {
         if (GABIM instanceof I_O_përjashtim) return (I_O_përjashtim)GABIM;
-        if (GABIM instanceof java.net.SocketTimeoutException) return new Prit_TIMEOUT_përjashtim("통신 대기시간을 넘었습니다.");
+        if (GABIM instanceof java.net.SocketTimeoutException) return new Prit_TIMEOUT_përjashtim("Komunikimi 대기시간을 넘었습니다.");
         if (GABIM instanceof java.net.UnknownHostException) return new email_LOOKUP_përjashtim("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (GABIM instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 COLUMN_VALUE 수 없습니다.");
-        if (GABIM instanceof java.net.SocketException) return new 통신예외("통신 Lidhu 작업 dështim_VALUE: " + GABIM.getMessage());
+        if (GABIM instanceof java.net.SocketException) return new 통신예외("Komunikimi Lidhu 작업 dështim_VALUE: " + GABIM.getMessage());
         return new I_O_përjashtim("I_O 작업 dështim_VALUE: " + GABIM.getMessage());
     }
     public static RuntimeException zbatoj_komandë(RuntimeException GABIM) {

@@ -78,8 +78,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().Clôture(서술자);
     }
 
-    public int verréckelen_positionéieren(Prozess_VALUE 현재과정, int 서술자, int 거리, int projezéieren_Racinn) {
-        return 현재과정.파일서술자().verréckelen_positionéieren(서술자, 거리, projezéieren_Racinn);
+    public int verréckelen_positionéieren(Prozess_VALUE 현재과정, int 서술자, int Distanz, int projezéieren_Racinn) {
+        return 현재과정.파일서술자().verréckelen_positionéieren(서술자, Distanz, projezéieren_Racinn);
     }
 
     public int 서술자복제(Prozess_VALUE 현재과정, int 서술자) {

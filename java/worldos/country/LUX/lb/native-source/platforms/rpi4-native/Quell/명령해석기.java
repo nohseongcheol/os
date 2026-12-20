@@ -7,7 +7,7 @@ public final class 명령해석기 {
     static boolean 앞줄;
     static void 원바이트(int VALUE) { Board.직렬쓰기(VALUE); }
     static int 줄읽기() { return Zeil_Editeur.읽기(); }
-    static boolean 나누기(int d_Gréisst_veränneren) {
+    static boolean fettgedrécktent_Divisiounszeechen(int d_Gréisst_veränneren) {
         int positionéieren = 0, 끝 = 0; Token_COUNT = 0;
         while (positionéieren < d_Gréisst_veränneren) {
             while (positionéieren < d_Gréisst_veränneren && (Zeil[positionéieren] == 32 || Zeil[positionéieren] == 9)) positionéieren++;
@@ -61,7 +61,7 @@ public final class 명령해석기 {
         int Mooss = Wee(1); if (Mooss < 0) { Feeler(Mooss); return; }
         Editéieren_Numm_Längt = Längt_VALUE[1];
         for (int Loop_INDEX = 0; Loop_INDEX < Editéieren_Numm_Längt; Loop_INDEX++) Editéieren_Numm[Loop_INDEX] = Token_VALUE[시작점[1] + Loop_INDEX];
-        단말.schreiwen("EDIT: Fichier 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
+        단말.schreiwen("EDIT: Fichier 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(Maximum 16384바이트)\n");
         int d_Gréisst_veränneren = 0;
         while (true) {
             단말.schreiwen("edit> "); int 입력 = 줄읽기();
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.schreiwen("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.schreiwen("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.schreiwen("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.schreiwen("모서리 + 왼쪽 버튼 eriwwerzéien_VALUE: Terminal d_Gréisst_veränneren änneren_VALUE; terminal size: COLUMN_VALUE/ROW_VALUE\n");
+        단말.schreiwen("모서리 + lénks 버튼 eriwwerzéien_VALUE: Terminal d_Gréisst_veränneren änneren_VALUE; terminal size: COLUMN_VALUE/ROW_VALUE\n");
         단말.schreiwen("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.schreiwen("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.schreiwen("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -317,7 +317,7 @@ public final class 명령해석기 {
         else if (같음(0, "gui") || 같음(0, "v")) { Board.Terminal(9); Desktop.ausféieren_Befeel(); }
         else if (같음(0, "c")) Kernel.씨시험();
         else if (같음(0, "tasks") || 같음(0, "t")) Kernel.작업시험();
-        else if (같음(0, "g")) Kernel.화면();
+        else if (같음(0, "g")) Kernel.Ecran();
         else if (같음(0, "selftest") || 같음(0, "u")) Kernel.사용자시험();
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = Board.Laf_Benotzer_App(0); if (처리값 == 0) 단말.schreiwen("ELF DEMO PASS\n"); else Feeler(처리값);
@@ -332,7 +332,7 @@ public final class 명령해석기 {
         else if (같음(0, "samples")) { Bëndel.Préparéieren(); 단말.schreiwen("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
             int Sprooch = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (Token_COUNT != 2 || Sprooch < 0) 단말.schreiwen("example java|c|python: 출력, Fichier, 네트워크, 그래픽, Java Swing Fënster 예제\n");
+            if (Token_COUNT != 2 || Sprooch < 0) 단말.schreiwen("example java|c|python: 출력, Fichier, 네트워크, 그래픽, Java Swing Fënster Beispill\n");
             else { int 처리값 = 예제꾸러미.installéieren_VALUE(Sprooch); if (처리값 < 0) { Feeler(처리값); if (처리값 == -28) 단말.schreiwen("RAM full: remove unused files, then retry example\n"); } else 단말.schreiwen("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {

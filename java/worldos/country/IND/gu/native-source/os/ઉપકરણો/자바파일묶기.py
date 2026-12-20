@@ -26,8 +26,8 @@ def 묶기(항목들):
         raise ValueError('RAM file limit: 8 files including the default Hello.java')
     પરિમાણ = bytearray(struct.pack('<4sI', b'JKJF', len(파일들)))
     પરિમાણ.extend(bytes(72 * len(파일들)))
-    for 수, (નામ, ડેટા) in enumerate(파일들):
-        struct.pack_into('<64sII', પરિમાણ, 8 + 수 * 72, નામ, len(પરિમાણ), len(ડેટા))
+    for નંબર, (નામ, ડેટા) in enumerate(파일들):
+        struct.pack_into('<64sII', પરિમાણ, 8 + નંબર * 72, નામ, len(પરિમાણ), len(ડેટા))
         પરિમાણ.extend(ડેટા)
     return bytes(પરિમાણ)
 

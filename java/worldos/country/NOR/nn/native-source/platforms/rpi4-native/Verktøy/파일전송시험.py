@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] KJELDE = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<KJELDE.length;i++) if (Kopla_til.getInputStream().read() != (KJELDE[i]&255)) throw new RuntimeException("TCP mismatch");
  Kopla_til.close();
- DatagramSocket endepunkt = 한국어.자체.통신.Opna(0); 한국어.자체.통신.TIMEOUT(endepunkt, 500);
- 한국어.자체.통신.sende(endepunkt, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!한국어.자체.통신.받기(endepunkt).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket endepunkt = 한국어.자체.kommunikasjon.Opna(0); 한국어.자체.kommunikasjon.TIMEOUT(endepunkt, 500);
+ 한국어.자체.kommunikasjon.sende(endepunkt, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!한국어.자체.kommunikasjon.받기(endepunkt).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  endepunkt.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(spegle_rot/'build/java-library/classes'),'-d',str(forretningsmål_data),str(통신원문)])

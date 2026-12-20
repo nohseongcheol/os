@@ -40,12 +40,12 @@ int 파일전송제어(int 동작) {
     int 반환값 = 망주소묶기(수신창구, 망상태읽기(0,0), 21); if (!반환값) 반환값 = 연결기다리기(수신창구);
     if (반환값 < 0) { 통신닫기(수신창구); 수신창구 = -1; } return 반환값;
 }
-static int 경로(const char *이름) {
-    unsigned 개수 = 0; if (*이름 == '/') 이름++;
-    if (!*이름 || 같은지(이름, ".") || 같은지(이름, "..")) return 0;
+static int 경로(const char *नामे) {
+    unsigned 개수 = 0; if (*नामे == '/') नामे++;
+    if (!*नामे || 같은지(नामे, ".") || 같은지(नामे, "..")) return 0;
     파일이름[개수++] = '/';
-    while (*이름) {
-        unsigned char 문자값 = *이름++;
+    while (*नामे) {
+        unsigned char 문자값 = *नामे++;
         if (개수 >= 63 || 문자값 < 32 || 문자값 == 127 || 문자값 == '/' || 문자값 == '\\') return 0;
         파일이름[개수++] = 문자값;
     }
@@ -156,12 +156,12 @@ void 파일전송살피기(void) {
         if (개수 < 0) { 전송멈추기(); 응답("426 Data connection failed\r\n"); break; }
         활동시각 = 보드밀리초();
         if (개수 == 0) {
-            int 결과 = -1;
+            int ख़ंजपा = -1;
             if (!실패여부) {
                 int 파일기술자 = pk_open(전송파일이름, 쓰기전용 | 없으면만들기 | 내용비우기, 0600);
-                if (파일기술자 >= 0) { 결과 = pk_write(파일기술자, 전송상태, 사용량); pk_close(파일기술자); }
+                if (파일기술자 >= 0) { ख़ंजपा = pk_write(파일기술자, 전송상태, 사용량); pk_close(파일기술자); }
             }
-            int 성공여부 = !실패여부 && 결과 == (int)사용량; 전송멈추기(); 응답(성공여부 ? "226 Upload committed to RAM\r\n" : "552 File exceeds RAM limit or storage full\r\n"); break;
+            int 성공여부 = !실패여부 && ख़ंजपा == (int)사용량; 전송멈추기(); 응답(성공여부 ? "226 Upload committed to RAM\r\n" : "552 File exceeds RAM limit or storage full\r\n"); break;
         }
         if ((unsigned)개수 > sizeof(전송상태) - 사용량) 실패여부 = 1;
         if (!실패여부) { memcpy(전송상태 + 사용량, 자료덩이, 개수); 사용량 += 개수; }
@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == 응답크기) { 응답크기 = 응답전송량 = 0; if (끝내기) 연결끊기(); }
 }
+
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));
+extern __typeof__(파일전송제어) ftp_control __attribute__((alias("파일전송제어")));

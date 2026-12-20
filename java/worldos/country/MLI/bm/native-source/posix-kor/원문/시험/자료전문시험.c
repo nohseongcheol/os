@@ -3,7 +3,7 @@
 #include <string.h>
 #include <stdio.h>
 
-#define 확인(조건) do { if (!(조건)) { puts("POSIX UDP CHECK FAILED: " #조건); return 1; } } while (0)
+#define 확인(táalan) do { if (!(táalan)) { puts("POSIX UDP CHECK FAILED: " #táalan); return 1; } } while (0)
 int main(int 인수개수, char **인수목록) {
     확인(인수개수 == 2);
     int 접속번호 = 0;

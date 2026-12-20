@@ -18,3 +18,14 @@ void 자바출력(Computer_Word Daten_positionéieren,int 수치,int 줄바꿈){
 }
 Computer_Word 자바파일쓰기(Computer_Word Wee,Computer_Word VALUE){const char*Zeechefolleg_Daten=(const char*)VALUE;unsigned Element_COUNT=Längt_VALUE(Zeechefolleg_Daten);int Fichier_Handle=ariichten_Fichier((const char*)Wee,쓰기전용|없으면만들기|내용비우기,0600);if(Fichier_Handle<0)자바실패();int 반환값=schreiwen_Fichier_Daten(Fichier_Handle,Zeechefolleg_Daten,Element_COUNT);Clôture_Fichier(Fichier_Handle);if(반환값!=(int)Element_COUNT)자바실패();return 0;}
 Computer_Word 자바파일읽기(Computer_Word Wee){int Fichier_Handle=ariichten_Fichier((const char*)Wee,schreifgeschützt_VALUE,0);if(Fichier_Handle<0)자바실패();int Element_COUNT=Fichier_d_Gréisst_veränneren(Fichier_Handle);if(Element_COUNT<0||Element_COUNT>16384||(unsigned)(Element_COUNT+8)/8>8192-사용량)자바실패();char*Daten_positionéieren=(char*)(동적기억공간+사용량);사용량+=(Element_COUNT+8)/8;int 반환값=파일자료읽기(Fichier_Handle,Daten_positionéieren,Element_COUNT);Clôture_Fichier(Fichier_Handle);if(반환값!=Element_COUNT)자바실패();Daten_positionéieren[Element_COUNT]=0;return (Computer_Word)Daten_positionéieren;}
+
+extern __typeof__(자바길이) jlength __attribute__((alias("자바길이")));
+extern __typeof__(자바꺼내기) jpop __attribute__((alias("자바꺼내기")));
+extern __typeof__(자바나누기) jdivide __attribute__((alias("자바나누기")));
+extern __typeof__(자바배열) jarray __attribute__((alias("자바배열")));
+extern __typeof__(자바색인) jindex __attribute__((alias("자바색인")));
+extern __typeof__(자바실패) jfail __attribute__((alias("자바실패")));
+extern __typeof__(자바쌓기) jpush __attribute__((alias("자바쌓기")));
+extern __typeof__(자바출력) jprint __attribute__((alias("자바출력")));
+extern __typeof__(자바파일쓰기) jfwrite __attribute__((alias("자바파일쓰기")));
+extern __typeof__(자바파일읽기) jfread __attribute__((alias("자바파일읽기")));

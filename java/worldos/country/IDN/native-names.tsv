@@ -1,5 +1,7 @@
 original	localized	status
 _난수파일들	acak_File	functional-proposal
+test_낱말	test_kalimah	functional-proposal
+test_언어	test_Bahasa	functional-proposal
 가닥	alur_VALUE	functional-proposal
 가닥객체	alur_objek	functional-proposal
 가닥대상	alur_target	functional-proposal
@@ -19,16 +21,22 @@ _난수파일들	acak_File	functional-proposal
 가림값	bitmask	functional-proposal
 가상기계	mesin_virtual	functional-proposal
 가상기계들	Virtual_Machines	functional-proposal
+가상상자	PengelolaVirtualBox	functional-proposal
+가상상자실행	MenjalankanDenganVirtualBox	functional-proposal
 가상주소	alamat_maya	functional-proposal
 가상표시장치	maya_tampilan	functional-proposal
 가상호출	maya_CALL	functional-proposal
+가운데	tengah	functional-proposal
 가져오기	TAKE_VALUE	functional-proposal
 가지	cabang_VALUE	functional-proposal
+가짜상자	TiruanVirtualBox	functional-proposal
+간격	Jarak	functional-proposal
 감시	pantau_VALUE	functional-proposal
 감시경로	pantau_jalur	functional-proposal
 값	VALUE	functional-proposal
 값269	VALUE_269	functional-proposal
 값길이	VALUE_panjang	functional-proposal
+개발	perkembangan	functional-proposal
 개발꾸러미내보내기	Ekspor_SDK	functional-proposal
 개발꾸러미번역	SDK_bangun	functional-proposal
 개수	item_COUNT	functional-proposal
@@ -40,6 +48,7 @@ _난수파일들	acak_File	functional-proposal
 객체	objek_VALUE	functional-proposal
 객체참조	objek_Referensi	functional-proposal
 갱신	refresh	functional-proposal
+거리	jarak	functional-proposal
 거부	tolak_VALUE	functional-proposal
 거짓	FALSE_VALUE	functional-proposal
 검사수	cek_COUNT	functional-proposal
@@ -61,6 +70,7 @@ _난수파일들	acak_File	functional-proposal
 결과자료	KR_data	functional-proposal
 겹	overlay_VALUE	functional-proposal
 겹찾기	FIND_Duplikat	functional-proposal
+경계	batas	functional-proposal
 경로	jalur	functional-proposal
 경로검사	cek_jalur	functional-proposal
 경로길이	jalur_panjang	functional-proposal
@@ -73,6 +83,8 @@ _난수파일들	acak_File	functional-proposal
 경로이름	jalur_nama	functional-proposal
 경로인수	jalur_argumen	functional-proposal
 경로확인	validasi_jalur_f98b46e1	functional-proposal
+계산	hisab	functional-proposal
+계속	Lanjut	functional-proposal
 계승	faktorial	functional-proposal
 계층	lapisan_VALUE	functional-proposal
 고객	klien_VALUE	functional-proposal
@@ -213,6 +225,8 @@ _난수파일들	acak_File	functional-proposal
 길이주소	panjang_surel	functional-proposal
 길이포인터	panjang_pointer	functional-proposal
 깃발	bendera_VALUE	functional-proposal
+깊이	Kedalaman	functional-proposal
+까닭	kausa	functional-proposal
 꺼내기	POP_VALUE	functional-proposal
 꼬리	ekor_VALUE	functional-proposal
 꼬리표들	Label_Daftar	functional-proposal
@@ -236,7 +250,11 @@ _난수파일들	acak_File	functional-proposal
 끝주소	mengakhiri_surel	functional-proposal
 끼워넣기	Sisipan	functional-proposal
 나	SECOND_operand	functional-proposal
+나누기	bagi	functional-proposal
 나눔	Divisi_KR	functional-proposal
+나눗셈	perbagian	functional-proposal
+나라	desa	functional-proposal
+나중에	Nanti	functional-proposal
 나형	SECOND_operand_TYPE	functional-proposal
 난수기	acak_generator	functional-proposal
 난수끝	acak_mengakhiri	functional-proposal
@@ -250,14 +268,18 @@ _난수파일들	acak_File	functional-proposal
 내용길이	Isi_panjang	functional-proposal
 내용시작	Isi_Mulai	functional-proposal
 내용자료	payload_data	functional-proposal
+너비	lebar	functional-proposal
 넘침	luapan_VALUE	functional-proposal
 넘침여부	luapan	functional-proposal
 네모그리기	Gambar_persegi	functional-proposal
 네트워크예제	ContohJaringan	functional-proposal
+넷째	keempat	functional-proposal
+높이	tinggi	functional-proposal
 누르기	klik_tombol	functional-proposal
 누름	tekan_VALUE	functional-proposal
 다리	bridge_VALUE	functional-proposal
 다리형	bridge_TYPE	functional-proposal
+다섯째	kelima	functional-proposal
 다시	coba_lagi_VALUE	functional-proposal
 다시그리기	pelacakan	functional-proposal
 다음	Berikutnya_item	functional-proposal
@@ -299,6 +321,7 @@ _난수파일들	acak_File	functional-proposal
 덧붙이기	tambah_VALUE	functional-proposal
 덧붙임	tambah_MODE	functional-proposal
 덧붙임여부	tambah	functional-proposal
+덧셈	penambahan	functional-proposal
 덩이	gugus_VALUE	functional-proposal
 도구	alat	functional-proposal
 도구글자	alat_karakter	functional-proposal
@@ -337,6 +360,8 @@ _난수파일들	acak_File	functional-proposal
 되돌림저장	titik_pemeriksaan	functional-proposal
 되돌림주소	alamat_loopback	functional-proposal
 되보내기	echo_balas	functional-proposal
+둘	dua	functional-proposal
+둘째	kedua	functional-proposal
 둘째값	SECOND_VALUE	functional-proposal
 둘째글자	SECOND_karakter	functional-proposal
 둘째사건	SECOND_acara	functional-proposal
@@ -345,6 +370,7 @@ _난수파일들	acak_File	functional-proposal
 둘째화면	SECOND_GUI	functional-proposal
 뒤	BACK_VALUE	functional-proposal
 뒤길이	BACK_VALUE_panjang	functional-proposal
+뒤로	Kembali	functional-proposal
 뒤범위	berikutnya_rentang	functional-proposal
 뒤파이프	berikutnya_pipa	functional-proposal
 뒤형	BACK_VALUE_TYPE	functional-proposal
@@ -355,10 +381,13 @@ _난수파일들	acak_File	functional-proposal
 들어온수	Masuk_COUNT	functional-proposal
 들어온연결	Masuk_koneksi	functional-proposal
 등록	daftar_entri	functional-proposal
+등록목록	bacaDaftarMesinTerdaftar	functional-proposal
 따옴표	Kutipan	functional-proposal
+뜻	arti	functional-proposal
 라이브러리	pustaka	functional-proposal
 라이선스검토	lisensi_ulasan	functional-proposal
 로그	LOG_VALUE	functional-proposal
+리눅스시작	TitikMasukProsesLinux	functional-proposal
 마감	tenggat_waktu_VALUE	functional-proposal
 마감시각	tenggat_waktu_TIME	functional-proposal
 마디	node_VALUE	functional-proposal
@@ -458,6 +487,8 @@ _난수파일들	acak_File	functional-proposal
 묶음수	grup_ukuran	functional-proposal
 묶인주소	batas_surel	functional-proposal
 묶임	teknologi_informasi_batas	functional-proposal
+문맥	Konteks	functional-proposal
+문서	Dokumentasi	functional-proposal
 문서관리	dok_Manajer	functional-proposal
 문자값	kode_karakter	functional-proposal
 문자단말	SMS_Terminal	functional-proposal
@@ -477,6 +508,7 @@ _난수파일들	acak_File	functional-proposal
 문자출력	cetak_karakter	functional-proposal
 문자화면	karakter_tampilan	functional-proposal
 문장	pernyataan_VALUE	functional-proposal
+밀리초	milidetik	functional-proposal
 밀어올리기	gulir	functional-proposal
 밑	BASE_VALUE	functional-proposal
 바깥통신	eksternal_komunikasi	functional-proposal
@@ -517,6 +549,7 @@ _난수파일들	acak_File	functional-proposal
 받음	terima_koneksi	functional-proposal
 방송	siar_VALUE	functional-proposal
 방식	metode_MODE	functional-proposal
+방향	Arah	functional-proposal
 배열	ARRAY_VALUE	functional-proposal
 배열길이	ARRAY_panjang	functional-proposal
 배열돌려주기	kembalikan_ARRAY	functional-proposal
@@ -533,6 +566,7 @@ _난수파일들	acak_File	functional-proposal
 배치정책	Navigasi_Policy	functional-proposal
 배치조건	Navigasi_kondisi	functional-proposal
 배치참조	Navigasi_Referensi	functional-proposal
+배포	Distribusi	functional-proposal
 번역	TRANSLATE_sumber	functional-proposal
 번역단위	Terjemahan_unit	functional-proposal
 번역오류	Terjemahan_kesalahan	functional-proposal
@@ -654,6 +688,7 @@ _난수파일들	acak_File	functional-proposal
 빌드	bangun	functional-proposal
 빌드경로	build_jalur	functional-proposal
 빌드하기	build	functional-proposal
+빼기	kurang	functional-proposal
 뿌리	akar_VALUE	functional-proposal
 뿌리주소	akar_surel	functional-proposal
 사각그림	persegi_isi	functional-proposal
@@ -739,6 +774,9 @@ _난수파일들	acak_File	functional-proposal
 상호통신망규약사판인가	teknologi_informasi_IPV_4_protokol	functional-proposal
 상호통신망등록	daftar_IP	functional-proposal
 상호통신망받기	terima_cloud_paket	functional-proposal
+새라이브러리	Pustaka_Baru	functional-proposal
+새이름	Nama_baru	functional-proposal
+색	warna	functional-proposal
 색인	LOOKUP_INDEX	functional-proposal
 생성	buat	functional-proposal
 서버	server_VALUE	functional-proposal
@@ -751,6 +789,7 @@ _난수파일들	acak_File	functional-proposal
 선택	pilihan_VALUE	functional-proposal
 선택기	pemilih_a916db4e	functional-proposal
 선택사항	Opsi	functional-proposal
+설명	Deskripsi	functional-proposal
 설정	Konfigurasi	functional-proposal
 설정값	Pengaturan_VALUE	functional-proposal
 설정경로	Pengaturan_jalur	functional-proposal
@@ -762,10 +801,12 @@ _난수파일들	acak_File	functional-proposal
 설정확인	periksa_Pengaturan	functional-proposal
 설치	instal_VALUE	functional-proposal
 설치경로	penginstalan_jalur	functional-proposal
+성공	keberhasilan	functional-proposal
 세로	Vertikal_posisi	functional-proposal
 세로이동	Vertikal	functional-proposal
 세로좌표	Y_koordinat	functional-proposal
 셈통	penghitung_VALUE	functional-proposal
+셋째	ketiga	functional-proposal
 셸	shell	functional-proposal
 셸과터미널	shell_AND_Terminal	functional-proposal
 셸대기중	shell_Menunggu	functional-proposal
@@ -782,6 +823,8 @@ _난수파일들	acak_File	functional-proposal
 소유	pemilik_VALUE	functional-proposal
 소유자	pemilik_objek	functional-proposal
 소유종	pemilik	functional-proposal
+소켓	Soket	functional-proposal
+속도	kelajuan	functional-proposal
 속성	nilai_atribut	functional-proposal
 속성값	atribut_data	functional-proposal
 속성건너	lompati_atribut	functional-proposal
@@ -798,6 +841,7 @@ _난수파일들	acak_File	functional-proposal
 수동연결	manual_koneksi	functional-proposal
 수동연결준비	Siapkan_manual_koneksi	functional-proposal
 수들	COUNT_Daftar	functional-proposal
+수량	kebanyakan	functional-proposal
 수문자	angka_karakter	functional-proposal
 수신	terima_VALUE	functional-proposal
 수신대기정하기	set_terima_TIMEOUT	functional-proposal
@@ -812,6 +856,7 @@ _난수파일들	acak_File	functional-proposal
 수신하기	terima_email	functional-proposal
 수신흐름	terima_Stream	functional-proposal
 수용량	buffer_kapasitas	functional-proposal
+수정	Ubah	functional-proposal
 순서	urutan_VALUE	functional-proposal
 순서들	urutan_Daftar	functional-proposal
 순환	Siklus_VALUE	functional-proposal
@@ -892,6 +937,7 @@ _난수파일들	acak_File	functional-proposal
 쓸수있음	bisa_tulis	functional-proposal
 씨앗	nilai_awal	functional-proposal
 씨앗상태	seed_Status	functional-proposal
+아래	Terbawah	functional-proposal
 아이피	alamat_IP	functional-proposal
 안내	baca_saya_eb81d7d9	functional-proposal
 안내문	minta	functional-proposal
@@ -933,6 +979,7 @@ _난수파일들	acak_File	functional-proposal
 연결끊기	putuskan_sambungan	functional-proposal
 연결다리	bridge	functional-proposal
 연결닫기	Tutup_koneksi	functional-proposal
+연결됨	Tersambung	functional-proposal
 연결요청처리	handel_koneksi_permintaan	functional-proposal
 연결장치	koneksi_Ponsel	functional-proposal
 연결접속번호	TCP_port	functional-proposal
@@ -970,6 +1017,7 @@ _난수파일들	acak_File	functional-proposal
 예외종	pengecualian_Kelas	functional-proposal
 예외참조	pengecualian_Referensi	functional-proposal
 예외처리	handel_pengecualian	functional-proposal
+예제	misal	functional-proposal
 오류	galat	functional-proposal
 오류값	kode_galat	functional-proposal
 오류번호	nomor_kesalahan	functional-proposal
@@ -994,6 +1042,7 @@ _난수파일들	acak_File	functional-proposal
 외부접속안내	eksternal_koneksi_panduan	functional-proposal
 외부참조	referensi_eksternal	functional-proposal
 왼	LEFT_VALUE	functional-proposal
+왼쪽	kiri	functional-proposal
 요구	persyaratan_VALUE	functional-proposal
 요소	elemen_VALUE	functional-proposal
 요약	ringkasan_VALUE	functional-proposal
@@ -1039,6 +1088,8 @@ _난수파일들	acak_File	functional-proposal
 원소형식	komponen	functional-proposal
 원천	lama_sumber	functional-proposal
 원천파일	lama_sumber_File	functional-proposal
+웹	Web	functional-proposal
+위	Teratas	functional-proposal
 위쪽기억크기	UPPER_Memori_ukuran	functional-proposal
 위치	posisi	functional-proposal
 위치값	posisi_VALUE	functional-proposal
@@ -1055,6 +1106,7 @@ _난수파일들	acak_File	functional-proposal
 유형	TYPE_area	functional-proposal
 유효무리식별자	efektif_grup_pengidentifikasi	functional-proposal
 유효사용자식별자	efektif_ID_pengguna	functional-proposal
+음수	Negatif	functional-proposal
 응답	balas	functional-proposal
 응답길이	respons_panjang	functional-proposal
 응답끝점	respons_peserta	functional-proposal
@@ -1092,7 +1144,9 @@ _난수파일들	acak_File	functional-proposal
 이름형식	nama_format	functional-proposal
 이미지	build_foto	functional-proposal
 이용허락파일	lisensi	functional-proposal
+이유	alasan	functional-proposal
 이파일대응	pemetaan_file	functional-proposal
+이후	Sesudah	functional-proposal
 인수	argumen	functional-proposal
 인수기억	argumen_Memori	functional-proposal
 인수목록	argumen_Daftar	functional-proposal
@@ -1121,7 +1175,10 @@ _난수파일들	acak_File	functional-proposal
 읽기작업	Pembaca	functional-proposal
 읽기전용	baca_saja_VALUE	functional-proposal
 읽기전용값	baca_saja_CODE	functional-proposal
+읽은값	nilaiTerbaca	functional-proposal
 임시파일	file_temporer	functional-proposal
+입력	Masukan	functional-proposal
+입력줄	Baris_masukan	functional-proposal
 입력칸	bidang_teks	functional-proposal
 입력파일	file_input	functional-proposal
 입력흐름	aliran_input	functional-proposal
@@ -1154,6 +1211,7 @@ _난수파일들	acak_File	functional-proposal
 자리	posisi_INDEX	functional-proposal
 자리값	INDEX_VALUE	functional-proposal
 자릿값	angka	functional-proposal
+자바	Java	functional-proposal
 자식	turunan_VALUE	functional-proposal
 자식공간	turunan_SPACE	functional-proposal
 자식식별자	turunan_pengidentifikasi	functional-proposal
@@ -1237,6 +1295,7 @@ _난수파일들	acak_File	functional-proposal
 접근	akses_entri	functional-proposal
 접근값	akses_VALUE	functional-proposal
 접근권한	izin	functional-proposal
+접두	Prefiks	functional-proposal
 접면수	antarmuka_COUNT	functional-proposal
 접속	koneksi_e05f319b	functional-proposal
 접속번호	nomor_port	functional-proposal
@@ -1271,7 +1330,9 @@ _난수파일들	acak_File	functional-proposal
 제어연결	kontrol	functional-proposal
 제어열처리	handel_kontrol_urutan	functional-proposal
 제이코로스	JIdnOS	functional-proposal
+제한	Batas	functional-proposal
 제한시간	batas_waktu	functional-proposal
+조각	fragmen	functional-proposal
 조건	kondisi	functional-proposal
 조회	kueri_VALUE	functional-proposal
 종	Kelas_Definisi	functional-proposal
@@ -1312,6 +1373,7 @@ _난수파일들	acak_File	functional-proposal
 주소길이주소	surel_panjang_surel	functional-proposal
 주소문자	surel_karakter	functional-proposal
 주소바이트	surel_byte	functional-proposal
+주소범위	Rentang_Alamat	functional-proposal
 주소변환제어	surel_Terjemahan_kontrol	functional-proposal
 주소설정	set_surel	functional-proposal
 주소쓰기	tulis_surel	functional-proposal
@@ -1376,6 +1438,7 @@ _난수파일들	acak_File	functional-proposal
 쪽크기	ukuran_halaman	functional-proposal
 쪽표	halaman_tabel	functional-proposal
 차례	urutan_VALUE_e9fa7815	functional-proposal
+차이	selisih	functional-proposal
 참	TRUE_VALUE	functional-proposal
 참거짓	Boolean_VALUE	functional-proposal
 참조	Referensi	functional-proposal
@@ -1410,12 +1473,14 @@ _난수파일들	acak_File	functional-proposal
 처리차례	pemrosesan_urutan	functional-proposal
 처리한도	anggaran	functional-proposal
 첨자	subskrip_VALUE	functional-proposal
+첫째	pertama	functional-proposal
 체계	sistem_operasi_VALUE	functional-proposal
 체계도구	sistem_alat	functional-proposal
 체계이름	sistem_nama	functional-proposal
 체계정보	sistem_Detail	functional-proposal
 체계조회	kueri_sistem	functional-proposal
 체계호출	panggilan_sistem	functional-proposal
+초	detik	functional-proposal
 초기	keadaan_awal	functional-proposal
 초기화	inisialisasi	functional-proposal
 초점	Fokus	functional-proposal
@@ -1424,6 +1489,8 @@ _난수파일들	acak_File	functional-proposal
 총량	total_kapasitas	functional-proposal
 총수	total_COUNT	functional-proposal
 최근	terakhir_VALUE	functional-proposal
+최대	maksimum	functional-proposal
+최소	minimum	functional-proposal
 추가	tambah_entri	functional-proposal
 추적기록	log_jejak	functional-proposal
 출력	keluaranTeks	functional-proposal
@@ -1450,6 +1517,7 @@ _난수파일들	acak_File	functional-proposal
 커널해시	kernel_hash	functional-proposal
 커서	kursor_VALUE	functional-proposal
 컴파일	bangun_sumber	functional-proposal
+컴파일러	kompilator	functional-proposal
 컴파일오류	kesalahan_kompilasi	functional-proposal
 코드	CODE_VALUE	functional-proposal
 코드길이	CODE_panjang	functional-proposal
@@ -1539,6 +1607,7 @@ _난수파일들	acak_File	functional-proposal
 통신종단점만들기	Buat_peserta	functional-proposal
 통신주소묶기	ikat_surel	functional-proposal
 통신창구	jaringan_port	functional-proposal
+특수	Khusus	functional-proposal
 특수문자	karakter_khusus	functional-proposal
 틀	bingkai_INDEX	functional-proposal
 틀명령	bingkai_instruksi	functional-proposal
@@ -1668,10 +1737,13 @@ _난수파일들	acak_File	functional-proposal
 프로그램머리크기	apl_judul_ukuran	functional-proposal
 프로그램머리항목크기	apl_judul_entri_ukuran	functional-proposal
 프로그램실행	eksekusi_apl	functional-proposal
+플래그	Penanda	functional-proposal
 필드	nilai_bidang	functional-proposal
 필드상수	bidang_konstanta	functional-proposal
 필드수	bidang_COUNT	functional-proposal
 필드이름	nama_bidang_isian	functional-proposal
+하나	satu	functional-proposal
+하드웨어	perangkat_keras	functional-proposal
 한국	Republik_Indonesia	functional-proposal
 한국어	Indonesia	functional-proposal
 한단계실행	Jalankan_langkah	functional-proposal
@@ -1752,6 +1824,7 @@ _난수파일들	acak_File	functional-proposal
 호스트시작	host_mulai	functional-proposal
 호스트주소	host_surel	functional-proposal
 호출틀	bingkai	functional-proposal
+화면	layar	functional-proposal
 화면갈무리	kliping_layar	functional-proposal
 화면마당	desktop	functional-proposal
 화면요소	unsur_layar	functional-proposal
@@ -1778,6 +1851,7 @@ _난수파일들	acak_File	functional-proposal
 활성화	aktifkan	functional-proposal
 회전	rotasi_COUNT	functional-proposal
 횟수	pengulangan_COUNT	functional-proposal
+후보	aspiran	functional-proposal
 흐름	Stream_VALUE	functional-proposal
 흐름목록	Aliran	functional-proposal
 흐름쓰기	tulis_Stream	functional-proposal

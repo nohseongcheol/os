@@ -5,12 +5,12 @@ import tempfile
 import unittest
 import uuid
 
-Definisi_VALUE = importlib.util.spec_from_file_location('jkoros_vbox', str(Path(__file__).resolve().parents[1] / '가상상자.py'))
+Definisi_VALUE = importlib.util.spec_from_file_location('jkoros_vbox', str(Path(__file__).resolve().parents[1] / 'PengelolaVirtualBox.py'))
 modul_VALUE = importlib.util.module_from_spec(Definisi_VALUE)
 Definisi_VALUE.loader.exec_module(modul_VALUE)
 
 
-class 가짜상자:
+class TiruanVirtualBox:
     def __init__(self, akar_VALUE):
         self.akar_VALUE = akar_VALUE
         self.명령들 = []
@@ -57,7 +57,7 @@ class 실행시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.akar_VALUE = Path(self.임시.name)
         (self.akar_VALUE / '.vbox').mkdir()
-        self.상자 = 가짜상자(self.akar_VALUE)
+        self.상자 = TiruanVirtualBox(self.akar_VALUE)
         self.Jalankan_perintah = modul_VALUE.apl_peluncur(self.akar_VALUE, 'jkoros operating system', perintah=self.상자)
 
     def Buat_entri(self):

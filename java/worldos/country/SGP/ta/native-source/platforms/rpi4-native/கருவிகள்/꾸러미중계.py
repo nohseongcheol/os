@@ -31,7 +31,7 @@ def சரிபார்_பாதை(பெயர், நிறுவல்_�
     if '\\' in பெயர் or any(ord(எழுத்துக்குறி_மதிப்பு) < 32 or ord(எழுத்துக்குறி_மதிப்பு) == 127 for எழுத்துக்குறி_மதிப்பு in பெயர்):
         raise ValueError('잘못된 மூட்டை பாதை_2 문자')
     if நிறுவல்_பாதை and (len(('/lib/' + பெயர்).encode()) > 63 or பெயர் in ('தமிழ்.py', 'மூட்டை.py')):
-        raise ValueError('மூட்டை பாதை_2 제한 또는 இயல்புநிலை_மதிப்பு நூலகம் 충돌: ' + பெயர்)
+        raise ValueError('மூட்டை பாதை_2 வரம்பு 또는 இயல்புநிலை_மதிப்பு நூலகம் 충돌: ' + பெயர்)
     return பெயர்
 
 
@@ -43,7 +43,7 @@ def சுருக்க_நீக்கம்(கோப்பு_உள்ள�
         if பாதை_2 in 파일들:
             raise ValueError('중복 மூட்டை பாதை_2: ' + பாதை_2)
         if len(உள்ளடக்கம்_மதிப்பு) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + பாதை_2)
+            raise ValueError('파일당 16 KiB வரம்பு 초과: ' + பாதை_2)
         உள்ளடக்கம்_மதிப்பு.decode('utf-8')
         파일들[பாதை_2] = உள்ளடக்கம்_மதிப்பு
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def சுருக்க_நீக்கம்(கோப்பு_உள்ள�
         with zipfile.ZipFile(io.BytesIO(தரவு)) as மூட்டை:
             항목들 = மூட்டை.infolist()
             if len(항목들) > 256 or sum(உள்ளீடு_மதிப்பு.file_size for உள்ளீடு_மதிப்பு in 항목들) > 1048576:
-                raise ValueError('காப்பகம்_மதிப்பு அனுப்பு_சேமிப்பகம் அளவு 제한 초과')
+                raise ValueError('காப்பகம்_மதிப்பு அனுப்பு_சேமிப்பகம் அளவு வரம்பு 초과')
             வேலை_பட்டியல் = [உள்ளீடு_மதிப்பு for உள்ளீடு_மதிப்பு in 항목들 if உள்ளீடு_மதிப்பு.filename.endswith('.dist-info/WHEEL')]
             if len(வேலை_பட்டியல்) != 1:
                 raise ValueError('wheel வேலை_மதிப்பு_102996da 명세가 필요합니다.')
@@ -83,7 +83,7 @@ def சுருக்க_நீக்கம்(கோப்பு_உள்ள�
                 항목수 += 1
                 전체크기 += உள்ளீடு_மதிப்பு.size
                 if 항목수 > 256 or 전체크기 > 1048576:
-                    raise ValueError('காப்பகம்_மதிப்பு அனுப்பு_சேமிப்பகம் அளவு 제한 초과')
+                    raise ValueError('காப்பகம்_மதிப்பு அனுப்பு_சேமிப்பகம் அளவு வரம்பு 초과')
                 சரிபார்_பாதை(உள்ளீடு_மதிப்பு.name, False)
                 부분들 = உள்ளீடு_மதிப்பு.name.split('/')
                 뿌리들.add(부분들[0])
@@ -104,10 +104,10 @@ def சுருக்க_நீக்கம்(கோப்பு_உள்ள�
     else:
         raise ValueError('순수 Python wheel 또는 micropython-* மூலம்_மரம் 배포형이 필요합니다.')
     if not 파일들 or len(명세들) != 1:
-        raise ValueError('소스와 배포 메타데이터가 필요합니다.')
+        raise ValueError('소스와 விநியோகம் 메타데이터가 필요합니다.')
     명세 = email.parser.Parser().parsestr(명세들[0])
     if அலகிடு_HTTP_வேண்டுதல்(명세.get('Name', ''))[0] != பெயர் or 명세.get('Version') != பதிப்பு_மதிப்பு:
-        raise ValueError('배포 메타데이터의 பெயர்·버전 불일치')
+        raise ValueError('விநியோகம் 메타데이터의 பெயர்·버전 불일치')
     if 명세.get_all('Requires-Dist') or 명세.get_all('Requires'):
         raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다. 의존성 없는 호환 꾸러미를 사용하십시오.')
     return 파일들
@@ -115,13 +115,13 @@ def சுருக்க_நீக்கம்(கோப்பு_உள்ள�
 
 def 웹읽기(முகவரி, 한도):
     if not முகவரி.startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-        raise ValueError('PyPI HTTPS 배포 주소만 허용합니다.')
+        raise ValueError('PyPI HTTPS விநியோகம் 주소만 허용합니다.')
     with urllib.request.urlopen(முகவரி, timeout=30) as பதிலளி:
         if not பதிலளி.geturl().startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-            raise ValueError('예상하지 않은 배포 முகவரி நகர்த்து_மதிப்பு')
+            raise ValueError('예상하지 않은 விநியோகம் முகவரி நகர்த்து_மதிப்பு')
         தரவு = பதிலளி.read(한도 + 1)
     if len(தரவு) > 한도:
-        raise ValueError('배포 கோப்பின்_பெயர் அளவு 제한 초과')
+        raise ValueError('விநியோகம் கோப்பின்_பெயர் அளவு வரம்பு 초과')
     return தரவு
 
 
@@ -150,7 +150,7 @@ class மூட்டை_தொகுபதிவகம்:
             பதிவு_பதிவு = json.loads(பதிவு_பாதை.read_text())
             தரவு = 배포경로.read_bytes()
             if hashlib.sha256(தரவு).hexdigest() != பதிவு_பதிவு['sha256']:
-                raise ValueError('저장된 배포 파일의 SHA-256 불일치')
+                raise ValueError('저장된 விநியோகம் 파일의 SHA-256 불일치')
         else:
             if 자신.தகவல்_தொழில்நுட்பம்_ஆஃப்லைன்:
                 raise ValueError('தகவல்_தொழில்நுட்பம்_ஆஃப்லைன் 저장소에 없는 மூட்டை: ' + HTTP_வேண்டுதல்)
@@ -162,11 +162,11 @@ class மூட்டை_தொகுபதிவகம்:
             if not 후보 and பெயர்.startswith('micropython-'):
                 후보 = [உள்ளீடு_மதிப்பு for உள்ளீடு_மதிப்பு in கணினித்_தகவல்['urls'] if not உள்ளீடு_மதிப்பு.get('yanked') and உள்ளீடு_மதிப்பு['filename'].endswith('.tar.gz')]
             if not 후보:
-                raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
+                raise ValueError('지원되는 순수 Python விநியோகம் 파일이 없습니다.')
             தேர்வு_மதிப்பு = 후보[0]
             தரவு = 웹읽기(தேர்வு_மதிப்பு['url'], 4194304)
             if hashlib.sha256(தரவு).hexdigest() != தேர்வு_மதிப்பு['digests']['sha256']:
-                raise ValueError('PyPI 배포 கோப்பின்_பெயர் SHA-256 불일치')
+                raise ValueError('PyPI விநியோகம் கோப்பின்_பெயர் SHA-256 불일치')
             பதிவு_பதிவு = {'name': பெயர், 'version': கணினித்_தகவல்['info']['version'], 'filename': தேர்வு_மதிப்பு['filename'],
                     'url': தேர்வு_மதிப்பு['url'], 'sha256': தேர்வு_மதிப்பு['digests']['sha256']}
             # 검사가 끝나기 전에는 저장하지 않는다.
@@ -226,7 +226,7 @@ def செயல்படுத்துக():
     பார்சர்_48ee4b1b.add_argument('--port', type=int, default=8027)
     பார்சர்_48ee4b1b.add_argument('--cache', type=Path, default=திட்டப்பணி_மூலம்/'build/pip-cache')
     பார்சர்_48ee4b1b.add_argument('--offline', action='store_true')
-    பார்சர்_48ee4b1b.add_argument('--fetch', help='இயக்கு_கட்டளை 없이 호환 배포 파일을 내려받아 검사·சேகரி_மதிப்பு')
+    பார்சர்_48ee4b1b.add_argument('--fetch', help='இயக்கு_கட்டளை 없이 호환 விநியோகம் 파일을 내려받아 검사·சேகரி_மதிப்பு')
     செயலுருபுகள் = பார்சர்_48ee4b1b.parse_args()
     if செயலுருபுகள்.fetch:
         தரவு = மூட்டை_தொகுபதிவகம்(செயலுருபுகள்.cache, செயலுருபுகள்.offline).தயார்படுத்த(செயலுருபுகள்.fetch)

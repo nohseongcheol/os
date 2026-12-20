@@ -13,7 +13,7 @@ def Bajarish():
     출력결과 = Project_ildiz / 'build/verification/jvm'
     Sinf_yo_l = 출력결과 / 'classes'; Sinf_yo_l.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = Project_ildiz / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((Project_ildiz / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((Project_ildiz / '시험/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(Sinf_yo_l)] + [str(satr_ma_lumotlar) for satr_ma_lumotlar in 원문목록])
     시험목록 = [('객체시험', ['Fon_VALUE', 'shox_VALUE', '계산가능']), ('예외시험', []), ('모음시험', []),
              ('가닥시험', ['hisoblagich_VALUE', 'vazifa_harakat', 'oqim_VALUE_5b72a632']), ('한글시험', []), ('통신시험', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('tasdiqlash.꾸러미시험', []), ('진입호환시험', [])]
@@ -27,7 +27,7 @@ def Bajarish():
             명령인수 = ['python3', str(Project_ildiz / 'Vositalar/bajarmoq_fayl.py'), str(Sinf_yo_l / (Nomi.replace('.', '/') + '.class'))]
             if '.' in Nomi: 명령인수 += ['--class-name', Nomi]
             for 포함항목 in 포함인수: 명령인수 += ['--include', str(Sinf_yo_l / (포함항목 + '.class'))]
-            if Nomi == '한글소스': 명령인수[2] = str(Project_ildiz / '시험/자바/한글소스.java')
+            if Nomi == '한글소스': 명령인수[2] = str(Project_ildiz / '시험/Java/한글소스.java')
             완료량 = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             real_o_lchov = 완료량.stdout.decode('utf-8').replace('\r\n', '\n')
             (출력결과 / (Nomi + '.log')).write_text(real_o_lchov, encoding='utf-8')

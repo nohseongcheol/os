@@ -34,12 +34,12 @@ def 시작():
     글꼴정보 = json.loads((기준 / 'vendor/terminal-font.json').read_text())
     글꼴자료 = (기준 / 'vendor/terminal-font.bin').read_bytes()
     if len(글꼴자료) != 65616 * 32 or hashlib.sha256(글꼴자료).hexdigest() != 글꼴정보['sha256']:
-        raise SystemExit('터미널 글꼴 크기/SHA256 불일치')
+        raise SystemExit('터미널 글꼴 Kundama/SHA256 불일치')
     공개목록 = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.입력', 'java_task': '핵심.작업', 'jfs_path_start': '기억파일.경로시작',
                'jfs_path_byte': '기억파일.경로바이트', 'jfs_open': '기억파일.열기',
                'jfs_read': '기억파일.읽기', 'jfs_write': '기억파일.쓰기',
-               'jfs_seek': '기억파일.옮기기', 'jfs_close': '기억파일.닫기',
-               'jfs_size': '기억파일.크기', 'jfs_unlink': '기억파일.지우기',
+               'jfs_seek': '기억파일.옮기기', 'jfs_close': '기억파일.Ka_datugu',
+               'jfs_size': '기억파일.Kundama', 'jfs_unlink': '기억파일.지우기',
                'jfs_truncate': '기억파일.길이정하기'}
     공개목록.update({'jfs_entry_count': '기억파일.파일한도', 'jfs_entry_length': '기억파일.공개이름길이', 'jfs_entry_byte': '기억파일.공개이름바이트', 'jfs_entry_size': '기억파일.공개파일크기'})
     공개목록.update({'jdraw_prepare': '화면합성.준비', 'jdraw_width': '화면합성.너비얻기',
@@ -52,8 +52,8 @@ def 시작():
     공개목록.update({'jnet_socket': '되돌림망.만들기', 'jnet_bind': '되돌림망.묶기',
         'jnet_put': '되돌림망.자료넣기', 'jnet_get': '되돌림망.자료읽기', 'jnet_send': '되돌림망.보내기',
         'jnet_recv': '되돌림망.받기', 'jnet_port': '되돌림망.창구읽기', 'jnet_address': '되돌림망.주소읽기',
-        'jnet_peer': '되돌림망.보낸곳', 'jnet_close': '되돌림망.닫기'})
-    공개목록.update({'jstream_create': '흐름통신.만들기', 'jstream_bind': '흐름통신.묶기', 'jstream_listen': '흐름통신.듣기', 'jstream_connect': '흐름통신.연결', 'jstream_accept': '흐름통신.받음', 'jstream_read': '흐름통신.읽기', 'jstream_write': '흐름통신.쓰기', 'jstream_port': '흐름통신.창구읽기', 'jstream_peer': '흐름통신.상대창구읽기', 'jstream_close': '흐름통신.닫기'})
+        'jnet_peer': '되돌림망.보낸곳', 'jnet_close': '되돌림망.Ka_datugu'})
+    공개목록.update({'jstream_create': '흐름통신.만들기', 'jstream_bind': '흐름통신.묶기', 'jstream_listen': '흐름통신.듣기', 'jstream_connect': '흐름통신.연결', 'jstream_accept': '흐름통신.받음', 'jstream_read': '흐름통신.읽기', 'jstream_write': '흐름통신.쓰기', 'jstream_port': '흐름통신.창구읽기', 'jstream_peer': '흐름통신.상대창구읽기', 'jstream_close': '흐름통신.Ka_datugu'})
     for 심볼 in list(공개목록):
         if 심볼.startswith('jstream_') or 심볼.startswith('jnet_') and 심볼 not in ('jnet_put', 'jnet_get'):
             공개목록[심볼.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = 공개목록.pop(심볼)

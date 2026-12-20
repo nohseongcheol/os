@@ -6,7 +6,16 @@
     "WorldOS native/terms.py (current implementation roles)"
   ],
   "review": "Native-speaker review pending; proposals are not official standard terminology.",
-  "lexical_evidence": [],
+  "lexical_evidence": [
+    {
+      "lexeme": "igoa",
+      "role": "Name of a file or a named object",
+      "reference": "https://pollex.eva.mpg.de/entry/higoa/",
+      "verified": "comparative dictionary attestation and historical reconstruction",
+      "historical_etymology": "POLLEX lists this reflex under Proto-Polynesian *higoa.",
+      "compound_status": "lexeme attestation"
+    }
+  ],
   "thread_example": {
     "name": "작업가닥",
     "meaning": "An independently scheduled execution sequence; current kernel schedules cooperatively.",
@@ -38,5 +47,243 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "하나": "tahi",
+      "규칙": "tūlāfono",
+      "나라": "fenua",
+      "단어": "kupu",
+      "둘": "lua",
+      "색": "lanu",
+      "성공": "manuia",
+      "언어": "gagana",
+      "이름": "igoa",
+      "크기": "lahi",
+      "test_낱말": "test_kupu",
+      "test_언어": "test_gagana",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "규칙": [
+      "tūlāfono",
+      "wikt-native/Tokelauan"
+    ],
+    "나라": [
+      "fenua",
+      "wikt-native/Tokelauan",
+      {
+        "entry_language": "Tokelauan",
+        "form": "*fenua",
+        "language": "poz-pol-pro",
+        "relation": "inherited"
+      }
+    ],
+    "단어": [
+      "kupu",
+      "wikt-native/Tokelauan",
+      {
+        "entry_language": "Tokelauan",
+        "form": "*kupu",
+        "language": "poz-pol-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘": [
+      "lua",
+      "number-tables/tokelauan.htm",
+      {
+        "entry_language_code": "tkl",
+        "form": "*lua",
+        "language": "poz-pol-pro",
+        "relation": "inherited"
+      }
+    ],
+    "색": [
+      "lanu",
+      "wikt-native/Tokelauan",
+      {
+        "entry_language": "Tokelauan",
+        "form": "*lanu",
+        "language": "poz-pol-pro",
+        "relation": "inherited"
+      }
+    ],
+    "성공": [
+      "manuia",
+      "wikt-native/Tokelauan",
+      {
+        "entry_language": "Tokelauan",
+        "form": "*manu-qia",
+        "language": "poz-pol-pro",
+        "relation": "inherited"
+      }
+    ],
+    "언어": [
+      "gagana",
+      "wikt-native/Tokelauan",
+      {
+        "entry_language": "Tokelauan",
+        "form": "*ŋaŋana",
+        "language": "poz-pnp-pro",
+        "relation": "inherited"
+      }
+    ],
+    "이름": [
+      "igoa",
+      "pollex/higoa",
+      {
+        "form": "*higoa",
+        "language": "Proto-Polynesian",
+        "reference": "https://pollex.eva.mpg.de/entry/higoa/",
+        "relation": "reflex of reconstructed form"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "크기": [
+      "lahi",
+      "wikt-native/Tokelauan",
+      {
+        "entry_language": "Tokelauan",
+        "form": "*lasi",
+        "language": "poz-pol-pro",
+        "relation": "inherited"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "tahi",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Tokelauan/tūlāfono": {
+      "url": "https://en.wiktionary.org/wiki/t%C5%ABl%C4%81fono#Tokelauan",
+      "language": "tkl"
+    },
+    "wikt-native/Tokelauan/fenua": {
+      "url": "https://en.wiktionary.org/wiki/fenua#Tokelauan",
+      "language": "tkl"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Tokelauan/kupu": {
+      "url": "https://en.wiktionary.org/wiki/kupu#Tokelauan",
+      "language": "tkl"
+    },
+    "number-tables/tokelauan.htm": {
+      "language": "Tokelauan",
+      "sha256": "7a94298960531e777134e8566e13db5cbec7c56e4ce1e08762ba0133260dbe2d",
+      "url": "https://www.omniglot.com/language/numbers/tokelauan.htm"
+    },
+    "wikt-native/Tokelauan/lanu": {
+      "url": "https://en.wiktionary.org/wiki/lanu#Tokelauan",
+      "language": "tkl"
+    },
+    "wikt-native/Tokelauan/manuia": {
+      "url": "https://en.wiktionary.org/wiki/manuia#Tokelauan",
+      "language": "tkl"
+    },
+    "wikt-native/Tokelauan/gagana": {
+      "url": "https://en.wiktionary.org/wiki/gagana#Tokelauan",
+      "language": "tkl"
+    },
+    "pollex": {
+      "url": "https://pollex.eva.mpg.de/entry/higoa/"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Tokelauan/lahi": {
+      "url": "https://en.wiktionary.org/wiki/lahi#Tokelauan",
+      "language": "tkl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_kupu",
+      "subject_role": "단어",
+      "attestation": [
+        "kupu",
+        "wikt-native/Tokelauan",
+        {
+          "entry_language": "Tokelauan",
+          "form": "*kupu",
+          "language": "poz-pol-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Tokelauan/kupu": {
+          "url": "https://en.wiktionary.org/wiki/kupu#Tokelauan",
+          "language": "tkl"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_gagana",
+      "subject_role": "언어",
+      "attestation": [
+        "gagana",
+        "wikt-native/Tokelauan",
+        {
+          "entry_language": "Tokelauan",
+          "form": "*ŋaŋana",
+          "language": "poz-pnp-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Tokelauan/gagana": {
+          "url": "https://en.wiktionary.org/wiki/gagana#Tokelauan",
+          "language": "tkl"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

@@ -11,3 +11,5 @@ int వినియోగదారు_ప్రారంభం(int 전달값) {
 }
 void *memset(void *డేటా_స్థాయి, int మూల్యం, size_t 항목수) { unsigned char *గమ్యం_డేటా = డేటా_స్థాయి; while (항목수--) *గమ్యం_డేటా++ = మూల్యం; return డేటా_స్థాయి; }
 void *memcpy(void *గమ్యం_డేటా, const void *అక్షరసరం_డేటా, size_t 항목수) { unsigned char *첫째값 = గమ్యం_డేటా; const unsigned char *둘째값 = అక్షరసరం_డేటా; while (항목수--) *첫째값++ = *둘째값++; return గమ్యం_డేటా; }
+
+extern __typeof__(వినియోగదారు_ప్రారంభం) user_start __attribute__((alias("వినియోగదారు_ప్రారంభం")));

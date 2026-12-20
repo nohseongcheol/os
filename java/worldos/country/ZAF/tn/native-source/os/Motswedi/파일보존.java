@@ -7,11 +7,11 @@ public final class 파일보존 {
     static void phimola_tshedimosetso() {
         for (int tshupane = 0; tshupane < 512; tshupane++) Polokelo_mobaele_Kgolagano.karolo_tshedimosetso_93985c38[tshupane] = 0;
     }
-    static int lenaneothalo_Palotlalo(int 위치) {
-        return faele_lenaneothalo[위치] | faele_lenaneothalo[위치 + 1] << 8 | faele_lenaneothalo[위치 + 2] << 16 | faele_lenaneothalo[위치 + 3] << 24;
+    static int lenaneothalo_Palotlalo(int felo) {
+        return faele_lenaneothalo[felo] | faele_lenaneothalo[felo + 1] << 8 | faele_lenaneothalo[felo + 2] << 16 | faele_lenaneothalo[felo + 3] << 24;
     }
-    static void kwala_lenaneothalo_Palotlalo(int 위치, int Boleng) {
-        for (int tshupane = 0; tshupane < 4; tshupane++) faele_lenaneothalo[위치 + tshupane] = (Boleng >>> (tshupane * 8)) & 255;
+    static void kwala_lenaneothalo_Palotlalo(int felo, int Boleng) {
+        for (int tshupane = 0; tshupane < 4; tshupane++) faele_lenaneothalo[felo + tshupane] = (Boleng >>> (tshupane * 8)) & 255;
     }
     static boolean tlhola_lenaneothalo() {
         for (int faele = 0; faele < 8; faele++) {
@@ -70,9 +70,9 @@ public final class 파일보존 {
             문자단말.kwala("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         Polokelo_mobaele_Kgolagano.사용가능 = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { 문자단말.kwala("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int ntlha = 보존본검사(0), bopedi = 보존본검사(1);
+        if (ntlha < 0 && bopedi < 0) { 문자단말.kwala("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = ntlha >= bopedi ? 0 : 1; 세대번호 = ntlha >= bopedi ? ntlha : bopedi;
         if (tsenya(현재보존본) < 0) {
             문자단말.kwala("STORE read failed; halted to preserve files\n"); mobaele_Boleng.정지();
         }
@@ -81,7 +81,7 @@ public final class 파일보존 {
     static int tsamaisanya() {
         if (!Polokelo_mobaele_Kgolagano.사용가능) return -19;
         if (세대번호 == 2147483647) return -75;
-        int 다음 = 현재보존본 == 0 ? 1 : 0, simolola_karolo = 1 + 다음 * 259;
+        int E_e_Latelang = 현재보존본 == 0 ? 1 : 0, simolola_karolo = 1 + E_e_Latelang * 259;
         // 새 본문보다 먼저 이전 commit을 무효화하고 mobaele_Boleng 캐시를 비운다.
         phimola_tshedimosetso();
         if (Polokelo_mobaele_Kgolagano.kwala(simolola_karolo) < 0 || Polokelo_mobaele_Kgolagano.밀어쓰기() < 0) return -5;
@@ -97,9 +97,9 @@ public final class 파일보존 {
                 int Boleng = 0;
                 if (karolo_Boleng < 2) Boleng = faele_lenaneothalo[karolo_Boleng * 512 + sebaka_tsenyo];
                 else {
-                    int faele = (karolo_Boleng - 2) / 32, 위치 = (karolo_Boleng - 2) % 32 * 512 + sebaka_tsenyo;
-                    if (faele_lenaneothalo[faele * 72] != 0 && 위치 < memori_setsamaisadifaele.lekanya_lenaane[faele])
-                        Boleng = mobaele_Boleng.기억읽기(mobaele_Boleng.faele_memori() + faele * 16384 + 위치);
+                    int faele = (karolo_Boleng - 2) / 32, felo = (karolo_Boleng - 2) % 32 * 512 + sebaka_tsenyo;
+                    if (faele_lenaneothalo[faele * 72] != 0 && felo < memori_setsamaisadifaele.lekanya_lenaane[faele])
+                        Boleng = mobaele_Boleng.기억읽기(mobaele_Boleng.faele_memori() + faele * 16384 + felo);
                 }
                 Polokelo_mobaele_Kgolagano.karolo_tshedimosetso_93985c38[sebaka_tsenyo] = Boleng; heše_faele = 바이트해시(heše_faele, Boleng);
             }
@@ -110,7 +110,7 @@ public final class 파일보존 {
         Polokelo_mobaele_Kgolagano.kwala_Palotlalo_Boleng(4, 세대번호 + 1); Polokelo_mobaele_Kgolagano.kwala_Palotlalo_Boleng(8, heše_faele);
         Polokelo_mobaele_Kgolagano.kwala_Palotlalo_Boleng(12, (세대번호 + 1) ^ heše_faele ^ 0x4a4b534e);
         if (Polokelo_mobaele_Kgolagano.kwala(simolola_karolo) < 0 || Polokelo_mobaele_Kgolagano.밀어쓰기() < 0) return -5;
-        현재보존본 = 다음; 세대번호++;
+        현재보존본 = E_e_Latelang; 세대번호++;
         return 0;
     }
 }

@@ -56,9 +56,9 @@ public final class 패킷시험 {
         Taýýarla(2); Tor_Desse.입력틀[0] ^= 1; 거부(44);
         Taýýarla(2); Tor_Desse.입력틀[23] = 6; 검사합넣기(2); 거부(44);
         Taýýarla(2); Tor_Desse.넣기16(Tor_Desse.입력틀, 40, 0); Tor_Desse.Proses_kadr(44); barla(Tor_Desse.받은길이[0] == 2);
-        int[] 결과 = new int[4];
-        barla(Tor_Desse.받기(3, 결과, 1, 0) == -90);
-        barla(Tor_Desse.받기(3, 결과, 4, 0) == -11);
+        int[] netije = new int[4];
+        barla(Tor_Desse.받기(3, netije, 1, 0) == -90);
+        barla(Tor_Desse.받기(3, netije, 4, 0) == -11);
         Taýýarla(2); Tor_Desse.Proses_kadr(44); int taşla_baha = Tor_Desse.폐기수;
         Tor_Desse.Proses_kadr(44); barla(Tor_Desse.폐기수 == taşla_baha + 1);
         Tor_Desse.Päkize_Proses(); barla(Tor_Desse.Aç(5000) == 3);

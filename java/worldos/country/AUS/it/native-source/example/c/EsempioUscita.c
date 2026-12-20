@@ -1,2 +1,2 @@
-#include "예제규약.h"
+#include "InterfacciaBinariaDiEsempio.h"
 int main(void) { return uscitaTesto("C uscitaTesto: Ciao 😀\n"); }

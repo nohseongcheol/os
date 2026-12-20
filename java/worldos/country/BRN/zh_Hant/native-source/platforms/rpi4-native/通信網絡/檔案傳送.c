@@ -177,3 +177,6 @@ void 審查檔案傳送(void) {
     }
     if (回覆已發送 == 回覆大小) { 回覆大小 = 回覆已發送 = 0; if (結束程序) 斷開連接(); }
 }
+
+extern __typeof__(審查檔案傳送) ftp_poll __attribute__((alias("審查檔案傳送")));
+extern __typeof__(檔案傳送控制) ftp_control __attribute__((alias("檔案傳送控制")));

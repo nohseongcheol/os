@@ -2,18 +2,18 @@
 /** ARM64 యంత్రం 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class బోర్డు {
     public static native int 표시화소읽기(int 가로, int నిలువు_స్థాయి);
-    public static native void వ్రాయి_ప్రదర్శన_పెల్(int 가로, int నిలువు_స్థాయి, int 색);
+    public static native void వ్రాయి_ప్రదర్శన_పెల్(int 가로, int నిలువు_స్థాయి, int రంగు);
     public static native int వ్యవహిత_నియంత్రణ(int 종류, int చర్య);
     public static native void ముగించు_రిమోట్_ఆదేశం(int స్థితి_మూల్యం);
     public static native void రిమోట్_వేచియుండు(int స్థితి_మూల్యం);
     public static native void 직렬쓰기(int మూల్యం);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int మిల్లీసెకను();
     public static native int ప్రాసెసర్_అనుమతి_స్థాయి();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int నిలువు_స్థాయి, int 색);
+    public static native void 화면점(int 가로, int నిలువు_స్థాయి, int రంగు);
     public static native void తాత్కాలికంగా_నిలిపివేయి_ప్రాసెసర్();
     public static native int క్రియేట్_విధి(int సూచీ);
     public static native int విధి_స్థితి(int సూచీ);

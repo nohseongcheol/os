@@ -2,7 +2,7 @@
 package COD.JCodOS.작업;
 
 import COD.JCodOS.기억공간.쪽관리자;
-import COD.JCodOS.파일체계.파일서술자표;
+import COD.JCodOS.nti.파일서술자표;
 
 public final class 과정 {
     private final int 식별자;

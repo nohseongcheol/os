@@ -3,14 +3,14 @@ package Эстония.JEstOS.устройство_ЗНАЧЕН;
 
 /** PIT 계층이 올리는 틱과 선점 시점을 관리한다. */
 public final class Часы {
-    private final int 초당틱;
+    private final int тактовВСекунду;
     private long счетчик_тактов;
 
-    public Часы(int 초당틱) {
-        if (초당틱 <= 0) {
+    public Часы(int тактовВСекунду) {
+        if (тактовВСекунду <= 0) {
             throw new IllegalArgumentException("초당 такт_ЗНАЧЕН 수가 올바르지 않습니다.");
         }
-        this.초당틱 = 초당틱;
+        this.тактовВСекунду = тактовВСекунду;
     }
 
     public long такт_ЗНАЧЕН() {
@@ -21,8 +21,8 @@ public final class Часы {
         return счетчик_тактов;
     }
 
-    public long 지난밀리초() {
-        return счетчик_тактов * 1000L / 초당틱;
+    public long прошедшиеМиллисекунды() {
+        return счетчик_тактов * 1000L / тактовВСекунду;
     }
 }
 

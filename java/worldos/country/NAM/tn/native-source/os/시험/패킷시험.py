@@ -3,7 +3,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-위치 = Path(__file__).resolve().parents[1]
+felo = Path(__file__).resolve().parents[1]
 with tempfile.TemporaryDirectory(prefix='jkoros-packet-test-') as 임시:
     Lenaneofaele_Boleng = Path(임시)
     경계 = Lenaneofaele_Boleng / '시험장치.java'
@@ -17,5 +17,5 @@ class Neteweke_selaodi {
     static int romela(int[] tshedimosetso, int boleele_Boleng) { bošhweng_Boleng = tshedimosetso.clone(); return boleele_Boleng; }
 }''', encoding='utf-8')
     subprocess.run(['javac', '-encoding', 'UTF-8', '-d', str(Lenaneofaele_Boleng), str(경계),
-                    str(위치 / 'Motswedi/Neteweke_kokoanyodinepe.java'), str(위치 / '시험/패킷시험.java')], check=True)
+                    str(felo / 'Motswedi/Neteweke_kokoanyodinepe.java'), str(felo / '시험/패킷시험.java')], check=True)
     subprocess.run(['java', '-cp', str(Lenaneofaele_Boleng), '패킷시험'], check=True, timeout=10)

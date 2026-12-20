@@ -238,3 +238,28 @@ static uint32_t 逆順バイト順序(uint32_t 項目個数) { return (項目個
     for(機械語 序数添字=0;序数添字<項目個数;序数添字++){unsigned 文字符号化状態=原本番地[序数添字+1];if(文字符号化状態>=0xd800&&文字符号化状態<=0xdbff&&序数添字+1<項目個数){unsigned 下位値=原本番地[++序数添字+1];if(下位値<0xdc00||下位値>0xdfff)return (uint32_t)-22;文字符号化状態=0x10000+((文字符号化状態-0xd800)<<10)+下位値-0xdc00;}if(入口個数==127)return (uint32_t)-22;データ[入口個数++]=文字符号化状態;}
     return (uint32_t)利用者呼出(21,識別子値,(機械語)データ,入口個数,0,0,0);
 }
+
+extern __typeof__(中核致命停止) kernel_panic __attribute__((alias("中核致命停止")));
+extern __typeof__(道具要素GUI) tool_gui __attribute__((alias("道具要素GUI")));
+extern __typeof__(道具要素GUI本文) tool_gui_text __attribute__((alias("道具要素GUI本文")));
+extern __typeof__(道具要素UDPポート) tool_udp_port __attribute__((alias("道具要素UDPポート")));
+extern __typeof__(道具要素UDP受信処理) tool_udp_recv __attribute__((alias("道具要素UDP受信処理")));
+extern __typeof__(道具要素UDP送信) tool_udp_send __attribute__((alias("道具要素UDP送信")));
+extern __typeof__(道具要素UDP送信番地) tool_udp_send_address __attribute__((alias("道具要素UDP送信番地")));
+extern __typeof__(道具要素UDP開放) tool_udp_open __attribute__((alias("道具要素UDP開放")));
+extern __typeof__(道具要素ストリーム) tool_stream __attribute__((alias("道具要素ストリーム")));
+extern __typeof__(道具要素印刷) tool_print __attribute__((alias("道具要素印刷")));
+extern __typeof__(道具要素引数) tool_argument __attribute__((alias("道具要素引数")));
+extern __typeof__(道具要素引数個数) tool_argc __attribute__((alias("道具要素引数個数")));
+extern __typeof__(道具要素接続) tool_connect __attribute__((alias("道具要素接続")));
+extern __typeof__(道具要素描画待合) tool_graphics_wait __attribute__((alias("道具要素描画待合")));
+extern __typeof__(道具要素文字) tool_character __attribute__((alias("道具要素文字")));
+extern __typeof__(道具要素書込) tool_write __attribute__((alias("道具要素書込")));
+extern __typeof__(道具要素書込バイト) tool_write_byte __attribute__((alias("道具要素書込バイト")));
+extern __typeof__(道具要素矩形) tool_rectangle __attribute__((alias("道具要素矩形")));
+extern __typeof__(道具要素種別) tool_kind __attribute__((alias("道具要素種別")));
+extern __typeof__(道具要素経過ミリ秒) tool_millis __attribute__((alias("道具要素経過ミリ秒")));
+extern __typeof__(道具要素読取) tool_read __attribute__((alias("道具要素読取")));
+extern __typeof__(道具要素読取バイト) tool_read_byte __attribute__((alias("道具要素読取バイト")));
+extern __typeof__(道具要素閉鎖) tool_close __attribute__((alias("道具要素閉鎖")));
+extern __typeof__(道具要素開放) tool_open __attribute__((alias("道具要素開放")));

@@ -37,9 +37,9 @@ public final class accesorio_bus_xefe {
     }
 
     public dispositivo_VALOR Busca_introdución(int 판매자식별자, int 장치식별자) {
-        for (dispositivo_VALOR 후보 : Dispositivos_Lista) {
-            if (후보.판매자식별자 == 판매자식별자 && 후보.장치식별자 == 장치식별자) {
-                return 후보;
+        for (dispositivo_VALOR candidato : Dispositivos_Lista) {
+            if (candidato.판매자식별자 == 판매자식별자 && candidato.장치식별자 == 장치식별자) {
+                return candidato;
             }
         }
         return null;

@@ -11,7 +11,7 @@ public final class Файл {
         try {
             byte[] 임시 = new byte[16384]; int 수 = 0, маани;
             while ((маани = агым_маани.read()) != -1) { if (수 == 임시.length) throw new 입출력예외("Файл Өлчөмү 제한"); 임시[수++] = (byte)маани; }
-            byte[] 결과 = new byte[수]; System.arraycopy(임시, 0, 결과, 0, 수); return 결과;
+            byte[] натыйжа = new byte[수]; System.arraycopy(임시, 0, натыйжа, 0, 수); return натыйжа;
         } finally { агым_маани.close(); }
         } catch (java.io.IOException Ката) { throw 예외변환.киргизүү_чыгаруу(Ката); }
         catch (RuntimeException Ката) { throw 예외변환.аткаруу_буйрук(Ката); }

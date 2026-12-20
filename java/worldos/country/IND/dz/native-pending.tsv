@@ -9,7 +9,6 @@ test_switch와재귀	translation-review-required
 test_wide지역변수	translation-review-required
 test_경로탈출거부	translation-review-required
 test_나눗셈극값	translation-review-required
-test_낱말	translation-review-required
 test_내보내기검증	translation-review-required
 test_다른VM이름충돌	translation-review-required
 test_다른설정경로거부	translation-review-required
@@ -28,7 +27,6 @@ test_소유표식거부	translation-review-required
 test_실패시기존출력보존	translation-review-required
 test_실행중유지	translation-review-required
 test_앞글자지우기	translation-review-required
-test_언어	translation-review-required
 test_일시정지재개	translation-review-required
 test_저장상태재개와로그보존	translation-review-required
 test_전환반복확정	translation-review-required
@@ -78,7 +76,6 @@ x86자바파일수	translation-review-required
 가상주소	translation-review-required
 가상표시장치	translation-review-required
 가상호출	translation-review-required
-가운데	translation-review-required
 가운뎃소리	translation-review-required
 가운뎃소리목록	translation-review-required
 가져오기	translation-review-required
@@ -527,7 +524,6 @@ x86자바파일수	translation-review-required
 단계수	translation-review-required
 단말	translation-review-required
 단말인가	translation-review-required
-단어	translation-review-required
 단어값	translation-review-required
 단위	translation-review-required
 단위들	translation-review-required
@@ -571,7 +567,6 @@ x86자바파일수	translation-review-required
 덧붙임여부	translation-review-required
 덧셈	translation-review-required
 덩이	translation-review-required
-도구	translation-review-required
 도구글자	translation-review-required
 도구닫기	translation-review-required
 도구밀리초	translation-review-required
@@ -650,7 +645,6 @@ x86자바파일수	translation-review-required
 되부름목록	translation-review-required
 두바이트	translation-review-required
 두바이트읽기	translation-review-required
-둘	translation-review-required
 둘째	translation-review-required
 둘째값	translation-review-required
 둘째글자	translation-review-required
@@ -1647,7 +1641,6 @@ x86자바파일수	translation-review-required
 씨앗	translation-review-required
 씨앗상태	translation-review-required
 씨플러스시험	translation-review-required
-아래	translation-review-required
 아래경계	translation-review-required
 아래쪽	translation-review-required
 아이피	translation-review-required
@@ -1685,7 +1678,6 @@ x86자바파일수	translation-review-required
 양의길이더하기	translation-review-required
 양쪽수신창구	translation-review-required
 어셈블리자료	translation-review-required
-언어	translation-review-required
 얻기	translation-review-required
 없으면만들기	translation-review-required
 엑스대상	translation-review-required
@@ -1878,7 +1870,6 @@ x86자바파일수	translation-review-required
 원소	translation-review-required
 원소형식	translation-review-required
 웹읽기	translation-review-required
-위	translation-review-required
 위경계	translation-review-required
 위로밀기	translation-review-required
 위쪽	translation-review-required
@@ -2134,7 +2125,6 @@ x86자바파일수	translation-review-required
 자릿값	translation-review-required
 자릿수	translation-review-required
 자모	translation-review-required
-자바	translation-review-required
 자바가상기계	translation-review-required
 자바검사	translation-review-required
 자바경로바이트	translation-review-required
@@ -2802,7 +2792,6 @@ x86자바파일수	translation-review-required
 출정	translation-review-required
 출짧	translation-review-required
 출처	translation-review-required
-취소	translation-review-required
 층	translation-review-required
 치수	translation-review-required
 칸	translation-review-required
@@ -3144,7 +3133,6 @@ x86자바파일수	translation-review-required
 필수	translation-review-required
 필요	translation-review-required
 필요수	translation-review-required
-하나	translation-review-required
 하나라도	translation-review-required
 하드웨어	translation-review-required
 하드웨어시험	translation-review-required
@@ -3174,7 +3162,6 @@ x86자바파일수	translation-review-required
 한단계실행	translation-review-required
 한도	translation-review-required
 한바이트	translation-review-required
-한쌍	translation-review-required
 할당	translation-review-required
 할당마당	translation-review-required
 할일	translation-review-required

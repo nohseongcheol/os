@@ -9,6 +9,6 @@ if __name__ == '__main__':
     aplikasi_pelancar.run_module('예제되돌림서버', run_name='__main__', alter_sys=True)
 else:
     pelaksanaan = TAKE_VALUE.import_module('예제되돌림서버')
-    대응 = {'data': 'data', 'sock': '소켓', 'tcp_port': 'TCP_port', 'chunk': '조각', 'received': '수신됨', 'self': '자신', 'UDP': '전문요청처리', 'thread': '작업가닥', 'echo': '되돌림서버항목', 'TCP': 'pemegang_hubungan_permintaan', 'EchoServers': '되돌림서버', 'parser': 'penghurai', 'server': 'pelayan_VALUE', 'udp_port': 'UDP_port', 'args': 'argumen_ARRAY'}
+    대응 = {'data': 'data', 'sock': '소켓', 'tcp_port': 'TCP_port', 'chunk': 'serpih', 'received': '수신됨', 'self': '자신', 'UDP': '전문요청처리', 'thread': '작업가닥', 'echo': '되돌림서버항목', 'TCP': 'pemegang_hubungan_permintaan', 'EchoServers': '되돌림서버', 'parser': 'penghurai', 'server': 'pelayan_VALUE', 'udp_port': 'UDP_port', 'args': 'argumen_ARRAY'}
     for 이전, 현재 in 대응.items():
         if hasattr(pelaksanaan, 현재): globals()[이전] = getattr(pelaksanaan, 현재)

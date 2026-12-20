@@ -20,8 +20,8 @@ public final class 수신창구 {
         catch (RuntimeException Villa) { throw CONVERT_undantekning.keyra_skipun(Villa); }
     }
     public int tengisnúmer() { return 표준창구.getLocalPort(); }
-    public void TIMEOUT(int 밀리초) throws I_Ú_undantekning {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void TIMEOUT(int millisekúnda) throws I_Ú_undantekning {
+        try { 표준창구.setSoTimeout(millisekúnda);
         } catch (java.io.IOException Villa) { throw CONVERT_undantekning.I_Ú(Villa); }
         catch (RuntimeException Villa) { throw CONVERT_undantekning.keyra_skipun(Villa); }
     }

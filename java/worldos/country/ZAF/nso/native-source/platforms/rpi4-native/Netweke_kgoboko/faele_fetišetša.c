@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == fetola_bogolo) { fetola_bogolo = 응답전송량 = 0; if (끝내기) aroganya(); }
 }
+
+extern __typeof__(faele_fetišetša_taolo) ftp_control __attribute__((alias("faele_fetišetša_taolo")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

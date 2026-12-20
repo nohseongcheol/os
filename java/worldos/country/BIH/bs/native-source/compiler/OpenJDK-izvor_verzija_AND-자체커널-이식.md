@@ -17,7 +17,7 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 OpenJDK는 Java Fajl 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI Spoji_se,
 klasa_VALUE 라이브러리의 C/C++ 구현, program_pokretač, modul_VALUE verzija_IMAGE 및 generirati 도구를 함께 빌드한다.
 따라서 자체 AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
-공식 절차는 [OpenJDK verzija_sistem 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
+공식 절차는 [OpenJDK verzija_sistem Dokumentacija](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
 
 ## izvor_stablo verzija_sistem Naredba
 
@@ -82,7 +82,7 @@ java·libjvm 해시가 일치하는지도 확인한 결과다.
 [Izvrši_komanda 시험](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 Izvrši_komanda 시험은 새로 빌드한 java/javac로 한글 izvor_stablo, long/double, UTF-8 Fajl,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 stvaran_podaci JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 stvaran_podaci JFrame Ekran 시험을 뜻하지 않는다.
 Linux에서 한 시험이 자체 jezgro_VALUE 시험으로 바뀌는 것은 아니다.
 
 ```sh
@@ -164,7 +164,7 @@ OpenJDK의 네이티브 VM도 operativni_sistem ABI를 갖춘 korisnik 프로그
    표준 Fajl/Sat 인터페이스, GRESKA INDEX·C 런타임·cilj sysroot를 구현한다.
 2. **stvaran_podaci 네이티브 스레드와 sinhronizirati**: pthread에 대응하는 스케줄링·TLS·뮤텍스·uvjet 변수,
    원자 operacija_VALUE·Memorija_podaci redoslijed_VALUE·중단/깨우기, 신호/izuzetak 문맥과 가드 페이지를 제공한다.
-   trenutno_stavka vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
+   trenutno_stavka vi/Swing의 Ulaz 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 biblioteka·TLS 또는 이식에 맞는 statični_VALUE Spoji_se,
    JVM 네이티브 simbol 해결, 영속 Fajl 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
 4. **HotSpot OS hardver_port**: verzija_sistem 시스템과 `src/hotspot/os`, `os_cpu`에 자체 OS/AArch64 경계를
@@ -172,7 +172,7 @@ OpenJDK의 네이티브 VM도 operativni_sistem ABI를 갖춘 korisnik 프로그
    첫 Izvrši_komanda 목표는 `java -Xint -version`과 작은 HelloWorld다.
 5. **klasa_VALUE biblioteka·javac**: java.base의 JNI/Fajl/네트워크/프로세스 연결과 modul_VALUE 적재를
    구현한 ZAD_VALUE 자체 jezgro_VALUE 안에서 `javac Hello.java`, `java Hello`를 확인한다.
-6. **GUI와 iz_eksternog_izvora_VALUE 네트워크**: AWT/Java2D의 prozor·입력·font_VALUE 백엔드와 stvaran_podaci NIC/TCP/IP를
+6. **GUI와 iz_eksternog_izvora_VALUE 네트워크**: AWT/Java2D의 prozor·Ulaz·font_VALUE 백엔드와 stvaran_podaci NIC/TCP/IP를
    이식한다. trenutno_stavka 자체 Swing 부분집합이나 루프백 API가 OpenJDK의 구현을 대신하지 않는다.
 7. **ovjeriti**: 단계별 OS ABI 시험, OpenJDK jtreg 시험, GUI/한글/네트워크 부하 시험,
    stvaran_podaci Pi4 검증을 수행한다. 일부 시험 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.

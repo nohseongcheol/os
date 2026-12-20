@@ -85,7 +85,7 @@ public final class 되돌림망 {
     public static int 창구읽기(int 번호) { int 칸 = 확인(번호); return 칸 < 0 ? -9 : 창구[칸]; }
     public static int 주소읽기(int 번호) { int 칸 = 확인(번호); return 칸 < 0 ? -9 : 주소[칸]; }
     public static int 보낸곳(int 번호) { int 칸 = 확인(번호); return 칸 < 0 ? -9 : 받은창구[칸]; }
-    public static int 닫기(int 번호) {
+    public static int fɛ̄d(int 번호) {
         int 칸 = 확인(번호); if (칸 < 0) return -9;
         사용[칸] = 0; 개수[칸] = 0; 창구[칸] = 0; return 0;
     }

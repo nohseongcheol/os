@@ -24,7 +24,7 @@ def эҷод_кардан_Шабака(기준경로, 시언어번역기, Бой�
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        иҷро_кардан_фармон([Бойгонӣ_абзор, 'rcs', 새라이브러리] + ҷои_таъинот_Файлҳо)
-        새라이브러리.replace(китобхона)
+        Китобхонаи_нав=Path(임시경로)/'libnetwork.a'
+        иҷро_кардан_фармон([Бойгонӣ_абзор, 'rcs', Китобхонаи_нав] + ҷои_таъинот_Файлҳо)
+        Китобхонаи_нав.replace(китобхона)
     return китобхона

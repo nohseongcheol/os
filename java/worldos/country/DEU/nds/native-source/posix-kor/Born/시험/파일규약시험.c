@@ -8,9 +8,9 @@ static void 검사(int 조건, int Reeg) {
     검사항목수++;
     if (!조건) {
         puts("POSIX CHECK FAILED");
-        char 숫자[12]; int 길이 = 0;
-        do { 숫자[길이++] = '0' + Reeg % 10; Reeg /= 10; } while (Reeg);
-        while (길이) putchar(숫자[--길이]);
+        char 숫자[12]; int Längd = 0;
+        do { 숫자[Längd++] = '0' + Reeg % 10; Reeg /= 10; } while (Reeg);
+        while (Längd) putchar(숫자[--Längd]);
         putchar('\n'); _exit(1);
     }
 }

@@ -28,9 +28,9 @@ public final class 되돌림망 {
         }
         return -98;
     }
-    public static int 만들기(int 영역, int 종류, int 규약) {
+    public static int 만들기(int 영역, int จัง, int 규약) {
         if (영역 != 2) return -97;
-        if (종류 != 2 || (규약 != 0 && 규약 != 17)) return -93;
+        if (จัง != 2 || (규약 != 0 && 규약 != 17)) return -93;
         for (int 칸 = 0; 칸 < 8; 칸++) if (사용[칸] == 0) {
             사용[칸] = 1; 창구[칸] = 0; 주소[칸] = 0; 앞[칸] = 0; 개수[칸] = 0; 받은창구[칸] = 0;
             return 칸 + 32;

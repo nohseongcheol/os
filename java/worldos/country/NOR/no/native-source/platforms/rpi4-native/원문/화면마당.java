@@ -24,19 +24,19 @@ public final class 화면마당 {
             if (찾음 < 0) continue;
             for (int 행 = 0; 행 < 7; 행++) {
                 int 위치 = 찾음 * 14 + 행 * 2;
-                int 비트 = 숫자(모양들.charAt(위치)) * 16 + 숫자(모양들.charAt(위치 + 1));
-                for (int 열 = 0; 열 < 5; 열++) if ((비트 & (16 >> 열)) != 0)
-                    핵심.사각형(가로 + 글자 * 12 + 열 * 2, 세로 + 행 * 2, 2, 2, 색);
+                int bit = 숫자(모양들.charAt(위치)) * 16 + 숫자(모양들.charAt(위치 + 1));
+                for (int 열 = 0; 열 < 5; 열++) if ((bit & (16 >> 열)) != 0)
+                    핵심.rektangel(가로 + 글자 * 12 + 열 * 2, 세로 + 행 * 2, 2, 2, 색);
             }
         }
     }
     static void 그리기(int 선택, String 상태) {
-        핵심.사각형(0, 0, 보드.화면너비(), 보드.화면높이(), 0x302018);
-        핵심.사각형(32, 24, 576, 432, 0xefe8e2);
-        핵심.사각형(32, 24, 576, 48, 0x905020);
+        핵심.rektangel(0, 0, 보드.화면너비(), 보드.화면높이(), 0x302018);
+        핵심.rektangel(32, 24, 576, 432, 0xefe8e2);
+        핵심.rektangel(32, 24, 576, 48, 0x905020);
         글(52, 40, "JKOROS PROGRAMS", 0xffffff);
         for (int 번호 = 0; 번호 < 5; 번호++) {
-            핵심.사각형(64, 112 + 번호 * 52, 512, 40, 번호 == 선택 ? 0xd0a040 : 0xd8d0c8);
+            핵심.rektangel(64, 112 + 번호 * 52, 512, 40, 번호 == 선택 ? 0xd0a040 : 0xd8d0c8);
             글(84, 128 + 번호 * 52, 번호 == 0 ? "RUN C++ FILE PROGRAM" : 번호 == 1 ? "RUN UDP LOOPBACK" : 번호 == 2 ? "COMPILE AND RUN JAVA" : 번호 == 3 ? "RUN MICROPYTHON" : "OPEN TERMINAL", 0x201810);
         }
         글(68, 384, 상태, 0x205020);
@@ -50,16 +50,16 @@ public final class 화면마당 {
         그리기(선택, 상태);
         단말.쓰기("GUI READY: UART TAB selects, ENTER runs, Q exits\n");
         while (true) {
-            int 입력 = 보드.직렬읽기();
-            if (입력 < 0) { 보드.양보(); continue; }
-            if (입력 == 10 && 앞줄) { 앞줄 = false; continue; }
-            앞줄 = 입력 == 13;
-            if (입력 >= '1' && 입력 <= '5') { 선택 = 입력 - '1'; 입력 = 13; }
-            if (입력 == 't' || 입력 == 'T') { 명령해석기.터미널(false); return; }
-            if (입력 == 'q' || 입력 == 'Q' || 입력 == 27) break;
-            if (입력 == 9 || 입력 == 'j') {
+            int inndata = 보드.직렬읽기();
+            if (inndata < 0) { 보드.양보(); continue; }
+            if (inndata == 10 && 앞줄) { 앞줄 = false; continue; }
+            앞줄 = inndata == 13;
+            if (inndata >= '1' && inndata <= '5') { 선택 = inndata - '1'; inndata = 13; }
+            if (inndata == 't' || inndata == 'T') { 명령해석기.터미널(false); return; }
+            if (inndata == 'q' || inndata == 'Q' || inndata == 27) break;
+            if (inndata == 9 || inndata == 'j') {
                 선택 = (선택 + 1) % 5; 그리기(선택, 상태); 단말.쓰기("GUI FOCUS "); 단말.수(선택); 단말.문자(10);
-            } else if (입력 == 13 || 입력 == 10) {
+            } else if (inndata == 13 || inndata == 10) {
                 if (선택 == 4) { 명령해석기.터미널(false); return; }
                 int 결과;
                 if (선택 < 2) 결과 = 보드.사용자실행(선택 == 0 ? 0 : 9);

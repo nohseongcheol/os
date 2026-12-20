@@ -18,16 +18,16 @@ def CONVERT_VALUE(ИЗВОР):
 def Изврши_наредба():
     анализатор_48ee4b1b = argparse.ArgumentParser()
     анализатор_48ee4b1b.add_argument('원본', type=Path)
-    анализатор_48ee4b1b.add_argument('출력', type=Path)
+    анализатор_48ee4b1b.add_argument('излезен_податок', type=Path)
     Аргументи = анализатор_48ee4b1b.parse_args()
     for Датотека in sorted(Аргументи.원본.rglob('*')):
         if Датотека.suffix not in ('.c', '.h'):
             continue
-        출력 = Аргументи.출력 / Датотека.relative_to(Аргументи.원본)
-        출력.parent.mkdir(parents=True, exist_ok=True)
+        излезен_податок = Аргументи.излезен_податок / Датотека.relative_to(Аргументи.원본)
+        излезен_податок.parent.mkdir(parents=True, exist_ok=True)
         새원문 = CONVERT_VALUE(Датотека.read_text())
-        if not 출력.exists() or 출력.read_text() != 새원문:
-            출력.write_text(새원문)
+        if not излезен_податок.exists() or излезен_податок.read_text() != 새원문:
+            излезен_податок.write_text(새원문)
 
 if __name__ == '__main__':
     Изврши_наредба()

@@ -11,3 +11,5 @@ int kiy_jariñoo_internet_Door(int 전달값) {
 }
 void *memset(void *자료위치, int xëyma, size_t 항목수) { unsigned char *jëmmukaay_mbir = 자료위치; while (항목수--) *jëmmukaay_mbir++ = xëyma; return 자료위치; }
 void *memcpy(void *jëmmukaay_mbir, const void *araf_yu_bennoo_mbir, size_t 항목수) { unsigned char *첫째값 = jëmmukaay_mbir; const unsigned char *둘째값 = araf_yu_bennoo_mbir; while (항목수--) *첫째값++ = *둘째값++; return jëmmukaay_mbir; }
+
+extern __typeof__(kiy_jariñoo_internet_Door) user_start __attribute__((alias("kiy_jariñoo_internet_Door")));

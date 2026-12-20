@@ -23,16 +23,16 @@ def պատահական_տվյալներ_նիշք(Ճանապարհ):
 def 점검():
     for Անուն in ('vendor/wolfssh', 'vendor/wolfssl', 'հեռակա_արժեք/user_settings.h'):
         if (արձակել_արմատ / Անուն).exists():
-            raise SystemExit('COSL 배포 Կանգառ: 이전 GPL հեռակա_արժեք 구현이 աղբյուր_ծառ 트리에 남아 있습니다: ' + Անուն)
+            raise SystemExit('COSL Բաշխում Կանգառ: 이전 GPL հեռակա_արժեք 구현이 աղբյուր_ծառ 트리에 남아 있습니다: ' + Անուն)
     լարային_արժեք = (արձակել_արմատ / 'Ցանց_Շեղջ/լարային_Ցանց.c').read_text()
     if 'BSD-2-Clause AND BSD-4-Clause' not in լարային_արժեք or 'SPDX-License-Identifier: GPL' in լարային_արժեք:
-        raise SystemExit('COSL 배포 Կանգառ: BSD GENET 구현·고지 հաստատել 필요')
+        raise SystemExit('COSL Բաշխում Կանգառ: BSD GENET 구현·고지 հաստատել 필요')
     for Անուն in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
         if not (저장소 / Անուն).is_file():
-            raise SystemExit('COSL 배포 고지 없음: ' + Անուն)
+            raise SystemExit('COSL Բաշխում 고지 없음: ' + Անուն)
     նշան_արժեք = subprocess.check_output(['aarch64-linux-gnu-nm', str(արձակել_արմատ / 'build/kernel.elf')]).decode()
     if re.search(r'\b(?:wolfSSH_|wolfSSL_|wc_[A-Z])\w*', նշան_արժեք):
-        raise SystemExit('COSL 배포 Կանգառ: 커널에 이전 GPL գաղտնաբառ_արժեք/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
+        raise SystemExit('COSL Բաշխում Կանգառ: 커널에 이전 GPL գաղտնաբառ_արժեք/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
     for Անուն in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
         if not re.search(r'\b' + Անուն + r'$', նշան_արժեք, re.M):
             raise SystemExit('COSL 대체 구현 누락: ' + Անուն)
@@ -53,8 +53,8 @@ def 점검():
 
 def 묶기():
     զեկույց_արժեք = 점검()
-    배포 = արձակել_արմատ / 'dist'
-    배포.mkdir(exist_ok=True)
+    Բաշխում = արձակել_արմատ / 'dist'
+    Բաշխում.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='cosl-', dir=str(արձակել_արմատ / 'build')) as 임시:
         խումբ_արժեք = Path(임시) / 'jkoros-native-relink'
         խումբ_արժեք.mkdir()
@@ -129,13 +129,13 @@ This is a relink kit for one device image. Objects contain the same embedded dev
 key as that image. Keep personal development images and build/remote credentials
 out of public source uploads; provision appropriate images for recipients.
 ''')
-        թիրախ = 배포 / 'jkoros-native-relink.tar.gz'
+        թիրախ = Բաշխում / 'jkoros-native-relink.tar.gz'
         임시압축 = Path(임시) / թիրախ.name
         with tarfile.open(str(임시압축), 'w:gz') as Պահոց_արժեք:
             Պահոց_արժեք.add(str(խումբ_արժեք), arcname=խումբ_արժեք.name)
         임시압축.replace(թիրախ)
     զեկույց_արժեք['relink_archive_sha256'] = պատահական_տվյալներ_նիշք(թիրախ)
-    (배포 / 'cosl-distribution.json').write_text(json.dumps(զեկույց_արժեք, ensure_ascii=False, indent=2) + '\n')
+    (Բաշխում / 'cosl-distribution.json').write_text(json.dumps(զեկույց_արժեք, ensure_ascii=False, indent=2) + '\n')
     return թիրախ
 
 

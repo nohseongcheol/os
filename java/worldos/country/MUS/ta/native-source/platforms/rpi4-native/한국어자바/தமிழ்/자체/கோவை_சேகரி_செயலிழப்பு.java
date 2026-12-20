@@ -4,6 +4,6 @@ package தமிழ்.자체;
 /** 한국어로 அறிவிப்பு·던지기·잡기를 할 수 있는 கோவை_சேகரி_செயலிழப்பு. */
 public class கோவை_சேகரி_செயலிழப்பு extends java.lang.ArrayStoreException {
     public கோவை_சேகரி_செயலிழப்பு() { super(); }
-    public கோவை_சேகரி_செயலிழப்பு(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public கோவை_சேகரி_செயலிழப்பு(String விளக்கம்) { super(விளக்கம்); }
+    public String விளக்கம்() { return getMessage(); }
 }

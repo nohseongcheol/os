@@ -49,8 +49,8 @@ def Futtatás():
                     LOG_REKORD.extend(adat)
             szál_ÉRTÉK = threading.Thread(target=수집, daemon=True)
             szál_ÉRTÉK.start()
-            def várakozóállapot(szó_SMS, 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def várakozóállapot(szó_SMS, 처음=0, Korlát=60):
+                끝 = time.monotonic() + Korlát
                 while szó_SMS not in LOG_REKORD[처음:]:
                     if time.monotonic()>끝 or folyamat_ÉRTÉK.poll() is not None:
                         raise AssertionError('Missing '+repr(szó_SMS)+'\n'+LOG_REKORD[처음:].decode('utf-8','replace'))
@@ -60,11 +60,11 @@ def Futtatás():
             segéd_ÉRTÉK.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             segéd_ÉRTÉK.chmod(0o700)
             környezet_5d36e09c = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(segéd_ÉRTÉK), SSH_ASKPASS_REQUIRE='force')
-            def biztonságos_felület(jelszó_ÉRTÉK, 명령어, hozzáfűz_bejegyzés=()):
+            def biztonságos_felület(jelszó_ÉRTÉK, utasítás, hozzáfűz_bejegyzés=()):
                 környezet_5d36e09c['JKOROS_TEST_PASSWORD']=jelszó_ÉRTÉK
                 Argumentumok=['ssh','-v']+list(hozzáfűz_bejegyzés)+['-p',str(felület_port),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
-                    '-o','ConnectTimeout=20','user@127.0.0.5',명령어]
+                    '-o','ConnectTimeout=20','user@127.0.0.5',utasítás]
                 KR=subprocess.run(Argumentumok,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                                     env=környezet_5d36e09c,start_new_session=True,timeout=50)
                 return KR
@@ -139,22 +139,22 @@ def Futtatás():
             jelent_ÉRTÉK['checks'].append('VNC incorrect password rejected')
             Kapcsolódás,Állapot_ÉRTÉK=화면인증(Beállítások['vnc_password']);assert Állapot_ÉRTÉK==0
             with Kapcsolódás:
-                Kapcsolódás.sendall(b'\x01');kiinduló_állapot=정확히(Kapcsolódás,24);너비,높이=struct.unpack('!HH',kiinduló_állapot[:4]);Név=정확히(Kapcsolódás,struct.unpack('!I',kiinduló_állapot[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Név
-                def 화면(növekmény_lépés=0):
-                    Kapcsolódás.sendall(struct.pack('!BBHHHH',3,növekmény_lépés,0,0,너비,높이));머리=정확히(Kapcsolódás,4);szám=struct.unpack('!H',머리[2:])[0];összesen_ÉRTÉK=0
-                    rajz_ÉRTÉK=bytearray(너비*높이*4)
+                Kapcsolódás.sendall(b'\x01');kiinduló_állapot=정확히(Kapcsolódás,24);szélesség,magasság=struct.unpack('!HH',kiinduló_állapot[:4]);Név=정확히(Kapcsolódás,struct.unpack('!I',kiinduló_állapot[20:24])[0])
+                assert (szélesség,magasság)==(640,480) and b'jkoros native'==Név
+                def képernyő(növekmény_lépés=0):
+                    Kapcsolódás.sendall(struct.pack('!BBHHHH',3,növekmény_lépés,0,0,szélesség,magasság));머리=정확히(Kapcsolódás,4);szám=struct.unpack('!H',머리[2:])[0];összesen_ÉRTÉK=0
+                    rajz_ÉRTÉK=bytearray(szélesség*magasság*4)
                     for _ in range(szám):
-                        x_koordináta,Y_koordináta,영역너비,영역높이,metódus_mód=struct.unpack('!HHHHi',정확히(Kapcsolódás,12));assert metódus_mód==0 and x_koordináta+영역너비<=너비 and Y_koordináta+영역높이<=높이
+                        x_koordináta,Y_koordináta,영역너비,영역높이,metódus_mód=struct.unpack('!HHHHi',정확히(Kapcsolódás,12));assert metódus_mód==0 and x_koordináta+영역너비<=szélesség and Y_koordináta+영역높이<=magasság
                         képpont=정확히(Kapcsolódás,영역너비*영역높이*4);összesen_ÉRTÉK+=len(képpont)
-                        for Vonal in range(영역높이):rajz_ÉRTÉK[((Y_koordináta+Vonal)*너비+x_koordináta)*4:((Y_koordináta+Vonal)*너비+x_koordináta+영역너비)*4]=képpont[Vonal*영역너비*4:(Vonal+1)*영역너비*4]
+                        for Vonal in range(영역높이):rajz_ÉRTÉK[((Y_koordináta+Vonal)*szélesség+x_koordináta)*4:((Y_koordináta+Vonal)*szélesség+x_koordináta+영역너비)*4]=képpont[Vonal*영역너비*4:(Vonal+1)*영역너비*4]
                     if not növekmény_lépés:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(rajz_ÉRTÉK),'raw','BGRX').save(str(Kimenet/'native-vnc.png'))
+                        Image.frombytes('RGB',(szélesség,magasság),bytes(rajz_ÉRTÉK),'raw','BGRX').save(str(Kimenet/'native-vnc.png'))
                     return szám,összesen_ÉRTÉK
-                szám,összesen_ÉRTÉK=화면();assert szám>0 and összesen_ÉRTÉK==너비*높이*4
+                szám,összesen_ÉRTÉK=képernyő();assert szám>0 and összesen_ÉRTÉK==szélesség*magasság*4
                 jelent_ÉRTÉK['checks'].append('Native framebuffer RFB full update {} bytes'.format(összesen_ÉRTÉK))
-                szám,összesen_ÉRTÉK=화면(1);assert összesen_ÉRTÉK<너비*높이*4
+                szám,összesen_ÉRTÉK=képernyő(1);assert összesen_ÉRTÉK<szélesség*magasság*4
                 jelent_ÉRTÉK['checks'].append('RFB incremental update')
                 처음=len(LOG_REKORD)
                 for karakter_ÉRTÉK in 'echo VNC_NATIVE_PASS\r':

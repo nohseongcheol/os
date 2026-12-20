@@ -36,7 +36,7 @@ extern int użytkownik_wprowadzić(uintptr_t punkt_wejścia, uintptr_t pamięć_
 extern void użytkownik_Zwrot(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t korzeń_ADRES[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t środek[4][512] __attribute__((aligned(4096)));
 static uint64_t strona_Lista[użytkownik_strona_ILE_LICZB] __attribute__((aligned(4096)));
 static uint8_t Uprawnienia_Lista[użytkownik_strona_ILE_LICZB];
 static int Aktywny, lista_plików[16], 리눅스규약;
@@ -101,22 +101,22 @@ static void Stop_TIMEOUT(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void START_TIMEOUT(void) {
-    uint64_t 간격 = CZĘSTOŚĆ * 2, włączyć = 1;
-    termin_ostateczny_CZAS = Zegar_WARTOŚĆ() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(włączyć) : "memory");
+    uint64_t Odstępy = CZĘSTOŚĆ * 2, włączyć = 1;
+    termin_ostateczny_CZAS = Zegar_WARTOŚĆ() + Odstępy;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(Odstępy), "r"(włączyć) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned blok_danych = 0; blok_danych < 4; blok_danych++) {
-        korzeń_ADRES[blok_danych] = (uintptr_t)가운데[blok_danych] | 3;
+        korzeń_ADRES[blok_danych] = (uintptr_t)środek[blok_danych] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t Adres = ((uintptr_t)blok_danych << 30) | ((uintptr_t)순번 << 21);
-            가운데[blok_danych][순번] = Adres | 1 | dostęp_pisak | użytkownik_nie_Wykonaj;
-            if (Adres >= 0xfc000000ul) 가운데[blok_danych][순번] |= nie_Wykonaj_pozwolenie; // Device-nGnRnE
-            else 가운데[blok_danych][순번] |= zwykła_Pamięć; // Normal, non-cacheable
+            środek[blok_danych][순번] = Adres | 1 | dostęp_pisak | użytkownik_nie_Wykonaj;
+            if (Adres >= 0xfc000000ul) środek[blok_danych][순번] |= nie_Wykonaj_pozwolenie; // Device-nGnRnE
+            else środek[blok_danych][순번] |= zwykła_Pamięć; // Normal, non-cacheable
         }
     }
     for (unsigned SEKUNDA_WARTOŚĆ = 0; SEKUNDA_WARTOŚĆ < użytkownik_strona_ILE_LICZB / 512; SEKUNDA_WARTOŚĆ++)
-        가운데[0][(użytkownik_baza >> 21) + SEKUNDA_WARTOŚĆ] = (uintptr_t)(strona_Lista + SEKUNDA_WARTOŚĆ * 512) | 3;
+        środek[0][(użytkownik_baza >> 21) + SEKUNDA_WARTOŚĆ] = (uintptr_t)(strona_Lista + SEKUNDA_WARTOŚĆ * 512) | 3;
     for (unsigned 순번 = 0; 순번 < użytkownik_strona_ILE_LICZB; 순번++) strona_Lista[순번] = (użytkownik_baza + 순번 * rozmiar_strony) | jądro_strona;
     uint64_t Pamięć_atrybut_rejestr = 0x4400, ADRES_translacja_kontrola = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -384,7 +384,7 @@ static intptr_t natywny_System_Połącz(użytkownik_kadr *Plik_wpis) {
     case 21:
         if(kod_znaku>127)return -22;if(!użytkownik_zakres(SEKUNDA_WARTOŚĆ,kod_znaku*sizeof(uint32_t),0))return -14;
         return 화면글(właściciel_obiekt,첫째값,(const uint32_t *)SEKUNDA_WARTOŚĆ,kod_znaku);
-    case 22: // 화면 Rozmiar zapytanie_WARTOŚĆ: 0=너비, 1=wysokość_WARTOŚĆ. 사용자에게 주소를 노출하지 않는다.
+    case 22: // ekran Rozmiar zapytanie_WARTOŚĆ: 0=szerokość, 1=wysokość_WARTOŚĆ. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t natywny_System_Połącz(użytkownik_kadr *Plik_wpis) {
 }
 #include "리눅스호환.inc"
 static intptr_t wywołanie_systemowe(użytkownik_kadr *Plik_wpis) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(Plik_wpis) : natywny_System_Połącz(Plik_wpis);
 }
 static void Zwrot_jądro(użytkownik_kadr *Plik_wpis, int WYNIK) {
@@ -581,3 +581,14 @@ uintptr_t Tablica_użytkownik_walidować(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].dane, 잘못된실행항목들[순번].Rozmiar) != użytkownik_wykonywalny_błąd) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(Tablica_formant_użytkownika) board_user_control __attribute__((alias("Tablica_formant_użytkownika")));
+extern __typeof__(Tablica_użytkownik_Plik) board_user_file __attribute__((alias("Tablica_użytkownik_Plik")));
+extern __typeof__(Tablica_użytkownik_przebieg) board_user_run __attribute__((alias("Tablica_użytkownik_przebieg")));
+extern __typeof__(Tablica_użytkownik_walidować) board_user_validate __attribute__((alias("Tablica_użytkownik_walidować")));
+extern __typeof__(wyjątek_użytkownika) user_exception __attribute__((alias("wyjątek_użytkownika")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

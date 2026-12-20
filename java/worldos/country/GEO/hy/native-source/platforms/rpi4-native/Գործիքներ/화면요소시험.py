@@ -7,7 +7,7 @@ from կատարել_հրաման import արձակել_արմատ,Հրահանգ
 def Գործարկել():
     նպատակակետ_արժեք_դիրք=արձակել_արմատ/'build/verification/swing';նպատակակետ_արժեք_դիրք.mkdir(parents=True,exist_ok=True)
     դաս_ուղի=արձակել_արմատ/'build/verification/new-java';դաս_ուղի.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(արձակել_արմատ/'dist/jkoros-native-korean.jar'),'-d',str(դաս_ուղի),str(արձակել_արմատ/'시험/자바/스윙시험.java'),str(արձակել_արմատ/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(արձակել_արմատ/'dist/jkoros-native-korean.jar'),'-d',str(դաս_ուղի),str(արձակել_արմատ/'시험/Ջավա/스윙시험.java'),str(արձակել_արմատ/'시험/Ջավա/한글창시험.java')])
     վավերացում_զեկույց={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((արձակել_արմատ/'build/kernel8.img').read_bytes()).hexdigest()};մատյան_տող=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

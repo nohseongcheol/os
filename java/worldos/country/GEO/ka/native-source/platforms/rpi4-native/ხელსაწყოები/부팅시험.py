@@ -53,9 +53,9 @@ def გაშვება():
                 def 정확한값(ზომა):
                     გაზომვა = b''
                     while len(გაზომვა) < ზომა:
-                        조각 = 화면접속자.recv(ზომა - len(გაზომვა))
-                        if not 조각: raise AssertionError('VNC disconnected')
-                        გაზომვა += 조각
+                        ფარჩა = 화면접속자.recv(ზომა - len(გაზომვა))
+                        if not ფარჩა: raise AssertionError('VNC disconnected')
+                        გაზომვა += ფარჩა
                     return გაზომვა
                 assert 정확한값(12) == b'RFB 003.008\n'
                 화면접속자.sendall(b'RFB 003.008\n')
@@ -110,14 +110,14 @@ def გაშვება():
             გარემო('javac -version', ['subset compiler; not OpenJDK', 'exit 0'])
             გარემო('java -version', ['not OpenJDK', 'exit 0'])
             გარემო('javac Hello.java', ['Compiled: Hello.class', 'exit 0'])
-            გარემო('java Hello "한글 인수 😀"', ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 인수 😀', 'exit 0'])
+            გარემო('java Hello "한글 არგუმენტები 😀"', ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 არგუმენტები 😀', 'exit 0'])
             გარემო('python --version', ['MicroPython 1.24.1', 'exit 0'])
             გარემო('python hello.py', ['squares: [0, 1, 4, 9, 16, 25]', '한글 ფაილი', 'exit 0'])
             გარემო('cat python.txt', ['한글 ფაილი'])
             # The guest-produced .class must also pass the independent OpenJDK verifier.
             자바클래스 = 출력결과 / 'Hello.class'; 자바클래스.write_bytes(ჩამოტვირთვა('Hello.class'))
-            예상결과 = subprocess.check_output(['java', '-Xverify:all', '-cp', str(출력결과), 'Hello', '한글 인수 😀']).decode('utf-8')
-            assert 예상결과.splitlines() == ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 인수 😀'], 예상결과
+            예상결과 = subprocess.check_output(['java', '-Xverify:all', '-cp', str(출력결과), 'Hello', '한글 არგუმენტები 😀']).decode('utf-8')
+            assert 예상결과.splitlines() == ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 არგუმენტები 😀'], 예상결과
             რედაქტირება_მნიშვნელობა('인사.java', 'public class 인사 { public static void main(String[] args) { int მნიშვნელობა = 7; System.out.println("한글=" + მნიშვნელობა); } }')
             გარემო('javac 인사.java', ['Compiled: 인사.class', 'exit 0'])
             გარემო('java 인사', ['한글=7', 'exit 0'])
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             გარემო('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             ნახატი_მდებარეობა = 출력결과 / 'java-framebuffer'; ნახატი_მდებარეობა.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(პროეცირება_ფესვი / 'dist/jkoros-native-korean.jar'), '-d', str(ნახატი_მდებარეობა), str(პროეცირება_ფესვი / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(პროეცირება_ფესვი / 'dist/jkoros-native-korean.jar'), '-d', str(ნახატი_მდებარეობა), str(პროეცირება_ფესვი / '시험/ჯავა/화면시험.java')])
             ატვირთვა_ფაილები('화면시험.class', (ნახატი_მდებარეობა / '화면시험.class').read_bytes())
-            გარემო('java 화면시험', ['화면 კლიპი 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            გარემო('java 화면시험', ['ეკრანი კლიპი უარყოფა', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             გარემო('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as კლიენტი:
                 კლიენტი.settimeout(10)

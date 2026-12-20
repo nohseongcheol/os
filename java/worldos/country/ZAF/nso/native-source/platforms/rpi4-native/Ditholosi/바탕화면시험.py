@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""kgonthe_data RFB 클라이언트로 QEMU 창의 한글/khii_boleng/클립보드/마우스와 화면 전송을 검사한다."""
+"""kgonthe_data RFB 클라이언트로 QEMU 창의 한글/khii_boleng/클립보드/마우스와 Sekirini 전송을 검사한다."""
 import hashlib
 import json
 import re
@@ -61,7 +61,7 @@ def Diriša():
             까지('한글 읽'.encode(),E_Šetšego_boleng); 까지(b'jkoros-native> ',E_Šetšego_boleng)
             E_Šetšego_boleng=len(대화기록); 글자입력('help ko\n')
             까지('한/영 khii_boleng, Shift+Space 또는 F9'.encode(),E_Šetšego_boleng); 까지(b'jkoros-native> ',E_Šetšego_boleng)
-            E_Šetšego_boleng=len(대화기록); 글자입력('clear\necho "VNC 한글 입력 😀"\n'); 까지('VNC 한글 입력 😀\r\n'.encode(),E_Šetšego_boleng)
+            E_Šetšego_boleng=len(대화기록); 글자입력('clear\necho "VNC 한글 Tlaleletšo 😀"\n'); 까지('VNC 한글 Tlaleletšo 😀\r\n'.encode(),E_Šetšego_boleng)
             E_Šetšego_boleng=len(대화기록); 누름값(0xffe3); 누름값(ord('u')); 누름값(ord('u'),False); 누름값(0xffe3,False); 글자입력('echo CONTROL_OK\n'); 까지(b'\r\nCONTROL_OK\r\n',E_Šetšego_boleng)
             # A shared clipboard is not a paste command. Require explicit Ctrl+Shift+V.
             klipbote_boleng='echo "pheista_boleng 완료"\n'.encode(); E_Šetšego_boleng=len(대화기록)

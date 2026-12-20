@@ -57,7 +57,7 @@ public final class 명령해석기 {
         } else if (команда("echo")) {
             for (int INDEX = 5; INDEX < озынлык_VALUE; INDEX++) СМС_Терминал.문자(입력[INDEX]);
             СМС_Терминал.문자(10);
-        } else if (команда("clear")) СМС_Терминал.지우기();
+        } else if (команда("clear")) СМС_Терминал.Бетерү();
         else if (команда("test")) төш.시험();
         else if (команда("halt")) {
             СМС_Терминал.язу("HALTED\n");

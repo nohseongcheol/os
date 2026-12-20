@@ -3,7 +3,7 @@ package Ruoŧŧa.JSweOS.핵심;
 
 import Ruoŧŧa.JSweOS.기억공간.기억공간관리자;
 import Ruoŧŧa.JSweOS.기억공간.쪽관리자;
-import Ruoŧŧa.JSweOS.입력.입력관리자;
+import Ruoŧŧa.JSweOS.biebman.입력관리자;
 import Ruoŧŧa.JSweOS.작업.과정;
 import Ruoŧŧa.JSweOS.작업.배정기;
 import Ruoŧŧa.JSweOS.체계호출.체계호출;

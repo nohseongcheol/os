@@ -13,10 +13,10 @@ heltal = int
 다시시도오류 = 11
 
 class systemfel(OSError):
-    def __init__(자신, INDEX, 설명="operativsystem 작업에 실패했습니다."):
-        super().__init__(INDEX, 설명)
+    def __init__(자신, INDEX, Beskrivning="operativsystem 작업에 실패했습니다."):
+        super().__init__(INDEX, Beskrivning)
         자신.INDEX = INDEX
-        자신.설명 = 설명
+        자신.Beskrivning = Beskrivning
 
 def 운영호출(FUNKTION_värde, *argument):
     try:
@@ -64,4 +64,4 @@ def skärmbild_storlek():
 def 그림기다리기():
     return 운영호출(operativsystem.wait_key)
 
-밀리초 = operativsystem.ticks_ms
+millisekund = operativsystem.ticks_ms

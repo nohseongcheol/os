@@ -17,8 +17,8 @@ public class UkážkaSiete {
             byte[] e_mail = 문자.kódovať("JAVA TCP Slovenský\n");
             Pripojiť.Výstup().Zápis(e_mail);
             vstupný_prúd_údajov vstup_VALUE = Pripojiť.vstup_VALUE();
-            for (int 수 = 0; 수 < 문자.Byte_COUNT(e_mail); 수++) {
-                검사.참인지(vstup_VALUE.Čítanie() == (e_mail[수] & 255), "TCP odozva 불일치");
+            for (int číslo = 0; číslo < 문자.Byte_COUNT(e_mail); číslo++) {
+                검사.참인지(vstup_VALUE.Čítanie() == (e_mail[číslo] & 255), "TCP odozva 불일치");
             }
         } finally { Pripojiť.Zatvoriť(); }
         datagram_Kanál účastník = datagram_Kanál.Otvoriť(0);

@@ -17,10 +17,10 @@ from Gweithredu_gorchymyn import Gorchymyn
 from local_input import create
 
 
-def EXACT_VALUE(소켓, Maint):
+def EXACT_VALUE(Soced, Maint):
     data = bytearray()
     while len(data) < Maint:
-        조각 = 소켓.recv(Maint - len(data))
+        조각 = Soced.recv(Maint - len(data))
         if not 조각: raise EOFError()
         data.extend(조각)
     return bytes(data)
@@ -96,11 +96,11 @@ class allweddell:
 
 class Cysylltu_bwrdd_gwaith:
     def __init__(자신, Proses):
-        자신.Proses=Proses; 자신.잠금=threading.Lock(); 자신.준비완료=False; 자신.Terfynell=False; 자신.시작화면=False; 자신.닫힘=False
+        자신.Proses=Proses; 자신.Cloi=threading.Lock(); 자신.준비완료=False; 자신.Terfynell=False; 자신.시작화면=False; 자신.닫힘=False
 
     def anfon(자신, data):
         if not data or 자신.닫힘: return
-        with 자신.잠금:
+        with 자신.Cloi:
             try: 자신.Proses.stdin.write(data); 자신.Proses.stdin.flush()
             except (BrokenPipeError, ValueError): pass
 
@@ -127,7 +127,7 @@ class Cysylltu_bwrdd_gwaith:
         이전단추=0
         try:
             gweinydd_VALUE.connect(str(LLWYBR))
-            # 초기 협상은 순서대로 끝낸다. 이후 Allbwn 가닥만 클라이언트에 쓴다.
+            # 초기 협상은 순서대로 끝낸다. Wedi Allbwn 가닥만 클라이언트에 쓴다.
             cleient.sendall(EXACT_VALUE(gweinydd_VALUE,12))
             rhif_fersiwn=EXACT_VALUE(cleient,12)
             if rhif_fersiwn not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
@@ -153,10 +153,10 @@ class Cysylltu_bwrdd_gwaith:
                             if cudd_VALUE:cleient.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             cleient.sendall(bytes([ardal_VALUE])+머리)
                             for _ in range(cofnod_COUNT):
-                                사각형=EXACT_VALUE(gweinydd_VALUE,12);가로,Ar_i_fyny_safle,폭,높이,amgodio_VALUE=struct.unpack('>HHHHi',사각형)
+                                cyfongl=EXACT_VALUE(gweinydd_VALUE,12);가로,Ar_i_fyny_safle,폭,uchder,amgodio_VALUE=struct.unpack('>HHHHi',cyfongl)
                                 if amgodio_VALUE!=0:raise ValueError('unexpected framebuffer encoding: '+str(amgodio_VALUE))
-                                cleient.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                cleient.sendall(cyfongl)
+                                남음=폭*uchder*화소바이트
                                 while 남음:
                                     data=EXACT_VALUE(gweinydd_VALUE,min(남음,65536));cleient.sendall(data);남음-=len(data)
                         elif ardal_VALUE==1:
@@ -208,7 +208,7 @@ class Cysylltu_bwrdd_gwaith:
                     if cofnod_COUNT>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(cofnod_COUNT)+'i',EXACT_VALUE(cleient,cofnod_COUNT*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 gwerth_diofyn Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 Sgrin 중계는 gwerth_diofyn Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     corff_y_testun=struct.pack('>BHi',0,1,0)
                 elif ardal_VALUE in (3,150): corff_y_testun=EXACT_VALUE(cleient,9)
                 elif ardal_VALUE==248:
@@ -225,10 +225,10 @@ class Cysylltu_bwrdd_gwaith:
         except (OSError,EOFError,ValueError) as Gwall:
             if str(Gwall): print('VNC client:',Gwall,file=sys.stderr,flush=True)
         finally:
-            for 소켓 in (cleient,gweinydd_VALUE):
-                try: 소켓.shutdown(socket.SHUT_RDWR)
+            for Soced in (cleient,gweinydd_VALUE):
+                try: Soced.shutdown(socket.SHUT_RDWR)
                 except OSError: pass
-                소켓.close()
+                Soced.close()
 
 
 def rhedeg_bwrdd_gwaith(rhif_porth=5902, Rhwydwaith=False, ffeil_trosglwyddo_rhif_porth=2121, 전달규칙들=(), cydraniad_VALUE=(640, 480), gwestai_ADDRESS=None, lletya_ADDRESS='127.0.0.1'):

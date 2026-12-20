@@ -87,8 +87,8 @@ public class dostat_šek {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             ZVOLIT_zboží = selectors.DefaultSelector()
             ZVOLIT_zboží.register(Proces_HODNOTA.stdout, selectors.EVENT_READ)
-            def dostat(zobrazit_HODNOTA=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def dostat(zobrazit_HODNOTA=b'jkoros-native> ', 처음=0, Limit=60):
+                끝 = time.monotonic() + Limit
                 while zobrazit_HODNOTA not in LOGZ_ZÁZNAM[처음:]:
                     if time.monotonic() > 끝 or Proces_HODNOTA.poll() is not None:
                         raise AssertionError('Missing ' + repr(zobrazit_HODNOTA) + '\n' + LOGZ_ZÁZNAM[처음:].decode('utf-8', 'replace'))
@@ -111,8 +111,8 @@ public class dostat_šek {
                 řízení_HODNOTA.connect(str(řízení_cesta))
                 tok_HODNOTA = řízení_HODNOTA.makefile('rwb')
                 json.loads(tok_HODNOTA.readline())
-                def žádost(명령어, argumenty=None):
-                    data = {'execute': 명령어}
+                def žádost(instrukce, argumenty=None):
+                    data = {'execute': instrukce}
                     if argumenty is not None:
                         data['arguments'] = argumenty
                     tok_HODNOTA.write((json.dumps(data) + '\n').encode())
@@ -184,7 +184,7 @@ public class dostat_šek {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOGZ_ZÁZNAM)
                 poslat('java UkázkaOkna\n'.encode())
-                dostat('GUI 예제 Připravit: UkázkaOkna\r\n'.encode(), 처음)
+                dostat('GUI příklad Připravit: UkázkaOkna\r\n'.encode(), 처음)
                 처음 = len(LOGZ_ZÁZNAM)
                 poslat(bytes([30, 2, 1, 0, 0, 0, 0]))
                 dostat(처음=처음)

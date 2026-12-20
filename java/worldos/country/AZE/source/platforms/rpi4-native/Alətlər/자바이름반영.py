@@ -8,7 +8,7 @@ Project_kök = Path(__file__).resolve().parents[1]
 대응 = json.loads((Project_kök / '명명/자바이름.json').read_text())
 토막식 = re.compile(r'//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[\w$]+|[^\w\s]', re.UNICODE)
 LOG_yaz = []
-for kataloq_VALUE in ('QAYNAQ', 'istifadəçi/자바', '한국어자바'):
+for kataloq_VALUE in ('QAYNAQ', 'istifadəçi/Java', '한국어자바'):
     for Cığır in sorted((Project_kök / kataloq_VALUE).rglob('*.java')):
         QAYNAQ = Cığır.read_text()
         토막들 = list(토막식.finditer(QAYNAQ))

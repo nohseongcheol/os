@@ -44,7 +44,7 @@ Linux 실행판의 host Mga_Tool, OpenJDK 보조 Mga_Tool 및 외부 배포 pina
 | 구현 | 한국어 path |
 |---|---|
 | kernel_VALUE·shell·file patong_VALUE | `pinagmulan/*.java` |
-| gumagamit JVM | `gumagamit/자바/자바가상기계.java` |
+| gumagamit JVM | `gumagamit/Java/자바가상기계.java` |
 | ARM64 machine CONNECT | `machine/*.c`, `부팅/` |
 | TCP·UDP·FTP | `Network_Stack/Network_Stack.c`, `Network_Stack/file_lipat.c` |
 | C 번역기 이식 | `시언어번역기/` |

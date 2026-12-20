@@ -76,7 +76,7 @@ def Bido():
     for Aha in ('urukpu_Ezinụlọ', '전문통신', '전문전송규약', '통신주소', '인터넷통신주소', '통신종단점만들기', '자료전문보내기'):
         if re.search(r'^#define\s+'+Aha+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 nkèokpookpo_valuu 사용: '+Aha)
     자바파일수 = 0
-    for 뿌리 in ('ebensìbịa', 'òjìàrụ/자바', '한국어자바'):
+    for 뿌리 in ('ebensìbịa', 'òjìàrụ/Java', '한국어자바'):
         for ụzọ_ozi in (기준/뿌리).rglob('*.java'):
             자바파일수 += 1
             ebensìbịa = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', ụzọ_ozi.read_text())

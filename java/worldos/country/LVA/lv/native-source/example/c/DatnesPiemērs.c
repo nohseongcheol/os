@@ -5,9 +5,9 @@ int main(void) {
     if(Fails<0)return 1;
     if(rakstīšana_Fails_dati(Fails,dati,sizeof(dati)-1)!=sizeof(dati)-1)return 2;
     if(meklēt_Fails(Fails,0,처음기준)!=0)return 3;
-    char 읽은글[128]={0};int 길이=파일자료읽기(Fails,읽은글,sizeof(읽은글)-1);
+    char 읽은글[128]={0};int garums=파일자료읽기(Fails,읽은글,sizeof(읽은글)-1);
     Aizvērt_Fails(Fails);
-    if(길이!=sizeof(dati)-1)return 4;
-    for(int numurs=0;numurs<길이;numurs++)if(dati[numurs]!=읽은글[numurs])return 5;
+    if(garums!=sizeof(dati)-1)return 4;
+    for(int numurs=0;numurs<garums;numurs++)if(dati[numurs]!=읽은글[numurs])return 5;
     return Izvade(읽은글);
 }

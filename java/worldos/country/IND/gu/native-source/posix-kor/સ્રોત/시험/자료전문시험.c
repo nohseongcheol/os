@@ -21,11 +21,11 @@ int main(int 인수개수, char **દલીલ_સૂચી) {
     ચકાસવું(બાઇંડ_કરો_સરનામું(종단점, (struct sockaddr *)&સ્થાનિક_અવકાશ, sizeof સ્થાનિક_અવકાશ) == 0);
     ચકાસવું(통신주소읽기(종단점, (struct sockaddr *)&સ્થાનિક_અવકાશ, &લંબાઈ_મૂલ્ય) == 0 && ntohs(સ્થાનિક_અવકાશ.sin_port) >= 49152);
     ચકાસવું(બાઇંડ_કરો_સરનામું(종단점, (struct sockaddr *)&સ્થાનિક_અવકાશ, sizeof સ્થાનિક_અવકાશ) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    ચકાસવું(bind(둘째, (struct sockaddr *)&સ્થાનિક_અવકાશ, sizeof સ્થાનિક_અવકાશ) == -1 && errno == EADDRINUSE);
-    ચકાસવું(close(둘째) == 0);
-    둘째 = dup(종단점);
-    ચકાસવું(close(종단점) == 0); 종단점 = 둘째;
+    int બીજું = socket(AF_INET, SOCK_DGRAM, 0);
+    ચકાસવું(bind(બીજું, (struct sockaddr *)&સ્થાનિક_અવકાશ, sizeof સ્થાનિક_અવકાશ) == -1 && errno == EADDRINUSE);
+    ચકાસવું(close(બીજું) == 0);
+    બીજું = dup(종단점);
+    ચકાસવું(close(종단점) == 0); 종단점 = બીજું;
     પીઅર_મૂલ્ય.sin_family = AF_INET; પીઅર_મૂલ્ય.sin_port = 망차례짧은수(પોર્ટ_નંબર);
     ચકાસવું(પાર્સ_કરો_નેટવર્ક_સરનામું(AF_INET, "10.0.2.2", &પીઅર_મૂલ્ય.sin_addr) == 1);
     struct timeval પ્રતીક્ષા_મૂલ્ય = {0, 200000};

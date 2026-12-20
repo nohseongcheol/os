@@ -14,5 +14,5 @@ def Crear_introducció(Camí):
 if __name__ == '__main__':
     analitzador_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     analitzador_48ee4b1b.add_argument('Camí')
-    인수 = analitzador_48ee4b1b.parse_args()
-    Crear_introducció(인수.Camí)
+    argument = analitzador_48ee4b1b.parse_args()
+    Crear_introducció(argument.Camí)

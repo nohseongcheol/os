@@ -76,10 +76,10 @@ def چلاؤ():
                 for 자리 in range(0, len(시험), 64):
                     بھیجو(시험[자리:자리+64].hex(), b'hex> ')
                 assert b'LOADED' in بھیجو('.')
-                결과 = بھیجو('cc /relink.c -o /relink')
-                assert b'Compiled native ARM64 ELF' in 결과, 결과
-                결과 = بھیجو('run /relink')
-                assert b'LGPL_RELINKED_TINYCC_2026' in 결과 and b'exit 0' in 결과, 결과
+                نَتِیجَہ = بھیجو('cc /relink.c -o /relink')
+                assert b'Compiled native ARM64 ELF' in نَتِیجَہ, نَتِیجَہ
+                نَتِیجَہ = بھیجو('run /relink')
+                assert b'LGPL_RELINKED_TINYCC_2026' in نَتِیجَہ and b'exit 0' in نَتِیجَہ, نَتِیجَہ
                 رپورٹ_قدر['checks'].append('Booted modified kernel; guest cc compiled source requiring new macro; resulting ELF executed')
             finally:
                 انتخاب_قدر.close()

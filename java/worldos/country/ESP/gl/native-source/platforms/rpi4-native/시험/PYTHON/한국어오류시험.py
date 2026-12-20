@@ -7,7 +7,7 @@ try:
         raise AssertionError("비어 있는 전문 대기에서 예외가 필요합니다.")
     except sistema_erro as ERRO:
         assert ERRO.ÍNDICE == 다시시도오류
-        assert ERRO.설명 == "sistema_operativo 작업에 실패했습니다."
+        assert ERRO.Descrición == "sistema_operativo 작업에 실패했습니다."
         Saída("Galego 전문 excepción verificar")
 finally:
     peche_Rede(extremo)

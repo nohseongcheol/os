@@ -86,7 +86,7 @@ static void 호출(unsigned идентификатор_VALUE,int виртуел�
         if(Група_големина==메소드개수||!(메소드목록[Група_големина].конфигурација_Услуга_за_интелигентен_пренос_во_заднина&8)){информатичка_технологија_неважечки=1;return;}
         if(мерка)내보내기("P(");내보내기("m%u(",Група_големина);for(int 순번=0;순번<ставка_COUNT;순번++)내보내기(순번?",x[%d]":"x[%d]",순번);내보내기(мерка?"));":" );");return;
     }
-    if((виртуелен_CALL&&UNICODE_VALUE(сопственик_објект,"java/io/PrintStream")&& (UNICODE_VALUE(Име,"print")||UNICODE_VALUE(Име,"println")))||(!виртуелен_CALL&&UNICODE_VALUE(сопственик_објект,"Македонски/자체/출력"))){
+    if((виртуелен_CALL&&UNICODE_VALUE(сопственик_објект,"java/io/PrintStream")&& (UNICODE_VALUE(Име,"print")||UNICODE_VALUE(Име,"println")))||(!виртуелен_CALL&&UNICODE_VALUE(сопственик_објект,"Македонски/자체/излезен_податок"))){
         if(UNICODE_VALUE(서술값,"(I)V")&&(UNICODE_VALUE(Име,"print")||UNICODE_VALUE(Име,"println")||UNICODE_VALUE(Име,"수쓰기"))){내보내기("jprint(x[0],1,%d);",UNICODE_VALUE(Име,"print")?0:1);return;}
         if(UNICODE_VALUE(서술값,"(Ljava/lang/String;)V")&&(UNICODE_VALUE(Име,"print")||UNICODE_VALUE(Име,"println")||UNICODE_VALUE(Име,"Запиши")||UNICODE_VALUE(Име,"запиши_ред"))){내보내기("jprint(x[0],0,%d);",UNICODE_VALUE(Име,"print")||UNICODE_VALUE(Име,"Запиши")?0:1);return;}
         if(UNICODE_VALUE(서술값,"()V")&&UNICODE_VALUE(Име,"println")){내보내기("jprint((W)\"\",0,1);");return;}
@@ -124,7 +124,7 @@ static void изгради_метод(unsigned LOOKUP_INDEX){
         else if(операција_VALUE==108||операција_VALUE==112)내보내기("q=Q();r=Q();P((unsigned)jdivide((int)r,(int)q,%d));",операција_VALUE==112);
         else if(операција_VALUE==116)내보내기("P(0U-(unsigned)Q());");
         else if(операција_VALUE==122)내보내기("q=Q();r=Q();P((unsigned)((int)r>>((unsigned)q&31)));");
-        else if(операција_VALUE==132){unsigned 순번=бајт_податоци();int 차이=(int8_t)бајт_податоци();if(순번>=Група_големина->지역변수들)информатичка_технологија_неважечки=1;내보내기("v[%u]=(unsigned)v[%u]+%uU;",순번,순번,(unsigned)차이);}
+        else if(операција_VALUE==132){unsigned 순번=бајт_податоци();int разлика=(int8_t)бајт_податоци();if(순번>=Група_големина->지역변수들)информатичка_технологија_неважечки=1;내보내기("v[%u]=(unsigned)v[%u]+%uU;",순번,순번,(unsigned)разлика);}
         else if(операција_VALUE>=145&&операција_VALUE<=147)내보내기("P((unsigned)(%s)Q());",операција_VALUE==145?"signed char":операција_VALUE==146?"unsigned short":"short");
         else if(операција_VALUE>=153&&операција_VALUE<=166){int цел=(int)наредба_позиционирање+(int16_t)절반값();const char*Споредба_VALUE[]={"==","!=","<",">=",">","<="};if(цел<0||цел>=(int)Група_големина->Големина){информатичка_технологија_неважечки=1;break;}if(операција_VALUE<159)내보내기("if((int)Q()%s0)goto L%d;",Споредба_VALUE[операција_VALUE-153],цел);else if(операција_VALUE<165)내보내기("q=Q();r=Q();if((int)r%s(int)q)goto L%d;",Споредба_VALUE[операција_VALUE-159],цел);else 내보내기("q=Q();r=Q();if(r%sq)goto L%d;",операција_VALUE==165?"==":"!=",цел);}
         else if(операција_VALUE==167){int цел=(int)наредба_позиционирање+(int16_t)절반값();if(цел<0||цел>=(int)Група_големина->Големина)информатичка_технологија_неважечки=1;내보내기("goto L%d;",цел);}
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Име){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",внес_поен);
     return информатичка_технологија_неважечки?0:Текст;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

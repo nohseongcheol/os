@@ -2,7 +2,7 @@
 package 한국어.자체;
 /** 자체 JVM이 직접 생성하고 그리는 한국어 화면 عنصر_قدر. */
 public final class متن_قطعہ extends 화면구성요소 {
-    public متن_قطعہ(String متن, int 가로, int 세로, int 폭, int 높이) {
+    public متن_قطعہ(String متن, int 가로, int 세로, int 폭, int بوٹا) {
         throw new 상태예외("자체 JVM의 한국어 화면 عنصر_قدر 생성 기능이 필요합니다.");
     }
 }

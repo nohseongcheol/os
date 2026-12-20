@@ -32,7 +32,7 @@ static intptr_t 리눅스체계호출(korisnik_kadar *Datoteka_stavka) {
     case 113: {                           /* clock_gettime, MONOTONIC only */
         if (Datoteka_stavka->registar_podaci[0] != 1) return -22;
         if (!korisnik_opseg(Datoteka_stavka->registar_podaci[1], 16, 1)) return -14;
-        uint64_t 밀리초 = 보드밀리초(), VALUE[2] = {밀리초 / 1000, (밀리초 % 1000) * 1000000};
+        uint64_t milisekunda = 보드밀리초(), VALUE[2] = {milisekunda / 1000, (milisekunda % 1000) * 1000000};
         memcpy((void *)Datoteka_stavka->registar_podaci[1], VALUE, sizeof(VALUE)); return 0;
     }
     case 172:                             /* getpid */

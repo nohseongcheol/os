@@ -1,0 +1,820 @@
+{
+  "action": {
+    "text": "Radnja",
+    "identifier": "Radnja",
+    "status": "proposal",
+    "source": "GTK 3.24.43 / po/sr@latin.po#Action",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "action",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    ]
+  },
+  "address": {
+    "text": "mrežnaAdresa",
+    "identifier": "mrežnaAdresa",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "address",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "api": {
+    "text": "SistemskeOperacije",
+    "identifier": "SistemskeOperacije",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/system-operations.tsv",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "SystemCalls",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "append": {
+    "text": "dopišiNaIzlaz",
+    "identifier": "dopišiNaIzlaz",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "append",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "arguments": {
+    "text": "argumentiPrograma",
+    "identifier": "argumentiPrograma",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "arguments",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "button": {
+    "text": "taster",
+    "identifier": "taster",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/sr_Latn.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "button",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
+  },
+  "choose": {
+    "text": "Izaberite datoteku",
+    "identifier": "Izaberite_datoteku",
+    "status": "proposal",
+    "source": "GTK 3.24.43 / po/sr@latin.po#Select a File",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "choose",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    ]
+  },
+  "chooser": {
+    "text": "dijalogZaIzborDatoteke",
+    "identifier": "dijalogZaIzborDatoteke",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "chooser",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "class": {
+    "text": "klasaSaGlavnomMetodom",
+    "identifier": "klasaSaGlavnomMetodom",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "className",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "close": {
+    "text": "zatvoriDatoteku",
+    "identifier": "zatvoriDatoteku",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "close",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "command": {
+    "text": "komanda",
+    "identifier": "komanda",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/sr_Latn.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "command",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
+  },
+  "compile": {
+    "text": "prevediIzvorniKod",
+    "identifier": "prevediIzvorniKod",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "compile",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "connect": {
+    "text": "uspostaviVezu",
+    "identifier": "uspostaviVezu",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "connect",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "current": {
+    "text": "tekućiProces",
+    "identifier": "tekućiProces",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "current",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "data": {
+    "text": "podaci",
+    "identifier": "podaci",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/sr_Latn.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "data",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
+  },
+  "datagram": {
+    "text": "priključakZaDatagrame",
+    "identifier": "priključakZaDatagrame",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "datagram",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "directory": {
+    "text": "direktorijumDatoteka",
+    "identifier": "direktorijumDatoteka",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "directory",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "error": {
+    "text": "greška",
+    "identifier": "greška",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/sr_Latn.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "error",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
+  },
+  "event": {
+    "text": "događajSučelja",
+    "identifier": "događajSučelja",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "event",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "exception": {
+    "text": "izuzetak",
+    "identifier": "izuzetak",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/sr_Latn.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "exception",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
+  },
+  "execute": {
+    "text": "izvršiProces",
+    "identifier": "izvršiProces",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "execute",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "file": {
+    "text": "Datoteka",
+    "identifier": "Datoteka",
+    "status": "proposal",
+    "source": "GTK 3.24.43 / po/sr@latin.po#File",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "file",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    ]
+  },
+  "initialize": {
+    "text": "pripremiRadniProstor",
+    "identifier": "pripremiRadniProstor",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "initialize",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "key": {
+    "text": "ključPoruke",
+    "identifier": "ključPoruke",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "key",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "label": {
+    "text": "Natpis",
+    "identifier": "Natpis",
+    "status": "proposal",
+    "source": "GTK 3.24.43 / po-properties/sr@latin.po#Label",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "label",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    ]
+  },
+  "line": {
+    "text": "redIzlaza",
+    "identifier": "redIzlaza",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "line",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "load": {
+    "text": "učitajIzvorniKod",
+    "identifier": "učitajIzvorniKod",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "load",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "messages": {
+    "text": "porukeSučelja",
+    "identifier": "porukeSučelja",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "messages",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "mode": {
+    "text": "režimPristupa",
+    "identifier": "režimPristupa",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "mode",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "name": {
+    "text": "Naziv",
+    "identifier": "Naziv",
+    "status": "proposal",
+    "source": "GTK 3.24.43 / po/sr@latin.po#Name",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "name",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    ]
+  },
+  "open": {
+    "text": "Otvori",
+    "identifier": "Otvori",
+    "status": "proposal",
+    "source": "GTK 3.24.43 / po/sr@latin.po#_Open",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "open",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    ]
+  },
+  "output": {
+    "text": "izlazPrograma",
+    "identifier": "izlazPrograma",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "output",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "panel": {
+    "text": "upravljačkaTabla",
+    "identifier": "upravljačkaTabla",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "panel",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "parser": {
+    "text": "analizator",
+    "identifier": "analizator",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/sr_Latn.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "parser",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
+  },
+  "path": {
+    "text": "putanja",
+    "identifier": "putanja",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/sr_Latn.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "path",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
+  },
+  "port": {
+    "text": "mrežniPort",
+    "identifier": "mrežniPort",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "port",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "position": {
+    "text": "položajUDatoteci",
+    "identifier": "položajUDatoteci",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "position",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "process": {
+    "text": "pokrenutiProces",
+    "identifier": "pokrenutiProces",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "process",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "read": {
+    "text": "pročitajBajtove",
+    "identifier": "pročitajBajtove",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/system-operations.tsv",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "read",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "reader": {
+    "text": "čitačZnakova",
+    "identifier": "čitačZnakova",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "reader",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "remove": {
+    "text": "obrišiDatoteku",
+    "identifier": "obrišiDatoteku",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "remove",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "result": {
+    "text": "izlazniKod",
+    "identifier": "izlazniKod",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "result",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "run": {
+    "text": "pokreniGlavnuKlasu",
+    "identifier": "pokreniGlavnuKlasu",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "run",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "save": {
+    "text": "Sačuvaj",
+    "identifier": "Sačuvaj",
+    "status": "proposal",
+    "source": "GTK 3.24.43 / po/sr@latin.po#_Save",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "save",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    ]
+  },
+  "seek": {
+    "text": "postaviPoložajUDatoteci",
+    "identifier": "postaviPoložajUDatoteci",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/system-operations.tsv",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "seek",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "settings": {
+    "text": "postavkePrograma",
+    "identifier": "postavkePrograma",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "settings",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "size": {
+    "text": "Veličina",
+    "identifier": "Veličina",
+    "status": "proposal",
+    "source": "GTK 3.24.43 / po/sr@latin.po#Size",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "size",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    ]
+  },
+  "source": {
+    "text": "izvorniKod",
+    "identifier": "izvorniKod",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "source",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "split": {
+    "text": "podeljeniPrikaz",
+    "identifier": "podeljeniPrikaz",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "split",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "stop": {
+    "text": "zaustaviProces",
+    "identifier": "zaustaviProces",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "stop",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "sync": {
+    "text": "sinhronizujDatoteku",
+    "identifier": "sinhronizujDatoteku",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/system-operations.tsv",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "sync",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "terminal": {
+    "text": "komandniTerminal",
+    "identifier": "komandniTerminal",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "terminal",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "text": {
+    "text": "Tekst",
+    "identifier": "Tekst",
+    "status": "proposal",
+    "source": "GTK 3.24.43 / po-properties/sr@latin.po#Text",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "text",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    ]
+  },
+  "thread": {
+    "text": "nitIzvršavanja",
+    "identifier": "nitIzvršavanja",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "thread",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "toolbar": {
+    "text": "trakaSaAlatkama",
+    "identifier": "trakaSaAlatkama",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "toolbar",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "window": {
+    "text": "prozor",
+    "identifier": "prozor",
+    "status": "proposal",
+    "source": "native/inputs/localized-roles/sr_Latn.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "window",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://learn.microsoft.com/en-us/globalization/reference/microsoft-terminology"
+    ]
+  },
+  "worker": {
+    "text": "radnaNit",
+    "identifier": "radnaNit",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "worker",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "workspace": {
+    "text": "ProgramerskaRadionica",
+    "identifier": "ProgramerskaRadionica",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/system-operations.tsv",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "Workspace",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "write": {
+    "text": "upišiBajtove",
+    "identifier": "upišiBajtove",
+    "status": "proposal",
+    "source": "WorldOS function proposal 2026-12-01; naming/system-operations.tsv",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "write",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  }
+}

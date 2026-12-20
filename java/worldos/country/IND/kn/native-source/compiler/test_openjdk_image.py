@@ -13,13 +13,13 @@ import java.net.*;
 import java.io.*;
 import javax.swing.*;
 public class 자체빌드시험 {
-    public static void main(String[] 인수) throws Exception {
-        Path 문서 = Files.createTempFile("한글-", ".txt");
-        Files.writeString(문서, "안녕하세요 😀", StandardCharsets.UTF_8);
-        if (!Files.readString(문서).equals("안녕하세요 😀")) throw new AssertionError("file");
-        Files.delete(문서);
-        long 수 = 0x123456789abcdef0L;
-        if (Long.reverseBytes(Long.reverseBytes(수)) != 수 || Math.sqrt(81.0) != 9.0)
+    public static void main(String[] ಆರ್ಗ್ಯುಮೆಂಟುಗಳು) throws Exception {
+        Path ದಸ್ತಾವೇಜು = Files.createTempFile("한글-", ".txt");
+        Files.writeString(ದಸ್ತಾವೇಜು, "안녕하세요 😀", StandardCharsets.UTF_8);
+        if (!Files.readString(ದಸ್ತಾವೇಜು).equals("안녕하세요 😀")) throw new AssertionError("file");
+        Files.delete(ದಸ್ತಾವೇಜು);
+        long ಅಂಕಿ = 0x123456789abcdef0L;
+        if (Long.reverseBytes(Long.reverseBytes(ಅಂಕಿ)) != ಅಂಕಿ || Math.sqrt(81.0) != 9.0)
             throw new AssertionError("numeric");
         try (ServerSocket ಸರ್ವರ್_ಮೌಲ್ಯ = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Throwable[] ದೋಷ = new Throwable[1];
@@ -42,7 +42,7 @@ public class 자체빌드시험 {
             JButton ಬಟನ್ = new JButton("한글 ಬಟನ್");
             ಬಟನ್.addActionListener(e -> 눌림[0] = true); ಬಟನ್.doClick();
             if (!눌림[0] || !SwingUtilities.isEventDispatchThread()) throw new AssertionError("Swing");
-            if (인수.length != 0) {
+            if (ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.length != 0) {
                 JFrame ವಿಂಡೋ = new JFrame("OpenJDK 자체 ಬಿಲ್ಡ್_ಸಿಸ್ಟಂ 시험");
                 ವಿಂಡೋ.add(ಬಟನ್); ವಿಂಡೋ.pack(); ವಿಂಡೋ.setVisible(true); ವಿಂಡೋ.dispose();
             }

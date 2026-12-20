@@ -28,22 +28,22 @@ def 시작():
                     if 경로 not in (경로 / 항목.name).resolve().parents or 항목.issym() or 항목.islnk():
                         raise AssertionError('Unsafe relink archive member: ' + 항목.name)
                 묶음.extractall(str(경로))
-            원문 = 경로 / 'jkoros-native-relink'
-            def 재연결(이름, 인수들):
-                with (출력 / 이름).open('wb') as 기록:
-                    subprocess.run(['python3', 'relink.py'] + 인수들, cwd=str(원문),
+            Buete_koodde = 경로 / 'jkoros-native-relink'
+            def 재연결(suʼma, 인수들):
+                with (출력 / suʼma).open('wb') as 기록:
+                    subprocess.run(['python3', 'relink.py'] + 인수들, cwd=str(Buete_koodde),
                                    stdout=기록, stderr=subprocess.STDOUT, check=True, timeout=180)
             재연결('original.log', ['--verify'])
             보고['checks'].append('Recompiled libassh and reproduced original kernel SHA256 outside source tree')
             # Only the extracted test copy is modified. The actual vendored source stays unchanged.
-            번역기 = 원문 / 'vendor/tinycc/libtcc.c'
+            번역기 = Buete_koodde / 'vendor/tinycc/libtcc.c'
             본문 = 번역기.read_text()
-            위치 = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
-            assert 본문.count(위치) == 1
-            번역기.write_text(본문.replace(위치, 위치 + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
+            Ofolla = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
+            assert 본문.count(Ofolla) == 1
+            번역기.write_text(본문.replace(Ofolla, Ofolla + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
             재연결('modified-tinycc.log', ['--tinycc', '--sdk', str(인수.sdk.resolve()),
                                          '--libassh-archive', 'build/relinked/libassh.a'])
-            영상 = 원문 / 'build/relinked/kernel8.img'
+            영상 = Buete_koodde / 'build/relinked/kernel8.img'
             보고['modified_kernel_sha256'] = hashlib.sha256(영상.read_bytes()).hexdigest()
             assert 보고['modified_kernel_sha256'] != 보고['kernel_sha256']
             보고['checks'].append('Modified TinyCC source rebuilt and replaced embedded cc ELF with updated size table')
@@ -52,19 +52,19 @@ def 시작():
             과정 = subprocess.Popen(인수들 + ['-display', 'none', '-monitor', 'none', '-serial', 'stdio'],
                                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             기록 = bytearray()
-            선택 = selectors.DefaultSelector()
-            선택.register(과정.stdout, selectors.EVENT_READ)
+            Doorsha = selectors.DefaultSelector()
+            Doorsha.register(과정.stdout, selectors.EVENT_READ)
             def 기다림(표시=b'jkoros-native> ', 처음=0):
                 끝 = time.monotonic() + 40
                 while 표시 not in 기록[처음:]:
                     if time.monotonic() > 끝 or 과정.poll() is not None:
                         raise AssertionError('Missing ' + repr(표시) + '\n' + 기록[처음:].decode('utf-8', 'replace'))
-                    for 항목, _ in 선택.select(.1):
+                    for 항목, _ in Doorsha.select(.1):
                         자료 = 항목.fileobj.read(65536)
                         if 자료:
                             기록.extend(자료)
                 return bytes(기록[처음:])
-            def 보내기(말, 표시=b'jkoros-native> '):
+            def Soy(말, 표시=b'jkoros-native> '):
                 처음 = len(기록)
                 과정.stdin.write(말.encode() + b'\n')
                 과정.stdin.flush()
@@ -72,17 +72,17 @@ def 시작():
             try:
                 기다림()
                 시험 = '#include <파일규약.h>\n#if JKOROS_RELINK_TEST != 2026\n#error Modified_TinyCC_required\n#endif\nint main(void){const char s[]="LGPL_RELINKED_TINYCC_2026\\n";return 파일자료쓰기(1,s,sizeof(s)-1)==sizeof(s)-1?0:1;}\n'.encode()
-                보내기('load /relink.c', b'hex> ')
+                Soy('load /relink.c', b'hex> ')
                 for 자리 in range(0, len(시험), 64):
-                    보내기(시험[자리:자리+64].hex(), b'hex> ')
-                assert b'LOADED' in 보내기('.')
-                결과 = 보내기('cc /relink.c -o /relink')
-                assert b'Compiled native ARM64 ELF' in 결과, 결과
-                결과 = 보내기('run /relink')
-                assert b'LGPL_RELINKED_TINYCC_2026' in 결과 and b'exit 0' in 결과, 결과
+                    Soy(시험[자리:자리+64].hex(), b'hex> ')
+                assert b'LOADED' in Soy('.')
+                Guma = Soy('cc /relink.c -o /relink')
+                assert b'Compiled native ARM64 ELF' in Guma, Guma
+                Guma = Soy('run /relink')
+                assert b'LGPL_RELINKED_TINYCC_2026' in Guma and b'exit 0' in Guma, Guma
                 보고['checks'].append('Booted modified kernel; guest cc compiled source requiring new macro; resulting ELF executed')
             finally:
-                선택.close()
+                Doorsha.close()
                 if 과정.poll() is None:
                     과정.terminate()
                     try:

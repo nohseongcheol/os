@@ -23,13 +23,13 @@ def 묶기():
         if len(data) > 2 * 1024 * 1024:
             changanua_thamani.error('tekeleza_amri 파일이 너무 큼')
         항목들.append((Jina.encode(), data))
-    결과 = bytearray(8 + 24 * len(항목들))
-    struct.pack_into('<II', 결과, 0, 0x50414b4a, len(항목들))
+    tokeo = bytearray(8 + 24 * len(항목들))
+    struct.pack_into('<II', tokeo, 0, 0x50414b4a, len(항목들))
     for kielezo, (Jina, data) in enumerate(항목들):
-        결과.extend(bytes((-len(결과)) % 16))
-        struct.pack_into('<16sII', 결과, 8 + kielezo * 24, Jina, len(결과), len(data))
-        결과.extend(data)
-    Path(parameta_hoja.o).write_bytes(결과)
+        tokeo.extend(bytes((-len(tokeo)) % 16))
+        struct.pack_into('<16sII', tokeo, 8 + kielezo * 24, Jina, len(tokeo), len(data))
+        tokeo.extend(data)
+    Path(parameta_hoja.o).write_bytes(tokeo)
 
 if __name__ == '__main__':
     묶기()

@@ -16,9 +16,9 @@ Linux 없이 부팅하는 자체 AArch64 커널이다. Java AOT ýadro_baha 위�
 
 ELF는 확장자가 아닌 hakyky_maglumat ýerine_ýetir_buýruk 형식으로 검사한다. `./인사`처럼 확장자 없이 실행하며, 제한된 Linux ARM64 statiki_baha ELF는 `run --linux faýl_at_SMS`으로 실행한다. [ELF·Linux ABI Goldaw_baha 범위와 동일 바이너리 시험](실행파일규약.md).
 
-GUI와 네트워크는 `python3 Gurallar/ýerine_ýetir_buýruk.py --desktop --network`로 함께 사용한다. Java·C·Python의 한국어 예제 13개는 [jkoros/example](../../example/README.md)에 있으며, **게스트 부팅 시 `/example/java`, `/example/c`, `/example/python`에 자동으로 준비된다.** `example java|c|python`으로 지운 예제를 복원할 수 있다. Remmina에서 **F9/Shift+Space/한·영 açar_baha**로 `[EN]`↔`[KO]` 두벌식을 전환한다(`help ko`). `make test-examples`는 같은 GUI VM에서 FTP·hakyky_maglumat TCP/UDP·Faýl baýt_baha·그래픽 픽셀을 검증한다.
+GUI와 네트워크는 `python3 Gurallar/ýerine_ýetir_buýruk.py --desktop --network`로 함께 사용한다. Java·C·Python의 한국어 mysal 13개는 [jkoros/example](../../example/README.md)에 있으며, **게스트 부팅 시 `/example/java`, `/example/c`, `/example/python`에 자동으로 준비된다.** `example java|c|python`으로 지운 예제를 복원할 수 있다. Remmina에서 **F9/Shift+Space/한·영 açar_baha**로 `[EN]`↔`[KO]` 두벌식을 전환한다(`help ko`). `make test-examples`는 같은 GUI VM에서 FTP·hakyky_maglumat TCP/UDP·Faýl baýt_baha·그래픽 픽셀을 검증한다.
 
-게스트에서 `cd /example/java` 후 `java 창예제`로 한국어 Swing 예제를 실행한다. 터미널 모서리에 마우스를 대고 **왼쪽 버튼으로 끌면 크기가 바뀐다**. `terminal size`는 현재 sütün_baha·setir_baha 수를 보여 준다.
+게스트에서 `cd /example/java` 후 `java 창예제`로 한국어 Swing 예제를 실행한다. 터미널 모서리에 마우스를 대고 **çep 버튼으로 끌면 크기가 바뀐다**. `terminal size`는 현재 sütün_baha·setir_baha 수를 보여 준다.
 
 ## 현재 Goldaw_baha klip
 
@@ -41,7 +41,7 @@ GUI와 네트워크는 `python3 Gurallar/ýerine_ýetir_buýruk.py --desktop --n
 
 ýerine_ýetir_buýruk 버튼 화면은 5×7 영문 글꼴을 쓰며, 터미널 창은 Noto CJK/DejaVu에서 생성한 한글·Unicode 비트맵 글꼴을 쓴다. UART와 hakyky_maglumat 프레임버퍼의 한글 표시를 시험한다. 루프백은 동일 ýadro_baha 내부의 전문 전달이며 IP 패킷을 Ethernet으로 내보내는 드라이버가 아니다. 바깥 IPv4는 lwIP TCP/UDP 스택으로 보조 UART SLIP 경로를 사용한다. `python3 Gurallar/ýerine_ýetir_buýruk.py --network`로 QEMU NAT를 연결하고 `ftpd start`로 서비스를 시작한다.
 
-Java의 정확한 API·문법·ýerine_ýetir_buýruk 제한과 한국어 사용법은 [자체 JVM과 한국어 Kitaphana](자바실행환경.md)에 정리했다. klas_baha Faýl/JAR 배포는 [한국어자바](한국어자바) 소스에서 재현한다. 기존 Linux판 `한국어.자바`와 별도인 `한국어.자체` 패키지다.
+Java의 정확한 API·문법·ýerine_ýetir_buýruk 제한과 한국어 사용법은 [자체 JVM과 한국어 Kitaphana](자바실행환경.md)에 정리했다. klas_baha Faýl/JAR 배포는 [한국어자바](한국어자바) 소스에서 재현한다. 기존 Linux판 `한국어.Java`와 별도인 `한국어.자체` 패키지다.
 
 **vi·여러 penjire·Swing·한글 Java/Python/C/C++·posix-kor 예제는 [한글 개발 매뉴얼](개발안내.md)에 정리했다.**
 
@@ -55,7 +55,7 @@ make test
 make run
 ```
 
-çyk_programma: **Ctrl+A 다음 X**. 게스트 C/AOT Gurallar 빌드에는 `make rpi-prepare`로 준비한 ARM64 SDK 헤더와 libgcc 산술 보조 함수도 필요하다. libc나 Linux 커널을 게스트에 넣는 것은 아니다. esasy 도구는 JDK 11 이상, Python 3.6 이상, Clang/Clang++, AArch64 GNU binutils, Make, `libnewlib-dev` 헤더다. MicroPython은 `/usr/include/newlib` 헤더를 사용하며 다른 위치는 `NEWLIB_INCLUDE`로 지정한다. newlib 런타임을 이식·링크한 것은 아니다. 컴파일러 의미 비교에는 GCC/UBSan도 사용한다. 기존 `../rpi4/build/host`의 QEMU 11.0.3이 있으면 이용하며, 그렇지 않으면 PATH의 QEMU를 사용한다. `QEMU_AARCH64=/절대/Ýol/qemu-system-aarch64`로 지정할 수도 있다. `raspi4b` Goldaw_baha 여부를 확인한 후 실행한다.
+çyk_programma: **Ctrl+A Indiki X**. 게스트 C/AOT Gurallar 빌드에는 `make rpi-prepare`로 준비한 ARM64 SDK 헤더와 libgcc 산술 보조 함수도 필요하다. libc나 Linux 커널을 게스트에 넣는 것은 아니다. esasy 도구는 JDK 11 이상, Python 3.6 이상, Clang/Clang++, AArch64 GNU binutils, Make, `libnewlib-dev` 헤더다. MicroPython은 `/usr/include/newlib` 헤더를 사용하며 다른 위치는 `NEWLIB_INCLUDE`로 지정한다. newlib 런타임을 이식·링크한 것은 아니다. 컴파일러 의미 비교에는 GCC/UBSan도 사용한다. 기존 `../rpi4/build/host`의 QEMU 11.0.3이 있으면 이용하며, 그렇지 않으면 PATH의 QEMU를 사용한다. `QEMU_AARCH64=/절대/Ýol/qemu-system-aarch64`로 지정할 수도 있다. `raspi4b` Goldaw_baha 여부를 확인한 후 실행한다.
 
 명령은 **Enter를 눌러 ýerine_ýetir_buýruk**한다. 기존 한 nyşan_baha_068c2631 명령도 Enter가 필요하다.
 
@@ -80,18 +80,18 @@ gui
 | `javac FILE.java` / `java CLASS [ARGS]` | 자체 제한형 Java düz_gor·ýerine_ýetir_buýruk |
 | `python FILE.py [ARGS]` / `python -c 'CODE'` | MicroPython düz_gor·ýerine_ýetir_buýruk |
 | `load FILE` / `hex FILE` | 16진수 바이너리 입력/출력; 입력은 단독 `.` 줄로 Store_baha |
-| `run FILE.elf [ARGS]` / `run cpp` | 업로드한 자체 ABI ELF / 내장 C++ 예제 |
+| `run FILE.elf [ARGS]` / `run cpp` | 업로드한 자체 ABI ELF / 내장 C++ mysal |
 | `net test` / `tasks` / `selftest` | UDP 루프백 / 협력식 작업 / EL0 gora_baha 시험 |
 | `gui` / `terminal` | ýerine_ýetir_buýruk 화면 / 한글 GUI 터미널; F12로 터미널 Aç·Ýap |
-| `samples` | 삭제한 öňünden_kabul_edilen_baha 예제 dikelt_ýagdaý; 기존 파일은 보존 |
+| `samples` | 삭제한 öňünden_kabul_edilen_baha mysal dikelt_ýagdaý; 기존 파일은 보존 |
 
-예를 들어 `edit 인사.java`를 입력한 다음 아래 소스를 입력한다.
+예를 들어 `edit 인사.java`를 입력한 Indiki 아래 소스를 입력한다.
 
 ```java
 public class 인사 { public static void main(String[] args) { int baha = 7; System.out.println("한글=" + baha); } }
 ```
 
-그다음 단독 `.` 줄로 저장하고 `javac 인사.java`, `java 인사`를 실행한다. 편집기는 기존 파일에 커서를 이동하는 방식이 아니라 전체 교체 방식이다. bes_et_amal·잘못된 16진수·용량 초과는 원본을 보존한다. 줄은 4096바이트, 파일은 16384바이트, ýerine_ýetir_buýruk 인수는 최대 8개·각각 UTF-8 255바이트다. 일반 buýruk 인수는 최대 32개다. 따옴표·백슬래시·gabyjak 변수·파이프·리다이렉션 범위는 [gabyjak 설명](셸과터미널.md)을 참고한다.
+그다음 단독 `.` 줄로 저장하고 `javac 인사.java`, `java 인사`를 실행한다. 편집기는 기존 파일에 커서를 이동하는 방식이 아니라 전체 교체 방식이다. bes_et_amal·잘못된 16진수·용량 초과는 원본을 보존한다. 줄은 4096바이트, 파일은 16384바이트, ýerine_ýetir_buýruk 인수는 최대 8개·각각 UTF-8 255바이트다. 일반 buýruk 인수는 최대 32개다. 따옴표·백슬래시·gabyjak 변수·파이프·리다이렉션 범위는 [gabyjak Düşündiriş](셸과터미널.md)을 참고한다.
 
 GUI 터미널은 다음과 같이 실행하고 Remmina에서 **VNC**, salgy **127.0.0.1:5902**로 연결한다. 키보드·한글 Unicode 입력·명시적 ýelme_baha·ýerine_ýetir_buýruk 버튼의 마우스 클릭을 QEMU 도구가 UART에 전달한다.
 
@@ -116,8 +116,8 @@ make sdk     # SDK만 다시 생성
 |---|---|
 | `build/kernel8.img` | 자체 ýadro_baha 기계어, 적재 salgy 0x80000 |
 | `build/kernel.elf`, `kernel.map` | ýadro_baha nyşan_baha·Bag_Ýerleşiş |
-| `build/user/demo.elf` | ulanyjy reje_baha C++ Faýl/힙/실수/그래픽 예제 |
-| `build/user/network.elf` | ulanyjy reje_baha C++ UDP 루프백 예제 |
+| `build/user/demo.elf` | ulanyjy reje_baha C++ Faýl/힙/실수/그래픽 mysal |
+| `build/user/network.elf` | ulanyjy reje_baha C++ UDP 루프백 mysal |
 | `build/user/java-tools.elf` | 자체 Java 부분집합 컴파일러/JVM, 전체 JDK/JRE 아님 |
 | `dist/jkoros-native-korean.jar` | esasy javac용 한국어 API klas_baha; 같은 클래스가 자체 JVM에도 내장됨 |
 | `dist/jkoros-native-korean-sources.zip` | 한국어 API Java Çeşme |
@@ -128,7 +128,7 @@ make sdk     # SDK만 다시 생성
 | `build/libposix-kor-user.a` | **EL0 ulanyjy programma_f5044b9b**에서 SVC로 Faýl/루프백을 호출하는 새 Birikme |
 | `dist/jkoros-native-rpi4.img` | 128 MiB MBR/FAT32 SD düz_surat |
 | `dist/jkoros-native-rpi4-boot.zip` | FAT32 부팅 파티션에 복사할 Faýl topar_baha |
-| `dist/jkoros-native-aarch64-sdk.tar.gz` | 사용자용 헤더·Bitir 코드·Kitaphana·링커 skript_baha·예제 |
+| `dist/jkoros-native-aarch64-sdk.tar.gz` | 사용자용 헤더·Bitir 코드·Kitaphana·링커 skript_baha·mysal |
 | `dist/manifest.json`, `build/build.json` | SHA256과 hakyky_maglumat Goldaw_baha ýagdaý_baha |
 
 이미지는 확인된 공식 Pi 부팅 묶음에서 `start4.elf`, `fixup4.dat`, Pi4 DTB와 disable-bt overlay를 가져온다. Linux kernel/initramfs/rootfs는 넣지 않는다. 펌웨어·MicroPython·터미널 şrift_baha 라이선스와 şrift_baha 출처 해시도 동봉한다. Faýl 생성 스크립트는 물리 디스크에 기록하지 않는다.
@@ -156,34 +156,34 @@ extern "C" int başlat_ulanyjy_programma(int) {
     int Faýl = aç_faýl("인사.txt", okalýan_ýazylýan | 없으면만들기 | 내용비우기, 0600);
     if (Faýl < 0) return 1;
     const char Mazmun_baha[] = "안녕하세요";
-    int 결과 = ýaz_faýl_maglumat(Faýl, Mazmun_baha, sizeof(Mazmun_baha) - 1);
+    int netije = ýaz_faýl_maglumat(Faýl, Mazmun_baha, sizeof(Mazmun_baha) - 1);
     ýap_faýl(Faýl);
-    return 결과 == sizeof(Mazmun_baha) - 1 ? 0 : 2;
+    return netije == sizeof(Mazmun_baha) - 1 ? 0 : 2;
 }
 ```
 
-[Faýl 예제](ulanyjy/파일예제.cpp)와 [통신 예제](ulanyjy/통신예제.cpp)가 hakyky_maglumat 부팅 시험 대상이다. `파일규약.h`의 이름은 커널용/사용자용 모두 같지만 **링크하는 라이브러리가 다르다**. 사용자용은 `svc #0`으로 호출하고 Faýl Proses_baha_girizmeklik 및 루프백 전달은 Java 커널에서 실행한다. `통신규약.h`의 소켓 함수는 현재 사용자용 라이브러리에 구현돼 있다.
+[Faýl mysal](ulanyjy/파일예제.cpp)와 [통신 mysal](ulanyjy/통신예제.cpp)가 hakyky_maglumat 부팅 시험 대상이다. `파일규약.h`의 이름은 커널용/사용자용 모두 같지만 **링크하는 라이브러리가 다르다**. 사용자용은 `svc #0`으로 호출하고 Faýl Proses_baha_girizmeklik 및 루프백 전달은 Java 커널에서 실행한다. `통신규약.h`의 소켓 함수는 현재 사용자용 라이브러리에 구현돼 있다.
 
-새 프로그램은 ýadro_baha 재빌드 없이 `load FILE.elf`와 `run FILE.elf`로 실행한다. 호스트에서 다음 도구를 사용하면 **새 QEMU를 부팅해 업로드한 hakyky_maglumat 바이트를 재확인한 Yza_baha 게스트에서 ýerine_ýetir_buýruk**하고 종료한다. 이 도구의 새 VM에서 만든 RAM 자료는 종료할 때 사라진다.
+새 프로그램은 ýadro_baha 재빌드 없이 `load FILE.elf`와 `run FILE.elf`로 실행한다. 호스트에서 Indiki 도구를 사용하면 **새 QEMU를 부팅해 업로드한 hakyky_maglumat 바이트를 재확인한 Yza_baha 게스트에서 ýerine_ýetir_buýruk**하고 종료한다. 이 도구의 새 VM에서 만든 RAM 자료는 종료할 때 사라진다.
 
 ```sh
 cd /home/user/jkoros/platforms/rpi4-native
 python3 Gurallar/ýerine_ýetir_faýl.py build/jkoros-native-sdk/demo.elf
-python3 Gurallar/ýerine_ýetir_faýl.py 예제/Hello.java "한글 인수"
-python3 Gurallar/ýerine_ýetir_faýl.py 예제/hello.py
+python3 Gurallar/ýerine_ýetir_faýl.py mysal/Hello.java "한글 인수"
+python3 Gurallar/ýerine_ýetir_faýl.py mysal/hello.py
 ```
 
 이 경로는 16KiB 이하의 `.elf`, `.java`, `.class`, `.py`를 지원한다. 큰 내장 Java/MicroPython ELF 자체는 ýadro_baha 묶음에 포함되어 이 Faýl 한도를 적용받지 않는다. **C++ 컴파일러는 esasy SDK의 Clang++**이며 게스트 내부 GCC/Clang 컴파일러는 아직 없다. SDK만으로 일반 Linux 프로그램을 실행할 수는 없다. Linux ELF, 동적 Kitaphana, PT_TLS, PT_INTERP, PT_DYNAMIC, ýerine_ýetir_buýruk·Ýaz 겸용 세그먼트는 로더가 거부한다. 구체적인 호출 indeks·salgy klip·오류는 [ulanyjy ABI](사용자호출규약.md)를 참고한다.
 
 RAM 파일은 재부팅 시 사라진다. `파일저장확정`은 -1과 ENOSYS를 반환한다. 파일의 mode 인수를 저장하지 않으며 rugsat_baha·dup/fcntl은 없다. 디렉터리와 deň_derejeli_düwün_baha/절대 경로는 같은 RAM 저장소에서 처리한다. UDP 전문은 최대 512바이트, 소켓은 8개, 수신 큐는 소켓당 4개다. 수신할 자료가 없거나 큐가 가득 차면 EAGAIN을 반환한다. ulanyjy çyk_programma 시 열린 Faýl 서술자와 소켓을 회수한다.
 
-## tassykla 결과
+## tassykla netije
 
-`make test-jvm`은 9개 프로그램을 OpenJDK와 hakyky_maglumat 자체 커널에서 실행해 결과를 비교한다. `make test`에도 포함된다. 별도 `Gurallar/부팅시험.py`는 Java 사각형 API의 hakyky_maglumat 화면 픽셀까지 검사한다. `make test-shell`, `make test-desktop`은 새 셸과 hakyky_maglumat VNC 입력·한글 터미널 화면을 검사하며 `make test`에도 포함된다.
+`make test-jvm`은 9개 프로그램을 OpenJDK와 hakyky_maglumat 자체 커널에서 실행해 결과를 비교한다. `make test`에도 포함된다. 별도 `Gurallar/부팅시험.py`는 Java gönüburçluk API의 hakyky_maglumat 화면 픽셀까지 검사한다. `make test-shell`, `make test-desktop`은 새 셸과 hakyky_maglumat VNC 입력·한글 터미널 화면을 검사하며 `make test`에도 포함된다.
 
 `make test-windows`, `make test-swing`, `make test-stream`, `make test-coding`도 제공하며 `make test`에 포함된다.
 
-`make test`는 OpenJDK와 AOT amal_baha 결과 비교, 런타임 Hata 중단, 미지원 Java 거부와 함께 별도 QEMU VM에서 다음을 검사한다.
+`make test`는 OpenJDK와 AOT amal_baha netije 비교, 런타임 Hata 중단, 미지원 Java 거부와 함께 별도 QEMU VM에서 다음을 검사한다.
 
 - 기존 Java ýadro_baha 계산·UTF-8·C++ 직접 호출·협력식 작업 및 프레임버퍼.
 - 손상/잘못된 ABI/salgy 초과/겹친 페이지/W+X 등 ELF 거부 사례 22개.
@@ -193,21 +193,21 @@ RAM 파일은 재부팅 시 사라진다. `파일저장확정`은 -1과 ENOSYS�
 - iterasiýa_baha ýerine_ýetir_buýruk 시 Faýl/소켓 누수 방지, UDP 왕복·보낸 salgy·잘린 수신·큐 포화·빈 전문·미지원 통신 Hata.
 - gabyjak redaktirle_baha·bes_et_amal·16진수 업로드/다운로드·ulanyjy ELF 실행과 잘못된 ELF 거부.
 - 게스트 Java → OpenJDK `-Xverify:all`, OpenJDK → 게스트 JVM 교차 ýerine_ýetir_buýruk, 한글 klas_baha·변수·faýl_at_SMS.
-- 여러 penjire·vi Store_baha·redaktirle_baha·되돌림·ulanyjy ýagdaý_baha 중단/재개, Swing 한글 입력·이벤트·X Ýap, 연결형 루프백, C/C++ 한글 SDK 예제.
+- 여러 penjire·vi Store_baha·redaktirle_baha·되돌림·ulanyjy ýagdaý_baha 중단/재개, Swing 한글 입력·이벤트·X Ýap, 연결형 루프백, C/C++ 한글 SDK mysal.
 - MicroPython Unicode·큰 bitin·klas_baha·GC iterasiýa_baha·Faýl import·예외·Faýl·UDP 왕복·시간 초과 후 복귀.
 - GUI saýlama_baha ýerini_üýtget_baha, C++/UDP/Java/MicroPython 버튼 ýerine_ýetir_buýruk, 콘솔 복귀 및 hakyky_maglumat 프레임버퍼 픽셀/şrift_baha.
 - 디렉터리·변수·şert·Faýl buýruk·skript_baha·순차 파이프·리다이렉션·용량 초과 dikelt_ýagdaý, Python stdin/EOF와 Java/Python stdout.
 - buýruk hasaba_alyş_setir·긴 한글 입력 redaktirle_baha·완성·터미널 스크롤, 그래픽 programma_f5044b9b çyk_programma 후 penjire 복원, hakyky_maglumat VNC Unicode açar_baha·ýelme_baha·마우스.
 
-[ýadro_baha 시험 hasaba_alyş_setir](build/verification/implementation-test.log), [gabyjak 시험](build/verification/shell/report.json), [VNC 시험](build/verification/desktop/report.json), [kompýuter 판독 결과](build/verification/report.json), [직렬 hasaba_alyş_baha](build/verification/serial.log), [GUI 화면](build/verification/gui-python.png)을 확인할 수 있다. VNC RFB 3.8 Birikme 및 640×480 화면 정보도 검사한다. [SDK 재컴파일 결과](build/verification/sdk.json)는 두 예제의 girizmeklik_utuk·적재 세그먼트·ABI note가 부팅 시험한 ELF와 일치함을 확인한다. nyşan_baha 등 비적재 메타데이터를 포함한 Faýl 전체의 SHA256까지 같다고 의미하지는 않는다.
+[ýadro_baha 시험 hasaba_alyş_setir](build/verification/implementation-test.log), [gabyjak 시험](build/verification/shell/report.json), [VNC 시험](build/verification/desktop/report.json), [kompýuter 판독 netije](build/verification/report.json), [직렬 hasaba_alyş_baha](build/verification/serial.log), [GUI 화면](build/verification/gui-python.png)을 확인할 수 있다. VNC RFB 3.8 Birikme 및 640×480 화면 정보도 검사한다. [SDK 재컴파일 netije](build/verification/sdk.json)는 두 예제의 girizmeklik_utuk·적재 세그먼트·ABI note가 부팅 시험한 ELF와 일치함을 확인한다. nyşan_baha 등 비적재 메타데이터를 포함한 Faýl 전체의 SHA256까지 같다고 의미하지는 않는다.
 
 ## Java와 Python의 정확한 klip
 
-자체 `javac`는 버전 49 `.class`를 생성하며 JVM은 Goldaw_baha 명령으로 구성된 버전 45–52 클래스를 실행한다. statiki_baha FUNCTION_baha·재귀·int/boolean/char/String·şert/iterasiýa_baha·setir_baha_6ca8363c 결합과 일부 Faýl 스트림을 지원한다. UTF-8 문자열과 문자 리터럴, ASCII 및 현대 한글 음절/조합 자모 식별자를 처리한다. Unicode tanaýjy_baha 전체 표·Unicode gor_agaç 이스케이프는 구현하지 않았다. 게스트 gor_agaç 컴파일러는 일반 obýekt_baha·예외·Thread 구문을 아직 컴파일하지 못한다. esasy `javac --release 8`로 만든 Goldaw_baha 부분집합 클래스는 자체 JVM 0.4의 obýekt_baha·예외·Thread·UDP와 한국어 API를 사용할 수 있다. Swing은 문서화한 자체 API 부분집합을 제공하며 JAR 로더는 제공하지만 전체 AWT/Swing·JDK 표준 라이브러리는 없다. 정확한 범위는 [자체 JVM 설명](자바실행환경.md)이 기준이다. 상세 Dil 범위는 [공유 Java Gurallar 설명](../../문서/자바개발환경.md)을 참고하되, 그 문서의 x86 gabyjak/Store_baha/실행시간과 이 ARM64 판의 차이에 유의한다.
+자체 `javac`는 버전 49 `.class`를 생성하며 JVM은 Goldaw_baha 명령으로 구성된 버전 45–52 클래스를 실행한다. statiki_baha FUNCTION_baha·재귀·int/boolean/char/String·şert/iterasiýa_baha·setir_baha_6ca8363c 결합과 일부 Faýl 스트림을 지원한다. UTF-8 문자열과 문자 리터럴, ASCII 및 현대 한글 음절/조합 자모 식별자를 처리한다. Unicode tanaýjy_baha 전체 표·Unicode gor_agaç 이스케이프는 구현하지 않았다. 게스트 gor_agaç 컴파일러는 일반 obýekt_baha·예외·Thread 구문을 아직 컴파일하지 못한다. esasy `javac --release 8`로 만든 Goldaw_baha 부분집합 클래스는 자체 JVM 0.4의 obýekt_baha·예외·Thread·UDP와 한국어 API를 사용할 수 있다. Swing은 문서화한 자체 API 부분집합을 제공하며 JAR 로더는 제공하지만 전체 AWT/Swing·JDK 표준 라이브러리는 없다. 정확한 범위는 [자체 JVM Düşündiriş](자바실행환경.md)이 기준이다. 상세 Dil 범위는 [공유 Java Gurallar Düşündiriş](../../문서/자바개발환경.md)을 참고하되, 그 문서의 x86 gabyjak/Store_baha/실행시간과 이 ARM64 판의 차이에 유의한다.
 
-MicroPython은 공식 **1.24.1 gor_agaç**를 자체 AArch64 EL0/SVC 대상으로 빌드했다. Python 문법의 FUNCTION_baha·klas_baha·예외·리스트/sözlük·Unicode·GC·가변 정밀도 정수를 제공한다. 현재 구성은 bitin 빌드로 `float`, `complex`, `math`가 없으며 CPython 전체 표준 Kitaphana, pip, subprocess, threading, 일반 socket과 öňünden_kabul_edilen_baha `open()` Faýl 객체는 제공하지 않는다. `python FILE.py` 및 `-c` 실행만 제공하며 REPL은 아직 없다. 각 실행의 obýekt_baha·모듈은 çyk_programma 시 회수되고 RAM 파일만 다음 실행에 남는다.
+MicroPython은 공식 **1.24.1 gor_agaç**를 자체 AArch64 EL0/SVC 대상으로 빌드했다. Python 문법의 FUNCTION_baha·klas_baha·예외·리스트/sözlük·Unicode·GC·가변 정밀도 정수를 제공한다. 현재 구성은 bitin 빌드로 `float`, `complex`, `math`가 없으며 CPython 전체 표준 Kitaphana, pip, subprocess, threading, 일반 socket과 öňünden_kabul_edilen_baha `open()` Faýl 객체는 제공하지 않는다. `python FILE.py` 및 `-c` 실행만 제공하며 REPL은 아직 없다. 각 실행의 obýekt_baha·모듈은 çyk_programma 시 회수되고 RAM 파일만 Indiki 실행에 남는다.
 
-`import jkoros`로 다음 시스템 연결을 쓴다. 모두 SVC를 통해 자체 Java 커널에 접근한다.
+`import jkoros`로 Indiki 시스템 연결을 쓴다. 모두 SVC를 통해 자체 Java 커널에 접근한다.
 
 | FUNCTION_baha | iş |
 |---|---|
@@ -215,8 +215,8 @@ MicroPython은 공식 **1.24.1 gor_agaç**를 자체 AArch64 EL0/SVC 대상으�
 | `read(name)` | deň_derejeli_düwün_baha/절대 RAM 경로의 Faýl 전체를 bytes로 읽음 |
 | `write(name, data)` | str/bytes 버퍼를 RAM 파일에 새로 Store_baha, 쓴 baýt_baha 수 반환 |
 | `remove(name)` | RAM Faýl 삭제 |
-| `rect(x, y, w, h, color)` | 선택한 hakyky_maglumat 화면 Ululyk 안의 사각형 çyzgy_baha; 기존 보드의 RGB32 baha |
-| `ticks_ms()` | 부팅 후 밀리초, 32비트 Gaýtalanyş_baha |
+| `rect(x, y, w, h, color)` | 선택한 hakyky_maglumat 화면 Ululyk 안의 gönüburçluk çyzgy_baha; 기존 보드의 RGB32 baha |
+| `ticks_ms()` | 부팅 후 millisekunt, 32비트 Gaýtalanyş_baha |
 | `udp_open(port)` | 127.0.0.1의 UDP 소켓 Aç/묶기; 0은 자동 포트 |
 | `udp_send(fd, port, data)` | 루프백 barylmaly_ýer_baha 포트에 str/bytes 버퍼 geçir_baha |
 | `udp_recv(fd)` | `(bytes, 보낸포트)` 반환; 비어 있으면 `OSError(11)` |
@@ -236,7 +236,7 @@ jkoros.udp_close(second)
 
 ## 남은 작업
 
-| 다음 tapgyr_baha | 완료 기준 |
+| Indiki tapgyr_baha | 완료 기준 |
 |---|---|
 | 영속 Store_baha·ýerine_ýetir_buýruk Faýl 입력 | SD/MMC 및 디스크 Faýl 시스템, 시스템/ulanyjy 볼륨; 현재 ELF Faýl 실행은 RAM에 한정 |
 | 일반 프로세스·스레드 | 프로세스별 salgy 공간, 선점 스케줄러, TLS, sinhronlaşdyr/대기, 신호, mmap/mprotect |
@@ -248,14 +248,14 @@ jkoros.udp_close(second)
 
 이 표는 남은 작업이며 구현 완료 목록이 아니다. QEMU Pi4 모델에는 GENET Ethernet과 PCIe root port가 없어 외부 네트워크 드라이버는 실물 검증도 필요하다. [QEMU enjam_baha 지원표](https://www.qemu.org/docs/master/system/arm/raspi.html)
 
-하드웨어 및 ABI 참고: [BCM2711 kömekçi_enjam](https://datasheets.raspberrypi.com/bcm2711/bcm2711-peripherals.pdf), [Pi4 GIC salgy](https://github.com/raspberrypi/linux/blob/rpi-6.12.y/arch/arm/boot/dts/broadcom/bcm2711.dtsi), [mailbox ýumuş_baha_102996da](https://github.com/raspberrypi/firmware/wiki/Mailbox-property-interface), [Arm ELF64](https://github.com/ARM-software/abi-aa/blob/main/aaelf64/aaelf64.rst), [Arm FP dolandyryş_baha 레지스터 Kesgitleme_baha](https://github.com/ARM-software/arm-trusted-firmware/blob/master/include/arch/aarch64/arch.h).
+apparat_üpjünçiligi 및 ABI 참고: [BCM2711 kömekçi_enjam](https://datasheets.raspberrypi.com/bcm2711/bcm2711-peripherals.pdf), [Pi4 GIC salgy](https://github.com/raspberrypi/linux/blob/rpi-6.12.y/arch/arm/boot/dts/broadcom/bcm2711.dtsi), [mailbox ýumuş_baha_102996da](https://github.com/raspberrypi/firmware/wiki/Mailbox-property-interface), [Arm ELF64](https://github.com/ARM-software/abi-aa/blob/main/aaelf64/aaelf64.rst), [Arm FP dolandyryş_baha 레지스터 Kesgitleme_baha](https://github.com/ARM-software/arm-trusted-firmware/blob/master/include/arch/aarch64/arch.h).
 
 
 ## 한국어 C maglumatlaryň_görnüşi·Python Hata·toplum gurna_baha
 
 C 네트워크 API는 `struct 인터넷통신주소`, enum 상수와 hakyky_maglumat 한국어 함수로
 구현한다. makros_baha 별칭을 사용하지 않으며 이전 pk_* ABI도 유지한다.
-Python 예제는 `ulgam_säwlik`, `Hata.indeks`, `Hata.설명`을 사용한다.
+Python 예제는 `ulgam_säwlik`, `Hata.indeks`, `Hata.Düşündiriş`을 사용한다.
 
 `python3 Gurallar/ýerine_ýetir_buýruk.py --desktop --network --pip`로 시작하면 게스트에서
 `pip install micropython-bisect==3.3.3`을 사용할 수 있다. 현재는 esasy 중계를
@@ -264,7 +264,7 @@ Python 예제는 `ulgam_säwlik`, `Hata.indeks`, `Hata.설명`을 사용한다.
 
 ## 화면 Ululyk saýlama_baha
 
-`python3 Gurallar/ýerine_ýetir_buýruk.py --desktop --network --resolution 1920x1080`으로 Full HD 화면을 사용한다. 기본값은 640×480이며 1280×720도 가능하다. 터미널 ýerini_üýtget_baha, Swing 가운데 Bag_Ýerleşiş, Java·C·Python 그리기도 hakyky_maglumat 크기를 따른다. SD 영상은 `make image RESOLUTION=1920x1080`으로 만든다. [Düzümler·한국어 API·tassykla README_eb81d7d9](화면해상도.md).
+`python3 Gurallar/ýerine_ýetir_buýruk.py --desktop --network --resolution 1920x1080`으로 Full HD 화면을 사용한다. 기본값은 640×480이며 1280×720도 가능하다. 터미널 ýerini_üýtget_baha, Swing orta Bag_Ýerleşiş, Java·C·Python 그리기도 hakyky_maglumat 크기를 따른다. SD 영상은 `make image RESOLUTION=1920x1080`으로 만든다. [Düzümler·한국어 API·tassykla README_eb81d7d9](화면해상도.md).
 
 ## 한국어 직접 API와 화면 täzelendir
 
@@ -275,5 +275,5 @@ Python 예제는 `ulgam_säwlik`, `Hata.indeks`, `Hata.설명`을 사용한다.
 [한국어 Java API](한국어자바/README_eb81d7d9.md)를 본다.
 
 터미널 ýerini_üýtget_baha·Ululyk 변경은 바뀐 영역만 합성하고 달라진 화소만 표시한다.
-[화면 täzelendir 설명](자바실행환경.md#터미널-부분-täzelendir),
+[화면 täzelendir Düşündiriş](자바실행환경.md#터미널-부분-täzelendir),
 [부분 täzelendir 검사](build/verification/redraw/report.json)를 참고한다.

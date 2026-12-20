@@ -63,11 +63,11 @@ class 가상기계:
     def بولۍ(self, مزى_ارزښت_6ca8363c, 기대):
         ځغلول = len(self.خبرال_کیل)
         self.직렬.sendall((مزى_ارزښت_6ca8363c + '\n').encode())
-        결과 = self.기다림('jkoros> ', ځغلول)
+        نتيجه = self.기다림('jkoros> ', ځغلول)
         for 문구 in 기대:
-            assert 문구 in 결과, (مزى_ارزښت_6ca8363c, 문구, 결과)
-        assert 'PANIC' not in 결과, 결과
-        return 결과
+            assert 문구 in نتيجه, (مزى_ارزښت_6ca8363c, 문구, نتيجه)
+        assert 'PANIC' not in نتيجه, نتيجه
+        return نتيجه
 
     def بندول(self):
         self.직렬.close()
@@ -156,7 +156,7 @@ def 보호커널(نوملړ_ارزښت):
     for نوم, اومتوک in 변형들.items():
         دوتنه = نوملړ_ارزښت / (نوم + '.elf'); دوتنه.write_bytes(اومتوک)
         항목들.append(نوم + '=' + str(دوتنه))
-    subprocess.run([sys.executable, str(ځای / '도구/묶기.py'), '-o', str(نوملړ_ارزښت / 'apps.bin')] + 항목들, check=True)
+    subprocess.run([sys.executable, str(ځای / 'توکي/묶기.py'), '-o', str(نوملړ_ارزښت / 'apps.bin')] + 항목들, check=True)
     سرچينه = نوملړ_ارزښت / 'apps.s'
     سرچينه.write_text('.section .rodata.apps,"a"\n.globl app_blob_start,app_blob_end\napp_blob_start:\n.incbin "' +
                    str(نوملړ_ارزښت / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')
@@ -168,7 +168,7 @@ def 보호커널(نوملړ_ارزښت):
 
 
 def 실행():
-    결과 = {}
+    نتيجه = {}
     서버 = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     서버.bind(('127.0.0.1', 0))
     서버.settimeout(0.1)
@@ -185,51 +185,51 @@ def 실행():
     일꾼.start()
     try:
         for 종류 in ('elf', 'iso'):
-            기계 = 가상기계(ځای / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+            ماشين = 가상기계(ځای / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
             try:
-                기계.بولۍ('apps', ['hello', 'udp', 'netcheck', 'stress'])
-                기계.بولۍ('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
-                기계.بولۍ('run missing', ['Exit: -2'])
-                기계.بولۍ('net', ['NET RTL8139'])
-                기계.بولۍ('run netcheck', ['UDP API CHECK PASS', 'Exit: 0'])
+                ماشين.بولۍ('apps', ['hello', 'udp', 'netcheck', 'stress'])
+                ماشين.بولۍ('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
+                ماشين.بولۍ('run missing', ['Exit: -2'])
+                ماشين.بولۍ('net', ['NET RTL8139'])
+                ماشين.بولۍ('run netcheck', ['UDP API CHECK PASS', 'Exit: 0'])
                 for منځپانګه_ارزښت in ('hello-network', 'odd', 'even', 'repeat-123'):
-                    기계.بولۍ('run udp 10.0.2.2 {} {}'.format(درشل_ارزښت, منځپانګه_ارزښت), ['UDP SENT', 'UDP ECHO PASS', 'Exit: 0'])
+                    ماشين.بولۍ('run udp 10.0.2.2 {} {}'.format(درشل_ارزښت, منځپانګه_ارزښت), ['UDP SENT', 'UDP ECHO PASS', 'Exit: 0'])
                     assert منځپانګه_ارزښت.encode() in 받은것, 'کوربه 서버에서 자료를 받지 못함'
-                기계.بولۍ('run stress {}'.format(درشل_ارزښت), ['UDP STRESS PASS', 'Exit: 0'])
-                기계.بولۍ('run udp 10.0.2.2 {} drop-me'.format(درشل_ارزښت), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
-                기계.بولۍ('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                결과[종류] = 기계.خبرال_کیل.decode('utf-8', 'replace')
+                ماشين.بولۍ('run stress {}'.format(درشل_ارزښت), ['UDP STRESS PASS', 'Exit: 0'])
+                ماشين.بولۍ('run udp 10.0.2.2 {} drop-me'.format(درشل_ارزښت), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
+                ماشين.بولۍ('run hello recovered', ['arg: recovered', 'Exit: 0'])
+                نتيجه[종류] = ماشين.خبرال_کیل.decode('utf-8', 'replace')
                 print('PASS: {} کارن ELF/ring 3/인수/UDP کوربه 왕복/시간 초과/سیپۍ 복귀'.format(종류), flush=True)
             finally:
-                try: 기계.بولۍ('net', [])
+                try: ماشين.بولۍ('net', [])
                 except Exception: pass
-                (ځای / 'build/사용자통신-last.log').write_bytes(기계.خبرال_کیل)
-                기계.بندول()
-        기계 = 가상기계(ځای / 'build/kernel.elf', جال_ارزښت=False)
+                (ځای / 'build/사용자통신-last.log').write_bytes(ماشين.خبرال_کیل)
+                ماشين.بندول()
+        ماشين = 가상기계(ځای / 'build/kernel.elf', جال_ارزښت=False)
         try:
-            기계.بولۍ('net', ['NET unavailable'])
-            기계.بولۍ('run udp 10.0.2.2 9 hello', ['UDP OPEN FAILED', 'Exit: 3'])
-            기계.بولۍ('run hello', ['USER MODE ring 3', 'Exit: 0'])
-            결과['no_nic'] = 기계.خبرال_کیل.decode()
-        finally: 기계.بندول()
+            ماشين.بولۍ('net', ['NET unavailable'])
+            ماشين.بولۍ('run udp 10.0.2.2 9 hello', ['UDP OPEN FAILED', 'Exit: 3'])
+            ماشين.بولۍ('run hello', ['USER MODE ring 3', 'Exit: 0'])
+            نتيجه['no_nic'] = ماشين.خبرال_کیل.decode()
+        finally: ماشين.بندول()
         with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as 임시:
-            기계 = 가상기계(보호커널(Path(임시)), جال_ارزښت=False)
+            ماشين = 가상기계(보호커널(Path(임시)), جال_ارزښت=False)
             try:
                 for نوم, انکړ_ارزښت in [('badmem', 142), ('badport', 141), ('badptr', 0), ('badfile', 0), ('fault', 134),
                                    ('spin', 124), ('badelf', -8), ('badentry', -8), ('badtable', -8), ('badsize', -8)]:
-                    기계.بولۍ('run ' + نوم, ['Exit: ' + str(انکړ_ارزښت)])
-                    기계.بولۍ('run hello', ['USER MODE ring 3', 'Exit: 0'])
-                결과['protection'] = 기계.خبرال_کیل.decode()
+                    ماشين.بولۍ('run ' + نوم, ['Exit: ' + str(انکړ_ارزښت)])
+                    ماشين.بولۍ('run hello', ['USER MODE ring 3', 'Exit: 0'])
+                نتيجه['protection'] = ماشين.خبرال_کیل.decode()
                 print('PASS: کارن 메모리/포트 격리, 잘못된 포인터/ELF, CPU 예외, 무한 تکرار_ارزښت 제한', flush=True)
             finally:
-                (ځای / 'build/보호시험-last.log').write_bytes(기계.خبرال_کیل)
-                기계.بندول()
+                (ځای / 'build/보호시험-last.log').write_bytes(ماشين.خبرال_کیل)
+                ماشين.بندول()
     finally:
         وتون_کاريال.set()
         일꾼.join(timeout=2)
         서버.close()
-    결과['host_udp_received'] = [{'length': len(اومتوک), 'sha256': hashlib.sha256(اومتوک).hexdigest()} for اومتوک in 받은것]
-    (ځای / 'build/사용자통신시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    نتيجه['host_udp_received'] = [{'length': len(اومتوک), 'sha256': hashlib.sha256(اومتوک).hexdigest()} for اومتوک in 받은것]
+    (ځای / 'build/사용자통신시험.json').write_text(json.dumps(نتيجه, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

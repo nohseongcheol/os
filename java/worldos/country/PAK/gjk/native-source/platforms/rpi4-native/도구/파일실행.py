@@ -64,7 +64,7 @@ def 시작():
         파일목록 = [(개수, 목적자료) for 개수, 목적자료 in 파일목록 if 개수 != 이름] + [(이름, 자료)]
         for 올릴이름, 올릴자료 in 파일목록:
             if len(올릴자료) > 16384 or len(올릴이름.encode('utf-8')) > 63 or '\n' in 올릴이름 or '\r' in 올릴이름:
-                raise ValueError('추가 파일의 이름/크기 제한 초과: ' + 올릴이름)
+                raise ValueError('추가 파일의 이름/سائيز 제한 초과: ' + 올릴이름)
             보내기('load ' + shlex.quote(올릴이름), b'hex> ')
             for 순번 in range(0, len(올릴자료), 64): 보내기(올릴자료[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in 보내기('.'): raise RuntimeError('upload failed: ' + 올릴이름)

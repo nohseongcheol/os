@@ -7,8 +7,8 @@ public final class dispozitiv_de_stocare_conexiune {
         for (int INDEX = 0; INDEX < 4; INDEX++) mobil_VALUE.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int Pornește = mobil_VALUE.밀리초();
-        while (mobil_VALUE.밀리초() - Pornește < 500) {
+        int Pornește = mobil_VALUE.milisecundă();
+        while (mobil_VALUE.milisecundă() - Pornește < 500) {
             int Stare_VALUE = mobil_VALUE.입출력바이트읽기(0x1f7);
             if (Stare_VALUE == 0 || Stare_VALUE == 255) return -19;
             if ((Stare_VALUE & 128) == 0) {

@@ -8,7 +8,7 @@ from pathlib import Path
 Project_ildiz = Path(__file__).resolve().parents[1]
 구현 = 씨.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
 class satr_VALUE(씨.Structure): _fields_ = [('ma_lumotlar',씨.c_void_p),('ko_rsatmoq_VALUE',씨.c_uint)]
-class kursor_VALUE(씨.Structure): _fields_ = [('종류',씨.c_uint),('보조',씨.c_int),('ma_lumotlar',씨.c_void_p*3)]
+class kursor_VALUE(씨.Structure): _fields_ = [('jins',씨.c_uint),('보조',씨.c_int),('ma_lumotlar',씨.c_void_p*3)]
 class Holati(씨.Structure): _fields_ = [('ma_lumotlar',씨.c_void_p*2),('OFFSET_VALUE',씨.c_uint)]
 def FUNCTION_VALUE(Nomi, qaytarish_o_lchov, *인수):
     kiritish_VALUE = getattr(구현, Nomi); kiritish_VALUE.restype = qaytarish_o_lchov; kiritish_VALUE.argtypes = list(인수); return kiritish_VALUE
@@ -43,7 +43,7 @@ def holat_INDEX(kiritish_VALUE):
 def bajarmoq_buyruq():
     LOOKUP_INDEX = generatsiiyalash(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # 번역기.c는 자체 e_lon_qilish 없이 TinyCC 외부 단일 Tarjima_manba 단위만 포함한다.
-    # 외부 선언을 자체 이름으로 세지 않으며, real_ma_lumotlar 빌드에서는 계속 컴파일한다.
+    # 외부 선언을 자체 이름으로 세지 않으며, real_ma_lumotlar 빌드에서는 Davom_etish 컴파일한다.
     소유파일 = {str(yo_l.resolve()) for yo_l in Project_ildiz.rglob('*') if yo_l.suffix in ('.c','.h','.cpp','.inc')
               and not set(yo_l.relative_to(Project_ildiz).parts)&{'build','dist','vendor','__pycache__'}
               and yo_l.relative_to(Project_ildiz).as_posix() != '시언어번역기/번역기.c'}
@@ -74,12 +74,12 @@ def bajarmoq_buyruq():
         @방문형
         def 살피기(kiritish_VALUE,부모,ma_lumotlar):
             Fayl,OFFSET_VALUE,satr = holat_INDEX(kiritish_VALUE)
-            if Fayl not in 소유파일: return 2 if kiritish_VALUE.종류==300 else 1
+            if Fayl not in 소유파일: return 2 if kiritish_VALUE.jins==300 else 1
             낱말 = Matn(olish_nom(kiritish_VALUE))
             if not 낱말 or any(ord(belgi_VALUE)>127 for belgi_VALUE in 낱말): return 2
-            if kiritish_VALUE.종류 in (2,3,4,5,6,7,8,9,10,20,21,501):
+            if kiritish_VALUE.jins in (2,3,4,5,6,7,8,9,10,20,21,501):
                 UNIQUE_VALUE = Matn(UNIQUE_nom(kiritish_VALUE)) or Fayl+':'+str(OFFSET_VALUE)
-                선언들[UNIQUE_VALUE] = {'Fayl':Fayl,'OFFSET_VALUE':OFFSET_VALUE,'줄':satr,'종류':kiritish_VALUE.종류,'Nomi':낱말,'Ulanish':연결종류(kiritish_VALUE)}
+                선언들[UNIQUE_VALUE] = {'Fayl':Fayl,'OFFSET_VALUE':OFFSET_VALUE,'줄':satr,'jins':kiritish_VALUE.jins,'Nomi':낱말,'Ulanish':연결종류(kiritish_VALUE)}
                 참조들.append((Fayl,OFFSET_VALUE,낱말,UNIQUE_VALUE))
             else:
                 Ma_lumotnomalar = olish_Ma_lumotnomalar(kiritish_VALUE)

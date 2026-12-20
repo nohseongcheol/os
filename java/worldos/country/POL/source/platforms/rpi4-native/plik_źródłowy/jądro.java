@@ -8,7 +8,7 @@ public final class jądro {
     static int losowy_umieścić = 17;
 
     static void 확인(boolean choroba, int INDEKS) {
-        if (!choroba) { 단말.Zapis("FAIL "); 단말.identyfikator(INDEKS); Tablica.Zatrzymaj(INDEKS); }
+        if (!choroba) { terminal.Zapis("FAIL "); terminal.identyfikator(INDEKS); Tablica.Zatrzymaj(INDEKS); }
     }
     static int gałąź_22e01337(int WARTOŚĆ) {
         switch (WARTOŚĆ) { case -100: return 7; case 2: return 9; case 1000: return 11; default: return 3; }
@@ -33,7 +33,7 @@ public final class jądro {
         String tekst = "한글 😀";
         확인(tekst.length() == 5 && tekst.charAt(0) == '한' && tekst.charAt(3) == 0xd83d, 8);
         확인(Tablica.CPU_uprawnienie_poziom() == 1, 9);
-        단말.Zapis("JAVA AOT PASS int32/ref64/array/string/switch EL1\n");
+        terminal.Zapis("JAVA AOT PASS int32/ref64/array/string/switch EL1\n");
     }
     public static void 작업(int INDEKS) {
         // Dochód_CPU 전후 lokalny_Scope 변수가 보존되는지 검사: 각 작업은 독립된 maszyna 스택을 쓴다.
@@ -59,66 +59,66 @@ public final class jądro {
         }
         확인(작업횟수[1] == 10 && 작업횟수[2] == 10 && zadanie_zamówić == 20 && zadanie_błąd == 0, 22);
         확인(zadanie_SUMA[1] == 155 && zadanie_SUMA[2] == 265, 23);
-        단말.Zapis("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
+        terminal.Zapis("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void prostokąt(int 가로, int gałąź_stanowisko, int 너비, int wysokość_WARTOŚĆ, int 색) {
+    static void prostokąt(int 가로, int gałąź_stanowisko, int szerokość, int wysokość_WARTOŚĆ, int barwa) {
         for (int Y_współrzędna = gałąź_stanowisko; Y_współrzędna < gałąź_stanowisko + wysokość_WARTOŚĆ; Y_współrzędna++)
-            for (int współrzędna_X = 가로; współrzędna_X < 가로 + 너비; współrzędna_X++) Tablica.화면점(współrzędna_X, Y_współrzędna, 색);
+            for (int współrzędna_X = 가로; współrzędna_X < 가로 + szerokość; współrzędna_X++) Tablica.화면점(współrzędna_X, Y_współrzędna, barwa);
     }
-    static void 화면() {
-        if (Tablica.화면준비() == 0) { 단말.Zapis("FRAMEBUFFER unavailable\n"); return; }
+    static void ekran() {
+        if (Tablica.화면준비() == 0) { terminal.Zapis("FRAMEBUFFER unavailable\n"); return; }
         prostokąt(0, 0, Tablica.화면너비(), Tablica.화면높이(), 0x302018);
         prostokąt(40, 40, 560, 400, 0xefe8e2);
         prostokąt(40, 40, 560, 40, 0x905020);
         prostokąt(60, 110, 240, 140, 0x90b050);
         prostokąt(320, 110, 260, 140, 0xd0a040);
         prostokąt(60, 290, 520, 120, 0xd8d0c8);
-        단말.Zapis("FRAMEBUFFER PASS "); 단말.identyfikator(Tablica.화면너비()); 단말.문자('x');
-        단말.identyfikator(Tablica.화면높이()); 단말.Zapis(" RGB32 (drawing only)\n");
+        terminal.Zapis("FRAMEBUFFER PASS "); terminal.identyfikator(Tablica.화면너비()); terminal.문자('x');
+        terminal.identyfikator(Tablica.화면높이()); terminal.Zapis(" RGB32 (drawing only)\n");
     }
     static void test_C() {
         int WYNIK = Tablica.씨플러스시험();
         확인(WYNIK == 0, 100 + WYNIK);
-        단말.Zapis("C++ POSIX-KOR PASS direct Java RAM file API\n");
+        terminal.Zapis("C++ POSIX-KOR PASS direct Java RAM file API\n");
     }
     static void 사용자시험() {
         확인(Tablica.czek_użytkownik_program() == 0, 200);
-        단말.Zapis("ELF64 REJECT PASS malformed / ABI / bounds / W^X\n");
+        terminal.Zapis("ELF64 REJECT PASS malformed / ABI / bounds / W^X\n");
         int 처음결과 = Tablica.przebieg_użytkownik_program(0);
-        if (처음결과 != 0) { 단말.Zapis("USER DEMO RESULT "); 단말.identyfikator(처음결과); 단말.문자(10); }
+        if (처음결과 != 0) { terminal.Zapis("USER DEMO RESULT "); terminal.identyfikator(처음결과); terminal.문자(10); }
         확인(처음결과 == 0, 201);
-        단말.Zapis("EL0 C++ PASS constructors / RAII / file / heap / syscall pointers\n");
+        terminal.Zapis("EL0 C++ PASS constructors / RAII / file / heap / syscall pointers\n");
         int[] 예상 = new int[]{-1001, -1001, -1002, -1001, -1003, -1004, -1001, -1002};
         for (int INDEKS = 0; INDEKS < 예상.length; INDEKS++) {
-            단말.Zapis("USER CHECK "); 단말.identyfikator(INDEKS); 단말.문자(10);
+            terminal.Zapis("USER CHECK "); terminal.identyfikator(INDEKS); terminal.문자(10);
             int WYNIK = Tablica.przebieg_użytkownik_program(INDEKS + 1);
-            if (WYNIK != 예상[INDEKS]) { 단말.Zapis("USER RESULT "); 단말.identyfikator(WYNIK); 단말.문자(10); }
+            if (WYNIK != 예상[INDEKS]) { terminal.Zapis("USER RESULT "); terminal.identyfikator(WYNIK); terminal.문자(10); }
             확인(WYNIK == 예상[INDEKS], 210 + INDEKS);
         }
         확인(Tablica.przebieg_użytkownik_program(0) == 0, 220);
-        단말.Zapis("USER PROTECTION PASS kernel/text/MMIO/stack/NX/privilege/timer; kernel recovered\n");
+        terminal.Zapis("USER PROTECTION PASS kernel/text/MMIO/stack/NX/privilege/timer; kernel recovered\n");
     }
     static void test_Sieć() {
         int WYNIK = Tablica.przebieg_użytkownik_program(9);
-        if (WYNIK != 0) { 단말.Zapis("UDP RESULT "); 단말.identyfikator(WYNIK); 단말.문자(10); }
+        if (WYNIK != 0) { terminal.Zapis("UDP RESULT "); terminal.identyfikator(WYNIK); terminal.문자(10); }
         확인(WYNIK == 0, 230);
     }
     static void msinfo32_exe() {
-        단말.Zapis("Own Java AOT kernel / AArch64 EL1 / Raspberry Pi 4\n");
-        단말.Zapis("No Linux kernel. Java subset + MicroPython; no full OpenJDK/CPython/Swing.\n");
-        단말.Zapis("EL0 ELF64 / MMU / W^X / SVC ABI v1 / 2-second user deadline\n");
-        단말.Zapis("IPv4 TCP/UDP: lwIP over auxiliary UART SLIP; guest FTP. No GENET/Wi-Fi/DNS/TLS yet.\n");
-        단말.Zapis("Guest TinyCC and static-subset jaot. No SD filesystem or full OpenJDK/pthread.\n");
+        terminal.Zapis("Own Java AOT kernel / AArch64 EL1 / Raspberry Pi 4\n");
+        terminal.Zapis("No Linux kernel. Java subset + MicroPython; no full OpenJDK/CPython/Swing.\n");
+        terminal.Zapis("EL0 ELF64 / MMU / W^X / SVC ABI v1 / 2-second user deadline\n");
+        terminal.Zapis("IPv4 TCP/UDP: lwIP over auxiliary UART SLIP; guest FTP. No GENET/Wi-Fi/DNS/TLS yet.\n");
+        terminal.Zapis("Guest TinyCC and static-subset jaot. No SD filesystem or full OpenJDK/pthread.\n");
     }
     public static void Uruchom_2() {
-        단말.Zapis("WorldOS pl · Witaj · 😀\n");
+        terminal.Zapis("WorldOS pl · Witaj · 😀\n");
         계산시험();
         test_C();
         test_Tasks();
-        화면();
+        ekran();
         사용자시험();
         test_Sieć();
-        단말.Zapis("NATIVE READY\n");
+        terminal.Zapis("NATIVE READY\n");
         polecenie_interpreter.Wykonaj_polecenie();
     }
 }

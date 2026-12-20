@@ -2,18 +2,18 @@
 /** ARM64 maszyna granica_WARTOŚĆ. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class Tablica {
     public static native int 표시화소읽기(int 가로, int gałąź_stanowisko);
-    public static native void zapis_wyświetlać_piksel(int 가로, int gałąź_stanowisko, int 색);
+    public static native void zapis_wyświetlać_piksel(int 가로, int gałąź_stanowisko, int barwa);
     public static native int obserwowanie(int Rodzaj_WARTOŚĆ, int Akcja);
     public static native void Koniec_zdalny_polecenie(int Stan_WARTOŚĆ);
     public static native void zdalny_chwileczkę(int Stan_WARTOŚĆ);
     public static native void 직렬쓰기(int WARTOŚĆ);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int milisekunda();
     public static native int CPU_uprawnienie_poziom();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int gałąź_stanowisko, int 색);
+    public static native void 화면점(int 가로, int gałąź_stanowisko, int barwa);
     public static native void Dochód_CPU();
     public static native int Twórca_zadanie(int INDEKS);
     public static native int zadanie_Stan(int INDEKS);

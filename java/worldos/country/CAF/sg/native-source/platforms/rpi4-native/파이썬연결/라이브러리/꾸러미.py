@@ -42,9 +42,9 @@ class 수신흐름:
         자신.남은자료 = b""
         자신.시작 = 운영체제.ticks_ms()
 
-    def 정확히읽기(자신, 길이):
+    def 정확히읽기(자신, yöngö):
         자료 = bytearray()
-        while len(자료) < 길이:
+        while len(자료) < yöngö:
             if 운영체제.ticks_ms() - 자신.시작 > 90000:
                 raise ValueError("꾸러미 중계 응답 시간 초과")
             if not 자신.남은자료:
@@ -57,7 +57,7 @@ class 수신흐름:
                     continue
                 if not 자신.남은자료:
                     raise ValueError("꾸러미 전송이 중간에 끝났습니다.")
-            개수 = min(길이 - len(자료), len(자신.남은자료))
+            개수 = min(yöngö - len(자료), len(자신.남은자료))
             자료.extend(자신.남은자료[:개수])
             자신.남은자료 = 자신.남은자료[개수:]
             운영체제.sleep_ms(0)
@@ -95,10 +95,10 @@ def 내려받기(요청, 접속번호):
         머리 = 흐름.정확히읽기(8)
         if 머리[:4] != b"JKP1":
             raise ValueError("꾸러미 전송 규약 불일치")
-        길이 = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
-        if 길이 > 8192:
+        yöngö = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
+        if yöngö > 8192:
             raise ValueError("꾸러미 명세가 너무 큽니다.")
-        명세 = json.loads(흐름.정확히읽기(길이).decode())
+        명세 = json.loads(흐름.정확히읽기(yöngö).decode())
         if "error" in 명세:
             raise ValueError(명세["error"])
         if not 1 <= len(명세["files"]) <= 16:
@@ -109,10 +109,10 @@ def 내려받기(요청, 접속번호):
         for 항목 in 명세["files"]:
             경로 = 경로검사(항목["path"])
             if 경로 in 파일들 or not 0 <= 항목["size"] <= 16384:
-                raise ValueError("중복 경로 또는 파일 크기 초과")
+                raise ValueError("중복 경로 또는 A_yeke_wara_ni 크기 초과")
             자료 = 흐름.정확히읽기(항목["size"])
             if 지문(자료) != 항목["sha256"]:
-                raise ValueError("꾸러미 파일 SHA-256 불일치")
+                raise ValueError("꾸러미 A_yeke_wara_ni SHA-256 불일치")
             # 실행하지 않고 현재 MicroPython의 문법으로 먼저 검사한다.
             compile(자료.decode("utf-8"), 경로, "exec")
             파일들[경로] = 자료
@@ -202,7 +202,7 @@ def 시작(인수):
     elif not 인수 or 인수 in (["--help"], ["--version"]):
         print("jkoros pip 1 / MicroPython 소스 설치기 (PyPA pip 전체가 아님)")
         print("pip install 이름[==버전] [--port 8027] | pip list | pip uninstall 이름")
-        print("호스트: 도구/실행.py --network --pip; /lib는 재부팅 때 사라지는 RAM입니다.")
+        print("호스트: Akungba/실행.py --network --pip; /lib는 재부팅 때 사라지는 RAM입니다.")
     else:
         raise ValueError("pip --help로 사용법을 확인하십시오.")
 

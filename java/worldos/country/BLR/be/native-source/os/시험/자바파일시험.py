@@ -9,7 +9,7 @@ from 사용자통신시험 import віртуальны_камп_ютар, Паз
 from 자바시험 import рэдагаваць_значэнне, госць_файл
 
 def выканаць_каманда():
-    결과 = {}
+    рэзультат = {}
     КРЫНІЦА = (Пазіцыя.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
     for 종류 in ('elf', 'iso'):
         камп_ютар = віртуальны_камп_ютар(Пазіцыя / ('build/kernel.' + 종류), 종류, Сетка_значэнне=False)
@@ -38,11 +38,11 @@ public class FileDemo {
             камп_ютар.Загад('javac FileDemo.java', ['Exit: 0'])
             камп_ютар.Загад('java FileDemo', ['FileNotFoundException', 'Exit: 1'])
             камп_ютар.Загад('run hello recovered', ['Exit: 0'])
-            결과[종류] = камп_ютар.журнал_запіс.decode('utf-8', 'replace')
+            рэзультат[종류] = камп_ютар.журнал_запіс.decode('utf-8', 'replace')
         finally:
             камп_ютар.Закрыць()
         print('PASS:', 종류, '게스트 Java Файл 생성/이어쓰기/байт_значэнне/EOF/닫힘/няўдача_значэнне/OpenJDK 교차 выканаць_каманда', flush=True)
-    (Пазіцыя / 'build/자바파일시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+    (Пазіцыя / 'build/자바파일시험.json').write_text(json.dumps(рэзультат, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':
     выканаць_каманда()

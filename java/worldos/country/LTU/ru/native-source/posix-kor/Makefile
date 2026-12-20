@@ -3,15 +3,15 @@ CC := gcc
 AR ?= ar
 AS ?= as
 LD ?= ld
-원문목록 := $(shell rg --files исходныйКод)
-구현이름 := файл_входные_данные_выход сокет_участник байт_строка пользователь_ввести
-объектный_файл_Список := $(addprefix build/,$(addsuffix .o,$(구현이름))) build/операционная_система_Вызовы.o
-시험이름 := файл_ABI_тест датаграмма_тест стандарт_входные_данные_тест 파일보존시험
-список_тестов := $(addprefix build/,$(addsuffix .elf,$(시험이름)))
+исходныеТексты := $(shell rg --files исходныйКод)
+именаРеализаций := файл_входные_данные_выход сокет_участник байт_строка пользователь_ввести
+объектный_файл_Список := $(addprefix build/,$(addsuffix .o,$(именаРеализаций))) build/операционная_система_Вызовы.o
+именаПроверок := файл_ABI_тест датаграмма_тест стандарт_входные_данные_тест ПроверкаСохранностиФайла
+список_тестов := $(addprefix build/,$(addsuffix .elf,$(именаПроверок)))
 CFLAGS := -m32 -std=c11 -O2 -ffreestanding -fno-builtin -fno-pie -fno-pic -fno-stack-protector -fno-asynchronous-unwind-tables -fextended-identifiers -nostdinc -Wall -Wextra -Werror -Ibuild/исходныйКод/объявления
 .PHONY: all test test-tools
 all: build/libposix-kor.a $(список_тестов)
-build/변환완료: $(원문목록) инструменты/идентификатор_преобразование.py
+build/변환완료: $(исходныеТексты) инструменты/идентификатор_преобразование.py
 	mkdir -p build
 	$(PYTHON) инструменты/идентификатор_преобразование.py исходныйКод build/исходныйКод
 	touch $@

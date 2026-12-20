@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** x86 명령과 물리 주소 접근만 담당하는 컴파일러의 제한된 native 경계. */
+/** x86 명령과 물리 주소 접근만 담당하는 컴파일러의 제한된 native ndelo. */
 public final class 장치 {
     public static native int 파일기억();
     public static native int 자바파일묶음();
@@ -21,7 +21,7 @@ public final class 장치 {
     public static native void 사용자준비();
     public static native void 사용자비우기();
     public static native int 사용자실행(int 진입주소, int 스택주소);
-    public static native int 밀리초();
+    public static native int millisekundí();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

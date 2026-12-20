@@ -3,7 +3,7 @@
 #include "파일규약.h"
 #define Editor_kapasitas 16384
 static unsigned char teks[Editor_kapasitas],batalkan_data[Editor_kapasitas],복사자료[Editor_kapasitas],KR_data[1024];
-static int panjang_VALUE,INDEX_VALUE,맨위,왼쪽,변경됨,Sisipan,batalkan_panjang,위쪽,batalkan_Perubahan,되돌림있음,salin_panjang,사용량,COLUMNS=68,ROW_COUNT=19;
+static int panjang_VALUE,INDEX_VALUE,맨위,kiri,변경됨,Sisipan,batalkan_panjang,위쪽,batalkan_Perubahan,되돌림있음,salin_panjang,사용량,COLUMNS=68,ROW_COUNT=19;
 static char file_entri_nama[64],perintah[128],FIND_entri[128];
 static const char *알림문="NORMAL  i:insert  :w:save  :q:quit";
 static unsigned sedang_diproses_Kunci;
@@ -17,24 +17,24 @@ static int 이전항목(int data_posisi){if(data_posisi){data_posisi--;while(dat
 static int Berikutnya_item(int data_posisi){if(data_posisi<panjang_VALUE){data_posisi++;while(data_posisi<panjang_VALUE&&(teks[data_posisi]&192)==128)data_posisi++;}return data_posisi;}
 static int jalankan(int data_posisi){while(data_posisi>0&&teks[data_posisi-1]!='\n')data_posisi--;return data_posisi;}
 static int mengakhiri_OFFSET(int data_posisi){while(data_posisi<panjang_VALUE&&teks[data_posisi]!='\n')data_posisi++;return data_posisi;}
-static int 너비(unsigned kode_karakter){return kode_karakter>=196?2:1;}
-static int kolom(int data_posisi){int kode_karakter=0;for(int 순번=jalankan(data_posisi);순번<data_posisi;순번=Berikutnya_item(순번))kode_karakter+=teks[순번]=='\t'?4-kode_karakter%4:너비(teks[순번]);return kode_karakter;}
+static int lebar(unsigned kode_karakter){return kode_karakter>=196?2:1;}
+static int kolom(int data_posisi){int kode_karakter=0;for(int 순번=jalankan(data_posisi);순번<data_posisi;순번=Berikutnya_item(순번))kode_karakter+=teks[순번]=='\t'?4-kode_karakter%4:lebar(teks[순번]);return kode_karakter;}
 static void titik_pemeriksaan(void){for(int 순번=0;순번<panjang_VALUE;순번++)batalkan_data[순번]=teks[순번];batalkan_panjang=panjang_VALUE;위쪽=INDEX_VALUE;batalkan_Perubahan=변경됨;되돌림있음=1;}
 static void 바이트지우기(int 출발위치,int 도착위치){titik_pemeriksaan();for(int 순번=도착위치;순번<panjang_VALUE;순번++)teks[출발위치+순번-도착위치]=teks[순번];panjang_VALUE-=도착위치-출발위치;INDEX_VALUE=출발위치;변경됨=1;}
 static int tambah_VALUE(const unsigned char *string_data,int item_COUNT){if(item_COUNT>Editor_kapasitas-panjang_VALUE){알림문="File full (16384 bytes)";return 0;}titik_pemeriksaan();for(int 순번=panjang_VALUE-1;순번>=INDEX_VALUE;순번--)teks[순번+item_COUNT]=teks[순번];for(int 순번=0;순번<item_COUNT;순번++)teks[INDEX_VALUE+순번]=string_data[순번];panjang_VALUE+=item_COUNT;INDEX_VALUE+=item_COUNT;변경됨=1;return 1;}
-static void Vertikal(int 차이){int kolom_posisi=kolom(INDEX_VALUE),data_posisi=jalankan(INDEX_VALUE);if(차이<0){if(!data_posisi)return;data_posisi=jalankan(data_posisi-1);}else{data_posisi=mengakhiri_OFFSET(data_posisi);if(data_posisi==panjang_VALUE)return;data_posisi++;}int kode_karakter=0;while(data_posisi<panjang_VALUE&&teks[data_posisi]!='\n'&&kode_karakter<kolom_posisi){kode_karakter+=teks[data_posisi]=='\t'?4-kode_karakter%4:너비(teks[data_posisi]);data_posisi=Berikutnya_item(data_posisi);}INDEX_VALUE=data_posisi;}
+static void Vertikal(int selisih){int kolom_posisi=kolom(INDEX_VALUE),data_posisi=jalankan(INDEX_VALUE);if(selisih<0){if(!data_posisi)return;data_posisi=jalankan(data_posisi-1);}else{data_posisi=mengakhiri_OFFSET(data_posisi);if(data_posisi==panjang_VALUE)return;data_posisi++;}int kode_karakter=0;while(data_posisi<panjang_VALUE&&teks[data_posisi]!='\n'&&kode_karakter<kolom_posisi){kode_karakter+=teks[data_posisi]=='\t'?4-kode_karakter%4:lebar(teks[data_posisi]);data_posisi=Berikutnya_item(data_posisi);}INDEX_VALUE=data_posisi;}
 static void 화면그리기(void){
     if(INDEX_VALUE>panjang_VALUE)INDEX_VALUE=panjang_VALUE;if(맨위>INDEX_VALUE)맨위=jalankan(INDEX_VALUE);맨위=jalankan(맨위);
     int ROW_posisi=0;for(int 순번=맨위;순번<INDEX_VALUE;순번++)if(teks[순번]=='\n')ROW_posisi++;
     while(ROW_posisi>=ROW_COUNT-1){맨위=mengakhiri_OFFSET(맨위);if(맨위<panjang_VALUE)맨위++;ROW_posisi--;}
-    int kolom_posisi=kolom(INDEX_VALUE);if(kolom_posisi<왼쪽)왼쪽=kolom_posisi;if(kolom_posisi-왼쪽>=COLUMNS-1)왼쪽=kolom_posisi-COLUMNS+2;
+    int kolom_posisi=kolom(INDEX_VALUE);if(kolom_posisi<kiri)kiri=kolom_posisi;if(kolom_posisi-kiri>=COLUMNS-1)kiri=kolom_posisi-COLUMNS+2;
     글내보내기("\033[?25l");int data_posisi=맨위;
     for(int 반환값=0;반환값<ROW_COUNT-1;반환값++){
         gerak_VALUE(반환값+1,1);글내보내기("\033[0m\033[2K");int kode_karakter=0,그려진상태=0;
         if(data_posisi>=panjang_VALUE&&반환값>ROW_posisi){글내보내기("\033[90m~\033[0m");continue;}
         while(data_posisi<panjang_VALUE&&teks[data_posisi]!='\n'){
-            int Berikutnya_OFFSET=Berikutnya_item(data_posisi),너비값=teks[data_posisi]=='\t'?4-kode_karakter%4:너비(teks[data_posisi]);
-            if(kode_karakter>=왼쪽&&kode_karakter-왼쪽+너비값<COLUMNS){
+            int Berikutnya_OFFSET=Berikutnya_item(data_posisi),너비값=teks[data_posisi]=='\t'?4-kode_karakter%4:lebar(teks[data_posisi]);
+            if(kode_karakter>=kiri&&kode_karakter-kiri+너비값<COLUMNS){
                 if(teks[data_posisi]=='\t'){for(int 안쪽순번=0;안쪽순번<너비값;안쪽순번++)byte_data(' ');}else if(teks[data_posisi]<32||teks[data_posisi]==127){byte_data('?');}else for(int 안쪽순번=data_posisi;안쪽순번<Berikutnya_OFFSET;안쪽순번++)byte_data(teks[안쪽순번]);그려진상태+=너비값;
             }kode_karakter+=너비값;data_posisi=Berikutnya_OFFSET;
         }
@@ -45,7 +45,7 @@ static void 화면그리기(void){
     글내보내기("L");int baris_masukan=1;for(int 순번=0;순번<INDEX_VALUE;순번++)if(teks[순번]=='\n')baris_masukan++;수치(baris_masukan);글내보내기(" ");
     // A second status is printed only when it fits; command/message is ASCII.
     if(알림문){int item_COUNT=0;글내보내기(" | ");while(알림문[item_COUNT]&&item_COUNT<20)byte_data(알림문[item_COUNT++]);}
-    Status_foto=0;글내보내기("\033[0m");gerak_VALUE(ROW_posisi+1,kolom_posisi-왼쪽+1);글내보내기("\033[?25h");rata();
+    Status_foto=0;글내보내기("\033[0m");gerak_VALUE(ROW_posisi+1,kolom_posisi-kiri+1);글내보내기("\033[?25h");rata();
 }
 static int 누름값(void){
     if(sedang_diproses_Kunci){int 셋째순번=sedang_diproses_Kunci;sedang_diproses_Kunci=0;return 셋째순번;}

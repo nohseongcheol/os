@@ -37,9 +37,9 @@ public final class aksesori_bas_pengurus {
     }
 
     public peranti_VALUE Cari_pemasukan(int 판매자식별자, int 장치식별자) {
-        for (peranti_VALUE 후보 : Peranti_Senarai) {
-            if (후보.판매자식별자 == 판매자식별자 && 후보.장치식별자 == 장치식별자) {
-                return 후보;
+        for (peranti_VALUE calon : Peranti_Senarai) {
+            if (calon.판매자식별자 == 판매자식별자 && calon.장치식별자 == 장치식별자) {
+                return calon;
             }
         }
         return null;

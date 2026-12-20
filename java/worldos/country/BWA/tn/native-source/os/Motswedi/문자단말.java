@@ -2,7 +2,7 @@
 /** COM1 직렬 출력과 VGA 80x25 문자 화면. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class 문자단말 {
     static int sebaka_tsenyo = 0;
-    static int 색 = 7;
+    static int mmala = 7;
 
     static void Baakanya() {
         mobaele_Boleng.입출력바이트쓰기(0x3f9, 0);
@@ -24,7 +24,7 @@ public final class 문자단말 {
     static void 지우기() {
         for (int tshupane = 0; tshupane < 2000; tshupane++) {
             mobaele_Boleng.kwala_memori(0xb8000 + tshupane * 2, 32);
-            mobaele_Boleng.kwala_memori(0xb8001 + tshupane * 2, 색);
+            mobaele_Boleng.kwala_memori(0xb8001 + tshupane * 2, mmala);
         }
         sebaka_tsenyo = 0;
         khesara_Boleng();
@@ -48,7 +48,7 @@ public final class 문자단말 {
             }
         } else {
             mobaele_Boleng.kwala_memori(0xb8000 + sebaka_tsenyo * 2, Boleng < 128 ? Boleng : '?');
-            mobaele_Boleng.kwala_memori(0xb8001 + sebaka_tsenyo * 2, 색);
+            mobaele_Boleng.kwala_memori(0xb8001 + sebaka_tsenyo * 2, mmala);
             sebaka_tsenyo++;
         }
         if (sebaka_tsenyo >= 2000) {
@@ -56,7 +56,7 @@ public final class 문자단말 {
                 mobaele_Boleng.kwala_memori(0xb8000 + tshupane, mobaele_Boleng.기억읽기(0xb80a0 + tshupane));
             for (int tshupane = 1920; tshupane < 2000; tshupane++) {
                 mobaele_Boleng.kwala_memori(0xb8000 + tshupane * 2, 32);
-                mobaele_Boleng.kwala_memori(0xb8001 + tshupane * 2, 색);
+                mobaele_Boleng.kwala_memori(0xb8001 + tshupane * 2, mmala);
             }
             sebaka_tsenyo = 1920;
         }

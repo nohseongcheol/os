@@ -11,7 +11,7 @@ def ligar_extremo():
     analizar_VALOR.add_argument('files', nargs='+', help='Nome=ELF경로')
     parámetro_argumento = analizar_VALOR.parse_args()
     if len(parámetro_argumento.files) > 32:
-        analizar_VALOR.error('apl_f5044b9b 최대 32개')
+        analizar_VALOR.error('apl_f5044b9b máximo 32개')
     항목들 = []
     이름들 = set()
     for introdución_VALOR in parámetro_argumento.files:

@@ -25,9 +25,9 @@ def Palaist():
             Izpildīt_komanda('korean-'+뒷부분,izpildāms_fails,[],'posix-kor 호출')
         izpildāms_fails=mērs_dati/'Stream_VALUE.elf'
         subprocess.check_call(['python3',str(programmizstrādes_komplekts/'compile.py'),str(programmizstrādes_komplekts/'examples/Stream_VALUE.c'),'-o',str(izpildāms_fails)])
-        Izpildīt_komanda('c-stream-queues',izpildāms_fails,[],'C posix-kor 연결형 통신 PASS')
-        Izpildīt_komanda('korean-python',Project_sakne/'예제/한글코딩/인사.py',['--include',str(Project_sakne/'예제/한글코딩/Latviešu.py')],'안녕하세요 누리')
-        Izpildīt_komanda('guest-korean-javac',Project_sakne/'예제/한글코딩/인사.java',[],'안녕하세요 · kopsumma_VALUE=42')
+        Izpildīt_komanda('c-stream-queues',izpildāms_fails,[],'C posix-kor 연결형 sakars PASS')
+        Izpildīt_komanda('korean-python',Project_sakne/'piemērs/한글코딩/인사.py',['--include',str(Project_sakne/'piemērs/한글코딩/Latviešu.py')],'안녕하세요 누리')
+        Izpildīt_komanda('guest-korean-javac',Project_sakne/'piemērs/한글코딩/인사.java',[],'안녕하세요 · kopsumma_VALUE=42')
         validācija_ziņot['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(mērs_dati/'report.json').write_text(json.dumps(validācija_ziņot,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':Palaist()

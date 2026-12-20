@@ -38,5 +38,430 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "Errur",
+      "크기": "Grondezza",
+      "파일": "Datoteca",
+      "도구": "Utensils",
+      "취소": "refusar_las_midadas",
+      "파일명": "Num_da_datoteca",
+      "값": "Valuta",
+      "글쇠판": "tastatura",
+      "기계": "maschina",
+      "둘": "dus",
+      "밀리초": "millisecunda",
+      "비트": "bit",
+      "설명": "Descripziun",
+      "암호": "Pled_clav",
+      "언어": "lingua",
+      "오른쪽": "dretg",
+      "왼쪽": "seniester",
+      "이름": "num",
+      "첫째": "emprim",
+      "초": "secunda",
+      "판": "versiun",
+      "판번호": "Versiun",
+      "하나": "ün",
+      "한쌍": "pèra",
+      "함수": "funcziun",
+      "화소": "pixel",
+      "가운데": "mez",
+      "나누기": "divider",
+      "나라": "pajais",
+      "넷째": "quart_all",
+      "단계": "stadi",
+      "단어": "plaid",
+      "더하기": "plus",
+      "방향": "direcziun",
+      "빼기": "minus",
+      "색": "calour",
+      "셋째": "terz",
+      "수": "numer",
+      "시간": "temp",
+      "예제": "exaimpel",
+      "위치": "li",
+      "정보": "infurmaziun",
+      "폴더": "dossier",
+      "test_낱말": "test_plaid",
+      "test_언어": "test_lingua",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "mez",
+      "wikt-native/Romansh",
+      {
+        "entry_language": "Romansh",
+        "form": "medius",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "값": [
+      "Valuta",
+      "mw/redirect-value"
+    ],
+    "글쇠판": [
+      "tastatura",
+      "cldr/keyboard"
+    ],
+    "기계": [
+      "maschina",
+      "wikt/machine"
+    ],
+    "나누기": [
+      "divider",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "pajais",
+      "plm/34353/roh-000",
+      {
+        "entry_language_code": "rm",
+        "form": "*pagenses",
+        "language": "la-vul",
+        "relation": "inherited"
+      }
+    ],
+    "넷째": [
+      "quart - all",
+      "number-tables/romansh.htm"
+    ],
+    "단계": [
+      "stadi",
+      "wikt-native/Romansh",
+      {
+        "entry_language": "Romansh",
+        "form": "status",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "단어": [
+      "plaid",
+      "wikt-native/Romansh"
+    ],
+    "더하기": [
+      "plus",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "Utensils",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "dus",
+      "wikt/two",
+      {
+        "entry_language": "Romansh",
+        "form": "duōs",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "밀리초": [
+      "millisecunda",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "direcziun",
+      "plm/27877915/roh-000",
+      {
+        "entry_language_code": "rm",
+        "form": "directio",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "비트": [
+      "bit",
+      "cldr/digital-bit"
+    ],
+    "빼기": [
+      "minus",
+      "cldr/annotation-➖"
+    ],
+    "색": [
+      "calour",
+      "plm/27869143/roh-000"
+    ],
+    "설명": [
+      "Descripziun",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "terz",
+      "plm/28612062/roh-000"
+    ],
+    "수": [
+      "numer",
+      "plm/27917043/roh-000"
+    ],
+    "시간": [
+      "temp",
+      "plm/27951667/roh-000",
+      {
+        "entry_language_code": "rm",
+        "form": "tempus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "암호": [
+      "Pled-clav",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "lingua",
+      "wikt/language",
+      {
+        "entry_language_code": "rm",
+        "form": "lingua",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "예제": [
+      "exaimpel",
+      "wikt-native/Romansh",
+      {
+        "entry_language": "Romansh",
+        "form": "exemplum",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "오른쪽": [
+      "dretg",
+      "wikt/right",
+      {
+        "entry_language_code": "rm",
+        "form": "drictus",
+        "language": "la-lat",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "seniester",
+      "wikt/left"
+    ],
+    "위치": [
+      "li",
+      "plm/28568461/roh-000"
+    ],
+    "이름": [
+      "num",
+      "wikt/name",
+      {
+        "entry_language": "Romansh",
+        "form": "nōmen",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정보": [
+      "infurmaziun",
+      "plm/27901406/roh-000"
+    ],
+    "첫째": [
+      "emprim",
+      "wikt/first"
+    ],
+    "초": [
+      "secunda",
+      "cldr/duration-second",
+      {
+        "entry_language": "Romansh",
+        "form": "secunda",
+        "language": "la-med",
+        "relation": "derived"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판": [
+      "versiun",
+      "wikt/version"
+    ],
+    "판번호": [
+      "Versiun",
+      "mw/version-software-version"
+    ],
+    "폴더": [
+      "dossier",
+      "cldr/annotation-📁"
+    ],
+    "하나": [
+      "ün",
+      "panlex/110/roh-002/63",
+      {
+        "entry_language_code": "rm",
+        "form": "unus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "한쌍": [
+      "pèra",
+      "wikt/pair"
+    ],
+    "함수": [
+      "funcziun",
+      "wikt/function"
+    ],
+    "화소": [
+      "pixel",
+      "cldr/graphics-pixel"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Romansh/mez": {
+      "url": "https://en.wiktionary.org/wiki/mez#Romansh",
+      "language": "rm"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "number-tables/romansh.htm": {
+      "language": "Romansh",
+      "sha256": "6e53175691c2a52eaa7f037182f4c1de032dedac077852fa2d08f1ad9df5fc3a",
+      "url": "https://www.omniglot.com/language/numbers/romansh.htm"
+    },
+    "wikt-native/Romansh/stadi": {
+      "url": "https://en.wiktionary.org/wiki/stadi#Romansh",
+      "language": "rm"
+    },
+    "wikt-native/Romansh/plaid": {
+      "url": "https://en.wiktionary.org/wiki/plaid#Romansh",
+      "language": "rm"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt-native/Romansh/exaimpel": {
+      "url": "https://en.wiktionary.org/wiki/exaimpel#Romansh",
+      "language": "rm"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/version": {
+      "url": "https://en.wiktionary.org/wiki/version#English"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "wikt/function": {
+      "url": "https://en.wiktionary.org/wiki/function#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_plaid",
+      "subject_role": "단어",
+      "attestation": [
+        "plaid",
+        "wikt-native/Romansh"
+      ],
+      "sources": {
+        "wikt-native/Romansh/plaid": {
+          "url": "https://en.wiktionary.org/wiki/plaid#Romansh",
+          "language": "rm"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_lingua",
+      "subject_role": "언어",
+      "attestation": [
+        "lingua",
+        "wikt/language",
+        {
+          "entry_language_code": "rm",
+          "form": "lingua",
+          "language": "la",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

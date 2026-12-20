@@ -9,15 +9,15 @@ public class IZVOR {
         Files.writeString(Fajl, "Hello from WorldOS!\n");
         System.out.print(Files.readString(Fajl));
         SwingUtilities.invokeLater(() -> {
-            JFrame window = new JFrame("WorldOS · OpenJDK · Swing");
-            JButton button = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
-            button.setFont(new Font("Dialog", Font.PLAIN, 24));
-            button.addActionListener(event -> JOptionPane.showMessageDialog(window, "Swing is running inside Linux."));
-            window.add(button);
-            window.setSize(720, 200);
-            window.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-            window.setLocationRelativeTo(null);
-            window.setVisible(true);
+            JFrame prozor = new JFrame("WorldOS · OpenJDK · Swing");
+            JButton dugme = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
+            dugme.setFont(new Font("Dialog", Font.PLAIN, 24));
+            dugme.addActionListener(događaj -> JOptionPane.showMessageDialog(prozor, "Swing is running inside Linux."));
+            prozor.add(dugme);
+            prozor.setSize(720, 200);
+            prozor.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+            prozor.setLocationRelativeTo(null);
+            prozor.setVisible(true);
         });
     }
 }

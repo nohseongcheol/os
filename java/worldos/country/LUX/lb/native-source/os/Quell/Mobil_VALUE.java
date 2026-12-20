@@ -21,7 +21,7 @@ public final class Mobil_VALUE {
     public static native void Préparéieren_Benotzer_App();
     public static native void Benotzer_läschen_Inhalt();
     public static native int Laf_Benotzer_App(int Agab_Adress, int 스택주소);
-    public static native int 밀리초();
+    public static native int Millisekonn();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

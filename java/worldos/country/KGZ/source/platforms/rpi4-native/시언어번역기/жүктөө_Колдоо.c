@@ -11,11 +11,13 @@ int колдонуучу_Баштоо(int 미사용값){
 void *memset(void*자료위치,int символ_коду,size_t 개수){unsigned char*көздөө_жайы_берилмелер=자료위치;while(개수--)*көздөө_жайы_берилмелер++=символ_коду;return 자료위치;}
 void *memcpy(void*көздөө_жайы_берилмелер,const void*сап_берилмелер,size_t 개수){unsigned char*첫째값=көздөө_жайы_берилмелер;const unsigned char*둘째값=сап_берилмелер;while(개수--)*첫째값++=*둘째값++;return көздөө_жайы_берилмелер;}
 /* 게스트 ELF는 16 KiB 이하: 두 이름이 같은 SVC 본문을 복제하지 않게 한다. */
-__attribute__((noinline)) int pk_rectangle(unsigned x_координата,unsigned 세로좌표,unsigned 너비,unsigned 높이,unsigned 색상){return 화면사각형(x_координата,세로좌표,너비,높이,색상);}
+__attribute__((noinline)) int pk_rectangle(unsigned x_координата,unsigned 세로좌표,unsigned эн,unsigned бийиктик,unsigned 색상){return 화면사각형(x_координата,세로좌표,эн,бийиктик,색상);}
 __attribute__((noinline)) unsigned pk_ticks_ms(void){return 사용자호출(7,0,0,0,0,0,0);}
 __attribute__((noinline)) int pk_graphics_wait(void){return 화면키기다리기();}
-int 네모그리기(unsigned 가로,unsigned 세로,unsigned 너비,unsigned 높이,unsigned 색상){return pk_rectangle(가로,세로,너비,높이,색상);}
-unsigned 밀리초(void){return pk_ticks_ms();}
+int 네모그리기(unsigned 가로,unsigned 세로,unsigned эн,unsigned бийиктик,unsigned 색상){return pk_rectangle(가로,세로,эн,бийиктик,색상);}
+unsigned миллисекунд(void){return pk_ticks_ms();}
 int 그림기다리기(void){return pk_graphics_wait();}
 int 화면너비(void){return 화면너비읽기();}
 int 화면높이(void){return 화면높이읽기();}
+
+extern __typeof__(колдонуучу_Баштоо) user_start __attribute__((alias("колдонуучу_Баштоо")));

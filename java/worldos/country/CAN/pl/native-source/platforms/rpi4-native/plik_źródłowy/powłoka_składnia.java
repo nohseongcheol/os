@@ -4,11 +4,11 @@ public final class powłoka_składnia {
     static int[] plik_źródłowy = new int[4 * 4096], Rodzaj_WARTOŚĆ = new int[4 * 128], Uruchom_2 = new int[4 * 128], 끝 = new int[4 * 128];
     static int[] zmienna_nazwa = new int[16 * 32], zmienna_dane = new int[16 * 256], 이름길이 = new int[16], WARTOŚĆ_długość = new int[16];
     static int[] skrypt_WARTOŚĆ = new int[4 * 16384];
-    static int Stan_WARTOŚĆ, 깊이, 쓴수;
+    static int Stan_WARTOŚĆ, Głębia, 쓴수;
     static boolean 연결중, skrypt_Koniec, rozszerzenie_błąd;
     static boolean nazwa_znak(int kod_znaku) { return kod_znaku >= 'a' && kod_znaku <= 'z' || kod_znaku >= 'A' && kod_znaku <= 'Z' || kod_znaku == '_' || kod_znaku >= 128; }
     static boolean 이름뒤(int kod_znaku) { return nazwa_znak(kod_znaku) || kod_znaku >= '0' && kod_znaku <= '9'; }
-    static void błąd(String tekst) { Tablica.입출력전환(0); 단말.Zapis("polecenie analizować_WARTOŚĆ: "); 단말.Zapis(tekst); 단말.문자(10); Stan_WARTOŚĆ = 2; }
+    static void błąd(String tekst) { Tablica.입출력전환(0); terminal.Zapis("polecenie analizować_WARTOŚĆ: "); terminal.Zapis(tekst); terminal.문자(10); Stan_WARTOŚĆ = 2; }
     static int Odczyt(int wpis_ILE_LICZB, int 중첩깊이) {
         int bieżący_INDEKS = 0, suma_ILE_LICZB = 0, baza_stanowisko = 중첩깊이 * 4096, znak_specjalny = 중첩깊이 * 128;
         while (bieżący_INDEKS < wpis_ILE_LICZB) {
@@ -113,10 +113,10 @@ public final class powłoka_składnia {
         return 0;
     }
     static void program_środowisko() {
-        단말.Zapis("HOME=/\nPWD="); Pamięć_Files.bieżący_zapis(); 단말.문자(10);
+        terminal.Zapis("HOME=/\nPWD="); Pamięć_Files.bieżący_zapis(); terminal.문자(10);
         for (int Loop_INDEKS = 0; Loop_INDEKS < 16; Loop_INDEKS++) if (이름길이[Loop_INDEKS] > 0) {
-            for (int wewnętrzne_stanowisko = 0; wewnętrzne_stanowisko < 이름길이[Loop_INDEKS]; wewnętrzne_stanowisko++) Tablica.직렬쓰기(zmienna_nazwa[Loop_INDEKS * 32 + wewnętrzne_stanowisko]); 단말.문자('=');
-            for (int wewnętrzne_stanowisko = 0; wewnętrzne_stanowisko < WARTOŚĆ_długość[Loop_INDEKS]; wewnętrzne_stanowisko++) Tablica.직렬쓰기(zmienna_dane[Loop_INDEKS * 256 + wewnętrzne_stanowisko]); 단말.문자(10);
+            for (int wewnętrzne_stanowisko = 0; wewnętrzne_stanowisko < 이름길이[Loop_INDEKS]; wewnętrzne_stanowisko++) Tablica.직렬쓰기(zmienna_nazwa[Loop_INDEKS * 32 + wewnętrzne_stanowisko]); terminal.문자('=');
+            for (int wewnętrzne_stanowisko = 0; wewnętrzne_stanowisko < WARTOŚĆ_długość[Loop_INDEKS]; wewnętrzne_stanowisko++) Tablica.직렬쓰기(zmienna_dane[Loop_INDEKS * 256 + wewnętrzne_stanowisko]); terminal.문자(10);
         }
     }
     static void Wykonaj_polecenie(int[] dane_TABLICA, int 시작변위, int wpis_ILE_LICZB, int 중첩깊이) {
@@ -155,7 +155,7 @@ public final class powłoka_składnia {
                         if (입출력바꿈 == 0) 셸입출력.plik_wejściowy = 처리값; else 셸입출력.plik_wyjściowy = 처리값;
                     }
                     셸입출력.Zezwalaj_interakcyjny = 중첩깊이 == 0 && 읽는자리 == 0 && Dalej_stanowisko == suma_ILE_LICZB;
-                    깊이 = 중첩깊이; polecenie_interpreter.WYNIK = 0; Tablica.입출력전환(1);
+                    Głębia = 중첩깊이; polecenie_interpreter.WYNIK = 0; Tablica.입출력전환(1);
                     polecenie_interpreter.polecenie();
                     Tablica.interpretator_poleceń(3);
                     int 반환값 = polecenie_interpreter.WYNIK, Stream_błąd = 셸입출력.awaria_WARTOŚĆ;
@@ -171,8 +171,8 @@ public final class powłoka_składnia {
         }
     }
     static void Wykonaj_Plik() {
-        if (polecenie_interpreter.token_ILE_LICZB != 2 || 깊이 >= 3) { polecenie_interpreter.WYNIK = 2; 단말.Zapis("사용법: sh nazwa_pliku (zagnieżdżenie_WARTOŚĆ 깊이 <= 3)\n"); return; }
-        int 중첩깊이 = 깊이 + 1, 처리값 = polecenie_interpreter.ścieżka_2(1); if (처리값 >= 0) 처리값 = Pamięć_Files.Otwórz(0);
+        if (polecenie_interpreter.token_ILE_LICZB != 2 || Głębia >= 3) { polecenie_interpreter.WYNIK = 2; terminal.Zapis("사용법: sh nazwa_pliku (zagnieżdżenie_WARTOŚĆ Głębia <= 3)\n"); return; }
+        int 중첩깊이 = Głębia + 1, 처리값 = polecenie_interpreter.ścieżka_2(1); if (처리값 >= 0) 처리값 = Pamięć_Files.Otwórz(0);
         if (처리값 < 0) { polecenie_interpreter.błąd(처리값); return; }
         int wpis_ILE_LICZB = 0, bajt_dane;
         while ((bajt_dane = Pamięć_Files.Odczyt(처리값)) != 256 && bajt_dane >= 0 && wpis_ILE_LICZB < 16384) skrypt_WARTOŚĆ[중첩깊이 * 16384 + wpis_ILE_LICZB++] = bajt_dane;
@@ -182,6 +182,6 @@ public final class powłoka_składnia {
             int prawidłowy_długość = Koniec_stanowisko - 읽는자리; if (prawidłowy_długość > 0 && skrypt_WARTOŚĆ[중첩깊이 * 16384 + Koniec_stanowisko - 1] == 13) prawidłowy_długość--;
             Wykonaj_polecenie(skrypt_WARTOŚĆ, 중첩깊이 * 16384 + 읽는자리, prawidłowy_długość, 중첩깊이); 읽는자리 = Koniec_stanowisko + 1;
         }
-        polecenie_interpreter.WYNIK = Stan_WARTOŚĆ; skrypt_Koniec = false; 깊이 = 중첩깊이 - 1;
+        polecenie_interpreter.WYNIK = Stan_WARTOŚĆ; skrypt_Koniec = false; Głębia = 중첩깊이 - 1;
     }
 }

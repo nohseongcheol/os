@@ -23,16 +23,16 @@ def huts_lêer(Pad):
 def 점검():
     for Naam in ('vendor/wolfssh', 'vendor/wolfssl', 'afstands_VALUE/user_settings.h'):
         if (Project_wortel / Naam).exists():
-            raise SystemExit('COSL 배포 Stop: 이전 GPL afstands_VALUE 구현이 bron_boom 트리에 남아 있습니다: ' + Naam)
+            raise SystemExit('COSL Verdeling Stop: 이전 GPL afstands_VALUE 구현이 bron_boom 트리에 남아 있습니다: ' + Naam)
     bedraad_VALUE = (Project_wortel / 'Netwerk_Stapel/bedraad_Netwerk.c').read_text()
     if 'BSD-2-Clause AND BSD-4-Clause' not in bedraad_VALUE or 'SPDX-License-Identifier: GPL' in bedraad_VALUE:
-        raise SystemExit('COSL 배포 Stop: BSD GENET 구현·고지 verifieer 필요')
+        raise SystemExit('COSL Verdeling Stop: BSD GENET 구현·고지 verifieer 필요')
     for Naam in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
         if not (bewaarplek_wortel / Naam).is_file():
-            raise SystemExit('COSL 배포 고지 없음: ' + Naam)
+            raise SystemExit('COSL Verdeling 고지 없음: ' + Naam)
     simbool_VALUE = subprocess.check_output(['aarch64-linux-gnu-nm', str(Project_wortel / 'build/kernel.elf')]).decode()
     if re.search(r'\b(?:wolfSSH_|wolfSSL_|wc_[A-Z])\w*', simbool_VALUE):
-        raise SystemExit('COSL 배포 Stop: 커널에 이전 GPL wagwoord_VALUE/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
+        raise SystemExit('COSL Verdeling Stop: 커널에 이전 GPL wagwoord_VALUE/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
     for Naam in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
         if not re.search(r'\b' + Naam + r'$', simbool_VALUE, re.M):
             raise SystemExit('COSL 대체 구현 누락: ' + Naam)
@@ -53,8 +53,8 @@ def 점검():
 
 def 묶기():
     verslag_VALUE = 점검()
-    배포 = Project_wortel / 'dist'
-    배포.mkdir(exist_ok=True)
+    Verdeling = Project_wortel / 'dist'
+    Verdeling.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='cosl-', dir=str(Project_wortel / 'build')) as 임시:
         Groep_VALUE = Path(임시) / 'jkoros-native-relink'
         Groep_VALUE.mkdir()
@@ -129,13 +129,13 @@ This is a relink kit for one device image. Objects contain the same embedded dev
 key as that image. Keep personal development images and build/remote credentials
 out of public source uploads; provision appropriate images for recipients.
 ''')
-        teiken = 배포 / 'jkoros-native-relink.tar.gz'
+        teiken = Verdeling / 'jkoros-native-relink.tar.gz'
         임시압축 = Path(임시) / teiken.name
         with tarfile.open(str(임시압축), 'w:gz') as Argief_VALUE:
             Argief_VALUE.add(str(Groep_VALUE), arcname=Groep_VALUE.name)
         임시압축.replace(teiken)
     verslag_VALUE['relink_archive_sha256'] = huts_lêer(teiken)
-    (배포 / 'cosl-distribution.json').write_text(json.dumps(verslag_VALUE, ensure_ascii=False, indent=2) + '\n')
+    (Verdeling / 'cosl-distribution.json').write_text(json.dumps(verslag_VALUE, ensure_ascii=False, indent=2) + '\n')
     return teiken
 
 

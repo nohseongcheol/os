@@ -61,18 +61,18 @@ public final class cnewyllyn {
         dilysu(tasg_SUM[1] == 155 && tasg_SUM[2] == 265, 23);
         단말.Ysgrifennu("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int Ar_i_fyny_safle, int 너비, int 높이, int 색) {
-        for (int Y_cyfesuryn = Ar_i_fyny_safle; Y_cyfesuryn < Ar_i_fyny_safle + 높이; Y_cyfesuryn++)
-            for (int cyfesuryn_x = 가로; cyfesuryn_x < 가로 + 너비; cyfesuryn_x++) bwrdd.화면점(cyfesuryn_x, Y_cyfesuryn, 색);
+    static void cyfongl(int 가로, int Ar_i_fyny_safle, int lled, int uchder, int lliw) {
+        for (int Y_cyfesuryn = Ar_i_fyny_safle; Y_cyfesuryn < Ar_i_fyny_safle + uchder; Y_cyfesuryn++)
+            for (int cyfesuryn_x = 가로; cyfesuryn_x < 가로 + lled; cyfesuryn_x++) bwrdd.화면점(cyfesuryn_x, Y_cyfesuryn, lliw);
     }
-    static void 화면() {
+    static void Sgrin() {
         if (bwrdd.화면준비() == 0) { 단말.Ysgrifennu("FRAMEBUFFER unavailable\n"); return; }
-        사각형(0, 0, bwrdd.화면너비(), bwrdd.화면높이(), 0x302018);
-        사각형(40, 40, 560, 400, 0xefe8e2);
-        사각형(40, 40, 560, 40, 0x905020);
-        사각형(60, 110, 240, 140, 0x90b050);
-        사각형(320, 110, 260, 140, 0xd0a040);
-        사각형(60, 290, 520, 120, 0xd8d0c8);
+        cyfongl(0, 0, bwrdd.화면너비(), bwrdd.화면높이(), 0x302018);
+        cyfongl(40, 40, 560, 400, 0xefe8e2);
+        cyfongl(40, 40, 560, 40, 0x905020);
+        cyfongl(60, 110, 240, 140, 0x90b050);
+        cyfongl(320, 110, 260, 140, 0xd0a040);
+        cyfongl(60, 290, 520, 120, 0xd8d0c8);
         단말.Ysgrifennu("FRAMEBUFFER PASS "); 단말.수(bwrdd.화면너비()); 단말.문자('x');
         단말.수(bwrdd.화면높이()); 단말.Ysgrifennu(" RGB32 (drawing only)\n");
     }
@@ -115,7 +115,7 @@ public final class cnewyllyn {
         계산시험();
         씨시험();
         작업시험();
-        화면();
+        Sgrin();
         사용자시험();
         통신시험();
         단말.Ysgrifennu("NATIVE READY\n");

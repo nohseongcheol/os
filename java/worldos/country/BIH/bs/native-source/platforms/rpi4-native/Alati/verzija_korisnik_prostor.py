@@ -34,7 +34,7 @@ def Create_korisnik_prostor(koijen_put, 저장소경로, 시언어번역기, 시
         klasa_put = Path(작업경로)
         Izvrši_komanda(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', klasa_put, '-sourcepath', klasa_put, '-d', klasa_put] +
-            [podaci_položaj for podaci_položaj in sorted((저장소경로 / 'os/korisnik/자바').glob('*.java')) if podaci_položaj.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [podaci_položaj for podaci_položaj in sorted((저장소경로 / 'os/korisnik/Java').glob('*.java')) if podaci_položaj.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         Izvrši_komanda(['sh', 저장소경로 / 'compiler/미리번역.sh', '--entry', 'alatka_unos.Pokreni',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(klasa_put.glob('*.class')))
     압축해제경로 = koijen_put / 'vendor/uzlib'

@@ -65,7 +65,7 @@ def 실행():
         assert hashlib.sha256(다른매체.read_bytes()).hexdigest() == 이전
         결과['foreign_disk_unchanged'] = True
     (위치 / 'build/보존시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
-    print('PASS: POSIX fsync/IDE 저장/ISO 재부팅/검사합 복구/다른 매체 비변경', flush=True)
+    print('PASS: POSIX fsync/IDE 저장/ISO 재부팅/sjekksum 복구/다른 매체 비변경', flush=True)
 
 if __name__ == '__main__':
     실행()

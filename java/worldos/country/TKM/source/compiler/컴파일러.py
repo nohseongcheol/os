@@ -23,9 +23,9 @@ class 자료읽기:
     def Oka(자신, dowamlylyk_baha):
         if dowamlylyk_baha < 0 or 자신.위치 + dowamlylyk_baha > len(자신.maglumat):
             raise 컴파일오류('잘린 klas_baha 또는 buýruk maglumat')
-        결과 = 자신.maglumat[자신.위치:자신.위치 + dowamlylyk_baha]
+        netije = 자신.maglumat[자신.위치:자신.위치 + dowamlylyk_baha]
         자신.위치 += dowamlylyk_baha
-        return 결과
+        return netije
 
     def 수(자신, format_baha):
         return struct.unpack('>' + format_baha, 자신.Oka(struct.calcsize('>' + format_baha)))[0]
@@ -90,34 +90,34 @@ class klas_baha:
         return 자신.klas_at(eýe_baha), 자신.문자(Ad), 자신.문자(format_baha)
 
     def 속성읽기(자신, okyjy_baha):
-        결과 = {}
+        netije = {}
         for _ in range(okyjy_baha.수('H')):
             Ad = 자신.문자(okyjy_baha.수('H'))
-            결과[Ad] = okyjy_baha.Oka(okyjy_baha.수('I'))
-        return 결과
+            netije[Ad] = okyjy_baha.Oka(okyjy_baha.수('I'))
+        return netije
 
     def 멤버읽기(자신, okyjy_baha):
-        결과 = []
+        netije = []
         for _ in range(okyjy_baha.수('H')):
             ygtyýarlylyk_girizmeklik = okyjy_baha.수('H')
             Ad = 자신.문자(okyjy_baha.수('H'))
             format_baha = 자신.문자(okyjy_baha.수('H'))
-            결과.append((ygtyýarlylyk_girizmeklik, Ad, format_baha, 자신.속성읽기(okyjy_baha)))
-        return 결과
+            netije.append((ygtyýarlylyk_girizmeklik, Ad, format_baha, 자신.속성읽기(okyjy_baha)))
+        return netije
 
 
 def 형식읽기(setir_baha_6ca8363c):
-    결과 = []
+    netije = []
     위치 = 0
     while 위치 < len(setir_baha_6ca8363c):
         for format_baha in ('Ljava/lang/String;', '[I', 'I', 'Z', 'B', 'C', 'S', 'V'):
             if setir_baha_6ca8363c.startswith(format_baha, 위치):
-                결과.append(format_baha)
+                netije.append(format_baha)
                 위치 += len(format_baha)
                 break
         else:
             raise 컴파일오류('지원하지 않는 maglumatlaryň_görnüşi: ' + setir_baha_6ca8363c)
-    return 결과
+    return netije
 
 
 def 함수형식(서술):

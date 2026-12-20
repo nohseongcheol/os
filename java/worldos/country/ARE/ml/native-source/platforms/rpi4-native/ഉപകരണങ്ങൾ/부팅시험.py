@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""വാസ്തവമായ_ഡാറ്റാ raspi4b 부팅, UART 입력, 재실행, framebuffer 픽셀을 검사한다."""
+"""വാസ്തവമായ_ഡാറ്റാ raspi4b 부팅, UART ഇന്പുട്ട്, 재실행, framebuffer 픽셀을 검사한다."""
 import hashlib
 import json
 from pathlib import Path
@@ -192,7 +192,7 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             ഷെല്('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             ഡ്രോയിംഗ്_പാത = 출력결과 / 'java-framebuffer'; ഡ്രോയിംഗ്_പാത.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം / 'dist/jkoros-native-korean.jar'), '-d', str(ഡ്രോയിംഗ്_പാത), str(പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം / 'dist/jkoros-native-korean.jar'), '-d', str(ഡ്രോയിംഗ്_പാത), str(പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം / '시험/ജാവ/화면시험.java')])
             അപ്_ലോഡ്_ഫയലുകൾ('화면시험.class', (ഡ്രോയിംഗ്_പാത / '화면시험.class').read_bytes())
             ഷെല്('java 화면시험', ['화면 ക്ലിപ്പ് നിരസിക്കുക_മൂല്യം', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             ഷെല്('rm 화면시험.class', [])

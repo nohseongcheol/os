@@ -9,29 +9,29 @@ import tempfile
 from 사용자통신시험 import 가상기계
 
 स्थिति = Path(__file__).resolve().parents[1]
-명세 = importlib.util.spec_from_file_location('매체도구', स्थिति / '도구/저장매체만들기.py')
+명세 = importlib.util.spec_from_file_location('매체도구', स्थिति / 'उपकरण/저장매체만들기.py')
 매체도구 = importlib.util.module_from_spec(명세)
 명세.loader.exec_module(매체도구)
 
-def 편집(기계, 내용):
+def संपादन(기계, विषय):
     चलाबू = len(기계.기록)
-    기계.직렬.sendall(('edit note.txt\n' + 내용 + '\n.save\n').encode())
+    기계.직렬.sendall(('edit note.txt\n' + विषय + '\n.save\n').encode())
     return 기계.기다림('jkoros> ', चलाबू)
 
 def 실행():
-    결과 = {}
+    नतीजा = {}
     with tempfile.TemporaryDirectory(prefix='jkoros-store-') as 임시:
         매체 = Path(임시) / 'files.img'
         매체도구.만들기(매체)
         기계 = 가상기계(स्थिति / 'build/kernel.elf', 저장매체=매체)
         try:
             기계.कमांड('run posixstore', ['POSIX FSYNC PASS', 'Exit: 0'])
-            편집(기계, 'generation-one')
+            संपादन(기계, 'generation-one')
             기계.कमांड('sync', ['Sync: 0'])
-            편집(기계, 'generation-two')
+            संपादन(기계, 'generation-two')
             기계.कमांड('sync', ['Sync: 0'])
-            편집(기계, 'unsynced-three')
-            결과['save'] = 기계.기록.decode('utf-8', 'replace')
+            संपादन(기계, 'unsynced-three')
+            नतीजा['save'] = 기계.기록.decode('utf-8', 'replace')
         finally:
             기계.बन्न_करू()
         기계 = 가상기계(स्थिति / 'build/kernel.iso', 'iso', 저장매체=매체)
@@ -39,7 +39,7 @@ def 실행():
             आउटपुट = 기계.कमांड('cat note.txt', ['generation-two'])
             assert 'unsynced-three' not in आउटपुट
             기계.कमांड('cat stored.txt', ['saved-from-C'])
-            결과['restore'] = 기계.기록.decode('utf-8', 'replace')
+            नतीजा['restore'] = 기계.기록.decode('utf-8', 'replace')
         finally:
             기계.बन्न_करू()
         자료 = bytearray(매체.read_bytes())
@@ -51,7 +51,7 @@ def 실행():
         try:
             기계.कमांड('cat note.txt', ['generation-one'])
             기계.कमांड('cat stored.txt', ['saved-from-C'])
-            결과['checksum_fallback'] = 기계.기록.decode('utf-8', 'replace')
+            नतीजा['checksum_fallback'] = 기계.기록.decode('utf-8', 'replace')
         finally:
             기계.बन्न_करू()
         다른매체 = Path(임시) / 'foreign.img'
@@ -63,8 +63,8 @@ def 실행():
         finally:
             기계.बन्न_करू()
         assert hashlib.sha256(다른매체.read_bytes()).hexdigest() == 이전
-        결과['foreign_disk_unchanged'] = True
-    (स्थिति / 'build/보존시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+        नतीजा['foreign_disk_unchanged'] = True
+    (स्थिति / 'build/보존시험.json').write_text(json.dumps(नतीजा, ensure_ascii=False, indent=2))
     print('PASS: POSIX fsync/IDE 저장/ISO 재부팅/검사합 복구/다른 매체 비변경', flush=True)
 
 if __name__ == '__main__':

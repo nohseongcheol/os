@@ -51,5 +51,942 @@
     "etymology_review": "pending",
     "whole_roles": 1095,
     "pending_roles": 2553
+  },
+  "residual_names": {
+    "global_roles": {
+      "가운데": "миёна",
+      "개발": "пешрафт",
+      "거리": "масофа",
+      "결과": "натиҷа",
+      "까닭": "сабаб",
+      "너비": "бар",
+      "넷째": "чаҳорум",
+      "높이": "баландӣ",
+      "다섯째": "панҷум",
+      "둘": "ду",
+      "둘째": "дуюм",
+      "문서": "санадҳо",
+      "사각형": "росткунҷа",
+      "색": "ранг",
+      "설명": "Тавсифот",
+      "성공": "муваффақият",
+      "셋째": "сеюм",
+      "시간": "замон",
+      "예제": "мисол",
+      "오른쪽": "рост",
+      "왼쪽": "чап",
+      "위치": "макон",
+      "첫째": "аввал",
+      "초": "сония",
+      "최소": "камаш",
+      "판번호": "Нусха",
+      "하나": "як",
+      "한쌍": "ҷуфт",
+      "화면": "экран",
+      "간격": "Фосилагузорӣ",
+      "나누기": "аломати_вазнини_тақсим",
+      "나라": "кишвар",
+      "더하기": "аломати_вазнини_ҷамъ",
+      "뜻": "маънӣ",
+      "량": "адад",
+      "방향": "Самт",
+      "변환": "Табдил_додан",
+      "빼기": "аломати_вазнини_тарҳ",
+      "속도": "зудӣ",
+      "접두": "пешванд",
+      "지금": "Ҳозир",
+      "채움": "Пуркунӣ",
+      "후보": "номзад",
+      "test_낱말": "test_калима",
+      "test_언어": "test_забон",
+      "거짓": "ҚАЛБАКӢ",
+      "계속": "Давом_додан",
+      "깊이": "Умқ",
+      "다음": "Навбатӣ",
+      "뒤로": "Бозгашт",
+      "모듈": "Модул",
+      "새라이브러리": "Китобхонаи_нав",
+      "수정": "Ислоҳкунӣ",
+      "아래": "Поён",
+      "위": "Боло",
+      "입력": "Дохилкунӣ",
+      "입력줄": "Сатри_дохилкунӣ",
+      "자바": "Java",
+      "지우기": "Нест_кардан",
+      "참": "ҲАҚҚОНӢ",
+      "최대": "Максимум",
+      "통신": "Алоқа",
+      "특수": "Махсус",
+      "파이썬": "Python",
+      "표": "Ҷадвал",
+      "플래그": "Ливоҳо",
+      "합": "Ҳамагӣ",
+      "환경": "Муҳит"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "миёна",
+      "wikt/middle",
+      {
+        "entry_language_code": "tg",
+        "form": "مِیَانَه",
+        "language": "fa-cls",
+        "relation": "inherited"
+      }
+    ],
+    "간격": [
+      "Фосилагузорӣ",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "개발": [
+      "пешрафт",
+      "wikt/development"
+    ],
+    "거리": [
+      "масофа",
+      "wikt/distance"
+    ],
+    "거짓": [
+      "ҚАЛБАКӢ",
+      "ui/libreoffice/6b1ce6e34b2305b9"
+    ],
+    "결과": [
+      "натиҷа",
+      "wikt/result"
+    ],
+    "계속": [
+      "Давом додан",
+      "commonvoice/tg/pages/contribute/common.ftl#continue"
+    ],
+    "글쇠판": [
+      "клавиатура",
+      "cldr/keyboard",
+      {
+        "entry_language_code": "tg",
+        "form": "клавиату́ра",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "깊이": [
+      "Умқ",
+      "ui/libreoffice/81f12a100b2e348a"
+    ],
+    "까닭": [
+      "сабаб",
+      "wikt/cause",
+      {
+        "entry_language": "Tajik",
+        "form": "سبب",
+        "language": "fa-cls",
+        "relation": "inherited"
+      }
+    ],
+    "나누기": [
+      "аломати вазнини тақсим",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "кишвар",
+      "wikt-native/Tajik",
+      {
+        "entry_language": "Tajik",
+        "form": "کِشْوَر",
+        "language": "fa-cls",
+        "relation": "inherited"
+      }
+    ],
+    "너비": [
+      "бар",
+      "wd/P2049"
+    ],
+    "넷째": [
+      "чаҳорум",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "баландӣ",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "панҷум",
+      "wikt/fifth",
+      {
+        "entry_language": "Tajik",
+        "form": "پَنْجُم",
+        "language": "fa-cls",
+        "relation": "inherited"
+      }
+    ],
+    "다음": [
+      "Навбатӣ",
+      "commonvoice/tg/pages/demo.ftl#card-button-next"
+    ],
+    "닫기": [
+      "Пӯшидан",
+      "ui/gtk/5aed754f0aa692e2",
+      {
+        "entry_language_code": "tg",
+        "form": "پوشِیدَن",
+        "language": "fa-cls",
+        "relation": "inherited"
+      }
+    ],
+    "더하기": [
+      "аломати вазнини ҷамъ",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "Абзорҳо",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "ду",
+      "wikt/two",
+      {
+        "entry_language": "Tajik",
+        "form": "دُو",
+        "language": "fa-cls",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "дуюм",
+      "wikt/second",
+      {
+        "entry_language": "Tajik",
+        "form": "دُوُم",
+        "language": "fa-cls",
+        "relation": "inherited"
+      }
+    ],
+    "뒤로": [
+      "Бозгашт",
+      "commonvoice/tg/pages/demo.ftl#card-button-back"
+    ],
+    "뜻": [
+      "маънӣ",
+      "wikt-native/Tajik",
+      {
+        "entry_language": "Tajik",
+        "form": "مَعْنِی",
+        "language": "fa-cls",
+        "relation": "inherited"
+      }
+    ],
+    "량": [
+      "адад",
+      "plm/28558354/tgk-000",
+      {
+        "entry_language_code": "tg",
+        "form": "عَدَد",
+        "language": "fa-cls",
+        "relation": "inherited"
+      }
+    ],
+    "모듈": [
+      "Модул",
+      "ui/libreoffice/b5a5584c934aaa8f"
+    ],
+    "문서": [
+      "санадҳо",
+      "wikt/documentation"
+    ],
+    "방향": [
+      "Самт",
+      "ui/gtk/60041dd87409b06f"
+    ],
+    "변환": [
+      "Табдил додан",
+      "ui/gtk/c3d9f540b5890330"
+    ],
+    "빼기": [
+      "аломати вазнини тарҳ",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "росткунҷа",
+      "wikt/rectangle"
+    ],
+    "새라이브러리": [
+      "Китобхонаи нав",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "색": [
+      "ранг",
+      "wd/Q1075",
+      {
+        "entry_language": "Tajik",
+        "form": "رَنْگ",
+        "language": "fa-cls",
+        "relation": "inherited"
+      }
+    ],
+    "설명": [
+      "Тавсифот",
+      "mw/listfiles_description"
+    ],
+    "설정": [
+      "Танзимот",
+      "ui/gtk/2762d4edf524f1a9"
+    ],
+    "성공": [
+      "муваффақият",
+      "wikt/success",
+      {
+        "entry_language": "Tajik",
+        "form": "مُوَفَّقِیَّت",
+        "language": "fa-cls",
+        "relation": "inherited"
+      }
+    ],
+    "셋째": [
+      "сеюм",
+      "wikt/third",
+      {
+        "entry_language": "Tajik",
+        "form": "سِوُم",
+        "language": "fa-cls",
+        "relation": "inherited"
+      }
+    ],
+    "속도": [
+      "зудӣ",
+      "plm/28602793/tgk-000"
+    ],
+    "수정": [
+      "Ислоҳкунӣ",
+      "ui/libreoffice/e7f16165711fa81c"
+    ],
+    "시간": [
+      "замон",
+      "wikt/time"
+    ],
+    "아래": [
+      "Поён",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "예제": [
+      "мисол",
+      "wikt/example"
+    ],
+    "오류": [
+      "Хато",
+      "ui/gtk/dc45e90c35588b8b"
+    ],
+    "오른쪽": [
+      "рост",
+      "wikt/right",
+      {
+        "entry_language_code": "tg",
+        "form": "رَاسْت",
+        "language": "fa-cls",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "чап",
+      "wikt/left"
+    ],
+    "위": [
+      "Боло",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "위치": [
+      "макон",
+      "wikt/position",
+      {
+        "entry_language_code": "tg",
+        "form": "مَکَان",
+        "language": "fa-cls",
+        "relation": "inherited"
+      }
+    ],
+    "입력": [
+      "Дохилкунӣ",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "입력줄": [
+      "Сатри дохилкунӣ",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "пешванд",
+      "wikt-native/Tajik",
+      {
+        "entry_language": "Tajik",
+        "form": "پیشْوَنْد",
+        "language": "fa-cls",
+        "relation": "inherited"
+      }
+    ],
+    "지금": [
+      "Ҳозир",
+      "ui/gtk/14b30289393fb03b"
+    ],
+    "지우기": [
+      "Нест кардан",
+      "commonvoice/tg/pages/common.ftl#delete"
+    ],
+    "참": [
+      "ҲАҚҚОНӢ",
+      "ui/libreoffice/9f9fa95c9ef33971"
+    ],
+    "채움": [
+      "Пуркунӣ",
+      "ui/gtk/fa54b9a80dc68ae8"
+    ],
+    "첫째": [
+      "аввал",
+      "wikt/first",
+      {
+        "entry_language": "Tajik",
+        "form": "اَوَّل",
+        "language": "fa-cls",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "сония",
+      "wd/Q11574",
+      {
+        "entry_language": "Tajik",
+        "form": "ثَانِْیَه",
+        "language": "fa-cls",
+        "relation": "inherited"
+      }
+    ],
+    "최대": [
+      "Максимум",
+      "ui/libreoffice/d9b6bb85e0bebf57"
+    ],
+    "최소": [
+      "камаш",
+      "wikt/minimum"
+    ],
+    "통신": [
+      "Алоқа",
+      "ui/libreoffice/38d789ae55867e43"
+    ],
+    "특수": [
+      "Махсус",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Нусха",
+      "mw/version-software-version"
+    ],
+    "표": [
+      "Ҷадвал",
+      "ui/libreoffice/976fe587f6e22673"
+    ],
+    "플래그": [
+      "Ливоҳо",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "하나": [
+      "як",
+      "wikt/one",
+      {
+        "entry_language": "Tajik",
+        "form": "یَک",
+        "language": "fa-cls",
+        "relation": "inherited"
+      }
+    ],
+    "한쌍": [
+      "ҷуфт",
+      "wikt/pair",
+      {
+        "entry_language_code": "tg",
+        "form": "*yuxtáh",
+        "language": "ira-pro",
+        "relation": "inherited"
+      }
+    ],
+    "합": [
+      "Ҳамагӣ",
+      "ui/libreoffice/31cc81ab3ef514dc"
+    ],
+    "화면": [
+      "экран",
+      "wikt/screen"
+    ],
+    "환경": [
+      "Муҳит",
+      "ui/libreoffice/d397b7025ae62fa7"
+    ],
+    "후보": [
+      "номзад",
+      "wikt-native/Tajik",
+      {
+        "entry_language": "Tajik",
+        "form": "نَامْزَد",
+        "language": "fa-cls",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/6b1ce6e34b2305b9": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_FALSE",
+      "korean": "거짓",
+      "msgid": "False",
+      "roles": [
+        "거짓"
+      ]
+    },
+    "wikt/result": {
+      "url": "https://en.wiktionary.org/wiki/result#English"
+    },
+    "commonvoice/tg/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/tg/pages/contribute/common.ftl"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "ui/libreoffice/81f12a100b2e348a": {
+      "component": "svx",
+      "context": "extrustiondepthdialog|label2",
+      "korean": "깊이",
+      "msgid": "Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "wikt-native/Tajik/кишвар": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BA%D0%B8%D1%88%D0%B2%D0%B0%D1%80#Tajik",
+      "language": "tg"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "commonvoice/tg/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/tg/pages/demo.ftl"
+    },
+    "ui/gtk/5aed754f0aa692e2": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기",
+      "msgid": "Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/tg/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/tg/pages/demo.ftl"
+    },
+    "wikt-native/Tajik/маънӣ": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BC%D0%B0%D1%8A%D0%BD%D3%A3#Tajik",
+      "language": "tg"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "ui/libreoffice/b5a5584c934aaa8f": {
+      "component": "cui",
+      "context": "STR_MODULE",
+      "korean": "모듈",
+      "msgid": "Module",
+      "roles": [
+        "모듈"
+      ]
+    },
+    "wikt/documentation": {
+      "url": "https://en.wiktionary.org/wiki/documentation#English"
+    },
+    "ui/gtk/60041dd87409b06f": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "ui/gtk/c3d9f540b5890330": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "변환(_C)",
+      "msgid": "_Convert",
+      "roles": [
+        "변환"
+      ]
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/gtk/2762d4edf524f1a9": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "설정",
+      "msgid": "Settings",
+      "roles": [
+        "설정"
+      ]
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "ui/libreoffice/e7f16165711fa81c": {
+      "component": "sfx2",
+      "context": "STR_GID_MODIFY",
+      "korean": "수정",
+      "msgid": "Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "wikt/time": {
+      "url": "https://en.wiktionary.org/wiki/time#English"
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "wikt/example": {
+      "url": "https://en.wiktionary.org/wiki/example#English"
+    },
+    "ui/gtk/dc45e90c35588b8b": {
+      "component": "po",
+      "context": "",
+      "korean": "오류",
+      "msgid": "Error",
+      "roles": [
+        "오류"
+      ]
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "wikt/position": {
+      "url": "https://en.wiktionary.org/wiki/position#English"
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Tajik/пешванд": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BF%D0%B5%D1%88%D0%B2%D0%B0%D0%BD%D0%B4#Tajik",
+      "language": "tg"
+    },
+    "ui/gtk/14b30289393fb03b": {
+      "component": "po",
+      "context": "",
+      "korean": "지금(_N)",
+      "msgid": "_Now",
+      "roles": [
+        "지금"
+      ]
+    },
+    "commonvoice/tg/pages/common.ftl#delete": {
+      "key": "delete",
+      "english": "Delete",
+      "korean": "삭제",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/tg/pages/common.ftl"
+    },
+    "ui/libreoffice/9f9fa95c9ef33971": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_TRUE",
+      "korean": "참",
+      "msgid": "True",
+      "roles": [
+        "참"
+      ]
+    },
+    "ui/gtk/fa54b9a80dc68ae8": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "채움",
+      "msgid": "Fill",
+      "roles": [
+        "채움"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "ui/libreoffice/d9b6bb85e0bebf57": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최대",
+      "msgid": "Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "wikt/minimum": {
+      "url": "https://en.wiktionary.org/wiki/minimum#English"
+    },
+    "ui/libreoffice/38d789ae55867e43": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_COMMUNICATION",
+      "korean": "통신",
+      "msgid": "Communication",
+      "roles": [
+        "통신"
+      ]
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "ui/libreoffice/976fe587f6e22673": {
+      "component": "svx",
+      "context": "RID_RSC_TABWIN_PREFIX",
+      "korean": "표",
+      "msgid": "Table",
+      "roles": [
+        "표"
+      ]
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "ui/libreoffice/31cc81ab3ef514dc": {
+      "component": "svx",
+      "context": "functionmenu|sum",
+      "korean": "합",
+      "msgid": "Sum",
+      "roles": [
+        "합"
+      ]
+    },
+    "wikt/screen": {
+      "url": "https://en.wiktionary.org/wiki/screen#English"
+    },
+    "ui/libreoffice/d397b7025ae62fa7": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_ENVIRONMENT",
+      "korean": "환경",
+      "msgid": "Environment",
+      "roles": [
+        "환경"
+      ]
+    },
+    "wikt-native/Tajik/номзад": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BD%D0%BE%D0%BC%D0%B7%D0%B0%D0%B4#Tajik",
+      "language": "tg"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_калима",
+      "subject_role": "단어",
+      "attestation": [
+        "калима",
+        "wikt-native/Tajik",
+        {
+          "entry_language": "Tajik",
+          "form": "کَلِمَه",
+          "language": "fa-cls",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Tajik/калима": {
+          "url": "https://en.wiktionary.org/wiki/%D0%BA%D0%B0%D0%BB%D0%B8%D0%BC%D0%B0#Tajik",
+          "language": "tg"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_забон",
+      "subject_role": "언어",
+      "attestation": [
+        "забон",
+        "wd/Q34770",
+        {
+          "entry_language": "Tajik",
+          "form": "زَبَان",
+          "language": "fa-cls",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

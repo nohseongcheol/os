@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import Íslenska.자바.*;
+import Íslenska.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -38,16 +38,16 @@ public class 통합시험 {
         ExecutorService starfskraftur_VALUE = Executors.newSingleThreadExecutor();
         try (ServerSocket þjónn_VALUE = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> svara = starfskraftur_VALUE.submit(() -> {
-                try (Socket 소켓 = þjónn_VALUE.accept()) {
-                    BufferedReader Lestur = new BufferedReader(new InputStreamReader(소켓.getInputStream()));
+                try (Socket Sökkull = þjónn_VALUE.accept()) {
+                    BufferedReader Lestur = new BufferedReader(new InputStreamReader(Sökkull.getInputStream()));
                     String Lína;
                     while ((Lína = Lestur.readLine()) != null && !Lína.isEmpty()) {}
                     byte[] meginmál = 문자.부호화(Texti);
-                    소켓.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + meginmál.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
-                    소켓.getOutputStream().write(meginmál);
+                    Sökkull.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + meginmál.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
+                    Sökkull.getOutputStream().write(meginmál);
                 } catch (IOException Villa) { throw new UncheckedIOException(Villa); }
             });
-            sannprófa(통신.TAKE_VALUE(URI.create("http://127.0.0.1:" + þjónn_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(Texti), "HTTP_TCP");
+            sannprófa(Samskipti.TAKE_VALUE(URI.create("http://127.0.0.1:" + þjónn_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(Texti), "HTTP_TCP");
             svara.get(30, TimeUnit.SECONDS);
         } finally { starfskraftur_VALUE.shutdownNow(); }
         sannprófa(new ProcessBuilder("/bin/echo", "Ferli_VALUE").start().waitFor() == 0, "PROCESS");

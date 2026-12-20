@@ -11,11 +11,11 @@ struct sockaddr { sa_family_t sa_family; char sa_data[14]; };
 #define SOL_SOCKET 1
 #define SO_RCVTIMEO 20
 int socket(int 주소체계, int 통신종류, int 규약번호);
-int bind(int 파일서술자, const struct sockaddr *주소, socklen_t 주소길이);
+int bind(int 파일서술자, const struct sockaddr *Adreça, socklen_t 주소길이);
 ssize_t sendto(int 파일서술자, const void *자료, size_t 바이트수, int Paramètres,
-               const struct sockaddr *주소, socklen_t 주소길이);
+               const struct sockaddr *Adreça, socklen_t 주소길이);
 ssize_t recvfrom(int 파일서술자, void *자료, size_t 바이트수, int Paramètres,
-                 struct sockaddr *주소, socklen_t *주소길이);
-int getsockname(int 파일서술자, struct sockaddr *주소, socklen_t *주소길이);
-int setsockopt(int 파일서술자, int 계층, int 설정이름, const void *값, socklen_t 값길이);
+                 struct sockaddr *Adreça, socklen_t *주소길이);
+int getsockname(int 파일서술자, struct sockaddr *Adreça, socklen_t *주소길이);
+int setsockopt(int 파일서술자, int 계층, int 설정이름, const void *Valor, socklen_t 값길이);
 #endif

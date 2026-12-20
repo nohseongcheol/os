@@ -1,4 +1,4 @@
-"""자체 커널의 Lêer·통신·화면 호출과 한국어 uitsondering. 표준 이름은 이 연결부에서만 쓴다."""
+"""자체 커널의 Lêer·Kommunikasie·화면 호출과 한국어 uitsondering. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as bedryfstelsel
 import sys as algemene_taallooptyd
 
@@ -13,10 +13,10 @@ heelgetal = int
 다시시도오류 = 11
 
 class stelsel_fout(OSError):
-    def __init__(자신, INDEX, 설명="bedryfstelsel 작업에 실패했습니다."):
-        super().__init__(INDEX, 설명)
+    def __init__(자신, INDEX, Beskrywing="bedryfstelsel 작업에 실패했습니다."):
+        super().__init__(INDEX, Beskrywing)
         자신.INDEX = INDEX
-        자신.설명 = 설명
+        자신.Beskrywing = Beskrywing
 
 def 운영호출(funksie_VALUE, *인수):
     try:
@@ -40,14 +40,14 @@ def skryf_lêer(Naam, data):
 def verwyder_lêer(Naam):
     return 운영호출(bedryfstelsel.remove, Naam)
 
-def 전문통신열기(접속번호):
-    return 운영호출(bedryfstelsel.udp_open, 접속번호)
+def 전문통신열기(Poortnommer):
+    return 운영호출(bedryfstelsel.udp_open, Poortnommer)
 
-def 전문보내기(종단, 접속번호, data):
-    return 운영호출(bedryfstelsel.udp_send, 종단, 접속번호, data)
+def 전문보내기(종단, Poortnommer, data):
+    return 운영호출(bedryfstelsel.udp_send, 종단, Poortnommer, data)
 
-def 바깥전문보내기(종단, adres, 접속번호, data):
-    return 운영호출(bedryfstelsel.udp_sendto, 종단, adres, 접속번호, data)
+def 바깥전문보내기(종단, adres, Poortnommer, data):
+    return 운영호출(bedryfstelsel.udp_sendto, 종단, adres, Poortnommer, data)
 
 def 전문받기(종단):
     return 운영호출(bedryfstelsel.udp_recv, 종단)
@@ -64,4 +64,4 @@ def 화면크기():
 def 그림기다리기():
     return 운영호출(bedryfstelsel.wait_key)
 
-밀리초 = bedryfstelsel.ticks_ms
+millisekonde = bedryfstelsel.ticks_ms

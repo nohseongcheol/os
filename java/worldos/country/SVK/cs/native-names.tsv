@@ -1,6 +1,7 @@
 original	localized	status
 c문자열	C_řetězec	functional-proposal
 test_switch와재귀	test_SWITCH_A_rekurze	functional-proposal
+test_낱말	test_slovo	functional-proposal
 test_내보내기검증	test_exportovat_ověření	functional-proposal
 test_다른VM이름충돌	test_Jiný_virtuální_počítač_název_kolize	functional-proposal
 test_붙이기유니코드	test_vložit_A_UNICODE	functional-proposal
@@ -27,17 +28,23 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 가변매개함수	variadický_funkce	functional-proposal
 가상기계	virtuální_počítač	functional-proposal
 가상기계들	Virtual_Machines	functional-proposal
+가상상자	SprávceVirtualBoxu	functional-proposal
+가상상자실행	SpuštěníVeVirtualBoxu	functional-proposal
 가상입력도구	virtuální_vstup_nástroj	functional-proposal
 가상주소	virtuální_adresa	functional-proposal
 가상표시장치	virtuální_displej	functional-proposal
 가상호출	virtuální_VOLAT	functional-proposal
+가운데	střed	functional-proposal
 가져오기	VZÍT_HODNOTA	functional-proposal
 가지	větev_HODNOTA	functional-proposal
+가짜상자	NáhradaVirtualBoxu	functional-proposal
+간격	Rozestup	functional-proposal
 감시	monitor_HODNOTA	functional-proposal
 감시경로	monitor_cesta	functional-proposal
 값	HODNOTA	functional-proposal
 값269	HODNOTA_269	functional-proposal
 값길이	HODNOTA_délka	functional-proposal
+개발	vývoj	functional-proposal
 개발꾸러미	Development_Kit	functional-proposal
 개발꾸러미내보내기	exportovat_sada_SDK	functional-proposal
 개발꾸러미번역	sada_SDK_kompilovat	functional-proposal
@@ -53,6 +60,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 객체유효	informační_systémy_platný_objekt	functional-proposal
 객체참조	objekt_odkaz	functional-proposal
 갱신	aktualizovat	functional-proposal
+거리	vzdálenost	functional-proposal
 거부	odmítnout_HODNOTA	functional-proposal
 거짓	NEPRAVDA_HODNOTA	functional-proposal
 검사수	šek_POČET	functional-proposal
@@ -88,6 +96,8 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 경로이름	cesta_název	functional-proposal
 경로인수	cesta_argument	functional-proposal
 경로확인	ověřit_cesta	functional-proposal
+계산	kalkulace	functional-proposal
+계속	Pokračovat	functional-proposal
 계승	faktoriál	functional-proposal
 계층	vrstva_HODNOTA	functional-proposal
 고객	klient_HODNOTA	functional-proposal
@@ -244,6 +254,8 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 길이주소	délka_ODKAZ	functional-proposal
 길이포인터	délka_ukazatel	functional-proposal
 깃발	příznak_HODNOTA	functional-proposal
+깊이	Hloubka	functional-proposal
+까닭	příčina	functional-proposal
 꺼내기	POP_HODNOTA	functional-proposal
 꼬리	chvost_HODNOTA	functional-proposal
 꼬리표들	Značky_Seznam	functional-proposal
@@ -273,8 +285,11 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 끝표시	konec_značka	functional-proposal
 끼워넣기	Vložit	functional-proposal
 나	SEKUNDA_operand	functional-proposal
+나누기	znak_dělení	functional-proposal
 나눔	podíl_KV	functional-proposal
+나눗셈	dělení	functional-proposal
 나라	Country_HODNOTA	functional-proposal
+나중에	Později	functional-proposal
 나형	SEKUNDA_operand_TYP	functional-proposal
 내려받기	stažení	functional-proposal
 내보낼함수	exportovat_metoda	functional-proposal
@@ -285,12 +300,14 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 내용비우기	stříhat_Obsah	functional-proposal
 내용시작	Obsah_START	functional-proposal
 내용자료	vytížení_data	functional-proposal
+너비	šířka	functional-proposal
 넓은글자	široký_znak	functional-proposal
 넘침	přetečení_HODNOTA	functional-proposal
 넘침여부	přetečení	functional-proposal
 네모그리기	kreslit_obdélník	functional-proposal
 네이티브시험	test_nativní	functional-proposal
 네트워크예제	UkázkaSítě	functional-proposal
+넷째	čtvrtý	functional-proposal
 논리곱	A	functional-proposal
 높이	výška_HODNOTA	functional-proposal
 높이값	vyžádáno_výška_HODNOTA	functional-proposal
@@ -301,6 +318,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 다른항목	Jiný_položka	functional-proposal
 다리	most_HODNOTA	functional-proposal
 다리형	most_TYP	functional-proposal
+다섯째	pátý	functional-proposal
 다시	zkusit_znovu_HODNOTA	functional-proposal
 다음	Další_zboží	functional-proposal
 다음가닥	Další_vlákno	functional-proposal
@@ -317,6 +335,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 다음확인	ověřit_Další_zboží	functional-proposal
 단계	fáze_HODNOTA	functional-proposal
 단계수	fáze_POČET	functional-proposal
+단말	terminál	functional-proposal
 단말인가	informační_systémy_Terminál	functional-proposal
 단어	Word_HODNOTA	functional-proposal
 단어값	Word_data	functional-proposal
@@ -340,9 +359,11 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 대화기록	přepis	functional-proposal
 대화허용	Povolit_interaktivní	functional-proposal
 대화형	interaktivní	functional-proposal
+더하기	znak_plus	functional-proposal
 덧붙이기	Připojit_HODNOTA	functional-proposal
 덧붙임	režim_přidávání	functional-proposal
 덧붙임여부	Připojit_f1444605	functional-proposal
+덧셈	sčítání	functional-proposal
 덩이	blok_dat_HODNOTA	functional-proposal
 도구	nástroje	functional-proposal
 도구글자	nástroj_znak	functional-proposal
@@ -390,6 +411,8 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 되돌림저장	kontrolní_bod	functional-proposal
 되돌림주소	adresa_zpětné_smyčky	functional-proposal
 되보내기	zobrazení_výsledků_odezva	functional-proposal
+둘	dva	functional-proposal
+둘째	druhý	functional-proposal
 둘째값	SEKUNDA_HODNOTA	functional-proposal
 둘째글자	SEKUNDA_znak	functional-proposal
 둘째사건	SEKUNDA_událost	functional-proposal
@@ -398,6 +421,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 둘째화면	SEKUNDA_grafické_rozhraní_GUI	functional-proposal
 뒤	BACK_HODNOTA	functional-proposal
 뒤길이	BACK_HODNOTA_délka	functional-proposal
+뒤로	Zpět	functional-proposal
 뒤형	BACK_hodnota	functional-proposal
 듣기	naslouchat_účastník	functional-proposal
 듣는곳	Poslouchám_účastník	functional-proposal
@@ -405,12 +429,14 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 들어온수	Příchozí_POČET	functional-proposal
 들어온연결	Příchozí_kontakt	functional-proposal
 등록	registr_položka	functional-proposal
+등록목록	načtiSeznamRegistrovanýchStrojů	functional-proposal
 따옴표	Citát	functional-proposal
 띠높이	pruh_výška	functional-proposal
 라이브러리	knihovna	functional-proposal
 라이선스검토	licence_revize	functional-proposal
 량	množství_HODNOTA	functional-proposal
 로그	LOGZ_HODNOTA	functional-proposal
+리눅스시작	VstupníBodProcesuLinux	functional-proposal
 마감	konečný_termín_HODNOTA	functional-proposal
 마감시각	konečný_termín_ČAS	functional-proposal
 마디	uzel_HODNOTA	functional-proposal
@@ -468,6 +494,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 명령방식	příkaz_MODE	functional-proposal
 명령시작	příkaz_START	functional-proposal
 명령실행	Provést_prostředí_příkaz	functional-proposal
+명령어	instrukce	functional-proposal
 명령위치	příkaz_pozice	functional-proposal
 명령자료	příkaz_data	functional-proposal
 명령주소	příkaz_ODKAZ	functional-proposal
@@ -515,6 +542,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 묶인주소	mez_ODKAZ	functional-proposal
 묶임	informační_systémy_mez	functional-proposal
 문맥	kontext_HODNOTA	functional-proposal
+문서	Dokumentace	functional-proposal
 문서관리	zpráva_Správce	functional-proposal
 문자값	bod_kódu	functional-proposal
 문자단말	SMS_Terminál	functional-proposal
@@ -536,6 +564,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 미리번역기억조회	AOT_Paměť_VYHLEDAT	functional-proposal
 미리번역실행	AOT_CLR	functional-proposal
 미리번역원문	AOT_zdroj	functional-proposal
+밀리초	milisekunda	functional-proposal
 밀어쓰기	vyprázdnit_výstup	functional-proposal
 밀어올리기	posouvat	functional-proposal
 밑	BASE_HODNOTA	functional-proposal
@@ -582,6 +611,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 받음	přijmout_kontakt	functional-proposal
 방송	vysílat_HODNOTA	functional-proposal
 방식	metoda_MODE	functional-proposal
+방향	Směr	functional-proposal
 배열	pole_HODNOTA	functional-proposal
 배열길이	pole_délka	functional-proposal
 배열돌려주기	Vratka_pole	functional-proposal
@@ -727,6 +757,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 빌드하기	BLD	functional-proposal
 빨강이동	červená_posunout	functional-proposal
 빨이	červená_Kanál_posunout	functional-proposal
+빼기	znak_minus	functional-proposal
 뿌리	kořen_HODNOTA	functional-proposal
 뿌리주소	kořen_ODKAZ	functional-proposal
 사각그림	obdélník_výplň	functional-proposal
@@ -826,7 +857,10 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 상호통신망등록	registr_IP	functional-proposal
 상호통신망받기	dostat_cloud_paket	functional-proposal
 상호통신망처리기	IP_obslužná_rutina	functional-proposal
+새라이브러리	Nová_knihovna	functional-proposal
 새번호	Nové_číslo	functional-proposal
+새이름	Nový_název	functional-proposal
+색	barva	functional-proposal
 색인	VYHLEDAT_INDEX	functional-proposal
 생성	generovat	functional-proposal
 서버	server_HODNOTA	functional-proposal
@@ -850,6 +884,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 선택	výběr_HODNOTA	functional-proposal
 선택기	selektor_a916db4e	functional-proposal
 선택사항	Možnosti	functional-proposal
+설명	Popis	functional-proposal
 설정	Nastavení	functional-proposal
 설정값	Nastavení_HODNOTA	functional-proposal
 설정경로	Nastavení_cesta	functional-proposal
@@ -861,10 +896,12 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 설정확인	ověřit_Nastavení	functional-proposal
 설치	instalovat_HODNOTA	functional-proposal
 설치경로	instalace_cesta	functional-proposal
+성공	úspěch	functional-proposal
 세로	Svislá_pozice	functional-proposal
 세로이동	Svislá	functional-proposal
 세로좌표	Y_souřadnice	functional-proposal
 셈통	čítač_HODNOTA	functional-proposal
+셋째	třetí	functional-proposal
 셸	prostředí	functional-proposal
 셸과터미널	prostředí_A_Terminál	functional-proposal
 셸대기중	prostředí_Čekám	functional-proposal
@@ -886,6 +923,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 소켓	soket_HODNOTA	functional-proposal
 소켓연결	soket_most	functional-proposal
 소켓준비	Připravit_soket	functional-proposal
+속도	rychlost	functional-proposal
 속성	hodnota_atributu	functional-proposal
 속성값	atribut_data	functional-proposal
 속성건너	přeskočit_atribut	functional-proposal
@@ -903,6 +941,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 수동연결	ruční_kontakt	functional-proposal
 수동연결준비	Připravit_ruční_kontakt	functional-proposal
 수들	POČET_Seznam	functional-proposal
+수량	veličina	functional-proposal
 수문자	číslice_znak	functional-proposal
 수신	dostat_HODNOTA	functional-proposal
 수신대기정하기	sada_dostat_TIMEOUT	functional-proposal
@@ -919,6 +958,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 수신흐름	dostat_tok	functional-proposal
 수쓰기	zápis_číslo	functional-proposal
 수용량	zásobník_kapacita	functional-proposal
+수정	Změnit	functional-proposal
 수항목	číslo_položka	functional-proposal
 순서	pořadí_HODNOTA	functional-proposal
 순서들	pořadí_Seznam	functional-proposal
@@ -1050,6 +1090,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 씨시험	test_C	functional-proposal
 씨앗	počáteční_hodnota	functional-proposal
 씨앗상태	přidat_Stav	functional-proposal
+아래	Dole	functional-proposal
 아래경계	MALÁ_mez_HODNOTA	functional-proposal
 아이피	IP_adresa	functional-proposal
 안내문	výzva	functional-proposal
@@ -1098,6 +1139,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 연결다리	most	functional-proposal
 연결닫기	Zavřít_kontakt	functional-proposal
 연결대기한도	backlog	functional-proposal
+연결됨	Připojeno	functional-proposal
 연결요청처리	úchyt_kontakt_žádost	functional-proposal
 연결장치	kontakt_mobilní	functional-proposal
 연결접속번호	port_TCP	functional-proposal
@@ -1143,6 +1185,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 예외종	výjimka_Třída	functional-proposal
 예외참조	výjimka_odkaz	functional-proposal
 예외처리	úchyt_výjimka	functional-proposal
+예제	příklad	functional-proposal
 오류	chyba	functional-proposal
 오류값	kód_chyby	functional-proposal
 오류번호	číslo_chyby	functional-proposal
@@ -1173,6 +1216,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 왼	ZLEVA_HODNOTA	functional-proposal
 왼경계	ZLEVA_mez_HODNOTA	functional-proposal
 왼올림	posunout_ZLEVA	functional-proposal
+왼쪽	levý	functional-proposal
 요구	požadavek_HODNOTA	functional-proposal
 요소	prvek_HODNOTA	functional-proposal
 요약	souhrn_HODNOTA	functional-proposal
@@ -1228,6 +1272,8 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 원소형식	součást	functional-proposal
 원천	starší_verze_zdroj	functional-proposal
 원천파일	starší_verze_zdroj_Files	functional-proposal
+웹	Web	functional-proposal
+위	Nahoře	functional-proposal
 위경계	VELKÁ_mez	functional-proposal
 위쪽기억크기	VELKÁ_Paměť_změnit_velikost	functional-proposal
 위치	pozice	functional-proposal
@@ -1250,6 +1296,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 유효무리식별자	efektivní_ID_skupiny	functional-proposal
 유효사용자식별자	efektivní_ID_uživatele	functional-proposal
 유효함	platný	functional-proposal
+음수	Záporné	functional-proposal
 응답	odezva	functional-proposal
 응답길이	odpověď_délka	functional-proposal
 응답끝점	odpověď_účastník	functional-proposal
@@ -1303,6 +1350,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 이전토막	Předchozí_blok_dat	functional-proposal
 이전항목	Předchozí	functional-proposal
 이파일대응	mapování_souborů	functional-proposal
+이후	Vpravo	functional-proposal
 인수	argumenty	functional-proposal
 인수기억	argument_Paměť	functional-proposal
 인수목록	argument_Seznam	functional-proposal
@@ -1336,6 +1384,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 읽기작업	Čtenář	functional-proposal
 읽기전용	jen_pro_čtení_HODNOTA	functional-proposal
 읽기전용값	jen_pro_čtení_KÓD	functional-proposal
+읽은값	přečtenáHodnota	functional-proposal
 임시파일	dočasný_soubor	functional-proposal
 입력	vstup_HODNOTA	functional-proposal
 입력값	vstup_argument_HODNOTA	functional-proposal
@@ -1390,6 +1439,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 자리	poziční_index	functional-proposal
 자리값	INDEX_HODNOTA	functional-proposal
 자릿값	číslice	functional-proposal
+자바	Java	functional-proposal
 자바가상기계시험	test_JVM	functional-proposal
 자바개발환경	Java_IDE	functional-proposal
 자식	dítě_HODNOTA	functional-proposal
@@ -1513,6 +1563,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 접근값	přístup_HODNOTA	functional-proposal
 접근권한	oprávnění	functional-proposal
 접근표시	přístup_značka	functional-proposal
+접두	Prefix	functional-proposal
 접면수	rozhraní_POČET	functional-proposal
 접속	kontakt_e05f319b	functional-proposal
 접속번호	číslo_portu	functional-proposal
@@ -1552,6 +1603,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 제어연결	řízení	functional-proposal
 제어열처리	úchyt_řízení_SEQUENCE	functional-proposal
 제이코로스	JSvkOS	functional-proposal
+제한	Limit	functional-proposal
 제한시간	časový_limit	functional-proposal
 조건	podmínka	functional-proposal
 조립	sestavit_HODNOTA	functional-proposal
@@ -1601,6 +1653,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 주소길이주소	ODKAZ_délka_ODKAZ	functional-proposal
 주소문자	ODKAZ_znak	functional-proposal
 주소바이트	ODKAZ_bajt	functional-proposal
+주소범위	Rozsah_adres	functional-proposal
 주소변환제어	ODKAZ_převod_řízení	functional-proposal
 주소설정	sada_ODKAZ	functional-proposal
 주소쓰기	zápis_ODKAZ	functional-proposal
@@ -1675,6 +1728,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 쪽크기	velikost_stránky	functional-proposal
 쪽표	stránka_tabulka	functional-proposal
 차례	SEQUENCE_HODNOTA	functional-proposal
+차이	rozdíl	functional-proposal
 참	PRAVDA_HODNOTA	functional-proposal
 참거짓	logický_HODNOTA	functional-proposal
 참조	odkaz	functional-proposal
@@ -1714,6 +1768,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 처리차례	zpracování_pořadí	functional-proposal
 처리한도	rozpočet	functional-proposal
 첨자	dolní_index_HODNOTA	functional-proposal
+첫째	první	functional-proposal
 체계	operační_systém_HODNOTA	functional-proposal
 체계도구	Systém_nástroj	functional-proposal
 체계도구시험	test_Systém_Nástroje	functional-proposal
@@ -1721,6 +1776,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 체계정보	Systém_Podrobnosti	functional-proposal
 체계조회	dotaz_Systém	functional-proposal
 체계호출	systémové_volání	functional-proposal
+초	sekunda	functional-proposal
 초기	počáteční_stav	functional-proposal
 초기화	inicializovat	functional-proposal
 초기화값	inicializátor_HODNOTA	functional-proposal
@@ -1736,6 +1792,8 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 총량	celkem_kapacita	functional-proposal
 총수	celkem_POČET	functional-proposal
 최근	nedávné_HODNOTA	functional-proposal
+최대	maximum	functional-proposal
+최소	minimum	functional-proposal
 추가	Připojit_položka	functional-proposal
 추적기록	protokol_trasování	functional-proposal
 출력	výstupní_pozice	functional-proposal
@@ -1884,6 +1942,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 통신주소형	soket_ODKAZ_TYP	functional-proposal
 통신창구	síť_port	functional-proposal
 통합시험	test_integrace	functional-proposal
+특수	Speciální	functional-proposal
 특수문자	speciální_znak	functional-proposal
 틀	rámec_INDEX	functional-proposal
 틀스택	rámec_Štos	functional-proposal
@@ -2037,16 +2096,19 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 프로그램머리크기	program_Nadpis_změnit_velikost	functional-proposal
 프로그램머리항목크기	program_Nadpis_položka_změnit_velikost	functional-proposal
 프로그램실행	spustit_program	functional-proposal
+플래그	Příznaky	functional-proposal
 필드	hodnota_pole	functional-proposal
 필드상수	pole_konstanta	functional-proposal
 필드서술	pole_popisovač	functional-proposal
 필드수	pole_POČET	functional-proposal
 필드이름	název_pole_98daa19b	functional-proposal
+하나	jeden	functional-proposal
 하드웨어	hardware_HODNOTA	functional-proposal
 하드웨어시험	test_hardware	functional-proposal
 한국	Slovensko	functional-proposal
 한국어	čeština	functional-proposal
 한단계실행	Provést_krok	functional-proposal
+한쌍	pár	functional-proposal
 할당	přidělit_Storage	functional-proposal
 할당마당	přidělení_Aréna	functional-proposal
 할일	úkol_Akce	functional-proposal
@@ -2139,6 +2201,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 호출규약	VOLAT_ABI	functional-proposal
 호출규약정상	ABI_OK	functional-proposal
 호출틀	rámec	functional-proposal
+화면	obrazovka	functional-proposal
 화면갈무리	screenshot	functional-proposal
 화면마당	Plocha	functional-proposal
 화면요소	prvek_obrazovky	functional-proposal
@@ -2169,6 +2232,7 @@ test_초기화순환	test_inicializace_Cyklus	functional-proposal
 활성화	povolit	functional-proposal
 회전	rotace_POČET	functional-proposal
 횟수	opakování_POČET	functional-proposal
+후보	kandidát	functional-proposal
 흐름	tok_HODNOTA	functional-proposal
 흐름목록	Toky	functional-proposal
 흐름시험	test_tok	functional-proposal

@@ -8,14 +8,14 @@ static unsigned 기록수;
 void 원격글쇠확정(void){memset(&조합,0,sizeof(조합));기록수=0;}
 void 원격글쇠초기화(void){Saytu_doxinu_ordinateur_xëyma=caabi_Maj=한글=0;원격글쇠확정();}
 static void 글넣기(unsigned xëyma){
-    unsigned char Tekst[4];unsigned 수;
-    if(xëyma<128){Tekst[0]=xëyma;수=1;}else if(xëyma<2048){Tekst[0]=0xc0|(xëyma>>6);Tekst[1]=0x80|(xëyma&63);수=2;}
-    else if(xëyma<65536){Tekst[0]=0xe0|(xëyma>>12);Tekst[1]=0x80|((xëyma>>6)&63);Tekst[2]=0x80|(xëyma&63);수=3;}
-    else{Tekst[0]=0xf0|(xëyma>>18);Tekst[1]=0x80|((xëyma>>12)&63);Tekst[2]=0x80|((xëyma>>6)&63);Tekst[3]=0x80|(xëyma&63);수=4;}
-    원격입력넣기(Tekst,수);
+    unsigned char Tekst[4];unsigned lim;
+    if(xëyma<128){Tekst[0]=xëyma;lim=1;}else if(xëyma<2048){Tekst[0]=0xc0|(xëyma>>6);Tekst[1]=0x80|(xëyma&63);lim=2;}
+    else if(xëyma<65536){Tekst[0]=0xe0|(xëyma>>12);Tekst[1]=0x80|((xëyma>>6)&63);Tekst[2]=0x80|(xëyma&63);lim=3;}
+    else{Tekst[0]=0xf0|(xëyma>>18);Tekst[1]=0x80|((xëyma>>12)&63);Tekst[2]=0x80|((xëyma>>6)&63);Tekst[3]=0x80|(xëyma&63);lim=4;}
+    원격입력넣기(Tekst,lim);
 }
-static int seet_dugal_xabaar(const unsigned *dugal_xabaar_lim,unsigned 수,unsigned xëyma){for(unsigned 순번=0;순번<수;순번++)if(dugal_xabaar_lim[순번]==xëyma)return 순번;return -1;}
-static unsigned 겹찾기(const unsigned 표[][3],unsigned 수,unsigned 가,unsigned 나){for(unsigned 순번=0;순번<수;순번++)if(표[순번][0]==가&&표[순번][1]==나)return 표[순번][2];return 0;}
+static int seet_dugal_xabaar(const unsigned *dugal_xabaar_lim,unsigned lim,unsigned xëyma){for(unsigned 순번=0;순번<lim;순번++)if(dugal_xabaar_lim[순번]==xëyma)return 순번;return -1;}
+static unsigned 겹찾기(const unsigned 표[][3],unsigned lim,unsigned 가,unsigned 나){for(unsigned 순번=0;순번<lim;순번++)if(표[순번][0]==가&&표[순번][1]==나)return 표[순번][2];return 0;}
 static unsigned 조합글(void){
     if(조합.첫&&조합.가운데)return 0xac00+(seet_dugal_xabaar(첫소리목록,19,조합.첫)*21+seet_dugal_xabaar(가운뎃소리목록,21,조합.가운데))*28+(조합.끝?seet_dugal_xabaar(끝소리목록,28,조합.끝):0);
     return 조합.첫?조합.첫:조합.가운데;
@@ -30,9 +30,9 @@ static int 한글넣기(unsigned 글쇠){
         else{unsigned gëna_fës_xëyma=겹찾기(겹끝소리,11,조합.끝,자모);if(조합.끝&&gëna_fës_xëyma)조합.끝=gëna_fës_xëyma;
             else{확정=이전;원격글쇠확정();조합.첫=자모;기록수=1;memset(làq_Dënk,0,sizeof(조합상태));}}
     }else if(조합.끝){
-        unsigned 왼쪽=0,오른쪽=조합.끝;for(unsigned 순번=0;순번<11;순번++)if(겹끝소리[순번][2]==조합.끝){왼쪽=겹끝소리[순번][0];오른쪽=겹끝소리[순번][1];break;}
-        조합.끝=왼쪽;확정=조합글();원격글쇠확정();조합.첫=오른쪽;조합.가운데=자모;기록수=2;
-        memset(làq_Dënk,0,2*sizeof(조합상태));làq_Dënk[1].첫=오른쪽;
+        unsigned čammɔːɲ=0,ndɛǯoːr=조합.끝;for(unsigned 순번=0;순번<11;순번++)if(겹끝소리[순번][2]==조합.끝){čammɔːɲ=겹끝소리[순번][0];ndɛǯoːr=겹끝소리[순번][1];break;}
+        조합.끝=čammɔːɲ;확정=조합글();원격글쇠확정();조합.첫=ndɛǯoːr;조합.가운데=자모;기록수=2;
+        memset(làq_Dënk,0,2*sizeof(조합상태));làq_Dënk[1].첫=ndɛǯoːr;
     }else if(조합.가운데){unsigned gëna_fës_xëyma=겹찾기(겹가운뎃소리,7,조합.가운데,자모);
         if(gëna_fës_xëyma)조합.가운데=gëna_fës_xëyma;else{확정=이전;원격글쇠확정();조합.가운데=자모;기록수=1;memset(làq_Dënk,0,sizeof(조합상태));}
     }else 조합.가운데=자모;

@@ -21,5 +21,5 @@ struct stat {
 #define S_ISREG(WAARDE) (((WAARDE) & S_IFMT) == S_IFREG)
 #define S_ISCHR(WAARDE) (((WAARDE) & S_IFMT) == S_IFCHR)
 #define S_ISSOCK(WAARDE) (((WAARDE) & S_IFMT) == S_IFSOCK)
-int fstat(int 파일서술자, struct stat *Status_WAARDE);
+int fstat(int bestandsdescriptor, struct stat *Status_WAARDE);
 #endif

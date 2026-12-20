@@ -22,12 +22,12 @@ def ಚಲಾಯಿಸು_2():
     ಪಾರ್ಸರ್_48ee4b1b.add_argument('--kernel', type=Path, default=ಬಿಂಬಿಸು_ಮೂಲ / 'build/kernel8.img')
     ಪಾರ್ಸರ್_48ee4b1b.add_argument('--access', type=Path, default=ಬಿಂಬಿಸು_ಮೂಲ / 'build/remote/access.json')
     ಪಾರ್ಸರ್_48ee4b1b.add_argument('--output', type=Path, default=ಬಿಂಬಿಸು_ಮೂಲ / 'build/verification/native-remote')
-    인수 = ಪಾರ್ಸರ್_48ee4b1b.parse_args()
-    ಔಟ್_ಪುಟ್ = 인수.output
+    ಆರ್ಗ್ಯುಮೆಂಟುಗಳು = ಪಾರ್ಸರ್_48ee4b1b.parse_args()
+    ಔಟ್_ಪುಟ್ = ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.output
     ಔಟ್_ಪುಟ್.mkdir(parents=True, exist_ok=True)
-    ಸಿದ್ಧತೆಗಳು = json.loads(인수.access.read_text())
+    ಸಿದ್ಧತೆಗಳು = json.loads(ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.access.read_text())
     ವರದಿ_ಮೌಲ್ಯ = {'passed': False, 'physical_board_tested': False, 'linux_loaded': False,
-          'kernel_sha256': hashlib.sha256(인수.kernel.read_bytes()).hexdigest(), 'checks': []}
+          'kernel_sha256': hashlib.sha256(ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.kernel.read_bytes()).hexdigest(), 'checks': []}
     def ಖಾಲಿ_ಪೋರ್ಟ್():
         with socket.socket() as ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು:
             ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು.bind(('127.0.0.5', 0))
@@ -39,7 +39,7 @@ def ಚಲಾಯಿಸು_2():
         with tempfile.TemporaryDirectory(prefix='jkoros-remote-') as 임시, ನೆಟ್_ವರ್ಕ್_ಸೇತುವೆ(ಫೈಲ್_ಪೋರ್ಟ್,
                 ['tcp:{}:22'.format(ಶೆಲ್_ಪೋರ್ಟ್), 'tcp:{}:5900'.format(화면포트)], ಹೋಸ್ಟ್_ಇಮೇಲ್='127.0.0.5') as ಸೇತುವೆ_ಮೌಲ್ಯ:
             실행인수 = ಆಜ್ಞೆ()
-            실행인수[실행인수.index('-kernel') + 1] = str(인수.kernel.resolve())
+            실행인수[실행인수.index('-kernel') + 1] = str(ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.kernel.resolve())
             ಪ್ರಕ್ರಿಯೆ_ಮೌಲ್ಯ = subprocess.Popen(실행인수 + ['-display','none','-monitor','none','-serial','stdio'] + ಸೇತುವೆ_ಮೌಲ್ಯ.전달인수(),
                     stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             def 수집():
@@ -59,14 +59,14 @@ def ಚಲಾಯಿಸು_2():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            ಪರಿಸರ = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def ಸುರಕ್ಷಿತ_ಶೆಲ್(ಪಾಸ್_ವರ್ಡ್_ಮೌಲ್ಯ, ಸೂಚನೆ_ಮೌಲ್ಯ, 추가=()):
-                환경['JKOROS_TEST_PASSWORD']=ಪಾಸ್_ವರ್ಡ್_ಮೌಲ್ಯ
-                인수=['ssh','-v']+list(추가)+['-p',str(ಶೆಲ್_ಪೋರ್ಟ್),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
+                ಪರಿಸರ['JKOROS_TEST_PASSWORD']=ಪಾಸ್_ವರ್ಡ್_ಮೌಲ್ಯ
+                ಆರ್ಗ್ಯುಮೆಂಟುಗಳು=['ssh','-v']+list(추가)+['-p',str(ಶೆಲ್_ಪೋರ್ಟ್),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',ಸೂಚನೆ_ಮೌಲ್ಯ]
-                ಮಾಪನ=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                ಮಾಪನ=subprocess.run(ಆರ್ಗ್ಯುಮೆಂಟುಗಳು,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                                    env=ಪರಿಸರ,start_new_session=True,timeout=50)
                 return ಮಾಪನ
             ಮಾಪನ=ಸುರಕ್ಷಿತ_ಶೆಲ್('!' + ಸಿದ್ಧತೆಗಳು['ssh_password'], 'echo SHOULD_NOT_RUN')
             (ಔಟ್_ಪುಟ್/'ssh-rejected.log').write_bytes(ಮಾಪನ.stderr)
@@ -98,7 +98,7 @@ def ಚಲಾಯಿಸು_2():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(ಶೆಲ್_ಪೋರ್ಟ್),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            ಸಂವಾದಕ_ಸೆಷನ್=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            ಸಂವಾದಕ_ಸೆಷನ್=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=ಪರಿಸರ,start_new_session=True,bufsize=0)
             대화기록=bytearray();ಆಯ್ಕೆ_ಮೌಲ್ಯ=selectors.DefaultSelector();ಆಯ್ಕೆ_ಮೌಲ್ಯ.register(ಸಂವಾದಕ_ಸೆಷನ್.stdout,selectors.EVENT_READ)
             def 대화읽기(ಶೋ_ಮೌಲ್ಯ):
                 마감=time.monotonic()+30
@@ -117,10 +117,10 @@ def ಚಲಾಯಿಸು_2():
                 ಆಯ್ಕೆ_ಮೌಲ್ಯ.close()
                 if ಸಂವಾದಕ_ಸೆಷನ್.poll() is None:ಸಂವಾದಕ_ಸೆಷನ್.kill();ಸಂವಾದಕ_ಸೆಷನ್.wait()
             ವರದಿ_ಮೌಲ್ಯ['checks'].append('SSH interactive terminal request, command, Ctrl-D disconnect')
-            def 정확히(ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು, 수):
+            def 정확히(ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು, ಅಂಕಿ):
                 ಡೇಟಾ=bytearray()
-                while len(ಡೇಟಾ)<수:
-                    덩이=ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು.recv(수-len(ಡೇಟಾ))
+                while len(ಡೇಟಾ)<ಅಂಕಿ:
+                    덩이=ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು.recv(ಅಂಕಿ-len(ಡೇಟಾ))
                     if not 덩이: raise AssertionError('RFB EOF')
                     ಡೇಟಾ.extend(덩이)
                 return bytes(ಡೇಟಾ)
@@ -130,7 +130,7 @@ def ಚಲಾಯಿಸು_2():
                 ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು.sendall(b'RFB 003.008\n');assert 정확히(ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು,2)==b'\x01\x02'
                 ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು.sendall(b'\x02');ಸವಾಲು_ಮೌಲ್ಯ=정확히(ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು,16)
                 입력암호=ಪಾಸ್_ವರ್ಡ್_ಮೌಲ್ಯ.encode('ascii')[:8].ljust(8, b'\0')
-                열쇠=bytes(int('{:08b}'.format(수)[::-1],2) for 수 in 입력암호)
+                열쇠=bytes(int('{:08b}'.format(ಅಂಕಿ)[::-1],2) for ಅಂಕಿ in 입력암호)
                 ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು.sendall(DES.new(열쇠,DES.MODE_ECB).encrypt(ಸವಾಲು_ಮೌಲ್ಯ))
                 ಸ್ಥಿತಿ_ಮೌಲ್ಯ=struct.unpack('!I',정확히(ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು,4))[0]
                 return ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು,ಸ್ಥಿತಿ_ಮೌಲ್ಯ
@@ -139,22 +139,22 @@ def ಚಲಾಯಿಸು_2():
             ವರದಿ_ಮೌಲ್ಯ['checks'].append('VNC incorrect password rejected')
             ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು,ಸ್ಥಿತಿ_ಮೌಲ್ಯ=화면인증(ಸಿದ್ಧತೆಗಳು['vnc_password']);assert ಸ್ಥಿತಿ_ಮೌಲ್ಯ==0
             with ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು:
-                ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು.sendall(b'\x01');초기=정확히(ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು,24);너비,높이=struct.unpack('!HH',초기[:4]);ಹೆಸರು=정확히(ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==ಹೆಸರು
+                ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು.sendall(b'\x01');초기=정확히(ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು,24);ಅಗಲ,ಎತ್ತರ=struct.unpack('!HH',초기[:4]);ಹೆಸರು=정확히(ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು,struct.unpack('!I',초기[20:24])[0])
+                assert (ಅಗಲ,ಎತ್ತರ)==(640,480) and b'jkoros native'==ಹೆಸರು
                 def 화면(증분=0):
-                    ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    ಚಿತ್ರರಚನೆ_ಮೌಲ್ಯ=bytearray(너비*높이*4)
-                    for _ in range(수):
-                        x_ಸಮಭಾಜಕ,Y_ಬಟನ್_ಸಮನ್ವಯ,영역너비,영역높이,ವಿಧಾನ_ಮೋಡ್=struct.unpack('!HHHHi',정확히(ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು,12));assert ವಿಧಾನ_ಮೋಡ್==0 and x_ಸಮಭಾಜಕ+영역너비<=너비 and Y_ಬಟನ್_ಸಮನ್ವಯ+영역높이<=높이
+                    ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು.sendall(struct.pack('!BBHHHH',3,증분,0,0,ಅಗಲ,ಎತ್ತರ));머리=정확히(ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು,4);ಅಂಕಿ=struct.unpack('!H',머리[2:])[0];합계=0
+                    ಚಿತ್ರರಚನೆ_ಮೌಲ್ಯ=bytearray(ಅಗಲ*ಎತ್ತರ*4)
+                    for _ in range(ಅಂಕಿ):
+                        x_ಸಮಭಾಜಕ,Y_ಬಟನ್_ಸಮನ್ವಯ,영역너비,영역높이,ವಿಧಾನ_ಮೋಡ್=struct.unpack('!HHHHi',정확히(ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು,12));assert ವಿಧಾನ_ಮೋಡ್==0 and x_ಸಮಭಾಜಕ+영역너비<=ಅಗಲ and Y_ಬಟನ್_ಸಮನ್ವಯ+영역높이<=ಎತ್ತರ
                         ಪೆಲ್=정확히(ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು,영역너비*영역높이*4);합계+=len(ಪೆಲ್)
-                        for ಸಾಲು in range(영역높이):ಚಿತ್ರರಚನೆ_ಮೌಲ್ಯ[((Y_ಬಟನ್_ಸಮನ್ವಯ+ಸಾಲು)*너비+x_ಸಮಭಾಜಕ)*4:((Y_ಬಟನ್_ಸಮನ್ವಯ+ಸಾಲು)*너비+x_ಸಮಭಾಜಕ+영역너비)*4]=ಪೆಲ್[ಸಾಲು*영역너비*4:(ಸಾಲು+1)*영역너비*4]
+                        for ಸಾಲು in range(영역높이):ಚಿತ್ರರಚನೆ_ಮೌಲ್ಯ[((Y_ಬಟನ್_ಸಮನ್ವಯ+ಸಾಲು)*ಅಗಲ+x_ಸಮಭಾಜಕ)*4:((Y_ಬಟನ್_ಸಮನ್ವಯ+ಸಾಲು)*ಅಗಲ+x_ಸಮಭಾಜಕ+영역너비)*4]=ಪೆಲ್[ಸಾಲು*영역너비*4:(ಸಾಲು+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(ಚಿತ್ರರಚನೆ_ಮೌಲ್ಯ),'raw','BGRX').save(str(ಔಟ್_ಪುಟ್/'native-vnc.png'))
-                    return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                        Image.frombytes('RGB',(ಅಗಲ,ಎತ್ತರ),bytes(ಚಿತ್ರರಚನೆ_ಮೌಲ್ಯ),'raw','BGRX').save(str(ಔಟ್_ಪುಟ್/'native-vnc.png'))
+                    return ಅಂಕಿ,합계
+                ಅಂಕಿ,합계=화면();assert ಅಂಕಿ>0 and 합계==ಅಗಲ*ಎತ್ತರ*4
                 ವರದಿ_ಮೌಲ್ಯ['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                ಅಂಕಿ,합계=화면(1);assert 합계<ಅಗಲ*ಎತ್ತರ*4
                 ವರದಿ_ಮೌಲ್ಯ['checks'].append('RFB incremental update')
                 처음=len(ಲಾಗ್_ದಾಖಲೆ)
                 for ಅಕ್ಷರ_ಮೌಲ್ಯ in 'echo VNC_NATIVE_PASS\r':

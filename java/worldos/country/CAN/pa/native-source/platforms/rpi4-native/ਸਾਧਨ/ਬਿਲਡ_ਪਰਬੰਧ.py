@@ -58,7 +58,7 @@ def ਚਲਾਓ_2():
         if ਪ੍ਰਤੀਕ_ਕੀਮਤ.startswith('jstream_') or ਪ੍ਰਤੀਕ_ਕੀਮਤ.startswith('jnet_') and ਪ੍ਰਤੀਕ_ਕੀਮਤ not in ('jnet_put', 'jnet_get'):
             ਨਿਰਯਾਤ_ਤਾਲਿਕਾ[ਪ੍ਰਤੀਕ_ਕੀਮਤ.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = ਨਿਰਯਾਤ_ਤਾਲਿਕਾ.pop(ਪ੍ਰਤੀਕ_ਕੀਮਤ)
     예제들 = ['public final class ਬੰਡਲ { public static void ਤਿਆਰ_ਕਰੋ() {']
-    for ਮਾਰਗ in sorted((ਪ੍ਰੋਜੈਕਟ_ਰੂਟ / '예제').iterdir()):
+    for ਮਾਰਗ in sorted((ਪ੍ਰੋਜੈਕਟ_ਰੂਟ / 'ਉਦਾਹਰਨਾਂ').iterdir()):
         if ਮਾਰਗ.is_file():
             예제들.append('명령해석기.ਸਥਾਈ_ਲਿਖਤ_ਪੱਤਰ(%s, %s);' %
                 (json.dumps(ਮਾਰਗ.name), json.dumps(ਮਾਰਗ.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def ਚਲਾਓ_2():
         ਸ੍ਰੇਣੀ_ਰਸਤਾ = Path(작업경로)
         ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', ਸ੍ਰੇਣੀ_ਰਸਤਾ, '-sourcepath', ਸ੍ਰੇਣੀ_ਰਸਤਾ, '-d', ਸ੍ਰੇਣੀ_ਰਸਤਾ] + sorted((ਪ੍ਰੋਜੈਕਟ_ਰੂਟ / 'ਸਰੋਤ').glob('*.java')) + [ਬਿਲਡ_ਰਸਤਾ / 'ਬੰਡਲ.java', ਬਿਲਡ_ਰਸਤਾ / '예제꾸러미.java'])
-        # ਫਾਇਲ·ਸ਼ੈਲ·ਵਿੰਡੋ 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # ਫਾਇਲ·ਸ਼ੈਲ·ਵਿੰਡੋ 세션·통신과 Java ਸਕਰੀਨ 합성 배열을 모두 수용한다.
         ਦਲੀਲ_ਤਰਤੀਬ_ਦੇਣਾ = ['sh', 저장소 / 'compiler/미리번역.sh', '--entry', 'ਪੱਕੇ_ਹੋਣਾ.ਚਲਾਓ_2', '--heap-words', '1048576', '-o', ਬਿਲਡ_ਰਸਤਾ / 'kernel-java.c']
         for ਪ੍ਰਤੀਕ_ਕੀਮਤ, ਮੈਥਡ_ਦਾਖਲਾ in sorted(ਨਿਰਯਾਤ_ਤਾਲਿਕਾ.items()):
             ਦਲੀਲ_ਤਰਤੀਬ_ਦੇਣਾ += ['--export', ਪ੍ਰਤੀਕ_ਕੀਮਤ + '=' + ਮੈਥਡ_ਦਾਖਲਾ]

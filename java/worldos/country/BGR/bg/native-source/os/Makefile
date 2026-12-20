@@ -94,27 +94,27 @@ vbox-status:
 
 test: build/kernel.iso
 	$(MAKE) -C ../posix-kor test-tools
-	$(PYTHON) 시험/패킷시험.py
-	$(PYTHON) 시험/부팅시험.py
-	$(PYTHON) 시험/사용자통신시험.py
-	$(PYTHON) 시험/자바시험.py
-	$(PYTHON) 시험/자바파일시험.py
-	$(PYTHON) 시험/규약시험.py
-	$(PYTHON) 시험/보존시험.py
+	$(PYTHON) Тестове/패킷시험.py
+	$(PYTHON) Тестове/부팅시험.py
+	$(PYTHON) Тестове/사용자통신시험.py
+	$(PYTHON) Тестове/자바시험.py
+	$(PYTHON) Тестове/자바파일시험.py
+	$(PYTHON) Тестове/규약시험.py
+	$(PYTHON) Тестове/보존시험.py
 
 .PHONY: test-posix
 test-posix: build/kernel.iso
 	$(MAKE) -C ../posix-kor test-tools
-	$(PYTHON) 시험/규약시험.py
-	$(PYTHON) 시험/보존시험.py
-	$(PYTHON) 시험/자바파일시험.py
+	$(PYTHON) Тестове/규약시험.py
+	$(PYTHON) Тестове/보존시험.py
+	$(PYTHON) Тестове/자바파일시험.py
 
 test-java: build/kernel.iso
-	$(PYTHON) 시험/자바시험.py
-	$(PYTHON) 시험/자바파일시험.py
+	$(PYTHON) Тестове/자바시험.py
+	$(PYTHON) Тестове/자바파일시험.py
 
 test-network: build/kernel.iso
-	$(PYTHON) 시험/사용자통신시험.py
+	$(PYTHON) Тестове/사용자통신시험.py
 
 .PHONY: clean
 clean:

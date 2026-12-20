@@ -26,7 +26,7 @@ static unsigned char 송신자료[32768];
 static unsigned 송신앞자리, 송신개수;
 static uint32_t 받은전문수, 보낸전문수, RECEIVED_byte_COUNT, 보낸바이트수, 버린전문수;
 typedef struct {
-    int TYPE_area, terima_port, teknologi_informasi_sedang_diproses, 연결됨, file_mengakhiri, galat;
+    int TYPE_area, terima_port, teknologi_informasi_sedang_diproses, Tersambung, file_mengakhiri, galat;
     struct tcp_pcb *koneksi_kontrol;
     struct udp_pcb *전문제어;
     unsigned depan_entri, entri_COUNT;
@@ -86,13 +86,13 @@ static err_t 수신됨(void *부가인수, struct tcp_pcb *transmisi_kontrol_blo
 }
 static void 실패여부(void *부가인수, err_t galat) { 통신끝점 *string_data = 부가인수; string_data->koneksi_kontrol = 0; string_data->galat = nomor_kesalahan(galat); }
 static void 되부름목록(통신끝점 *string_data) { tcp_arg(string_data->koneksi_kontrol, string_data); tcp_recv(string_data->koneksi_kontrol, 수신됨); tcp_err(string_data->koneksi_kontrol, 실패여부); }
-static err_t 연결됨(void *부가인수, struct tcp_pcb *transmisi_kontrol_blok, err_t galat) {
-    통신끝점 *string_data = 부가인수; (void)transmisi_kontrol_blok; if (galat) string_data->galat = nomor_kesalahan(galat); else string_data->연결됨 = 1; return ERR_OK;
+static err_t Tersambung(void *부가인수, struct tcp_pcb *transmisi_kontrol_blok, err_t galat) {
+    통신끝점 *string_data = 부가인수; (void)transmisi_kontrol_blok; if (galat) string_data->galat = nomor_kesalahan(galat); else string_data->Tersambung = 1; return ERR_OK;
 }
 static err_t 연결받음(void *부가인수, struct tcp_pcb *transmisi_kontrol_blok, err_t galat) {
     통신끝점 *induk = 부가인수; if (galat) return galat;
     int file_handel = 예약하기(1); if (file_handel < 0) return ERR_MEM;
-    통신끝점 *string_data = &통신끝점들[file_handel]; string_data->koneksi_kontrol = transmisi_kontrol_blok; string_data->연결됨 = 1; string_data->teknologi_informasi_sedang_diproses = (int)(induk - 통신끝점들);
+    통신끝점 *string_data = &통신끝점들[file_handel]; string_data->koneksi_kontrol = transmisi_kontrol_blok; string_data->Tersambung = 1; string_data->teknologi_informasi_sedang_diproses = (int)(induk - 통신끝점들);
     string_data->serekan_surel = lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(&transmisi_kontrol_blok->remote_ip))); string_data->상대창구번호 = transmisi_kontrol_blok->remote_port;
     되부름목록(string_data); return ERR_OK;
 }
@@ -131,12 +131,12 @@ int 연결기다리기(int file_handel) {
 int 망연결하기(int file_handel, uint32_t surel, unsigned nomor_port) {
     통신끝점 *string_data = dapatkan_VALUE(file_handel); if (!string_data || string_data->TYPE_area != 1) return -9;
     if (string_data->galat) return string_data->galat;
-    if (string_data->연결됨) return 0;
+    if (string_data->Tersambung) return 0;
     if (string_data->상대창구번호) return -115;
     if (!nomor_port || nomor_port > 65535 || !surel) return -22;
     ip_addr_t Alamat_internet; ip_addr_set_ip4_u32(&Alamat_internet, lwip_htonl(surel));
     string_data->serekan_surel = surel; string_data->상대창구번호 = nomor_port;
-    err_t 보조항목 = tcp_connect(string_data->koneksi_kontrol, &Alamat_internet, nomor_port, 연결됨); return 보조항목 ? nomor_kesalahan(보조항목) : -115;
+    err_t 보조항목 = tcp_connect(string_data->koneksi_kontrol, &Alamat_internet, nomor_port, Tersambung); return 보조항목 ? nomor_kesalahan(보조항목) : -115;
 }
 int 망연결받기(int file_handel) {
     통신끝점 *string_data = dapatkan_VALUE(file_handel); if (!string_data || !string_data->terima_port) return -22;
@@ -152,7 +152,7 @@ int 통신읽기(int file_handel, void *data, unsigned item_COUNT) {
 }
 int 통신쓰기(int file_handel, const void *data, unsigned item_COUNT) {
     통신끝점 *string_data = dapatkan_VALUE(file_handel); if (!string_data || string_data->TYPE_area != 1) return -9;
-    if (string_data->galat) return string_data->galat; if (!string_data->koneksi_kontrol || !string_data->연결됨) return -107;
+    if (string_data->galat) return string_data->galat; if (!string_data->koneksi_kontrol || !string_data->Tersambung) return -107;
     if (!item_COUNT) return 0; if (item_COUNT > tcp_sndbuf(string_data->koneksi_kontrol)) item_COUNT = tcp_sndbuf(string_data->koneksi_kontrol);
     if (!item_COUNT) return -11; if (item_COUNT > 1024) item_COUNT = 1024;
     err_t 보조항목 = tcp_write(string_data->koneksi_kontrol, data, item_COUNT, TCP_WRITE_FLAG_COPY); if (보조항목) return nomor_kesalahan(보조항목);
@@ -233,7 +233,7 @@ uint32_t 망상태읽기(unsigned entri_VALUE, unsigned INDEX) {
     if (entri_VALUE == 11) return jaringan_nomor_port(INDEX);
     if (entri_VALUE == 12) return mengakhiri_p->serekan_surel;
     if (entri_VALUE == 13) return mengakhiri_p->상대창구번호;
-    if (entri_VALUE == 14) return mengakhiri_p->terima_port ? 1 : mengakhiri_p->file_mengakhiri ? 3 : mengakhiri_p->galat ? 4 : mengakhiri_p->연결됨 ? 2 : 0;
+    if (entri_VALUE == 14) return mengakhiri_p->terima_port ? 1 : mengakhiri_p->file_mengakhiri ? 3 : mengakhiri_p->galat ? 4 : mengakhiri_p->Tersambung ? 2 : 0;
     if (entri_VALUE == 15) return mengakhiri_p->entri_COUNT;
     if (entri_VALUE == 16) {
         const ip_addr_t *surel = mengakhiri_p->TYPE_area == 1 && mengakhiri_p->koneksi_kontrol ? &mengakhiri_p->koneksi_kontrol->local_ip :
@@ -309,3 +309,20 @@ int 응답시험읽기(unsigned entri_VALUE) {
     통신망살피기();
     return entri_VALUE == 0 ? respons_Status : entri_VALUE == 1 ? (int)respons_TIME : entri_VALUE == 2 ? (int)respons_urutan : -22;
 }
+
+extern __typeof__(Siapkan_jaringan) network_init __attribute__((alias("Siapkan_jaringan")));
+extern __typeof__(Tutup_jaringan) net_close __attribute__((alias("Tutup_jaringan")));
+extern __typeof__(jaringan_nomor_port) net_port __attribute__((alias("jaringan_nomor_port")));
+extern __typeof__(serekan_nomor_port) net_peer_port __attribute__((alias("serekan_nomor_port")));
+extern __typeof__(망연결받기) net_accept __attribute__((alias("망연결받기")));
+extern __typeof__(망연결하기) net_connect __attribute__((alias("망연결하기")));
+extern __typeof__(망주소묶기) net_bind __attribute__((alias("망주소묶기")));
+extern __typeof__(상대통신주소) net_peer_address __attribute__((alias("상대통신주소")));
+extern __typeof__(연결기다리기) net_listen __attribute__((alias("연결기다리기")));
+extern __typeof__(전문받기) net_recvfrom __attribute__((alias("전문받기")));
+extern __typeof__(전문보내기) net_sendto __attribute__((alias("전문보내기")));
+extern __typeof__(통신끝점만들기) net_socket __attribute__((alias("통신끝점만들기")));
+extern __typeof__(통신망살피기) network_poll __attribute__((alias("통신망살피기")));
+extern __typeof__(통신쓰기) net_write __attribute__((alias("통신쓰기")));
+extern __typeof__(통신읽기) net_read __attribute__((alias("통신읽기")));
+extern __typeof__(통신주소재사용) net_reuse __attribute__((alias("통신주소재사용")));

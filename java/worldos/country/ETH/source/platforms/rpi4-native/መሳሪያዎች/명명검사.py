@@ -22,7 +22,7 @@ def ማስኬጃ():
     가변매개함수 = set()
     나무들 = {}
     공용번역기들 = [ማከማቻ_ስር/'compiler/컴파일러.py', ማከማቻ_ስር/'compiler/기계어미리번역.py']
-    for መተላለፊያ in list((አሳይ_ስር/'መሳሪያዎች').glob('*.py')) + list((አሳይ_ስር/'예제').rglob('*.py')) + 공용번역기들:
+    for መተላለፊያ in list((አሳይ_ስር/'መሳሪያዎች').glob('*.py')) + list((አሳይ_ስር/'ፈለግ').rglob('*.py')) + 공용번역기들:
         if መተላለፊያ.name.endswith(('이름반영.py', '이름분석.py')): continue
         파일수 += 1
         나무 = ast.parse(መተላለፊያ.read_text()); 나무들[መተላለፊያ] = 나무
@@ -52,9 +52,9 @@ def ማስኬጃ():
         이전, 현재, ሂደት_እሴት_ምዝግብ = መስመር.split('\t')
         if not (አሳይ_ስር/현재).is_file(): 실패들.append('አንቀሳቅስ_እሴት ፋይል 없음: '+현재)
         if ሂደት_እሴት_ምዝግብ == '호환진입점유지' and not (አሳይ_ስር/이전).is_file(): 실패들.append('호환 ምዝግብ_ቦታ 없음: '+이전)
-    예제 = (አሳይ_ስር.parents[1]/'example/java/네트워크예제.java').read_text()
+    ፈለግ = (አሳይ_ስር.parents[1]/'example/java/네트워크예제.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in ፈለግ: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for መተላለፊያ in sorted((አሳይ_ስር.parents[1]/'example/java').glob('*.java')):
@@ -76,7 +76,7 @@ def ማስኬጃ():
     for ስም in ('ክላውድ_ቤተሰብ', '전문통신', '전문전송규약', '통신주소', '인터넷통신주소', '통신종단점만들기', '자료전문보내기'):
         if re.search(r'^#define\s+'+ስም+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 ማክሮ_እሴት 사용: '+ስም)
     자바파일수 = 0
-    for ስር_እሴት in ('ምንጭ', 'ተጠቃሚ/자바', '한국어자바'):
+    for ስር_እሴት in ('ምንጭ', 'ተጠቃሚ/ጃቫ', '한국어자바'):
         for መተላለፊያ in (አሳይ_ስር/ስር_እሴት).rglob('*.java'):
             자바파일수 += 1
             ምንጭ = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', መተላለፊያ.read_text())
@@ -112,6 +112,6 @@ def ማስኬጃ():
     መድረሻ_እሴት = አሳይ_ስር/'build/verification/naming'; መድረሻ_እሴት.mkdir(parents=True, exist_ok=True)
     (መድረሻ_እሴት/'report.json').write_text(json.dumps(መዝግብ_ረድፍ, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: አማርኛ እወጃ·ፋይል መተላለፊያ·호환 ምዝግብ_ቦታ·통신 예제')
+    print('PASS: አማርኛ እወጃ·ፋይል መተላለፊያ·호환 ምዝግብ_ቦታ·통신 ፈለግ')
 
 if __name__ == '__main__': ማስኬጃ()

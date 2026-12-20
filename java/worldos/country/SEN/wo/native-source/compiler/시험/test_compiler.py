@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.dàmb_xëyma = Path(self.임시.name)
 
-    def tabax_Cosaan(self, Cosaan, 추가=None, 성공=True, luñu_name='linux', 내보냄=None):
+    def tabax_Cosaan(self, Cosaan, 추가=None, Jaar_na_yoon=True, luñu_name='linux', 내보냄=None):
         Yoonu_jëmale_lim = []
         for tur_253d1510, Këmb_xëyma in dict({'시험': Cosaan}, **(추가 or {})).items():
             Yoonu_jëmale = self.dàmb_xëyma / (tur_253d1510 + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: ndigel += ['--export', 내보냄]
         결과 = subprocess.run(ndigel + Yoonu_jëmale_lim,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if Jaar_na_yoon:
             self.assertEqual(결과.returncode, 0, 결과.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(결과.returncode, 0)
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         선언 = '\n'.join('int xëyma{} = {};'.format(àlluwa_tur, àlluwa_tur) for àlluwa_tur in range(270))
         덧셈 = '+'.join('xëyma{}'.format(àlluwa_tur) for àlluwa_tur in range(270))
         self.자바대조('public class 시험 { public static int daw() {' + 선언 +
-                    'xëyma_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'xëyma269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
-                self.tabax_Cosaan('public class 시험 { ' + 몸체 + ' }', 성공=False)
+                self.tabax_Cosaan('public class 시험 { ' + 몸체 + ' }', Jaar_na_yoon=False)
 
     def test_실패시기존출력보존(self):
         출력 = self.dàmb_xëyma / 'native'
         출력.write_bytes(b'original-output')
-        self.tabax_Cosaan('public class 시험 { public static int daw() { return missing; } }', 성공=False)
+        self.tabax_Cosaan('public class 시험 { public static int daw() { return missing; } }', Jaar_na_yoon=False)
         self.assertEqual(출력.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.dàmb_xëyma / 'native')]))
         # kiy_jariñoo_internet ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.tabax_Cosaan('public class 시험 { public static int daw() { return toftal_xëyma.포트읽기(1); } }',
-                    {'toftal_xëyma': 'public class toftal_xëyma { public static native int 포트읽기(int xëyma); }'}, 성공=False, luñu_name='user')
+                    {'toftal_xëyma': 'public class toftal_xëyma { public static native int 포트읽기(int xëyma); }'}, Jaar_na_yoon=False, luñu_name='user')
 
     def test_내보내기검증(self):
         Cosaan = 'public class 시험 { public static int daw() { return 0; } static int 호출(int xëyma) { return xëyma; } }'
         self.tabax_Cosaan(Cosaan, luñu_name='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.dàmb_xëyma / 'native')]))
-        self.tabax_Cosaan(Cosaan, 성공=False, 내보냄='bad;name=시험.호출')
-        self.tabax_Cosaan(Cosaan, 성공=False, 내보냄='missing=시험.없음')
+        self.tabax_Cosaan(Cosaan, Jaar_na_yoon=False, 내보냄='bad;name=시험.호출')
+        self.tabax_Cosaan(Cosaan, Jaar_na_yoon=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

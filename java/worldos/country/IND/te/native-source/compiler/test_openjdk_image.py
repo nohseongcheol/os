@@ -13,11 +13,11 @@ import java.net.*;
 import java.io.*;
 import javax.swing.*;
 public class 자체빌드시험 {
-    public static void main(String[] 인수) throws Exception {
-        Path 문서 = Files.createTempFile("한글-", ".txt");
-        Files.writeString(문서, "안녕하세요 😀", StandardCharsets.UTF_8);
-        if (!Files.readString(문서).equals("안녕하세요 😀")) throw new AssertionError("file");
-        Files.delete(문서);
+    public static void main(String[] వాదనలు) throws Exception {
+        Path పత్రికీకరణ = Files.createTempFile("한글-", ".txt");
+        Files.writeString(పత్రికీకరణ, "안녕하세요 😀", StandardCharsets.UTF_8);
+        if (!Files.readString(పత్రికీకరణ).equals("안녕하세요 😀")) throw new AssertionError("file");
+        Files.delete(పత్రికీకరణ);
         long 수 = 0x123456789abcdef0L;
         if (Long.reverseBytes(Long.reverseBytes(수)) != 수 || Math.sqrt(81.0) != 9.0)
             throw new AssertionError("numeric");
@@ -42,7 +42,7 @@ public class 자체빌드시험 {
             JButton బటన్ = new JButton("한글 బటన్");
             బటన్.addActionListener(e -> 눌림[0] = true); బటన్.doClick();
             if (!눌림[0] || !SwingUtilities.isEventDispatchThread()) throw new AssertionError("Swing");
-            if (인수.length != 0) {
+            if (వాదనలు.length != 0) {
                 JFrame విండో = new JFrame("OpenJDK 자체 బిల్డ్_సిస్టం 시험");
                 విండో.add(బటన్); విండో.pack(); విండో.setVisible(true); విండో.dispose();
             }

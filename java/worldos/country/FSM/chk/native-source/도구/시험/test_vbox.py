@@ -28,26 +28,26 @@ class 가짜상자:
             경로.parent.mkdir(parents=True, exist_ok=True)
             경로.write_bytes(b'fake-iso-for-launcher-test')
             return 'build complete\n'
-        동작 = 인수[1]
-        if 동작 == 'list':
+        föfför = 인수[1]
+        if föfför == 'list':
             return '\n'.join('"{}" {{{}}}'.format(값['name'], 번호) for 번호, 값 in self.가상기계들.items())
-        if 동작 == 'createvm':
-            번호, 이름 = 인수[인수.index('--uuid') + 1], 인수[인수.index('--name') + 1]
-            self.가상기계들[번호] = {'UUID': 번호, 'name': 이름, 'VMState': 'poweroff',
-                'CfgFile': str(self.뿌리 / '.vbox/machines' / 이름 / (이름 + '.vbox')), 'owner': None}
+        if föfför == 'createvm':
+            번호, it = 인수[인수.index('--uuid') + 1], 인수[인수.index('--name') + 1]
+            self.가상기계들[번호] = {'UUID': 번호, 'name': it, 'VMState': 'poweroff',
+                'CfgFile': str(self.뿌리 / '.vbox/machines' / it / (it + '.vbox')), 'owner': None}
             return ''
         기계 = self.가상기계들[인수[2]]
-        if 동작 == 'showvminfo':
-            return '\n'.join('{}={}'.format(json.dumps(이름), json.dumps(값)) for 이름, 값 in 기계.items() if 이름 != 'owner')
-        if 동작 == 'getextradata': return 'Value: ' + 기계['owner'] if 기계['owner'] else 'No value set!'
-        if 동작 == 'setextradata': 기계['owner'] = 인수[4]
-        elif 동작 == 'storagectl': 기계['storagecontrollername0'] = 'JKOROS IDE'
-        elif 동작 == 'storageattach': 기계['JKOROS IDE-0-0'] = 인수[인수.index('--medium') + 1]
-        elif 동작 == 'startvm': 기계['VMState'] = 'running'
-        elif 동작 == 'controlvm':
+        if föfför == 'showvminfo':
+            return '\n'.join('{}={}'.format(json.dumps(it), json.dumps(값)) for it, 값 in 기계.items() if it != 'owner')
+        if föfför == 'getextradata': return 'Value: ' + 기계['owner'] if 기계['owner'] else 'No value set!'
+        if föfför == 'setextradata': 기계['owner'] = 인수[4]
+        elif föfför == 'storagectl': 기계['storagecontrollername0'] = 'JKOROS IDE'
+        elif föfför == 'storageattach': 기계['JKOROS IDE-0-0'] = 인수[인수.index('--medium') + 1]
+        elif föfför == 'startvm': 기계['VMState'] = 'running'
+        elif föfför == 'controlvm':
             assert 인수[3] == 'resume'
             기계['VMState'] = 'running'
-        elif 동작 != 'modifyvm': raise AssertionError(인수)
+        elif föfför != 'modifyvm': raise AssertionError(인수)
         return ''
 
 

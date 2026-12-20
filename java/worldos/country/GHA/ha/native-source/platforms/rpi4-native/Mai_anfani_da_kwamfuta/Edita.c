@@ -14,15 +14,15 @@ static void 글내보내기(const char *Zare_Tarin_bayani){while(*Zare_Tarin_bay
 static void 수치(unsigned 개수){char 둘째값[12];int 순번=0;do{둘째값[순번++]='0'+개수%10;개수/=10;}while(개수);while(순번)bayit_Tarin_bayani(둘째값[--순번]);}
 static void Matsar_da_Daraja(int 행위치,int 열위치){글내보내기("\033[");수치(행위치);bayit_Tarin_bayani(';');수치(열위치);bayit_Tarin_bayani('H');}
 static int 이전항목(int 자료위치){if(자료위치){자료위치--;while(자료위치>0&&(SMS[자료위치]&192)==128)자료위치--;}return 자료위치;}
-static int 다음(int 자료위치){if(자료위치<Tsawo_Daraja){자료위치++;while(자료위치<Tsawo_Daraja&&(SMS[자료위치]&192)==128)자료위치++;}return 자료위치;}
+static int Na_gaba(int 자료위치){if(자료위치<Tsawo_Daraja){자료위치++;while(자료위치<Tsawo_Daraja&&(SMS[자료위치]&192)==128)자료위치++;}return 자료위치;}
 static int Tafiyar_da(int 자료위치){while(자료위치>0&&SMS[자료위치-1]!='\n')자료위치--;return 자료위치;}
 static int Ƙarshe_Sassautawa(int 자료위치){while(자료위치<Tsawo_Daraja&&SMS[자료위치]!='\n')자료위치++;return 자료위치;}
 static int 너비(unsigned Lambar_sirrin_harafi){return Lambar_sirrin_harafi>=196?2:1;}
-static int ginshiƙi(int 자료위치){int Lambar_sirrin_harafi=0;for(int 순번=Tafiyar_da(자료위치);순번<자료위치;순번=다음(순번))Lambar_sirrin_harafi+=SMS[순번]=='\t'?4-Lambar_sirrin_harafi%4:너비(SMS[순번]);return Lambar_sirrin_harafi;}
+static int ginshiƙi(int 자료위치){int Lambar_sirrin_harafi=0;for(int 순번=Tafiyar_da(자료위치);순번<자료위치;순번=Na_gaba(순번))Lambar_sirrin_harafi+=SMS[순번]=='\t'?4-Lambar_sirrin_harafi%4:너비(SMS[순번]);return Lambar_sirrin_harafi;}
 static void Tashar_bincike(void){for(int 순번=0;순번<Tsawo_Daraja;순번++)fasayi_Tarin_bayani[순번]=SMS[순번];fasayi_Tsawo=Tsawo_Daraja;위쪽=Indes_Daraja;fasayi_Canje_canje=변경됨;되돌림있음=1;}
 static void 바이트지우기(int 출발위치,int 도착위치){Tashar_bincike();for(int 순번=도착위치;순번<Tsawo_Daraja;순번++)SMS[출발위치+순번-도착위치]=SMS[순번];Tsawo_Daraja-=도착위치-출발위치;Indes_Daraja=출발위치;변경됨=1;}
 static int 덧붙이기(const unsigned char *Zare_Tarin_bayani,int 개수){if(개수>편집용량-Tsawo_Daraja){알림문="File full (16384 bytes)";return 0;}Tashar_bincike();for(int 순번=Tsawo_Daraja-1;순번>=Indes_Daraja;순번--)SMS[순번+개수]=SMS[순번];for(int 순번=0;순번<개수;순번++)SMS[Indes_Daraja+순번]=Zare_Tarin_bayani[순번];Tsawo_Daraja+=개수;Indes_Daraja+=개수;변경됨=1;return 1;}
-static void Tsaye(int 차이){int 열위치=ginshiƙi(Indes_Daraja),자료위치=Tafiyar_da(Indes_Daraja);if(차이<0){if(!자료위치)return;자료위치=Tafiyar_da(자료위치-1);}else{자료위치=Ƙarshe_Sassautawa(자료위치);if(자료위치==Tsawo_Daraja)return;자료위치++;}int Lambar_sirrin_harafi=0;while(자료위치<Tsawo_Daraja&&SMS[자료위치]!='\n'&&Lambar_sirrin_harafi<열위치){Lambar_sirrin_harafi+=SMS[자료위치]=='\t'?4-Lambar_sirrin_harafi%4:너비(SMS[자료위치]);자료위치=다음(자료위치);}Indes_Daraja=자료위치;}
+static void Tsaye(int 차이){int 열위치=ginshiƙi(Indes_Daraja),자료위치=Tafiyar_da(Indes_Daraja);if(차이<0){if(!자료위치)return;자료위치=Tafiyar_da(자료위치-1);}else{자료위치=Ƙarshe_Sassautawa(자료위치);if(자료위치==Tsawo_Daraja)return;자료위치++;}int Lambar_sirrin_harafi=0;while(자료위치<Tsawo_Daraja&&SMS[자료위치]!='\n'&&Lambar_sirrin_harafi<열위치){Lambar_sirrin_harafi+=SMS[자료위치]=='\t'?4-Lambar_sirrin_harafi%4:너비(SMS[자료위치]);자료위치=Na_gaba(자료위치);}Indes_Daraja=자료위치;}
 static void 화면그리기(void){
     if(Indes_Daraja>Tsawo_Daraja)Indes_Daraja=Tsawo_Daraja;if(맨위>Indes_Daraja)맨위=Tafiyar_da(Indes_Daraja);맨위=Tafiyar_da(맨위);
     int 행위치=0;for(int 순번=맨위;순번<Indes_Daraja;순번++)if(SMS[순번]=='\n')행위치++;
@@ -33,7 +33,7 @@ static void 화면그리기(void){
         Matsar_da_Daraja(반환값+1,1);글내보내기("\033[0m\033[2K");int Lambar_sirrin_harafi=0,그려진상태=0;
         if(자료위치>=Tsawo_Daraja&&반환값>행위치){글내보내기("\033[90m~\033[0m");continue;}
         while(자료위치<Tsawo_Daraja&&SMS[자료위치]!='\n'){
-            int 다음위치=다음(자료위치),너비값=SMS[자료위치]=='\t'?4-Lambar_sirrin_harafi%4:너비(SMS[자료위치]);
+            int 다음위치=Na_gaba(자료위치),너비값=SMS[자료위치]=='\t'?4-Lambar_sirrin_harafi%4:너비(SMS[자료위치]);
             if(Lambar_sirrin_harafi>=왼쪽&&Lambar_sirrin_harafi-왼쪽+너비값<열수){
                 if(SMS[자료위치]=='\t'){for(int 안쪽순번=0;안쪽순번<너비값;안쪽순번++)bayit_Tarin_bayani(' ');}else if(SMS[자료위치]<32||SMS[자료위치]==127){bayit_Tarin_bayani('?');}else for(int 안쪽순번=자료위치;안쪽순번<다음위치;안쪽순번++)bayit_Tarin_bayani(SMS[안쪽순번]);그려진상태+=너비값;
             }Lambar_sirrin_harafi+=너비값;자료위치=다음위치;
@@ -97,13 +97,13 @@ int Fara_Mai_anfani_da_kwamfuta_Shiri(int 무시값){
     글내보내기("\033[2J\033[H");출력비우기();
     int 앞부분=0,끝내기=0;
     while(!끝내기){화면그리기();int 셋째순번=누름값();if(셋째순번==27)셋째순번=탈출됨();알림문=0;
-        if(셋째순번==1001){Tsaye(-1);continue;}if(셋째순번==1002){Tsaye(1);continue;}if(셋째순번==1003){Indes_Daraja=다음(Indes_Daraja);continue;}if(셋째순번==1004){Indes_Daraja=이전항목(Indes_Daraja);continue;}
+        if(셋째순번==1001){Tsaye(-1);continue;}if(셋째순번==1002){Tsaye(1);continue;}if(셋째순번==1003){Indes_Daraja=Na_gaba(Indes_Daraja);continue;}if(셋째순번==1004){Indes_Daraja=이전항목(Indes_Daraja);continue;}
         if(셋째순번==1005){Indes_Daraja=Tafiyar_da(Indes_Daraja);continue;}if(셋째순번==1006){Indes_Daraja=Ƙarshe_Sassautawa(Indes_Daraja);continue;}
         if(셋째순번==1008||셋째순번==1009){for(int 순번=0;순번<행수-2;순번++)Tsaye(셋째순번==1008?-1:1);continue;}
         if(Saka){
             if(셋째순번==27||셋째순번==3){Saka=0;continue;}
             if(셋째순번==127||셋째순번==8){if(Indes_Daraja)바이트지우기(이전항목(Indes_Daraja),Indes_Daraja);continue;}
-            if(셋째순번==1007){if(Indes_Daraja<Tsawo_Daraja)바이트지우기(Indes_Daraja,다음(Indes_Daraja));continue;}
+            if(셋째순번==1007){if(Indes_Daraja<Tsawo_Daraja)바이트지우기(Indes_Daraja,Na_gaba(Indes_Daraja));continue;}
             if(셋째순번==13)셋째순번=10;if(셋째순번==10||셋째순번==9||(셋째순번>=32&&셋째순번<256)){
                 unsigned char 둘째값[4];둘째값[0]=셋째순번;int 개수=셋째순번<128?1:셋째순번>=0xc2&&셋째순번<0xe0?2:셋째순번<0xf0?3:셋째순번<=0xf4?4:0;
                 if(!개수){알림문="Invalid UTF-8";continue;}int 유효함=1;for(int 순번=1;순번<개수;순번++){int Lambar_sirrin_harafi=누름값();if(Lambar_sirrin_harafi<128||Lambar_sirrin_harafi>191){mai_jira_Makulli=Lambar_sirrin_harafi;유효함=0;break;}둘째값[순번]=Lambar_sirrin_harafi;}
@@ -111,13 +111,13 @@ int Fara_Mai_anfani_da_kwamfuta_Shiri(int 무시값){
             }continue;
         }
         if(앞부분){int 자료위치=앞부분;앞부분=0;if(자료위치=='g'&&셋째순번=='g'){Indes_Daraja=0;continue;}if(자료위치=='Z'&&셋째순번=='Z'){끝내기=Ajiye_Daraja();continue;}if((자료위치=='d'&&셋째순번=='d')||(자료위치=='y'&&셋째순번=='y')){int 첫째값=Tafiyar_da(Indes_Daraja),둘째값=Ƙarshe_Sassautawa(Indes_Daraja);if(둘째값<Tsawo_Daraja)둘째값++;Kwafi_Tsawo=둘째값-첫째값;for(int 순번=0;순번<Kwafi_Tsawo;순번++)복사자료[순번]=SMS[첫째값+순번];if(자료위치=='d')바이트지우기(첫째값,둘째값);continue;}}
-        if(셋째순번=='i'){Saka=1;continue;}if(셋째순번=='a'){if(Indes_Daraja<Ƙarshe_Sassautawa(Indes_Daraja))Indes_Daraja=다음(Indes_Daraja);Saka=1;continue;}
+        if(셋째순번=='i'){Saka=1;continue;}if(셋째순번=='a'){if(Indes_Daraja<Ƙarshe_Sassautawa(Indes_Daraja))Indes_Daraja=Na_gaba(Indes_Daraja);Saka=1;continue;}
         if(셋째순번=='I'){Indes_Daraja=Tafiyar_da(Indes_Daraja);Saka=1;continue;}if(셋째순번=='A'){Indes_Daraja=Ƙarshe_Sassautawa(Indes_Daraja);Saka=1;continue;}
         if(셋째순번=='o'||셋째순번=='O'){unsigned char Layi_Ƙarshe='\n';Indes_Daraja=셋째순번=='o'?Ƙarshe_Sassautawa(Indes_Daraja):Tafiyar_da(Indes_Daraja);if(덧붙이기(&Layi_Ƙarshe,1)){if(셋째순번=='O')Indes_Daraja--;Saka=1;}continue;}
-        if(셋째순번=='h'){Indes_Daraja=이전항목(Indes_Daraja);continue;}if(셋째순번=='l'){Indes_Daraja=다음(Indes_Daraja);continue;}if(셋째순번=='j'){Tsaye(1);continue;}if(셋째순번=='k'){Tsaye(-1);continue;}
+        if(셋째순번=='h'){Indes_Daraja=이전항목(Indes_Daraja);continue;}if(셋째순번=='l'){Indes_Daraja=Na_gaba(Indes_Daraja);continue;}if(셋째순번=='j'){Tsaye(1);continue;}if(셋째순번=='k'){Tsaye(-1);continue;}
         if(셋째순번=='0'){Indes_Daraja=Tafiyar_da(Indes_Daraja);continue;}if(셋째순번=='$'){Indes_Daraja=Ƙarshe_Sassautawa(Indes_Daraja);continue;}if(셋째순번=='G'){Indes_Daraja=Tafiyar_da(Tsawo_Daraja);continue;}
         if(셋째순번=='g'||셋째순번=='d'||셋째순번=='y'||셋째순번=='Z'){앞부분=셋째순번;continue;}
-        if(셋째순번=='x'||셋째순번==1007){if(Indes_Daraja<Tsawo_Daraja)바이트지우기(Indes_Daraja,다음(Indes_Daraja));continue;}
+        if(셋째순번=='x'||셋째순번==1007){if(Indes_Daraja<Tsawo_Daraja)바이트지우기(Indes_Daraja,Na_gaba(Indes_Daraja));continue;}
         if(셋째순번=='p'&&Kwafi_Tsawo){Indes_Daraja=Ƙarshe_Sassautawa(Indes_Daraja);if(Indes_Daraja<Tsawo_Daraja)Indes_Daraja++;덧붙이기(복사자료,Kwafi_Tsawo);continue;}
         if(셋째순번=='u'&&되돌림있음){for(int 순번=0;순번<편집용량;순번++){unsigned char 둘째값=SMS[순번];SMS[순번]=fasayi_Tarin_bayani[순번];fasayi_Tarin_bayani[순번]=둘째값;}int 개수=Tsawo_Daraja;Tsawo_Daraja=fasayi_Tsawo;fasayi_Tsawo=개수;개수=Indes_Daraja;Indes_Daraja=위쪽;위쪽=개수;개수=변경됨;변경됨=fasayi_Canje_canje;fasayi_Canje_canje=개수;continue;}
         if(셋째순번==':'||셋째순번=='/'){끝내기=promt(셋째순번);continue;}if(셋째순번=='n'){다음찾기();continue;}

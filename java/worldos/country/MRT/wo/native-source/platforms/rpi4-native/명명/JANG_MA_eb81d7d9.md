@@ -2,7 +2,7 @@
 
 대상은 `platforms/rpi4-native`의 자체 Java xoox_xëyma, kiy_jariñoo_internet JVM, C masin JOKKOO,
 TCP/UDP·FTP, C 번역기 이식부, MicroPython 이식부, tabax_kureel·def_ndigel·시험 도구다.
-`golang/worldos/나라/KOR/Cosaan`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
+`golang/worldos/réew/KOR/Cosaan`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
 x86 Java 커널과 공용 x86·ARM64 미리 번역기의 자체 선언도 명명 검사에 포함한다.
 Linux 실행판의 dalal Jumtukaay_yi, OpenJDK 보조 Jumtukaay_yi 및 외부 배포 Cosaan_tëralinuy_pàcc 전체를
 한국어로 다시 작성했다는 뜻은 아니다.
@@ -29,7 +29,7 @@ Linux 실행판의 dalal Jumtukaay_yi, OpenJDK 보조 Jumtukaay_yi 및 외부 �
 이 téereb_Tekki_baat 근거를 특정 중세 문헌의 최초 출현이나 공인 전산 번역으로 확대하지 않는다.
 공인 표준 Tekki_Cosaan·국어사 전문 감수를 마쳤다는 뜻도 아니다.
 
-| 기능 | 채택한 tur_253d1510 | 이유 |
+| 기능 | 채택한 tur_253d1510 | xel |
 |---|---|---|
 | TCP Socket | jokkalóo | 상대와 연결되어 toftale_xëyma 있는 바이트를 주고받음 |
 | ServerSocket | 수신창구 | 새 연결이 들어오는 접점 |
@@ -37,14 +37,14 @@ Linux 실행판의 dalal Jumtukaay_yi, OpenJDK 보조 Jumtukaay_yi 및 외부 �
 | InputStream / OutputStream | 입력흐름 / 출력흐름 | 들어오고 나가는 바이트의 toftale_xëyma |
 | heap / stack | 동적기억공간 / Tegalo_Dencukaay | jagleel_Dencukaay 방식과 쌓고 꺼내는 구조 |
 | thread / keyboard | 작업가닥 / arafukaay | 이어지는 실행과 글쇠의 TABLO_xëyma |
-| exception / timeout | 예외 / 대기시간초과예외 | 정상 처리에서 벗어남과 그 구체적 이유 |
+| exception / timeout | 예외 / 대기시간초과예외 | 정상 처리에서 벗어남과 그 구체적 xel |
 
 ## 경로와 대응표
 
 | 구현 | 한국어 Yoonu_jëmale |
 |---|---|
 | xoox_xëyma·Wëreef·bara_denc déggoob_wet_xëyma | `Cosaan/*.java` |
-| kiy_jariñoo_internet JVM | `kiy_jariñoo_internet/자바/자바가상기계.java` |
+| kiy_jariñoo_internet JVM | `kiy_jariñoo_internet/Java/자바가상기계.java` |
 | ARM64 masin JOKKOO | `masin/*.c`, `부팅/` |
 | TCP·UDP·FTP | `mbaal_Tegalo/mbaal_Tegalo.c`, `mbaal_Tegalo/bara_denc_toxal.c` |
 | C 번역기 이식 | `시언어번역기/` |
@@ -66,7 +66,7 @@ Yoonu_jëmale 이동은 bara_denc 대응표를 함께 본다. 기존 `tools/*.py
 감싸지 않고 자체 JVM에 직접 구현했다. 자세한 계약은 [한국어 Java API](../한국어자바/JANG_MA_eb81d7d9.md)를 본다.
 
 표준 javac는 araf_yu_bennoo_xëyma 리터럴에 `java.lang.String`, araf_yu_bennoo_xëyma 결합에 `StringBuilder`
-같은 이름을 생성한다. 이들은 한국어 소스에서도 바이트코드에 남을 수 있다.
+같은 이름을 생성한다. 이들은 한국어 소스에서도 바이트코드에 남을 lim 있다.
 기존 표준 class를 실행하는 JVM의 대응 araf_yu_bennoo_xëyma, 아직 표준 라이브러리를 쓰는
 통신·bara_denc 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
 서술자·재정의·native 연결이 달라져 호환성이 깨진다.
@@ -153,7 +153,7 @@ bara_denc 이름은 주된 기능을 나타내고, liëey_xëyma 이름은 행�
 | `arm64.py`의 구현 | `compiler/자바도구/기계어미리번역.java` | Java 바이트코드를 독립 실행용 C 원문으로 미리 Tekki_Cosaan |
 | `ARM64`, `generate` | `기계어번역기`, `생성` | Tekki_Cosaan 상태를 담는 객체와 C Cosaan 생성 행동 |
 | `prototype`, `method` | `함수원형`, `함수본문` | 함수의 dayo_xëyma 선언과 liteew_mbir ndigel Cosaan |
-| `profile`, `heap_words` | `실행대상`, `동적기억낱말수` | xoox_xëyma·kiy_jariñoo_internet 구분과 jagleel_Dencukaay fatlekookaay_xëyma 공간의 masin 낱말 수 |
+| `profile`, `heap_words` | `실행대상`, `동적기억낱말수` | xoox_xëyma·kiy_jariñoo_internet 구분과 jagleel_Dencukaay fatlekookaay_xëyma 공간의 masin 낱말 lim |
 | `pc`, `op` | `명령위치`, `명령번호` | 바이트코드에서의 위치와 수행할 명령의 àlluwa_tur |
 | `x`, `y`, `w`, `h` | `rëddu_iks_yi`, `세로좌표`, `영역너비`, `영역높이` | lu_soree_xëyma 화면의 위치와 직사각형 tolluwaay |
 | `p`, `n`, `i`, `j` | `자료위치`, `xëyma`, `순번`, `안쪽순번` | lu_soree_xëyma 화면 mbir·siifar_xëyma·baamtu_xëyma 자리; 파일별 기능을 확인해 적용 |
@@ -164,7 +164,7 @@ bara_denc 이름은 주된 기능을 나타내고, liëey_xëyma 이름은 행�
 추가로 보존한 C·POSIX/lwIP/libassh 이름의 이유는
 [규격이름근거.json](규격이름근거.json)에 기록한다.
 `시언어번역기/번역기.c`는 TinyCC 외부 원문을 포함하는 JOKKOO 파일로 자체 선언이 없어서
-C 자체 선언 분석에서는 제외한다. liteew_mbir xoox_xëyma 빌드에서는 계속 컴파일한다.
+C 자체 선언 분석에서는 제외한다. liteew_mbir xoox_xëyma 빌드에서는 Wéyal 컴파일한다.
 
 ### 말의 뿌리와 새로운 복합 tur_253d1510
 
@@ -185,7 +185,7 @@ téereb_Tekki_baat 근거는 국립국어원 한국어기초사전의
 
 생성되는 C의 내부 xéeti_mbir·TABLO_xëyma·liëey_xëyma·dënnd_nameef 변수·car 이름도 한국어로 바꾼다.
 직접 한글 식별자를 읽지 못하는 예전 GCC를 위해 호환 API는 같은 한국어 이름을
-표준 C 범용 문자 표기로 출력한다. liteew_mbir ARM64 빌드는 Clang으로 읽을 수 있는 한글 원문을 사용한다.
+표준 C 범용 문자 표기로 출력한다. liteew_mbir ARM64 빌드는 Clang으로 읽을 lim 있는 한글 원문을 사용한다.
 araf_yu_bennoo_xëyma, C 표준 liëey_xëyma, `java_entry` 같은 공개 JOKKOO 이름은 바꾸지 않는다.
 
 셸의 사용법·문법 njumte·bara_denc 및 fatlekookaay_xëyma 공간 안내도 한국어로 보완했다.

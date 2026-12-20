@@ -8,7 +8,7 @@ public final class ядро {
     static int случаен_зародиш = 17;
 
     static void проверявам(boolean условие, int индекс) {
-        if (!условие) { 단말.Писане("FAIL "); 단말.수(индекс); Табло.Спиране(индекс); }
+        if (!условие) { терминал.Писане("FAIL "); терминал.수(индекс); Табло.Спиране(индекс); }
     }
     static int клон(int стойност) {
         switch (стойност) { case -100: return 7; case 2: return 9; case 1000: return 11; default: return 3; }
@@ -33,7 +33,7 @@ public final class ядро {
         String Текст = "한글 😀";
         проверявам(Текст.length() == 5 && Текст.charAt(0) == '한' && Текст.charAt(3) == 0xd83d, 8);
         проверявам(Табло.ЦП_привилегия_ниво() == 1, 9);
-        단말.Писане("JAVA AOT PASS int32/ref64/array/string/switch EL1\n");
+        терминал.Писане("JAVA AOT PASS int32/ref64/array/string/switch EL1\n");
     }
     public static void 작업(int индекс) {
         // преустановявам_временно_ЦП 전후 локален_Обхват 변수가 보존되는지 검사: 각 작업은 독립된 машина 스택을 쓴다.
@@ -59,66 +59,66 @@ public final class ядро {
         }
         проверявам(작업횟수[1] == 10 && 작업횟수[2] == 10 && задача_ред == 20 && задача_грешка == 0, 22);
         проверявам(작업합[1] == 155 && 작업합[2] == 265, 23);
-        단말.Писане("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
+        терминал.Писане("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void правоъгълник(int 가로, int вертикал_позиция, int 너비, int 높이, int 색) {
-        for (int 세로좌표 = вертикал_позиция; 세로좌표 < вертикал_позиция + 높이; 세로좌표++)
-            for (int x_координата = 가로; x_координата < 가로 + 너비; x_координата++) Табло.화면점(x_координата, 세로좌표, 색);
+    static void правоъгълник(int 가로, int вертикал_позиция, int ширина, int височина, int цвят) {
+        for (int 세로좌표 = вертикал_позиция; 세로좌표 < вертикал_позиция + височина; 세로좌표++)
+            for (int x_координата = 가로; x_координата < 가로 + ширина; x_координата++) Табло.화면점(x_координата, 세로좌표, цвят);
     }
-    static void 화면() {
-        if (Табло.화면준비() == 0) { 단말.Писане("FRAMEBUFFER unavailable\n"); return; }
+    static void екран() {
+        if (Табло.화면준비() == 0) { терминал.Писане("FRAMEBUFFER unavailable\n"); return; }
         правоъгълник(0, 0, Табло.화면너비(), Табло.화면높이(), 0x302018);
         правоъгълник(40, 40, 560, 400, 0xefe8e2);
         правоъгълник(40, 40, 560, 40, 0x905020);
         правоъгълник(60, 110, 240, 140, 0x90b050);
         правоъгълник(320, 110, 260, 140, 0xd0a040);
         правоъгълник(60, 290, 520, 120, 0xd8d0c8);
-        단말.Писане("FRAMEBUFFER PASS "); 단말.수(Табло.화면너비()); 단말.문자('x');
-        단말.수(Табло.화면높이()); 단말.Писане(" RGB32 (drawing only)\n");
+        терминал.Писане("FRAMEBUFFER PASS "); терминал.수(Табло.화면너비()); терминал.문자('x');
+        терминал.수(Табло.화면높이()); терминал.Писане(" RGB32 (drawing only)\n");
     }
     static void 씨시험() {
         int РЕЗУЛТАТ = Табло.씨플러스시험();
         проверявам(РЕЗУЛТАТ == 0, 100 + РЕЗУЛТАТ);
-        단말.Писане("C++ POSIX-KOR PASS direct Java RAM file API\n");
+        терминал.Писане("C++ POSIX-KOR PASS direct Java RAM file API\n");
     }
     static void 사용자시험() {
         проверявам(Табло.проверявам_потребител_програма() == 0, 200);
-        단말.Писане("ELF64 REJECT PASS malformed / ABI / bounds / W^X\n");
+        терминал.Писане("ELF64 REJECT PASS malformed / ABI / bounds / W^X\n");
         int 처음결과 = Табло.изпълнение_потребител_програма(0);
-        if (처음결과 != 0) { 단말.Писане("USER DEMO RESULT "); 단말.수(처음결과); 단말.문자(10); }
+        if (처음결과 != 0) { терминал.Писане("USER DEMO RESULT "); терминал.수(처음결과); терминал.문자(10); }
         проверявам(처음결과 == 0, 201);
-        단말.Писане("EL0 C++ PASS constructors / RAII / file / heap / syscall pointers\n");
+        терминал.Писане("EL0 C++ PASS constructors / RAII / file / heap / syscall pointers\n");
         int[] 예상 = new int[]{-1001, -1001, -1002, -1001, -1003, -1004, -1001, -1002};
         for (int индекс = 0; индекс < 예상.length; индекс++) {
-            단말.Писане("USER CHECK "); 단말.수(индекс); 단말.문자(10);
+            терминал.Писане("USER CHECK "); терминал.수(индекс); терминал.문자(10);
             int РЕЗУЛТАТ = Табло.изпълнение_потребител_програма(индекс + 1);
-            if (РЕЗУЛТАТ != 예상[индекс]) { 단말.Писане("USER RESULT "); 단말.수(РЕЗУЛТАТ); 단말.문자(10); }
+            if (РЕЗУЛТАТ != 예상[индекс]) { терминал.Писане("USER RESULT "); терминал.수(РЕЗУЛТАТ); терминал.문자(10); }
             проверявам(РЕЗУЛТАТ == 예상[индекс], 210 + индекс);
         }
         проверявам(Табло.изпълнение_потребител_програма(0) == 0, 220);
-        단말.Писане("USER PROTECTION PASS kernel/text/MMIO/stack/NX/privilege/timer; kernel recovered\n");
+        терминал.Писане("USER PROTECTION PASS kernel/text/MMIO/stack/NX/privilege/timer; kernel recovered\n");
     }
     static void 통신시험() {
         int РЕЗУЛТАТ = Табло.изпълнение_потребител_програма(9);
-        if (РЕЗУЛТАТ != 0) { 단말.Писане("UDP RESULT "); 단말.수(РЕЗУЛТАТ); 단말.문자(10); }
+        if (РЕЗУЛТАТ != 0) { терминал.Писане("UDP RESULT "); терминал.수(РЕЗУЛТАТ); терминал.문자(10); }
         проверявам(РЕЗУЛТАТ == 0, 230);
     }
     static void Системна_информация() {
-        단말.Писане("Own Java AOT kernel / AArch64 EL1 / Raspberry Pi 4\n");
-        단말.Писане("No Linux kernel. Java subset + MicroPython; no full OpenJDK/CPython/Swing.\n");
-        단말.Писане("EL0 ELF64 / MMU / W^X / SVC ABI v1 / 2-second user deadline\n");
-        단말.Писане("IPv4 TCP/UDP: lwIP over auxiliary UART SLIP; guest FTP. No GENET/Wi-Fi/DNS/TLS yet.\n");
-        단말.Писане("Guest TinyCC and static-subset jaot. No SD filesystem or full OpenJDK/pthread.\n");
+        терминал.Писане("Own Java AOT kernel / AArch64 EL1 / Raspberry Pi 4\n");
+        терминал.Писане("No Linux kernel. Java subset + MicroPython; no full OpenJDK/CPython/Swing.\n");
+        терминал.Писане("EL0 ELF64 / MMU / W^X / SVC ABI v1 / 2-second user deadline\n");
+        терминал.Писане("IPv4 TCP/UDP: lwIP over auxiliary UART SLIP; guest FTP. No GENET/Wi-Fi/DNS/TLS yet.\n");
+        терминал.Писане("Guest TinyCC and static-subset jaot. No SD filesystem or full OpenJDK/pthread.\n");
     }
     public static void Стартиране() {
-        단말.Писане("WorldOS bg · bg · 😀\n");
+        терминал.Писане("WorldOS bg · bg · 😀\n");
         계산시험();
         씨시험();
         작업시험();
-        화면();
+        екран();
         사용자시험();
         통신시험();
-        단말.Писане("NATIVE READY\n");
+        терминал.Писане("NATIVE READY\n");
         명령해석기.изпълнявам_команда();
     }
 }

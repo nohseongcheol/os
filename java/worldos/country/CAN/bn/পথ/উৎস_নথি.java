@@ -9,15 +9,15 @@ public class উৎস_নথি {
         Files.writeString(নথির_নাম, "Hello from WorldOS!\n");
         System.out.print(Files.readString(নথির_নাম));
         SwingUtilities.invokeLater(() -> {
-            JFrame window = new JFrame("WorldOS · OpenJDK · Swing");
-            JButton button = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
-            button.setFont(new Font("Dialog", Font.PLAIN, 24));
-            button.addActionListener(event -> JOptionPane.showMessageDialog(window, "Swing is running inside Linux."));
-            window.add(button);
-            window.setSize(720, 200);
-            window.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-            window.setLocationRelativeTo(null);
-            window.setVisible(true);
+            JFrame উইন্ডো = new JFrame("WorldOS · OpenJDK · Swing");
+            JButton বোতাম = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
+            বোতাম.setFont(new Font("Dialog", Font.PLAIN, 24));
+            বোতাম.addActionListener(ঘটনা -> JOptionPane.showMessageDialog(উইন্ডো, "Swing is running inside Linux."));
+            উইন্ডো.add(বোতাম);
+            উইন্ডো.setSize(720, 200);
+            উইন্ডো.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+            উইন্ডো.setLocationRelativeTo(null);
+            উইন্ডো.setVisible(true);
         });
     }
 }

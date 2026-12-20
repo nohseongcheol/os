@@ -16,9 +16,9 @@ public class VõrguNäide {
             Ühendu.TIMEOUT(700);
             byte[] meil = 문자.kodeerima("JAVA TCP et\n");
             Ühendu.Väljund().Kirjutamine(meil);
-            sisendvoog 입력 = Ühendu.입력();
+            sisendvoog Sisend = Ühendu.Sisend();
             for (int number = 0; number < 문자.bait_COUNT(meil); number++) {
-                검사.참인지(입력.Lugemine() == (meil[number] & 255), "TCP vastus 불일치");
+                검사.참인지(Sisend.Lugemine() == (meil[number] & 255), "TCP vastus 불일치");
             }
         } finally { Ühendu.Suletud(); }
         datagramm_Kanal osaleja = datagramm_Kanal.Ava(0);

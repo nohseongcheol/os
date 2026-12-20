@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""eyona_yenzekileyo_iingcombolo raspi4b 부팅, UART 입력, 재실행, framebuffer 픽셀을 검사한다."""
+"""eyona_yenzekileyo_iingcombolo raspi4b 부팅, UART Igalelo, 재실행, framebuffer 픽셀을 검사한다."""
 import hashlib
 import json
 from pathlib import Path
@@ -47,7 +47,7 @@ def Phumeza():
                        '안녕하세요 · 日本語 · العربية · 😀'.encode('utf-8'), b'NATIVE READY']
             for 확인표시 in 확인표시들:
                 assert 확인표시 in 대화기록, 확인표시
-            # GTK 없는 현재 호스트에서도 VNC로 eyona_yenzekileyo_iingcombolo GUI를 볼 수 있어야 한다.
+            # GTK 없는 현재 호스트에서도 VNC로 eyona_yenzekileyo_iingcombolo GUI를 볼 inamba 있어야 한다.
             with socket.socket(socket.AF_UNIX) as 화면접속자:
                 화면접속자.settimeout(5); 화면접속자.connect(str(Path(작업경로) / 'vnc.sock'))
                 def 정확한값(Ubukhulu):
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             isiniki_myalelo('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             umzobo_indlela = 출력결과 / 'java-framebuffer'; umzobo_indlela.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(umzobo_indlela), str(기준 / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(umzobo_indlela), str(기준 / '시험/Java/화면시험.java')])
             layisha_Iifayile('화면시험.class', (umzobo_indlela / '화면시험.class').read_bytes())
-            isiniki_myalelo('java 화면시험', ['화면 ikliphu 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            isiniki_myalelo('java 화면시험', ['Iskrini ikliphu 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             isiniki_myalelo('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as iklayenti:
                 iklayenti.settimeout(10)

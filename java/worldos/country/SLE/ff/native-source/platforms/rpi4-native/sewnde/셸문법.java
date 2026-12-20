@@ -70,7 +70,7 @@ public final class 셸문법 {
             if (일치여부) { for (int 안쪽자리 = 0; 안쪽자리 < njaru_njuuteendi[kowal_joopirdu]; 안쪽자리++) 넣기(변수값[kowal_joopirdu * 256 + 안쪽자리]); return; }
         }
     }
-    static boolean 단어(int 낱말번호, int 중첩깊이) {
+    static boolean haala(int 낱말번호, int 중첩깊이) {
         int 읽는자리 = huutoraade[중첩깊이 * 128 + 낱말번호], 끝자리 = 끝[중첩깊이 * 128 + 낱말번호], 기준자리 = 중첩깊이 * 4096, 따옴표 = 0;
         if (읽는자리 < 끝자리 && sewnde[기준자리 + 읽는자리] == '~' && (읽는자리 + 1 == 끝자리 || sewnde[기준자리 + 읽는자리 + 1] == '/')) { 넣기('/'); 읽는자리++; }
         while (읽는자리 < 끝자리) {
@@ -139,7 +139,7 @@ public final class 셸문법 {
                         if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { juumre("입력 전환이 겹쳤습니다"); return; } 입력쪽 = ++kowal_joopirdu; } else { if (출력쪽 >= 0) { juumre("출력 전환이 겹쳤습니다"); return; } 출력쪽 = ++kowal_joopirdu; 출력방식 = 자료종류; } continue; }
                         if (명령해석기.토큰수 == 32) { juumre("인수가 너무 많습니다"); return; }
                         int hujja_joopirdu = 명령해석기.토큰수++; 명령해석기.시작점[hujja_joopirdu] = 쓴수;
-                        if (!단어(kowal_joopirdu, 중첩깊이)) return;
+                        if (!haala(kowal_joopirdu, 중첩깊이)) return;
                         명령해석기.njuuteendi_njaru[hujja_joopirdu] = 쓴수 - 명령해석기.시작점[hujja_joopirdu];
                     }
                     연결중 = 이전자리 || seŋaade_waraango || 입력쪽 >= 0 || 출력쪽 >= 0;
@@ -147,7 +147,7 @@ public final class 셸문법 {
                     셸입출력.huutoraade(이전자리, seŋaade_waraango);
                     for (int 입출력바꿈 = 0; 입출력바꿈 < 2; 입출력바꿈++) {
                         int 항목자리 = 입출력바꿈 == 0 ? 입력쪽 : 출력쪽; if (항목자리 < 0) continue;
-                        int 시작자리 = 쓴수; if (!단어(항목자리, 중첩깊이)) { 셸입출력.끝(); return; }
+                        int 시작자리 = 쓴수; if (!haala(항목자리, 중첩깊이)) { 셸입출력.끝(); return; }
                         int 처리값 = 기억파일.laawol_huɓɓude(쓴수 - 시작자리);
                         for (int 안쪽자리 = 시작자리; 처리값 >= 0 && 안쪽자리 < 쓴수; 안쪽자리++) 처리값 = 기억파일.laawol_oktee(안쪽자리 - 시작자리, 명령해석기.토큰[안쪽자리]);
                         if (처리값 >= 0) 처리값 = 기억파일.udditde(입출력바꿈 == 0 ? 0 : 출력방식 == 6 ? 1089 : 577);

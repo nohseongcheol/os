@@ -2,16 +2,16 @@
 package IRN.JIrnOS.파일체계;
 
 public final class 파일정보 {
-    private final int 크기;
+    private final int ئەنازە;
     private final int 형태;
 
-    public 파일정보(int 크기, int 형태) {
-        this.크기 = 크기;
+    public 파일정보(int ئەنازە, int 형태) {
+        this.ئەنازە = ئەنازە;
         this.형태 = 형태;
     }
 
-    public int 크기() {
-        return 크기;
+    public int ئەنازە() {
+        return ئەنازە;
     }
 
     public int 형태() {

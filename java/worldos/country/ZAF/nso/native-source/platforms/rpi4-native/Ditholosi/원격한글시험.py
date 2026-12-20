@@ -88,7 +88,7 @@ def Diriša():
             subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',lefastere,str(결과자료/'remmina-korean.png')])
             누름값('F9','Return')
             기다리기(b'jkoros-native> ',E_Šetšego_boleng)
-            # kgonthe_data Remmina의 화면 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
+            # kgonthe_data Remmina의 Sekirini 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
             from PIL import Image
             sethalwa_boleng=Image.open(str(결과자료/'remmina-korean.png')).convert('RGB')
             hlogwana=None
@@ -103,7 +103,7 @@ def Diriša():
                 while True:
                     subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',lefastere,str(결과자료/Leina)])
                     seswantšho_sa_go_bopša_ka_dikhutlwana_seswantšho=Image.open(str(결과자료/Leina)).convert('RGB')
-                    if all(seswantšho_sa_go_bopša_ka_dikhutlwana_seswantšho.getpixel(위치)==빛 for 위치,빛 in 점들):return
+                    if all(seswantšho_sa_go_bopša_ka_dikhutlwana_seswantšho.getpixel(Boemo)==빛 for Boemo,빛 in 점들):return
                     assert time.monotonic()<마감,'Remmina framebuffer did not settle: '+Leina
                     time.sleep(.1)
             화상기다리기('remmina-resize-cursor.png',[
@@ -116,10 +116,10 @@ def Diriša():
             화상기다리기('remmina-resized.png',[
                 ((hlogwana[0]+447,hlogwana[1]+279),(39,49,64)),((가로,세로),(24,32,48))])
             if shutil.which('dpkg-query'):
-                판번호=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
+                Bešene=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
             else:
-                판번호=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
-            tiišetšo_pego.update(passed=True,display=환경['DISPLAY'],remmina_version=판번호,
+                Bešene=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
+            tiišetšo_pego.update(passed=True,display=환경['DISPLAY'],remmina_version=Bešene,
                 checks=['actual Remmina VNC client, isolated X display and D-Bus',
                         'English ASCII keys -> F9 -> Korean composition -> English',
                         'Shift+Space toggles with compound vowels/final splitting',

@@ -4,6 +4,6 @@ package Latviešu.savs;
 /** 한국어로 deklarācija·던지기·잡기를 할 numurs 있는 izņēmums. */
 public class izņēmums extends java.lang.Exception {
     public izņēmums() { super(); }
-    public izņēmums(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public izņēmums(String Apraksts) { super(Apraksts); }
+    public String Apraksts() { return getMessage(); }
 }

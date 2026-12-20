@@ -34,7 +34,7 @@ def koristiti():
             기다리기(b'jkoros-native> ',0)
             ljuska('terminal');pokazivač_događaj(.3)
             ljuska('mkdir first; cd first; export NAME=one')
-            poslati('vi 첫째.py\n'.encode(),b'NORMAL')
+            poslati('vi prvi.py\n'.encode(),b'NORMAL')
             poslati('i값 = 21\nprint(VALUE * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             završiti_razgovor_Pomak=time.monotonic()+3
@@ -42,22 +42,22 @@ def koristiti():
             poslati(prečica_VALUE(1),b'TERMINAL FOCUS 2');pokazivač_događaj(.2)
             assert b'/\r\n' in ljuska('pwd')
             ljuska('export NAME=two')
-            poslati('vi 둘째.txt\n'.encode(),b'NORMAL')
+            poslati('vi drugi.txt\n'.encode(),b'NORMAL')
             poslati('i두 번째 prozor\n'.encode(),b'INSERT')
             poslati(klik_taster(180,12),b'TERMINAL FOCUS 1');pokazivač_događaj(.2)
             komanda_MODE();poslati(b':wq\r')
             assert b'one:/first' in ljuska('echo "$NAME:$PWD"')
-            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in ljuska('cat 첫째.py')
-            KR=ljuska('python 첫째.py');assert b'42\r\n' in KR,KR
+            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in ljuska('cat prvi.py')
+            KR=ljuska('python prvi.py');assert b'42\r\n' in KR,KR
             # Close the first shell with its actual title-bar X; second editor resumes.
             poslati(klik_taster(560,63),b'TERMINAL FOCUS 2');pokazivač_događaj(.2)
             komanda_MODE();poslati(b':wq\r')
             assert b'two:/' in ljuska('echo "$NAME:$PWD"')
-            assert '두 번째 prozor'.encode() in ljuska('cat 둘째.txt')
+            assert '두 번째 prozor'.encode() in ljuska('cat drugi.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            poslati('vi 둘째.txt\n'.encode(),b'NORMAL');poslati(b'xu',b'NORMAL')
+            poslati('vi drugi.txt\n'.encode(),b'NORMAL');poslati(b'xu',b'NORMAL')
             poslati(b'iX',b'INSERT');komanda_MODE();poslati(b':q\r',b'Unsaved')
-            poslati(b':q!\r');assert '두 번째 prozor'.encode() in ljuska('cat 둘째.txt')
+            poslati(b':q!\r');assert '두 번째 prozor'.encode() in ljuska('cat drugi.txt')
             poslati(prečica_VALUE(1),b'TERMINAL FOCUS 1');pokazivač_događaj(.2)
             poslati(prečica_VALUE(1),b'TERMINAL FOCUS 3');pokazivač_događaj(.2)
             poslati(prečica_VALUE(1),b'TERMINAL FOCUS 4');pokazivač_događaj(.2)

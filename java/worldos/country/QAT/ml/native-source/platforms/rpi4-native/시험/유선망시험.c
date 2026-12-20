@@ -23,8 +23,8 @@ int ബോർഡ്_മെഷീൻ_ഇമെയിൽ(unsigned char *ഇമെ�
 void netif_set_link_up(struct netif *മൊബൈൽ_മൂല്യം){മൊബൈൽ_മൂല്യം->flags|=NETIF_FLAG_LINK_UP;}
 void netif_set_link_down(struct netif *മൊബൈൽ_മൂല്യം){മൊബൈൽ_മൂല്യം->flags&=~NETIF_FLAG_LINK_UP;}
 err_t etharp_output(struct netif *മൊബൈൽ_മൂല്യം,struct pbuf *전문,const ip4_addr_t *ഇമെയിൽ){(void)മൊബൈൽ_മൂല്യം;(void)전문;(void)ഇമെയിൽ;return ERR_OK;}
-struct pbuf *pbuf_alloc(pbuf_layer ലെയര്_സൂചിക,u16_t 수,pbuf_type 종류){
-    (void)ലെയര്_സൂചിക;(void)종류;struct pbuf *ഡാറ്റാ=calloc(1,sizeof(*ഡാറ്റാ)+수);assert(ഡാറ്റാ);ഡാറ്റാ->payload=ഡാറ്റാ+1;ഡാറ്റാ->len=ഡാറ്റാ->tot_len=수;return ഡാറ്റാ;
+struct pbuf *pbuf_alloc(pbuf_layer ലെയര്_സൂചിക,u16_t 수,pbuf_type ഗണം){
+    (void)ലെയര്_സൂചിക;(void)ഗണം;struct pbuf *ഡാറ്റാ=calloc(1,sizeof(*ഡാറ്റാ)+수);assert(ഡാറ്റാ);ഡാറ്റാ->payload=ഡാറ്റാ+1;ഡാറ്റാ->len=ഡാറ്റാ->tot_len=수;return ഡാറ്റാ;
 }
 u8_t pbuf_free(struct pbuf *ഡാറ്റാ){free(ഡാറ്റാ);return 1;}
 err_t pbuf_take(struct pbuf *ഡാറ്റാ,const void *원본,u16_t 수){assert(수<=ഡാറ്റാ->len);memcpy(ഡാറ്റാ->payload,원본,수);return ERR_OK;}
@@ -38,7 +38,7 @@ int main(void){
     assert(തയ്യാറാക്കുക_പരസ്പരബന്ധിതമായ_നെറ്റ്_വർക്ക്(&മൊബൈൽ_മൂല്യം)==ERR_OK);assert(പരസ്പരബന്ധിതമായ_മൂല്യം.물리주소==1);
     assert(유선저장기(GENET_RX_DMA_CTRL)==0x20001&&유선저장기(GENET_TX_DMA_CTRL)==0x20001);
     assert(유선저장기(0x80c)==0x02010203&&유선저장기(0x810)==0x0405);
-    유선망살피기(&മൊബൈൽ_മൂല്യം);assert(netif_is_link_up(&മൊബൈൽ_മൂല്യം));assert(പരസ്പരബന്ധിതമായ_മൂല്യം.속도==1000);
+    유선망살피기(&മൊബൈൽ_മൂല്യം);assert(netif_is_link_up(&മൊബൈൽ_മൂല്യം));assert(പരസ്പരബന്ധിതമായ_മൂല്യം.വേഗത==1000);
     പരസ്പരബന്ധിതമായ_മൂല്യം.생산=പരസ്പരബന്ധിതമായ_മൂല്യം.소비=65534;유선저장기(GENET_TX_DMA_CONS_INDEX(16))=65534;
     struct pbuf *전문=pbuf_alloc(PBUF_RAW,40,PBUF_RAM);memset(전문->payload,0x42,40);
     for(unsigned 순번=0;순번<3;순번++){assert(전문보내기(&മൊബൈൽ_മൂല്യം,전문)==ERR_OK);유선저장기(GENET_TX_DMA_CONS_INDEX(16))=പരസ്പരബന്ധിതമായ_മൂല്യം.생산;}
@@ -52,3 +52,5 @@ int main(void){
     물리작동=0;assert(물리전송(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));

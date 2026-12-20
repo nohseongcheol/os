@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 첫 네트워크 계층: 단일 커널 안의 IPv4/UDP 루프백 전송.
+/** 첫 네트워크 𑄗𑄧𑄢𑄴: 단일 커널 안의 IPv4/UDP 루프백 전송.
  * 외부 IP는 ENETUNREACH. Ethernet/IP 패킷 드라이버를 대신한다고 표시하지 않는다.
  * 끝점 8개, 끝점당 전문 4개, 전문당 512바이트. 모든 호출은 비차단이다.
  */

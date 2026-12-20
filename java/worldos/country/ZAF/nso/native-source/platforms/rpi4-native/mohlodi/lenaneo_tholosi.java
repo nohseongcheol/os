@@ -87,27 +87,27 @@ public final class lenaneo_tholosi {
         for(int 자리=1;자리<개수();자리++) {
             if(같음(자리,"-c")){횟수=숫자(++자리,100);if(횟수<1){go_palelwa_boleng("ping: -c 1..100");return;}}
             else if(같음(자리,"-W")){제한=숫자(++자리,10);if(제한<1){go_palelwa_boleng("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(nepo<0)nepo=자리;else{go_palelwa_boleng("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(nepo<0)nepo=자리;else{go_palelwa_boleng("사용법: ping [-c 횟수] [-W motsotswana] IPv4");return;}
         }
         if(nepo<0 || !주소읽기(nepo)){go_palelwa_boleng("ping: an IPv4 address is required (DNS is not configured)");return;}
         int atrese=atrese_boleng, 보낸수=0, 받은수=0, 누적=0, 최솟값=100000, 최댓값=0;
         단말.Ngwala("PING ");ngwala_atrese(atrese);단말.Ngwala(" 32 ICMP bytes\n");
-        boolean 계속=true;
-        for(int thulaganyo_boleng=1;thulaganyo_boleng<=횟수 && 계속;thulaganyo_boleng++) {
+        boolean Tšwela_pele=true;
+        for(int thulaganyo_boleng=1;thulaganyo_boleng<=횟수 && Tšwela_pele;thulaganyo_boleng++) {
             int 처리값=보드.응답보내기(atrese,thulaganyo_boleng);
             if(처리값<0){Phošo(처리값);break;}보낸수++;
             int Diriša=보드.밀리초();
-            while(보드.응답읽기(0)==-11 && 보드.밀리초()-Diriša<제한)if(!기다림(1)){계속=false;break;}
-            if(!계속)break;
+            while(보드.응답읽기(0)==-11 && 보드.밀리초()-Diriša<제한)if(!기다림(1)){Tšwela_pele=false;break;}
+            if(!Tšwela_pele)break;
             if(보드.응답읽기(0)==0){
-                int 시간=보드.응답읽기(1);받은수++;누적+=시간;if(시간<최솟값)최솟값=시간;if(시간>최댓값)최댓값=시간;
-                단말.Ngwala("32 bytes from ");ngwala_atrese(atrese);단말.Ngwala(" seq=");단말.수(thulaganyo_boleng);단말.Ngwala(" ttl=");단말.수(보드.응답읽기(2));단말.Ngwala(" time=");단말.수(시간);단말.Ngwala(" ms\n");
+                int Nako=보드.응답읽기(1);받은수++;누적+=Nako;if(Nako<최솟값)최솟값=Nako;if(Nako>최댓값)최댓값=Nako;
+                단말.Ngwala("32 bytes from ");ngwala_atrese(atrese);단말.Ngwala(" seq=");단말.수(thulaganyo_boleng);단말.Ngwala(" ttl=");단말.수(보드.응답읽기(2));단말.Ngwala(" time=");단말.수(Nako);단말.Ngwala(" ms\n");
             }else{단말.Ngwala("Request timeout seq=");단말.수(thulaganyo_boleng);단말.문자(10);}
-            if(thulaganyo_boleng<횟수)계속=기다림(200);
+            if(thulaganyo_boleng<횟수)Tšwela_pele=기다림(200);
         }
         단말.수(보낸수);단말.Ngwala(" transmitted, ");단말.수(받은수);단말.Ngwala(" received, ");단말.수(보낸수==0?100:(보낸수-받은수)*100/보낸수);단말.Ngwala("% packet loss\n");
         if(받은수>0){단말.Ngwala("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/받은수);단말.문자('/');단말.수(최댓값);단말.Ngwala(" ms\n");}
-        명령해석기.결과=계속?(받은수==0?1:0):130;
+        명령해석기.결과=Tšwela_pele?(받은수==0?1:0):130;
     }
     static void bontšha_Modiro() { 단말.Ngwala("up ");단말.수(보드.밀리초()/1000);단말.Ngwala(" seconds\n"); }
     static void bontšha_memori() {
@@ -153,7 +153,7 @@ public final class lenaneo_tholosi {
     }
     static void bontšha_thušo() {
         단말.Ngwala("--- Network / system commands ---\n");
-        for(int lokela=0;lokela<12;lokela++){단말.Ngwala(표준말(lokela));단말.Ngwala(" / ");단말.Ngwala(관리명령.Thalokontšu_SMS(lokela));단말.Ngwala(" : ");단말.Ngwala(관리명령.설명(lokela));단말.문자(10);}
+        for(int lokela=0;lokela<12;lokela++){단말.Ngwala(표준말(lokela));단말.Ngwala(" / ");단말.Ngwala(관리명령.Thalokontšu_SMS(lokela));단말.Ngwala(" : ");단말.Ngwala(관리명령.Tlhaloso(lokela));단말.문자(10);}
         단말.Ngwala("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.Ngwala("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.Ngwala("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

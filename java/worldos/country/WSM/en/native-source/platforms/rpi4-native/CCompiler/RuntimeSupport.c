@@ -127,3 +127,5 @@ int sprintf(char*resultData,const char*fileEntry,...){va_list firstValue;va_star
 int vfprintf(FILE*streamValue,const char*fileEntry,va_list firstValue){char secondValue[2048];int itemCount=vsnprintf(secondValue,sizeof(secondValue),fileEntry,firstValue);if(itemCount>2047)itemCount=2047;return fwrite(secondValue,1,itemCount,streamValue)==(size_t)itemCount?itemCount:-1;}
 int fprintf(FILE*streamValue,const char*fileEntry,...){va_list firstValue;va_start(firstValue,fileEntry);int returnedValue=vfprintf(streamValue,fileEntry,firstValue);va_end(firstValue);return returnedValue;}
 int printf(const char*fileEntry,...){va_list firstValue;va_start(firstValue,fileEntry);int returnedValue=vfprintf(stdout,fileEntry,firstValue);va_end(firstValue);return returnedValue;}
+
+extern __typeof__(cOutput) cc_output __attribute__((alias("cOutput")));

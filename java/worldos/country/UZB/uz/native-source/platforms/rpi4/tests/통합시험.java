@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -47,7 +47,7 @@ public class 통합시험 {
                     소켓.getOutputStream().write(asosiy_matn);
                 } catch (IOException Xato) { throw new UncheckedIOException(Xato); }
             });
-            tasdiqlamoq(통신.TAKE_VALUE(URI.create("http://127.0.0.1:" + server_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(Matn), "HTTP_TCP");
+            tasdiqlamoq(Aloqa.TAKE_VALUE(URI.create("http://127.0.0.1:" + server_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(Matn), "HTTP_TCP");
             javob_berish.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         tasdiqlamoq(new ProcessBuilder("/bin/echo", "Jarayon_VALUE").start().waitFor() == 0, "PROCESS");

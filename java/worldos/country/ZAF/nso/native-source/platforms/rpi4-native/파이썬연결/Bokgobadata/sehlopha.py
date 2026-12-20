@@ -46,7 +46,7 @@ class 수신흐름:
         data = bytearray()
         while len(data) < botelele_boleng:
             if tshepedišotirišo.ticks_ms() - 자신.Diriša > 90000:
-                raise ValueError("sehlopha 중계 fetola 시간 초과")
+                raise ValueError("sehlopha 중계 fetola Nako 초과")
             if not 자신.남은자료:
                 try:
                     자신.남은자료 = tshepedišotirišo.tcp_read(자신.종단, 512)
@@ -90,7 +90,7 @@ def tanelouto(요청, 접속번호):
                     raise
                 tshepedišotirišo.sleep_ms(10)
                 if tshepedišotirišo.ticks_ms() - Diriša > 10000:
-                    raise ValueError("sehlopha 요청 fetišetša_boleng 시간 초과")
+                    raise ValueError("sehlopha 요청 fetišetša_boleng Nako 초과")
         Stream_boleng = 수신흐름(종단)
         머리 = Stream_boleng.정확히읽기(8)
         if 머리[:4] != b"JKP1":

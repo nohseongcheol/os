@@ -21,7 +21,7 @@ def Jalan():
               'kernel_sha256': hashlib.sha256((projek_akar / 'build/kernel8.img').read_bytes()).hexdigest()}
     대화기록 = bytearray()
     자바원문 = ukuran_data / 'ujian_pakej.java'
-    자바원문.write_text('public class ujian_pakej { public static void main(String[] 인수) throws Exception { Melayu.Asli.출력.tulis_baris("JAR laksanakan_perintah: " + 인수[0]); Melayu.Asli.Fail.Tulis("jar.txt", "Asli kernel_VALUE Fail"); Melayu.Asli.출력.tulis_baris(Melayu.Asli.Fail.Baca("jar.txt")); } }', encoding='utf-8')
+    자바원문.write_text('public class ujian_pakej { public static void main(String[] Argumen) throws Exception { Melayu.Asli.output.tulis_baris("JAR laksanakan_perintah: " + Argumen[0]); Melayu.Asli.Fail.Tulis("jar.txt", "Asli kernel_VALUE Fail"); Melayu.Asli.output.tulis_baris(Melayu.Asli.Fail.Baca("jar.txt")); } }', encoding='utf-8')
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(projek_akar/'build/java-library/classes'), '-d', str(ukuran_data), str(자바원문)])
     Arkib = io.BytesIO()
     with zipfile.ZipFile(Arkib, 'w', zipfile.ZIP_DEFLATED) as 자바꾸러미:
@@ -43,8 +43,8 @@ def Jalan():
                 if time.monotonic() > tamat_Ofset or Proses.poll() is not None:
                     raise AssertionError('UART timeout/exit: ' + data.decode('utf-8', 'replace'))
                 for 누름값, _ in 준비선택기.select(.1):
-                    조각 = 누름값.fileobj.read(4096)
-                    if 조각: data.extend(조각); 대화기록.extend(조각)
+                    serpih = 누름값.fileobj.read(4096)
+                    if serpih: data.extend(serpih); 대화기록.extend(serpih)
                 if b'PANIC:' in data or b'FAIL ' in data: raise AssertionError(data)
             return data.decode('utf-8', 'replace').replace('\r\n', '\n')
         def cangkerang(baris):
@@ -84,7 +84,7 @@ def Jalan():
             Teks = cangkerang('./인사.jar 세상')
             assert 'JAR laksanakan_perintah: 세상' in Teks and 'exit 0' in Teks, Teks
             pensahihan_lapor['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct data { int 수; double 비율; };\nint SUM_VALUE(int n) { return n ? n + SUM_VALUE(n-1) : 0; }\nint main(void) { struct data VALUE = {SUM_VALUE(10), 1.25}; if (VALUE.수 != 55 || VALUE.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = buka_fail("cc.txt", baca_tulis | 없으면만들기 | potong_TOC, 0600); if (문서 < 0) return 1; tulis_fail_data(문서, 인사, sizeof(인사)-1); Tutup_fail(문서); tulis_fail_data(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct data { int 수; double 비율; };\nint SUM_VALUE(int n) { return n ? n + SUM_VALUE(n-1) : 0; }\nint main(void) { struct data VALUE = {SUM_VALUE(10), 1.25}; if (VALUE.수 != 55 || VALUE.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int dokumentasi = buka_fail("cc.txt", baca_tulis | 없으면만들기 | potong_TOC, 0600); if (dokumentasi < 0) return 1; tulis_fail_data(dokumentasi, 인사, sizeof(인사)-1); Tutup_fail(dokumentasi); tulis_fail_data(1, 인사, sizeof(인사)-1); return 0; }\n'
             pemindahan_fail_hubungan.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             Teks = cangkerang('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in Teks and 'exit 0' in Teks, Teks
             Teks = cangkerang('run 한글.elf'); assert 'CC NATIVE PASS' in Teks and 'exit 0' in Teks, Teks
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] SUMBER = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<SUMBER.length;i++) if (Sambung.getInputStream().read() != (SUMBER[i]&255)) throw new RuntimeException("TCP mismatch");
  Sambung.close();
- DatagramSocket peserta = Melayu.Asli.통신.Buka(0); Melayu.Asli.통신.TIMEOUT(peserta, 500);
- Melayu.Asli.통신.e_mel_9aee63bd(peserta, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!Melayu.Asli.통신.받기(peserta).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket peserta = Melayu.Asli.komunikasi.Buka(0); Melayu.Asli.komunikasi.TIMEOUT(peserta, 500);
+ Melayu.Asli.komunikasi.e_mel_9aee63bd(peserta, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!Melayu.Asli.komunikasi.받기(peserta).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  peserta.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(projek_akar/'build/java-library/classes'),'-d',str(ukuran_data),str(통신원문)])
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             Teks=수신하기();assert 'INBOUND TCP UDP PASS' in Teks and 'exit 0' in Teks,Teks
             pensahihan_lapor['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             pemindahan_fail_hubungan.delete('pelayan_ujian.class')
-            suruhan_jujukan = 'public class 빛 { public static void main(String[] 인수) throws Exception { int SUM_VALUE = 0; int 수 = 1; while (수 <= 10) { SUM_VALUE = SUM_VALUE + 수; 수 = 수 + 1; } Melayu.Asli.출력.수쓰기(SUM_VALUE); Melayu.Asli.Fail.Tulis("aot.txt", "한글 AOT Fail 😀"); Melayu.Asli.출력.tulis_baris(Melayu.Asli.Fail.Baca("aot.txt")); } }'
+            suruhan_jujukan = 'public class 빛 { public static void main(String[] Argumen) throws Exception { int SUM_VALUE = 0; int 수 = 1; while (수 <= 10) { SUM_VALUE = SUM_VALUE + 수; 수 = 수 + 1; } Melayu.Asli.output.수쓰기(SUM_VALUE); Melayu.Asli.Fail.Tulis("aot.txt", "한글 AOT Fail 😀"); Melayu.Asli.output.tulis_baris(Melayu.Asli.Fail.Baca("aot.txt")); } }'
             pemindahan_fail_hubungan.storbinary('STOR 빛.java', io.BytesIO(suruhan_jujukan.encode()))
             Teks = cangkerang('javac 빛.java'); assert 'exit 0' in Teks and 'Compiled:' in Teks, Teks
             Teks = cangkerang('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in Teks and 'exit 0' in Teks, Teks
@@ -170,9 +170,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             statik_sumber.write_text('''public class statik_ujian {
  static int projek_akar = 3;
  static int SUM_VALUE(int n) { return n == 0 ? 0 : n + SUM_VALUE(n-1); }
- public static void main(String[] 인수) {
+ public static void main(String[] Argumen) {
   int[] VALUE = new int[] {projek_akar, SUM_VALUE(10)};
-  System.out.println(VALUE[0] + VALUE[1]); System.out.println(인수[0]);
+  System.out.println(VALUE[0] + VALUE[1]); System.out.println(Argumen[0]);
  }
 }''',encoding='utf-8')
             subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-d',str(ukuran_data),str(statik_sumber)])
@@ -191,8 +191,8 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             print('PASS native ARM64 TCP/FTP upload, download, Unicode, failed overwrite preservation')
         finally:
             for 누름값,_ in 준비선택기.select(0):
-                조각=누름값.fileobj.read(65536)
-                if 조각: 대화기록.extend(조각)
+                serpih=누름값.fileobj.read(65536)
+                if serpih: 대화기록.extend(serpih)
             penghubung.Jeda_acara.set()
             Proses.terminate()
             try: Proses.wait(timeout=5)

@@ -16,8 +16,8 @@ public final class নেটওয়ার্ক_স্তর {
     private final Map<Integer, 자료처리기> 사용자자료단위처리기 = new HashMap<Integer, 자료처리기>();
     private final Map<Integer, 자료처리기> 전송제어처리기 = new HashMap<Integer, 자료처리기>();
 
-    public void নিবন্ধন_করুন_ইথারনেট(int 종류, 자료처리기 처리기) {
-        이더넷처리기.put(Integer.valueOf(종류 & 0xffff), 처리기);
+    public void নিবন্ধন_করুন_ইথারনেট(int জিনিস, 자료처리기 처리기) {
+        이더넷처리기.put(Integer.valueOf(জিনিস & 0xffff), 처리기);
     }
 
     public void নিবন্ধন_করুন_ইন্টারনেট_প্রটোকল(int কাজ_মান, 자료처리기 처리기) {
@@ -36,13 +36,13 @@ public final class নেটওয়ার্ক_স্তর {
         if (!নেটওয়ার্ক_সরঞ্জামগুলি.তথ্য_প্রযুক্তি_ইথারনেট_ফ্রেম(ফ্রেম_সূচি)) {
             return false;
         }
-        int 종류 = নেটওয়ার্ক_সরঞ্জামগুলি.이더넷상위규약(ফ্রেম_সূচি);
-        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(종류));
+        int জিনিস = নেটওয়ার্ক_সরঞ্জামগুলি.이더넷상위규약(ফ্রেম_সূচি);
+        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(জিনিস));
         if (직접처리기 != null) {
             직접처리기.প্রসেসর_মান_ভুক্তি(ফ্রেম_সূচি, 14, ফ্রেম_সূচি.length - 14);
             return true;
         }
-        return 종류 == 0x0800 && 상호통신망받기(ফ্রেম_সূচি, 14);
+        return জিনিস == 0x0800 && 상호통신망받기(ফ্রেম_সূচি, 14);
     }
 
     private boolean 상호통신망받기(byte[] ডাটা, int চালনা) {

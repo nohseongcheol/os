@@ -9,5 +9,5 @@ int main(void) {
     bağlamaq_fayl(FAYL);
     if(uzunluq_VALUE!=sizeof(verilənlər)-1)return 4;
     for(int 수=0;수<uzunluq_VALUE;수++)if(verilənlər[수]!=읽은글[수])return 5;
-    return 출력(읽은글);
+    return çıxış(읽은글);
 }

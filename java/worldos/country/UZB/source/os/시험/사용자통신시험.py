@@ -16,7 +16,7 @@ Holati = Path(__file__).resolve().parents[1]
 
 
 class 가상기계:
-    def __init__(self, yo_l, 종류='elf', Tarmoq_VALUE=True, 저장매체=None):
+    def __init__(self, yo_l, jins='elf', Tarmoq_VALUE=True, 저장매체=None):
         self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
         katalog_VALUE = Path(self.임시.name)
         self.LOG_satr = bytearray()
@@ -27,7 +27,7 @@ class 가상기계:
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(monitor_yo_l) + ',server,nowait']
         Buyruq += ['-netdev', 'user,id=net0', '-device', 'rtl8139,netdev=net0'] if Tarmoq_VALUE else ['-net', 'none']
-        Buyruq += ['-kernel', str(yo_l)] if 종류 == 'elf' else ['-cdrom', str(yo_l), '-boot', 'd']
+        Buyruq += ['-kernel', str(yo_l)] if jins == 'elf' else ['-cdrom', str(yo_l), '-boot', 'd']
         if 저장매체 is not None:
             Buyruq += ['-drive', 'file=' + str(저장매체) + ',format=raw,if=ide,index=0']
         self.Jarayon_VALUE = subprocess.Popen(Buyruq, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -184,46 +184,46 @@ def bajarmoq_buyruq():
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            기계 = 가상기계(Holati / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+        for jins in ('elf', 'iso'):
+            mashina = 가상기계(Holati / ('build/kernel.elf' if jins == 'elf' else 'build/kernel.iso'), jins)
             try:
-                기계.Buyruq('apps', ['hello', 'udp', 'netcheck', 'stress'])
-                기계.Buyruq('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
-                기계.Buyruq('run missing', ['Exit: -2'])
-                기계.Buyruq('net', ['NET RTL8139'])
-                기계.Buyruq('run netcheck', ['UDP API CHECK PASS', 'Exit: 0'])
+                mashina.Buyruq('apps', ['hello', 'udp', 'netcheck', 'stress'])
+                mashina.Buyruq('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
+                mashina.Buyruq('run missing', ['Exit: -2'])
+                mashina.Buyruq('net', ['NET RTL8139'])
+                mashina.Buyruq('run netcheck', ['UDP API CHECK PASS', 'Exit: 0'])
                 for tarkib_VALUE in ('hello-network', 'odd', 'even', 'repeat-123'):
-                    기계.Buyruq('run udp 10.0.2.2 {} {}'.format(port_VALUE, tarkib_VALUE), ['UDP SENT', 'UDP ECHO PASS', 'Exit: 0'])
+                    mashina.Buyruq('run udp 10.0.2.2 {} {}'.format(port_VALUE, tarkib_VALUE), ['UDP SENT', 'UDP ECHO PASS', 'Exit: 0'])
                     assert tarkib_VALUE.encode() in RECEIVED_element, 'tashkilotchi 서버에서 자료를 받지 못함'
-                기계.Buyruq('run stress {}'.format(port_VALUE), ['UDP STRESS PASS', 'Exit: 0'])
-                기계.Buyruq('run udp 10.0.2.2 {} drop-me'.format(port_VALUE), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
-                기계.Buyruq('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                o_lchov[종류] = 기계.LOG_satr.decode('utf-8', 'replace')
-                print('PASS: {} foydalanuvchi ELF/ring 3/인수/UDP tashkilotchi 왕복/TIME_VALUE 초과/qobiq 복귀'.format(종류), flush=True)
+                mashina.Buyruq('run stress {}'.format(port_VALUE), ['UDP STRESS PASS', 'Exit: 0'])
+                mashina.Buyruq('run udp 10.0.2.2 {} drop-me'.format(port_VALUE), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
+                mashina.Buyruq('run hello recovered', ['arg: recovered', 'Exit: 0'])
+                o_lchov[jins] = mashina.LOG_satr.decode('utf-8', 'replace')
+                print('PASS: {} foydalanuvchi ELF/ring 3/인수/UDP tashkilotchi 왕복/TIME_VALUE 초과/qobiq 복귀'.format(jins), flush=True)
             finally:
-                try: 기계.Buyruq('net', [])
+                try: mashina.Buyruq('net', [])
                 except Exception: pass
-                (Holati / 'build/사용자통신-last.log').write_bytes(기계.LOG_satr)
-                기계.Yopish()
-        기계 = 가상기계(Holati / 'build/kernel.elf', Tarmoq_VALUE=False)
+                (Holati / 'build/사용자통신-last.log').write_bytes(mashina.LOG_satr)
+                mashina.Yopish()
+        mashina = 가상기계(Holati / 'build/kernel.elf', Tarmoq_VALUE=False)
         try:
-            기계.Buyruq('net', ['NET unavailable'])
-            기계.Buyruq('run udp 10.0.2.2 9 hello', ['UDP OPEN FAILED', 'Exit: 3'])
-            기계.Buyruq('run hello', ['USER MODE ring 3', 'Exit: 0'])
-            o_lchov['no_nic'] = 기계.LOG_satr.decode()
-        finally: 기계.Yopish()
+            mashina.Buyruq('net', ['NET unavailable'])
+            mashina.Buyruq('run udp 10.0.2.2 9 hello', ['UDP OPEN FAILED', 'Exit: 3'])
+            mashina.Buyruq('run hello', ['USER MODE ring 3', 'Exit: 0'])
+            o_lchov['no_nic'] = mashina.LOG_satr.decode()
+        finally: mashina.Yopish()
         with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as 임시:
-            기계 = 가상기계(보호커널(Path(임시)), Tarmoq_VALUE=False)
+            mashina = 가상기계(보호커널(Path(임시)), Tarmoq_VALUE=False)
             try:
                 for Nomi, holat_VALUE_e10195a1 in [('badmem', 142), ('badport', 141), ('badptr', 0), ('badfile', 0), ('fault', 134),
                                    ('spin', 124), ('badelf', -8), ('badentry', -8), ('badtable', -8), ('badsize', -8)]:
-                    기계.Buyruq('run ' + Nomi, ['Exit: ' + str(holat_VALUE_e10195a1)])
-                    기계.Buyruq('run hello', ['USER MODE ring 3', 'Exit: 0'])
-                o_lchov['protection'] = 기계.LOG_satr.decode()
+                    mashina.Buyruq('run ' + Nomi, ['Exit: ' + str(holat_VALUE_e10195a1)])
+                    mashina.Buyruq('run hello', ['USER MODE ring 3', 'Exit: 0'])
+                o_lchov['protection'] = mashina.LOG_satr.decode()
                 print('PASS: foydalanuvchi Xotira_ma_lumotlar/포트 격리, 잘못된 kursor/ELF, CPU istisno, 무한 sprint_VALUE 제한', flush=True)
             finally:
-                (Holati / 'build/보호시험-last.log').write_bytes(기계.LOG_satr)
-                기계.Yopish()
+                (Holati / 'build/보호시험-last.log').write_bytes(mashina.LOG_satr)
+                mashina.Yopish()
     finally:
         Chiqish_ilova.set()
         일꾼.join(timeout=2)

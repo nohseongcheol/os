@@ -139,22 +139,22 @@ def चलोवप():
             अहवाल_मोल['checks'].append('VNC incorrect password rejected')
             कनॅक्ट,स्थिती_मोल_e10195a1=화면인증(मांडावळी['vnc_password']);assert स्थिती_मोल_e10195a1==0
             with कनॅक्ट:
-                कनॅक्ट.sendall(b'\x01');초기=정확히(कनॅक्ट,24);너비,높이=struct.unpack('!HH',초기[:4]);नांव=정확히(कनॅक्ट,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==नांव
+                कनॅक्ट.sendall(b'\x01');초기=정확히(कनॅक्ट,24);रुंदाय,उंचाय=struct.unpack('!HH',초기[:4]);नांव=정확히(कनॅक्ट,struct.unpack('!I',초기[20:24])[0])
+                assert (रुंदाय,उंचाय)==(640,480) and b'jkoros native'==नांव
                 def 화면(증분=0):
-                    कनॅक्ट.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(कनॅक्ट,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    रेखाटन_मोल=bytearray(너비*높이*4)
+                    कनॅक्ट.sendall(struct.pack('!BBHHHH',3,증분,0,0,रुंदाय,उंचाय));머리=정확히(कनॅक्ट,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    रेखाटन_मोल=bytearray(रुंदाय*उंचाय*4)
                     for _ in range(수):
-                        x_coordinate,세로좌표,영역너비,영역높이,पद्दत_मोड=struct.unpack('!HHHHi',정확히(कनॅक्ट,12));assert पद्दत_मोड==0 and x_coordinate+영역너비<=너비 and 세로좌표+영역높이<=높이
+                        x_coordinate,세로좌표,영역너비,영역높이,पद्दत_मोड=struct.unpack('!HHHHi',정확히(कनॅक्ट,12));assert पद्दत_मोड==0 and x_coordinate+영역너비<=रुंदाय and 세로좌표+영역높이<=उंचाय
                         पिक्सॅल=정확히(कनॅक्ट,영역너비*영역높이*4);합계+=len(पिक्सॅल)
-                        for रेग in range(영역높이):रेखाटन_मोल[((세로좌표+रेग)*너비+x_coordinate)*4:((세로좌표+रेग)*너비+x_coordinate+영역너비)*4]=पिक्सॅल[रेग*영역너비*4:(रेग+1)*영역너비*4]
+                        for रेग in range(영역높이):रेखाटन_मोल[((세로좌표+रेग)*रुंदाय+x_coordinate)*4:((세로좌표+रेग)*रुंदाय+x_coordinate+영역너비)*4]=पिक्सॅल[रेग*영역너비*4:(रेग+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(रेखाटन_मोल),'raw','BGRX').save(str(출력/'native-vnc.png'))
+                        Image.frombytes('RGB',(रुंदाय,उंचाय),bytes(रेखाटन_मोल),'raw','BGRX').save(str(출력/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=화면();assert 수>0 and 합계==रुंदाय*उंचाय*4
                 अहवाल_मोल['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=화면(1);assert 합계<रुंदाय*उंचाय*4
                 अहवाल_मोल['checks'].append('RFB incremental update')
                 처음=len(LOG_नोंद)
                 for वर्ण_मोल in 'echo VNC_NATIVE_PASS\r':

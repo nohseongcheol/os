@@ -11,8 +11,8 @@ from 자바시험 import правка_значення, гість_Файл
 def Виконати_команда():
     результат = {}
     вихіднийКод = (позиція.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
-    for 종류 in ('elf', 'iso'):
-        комп_ютер = ВМ(позиція / ('build/kernel.' + 종류), 종류, мережа_значення=False)
+    for тип in ('elf', 'iso'):
+        комп_ютер = ВМ(позиція / ('build/kernel.' + тип), тип, мережа_значення=False)
         try:
             правка_значення(комп_ютер, 'FileDemo.java', вихіднийКод)
             комп_ютер.команда('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
@@ -38,10 +38,10 @@ public class FileDemo {
             комп_ютер.команда('javac FileDemo.java', ['Exit: 0'])
             комп_ютер.команда('java FileDemo', ['FileNotFoundException', 'Exit: 1'])
             комп_ютер.команда('run hello recovered', ['Exit: 0'])
-            результат[종류] = комп_ютер.журнал_запис.decode('utf-8', 'replace')
+            результат[тип] = комп_ютер.журнал_запис.decode('utf-8', 'replace')
         finally:
             комп_ютер.Закрити()
-        print('PASS:', 종류, '게스트 Java файл генерувати/이어쓰기/байт_значення/EOF/닫힘/неполадка_значення/OpenJDK 교차 Виконати_команда', flush=True)
+        print('PASS:', тип, '게스트 Java файл генерувати/이어쓰기/байт_значення/EOF/닫힘/неполадка_значення/OpenJDK 교차 Виконати_команда', flush=True)
     (позиція / 'build/자바파일시험.json').write_text(json.dumps(результат, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':

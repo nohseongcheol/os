@@ -15,15 +15,15 @@ def 시작():
     인수해석기 = argparse.ArgumentParser(description=__doc__)
     인수해석기.add_argument('file', type=Path)
     인수해석기.add_argument('arguments', nargs='*')
-    인수해석기.add_argument('--class-name', help='패키지가 있는 .class의 전체 이름(예: 검증.꾸러미시험)')
+    인수해석기.add_argument('--class-name', help='패키지가 있는 .class의 전체 ngan(예: 검증.꾸러미시험)')
     인수해석기.add_argument('--linux', action='store_true', help='ELF 입력에 제한된 Linux ARM64 시스템 호출 ABI 사용')
     인수해석기.add_argument('--vnc', help='예: 127.0.0.1:2')
-    인수해석기.add_argument('--include', action='append', type=Path, default=[], help='추가 class 파일 또는 class 디렉터리(패키지 이름 유지)')
+    인수해석기.add_argument('--include', action='append', type=Path, default=[], help='추가 class 파일 또는 class 디렉터리(패키지 ngan 유지)')
     인수배열 = 인수해석기.parse_args()
     자료 = 인수배열.file.read_bytes()
     if 인수배열.class_name and 인수배열.file.suffix != '.class': 인수해석기.error('--class-name은 .class 입력에서 사용합니다.')
-    이름 = 인수배열.class_name + '.class' if 인수배열.class_name else 인수배열.file.name
-    if len(자료) > 16384 or not 1 <= len(이름.encode('utf-8')) <= 63 or '\n' in 이름 or '\r' in 이름:
+    ngan = 인수배열.class_name + '.class' if 인수배열.class_name else 인수배열.file.name
+    if len(자료) > 16384 or not 1 <= len(ngan.encode('utf-8')) <= 63 or '\n' in ngan or '\r' in ngan:
         인수해석기.error('파일은 16384바이트, 이름은 UTF-8 63바이트 이하여야 합니다.')
     분류 = '.elf' if 자료[:4] == b'\x7fELF' else 인수배열.file.suffix
     if 인수배열.linux and 분류 != '.elf': 인수해석기.error('--linux는 ELF 바이너리에만 사용합니다.')
@@ -61,23 +61,23 @@ def 시작():
                 파일목록 += [(str(자료위치.relative_to(포함항목).with_suffix('')).replace('/', '.') + '.class', 자료위치.read_bytes()) for 자료위치 in sorted(포함항목.rglob('*.class'))]
             else:
                 파일목록.append((포함항목.name, 포함항목.read_bytes()))
-        파일목록 = [(개수, 목적자료) for 개수, 목적자료 in 파일목록 if 개수 != 이름] + [(이름, 자료)]
+        파일목록 = [(개수, 목적자료) for 개수, 목적자료 in 파일목록 if 개수 != ngan] + [(ngan, 자료)]
         for 올릴이름, 올릴자료 in 파일목록:
             if len(올릴자료) > 16384 or len(올릴이름.encode('utf-8')) > 63 or '\n' in 올릴이름 or '\r' in 올릴이름:
-                raise ValueError('추가 파일의 이름/크기 제한 초과: ' + 올릴이름)
+                raise ValueError('추가 파일의 ngan/sukuran 제한 초과: ' + 올릴이름)
             보내기('load ' + shlex.quote(올릴이름), b'hex> ')
             for 순번 in range(0, len(올릴자료), 64): 보내기(올릴자료[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in 보내기('.'): raise RuntimeError('upload failed: ' + 올릴이름)
             갈무리자료 = 보내기('hex ' + shlex.quote(올릴이름))
             일치 = re.search(rb'HEX BEGIN (\d+)\r?\n(.*?)HEX END', 갈무리자료, re.S)
             if not 일치 or bytes.fromhex(''.join(일치.group(2).decode().split())) != 올릴자료: raise RuntimeError('upload verification failed')
-        if 분류 == '.java' and 실행('javac ' + shlex.quote(이름)) != 0: return 1
+        if 분류 == '.java' and 실행('javac ' + shlex.quote(ngan)) != 0: return 1
         실행가능파일 = 인수배열.file.stem + '.elf'
-        if 분류 == '.c' and 실행('cc ' + shlex.quote(이름) + ' -o ' + shlex.quote(실행가능파일)) != 0: return 1
-        실행항목 = 'java ' + shlex.quote(인수배열.class_name or 인수배열.file.stem) if 분류 in ('.java', '.class') else ('python ' if 분류 == '.py' else 'run ') + shlex.quote(이름)
-        if 분류 == '.jar': 실행항목 = 'java -jar ' + shlex.quote(이름)
+        if 분류 == '.c' and 실행('cc ' + shlex.quote(ngan) + ' -o ' + shlex.quote(실행가능파일)) != 0: return 1
+        실행항목 = 'java ' + shlex.quote(인수배열.class_name or 인수배열.file.stem) if 분류 in ('.java', '.class') else ('python ' if 분류 == '.py' else 'run ') + shlex.quote(ngan)
+        if 분류 == '.jar': 실행항목 = 'java -jar ' + shlex.quote(ngan)
         if 분류 == '.c': 실행항목 = 'run ' + shlex.quote(실행가능파일)
-        if 인수배열.linux: 실행항목 = 'run --linux ' + shlex.quote(이름)
+        if 인수배열.linux: 실행항목 = 'run --linux ' + shlex.quote(ngan)
         if 인수배열.arguments: 실행항목 += ' ' + ' '.join(shlex.quote(문자열값) for 문자열값 in 인수배열.arguments)
         return 0 if 실행(실행항목) == 0 else 1
     finally:

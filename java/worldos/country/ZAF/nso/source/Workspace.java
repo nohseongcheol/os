@@ -12,19 +12,19 @@ import javax.swing.*;
 
 /** WorldOS project-owned source. Standard Java API names are preserved. */
 public final class Workspace {
-    private final JFrame window = new JFrame();
+    private final JFrame lefastere = new JFrame();
     private final JTextArea source = new JTextArea();
     private final JTextArea output = new JTextArea();
     private final JTextField Tsejana = new JTextField("source.java", 26);
     private final JTextField Leina = new JTextField("source", 15);
     private final JTextField arguments = new JTextField(25);
-    private final Properties messages = new Properties();
+    private final Properties Melaetša_ya_tlhamego = new Properties();
     private final Path directory = Paths.get(System.getProperty("user.home"), "workspace");
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
-    private volatile Process process;
+    private volatile Process tiragalo_a7054519;
 
-    private String label(String key) {
-        return messages.getProperty(key, key);
+    private String Leswao(String key) {
+        return Melaetša_ya_tlhamego.getProperty(key, key);
     }
 
     private void append(String Sengwalwa) {
@@ -35,11 +35,11 @@ public final class Workspace {
     }
 
     private void Phošo(Exception exception) {
-        append(label("error") + ": " + exception.toString() + "\n");
+        append(Leswao("error") + ": " + exception.toString() + "\n");
     }
 
     private void button(JPanel panel, String key, Runnable Mogato) {
-        JButton button = new JButton(label(key));
+        JButton button = new JButton(Leswao(key));
         button.addActionListener(event -> Mogato.run());
         panel.add(button);
     }
@@ -56,20 +56,20 @@ public final class Workspace {
             Path Faele = directory.resolve(Tsejana.getText()).normalize();
             Files.createDirectories(Faele.getParent());
             Files.writeString(Faele, source.getText(), StandardCharsets.UTF_8);
-            append(label("save") + ": " + Faele + "\n");
+            append(Leswao("save") + ": " + Faele + "\n");
             return true;
         } catch (Exception exception) { Phošo(exception); return false; }
     }
 
     private int execute(List<String> Taelo) throws Exception {
-        process = new ProcessBuilder(Taelo).directory(directory.toFile()).redirectErrorStream(true).start();
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8))) {
-            String line;
-            while ((line = reader.readLine()) != null) append(line + "\n");
+        tiragalo_a7054519 = new ProcessBuilder(Taelo).directory(directory.toFile()).redirectErrorStream(true).start();
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(tiragalo_a7054519.getInputStream(), StandardCharsets.UTF_8))) {
+            String mothaladi;
+            while ((mothaladi = reader.readLine()) != null) append(mothaladi + "\n");
         }
-        int result = process.waitFor();
-        process = null;
-        append(label("result") + ": " + result + "\n");
+        int result = tiragalo_a7054519.waitFor();
+        tiragalo_a7054519 = null;
+        append(Leswao("result") + ": " + result + "\n");
         return result;
     }
 
@@ -97,7 +97,7 @@ public final class Workspace {
     }
 
     private void Emiša() {
-        Process current = process;
+        Process current = tiragalo_a7054519;
         if (current != null) {
             current.descendants().forEach(ProcessHandle::destroyForcibly);
             current.destroyForcibly();
@@ -112,20 +112,20 @@ public final class Workspace {
 
     private void choose() {
         JFileChooser chooser = new JFileChooser(directory.toFile());
-        if (chooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION) {
+        if (chooser.showOpenDialog(lefastere) == JFileChooser.APPROVE_OPTION) {
             Tsejana.setText(chooser.getSelectedFile().getAbsolutePath());
             load();
         }
     }
 
-    private void initialize() {
+    private void thomiša() {
         try (Reader reader = new InputStreamReader(Workspace.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
-            messages.load(reader);
+            Melaetša_ya_tlhamego.load(reader);
             Files.createDirectories(directory);
         } catch (Exception exception) { throw new IllegalStateException(exception); }
-        window.setTitle(label("workspace") + " · WorldOS " + label("identity"));
-        window.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-        window.addWindowListener(new WindowAdapter() {
+        lefastere.setTitle(Leswao("workspace") + " · WorldOS " + Leswao("identity"));
+        lefastere.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        lefastere.addWindowListener(new WindowAdapter() {
             @Override public void windowClosed(WindowEvent event) {
                 Emiša(); worker.shutdownNow(); System.exit(0);
             }
@@ -136,7 +136,7 @@ public final class Workspace {
         output.setEditable(false);
         JPanel panel = new JPanel(new GridLayout(0, 1));
         JPanel Faele = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        Faele.add(new JLabel(label("file"))); Faele.add(Tsejana);
+        Faele.add(new JLabel(Leswao("file"))); Faele.add(Tsejana);
         panel.add(Faele);
         JPanel Bara_ya_sedirišwa = new JPanel(new FlowLayout(FlowLayout.LEADING));
         button(Bara_ya_sedirišwa, "open", () -> choose());
@@ -147,30 +147,30 @@ public final class Workspace {
         button(Bara_ya_sedirišwa, "terminal", () -> terminal());
         panel.add(Bara_ya_sedirišwa);
         JPanel Dipeakanyo = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        Dipeakanyo.add(new JLabel(label("class"))); Dipeakanyo.add(Leina);
-        Dipeakanyo.add(new JLabel(label("arguments"))); Dipeakanyo.add(arguments);
+        Dipeakanyo.add(new JLabel(Leswao("class"))); Dipeakanyo.add(Leina);
+        Dipeakanyo.add(new JLabel(Leswao("arguments"))); Dipeakanyo.add(arguments);
         panel.add(Dipeakanyo);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(source), new JScrollPane(output));
         split.setResizeWeight(0.72);
-        window.add(panel, BorderLayout.NORTH);
-        window.add(split, BorderLayout.CENTER);
-        panel.applyComponentOrientation(ComponentOrientation.getOrientation(Locale.forLanguageTag(label("locale"))));
+        lefastere.add(panel, BorderLayout.NORTH);
+        lefastere.add(split, BorderLayout.CENTER);
+        panel.applyComponentOrientation(ComponentOrientation.getOrientation(Locale.forLanguageTag(Leswao("locale"))));
         split.applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         source.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         output.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         Dimension Bogolo = Toolkit.getDefaultToolkit().getScreenSize();
-        window.setSize(Math.min(1240, Bogolo.width - 40), Math.min(760, Bogolo.height - 60));
-        window.setLocationRelativeTo(null);
-        window.setVisible(true);
+        lefastere.setSize(Math.min(1240, Bogolo.width - 40), Math.min(760, Bogolo.height - 60));
+        lefastere.setLocationRelativeTo(null);
+        lefastere.setVisible(true);
         load();
         split.setDividerLocation(0.72);
         append("OpenJDK " + System.getProperty("java.version") + " · " + System.getProperty("os.name") + "\n");
-        append(label("help") + "\n");
+        append(Leswao("help") + "\n");
     }
 
     public static void main(String[] arguments) {
         Locale.setDefault(Locale.forLanguageTag(System.getProperty("worldos.locale", "en")));
-        SwingUtilities.invokeLater(() -> new Workspace().initialize());
+        SwingUtilities.invokeLater(() -> new Workspace().thomiša());
     }
 }

@@ -38,5 +38,363 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Atur",
+      "오류": "Penyalah",
+      "크기": "Saiz",
+      "파일": "Fail",
+      "도구": "Perengka",
+      "취소": "Kinsil",
+      "둘": "dua",
+      "색": "chura",
+      "설명": "Penerang",
+      "암호": "Jaku_tama",
+      "언어": "jaku",
+      "오른쪽": "kanan",
+      "왼쪽": "kibaʔ",
+      "초": "Sikin",
+      "거리": "penyauh",
+      "결과": "pemutus",
+      "기계": "mesin",
+      "나라": "tanah",
+      "넷째": "kəəmpat",
+      "다섯째": "kəlima",
+      "도움": "tulung",
+      "둘째": "kədua",
+      "뜻": "reti",
+      "셋째": "kətiga",
+      "속도": "sepit",
+      "예제": "chunto",
+      "이름": "nama",
+      "이유": "kebuah",
+      "정보": "informasyen",
+      "첫째": "kəsatu",
+      "통신": "komunikasyen",
+      "하나": "satu",
+      "test_언어": "test_jaku",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "거리": [
+      "penyauh",
+      "wikt-native/Iban"
+    ],
+    "결과": [
+      "pemutus",
+      "wikt-native/Iban"
+    ],
+    "기계": [
+      "mesin",
+      "wikt-native/Iban",
+      {
+        "entry_language": "Iban",
+        "form": "machine",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "나라": [
+      "tanah",
+      "wikt-native/Iban",
+      {
+        "entry_language": "Iban",
+        "form": "*tanah",
+        "language": "poz-mly-pro",
+        "relation": "inherited"
+      }
+    ],
+    "넷째": [
+      "kəəmpat",
+      "number-tables/iban.htm"
+    ],
+    "다섯째": [
+      "kəlima",
+      "number-tables/iban.htm"
+    ],
+    "도구": [
+      "Perengka",
+      "mw/toolbox"
+    ],
+    "도움": [
+      "tulung",
+      "wikt-native/Iban",
+      {
+        "entry_language": "Iban",
+        "form": "*tuluŋ",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘": [
+      "dua",
+      "wikt/two",
+      {
+        "comparative_evidence": {
+          "etymon_id": "30558",
+          "form": "*duSa",
+          "language": "PAN",
+          "reference": "https://github.com/lexibank/acd/blob/16085f25f14b43878d3d84d484ee1092f9e40335/cldf/cognatesets.csv",
+          "relation": "cognate in reconstructed set"
+        },
+        "entry_language": "Iban",
+        "form": "*dua(ʔ)",
+        "language": "poz-mly-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "kədua",
+      "number-tables/iban.htm"
+    ],
+    "뜻": [
+      "reti",
+      "wikt-native/Iban",
+      {
+        "entry_language": "Iban",
+        "form": "erti",
+        "language": "ms",
+        "relation": "borrowed"
+      }
+    ],
+    "색": [
+      "chura",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Penerang",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "kətiga",
+      "number-tables/iban.htm"
+    ],
+    "속도": [
+      "sepit",
+      "wikt-native/Iban",
+      {
+        "entry_language": "Iban",
+        "form": "speed",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "암호": [
+      "Jaku tama",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "jaku",
+      "wikt/language"
+    ],
+    "예제": [
+      "chunto",
+      "wikt-native/Iban",
+      {
+        "entry_language": "Iban",
+        "form": "contoh",
+        "language": "ms",
+        "relation": "borrowed"
+      }
+    ],
+    "오른쪽": [
+      "kanan",
+      "panlex/207/iba-000/199"
+    ],
+    "왼쪽": [
+      "kibaʔ",
+      "panlex/207/iba-000/200"
+    ],
+    "이름": [
+      "nama",
+      "wikt-native/Iban",
+      {
+        "entry_language": "Iban",
+        "form": "नामन्",
+        "language": "sa",
+        "relation": "derived"
+      }
+    ],
+    "이유": [
+      "kebuah",
+      "wikt-native/Iban"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정보": [
+      "informasyen",
+      "wikt-native/Iban",
+      {
+        "entry_language": "Iban",
+        "form": "information",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "첫째": [
+      "kəsatu",
+      "number-tables/iban.htm"
+    ],
+    "초": [
+      "Sikin",
+      "wd/Q11574"
+    ],
+    "통신": [
+      "komunikasyen",
+      "wikt-native/Iban",
+      {
+        "entry_language": "Iban",
+        "form": "communication",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "satu",
+      "wikt-native/Iban",
+      {
+        "entry_language": "Iban",
+        "form": "*sA-",
+        "language": "poz-mly-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Iban/penyauh": {
+      "url": "https://en.wiktionary.org/wiki/penyauh#Iban",
+      "language": "iba"
+    },
+    "wikt-native/Iban/pemutus": {
+      "url": "https://en.wiktionary.org/wiki/pemutus#Iban",
+      "language": "iba"
+    },
+    "wikt-native/Iban/mesin": {
+      "url": "https://en.wiktionary.org/wiki/mesin#Iban",
+      "language": "iba"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Iban/tanah": {
+      "url": "https://en.wiktionary.org/wiki/tanah#Iban",
+      "language": "iba"
+    },
+    "number-tables/iban.htm": {
+      "language": "Iban",
+      "sha256": "82bcec749189b89fb6ceb8f88203bec875382eae2f93f278f70dc7db8e335efc",
+      "url": "https://www.omniglot.com/language/numbers/iban.htm"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Iban/tulung": {
+      "url": "https://en.wiktionary.org/wiki/tulung#Iban",
+      "language": "iba"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Iban/reti": {
+      "url": "https://en.wiktionary.org/wiki/reti#Iban",
+      "language": "iba"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt-native/Iban/sepit": {
+      "url": "https://en.wiktionary.org/wiki/sepit#Iban",
+      "language": "iba"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt-native/Iban/chunto": {
+      "url": "https://en.wiktionary.org/wiki/chunto#Iban",
+      "language": "iba"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt-native/Iban/nama": {
+      "url": "https://en.wiktionary.org/wiki/nama#Iban",
+      "language": "iba"
+    },
+    "wikt-native/Iban/kebuah": {
+      "url": "https://en.wiktionary.org/wiki/kebuah#Iban",
+      "language": "iba"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Iban/informasyen": {
+      "url": "https://en.wiktionary.org/wiki/informasyen#Iban",
+      "language": "iba"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "wikt-native/Iban/komunikasyen": {
+      "url": "https://en.wiktionary.org/wiki/komunikasyen#Iban",
+      "language": "iba"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt-native/Iban/satu": {
+      "url": "https://en.wiktionary.org/wiki/satu#Iban",
+      "language": "iba"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_jaku",
+      "subject_role": "언어",
+      "attestation": [
+        "jaku",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

@@ -3,7 +3,7 @@ package Lietuva.JLtuOS.branduolys;
 
 import Lietuva.JLtuOS.atmintis_sritis.기억공간관리자;
 import Lietuva.JLtuOS.atmintis_sritis.쪽관리자;
-import Lietuva.JLtuOS.입력.입력관리자;
+import Lietuva.JLtuOS.Įvesti.입력관리자;
 import Lietuva.JLtuOS.작업.Procesas_VALUE;
 import Lietuva.JLtuOS.작업.planuotojas;
 import Lietuva.JLtuOS.체계호출.체계호출;

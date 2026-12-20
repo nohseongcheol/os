@@ -1,4 +1,4 @@
-"""oma 커널의 tiedoston_nimi·통신·화면 호출과 suomi poikkeus. 표준 이름은 이 연결부에서만 쓴다."""
+"""oma 커널의 tiedoston_nimi·kommunikaatio·kuvaruutu 호출과 suomi poikkeus. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as käyttöjärjestelmä
 import sys as CLR
 
@@ -13,10 +13,10 @@ kokonaisluku = int
 다시시도오류 = 11
 
 class järjestelmävirhe(OSError):
-    def __init__(자신, INDEKSI, 설명="käyttöjärjestelmä 작업에 실패했습니다."):
-        super().__init__(INDEKSI, 설명)
+    def __init__(자신, INDEKSI, Kuvaus="käyttöjärjestelmä 작업에 실패했습니다."):
+        super().__init__(INDEKSI, Kuvaus)
         자신.INDEKSI = INDEKSI
-        자신.설명 = 설명
+        자신.Kuvaus = Kuvaus
 
 def 운영호출(funktio_ARVO, *argumentit):
     try:
@@ -64,4 +64,4 @@ def 화면크기():
 def 그림기다리기():
     return 운영호출(käyttöjärjestelmä.wait_key)
 
-밀리초 = käyttöjärjestelmä.ticks_ms
+millisekunti = käyttöjärjestelmä.ticks_ms

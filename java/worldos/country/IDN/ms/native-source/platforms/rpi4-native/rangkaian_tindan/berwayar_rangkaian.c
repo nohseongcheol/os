@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[Loop_COUNT][saiz_penimbal];
     unsigned char e_mel_9aee63bd[Loop_COUNT][saiz_penimbal];
     uint16_t 소비, 생산;
-    int 물리주소, Sediakan, 속도;
+    int 물리주소, Sediakan, lari;
     uint32_t 집계[5];
     uintptr_t tentu_sahkan_Seterusnya_item;
 } berwayar_VALUE __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *peranti_VALUE) {
         물리읽기(BRGPHY_MII_BMSR);
         int status_VALUE = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned kaedah_mod = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = kaedah_mod == 7 ? 1000 : kaedah_mod == 5 ? 100 : kaedah_mod == 2 ? 10 : 0;
-        berwayar_VALUE.속도 = status_VALUE >= 0 && (status_VALUE & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (berwayar_VALUE.속도) {
+        int lari = kaedah_mod == 7 ? 1000 : kaedah_mod == 5 ? 100 : kaedah_mod == 2 ? 10 : 0;
+        berwayar_VALUE.lari = status_VALUE >= 0 && (status_VALUE & BRGPHY_BMSR_LINK) ? lari : 0;
+        if (berwayar_VALUE.lari) {
             uint32_t Tetapan = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Tetapan &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Tetapan | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Tetapan = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Tetapan | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Tetapan | (lari == 1000 ? GENET_UMAC_CMD_SPEED_1000 : lari == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(peranti_VALUE)) netif_set_link_up(peranti_VALUE);
         } else if (netif_is_link_up(peranti_VALUE)) netif_set_link_down(peranti_VALUE);
     }
@@ -253,8 +253,8 @@ void 유선망살피기(struct netif *peranti_VALUE) {
         segerak();
         uint32_t status_VALUE = 유선저장기(GENET_RX_DESC_STATUS(jawatan_INDEX));
         unsigned kepanjangan_VALUE = (status_VALUE & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((status_VALUE & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || kepanjangan_VALUE < 16 || kepanjangan_VALUE > 1538) berwayar_VALUE.집계[4]++;
+        uint32_t had = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((status_VALUE & (had | GENET_RX_DESC_STATUS_RX_ERROR)) != had || kepanjangan_VALUE < 16 || kepanjangan_VALUE > 1538) berwayar_VALUE.집계[4]++;
         else {
             CLEAN_cache(berwayar_VALUE.받기[jawatan_INDEX], kepanjangan_VALUE, 1);
             struct pbuf *data = pbuf_alloc(PBUF_RAW, kepanjangan_VALUE - 2, PBUF_POOL);
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *peranti_VALUE) {
     }
 }
 uint32_t 유선망집계(unsigned pemasukan_VALUE) {
-    return pemasukan_VALUE < 5 ? berwayar_VALUE.집계[pemasukan_VALUE] : pemasukan_VALUE == 5 ? berwayar_VALUE.속도 : pemasukan_VALUE == 6 ? berwayar_VALUE.Sediakan : 0;
+    return pemasukan_VALUE < 5 ? berwayar_VALUE.집계[pemasukan_VALUE] : pemasukan_VALUE == 5 ? berwayar_VALUE.lari : pemasukan_VALUE == 6 ? berwayar_VALUE.Sediakan : 0;
 }

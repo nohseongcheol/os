@@ -6,29 +6,29 @@ public final class 수신창구 {
     private final java.net.ServerSocket 표준창구;
     private 수신창구(int 접속번호) throws 입출력예외 {
         try { 표준창구 = new java.net.ServerSocket(접속번호);
-        } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
-        catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
+        } catch (java.io.IOException رالت) { throw 예외변환.입출력(رالت); }
+        catch (RuntimeException رالت) { throw 예외변환.실행(رالت); }
     }
     public static 수신창구 열기(int 접속번호) throws 입출력예외 {
         try { return new 수신창구(접속번호);
-        } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
-        catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
+        } catch (java.io.IOException رالت) { throw 예외변환.입출력(رالت); }
+        catch (RuntimeException رالت) { throw 예외변환.실행(رالت); }
     }
     public 연결통로 받기() throws 입출력예외 {
         try { return new 연결통로(표준창구.accept());
-        } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
-        catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
+        } catch (java.io.IOException رالت) { throw 예외변환.입출력(رالت); }
+        catch (RuntimeException رالت) { throw 예외변환.실행(رالت); }
     }
     public int 접속번호() { return 표준창구.getLocalPort(); }
     public void 대기시간(int 밀리초) throws 입출력예외 {
         try { 표준창구.setSoTimeout(밀리초);
-        } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
-        catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
+        } catch (java.io.IOException رالت) { throw 예외변환.입출력(رالت); }
+        catch (RuntimeException رالت) { throw 예외변환.실행(رالت); }
     }
     public boolean 닫힘() { return 표준창구.isClosed(); }
     public void 닫기() throws 입출력예외 {
         try { 표준창구.close();
-        } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
-        catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
+        } catch (java.io.IOException رالت) { throw 예외변환.입출력(رالت); }
+        catch (RuntimeException رالت) { throw 예외변환.실행(رالت); }
     }
 }

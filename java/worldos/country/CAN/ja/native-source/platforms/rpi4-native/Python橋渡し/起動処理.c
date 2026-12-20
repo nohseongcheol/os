@@ -92,3 +92,5 @@ int 利用者開始処理(int 未使用) {
     }
     mp_deinit(); return 状況値;
 }
+
+extern __typeof__(利用者開始処理) user_start __attribute__((alias("利用者開始処理")));

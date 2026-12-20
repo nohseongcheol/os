@@ -148,7 +148,7 @@ static int 물리준비(void) {
 static void Бэлтгэх_давтах(unsigned Дэвсгэр_утга) {
     /* Default queue layout from FreeBSD gen_init_{rx,tx}ring. */
     unsigned давтах_утга = Дэвсгэр_утга + 0xc00 + GENET_DMA_RING_SIZE * 고리번호;
-    for (unsigned 위치 = 0; 위치 <= 0x30; 위치 += 4) 유선저장기(давтах_утга + 위치) = 0;
+    for (unsigned Байрлал = 0; Байрлал <= 0x30; Байрлал += 4) 유선저장기(давтах_утга + Байрлал) = 0;
     유선저장기(давтах_утга + 0x10) = (고리개수 << 16) | буфер_хэмжээ;
     유선저장기(давтах_утга + 0x1c) = 고리개수 * GENET_DMA_DESC_SIZE / 4 - 1;
     if (Дэвсгэр_утга == GENET_RX_BASE) 유선저장기(давтах_утга + 0x28) = (5 << 16) | (고리개수 >> 4);
@@ -191,8 +191,8 @@ int 유선장치있음(void) {
 err_t Бэлтгэх_утсаар_холбосон_Сүлжээ(struct netif *гар_утас_утга) {
     unsigned char хаяг[6];
     if (!유선장치있음() || !보드기계주소(хаяг) || (хаяг[0] & 1)) return ERR_IF;
-    unsigned 합 = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) 합 |= хаяг[순번];
-    if (!합) return ERR_IF;
+    unsigned Нийлбэр = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) Нийлбэр |= хаяг[순번];
+    if (!Нийлбэр) return ERR_IF;
     memset(&утсаар_холбосон_утга, 0, sizeof(утсаар_холбосон_утга));
     유선저장기(GENET_INTRL2_CPU_SET_MASK) = UINT32_MAX;
     유선저장기(GENET_RX_DMA_CTRL) = 유선저장기(GENET_TX_DMA_CTRL) = 0;
@@ -253,8 +253,8 @@ void 유선망살피기(struct netif *гар_утас_утга) {
         синхрончлох();
         uint32_t төлөв_утга = 유선저장기(GENET_RX_DESC_STATUS(자리));
         unsigned урт_утга = (төлөв_утга & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((төлөв_утга & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || урт_утга < 16 || урт_утга > 1538) утсаар_холбосон_утга.집계[4]++;
+        uint32_t хил = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((төлөв_утга & (хил | GENET_RX_DESC_STATUS_RX_ERROR)) != хил || урт_утга < 16 || урт_утга > 1538) утсаар_холбосон_утга.집계[4]++;
         else {
             Цэвэрхэн_кэш(утсаар_холбосон_утга.받기[자리], урт_утга, 1);
             struct pbuf *өгөгдөл = pbuf_alloc(PBUF_RAW, урт_утга - 2, PBUF_POOL);

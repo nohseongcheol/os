@@ -60,9 +60,9 @@ def ପ୍ରସ୍ତୁତ(ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍=ପ୍�
 if __name__ == '__main__':
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('କାମ', choices=['show', 'prepare'], nargs='?', default='prepare')
-    인수 = 해석기.parse_args()
+    ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ = 해석기.parse_args()
     ଡାଟା = ପ୍ରସ୍ତୁତ()
-    if 인수.କାମ == 'show':
+    if ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.କାମ == 'show':
         print(json.dumps(ଡାଟା, ensure_ascii=False, indent=2))
     else:
         print('장치별 ଦୂରବର୍ତ୍ତୀ_ମୂଲ୍ୟ ସଂଯୋଗ_e05f319b ବିନ୍ଯାସ 준비됨. ପାସ୍_ୱାର୍ଡ୍_ମୂଲ୍ୟ ଯାଞ୍ଚ୍_କରିବା: python3 ଉପକରଣସମୂହ/ଦୂରବର୍ତ୍ତୀ_ସେଟିଂସ୍.py show')

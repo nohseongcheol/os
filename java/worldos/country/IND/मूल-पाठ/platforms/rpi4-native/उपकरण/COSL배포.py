@@ -26,7 +26,7 @@ def 점검():
             raise SystemExit('COSL 배포 रोकें: 이전 GPL दूरस्थ_मान 구현이 स्रोत_ट्री 트리에 남아 있습니다: ' + नाम)
     वायर्ड_मान = (प्रोजेक्ट_करें_मूल / 'नेटवर्क_स्टैक/वायर्ड_नेटवर्क.c').read_text()
     if 'BSD-2-Clause AND BSD-4-Clause' not in वायर्ड_मान or 'SPDX-License-Identifier: GPL' in वायर्ड_मान:
-        raise SystemExit('COSL 배포 रोकें: BSD GENET 구현·고지 सत्यापित_करें 필요')
+        raise SystemExit('COSL 배포 रोकें: BSD GENET कार्यान्वयन·고지 सत्यापित_करें 필요')
     for नाम in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
         if not (संग्रह_मूल / नाम).is_file():
             raise SystemExit('COSL 배포 고지 없음: ' + नाम)
@@ -35,7 +35,7 @@ def 점검():
         raise SystemExit('COSL 배포 रोकें: 커널에 이전 GPL पासवर्ड_मान/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
     for नाम in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
         if not re.search(r'\b' + नाम + r'$', प्रतीक_मान, re.M):
-            raise SystemExit('COSL 대체 구현 누락: ' + नाम)
+            raise SystemExit('COSL 대체 कार्यान्वयन 누락: ' + नाम)
     with tempfile.TemporaryDirectory(dir=str(प्रोजेक्ट_करें_मूल / 'build')) as 임시:
         छवि_मान = Path(임시) / 'kernel.img'
         subprocess.check_call(['aarch64-linux-gnu-objcopy', '-O', 'binary', str(प्रोजेक्ट_करें_मूल / 'build/kernel.elf'), str(छवि_मान)])

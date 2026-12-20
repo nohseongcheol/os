@@ -4,6 +4,6 @@ package Indonesia.Asli;
 /** 한국어로 deklarasi_4f4f026b·던지기·잡기를 할 수 있는 komunikasi_pengecualian. */
 public class komunikasi_pengecualian extends I_O_pengecualian {
     public komunikasi_pengecualian() { super(); }
-    public komunikasi_pengecualian(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public komunikasi_pengecualian(String Deskripsi) { super(Deskripsi); }
+    public String Deskripsi() { return getMessage(); }
 }

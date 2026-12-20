@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) Vositalar/개발꾸러미내보내기.py
 
-.PHONY: 모두 nashr_tizim bajarmoq_buyruq 시험 통신 ishchi_stol_ko_rinish rasm_VALUE 개발꾸러미
+.PHONY: 모두 nashr_tizim bajarmoq_buyruq 시험 Aloqa ishchi_stol_ko_rinish rasm_VALUE 개발꾸러미
 모두: all
 nashr_tizim: build
 bajarmoq_buyruq: run
 시험: test
-통신: network
+Aloqa: network
 ishchi_stol_ko_rinish: desktop
 rasm_VALUE: image
 개발꾸러미: sdk

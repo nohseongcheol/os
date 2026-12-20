@@ -17,7 +17,7 @@ public final class desktop {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int ċifra_VALUE(int karattru_VALUE) { return karattru_VALUE <= '9' ? karattru_VALUE - '0' : karattru_VALUE - 'A' + 10; }
-    static void SMS(int 가로, int Vertikali_pożizzjoni, String Kontenut_VALUE, int 색) {
+    static void SMS(int 가로, int Vertikali_pożizzjoni, String Kontenut_VALUE, int kulur) {
         for (int karattru_VALUE = 0; karattru_VALUE < Kontenut_VALUE.length(); karattru_VALUE++) {
             int 찾음 = -1;
             for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == Kontenut_VALUE.charAt(karattru_VALUE)) 찾음 = 후보;
@@ -26,7 +26,7 @@ public final class desktop {
                 int pożizzjoni = 찾음 * 14 + ROW_VALUE * 2;
                 int bit_VALUE = ċifra_VALUE(모양들.charAt(pożizzjoni)) * 16 + ċifra_VALUE(모양들.charAt(pożizzjoni + 1));
                 for (int COLUMN_VALUE = 0; COLUMN_VALUE < 5; COLUMN_VALUE++) if ((bit_VALUE & (16 >> COLUMN_VALUE)) != 0)
-                    kernel.사각형(가로 + karattru_VALUE * 12 + COLUMN_VALUE * 2, Vertikali_pożizzjoni + ROW_VALUE * 2, 2, 2, 색);
+                    kernel.사각형(가로 + karattru_VALUE * 12 + COLUMN_VALUE * 2, Vertikali_pożizzjoni + ROW_VALUE * 2, 2, 2, kulur);
             }
         }
     }

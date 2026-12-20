@@ -67,10 +67,10 @@ public final class Ferli_VALUE {
         forrit_hlé = 새끝;
     }
 
-    public void 실행문맥설정(int Opna_slóð, String[] færibreyta_frumbreyta, String[] 환경) {
+    public void 실행문맥설정(int Opna_slóð, String[] færibreyta_frumbreyta, String[] Umhverfi) {
         실행시작주소 = Opna_slóð;
         실행인자 = færibreyta_frumbreyta.clone();
-        환경값 = 환경.clone();
+        환경값 = Umhverfi.clone();
     }
 
     public int 실행시작주소() { return 실행시작주소; }

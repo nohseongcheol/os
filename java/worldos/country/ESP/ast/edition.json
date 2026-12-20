@@ -5,12 +5,12 @@
   "language": "ast",
   "official_status": "official_regional",
   "population_percent": "1.3",
-  "main": "worldos.ESP.l_ast.Workspace",
+  "main": "worldos.ESP.l_ast.Entornos_de_desarrollu_integraos",
   "sources": [
-    "FONTE/Workspace.java",
+    "FONTE/Entornos_de_desarrollu_integraos.java",
     "FONTE/SystemCalls.java"
   ],
-  "messages": "messages.properties",
+  "messages": "Mensaxes_del_sistema.properties",
   "examples": "Direutoriu",
   "posix": "posix-ESP/SystemCalls.h",
   "identifiers": {
@@ -41,7 +41,7 @@
     "label": "Etiqueta",
     "line": "Llinia",
     "load": "Cargar",
-    "messages": "messages",
+    "messages": "Mensaxes_del_sistema",
     "mode": "Mou",
     "name": "Nome",
     "open": "Abrir",
@@ -71,8 +71,18 @@
     "toolbar": "Barra_Ferramientes",
     "window": "Ventana",
     "worker": "worker",
-    "workspace": "Workspace",
+    "workspace": "Entornos_de_desarrollu_integraos",
     "write": "Escritura"
+  },
+  "posix_identifiers": {
+    "open": "Abrir",
+    "read": "Llectura",
+    "write": "Escritura",
+    "close": "Zarrar",
+    "seek": "seek",
+    "sync": "SystemCalls_sync",
+    "remove": "Desaniciar",
+    "connect": "Coneutar"
   },
   "untranslated": [
     "address",
@@ -85,7 +95,6 @@
     "exception",
     "initialize",
     "key",
-    "messages",
     "panel",
     "parser",
     "reader",
@@ -95,8 +104,7 @@
     "sync",
     "terminal",
     "thread",
-    "worker",
-    "workspace"
+    "worker"
   ],
   "native_review": "pending",
   "independent_sources": true,

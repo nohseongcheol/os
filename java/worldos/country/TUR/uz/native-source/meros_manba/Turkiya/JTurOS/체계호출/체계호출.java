@@ -7,9 +7,9 @@ import Turkiya.JTurOS.작업.Jadval_tuzuvchi;
 import Turkiya.JTurOS.fayllar_tizimi.실행파일적재기;
 import Turkiya.JTurOS.fayllar_tizimi.fayllar_tizimi;
 import Turkiya.JTurOS.fayllar_tizimi.fayl_ma_lumot;
-import Turkiya.JTurOS.o_zak.하드웨어;
-import Turkiya.JTurOS.입력.입력관리자;
-import Turkiya.JTurOS.입력.입력사건;
+import Turkiya.JTurOS.o_zak.apparat_ta_minot;
+import Turkiya.JTurOS.Kiritish.입력관리자;
+import Turkiya.JTurOS.Kiritish.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {
@@ -22,10 +22,10 @@ public final class 체계호출 {
     private final sahifa_menejer 쪽관리;
     private final Jadval_tuzuvchi Jadval_tuzuvchi;
     private final 실행파일적재기 적재기 = new 실행파일적재기();
-    private final 하드웨어 qurilma_VALUE;
+    private final apparat_ta_minot qurilma_VALUE;
     private final 입력관리자 입력관리;
 
-    public 체계호출(fayllar_tizimi fayllar_tizimi, sahifa_menejer 쪽관리, Jadval_tuzuvchi Jadval_tuzuvchi, 하드웨어 qurilma_VALUE, 입력관리자 입력관리) {
+    public 체계호출(fayllar_tizimi fayllar_tizimi, sahifa_menejer 쪽관리, Jadval_tuzuvchi Jadval_tuzuvchi, apparat_ta_minot qurilma_VALUE, 입력관리자 입력관리) {
         this.fayllar_tizimi = fayllar_tizimi;
         this.쪽관리 = 쪽관리;
         this.Jadval_tuzuvchi = Jadval_tuzuvchi;
@@ -54,7 +54,7 @@ public final class 체계호출 {
                 return 0;
             }
             입력사건 hodisa = 입력관리.Keyingi_hodisa();
-            if (hodisa == null || hodisa.사건종류() != 입력사건.종류.키누름) {
+            if (hodisa == null || hodisa.사건종류() != 입력사건.jins.키누름) {
                 return -11;
             }
             받을곳[0] = (byte) hodisa.첫째값();
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().Yopish(서술자);
     }
 
-    public int ko_chirmoq_holat(Jarayon_VALUE 현재과정, int 서술자, int 거리, int Project_ildiz) {
-        return 현재과정.파일서술자().ko_chirmoq_holat(서술자, 거리, Project_ildiz);
+    public int ko_chirmoq_holat(Jarayon_VALUE 현재과정, int 서술자, int masofa, int Project_ildiz) {
+        return 현재과정.파일서술자().ko_chirmoq_holat(서술자, masofa, Project_ildiz);
     }
 
     public int 서술자복제(Jarayon_VALUE 현재과정, int 서술자) {
@@ -233,7 +233,7 @@ public final class 체계호출 {
                 }
             }
             for (int INDEX = 0; INDEX < bo_lim_VALUE_366e0bfa.Hajmi(); INDEX++) {
-                byte VALUE = bo_lim_VALUE_366e0bfa.종류() == 8 ? 0 : 실행파일[bo_lim_VALUE_366e0bfa.fayl_holat_2aa21a9a() + INDEX];
+                byte VALUE = bo_lim_VALUE_366e0bfa.jins() == 8 ? 0 : 실행파일[bo_lim_VALUE_366e0bfa.fayl_holat_2aa21a9a() + INDEX];
                 쪽관리.yozmoq_bayt_VALUE(현재과정.manzil_joy(), bo_lim_VALUE_366e0bfa.manzil() + INDEX, VALUE);
             }
         }

@@ -27,7 +27,7 @@ ntohl	Ponsel_urutan_bilangan_bulat	fungsi_VALUE	32비트 값을 Jalankan_perinta
 errno	nomor_kesalahan	variabel_VALUE	실패한 C 호출의 양수 galat INDEX	errno.h
 fd	파일서술자	variabel_VALUE	Proses_VALUE 안의 열린 대상을 식별하는 bilangan_bulat	file_I_O.c
 count	byte_COUNT	variabel_VALUE	data 전송량의 단위가 바이트임을 드러낸다	file_I_O.c
-offset	OFFSET_VALUE	variabel_VALUE	Tugas_akar 위치에 더할 pengodean_VALUE 있는 거리	file_I_O.c
+offset	OFFSET_VALUE	variabel_VALUE	Tugas_akar 위치에 더할 pengodean_VALUE 있는 jarak	file_I_O.c
 flags	buat_Pengaturan	variabel_VALUE	berkas akses_entri 방식과 Buka Aksi	file_I_O.c
 mode	허가	variabel_VALUE	buat 파일에 기록할 허가 bit_VALUE	file_I_O.c
 timeout	수신대기밀리초	variabel_VALUE	terima_VALUE tunggu_VALUE 시간의 단위를 명시한다	파일서술자관리.java
@@ -41,7 +41,7 @@ generation	세대번호	variabel_VALUE	성공한 Store_VALUE 시점의 urutan_VA
 포트짧은쓰기	입출력짧은수쓰기	fungsi_VALUE	CPU I_O 주소에 16비트를 쓴다	Ponsel_VALUE.java
 메모리파일.java	Memori_sistem_berkas.java	berkas·format_VALUE	주기억 내 berkas 자료와 이름을 관리한다	os/kodeSumber
 통신장치.java	jaringan_driver.java	berkas·format_VALUE	PCI 망장치를 찾아 초기화하고 송수신한다	os/kodeSumber
-file I/O	file_I_O.c	berkas	C 호출과 kernel_VALUE 파일서술자 호출의 경계	posix-kor/kodeSumber/implementasi
-socket interface	통신종단점.c	berkas	C 소켓과 kernel_VALUE 자료전문 기능의 경계	posix-kor/kodeSumber/implementasi
-syscall bridge	sistem_operasi_Panggilan.s	berkas	C 호출 규약과 kernel_VALUE 레지스터 규약의 경계	posix-kor/mesin
+file I/O	file_I_O.c	berkas	C 호출과 kernel_VALUE 파일서술자 호출의 batas	posix-kor/kodeSumber/implementasi
+socket interface	통신종단점.c	berkas	C 소켓과 kernel_VALUE 자료전문 기능의 batas	posix-kor/kodeSumber/implementasi
+syscall bridge	sistem_operasi_Panggilan.s	berkas	C 호출 규약과 kernel_VALUE 레지스터 규약의 batas	posix-kor/mesin
 startup	Mulai_pengguna_apl.s	berkas	ruang_pengguna 진입점에서 C main을 시작한다	posix-kor/mesin

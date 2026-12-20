@@ -53,7 +53,7 @@ public final class 국가실행기 {
     }
     static String hash_kōnae(Path ara) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] raraunga = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(ara)) { for (int roa_uara; (roa_uara = 입력.read(raraunga)) >= 0;) 계산.update(raraunga,0,roa_uara); }
+        try (InputStream kōkuhunga = Files.newInputStream(ara)) { for (int roa_uara; (roa_uara = kōkuhunga.read(raraunga)) >= 0;) 계산.update(raraunga,0,roa_uara); }
         return hash_TEXT(계산.digest());
     }
     static String hash_TEXT(byte[] raraunga) {

@@ -28,7 +28,6 @@ test_소유표식거부	translation-review-required
 test_실패시기존출력보존	translation-review-required
 test_실행중유지	translation-review-required
 test_앞글자지우기	translation-review-required
-test_언어	translation-review-required
 test_일시정지재개	translation-review-required
 test_저장상태재개와로그보존	translation-review-required
 test_전환반복확정	translation-review-required
@@ -137,7 +136,6 @@ x86자바파일수	translation-review-required
 게스트주소	translation-review-required
 게스트파일	translation-review-required
 게시	translation-review-required
-결과	translation-review-required
 결과검사	translation-review-required
 결과경로	translation-review-required
 결과자료	translation-review-required
@@ -655,7 +653,6 @@ x86자바파일수	translation-review-required
 되부름목록	translation-review-required
 두바이트	translation-review-required
 두바이트읽기	translation-review-required
-둘	translation-review-required
 둘째	translation-review-required
 둘째값	translation-review-required
 둘째글자	translation-review-required
@@ -1358,7 +1355,6 @@ x86자바파일수	translation-review-required
 새파일	translation-review-required
 새파일만들기	translation-review-required
 새폭	translation-review-required
-색	translation-review-required
 색상	translation-review-required
 색상들	translation-review-required
 색인	translation-review-required
@@ -1381,7 +1377,6 @@ x86자바파일수	translation-review-required
 서술자표	translation-review-required
 서술자한도	translation-review-required
 서술형	translation-review-required
-서식	translation-review-required
 선언	translation-review-required
 선언들	translation-review-required
 선언읽기	translation-review-required
@@ -1522,7 +1517,6 @@ x86자바파일수	translation-review-required
 슬롯	translation-review-required
 승인값	translation-review-required
 시각	translation-review-required
-시간	translation-review-required
 시간제한	translation-review-required
 시간제한멈춤	translation-review-required
 시간제한시작	translation-review-required
@@ -1696,7 +1690,6 @@ x86자바파일수	translation-review-required
 양의길이더하기	translation-review-required
 양쪽수신창구	translation-review-required
 어셈블리자료	translation-review-required
-언어	translation-review-required
 얻기	translation-review-required
 없으면만들기	translation-review-required
 엑스대상	translation-review-required
@@ -1727,7 +1720,6 @@ x86자바파일수	translation-review-required
 연결표	translation-review-required
 연결하기	translation-review-required
 연산	translation-review-required
-열	translation-review-required
 열계산	translation-review-required
 열기	translation-review-required
 열기설정	translation-review-required
@@ -1958,7 +1950,6 @@ x86자바파일수	translation-review-required
 이동비트	translation-review-required
 이동시간	translation-review-required
 이동여부	translation-review-required
-이름	translation-review-required
 이름값	translation-review-required
 이름같음	translation-review-required
 이름검사	translation-review-required
@@ -2152,7 +2143,6 @@ x86자바파일수	translation-review-required
 자릿값	translation-review-required
 자릿수	translation-review-required
 자모	translation-review-required
-자바	translation-review-required
 자바가상기계	translation-review-required
 자바검사	translation-review-required
 자바경로바이트	translation-review-required
@@ -2444,7 +2434,6 @@ x86자바파일수	translation-review-required
 정렬시작	translation-review-required
 정렬할당	translation-review-required
 정밀도	translation-review-required
-정보	translation-review-required
 정상	translation-review-required
 정수	translation-review-required
 정수쓰기	translation-review-required
@@ -2755,7 +2744,6 @@ x86자바파일수	translation-review-required
 체계제어저장값	translation-review-required
 체계조회	translation-review-required
 체계호출	translation-review-required
-초	translation-review-required
 초기	translation-review-required
 초기값	translation-review-required
 초기쌓임공간	translation-review-required
@@ -2998,7 +2986,6 @@ x86자바파일수	translation-review-required
 파이썬예제	translation-review-required
 파이프입력	translation-review-required
 파이프출력	translation-review-required
-파일	translation-review-required
 파일객체열기	translation-review-required
 파일과과정시험	translation-review-required
 파일규약	translation-review-required
@@ -3166,7 +3153,6 @@ x86자바파일수	translation-review-required
 필수	translation-review-required
 필요	translation-review-required
 필요수	translation-review-required
-하나	translation-review-required
 하나라도	translation-review-required
 하드웨어	translation-review-required
 하드웨어시험	translation-review-required

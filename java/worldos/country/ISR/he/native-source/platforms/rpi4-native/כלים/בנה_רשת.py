@@ -24,7 +24,7 @@ def ליצור_רשת(בסיס_נתיב, מ_מהדר, ארכיון_כלי, 설�
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(פלט)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        לבצע_פקודה([ארכיון_כלי, 'rcs', 새라이브러리] + יעד_קבצים)
-        새라이브러리.replace(ספריה)
+        ספרייה_חדשה=Path(임시경로)/'libnetwork.a'
+        לבצע_פקודה([ארכיון_כלי, 'rcs', ספרייה_חדשה] + יעד_קבצים)
+        ספרייה_חדשה.replace(ספריה)
     return ספריה

@@ -127,3 +127,5 @@ int sprintf(char*donnéesRésultat,const char*entréeÉlémentFichier,...){va_li
 int vfprintf(FILE*valeurFlux,const char*entréeÉlémentFichier,va_list valeurPremier){char valeurDeuxième[2048];int nombreÉlémentsÉlémentListe=vsnprintf(valeurDeuxième,sizeof(valeurDeuxième),entréeÉlémentFichier,valeurPremier);if(nombreÉlémentsÉlémentListe>2047)nombreÉlémentsÉlémentListe=2047;return fwrite(valeurDeuxième,1,nombreÉlémentsÉlémentListe,valeurFlux)==(size_t)nombreÉlémentsÉlémentListe?nombreÉlémentsÉlémentListe:-1;}
 int fprintf(FILE*valeurFlux,const char*entréeÉlémentFichier,...){va_list valeurPremier;va_start(valeurPremier,entréeÉlémentFichier);int valeurRetourné=vfprintf(valeurFlux,entréeÉlémentFichier,valeurPremier);va_end(valeurPremier);return valeurRetourné;}
 int printf(const char*entréeÉlémentFichier,...){va_list valeurPremier;va_start(valeurPremier,entréeÉlémentFichier);int valeurRetourné=vfprintf(stdout,entréeÉlémentFichier,valeurPremier);va_end(valeurPremier);return valeurRetourné;}
+
+extern __typeof__(sortieC) cc_output __attribute__((alias("sortieC")));

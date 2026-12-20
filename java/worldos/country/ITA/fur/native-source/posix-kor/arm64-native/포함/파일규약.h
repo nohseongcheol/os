@@ -10,24 +10,24 @@ typedef intptr_t 입출력결과형;
 typedef size_t 바이트수형;
 typedef int64_t 파일위치형;
 int *pk_errno_location(void);
-int pk_open(const char *path, int flags, ...);
+int pk_open(const char *Percors, int flags, ...);
 입출력결과형 pk_read(int fd, void *buffer, size_t count);
 입출력결과형 pk_write(int fd, const void *buffer, size_t count);
 int pk_close(int fd);
 파일위치형 pk_lseek(int fd, 파일위치형 offset, int origin);
-int pk_unlink(const char *path);
-int pk_ftruncate(int fd, 파일위치형 size);
+int pk_unlink(const char *Percors);
+int pk_ftruncate(int fd, 파일위치형 Dimension);
 int pk_fsync(int fd);
 int pk_size(int fd);
-int 파일열기(const char *Percors, int 방식, ...);
-입출력결과형 파일자료읽기(int 파일, void *자료, size_t 개수);
-입출력결과형 파일자료쓰기(int 파일, const void *자료, size_t 개수);
-int 파일닫기(int 파일);
-파일위치형 파일위치옮기기(int 파일, 파일위치형 거리, int 기준);
+int Vierç_file(const char *Percors, int 방식, ...);
+입출력결과형 파일자료읽기(int Figure, void *자료, size_t 개수);
+입출력결과형 파일자료쓰기(int Figure, const void *자료, size_t 개수);
+int 파일닫기(int Figure);
+파일위치형 파일위치옮기기(int Figure, 파일위치형 trat, int 기준);
 int 파일이름지우기(const char *Percors);
-int 파일길이정하기(int 파일, 파일위치형 Dimension);
-int 파일저장확정(int 파일);
-int 파일크기(int 파일);
+int 파일길이정하기(int Figure, 파일위치형 Dimension);
+int 파일저장확정(int Figure);
+int 파일크기(int Figure);
 #ifdef __cplusplus
 }
 #endif

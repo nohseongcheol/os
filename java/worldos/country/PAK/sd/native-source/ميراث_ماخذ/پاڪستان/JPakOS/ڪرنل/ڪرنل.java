@@ -3,7 +3,7 @@ package پاڪستان.JPakOS.ڪرنل;
 
 import پاڪستان.JPakOS.기억공간.ميموري_مئنيجر;
 import پاڪستان.JPakOS.기억공간.صفحو_مئنيجر;
-import پاڪستان.JPakOS.입력.입력관리자;
+import پاڪستان.JPakOS.اِن_پُٽ.입력관리자;
 import پاڪستان.JPakOS.작업.عمل_قدر;
 import پاڪستان.JPakOS.작업.배정기;
 import پاڪستان.JPakOS.체계호출.체계호출;

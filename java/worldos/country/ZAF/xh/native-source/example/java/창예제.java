@@ -9,7 +9,7 @@ import isiXhosa.자체.실행할일;
 import isiXhosa.자체.동작받이;
 import isiXhosa.자체.동작알림;
 
-/** 자체 커널의 Swing i_window: xh 입력 → iqhosha → i_README_eb81d7d9 Umbhalo qalela_ngokutsha. */
+/** 자체 커널의 Swing i_window: xh Igalelo → iqhosha → i_README_eb81d7d9 Umbhalo qalela_ngokutsha. */
 public class 창예제 implements 실행할일, 동작받이 {
     private i_window 인사창;
     private I_SMS_ifildi igama_ifildi;
@@ -26,7 +26,7 @@ public class 창예제 implements 실행할일, 동작받이 {
         인사창.yongeza_ielement(인사말);
         인사창.yongeza_ielement(new Ilebhile("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.bonisa_i_window();
-        출력.bhala_umgca("GUI 예제 lungisa: 창예제");
+        출력.bhala_umgca("GUI umzekelo lungisa: 창예제");
     }
 
     public void 인사하기() {

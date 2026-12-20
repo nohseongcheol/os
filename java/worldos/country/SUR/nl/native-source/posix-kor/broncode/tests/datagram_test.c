@@ -1,11 +1,11 @@
-#include <파일규약.h>
-#include <통신규약.h>
+#include <BestandsABI.h>
+#include <NetwerkABI.h>
 #include <string.h>
 #include <stdio.h>
 
 #define bevestigen(toestand) do { if (!(toestand)) { puts("POSIX UDP CHECK FAILED: " #toestand); return 1; } } while (0)
-int main(int 인수개수, char **argument_Lijst) {
-    bevestigen(인수개수 == 2);
+int main(int argumentaantal, char **argument_Lijst) {
+    bevestigen(argumentaantal == 2);
     int poortnummer = 0;
     for (int sleuf_invoer = 0; argument_Lijst[1][sleuf_invoer]; sleuf_invoer++) {
         bevestigen(argument_Lijst[1][sleuf_invoer] >= '0' && argument_Lijst[1][sleuf_invoer] <= '9');
@@ -17,16 +17,16 @@ int main(int 인수개수, char **argument_Lijst) {
     struct sockaddr_in lokaal_scope = {0}, peer_WAARDE = {0}, OPBRENGST_ADRES = {0};
     lokaal_scope.sin_family = AF_INET;
     socklen_t tijdsduur_WAARDE = sizeof lokaal_scope;
-    bevestigen(통신주소읽기(eindpunt_WAARDE, (struct sockaddr *)&lokaal_scope, &tijdsduur_WAARDE) == 0 && lokaal_scope.sin_port == 0);
+    bevestigen(leesSocketadres(eindpunt_WAARDE, (struct sockaddr *)&lokaal_scope, &tijdsduur_WAARDE) == 0 && lokaal_scope.sin_port == 0);
     bevestigen(BIND_ADRES(eindpunt_WAARDE, (struct sockaddr *)&lokaal_scope, sizeof lokaal_scope) == 0);
-    bevestigen(통신주소읽기(eindpunt_WAARDE, (struct sockaddr *)&lokaal_scope, &tijdsduur_WAARDE) == 0 && ntohs(lokaal_scope.sin_port) >= 49152);
+    bevestigen(leesSocketadres(eindpunt_WAARDE, (struct sockaddr *)&lokaal_scope, &tijdsduur_WAARDE) == 0 && ntohs(lokaal_scope.sin_port) >= 49152);
     bevestigen(BIND_ADRES(eindpunt_WAARDE, (struct sockaddr *)&lokaal_scope, sizeof lokaal_scope) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    bevestigen(bind(둘째, (struct sockaddr *)&lokaal_scope, sizeof lokaal_scope) == -1 && errno == EADDRINUSE);
-    bevestigen(close(둘째) == 0);
-    둘째 = dup(eindpunt_WAARDE);
-    bevestigen(close(eindpunt_WAARDE) == 0); eindpunt_WAARDE = 둘째;
-    peer_WAARDE.sin_family = AF_INET; peer_WAARDE.sin_port = 망차례짧은수(poortnummer);
+    int tweede = socket(AF_INET, SOCK_DGRAM, 0);
+    bevestigen(bind(tweede, (struct sockaddr *)&lokaal_scope, sizeof lokaal_scope) == -1 && errno == EADDRINUSE);
+    bevestigen(close(tweede) == 0);
+    tweede = dup(eindpunt_WAARDE);
+    bevestigen(close(eindpunt_WAARDE) == 0); eindpunt_WAARDE = tweede;
+    peer_WAARDE.sin_family = AF_INET; peer_WAARDE.sin_port = geheelGetalInNetwerkvolgorde(poortnummer);
     bevestigen(parseren_netwerk_id(AF_INET, "10.0.2.2", &peer_WAARDE.sin_addr) == 1);
     struct timeval wachten_WAARDE = {0, 200000};
     bevestigen(wijzigen_net_Instellingen(eindpunt_WAARDE, SOL_SOCKET, SO_RCVTIMEO, &wachten_WAARDE, sizeof wachten_WAARDE) == 0);

@@ -2,7 +2,7 @@ import jkoros
 import пакет
 import sys
 
-기존목록 = jkoros.read("/lib/.pip.json")
+существующийСписок = jkoros.read("/lib/.pip.json")
 товар_СЧЁТ = 0
 try:
     while True:
@@ -19,7 +19,7 @@ except OSError as ошибка:
     assert ошибка.args[0] == 28
 else:
     raise AssertionError("АДРЕС_регион 부족 시 성공하면 안 됩니다.")
-assert jkoros.read("/lib/.pip.json") == 기존목록
+assert jkoros.read("/lib/.pip.json") == существующийСписок
 for ИНДЕКС in range(4):
     assert jkoros.path_kind("/lib/space%d.py" % ИНДЕКС) == 0
 for ИНДЕКС in range(товар_СЧЁТ - 2):

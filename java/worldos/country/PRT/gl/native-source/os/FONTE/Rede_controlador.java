@@ -31,9 +31,9 @@ public final class Rede_controlador {
 
     static boolean Restablecer_VALOR() {
         dispositivo_VALOR.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int Executar_2 = dispositivo_VALOR.밀리초();
+        int Executar_2 = dispositivo_VALOR.milisegundo();
         while ((dispositivo_VALOR.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (dispositivo_VALOR.밀리초() - Executar_2 > 100) return false;
+            if (dispositivo_VALOR.milisegundo() - Executar_2 > 100) return false;
         수신위치 = 0; 송신칸 = 0;
         dispositivo_VALOR.입출력정수쓰기(입출력기준주소 + 0x30, dispositivo_VALOR.Rede_Memoria());
         for (int ÍNDICE = 0; ÍNDICE < 4; ÍNDICE++) dispositivo_VALOR.입출력정수쓰기(입출력기준주소 + 0x20 + ÍNDICE * 4, dispositivo_VALOR.Rede_Memoria() + 12288);
@@ -49,16 +49,16 @@ public final class Rede_controlador {
         if (입출력기준주소 == 0) return -19;
         if (duración_VALOR < 14 || duración_VALOR > 1514) return -90;
         int estado_porto = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int Executar_2 = dispositivo_VALOR.밀리초();
+        int Executar_2 = dispositivo_VALOR.milisegundo();
         while ((dispositivo_VALOR.입출력정수읽기(estado_porto) & 0x2000) == 0)
-            if (dispositivo_VALOR.밀리초() - Executar_2 > 100) return -110;
+            if (dispositivo_VALOR.milisegundo() - Executar_2 > 100) return -110;
         int Tamaño = duración_VALOR < 60 ? 60 : duración_VALOR;
         for (int ÍNDICE = 0; ÍNDICE < Tamaño; ÍNDICE++)
             dispositivo_VALOR.escribir_Memoria(dispositivo_VALOR.Rede_Memoria() + 12288 + ÍNDICE, ÍNDICE < duración_VALOR ? datos[ÍNDICE] : 0);
         dispositivo_VALOR.입출력정수쓰기(estado_porto, Tamaño | 0x00080000);
-        Executar_2 = dispositivo_VALOR.밀리초();
+        Executar_2 = dispositivo_VALOR.milisegundo();
         while ((dispositivo_VALOR.입출력정수읽기(estado_porto) & 0xe0008000) == 0)
-            if (dispositivo_VALOR.밀리초() - Executar_2 > 100) return -110;
+            if (dispositivo_VALOR.milisegundo() - Executar_2 > 100) return -110;
         if ((dispositivo_VALOR.입출력정수읽기(estado_porto) & 0x8000) == 0) { erro_CONTAR++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;

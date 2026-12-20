@@ -22,7 +22,7 @@ def Sebenzisa():
     가변매개함수 = set()
     나무들 = {}
     공용번역기들 = [저장소/'compiler/컴파일러.py', 저장소/'compiler/기계어미리번역.py']
-    for Indlela_2 in list((기준/'Amathuluzi').glob('*.py')) + list((기준/'예제').rglob('*.py')) + 공용번역기들:
+    for Indlela_2 in list((기준/'Amathuluzi').glob('*.py')) + list((기준/'umzekelo').rglob('*.py')) + 공용번역기들:
         if Indlela_2.name.endswith(('이름반영.py', '이름분석.py')): continue
         파일수 += 1
         나무 = ast.parse(Indlela_2.read_text()); 나무들[Indlela_2] = 나무
@@ -52,9 +52,9 @@ def Sebenzisa():
         이전, 현재, Inqubo_inani_okufakwayo = umugqa.split('\t')
         if not (기준/현재).is_file(): 실패들.append('susa_inani Ihele 없음: '+현재)
         if Inqubo_inani_okufakwayo == '호환진입점유지' and not (기준/이전).is_file(): 실패들.append('호환 okufakwayo_iphoyinti 없음: '+이전)
-    예제 = (기준.parents[1]/'example/java/네트워크예제.java').read_text()
+    umzekelo = (기준.parents[1]/'example/java/네트워크예제.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in umzekelo: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for Indlela_2 in sorted((기준.parents[1]/'example/java').glob('*.java')):
@@ -69,14 +69,14 @@ def Sebenzisa():
             실패들.append(Igama+': Isi_Zulu 직접 구현에 표준 into_inani 래퍼가 남았습니다.')
     시언어예제 = (기준.parents[1]/'example/c/네트워크예제.c').read_text()
     for Igama in ('AF_INET', 'SOCK_DGRAM', 'IPPROTO_UDP', 'pk_sockaddr', 'sin_family', 'sin_port', 'sin_addr', 's_addr'):
-        if Igama in 시언어예제: 실패들.append('C 통신 예제에 남은 표준 Igama: '+Igama)
+        if Igama in 시언어예제: 실패들.append('C Ukuxoxisana 예제에 남은 표준 Igama: '+Igama)
     파이썬예제 = (기준.parents[1]/'example/python/네트워크예제.py').read_text()
-    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python 통신 예제에 남은 표준 예외 직접 사용')
+    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python Ukuxoxisana 예제에 남은 표준 예외 직접 사용')
     머리 = (기준.parents[1]/'posix-kor/arm64-native/포함/통신규약.h').read_text()
     for Igama in ('I_cloud_Umndeni', '전문통신', '전문전송규약', '통신주소', '인터넷통신주소', '통신종단점만들기', '자료전문보내기'):
         if re.search(r'^#define\s+'+Igama+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 imakhro_inani 사용: '+Igama)
     자바파일수 = 0
-    for 뿌리 in ('umthombo', 'umsebenzisi/자바', '한국어자바'):
+    for 뿌리 in ('umthombo', 'umsebenzisi/Java', '한국어자바'):
         for Indlela_2 in (기준/뿌리).rglob('*.java'):
             자바파일수 += 1
             umthombo = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', Indlela_2.read_text())
@@ -112,6 +112,6 @@ def Sebenzisa():
     isikhumulo_inani = 기준/'build/verification/naming'; isikhumulo_inani.mkdir(parents=True, exist_ok=True)
     (isikhumulo_inani/'report.json').write_text(json.dumps(loga_umugqa, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: Isi_Zulu 선언·Ihele Indlela_2·호환 okufakwayo_iphoyinti·통신 예제')
+    print('PASS: Isi_Zulu 선언·Ihele Indlela_2·호환 okufakwayo_iphoyinti·Ukuxoxisana umzekelo')
 
 if __name__ == '__main__': Sebenzisa()

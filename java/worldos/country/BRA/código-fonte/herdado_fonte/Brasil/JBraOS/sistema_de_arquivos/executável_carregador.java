@@ -45,23 +45,23 @@ public final class executável_carregador {
 
     public static final class foto {
         private final int START_email;
-        private final List<seção_VALOR> 구역들;
+        private final List<seção_VALOR> listaDeSeções;
 
-        foto(int START_email, List<seção_VALOR> 구역들) {
+        foto(int START_email, List<seção_VALOR> listaDeSeções) {
             this.START_email = START_email;
-            this.구역들 = Collections.unmodifiableList(구역들);
+            this.listaDeSeções = Collections.unmodifiableList(listaDeSeções);
         }
 
         public int START_email() {
             return START_email;
         }
 
-        public List<seção_VALOR> 구역들() {
-            return 구역들;
+        public List<seção_VALOR> listaDeSeções() {
+            return listaDeSeções;
         }
     }
 
-    public foto 검사(byte[] dados) {
+    public foto Verificações(byte[] dados) {
         if (dados == null || dados.length < 52
                 || dados[0] != 0x7f || dados[1] != 'E' || dados[2] != 'L' || dados[3] != 'F') {
             throw new IllegalArgumentException("ELF 마법값이 올바르지 않습니다.");
@@ -71,13 +71,13 @@ public final class executável_carregador {
         }
         int START_email = analisar_inteiro(dados, 24);
         int seção_tabela_cargo = analisar_inteiro(dados, 32);
-        int seção_entrada_dimensionar = 짧은정수읽기(dados, 46);
-        int seção_CONT_NÚM = 짧은정수읽기(dados, 48);
+        int seção_entrada_dimensionar = lerInteiroCurto(dados, 46);
+        int seção_CONT_NÚM = lerInteiroCurto(dados, 48);
         if (seção_entrada_dimensionar < 40 || seção_tabela_cargo < 0
                 || (long) seção_tabela_cargo + (long) seção_entrada_dimensionar * seção_CONT_NÚM > dados.length) {
             throw new IllegalArgumentException("ELF 구역표 범위가 올바르지 않습니다.");
         }
-        List<seção_VALOR> 구역들 = new ArrayList<seção_VALOR>();
+        List<seção_VALOR> listaDeSeções = new ArrayList<seção_VALOR>();
         for (int ÍNDICE = 0; ÍNDICE < seção_CONT_NÚM; ÍNDICE++) {
             int posição = seção_tabela_cargo + ÍNDICE * seção_entrada_dimensionar;
             int Tipo_VALOR = analisar_inteiro(dados, posição + 4);
@@ -88,9 +88,9 @@ public final class executável_carregador {
             if (Tamanho < 0 || (Tipo_VALOR != 8 && ((long) Arquivo_cargo_2aa21a9a + Tamanho > dados.length || Arquivo_cargo_2aa21a9a < 0))) {
                 throw new IllegalArgumentException("ELF seção_VALOR dados 범위가 올바르지 않습니다.");
             }
-            구역들.add(new seção_VALOR(Tipo_VALOR, sinalizar_VALOR, Endereço, Arquivo_cargo_2aa21a9a, Tamanho));
+            listaDeSeções.add(new seção_VALOR(Tipo_VALOR, sinalizar_VALOR, Endereço, Arquivo_cargo_2aa21a9a, Tamanho));
         }
-        return new foto(START_email, 구역들);
+        return new foto(START_email, listaDeSeções);
     }
 
     private int analisar_inteiro(byte[] dados, int posição) {
@@ -103,7 +103,7 @@ public final class executável_carregador {
                 | ((dados[posição + 3] & 0xff) << 24);
     }
 
-    private int 짧은정수읽기(byte[] dados, int posição) {
+    private int lerInteiroCurto(byte[] dados, int posição) {
         if (posição < 0 || posição > dados.length - 2) {
             throw new IllegalArgumentException("ELF 짧은 inteiro 범위를 벗어났습니다.");
         }

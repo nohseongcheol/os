@@ -3,16 +3,24 @@
 #include <sys/socket.h>
 #include <sys/time.h>
 #include <arpa/inet.h>
-#define Luo_päätepiste socket
-#define BIND_OSOITE bind
-#define lähettää_datagrammi_data sendto
-#define saada_datagrammi_data recvfrom
-#define lukea_vastake_OSOITE getsockname
-#define muuttaa_verkko_Asetukset setsockopt
-#define jäsentää_verkkotunnus inet_pton
-#define muoto_verkkotunnus inet_ntop
-#define 망차례짧은수 htons
-#define verkko_kokonaisluku htonl
-#define 장치차례짧은수 ntohs
-#define laite_tilata_kokonaisluku ntohl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int Luo_päätepiste(int 주소체계, int 통신종류, int työ_numero);
+int BIND_OSOITE(int 파일서술자, const struct sockaddr *OSOITE, socklen_t OSOITE_kesto);
+ssize_t lähettää_datagrammi_data(int 파일서술자, const void *data, size_t tavu_LASKE, int Asetukset,
+               const struct sockaddr *OSOITE, socklen_t OSOITE_kesto);
+ssize_t saada_datagrammi_data(int 파일서술자, void *data, size_t tavu_LASKE, int Asetukset,
+                 struct sockaddr *OSOITE, socklen_t *OSOITE_kesto);
+int lukea_vastake_OSOITE(int 파일서술자, struct sockaddr *OSOITE, socklen_t *OSOITE_kesto);
+int muuttaa_verkko_Asetukset(int 파일서술자, int kerros_ARVO_e65604ef, int Asetukset_nimi, const void *ARVO, socklen_t ARVO_kesto);
+int jäsentää_verkkotunnus(int 주소체계, const char *merkkijono_ARVO, void *OSOITE);
+const char *muoto_verkkotunnus(int 주소체계, const void *OSOITE, char *merkkijono_ARVO, socklen_t kapasiteetti_ARVO);
+uint16_t 망차례짧은수(uint16_t ARVO);
+uint32_t verkko_kokonaisluku(uint32_t ARVO);
+uint16_t 장치차례짧은수(uint16_t ARVO);
+uint32_t laite_tilata_kokonaisluku(uint32_t ARVO);
+#ifdef __cplusplus
+}
+#endif
 #endif

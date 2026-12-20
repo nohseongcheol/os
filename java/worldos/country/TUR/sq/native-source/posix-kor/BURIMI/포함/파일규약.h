@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define hap_skedar open
-#define Krijo_skedar creat
-#define 파일자료읽기 read
-#define shkruaj_skedar_të_dhëna write
-#define mbyll_skedar close
-#define kërko_skedar lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define heq_skedar_futje_emër unlink
-#define bashkësi_skedar_gjatësi ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int hap_skedar(const char *skedar_futje_emër, int hap_cilësimet, ...);
+int Krijo_skedar(const char *skedar_futje_emër, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *të_dhëna, size_t bajt_COUNT);
+ssize_t shkruaj_skedar_të_dhëna(int 파일서술자, const void *të_dhëna, size_t bajt_COUNT);
+int mbyll_skedar(int 파일서술자);
+off_t kërko_skedar(int 파일서술자, off_t OFFSET_VALUE, int Project_rrënjë);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int heq_skedar_futje_emër(const char *skedar_futje_emër);
+int bashkësi_skedar_gjatësi(int 파일서술자, off_t bajt_COUNT);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *status_VALUE);
+int 파일서술자제어(int 파일서술자, int Komanda, ...);
+#ifdef __cplusplus
+}
+#endif
 #define vetëm_për_lexim_VALUE O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define lexoj_shkruaj O_RDWR

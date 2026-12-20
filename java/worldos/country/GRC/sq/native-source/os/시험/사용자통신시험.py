@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""aktual_të_dhëna ring 3 ELF/pritës UDP 왕복/mbroj_VALUE GABIM/Ora_VALUE_4692cef5 제한/잘못된 ELF를 검증한다."""
+"""aktual_të_dhëna ring 3 ELF/pritës UDP 왕복/mbroj_VALUE GABIM/Ora_VALUE_4692cef5 Limiti/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -47,8 +47,8 @@ class virtual_makinë:
             self.Mbyll()
             raise
 
-    def Prit_status(self, 문구, Ekzekuto=0, 제한=15):
-        끝 = time.monotonic() + 제한
+    def Prit_status(self, 문구, Ekzekuto=0, Limiti=15):
+        끝 = time.monotonic() + Limiti
         while time.monotonic() < 끝:
             if 문구.encode() in self.LOG_RECORD[Ekzekuto:]:
                 return self.LOG_RECORD[Ekzekuto:].decode('utf-8', 'replace')
@@ -220,7 +220,7 @@ def zbatoj_komandë():
                     makinë.Komanda('run ' + Emër, ['Exit: ' + str(status_VALUE)])
                     makinë.Komanda('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 llogaritje['protection'] = makinë.LOG_RECORD.decode()
-                print('PASS: përdorues Memorie_të_dhëna/포트 격리, 잘못된 tregues/ELF, CPU përjashtim, 무한 përsëritje_VALUE 제한', flush=True)
+                print('PASS: përdorues Memorie_të_dhëna/포트 격리, 잘못된 tregues/ELF, CPU përjashtim, 무한 përsëritje_VALUE Limiti', flush=True)
             finally:
                 (Pozicioni / 'build/보호시험-last.log').write_bytes(makinë.LOG_RECORD)
                 makinë.Mbyll()

@@ -24,7 +24,7 @@ def Tafiyar_da():
         상대경로 = 'report.json' if Suna == 'boot' else Suna+'/report.json'
         Tarin_bayani = json.loads((amincewa_Hanyar_shiga/상대경로).read_text())
         if not Tarin_bayani.get('passed') or Tarin_bayani.get('kernel_sha256') != Kwara_hash:
-            raise SystemExit('현재 커널에 대한 성공 기록이 필요합니다: '+상대경로)
+            raise SystemExit('현재 커널에 대한 sa_ida 기록이 필요합니다: '+상대경로)
         기록들[Suna] = {'passed': True, 'report': 상대경로}
     Bincika_Suna = json.loads((amincewa_Hanyar_shiga/'naming/report.json').read_text())
     if not Bincika_Suna['passed'] or not Bincika_Suna['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -53,14 +53,14 @@ def Tafiyar_da():
     if sorted(Bincika_Kyawon_tarkacen_hoto['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
         raise SystemExit('640×480, 1280×720, 1920×1080 Na_hakika_Tarin_bayani 화면 시험 필요')
     if 자바검사['korean_library_sha256'] != hash_Fayil(기준/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 Baya_Daraja 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java_programming_language 시험 Baya_Daraja 라이브러리가 바뀌었습니다.')
     for Suna in ('한국어통신시험','한국어예외시험'):
         if not any(Mashigar_bayanai_Daraja['name']==Suna and Mashigar_bayanai_Daraja.get('openjdk_output_equal') for Mashigar_bayanai_Daraja in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+Suna)
     banbanchi_Jeri = sorted(Hanyar_shiga.stem for Hanyar_shiga in (기준/'한국어자바/한국어/자체').glob('*banbanchi.java'))
     banbanchi_logu = (amincewa_Hanyar_shiga/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for Suna in banbanchi_Jeri:
-        if '\n'+Suna+'\n' not in banbanchi_logu: raise SystemExit('banbanchi 생성·잡기·설명 시험 필요: '+Suna)
+        if '\n'+Suna+'\n' not in banbanchi_logu: raise SystemExit('banbanchi 생성·잡기·Kwatanci 시험 필요: '+Suna)
     명세 = json.loads((기준/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != hash_Fayil(기준/'dist/jkoros-native-rpi4.img'):
         raise SystemExit('배포 Hoto_Daraja hash_Fayil 불일치')

@@ -19,9 +19,9 @@ class 실행오류(RuntimeError):
 
 
 def keyra_skel_skipun(Viðföng):
-    환경 = dict(os.environ, LC_ALL='C')
+    Umhverfi = dict(os.environ, LC_ALL='C')
     NIÐURSTAÐA = subprocess.run([str(VALUE) for VALUE in Viðföng], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+                         env=Umhverfi, timeout=180)
     Efni_VALUE = NIÐURSTAÐA.stdout.decode('utf-8', 'replace')
     if NIÐURSTAÐA.returncode:
         raise 실행오류('Skipun bilun_VALUE: ' + ' '.join(str(VALUE) for VALUE in Viðföng) + '\n' + Efni_VALUE[-10000:])

@@ -17,7 +17,7 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 OpenJDK는 Java filnamn 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI Anslut,
 Kurs_värde 라이브러리의 C/C++ implementation, app_Startbild, modul_värde version_BILD 및 generera 도구를 함께 빌드한다.
 따라서 eget AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
-공식 절차는 [OpenJDK version_System 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
+공식 절차는 [OpenJDK version_System Dokumentation](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
 
 ## källa_träd version_System kommando
 
@@ -40,7 +40,7 @@ källa_träd·version_System·부트 JDK 경로에 공백을 허용하지 않는
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI bibliotek
-- `jkoros-openjdk-build.json`: scen_värde·kommando·källa_träd 식별 hash_fil·성공/fel_värde·ABI 검사
+- `jkoros-openjdk-build.json`: scen_värde·kommando·källa_träd 식별 hash_fil·framgång/fel_värde·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 LOG_värde
 
 실패하면 Utgång_app 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -166,7 +166,7 @@ OpenJDK의 네이티브 VM도 operativsystem ABI를 갖춘 användarutrymme 프�
    원자 åtgärd_värde·Minne_data order_värde·중단/깨우기, 신호/fel_31f743d2 문맥과 가드 페이지를 제공한다.
    aktuellt_objekt vi/Swing의 indata_värde 대기에서 문맥을 보관하는 기능만으로 대체할 nummer 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 bibliotek·TLS 또는 이식에 맞는 statisk_värde Anslut,
-   JVM 네이티브 symbol 해결, 영속 filnamn 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
+   JVM 네이티브 symbol 해결, 영속 filnamn 시스템, 일반 프로그램의 2초 Gräns 재설계를 수행한다.
 4. **HotSpot OS maskinvara_port**: version_System 시스템과 `src/hotspot/os`, `os_cpu`에 eget OS/AArch64 경계를
    구현한다. 기존 AArch64 kommando 생성기는 재사용할 nummer 있지만 OS 종속부를 구현해야 한다.
    첫 köra_kommando 목표는 `java -Xint -version`과 작은 HelloWorld다.

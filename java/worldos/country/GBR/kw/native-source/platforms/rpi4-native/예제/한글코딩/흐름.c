@@ -1,7 +1,7 @@
 #include "통신규약.h"
 
-int 사용자시작(int 인수) {
-    (void)인수;
+int 사용자시작(int oberadow) {
+    (void)oberadow;
     struct 인터넷통신주소 주소 = {0};
     주소.주소갈래 = 인터넷주소갈래;
     주소.접속번호 = 망차례짧은수(9260);
@@ -15,27 +15,27 @@ int 사용자시작(int 인수) {
     int 연결 = 통신연결받기(서버, 0, 0);
     if (연결 < 0) return 4;
     unsigned char 보낼것[1500], 받은것[1500];
-    for (int 수 = 0; 수 < 1500; 수++) 보낼것[수] = (unsigned char)수;
+    for (int niver = 0; niver < 1500; niver++) 보낼것[niver] = (unsigned char)niver;
     int 보낸수 = 0;
     while (보낸수 < 1024) {
-        int 길이 = 파일자료쓰기(손님, 보낼것 + 보낸수, sizeof(보낼것) - 보낸수);
-        if (길이 <= 0) return 5;
-        보낸수 += 길이;
+        int hys = 파일자료쓰기(손님, 보낼것 + 보낸수, sizeof(보낼것) - 보낸수);
+        if (hys <= 0) return 5;
+        보낸수 += hys;
     }
     if (파일자료쓰기(손님, 보낼것, 1) != -1 || 오류번호 != 11) return 6;
     /* 상대가 닫아도 이미 도착한 자료를 모두 읽은 뒤 EOF가 된다. */
     파일닫기(손님);
     int 받은수 = 0;
     while (받은수 < 보낸수) {
-        int 길이 = 파일자료읽기(연결, 받은것 + 받은수, sizeof(받은것) - 받은수);
-        if (길이 <= 0) return 7;
-        받은수 += 길이;
+        int hys = 파일자료읽기(연결, 받은것 + 받은수, sizeof(받은것) - 받은수);
+        if (hys <= 0) return 7;
+        받은수 += hys;
     }
-    for (int 수 = 0; 수 < 받은수; 수++) if (받은것[수] != 보낼것[수]) return 8;
+    for (int niver = 0; niver < 받은수; niver++) if (받은것[niver] != 보낼것[niver]) return 8;
     if (파일자료읽기(연결, 받은것, 1) != 0) return 9;
     if (파일자료쓰기(연결, 보낼것, 1) != -1 || 오류번호 != 32) return 10;
     파일닫기(연결); 파일닫기(서버);
-    const char 결과[] = "C posix-kor 연결형 통신 PASS\n";
-    파일자료쓰기(1, 결과, sizeof(결과) - 1);
+    const char holyans[] = "C posix-kor 연결형 통신 PASS\n";
+    파일자료쓰기(1, holyans, sizeof(holyans) - 1);
     return 0;
 }

@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[Loop_COUNT][меѓумеморија_големина];
     unsigned char испрати[Loop_COUNT][меѓумеморија_големина];
     uint16_t 소비, 생산;
-    int 물리주소, Подготви, 속도;
+    int 물리주소, Подготви, брзина;
     uint32_t 집계[5];
     uintptr_t провери_Следно_ставка;
 } физички_поврзан_VALUE __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *уред_VALUE) {
         물리읽기(BRGPHY_MII_BMSR);
         int статус_VALUE = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned метод_MODE = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = метод_MODE == 7 ? 1000 : метод_MODE == 5 ? 100 : метод_MODE == 2 ? 10 : 0;
-        физички_поврзан_VALUE.속도 = статус_VALUE >= 0 && (статус_VALUE & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (физички_поврзан_VALUE.속도) {
+        int брзина = метод_MODE == 7 ? 1000 : метод_MODE == 5 ? 100 : метод_MODE == 2 ? 10 : 0;
+        физички_поврзан_VALUE.брзина = статус_VALUE >= 0 && (статус_VALUE & BRGPHY_BMSR_LINK) ? брзина : 0;
+        if (физички_поврзан_VALUE.брзина) {
             uint32_t Подесувања = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Подесувања &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Подесувања | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Подесувања = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Подесувања | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Подесувања | (брзина == 1000 ? GENET_UMAC_CMD_SPEED_1000 : брзина == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(уред_VALUE)) netif_set_link_up(уред_VALUE);
         } else if (netif_is_link_up(уред_VALUE)) netif_set_link_down(уред_VALUE);
     }
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *уред_VALUE) {
     }
 }
 uint32_t 유선망집계(unsigned внес_VALUE) {
-    return внес_VALUE < 5 ? физички_поврзан_VALUE.집계[внес_VALUE] : внес_VALUE == 5 ? физички_поврзан_VALUE.속도 : внес_VALUE == 6 ? физички_поврзан_VALUE.Подготви : 0;
+    return внес_VALUE < 5 ? физички_поврзан_VALUE.집계[внес_VALUE] : внес_VALUE == 5 ? физички_поврзан_VALUE.брзина : внес_VALUE == 6 ? физички_поврзан_VALUE.Подготви : 0;
 }

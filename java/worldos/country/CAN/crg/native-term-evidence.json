@@ -38,5 +38,158 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "넷째": "kaetriyem",
+      "다섯째": "saenchyem",
+      "둘": "deu",
+      "셋째": "trwawzyem",
+      "하나": "haen",
+      "가운데": "miljeu",
+      "단어": "moo",
+      "색": "kooleur",
+      "위치": "pozisyoon",
+      "이름": "noon",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_moo"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "miljeu",
+      "wikt-fr/39819629/0"
+    ],
+    "넷째": [
+      "kaetriyem",
+      "number-tables/michif.htm"
+    ],
+    "다섯째": [
+      "saenchyem",
+      "number-tables/michif.htm"
+    ],
+    "단어": [
+      "moo",
+      "wikt-fr/40087846/0"
+    ],
+    "둘": [
+      "deu",
+      "number-tables/michif.htm"
+    ],
+    "색": [
+      "kooleur",
+      "wikt-fr/40002451/0"
+    ],
+    "셋째": [
+      "trwawzyem",
+      "number-tables/michif.htm"
+    ],
+    "위치": [
+      "pozisyoon",
+      "wikt-fr/39810279/0"
+    ],
+    "이름": [
+      "noon",
+      "wikt-fr/39970471/0"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "haen",
+      "wikt-native/Michif"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-fr/39819629/0": {
+      "entry": "milieu",
+      "role": "가운데",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39819629"
+    },
+    "number-tables/michif.htm": {
+      "language": "Michif",
+      "sha256": "ef923dd65c894bd0c0bc3825753508ae2fcdd780e267c6b2cb5ce04f9eea579c",
+      "url": "https://www.omniglot.com/language/numbers/michif.htm"
+    },
+    "wikt-fr/40087846/0": {
+      "entry": "mot",
+      "role": "단어",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40087846"
+    },
+    "wikt-fr/40002451/0": {
+      "entry": "couleur",
+      "role": "색",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40002451"
+    },
+    "wikt-fr/39810279/0": {
+      "entry": "position",
+      "role": "위치",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39810279"
+    },
+    "wikt-fr/39970471/0": {
+      "entry": "nom",
+      "role": "이름",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39970471"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt-native/Michif/haen": {
+      "url": "https://en.wiktionary.org/wiki/haen#Michif",
+      "language": "crg"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_moo",
+      "subject_role": "단어",
+      "attestation": [
+        "moo",
+        "wikt-fr/40087846/0"
+      ],
+      "sources": {
+        "wikt-fr/40087846/0": {
+          "entry": "mot",
+          "role": "단어",
+          "translation_section": 0,
+          "url": "https://fr.wiktionary.org/w/index.php?oldid=40087846"
+        }
+      }
+    }
   }
 }

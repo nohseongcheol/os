@@ -10,7 +10,7 @@ public final class Ficheiro {
         FileInputStream fluxo_VALOR = new FileInputStream(Nome);
         try {
             byte[] 임시 = new byte[16384]; int 수 = 0, VALOR;
-            while ((VALOR = fluxo_VALOR.read()) != -1) { if (수 == 임시.length) throw new E_S_excepción("Ficheiro Tamaño 제한"); 임시[수++] = (byte)VALOR; }
+            while ((VALOR = fluxo_VALOR.read()) != -1) { if (수 == 임시.length) throw new E_S_excepción("Ficheiro Tamaño Límite"); 임시[수++] = (byte)VALOR; }
             byte[] RESULTANTE = new byte[수]; System.arraycopy(임시, 0, RESULTANTE, 0, 수); return RESULTANTE;
         } finally { fluxo_VALOR.close(); }
         } catch (java.io.IOException ERRO) { throw CONVERTER_excepción.E_S(ERRO); }

@@ -71,10 +71,10 @@ def Futtatás():
                 return várakozóállapot(bemutató_ÉRTÉK, 처음)
             try:
                 várakozóállapot()
-                시험 = '#include <파일규약.h>\n#if JKOROS_RELINK_TEST != 2026\n#error Modified_TinyCC_required\n#endif\nint main(void){const char s[]="LGPL_RELINKED_TINYCC_2026\\n";return ír_Fájl_adat(1,s,sizeof(s)-1)==sizeof(s)-1?0:1;}\n'.encode()
+                Tesztek = '#include <파일규약.h>\n#if JKOROS_RELINK_TEST != 2026\n#error Modified_TinyCC_required\n#endif\nint main(void){const char s[]="LGPL_RELINKED_TINYCC_2026\\n";return ír_Fájl_adat(1,s,sizeof(s)-1)==sizeof(s)-1?0:1;}\n'.encode()
                 küld('load /relink.c', b'hex> ')
-                for helyzetindex in range(0, len(시험), 64):
-                    küld(시험[helyzetindex:helyzetindex+64].hex(), b'hex> ')
+                for helyzetindex in range(0, len(Tesztek), 64):
+                    küld(Tesztek[helyzetindex:helyzetindex+64].hex(), b'hex> ')
                 assert b'LOADED' in küld('.')
                 KR = küld('cc /relink.c -o /relink')
                 assert b'Compiled native ARM64 ELF' in KR, KR

@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(Tekst):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', Tekst):
         raise argparse.ArgumentTypeError('razlučivost_VALUE oblik_VALUE: 1920x1080')
-    너비, 높이 = map(int, Tekst.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('Podrška_VALUE isječak: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    širina, visina = map(int, Tekst.split('x'))
+    if not (640 <= širina <= 1920 and 480 <= visina <= 1080):
+        raise argparse.ArgumentTypeError('Podrška_VALUE isječak: širina 640~1920, visina 480~1080')
+    return širina, visina
 
 
 def Naredba(razlučivost_VALUE=(640, 480)):
@@ -61,17 +61,17 @@ def Naredba(razlučivost_VALUE=(640, 480)):
     지원목록 = subprocess.check_output(podloga_VALUE + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = 해상도읽기('{}x{}'.format(*razlučivost_VALUE))
+    širina, visina = 해상도읽기('{}x{}'.format(*razlučivost_VALUE))
     return podloga_VALUE + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
-                   '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
+                   '-global', 'bcm2835-fb.xres=' + str(širina),
+                   '-global', 'bcm2835-fb.yres=' + str(visina), '-kernel',
                    str(akcija_korijen / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
 
 def Pokreni():
     analizator = argparse.ArgumentParser(description='vlastiti Java Pi4 jezgra_sustava_VALUE. 직렬 셸은 Ctrl+A X, --desktop은 Ctrl+C로 Izlaz_program.')
     analizator.add_argument('--display', default='none', help='none 또는 gtk/sdl (domaćin Podrška_VALUE 필요)')
-    analizator.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 화면 Veličina. 예: 1920x1080; zadana_vrijednost 640x480')
+    analizator.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 Zaslon Veličina. 예: 1920x1080; zadana_vrijednost 640x480')
     analizator.add_argument('--vnc', help='예: 127.0.0.1:2 → VNC 포트 5902. Ključ_VALUE 입력은 UART 터미널에서 합니다.')
     analizator.add_argument('--desktop', action='store_true', help='VNC 키보드/한글 입력을 UART로 연결하고 GUI 터미널을 엽니다.')
     analizator.add_argument('--port', type=int, default=5902, help='--desktop의 localhost VNC 포트')
@@ -84,7 +84,7 @@ def Pokreni():
     analizator.add_argument('--pip', action='store_true', help='PyPI izvor_stablo komplet 중계 Pokreni (--network 필요, MicroPython 호환 소스만)')
     analizator.add_argument('--pip-port', type=int, default=8027, help='komplet 중계의 localhost TCP 포트')
     analizator.add_argument('--pip-cache', type=Path, default=akcija_korijen/'build/pip-cache')
-    analizator.add_argument('--pip-offline', action='store_true', help='이미 받은 배포 파일만 제공')
+    analizator.add_argument('--pip-offline', action='store_true', help='이미 받은 Raspodjela 파일만 제공')
     argument_ARRAY = analizator.parse_args()
     if argument_ARRAY.remote:
         argument_ARRAY.network=True

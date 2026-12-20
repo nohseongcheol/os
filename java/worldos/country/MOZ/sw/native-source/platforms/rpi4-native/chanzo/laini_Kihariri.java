@@ -2,7 +2,7 @@
 /** UTF-8 baiti_thamani 경계를 지키는 삽입/삭제, 방향키, amri batli_REKODI, Tab 완성. */
 public final class laini_Kihariri {
     static boolean tungo_amri;
-    static int[] batli_REKODI = new int[16 * 1024], batli_urefu = new int[16], Store_thamani = new int[4096], 후보 = new int[64];
+    static int[] batli_REKODI = new int[16 * 1024], batli_urefu = new int[16], Store_thamani = new int[4096], mwaniaji = new int[64];
     static int 기록수, batli_REKODI_tamatia, Duhusi_thamani, 저장길이, panga_ukubwa, kielekezi_thamani, 후보수, 후보길이, Anza_dirisha;
     static boolean 가로보기;
     static String 명령들 = "help info pwd cd ls mkdir rmdir touch cp mv rm cat edit load hex echo clear wc grep head tail tee env export unset history sh source true false exit terminal gui vi javac java python pip jaot cc tcc ftpd sshd vncd salama_sheli kwa_mbali_onyesha run samples example tasks selftest ipconfig ip ifconfig ping route netstat ss ps top free df uptime poweroff";
@@ -19,7 +19,7 @@ public final class laini_Kihariri {
         if(바이트수<입력길이)return;
         for(int 자리=0;자리<입력길이;자리++)if(명령후보[자리]!=명령해석기.laini[자리])return;
         후보수++;후보길이=바이트수+1;
-        for(int 자리=0;자리<바이트수;자리++)후보[자리]=명령후보[자리];후보[바이트수]=' ';
+        for(int 자리=0;자리<바이트수;자리++)mwaniaji[자리]=명령후보[자리];mwaniaji[바이트수]=' ';
     }
     static int mbele_thamani(int 읽는자리) { if (읽는자리 > 0) { 읽는자리--; while (읽는자리 > 0 && (명령해석기.laini[읽는자리] & 192) == 128) 읽는자리--; } return 읽는자리; }
     static int Nyuma_thamani(int 읽는자리) { if (읽는자리 < panga_ukubwa) { 읽는자리++; while (읽는자리 < panga_ukubwa && (명령해석기.laini[읽는자리] & 192) == 128) 읽는자리++; } return 읽는자리; }
@@ -75,7 +75,7 @@ public final class laini_Kihariri {
         if (항목수 < 총수 || 항목수 > 62) return;
         for (int kitanzi_kielezo = 0; kitanzi_kielezo < 총수; kitanzi_kielezo++) if (data_ARRAY[시작자리 + kitanzi_kielezo] != 명령해석기.laini[접두말 + kitanzi_kielezo]) return;
         후보수++; 후보길이 = 항목수 + 1;
-        for (int kitanzi_kielezo = 0; kitanzi_kielezo < 항목수; kitanzi_kielezo++) 후보[kitanzi_kielezo] = data_ARRAY[시작자리 + kitanzi_kielezo]; 후보[항목수] = 폴더번호 ? '/' : ' ';
+        for (int kitanzi_kielezo = 0; kitanzi_kielezo < 항목수; kitanzi_kielezo++) mwaniaji[kitanzi_kielezo] = data_ARRAY[시작자리 + kitanzi_kielezo]; mwaniaji[항목수] = 폴더번호 ? '/' : ' ';
     }
     static void 완성() {
         if (!tungo_amri || kielekezi_thamani != panga_ukubwa) return;
@@ -104,14 +104,14 @@ public final class laini_Kihariri {
         }
         if (후보수 != 1) { 보드.직렬쓰기(7); return; }
         for (int kitanzi_kielezo = 항목수; kitanzi_kielezo < 후보길이 && panga_ukubwa < 명령해석기.laini.length - 1; kitanzi_kielezo++) {
-            if (후보[kitanzi_kielezo] == ' ' && kitanzi_kielezo != 후보길이 - 1) 명령해석기.laini[panga_ukubwa++] = '\\';
-            명령해석기.laini[panga_ukubwa++] = 후보[kitanzi_kielezo];
+            if (mwaniaji[kitanzi_kielezo] == ' ' && kitanzi_kielezo != 후보길이 - 1) 명령해석기.laini[panga_ukubwa++] = '\\';
+            명령해석기.laini[panga_ukubwa++] = mwaniaji[kitanzi_kielezo];
         }
         kielekezi_thamani = panga_ukubwa; 다시();
     }
     static int 탈출읽기() {
-        int 시작점 = 보드.밀리초();
-        while (보드.밀리초() - 시작점 < 80) { int baiti_data = 보드.직렬읽기(); if (baiti_data >= 0) return baiti_data; 보드.ahirisha_CPU(); }
+        int 시작점 = 보드.millisekunde();
+        while (보드.millisekunde() - 시작점 < 80) { int baiti_data = 보드.직렬읽기(); if (baiti_data >= 0) return baiti_data; 보드.ahirisha_CPU(); }
         return -1;
     }
     static void 탈출() {

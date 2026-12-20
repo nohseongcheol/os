@@ -43,7 +43,7 @@ public class γραφικά_είσοδος_δοκιμή {
     public static void main(String[] Παράμετροι) throws Exception {
         if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 화면 없음");
         SwingUtilities.invokeAndWait(() -> {
-            Παράθυρο = new JFrame("QEMU 키보드·마우스 시험");
+            Παράθυρο = new JFrame("QEMU 키보드·마우스 Δοκιμές");
             JButton κουμπί = new JButton("한글 화면 · 이 단추를 누르고 K를 είσοδος_τιμή");
             κουμπί.addActionListener(Συμβάν -> { 누름 = true; επαληθεύω(); });
             Παράθυρο.getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)

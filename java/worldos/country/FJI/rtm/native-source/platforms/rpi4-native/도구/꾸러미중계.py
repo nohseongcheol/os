@@ -20,22 +20,22 @@ import zipfile
 def 요청해석(요청):
     맞음 = re.fullmatch(r'([A-Za-z0-9][A-Za-z0-9._-]{0,63})(?:==([A-Za-z0-9][A-Za-z0-9._-]{0,23}))?', 요청)
     if not 맞음:
-        raise ValueError('꾸러미 이름 또는 이름==버전을 지정하십시오.')
+        raise ValueError('꾸러미 asa 또는 asa==버전을 지정하십시오.')
     return re.sub(r'[-_.]+', '-', 맞음[1]).lower(), 맞음[2]
 
 
-def 경로확인(이름, 설치경로=True):
-    경로 = PurePosixPath(이름)
-    if 경로.is_absolute() or any(부분 in ('', '.', '..') or 부분.startswith('.') for 부분 in 이름.split('/')):
-        raise ValueError('허용하지 않는 꾸러미 경로: ' + 이름)
-    if '\\' in 이름 or any(ord(글자) < 32 or ord(글자) == 127 for 글자 in 이름):
+def 경로확인(asa, 설치경로=True):
+    경로 = PurePosixPath(asa)
+    if 경로.is_absolute() or any(부분 in ('', '.', '..') or 부분.startswith('.') for 부분 in asa.split('/')):
+        raise ValueError('허용하지 않는 꾸러미 경로: ' + asa)
+    if '\\' in asa or any(ord(글자) < 32 or ord(글자) == 127 for 글자 in asa):
         raise ValueError('잘못된 꾸러미 경로 문자')
-    if 설치경로 and (len(('/lib/' + 이름).encode()) > 63 or 이름 in ('한국어.py', '꾸러미.py')):
-        raise ValueError('꾸러미 경로 제한 또는 기본 라이브러리 충돌: ' + 이름)
-    return 이름
+    if 설치경로 and (len(('/lib/' + asa).encode()) > 63 or asa in ('한국어.py', '꾸러미.py')):
+        raise ValueError('꾸러미 경로 제한 또는 기본 라이브러리 충돌: ' + asa)
+    return asa
 
 
-def 압축풀기(파일이름, 자료, 이름, 판):
+def 압축풀기(파일이름, 자료, asa, 판):
     파일들 = {}
     명세들 = []
     def 추가(경로, 내용):
@@ -73,7 +73,7 @@ def 압축풀기(파일이름, 자료, 이름, 판):
                 if not 경로.endswith('.py') or '.data/' in 경로:
                     raise ValueError('현재는 .py 소스만 지원합니다: ' + 경로)
                 추가(경로, 꾸러미.read(항목))
-    elif 파일이름.endswith('.tar.gz') and 이름.startswith('micropython-'):
+    elif 파일이름.endswith('.tar.gz') and asa.startswith('micropython-'):
         # 구형 micropython-lib의 upip 배포형: setup.py 실행 없이 .py와 PKG-INFO만 읽는다.
         with tarfile.open(fileobj=io.BytesIO(자료), mode='r|gz') as 꾸러미:
             뿌리들 = set()
@@ -106,8 +106,8 @@ def 압축풀기(파일이름, 자료, 이름, 판):
     if not 파일들 or len(명세들) != 1:
         raise ValueError('소스와 배포 메타데이터가 필요합니다.')
     명세 = email.parser.Parser().parsestr(명세들[0])
-    if 요청해석(명세.get('Name', ''))[0] != 이름 or 명세.get('Version') != 판:
-        raise ValueError('배포 메타데이터의 이름·버전 불일치')
+    if 요청해석(명세.get('Name', ''))[0] != asa or 명세.get('Version') != 판:
+        raise ValueError('배포 메타데이터의 asa·버전 불일치')
     if 명세.get_all('Requires-Dist') or 명세.get_all('Requires'):
         raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다. 의존성 없는 호환 꾸러미를 사용하십시오.')
     return 파일들
@@ -125,8 +125,8 @@ def 웹읽기(주소, 한도):
     return 자료
 
 
-def 전송묶음(이름, 판, 파일들, 출처):
-    명세 = {'name': 이름, 'version': 판, 'source': 출처, 'files': [
+def 전송묶음(asa, 판, 파일들, 출처):
+    명세 = {'name': asa, 'version': 판, 'source': 출처, 'files': [
         {'path': 경로, 'size': len(자료), 'sha256': hashlib.sha256(자료).hexdigest()}
         for 경로, 자료 in sorted(파일들.items())]}
     머리 = json.dumps(명세, ensure_ascii=False).encode()
@@ -142,8 +142,8 @@ class 꾸러미저장소:
         자신.오프라인 = 오프라인
 
     def 준비(자신, 요청):
-        이름, 판 = 요청해석(요청)
-        열쇠 = 이름 + ('==' + 판 if 판 else '')
+        asa, 판 = 요청해석(요청)
+        열쇠 = asa + ('==' + 판 if 판 else '')
         기록경로 = 자신.경로 / (열쇠 + '.json')
         배포경로 = 자신.경로 / (열쇠 + '.archive')
         if 기록경로.is_file() and 배포경로.is_file():
@@ -154,12 +154,12 @@ class 꾸러미저장소:
         else:
             if 자신.오프라인:
                 raise ValueError('오프라인 저장소에 없는 꾸러미: ' + 요청)
-            주소 = 'https://pypi.org/pypi/' + 이름 + ('/' + 판 if 판 else '') + '/json'
+            주소 = 'https://pypi.org/pypi/' + asa + ('/' + 판 if 판 else '') + '/json'
             정보 = json.loads(웹읽기(주소, 4194304).decode())
             if 정보['info'].get('requires_dist'):
                 raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다.')
             후보 = [항목 for 항목 in 정보['urls'] if not 항목.get('yanked') and 항목['filename'].endswith('-none-any.whl')]
-            if not 후보 and 이름.startswith('micropython-'):
+            if not 후보 and asa.startswith('micropython-'):
                 후보 = [항목 for 항목 in 정보['urls'] if not 항목.get('yanked') and 항목['filename'].endswith('.tar.gz')]
             if not 후보:
                 raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
@@ -167,16 +167,16 @@ class 꾸러미저장소:
             자료 = 웹읽기(선택['url'], 4194304)
             if hashlib.sha256(자료).hexdigest() != 선택['digests']['sha256']:
                 raise ValueError('PyPI 배포 파일 SHA-256 불일치')
-            기록 = {'name': 이름, 'version': 정보['info']['version'], 'filename': 선택['filename'],
+            기록 = {'name': asa, 'version': 정보['info']['version'], 'filename': 선택['filename'],
                     'url': 선택['url'], 'sha256': 선택['digests']['sha256']}
             # 검사가 끝나기 전에는 저장하지 않는다.
-            압축풀기(기록['filename'], 자료, 이름, 기록['version'])
+            압축풀기(기록['filename'], 자료, asa, 기록['version'])
             배포경로.write_bytes(자료)
             기록경로.write_text(json.dumps(기록, ensure_ascii=False, indent=2) + '\n')
-        if 기록['name'] != 이름 or 판 and 기록['version'] != 판:
-            raise ValueError('저장소 이름·버전 불일치')
-        파일들 = 압축풀기(기록['filename'], 자료, 이름, 기록['version'])
-        return 전송묶음(이름, 기록['version'], 파일들, 기록['url'])
+        if 기록['name'] != asa or 판 and 기록['version'] != 판:
+            raise ValueError('저장소 asa·버전 불일치')
+        파일들 = 압축풀기(기록['filename'], 자료, asa, 기록['version'])
+        return 전송묶음(asa, 기록['version'], 파일들, 기록['url'])
 
 
 class 꾸러미요청(socketserver.BaseRequestHandler):

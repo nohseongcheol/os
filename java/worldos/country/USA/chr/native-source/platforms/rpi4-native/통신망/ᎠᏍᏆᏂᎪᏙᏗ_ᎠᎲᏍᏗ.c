@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == 응답크기) { 응답크기 = 응답전송량 = 0; if (끝내기) ᎱᏓᎳᎩ(); }
 }
+
+extern __typeof__(ᎠᏍᏆᏂᎪᏙᏗ_ᎠᎲᏍᏗ_ᎠᎯᎸᏍᏗ) ftp_control __attribute__((alias("ᎠᏍᏆᏂᎪᏙᏗ_ᎠᎲᏍᏗ_ᎠᎯᎸᏍᏗ")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

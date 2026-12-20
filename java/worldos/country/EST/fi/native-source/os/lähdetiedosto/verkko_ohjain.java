@@ -31,9 +31,9 @@ public final class verkko_ohjain {
 
     static boolean nollata_ARVO() {
         laite_ARVO.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int Suorita_2 = laite_ARVO.밀리초();
+        int Suorita_2 = laite_ARVO.millisekunti();
         while ((laite_ARVO.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (laite_ARVO.밀리초() - Suorita_2 > 100) return false;
+            if (laite_ARVO.millisekunti() - Suorita_2 > 100) return false;
         saada_toimi_0ac41e06 = 0; lähettää_paikka = 0;
         laite_ARVO.입출력정수쓰기(입출력기준주소 + 0x30, laite_ARVO.verkko_Muisti());
         for (int INDEKSI = 0; INDEKSI < 4; INDEKSI++) laite_ARVO.입출력정수쓰기(입출력기준주소 + 0x20 + INDEKSI * 4, laite_ARVO.verkko_Muisti() + 12288);
@@ -49,16 +49,16 @@ public final class verkko_ohjain {
         if (입출력기준주소 == 0) return -19;
         if (kesto_ARVO < 14 || kesto_ARVO > 1514) return -90;
         int tila_portti = 입출력기준주소 + 0x10 + lähettää_paikka * 4;
-        int Suorita_2 = laite_ARVO.밀리초();
+        int Suorita_2 = laite_ARVO.millisekunti();
         while ((laite_ARVO.입출력정수읽기(tila_portti) & 0x2000) == 0)
-            if (laite_ARVO.밀리초() - Suorita_2 > 100) return -110;
+            if (laite_ARVO.millisekunti() - Suorita_2 > 100) return -110;
         int Koko = kesto_ARVO < 60 ? 60 : kesto_ARVO;
         for (int INDEKSI = 0; INDEKSI < Koko; INDEKSI++)
             laite_ARVO.kirjoitus_Muisti(laite_ARVO.verkko_Muisti() + 12288 + INDEKSI, INDEKSI < kesto_ARVO ? data[INDEKSI] : 0);
         laite_ARVO.입출력정수쓰기(tila_portti, Koko | 0x00080000);
-        Suorita_2 = laite_ARVO.밀리초();
+        Suorita_2 = laite_ARVO.millisekunti();
         while ((laite_ARVO.입출력정수읽기(tila_portti) & 0xe0008000) == 0)
-            if (laite_ARVO.밀리초() - Suorita_2 > 100) return -110;
+            if (laite_ARVO.millisekunti() - Suorita_2 > 100) return -110;
         if ((laite_ARVO.입출력정수읽기(tila_portti) & 0x8000) == 0) { virhe_LASKE++; return -5; }
         lähettää_paikka = (lähettää_paikka + 1) & 3;
         lähettää_LASKE++;

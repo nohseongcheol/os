@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""בפועל_נתונים RFB 클라이언트로 QEMU 창의 한글/מקש_ערך/클립보드/마우스와 화면 전송을 검사한다."""
+"""בפועל_נתונים RFB 클라이언트로 QEMU 창의 한글/מקש_ערך/클립보드/마우스와 מָסָךְ 전송을 검사한다."""
 import hashlib
 import json
 import re

@@ -38,5 +38,393 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Dookhyada",
+      "오류": "Qalad",
+      "파일": "Fayl",
+      "도구": "Qalabka",
+      "취소": "Kansal",
+      "파일명": "Magaca_faylka",
+      "경계": "xad",
+      "글쇠판": "kiiboodh",
+      "길이": "dherer",
+      "높이": "kor",
+      "둘": "laba",
+      "밀리초": "miliseken",
+      "사각형": "laydi",
+      "색": "midab",
+      "암호": "Erey_sir",
+      "언어": "af",
+      "오른쪽": "midig",
+      "왼쪽": "bidix",
+      "이름": "magac",
+      "정수": "abyoone",
+      "초": "ilbiriqsi",
+      "하나": "kow",
+      "계산": "xisaab",
+      "까닭": "sabab",
+      "나누기": "calaamadda_isu_qaybinta",
+      "넷째": "afaraad",
+      "다섯째": "shanaad",
+      "단어": "eray",
+      "더하기": "calaamadda_isugeynta",
+      "둘째": "labaad",
+      "방향": "dhinac",
+      "빼기": "calaamadda_ka_jar",
+      "셋째": "saddexaad",
+      "수": "tiro",
+      "시간": "wakhti",
+      "종류": "nooc",
+      "첫째": "kowaad",
+      "폴더": "fooldarka_faylasha",
+      "나눗셈": "u_qeybin",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_eray",
+      "test_언어": "test_af",
+      "계속": "Sii_wad",
+      "성공": "Guul"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "경계": [
+      "xad",
+      "wikt/boundary"
+    ],
+    "계산": [
+      "xisaab",
+      "wikt-native/Somali"
+    ],
+    "계속": [
+      "Sii wad",
+      "commonvoice/so/pages/contribute/common.ftl#continue"
+    ],
+    "글쇠판": [
+      "kiiboodh",
+      "cldr/keyboard"
+    ],
+    "길이": [
+      "dherer",
+      "wikt/length"
+    ],
+    "까닭": [
+      "sabab",
+      "wikt-native/Somali",
+      {
+        "entry_language": "Somali",
+        "form": "سَبَب",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "나누기": [
+      "calaamadda isu qaybinta",
+      "cldr/annotation-➗"
+    ],
+    "나눗셈": [
+      "u qeybin",
+      "wikt-fr/40102092/2"
+    ],
+    "넷째": [
+      "afaraad",
+      "number-tables/somali.htm"
+    ],
+    "높이": [
+      "kor",
+      "wikt/height"
+    ],
+    "다섯째": [
+      "shanaad",
+      "number-tables/somali.htm"
+    ],
+    "단어": [
+      "eray",
+      "plm/27961480/som-000"
+    ],
+    "더하기": [
+      "calaamadda isugeynta",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "Qalabka",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "laba",
+      "wikt/two",
+      {
+        "entry_language": "Somali",
+        "form": "*lámma",
+        "language": "cus-som-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "labaad",
+      "number-tables/somali.htm"
+    ],
+    "밀리초": [
+      "miliseken",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "dhinac",
+      "wikt-native/Somali"
+    ],
+    "빼기": [
+      "calaamadda ka jar",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "laydi",
+      "wikt/rectangle"
+    ],
+    "색": [
+      "midab",
+      "wd/Q1075"
+    ],
+    "성공": [
+      "Guul",
+      "commonvoice/so/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "saddexaad",
+      "number-tables/somali.htm"
+    ],
+    "수": [
+      "tiro",
+      "plm/37301377/som-000"
+    ],
+    "시간": [
+      "wakhti",
+      "plm/28502418/som-000"
+    ],
+    "암호": [
+      "Erey sir",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "af",
+      "wikt/language",
+      {
+        "entry_language": "Somali",
+        "form": "*ʔaf-",
+        "language": "cus-pro",
+        "relation": "derived"
+      }
+    ],
+    "오른쪽": [
+      "midig",
+      "wikt/right"
+    ],
+    "왼쪽": [
+      "bidix",
+      "wikt/left"
+    ],
+    "이름": [
+      "magac",
+      "wikt/name"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정수": [
+      "abyoone",
+      "wd/Q12503"
+    ],
+    "종류": [
+      "nooc",
+      "wikt-native/Somali"
+    ],
+    "첫째": [
+      "kowaad",
+      "number-tables/somali.htm"
+    ],
+    "초": [
+      "ilbiriqsi",
+      "cldr/duration-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "폴더": [
+      "fooldarka faylasha",
+      "cldr/annotation-📁"
+    ],
+    "하나": [
+      "kow",
+      "wikt/one",
+      {
+        "entry_language": "Somali",
+        "form": "*kow",
+        "language": "cus-som-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/boundary": {
+      "url": "https://en.wiktionary.org/wiki/boundary#English"
+    },
+    "wikt-native/Somali/xisaab": {
+      "url": "https://en.wiktionary.org/wiki/xisaab#Somali",
+      "language": "so"
+    },
+    "commonvoice/so/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/so/pages/contribute/common.ftl"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/length": {
+      "url": "https://en.wiktionary.org/wiki/length#English"
+    },
+    "wikt-native/Somali/sabab": {
+      "url": "https://en.wiktionary.org/wiki/sabab#Somali",
+      "language": "so"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-fr/40102092/2": {
+      "entry": "division",
+      "role": "나눗셈",
+      "translation_section": 2,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40102092"
+    },
+    "number-tables/somali.htm": {
+      "language": "Somali",
+      "sha256": "45d049d419a87b87d24614a07f794d92e341a9c9add8af2bbb5abfdedf0e32ff",
+      "url": "https://www.omniglot.com/language/numbers/somali.htm"
+    },
+    "wikt/height": {
+      "url": "https://en.wiktionary.org/wiki/height#English"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Somali/dhinac": {
+      "url": "https://en.wiktionary.org/wiki/dhinac#Somali",
+      "language": "so"
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "commonvoice/so/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/so/pages/contribute/common.ftl"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "wikt-native/Somali/nooc": {
+      "url": "https://en.wiktionary.org/wiki/nooc#Somali",
+      "language": "so"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_eray",
+      "subject_role": "단어",
+      "attestation": [
+        "eray",
+        "plm/27961480/som-000"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_af",
+      "subject_role": "언어",
+      "attestation": [
+        "af",
+        "wikt/language",
+        {
+          "entry_language": "Somali",
+          "form": "*ʔaf-",
+          "language": "cus-pro",
+          "relation": "derived"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

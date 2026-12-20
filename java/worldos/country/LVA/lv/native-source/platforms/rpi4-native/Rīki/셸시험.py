@@ -72,11 +72,11 @@ def Palaist():
             čaula('echo recovered | wc -c','10\n')
             čaula("python -c 'import jkoros; print(jkoros.read("+'"/작업/programma_f5044b9b.txt"'+"))'",'456','exit 0')
             čaula('cd /; javac Hello.java','Compiled:','exit 0')
-            čaula('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Fails('/작업/자바.txt')
+            čaula('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Fails('/작업/Java.txt')
             čaula('cd 작업; echo "echo script > 실행결과" > Komanda.sh; echo "false || echo recovered >> 실행결과" >> Komanda.sh; sh Komanda.sh')
             assert Fails('실행결과')==b'script\nrecovered\n'
             čaula('rm 실행결과; echo "exit 7" > Iziet_programma.sh; sh Iziet_programma.sh; echo $?','7\n')
-            čaula('rm Iziet_programma.sh Komanda.sh programma_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            čaula('rm Iziet_programma.sh Komanda.sh programma_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             validācija_ziņot['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             čaula('echo history-proof','history-proof')
             mērs=sūtīt(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert mērs.count('history-proof')>=2, mērs

@@ -100,14 +100,14 @@ public final class Paměť_systém_souborů {
         }
     }
 
-    static void 예제(String název_souboru, String Obsah_HODNOTA) {
+    static void příklad(String název_souboru, String Obsah_HODNOTA) {
         for (int číslo = 0; číslo < 64; číslo++) Název[číslo] = číslo < název_souboru.length() ? název_souboru.charAt(číslo) : 0;
         for (int číslo = 0; číslo < Obsah_HODNOTA.length(); číslo++) úprava_HODNOTA[číslo] = Obsah_HODNOTA.charAt(číslo);
         Store_HODNOTA(Název, název_souboru.length(), úprava_HODNOTA, Obsah_HODNOTA.length());
     }
 
     static void Připravit() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        příklad("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int Skupina_HODNOTA = mobilní_HODNOTA.자바파일묶음(), Velikost = mobilní_HODNOTA.자바파일묶음크기();
         if (Velikost < 8 || spuštění_Správce.číslo(Skupina_HODNOTA) != 0x464a4b4a) { SMS_Terminál.Zápis("올바르지 않은 Java název_souboru Skupina_HODNOTA\n"); return; }
         int zboží_POČET = spuštění_Správce.číslo(Skupina_HODNOTA + 4);

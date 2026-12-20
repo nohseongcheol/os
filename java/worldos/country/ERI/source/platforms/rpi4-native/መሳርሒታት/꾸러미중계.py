@@ -63,7 +63,7 @@ def 압축풀기(ፋይል_ምእታው_ሽም, ሓበሬታ, ሽም, ሕታም_
                 መገዲ = ምእታው_ዋጋ.filename.rstrip('/')
                 አረጋግፅ_መገዲ(መገዲ, False)
                 if (ምእታው_ዋጋ.external_attr >> 16) & 0o170000 == 0o120000:
-                    raise ValueError('심볼릭 링크는 설치할 수 없습니다.')
+                    raise ValueError('심볼릭 링크는 설치할 ቁጽሪ 없습니다.')
                 if ምእታው_ዋጋ.filename.endswith('/'):
                     continue
                 if '.dist-info/' in መገዲ:

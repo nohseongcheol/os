@@ -11,7 +11,7 @@ public final class 연결통로 {
         } catch (java.io.IOException Meattáhus) { throw 예외변환.입출력(Meattáhus); }
         catch (RuntimeException Meattáhus) { throw 예외변환.실행(Meattáhus); }
     }
-    public 입력흐름 입력() throws 입출력예외 {
+    public 입력흐름 biebman() throws 입출력예외 {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException Meattáhus) { throw 예외변환.입출력(Meattáhus); }
         catch (RuntimeException Meattáhus) { throw 예외변환.실행(Meattáhus); }
@@ -21,8 +21,8 @@ public final class 연결통로 {
         } catch (java.io.IOException Meattáhus) { throw 예외변환.입출력(Meattáhus); }
         catch (RuntimeException Meattáhus) { throw 예외변환.실행(Meattáhus); }
     }
-    public void 대기시간(int 밀리초) throws 입출력예외 {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void 대기시간(int millisekunda) throws 입출력예외 {
+        try { 표준연결.setSoTimeout(millisekunda);
         } catch (java.io.IOException Meattáhus) { throw 예외변환.입출력(Meattáhus); }
         catch (RuntimeException Meattáhus) { throw 예외변환.실행(Meattáhus); }
     }

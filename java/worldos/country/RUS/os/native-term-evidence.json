@@ -38,5 +38,327 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Æрмадз",
+      "오류": "Рæдыд",
+      "크기": "Ас",
+      "파일": "Файл",
+      "도구": "Фæрæзтæ",
+      "취소": "Нæ_хъæуы",
+      "파일명": "Файлы_ном",
+      "둘": "дыууӕ",
+      "비트": "бит",
+      "색": "хуыз",
+      "설명": "Амынд",
+      "암호": "Пароль",
+      "언어": "ӕвзаг",
+      "오른쪽": "рахиз",
+      "왼쪽": "галиу",
+      "이름": "ном",
+      "첫째": "фыццаг",
+      "초": "секунд",
+      "판번호": "Верси",
+      "하나": "иу",
+      "까닭": "аххос",
+      "너비": "фӕтӕн",
+      "단어": "дзырд",
+      "도움": "ӕххуыс",
+      "소유자": "хицау",
+      "속도": "тагъд",
+      "수": "номер",
+      "시간": "рӕстӕг",
+      "위치": "бууат",
+      "test_낱말": "test_дзырд",
+      "test_언어": "test_ӕвзаг",
+      "다음": "Дарддӕр",
+      "뒤로": "Фӕстӕмӕ",
+      "자바": "Java",
+      "저장": "Бафснай",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "까닭": [
+      "аххос",
+      "plm/28592122/oss-000"
+    ],
+    "너비": [
+      "фӕтӕн",
+      "wikt-native/Ossetian"
+    ],
+    "다음": [
+      "Дарддӕр",
+      "commonvoice/os/pages/demo.ftl#card-button-next"
+    ],
+    "단어": [
+      "дзырд",
+      "wikt-native/Ossetian"
+    ],
+    "도움": [
+      "ӕххуыс",
+      "wikt-native/Ossetian"
+    ],
+    "둘": [
+      "дыууӕ",
+      "wikt/two",
+      {
+        "entry_language": "Ossetian",
+        "form": "*dwáH",
+        "language": "ira-pro",
+        "relation": "inherited"
+      }
+    ],
+    "뒤로": [
+      "Фӕстӕмӕ",
+      "commonvoice/os/pages/demo.ftl#card-button-back"
+    ],
+    "비트": [
+      "бит",
+      "wd/Q8805"
+    ],
+    "색": [
+      "хуыз",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Амынд",
+      "mw/listfiles_description"
+    ],
+    "소유자": [
+      "хицау",
+      "plm/28532598/oss-000"
+    ],
+    "속도": [
+      "тагъд",
+      "plm/28602793/oss-000"
+    ],
+    "수": [
+      "номер",
+      "plm/37301377/oss-000"
+    ],
+    "시간": [
+      "рӕстӕг",
+      "plm/28534963/oss-000"
+    ],
+    "암호": [
+      "Пароль",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "ӕвзаг",
+      "wd/Q34770",
+      {
+        "entry_language": "Ossetian",
+        "form": "*hijwáHkaH",
+        "language": "ira-pro",
+        "relation": "inherited"
+      }
+    ],
+    "오른쪽": [
+      "рахиз",
+      "wikt/right"
+    ],
+    "왼쪽": [
+      "галиу",
+      "panlex/207/oss-000/200"
+    ],
+    "위치": [
+      "бууат",
+      "plm/28568461/oss-000"
+    ],
+    "이름": [
+      "ном",
+      "wd/Q82799",
+      {
+        "entry_language": "Ossetian",
+        "form": "*Hnā́ma",
+        "language": "ira-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Бафснай",
+      "commonvoice/os/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "첫째": [
+      "фыццаг",
+      "wikt/first"
+    ],
+    "초": [
+      "секунд",
+      "cldr/duration-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Верси",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "иу",
+      "wikt/one",
+      {
+        "entry_language": "Ossetian",
+        "form": "*Háywah",
+        "language": "ira-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt-native/Ossetian/фӕтӕн": {
+      "url": "https://en.wiktionary.org/wiki/%D1%84%D3%95%D1%82%D3%95%D0%BD#Ossetian",
+      "language": "os"
+    },
+    "commonvoice/os/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/os/pages/demo.ftl"
+    },
+    "wikt-native/Ossetian/дзырд": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B4%D0%B7%D1%8B%D1%80%D0%B4#Ossetian",
+      "language": "os"
+    },
+    "wikt-native/Ossetian/ӕххуыс": {
+      "url": "https://en.wiktionary.org/wiki/%D3%95%D1%85%D1%85%D1%83%D1%8B%D1%81#Ossetian",
+      "language": "os"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "commonvoice/os/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/os/pages/demo.ftl"
+    },
+    "wd/Q8805": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q8805.json",
+      "revision": 2576960840
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/os/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/os/pages/profile/info.ftl"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_дзырд",
+      "subject_role": "단어",
+      "attestation": [
+        "дзырд",
+        "wikt-native/Ossetian"
+      ],
+      "sources": {
+        "wikt-native/Ossetian/дзырд": {
+          "url": "https://en.wiktionary.org/wiki/%D0%B4%D0%B7%D1%8B%D1%80%D0%B4#Ossetian",
+          "language": "os"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_ӕвзаг",
+      "subject_role": "언어",
+      "attestation": [
+        "ӕвзаг",
+        "wd/Q34770",
+        {
+          "entry_language": "Ossetian",
+          "form": "*hijwáHkaH",
+          "language": "ira-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

@@ -2,26 +2,26 @@
 #include <errno.h>
 #include "호출경계.h"
 
-int socket(int 주소체계, int 통신종류, int 규약번호) {
+int സൃഷ്_ടിക്കുക_അവസാനബിന്ദു(int 주소체계, int 통신종류, int 규약번호) {
     return 호출결과(jkoros_syscall(41, 주소체계, 통신종류, 규약번호, 0, 0));
 }
-int bind(int 파일서술자, const struct sockaddr *ഇമെയിൽ, socklen_t ഇമെയിൽ_ദൈര്_ഘ്യം) {
+int బైండ్_చేయి_ഇമെയിൽ(int 파일서술자, const struct sockaddr *ഇമെയിൽ, socklen_t ഇമെയിൽ_ദൈര്_ഘ്യം) {
     return 호출결과(jkoros_syscall(42, 파일서술자, (int)ഇമെയിൽ, ഇമെയിൽ_ദൈര്_ഘ്യം, 0, 0));
 }
-ssize_t sendto(int 파일서술자, const void *ഡാറ്റാ, size_t 바이트수, int സജ്ജീകരണം,
+ssize_t 자료전문보내기(int 파일서술자, const void *ഡാറ്റാ, size_t 바이트수, int സജ്ജീകരണം,
                const struct sockaddr *ഇമെയിൽ, socklen_t ഇമെയിൽ_ദൈര്_ഘ്യം) {
     int HTTP_അപേക്ഷ[2] = {(int)ഇമെയിൽ, ഇമെയിൽ_ദൈര്_ഘ്യം};
     return 호출결과(jkoros_syscall(43, 파일서술자, (int)ഡാറ്റാ, 바이트수, സജ്ജീകരണം, (int)HTTP_അപേക്ഷ));
 }
-ssize_t recvfrom(int 파일서술자, void *ഡാറ്റാ, size_t 바이트수, int സജ്ജീകരണം,
+ssize_t 자료전문받기(int 파일서술자, void *ഡാറ്റാ, size_t 바이트수, int സജ്ജീകരണം,
                  struct sockaddr *ഇമെയിൽ, socklen_t *ഇമെയിൽ_ദൈര്_ഘ്യം) {
     int HTTP_അപേക്ഷ[2] = {(int)ഇമെയിൽ, (int)ഇമെയിൽ_ദൈര്_ഘ്യം};
     return 호출결과(jkoros_syscall(44, 파일서술자, (int)ഡാറ്റാ, 바이트수, സജ്ജീകരണം, (int)HTTP_അപേക്ഷ));
 }
-int getsockname(int 파일서술자, struct sockaddr *ഇമെയിൽ, socklen_t *ഇമെയിൽ_ദൈര്_ഘ്യം) {
+int 통신주소읽기(int 파일서술자, struct sockaddr *ഇമെയിൽ, socklen_t *ഇമെയിൽ_ദൈര്_ഘ്യം) {
     return 호출결과(jkoros_syscall(45, 파일서술자, (int)ഇമെയിൽ, (int)ഇമെയിൽ_ദൈര്_ഘ്യം, 0, 0));
 }
-int setsockopt(int 파일서술자, int ലെയര്_മൂല്യം, int ക്രമീകരണം_നാ_മം, const void *മൂല്യം, socklen_t മൂല്യം_ദൈര്_ഘ്യം) {
+int മാറ്റികൊടുക്കുക_നെറ്റ്_വർക്ക്_ക്രമീകരണം(int 파일서술자, int ലെയര്_മൂല്യം, int ക്രമീകരണം_നാ_മം, const void *മൂല്യം, socklen_t മൂല്യം_ദൈര്_ഘ്യം) {
     if (ലെയര്_മൂല്യം != SOL_SOCKET || ക്രമീകരണം_നാ_മം != SO_RCVTIMEO) { errno = ENOPROTOOPT; return -1; }
     if (!മൂല്യം) { errno = EFAULT; return -1; }
     if (മൂല്യം_ദൈര്_ഘ്യം != sizeof(struct timeval)) { errno = EINVAL; return -1; }
@@ -29,16 +29,16 @@ int setsockopt(int 파일서술자, int ലെയര്_മൂല്യം, int 
     if (സമയ_മൂല്യം->tv_sec < 0 || സമയ_മൂല്യം->tv_sec > 2 || സമയ_മൂല്യം->tv_usec < 0 || സമയ_മൂല്യം->tv_usec >= 1000000) {
         errno = EINVAL; return -1;
     }
-    int 밀리초 = സമയ_മൂല്യം->tv_sec * 1000 + (സമയ_മൂല്യം->tv_usec + 999) / 1000;
-    return 호출결과(jkoros_syscall(46, 파일서술자, 밀리초, 0, 0, 0));
+    int മില്ലിസെക്കൻഡ് = സമയ_മൂല്യം->tv_sec * 1000 + (സമയ_മൂല്യം->tv_usec + 999) / 1000;
+    return 호출결과(jkoros_syscall(46, 파일서술자, മില്ലിസെക്കൻഡ്, 0, 0, 0));
 }
-uint16_t htons(uint16_t മൂല്യം) { return (മൂല്യം << 8) | (മൂല്യം >> 8); }
-uint16_t ntohs(uint16_t മൂല്യം) { return htons(മൂല്യം); }
-uint32_t htonl(uint32_t മൂല്യം) {
+uint16_t 망차례짧은수(uint16_t മൂല്യം) { return (മൂല്യം << 8) | (മൂല്യം >> 8); }
+uint16_t 장치차례짧은수(uint16_t മൂല്യം) { return 망차례짧은수(മൂല്യം); }
+uint32_t നെറ്റ്_വർക്ക്_പൂര്_ണ്ണസംഖ്യ(uint32_t മൂല്യം) {
     return (മൂല്യം << 24) | ((മൂല്യം << 8) & 0xff0000U) | ((മൂല്യം >> 8) & 0xff00U) | (മൂല്യം >> 24);
 }
-uint32_t ntohl(uint32_t മൂല്യം) { return htonl(മൂല്യം); }
-int inet_pton(int 주소체계, const char *സ്ട്രിംഗ്_മൂല്യം, void *ഇമെയിൽ) {
+uint32_t മൊബൈൽ_ക്രമം_പൂര്_ണ്ണസംഖ്യ(uint32_t മൂല്യം) { return നെറ്റ്_വർക്ക്_പൂര്_ണ്ണസംഖ്യ(മൂല്യം); }
+int പാര്_സ്_ചെയ്യുക_നെറ്റ്_വർക്ക്_ഇമെയിൽ(int 주소체계, const char *സ്ട്രിംഗ്_മൂല്യം, void *ഇമെയിൽ) {
     if (주소체계 != AF_INET) { errno = EAFNOSUPPORT; return -1; }
     if (!സ്ട്രിംഗ്_മൂല്യം || !ഇമെയിൽ) { errno = EFAULT; return -1; }
     unsigned char 임시[4];
@@ -57,7 +57,7 @@ int inet_pton(int 주소체계, const char *സ്ട്രിംഗ്_മൂ�
     for (int സ്ലോട്ട്_എന്_ട്രി = 0; സ്ലോട്ട്_എന്_ട്രി < 4; സ്ലോട്ട്_എന്_ട്രി++) ((unsigned char *)ഇമെയിൽ)[സ്ലോട്ട്_എന്_ട്രി] = 임시[സ്ലോട്ട്_എന്_ട്രി];
     return 1;
 }
-const char *inet_ntop(int 주소체계, const void *ഇമെയിൽ, char *സ്ട്രിംഗ്_മൂല്യം, socklen_t 용량) {
+const char *ఫార్మాట్_നെറ്റ്_വർക്ക്_ഇമെയിൽ(int 주소체계, const void *ഇമെയിൽ, char *സ്ട്രിംഗ്_മൂല്യം, socklen_t 용량) {
     if (주소체계 != AF_INET) { errno = EAFNOSUPPORT; return 0; }
     if (!ഇമെയിൽ || !സ്ട്രിംഗ്_മൂല്യം) { errno = EFAULT; return 0; }
     const unsigned char *수 = ഇമെയിൽ;
@@ -73,4 +73,43 @@ const char *inet_ntop(int 주소체계, const void *ഇമെയിൽ, char *�
     if (용량 < ദൈര്_ഘ്യം_മൂല്യം) { errno = ENOSPC; return 0; }
     for (unsigned int സ്ലോട്ട്_എന്_ട്രി = 0; സ്ലോട്ട്_എന്_ട്രി < ദൈര്_ഘ്യം_മൂല്യം; സ്ലോട്ട്_എന്_ട്രി++) സ്ട്രിംഗ്_മൂല്യം[സ്ലോട്ട്_എന്_ട്രി] = 임시[സ്ലോട്ട്_എന്_ട്രി];
     return സ്ട്രിംഗ്_മൂല്യം;
+}
+
+int socket(int 주소체계, int 통신종류, int 규약번호) {
+    return സൃഷ്_ടിക്കുക_അവസാനബിന്ദു(주소체계, 통신종류, 규약번호);
+}
+int bind(int 파일서술자, const struct sockaddr *ഇമെയിൽ, socklen_t ഇമെയിൽ_ദൈര്_ഘ്യം) {
+    return బైండ్_చేయి_ഇമെയിൽ(파일서술자, ഇമെയിൽ, ഇമെയിൽ_ദൈര്_ഘ്യം);
+}
+ssize_t sendto(int 파일서술자, const void *ഡാറ്റാ, size_t 바이트수, int സജ്ജീകരണം,
+               const struct sockaddr *ഇമെയിൽ, socklen_t ഇമെയിൽ_ദൈര്_ഘ്യം) {
+    return 자료전문보내기(파일서술자, ഡാറ്റാ, 바이트수, സജ്ജീകരണം, ഇമെയിൽ, ഇമെയിൽ_ദൈര്_ഘ്യം);
+}
+ssize_t recvfrom(int 파일서술자, void *ഡാറ്റാ, size_t 바이트수, int സജ്ജീകരണം,
+                 struct sockaddr *ഇമെയിൽ, socklen_t *ഇമെയിൽ_ദൈര്_ഘ്യം) {
+    return 자료전문받기(파일서술자, ഡാറ്റാ, 바이트수, സജ്ജീകരണം, ഇമെയിൽ, ഇമെയിൽ_ദൈര്_ഘ്യം);
+}
+int getsockname(int 파일서술자, struct sockaddr *ഇമെയിൽ, socklen_t *ഇമെയിൽ_ദൈര്_ഘ്യം) {
+    return 통신주소읽기(파일서술자, ഇമെയിൽ, ഇമെയിൽ_ദൈര്_ഘ്യം);
+}
+int setsockopt(int 파일서술자, int ലെയര്_മൂല്യം, int ക്രമീകരണം_നാ_മം, const void *മൂല്യം, socklen_t മൂല്യം_ദൈര്_ഘ്യം) {
+    return മാറ്റികൊടുക്കുക_നെറ്റ്_വർക്ക്_ക്രമീകരണം(파일서술자, ലെയര്_മൂല്യം, ക്രമീകരണം_നാ_മം, മൂല്യം, മൂല്യം_ദൈര്_ഘ്യം);
+}
+int inet_pton(int 주소체계, const char *സ്ട്രിംഗ്_മൂല്യം, void *ഇമെയിൽ) {
+    return പാര്_സ്_ചെയ്യുക_നെറ്റ്_വർക്ക്_ഇമെയിൽ(주소체계, സ്ട്രിംഗ്_മൂല്യം, ഇമെയിൽ);
+}
+const char *inet_ntop(int 주소체계, const void *ഇമെയിൽ, char *സ്ട്രിംഗ്_മൂല്യം, socklen_t 용량) {
+    return ఫార్మాట్_നെറ്റ്_വർക്ക്_ഇമെയിൽ(주소체계, ഇമെയിൽ, സ്ട്രിംഗ്_മൂല്യം, 용량);
+}
+uint16_t htons(uint16_t മൂല്യം) {
+    return 망차례짧은수(മൂല്യം);
+}
+uint32_t htonl(uint32_t മൂല്യം) {
+    return നെറ്റ്_വർക്ക്_പൂര്_ണ്ണസംഖ്യ(മൂല്യം);
+}
+uint16_t ntohs(uint16_t മൂല്യം) {
+    return 장치차례짧은수(മൂല്യം);
+}
+uint32_t ntohl(uint32_t മൂല്യം) {
+    return മൊബൈൽ_ക്രമം_പൂര്_ണ്ണസംഖ്യ(മൂല്യം);
 }

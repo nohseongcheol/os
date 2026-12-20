@@ -76,7 +76,7 @@ public final class 국가실행기 {
     static void чыгарту(Path Архив_VALUE, Path күчерү_урыны_VALUE) throws Exception {
         for (String исем : 명령출력(Arrays.asList("tar","-tzf",Архив_VALUE.toString())).split("\n")) 내부경로(күчерү_урыны_VALUE, исем);
         for (String юл : 명령출력(Arrays.asList("tar","-tvzf",Архив_VALUE.toString())).split("\n"))
-            if (!юл.isEmpty() && юл.charAt(0) != '-' && юл.charAt(0) != 'd') throw new IOException("외부 링크 또는 특수 파일을 포함한 의존성");
+            if (!юл.isEmpty() && юл.charAt(0) != '-' && юл.charAt(0) != 'd') throw new IOException("외부 링크 또는 Махсус 파일을 포함한 의존성");
         Files.createDirectories(күчерү_урыны_VALUE);
         int халәт_VALUE = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",Архив_VALUE.toString(),"-C",күчерү_урыны_VALUE.toString()).inheritIO().start().waitFor();
         if (халәт_VALUE != 0) throw new IOException("의존성 Архив_VALUE Чыгарылыш_Саклагыч эштән_туктау_VALUE");

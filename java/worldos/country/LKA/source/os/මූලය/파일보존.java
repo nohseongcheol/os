@@ -70,9 +70,9 @@ public final class 파일보존 {
             문자단말.ලිවීම("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         ගබඩාව_ජංගම_සබැඳුම.사용가능 = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { 문자단말.ලිවීම("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int පළමු = 보존본검사(0), දෙවැනි = 보존본검사(1);
+        if (පළමු < 0 && දෙවැනි < 0) { 문자단말.ලිවීම("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = පළමු >= දෙවැනි ? 0 : 1; 세대번호 = පළමු >= දෙවැනි ? පළමු : දෙවැනි;
         if (පූරණය(현재보존본) < 0) {
             문자단말.ලිවීම("STORE read failed; halted to preserve files\n"); ජංගම_අගය.정지();
         }

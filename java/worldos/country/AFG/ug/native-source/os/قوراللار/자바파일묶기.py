@@ -26,8 +26,8 @@ def 묶기(항목들):
         raise ValueError('RAM file limit: 8 files including the default Hello.java')
     ئۆلچەم = bytearray(struct.pack('<4sI', b'JKJF', len(파일들)))
     ئۆلچەم.extend(bytes(72 * len(파일들)))
-    for 수, (ئاتى, مەلۇمات) in enumerate(파일들):
-        struct.pack_into('<64sII', ئۆلچەم, 8 + 수 * 72, ئاتى, len(ئۆلچەم), len(مەلۇمات))
+    for سان, (ئاتى, مەلۇمات) in enumerate(파일들):
+        struct.pack_into('<64sII', ئۆلچەم, 8 + سان * 72, ئاتى, len(ئۆلچەم), len(مەلۇمات))
         ئۆلچەم.extend(مەلۇمات)
     return bytes(ئۆلچەم)
 

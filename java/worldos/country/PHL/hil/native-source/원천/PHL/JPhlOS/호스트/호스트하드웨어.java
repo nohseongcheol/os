@@ -11,20 +11,20 @@ public final class 호스트하드웨어 implements 하드웨어 {
     private final StringBuilder 직렬기록 = new StringBuilder();
 
     @Override
-    public void 직렬출력(String 내용) {
-        직렬기록.append(내용);
-        System.out.print(내용);
+    public void 직렬출력(String sulud) {
+        직렬기록.append(sulud);
+        System.out.print(sulud);
     }
 
     @Override
     public int 포트바이트읽기(int 포트번호) {
-        Integer 값 = 포트값.get(Integer.valueOf(포트번호));
-        return 값 == null ? 0 : 값.intValue();
+        Integer Balor = 포트값.get(Integer.valueOf(포트번호));
+        return Balor == null ? 0 : Balor.intValue();
     }
 
     @Override
-    public void 포트바이트쓰기(int 포트번호, int 값) {
-        포트값.put(Integer.valueOf(포트번호), Integer.valueOf(값 & 0xff));
+    public void 포트바이트쓰기(int 포트번호, int Balor) {
+        포트값.put(Integer.valueOf(포트번호), Integer.valueOf(Balor & 0xff));
     }
 
     @Override

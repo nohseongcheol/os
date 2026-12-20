@@ -26,7 +26,7 @@ build/Anza_mtumiaji_programu.o: mashine/Anza_mtumiaji_programu.s
 build/libposix-kor.a: $(kipengee_faili_Orodha)
 	$(AR) rcs $@ $^
 build/%.elf: build/변환완료 build/Anza_mtumiaji_programu.o build/libposix-kor.a ../compiler/mtumiaji_Kiungo_Muundo.ld
-	$(CC) $(CFLAGS) -c build/chanzo/시험/$*.c -o build/$*.o
+	$(CC) $(CFLAGS) -c build/chanzo/Majaribio/$*.c -o build/$*.o
 	$(LD) -m elf_i386 -T ../compiler/mtumiaji_Kiungo_Muundo.ld -o $@ build/Anza_mtumiaji_programu.o build/$*.o build/libposix-kor.a
 test:
 	$(MAKE) -C ../os test-posix

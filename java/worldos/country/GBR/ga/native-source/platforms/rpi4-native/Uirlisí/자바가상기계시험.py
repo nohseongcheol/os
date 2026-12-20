@@ -13,7 +13,7 @@ def Rith_2():
     출력결과 = teilgean_fréamh / 'build/verification/jvm'
     aicme_cosán = 출력결과 / 'classes'; aicme_cosán.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = teilgean_fréamh / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((teilgean_fréamh / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((teilgean_fréamh / 'Tástálacha/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(aicme_cosán)] + [str(teaghrán_sonraí) for teaghrán_sonraí in 원문목록])
     시험목록 = [('객체시험', ['Cúlra_VALUE', 'craobh_VALUE', '계산가능']), ('예외시험', []), ('모음시험', []),
              ('가닥시험', ['áiritheoir_VALUE', 'tasc_gníomh', 'snáithe_VALUE']), ('한글시험', []), ('통신시험', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('bailíochtaigh.꾸러미시험', []), ('진입호환시험', [])]
@@ -27,7 +27,7 @@ def Rith_2():
             명령인수 = ['python3', str(teilgean_fréamh / 'Uirlisí/Rith_comhad.py'), str(aicme_cosán / (Ainm.replace('.', '/') + '.class'))]
             if '.' in Ainm: 명령인수 += ['--class-name', Ainm]
             for 포함항목 in 포함인수: 명령인수 += ['--include', str(aicme_cosán / (포함항목 + '.class'))]
-            if Ainm == '한글소스': 명령인수[2] = str(teilgean_fréamh / '시험/자바/한글소스.java')
+            if Ainm == '한글소스': 명령인수[2] = str(teilgean_fréamh / 'Tástálacha/Java/한글소스.java')
             완료량 = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             iarbhír_tomhas = 완료량.stdout.decode('utf-8').replace('\r\n', '\n')
             (출력결과 / (Ainm + '.log')).write_text(iarbhír_tomhas, encoding='utf-8')

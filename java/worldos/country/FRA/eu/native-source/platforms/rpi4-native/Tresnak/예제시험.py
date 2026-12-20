@@ -16,7 +16,7 @@ from 예제되돌림서버 import atzeko_planoko_eguneratze_Zerbitzariak
 from exekutatu_komando import Project_erro
 
 
-def test_언어(Hizkuntza,atzeko_planoko_eguneratze_zerbitzari_sarrera,neurria_datuak):
+def test_Hizkuntza(Hizkuntza,atzeko_planoko_eguneratze_zerbitzari_sarrera,neurria_datuak):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));fitxategi_transferitu_ataka_zenbaki=임시자원.getsockname()[1]
     Prozesua=subprocess.Popen(['python3',str(Project_erro/'Tresnak/exekutatu_komando.py'),'--desktop','--network','--port','0','--ftp-port',str(fitxategi_transferitu_ataka_zenbaki)],
@@ -107,13 +107,13 @@ def test_언어(Hizkuntza,atzeko_planoko_eguneratze_zerbitzari_sarrera,neurria_d
         elif Hizkuntza=='c':
             for Izena,전달값,예상결과 in [('Irteera','', 'C Irteera: 안녕하세요 😀'),('Fitxategia','',예상파일),
                     ('네트워크',' '+str(atzeko_planoko_eguneratze_zerbitzari_sarrera.UDP_ataka),'C 네트워크 egiaztatu: UDP 한글')]:
-                exekutatu_komando('cc '+Izena+'예제.c -o exekutatu_komando','Compiled native ARM64 ELF:')
+                exekutatu_komando('cc '+Izena+'adibide.c -o exekutatu_komando','Compiled native ARM64 ELF:')
                 exekutatu_komando('./exekutatu_komando'+전달값,예상결과)
             exekutatu_komando('cc 그래픽예제.c -o exekutatu_komando','Compiled native ARM64 ELF:');grafikoak_komando='./exekutatu_komando'
         else:
             for Izena,전달값,예상결과 in [('Irteera','','PYTHON Irteera: 안녕하세요 😀'),('Fitxategia','',예상파일),
                     ('네트워크',' '+str(atzeko_planoko_eguneratze_zerbitzari_sarrera.UDP_ataka),'PYTHON 네트워크 egiaztatu: UDP 한글')]:
-                exekutatu_komando('python '+Izena+'예제.py'+전달값,예상결과)
+                exekutatu_komando('python '+Izena+'adibide.py'+전달값,예상결과)
             grafikoak_komando='python 그래픽예제.py'
         그림시작=HASI_Geruzak(grafikoak_komando)
         Testua=수신하기('그림을 확인한 ATZERA_balio Enter를 누르세요.\r\n'.encode(),그림시작)
@@ -130,7 +130,7 @@ def test_언어(Hizkuntza,atzeko_planoko_eguneratze_zerbitzari_sarrera,neurria_d
         assert 'exit 0' in 수신하기(b'jkoros-native> ',그림시작)
         if Hizkuntza=='java':
             HASI_leiho=HASI_Geruzak('java 창예제')
-            수신하기('GUI 예제 준비: 창예제'.encode(),HASI_leiho)
+            수신하기('GUI adibide 준비: 창예제'.encode(),HASI_leiho)
             def klik_balio(가로,Bertikala_kargu):
                 for botoia in (1,0):bezero.sendall(struct.pack('>BBHH',5,botoia,가로,Bertikala_kargu))
             time.sleep(.3)
@@ -176,7 +176,7 @@ def Exekutatu_2():
     try:
         with atzeko_planoko_eguneratze_Zerbitzariak() as atzeko_planoko_eguneratze_zerbitzari_sarrera:
             for Hizkuntza in ('java','c','python'):
-                test_언어(Hizkuntza,atzeko_planoko_eguneratze_zerbitzari_sarrera,neurria_datuak);balidazio_txosten['languages'].append(Hizkuntza)
+                test_Hizkuntza(Hizkuntza,atzeko_planoko_eguneratze_zerbitzari_sarrera,neurria_datuak);balidazio_txosten['languages'].append(Hizkuntza)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert atzeko_planoko_eguneratze_zerbitzari_sarrera.수신됨==[(Kategoria_balio,datuak.encode()) for Kategoria_balio,datuak in 예상결과],atzeko_planoko_eguneratze_zerbitzari_sarrera.수신됨
             balidazio_txosten['host_network_payloads']=[{'protocol':Kategoria_balio,'text':datuak.decode()} for Kategoria_balio,datuak in atzeko_planoko_eguneratze_zerbitzari_sarrera.수신됨]

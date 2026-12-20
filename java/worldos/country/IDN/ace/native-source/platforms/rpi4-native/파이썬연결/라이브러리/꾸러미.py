@@ -9,7 +9,7 @@ import jkoros as 운영체제
 
 
 def 지문(자료):
-    return "".join("%02x" % 값 for 값 in hashlib.sha256(자료).digest())
+    return "".join("%02x" % Nilai for Nilai in hashlib.sha256(자료).digest())
 
 
 def 목록읽기():
@@ -50,8 +50,8 @@ class 수신흐름:
             if not 자신.남은자료:
                 try:
                     자신.남은자료 = 운영체제.tcp_read(자신.종단, 512)
-                except OSError as 오류:
-                    if 오류.args[0] != 11:
+                except OSError as Seunalah:
+                    if Seunalah.args[0] != 11:
                         raise
                     운영체제.sleep_ms(10)
                     continue
@@ -74,8 +74,8 @@ def 내려받기(요청, 접속번호):
             try:
                 운영체제.tcp_connect(종단, "10.0.2.2", 접속번호)
                 break
-            except OSError as 오류:
-                if 오류.args[0] not in (11, 115) or 운영체제.ticks_ms() - 시작 > 5000:
+            except OSError as Seunalah:
+                if Seunalah.args[0] not in (11, 115) or 운영체제.ticks_ms() - 시작 > 5000:
                     raise ValueError("꾸러미 중계 연결 실패: 호스트에서 --network --pip로 실행하십시오.")
                 운영체제.sleep_ms(10)
         자료 = (요청 + "\n").encode()
@@ -85,8 +85,8 @@ def 내려받기(요청, 접속번호):
                 if not 개수:
                     raise ValueError("꾸러미 요청 전송 실패")
                 자료 = 자료[개수:]
-            except OSError as 오류:
-                if 오류.args[0] != 11:
+            except OSError as Seunalah:
+                if Seunalah.args[0] != 11:
                     raise
                 운영체제.sleep_ms(10)
                 if 운영체제.ticks_ms() - 시작 > 10000:
@@ -109,10 +109,10 @@ def 내려받기(요청, 접속번호):
         for 항목 in 명세["files"]:
             경로 = 경로검사(항목["path"])
             if 경로 in 파일들 or not 0 <= 항목["size"] <= 16384:
-                raise ValueError("중복 경로 또는 파일 크기 초과")
+                raise ValueError("중복 경로 또는 Beureukah Rayek 초과")
             자료 = 흐름.정확히읽기(항목["size"])
             if 지문(자료) != 항목["sha256"]:
-                raise ValueError("꾸러미 파일 SHA-256 불일치")
+                raise ValueError("꾸러미 Beureukah SHA-256 불일치")
             # 실행하지 않고 현재 MicroPython의 문법으로 먼저 검사한다.
             compile(자료.decode("utf-8"), 경로, "exec")
             파일들[경로] = 자료
@@ -141,7 +141,7 @@ def 설치(요청, 접속번호):
     목록[이름] = {"version": 명세["version"], "files": {경로: 지문(자료) for 경로, 자료 in 파일들.items()}}
     새목록 = json.dumps(목록).encode()
     if len(새목록) > 16384:
-        raise ValueError("꾸러미 목록 크기 초과")
+        raise ValueError("꾸러미 목록 Rayek 초과")
     이전목록 = 운영체제.read(목록경로) if 운영체제.path_kind(목록경로) else None
     만든파일 = []
     만든폴더 = []
@@ -202,7 +202,7 @@ def 시작(인수):
     elif not 인수 or 인수 in (["--help"], ["--version"]):
         print("jkoros pip 1 / MicroPython 소스 설치기 (PyPA pip 전체가 아님)")
         print("pip install 이름[==버전] [--port 8027] | pip list | pip uninstall 이름")
-        print("호스트: 도구/실행.py --network --pip; /lib는 재부팅 때 사라지는 RAM입니다.")
+        print("호스트: Alat/실행.py --network --pip; /lib는 재부팅 때 사라지는 RAM입니다.")
     else:
         raise ValueError("pip --help로 사용법을 확인하십시오.")
 
@@ -210,6 +210,6 @@ def 시작(인수):
 if __name__ == "__main__":
     try:
         시작(sys.argv[1:])
-    except Exception as 오류:
-        print("꾸러미 오류:", 오류)
+    except Exception as Seunalah:
+        print("꾸러미 Seunalah:", Seunalah)
         sys.exit(1)

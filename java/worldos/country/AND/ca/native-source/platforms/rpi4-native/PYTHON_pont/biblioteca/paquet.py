@@ -187,19 +187,19 @@ def suprimir_introducció(Nom):
     print("suprimir_introducció 완료:", Nom)
 
 
-def Executa_2(인수):
+def Executa_2(argument):
     número_de_port = 8027
-    if len(인수) >= 2 and 인수[-2] == "--port":
-        número_de_port = int(인수[-1])
-        인수 = 인수[:-2]
-    if 인수 == ["list"]:
+    if len(argument) >= 2 and argument[-2] == "--port":
+        número_de_port = int(argument[-1])
+        argument = argument[:-2]
+    if argument == ["list"]:
         for Nom, msinfo32_exe in tancar_Llista().items():
             print(Nom, msinfo32_exe["version"])
-    elif len(인수) == 2 and 인수[0] == "install":
-        instal_lar_VALOR(인수[1], número_de_port)
-    elif len(인수) == 2 and 인수[0] == "uninstall":
-        suprimir_introducció(인수[1])
-    elif not 인수 or 인수 in (["--help"], ["--version"]):
+    elif len(argument) == 2 and argument[0] == "install":
+        instal_lar_VALOR(argument[1], número_de_port)
+    elif len(argument) == 2 and argument[0] == "uninstall":
+        suprimir_introducció(argument[1])
+    elif not argument or argument in (["--help"], ["--version"]):
         print("jkoros pip 1 / MicroPython font_arbre 설치기 (PyPA pip 전체가 아님)")
         print("pip install Nom[==버전] [--port 8027] | pip list | pip uninstall Nom")
         print("allotjar: Eines/Executa_ordre.py --network --pip; /lib는 재부팅 때 사라지는 RAM입니다.")

@@ -16,7 +16,7 @@ int 화면보임(int Besëtzer_Objet){if(Besëtzer_Objet<0||Besëtzer_Objet>=4)r
 void 화면초기화(int Besëtzer_Objet){memset(요소들[Besëtzer_Objet],0,sizeof(요소들[Besëtzer_Objet]));Agab_COUNT[Besëtzer_Objet]=첫항목[Besëtzer_Objet]=Wichteg[Besëtzer_Objet]=긴부호없는값[Besëtzer_Objet]=0;}
 static void positionéieren(int Besëtzer_Objet,Widget_Status *너비값,int *X_Koordinat,int *세로좌표){*X_Koordinat=너비값->X_Koordinat;*세로좌표=너비값->세로좌표;int Daten_positionéieren=너비값->부모항목;for(int Element_COUNT=0;Daten_positionéieren&&Element_COUNT<32;Element_COUNT++){Widget_Status *위쪽=Element_VALUE(Besëtzer_Objet,Daten_positionéieren);if(!위쪽)break;*X_Koordinat+=위쪽->X_Koordinat;*세로좌표+=위쪽->세로좌표+(위쪽->Kategorie_VALUE==1?30:0);Daten_positionéieren=위쪽->부모항목;}}
 static int 표시됨(int Besëtzer_Objet,Widget_Status *너비값){for(int Element_COUNT=0;Element_COUNT<32;Element_COUNT++){if(!너비값->보이는지)return 0;if(너비값->Kategorie_VALUE==1)return 1;너비값=Element_VALUE(Besëtzer_Objet,너비값->부모항목);if(!너비값)return 0;}return 0;}
-static void SMS(int X_Koordinat,int 세로좌표,Widget_Status *너비값,int 최대값,unsigned 색상,unsigned 배경색){int 현재위치=0;for(unsigned 순번=0;순번<너비값->Längt_VALUE;순번++){unsigned Zeechen_Codéierung=너비값->SMS[순번],너비=Zeechen_Codéierung>=256?16:8;if(현재위치+(int)너비>최대값)break;Terminal_Symbol(X_Koordinat+현재위치,세로좌표,Zeechen_Codéierung,색상,배경색);현재위치+=너비;}}
+static void SMS(int X_Koordinat,int 세로좌표,Widget_Status *너비값,int 최대값,unsigned 색상,unsigned 배경색){int 현재위치=0;for(unsigned 순번=0;순번<너비값->Längt_VALUE;순번++){unsigned Zeechen_Codéierung=너비값->SMS[순번],Breet=Zeechen_Codéierung>=256?16:8;if(현재위치+(int)Breet>최대값)break;Terminal_Symbol(X_Koordinat+현재위치,세로좌표,Zeechen_Codéierung,색상,배경색);현재위치+=Breet;}}
 void 화면다시그림(int Besëtzer_Objet){
     if(!화면보임(Besëtzer_Objet))return;
     for(int 처리차례=1;처리차례<=5;처리차례++)for(int 순번=0;순번<32;순번++){
@@ -74,3 +74,11 @@ int 화면호출(int Besëtzer_Objet,unsigned Aktioun,int Identifikateur_VALUE,i
     if(이전표시||표시됨(Besëtzer_Objet,너비값))Board_Terminal(3);return 0;
 }
 int 화면글(int Besëtzer_Objet,int Identifikateur_VALUE,const uint32_t *Daten,unsigned Element_COUNT){Widget_Status *너비값=Element_VALUE(Besëtzer_Objet,Identifikateur_VALUE);if(!너비값)return -9;if(Element_COUNT>127)return -22;for(unsigned 순번=0;순번<Element_COUNT;순번++){unsigned Zeechen_Codéierung=Daten[순번];if(Zeechen_Codéierung>0x10ffff||(Zeechen_Codéierung>=0xd800&&Zeechen_Codéierung<=0xdfff))return -22;}for(unsigned 순번=0;순번<Element_COUNT;순번++)너비값->SMS[순번]=Daten[순번];너비값->Längt_VALUE=Element_COUNT;if(표시됨(Besëtzer_Objet,너비값))Board_Terminal(3);return 0;}
+
+extern __typeof__(화면가리킴) gui_pointer __attribute__((alias("화면가리킴")));
+extern __typeof__(화면글) gui_text __attribute__((alias("화면글")));
+extern __typeof__(화면누름) gui_key __attribute__((alias("화면누름")));
+extern __typeof__(화면다시그림) gui_redraw __attribute__((alias("화면다시그림")));
+extern __typeof__(화면보임) gui_visible __attribute__((alias("화면보임")));
+extern __typeof__(화면초기화) gui_reset __attribute__((alias("화면초기화")));
+extern __typeof__(화면호출) gui_call __attribute__((alias("화면호출")));

@@ -22,10 +22,10 @@ def Create_udaljeno(projicirati_koijen, 번역기, Arhiva_alatka, Postavke, Izvr
     Argumenti = Postavke + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', projicirati_koijen / 'udaljeno_VALUE', '-I', Ispis, '-I', sigurno_ljuska,
                     '-I', lozinka_VALUE / 'inc', '-I', lozinka_VALUE / 'src', '-isystem', '/usr/include/newlib']
-    def BIND_završna_tačka(Naziv, put_spisak, 접두):
+    def BIND_završna_tačka(Naziv, put_spisak, Prefiks):
         목적들 = []
         for Putanja in put_spisak:
-            odredište_VALUE = Ispis / (접두 + Putanja.stem + '.o')
+            odredište_VALUE = Ispis / (Prefiks + Putanja.stem + '.o')
             Izvrši_komanda([번역기] + Argumenti + ['-c', Putanja, '-o', odredište_VALUE])
             목적들.append(odredište_VALUE)
         with tempfile.TemporaryDirectory(dir=str(Ispis)) as 임시:

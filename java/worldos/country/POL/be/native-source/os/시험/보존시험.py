@@ -19,7 +19,7 @@ def рэдагаваць_значэнне(камп_ютар, кантэнт_зн
     return камп_ютар.чакае_стан('jkoros> ', Выканаць)
 
 def выканаць_каманда():
-    결과 = {}
+    рэзультат = {}
     with tempfile.TemporaryDirectory(prefix='jkoros-store-') as 임시:
         носьбіт_значэнне = Path(임시) / 'files.img'
         носьбіт_інструмент.стварыць_увядзенне(носьбіт_значэнне)
@@ -31,7 +31,7 @@ def выканаць_каманда():
             рэдагаваць_значэнне(камп_ютар, 'generation-two')
             камп_ютар.Загад('sync', ['Sync: 0'])
             рэдагаваць_значэнне(камп_ютар, 'unsynced-three')
-            결과['save'] = камп_ютар.журнал_запіс.decode('utf-8', 'replace')
+            рэзультат['save'] = камп_ютар.журнал_запіс.decode('utf-8', 'replace')
         finally:
             камп_ютар.Закрыць()
         камп_ютар = віртуальны_камп_ютар(Пазіцыя / 'build/kernel.iso', 'iso', 저장매체=носьбіт_значэнне)
@@ -39,7 +39,7 @@ def выканаць_каманда():
             Выхад = камп_ютар.Загад('cat note.txt', ['generation-two'])
             assert 'unsynced-three' not in Выхад
             камп_ютар.Загад('cat stored.txt', ['saved-from-C'])
-            결과['restore'] = камп_ютар.журнал_запіс.decode('utf-8', 'replace')
+            рэзультат['restore'] = камп_ютар.журнал_запіс.decode('utf-8', 'replace')
         finally:
             камп_ютар.Закрыць()
         дадзеныя = bytearray(носьбіт_значэнне.read_bytes())
@@ -51,7 +51,7 @@ def выканаць_каманда():
         try:
             камп_ютар.Загад('cat note.txt', ['generation-one'])
             камп_ютар.Загад('cat stored.txt', ['saved-from-C'])
-            결과['checksum_fallback'] = камп_ютар.журнал_запіс.decode('utf-8', 'replace')
+            рэзультат['checksum_fallback'] = камп_ютар.журнал_запіс.decode('utf-8', 'replace')
         finally:
             камп_ютар.Закрыць()
         다른매체 = Path(임시) / 'foreign.img'
@@ -63,8 +63,8 @@ def выканаць_каманда():
         finally:
             камп_ютар.Закрыць()
         assert hashlib.sha256(다른매체.read_bytes()).hexdigest() == 이전
-        결과['foreign_disk_unchanged'] = True
-    (Пазіцыя / 'build/보존시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+        рэзультат['foreign_disk_unchanged'] = True
+    (Пазіцыя / 'build/보존시험.json').write_text(json.dumps(рэзультат, ensure_ascii=False, indent=2))
     print('PASS: POSIX fsync/IDE сховішча_значэнне/ISO 재부팅/кантрольная_сума аднавіць_стан/다른 носьбіт_значэнне 비변경', flush=True)
 
 if __name__ == '__main__':

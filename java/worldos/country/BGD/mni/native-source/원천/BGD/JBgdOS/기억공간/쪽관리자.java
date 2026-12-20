@@ -46,34 +46,34 @@ public final class 쪽관리자 {
     }
 
     public byte 바이트읽기(주소공간 공간, int 가상주소) {
-        쪽 대상 = 쪽찾기(공간, 가상주소);
-        return 대상.자료[Math.floorMod(가상주소, 쪽크기)];
+        쪽 পান্দম = 쪽찾기(공간, 가상주소);
+        return পান্দম.자료[Math.floorMod(가상주소, 쪽크기)];
     }
 
-    public void 바이트쓰기(주소공간 공간, int 가상주소, byte 값) {
+    public void 바이트쓰기(주소공간 공간, int 가상주소, byte ভেল্যু) {
         int 번호 = 쪽번호(가상주소);
-        쪽 대상 = 쪽찾기(공간, 가상주소);
-        if (!대상.쓰기가능) {
-            if (!대상.쓰기시복사) {
+        쪽 পান্দম = 쪽찾기(공간, 가상주소);
+        if (!পান্দম.쓰기가능) {
+            if (!পান্দম.쓰기시복사) {
                 throw new IllegalStateException("읽기 전용 쪽입니다.");
             }
-            대상 = 개인쪽만들기(공간, 번호, 대상);
+            পান্দম = 개인쪽만들기(공간, 번호, পান্দম);
         }
-        대상.자료[Math.floorMod(가상주소, 쪽크기)] = 값;
+        পান্দম.자료[Math.floorMod(가상주소, 쪽크기)] = ভেল্যু;
     }
 
-    public void 범위개인쓰기(주소공간 공간, int 시작주소, int 크기) {
-        if (크기 < 0) {
+    public void 범위개인쓰기(주소공간 공간, int 시작주소, int ꯆꯥꯎꯕꯒꯤ_ꯆꯥꯡ) {
+        if (ꯆꯥꯎꯕꯒꯤ_ꯆꯥꯡ < 0) {
             throw new IllegalArgumentException("크기가 음수입니다.");
         }
-        int 끝주소 = Math.addExact(시작주소, 크기);
-        for (int 주소 = 시작주소; 주소 < 끝주소; 주소 = (쪽번호(주소) + 1) * 쪽크기) {
-            int 번호 = 쪽번호(주소);
-            쪽 대상 = 쪽찾기(공간, 주소);
-            if (대상.쓰기시복사) {
-                개인쪽만들기(공간, 번호, 대상);
+        int 끝주소 = Math.addExact(시작주소, ꯆꯥꯎꯕꯒꯤ_ꯆꯥꯡ);
+        for (int এদ্রেস = 시작주소; এদ্রেস < 끝주소; এদ্রেস = (쪽번호(এদ্রেস) + 1) * 쪽크기) {
+            int 번호 = 쪽번호(এদ্রেস);
+            쪽 পান্দম = 쪽찾기(공간, এদ্রেস);
+            if (পান্দম.쓰기시복사) {
+                개인쪽만들기(공간, 번호, পান্দম);
             } else {
-                대상.쓰기가능 = true;
+                পান্দম.쓰기가능 = true;
             }
         }
     }
@@ -94,19 +94,19 @@ public final class 쪽관리자 {
         return 개인쪽;
     }
 
-    private 쪽 쪽찾기(주소공간 공간, int 주소) {
-        쪽 대상 = 공간.쪽표.get(Integer.valueOf(쪽번호(주소)));
-        if (대상 == null) {
+    private 쪽 쪽찾기(주소공간 공간, int এদ্রেস) {
+        쪽 পান্দম = 공간.쪽표.get(Integer.valueOf(쪽번호(এদ্রেস)));
+        if (পান্দম == null) {
             throw new IllegalStateException("연결되지 않은 가상 주소입니다.");
         }
-        return 대상;
+        return পান্দম;
     }
 
-    private int 쪽번호(int 주소) {
-        if (주소 < 0) {
+    private int 쪽번호(int এদ্রেস) {
+        if (এদ্রেস < 0) {
             throw new IllegalArgumentException("주소가 음수입니다.");
         }
-        return 주소 / 쪽크기;
+        return এদ্রেস / 쪽크기;
     }
 }
 

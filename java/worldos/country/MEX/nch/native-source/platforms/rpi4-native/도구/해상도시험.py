@@ -69,12 +69,12 @@ def 해상도시험(너비, 높이, 결과경로):
                 assert 면적 == 너비*높이, 면적
                 return 그림
 
-    def 화소확인(좌표, 색):
+    def 화소확인(좌표, tlapali):
         마감 = time.monotonic()+10
         while True:
             그림 = 화상()
-            if 그림.getpixel(좌표) == 색: return 그림
-            if time.monotonic() > 마감: raise AssertionError((좌표, 그림.getpixel(좌표), 색))
+            if 그림.getpixel(좌표) == tlapali: return 그림
+            if time.monotonic() > 마감: raise AssertionError((좌표, 그림.getpixel(좌표), tlapali))
 
     def 올리기(이름, 자료): 전송.storbinary('STOR '+이름, io.BytesIO(자료))
 
@@ -205,7 +205,7 @@ def 시작():
         for 잘못된값 in ('0x0', '639x480', '1920x1081', '1921x1080', '1920*1080'):
             결과 = subprocess.run(['python3', str(기준/'도구/실행.py'), '--resolution', 잘못된값], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             assert 결과.returncode == 2 and b'--resolution' in 결과.stderr
-        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(결과경로), str(기준/'시험/자바/스윙시험.java')])
+        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(결과경로), str(기준/'시험/Java/스윙시험.java')])
         for 너비, 높이 in ((1920,1080), (1280,720), (640,480)):
             해상도시험(너비, 높이, 결과경로); 기록['resolutions'].append([너비, 높이])
         기록.update(passed=True, linux_loaded=False, physical_board_tested=False,

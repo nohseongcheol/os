@@ -30,7 +30,7 @@ def Kör():
     if område_värde not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         parser.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(argument_MATRIS.arguments) > 7 or any(len(sträng_data.encode('utf-8')) > 255 or '\n' in sträng_data or '\r' in sträng_data for sträng_data in argument_MATRIS.arguments):
-        parser.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        parser.error('인수는 maximum 7개, 각각 UTF-8 255바이트 이하입니다.')
     Alternativ = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if argument_MATRIS.vnc: Alternativ += ['-vnc', argument_MATRIS.vnc]
     Process = subprocess.Popen(kommando() + Alternativ, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -64,7 +64,7 @@ def Kör():
         fillista = [(objekt_ANTAL, mål_data) for objekt_ANTAL, mål_data in fillista if objekt_ANTAL != Namn] + [(Namn, data)]
         for Upload_namn, Upload_data in fillista:
             if len(Upload_data) > 16384 or len(Upload_namn.encode('utf-8')) > 63 or '\n' in Upload_namn or '\r' in Upload_namn:
-                raise ValueError('Lägga_till_post 파일의 Namn/Storlek 제한 초과: ' + Upload_namn)
+                raise ValueError('Lägga_till_post 파일의 Namn/Storlek Gräns 초과: ' + Upload_namn)
             skicka('load ' + shlex.quote(Upload_namn), b'hex> ')
             for 순번 in range(0, len(Upload_data), 64): skicka(Upload_data[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in skicka('.'): raise RuntimeError('upload failed: ' + Upload_namn)

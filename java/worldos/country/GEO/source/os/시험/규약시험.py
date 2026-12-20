@@ -13,7 +13,7 @@ def შესრულება_ბრძანება():
     სერვერი_მნიშვნელობა = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     სერვერი_მნიშვნელობა.bind(('127.0.0.1', 0))
     სერვერი_მნიშვნელობა.settimeout(0.1)
-    접속번호 = სერვერი_მნიშვნელობა.getsockname()[1]
+    პორტის_ნომერი = სერვერი_მნიშვნელობა.getsockname()[1]
     받은자료 = []
     끝냄 = threading.Event()
     def 되보내기():
@@ -27,23 +27,23 @@ def შესრულება_ბრძანება():
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            კომპიუტერი = ვირტუალური_კომპიუტერი(პოზიცია / ('build/kernel.' + 종류), 종류)
+        for ტიპი in ('elf', 'iso'):
+            კომპიუტერი = ვირტუალური_კომპიუტერი(პოზიცია / ('build/kernel.' + ტიპი), ტიპი)
             try:
                 for იტერაცია_მნიშვნელობა in range(2):
                     კომპიუტერი.ბრძანება('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
-                    კომპიუტერი.ბრძანება('run posixudp ' + str(접속번호), ['POSIX UDP CHECK PASS', 'Exit: 0'])
+                    კომპიუტერი.ბრძანება('run posixudp ' + str(პორტის_ნომერი), ['POSIX UDP CHECK PASS', 'Exit: 0'])
                 გაშვება = len(კომპიუტერი.ჟურნალი_ჩაწერა)
                 კომპიუტერი.직렬.sendall(b'run posixinput\n')
                 კომპიუტერი.მოლოდინი_სტატუსი('POSIX INPUT READY', გაშვება)
                 კომპიუტერი.직렬.sendall(b'abcdef')
-                출력 = კომპიუტერი.მოლოდინი_სტატუსი('jkoros> ', გაშვება)
-                assert 'POSIX INPUT PASS' in 출력 and 'Exit: 0' in 출력, 출력
+                გამოტანა = კომპიუტერი.მოლოდინი_სტატუსი('jkoros> ', გაშვება)
+                assert 'POSIX INPUT PASS' in გამოტანა and 'Exit: 0' in გამოტანა, გამოტანა
                 კომპიუტერი.ბრძანება('javac Hello.java', ['Exit: 0'])
                 კომპიუტერი.ბრძანება('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 კომპიუტერი.ბრძანება('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                გაზომვა[종류] = კომპიუტერი.ჟურნალი_ჩაწერა.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX ფაილი/공유 პოზიცია/삭제 수명/მისამართი დაცვა_მნიშვნელობა/UDP/표준 입력/기존 Java', flush=True)
+                გაზომვა[ტიპი] = კომპიუტერი.ჟურნალი_ჩაწერა.decode('utf-8', 'replace')
+                print('PASS:', ტიპი, 'POSIX ფაილი/공유 პოზიცია/삭제 수명/მისამართი დაცვა_მნიშვნელობა/UDP/표준 입력/기존 Java', flush=True)
             finally:
                 კომპიუტერი.დახურვა()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료

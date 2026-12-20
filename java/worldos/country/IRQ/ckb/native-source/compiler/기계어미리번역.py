@@ -22,8 +22,8 @@ class 기계어번역기:
             if 범용문자표기: فەرمان.append('--ucn')
             for 지정 in 내보내기목록: فەرمان.extend(['--export', 지정])
             فەرمان.extend(str(گوزەر) for گوزەر in 자신.گوزەر_لیست)
-            결과 = subprocess.run(فەرمان, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-            if 결과.returncode: raise 컴파일오류(결과.stderr.decode('utf-8', 'replace'))
+            ئەنجام = subprocess.run(فەرمان, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            if ئەنجام.returncode: raise 컴파일오류(ئەنجام.stderr.decode('utf-8', 'replace'))
             return 결과경로.read_text()
 
 def ڕادان():

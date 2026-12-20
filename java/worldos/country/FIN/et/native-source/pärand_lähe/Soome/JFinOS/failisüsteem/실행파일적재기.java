@@ -8,22 +8,22 @@ import java.util.List;
 /** ELF32 little-endian Täida_käsk 파일의 머리부와 적재 구역을 검증한다. */
 public final class 실행파일적재기 {
     public static final class jaotis_VALUE {
-        private final int 종류;
+        private final int tüüp;
         private final int lipp_VALUE;
         private final int ADDRESS;
         private final int Fail_ametikoht;
         private final int Suurus;
 
-        jaotis_VALUE(int 종류, int lipp_VALUE, int ADDRESS, int Fail_ametikoht, int Suurus) {
-            this.종류 = 종류;
+        jaotis_VALUE(int tüüp, int lipp_VALUE, int ADDRESS, int Fail_ametikoht, int Suurus) {
+            this.tüüp = tüüp;
             this.lipp_VALUE = lipp_VALUE;
             this.ADDRESS = ADDRESS;
             this.Fail_ametikoht = Fail_ametikoht;
             this.Suurus = Suurus;
         }
 
-        public int 종류() {
-            return 종류;
+        public int tüüp() {
+            return tüüp;
         }
 
         public int lipp_VALUE() {
@@ -80,15 +80,15 @@ public final class 실행파일적재기 {
         List<jaotis_VALUE> 구역들 = new ArrayList<jaotis_VALUE>();
         for (int INDEX = 0; INDEX < jaotis_COUNT; INDEX++) {
             int Asukoht = jaotis_tabel_ametikoht + INDEX * jaotis_kirje_suurust_muutma;
-            int 종류 = sõeluma_täisarv(andmed, Asukoht + 4);
+            int tüüp = sõeluma_täisarv(andmed, Asukoht + 4);
             int lipp_VALUE = sõeluma_täisarv(andmed, Asukoht + 8);
             int ADDRESS = sõeluma_täisarv(andmed, Asukoht + 12);
             int Fail_ametikoht = sõeluma_täisarv(andmed, Asukoht + 16);
             int Suurus = sõeluma_täisarv(andmed, Asukoht + 20);
-            if (Suurus < 0 || (종류 != 8 && ((long) Fail_ametikoht + Suurus > andmed.length || Fail_ametikoht < 0))) {
+            if (Suurus < 0 || (tüüp != 8 && ((long) Fail_ametikoht + Suurus > andmed.length || Fail_ametikoht < 0))) {
                 throw new IllegalArgumentException("ELF jaotis_VALUE andmed 범위가 올바르지 않습니다.");
             }
-            구역들.add(new jaotis_VALUE(종류, lipp_VALUE, ADDRESS, Fail_ametikoht, Suurus));
+            구역들.add(new jaotis_VALUE(tüüp, lipp_VALUE, ADDRESS, Fail_ametikoht, Suurus));
         }
         return new pilt(START_ADDRESS, 구역들);
     }

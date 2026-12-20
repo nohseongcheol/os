@@ -1,7 +1,7 @@
 #include <string.h>
 #include <stdio.h>
 #include <unistd.h>
-size_t strlen(const char *string_VALUE) { size_t 길이 = 0; while (string_VALUE[길이]) 길이++; return 길이; }
+size_t strlen(const char *string_VALUE) { size_t pikkus = 0; while (string_VALUE[pikkus]) pikkus++; return pikkus; }
 int strcmp(const char *esikaamera_VALUE, const char *Tagasi_VALUE) {
     while (*esikaamera_VALUE && *esikaamera_VALUE == *Tagasi_VALUE) { esikaamera_VALUE++; Tagasi_VALUE++; }
     return (unsigned char)*esikaamera_VALUE - (unsigned char)*Tagasi_VALUE;
@@ -23,7 +23,7 @@ void *memset(void *sihtkoht_VALUE, int VALUE, size_t bait_COUNT) {
 }
 int putchar(int 문자) { unsigned char VALUE = 문자; return write(1, &VALUE, 1) == 1 ? VALUE : EOF; }
 int puts(const char *string_VALUE) {
-    size_t 길이 = strlen(string_VALUE), Asukoht = 0;
-    while (Asukoht < 길이) { ssize_t TULEMUS = write(1, string_VALUE + Asukoht, 길이 - Asukoht); if (TULEMUS <= 0) return EOF; Asukoht += TULEMUS; }
+    size_t pikkus = strlen(string_VALUE), Asukoht = 0;
+    while (Asukoht < pikkus) { ssize_t TULEMUS = write(1, string_VALUE + Asukoht, pikkus - Asukoht); if (TULEMUS <= 0) return EOF; Asukoht += TULEMUS; }
     return putchar('\n') == EOF ? EOF : 0;
 }

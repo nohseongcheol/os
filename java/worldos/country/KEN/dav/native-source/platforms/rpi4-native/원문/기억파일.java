@@ -25,11 +25,11 @@ public final class 기억파일 {
         내용[칸] = (내용[칸] & ~(255 << 이동)) | ((값 & 255) << 이동);
     }
 
-    public static int 경로시작(int 크기) {
+    public static int 경로시작(int Mapimo) {
         경로길이 = 0;
-        if (크기 < 1 || 크기 > 63) return -36;
-        경로길이 = 크기;
-        for (int 반복자리 = 0; 반복자리 < 크기; 반복자리++) 경로[반복자리] = 0;
+        if (Mapimo < 1 || Mapimo > 63) return -36;
+        경로길이 = Mapimo;
+        for (int 반복자리 = 0; 반복자리 < Mapimo; 반복자리++) 경로[반복자리] = 0;
         return 0;
     }
     public static int 경로바이트(int 번호, int 값) {
@@ -94,21 +94,21 @@ public final class 기억파일 {
         if (새위치 < 0 || 새위치 > 16384) return -22;
         위치[칸] = 새위치; return 새위치;
     }
-    public static int 닫기(int 서술자) {
+    public static int Funga(int 서술자) {
         int 칸 = 확인(서술자);
         if (칸 < 0) return -9;
         참조수[대상[칸]]--; 사용[칸] = 0; return 0;
     }
-    public static int 크기(int 서술자) {
+    public static int Mapimo(int 서술자) {
         int 칸 = 확인(서술자); return 칸 < 0 ? -9 : 길이[대상[칸]];
     }
-    public static int 길이정하기(int 서술자, int 크기) {
+    public static int 길이정하기(int 서술자, int Mapimo) {
         int 칸 = 확인(서술자);
         if (칸 < 0 || (방식[칸] & 3) == 0) return -9;
-        if (크기 < 0 || 크기 > 16384) return -22;
+        if (Mapimo < 0 || Mapimo > 16384) return -22;
         int 파일 = 대상[칸];
-        while (길이[파일] < 크기) 자료쓰기(파일, 길이[파일]++, 0);
-        길이[파일] = 크기; return 0;
+        while (길이[파일] < Mapimo) 자료쓰기(파일, 길이[파일]++, 0);
+        길이[파일] = Mapimo; return 0;
     }
     public static int 지우기() {
         if (경로길이 == 0) return -22;

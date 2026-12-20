@@ -35,13 +35,13 @@ public final class 실행관리 {
         }
     }
 
-    static int FIND_daxiletmə(int[] 입력, int İcra_Et, int uzunluq_VALUE) {
+    static int FIND_daxiletmə(int[] giriş, int İcra_Et, int uzunluq_VALUE) {
         if (uzunluq_VALUE <= 0 || uzunluq_VALUE >= 16) return 0;
         for (int INDEX = 0; INDEX < Qrup_COUNT(); INDEX++) {
             int daxiletmə_VALUE = cihaz_VALUE.실행묶음() + 8 + INDEX * 24;
             boolean 같음 = cihaz_VALUE.기억읽기(daxiletmə_VALUE + uzunluq_VALUE) == 0;
             for (int simvol_VALUE_068c2631 = 0; simvol_VALUE_068c2631 < uzunluq_VALUE; simvol_VALUE_068c2631++)
-                if (입력[İcra_Et + simvol_VALUE_068c2631] != cihaz_VALUE.기억읽기(daxiletmə_VALUE + simvol_VALUE_068c2631)) 같음 = false;
+                if (giriş[İcra_Et + simvol_VALUE_068c2631] != cihaz_VALUE.기억읽기(daxiletmə_VALUE + simvol_VALUE_068c2631)) 같음 = false;
             if (같음) return daxiletmə_VALUE;
         }
         return 0;
@@ -59,9 +59,9 @@ public final class 실행관리 {
         boolean 실행가능 = false;
         for (int INDEX = 0; INDEX < element_COUNT; INDEX++) {
             int LOOKUP_cədvəl = FAYL + cədvəl_yerinə_qoymaq + INDEX * 32;
-            int 종류 = 수(LOOKUP_cədvəl);
-            if (종류 == 2 || 종류 == 3) return -8; // 동적 Bağlan/parser_48ee4b1b 미지원
-            if (종류 != 1) continue;
+            int tip = 수(LOOKUP_cədvəl);
+            if (tip == 2 || tip == 3) return -8; // 동적 Bağlan/parser_48ee4b1b 미지원
+            if (tip != 1) continue;
             int yerinə_qoymaq = 수(LOOKUP_cədvəl + 4), ünvan = 수(LOOKUP_cədvəl + 8), fayl_ölçünü_dəyişmək = 수(LOOKUP_cədvəl + 16), Yaddaş_ölçünü_dəyişmək = 수(LOOKUP_cədvəl + 20);
             int düzləndirmək_VALUE = 수(LOOKUP_cədvəl + 28);
             if (ünvan < Başla_istifadəçi_proqram || ünvan >= IMAGE_bitirmək_ünvan || Yaddaş_ölçünü_dəyişmək < 0 || Yaddaş_ölçünü_dəyişmək > IMAGE_bitirmək_ünvan - ünvan
@@ -78,11 +78,11 @@ public final class 실행관리 {
         return 실행가능 ? daxiletmə_p_VALUE : -8;
     }
 
-    static int icra_etmək_əmr(int[] 입력, int İcra_Et, int uzunluq_VALUE) {
-        while (İcra_Et < uzunluq_VALUE && 입력[İcra_Et] == ' ') İcra_Et++;
+    static int icra_etmək_əmr(int[] giriş, int İcra_Et, int uzunluq_VALUE) {
+        while (İcra_Et < uzunluq_VALUE && giriş[İcra_Et] == ' ') İcra_Et++;
         int 끝 = İcra_Et;
-        while (끝 < uzunluq_VALUE && 입력[끝] != ' ') 끝++;
-        int daxiletmə_VALUE = FIND_daxiletmə(입력, İcra_Et, 끝 - İcra_Et);
+        while (끝 < uzunluq_VALUE && giriş[끝] != ' ') 끝++;
+        int daxiletmə_VALUE = FIND_daxiletmə(giriş, İcra_Et, 끝 - İcra_Et);
         if (daxiletmə_VALUE == 0) return -2;
         int yerinə_qoymaq = 수(daxiletmə_VALUE + 16), Böyüklük = 수(daxiletmə_VALUE + 20);
         if (yerinə_qoymaq < 8 + Qrup_COUNT() * 24 || Böyüklük < 52 || yerinə_qoymaq > cihaz_VALUE.실행묶음크기() - Böyüklük) return -8;
@@ -100,14 +100,14 @@ public final class 실행관리 {
         arqument_COUNT = 0;
         int Store_VALUE = arqument_Başla;
         while (끝 < uzunluq_VALUE) {
-            while (끝 < uzunluq_VALUE && 입력[끝] == ' ') 끝++;
+            while (끝 < uzunluq_VALUE && giriş[끝] == ' ') 끝++;
             if (끝 == uzunluq_VALUE) break;
             if (arqument_COUNT == arqument_ünvan.length) return -22;
             İcra_Et = 끝;
-            while (끝 < uzunluq_VALUE && 입력[끝] != ' ') 끝++;
+            while (끝 < uzunluq_VALUE && giriş[끝] != ' ') 끝++;
             arqument_ünvan[arqument_COUNT++] = Store_VALUE;
             수쓰기(Store_VALUE, 끝 - İcra_Et);
-            for (int simvol_VALUE_068c2631 = İcra_Et; simvol_VALUE_068c2631 < 끝; simvol_VALUE_068c2631++) 수쓰기(Store_VALUE + 4 + (simvol_VALUE_068c2631 - İcra_Et) * 4, 입력[simvol_VALUE_068c2631]);
+            for (int simvol_VALUE_068c2631 = İcra_Et; simvol_VALUE_068c2631 < 끝; simvol_VALUE_068c2631++) 수쓰기(Store_VALUE + 4 + (simvol_VALUE_068c2631 - İcra_Et) * 4, giriş[simvol_VALUE_068c2631]);
             Store_VALUE += 4 + (끝 - İcra_Et) * 4;
         }
         Şəbəkə_Yığın.CLEAN_Proses();

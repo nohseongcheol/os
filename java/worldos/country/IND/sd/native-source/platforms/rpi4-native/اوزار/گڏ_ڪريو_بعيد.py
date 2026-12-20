@@ -6,8 +6,8 @@ from بعيد_سيٽنگون import تياري_ڪريو
 
 
 def ٺاھيو_بعيد(기준, 번역기, محفوظ_ٽول, سيٽنگون, تعميل_ڪرڻ_حڪم):
-    출력 = 기준 / 'build/remote'
-    출력.mkdir(exist_ok=True)
+    آئوٽ_پٽ = 기준 / 'build/remote'
+    آئوٽ_پٽ.mkdir(exist_ok=True)
     تياري_ڪريو(기준)
     محفوظ_شيل = 기준 / 'vendor/libassh/src'
     پاس_ورڊ_قدر = 기준 / 'vendor/bearssl'
@@ -20,21 +20,21 @@ def ٺاھيو_بعيد(기준, 번역기, محفوظ_ٽول, سيٽنگون, ت
         'ecc_weierstrass', 'cipher_builtin_aes', 'cipher_builtin_arc4', 'cipher_builtin_chachapoly',
         'mac_builtin', 'compress_none', 'cipher_none', 'mac_none', 'sign_none', 'key_none')]
     인수 = سيٽنگون + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
-                    '-I', 기준 / 'بعيد_قدر', '-I', 출력, '-I', محفوظ_شيل,
+                    '-I', 기준 / 'بعيد_قدر', '-I', آئوٽ_پٽ, '-I', محفوظ_شيل,
                     '-I', پاس_ورڊ_قدر / 'inc', '-I', پاس_ورڊ_قدر / 'src', '-isystem', '/usr/include/newlib']
-    def 묶기(نالو, راههه_فهرست, 접두):
+    def 묶기(نالو, راههه_فهرست, اڳياڙي):
         목적들 = []
         for راههه in راههه_فهرست:
-            منزل_مقصود_قدر = 출력 / (접두 + راههه.stem + '.o')
+            منزل_مقصود_قدر = آئوٽ_پٽ / (اڳياڙي + راههه.stem + '.o')
             تعميل_ڪرڻ_حڪم([번역기] + 인수 + ['-c', راههه, '-o', منزل_مقصود_قدر])
             목적들.append(منزل_مقصود_قدر)
-        with tempfile.TemporaryDirectory(dir=str(출력)) as 임시:
+        with tempfile.TemporaryDirectory(dir=str(آئوٽ_پٽ)) as 임시:
             گروپ_قدر = Path(임시) / نالو
             تعميل_ڪرڻ_حڪم([محفوظ_ٽول, 'rcs', گروپ_قدر] + 목적들)
-            گروپ_قدر.replace(출력 / نالو)
-        return 출력 / نالو
+            گروپ_قدر.replace(آئوٽ_پٽ / نالو)
+        return آئوٽ_پٽ / نالو
     묶기('libassh.a', 원본들, 'assh-')
-    (출력 / 'libassh-build.json').write_text(json.dumps({
+    (آئوٽ_پٽ / 'libassh-build.json').write_text(json.dumps({
         'sources': [str(راههه.relative_to(기준)) for راههه in 원본들],
         'flags': list(map(str, سيٽنگون)), 'license': 'LGPL-2.1-or-later',
     }, ensure_ascii=False, indent=2) + '\n')

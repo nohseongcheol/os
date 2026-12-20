@@ -4,7 +4,7 @@
 #include "py/mperrno.h"
 #include "호출.h"
 #include "통신규약.h"
-static intptr_t 결과검사(intptr_t 결과) { if (결과 < 0) mp_raise_OSError(-결과); return 결과; }
+static intptr_t 결과검사(intptr_t نتيجو) { if (نتيجو < 0) mp_raise_OSError(-نتيجو); return نتيجو; }
 static const char *راههه_دليل(mp_obj_t قدر) {
     size_t 개수; const char *راههه = mp_obj_str_get_data(قدر, &개수);
     if (!개수 || 개수 > 63) mp_raise_OSError(36 /* ENAMETOOLONG */);
@@ -18,8 +18,8 @@ static mp_obj_t 파일읽기(mp_obj_t نالو) {
     if (nlr_push(&비지역복귀) == 0) {
         size_t سائيز = 결과검사(사용자호출(9, فائل_منهن_ڏيڻ, 0, 0, 0, 0, 0));
         vstr_t ڪوائف; vstr_init_len(&ڪوائف, سائيز);
-        intptr_t 결과 = 사용자호출(2, فائل_منهن_ڏيڻ, (uintptr_t)ڪوائف.buf, سائيز, 0, 0, 0);
-        결과검사(결과); ڪوائف.len = 결과;
+        intptr_t نتيجو = 사용자호출(2, فائل_منهن_ڏيڻ, (uintptr_t)ڪوائف.buf, سائيز, 0, 0, 0);
+        결과검사(نتيجو); ڪوائف.len = نتيجو;
         mp_obj_t قدر = mp_obj_new_bytes_from_vstr(&ڪوائف);
         nlr_pop(); 사용자호출(4, فائل_منهن_ڏيڻ, 0, 0, 0, 0, 0); return قدر;
     }
@@ -64,8 +64,8 @@ static mp_obj_t 전문열기(mp_obj_t 접속번호) {
     int 자료위치 = mp_obj_get_int(접속번호); if (자료위치 < 0 || 자료위치 > 65535) mp_raise_OSError(MP_EINVAL);
     intptr_t فائل_منهن_ڏيڻ = 결과검사(사용자호출(32, AF_INET, SOCK_DGRAM, 0, 0, 0, 0));
     struct pk_sockaddr_in 첫째값 = {0}; 첫째값.sin_family = AF_INET; 첫째값.sin_port = pk_htons(자료위치); 첫째값.sin_addr.s_addr = 0;
-    intptr_t 결과 = 사용자호출(33, فائل_منهن_ڏيڻ, (uintptr_t)&첫째값, sizeof(첫째값), 0, 0, 0);
-    if (결과 < 0) { 사용자호출(4, فائل_منهن_ڏيڻ, 0, 0, 0, 0, 0); 결과검사(결과); }
+    intptr_t نتيجو = 사용자호출(33, فائل_منهن_ڏيڻ, (uintptr_t)&첫째값, sizeof(첫째값), 0, 0, 0);
+    if (نتيجو < 0) { 사용자호출(4, فائل_منهن_ڏيڻ, 0, 0, 0, 0, 0); 결과검사(نتيجو); }
     return mp_obj_new_int(فائل_منهن_ڏيڻ);
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(전문열기객체, 전문열기);
@@ -132,8 +132,8 @@ static mp_obj_t لکو_اسٽريم(mp_obj_t 종단,mp_obj_t مواد_قدر) {
     return mp_obj_new_int(결과검사(사용자호출(1,mp_obj_get_int(종단),(uintptr_t)ڪوائف.buf,ڪوائف.len,0,0,0)));
 }
 static MP_DEFINE_CONST_FUN_OBJ_2(اسٽريم_رائيٽر_عنصر,لکو_اسٽريم);
-static mp_obj_t 잠시기다리기(mp_obj_t 시간) {
-    결과검사(사용자호출(17,mp_obj_get_int(시간),0,0,0,0,0)); return mp_const_none;
+static mp_obj_t 잠시기다리기(mp_obj_t وقت) {
+    결과검사(사용자호출(17,mp_obj_get_int(وقت),0,0,0,0,0)); return mp_const_none;
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(기다림객체,잠시기다리기);
 static mp_obj_t 항목종류(mp_obj_t نالو) {

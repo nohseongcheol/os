@@ -38,5 +38,226 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Pangaturan",
+      "오류": "Kasalahan",
+      "이름": "Namo",
+      "크기": "Ukuaran",
+      "파일": "Berkas",
+      "도구": "Pakakeh",
+      "취소": "Batalkan",
+      "파일명": "Namo_berkas",
+      "값": "Nilai",
+      "높이": "tinggi",
+      "둘": "duo",
+      "설명": "Katarangan",
+      "암호": "Kato_sandi",
+      "언어": "baso",
+      "오른쪽": "suoʔ",
+      "왼쪽": "kida",
+      "접두": "Kode",
+      "초": "datiak",
+      "판번호": "Versi",
+      "넷째": "kaampek",
+      "다섯째": "kalimo",
+      "둘째": "kaduo",
+      "셋째": "katigo",
+      "하나": "ciek",
+      "test_언어": "test_baso",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Nilai",
+      "mw/redirect-value"
+    ],
+    "넷째": [
+      "kaampek",
+      "number-tables/minangkabau.htm"
+    ],
+    "높이": [
+      "tinggi",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "kalimo",
+      "number-tables/minangkabau.htm"
+    ],
+    "도구": [
+      "Pakakeh",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "duo",
+      "wikt/two",
+      {
+        "comparative_evidence": {
+          "etymon_id": "30558",
+          "form": "*duSa",
+          "language": "PAN",
+          "reference": "https://github.com/lexibank/acd/blob/16085f25f14b43878d3d84d484ee1092f9e40335/cldf/cognatesets.csv",
+          "relation": "cognate in reconstructed set"
+        },
+        "entry_language": "Minangkabau",
+        "form": "*dua",
+        "language": "poz-mly-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "kaduo",
+      "number-tables/minangkabau.htm"
+    ],
+    "설명": [
+      "Katarangan",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "katigo",
+      "number-tables/minangkabau.htm"
+    ],
+    "암호": [
+      "Kato sandi",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "baso",
+      "wikt/language",
+      {
+        "entry_language": "Minangkabau",
+        "form": "bahasa",
+        "language": "ms",
+        "relation": "borrowed"
+      }
+    ],
+    "오른쪽": [
+      "suoʔ",
+      "panlex/207/min-000/199"
+    ],
+    "왼쪽": [
+      "kida",
+      "wikt/left"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "Kode",
+      "mw/interwiki-prefix-label"
+    ],
+    "초": [
+      "datiak",
+      "wd/Q11574"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Namo berkas",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "Versi",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "ciek",
+      "number-tables/minangkabau.htm"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "number-tables/minangkabau.htm": {
+      "language": "Minangkabau",
+      "sha256": "69e7a2860eec92dd6f4bb74f5d3d7c4444fecfca55388ab4e6da53d62bab57eb",
+      "url": "https://www.omniglot.com/language/numbers/minangkabau.htm"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_baso",
+      "subject_role": "언어",
+      "attestation": [
+        "baso",
+        "wikt/language",
+        {
+          "entry_language": "Minangkabau",
+          "form": "bahasa",
+          "language": "ms",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

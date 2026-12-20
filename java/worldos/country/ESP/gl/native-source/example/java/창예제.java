@@ -9,7 +9,7 @@ import Galego.자체.실행할일;
 import Galego.자체.동작받이;
 import Galego.자체.동작알림;
 
-/** 자체 커널의 Swing Xanela: gl 입력 → botón → Léame_eb81d7d9 Texto actualizar. */
+/** 자체 커널의 Swing Xanela: gl Entrada → botón → Léame_eb81d7d9 Texto actualizar. */
 public class 창예제 implements 실행할일, 동작받이 {
     private Xanela 인사창;
     private SMS_campo nome_campo;
@@ -26,7 +26,7 @@ public class 창예제 implements 실행할일, 동작받이 {
         인사창.engadir_elemento(인사말);
         인사창.engadir_elemento(new Etiqueta("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.mostrar_ventá();
-        Saída.escribir_liña("GUI 예제 준비: 창예제");
+        Saída.escribir_liña("GUI exemplo 준비: 창예제");
     }
 
     public void 인사하기() {

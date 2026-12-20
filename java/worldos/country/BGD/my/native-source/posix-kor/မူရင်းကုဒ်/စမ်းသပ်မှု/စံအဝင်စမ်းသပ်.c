@@ -1,4 +1,4 @@
-#include <파일규약.h>
+#include <ဖိုင်ဒွိစုံကြားခံစံ.h>
 #include <stdio.h>
 #include <string.h>
 int main(int အရေအတွက်, char **အချက်စာရင်း) {

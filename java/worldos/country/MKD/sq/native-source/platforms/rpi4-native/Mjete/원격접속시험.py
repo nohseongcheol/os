@@ -49,8 +49,8 @@ def Ekzekuto():
                     LOG_RECORD.extend(të_dhëna)
             thread_VALUE = threading.Thread(target=수집, daemon=True)
             thread_VALUE.start()
-            def Prit_status(Word_SMS, 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def Prit_status(Word_SMS, 처음=0, Limiti=60):
+                끝 = time.monotonic() + Limiti
                 while Word_SMS not in LOG_RECORD[처음:]:
                     if time.monotonic()>끝 or Proces_VALUE.poll() is not None:
                         raise AssertionError('Missing '+repr(Word_SMS)+'\n'+LOG_RECORD[처음:].decode('utf-8','replace'))
@@ -59,14 +59,14 @@ def Ekzekuto():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            ajër = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def i_sigurt_pasues(fjalëkalim_VALUE, instruksion_VALUE, 추가=()):
-                환경['JKOROS_TEST_PASSWORD']=fjalëkalim_VALUE
+                ajër['JKOROS_TEST_PASSWORD']=fjalëkalim_VALUE
                 Argumente=['ssh','-v']+list(추가)+['-p',str(pasues_portë),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',instruksion_VALUE]
                 llogaritje=subprocess.run(Argumente,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                                    env=ajër,start_new_session=True,timeout=50)
                 return llogaritje
             llogaritje=i_sigurt_pasues('!' + Rregullime['ssh_password'], 'echo SHOULD_NOT_RUN')
             (출력/'ssh-rejected.log').write_bytes(llogaritje.stderr)
@@ -98,15 +98,15 @@ def Ekzekuto():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(pasues_portë),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            ndërvepruese_sesion=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            ndërvepruese_sesion=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=ajër,start_new_session=True,bufsize=0)
             대화기록=bytearray();përzgjedhje_VALUE=selectors.DefaultSelector();përzgjedhje_VALUE.register(ndërvepruese_sesion.stdout,selectors.EVENT_READ)
             def 대화읽기(shfaq_VALUE):
-                마감=time.monotonic()+30
+                afat=time.monotonic()+30
                 while shfaq_VALUE not in 대화기록:
-                    if time.monotonic()>마감 or ndërvepruese_sesion.poll() is not None:raise AssertionError('SSH interactive missing '+repr(shfaq_VALUE)+' '+repr(bytes(대화기록)))
+                    if time.monotonic()>afat or ndërvepruese_sesion.poll() is not None:raise AssertionError('SSH interactive missing '+repr(shfaq_VALUE)+' '+repr(bytes(대화기록)))
                     for futje_VALUE,_ in përzgjedhje_VALUE.select(.1):
-                        조각=futje_VALUE.fileobj.read(4096)
-                        if 조각:대화기록.extend(조각)
+                        thyez=futje_VALUE.fileobj.read(4096)
+                        if thyez:대화기록.extend(thyez)
             try:
                 대화읽기(b'shared native console')
                 ndërvepruese_sesion.stdin.write(b'echo SSH_INTERACTIVE_PASS\r');ndërvepruese_sesion.stdin.flush();대화읽기(b'\r\nSSH_INTERACTIVE_PASS\r\n')
@@ -139,22 +139,22 @@ def Ekzekuto():
             raport_VALUE['checks'].append('VNC incorrect password rejected')
             Lidhu,status_VALUE=화면인증(Rregullime['vnc_password']);assert status_VALUE==0
             with Lidhu:
-                Lidhu.sendall(b'\x01');초기=정확히(Lidhu,24);너비,높이=struct.unpack('!HH',초기[:4]);Emër=정확히(Lidhu,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Emër
-                def 화면(증분=0):
-                    Lidhu.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(Lidhu,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    vizatim_VALUE=bytearray(너비*높이*4)
+                Lidhu.sendall(b'\x01');초기=정확히(Lidhu,24);gjerësia,lartësia=struct.unpack('!HH',초기[:4]);Emër=정확히(Lidhu,struct.unpack('!I',초기[20:24])[0])
+                assert (gjerësia,lartësia)==(640,480) and b'jkoros native'==Emër
+                def ekran(증분=0):
+                    Lidhu.sendall(struct.pack('!BBHHHH',3,증분,0,0,gjerësia,lartësia));머리=정확히(Lidhu,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    vizatim_VALUE=bytearray(gjerësia*lartësia*4)
                     for _ in range(수):
-                        koordinata_x,Y_koordinatë,영역너비,영역높이,metoda_MODE=struct.unpack('!HHHHi',정확히(Lidhu,12));assert metoda_MODE==0 and koordinata_x+영역너비<=너비 and Y_koordinatë+영역높이<=높이
+                        koordinata_x,Y_koordinatë,영역너비,영역높이,metoda_MODE=struct.unpack('!HHHHi',정확히(Lidhu,12));assert metoda_MODE==0 and koordinata_x+영역너비<=gjerësia and Y_koordinatë+영역높이<=lartësia
                         pikëz=정확히(Lidhu,영역너비*영역높이*4);합계+=len(pikëz)
-                        for linjë in range(영역높이):vizatim_VALUE[((Y_koordinatë+linjë)*너비+koordinata_x)*4:((Y_koordinatë+linjë)*너비+koordinata_x+영역너비)*4]=pikëz[linjë*영역너비*4:(linjë+1)*영역너비*4]
+                        for linjë in range(영역높이):vizatim_VALUE[((Y_koordinatë+linjë)*gjerësia+koordinata_x)*4:((Y_koordinatë+linjë)*gjerësia+koordinata_x+영역너비)*4]=pikëz[linjë*영역너비*4:(linjë+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(vizatim_VALUE),'raw','BGRX').save(str(출력/'native-vnc.png'))
+                        Image.frombytes('RGB',(gjerësia,lartësia),bytes(vizatim_VALUE),'raw','BGRX').save(str(출력/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=ekran();assert 수>0 and 합계==gjerësia*lartësia*4
                 raport_VALUE['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=ekran(1);assert 합계<gjerësia*lartësia*4
                 raport_VALUE['checks'].append('RFB incremental update')
                 처음=len(LOG_RECORD)
                 for karakter_VALUE in 'echo VNC_NATIVE_PASS\r':

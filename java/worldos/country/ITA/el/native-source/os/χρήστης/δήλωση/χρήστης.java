@@ -3,7 +3,7 @@
 public final class χρήστης {
     public static native int 파일서술자열기(int[] Αρχείο_καταχώρηση_όνομα, int ανοίγω_Ρυθμίσεις);
     public static native int 파일한바이트읽기(int 파일서술자);
-    public static native int 파일한바이트쓰기(int 파일서술자, int 바이트);
+    public static native int 파일한바이트쓰기(int 파일서술자, int μπάιτ);
     public static native int 파일서술자닫기(int 파일서술자);
     public static native int δέσμευση_Αρχεία(int 파일서술자);
     public static native int 파일읽기(int[] Όνομα, int[] δεδομένα);

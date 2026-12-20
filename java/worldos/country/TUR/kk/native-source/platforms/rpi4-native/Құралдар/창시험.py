@@ -34,7 +34,7 @@ def Орындау_2():
             기다리기(b'jkoros-native> ',0)
             қоршам('terminal');дескриптор_оқиға(.3)
             қоршам('mkdir first; cd first; export NAME=one')
-            жіберу('vi 첫째.py\n'.encode(),b'NORMAL')
+            жіберу('vi бірінші.py\n'.encode(),b'NORMAL')
             жіберу('i값 = 21\nprint(мән * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             тоқтату_жылжыту=time.monotonic()+3
@@ -42,22 +42,22 @@ def Орындау_2():
             жіберу(таңбаша_мән(1),b'TERMINAL FOCUS 2');дескриптор_оқиға(.2)
             assert b'/\r\n' in қоршам('pwd')
             қоршам('export NAME=two')
-            жіберу('vi 둘째.txt\n'.encode(),b'NORMAL')
+            жіберу('vi екінші.txt\n'.encode(),b'NORMAL')
             жіберу('i두 번째 Терезе\n'.encode(),b'INSERT')
             жіберу(басу_түйме(180,12),b'TERMINAL FOCUS 1');дескриптор_оқиға(.2)
             пәрмен_режим();жіберу(b':wq\r')
             assert b'one:/first' in қоршам('echo "$NAME:$PWD"')
-            assert 'мән = 21\r\nprint(мән * 2)'.encode() in қоршам('cat 첫째.py')
-            НӘТИЖЕ=қоршам('python 첫째.py');assert b'42\r\n' in НӘТИЖЕ,НӘТИЖЕ
+            assert 'мән = 21\r\nprint(мән * 2)'.encode() in қоршам('cat бірінші.py')
+            НӘТИЖЕ=қоршам('python бірінші.py');assert b'42\r\n' in НӘТИЖЕ,НӘТИЖЕ
             # Close the first shell with its actual title-bar X; second editor resumes.
             жіберу(басу_түйме(560,63),b'TERMINAL FOCUS 2');дескриптор_оқиға(.2)
             пәрмен_режим();жіберу(b':wq\r')
             assert b'two:/' in қоршам('echo "$NAME:$PWD"')
-            assert '두 번째 Терезе'.encode() in қоршам('cat 둘째.txt')
+            assert '두 번째 Терезе'.encode() in қоршам('cat екінші.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            жіберу('vi 둘째.txt\n'.encode(),b'NORMAL');жіберу(b'xu',b'NORMAL')
+            жіберу('vi екінші.txt\n'.encode(),b'NORMAL');жіберу(b'xu',b'NORMAL')
             жіберу(b'iX',b'INSERT');пәрмен_режим();жіберу(b':q\r',b'Unsaved')
-            жіберу(b':q!\r');assert '두 번째 Терезе'.encode() in қоршам('cat 둘째.txt')
+            жіберу(b':q!\r');assert '두 번째 Терезе'.encode() in қоршам('cat екінші.txt')
             жіберу(таңбаша_мән(1),b'TERMINAL FOCUS 1');дескриптор_оқиға(.2)
             жіберу(таңбаша_мән(1),b'TERMINAL FOCUS 3');дескриптор_оқиға(.2)
             жіберу(таңбаша_мән(1),b'TERMINAL FOCUS 4');дескриптор_оқиға(.2)

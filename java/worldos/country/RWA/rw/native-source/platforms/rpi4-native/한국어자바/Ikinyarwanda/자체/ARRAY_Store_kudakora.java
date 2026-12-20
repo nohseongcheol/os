@@ -4,6 +4,6 @@ package Ikinyarwanda.자체;
 /** 한국어로 선언·던지기·잡기를 할 수 있는 ARRAY_Store_kudakora. */
 public class ARRAY_Store_kudakora extends java.lang.ArrayStoreException {
     public ARRAY_Store_kudakora() { super(); }
-    public ARRAY_Store_kudakora(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public ARRAY_Store_kudakora(String Isobanuramiterere) { super(Isobanuramiterere); }
+    public String Isobanuramiterere() { return getMessage(); }
 }

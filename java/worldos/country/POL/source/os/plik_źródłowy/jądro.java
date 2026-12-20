@@ -11,12 +11,12 @@ public final class jądro {
         int[] 값들 = new int[4];
         값들[2] = suma_WARTOŚĆ(10);
         int negatywny_WARTOŚĆ = -7;
-        int 최소 = 0x80000000;
+        int minimum = 0x80000000;
         int Dywizja_KR = -1;
         int INDEKS = Pamięć_region.przydzielić_Pamięć();
         boolean przekazać_WARTOŚĆ = 값들[0] == 0 && 값들[2] == 55 && 값들.length == 4
-            && negatywny_WARTOŚĆ / 3 == -2 && negatywny_WARTOŚĆ % 3 == -1 && 최소 / Dywizja_KR == 최소
-            && 최소 % Dywizja_KR == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
+            && negatywny_WARTOŚĆ / 3 == -2 && negatywny_WARTOŚĆ % 3 == -1 && minimum / Dywizja_KR == minimum
+            && minimum % Dywizja_KR == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
             && INDEKS >= 0 && Pamięć_region.Zwrot_KR(INDEKS) && !Pamięć_region.Zwrot_KR(INDEKS);
         SMS_Terminal.Zapis(przekazać_WARTOŚĆ ? "JAVA SELFTEST PASS\n" : "JAVA SELFTEST FAIL\n");
         return przekazać_WARTOŚĆ;
@@ -25,7 +25,7 @@ public final class jądro {
     public static void Uruchom_2() {
         SMS_Terminal.Przygotuj();
         SMS_Terminal.Zapis("JKOROS NATIVE JAVA\n");
-        SMS_Terminal.Zapis("자바 기계어 jądro_WARTOŚĆ Uruchom_2\n");
+        SMS_Terminal.Zapis("Java 기계어 jądro_WARTOŚĆ Uruchom_2\n");
         if (urządzenie_WARTOŚĆ.부팅표식() != 0x2badb002) {
             SMS_Terminal.Zapis("BAD MULTIBOOT MAGIC\n");
             urządzenie_WARTOŚĆ.정지();

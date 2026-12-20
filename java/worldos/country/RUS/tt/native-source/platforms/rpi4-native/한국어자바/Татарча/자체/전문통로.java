@@ -24,8 +24,8 @@ public final class 전문통로 {
         } catch (java.io.IOException Хата) { throw 예외변환.К_Ч(Хата); }
         catch (RuntimeException Хата) { throw 예외변환.үтәргә_команда(Хата); }
     }
-    public void КӨТҮВАКЫТЫЧЫГУ(int 밀리초) throws 입출력예외 {
-        try { 통신.КӨТҮВАКЫТЫЧЫГУ(표준종단, 밀리초);
+    public void КӨТҮВАКЫТЫЧЫГУ(int миллисекунд) throws 입출력예외 {
+        try { 통신.КӨТҮВАКЫТЫЧЫГУ(표준종단, миллисекунд);
         } catch (java.io.IOException Хата) { throw 예외변환.К_Ч(Хата); }
         catch (RuntimeException Хата) { throw 예외변환.үтәргә_команда(Хата); }
     }

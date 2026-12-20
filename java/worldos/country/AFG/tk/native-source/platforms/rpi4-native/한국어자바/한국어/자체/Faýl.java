@@ -11,7 +11,7 @@ public final class Faýl {
         try {
             byte[] 임시 = new byte[16384]; int 수 = 0, baha;
             while ((baha = Stream_baha.read()) != -1) { if (수 == 임시.length) throw new 입출력예외("Faýl Ululyk 제한"); 임시[수++] = (byte)baha; }
-            byte[] 결과 = new byte[수]; System.arraycopy(임시, 0, 결과, 0, 수); return 결과;
+            byte[] netije = new byte[수]; System.arraycopy(임시, 0, netije, 0, 수); return netije;
         } finally { Stream_baha.close(); }
         } catch (java.io.IOException Hata) { throw 예외변환.I_O(Hata); }
         catch (RuntimeException Hata) { throw 예외변환.ýerine_ýetir_buýruk(Hata); }

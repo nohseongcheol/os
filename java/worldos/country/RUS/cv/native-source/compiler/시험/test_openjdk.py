@@ -22,7 +22,7 @@ class OpenJDKPackaging(unittest.TestCase):
         return result.stdout
 
     def package(self, inputs, entry='예제.Main', extra=()):
-        output = self.root / '배포 폴더' / '프로그램'
+        output = self.root / '배포 папка' / '프로그램'
         self.run_command([sys.executable, COMPILER, '--target', 'openjdk', '--entry', entry,
                           '-o', output] + list(extra) + list(inputs))
         self.assertEqual(output.read_bytes()[:4], b'\x7fELF')
@@ -42,14 +42,14 @@ public class Main extends Base implements Number {
   ExecutorService e = Executors.newSingleThreadExecutor();
   try {
    double v = e.submit(() -> x.value()).get();
-   String text = new String(Main.class.getResourceAsStream("/자료.txt").readAllBytes(), StandardCharsets.UTF_8);
+   String text = new String(Main.class.getResourceAsStream("/панӑлӑхсем.txt").readAllBytes(), StandardCharsets.UTF_8);
    System.out.println(text + ":" + v + ":" + args[0]);
   } finally { e.shutdown(); }
  }
 }''')
         classes = self.root / 'classes'
         self.run_command(['javac', '-encoding', 'UTF-8', '-d', classes, source])
-        (classes / '자료.txt').write_text('한글😀')
+        (classes / 'панӑлӑхсем.txt').write_text('한글😀')
         output = self.package([classes])
         moved = self.root / '다른 장소'
         output.parent.rename(moved)

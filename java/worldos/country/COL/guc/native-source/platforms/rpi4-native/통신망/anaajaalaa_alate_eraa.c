@@ -40,12 +40,12 @@ int anaajaalaa_alate_eraa_aa_inmajia(int aa_inra_awai) {
     int 반환값 = 망주소묶기(수신창구, 망상태읽기(0,0), 21); if (!반환값) 반환값 = 연결기다리기(수신창구);
     if (반환값 < 0) { asürülaa_kusu(수신창구); 수신창구 = -1; } return 반환값;
 }
-static int wopu_a_ttaaleemüin(const char *이름) {
-    unsigned 개수 = 0; if (*이름 == '/') 이름++;
-    if (!*이름 || 같은지(이름, ".") || 같은지(이름, "..")) return 0;
+static int wopu_a_ttaaleemüin(const char *anülia) {
+    unsigned 개수 = 0; if (*anülia == '/') anülia++;
+    if (!*anülia || 같은지(anülia, ".") || 같은지(anülia, "..")) return 0;
     파일이름[개수++] = '/';
-    while (*이름) {
-        unsigned char 문자값 = *이름++;
+    while (*anülia) {
+        unsigned char 문자값 = *anülia++;
         if (개수 >= 63 || 문자값 < 32 || 문자값 == 127 || 문자값 == '/' || 문자값 == '\\') return 0;
         파일이름[개수++] = 문자값;
     }
@@ -111,8 +111,8 @@ static void aluwataaya(void) {
     else if (같은지(liinia, "SIZE")) {
         if (!wopu_a_ttaaleemüin(부가인수)) { 응답("550 Invalid filename\r\n"); return; }
         int anaajaalaa_aapaaya = pk_open(파일이름, 읽기전용, 0); if (anaajaalaa_aapaaya < 0) { 응답("550 File unavailable\r\n"); return; }
-        int 크기 = pk_size(anaajaalaa_aapaaya); pk_close(anaajaalaa_aapaaya); char 응답자료[32] = "213 "; unsigned 개수 = 4;
-        수치(크기, 응답자료, &개수); 응답자료[개수++] = '\r'; 응답자료[개수++] = '\n'; 응답자료[개수] = 0; 응답(응답자료);
+        int Ajaꞌapüin = pk_size(anaajaalaa_aapaaya); pk_close(anaajaalaa_aapaaya); char 응답자료[32] = "213 "; unsigned 개수 = 4;
+        수치(Ajaꞌapüin, 응답자료, &개수); 응답자료[개수++] = '\r'; 응답자료[개수++] = '\n'; 응답자료[개수] = 0; 응답(응답자료);
     } else if (같은지(liinia, "STOR") || 같은지(liinia, "RETR")) {
         if (수행작업) { 응답("450 Transfer in progress\r\n"); return; }
         if (kaaliikua_ipalü_epe_ipajia < 0 && atijaaya < 0) { 응답("425 Use PASV or EPSV\r\n"); return; }
@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == 응답크기) { 응답크기 = 응답전송량 = 0; if (끝내기) 연결끊기(); }
 }
+
+extern __typeof__(anaajaalaa_alate_eraa_aa_inmajia) ftp_control __attribute__((alias("anaajaalaa_alate_eraa_aa_inmajia")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

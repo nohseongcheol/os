@@ -38,5 +38,535 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "도구": "Fitaovana",
+      "취소": "Aoka_ihany",
+      "값": "Sanda",
+      "결과": "vokatra",
+      "둘": "roa",
+      "설명": "Visavisa",
+      "암호": "Tenimiafina",
+      "언어": "Fiteny",
+      "접두": "Tovona",
+      "정수": "isa_tsimivaky",
+      "체계": "mpandrindra_milina",
+      "초": "segondra",
+      "컴파일러": "mpandika",
+      "판번호": "Versiona",
+      "하나": "iray",
+      "거리": "halavirana",
+      "계층": "herotra",
+      "길이": "halavana",
+      "나라": "firenena",
+      "내용": "finaritra",
+      "너비": "halalahana",
+      "넷째": "fahefatra",
+      "다섯째": "fahadimy",
+      "단어": "teny",
+      "도움": "famonjena",
+      "둘째": "faharoa",
+      "뜻": "lafiny",
+      "망": "tambajotra_informatika",
+      "바꾸기": "Soloy",
+      "방향": "fiadidian_drahara_ha",
+      "색": "loko",
+      "셋째": "fahatelo",
+      "소유자": "Tompony",
+      "수": "nomerao",
+      "시간": "andro",
+      "실패": "diso",
+      "예제": "lamy",
+      "위치": "petraka",
+      "점": "faingo",
+      "정보": "vaovao",
+      "종류": "lohavy",
+      "첫째": "voalohany",
+      "최대": "ambony_indrindra",
+      "치수": "fahalehibiazana",
+      "test_낱말": "test_teny",
+      "test_언어": "test_Fiteny",
+      "오른쪽": "ankavanana",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Sanda",
+      "mw/redirect-value"
+    ],
+    "거리": [
+      "halavirana",
+      "wikt-native/Malagasy"
+    ],
+    "결과": [
+      "vokatra",
+      "wikt/result"
+    ],
+    "계층": [
+      "herotra",
+      "wikt-native/Malagasy"
+    ],
+    "길이": [
+      "halavana",
+      "wikt-native/Malagasy"
+    ],
+    "나라": [
+      "firenena",
+      "plm/28228185/mlg-000"
+    ],
+    "내용": [
+      "finaritra",
+      "wikt-native/Malagasy"
+    ],
+    "너비": [
+      "halalahana",
+      "wikt-native/Malagasy"
+    ],
+    "넷째": [
+      "fahefatra",
+      "number-tables/malagasy.htm"
+    ],
+    "다섯째": [
+      "fahadimy",
+      "number-tables/malagasy.htm"
+    ],
+    "단어": [
+      "teny",
+      "wikt-native/Malagasy",
+      {
+        "entry_language": "Malagasy",
+        "form": "*tənəʀ",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "Fitaovana",
+      "mw/toolbox"
+    ],
+    "도움": [
+      "famonjena",
+      "wikt-native/Malagasy"
+    ],
+    "둘": [
+      "roa",
+      "wikt/two",
+      {
+        "entry_language": "Malagasy",
+        "form": "*duha",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "faharoa",
+      "number-tables/malagasy.htm"
+    ],
+    "뜻": [
+      "lafiny",
+      "wikt-native/Malagasy"
+    ],
+    "망": [
+      "tambajotra informatika",
+      "plm/28261547/mlg-000"
+    ],
+    "바꾸기": [
+      "Soloy",
+      "ui/nautilus/51c7679061863427"
+    ],
+    "방향": [
+      "fiadidian-drahara-ha",
+      "wikt-native/Malagasy"
+    ],
+    "색": [
+      "loko",
+      "plm/27869143/mlg-000"
+    ],
+    "설명": [
+      "Visavisa",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "fahatelo",
+      "number-tables/malagasy.htm"
+    ],
+    "소유자": [
+      "Tompony",
+      "ui/nautilus/3e28ea53311746cb"
+    ],
+    "수": [
+      "nomerao",
+      "plm/37301377/mlg-000"
+    ],
+    "시간": [
+      "andro",
+      "plm/28534963/mlg-000"
+    ],
+    "실패": [
+      "diso",
+      "wikt-native/Malagasy"
+    ],
+    "암호": [
+      "Tenimiafina",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Fiteny",
+      "mw/pagelang-language"
+    ],
+    "연결": [
+      "Atomboy",
+      "ui/nautilus/bfdc4be015b68425"
+    ],
+    "열기": [
+      "Sokafy",
+      "ui/nautilus/762bb841546f6657"
+    ],
+    "예제": [
+      "lamy",
+      "wikt-native/Malagasy"
+    ],
+    "오른쪽": [
+      "ankavanana",
+      "wikt-fr/39873729/0"
+    ],
+    "위치": [
+      "petraka",
+      "wikt-native/Malagasy"
+    ],
+    "이름": [
+      "Anarana",
+      "wd/Q82799",
+      {
+        "entry_language_code": "mg",
+        "form": "*ŋajan",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "점": [
+      "faingo",
+      "plm/28296206/mlg-000"
+    ],
+    "접두": [
+      "Tovona",
+      "mw/interwiki-prefix-label"
+    ],
+    "정보": [
+      "vaovao",
+      "wikt-native/Malagasy",
+      {
+        "entry_language": "Malagasy",
+        "form": "*baqəʀu",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ],
+    "정수": [
+      "isa tsimivaky",
+      "wd/Q12503"
+    ],
+    "종류": [
+      "lohavy",
+      "wikt-native/Malagasy"
+    ],
+    "중지": [
+      "Ajanony",
+      "ui/nautilus/4efdc7308a32ade8"
+    ],
+    "첫째": [
+      "voalohany",
+      "number-tables/malagasy.htm"
+    ],
+    "체계": [
+      "mpandrindra milina",
+      "wikt/operating system"
+    ],
+    "초": [
+      "segondra",
+      "wd/Q11574"
+    ],
+    "최대": [
+      "ambony indrindra",
+      "wikt-native/Malagasy"
+    ],
+    "치수": [
+      "fahalehibiazana",
+      "wikt-native/Malagasy"
+    ],
+    "컴파일러": [
+      "mpandika",
+      "wikt/compiler"
+    ],
+    "크기": [
+      "Habe",
+      "ui/nautilus/00d9ea57eea249ec"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Versiona",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "iray",
+      "wikt/one",
+      {
+        "entry_language": "Malagasy",
+        "form": "-",
+        "language": "poz-pro",
+        "relation": "derived"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Malagasy/halavirana": {
+      "url": "https://en.wiktionary.org/wiki/halavirana#Malagasy",
+      "language": "mg"
+    },
+    "wikt/result": {
+      "url": "https://en.wiktionary.org/wiki/result#English"
+    },
+    "wikt-native/Malagasy/herotra": {
+      "url": "https://en.wiktionary.org/wiki/herotra#Malagasy",
+      "language": "mg"
+    },
+    "wikt-native/Malagasy/halavana": {
+      "url": "https://en.wiktionary.org/wiki/halavana#Malagasy",
+      "language": "mg"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt-native/Malagasy/finaritra": {
+      "url": "https://en.wiktionary.org/wiki/finaritra#Malagasy",
+      "language": "mg"
+    },
+    "wikt-native/Malagasy/halalahana": {
+      "url": "https://en.wiktionary.org/wiki/halalahana#Malagasy",
+      "language": "mg"
+    },
+    "number-tables/malagasy.htm": {
+      "language": "Malagasy",
+      "sha256": "26cca60adffeeec12003b2cf498087e63690f656474559245f56ae8266748412",
+      "url": "https://www.omniglot.com/language/numbers/malagasy.htm"
+    },
+    "wikt-native/Malagasy/teny": {
+      "url": "https://en.wiktionary.org/wiki/teny#Malagasy",
+      "language": "mg"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Malagasy/famonjena": {
+      "url": "https://en.wiktionary.org/wiki/famonjena#Malagasy",
+      "language": "mg"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Malagasy/lafiny": {
+      "url": "https://en.wiktionary.org/wiki/lafiny#Malagasy",
+      "language": "mg"
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/51c7679061863427": {
+      "component": "po",
+      "context": "",
+      "korean": "바꾸기(_R)",
+      "msgid": "_Replace",
+      "roles": [
+        "바꾸기"
+      ]
+    },
+    "wikt-native/Malagasy/fiadidian-drahara-ha": {
+      "url": "https://en.wiktionary.org/wiki/fiadidian-drahara-ha#Malagasy",
+      "language": "mg"
+    },
+    "ui/nautilus/3e28ea53311746cb": {
+      "component": "po",
+      "context": "",
+      "korean": "소유자",
+      "msgid": "Owner",
+      "roles": [
+        "소유자"
+      ]
+    },
+    "wikt-native/Malagasy/diso": {
+      "url": "https://en.wiktionary.org/wiki/diso#Malagasy",
+      "language": "mg"
+    },
+    "ui/nautilus/bfdc4be015b68425": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_C)",
+      "msgid": "_Connect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/nautilus/762bb841546f6657": {
+      "component": "po",
+      "context": "",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt-native/Malagasy/lamy": {
+      "url": "https://en.wiktionary.org/wiki/lamy#Malagasy",
+      "language": "mg"
+    },
+    "wikt-fr/39873729/0": {
+      "entry": "droite",
+      "role": "오른쪽",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39873729"
+    },
+    "wikt-native/Malagasy/petraka": {
+      "url": "https://en.wiktionary.org/wiki/petraka#Malagasy",
+      "language": "mg"
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Malagasy/vaovao": {
+      "url": "https://en.wiktionary.org/wiki/vaovao#Malagasy",
+      "language": "mg"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "wikt-native/Malagasy/lohavy": {
+      "url": "https://en.wiktionary.org/wiki/lohavy#Malagasy",
+      "language": "mg"
+    },
+    "ui/nautilus/4efdc7308a32ade8": {
+      "component": "po",
+      "context": "",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "wikt/operating system": {
+      "url": "https://en.wiktionary.org/wiki/operating%20system#English"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "wikt-native/Malagasy/ambony indrindra": {
+      "url": "https://en.wiktionary.org/wiki/ambony_indrindra#Malagasy",
+      "language": "mg"
+    },
+    "wikt-native/Malagasy/fahalehibiazana": {
+      "url": "https://en.wiktionary.org/wiki/fahalehibiazana#Malagasy",
+      "language": "mg"
+    },
+    "wikt/compiler": {
+      "url": "https://en.wiktionary.org/wiki/compiler#English"
+    },
+    "ui/nautilus/00d9ea57eea249ec": {
+      "component": "po",
+      "context": "",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_teny",
+      "subject_role": "단어",
+      "attestation": [
+        "teny",
+        "wikt-native/Malagasy",
+        {
+          "entry_language": "Malagasy",
+          "form": "*tənəʀ",
+          "language": "poz-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Malagasy/teny": {
+          "url": "https://en.wiktionary.org/wiki/teny#Malagasy",
+          "language": "mg"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Fiteny",
+      "subject_role": "언어",
+      "attestation": [
+        "Fiteny",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

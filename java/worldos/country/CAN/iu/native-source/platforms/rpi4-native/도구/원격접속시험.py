@@ -117,10 +117,10 @@ def 시작():
                 nirulussimaniq_atuutilik.close()
                 if ilaliujjarvilik_piliriaq.poll() is None:ilaliujjarvilik_piliriaq.kill();ilaliujjarvilik_piliriaq.wait()
             unikkaaq_atuutilik['checks'].append('SSH interactive terminal request, command, Ctrl-D disconnect')
-            def 정확히(kasurli, 수):
+            def 정확히(kasurli, ᓈᓴᐅᑦ):
                 titiqqat=bytearray()
-                while len(titiqqat)<수:
-                    덩이=kasurli.recv(수-len(titiqqat))
+                while len(titiqqat)<ᓈᓴᐅᑦ:
+                    덩이=kasurli.recv(ᓈᓴᐅᑦ-len(titiqqat))
                     if not 덩이: raise AssertionError('RFB EOF')
                     titiqqat.extend(덩이)
                 return bytes(titiqqat)
@@ -130,7 +130,7 @@ def 시작():
                 kasurli.sendall(b'RFB 003.008\n');assert 정확히(kasurli,2)==b'\x01\x02'
                 kasurli.sendall(b'\x02');도전=정확히(kasurli,16)
                 입력암호=isirut_atuutilik.encode('ascii')[:8].ljust(8, b'\0')
-                열쇠=bytes(int('{:08b}'.format(수)[::-1],2) for 수 in 입력암호)
+                열쇠=bytes(int('{:08b}'.format(ᓈᓴᐅᑦ)[::-1],2) for ᓈᓴᐅᑦ in 입력암호)
                 kasurli.sendall(DES.new(열쇠,DES.MODE_ECB).encrypt(도전))
                 qanuilinganiq_atuutilik=struct.unpack('!I',정확히(kasurli,4))[0]
                 return kasurli,qanuilinganiq_atuutilik
@@ -142,19 +142,19 @@ def 시작():
                 kasurli.sendall(b'\x01');초기=정확히(kasurli,24);너비,높이=struct.unpack('!HH',초기[:4]);atiq=정확히(kasurli,struct.unpack('!I',초기[20:24])[0])
                 assert (너비,높이)==(640,480) and b'jkoros native'==atiq
                 def 화면(증분=0):
-                    kasurli.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(kasurli,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    kasurli.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(kasurli,4);ᓈᓴᐅᑦ=struct.unpack('!H',머리[2:])[0];합계=0
                     titiraujarniq_atuutilik=bytearray(너비*높이*4)
-                    for _ in range(수):
+                    for _ in range(ᓈᓴᐅᑦ):
                         가로좌표,세로좌표,영역너비,영역높이,방식=struct.unpack('!HHHHi',정확히(kasurli,12));assert 방식==0 and 가로좌표+영역너비<=너비 and 세로좌표+영역높이<=높이
                         pel=정확히(kasurli,영역너비*영역높이*4);합계+=len(pel)
                         for titikutaak in range(영역높이):titiraujarniq_atuutilik[((세로좌표+titikutaak)*너비+가로좌표)*4:((세로좌표+titikutaak)*너비+가로좌표+영역너비)*4]=pel[titikutaak*영역너비*4:(titikutaak+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
                         Image.frombytes('RGB',(너비,높이),bytes(titiraujarniq_atuutilik),'raw','BGRX').save(str(출력/'native-vnc.png'))
-                    return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                    return ᓈᓴᐅᑦ,합계
+                ᓈᓴᐅᑦ,합계=화면();assert ᓈᓴᐅᑦ>0 and 합계==너비*높이*4
                 unikkaaq_atuutilik['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                ᓈᓴᐅᑦ,합계=화면(1);assert 합계<너비*높이*4
                 unikkaaq_atuutilik['checks'].append('RFB incremental update')
                 처음=len(papattivik_sanimukutaak)
                 for immikkuuqtuq_atuutilik in 'echo VNC_NATIVE_PASS\r':

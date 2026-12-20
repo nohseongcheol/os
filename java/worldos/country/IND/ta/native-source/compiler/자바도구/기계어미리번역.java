@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java பிரிவு_மதிப்பு_55654bf1 파일에서 독립 ARM64 커널용 C 원문을 만든다. ஓம்பு JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class மொழிபெயர்ப்பு_பிழை extends RuntimeException {
-        மொழிபெயர்ப்பு_பிழை(String 설명) { super(설명); }
+        மொழிபெயர்ப்பு_பிழை(String விளக்கம்) { super(விளக்கம்); }
     }
     static final class தரவு_படிப்பவர் {
         final byte[] தரவு;
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (கட்டளை_தரவு.இடம் % 4 != 0) கட்டளை_தரவு.한바이트();
                 int இயல்புநிலை_மதிப்பு = கட்டளை_தரவு.네바이트(); வெளியீட்டு_இடம்.add("a = POP();");
                 if (கட்டளை == 170) {
-                    int 아래 = கட்டளை_தரவு.네바이트(), 위 = கட்டளை_தரவு.네바이트(); long 개수 = (long)위 - 아래 + 1;
+                    int கீழ் = கட்டளை_தரவு.네바이트(), மேல் = கட்டளை_தரவு.네바이트(); long 개수 = (long)மேல் - கீழ் + 1;
                     if (개수 < 1 || 개수 > (கட்டளை_தரவு.தரவு.length - கட்டளை_தரவு.இடம்) / 4) throw new மொழிபெயர்ப்பு_பிழை("switch கிளிப் பிழை");
-                    for (long மதிப்பு = 아래; மதிப்பு <= 위; மதிப்பு++) 분기넣기(வெளியீட்டு_இடம், கிளை_பட்டியல், இடம், கட்டளை_தரவு.네바이트(), "(int32_t)a == (" + மதிப்பு + ")");
+                    for (long மதிப்பு = கீழ்; மதிப்பு <= மேல்; மதிப்பு++) 분기넣기(வெளியீட்டு_இடம், கிளை_பட்டியல், இடம், கட்டளை_தரவு.네바이트(), "(int32_t)a == (" + மதிப்பு + ")");
                 } else {
                     int 개수 = கட்டளை_தரவு.네바이트(), முன்_தரவு = 0;
                     if (개수 < 0 || 개수 > (கட்டளை_தரவு.தரவு.length - கட்டளை_தரவு.இடம்) / 8) throw new மொழிபெயர்ப்பு_பிழை("switch அளவு பிழை");
@@ -295,7 +295,7 @@ public final class 기계어미리번역 {
         }
         if (தேர்வு_மதிப்பு == null || (함수들.get(தேர்வு_மதிப்பு).அணுகு_உள்ளீடு & 0x100) != 0) throw new மொழிபெயர்ப்பு_பிழை("내보낼 함수가 없음 또는 native செயல்பாடு_மதிப்பு");
         함수형식 வடிவமை_மதிப்பு = new 함수형식(தேர்வு_மதிப்பு.서술);
-        if ((진입점여부 && !வடிவமை_மதிப்பு.செயலுருபுகள்.isEmpty()) || !Arrays.asList("V", "I").contains(வடிவமை_மதிப்பு.반환)) throw new மொழிபெயர்ப்பு_பிழை("நுழைவுப்_புள்ளி_மதிப்பு 또는 C 경계 வடிவமை_மதிப்பு பிழை");
+        if ((진입점여부 && !வடிவமை_மதிப்பு.செயலுருபுகள்.isEmpty()) || !Arrays.asList("V", "I").contains(வடிவமை_மதிப்பு.반환)) throw new மொழிபெயர்ப்பு_பிழை("நுழைவுப்_புள்ளி_மதிப்பு 또는 C எல்லை வடிவமை_மதிப்பு பிழை");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
         for (int 순번 = 0; 순번 < வடிவமை_மதிப்பு.செயலுருபுகள்.size(); 순번++) {
             if (!வடிவமை_மதிப்பு.செயலுருபுகள்.get(순번).equals("I")) throw new மொழிபெயர்ப்பு_பிழை("C 경계는 int 인수만 ஆதரவு_மதிப்பு");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = 토막식.matcher(மூலக்_கோப்பு); StringBuffer அளவிடக்கூடியது = new StringBuffer();
         while (찾개.find()) {
-            String பெயர் = 찾개.group(), 새이름 = பெயர்;
+            String பெயர் = 찾개.group(), புதிய_பெயர் = பெயர்;
             if (!பெயர்.startsWith("//") && !பெயர்.startsWith("/*") && !பெயர்.startsWith("\"") && !பெயர்.startsWith("'") && !공개이름.contains(பெயர்)) {
-                새이름 = பெயர்_அட்டவணை.getOrDefault(பெயர், பெயர்);
-                if (பெயர்.matches("a[0-9]+")) 새이름 = "செயலுருபுகள்" + பெயர்.substring(1);
-                if (பெயர்.matches("b[0-9]+")) 새이름 = "கிளை" + பெயர்.substring(1);
+                புதிய_பெயர் = பெயர்_அட்டவணை.getOrDefault(பெயர், பெயர்);
+                if (பெயர்.matches("a[0-9]+")) புதிய_பெயர் = "செயலுருபுகள்" + பெயர்.substring(1);
+                if (பெயர்.matches("b[0-9]+")) புதிய_பெயர் = "கிளை" + பெயர்.substring(1);
                 if (범용표기) {
                     StringBuilder குறிமுறை_மதிப்பு = new StringBuilder();
-                    for (char எழுத்துக்குறி_மதிப்பு : 새이름.toCharArray()) குறிமுறை_மதிப்பு.append(எழுத்துக்குறி_மதிப்பு < 128 ? Character.toString(எழுத்துக்குறி_மதிப்பு) : String.format(Locale.ROOT, "\\u%04x", (int)எழுத்துக்குறி_மதிப்பு));
-                    새이름 = குறிமுறை_மதிப்பு.toString();
+                    for (char எழுத்துக்குறி_மதிப்பு : புதிய_பெயர்.toCharArray()) குறிமுறை_மதிப்பு.append(எழுத்துக்குறி_மதிப்பு < 128 ? Character.toString(எழுத்துக்குறி_மதிப்பு) : String.format(Locale.ROOT, "\\u%04x", (int)எழுத்துக்குறி_மதிப்பு));
+                    புதிய_பெயர் = குறிமுறை_மதிப்பு.toString();
                 }
             }
-            찾개.appendReplacement(அளவிடக்கூடியது, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(அளவிடக்கூடியது, Matcher.quoteReplacement(புதிய_பெயர்));
         }
         찾개.appendTail(அளவிடக்கூடியது); return அளவிடக்கூடியது.toString();
     }
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (கட்டளை == 170 || கட்டளை == 171) {
                 while (கட்டளை_தரவு.இடம் % 4 != 0) கட்டளை_தரவு.한바이트();
                 int இயல்புநிலை_மதிப்பு = இடம் + கட்டளை_தரவு.네바이트(); கிளை_பட்டியல்.add(இயல்புநிலை_மதிப்பு); உள்ளீட்டு_வரி.add("popl %eax");
-                int 개수, 아래 = 0;
-                if (கட்டளை == 170) { 아래 = கட்டளை_தரவு.네바이트(); int 위 = கட்டளை_தரவு.네바이트(); long நீளம்_மதிப்பு = (long)위 - 아래 + 1; if (நீளம்_மதிப்பு < 1 || நீளம்_மதிப்பு > (கட்டளை_தரவு.தரவு.length - கட்டளை_தரவு.இடம்) / 4) throw new மொழிபெயர்ப்பு_பிழை("switch கிளிப் பிழை"); 개수 = (int)நீளம்_மதிப்பு; }
+                int 개수, கீழ் = 0;
+                if (கட்டளை == 170) { கீழ் = கட்டளை_தரவு.네바이트(); int மேல் = கட்டளை_தரவு.네바이트(); long நீளம்_மதிப்பு = (long)மேல் - கீழ் + 1; if (நீளம்_மதிப்பு < 1 || நீளம்_மதிப்பு > (கட்டளை_தரவு.தரவு.length - கட்டளை_தரவு.இடம்) / 4) throw new மொழிபெயர்ப்பு_பிழை("switch கிளிப் பிழை"); 개수 = (int)நீளம்_மதிப்பு; }
                 else { 개수 = கட்டளை_தரவு.네바이트(); if (개수 < 0 || 개수 > (கட்டளை_தரவு.தரவு.length - கட்டளை_தரவு.இடம்) / 8) throw new மொழிபெயர்ப்பு_பிழை("switch அளவு பிழை"); }
                 for (int 순번 = 0; 순번 < 개수; 순번++) {
-                    int மதிப்பு = கட்டளை == 170 ? 아래 + 순번 : கட்டளை_தரவு.네바이트(), இலக்கு_மதிப்பு = இடம் + கட்டளை_தரவு.네바이트(); கிளை_பட்டியல்.add(இலக்கு_மதிப்பு);
+                    int மதிப்பு = கட்டளை == 170 ? கீழ் + 순번 : கட்டளை_தரவு.네바이트(), இலக்கு_மதிப்பு = இடம் + கட்டளை_தரவு.네바이트(); கிளை_பட்டியல்.add(இலக்கு_மதிப்பு);
                     Collections.addAll(உள்ளீட்டு_வரி,"cmpl $" + மதிப்பு + ", %eax","je " + 표식 + "_b" + இலக்கு_மதிப்பு);
                 }
                 உள்ளீட்டு_வரி.add("jmp " + 표식 + "_b" + இயல்புநிலை_மதிப்பு);
@@ -508,16 +508,16 @@ public final class 기계어미리번역 {
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",பிரிவு_பாதை.toString(),"-sourcepath",பிரிவு_பாதை.toString(),"-d",பிரிவு_பாதை.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int 원문수 = 0;
-            for (Path 입력 : 입력들) {
-                if (வெளியீட்டு_இடம்.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new மொழிபெயர்ப்பு_பிழை("வெளியீட்டு_இடம் 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); 원문수++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path உள்ளீடு : 입력들) {
+                if (வெளியீட்டு_இடம்.toAbsolutePath().normalize().equals(உள்ளீடு.toAbsolutePath().normalize())) throw new மொழிபெயர்ப்பு_பிழை("வெளியீட்டு_இடம் 파일과 입력이 같음");
+                if (உள்ளீடு.toString().endsWith(".java")) { 자바명령.add(உள்ளீடு.toString()); 원문수++; }
+                else if (உள்ளீடு.toString().endsWith(".class")) 바이트코드.add(உள்ளீடு);
                 else throw new மொழிபெயர்ப்பு_பிழை(".java 또는 .class만 ஆதரவு_மதிப்பு");
             }
             if (원문수 > 0) இயக்கு_கருவி(자바명령);
             try (java.util.stream.Stream<Path> பாதை_பட்டியல் = Files.walk(பிரிவு_பாதை)) { பாதை_பட்டியல்.filter(பாதை_2 -> பாதை_2.toString().endsWith(".class")).sorted().forEach(바이트코드::add); }
-            기계어미리번역 변환 = new 기계어미리번역(바이트코드,இலக்கு.equals("user") ? "user" : "kernel",262144,வளம்_மதிப்பு);
-            String 조립 = 변환.엑스조립본(நுழைவுப்_புள்ளி,내보냄,இலக்கு); Files.writeString(임시.resolve("program.s"),조립,StandardCharsets.UTF_8);
+            기계어미리번역 மாற்று = new 기계어미리번역(바이트코드,இலக்கு.equals("user") ? "user" : "kernel",262144,வளம்_மதிப்பு);
+            String 조립 = மாற்று.엑스조립본(நுழைவுப்_புள்ளி,내보냄,இலக்கு); Files.writeString(임시.resolve("program.s"),조립,StandardCharsets.UTF_8);
             Path கருவி_நிலை = வளம்_மதிப்பு.getParent();
             இயக்கு_கருவி(Arrays.asList("as","--32","-o",임시.resolve("program.o").toString(),임시.resolve("program.s").toString()));
             இயக்கு_கருவி(Arrays.asList("as","--32","-o",임시.resolve("runtime.o").toString(),கருவி_நிலை.resolve("பொது_மொழி_இயக்க_நேரம்_ஆதரவு.s").toString()));
@@ -534,10 +534,10 @@ public final class 기계어미리번역 {
             Files.setPosixFilePermissions(வெளியீட்டு_இடம்,java.nio.file.attribute.PosixFilePermissions.fromString(இலக்கு.equals("linux") ? "rwxr-xr-x" : "rw-r--r--"));
             Files.writeString(Paths.get(வெளியீட்டு_இடம் + ".s"),조립,StandardCharsets.UTF_8);
             List<String> சின்னம்_தரவு = new ArrayList<>(), மூலத்_தரவு = new ArrayList<>();
-            for (முறை_மேற்கோள் மேற்கோள் : 변환.함수들.keySet()) சின்னம்_தரவு.add(தரவு_சரம்(சின்னம்("method",மேற்கோள்.부분들())) + ":" + தரவு_சரம்(மேற்கோள்.உரிமையாளர்_மதிப்பு + "." + மேற்கோள்.பெயர் + மேற்கோள்.서술));
-            for (Path 입력 : 입력들) {
-                byte[] ஹாஷ்_கோப்பு = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder உரை = new StringBuilder(); for (byte மதிப்பு : ஹாஷ்_கோப்பு) உரை.append(String.format(Locale.ROOT,"%02x",மதிப்பு & 255));
-                மூலத்_தரவு.add(தரவு_சரம்(입력.toAbsolutePath().toString()) + ":" + தரவு_சரம்(உரை.toString()));
+            for (முறை_மேற்கோள் மேற்கோள் : மாற்று.함수들.keySet()) சின்னம்_தரவு.add(தரவு_சரம்(சின்னம்("method",மேற்கோள்.부분들())) + ":" + தரவு_சரம்(மேற்கோள்.உரிமையாளர்_மதிப்பு + "." + மேற்கோள்.பெயர் + மேற்கோள்.서술));
+            for (Path உள்ளீடு : 입력들) {
+                byte[] ஹாஷ்_கோப்பு = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(உள்ளீடு)); StringBuilder உரை = new StringBuilder(); for (byte மதிப்பு : ஹாஷ்_கோப்பு) உரை.append(String.format(Locale.ROOT,"%02x",மதிப்பு & 255));
+                மூலத்_தரவு.add(தரவு_சரம்(உள்ளீடு.toAbsolutePath().toString()) + ":" + தரவு_சரம்(உரை.toString()));
             }
             Files.writeString(Paths.get(வெளியீட்டு_இடம் + ".json"),"{\"target\":" + தரவு_சரம்(இலக்கு) + ",\"entry\":" + தரவு_சரம்(நுழைவுப்_புள்ளி) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",சின்னம்_தரவு) + "},\"sources\":{" + String.join(",",மூலத்_தரவு) + "}}\n",StandardCharsets.UTF_8);
         } finally {

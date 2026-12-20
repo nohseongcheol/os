@@ -30,16 +30,16 @@ def Жүргүзүү():
         чийүү_көздөө_жайы = көздөө_жайы_маани/'чийүү_маани.o'
         subprocess.check_call(['clang', '-std=c11', '-O2', '-c', str(көздөө_жайы_маани/'чийүү_маани.c'), '-o', str(чийүү_көздөө_жайы)])
         subprocess.check_call(Команда+[str(чийүү_көздөө_жайы), 'build/terminal-font.S', '-o', str(көздөө_жайы_маани/'화면갱신시험')], cwd=str(기준))
-        결과 = subprocess.check_output([str(көздөө_жайы_маани/'화면갱신시험')], timeout=30).decode()
-        (көздөө_жайы_маани/'жарактуулугун_текшерүү.log').write_text(결과)
-        맞음 = re.search(r'([\d.]+) ms/move; (\d+) framebuffer writes/move', 결과)
-        assert 맞음 and 'PASS:' in 결과, 결과
+        натыйжа = subprocess.check_output([str(көздөө_жайы_маани/'화면갱신시험')], timeout=30).decode()
+        (көздөө_жайы_маани/'жарактуулугун_текшерүү.log').write_text(натыйжа)
+        맞음 = re.search(r'([\d.]+) ms/move; (\d+) framebuffer writes/move', натыйжа)
+        assert 맞음 and 'PASS:' in натыйжа, натыйжа
         жазуу_катар.update(passed=True, move_count=80, resize_count=40, window_count=4,
                    host_cpu_ms_per_move=float(맞음[1]), mean_framebuffer_writes_per_move=int(맞음[2]),
                    full_redraw_reference_equal=True, untouched_outside_damage=True,
                    unchanged_pixels_not_written=True, repeated_position_not_repainted=True,
                    padded_stride_preserved=True)
-        print(결과, end='')
+        print(натыйжа, end='')
     finally:
         (көздөө_жайы_маани/'report.json').write_text(json.dumps(жазуу_катар, ensure_ascii=False, indent=2)+'\n')
 

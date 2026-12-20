@@ -18,7 +18,7 @@ static int 듣는곳=-1,ibè_valuu=-1,ebedielu_valuu,닫을예정;
 static uintptr_t 접속시각,다시받을때;
 static unsigned char 입력[8192],출력[4096],ọrụ_nsogbu_valuu[16];
 static unsigned 입력수,출력수,보낸수;
-static unsigned 너비,높이,pel_ụha=4,큰끝,빨강최대=255,초록최대=255,파랑최대=255,빨강이동=16,초록이동=8,파랑이동;
+static unsigned obosara,Ogo_Ogologo,pel_ụha=4,큰끝,빨강최대=255,초록최대=255,파랑최대=255,빨강이동=16,초록이동=8,파랑이동;
 static uint32_t 지난요약[60*68];
 static unsigned short 바뀐타일[60*68];
 static unsigned 타일수,타일자리,요청가로,요청세로,요청폭,요청높이;
@@ -39,14 +39,14 @@ int njizi_ebe_dị̀anyā_gosịpụta(unsigned mmèm){
 }
 static uint32_t taịlị_nchịkọta(unsigned 가로,unsigned 세로){
     uint32_t valuu=2166136261u;
-    for(unsigned 세로좌표=세로;세로좌표<세로+16&&세로좌표<높이;세로좌표++)for(unsigned ngakọrịta_x=가로;ngakọrịta_x<가로+32&&ngakọrịta_x<너비;ngakọrịta_x++)valuu=(valuu^보드화면읽기(ngakọrịta_x,세로좌표))*16777619u;
+    for(unsigned 세로좌표=세로;세로좌표<세로+16&&세로좌표<Ogo_Ogologo;세로좌표++)for(unsigned ngakọrịta_x=가로;ngakọrịta_x<가로+32&&ngakọrịta_x<obosara;ngakọrịta_x++)valuu=(valuu^보드화면읽기(ngakọrịta_x,세로좌표))*16777619u;
     return valuu;
 }
 static void 화면요청(const unsigned char *자료위치){
     요청가로=읽기16(자료위치+2);요청세로=읽기16(자료위치+4);요청폭=읽기16(자료위치+6);요청높이=읽기16(자료위치+8);
-    if(요청가로>=너비||요청세로>=높이)요청폭=요청높이=0;
-    if(요청폭>너비-요청가로&&요청가로<너비)요청폭=너비-요청가로;
-    if(요청높이>높이-요청세로&&요청세로<높이)요청높이=높이-요청세로;
+    if(요청가로>=obosara||요청세로>=Ogo_Ogologo)요청폭=요청높이=0;
+    if(요청폭>obosara-요청가로&&요청가로<obosara)요청폭=obosara-요청가로;
+    if(요청높이>Ogo_Ogologo-요청세로&&요청세로<Ogo_Ogologo)요청높이=Ogo_Ogologo-요청세로;
     타일수=타일자리=0;
     if(요청폭&&요청높이)for(unsigned 세로좌표=요청세로/16;세로좌표<=(요청세로+요청높이-1)/16;세로좌표++)for(unsigned ngakọrịta_x=요청가로/32;ngakọrịta_x<=(요청가로+요청폭-1)/32;ngakọrịta_x++){
         unsigned 자리=세로좌표*60+ngakọrịta_x;uint32_t nchịkọta_valuu=taịlị_nchịkọta(ngakọrịta_x*32,세로좌표*16);
@@ -56,7 +56,7 @@ static void 화면요청(const unsigned char *자료위치){
 }
 static void zìga_taịlị(void){
     unsigned 자리=바뀐타일[타일자리++],가로=(자리%60)*32,세로=(자리/60)*16;
-    unsigned 끝가로=가로+32,끝세로=세로+16;if(끝가로>너비)끝가로=너비;if(끝세로>높이)끝세로=높이;
+    unsigned 끝가로=가로+32,끝세로=세로+16;if(끝가로>obosara)끝가로=obosara;if(끝세로>Ogo_Ogologo)끝세로=Ogo_Ogologo;
     /* 부분 타일 요청 뒤에도 나머지 화소를 보낸 것으로 처리하지 않는다. */
     int 전부=가로>=요청가로&&세로>=요청세로&&끝가로<=요청가로+요청폭&&끝세로<=요청세로+요청높이;
     if(전부)지난요약[자리]=taịlị_nchịkọta(가로,세로);
@@ -65,8 +65,8 @@ static void zìga_taịlị(void){
     dee_16(출력,가로);dee_16(출력+2,세로);dee_16(출력+4,끝가로-가로);dee_16(출력+6,끝세로-세로);dee_32(출력+8,0);
     출력수=12;보낸수=0;
     for(unsigned 세로좌표=세로;세로좌표<끝세로;세로좌표++)for(unsigned ngakọrịta_x=가로;ngakọrịta_x<끝가로;ngakọrịta_x++){
-        uint32_t 색=보드화면읽기(ngakọrịta_x,세로좌표),valuu=(((색>>16)&255)*빨강최대/255)<<빨강이동|
-            (((색>>8)&255)*초록최대/255)<<초록이동|((색&255)*파랑최대/255)<<파랑이동;
+        uint32_t àgwà=보드화면읽기(ngakọrịta_x,세로좌표),valuu=(((àgwà>>16)&255)*빨강최대/255)<<빨강이동|
+            (((àgwà>>8)&255)*초록최대/255)<<초록이동|((àgwà&255)*파랑최대/255)<<파랑이동;
         for(unsigned 순번=0;순번<pel_ụha;순번++)출력[출력수++]=valuu>>(8*(큰끝?pel_ụha-1-순번:순번));
     }
 }
@@ -92,9 +92,9 @@ void 원격화면살피기(void){
         unsigned 차이=0;for(unsigned 순번=0;순번<16;순번++)차이|=정답[순번]^입력[순번];소비(16);memset(&okwuntughe_valuu,0,sizeof(okwuntughe_valuu));memset(열쇠,0,8);memset(정답,0,16);memset(ọrụ_nsogbu_valuu,0,16);
         dee_32(출력,차이?1:0);출력수=4;보낸수=0;
         if(차이){dee_32(출력+4,19);memcpy(출력+8,"Authentication fail",19);출력수=27;닫을예정=1;}else ebedielu_valuu=4;return;}
-    if(ebedielu_valuu==4&&입력수){소비(1);너비=보드화면너비();높이=보드화면높이();if(!너비||!높이||너비>1920||높이>1080){Mechie();return;}
+    if(ebedielu_valuu==4&&입력수){소비(1);obosara=보드화면너비();Ogo_Ogologo=보드화면높이();if(!obosara||!Ogo_Ogologo||obosara>1920||Ogo_Ogologo>1080){Mechie();return;}
         if(!보드터미널(7)){const unsigned char mmèrème[]={30,2,1,0,0,0,0};원격입력넣기(mmèrème,7);}
-        memset(출력,0,40);dee_16(출력,너비);dee_16(출력+2,높이);출력[4]=32;출력[5]=24;출력[7]=1;
+        memset(출력,0,40);dee_16(출력,obosara);dee_16(출력+2,Ogo_Ogologo);출력[4]=32;출력[5]=24;출력[7]=1;
         dee_16(출력+8,255);dee_16(출력+10,255);dee_16(출력+12,255);출력[14]=16;출력[15]=8;
         const char *Aha="jkoros native";dee_32(출력+20,strlen(Aha));memcpy(출력+24,Aha,strlen(Aha));출력수=24+strlen(Aha);보낸수=0;ebedielu_valuu=5;return;}
     if(ebedielu_valuu!=5||!입력수)return;
@@ -103,13 +103,13 @@ void 원격화면살피기(void){
     if(pinye_otu==2){unsigned 수=읽기16(입력+2);if(수>128){Mechie();return;}필요+=수*4;}
     if(pinye_otu==6){unsigned 수=읽기32(입력+4);if(수>4096){Mechie();return;}필요+=수;}
     if(입력수<필요)return;
-    if(pinye_otu==0){unsigned bit_valuu=입력[4],빨=읽기16(입력+8),초=읽기16(입력+10),파=읽기16(입력+12),빨이=입력[14],초이=입력[15],파이=입력[16];
-        if((bit_valuu!=16&&bit_valuu!=32)||!입력[7]||입력[6]>1||!빨||!초||!파||빨>255||초>255||파>255||빨이>24||초이>24||파이>24||
-           ((uint64_t)빨<<빨이)>((1ull<<bit_valuu)-1)||((uint64_t)초<<초이)>((1ull<<bit_valuu)-1)||((uint64_t)파<<파이)>((1ull<<bit_valuu)-1)){Mechie();return;}
-        pel_ụha=bit_valuu/8;큰끝=입력[6];빨강최대=빨;초록최대=초;파랑최대=파;빨강이동=빨이;초록이동=초이;파랑이동=파이;memset(지난요약,0,sizeof(지난요약));
+    if(pinye_otu==0){unsigned bit_valuu=입력[4],빨=읽기16(입력+8),sekọnd=읽기16(입력+10),파=읽기16(입력+12),빨이=입력[14],초이=입력[15],파이=입력[16];
+        if((bit_valuu!=16&&bit_valuu!=32)||!입력[7]||입력[6]>1||!빨||!sekọnd||!파||빨>255||sekọnd>255||파>255||빨이>24||초이>24||파이>24||
+           ((uint64_t)빨<<빨이)>((1ull<<bit_valuu)-1)||((uint64_t)sekọnd<<초이)>((1ull<<bit_valuu)-1)||((uint64_t)파<<파이)>((1ull<<bit_valuu)-1)){Mechie();return;}
+        pel_ụha=bit_valuu/8;큰끝=입력[6];빨강최대=빨;초록최대=sekọnd;파랑최대=파;빨강이동=빨이;초록이동=초이;파랑이동=파이;memset(지난요약,0,sizeof(지난요약));
     }else if(pinye_otu==3)화면요청(입력);
     else if(pinye_otu==4)원격글쇠(읽기32(입력+4),입력[1]!=0);
-    else if(pinye_otu==5){unsigned ngakọrịta_x=읽기16(입력+2),세로좌표=읽기16(입력+4);if(ngakọrịta_x>=너비)ngakọrịta_x=너비-1;if(세로좌표>=높이)세로좌표=높이-1;
+    else if(pinye_otu==5){unsigned ngakọrịta_x=읽기16(입력+2),세로좌표=읽기16(입력+4);if(ngakọrịta_x>=obosara)ngakọrịta_x=obosara-1;if(세로좌표>=Ogo_Ogologo)세로좌표=Ogo_Ogologo-1;
         if(입력[1])원격글쇠확정();
         unsigned char mmèrème[]={30,1,입력[1],ngakọrịta_x&255,ngakọrịta_x>>8,세로좌표&255,세로좌표>>8};원격입력넣기(mmèrème,sizeof(mmèrème));}
     소비(필요);

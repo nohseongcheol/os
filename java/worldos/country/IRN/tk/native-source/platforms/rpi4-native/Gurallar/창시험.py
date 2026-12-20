@@ -34,7 +34,7 @@ def Bitir():
             기다리기(b'jkoros-native> ',0)
             gabyjak('terminal');ryçag_waka(.3)
             gabyjak('mkdir first; cd first; export NAME=one')
-            iber('vi 첫째.py\n'.encode(),b'NORMAL')
+            iber('vi birinji.py\n'.encode(),b'NORMAL')
             iber('i값 = 21\nprint(baha * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             tamamla_Süýşüriş=time.monotonic()+3
@@ -42,22 +42,22 @@ def Bitir():
             iber(ýarlyk_baha(1),b'TERMINAL FOCUS 2');ryçag_waka(.2)
             assert b'/\r\n' in gabyjak('pwd')
             gabyjak('export NAME=two')
-            iber('vi 둘째.txt\n'.encode(),b'NORMAL')
+            iber('vi ikinji.txt\n'.encode(),b'NORMAL')
             iber('i두 번째 penjire\n'.encode(),b'INSERT')
             iber(bas_düwme(180,12),b'TERMINAL FOCUS 1');ryçag_waka(.2)
             buýruk_reje();iber(b':wq\r')
             assert b'one:/first' in gabyjak('echo "$NAME:$PWD"')
-            assert 'baha = 21\r\nprint(baha * 2)'.encode() in gabyjak('cat 첫째.py')
-            결과=gabyjak('python 첫째.py');assert b'42\r\n' in 결과,결과
+            assert 'baha = 21\r\nprint(baha * 2)'.encode() in gabyjak('cat birinji.py')
+            netije=gabyjak('python birinji.py');assert b'42\r\n' in netije,netije
             # Close the first shell with its actual title-bar X; second editor resumes.
             iber(bas_düwme(560,63),b'TERMINAL FOCUS 2');ryçag_waka(.2)
             buýruk_reje();iber(b':wq\r')
             assert b'two:/' in gabyjak('echo "$NAME:$PWD"')
-            assert '두 번째 penjire'.encode() in gabyjak('cat 둘째.txt')
+            assert '두 번째 penjire'.encode() in gabyjak('cat ikinji.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            iber('vi 둘째.txt\n'.encode(),b'NORMAL');iber(b'xu',b'NORMAL')
+            iber('vi ikinji.txt\n'.encode(),b'NORMAL');iber(b'xu',b'NORMAL')
             iber(b'iX',b'INSERT');buýruk_reje();iber(b':q\r',b'Unsaved')
-            iber(b':q!\r');assert '두 번째 penjire'.encode() in gabyjak('cat 둘째.txt')
+            iber(b':q!\r');assert '두 번째 penjire'.encode() in gabyjak('cat ikinji.txt')
             iber(ýarlyk_baha(1),b'TERMINAL FOCUS 1');ryçag_waka(.2)
             iber(ýarlyk_baha(1),b'TERMINAL FOCUS 3');ryçag_waka(.2)
             iber(ýarlyk_baha(1),b'TERMINAL FOCUS 4');ryçag_waka(.2)

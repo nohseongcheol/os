@@ -11,14 +11,14 @@ import time
 Pozicija = Path(__file__).resolve().parents[1]
 
 
-def 기다리기(검사, 설명, 제한=15):
+def 기다리기(검사, Opis, 제한=15):
     끝 = time.monotonic() + 제한
     while time.monotonic() < 끝:
         mjera = 검사()
         if mjera:
             return mjera
         time.sleep(0.05)
-    raise AssertionError('TIME_VALUE 초과: ' + 설명)
+    raise AssertionError('TIME_VALUE 초과: ' + Opis)
 
 
 def 시험(종류):
@@ -59,15 +59,15 @@ def 시험(종류):
                     raise AssertionError('QEMU 비정상 izaći_program: ' + str(proces_VALUE.returncode))
                 return string_VALUE.encode('utf-8') in LOG_red[Pokreni:]
 
-            def 명령시험(입력, 기대):
+            def 명령시험(Ulaz, 기대):
                 Pokreni = len(LOG_red)
-                직렬.sendall(입력.encode('ascii'))
+                직렬.sendall(Ulaz.encode('ascii'))
                 기다리기(lambda: 포함(기대, Pokreni), 기대)
                 기다리기(lambda: 포함('jkoros> ', Pokreni), 'Naredba 후 프롬프트')
 
             기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
             assert b'JAVA SELFTEST PASS' in LOG_red
-            assert '자바 기계어 jezgro_VALUE Pokreni'.encode() in LOG_red
+            assert 'Java 기계어 jezgro_VALUE Pokreni'.encode() in LOG_red
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')
@@ -89,12 +89,12 @@ def 시험(종류):
             for ključ_VALUE in ('i', 'n', 'f', 'o', 'ret'):
                 monitor_VALUE.sendall(('sendkey ' + ključ_VALUE + ' 30\n').encode())
                 time.sleep(0.09)
-            기다리기(lambda: 포함('embedded subset JVM / polling kernel', Pokreni), 'PS/2 info 입력')
+            기다리기(lambda: 포함('embedded subset JVM / polling kernel', Pokreni), 'PS/2 info Ulaz')
             명령시험('echo ' + 'a' * 150 + '\n', 'a' * 123)
             직렬.sendall(b'halt\n')
             기다리기(lambda: 포함('HALTED'), '정지 Naredba')
             assert b'PANIC' not in LOG_red and b'SELFTEST FAIL' not in LOG_red
-            print('PASS: {} 부팅, Java 자체 시험, 직렬 Naredba, PS/2 입력, dodijeliti_Pohrana/vratiti_mjera, 정지'.format(종류))
+            print('PASS: {} 부팅, Java 자체 시험, 직렬 Naredba, PS/2 Ulaz, dodijeliti_Pohrana/vratiti_mjera, 정지'.format(종류))
             return LOG_red.decode('utf-8', 'replace')
         finally:
             직렬.close()

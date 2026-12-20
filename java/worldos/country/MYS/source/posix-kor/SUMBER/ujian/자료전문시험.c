@@ -21,11 +21,11 @@ int main(int 인수개수, char **argumen_Senarai) {
     tentu_sahkan(ikat_e_mel(peserta_VALUE, (struct sockaddr *)&setempat_Skop, sizeof setempat_Skop) == 0);
     tentu_sahkan(통신주소읽기(peserta_VALUE, (struct sockaddr *)&setempat_Skop, &kepanjangan_VALUE) == 0 && ntohs(setempat_Skop.sin_port) >= 49152);
     tentu_sahkan(ikat_e_mel(peserta_VALUE, (struct sockaddr *)&setempat_Skop, sizeof setempat_Skop) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    tentu_sahkan(bind(둘째, (struct sockaddr *)&setempat_Skop, sizeof setempat_Skop) == -1 && errno == EADDRINUSE);
-    tentu_sahkan(close(둘째) == 0);
-    둘째 = dup(peserta_VALUE);
-    tentu_sahkan(close(peserta_VALUE) == 0); peserta_VALUE = 둘째;
+    int kedua = socket(AF_INET, SOCK_DGRAM, 0);
+    tentu_sahkan(bind(kedua, (struct sockaddr *)&setempat_Skop, sizeof setempat_Skop) == -1 && errno == EADDRINUSE);
+    tentu_sahkan(close(kedua) == 0);
+    kedua = dup(peserta_VALUE);
+    tentu_sahkan(close(peserta_VALUE) == 0); peserta_VALUE = kedua;
     rakan_VALUE.sin_family = AF_INET; rakan_VALUE.sin_port = 망차례짧은수(nombor_port);
     tentu_sahkan(hurai_rangkaian_e_mel(AF_INET, "10.0.2.2", &rakan_VALUE.sin_addr) == 1);
     struct timeval tunggu_VALUE = {0, 200000};

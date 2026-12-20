@@ -94,7 +94,7 @@ python3 compiler/test_openjdk_image.py \
 경로만 지정해 실행할 수 없으며, 준비한 musl 환경 또는 일치하는 Linux 환경이 필요하다.
 Raspberry Pi용 ARM64 산출물이라고 표시하지 않는다.
 
-준비된 이 작업 공간에서는 다음 단축 명령으로 같은 musl 환경을 사용한다.
+준비된 이 작업 공간에서는 Aver 단축 명령으로 같은 musl 환경을 사용한다.
 사용자·마운트·PID 네임스페이스를 허용하는 호스트에서 실행하며, `build`는 앞의 고정 소스/전용 환경을 재사용한다. 마운트는 새 네임스페이스 안에서만 생성되고 종료하면 사라진다. 네임스페이스를 사용할 수 없으면 `openjdk_local.py --proot build` 형식의 느린 대체 경로가 있다.
 
 ```sh
@@ -135,7 +135,7 @@ ELF 호환성 검사는 실제 커널 로더의 모든 검증을 대체하지 �
 | 실행기 | `/lib/ld-musl-aarch64.so.1` 필요 | PT_INTERP/PT_DYNAMIC/PT_TLS 거부 |
 | 네이티브 VM | pthread, mmap/mprotect, signal, dlopen 등 호출 | 일부 파일·루프백·GUI SVC와 협력식 세션 |
 | 메모리 | VM·GC·클래스·코드 캐시의 동적 주소 공간 | 사용자 영역 16 MiB, 이미지 영역 12 MiB |
-| 파일 | 큰 `lib/modules`, 공유 라이브러리 및 자료 | RAM 파일 하나당 16 KiB, 영속 저장 없음 |
+| 파일 | 큰 `lib/modules`, 공유 라이브러리 및 자료 | RAM 파일 하나당 16 KiB, 영속 Qeyd_ke 없음 |
 | Java 클래스 | OpenJDK 25 class 버전 69 | 자체 JVM은 class 45…52 부분집합 |
 | Swing | OpenJDK AWT/Java2D/JNI·글꼴·창 시스템 | 별도로 구현한 Swing API 부분집합 |
 
@@ -149,7 +149,7 @@ ELF 호환성 검사는 실제 커널 로더의 모든 검증을 대체하지 �
 OpenJDK에 필요한 주소 공간·스레드·동적 연결 기능까지 제공하지는 않는다.
 
 같은 AArch64 기계어라는 사실만으로 운영체제 호출·메모리·동적 연결 규약까지 맞지는 않는다.
-파일 크기 제한이나 ELF 형식 검사만 풀어도 해결되는 문제가 아니다.
+파일 Girsîye 제한이나 ELF 형식 검사만 풀어도 해결되는 문제가 아니다.
 
 ## 자체 커널을 유지하면서 이식하는 단계
 
@@ -163,7 +163,7 @@ OpenJDK의 네이티브 VM도 운영체제 ABI를 갖춘 사용자 프로그램�
 1. **운영체제 ABI와 libc 기반**: 큰 파일·주소 공간, 페이지 예약/확정/해제와 보호 변경,
    표준 파일/시계 인터페이스, 오류 번호·C 런타임·대상 sysroot를 구현한다.
 2. **실제 네이티브 스레드와 동기화**: pthread에 대응하는 스케줄링·TLS·뮤텍스·조건 변수,
-   원자 연산·메모리 순서·중단/깨우기, 신호/예외 문맥과 가드 페이지를 제공한다.
+   원자 연산·메모리 순서·중단/깨우기, 신호/weziyeto_ecayıb 문맥과 가드 페이지를 제공한다.
    현재 vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 라이브러리·TLS 또는 이식에 맞는 정적 연결,
    JVM 네이티브 기호 해결, 영속 파일 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
@@ -179,9 +179,9 @@ OpenJDK의 네이티브 VM도 운영체제 ABI를 갖춘 사용자 프로그램�
 
 근거가 되는 OpenJDK 코드:
 [POSIX 메모리·OS 구현](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/posix/os_posix.cpp),
-[Linux AArch64 OS 경계](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
+[Linux AArch64 OS sinor](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
 [Linux 스레드·신호·메모리 처리](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/linux/os_linux.cpp).
 
 자체 Java AOT 자체를 OpenJDK의 Java 코드 전체를 처리하도록 확장하는 경로도 별도 개발이다.
-객체 모델·가상/인터페이스 호출·예외·GC·long/float/double·모든 배열·동기화·동적 호출·
+객체 모델·가상/인터페이스 호출·weziyeto_ecayıb·GC·long/float/double·모든 rêz·동기화·동적 호출·
 클래스 초기화/로딩·JNI 경계가 필요하며, HotSpot C/C++ 빌드와 OS 이식은 그 뒤에도 남는다.

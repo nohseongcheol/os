@@ -12,12 +12,12 @@ public class grafik_artış_test {
             System.out.println("JKOROS_VNC_INPUT_PASS");
             Pencere.dispose();
             try {
-                Class.forName("인사").getMethod("main", String[].class)
+                Class.forName("Selamlama").getMethod("main", String[].class)
                         .invoke(null, (Object) new String[0]);
                 SwingUtilities.invokeLater(() -> {
                     for (Window hedef : Window.getWindows()) {
                         if (hedef instanceof JFrame && hedef.isVisible()
-                                && ((JFrame) hedef).getTitle().equals("다국어 인사")) {
+                                && ((JFrame) hedef).getTitle().equals("다국어 Selamlama")) {
                             hedef.toFront();
                             new Thread(() -> {
                                 try {
@@ -32,7 +32,7 @@ public class grafik_artış_test {
                             return;
                         }
                     }
-                    throw new AssertionError("인사 창이 표시되지 않았습니다");
+                    throw new AssertionError("Selamlama 창이 표시되지 않았습니다");
                 });
             } catch (Exception hata) {
                 throw new RuntimeException(hata);
@@ -41,10 +41,10 @@ public class grafik_artış_test {
     }
 
     public static void main(String[] bağımsız_değişkenler) throws Exception {
-        if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 화면 없음");
+        if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 ekran 없음");
         SwingUtilities.invokeAndWait(() -> {
             Pencere = new JFrame("QEMU 키보드·마우스 sınamalar");
-            JButton düğme = new JButton("한글 화면 · 이 단추를 누르고 K를 artış_değer");
+            JButton düğme = new JButton("한글 ekran · 이 단추를 누르고 K를 artış_değer");
             düğme.addActionListener(Olay -> { bas_değer = true; doğrulamak(); });
             Pencere.getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
                     .put(KeyStroke.getKeyStroke('k'), "키시험");

@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.nio.file.Path;
 import java.awt.GraphicsEnvironment;
 import javax.swing.*;

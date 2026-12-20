@@ -5,17 +5,17 @@ package 한국어.자체;
 public final class 전문통로 {
     private final java.net.DatagramSocket 표준종단;
     private 전문통로(int 접속번호) throws 입출력예외 {
-        try { 표준종단 = 통신.열기(접속번호);
+        try { 표준종단 = 통신.Opna(접속번호);
         } catch (java.io.IOException Brek) { throw 예외변환.입출력(Brek); }
         catch (RuntimeException Brek) { throw 예외변환.실행(Brek); }
     }
-    public static 전문통로 열기(int 접속번호) throws 입출력예외 {
+    public static 전문통로 Opna(int 접속번호) throws 입출력예외 {
         try { return new 전문통로(접속번호);
         } catch (java.io.IOException Brek) { throw 예외변환.입출력(Brek); }
         catch (RuntimeException Brek) { throw 예외변환.실행(Brek); }
     }
-    public void 보내기(String 주소, int 접속번호, String 자료) throws 입출력예외 {
-        try { 통신.보내기(표준종단, 주소, 접속번호, 자료);
+    public void 보내기(String 주소, int 접속번호, String dáta) throws 입출력예외 {
+        try { 통신.보내기(표준종단, 주소, 접속번호, dáta);
         } catch (java.io.IOException Brek) { throw 예외변환.입출력(Brek); }
         catch (RuntimeException Brek) { throw 예외변환.실행(Brek); }
     }
@@ -24,12 +24,12 @@ public final class 전문통로 {
         } catch (java.io.IOException Brek) { throw 예외변환.입출력(Brek); }
         catch (RuntimeException Brek) { throw 예외변환.실행(Brek); }
     }
-    public void 대기시간(int 밀리초) throws 입출력예외 {
-        try { 통신.대기시간(표준종단, 밀리초);
+    public void 대기시간(int millisekund) throws 입출력예외 {
+        try { 통신.대기시간(표준종단, millisekund);
         } catch (java.io.IOException Brek) { throw 예외변환.입출력(Brek); }
         catch (RuntimeException Brek) { throw 예외변환.실행(Brek); }
     }
     public int 접속번호() { return 표준종단.getLocalPort(); }
     public boolean 닫힘() { return 표준종단.isClosed(); }
-    public void 닫기() { 통신.닫기(표준종단); }
+    public void Lat_aftur() { 통신.Lat_aftur(표준종단); }
 }

@@ -7,7 +7,7 @@ try:
         raise AssertionError("비어 있는 전문 대기에서 예외가 필요합니다.")
     except kerfi_villa as Villa:
         assert Villa.INDEX == 다시시도오류
-        assert Villa.설명 == "stýrikerfi 작업에 실패했습니다."
+        assert Villa.Lýsing == "stýrikerfi 작업에 실패했습니다."
         úttak("Íslenska 전문 undantekning sannprófa")
 finally:
     loka_Net(endastöð)

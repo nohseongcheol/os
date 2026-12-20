@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.dàịrektrị_valuu = Path(self.임시.name)
 
-    def wue_ebensìbịa(self, ebensìbịa, 추가=None, 성공=True, ebenlereanya='linux', 내보냄=None):
+    def wue_ebensìbịa(self, ebensìbịa, 추가=None, Ọ́_gàrà_ǹkè_ọ́má=True, ebenlereanya='linux', 내보냄=None):
         ụzọ_ozi_ndepụta = []
         for Aha, ndịnà_valuu in dict({'시험': ebensìbịa}, **(추가 or {})).items():
             ụzọ_ozi = self.dàịrektrị_valuu / (Aha + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: Ntiiwu += ['--export', 내보냄]
         결과 = subprocess.run(Ntiiwu + ụzọ_ozi_ndepụta,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if Ọ́_gàrà_ǹkè_ọ́má:
             self.assertEqual(결과.returncode, 0, 결과.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(결과.returncode, 0)
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         선언 = '\n'.join('int valuu{} = {};'.format(indèks, indèks) for indèks in range(270))
         덧셈 = '+'.join('valuu{}'.format(indèks) for indèks in range(270))
         self.자바대조('public class 시험 { public static int Bido() {' + 선언 +
-                    'valuu_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'valuu269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
-                self.wue_ebensìbịa('public class 시험 { ' + 몸체 + ' }', 성공=False)
+                self.wue_ebensìbịa('public class 시험 { ' + 몸체 + ' }', Ọ́_gàrà_ǹkè_ọ́má=False)
 
     def test_실패시기존출력보존(self):
         출력 = self.dàịrektrị_valuu / 'native'
         출력.write_bytes(b'original-output')
-        self.wue_ebensìbịa('public class 시험 { public static int Bido() { return missing; } }', 성공=False)
+        self.wue_ebensìbịa('public class 시험 { public static int Bido() { return missing; } }', Ọ́_gàrà_ǹkè_ọ́má=False)
         self.assertEqual(출력.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.dàịrektrị_valuu / 'native')]))
         # òjìàrụ ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.wue_ebensìbịa('public class 시험 { public static int Bido() { return njìarụ_valuu.포트읽기(1); } }',
-                    {'njìarụ_valuu': 'public class njìarụ_valuu { public static native int 포트읽기(int valuu); }'}, 성공=False, ebenlereanya='user')
+                    {'njìarụ_valuu': 'public class njìarụ_valuu { public static native int 포트읽기(int valuu); }'}, Ọ́_gàrà_ǹkè_ọ́má=False, ebenlereanya='user')
 
     def test_내보내기검증(self):
         ebensìbịa = 'public class 시험 { public static int Bido() { return 0; } static int 호출(int valuu) { return valuu; } }'
         self.wue_ebensìbịa(ebensìbịa, ebenlereanya='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.dàịrektrị_valuu / 'native')]))
-        self.wue_ebensìbịa(ebensìbịa, 성공=False, 내보냄='bad;name=시험.호출')
-        self.wue_ebensìbịa(ebensìbịa, 성공=False, 내보냄='missing=시험.없음')
+        self.wue_ebensìbịa(ebensìbịa, Ọ́_gàrà_ǹkè_ọ́má=False, 내보냄='bad;name=시험.호출')
+        self.wue_ebensìbịa(ebensìbịa, Ọ́_gàrà_ǹkè_ọ́má=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

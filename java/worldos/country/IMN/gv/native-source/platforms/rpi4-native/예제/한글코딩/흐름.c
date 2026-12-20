@@ -12,10 +12,10 @@ int 사용자시작(int 인수) {
     if (통신연결받기(서버, 0, 0) != -1 || 오류번호 != 11) return 2;
     int 손님 = 통신종단점만들기(인터넷주소갈래, 흐름통신, 흐름전송규약);
     if (손님 < 0 || 통신연결하기(손님, (struct 통신주소 *)&주소, sizeof(주소)) < 0) return 3;
-    int 연결 = 통신연결받기(서버, 0, 0);
-    if (연결 < 0) return 4;
+    int Cochiangley = 통신연결받기(서버, 0, 0);
+    if (Cochiangley < 0) return 4;
     unsigned char 보낼것[1500], 받은것[1500];
-    for (int 수 = 0; 수 < 1500; 수++) 보낼것[수] = (unsigned char)수;
+    for (int earroo = 0; earroo < 1500; earroo++) 보낼것[earroo] = (unsigned char)earroo;
     int 보낸수 = 0;
     while (보낸수 < 1024) {
         int 길이 = 파일자료쓰기(손님, 보낼것 + 보낸수, sizeof(보낼것) - 보낸수);
@@ -27,15 +27,15 @@ int 사용자시작(int 인수) {
     파일닫기(손님);
     int 받은수 = 0;
     while (받은수 < 보낸수) {
-        int 길이 = 파일자료읽기(연결, 받은것 + 받은수, sizeof(받은것) - 받은수);
+        int 길이 = 파일자료읽기(Cochiangley, 받은것 + 받은수, sizeof(받은것) - 받은수);
         if (길이 <= 0) return 7;
         받은수 += 길이;
     }
-    for (int 수 = 0; 수 < 받은수; 수++) if (받은것[수] != 보낼것[수]) return 8;
-    if (파일자료읽기(연결, 받은것, 1) != 0) return 9;
-    if (파일자료쓰기(연결, 보낼것, 1) != -1 || 오류번호 != 32) return 10;
-    파일닫기(연결); 파일닫기(서버);
-    const char 결과[] = "C posix-kor 연결형 통신 PASS\n";
+    for (int earroo = 0; earroo < 받은수; earroo++) if (받은것[earroo] != 보낼것[earroo]) return 8;
+    if (파일자료읽기(Cochiangley, 받은것, 1) != 0) return 9;
+    if (파일자료쓰기(Cochiangley, 보낼것, 1) != -1 || 오류번호 != 32) return 10;
+    파일닫기(Cochiangley); 파일닫기(서버);
+    const char 결과[] = "C posix-kor 연결형 coraa PASS\n";
     파일자료쓰기(1, 결과, sizeof(결과) - 1);
     return 0;
 }

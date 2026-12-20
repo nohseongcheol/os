@@ -20,9 +20,9 @@ from local_input import create
 def EXACT_VALUE(소켓, Saiz):
     data = bytearray()
     while len(data) < Saiz:
-        조각 = 소켓.recv(Saiz - len(data))
-        if not 조각: raise EOFError()
-        data.extend(조각)
+        serpih = 소켓.recv(Saiz - len(data))
+        if not serpih: raise EOFError()
+        data.extend(serpih)
     return bytes(data)
 
 
@@ -127,7 +127,7 @@ class CONNECT_meja:
         이전단추=0
         try:
             pelayan_VALUE.connect(str(LALUAN))
-            # 초기 협상은 순서대로 끝낸다. 이후 출력 가닥만 클라이언트에 쓴다.
+            # 초기 협상은 순서대로 끝낸다. 이후 output 가닥만 클라이언트에 쓴다.
             klien.sendall(EXACT_VALUE(pelayan_VALUE,12))
             nombor_versi=EXACT_VALUE(klien,12)
             if nombor_versi not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
@@ -153,10 +153,10 @@ class CONNECT_meja:
                             if Tersembunyi_VALUE:klien.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             klien.sendall(bytes([bidang_VALUE])+머리)
                             for _ in range(pemasukan_COUNT):
-                                segi_empat_tepat=EXACT_VALUE(pelayan_VALUE,12);가로,Menegak_jawatan,폭,높이,pengekodan_VALUE=struct.unpack('>HHHHi',segi_empat_tepat)
+                                segi_empat_tepat=EXACT_VALUE(pelayan_VALUE,12);가로,Menegak_jawatan,폭,tinggi,pengekodan_VALUE=struct.unpack('>HHHHi',segi_empat_tepat)
                                 if pengekodan_VALUE!=0:raise ValueError('unexpected framebuffer encoding: '+str(pengekodan_VALUE))
                                 klien.sendall(segi_empat_tepat)
-                                남음=폭*높이*화소바이트
+                                남음=폭*tinggi*화소바이트
                                 while 남음:
                                     data=EXACT_VALUE(pelayan_VALUE,min(남음,65536));klien.sendall(data);남음-=len(data)
                         elif bidang_VALUE==1:
@@ -208,7 +208,7 @@ class CONNECT_meja:
                     if pemasukan_COUNT>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(pemasukan_COUNT)+'i',EXACT_VALUE(klien,pemasukan_COUNT*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 nilai_lalai Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 skrin 중계는 nilai_lalai Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     teks_jasad=struct.pack('>BHi',0,1,0)
                 elif bidang_VALUE in (3,150): teks_jasad=EXACT_VALUE(klien,9)
                 elif bidang_VALUE==248:

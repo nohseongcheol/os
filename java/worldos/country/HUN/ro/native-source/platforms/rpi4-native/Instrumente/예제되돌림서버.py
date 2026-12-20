@@ -14,13 +14,13 @@ class ecou_Servere:
             def handle(자신):
                 자신.request.settimeout(5);date=bytearray()
                 while b'\n' not in date and len(date)<=512:
-                    조각=자신.request.recv(512)
-                    if not 조각:return
-                    date.extend(조각)
+                    crâmpei=자신.request.recv(512)
+                    if not crâmpei:return
+                    date.extend(crâmpei)
                 수신됨.append(('tcp',bytes(date)));자신.request.sendall(date)
         class diagramă_informații_handle_cerere(socketserver.BaseRequestHandler):
             def handle(자신):
-                date,소켓=자신.request;수신됨.append(('udp',date));소켓.sendto(date,자신.client_address)
+                date,Socket=자신.request;수신됨.append(('udp',date));Socket.sendto(date,자신.client_address)
         자신.conexiune_control=socketserver.ThreadingTCPServer(('127.0.0.1',TCP_muta),handle_conexiune_cerere)
         try:자신.diagramă_informații_control=socketserver.ThreadingUDPServer(('127.0.0.1',UDP_muta),diagramă_informații_handle_cerere)
         except Exception:자신.conexiune_control.server_close();raise

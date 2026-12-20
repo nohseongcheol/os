@@ -44,7 +44,7 @@ public class 그래픽입력시험 {
         if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 화면 없음");
         SwingUtilities.invokeAndWait(() -> {
             विंडो = new JFrame("QEMU 키보드·마우스 시험");
-            JButton बटन = new JButton("한글 화면 · 이 단추를 누르고 K를 입력");
+            JButton बटन = new JButton("한글 화면 · 이 단추를 누르고 K를 आदान");
             बटन.addActionListener(प्रसंग -> { 누름 = true; पुनर्तपासणी_करची(); });
             विंडो.getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
                     .put(KeyStroke.getKeyStroke('k'), "키시험");

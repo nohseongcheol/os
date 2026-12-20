@@ -11,3 +11,5 @@ int пайдаланушы_басы(int 전달값) {
 }
 void *memset(void *деректер_лауазым, int мән, size_t 항목수) { unsigned char *тағайындау_деректер = деректер_лауазым; while (항목수--) *тағайындау_деректер++ = мән; return деректер_лауазым; }
 void *memcpy(void *тағайындау_деректер, const void *жол_деректер, size_t 항목수) { unsigned char *첫째값 = тағайындау_деректер; const unsigned char *둘째값 = жол_деректер; while (항목수--) *첫째값++ = *둘째값++; return тағайындау_деректер; }
+
+extern __typeof__(пайдаланушы_басы) user_start __attribute__((alias("пайдаланушы_басы")));

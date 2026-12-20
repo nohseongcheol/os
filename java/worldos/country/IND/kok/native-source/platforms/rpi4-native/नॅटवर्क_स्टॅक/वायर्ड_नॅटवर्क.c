@@ -253,8 +253,8 @@ void 유선망살피기(struct netif *मोबायल_मोल) {
         सिंक्रोनायझ();
         uint32_t स्थिती_मोल_e10195a1 = 유선저장기(GENET_RX_DESC_STATUS(स्थिती_INDEX));
         unsigned लांबाय_मोल = (स्थिती_मोल_e10195a1 & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((स्थिती_मोल_e10195a1 & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || लांबाय_मोल < 16 || लांबाय_मोल > 1538) वायर्ड_मोल.집계[4]++;
+        uint32_t शीम = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((स्थिती_मोल_e10195a1 & (शीम | GENET_RX_DESC_STATUS_RX_ERROR)) != शीम || लांबाय_मोल < 16 || लांबाय_मोल > 1538) वायर्ड_मोल.집계[4]++;
         else {
             नितळ_कॅश(वायर्ड_मोल.받기[स्थिती_INDEX], लांबाय_मोल, 1);
             struct pbuf *डेटा = pbuf_alloc(PBUF_RAW, लांबाय_मोल - 2, PBUF_POOL);

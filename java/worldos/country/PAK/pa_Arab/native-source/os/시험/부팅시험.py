@@ -14,14 +14,14 @@ import time
 def 기다리기(검사, 설명, 제한=15):
     끝 = time.monotonic() + 제한
     while time.monotonic() < 끝:
-        결과 = 검사()
-        if 결과:
-            return 결과
+        نَتِیجَہ = 검사()
+        if نَتِیجَہ:
+            return نَتِیجَہ
         time.sleep(0.05)
     raise AssertionError('시간 초과: ' + 설명)
 
 
-def 시험(종류):
+def 시험(قسم):
     with tempfile.TemporaryDirectory(prefix='jkoros-boot-test-') as 임시:
         임시 = Path(임시)
         직렬경로 = 임시 / 'serial.sock'
@@ -29,7 +29,7 @@ def 시험(종류):
         حکم = ['qemu-system-i386', '-m', '64M', '-display', 'none', '-no-reboot',
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(مانیٹر_راہ) + ',server,nowait']
-        حکم += ['-kernel', str(위치 / 'build/kernel.elf')] if 종류 == 'elf' else [
+        حکم += ['-kernel', str(위치 / 'build/kernel.elf')] if قسم == 'elf' else [
             '-cdrom', str(위치 / 'build/kernel.iso'), '-boot', 'd']
         # 직렬 클라이언트가 연결되기 전에 출력이 유실되지 않도록 CPU를 일시 정지한다.
         حکم += ['-S']
@@ -65,9 +65,9 @@ def 시험(종류):
                 기다리기(lambda: 포함(기대, چلاؤ), 기대)
                 기다리기(lambda: 포함('jkoros> ', چلاؤ), 'حکم 후 프롬프트')
 
-            기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
+            기다리기(lambda: 포함('READY'), قسم + ' 부팅')
             assert b'JAVA SELFTEST PASS' in لاگ_صف
-            assert '자바 기계어 کرنل_قدر چلاؤ'.encode() in لاگ_صف
+            assert 'Java 기계어 کرنل_قدر چلاؤ'.encode() in لاگ_صف
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')
@@ -94,7 +94,7 @@ def 시험(종류):
             직렬.sendall(b'halt\n')
             기다리기(lambda: 포함('HALTED'), '정지 حکم')
             assert b'PANIC' not in لاگ_صف and b'SELFTEST FAIL' not in لاگ_صف
-            print('PASS: {} 부팅, Java 자체 시험, 직렬 حکم, PS/2 입력, مختص_کرو_ذخیرہ/반환, 정지'.format(종류))
+            print('PASS: {} 부팅, Java 자체 시험, 직렬 حکم, PS/2 입력, مختص_کرو_ذخیرہ/반환, 정지'.format(قسم))
             return لاگ_صف.decode('utf-8', 'replace')
         finally:
             직렬.close()
@@ -108,5 +108,5 @@ def 시험(종류):
 
 
 if __name__ == '__main__':
-    결과 = {종류: 시험(종류) for 종류 in ('elf', 'iso')}
-    (위치 / 'build/부팅시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    نَتِیجَہ = {قسم: 시험(قسم) for قسم in ('elf', 'iso')}
+    (위치 / 'build/부팅시험.json').write_text(json.dumps(نَتِیجَہ, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

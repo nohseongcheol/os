@@ -25,7 +25,7 @@ def үтәргә_команда():
     # булдыру AOT C·어셈블리·공개 SDK가 공유하는 바이너리 ялгау 이름만 유지한다.
     머리 = ['/* Татарча чыганак_агач 이름과 기존 машина ялгау бирем_VALUE_102996da. 자동 булдыру: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
-    머리 += ['#define '+새이름+' '+옛이름 for 옛이름,새이름 in sorted(тоташу_таблица.items())]
+    머리 += ['#define '+Яңа_исем+' '+옛이름 for 옛이름,Яңа_исем in sorted(тоташу_таблица.items())]
     머리 += ['#endif','']
     (экранга_җибәрү_тамыр/'명명/기계연결이름.h').write_text('\n'.join(머리))
     Үзгәрешләр_Исемлек = defaultdict(dict)
@@ -36,12 +36,12 @@ def үтәргә_команда():
     игътибар_итмәү_VALUE = []
     for Birem,үзгәртү_VALUE in Үзгәрешләр_Исемлек.items():
         Yul = Path(Birem); 원본 = Yul.read_bytes(); мәгълүмат = 원본
-        for OFFSET_VALUE,(옛이름,새이름) in sorted(үзгәртү_VALUE.items(),reverse=True):
+        for OFFSET_VALUE,(옛이름,Яңа_исем) in sorted(үзгәртү_VALUE.items(),reverse=True):
             끝 = OFFSET_VALUE+len(옛이름.encode())
             if 원본[OFFSET_VALUE:끝] != 옛이름.encode():
                 игътибар_итмәү_VALUE.append((str(Yul.relative_to(экранга_җибәрү_тамыр)),OFFSET_VALUE,옛이름));continue
-            мәгълүмат = мәгълүмат[:OFFSET_VALUE]+새이름.encode()+мәгълүмат[끝:]
-            LOG_юл.append('{}\t{}\t{}\t{}'.format(Yul.relative_to(экранга_җибәрү_тамыр),OFFSET_VALUE,옛이름,새이름))
+            мәгълүмат = мәгълүмат[:OFFSET_VALUE]+Яңа_исем.encode()+мәгълүмат[끝:]
+            LOG_юл.append('{}\t{}\t{}\t{}'.format(Yul.relative_to(экранга_җибәрү_тамыр),OFFSET_VALUE,옛이름,Яңа_исем))
         Yul.write_bytes(мәгълүмат)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')

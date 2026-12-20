@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 부팅 정보 조회와 4KiB 고정 크기 작업 구역 할당/반환. 일반 물리 쪽 관리자는 아니다. */
+/** 부팅 informaceja 조회와 4KiB 고정 Mārs 작업 구역 할당/반환. 일반 물리 쪽 관리자는 아니다. */
 public final class 기억공간 {
     static int[] 구역 = new int[8192];
     static int[] 사용 = new int[8];
@@ -10,9 +10,9 @@ public final class 기억공간 {
     }
 
     static int 위쪽기억크기() {
-        int 정보 = 장치.부팅정보();
-        if (장치.부팅표식() != 0x2badb002 || 정보 == 0 || (정수읽기(정보) & 1) == 0) return -1;
-        return 정수읽기(정보 + 8);
+        int informaceja = 장치.부팅정보();
+        if (장치.부팅표식() != 0x2badb002 || informaceja == 0 || (정수읽기(informaceja) & 1) == 0) return -1;
+        return 정수읽기(informaceja + 8);
     }
 
     static int 할당() {

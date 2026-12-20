@@ -1,7 +1,7 @@
 # 외부 배포용 압축과 복원
 
 Ubuntu x86_64에서 프로젝트 루트의 `./pack.sh`를 실행한다.
-`dist/jkoros-source.tar.xz`, 체크섬 파일, 독립 실행 가능한 `dist/unpack.sh`가 생성된다.
+`dist/jkoros-source.tar.xz`, 체크섬 Файла, 독립 실행 가능한 `dist/unpack.sh`가 생성된다.
 원본 캐시, 소스, 사용자 디스크는 삭제하거나 변경하지 않는다. 압축파일은 2 GB를
 넘으면 생성에 실패한다. 출력 경로는 `./pack.sh /경로/jkoros-source.tar.xz`로 지정한다.
 
@@ -16,10 +16,10 @@ make -C /원하는/새/경로/jkoros rpi-image
 
 기본 동작은 압축 해제 후 의존성 자동 다운로드와 준비까지다. Ubuntu 빌드 도구가
 없으면 `sudo apt-get`으로 설치하며 관리자 암호가 필요할 수 있다. 외부 소스의
-SHA-256을 확인하고 ARM64 SDK/Linux 실행 환경, 호스트 도구와 JRE를 준비한다.
+SHA-256을 확인하고 ARM64 SDK/Linux 실행 перьфпяль, 호스트 도구와 JRE를 준비한다.
 새 폴더의 위치를 기준으로 실행하므로 `/home/user` 경로를 만들 필요가 없다.
 
-자체 ARM64 커널만 개발한다면 `--profile native`로 GUI/Linux 실행 환경 준비를
+자체 ARM64 커널만 개발한다면 `--profile native`로 GUI/Linux 실행 перьфпяль 준비를
 생략할 수 있다. 빌드 도구가 이미 설치되어 있으면 `--no-host-install`을 추가한다.
 `--no-prepare`는 다운로드하지 않고 소스만 검사할 때 쓰는 명시적 선택이다.
 

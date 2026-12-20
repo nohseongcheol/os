@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""фактично_дані raspi4b запуск_машини, UART 입력, 재실행, framebuffer 픽셀을 검사한다."""
+"""фактично_дані raspi4b запуск_машини, UART вхід, 재실행, framebuffer 픽셀을 검사한다."""
 import hashlib
 import json
 from pathlib import Path
@@ -47,15 +47,15 @@ def запустити():
                        '안녕하세요 · 日本語 · العربية · 😀'.encode('utf-8'), b'NATIVE READY']
             for маркер in 확인표시들:
                 assert маркер in транскрипт, маркер
-            # GTK 없는 чинний_елемент 호스트에서도 VNC로 фактично_дані GUI를 볼 수 있어야 한다.
+            # GTK 없는 чинний_елемент 호스트에서도 VNC로 фактично_дані GUI를 볼 числівник 있어야 한다.
             with socket.socket(socket.AF_UNIX) as 화면접속자:
                 화면접속자.settimeout(5); 화면접속자.connect(str(Path(작업경로) / 'vnc.sock'))
                 def 정확한값(Розмір):
                     результат = b''
                     while len(результат) < Розмір:
-                        조각 = 화면접속자.recv(Розмір - len(результат))
-                        if not 조각: raise AssertionError('VNC disconnected')
-                        результат += 조각
+                        фрагмент = 화면접속자.recv(Розмір - len(результат))
+                        if not фрагмент: raise AssertionError('VNC disconnected')
+                        результат += фрагмент
                     return результат
                 assert 정확한값(12) == b'RFB 003.008\n'
                 화면접속자.sendall(b'RFB 003.008\n')
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             оболонка('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             малювання_шлях = 출력결과 / 'java-framebuffer'; малювання_шлях.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(Дії_корінь / 'dist/jkoros-native-korean.jar'), '-d', str(малювання_шлях), str(Дії_корінь / 'випробування/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(Дії_корінь / 'dist/jkoros-native-korean.jar'), '-d', str(малювання_шлях), str(Дії_корінь / 'випробування/Java/화면시험.java')])
             передавати_Файли('화면시험.class', (малювання_шлях / '화면시험.class').read_bytes())
-            оболонка('java 화면시험', ['화면 кліп відхилити_значення', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            оболонка('java 화면시험', ['екран кліп відхилити_значення', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             оболонка('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as клієнт:
                 клієнт.settimeout(10)

@@ -25,7 +25,7 @@ def zbatoj_komandë():
     # gjeneroj AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Lidhu 이름만 유지한다.
     머리 = ['/* 한국어 burim_degëzim 이름과 기존 makinë Lidhu punë_VALUE. 자동 gjeneroj: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
-    머리 += ['#define '+새이름+' '+옛이름 for 옛이름,새이름 in sorted(lidhje_tabelë.items())]
+    머리 += ['#define '+Emri_i_ri+' '+옛이름 for 옛이름,Emri_i_ri in sorted(lidhje_tabelë.items())]
     머리 += ['#endif','']
     (Project_rrënjë/'명명/기계연결이름.h').write_text('\n'.join(머리))
     Ndryshime_Listë = defaultdict(dict)
@@ -36,12 +36,12 @@ def zbatoj_komandë():
     injoroj_VALUE = []
     for Kartelë,ndryshoj_VALUE in Ndryshime_Listë.items():
         POZICIONI = Path(Kartelë); 원본 = POZICIONI.read_bytes(); të_dhëna = 원본
-        for OFFSET_VALUE,(옛이름,새이름) in sorted(ndryshoj_VALUE.items(),reverse=True):
+        for OFFSET_VALUE,(옛이름,Emri_i_ri) in sorted(ndryshoj_VALUE.items(),reverse=True):
             끝 = OFFSET_VALUE+len(옛이름.encode())
             if 원본[OFFSET_VALUE:끝] != 옛이름.encode():
                 injoroj_VALUE.append((str(POZICIONI.relative_to(Project_rrënjë)),OFFSET_VALUE,옛이름));continue
-            të_dhëna = të_dhëna[:OFFSET_VALUE]+새이름.encode()+të_dhëna[끝:]
-            LOG_RECORD.append('{}\t{}\t{}\t{}'.format(POZICIONI.relative_to(Project_rrënjë),OFFSET_VALUE,옛이름,새이름))
+            të_dhëna = të_dhëna[:OFFSET_VALUE]+Emri_i_ri.encode()+të_dhëna[끝:]
+            LOG_RECORD.append('{}\t{}\t{}\t{}'.format(POZICIONI.relative_to(Project_rrënjë),OFFSET_VALUE,옛이름,Emri_i_ri))
         POZICIONI.write_bytes(të_dhëna)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')

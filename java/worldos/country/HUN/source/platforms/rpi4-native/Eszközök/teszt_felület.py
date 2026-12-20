@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""saját 커널의 felület, 프로세스 I_O, Unicode GUI 터미널을 tényleges_adat raspi4b에서 시험."""
+"""saját 커널의 felület, 프로세스 I_O, Unicode GUI 터미널을 tényleges_adat raspi4b에서 Tesztek."""
 import hashlib
 import json
 from pathlib import Path
@@ -72,11 +72,11 @@ def Futtatás():
             felület('echo recovered | wc -c','10\n')
             felület("python -c 'import jkoros; print(jkoros.read("+'"/작업/app_f5044b9b.txt"'+"))'",'456','exit 0')
             felület('cd /; javac Hello.java','Compiled:','exit 0')
-            felület('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Fájl('/작업/자바.txt')
+            felület('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Fájl('/작업/Java.txt')
             felület('cd 작업; echo "echo script > végrehajtás_KR" > Parancs.sh; echo "false || echo recovered >> végrehajtás_KR" >> Parancs.sh; sh Parancs.sh')
             assert Fájl('végrehajtás_KR')==b'script\nrecovered\n'
             felület('rm végrehajtás_KR; echo "exit 7" > kilép_app.sh; sh kilép_app.sh; echo $?','7\n')
-            felület('rm kilép_app.sh Parancs.sh app_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            felület('rm kilép_app.sh Parancs.sh app_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             ellenőrzés_jelent['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             felület('echo history-proof','history-proof')
             KR=küld(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert KR.count('history-proof')>=2, KR

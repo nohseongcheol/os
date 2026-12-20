@@ -7,7 +7,7 @@ from εκτελώ_εντολή import έργο_ρίζα,Εντολή
 def Εκτέλεση_2():
     προορισμός_τιμή_θέση=έργο_ρίζα/'build/verification/swing';προορισμός_τιμή_θέση.mkdir(parents=True,exist_ok=True)
     Τάξη_διαδρομή=έργο_ρίζα/'build/verification/new-java';Τάξη_διαδρομή.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(έργο_ρίζα/'dist/jkoros-native-korean.jar'),'-d',str(Τάξη_διαδρομή),str(έργο_ρίζα/'시험/자바/Σουϊνγκ_δοκιμή.java'),str(έργο_ρίζα/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(έργο_ρίζα/'dist/jkoros-native-korean.jar'),'-d',str(Τάξη_διαδρομή),str(έργο_ρίζα/'Δοκιμές/Java/Σουϊνγκ_δοκιμή.java'),str(έργο_ρίζα/'Δοκιμές/Java/한글창시험.java')])
     επικύρωση_έκθεση={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((έργο_ρίζα/'build/kernel8.img').read_bytes()).hexdigest()};καταγράφω_ρεκόρ=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

@@ -54,7 +54,7 @@ public final class 체계호출 {
                 return 0;
             }
             inputhændelse hændelse = 입력관리.Næste_hændelse();
-            if (hændelse == null || hændelse.hændelsestype() != inputhændelse.종류.tast_nede) {
+            if (hændelse == null || hændelse.hændelsestype() != inputhændelse.art.tast_nede) {
                 return -11;
             }
             modtage_destination[0] = (byte) hændelse.첫째값();
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return aktuel_Proces.파일서술자().Luk(서술자);
     }
 
-    public int flytte_placere(Proces_VÆRDI aktuel_Proces, int 서술자, int 거리, int To_do_rod) {
-        return aktuel_Proces.파일서술자().flytte_placere(서술자, 거리, To_do_rod);
+    public int flytte_placere(Proces_VÆRDI aktuel_Proces, int 서술자, int afstand, int To_do_rod) {
+        return aktuel_Proces.파일서술자().flytte_placere(서술자, afstand, To_do_rod);
     }
 
     public int 서술자복제(Proces_VÆRDI aktuel_Proces, int 서술자) {
@@ -233,7 +233,7 @@ public final class 체계호출 {
                 }
             }
             for (int INDEKS = 0; INDEKS < sektion_VÆRDI.Størrelse(); INDEKS++) {
-                byte VÆRDI = sektion_VÆRDI.종류() == 8 ? 0 : eksekverbar_fil[sektion_VÆRDI.fil_placere() + INDEKS];
+                byte VÆRDI = sektion_VÆRDI.art() == 8 ? 0 : eksekverbar_fil[sektion_VÆRDI.fil_placere() + INDEKS];
                 쪽관리.skrive_byte_VÆRDI(aktuel_Proces.adresseinterval(), sektion_VÆRDI.mail() + INDEKS, VÆRDI);
             }
         }

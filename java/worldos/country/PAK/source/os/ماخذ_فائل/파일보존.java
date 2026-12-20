@@ -70,9 +70,9 @@ public final class 파일보존 {
             متن_ٹرمینل.لکھیں("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         ذخیرہ_آلہ_رابطہ.معلومات_ٹیکنالوجی_دستیاب = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { متن_ٹرمینل.لکھیں("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int پہلا = 보존본검사(0), دوسرا = 보존본검사(1);
+        if (پہلا < 0 && دوسرا < 0) { متن_ٹرمینل.لکھیں("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = پہلا >= دوسرا ? 0 : 1; 세대번호 = پہلا >= دوسرا ? پہلا : دوسرا;
         if (بوجھ(현재보존본) < 0) {
             متن_ٹرمینل.لکھیں("STORE read failed; halted to preserve files\n"); آلہ_قدر.정지();
         }

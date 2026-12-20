@@ -17,26 +17,26 @@ public final class ideskithophu {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int idijithi_inani(int uhlamvusimo_inani) { return uhlamvusimo_inani <= '9' ? uhlamvusimo_inani - '0' : uhlamvusimo_inani - 'A' + 10; }
-    static void Itekisi(int 가로, int 세로, String Okuqukethwe_inani, int 색) {
+    static void Itekisi(int 가로, int 세로, String Okuqukethwe_inani, int Umbala) {
         for (int uhlamvusimo_inani = 0; uhlamvusimo_inani < Okuqukethwe_inani.length(); uhlamvusimo_inani++) {
             int 찾음 = -1;
             for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == Okuqukethwe_inani.charAt(uhlamvusimo_inani)) 찾음 = 후보;
             if (찾음 < 0) continue;
             for (int umugqa_inani = 0; umugqa_inani < 7; umugqa_inani++) {
-                int 위치 = 찾음 * 14 + umugqa_inani * 2;
-                int ibhithi_inani = idijithi_inani(모양들.charAt(위치)) * 16 + idijithi_inani(모양들.charAt(위치 + 1));
+                int Isimo = 찾음 * 14 + umugqa_inani * 2;
+                int ibhithi_inani = idijithi_inani(모양들.charAt(Isimo)) * 16 + idijithi_inani(모양들.charAt(Isimo + 1));
                 for (int ikholomu_inani = 0; ikholomu_inani < 5; ikholomu_inani++) if ((ibhithi_inani & (16 >> ikholomu_inani)) != 0)
-                    ikhenela.사각형(가로 + uhlamvusimo_inani * 12 + ikholomu_inani * 2, 세로 + umugqa_inani * 2, 2, 2, 색);
+                    ikhenela.unxande(가로 + uhlamvusimo_inani * 12 + ikholomu_inani * 2, 세로 + umugqa_inani * 2, 2, 2, Umbala);
             }
         }
     }
     static void 그리기(int okukhethiwe_inani, String isimo_inani) {
-        ikhenela.사각형(0, 0, 보드.화면너비(), 보드.화면높이(), 0x302018);
-        ikhenela.사각형(32, 24, 576, 432, 0xefe8e2);
-        ikhenela.사각형(32, 24, 576, 48, 0x905020);
+        ikhenela.unxande(0, 0, 보드.화면너비(), 보드.화면높이(), 0x302018);
+        ikhenela.unxande(32, 24, 576, 432, 0xefe8e2);
+        ikhenela.unxande(32, 24, 576, 48, 0x905020);
         Itekisi(52, 40, "JKOROS PROGRAMS", 0xffffff);
         for (int thola_inkomba = 0; thola_inkomba < 5; thola_inkomba++) {
-            ikhenela.사각형(64, 112 + thola_inkomba * 52, 512, 40, thola_inkomba == okukhethiwe_inani ? 0xd0a040 : 0xd8d0c8);
+            ikhenela.unxande(64, 112 + thola_inkomba * 52, 512, 40, thola_inkomba == okukhethiwe_inani ? 0xd0a040 : 0xd8d0c8);
             Itekisi(84, 128 + thola_inkomba * 52, thola_inkomba == 0 ? "RUN C++ FILE PROGRAM" : thola_inkomba == 1 ? "RUN UDP LOOPBACK" : thola_inkomba == 2 ? "COMPILE AND RUN JAVA" : thola_inkomba == 3 ? "RUN MICROPYTHON" : "OPEN TERMINAL", 0x201810);
         }
         Itekisi(68, 384, isimo_inani, 0x205020);
@@ -50,16 +50,16 @@ public final class ideskithophu {
         그리기(okukhethiwe_inani, isimo_inani);
         단말.Bhala("GUI READY: UART TAB selects, ENTER runs, Q exits\n");
         while (true) {
-            int 입력 = 보드.직렬읽기();
-            if (입력 < 0) { 보드.misa_okwesikhashana_i_CPU(); continue; }
-            if (입력 == 10 && 앞줄) { 앞줄 = false; continue; }
-            앞줄 = 입력 == 13;
-            if (입력 >= '1' && 입력 <= '5') { okukhethiwe_inani = 입력 - '1'; 입력 = 13; }
-            if (입력 == 't' || 입력 == 'T') { 명령해석기.터미널(false); return; }
-            if (입력 == 'q' || 입력 == 'Q' || 입력 == 27) break;
-            if (입력 == 9 || 입력 == 'j') {
+            int Umfakela = 보드.직렬읽기();
+            if (Umfakela < 0) { 보드.misa_okwesikhashana_i_CPU(); continue; }
+            if (Umfakela == 10 && 앞줄) { 앞줄 = false; continue; }
+            앞줄 = Umfakela == 13;
+            if (Umfakela >= '1' && Umfakela <= '5') { okukhethiwe_inani = Umfakela - '1'; Umfakela = 13; }
+            if (Umfakela == 't' || Umfakela == 'T') { 명령해석기.터미널(false); return; }
+            if (Umfakela == 'q' || Umfakela == 'Q' || Umfakela == 27) break;
+            if (Umfakela == 9 || Umfakela == 'j') {
                 okukhethiwe_inani = (okukhethiwe_inani + 1) % 5; 그리기(okukhethiwe_inani, isimo_inani); 단말.Bhala("GUI FOCUS "); 단말.수(okukhethiwe_inani); 단말.문자(10);
-            } else if (입력 == 13 || 입력 == 10) {
+            } else if (Umfakela == 13 || Umfakela == 10) {
                 if (okukhethiwe_inani == 4) { 명령해석기.터미널(false); return; }
                 int 결과;
                 if (okukhethiwe_inani < 2) 결과 = 보드.sebenzisa_umsebenzisi_i_app(okukhethiwe_inani == 0 ? 0 : 9);

@@ -16,7 +16,7 @@ int 화면보임(int pemilik_objek){if(pemilik_objek<0||pemilik_objek>=4)return 
 void 화면초기화(int pemilik_objek){memset(요소들[pemilik_objek],0,sizeof(요소들[pemilik_objek]));pemasukan_COUNT[pemilik_objek]=첫항목[pemilik_objek]=Tumpuan[pemilik_objek]=긴부호없는값[pemilik_objek]=0;}
 static void Kedudukan(int pemilik_objek,widget_status *너비값,int *koordinat_x,int *Y_koordinat){*koordinat_x=너비값->koordinat_x;*Y_koordinat=너비값->Y_koordinat;int data_jawatan=너비값->부모항목;for(int item_COUNT=0;data_jawatan&&item_COUNT<32;item_COUNT++){widget_status *위쪽=unsur_VALUE(pemilik_objek,data_jawatan);if(!위쪽)break;*koordinat_x+=위쪽->koordinat_x;*Y_koordinat+=위쪽->Y_koordinat+(위쪽->bidang_VALUE==1?30:0);data_jawatan=위쪽->부모항목;}}
 static int 표시됨(int pemilik_objek,widget_status *너비값){for(int item_COUNT=0;item_COUNT<32;item_COUNT++){if(!너비값->보이는지)return 0;if(너비값->bidang_VALUE==1)return 1;너비값=unsur_VALUE(pemilik_objek,너비값->부모항목);if(!너비값)return 0;}return 0;}
-static void Teks(int koordinat_x,int Y_koordinat,widget_status *너비값,int 최대값,unsigned 색상,unsigned 배경색){int 현재위치=0;for(unsigned 순번=0;순번<너비값->kepanjangan_VALUE;순번++){unsigned pengekodan_aksara=너비값->Teks[순번],너비=pengekodan_aksara>=256?16:8;if(현재위치+(int)너비>최대값)break;Terminal_glif(koordinat_x+현재위치,Y_koordinat,pengekodan_aksara,색상,배경색);현재위치+=너비;}}
+static void Teks(int koordinat_x,int Y_koordinat,widget_status *너비값,int 최대값,unsigned 색상,unsigned 배경색){int 현재위치=0;for(unsigned 순번=0;순번<너비값->kepanjangan_VALUE;순번++){unsigned pengekodan_aksara=너비값->Teks[순번],lebar=pengekodan_aksara>=256?16:8;if(현재위치+(int)lebar>최대값)break;Terminal_glif(koordinat_x+현재위치,Y_koordinat,pengekodan_aksara,색상,배경색);현재위치+=lebar;}}
 void 화면다시그림(int pemilik_objek){
     if(!화면보임(pemilik_objek))return;
     for(int pemprosesan_tertib=1;pemprosesan_tertib<=5;pemprosesan_tertib++)for(int 순번=0;순번<32;순번++){
@@ -74,3 +74,11 @@ int 화면호출(int pemilik_objek,unsigned Aksi,int 식별자,int 첫째값,int
     if(이전표시||표시됨(pemilik_objek,너비값))Papan_Terminal(3);return 0;
 }
 int 화면글(int pemilik_objek,int 식별자,const uint32_t *data,unsigned item_COUNT){widget_status *너비값=unsur_VALUE(pemilik_objek,식별자);if(!너비값)return -9;if(item_COUNT>127)return -22;for(unsigned 순번=0;순번<item_COUNT;순번++){unsigned pengekodan_aksara=data[순번];if(pengekodan_aksara>0x10ffff||(pengekodan_aksara>=0xd800&&pengekodan_aksara<=0xdfff))return -22;}for(unsigned 순번=0;순번<item_COUNT;순번++)너비값->Teks[순번]=data[순번];너비값->kepanjangan_VALUE=item_COUNT;if(표시됨(pemilik_objek,너비값))Papan_Terminal(3);return 0;}
+
+extern __typeof__(화면가리킴) gui_pointer __attribute__((alias("화면가리킴")));
+extern __typeof__(화면글) gui_text __attribute__((alias("화면글")));
+extern __typeof__(화면누름) gui_key __attribute__((alias("화면누름")));
+extern __typeof__(화면다시그림) gui_redraw __attribute__((alias("화면다시그림")));
+extern __typeof__(화면보임) gui_visible __attribute__((alias("화면보임")));
+extern __typeof__(화면초기화) gui_reset __attribute__((alias("화면초기화")));
+extern __typeof__(화면호출) gui_call __attribute__((alias("화면호출")));

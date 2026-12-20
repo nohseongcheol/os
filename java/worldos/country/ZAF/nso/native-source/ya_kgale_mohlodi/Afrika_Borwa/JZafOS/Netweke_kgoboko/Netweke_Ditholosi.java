@@ -6,35 +6,35 @@ public final class Netweke_Ditholosi {
     private Netweke_Ditholosi() {
     }
 
-    public static int 큰순서짧은정수(byte[] data, int 위치) {
-        범위확인(data, 위치, 2);
-        return ((data[위치] & 0xff) << 8) | (data[위치 + 1] & 0xff);
+    public static int 큰순서짧은정수(byte[] data, int Boemo) {
+        범위확인(data, Boemo, 2);
+        return ((data[Boemo] & 0xff) << 8) | (data[Boemo + 1] & 0xff);
     }
 
-    public static long 큰순서정수(byte[] data, int 위치) {
-        범위확인(data, 위치, 4);
-        return ((long) (data[위치] & 0xff) << 24)
-                | ((long) (data[위치 + 1] & 0xff) << 16)
-                | ((long) (data[위치 + 2] & 0xff) << 8)
-                | (data[위치 + 3] & 0xffL);
+    public static long 큰순서정수(byte[] data, int Boemo) {
+        범위확인(data, Boemo, 4);
+        return ((long) (data[Boemo] & 0xff) << 24)
+                | ((long) (data[Boemo + 1] & 0xff) << 16)
+                | ((long) (data[Boemo + 2] & 0xff) << 8)
+                | (data[Boemo + 3] & 0xffL);
     }
 
     public static int 인터넷검사합(byte[] data, int Diriša, int botelele_boleng) {
         범위확인(data, Diriša, botelele_boleng);
-        long 합 = 0;
+        long Palomoka = 0;
         int 끝 = Diriša + botelele_boleng;
-        int 위치 = Diriša;
-        while (위치 + 1 < 끝) {
-            합 += 큰순서짧은정수(data, 위치);
-            위치 += 2;
+        int Boemo = Diriša;
+        while (Boemo + 1 < 끝) {
+            Palomoka += 큰순서짧은정수(data, Boemo);
+            Boemo += 2;
         }
-        if (위치 < 끝) {
-            합 += (data[위치] & 0xff) << 8;
+        if (Boemo < 끝) {
+            Palomoka += (data[Boemo] & 0xff) << 8;
         }
-        while ((합 >>> 16) != 0) {
-            합 = (합 & 0xffff) + (합 >>> 16);
+        while ((Palomoka >>> 16) != 0) {
+            Palomoka = (Palomoka & 0xffff) + (Palomoka >>> 16);
         }
-        return (int) (~합) & 0xffff;
+        return (int) (~Palomoka) & 0xffff;
     }
 
     public static boolean 이더넷틀인가(byte[] data) {
@@ -48,13 +48,13 @@ public final class Netweke_Ditholosi {
         return 큰순서짧은정수(data, 12);
     }
 
-    public static boolean 상호통신망규약사판인가(byte[] data, int 위치) {
-        if (data == null || 위치 < 0 || data.length - 위치 < 20) {
+    public static boolean 상호통신망규약사판인가(byte[] data, int Boemo) {
+        if (data == null || Boemo < 0 || data.length - Boemo < 20) {
             return false;
         }
-        int bešene_boleng = (data[위치] >>> 4) & 0xf;
-        int Hlogo_botelele = (data[위치] & 0xf) * 4;
-        return bešene_boleng == 4 && Hlogo_botelele >= 20 && data.length - 위치 >= Hlogo_botelele;
+        int bešene_boleng = (data[Boemo] >>> 4) & 0xf;
+        int Hlogo_botelele = (data[Boemo] & 0xf) * 4;
+        return bešene_boleng == 4 && Hlogo_botelele >= 20 && data.length - Boemo >= Hlogo_botelele;
     }
 
     private static void 범위확인(byte[] data, int Diriša, int botelele_boleng) {

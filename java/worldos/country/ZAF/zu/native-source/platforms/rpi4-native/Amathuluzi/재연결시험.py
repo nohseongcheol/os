@@ -38,9 +38,9 @@ def Sebenzisa():
             # Only the extracted test copy is modified. The actual vendored source stays unchanged.
             번역기 = umthombo / 'vendor/tinycc/libtcc.c'
             umzimba_wombhalo = 번역기.read_text()
-            위치 = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
-            assert umzimba_wombhalo.count(위치) == 1
-            번역기.write_text(umzimba_wombhalo.replace(위치, 위치 + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
+            Isimo = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
+            assert umzimba_wombhalo.count(Isimo) == 1
+            번역기.write_text(umzimba_wombhalo.replace(Isimo, Isimo + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
             재연결('modified-tinycc.log', ['--tinycc', '--sdk', str(인수.sdk.resolve()),
                                          '--libassh-archive', 'build/relinked/libassh.a'])
             isithombe_inani = umthombo / 'build/relinked/kernel8.img'

@@ -17,16 +17,16 @@ public final class töölaud {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int number_VALUE(int märk_VALUE) { return märk_VALUE <= '9' ? märk_VALUE - '0' : märk_VALUE - 'A' + 10; }
-    static void Tekst(int 가로, int vertikaal_ametikoht, String Sisu_VALUE, int 색) {
+    static void Tekst(int 가로, int vertikaal_ametikoht, String Sisu_VALUE, int värvus) {
         for (int märk_VALUE = 0; märk_VALUE < Sisu_VALUE.length(); märk_VALUE++) {
             int 찾음 = -1;
-            for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == Sisu_VALUE.charAt(märk_VALUE)) 찾음 = 후보;
+            for (int kandidaat = 0; kandidaat < 문자들.length(); kandidaat++) if (문자들.charAt(kandidaat) == Sisu_VALUE.charAt(märk_VALUE)) 찾음 = kandidaat;
             if (찾음 < 0) continue;
             for (int ROW_VALUE = 0; ROW_VALUE < 7; ROW_VALUE++) {
                 int Asukoht = 찾음 * 14 + ROW_VALUE * 2;
                 int bitt_VALUE = number_VALUE(모양들.charAt(Asukoht)) * 16 + number_VALUE(모양들.charAt(Asukoht + 1));
                 for (int veerg_VALUE = 0; veerg_VALUE < 5; veerg_VALUE++) if ((bitt_VALUE & (16 >> veerg_VALUE)) != 0)
-                    tuum.ristkülik(가로 + märk_VALUE * 12 + veerg_VALUE * 2, vertikaal_ametikoht + ROW_VALUE * 2, 2, 2, 색);
+                    tuum.ristkülik(가로 + märk_VALUE * 12 + veerg_VALUE * 2, vertikaal_ametikoht + ROW_VALUE * 2, 2, 2, värvus);
             }
         }
     }
@@ -50,16 +50,16 @@ public final class töölaud {
         그리기(valim_VALUE, Olek_VALUE);
         단말.Kirjutamine("GUI READY: UART TAB selects, ENTER runs, Q exits\n");
         while (true) {
-            int 입력 = Tahvel.직렬읽기();
-            if (입력 < 0) { Tahvel.YIELD_CPU(); continue; }
-            if (입력 == 10 && 앞줄) { 앞줄 = false; continue; }
-            앞줄 = 입력 == 13;
-            if (입력 >= '1' && 입력 <= '5') { valim_VALUE = 입력 - '1'; 입력 = 13; }
-            if (입력 == 't' || 입력 == 'T') { 명령해석기.terminal(false); return; }
-            if (입력 == 'q' || 입력 == 'Q' || 입력 == 27) break;
-            if (입력 == 9 || 입력 == 'j') {
+            int Sisend = Tahvel.직렬읽기();
+            if (Sisend < 0) { Tahvel.YIELD_CPU(); continue; }
+            if (Sisend == 10 && 앞줄) { 앞줄 = false; continue; }
+            앞줄 = Sisend == 13;
+            if (Sisend >= '1' && Sisend <= '5') { valim_VALUE = Sisend - '1'; Sisend = 13; }
+            if (Sisend == 't' || Sisend == 'T') { 명령해석기.terminal(false); return; }
+            if (Sisend == 'q' || Sisend == 'Q' || Sisend == 27) break;
+            if (Sisend == 9 || Sisend == 'j') {
                 valim_VALUE = (valim_VALUE + 1) % 5; 그리기(valim_VALUE, Olek_VALUE); 단말.Kirjutamine("GUI FOCUS "); 단말.number(valim_VALUE); 단말.문자(10);
-            } else if (입력 == 13 || 입력 == 10) {
+            } else if (Sisend == 13 || Sisend == 10) {
                 if (valim_VALUE == 4) { 명령해석기.terminal(false); return; }
                 int TULEMUS;
                 if (valim_VALUE < 2) TULEMUS = Tahvel.sari_kasutaja_programm(valim_VALUE == 0 ? 0 : 9);

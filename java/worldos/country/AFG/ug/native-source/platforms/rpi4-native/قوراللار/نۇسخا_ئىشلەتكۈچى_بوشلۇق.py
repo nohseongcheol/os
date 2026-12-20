@@ -1,4 +1,4 @@
-"""독립된 자체 ABI ELF64와 로더 거부 시험 자료를 만든다."""
+"""독립된 자체 ABI ELF64와 로더 رەت_قىل 시험 자료를 만든다."""
 import struct
 import tempfile
 from pathlib import Path
@@ -34,7 +34,7 @@ def قۇرۇش_ئىشلەتكۈچى_بوشلۇق(يىلتىز_يول, 저장소�
         تۈركۈم_يول = Path(작업경로)
         ئىجرا_قىلىش_بۇيرۇق(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', تۈركۈم_يول, '-sourcepath', تۈركۈم_يول, '-d', تۈركۈم_يول] +
-            [مەلۇمات_ئورۇنلاشتۇرۇش for مەلۇمات_ئورۇنلاشتۇرۇش in sorted((저장소경로 / 'os/ئىشلەتكۈچى/자바').glob('*.java')) if مەلۇمات_ئورۇنلاشتۇرۇش.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [مەلۇمات_ئورۇنلاشتۇرۇش for مەلۇمات_ئورۇنلاشتۇرۇش in sorted((저장소경로 / 'os/ئىشلەتكۈچى/Java').glob('*.java')) if مەلۇمات_ئورۇنلاشتۇرۇش.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         ئىجرا_قىلىش_بۇيرۇق(['sh', 저장소경로 / 'compiler/미리번역.sh', '--entry', 'قورال_كىرگۈزۈش.ئىجرا_قىل_2',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(تۈركۈم_يول.glob('*.class')))
     압축해제경로 = يىلتىز_يول / 'vendor/uzlib'

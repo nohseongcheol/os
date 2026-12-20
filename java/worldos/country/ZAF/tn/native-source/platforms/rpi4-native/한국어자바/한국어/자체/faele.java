@@ -11,7 +11,7 @@ public final class faele {
         try {
             byte[] 임시 = new byte[16384]; int 수 = 0, Boleng;
             while ((Boleng = moela_Boleng.read()) != -1) { if (수 == 임시.length) throw new 입출력예외("faele lekanya 제한"); 임시[수++] = (byte)Boleng; }
-            byte[] 결과 = new byte[수]; System.arraycopy(임시, 0, 결과, 0, 수); return 결과;
+            byte[] botso = new byte[수]; System.arraycopy(임시, 0, botso, 0, 수); return botso;
         } finally { moela_Boleng.close(); }
         } catch (java.io.IOException phoso) { throw 예외변환.I_O(phoso); }
         catch (RuntimeException phoso) { throw 예외변환.diragatsa_Taelo(phoso); }

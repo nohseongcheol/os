@@ -25,8 +25,8 @@ public class 그래픽입력시험 {
                                     동기화.waitForIdle();
                                     Thread.sleep(500);
                                     System.out.println("JKOROS_GREETING_VISIBLE");
-                                } catch (Exception 오류) {
-                                    throw new RuntimeException(오류);
+                                } catch (Exception ꠛꠦꠠꠣ) {
+                                    throw new RuntimeException(ꠛꠦꠠꠣ);
                                 }
                             }).start();
                             return;
@@ -34,8 +34,8 @@ public class 그래픽입력시험 {
                     }
                     throw new AssertionError("인사 창이 표시되지 않았습니다");
                 });
-            } catch (Exception 오류) {
-                throw new RuntimeException(오류);
+            } catch (Exception ꠛꠦꠠꠣ) {
+                throw new RuntimeException(ꠛꠦꠠꠣ);
             }
         }
     }

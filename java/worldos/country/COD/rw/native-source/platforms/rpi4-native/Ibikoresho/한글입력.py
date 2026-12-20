@@ -59,11 +59,11 @@ class 한글조합:
                 첫소리,가운뎃소리,끝소리 = inyuguti_amakurushingiro,'',''
                 Amateka = [('','','')]
         elif 끝소리:
-            왼쪽,오른쪽 = 끝소리가르기.get(끝소리, ('',끝소리))
-            자신.상태값 = 첫소리,가운뎃소리,왼쪽
+            Ibumoso,Iburyo = 끝소리가르기.get(끝소리, ('',끝소리))
+            자신.상태값 = 첫소리,가운뎃소리,Ibumoso
             확정글 = 자신.Umwandiko()
-            첫소리,가운뎃소리,끝소리 = 오른쪽,inyuguti_amakurushingiro,''
-            Amateka = [('','',''),(오른쪽,'','')]
+            첫소리,가운뎃소리,끝소리 = Iburyo,inyuguti_amakurushingiro,''
+            Amateka = [('','',''),(Iburyo,'','')]
         elif 가운뎃소리:
             if (가운뎃소리,inyuguti_amakurushingiro) in 겹가운뎃소리:
                 가운뎃소리 = 겹가운뎃소리[가운뎃소리,inyuguti_amakurushingiro]

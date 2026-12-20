@@ -11,3 +11,5 @@ int кулланучы_Start(int 전달값) {
 }
 void *memset(void *мәгълүмат_урнаштыру, int VALUE, size_t кертү_COUNT) { unsigned char *күчерү_урыны_мәгълүмат = мәгълүмат_урнаштыру; while (кертү_COUNT--) *күчерү_урыны_мәгълүмат++ = VALUE; return мәгълүмат_урнаштыру; }
 void *memcpy(void *күчерү_урыны_мәгълүмат, const void *юл_мәгълүмат, size_t кертү_COUNT) { unsigned char *첫째값 = күчерү_урыны_мәгълүмат; const unsigned char *SECOND_VALUE = юл_мәгълүмат; while (кертү_COUNT--) *첫째값++ = *SECOND_VALUE++; return күчерү_урыны_мәгълүмат; }
+
+extern __typeof__(кулланучы_Start) user_start __attribute__((alias("кулланучы_Start")));

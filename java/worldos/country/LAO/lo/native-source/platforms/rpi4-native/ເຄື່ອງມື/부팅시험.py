@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ຕົວ_ຈິງ_ຂໍ້ມູນ raspi4b 부팅, UART 입력, 재실행, framebuffer 픽셀을 검사한다."""
+"""ຕົວ_ຈິງ_ຂໍ້ມູນ raspi4b 부팅, UART ຂາເຂົ້າ, 재실행, framebuffer 픽셀을 검사한다."""
 import hashlib
 import json
 from pathlib import Path
@@ -61,9 +61,9 @@ def ແລ່ນ():
                 화면접속자.sendall(b'RFB 003.008\n')
                 assert 1 in 정확한값(정확한값(1)[0]); 화면접속자.sendall(b'\x01')
                 assert 정확한값(4) == b'\x00\x00\x00\x00'; 화면접속자.sendall(b'\x01')
-                서버 = 정확한값(24)
-                assert int.from_bytes(서버[:2], 'big') == 640 and int.from_bytes(서버[2:4], 'big') == 480
-                정확한값(int.from_bytes(서버[20:24], 'big'))
+                ເຊີຟເວີ = 정확한값(24)
+                assert int.from_bytes(ເຊີຟເວີ[:2], 'big') == 640 and int.from_bytes(ເຊີຟເວີ[2:4], 'big') == 480
+                정확한값(int.from_bytes(ເຊີຟເວີ[20:24], 'big'))
             # 여러 번 호출해 descriptor 누수, 종료한 task의 재생성도 검증한다.
             for ຄໍາສັ່ງ_ໄບ, 확인표시 in [(b'c', b'C++ POSIX-KOR PASS')] * 20 + [(b't', b'TASK PASS')] * 3 + [
                     (b'e', b'ELF DEMO PASS')] * 20 + [(b'n', b'EL0 UDP LOOPBACK PASS')] * 12 + [
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             ເຊລ('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             ການ_ແຕ້ມ_ທາງໂຄຈອນ = 출력결과 / 'java-framebuffer'; ການ_ແຕ້ມ_ທາງໂຄຈອນ.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(ໂຄງ_ການ_ເລກຮາກ / 'dist/jkoros-native-korean.jar'), '-d', str(ການ_ແຕ້ມ_ທາງໂຄຈອນ), str(ໂຄງ_ການ_ເລກຮາກ / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(ໂຄງ_ການ_ເລກຮາກ / 'dist/jkoros-native-korean.jar'), '-d', str(ການ_ແຕ້ມ_ທາງໂຄຈອນ), str(ໂຄງ_ການ_ເລກຮາກ / '시험/ພາສາຈາວາ/화면시험.java')])
             ໂອນອອກ_ໄຟລ໌('화면시험.class', (ການ_ແຕ້ມ_ທາງໂຄຈອນ / '화면시험.class').read_bytes())
-            ເຊລ('java 화면시험', ['화면 ຄ_ລິບ ປະຕິເສດ_ຄ່າ', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            ເຊລ('java 화면시험', ['ຫນ້າຈໍ ຄ_ລິບ ປະຕິເສດ_ຄ່າ', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             ເຊລ('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as ລູກຂ່າຍ:
                 ລູກຂ່າຍ.settimeout(10)

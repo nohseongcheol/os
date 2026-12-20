@@ -6,8 +6,8 @@ import tempfile
 ਸਥਿਤੀ = Path(__file__).resolve().parents[1]
 with tempfile.TemporaryDirectory(prefix='jkoros-packet-test-') as 임시:
     ਨਿਰਦੇਸ਼ਕ_ਕੀਮਤ = Path(임시)
-    경계 = ਨਿਰਦੇਸ਼ਕ_ਕੀਮਤ / '시험장치.java'
-    경계.write_text('''
+    ਸੀਂ = ਨਿਰਦੇਸ਼ਕ_ਕੀਮਤ / '시험장치.java'
+    ਸੀਂ.write_text('''
 class ਤਜਵੀਜ_ਕੀਮਤ { static int 시각; static int 밀리초() { return 시각++; } static void 잠시양보() {} }
 class ਪਾਠ_ਟਰਮੀਨਲ { static void ਲਿਖਣ(String ਕੀਮਤ) {} static void 수쓰기(int ਕੀਮਤ) {} }
 class ਨੈਟਵਰਕ_ਚਾਲਕ {
@@ -16,6 +16,6 @@ class ਨੈਟਵਰਕ_ਚਾਲਕ {
     static int 받기(int[] ਸਮੱਗਰੀ) { return 0; }
     static int ਈਮੇਲ(int[] ਸਮੱਗਰੀ, int ਲੰਬਾਈ_ਕੀਮਤ) { ਹਾਲ_ਹੀ_ਕੀਮਤ = ਸਮੱਗਰੀ.clone(); return ਲੰਬਾਈ_ਕੀਮਤ; }
 }''', encoding='utf-8')
-    subprocess.run(['javac', '-encoding', 'UTF-8', '-d', str(ਨਿਰਦੇਸ਼ਕ_ਕੀਮਤ), str(경계),
+    subprocess.run(['javac', '-encoding', 'UTF-8', '-d', str(ਨਿਰਦੇਸ਼ਕ_ਕੀਮਤ), str(ਸੀਂ),
                     str(ਸਥਿਤੀ / 'ਸਰੋਤ/ਨੈਟਵਰਕ_ਸਟੈਕ.java'), str(ਸਥਿਤੀ / '시험/패킷시험.java')], check=True)
     subprocess.run(['java', '-cp', str(ਨਿਰਦੇਸ਼ਕ_ਕੀਮਤ), '패킷시험'], check=True, timeout=10)

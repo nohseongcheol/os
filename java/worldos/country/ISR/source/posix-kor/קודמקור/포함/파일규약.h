@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define פתח_קובץ open
-#define ליצור_קובץ creat
-#define 파일자료읽기 read
-#define כתיבה_קובץ_נתונים write
-#define סגור_קובץ close
-#define חפש_קובץ lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define הסר_קובץ_ערך_שם unlink
-#define 파일길이정하기 ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int פתח_קובץ(const char *קובץ_ערך_שם, int פתח_הגדרות, ...);
+int ליצור_קובץ(const char *קובץ_ערך_שם, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *נתונים, size_t 바이트수);
+ssize_t כתיבה_קובץ_נתונים(int 파일서술자, const void *נתונים, size_t 바이트수);
+int סגור_קובץ(int 파일서술자);
+off_t חפש_קובץ(int 파일서술자, off_t היסט_ערך, int לשקף_בסיס);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int הסר_קובץ_ערך_שם(const char *קובץ_ערך_שם);
+int 파일길이정하기(int 파일서술자, off_t 바이트수);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *מצב_ערך);
+int 파일서술자제어(int 파일서술자, int פקודה, ...);
+#ifdef __cplusplus
+}
+#endif
 #define לקריאה_בלבד_ערך O_RDONLY
 #define כתיבה_בלבד_ערך O_WRONLY
 #define קריאה_כתיבה O_RDWR

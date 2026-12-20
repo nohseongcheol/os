@@ -9,7 +9,7 @@ from prepare import ROOT
 
 def payload():
     project = ROOT.parents[1]
-    library = project / '한국어자바'
+    library = project / 'JavaLocalizado'
     subprocess.run(['make', '-s', '--no-print-directory', '-C', str(library)], check=True)
     mapping = [
         (ROOT / 'runtime/profile', 'etc/profile.d/jkoros.sh', 0o644),
@@ -18,7 +18,7 @@ def payload():
         (ROOT / 'runtime/desktop-settings.py', 'usr/local/lib/jkoros/desktop-settings.py', 0o755),
         (ROOT / 'runtime/fonts.conf', 'etc/fonts/conf.d/60-jkoros-desktop.conf', 0o644),
         (ROOT / 'runtime/Xresources', 'etc/jkoros/Xresources', 0o644),
-        (library / 'build/한국어자바.jar', 'opt/jkoros/lib/한국어자바.jar', 0o644),
+        (library / 'build/JavaLocalizado.jar', 'opt/jkoros/lib/JavaLocalizado.jar', 0o644),
     ]
     files = {}
     records = []

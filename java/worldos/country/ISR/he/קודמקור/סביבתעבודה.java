@@ -27,20 +27,20 @@ public final class סביבתעבודה {
         return הודעות.getProperty(מפתח, מפתח);
     }
 
-    private void append(String טקסט) {
+    private void הוספה_לסוף_הפלט(String טקסט) {
         SwingUtilities.invokeLater(() -> {
             פלטטקסט.append(טקסט);
             פלטטקסט.setCaretPosition(פלטטקסט.getDocument().getLength());
         });
     }
 
-    private void שגיאה(Exception exception) {
-        append(תווית("error") + ": " + exception.toString() + "\n");
+    private void שגיאה(Exception חריגה) {
+        הוספה_לסוף_הפלט(תווית("error") + ": " + חריגה.toString() + "\n");
     }
 
     private void לחצן(JPanel לוח, String מפתח, Runnable פעולה) {
         JButton לחצן = new JButton(תווית(מפתח));
-        לחצן.addActionListener(event -> פעולה.run());
+        לחצן.addActionListener(אירוע_ממשק -> פעולה.run());
         לוח.add(לחצן);
     }
 
@@ -48,7 +48,7 @@ public final class סביבתעבודה {
         try {
             קודמקור.setText(Files.readString(תיקייה.resolve(נתיב.getText()), StandardCharsets.UTF_8));
             קודמקור.setCaretPosition(0);
-        } catch (Exception exception) { שגיאה(exception); }
+        } catch (Exception חריגה) { שגיאה(חריגה); }
     }
 
     private boolean שמירה() {
@@ -56,20 +56,20 @@ public final class סביבתעבודה {
             Path קובץ = תיקייה.resolve(נתיב.getText()).normalize();
             Files.createDirectories(קובץ.getParent());
             Files.writeString(קובץ, קודמקור.getText(), StandardCharsets.UTF_8);
-            append(תווית("save") + ": " + קובץ + "\n");
+            הוספה_לסוף_הפלט(תווית("save") + ": " + קובץ + "\n");
             return true;
-        } catch (Exception exception) { שגיאה(exception); return false; }
+        } catch (Exception חריגה) { שגיאה(חריגה); return false; }
     }
 
     private int בצע(List<String> פקודה) throws Exception {
         תהליך = new ProcessBuilder(פקודה).directory(תיקייה.toFile()).redirectErrorStream(true).start();
         try (BufferedReader קוראטקסט = new BufferedReader(new InputStreamReader(תהליך.getInputStream(), StandardCharsets.UTF_8))) {
             String שורה;
-            while ((שורה = קוראטקסט.readLine()) != null) append(שורה + "\n");
+            while ((שורה = קוראטקסט.readLine()) != null) הוספה_לסוף_הפלט(שורה + "\n");
         }
         int תוצאה = תהליך.waitFor();
         תהליך = null;
-        append(תווית("result") + ": " + תוצאה + "\n");
+        הוספה_לסוף_הפלט(תווית("result") + ": " + תוצאה + "\n");
         return תוצאה;
     }
 
@@ -92,7 +92,7 @@ public final class סביבתעבודה {
                     while (מנתחארגומנטים.nextToken() != StreamTokenizer.TT_EOF) פקודה.add(מנתחארגומנטים.sval);
                     בצע(פקודה);
                 }
-            } catch (Exception exception) { שגיאה(exception); }
+            } catch (Exception חריגה) { שגיאה(חריגה); }
         });
     }
 
@@ -107,13 +107,13 @@ public final class סביבתעבודה {
     private void מסוף() {
         try { new ProcessBuilder("xterm", "-fa", "monospace", "-fs", "12", "-e", "/bin/sh")
                 .directory(תיקייה.toFile()).start(); }
-        catch (Exception exception) { שגיאה(exception); }
+        catch (Exception חריגה) { שגיאה(חריגה); }
     }
 
     private void בחירה() {
-        JFileChooser chooser = new JFileChooser(תיקייה.toFile());
-        if (chooser.showOpenDialog(חלון) == JFileChooser.APPROVE_OPTION) {
-            נתיב.setText(chooser.getSelectedFile().getAbsolutePath());
+        JFileChooser חלון_בחירת_קובץ = new JFileChooser(תיקייה.toFile());
+        if (חלון_בחירת_קובץ.showOpenDialog(חלון) == JFileChooser.APPROVE_OPTION) {
+            נתיב.setText(חלון_בחירת_קובץ.getSelectedFile().getAbsolutePath());
             טעןמקור();
         }
     }
@@ -122,11 +122,11 @@ public final class סביבתעבודה {
         try (Reader קוראטקסט = new InputStreamReader(סביבתעבודה.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
             הודעות.load(קוראטקסט);
             Files.createDirectories(תיקייה);
-        } catch (Exception exception) { throw new IllegalStateException(exception); }
+        } catch (Exception חריגה) { throw new IllegalStateException(חריגה); }
         חלון.setTitle(תווית("workspace") + " · WorldOS " + תווית("identity"));
         חלון.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
         חלון.addWindowListener(new WindowAdapter() {
-            @Override public void windowClosed(WindowEvent event) {
+            @Override public void windowClosed(WindowEvent אירוע_ממשק) {
                 עצירה(); משימתרקע.shutdownNow(); System.exit(0);
             }
         });
@@ -150,12 +150,12 @@ public final class סביבתעבודה {
         הגדרות.add(new JLabel(תווית("class"))); הגדרות.add(שם);
         הגדרות.add(new JLabel(תווית("arguments"))); הגדרות.add(ארגומנטים);
         לוח.add(הגדרות);
-        JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(קודמקור), new JScrollPane(פלטטקסט));
-        split.setResizeWeight(0.72);
+        JSplitPane חלונית_מפוצלת = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(קודמקור), new JScrollPane(פלטטקסט));
+        חלונית_מפוצלת.setResizeWeight(0.72);
         חלון.add(לוח, BorderLayout.NORTH);
-        חלון.add(split, BorderLayout.CENTER);
+        חלון.add(חלונית_מפוצלת, BorderLayout.CENTER);
         לוח.applyComponentOrientation(ComponentOrientation.getOrientation(Locale.forLanguageTag(תווית("locale"))));
-        split.applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
+        חלונית_מפוצלת.applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         קודמקור.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         פלטטקסט.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
@@ -164,9 +164,9 @@ public final class סביבתעבודה {
         חלון.setLocationRelativeTo(null);
         חלון.setVisible(true);
         טעןמקור();
-        split.setDividerLocation(0.72);
-        append("OpenJDK " + System.getProperty("java.version") + " · " + System.getProperty("os.name") + "\n");
-        append(תווית("help") + "\n");
+        חלונית_מפוצלת.setDividerLocation(0.72);
+        הוספה_לסוף_הפלט("OpenJDK " + System.getProperty("java.version") + " · " + System.getProperty("os.name") + "\n");
+        הוספה_לסוף_הפלט(תווית("help") + "\n");
     }
 
     public static void main(String[] ארגומנטים) {

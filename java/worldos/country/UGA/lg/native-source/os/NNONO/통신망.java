@@ -137,14 +137,14 @@ public final class 통신망 {
     }
     static int 주소찾기(int 주소) {
         if (주소 == 0 || 주소 == -1 || (주소 >>> 28) >= 14 || (주소 >>> 24) == 127 || 주소 == 내주소) return -101;
-        int 다음 = (주소 & 망경계) == (내주소 & 망경계) ? 주소 : 관문;
-        if (다음 == 찾은주소) return 0;
-        찾을주소 = 다음;
+        int ewaddako = (주소 & 망경계) == (내주소 & 망경계) ? 주소 : 관문;
+        if (ewaddako == 찾은주소) return 0;
+        찾을주소 = ewaddako;
         int Tandika = 장치.밀리초(), 다음요청 = Tandika;
         while (장치.밀리초() - Tandika < 1000) {
-            if (장치.밀리초() - 다음요청 >= 0) { 주소요청(다음); 다음요청 += 300; }
+            if (장치.밀리초() - 다음요청 >= 0) { 주소요청(ewaddako); 다음요청 += 300; }
             확인();
-            if (찾은주소 == 다음) return 0;
+            if (찾은주소 == ewaddako) return 0;
             장치.잠시양보();
         }
         return -110;

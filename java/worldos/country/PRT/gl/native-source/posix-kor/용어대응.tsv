@@ -1,4 +1,4 @@
-기존이름또는개념	한국어이름	종류	기능에따른뜻	적용위치
+기존이름또는개념	한국어이름	tipo	기능에따른뜻	적용위치
 open	abrir_Ficheiro	FUNCIÓN_VALOR	이름으로 파일을 열어 서술자를 얻는다	파일규약.h
 creat	crear_Ficheiro	FUNCIÓN_VALOR	Escritura 전용 xerar 또는 Contido_VALOR desmarcar_Contido	파일규약.h
 read	파일자료읽기	FUNCIÓN_VALOR	열린 대상에서 byte_VALOR 자료를 읽는다	파일규약.h
@@ -9,7 +9,7 @@ dup	파일서술자복제	FUNCIÓN_VALOR	같은 열린 Ficheiro 상태를 가리
 dup2	파일서술자지정복제	FUNCIÓN_VALOR	지정한 서술자 번호에 열린 상태를 연결한다	파일규약.h
 unlink	eliminar_Ficheiro_introdución_nome	FUNCIÓN_VALOR	Nome 연결을 없애고 열린 자료의 수명은 유지한다	파일규약.h
 ftruncate	conxunto_Ficheiro_duración	FUNCIÓN_VALOR	열린 파일의 byte_VALOR 길이를 정한다	파일규약.h
-fstat	파일상태읽기	FUNCIÓN_VALOR	열린 대상의 종류 Tamaño 링크 수 등을 읽는다	파일규약.h
+fstat	파일상태읽기	FUNCIÓN_VALOR	열린 대상의 tipo Tamaño 링크 수 등을 읽는다	파일규약.h
 fsync	파일저장확정	FUNCIÓN_VALOR	Store_VALOR 매체에 ao_corrente_elemento Ficheiro 상태를 반영한다	파일규약.h
 fcntl	파일서술자제어	FUNCIÓN_VALOR	서술자별 설정과 공유 Abrir 설정을 다룬다	파일규약.h
 socket	crear_extremo	FUNCIÓN_VALOR	자료전문을 주고받을 논리적 끝점을 만든다	통신규약.h
@@ -24,16 +24,16 @@ htons	망차례짧은수	FUNCIÓN_VALOR	16비트 값을 망의 byte_VALOR 차례
 htonl	Rede_número_enteiro	FUNCIÓN_VALOR	32비트 값을 망의 byte_VALOR 차례로 바꾼다	통신규약.h
 ntohs	장치차례짧은수	FUNCIÓN_VALOR	16비트 값을 executar_comando 장치의 byte_VALOR 차례로 바꾼다	통신규약.h
 ntohl	dispositivo_orde_número_enteiro	FUNCIÓN_VALOR	32비트 값을 executar_comando 장치의 byte_VALOR 차례로 바꾼다	통신규약.h
-errno	número_de_erro	변수	실패한 C 호출의 양수 ERRO ÍNDICE	errno.h
-fd	파일서술자	변수	Proceso_VALOR 안의 열린 대상을 식별하는 número_enteiro	Ficheiro_E_S.c
-count	byte_CONTAR	변수	datos 전송량의 단위가 바이트임을 드러낸다	Ficheiro_E_S.c
-offset	DESPRAZAMENTO_VALOR	변수	Project_raíz 위치에 더할 codificación_VALOR 있는 거리	Ficheiro_E_S.c
-flags	abrir_Configuración	변수	Ficheiro acceso_introdución 방식과 Abrir Acción	Ficheiro_E_S.c
-mode	허가	변수	xerar 파일에 기록할 허가 bit_VALOR	Ficheiro_E_S.c
-timeout	수신대기밀리초	변수	수신 agarda_VALOR 시간의 단위를 명시한다	파일서술자관리.java
-창구들	접속번호들	변수	UDP 종단점에 배정한 번호들	Rede_Montón.java
-통신장치.포트	Rede_controlador.입출력기준주소	변수	NIC의 CPU E_S ENDEREZO 공간 Project_raíz	Rede_controlador.java
-generation	세대번호	변수	성공한 Store_VALOR 시점의 orde_VALOR	파일보존.java
+errno	número_de_erro	Variábeis	실패한 C 호출의 양수 ERRO ÍNDICE	errno.h
+fd	파일서술자	Variábeis	Proceso_VALOR 안의 열린 대상을 식별하는 número_enteiro	Ficheiro_E_S.c
+count	byte_CONTAR	Variábeis	datos 전송량의 단위가 바이트임을 드러낸다	Ficheiro_E_S.c
+offset	DESPRAZAMENTO_VALOR	Variábeis	Project_raíz 위치에 더할 codificación_VALOR 있는 distancia	Ficheiro_E_S.c
+flags	abrir_Configuración	Variábeis	Ficheiro acceso_introdución 방식과 Abrir Acción	Ficheiro_E_S.c
+mode	허가	Variábeis	xerar 파일에 기록할 허가 bit_VALOR	Ficheiro_E_S.c
+timeout	수신대기밀리초	Variábeis	수신 agarda_VALOR 시간의 단위를 명시한다	파일서술자관리.java
+창구들	접속번호들	Variábeis	UDP 종단점에 배정한 번호들	Rede_Montón.java
+통신장치.포트	Rede_controlador.입출력기준주소	Variábeis	NIC의 CPU E_S ENDEREZO 공간 Project_raíz	Rede_controlador.java
+generation	세대번호	Variábeis	성공한 Store_VALOR 시점의 orde_VALOR	파일보존.java
 포트읽기	입출력바이트읽기	FUNCIÓN_VALOR	CPU E_S 주소에서 한 바이트를 읽는다	dispositivo_VALOR.java
 포트쓰기	입출력바이트쓰기	FUNCIÓN_VALOR	CPU E_S 주소에 한 바이트를 쓴다	dispositivo_VALOR.java
 포트정수읽기	입출력정수읽기	FUNCIÓN_VALOR	CPU E_S 주소에서 32비트를 읽는다	dispositivo_VALOR.java
@@ -41,7 +41,7 @@ generation	세대번호	변수	성공한 Store_VALOR 시점의 orde_VALOR	파일
 포트짧은쓰기	입출력짧은수쓰기	FUNCIÓN_VALOR	CPU E_S 주소에 16비트를 쓴다	dispositivo_VALOR.java
 메모리파일.java	Memoria_sistema_de_ficheiros.java	Ficheiro·formato_VALOR	주기억 내 Ficheiro 자료와 이름을 관리한다	os/FONTE
 통신장치.java	Rede_controlador.java	Ficheiro·formato_VALOR	PCI 망장치를 찾아 초기화하고 송수신한다	os/FONTE
-file I/O	Ficheiro_E_S.c	Ficheiro	C 호출과 kernel_VALOR 파일서술자 호출의 경계	posix-kor/FONTE/구현
-socket interface	통신종단점.c	Ficheiro	C 소켓과 kernel_VALOR 자료전문 기능의 경계	posix-kor/FONTE/구현
-syscall bridge	sistema_operativo_Chamadas.s	Ficheiro	C 호출 규약과 kernel_VALOR 레지스터 규약의 경계	posix-kor/máquina
+file I/O	Ficheiro_E_S.c	Ficheiro	C 호출과 kernel_VALOR 파일서술자 호출의 fronteira	posix-kor/FONTE/구현
+socket interface	통신종단점.c	Ficheiro	C 소켓과 kernel_VALOR 자료전문 기능의 fronteira	posix-kor/FONTE/구현
+syscall bridge	sistema_operativo_Chamadas.s	Ficheiro	C 호출 규약과 kernel_VALOR 레지스터 규약의 fronteira	posix-kor/máquina
 startup	START_usuario_apl.s	Ficheiro	usuario 진입점에서 C main을 시작한다	posix-kor/máquina

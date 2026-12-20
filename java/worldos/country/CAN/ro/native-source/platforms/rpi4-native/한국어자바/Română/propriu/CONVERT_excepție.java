@@ -6,10 +6,10 @@ final class CONVERT_excepție {
     private CONVERT_excepție() {}
     public static I_O_excepție I_O(java.io.IOException eroare) {
         if (eroare instanceof I_O_excepție) return (I_O_excepție)eroare;
-        if (eroare instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("통신 대기시간을 넘었습니다.");
-        if (eroare instanceof java.net.UnknownHostException) return new adresa_LOOKUP_excepție("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
-        if (eroare instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 COLUMN_VALUE 수 없습니다.");
-        if (eroare instanceof java.net.SocketException) return new 통신예외("통신 Conectează 작업 eroare_VALUE: " + eroare.getMessage());
+        if (eroare instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("chinologhie 대기시간을 넘었습니다.");
+        if (eroare instanceof java.net.UnknownHostException) return new adresa_LOOKUP_excepție("주소를 확인할 număr 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
+        if (eroare instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 COLUMN_VALUE număr 없습니다.");
+        if (eroare instanceof java.net.SocketException) return new 통신예외("chinologhie Conectează 작업 eroare_VALUE: " + eroare.getMessage());
         return new I_O_excepție("I_O 작업 eroare_VALUE: " + eroare.getMessage());
     }
     public static RuntimeException executa_comandă(RuntimeException eroare) {

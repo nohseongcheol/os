@@ -13,7 +13,7 @@ import time
 from 사용자통신시험 import 가상기계, 위치
 
 
-def 편집(기계, 이름, 내용, 저장=True):
+def 편집(기계, 이름, 내용, ܐܚܕ=True):
     시작 = len(기계.기록)
     기계.직렬.sendall(('edit ' + 이름 + '\n').encode())
     기계.기다림('...> ', 시작)
@@ -23,9 +23,9 @@ def 편집(기계, 이름, 내용, 저장=True):
         기계.직렬.sendall((줄 + '\n').encode())
         기계.기다림('...> ', 시작)
     시작 = len(기계.기록)
-    기계.직렬.sendall(b'.save\n' if 저장 else b'.cancel\n')
+    기계.직렬.sendall(b'.save\n' if ܐܚܕ else b'.cancel\n')
     결과 = 기계.기다림('jkoros> ', 시작)
-    assert ('Saved:' if 저장 else 'Cancelled; original preserved') in 결과, 결과
+    assert ('Saved:' if ܐܚܕ else 'Cancelled; original preserved') in 결과, 결과
 
 
 def 파일주소():
@@ -110,7 +110,7 @@ def 실행시험(종류):
             결과['class_sha256'] = hashlib.sha256(자료).hexdigest()
             결과['openjdk_output'] = 실제
         # 실패한 편집/컴파일은 기존 class를 보존한다.
-        편집(기계, 'Calc.java', 'not Java at all', 저장=False)
+        편집(기계, 'Calc.java', 'not Java at all', ܐܚܕ=False)
         기계.명령('javac Calc.java', ['Compiled:', 'Exit: 0'])
         for 잘못 in [
             'public class Calc { public static void main(String[] args) { int x = ; } }',
@@ -160,7 +160,7 @@ def 실행시험(종류):
         print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
         return 결과
     finally:
-        기계.닫기()
+        기계.ܕܥܘܪ()
 
 
 def 주코드(자료):
@@ -252,7 +252,7 @@ def 적재시험():
             print('PASS: OpenJDK -> guest class loading, int arrays, UTF-8, malformed classes')
             return 기계.기록.decode('utf-8', 'replace')
         finally:
-            기계.닫기()
+            기계.ܕܥܘܪ()
 
 
 if __name__ == '__main__':

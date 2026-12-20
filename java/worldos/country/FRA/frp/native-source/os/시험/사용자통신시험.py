@@ -156,7 +156,7 @@ def 보호커널(폴더):
     for Nom, 자료 in 변형들.items():
         FICHIÉR = 폴더 / (Nom + '.elf'); FICHIÉR.write_bytes(자료)
         항목들.append(Nom + '=' + str(FICHIÉR))
-    subprocess.run([sys.executable, str(위치 / '도구/묶기.py'), '-o', str(폴더 / 'apps.bin')] + 항목들, check=True)
+    subprocess.run([sys.executable, str(위치 / 'Outils/묶기.py'), '-o', str(폴더 / 'apps.bin')] + 항목들, check=True)
     원문 = 폴더 / 'apps.s'
     원문.write_text('.section .rodata.apps,"a"\n.globl app_blob_start,app_blob_end\napp_blob_start:\n.incbin "' +
                    str(폴더 / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')

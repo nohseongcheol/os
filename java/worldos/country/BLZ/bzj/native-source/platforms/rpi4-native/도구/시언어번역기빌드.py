@@ -22,7 +22,7 @@ def 시언어번역기만들기(기준경로, 저장소경로, 시언어번역�
     탑재자료 += [('/sdk/include/'+자료위치.name,자료위치) for 자료위치 in sorted((외부원문/'include').glob('*.h'))]
     탑재자료 += [('/sdk/include/'+자료위치.name,자료위치) for 자료위치 in sorted((원본자료/'개발규약').glob('*.h'))]
     탑재자료 += [('/sdk/lib/start.o',기준경로/'build/user/start.o'),('/sdk/lib/crt.o',결과자료/'crt.o'),('/sdk/lib/aot-runtime.o',결과자료/'aot-runtime.o'),('/sdk/lib/libposix-kor-user.a',기준경로/'build/libposix-kor-user.a')]
-    머리부=['typedef struct { const char *이름; const unsigned char *자료; unsigned 크기; } 번역기자원;']
+    머리부=['typedef struct { const char *이름; const unsigned char *자료; unsigned saiz; } 번역기자원;']
     for 순번,(_,경로) in enumerate(탑재자료):
         머리부.append('static const unsigned char 탑재자원_%d[] = {%s};'%(순번,','.join(str(임시값) for 임시값 in 경로.read_bytes())))
     머리부.append('static const 번역기자원 번역기자원들[] = {')

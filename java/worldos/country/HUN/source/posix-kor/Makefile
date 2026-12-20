@@ -16,7 +16,7 @@ build/변환완료: $(원문목록) Eszközök/azonosító_átalakítás.py
 	$(PYTHON) Eszközök/azonosító_átalakítás.py FORRÁS build/FORRÁS
 	touch $@
 build/%.o: build/변환완료
-	$(CC) $(CFLAGS) -c build/FORRÁS/구현/$*.c -o $@
+	$(CC) $(CFLAGS) -c build/FORRÁS/végrehajtás/$*.c -o $@
 build/operációs_rendszer_Hívások.o: gép/operációs_rendszer_Hívások.s
 	mkdir -p build
 	$(AS) --32 -o $@ $<
@@ -26,7 +26,7 @@ build/START_felhasználó_app.o: gép/START_felhasználó_app.s
 build/libposix-kor.a: $(objektum_fájllista)
 	$(AR) rcs $@ $^
 build/%.elf: build/변환완료 build/START_felhasználó_app.o build/libposix-kor.a ../compiler/felhasználó_csatol_Navigáció.ld
-	$(CC) $(CFLAGS) -c build/FORRÁS/시험/$*.c -o build/$*.o
+	$(CC) $(CFLAGS) -c build/FORRÁS/Tesztek/$*.c -o build/$*.o
 	$(LD) -m elf_i386 -T ../compiler/felhasználó_csatol_Navigáció.ld -o $@ build/START_felhasználó_app.o build/$*.o build/libposix-kor.a
 test:
 	$(MAKE) -C ../os test-posix

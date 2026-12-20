@@ -50,10 +50,10 @@ def 시작():
             # GTK 없는 현재 호스트에서도 VNC로 실제 GUI를 볼 수 있어야 한다.
             with socket.socket(socket.AF_UNIX) as 화면접속자:
                 화면접속자.settimeout(5); 화면접속자.connect(str(Path(작업경로) / 'vnc.sock'))
-                def 정확한값(크기):
+                def 정확한값(sukuran):
                     결과 = b''
-                    while len(결과) < 크기:
-                        조각 = 화면접속자.recv(크기 - len(결과))
+                    while len(결과) < sukuran:
+                        조각 = 화면접속자.recv(sukuran - len(결과))
                         if not 조각: raise AssertionError('VNC disconnected')
                         결과 += 조각
                     return 결과
@@ -87,8 +87,8 @@ def 시작():
                 실행과정.stdin.write(줄.encode('utf-8') + b'\n'); 실행과정.stdin.flush()
                 표시까지받기(안내문, 변위)
                 return bytes(대화기록[변위:])
-            def 편집(이름, 내용, 취소=False):
-                들어가기('edit ' + 이름, b'edit> ')
+            def 편집(ngan, 내용, 취소=False):
+                들어가기('edit ' + ngan, b'edit> ')
                 for 줄 in 내용.splitlines(): 들어가기(줄, b'edit> ')
                 if 취소:
                     변위 = len(대화기록)
@@ -97,13 +97,13 @@ def 시작():
                     assert b'EDIT CANCELLED' in 대화기록[변위:]
                 else:
                     assert b'SAVED' in 들어가기('.', b'jkoros-native> ')
-            def 올리기(이름, 자료):
+            def 올리기(ngan, 자료):
                 assert len(자료) <= 16384
-                들어가기('load ' + 이름, b'hex> ')
+                들어가기('load ' + ngan, b'hex> ')
                 for 순번 in range(0, len(자료), 64): 들어가기(자료[순번:순번+64].hex(), b'hex> ')
                 assert b'LOADED' in 들어가기('.', b'jkoros-native> ')
-            def 내려받기(이름):
-                응답자료 = 셸('hex ' + 이름, ['HEX BEGIN', 'HEX END'])
+            def 내려받기(ngan):
+                응답자료 = 셸('hex ' + ngan, ['HEX BEGIN', 'HEX END'])
                 일치 = re.search(rb'HEX BEGIN (\d+)\r?\n(.*?)HEX END', 응답자료, re.S)
                 자료 = bytes.fromhex(''.join(일치.group(2).decode('ascii').split()))
                 assert len(자료) == int(일치.group(1)); return 자료
@@ -192,7 +192,7 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             셸('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             그림경로 = 출력결과 / 'java-framebuffer'; 그림경로.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(그림경로), str(기준 / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(그림경로), str(기준 / '시험/Java/화면시험.java')])
             올리기('화면시험.class', (그림경로 / '화면시험.class').read_bytes())
             셸('java 화면시험', ['화면 범위 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             셸('rm 화면시험.class', [])

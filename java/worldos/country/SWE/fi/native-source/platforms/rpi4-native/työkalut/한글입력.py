@@ -15,7 +15,7 @@ Avain_Asettelu = dict(zip('rRseEfaqQtTdwWczxvgkoiOjpuPhynbml',
 겹끝소리 = {('ㄱ','ㅅ'):'ㄳ',('ㄴ','ㅈ'):'ㄵ',('ㄴ','ㅎ'):'ㄶ',
           ('ㄹ','ㄱ'):'ㄺ',('ㄹ','ㅁ'):'ㄻ',('ㄹ','ㅂ'):'ㄼ',('ㄹ','ㅅ'):'ㄽ',
           ('ㄹ','ㅌ'):'ㄾ',('ㄹ','ㅍ'):'ㄿ',('ㄹ','ㅎ'):'ㅀ',('ㅂ','ㅅ'):'ㅄ'}
-끝소리가르기 = {ARVO: 한쌍 for 한쌍,ARVO in 겹끝소리.items()}
+끝소리가르기 = {ARVO: pari for pari,ARVO in 겹끝소리.items()}
 
 
 class 한글조합:
@@ -59,8 +59,8 @@ class 한글조합:
                 첫소리,가운뎃소리,끝소리 = merkkitiedot,'',''
                 Historia = [('','','')]
         elif 끝소리:
-            왼쪽,OIKEA = 끝소리가르기.get(끝소리, ('',끝소리))
-            자신.Tila_KOODI = 첫소리,가운뎃소리,왼쪽
+            vasen,OIKEA = 끝소리가르기.get(끝소리, ('',끝소리))
+            자신.Tila_KOODI = 첫소리,가운뎃소리,vasen
             확정글 = 자신.teksti()
             첫소리,가운뎃소리,끝소리 = OIKEA,merkkitiedot,''
             Historia = [('','',''),(OIKEA,'','')]

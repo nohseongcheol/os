@@ -72,11 +72,11 @@ def ಚಲಾಯಿಸು_2():
             ಶೆಲ್('echo recovered | wc -c','10\n')
             ಶೆಲ್("python -c 'import jkoros; print(jkoros.read("+'"/작업/ಅಪ್ಲಿ_f5044b9b.txt"'+"))'",'456','exit 0')
             ಶೆಲ್('cd /; javac Hello.java','Compiled:','exit 0')
-            ಶೆಲ್('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in ಕಡತ('/작업/자바.txt')
+            ಶೆಲ್('java Hello > /작업/ಜಾವಾ.txt'); assert '안녕하세요'.encode() in ಕಡತ('/작업/ಜಾವಾ.txt')
             ಶೆಲ್('cd 작업; echo "echo script > 실행결과" > ಆಜ್ಞೆ.sh; echo "false || echo recovered >> 실행결과" >> ಆಜ್ಞೆ.sh; sh ಆಜ್ಞೆ.sh')
             assert ಕಡತ('실행결과')==b'script\nrecovered\n'
             ಶೆಲ್('rm 실행결과; echo "exit 7" > ನಿರ್ಗಮನ_ಅಪ್ಲಿ.sh; sh ನಿರ್ಗಮನ_ಅಪ್ಲಿ.sh; echo $?','7\n')
-            ಶೆಲ್('rm ನಿರ್ಗಮನ_ಅಪ್ಲಿ.sh ಆಜ್ಞೆ.sh ಅಪ್ಲಿ_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            ಶೆಲ್('rm ನಿರ್ಗಮನ_ಅಪ್ಲಿ.sh ಆಜ್ಞೆ.sh ಅಪ್ಲಿ_f5044b9b.txt ಜಾವಾ.txt 인사.txt; cd /; rmdir 작업')
             ದೃಢೀಕರಣ_ವರದಿ['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             ಶೆಲ್('echo history-proof','history-proof')
             ಮಾಪನ=ಕಳುಹಿಸಿ(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert ಮಾಪನ.count('history-proof')>=2, ಮಾಪನ

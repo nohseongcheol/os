@@ -16,9 +16,9 @@ class 되돌림시험서버:
                 with зв_язок_e05f319b:
                     зв_язок_e05f319b.settimeout(5); дані = bytearray()
                     while b'\n' not in дані:
-                        조각 = зв_язок_e05f319b.recv(512)
-                        if not 조각: raise RuntimeError('TCP EOF before request')
-                        дані.extend(조각)
+                        фрагмент = зв_язок_e05f319b.recv(512)
+                        if not фрагмент: raise RuntimeError('TCP EOF before request')
+                        дані.extend(фрагмент)
                     자신.수신됨['tcp'] = bytes(дані); зв_язок_e05f319b.sendall(дані)
             except Exception as 보조항목: 자신.오류들.append(str(보조항목))
         def дейтаграма_керування():

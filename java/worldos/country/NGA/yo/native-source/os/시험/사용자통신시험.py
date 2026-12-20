@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""gangan_détà ring 3 ELF/olùpèsè UDP 왕복/dáàbòbò_iye àṣìṣe/시간 제한/잘못된 ELF를 검증한다."""
+"""gangan_détà ring 3 ELF/olùpèsè UDP 왕복/dáàbòbò_iye àṣìṣe/ìgbà 제한/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -16,7 +16,7 @@ import time
 
 
 class àfojúunúṣe_maṣíìnì:
-    def __init__(self, ọ̀nà, 종류='elf', Alásopọ̀_iye=True, 저장매체=None):
+    def __init__(self, ọ̀nà, ẹka='elf', Alásopọ̀_iye=True, 저장매체=None):
         self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
         àkójọpọ̀_fáìlì_iye = Path(self.임시.name)
         self.àkọsílẹ̀_ìṣe_ìlà_ìbú = bytearray()
@@ -27,7 +27,7 @@ class àfojúunúṣe_maṣíìnì:
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(aṣàfihàn_ọ̀nà) + ',server,nowait']
         Àṣẹ += ['-netdev', 'user,id=net0', '-device', 'rtl8139,netdev=net0'] if Alásopọ̀_iye else ['-net', 'none']
-        Àṣẹ += ['-kernel', str(ọ̀nà)] if 종류 == 'elf' else ['-cdrom', str(ọ̀nà), '-boot', 'd']
+        Àṣẹ += ['-kernel', str(ọ̀nà)] if ẹka == 'elf' else ['-cdrom', str(ọ̀nà), '-boot', 'd']
         if 저장매체 is not None:
             Àṣẹ += ['-drive', 'file=' + str(저장매체) + ',format=raw,if=ide,index=0']
         self.Ìlànà_iye = subprocess.Popen(Àṣẹ, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -36,7 +36,7 @@ class àfojúunúṣe_maṣíìnì:
             while not (직렬경로.exists() and aṣàfihàn_ọ̀nà.exists()):
                 if self.Ìlànà_iye.poll() is not None:
                     raise AssertionError(self.Ìlànà_iye.stderr.read().decode())
-                if time.monotonic() > 끝: raise AssertionError('QEMU Rọ́ọ̀nù 시간 초과')
+                if time.monotonic() > 끝: raise AssertionError('QEMU Rọ́ọ̀nù ìgbà 초과')
                 time.sleep(0.03)
             self.직렬.connect(str(직렬경로))
             self.aṣàfihàn_iye.connect(str(aṣàfihàn_ọ̀nà))
@@ -184,8 +184,8 @@ def ṣiṣẹ́_àṣẹ():
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            maṣíìnì = àfojúunúṣe_maṣíìnì(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+        for ẹka in ('elf', 'iso'):
+            maṣíìnì = àfojúunúṣe_maṣíìnì(위치 / ('build/kernel.elf' if ẹka == 'elf' else 'build/kernel.iso'), ẹka)
             try:
                 maṣíìnì.Àṣẹ('apps', ['hello', 'udp', 'netcheck', 'stress'])
                 maṣíìnì.Àṣẹ('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
@@ -198,8 +198,8 @@ def ṣiṣẹ́_àṣẹ():
                 maṣíìnì.Àṣẹ('run stress {}'.format(ojú_iye), ['UDP STRESS PASS', 'Exit: 0'])
                 maṣíìnì.Àṣẹ('run udp 10.0.2.2 {} drop-me'.format(ojú_iye), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 maṣíìnì.Àṣẹ('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                결과[종류] = maṣíìnì.àkọsílẹ̀_ìṣe_ìlà_ìbú.decode('utf-8', 'replace')
-                print('PASS: {} aṣàmúlò ELF/ring 3/인수/UDP olùpèsè 왕복/시간 초과/ṣẹ́ẹ̀lì 복귀'.format(종류), flush=True)
+                결과[ẹka] = maṣíìnì.àkọsílẹ̀_ìṣe_ìlà_ìbú.decode('utf-8', 'replace')
+                print('PASS: {} aṣàmúlò ELF/ring 3/인수/UDP olùpèsè 왕복/ìgbà 초과/ṣẹ́ẹ̀lì 복귀'.format(ẹka), flush=True)
             finally:
                 try: maṣíìnì.Àṣẹ('net', [])
                 except Exception: pass

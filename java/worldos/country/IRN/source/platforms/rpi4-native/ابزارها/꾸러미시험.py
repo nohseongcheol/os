@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 بومی 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 ورودی·RAM 되돌림을 بومی 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -69,7 +69,7 @@ def اجرا_2():
     실물기록 = json.loads((حافظه_تلفن_مسیر/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for نام, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import بعلاوه\n', '검증꾸러미/계산.py': 'def بعلاوه(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'مقدار=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         داده_ها = 시험휠(نام, 파일들)
@@ -113,17 +113,17 @@ def اجرا_2():
     try:
         기다리기()
         اجرا_فرمان('pip --help', 'MicroPython منبع_درخت 설치기')
-        آپلود_فایل('오류시험.py', (نمایش_دادن_جذر/'시험/파이썬/한국어오류시험.py').read_bytes())
+        آپلود_فایل('오류시험.py', (نمایش_دادن_جذر/'آزمونها/پایتون/한국어오류시험.py').read_bytes())
         اجرا_فرمان('python 오류시험.py', 'فارسی پرونده استثنا تأیید_صحت')
         اجرا_فرمان('pip install micropython-bisect==3.3.3 --port '+str(شماره_درگاه), 'نصب_مقدار 완료: micropython-bisect 3.3.3')
         اجرا_فرمان('python -c \'from bisect import insort as 순서대로넣기; مقدار=[1,5]; 순서대로넣기(مقدار,3); print(مقدار)\'', '[1, 3, 5]')
         اجرا_فرمان('python -m pip list', 'micropython-bisect 3.3.3')
         اجرا_فرمان('pip install micropython-bisect==3.3.3 --port '+str(شماره_درگاه), '이미 설치됨:')
         اجرا_فرمان('pip install jkoros-fixture==1.0 --port '+str(شماره_درگاه), 'نصب_مقدار 완료: jkoros-fixture')
-        اجرا_فرمان('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        اجرا_فرمان('python -c \'from 검증꾸러미 import بعلاوه; print(بعلاوه(20,22))\'', '\n42\n')
         اجرا_فرمان('pip install jkoros-syntax==1.0 --port '+str(شماره_درگاه), 'دسته_کردن خطا:', 1)
         اجرا_فرمان('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 خطا 보존")\'', '구문 خطا 보존')
-        آپلود_فایل('공간시험.py', (نمایش_دادن_جذر/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        آپلود_فایل('공간시험.py', (نمایش_دادن_جذر/'آزمونها/پایتون/꾸러미공간시험.py').read_bytes())
         اجرا_فرمان('python 공간시험.py '+str(شماره_درگاه), 'دسته_کردن 공간 부족 بازگرداندن_پل تأیید_صحت')
         اجرا_فرمان('pip uninstall jkoros-fixture', 'حذف_ورودی 완료: jkoros-fixture')
         اجرا_فرمان('pip uninstall micropython-bisect', 'حذف_ورودی 완료: micropython-bisect')

@@ -49,8 +49,8 @@ def jalankan():
                     LOG_baris.extend(data)
             alur_VALUE = threading.Thread(target=수집, daemon=True)
             alur_VALUE.start()
-            def tunggu_Status(Kata_SMS, 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def tunggu_Status(Kata_SMS, 처음=0, Batas=60):
+                끝 = time.monotonic() + Batas
                 while Kata_SMS not in LOG_baris[처음:]:
                     if time.monotonic()>끝 or Proses_VALUE.poll() is not None:
                         raise AssertionError('Missing '+repr(Kata_SMS)+'\n'+LOG_baris[처음:].decode('utf-8','replace'))
@@ -105,8 +105,8 @@ def jalankan():
                 while show_VALUE not in transkrip:
                     if time.monotonic()>tenggat_waktu_VALUE or interaktif_sesi.poll() is not None:raise AssertionError('SSH interactive missing '+repr(show_VALUE)+' '+repr(bytes(transkrip)))
                     for entri_VALUE,_ in pilihan_VALUE.select(.1):
-                        조각=entri_VALUE.fileobj.read(4096)
-                        if 조각:transkrip.extend(조각)
+                        fragmen=entri_VALUE.fileobj.read(4096)
+                        if fragmen:transkrip.extend(fragmen)
             try:
                 대화읽기(b'shared native console')
                 interaktif_sesi.stdin.write(b'echo SSH_INTERACTIVE_PASS\r');interaktif_sesi.stdin.flush();대화읽기(b'\r\nSSH_INTERACTIVE_PASS\r\n')
@@ -139,22 +139,22 @@ def jalankan():
             lapor_VALUE['checks'].append('VNC incorrect password rejected')
             Sambung,Status_VALUE=화면인증(Konfigurasi['vnc_password']);assert Status_VALUE==0
             with Sambung:
-                Sambung.sendall(b'\x01');keadaan_awal=정확히(Sambung,24);너비,높이=struct.unpack('!HH',keadaan_awal[:4]);Nama_2=정확히(Sambung,struct.unpack('!I',keadaan_awal[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Nama_2
-                def 화면(tahapan_langkah=0):
-                    Sambung.sendall(struct.pack('!BBHHHH',3,tahapan_langkah,0,0,너비,높이));kepala_VALUE=정확히(Sambung,4);수=struct.unpack('!H',kepala_VALUE[2:])[0];total_VALUE=0
-                    gambar_VALUE=bytearray(너비*높이*4)
+                Sambung.sendall(b'\x01');keadaan_awal=정확히(Sambung,24);lebar,tinggi=struct.unpack('!HH',keadaan_awal[:4]);Nama_2=정확히(Sambung,struct.unpack('!I',keadaan_awal[20:24])[0])
+                assert (lebar,tinggi)==(640,480) and b'jkoros native'==Nama_2
+                def layar(tahapan_langkah=0):
+                    Sambung.sendall(struct.pack('!BBHHHH',3,tahapan_langkah,0,0,lebar,tinggi));kepala_VALUE=정확히(Sambung,4);수=struct.unpack('!H',kepala_VALUE[2:])[0];total_VALUE=0
+                    gambar_VALUE=bytearray(lebar*tinggi*4)
                     for _ in range(수):
-                        koordinat_x,Y_koordinat,영역너비,영역높이,metode_MODE=struct.unpack('!HHHHi',정확히(Sambung,12));assert metode_MODE==0 and koordinat_x+영역너비<=너비 and Y_koordinat+영역높이<=높이
+                        koordinat_x,Y_koordinat,영역너비,영역높이,metode_MODE=struct.unpack('!HHHHi',정확히(Sambung,12));assert metode_MODE==0 and koordinat_x+영역너비<=lebar and Y_koordinat+영역높이<=tinggi
                         elgam=정확히(Sambung,영역너비*영역높이*4);total_VALUE+=len(elgam)
-                        for baris_masukan in range(영역높이):gambar_VALUE[((Y_koordinat+baris_masukan)*너비+koordinat_x)*4:((Y_koordinat+baris_masukan)*너비+koordinat_x+영역너비)*4]=elgam[baris_masukan*영역너비*4:(baris_masukan+1)*영역너비*4]
+                        for baris_masukan in range(영역높이):gambar_VALUE[((Y_koordinat+baris_masukan)*lebar+koordinat_x)*4:((Y_koordinat+baris_masukan)*lebar+koordinat_x+영역너비)*4]=elgam[baris_masukan*영역너비*4:(baris_masukan+1)*영역너비*4]
                     if not tahapan_langkah:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(gambar_VALUE),'raw','BGRX').save(str(keluaranTeks/'native-vnc.png'))
+                        Image.frombytes('RGB',(lebar,tinggi),bytes(gambar_VALUE),'raw','BGRX').save(str(keluaranTeks/'native-vnc.png'))
                     return 수,total_VALUE
-                수,total_VALUE=화면();assert 수>0 and total_VALUE==너비*높이*4
+                수,total_VALUE=layar();assert 수>0 and total_VALUE==lebar*tinggi*4
                 lapor_VALUE['checks'].append('Native framebuffer RFB full update {} bytes'.format(total_VALUE))
-                수,total_VALUE=화면(1);assert total_VALUE<너비*높이*4
+                수,total_VALUE=layar(1);assert total_VALUE<lebar*tinggi*4
                 lapor_VALUE['checks'].append('RFB incremental update')
                 처음=len(LOG_baris)
                 for karakter_VALUE in 'echo VNC_NATIVE_PASS\r':

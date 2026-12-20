@@ -1109,12 +1109,12 @@ Tools/Desktop_Vue.py	122	client	Client
 Tools/Desktop_Vue.py	124	thread	작업가닥
 Tools/Desktop_Vue.py	124	output	출력결과
 Tools/Desktop_Vue.py	124	thread	작업가닥
-Tools/Desktop_Vue.py	125	version	판번호
+Tools/Desktop_Vue.py	125	version	Versioun
 Tools/Desktop_Vue.py	125	exact	EXACT_VALUE
 Tools/Desktop_Vue.py	125	client	Client
-Tools/Desktop_Vue.py	126	version	판번호
+Tools/Desktop_Vue.py	126	version	Versioun
 Tools/Desktop_Vue.py	127	server	Server_VALUE
-Tools/Desktop_Vue.py	127	version	판번호
+Tools/Desktop_Vue.py	127	version	Versioun
 Tools/Desktop_Vue.py	128	security	Sécherheet
 Tools/Desktop_Vue.py	128	exact	EXACT_VALUE
 Tools/Desktop_Vue.py	128	client	Client
@@ -1655,8 +1655,8 @@ Tools/한글입력.py	13	VOWELS	겹가운뎃소리
 Tools/한글입력.py	15	FINALS	겹끝소리
 Tools/한글입력.py	18	SPLIT	끝소리가르기
 Tools/한글입력.py	18	value	VALUE
-Tools/한글입력.py	18	pair	한쌍
-Tools/한글입력.py	18	pair	한쌍
+Tools/한글입력.py	18	pair	Puer
+Tools/한글입력.py	18	pair	Puer
 Tools/한글입력.py	18	value	VALUE
 Tools/한글입력.py	18	FINALS	겹끝소리
 Tools/한글입력.py	21	Hangul	한글조합
@@ -1751,7 +1751,7 @@ Tools/한글입력.py	59	final	끝소리
 Tools/한글입력.py	59	char	Zeechen_Daten
 Tools/한글입력.py	60	history	Verlaf
 Tools/한글입력.py	61	final	끝소리
-Tools/한글입력.py	62	left	왼쪽
+Tools/한글입력.py	62	left	lénks
 Tools/한글입력.py	62	right	RIGHT
 Tools/한글입력.py	62	SPLIT	끝소리가르기
 Tools/한글입력.py	62	final	끝소리
@@ -1760,7 +1760,7 @@ Tools/한글입력.py	63	self	자신
 Tools/한글입력.py	63	state	Status_CODE
 Tools/한글입력.py	63	initial	첫소리
 Tools/한글입력.py	63	vowel	가운뎃소리
-Tools/한글입력.py	63	left	왼쪽
+Tools/한글입력.py	63	left	lénks
 Tools/한글입력.py	64	committed	확정글
 Tools/한글입력.py	64	self	자신
 Tools/한글입력.py	64	text	SMS
@@ -2073,7 +2073,7 @@ Tools/Reseau_Bréck.py	60	packet	Pak_Daten
 Tools/Reseau_Bréck.py	60	packet	Pak_Daten
 Tools/Reseau_Bréck.py	62	trace_packet	전문추적
 Tools/Reseau_Bréck.py	62	self	자신
-Tools/Reseau_Bréck.py	62	direction	방향
+Tools/Reseau_Bréck.py	62	direction	Richtung
 Tools/Reseau_Bréck.py	62	packet	Pak_Daten
 Tools/Reseau_Bréck.py	63	self	자신
 Tools/Reseau_Bréck.py	63	capture	ophuelen
@@ -2081,7 +2081,7 @@ Tools/Reseau_Bréck.py	63	packet	Pak_Daten
 Tools/Reseau_Bréck.py	64	offset	OFFSET_VALUE
 Tools/Reseau_Bréck.py	64	packet	Pak_Daten
 Tools/Reseau_Bréck.py	65	item	Agab_VALUE
-Tools/Reseau_Bréck.py	65	direction	방향
+Tools/Reseau_Bréck.py	65	direction	Richtung
 Tools/Reseau_Bréck.py	65	packet	Pak_Daten
 Tools/Reseau_Bréck.py	65	packet	Pak_Daten
 Tools/Reseau_Bréck.py	66	packet	Pak_Daten
@@ -3467,7 +3467,7 @@ Tools/예제시험.py	15	example_echo	예제되돌림서버
 Tools/예제시험.py	15	EchoServers	되돌림서버
 Tools/예제시험.py	16	run	ausféieren_Befeel
 Tools/예제시험.py	16	ROOT	projezéieren_Racinn
-Tools/예제시험.py	19	test_language	test_언어
+Tools/예제시험.py	19	test_language	test_Sprooch
 Tools/예제시험.py	19	language	Sprooch
 Tools/예제시험.py	19	echo	되돌림서버항목
 Tools/예제시험.py	19	out	Mooss_Daten
@@ -3813,7 +3813,7 @@ Tools/예제시험.py	156	ROOT	projezéieren_Racinn
 Tools/예제시험.py	158	EchoServers	되돌림서버
 Tools/예제시험.py	158	echo	되돌림서버항목
 Tools/예제시험.py	159	language	Sprooch
-Tools/예제시험.py	160	test_language	test_언어
+Tools/예제시험.py	160	test_language	test_Sprooch
 Tools/예제시험.py	160	language	Sprooch
 Tools/예제시험.py	160	echo	되돌림서버항목
 Tools/예제시험.py	160	out	Mooss_Daten
@@ -4276,7 +4276,7 @@ Tools/한글입력시험.py	21	keys	누름열
 Tools/한글입력시험.py	21	self	자신
 Tools/한글입력시험.py	21	press	글쇠누르기
 Tools/한글입력시험.py	21	key	누름값
-Tools/한글입력시험.py	23	test_words	test_낱말
+Tools/한글입력시험.py	23	test_words	test_Wuert
 Tools/한글입력시험.py	23	self	자신
 Tools/한글입력시험.py	24	keys	누름열
 Tools/한글입력시험.py	24	expected	예상결과
@@ -4673,12 +4673,12 @@ Tools/원격한글시험.py	88	env	환경
 Tools/원격한글시험.py	88	window	Fënster
 Tools/원격한글시험.py	88	out	Mooss_Daten
 Tools/원격한글시험.py	89	key	누름값
-Tools/원격한글시험.py	91	version	판번호
-Tools/원격한글시험.py	93	version	판번호
+Tools/원격한글시험.py	91	version	Versioun
+Tools/원격한글시험.py	93	version	Versioun
 Tools/원격한글시험.py	93	env	환경
 Tools/원격한글시험.py	94	report	Validatioun_mellen
 Tools/원격한글시험.py	94	env	환경
-Tools/원격한글시험.py	94	version	판번호
+Tools/원격한글시험.py	94	version	Versioun
 Tools/원격한글시험.py	101	report	Validatioun_mellen
 Tools/원격한글시험.py	101	env	환경
 Tools/원격한글시험.py	103	env	환경

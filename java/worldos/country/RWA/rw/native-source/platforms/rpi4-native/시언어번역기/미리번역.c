@@ -21,7 +21,7 @@ static uint32_t 가득참(void){uint32_t Ihuza_rya_x=절반값();return Ihuza_ry
 static int inikode_agaciro(unsigned 순번,const char*igicenteruro_amakurushingiro){return 순번>0&&순번<상수모음&&Ibyiciro_Urutonde[순번]==1&&strlen(igicenteruro_amakurushingiro)==둘째값[순번]&&!memcmp(amakurushingiro+첫째값[순번],igicenteruro_amakurushingiro,둘째값[순번]);}
 static int 같음(unsigned Ihuza_rya_x,unsigned 세로좌표){return Ihuza_rya_x>0&&Ihuza_rya_x<상수모음&&세로좌표>0&&세로좌표<상수모음&&Ibyiciro_Urutonde[Ihuza_rya_x]==1&&Ibyiciro_Urutonde[세로좌표]==1&&둘째값[Ihuza_rya_x]==둘째값[세로좌표]&&!memcmp(amakurushingiro+첫째값[Ihuza_rya_x],amakurushingiro+첫째값[세로좌표],둘째값[Ihuza_rya_x]);}
 static void 내보내기(const char*dosiye_icyinjizwa,...){if(잘못됨)return;va_list ingingo_ARRAY;va_start(ingingo_ARRAY,dosiye_icyinjizwa);int 개수=vsnprintf(Umwandiko+ingano_y_umwandiko,sizeof(Umwandiko)-ingano_y_umwandiko,dosiye_icyinjizwa,ingingo_ARRAY);va_end(ingingo_ARRAY);if(개수<0||(unsigned)개수>=sizeof(Umwandiko)-ingano_y_umwandiko){잘못됨=1;return;}ingano_y_umwandiko+=개수;}
-static int 서술자(unsigned indanga_agaciro,int*결과){
+static int 서술자(unsigned indanga_agaciro,int*Igisubizo){
     if(indanga_agaciro<1||indanga_agaciro>=상수모음||Ibyiciro_Urutonde[indanga_agaciro]!=1)return -1;unsigned 자료위치=첫째값[indanga_agaciro],kurangiza_Ofuseti=자료위치+둘째값[indanga_agaciro];if(자료위치>=kurangiza_Ofuseti||amakurushingiro[자료위치++]!='(')return -1;int 항목수=0;
     while(자료위치<kurangiza_Ofuseti&&amakurushingiro[자료위치]!=')'){
         unsigned 문자값=amakurushingiro[자료위치++];while(문자값=='['&&자료위치<kurangiza_Ofuseti)문자값=amakurushingiro[자료위치++];
@@ -29,7 +29,7 @@ static int 서술자(unsigned indanga_agaciro,int*결과){
         else if(문자값!='I'&&문자값!='Z'&&문자값!='B'&&문자값!='C'&&문자값!='S')return -1;
         if(++항목수>16)return -1;
     }
-    if(자료위치+1>=kurangiza_Ofuseti||amakurushingiro[자료위치++]!=')')return -1;*결과=amakurushingiro[자료위치]=='V'?0:1;
+    if(자료위치+1>=kurangiza_Ofuseti||amakurushingiro[자료위치++]!=')')return -1;*Igisubizo=amakurushingiro[자료위치]=='V'?0:1;
     if(amakurushingiro[자료위치]=='J'||amakurushingiro[자료위치]=='D'||amakurushingiro[자료위치]=='F')return -1;return 항목수;
 }
 static void 속성들(void){unsigned 개수=절반값();for(unsigned 순번=0;순번<개수&&!잘못됨;순번++){절반값();unsigned Ingano=가득참();가져오기(Ingano);}}
@@ -79,12 +79,12 @@ static void kidahinduka_agaciro(unsigned indanga_agaciro){
 }
 static void 호출(unsigned indanga_agaciro,int kidafatika_Hamagara){
     if(indanga_agaciro<1||indanga_agaciro>=상수모음||(Ibyiciro_Urutonde[indanga_agaciro]!=10&&Ibyiciro_Urutonde[indanga_agaciro]!=11)||첫째값[indanga_agaciro]<1||첫째값[indanga_agaciro]>=상수모음||Ibyiciro_Urutonde[첫째값[indanga_agaciro]]!=7||둘째값[indanga_agaciro]<1||둘째값[indanga_agaciro]>=상수모음||Ibyiciro_Urutonde[둘째값[indanga_agaciro]]!=12){잘못됨=1;return;}
-    unsigned nyirayo_ikintu=첫째값[첫째값[indanga_agaciro]],Izina=첫째값[둘째값[indanga_agaciro]],서술값=둘째값[둘째값[indanga_agaciro]];int 결과=0,개수=서술자(서술값,&결과);if(개수<0){잘못됨=1;return;}
+    unsigned nyirayo_ikintu=첫째값[첫째값[indanga_agaciro]],Izina=첫째값[둘째값[indanga_agaciro]],서술값=둘째값[둘째값[indanga_agaciro]];int Igisubizo=0,개수=서술자(서술값,&Igisubizo);if(개수<0){잘못됨=1;return;}
     for(int 순번=개수;순번>0;순번--)내보내기("x[%d]=Q();",순번-1);if(kidafatika_Hamagara)내보내기("Q();");
     if(!kidafatika_Hamagara&&같음(nyirayo_ikintu,첫째값[현재클래스])){
         unsigned itsinda_ingano=0;for(;itsinda_ingano<메소드개수;itsinda_ingano++)if(같음(Izina,메소드목록[itsinda_ingano].Izina)&&같음(서술값,메소드목록[itsinda_ingano].서술값))break;
         if(itsinda_ingano==메소드개수||!(메소드목록[itsinda_ingano].설정비트&8)){잘못됨=1;return;}
-        if(결과)내보내기("P(");내보내기("m%u(",itsinda_ingano);for(int 순번=0;순번<개수;순번++)내보내기(순번?",x[%d]":"x[%d]",순번);내보내기(결과?"));":" );");return;
+        if(Igisubizo)내보내기("P(");내보내기("m%u(",itsinda_ingano);for(int 순번=0;순번<개수;순번++)내보내기(순번?",x[%d]":"x[%d]",순번);내보내기(Igisubizo?"));":" );");return;
     }
     if((kidafatika_Hamagara&&inikode_agaciro(nyirayo_ikintu,"java/io/PrintStream")&& (inikode_agaciro(Izina,"print")||inikode_agaciro(Izina,"println")))||(!kidafatika_Hamagara&&inikode_agaciro(nyirayo_ikintu,"Ikinyarwanda/자체/출력"))){
         if(inikode_agaciro(서술값,"(I)V")&&(inikode_agaciro(Izina,"print")||inikode_agaciro(Izina,"println")||inikode_agaciro(Izina,"수쓰기"))){내보내기("jprint(x[0],1,%d);",inikode_agaciro(Izina,"print")?0:1);return;}
@@ -98,7 +98,7 @@ static void 호출(unsigned indanga_agaciro,int kidafatika_Hamagara){
     잘못됨=1;
 }
 static void gusohora_uburyo(unsigned 색인){
-    uburyo_icyinjizwa*itsinda_ingano=메소드목록+색인;if(inikode_agaciro(itsinda_ingano->Izina,"<init>"))return;int 결과,개수=서술자(itsinda_ingano->서술값,&결과);if(개수<0){잘못됨=1;return;}
+    uburyo_icyinjizwa*itsinda_ingano=메소드목록+색인;if(inikode_agaciro(itsinda_ingano->Izina,"<init>"))return;int Igisubizo,개수=서술자(itsinda_ingano->서술값,&Igisubizo);if(개수<0){잘못됨=1;return;}
     내보내기("static W m%u(",색인);for(int 순번=0;순번<개수;순번++)내보내기(순번?",W a%d":"W a%d",순번);if(!개수)내보내기("void");
     if((unsigned)개수>itsinda_ingano->지역변수들){잘못됨=1;return;}
     내보내기("){W v[%u]={0},s[128],x[16];int sp=0;W q,r;\n",itsinda_ingano->지역변수들?itsinda_ingano->지역변수들:1);for(int 순번=0;순번<개수;순번++)내보내기("v[%d]=a%d;",순번,순번);
@@ -173,7 +173,7 @@ const char *자바미리번역원문(const char*Izina){
     if(잘못됨)return 0;
     int icyinjizwa_inota=-1,초기값=-1;
     for(unsigned 순번=0;순번<메소드개수;순번++)if(!inikode_agaciro(메소드목록[순번].Izina,"<init>")){
-        int 결과,항목수=서술자(메소드목록[순번].서술값,&결과);if(항목수<0)return 0;내보내기("static W m%u(",순번);for(int 안쪽순번=0;안쪽순번<항목수;안쪽순번++)내보내기(안쪽순번?",W":"W");if(!항목수)내보내기("void");내보내기(");\n");
+        int Igisubizo,항목수=서술자(메소드목록[순번].서술값,&Igisubizo);if(항목수<0)return 0;내보내기("static W m%u(",순번);for(int 안쪽순번=0;안쪽순번<항목수;안쪽순번++)내보내기(안쪽순번?",W":"W");if(!항목수)내보내기("void");내보내기(");\n");
         if(inikode_agaciro(메소드목록[순번].Izina,"main")&&inikode_agaciro(메소드목록[순번].서술값,"([Ljava/lang/String;)V")&&(메소드목록[순번].설정비트&9)==9)icyinjizwa_inota=순번;
         if(inikode_agaciro(메소드목록[순번].Izina,"<clinit>"))초기값=순번;
     }
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Izina){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",icyinjizwa_inota);
     return 잘못됨?0:Umwandiko;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

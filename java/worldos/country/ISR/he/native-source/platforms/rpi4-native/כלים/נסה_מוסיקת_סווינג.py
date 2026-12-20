@@ -7,7 +7,7 @@ from לבצע_פקודה import לשקף_בסיס,פקודה
 def הפעלה():
     יעד_ערך_עמדה=לשקף_בסיס/'build/verification/swing';יעד_ערך_עמדה.mkdir(parents=True,exist_ok=True)
     כיתה_נתיב=לשקף_בסיס/'build/verification/new-java';כיתה_נתיב.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(לשקף_בסיס/'dist/jkoros-native-korean.jar'),'-d',str(כיתה_נתיב),str(לשקף_בסיס/'시험/자바/מוסיקת_סווינג_נסה.java'),str(לשקף_בסיס/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(לשקף_בסיס/'dist/jkoros-native-korean.jar'),'-d',str(כיתה_נתיב),str(לשקף_בסיס/'בדיקות/Java/מוסיקת_סווינג_נסה.java'),str(לשקף_בסיס/'בדיקות/Java/한글창시험.java')])
     אימות_דוח={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((לשקף_בסיס/'build/kernel8.img').read_bytes()).hexdigest()};לרשום_שיא=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

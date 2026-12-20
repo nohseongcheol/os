@@ -16,8 +16,8 @@ class 네이티브시험(unittest.TestCase):
 
     def 컴파일(self, 원문, 추가=None, 성공=True, 대상='linux', 내보냄=None):
         경로들 = []
-        for 이름, 내용 in dict({'시험': 원문}, **(추가 or {})).items():
-            경로 = self.폴더 / (이름 + '.java')
+        for Ат, 내용 in dict({'시험': 원문}, **(추가 or {})).items():
+            경로 = self.폴더 / (Ат + '.java')
             경로.write_text(내용, encoding='utf-8')
             경로들.append(str(경로))
         명령 = [sys.executable, str(컴파일러), '--target', 대상, '--entry', '시험.시작', '-o', str(self.폴더 / 'native')]
@@ -28,7 +28,7 @@ class 네이티브시험(unittest.TestCase):
             self.assertEqual(결과.returncode, 0, 결과.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(결과.returncode, 0)
-            self.assertIn('컴파일 오류'.encode(), 결과.stderr)
+            self.assertIn('컴파일 Алдаг'.encode(), 결과.stderr)
         return 결과
 
     def 실행결과(self):
@@ -53,11 +53,11 @@ class 네이티브시험(unittest.TestCase):
             }
             public static int 시작() {
                 int 합 = 7;
-                int 값 = 12345;
+                int Үнези = 12345;
                 for (int 번호 = -65; 번호 <= 65; 번호++) {
-                    값 = 값 * 1664525 + 1013904223;
-                    합 = 합 * 31 + 섞기(값, 번호);
-                    합 += (byte)값 + (short)값 + (char)값;
+                    Үнези = Үнези * 1664525 + 1013904223;
+                    합 = 합 * 31 + 섞기(Үнези, 번호);
+                    합 += (byte)Үнези + (short)Үнези + (char)Үнези;
                 }
                 return (합 & 0x7fffffff) % 251;
             }
@@ -65,47 +65,47 @@ class 네이티브시험(unittest.TestCase):
 
     def test_나눗셈극값(self):
         self.자바대조('''public class 시험 {
-            static int[] 값 = {0, 1, -1, 7, -7, 2147483647, -2147483648};
+            static int[] Үнези = {0, 1, -1, 7, -7, 2147483647, -2147483648};
             public static int 시작() {
                 int 합 = 13;
-                for (int 가 = 0; 가 < 값.length; 가++)
-                    for (int 나 = 1; 나 < 값.length; 나++)
-                        합 = 합 * 31 + 값[가] / 값[나] + 값[가] % 값[나];
+                for (int 가 = 0; 가 < Үнези.length; 가++)
+                    for (int 나 = 1; 나 < Үнези.length; 나++)
+                        합 = 합 * 31 + Үнези[가] / Үнези[나] + Үнези[가] % Үнези[나];
                 return (합 & 0x7fffffff) % 251;
             }
         }''')
 
     def test_배열과참조(self):
         self.자바대조('''public class 시험 {
-            static int[] 만들기(int 크기) { return new int[크기]; }
+            static int[] 만들기(int Хемчээл) { return new int[Хемчээл]; }
             public static int 시작() {
                 int[] 가 = 만들기(8); int[] 나 = 가; int[] 빈것 = new int[0];
                 if (가 != 나 || 가 == null || 빈것.length != 0 || 가[7] != 0) return 99;
-                int 값 = (가[2] = 40); 가[2]++; ++가[3]; 가[2] += 7;
-                return 값 + 나[2] + 나[3];
+                int Үнези = (가[2] = 40); 가[2]++; ++가[3]; 가[2] += 7;
+                return Үнези + 나[2] + 나[3];
             }
         }''')
 
     def test_정적필드와인수순서(self):
         self.자바대조('''public class 시험 {
-            static int 값 = 보조.초기값();
+            static int Үнези = 보조.초기값();
             static int 계산(int 가, int 나, int 다, int 라, int 마) {
                 return 가 + 나 * 2 + 다 * 3 + 라 * 4 + 마 * 5;
             }
-            public static int 시작() { return 계산(1, 2, 3, 4, 값) + 보조.읽기(); }
+            public static int 시작() { return 계산(1, 2, 3, 4, Үнези) + 보조.읽기(); }
         }''', {'보조': '''public class 보조 {
-            static int 값 = 3;
-            static int 초기값() { return ++값; }
-            static int 읽기() { return 값; }
+            static int Үнези = 3;
+            static int 초기값() { return ++Үнези; }
+            static int 읽기() { return Үнези; }
         }'''})
 
     def test_초기화순환(self):
         self.자바대조('''public class 시험 {
-            static int 값 = 보조.읽기() + 1;
-            public static int 시작() { return 값 * 10 + 보조.읽기(); }
+            static int Үнези = 보조.읽기() + 1;
+            public static int 시작() { return Үнези * 10 + 보조.읽기(); }
         }''', {'보조': '''public class 보조 {
-            static int 값 = 시험.값 + 2;
-            static int 읽기() { return 값; }
+            static int Үнези = 시험.Үнези + 2;
+            static int 읽기() { return Үнези; }
         }'''})
 
     def test_문자열수정유티에프(self):
@@ -119,29 +119,29 @@ class 네이티브시험(unittest.TestCase):
 
     def test_switch와재귀(self):
         self.자바대조('''public class 시험 {
-            static int 계승(int 값) { return 값 <= 1 ? 1 : 값 * 계승(값 - 1); }
-            static int 연속(int 값) {
-                switch (값) { case 0: return 3; case 1: return 5; case 2: return 7; default: return 11; }
+            static int 계승(int Үнези) { return Үнези <= 1 ? 1 : Үнези * 계승(Үнези - 1); }
+            static int 연속(int Үнези) {
+                switch (Үнези) { case 0: return 3; case 1: return 5; case 2: return 7; default: return 11; }
             }
-            static int 드문(int 값) {
-                switch (값) { case -1000: return 17; case 5000: return 23; default: return 31; }
+            static int 드문(int Үнези) {
+                switch (Үнези) { case -1000: return 17; case 5000: return 23; default: return 31; }
             }
             public static int 시작() { return (계승(5) + 연속(0) + 연속(2) + 연속(9) + 드문(-1000) + 드문(0)) % 251; }
         }''')
 
     def test_wide지역변수(self):
-        선언 = '\n'.join('int 값{} = {};'.format(번호, 번호) for 번호 in range(270))
-        덧셈 = '+'.join('값{}'.format(번호) for 번호 in range(270))
+        선언 = '\n'.join('int Үнези{} = {};'.format(번호, 번호) for 번호 in range(270))
+        덧셈 = '+'.join('Үнези{}'.format(번호) for 번호 in range(270))
         self.자바대조('public class 시험 { public static int 시작() {' + 선언 +
-                    '값269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'Үнези269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
             ('int 영 = 0; return 1 / 영;', 101),
-            ('int[] 값 = null; return 값.length;', 102),
-            ('int[] 값 = new int[1]; return 값[1];', 103),
-            ('int[] 값 = new int[1]; 값[-1] = 3; return 0;', 103),
-            ('int 값 = -1; return new int[값].length;', 104),
+            ('int[] Үнези = null; return Үнези.length;', 102),
+            ('int[] Үнези = new int[1]; return Үнези[1];', 103),
+            ('int[] Үнези = new int[1]; Үнези[-1] = 3; return 0;', 103),
+            ('int Үнези = -1; return new int[Үнези].length;', 104),
             ('return new int[65536].length;', 105),
             ('int[] 가 = new int[65535]; return new int[1].length;', 105),
         ]
@@ -152,14 +152,14 @@ class 네이티브시험(unittest.TestCase):
 
     def test_미지원기능거부(self):
         경우들 = [
-            'static long 값; public static int 시작() { return 0; }',
-            'public static int 시작() { Object 값 = new Object(); return 0; }',
+            'static long Үнези; public static int 시작() { return 0; }',
+            'public static int 시작() { Object Үнези = new Object(); return 0; }',
             'public static int 시작() { System.out.println("hello"); return 0; }',
-            'public static int 시작() { try { return 1; } catch (Exception 오류) { return 2; } }',
+            'public static int 시작() { try { return 1; } catch (Exception Алдаг) { return 2; } }',
             'public static synchronized int 시작() { return 0; }',
             'public static int 시작() { return new byte[3].length; }',
             'static native int 외부(); public static int 시작() { return 외부(); }',
-            'int 값; public static int 시작() { return 0; }',
+            'int Үнези; public static int 시작() { return 0; }',
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
@@ -188,10 +188,10 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.폴더 / 'native')]))
         # 사용자 ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.컴파일('public class 시험 { public static int 시작() { return 장치.포트읽기(1); } }',
-                    {'장치': 'public class 장치 { public static native int 포트읽기(int 값); }'}, 성공=False, 대상='user')
+                    {'장치': 'public class 장치 { public static native int 포트읽기(int Үнези); }'}, 성공=False, 대상='user')
 
     def test_내보내기검증(self):
-        원문 = 'public class 시험 { public static int 시작() { return 0; } static int 호출(int 값) { return 값; } }'
+        원문 = 'public class 시험 { public static int 시작() { return 0; } static int 호출(int Үнези) { return Үнези; } }'
         self.컴파일(원문, 대상='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.폴더 / 'native')]))
         self.컴파일(원문, 성공=False, 내보냄='bad;name=시험.호출')

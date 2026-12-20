@@ -65,35 +65,35 @@ def ihuriro():
                 인수=['ssh','-v']+list(추가)+['-p',str(insomamabwiriza_poti),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',ibwiriza_agaciro_4c26ea1b]
-                결과=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                Igisubizo=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                                     env=환경,start_new_session=True,timeout=50)
-                return 결과
-            결과=gitekanye_insomamabwiriza('!' + Amagenamiterere['ssh_password'], 'echo SHOULD_NOT_RUN')
-            (출력/'ssh-rejected.log').write_bytes(결과.stderr)
-            assert 결과.returncode!=0 and b'Permission denied' in 결과.stderr and b'SHOULD_NOT_RUN' not in kubika_umurongo, 결과.stderr
+                return Igisubizo
+            Igisubizo=gitekanye_insomamabwiriza('!' + Amagenamiterere['ssh_password'], 'echo SHOULD_NOT_RUN')
+            (출력/'ssh-rejected.log').write_bytes(Igisubizo.stderr)
+            assert Igisubizo.returncode!=0 and b'Permission denied' in Igisubizo.stderr and b'SHOULD_NOT_RUN' not in kubika_umurongo, Igisubizo.stderr
             raporo_agaciro['checks'].append('SSH incorrect password rejected')
             time.sleep(.5)
-            결과=gitekanye_insomamabwiriza(Amagenamiterere['ssh_password'], 'echo SSH_NATIVE_PASS')
-            (출력/'ssh.log').write_bytes(결과.stderr)
-            (출력/'ssh-output.txt').write_bytes(결과.stdout)
-            assert 결과.returncode==0 and b'SSH_NATIVE_PASS' in 결과.stdout, (결과.returncode,결과.stdout,결과.stderr)
+            Igisubizo=gitekanye_insomamabwiriza(Amagenamiterere['ssh_password'], 'echo SSH_NATIVE_PASS')
+            (출력/'ssh.log').write_bytes(Igisubizo.stderr)
+            (출력/'ssh-output.txt').write_bytes(Igisubizo.stdout)
+            assert Igisubizo.returncode==0 and b'SSH_NATIVE_PASS' in Igisubizo.stdout, (Igisubizo.returncode,Igisubizo.stdout,Igisubizo.stderr)
             raporo_agaciro['checks'].append('OpenSSH password authentication and native shell exec')
-            assert b'cipher: aes128-ctr MAC: hmac-sha2-256' in 결과.stderr, 결과.stderr
+            assert b'cipher: aes128-ctr MAC: hmac-sha2-256' in Igisubizo.stderr, Igisubizo.stderr
             raporo_agaciro['checks'].append('Negotiated allowlisted AES-CTR / HMAC-SHA256')
             print('SSH authentication / exec PASS',flush=True)
             time.sleep(.3)
-            결과=gitekanye_insomamabwiriza(Amagenamiterere['ssh_password'], 'cd /example/java; java 출력예제; cd /')
-            assert 결과.returncode==0 and 'JAVA 출력: 안녕하세요 😀'.encode() in 결과.stdout,결과.stdout
+            Igisubizo=gitekanye_insomamabwiriza(Amagenamiterere['ssh_password'], 'cd /example/java; java 출력예제; cd /')
+            assert Igisubizo.returncode==0 and 'JAVA 출력: 안녕하세요 😀'.encode() in Igisubizo.stdout,Igisubizo.stdout
             raporo_agaciro['checks'].append('SSH executes EL0 Java example with UTF-8 output')
             time.sleep(.3)
-            결과=gitekanye_insomamabwiriza(Amagenamiterere['ssh_password'], 'missing_remote_command')
-            assert 결과.returncode==127,결과.returncode
+            Igisubizo=gitekanye_insomamabwiriza(Amagenamiterere['ssh_password'], 'missing_remote_command')
+            assert Igisubizo.returncode==127,Igisubizo.returncode
             raporo_agaciro['checks'].append('SSH nonzero command exit status')
             time.sleep(.3)
-            결과=gitekanye_insomamabwiriza(Amagenamiterere['ssh_password'], 'cat /example/java/창예제.java', ('-o', 'RekeyLimit=1K'))
-            (출력/'ssh-rekey.log').write_bytes(결과.stderr)
-            assert 결과.returncode==0 and 'class 창예제'.encode() in 결과.stdout, (결과.returncode,결과.stdout,결과.stderr)
-            assert 결과.stderr.count(b'SSH2_MSG_NEWKEYS received')>=2, 결과.stderr
+            Igisubizo=gitekanye_insomamabwiriza(Amagenamiterere['ssh_password'], 'cat /example/java/창예제.java', ('-o', 'RekeyLimit=1K'))
+            (출력/'ssh-rekey.log').write_bytes(Igisubizo.stderr)
+            assert Igisubizo.returncode==0 and 'class 창예제'.encode() in Igisubizo.stdout, (Igisubizo.returncode,Igisubizo.stdout,Igisubizo.stderr)
+            assert Igisubizo.stderr.count(b'SSH2_MSG_NEWKEYS received')>=2, Igisubizo.stderr
             raporo_agaciro['checks'].append('OpenSSH rekey during native command output')
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(insomamabwiriza_poti),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
@@ -139,22 +139,22 @@ def ihuriro():
             raporo_agaciro['checks'].append('VNC incorrect password rejected')
             Guhuza,imimerere_agaciro=화면인증(Amagenamiterere['vnc_password']);assert imimerere_agaciro==0
             with Guhuza:
-                Guhuza.sendall(b'\x01');초기=정확히(Guhuza,24);너비,높이=struct.unpack('!HH',초기[:4]);Izina=정확히(Guhuza,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Izina
-                def 화면(증분=0):
-                    Guhuza.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(Guhuza,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    igishushanyo_agaciro=bytearray(너비*높이*4)
+                Guhuza.sendall(b'\x01');초기=정확히(Guhuza,24);Akarambararo,uburebure=struct.unpack('!HH',초기[:4]);Izina=정확히(Guhuza,struct.unpack('!I',초기[20:24])[0])
+                assert (Akarambararo,uburebure)==(640,480) and b'jkoros native'==Izina
+                def Ikirahuri(증분=0):
+                    Guhuza.sendall(struct.pack('!BBHHHH',3,증분,0,0,Akarambararo,uburebure));머리=정확히(Guhuza,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    igishushanyo_agaciro=bytearray(Akarambararo*uburebure*4)
                     for _ in range(수):
-                        Ihuza_rya_x,세로좌표,영역너비,영역높이,uburyo_uburyo=struct.unpack('!HHHHi',정확히(Guhuza,12));assert uburyo_uburyo==0 and Ihuza_rya_x+영역너비<=너비 and 세로좌표+영역높이<=높이
+                        Ihuza_rya_x,세로좌표,영역너비,영역높이,uburyo_uburyo=struct.unpack('!HHHHi',정확히(Guhuza,12));assert uburyo_uburyo==0 and Ihuza_rya_x+영역너비<=Akarambararo and 세로좌표+영역높이<=uburebure
                         pel=정확히(Guhuza,영역너비*영역높이*4);합계+=len(pel)
-                        for umurongo in range(영역높이):igishushanyo_agaciro[((세로좌표+umurongo)*너비+Ihuza_rya_x)*4:((세로좌표+umurongo)*너비+Ihuza_rya_x+영역너비)*4]=pel[umurongo*영역너비*4:(umurongo+1)*영역너비*4]
+                        for umurongo in range(영역높이):igishushanyo_agaciro[((세로좌표+umurongo)*Akarambararo+Ihuza_rya_x)*4:((세로좌표+umurongo)*Akarambararo+Ihuza_rya_x+영역너비)*4]=pel[umurongo*영역너비*4:(umurongo+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(igishushanyo_agaciro),'raw','BGRX').save(str(출력/'native-vnc.png'))
+                        Image.frombytes('RGB',(Akarambararo,uburebure),bytes(igishushanyo_agaciro),'raw','BGRX').save(str(출력/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=Ikirahuri();assert 수>0 and 합계==Akarambararo*uburebure*4
                 raporo_agaciro['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=Ikirahuri(1);assert 합계<Akarambararo*uburebure*4
                 raporo_agaciro['checks'].append('RFB incremental update')
                 처음=len(kubika_umurongo)
                 for inyuguti_agaciro in 'echo VNC_NATIVE_PASS\r':

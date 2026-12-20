@@ -51,5 +51,256 @@
     "etymology_review": "pending",
     "whole_roles": 1104,
     "pending_roles": 2552
+  },
+  "residual_names": {
+    "global_roles": {
+      "결과": "نَتِیجَہ",
+      "둘": "دو",
+      "계산": "لیکھا",
+      "나누기": "وڈی_تقسیم_دی_علامت",
+      "나라": "ملک",
+      "높이": "بوٹا",
+      "더하기": "وڈی_جمع_دی_علامت",
+      "둘째": "دوجا",
+      "빼기": "وڈی_منفی_دی_علامت",
+      "셋째": "تیجا",
+      "종류": "قسم",
+      "첫째": "پہلا",
+      "하나": "ہک",
+      "test_낱말": "test_اکھر",
+      "test_언어": "test_بولی",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "결과": [
+      "نَتِیجَہ",
+      "wikt/result"
+    ],
+    "계산": [
+      "لیکھا",
+      "wikt-native/Punjabi",
+      {
+        "entry_language": "Punjabi",
+        "form": "𑀮𑁂𑀓𑁆𑀔",
+        "language": "pra",
+        "relation": "inherited"
+      }
+    ],
+    "나누기": [
+      "وڈی تقسیم دی علامت",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "ملک",
+      "wikt-native/Punjabi",
+      {
+        "entry_language": "Punjabi",
+        "form": "ملک",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "높이": [
+      "بوٹا",
+      "wikt-native/Punjabi",
+      {
+        "entry_language": "Punjabi",
+        "form": "*𑀩𑀽𑀝",
+        "language": "inc-ash",
+        "relation": "inherited"
+      }
+    ],
+    "더하기": [
+      "وڈی جمع دی علامت",
+      "cldr/annotation-➕"
+    ],
+    "둘": [
+      "دو",
+      "wikt/two",
+      {
+        "entry_language": "Punjabi",
+        "form": "द्व",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "دوجا",
+      "wikt-native/Punjabi",
+      {
+        "entry_language": "Punjabi",
+        "form": "द्वितीय",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "빼기": [
+      "وڈی منفی دی علامت",
+      "cldr/annotation-➖"
+    ],
+    "셋째": [
+      "تیجا",
+      "wikt-native/Punjabi",
+      {
+        "entry_language": "Punjabi",
+        "form": "तृतीय",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "종류": [
+      "قسم",
+      "wikt-native/Punjabi",
+      {
+        "entry_language": "Punjabi",
+        "form": "قِسْم",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "첫째": [
+      "پہلا",
+      "wikt-native/Punjabi",
+      {
+        "entry_language": "Punjabi",
+        "form": "*pratʰila",
+        "language": "inc-pro",
+        "relation": "inherited"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ہک",
+      "wikt-native/Punjabi",
+      {
+        "entry_language": "Punjabi",
+        "form": "एक",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/result": {
+      "url": "https://en.wiktionary.org/wiki/result#English"
+    },
+    "wikt-native/Punjabi/لیکھا": {
+      "url": "https://en.wiktionary.org/wiki/%D9%84%DB%8C%DA%A9%DA%BE%D8%A7#Punjabi",
+      "language": "pa_Arab"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/Punjabi/ملک": {
+      "url": "https://en.wiktionary.org/wiki/%D9%85%D9%84%DA%A9#Punjabi",
+      "language": "pa_Arab"
+    },
+    "wikt-native/Punjabi/بوٹا": {
+      "url": "https://en.wiktionary.org/wiki/%D8%A8%D9%88%D9%B9%D8%A7#Punjabi",
+      "language": "pa_Arab"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Punjabi/دوجا": {
+      "url": "https://en.wiktionary.org/wiki/%D8%AF%D9%88%D8%AC%D8%A7#Punjabi",
+      "language": "pa_Arab"
+    },
+    "wikt-native/Punjabi/تیجا": {
+      "url": "https://en.wiktionary.org/wiki/%D8%AA%DB%8C%D8%AC%D8%A7#Punjabi",
+      "language": "pa_Arab"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Punjabi/قسم": {
+      "url": "https://en.wiktionary.org/wiki/%D9%82%D8%B3%D9%85#Punjabi",
+      "language": "pa_Arab"
+    },
+    "wikt-native/Punjabi/پہلا": {
+      "url": "https://en.wiktionary.org/wiki/%D9%BE%DB%81%D9%84%D8%A7#Punjabi",
+      "language": "pa_Arab"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt-native/Punjabi/ہک": {
+      "url": "https://en.wiktionary.org/wiki/%DB%81%DA%A9#Punjabi",
+      "language": "pa_Arab"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_اکھر",
+      "subject_role": "단어",
+      "attestation": [
+        "اکھر",
+        "wikt-native/Punjabi",
+        {
+          "entry_language": "Punjabi",
+          "form": "ਅਖਰੁ",
+          "language": "inc-opa",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Punjabi/اکھر": {
+          "url": "https://en.wiktionary.org/wiki/%D8%A7%DA%A9%DA%BE%D8%B1#Punjabi",
+          "language": "pa_Arab"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_بولی",
+      "subject_role": "언어",
+      "attestation": [
+        "بولی",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

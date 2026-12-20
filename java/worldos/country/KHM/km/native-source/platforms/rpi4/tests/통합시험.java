@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -31,10 +31,10 @@ public class 통합시험 {
         ផ្ទៀងផ្ទាត់(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("ធ្វើអោយមានសុពលភាព"); }
         catch (IOException ការលើកលែង) { ផ្ទៀងផ្ទាត់(ការលើកលែង.getMessage().equals("ធ្វើអោយមានសុពលភាព"), "EXCEPTION"); }
-        AtomicInteger 합 = new AtomicInteger();
-        Thread ស្រេត_តំលៃ = 작업.រត់("한글 ស្រេត_តំលៃ", () -> 합.set(123));
+        AtomicInteger ផលបូក = new AtomicInteger();
+        Thread ស្រេត_តំលៃ = 작업.រត់("한글 ស្រេត_តំលៃ", () -> ផលបូក.set(123));
         작업.기다리기(ស្រេត_តំលៃ);
-        ផ្ទៀងផ្ទាត់(합.get() == 123, "THREAD");
+        ផ្ទៀងផ្ទាត់(ផលបូក.get() == 123, "THREAD");
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
         try (ServerSocket ម៉ាស៊ីនមេ_តំលៃ = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> ឆ្លើយតប = 일꾼.submit(() -> {
@@ -47,7 +47,7 @@ public class 통합시험 {
                     소켓.getOutputStream().write(តួអត្ថបទ);
                 } catch (IOException កំហុស) { throw new UncheckedIOException(កំហុស); }
             });
-            ផ្ទៀងផ្ទាត់(통신.가져오기(URI.create("http://127.0.0.1:" + ម៉ាស៊ីនមេ_តំលៃ.getLocalPort()), Duration.ofSeconds(30)).body().equals(អត្ថបទ), "HTTP_TCP");
+            ផ្ទៀងផ្ទាត់(គមនាគមន៍.가져오기(URI.create("http://127.0.0.1:" + ម៉ាស៊ីនមេ_តំលៃ.getLocalPort()), Duration.ofSeconds(30)).body().equals(អត្ថបទ), "HTTP_TCP");
             ឆ្លើយតប.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         ផ្ទៀងផ្ទាត់(new ProcessBuilder("/bin/echo", "ដំណើរការ_តំលៃ").start().waitFor() == 0, "PROCESS");
@@ -58,7 +58,7 @@ public class 통합시험 {
                 ផ្ទៀងផ្ទាត់(ពុម្ពអក្សរ_តំលៃ.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea ប្រអប់អត្ថបទ = new JTextArea(អត្ថបទ);
                 ប្រអប់អត្ថបទ.setFont(ពុម្ពអក្សរ_តំលៃ);
-                JFrame វីនដូ = 화면.វីនដូ("그래픽 ធ្វើអោយមានសុពលភាព", ប្រអប់អត្ថបទ, 800, 240);
+                JFrame វីនដូ = អេក្រង់.វីនដូ("그래픽 ធ្វើអោយមានសុពលភាព", ប្រអប់អត្ថបទ, 800, 240);
                 BufferedImage ការគូរ_តំលៃ = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = ការគូរ_តំលៃ.createGraphics();
                 វីនដូ.paint(붓); 붓.dispose();

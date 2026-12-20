@@ -148,7 +148,7 @@ static int 물리준비(void) {
 static void 고리준비(unsigned 바탕) {
     /* Default queue layout from FreeBSD gen_init_{rx,tx}ring. */
     unsigned 고리 = 바탕 + 0xc00 + GENET_DMA_RING_SIZE * 고리번호;
-    for (unsigned 위치 = 0; 위치 <= 0x30; 위치 += 4) 유선저장기(고리 + 위치) = 0;
+    for (unsigned ca = 0; ca <= 0x30; ca += 4) 유선저장기(고리 + ca) = 0;
     유선저장기(고리 + 0x10) = (고리개수 << 16) | 완충크기;
     유선저장기(고리 + 0x1c) = 고리개수 * GENET_DMA_DESC_SIZE / 4 - 1;
     if (바탕 == GENET_RX_BASE) 유선저장기(고리 + 0x28) = (5 << 16) | (고리개수 >> 4);
@@ -165,14 +165,14 @@ static void 받는주소(unsigned 자리) {
 }
 static err_t 전문보내기(struct netif *장치, struct pbuf *전문) {
     if (!유선.준비 || !netif_is_link_up(장치)) return ERR_RTE;
-    unsigned 크기 = 전문->tot_len;
-    if (!크기 || 크기 > 1536) return ERR_BUF;
+    unsigned Girsîye = 전문->tot_len;
+    if (!Girsîye || Girsîye > 1536) return ERR_BUF;
     uint16_t 소비 = 유선저장기(GENET_TX_DMA_CONS_INDEX(고리번호));
     if ((uint16_t)(유선.생산 - 소비) >= 고리개수 - 1) return ERR_MEM;
-    unsigned 자리 = 유선.생산 % 고리개수, 송신길이 = 크기 < 60 ? 60 : 크기;
+    unsigned 자리 = 유선.생산 % 고리개수, 송신길이 = Girsîye < 60 ? 60 : Girsîye;
     unsigned char *자료 = 유선.보내기[자리];
     memset(자료, 0, 송신길이);
-    if (pbuf_copy_partial(전문, 자료, 크기, 0) != 크기) return ERR_BUF;
+    if (pbuf_copy_partial(전문, 자료, Girsîye, 0) != Girsîye) return ERR_BUF;
     캐시정리(자료, 송신길이, 0);
     유선저장기(GENET_TX_DESC_ADDRESS_LO(자리)) = (uint32_t)(uintptr_t)자료;
     유선저장기(GENET_TX_DESC_ADDRESS_HI(자리)) = (uint64_t)(uintptr_t)자료 >> 32;
@@ -182,7 +182,7 @@ static err_t 전문보내기(struct netif *장치, struct pbuf *전문) {
     동기화();
     유선.생산++;
     유선저장기(GENET_TX_DMA_PROD_INDEX(고리번호)) = 유선.생산;
-    유선.집계[2]++; 유선.집계[3] += 크기;
+    유선.집계[2]++; 유선.집계[3] += Girsîye;
     return ERR_OK;
 }
 int 유선장치있음(void) {
@@ -237,11 +237,11 @@ void 유선망살피기(struct netif *장치) {
         int 속도 = 방식 == 7 ? 1000 : 방식 == 5 ? 100 : 방식 == 2 ? 10 : 0;
         유선.속도 = 상태 >= 0 && (상태 & BRGPHY_BMSR_LINK) ? 속도 : 0;
         if (유선.속도) {
-            uint32_t 설정 = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
-            설정 &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
-            유선저장기(GENET_EXT_RGMII_OOB_CTRL) = 설정 | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
-            설정 = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = 설정 | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            uint32_t Eyarî = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
+            Eyarî &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
+            유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Eyarî | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
+            Eyarî = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
+            유선저장기(GENET_UMAC_CMD) = Eyarî | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(장치)) netif_set_link_up(장치);
         } else if (netif_is_link_up(장치)) netif_set_link_down(장치);
     }
@@ -253,8 +253,8 @@ void 유선망살피기(struct netif *장치) {
         동기화();
         uint32_t 상태 = 유선저장기(GENET_RX_DESC_STATUS(자리));
         unsigned 길이 = (상태 & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((상태 & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || 길이 < 16 || 길이 > 1538) 유선.집계[4]++;
+        uint32_t sinor = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((상태 & (sinor | GENET_RX_DESC_STATUS_RX_ERROR)) != sinor || 길이 < 16 || 길이 > 1538) 유선.집계[4]++;
         else {
             캐시정리(유선.받기[자리], 길이, 1);
             struct pbuf *자료 = pbuf_alloc(PBUF_RAW, 길이 - 2, PBUF_POOL);

@@ -5,14 +5,14 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
-from 사용자통신시험 import utalagu_umshini, 위치
+from 사용자통신시험 import utalagu_umshini, Isimo
 from 자바시험 import hlela_inani, isivakashi_ifayela
 
 def yenza_umyalo():
     결과 = {}
-    umthombo = (위치.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
+    umthombo = (Isimo.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
     for 종류 in ('elf', 'iso'):
-        umshini = utalagu_umshini(위치 / ('build/kernel.' + 종류), 종류, iNethiwekhi_inani=False)
+        umshini = utalagu_umshini(Isimo / ('build/kernel.' + 종류), 종류, iNethiwekhi_inani=False)
         try:
             hlela_inani(umshini, 'FileDemo.java', umthombo)
             umshini.Umlayelo('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
@@ -42,7 +42,7 @@ public class FileDemo {
         finally:
             umshini.Vala()
         print('PASS:', 종류, '게스트 Java Ihele 생성/이어쓰기/ibhayithi_inani/EOF/닫힘/ukwehluleka_inani/OpenJDK 교차 yenza_umyalo', flush=True)
-    (위치 / 'build/자바파일시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+    (Isimo / 'build/자바파일시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':
     yenza_umyalo()

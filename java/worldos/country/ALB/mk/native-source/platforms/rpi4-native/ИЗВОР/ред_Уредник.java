@@ -2,7 +2,7 @@
 /** UTF-8 бајт_VALUE 경계를 지키는 삽입/삭제, 방향키, Команда LOG_ред, Tab 완성. */
 public final class ред_Уредник {
     static boolean командна_линија;
-    static int[] LOG_ред = new int[16 * 1024], LOG_должина = new int[16], Store_VALUE = new int[4096], 후보 = new int[64];
+    static int[] LOG_ред = new int[16 * 1024], LOG_должина = new int[16], Store_VALUE = new int[4096], кандидат = new int[64];
     static int LOG_COUNT, LOG_ред_крај, SEARCH_VALUE, 저장길이, Големина, покажувач_VALUE, 후보수, 후보길이, Start_прозорец;
     static boolean 가로보기;
     static String 명령들 = "help info pwd cd ls mkdir rmdir touch cp mv rm cat edit load hex echo clear wc grep head tail tee env export unset history sh source true false exit terminal gui vi javac java python pip jaot cc tcc ftpd sshd vncd безбедно_обвивка далечинскo_екран run samples example tasks selftest ipconfig ip ifconfig ping route netstat ss ps top free df uptime poweroff";
@@ -19,7 +19,7 @@ public final class ред_Уредник {
         if(бајт_COUNT<입력길이)return;
         for(int позиционирање_INDEX=0;позиционирање_INDEX<입력길이;позиционирање_INDEX++)if(명령후보[позиционирање_INDEX]!=명령해석기.ред[позиционирање_INDEX])return;
         후보수++;후보길이=бајт_COUNT+1;
-        for(int позиционирање_INDEX=0;позиционирање_INDEX<бајт_COUNT;позиционирање_INDEX++)후보[позиционирање_INDEX]=명령후보[позиционирање_INDEX];후보[бајт_COUNT]=' ';
+        for(int позиционирање_INDEX=0;позиционирање_INDEX<бајт_COUNT;позиционирање_INDEX++)кандидат[позиционирање_INDEX]=명령후보[позиционирање_INDEX];кандидат[бајт_COUNT]=' ';
     }
     static int предна_VALUE(int 읽는자리) { if (읽는자리 > 0) { 읽는자리--; while (읽는자리 > 0 && (명령해석기.ред[읽는자리] & 192) == 128) 읽는자리--; } return 읽는자리; }
     static int Назад_VALUE(int 읽는자리) { if (읽는자리 < Големина) { 읽는자리++; while (읽는자리 < Големина && (명령해석기.ред[읽는자리] & 192) == 128) 읽는자리++; } return 읽는자리; }
@@ -29,8 +29,8 @@ public final class ред_Уредник {
         return 글칸수;
     }
     static void 다시() {
-        단말.Запиши("\r\u001b[2K");
-        단말.Запиши(командна_линија ? "jkoros-native> " : "edit> ");
+        термина́л.Запиши("\r\u001b[2K");
+        термина́л.Запиши(командна_линија ? "jkoros-native> " : "edit> ");
         보이는줄();
     }
     // 한 물리 ред 안에서 좌우로 이동한다. 긴 명령의 재표시가 위쪽 출력을 지우지 않는다.
@@ -40,11 +40,11 @@ public final class ред_Уредник {
         while (폭(Start_прозорец, покажувач_VALUE) > 보이는폭()) Start_прозорец = Назад_VALUE(Start_прозорец);
         int крај_позиционирање = Start_прозорец;
         while (крај_позиционирање < Големина && 폭(Start_прозорец, Назад_VALUE(крај_позиционирање)) <= 보이는폭()) крај_позиционирање = Назад_VALUE(крај_позиционирање);
-        단말.Запиши("\r\u001b["); 단말.수(командна_линија ? 16 : 7); 단말.Запиши("G\u001b[K");
-        if (Start_прозорец > 0) 단말.문자('<');
+        термина́л.Запиши("\r\u001b["); термина́л.수(командна_линија ? 16 : 7); термина́л.Запиши("G\u001b[K");
+        if (Start_прозорец > 0) термина́л.문자('<');
         for (int Loop_INDEX = Start_прозорец; Loop_INDEX < крај_позиционирање; Loop_INDEX++) табла.직렬쓰기(명령해석기.ред[Loop_INDEX]);
-        단말.문자(крај_позиционирање < Големина ? '>' : ' ');
-        단말.Запиши("\u001b["); 단말.수(폭(покажувач_VALUE, крај_позиционирање) + 1); 단말.문자('D');
+        термина́л.문자(крај_позиционирање < Големина ? '>' : ' ');
+        термина́л.Запиши("\u001b["); термина́л.수(폭(покажувач_VALUE, крај_позиционирање) + 1); термина́л.문자('D');
         가로보기 = Start_прозорец > 0 || крај_позиционирање < Големина || 폭(0, Големина) > 보이는폭();
     }
     static void 기록넣기() {
@@ -67,15 +67,15 @@ public final class ред_Уредник {
     }
     static void прикажи_LOG() {
         for (int внес_COUNT = 0; внес_COUNT < LOG_COUNT; внес_COUNT++) {
-            int 보관칸 = (LOG_ред_крај + 16 - LOG_COUNT + внес_COUNT) % 16; 단말.수(внес_COUNT + 1); 단말.Запиши("  ");
-            for (int Loop_INDEX = 0; Loop_INDEX < LOG_должина[보관칸]; Loop_INDEX++) табла.직렬쓰기(LOG_ред[보관칸 * 1024 + Loop_INDEX]); 단말.문자(10);
+            int 보관칸 = (LOG_ред_крај + 16 - LOG_COUNT + внес_COUNT) % 16; термина́л.수(внес_COUNT + 1); термина́л.Запиши("  ");
+            for (int Loop_INDEX = 0; Loop_INDEX < LOG_должина[보관칸]; Loop_INDEX++) табла.직렬쓰기(LOG_ред[보관칸 * 1024 + Loop_INDEX]); термина́л.문자(10);
         }
     }
     static void 후보넣기(int[] податоци_низа, int Start_позиционирање, int внес_COUNT, int 접두말, int 총수, boolean 폴더번호) {
         if (внес_COUNT < 총수 || внес_COUNT > 62) return;
         for (int Loop_INDEX = 0; Loop_INDEX < 총수; Loop_INDEX++) if (податоци_низа[Start_позиционирање + Loop_INDEX] != 명령해석기.ред[접두말 + Loop_INDEX]) return;
         후보수++; 후보길이 = внес_COUNT + 1;
-        for (int Loop_INDEX = 0; Loop_INDEX < внес_COUNT; Loop_INDEX++) 후보[Loop_INDEX] = податоци_низа[Start_позиционирање + Loop_INDEX]; 후보[внес_COUNT] = 폴더번호 ? '/' : ' ';
+        for (int Loop_INDEX = 0; Loop_INDEX < внес_COUNT; Loop_INDEX++) кандидат[Loop_INDEX] = податоци_низа[Start_позиционирање + Loop_INDEX]; кандидат[внес_COUNT] = 폴더번호 ? '/' : ' ';
     }
     static void 완성() {
         if (!командна_линија || покажувач_VALUE != Големина) return;
@@ -104,14 +104,14 @@ public final class ред_Уредник {
         }
         if (후보수 != 1) { табла.직렬쓰기(7); return; }
         for (int Loop_INDEX = внес_COUNT; Loop_INDEX < 후보길이 && Големина < 명령해석기.ред.length - 1; Loop_INDEX++) {
-            if (후보[Loop_INDEX] == ' ' && Loop_INDEX != 후보길이 - 1) 명령해석기.ред[Големина++] = '\\';
-            명령해석기.ред[Големина++] = 후보[Loop_INDEX];
+            if (кандидат[Loop_INDEX] == ' ' && Loop_INDEX != 후보길이 - 1) 명령해석기.ред[Големина++] = '\\';
+            명령해석기.ред[Големина++] = кандидат[Loop_INDEX];
         }
         покажувач_VALUE = Големина; 다시();
     }
     static int 탈출읽기() {
-        int 시작점 = табла.밀리초();
-        while (табла.밀리초() - 시작점 < 80) { int бајт_податоци = табла.직렬읽기(); if (бајт_податоци >= 0) return бајт_податоци; табла.YIELD_ЦПУ(); }
+        int 시작점 = табла.милисекунда();
+        while (табла.милисекунда() - 시작점 < 80) { int бајт_податоци = табла.직렬읽기(); if (бајт_податоци >= 0) return бајт_податоци; табла.YIELD_ЦПУ(); }
         return -1;
     }
     static void 탈출() {
@@ -138,9 +138,9 @@ public final class ред_Уредник {
             if (табла.Терминал(14) != 0) 다시(); if (бајт_податоци < 0) { табла.YIELD_ЦПУ(); continue; }
             if (бајт_податоци == 10 && 명령해석기.앞줄) { 명령해석기.앞줄 = false; continue; } 명령해석기.앞줄 = бајт_податоци == 13;
             if (бајт_податоци == 27) { 탈출(); continue; }
-            if (бајт_податоци == 3) { 단말.Запиши("^C\n"); return -1; }
+            if (бајт_податоци == 3) { термина́л.Запиши("^C\n"); return -1; }
             if (бајт_податоци == 4 && Големина == 0 && командна_линија) { if (табла.Терминал(2) != 0) 명령해석기.Терминал(true); return -1; }
-            if (бајт_податоци == 13 || бајт_податоци == 10) { 단말.문자(10); if (!прелевање) 기록넣기(); return прелевање ? -2 : Големина; }
+            if (бајт_податоци == 13 || бајт_податоци == 10) { термина́л.문자(10); if (!прелевање) 기록넣기(); return прелевање ? -2 : Големина; }
             if (бајт_податоци == 9 && командна_линија) { 완성(); continue; }
             if (бајт_податоци == 1 || бајт_податоци == 5) { покажувач_VALUE = бајт_податоци == 1 ? 0 : Големина; 다시(); continue; }
             if (бајт_податоци == 8 || бајт_податоци == 127 || бајт_податоци == 21) {

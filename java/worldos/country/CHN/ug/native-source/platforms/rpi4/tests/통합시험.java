@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -31,10 +31,10 @@ public class 통합시험 {
         دەلىللىمەك(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("دەلىللەش"); }
         catch (IOException 예외) { دەلىللىمەك(예외.getMessage().equals("دەلىللەش"), "EXCEPTION"); }
-        AtomicInteger 합 = new AtomicInteger();
-        Thread ئېقىم_قىممىتى_5b72a632 = 작업.ئىجرا_قىل_2("한글 ئېقىم_قىممىتى_5b72a632", () -> 합.set(123));
+        AtomicInteger يىغىندا = new AtomicInteger();
+        Thread ئېقىم_قىممىتى_5b72a632 = 작업.ئىجرا_قىل_2("한글 ئېقىم_قىممىتى_5b72a632", () -> يىغىندا.set(123));
         작업.기다리기(ئېقىم_قىممىتى_5b72a632);
-        دەلىللىمەك(합.get() == 123, "THREAD");
+        دەلىللىمەك(يىغىندا.get() == 123, "THREAD");
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
         try (ServerSocket مۇلازىمىتېر_قىممىتى = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> جاۋابلاش = 일꾼.submit(() -> {
@@ -47,7 +47,7 @@ public class 통합시험 {
                     소켓.getOutputStream().write(مەزمۇن);
                 } catch (IOException خاتالىق) { throw new UncheckedIOException(خاتالىق); }
             });
-            دەلىللىمەك(통신.가져오기(URI.create("http://127.0.0.1:" + مۇلازىمىتېر_قىممىتى.getLocalPort()), Duration.ofSeconds(30)).body().equals(تېكىست), "HTTP_TCP");
+            دەلىللىمەك(ئالاقە.가져오기(URI.create("http://127.0.0.1:" + مۇلازىمىتېر_قىممىتى.getLocalPort()), Duration.ofSeconds(30)).body().equals(تېكىست), "HTTP_TCP");
             جاۋابلاش.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         دەلىللىمەك(new ProcessBuilder("/bin/echo", "جەريان_قىممىتى").start().waitFor() == 0, "PROCESS");
@@ -58,7 +58,7 @@ public class 통합시험 {
                 دەلىللىمەك(خەت_نۇسخا_قىممىتى.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea تېكست_رايونى = new JTextArea(تېكىست);
                 تېكست_رايونى.setFont(خەت_نۇسخا_قىممىتى);
-                JFrame كۆزنەك = 화면.كۆزنەك("그래픽 دەلىللەش", تېكست_رايونى, 800, 240);
+                JFrame كۆزنەك = ئېكران.كۆزنەك("그래픽 دەلىللەش", تېكست_رايونى, 800, 240);
                 BufferedImage سىزىش_قىممىتى = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = سىزىش_قىممىتى.createGraphics();
                 كۆزنەك.paint(붓); 붓.dispose();

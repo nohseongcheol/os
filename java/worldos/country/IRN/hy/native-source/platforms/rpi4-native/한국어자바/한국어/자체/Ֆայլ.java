@@ -10,7 +10,7 @@ public final class Ֆայլ {
         FileInputStream հոսք_արժեք = new FileInputStream(Անուն);
         try {
             byte[] 임시 = new byte[16384]; int 수 = 0, արժեք;
-            while ((արժեք = հոսք_արժեք.read()) != -1) { if (수 == 임시.length) throw new 입출력예외("Ֆայլ Չափս 제한"); 임시[수++] = (byte)արժեք; }
+            while ((արժեք = հոսք_արժեք.read()) != -1) { if (수 == 임시.length) throw new 입출력예외("Ֆայլ Չափս Սահմանափակում"); 임시[수++] = (byte)արժեք; }
             byte[] չափ = new byte[수]; System.arraycopy(임시, 0, չափ, 0, 수); return չափ;
         } finally { հոսք_արժեք.close(); }
         } catch (java.io.IOException Սխալ) { throw 예외변환.ներածում_արտածում(Սխալ); }

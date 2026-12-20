@@ -8,10 +8,10 @@ from pathlib import Path
 tilg_freumh = Path(__file__).resolve().parents[1]
 구현 = 씨.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
 class sreang_VALUE(씨.Structure): _fields_ = [('dàta',씨.c_void_p),('show_VALUE',씨.c_uint)]
-class cursair_VALUE(씨.Structure): _fields_ = [('종류',씨.c_uint),('보조',씨.c_int),('dàta',씨.c_void_p*3)]
+class cursair_VALUE(씨.Structure): _fields_ = [('clò',씨.c_uint),('보조',씨.c_int),('dàta',씨.c_void_p*3)]
 class suidhich(씨.Structure): _fields_ = [('dàta',씨.c_void_p*2),('OFFSET_VALUE',씨.c_uint)]
-def FUNCTION_VALUE(Ainm, return_tomhas, *인수):
-    cur_a_steach_VALUE = getattr(구현, Ainm); cur_a_steach_VALUE.restype = return_tomhas; cur_a_steach_VALUE.argtypes = list(인수); return cur_a_steach_VALUE
+def FUNCTION_VALUE(Ainm, return_tomhas, *Argamaidean):
+    cur_a_steach_VALUE = getattr(구현, Ainm); cur_a_steach_VALUE.restype = return_tomhas; cur_a_steach_VALUE.argtypes = list(Argamaidean); return cur_a_steach_VALUE
 글얻기 = FUNCTION_VALUE('clang_getCString',씨.c_char_p,sreang_VALUE)
 sgaoileadh_SMS = FUNCTION_VALUE('clang_disposeString',None,sreang_VALUE)
 def SMS(VALUE):
@@ -54,19 +54,19 @@ def gnìomhaich_àithne():
           '-I'+str(tilg_freumh/'vendor/lwip/src/include'),'-I'+str(tilg_freumh/'lìonra_stac'),
           '-I'+str(tilg_freumh/'cian_VALUE'),'-I'+str(tilg_freumh/'시언어번역기')]
     for Slighe in sorted(Path(Ainm) for Ainm in 소유파일 if Ainm.endswith(('.c','.cpp'))):
-        인수 = 공통 + ['-std=c++11' if Slighe.suffix=='.cpp' else '-std=c11']
-        if 'lìonra_stac' in Slighe.parts: 인수 += ['-I'+str(tilg_freumh/'lìonra_stac'),'-I'+str(tilg_freumh/'vendor/lwip/src/include')]
+        Argamaidean = 공통 + ['-std=c++11' if Slighe.suffix=='.cpp' else '-std=c11']
+        if 'lìonra_stac' in Slighe.parts: Argamaidean += ['-I'+str(tilg_freumh/'lìonra_stac'),'-I'+str(tilg_freumh/'vendor/lwip/src/include')]
         if '시언어번역기' in Slighe.parts:
-            인수 += ['-I'+str(tilg_freumh/'시언어번역기'),'-I'+str(tilg_freumh/'vendor/tinycc'),'-I'+str(tilg_freumh/'build/ccompiler'),
+            Argamaidean += ['-I'+str(tilg_freumh/'시언어번역기'),'-I'+str(tilg_freumh/'vendor/tinycc'),'-I'+str(tilg_freumh/'build/ccompiler'),
                     '-isystem',str(tilg_freumh.parent/'rpi4/build/rootfs/usr/include')]
         if 'PYTHON_drochaid' in Slighe.parts:
-            인수 += ['-I'+str(tilg_freumh/'PYTHON_drochaid'),'-I'+str(tilg_freumh/'build/micropython-1.24.1'),'-I'+str(tilg_freumh/'build/python'),'-isystem','/usr/include/newlib']
+            Argamaidean += ['-I'+str(tilg_freumh/'PYTHON_drochaid'),'-I'+str(tilg_freumh/'build/micropython-1.24.1'),'-I'+str(tilg_freumh/'build/python'),'-isystem','/usr/include/newlib']
         if 'cian_VALUE' in Slighe.parts:
-            인수 += ['-isystem', '/usr/include/newlib']
-        if '배포' in Slighe.parts: 인수 += ['-D__JKOROS__=1']
-        if Slighe.name=='trusgan.c': 인수 += ['-I'+str(tilg_freumh/'vendor/uzlib'),'-DUZLIB_CONF_PARANOID_CHECKS=1']
-        buidheann_VALUE = (씨.c_char_p*len(인수))(*[cur_a_steach_VALUE.encode() for cur_a_steach_VALUE in 인수])
-        eadar_theangachadh_leasan = 분석(LOOKUP_INDEX,str(Slighe).encode(),buidheann_VALUE,len(인수),None,0,1)
+            Argamaidean += ['-isystem', '/usr/include/newlib']
+        if 'Sgaoileadh' in Slighe.parts: Argamaidean += ['-D__JKOROS__=1']
+        if Slighe.name=='trusgan.c': Argamaidean += ['-I'+str(tilg_freumh/'vendor/uzlib'),'-DUZLIB_CONF_PARANOID_CHECKS=1']
+        buidheann_VALUE = (씨.c_char_p*len(Argamaidean))(*[cur_a_steach_VALUE.encode() for cur_a_steach_VALUE in Argamaidean])
+        eadar_theangachadh_leasan = 분석(LOOKUP_INDEX,str(Slighe).encode(),buidheann_VALUE,len(Argamaidean),None,0,1)
         for INDEX in range(진단수(eadar_theangachadh_leasan)):
             진단 = 진단얻기(eadar_theangachadh_leasan,INDEX)
             if donad_VALUE(진단)>=3: 오류들.append((str(Slighe.relative_to(tilg_freumh)),SMS(진단문(진단))))
@@ -74,12 +74,12 @@ def gnìomhaich_àithne():
         @방문형
         def 살피기(cur_a_steach_VALUE,부모,dàta):
             faidhle,OFFSET_VALUE,loidhne = suidhich_INDEX(cur_a_steach_VALUE)
-            if faidhle not in 소유파일: return 2 if cur_a_steach_VALUE.종류==300 else 1
+            if faidhle not in 소유파일: return 2 if cur_a_steach_VALUE.clò==300 else 1
             낱말 = SMS(이름얻기(cur_a_steach_VALUE))
             if not 낱말 or any(ord(caractar_VALUE)>127 for caractar_VALUE in 낱말): return 2
-            if cur_a_steach_VALUE.종류 in (2,3,4,5,6,7,8,9,10,20,21,501):
+            if cur_a_steach_VALUE.clò in (2,3,4,5,6,7,8,9,10,20,21,501):
                 UNIQUE_VALUE = SMS(UNIQUE_ainm(cur_a_steach_VALUE)) or faidhle+':'+str(OFFSET_VALUE)
-                선언들[UNIQUE_VALUE] = {'faidhle':faidhle,'OFFSET_VALUE':OFFSET_VALUE,'줄':loidhne,'종류':cur_a_steach_VALUE.종류,'Ainm':낱말,'CONNECT':연결종류(cur_a_steach_VALUE)}
+                선언들[UNIQUE_VALUE] = {'faidhle':faidhle,'OFFSET_VALUE':OFFSET_VALUE,'줄':loidhne,'clò':cur_a_steach_VALUE.clò,'Ainm':낱말,'CONNECT':연결종류(cur_a_steach_VALUE)}
                 참조들.append((faidhle,OFFSET_VALUE,낱말,UNIQUE_VALUE))
             else:
                 fiosrachadh = 참조얻기(cur_a_steach_VALUE)

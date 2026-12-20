@@ -36,10 +36,10 @@ if __name__ == '__main__':
     hurai_VALUE = argparse.ArgumentParser(description=__doc__)
     hurai_VALUE.add_argument('-o', required=True)
     hurai_VALUE.add_argument('files', nargs='*', help='NAME=PATH')
-    인수 = hurai_VALUE.parse_args()
+    Argumen = hurai_VALUE.parse_args()
     try:
-        data = ikat_peserta(인수.files)
-        destinasi_VALUE = Path(인수.o)
+        data = ikat_peserta(Argumen.files)
+        destinasi_VALUE = Path(Argumen.o)
         if not destinasi_VALUE.exists() or destinasi_VALUE.read_bytes() != data:
             임시 = destinasi_VALUE.with_name(destinasi_VALUE.name + '.tmp')
             임시.write_bytes(data)

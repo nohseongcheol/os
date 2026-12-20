@@ -24,7 +24,7 @@ def készít_hálózat_48d29d6d(gyök_útvonal, C_fordítóprogram, archív_eszk
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(kimenet)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        végrehajt_parancs([archív_eszköz, 'rcs', 새라이브러리] + cél_Files)
-        새라이브러리.replace(kódtár)
+        Új_programkönyvtár=Path(임시경로)/'libnetwork.a'
+        végrehajt_parancs([archív_eszköz, 'rcs', Új_programkönyvtár] + cél_Files)
+        Új_programkönyvtár.replace(kódtár)
     return kódtár

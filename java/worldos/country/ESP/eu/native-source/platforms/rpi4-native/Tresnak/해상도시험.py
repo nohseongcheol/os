@@ -15,10 +15,10 @@ from mahaigain_ikusi import BERDIN_balio
 from exekutatu_komando import Project_erro
 
 
-def 해상도시험(너비, 높이, neurria_bide_izen):
+def 해상도시험(zabalera, altuera, neurria_bide_izen):
     with socket.socket() as 임시:
         임시.bind(('127.0.0.1', 0)); ataka_zenbaki = 임시.getsockname()[1]
-    크기글 = '{}x{}'.format(너비, 높이)
+    크기글 = '{}x{}'.format(zabalera, altuera)
     prozesu_balio = subprocess.Popen(['python3', str(Project_erro/'Tresnak/exekutatu_komando.py'), '--desktop', '--network', '--port', '0',
         '--ftp-port', str(ataka_zenbaki), '--resolution', 크기글], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
     선택기 = selectors.DefaultSelector(); 선택기.register(prozesu_balio.stdout, selectors.EVENT_READ)
@@ -51,8 +51,8 @@ def 해상도시험(너비, 높이, neurria_bide_izen):
 
     def bit_mapa_irudi():
         # 비증분 요청의 모든 사각형을 합친다. 각 화소의 stride도 benetako_datuak 너비를 쓴다.
-        urruneko_balio.sendall(struct.pack('>BBHHHH', 3, 0, 0, 0, 너비, 높이))
-        그림 = Image.new('RGB', (너비, 높이)); area_balio = 0
+        urruneko_balio.sendall(struct.pack('>BBHHHH', 3, 0, 0, 0, zabalera, altuera))
+        Marrazkia = Image.new('RGB', (zabalera, altuera)); area_balio = 0
         while True:
             종류 = BERDIN_balio(urruneko_balio, 1)[0]
             if 종류 == 2: continue
@@ -62,19 +62,19 @@ def 해상도시험(너비, 높이, neurria_bide_izen):
             elementu_ZENBATU = struct.unpack('>H', BERDIN_balio(urruneko_balio, 3)[1:])[0]
             for _ in range(elementu_ZENBATU):
                 가로, Bertikala_kargu, 폭, luzera_balio, kodeketa_balio = struct.unpack('>HHHHi', BERDIN_balio(urruneko_balio, 12))
-                assert kodeketa_balio == 0 and 가로+폭 <= 너비 and Bertikala_kargu+luzera_balio <= 높이
-                그림.paste(Image.frombytes('RGB', (폭, luzera_balio), BERDIN_balio(urruneko_balio, 폭*luzera_balio*4), 'raw', 'BGRX'), (가로, Bertikala_kargu))
+                assert kodeketa_balio == 0 and 가로+폭 <= zabalera and Bertikala_kargu+luzera_balio <= altuera
+                Marrazkia.paste(Image.frombytes('RGB', (폭, luzera_balio), BERDIN_balio(urruneko_balio, 폭*luzera_balio*4), 'raw', 'BGRX'), (가로, Bertikala_kargu))
                 area_balio += 폭*luzera_balio
             if area_balio:
-                assert area_balio == 너비*높이, area_balio
-                return 그림
+                assert area_balio == zabalera*altuera, area_balio
+                return Marrazkia
 
-    def txeke_pixel(koordenatu_balio, 색):
+    def txeke_pixel(koordenatu_balio, kolore):
         마감 = time.monotonic()+10
         while True:
-            그림 = bit_mapa_irudi()
-            if 그림.getpixel(koordenatu_balio) == 색: return 그림
-            if time.monotonic() > 마감: raise AssertionError((koordenatu_balio, 그림.getpixel(koordenatu_balio), 색))
+            Marrazkia = bit_mapa_irudi()
+            if Marrazkia.getpixel(koordenatu_balio) == kolore: return Marrazkia
+            if time.monotonic() > 마감: raise AssertionError((koordenatu_balio, Marrazkia.getpixel(koordenatu_balio), kolore))
 
     def Upload_Fitxategiak(Izena, datuak): transferitu_balio.storbinary('STOR '+Izena, io.BytesIO(datuak))
 
@@ -87,101 +87,101 @@ def 해상도시험(너비, 높이, neurria_bide_izen):
         assert BERDIN_balio(urruneko_balio, 12) == b'RFB 003.008\n'; urruneko_balio.sendall(b'RFB 003.008\n')
         assert 1 in BERDIN_balio(urruneko_balio, BERDIN_balio(urruneko_balio, 1)[0]); urruneko_balio.sendall(b'\x01')
         assert BERDIN_balio(urruneko_balio, 4) == b'\0'*4; urruneko_balio.sendall(b'\x01')
-        초기 = BERDIN_balio(urruneko_balio, 24); assert struct.unpack('>HH', 초기[:4]) == (너비, 높이)
+        초기 = BERDIN_balio(urruneko_balio, 24); assert struct.unpack('>HH', 초기[:4]) == (zabalera, altuera)
         BERDIN_balio(urruneko_balio, struct.unpack('>I', 초기[20:])[0])
         urruneko_balio.sendall(b'\0\0\0\0'+struct.pack('>BBBBHHHBBB3x', 32, 24, 0, 1, 255, 255, 255, 16, 8, 0))
         urruneko_balio.sendall(struct.pack('>BBHi', 2, 0, 1, 0))
-        txeke_pixel((너비-1, 높이-1), (24, 32, 48))
+        txeke_pixel((zabalera-1, altuera-1), (24, 32, 48))
         # 화면 ESKUIN 아래까지 이동한다. 이전 640×480 경계 밖에서 X를 누른다.
-        가리키기(40, 60, 1); 가리키기(너비-568+28, 높이-360+12, 1); 가리키기(너비-568+28, 높이-360+12, 0)
-        txeke_pixel((너비-568, 높이-360), (32, 80, 144))
-        Exekutatu_2 = len(LOG_marka); klik_balio(너비-20, 높이-345); 기다리기(b'TERMINAL FOCUS 1', Exekutatu_2)
-        txeke_pixel((너비-568, 높이-360), (24, 32, 48))
+        가리키기(40, 60, 1); 가리키기(zabalera-568+28, altuera-360+12, 1); 가리키기(zabalera-568+28, altuera-360+12, 0)
+        txeke_pixel((zabalera-568, altuera-360), (32, 80, 144))
+        Exekutatu_2 = len(LOG_marka); klik_balio(zabalera-20, altuera-345); 기다리기(b'TERMINAL FOCUS 1', Exekutatu_2)
+        txeke_pixel((zabalera-568, altuera-360), (24, 32, 48))
         Exekutatu_2 = len(LOG_marka); klik_balio(80, 16); 기다리기(b'TERMINAL FOCUS 1', Exekutatu_2)
         shell('ftpd start')
         transferitu_balio = ftplib.FTP(); transferitu_balio.encoding = 'utf-8'; transferitu_balio.connect('127.0.0.1', ataka_zenbaki, timeout=20); transferitu_balio.login()
-        # C 경계 검사는 32비트 unsigned 음수 BIHURTU_balio·klip 밖·빈 사각형을 포함한다.
+        # C 경계 검사는 32비트 unsigned Negatiboa BIHURTU_balio·klip 밖·빈 사각형을 포함한다.
         ITURBURUA = '''#include <화면규약.h>
 #include <파일규약.h>
 int main(void) {
-    unsigned 너비=화면너비(), 높이=화면높이();
-    if(너비!=WIDTH || 높이!=HEIGHT) return 1;
-    if(네모그리기(너비,높이,0,0,0)) return 2;
-    if(네모그리기(너비,높이-1,1,1,0)!=-22) return 3;
-    if(네모그리기(너비-1,높이,1,1,0)!=-22) return 4;
+    unsigned zabalera=화면너비(), altuera=화면높이();
+    if(zabalera!=WIDTH || altuera!=HEIGHT) return 1;
+    if(네모그리기(zabalera,altuera,0,0,0)) return 2;
+    if(네모그리기(zabalera,altuera-1,1,1,0)!=-22) return 3;
+    if(네모그리기(zabalera-1,altuera,1,1,0)!=-22) return 4;
     if(네모그리기(-1,0,1,1,0)!=-22) return 5;
     if(네모그리기(0,0,-1,1,0)!=-22) return 6;
-    if(네모그리기(너비-1,높이-1,1,1,0x332211)) return 7;
+    if(네모그리기(zabalera-1,altuera-1,1,1,0x332211)) return 7;
     idatzi_fitxategi_datuak(1,"C RESOLUTION PASS\\n",18);
     그림기다리기(); return 0;
 }
-'''.replace('WIDTH', str(너비)).replace('HEIGHT', str(높이))
+'''.replace('WIDTH', str(zabalera)).replace('HEIGHT', str(altuera))
         Upload_Fitxategiak('화면시험.c', ITURBURUA.encode())
         assert 'exit 0' in shell('cc /화면시험.c -o /화면시험')
         기다리기(b'C RESOLUTION PASS', bidali_SMSa('run /화면시험\n'))
-        txeke_pixel((너비-1, 높이-1), (17, 34, 51))
+        txeke_pixel((zabalera-1, altuera-1), (17, 34, 51))
         기다리기(b'jkoros-native> ', bidali_SMSa('q'))
         ITURBURUA = '''from Euskara import 화면크기, 네모그리기, 그림기다리기, Irteera, sistema_errore
-너비, 높이 = 화면크기()
-assert (너비, 높이) == (WIDTH, HEIGHT)
+zabalera, altuera = 화면크기()
+assert (zabalera, altuera) == (WIDTH, HEIGHT)
 try:
-    네모그리기(너비, 높이-1, 1, 1, 0)
+    네모그리기(zabalera, altuera-1, 1, 1, 0)
     raise AssertionError("boundary")
 except sistema_errore as errorea:
     assert errorea.INDIZE == 22
-네모그리기(너비-1, 높이-1, 1, 1, 0x665544)
+네모그리기(zabalera-1, altuera-1, 1, 1, 0x665544)
 Irteera("PYTHON RESOLUTION PASS")
 그림기다리기()
-'''.replace('WIDTH', str(너비)).replace('HEIGHT', str(높이))
+'''.replace('WIDTH', str(zabalera)).replace('HEIGHT', str(altuera))
         Upload_Fitxategiak('화면시험.py', ITURBURUA.encode())
         기다리기(b'PYTHON RESOLUTION PASS', bidali_SMSa('python /화면시험.py\n'))
-        txeke_pixel((너비-1, 높이-1), (68, 85, 102))
+        txeke_pixel((zabalera-1, altuera-1), (68, 85, 102))
         기다리기(b'jkoros-native> ', bidali_SMSa('q'))
         ITURBURUA = '''import Euskara.자체.*;
 public class 해상도시험 {
     public static void main(String[] Argumentuak) {
-        int 너비=화면.너비(), 높이=화면.높이();
-        if (너비!=WIDTH || 높이!=HEIGHT) throw new Egoera_salbuespen("Tamaina");
-        try { 화면.사각형(너비,높이-1,1,1,0); throw new Egoera_salbuespen("klip"); }
+        int zabalera=화면.zabalera(), altuera=화면.altuera();
+        if (zabalera!=WIDTH || altuera!=HEIGHT) throw new Egoera_salbuespen("Tamaina");
+        try { 화면.laukizuzen(zabalera,altuera-1,1,1,0); throw new Egoera_salbuespen("klip"); }
         catch (baliogabe_arg_salbuespen errorea) { }
         화면.ezabatu_sarrera(0x302018);
-        화면.사각형(너비-1,높이-1,1,1,0x998877);
+        화면.laukizuzen(zabalera-1,altuera-1,1,1,0x998877);
         System.out.println("JAVA RESOLUTION PASS");
         화면.기다리기();
     }
 }
-'''.replace('WIDTH', str(너비)).replace('HEIGHT', str(높이))
+'''.replace('WIDTH', str(zabalera)).replace('HEIGHT', str(altuera))
         # salbuespen 처리는 Ostalari javac 결과를 자체 JVM에 올려 검사한다.
         경계원문 = neurria_bide_izen/'해상도경계시험.java'
         경계원문.write_text(ITURBURUA.replace('class 해상도시험', 'class 해상도경계시험'))
         subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(Project_erro/'dist/jkoros-native-korean.jar'), '-d', str(neurria_bide_izen), str(경계원문)])
         Upload_Fitxategiak('해상도경계시험.class', (neurria_bide_izen/'해상도경계시험.class').read_bytes())
         기다리기(b'JAVA RESOLUTION PASS', bidali_SMSa('java 해상도경계시험\n'))
-        txeke_pixel((너비-1, 높이-1), (119, 136, 153))
+        txeke_pixel((zabalera-1, altuera-1), (119, 136, 153))
         기다리기(b'jkoros-native> ', bidali_SMSa('q'))
         # 게스트 javac의 Laguntza_balio 문법으로 Tamaina kontsulta_balio·ezabatu_sarrera·다섯 Argumentuak 그리기를 컴파일한다.
         ITURBURUA = '''public class 해상도시험 {
     public static void main(String[] Argumentuak) {
-        int 너비=Euskara.자체.화면.너비();
-        int 높이=Euskara.자체.화면.높이();
-        if (너비!=WIDTH || 높이!=HEIGHT) return;
+        int zabalera=Euskara.자체.화면.zabalera();
+        int altuera=Euskara.자체.화면.altuera();
+        if (zabalera!=WIDTH || altuera!=HEIGHT) return;
         Euskara.자체.화면.ezabatu_sarrera(3153944);
-        Euskara.자체.화면.사각형(너비-1,높이-1,1,1,10061943);
+        Euskara.자체.화면.laukizuzen(zabalera-1,altuera-1,1,1,10061943);
         Euskara.자체.Irteera.idatzi_lerro("JAVA RESOLUTION PASS");
         Euskara.자체.화면.기다리기();
     }
 }
-'''.replace('WIDTH', str(너비)).replace('HEIGHT', str(높이))
+'''.replace('WIDTH', str(zabalera)).replace('HEIGHT', str(altuera))
         Upload_Fitxategiak('해상도시험.java', ITURBURUA.encode())
         EMAITZA = shell('javac 해상도시험.java'); assert 'exit 0' in EMAITZA, EMAITZA
         기다리기(b'JAVA RESOLUTION PASS', bidali_SMSa('java 해상도시험\n'))
-        txeke_pixel((너비-1, 높이-1), (119, 136, 153))
+        txeke_pixel((zabalera-1, altuera-1), (119, 136, 153))
         기다리기(b'jkoros-native> ', bidali_SMSa('q'))
         Upload_Fitxategiak('스윙시험.class', (neurria_bide_izen/'스윙시험.class').read_bytes())
         기다리기(b'SWING READY', bidali_SMSa('java 스윙시험\n'))
-        가로, Bertikala_kargu = (너비-400)//2, (높이-280)//2
-        그림 = txeke_pixel((가로, Bertikala_kargu), (32, 80, 144))
-        그림.save(str(neurria_bide_izen/(크기글+'.png')))
+        가로, Bertikala_kargu = (zabalera-400)//2, (altuera-280)//2
+        Marrazkia = txeke_pixel((가로, Bertikala_kargu), (32, 80, 144))
+        Marrazkia.save(str(neurria_bide_izen/(크기글+'.png')))
         Exekutatu_2 = len(LOG_marka); klik_balio(가로+80, Bertikala_kargu+155)
         기다리기('SWING CLICK Izena'.encode(), Exekutatu_2)
         Exekutatu_2 = len(LOG_marka); klik_balio(가로+385, Bertikala_kargu+15); 기다리기(b'jkoros-native> ', Exekutatu_2)
@@ -205,9 +205,9 @@ def Exekutatu_2():
         for baliogabe_balio in ('0x0', '639x480', '1920x1081', '1921x1080', '1920*1080'):
             EMAITZA = subprocess.run(['python3', str(Project_erro/'Tresnak/exekutatu_komando.py'), '--resolution', baliogabe_balio], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             assert EMAITZA.returncode == 2 and b'--resolution' in EMAITZA.stderr
-        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(neurria_bide_izen), str(Project_erro/'시험/자바/스윙시험.java')])
-        for 너비, 높이 in ((1920,1080), (1280,720), (640,480)):
-            해상도시험(너비, 높이, neurria_bide_izen); LOG_marka['resolutions'].append([너비, 높이])
+        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(neurria_bide_izen), str(Project_erro/'시험/Java/스윙시험.java')])
+        for zabalera, altuera in ((1920,1080), (1280,720), (640,480)):
+            해상도시험(zabalera, altuera, neurria_bide_izen); LOG_marka['resolutions'].append([zabalera, altuera])
         LOG_marka.update(passed=True, linux_loaded=False, physical_board_tested=False,
             checks=['RFB actual geometry and full-frame RGB32 pixels', 'terminal drag and close at bottom right',
                     'guest cc/javac and Python: Korean size API, last pixel, rejected out-of-bounds drawing',

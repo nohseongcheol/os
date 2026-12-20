@@ -12,40 +12,40 @@ from Executar_comando import ação_raiz
 def iniciar():
     saída = ação_raiz / 'build/verification/jvm'
     aula_caminho = saída / 'classes'; aula_caminho.mkdir(parents=True, exist_ok=True)
-    자바꾸러미 = ação_raiz / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((ação_raiz / 'testes/자바').rglob('*.java'))
-    subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(aula_caminho)] + [str(cadeia_dados) for cadeia_dados in 원문목록])
-    lista_de_testes = [('객체시험', ['Tela_de_fundo_VALOR', 'branch_VALOR', '계산가능']), ('예외시험', []), ('Coleção_teste', []),
-             ('가닥시험', ['contador_VALOR', 'Tarefa_Ação', 'thread_VALOR']), ('한글시험', []), ('teste_Rede', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('validar.teste_grupo', []), ('entrada_compatibilidade_teste', [])]
+    pacoteJava = ação_raiz / 'dist/jkoros-native-korean.jar'
+    fontes = sorted((ação_raiz / 'testes/Java').rglob('*.java'))
+    subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(pacoteJava), '-d', str(aula_caminho)] + [str(cadeia_dados) for cadeia_dados in fontes])
+    lista_de_testes = [('testarObjetos', ['Tela_de_fundo_VALOR', 'branch_VALOR', 'podeCalcular']), ('testarExceções', []), ('Coleção_teste', []),
+             ('testarThreads', ['contador_VALOR', 'Tarefa_Ação', 'thread_VALOR']), ('testarHangul', []), ('teste_Rede', []), ('TesteDeComunicaçãoEmCoreano', []), ('TesteDeExceçõesEmCoreano', []), ('FonteEmHangul', []), ('testarLimites', []), ('validar.teste_grupo', []), ('entrada_compatibilidade_teste', [])]
     validação_relatar = {'passed': False, 'linux_loaded': False, 'machine': 'raspi4b',
               'kernel_sha256': hashlib.sha256((ação_raiz / 'build/kernel8.img').read_bytes()).hexdigest(),
-              'korean_library_sha256': hashlib.sha256(자바꾸러미.read_bytes()).hexdigest(), 'tests': []}
+              'korean_library_sha256': hashlib.sha256(pacoteJava.read_bytes()).hexdigest(), 'tests': []}
     try:
-        for Nome, 포함인수 in lista_de_testes:
-            with tempfile.TemporaryDirectory(prefix='jkoros-reference-') as 임시경로:
-                예상결과 = subprocess.check_output(['java', '-Xverify:all', '-cp', str(aula_caminho) + ':' + str(자바꾸러미), Nome], cwd=임시경로, timeout=15).decode('utf-8')
-            명령인수 = ['python3', str(ação_raiz / 'ferramentas/Executar_Arquivo.py'), str(aula_caminho / (Nome.replace('.', '/') + '.class'))]
-            if '.' in Nome: 명령인수 += ['--class-name', Nome]
-            for incluir in 포함인수: 명령인수 += ['--include', str(aula_caminho / (incluir + '.class'))]
-            if Nome == '한글소스': 명령인수[2] = str(ação_raiz / 'testes/자바/한글소스.java')
-            concluído_valor = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
+        for Nome, inclusões in lista_de_testes:
+            with tempfile.TemporaryDirectory(prefix='jkoros-reference-') as caminhoTemporário:
+                resultadoEsperado = subprocess.check_output(['java', '-Xverify:all', '-cp', str(aula_caminho) + ':' + str(pacoteJava), Nome], cwd=caminhoTemporário, timeout=15).decode('utf-8')
+            argumentosDoComando = ['python3', str(ação_raiz / 'ferramentas/Executar_Arquivo.py'), str(aula_caminho / (Nome.replace('.', '/') + '.class'))]
+            if '.' in Nome: argumentosDoComando += ['--class-name', Nome]
+            for incluir in inclusões: argumentosDoComando += ['--include', str(aula_caminho / (incluir + '.class'))]
+            if Nome == 'FonteEmHangul': argumentosDoComando[2] = str(ação_raiz / 'testes/Java/FonteEmHangul.java')
+            concluído_valor = subprocess.run(argumentosDoComando, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             real_RC = concluído_valor.stdout.decode('utf-8').replace('\r\n', '\n')
             (saída / (Nome + '.log')).write_text(real_RC, encoding='utf-8')
-            일치 = re.search(r"(?:^|\n)jkoros-native> java [^\n]+\n(.*?)\nexit 0\n|^java [^\n]+\n(.*?)\nexit 0\n", real_RC, re.S)
-            assert concluído_valor.returncode == 0 and 일치, (Nome, real_RC)
-            resultado = next(cadeia_dados for cadeia_dados in 일치.groups() if cadeia_dados is not None) + '\n'
-            assert resultado == 예상결과, (Nome, 예상결과, resultado)
+            éIgual = re.search(r"(?:^|\n)jkoros-native> java [^\n]+\n(.*?)\nexit 0\n|^java [^\n]+\n(.*?)\nexit 0\n", real_RC, re.S)
+            assert concluído_valor.returncode == 0 and éIgual, (Nome, real_RC)
+            resultado = next(cadeia_dados for cadeia_dados in éIgual.groups() if cadeia_dados is not None) + '\n'
+            assert resultado == resultadoEsperado, (Nome, resultadoEsperado, resultado)
             validação_relatar['tests'].append({'name': Nome, 'passed': True, 'openjdk_output_equal': True})
             print('PASS:', Nome, flush=True)
         # nativo JVM에 직접 연결한 Português thread_VALOR/진입점은 OpenJDK용 래퍼가 아니다.
-        concluído_valor = subprocess.run(['python3', str(ação_raiz/'ferramentas/Executar_Arquivo.py'), str(aula_caminho/'한국어가닥시험.class')],
+        concluído_valor = subprocess.run(['python3', str(ação_raiz/'ferramentas/Executar_Arquivo.py'), str(aula_caminho/'TesteDeThreadsEmCoreano.class')],
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
         resultado = concluído_valor.stdout.decode('utf-8').replace('\r\n', '\n')
-        (saída/'한국어가닥시험.log').write_text(resultado)
-        assert concluído_valor.returncode == 0 and 'Português 직접 thread_VALOR 통과\n' in resultado and '\nexit 0\n' in resultado, resultado
+        (saída/'TesteDeThreadsEmCoreano.log').write_text(resultado)
+        assert concluído_valor.returncode == 0 and 'Português 직접 thread_VALOR valorDaPassagem\n' in resultado and '\nexit 0\n' in resultado, resultado
         validação_relatar['direct_korean_thread_and_entry'] = True
         print('PASS: Português 직접 thread_VALOR·Executar·iniciar ponto_de_entrada', flush=True)
-        válido = (aula_caminho / '객체시험.class').read_bytes()
+        válido = (aula_caminho / 'testarObjetos.class').read_bytes()
         caso_de_teste = [('판거부', válido[:6] + b'\x00\x35' + válido[8:], 'supported class versions'),
                  ('잘린클래스', válido[:24], 'truncated class file')]
         validação_relatar['rejection_tests'] = []

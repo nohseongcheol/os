@@ -74,8 +74,8 @@ public final class 체계호출 {
         return 크기;
     }
 
-    public int 닫기(과정 현재과정, int 서술자) {
-        return 현재과정.파일서술자().닫기(서술자);
+    public int fɛ̄d(과정 현재과정, int 서술자) {
+        return 현재과정.파일서술자().fɛ̄d(서술자);
     }
 
     public int 위치옮기기(과정 현재과정, int 서술자, int 거리, int 기준) {

@@ -43,7 +43,7 @@ def 자리(Mashigar_bayanai_Daraja):
 def gudanar_Umarni():
     색인 = 생성(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # 번역기.c는 자체 bayyanarwa 없이 TinyCC 외부 단일 Fasara_tushe 단위만 포함한다.
-    # 외부 선언을 자체 이름으로 세지 않으며, Na_hakika_Tarin_bayani 빌드에서는 계속 컴파일한다.
+    # 외부 선언을 자체 이름으로 세지 않으며, Na_hakika_Tarin_bayani 빌드에서는 Ci_gaba 컴파일한다.
     소유파일 = {str(Hanyar_shiga.resolve()) for Hanyar_shiga in 기준.rglob('*') if Hanyar_shiga.suffix in ('.c','.h','.cpp','.inc')
               and not set(Hanyar_shiga.relative_to(기준).parts)&{'build','dist','vendor','__pycache__'}
               and Hanyar_shiga.relative_to(기준).as_posix() != '시언어번역기/번역기.c'}

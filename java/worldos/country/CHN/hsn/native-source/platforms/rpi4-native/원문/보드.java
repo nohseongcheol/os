@@ -6,7 +6,7 @@ public final class 보드 {
     public static native int 원격제어(int 종류, int 동작);
     public static native void 원격명령끝(int 상태);
     public static native void 원격대기(int 상태);
-    public static native void 직렬쓰기(int 값);
+    public static native void 직렬쓰기(int 值);
     public static native int 직렬읽기();
     public static native int 밀리초();
     public static native int 시피유권한();
@@ -24,7 +24,7 @@ public final class 보드 {
     public static native int 인수준비(int 개수);
     public static native int 사용자파일실행();
     public static native int 리눅스파일실행();
-    public static native int 인수바이트(int 번호, int 위치, int 값);
+    public static native int 인수바이트(int 번호, int 위치, int 值);
     public static native int 터미널(int 동작);
     public static native int 사용자제어(int 동작);
     public static native void 입출력전환(int 동작);

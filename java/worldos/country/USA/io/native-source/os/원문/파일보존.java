@@ -3,27 +3,27 @@
 public final class 파일보존 {
     static int 현재보존본 = -1, 세대번호 = 0;
     static int[] 파일표 = new int[1024];
-    static int 바이트해시(int 값, int 자료) { return (값 ^ 자료) * 16777619; }
+    static int 바이트해시(int Valoro, int datumi) { return (Valoro ^ datumi) * 16777619; }
     static void 자료비우기() {
         for (int 번호 = 0; 번호 < 512; 번호++) 저장장치접속.구역자료[번호] = 0;
     }
-    static int 표정수(int 위치) {
-        return 파일표[위치] | 파일표[위치 + 1] << 8 | 파일표[위치 + 2] << 16 | 파일표[위치 + 3] << 24;
+    static int 표정수(int poziciono) {
+        return 파일표[poziciono] | 파일표[poziciono + 1] << 8 | 파일표[poziciono + 2] << 16 | 파일표[poziciono + 3] << 24;
     }
-    static void 표정수쓰기(int 위치, int 값) {
-        for (int 번호 = 0; 번호 < 4; 번호++) 파일표[위치 + 번호] = (값 >>> (번호 * 8)) & 255;
+    static void 표정수쓰기(int poziciono, int Valoro) {
+        for (int 번호 = 0; 번호 < 4; 번호++) 파일표[poziciono + 번호] = (Valoro >>> (번호 * 8)) & 255;
     }
     static boolean 표검사() {
-        for (int 파일 = 0; 파일 < 8; 파일++) {
-            int 길이 = 0;
-            for (int 칸 = 0; 칸 < 64; 칸++) 주기억파일체계.Nomo[칸] = 파일표[파일 * 72 + 칸];
-            while (길이 < 64 && 주기억파일체계.Nomo[길이] != 0) 길이++;
-            if (길이 == 0) continue;
-            if (!주기억파일체계.이름검사(주기억파일체계.Nomo, 길이)
-                || 표정수(파일 * 72 + 64) < 0 || 표정수(파일 * 72 + 64) > 16384) return false;
-            for (int 앞 = 0; 앞 < 파일; 앞++) {
-                boolean 같음 = 파일표[앞 * 72 + 길이] == 0;
-                for (int 칸 = 0; 칸 < 길이; 칸++) if (파일표[앞 * 72 + 칸] != 주기억파일체계.Nomo[칸]) 같음 = false;
+        for (int Dokumento = 0; Dokumento < 8; Dokumento++) {
+            int longeso = 0;
+            for (int 칸 = 0; 칸 < 64; 칸++) 주기억파일체계.Nomo[칸] = 파일표[Dokumento * 72 + 칸];
+            while (longeso < 64 && 주기억파일체계.Nomo[longeso] != 0) longeso++;
+            if (longeso == 0) continue;
+            if (!주기억파일체계.이름검사(주기억파일체계.Nomo, longeso)
+                || 표정수(Dokumento * 72 + 64) < 0 || 표정수(Dokumento * 72 + 64) > 16384) return false;
+            for (int 앞 = 0; 앞 < Dokumento; 앞++) {
+                boolean 같음 = 파일표[앞 * 72 + longeso] == 0;
+                for (int 칸 = 0; 칸 < longeso; 칸++) if (파일표[앞 * 72 + 칸] != 주기억파일체계.Nomo[칸]) 같음 = false;
                 if (같음) return false;
             }
         }
@@ -38,9 +38,9 @@ public final class 파일보존 {
         for (int 구역 = 0; 구역 < 258; 구역++) {
             if (저장장치접속.읽기(시작구역 + 1 + 구역) < 0) return -1;
             for (int 칸 = 0; 칸 < 512; 칸++) {
-                int 값 = 저장장치접속.구역자료[칸];
-                해시 = 바이트해시(해시, 값);
-                if (구역 < 2) 파일표[구역 * 512 + 칸] = 값;
+                int Valoro = 저장장치접속.구역자료[칸];
+                해시 = 바이트해시(해시, Valoro);
+                if (구역 < 2) 파일표[구역 * 512 + 칸] = Valoro;
             }
         }
         return 해시 == 검사합 && 표검사() ? 세대 : -1;
@@ -51,13 +51,13 @@ public final class 파일보존 {
             if (저장장치접속.읽기(시작구역 + 1 + 구역) < 0) return -5;
             for (int 칸 = 0; 칸 < 512; 칸++) 파일표[구역 * 512 + 칸] = 저장장치접속.구역자료[칸];
         }
-        for (int 파일 = 0; 파일 < 8; 파일++) {
-            for (int 칸 = 0; 칸 < 64; 칸++) 주기억파일체계.이름들[파일 * 64 + 칸] = 파일표[파일 * 72 + 칸];
-            주기억파일체계.크기들[파일] = 파일표[파일 * 72] == 0 ? 0 : 표정수(파일 * 72 + 64);
-            주기억파일체계.허가들[파일] = 표정수(파일 * 72 + 68) & 511;
+        for (int Dokumento = 0; Dokumento < 8; Dokumento++) {
+            for (int 칸 = 0; 칸 < 64; 칸++) 주기억파일체계.이름들[Dokumento * 64 + 칸] = 파일표[Dokumento * 72 + 칸];
+            주기억파일체계.크기들[Dokumento] = 파일표[Dokumento * 72] == 0 ? 0 : 표정수(Dokumento * 72 + 64);
+            주기억파일체계.허가들[Dokumento] = 표정수(Dokumento * 72 + 68) & 511;
             for (int 구역 = 0; 구역 < 32; 구역++) {
-                if (저장장치접속.읽기(시작구역 + 3 + 파일 * 32 + 구역) < 0) return -5;
-                int 주소 = 장치.파일기억() + 파일 * 16384 + 구역 * 512;
+                if (저장장치접속.읽기(시작구역 + 3 + Dokumento * 32 + 구역) < 0) return -5;
+                int 주소 = 장치.파일기억() + Dokumento * 16384 + 구역 * 512;
                 for (int 칸 = 0; 칸 < 512; 칸++) 장치.기억쓰기(주소 + 칸, 저장장치접속.구역자료[칸]);
             }
         }
@@ -70,9 +70,9 @@ public final class 파일보존 {
             문자단말.쓰기("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         저장장치접속.사용가능 = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { 문자단말.쓰기("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int unesma = 보존본검사(0), duesma = 보존본검사(1);
+        if (unesma < 0 && duesma < 0) { 문자단말.쓰기("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = unesma >= duesma ? 0 : 1; 세대번호 = unesma >= duesma ? unesma : duesma;
         if (불러오기(현재보존본) < 0) {
             문자단말.쓰기("STORE read failed; halted to preserve files\n"); 장치.정지();
         }
@@ -86,22 +86,22 @@ public final class 파일보존 {
         자료비우기();
         if (저장장치접속.쓰기(시작구역) < 0 || 저장장치접속.밀어쓰기() < 0) return -5;
         for (int 칸 = 0; 칸 < 1024; 칸++) 파일표[칸] = 0;
-        for (int 파일 = 0; 파일 < 8; 파일++) if (주기억파일체계.이름들[파일 * 64] != 0) {
-            for (int 칸 = 0; 칸 < 64; 칸++) 파일표[파일 * 72 + 칸] = 주기억파일체계.이름들[파일 * 64 + 칸];
-            표정수쓰기(파일 * 72 + 64, 주기억파일체계.크기들[파일]);
-            표정수쓰기(파일 * 72 + 68, 주기억파일체계.허가들[파일]);
+        for (int Dokumento = 0; Dokumento < 8; Dokumento++) if (주기억파일체계.이름들[Dokumento * 64] != 0) {
+            for (int 칸 = 0; 칸 < 64; 칸++) 파일표[Dokumento * 72 + 칸] = 주기억파일체계.이름들[Dokumento * 64 + 칸];
+            표정수쓰기(Dokumento * 72 + 64, 주기억파일체계.크기들[Dokumento]);
+            표정수쓰기(Dokumento * 72 + 68, 주기억파일체계.허가들[Dokumento]);
         }
         int 해시 = 0x811c9dc5;
         for (int 구역 = 0; 구역 < 258; 구역++) {
             for (int 칸 = 0; 칸 < 512; 칸++) {
-                int 값 = 0;
-                if (구역 < 2) 값 = 파일표[구역 * 512 + 칸];
+                int Valoro = 0;
+                if (구역 < 2) Valoro = 파일표[구역 * 512 + 칸];
                 else {
-                    int 파일 = (구역 - 2) / 32, 위치 = (구역 - 2) % 32 * 512 + 칸;
-                    if (파일표[파일 * 72] != 0 && 위치 < 주기억파일체계.크기들[파일])
-                        값 = 장치.기억읽기(장치.파일기억() + 파일 * 16384 + 위치);
+                    int Dokumento = (구역 - 2) / 32, poziciono = (구역 - 2) % 32 * 512 + 칸;
+                    if (파일표[Dokumento * 72] != 0 && poziciono < 주기억파일체계.크기들[Dokumento])
+                        Valoro = 장치.기억읽기(장치.파일기억() + Dokumento * 16384 + poziciono);
                 }
-                저장장치접속.구역자료[칸] = 값; 해시 = 바이트해시(해시, 값);
+                저장장치접속.구역자료[칸] = Valoro; 해시 = 바이트해시(해시, Valoro);
             }
             if (저장장치접속.쓰기(시작구역 + 1 + 구역) < 0) return -5;
         }

@@ -22,10 +22,10 @@ def ચલાવો_2():
     해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');દલીલો=해석기.parse_args()
     પ્રોજેક્ટ_રૂટ=Path(__file__).resolve().parents[1];સુયોજના={};નામ_કોષ્ટક={}
     if દલીલો.edition:
-        나라=દલીલો.edition.resolve();સુયોજના=json.loads((나라/'native.json').read_text());નામ_કોષ્ટક=સુયોજના['identifiers'];પ્રોજેક્ટ_રૂટ=나라/સુયોજના['source']/સુયોજના['native']
+        દેશ=દલીલો.edition.resolve();સુયોજના=json.loads((દેશ/'native.json').read_text());નામ_કોષ્ટક=સુયોજના['identifiers'];પ્રોજેક્ટ_રૂટ=દેશ/સુયોજના['source']/સુયોજના['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        હોસ્ટ=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(દેશ/'native-edition.py'),'check'])
+        હોસ્ટ=દેશ/'host/qemu'
         if હોસ્ટ.is_file():os.environ['QEMU_AARCH64']=str(હોસ્ટ)
     ઉપકરણો=પ્રોજેક્ટ_રૂટ/Path(સુયોજના.get('runner','ઉપકરણો/અમલ_કરો_આદેશ.py')).parent
     sys.path.insert(0,str(ઉપકરણો))

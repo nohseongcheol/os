@@ -9,7 +9,7 @@ from pathlib import Path
 구현 = 씨.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
 class uchunge_inani(씨.Structure): _fields_ = [('imininingwane',씨.c_void_p),('khombisa_inani',씨.c_uint)]
 class isikhombisi_inani(씨.Structure): _fields_ = [('종류',씨.c_uint),('보조',씨.c_int),('imininingwane',씨.c_void_p*3)]
-class 위치(씨.Structure): _fields_ = [('imininingwane',씨.c_void_p*2),('I_ofisethi_inani',씨.c_uint)]
+class Isimo(씨.Structure): _fields_ = [('imininingwane',씨.c_void_p*2),('I_ofisethi_inani',씨.c_uint)]
 def umsebenzi_inani(Igama, 반환, *인수):
     okufakwayo_inani = getattr(구현, Igama); okufakwayo_inani.restype = 반환; okufakwayo_inani.argtypes = list(인수); return okufakwayo_inani
 글얻기 = umsebenzi_inani('clang_getCString',씨.c_char_p,uchunge_inani)
@@ -18,8 +18,8 @@ def Itekisi(inani):
     결과 = (글얻기(inani) or b'').decode('utf-8'); khulula_I_SMS(inani); return 결과
 이름얻기 = umsebenzi_inani('clang_getCursorSpelling',uchunge_inani,isikhombisi_inani)
 참조얻기 = umsebenzi_inani('clang_getCursorReferenced',isikhombisi_inani,isikhombisi_inani)
-위치얻기 = umsebenzi_inani('clang_getCursorLocation',위치,isikhombisi_inani)
-파일위치 = umsebenzi_inani('clang_getFileLocation',None,위치,씨.POINTER(씨.c_void_p),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint))
+위치얻기 = umsebenzi_inani('clang_getCursorLocation',Isimo,isikhombisi_inani)
+파일위치 = umsebenzi_inani('clang_getFileLocation',None,Isimo,씨.POINTER(씨.c_void_p),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint))
 ifayela_okufakwayo_igama = umsebenzi_inani('clang_getFileName',uchunge_inani,씨.c_void_p)
 OKUHLUKILE_igama = umsebenzi_inani('clang_getCursorUSR',uchunge_inani,isikhombisi_inani)
 연결종류 = umsebenzi_inani('clang_getCursorLinkage',씨.c_uint,isikhombisi_inani)
@@ -43,7 +43,7 @@ def 자리(okufakwayo_inani):
 def yenza_umyalo():
     색인 = 생성(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # 번역기.c는 자체 선언 없이 TinyCC 외부 단일 Ukuhumusha_umthombo 단위만 포함한다.
-    # 외부 선언을 자체 이름으로 세지 않으며, ulwazi_ngokwenzekile_imininingwane 빌드에서는 계속 컴파일한다.
+    # 외부 선언을 자체 이름으로 세지 않으며, ulwazi_ngokwenzekile_imininingwane 빌드에서는 Qhubeka 컴파일한다.
     소유파일 = {str(Indlela_2.resolve()) for Indlela_2 in 기준.rglob('*') if Indlela_2.suffix in ('.c','.h','.cpp','.inc')
               and not set(Indlela_2.relative_to(기준).parts)&{'build','dist','vendor','__pycache__'}
               and Indlela_2.relative_to(기준).as_posix() != '시언어번역기/번역기.c'}

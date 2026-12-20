@@ -11,7 +11,7 @@ def 묶기():
     dosrannu_VALUE.add_argument('files', nargs='+', help='Enw=ELF경로')
     paramedr_arg = dosrannu_VALUE.parse_args()
     if len(paramedr_arg.files) > 32:
-        dosrannu_VALUE.error('Rhaglen_f5044b9b 최대 32개')
+        dosrannu_VALUE.error('Rhaglen_f5044b9b uchafswm 32개')
     항목들 = []
     이름들 = set()
     for cofnod_VALUE in paramedr_arg.files:

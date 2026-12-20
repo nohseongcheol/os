@@ -296,12 +296,12 @@ public final class 파일서술자관리 {
         }
         int 결과 = Oto_BIND(기술);
         if (결과 < 0) return 결과;
-        int Tafiyar_da = na_ura_Daraja.밀리초();
+        int Tafiyar_da = na_ura_Daraja.millisakan();
         while (true) {
             결과 = Hanyar_sadarwa_tara.받기(Hanyar_sadarwa_Mariki[기술], Gusar_da_Tarin_bayani, 1024, 0);
             if (결과 != -11) break;
             if ((Saituna & 64) != 0 || (buɗe_Saituna[기술] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[기술] > 0 && na_ura_Daraja.밀리초() - Tafiyar_da >= 수신대기밀리초[기술]) return -11;
+            if (수신대기밀리초[기술] > 0 && na_ura_Daraja.millisakan() - Tafiyar_da >= 수신대기밀리초[기술]) return -11;
             if (na_ura_Daraja.사용자남은밀리초() <= 10) return -11;
             na_ura_Daraja.잠시양보();
         }
@@ -326,11 +326,11 @@ public final class 파일서술자관리 {
         실행관리.수쓰기(Tsawo_imel, 16);
         return 0;
     }
-    static int 수신대기정하기(int 서술자, int 밀리초) {
+    static int 수신대기정하기(int 서술자, int millisakan) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[기술] = 밀리초;
+        if (millisakan < 0 || millisakan > 2000) return -22;
+        수신대기밀리초[기술] = millisakan;
         return 0;
     }
 }

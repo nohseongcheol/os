@@ -15,7 +15,7 @@ public final class 셸입출력 {
         else išeiga_duomenys[출력길이++] = VALUE;
         return 1;
     }
-    public static int 입력() {
+    public static int Įvesti() {
         if (įvesties_failas >= 3) { int 처리값 = atmintis_Failai.Skaitymas(įvesties_failas); return 처리값 == 256 ? -2 : 처리값; }
         if (파이프입력) return 입력위치 < 입력길이 ? 입력자료[입력위치++] : -2;
         return -3; // UART로 Pirmyn_VALUE

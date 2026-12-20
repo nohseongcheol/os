@@ -28,22 +28,22 @@ def 시작():
                     if 경로 not in (경로 / 항목.name).resolve().parents or 항목.issym() or 항목.islnk():
                         raise AssertionError('Unsafe relink archive member: ' + 항목.name)
                 묶음.extractall(str(경로))
-            원문 = 경로 / 'jkoros-native-relink'
-            def 재연결(이름, 인수들):
-                with (출력 / 이름).open('wb') as 기록:
-                    subprocess.run(['python3', 'relink.py'] + 인수들, cwd=str(원문),
+            Khoudu_ya_tshiko = 경로 / 'jkoros-native-relink'
+            def 재연결(dzina, 인수들):
+                with (출력 / dzina).open('wb') as 기록:
+                    subprocess.run(['python3', 'relink.py'] + 인수들, cwd=str(Khoudu_ya_tshiko),
                                    stdout=기록, stderr=subprocess.STDOUT, check=True, timeout=180)
             재연결('original.log', ['--verify'])
             보고['checks'].append('Recompiled libassh and reproduced original kernel SHA256 outside source tree')
             # Only the extracted test copy is modified. The actual vendored source stays unchanged.
-            번역기 = 원문 / 'vendor/tinycc/libtcc.c'
+            번역기 = Khoudu_ya_tshiko / 'vendor/tinycc/libtcc.c'
             본문 = 번역기.read_text()
-            위치 = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
-            assert 본문.count(위치) == 1
-            번역기.write_text(본문.replace(위치, 위치 + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
+            Vhuimo = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
+            assert 본문.count(Vhuimo) == 1
+            번역기.write_text(본문.replace(Vhuimo, Vhuimo + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
             재연결('modified-tinycc.log', ['--tinycc', '--sdk', str(인수.sdk.resolve()),
                                          '--libassh-archive', 'build/relinked/libassh.a'])
-            영상 = 원문 / 'build/relinked/kernel8.img'
+            영상 = Khoudu_ya_tshiko / 'build/relinked/kernel8.img'
             보고['modified_kernel_sha256'] = hashlib.sha256(영상.read_bytes()).hexdigest()
             assert 보고['modified_kernel_sha256'] != 보고['kernel_sha256']
             보고['checks'].append('Modified TinyCC source rebuilt and replaced embedded cc ELF with updated size table')
@@ -52,14 +52,14 @@ def 시작():
             과정 = subprocess.Popen(인수들 + ['-display', 'none', '-monitor', 'none', '-serial', 'stdio'],
                                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             기록 = bytearray()
-            선택 = selectors.DefaultSelector()
-            선택.register(과정.stdout, selectors.EVENT_READ)
+            U_nanga = selectors.DefaultSelector()
+            U_nanga.register(과정.stdout, selectors.EVENT_READ)
             def 기다림(표시=b'jkoros-native> ', 처음=0):
                 끝 = time.monotonic() + 40
                 while 표시 not in 기록[처음:]:
                     if time.monotonic() > 끝 or 과정.poll() is not None:
                         raise AssertionError('Missing ' + repr(표시) + '\n' + 기록[처음:].decode('utf-8', 'replace'))
-                    for 항목, _ in 선택.select(.1):
+                    for 항목, _ in U_nanga.select(.1):
                         자료 = 항목.fileobj.read(65536)
                         if 자료:
                             기록.extend(자료)
@@ -82,7 +82,7 @@ def 시작():
                 assert b'LGPL_RELINKED_TINYCC_2026' in 결과 and b'exit 0' in 결과, 결과
                 보고['checks'].append('Booted modified kernel; guest cc compiled source requiring new macro; resulting ELF executed')
             finally:
-                선택.close()
+                U_nanga.close()
                 if 과정.poll() is None:
                     과정.terminate()
                     try:

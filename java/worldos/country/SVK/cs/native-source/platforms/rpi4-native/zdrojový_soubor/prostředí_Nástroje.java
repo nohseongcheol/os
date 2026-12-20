@@ -32,7 +32,7 @@ public final class prostředí_Nástroje {
         }
     }
     static void Soubor_Úkol(String Akce_číslo) {
-        if (příkaz_interpret.token_POČET != 2) { příkaz_interpret.VÝSLEDEK = 2; 단말.Zápis("사용법: mkdir/rmdir/touch název_souboru\n"); return; }
+        if (příkaz_interpret.token_POČET != 2) { příkaz_interpret.VÝSLEDEK = 2; terminál.Zápis("사용법: mkdir/rmdir/touch název_souboru\n"); return; }
         int 처리값 = příkaz_interpret.cesta_2(1);
         if (처리값 >= 0) {
             if (Akce_číslo.charAt(0) == 'm') 처리값 = Paměť_Files.Create_Adresář();
@@ -42,7 +42,7 @@ public final class prostředí_Nástroje {
         if (처리값 < 0) příkaz_interpret.chyba(처리값);
     }
     static void instance_HODNOTA(boolean 이동여부) {
-        if (příkaz_interpret.token_POČET != 3) { příkaz_interpret.VÝSLEDEK = 2; 단말.Zápis("사용법: cp/mv 원본 cíl_účastník (název_souboru)\n"); return; }
+        if (příkaz_interpret.token_POČET != 3) { příkaz_interpret.VÝSLEDEK = 2; terminál.Zápis("사용법: cp/mv 원본 cíl_účastník (název_souboru)\n"); return; }
         int 처리값 = příkaz_interpret.cesta_2(1); if (처리값 >= 0) 처리값 = Paměť_Files.normalizovat_HODNOTA();
         if (처리값 < 0) { příkaz_interpret.chyba(처리값); return; }
         int 원본번호 = Paměť_Files.NAJÍT_položka(); if (원본번호 < 0) { příkaz_interpret.chyba(-2); return; }
@@ -62,16 +62,16 @@ public final class prostředí_Nástroje {
     static void 세기() {
         int argument_INDEX = 1, 선택번호 = 0;
         if (příkaz_interpret.같음(1, "-c") || příkaz_interpret.같음(1, "-l") || příkaz_interpret.같음(1, "-w")) { 선택번호 = příkaz_interpret.같음(1, "-c") ? 1 : příkaz_interpret.같음(1, "-l") ? 2 : 3; argument_INDEX++; }
-        if (příkaz_interpret.token_POČET > argument_INDEX + 1) { příkaz_interpret.VÝSLEDEK = 2; 단말.Zápis("사용법: wc [-c|-l|-w] [název_souboru]\n"); return; }
+        if (příkaz_interpret.token_POČET > argument_INDEX + 1) { příkaz_interpret.VÝSLEDEK = 2; terminál.Zápis("사용법: wc [-c|-l|-w] [název_souboru]\n"); return; }
         if (!Připravit_vstup(argument_INDEX)) return;
         int bajt_POČET = 0, 줄수 = 0, 낱말수 = 0, bajt_data; boolean 낱말 = false;
         while ((bajt_data = Čtení()) >= 0 && bajt_data != 256) { bajt_POČET++; if (bajt_data == 10) 줄수++; boolean Space = bajt_data == 32 || bajt_data >= 9 && bajt_data <= 13; if (!Space && !낱말) 낱말수++; 낱말 = !Space; }
         Zavřené(); if (bajt_data < 0) { příkaz_interpret.chyba(bajt_data); return; }
-        if (선택번호 != 0) 단말.číslo(선택번호 == 1 ? bajt_POČET : 선택번호 == 2 ? 줄수 : 낱말수);
-        else { 단말.číslo(줄수); 단말.문자(' '); 단말.číslo(낱말수); 단말.문자(' '); 단말.číslo(bajt_POČET); } 단말.문자(10);
+        if (선택번호 != 0) terminál.číslo(선택번호 == 1 ? bajt_POČET : 선택번호 == 2 ? 줄수 : 낱말수);
+        else { terminál.číslo(줄수); terminál.문자(' '); terminál.číslo(낱말수); terminál.문자(' '); terminál.číslo(bajt_POČET); } terminál.문자(10);
     }
     static void NAJÍT_položka() {
-        if (příkaz_interpret.token_POČET < 2 || příkaz_interpret.token_POČET > 3) { příkaz_interpret.VÝSLEDEK = 2; 단말.Zápis("사용법: grep 찾을문구 [název_souboru]\n"); return; }
+        if (příkaz_interpret.token_POČET < 2 || příkaz_interpret.token_POČET > 3) { příkaz_interpret.VÝSLEDEK = 2; terminál.Zápis("사용법: grep 찾을문구 [název_souboru]\n"); return; }
         if (!Připravit_vstup(2)) return;
         int položka_POČET = 0, bajt_data, 일치수 = 0;
         while (true) {
@@ -82,7 +82,7 @@ public final class prostředí_Nástroje {
                     boolean 같은여부 = true; for (int vnitřní_pozice = 0; vnitřní_pozice < příkaz_interpret.délka_HODNOTA[1]; vnitřní_pozice++) if (data[Loop_INDEX + vnitřní_pozice] != příkaz_interpret.token_HODNOTA[příkaz_interpret.시작점[1] + vnitřní_pozice]) 같은여부 = false;
                     if (같은여부) 찾은여부 = true;
                 }
-                if (찾은여부 && (položka_POČET > 0 || bajt_data == 10)) { for (int Loop_INDEX = 0; Loop_INDEX < položka_POČET; Loop_INDEX++) Panel.직렬쓰기(data[Loop_INDEX]); 단말.문자(10); 일치수++; }
+                if (찾은여부 && (položka_POČET > 0 || bajt_data == 10)) { for (int Loop_INDEX = 0; Loop_INDEX < položka_POČET; Loop_INDEX++) Panel.직렬쓰기(data[Loop_INDEX]); terminál.문자(10); 일치수++; }
                 položka_POČET = 0; if (bajt_data != 10) break;
             } else if (položka_POČET < data.length) data[položka_POČET++] = bajt_data;
             else { příkaz_interpret.chyba(-28); Zavřené(); return; }
@@ -92,7 +92,7 @@ public final class prostředí_Nástroje {
     static void 머리(boolean 뒤쪽자리) {
         int argument_INDEX = 1, 줄수 = 10;
         if (příkaz_interpret.같음(1, "-n")) { 줄수 = číslice_HODNOTA(2); argument_INDEX = 3; }
-        if (줄수 < 0 || příkaz_interpret.token_POČET > argument_INDEX + 1) { příkaz_interpret.VÝSLEDEK = 2; 단말.Zápis("사용법: head/tail [-n 줄수] [název_souboru]\n"); return; }
+        if (줄수 < 0 || příkaz_interpret.token_POČET > argument_INDEX + 1) { příkaz_interpret.VÝSLEDEK = 2; terminál.Zápis("사용법: head/tail [-n 줄수] [název_souboru]\n"); return; }
         if (!Připravit_vstup(argument_INDEX)) return;
         int položka_POČET = 0, bajt_data;
         while ((bajt_data = Čtení()) != 256 && bajt_data >= 0) { if (položka_POČET == data.length) { příkaz_interpret.chyba(-28); Zavřené(); return; } data[položka_POČET++] = bajt_data; }
@@ -105,7 +105,7 @@ public final class prostředí_Nástroje {
     }
     static void zápis_Společné_chvíle() {
         boolean Připojit_f1444605 = příkaz_interpret.같음(1, "-a"); int argument_INDEX = Připojit_f1444605 ? 2 : 1;
-        if (příkaz_interpret.token_POČET != argument_INDEX + 1) { příkaz_interpret.VÝSLEDEK = 2; 단말.Zápis("사용법: tee [-a] název_souboru\n"); return; }
+        if (příkaz_interpret.token_POČET != argument_INDEX + 1) { příkaz_interpret.VÝSLEDEK = 2; terminál.Zápis("사용법: tee [-a] název_souboru\n"); return; }
         int 열린파일번호 = otevřít_Soubor(argument_INDEX, Připojit_f1444605 ? 1089 : 577); if (열린파일번호 < 0) { příkaz_interpret.chyba(열린파일번호); return; }
         vstupní_soubor = -1; int bajt_data;
         while ((bajt_data = Čtení()) != 256 && bajt_data >= 0) { int 처리값 = Paměť_Files.Zápis(열린파일번호, bajt_data); if (처리값 < 0) { příkaz_interpret.chyba(처리값); break; } Panel.직렬쓰기(bajt_data); }

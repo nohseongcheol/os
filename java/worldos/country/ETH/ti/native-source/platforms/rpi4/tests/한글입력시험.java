@@ -29,8 +29,8 @@ public class 한글입력시험 {
             መስኮት.add(ሕታም_ዋጋ); መስኮት.setSize(850, 230); መስኮት.setLocation(100, 100);
             መስኮት.setAlwaysOnTop(true); መስኮት.setVisible(true); 입력.requestFocusInWindow();
             Timer ኣዳልው = new Timer(1000, ፍጻመ -> {
-                Point 위치 = 입력.getLocationOnScreen();
-                System.out.println("JKOROS_HANGUL_READY " + (위치.x + 100) + " " + (위치.y + 30));
+                Point ኣቀማምጣ = 입력.getLocationOnScreen();
+                System.out.println("JKOROS_HANGUL_READY " + (ኣቀማምጣ.x + 100) + " " + (ኣቀማምጣ.y + 30));
             });
             ኣዳልው.setRepeats(false); ኣዳልው.start();
         });

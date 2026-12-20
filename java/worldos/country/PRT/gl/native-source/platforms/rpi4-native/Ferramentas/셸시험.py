@@ -25,8 +25,8 @@ def Executar_2():
             while 확인표시 not in datos:
                 if time.monotonic()>finalizar_DESPRAZAMENTO or Proceso.poll() is not None: raise AssertionError('UART timeout/exit: '+datos.decode('utf-8','replace'))
                 for 누름값,_ in 준비살피미.select(.1):
-                    조각=누름값.fileobj.read(4096)
-                    if 조각: datos.extend(조각); 대화기록.extend(조각)
+                    fragmento=누름값.fileobj.read(4096)
+                    if fragmento: datos.extend(fragmento); 대화기록.extend(fragmento)
                 if b'PANIC:' in datos or b'FAIL ' in datos: raise AssertionError(datos)
             return datos.decode('utf-8','replace').replace('\r\n','\n')
         def enviar(datos, 확인표시=b'jkoros-native> '):
@@ -72,11 +72,11 @@ def Executar_2():
             shell('echo recovered | wc -c','10\n')
             shell("python -c 'import jkoros; print(jkoros.read("+'"/작업/apl_f5044b9b.txt"'+"))'",'456','exit 0')
             shell('cd /; javac Hello.java','Compiled:','exit 0')
-            shell('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Ficheiro('/작업/자바.txt')
+            shell('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Ficheiro('/작업/Java.txt')
             shell('cd 작업; echo "echo script > 실행결과" > Orde.sh; echo "false || echo recovered >> 실행결과" >> Orde.sh; sh Orde.sh')
             assert Ficheiro('실행결과')==b'script\nrecovered\n'
             shell('rm 실행결과; echo "exit 7" > saír_apl.sh; sh saír_apl.sh; echo $?','7\n')
-            shell('rm saír_apl.sh Orde.sh apl_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            shell('rm saír_apl.sh Orde.sh apl_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             validación_informe['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             shell('echo history-proof','history-proof')
             RESULTANTE=enviar(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert RESULTANTE.count('history-proof')>=2, RESULTANTE

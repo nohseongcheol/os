@@ -5,9 +5,9 @@ import java.util.Arrays;
 
 /** VGA 문자 방식과 같은 80x25 문자 화면 모형이다. */
 public final class simbolis_rodyti {
-    public static final int 너비 = 80;
-    public static final int 높이 = 25;
-    private final char[] 문자들 = new char[너비 * 높이];
+    public static final int plotis = 80;
+    public static final int aukštis = 25;
+    private final char[] 문자들 = new char[plotis * aukštis];
     private int 가로;
     private int segmentas_padėtis;
 
@@ -24,11 +24,11 @@ public final class simbolis_rodyti {
             } else {
                 문자출력(가로++, segmentas_padėtis, 문자);
             }
-            if (가로 >= 너비) {
+            if (가로 >= plotis) {
                 가로 = 0;
                 segmentas_padėtis++;
             }
-            if (segmentas_padėtis >= 높이) {
+            if (segmentas_padėtis >= aukštis) {
                 위로밀기();
             }
         }
@@ -36,7 +36,7 @@ public final class simbolis_rodyti {
 
     public char 문자(int 가로, int segmentas_padėtis) {
         patvirtinti_padėtis(가로, segmentas_padėtis);
-        return 문자들[segmentas_padėtis * 너비 + 가로];
+        return 문자들[segmentas_padėtis * plotis + 가로];
     }
 
     public void ištrinti_įrašas() {
@@ -47,17 +47,17 @@ public final class simbolis_rodyti {
 
     private void 문자출력(int 가로, int segmentas_padėtis, char 문자) {
         patvirtinti_padėtis(가로, segmentas_padėtis);
-        문자들[segmentas_padėtis * 너비 + 가로] = 문자;
+        문자들[segmentas_padėtis * plotis + 가로] = 문자;
     }
 
     private void 위로밀기() {
-        System.arraycopy(문자들, 너비, 문자들, 0, 너비 * (높이 - 1));
-        Arrays.fill(문자들, 너비 * (높이 - 1), 문자들.length, ' ');
-        segmentas_padėtis = 높이 - 1;
+        System.arraycopy(문자들, plotis, 문자들, 0, plotis * (aukštis - 1));
+        Arrays.fill(문자들, plotis * (aukštis - 1), 문자들.length, ' ');
+        segmentas_padėtis = aukštis - 1;
     }
 
     private void patvirtinti_padėtis(int 가로, int segmentas_padėtis) {
-        if (가로 < 0 || 가로 >= 너비 || segmentas_padėtis < 0 || segmentas_padėtis >= 높이) {
+        if (가로 < 0 || 가로 >= plotis || segmentas_padėtis < 0 || segmentas_padėtis >= aukštis) {
             throw new IllegalArgumentException("화면 위치가 올바르지 않습니다.");
         }
     }

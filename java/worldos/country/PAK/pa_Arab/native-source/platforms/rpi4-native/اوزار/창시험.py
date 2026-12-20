@@ -34,7 +34,7 @@ def چلاؤ():
             기다리기(b'jkoros-native> ',0)
             شیل('terminal');نبٹنا_واقعہ(.3)
             شیل('mkdir first; cd first; export NAME=one')
-            بھیجو('vi 첫째.py\n'.encode(),b'NORMAL')
+            بھیجو('vi پہلا.py\n'.encode(),b'NORMAL')
             بھیجو('i값 = 21\nprint(قدر * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             ختم_کرو_آف_سیٹ=time.monotonic()+3
@@ -42,22 +42,22 @@ def چلاؤ():
             بھیجو(تیز_راہ_قدر(1),b'TERMINAL FOCUS 2');نبٹنا_واقعہ(.2)
             assert b'/\r\n' in شیل('pwd')
             شیل('export NAME=two')
-            بھیجو('vi 둘째.txt\n'.encode(),b'NORMAL')
+            بھیجو('vi دوجا.txt\n'.encode(),b'NORMAL')
             بھیجو('i두 번째 کھڑکی\n'.encode(),b'INSERT')
             بھیجو(کلک_کرو_بٹن(180,12),b'TERMINAL FOCUS 1');نبٹنا_واقعہ(.2)
             حکم_موڈ();بھیجو(b':wq\r')
             assert b'one:/first' in شیل('echo "$NAME:$PWD"')
-            assert 'قدر = 21\r\nprint(قدر * 2)'.encode() in شیل('cat 첫째.py')
-            결과=شیل('python 첫째.py');assert b'42\r\n' in 결과,결과
+            assert 'قدر = 21\r\nprint(قدر * 2)'.encode() in شیل('cat پہلا.py')
+            نَتِیجَہ=شیل('python پہلا.py');assert b'42\r\n' in نَتِیجَہ,نَتِیجَہ
             # Close the first shell with its actual title-bar X; second editor resumes.
             بھیجو(کلک_کرو_بٹن(560,63),b'TERMINAL FOCUS 2');نبٹنا_واقعہ(.2)
             حکم_موڈ();بھیجو(b':wq\r')
             assert b'two:/' in شیل('echo "$NAME:$PWD"')
-            assert '두 번째 کھڑکی'.encode() in شیل('cat 둘째.txt')
+            assert '두 번째 کھڑکی'.encode() in شیل('cat دوجا.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            بھیجو('vi 둘째.txt\n'.encode(),b'NORMAL');بھیجو(b'xu',b'NORMAL')
+            بھیجو('vi دوجا.txt\n'.encode(),b'NORMAL');بھیجو(b'xu',b'NORMAL')
             بھیجو(b'iX',b'INSERT');حکم_موڈ();بھیجو(b':q\r',b'Unsaved')
-            بھیجو(b':q!\r');assert '두 번째 کھڑکی'.encode() in شیل('cat 둘째.txt')
+            بھیجو(b':q!\r');assert '두 번째 کھڑکی'.encode() in شیل('cat دوجا.txt')
             بھیجو(تیز_راہ_قدر(1),b'TERMINAL FOCUS 1');نبٹنا_واقعہ(.2)
             بھیجو(تیز_راہ_قدر(1),b'TERMINAL FOCUS 3');نبٹنا_واقعہ(.2)
             بھیجو(تیز_راہ_قدر(1),b'TERMINAL FOCUS 4');نبٹنا_واقعہ(.2)

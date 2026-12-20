@@ -14,5 +14,5 @@ def ক্ৰিয়েট_প্রবিষ্ট(পথ):
 if __name__ == '__main__':
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('পথ')
-    인수 = 해석기.parse_args()
-    ক্ৰিয়েট_প্রবিষ্ট(인수.পথ)
+    তৰ্কসমূহ = 해석기.parse_args()
+    ক্ৰিয়েট_প্রবিষ্ট(তৰ্কসমূহ.পথ)

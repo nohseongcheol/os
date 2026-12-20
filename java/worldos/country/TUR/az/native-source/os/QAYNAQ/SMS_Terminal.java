@@ -1,8 +1,8 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** COM1 직렬 출력과 VGA 80x25 문자 화면. 한글은 직렬 단말에 UTF-8로 출력한다. */
+/** COM1 직렬 출력과 VGA 80x25 문자 ekran. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class SMS_Terminal {
     static int slot_daxiletmə = 0;
-    static int 색 = 7;
+    static int rəng = 7;
 
     static void Hazırla() {
         cihaz_VALUE.입출력바이트쓰기(0x3f9, 0);
@@ -24,7 +24,7 @@ public final class SMS_Terminal {
     static void silmək_daxiletmə_c8dbc399() {
         for (int INDEX = 0; INDEX < 2000; INDEX++) {
             cihaz_VALUE.yazmaq_Yaddaş(0xb8000 + INDEX * 2, 32);
-            cihaz_VALUE.yazmaq_Yaddaş(0xb8001 + INDEX * 2, 색);
+            cihaz_VALUE.yazmaq_Yaddaş(0xb8001 + INDEX * 2, rəng);
         }
         slot_daxiletmə = 0;
         kursor_VALUE();
@@ -48,7 +48,7 @@ public final class SMS_Terminal {
             }
         } else {
             cihaz_VALUE.yazmaq_Yaddaş(0xb8000 + slot_daxiletmə * 2, VALUE < 128 ? VALUE : '?');
-            cihaz_VALUE.yazmaq_Yaddaş(0xb8001 + slot_daxiletmə * 2, 색);
+            cihaz_VALUE.yazmaq_Yaddaş(0xb8001 + slot_daxiletmə * 2, rəng);
             slot_daxiletmə++;
         }
         if (slot_daxiletmə >= 2000) {
@@ -56,7 +56,7 @@ public final class SMS_Terminal {
                 cihaz_VALUE.yazmaq_Yaddaş(0xb8000 + INDEX, cihaz_VALUE.기억읽기(0xb80a0 + INDEX));
             for (int INDEX = 1920; INDEX < 2000; INDEX++) {
                 cihaz_VALUE.yazmaq_Yaddaş(0xb8000 + INDEX * 2, 32);
-                cihaz_VALUE.yazmaq_Yaddaş(0xb8001 + INDEX * 2, 색);
+                cihaz_VALUE.yazmaq_Yaddaş(0xb8001 + INDEX * 2, rəng);
             }
             slot_daxiletmə = 1920;
         }

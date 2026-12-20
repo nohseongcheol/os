@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int eraman_kargu(int INDIZE, int 거리, int Project_erro) {
+    public int eraman_kargu(int INDIZE, int distantzia, int Project_erro) {
         서술자 sarrera_balio = 서술자들.get(Integer.valueOf(INDIZE));
         if (sarrera_balio == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = horma_paper_balio + 거리;
+        int 새위치 = horma_paper_balio + distantzia;
         if (새위치 < 0) {
             return -22;
         }

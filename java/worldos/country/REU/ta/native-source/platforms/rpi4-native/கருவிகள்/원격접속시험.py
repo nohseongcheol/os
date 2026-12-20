@@ -49,8 +49,8 @@ def செயல்படுத்துக():
                     பதிவு_பதிவு.extend(தரவு)
             தொடரிழை_மதிப்பு = threading.Thread(target=수집, daemon=True)
             தொடரிழை_மதிப்பு.start()
-            def காத்திரு_நிலை(சொல்_உரை, 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def காத்திரு_நிலை(சொல்_உரை, 처음=0, வரம்பு=60):
+                끝 = time.monotonic() + வரம்பு
                 while சொல்_உரை not in பதிவு_பதிவு[처음:]:
                     if time.monotonic()>끝 or செயலகம்_மதிப்பு.poll() is not None:
                         raise AssertionError('Missing '+repr(சொல்_உரை)+'\n'+பதிவு_பதிவு[처음:].decode('utf-8','replace'))
@@ -59,14 +59,14 @@ def செயல்படுத்துக():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            சுற்றுச்_சூழல் = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def பாதுகாப்பானது_கூடு(கடவுச்சொல்_மதிப்பு, ஆணை_மதிப்பு, 추가=()):
-                환경['JKOROS_TEST_PASSWORD']=கடவுச்சொல்_மதிப்பு
+                சுற்றுச்_சூழல்['JKOROS_TEST_PASSWORD']=கடவுச்சொல்_மதிப்பு
                 செயலுருபுகள்=['ssh','-v']+list(추가)+['-p',str(கூடு_முணையம்),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',ஆணை_மதிப்பு]
                 அளவிடக்கூடியது=subprocess.run(செயலுருபுகள்,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                                    env=சுற்றுச்_சூழல்,start_new_session=True,timeout=50)
                 return அளவிடக்கூடியது
             அளவிடக்கூடியது=பாதுகாப்பானது_கூடு('!' + அமைப்புகள்['ssh_password'], 'echo SHOULD_NOT_RUN')
             (வெளியீட்டு_இடம்/'ssh-rejected.log').write_bytes(அளவிடக்கூடியது.stderr)
@@ -98,7 +98,7 @@ def செயல்படுத்துக():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(கூடு_முணையம்),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            ஊடாடு_அமர்வு=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            ஊடாடு_அமர்வு=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=சுற்றுச்_சூழல்,start_new_session=True,bufsize=0)
             대화기록=bytearray();தேர்வு_மதிப்பு=selectors.DefaultSelector();தேர்வு_மதிப்பு.register(ஊடாடு_அமர்வு.stdout,selectors.EVENT_READ)
             def 대화읽기(காட்சி_மதிப்பு_487749b8):
                 마감=time.monotonic()+30
@@ -139,22 +139,22 @@ def செயல்படுத்துக():
             அறிக்கை_மதிப்பு['checks'].append('VNC incorrect password rejected')
             இணைக்க,நிலை_மதிப்பு_e10195a1=화면인증(அமைப்புகள்['vnc_password']);assert நிலை_மதிப்பு_e10195a1==0
             with இணைக்க:
-                இணைக்க.sendall(b'\x01');초기=정확히(இணைக்க,24);너비,높이=struct.unpack('!HH',초기[:4]);பெயர்=정확히(இணைக்க,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==பெயர்
-                def 화면(증분=0):
-                    இணைக்க.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(இணைக்க,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    வரைதல்_மதிப்பு=bytearray(너비*높이*4)
+                இணைக்க.sendall(b'\x01');초기=정확히(இணைக்க,24);அகலம்,உயரம்=struct.unpack('!HH',초기[:4]);பெயர்=정확히(இணைக்க,struct.unpack('!I',초기[20:24])[0])
+                assert (அகலம்,உயரம்)==(640,480) and b'jkoros native'==பெயர்
+                def திரை(증분=0):
+                    இணைக்க.sendall(struct.pack('!BBHHHH',3,증분,0,0,அகலம்,உயரம்));머리=정확히(இணைக்க,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    வரைதல்_மதிப்பு=bytearray(அகலம்*உயரம்*4)
                     for _ in range(수):
-                        x_ஒத்ததரமுள்ளது,Y_பொத்தான்_அச்சுத்_தொகுப்பு,영역너비,영역높이,முறை_பயன்முறை=struct.unpack('!HHHHi',정확히(இணைக்க,12));assert முறை_பயன்முறை==0 and x_ஒத்ததரமுள்ளது+영역너비<=너비 and Y_பொத்தான்_அச்சுத்_தொகுப்பு+영역높이<=높이
+                        x_ஒத்ததரமுள்ளது,Y_பொத்தான்_அச்சுத்_தொகுப்பு,영역너비,영역높이,முறை_பயன்முறை=struct.unpack('!HHHHi',정확히(இணைக்க,12));assert முறை_பயன்முறை==0 and x_ஒத்ததரமுள்ளது+영역너비<=அகலம் and Y_பொத்தான்_அச்சுத்_தொகுப்பு+영역높이<=உயரம்
                         படக்_கூறு=정확히(இணைக்க,영역너비*영역높이*4);합계+=len(படக்_கூறு)
-                        for உள்ளீட்டு_வரி in range(영역높이):வரைதல்_மதிப்பு[((Y_பொத்தான்_அச்சுத்_தொகுப்பு+உள்ளீட்டு_வரி)*너비+x_ஒத்ததரமுள்ளது)*4:((Y_பொத்தான்_அச்சுத்_தொகுப்பு+உள்ளீட்டு_வரி)*너비+x_ஒத்ததரமுள்ளது+영역너비)*4]=படக்_கூறு[உள்ளீட்டு_வரி*영역너비*4:(உள்ளீட்டு_வரி+1)*영역너비*4]
+                        for உள்ளீட்டு_வரி in range(영역높이):வரைதல்_மதிப்பு[((Y_பொத்தான்_அச்சுத்_தொகுப்பு+உள்ளீட்டு_வரி)*அகலம்+x_ஒத்ததரமுள்ளது)*4:((Y_பொத்தான்_அச்சுத்_தொகுப்பு+உள்ளீட்டு_வரி)*அகலம்+x_ஒத்ததரமுள்ளது+영역너비)*4]=படக்_கூறு[உள்ளீட்டு_வரி*영역너비*4:(உள்ளீட்டு_வரி+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(வரைதல்_மதிப்பு),'raw','BGRX').save(str(வெளியீட்டு_இடம்/'native-vnc.png'))
+                        Image.frombytes('RGB',(அகலம்,உயரம்),bytes(வரைதல்_மதிப்பு),'raw','BGRX').save(str(வெளியீட்டு_இடம்/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=திரை();assert 수>0 and 합계==அகலம்*உயரம்*4
                 அறிக்கை_மதிப்பு['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=திரை(1);assert 합계<அகலம்*உயரம்*4
                 அறிக்கை_மதிப்பு['checks'].append('RFB incremental update')
                 처음=len(பதிவு_பதிவு)
                 for எழுத்துக்குறி_மதிப்பு in 'echo VNC_NATIVE_PASS\r':

@@ -3,7 +3,7 @@ package Botswana.JBwaOS.kern;
 
 import Botswana.JBwaOS.기억공간.Geheue_bestuurder;
 import Botswana.JBwaOS.기억공간.bladsy_bestuurder;
-import Botswana.JBwaOS.입력.입력관리자;
+import Botswana.JBwaOS.toevoer.입력관리자;
 import Botswana.JBwaOS.작업.Proses_VALUE;
 import Botswana.JBwaOS.작업.Skeduleerder;
 import Botswana.JBwaOS.체계호출.체계호출;

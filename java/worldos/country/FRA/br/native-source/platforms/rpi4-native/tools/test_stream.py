@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""기존 TREUG 호환 진입점. 실제 구현: ../도구/흐름시험.py"""
+"""기존 TREUG 호환 진입점. 실제 구현: ../Ostilhoù/흐름시험.py"""
 import importlib as 가져오기
-import sys as 체계
+import sys as Reizhiad_korvoiñ
 from pathlib import Path as TREUG
-체계.path.insert(0, str(TREUG(__file__).resolve().parents[1] / '도구'))
+Reizhiad_korvoiñ.path.insert(0, str(TREUG(__file__).resolve().parents[1] / 'Ostilhoù'))
 if __name__ == '__main__':
     import runpy as 실행기
     실행기.run_module('흐름시험', run_name='__main__', alter_sys=True)

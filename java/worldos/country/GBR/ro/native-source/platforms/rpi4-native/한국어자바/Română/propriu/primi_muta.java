@@ -20,8 +20,8 @@ public final class primi_muta {
         catch (RuntimeException eroare) { throw CONVERT_excepție.executa_comandă(eroare); }
     }
     public int număr_port() { return Standard_muta.getLocalPort(); }
-    public void TIMEOUT(int 밀리초) throws I_O_excepție {
-        try { Standard_muta.setSoTimeout(밀리초);
+    public void TIMEOUT(int milisecundă) throws I_O_excepție {
+        try { Standard_muta.setSoTimeout(milisecundă);
         } catch (java.io.IOException eroare) { throw CONVERT_excepție.I_O(eroare); }
         catch (RuntimeException eroare) { throw CONVERT_excepție.executa_comandă(eroare); }
     }

@@ -10,25 +10,25 @@ import subprocess
 
 def 시작():
     원문들 = ['시험/화면갱신.c', '기계/화면그림.c', '기계/터미널.c', '기계/화면요소.c']
-    검증원문들 = 원문들 + ['원문/화면합성.java', '원문/보드.java', '../../compiler/자바도구/기계어미리번역.java']
+    검증원문들 = 원문들 + ['Ikhodi_yomsuka/화면합성.java', 'Ikhodi_yomsuka/보드.java', '../../compiler/자바도구/기계어미리번역.java']
     목적 = 기준/'build/verification/redraw'; 목적.mkdir(parents=True, exist_ok=True)
     기록 = {'passed': False, 'test_environment': 'host CPU, Java AOT framebuffer composition and native terminal/widgets with memory framebuffer',
           'kernel_sha256': hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest(),
-          'source_sha256': {이름: hashlib.sha256((기준/이름).read_bytes()).hexdigest() for 이름 in 검증원문들}}
+          'source_sha256': {ibizo: hashlib.sha256((기준/ibizo).read_bytes()).hexdigest() for ibizo in 검증원문들}}
     try:
         클래스경로 = 목적/'classes'; 클래스경로.mkdir(exist_ok=True)
         subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(클래스경로),
-            str(기준/'원문/화면합성.java'), str(기준/'원문/보드.java')])
+            str(기준/'Ikhodi_yomsuka/화면합성.java'), str(기준/'Ikhodi_yomsuka/보드.java')])
         공개목록 = {'jdraw_prepare': '준비', 'jdraw_width': '너비얻기', 'jdraw_height': '높이얻기',
             'jdraw_count_low': '기록아래얻기', 'jdraw_count_high': '기록위얻기', 'jdraw_clip': '범위',
-            'jdraw_clip_value': '범위값', 'jdraw_begin': '시작', 'jdraw_end': '마침',
+            'jdraw_clip_value': '범위값', 'jdraw_begin': '시작', 'jdraw_end': 'Qeda',
             'jdraw_pixel': '화소', 'jdraw_rectangle': '사각그림', 'jdraw_pointer': '포인터'}
-        번역명령 = ['sh', str(기준.parents[1]/'compiler/미리번역.sh'), '--entry', '화면합성.너비얻기', '-o', str(목적/'그림.c')]
+        번역명령 = ['sh', str(기준.parents[1]/'compiler/미리번역.sh'), '--entry', '화면합성.너비얻기', '-o', str(목적/'Umgwalo.c')]
         for 연결, 함수 in 공개목록.items(): 번역명령.extend(['--export', 연결+'=화면합성.'+함수])
         subprocess.check_call(번역명령+[str(경로) for 경로 in sorted(클래스경로.glob('*.class'))])
         명령 = ['clang', '-std=c11', '-O2', '-Wall', '-Wextra', '-Werror'] + 원문들
-        그림목적 = 목적/'그림.o'
-        subprocess.check_call(['clang', '-std=c11', '-O2', '-c', str(목적/'그림.c'), '-o', str(그림목적)])
+        그림목적 = 목적/'Umgwalo.o'
+        subprocess.check_call(['clang', '-std=c11', '-O2', '-c', str(목적/'Umgwalo.c'), '-o', str(그림목적)])
         subprocess.check_call(명령+[str(그림목적), 'build/terminal-font.S', '-o', str(목적/'화면갱신시험')], cwd=str(기준))
         결과 = subprocess.check_output([str(목적/'화면갱신시험')], timeout=30).decode()
         (목적/'검증.log').write_text(결과)

@@ -25,7 +25,7 @@ public final class 핵심 {
     public static void Enonder_2() {
         문자단말.준비();
         문자단말.Sicrire("JKOROS NATIVE JAVA\n");
-        문자단말.Sicrire("자바 기계어 커널 Enonder_2\n");
+        문자단말.Sicrire("Java 기계어 커널 Enonder_2\n");
         if (장치.부팅표식() != 0x2badb002) {
             문자단말.Sicrire("BAD MULTIBOOT MAGIC\n");
             장치.정지();

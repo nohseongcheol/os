@@ -67,10 +67,10 @@ public final class Proses_VALUE {
         프로그램끝 = 새끝;
     }
 
-    public void 실행문맥설정(int başlama_ünvanı, String[] 인자, String[] 환경) {
+    public void 실행문맥설정(int başlama_ünvanı, String[] 인자, String[] mühit) {
         실행시작주소 = başlama_ünvanı;
         실행인자 = 인자.clone();
-        환경값 = 환경.clone();
+        환경값 = mühit.clone();
     }
 
     public int 실행시작주소() { return 실행시작주소; }

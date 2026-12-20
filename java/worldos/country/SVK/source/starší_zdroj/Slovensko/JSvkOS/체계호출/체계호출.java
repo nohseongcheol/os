@@ -78,8 +78,8 @@ public final class 체계호출 {
         return v_termíne_splatnosti_Proces.파일서술자().Zatvoriť(서술자);
     }
 
-    public int premiestniť_pozícia(Proces_VALUE v_termíne_splatnosti_Proces, int 서술자, int 거리, int akcia_koreň) {
-        return v_termíne_splatnosti_Proces.파일서술자().premiestniť_pozícia(서술자, 거리, akcia_koreň);
+    public int premiestniť_pozícia(Proces_VALUE v_termíne_splatnosti_Proces, int 서술자, int vzdialenosť, int akcia_koreň) {
+        return v_termíne_splatnosti_Proces.파일서술자().premiestniť_pozícia(서술자, vzdialenosť, akcia_koreň);
     }
 
     public int 서술자복제(Proces_VALUE v_termíne_splatnosti_Proces, int 서술자) {
@@ -207,14 +207,14 @@ public final class 체계호출 {
         return Vykonať_príkaz(v_termíne_splatnosti_Proces, spustiteľný_súbor, new String[0], new String[0]);
     }
 
-    public int Vykonať_príkaz(Proces_VALUE v_termíne_splatnosti_Proces, byte[] spustiteľný_súbor, String[] parameter_argument, String[] 환경) {
+    public int Vykonať_príkaz(Proces_VALUE v_termíne_splatnosti_Proces, byte[] spustiteľný_súbor, String[] parameter_argument, String[] Prostredie) {
         spustiteľný_súbor_zavádzací_program.IMAGE IMAGE_VALUE;
         try {
             IMAGE_VALUE = zavádzací_program.검사(spustiteľný_súbor);
         } catch (IllegalArgumentException chyba) {
             return -8;
         }
-        if (parameter_argument == null || 환경 == null || parameter_argument.length > 16 || 환경.length > 16) {
+        if (parameter_argument == null || Prostredie == null || parameter_argument.length > 16 || Prostredie.length > 16) {
             return -7;
         }
         for (spustiteľný_súbor_zavádzací_program.sekcia_VALUE sekcia_VALUE : IMAGE_VALUE.구역들()) {
@@ -237,7 +237,7 @@ public final class 체계호출 {
                 쪽관리.zapísať_Byte_VALUE(v_termíne_splatnosti_Proces.adresa_priestor(), sekcia_VALUE.adresa() + INDEX, VALUE);
             }
         }
-        v_termíne_splatnosti_Proces.실행문맥설정(IMAGE_VALUE.START_adresa(), parameter_argument, 환경);
+        v_termíne_splatnosti_Proces.실행문맥설정(IMAGE_VALUE.START_adresa(), parameter_argument, Prostredie);
         v_termíne_splatnosti_Proces.파일서술자().실행시닫기();
         return 0;
     }

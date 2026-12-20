@@ -9,15 +9,15 @@ public final class 통신망 {
     static int[] 받은자료 = new int[4096], 찾은장치 = new int[6];
     static int 찾을주소 = 0, 찾은주소 = 0, 식별자 = 0, 폐기수 = 0;
 
-    static int 수16(int[] 틀, int 위치) { return (틀[위치] << 8) | 틀[위치 + 1]; }
-    static int 수32(int[] 틀, int 위치) { return (수16(틀, 위치) << 16) | 수16(틀, 위치 + 2); }
-    static void 넣기16(int[] 틀, int 위치, int 값) { 틀[위치] = (값 >>> 8) & 255; 틀[위치 + 1] = 값 & 255; }
-    static void 넣기32(int[] 틀, int 위치, int 값) { 넣기16(틀, 위치, 값 >>> 16); 넣기16(틀, 위치 + 2, 값); }
-    static int 합(int[] 틀, int Enonder_2, int 길이, int 값) {
+    static int 수16(int[] 틀, int Eplaeçmint) { return (틀[Eplaeçmint] << 8) | 틀[Eplaeçmint + 1]; }
+    static int 수32(int[] 틀, int Eplaeçmint) { return (수16(틀, Eplaeçmint) << 16) | 수16(틀, Eplaeçmint + 2); }
+    static void 넣기16(int[] 틀, int Eplaeçmint, int Valixhance) { 틀[Eplaeçmint] = (Valixhance >>> 8) & 255; 틀[Eplaeçmint + 1] = Valixhance & 255; }
+    static void 넣기32(int[] 틀, int Eplaeçmint, int Valixhance) { 넣기16(틀, Eplaeçmint, Valixhance >>> 16); 넣기16(틀, Eplaeçmint + 2, Valixhance); }
+    static int 합(int[] 틀, int Enonder_2, int 길이, int Valixhance) {
         for (int 번호 = 0; 번호 < 길이; 번호 += 2)
-            값 += (틀[Enonder_2 + 번호] << 8) | (번호 + 1 < 길이 ? 틀[Enonder_2 + 번호 + 1] : 0);
-        while ((값 >>> 16) != 0) 값 = (값 & 65535) + (값 >>> 16);
-        return 값;
+            Valixhance += (틀[Enonder_2 + 번호] << 8) | (번호 + 1 < 길이 ? 틀[Enonder_2 + 번호 + 1] : 0);
+        while ((Valixhance >>> 16) != 0) Valixhance = (Valixhance & 65535) + (Valixhance >>> 16);
+        return Valixhance;
     }
     static int 가상머리합(int 출발, int 도착, int 길이) {
         return (출발 >>> 16) + (출발 & 65535) + (도착 >>> 16) + (도착 & 65535) + 17 + 길이;
@@ -154,8 +154,8 @@ public final class 통신망 {
         if (칸 < 0) return -9;
         if (망장치구동기.입출력기준주소 == 0) return -19;
         if (접속번호 < 1 || 접속번호 > 65535 || 길이 < 0 || 길이 > 1024) return -22;
-        int 결과 = 주소찾기(주소);
-        if (결과 < 0) return 결과;
+        int rizultat = 주소찾기(주소);
+        if (rizultat < 0) return rizultat;
         바깥머리(0x0800, false);
         출력틀[14] = 0x45; 출력틀[15] = 0; 넣기16(출력틀, 16, 28 + 길이);
         넣기16(출력틀, 18, 식별자++); 넣기16(출력틀, 20, 0x4000);
@@ -167,8 +167,8 @@ public final class 통신망 {
         for (int 번호 = 0; 번호 < 길이; 번호++) 출력틀[42 + 번호] = 자료[번호] & 255;
         int 검사합 = (~합(출력틀, 34, 길이 + 8, 가상머리합(내주소, 주소, 길이 + 8))) & 65535;
         넣기16(출력틀, 40, 검사합 == 0 ? 65535 : 검사합);
-        결과 = 망장치구동기.보내기(출력틀, 길이 + 42);
-        return 결과 < 0 ? 결과 : 길이;
+        rizultat = 망장치구동기.보내기(출력틀, 길이 + 42);
+        return rizultat < 0 ? rizultat : 길이;
     }
     static int 받기(int 손잡이, int[] 자료, int 용량, int 제한) {
         int 칸 = 번호(손잡이);

@@ -11,3 +11,5 @@ int umsebenzisi_qala(int 전달값) {
 }
 void *memset(void *자료위치, int ixabiso, size_t 항목수) { unsigned char *indawo_ekuyiwa_kuyo_iingcombolo = 자료위치; while (항목수--) *indawo_ekuyiwa_kuyo_iingcombolo++ = ixabiso; return 자료위치; }
 void *memcpy(void *indawo_ekuyiwa_kuyo_iingcombolo, const void *uluhlu_lweekharektha_iingcombolo, size_t 항목수) { unsigned char *첫째값 = indawo_ekuyiwa_kuyo_iingcombolo; const unsigned char *둘째값 = uluhlu_lweekharektha_iingcombolo; while (항목수--) *첫째값++ = *둘째값++; return indawo_ekuyiwa_kuyo_iingcombolo; }
+
+extern __typeof__(umsebenzisi_qala) user_start __attribute__((alias("umsebenzisi_qala")));

@@ -6,7 +6,7 @@ import re
 import subprocess
 import tempfile
 from 사용자통신시험 import 가상기계, 위치
-from 자바시험 import 편집, 게스트파일
+from 자바시험 import Sunting, 게스트파일
 
 def 실행():
     결과 = {}
@@ -14,22 +14,22 @@ def 실행():
     for 종류 in ('elf', 'iso'):
         기계 = 가상기계(위치 / ('build/kernel.' + 종류), 종류, 망=False)
         try:
-            편집(기계, 'FileDemo.java', 원문)
+            Sunting(기계, 'FileDemo.java', 원문)
             기계.명령('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
             for 반복 in range(2):
                 출력 = 기계.명령('java FileDemo', ['65\r\n255\r\n66\r\n-1\r\n', 'JAVA FILE IO PASS', 'Exit: 0'])
-            목록 = 기계.명령('ls', ['java.txt  3 bytes'])
-            크기 = int(re.search(r'FileDemo.class\s+(\d+) bytes', 목록)[1])
+            Daftar = 기계.명령('ls', ['java.txt  3 bytes'])
+            Ukuran_bèt = int(re.search(r'FileDemo.class\s+(\d+) bytes', Daftar)[1])
             with tempfile.TemporaryDirectory(prefix='jkoros-stream-class-') as 임시:
-                폴더 = Path(임시)
-                게스트파일(기계, 2, 크기, 폴더 / 'FileDemo.class')
-                호스트 = subprocess.check_output(['java', '-Xverify:all', '-cp', str(폴더), 'FileDemo'], cwd=str(폴더), universal_newlines=True)
+                map_berkas = Path(임시)
+                게스트파일(기계, 2, Ukuran_bèt, map_berkas / 'FileDemo.class')
+                호스트 = subprocess.check_output(['java', '-Xverify:all', '-cp', str(map_berkas), 'FileDemo'], cwd=str(map_berkas), universal_newlines=True)
                 assert 호스트 == '65\n255\n66\n-1\nJAVA FILE IO PASS\n', 호스트
-                assert (폴더 / 'java.txt').read_bytes() == b'A\xffB'
-            편집(기계, 'FileDemo.java', 원문.replace('output.write(65);', 'output.close(); output.write(65);'))
+                assert (map_berkas / 'java.txt').read_bytes() == b'A\xffB'
+            Sunting(기계, 'FileDemo.java', 원문.replace('output.write(65);', 'output.close(); output.write(65);'))
             기계.명령('javac FileDemo.java', ['Exit: 0'])
             기계.명령('java FileDemo', ['IOException: stream closed', 'Exit: 1'])
-            편집(기계, 'FileDemo.java', '''import java.io.FileInputStream;
+            Sunting(기계, 'FileDemo.java', '''import java.io.FileInputStream;
 public class FileDemo {
  public static void main(String[] args) throws Exception {
   FileInputStream input = new FileInputStream("missing.dat");
@@ -41,7 +41,7 @@ public class FileDemo {
             결과[종류] = 기계.기록.decode('utf-8', 'replace')
         finally:
             기계.Nutup()
-        print('PASS:', 종류, '게스트 Java 파일 생성/이어쓰기/바이트/EOF/닫힘/실패/OpenJDK 교차 실행', flush=True)
+        print('PASS:', 종류, '게스트 Java Berkas 생성/이어쓰기/bita/EOF/닫힘/실패/OpenJDK 교차 실행', flush=True)
     (위치 / 'build/자바파일시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':

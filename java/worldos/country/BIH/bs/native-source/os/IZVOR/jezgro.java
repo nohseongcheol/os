@@ -11,12 +11,12 @@ public final class jezgro {
         int[] 값들 = new int[4];
         값들[2] = 합계(10);
         int 음수 = -7;
-        int 최소 = 0x80000000;
+        int Minimum = 0x80000000;
         int dijeljenje_mjera = -1;
         int INDEX = 기억공간.dodijeliti_Pohrana();
         boolean proslijediti_VALUE = 값들[0] == 0 && 값들[2] == 55 && 값들.length == 4
-            && 음수 / 3 == -2 && 음수 % 3 == -1 && 최소 / dijeljenje_mjera == 최소
-            && 최소 % dijeljenje_mjera == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
+            && 음수 / 3 == -2 && 음수 % 3 == -1 && Minimum / dijeljenje_mjera == Minimum
+            && Minimum % dijeljenje_mjera == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
             && INDEX >= 0 && 기억공간.vratiti_mjera(INDEX) && !기억공간.vratiti_mjera(INDEX);
         SMS_Terminal.Piši(proslijediti_VALUE ? "JAVA SELFTEST PASS\n" : "JAVA SELFTEST FAIL\n");
         return proslijediti_VALUE;
@@ -25,7 +25,7 @@ public final class jezgro {
     public static void Pokreni() {
         SMS_Terminal.Pripremiti();
         SMS_Terminal.Piši("JKOROS NATIVE JAVA\n");
-        SMS_Terminal.Piši("자바 기계어 jezgro_VALUE Pokreni\n");
+        SMS_Terminal.Piši("Java 기계어 jezgro_VALUE Pokreni\n");
         if (uređaj_VALUE.부팅표식() != 0x2badb002) {
             SMS_Terminal.Piši("BAD MULTIBOOT MAGIC\n");
             uređaj_VALUE.정지();

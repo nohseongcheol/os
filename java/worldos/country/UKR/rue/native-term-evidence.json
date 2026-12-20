@@ -38,5 +38,275 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Наставлїня",
+      "오류": "Хыба",
+      "이름": "Назва",
+      "크기": "Розмір_в_байтах",
+      "파일": "Файл",
+      "도구": "Інштрументы",
+      "취소": "Зрушити",
+      "파일명": "Назва_файлу",
+      "값": "Значіня",
+      "결과": "выслідок",
+      "넷째": "четве́ртый",
+      "다섯째": "пя́тый",
+      "둘": "два",
+      "둘째": "дру́гый",
+      "색": "фарба",
+      "설명": "Опис",
+      "성공": "у́спіх",
+      "셋째": "тре́тый",
+      "암호": "Гесло",
+      "언어": "язык",
+      "첫째": "пе́ршый",
+      "체계": "операчна_сістема",
+      "초": "секунда",
+      "판번호": "Верзія",
+      "하나": "єде́н",
+      "나라": "країна",
+      "단어": "сло́во",
+      "속도": "швыдкость",
+      "수": "чісло",
+      "test_낱말": "test_сло́во",
+      "test_언어": "test_язык",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Значіня",
+      "mw/redirect-value"
+    ],
+    "결과": [
+      "выслідок",
+      "wikt/result"
+    ],
+    "나라": [
+      "країна",
+      "plm/27872404/rue-000"
+    ],
+    "넷째": [
+      "четве́ртый",
+      "wikt/fourth"
+    ],
+    "다섯째": [
+      "пя́тый",
+      "wikt/fifth"
+    ],
+    "단어": [
+      "сло́во",
+      "plm/27961480/rue-000"
+    ],
+    "도구": [
+      "Інштрументы",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "два",
+      "wikt/two",
+      {
+        "entry_language": "Carpathian Rusyn",
+        "form": "два",
+        "language": "zle-muk",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "дру́гый",
+      "wikt/second"
+    ],
+    "색": [
+      "фарба",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Опис",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "у́спіх",
+      "wikt/success"
+    ],
+    "셋째": [
+      "тре́тый",
+      "wikt/third"
+    ],
+    "속도": [
+      "швыдкость",
+      "plm/28602793/rue-000"
+    ],
+    "수": [
+      "чісло",
+      "plm/27917043/rue-000"
+    ],
+    "암호": [
+      "Гесло",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "язык",
+      "wd/Q34770",
+      {
+        "entry_language": "Carpathian Rusyn",
+        "form": "ѧзы́къ",
+        "language": "zle-ort",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "пе́ршый",
+      "wikt/first"
+    ],
+    "체계": [
+      "операчна сістема",
+      "wikt/operating system"
+    ],
+    "초": [
+      "секунда",
+      "wd/Q11574"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Верзія",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "єде́н",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/result": {
+      "url": "https://en.wiktionary.org/wiki/result#English"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wikt/operating system": {
+      "url": "https://en.wiktionary.org/wiki/operating%20system#English"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_сло́во",
+      "subject_role": "단어",
+      "attestation": [
+        "сло́во",
+        "plm/27961480/rue-000"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_язык",
+      "subject_role": "언어",
+      "attestation": [
+        "язык",
+        "wd/Q34770",
+        {
+          "entry_language": "Carpathian Rusyn",
+          "form": "ѧзы́къ",
+          "language": "zle-ort",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

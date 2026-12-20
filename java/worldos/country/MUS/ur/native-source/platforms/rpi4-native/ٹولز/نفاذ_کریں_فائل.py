@@ -40,8 +40,8 @@ def چلائیں():
         while 확인표시 not in 출력결과:
             if time.monotonic() > اختتام_آفسٹ: raise RuntimeError('UART timeout: ' + 출력결과.decode('utf-8', 'replace'))
             for 누름값, _ in منتخب_کنندہ.select(0.1):
-                조각 = 누름값.fileobj.read(4096)
-                if 조각: 출력결과.extend(조각)
+                پارچہ = 누름값.fileobj.read(4096)
+                if پارچہ: 출력결과.extend(پارچہ)
             if b'PANIC:' in 출력결과 or b'FAIL ' in 출력결과: raise RuntimeError(출력결과.decode('utf-8', 'replace'))
             if عمل_کاری.poll() is not None: raise RuntimeError('QEMU exited: ' + 출력결과.decode('utf-8', 'replace'))
         return bytes(출력결과)

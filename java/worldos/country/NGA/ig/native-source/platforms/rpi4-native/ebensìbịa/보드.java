@@ -2,7 +2,7 @@
 /** ARM64 ngwa_komputa 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class 보드 {
     public static native int 표시화소읽기(int 가로, int 세로);
-    public static native void dee_gosịpụta_pel(int 가로, int 세로, int 색);
+    public static native void dee_gosịpụta_pel(int 가로, int 세로, int àgwà);
     public static native int njizi_dị̀anyā(int 종류, int mmèm);
     public static native void mèdebe_ebe_dị̀anyā_nnyemiwu(int ọnọdụ_valuu);
     public static native void 원격대기(int ọnọdụ_valuu);
@@ -13,7 +13,7 @@ public final class 보드 {
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int 세로, int 색);
+    public static native void 화면점(int 가로, int 세로, int àgwà);
     public static native void kwụsịtụ_CPU();
     public static native int mepụta_ọrụ(int indèks);
     public static native int ọrụ_ọnọdụ(int indèks);

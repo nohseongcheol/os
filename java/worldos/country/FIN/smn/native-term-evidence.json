@@ -38,5 +38,273 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Asâttâsah",
+      "오류": "Feilâ",
+      "이름": "Nommâ",
+      "크기": "Stuárudâh",
+      "파일": "tiätuvuárkká",
+      "도구": "Tyejiniävuh",
+      "취소": "Jooskâ",
+      "파일명": "Tiätuvuárkkánommâ",
+      "값": "Árvu",
+      "글쇠판": "puállupevdi",
+      "너비": "kobdodâh",
+      "다섯째": "viiđâd",
+      "둘": "kyehti",
+      "비트": "bitti",
+      "색": "ivne",
+      "설명": "Kuvvim",
+      "암호": "Syelisääni",
+      "언어": "Kielâ",
+      "정수": "olesloho",
+      "초": "seekunt",
+      "판번호": "Versio",
+      "하나": "ohtâ",
+      "화소": "piksel",
+      "단어": "sääni",
+      "대상": "mollâ",
+      "방향": "sullâ",
+      "셋째": "kuálmâd",
+      "시간": "äigi",
+      "test_낱말": "test_sääni",
+      "test_언어": "test_Kielâ",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Árvu",
+      "mw/redirect-value"
+    ],
+    "글쇠판": [
+      "puállupevdi",
+      "wd/Q250"
+    ],
+    "너비": [
+      "kobdodâh",
+      "wd/P2049"
+    ],
+    "다섯째": [
+      "viiđâd",
+      "wikt/fifth"
+    ],
+    "단어": [
+      "sääni",
+      "plm/28603212/smn-000"
+    ],
+    "대상": [
+      "mollâ",
+      "wikt-native/Inari Sami"
+    ],
+    "도구": [
+      "Tyejiniävuh",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "kyehti",
+      "wikt/two",
+      {
+        "entry_language": "Inari Sami",
+        "form": "*kuoktē",
+        "language": "smi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "방향": [
+      "sullâ",
+      "wikt-native/Inari Sami",
+      {
+        "entry_language": "Inari Sami",
+        "form": "*sulë",
+        "language": "smi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "비트": [
+      "bitti",
+      "wd/Q8805"
+    ],
+    "색": [
+      "ivne",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Kuvvim",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "kuálmâd",
+      "plm/28612062/smn-000"
+    ],
+    "시간": [
+      "äigi",
+      "plm/27951667/smn-000"
+    ],
+    "암호": [
+      "Syelisääni",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Kielâ",
+      "mw/pagelang-language"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정수": [
+      "olesloho",
+      "wd/Q12503"
+    ],
+    "초": [
+      "seekunt",
+      "wd/Q11574"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Tiätuvuárkkánommâ",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "Versio",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "ohtâ",
+      "wikt/one",
+      {
+        "entry_language": "Inari Sami",
+        "form": "*ëktë",
+        "language": "smi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "화소": [
+      "piksel",
+      "wd/Q355198"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt-native/Inari Sami/mollâ": {
+      "url": "https://en.wiktionary.org/wiki/moll%C3%A2#Inari_Sami",
+      "language": "smn"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Inari Sami/sullâ": {
+      "url": "https://en.wiktionary.org/wiki/sull%C3%A2#Inari_Sami",
+      "language": "smn"
+    },
+    "wd/Q8805": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q8805.json",
+      "revision": 2576960840
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wd/Q355198": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q355198.json",
+      "revision": 2576862428
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_sääni",
+      "subject_role": "단어",
+      "attestation": [
+        "sääni",
+        "plm/28603212/smn-000"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Kielâ",
+      "subject_role": "언어",
+      "attestation": [
+        "Kielâ",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

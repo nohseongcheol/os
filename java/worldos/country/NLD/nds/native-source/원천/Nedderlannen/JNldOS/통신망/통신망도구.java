@@ -19,10 +19,10 @@ public final class 통신망도구 {
                 | (자료[Positschoon + 3] & 0xffL);
     }
 
-    public static int 인터넷검사합(byte[] 자료, int Starte, int 길이) {
-        범위확인(자료, Starte, 길이);
+    public static int 인터넷검사합(byte[] 자료, int Starte, int Längd) {
+        범위확인(자료, Starte, Längd);
         long 합 = 0;
-        int 끝 = Starte + 길이;
+        int 끝 = Starte + Längd;
         int Positschoon = Starte;
         while (Positschoon + 1 < 끝) {
             합 += 큰순서짧은정수(자료, Positschoon);
@@ -57,8 +57,8 @@ public final class 통신망도구 {
         return 판 == 4 && 머리길이 >= 20 && 자료.length - Positschoon >= 머리길이;
     }
 
-    private static void 범위확인(byte[] 자료, int Starte, int 길이) {
-        if (자료 == null || Starte < 0 || 길이 < 0 || Starte > 자료.length - 길이) {
+    private static void 범위확인(byte[] 자료, int Starte, int Längd) {
+        if (자료 == null || Starte < 0 || Längd < 0 || Starte > 자료.length - Längd) {
             throw new IllegalArgumentException("통신망 자료 범위를 벗어났습니다.");
         }
     }

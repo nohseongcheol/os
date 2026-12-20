@@ -11,8 +11,8 @@ static const char *경로인수(mp_obj_t 값) {
     for (size_t 순번 = 0; 순번 < 개수; 순번++) if (!경로[순번]) mp_raise_OSError(MP_EINVAL);
     return 경로;
 }
-static mp_obj_t 파일읽기(mp_obj_t 이름) {
-    intptr_t 파일기술자 = 결과검사(사용자호출(3, (uintptr_t)경로인수(이름), 0, 0, 0, 0, 0));
+static mp_obj_t 파일읽기(mp_obj_t onduko) {
+    intptr_t 파일기술자 = 결과검사(사용자호출(3, (uintptr_t)경로인수(onduko), 0, 0, 0, 0, 0));
     // Allocate before opening would need a maximum-sized buffer. Protect fd across allocation failure.
     nlr_buf_t 비지역복귀;
     if (nlr_push(&비지역복귀) == 0) {
@@ -35,8 +35,8 @@ static mp_obj_t 표준입력읽기(mp_obj_t 한도) {
     자료.len=개수; return mp_obj_new_bytes_from_vstr(&자료);
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(표준입력읽기객체, 표준입력읽기);
-static mp_obj_t 파일쓰기(mp_obj_t 이름, mp_obj_t 내용) {
-    const char *경로 = 경로인수(이름);
+static mp_obj_t 파일쓰기(mp_obj_t onduko, mp_obj_t 내용) {
+    const char *경로 = 경로인수(onduko);
     mp_buffer_info_t 자료; mp_get_buffer_raise(내용, &자료, MP_BUFFER_READ);
     if (자료.len > 16384) mp_raise_OSError(MP_EFBIG);
     intptr_t 파일기술자 = 결과검사(사용자호출(3, (uintptr_t)경로, 577, 0, 0, 0, 0));
@@ -44,7 +44,7 @@ static mp_obj_t 파일쓰기(mp_obj_t 이름, mp_obj_t 내용) {
     사용자호출(4, 파일기술자, 0, 0, 0, 0, 0); return mp_obj_new_int(결과검사(항목수));
 }
 static MP_DEFINE_CONST_FUN_OBJ_2(파일쓰기객체, 파일쓰기);
-static mp_obj_t 파일지우기(mp_obj_t 이름) { 결과검사(사용자호출(11, (uintptr_t)경로인수(이름), 0, 0, 0, 0, 0)); return mp_const_none; }
+static mp_obj_t 파일지우기(mp_obj_t onduko) { 결과검사(사용자호출(11, (uintptr_t)경로인수(onduko), 0, 0, 0, 0, 0)); return mp_const_none; }
 static MP_DEFINE_CONST_FUN_OBJ_1(파일지우기객체, 파일지우기);
 static mp_obj_t 사각형그리기(size_t 개수, const mp_obj_t *인수배열) {
     (void)개수; unsigned 첫째값[5]; for (unsigned 순번 = 0; 순번 < 5; 순번++) 첫째값[순번] = mp_obj_get_int(인수배열[순번]);
@@ -136,16 +136,16 @@ static mp_obj_t 잠시기다리기(mp_obj_t 시간) {
     결과검사(사용자호출(17,mp_obj_get_int(시간),0,0,0,0,0)); return mp_const_none;
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(기다림객체,잠시기다리기);
-static mp_obj_t 항목종류(mp_obj_t 이름) {
-    return mp_obj_new_int(결과검사(사용자호출(18,(uintptr_t)경로인수(이름),0,0,0,0,0)));
+static mp_obj_t 항목종류(mp_obj_t onduko) {
+    return mp_obj_new_int(결과검사(사용자호출(18,(uintptr_t)경로인수(onduko),0,0,0,0,0)));
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(항목종류객체,항목종류);
-static mp_obj_t 폴더만들기(mp_obj_t 이름) {
-    결과검사(사용자호출(18,(uintptr_t)경로인수(이름),1,0,0,0,0)); return mp_const_none;
+static mp_obj_t 폴더만들기(mp_obj_t onduko) {
+    결과검사(사용자호출(18,(uintptr_t)경로인수(onduko),1,0,0,0,0)); return mp_const_none;
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(폴더만들기객체,폴더만들기);
-static mp_obj_t 폴더지우기(mp_obj_t 이름) {
-    결과검사(사용자호출(18,(uintptr_t)경로인수(이름),2,0,0,0,0)); return mp_const_none;
+static mp_obj_t 폴더지우기(mp_obj_t onduko) {
+    결과검사(사용자호출(18,(uintptr_t)경로인수(onduko),2,0,0,0,0)); return mp_const_none;
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(폴더지우기객체,폴더지우기);
 static const mp_rom_map_elem_t 모듈이름목록[] = {

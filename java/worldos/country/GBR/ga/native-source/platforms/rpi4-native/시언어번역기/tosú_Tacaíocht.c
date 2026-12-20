@@ -11,11 +11,13 @@ int úsáideoir_Start(int 미사용값){
 void *memset(void*sonraí_suíomh,int pointe_cóid,size_t mír_COUNT){unsigned char*sprioc_sonraí=sonraí_suíomh;while(mír_COUNT--)*sprioc_sonraí++=pointe_cóid;return sonraí_suíomh;}
 void *memcpy(void*sprioc_sonraí,const void*teaghrán_sonraí,size_t mír_COUNT){unsigned char*첫째값=sprioc_sonraí;const unsigned char*SECOND_VALUE=teaghrán_sonraí;while(mír_COUNT--)*첫째값++=*SECOND_VALUE++;return sprioc_sonraí;}
 /* 게스트 ELF는 16 KiB 이하: 두 이름이 같은 SVC 본문을 복제하지 않게 한다. */
-__attribute__((noinline)) int pk_rectangle(unsigned x_chomhordanáid,unsigned 세로좌표,unsigned 너비,unsigned 높이,unsigned 색상){return 화면사각형(x_chomhordanáid,세로좌표,너비,높이,색상);}
+__attribute__((noinline)) int pk_rectangle(unsigned x_chomhordanáid,unsigned 세로좌표,unsigned leithead,unsigned airde,unsigned 색상){return 화면사각형(x_chomhordanáid,세로좌표,leithead,airde,색상);}
 __attribute__((noinline)) unsigned pk_ticks_ms(void){return 사용자호출(7,0,0,0,0,0,0);}
 __attribute__((noinline)) int pk_graphics_wait(void){return 화면키기다리기();}
-int 네모그리기(unsigned 가로,unsigned Ingearach_suíomh,unsigned 너비,unsigned 높이,unsigned 색상){return pk_rectangle(가로,Ingearach_suíomh,너비,높이,색상);}
+int 네모그리기(unsigned 가로,unsigned Ingearach_suíomh,unsigned leithead,unsigned airde,unsigned 색상){return pk_rectangle(가로,Ingearach_suíomh,leithead,airde,색상);}
 unsigned 밀리초(void){return pk_ticks_ms();}
 int 그림기다리기(void){return pk_graphics_wait();}
 int 화면너비(void){return 화면너비읽기();}
 int 화면높이(void){return 화면높이읽기();}
+
+extern __typeof__(úsáideoir_Start) user_start __attribute__((alias("úsáideoir_Start")));

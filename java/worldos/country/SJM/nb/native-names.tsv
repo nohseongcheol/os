@@ -1,6 +1,7 @@
 original	localized	status
 c문자열	C_streng	functional-proposal
 test_switch와재귀	test_bytt_OG_rekursjon	functional-proposal
+test_낱말	test_Ord	functional-proposal
 test_내보내기검증	test_eksportere_validering	functional-proposal
 test_다른VM이름충돌	test_Annet_VM_navn_konflikt	functional-proposal
 test_붙이기유니코드	test_lime_inn_OG_UNICODE	functional-proposal
@@ -30,8 +31,10 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 가상주소	virtuell_adresse	functional-proposal
 가상표시장치	virtuell_vise	functional-proposal
 가상호출	virtuell_Ring	functional-proposal
+가운데	midt	functional-proposal
 가져오기	TA_VERDI	functional-proposal
 가지	gren_VERDI	functional-proposal
+간격	Mellomrom	functional-proposal
 감시	skjerm_VERDI	functional-proposal
 감시경로	skjerm_bane	functional-proposal
 값	VERDI	functional-proposal
@@ -55,6 +58,7 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 객체유효	informasjonssystemer_gyldig_objekt	functional-proposal
 객체참조	objekt_referere	functional-proposal
 갱신	oppdatere	functional-proposal
+거리	avstand	functional-proposal
 거부	avvise_VERDI	functional-proposal
 거짓	USANN_VERDI	functional-proposal
 검사수	sjekk_ANTALL	functional-proposal
@@ -90,6 +94,7 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 경로이름	bane_navn	functional-proposal
 경로인수	bane_argument	functional-proposal
 경로확인	bekrefte_bane	functional-proposal
+계산	regning	functional-proposal
 계승	fakultet	functional-proposal
 계층	lag_VERDI	functional-proposal
 고객	klient_VERDI	functional-proposal
@@ -133,6 +138,7 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 구역크기	inndeling_skalere	functional-proposal
 구역표위치	inndeling_tabell_plassere	functional-proposal
 구역항목크기	inndeling_oppføring_skalere	functional-proposal
+구현	gjennomføring	functional-proposal
 구획	segment_VERDI	functional-proposal
 구획파일	partisjon_Fil	functional-proposal
 국가실행기	Country_appskuff	functional-proposal
@@ -240,6 +246,7 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 길이주소	lengde_e_post	functional-proposal
 길이포인터	lengde_peker	functional-proposal
 깃발	flagg_VERDI	functional-proposal
+깊이	Dybde	functional-proposal
 꺼내기	POP_VERDI	functional-proposal
 꼬리표들	Merker_Liste	functional-proposal
 꾸러미	bunt	functional-proposal
@@ -269,6 +276,7 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 나	SEKUND_operand	functional-proposal
 나눔	Divisjon_KR	functional-proposal
 나라	Country_VERDI	functional-proposal
+나중에	Senere	functional-proposal
 나형	SEKUND_operand_Type	functional-proposal
 내려받기	last_ned	functional-proposal
 내보낼함수	eksportere_metode	functional-proposal
@@ -279,18 +287,22 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 내용비우기	avkorte_Innhold	functional-proposal
 내용시작	Innhold_START	functional-proposal
 내용자료	nyttelast_data	functional-proposal
+너비	bredde	functional-proposal
 넘침	overløp_VERDI	functional-proposal
 넘침여부	overløp	functional-proposal
 네모그리기	Tegn_rektangel	functional-proposal
 네이티브시험	test_opprinnelig	functional-proposal
 네트워크예제	Nettverkseksempel	functional-proposal
+넷째	fjerde	functional-proposal
 논리곱	AND	functional-proposal
+높이	høyde	functional-proposal
 누르기	klikk_knapp	functional-proposal
 다른매체	Annet_media	functional-proposal
 다른번호	Annet	functional-proposal
 다른항목	Annet_oppføring	functional-proposal
 다리	bro_VERDI	functional-proposal
 다리형	bro_Type	functional-proposal
+다섯째	femte	functional-proposal
 다시	prøve_på_nytt_VERDI	functional-proposal
 다음	Neste_vare	functional-proposal
 다음가닥	Neste_tråd	functional-proposal
@@ -334,6 +346,8 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 덧붙이기	Tilføye_VERDI	functional-proposal
 덧붙임	Tilføye_MODUS	functional-proposal
 덧붙임여부	Tilføye	functional-proposal
+덧셈	addisjon	functional-proposal
+덩이	bit	functional-proposal
 도구	Verktøy	functional-proposal
 도구글자	verktøy_tegn	functional-proposal
 도구닫기	verktøy_Lukk	functional-proposal
@@ -378,6 +392,8 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 되돌림저장	kontrollpunkt	functional-proposal
 되돌림주소	tilbakekoblingsadresse	functional-proposal
 되보내기	oppdatere_skjerm_svar	functional-proposal
+둘	to	functional-proposal
+둘째	annen	functional-proposal
 둘째값	SEKUND_VERDI	functional-proposal
 둘째글자	SEKUND_tegn	functional-proposal
 둘째사건	SEKUND_hendelse	functional-proposal
@@ -500,6 +516,7 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 묶인주소	bundet_e_post	functional-proposal
 묶임	informasjonssystemer_bundet	functional-proposal
 문맥	kontekst_VERDI	functional-proposal
+문서	dokumentasjon	functional-proposal
 문서관리	melding_overordnet	functional-proposal
 문자값	tegnkode	functional-proposal
 문자단말	SMS_Terminal	functional-proposal
@@ -521,6 +538,7 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 미리번역기억조회	applikasjonsobjekttre_Minne_Oppslag	functional-proposal
 미리번역실행	applikasjonsobjekttre_CLR	functional-proposal
 미리번역원문	applikasjonsobjekttre_kilde	functional-proposal
+밀리초	millisekund	functional-proposal
 밀어올리기	rulle	functional-proposal
 밑	grunnlag_VERDI	functional-proposal
 바깥전문보내기	sende_ekstern_datagram	functional-proposal
@@ -563,6 +581,7 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 받음	godta_kontakt	functional-proposal
 방송	kringkaste_VERDI	functional-proposal
 방식	metode_MODUS	functional-proposal
+방향	Retning	functional-proposal
 배열	MATRISE_VERDI	functional-proposal
 배열길이	MATRISE_lengde	functional-proposal
 배열돌려주기	return_MATRISE	functional-proposal
@@ -813,6 +832,9 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 상호통신망등록	register_IP	functional-proposal
 상호통신망받기	motta_sky_pakke	functional-proposal
 상호통신망처리기	IP_behandlingsprogram	functional-proposal
+새라이브러리	Nytt_bibliotek	functional-proposal
+새이름	Nytt_navn	functional-proposal
+색	farge	functional-proposal
 색인	Oppslag_INDEKS	functional-proposal
 생성	generere	functional-proposal
 서버	server_VERDI	functional-proposal
@@ -827,6 +849,7 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 선택	merket_område_VERDI	functional-proposal
 선택기	velger_a916db4e	functional-proposal
 선택사항	Alternativer	functional-proposal
+설명	Beskrivelse	functional-proposal
 설정	Innstillinger	functional-proposal
 설정값	Innstillinger_VERDI	functional-proposal
 설정경로	Innstillinger_bane	functional-proposal
@@ -838,10 +861,12 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 설정확인	bekrefte_Innstillinger	functional-proposal
 설치	installer_VERDI	functional-proposal
 설치경로	installasjon_bane	functional-proposal
+성공	suksess	functional-proposal
 세로	vertikal_plassere	functional-proposal
 세로이동	vertikal	functional-proposal
 세로좌표	Y_koordinat	functional-proposal
 셈통	teller_VERDI	functional-proposal
+셋째	tredje	functional-proposal
 셸	Shell	functional-proposal
 셸과터미널	Shell_OG_Terminal	functional-proposal
 셸대기중	Shell_Venter	functional-proposal
@@ -863,6 +888,7 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 소켓	socket_VERDI	functional-proposal
 소켓연결	socket_bro	functional-proposal
 소켓준비	Forbered_socket	functional-proposal
+속도	hastighet	functional-proposal
 속성	attributtverdi	functional-proposal
 속성값	attributt_data	functional-proposal
 속성건너	hoppe_over_attributt	functional-proposal
@@ -880,6 +906,7 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 수동연결	manuell_kontakt	functional-proposal
 수동연결준비	Forbered_manuell_kontakt	functional-proposal
 수들	ANTALL_Liste	functional-proposal
+수량	kvantum	functional-proposal
 수문자	siffer_tegn	functional-proposal
 수신	motta_VERDI	functional-proposal
 수신대기정하기	sett_motta_TIMEOUT	functional-proposal
@@ -896,6 +923,7 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 수신흐름	motta_strøm	functional-proposal
 수쓰기	skrive_nummer	functional-proposal
 수용량	bufre_kapasitet	functional-proposal
+수정	Endre	functional-proposal
 수항목	nummer_oppføring	functional-proposal
 순서	ordre_VERDI	functional-proposal
 순서들	ordre_Liste	functional-proposal
@@ -1023,6 +1051,7 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 씨시험	test_C	functional-proposal
 씨앗	utgangsverdi	functional-proposal
 씨앗상태	så_status	functional-proposal
+아래	Nederst	functional-proposal
 아래경계	SMÅ_grense_VERDI	functional-proposal
 아이피	IP_adresse	functional-proposal
 안내	Viktig_fil_eb81d7d9	functional-proposal
@@ -1071,6 +1100,7 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 연결다리	bro	functional-proposal
 연결닫기	Lukk_kontakt	functional-proposal
 연결대기한도	gjenværende_arbeid	functional-proposal
+연결됨	Koblet_til	functional-proposal
 연결요청처리	håndtak_kontakt_forespørsel	functional-proposal
 연결장치	kontakt_enhet	functional-proposal
 연결접속번호	TCP_port	functional-proposal
@@ -1113,6 +1143,7 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 예외종	unntak_time	functional-proposal
 예외참조	unntak_referere	functional-proposal
 예외처리	håndtak_unntak	functional-proposal
+예제	Eksempler	functional-proposal
 오류	feil	functional-proposal
 오류값	feil_KODE	functional-proposal
 오류번호	feilnummer	functional-proposal
@@ -1143,6 +1174,7 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 왼	VENSTRE_VERDI	functional-proposal
 왼경계	VENSTRE_grense_VERDI	functional-proposal
 왼올림	flytte_VENSTRE	functional-proposal
+왼쪽	venstre	functional-proposal
 요구	krav_VERDI	functional-proposal
 요소	element_VERDI	functional-proposal
 요약	sammendrag_VERDI	functional-proposal
@@ -1196,6 +1228,8 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 원소형식	komponent	functional-proposal
 원천	eldre_kilde	functional-proposal
 원천파일	eldre_kilde_Filer	functional-proposal
+웹	Nett	functional-proposal
+위	Øverst	functional-proposal
 위경계	STORE_grense	functional-proposal
 위쪽기억크기	STORE_Minne_skalere	functional-proposal
 위치	Posisjon	functional-proposal
@@ -1218,6 +1252,7 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 유효무리식별자	effektiv_gruppe_identifikator	functional-proposal
 유효사용자식별자	effektiv_UID	functional-proposal
 유효함	gyldig	functional-proposal
+음수	Negativ	functional-proposal
 응답	svar	functional-proposal
 응답길이	svar_lengde	functional-proposal
 응답끝점	svar_deltaker	functional-proposal
@@ -1261,6 +1296,7 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 이름형식	navn_format	functional-proposal
 이미지	bygg_BILDE	functional-proposal
 이용허락파일	lisens	functional-proposal
+이유	årsak	functional-proposal
 이전	Forrige_vare	functional-proposal
 이전값	Forrige_VERDI	functional-proposal
 이전그림	Forrige_BILDE	functional-proposal
@@ -1270,6 +1306,7 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 이전출력	Forrige_produksjon	functional-proposal
 이전항목	Forrige	functional-proposal
 이파일대응	Fil_tildeling	functional-proposal
+이후	Etter	functional-proposal
 인수	Argumenter	functional-proposal
 인수기억	argument_Minne	functional-proposal
 인수목록	argument_Liste	functional-proposal
@@ -1355,6 +1392,7 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 자리	posisjonsindeks	functional-proposal
 자리값	INDEKS_VERDI	functional-proposal
 자릿값	siffer	functional-proposal
+자바	Java	functional-proposal
 자바가상기계시험	test_JVM	functional-proposal
 자바개발환경	Java_IDE	functional-proposal
 자식	barn_VERDI	functional-proposal
@@ -1477,6 +1515,7 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 접근값	tilgang_VERDI	functional-proposal
 접근권한	tillatelse	functional-proposal
 접근표시	tilgang_tusj	functional-proposal
+접두	Prefiks	functional-proposal
 접면수	grensesnitt_ANTALL	functional-proposal
 접속	kontakt_e05f319b	functional-proposal
 접속번호	portnummer	functional-proposal
@@ -1516,6 +1555,7 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 제어연결	kontroll	functional-proposal
 제어열처리	håndtak_kontroll_SEKVENS	functional-proposal
 제이코로스	JSjmOS	functional-proposal
+제한	Grense	functional-proposal
 제한시간	tidsgrense	functional-proposal
 조건	vilkår	functional-proposal
 조합	sammensetning_VERDI	functional-proposal
@@ -1560,6 +1600,7 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 주소길이주소	e_post_lengde_e_post	functional-proposal
 주소문자	e_post_tegn	functional-proposal
 주소바이트	e_post_byte	functional-proposal
+주소범위	Adresseområde	functional-proposal
 주소변환제어	e_post_Oversettelse_kontroll	functional-proposal
 주소설정	sett_e_post	functional-proposal
 주소쓰기	skrive_e_post	functional-proposal
@@ -1670,12 +1711,14 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 처리차례	behandling_ordre	functional-proposal
 처리한도	budsjett	functional-proposal
 첨자	senket_skrift_VERDI	functional-proposal
+첫째	første	functional-proposal
 체계	operativsystem_VERDI	functional-proposal
 체계도구	System_verktøy	functional-proposal
 체계도구시험	test_System_Verktøy	functional-proposal
 체계이름	System_navn	functional-proposal
 체계정보	System_Detaljer	functional-proposal
 체계조회	spørre_System	functional-proposal
+초	sekund	functional-proposal
 초기	opprinnelig_tilstand	functional-proposal
 초기화	starte	functional-proposal
 초기화시험	test_initialisering	functional-proposal
@@ -1687,6 +1730,8 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 총량	total_kapasitet	functional-proposal
 총수	total_ANTALL	functional-proposal
 최근	nyeste_VERDI	functional-proposal
+최대	maksimum	functional-proposal
+최소	minimum	functional-proposal
 추가	Tilføye_oppføring	functional-proposal
 추적기록	sporingslogg	functional-proposal
 출력	Utgang	functional-proposal
@@ -1785,6 +1830,7 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 통과수	sende_ANTALL	functional-proposal
 통로	Kanal_oppføring	functional-proposal
 통로번호	Kanal	functional-proposal
+통신	kommunikasjon	functional-proposal
 통신기억	nettverk_Minne	functional-proposal
 통신끝점	socket_deltaker_3db661a2	functional-proposal
 통신끝점닫기	Lukk_socket_deltaker	functional-proposal
@@ -1824,6 +1870,7 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 통신주소형	socket_e_post_Type	functional-proposal
 통신창구	nettverk_port	functional-proposal
 통합시험	test_integrasjon	functional-proposal
+특수	Spesiell	functional-proposal
 특수문자	spesialtegn	functional-proposal
 틀	bilde_INDEKS	functional-proposal
 틀스택	bilde_stakk	functional-proposal
@@ -1967,15 +2014,18 @@ test_초기화순환	test_initialisering_Krets	functional-proposal
 프로그램머리크기	app_Topptekst_skalere	functional-proposal
 프로그램머리항목크기	app_Topptekst_oppføring_skalere	functional-proposal
 프로그램실행	kjøre_app	functional-proposal
+플래그	Flagg	functional-proposal
 필드	feltverdi	functional-proposal
 필드상수	felt_konstant	functional-proposal
 필드수	felt_ANTALL	functional-proposal
 필드이름	feltnavn	functional-proposal
+하나	én	functional-proposal
 하드웨어	maskinvare_VERDI	functional-proposal
 하드웨어시험	test_maskinvare	functional-proposal
 한국	Svalbard_og_Jan_Mayen	functional-proposal
 한국어	norsk	functional-proposal
 한단계실행	Utfør_trinn	functional-proposal
+한쌍	par	functional-proposal
 할당	tildele_lager	functional-proposal
 할당마당	fordeling_Arena	functional-proposal
 할일	oppgave_Gjøremål	functional-proposal

@@ -23,7 +23,7 @@ else:
         p.error('--output 필요')
     mounts = Path('/proc/self/mountinfo').read_text()
     if 'upperdir=' + str(home / '.jkoros/system/upper') in mounts or ' /home/user ' in mounts and home == Path('/home/user'):
-        p.error('جێبەجێکردن_فەرمان 중인 환경은 내보낼 수 없습니다. بزربوون_بەرنامە 후 다른 Linux에서 실행하세요')
+        p.error('جێبەجێکردن_فەرمان 중인 환경은 내보낼 زمارە 없습니다. بزربوون_بەرنامە 후 다른 Linux에서 실행하세요')
     output = Path(a.output).resolve()
     if output == home or home in output.parents:
         p.error('출력은 بەکارهێنەر ڕێبەرنامە_نرخ 밖에 지정하세요')

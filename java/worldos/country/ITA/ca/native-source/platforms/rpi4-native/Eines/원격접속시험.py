@@ -22,12 +22,12 @@ def Executa_2():
     analitzador_48ee4b1b.add_argument('--kernel', type=Path, default=Project_rel / 'build/kernel8.img')
     analitzador_48ee4b1b.add_argument('--access', type=Path, default=Project_rel / 'build/remote/access.json')
     analitzador_48ee4b1b.add_argument('--output', type=Path, default=Project_rel / 'build/verification/native-remote')
-    인수 = analitzador_48ee4b1b.parse_args()
-    Sortida = 인수.output
+    argument = analitzador_48ee4b1b.parse_args()
+    Sortida = argument.output
     Sortida.mkdir(parents=True, exist_ok=True)
-    Ajusts = json.loads(인수.access.read_text())
+    Ajusts = json.loads(argument.access.read_text())
     informe_VALOR = {'passed': False, 'physical_board_tested': False, 'linux_loaded': False,
-          'kernel_sha256': hashlib.sha256(인수.kernel.read_bytes()).hexdigest(), 'checks': []}
+          'kernel_sha256': hashlib.sha256(argument.kernel.read_bytes()).hexdigest(), 'checks': []}
     def 빈포트():
         with socket.socket() as Connecta:
             Connecta.bind(('127.0.0.5', 0))
@@ -39,7 +39,7 @@ def Executa_2():
         with tempfile.TemporaryDirectory(prefix='jkoros-remote-') as 임시, xarxa_pont(arxiu_port,
                 ['tcp:{}:22'.format(shell_port), 'tcp:{}:5900'.format(화면포트)], allotjar_ADREÇA='127.0.0.5') as pont_VALOR:
             실행인수 = Ordre()
-            실행인수[실행인수.index('-kernel') + 1] = str(인수.kernel.resolve())
+            실행인수[실행인수.index('-kernel') + 1] = str(argument.kernel.resolve())
             Procés_VALOR = subprocess.Popen(실행인수 + ['-display','none','-monitor','none','-serial','stdio'] + pont_VALOR.전달인수(),
                     stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             def 수집():
@@ -49,8 +49,8 @@ def Executa_2():
                     LOG_fila.extend(dades)
             fil_VALOR = threading.Thread(target=수집, daemon=True)
             fil_VALOR.start()
-            def Espera_Estat(Word_SMS, 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def Espera_Estat(Word_SMS, 처음=0, Límit=60):
+                끝 = time.monotonic() + Límit
                 while Word_SMS not in LOG_fila[처음:]:
                     if time.monotonic()>끝 or Procés_VALOR.poll() is not None:
                         raise AssertionError('Missing '+repr(Word_SMS)+'\n'+LOG_fila[처음:].decode('utf-8','replace'))
@@ -62,10 +62,10 @@ def Executa_2():
             entorn = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def segur_shell(contrasenya_VALOR, instrucció_VALOR_4c26ea1b, Annexa_introducció=()):
                 entorn['JKOROS_TEST_PASSWORD']=contrasenya_VALOR
-                인수=['ssh','-v']+list(Annexa_introducció)+['-p',str(shell_port),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
+                argument=['ssh','-v']+list(Annexa_introducció)+['-p',str(shell_port),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',instrucció_VALOR_4c26ea1b]
-                RESULTAT=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                RESULTAT=subprocess.run(argument,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                                     env=entorn,start_new_session=True,timeout=50)
                 return RESULTAT
             RESULTAT=segur_shell('!' + Ajusts['ssh_password'], 'echo SHOULD_NOT_RUN')
@@ -101,9 +101,9 @@ def Executa_2():
             interactiu_sessió=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=entorn,start_new_session=True,bufsize=0)
             대화기록=bytearray();selecció_VALOR=selectors.DefaultSelector();selecció_VALOR.register(interactiu_sessió.stdout,selectors.EVENT_READ)
             def tancar_interactiu(mostrar_VALOR):
-                마감=time.monotonic()+30
+                termini=time.monotonic()+30
                 while mostrar_VALOR not in 대화기록:
-                    if time.monotonic()>마감 or interactiu_sessió.poll() is not None:raise AssertionError('SSH interactive missing '+repr(mostrar_VALOR)+' '+repr(bytes(대화기록)))
+                    if time.monotonic()>termini or interactiu_sessió.poll() is not None:raise AssertionError('SSH interactive missing '+repr(mostrar_VALOR)+' '+repr(bytes(대화기록)))
                     for introducció_VALOR,_ in selecció_VALOR.select(.1):
                         조각=introducció_VALOR.fileobj.read(4096)
                         if 조각:대화기록.extend(조각)
@@ -139,22 +139,22 @@ def Executa_2():
             informe_VALOR['checks'].append('VNC incorrect password rejected')
             Connecta,Estat_VALOR=화면인증(Ajusts['vnc_password']);assert Estat_VALOR==0
             with Connecta:
-                Connecta.sendall(b'\x01');초기=정확히(Connecta,24);너비,높이=struct.unpack('!HH',초기[:4]);Nom=정확히(Connecta,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Nom
+                Connecta.sendall(b'\x01');초기=정확히(Connecta,24);amplada,alçària=struct.unpack('!HH',초기[:4]);Nom=정확히(Connecta,struct.unpack('!I',초기[20:24])[0])
+                assert (amplada,alçària)==(640,480) and b'jkoros native'==Nom
                 def 화면(증분=0):
-                    Connecta.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(Connecta,4);수=struct.unpack('!H',머리[2:])[0];total_VALOR=0
-                    dibuix_VALOR=bytearray(너비*높이*4)
+                    Connecta.sendall(struct.pack('!BBHHHH',3,증분,0,0,amplada,alçària));머리=정확히(Connecta,4);수=struct.unpack('!H',머리[2:])[0];total_VALOR=0
+                    dibuix_VALOR=bytearray(amplada*alçària*4)
                     for _ in range(수):
-                        X_coordenada,Y_coordenada,영역너비,영역높이,방식=struct.unpack('!HHHHi',정확히(Connecta,12));assert 방식==0 and X_coordenada+영역너비<=너비 and Y_coordenada+영역높이<=높이
+                        X_coordenada,Y_coordenada,영역너비,영역높이,방식=struct.unpack('!HHHHi',정확히(Connecta,12));assert 방식==0 and X_coordenada+영역너비<=amplada and Y_coordenada+영역높이<=alçària
                         píxel=정확히(Connecta,영역너비*영역높이*4);total_VALOR+=len(píxel)
-                        for línia in range(영역높이):dibuix_VALOR[((Y_coordenada+línia)*너비+X_coordenada)*4:((Y_coordenada+línia)*너비+X_coordenada+영역너비)*4]=píxel[línia*영역너비*4:(línia+1)*영역너비*4]
+                        for línia in range(영역높이):dibuix_VALOR[((Y_coordenada+línia)*amplada+X_coordenada)*4:((Y_coordenada+línia)*amplada+X_coordenada+영역너비)*4]=píxel[línia*영역너비*4:(línia+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(dibuix_VALOR),'raw','BGRX').save(str(Sortida/'native-vnc.png'))
+                        Image.frombytes('RGB',(amplada,alçària),bytes(dibuix_VALOR),'raw','BGRX').save(str(Sortida/'native-vnc.png'))
                     return 수,total_VALOR
-                수,total_VALOR=화면();assert 수>0 and total_VALOR==너비*높이*4
+                수,total_VALOR=화면();assert 수>0 and total_VALOR==amplada*alçària*4
                 informe_VALOR['checks'].append('Native framebuffer RFB full update {} bytes'.format(total_VALOR))
-                수,total_VALOR=화면(1);assert total_VALOR<너비*높이*4
+                수,total_VALOR=화면(1);assert total_VALOR<amplada*alçària*4
                 informe_VALOR['checks'].append('RFB incremental update')
                 처음=len(LOG_fila)
                 for caràcter_VALOR in 'echo VNC_NATIVE_PASS\r':
@@ -162,12 +162,12 @@ def Executa_2():
                     Connecta.sendall(struct.pack('!BBHI',4,1,0,símbol));Connecta.sendall(struct.pack('!BBHI',4,0,0,símbol))
                 Espera_Estat(b'VNC_NATIVE_PASS',처음)
                 informe_VALOR['checks'].append('Authenticated VNC keyboard executes guest shell command')
-                def 글쇠(símbol,prémer_VALOR=1):Connecta.sendall(struct.pack('!BBHI',4,prémer_VALOR,0,símbol))
+                def tecla(símbol,prémer_VALOR=1):Connecta.sendall(struct.pack('!BBHI',4,prémer_VALOR,0,símbol))
                 처음=len(LOG_fila)
-                for caràcter_VALOR in 'echo ':글쇠(ord(caràcter_VALOR))
-                글쇠(0xffc6)
-                for caràcter_VALOR in 'gksrmf':글쇠(ord(caràcter_VALOR))
-                글쇠(0xffc6);글쇠(0xff0d)
+                for caràcter_VALOR in 'echo ':tecla(ord(caràcter_VALOR))
+                tecla(0xffc6)
+                for caràcter_VALOR in 'gksrmf':tecla(ord(caràcter_VALOR))
+                tecla(0xffc6);tecla(0xff0d)
                 Espera_Estat('\r\n한글\r\n'.encode(),처음)
                 informe_VALOR['checks'].append('Native VNC F9 two-set Hangul composition')
                 Connecta.sendall(struct.pack('!BBHH',5,0,120,100))

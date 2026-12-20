@@ -59,13 +59,13 @@ run-gui:
 	$(MAKE) -C os run-gui
 
 vbox:
-	$(PYTHON) 도구/가상상자.py run
+	$(PYTHON) Hermentnan/ManehoDiVirtualBox.py run
 
 vbox-status:
-	$(PYTHON) 도구/가상상자.py status
+	$(PYTHON) Hermentnan/ManehoDiVirtualBox.py status
 
 test-vbox:
-	$(PYTHON) -m unittest discover -s 도구/시험 -p 'test_*.py' -v
+	$(PYTHON) -m unittest discover -s Hermentnan/Pruebanan -p 'test_*.py' -v
 
 test:
 	$(MAKE) -C compiler test
@@ -82,4 +82,4 @@ clean:
 	$(MAKE) -C 한국어자바 clean
 	$(MAKE) -C platforms/rpi4 clean
 	$(MAKE) -C platforms/rpi4-native clean
-	rm -rf -- build 결과
+	rm -rf -- build resultado

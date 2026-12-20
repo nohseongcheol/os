@@ -34,7 +34,7 @@ def Գործարկել():
             기다리기(b'jkoros-native> ',0)
             խեցի('terminal');բռնակ_միջոցառում(.3)
             խեցի('mkdir first; cd first; export NAME=one')
-            ուղարկել('vi 첫째.py\n'.encode(),b'NORMAL')
+            ուղարկել('vi առաջին.py\n'.encode(),b'NORMAL')
             ուղարկել('i값 = 21\nprint(արժեք * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             վերջացնել_Տեղաշարժում=time.monotonic()+3
@@ -42,22 +42,22 @@ def Գործարկել():
             ուղարկել(դյուրանցում_արժեք(1),b'TERMINAL FOCUS 2');բռնակ_միջոցառում(.2)
             assert b'/\r\n' in խեցի('pwd')
             խեցի('export NAME=two')
-            ուղարկել('vi 둘째.txt\n'.encode(),b'NORMAL')
+            ուղարկել('vi երկրորդ.txt\n'.encode(),b'NORMAL')
             ուղարկել('i두 번째 պատուհան\n'.encode(),b'INSERT')
             ուղարկել(կտտացնել_կոճակ(180,12),b'TERMINAL FOCUS 1');բռնակ_միջոցառում(.2)
             հրաման_կերպ();ուղարկել(b':wq\r')
             assert b'one:/first' in խեցի('echo "$NAME:$PWD"')
-            assert 'արժեք = 21\r\nprint(արժեք * 2)'.encode() in խեցի('cat 첫째.py')
-            չափ=խեցի('python 첫째.py');assert b'42\r\n' in չափ,չափ
+            assert 'արժեք = 21\r\nprint(արժեք * 2)'.encode() in խեցի('cat առաջին.py')
+            չափ=խեցի('python առաջին.py');assert b'42\r\n' in չափ,չափ
             # Close the first shell with its actual title-bar X; second editor resumes.
             ուղարկել(կտտացնել_կոճակ(560,63),b'TERMINAL FOCUS 2');բռնակ_միջոցառում(.2)
             հրաման_կերպ();ուղարկել(b':wq\r')
             assert b'two:/' in խեցի('echo "$NAME:$PWD"')
-            assert '두 번째 պատուհան'.encode() in խեցի('cat 둘째.txt')
+            assert '두 번째 պատուհան'.encode() in խեցի('cat երկրորդ.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            ուղարկել('vi 둘째.txt\n'.encode(),b'NORMAL');ուղարկել(b'xu',b'NORMAL')
+            ուղարկել('vi երկրորդ.txt\n'.encode(),b'NORMAL');ուղարկել(b'xu',b'NORMAL')
             ուղարկել(b'iX',b'INSERT');հրաման_կերպ();ուղարկել(b':q\r',b'Unsaved')
-            ուղարկել(b':q!\r');assert '두 번째 պատուհան'.encode() in խեցի('cat 둘째.txt')
+            ուղարկել(b':q!\r');assert '두 번째 պատուհան'.encode() in խեցի('cat երկրորդ.txt')
             ուղարկել(դյուրանցում_արժեք(1),b'TERMINAL FOCUS 1');բռնակ_միջոցառում(.2)
             ուղարկել(դյուրանցում_արժեք(1),b'TERMINAL FOCUS 3');բռնակ_միջոցառում(.2)
             ուղարկել(դյուրանցում_արժեք(1),b'TERMINAL FOCUS 4');բռնակ_միջոցառում(.2)

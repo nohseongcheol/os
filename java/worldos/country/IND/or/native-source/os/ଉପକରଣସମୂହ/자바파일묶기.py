@@ -36,10 +36,10 @@ if __name__ == '__main__':
     ପାର୍ସ_ମୂଲ୍ୟ = argparse.ArgumentParser(description=__doc__)
     ପାର୍ସ_ମୂଲ୍ୟ.add_argument('-o', required=True)
     ପାର୍ସ_ମୂଲ୍ୟ.add_argument('files', nargs='*', help='NAME=PATH')
-    인수 = ପାର୍ସ_ମୂଲ୍ୟ.parse_args()
+    ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ = ପାର୍ସ_ମୂଲ୍ୟ.parse_args()
     try:
-        ଡାଟା = 묶기(인수.files)
-        ଲକ୍ଷସ୍ଥଳ_ମୂଲ୍ୟ = Path(인수.o)
+        ଡାଟା = 묶기(ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.files)
+        ଲକ୍ଷସ୍ଥଳ_ମୂଲ୍ୟ = Path(ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.o)
         if not ଲକ୍ଷସ୍ଥଳ_ମୂଲ୍ୟ.exists() or ଲକ୍ଷସ୍ଥଳ_ମୂଲ୍ୟ.read_bytes() != ଡାଟା:
             임시 = ଲକ୍ଷସ୍ଥଳ_ମୂଲ୍ୟ.with_name(ଲକ୍ଷସ୍ଥଳ_ମୂଲ୍ୟ.name + '.tmp')
             임시.write_bytes(ଡାଟା)

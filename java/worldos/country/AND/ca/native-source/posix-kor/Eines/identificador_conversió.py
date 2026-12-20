@@ -19,11 +19,11 @@ def Executa_ordre():
     analitzador_48ee4b1b = argparse.ArgumentParser()
     analitzador_48ee4b1b.add_argument('원본', type=Path)
     analitzador_48ee4b1b.add_argument('Sortida', type=Path)
-    인수 = analitzador_48ee4b1b.parse_args()
-    for Fitxer in sorted(인수.원본.rglob('*')):
+    argument = analitzador_48ee4b1b.parse_args()
+    for Fitxer in sorted(argument.원본.rglob('*')):
         if Fitxer.suffix not in ('.c', '.h'):
             continue
-        Sortida = 인수.Sortida / Fitxer.relative_to(인수.원본)
+        Sortida = argument.Sortida / Fitxer.relative_to(argument.원본)
         Sortida.parent.mkdir(parents=True, exist_ok=True)
         새원문 = CONVERT_VALOR(Fitxer.read_text())
         if not Sortida.exists() or Sortida.read_text() != 새원문:

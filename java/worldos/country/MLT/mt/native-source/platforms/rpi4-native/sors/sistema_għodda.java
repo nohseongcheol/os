@@ -74,9 +74,9 @@ public final class sistema_għodda {
         }
         단말.kiteb("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
-    static boolean 기다림(int 밀리초) {
-        int serje=bord.밀리초();
-        while(bord.밀리초()-serje<밀리초) {
+    static boolean 기다림(int millisekonda) {
+        int serje=bord.millisekonda();
+        while(bord.millisekonda()-serje<millisekonda) {
             if(셸입출력.대화가능()!=0){int karattru_VALUE=bord.직렬읽기();if(karattru_VALUE==3 || karattru_VALUE=='q' || karattru_VALUE=='Q' || karattru_VALUE==27 || karattru_VALUE==-4096)return false;}
             bord.YIELD_CPU();
         }
@@ -87,29 +87,29 @@ public final class sistema_għodda {
         for(int pożizzjoni_INDEX=1;pożizzjoni_INDEX<element_COUNT();pożizzjoni_INDEX++) {
             if(같음(pożizzjoni_INDEX,"-c")){횟수=ċifra_VALUE(++pożizzjoni_INDEX,100);if(횟수<1){żball_VALUE("ping: -c 1..100");return;}}
             else if(같음(pożizzjoni_INDEX,"-W")){제한=ċifra_VALUE(++pożizzjoni_INDEX,10);if(제한<1){żball_VALUE("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(mira<0)mira=pożizzjoni_INDEX;else{żball_VALUE("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(mira<0)mira=pożizzjoni_INDEX;else{żball_VALUE("사용법: ping [-c 횟수] [-W sekonda] IPv4");return;}
         }
         if(mira<0 || !주소읽기(mira)){żball_VALUE("ping: an IPv4 address is required (DNS is not configured)");return;}
         int ADDRESS=ADDRESS_VALUE, 보낸수=0, RECEIVED_COUNT=0, 누적=0, 최솟값=100000, 최댓값=0;
         단말.kiteb("PING ");kiteb_ADDRESS(ADDRESS);단말.kiteb(" 32 ICMP bytes\n");
-        boolean 계속=true;
-        for(int ordni_VALUE=1;ordni_VALUE<=횟수 && 계속;ordni_VALUE++) {
+        boolean Kompli=true;
+        for(int ordni_VALUE=1;ordni_VALUE<=횟수 && Kompli;ordni_VALUE++) {
             int 처리값=bord.응답보내기(ADDRESS,ordni_VALUE);
             if(처리값<0){żball(처리값);break;}보낸수++;
-            int serje=bord.밀리초();
-            while(bord.응답읽기(0)==-11 && bord.밀리초()-serje<제한)if(!기다림(1)){계속=false;break;}
-            if(!계속)break;
+            int serje=bord.millisekonda();
+            while(bord.응답읽기(0)==-11 && bord.millisekonda()-serje<제한)if(!기다림(1)){Kompli=false;break;}
+            if(!Kompli)break;
             if(bord.응답읽기(0)==0){
                 int TIME_VALUE=bord.응답읽기(1);RECEIVED_COUNT++;누적+=TIME_VALUE;if(TIME_VALUE<최솟값)최솟값=TIME_VALUE;if(TIME_VALUE>최댓값)최댓값=TIME_VALUE;
                 단말.kiteb("32 bytes from ");kiteb_ADDRESS(ADDRESS);단말.kiteb(" seq=");단말.수(ordni_VALUE);단말.kiteb(" ttl=");단말.수(bord.응답읽기(2));단말.kiteb(" time=");단말.수(TIME_VALUE);단말.kiteb(" ms\n");
             }else{단말.kiteb("Request timeout seq=");단말.수(ordni_VALUE);단말.문자(10);}
-            if(ordni_VALUE<횟수)계속=기다림(200);
+            if(ordni_VALUE<횟수)Kompli=기다림(200);
         }
         단말.수(보낸수);단말.kiteb(" transmitted, ");단말.수(RECEIVED_COUNT);단말.kiteb(" received, ");단말.수(보낸수==0?100:(보낸수-RECEIVED_COUNT)*100/보낸수);단말.kiteb("% packet loss\n");
         if(RECEIVED_COUNT>0){단말.kiteb("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/RECEIVED_COUNT);단말.문자('/');단말.수(최댓값);단말.kiteb(" ms\n");}
-        명령해석기.miżura=계속?(RECEIVED_COUNT==0?1:0):130;
+        명령해석기.miżura=Kompli?(RECEIVED_COUNT==0?1:0):130;
     }
-    static void wera_Attività() { 단말.kiteb("up ");단말.수(bord.밀리초()/1000);단말.kiteb(" seconds\n"); }
+    static void wera_Attività() { 단말.kiteb("up ");단말.수(bord.millisekonda()/1000);단말.kiteb(" seconds\n"); }
     static void wera_Memorja() {
         수항목("ARM RAM KiB (firmware): ",bord.query_sistema(0,0));
         수항목("Kernel image+BSS+stack KiB: ",bord.query_sistema(1,0));
@@ -123,7 +123,7 @@ public final class sistema_għodda {
     }
     static void wera_Tasks() {
         단말.kiteb("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.kiteb("1 - RUN - - ");단말.수(bord.밀리초());단말.kiteb(" kernel/shell\n");
+        단말.kiteb("1 - RUN - - ");단말.수(bord.millisekonda());단말.kiteb(" kernel/shell\n");
         for(int INDEX=1;INDEX<3;INDEX++)if(bord.attività_stat(INDEX)>0){단말.수(INDEX+1);단말.kiteb(" - READY 64 - - kernel-task\n");}
         for(int INDEX=0;INDEX<4;INDEX++){
             int stat_VALUE=bord.query_sistema(20,INDEX);if(stat_VALUE==0)continue;
@@ -153,7 +153,7 @@ public final class sistema_għodda {
     }
     static void wera_għajnuna() {
         단말.kiteb("--- Network / system commands ---\n");
-        for(int INDEX=0;INDEX<12;INDEX++){단말.kiteb(표준말(INDEX));단말.kiteb(" / ");단말.kiteb(관리명령.Word_SMS(INDEX));단말.kiteb(" : ");단말.kiteb(관리명령.설명(INDEX));단말.문자(10);}
+        for(int INDEX=0;INDEX<12;INDEX++){단말.kiteb(표준말(INDEX));단말.kiteb(" / ");단말.kiteb(관리명령.Word_SMS(INDEX));단말.kiteb(" : ");단말.kiteb(관리명령.Deskrizzjoni(INDEX));단말.문자(10);}
         단말.kiteb("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.kiteb("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.kiteb("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

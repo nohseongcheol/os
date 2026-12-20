@@ -9,14 +9,14 @@ public final class 문자 {
     public static String lipi_SMS(String frontală_VALUE, String ÎNAPOI_VALUE) { return frontală_VALUE.concat(ÎNAPOI_VALUE); }
     public static String decupa_VALUE(String SMS, int Pornește, int 끝) { return SMS.substring(Pornește, 끝); }
     public static int analiza_întreg(String SMS) { try { return Integer.parseInt(SMS); } catch (NumberFormatException eroare) { throw new 숫자형식예외("숫자의 형식이나 범위를 확인하십시오."); } }
-    public static String scriere_întreg_VALUE(int 수) { return Integer.toString(수); }
+    public static String scriere_întreg_VALUE(int număr) { return Integer.toString(număr); }
     public static int cod_caracter_COUNT(String SMS) {
-        int 수 = 0;
-        for (int Loop_INDEX = 0; Loop_INDEX < SMS.length(); Loop_INDEX++, 수++) {
+        int număr = 0;
+        for (int Loop_INDEX = 0; Loop_INDEX < SMS.length(); Loop_INDEX++, număr++) {
             int cod_caracter = SMS.charAt(Loop_INDEX);
             if (cod_caracter >= 0xd800 && cod_caracter <= 0xdbff && Loop_INDEX + 1 < SMS.length() && SMS.charAt(Loop_INDEX + 1) >= 0xdc00 && SMS.charAt(Loop_INDEX + 1) <= 0xdfff) Loop_INDEX++;
         }
-        return 수;
+        return număr;
     }
     public static byte[] codifica(String SMS) {
         byte[] 임시 = new byte[SMS.length() * 3]; int 쓴수 = 0;
@@ -35,12 +35,12 @@ public final class 문자 {
     public static String decripta_date(byte[] byte_VALUE) {
         StringBuilder KR = new StringBuilder();
         for (int Loop_INDEX = 0; Loop_INDEX < byte_VALUE.length;) {
-            int cod_caracter = byte_VALUE[Loop_INDEX++] & 255, 수 = cod_caracter < 128 ? 0 : cod_caracter >= 194 && cod_caracter < 224 ? 1 : cod_caracter >= 224 && cod_caracter < 240 ? 2 : cod_caracter >= 240 && cod_caracter <= 244 ? 3 : -1;
-            if (수 < 0 || byte_VALUE.length - Loop_INDEX < 수) throw new nul_argument_excepție("잘못된 UTF-8");
-            int 최소 = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
-            if (수 > 0) cod_caracter &= (1 << (6 - 수)) - 1;
-            for (int internă_poziție = 0; internă_poziție < 수; internă_poziție++) { int ÎNAPOI_VALUE = byte_VALUE[Loop_INDEX++] & 255; if ((ÎNAPOI_VALUE & 192) != 128) throw new nul_argument_excepție("잘못된 UTF-8"); cod_caracter = cod_caracter << 6 | ÎNAPOI_VALUE & 63; }
-            if (cod_caracter < 최소 || cod_caracter > 0x10ffff || cod_caracter >= 0xd800 && cod_caracter <= 0xdfff) throw new nul_argument_excepție("잘못된 UTF-8");
+            int cod_caracter = byte_VALUE[Loop_INDEX++] & 255, număr = cod_caracter < 128 ? 0 : cod_caracter >= 194 && cod_caracter < 224 ? 1 : cod_caracter >= 224 && cod_caracter < 240 ? 2 : cod_caracter >= 240 && cod_caracter <= 244 ? 3 : -1;
+            if (număr < 0 || byte_VALUE.length - Loop_INDEX < număr) throw new nul_argument_excepție("잘못된 UTF-8");
+            int minimum = număr == 1 ? 128 : număr == 2 ? 2048 : număr == 3 ? 65536 : 0;
+            if (număr > 0) cod_caracter &= (1 << (6 - număr)) - 1;
+            for (int internă_poziție = 0; internă_poziție < număr; internă_poziție++) { int ÎNAPOI_VALUE = byte_VALUE[Loop_INDEX++] & 255; if ((ÎNAPOI_VALUE & 192) != 128) throw new nul_argument_excepție("잘못된 UTF-8"); cod_caracter = cod_caracter << 6 | ÎNAPOI_VALUE & 63; }
+            if (cod_caracter < minimum || cod_caracter > 0x10ffff || cod_caracter >= 0xd800 && cod_caracter <= 0xdfff) throw new nul_argument_excepție("잘못된 UTF-8");
             if (cod_caracter < 65536) KR.append((char)cod_caracter);
             else { cod_caracter -= 65536; KR.append((char)(0xd800 | cod_caracter >> 10)); KR.append((char)(0xdc00 | cod_caracter & 1023)); }
         }

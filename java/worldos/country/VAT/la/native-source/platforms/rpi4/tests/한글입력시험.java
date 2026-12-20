@@ -10,7 +10,7 @@ public class 한글입력시험 {
         System.setProperty("awt.useSystemAAFontSettings", "on");
         System.setProperty("swing.aatext", "true");
         SwingUtilities.invokeLater(() -> {
-            JFrame 창 = new JFrame("한글 입력 · 글꼴 확인");
+            JFrame fenestra = new JFrame("한글 입력 · 글꼴 확인");
             JPanel 판 = new JPanel(new BorderLayout(10, 15));
             판.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
             JLabel 안내 = new JLabel("Ctrl+Space → 한글 입력 → Ctrl+Space → Enter");
@@ -19,18 +19,18 @@ public class 한글입력시험 {
             안내.setFont(글꼴.deriveFont(16f)); 입력.setFont(글꼴);
             입력.enableInputMethods(true);
             입력.addActionListener(사건 -> {
-                String 결과 = 입력.getText().trim();
+                String frūctus = 입력.getText().trim();
                 try {
-                    Files.writeString(Path.of(System.getProperty("user.home"), "한글입력검증.txt"), 결과, StandardCharsets.UTF_8);
-                } catch (Exception 오류) { throw new RuntimeException(오류); }
-                System.out.println("JKOROS_HANGUL_RESULT " + Base64.getEncoder().encodeToString(결과.getBytes(StandardCharsets.UTF_8)));
+                    Files.writeString(Path.of(System.getProperty("user.home"), "한글입력검증.txt"), frūctus, StandardCharsets.UTF_8);
+                } catch (Exception Erratum) { throw new RuntimeException(Erratum); }
+                System.out.println("JKOROS_HANGUL_RESULT " + Base64.getEncoder().encodeToString(frūctus.getBytes(StandardCharsets.UTF_8)));
             });
             판.add(안내, BorderLayout.NORTH); 판.add(입력, BorderLayout.CENTER);
-            창.add(판); 창.setSize(850, 230); 창.setLocation(100, 100);
-            창.setAlwaysOnTop(true); 창.setVisible(true); 입력.requestFocusInWindow();
+            fenestra.add(판); fenestra.setSize(850, 230); fenestra.setLocation(100, 100);
+            fenestra.setAlwaysOnTop(true); fenestra.setVisible(true); 입력.requestFocusInWindow();
             Timer 준비 = new Timer(1000, 사건 -> {
-                Point 위치 = 입력.getLocationOnScreen();
-                System.out.println("JKOROS_HANGUL_READY " + (위치.x + 100) + " " + (위치.y + 30));
+                Point positiō = 입력.getLocationOnScreen();
+                System.out.println("JKOROS_HANGUL_READY " + (positiō.x + 100) + " " + (positiō.y + 30));
             });
             준비.setRepeats(false); 준비.start();
         });

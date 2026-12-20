@@ -9,15 +9,15 @@ public class Kaynak {
         Files.writeString(Dosya, "Hello from WorldOS!\n");
         System.out.print(Files.readString(Dosya));
         SwingUtilities.invokeLater(() -> {
-            JFrame window = new JFrame("WorldOS · OpenJDK · Swing");
+            JFrame Pencere = new JFrame("WorldOS · OpenJDK · Swing");
             JButton button = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
             button.setFont(new Font("Dialog", Font.PLAIN, 24));
-            button.addActionListener(event -> JOptionPane.showMessageDialog(window, "Swing is running inside Linux."));
-            window.add(button);
-            window.setSize(720, 200);
-            window.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-            window.setLocationRelativeTo(null);
-            window.setVisible(true);
+            button.addActionListener(event -> JOptionPane.showMessageDialog(Pencere, "Swing is running inside Linux."));
+            Pencere.add(button);
+            Pencere.setSize(720, 200);
+            Pencere.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+            Pencere.setLocationRelativeTo(null);
+            Pencere.setVisible(true);
         });
     }
 }

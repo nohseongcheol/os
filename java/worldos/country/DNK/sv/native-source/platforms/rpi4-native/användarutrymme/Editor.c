@@ -3,7 +3,7 @@
 #include "파일규약.h"
 #define Editor_kapacitet 16384
 static unsigned char text[Editor_kapacitet],ångra_data[Editor_kapacitet],복사자료[Editor_kapacitet],KR_data[1024];
-static int längd_värde,INDEX_värde,맨위,왼쪽,변경됨,Infoga,ångra_längd,위쪽,ångra_Ändringar,되돌림있음,kopia_längd,사용량,KOLUMNER=68,RAD_ANTAL=19;
+static int längd_värde,INDEX_värde,맨위,vänster,변경됨,Infoga,ångra_längd,위쪽,ångra_Ändringar,되돌림있음,kopia_längd,사용량,KOLUMNER=68,RAD_ANTAL=19;
 static char fil_post_namn[64],kommando[128],Sök_post[128];
 static const char *알림문="NORMAL  i:insert  :w:save  :q:quit";
 static unsigned väntar_Nyckel;
@@ -17,24 +17,24 @@ static int Föregående(int data_placera){if(data_placera){data_placera--;while(
 static int Nästa_objekt(int data_placera){if(data_placera<längd_värde){data_placera++;while(data_placera<längd_värde&&(text[data_placera]&192)==128)data_placera++;}return data_placera;}
 static int Kör(int data_placera){while(data_placera>0&&text[data_placera-1]!='\n')data_placera--;return data_placera;}
 static int avsluta_FÖRSKJUTNING(int data_placera){while(data_placera<längd_värde&&text[data_placera]!='\n')data_placera++;return data_placera;}
-static int 너비(unsigned kodpunkt){return kodpunkt>=196?2:1;}
-static int spalt(int data_placera){int kodpunkt=0;for(int 순번=Kör(data_placera);순번<data_placera;순번=Nästa_objekt(순번))kodpunkt+=text[순번]=='\t'?4-kodpunkt%4:너비(text[순번]);return kodpunkt;}
+static int bredd(unsigned kodpunkt){return kodpunkt>=196?2:1;}
+static int spalt(int data_placera){int kodpunkt=0;for(int 순번=Kör(data_placera);순번<data_placera;순번=Nästa_objekt(순번))kodpunkt+=text[순번]=='\t'?4-kodpunkt%4:bredd(text[순번]);return kodpunkt;}
 static void kontrollpunkt(void){for(int 순번=0;순번<längd_värde;순번++)ångra_data[순번]=text[순번];ångra_längd=längd_värde;위쪽=INDEX_värde;ångra_Ändringar=변경됨;되돌림있음=1;}
 static void 바이트지우기(int 출발위치,int 도착위치){kontrollpunkt();for(int 순번=도착위치;순번<längd_värde;순번++)text[출발위치+순번-도착위치]=text[순번];längd_värde-=도착위치-출발위치;INDEX_värde=출발위치;변경됨=1;}
 static int Lägga_till_värde(const unsigned char *sträng_data,int objekt_ANTAL){if(objekt_ANTAL>Editor_kapacitet-längd_värde){알림문="File full (16384 bytes)";return 0;}kontrollpunkt();for(int 순번=längd_värde-1;순번>=INDEX_värde;순번--)text[순번+objekt_ANTAL]=text[순번];for(int 순번=0;순번<objekt_ANTAL;순번++)text[INDEX_värde+순번]=sträng_data[순번];längd_värde+=objekt_ANTAL;INDEX_värde+=objekt_ANTAL;변경됨=1;return 1;}
-static void bransch(int 차이){int spalt_placera=spalt(INDEX_värde),data_placera=Kör(INDEX_värde);if(차이<0){if(!data_placera)return;data_placera=Kör(data_placera-1);}else{data_placera=avsluta_FÖRSKJUTNING(data_placera);if(data_placera==längd_värde)return;data_placera++;}int kodpunkt=0;while(data_placera<längd_värde&&text[data_placera]!='\n'&&kodpunkt<spalt_placera){kodpunkt+=text[data_placera]=='\t'?4-kodpunkt%4:너비(text[data_placera]);data_placera=Nästa_objekt(data_placera);}INDEX_värde=data_placera;}
+static void bransch(int differens){int spalt_placera=spalt(INDEX_värde),data_placera=Kör(INDEX_värde);if(differens<0){if(!data_placera)return;data_placera=Kör(data_placera-1);}else{data_placera=avsluta_FÖRSKJUTNING(data_placera);if(data_placera==längd_värde)return;data_placera++;}int kodpunkt=0;while(data_placera<längd_värde&&text[data_placera]!='\n'&&kodpunkt<spalt_placera){kodpunkt+=text[data_placera]=='\t'?4-kodpunkt%4:bredd(text[data_placera]);data_placera=Nästa_objekt(data_placera);}INDEX_värde=data_placera;}
 static void Rita_skärmbild(void){
     if(INDEX_värde>längd_värde)INDEX_värde=längd_värde;if(맨위>INDEX_värde)맨위=Kör(INDEX_värde);맨위=Kör(맨위);
     int RAD_placera=0;for(int 순번=맨위;순번<INDEX_värde;순번++)if(text[순번]=='\n')RAD_placera++;
     while(RAD_placera>=RAD_ANTAL-1){맨위=avsluta_FÖRSKJUTNING(맨위);if(맨위<längd_värde)맨위++;RAD_placera--;}
-    int spalt_placera=spalt(INDEX_värde);if(spalt_placera<왼쪽)왼쪽=spalt_placera;if(spalt_placera-왼쪽>=KOLUMNER-1)왼쪽=spalt_placera-KOLUMNER+2;
+    int spalt_placera=spalt(INDEX_värde);if(spalt_placera<vänster)vänster=spalt_placera;if(spalt_placera-vänster>=KOLUMNER-1)vänster=spalt_placera-KOLUMNER+2;
     글내보내기("\033[?25l");int data_placera=맨위;
     for(int 반환값=0;반환값<RAD_ANTAL-1;반환값++){
         flytta_värde(반환값+1,1);글내보내기("\033[0m\033[2K");int kodpunkt=0,그려진상태=0;
         if(data_placera>=längd_värde&&반환값>RAD_placera){글내보내기("\033[90m~\033[0m");continue;}
         while(data_placera<längd_värde&&text[data_placera]!='\n'){
-            int Nästa_FÖRSKJUTNING=Nästa_objekt(data_placera),너비값=text[data_placera]=='\t'?4-kodpunkt%4:너비(text[data_placera]);
-            if(kodpunkt>=왼쪽&&kodpunkt-왼쪽+너비값<KOLUMNER){
+            int Nästa_FÖRSKJUTNING=Nästa_objekt(data_placera),너비값=text[data_placera]=='\t'?4-kodpunkt%4:bredd(text[data_placera]);
+            if(kodpunkt>=vänster&&kodpunkt-vänster+너비값<KOLUMNER){
                 if(text[data_placera]=='\t'){for(int 안쪽순번=0;안쪽순번<너비값;안쪽순번++)byte_data(' ');}else if(text[data_placera]<32||text[data_placera]==127){byte_data('?');}else for(int 안쪽순번=data_placera;안쪽순번<Nästa_FÖRSKJUTNING;안쪽순번++)byte_data(text[안쪽순번]);그려진상태+=너비값;
             }kodpunkt+=너비값;data_placera=Nästa_FÖRSKJUTNING;
         }
@@ -45,7 +45,7 @@ static void Rita_skärmbild(void){
     글내보내기("L");int inmatningsrad=1;for(int 순번=0;순번<INDEX_värde;순번++)if(text[순번]=='\n')inmatningsrad++;수치(inmatningsrad);글내보내기(" ");
     // A second status is printed only when it fits; command/message is ASCII.
     if(알림문){int objekt_ANTAL=0;글내보내기(" | ");while(알림문[objekt_ANTAL]&&objekt_ANTAL<20)byte_data(알림문[objekt_ANTAL++]);}
-    status_BILD=0;글내보내기("\033[0m");flytta_värde(RAD_placera+1,spalt_placera-왼쪽+1);글내보내기("\033[?25h");tömma();
+    status_BILD=0;글내보내기("\033[0m");flytta_värde(RAD_placera+1,spalt_placera-vänster+1);글내보내기("\033[?25h");tömma();
 }
 static int 누름값(void){
     if(väntar_Nyckel){int 셋째순번=väntar_Nyckel;väntar_Nyckel=0;return 셋째순번;}

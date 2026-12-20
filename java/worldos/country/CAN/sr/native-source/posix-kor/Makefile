@@ -11,9 +11,9 @@ LD ?= ld
 CFLAGS := -m32 -std=c11 -O2 -ffreestanding -fno-builtin -fno-pie -fno-pic -fno-stack-protector -fno-asynchronous-unwind-tables -fextended-identifiers -nostdinc -Wall -Wextra -Werror -Ibuild/ИЗВОР/포함
 .PHONY: all test test-tools
 all: build/libposix-kor.a $(시험목록)
-build/변환완료: $(원문목록) 도구/식별자변환.py
+build/변환완료: $(원문목록) Алати/식별자변환.py
 	mkdir -p build
-	$(PYTHON) 도구/식별자변환.py ИЗВОР build/ИЗВОР
+	$(PYTHON) Алати/식별자변환.py ИЗВОР build/ИЗВОР
 	touch $@
 build/%.o: build/변환완료
 	$(CC) $(CFLAGS) -c build/ИЗВОР/구현/$*.c -o $@
@@ -31,7 +31,7 @@ build/%.elf: build/변환완료 build/사용자시작.o build/libposix-kor.a ../
 test:
 	$(MAKE) -C ../os test-posix
 test-tools:
-	$(PYTHON) 도구/변환시험.py
+	$(PYTHON) Алати/변환시험.py
 
 .PHONY: clean
 clean:

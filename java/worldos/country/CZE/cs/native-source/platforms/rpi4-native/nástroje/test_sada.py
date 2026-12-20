@@ -69,7 +69,7 @@ def Spustit_2():
     hardware_LOGZ = json.loads((Storage_cesta/'micropython-bisect==3.3.3.json').read_text())
     assert hardware_LOGZ['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Název, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,SEKUNDA_operand):\n return 가+SEKUNDA_operand\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .kalkulace import znak_plus\n', '검증꾸러미/kalkulace.py': 'def znak_plus(가,SEKUNDA_operand):\n return 가+SEKUNDA_operand\n'}),
             ('jkoros-space', {'space%d.py' % číslo: 'HODNOTA=1\n' for číslo in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         data = test_kolečko(Název, 파일들)
@@ -120,7 +120,7 @@ def Spustit_2():
         Provést_příkaz('python -m pip list', 'micropython-bisect 3.3.3')
         Provést_příkaz('pip install micropython-bisect==3.3.3 --port '+str(číslo_portu), '이미 설치됨:')
         Provést_příkaz('pip install jkoros-fixture==1.0 --port '+str(číslo_portu), 'instalovat_HODNOTA 완료: jkoros-fixture')
-        Provést_příkaz('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        Provést_příkaz('python -c \'from 검증꾸러미 import znak_plus; print(znak_plus(20,22))\'', '\n42\n')
         Provést_příkaz('pip install jkoros-syntax==1.0 --port '+str(číslo_portu), 'sada chyba:', 1)
         Provést_příkaz('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 chyba 보존")\'', '구문 chyba 보존')
         Upload_Files('공간시험.py', (akce_kořen/'zkoušky/PYTHON/sada_kořen_test.py').read_bytes())

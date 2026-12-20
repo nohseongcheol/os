@@ -3,7 +3,7 @@ package இந்தியா.JIndOS.கரு;
 
 import இந்தியா.JIndOS.기억공간.நினைவகம்_மேலாளர்;
 import இந்தியா.JIndOS.기억공간.பக்கம்_மேலாளர்;
-import இந்தியா.JIndOS.입력.입력관리자;
+import இந்தியா.JIndOS.உள்ளீடு.입력관리자;
 import இந்தியா.JIndOS.작업.செயலகம்_மதிப்பு;
 import இந்தியா.JIndOS.작업.திட்டமிடுநர்;
 import இந்தியா.JIndOS.체계호출.체계호출;

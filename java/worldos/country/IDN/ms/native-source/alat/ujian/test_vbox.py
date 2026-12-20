@@ -17,37 +17,37 @@ class 가짜상자:
         self.가상기계들 = {}
         self.kegagalan_VALUE = None
 
-    def __call__(self, 인수):
-        인수 = list(map(str, 인수))
-        self.명령들.append(인수)
-        if self.kegagalan_VALUE == 인수[1] or (인수[0] == 'make' and self.kegagalan_VALUE == 'make'):
+    def __call__(self, Argumen):
+        Argumen = list(map(str, Argumen))
+        self.명령들.append(Argumen)
+        if self.kegagalan_VALUE == Argumen[1] or (Argumen[0] == 'make' and self.kegagalan_VALUE == 'make'):
             self.kegagalan_VALUE = None
             raise modul_VALUE.실행오류('시험용 kegagalan_VALUE')
-        if 인수[0] == 'make':
+        if Argumen[0] == 'make':
             LALUAN = self.akar_VALUE / 'os/build/kernel.iso'
             LALUAN.parent.mkdir(parents=True, exist_ok=True)
             LALUAN.write_bytes(b'fake-iso-for-launcher-test')
             return 'build complete\n'
-        Aksi = 인수[1]
+        Aksi = Argumen[1]
         if Aksi == 'list':
             return '\n'.join('"{}" {{{}}}'.format(VALUE['name'], INDEX) for INDEX, VALUE in self.가상기계들.items())
         if Aksi == 'createvm':
-            INDEX, Nama = 인수[인수.index('--uuid') + 1], 인수[인수.index('--name') + 1]
+            INDEX, Nama = Argumen[Argumen.index('--uuid') + 1], Argumen[Argumen.index('--name') + 1]
             self.가상기계들[INDEX] = {'UUID': INDEX, 'name': Nama, 'VMState': 'poweroff',
                 'CfgFile': str(self.akar_VALUE / '.vbox/machines' / Nama / (Nama + '.vbox')), 'owner': None}
             return ''
-        mesin = self.가상기계들[인수[2]]
+        mesin = self.가상기계들[Argumen[2]]
         if Aksi == 'showvminfo':
             return '\n'.join('{}={}'.format(json.dumps(Nama), json.dumps(VALUE)) for Nama, VALUE in mesin.items() if Nama != 'owner')
         if Aksi == 'getextradata': return 'Value: ' + mesin['owner'] if mesin['owner'] else 'No value set!'
-        if Aksi == 'setextradata': mesin['owner'] = 인수[4]
+        if Aksi == 'setextradata': mesin['owner'] = Argumen[4]
         elif Aksi == 'storagectl': mesin['storagecontrollername0'] = 'JKOROS IDE'
-        elif Aksi == 'storageattach': mesin['JKOROS IDE-0-0'] = 인수[인수.index('--medium') + 1]
+        elif Aksi == 'storageattach': mesin['JKOROS IDE-0-0'] = Argumen[Argumen.index('--medium') + 1]
         elif Aksi == 'startvm': mesin['VMState'] = 'running'
         elif Aksi == 'controlvm':
-            assert 인수[3] == 'resume'
+            assert Argumen[3] == 'resume'
             mesin['VMState'] = 'running'
-        elif Aksi != 'modifyvm': raise AssertionError(인수)
+        elif Aksi != 'modifyvm': raise AssertionError(Argumen)
         return ''
 
 
@@ -164,5 +164,8 @@ class jalanan_ujian(unittest.TestCase):
         self.assertEqual(ukuran['VMState'], 'running')
         self.assertEqual(ukuran['IDE-0-0'], '/a b.iso')
 
+
+
+jalanan_ujian.test_ujian_Jeda_AND_CV = jalanan_ujian.ujian_Jeda_AND_CV
 
 if __name__ == '__main__': unittest.main()

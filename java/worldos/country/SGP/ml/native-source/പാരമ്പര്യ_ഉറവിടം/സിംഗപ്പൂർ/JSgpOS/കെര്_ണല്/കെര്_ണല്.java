@@ -3,7 +3,7 @@ package സിംഗപ്പൂർ.JSgpOS.കെര്_ണല്;
 
 import സിംഗപ്പൂർ.JSgpOS.기억공간.മെമ്മറി_മാനേജര്;
 import സിംഗപ്പൂർ.JSgpOS.기억공간.പേജ്_മാനേജര്;
-import സിംഗപ്പൂർ.JSgpOS.입력.입력관리자;
+import സിംഗപ്പൂർ.JSgpOS.ഇന്പുട്ട്.입력관리자;
 import സിംഗപ്പൂർ.JSgpOS.작업.പ്രോസസ്_മൂല്യം;
 import സിംഗപ്പൂർ.JSgpOS.작업.ഷെഡ്യൂളർ;
 import സിംഗപ്പൂർ.JSgpOS.체계호출.체계호출;

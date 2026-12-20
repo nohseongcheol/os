@@ -1,4 +1,4 @@
-"""독립된 자체 ABI ELF64와 로더 거부 시험 자료를 만든다."""
+"""독립된 자체 ABI ELF64와 로더 অস্বীকাৰ_কৰক 시험 자료를 만든다."""
 import struct
 import tempfile
 from pathlib import Path
@@ -34,7 +34,7 @@ def ক্ৰিয়েট_ব্যৱহাৰকৰ্তা_স্থা�
         শ্ৰেণী_পথ = Path(작업경로)
         নিষ্পাদন_আদেশ(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', শ্ৰেণী_পথ, '-sourcepath', শ্ৰেণী_পথ, '-d', শ্ৰেণী_পথ] +
-            [ডাটা_স্থান_সলনি_কৰক for ডাটা_স্থান_সলনি_কৰক in sorted((저장소경로 / 'os/ব্যৱহাৰকৰ্তা/자바').glob('*.java')) if ডাটা_স্থান_সলনি_কৰক.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [ডাটা_স্থান_সলনি_কৰক for ডাটা_স্থান_সলনি_কৰক in sorted((저장소경로 / 'os/ব্যৱহাৰকৰ্তা/জাভা').glob('*.java')) if ডাটা_স্থান_সলনি_কৰক.name != '자바가상기계.java'] + sorted((원본자료 / 'জাভা').glob('*.java')))
         নিষ্পাদন_আদেশ(['sh', 저장소경로 / 'compiler/미리번역.sh', '--entry', 'সঁজুলি_প্রবিষ্ট.সঞ্চালন',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(শ্ৰেণী_পথ.glob('*.class')))
     압축해제경로 = ৰুট_পথ / 'vendor/uzlib'

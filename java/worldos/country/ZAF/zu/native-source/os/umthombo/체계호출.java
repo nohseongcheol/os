@@ -48,7 +48,7 @@ public final class 체계호출 {
             int ubude_inani = AMALUNGU_AFANAYO_ubude(라);
             if (ubude_inani < 0) return ubude_inani;
             if (마 < 0 || 마 > ubude_inani || 마 > 1024) return -90;
-            for (int 위치 = 0; 위치 < 마; 위치++) 임시자료[위치] = 실행관리.수(라 + 4 + 위치 * 4) & 255;
+            for (int Isimo = 0; Isimo < 마; Isimo++) 임시자료[Isimo] = 실행관리.수(라 + 4 + Isimo * 4) & 255;
             return iNethiwekhi_Isitaki.Thumela(가, 나, 다, 임시자료, 마);
         }
         if (thola_inkomba == 12) {
@@ -56,7 +56,7 @@ public final class 체계호출 {
             if (ubude_inani < 0) return ubude_inani;
             if (다 < 0 || 다 > 2000) return -22;
             int 결과 = iNethiwekhi_Isitaki.받기(가, 임시자료, ubude_inani < 1024 ? ubude_inani : 1024, 다);
-            if (결과 >= 0) for (int 위치 = 0; 위치 < 결과; 위치++) 실행관리.수쓰기(나 + 4 + 위치 * 4, 임시자료[위치]);
+            if (결과 >= 0) for (int Isimo = 0; Isimo < 결과; Isimo++) 실행관리.수쓰기(나 + 4 + Isimo * 4, 임시자료[Isimo]);
             return 결과;
         }
         if (thola_inkomba == 13) return iNethiwekhi_Isitaki.Vala(가);

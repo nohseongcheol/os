@@ -8,36 +8,36 @@ import java.util.Map;
 
 /** engos FAT Lettura 계층과 같은 Lettura 전용 file 저장소의 관리 모델이다. */
 public final class file_system {
-    static final class 열린파일 {
+    static final class fileAperto {
         final byte[] dati;
         int posizione;
         int fonti_CONTA_NUMERI = 1;
 
-        열린파일(byte[] dati) {
+        fileAperto(byte[] dati) {
             this.dati = dati;
         }
     }
 
-    private final Map<String, byte[]> 파일들 = new LinkedHashMap<String, byte[]>();
+    private final Map<String, byte[]> vociDeiFile = new LinkedHashMap<String, byte[]>();
 
     public void Aggiunta_File(String Nome, byte[] dati) {
-        파일들.put(nome_canonico(Nome), Arrays.copyOf(dati, dati.length));
+        vociDeiFile.put(nome_canonico(Nome), Arrays.copyOf(dati, dati.length));
     }
 
-    열린파일 Apri(String Nome) {
-        byte[] dati = 파일들.get(nome_canonico(Nome));
+    fileAperto Apri(String Nome) {
+        byte[] dati = vociDeiFile.get(nome_canonico(Nome));
         if (dati == null) {
             return null;
         }
-        return new 열린파일(dati);
+        return new fileAperto(dati);
     }
 
-    public boolean 존재함(String Nome) {
-        return 파일들.containsKey(nome_canonico(Nome));
+    public boolean valorePresente(String Nome) {
+        return vociDeiFile.containsKey(nome_canonico(Nome));
     }
 
     public File_info msinfo32_exe(String Nome) {
-        byte[] dati = 파일들.get(nome_canonico(Nome));
+        byte[] dati = vociDeiFile.get(nome_canonico(Nome));
         if (dati == null) {
             return null;
         }

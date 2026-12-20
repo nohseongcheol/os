@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(글):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', 글):
         raise argparse.ArgumentTypeError('해상도 형식: 1920x1080')
-    너비, 높이 = map(int, 글.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('지원 범위: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    너비, kõrkuz = map(int, 글.split('x'))
+    if not (640 <= 너비 <= 1920 and 480 <= kõrkuz <= 1080):
+        raise argparse.ArgumentTypeError('지원 범위: 너비 640~1920, kõrkuz 480~1080')
+    return 너비, kõrkuz
 
 
 def 명령(해상도=(640, 480)):
@@ -61,17 +61,17 @@ def 명령(해상도=(640, 480)):
     지원목록 = subprocess.check_output(바탕 + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = 해상도읽기('{}x{}'.format(*해상도))
+    너비, kõrkuz = 해상도읽기('{}x{}'.format(*해상도))
     return 바탕 + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
                    '-global', 'bcm2835-fb.xres=' + str(너비),
-                   '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
+                   '-global', 'bcm2835-fb.yres=' + str(kõrkuz), '-kernel',
                    str(기준 / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
 
 def 시작():
     인수해석기 = argparse.ArgumentParser(description='자체 Java Pi4 커널. 직렬 셸은 Ctrl+A X, --desktop은 Ctrl+C로 종료.')
     인수해석기.add_argument('--display', default='none', help='none 또는 gtk/sdl (호스트 지원 필요)')
-    인수해석기.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 화면 크기. 예: 1920x1080; 기본 640x480')
+    인수해석기.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 화면 suuruz. 예: 1920x1080; 기본 640x480')
     인수해석기.add_argument('--vnc', help='예: 127.0.0.1:2 → VNC 포트 5902. 키 입력은 UART 터미널에서 합니다.')
     인수해석기.add_argument('--desktop', action='store_true', help='VNC 키보드/한글 입력을 UART로 연결하고 GUI 터미널을 엽니다.')
     인수해석기.add_argument('--port', type=int, default=5902, help='--desktop의 localhost VNC 포트')

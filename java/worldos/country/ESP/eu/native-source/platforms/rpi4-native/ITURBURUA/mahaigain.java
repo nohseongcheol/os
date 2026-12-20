@@ -17,7 +17,7 @@ public final class mahaigain {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int digitu_balio(int karaktere_balio) { return karaktere_balio <= '9' ? karaktere_balio - '0' : karaktere_balio - 'A' + 10; }
-    static void Testua(int 가로, int Bertikala_kargu, String eduki_balio, int 색) {
+    static void Testua(int 가로, int Bertikala_kargu, String eduki_balio, int kolore) {
         for (int karaktere_balio = 0; karaktere_balio < eduki_balio.length(); karaktere_balio++) {
             int 찾음 = -1;
             for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == eduki_balio.charAt(karaktere_balio)) 찾음 = 후보;
@@ -26,17 +26,17 @@ public final class mahaigain {
                 int Posizioa = 찾음 * 14 + ERRENKADA_balio * 2;
                 int bit_balio = digitu_balio(모양들.charAt(Posizioa)) * 16 + digitu_balio(모양들.charAt(Posizioa + 1));
                 for (int zutabe_balio = 0; zutabe_balio < 5; zutabe_balio++) if ((bit_balio & (16 >> zutabe_balio)) != 0)
-                    nukleo.사각형(가로 + karaktere_balio * 12 + zutabe_balio * 2, Bertikala_kargu + ERRENKADA_balio * 2, 2, 2, 색);
+                    nukleo.laukizuzen(가로 + karaktere_balio * 12 + zutabe_balio * 2, Bertikala_kargu + ERRENKADA_balio * 2, 2, 2, kolore);
             }
         }
     }
     static void 그리기(int hautapen_balio, String Egoera_balio) {
-        nukleo.사각형(0, 0, arbel.화면너비(), arbel.화면높이(), 0x302018);
-        nukleo.사각형(32, 24, 576, 432, 0xefe8e2);
-        nukleo.사각형(32, 24, 576, 48, 0x905020);
+        nukleo.laukizuzen(0, 0, arbel.화면너비(), arbel.화면높이(), 0x302018);
+        nukleo.laukizuzen(32, 24, 576, 432, 0xefe8e2);
+        nukleo.laukizuzen(32, 24, 576, 48, 0x905020);
         Testua(52, 40, "JKOROS PROGRAMS", 0xffffff);
         for (int INDIZE = 0; INDIZE < 5; INDIZE++) {
-            nukleo.사각형(64, 112 + INDIZE * 52, 512, 40, INDIZE == hautapen_balio ? 0xd0a040 : 0xd8d0c8);
+            nukleo.laukizuzen(64, 112 + INDIZE * 52, 512, 40, INDIZE == hautapen_balio ? 0xd0a040 : 0xd8d0c8);
             Testua(84, 128 + INDIZE * 52, INDIZE == 0 ? "RUN C++ FILE PROGRAM" : INDIZE == 1 ? "RUN UDP LOOPBACK" : INDIZE == 2 ? "COMPILE AND RUN JAVA" : INDIZE == 3 ? "RUN MICROPYTHON" : "OPEN TERMINAL", 0x201810);
         }
         Testua(68, 384, Egoera_balio, 0x205020);
@@ -50,16 +50,16 @@ public final class mahaigain {
         그리기(hautapen_balio, Egoera_balio);
         단말.Idatzi("GUI READY: UART TAB selects, ENTER runs, Q exits\n");
         while (true) {
-            int 입력 = arbel.직렬읽기();
-            if (입력 < 0) { arbel.YIELD_PUZ(); continue; }
-            if (입력 == 10 && 앞줄) { 앞줄 = false; continue; }
-            앞줄 = 입력 == 13;
-            if (입력 >= '1' && 입력 <= '5') { hautapen_balio = 입력 - '1'; 입력 = 13; }
-            if (입력 == 't' || 입력 == 'T') { 명령해석기.Terminala(false); return; }
-            if (입력 == 'q' || 입력 == 'Q' || 입력 == 27) break;
-            if (입력 == 9 || 입력 == 'j') {
+            int Sarrera = arbel.직렬읽기();
+            if (Sarrera < 0) { arbel.YIELD_PUZ(); continue; }
+            if (Sarrera == 10 && 앞줄) { 앞줄 = false; continue; }
+            앞줄 = Sarrera == 13;
+            if (Sarrera >= '1' && Sarrera <= '5') { hautapen_balio = Sarrera - '1'; Sarrera = 13; }
+            if (Sarrera == 't' || Sarrera == 'T') { 명령해석기.Terminala(false); return; }
+            if (Sarrera == 'q' || Sarrera == 'Q' || Sarrera == 27) break;
+            if (Sarrera == 9 || Sarrera == 'j') {
                 hautapen_balio = (hautapen_balio + 1) % 5; 그리기(hautapen_balio, Egoera_balio); 단말.Idatzi("GUI FOCUS "); 단말.수(hautapen_balio); 단말.문자(10);
-            } else if (입력 == 13 || 입력 == 10) {
+            } else if (Sarrera == 13 || Sarrera == 10) {
                 if (hautapen_balio == 4) { 명령해석기.Terminala(false); return; }
                 int EMAITZA;
                 if (hautapen_balio < 2) EMAITZA = arbel.exekutatu_erabiltzaile_aplik(hautapen_balio == 0 ? 0 : 9);

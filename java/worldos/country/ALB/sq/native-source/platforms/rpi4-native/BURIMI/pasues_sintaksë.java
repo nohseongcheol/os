@@ -4,7 +4,7 @@ public final class pasues_sintaksë {
     static int[] BURIMI = new int[4 * 4096], 종류 = new int[4 * 128], Ekzekuto = new int[4 * 128], 끝 = new int[4 * 128];
     static int[] 변수이름 = new int[16 * 32], 변수값 = new int[16 * 256], 이름길이 = new int[16], VALUE_gjatësi = new int[16];
     static int[] skript_VALUE = new int[4 * 16384];
-    static int status_VALUE, 깊이, 쓴수;
+    static int status_VALUE, Thellësia, 쓴수;
     static boolean 연결중, skript_mbaroj, shtesë_gabim;
     static boolean emër_karakter(int kodi_i_karakterit) { return kodi_i_karakterit >= 'a' && kodi_i_karakterit <= 'z' || kodi_i_karakterit >= 'A' && kodi_i_karakterit <= 'Z' || kodi_i_karakterit == '_' || kodi_i_karakterit >= 128; }
     static boolean 이름뒤(int kodi_i_karakterit) { return emër_karakter(kodi_i_karakterit) || kodi_i_karakterit >= '0' && kodi_i_karakterit <= '9'; }
@@ -136,7 +136,7 @@ public final class pasues_sintaksë {
                     명령해석기.kodi_COUNT = 0; 쓴수 = 0; shtesë_gabim = false;
                     for (int Loop_INDEX = 읽는자리; Loop_INDEX < Tjetër_pozicioni; Loop_INDEX++) {
                         int 자료종류 = 종류[중첩깊이 * 128 + Loop_INDEX];
-                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { GABIM("입력 전환이 겹쳤습니다"); return; } 입력쪽 = ++Loop_INDEX; } else { if (출력쪽 >= 0) { GABIM("출력 전환이 겹쳤습니다"); return; } 출력쪽 = ++Loop_INDEX; 출력방식 = 자료종류; } continue; }
+                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { GABIM("Hyrje 전환이 겹쳤습니다"); return; } 입력쪽 = ++Loop_INDEX; } else { if (출력쪽 >= 0) { GABIM("출력 전환이 겹쳤습니다"); return; } 출력쪽 = ++Loop_INDEX; 출력방식 = 자료종류; } continue; }
                         if (명령해석기.kodi_COUNT == 32) { GABIM("인수가 너무 많습니다"); return; }
                         int argument_INDEX = 명령해석기.kodi_COUNT++; 명령해석기.시작점[argument_INDEX] = 쓴수;
                         if (!Word_VALUE(Loop_INDEX, 중첩깊이)) return;
@@ -155,7 +155,7 @@ public final class pasues_sintaksë {
                         if (입출력바꿈 == 0) 셸입출력.입력파일 = 처리값; else 셸입출력.skedari_përfundimtar = 처리값;
                     }
                     셸입출력.Lejoj_ndërvepruese = 중첩깊이 == 0 && 읽는자리 == 0 && Tjetër_pozicioni == 총수;
-                    깊이 = 중첩깊이; 명령해석기.llogaritje = 0; panel.입출력전환(1);
+                    Thellësia = 중첩깊이; 명령해석기.llogaritje = 0; panel.입출력전환(1);
                     명령해석기.Komanda();
                     panel.Terminali(3);
                     int 반환값 = 명령해석기.llogaritje, Stream_gabim = 셸입출력.dështim_VALUE;
@@ -171,8 +171,8 @@ public final class pasues_sintaksë {
         }
     }
     static void zbatoj_skedar() {
-        if (명령해석기.kodi_COUNT != 2 || 깊이 >= 3) { 명령해석기.llogaritje = 2; 단말.Shkrimi("사용법: sh Kartelë (ndërthurje_VALUE 깊이 <= 3)\n"); return; }
-        int 중첩깊이 = 깊이 + 1, 처리값 = 명령해석기.POZICIONI(1); if (처리값 >= 0) 처리값 = Memorie_Skedarët.Hap(0);
+        if (명령해석기.kodi_COUNT != 2 || Thellësia >= 3) { 명령해석기.llogaritje = 2; 단말.Shkrimi("사용법: sh Kartelë (ndërthurje_VALUE Thellësia <= 3)\n"); return; }
+        int 중첩깊이 = Thellësia + 1, 처리값 = 명령해석기.POZICIONI(1); if (처리값 >= 0) 처리값 = Memorie_Skedarët.Hap(0);
         if (처리값 < 0) { 명령해석기.GABIM(처리값); return; }
         int futje_COUNT = 0, bajt_të_dhëna;
         while ((bajt_të_dhëna = Memorie_Skedarët.Leximi(처리값)) != 256 && bajt_të_dhëna >= 0 && futje_COUNT < 16384) skript_VALUE[중첩깊이 * 16384 + futje_COUNT++] = bajt_të_dhëna;
@@ -182,6 +182,6 @@ public final class pasues_sintaksë {
             int 유효길이 = mbaroj_pozicioni - 읽는자리; if (유효길이 > 0 && skript_VALUE[중첩깊이 * 16384 + mbaroj_pozicioni - 1] == 13) 유효길이--;
             zbatoj_komandë(skript_VALUE, 중첩깊이 * 16384 + 읽는자리, 유효길이, 중첩깊이); 읽는자리 = mbaroj_pozicioni + 1;
         }
-        명령해석기.llogaritje = status_VALUE; skript_mbaroj = false; 깊이 = 중첩깊이 - 1;
+        명령해석기.llogaritje = status_VALUE; skript_mbaroj = false; Thellësia = 중첩깊이 - 1;
     }
 }

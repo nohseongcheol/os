@@ -33,15 +33,15 @@ public final class 국가실행기 {
             if (mkpụrụedemede_valuu == '"') {
                 StringBuilder 결과 = new StringBuilder();
                 while (true) {
-                    char 다음 = ebensìbịa.charAt(위치++); if (다음 == '"') return 결과.toString();
-                    if (다음 == '\\') {
-                        다음 = ebensìbịa.charAt(위치++);
-                        if (다음 == 'u') { 결과.append((char)Integer.parseInt(ebensìbịa.substring(위치, 위치 + 4),16)); 위치 += 4; continue; }
-                        if (다음 == 'n') 다음 = '\n'; else if (다음 == 'r') 다음 = '\r'; else if (다음 == 't') 다음 = '\t';
-                        else if (다음 == 'b') 다음 = '\b'; else if (다음 == 'f') 다음 = '\f';
-                        else if (다음 != '"' && 다음 != '\\' && 다음 != '/') throw new IllegalArgumentException("문자 이스케이프 mmejọ");
+                    char Òsòtè = ebensìbịa.charAt(위치++); if (Òsòtè == '"') return 결과.toString();
+                    if (Òsòtè == '\\') {
+                        Òsòtè = ebensìbịa.charAt(위치++);
+                        if (Òsòtè == 'u') { 결과.append((char)Integer.parseInt(ebensìbịa.substring(위치, 위치 + 4),16)); 위치 += 4; continue; }
+                        if (Òsòtè == 'n') Òsòtè = '\n'; else if (Òsòtè == 'r') Òsòtè = '\r'; else if (Òsòtè == 't') Òsòtè = '\t';
+                        else if (Òsòtè == 'b') Òsòtè = '\b'; else if (Òsòtè == 'f') Òsòtè = '\f';
+                        else if (Òsòtè != '"' && Òsòtè != '\\' && Òsòtè != '/') throw new IllegalArgumentException("문자 이스케이프 mmejọ");
                     }
-                    결과.append(다음);
+                    결과.append(Òsòtè);
                 }
             }
             int Bido = 위치 - 1;

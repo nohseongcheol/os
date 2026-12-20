@@ -52,16 +52,16 @@ public final class Plánovač {
     }
 
     public int 자식기다리기(Proces_HODNOTA nadřazený_HODNOTA, int dítě_identifikátor, boolean 기다리지않음) {
-        for (Proces_HODNOTA 후보 : Seznam_procesu.values()) {
-            if (후보.nadřazený_identifikátor() != nadřazený_HODNOTA.identifikátor_HODNOTA()) {
+        for (Proces_HODNOTA kandidát : Seznam_procesu.values()) {
+            if (kandidát.nadřazený_identifikátor() != nadřazený_HODNOTA.identifikátor_HODNOTA()) {
                 continue;
             }
-            if (dítě_identifikátor > 0 && 후보.identifikátor_HODNOTA() != dítě_identifikátor) {
+            if (dítě_identifikátor > 0 && kandidát.identifikátor_HODNOTA() != dítě_identifikátor) {
                 continue;
             }
-            if (후보.Stav_HODNOTA() == Proces_Stav.Konec_program) {
-                int VÝSLEDEK = (후보.ukončovací_kód() & 0xff) << 8;
-                Seznam_procesu.remove(Integer.valueOf(후보.identifikátor_HODNOTA()));
+            if (kandidát.Stav_HODNOTA() == Proces_Stav.Konec_program) {
+                int VÝSLEDEK = (kandidát.ukončovací_kód() & 0xff) << 8;
+                Seznam_procesu.remove(Integer.valueOf(kandidát.identifikátor_HODNOTA()));
                 return VÝSLEDEK;
             }
             return 기다리지않음 ? 0 : -11;

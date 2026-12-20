@@ -33,9 +33,9 @@ static int 듣는곳=-1,상대=-1,인증됨,셸시작됨,명령형,끝상태=-1,
 static uintptr_t 접속시각,재접속시각,닫는시각;
 static unsigned char 입력줄[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
-static void 진단(const char *말,unsigned 값) {
+static void 진단(const char *말,unsigned Arga) {
     while(*말)보드글자쓰기(*말++);
-    char 숫자[12];unsigned 수=0;do{숫자[수++]='0'+값%10;값/=10;}while(값);
+    char 숫자[12];unsigned 수=0;do{숫자[수++]='0'+Arga%10;Arga/=10;}while(Arga);
     while(수)보드글자쓰기(숫자[--수]);보드글자쓰기(10);
 }
 static assh_status_t 기억마련(void *자료,void **주소,size_t 크기,enum assh_alloc_type_e 종류) {

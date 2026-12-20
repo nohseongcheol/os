@@ -10,14 +10,14 @@ const char *fayl_daxiletmə_ad = "한글 \\" sətir_VALUE";
 char simvol_VALUE_068c2631 = '가';
 int 파일열기_횟수 = 1;
 '''
-출력 = CONVERT_VALUE(QAYNAQ)
-assert '#include <파일규약.h>' in 출력
-assert '#include "통신규약.h"' in 출력
-assert '// açmaq_fayl 라는 주석' in 출력
-assert '/* 자료이름 */' in 출력
-assert '"한글 \\" sətir_VALUE"' in 출력
-assert "'가'" in 출력
-assert '\\ud30c\\uc77c\\uc774\\ub984' in 출력
-assert '파일열기_횟수' not in 출력
-assert CONVERT_VALUE(출력) == 출력
+çıxış = CONVERT_VALUE(QAYNAQ)
+assert '#include <파일규약.h>' in çıxış
+assert '#include "통신규약.h"' in çıxış
+assert '// açmaq_fayl 라는 주석' in çıxış
+assert '/* 자료이름 */' in çıxış
+assert '"한글 \\" sətir_VALUE"' in çıxış
+assert "'가'" in çıxış
+assert '\\ud30c\\uc77c\\uc774\\ub984' in çıxış
+assert '파일열기_횟수' not in çıxış
+assert CONVERT_VALUE(çıxış) == çıxış
 print('PASS: 한국어 identifikator_VALUE CONVERT_VALUE/sətir_VALUE·주석·Cığır 보존')

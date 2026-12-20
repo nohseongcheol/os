@@ -94,7 +94,7 @@ public final class 기억파일 {
         if (새위치 < 0 || 새위치 > 16384) return -22;
         위치[칸] = 새위치; return 새위치;
     }
-    public static int 닫기(int 서술자) {
+    public static int fɛ̄d(int 서술자) {
         int 칸 = 확인(서술자);
         if (칸 < 0) return -9;
         참조수[대상[칸]]--; 사용[칸] = 0; return 0;

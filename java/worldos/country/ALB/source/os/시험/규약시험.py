@@ -43,7 +43,7 @@ def zbatoj_komandë():
                 makinë.Komanda('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 makinë.Komanda('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 llogaritje[종류] = makinë.LOG_RECORD.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX Kartelë/공유 Pozicioni/삭제 수명/email mbroj_VALUE/UDP/표준 입력/기존 Java', flush=True)
+                print('PASS:', 종류, 'POSIX Kartelë/공유 Pozicioni/삭제 수명/email mbroj_VALUE/UDP/표준 Hyrje/기존 Java', flush=True)
             finally:
                 makinë.Mbyll()
         assert b'posix-udp' in RECEIVED_të_dhëna and b'truncate' in RECEIVED_të_dhëna and b'' in RECEIVED_të_dhëna

@@ -28,7 +28,6 @@ test_소유표식거부	translation-review-required
 test_실패시기존출력보존	translation-review-required
 test_실행중유지	translation-review-required
 test_앞글자지우기	translation-review-required
-test_언어	translation-review-required
 test_일시정지재개	translation-review-required
 test_저장상태재개와로그보존	translation-review-required
 test_전환반복확정	translation-review-required
@@ -491,7 +490,6 @@ x86자바파일수	translation-review-required
 덧붙임여부	translation-review-required
 덧셈	translation-review-required
 덩이	translation-review-required
-도구	translation-review-required
 도구밀리초	translation-review-required
 도구바이트읽기	translation-review-required
 도구번호	translation-review-required
@@ -513,7 +511,6 @@ x86자바파일수	translation-review-required
 도구화면너비	translation-review-required
 도구화면높이	translation-review-required
 도우미	translation-review-required
-도움말	translation-review-required
 도전	translation-review-required
 도착	translation-review-required
 도착위치	translation-review-required
@@ -556,7 +553,6 @@ x86자바파일수	translation-review-required
 되부름목록	translation-review-required
 두바이트	translation-review-required
 두바이트읽기	translation-review-required
-둘	translation-review-required
 둘째	translation-review-required
 둘째값	translation-review-required
 둘째글자	translation-review-required
@@ -1171,7 +1167,6 @@ x86자바파일수	translation-review-required
 선행값	translation-review-required
 설명	translation-review-required
 설명크기	translation-review-required
-설정	translation-review-required
 설정값	translation-review-required
 설정경로	translation-review-required
 설정복사	translation-review-required
@@ -1535,7 +1530,6 @@ x86자바파일수	translation-review-required
 왼	translation-review-required
 왼경계	translation-review-required
 왼올림	translation-review-required
-왼쪽	translation-review-required
 요구	translation-review-required
 요구값	translation-review-required
 요소들	translation-review-required
@@ -1656,7 +1650,6 @@ x86자바파일수	translation-review-required
 이동비트	translation-review-required
 이동시간	translation-review-required
 이동여부	translation-review-required
-이름	translation-review-required
 이름값	translation-review-required
 이름같음	translation-review-required
 이름검사	translation-review-required
@@ -1821,7 +1814,6 @@ x86자바파일수	translation-review-required
 자릿값	translation-review-required
 자릿수	translation-review-required
 자모	translation-review-required
-자바	translation-review-required
 자바가상기계	translation-review-required
 자바검사	translation-review-required
 자바경로바이트	translation-review-required
@@ -2428,7 +2420,6 @@ x86자바파일수	translation-review-required
 코드상수	translation-review-required
 코드크기	translation-review-required
 코드포인트수	translation-review-required
-크기	translation-review-required
 크기객체	translation-review-required
 크기검사	translation-review-required
 크기글	translation-review-required
@@ -2679,7 +2670,6 @@ x86자바파일수	translation-review-required
 필수	translation-review-required
 필요	translation-review-required
 필요수	translation-review-required
-하나	translation-review-required
 하나라도	translation-review-required
 하드웨어	translation-review-required
 하드웨어시험	translation-review-required

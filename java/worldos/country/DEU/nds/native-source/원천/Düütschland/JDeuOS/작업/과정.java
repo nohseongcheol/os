@@ -2,7 +2,7 @@
 package Düütschland.JDeuOS.작업;
 
 import Düütschland.JDeuOS.기억공간.쪽관리자;
-import Düütschland.JDeuOS.파일체계.파일서술자표;
+import Düütschland.JDeuOS.Dateisystem.파일서술자표;
 
 public final class 과정 {
     private final int 식별자;
@@ -51,8 +51,8 @@ public final class 과정 {
         return 종료값;
     }
 
-    public void 종료(int 값) {
-        종료값 = 값 & 0xff;
+    public void 종료(int Wert) {
+        종료값 = Wert & 0xff;
         상태 = 과정상태.종료;
     }
 

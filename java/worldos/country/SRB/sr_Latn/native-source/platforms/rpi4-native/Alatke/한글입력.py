@@ -59,8 +59,8 @@ class 한글조합:
                 첫소리,가운뎃소리,끝소리 = znakovni_podaci,'',''
                 Istorija = [('','','')]
         elif 끝소리:
-            왼쪽,RIGHT = 끝소리가르기.get(끝소리, ('',끝소리))
-            자신.Status_kôd = 첫소리,가운뎃소리,왼쪽
+            Levo,RIGHT = 끝소리가르기.get(끝소리, ('',끝소리))
+            자신.Status_kôd = 첫소리,가운뎃소리,Levo
             izvršen = 자신.SMS()
             첫소리,가운뎃소리,끝소리 = RIGHT,znakovni_podaci,''
             Istorija = [('','',''),(RIGHT,'','')]

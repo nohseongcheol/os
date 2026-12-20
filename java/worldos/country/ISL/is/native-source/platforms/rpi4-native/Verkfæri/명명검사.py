@@ -21,8 +21,8 @@ def Keyra_2():
     færibreyta_tafla = {}
     가변매개함수 = set()
     나무들 = {}
-    공용번역기들 = [gagnageymsla_rót/'compiler/컴파일러.py', gagnageymsla_rót/'compiler/기계어미리번역.py']
-    for SLÓÐ in list((verk_rót/'Verkfæri').glob('*.py')) + list((verk_rót/'예제').rglob('*.py')) + 공용번역기들:
+    공용번역기들 = [gagnageymsla_rót/'compiler/þýðandi.py', gagnageymsla_rót/'compiler/기계어미리번역.py']
+    for SLÓÐ in list((verk_rót/'Verkfæri').glob('*.py')) + list((verk_rót/'Dæmi').rglob('*.py')) + 공용번역기들:
         if SLÓÐ.name.endswith(('이름반영.py', '이름분석.py')): continue
         skrá_COUNT += 1
         나무 = ast.parse(SLÓÐ.read_text()); 나무들[SLÓÐ] = 나무
@@ -52,9 +52,9 @@ def Keyra_2():
         이전, 현재, Ferli_VALUE_færsla = Lína.split('\t')
         if not (verk_rót/현재).is_file(): 실패들.append('færa_VALUE Skrá 없음: '+현재)
         if Ferli_VALUE_færsla == '호환진입점유지' and not (verk_rót/이전).is_file(): 실패들.append('호환 færsla_P 없음: '+이전)
-    예제 = (verk_rót.parents[1]/'example/java/Netdæmi.java').read_text()
+    Dæmi = (verk_rót.parents[1]/'example/java/Netdæmi.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in Dæmi: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for SLÓÐ in sorted((verk_rót.parents[1]/'example/java').glob('*.java')):
@@ -69,14 +69,14 @@ def Keyra_2():
             실패들.append(Heiti+': Íslenska 직접 구현에 표준 hlutur_VALUE 래퍼가 남았습니다.')
     시언어예제 = (verk_rót.parents[1]/'example/c/Netdæmi.c').read_text()
     for Heiti in ('AF_INET', 'SOCK_DGRAM', 'IPPROTO_UDP', 'pk_sockaddr', 'sin_family', 'sin_port', 'sin_addr', 's_addr'):
-        if Heiti in 시언어예제: 실패들.append('C 통신 예제에 남은 표준 Heiti: '+Heiti)
+        if Heiti in 시언어예제: 실패들.append('C Samskipti 예제에 남은 표준 Heiti: '+Heiti)
     파이썬예제 = (verk_rót.parents[1]/'example/python/Netdæmi.py').read_text()
-    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python 통신 예제에 남은 표준 undantekning 직접 사용')
+    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python Samskipti 예제에 남은 표준 undantekning 직접 사용')
     머리 = (verk_rót.parents[1]/'posix-kor/arm64-native/포함/통신규약.h').read_text()
     for Heiti in ('skýið_Fjölskylda', '전문통신', '전문전송규약', '통신주소', '인터넷통신주소', 'stofna_endastöð', '자료전문보내기'):
         if re.search(r'^#define\s+'+Heiti+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 fjölvi_VALUE 사용: '+Heiti)
     자바파일수 = 0
-    for rót_VALUE in ('Uppruni', 'notandi/자바', '한국어자바'):
+    for rót_VALUE in ('Uppruni', 'notandi/Java', '한국어자바'):
         for SLÓÐ in (verk_rót/rót_VALUE).rglob('*.java'):
             자바파일수 += 1
             Uppruni = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', SLÓÐ.read_text())
@@ -112,6 +112,6 @@ def Keyra_2():
     endastaður_VALUE = verk_rót/'build/verification/naming'; endastaður_VALUE.mkdir(parents=True, exist_ok=True)
     (endastaður_VALUE/'report.json').write_text(json.dumps(LOG_lína, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: Íslenska skýrsla·Skrá SLÓÐ·호환 færsla_P·통신 예제')
+    print('PASS: Íslenska skýrsla·Skrá SLÓÐ·호환 færsla_P·Samskipti Dæmi')
 
 if __name__ == '__main__': Keyra_2()

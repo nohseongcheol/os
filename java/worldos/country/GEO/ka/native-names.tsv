@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_სიტყვა	functional-proposal
+test_언어	test_ენა	functional-proposal
 가닥	თემა_მნიშვნელობა	functional-proposal
 가닥객체	თემა_ობიექტი	functional-proposal
 가닥대상	თემა_მიზანი	functional-proposal
@@ -18,12 +20,14 @@ original	localized	status
 가상주소	ვირტუალური_მისამართი	functional-proposal
 가상표시장치	ვირტუალური_ჩვენება	functional-proposal
 가상호출	ვირტუალური_ზარი	functional-proposal
+가운데	შუა	functional-proposal
 가지	განშტოება_მნიშვნელობა	functional-proposal
 감시	მონიტორი_მნიშვნელობა	functional-proposal
 감시경로	მონიტორი_მდებარეობა	functional-proposal
 값	მნიშვნელობა	functional-proposal
 값269	მნიშვნელობა_269	functional-proposal
 값길이	მნიშვნელობა_სიგრძე	functional-proposal
+개발	განვითარება	functional-proposal
 개인설정	პირადი_პარამეტრები	functional-proposal
 개인쪽	პირადი_გვერდი	functional-proposal
 개인쪽만들기	შექმნა_პირადი_გვერდი	functional-proposal
@@ -32,6 +36,9 @@ original	localized	status
 객체	ობიექტი_მნიშვნელობა	functional-proposal
 객체참조	ობიექტი_ცნობარები	functional-proposal
 갱신	განახლება	functional-proposal
+거리	დაშორება	functional-proposal
+거부	უარყოფა	functional-proposal
+거짓	ცრუ	functional-proposal
 검사식	შემოწმება_ლოგიკური_ფრაზა	functional-proposal
 검사자리	შემოწმება_პოზიცია	functional-proposal
 검증	შემოწმება	functional-proposal
@@ -47,6 +54,7 @@ original	localized	status
 결과경로	გაზომვა_მდებარეობა	functional-proposal
 결과자료	გაზომვა_მონაცემები	functional-proposal
 겹	გადაფარვა_მნიშვნელობა	functional-proposal
+경계	მიჯნა	functional-proposal
 경로	გეზი	functional-proposal
 경로검사	შემოწმება_მდებარეობა	functional-proposal
 경로길이	მდებარეობა_სიგრძე	functional-proposal
@@ -59,12 +67,15 @@ original	localized	status
 경로이름	მდებარეობა_სახელი	functional-proposal
 경로인수	მდებარეობა_არგუმენტი	functional-proposal
 경로확인	შემოწმება_მდებარეობა_f98b46e1	functional-proposal
+계산	ანგარიში	functional-proposal
+계속	გაგრძელება	functional-proposal
 계승	ფაქტორიალი	functional-proposal
 계층	შრე_მნიშვნელობა	functional-proposal
 고객	კლიენტი_მნიშვნელობა	functional-proposal
 고르기	არჩევა_ელემენტი	functional-proposal
 고리	ციკლი_მნიშვნელობა_201e2521	functional-proposal
 고리준비	მომზადება_ციკლი	functional-proposal
+고유	უნიკალური	functional-proposal
 공개목록	ექსპორტი_ცხრილი	functional-proposal
 공개하기	გამოქვეყნება_შენატანი	functional-proposal
 과정	პროცესი_მნიშვნელობა	functional-proposal
@@ -115,6 +126,7 @@ original	localized	status
 글바이트	ტექსტი_ბაიტი	functional-proposal
 글보내기	SMS_ის_გაგზავნა	functional-proposal
 글상자	ტექსტის_არე	functional-proposal
+글쇠	კლავიში	functional-proposal
 글쇠기호	კლავიში_სიმბოლო	functional-proposal
 글쇠넣기	არხი_კლავიში	functional-proposal
 글쇠누르기	დაჭერა_კლავიში	functional-proposal
@@ -172,6 +184,8 @@ original	localized	status
 길이주소	სიგრძე_მისამართი	functional-proposal
 길이포인터	სიგრძე_კურსორი	functional-proposal
 깃발	დანიშვნა_მნიშვნელობა	functional-proposal
+깊이	სიღრმე	functional-proposal
+까닭	მიზეზი	functional-proposal
 꺼내기	საფოსტო_ოფისის_პროტოკოლი_მნიშვნელობა	functional-proposal
 꼬리	დაბოლოება_მნიშვნელობა	functional-proposal
 꼬리표들	ტეგები_სია	functional-proposal
@@ -190,7 +204,10 @@ original	localized	status
 끝점	დასასრული_პტ	functional-proposal
 끝주소	დასასრული_მისამართი	functional-proposal
 끼워넣기	ჩასმა	functional-proposal
+나누기	გაყოფა	functional-proposal
 나눔	გაყოფა_გაზომვა	functional-proposal
+나라	ქვეყანა	functional-proposal
+나중에	მოგვიანებით	functional-proposal
 내려받기	ჩამოტვირთვა	functional-proposal
 내보낼함수	ექსპორტი_მეთოდი	functional-proposal
 내부값	ლოკალური	functional-proposal
@@ -198,12 +215,16 @@ original	localized	status
 내용길이	შიგთავსი_სიგრძე	functional-proposal
 내용시작	შიგთავსი_დაწყება	functional-proposal
 내용자료	დატვირთვა_მონაცემები	functional-proposal
+너비	სიგანე	functional-proposal
 넘침	გადავსება_მნიშვნელობა	functional-proposal
 넘침여부	გადავსება	functional-proposal
+넷째	მეოთხე	functional-proposal
+높이	სიმაღლე	functional-proposal
 누르기	დაწკაპუნება_ღილაკი	functional-proposal
 누름	დაჭერა_მნიშვნელობა	functional-proposal
 다리	ხიდი_მნიშვნელობა	functional-proposal
 다리형	ხიდი_აკრეფა	functional-proposal
+다섯째	მეხუთე	functional-proposal
 다음	შემდეგი_ელემენტი	functional-proposal
 다음가닥	შემდეგი_თემა	functional-proposal
 다음과정	შემდეგი_პროცესი	functional-proposal
@@ -230,6 +251,8 @@ original	localized	status
 대화	ინტერაქტიული_სესია	functional-proposal
 대화허용	ნების_დართვა_ინტერაქტიული	functional-proposal
 대화형	ინტერაქტიული	functional-proposal
+더하기	პლუსი	functional-proposal
+덧셈	მიმატება	functional-proposal
 도구	ხელსაწყოები	functional-proposal
 도구글자	ხელსაწყო_სიმბოლო	functional-proposal
 도구닫기	ხელსაწყო_დახურვა	functional-proposal
@@ -255,8 +278,11 @@ original	localized	status
 되돌림변경	მოქმედების_გაუქმება_ცვლილებები	functional-proposal
 되돌림자료	მოქმედების_გაუქმება_მონაცემები	functional-proposal
 되돌림저장	საკონტროლო_წერტილი	functional-proposal
+둘	ორი	functional-proposal
+둘째	მეორე	functional-proposal
 뒤	უკან_მნიშვნელობა	functional-proposal
 뒤길이	უკან_მნიშვნელობა_სიგრძე	functional-proposal
+뒤로	წინა	functional-proposal
 뒤형	უკან_მნიშვნელობა_აკრეფა	functional-proposal
 들어가기	შეყვანა	functional-proposal
 등록	დარეგისტრირება_შენატანი	functional-proposal
@@ -264,6 +290,7 @@ original	localized	status
 라이브러리	ბიბლიოთეკა	functional-proposal
 라이선스검토	ლიცენზირება_განხილვა	functional-proposal
 로그	ჟურნალი_მნიშვნელობა	functional-proposal
+마감	ბოლო_ვადა	functional-proposal
 마디	კვანძი_მნიშვნელობა	functional-proposal
 마디이름	კვანძი_სახელი	functional-proposal
 마련	გამოყოფა_მნიშვნელობა	functional-proposal
@@ -341,6 +368,8 @@ original	localized	status
 묶음끝	ჯგუფი_დასასრული	functional-proposal
 묶음도구	არქივი_ხელსაწყო	functional-proposal
 묶음수	ჯგუფი_ზომის_შეცვლა	functional-proposal
+문맥	კონტექსტი	functional-proposal
+문서	დოკუმენტაცია	functional-proposal
 문서관리	დოკუმენტი_მმართველი	functional-proposal
 문자값	სიმბოლოს_კოდი	functional-proposal
 문자단말	ტექსტი_ტერმინალი	functional-proposal
@@ -359,6 +388,7 @@ original	localized	status
 문자자료	სიმბოლო_ბუფერი	functional-proposal
 문자화면	სიმბოლო_ჩვენება	functional-proposal
 문장	ბრძანება_მნიშვნელობა	functional-proposal
+밀리초	მილიწამი	functional-proposal
 밀어올리기	გადაადგილება	functional-proposal
 바꾸기	ჩანაცვლება_მნიშვნელობა	functional-proposal
 바로가기	მალსახმობი_მნიშვნელობა	functional-proposal
@@ -378,6 +408,7 @@ original	localized	status
 받음	მიღება_კავშირი	functional-proposal
 방송	მაუწყებლობა_მნიშვნელობა	functional-proposal
 방식	მეთოდი_რეჟიმი	functional-proposal
+방향	მიმართულება	functional-proposal
 배열	მასივი_მნიშვნელობა	functional-proposal
 배열길이	მასივი_სიგრძე	functional-proposal
 배열돌려주기	დაბრუნება_მასივი	functional-proposal
@@ -395,6 +426,7 @@ original	localized	status
 배치정책	განლაგება_წესები	functional-proposal
 배치조건	განლაგება_პირობა	functional-proposal
 배치참조	განლაგება_ცნობარები	functional-proposal
+배포	განაწილება	functional-proposal
 번역	თარგმნა_წყარო	functional-proposal
 번역단위	თარგმნა_გაკვეთილი	functional-proposal
 번역오류	თარგმნა_შეცდომა	functional-proposal
@@ -404,7 +436,9 @@ original	localized	status
 벡터	ვექტორი_მნიშვნელობა	functional-proposal
 변경	შეცვლა_მნიშვნელობა	functional-proposal
 변경들	ცვლილებები_სია	functional-proposal
+변수	ცვლადი	functional-proposal
 변위	ოფსეტი_მნიშვნელობა	functional-proposal
+변환	გარდაქმნა	functional-proposal
 별명	მეტსახელი_მნიშვნელობა	functional-proposal
 보고	ანგარიში_მნიშვნელობა	functional-proposal
 보기	ხედი_მნიშვნელობა	functional-proposal
@@ -477,8 +511,10 @@ original	localized	status
 빌드	აწყობა_სისტემა	functional-proposal
 빌드경로	აწყობა_მდებარეობა	functional-proposal
 빌드하기	აწყობა	functional-proposal
+빼기	მინუსი	functional-proposal
 뿌리	ფესვი_მნიშვნელობა	functional-proposal
 뿌리주소	ფესვი_მისამართი	functional-proposal
+사각형	მართკუთხედი	functional-proposal
 사건	მოვლენა	functional-proposal
 사건들	მოვლენები_სია	functional-proposal
 사건목록	მოვლენა_სია	functional-proposal
@@ -544,15 +580,20 @@ original	localized	status
 상태열	სტატუსი_რიგი	functional-proposal
 상태포트	სტატუსი_პორტი	functional-proposal
 상호통신망등록	დარეგისტრირება_ინტერნეტ_პროტოკოლი	functional-proposal
+새라이브러리	ახალი_ბიბლიოთეკა	functional-proposal
+새이름	ახალი_სახელი	functional-proposal
+색	ფერი	functional-proposal
 색인	ძებნა_ინდექსი	functional-proposal
 생성	დაგენერირება	functional-proposal
 서버	სერვერი_მნიშვნელობა	functional-proposal
 서버연결접속번호	სერვერი_ნაკადი_პორტი	functional-proposal
 서버원문	სერვერი_წყარო	functional-proposal
 서식	ფორმატი	functional-proposal
+선언	დეკლარაცია	functional-proposal
 선택	მონიშნული_ობიექტი_მნიშვნელობა	functional-proposal
 선택기	სელექტორი_a916db4e	functional-proposal
 선택사항	ვარიანტები	functional-proposal
+설명	აღწერილობა	functional-proposal
 설정	პარამეტრები	functional-proposal
 설정값	პარამეტრები_მნიშვნელობა	functional-proposal
 설정경로	პარამეტრები_მდებარეობა	functional-proposal
@@ -563,10 +604,12 @@ original	localized	status
 설정확인	გადამოწმება_პარამეტრები	functional-proposal
 설치	ინსტალაცია_მნიშვნელობა	functional-proposal
 설치경로	ინსტალაცია_მდებარეობა	functional-proposal
+성공	წარმატება	functional-proposal
 세로	ვერტიკალური_პოზიცია	functional-proposal
 세로이동	ვერტიკალური	functional-proposal
 세로좌표	Y_ღილაკი_კოორდინატი	functional-proposal
 셈통	მრიცხველი_მნიშვნელობა	functional-proposal
+셋째	მესამე	functional-proposal
 셸	გარემო	functional-proposal
 셸대기중	გარემო_ლოდინი	functional-proposal
 셸도구	გარემო_ხელსაწყოები	functional-proposal
@@ -580,6 +623,8 @@ original	localized	status
 소유	მფლობელი_მნიშვნელობა	functional-proposal
 소유자	მფლობელი_ობიექტი	functional-proposal
 소유종	მფლობელი	functional-proposal
+소켓	სოკეტი	functional-proposal
+속도	სიჩქარე	functional-proposal
 속성	ატრიბუტი_მნიშვნელობა	functional-proposal
 속성값	ატრიბუტი_მონაცემები	functional-proposal
 속성들	ატრიბუტები	functional-proposal
@@ -593,6 +638,7 @@ original	localized	status
 수동연결	სახელმძღვანელო_კავშირი	functional-proposal
 수동연결준비	მომზადება_სახელმძღვანელო_კავშირი	functional-proposal
 수문자	ციფრი_სიმბოლო	functional-proposal
+수정	შეცვლა	functional-proposal
 순서	დახარისხების_თანმიმდევრობა_მნიშვნელობა	functional-proposal
 순서들	დახარისხების_თანმიმდევრობა_სია	functional-proposal
 순환	ციკლი_მნიშვნელობა	functional-proposal
@@ -657,6 +703,7 @@ original	localized	status
 쓰기위치	ჩაწერა_პოზიცია_e46f1261	functional-proposal
 씨앗	საწყისი_მნიშვნელობის_მინიჭება_მნიშვნელობა	functional-proposal
 씨앗상태	საწყისი_მნიშვნელობის_მინიჭება_სტატუსი	functional-proposal
+아래	ქვემოთ	functional-proposal
 아이피	IP_მისამართი	functional-proposal
 안내	წასაკითხი_ფაილი_eb81d7d9	functional-proposal
 안내문	მოთხოვნა	functional-proposal
@@ -687,6 +734,7 @@ original	localized	status
 연결끊기	გათიშვა	functional-proposal
 연결다리	ხიდი	functional-proposal
 연결닫기	დახურვა_კავშირი	functional-proposal
+연결됨	შეერთებული	functional-proposal
 연결장치	კავშირი_მობილური	functional-proposal
 연결접속번호	გადაცემის_მართვის_პროტოკოლი_პორტი	functional-proposal
 연결제어	კავშირი_მართვა	functional-proposal
@@ -702,15 +750,18 @@ original	localized	status
 영상	ნახატი_მნიშვნელობა	functional-proposal
 영상끝	ნახატი_დასასრული_მისამართი	functional-proposal
 영상만들기	შექმნა_ნახატი	functional-proposal
+예제	მაგალითები	functional-proposal
 오류	შეცდომა	functional-proposal
 오류값	შეცდომის_კოდი	functional-proposal
 오류참조	შეცდომა_ცნობარები	functional-proposal
+오른쪽	მარჯვენა	functional-proposal
 올리기	ატვირთვა_ფაილები	functional-proposal
 올릴이름	ატვირთვა_სახელი	functional-proposal
 올릴자료	ატვირთვა_მონაცემები	functional-proposal
 옮기기	ძებნა_პოზიცია	functional-proposal
 완충공간	ბუფერი_საცავი	functional-proposal
 완충크기	ბუფერი_ზომის_შეცვლა	functional-proposal
+왼쪽	მარცხენა	functional-proposal
 요소	ელემენტი_მნიშვნელობა	functional-proposal
 요약	რეზიუმე_მნიშვნელობა	functional-proposal
 우편자료	საფოსტო_ყუთი_მონაცემები	functional-proposal
@@ -745,6 +796,8 @@ original	localized	status
 원소형식	კომპონენტი	functional-proposal
 원천	მოძველებული_წყარო	functional-proposal
 원천파일	მოძველებული_წყარო_ფაილები	functional-proposal
+웹	ვები	functional-proposal
+위	ზემოთ	functional-proposal
 위치	პოზიცია	functional-proposal
 위치값	პოზიცია_მნიშვნელობა	functional-proposal
 위치옮기기	გადატანა_პოზიცია	functional-proposal
@@ -758,6 +811,7 @@ original	localized	status
 유형	აკრეფა_კატეგორია	functional-proposal
 유효무리식별자	ეფექტური_ჯგუფი_იდენტიფიკატორი	functional-proposal
 유효사용자식별자	ეფექტური_მომხმარებელი_იდენტიფიკატორი	functional-proposal
+음수	უარყოფითი	functional-proposal
 응답	პასუხი	functional-proposal
 응답길이	პასუხი_სიგრძე	functional-proposal
 응답보내기	გაგზავნა_პასუხი	functional-proposal
@@ -787,6 +841,8 @@ original	localized	status
 이름형식	სახელი_ფორმატი	functional-proposal
 이미지	აწყობა_ნახატი	functional-proposal
 이용허락파일	ლიცენზირება	functional-proposal
+이후	შემდეგ	functional-proposal
+인수	არგუმენტები	functional-proposal
 인수기억	არგუმენტი_მეხსიერება	functional-proposal
 인수목록	არგუმენტი_სია	functional-proposal
 인수바이트	არგუმენტი_ბაიტი	functional-proposal
@@ -808,6 +864,7 @@ original	localized	status
 읽기작업	წამკითხველი	functional-proposal
 읽기전용	მხოლოდ_კითხვადი_მნიშვნელობა	functional-proposal
 읽기전용값	მხოლოდ_კითხვადი_კოდექსი	functional-proposal
+입력줄	შეყვანის_ხაზი	functional-proposal
 입력칸	ტექსტური_ველი	functional-proposal
 입출력	შეტანა_გამოტანა	functional-proposal
 잇기	ბმული_მნიშვნელობა	functional-proposal
@@ -831,6 +888,7 @@ original	localized	status
 자리	პოზიცია_ინდექსი	functional-proposal
 자리값	ინდექსი_მნიშვნელობა	functional-proposal
 자릿값	ციფრი	functional-proposal
+자바	ჯავა	functional-proposal
 자식	ბავშვი_მნიშვნელობა	functional-proposal
 자식공간	ბავშვი_სივრცე	functional-proposal
 자식식별자	ბავშვი_იდენტიფიკატორი	functional-proposal
@@ -884,7 +942,9 @@ original	localized	status
 접근	წვდომა_შენატანი	functional-proposal
 접근값	წვდომა_მნიშვნელობა	functional-proposal
 접근권한	უფლებები	functional-proposal
+접두	წინსართი	functional-proposal
 접속	კავშირი_e05f319b	functional-proposal
+접속번호	პორტის_ნომერი	functional-proposal
 접속설정	პროფილი	functional-proposal
 접속시각	კავშირი_დრო	functional-proposal
 접속자	კლიენტი	functional-proposal
@@ -912,7 +972,9 @@ original	localized	status
 제어문	მართვა_ბრძანება	functional-proposal
 제어연결	მართვა	functional-proposal
 제이코로스	JGeoOS	functional-proposal
+제한	ზღვარი	functional-proposal
 제한시간	დროის_შეზღუდვა	functional-proposal
+조각	ფარჩა	functional-proposal
 조건	პირობა	functional-proposal
 조회	მოთხოვნა_მნიშვნელობა	functional-proposal
 종	კლასი_განსაზღვრება	functional-proposal
@@ -920,6 +982,7 @@ original	localized	status
 종료	გასვლა_აპი	functional-proposal
 종료값	გასვლა_კოდექსი	functional-proposal
 종료정책	წესები	functional-proposal
+종류	ტიპი	functional-proposal
 종상태	კლასი_განსაზღვრება_სტატუსი	functional-proposal
 종이름	კლასი_განსაზღვრება_სახელი	functional-proposal
 종적재	დატვირთვა_კლასი_განსაზღვრება	functional-proposal
@@ -945,6 +1008,7 @@ original	localized	status
 주소길이주소	მისამართი_სიგრძე_მისამართი	functional-proposal
 주소문자	მისამართი_სიმბოლო	functional-proposal
 주소바이트	მისამართი_ბაიტი	functional-proposal
+주소범위	მისამართის_დიაპაზონი	functional-proposal
 주소변환제어	მისამართი_თარგმნა_მართვა	functional-proposal
 주소설정	ნაკრები_მისამართი	functional-proposal
 주소쓰기	ჩაწერა_მისამართი	functional-proposal
@@ -965,6 +1029,7 @@ original	localized	status
 줄쓰기	ჩაწერა_ხაზი	functional-proposal
 줄편집	ხაზი_რედაქტორი	functional-proposal
 중지	შეჩერება	functional-proposal
+지금	ახლა	functional-proposal
 지난기록	ისტორია	functional-proposal
 지역	ლოკალური_არეალი	functional-proposal
 지역값	ლოკალური_მნიშვნელობა	functional-proposal
@@ -978,6 +1043,7 @@ original	localized	status
 지역추가	დამატება_ლოკალური	functional-proposal
 지역크기	ლოკალური_ზომის_შეცვლა	functional-proposal
 지역형	ლოკალური_აკრეფა	functional-proposal
+지우기	წაშლა	functional-proposal
 지원	მხარდაჭერა_მნიშვნელობა	functional-proposal
 진입	შენატანი_პტ_მნიშვნელობა	functional-proposal
 진입점	შენატანი_პტ	functional-proposal
@@ -991,6 +1057,8 @@ original	localized	status
 쪽찾기	ძებნა_გვერდი	functional-proposal
 쪽크기	გვერდის_ზომა	functional-proposal
 쪽표	გვერდი_ცხრილი	functional-proposal
+차이	სხვაობა	functional-proposal
+참	ჭეშმარიტი	functional-proposal
 참조	ცნობარები	functional-proposal
 참조이름	ცნობარები_სახელი	functional-proposal
 참조파일	ცნობარები_ფაილი	functional-proposal
@@ -1014,14 +1082,19 @@ original	localized	status
 처리	პროცესი_მნიშვნელობა_შენატანი	functional-proposal
 처리방식	პროცესი_რეჟიმი	functional-proposal
 첨자	ქვედა_ინდექსი_მნიშვნელობა	functional-proposal
+첫째	პირველი	functional-proposal
 체계	ოპერაციული_სისტემა_მნიშვნელობა	functional-proposal
 체계도구	სისტემა_ხელსაწყო	functional-proposal
 체계이름	სისტემა_სახელი	functional-proposal
 체계조회	მოთხოვნა_სისტემა	functional-proposal
+초	წამი	functional-proposal
 초기화	ინიციალიზება	functional-proposal
 초점	ფოკუსი	functional-proposal
 초점요소	ფოკუსირებული	functional-proposal
 최근	ბოლოდროინდელი_მნიშვნელობა	functional-proposal
+최대	მაქსიმუმი	functional-proposal
+최소	მინიმუმი	functional-proposal
+출력	გამოტანა	functional-proposal
 출력파일	გამონატანი_ფაილი	functional-proposal
 취소	გაუქმება_ოპერაცია	functional-proposal
 층	შრე_ინდექსი	functional-proposal
@@ -1041,6 +1114,7 @@ original	localized	status
 커널해시	ბირთვი_ჰეში	functional-proposal
 커서	კურსორი_მნიშვნელობა	functional-proposal
 컴파일	აწყობა_წყარო	functional-proposal
+컴파일러	კომპილატორი	functional-proposal
 코드	კოდექსი_მნიშვნელობა	functional-proposal
 코드길이	კოდექსი_სიგრძე	functional-proposal
 코드상수	კოდექსი_მუდმივა	functional-proposal
@@ -1090,6 +1164,7 @@ original	localized	status
 통과	გადაცემა_მნიშვნელობა	functional-proposal
 통로	არხი_შენატანი	functional-proposal
 통로번호	არხი	functional-proposal
+통신	კომუნიკაცია	functional-proposal
 통신기억	ქსელი_მეხსიერება	functional-proposal
 통신다리	ქსელი_ხიდი	functional-proposal
 통신다리항목	ქსელი_ხიდი_შენატანი	functional-proposal
@@ -1115,6 +1190,7 @@ original	localized	status
 통신제어블록	გადაცემა_მართვა_დაბლოკვა	functional-proposal
 통신주소묶기	მიბმა_მისამართი	functional-proposal
 통신창구	ქსელი_პორტი	functional-proposal
+특수	სპეციალური	functional-proposal
 특수문자	სპეციალური_სიმბოლო	functional-proposal
 틀	ჩარჩო_ინდექსი	functional-proposal
 틀명령	ჩარჩო_ინსტრუქცია	functional-proposal
@@ -1123,6 +1199,7 @@ original	localized	status
 틀처리	პროცესი_ჩარჩო	functional-proposal
 틀초기화	ინიციალიზება_ჩარჩო	functional-proposal
 틀함수	ჩარჩო_მეთოდი	functional-proposal
+파이썬	პითონი	functional-proposal
 파일	ფაილი	functional-proposal
 파일객체열기	გახსნა_ფაილი_ობიექტი	functional-proposal
 파일기술자	ფაილი_სახელური	functional-proposal
@@ -1166,6 +1243,7 @@ original	localized	status
 파일호출	ფაილი_ზარები	functional-proposal
 파일흐름호출	ფაილი_ნაკადი_ზარი	functional-proposal
 판	ვერსია_მნიშვნელობა	functional-proposal
+판번호	ვერსია	functional-proposal
 판이름	ვერსია_სახელი	functional-proposal
 패턴	ნიმუში_მნიშვნელობა	functional-proposal
 편집	რედაქტირება_მნიშვნელობა	functional-proposal
@@ -1194,6 +1272,7 @@ original	localized	status
 폴더찾기	ძებნა_საქაღალდე	functional-proposal
 표	ძებნა_ცხრილი	functional-proposal
 표검사	შემოწმება_ცხრილი	functional-proposal
+표기	ნოტაცია	functional-proposal
 표시	ჩვენება_მნიშვნელობა	functional-proposal
 표시장치	მონიტორი	functional-proposal
 표시화소	ჩვენება_პიქსელი	functional-proposal
@@ -1210,10 +1289,13 @@ original	localized	status
 프로그램머리크기	აპი_ზედა_კოლონტიტული_ზომის_შეცვლა	functional-proposal
 프로그램머리항목크기	აპი_ზედა_კოლონტიტული_შენატანი_ზომის_შეცვლა	functional-proposal
 프로그램실행	სერია_აპი	functional-proposal
+플래그	ალმები	functional-proposal
 필드	ველი_მნიშვნელობა	functional-proposal
 필드상수	ველი_მუდმივა	functional-proposal
 필드이름	ველის_დასახელება	functional-proposal
+하나	ერთი	functional-proposal
 한국	საქართველო	functional-proposal
+한쌍	წყვილი	functional-proposal
 할당	გამოყოფა_საცავი	functional-proposal
 할당마당	დატვირთვა_არენა	functional-proposal
 할일	დავალება_მოქმედება	functional-proposal
@@ -1236,6 +1318,7 @@ original	localized	status
 함수코드	მეთოდი_კოდექსი	functional-proposal
 함수형	მეთოდი_აკრეფა	functional-proposal
 함수호출	ზარი_მეთოდი	functional-proposal
+합	ჯამი	functional-proposal
 항목	შენატანი_მნიშვნელობა	functional-proposal
 항목시작	შენატანი_დაწყება	functional-proposal
 항목자리	შენატანი_პოზიცია	functional-proposal
@@ -1265,6 +1348,7 @@ original	localized	status
 호스트시작	მასპინძელი_ჩატვირთვა	functional-proposal
 호스트주소	მასპინძელი_მისამართი	functional-proposal
 호출틀	ჩარჩო	functional-proposal
+화면	ეკრანი	functional-proposal
 화면갈무리	ეკრანის_ამოჭრა	functional-proposal
 화면마당	სამუშაო_დაფა	functional-proposal
 화면요소	ვიჯეტი	functional-proposal

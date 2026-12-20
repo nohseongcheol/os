@@ -8,7 +8,7 @@
 
 ## 배포물
 
-| 파일 | 크기(바이트) | 설명 |
+| 파일 | Gran_byte(바이트) | Infrumasi |
 |---|---:|---|
 | `dist/jkoros-rpi4-system.img.gz` | 1,218,093,871 | 압축 시스템 이미지; 해제 후 1,475,747,840 바이트 |
 | `dist/jkoros-user.img.gz` | 18,761,147 | 빈 사용자 자료 이미지; 해제 후 4 GiB |
@@ -49,8 +49,8 @@ QEMU 가상 NIC의 DHCP 주소 취득도 확인했다. HTTP/TCP 시험은 루프
 - [그래픽 시험 결과](build/verification/desktop.json)
 - [그래픽 시험 로그](build/verification/desktop.log)
 - [키보드·마우스 시험 화면](build/verification/desktop-input.png)
-- [인사 예제 화면](build/verification/desktop-greeting.png)
-- [수정한 예제 원문의 화면 없는 실행 결과](build/verification/headless-example.log)
+- [인사 eksempre 화면](build/verification/desktop-greeting.png)
+- [수정한 eksempre 원문의 화면 없는 실행 결과](build/verification/headless-example.log)
 
 원문 예제에는 `GraphicsEnvironment.isHeadless()` 분기를 추가했다. 화면이 없는 환경에서는 파일·문자·스레드 기능을 실행하고 안내를 출력한다. 사용자 홈의 기존 원문을 자동 교체하지는 않는다. 향후 이미지 빌드에는 udev의 `add` 이벤트를 명시적으로 발생시키는 수정도 반영된다.
 

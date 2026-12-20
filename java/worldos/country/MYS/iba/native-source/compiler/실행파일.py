@@ -39,9 +39,9 @@ def 클래스이름(path):
     try:
         name = pool[pool[r.수('H')]]
     except (IndexError, TypeError):
-        raise 컴파일오류('잘못된 클래스 이름 참조')
+        raise 컴파일오류('잘못된 클래스 nama 참조')
     if not isinstance(name, str) or any(p in ('', '.', '..') for p in name.split('/')) or '\\' in name:
-        raise 컴파일오류('잘못된 클래스 이름')
+        raise 컴파일오류('잘못된 클래스 nama')
     return name
 
 
@@ -55,7 +55,7 @@ def 만들기(args):
     from 컴파일러 import 컴파일오류
     output = Path(args.output).absolute()
     if ':' in str(output):
-        raise 컴파일오류('실행 파일 경로에는 Java 클래스 경로 구분자인 콜론(:)을 사용할 수 없음')
+        raise 컴파일오류('실행 Fail 경로에는 Java 클래스 경로 구분자인 콜론(:)을 사용할 수 없음')
     if output.is_symlink():
         raise 컴파일오류('출력은 심볼릭 링크일 수 없음')
     inputs = [Path(p).resolve() for p in args.sources]
@@ -68,7 +68,7 @@ def 만들기(args):
     if args.export:
         raise 컴파일오류('openjdk 실행 파일은 자체 커널 ABI 내보내기를 지원하지 않음')
     if not args.entry or args.entry.startswith('-') or '/' in args.entry:
-        raise 컴파일오류('진입점은 public static void main(String[])을 가진 클래스 이름')
+        raise 컴파일오류('진입점은 public static void main(String[])을 가진 클래스 nama')
     output.parent.mkdir(parents=True, exist_ok=True)
     bundle = output.with_name(output.name + '.app')
     if bundle.exists() and not (bundle / 'jkoros-application.json').is_file():
@@ -149,4 +149,4 @@ def 만들기(args):
             if old.exists():
                 old.rename(bundle)
             raise
-    print('OpenJDK 실행 파일 생성: {} (함께 이동: {})'.format(output, bundle))
+    print('OpenJDK 실행 Fail 생성: {} (함께 이동: {})'.format(output, bundle))

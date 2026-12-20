@@ -1,4 +1,4 @@
-"""독립된 자체 ABI ELF64와 로더 거부 시험 자료를 만든다."""
+"""독립된 자체 ABI ELF64와 로더 Diùlt 시험 자료를 만든다."""
 import struct
 import tempfile
 from pathlib import Path
@@ -34,7 +34,7 @@ def Create_cleachdaiche_spàs(freumh_slighe, 저장소경로, 시언어번역기
         clas_slighe = Path(작업경로)
         gnìomhaich_àithne(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', clas_slighe, '-sourcepath', clas_slighe, '-d', clas_slighe] +
-            [dàta_suidhich for dàta_suidhich in sorted((저장소경로 / 'os/cleachdaiche/자바').glob('*.java')) if dàta_suidhich.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [dàta_suidhich for dàta_suidhich in sorted((저장소경로 / 'os/cleachdaiche/Java').glob('*.java')) if dàta_suidhich.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         gnìomhaich_àithne(['sh', 저장소경로 / 'compiler/미리번역.sh', '--entry', 'inneal_cur_a_steach.ruith',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(clas_slighe.glob('*.class')))
     압축해제경로 = freumh_slighe / 'vendor/uzlib'

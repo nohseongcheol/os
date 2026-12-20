@@ -27,7 +27,7 @@ public final class 개입중단관리자 {
         return 처리기 == null ? 저장된쌓임주소 : 처리기.처리(저장된쌓임주소);
     }
 
-    public void 활성화() {
+    public void Kghonakalisa() {
         활성 = true;
     }
 

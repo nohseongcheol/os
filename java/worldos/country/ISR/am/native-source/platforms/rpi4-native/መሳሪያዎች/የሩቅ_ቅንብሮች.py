@@ -47,7 +47,7 @@ def አዘጋጅ_9ce364fc(አሳይ_ስር=አሳይ_ስር):
     # The native DES code must always receive exactly eight bytes, even for "".
     화면열쇠 = 화면암호[:8].ljust(8, b'\0')
     def ድርድር_እሴት(ስም, እሴት):
-        return 'static const unsigned char '+ስም+'[] = {'+','.join(str(수) for 수 in እሴት)+'};\n'
+        return 'static const unsigned char '+ስም+'[] = {'+','.join(str(ቁጥር) for ቁጥር in እሴት)+'};\n'
     머리 = ድርድር_እሴት('መሳሪያ_ቁልፍ', ቁልፍ_እሴት.read_bytes())
     머리 += ድርድር_እሴት('ሼል_የይለፍ_ቃል_ማጠቃለያ', hashlib.sha256(ሼል_የይለፍ_ቃል).digest())
     머리 += ድርድር_እሴት('화면암호', 화면열쇠)

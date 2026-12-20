@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 정적 IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** Statično IPv4/ARP/UDP. Maksimum 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class Mreža_stek {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int Mreža_maska = 0xffffff00; /* ip.conf:NETMASK */
@@ -140,9 +140,9 @@ public final class Mreža_stek {
         int Dalje_stavka = (adresa & Mreža_maska) == (내주소 & Mreža_maska) ? adresa : mrežni_prolaz_VALUE;
         if (Dalje_stavka == 찾은주소) return 0;
         찾을주소 = Dalje_stavka;
-        int koristiti = uređaj_VALUE.밀리초(), Dalje_zahtev = koristiti;
-        while (uređaj_VALUE.밀리초() - koristiti < 1000) {
-            if (uređaj_VALUE.밀리초() - Dalje_zahtev >= 0) { zahtev_adresa(Dalje_stavka); Dalje_zahtev += 300; }
+        int koristiti = uređaj_VALUE.milisekunda(), Dalje_zahtev = koristiti;
+        while (uređaj_VALUE.milisekunda() - koristiti < 1000) {
+            if (uređaj_VALUE.milisekunda() - Dalje_zahtev >= 0) { zahtev_adresa(Dalje_stavka); Dalje_zahtev += 300; }
             verifikovati();
             if (찾은주소 == Dalje_stavka) return 0;
             uređaj_VALUE.잠시양보();
@@ -173,7 +173,7 @@ public final class Mreža_stek {
     static int primiti(int pokazivač_VALUE, int[] podaci, int kapacitet_VALUE, int 제한) {
         int 칸 = INDEX(pokazivač_VALUE);
         if (칸 < 0) return -9;
-        int koristiti = uređaj_VALUE.밀리초();
+        int koristiti = uređaj_VALUE.milisekunda();
         while (true) {
             verifikovati();
             int 길이 = 받은길이[칸];
@@ -184,7 +184,7 @@ public final class Mreža_stek {
                 return 길이;
             }
             if (제한 == 0) return -11;
-            if (uređaj_VALUE.밀리초() - koristiti >= 제한) return -110;
+            if (uređaj_VALUE.milisekunda() - koristiti >= 제한) return -110;
             uređaj_VALUE.잠시양보();
         }
     }

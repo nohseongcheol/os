@@ -47,7 +47,7 @@ def Pripraviť(akcia_koreň=akcia_koreň):
     # The native DES code must always receive exactly eight bytes, even for "".
     화면열쇠 = 화면암호[:8].ljust(8, b'\0')
     def pole_VALUE(Názov, VALUE):
-        return 'static const unsigned char '+Názov+'[] = {'+','.join(str(수) for 수 in VALUE)+'};\n'
+        return 'static const unsigned char '+Názov+'[] = {'+','.join(str(číslo) for číslo in VALUE)+'};\n'
     머리 = pole_VALUE('telefón_Kľúč', Kľúč_VALUE.read_bytes())
     머리 += pole_VALUE('셸암호요약', hashlib.sha256(셸암호).digest())
     머리 += pole_VALUE('화면암호', 화면열쇠)

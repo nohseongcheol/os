@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 نفاذ_کریں_حکم, ناکامی_قدر/ذریعہ_قدر 경계 시험."""
+"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 نفاذ_کریں_حکم, ناکامی_قدر/ذریعہ_قدر حلقہ 시험."""
 import argparse
 import hashlib
 import json

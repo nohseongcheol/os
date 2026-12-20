@@ -54,11 +54,11 @@ def 해상도시험(너비, 높이, 결과경로):
         Ìjìnnà_iye.sendall(struct.pack('>BBHHHH', 3, 0, 0, 0, 너비, 높이))
         íyàwòrán_iye = Image.new('RGB', (너비, 높이)); ìsọ̀rí_iye_9285603e = 0
         while True:
-            종류 = 정확한값(Ìjìnnà_iye, 1)[0]
-            if 종류 == 2: continue
-            if 종류 == 3:
+            ẹka = 정확한값(Ìjìnnà_iye, 1)[0]
+            if ẹka == 2: continue
+            if ẹka == 3:
                 gígùn_iye = struct.unpack('>I', 정확한값(Ìjìnnà_iye, 7)[3:])[0]; 정확한값(Ìjìnnà_iye, gígùn_iye); continue
-            assert 종류 == 0, 종류
+            assert ẹka == 0, ẹka
             개수 = struct.unpack('>H', 정확한값(Ìjìnnà_iye, 3)[1:])[0]
             for _ in range(개수):
                 가로, 세로, 폭, gígùn_iye, pípàrokò_iye = struct.unpack('>HHHHi', 정확한값(Ìjìnnà_iye, 12))
@@ -69,12 +69,12 @@ def 해상도시험(너비, 높이, 결과경로):
                 assert ìsọ̀rí_iye_9285603e == 너비*높이, ìsọ̀rí_iye_9285603e
                 return íyàwòrán_iye
 
-    def ṣàyẹ̀wò_píkísẹ̀(ibi_ìtọ́kasí_iye, 색):
+    def ṣàyẹ̀wò_píkísẹ̀(ibi_ìtọ́kasí_iye, ní_àwọ̀):
         마감 = time.monotonic()+10
         while True:
             íyàwòrán_iye = bitmap_àwòrán()
-            if íyàwòrán_iye.getpixel(ibi_ìtọ́kasí_iye) == 색: return íyàwòrán_iye
-            if time.monotonic() > 마감: raise AssertionError((ibi_ìtọ́kasí_iye, íyàwòrán_iye.getpixel(ibi_ìtọ́kasí_iye), 색))
+            if íyàwòrán_iye.getpixel(ibi_ìtọ́kasí_iye) == ní_àwọ̀: return íyàwòrán_iye
+            if time.monotonic() > 마감: raise AssertionError((ibi_ìtọ́kasí_iye, íyàwòrán_iye.getpixel(ibi_ìtọ́kasí_iye), ní_àwọ̀))
 
     def fífi_ẹ̀dà_fáìlì_ṣọwọ́_Àwọn_fáìlì(Orúkọ, détà): ṣàgbélọ_iye.storbinary('STOR '+Orúkọ, io.BytesIO(détà))
 
@@ -92,7 +92,7 @@ def 해상도시험(너비, 높이, 결과경로):
         Ìjìnnà_iye.sendall(b'\0\0\0\0'+struct.pack('>BBBBHHHBBB3x', 32, 24, 0, 1, 255, 255, 255, 16, 8, 0))
         Ìjìnnà_iye.sendall(struct.pack('>BBHi', 2, 0, 1, 0))
         ṣàyẹ̀wò_píkísẹ̀((너비-1, 높이-1), (24, 32, 48))
-        # 화면 오른쪽 아래까지 이동한다. 이전 640×480 경계 밖에서 X를 누른다.
+        # 화면 ɔ̀tṹ 아래까지 이동한다. 이전 640×480 경계 밖에서 X를 누른다.
         가리키기(40, 60, 1); 가리키기(너비-568+28, 높이-360+12, 1); 가리키기(너비-568+28, 높이-360+12, 0)
         ṣàyẹ̀wò_píkísẹ̀((너비-568, 높이-360), (32, 80, 144))
         Rọ́ọ̀nù = len(àkọsílẹ̀_ìṣe_ìlà_ìbú); ṣíra_tẹ_iye(너비-20, 높이-345); 기다리기(b'TERMINAL FOCUS 1', Rọ́ọ̀nù)
@@ -205,7 +205,7 @@ def Rọ́ọ̀nù():
         for aláìbẹgbẹmu_iye in ('0x0', '639x480', '1920x1081', '1921x1080', '1920*1080'):
             결과 = subprocess.run(['python3', str(기준/'Àwọn_irinṣẹ́/ṣiṣẹ́_àṣẹ.py'), '--resolution', aláìbẹgbẹmu_iye], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             assert 결과.returncode == 2 and b'--resolution' in 결과.stderr
-        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(결과경로), str(기준/'시험/자바/스윙시험.java')])
+        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(결과경로), str(기준/'시험/Java/스윙시험.java')])
         for 너비, 높이 in ((1920,1080), (1280,720), (640,480)):
             해상도시험(너비, 높이, 결과경로); àkọsílẹ̀_ìṣe_ìlà_ìbú['resolutions'].append([너비, 높이])
         àkọsílẹ̀_ìṣe_ìlà_ìbú.update(passed=True, linux_loaded=False, physical_board_tested=False,

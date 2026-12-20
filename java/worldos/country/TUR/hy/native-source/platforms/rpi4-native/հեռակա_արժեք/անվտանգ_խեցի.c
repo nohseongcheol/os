@@ -31,15 +31,15 @@ static struct assh_session_s *կապ_e05f319b;
 static struct assh_channel_s *կապուղի_մուտքագրում;
 static int 듣는곳=-1,հավասարազոր_սարք_արժեք=-1,인증됨,셸시작됨,հրաման_մուտքագրել,վերջացնել_վիճակ=-1,닫을예정,մեկնարկում_սխալ,셸대기중;
 static uintptr_t 접속시각,재접속시각,닫는시각;
-static unsigned char 입력줄[8192],출력줄[65536];
+static unsigned char Մուտքի_գիծ[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *Բառ_Գրվածք,unsigned արժեք) {
     while(*Բառ_Գրվածք)보드글자쓰기(*Բառ_Գրվածք++);
     char թվանշան_արժեք[12];unsigned 수=0;do{թվանշան_արժեք[수++]='0'+արժեք%10;արժեք/=10;}while(արժեք);
     while(수)보드글자쓰기(թվանշան_արժեք[--수]);보드글자쓰기(10);
 }
-static assh_status_t Պատրաստել_Հիշողություն(void *տվյալ,void **հասցե,size_t Չափս,enum assh_alloc_type_e 종류) {
-    (void)տվյալ;(void)종류;
+static assh_status_t Պատրաստել_Հիշողություն(void *տվյալ,void **հասցե,size_t Չափս,enum assh_alloc_type_e տեսակ) {
+    (void)տվյալ;(void)տեսակ;
     if(!Չափս){արձակել_հեռակա(*հասցե);*հասցե=0;return ASSH_OK;}
     void *새주소=원격재할당(*հասցե,Չափս);
     if(!새주소)return ASSH_ERR_MEM;*հասցե=새주소;return ASSH_OK;
@@ -48,8 +48,8 @@ static assh_status_t 난수준비(struct assh_context_s *տվյալ,const struct
     (void)տվյալ;(void)նախնական_իմաստ_արժեք;unsigned char 시험[32];int չափ=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
     return չափ?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *տվյալ,uint8_t *չափ,size_t տեւողություն_արժեք,uint_fast8_t 종류) {
-    (void)տվյալ;(void)종류;if(տեւողություն_արժեք>65536)return ASSH_ERR_CRYPTO;
+static assh_status_t 난수받기(struct assh_context_s *տվյալ,uint8_t *չափ,size_t տեւողություն_արժեք,uint_fast8_t տեսակ) {
+    (void)տվյալ;(void)տեսակ;if(տեւողություն_արժեք>65536)return ASSH_ERR_CRYPTO;
     return 원격난수(չափ,տեւողություն_արժեք)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *տվյալ){(void)տվյալ;}
@@ -61,11 +61,11 @@ static void փակել_կապ(void) {
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
 int 원격입력넣기(const unsigned char *տվյալ,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=տվյալ[순번];return 수;
+    if(수>sizeof(Մուտքի_գիծ)-입력수)return -11;
+    for(unsigned 순번=0;순번<수;순번++)Մուտքի_գիծ[(입력앞+입력수++)%sizeof(Մուտքի_գիծ)]=տվյալ[순번];return 수;
 }
 int 원격입력(void) {
-    if(!입력수)return -1;int գրանշան_արժեք=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return գրանշան_արժեք;
+    if(!입력수)return -1;int գրանշան_արժեք=Մուտքի_գիծ[입력앞];입력앞=(입력앞+1)%sizeof(Մուտքի_գիծ);입력수--;return գրանշան_արժեք;
 }
 void 원격출력(unsigned char գրանշան_արժեք) {
     if(!셸시작됨||닫을예정)return;
@@ -100,8 +100,8 @@ static int Պատրաստել_խեցի(void) {
     int չափ=망주소묶기(միացք_արժեք,0,22);if(!չափ)չափ=연결기다리기(միացք_արժեք);
     if(չափ<0){փակել_Ցանց(միացք_արժեք);return չափ;}듣는곳=միացք_արժեք;return 0;
 }
-uintptr_t տախտակ_հետեւում(uintptr_t 종류,uintptr_t Գործողություն) {
-    if(종류==1)return(uint32_t)հսկում_հեռակա_ցուցադրել(Գործողություն);
+uintptr_t տախտակ_հետեւում(uintptr_t տեսակ,uintptr_t Գործողություն) {
+    if(տեսակ==1)return(uint32_t)հսկում_հեռակա_ցուցադրել(Գործողություն);
     if(Գործողություն==0){փակել_կապ();if(듣는곳>=0)փակել_Ցանց(듣는곳);듣는곳=-1;return 0;}
     if(Գործողություն==1){մեկնարկում_սխալ=Պատրաստել_խեցի();return(uint32_t)մեկնարկում_սխալ;}
     return(uint32_t)(듣는곳>=0?1:մեկնարկում_սխալ);
@@ -137,7 +137,7 @@ static void 요청처리(struct assh_event_request_s *միջոցառում) {
         for(unsigned 순번=0;순번<տեւողություն_արժեք;순번++)if(!Հրահանգ[순번])return;
         հրաման_մուտքագրել=1;
     }else if(!같은말(&միջոցառում->type,"shell")||միջոցառում->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<տեւողություն_արժեք+2)return;
+    if(sizeof(Մուտքի_գիծ)-입력수<տեւողություն_արժեք+2)return;
     const unsigned char 지움=21,끝=13;
     원격입력넣기(&지움,1);if(տեւողություն_արժեք)원격입력넣기(Հրահանգ,տեւողություն_արժեք);원격입력넣기(&끝,1);
     셸시작됨=1;միջոցառում->reply=ASSH_CONNECTION_REPLY_SUCCESS;
@@ -146,11 +146,11 @@ static void 요청처리(struct assh_event_request_s *միջոցառում) {
 void 원격살피기(void) {
     원격화면살피기();
     if(듣는곳<0)return;
-    uintptr_t 지금=보드밀리초();
-    if(հավասարազոր_սարք_արժեք<0){if(지금<재접속시각)return;հավասարազոր_սարք_արժեք=망연결받기(듣는곳);if(հավասարազոր_սարք_արժեք<0)return;
-        접속시각=지금;assh_status_t Սխալ=assh_session_create(Համատեքստ_արժեք,&կապ_e05f319b);
+    uintptr_t Հիմա=보드밀리초();
+    if(հավասարազոր_սարք_արժեք<0){if(Հիմա<재접속시각)return;հավասարազոր_սարք_արժեք=망연결받기(듣는곳);if(հավասարազոր_սարք_արժեք<0)return;
+        접속시각=Հիմա;assh_status_t Սխալ=assh_session_create(Համատեքստ_արժեք,&կապ_e05f319b);
         if(Սխալ){կապ_e05f319b=0;진단("SSH session error ",Սխալ);փակել_կապ();return;}}
-    if((!인증됨&&지금-접속시각>30000)||닫을예정==2||(닫을예정&&지금>=닫는시각)){փակել_կապ();return;}
+    if((!인증됨&&Հիմա-접속시각>30000)||닫을예정==2||(닫을예정&&Հիմա>=닫는시각)){փակել_կապ();return;}
     if(կապուղի_մուտքագրում&&셸시작됨&&!닫을예정) {
         if(출력수){size_t 수=sizeof(출력줄)-출력앞;if(수>출력수)수=출력수;if(수>2048)수=2048;
             assh_status_t Սխալ=assh_channel_data(կապուղի_մուտքագրում,출력줄+출력앞,&수);
@@ -159,12 +159,12 @@ void 원격살피기(void) {
         }
         if(վերջացնել_վիճակ>=0&&!출력수){unsigned char վիճակ_արժեք[4];assh_store_u32(վիճակ_արժեք,(uint32_t)վերջացնել_վիճակ);
             if(assh_request(կապ_e05f319b,կապուղի_մուտքագրում,"exit-status",11,վիճակ_արժեք,4,0)||assh_channel_eof(կապուղի_մուտքագրում)||assh_channel_close(կապուղի_մուտքագրում)) {փակել_կապ();return;}
-            닫을예정=1;닫는시각=지금+3000;
+            닫을예정=1;닫는시각=Հիմա+3000;
         }
     }
     for(unsigned 차례=0;차례<16;차례++) {
         struct assh_event_s միջոցառում;
-        if(!assh_event_get(կապ_e05f319b,&միջոցառում,지금/1000)){փակել_կապ();return;}
+        if(!assh_event_get(կապ_e05f319b,&միջոցառում,Հիմա/1000)){փակել_կապ();return;}
         assh_status_t Սխալ=ASSH_OK;int 쉬기=0,끊기=0;
         switch(միջոցառում.id) {
         case ASSH_EVENT_READ: {
@@ -187,8 +187,8 @@ void 원격살피기(void) {
             struct assh_event_userauth_server_password_s *տվյալ=&միջոցառում.userauth_server.password;
             if(같은말(&տվյալ->username,"user")&&տվյալ->password.size<=256&&!տվյալ->new_password.size) {
                 unsigned char ամփոփագիր_արժեք[32];հեռակա_ամփոփագիր(տվյալ->password.data,տվյալ->password.size,ամփոփագիր_արժեք);
-                unsigned 차이=0;for(unsigned 순번=0;순번<32;순번++)차이|=ամփոփագիր_արժեք[순번]^խեցի_գաղտնաբառ_ամփոփագիր[순번];memset(ամփոփագիր_արժեք,0,32);
-                if(!차이)տվյալ->result=ASSH_SERVER_PWSTATUS_SUCCESS;
+                unsigned մնացորդ=0;for(unsigned 순번=0;순번<32;순번++)մնացորդ|=ամփոփագիր_արժեք[순번]^խեցի_գաղտնաբառ_ամփոփագիր[순번];memset(ամփոփագիր_արժեք,0,32);
+                if(!մնացորդ)տվյալ->result=ASSH_SERVER_PWSTATUS_SUCCESS;
             }break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_SUCCESS: 인증됨=1;break;
@@ -203,7 +203,7 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *տվյալ=&միջոցառում.connection.channel_data;
             if(!셸시작됨||տվյալ->ch!=կապուղի_մուտքագրում||տվյալ->ext){끊기=1;break;}
-            unsigned 수=տվյալ->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
+            unsigned 수=տվյալ->data.size;if(수>sizeof(Մուտքի_գիծ)-입력수)수=sizeof(Մուտքի_գիծ)-입력수;
             for(unsigned 순번=0;순번<수;순번++)if(տվյալ->data.data[순번]==4){վերջացնել_վիճակ=0;수=순번;տվյալ->transferred=տվյալ->data.size;break;}
             원격입력넣기(տվյալ->data.data,수);if(!տվյալ->transferred)տվյալ->transferred=수;
             if(!수&&վերջացնել_վիճակ<0)쉬기=1;
@@ -211,7 +211,7 @@ void 원격살피기(void) {
         }
         case ASSH_EVENT_CHANNEL_EOF: break; /* stdin EOF does not close stdout. */
         case ASSH_EVENT_CHANNEL_CLOSE:
-        case ASSH_EVENT_CHANNEL_ABORT: կապուղի_մուտքագրում=0;셸시작됨=0;닫을예정=1;닫는시각=지금+1000;break;
+        case ASSH_EVENT_CHANNEL_ABORT: կապուղի_մուտքագրում=0;셸시작됨=0;닫을예정=1;닫는시각=Հիմա+1000;break;
         case ASSH_EVENT_SESSION_ERROR: 인증됨=셸시작됨=0;진단("SSH error ",միջոցառում.session.error.code);끊기=1;break;
         case ASSH_EVENT_DISCONNECT: 끊기=1;break;
         default: break;

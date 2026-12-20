@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배포 묶음에서 libassh/TinyCC를 교체하고 자체 커널을 опитвам_повторно_стойност 연결한다."""
+"""Разпределение 묶음에서 libassh/TinyCC를 교체하고 자체 커널을 опитвам_повторно_стойност 연결한다."""
 import argparse
 import hashlib
 import json
@@ -19,7 +19,7 @@ def изпълнявам_команда(Игри_с_думи_Текст):
 def Стартиране():
     анализатор_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     анализатор_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 проверявам')
-    анализатор_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a използвам_стойност')
+    анализатор_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 Промяна·컴파일한 libassh.a използвам_стойност')
     анализатор_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 опитвам_повторно_стойност 컴파일하고 커널에 탑재')
     анализатор_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     Параметри = анализатор_48ee4b1b.parse_args()
@@ -50,15 +50,15 @@ def Стартиране():
     if Параметри.tinycc:
         if not Параметри.sdk:
             анализатор_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = Параметри.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        развитие = Параметри.sdk.resolve()
+        산술 = sorted((развитие / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (развитие / 'usr/include/stdio.h').is_file():
             анализатор_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [избор_стойност for избор_стойност in Настройки if избор_стойност != '-mgeneral-regs-only']
         местоназначение_стойност = 새묶음 / 'компилатор_инструмент.o'
         изпълнявам_команда([компилатор_инструмент] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', проект_корен / '시언어번역기', '-I', проект_корен / 'vendor/tinycc', '-I', проект_корен / 'потребител',
-             '-I', компилация_система / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', проект_корен / '시언어번역기/компилатор_инструмент.c', '-o', местоназначение_стойност])
+             '-I', компилация_система / 'ccompiler', '-isystem', развитие / 'usr/include', '-c', проект_корен / '시언어번역기/компилатор_инструмент.c', '-o', местоназначение_стойност])
         изпълнявам_команда([Конектор, '--gc-sections', '-T', проект_корен / 'потребител/Връзка_схема.ld', '-z', 'max-page-size=4096',
              '-o', компилация_система / 'user/cc.elf', компилация_система / 'user/start.o', компилация_система / 'user/runtime.o', местоназначение_стойност] +
              [компилация_система / 'ccompiler' / (Име + '.o') for Име in ('обща_езикова_среда_Поддръжка', 'Стартиране', '미리번역', 'връщам_мост')] +

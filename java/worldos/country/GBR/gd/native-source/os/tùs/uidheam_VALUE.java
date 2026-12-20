@@ -21,7 +21,7 @@ public final class uidheam_VALUE {
     public static native void Ullaich_cleachdaiche_ap();
     public static native void cleachdaiche_glan_susbaint();
     public static native int ruith_cleachdaiche_ap(int cur_a_steach_ADDRESS, int 스택주소);
-    public static native int 밀리초();
+    public static native int mhili_diog();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

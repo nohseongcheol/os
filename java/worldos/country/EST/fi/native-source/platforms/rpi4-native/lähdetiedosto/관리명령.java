@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (INDEKSI==10) return "sammuta";
         return "ohje";
     }
-    static String 설명(int INDEKSI) {
+    static String Kuvaus(int INDEKSI) {
         if (INDEKSI==0) return "IPv4 settings: address, netmask, gateway";
         if (INDEKSI==1) return "IPv4 interface and route tools";
         if (INDEKSI==2) return "ICMP echo and round-trip time";

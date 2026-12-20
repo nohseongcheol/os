@@ -26,7 +26,7 @@ static unsigned char 송신자료[32768];
 static unsigned 송신앞자리, 송신개수;
 static uint32_t RECEIVED_datagram_POČET, 보낸전문수, RECEIVED_bajt_POČET, 보낸바이트수, 버린전문수;
 typedef struct {
-    int TYP_oblast, dostat_port, informační_systémy_probíhá, 연결됨, Soubor_konec, chyba;
+    int TYP_oblast, dostat_port, informační_systémy_probíhá, Připojeno, Soubor_konec, chyba;
     struct tcp_pcb *kontakt_řízení;
     struct udp_pcb *datagram_řízení;
     unsigned přední_fotoaparát_položka, položka_POČET;
@@ -86,13 +86,13 @@ static err_t 수신됨(void *부가인수, struct tcp_pcb *통신제어블록, s
 }
 static void 실패여부(void *부가인수, err_t chyba) { soket_účastník_3db661a2 *řetězec_data = 부가인수; řetězec_data->kontakt_řízení = 0; řetězec_data->chyba = číslo_chyby(chyba); }
 static void 되부름목록(soket_účastník_3db661a2 *řetězec_data) { tcp_arg(řetězec_data->kontakt_řízení, řetězec_data); tcp_recv(řetězec_data->kontakt_řízení, 수신됨); tcp_err(řetězec_data->kontakt_řízení, 실패여부); }
-static err_t 연결됨(void *부가인수, struct tcp_pcb *통신제어블록, err_t chyba) {
-    soket_účastník_3db661a2 *řetězec_data = 부가인수; (void)통신제어블록; if (chyba) řetězec_data->chyba = číslo_chyby(chyba); else řetězec_data->연결됨 = 1; return ERR_OK;
+static err_t Připojeno(void *부가인수, struct tcp_pcb *통신제어블록, err_t chyba) {
+    soket_účastník_3db661a2 *řetězec_data = 부가인수; (void)통신제어블록; if (chyba) řetězec_data->chyba = číslo_chyby(chyba); else řetězec_data->Připojeno = 1; return ERR_OK;
 }
 static err_t 연결받음(void *부가인수, struct tcp_pcb *통신제어블록, err_t chyba) {
     soket_účastník_3db661a2 *nadřazený = 부가인수; if (chyba) return chyba;
     int popisovač_souboru = 예약하기(1); if (popisovač_souboru < 0) return ERR_MEM;
-    soket_účastník_3db661a2 *řetězec_data = &통신끝점들[popisovač_souboru]; řetězec_data->kontakt_řízení = 통신제어블록; řetězec_data->연결됨 = 1; řetězec_data->informační_systémy_probíhá = (int)(nadřazený - 통신끝점들);
+    soket_účastník_3db661a2 *řetězec_data = &통신끝점들[popisovač_souboru]; řetězec_data->kontakt_řízení = 통신제어블록; řetězec_data->Připojeno = 1; řetězec_data->informační_systémy_probíhá = (int)(nadřazený - 통신끝점들);
     řetězec_data->partner_ODKAZ = lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(&통신제어블록->remote_ip))); řetězec_data->partner_účastník_číslo = 통신제어블록->remote_port;
     되부름목록(řetězec_data); return ERR_OK;
 }
@@ -131,12 +131,12 @@ int čistý_naslouchat(int popisovač_souboru) {
 int čistý_spojit(int popisovač_souboru, uint32_t Adresa, unsigned číslo_portu) {
     soket_účastník_3db661a2 *řetězec_data = get_HODNOTA(popisovač_souboru); if (!řetězec_data || řetězec_data->TYP_oblast != 1) return -9;
     if (řetězec_data->chyba) return řetězec_data->chyba;
-    if (řetězec_data->연결됨) return 0;
+    if (řetězec_data->Připojeno) return 0;
     if (řetězec_data->partner_účastník_číslo) return -115;
     if (!číslo_portu || číslo_portu > 65535 || !Adresa) return -22;
     ip_addr_t internetová_adresa; ip_addr_set_ip4_u32(&internetová_adresa, lwip_htonl(Adresa));
     řetězec_data->partner_ODKAZ = Adresa; řetězec_data->partner_účastník_číslo = číslo_portu;
-    err_t 보조항목 = tcp_connect(řetězec_data->kontakt_řízení, &internetová_adresa, číslo_portu, 연결됨); return 보조항목 ? číslo_chyby(보조항목) : -115;
+    err_t 보조항목 = tcp_connect(řetězec_data->kontakt_řízení, &internetová_adresa, číslo_portu, Připojeno); return 보조항목 ? číslo_chyby(보조항목) : -115;
 }
 int čistý_přijmout(int popisovač_souboru) {
     soket_účastník_3db661a2 *řetězec_data = get_HODNOTA(popisovač_souboru); if (!řetězec_data || !řetězec_data->dostat_port) return -22;
@@ -152,7 +152,7 @@ int 통신읽기(int popisovač_souboru, void *data, unsigned zboží_POČET) {
 }
 int čistý_zápis(int popisovač_souboru, const void *data, unsigned zboží_POČET) {
     soket_účastník_3db661a2 *řetězec_data = get_HODNOTA(popisovač_souboru); if (!řetězec_data || řetězec_data->TYP_oblast != 1) return -9;
-    if (řetězec_data->chyba) return řetězec_data->chyba; if (!řetězec_data->kontakt_řízení || !řetězec_data->연결됨) return -107;
+    if (řetězec_data->chyba) return řetězec_data->chyba; if (!řetězec_data->kontakt_řízení || !řetězec_data->Připojeno) return -107;
     if (!zboží_POČET) return 0; if (zboží_POČET > tcp_sndbuf(řetězec_data->kontakt_řízení)) zboží_POČET = tcp_sndbuf(řetězec_data->kontakt_řízení);
     if (!zboží_POČET) return -11; if (zboží_POČET > 1024) zboží_POČET = 1024;
     err_t 보조항목 = tcp_write(řetězec_data->kontakt_řízení, data, zboží_POČET, TCP_WRITE_FLAG_COPY); if (보조항목) return číslo_chyby(보조항목);
@@ -233,7 +233,7 @@ uint32_t 망상태읽기(unsigned položka_HODNOTA, unsigned INDEX) {
     if (položka_HODNOTA == 11) return síť_číslo_portu(INDEX);
     if (položka_HODNOTA == 12) return konec_bod->partner_ODKAZ;
     if (položka_HODNOTA == 13) return konec_bod->partner_účastník_číslo;
-    if (položka_HODNOTA == 14) return konec_bod->dostat_port ? 1 : konec_bod->Soubor_konec ? 3 : konec_bod->chyba ? 4 : konec_bod->연결됨 ? 2 : 0;
+    if (položka_HODNOTA == 14) return konec_bod->dostat_port ? 1 : konec_bod->Soubor_konec ? 3 : konec_bod->chyba ? 4 : konec_bod->Připojeno ? 2 : 0;
     if (položka_HODNOTA == 15) return konec_bod->položka_POČET;
     if (položka_HODNOTA == 16) {
         const ip_addr_t *Adresa = konec_bod->TYP_oblast == 1 && konec_bod->kontakt_řízení ? &konec_bod->kontakt_řízení->local_ip :
@@ -309,3 +309,20 @@ int 응답시험읽기(unsigned položka_HODNOTA) {
     통신망살피기();
     return položka_HODNOTA == 0 ? odpověď_Stav : položka_HODNOTA == 1 ? (int)doba_odezvy : položka_HODNOTA == 2 ? (int)odpověď_SEQUENCE : -22;
 }
+
+extern __typeof__(Create_soket_účastník) net_socket __attribute__((alias("Create_soket_účastník")));
+extern __typeof__(Připravit_síť) network_init __attribute__((alias("Připravit_síť")));
+extern __typeof__(Zavřít_síť) net_close __attribute__((alias("Zavřít_síť")));
+extern __typeof__(dostat_datagram) net_recvfrom __attribute__((alias("dostat_datagram")));
+extern __typeof__(partner_číslo_portu) net_peer_port __attribute__((alias("partner_číslo_portu")));
+extern __typeof__(poslat_datagram) net_sendto __attribute__((alias("poslat_datagram")));
+extern __typeof__(síť_číslo_portu) net_port __attribute__((alias("síť_číslo_portu")));
+extern __typeof__(čistý_naslouchat) net_listen __attribute__((alias("čistý_naslouchat")));
+extern __typeof__(čistý_partner_ODKAZ) net_peer_address __attribute__((alias("čistý_partner_ODKAZ")));
+extern __typeof__(čistý_přijmout) net_accept __attribute__((alias("čistý_přijmout")));
+extern __typeof__(čistý_spojit) net_connect __attribute__((alias("čistý_spojit")));
+extern __typeof__(čistý_vázat) net_bind __attribute__((alias("čistý_vázat")));
+extern __typeof__(čistý_zápis) net_write __attribute__((alias("čistý_zápis")));
+extern __typeof__(통신망살피기) network_poll __attribute__((alias("통신망살피기")));
+extern __typeof__(통신읽기) net_read __attribute__((alias("통신읽기")));
+extern __typeof__(통신주소재사용) net_reuse __attribute__((alias("통신주소재사용")));

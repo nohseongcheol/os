@@ -4,6 +4,6 @@ package 한국어.자체;
 /** 한국어로 ప్రకటన·던지기·잡기를 할 수 있는 థ్రెడ్_స్థితి_మినహాయింపు. */
 public class థ్రెడ్_స్థితి_మినహాయింపు extends java.lang.IllegalThreadStateException {
     public థ్రెడ్_స్థితి_మినహాయింపు() { super(); }
-    public థ్రెడ్_స్థితి_మినహాయింపు(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public థ్రెడ్_స్థితి_మినహాయింపు(String వివరణ) { super(వివరణ); }
+    public String వివరణ() { return getMessage(); }
 }

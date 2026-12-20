@@ -34,7 +34,7 @@ def निर्माण_करचें_उपेगकर्तो_SPACE(र�
         वर्ग_पाथ = Path(작업경로)
         पाळो_दिवचो_आदेश(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', वर्ग_पाथ, '-sourcepath', वर्ग_पाथ, '-d', वर्ग_पाथ] +
-            [डेटा_स्थिती for डेटा_स्थिती in sorted((저장소경로 / 'os/उपेगकर्तो/자바').glob('*.java')) if डेटा_स्थिती.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [डेटा_स्थिती for डेटा_स्थिती in sorted((저장소경로 / 'os/उपेगकर्तो/Java').glob('*.java')) if डेटा_स्थिती.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         पाळो_दिवचो_आदेश(['sh', 저장소경로 / 'compiler/미리번역.sh', '--entry', 'साधन_प्रवेश.चलोवप',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(वर्ग_पाथ.glob('*.class')))
     압축해제경로 = रूट_पाथ / 'vendor/uzlib'

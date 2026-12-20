@@ -6,14 +6,14 @@ public final class 명령해석기 {
     static boolean 앞줄복귀 = false;
     static boolean 줄넘침 = false;
 
-    static boolean aluwataaya(String 이름) {
-        if (akaliaa_ajutuu < 이름.length()) return false;
-        for (int ee_iyatialujuna = 0; ee_iyatialujuna < 이름.length(); ee_iyatialujuna++)
-            if (입력[ee_iyatialujuna] != 이름.charAt(ee_iyatialujuna)) return false;
-        return akaliaa_ajutuu == 이름.length() || 입력[이름.length()] == ' ';
+    static boolean aluwataaya(String anülia) {
+        if (akaliaa_ajutuu < anülia.length()) return false;
+        for (int ee_iyatialujuna = 0; ee_iyatialujuna < anülia.length(); ee_iyatialujuna++)
+            if (입력[ee_iyatialujuna] != anülia.charAt(ee_iyatialujuna)) return false;
+        return akaliaa_ajutuu == anülia.length() || 입력[anülia.length()] == ' ';
     }
 
-    static void 도움말() {
+    static void Akaaliijiaa() {
         문자단말.ashajaa("help | info | mem | alloc | free N | echo TEXT | clear | test | halt\n");
         문자단말.ashajaa("apps | run NAME [ARGS] | net\n");
         문자단말.ashajaa("ls | cat FILE | edit FILE | rm FILE | javac FILE.java | java CLASS [ARGS]\n");
@@ -22,7 +22,7 @@ public final class 명령해석기 {
 
     static void 처리() {
         if (akaliaa_ajutuu == 0) return;
-        if (aluwataaya("help")) 도움말();
+        if (aluwataaya("help")) Akaaliijiaa();
         else if (aluwataaya("sync")) {
             int 결과 = 파일보존.awanaawajaa();
             문자단말.ashajaa("Sync: "); 문자단말.수쓰기(결과); 문자단말.문자(10);
@@ -88,7 +88,7 @@ public final class 명령해석기 {
     }
 
     static void 시작() {
-        도움말();
+        Akaaliijiaa();
         문자단말.ashajaa("READY\njkoros> ");
         while (true) {
             int ajutuu = 문자단말.직렬읽기();

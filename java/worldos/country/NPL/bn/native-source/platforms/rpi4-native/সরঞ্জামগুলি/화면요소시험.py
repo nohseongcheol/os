@@ -7,7 +7,7 @@ from কার্যকর_করুন_আদেশ import প্রকল্�
 def চালনা():
     গন্তব্য_মান_পদ=প্রকল্প_মূল/'build/verification/swing';গন্তব্য_মান_পদ.mkdir(parents=True,exist_ok=True)
     শ্রেণী_পথ=প্রকল্প_মূল/'build/verification/new-java';শ্রেণী_পথ.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(প্রকল্প_মূল/'dist/jkoros-native-korean.jar'),'-d',str(শ্রেণী_পথ),str(প্রকল্প_মূল/'시험/자바/스윙시험.java'),str(প্রকল্প_মূল/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(প্রকল্প_মূল/'dist/jkoros-native-korean.jar'),'-d',str(শ্রেণী_পথ),str(প্রকল্প_মূল/'시험/জাভা/스윙시험.java'),str(প্রকল্প_মূল/'시험/জাভা/한글창시험.java')])
     বৈধকরণ_রিপোর্ট={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((প্রকল্প_মূল/'build/kernel8.img').read_bytes()).hexdigest()};লগ_সারি=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

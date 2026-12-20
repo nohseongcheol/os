@@ -31,7 +31,7 @@ def valideerima_tee(Nimi_2, installimine_tee=True):
     if '\\' in Nimi_2 or any(ord(märk_VALUE) < 32 or ord(märk_VALUE) == 127 for märk_VALUE in Nimi_2):
         raise ValueError('잘못된 kogum RADA 문자')
     if installimine_tee and (len(('/lib/' + Nimi_2).encode()) > 63 or Nimi_2 in ('Eesti.py', 'kogum.py')):
-        raise ValueError('kogum RADA 제한 또는 vaikeväärtus teek 충돌: ' + Nimi_2)
+        raise ValueError('kogum RADA Piirväärtus 또는 vaikeväärtus teek 충돌: ' + Nimi_2)
     return Nimi_2
 
 
@@ -43,7 +43,7 @@ def lahti_pakkima(Fail_kirje_nimetus, andmed, Nimi_2, versioon_VALUE):
         if RADA in 파일들:
             raise ValueError('중복 kogum RADA: ' + RADA)
         if len(Sisu_VALUE) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + RADA)
+            raise ValueError('파일당 16 KiB Piirväärtus 초과: ' + RADA)
         Sisu_VALUE.decode('utf-8')
         파일들[RADA] = Sisu_VALUE
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def lahti_pakkima(Fail_kirje_nimetus, andmed, Nimi_2, versioon_VALUE):
         with zipfile.ZipFile(io.BytesIO(andmed)) as kogum:
             항목들 = kogum.infolist()
             if len(항목들) > 256 or sum(kirje_VALUE.file_size for kirje_VALUE in 항목들) > 1048576:
-                raise ValueError('Arhiiv_VALUE vabastama_salvesti Suurus 제한 초과')
+                raise ValueError('Arhiiv_VALUE vabastama_salvesti Suurus Piirväärtus 초과')
             kaasus_Loend = [kirje_VALUE for kirje_VALUE in 항목들 if kirje_VALUE.filename.endswith('.dist-info/WHEEL')]
             if len(kaasus_Loend) != 1:
                 raise ValueError('wheel lepingu_väärtus 명세가 필요합니다.')
@@ -83,7 +83,7 @@ def lahti_pakkima(Fail_kirje_nimetus, andmed, Nimi_2, versioon_VALUE):
                 kirje_COUNT += 1
                 kokku_suurust_muutma += kirje_VALUE.size
                 if kirje_COUNT > 256 or kokku_suurust_muutma > 1048576:
-                    raise ValueError('Arhiiv_VALUE vabastama_salvesti Suurus 제한 초과')
+                    raise ValueError('Arhiiv_VALUE vabastama_salvesti Suurus Piirväärtus 초과')
                 valideerima_tee(kirje_VALUE.name, False)
                 부분들 = kirje_VALUE.name.split('/')
                 뿌리들.add(부분들[0])
@@ -121,7 +121,7 @@ def 웹읽기(ADDRESS, 한도):
             raise ValueError('예상하지 않은 turustus_VALUE ADDRESS liigutama_VALUE')
         andmed = vastus.read(한도 + 1)
     if len(andmed) > 한도:
-        raise ValueError('turustus_VALUE Fail Suurus 제한 초과')
+        raise ValueError('turustus_VALUE Fail Suurus Piirväärtus 초과')
     return andmed
 
 
@@ -158,12 +158,12 @@ class kogum_hoidla:
             msinfo32_exe = json.loads(웹읽기(ADDRESS, 4194304).decode())
             if msinfo32_exe['info'].get('requires_dist'):
                 raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다.')
-            후보 = [kirje_VALUE for kirje_VALUE in msinfo32_exe['urls'] if not kirje_VALUE.get('yanked') and kirje_VALUE['filename'].endswith('-none-any.whl')]
-            if not 후보 and Nimi_2.startswith('micropython-'):
-                후보 = [kirje_VALUE for kirje_VALUE in msinfo32_exe['urls'] if not kirje_VALUE.get('yanked') and kirje_VALUE['filename'].endswith('.tar.gz')]
-            if not 후보:
+            kandidaat = [kirje_VALUE for kirje_VALUE in msinfo32_exe['urls'] if not kirje_VALUE.get('yanked') and kirje_VALUE['filename'].endswith('-none-any.whl')]
+            if not kandidaat and Nimi_2.startswith('micropython-'):
+                kandidaat = [kirje_VALUE for kirje_VALUE in msinfo32_exe['urls'] if not kirje_VALUE.get('yanked') and kirje_VALUE['filename'].endswith('.tar.gz')]
+            if not kandidaat:
                 raise ValueError('지원되는 순수 Python turustus_VALUE 파일이 없습니다.')
-            valim_VALUE = 후보[0]
+            valim_VALUE = kandidaat[0]
             andmed = 웹읽기(valim_VALUE['url'], 4194304)
             if hashlib.sha256(andmed).hexdigest() != valim_VALUE['digests']['sha256']:
                 raise ValueError('PyPI turustus_VALUE Fail SHA-256 불일치')

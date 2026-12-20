@@ -3,7 +3,7 @@ package Канада.JCanOS.Ядро;
 
 import Канада.JCanOS.Пам_ять_область.기억공간관리자;
 import Канада.JCanOS.Пам_ять_область.쪽관리자;
-import Канада.JCanOS.입력.입력관리자;
+import Канада.JCanOS.вхід.입력관리자;
 import Канада.JCanOS.작업.процес_значення;
 import Канада.JCanOS.작업.планувальник;
 import Канада.JCanOS.системний_виклик.системний_виклик;

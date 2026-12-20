@@ -10,7 +10,7 @@ import 한국어.자체.입출력예외;
 
 public class 네트워크예제 {
     public static void huutoraade() throws 입출력예외 {
-        // njaatigi: python3 도구/예제되돌림.py --tcp-port 9000 --udp-port 9001
+        // njaatigi: python3 Kuuruɗum/예제되돌림.py --tcp-port 9000 --udp-port 9001
         ceŋondiral seŋaade = ceŋondiral.udditde("10.0.2.2", 문자.정수읽기(실행인수.binndi(0)));
         try {
             seŋaade.대기시간(700);

@@ -19,8 +19,8 @@ static mp_obj_t פתח_קובץ_אובייקט(size_t 개수, const mp_obj_t *א
 }
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, פתח_קובץ_אובייקט);
 
-mp_uint_t mp_hal_stdout_tx_strn(const char *טקסט, size_t 길이) {
-    intptr_t תוצאה = 사용자호출(1, 1, (uintptr_t)טקסט, 길이, 0, 0, 0);
+mp_uint_t mp_hal_stdout_tx_strn(const char *טקסט, size_t אורך) {
+    intptr_t תוצאה = 사용자호출(1, 1, (uintptr_t)טקסט, אורך, 0, 0, 0);
     return תוצאה < 0 ? 0 : תוצאה;
 }
 void mp_hal_stdout_tx_str(const char *מחרוזת_נתונים) { mp_hal_stdout_tx_strn(מחרוזת_נתונים, strlen(מחרוזת_נתונים)); }
@@ -33,8 +33,8 @@ void nlr_jump_fail(void *ערך) {
 void abort(void) { nlr_jump_fail(NULL); }
 void gc_collect(void) { gc_collect_start(); gc_helper_collect_regs_and_stack(); gc_collect_end(); }
 mp_import_stat_t mp_import_stat(const char *נתיב) {
-    intptr_t 종류 = 사용자호출(18, (uintptr_t)נתיב, 0, 0, 0, 0, 0);
-    return 종류 == 2 ? MP_IMPORT_STAT_DIR : 종류 == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
+    intptr_t מין = 사용자호출(18, (uintptr_t)נתיב, 0, 0, 0, 0, 0);
+    return מין == 2 ? MP_IMPORT_STAT_DIR : מין == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
 }
 mp_lexer_t *mp_lexer_new_from_file(qstr קובץ_ערך_שם) {
     intptr_t קובץ_נקודת_אחיזה = 사용자호출(3, (uintptr_t)qstr_str(קובץ_ערך_שם), 0, 0, 0, 0, 0);
@@ -92,3 +92,5 @@ int משתמש_התחל(int 미사용값) {
     }
     mp_deinit(); return מצב_ערך;
 }
+
+extern __typeof__(משתמש_התחל) user_start __attribute__((alias("משתמש_התחל")));

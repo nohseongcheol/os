@@ -67,10 +67,10 @@ public final class Proces_VALUE {
         program_pauză = 새끝;
     }
 
-    public void set_executare_context(int buta_adresa, String[] parametru_argument, String[] 환경) {
+    public void set_executare_context(int buta_adresa, String[] parametru_argument, String[] Mediu) {
         executare_buta_adresa = buta_adresa;
         executare_argument = parametru_argument.clone();
-        환경값 = 환경.clone();
+        환경값 = Mediu.clone();
     }
 
     public int executare_buta_adresa() { return executare_buta_adresa; }

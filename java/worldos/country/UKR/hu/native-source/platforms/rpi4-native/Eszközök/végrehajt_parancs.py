@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(Szöveg):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', Szöveg):
         raise argparse.ArgumentTypeError('felbontás_ÉRTÉK formáz_ÉRTÉK: 1920x1080')
-    너비, 높이 = map(int, Szöveg.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('támogat_ÉRTÉK klip: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    szélesség, magasság = map(int, Szöveg.split('x'))
+    if not (640 <= szélesség <= 1920 and 480 <= magasság <= 1080):
+        raise argparse.ArgumentTypeError('támogat_ÉRTÉK klip: szélesség 640~1920, magasság 480~1080')
+    return szélesség, magasság
 
 
 def Parancs(felbontás_ÉRTÉK=(640, 480)):
@@ -61,17 +61,17 @@ def Parancs(felbontás_ÉRTÉK=(640, 480)):
     지원목록 = subprocess.check_output(Háttér_ÉRTÉK + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = 해상도읽기('{}x{}'.format(*felbontás_ÉRTÉK))
+    szélesség, magasság = 해상도읽기('{}x{}'.format(*felbontás_ÉRTÉK))
     return Háttér_ÉRTÉK + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
-                   '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
+                   '-global', 'bcm2835-fb.xres=' + str(szélesség),
+                   '-global', 'bcm2835-fb.yres=' + str(magasság), '-kernel',
                    str(teendő_gyök / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
 
 def Futtatás():
     elemző = argparse.ArgumentParser(description='saját Java Pi4 kernel_ÉRTÉK. 직렬 셸은 Ctrl+A X, --desktop은 Ctrl+C로 kilép_app.')
     elemző.add_argument('--display', default='none', help='none 또는 gtk/sdl (gazda támogat_ÉRTÉK 필요)')
-    elemző.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 화면 Méret. 예: 1920x1080; alapértelmezett_érték 640x480')
+    elemző.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 képernyő Méret. 예: 1920x1080; alapértelmezett_érték 640x480')
     elemző.add_argument('--vnc', help='예: 127.0.0.1:2 → VNC hardver_port 5902. Kulcs_ÉRTÉK 입력은 UART 터미널에서 합니다.')
     elemző.add_argument('--desktop', action='store_true', help='VNC 키보드/한글 입력을 UART로 연결하고 GUI 터미널을 엽니다.')
     elemző.add_argument('--port', type=int, default=5902, help='--desktop의 localhost VNC hardver_port')

@@ -25,25 +25,25 @@ def ແລ່ນ():
         기록들=[]
         try:
             ຈໍາລອງ_ສະແດງຜົນ=shutil.which('Xvfb')
-            if ຈໍາລອງ_ສະແດງຜົນ: 서버=[ຈໍາລອງ_ສະແດງຜົນ]
+            if ຈໍາລອງ_ສະແດງຜົນ: ເຊີຟເວີ=[ຈໍາລອງ_ສະແດງຜົນ]
             else:
                 뿌리파일계층=ໂຄງ_ການ_ເລກຮາກ.parent/'rpi4/build/rootfs'
-                서버=['qemu-aarch64','-L',str(뿌리파일계층),str(뿌리파일계층/'usr/bin/Xvfb')]
-            def ແລ່ນ(ຂໍ້ພິສູດ_ການຈັດຄ່າຮອບວຽນ,환경=None,**이름붙인인수):
+                ເຊີຟເວີ=['qemu-aarch64','-L',str(뿌리파일계층),str(뿌리파일계층/'usr/bin/Xvfb')]
+            def ແລ່ນ(ຂໍ້ພິສູດ_ການຈັດຄ່າຮອບວຽນ,ສະພາບແວດລ້ອມ=None,**이름붙인인수):
                 ບັນທຶກ_ແຖວ=(ມາດຕະການ_ຂໍ້ມູນ/('process-%d.log'%len(기록들))).open('wb');기록들.append(ບັນທຶກ_ແຖວ)
-                ຂໍ້ມູນ_ຈັດຕໍາແຫນ່ງ=subprocess.Popen(ຂໍ້ພິສູດ_ການຈັດຄ່າຮອບວຽນ,env=환경,stdout=ບັນທຶກ_ແຖວ,stderr=subprocess.STDOUT,**이름붙인인수)
+                ຂໍ້ມູນ_ຈັດຕໍາແຫນ່ງ=subprocess.Popen(ຂໍ້ພິສູດ_ການຈັດຄ່າຮອບວຽນ,env=ສະພາບແວດລ້ອມ,stdout=ບັນທຶກ_ແຖວ,stderr=subprocess.STDOUT,**이름붙인인수)
                 실행과정들.append(ຂໍ້ມູນ_ຈັດຕໍາແຫນ່ງ);return ຂໍ້ມູນ_ຈັດຕໍາແຫນ່ງ
-            환경=dict(os.environ)
-            for ຊື່ in ('DISPLAY','WAYLAND_DISPLAY','DBUS_SESSION_BUS_ADDRESS','XAUTHORITY'):환경.pop(ຊື່,None)
-            환경.update(GTK_IM_MODULE='gtk-im-context-simple',NO_AT_BRIDGE='1',
+            ສະພາບແວດລ້ອມ=dict(os.environ)
+            for ຊື່ in ('DISPLAY','WAYLAND_DISPLAY','DBUS_SESSION_BUS_ADDRESS','XAUTHORITY'):ສະພາບແວດລ້ອມ.pop(ຊື່,None)
+            ສະພາບແວດລ້ອມ.update(GTK_IM_MODULE='gtk-im-context-simple',NO_AT_BRIDGE='1',
                 XDG_CONFIG_HOME=str(작업경로/'config'),XDG_DATA_HOME=str(작업경로/'data'),XDG_CACHE_HOME=str(작업경로/'cache'))
             수치=next(개수 for 개수 in range(80,200) if not Path('/tmp/.X11-unix/X'+str(개수)).exists() and not Path('/tmp/.X%d-lock'%개수).exists())
-            환경['DISPLAY']=':'+str(수치)
-            ສະແດງຜົນ=ແລ່ນ(서버+[환경['DISPLAY'],'-screen','0','1024x768x24','-nolisten','tcp','-ac','-noreset','-extension','GLX'],환경=환경)
+            ສະພາບແວດລ້ອມ['DISPLAY']=':'+str(수치)
+            ສະແດງຜົນ=ແລ່ນ(ເຊີຟເວີ+[ສະພາບແວດລ້ອມ['DISPLAY'],'-screen','0','1024x768x24','-nolisten','tcp','-ac','-noreset','-extension','GLX'],ສະພາບແວດລ້ອມ=ສະພາບແວດລ້ອມ)
             마감시각=time.monotonic()+30
             while True:
                 assert ສະແດງຜົນ.poll() is None and time.monotonic()<마감시각,'Xvfb failed; see process-0.log'
-                준비완료=subprocess.run(['xdotool','getdisplaygeometry'],env=환경,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                준비완료=subprocess.run(['xdotool','getdisplaygeometry'],env=ສະພາບແວດລ້ອມ,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
                 if 준비완료.returncode==0:break
                 time.sleep(.1)
             ແຂກ=subprocess.Popen(['python3',str(ໂຄງ_ການ_ເລກຮາກ/'ເຄື່ອງມື/ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ.py'),'--desktop','--port','0'],
@@ -60,15 +60,15 @@ def ແລ່ນ():
             ຫມາຍເລກພອດ=int(re.search(rb'DESKTOP VNC 127.0.0.1:(\d+)',직렬입출력).group(1))
             ໂປຣໄຟລ໌=작업경로/'test.remmina'
             ໂປຣໄຟລ໌.write_text('[remmina]\nname=JKOROS_KOREAN_TEST\nprotocol=VNC\nserver=127.0.0.1:%d\nviewmode=1\nquality=9\ncolordepth=32\nscale=0\nviewonly=0\n'%ຫມາຍເລກພອດ)
-            ແລ່ນ(['dbus-run-session','--','remmina','-c',str(ໂປຣໄຟລ໌)],환경=환경,start_new_session=True)
-            def 가상입력도구(*ຂໍ້ພິສູດ_ການຈັດຄ່າຮອບວຽນ):return subprocess.check_output(['xdotool']+list(ຂໍ້ພິສູດ_ການຈັດຄ່າຮອບວຽນ),env=환경,stderr=subprocess.STDOUT)
+            ແລ່ນ(['dbus-run-session','--','remmina','-c',str(ໂປຣໄຟລ໌)],ສະພາບແວດລ້ອມ=ສະພາບແວດລ້ອມ,start_new_session=True)
+            def 가상입력도구(*ຂໍ້ພິສູດ_ການຈັດຄ່າຮອບວຽນ):return subprocess.check_output(['xdotool']+list(ຂໍ້ພິສູດ_ການຈັດຄ່າຮອບວຽນ),env=ສະພາບແວດລ້ອມ,stderr=subprocess.STDOUT)
             마감시각=time.monotonic()+60;ວິນໂດ=None
             while time.monotonic()<마감시각:
-                ຊອກຫາ_ມາດຕະການ=subprocess.run(['xdotool','search','--onlyvisible','--name','JKOROS_KOREAN_TEST'],env=환경,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
+                ຊອກຫາ_ມາດຕະການ=subprocess.run(['xdotool','search','--onlyvisible','--name','JKOROS_KOREAN_TEST'],env=ສະພາບແວດລ້ອມ,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
                 if ຊອກຫາ_ມາດຕະການ.returncode==0:
                     후보=ຊອກຫາ_ມາດຕະການ.stdout.splitlines()[-1].decode()
                     time.sleep(.5)
-                    ຮວມ=subprocess.run(['xdotool','windowfocus','--sync',후보],env=환경,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+                    ຮວມ=subprocess.run(['xdotool','windowfocus','--sync',후보],env=ສະພາບແວດລ້ອມ,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
                     if ຮວມ.returncode==0:ວິນໂດ=후보;break
                 time.sleep(.1)
             assert ວິນໂດ,'Remmina window not found'
@@ -85,10 +85,10 @@ def ແລ່ນ():
             기다리기('한/영 ກະແຈ_ຄ່າ, Shift+Space 또는 F9'.encode(),ອອບເຊັດ_ຄ່າ);기다리기(b'jkoros-native> ',ອອບເຊັດ_ຄ່າ)
             ອອບເຊັດ_ຄ່າ=len(직렬입출력);글자입력('echo ');누름값('F9');글자입력('gksrmf dlfr')
             기다리기('읽'.encode(),ອອບເຊັດ_ຄ່າ)
-            subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',ວິນໂດ,str(ມາດຕະການ_ຂໍ້ມູນ/'remmina-korean.png')])
+            subprocess.check_call(['import','-display',ສະພາບແວດລ້ອມ['DISPLAY'],'-window',ວິນໂດ,str(ມາດຕະການ_ຂໍ້ມູນ/'remmina-korean.png')])
             누름값('F9','Return')
             기다리기(b'jkoros-native> ',ອອບເຊັດ_ຄ່າ)
-            # ຕົວ_ຈິງ_ຂໍ້ມູນ Remmina의 화면 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
+            # ຕົວ_ຈິງ_ຂໍ້ມູນ Remmina의 ຫນ້າຈໍ 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
             from PIL import Image
             ການ_ແຕ້ມ_ຄ່າ=Image.open(str(ມາດຕະການ_ຂໍ້ມູນ/'remmina-korean.png')).convert('RGB')
             ແຖບຫົວຂໍ້=None
@@ -101,7 +101,7 @@ def ແລ່ນ():
             def 화상기다리기(ຊື່,점들):
                 마감=time.monotonic()+15
                 while True:
-                    subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',ວິນໂດ,str(ມາດຕະການ_ຂໍ້ມູນ/ຊື່)])
+                    subprocess.check_call(['import','-display',ສະພາບແວດລ້ອມ['DISPLAY'],'-window',ວິນໂດ,str(ມາດຕະການ_ຂໍ້ມູນ/ຊື່)])
                     ບິດແມັບ_ຮູບ=Image.open(str(ມາດຕະການ_ຂໍ້ມູນ/ຊື່)).convert('RGB')
                     if all(ບິດແມັບ_ຮູບ.getpixel(ຈັດຕໍາແຫນ່ງ)==빛 for ຈັດຕໍາແຫນ່ງ,빛 in 점들):return
                     assert time.monotonic()<마감,'Remmina framebuffer did not settle: '+ຊື່
@@ -118,8 +118,8 @@ def ແລ່ນ():
             if shutil.which('dpkg-query'):
                 판번호=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
             else:
-                판번호=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
-            ໃຊ້ໄດ້_ລາຍງານ.update(passed=True,display=환경['DISPLAY'],remmina_version=판번호,
+                판번호=subprocess.check_output(['remmina','--version'],env=ສະພາບແວດລ້ອມ,stderr=subprocess.STDOUT).decode('utf-8','replace')
+            ໃຊ້ໄດ້_ລາຍງານ.update(passed=True,display=ສະພາບແວດລ້ອມ['DISPLAY'],remmina_version=판번호,
                 checks=['actual Remmina VNC client, isolated X display and D-Bus',
                         'English ASCII keys -> F9 -> Korean composition -> English',
                         'Shift+Space toggles with compound vowels/final splitting',
@@ -127,9 +127,9 @@ def ແລ່ນ():
                         'actual Remmina left-button corner resize changes grid to 53x14'])
             print('PASS: actual Remmina F9/Shift+Space Korean input and help',flush=True)
         finally:
-            if not ໃຊ້ໄດ້_ລາຍງານ['passed'] and '환경' in locals() and 환경.get('DISPLAY','').startswith(':'):
+            if not ໃຊ້ໄດ້_ລາຍງານ['passed'] and 'ສະພາບແວດລ້ອມ' in locals() and ສະພາບແວດລ້ອມ.get('DISPLAY','').startswith(':'):
                 try:
-                    subprocess.run(['import','-display',환경['DISPLAY'],'-window','root',str(ມາດຕະການ_ຂໍ້ມູນ/'failure.png')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10)
+                    subprocess.run(['import','-display',ສະພາບແວດລ້ອມ['DISPLAY'],'-window','root',str(ມາດຕະການ_ຂໍ້ມູນ/'failure.png')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10)
                 except (OSError,subprocess.TimeoutExpired):pass
             for ຂໍ້ມູນ_ຈັດຕໍາແຫນ່ງ in reversed(실행과정들):
                 if ຂໍ້ມູນ_ຈັດຕໍາແຫນ່ງ.poll() is None:

@@ -15,9 +15,9 @@ public final class 단말 {
         for (int thola_inkomba = 0; thola_inkomba < Itekisi.length(); thola_inkomba++) {
             int inani = Itekisi.charAt(thola_inkomba);
             if (inani >= 0xd800 && inani <= 0xdbff && thola_inkomba + 1 < Itekisi.length()) {
-                int 아래 = Itekisi.charAt(thola_inkomba + 1);
-                if (아래 >= 0xdc00 && 아래 <= 0xdfff) {
-                    inani = 0x10000 + ((inani - 0xd800) << 10) + 아래 - 0xdc00; thola_inkomba++;
+                int Ezansi = Itekisi.charAt(thola_inkomba + 1);
+                if (Ezansi >= 0xdc00 && Ezansi <= 0xdfff) {
+                    inani = 0x10000 + ((inani - 0xd800) << 10) + Ezansi - 0xdc00; thola_inkomba++;
                 }
             }
             if (inani >= 0xd800 && inani <= 0xdfff) inani = 0xfffd;

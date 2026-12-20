@@ -11,12 +11,12 @@ public final class o_zak {
         int[] 값들 = new int[4];
         값들[2] = 합계(10);
         int 음수 = -7;
-        int 최소 = 0x80000000;
+        int Minimum = 0x80000000;
         int boʻlish_o_lchov = -1;
         int INDEX = 기억공간.joylashtirmoq_Xotira();
         boolean 통과 = 값들[0] == 0 && 값들[2] == 55 && 값들.length == 4
-            && 음수 / 3 == -2 && 음수 % 3 == -1 && 최소 / boʻlish_o_lchov == 최소
-            && 최소 % boʻlish_o_lchov == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
+            && 음수 / 3 == -2 && 음수 % 3 == -1 && Minimum / boʻlish_o_lchov == Minimum
+            && Minimum % boʻlish_o_lchov == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
             && INDEX >= 0 && 기억공간.qaytarish_o_lchov(INDEX) && !기억공간.qaytarish_o_lchov(INDEX);
         SMS_Terminal.Yozish(통과 ? "JAVA SELFTEST PASS\n" : "JAVA SELFTEST FAIL\n");
         return 통과;
@@ -25,7 +25,7 @@ public final class o_zak {
     public static void Bajarish() {
         SMS_Terminal.Tayyorlamoq();
         SMS_Terminal.Yozish("JKOROS NATIVE JAVA\n");
-        SMS_Terminal.Yozish("자바 기계어 o_zak_VALUE Bajarish\n");
+        SMS_Terminal.Yozish("Java 기계어 o_zak_VALUE Bajarish\n");
         if (qurilma_VALUE.부팅표식() != 0x2badb002) {
             SMS_Terminal.Yozish("BAD MULTIBOOT MAGIC\n");
             qurilma_VALUE.정지();

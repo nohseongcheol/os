@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -47,7 +47,7 @@ public class 통합시험 {
                     소켓.getOutputStream().write(Textkierper);
                 } catch (IOException Feeler) { throw new UncheckedIOException(Feeler); }
             });
-            verifizéieren(통신.TAKE_VALUE(URI.create("http://127.0.0.1:" + Server_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(SMS), "HTTP_TCP");
+            verifizéieren(Kommunikatioun.TAKE_VALUE(URI.create("http://127.0.0.1:" + Server_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(SMS), "HTTP_TCP");
             äntweren.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         verifizéieren(new ProcessBuilder("/bin/echo", "Prozess_VALUE").start().waitFor() == 0, "PROCESS");
@@ -58,7 +58,7 @@ public class 통합시험 {
                 verifizéieren(Schrëftaart_VALUE.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea Textfeld_d6e55852 = new JTextArea(SMS);
                 Textfeld_d6e55852.setFont(Schrëftaart_VALUE);
-                JFrame Fënster = 화면.Fënster("그래픽 validéieren", Textfeld_d6e55852, 800, 240);
+                JFrame Fënster = Ecran.Fënster("그래픽 validéieren", Textfeld_d6e55852, 800, 240);
                 BufferedImage Zeechnung_VALUE = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = Zeechnung_VALUE.createGraphics();
                 Fënster.paint(붓); 붓.dispose();

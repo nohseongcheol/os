@@ -2,6 +2,6 @@
 #define 자체예제규약머리
 #include <파일규약.h>
 #include <화면규약.h>
-static int 글길이(const char *Soratra) { int 길이=0;while(Soratra[길이])길이++;return 길이; }
-static int 출력(const char *Soratra) { int 길이=글길이(Soratra);return 파일자료쓰기(1,Soratra,길이)==길이?0:1; }
+static int 글길이(const char *Soratra) { int halavana=0;while(Soratra[halavana])halavana++;return halavana; }
+static int 출력(const char *Soratra) { int halavana=글길이(Soratra);return 파일자료쓰기(1,Soratra,halavana)==halavana?0:1; }
 #endif

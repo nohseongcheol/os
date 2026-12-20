@@ -14,25 +14,25 @@ public final class SystemCalls {
     public static RandomAccessFile open(String path, String mode) throws IOException {
         return new RandomAccessFile(path, mode);
     }
-    public static int read(RandomAccessFile file, byte[] data) throws IOException {
-        return file.read(data);
+    public static int read(RandomAccessFile جانؽا, byte[] data) throws IOException {
+        return جانؽا.read(data);
     }
-    public static void write(RandomAccessFile file, byte[] data) throws IOException {
-        file.write(data);
+    public static void write(RandomAccessFile جانؽا, byte[] data) throws IOException {
+        جانؽا.write(data);
     }
-    public static void seek(RandomAccessFile file, long position) throws IOException {
-        file.seek(position);
+    public static void seek(RandomAccessFile جانؽا, long position) throws IOException {
+        جانؽا.seek(position);
     }
-    public static void sync(RandomAccessFile file) throws IOException {
-        file.getFD().sync();
+    public static void sync(RandomAccessFile جانؽا) throws IOException {
+        جانؽا.getFD().sync();
     }
-    public static void close(RandomAccessFile file) throws IOException {
-        file.close();
+    public static void close(RandomAccessFile جانؽا) throws IOException {
+        جانؽا.close();
     }
-    public static void remove(String path) throws IOException {
+    public static void فایل_نه_پاک_کو(String path) throws IOException {
         Files.delete(Paths.get(path));
     }
-    public static long size(String path) throws IOException {
+    public static long أنازە(String path) throws IOException {
         return Files.size(Paths.get(path));
     }
     public static Socket connect(String address, int port) throws IOException {

@@ -73,10 +73,10 @@ class sild_3de4fe3a:
     def 실행틀(자신, pakett_andmed):
         자신.infotehnoloogia_ootel[1] += struct.pack('!I', len(pakett_andmed)) + pakett_andmed
 
-    def jälg_pakett(자신, 방향, pakett_andmed):
+    def jälg_pakett(자신, suund, pakett_andmed):
         if not 자신.hõivama or len(pakett_andmed)<20: return
         nihe_VALUE=(pakett_andmed[0]&15)*4
-        kirje_VALUE={'time':time.monotonic(),'direction':방향,'bytes':len(pakett_andmed),'protocol':pakett_andmed[9]}
+        kirje_VALUE={'time':time.monotonic(),'direction':suund,'bytes':len(pakett_andmed),'protocol':pakett_andmed[9]}
         if pakett_andmed[9]==6 and len(pakett_andmed)>=nihe_VALUE+20:
             원본자료,sihtkoht_andmed_ADDRESS,tellimus_number,확인번호,konfiguratsioon_Taustal_töötav_intelligentne_edastusteenus,aken=struct.unpack_from('!HHIIHH',pakett_andmed,nihe_VALUE)
             kirje_VALUE.update(source=원본자료,destination=sihtkoht_andmed_ADDRESS,seq=tellimus_number,ack=확인번호,flags=konfiguratsioon_Taustal_töötav_intelligentne_edastusteenus&255,window=aken,

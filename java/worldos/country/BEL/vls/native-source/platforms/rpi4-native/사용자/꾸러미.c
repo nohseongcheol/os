@@ -84,13 +84,17 @@ int 꾸러미열기(const char *파일이름) {
         unsigned 길이값=자리값-시작;if(자리값<(unsigned)묶음수)자리값++;if(길이값 && 꾸러미명세[시작+길이값-1]=='\r')길이값--;
         if(사용량 && 길이값 && 꾸러미명세[시작]==' ') {시작++;길이값--;}
         else {
-            int 결과=속성값(논리크기,사용량,&진입점있음);if(결과)return 결과;
+            int resultaat=속성값(논리크기,사용량,&진입점있음);if(resultaat)return resultaat;
             사용량=0;if(!길이값)break;
         }
         if(길이값>sizeof(논리크기)-사용량)return -8;
         for(unsigned 순번=0;순번<길이값;순번++)논리크기[사용량++]=꾸러미명세[시작+순번];
     }
     /* The last attribute may be followed by only one newline. */
-    int 결과=속성값(논리크기,사용량,&진입점있음);if(결과)return 결과;
+    int resultaat=속성값(논리크기,사용량,&진입점있음);if(resultaat)return resultaat;
     return 진입점있음?0:-8;
 }
+
+extern __typeof__(꾸러미열기) jar_open __attribute__((alias("꾸러미열기")));
+extern __typeof__(꾸러미읽기) jar_read __attribute__((alias("꾸러미읽기")));
+extern __typeof__(꾸러미진입클래스) jar_main __attribute__((alias("꾸러미진입클래스")));

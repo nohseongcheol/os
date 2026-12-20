@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java Razred_VALUE 파일에서 독립 ARM64 커널용 C 원문을 만든다. host JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Prevođenje_greška extends RuntimeException {
-        Prevođenje_greška(String 설명) { super(설명); }
+        Prevođenje_greška(String Opis) { super(Opis); }
     }
     static final class podaci_Čitač {
         final byte[] podaci;
@@ -112,14 +112,14 @@ public final class 기계어미리번역 {
         }
     }
     static final class 함수형식 {
-        final List<String> 인수 = new ArrayList<>();
+        final List<String> Argumenti = new ArrayList<>();
         final String vratiti_KR;
         함수형식(String 서술) {
             if (!서술.startsWith("(")) throw new Prevođenje_greška("FUNCTION_VALUE 서술 greška: " + 서술);
             int 끝 = 서술.indexOf(')'); if (끝 < 0) throw new Prevođenje_greška("FUNCTION_VALUE 서술 greška: " + 서술);
-            인수.addAll(형식읽기(서술.substring(1, 끝)));
+            Argumenti.addAll(형식읽기(서술.substring(1, 끝)));
             List<String> 반환들 = 형식읽기(서술.substring(끝 + 1));
-            if (인수.contains("V") || 반환들.size() != 1) throw new Prevođenje_greška("FUNCTION_VALUE 서술 greška: " + 서술);
+            if (Argumenti.contains("V") || 반환들.size() != 1) throw new Prevođenje_greška("FUNCTION_VALUE 서술 greška: " + 서술);
             vratiti_KR = 반환들.get(0);
         }
     }
@@ -162,12 +162,12 @@ public final class 기계어미리번역 {
             Razred_podaci podaci = new Razred_podaci(putanja);
             if (클래스들.put(podaci.ime, podaci) != null) throw new Prevođenje_greška("중복 Razred_VALUE: " + podaci.ime);
             for (član_podaci vrednost_polja : podaci.vrednost_polja) {
-                if ((vrednost_polja.pristup_stavka & 8) == 0 || 형식읽기(vrednost_polja.서술).equals(Collections.singletonList("V"))) throw new Prevođenje_greška("정적 필드만 Podrška_VALUE");
+                if ((vrednost_polja.pristup_stavka & 8) == 0 || 형식읽기(vrednost_polja.서술).equals(Collections.singletonList("V"))) throw new Prevođenje_greška("Statično 필드만 Podrška_VALUE");
                 if (필드들.put(new metod_referenca(podaci.ime, vrednost_polja.ime, vrednost_polja.서술), vrednost_polja) != null) throw new Prevođenje_greška("중복 vrednost_polja");
             }
             for (član_podaci FUNCTION_VALUE : podaci.FUNCTION_VALUE) {
                 if (FUNCTION_VALUE.ime.equals("<init>")) continue;
-                if ((FUNCTION_VALUE.pristup_stavka & 8) == 0 || (FUNCTION_VALUE.pristup_stavka & (0x20 | 0x400)) != 0) throw new Prevođenje_greška("정적 비동기화 함수만 Podrška_VALUE");
+                if ((FUNCTION_VALUE.pristup_stavka & 8) == 0 || (FUNCTION_VALUE.pristup_stavka & (0x20 | 0x400)) != 0) throw new Prevođenje_greška("Statično 비동기화 함수만 Podrška_VALUE");
                 new 함수형식(FUNCTION_VALUE.서술);
                 if (함수들.put(new metod_referenca(podaci.ime, FUNCTION_VALUE.ime, FUNCTION_VALUE.서술), FUNCTION_VALUE) != null) throw new Prevođenje_greška("중복 FUNCTION_VALUE");
             }
@@ -181,111 +181,111 @@ public final class 기계어미리번역 {
         throw new Prevođenje_greška("정수와 niska_VALUE 상수만 Podrška_VALUE");
     }
     String 함수원형(metod_referenca referenca) {
-        List<String> 인수들 = new ArrayList<>(); int stavka_COUNT = new 함수형식(referenca.서술).인수.size();
+        List<String> 인수들 = new ArrayList<>(); int stavka_COUNT = new 함수형식(referenca.서술).Argumenti.size();
         for (int 순번 = 0; 순번 < stavka_COUNT; 순번++) 인수들.add("word a" + 순번);
         return "static word " + simbol("method", referenca.부분들()) + "(" + (stavka_COUNT == 0 ? "void" : String.join(", ", 인수들)) + ")";
     }
     void proveriti_lokalni(int INDEX, int lokalni_promenljiva_COUNT) { if (INDEX < 0 || INDEX >= lokalni_promenljiva_COUNT) throw new Prevođenje_greška("lokalni_skup promenljiva_VALUE INDEX klip greška"); }
-    void 분기넣기(List<String> 출력, Set<Integer> grana_Lista, int pozicija, int 이동량, String stanje) {
+    void 분기넣기(List<String> izlaz, Set<Integer> grana_Lista, int pozicija, int 이동량, String stanje) {
         int odredište_VALUE = pozicija + 이동량; grana_Lista.add(odredište_VALUE);
-        출력.add((stanje == null ? "" : "if (" + stanje + ") ") + "goto b" + odredište_VALUE + ";");
+        izlaz.add((stanje == null ? "" : "if (" + stanje + ") ") + "goto b" + odredište_VALUE + ";");
     }
     String metod_telo(metod_referenca FUNCTION_VALUE, član_podaci podaci) {
         byte[] telo_podaci = podaci.atribut_VALUE.get("Code"); if (telo_podaci == null) throw new Prevođenje_greška("FUNCTION_VALUE 몸체가 없음: " + FUNCTION_VALUE.ime);
         podaci_Čitač Čitač_VALUE = new podaci_Čitač(telo_podaci); int 쌓임깊이 = Čitač_VALUE.두바이트(), lokalni_promenljiva_COUNT = Čitač_VALUE.두바이트();
         podaci_Čitač komanda_podaci = new podaci_Čitač(Čitač_VALUE.읽기(Čitač_VALUE.네바이트()));
         if (Čitač_VALUE.두바이트() != 0) throw new Prevođenje_greška("try/catch/finally 미지원");
-        함수형식 format_VALUE = new 함수형식(FUNCTION_VALUE.서술); if (lokalni_promenljiva_COUNT < format_VALUE.인수.size()) throw new Prevođenje_greška("매개변수보다 적은 lokalni_skup promenljiva_VALUE");
+        함수형식 format_VALUE = new 함수형식(FUNCTION_VALUE.서술); if (lokalni_promenljiva_COUNT < format_VALUE.Argumenti.size()) throw new Prevođenje_greška("매개변수보다 적은 lokalni_skup promenljiva_VALUE");
         Razred_podaci Razred_VALUE = 클래스들.get(FUNCTION_VALUE.vlasnik_VALUE);
-        List<String> 출력 = new ArrayList<>(); 출력.add(함수원형(FUNCTION_VALUE) + " {");
-        출력.add("word s[" + Math.max(쌓임깊이, 1) + "], l[" + Math.max(lokalni_promenljiva_COUNT, 1) + "] = {0}, a,b,c,d; size_t sp = 0;");
-        for (int 순번 = 0; 순번 < format_VALUE.인수.size(); 순번++) 출력.add("l[" + 순번 + "] = a" + 순번 + ";");
+        List<String> izlaz = new ArrayList<>(); izlaz.add(함수원형(FUNCTION_VALUE) + " {");
+        izlaz.add("word s[" + Math.max(쌓임깊이, 1) + "], l[" + Math.max(lokalni_promenljiva_COUNT, 1) + "] = {0}, a,b,c,d; size_t sp = 0;");
+        for (int 순번 = 0; 순번 < format_VALUE.Argumenti.size(); 순번++) izlaz.add("l[" + 순번 + "] = a" + 순번 + ";");
         Set<Integer> 경계들 = new HashSet<>(), grana_Lista = new HashSet<>();
         String[] 비교들 = {"==", "!=", "<", ">=", ">", "<=", "==", "!="};
         while (komanda_podaci.pozicija < komanda_podaci.podaci.length) {
-            int pozicija = komanda_podaci.pozicija, komanda = komanda_podaci.한바이트(); 경계들.add(pozicija); 출력.add("b" + pozicija + ":;");
+            int pozicija = komanda_podaci.pozicija, komanda = komanda_podaci.한바이트(); 경계들.add(pozicija); izlaz.add("b" + pozicija + ":;");
             if (komanda == 0) continue;
-            if (komanda == 1) 출력.add("PUSH(0);");
-            else if (komanda >= 2 && komanda <= 8) 출력.add("PUSH((uint32_t)(" + (komanda - 3) + "));");
-            else if (komanda == 16 || komanda == 17) 출력.add("PUSH((uint32_t)(" + (komanda == 16 ? komanda_podaci.부호한바이트() : komanda_podaci.부호두바이트()) + "));");
-            else if (komanda == 18 || komanda == 19) 출력.add("PUSH(" + konstanta_izraz(Razred_VALUE, komanda == 18 ? komanda_podaci.한바이트() : komanda_podaci.두바이트()) + ");");
+            if (komanda == 1) izlaz.add("PUSH(0);");
+            else if (komanda >= 2 && komanda <= 8) izlaz.add("PUSH((uint32_t)(" + (komanda - 3) + "));");
+            else if (komanda == 16 || komanda == 17) izlaz.add("PUSH((uint32_t)(" + (komanda == 16 ? komanda_podaci.부호한바이트() : komanda_podaci.부호두바이트()) + "));");
+            else if (komanda == 18 || komanda == 19) izlaz.add("PUSH(" + konstanta_izraz(Razred_VALUE, komanda == 18 ? komanda_podaci.한바이트() : komanda_podaci.두바이트()) + ");");
             else if (komanda == 21 || komanda == 25 || (komanda >= 26 && komanda <= 29) || (komanda >= 42 && komanda <= 45)) {
                 int INDEX = komanda == 21 || komanda == 25 ? komanda_podaci.한바이트() : komanda - (komanda <= 29 ? 26 : 42);
-                proveriti_lokalni(INDEX, lokalni_promenljiva_COUNT); 출력.add("PUSH(l[" + INDEX + "]);");
+                proveriti_lokalni(INDEX, lokalni_promenljiva_COUNT); izlaz.add("PUSH(l[" + INDEX + "]);");
             } else if (komanda == 54 || komanda == 58 || (komanda >= 59 && komanda <= 62) || (komanda >= 75 && komanda <= 78)) {
                 int INDEX = komanda == 54 || komanda == 58 ? komanda_podaci.한바이트() : komanda - (komanda <= 62 ? 59 : 75);
-                proveriti_lokalni(INDEX, lokalni_promenljiva_COUNT); 출력.add("l[" + INDEX + "] = POP();");
-            } else if (komanda == 46) 출력.add("b = POP(); a = POP(); PUSH(*checked(a,(int32_t)b));");
-            else if (komanda == 79) 출력.add("c = POP(); b = POP(); a = POP(); *checked(a,(int32_t)b) = (uint32_t)c;");
-            else if (komanda == 87 || komanda == 88) 출력.add(komanda == 87 ? "(void)POP();" : "(void)POP(); (void)POP();");
+                proveriti_lokalni(INDEX, lokalni_promenljiva_COUNT); izlaz.add("l[" + INDEX + "] = POP();");
+            } else if (komanda == 46) izlaz.add("b = POP(); a = POP(); PUSH(*checked(a,(int32_t)b));");
+            else if (komanda == 79) izlaz.add("c = POP(); b = POP(); a = POP(); *checked(a,(int32_t)b) = (uint32_t)c;");
+            else if (komanda == 87 || komanda == 88) izlaz.add(komanda == 87 ? "(void)POP();" : "(void)POP(); (void)POP();");
             else if (komanda >= 89 && komanda <= 95) {
                 int[] 개수들 = {1,2,3,2,3,4,2}; String[] poručiti_Lista = {"aa","aba","acba","baba","bacba","badcba","ab"};
-                for (int 순번 = 0; 순번 < 개수들[komanda - 89]; 순번++) 출력.add("abcd".charAt(순번) + " = POP();");
-                for (char VALUE : poručiti_Lista[komanda - 89].toCharArray()) 출력.add("PUSH(" + VALUE + ");");
+                for (int 순번 = 0; 순번 < 개수들[komanda - 89]; 순번++) izlaz.add("abcd".charAt(순번) + " = POP();");
+                for (char VALUE : poručiti_Lista[komanda - 89].toCharArray()) izlaz.add("PUSH(" + VALUE + ");");
             } else if (komanda == 96 || komanda == 100 || komanda == 104 || komanda == 126 || komanda == 128 || komanda == 130) {
                 String operacija_VALUE = komanda == 96 ? "+" : komanda == 100 ? "-" : komanda == 104 ? "*" : komanda == 126 ? "&" : komanda == 128 ? "|" : "^";
-                출력.add("b = POP(); a = POP(); PUSH((uint32_t)a " + operacija_VALUE + " (uint32_t)b);");
-            } else if (komanda == 108 || komanda == 112) 출력.add("b = POP(); a = POP(); PUSH(divide(a,b," + (komanda == 112 ? 1 : 0) + "));");
-            else if (komanda == 116) 출력.add("a = POP(); PUSH(0u-(uint32_t)a);");
+                izlaz.add("b = POP(); a = POP(); PUSH((uint32_t)a " + operacija_VALUE + " (uint32_t)b);");
+            } else if (komanda == 108 || komanda == 112) izlaz.add("b = POP(); a = POP(); PUSH(divide(a,b," + (komanda == 112 ? 1 : 0) + "));");
+            else if (komanda == 116) izlaz.add("a = POP(); PUSH(0u-(uint32_t)a);");
             else if (komanda == 120 || komanda == 122 || komanda == 124) {
-                출력.add("b = POP(); a = POP();"); 출력.add("PUSH(" + (komanda == 122 ? "arithmetic_shift(a,b)" : "(uint32_t)a " + (komanda == 120 ? "<<" : ">>") + " ((uint32_t)b & 31)") + ");");
+                izlaz.add("b = POP(); a = POP();"); izlaz.add("PUSH(" + (komanda == 122 ? "arithmetic_shift(a,b)" : "(uint32_t)a " + (komanda == 120 ? "<<" : ">>") + " ((uint32_t)b & 31)") + ");");
             } else if (komanda == 132) {
                 int INDEX = komanda_podaci.한바이트(), 증가량 = komanda_podaci.부호한바이트(); proveriti_lokalni(INDEX, lokalni_promenljiva_COUNT);
-                출력.add("l[" + INDEX + "] = (uint32_t)l[" + INDEX + "] + (uint32_t)(" + 증가량 + ");");
-            } else if (komanda >= 145 && komanda <= 147) 출력.add("a = POP(); PUSH((uint32_t)(" + (komanda == 145 ? "int8_t" : komanda == 146 ? "uint16_t" : "int16_t") + ")a);");
+                izlaz.add("l[" + INDEX + "] = (uint32_t)l[" + INDEX + "] + (uint32_t)(" + 증가량 + ");");
+            } else if (komanda >= 145 && komanda <= 147) izlaz.add("a = POP(); PUSH((uint32_t)(" + (komanda == 145 ? "int8_t" : komanda == 146 ? "uint16_t" : "int16_t") + ")a);");
             else if (komanda >= 153 && komanda <= 158) {
-                출력.add("a = POP();"); 분기넣기(출력, grana_Lista, pozicija, komanda_podaci.부호두바이트(), "(int32_t)a " + 비교들[komanda - 153] + " 0");
+                izlaz.add("a = POP();"); 분기넣기(izlaz, grana_Lista, pozicija, komanda_podaci.부호두바이트(), "(int32_t)a " + 비교들[komanda - 153] + " 0");
             } else if (komanda >= 159 && komanda <= 166) {
-                출력.add("b = POP(); a = POP();"); 분기넣기(출력, grana_Lista, pozicija, komanda_podaci.부호두바이트(), komanda >= 165 ? "a " + 비교들[komanda - 159] + " b" : "(int32_t)a " + 비교들[komanda - 159] + " (int32_t)b");
-            } else if (komanda == 167 || komanda == 200) 분기넣기(출력, grana_Lista, pozicija, komanda == 167 ? komanda_podaci.부호두바이트() : komanda_podaci.네바이트(), null);
+                izlaz.add("b = POP(); a = POP();"); 분기넣기(izlaz, grana_Lista, pozicija, komanda_podaci.부호두바이트(), komanda >= 165 ? "a " + 비교들[komanda - 159] + " b" : "(int32_t)a " + 비교들[komanda - 159] + " (int32_t)b");
+            } else if (komanda == 167 || komanda == 200) 분기넣기(izlaz, grana_Lista, pozicija, komanda == 167 ? komanda_podaci.부호두바이트() : komanda_podaci.네바이트(), null);
             else if (komanda == 170 || komanda == 171) {
                 while (komanda_podaci.pozicija % 4 != 0) komanda_podaci.한바이트();
-                int podrazumevana_vrednost = komanda_podaci.네바이트(); 출력.add("a = POP();");
+                int podrazumevana_vrednost = komanda_podaci.네바이트(); izlaz.add("a = POP();");
                 if (komanda == 170) {
-                    int 아래 = komanda_podaci.네바이트(), 위 = komanda_podaci.네바이트(); long stavka_COUNT = (long)위 - 아래 + 1;
+                    int Dno = komanda_podaci.네바이트(), Vrh = komanda_podaci.네바이트(); long stavka_COUNT = (long)Vrh - Dno + 1;
                     if (stavka_COUNT < 1 || stavka_COUNT > (komanda_podaci.podaci.length - komanda_podaci.pozicija) / 4) throw new Prevođenje_greška("switch klip greška");
-                    for (long VALUE = 아래; VALUE <= 위; VALUE++) 분기넣기(출력, grana_Lista, pozicija, komanda_podaci.네바이트(), "(int32_t)a == (" + VALUE + ")");
+                    for (long VALUE = Dno; VALUE <= Vrh; VALUE++) 분기넣기(izlaz, grana_Lista, pozicija, komanda_podaci.네바이트(), "(int32_t)a == (" + VALUE + ")");
                 } else {
                     int stavka_COUNT = komanda_podaci.네바이트(), čeona_kamera_podaci = 0;
                     if (stavka_COUNT < 0 || stavka_COUNT > (komanda_podaci.podaci.length - komanda_podaci.pozicija) / 8) throw new Prevođenje_greška("switch promeniti_veličinu greška");
                     for (int 순번 = 0; 순번 < stavka_COUNT; 순번++) {
                         int VALUE = komanda_podaci.네바이트(); if (순번 > 0 && VALUE <= čeona_kamera_podaci) throw new Prevođenje_greška("switch poručiti_VALUE greška"); čeona_kamera_podaci = VALUE;
-                        분기넣기(출력, grana_Lista, pozicija, komanda_podaci.네바이트(), "(int32_t)a == (" + VALUE + ")");
+                        분기넣기(izlaz, grana_Lista, pozicija, komanda_podaci.네바이트(), "(int32_t)a == (" + VALUE + ")");
                     }
                 }
-                분기넣기(출력, grana_Lista, pozicija, podrazumevana_vrednost, null);
-            } else if (komanda == 172 || komanda == 176 || komanda == 177) 출력.add("return " + (komanda == 177 ? "0" : "POP()") + ";");
+                분기넣기(izlaz, grana_Lista, pozicija, podrazumevana_vrednost, null);
+            } else if (komanda == 172 || komanda == 176 || komanda == 177) izlaz.add("return " + (komanda == 177 ? "0" : "POP()") + ";");
             else if (komanda == 178 || komanda == 179) {
                 metod_referenca referenca = Razred_VALUE.referenca(komanda_podaci.두바이트()); if (!필드들.containsKey(referenca)) throw new Prevođenje_greška("알 수 없는 vrednost_polja");
-                출력.add(simbol("init", referenca.vlasnik_VALUE) + "();"); String vrednost_polja = simbol("field", referenca.부분들());
-                출력.add(komanda == 178 ? "PUSH(" + vrednost_polja + ");" : vrednost_polja + " = POP();");
+                izlaz.add(simbol("init", referenca.vlasnik_VALUE) + "();"); String vrednost_polja = simbol("field", referenca.부분들());
+                izlaz.add(komanda == 178 ? "PUSH(" + vrednost_polja + ");" : vrednost_polja + " = POP();");
             } else if (komanda == 184) {
                 metod_referenca referenca = Razred_VALUE.referenca(komanda_podaci.두바이트()); if (!함수들.containsKey(referenca)) throw new Prevođenje_greška("알 수 없는 FUNCTION_VALUE");
-                함수형식 호출형식 = new 함수형식(referenca.서술); int stavka_COUNT = 호출형식.인수.size();
-                출력.add(simbol("init", referenca.vlasnik_VALUE) + "();"); 출력.add("if(sp < " + stavka_COUNT + ") kernel_panic(\"call stack underflow\"); sp -= " + stavka_COUNT + ";");
+                함수형식 호출형식 = new 함수형식(referenca.서술); int stavka_COUNT = 호출형식.Argumenti.size();
+                izlaz.add(simbol("init", referenca.vlasnik_VALUE) + "();"); izlaz.add("if(sp < " + stavka_COUNT + ") kernel_panic(\"call stack underflow\"); sp -= " + stavka_COUNT + ";");
                 List<String> 호출인수 = new ArrayList<>(); for (int 순번 = 0; 순번 < stavka_COUNT; 순번++) 호출인수.add("s[sp + " + 순번 + "]");
-                출력.add("a = " + simbol("method", referenca.부분들()) + "(" + String.join(",", 호출인수) + ");");
-                if (!호출형식.vratiti_KR.equals("V")) 출력.add("PUSH(a);");
+                izlaz.add("a = " + simbol("method", referenca.부분들()) + "(" + String.join(",", 호출인수) + ");");
+                if (!호출형식.vratiti_KR.equals("V")) izlaz.add("PUSH(a);");
             } else if (komanda == 182) {
                 metod_referenca referenca = Razred_VALUE.referenca(komanda_podaci.두바이트());
-                if (referenca.equals(new metod_referenca("java/lang/String", "length", "()I"))) 출력.add("a = POP(); PUSH(length(a));");
-                else if (referenca.equals(new metod_referenca("java/lang/String", "charAt", "(I)C"))) 출력.add("b = POP(); a = POP(); PUSH(*checked(a,(int32_t)b));");
+                if (referenca.equals(new metod_referenca("java/lang/String", "length", "()I"))) izlaz.add("a = POP(); PUSH(length(a));");
+                else if (referenca.equals(new metod_referenca("java/lang/String", "charAt", "(I)C"))) izlaz.add("b = POP(); a = POP(); PUSH(*checked(a,(int32_t)b));");
                 else throw new Prevođenje_greška("가상 FUNCTION_VALUE 호출 미지원");
             } else if (komanda == 188) {
-                if (komanda_podaci.한바이트() != 10) throw new Prevođenje_greška("new int[]만 Podrška_VALUE"); 출력.add("a = POP(); PUSH(new_array((int32_t)a));");
-            } else if (komanda == 190) 출력.add("a = POP(); PUSH(length(a));");
+                if (komanda_podaci.한바이트() != 10) throw new Prevođenje_greška("new int[]만 Podrška_VALUE"); izlaz.add("a = POP(); PUSH(new_array((int32_t)a));");
+            } else if (komanda == 190) izlaz.add("a = POP(); PUSH(length(a));");
             else if (komanda == 196) {
                 int ekstenzija_VALUE = komanda_podaci.한바이트(), INDEX = komanda_podaci.두바이트(); proveriti_lokalni(INDEX, lokalni_promenljiva_COUNT);
-                if (ekstenzija_VALUE == 21 || ekstenzija_VALUE == 25) 출력.add("PUSH(l[" + INDEX + "]);");
-                else if (ekstenzija_VALUE == 54 || ekstenzija_VALUE == 58) 출력.add("l[" + INDEX + "] = POP();");
-                else if (ekstenzija_VALUE == 132) 출력.add("l[" + INDEX + "] = (uint32_t)l[" + INDEX + "] + (uint32_t)(" + komanda_podaci.부호두바이트() + ");");
+                if (ekstenzija_VALUE == 21 || ekstenzija_VALUE == 25) izlaz.add("PUSH(l[" + INDEX + "]);");
+                else if (ekstenzija_VALUE == 54 || ekstenzija_VALUE == 58) izlaz.add("l[" + INDEX + "] = POP();");
+                else if (ekstenzija_VALUE == 132) izlaz.add("l[" + INDEX + "] = (uint32_t)l[" + INDEX + "] + (uint32_t)(" + komanda_podaci.부호두바이트() + ");");
                 else throw new Prevođenje_greška("미지원 wide komanda");
             } else if (komanda == 198 || komanda == 199) {
-                출력.add("a = POP();"); 분기넣기(출력, grana_Lista, pozicija, komanda_podaci.부호두바이트(), "a " + (komanda == 198 ? "==" : "!=") + " 0");
+                izlaz.add("a = POP();"); 분기넣기(izlaz, grana_Lista, pozicija, komanda_podaci.부호두바이트(), "a " + (komanda == 198 ? "==" : "!=") + " 0");
             } else throw new Prevođenje_greška(FUNCTION_VALUE.vlasnik_VALUE + "." + FUNCTION_VALUE.ime + ", bajt_VALUE " + pozicija + ": 미지원 komanda " + komanda);
         }
         if (!경계들.containsAll(grana_Lista)) throw new Prevođenje_greška("komanda 경계가 아닌 곳으로 grana");
-        출력.add("kernel_panic(\"method fell through\"); }"); return String.join("\n", 출력);
+        izlaz.add("kernel_panic(\"method fell through\"); }"); return String.join("\n", izlaz);
     }
     String izvesti_metod(String Veza_simbol, String cilj, boolean 진입점여부) {
         int indeks_pozicije = cilj.lastIndexOf('.'); if (indeks_pozicije < 0 || !Veza_simbol.matches("[A-Za-z_][A-Za-z0-9_]*")) throw new Prevođenje_greška("내보내기 Dodeli_VALUE greška");
@@ -295,10 +295,10 @@ public final class 기계어미리번역 {
         }
         if (izbor_VALUE == null || (함수들.get(izbor_VALUE).pristup_stavka & 0x100) != 0) throw new Prevođenje_greška("내보낼 함수가 없음 또는 native FUNCTION_VALUE");
         함수형식 format_VALUE = new 함수형식(izbor_VALUE.서술);
-        if ((진입점여부 && !format_VALUE.인수.isEmpty()) || !Arrays.asList("V", "I").contains(format_VALUE.vratiti_KR)) throw new Prevođenje_greška("stavka_p_VALUE 또는 C 경계 format_VALUE greška");
+        if ((진입점여부 && !format_VALUE.Argumenti.isEmpty()) || !Arrays.asList("V", "I").contains(format_VALUE.vratiti_KR)) throw new Prevođenje_greška("stavka_p_VALUE 또는 C 경계 format_VALUE greška");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
-        for (int 순번 = 0; 순번 < format_VALUE.인수.size(); 순번++) {
-            if (!format_VALUE.인수.get(순번).equals("I")) throw new Prevođenje_greška("C 경계는 int 인수만 Podrška_VALUE");
+        for (int 순번 = 0; 순번 < format_VALUE.Argumenti.size(); 순번++) {
+            if (!format_VALUE.Argumenti.get(순번).equals("I")) throw new Prevođenje_greška("C 경계는 int 인수만 Podrška_VALUE");
             인수들.add("int32_t a" + 순번); 호출인수.add("(uint32_t)a" + 순번);
         }
         return (format_VALUE.vratiti_KR.equals("V") ? "void " : "int32_t ") + Veza_simbol + "(" + (인수들.isEmpty() ? "void" : String.join(",", 인수들)) + ") { " + simbol("init", izbor_VALUE.vlasnik_VALUE) + "(); " + (format_VALUE.vratiti_KR.equals("V") ? "" : "return (int32_t)") + simbol("method", izbor_VALUE.부분들()) + "(" + String.join(",", 호출인수) + "); }";
@@ -310,7 +310,7 @@ public final class 기계어미리번역 {
             if ((podaci.pristup_stavka & 0x100) != 0) {
                 String veze = računar_Azure_Functions_c3a8e64a.get(referenca.ime + referenca.서술);
                 if (!referenca.vlasnik_VALUE.equals(računar_Razred) || veze == null) throw new Prevođenje_greška("허용되지 않은 native FUNCTION_VALUE: " + referenca.ime);
-                int stavka_COUNT = new 함수형식(referenca.서술).인수.size(); List<String> 인수들 = new ArrayList<>();
+                int stavka_COUNT = new 함수형식(referenca.서술).Argumenti.size(); List<String> 인수들 = new ArrayList<>();
                 for (int 순번 = 0; 순번 < stavka_COUNT; 순번++) 인수들.add("a" + 순번);
                 선언들.add("extern word " + veze + "(" + (stavka_COUNT == 0 ? "void" : String.join(",", Collections.nCopies(stavka_COUNT, "word"))) + ");");
                 몸체들.add(함수원형(referenca) + " { return " + veze + "(" + String.join(",", 인수들) + "); }");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern odlomak_izraz = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = odlomak_izraz.matcher(izvor); StringBuffer KR = new StringBuffer();
         while (찾개.find()) {
-            String ime = 찾개.group(), 새이름 = ime;
+            String ime = 찾개.group(), Novo_ime = ime;
             if (!ime.startsWith("//") && !ime.startsWith("/*") && !ime.startsWith("\"") && !ime.startsWith("'") && !공개이름.contains(ime)) {
-                새이름 = ime_tabela.getOrDefault(ime, ime);
-                if (ime.matches("a[0-9]+")) 새이름 = "인수" + ime.substring(1);
-                if (ime.matches("b[0-9]+")) 새이름 = "grana" + ime.substring(1);
+                Novo_ime = ime_tabela.getOrDefault(ime, ime);
+                if (ime.matches("a[0-9]+")) Novo_ime = "Argumenti" + ime.substring(1);
+                if (ime.matches("b[0-9]+")) Novo_ime = "grana" + ime.substring(1);
                 if (범용표기) {
                     StringBuilder notacija_VALUE = new StringBuilder();
-                    for (char znak_VALUE : 새이름.toCharArray()) notacija_VALUE.append(znak_VALUE < 128 ? Character.toString(znak_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)znak_VALUE));
-                    새이름 = notacija_VALUE.toString();
+                    for (char znak_VALUE : Novo_ime.toCharArray()) notacija_VALUE.append(znak_VALUE < 128 ? Character.toString(znak_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)znak_VALUE));
+                    Novo_ime = notacija_VALUE.toString();
                 }
             }
-            찾개.appendReplacement(KR, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(KR, Matcher.quoteReplacement(Novo_ime));
         }
         찾개.appendTail(KR); return KR.toString();
     }
@@ -376,9 +376,9 @@ public final class 기계어미리번역 {
         podaci_Čitač Čitač_VALUE = new podaci_Čitač(telo_teksta); Čitač_VALUE.두바이트(); int lokalni_COUNT = Čitač_VALUE.두바이트();
         podaci_Čitač komanda_podaci = new podaci_Čitač(Čitač_VALUE.읽기(Čitač_VALUE.네바이트()));
         if (Čitač_VALUE.두바이트() != 0) throw new Prevođenje_greška("try/catch/finally 미지원");
-        함수형식 format_VALUE = new 함수형식(FUNCTION_VALUE.서술); if (lokalni_COUNT < format_VALUE.인수.size()) throw new Prevođenje_greška("매개변수보다 적은 lokalni_skup promenljiva_VALUE");
+        함수형식 format_VALUE = new 함수형식(FUNCTION_VALUE.서술); if (lokalni_COUNT < format_VALUE.Argumenti.size()) throw new Prevođenje_greška("매개변수보다 적은 lokalni_skup promenljiva_VALUE");
         Collections.addAll(red,".text",".globl " + označivač_VALUE,".type " + označivač_VALUE + ", @function",označivač_VALUE + ":","pushl %ebp","movl %esp, %ebp","subl $" + lokalni_COUNT * 4 + ", %esp");
-        for (int 순번 = 0; 순번 < format_VALUE.인수.size(); 순번++) Collections.addAll(red,"movl " + (8 + 4 * (format_VALUE.인수.size() - 순번 - 1)) + "(%ebp), %eax","movl %eax, -" + (4 * (순번 + 1)) + "(%ebp)");
+        for (int 순번 = 0; 순번 < format_VALUE.Argumenti.size(); 순번++) Collections.addAll(red,"movl " + (8 + 4 * (format_VALUE.Argumenti.size() - 순번 - 1)) + "(%ebp), %eax","movl %eax, -" + (4 * (순번 + 1)) + "(%ebp)");
         Razred_podaci Razred_VALUE = 클래스들.get(FUNCTION_VALUE.vlasnik_VALUE); Set<Integer> 경계들 = new HashSet<>(), grana_Lista = new HashSet<>();
         String[] 비교들 = {"je","jne","jl","jge","jg","jle","je","jne"};
         while (komanda_podaci.pozicija < komanda_podaci.podaci.length) {
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (komanda == 170 || komanda == 171) {
                 while (komanda_podaci.pozicija % 4 != 0) komanda_podaci.한바이트();
                 int podrazumevana_vrednost = pozicija + komanda_podaci.네바이트(); grana_Lista.add(podrazumevana_vrednost); red.add("popl %eax");
-                int stavka_COUNT, 아래 = 0;
-                if (komanda == 170) { 아래 = komanda_podaci.네바이트(); int 위 = komanda_podaci.네바이트(); long 길이 = (long)위 - 아래 + 1; if (길이 < 1 || 길이 > (komanda_podaci.podaci.length - komanda_podaci.pozicija) / 4) throw new Prevođenje_greška("switch klip greška"); stavka_COUNT = (int)길이; }
+                int stavka_COUNT, Dno = 0;
+                if (komanda == 170) { Dno = komanda_podaci.네바이트(); int Vrh = komanda_podaci.네바이트(); long 길이 = (long)Vrh - Dno + 1; if (길이 < 1 || 길이 > (komanda_podaci.podaci.length - komanda_podaci.pozicija) / 4) throw new Prevođenje_greška("switch klip greška"); stavka_COUNT = (int)길이; }
                 else { stavka_COUNT = komanda_podaci.네바이트(); if (stavka_COUNT < 0 || stavka_COUNT > (komanda_podaci.podaci.length - komanda_podaci.pozicija) / 8) throw new Prevođenje_greška("switch promeniti_veličinu greška"); }
                 for (int 순번 = 0; 순번 < stavka_COUNT; 순번++) {
-                    int VALUE = komanda == 170 ? 아래 + 순번 : komanda_podaci.네바이트(), odredište_VALUE = pozicija + komanda_podaci.네바이트(); grana_Lista.add(odredište_VALUE);
+                    int VALUE = komanda == 170 ? Dno + 순번 : komanda_podaci.네바이트(), odredište_VALUE = pozicija + komanda_podaci.네바이트(); grana_Lista.add(odredište_VALUE);
                     Collections.addAll(red,"cmpl $" + VALUE + ", %eax","je " + označivač_VALUE + "_b" + odredište_VALUE);
                 }
                 red.add("jmp " + označivač_VALUE + "_b" + podrazumevana_vrednost);
@@ -435,7 +435,7 @@ public final class 기계어미리번역 {
             } else if (komanda == 184) {
                 metod_referenca referenca = Razred_VALUE.referenca(komanda_podaci.두바이트()); if (!함수들.containsKey(referenca)) throw new Prevođenje_greška("알 수 없는 FUNCTION_VALUE");
                 함수형식 호출형식 = new 함수형식(referenca.서술); Collections.addAll(red,"call " + simbol("init",referenca.vlasnik_VALUE),"call " + simbol("method",referenca.부분들()));
-                if (!호출형식.인수.isEmpty()) red.add("addl $" + 호출형식.인수.size() * 4 + ", %esp");
+                if (!호출형식.Argumenti.isEmpty()) red.add("addl $" + 호출형식.Argumenti.size() * 4 + ", %esp");
                 if (!호출형식.vratiti_KR.equals("V")) red.add("pushl %eax");
             } else if (komanda == 182) {
                 metod_referenca referenca = Razred_VALUE.referenca(komanda_podaci.두바이트());
@@ -503,13 +503,13 @@ public final class 기계어미리번역 {
         if (new ProcessBuilder(komanda).inheritIO().start().waitFor() != 0) throw new Prevođenje_greška("kompajlirati_izvor greška: " + komanda.get(0));
     }
     static String podaci_niska(String SMS) { return "\"" + SMS.replace("\\","\\\\").replace("\"","\\\"").replace("\n","\\n").replace("\r","\\r").replace("\t","\\t") + "\""; }
-    static void X_86_Prevođenje(List<Path> 입력들, String cilj, String stavka_p, List<String> 내보냄, Path 출력, Path resurs_VALUE) throws Exception {
+    static void X_86_Prevođenje(List<Path> 입력들, String cilj, String stavka_p, List<String> 내보냄, Path izlaz, Path resurs_VALUE) throws Exception {
         Path 임시 = Files.createTempDirectory("jkoros-java-x86-"), Razred_putanja = 임시.resolve("classes"); Files.createDirectory(Razred_putanja);
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",Razred_putanja.toString(),"-sourcepath",Razred_putanja.toString(),"-d",Razred_putanja.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int izvor_COUNT = 0;
             for (Path 입력 : 입력들) {
-                if (출력.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new Prevođenje_greška("출력 파일과 입력이 같음");
+                if (izlaz.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new Prevođenje_greška("izlaz 파일과 입력이 같음");
                 if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); izvor_COUNT++; }
                 else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
                 else throw new Prevođenje_greška(".java 또는 .class만 Podrška_VALUE");
@@ -529,35 +529,35 @@ public final class 기계어미리번역 {
                 if (cilj.equals("user")) Collections.addAll(veze,"-T",alatka_pozicija.resolve("korisnik_Veza_Raspored.ld").toString());
             }
             Collections.addAll(veze,"-o",임시.resolve("result").toString(),임시.resolve("program.o").toString(),임시.resolve("runtime.o").toString()); Izvrši_alatka(veze);
-            출력 = 출력.toAbsolutePath(); Files.createDirectories(출력.getParent()); Path objavi_VALUE = Files.createTempFile(출력.getParent(),".elf-",".tmp");
-            try { Files.copy(임시.resolve("result"),objavi_VALUE,StandardCopyOption.REPLACE_EXISTING); Files.move(objavi_VALUE,출력,StandardCopyOption.REPLACE_EXISTING); } finally { Files.deleteIfExists(objavi_VALUE); }
-            Files.setPosixFilePermissions(출력,java.nio.file.attribute.PosixFilePermissions.fromString(cilj.equals("linux") ? "rwxr-xr-x" : "rw-r--r--"));
-            Files.writeString(Paths.get(출력 + ".s"),조립,StandardCharsets.UTF_8);
+            izlaz = izlaz.toAbsolutePath(); Files.createDirectories(izlaz.getParent()); Path objavi_VALUE = Files.createTempFile(izlaz.getParent(),".elf-",".tmp");
+            try { Files.copy(임시.resolve("result"),objavi_VALUE,StandardCopyOption.REPLACE_EXISTING); Files.move(objavi_VALUE,izlaz,StandardCopyOption.REPLACE_EXISTING); } finally { Files.deleteIfExists(objavi_VALUE); }
+            Files.setPosixFilePermissions(izlaz,java.nio.file.attribute.PosixFilePermissions.fromString(cilj.equals("linux") ? "rwxr-xr-x" : "rw-r--r--"));
+            Files.writeString(Paths.get(izlaz + ".s"),조립,StandardCharsets.UTF_8);
             List<String> simbol_podaci = new ArrayList<>(), izvor_podaci = new ArrayList<>();
             for (metod_referenca referenca : CONVERT_VALUE.함수들.keySet()) simbol_podaci.add(podaci_niska(simbol("method",referenca.부분들())) + ":" + podaci_niska(referenca.vlasnik_VALUE + "." + referenca.ime + referenca.서술));
             for (Path 입력 : 입력들) {
                 byte[] heš_Datoteka = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder SMS = new StringBuilder(); for (byte VALUE : heš_Datoteka) SMS.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
                 izvor_podaci.add(podaci_niska(입력.toAbsolutePath().toString()) + ":" + podaci_niska(SMS.toString()));
             }
-            Files.writeString(Paths.get(출력 + ".json"),"{\"target\":" + podaci_niska(cilj) + ",\"entry\":" + podaci_niska(stavka_p) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",simbol_podaci) + "},\"sources\":{" + String.join(",",izvor_podaci) + "}}\n",StandardCharsets.UTF_8);
+            Files.writeString(Paths.get(izlaz + ".json"),"{\"target\":" + podaci_niska(cilj) + ",\"entry\":" + podaci_niska(stavka_p) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",simbol_podaci) + "},\"sources\":{" + String.join(",",izvor_podaci) + "}}\n",StandardCharsets.UTF_8);
         } finally {
             try (java.util.stream.Stream<Path> putanja_Lista = Files.walk(임시)) { for (Path putanja : (Iterable<Path>)putanja_Lista.sorted(Comparator.reverseOrder())::iterator) Files.deleteIfExists(putanja); }
         }
     }
-    public static void main(String[] 인수) {
+    public static void main(String[] Argumenti) {
         try {
             String stavka_p = null, cilj = "kernel", X_86_cilj = null; Path 출력경로 = null; int 낱말수 = 262144; boolean 범용표기 = false;
             List<String> 내보냄 = new ArrayList<>(); List<Path> putanja_Lista = new ArrayList<>();
-            for (int 순번 = 0; 순번 < 인수.length; 순번++) {
-                String VALUE = 인수[순번];
+            for (int 순번 = 0; 순번 < Argumenti.length; 순번++) {
+                String VALUE = Argumenti[순번];
                 switch (VALUE) {
-                    case "--target": X_86_cilj = 인수[++순번]; break;
-                    case "--help": case "-h": System.out.println("사용법: --entry Razred_VALUE.FUNCTION_VALUE -o 출력 [--target linux|kernel|user] [--profile kernel|user] [--export simbol=Razred_VALUE.FUNCTION_VALUE] 클래스파일 또는 Java원문"); return;
-                    case "--entry": stavka_p = 인수[++순번]; break;
-                    case "--profile": cilj = 인수[++순번]; break;
-                    case "--heap-words": 낱말수 = Integer.parseInt(인수[++순번]); break;
-                    case "--export": 내보냄.add(인수[++순번]); break;
-                    case "-o": 출력경로 = Paths.get(인수[++순번]); break;
+                    case "--target": X_86_cilj = Argumenti[++순번]; break;
+                    case "--help": case "-h": System.out.println("사용법: --entry Razred_VALUE.FUNCTION_VALUE -o izlaz [--target linux|kernel|user] [--profile kernel|user] [--export simbol=Razred_VALUE.FUNCTION_VALUE] 클래스파일 또는 Java원문"); return;
+                    case "--entry": stavka_p = Argumenti[++순번]; break;
+                    case "--profile": cilj = Argumenti[++순번]; break;
+                    case "--heap-words": 낱말수 = Integer.parseInt(Argumenti[++순번]); break;
+                    case "--export": 내보냄.add(Argumenti[++순번]); break;
+                    case "-o": 출력경로 = Paths.get(Argumenti[++순번]); break;
                     case "--ucn": 범용표기 = true; break;
                     default: if (VALUE.startsWith("-")) throw new Prevođenje_greška("알 수 없는 옵션: " + VALUE); putanja_Lista.add(Paths.get(VALUE));
                 }

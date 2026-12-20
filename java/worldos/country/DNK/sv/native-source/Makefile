@@ -59,10 +59,10 @@ run-gui:
 	$(MAKE) -C os run-gui
 
 vbox:
-	$(PYTHON) verktyg/가상상자.py run
+	$(PYTHON) verktyg/VirtualBoxHanterare.py run
 
 vbox-status:
-	$(PYTHON) verktyg/가상상자.py status
+	$(PYTHON) verktyg/VirtualBoxHanterare.py status
 
 test-vbox:
 	$(PYTHON) -m unittest discover -s verktyg/tester -p 'test_*.py' -v

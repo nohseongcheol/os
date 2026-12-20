@@ -19,7 +19,7 @@ def Suorita_komento(Word_SMS):
 def Suorita_2():
     jäsennin_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     jäsennin_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 tarkistaa')
-    jäsennin_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a käyttö_ARVO')
+    jäsennin_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 Muuta·컴파일한 libassh.a käyttö_ARVO')
     jäsennin_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 yrittää_uudelleen_ARVO 컴파일하고 커널에 탑재')
     jäsennin_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     argumentit = jäsennin_48ee4b1b.parse_args()

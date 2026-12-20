@@ -26,7 +26,7 @@ def 정확한값(소켓, 크기):
     return bytes(자료)
 
 
-class 글쇠판:
+class 𞤼𞤢𞤨𞥆𞤭𞤪𞤺𞤢𞤤:
     def __init__(자신, 보내기, 입력방식알림=None):
         자신.바이트전송 = 보내기; 자신.보조글쇠 = set(); 자신.붙임판 = b''
         자신.한글조합기 = create(보내기, Path(__file__).resolve().parents[1]); 자신.한글여부 = False; 자신.전환글쇠 = set()
@@ -123,7 +123,7 @@ class 바탕화면연결:
 
     def 접속자(자신, 접속자, 경로):
         서버=socket.socket(socket.AF_UNIX); 서버.settimeout(10); 접속자.settimeout(10)
-        글쇠판항목=글쇠판(자신.보내기,lambda 한글여부:자신.보내기(bytes([30,3,int(한글여부),0,0,0,0])))
+        글쇠판항목=𞤼𞤢𞤨𞥆𞤭𞤪𞤺𞤢𞤤(자신.보내기,lambda 한글여부:자신.보내기(bytes([30,3,int(한글여부),0,0,0,0])))
         이전단추=0
         try:
             서버.connect(str(경로))
@@ -208,7 +208,7 @@ class 바탕화면연결:
                     if 항목수>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(항목수)+'i',정확한값(접속자,항목수*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 기본 Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮 중계는 기본 Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     본문=struct.pack('>BHi',0,1,0)
                 elif 분류 in (3,150): 본문=정확한값(접속자,9)
                 elif 분류==248:

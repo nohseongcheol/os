@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java lekcia_VALUE 파일에서 독립 ARM64 커널용 C 원문을 만든다. hostiteľ JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Preklad_Chyba extends RuntimeException {
-        Preklad_Chyba(String 설명) { super(설명); }
+        Preklad_Chyba(String Popis) { super(Popis); }
     }
     static final class údaje_Čítačka {
         final byte[] údaje;
@@ -185,7 +185,7 @@ public final class 기계어미리번역 {
         for (int 순번 = 0; 순번 < položka_COUNT; 순번++) 인수들.add("word a" + 순번);
         return "static word " + symbol("method", zdroj.부분들()) + "(" + (položka_COUNT == 0 ? "void" : String.join(", ", 인수들)) + ")";
     }
-    void skontrolovať_miestny(int INDEX, int 지역변수수) { if (INDEX < 0 || INDEX >= 지역변수수) throw new Preklad_Chyba("miestny_Rozsah 변수 INDEX klip chyba"); }
+    void skontrolovať_miestny(int INDEX, int 지역변수수) { if (INDEX < 0 || INDEX >= 지역변수수) throw new Preklad_Chyba("miestny_Rozsah Premenné INDEX klip chyba"); }
     void 분기넣기(List<String> Výstup, Set<Integer> vetva_Zoznam, int Pozícia, int 이동량, String podmienka) {
         int cieľ_VALUE = Pozícia + 이동량; vetva_Zoznam.add(cieľ_VALUE);
         Výstup.add((podmienka == null ? "" : "if (" + podmienka + ") ") + "goto b" + cieľ_VALUE + ";");
@@ -195,7 +195,7 @@ public final class 기계어미리번역 {
         údaje_Čítačka Čítačka_VALUE = new údaje_Čítačka(telo_správy_údaje); int 쌓임깊이 = Čítačka_VALUE.두바이트(), 지역변수수 = Čítačka_VALUE.두바이트();
         údaje_Čítačka príkaz_údaje = new údaje_Čítačka(Čítačka_VALUE.Čítanie(Čítačka_VALUE.네바이트()));
         if (Čítačka_VALUE.두바이트() != 0) throw new Preklad_Chyba("try/catch/finally 미지원");
-        함수형식 formát_VALUE = new 함수형식(funkcia_VALUE.서술); if (지역변수수 < formát_VALUE.Argumenty.size()) throw new Preklad_Chyba("매개변수보다 적은 miestny_Rozsah 변수");
+        함수형식 formát_VALUE = new 함수형식(funkcia_VALUE.서술); if (지역변수수 < formát_VALUE.Argumenty.size()) throw new Preklad_Chyba("매개변수보다 적은 miestny_Rozsah Premenné");
         lekcia_údaje lekcia_VALUE = 클래스들.get(funkcia_VALUE.vlastník_VALUE);
         List<String> Výstup = new ArrayList<>(); Výstup.add(함수원형(funkcia_VALUE) + " {");
         Výstup.add("word s[" + Math.max(쌓임깊이, 1) + "], l[" + Math.max(지역변수수, 1) + "] = {0}, a,b,c,d; size_t sp = 0;");
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (príkaz_údaje.Pozícia % 4 != 0) príkaz_údaje.한바이트();
                 int predvolená_hodnota = príkaz_údaje.네바이트(); Výstup.add("a = POP();");
                 if (Príkaz == 170) {
-                    int 아래 = príkaz_údaje.네바이트(), 위 = príkaz_údaje.네바이트(); long položka_COUNT = (long)위 - 아래 + 1;
+                    int Dole = príkaz_údaje.네바이트(), Hore = príkaz_údaje.네바이트(); long položka_COUNT = (long)Hore - Dole + 1;
                     if (položka_COUNT < 1 || položka_COUNT > (príkaz_údaje.údaje.length - príkaz_údaje.Pozícia) / 4) throw new Preklad_Chyba("switch klip chyba");
-                    for (long VALUE = 아래; VALUE <= 위; VALUE++) 분기넣기(Výstup, vetva_Zoznam, Pozícia, príkaz_údaje.네바이트(), "(int32_t)a == (" + VALUE + ")");
+                    for (long VALUE = Dole; VALUE <= Hore; VALUE++) 분기넣기(Výstup, vetva_Zoznam, Pozícia, príkaz_údaje.네바이트(), "(int32_t)a == (" + VALUE + ")");
                 } else {
                     int položka_COUNT = príkaz_údaje.네바이트(), predný_údaje = 0;
                     if (položka_COUNT < 0 || položka_COUNT > (príkaz_údaje.údaje.length - príkaz_údaje.Pozícia) / 8) throw new Preklad_Chyba("switch Veľkosť chyba");
@@ -256,11 +256,11 @@ public final class 기계어미리번역 {
                 분기넣기(Výstup, vetva_Zoznam, Pozícia, predvolená_hodnota, null);
             } else if (Príkaz == 172 || Príkaz == 176 || Príkaz == 177) Výstup.add("return " + (Príkaz == 177 ? "0" : "POP()") + ";");
             else if (Príkaz == 178 || Príkaz == 179) {
-                metóda_zdroj zdroj = lekcia_VALUE.zdroj(príkaz_údaje.두바이트()); if (!필드들.containsKey(zdroj)) throw new Preklad_Chyba("알 수 없는 hodnota_poľa");
+                metóda_zdroj zdroj = lekcia_VALUE.zdroj(príkaz_údaje.두바이트()); if (!필드들.containsKey(zdroj)) throw new Preklad_Chyba("알 číslo 없는 hodnota_poľa");
                 Výstup.add(symbol("init", zdroj.vlastník_VALUE) + "();"); String hodnota_poľa = symbol("field", zdroj.부분들());
                 Výstup.add(Príkaz == 178 ? "PUSH(" + hodnota_poľa + ");" : hodnota_poľa + " = POP();");
             } else if (Príkaz == 184) {
-                metóda_zdroj zdroj = lekcia_VALUE.zdroj(príkaz_údaje.두바이트()); if (!함수들.containsKey(zdroj)) throw new Preklad_Chyba("알 수 없는 funkcia_VALUE");
+                metóda_zdroj zdroj = lekcia_VALUE.zdroj(príkaz_údaje.두바이트()); if (!함수들.containsKey(zdroj)) throw new Preklad_Chyba("알 číslo 없는 funkcia_VALUE");
                 함수형식 호출형식 = new 함수형식(zdroj.서술); int položka_COUNT = 호출형식.Argumenty.size();
                 Výstup.add(symbol("init", zdroj.vlastník_VALUE) + "();"); Výstup.add("if(sp < " + položka_COUNT + ") kernel_panic(\"call stack underflow\"); sp -= " + položka_COUNT + ";");
                 List<String> 호출인수 = new ArrayList<>(); for (int 순번 = 0; 순번 < položka_COUNT; 순번++) 호출인수.add("s[sp + " + 순번 + "]");
@@ -295,7 +295,7 @@ public final class 기계어미리번역 {
         }
         if (výber_VALUE == null || (함수들.get(výber_VALUE).prístup_položka & 0x100) != 0) throw new Preklad_Chyba("내보낼 함수가 없음 또는 native funkcia_VALUE");
         함수형식 formát_VALUE = new 함수형식(výber_VALUE.서술);
-        if ((진입점여부 && !formát_VALUE.Argumenty.isEmpty()) || !Arrays.asList("V", "I").contains(formát_VALUE.vrátiť_KR)) throw new Preklad_Chyba("položka_bod_VALUE 또는 C 경계 formát_VALUE chyba");
+        if ((진입점여부 && !formát_VALUE.Argumenty.isEmpty()) || !Arrays.asList("V", "I").contains(formát_VALUE.vrátiť_KR)) throw new Preklad_Chyba("položka_bod_VALUE 또는 C hranica formát_VALUE chyba");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
         for (int 순번 = 0; 순번 < formát_VALUE.Argumenty.size(); 순번++) {
             if (!formát_VALUE.Argumenty.get(순번).equals("I")) throw new Preklad_Chyba("C 경계는 int 인수만 Podpora_VALUE");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern blok_údajov_výraz = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = blok_údajov_výraz.matcher(ZDROJ); StringBuffer KR = new StringBuffer();
         while (찾개.find()) {
-            String Názov = 찾개.group(), 새이름 = Názov;
+            String Názov = 찾개.group(), Nový_názov = Názov;
             if (!Názov.startsWith("//") && !Názov.startsWith("/*") && !Názov.startsWith("\"") && !Názov.startsWith("'") && !공개이름.contains(Názov)) {
-                새이름 = názov_tabuľka.getOrDefault(Názov, Názov);
-                if (Názov.matches("a[0-9]+")) 새이름 = "Argumenty" + Názov.substring(1);
-                if (Názov.matches("b[0-9]+")) 새이름 = "vetva" + Názov.substring(1);
+                Nový_názov = názov_tabuľka.getOrDefault(Názov, Názov);
+                if (Názov.matches("a[0-9]+")) Nový_názov = "Argumenty" + Názov.substring(1);
+                if (Názov.matches("b[0-9]+")) Nový_názov = "vetva" + Názov.substring(1);
                 if (범용표기) {
                     StringBuilder zápis_VALUE = new StringBuilder();
-                    for (char znak_VALUE : 새이름.toCharArray()) zápis_VALUE.append(znak_VALUE < 128 ? Character.toString(znak_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)znak_VALUE));
-                    새이름 = zápis_VALUE.toString();
+                    for (char znak_VALUE : Nový_názov.toCharArray()) zápis_VALUE.append(znak_VALUE < 128 ? Character.toString(znak_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)znak_VALUE));
+                    Nový_názov = zápis_VALUE.toString();
                 }
             }
-            찾개.appendReplacement(KR, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(KR, Matcher.quoteReplacement(Nový_názov));
         }
         찾개.appendTail(KR); return KR.toString();
     }
@@ -376,7 +376,7 @@ public final class 기계어미리번역 {
         údaje_Čítačka Čítačka_VALUE = new údaje_Čítačka(základný_text); Čítačka_VALUE.두바이트(); int miestny_COUNT = Čítačka_VALUE.두바이트();
         údaje_Čítačka príkaz_údaje = new údaje_Čítačka(Čítačka_VALUE.Čítanie(Čítačka_VALUE.네바이트()));
         if (Čítačka_VALUE.두바이트() != 0) throw new Preklad_Chyba("try/catch/finally 미지원");
-        함수형식 formát_VALUE = new 함수형식(funkcia_VALUE.서술); if (miestny_COUNT < formát_VALUE.Argumenty.size()) throw new Preklad_Chyba("매개변수보다 적은 miestny_Rozsah 변수");
+        함수형식 formát_VALUE = new 함수형식(funkcia_VALUE.서술); if (miestny_COUNT < formát_VALUE.Argumenty.size()) throw new Preklad_Chyba("매개변수보다 적은 miestny_Rozsah Premenné");
         Collections.addAll(riadok,".text",".globl " + fixka_VALUE,".type " + fixka_VALUE + ", @function",fixka_VALUE + ":","pushl %ebp","movl %esp, %ebp","subl $" + miestny_COUNT * 4 + ", %esp");
         for (int 순번 = 0; 순번 < formát_VALUE.Argumenty.size(); 순번++) Collections.addAll(riadok,"movl " + (8 + 4 * (formát_VALUE.Argumenty.size() - 순번 - 1)) + "(%ebp), %eax","movl %eax, -" + (4 * (순번 + 1)) + "(%ebp)");
         lekcia_údaje lekcia_VALUE = 클래스들.get(funkcia_VALUE.vlastník_VALUE); Set<Integer> 경계들 = new HashSet<>(), vetva_Zoznam = new HashSet<>();
@@ -419,21 +419,21 @@ public final class 기계어미리번역 {
             } else if (Príkaz == 170 || Príkaz == 171) {
                 while (príkaz_údaje.Pozícia % 4 != 0) príkaz_údaje.한바이트();
                 int predvolená_hodnota = Pozícia + príkaz_údaje.네바이트(); vetva_Zoznam.add(predvolená_hodnota); riadok.add("popl %eax");
-                int položka_COUNT, 아래 = 0;
-                if (Príkaz == 170) { 아래 = príkaz_údaje.네바이트(); int 위 = príkaz_údaje.네바이트(); long dĺžka_VALUE = (long)위 - 아래 + 1; if (dĺžka_VALUE < 1 || dĺžka_VALUE > (príkaz_údaje.údaje.length - príkaz_údaje.Pozícia) / 4) throw new Preklad_Chyba("switch klip chyba"); položka_COUNT = (int)dĺžka_VALUE; }
+                int položka_COUNT, Dole = 0;
+                if (Príkaz == 170) { Dole = príkaz_údaje.네바이트(); int Hore = príkaz_údaje.네바이트(); long dĺžka_VALUE = (long)Hore - Dole + 1; if (dĺžka_VALUE < 1 || dĺžka_VALUE > (príkaz_údaje.údaje.length - príkaz_údaje.Pozícia) / 4) throw new Preklad_Chyba("switch klip chyba"); položka_COUNT = (int)dĺžka_VALUE; }
                 else { položka_COUNT = príkaz_údaje.네바이트(); if (položka_COUNT < 0 || položka_COUNT > (príkaz_údaje.údaje.length - príkaz_údaje.Pozícia) / 8) throw new Preklad_Chyba("switch Veľkosť chyba"); }
                 for (int 순번 = 0; 순번 < položka_COUNT; 순번++) {
-                    int VALUE = Príkaz == 170 ? 아래 + 순번 : príkaz_údaje.네바이트(), cieľ_VALUE = Pozícia + príkaz_údaje.네바이트(); vetva_Zoznam.add(cieľ_VALUE);
+                    int VALUE = Príkaz == 170 ? Dole + 순번 : príkaz_údaje.네바이트(), cieľ_VALUE = Pozícia + príkaz_údaje.네바이트(); vetva_Zoznam.add(cieľ_VALUE);
                     Collections.addAll(riadok,"cmpl $" + VALUE + ", %eax","je " + fixka_VALUE + "_b" + cieľ_VALUE);
                 }
                 riadok.add("jmp " + fixka_VALUE + "_b" + predvolená_hodnota);
             } else if (Príkaz == 172 || Príkaz == 176 || Príkaz == 177) {
                 if (Príkaz != 177) riadok.add("popl %eax"); Collections.addAll(riadok,"leave","ret");
             } else if (Príkaz == 178 || Príkaz == 179) {
-                metóda_zdroj zdroj = lekcia_VALUE.zdroj(príkaz_údaje.두바이트()); if (!필드들.containsKey(zdroj)) throw new Preklad_Chyba("알 수 없는 hodnota_poľa");
+                metóda_zdroj zdroj = lekcia_VALUE.zdroj(príkaz_údaje.두바이트()); if (!필드들.containsKey(zdroj)) throw new Preklad_Chyba("알 číslo 없는 hodnota_poľa");
                 Collections.addAll(riadok,"call " + symbol("init",zdroj.vlastník_VALUE),(Príkaz == 178 ? "pushl " : "popl ") + symbol("field",zdroj.부분들()));
             } else if (Príkaz == 184) {
-                metóda_zdroj zdroj = lekcia_VALUE.zdroj(príkaz_údaje.두바이트()); if (!함수들.containsKey(zdroj)) throw new Preklad_Chyba("알 수 없는 funkcia_VALUE");
+                metóda_zdroj zdroj = lekcia_VALUE.zdroj(príkaz_údaje.두바이트()); if (!함수들.containsKey(zdroj)) throw new Preklad_Chyba("알 číslo 없는 funkcia_VALUE");
                 함수형식 호출형식 = new 함수형식(zdroj.서술); Collections.addAll(riadok,"call " + symbol("init",zdroj.vlastník_VALUE),"call " + symbol("method",zdroj.부분들()));
                 if (!호출형식.Argumenty.isEmpty()) riadok.add("addl $" + 호출형식.Argumenty.size() * 4 + ", %esp");
                 if (!호출형식.vrátiť_KR.equals("V")) riadok.add("pushl %eax");
@@ -559,13 +559,13 @@ public final class 기계어미리번역 {
                     case "--export": 내보냄.add(Argumenty[++순번]); break;
                     case "-o": 출력경로 = Paths.get(Argumenty[++순번]); break;
                     case "--ucn": 범용표기 = true; break;
-                    default: if (VALUE.startsWith("-")) throw new Preklad_Chyba("알 수 없는 옵션: " + VALUE); cesta_Zoznam.add(Paths.get(VALUE));
+                    default: if (VALUE.startsWith("-")) throw new Preklad_Chyba("알 číslo 없는 옵션: " + VALUE); cesta_Zoznam.add(Paths.get(VALUE));
                 }
             }
             if (položka_bod == null || 출력경로 == null || cesta_Zoznam.isEmpty()) throw new Preklad_Chyba("--entry, -o, lekcia_VALUE 파일이 필요합니다");
             Path zdroj_VALUE = Paths.get(System.getProperty("jkoros.compiler.resources"));
             if (X_86_cieľ != null) {
-                if (!Arrays.asList("linux","kernel","user").contains(X_86_cieľ)) throw new Preklad_Chyba("알 수 없는 Vykonať_príkaz cieľová_hodnota");
+                if (!Arrays.asList("linux","kernel","user").contains(X_86_cieľ)) throw new Preklad_Chyba("알 číslo 없는 Vykonať_príkaz cieľová_hodnota");
                 X_86_Preklad(cesta_Zoznam,X_86_cieľ,položka_bod,내보냄,출력경로,zdroj_VALUE); return;
             }
             String ZDROJ = new 기계어미리번역(cesta_Zoznam, cieľová_hodnota, 낱말수, zdroj_VALUE).generovať(položka_bod, 내보냄, 범용표기);

@@ -80,7 +80,7 @@ def 창크기시험(너비, 높이, 결과경로):
             if 그림.getpixel(좌표) == 색: return 그림
             if time.monotonic() > 마감: raise AssertionError((좌표, 그림.getpixel(좌표), 색))
 
-    def 올리기(이름, 자료): 전송.storbinary('STOR '+이름, io.BytesIO(자료))
+    def 올리기(nomme, 자료): 전송.storbinary('STOR '+nomme, io.BytesIO(자료))
 
     try:
         기다리기(b'TERMINAL READY')
@@ -96,8 +96,8 @@ def 창크기시험(너비, 높이, 결과경로):
         원격.sendall(b'\0\0\0\0'+struct.pack('>BBBBHHHBBB3x', 32, 24, 0, 1, 255, 255, 255, 16, 8, 0))
         원격.sendall(struct.pack('>BBHii', 2, 0, 2, 0, -239))
         화소확인((너비-1, 높이-1), (24, 32, 48))
-        def 숨고르기(초=.25):
-            끝=time.monotonic()+초
+        def 숨고르기(sekunde=.25):
+            끝=time.monotonic()+sekunde
             while time.monotonic()<끝:
                 for 사건,_ in 선택기.select(.02):
                     자료=사건.fileobj.read(65536)
@@ -107,7 +107,7 @@ def 창크기시험(너비, 높이, 결과경로):
             열,행=(창[2]-24)//8,(창[3]-56)//16
             글=셸('terminal size')
             assert 'TERMINAL SIZE {}x{}\r\n'.format(열,행) in 글,글
-            # 실제 창 테두리: 단지 크기 조회 값만 바뀐 것이 아닌지 확인한다.
+            # 실제 창 테두리: 단지 Stoerre 조회 값만 바뀐 것이 아닌지 확인한다.
             가리키기(너비-1,10,0);숨고르기()
             화소확인((창[0],창[1]),(32,80,144))
             그림=화소확인((창[0]+창[2]-1,창[1]+창[3]-1),(39,49,64))
@@ -139,7 +139,7 @@ def 창크기시험(너비, 높이, 결과경로):
         크기끌기(4,(-1000,-1000));assert 창[2:]==[360,216]
         크기끌기(4,(너비,높이))
         시작=글보내기('\n');기다리기(('\r\n'+긴글+'\r\n').encode(),시작);크기확인()
-        # vi가 편집 중에 화면 크기를 다시 읽고, 저장하지 않은 한글도 유지한다.
+        # vi가 편집 중에 monitovre 크기를 다시 읽고, 저장하지 않은 한글도 유지한다.
         셸('ftpd start')
         전송=ftplib.FTP();전송.encoding='utf-8';전송.connect('127.0.0.1',접속번호,timeout=20);전송.login()
         기다리기(b'NORMAL',글보내기('vi /크기자료.txt\n'))
@@ -155,12 +155,12 @@ def 창크기시험(너비, 높이, 결과경로):
         내용=bytearray();전송.retrbinary('RETR 크기자료.txt',내용.extend)
         assert 내용=='미저장 한글 자료\n작은 창에서도 이어 쓰기\n큰 창에서도 이어 쓰기\n'.encode(),내용
         크기확인().save(str(결과경로/(크기글+'-large.png')))
-        # 두 번째 창은 기본 크기, 다시 첫 창을 고르면 앞에서 바꾼 크기가 유지된다.
+        # 두 번째 창은 기본 Stoerre, 다시 첫 창을 고르면 앞에서 바꾼 크기가 유지된다.
         시작=len(기록);클릭(70,16);기다리기(b'TERMINAL FOCUS 2',시작)
         assert 'TERMINAL SIZE 68x19' in 셸('terminal size')
         시작=len(기록);클릭(180,16);기다리기(b'TERMINAL FOCUS 1',시작);크기확인()
         크기끌기(4,(-너비,-높이));크기확인().save(str(결과경로/(크기글+'-small.png')))
-        # 크기 변경 뒤 X 닫기도 새로운 오른쪽 가장자리를 사용한다.
+        # Stoerre 변경 뒤 X 닫기도 새로운 오른쪽 가장자리를 사용한다.
         시작=len(기록);클릭(창[0]+창[2]-20,창[1]+15);기다리기(b'TERMINAL FOCUS 2',시작)
         assert 'RESIZE CLOSED' in 셸('echo RESIZE CLOSED')
         print('PASS:',크기글,'four corners, left drag, cursor, limits, live shell/vi, independent windows',flush=True)

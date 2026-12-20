@@ -25,9 +25,9 @@ def Exekutatu_2():
             exekutatu_komando('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=neurria_datuak/'Stream_balio.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/Stream_balio.c'),'-o',str(실행파일)])
-        exekutatu_komando('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        exekutatu_komando('korean-python',Project_erro/'예제/한글코딩/인사.py',['--include',str(Project_erro/'예제/한글코딩/Euskara.py')],'안녕하세요 누리')
-        exekutatu_komando('guest-korean-javac',Project_erro/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        exekutatu_komando('c-stream-queues',실행파일,[],'C posix-kor 연결형 Komunikazioa PASS')
+        exekutatu_komando('korean-python',Project_erro/'adibide/한글코딩/인사.py',['--include',str(Project_erro/'adibide/한글코딩/Euskara.py')],'안녕하세요 누리')
+        exekutatu_komando('guest-korean-javac',Project_erro/'adibide/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         balidazio_txosten['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(neurria_datuak/'report.json').write_text(json.dumps(balidazio_txosten,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':Exekutatu_2()

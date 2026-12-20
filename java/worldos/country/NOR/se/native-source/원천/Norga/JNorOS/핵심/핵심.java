@@ -3,7 +3,7 @@ package Norga.JNorOS.핵심;
 
 import Norga.JNorOS.기억공간.기억공간관리자;
 import Norga.JNorOS.기억공간.쪽관리자;
-import Norga.JNorOS.입력.입력관리자;
+import Norga.JNorOS.biebman.입력관리자;
 import Norga.JNorOS.작업.과정;
 import Norga.JNorOS.작업.배정기;
 import Norga.JNorOS.체계호출.체계호출;

@@ -4,6 +4,6 @@ package suomi.oma;
 /** 한국어로 esittely·던지기·잡기를 할 numero 있는 numero_muoto_virhe. */
 public class numero_muoto_virhe extends pätemätön_argumentti_poikkeus {
     public numero_muoto_virhe() { super(); }
-    public numero_muoto_virhe(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public numero_muoto_virhe(String Kuvaus) { super(Kuvaus); }
+    public String Kuvaus() { return getMessage(); }
 }

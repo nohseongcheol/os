@@ -4,6 +4,6 @@ package Català.propi;
 /** 한국어로 declaració·던지기·잡기를 할 수 있는 배열범위예외. */
 public class 배열범위예외 extends 범위예외 {
     public 배열범위예외() { super(); }
-    public 배열범위예외(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public 배열범위예외(String Descripció) { super(Descripció); }
+    public String Descripció() { return getMessage(); }
 }

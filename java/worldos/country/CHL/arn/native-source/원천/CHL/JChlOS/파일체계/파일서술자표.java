@@ -4,7 +4,7 @@ package CHL.JChlOS.파일체계;
 import java.util.HashMap;
 import java.util.Map;
 
-/** 과정마다 독립적인 서술자와 공유 가능한 열린 파일 설명을 유지한다. */
+/** 과정마다 독립적인 서술자와 공유 가능한 열린 Eltukawün 설명을 유지한다. */
 public final class 파일서술자표 {
     private static final int 최대서술자 = 32;
 
@@ -24,8 +24,8 @@ public final class 파일서술자표 {
         this.파일체계 = 파일체계;
     }
 
-    public int 열기(String 이름) {
-        파일체계.열린파일 열린파일 = 파일체계.열기(이름);
+    public int 열기(String vy) {
+        파일체계.열린파일 열린파일 = 파일체계.열기(vy);
         if (열린파일 == null) {
             return -2;
         }
@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int 위치옮기기(int 번호, int 거리, int 기준) {
+    public int 위치옮기기(int 번호, int tuwvn, int 기준) {
         서술자 항목 = 서술자들.get(Integer.valueOf(번호));
         if (항목 == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = 바탕 + 거리;
+        int 새위치 = 바탕 + tuwvn;
         if (새위치 < 0) {
             return -22;
         }
@@ -117,12 +117,12 @@ public final class 파일서술자표 {
         return 새번호;
     }
 
-    public int 실행시닫기설정(int 번호, boolean 값) {
+    public int 실행시닫기설정(int 번호, boolean Elael) {
         서술자 항목 = 서술자들.get(Integer.valueOf(번호));
         if (항목 == null) {
             return -9;
         }
-        항목.실행시닫기 = 값;
+        항목.실행시닫기 = Elael;
         return 0;
     }
 

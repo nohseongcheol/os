@@ -34,7 +34,7 @@ def 사용자영역만들기(기준경로, 저장소경로, 시언어번역기, 
         legoro_tsela = Path(작업경로)
         phethagatša_taelo(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', legoro_tsela, '-sourcepath', legoro_tsela, '-d', legoro_tsela] +
-            [자료위치 for 자료위치 in sorted((저장소경로 / 'os/mošomiši/자바').glob('*.java')) if 자료위치.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [자료위치 for 자료위치 in sorted((저장소경로 / 'os/mošomiši/Java').glob('*.java')) if 자료위치.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         phethagatša_taelo(['sh', 저장소경로 / 'compiler/미리번역.sh', '--entry', 'tholosi_go_tsenya_tshedimošo.Diriša',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(legoro_tsela.glob('*.class')))
     압축해제경로 = 기준경로 / 'vendor/uzlib'

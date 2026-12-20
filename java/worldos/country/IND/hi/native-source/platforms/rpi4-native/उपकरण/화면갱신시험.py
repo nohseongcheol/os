@@ -9,7 +9,7 @@ import subprocess
 प्रोजेक्ट_करें_मूल = Path(__file__).resolve().parents[1]
 
 def चलाएँ():
-    स्रोत_फ़ाइलें = ['시험/화면갱신.c', 'यंत्र/화면그림.c', 'यंत्र/आदेशपटल.c', 'यंत्र/विजेट.c']
+    स्रोत_फ़ाइलें = ['परीक्षण/화면갱신.c', 'यंत्र/화면그림.c', 'यंत्र/आदेशपटल.c', 'यंत्र/विजेट.c']
     검증원문들 = स्रोत_फ़ाइलें + ['स्रोत/पटलसंयोजन.java', 'स्रोत/बोर्ड.java', '../../compiler/जावासाधन/पूर्वसंकलक.java']
     गंतव्य_मान = प्रोजेक्ट_करें_मूल/'build/verification/redraw'; गंतव्य_मान.mkdir(parents=True, exist_ok=True)
     लॉग_रिकॉर्ड = {'passed': False, 'test_environment': 'host CPU, Java AOT framebuffer composition and native terminal/widgets with memory framebuffer',

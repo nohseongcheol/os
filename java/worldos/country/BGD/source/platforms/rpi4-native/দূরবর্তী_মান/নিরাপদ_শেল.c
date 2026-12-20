@@ -31,15 +31,15 @@ static struct assh_session_s *সংযোগ_e05f319b;
 static struct assh_channel_s *চ্যানেল_ভুক্তি;
 static int 듣는곳=-1,পিয়ার_মান=-1,인증됨,셸시작됨,আদেশ_টাইপ_করুন,শেষ_করা_অবস্হা=-1,닫을예정,বুট_ত্রুটি,শেল_প্রতীক্ষা;
 static uintptr_t সংযোগ_সময়,재접속시각,닫는시각;
-static unsigned char 입력줄[8192],출력줄[65536];
+static unsigned char ইনপুট_লাইন[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *শব্দ_পাঠ,unsigned মান) {
     while(*শব্দ_পাঠ)보드글자쓰기(*শব্দ_পাঠ++);
     char সংখ্যা_মান[12];unsigned 수=0;do{সংখ্যা_মান[수++]='0'+মান%10;মান/=10;}while(মান);
     while(수)보드글자쓰기(সংখ্যা_মান[--수]);보드글자쓰기(10);
 }
-static assh_status_t প্রস্তুত_করুন_মেমরি(void *ডাটা,void **ইমেইল,size_t আকার,enum assh_alloc_type_e 종류) {
-    (void)ডাটা;(void)종류;
+static assh_status_t প্রস্তুত_করুন_মেমরি(void *ডাটা,void **ইমেইল,size_t আকার,enum assh_alloc_type_e জিনিস) {
+    (void)ডাটা;(void)জিনিস;
     if(!আকার){রিলিজ_দূরবর্তী(*ইমেইল);*ইমেইল=0;return ASSH_OK;}
     void *새주소=원격재할당(*ইমেইল,আকার);
     if(!새주소)return ASSH_ERR_MEM;*ইমেইল=새주소;return ASSH_OK;
@@ -48,8 +48,8 @@ static assh_status_t 난수준비(struct assh_context_s *ডাটা,const stru
     (void)ডাটা;(void)সীড_মান;unsigned char 시험[32];int পরিমাপ=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
     return পরিমাপ?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *ডাটা,uint8_t *পরিমাপ,size_t দৈর্ঘ্য_মান,uint_fast8_t 종류) {
-    (void)ডাটা;(void)종류;if(দৈর্ঘ্য_মান>65536)return ASSH_ERR_CRYPTO;
+static assh_status_t 난수받기(struct assh_context_s *ডাটা,uint8_t *পরিমাপ,size_t দৈর্ঘ্য_মান,uint_fast8_t জিনিস) {
+    (void)ডাটা;(void)জিনিস;if(দৈর্ঘ্য_মান>65536)return ASSH_ERR_CRYPTO;
     return 원격난수(পরিমাপ,দৈর্ঘ্য_মান)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *ডাটা){(void)ডাটা;}
@@ -61,11 +61,11 @@ static void বন্ধ_সংযোগ(void) {
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
 int 원격입력넣기(const unsigned char *ডাটা,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=ডাটা[순번];return 수;
+    if(수>sizeof(ইনপুট_লাইন)-입력수)return -11;
+    for(unsigned 순번=0;순번<수;순번++)ইনপুট_লাইন[(입력앞+입력수++)%sizeof(ইনপুট_লাইন)]=ডাটা[순번];return 수;
 }
 int 원격입력(void) {
-    if(!입력수)return -1;int অক্ষর_মান=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return অক্ষর_মান;
+    if(!입력수)return -1;int অক্ষর_মান=ইনপুট_লাইন[입력앞];입력앞=(입력앞+1)%sizeof(ইনপুট_লাইন);입력수--;return অক্ষর_মান;
 }
 void 원격출력(unsigned char অক্ষর_মান) {
     if(!셸시작됨||닫을예정)return;
@@ -100,8 +100,8 @@ static int প্রস্তুত_করুন_শেল(void) {
     int পরিমাপ=망주소묶기(পোর্ট_মান,0,22);if(!পরিমাপ)পরিমাপ=연결기다리기(পোর্ট_মান);
     if(পরিমাপ<0){বন্ধ_নেটওয়ার্ক(পোর্ট_মান);return পরিমাপ;}듣는곳=পোর্ট_মান;return 0;
 }
-uintptr_t বোর্ড_শ্যাডো_করা(uintptr_t 종류,uintptr_t কাজ) {
-    if(종류==1)return(uint32_t)নিয়ন্ত্রণ_দূরবর্তী_ডিসপ্লে(কাজ);
+uintptr_t বোর্ড_শ্যাডো_করা(uintptr_t জিনিস,uintptr_t কাজ) {
+    if(জিনিস==1)return(uint32_t)নিয়ন্ত্রণ_দূরবর্তী_ডিসপ্লে(কাজ);
     if(কাজ==0){বন্ধ_সংযোগ();if(듣는곳>=0)বন্ধ_নেটওয়ার্ক(듣는곳);듣는곳=-1;return 0;}
     if(কাজ==1){বুট_ত্রুটি=প্রস্তুত_করুন_শেল();return(uint32_t)বুট_ত্রুটি;}
     return(uint32_t)(듣는곳>=0?1:বুট_ত্রুটি);
@@ -137,7 +137,7 @@ static void 요청처리(struct assh_event_request_s *ঘটনা) {
         for(unsigned 순번=0;순번<দৈর্ঘ্য_মান;순번++)if(!আদেশ[순번])return;
         আদেশ_টাইপ_করুন=1;
     }else if(!같은말(&ঘটনা->type,"shell")||ঘটনা->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<দৈর্ঘ্য_মান+2)return;
+    if(sizeof(ইনপুট_লাইন)-입력수<দৈর্ঘ্য_মান+2)return;
     const unsigned char 지움=21,끝=13;
     원격입력넣기(&지움,1);if(দৈর্ঘ্য_মান)원격입력넣기(আদেশ,দৈর্ঘ্য_মান);원격입력넣기(&끝,1);
     셸시작됨=1;ঘটনা->reply=ASSH_CONNECTION_REPLY_SUCCESS;
@@ -203,7 +203,7 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *ডাটা=&ঘটনা.connection.channel_data;
             if(!셸시작됨||ডাটা->ch!=চ্যানেল_ভুক্তি||ডাটা->ext){끊기=1;break;}
-            unsigned 수=ডাটা->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
+            unsigned 수=ডাটা->data.size;if(수>sizeof(ইনপুট_লাইন)-입력수)수=sizeof(ইনপুট_লাইন)-입력수;
             for(unsigned 순번=0;순번<수;순번++)if(ডাটা->data.data[순번]==4){শেষ_করা_অবস্হা=0;수=순번;ডাটা->transferred=ডাটা->data.size;break;}
             원격입력넣기(ডাটা->data.data,수);if(!ডাটা->transferred)ডাটা->transferred=수;
             if(!수&&শেষ_করা_অবস্হা<0)쉬기=1;

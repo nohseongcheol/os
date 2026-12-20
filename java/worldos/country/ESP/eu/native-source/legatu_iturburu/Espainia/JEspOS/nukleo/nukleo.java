@@ -3,7 +3,7 @@ package Espainia.JEspOS.nukleo;
 
 import Espainia.JEspOS.기억공간.Memoria_kudeatzaile;
 import Espainia.JEspOS.기억공간.orri_kudeatzaile;
-import Espainia.JEspOS.입력.입력관리자;
+import Espainia.JEspOS.Sarrera.입력관리자;
 import Espainia.JEspOS.작업.prozesu_balio;
 import Espainia.JEspOS.작업.Antolatzailea;
 import Espainia.JEspOS.체계호출.체계호출;

@@ -11,14 +11,14 @@ import time
 स्थिति = Path(__file__).resolve().parents[1]
 
 
-def 기다리기(검사, 설명, 제한=15):
+def 기다리기(검사, वर्णन, 제한=15):
     끝 = time.monotonic() + 제한
     while time.monotonic() < 끝:
         मापन = 검사()
         if मापन:
             return मापन
         time.sleep(0.05)
-    raise AssertionError('시간 초과: ' + 설명)
+    raise AssertionError('समय 초과: ' + वर्णन)
 
 
 def 시험(종류):
@@ -67,7 +67,7 @@ def 시험(종류):
 
             기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
             assert b'JAVA SELFTEST PASS' in लग_रेकर्ड
-            assert '자바 기계어 कर्णेल_मान चलाउनुहोस्'.encode() in लग_रेकर्ड
+            assert 'जावा 기계어 कर्णेल_मान चलाउनुहोस्'.encode() in लग_रेकर्ड
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')

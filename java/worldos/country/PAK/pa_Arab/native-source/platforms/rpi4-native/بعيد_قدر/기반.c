@@ -62,9 +62,9 @@ unsigned long strtoul(const char *لفظ_متن, char **끝, int 밑) {
  * SHA256 key evolution supplies independent DRBG seeds; never a clock seed. */
 static unsigned char 모의씨앗[32];
 static int نقلی_حالت;
-void 원격요약(const void *کوائف, size_t لمبائی_قدر, unsigned char 결과[32]) {
+void 원격요약(const void *کوائف, size_t لمبائی_قدر, unsigned char نَتِیجَہ[32]) {
     br_sha256_context سیاق_قدر;
-    br_sha256_init(&سیاق_قدر); br_sha256_update(&سیاق_قدر, کوائف, لمبائی_قدر); br_sha256_out(&سیاق_قدر, 결과);
+    br_sha256_init(&سیاق_قدر); br_sha256_update(&سیاق_قدر, کوائف, لمبائی_قدر); br_sha256_out(&سیاق_قدر, نَتِیجَہ);
     memset(&سیاق_قدر, 0, sizeof(سیاق_قدر));
 }
 #define 난수저장기(위치) (*(volatile uint32_t*)(uintptr_t)(0xfe104000ul+(위치)))

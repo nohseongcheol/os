@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package Espanha.JEspOS.통신망;
 
-/** Ethernet/ARP/IPv4/ICMP/UDP 계층이 공유하는 바이트 순서와 검사합 도구다. */
+/** Ethernet/ARP/IPv4/ICMP/UDP 계층이 공유하는 octets 순서와 검사합 도구다. */
 public final class 통신망도구 {
     private 통신망도구() {
     }
@@ -19,22 +19,22 @@ public final class 통신망도구 {
                 | (자료[Posicion + 3] & 0xffL);
     }
 
-    public static int 인터넷검사합(byte[] 자료, int Executar_2, int 길이) {
-        범위확인(자료, Executar_2, 길이);
-        long 합 = 0;
-        int 끝 = Executar_2 + 길이;
+    public static int 인터넷검사합(byte[] 자료, int Executar_2, int longor) {
+        범위확인(자료, Executar_2, longor);
+        long Soma = 0;
+        int 끝 = Executar_2 + longor;
         int Posicion = Executar_2;
         while (Posicion + 1 < 끝) {
-            합 += 큰순서짧은정수(자료, Posicion);
+            Soma += 큰순서짧은정수(자료, Posicion);
             Posicion += 2;
         }
         if (Posicion < 끝) {
-            합 += (자료[Posicion] & 0xff) << 8;
+            Soma += (자료[Posicion] & 0xff) << 8;
         }
-        while ((합 >>> 16) != 0) {
-            합 = (합 & 0xffff) + (합 >>> 16);
+        while ((Soma >>> 16) != 0) {
+            Soma = (Soma & 0xffff) + (Soma >>> 16);
         }
-        return (int) (~합) & 0xffff;
+        return (int) (~Soma) & 0xffff;
     }
 
     public static boolean 이더넷틀인가(byte[] 자료) {
@@ -57,8 +57,8 @@ public final class 통신망도구 {
         return 판 == 4 && 머리길이 >= 20 && 자료.length - Posicion >= 머리길이;
     }
 
-    private static void 범위확인(byte[] 자료, int Executar_2, int 길이) {
-        if (자료 == null || Executar_2 < 0 || 길이 < 0 || Executar_2 > 자료.length - 길이) {
+    private static void 범위확인(byte[] 자료, int Executar_2, int longor) {
+        if (자료 == null || Executar_2 < 0 || longor < 0 || Executar_2 > 자료.length - longor) {
             throw new IllegalArgumentException("통신망 자료 범위를 벗어났습니다.");
         }
     }

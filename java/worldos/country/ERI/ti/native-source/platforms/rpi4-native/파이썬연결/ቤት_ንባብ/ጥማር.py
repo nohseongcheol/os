@@ -25,7 +25,7 @@ def ጸሓፍ_ምዝጉብ(መገዲ, ሓበሬታ):
 
 def ፈትሽ_መገዲ(መገዲ):
     if not isinstance(መገዲ, str) or not መገዲ.endswith(".py"):
-        raise ValueError("Python 소스만 설치할 수 있습니다.")
+        raise ValueError("Python 소스만 설치할 ቁጽሪ 있습니다.")
     if any(부분 in ("", ".", "..") or 부분.startswith(".") for 부분 in መገዲ.split("/")):
         raise ValueError("허용하지 않는 ጥማር መገዲ")
     if "\\" in መገዲ or any(ord(ፊደል_ዋጋ) < 32 or ord(ፊደል_ዋጋ) == 127 for ፊደል_ዋጋ in መገዲ):
@@ -46,7 +46,7 @@ class 수신흐름:
         ሓበሬታ = bytearray()
         while len(ሓበሬታ) < ንውሓት_ዋጋ:
             if ስርዓት_ስርሒት.ticks_ms() - 자신.ኣኺድ > 90000:
-                raise ValueError("ጥማር 중계 መልስ 시간 초과")
+                raise ValueError("ጥማር 중계 መልስ ግዜ 초과")
             if not 자신.남은자료:
                 try:
                     자신.남은자료 = ስርዓት_ስርሒት.tcp_read(자신.종단, 512)
@@ -90,7 +90,7 @@ def ምውራድ(요청, 접속번호):
                     raise
                 ስርዓት_ስርሒት.sleep_ms(10)
                 if ስርዓት_ስርሒት.ticks_ms() - ኣኺድ > 10000:
-                    raise ValueError("ጥማር 요청 ምስጋር_ዋጋ 시간 초과")
+                    raise ValueError("ጥማር 요청 ምስጋር_ዋጋ ግዜ 초과")
         ወሓዚ_ዋጋ = 수신흐름(종단)
         머리 = ወሓዚ_ዋጋ.정확히읽기(8)
         if 머리[:4] != b"JKP1":
@@ -148,8 +148,8 @@ def ጸዓን_ዋጋ(요청, 접속번호):
     try:
         for መገዲ, ሓበሬታ in 파일들.items():
             부분들 = መገዲ.split("/")
-            for 수 in range(2, len(부분들)):
-                ሓባሪ_ማህደር_ዋጋ = "/".join(부분들[:수])
+            for ቁጽሪ in range(2, len(부분들)):
+                ሓባሪ_ማህደር_ዋጋ = "/".join(부분들[:ቁጽሪ])
                 종류 = ስርዓት_ስርሒት.path_kind(ሓባሪ_ማህደር_ዋጋ)
                 if 종류 == 0:
                     ስርዓት_ስርሒት.mkdir(ሓባሪ_ማህደር_ዋጋ)

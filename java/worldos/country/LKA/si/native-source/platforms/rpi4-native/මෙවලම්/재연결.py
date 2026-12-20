@@ -19,7 +19,7 @@ def ක්_රියාත්මක_කරන්න_විධානය(말):
 def ක්_රියාත්මක_කරන්න_2():
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 තහවුරු_කරන්න')
-    해석기.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
+    해석기.add_argument('--libassh-archive', type=Path, help='별도로 විකරණය_කරන්න·컴파일한 libassh.a 사용')
     해석기.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     해석기.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     විස්තාරක = 해석기.parse_args()
@@ -50,15 +50,15 @@ def ක්_රියාත්මක_කරන්න_2():
     if විස්තාරක.tinycc:
         if not විස්තාරක.sdk:
             해석기.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = විස්තාරක.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        සංවර්ධනය = විස්තාරක.sdk.resolve()
+        산술 = sorted((සංවර්ධනය / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (සංවර්ධනය / 'usr/include/stdio.h').is_file():
             해석기.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [තේරීම_අගය for තේරීම_අගය in සැකසුම් if තේරීම_අගය != '-mgeneral-regs-only']
         ගමනාන්තය_අගය = 새묶음 / '번역기.o'
         ක්_රියාත්මක_කරන්න_විධානය([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', 기준 / '시언어번역기', '-I', 기준 / 'vendor/tinycc', '-I', 기준 / 'පරිශීලක',
-             '-I', තැනුම_පද්ධතිය / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', 기준 / '시언어번역기/번역기.c', '-o', ගමනාන්තය_අගය])
+             '-I', තැනුම_පද්ධතිය / 'ccompiler', '-isystem', සංවර්ධනය / 'usr/include', '-c', 기준 / '시언어번역기/번역기.c', '-o', ගමනාන්තය_අගය])
         ක්_රියාත්මක_කරන්න_විධානය([සම්බන්ධකය, '--gc-sections', '-T', 기준 / 'පරිශීලක/සබැඳිය_සැකැස්ම.ld', '-z', 'max-page-size=4096',
              '-o', තැනුම_පද්ධතිය / 'user/cc.elf', තැනුම_පද්ධතිය / 'user/start.o', තැනුම_පද්ධතිය / 'user/runtime.o', ගමනාන්තය_අගය] +
              [තැනුම_පද්ධතිය / 'ccompiler' / (නම + '.o') for නම in ('පොදු_භාෂා_ධාවන_කාලය_සහාය', 'ක්_රියාත්මක_කරන්න_2', '미리번역', '되돌림')] +

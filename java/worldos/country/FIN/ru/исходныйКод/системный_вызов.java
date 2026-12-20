@@ -20,10 +20,10 @@ public final class системный_вызов {
     public static void Запись(RandomAccessFile файл, byte[] данные) throws IOException {
         файл.write(данные);
     }
-    public static void seek(RandomAccessFile файл, long позиция) throws IOException {
+    public static void установитьПозициюФайла(RandomAccessFile файл, long позиция) throws IOException {
         файл.seek(позиция);
     }
-    public static void sync(RandomAccessFile файл) throws IOException {
+    public static void синхронизироватьФайл(RandomAccessFile файл) throws IOException {
         файл.getFD().sync();
     }
     public static void Закрыть(RandomAccessFile файл) throws IOException {
@@ -35,10 +35,10 @@ public final class системный_вызов {
     public static long Размер(String путь) throws IOException {
         return Files.size(Paths.get(путь));
     }
-    public static Socket Подключить(String address, int номерПорта) throws IOException {
-        return new Socket(address, номерПорта);
+    public static Socket Подключить(String сетевойАдрес, int номерПорта) throws IOException {
+        return new Socket(сетевойАдрес, номерПорта);
     }
-    public static DatagramSocket datagram(int номерПорта) throws SocketException {
+    public static DatagramSocket открытьСокетДатаграмм(int номерПорта) throws SocketException {
         return new DatagramSocket(номерПорта);
     }
     public static Thread потокВыполнения(Runnable Действие) {

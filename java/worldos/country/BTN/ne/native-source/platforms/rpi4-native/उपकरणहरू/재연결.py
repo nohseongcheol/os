@@ -19,7 +19,7 @@ def कार्यान्वयन_गर्नुहोस्_आदेश(�
 def चलाउनुहोस्():
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 रुजू_गर्नुहोस्')
-    해석기.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
+    해석기.add_argument('--libassh-archive', type=Path, help='별도로 परिमार्जन_गर्नुहोस्·컴파일한 libassh.a 사용')
     해석기.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     해석기.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     तर्क = 해석기.parse_args()
@@ -50,15 +50,15 @@ def चलाउनुहोस्():
     if तर्क.tinycc:
         if not तर्क.sdk:
             해석기.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = तर्क.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        विकास = तर्क.sdk.resolve()
+        산술 = sorted((विकास / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (विकास / 'usr/include/stdio.h').is_file():
             해석기.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [चयन_मान for चयन_मान in सेटिङ if चयन_मान != '-mgeneral-regs-only']
         गन्तव्य_मान = 새묶음 / '번역기.o'
         कार्यान्वयन_गर्नुहोस्_आदेश([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', परियोजना_रूट / '시언어번역기', '-I', परियोजना_रूट / 'vendor/tinycc', '-I', परियोजना_रूट / 'प्रयोगकर्ता',
-             '-I', बनाउनुहोस्_प्रणाली / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', परियोजना_रूट / '시언어번역기/번역기.c', '-o', गन्तव्य_मान])
+             '-I', बनाउनुहोस्_प्रणाली / 'ccompiler', '-isystem', विकास / 'usr/include', '-c', परियोजना_रूट / '시언어번역기/번역기.c', '-o', गन्तव्य_मान])
         कार्यान्वयन_गर्नुहोस्_आदेश([योजक, '--gc-sections', '-T', परियोजना_रूट / 'प्रयोगकर्ता/लिङ्क_लेआउट.ld', '-z', 'max-page-size=4096',
              '-o', बनाउनुहोस्_प्रणाली / 'user/cc.elf', बनाउनुहोस्_प्रणाली / 'user/start.o', बनाउनुहोस्_प्रणाली / 'user/runtime.o', गन्तव्य_मान] +
              [बनाउनुहोस्_प्रणाली / 'ccompiler' / (नाम + '.o') for नाम in ('सामान्य_भाषा_चालु_समय_समर्थन', 'चलाउनुहोस्', '미리번역', '되돌림')] +

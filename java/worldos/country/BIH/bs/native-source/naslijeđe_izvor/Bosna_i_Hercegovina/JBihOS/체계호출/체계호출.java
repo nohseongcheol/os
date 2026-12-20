@@ -8,8 +8,8 @@ import Bosna_i_Hercegovina.JBihOS.fajl_sistem.실행파일적재기;
 import Bosna_i_Hercegovina.JBihOS.fajl_sistem.fajl_sistem;
 import Bosna_i_Hercegovina.JBihOS.fajl_sistem.fajl_informacija;
 import Bosna_i_Hercegovina.JBihOS.jezgro.hardver_VALUE;
-import Bosna_i_Hercegovina.JBihOS.입력.입력관리자;
-import Bosna_i_Hercegovina.JBihOS.입력.입력사건;
+import Bosna_i_Hercegovina.JBihOS.Ulaz.입력관리자;
+import Bosna_i_Hercegovina.JBihOS.Ulaz.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {

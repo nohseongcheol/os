@@ -21,8 +21,8 @@ def Exekutatu_2():
     parametro_taula = {}
     가변매개함수 = set()
     나무들 = {}
-    공용번역기들 = [biltegi_erro/'compiler/컴파일러.py', biltegi_erro/'compiler/기계어미리번역.py']
-    for Bide_izena in list((Project_erro/'Tresnak').glob('*.py')) + list((Project_erro/'예제').rglob('*.py')) + 공용번역기들:
+    공용번역기들 = [biltegi_erro/'compiler/Konpilatzailea.py', biltegi_erro/'compiler/기계어미리번역.py']
+    for Bide_izena in list((Project_erro/'Tresnak').glob('*.py')) + list((Project_erro/'adibide').rglob('*.py')) + 공용번역기들:
         if Bide_izena.name.endswith(('이름반영.py', '이름분석.py')): continue
         fitxategi_ZENBATU += 1
         나무 = ast.parse(Bide_izena.read_text()); 나무들[Bide_izena] = 나무
@@ -52,9 +52,9 @@ def Exekutatu_2():
         이전, 현재, prozesu_balio_sarrera = Marra.split('\t')
         if not (Project_erro/현재).is_file(): 실패들.append('eraman_balio Fitxategia 없음: '+현재)
         if prozesu_balio_sarrera == '호환진입점유지' and not (Project_erro/이전).is_file(): 실패들.append('호환 sarrera_p 없음: '+이전)
-    예제 = (Project_erro.parents[1]/'example/java/네트워크예제.java').read_text()
+    adibide = (Project_erro.parents[1]/'example/java/네트워크예제.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in adibide: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for Bide_izena in sorted((Project_erro.parents[1]/'example/java').glob('*.java')):
@@ -69,14 +69,14 @@ def Exekutatu_2():
             실패들.append(Izena+': Euskara 직접 구현에 표준 objektu_balio 래퍼가 남았습니다.')
     시언어예제 = (Project_erro.parents[1]/'example/c/네트워크예제.c').read_text()
     for Izena in ('AF_INET', 'SOCK_DGRAM', 'IPPROTO_UDP', 'pk_sockaddr', 'sin_family', 'sin_port', 'sin_addr', 's_addr'):
-        if Izena in 시언어예제: 실패들.append('C 통신 예제에 남은 표준 Izena: '+Izena)
+        if Izena in 시언어예제: 실패들.append('C Komunikazioa 예제에 남은 표준 Izena: '+Izena)
     파이썬예제 = (Project_erro.parents[1]/'example/python/네트워크예제.py').read_text()
-    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python 통신 예제에 남은 표준 salbuespen 직접 사용')
+    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python Komunikazioa 예제에 남은 표준 salbuespen 직접 사용')
     머리 = (Project_erro.parents[1]/'posix-kor/arm64-native/포함/통신규약.h').read_text()
     for Izena in ('hodei_sorta', '전문통신', '전문전송규약', '통신주소', '인터넷통신주소', 'sortu_amaiera_puntu', '자료전문보내기'):
         if re.search(r'^#define\s+'+Izena+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 makro_balio 사용: '+Izena)
     자바파일수 = 0
-    for erro_balio in ('ITURBURUA', 'erabiltzaile/자바', '한국어자바'):
+    for erro_balio in ('ITURBURUA', 'erabiltzaile/Java', '한국어자바'):
         for Bide_izena in (Project_erro/erro_balio).rglob('*.java'):
             자바파일수 += 1
             ITURBURUA = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', Bide_izena.read_text())
@@ -112,6 +112,6 @@ def Exekutatu_2():
     helburu_balio_a0fbc067 = Project_erro/'build/verification/naming'; helburu_balio_a0fbc067.mkdir(parents=True, exist_ok=True)
     (helburu_balio_a0fbc067/'report.json').write_text(json.dumps(LOG_marka, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: Euskara deklarazio·Fitxategia Bide_izena·호환 sarrera_p·통신 예제')
+    print('PASS: Euskara deklarazio·Fitxategia Bide_izena·호환 sarrera_p·Komunikazioa adibide')
 
 if __name__ == '__main__': Exekutatu_2()

@@ -191,8 +191,8 @@ int 유선장치있음(void) {
 err_t প্ৰস্তুত_কৰক_তাঁৰযুক্ত_নেটৱৰ্ক(struct netif *চেলফোন_মান) {
     unsigned char ঠিকনা[6];
     if (!유선장치있음() || !ব_ৰ্ড_মেচিন_ঠিকনা(ঠিকনা) || (ঠিকনা[0] & 1)) return ERR_IF;
-    unsigned 합 = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) 합 |= ঠিকনা[순번];
-    if (!합) return ERR_IF;
+    unsigned যোগফল = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) যোগফল |= ঠিকনা[순번];
+    if (!যোগফল) return ERR_IF;
     memset(&তাঁৰযুক্ত_মান, 0, sizeof(তাঁৰযুক্ত_মান));
     유선저장기(GENET_INTRL2_CPU_SET_MASK) = UINT32_MAX;
     유선저장기(GENET_RX_DMA_CTRL) = 유선저장기(GENET_TX_DMA_CTRL) = 0;
@@ -228,9 +228,9 @@ err_t প্ৰস্তুত_কৰক_তাঁৰযুক্ত_নেট�
 }
 void 유선망살피기(struct netif *চেলফোন_মান) {
     if (!তাঁৰযুক্ত_মান.প্ৰস্তুত_কৰক) return;
-    uintptr_t 지금 = 보드밀리초();
-    if (지금 >= তাঁৰযুক্ত_মান.প্ৰমাণিত_কৰক_পৰৱৰ্তী_আইটেম) {
-        তাঁৰযুক্ত_মান.প্ৰমাণিত_কৰক_পৰৱৰ্তী_আইটেম = 지금 + 500;
+    uintptr_t এতিয়া = 보드밀리초();
+    if (এতিয়া >= তাঁৰযুক্ত_মান.প্ৰমাণিত_কৰক_পৰৱৰ্তী_আইটেম) {
+        তাঁৰযুক্ত_মান.প্ৰমাণিত_কৰক_পৰৱৰ্তী_আইটেম = এতিয়া + 500;
         물리읽기(BRGPHY_MII_BMSR);
         int অৱস্থা_মান = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned পদ্ধতি_মোড = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
@@ -253,8 +253,8 @@ void 유선망살피기(struct netif *চেলফোন_মান) {
         সকালীকৄত_কৰক();
         uint32_t অৱস্থা_মান = 유선저장기(GENET_RX_DESC_STATUS(স্থান_সলনি_কৰক_ইনডেক্স));
         unsigned দৈর্ঘ্য_মান = (অৱস্থা_মান & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((অৱস্থা_মান & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || দৈর্ঘ্য_মান < 16 || দৈর্ঘ্য_মান > 1538) তাঁৰযুক্ত_মান.집계[4]++;
+        uint32_t সীমানা = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((অৱস্থা_মান & (সীমানা | GENET_RX_DESC_STATUS_RX_ERROR)) != সীমানা || দৈর্ঘ্য_মান < 16 || দৈর্ঘ্য_মান > 1538) তাঁৰযুক্ত_মান.집계[4]++;
         else {
             ক্লিন_কেশ্ব(তাঁৰযুক্ত_মান.받기[স্থান_সলনি_কৰক_ইনডেক্স], দৈর্ঘ্য_মান, 1);
             struct pbuf *ডাটা = pbuf_alloc(PBUF_RAW, দৈর্ঘ্য_মান - 2, PBUF_POOL);

@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int ขยับ_ตําแหน่ง(int ดัชนี, int 거리, int แสดง_ราก) {
+    public int ขยับ_ตําแหน่ง(int ดัชนี, int ระยะห่าง, int แสดง_ราก) {
         서술자 รายการ_ค่า = 서술자들.get(Integer.valueOf(ดัชนี));
         if (รายการ_ค่า == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = พื้นหลัง_ค่า + 거리;
+        int 새위치 = พื้นหลัง_ค่า + ระยะห่าง;
         if (새위치 < 0) {
             return -22;
         }

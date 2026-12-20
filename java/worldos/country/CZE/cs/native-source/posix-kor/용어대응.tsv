@@ -27,7 +27,7 @@ ntohl	mobilní_pořadí_integer	funkce_HODNOTA	32비트 값을 Provést_příkaz
 errno	číslo_chyby	proměnná_HODNOTA	실패한 C 호출의 양수 chyba INDEX	errno.h
 fd	Soubor_popisovač	proměnná_HODNOTA	Proces_HODNOTA 안의 열린 대상을 식별하는 integer	Soubor_vstup_a_výstup.c
 count	bajt_POČET	proměnná_HODNOTA	data 전송량의 단위가 바이트임을 드러낸다	Soubor_vstup_a_výstup.c
-offset	POSUN_HODNOTA	proměnná_HODNOTA	akce_kořen 위치에 더할 Encoding_HODNOTA 있는 거리	Soubor_vstup_a_výstup.c
+offset	POSUN_HODNOTA	proměnná_HODNOTA	akce_kořen 위치에 더할 Encoding_HODNOTA 있는 vzdálenost	Soubor_vstup_a_výstup.c
 flags	otevřít_Nastavení	proměnná_HODNOTA	název_souboru přístup_položka 방식과 Otevřít Akce	Soubor_vstup_a_výstup.c
 mode	oprávnění_oprávnění	proměnná_HODNOTA	generovat 파일에 기록할 oprávnění_oprávnění bit_HODNOTA	Soubor_vstup_a_výstup.c
 timeout	수신대기밀리초	proměnná_HODNOTA	dostat_HODNOTA počkej_HODNOTA 시간의 단위를 명시한다	Soubor_popisovač_Správce.java

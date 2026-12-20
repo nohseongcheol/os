@@ -7,7 +7,7 @@ from végrehajt_parancs import teendő_gyök,Parancs
 def Futtatás():
     cél_ÉRTÉK_pozíció=teendő_gyök/'build/verification/swing';cél_ÉRTÉK_pozíció.mkdir(parents=True,exist_ok=True)
     tanóra_útvonal=teendő_gyök/'build/verification/new-java';tanóra_útvonal.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(teendő_gyök/'dist/jkoros-native-korean.jar'),'-d',str(tanóra_útvonal),str(teendő_gyök/'시험/자바/Szving_teszt.java'),str(teendő_gyök/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(teendő_gyök/'dist/jkoros-native-korean.jar'),'-d',str(tanóra_útvonal),str(teendő_gyök/'Tesztek/Java/Szving_teszt.java'),str(teendő_gyök/'Tesztek/Java/한글창시험.java')])
     ellenőrzés_jelent={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((teendő_gyök/'build/kernel8.img').read_bytes()).hexdigest()};LOG_REKORD=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

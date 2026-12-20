@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""իրական_տվյալ RFB 클라이언트로 QEMU 창의 한글/ստեղն_արժեք/클립보드/마우스와 화면 전송을 검사한다."""
+"""իրական_տվյալ RFB 클라이언트로 QEMU 창의 한글/ստեղն_արժեք/클립보드/마우스와 էկրան 전송을 검사한다."""
 import hashlib
 import json
 import re
@@ -28,8 +28,8 @@ def Գործարկել():
         return bytes(대화기록[Գործարկել:])
     try:
         까지(b'TERMINAL READY')
-        접속번호=int(re.search(rb'DESKTOP VNC 127.0.0.1:(\d+)',대화기록).group(1))
-        with socket.create_connection(('127.0.0.1',접속번호),timeout=10) as սպասառու:
+        Հանգույցի_թիվը=int(re.search(rb'DESKTOP VNC 127.0.0.1:(\d+)',대화기록).group(1))
+        with socket.create_connection(('127.0.0.1',Հանգույցի_թիվը),timeout=10) as սպասառու:
             assert 정확한값(սպասառու,12)==b'RFB 003.008\n'; սպասառու.sendall(b'RFB 003.008\n')
             assert 1 in 정확한값(սպասառու,정확한값(սպասառու,1)[0]); սպասառու.sendall(b'\x01'); assert 정확한값(սպասառու,4)==b'\0'*4
             սպասառու.sendall(b'\x01'); 초기값=정확한값(սպասառու,24); assert struct.unpack('>HH',초기값[:4])==(640,480); 정확한값(սպասառու,struct.unpack('>I',초기값[20:])[0])
@@ -61,7 +61,7 @@ def Գործարկել():
             까지('한글 읽'.encode(),Տեղաշարժում_արժեք); 까지(b'jkoros-native> ',Տեղաշարժում_արժեք)
             Տեղաշարժում_արժեք=len(대화기록); 글자입력('help ko\n')
             까지('한/영 ստեղն_արժեք, Shift+Space 또는 F9'.encode(),Տեղաշարժում_արժեք); 까지(b'jkoros-native> ',Տեղաշարժում_արժեք)
-            Տեղաշարժում_արժեք=len(대화기록); 글자입력('clear\necho "VNC 한글 입력 😀"\n'); 까지('VNC 한글 입력 😀\r\n'.encode(),Տեղաշարժում_արժեք)
+            Տեղաշարժում_արժեք=len(대화기록); 글자입력('clear\necho "VNC 한글 Մուտք 😀"\n'); 까지('VNC 한글 Մուտք 😀\r\n'.encode(),Տեղաշարժում_արժեք)
             Տեղաշարժում_արժեք=len(대화기록); 누름값(0xffe3); 누름값(ord('u')); 누름값(ord('u'),False); 누름값(0xffe3,False); 글자입력('echo CONTROL_OK\n'); 까지(b'\r\nCONTROL_OK\r\n',Տեղաշարժում_արժեք)
             # A shared clipboard is not a paste command. Require explicit Ctrl+Shift+V.
             սեղմատախտակ_արժեք='echo "կպցնել_արժեք 완료"\n'.encode(); Տեղաշարժում_արժեք=len(대화기록)

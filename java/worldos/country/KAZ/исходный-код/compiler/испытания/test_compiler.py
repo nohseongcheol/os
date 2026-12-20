@@ -1,4 +1,4 @@
-"""фактический_данные ELF 실행 + OpenJDK результат 대조. 임시 испытания 자료만 생성한다."""
+"""фактический_данные ELF ВыполнитьСистемнуюКоманду + OpenJDK результат 대조. временноеЗначение испытания 자료만 생성한다."""
 from pathlib import Path
 import subprocess
 import sys
@@ -10,21 +10,21 @@ import unittest
 
 class тест_собственный(unittest.TestCase):
     def setUp(self):
-        self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-compiler-test-')
-        self.addCleanup(self.임시.cleanup)
-        self.Каталог_ЗНАЧЕН = Path(self.임시.name)
+        self.временноеЗначение = tempfile.TemporaryDirectory(prefix='jkoros-compiler-test-')
+        self.addCleanup(self.временноеЗначение.cleanup)
+        self.Каталог_ЗНАЧЕН = Path(self.временноеЗначение.name)
 
-    def компилировать_источник(self, исходныйКод, добавить_ввод=None, 성공=True, целевое_значение='linux', 내보냄=None):
+    def компилировать_источник(self, исходныйКод, добавить_ввод=None, успех=True, целевое_значение='linux', экспортируемоеЗначение=None):
         путь_Список = []
         for Название, контент_ЗНАЧЕН in dict({'испытания': исходныйКод}, **(добавить_ввод or {})).items():
             путь = self.Каталог_ЗНАЧЕН / (Название + '.java')
             путь.write_text(контент_ЗНАЧЕН, encoding='utf-8')
             путь_Список.append(str(путь))
         команда = [sys.executable, str(компилятор), '--target', целевое_значение, '--entry', 'испытания.запустить', '-o', str(self.Каталог_ЗНАЧЕН / 'native')]
-        if 내보냄 is not None: команда += ['--export', 내보냄]
+        if экспортируемоеЗначение is not None: команда += ['--export', экспортируемоеЗначение]
         результат = subprocess.run(команда + путь_Список,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if успех:
             self.assertEqual(результат.returncode, 0, результат.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(результат.returncode, 0)
@@ -34,22 +34,22 @@ class тест_собственный(unittest.TestCase):
     def выполнение_KR(self):
         return subprocess.run([str(self.Каталог_ЗНАЧЕН / 'native')], timeout=5).returncode
 
-    def 자바대조(self, исходныйКод, добавить_ввод=None):
+    def сравнениеВJava(self, исходныйКод, добавить_ввод=None):
         self.компилировать_источник(исходныйКод, добавить_ввод)
         (self.Каталог_ЗНАЧЕН / 'узел.java').write_text(
             'public class узел { public static void main(String[] аргументы) { System.exit(испытания.запустить()); } }', encoding='utf-8')
         subprocess.run(['javac', '-encoding', 'UTF-8', '-d', str(self.Каталог_ЗНАЧЕН)] +
                        [str(путь) for путь in self.Каталог_ЗНАЧЕН.glob('*.java')], check=True, timeout=30)
-        기대 = subprocess.run(['java', '-cp', str(self.Каталог_ЗНАЧЕН), 'узел'], timeout=5).returncode
+        ожидание = subprocess.run(['java', '-cp', str(self.Каталог_ЗНАЧЕН), 'узел'], timeout=5).returncode
         фактический_данные = self.выполнение_KR()
-        self.assertGreaterEqual(фактический_данные, 0, '신호로 종료됨 (샌드박스의 32비트 syscall 제한 여부 проверять)')
-        self.assertEqual(фактический_данные, 기대)
+        self.assertGreaterEqual(фактический_данные, 0, '신호로 ужеЗавершился (샌드박스의 32비트 syscall предельноеЗначение 여부 проверять)')
+        self.assertEqual(фактический_данные, ожидание)
 
-    def test_정수연산과이동(self):
-        self.자바대조('''public class испытания {
-            static int 섞기(int 가, int СЕКУНДЫ_операнд) {
-                return ((가 + СЕКУНДЫ_операнд) ^ (가 - СЕКУНДЫ_операнд) ^ (가 * СЕКУНДЫ_операнд) ^ (가 & СЕКУНДЫ_операнд) ^ (가 | СЕКУНДЫ_операнд))
-                    + (가 << СЕКУНДЫ_операнд) + (가 >> СЕКУНДЫ_операнд) + (가 >>> СЕКУНДЫ_операнд);
+    def test_целочисленные_операции_и_сдвиги(self):
+        self.сравнениеВJava('''public class испытания {
+            static int 섞기(int первыйОперанд, int СЕКУНДЫ_операнд) {
+                return ((первыйОперанд + СЕКУНДЫ_операнд) ^ (первыйОперанд - СЕКУНДЫ_операнд) ^ (первыйОперанд * СЕКУНДЫ_операнд) ^ (первыйОперанд & СЕКУНДЫ_операнд) ^ (первыйОперанд | СЕКУНДЫ_операнд))
+                    + (первыйОперанд << СЕКУНДЫ_операнд) + (первыйОперанд >> СЕКУНДЫ_операнд) + (первыйОперанд >>> СЕКУНДЫ_операнд);
             }
             public static int запустить() {
                 int SUM_ЗНАЧЕН = 7;
@@ -63,53 +63,53 @@ class тест_собственный(unittest.TestCase):
             }
         }''')
 
-    def test_나눗셈극값(self):
-        self.자바대조('''public class испытания {
+    def test_деление_на_границах_диапазона(self):
+        self.сравнениеВJava('''public class испытания {
             static int[] ЗНАЧЕН = {0, 1, -1, 7, -7, 2147483647, -2147483648};
             public static int запустить() {
                 int SUM_ЗНАЧЕН = 13;
-                for (int 가 = 0; 가 < ЗНАЧЕН.length; 가++)
+                for (int первыйОперанд = 0; первыйОперанд < ЗНАЧЕН.length; первыйОперанд++)
                     for (int СЕКУНДЫ_операнд = 1; СЕКУНДЫ_операнд < ЗНАЧЕН.length; СЕКУНДЫ_операнд++)
-                        SUM_ЗНАЧЕН = SUM_ЗНАЧЕН * 31 + ЗНАЧЕН[가] / ЗНАЧЕН[СЕКУНДЫ_операнд] + ЗНАЧЕН[가] % ЗНАЧЕН[СЕКУНДЫ_операнд];
+                        SUM_ЗНАЧЕН = SUM_ЗНАЧЕН * 31 + ЗНАЧЕН[первыйОперанд] / ЗНАЧЕН[СЕКУНДЫ_операнд] + ЗНАЧЕН[первыйОперанд] % ЗНАЧЕН[СЕКУНДЫ_операнд];
                 return (SUM_ЗНАЧЕН & 0x7fffffff) % 251;
             }
         }''')
 
-    def test_배열과참조(self):
-        self.자바대조('''public class испытания {
+    def test_массивы_и_ссылки(self):
+        self.сравнениеВJava('''public class испытания {
             static int[] Create_ввод(int Размер) { return new int[Размер]; }
             public static int запустить() {
-                int[] 가 = Create_ввод(8); int[] СЕКУНДЫ_операнд = 가; int[] пустой_объект = new int[0];
-                if (가 != СЕКУНДЫ_операнд || 가 == null || пустой_объект.length != 0 || 가[7] != 0) return 99;
-                int ЗНАЧЕН = (가[2] = 40); 가[2]++; ++가[3]; 가[2] += 7;
+                int[] первыйОперанд = Create_ввод(8); int[] СЕКУНДЫ_операнд = первыйОперанд; int[] пустой_объект = new int[0];
+                if (первыйОперанд != СЕКУНДЫ_операнд || первыйОперанд == null || пустой_объект.length != 0 || первыйОперанд[7] != 0) return 99;
+                int ЗНАЧЕН = (первыйОперанд[2] = 40); первыйОперанд[2]++; ++первыйОперанд[3]; первыйОперанд[2] += 7;
                 return ЗНАЧЕН + СЕКУНДЫ_операнд[2] + СЕКУНДЫ_операнд[3];
             }
         }''')
 
-    def test_정적필드와인수순서(self):
-        self.자바대조('''public class испытания {
-            static int ЗНАЧЕН = 보조.초기값();
-            static int 계산(int 가, int СЕКУНДЫ_операнд, int 다, int 라, int 마) {
-                return 가 + СЕКУНДЫ_операнд * 2 + 다 * 3 + 라 * 4 + 마 * 5;
+    def test_статические_поля_и_порядок_аргументов(self):
+        self.сравнениеВJava('''public class испытания {
+            static int ЗНАЧЕН = вспомогательноеЗначение.начальноеЗначение();
+            static int Вычисление(int первыйОперанд, int СЕКУНДЫ_операнд, int третийОперанд, int четвёртыйОперанд, int пятыйОперанд) {
+                return первыйОперанд + СЕКУНДЫ_операнд * 2 + третийОперанд * 3 + четвёртыйОперанд * 4 + пятыйОперанд * 5;
             }
-            public static int запустить() { return 계산(1, 2, 3, 4, ЗНАЧЕН) + 보조.Чтение(); }
-        }''', {'보조': '''public class 보조 {
+            public static int запустить() { return Вычисление(1, 2, 3, 4, ЗНАЧЕН) + вспомогательноеЗначение.Чтение(); }
+        }''', {'вспомогательноеЗначение': '''public class вспомогательноеЗначение {
             static int ЗНАЧЕН = 3;
-            static int 초기값() { return ++ЗНАЧЕН; }
+            static int начальноеЗначение() { return ++ЗНАЧЕН; }
             static int Чтение() { return ЗНАЧЕН; }
         }'''})
 
     def тест_инициализация_цикл(self):
-        self.자바대조('''public class испытания {
-            static int ЗНАЧЕН = 보조.Чтение() + 1;
-            public static int запустить() { return ЗНАЧЕН * 10 + 보조.Чтение(); }
-        }''', {'보조': '''public class 보조 {
+        self.сравнениеВJava('''public class испытания {
+            static int ЗНАЧЕН = вспомогательноеЗначение.Чтение() + 1;
+            public static int запустить() { return ЗНАЧЕН * 10 + вспомогательноеЗначение.Чтение(); }
+        }''', {'вспомогательноеЗначение': '''public class вспомогательноеЗначение {
             static int ЗНАЧЕН = испытания.ЗНАЧЕН + 2;
             static int Чтение() { return ЗНАЧЕН; }
         }'''})
 
-    def test_문자열수정유티에프(self):
-        self.자바대조('''public class испытания {
+    def test_строки_в_изменённой_UTF8(self):
+        self.сравнениеВJava('''public class испытания {
             static String текст = "한글\\u0000😀";
             public static int запустить() {
                 if (текст != "한글\\u0000😀") return 99;
@@ -118,7 +118,7 @@ class тест_собственный(unittest.TestCase):
         }''')
 
     def тест_перейти_И_рекурсия(self):
-        self.자바대조('''public class испытания {
+        self.сравнениеВJava('''public class испытания {
             static int факториал(int ЗНАЧЕН) { return ЗНАЧЕН <= 1 ? 1 : ЗНАЧЕН * факториал(ЗНАЧЕН - 1); }
             static int 연속(int ЗНАЧЕН) {
                 switch (ЗНАЧЕН) { case 0: return 3; case 1: return 5; case 2: return 7; default: return 11; }
@@ -129,29 +129,29 @@ class тест_собственный(unittest.TestCase):
             public static int запустить() { return (факториал(5) + 연속(0) + 연속(2) + 연속(9) + 드문(-1000) + 드문(0)) % 251; }
         }''')
 
-    def test_wide지역변수(self):
+    def test_локальные_переменные_с_wide(self):
         декларация = '\n'.join('int ЗНАЧЕН{} = {};'.format(ИНДЕКС, ИНДЕКС) for ИНДЕКС in range(270))
-        덧셈 = '+'.join('ЗНАЧЕН{}'.format(ИНДЕКС) for ИНДЕКС in range(270))
-        self.자바대조('public class испытания { public static int запустить() {' + декларация +
-                    'ЗНАЧЕН_269 += 300; return (' + 덧셈 + ') % 251; } }')
+        сложение = '+'.join('ЗНАЧЕН{}'.format(ИНДЕКС) for ИНДЕКС in range(270))
+        self.сравнениеВJava('public class испытания { public static int запустить() {' + декларация +
+                    'ЗНАЧЕН269 += 300; return (' + сложение + ') % 251; } }')
 
-    def test_런타임오류번호(self):
-        경우들 = [
+    def test_номера_ошибок_исполнения(self):
+        записиВариантов = [
             ('int нуль_операнд = 0; return 1 / нуль_операнд;', 101),
             ('int[] ЗНАЧЕН = null; return ЗНАЧЕН.length;', 102),
             ('int[] ЗНАЧЕН = new int[1]; return ЗНАЧЕН[1];', 103),
             ('int[] ЗНАЧЕН = new int[1]; ЗНАЧЕН[-1] = 3; return 0;', 103),
             ('int ЗНАЧЕН = -1; return new int[ЗНАЧЕН].length;', 104),
             ('return new int[65536].length;', 105),
-            ('int[] 가 = new int[65535]; return new int[1].length;', 105),
+            ('int[] первыйОперанд = new int[65535]; return new int[1].length;', 105),
         ]
-        for текст_сообщения_ЗНАЧЕН, 기대 in 경우들:
+        for текст_сообщения_ЗНАЧЕН, ожидание in записиВариантов:
             with self.subTest(текст_сообщения_ЗНАЧЕН=текст_сообщения_ЗНАЧЕН):
                 self.компилировать_источник('public class испытания { public static int запустить() { ' + текст_сообщения_ЗНАЧЕН + ' } }')
-                self.assertEqual(self.выполнение_KR(), 기대)
+                self.assertEqual(self.выполнение_KR(), ожидание)
 
-    def test_미지원기능거부(self):
-        경우들 = [
+    def test_отказ_для_неподдерживаемой_возможности(self):
+        записиВариантов = [
             'static long ЗНАЧЕН; public static int запустить() { return 0; }',
             'public static int запустить() { Object ЗНАЧЕН = new Object(); return 0; }',
             'public static int запустить() { System.out.println("hello"); return 0; }',
@@ -161,24 +161,24 @@ class тест_собственный(unittest.TestCase):
             'static native int внешний_ЗНАЧЕН(); public static int запустить() { return внешний_ЗНАЧЕН(); }',
             'int ЗНАЧЕН; public static int запустить() { return 0; }',
         ]
-        for текст_сообщения_ЗНАЧЕН in 경우들:
+        for текст_сообщения_ЗНАЧЕН in записиВариантов:
             with self.subTest(текст_сообщения_ЗНАЧЕН=текст_сообщения_ЗНАЧЕН):
-                self.компилировать_источник('public class испытания { ' + текст_сообщения_ЗНАЧЕН + ' }', 성공=False)
+                self.компилировать_источник('public class испытания { ' + текст_сообщения_ЗНАЧЕН + ' }', успех=False)
 
-    def test_실패시기존출력보존(self):
+    def test_сохранение_прежнего_результата_при_ошибке(self):
         текстовыйВывод = self.Каталог_ЗНАЧЕН / 'native'
         текстовыйВывод.write_bytes(b'original-output')
-        self.компилировать_источник('public class испытания { public static int запустить() { return missing; } }', 성공=False)
+        self.компилировать_источник('public class испытания { public static int запустить() { return missing; } }', успех=False)
         self.assertEqual(текстовыйВывод.read_bytes(), b'original-output')
 
-    def test_ELF와독립실행(self):
+    def test_выполнение_ELF_и_автономный_запуск(self):
         self.компилировать_источник('public class испытания { public static int запустить() { return 37; } }')
         self.assertEqual((self.Каталог_ЗНАЧЕН / 'native').read_bytes()[:5], b'\x7fELF\x01')
         таблица_подстановки = subprocess.check_output(['readelf', '-l', str(self.Каталог_ЗНАЧЕН / 'native')])
         self.assertNotIn(b'INTERP', таблица_подстановки)
         self.assertEqual(self.выполнение_KR(), 37)
 
-    def test_사용자ELF와ABI분리(self):
+    def test_разделение_пользовательского_ELF_и_ABI(self):
         self.компилировать_источник('public class испытания { public static int запустить() { return пространство_пользователя.выполнение_Полномочие(); } }',
                     {'пространство_пользователя': 'public class пространство_пользователя { public static native int выполнение_Полномочие(); }'}, целевое_значение='user')
         данные = (self.Каталог_ЗНАЧЕН / 'native').read_bytes()
@@ -188,15 +188,20 @@ class тест_собственный(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.Каталог_ЗНАЧЕН / 'native')]))
         # пространство_пользователя ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.компилировать_источник('public class испытания { public static int запустить() { return устройство_ЗНАЧЕН.чтение_аппаратный_порт(1); } }',
-                    {'устройство_ЗНАЧЕН': 'public class устройство_ЗНАЧЕН { public static native int чтение_аппаратный_порт(int ЗНАЧЕН); }'}, 성공=False, целевое_значение='user')
+                    {'устройство_ЗНАЧЕН': 'public class устройство_ЗНАЧЕН { public static native int чтение_аппаратный_порт(int ЗНАЧЕН); }'}, успех=False, целевое_значение='user')
 
     def тест_экспортировать_проверка(self):
-        исходныйКод = 'public class испытания { public static int запустить() { return 0; } static int 호출(int ЗНАЧЕН) { return ЗНАЧЕН; } }'
-        self.компилировать_источник(исходныйКод, целевое_значение='kernel', 내보냄='kernel_dispatch=испытания.호출')
+        исходныйКод = 'public class испытания { public static int запустить() { return 0; } static int вызватьПодпрограмму(int ЗНАЧЕН) { return ЗНАЧЕН; } }'
+        self.компилировать_источник(исходныйКод, целевое_значение='kernel', экспортируемоеЗначение='kernel_dispatch=испытания.вызватьПодпрограмму')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.Каталог_ЗНАЧЕН / 'native')]))
-        self.компилировать_источник(исходныйКод, 성공=False, 내보냄='bad;name=испытания.호출')
-        self.компилировать_источник(исходныйКод, 성공=False, 내보냄='missing=испытания.없음')
+        self.компилировать_источник(исходныйКод, успех=False, экспортируемоеЗначение='bad;name=испытания.вызватьПодпрограмму')
+        self.компилировать_источник(исходныйКод, успех=False, экспортируемоеЗначение='missing=испытания.없음')
 
+
+
+тест_собственный.test_тест_инициализация_цикл = тест_собственный.тест_инициализация_цикл
+тест_собственный.test_тест_перейти_И_рекурсия = тест_собственный.тест_перейти_И_рекурсия
+тест_собственный.test_тест_экспортировать_проверка = тест_собственный.тест_экспортировать_проверка
 
 if __name__ == '__main__':
     unittest.main()

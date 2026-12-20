@@ -14,12 +14,12 @@ import java.io.*;
 import javax.swing.*;
 public class εγγενής_δομή_δοκιμή {
     public static void main(String[] Παράμετροι) throws Exception {
-        Path 문서 = Files.createTempFile("한글-", ".txt");
-        Files.writeString(문서, "안녕하세요 😀", StandardCharsets.UTF_8);
-        if (!Files.readString(문서).equals("안녕하세요 😀")) throw new AssertionError("file");
-        Files.delete(문서);
-        long 수 = 0x123456789abcdef0L;
-        if (Long.reverseBytes(Long.reverseBytes(수)) != 수 || Math.sqrt(81.0) != 9.0)
+        Path Τεκμηρίωση = Files.createTempFile("한글-", ".txt");
+        Files.writeString(Τεκμηρίωση, "안녕하세요 😀", StandardCharsets.UTF_8);
+        if (!Files.readString(Τεκμηρίωση).equals("안녕하세요 😀")) throw new AssertionError("file");
+        Files.delete(Τεκμηρίωση);
+        long αριθμός = 0x123456789abcdef0L;
+        if (Long.reverseBytes(Long.reverseBytes(αριθμός)) != αριθμός || Math.sqrt(81.0) != 9.0)
             throw new AssertionError("numeric");
         try (ServerSocket διακομιστής_τιμή = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Throwable[] ΣΦΑΛΜΑ = new Throwable[1];
@@ -43,7 +43,7 @@ public class εγγενής_δομή_δοκιμή {
             κουμπί.addActionListener(e -> 눌림[0] = true); κουμπί.doClick();
             if (!눌림[0] || !SwingUtilities.isEventDispatchThread()) throw new AssertionError("Swing");
             if (Παράμετροι.length != 0) {
-                JFrame Παράθυρο = new JFrame("OpenJDK ίδιο δομή_Σύστημα 시험");
+                JFrame Παράθυρο = new JFrame("OpenJDK ίδιο δομή_Σύστημα Δοκιμές");
                 Παράθυρο.add(κουμπί); Παράθυρο.pack(); Παράθυρο.setVisible(true); Παράθυρο.dispose();
             }
         });

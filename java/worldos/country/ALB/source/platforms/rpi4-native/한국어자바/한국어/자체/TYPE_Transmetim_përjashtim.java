@@ -4,6 +4,6 @@ package 한국어.자체;
 /** 한국어로 deklarata·던지기·잡기를 할 수 있는 TYPE_Transmetim_përjashtim. */
 public class TYPE_Transmetim_përjashtim extends java.lang.ClassCastException {
     public TYPE_Transmetim_përjashtim() { super(); }
-    public TYPE_Transmetim_përjashtim(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public TYPE_Transmetim_përjashtim(String Përshkrimi) { super(Përshkrimi); }
+    public String Përshkrimi() { return getMessage(); }
 }

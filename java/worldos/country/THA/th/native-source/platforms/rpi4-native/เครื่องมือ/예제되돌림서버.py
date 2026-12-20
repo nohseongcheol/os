@@ -20,7 +20,7 @@ class 되돌림서버:
                 수신됨.append(('tcp',bytes(ข้อมูล)));자신.request.sendall(ข้อมูล)
         class เดตาแกรม_จุดจับ_คําขอ(socketserver.BaseRequestHandler):
             def handle(자신):
-                ข้อมูล,소켓=자신.request;수신됨.append(('udp',ข้อมูล));소켓.sendto(ข้อมูล,자신.client_address)
+                ข้อมูล,ซ็อกเก็ต=자신.request;수신됨.append(('udp',ข้อมูล));ซ็อกเก็ต.sendto(ข้อมูล,자신.client_address)
         자신.เพื่อน_ควบคุม=socketserver.ThreadingTCPServer(('127.0.0.1',연결접속번호),จุดจับ_เพื่อน_คําขอ)
         try:자신.เดตาแกรม_ควบคุม=socketserver.ThreadingUDPServer(('127.0.0.1',전문접속번호),เดตาแกรม_จุดจับ_คําขอ)
         except Exception:자신.เพื่อน_ควบคุม.server_close();raise

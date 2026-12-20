@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""वास्तविक_डेटा RFB 클라이언트로 QEMU 창의 한글/कुंजी_मान/클립보드/마우스와 화면 전송을 검사한다."""
+"""वास्तविक_डेटा RFB 클라이언트로 QEMU 창의 한글/कुंजी_मान/클립보드/마우스와 स्क्रीन 전송을 검사한다."""
 import hashlib
 import json
 import re
@@ -61,7 +61,7 @@ def चलाएँ():
             까지('한글 읽'.encode(),ऑफ़सेट_मान); 까지(b'jkoros-native> ',ऑफ़सेट_मान)
             ऑफ़सेट_मान=len(बोला_गया_पाठ); 글자입력('help ko\n')
             까지('한/शून्य_ऑपरेंड कुंजी_मान, Shift+Space 또는 F9'.encode(),ऑफ़सेट_मान); 까지(b'jkoros-native> ',ऑफ़सेट_मान)
-            ऑफ़सेट_मान=len(बोला_गया_पाठ); 글자입력('clear\necho "VNC 한글 입력 😀"\n'); 까지('VNC 한글 입력 😀\r\n'.encode(),ऑफ़सेट_मान)
+            ऑफ़सेट_मान=len(बोला_गया_पाठ); 글자입력('clear\necho "VNC 한글 इनपुट 😀"\n'); 까지('VNC 한글 इनपुट 😀\r\n'.encode(),ऑफ़सेट_मान)
             ऑफ़सेट_मान=len(बोला_गया_पाठ); 누름값(0xffe3); 누름값(ord('u')); 누름값(ord('u'),False); 누름값(0xffe3,False); 글자입력('echo CONTROL_OK\n'); 까지(b'\r\nCONTROL_OK\r\n',ऑफ़सेट_मान)
             # A shared clipboard is not a paste command. Require explicit Ctrl+Shift+V.
             क्लिपबोर्ड_मान='echo "चिपकाएँ_मान 완료"\n'.encode(); ऑफ़सेट_मान=len(बोला_गया_पाठ)

@@ -74,6 +74,16 @@
     "workspace": "작업마당",
     "write": "쓰기"
   },
+  "posix_identifiers": {
+    "open": "열기",
+    "read": "읽기",
+    "write": "쓰기",
+    "close": "닫기",
+    "seek": "위치옮기기",
+    "sync": "기록맞추기",
+    "remove": "지우기",
+    "connect": "연결하기"
+  },
   "untranslated": [],
   "native_review": "pending",
   "independent_sources": true,

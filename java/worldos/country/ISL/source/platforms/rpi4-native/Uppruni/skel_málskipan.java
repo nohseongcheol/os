@@ -1,10 +1,10 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** 제한된 gagnvirkur skel 문법. 파이프는 순차 keyra_skipun, 환경은 같은 셸에서 공유한다. */
 public final class skel_málskipan {
-    static int[] Uppruni = new int[4 * 4096], 종류 = new int[4 * 128], Keyra_2 = new int[4 * 128], 끝 = new int[4 * 128];
+    static int[] Uppruni = new int[4 * 4096], stíll = new int[4 * 128], Keyra_2 = new int[4 * 128], 끝 = new int[4 * 128];
     static int[] 변수이름 = new int[16 * 32], 변수값 = new int[16 * 256], 이름길이 = new int[16], VALUE_lengd = new int[16];
     static int[] forskrift_VALUE = new int[4 * 16384];
-    static int staða_VALUE_e10195a1, 깊이, 쓴수;
+    static int staða_VALUE_e10195a1, Dýpt, 쓴수;
     static boolean 연결중, forskrift_ljúka, viðbót_villa;
     static boolean heiti_stafur(int stafkóði) { return stafkóði >= 'a' && stafkóði <= 'z' || stafkóði >= 'A' && stafkóði <= 'Z' || stafkóði == '_' || stafkóði >= 128; }
     static boolean 이름뒤(int stafkóði) { return heiti_stafur(stafkóði) || stafkóði >= '0' && stafkóði <= '9'; }
@@ -39,16 +39,16 @@ public final class skel_málskipan {
                     if (수치) { Villa("번호를 지정한 Skrá 서술자 I_Ú 전환은 지원하지 않습니다"); return -1; }
                 }
             }
-            종류[sértákn + samtala_COUNT] = 자료종류; Keyra_2[sértákn + samtala_COUNT] = Opna_staða; 끝[sértákn + samtala_COUNT] = 현재자리; samtala_COUNT++;
+            stíll[sértákn + samtala_COUNT] = 자료종류; Keyra_2[sértákn + samtala_COUNT] = Opna_staða; 끝[sértákn + samtala_COUNT] = 현재자리; samtala_COUNT++;
         }
         boolean 낱말 = false;
         for (int Loop_INDEX = 0; Loop_INDEX < samtala_COUNT; Loop_INDEX++) {
-            int 임시값 = 종류[sértákn + Loop_INDEX];
+            int 임시값 = stíll[sértákn + Loop_INDEX];
             if (임시값 == 0) 낱말 = true;
-            else if (임시값 >= 5) { if (++Loop_INDEX == samtala_COUNT || 종류[sértákn + Loop_INDEX] != 0) { Villa("I_Ú 전환에 Skrá 이름이 필요합니다"); return -1; } }
+            else if (임시값 >= 5) { if (++Loop_INDEX == samtala_COUNT || stíll[sértákn + Loop_INDEX] != 0) { Villa("I_Ú 전환에 Skrá 이름이 필요합니다"); return -1; } }
             else { if (!낱말 || Loop_INDEX == samtala_COUNT - 1 && 임시값 != 1) { Villa("명령이 빠졌습니다"); return -1; } 낱말 = false; }
         }
-        if (samtala_COUNT > 0 && !낱말 && 종류[sértákn + samtala_COUNT - 1] != 1) { Villa("명령이 빠졌습니다"); return -1; }
+        if (samtala_COUNT > 0 && !낱말 && stíll[sértákn + samtala_COUNT - 1] != 1) { Villa("명령이 빠졌습니다"); return -1; }
         return samtala_COUNT;
     }
     static boolean 구간말(int[] gögn_ARRAY, int staðbundið_Opna, int færsla_COUNT, String stafur_staða) {
@@ -58,7 +58,7 @@ public final class skel_málskipan {
         if (쓴수 >= 명령해석기.tákn_VALUE_eb540501.length) { if (!viðbót_villa) Villa("변수를 펼친 명령이 너무 깁니다"); viðbót_villa = true; return; }
         명령해석기.tákn_VALUE_eb540501[쓴수++] = bæti_gögn;
     }
-    static void 변수(int[] gögn_ARRAY, int Opna_staða, int færsla_COUNT) {
+    static void Breyta(int[] gögn_ARRAY, int Opna_staða, int færsla_COUNT) {
         if (구간말(gögn_ARRAY, Opna_staða, færsla_COUNT, "PWD")) { 넣기('/'); for (int Loop_INDEX = 0; Loop_INDEX < Minni_Skrár.현재길이; Loop_INDEX++) 넣기(Minni_Skrár.현재[Loop_INDEX]); return; }
         if (구간말(gögn_ARRAY, Opna_staða, færsla_COUNT, "HOME")) { 넣기('/'); return; }
         if (구간말(gögn_ARRAY, Opna_staða, færsla_COUNT, "?")) {
@@ -85,7 +85,7 @@ public final class skel_málskipan {
                 else while (읽는자리 < ljúka_staða && 이름뒤(Uppruni[BASE_staða + 읽는자리])) 읽는자리++;
                 if (중괄호자리 && (읽는자리 == ljúka_staða || Uppruni[BASE_staða + 읽는자리] != '}')) { Villa("변수의 중괄호가 닫히지 않았습니다"); return false; }
                 if (읽는자리 == 처음자리 && !중괄호자리) { 넣기('$'); continue; }
-                변수(Uppruni, BASE_staða + 처음자리, 읽는자리 - 처음자리); if (중괄호자리) 읽는자리++; continue;
+                Breyta(Uppruni, BASE_staða + 처음자리, 읽는자리 - 처음자리); if (중괄호자리) 읽는자리++; continue;
             }
             넣기(stafkóði);
         }
@@ -126,17 +126,17 @@ public final class skel_málskipan {
         int 읽는자리 = 0, 조건성립 = 1;
         while (읽는자리 < samtala_COUNT) {
             int Hópur_ljúka = 읽는자리;
-            while (Hópur_ljúka < samtala_COUNT && (종류[중첩깊이 * 128 + Hópur_ljúka] == 0 || 종류[중첩깊이 * 128 + Hópur_ljúka] >= 4)) Hópur_ljúka++;
+            while (Hópur_ljúka < samtala_COUNT && (stíll[중첩깊이 * 128 + Hópur_ljúka] == 0 || stíll[중첩깊이 * 128 + Hópur_ljúka] >= 4)) Hópur_ljúka++;
             boolean keyra = 조건성립 == 1 || 조건성립 == 2 && staða_VALUE_e10195a1 == 0 || 조건성립 == 3 && staða_VALUE_e10195a1 != 0;
             if (keyra) {
                 boolean 이전자리 = false;
                 while (읽는자리 < Hópur_ljúka) {
-                    int Áfram_staða = 읽는자리; while (Áfram_staða < Hópur_ljúka && 종류[중첩깊이 * 128 + Áfram_staða] != 4) Áfram_staða++;
+                    int Áfram_staða = 읽는자리; while (Áfram_staða < Hópur_ljúka && stíll[중첩깊이 * 128 + Áfram_staða] != 4) Áfram_staða++;
                     boolean TENGJA_Stream = Áfram_staða < Hópur_ljúka; int 입력쪽 = -1, úttak_síða = -1, 출력방식 = 0;
                     명령해석기.tákn_COUNT = 0; 쓴수 = 0; viðbót_villa = false;
                     for (int Loop_INDEX = 읽는자리; Loop_INDEX < Áfram_staða; Loop_INDEX++) {
-                        int 자료종류 = 종류[중첩깊이 * 128 + Loop_INDEX];
-                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { Villa("입력 전환이 겹쳤습니다"); return; } 입력쪽 = ++Loop_INDEX; } else { if (úttak_síða >= 0) { Villa("úttak 전환이 겹쳤습니다"); return; } úttak_síða = ++Loop_INDEX; 출력방식 = 자료종류; } continue; }
+                        int 자료종류 = stíll[중첩깊이 * 128 + Loop_INDEX];
+                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { Villa("Inntak 전환이 겹쳤습니다"); return; } 입력쪽 = ++Loop_INDEX; } else { if (úttak_síða >= 0) { Villa("úttak 전환이 겹쳤습니다"); return; } úttak_síða = ++Loop_INDEX; 출력방식 = 자료종류; } continue; }
                         if (명령해석기.tákn_COUNT == 32) { Villa("인수가 너무 많습니다"); return; }
                         int frumbreyta_INDEX = 명령해석기.tákn_COUNT++; 명령해석기.시작점[frumbreyta_INDEX] = 쓴수;
                         if (!Word_VALUE(Loop_INDEX, 중첩깊이)) return;
@@ -155,7 +155,7 @@ public final class skel_málskipan {
                         if (입출력바꿈 == 0) 셸입출력.입력파일 = 처리값; else 셸입출력.úttaksskrá = 처리값;
                     }
                     셸입출력.leyfa_gagnvirkur = 중첩깊이 == 0 && 읽는자리 == 0 && Áfram_staða == samtala_COUNT;
-                    깊이 = 중첩깊이; 명령해석기.NIÐURSTAÐA = 0; bretti.입출력전환(1);
+                    Dýpt = 중첩깊이; 명령해석기.NIÐURSTAÐA = 0; bretti.입출력전환(1);
                     명령해석기.Skipun();
                     bretti.Skjáhermir(3);
                     int 반환값 = 명령해석기.NIÐURSTAÐA, Stream_villa = 셸입출력.bilun_VALUE;
@@ -166,13 +166,13 @@ public final class skel_málskipan {
                     이전자리 = true; 읽는자리 = Áfram_staða + 1;
                 }
             }
-            if (Hópur_ljúka < samtala_COUNT) 조건성립 = 종류[중첩깊이 * 128 + Hópur_ljúka];
+            if (Hópur_ljúka < samtala_COUNT) 조건성립 = stíll[중첩깊이 * 128 + Hópur_ljúka];
             읽는자리 = Hópur_ljúka + 1;
         }
     }
     static void keyra_skrá() {
-        if (명령해석기.tákn_COUNT != 2 || 깊이 >= 3) { 명령해석기.NIÐURSTAÐA = 2; 단말.Skrift("사용법: sh Skrá (földun_VALUE 깊이 <= 3)\n"); return; }
-        int 중첩깊이 = 깊이 + 1, 처리값 = 명령해석기.SLÓÐ(1); if (처리값 >= 0) 처리값 = Minni_Skrár.Opna(0);
+        if (명령해석기.tákn_COUNT != 2 || Dýpt >= 3) { 명령해석기.NIÐURSTAÐA = 2; 단말.Skrift("사용법: sh Skrá (földun_VALUE Dýpt <= 3)\n"); return; }
+        int 중첩깊이 = Dýpt + 1, 처리값 = 명령해석기.SLÓÐ(1); if (처리값 >= 0) 처리값 = Minni_Skrár.Opna(0);
         if (처리값 < 0) { 명령해석기.Villa(처리값); return; }
         int færsla_COUNT = 0, bæti_gögn;
         while ((bæti_gögn = Minni_Skrár.Lestur(처리값)) != 256 && bæti_gögn >= 0 && færsla_COUNT < 16384) forskrift_VALUE[중첩깊이 * 16384 + færsla_COUNT++] = bæti_gögn;
@@ -182,6 +182,6 @@ public final class skel_málskipan {
             int 유효길이 = ljúka_staða - 읽는자리; if (유효길이 > 0 && forskrift_VALUE[중첩깊이 * 16384 + ljúka_staða - 1] == 13) 유효길이--;
             keyra_skipun(forskrift_VALUE, 중첩깊이 * 16384 + 읽는자리, 유효길이, 중첩깊이); 읽는자리 = ljúka_staða + 1;
         }
-        명령해석기.NIÐURSTAÐA = staða_VALUE_e10195a1; forskrift_ljúka = false; 깊이 = 중첩깊이 - 1;
+        명령해석기.NIÐURSTAÐA = staða_VALUE_e10195a1; forskrift_ljúka = false; Dýpt = 중첩깊이 - 1;
     }
 }

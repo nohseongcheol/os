@@ -9,9 +9,9 @@ public final class Lêer {
         try {
         FileInputStream Stream_VALUE = new FileInputStream(Naam);
         try {
-            byte[] 임시 = new byte[16384]; int 수 = 0, VALUE;
-            while ((VALUE = Stream_VALUE.read()) != -1) { if (수 == 임시.length) throw new I_O_uitsondering("Lêer Grootte 제한"); 임시[수++] = (byte)VALUE; }
-            byte[] maatreël = new byte[수]; System.arraycopy(임시, 0, maatreël, 0, 수); return maatreël;
+            byte[] 임시 = new byte[16384]; int aantal = 0, VALUE;
+            while ((VALUE = Stream_VALUE.read()) != -1) { if (aantal == 임시.length) throw new I_O_uitsondering("Lêer Grootte Limiet"); 임시[aantal++] = (byte)VALUE; }
+            byte[] maatreël = new byte[aantal]; System.arraycopy(임시, 0, maatreël, 0, aantal); return maatreël;
         } finally { Stream_VALUE.close(); }
         } catch (java.io.IOException Fout) { throw CONVERT_uitsondering.I_O(Fout); }
         catch (RuntimeException Fout) { throw CONVERT_uitsondering.uitvoer_bevel(Fout); }

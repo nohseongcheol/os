@@ -11,8 +11,8 @@ import java.util.*;
 /** Local-language Java entry points into the real JDK/Linux implementation. */
 public final class panggilan_sistem {
     private panggilan_sistem() { }
-    public static RandomAccessFile Buka(String jalur, String mode) throws IOException {
-        return new RandomAccessFile(jalur, mode);
+    public static RandomAccessFile Buka(String jalur, String modusBuka) throws IOException {
+        return new RandomAccessFile(jalur, modusBuka);
     }
     public static int Baca(RandomAccessFile berkas, byte[] data) throws IOException {
         return berkas.read(data);
@@ -20,10 +20,10 @@ public final class panggilan_sistem {
     public static void Tulis(RandomAccessFile berkas, byte[] data) throws IOException {
         berkas.write(data);
     }
-    public static void seek(RandomAccessFile berkas, long posisi) throws IOException {
+    public static void aturPosisiBerkas(RandomAccessFile berkas, long posisi) throws IOException {
         berkas.seek(posisi);
     }
-    public static void sync(RandomAccessFile berkas) throws IOException {
+    public static void sinkronkanBerkas(RandomAccessFile berkas) throws IOException {
         berkas.getFD().sync();
     }
     public static void Tutup(RandomAccessFile berkas) throws IOException {
@@ -35,10 +35,10 @@ public final class panggilan_sistem {
     public static long Ukuran(String jalur) throws IOException {
         return Files.size(Paths.get(jalur));
     }
-    public static Socket Sambung(String address, int nomorPort) throws IOException {
-        return new Socket(address, nomorPort);
+    public static Socket Sambung(String alamatJaringan, int nomorPort) throws IOException {
+        return new Socket(alamatJaringan, nomorPort);
     }
-    public static DatagramSocket datagram(int nomorPort) throws SocketException {
+    public static DatagramSocket bukaSoketDatagram(int nomorPort) throws SocketException {
         return new DatagramSocket(nomorPort);
     }
     public static Thread utasEksekusi(Runnable Aksi) {

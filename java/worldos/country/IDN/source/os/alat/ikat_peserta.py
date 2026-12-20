@@ -11,7 +11,7 @@ def ikat_peserta():
     urai_VALUE.add_argument('files', nargs='+', help='Nama_2=ELF경로')
     parameter_argumen = urai_VALUE.parse_args()
     if len(parameter_argumen.files) > 32:
-        urai_VALUE.error('apl_f5044b9b 최대 32개')
+        urai_VALUE.error('apl_f5044b9b maksimum 32개')
     항목들 = []
     이름들 = set()
     for entri_VALUE in parameter_argumen.files:

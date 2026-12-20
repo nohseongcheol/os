@@ -42,14 +42,14 @@ public class Main extends Base implements Number {
   ExecutorService e = Executors.newSingleThreadExecutor();
   try {
    double v = e.submit(() -> x.value()).get();
-   String text = new String(Main.class.getResourceAsStream("/자료.txt").readAllBytes(), StandardCharsets.UTF_8);
+   String text = new String(Main.class.getResourceAsStream("/data.txt").readAllBytes(), StandardCharsets.UTF_8);
    System.out.println(text + ":" + v + ":" + args[0]);
   } finally { e.shutdown(); }
  }
 }''')
         classes = self.root / 'classes'
         self.run_command(['javac', '-encoding', 'UTF-8', '-d', classes, source])
-        (classes / '자료.txt').write_text('한글😀')
+        (classes / 'data.txt').write_text('한글😀')
         output = self.package([classes])
         moved = self.root / '다른 장소'
         output.parent.rename(moved)

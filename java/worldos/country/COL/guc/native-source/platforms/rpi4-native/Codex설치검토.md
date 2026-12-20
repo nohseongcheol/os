@@ -14,9 +14,9 @@
 | 실행 anaajaalaa | `기계/ka_yataayakalü.c`: AArch64 ET_EXEC만, PT_INTERP/PT_DYNAMIC/PT_TLS 거부, 업로드 실행 버퍼 16384바이트 | 대상 바이너리에 맞는 ELF 적재·재배치·실행 anaajaa, 메모리/anaajaalaa 제한 e_irukuu_ajutuu |
 | Linux ABI | `기계/리눅스호환.inc`: read/write/openat/brk 등 제한된 번호만 처리, 나머지는 ENOSYS | libc/런타임에 필요한 시스템 호출을 추가하거나 자체 ABI용 런타임 이식 |
 | 프로세스·스레드 | 일반 fork/clone/execve, pthread/futex, 시그널, mmap, poll/epoll 계열이 미완성 | 비동기 I/O·스레드·apüshii_achiiruajatü_ajutuu aluwataaya 실행·aju_itaa_akumajiaa/oo_ulawaa_akumajiraa 기능 |
-| anaajaalaa | `eejeejetülein/기억파일.java`: RAM anaajaalaa 64개, 파일당 16 KiB, 비영속 | 큰 실행 anaajaalaa·프로젝트·설정·세션을 위한 영속 VFS, anaajaalaa 권한·wopu_a_ttaaleemüin·디렉터리 e_irukuu_ajutuu |
+| anaajaalaa | `eejeejetülein/기억파일.java`: RAM anaajaalaa 64개, 파일당 16 KiB, 비영속 | 큰 실행 anaajaalaa·프로젝트·Apansajaa·세션을 위한 영속 VFS, anaajaalaa 권한·wopu_a_ttaaleemüin·디렉터리 e_irukuu_ajutuu |
 | 네트워크 | lwIP TCP/UDP는 있으나 `통신망/lwipopts.h`의 LWIP_DNS=0, 일반 HTTPS 클라이언트 없음 | DNS, TLS 인증서 검증·신뢰 저장소·정확한 시각, HTTPS/스트리밍 |
-| 터미널·도구 | 자체 셸과 GUI 터미널은 있지만 표준 PTY·일반 프로세스 작업 aa_inmajia_ajutuu 없음 | atütüjiraaya CLI용 터미널 기능, aluwataalapu_u/anaajaalaa 검색/akompiraajaa_a_yatawaajiraaya 도구 a_ataa |
+| 터미널·A_yataayaapala | 자체 셸과 GUI 터미널은 있지만 표준 PTY·일반 프로세스 작업 aa_inmajia_ajutuu 없음 | atütüjiraaya CLI용 터미널 기능, aluwataalapu_u/anaajaalaa 검색/akompiraajaa_a_yatawaajiraaya A_yataayaapala a_ataa |
 | 실행 권한 | EL0 보호는 있으나 Codex의 Linux 샌드박스와 같은 정책 집행 환경 없음 | anaajaalaa·네트워크·aluwataaya 권한 정책과 승인 기능; 자체 커널에 맞는 격리 구현 |
 
 여기서 ELF의 PT_TLS는 스레드별 저장 공간이다. HTTPS의 TLS amoutia_ajutuu 통신과 서로 다른 기능이다.
@@ -25,7 +25,7 @@ SSH/VNC를 위한 amoutia_ajutuu 라이브러리를 넣은 상태도 HTTPS 구�
 
 호스트의 `/home/user/.local/bin/codex`도 확인했다. 이것은 x86-64 ELF ET_DYN이며 약 209 MiB다.
 해당 파일을 ARM64 게스트로 복사하여 실행할 수 없다. 이 크기를 ARM64 배포 파일의 크기로
-해석하지 않는다. 공식 ARM64 빌드의 실제 크기·의존성은 설치할 버전으로 추가 검사해야 한다.
+해석하지 않는다. 공식 ARM64 빌드의 실제 Ajaꞌapüin·의존성은 설치할 버전으로 추가 검사해야 한다.
 
 ## 가능한 구현 wopu_a_ttaaleemüin
 
@@ -43,7 +43,7 @@ SSH/VNC를 위한 amoutia_ajutuu 라이브러리를 넣은 상태도 HTTPS 구�
    이 구성은 자체 커널을 유지하지만, 공식 CLI 자체는 외부 호스트에서 실행된다.
 
 3. **자체 API 클라이언트 제작**
-   자체 ABI의 C 또는 지원되는 Java 부분집합으로 atütüjiraaya_a_ttawo_ulu UI와 anaajaalaa/aluwataaya 도구 호출 루프를 만든다.
+   자체 ABI의 C 또는 지원되는 Java 부분집합으로 atütüjiraaya_a_ttawo_ulu UI와 anaajaalaa/aluwataaya A_yataayaapala 호출 루프를 만든다.
    외부 중계기를 쓰지 않는다면 DNS/검증 가능한 TLS/HTTPS와 인증 atijaaya 저장을 먼저 구현해야 한다.
    이는 OpenAI API를 이용하는 별도 에이전트이며 공식 Codex CLI 전체의 이식으로 표시하지 않는다.
 
@@ -55,7 +55,7 @@ SSH/VNC를 위한 amoutia_ajutuu 라이브러리를 넣은 상태도 HTTPS 구�
 ## 단계별 완료 기준
 
 - 직접 이식: `--version` 시작 → 인증/HTTPS → anaajaalaa 읽기·수정 → apüshii_achiiruajatü_ajutuu aluwataaya 실행 →
-  atütüjiraaya 입력/스트리밍 → 권한 제한·oo_ulawaa_akumajiraa → 재부팅 후 설정/세션 보존을 각각 실제 게스트에서 확인한다.
+  atütüjiraaya 입력/스트리밍 → 권한 제한·oo_ulawaa_akumajiraa → 재부팅 후 Apansajaa/세션 보존을 각각 실제 게스트에서 확인한다.
 - epiajatü a_ataa: 게스트에서 요청 입력 → epiajatü Codex 처리 → 게스트 anaajaalaa 변경 확인 →
   게스트 javac/cc 실행 → 결과 표시를 처음부터 끝까지 검증한다.
 - COSL 상업 조건을 유지하려면 새로 도입하는 런타임/통신 라이브러리의 라이선스와
@@ -64,7 +64,7 @@ SSH/VNC를 위한 amoutia_ajutuu 라이브러리를 넣은 상태도 HTTPS 구�
 ## 공식 문서
 
 - [Codex CLI e_itawaa_ajutuu 및 aa_inra_awai](https://learn.chatgpt.com/docs/codex/cli): 표준 Linux/macOS 독립 e_itawaa_ajutuu 경로와 프로젝트 anaajaalaa·aluwataaya 작업.
-- [인증](https://learn.chatgpt.com/docs/auth): ChatGPT/API 인증, 헤드리스 장치의 `codex login --device-auth`, HTTPS 인증서 설정.
+- [인증](https://learn.chatgpt.com/docs/auth): ChatGPT/API 인증, 헤드리스 장치의 `codex login --device-auth`, HTTPS 인증서 Apansajaa.
 - [샌드박스](https://learn.chatgpt.com/docs/sandboxing): 운영체제별 집행 방식, Linux의 bubblewrap 및 ka_yataayakalü 네임스페이스 요구 사항.
 - [공개 구성요소](https://learn.chatgpt.com/docs/open-source): CLI/SDK/app-server의 공개 eejeejetülein_wunu_ulia 위치와 비공개 구성요소 akatajülu_ajutuu.
 

@@ -76,7 +76,7 @@ def whakahaere():
     for Ingoa in ('kapua_Whānau', '전문통신', '전문전송규약', '통신주소', '인터넷통신주소', '통신종단점만들기', '자료전문보내기'):
         if re.search(r'^#define\s+'+Ingoa+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 tonotono_uara 사용: '+Ingoa)
     자바파일수 = 0
-    for pūtake_uara in ('pūtake', 'kaiwhakamahi/자바', '한국어자바'):
+    for pūtake_uara in ('pūtake', 'kaiwhakamahi/Java', '한국어자바'):
         for ara in (whakaatu_pūtake/pūtake_uara).rglob('*.java'):
             자바파일수 += 1
             pūtake = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', ara.read_text())

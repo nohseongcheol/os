@@ -86,7 +86,7 @@ static void 호출(unsigned pūtāutu_uara,int mariko_CALL){
         if(rōpū_rahi==메소드개수||!(메소드목록[rōpū_rahi].설정비트&8)){잘못됨=1;return;}
         if(mēhua)내보내기("P(");내보내기("m%u(",rōpū_rahi);for(int 순번=0;순번<tuemi_COUNT;순번++)내보내기(순번?",x[%d]":"x[%d]",순번);내보내기(mēhua?"));":" );");return;
     }
-    if((mariko_CALL&&UNICODE_uara(kaipupuri_ahanoa,"java/io/PrintStream")&& (UNICODE_uara(Ingoa,"print")||UNICODE_uara(Ingoa,"println")))||(!mariko_CALL&&UNICODE_uara(kaipupuri_ahanoa,"Reo_Māori/자체/출력"))){
+    if((mariko_CALL&&UNICODE_uara(kaipupuri_ahanoa,"java/io/PrintStream")&& (UNICODE_uara(Ingoa,"print")||UNICODE_uara(Ingoa,"println")))||(!mariko_CALL&&UNICODE_uara(kaipupuri_ahanoa,"Reo_Māori/자체/huaputa"))){
         if(UNICODE_uara(서술값,"(I)V")&&(UNICODE_uara(Ingoa,"print")||UNICODE_uara(Ingoa,"println")||UNICODE_uara(Ingoa,"수쓰기"))){내보내기("jprint(x[0],1,%d);",UNICODE_uara(Ingoa,"print")?0:1);return;}
         if(UNICODE_uara(서술값,"(Ljava/lang/String;)V")&&(UNICODE_uara(Ingoa,"print")||UNICODE_uara(Ingoa,"println")||UNICODE_uara(Ingoa,"Tuhia")||UNICODE_uara(Ingoa,"tuhi_hononga"))){내보내기("jprint(x[0],0,%d);",UNICODE_uara(Ingoa,"print")||UNICODE_uara(Ingoa,"Tuhia")?0:1);return;}
         if(UNICODE_uara(서술값,"()V")&&UNICODE_uara(Ingoa,"println")){내보내기("jprint((W)\"\",0,1);");return;}
@@ -124,7 +124,7 @@ static void hanga_aratuka(unsigned Rapu_INDEX){
         else if(mahi_uara==108||mahi_uara==112)내보내기("q=Q();r=Q();P((unsigned)jdivide((int)r,(int)q,%d));",mahi_uara==112);
         else if(mahi_uara==116)내보내기("P(0U-(unsigned)Q());");
         else if(mahi_uara==122)내보내기("q=Q();r=Q();P((unsigned)((int)r>>((unsigned)q&31)));");
-        else if(mahi_uara==132){unsigned 순번=paita_raraunga();int 차이=(int8_t)paita_raraunga();if(순번>=rōpū_rahi->지역변수들)잘못됨=1;내보내기("v[%u]=(unsigned)v[%u]+%uU;",순번,순번,(unsigned)차이);}
+        else if(mahi_uara==132){unsigned 순번=paita_raraunga();int huatango=(int8_t)paita_raraunga();if(순번>=rōpū_rahi->지역변수들)잘못됨=1;내보내기("v[%u]=(unsigned)v[%u]+%uU;",순번,순번,(unsigned)huatango);}
         else if(mahi_uara>=145&&mahi_uara<=147)내보내기("P((unsigned)(%s)Q());",mahi_uara==145?"signed char":mahi_uara==146?"unsigned short":"short");
         else if(mahi_uara>=153&&mahi_uara<=166){int ūnga=(int)tono_tūranga+(int16_t)절반값();const char*비교값[]={"==","!=","<",">=",">","<="};if(ūnga<0||ūnga>=(int)rōpū_rahi->rahi){잘못됨=1;break;}if(mahi_uara<159)내보내기("if((int)Q()%s0)goto L%d;",비교값[mahi_uara-153],ūnga);else if(mahi_uara<165)내보내기("q=Q();r=Q();if((int)r%s(int)q)goto L%d;",비교값[mahi_uara-159],ūnga);else 내보내기("q=Q();r=Q();if(r%sq)goto L%d;",mahi_uara==165?"==":"!=",ūnga);}
         else if(mahi_uara==167){int ūnga=(int)tono_tūranga+(int16_t)절반값();if(ūnga<0||ūnga>=(int)rōpū_rahi->rahi)잘못됨=1;내보내기("goto L%d;",ūnga);}
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Ingoa){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",tāurunga_ira);
     return 잘못됨?0:Ngā_kupu;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

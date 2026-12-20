@@ -4,6 +4,6 @@ package 한국어.자체;
 /** 한국어로 deklarata·던지기·잡기를 할 수 있는 përjashtim. */
 public class përjashtim extends java.lang.Exception {
     public përjashtim() { super(); }
-    public përjashtim(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public përjashtim(String Përshkrimi) { super(Përshkrimi); }
+    public String Përshkrimi() { return getMessage(); }
 }

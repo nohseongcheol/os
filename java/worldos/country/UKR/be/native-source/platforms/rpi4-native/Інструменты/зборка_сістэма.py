@@ -35,7 +35,7 @@ def Выканаць():
     шрыфт_дадзеныя = (기준 / 'vendor/terminal-font.bin').read_bytes()
     if len(шрыфт_дадзеныя) != 65616 * 32 or hashlib.sha256(шрыфт_дадзеныя).hexdigest() != шрыфт_звесткі['sha256']:
         raise SystemExit('Тэрмінал шрыфт_значэнне Памер/SHA256 불일치')
-    экспартаваць_табліца = {'jshell_interactive': '셸입출력.аддзел_інфармацыйных_тэхналогій_інтэрактыўны', 'jshell_output': '셸입출력.Выхад', 'jshell_input': '셸입출력.입력', 'java_task': 'ядро.작업', 'jfs_path_start': 'памяць_Файлы.шлях_Пуск',
+    экспартаваць_табліца = {'jshell_interactive': '셸입출력.аддзел_інфармацыйных_тэхналогій_інтэрактыўны', 'jshell_output': '셸입출력.Выхад', 'jshell_input': '셸입출력.Увод', 'java_task': 'ядро.작업', 'jfs_path_start': 'памяць_Файлы.шлях_Пуск',
                'jfs_path_byte': 'памяць_Файлы.шлях_байт', 'jfs_open': 'памяць_Файлы.Адкрыць',
                'jfs_read': 'памяць_Файлы.Чытанне', 'jfs_write': 'памяць_Файлы.Запіс',
                'jfs_seek': 'памяць_Файлы.옮기기', 'jfs_close': 'памяць_Файлы.Закрыць',
@@ -58,9 +58,9 @@ def Выканаць():
         if сімвал_значэнне.startswith('jstream_') or сімвал_значэнне.startswith('jnet_') and сімвал_значэнне not in ('jnet_put', 'jnet_get'):
             экспартаваць_табліца[сімвал_значэнне.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = экспартаваць_табліца.pop(сімвал_значэнне)
     예제들 = ['public final class пакет { public static void Падрыхтаваць() {']
-    for ШЛЯХ in sorted((기준 / '예제').iterdir()):
+    for ШЛЯХ in sorted((기준 / 'прыклад').iterdir()):
         if ШЛЯХ.is_file():
-            예제들.append('명령해석기.статычны_файл(%s, %s);' %
+            예제들.append('інтэрпрэтатарКаманд.статычны_файл(%s, %s);' %
                 (json.dumps(ШЛЯХ.name), json.dumps(ШЛЯХ.read_text(encoding='utf-8'), ensure_ascii=True)))
     (зборка_шлях / 'пакет.java').write_text('\n'.join(예제들 + ['}}']), encoding='utf-8')
     예제만들기(기준, 저장소, выканаць_каманда)
@@ -68,7 +68,7 @@ def Выканаць():
         клас_шлях = Path(작업경로)
         выканаць_каманда(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', клас_шлях, '-sourcepath', клас_шлях, '-d', клас_шлях] + sorted((기준 / 'КРЫНІЦА').glob('*.java')) + [зборка_шлях / 'пакет.java', зборка_шлях / '예제꾸러미.java'])
-        # Файл·абалонка·акно 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # Файл·абалонка·акно 세션·통신과 Java экран 합성 배열을 모두 수용한다.
         аргумент_масіў = ['sh', 저장소 / 'compiler/미리번역.sh', '--entry', 'ядро.Выканаць', '--heap-words', '1048576', '-o', зборка_шлях / 'kernel-java.c']
         for сімвал_значэнне, спосаб_увядзенне in sorted(экспартаваць_табліца.items()):
             аргумент_масіў += ['--export', сімвал_значэнне + '=' + спосаб_увядзенне]

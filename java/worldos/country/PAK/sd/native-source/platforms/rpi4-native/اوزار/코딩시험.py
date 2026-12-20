@@ -25,9 +25,9 @@ def هلائڻ():
             تعميل_ڪرڻ_حڪم('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=결과자료/'اسٽريم_قدر.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/اسٽريم_قدر.c'),'-o',str(실행파일)])
-        تعميل_ڪرڻ_حڪم('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        تعميل_ڪرڻ_حڪم('korean-python',기준/'예제/한글코딩/인사.py',['--include',str(기준/'예제/한글코딩/한국어.py')],'안녕하세요 누리')
-        تعميل_ڪرڻ_حڪم('guest-korean-javac',기준/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        تعميل_ڪرڻ_حڪم('c-stream-queues',실행파일,[],'C posix-kor 연결형 سنچار PASS')
+        تعميل_ڪرڻ_حڪم('korean-python',기준/'نمونو/한글코딩/인사.py',['--include',str(기준/'نمونو/한글코딩/한국어.py')],'안녕하세요 누리')
+        تعميل_ڪرڻ_حڪم('guest-korean-javac',기준/'نمونو/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         ڪارگر_رپورٽ['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(결과자료/'report.json').write_text(json.dumps(ڪارگر_رپورٽ,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':هلائڻ()

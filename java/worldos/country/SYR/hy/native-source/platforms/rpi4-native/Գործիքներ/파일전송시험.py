@@ -21,19 +21,19 @@ def Գործարկել():
               'kernel_sha256': hashlib.sha256((արձակել_արմատ / 'build/kernel8.img').read_bytes()).hexdigest()}
     대화기록 = bytearray()
     자바원문 = չափ_տվյալ / '꾸러미시험.java'
-    자바원문.write_text('public class 꾸러미시험 { public static void main(String[] 인수) throws Exception { 한국어.자체.Ելք.գրել_կապ("JAR կատարել_հրաման: " + 인수[0]); 한국어.자체.Ֆայլ.Գրել("jar.txt", "자체 միջուկ_արժեք Ֆայլ"); 한국어.자체.Ելք.գրել_կապ(한국어.자체.Ֆայլ.Ընթերցում("jar.txt")); } }', encoding='utf-8')
+    자바원문.write_text('public class 꾸러미시험 { public static void main(String[] արգումենտ) throws Exception { 한국어.자체.Ելք.գրել_կապ("JAR կատարել_հրաման: " + արգումենտ[0]); 한국어.자체.Ֆայլ.Գրել("jar.txt", "자체 միջուկ_արժեք Ֆայլ"); 한국어.자체.Ելք.գրել_կապ(한국어.자체.Ֆայլ.Ընթերցում("jar.txt")); } }', encoding='utf-8')
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(արձակել_արմատ/'build/java-library/classes'), '-d', str(չափ_տվյալ), str(자바원문)])
     Պահոց = io.BytesIO()
     with zipfile.ZipFile(Պահոց, 'w', zipfile.ZIP_DEFLATED) as 자바꾸러미:
         자바꾸러미.writestr('META-INF/MANIFEST.MF', 'Manifest-Version: 1.0\r\nMain-Class: 꾸러미시험\r\n\r\n')
         자바꾸러미.write(str(չափ_տվյալ/'꾸러미시험.class'), '꾸러미시험.class')
     with socket.socket() as 임시자원:
-        임시자원.bind(('127.0.0.1', 0)); 접속번호 = 임시자원.getsockname()[1]
+        임시자원.bind(('127.0.0.1', 0)); Հանգույցի_թիվը = 임시자원.getsockname()[1]
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1', 0)); սպասարկիչ_հոսք_միացք = 임시자원.getsockname()[1]
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as 임시자원:
         임시자원.bind(('127.0.0.1', 0)); 서버전문접속번호 = 임시자원.getsockname()[1]
-    with Ցանց_կամուրջ(접속번호, ['tcp:{}:9300'.format(սպասարկիչ_հոսք_միացք), 'udp:{}:9301'.format(서버전문접속번호)], նկարահանել=True) as կամուրջ:
+    with Ցանց_կամուրջ(Հանգույցի_թիվը, ['tcp:{}:9300'.format(սպասարկիչ_հոսք_միացք), 'udp:{}:9301'.format(서버전문접속번호)], նկարահանել=True) as կամուրջ:
         Գործընթաց = subprocess.Popen(Հրահանգ() + ['-display', 'none', '-monitor', 'none', '-serial', 'stdio'] + կամուրջ.전달인수(),
                                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
         ընտրիչ = selectors.DefaultSelector(); ընտրիչ.register(Գործընթաց.stdout, selectors.EVENT_READ)
@@ -51,7 +51,7 @@ def Գործարկել():
             Գործընթաց.stdin.write(կապ.encode() + b'\n'); Գործընթաց.stdin.flush(); return 수신하기()
         try:
             수신하기(); assert 'FTP listening' in խեցի('ftpd start')
-            նիշք_փոխանցել_կապ = ftplib.FTP(); նիշք_փոխանցել_կապ.encoding = 'utf-8'; նիշք_փոխանցել_կապ.connect('127.0.0.1', 접속번호, timeout=20); նիշք_փոխանցել_կապ.login()
+            նիշք_փոխանցել_կապ = ftplib.FTP(); նիշք_փոխանցել_կապ.encoding = 'utf-8'; նիշք_փոխանցել_կապ.connect('127.0.0.1', Հանգույցի_թիվը, timeout=20); նիշք_փոխանցել_կապ.login()
             օգտակար_բեռնվածք_տվյալ = bytes(range(256)) * 32
             նիշք_փոխանցել_կապ.storbinary('STOR binary.dat', io.BytesIO(օգտակար_բեռնվածք_տվյալ))
             չափ = bytearray(); նիշք_փոխանցել_կապ.retrbinary('RETR binary.dat', չափ.extend)
@@ -84,7 +84,7 @@ def Գործարկել():
             Տեքստ = խեցի('./인사.jar 세상')
             assert 'JAR կատարել_հրաման: 세상' in Տեքստ and 'exit 0' in Տեքստ, Տեքստ
             վավերացում_զեկույց['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct տվյալ { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct տվյալ արժեք = {합(10), 1.25}; if (արժեք.수 != 55 || արժեք.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = բացել_նիշք("cc.txt", կարդալ_գրել | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; գրել_նիշք_տվյալ(문서, 인사, sizeof(인사)-1); փակել_նիշք(문서); գրել_նիշք_տվյալ(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct տվյալ { int 수; double 비율; };\nint գումար(int n) { return n ? n + գումար(n-1) : 0; }\nint main(void) { struct տվյալ արժեք = {գումար(10), 1.25}; if (արժեք.수 != 55 || արժեք.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = բացել_նիշք("cc.txt", կարդալ_գրել | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; գրել_նիշք_տվյալ(문서, 인사, sizeof(인사)-1); փակել_նիշք(문서); գրել_նիշք_տվյալ(1, 인사, sizeof(인사)-1); return 0; }\n'
             նիշք_փոխանցել_կապ.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             Տեքստ = խեցի('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in Տեքստ and 'exit 0' in Տեքստ, Տեքստ
             Տեքստ = խեցի('run 한글.elf'); assert 'CC NATIVE PASS' in Տեքստ and 'exit 0' in Տեքստ, Տեքստ
@@ -103,8 +103,8 @@ def Գործարկել():
             Տեքստ=խեցի('run --linux 리눅스인사 한글인수');assert 예상결과+'exit 0' in Տեքստ,Տեքստ
             assert 'LINUX ELF FILE IO' in խեցի('cat linux.txt')
             նիշք_փոխանցել_կապ.delete('리눅스인사');նիշք_փոխանցել_կապ.delete('linux.txt')
-            նիշք_փոխանցել_կապ.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in խեցի('./거짓.elf');նիշք_փոխանցել_կապ.delete('거짓.elf')
+            նիշք_փոխանցել_կապ.storbinary('STOR Կեղծ.elf',io.BytesIO(b'plain text'))
+            assert '실행할 수 없습니다:' in խեցի('./Կեղծ.elf');նիշք_փոխանցել_կապ.delete('Կեղծ.elf')
             վավերացում_զեկույց['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as 되돌림서버항목:
                 통신원문 = չափ_տվյալ/'바깥통신.java'
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             Տեքստ=수신하기();assert 'INBOUND TCP UDP PASS' in Տեքստ and 'exit 0' in Տեքստ,Տեքստ
             վավերացում_զեկույց['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             նիշք_փոխանցել_կապ.delete('서버시험.class')
-            명령열 = 'public class 빛 { public static void main(String[] 인수) throws Exception { int 합 = 0; int 수 = 1; while (수 <= 10) { 합 = 합 + 수; 수 = 수 + 1; } 한국어.자체.Ելք.수쓰기(합); 한국어.자체.Ֆայլ.Գրել("aot.txt", "한글 AOT Ֆայլ 😀"); 한국어.자체.Ելք.գրել_կապ(한국어.자체.Ֆայլ.Ընթերցում("aot.txt")); } }'
+            명령열 = 'public class 빛 { public static void main(String[] արգումենտ) throws Exception { int գումար = 0; int 수 = 1; while (수 <= 10) { գումար = գումար + 수; 수 = 수 + 1; } 한국어.자체.Ելք.수쓰기(գումար); 한국어.자체.Ֆայլ.Գրել("aot.txt", "한글 AOT Ֆայլ 😀"); 한국어.자체.Ելք.գրել_կապ(한국어.자체.Ֆայլ.Ընթերցում("aot.txt")); } }'
             նիշք_փոխանցել_կապ.storbinary('STOR 빛.java', io.BytesIO(명령열.encode()))
             Տեքստ = խեցի('javac 빛.java'); assert 'exit 0' in Տեքստ and 'Compiled:' in Տեքստ, Տեքստ
             Տեքստ = խեցի('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in Տեքստ and 'exit 0' in Տեքստ, Տեքստ
@@ -169,10 +169,10 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             հաստատուն_աղբյուր=չափ_տվյալ/'정적시험.java'
             հաստատուն_աղբյուր.write_text('''public class 정적시험 {
  static int արձակել_արմատ = 3;
- static int 합(int n) { return n == 0 ? 0 : n + 합(n-1); }
- public static void main(String[] 인수) {
-  int[] արժեք = new int[] {արձակել_արմատ, 합(10)};
-  System.out.println(արժեք[0] + արժեք[1]); System.out.println(인수[0]);
+ static int գումար(int n) { return n == 0 ? 0 : n + գումար(n-1); }
+ public static void main(String[] արգումենտ) {
+  int[] արժեք = new int[] {արձակել_արմատ, գումար(10)};
+  System.out.println(արժեք[0] + արժեք[1]); System.out.println(արգումենտ[0]);
  }
 }''',encoding='utf-8')
             subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-d',str(չափ_տվյալ),str(հաստատուն_աղբյուր)])

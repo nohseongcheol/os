@@ -2,16 +2,16 @@
 package COL.JColOS.a_yatawaajiraaya_anaajaalaairua;
 
 public final class 파일정보 {
-    private final int 크기;
+    private final int Ajaꞌapüin;
     private final int 형태;
 
-    public 파일정보(int 크기, int 형태) {
-        this.크기 = 크기;
+    public 파일정보(int Ajaꞌapüin, int 형태) {
+        this.Ajaꞌapüin = Ajaꞌapüin;
         this.형태 = 형태;
     }
 
-    public int 크기() {
-        return 크기;
+    public int Ajaꞌapüin() {
+        return Ajaꞌapüin;
     }
 
     public int 형태() {

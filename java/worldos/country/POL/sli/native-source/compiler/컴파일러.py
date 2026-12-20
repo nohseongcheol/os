@@ -50,22 +50,22 @@ class 클래스:
         while 번호 < 개수:
             종류 = 읽개.수('B')
             if 종류 == 1:
-                값 = 수정유티에프해독(읽개.읽기(읽개.수('H')))
+                Kennung_oder_Dateinoame = 수정유티에프해독(읽개.읽기(읽개.수('H')))
             elif 종류 == 3:
-                값 = 읽개.수('i')
+                Kennung_oder_Dateinoame = 읽개.수('i')
             elif 종류 == 4:
-                값 = 읽개.읽기(4)
+                Kennung_oder_Dateinoame = 읽개.읽기(4)
             elif 종류 in (5, 6):
-                값 = 읽개.읽기(8)
+                Kennung_oder_Dateinoame = 읽개.읽기(8)
             elif 종류 in (7, 8, 16):
-                값 = 읽개.수('H')
+                Kennung_oder_Dateinoame = 읽개.수('H')
             elif 종류 in (9, 10, 11, 12, 18):
-                값 = (읽개.수('H'), 읽개.수('H'))
+                Kennung_oder_Dateinoame = (읽개.수('H'), 읽개.수('H'))
             elif 종류 == 15:
-                값 = (읽개.수('B'), 읽개.수('H'))
+                Kennung_oder_Dateinoame = (읽개.수('B'), 읽개.수('H'))
             else:
                 raise 컴파일오류('지원하지 않는 상수 종류: {}'.format(종류))
-            자신.상수[번호] = (종류, 값)
+            자신.상수[번호] = (종류, Kennung_oder_Dateinoame)
             번호 += 2 if 종류 in (5, 6) else 1
         자신.접근 = 읽개.수('H')
         자신.이름 = 자신.클래스명(읽개.수('H'))

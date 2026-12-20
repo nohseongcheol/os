@@ -87,15 +87,15 @@ public class terima_cek {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             pilih_item = selectors.DefaultSelector()
             pilih_item.register(Proses_VALUE.stdout, selectors.EVENT_READ)
-            def terima(show_VALUE=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def terima(show_VALUE=b'jkoros-native> ', 처음=0, Batas=60):
+                끝 = time.monotonic() + Batas
                 while show_VALUE not in LOG_baris[처음:]:
                     if time.monotonic() > 끝 or Proses_VALUE.poll() is not None:
                         raise AssertionError('Missing ' + repr(show_VALUE) + '\n' + LOG_baris[처음:].decode('utf-8', 'replace'))
                     for Kunci_VALUE, _ in pilih_item.select(.05):
-                        조각 = Kunci_VALUE.fileobj.read(65536)
-                        if 조각:
-                            LOG_baris.extend(조각)
+                        fragmen = Kunci_VALUE.fileobj.read(65536)
+                        if fragmen:
+                            LOG_baris.extend(fragmen)
                 return LOG_baris[처음:].decode('utf-8', 'replace').replace('\r\n', '\n')
             def kirim(data):
                 Proses_VALUE.stdin.write(data)
@@ -184,7 +184,7 @@ public class terima_cek {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOG_baris)
                 kirim('java ContohJendela\n'.encode())
-                terima('GUI 예제 Siapkan: ContohJendela\r\n'.encode(), 처음)
+                terima('GUI misal Siapkan: ContohJendela\r\n'.encode(), 처음)
                 처음 = len(LOG_baris)
                 kirim(bytes([30, 2, 1, 0, 0, 0, 0]))
                 terima(처음=처음)

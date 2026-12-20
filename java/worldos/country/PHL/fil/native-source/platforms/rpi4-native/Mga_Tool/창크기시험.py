@@ -96,8 +96,8 @@ def 창크기시험(너비, 높이, sukat_path):
         malayuan_VALUE.sendall(b'\0\0\0\0'+struct.pack('>BBBBHHHBBB3x', 32, 24, 0, 1, 255, 255, 255, 16, 8, 0))
         malayuan_VALUE.sendall(struct.pack('>BBHii', 2, 0, 2, 0, -239))
         tseke_pel((너비-1, 높이-1), (24, 32, 48))
-        def 숨고르기(초=.25):
-            끝=time.monotonic()+초
+        def 숨고르기(segundo=.25):
+            끝=time.monotonic()+segundo
             while time.monotonic()<끝:
                 for kaganapan,_ in tagapili_a916db4e.select(.02):
                     data=kaganapan.fileobj.read(65536)

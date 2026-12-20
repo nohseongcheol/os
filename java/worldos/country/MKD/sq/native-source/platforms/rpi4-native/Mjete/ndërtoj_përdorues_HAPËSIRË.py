@@ -34,7 +34,7 @@ def Krijo_përdorues_HAPËSIRË(rrënjë_shteg, depo_shteg, 시언어번역기, 
         klasë_shteg = Path(작업경로)
         zbatoj_komandë(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', klasë_shteg, '-sourcepath', klasë_shteg, '-d', klasë_shteg] +
-            [të_dhëna_pozicioni for të_dhëna_pozicioni in sorted((depo_shteg / 'os/përdorues/자바').glob('*.java')) if të_dhëna_pozicioni.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [të_dhëna_pozicioni for të_dhëna_pozicioni in sorted((depo_shteg / 'os/përdorues/Java').glob('*.java')) if të_dhëna_pozicioni.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         zbatoj_komandë(['sh', depo_shteg / 'compiler/미리번역.sh', '--entry', 'vegël_futje.Ekzekuto',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(klasë_shteg.glob('*.class')))
     압축해제경로 = rrënjë_shteg / 'vendor/uzlib'

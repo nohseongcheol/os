@@ -18,18 +18,18 @@ public final class Workspace {
     private final JTextField path = new JTextField("source.java", 26);
     private final JTextField Mjeno = new JTextField("source", 15);
     private final JTextField arguments = new JTextField(25);
-    private final Properties messages = new Properties();
+    private final Properties Systemowe_zdźělenki = new Properties();
     private final Path Zapisk = Paths.get(System.getProperty("user.home"), "workspace");
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private volatile Process process;
 
     private String label(String key) {
-        return messages.getProperty(key, key);
+        return Systemowe_zdźělenki.getProperty(key, key);
     }
 
-    private void append(String text) {
+    private void append(String Tekst) {
         SwingUtilities.invokeLater(() -> {
-            output.append(text);
+            output.append(Tekst);
             output.setCaretPosition(output.getDocument().getLength());
         });
     }
@@ -51,7 +51,7 @@ public final class Workspace {
         } catch (Exception exception) { Zmylk(exception); }
     }
 
-    private boolean save() {
+    private boolean Změny_składować() {
         try {
             Path Dataja = Zapisk.resolve(path.getText()).normalize();
             Files.createDirectories(Dataja.getParent());
@@ -74,10 +74,10 @@ public final class Workspace {
     }
 
     private void compile(boolean run) {
-        if (!save()) return;
+        if (!Změny_składować()) return;
         String Dataja = Zapisk.resolve(path.getText()).toString();
         String Klasa = Mjeno.getText().trim();
-        String text = arguments.getText();
+        String Tekst = arguments.getText();
         worker.submit(() -> {
             try {
                 Files.createDirectories(Zapisk.resolve("classes"));
@@ -86,7 +86,7 @@ public final class Workspace {
                 if (run && result == 0) {
                     List<String> command = new ArrayList<>(Arrays.asList("java", "-cp", Zapisk.resolve("classes")
                             + File.pathSeparator + "/opt/worldos/edition.jar", Klasa));
-                    StreamTokenizer parser = new StreamTokenizer(new StringReader(text));
+                    StreamTokenizer parser = new StreamTokenizer(new StringReader(Tekst));
                     parser.resetSyntax(); parser.wordChars(33, 65535); parser.whitespaceChars(0, 32);
                     parser.quoteChar('"'); parser.quoteChar('\'');
                     while (parser.nextToken() != StreamTokenizer.TT_EOF) command.add(parser.sval);
@@ -110,7 +110,7 @@ public final class Workspace {
         catch (Exception exception) { Zmylk(exception); }
     }
 
-    private void choose() {
+    private void Dataju_wubrać() {
         JFileChooser chooser = new JFileChooser(Zapisk.toFile());
         if (chooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION) {
             path.setText(chooser.getSelectedFile().getAbsolutePath());
@@ -120,7 +120,7 @@ public final class Workspace {
 
     private void initialize() {
         try (Reader reader = new InputStreamReader(Workspace.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
-            messages.load(reader);
+            Systemowe_zdźělenki.load(reader);
             Files.createDirectories(Zapisk);
         } catch (Exception exception) { throw new IllegalStateException(exception); }
         window.setTitle(label("workspace") + " · WorldOS " + label("identity"));
@@ -138,18 +138,18 @@ public final class Workspace {
         JPanel Dataja = new JPanel(new FlowLayout(FlowLayout.LEADING));
         Dataja.add(new JLabel(label("file"))); Dataja.add(path);
         panel.add(Dataja);
-        JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        button(toolbar, "open", () -> choose());
-        button(toolbar, "save", () -> save());
-        button(toolbar, "compile", () -> compile(false));
-        button(toolbar, "run", () -> compile(true));
-        button(toolbar, "stop", () -> Zastajić());
-        button(toolbar, "terminal", () -> terminal());
-        panel.add(toolbar);
-        JPanel settings = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        settings.add(new JLabel(label("class"))); settings.add(Mjeno);
-        settings.add(new JLabel(label("arguments"))); settings.add(arguments);
-        panel.add(settings);
+        JPanel Gratowa_lajsta_za_wobdźěłowanje = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        button(Gratowa_lajsta_za_wobdźěłowanje, "open", () -> Dataju_wubrać());
+        button(Gratowa_lajsta_za_wobdźěłowanje, "save", () -> Změny_składować());
+        button(Gratowa_lajsta_za_wobdźěłowanje, "compile", () -> compile(false));
+        button(Gratowa_lajsta_za_wobdźěłowanje, "run", () -> compile(true));
+        button(Gratowa_lajsta_za_wobdźěłowanje, "stop", () -> Zastajić());
+        button(Gratowa_lajsta_za_wobdźěłowanje, "terminal", () -> terminal());
+        panel.add(Gratowa_lajsta_za_wobdźěłowanje);
+        JPanel Nastajenja = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        Nastajenja.add(new JLabel(label("class"))); Nastajenja.add(Mjeno);
+        Nastajenja.add(new JLabel(label("arguments"))); Nastajenja.add(arguments);
+        panel.add(Nastajenja);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(source), new JScrollPane(output));
         split.setResizeWeight(0.72);
         window.add(panel, BorderLayout.NORTH);
@@ -159,8 +159,8 @@ public final class Workspace {
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         source.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         output.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
-        Dimension size = Toolkit.getDefaultToolkit().getScreenSize();
-        window.setSize(Math.min(1240, size.width - 40), Math.min(760, size.height - 60));
+        Dimension wulkosć_byte = Toolkit.getDefaultToolkit().getScreenSize();
+        window.setSize(Math.min(1240, wulkosć_byte.width - 40), Math.min(760, wulkosć_byte.height - 60));
         window.setLocationRelativeTo(null);
         window.setVisible(true);
         load();

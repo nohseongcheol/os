@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.సంచయని_మూల్యం = Path(self.임시.name)
 
-    def నిర్మించు_మూలం(self, వనరు, 추가=None, 성공=True, లక్ష్యం='linux', 내보냄=None):
+    def నిర్మించు_మూలం(self, వనరు, 추가=None, లక్ష్యాన్ని_చేరుట=True, లక్ష్యం='linux', 내보냄=None):
         పథం_జాబితా = []
         for పేరు, విషయం_మూల్యం in dict({'시험': వనరు}, **(추가 or {})).items():
             పాత్ = self.సంచయని_మూల్యం / (పేరు + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: ఆదేశము += ['--export', 내보냄]
         ప్రమాణం = subprocess.run(ఆదేశము + పథం_జాబితా,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if లక్ష్యాన్ని_చేరుట:
             self.assertEqual(ప్రమాణం.returncode, 0, ప్రమాణం.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(ప్రమాణం.returncode, 0)
@@ -37,7 +37,7 @@ class 네이티브시험(unittest.TestCase):
     def 자바대조(self, వనరు, 추가=None):
         self.నిర్మించు_మూలం(వనరు, 추가)
         (self.సంచయని_మూల్యం / 'హోస్ట్.java').write_text(
-            'public class హోస్ట్ { public static void main(String[] 인수) { System.exit(시험.నడుపుము()); } }', encoding='utf-8')
+            'public class హోస్ట్ { public static void main(String[] వాదనలు) { System.exit(시험.నడుపుము()); } }', encoding='utf-8')
         subprocess.run(['javac', '-encoding', 'UTF-8', '-d', str(self.సంచయని_మూల్యం)] +
                        [str(పాత్) for పాత్ in self.సంచయని_మూల్యం.glob('*.java')], check=True, timeout=30)
         기대 = subprocess.run(['java', '-cp', str(self.సంచయని_మూల్యం), 'హోస్ట్'], timeout=5).returncode
@@ -52,14 +52,14 @@ class 네이티브시험(unittest.TestCase):
                     + (가 << 나) + (가 >> 나) + (가 >>> 나);
             }
             public static int నడుపుము() {
-                int 합 = 7;
+                int మొత్తము = 7;
                 int మూల్యం = 12345;
                 for (int సూచీ = -65; సూచీ <= 65; సూచీ++) {
                     మూల్యం = మూల్యం * 1664525 + 1013904223;
-                    합 = 합 * 31 + 섞기(మూల్యం, సూచీ);
-                    합 += (byte)మూల్యం + (short)మూల్యం + (char)మూల్యం;
+                    మొత్తము = మొత్తము * 31 + 섞기(మూల్యం, సూచీ);
+                    మొత్తము += (byte)మూల్యం + (short)మూల్యం + (char)మూల్యం;
                 }
-                return (합 & 0x7fffffff) % 251;
+                return (మొత్తము & 0x7fffffff) % 251;
             }
         }''')
 
@@ -67,11 +67,11 @@ class 네이티브시험(unittest.TestCase):
         self.자바대조('''public class 시험 {
             static int[] మూల్యం = {0, 1, -1, 7, -7, 2147483647, -2147483648};
             public static int నడుపుము() {
-                int 합 = 13;
+                int మొత్తము = 13;
                 for (int 가 = 0; 가 < మూల్యం.length; 가++)
                     for (int 나 = 1; 나 < మూల్యం.length; 나++)
-                        합 = 합 * 31 + మూల్యం[가] / మూల్యం[나] + మూల్యం[가] % మూల్యం[나];
-                return (합 & 0x7fffffff) % 251;
+                        మొత్తము = మొత్తము * 31 + మూల్యం[가] / మూల్యం[나] + మూల్యం[가] % మూల్యం[나];
+                return (మొత్తము & 0x7fffffff) % 251;
             }
         }''')
 
@@ -131,9 +131,9 @@ class 네이티브시험(unittest.TestCase):
 
     def test_wide지역변수(self):
         ప్రకటన = '\n'.join('int మూల్యం{} = {};'.format(సూచీ, సూచీ) for సూచీ in range(270))
-        덧셈 = '+'.join('మూల్యం{}'.format(సూచీ) for సూచీ in range(270))
+        కూడిక = '+'.join('మూల్యం{}'.format(సూచీ) for సూచీ in range(270))
         self.자바대조('public class 시험 { public static int నడుపుము() {' + ప్రకటన +
-                    'మూల్యం_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'మూల్యం269 += 300; return (' + కూడిక + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for ముఖ్యభాగము_మూల్యం in 경우들:
             with self.subTest(ముఖ్యభాగము_మూల్యం=ముఖ్యభాగము_మూల్యం):
-                self.నిర్మించు_మూలం('public class 시험 { ' + ముఖ్యభాగము_మూల్యం + ' }', 성공=False)
+                self.నిర్మించు_మూలం('public class 시험 { ' + ముఖ్యభాగము_మూల్యం + ' }', లక్ష్యాన్ని_చేరుట=False)
 
     def test_실패시기존출력보존(self):
         అవుట్పుట్ = self.సంచయని_మూల్యం / 'native'
         అవుట్పుట్.write_bytes(b'original-output')
-        self.నిర్మించు_మూలం('public class 시험 { public static int నడుపుము() { return missing; } }', 성공=False)
+        self.నిర్మించు_మూలం('public class 시험 { public static int నడుపుము() { return missing; } }', లక్ష్యాన్ని_చేరుట=False)
         self.assertEqual(అవుట్పుట్.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.సంచయని_మూల్యం / 'native')]))
         # వినియోగదారు ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.నిర్మించు_మూలం('public class 시험 { public static int నడుపుము() { return పరికరం_మూల్యం.포트읽기(1); } }',
-                    {'పరికరం_మూల్యం': 'public class పరికరం_మూల్యం { public static native int 포트읽기(int మూల్యం); }'}, 성공=False, లక్ష్యం='user')
+                    {'పరికరం_మూల్యం': 'public class పరికరం_మూల్యం { public static native int 포트읽기(int మూల్యం); }'}, లక్ష్యాన్ని_చేరుట=False, లక్ష్యం='user')
 
     def test_내보내기검증(self):
         వనరు = 'public class 시험 { public static int నడుపుము() { return 0; } static int 호출(int మూల్యం) { return మూల్యం; } }'
         self.నిర్మించు_మూలం(వనరు, లక్ష్యం='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.సంచయని_మూల్యం / 'native')]))
-        self.నిర్మించు_మూలం(వనరు, 성공=False, 내보냄='bad;name=시험.호출')
-        self.నిర్మించు_మూలం(వనరు, 성공=False, 내보냄='missing=시험.없음')
+        self.నిర్మించు_మూలం(వనరు, లక్ష్యాన్ని_చేరుట=False, 내보냄='bad;name=시험.호출')
+        self.నిర్మించు_మూలం(వనరు, లక్ష్యాన్ని_చేరుట=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

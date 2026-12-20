@@ -9,6 +9,6 @@ if __name__ == '__main__':
     app_Launcher.run_module('Upload_Arquivos', run_name='__main__', alter_sys=True)
 else:
     implementação = PEGAR_VALOR.import_module('Upload_Arquivos')
-    mapeamento_VALOR = {'data': 'dados', 'i': '순번', 'name': 'Nome', 'c': 'ponto_de_código', 'p': 'dados_cargo', 'args': 'argumento_MATRIZ'}
+    mapeamento_VALOR = {'data': 'dados', 'i': 'índiceOrdinal', 'name': 'Nome', 'c': 'ponto_de_código', 'p': 'dados_cargo', 'args': 'argumento_MATRIZ'}
     for Anterior_item, em_dia_item in mapeamento_VALOR.items():
         if hasattr(implementação, em_dia_item): globals()[Anterior_item] = getattr(implementação, em_dia_item)

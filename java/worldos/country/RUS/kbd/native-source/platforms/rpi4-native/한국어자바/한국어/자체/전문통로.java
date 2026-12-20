@@ -31,5 +31,5 @@ public final class 전문통로 {
     }
     public int 접속번호() { return 표준종단.getLocalPort(); }
     public boolean 닫힘() { return 표준종단.isClosed(); }
-    public void 닫기() { 통신.닫기(표준종단); }
+    public void Хуэщӏ() { 통신.Хуэщӏ(표준종단); }
 }

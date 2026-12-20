@@ -7,7 +7,7 @@ public final class 셸입출력 {
     static int kegagalan_VALUE;
     static boolean Izin_interaktif = true;
     public static int teknologi_maklumat_interaktif() { return Izin_interaktif && fail_input < 3 && 출력파일 < 3 && !파이프입력 && !파이프출력 ? 1 : 0; }
-    public static int 출력(int Saluran_VALUE, int VALUE) {
+    public static int output(int Saluran_VALUE, int VALUE) {
         if (Saluran_VALUE != 1) return 0;
         if (출력파일 >= 3) { int 처리값 = Memori_Fail.Tulis(출력파일, VALUE); if (처리값 < 0) kegagalan_VALUE = 처리값; return 1; }
         if (!파이프출력) return 0;

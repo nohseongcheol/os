@@ -68,17 +68,17 @@ static void Maak_gereed_handmatig_verbinding(int 확장여부) {
     if (수행작업) { antwoord("450 Transfer in progress\r\n"); return; }
     Stop_oordra(); handmatig_verbinding = 통신끝점만들기(1);
     if (handmatig_verbinding >= 0) 통신주소재사용(handmatig_verbinding);
-    unsigned 접속번호 = 50000 + 다음접속번호++ % 8;
-    if (handmatig_verbinding < 0 || 망주소묶기(handmatig_verbinding, 망상태읽기(0,0), 접속번호) || 연결기다리기(handmatig_verbinding)) {
+    unsigned Poortnommer = 50000 + 다음접속번호++ % 8;
+    if (handmatig_verbinding < 0 || 망주소묶기(handmatig_verbinding, 망상태읽기(0,0), Poortnommer) || 연결기다리기(handmatig_verbinding)) {
         Stop_oordra(); antwoord("425 Cannot open passive listener\r\n"); return;
     }
     char 응답자료[96]; const char *앞부분 = 확장여부 ? "229 Entering Extended Passive Mode (|||" : "227 Entering Passive Mode (";
     unsigned item_COUNT = strlen(앞부분); memcpy(응답자료, 앞부분, item_COUNT);
-    if (확장여부) { 수치(접속번호, 응답자료, &item_COUNT); 응답자료[item_COUNT++] = '|'; }
+    if (확장여부) { 수치(Poortnommer, 응답자료, &item_COUNT); 응답자료[item_COUNT++] = '|'; }
     else {
         uint32_t adres=망상태읽기(0,0);
         for (int plaas_INDEX=24;plaas_INDEX>=0;plaas_INDEX-=8) { 수치((adres>>plaas_INDEX)&255,응답자료,&item_COUNT);응답자료[item_COUNT++]=','; }
-        수치(접속번호 / 256, 응답자료, &item_COUNT); 응답자료[item_COUNT++] = ','; 수치(접속번호 % 256, 응답자료, &item_COUNT);
+        수치(Poortnommer / 256, 응답자료, &item_COUNT); 응답자료[item_COUNT++] = ','; 수치(Poortnommer % 256, 응답자료, &item_COUNT);
     }
     응답자료[item_COUNT++] = ')'; 응답자료[item_COUNT++] = '\r'; 응답자료[item_COUNT++] = '\n'; 응답자료[item_COUNT] = 0; antwoord(응답자료);
 }
@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == antwoord_verstel) { antwoord_verstel = 응답전송량 = 0; if (gaan_uit_program) ontkoppel(); }
 }
+
+extern __typeof__(lêer_oordra_kontrole) ftp_control __attribute__((alias("lêer_oordra_kontrole")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

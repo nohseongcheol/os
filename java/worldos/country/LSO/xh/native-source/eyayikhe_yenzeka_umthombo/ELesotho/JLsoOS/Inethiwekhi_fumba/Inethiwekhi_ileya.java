@@ -16,8 +16,8 @@ public final class Inethiwekhi_ileya {
     private final Map<Integer, 자료처리기> 사용자자료단위처리기 = new HashMap<Integer, 자료처리기>();
     private final Map<Integer, 자료처리기> 전송제어처리기 = new HashMap<Integer, 자료처리기>();
 
-    public void bhalisa_i_Ithanethi(int 종류, 자료처리기 처리기) {
-        이더넷처리기.put(Integer.valueOf(종류 & 0xffff), 처리기);
+    public void bhalisa_i_Ithanethi(int udidi, 자료처리기 처리기) {
+        이더넷처리기.put(Integer.valueOf(udidi & 0xffff), 처리기);
     }
 
     public void bhalisa_i_IP(int isiganeko_ixabiso, 자료처리기 처리기) {
@@ -36,13 +36,13 @@ public final class Inethiwekhi_ileya {
         if (!Inethiwekhi_Izixhobo.이더넷틀인가(ifreyim_indeksa)) {
             return false;
         }
-        int 종류 = Inethiwekhi_Izixhobo.이더넷상위규약(ifreyim_indeksa);
-        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(종류));
+        int udidi = Inethiwekhi_Izixhobo.이더넷상위규약(ifreyim_indeksa);
+        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(udidi));
         if (직접처리기 != null) {
             직접처리기.Inkqubo_ixabiso_ufako_nkcukacha(ifreyim_indeksa, 14, ifreyim_indeksa.length - 14);
             return true;
         }
-        return 종류 == 0x0800 && 상호통신망받기(ifreyim_indeksa, 14);
+        return udidi == 0x0800 && 상호통신망받기(ifreyim_indeksa, 14);
     }
 
     private boolean 상호통신망받기(byte[] iingcombolo, int Phumeza) {

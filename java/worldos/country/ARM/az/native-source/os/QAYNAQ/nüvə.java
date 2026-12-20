@@ -25,7 +25,7 @@ public final class nüvə {
     public static void İcra_Et() {
         SMS_Terminal.Hazırla();
         SMS_Terminal.Yazma("JKOROS NATIVE JAVA\n");
-        SMS_Terminal.Yazma("자바 기계어 nüvə_VALUE İcra_Et\n");
+        SMS_Terminal.Yazma("Java 기계어 nüvə_VALUE İcra_Et\n");
         if (cihaz_VALUE.부팅표식() != 0x2badb002) {
             SMS_Terminal.Yazma("BAD MULTIBOOT MAGIC\n");
             cihaz_VALUE.정지();

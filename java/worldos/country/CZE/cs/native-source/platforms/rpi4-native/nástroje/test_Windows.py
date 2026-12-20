@@ -34,7 +34,7 @@ def Spustit_2():
             기다리기(b'jkoros-native> ',0)
             prostředí('terminal');úchyt_událost(.3)
             prostředí('mkdir first; cd first; export NAME=one')
-            poslat('vi 첫째.py\n'.encode(),b'NORMAL')
+            poslat('vi první.py\n'.encode(),b'NORMAL')
             poslat('i값 = 21\nprint(HODNOTA * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             konec_POSUN=time.monotonic()+3
@@ -42,22 +42,22 @@ def Spustit_2():
             poslat(zkratka_HODNOTA(1),b'TERMINAL FOCUS 2');úchyt_událost(.2)
             assert b'/\r\n' in prostředí('pwd')
             prostředí('export NAME=two')
-            poslat('vi 둘째.txt\n'.encode(),b'NORMAL')
+            poslat('vi druhý.txt\n'.encode(),b'NORMAL')
             poslat('i두 번째 Okno\n'.encode(),b'INSERT')
             poslat(klepnout_tlačítko(180,12),b'TERMINAL FOCUS 1');úchyt_událost(.2)
             příkaz_MODE();poslat(b':wq\r')
             assert b'one:/first' in prostředí('echo "$NAME:$PWD"')
-            assert 'HODNOTA = 21\r\nprint(HODNOTA * 2)'.encode() in prostředí('cat 첫째.py')
-            VÝSLEDEK=prostředí('python 첫째.py');assert b'42\r\n' in VÝSLEDEK,VÝSLEDEK
+            assert 'HODNOTA = 21\r\nprint(HODNOTA * 2)'.encode() in prostředí('cat první.py')
+            VÝSLEDEK=prostředí('python první.py');assert b'42\r\n' in VÝSLEDEK,VÝSLEDEK
             # Close the first shell with its actual title-bar X; second editor resumes.
             poslat(klepnout_tlačítko(560,63),b'TERMINAL FOCUS 2');úchyt_událost(.2)
             příkaz_MODE();poslat(b':wq\r')
             assert b'two:/' in prostředí('echo "$NAME:$PWD"')
-            assert '두 번째 Okno'.encode() in prostředí('cat 둘째.txt')
+            assert '두 번째 Okno'.encode() in prostředí('cat druhý.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            poslat('vi 둘째.txt\n'.encode(),b'NORMAL');poslat(b'xu',b'NORMAL')
+            poslat('vi druhý.txt\n'.encode(),b'NORMAL');poslat(b'xu',b'NORMAL')
             poslat(b'iX',b'INSERT');příkaz_MODE();poslat(b':q\r',b'Unsaved')
-            poslat(b':q!\r');assert '두 번째 Okno'.encode() in prostředí('cat 둘째.txt')
+            poslat(b':q!\r');assert '두 번째 Okno'.encode() in prostředí('cat druhý.txt')
             poslat(zkratka_HODNOTA(1),b'TERMINAL FOCUS 1');úchyt_událost(.2)
             poslat(zkratka_HODNOTA(1),b'TERMINAL FOCUS 3');úchyt_událost(.2)
             poslat(zkratka_HODNOTA(1),b'TERMINAL FOCUS 4');úchyt_událost(.2)

@@ -23,16 +23,16 @@ def hais_faidhle(Slighe):
 def 점검():
     for Ainm in ('vendor/wolfssh', 'vendor/wolfssl', 'cian_VALUE/user_settings.h'):
         if (tilg_freumh / Ainm).exists():
-            raise SystemExit('COSL 배포 Stad: 이전 GPL cian_VALUE 구현이 tùs_craobh 트리에 남아 있습니다: ' + Ainm)
+            raise SystemExit('COSL Sgaoileadh Stad: 이전 GPL cian_VALUE 구현이 tùs_craobh 트리에 남아 있습니다: ' + Ainm)
     유선 = (tilg_freumh / 'lìonra_stac/유선망.c').read_text()
     if 'BSD-2-Clause AND BSD-4-Clause' not in 유선 or 'SPDX-License-Identifier: GPL' in 유선:
-        raise SystemExit('COSL 배포 Stad: BSD GENET 구현·고지 dearbh 필요')
+        raise SystemExit('COSL Sgaoileadh Stad: BSD GENET 구현·고지 dearbh 필요')
     for Ainm in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
         if not (저장소 / Ainm).is_file():
-            raise SystemExit('COSL 배포 고지 없음: ' + Ainm)
+            raise SystemExit('COSL Sgaoileadh 고지 없음: ' + Ainm)
     samhla_VALUE = subprocess.check_output(['aarch64-linux-gnu-nm', str(tilg_freumh / 'build/kernel.elf')]).decode()
     if re.search(r'\b(?:wolfSSH_|wolfSSL_|wc_[A-Z])\w*', samhla_VALUE):
-        raise SystemExit('COSL 배포 Stad: 커널에 이전 GPL facal_faire_VALUE/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
+        raise SystemExit('COSL Sgaoileadh Stad: 커널에 이전 GPL facal_faire_VALUE/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
     for Ainm in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
         if not re.search(r'\b' + Ainm + r'$', samhla_VALUE, re.M):
             raise SystemExit('COSL 대체 구현 누락: ' + Ainm)
@@ -53,8 +53,8 @@ def 점검():
 
 def 묶기():
     aithisg_VALUE = 점검()
-    배포 = tilg_freumh / 'dist'
-    배포.mkdir(exist_ok=True)
+    Sgaoileadh = tilg_freumh / 'dist'
+    Sgaoileadh.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='cosl-', dir=str(tilg_freumh / 'build')) as 임시:
         buidheann_VALUE = Path(임시) / 'jkoros-native-relink'
         buidheann_VALUE.mkdir()
@@ -129,13 +129,13 @@ This is a relink kit for one device image. Objects contain the same embedded dev
 key as that image. Keep personal development images and build/remote credentials
 out of public source uploads; provision appropriate images for recipients.
 ''')
-        targaid = 배포 / 'jkoros-native-relink.tar.gz'
+        targaid = Sgaoileadh / 'jkoros-native-relink.tar.gz'
         임시압축 = Path(임시) / targaid.name
         with tarfile.open(str(임시압축), 'w:gz') as taisg_VALUE:
             taisg_VALUE.add(str(buidheann_VALUE), arcname=buidheann_VALUE.name)
         임시압축.replace(targaid)
     aithisg_VALUE['relink_archive_sha256'] = hais_faidhle(targaid)
-    (배포 / 'cosl-distribution.json').write_text(json.dumps(aithisg_VALUE, ensure_ascii=False, indent=2) + '\n')
+    (Sgaoileadh / 'cosl-distribution.json').write_text(json.dumps(aithisg_VALUE, ensure_ascii=False, indent=2) + '\n')
     return targaid
 
 

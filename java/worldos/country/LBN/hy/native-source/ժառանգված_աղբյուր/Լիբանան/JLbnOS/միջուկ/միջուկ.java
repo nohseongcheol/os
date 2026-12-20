@@ -3,7 +3,7 @@ package Լիբանան.JLbnOS.միջուկ;
 
 import Լիբանան.JLbnOS.기억공간.Հիշողություն_կառավարիչ;
 import Լիբանան.JLbnOS.기억공간.էջ_կառավարիչ;
-import Լիբանան.JLbnOS.입력.입력관리자;
+import Լիբանան.JLbnOS.Մուտք.입력관리자;
 import Լիբանան.JLbnOS.작업.Ընթացք_արժեք;
 import Լիբանան.JLbnOS.작업.Ծրագրող;
 import Լիբանան.JLbnOS.체계호출.체계호출;

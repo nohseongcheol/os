@@ -38,5 +38,604 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Setèlan",
+      "오류": "Masalah",
+      "이름": "Jeneng",
+      "크기": "Ukuran_bèt",
+      "파일": "Berkas",
+      "도구": "Piranti",
+      "취소": "Wurung",
+      "파일명": "Aran_berkas",
+      "가운데": "tengah",
+      "값": "Aji",
+      "거리": "elet",
+      "글쇠판": "keyboard",
+      "길이": "dawa",
+      "둘": "loro",
+      "모양": "wangun",
+      "밀리초": "milidetik",
+      "바이트": "bita",
+      "색": "werna",
+      "설명": "Dhèskripsi",
+      "암호": "Tembung_sandi",
+      "언어": "Basa",
+      "오른쪽": "tengen",
+      "왼쪽": "kiwa",
+      "접두": "Ater_ater",
+      "정수": "wilangan_bulat",
+      "초": "detik",
+      "판번호": "Vèrsi",
+      "하나": "siji",
+      "화소": "piksel",
+      "나누기": "tandha_para",
+      "나라": "negara",
+      "단어": "sabda",
+      "더하기": "tambah",
+      "빼기": "kurang",
+      "셋째": "katelu",
+      "속도": "kacepetan",
+      "시간": "wektu",
+      "정보": "pratélan",
+      "폴더": "map_berkas",
+      "test_낱말": "test_sabda",
+      "test_언어": "test_Basa",
+      "계속": "Terusake",
+      "내려받기": "Undhuh",
+      "다음": "Sabanjure",
+      "도움말": "Pitulung",
+      "뒤로": "Balik",
+      "라이브러리": "Pustaka",
+      "목록": "Daftar",
+      "바꾸기": "Ganti",
+      "보기": "Tampilan",
+      "새라이브러리": "Pustaka_Anyar",
+      "선택사항": "Opsi",
+      "설치": "Pasang",
+      "성공": "Sukses",
+      "열기": "Mbukā",
+      "자바": "Java",
+      "저장": "Simpen",
+      "중지": "Mandheg",
+      "지우기": "Busek",
+      "쪽": "Kācā",
+      "찾기": "Nggoleki",
+      "파이썬": "Python",
+      "편집": "Sunting",
+      "합": "Jumlah",
+      "확장": "Èkstènsi"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "tengah",
+      "wikt/middle",
+      {
+        "entry_language": "Javanese",
+        "form": "tĕngah",
+        "language": "kaw",
+        "relation": "inherited"
+      }
+    ],
+    "값": [
+      "Aji",
+      "mw/redirect-value"
+    ],
+    "거리": [
+      "elet",
+      "wikt/distance"
+    ],
+    "계속": [
+      "Terusake",
+      "commonvoice/jv/pages/contribute/common.ftl#continue"
+    ],
+    "글쇠판": [
+      "keyboard",
+      "cldr/keyboard"
+    ],
+    "길이": [
+      "dawa",
+      "wikt/length"
+    ],
+    "나누기": [
+      "tandha para",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "negara",
+      "plm/27872405/jav-000"
+    ],
+    "내려받기": [
+      "Undhuh",
+      "commonvoice/jv/pages/datasets.ftl#download"
+    ],
+    "다음": [
+      "Sabanjure",
+      "commonvoice/jv/pages/demo.ftl#card-button-next"
+    ],
+    "단어": [
+      "sabda",
+      "plm/27961480/jav-000"
+    ],
+    "더하기": [
+      "tambah",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "Piranti",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "Pitulung",
+      "commonvoice/jv/pages/common.ftl#help"
+    ],
+    "둘": [
+      "loro",
+      "wikt/two"
+    ],
+    "뒤로": [
+      "Balik",
+      "commonvoice/jv/pages/demo.ftl#card-button-back"
+    ],
+    "라이브러리": [
+      "Pustaka",
+      "ui/libreoffice/cb76cac3151e6a0b"
+    ],
+    "모양": [
+      "wangun",
+      "wikt/shape"
+    ],
+    "목록": [
+      "Daftar",
+      "ui/libreoffice/26202130f57b1dd5"
+    ],
+    "밀리초": [
+      "milidetik",
+      "cldr/duration-millisecond"
+    ],
+    "바꾸기": [
+      "Ganti",
+      "ui/libreoffice/f86140f37368df80"
+    ],
+    "바이트": [
+      "bita",
+      "wd/Q8799"
+    ],
+    "보기": [
+      "Tampilan",
+      "ui/libreoffice/65cceef74cf3d153"
+    ],
+    "빼기": [
+      "kurang",
+      "cldr/annotation-➖"
+    ],
+    "새라이브러리": [
+      "Pustaka Anyar",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "색": [
+      "werna",
+      "wd/Q1075"
+    ],
+    "선택사항": [
+      "Opsi",
+      "ui/libreoffice/29c4cb07d8bf5f46"
+    ],
+    "설명": [
+      "Dhèskripsi",
+      "mw/listfiles_description"
+    ],
+    "설치": [
+      "Pasang",
+      "ui/libreoffice/a7ca6ea83488dcbc"
+    ],
+    "성공": [
+      "Sukses",
+      "commonvoice/jv/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "katelu",
+      "plm/28612062/jav-000"
+    ],
+    "속도": [
+      "kacepetan",
+      "plm/28602793/jav-000"
+    ],
+    "시간": [
+      "wektu",
+      "plm/28534963/jav-000"
+    ],
+    "암호": [
+      "Tembung sandi",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Basa",
+      "mw/pagelang-language"
+    ],
+    "열기": [
+      "Mbukā",
+      "ui/libreoffice/a8b14ed880b7831a"
+    ],
+    "오른쪽": [
+      "tengen",
+      "wikt/right"
+    ],
+    "왼쪽": [
+      "kiwa",
+      "wikt/left"
+    ],
+    "이름": [
+      "Jeneng",
+      "wd/Q82799"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Simpen",
+      "commonvoice/jv/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "접두": [
+      "Ater-ater",
+      "mw/interwiki-prefix-label"
+    ],
+    "정보": [
+      "pratélan",
+      "wikt-native/Javanese"
+    ],
+    "정수": [
+      "wilangan bulat",
+      "wd/Q12503"
+    ],
+    "중지": [
+      "Mandheg",
+      "ui/libreoffice/ce744045a2aecd35"
+    ],
+    "지우기": [
+      "Busek",
+      "commonvoice/jv/pages/common.ftl#delete"
+    ],
+    "쪽": [
+      "Kācā",
+      "ui/libreoffice/d13f933c25dfef3f"
+    ],
+    "찾기": [
+      "Nggoleki",
+      "commonvoice/jv/pages/common.ftl#searchbox-default-aria-label"
+    ],
+    "초": [
+      "detik",
+      "cldr/duration-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Vèrsi",
+      "mw/version-software-version"
+    ],
+    "편집": [
+      "Sunting",
+      "ui/libreoffice/3e9f1d962c22258f"
+    ],
+    "폴더": [
+      "map berkas",
+      "cldr/annotation-📁"
+    ],
+    "하나": [
+      "siji",
+      "wikt/one"
+    ],
+    "합": [
+      "Jumlah",
+      "ui/libreoffice/31cc81ab3ef514dc"
+    ],
+    "화소": [
+      "piksel",
+      "cldr/graphics-pixel"
+    ],
+    "확장": [
+      "Èkstènsi",
+      "ui/libreoffice/106c083572856f38"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "commonvoice/jv/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/jv/pages/contribute/common.ftl"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/length": {
+      "url": "https://en.wiktionary.org/wiki/length#English"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "commonvoice/jv/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/jv/pages/datasets.ftl"
+    },
+    "commonvoice/jv/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/jv/pages/demo.ftl"
+    },
+    "commonvoice/jv/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/jv/pages/common.ftl"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "commonvoice/jv/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/jv/pages/demo.ftl"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/cb76cac3151e6a0b": {
+      "component": "cui",
+      "context": "STR_LIBRARY",
+      "korean": "라이브러리",
+      "msgid": "Library",
+      "roles": [
+        "라이브러리"
+      ]
+    },
+    "wikt/shape": {
+      "url": "https://en.wiktionary.org/wiki/shape#English"
+    },
+    "ui/libreoffice/26202130f57b1dd5": {
+      "component": "svx",
+      "context": "redlinecontrol|view",
+      "korean": "목록",
+      "msgid": "List",
+      "roles": [
+        "목록"
+      ]
+    },
+    "ui/libreoffice/f86140f37368df80": {
+      "component": "sc",
+      "context": "STR_UNDO_REPLACE",
+      "korean": "바꾸기",
+      "msgid": "Replace",
+      "roles": [
+        "바꾸기"
+      ]
+    },
+    "wd/Q8799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q8799.json",
+      "revision": 2578747101
+    },
+    "ui/libreoffice/65cceef74cf3d153": {
+      "component": "sfx2",
+      "context": "STR_GID_VIEW",
+      "korean": "보기",
+      "msgid": "View",
+      "roles": [
+        "보기"
+      ]
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/libreoffice/29c4cb07d8bf5f46": {
+      "component": "sfx2",
+      "context": "STR_GID_OPTIONS",
+      "korean": "선택사항",
+      "msgid": "Options",
+      "roles": [
+        "선택사항"
+      ]
+    },
+    "ui/libreoffice/a7ca6ea83488dcbc": {
+      "component": "cui",
+      "context": "RID_SVXSTR_ADDITIONS_INSTALLBUTTON",
+      "korean": "설치",
+      "msgid": "Install",
+      "roles": [
+        "설치"
+      ]
+    },
+    "commonvoice/jv/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/jv/pages/contribute/common.ftl"
+    },
+    "ui/libreoffice/a8b14ed880b7831a": {
+      "component": "dbaccess",
+      "context": "generalpagewizard|openDatabase",
+      "korean": "열기",
+      "msgid": "Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/jv/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/jv/pages/profile/info.ftl"
+    },
+    "wikt-native/Javanese/pratélan": {
+      "url": "https://en.wiktionary.org/wiki/prat%C3%A9lan#Javanese",
+      "language": "jv"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "ui/libreoffice/ce744045a2aecd35": {
+      "component": "sc",
+      "context": "erroralerttabpage|actionCB",
+      "korean": "중지",
+      "msgid": "Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "commonvoice/jv/pages/common.ftl#delete": {
+      "key": "delete",
+      "english": "Delete",
+      "korean": "삭제",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/jv/pages/common.ftl"
+    },
+    "ui/libreoffice/d13f933c25dfef3f": {
+      "component": "sc",
+      "context": "pagetemplatedialog|page",
+      "korean": "쪽",
+      "msgid": "Page",
+      "roles": [
+        "쪽"
+      ]
+    },
+    "commonvoice/jv/pages/common.ftl#searchbox-default-aria-label": {
+      "key": "searchbox-default-aria-label",
+      "english": "Search",
+      "korean": "검색",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/jv/pages/common.ftl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "ui/libreoffice/3e9f1d962c22258f": {
+      "component": "svx",
+      "context": "filtermenu|edit",
+      "korean": "편집(_E)",
+      "msgid": "_Edit",
+      "roles": [
+        "편집"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "ui/libreoffice/31cc81ab3ef514dc": {
+      "component": "svx",
+      "context": "functionmenu|sum",
+      "korean": "합",
+      "msgid": "Sum",
+      "roles": [
+        "합"
+      ]
+    },
+    "ui/libreoffice/106c083572856f38": {
+      "component": "desktop",
+      "context": "RID_STR_PACKAGE_BUNDLE",
+      "korean": "확장",
+      "msgid": "Extension",
+      "roles": [
+        "확장"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_sabda",
+      "subject_role": "단어",
+      "attestation": [
+        "sabda",
+        "plm/27961480/jav-000"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Basa",
+      "subject_role": "언어",
+      "attestation": [
+        "Basa",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

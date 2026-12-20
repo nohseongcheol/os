@@ -3,6 +3,6 @@ package Romanya.JRouOS.IRQ;
 
 @FunctionalInterface
 public interface IRQ_işleyici {
-    int işlem_değer_girdi(int 저장된쌓임주소);
+    int işlem_değer_girdi(int saklananYığınAdresi);
 }
 

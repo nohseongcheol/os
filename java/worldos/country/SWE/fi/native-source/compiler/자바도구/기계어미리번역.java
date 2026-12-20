@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java Luokka_ARVO 파일에서 독립 ARM64 커널용 C 원문을 만든다. isäntä JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Käännös_virhe extends RuntimeException {
-        Käännös_virhe(String 설명) { super(설명); }
+        Käännös_virhe(String Kuvaus) { super(Kuvaus); }
     }
     static final class data_Lukija {
         final byte[] data;
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (komento_data.paikka % 4 != 0) komento_data.lukea_tavu();
                 int oletusarvo = komento_data.lukea_KOKONAISLUKU(); tulostuspaikka.add("a = POP();");
                 if (komento == 170) {
-                    int 아래 = komento_data.lukea_KOKONAISLUKU(), 위 = komento_data.lukea_KOKONAISLUKU(); long kohde_LASKE = (long)위 - 아래 + 1;
+                    int Alalaita = komento_data.lukea_KOKONAISLUKU(), Ylälaita = komento_data.lukea_KOKONAISLUKU(); long kohde_LASKE = (long)Ylälaita - Alalaita + 1;
                     if (kohde_LASKE < 1 || kohde_LASKE > (komento_data.data.length - komento_data.paikka) / 4) throw new Käännös_virhe("switch leikata VIRHE");
-                    for (long ARVO = 아래; ARVO <= 위; ARVO++) 분기넣기(tulostuspaikka, haara_luettelo, paikka, komento_data.lukea_KOKONAISLUKU(), "(int32_t)a == (" + ARVO + ")");
+                    for (long ARVO = Alalaita; ARVO <= Ylälaita; ARVO++) 분기넣기(tulostuspaikka, haara_luettelo, paikka, komento_data.lukea_KOKONAISLUKU(), "(int32_t)a == (" + ARVO + ")");
                 } else {
                     int kohde_LASKE = komento_data.lukea_KOKONAISLUKU(), etukamera_data = 0;
                     if (kohde_LASKE < 0 || kohde_LASKE > (komento_data.data.length - komento_data.paikka) / 8) throw new Käännös_virhe("switch Koko VIRHE");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern lohko_lauseke = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = lohko_lauseke.matcher(lähdetiedosto); StringBuffer TULOS = new StringBuffer();
         while (찾개.find()) {
-            String Nimi = 찾개.group(), 새이름 = Nimi;
+            String Nimi = 찾개.group(), Uusi_nimi = Nimi;
             if (!Nimi.startsWith("//") && !Nimi.startsWith("/*") && !Nimi.startsWith("\"") && !Nimi.startsWith("'") && !공개이름.contains(Nimi)) {
-                새이름 = nimi_taulukko.getOrDefault(Nimi, Nimi);
-                if (Nimi.matches("a[0-9]+")) 새이름 = "argumentit" + Nimi.substring(1);
-                if (Nimi.matches("b[0-9]+")) 새이름 = "haara" + Nimi.substring(1);
+                Uusi_nimi = nimi_taulukko.getOrDefault(Nimi, Nimi);
+                if (Nimi.matches("a[0-9]+")) Uusi_nimi = "argumentit" + Nimi.substring(1);
+                if (Nimi.matches("b[0-9]+")) Uusi_nimi = "haara" + Nimi.substring(1);
                 if (범용표기) {
                     StringBuilder merkintätapa_ARVO = new StringBuilder();
-                    for (char merkki_ARVO : 새이름.toCharArray()) merkintätapa_ARVO.append(merkki_ARVO < 128 ? Character.toString(merkki_ARVO) : String.format(Locale.ROOT, "\\u%04x", (int)merkki_ARVO));
-                    새이름 = merkintätapa_ARVO.toString();
+                    for (char merkki_ARVO : Uusi_nimi.toCharArray()) merkintätapa_ARVO.append(merkki_ARVO < 128 ? Character.toString(merkki_ARVO) : String.format(Locale.ROOT, "\\u%04x", (int)merkki_ARVO));
+                    Uusi_nimi = merkintätapa_ARVO.toString();
                 }
             }
-            찾개.appendReplacement(TULOS, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(TULOS, Matcher.quoteReplacement(Uusi_nimi));
         }
         찾개.appendTail(TULOS); return TULOS.toString();
     }
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (komento == 170 || komento == 171) {
                 while (komento_data.paikka % 4 != 0) komento_data.lukea_tavu();
                 int oletusarvo = paikka + komento_data.lukea_KOKONAISLUKU(); haara_luettelo.add(oletusarvo); syöterivi.add("popl %eax");
-                int kohde_LASKE, 아래 = 0;
-                if (komento == 170) { 아래 = komento_data.lukea_KOKONAISLUKU(); int 위 = komento_data.lukea_KOKONAISLUKU(); long kesto_ARVO = (long)위 - 아래 + 1; if (kesto_ARVO < 1 || kesto_ARVO > (komento_data.data.length - komento_data.paikka) / 4) throw new Käännös_virhe("switch leikata VIRHE"); kohde_LASKE = (int)kesto_ARVO; }
+                int kohde_LASKE, Alalaita = 0;
+                if (komento == 170) { Alalaita = komento_data.lukea_KOKONAISLUKU(); int Ylälaita = komento_data.lukea_KOKONAISLUKU(); long kesto_ARVO = (long)Ylälaita - Alalaita + 1; if (kesto_ARVO < 1 || kesto_ARVO > (komento_data.data.length - komento_data.paikka) / 4) throw new Käännös_virhe("switch leikata VIRHE"); kohde_LASKE = (int)kesto_ARVO; }
                 else { kohde_LASKE = komento_data.lukea_KOKONAISLUKU(); if (kohde_LASKE < 0 || kohde_LASKE > (komento_data.data.length - komento_data.paikka) / 8) throw new Käännös_virhe("switch Koko VIRHE"); }
                 for (int 순번 = 0; 순번 < kohde_LASKE; 순번++) {
-                    int ARVO = komento == 170 ? 아래 + 순번 : komento_data.lukea_KOKONAISLUKU(), kohde_ARVO = paikka + komento_data.lukea_KOKONAISLUKU(); haara_luettelo.add(kohde_ARVO);
+                    int ARVO = komento == 170 ? Alalaita + 순번 : komento_data.lukea_KOKONAISLUKU(), kohde_ARVO = paikka + komento_data.lukea_KOKONAISLUKU(); haara_luettelo.add(kohde_ARVO);
                     Collections.addAll(syöterivi,"cmpl $" + ARVO + ", %eax","je " + merkintä_ARVO + "_b" + kohde_ARVO);
                 }
                 syöterivi.add("jmp " + merkintä_ARVO + "_b" + oletusarvo);
@@ -524,7 +524,7 @@ public final class 기계어미리번역 {
             List<String> Yhdistä = new ArrayList<>(Arrays.asList("ld","-m","elf_i386"));
             if (tavoite.equals("kernel")) Yhdistä.add("-r");
             else {
-                Suorita_työkalu(Arrays.asList("as","--32","-o",임시.resolve("start.o").toString(),työkalu_toimi.resolve(tavoite.equals("user") ? "alku_käyttäjä_ohjelma.s" : "리눅스시작.s").toString()));
+                Suorita_työkalu(Arrays.asList("as","--32","-o",임시.resolve("start.o").toString(),työkalu_toimi.resolve(tavoite.equals("user") ? "alku_käyttäjä_ohjelma.s" : "LinuxProsessinAloituskohta.s").toString()));
                 Collections.addAll(Yhdistä,"-e","_start",임시.resolve("start.o").toString());
                 if (tavoite.equals("user")) Collections.addAll(Yhdistä,"-T",työkalu_toimi.resolve("käyttäjä_Linkki_Asettelu.ld").toString());
             }

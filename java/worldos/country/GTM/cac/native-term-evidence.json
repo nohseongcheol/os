@@ -38,5 +38,121 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "넷째": "sxchanhil",
+      "다섯째": "yo_il",
+      "단어": "lolonel",
+      "둘째": "sxchab_il",
+      "셋째": "yoxil",
+      "첫째": "b_ab_el",
+      "하나": "jun",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_lolonel"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "넷째": [
+      "sxchanhil",
+      "number-tables/chuj.htm"
+    ],
+    "다섯째": [
+      "yo’il",
+      "number-tables/chuj.htm"
+    ],
+    "단어": [
+      "lolonel",
+      "wikt-native/Chuj"
+    ],
+    "둘째": [
+      "sxchab’il",
+      "number-tables/chuj.htm"
+    ],
+    "셋째": [
+      "yoxil",
+      "number-tables/chuj.htm"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "b’ab’el",
+      "number-tables/chuj.htm"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "jun",
+      "number-tables/chuj.htm",
+      {
+        "entry_language": "Chuj",
+        "form": "*juun",
+        "language": "myn-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "number-tables/chuj.htm": {
+      "language": "Chuj",
+      "sha256": "c38d66a1f5ee8a05aee9fa629e873658b33e60629d802096dae683fa4b9a33e8",
+      "url": "https://www.omniglot.com/language/numbers/chuj.htm"
+    },
+    "wikt-native/Chuj/lolonel": {
+      "url": "https://en.wiktionary.org/wiki/lolonel#Chuj",
+      "language": "cac"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_lolonel",
+      "subject_role": "단어",
+      "attestation": [
+        "lolonel",
+        "wikt-native/Chuj"
+      ],
+      "sources": {
+        "wikt-native/Chuj/lolonel": {
+          "url": "https://en.wiktionary.org/wiki/lolonel#Chuj",
+          "language": "cac"
+        }
+      }
+    }
   }
 }

@@ -41,11 +41,11 @@ public final class 배정기 {
     public 과정 다음과정() {
         int 검사수 = 준비대기열.size();
         for (int 번호 = 0; 번호 < 검사수; 번호++) {
-            과정 다음 = 준비대기열.poll();
-            if (다음 != null && (다음.상태() == 과정상태.준비 || 다음.상태() == 과정상태.실행)) {
-                다음.상태설정(과정상태.실행);
-                준비대기열.offer(다음);
-                return 다음;
+            과정 ni_bisu = 준비대기열.poll();
+            if (ni_bisu != null && (ni_bisu.상태() == 과정상태.준비 || ni_bisu.상태() == 과정상태.실행)) {
+                ni_bisu.상태설정(과정상태.실행);
+                준비대기열.offer(ni_bisu);
+                return ni_bisu;
             }
         }
         return null;

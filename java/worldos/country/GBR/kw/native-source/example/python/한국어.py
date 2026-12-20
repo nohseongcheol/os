@@ -1,4 +1,4 @@
-"""자체 커널의 파일·통신·화면 호출과 한국어 예외. 표준 이름은 이 연결부에서만 쓴다."""
+"""자체 커널의 Restren·통신·화면 호출과 한국어 예외. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as 운영체제
 import sys as 실행환경
 
@@ -8,21 +8,21 @@ def 출력(*값, 사이=" ", 끝="\n", **기존인수):
     if "end" not in 기존인수: 기존인수["end"] = 끝
     print(*값, **기존인수)
 
-정수 = int
+kowlniver = int
 명령인수 = 실행환경.argv
 다시시도오류 = 11
 
 class 운영체제오류(OSError):
-    def __init__(자신, 번호, 설명="운영체제 작업에 실패했습니다."):
-        super().__init__(번호, 설명)
+    def __init__(자신, 번호, Deskrifans="운영체제 작업에 실패했습니다."):
+        super().__init__(번호, Deskrifans)
         자신.번호 = 번호
-        자신.설명 = 설명
+        자신.Deskrifans = Deskrifans
 
-def 운영호출(함수, *인수):
+def 운영호출(함수, *oberadow):
     try:
-        return 함수(*인수)
-    except OSError as 오류:
-        번호 = 오류.args[0] if 오류.args else 0
+        return 함수(*oberadow)
+    except OSError as Gwall:
+        번호 = Gwall.args[0] if Gwall.args else 0
         raise 운영체제오류(번호)
 
 def 글부호화(글):
@@ -31,14 +31,14 @@ def 글부호화(글):
 def 글해독(자료):
     return 자료.decode("utf-8")
 
-def 파일읽기(이름):
-    return 운영호출(운영체제.read, 이름)
+def 파일읽기(hanow):
+    return 운영호출(운영체제.read, hanow)
 
-def 파일쓰기(이름, 자료):
-    return 운영호출(운영체제.write, 이름, 자료)
+def 파일쓰기(hanow, 자료):
+    return 운영호출(운영체제.write, hanow, 자료)
 
-def 파일지우기(이름):
-    return 운영호출(운영체제.remove, 이름)
+def 파일지우기(hanow):
+    return 운영호출(운영체제.remove, hanow)
 
 def 전문통신열기(접속번호):
     return 운영호출(운영체제.udp_open, 접속번호)
@@ -55,8 +55,8 @@ def 전문받기(종단):
 def 통신닫기(종단):
     return 운영호출(운영체제.udp_close, 종단)
 
-def 네모그리기(*인수):
-    return 운영호출(운영체제.rect, *인수)
+def 네모그리기(*oberadow):
+    return 운영호출(운영체제.rect, *oberadow)
 
 def 화면크기():
     return 운영호출(운영체제.screen_size)

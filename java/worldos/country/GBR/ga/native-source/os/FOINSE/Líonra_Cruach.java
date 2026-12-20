@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** statach_VALUE IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** statach_VALUE IPv4/ARP/UDP. Uasluach 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class Líonra_Cruach {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int Líonra_masc = 0xffffff00; /* ip.conf:NETMASK */
@@ -170,7 +170,7 @@ public final class Líonra_Cruach {
         tomhas = Líonra_tiománaí.seol(출력틀, fad_VALUE + 42);
         return tomhas < 0 ? tomhas : fad_VALUE;
     }
-    static int 받기(int hanla_VALUE, int[] sonraí, int 용량, int 제한) {
+    static int 받기(int hanla_VALUE, int[] sonraí, int acmhainn, int Teorainn) {
         int spás_iontráil = INDEX(hanla_VALUE);
         if (spás_iontráil < 0) return -9;
         int Rith_2 = gléas_VALUE.밀리초();
@@ -179,12 +179,12 @@ public final class Líonra_Cruach {
             int fad_VALUE = RECEIVED_fad[spás_iontráil];
             if (fad_VALUE >= 0) {
                 RECEIVED_fad[spás_iontráil] = -1;
-                if (fad_VALUE > 용량) return -90;
+                if (fad_VALUE > acmhainn) return -90;
                 for (int INDEX = 0; INDEX < fad_VALUE; INDEX++) sonraí[INDEX] = RECEIVED_sonraí[spás_iontráil * 1024 + INDEX];
                 return fad_VALUE;
             }
-            if (제한 == 0) return -11;
-            if (gléas_VALUE.밀리초() - Rith_2 >= 제한) return -110;
+            if (Teorainn == 0) return -11;
+            if (gléas_VALUE.밀리초() - Rith_2 >= Teorainn) return -110;
             gléas_VALUE.잠시양보();
         }
     }

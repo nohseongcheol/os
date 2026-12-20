@@ -7,8 +7,8 @@ public final class stòras_uidheam_ceangal {
         for (int INDEX = 0; INDEX < 4; INDEX++) uidheam_VALUE.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int ruith = uidheam_VALUE.밀리초();
-        while (uidheam_VALUE.밀리초() - ruith < 500) {
+        int ruith = uidheam_VALUE.mhili_diog();
+        while (uidheam_VALUE.mhili_diog() - ruith < 500) {
             int cor_VALUE = uidheam_VALUE.입출력바이트읽기(0x1f7);
             if (cor_VALUE == 0 || cor_VALUE == 255) return -19;
             if ((cor_VALUE & 128) == 0) {

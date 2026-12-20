@@ -31,9 +31,9 @@ public final class lìonra_dràibhear {
 
     static boolean ath_shuidhich_VALUE() {
         uidheam_VALUE.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int ruith = uidheam_VALUE.밀리초();
+        int ruith = uidheam_VALUE.mhili_diog();
         while ((uidheam_VALUE.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (uidheam_VALUE.밀리초() - ruith > 100) return false;
+            if (uidheam_VALUE.mhili_diog() - ruith > 100) return false;
         수신위치 = 0; 송신칸 = 0;
         uidheam_VALUE.입출력정수쓰기(입출력기준주소 + 0x30, uidheam_VALUE.lìonra_cuimhne());
         for (int INDEX = 0; INDEX < 4; INDEX++) uidheam_VALUE.입출력정수쓰기(입출력기준주소 + 0x20 + INDEX * 4, uidheam_VALUE.lìonra_cuimhne() + 12288);
@@ -49,16 +49,16 @@ public final class lìonra_dràibhear {
         if (입출력기준주소 == 0) return -19;
         if (faid_VALUE < 14 || faid_VALUE > 1514) return -90;
         int cor_port = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int ruith = uidheam_VALUE.밀리초();
+        int ruith = uidheam_VALUE.mhili_diog();
         while ((uidheam_VALUE.입출력정수읽기(cor_port) & 0x2000) == 0)
-            if (uidheam_VALUE.밀리초() - ruith > 100) return -110;
+            if (uidheam_VALUE.mhili_diog() - ruith > 100) return -110;
         int atharraich_am_meud = faid_VALUE < 60 ? 60 : faid_VALUE;
         for (int INDEX = 0; INDEX < atharraich_am_meud; INDEX++)
             uidheam_VALUE.sgrìobh_cuimhne(uidheam_VALUE.lìonra_cuimhne() + 12288 + INDEX, INDEX < faid_VALUE ? dàta[INDEX] : 0);
         uidheam_VALUE.입출력정수쓰기(cor_port, atharraich_am_meud | 0x00080000);
-        ruith = uidheam_VALUE.밀리초();
+        ruith = uidheam_VALUE.mhili_diog();
         while ((uidheam_VALUE.입출력정수읽기(cor_port) & 0xe0008000) == 0)
-            if (uidheam_VALUE.밀리초() - ruith > 100) return -110;
+            if (uidheam_VALUE.mhili_diog() - ruith > 100) return -110;
         if ((uidheam_VALUE.입출력정수읽기(cor_port) & 0x8000) == 0) { mearachd_COUNT++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;

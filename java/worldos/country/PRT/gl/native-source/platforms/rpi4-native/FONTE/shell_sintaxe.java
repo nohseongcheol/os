@@ -1,10 +1,10 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** 제한된 interactivo shell 문법. 파이프는 순차 executar_comando, 환경은 같은 셸에서 공유한다. */
 public final class shell_sintaxe {
-    static int[] FONTE = new int[4 * 4096], 종류 = new int[4 * 128], Executar_2 = new int[4 * 128], 끝 = new int[4 * 128];
+    static int[] FONTE = new int[4 * 4096], tipo = new int[4 * 128], Executar_2 = new int[4 * 128], 끝 = new int[4 * 128];
     static int[] 변수이름 = new int[16 * 32], 변수값 = new int[16 * 256], 이름길이 = new int[16], VALOR_duración = new int[16];
     static int[] script_VALOR = new int[4 * 16384];
-    static int Estado_VALOR, 깊이, 쓴수;
+    static int Estado_VALOR, Profundidade, 쓴수;
     static boolean 연결중, script_finalizar, extensión_erro;
     static boolean nome_carácter(int código_de_carácter) { return código_de_carácter >= 'a' && código_de_carácter <= 'z' || código_de_carácter >= 'A' && código_de_carácter <= 'Z' || código_de_carácter == '_' || código_de_carácter >= 128; }
     static boolean 이름뒤(int código_de_carácter) { return nome_carácter(código_de_carácter) || código_de_carácter >= '0' && código_de_carácter <= '9'; }
@@ -39,16 +39,16 @@ public final class shell_sintaxe {
                     if (수치) { ERRO("번호를 지정한 Ficheiro 서술자 E_S 전환은 지원하지 않습니다"); return -1; }
                 }
             }
-            종류[carácter_especial + 총수] = 자료종류; Executar_2[carácter_especial + 총수] = START_cargo; 끝[carácter_especial + 총수] = ao_corrente_ÍNDICE; 총수++;
+            tipo[carácter_especial + 총수] = 자료종류; Executar_2[carácter_especial + 총수] = START_cargo; 끝[carácter_especial + 총수] = ao_corrente_ÍNDICE; 총수++;
         }
         boolean 낱말 = false;
         for (int Loop_ÍNDICE = 0; Loop_ÍNDICE < 총수; Loop_ÍNDICE++) {
-            int 임시값 = 종류[carácter_especial + Loop_ÍNDICE];
+            int 임시값 = tipo[carácter_especial + Loop_ÍNDICE];
             if (임시값 == 0) 낱말 = true;
-            else if (임시값 >= 5) { if (++Loop_ÍNDICE == 총수 || 종류[carácter_especial + Loop_ÍNDICE] != 0) { ERRO("E_S 전환에 Ficheiro 이름이 필요합니다"); return -1; } }
+            else if (임시값 >= 5) { if (++Loop_ÍNDICE == 총수 || tipo[carácter_especial + Loop_ÍNDICE] != 0) { ERRO("E_S 전환에 Ficheiro 이름이 필요합니다"); return -1; } }
             else { if (!낱말 || Loop_ÍNDICE == 총수 - 1 && 임시값 != 1) { ERRO("명령이 빠졌습니다"); return -1; } 낱말 = false; }
         }
-        if (총수 > 0 && !낱말 && 종류[carácter_especial + 총수 - 1] != 1) { ERRO("명령이 빠졌습니다"); return -1; }
+        if (총수 > 0 && !낱말 && tipo[carácter_especial + 총수 - 1] != 1) { ERRO("명령이 빠졌습니다"); return -1; }
         return 총수;
     }
     static boolean intervalo_SMS(int[] datos_MATRIZ, int local_START, int introdución_CONTAR, String carácter_cargo) {
@@ -58,7 +58,7 @@ public final class shell_sintaxe {
         if (쓴수 >= 명령해석기.ficha_VALOR.length) { if (!extensión_erro) ERRO("변수를 펼친 명령이 너무 깁니다"); extensión_erro = true; return; }
         명령해석기.ficha_VALOR[쓴수++] = byte_datos;
     }
-    static void 변수(int[] datos_MATRIZ, int START_cargo, int introdución_CONTAR) {
+    static void Variábeis(int[] datos_MATRIZ, int START_cargo, int introdución_CONTAR) {
         if (intervalo_SMS(datos_MATRIZ, START_cargo, introdución_CONTAR, "PWD")) { 넣기('/'); for (int Loop_ÍNDICE = 0; Loop_ÍNDICE < Memoria_Ficheiros.ao_corrente_duración; Loop_ÍNDICE++) 넣기(Memoria_Ficheiros.ao_corrente_elemento[Loop_ÍNDICE]); return; }
         if (intervalo_SMS(datos_MATRIZ, START_cargo, introdución_CONTAR, "HOME")) { 넣기('/'); return; }
         if (intervalo_SMS(datos_MATRIZ, START_cargo, introdución_CONTAR, "?")) {
@@ -85,7 +85,7 @@ public final class shell_sintaxe {
                 else while (읽는자리 < finalizar_cargo && 이름뒤(FONTE[BASE_cargo + 읽는자리])) 읽는자리++;
                 if (중괄호자리 && (읽는자리 == finalizar_cargo || FONTE[BASE_cargo + 읽는자리] != '}')) { ERRO("변수의 중괄호가 닫히지 않았습니다"); return false; }
                 if (읽는자리 == 처음자리 && !중괄호자리) { 넣기('$'); continue; }
-                변수(FONTE, BASE_cargo + 처음자리, 읽는자리 - 처음자리); if (중괄호자리) 읽는자리++; continue;
+                Variábeis(FONTE, BASE_cargo + 처음자리, 읽는자리 - 처음자리); if (중괄호자리) 읽는자리++; continue;
             }
             넣기(código_de_carácter);
         }
@@ -126,17 +126,17 @@ public final class shell_sintaxe {
         int 읽는자리 = 0, 조건성립 = 1;
         while (읽는자리 < 총수) {
             int Grupo_finalizar = 읽는자리;
-            while (Grupo_finalizar < 총수 && (종류[중첩깊이 * 128 + Grupo_finalizar] == 0 || 종류[중첩깊이 * 128 + Grupo_finalizar] >= 4)) Grupo_finalizar++;
+            while (Grupo_finalizar < 총수 && (tipo[중첩깊이 * 128 + Grupo_finalizar] == 0 || tipo[중첩깊이 * 128 + Grupo_finalizar] >= 4)) Grupo_finalizar++;
             boolean executar = 조건성립 == 1 || 조건성립 == 2 && Estado_VALOR == 0 || 조건성립 == 3 && Estado_VALOR != 0;
             if (executar) {
                 boolean 이전자리 = false;
                 while (읽는자리 < Grupo_finalizar) {
-                    int Seguinte_cargo = 읽는자리; while (Seguinte_cargo < Grupo_finalizar && 종류[중첩깊이 * 128 + Seguinte_cargo] != 4) Seguinte_cargo++;
+                    int Seguinte_cargo = 읽는자리; while (Seguinte_cargo < Grupo_finalizar && tipo[중첩깊이 * 128 + Seguinte_cargo] != 4) Seguinte_cargo++;
                     boolean CONECTAR_fluxo = Seguinte_cargo < Grupo_finalizar; int 입력쪽 = -1, 출력쪽 = -1, 출력방식 = 0;
                     명령해석기.ficha_CONTAR = 0; 쓴수 = 0; extensión_erro = false;
                     for (int Loop_ÍNDICE = 읽는자리; Loop_ÍNDICE < Seguinte_cargo; Loop_ÍNDICE++) {
-                        int 자료종류 = 종류[중첩깊이 * 128 + Loop_ÍNDICE];
-                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { ERRO("입력 전환이 겹쳤습니다"); return; } 입력쪽 = ++Loop_ÍNDICE; } else { if (출력쪽 >= 0) { ERRO("Saída 전환이 겹쳤습니다"); return; } 출력쪽 = ++Loop_ÍNDICE; 출력방식 = 자료종류; } continue; }
+                        int 자료종류 = tipo[중첩깊이 * 128 + Loop_ÍNDICE];
+                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { ERRO("Entrada 전환이 겹쳤습니다"); return; } 입력쪽 = ++Loop_ÍNDICE; } else { if (출력쪽 >= 0) { ERRO("Saída 전환이 겹쳤습니다"); return; } 출력쪽 = ++Loop_ÍNDICE; 출력방식 = 자료종류; } continue; }
                         if (명령해석기.ficha_CONTAR == 32) { ERRO("인수가 너무 많습니다"); return; }
                         int argumento_ÍNDICE = 명령해석기.ficha_CONTAR++; 명령해석기.시작점[argumento_ÍNDICE] = 쓴수;
                         if (!Word_VALOR(Loop_ÍNDICE, 중첩깊이)) return;
@@ -152,10 +152,10 @@ public final class shell_sintaxe {
                         for (int interna_cargo = START_cargo; 처리값 >= 0 && interna_cargo < 쓴수; interna_cargo++) 처리값 = Memoria_Ficheiros.camiño_byte(interna_cargo - START_cargo, 명령해석기.ficha_VALOR[interna_cargo]);
                         if (처리값 >= 0) 처리값 = Memoria_Ficheiros.Abrir(입출력바꿈 == 0 ? 0 : 출력방식 == 6 ? 1089 : 577);
                         if (처리값 < 0) { 셸입출력.끝(); 명령해석기.ERRO(처리값); Estado_VALOR = 1; return; }
-                        if (입출력바꿈 == 0) 셸입출력.ficheiro_de_entrada = 처리값; else 셸입출력.출력파일 = 처리값;
+                        if (입출력바꿈 == 0) 셸입출력.ficheiro_de_entrada = 처리값; else 셸입출력.Ficheiro_de_saída = 처리값;
                     }
                     셸입출력.Permitir_interactivo = 중첩깊이 == 0 && 읽는자리 == 0 && Seguinte_cargo == 총수;
-                    깊이 = 중첩깊이; 명령해석기.RESULTANTE = 0; Panel.입출력전환(1);
+                    Profundidade = 중첩깊이; 명령해석기.RESULTANTE = 0; Panel.입출력전환(1);
                     명령해석기.Orde();
                     Panel.Terminal(3);
                     int 반환값 = 명령해석기.RESULTANTE, fluxo_erro = 셸입출력.erro_VALOR;
@@ -166,13 +166,13 @@ public final class shell_sintaxe {
                     이전자리 = true; 읽는자리 = Seguinte_cargo + 1;
                 }
             }
-            if (Grupo_finalizar < 총수) 조건성립 = 종류[중첩깊이 * 128 + Grupo_finalizar];
+            if (Grupo_finalizar < 총수) 조건성립 = tipo[중첩깊이 * 128 + Grupo_finalizar];
             읽는자리 = Grupo_finalizar + 1;
         }
     }
     static void executar_Ficheiro() {
-        if (명령해석기.ficha_CONTAR != 2 || 깊이 >= 3) { 명령해석기.RESULTANTE = 2; 단말.Escritura("사용법: sh Ficheiro (aniñamento_VALOR 깊이 <= 3)\n"); return; }
-        int 중첩깊이 = 깊이 + 1, 처리값 = 명령해석기.CAMIÑO(1); if (처리값 >= 0) 처리값 = Memoria_Ficheiros.Abrir(0);
+        if (명령해석기.ficha_CONTAR != 2 || Profundidade >= 3) { 명령해석기.RESULTANTE = 2; 단말.Escritura("사용법: sh Ficheiro (aniñamento_VALOR Profundidade <= 3)\n"); return; }
+        int 중첩깊이 = Profundidade + 1, 처리값 = 명령해석기.CAMIÑO(1); if (처리값 >= 0) 처리값 = Memoria_Ficheiros.Abrir(0);
         if (처리값 < 0) { 명령해석기.ERRO(처리값); return; }
         int introdución_CONTAR = 0, byte_datos;
         while ((byte_datos = Memoria_Ficheiros.Lectura(처리값)) != 256 && byte_datos >= 0 && introdución_CONTAR < 16384) script_VALOR[중첩깊이 * 16384 + introdución_CONTAR++] = byte_datos;
@@ -182,6 +182,6 @@ public final class shell_sintaxe {
             int 유효길이 = finalizar_cargo - 읽는자리; if (유효길이 > 0 && script_VALOR[중첩깊이 * 16384 + finalizar_cargo - 1] == 13) 유효길이--;
             executar_comando(script_VALOR, 중첩깊이 * 16384 + 읽는자리, 유효길이, 중첩깊이); 읽는자리 = finalizar_cargo + 1;
         }
-        명령해석기.RESULTANTE = Estado_VALOR; script_finalizar = false; 깊이 = 중첩깊이 - 1;
+        명령해석기.RESULTANTE = Estado_VALOR; script_finalizar = false; Profundidade = 중첩깊이 - 1;
     }
 }

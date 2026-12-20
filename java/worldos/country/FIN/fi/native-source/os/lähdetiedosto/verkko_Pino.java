@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** staattinen_ARVO IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** staattinen_ARVO IPv4/ARP/UDP. maksimi 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class verkko_Pino {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int verkko_peite = 0xffffff00; /* ip.conf:NETMASK */
@@ -140,9 +140,9 @@ public final class verkko_Pino {
         int Seuraava_kohde = (OSOITE & verkko_peite) == (내주소 & verkko_peite) ? OSOITE : yhdyskäytävä_ARVO;
         if (Seuraava_kohde == 찾은주소) return 0;
         찾을주소 = Seuraava_kohde;
-        int Suorita_2 = laite_ARVO.밀리초(), Seuraava_pyyntö = Suorita_2;
-        while (laite_ARVO.밀리초() - Suorita_2 < 1000) {
-            if (laite_ARVO.밀리초() - Seuraava_pyyntö >= 0) { pyyntö_OSOITE(Seuraava_kohde); Seuraava_pyyntö += 300; }
+        int Suorita_2 = laite_ARVO.millisekunti(), Seuraava_pyyntö = Suorita_2;
+        while (laite_ARVO.millisekunti() - Suorita_2 < 1000) {
+            if (laite_ARVO.millisekunti() - Seuraava_pyyntö >= 0) { pyyntö_OSOITE(Seuraava_kohde); Seuraava_pyyntö += 300; }
             tarkistaa();
             if (찾은주소 == Seuraava_kohde) return 0;
             laite_ARVO.잠시양보();
@@ -170,10 +170,10 @@ public final class verkko_Pino {
         TULOS = verkko_ohjain.lähettää(tulos_kuva, kesto_ARVO + 42);
         return TULOS < 0 ? TULOS : kesto_ARVO;
     }
-    static int saada(int kahva_ARVO, int[] data, int kapasiteetti_ARVO, int 제한) {
+    static int saada(int kahva_ARVO, int[] data, int kapasiteetti_ARVO, int Rajattu_määrä) {
         int paikka_merkintä = INDEKSI(kahva_ARVO);
         if (paikka_merkintä < 0) return -9;
-        int Suorita_2 = laite_ARVO.밀리초();
+        int Suorita_2 = laite_ARVO.millisekunti();
         while (true) {
             tarkistaa();
             int kesto_ARVO = SAATU_HINTA_kesto[paikka_merkintä];
@@ -183,8 +183,8 @@ public final class verkko_Pino {
                 for (int INDEKSI = 0; INDEKSI < kesto_ARVO; INDEKSI++) data[INDEKSI] = SAATU_HINTA_data[paikka_merkintä * 1024 + INDEKSI];
                 return kesto_ARVO;
             }
-            if (제한 == 0) return -11;
-            if (laite_ARVO.밀리초() - Suorita_2 >= 제한) return -110;
+            if (Rajattu_määrä == 0) return -11;
+            if (laite_ARVO.millisekunti() - Suorita_2 >= Rajattu_määrä) return -110;
             laite_ARVO.잠시양보();
         }
     }

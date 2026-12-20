@@ -34,7 +34,7 @@ def yakha_umsebenzisi_indawo(기준경로, 저장소경로, 시언어번역기, 
         uhlobo_umzila = Path(작업경로)
         yenza_umyalo(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', uhlobo_umzila, '-sourcepath', uhlobo_umzila, '-d', uhlobo_umzila] +
-            [자료위치 for 자료위치 in sorted((저장소경로 / 'os/umsebenzisi/자바').glob('*.java')) if 자료위치.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [자료위치 for 자료위치 in sorted((저장소경로 / 'os/umsebenzisi/Java').glob('*.java')) if 자료위치.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         yenza_umyalo(['sh', 저장소경로 / 'compiler/미리번역.sh', '--entry', 'ithuluzi_okufakwayo.Sebenzisa',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(uhlobo_umzila.glob('*.class')))
     압축해제경로 = 기준경로 / 'vendor/uzlib'

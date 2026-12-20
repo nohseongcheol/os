@@ -22,8 +22,8 @@ class 기계어번역기:
             if 범용문자표기: Icyo_wifuza.append('--ucn')
             for 지정 in 내보내기목록: Icyo_wifuza.extend(['--export', 지정])
             Icyo_wifuza.extend(str(Inzira) for Inzira in 자신.inzira_Urutonde)
-            결과 = subprocess.run(Icyo_wifuza, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-            if 결과.returncode: raise 컴파일오류(결과.stderr.decode('utf-8', 'replace'))
+            Igisubizo = subprocess.run(Icyo_wifuza, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            if Igisubizo.returncode: raise 컴파일오류(Igisubizo.stderr.decode('utf-8', 'replace'))
             return 결과경로.read_text()
 
 def ihuriro():

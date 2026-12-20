@@ -7,8 +7,8 @@ public final class tūmahi_tūnga_tapahanga {
     private int 영번쌓임주소;
     private int 입출력허용표위치 = 104;
 
-    public void 특권쌓임공간설정(int 조각, int ADDRESS) {
-        영번쌓임조각 = 조각;
+    public void 특권쌓임공간설정(int kongakonga, int ADDRESS) {
+        영번쌓임조각 = kongakonga;
         영번쌓임주소 = ADDRESS;
     }
 

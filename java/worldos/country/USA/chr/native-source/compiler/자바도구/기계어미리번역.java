@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java ᏄᏍᏛᎢ_ᏧᎬᏩᎶᏗᏯ 파일에서 독립 ARM64 커널용 C 원문을 만든다. ᎠᏁᏢᏍᎩ JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class 번역오류 extends RuntimeException {
-        번역오류(String 설명) { super(설명); }
+        번역오류(String ᏄᏍᏛ_ᏗᎧᏃᏗ) { super(ᏄᏍᏛ_ᏗᎧᏃᏗ); }
     }
     static final class ᎦᏟᏌᏅᎯ_ᏗᎪᎵᏰᏍᎩ {
         final byte[] ᎦᏟᏌᏅᎯ;
@@ -56,8 +56,8 @@ public final class 기계어미리번역 {
             ᏗᎪᎵᏰᏍᎩ_ᏧᎬᏩᎶᏗᏯ.읽기(4);
             int 개수 = ᏗᎪᎵᏰᏍᎩ_ᏧᎬᏩᎶᏗᏯ.두바이트(); 상수종류 = new int[개수]; 상수값 = new Object[개수];
             for (int 순번 = 1; 순번 < 개수; 순번++) {
-                int 종류 = ᏗᎪᎵᏰᏍᎩ_ᏧᎬᏩᎶᏗᏯ.한바이트(); 상수종류[순번] = 종류;
-                switch (종류) {
+                int ᎢᏳᏍᏗ = ᏗᎪᎵᏰᏍᎩ_ᏧᎬᏩᎶᏗᏯ.한바이트(); 상수종류[순번] = ᎢᏳᏍᏗ;
+                switch (ᎢᏳᏍᏗ) {
                     case 1:
                         int ᏱᎦᏅᎯᏓ_ᏧᎬᏩᎶᏗᏯ = ᏗᎪᎵᏰᏍᎩ_ᏧᎬᏩᎶᏗᏯ.두바이트();
                         byte[] ᎪᏪᎸ_ᎠᎪᏙᏗ = ᏗᎪᎵᏰᏍᎩ_ᏧᎬᏩᎶᏗᏯ.읽기(ᏱᎦᏅᎯᏓ_ᏧᎬᏩᎶᏗᏯ), 길이붙인자료 = new byte[ᏱᎦᏅᎯᏓ_ᏧᎬᏩᎶᏗᏯ + 2];
@@ -71,7 +71,7 @@ public final class 기계어미리번역 {
                     case 9: case 10: case 11: case 12: case 18:
                         상수값[순번] = new int[]{ᏗᎪᎵᏰᏍᎩ_ᏧᎬᏩᎶᏗᏯ.두바이트(), ᏗᎪᎵᏰᏍᎩ_ᏧᎬᏩᎶᏗᏯ.두바이트()}; break;
                     case 15: 상수값[순번] = new int[]{ᏗᎪᎵᏰᏍᎩ_ᏧᎬᏩᎶᏗᏯ.한바이트(), ᏗᎪᎵᏰᏍᎩ_ᏧᎬᏩᎶᏗᏯ.두바이트()}; break;
-                    default: throw new 번역오류("지원하지 않는 상수 종류: " + 종류);
+                    default: throw new 번역오류("지원하지 않는 상수 ᎢᏳᏍᏗ: " + ᎢᏳᏍᏗ);
                 }
             }
             ᏗᎪᎵᏰᏍᎩ_ᏧᎬᏩᎶᏗᏯ.두바이트(); ᏚᏙᎥᎢ = ᏄᏍᏛᎢ_ᏚᏙᎥᎢ(ᏗᎪᎵᏰᏍᎩ_ᏧᎬᏩᎶᏗᏯ.두바이트());
@@ -134,10 +134,10 @@ public final class 기계어미리번역 {
         }
         return 결과;
     }
-    static String 기호(String 종류, String... 부분들) {
+    static String 기호(String ᎢᏳᏍᏗ, String... 부분들) {
         try {
             byte[] 해시 = MessageDigest.getInstance("SHA-256").digest(String.join("\0", 부분들).getBytes(StandardCharsets.UTF_8));
-            StringBuilder ᎠᎪᎵᏰᏗ = new StringBuilder("j_" + 종류 + "_");
+            StringBuilder ᎠᎪᎵᏰᏗ = new StringBuilder("j_" + ᎢᏳᏍᏗ + "_");
             for (int 순번 = 0; 순번 < 12; 순번++) ᎠᎪᎵᏰᏗ.append(String.format(Locale.ROOT, "%02x", 해시[순번] & 255));
             return ᎠᎪᎵᏰᏗ.toString();
         } catch (Exception ᎦᎵᏓᏍᏔᏅ) { throw new 번역오류(ᎦᎵᏓᏍᏔᏅ.toString()); }
@@ -155,7 +155,7 @@ public final class 기계어미리번역 {
         기계클래스 = ᎠᏉᏅᏗᎢ.equals("kernel") ? "보드" : "ᎬᏗᏍᎩ";
         for (String ᏚᏓᏅᏅᎢ : Files.readAllLines(ᎠᏓᏁᏢᎢ_ᏧᎬᏩᎶᏗᏯ.resolve("기계함수.tsv"), StandardCharsets.UTF_8)) {
             String[] 부분들 = ᏚᏓᏅᏅᎢ.split("\t", -1);
-            if (부분들.length != 4) throw new 번역오류("기계 ᏧᎸᏫᏍᏓᏁᏗᏱ_ᏧᎬᏩᎶᏗᏯ ᎦᏟᏌᏅᎯ ᎦᎵᏓᏍᏔᏅ");
+            if (부분들.length != 4) throw new 번역오류("ᎪᏢᏅᏙᏗ ᏧᎸᏫᏍᏓᏁᏗᏱ_ᏧᎬᏩᎶᏗᏯ ᎦᏟᏌᏅᎯ ᎦᎵᏓᏍᏔᏅ");
             if (부분들[0].equals(ᎠᏉᏅᏗᎢ)) 기계함수들.put(부분들[1] + 부분들[2], 부분들[3]);
         }
         for (Path ᎠᏍᏓᏩᏛᏍᏗ : ᎠᏍᏓᏩᏛᏍᏗ_ᏕᎦᏅᏅᏛ) {
@@ -256,11 +256,11 @@ public final class 기계어미리번역 {
                 분기넣기(출력, 분기들, 위치, ᎠᏓᏁᏟᏴᏍᏗᏍᎩ_ᏧᎬᏩᎶᏗᏯ, null);
             } else if (ᎤᏁᏤᎸᎩ == 172 || ᎤᏁᏤᎸᎩ == 176 || ᎤᏁᏤᎸᎩ == 177) 출력.add("return " + (ᎤᏁᏤᎸᎩ == 177 ? "0" : "POP()") + ";");
             else if (ᎤᏁᏤᎸᎩ == 178 || ᎤᏁᏤᎸᎩ == 179) {
-                함수참조 참조 = ᏄᏍᏛᎢ_ᏧᎬᏩᎶᏗᏯ.참조(ᎤᏁᏤᎸᎩ_ᎦᏟᏌᏅᎯ.두바이트()); if (!필드들.containsKey(참조)) throw new 번역오류("알 수 없는 ᏠᎨᏏ_ᏧᎬᏩᎶᏗᏯ");
+                함수참조 참조 = ᏄᏍᏛᎢ_ᏧᎬᏩᎶᏗᏯ.참조(ᎤᏁᏤᎸᎩ_ᎦᏟᏌᏅᎯ.두바이트()); if (!필드들.containsKey(참조)) throw new 번역오류("알 ᏎᏍᏗ 없는 ᏠᎨᏏ_ᏧᎬᏩᎶᏗᏯ");
                 출력.add(기호("init", 참조.ᎣᏤᎵᎢ_ᏧᎬᏩᎶᏗᏯ) + "();"); String ᏠᎨᏏ_ᏧᎬᏩᎶᏗᏯ = 기호("field", 참조.부분들());
                 출력.add(ᎤᏁᏤᎸᎩ == 178 ? "PUSH(" + ᏠᎨᏏ_ᏧᎬᏩᎶᏗᏯ + ");" : ᏠᎨᏏ_ᏧᎬᏩᎶᏗᏯ + " = POP();");
             } else if (ᎤᏁᏤᎸᎩ == 184) {
-                함수참조 참조 = ᏄᏍᏛᎢ_ᏧᎬᏩᎶᏗᏯ.참조(ᎤᏁᏤᎸᎩ_ᎦᏟᏌᏅᎯ.두바이트()); if (!함수들.containsKey(참조)) throw new 번역오류("알 수 없는 ᏧᎸᏫᏍᏓᏁᏗᏱ_ᏧᎬᏩᎶᏗᏯ");
+                함수참조 참조 = ᏄᏍᏛᎢ_ᏧᎬᏩᎶᏗᏯ.참조(ᎤᏁᏤᎸᎩ_ᎦᏟᏌᏅᎯ.두바이트()); if (!함수들.containsKey(참조)) throw new 번역오류("알 ᏎᏍᏗ 없는 ᏧᎸᏫᏍᏓᏁᏗᏱ_ᏧᎬᏩᎶᏗᏯ");
                 함수형식 호출형식 = new 함수형식(참조.서술); int 개수 = 호출형식.인수.size();
                 출력.add(기호("init", 참조.ᎣᏤᎵᎢ_ᏧᎬᏩᎶᏗᏯ) + "();"); 출력.add("if(sp < " + 개수 + ") kernel_panic(\"call stack underflow\"); sp -= " + 개수 + ";");
                 List<String> 호출인수 = new ArrayList<>(); for (int 순번 = 0; 순번 < 개수; 순번++) 호출인수.add("s[sp + " + 순번 + "]");
@@ -430,10 +430,10 @@ public final class 기계어미리번역 {
             } else if (ᎤᏁᏤᎸᎩ == 172 || ᎤᏁᏤᎸᎩ == 176 || ᎤᏁᏤᎸᎩ == 177) {
                 if (ᎤᏁᏤᎸᎩ != 177) ᏚᏓᏅᏅᎢ.add("popl %eax"); Collections.addAll(ᏚᏓᏅᏅᎢ,"leave","ret");
             } else if (ᎤᏁᏤᎸᎩ == 178 || ᎤᏁᏤᎸᎩ == 179) {
-                함수참조 참조 = ᏄᏍᏛᎢ_ᏧᎬᏩᎶᏗᏯ.참조(ᎤᏁᏤᎸᎩ_ᎦᏟᏌᏅᎯ.두바이트()); if (!필드들.containsKey(참조)) throw new 번역오류("알 수 없는 ᏠᎨᏏ_ᏧᎬᏩᎶᏗᏯ");
+                함수참조 참조 = ᏄᏍᏛᎢ_ᏧᎬᏩᎶᏗᏯ.참조(ᎤᏁᏤᎸᎩ_ᎦᏟᏌᏅᎯ.두바이트()); if (!필드들.containsKey(참조)) throw new 번역오류("알 ᏎᏍᏗ 없는 ᏠᎨᏏ_ᏧᎬᏩᎶᏗᏯ");
                 Collections.addAll(ᏚᏓᏅᏅᎢ,"call " + 기호("init",참조.ᎣᏤᎵᎢ_ᏧᎬᏩᎶᏗᏯ),(ᎤᏁᏤᎸᎩ == 178 ? "pushl " : "popl ") + 기호("field",참조.부분들()));
             } else if (ᎤᏁᏤᎸᎩ == 184) {
-                함수참조 참조 = ᏄᏍᏛᎢ_ᏧᎬᏩᎶᏗᏯ.참조(ᎤᏁᏤᎸᎩ_ᎦᏟᏌᏅᎯ.두바이트()); if (!함수들.containsKey(참조)) throw new 번역오류("알 수 없는 ᏧᎸᏫᏍᏓᏁᏗᏱ_ᏧᎬᏩᎶᏗᏯ");
+                함수참조 참조 = ᏄᏍᏛᎢ_ᏧᎬᏩᎶᏗᏯ.참조(ᎤᏁᏤᎸᎩ_ᎦᏟᏌᏅᎯ.두바이트()); if (!함수들.containsKey(참조)) throw new 번역오류("알 ᏎᏍᏗ 없는 ᏧᎸᏫᏍᏓᏁᏗᏱ_ᏧᎬᏩᎶᏗᏯ");
                 함수형식 호출형식 = new 함수형식(참조.서술); Collections.addAll(ᏚᏓᏅᏅᎢ,"call " + 기호("init",참조.ᎣᏤᎵᎢ_ᏧᎬᏩᎶᏗᏯ),"call " + 기호("method",참조.부분들()));
                 if (!호출형식.인수.isEmpty()) ᏚᏓᏅᏅᎢ.add("addl $" + 호출형식.인수.size() * 4 + ", %esp");
                 if (!호출형식.반환.equals("V")) ᏚᏓᏅᏅᎢ.add("pushl %eax");
@@ -559,13 +559,13 @@ public final class 기계어미리번역 {
                     case "--export": 내보냄.add(인수[++순번]); break;
                     case "-o": 출력경로 = Paths.get(인수[++순번]); break;
                     case "--ucn": 범용표기 = true; break;
-                    default: if (ᏧᎬᏩᎶᏗᏯ.startsWith("-")) throw new 번역오류("알 수 없는 옵션: " + ᏧᎬᏩᎶᏗᏯ); ᎠᏍᏓᏩᏛᏍᏗ_ᏕᎦᏅᏅᏛ.add(Paths.get(ᏧᎬᏩᎶᏗᏯ));
+                    default: if (ᏧᎬᏩᎶᏗᏯ.startsWith("-")) throw new 번역오류("알 ᏎᏍᏗ 없는 옵션: " + ᏧᎬᏩᎶᏗᏯ); ᎠᏍᏓᏩᏛᏍᏗ_ᏕᎦᏅᏅᏛ.add(Paths.get(ᏧᎬᏩᎶᏗᏯ));
                 }
             }
             if (Ꭵ_ᎧᏁᏉᎢᏍᏙᏗ_ᎤᏓᏓᏟ == null || 출력경로 == null || ᎠᏍᏓᏩᏛᏍᏗ_ᏕᎦᏅᏅᏛ.isEmpty()) throw new 번역오류("--entry, -o, ᏄᏍᏛᎢ_ᏧᎬᏩᎶᏗᏯ 파일이 필요합니다");
             Path ᎠᏓᏁᏢᎢ_ᏧᎬᏩᎶᏗᏯ = Paths.get(System.getProperty("jkoros.compiler.resources"));
             if (엑스대상 != null) {
-                if (!Arrays.asList("linux","kernel","user").contains(엑스대상)) throw new 번역오류("알 수 없는 ᎠᎴᏅᏗᏱ_ᎤᏁᏤᎸᎩ ᎠᏉᏅᏗᎢ");
+                if (!Arrays.asList("linux","kernel","user").contains(엑스대상)) throw new 번역오류("알 ᏎᏍᏗ 없는 ᎠᎴᏅᏗᏱ_ᎤᏁᏤᎸᎩ ᎠᏉᏅᏗᎢ");
                 엑스번역(ᎠᏍᏓᏩᏛᏍᏗ_ᏕᎦᏅᏅᏛ,엑스대상,Ꭵ_ᎧᏁᏉᎢᏍᏙᏗ_ᎤᏓᏓᏟ,내보냄,출력경로,ᎠᏓᏁᏢᎢ_ᏧᎬᏩᎶᏗᏯ); return;
             }
             String ᎦᏟᏌᏅᎯ_0201f362 = new 기계어미리번역(ᎠᏍᏓᏩᏛᏍᏗ_ᏕᎦᏅᏅᏛ, ᎠᏉᏅᏗᎢ, 낱말수, ᎠᏓᏁᏢᎢ_ᏧᎬᏩᎶᏗᏯ).생성(Ꭵ_ᎧᏁᏉᎢᏍᏙᏗ_ᎤᏓᏓᏟ, 내보냄, 범용표기);

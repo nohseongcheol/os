@@ -17,16 +17,16 @@ public final class werkskerm {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int syfer_VALUE(int karakter_VALUE) { return karakter_VALUE <= '9' ? karakter_VALUE - '0' : karakter_VALUE - 'A' + 10; }
-    static void Teks(int 가로, int Vertikaal_plaas, String Inhoud_VALUE, int 색) {
+    static void Teks(int 가로, int Vertikaal_plaas, String Inhoud_VALUE, int kleur) {
         for (int karakter_VALUE = 0; karakter_VALUE < Inhoud_VALUE.length(); karakter_VALUE++) {
             int 찾음 = -1;
-            for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == Inhoud_VALUE.charAt(karakter_VALUE)) 찾음 = 후보;
+            for (int kandidaat = 0; kandidaat < 문자들.length(); kandidaat++) if (문자들.charAt(kandidaat) == Inhoud_VALUE.charAt(karakter_VALUE)) 찾음 = kandidaat;
             if (찾음 < 0) continue;
             for (int ry_VALUE = 0; ry_VALUE < 7; ry_VALUE++) {
                 int Posisie = 찾음 * 14 + ry_VALUE * 2;
                 int bis_VALUE = syfer_VALUE(모양들.charAt(Posisie)) * 16 + syfer_VALUE(모양들.charAt(Posisie + 1));
                 for (int kolom_VALUE = 0; kolom_VALUE < 5; kolom_VALUE++) if ((bis_VALUE & (16 >> kolom_VALUE)) != 0)
-                    kern.사각형(가로 + karakter_VALUE * 12 + kolom_VALUE * 2, Vertikaal_plaas + ry_VALUE * 2, 2, 2, 색);
+                    kern.사각형(가로 + karakter_VALUE * 12 + kolom_VALUE * 2, Vertikaal_plaas + ry_VALUE * 2, 2, 2, kleur);
             }
         }
     }
@@ -43,23 +43,23 @@ public final class werkskerm {
         Teks(52, 420, "TAB SELECT  ENTER RUN  Q EXIT", 0x302018);
     }
     public static void uitvoer_bevel() {
-        if (bord.화면준비() == 0) { 단말.Skryf("GUI unavailable\n"); return; }
+        if (bord.화면준비() == 0) { rekenaarterminaal.Skryf("GUI unavailable\n"); return; }
         int seleksie_VALUE = 0;
         String stand_VALUE = "READY";
         boolean 앞줄 = 명령해석기.앞줄;
         그리기(seleksie_VALUE, stand_VALUE);
-        단말.Skryf("GUI READY: UART TAB selects, ENTER runs, Q exits\n");
+        rekenaarterminaal.Skryf("GUI READY: UART TAB selects, ENTER runs, Q exits\n");
         while (true) {
-            int 입력 = bord.직렬읽기();
-            if (입력 < 0) { bord.YIELD_SVE(); continue; }
-            if (입력 == 10 && 앞줄) { 앞줄 = false; continue; }
-            앞줄 = 입력 == 13;
-            if (입력 >= '1' && 입력 <= '5') { seleksie_VALUE = 입력 - '1'; 입력 = 13; }
-            if (입력 == 't' || 입력 == 'T') { 명령해석기.Terminaal(false); return; }
-            if (입력 == 'q' || 입력 == 'Q' || 입력 == 27) break;
-            if (입력 == 9 || 입력 == 'j') {
-                seleksie_VALUE = (seleksie_VALUE + 1) % 5; 그리기(seleksie_VALUE, stand_VALUE); 단말.Skryf("GUI FOCUS "); 단말.수(seleksie_VALUE); 단말.문자(10);
-            } else if (입력 == 13 || 입력 == 10) {
+            int toevoer = bord.직렬읽기();
+            if (toevoer < 0) { bord.YIELD_SVE(); continue; }
+            if (toevoer == 10 && 앞줄) { 앞줄 = false; continue; }
+            앞줄 = toevoer == 13;
+            if (toevoer >= '1' && toevoer <= '5') { seleksie_VALUE = toevoer - '1'; toevoer = 13; }
+            if (toevoer == 't' || toevoer == 'T') { 명령해석기.Terminaal(false); return; }
+            if (toevoer == 'q' || toevoer == 'Q' || toevoer == 27) break;
+            if (toevoer == 9 || toevoer == 'j') {
+                seleksie_VALUE = (seleksie_VALUE + 1) % 5; 그리기(seleksie_VALUE, stand_VALUE); rekenaarterminaal.Skryf("GUI FOCUS "); rekenaarterminaal.aantal(seleksie_VALUE); rekenaarterminaal.문자(10);
+            } else if (toevoer == 13 || toevoer == 10) {
                 if (seleksie_VALUE == 4) { 명령해석기.Terminaal(false); return; }
                 int maatreël;
                 if (seleksie_VALUE < 2) maatreël = bord.ry_gebruiker_program(seleksie_VALUE == 0 ? 0 : 9);
@@ -69,10 +69,10 @@ public final class werkskerm {
                 } else maatreël = 명령해석기.예제실행(12, "hello.py");
                 stand_VALUE = maatreël != 0 ? "PROGRAM FAILED" : seleksie_VALUE == 0 ? "C++ FILE OK" : seleksie_VALUE == 1 ? "UDP LOOPBACK OK" : seleksie_VALUE == 2 ? "JAVA OK" : "MICROPYTHON OK";
                 그리기(seleksie_VALUE, stand_VALUE);
-                단말.Skryf("GUI ACTION "); 단말.수(seleksie_VALUE); 단말.Skryf(" RESULT "); 단말.수(maatreël); 단말.문자(10);
+                rekenaarterminaal.Skryf("GUI ACTION "); rekenaarterminaal.aantal(seleksie_VALUE); rekenaarterminaal.Skryf(" RESULT "); rekenaarterminaal.aantal(maatreël); rekenaarterminaal.문자(10);
             }
         }
         kern.화면();
-        단말.Skryf("GUI EXIT\n");
+        rekenaarterminaal.Skryf("GUI EXIT\n");
     }
 }

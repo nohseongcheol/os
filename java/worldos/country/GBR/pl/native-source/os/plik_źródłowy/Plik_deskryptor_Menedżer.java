@@ -296,12 +296,12 @@ public final class Plik_deskryptor_Menedżer {
         }
         int WYNIK = Automatyczny_BIND(deskryptor_WARTOŚĆ);
         if (WYNIK < 0) return WYNIK;
-        int Uruchom_2 = urządzenie_WARTOŚĆ.밀리초();
+        int Uruchom_2 = urządzenie_WARTOŚĆ.milisekunda();
         while (true) {
             WYNIK = sieć_Stos.odbierać(sieć_uchwyt[deskryptor_WARTOŚĆ], transfer_dane, 1024, 0);
             if (WYNIK != -11) break;
             if ((Ustawienia & 64) != 0 || (otwarty_Ustawienia[deskryptor_WARTOŚĆ] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[deskryptor_WARTOŚĆ] > 0 && urządzenie_WARTOŚĆ.밀리초() - Uruchom_2 >= 수신대기밀리초[deskryptor_WARTOŚĆ]) return -11;
+            if (수신대기밀리초[deskryptor_WARTOŚĆ] > 0 && urządzenie_WARTOŚĆ.milisekunda() - Uruchom_2 >= 수신대기밀리초[deskryptor_WARTOŚĆ]) return -11;
             if (urządzenie_WARTOŚĆ.사용자남은밀리초() <= 10) return -11;
             urządzenie_WARTOŚĆ.잠시양보();
         }
@@ -326,11 +326,11 @@ public final class Plik_deskryptor_Menedżer {
         wykonanie_Menedżer.zapis_identyfikator(długość_ADRES, 16);
         return 0;
     }
-    static int set_odbierać_TIMEOUT(int deskryptor_wpis, int 밀리초) {
+    static int set_odbierać_TIMEOUT(int deskryptor_wpis, int milisekunda) {
         int deskryptor_WARTOŚĆ = uczestnik_deskryptor(deskryptor_wpis);
         if (deskryptor_WARTOŚĆ < 0) return deskryptor_WARTOŚĆ;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[deskryptor_WARTOŚĆ] = 밀리초;
+        if (milisekunda < 0 || milisekunda > 2000) return -22;
+        수신대기밀리초[deskryptor_WARTOŚĆ] = milisekunda;
         return 0;
     }
 }

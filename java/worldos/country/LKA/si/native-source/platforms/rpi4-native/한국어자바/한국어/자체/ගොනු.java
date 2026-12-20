@@ -9,9 +9,9 @@ public final class ගොනු {
         try {
         FileInputStream දහර_අගය = new FileInputStream(නම);
         try {
-            byte[] 임시 = new byte[16384]; int 수 = 0, අගය;
-            while ((අගය = දහර_අගය.read()) != -1) { if (수 == 임시.length) throw new 입출력예외("ගොනු ප්_රමාණය 제한"); 임시[수++] = (byte)අගය; }
-            byte[] 결과 = new byte[수]; System.arraycopy(임시, 0, 결과, 0, 수); return 결과;
+            byte[] 임시 = new byte[16384]; int අංක = 0, අගය;
+            while ((අගය = දහර_අගය.read()) != -1) { if (අංක == 임시.length) throw new 입출력예외("ගොනු ප්_රමාණය 제한"); 임시[අංක++] = (byte)අගය; }
+            byte[] 결과 = new byte[අංක]; System.arraycopy(임시, 0, 결과, 0, අංක); return 결과;
         } finally { දහර_අගය.close(); }
         } catch (java.io.IOException දෝෂය) { throw 예외변환.ආදාන_ප්_රතිදාන(දෝෂය); }
         catch (RuntimeException දෝෂය) { throw 예외변환.ක්_රියාත්මක_කරන්න_විධානය(දෝෂය); }

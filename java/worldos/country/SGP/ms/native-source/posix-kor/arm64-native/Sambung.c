@@ -11,74 +11,74 @@ extern int32_t jfs_unlink(void);
 extern int32_t jfs_truncate(int32_t, int32_t);
 extern int32_t jfs_size(int32_t);
 
-static int result(int value) {
-    if (value < 0) { 오류번호 = -value; return -1; }
-    return value;
+static int result(int VALUE) {
+    if (VALUE < 0) { 오류번호 = -VALUE; return -1; }
+    return VALUE;
 }
-static int path_set(const char *path) {
-    if (!path) return result(-14);
-    size_t length = 0;
-    while (length < 64 && path[length]) length++;
-    if (result(jfs_path_start((int32_t)length)) < 0) return -1;
-    for (size_t i = 0; i < length; i++)
-        if (result(jfs_path_byte(i, (unsigned char)path[i])) < 0) return -1;
+static int hantarLaluanKeKernel(const char *LALUAN) {
+    if (!LALUAN) return result(-14);
+    size_t kepanjangan_VALUE = 0;
+    while (kepanjangan_VALUE < 64 && LALUAN[kepanjangan_VALUE]) kepanjangan_VALUE++;
+    if (result(jfs_path_start((int32_t)kepanjangan_VALUE)) < 0) return -1;
+    for (size_t subskrip_VALUE = 0; subskrip_VALUE < kepanjangan_VALUE; subskrip_VALUE++)
+        if (result(jfs_path_byte(subskrip_VALUE, (unsigned char)LALUAN[subskrip_VALUE])) < 0) return -1;
     return 0;
 }
-int pk_open(const char *path, int flags, ...) {
+int buka_fail(const char *LALUAN, int buka_Seting, ...) {
     // 현재 파일에는 keizinan 메타데이터가 없다. 가변 mode 인수는 저장하지 않는다.
-    if (path_set(path) < 0) return -1;
-    return result(jfs_open(flags));
+    if (hantarLaluanKeKernel(LALUAN) < 0) return -1;
+    return result(jfs_open(buka_Seting));
 }
-입출력결과형 pk_read(int fd, void *buffer, size_t count) {
-    if (count > INTPTR_MAX) return result(-22);
-    if (!buffer && count) return result(-14);
-    if (!count) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
-    unsigned char *p = buffer;
-    size_t done = 0;
-    while (done < count) {
-        int value = jfs_read(fd);
-        if (value < 0) return done ? (입출력결과형)done : result(value);
-        if (value == 256) break;
-        p[done++] = value;
+입출력결과형 파일자료읽기(int fd, void *data, size_t bait_COUNT) {
+    if (bait_COUNT > INTPTR_MAX) return result(-22);
+    if (!data && bait_COUNT) return result(-14);
+    if (!bait_COUNT) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
+    unsigned char *data_jawatan = data;
+    size_t Selesai_COUNT = 0;
+    while (Selesai_COUNT < bait_COUNT) {
+        int VALUE = jfs_read(fd);
+        if (VALUE < 0) return Selesai_COUNT ? (입출력결과형)Selesai_COUNT : result(VALUE);
+        if (VALUE == 256) break;
+        data_jawatan[Selesai_COUNT++] = VALUE;
     }
-    return done;
+    return Selesai_COUNT;
 }
-입출력결과형 pk_write(int fd, const void *buffer, size_t count) {
-    if (count > INTPTR_MAX) return result(-22);
-    if (!buffer && count) return result(-14);
-    if (!count) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
-    const unsigned char *p = buffer;
-    size_t done = 0;
-    while (done < count) {
-        int value = jfs_write(fd, p[done]);
-        if (value < 0) return done ? (입출력결과형)done : result(value);
-        done++;
+입출력결과형 tulis_fail_data(int fd, const void *data, size_t bait_COUNT) {
+    if (bait_COUNT > INTPTR_MAX) return result(-22);
+    if (!data && bait_COUNT) return result(-14);
+    if (!bait_COUNT) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
+    const unsigned char *data_jawatan = data;
+    size_t Selesai_COUNT = 0;
+    while (Selesai_COUNT < bait_COUNT) {
+        int VALUE = jfs_write(fd, data_jawatan[Selesai_COUNT]);
+        if (VALUE < 0) return Selesai_COUNT ? (입출력결과형)Selesai_COUNT : result(VALUE);
+        Selesai_COUNT++;
     }
-    return done;
+    return Selesai_COUNT;
 }
-int pk_close(int fd) { return result(jfs_close(fd)); }
-fail_Ofset_TYPE pk_lseek(int fd, fail_Ofset_TYPE offset, int origin) {
-    if (offset < -16384 || offset > 16384) return result(-22);
-    return result(jfs_seek(fd, (int32_t)offset, origin));
+int Tutup_fail(int fd) { return result(jfs_close(fd)); }
+fail_Ofset_TYPE cari_fail(int fd, fail_Ofset_TYPE Ofset_VALUE, int origin) {
+    if (Ofset_VALUE < -16384 || Ofset_VALUE > 16384) return result(-22);
+    return result(jfs_seek(fd, (int32_t)Ofset_VALUE, origin));
 }
-int pk_unlink(const char *path) { return path_set(path) < 0 ? -1 : result(jfs_unlink()); }
-int pk_ftruncate(int fd, fail_Ofset_TYPE size) {
-    if (size < 0 || size > 16384) return result(-22);
-    return result(jfs_truncate(fd, (int32_t)size));
+int alih_keluar_fail_pemasukan_nama(const char *LALUAN) { return hantarLaluanKeKernel(LALUAN) < 0 ? -1 : result(jfs_unlink()); }
+int set_fail_kepanjangan(int fd, fail_Ofset_TYPE Saiz) {
+    if (Saiz < 0 || Saiz > 16384) return result(-22);
+    return result(jfs_truncate(fd, (int32_t)Saiz));
 }
-int pk_fsync(int fd) {
+int lakukan_storan_fail(int fd) {
     if (result(jfs_size(fd)) < 0) return -1;
     return result(-38); // ENOSYS: RAM 내용이 디스크에 저장되었다고 FALSE_VALUE 응답하지 않는다.
 }
-int pk_size(int fd) { return result(jfs_size(fd)); }
+int saiz_fail(int fd) { return result(jfs_size(fd)); }
 
 /* Fail 함수도 독립된 Melayu fungsi_VALUE 심볼로 제공한다. */
-int buka_fail(const char *LALUAN,int kaedah_mod,...) { return pk_open(LALUAN,kaedah_mod); }
-입출력결과형 파일자료읽기(int Fail,void *data,size_t item_COUNT) { return pk_read(Fail,data,item_COUNT); }
-입출력결과형 tulis_fail_data(int Fail,const void *data,size_t item_COUNT) { return pk_write(Fail,data,item_COUNT); }
-int Tutup_fail(int Fail) { return pk_close(Fail); }
-fail_Ofset_TYPE cari_fail(int Fail,fail_Ofset_TYPE 거리,int projek_akar) { return pk_lseek(Fail,거리,projek_akar); }
-int alih_keluar_fail_pemasukan_nama(const char *LALUAN) { return pk_unlink(LALUAN); }
-int set_fail_kepanjangan(int Fail,fail_Ofset_TYPE Saiz) { return pk_ftruncate(Fail,Saiz); }
-int lakukan_storan_fail(int Fail) { return pk_fsync(Fail); }
-int saiz_fail(int Fail) { return pk_size(Fail); }
+int pk_open(const char *LALUAN,int kaedah_mod,...) { return buka_fail(LALUAN,kaedah_mod); }
+입출력결과형 pk_read(int Fail,void *data,size_t item_COUNT) { return 파일자료읽기(Fail,data,item_COUNT); }
+입출력결과형 pk_write(int Fail,const void *data,size_t item_COUNT) { return tulis_fail_data(Fail,data,item_COUNT); }
+int pk_close(int Fail) { return Tutup_fail(Fail); }
+fail_Ofset_TYPE pk_lseek(int Fail,fail_Ofset_TYPE jarak,int projek_akar) { return cari_fail(Fail,jarak,projek_akar); }
+int pk_unlink(const char *LALUAN) { return alih_keluar_fail_pemasukan_nama(LALUAN); }
+int pk_ftruncate(int Fail,fail_Ofset_TYPE Saiz) { return set_fail_kepanjangan(Fail,Saiz); }
+int pk_fsync(int Fail) { return lakukan_storan_fail(Fail); }
+int pk_size(int Fail) { return saiz_fail(Fail); }

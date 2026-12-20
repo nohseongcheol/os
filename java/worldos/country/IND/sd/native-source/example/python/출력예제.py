@@ -1,3 +1,3 @@
-from 한국어 import 출력
-출력("PYTHON 출력: sd 😀")
-출력(6 * 7)
+from 한국어 import آئوٽ_پٽ
+آئوٽ_پٽ("PYTHON آئوٽ_پٽ: sd 😀")
+آئوٽ_پٽ(6 * 7)

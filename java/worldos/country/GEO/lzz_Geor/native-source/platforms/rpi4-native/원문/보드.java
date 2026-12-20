@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** ARM64 기계 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
+/** ARM64 მანგანა 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class 보드 {
     public static native int 표시화소읽기(int 가로, int 세로);
     public static native void 표시화소쓰기(int 가로, int 세로, int 색);

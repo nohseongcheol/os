@@ -14,11 +14,11 @@ public final class SystemCalls {
     public static RandomAccessFile Aç(String Ýol, String mode) throws IOException {
         return new RandomAccessFile(Ýol, mode);
     }
-    public static int Oka(RandomAccessFile Faýl, byte[] data) throws IOException {
-        return Faýl.read(data);
+    public static int Oka(RandomAccessFile Faýl, byte[] maglumat) throws IOException {
+        return Faýl.read(maglumat);
     }
-    public static void Ýaz(RandomAccessFile Faýl, byte[] data) throws IOException {
-        Faýl.write(data);
+    public static void Ýaz(RandomAccessFile Faýl, byte[] maglumat) throws IOException {
+        Faýl.write(maglumat);
     }
     public static void seek(RandomAccessFile Faýl, long position) throws IOException {
         Faýl.seek(position);
@@ -46,7 +46,7 @@ public final class SystemCalls {
         thread.start();
         return thread;
     }
-    public static Process execute(List<String> command) throws IOException {
-        return new ProcessBuilder(command).start();
+    public static Process execute(List<String> buýruk) throws IOException {
+        return new ProcessBuilder(buýruk).start();
     }
 }

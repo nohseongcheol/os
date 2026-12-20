@@ -9,7 +9,7 @@ from 사용자통신시험 import виртуалдык_машина, Турга�
 from 자바시험 import түзөтүү_маани, 게스트파일
 
 def аткаруу_буйрук():
-    결과 = {}
+    натыйжа = {}
     Булак = (Турган_жери.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
     for 종류 in ('elf', 'iso'):
         машина = виртуалдык_машина(Турган_жери / ('build/kernel.' + 종류), 종류, Желе_маани=False)
@@ -38,11 +38,11 @@ public class FileDemo {
             машина.Команда('javac FileDemo.java', ['Exit: 0'])
             машина.Команда('java FileDemo', ['FileNotFoundException', 'Exit: 1'])
             машина.Команда('run hello recovered', ['Exit: 0'])
-            결과[종류] = машина.жазуу_катар.decode('utf-8', 'replace')
+            натыйжа[종류] = машина.жазуу_катар.decode('utf-8', 'replace')
         finally:
             машина.Жабуу()
         print('PASS:', 종류, '게스트 Java Файл 생성/이어쓰기/байт_маани/EOF/닫힘/натыйжасыз_маани/OpenJDK 교차 аткаруу_буйрук', flush=True)
-    (Турган_жери / 'build/자바파일시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+    (Турган_жери / 'build/자바파일시험.json').write_text(json.dumps(натыйжа, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':
     аткаруу_буйрук()

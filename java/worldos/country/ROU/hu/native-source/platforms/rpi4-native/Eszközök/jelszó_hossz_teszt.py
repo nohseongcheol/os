@@ -28,8 +28,8 @@ def Futtatás():
             def ír_Gépház(adat):
                 Gépház_Fájl.write_text(json.dumps(adat, ensure_ascii=False) + '\n')
                 Gépház_Fájl.chmod(0o600)
-            def igazol_Gépház(felület, 화면):
-                ír_Gépház({'user': 'user', 'ssh_password': felület, 'vnc_password': 화면})
+            def igazol_Gépház(felület, képernyő):
+                ír_Gépház({'user': 'user', 'ssh_password': felület, 'vnc_password': képernyő})
                 원본 = Gépház_Fájl.read_bytes()
                 Előkészítés(teszt_munkaterület)
                 assert Gépház_Fájl.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def Futtatás():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (Gépház_útvonal / 'Profil.h').stat().st_mode & 0o777 == 0o600
-            for felület, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for felület, képernyő in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                igazol_Gépház(felület, 화면)
+                igazol_Gépház(felület, képernyő)
             jelent_ÉRTÉK['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for módosítás_ÉRTÉK, bejegyzés_ÉRTÉK in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,9 +61,9 @@ def Futtatás():
             def végrehajt_parancs(Argumentumok, LOG_REKORD):
                 subprocess.run(list(map(str, Argumentumok)), cwd=str(teendő_gyök), stdout=LOG_REKORD,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for Név, felület, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for Név, felület, képernyő in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + Név, flush=True)
-                igazol_Gépház(felület, 화면)
+                igazol_Gépház(felület, képernyő)
                 KR = Kimenet / Név
                 KR.mkdir(exist_ok=True)
                 with (KR / 'build.log').open('wb') as LOG_REKORD:

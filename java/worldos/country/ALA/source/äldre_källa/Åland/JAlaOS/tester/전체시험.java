@@ -98,7 +98,7 @@ public final class 전체시험 {
         verifiera(호출.접근가능("tester", 1) == -13, "köra_kommando behörighet_värde avvisa_värde");
         verifiera(호출.UID() == 0 && 호출.GID() == 0, "사용자와 무리 identifierare_värde");
         verifiera("/".equals(호출.aktuellt_uppgiftslista(2)) && 호출.byta_uppgiftslista("/") == 0, "aktuellt_objekt 작업 post_ange");
-        verifiera(호출.informationsteknik_Terminal(överordnad_värde, 1), "표준 utmatningsposition 단말");
+        verifiera(호출.informationsteknik_Terminal(överordnad_värde, 1), "표준 utmatningsposition terminal");
         verifiera("JAlaOS".equals(호출.System_Detaljer().System_namn()), "operativsystem_värde msinfo32_exe");
     }
 

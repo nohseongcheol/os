@@ -6,7 +6,7 @@ public final class ağ_Araçlar {
     private ağ_Araçlar() {
     }
 
-    public static int 큰순서짧은정수(byte[] veri, int konum) {
+    public static int büyükUçluKısaTamsayı(byte[] veri, int konum) {
         çek_aralık(veri, konum, 2);
         return ((veri[konum] & 0xff) << 8) | (veri[konum + 1] & 0xff);
     }
@@ -22,13 +22,13 @@ public final class ağ_Araçlar {
     public static int bulut_sağlama_toplamı(byte[] veri, int çalıştır, int süre_değer) {
         çek_aralık(veri, çalıştır, süre_değer);
         long SUM_değer = 0;
-        int 끝 = çalıştır + süre_değer;
+        int sonlanış = çalıştır + süre_değer;
         int konum = çalıştır;
-        while (konum + 1 < 끝) {
-            SUM_değer += 큰순서짧은정수(veri, konum);
+        while (konum + 1 < sonlanış) {
+            SUM_değer += büyükUçluKısaTamsayı(veri, konum);
             konum += 2;
         }
-        if (konum < 끝) {
+        if (konum < sonlanış) {
             SUM_değer += (veri[konum] & 0xff) << 8;
         }
         while ((SUM_değer >>> 16) != 0) {
@@ -45,7 +45,7 @@ public final class ağ_Araçlar {
         if (!bilgi_teknolojisi_Ethernet_kare(veri)) {
             throw new IllegalArgumentException("이더넷 틀이 너무 짧습니다.");
         }
-        return 큰순서짧은정수(veri, 12);
+        return büyükUçluKısaTamsayı(veri, 12);
     }
 
     public static boolean bilgi_teknolojisi_FFF_4_protokol(byte[] veri, int konum) {

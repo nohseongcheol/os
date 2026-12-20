@@ -5,7 +5,7 @@ public final class 파일서술자관리 {
     static final int funda_bhala_iflegi = 2, yila_ufako_nkcukacha = 64, 독점생성 = 128, susa_i_TOC = 512;
     static final int 이어쓰기 = 1024, 기다리지않기 = 2048, 실행시닫기 = 524288;
     static int[] vula_isibambi = new int[서술자한도], 서술자설정 = new int[서술자한도];
-    static int[] 종류 = new int[서술자한도], ithagethi = new int[서술자한도];
+    static int[] udidi = new int[서술자한도], ithagethi = new int[서술자한도];
     static int[] 파일위치 = new int[서술자한도], vula_Iisetingi = new int[서술자한도], 참조수 = new int[서술자한도];
     static int[] Inethiwekhi_isibambi = new int[서술자한도], 수신대기밀리초 = new int[서술자한도];
     static int[] indlela_igama = new int[64], gqithisela_iingcombolo = new int[1024];
@@ -24,7 +24,7 @@ public final class 파일서술자관리 {
     }
     static int Nxulumanisa(int 서술자, int 기술, int 파일종류, int ifayile_ithagethi, int Imimiselo) {
         vula_isibambi[서술자] = 기술 + 1; 서술자설정[서술자] = (Imimiselo & 실행시닫기) != 0 ? 1 : 0;
-        종류[기술] = 파일종류; ithagethi[기술] = ifayile_ithagethi; 참조수[기술] = 1;
+        udidi[기술] = 파일종류; ithagethi[기술] = ifayile_ithagethi; 참조수[기술] = 1;
         vula_Iisetingi[기술] = Imimiselo & (3 | 이어쓰기 | 기다리지않기); 파일위치[기술] = 0;
         Inethiwekhi_isibambi[기술] = 0; 수신대기밀리초[기술] = 0;
         return 서술자;
@@ -42,19 +42,19 @@ public final class 파일서술자관리 {
         vula_isibambi[서술자] = 0; 서술자설정[서술자] = 0;
         참조수[기술]--;
         if (참조수[기술] == 0) {
-            if (종류[기술] == 2) imemori_uhlobo_loseto_lwefayile.열림수[ithagethi[기술]]--;
-            if (종류[기술] == 3 && Inethiwekhi_isibambi[기술] != 0) Inethiwekhi_fumba.Vala(Inethiwekhi_isibambi[기술]);
-            종류[기술] = 0;
+            if (udidi[기술] == 2) imemori_uhlobo_loseto_lwefayile.열림수[ithagethi[기술]]--;
+            if (udidi[기술] == 3 && Inethiwekhi_isibambi[기술] != 0) Inethiwekhi_fumba.Vala(Inethiwekhi_isibambi[기술]);
+            udidi[기술] = 0;
         }
         return 0;
     }
     // C 경로는 NUL 끝 ibhayithi_ixabiso 문자열이다. 루트의 한 이름만 지원한다.
     static int 경로읽기(int idilesi) {
         if (!실행관리.ikliphu(idilesi, 1)) return -14;
-        int 위치 = isixhobo_ixabiso.기억읽기(idilesi) == '/' ? 1 : 0;
+        int Indawo = isixhobo_ixabiso.기억읽기(idilesi) == '/' ? 1 : 0;
         for (int ubude_ixabiso = 0; ubude_ixabiso < 64; ubude_ixabiso++) {
-            if (!실행관리.ikliphu(idilesi + 위치 + ubude_ixabiso, 1)) return -14;
-            int ixabiso = isixhobo_ixabiso.기억읽기(idilesi + 위치 + ubude_ixabiso);
+            if (!실행관리.ikliphu(idilesi + Indawo + ubude_ixabiso, 1)) return -14;
+            int ixabiso = isixhobo_ixabiso.기억읽기(idilesi + Indawo + ubude_ixabiso);
             indlela_igama[ubude_ixabiso] = ixabiso;
             if (ixabiso == 0) return ubude_ixabiso == 0 ? -2 : (imemori_uhlobo_loseto_lwefayile.jonga_igama(indlela_igama, ubude_ixabiso) ? ubude_ixabiso : -22);
             if (ixabiso == '/') return -20;
@@ -88,8 +88,8 @@ public final class 파일서술자관리 {
         if (ubude_ixabiso < 0) return -22;
         if (ubude_ixabiso == 0) return 0;
         if (!실행관리.ikliphu(iingcombolo_idilesi, ubude_ixabiso)) return -14;
-        if (종류[기술] == 3) return 자료전문받기(서술자, iingcombolo_idilesi, ubude_ixabiso, 0, 0);
-        if (종류[기술] == 1) {
+        if (udidi[기술] == 3) return 자료전문받기(서술자, iingcombolo_idilesi, ubude_ixabiso, 0, 0);
+        if (udidi[기술] == 1) {
             int 받은수 = 0;
             while (받은수 < ubude_ixabiso) {
                 int ixabiso = 문자단말.직렬읽기();
@@ -105,10 +105,10 @@ public final class 파일서술자관리 {
             }
             return 받은수;
         }
-        int iFayili = ithagethi[기술], 위치 = 파일위치[기술];
-        if (위치 >= imemori_uhlobo_loseto_lwefayile.isayizi_uludwe[iFayili]) return 0;
-        if (ubude_ixabiso > imemori_uhlobo_loseto_lwefayile.isayizi_uludwe[iFayili] - 위치) ubude_ixabiso = imemori_uhlobo_loseto_lwefayile.isayizi_uludwe[iFayili] - 위치;
-        int 원본주소 = isixhobo_ixabiso.ifayile_imemori() + iFayili * imemori_uhlobo_loseto_lwefayile.최대크기 + 위치;
+        int iFayili = ithagethi[기술], Indawo = 파일위치[기술];
+        if (Indawo >= imemori_uhlobo_loseto_lwefayile.isayizi_uludwe[iFayili]) return 0;
+        if (ubude_ixabiso > imemori_uhlobo_loseto_lwefayile.isayizi_uludwe[iFayili] - Indawo) ubude_ixabiso = imemori_uhlobo_loseto_lwefayile.isayizi_uludwe[iFayili] - Indawo;
+        int 원본주소 = isixhobo_ixabiso.ifayile_imemori() + iFayili * imemori_uhlobo_loseto_lwefayile.최대크기 + Indawo;
         for (int indeksa = 0; indeksa < ubude_ixabiso; indeksa++) isixhobo_ixabiso.bhala_imemori(iingcombolo_idilesi + indeksa, isixhobo_ixabiso.기억읽기(원본주소 + indeksa));
         파일위치[기술] += ubude_ixabiso;
         return ubude_ixabiso;
@@ -119,8 +119,8 @@ public final class 파일서술자관리 {
         if (ubude_ixabiso < 0) return -22;
         if (ubude_ixabiso == 0) return 0;
         if (!실행관리.ikliphu(iingcombolo_idilesi, ubude_ixabiso)) return -14;
-        if (종류[기술] == 3) return -89; // 연결하지 않은 자료전문 종단점에는 indawo_ekuyiwa_kuyo_ixabiso 주소가 필요하다.
-        if (종류[기술] == 1) {
+        if (udidi[기술] == 3) return -89; // 연결하지 않은 자료전문 종단점에는 indawo_ekuyiwa_kuyo_ixabiso 주소가 필요하다.
+        if (udidi[기술] == 1) {
             if (ubude_ixabiso > 16384) ubude_ixabiso = 16384;
             for (int indeksa = 0; indeksa < ubude_ixabiso; indeksa++) {
                 int ixabiso = isixhobo_ixabiso.기억읽기(iingcombolo_idilesi + indeksa);
@@ -129,20 +129,20 @@ public final class 파일서술자관리 {
             return ubude_ixabiso;
         }
         int iFayili = ithagethi[기술], Ubukhulu = imemori_uhlobo_loseto_lwefayile.isayizi_uludwe[iFayili];
-        int 위치 = (vula_Iisetingi[기술] & 이어쓰기) != 0 ? Ubukhulu : 파일위치[기술];
-        if (위치 >= imemori_uhlobo_loseto_lwefayile.최대크기) return -27;
-        if (ubude_ixabiso > imemori_uhlobo_loseto_lwefayile.최대크기 - 위치) ubude_ixabiso = imemori_uhlobo_loseto_lwefayile.최대크기 - 위치;
+        int Indawo = (vula_Iisetingi[기술] & 이어쓰기) != 0 ? Ubukhulu : 파일위치[기술];
+        if (Indawo >= imemori_uhlobo_loseto_lwefayile.최대크기) return -27;
+        if (ubude_ixabiso > imemori_uhlobo_loseto_lwefayile.최대크기 - Indawo) ubude_ixabiso = imemori_uhlobo_loseto_lwefayile.최대크기 - Indawo;
         int indawo_ekuyiwa_kuyo_idilesi = isixhobo_ixabiso.ifayile_imemori() + iFayili * imemori_uhlobo_loseto_lwefayile.최대크기;
-        for (int indeksa = Ubukhulu; indeksa < 위치; indeksa++) isixhobo_ixabiso.bhala_imemori(indawo_ekuyiwa_kuyo_idilesi + indeksa, 0);
-        for (int indeksa = 0; indeksa < ubude_ixabiso; indeksa++) isixhobo_ixabiso.bhala_imemori(indawo_ekuyiwa_kuyo_idilesi + 위치 + indeksa, isixhobo_ixabiso.기억읽기(iingcombolo_idilesi + indeksa));
-        파일위치[기술] = 위치 + ubude_ixabiso;
-        if (위치 + ubude_ixabiso > Ubukhulu) imemori_uhlobo_loseto_lwefayile.isayizi_uludwe[iFayili] = 위치 + ubude_ixabiso;
+        for (int indeksa = Ubukhulu; indeksa < Indawo; indeksa++) isixhobo_ixabiso.bhala_imemori(indawo_ekuyiwa_kuyo_idilesi + indeksa, 0);
+        for (int indeksa = 0; indeksa < ubude_ixabiso; indeksa++) isixhobo_ixabiso.bhala_imemori(indawo_ekuyiwa_kuyo_idilesi + Indawo + indeksa, isixhobo_ixabiso.기억읽기(iingcombolo_idilesi + indeksa));
+        파일위치[기술] = Indawo + ubude_ixabiso;
+        if (Indawo + ubude_ixabiso > Ubukhulu) imemori_uhlobo_loseto_lwefayile.isayizi_uludwe[iFayili] = Indawo + ubude_ixabiso;
         return ubude_ixabiso;
     }
     static int khangela_ifayile(int 서술자, int Ukulinganisa_ixabiso, int 기준) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        if (종류[기술] != 2) return -29;
+        if (udidi[기술] != 2) return -29;
         if (기준 < 0 || 기준 > 2) return -22;
         int Ngasemva_ixabiso = 기준 == 0 ? 0 : (기준 == 1 ? 파일위치[기술] : imemori_uhlobo_loseto_lwefayile.isayizi_uludwe[ithagethi[기술]]);
         if (Ukulinganisa_ixabiso > 0 && Ngasemva_ixabiso > 2147483647 - Ukulinganisa_ixabiso) return -75;
@@ -171,7 +171,7 @@ public final class 파일서술자관리 {
     static int isethi_ifayile_ubude(int 서술자, int ubude_ixabiso) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        if (종류[기술] != 2 || (vula_Iisetingi[기술] & 3) == 0 || ubude_ixabiso < 0) return -22;
+        if (udidi[기술] != 2 || (vula_Iisetingi[기술] & 3) == 0 || ubude_ixabiso < 0) return -22;
         if (ubude_ixabiso > imemori_uhlobo_loseto_lwefayile.최대크기) return -27;
         int iFayili = ithagethi[기술], idilesi = isixhobo_ixabiso.ifayile_imemori() + iFayili * imemori_uhlobo_loseto_lwefayile.최대크기;
         for (int indeksa = imemori_uhlobo_loseto_lwefayile.isayizi_uludwe[iFayili]; indeksa < ubude_ixabiso; indeksa++) isixhobo_ixabiso.bhala_imemori(idilesi + indeksa, 0);
@@ -183,12 +183,12 @@ public final class 파일서술자관리 {
         if (기술 < 0) return -9;
         if (!실행관리.ikliphu(idilesi, 48)) return -14;
         for (int indeksa = 0; indeksa < 12; indeksa++) 실행관리.수쓰기(idilesi + indeksa * 4, 0);
-        int iFayili = ithagethi[기술], Ubukhulu = 종류[기술] == 2 ? imemori_uhlobo_loseto_lwefayile.isayizi_uludwe[iFayili] : 0;
-        int 허가 = 종류[기술] == 2 ? imemori_uhlobo_loseto_lwefayile.허가들[iFayili] : 438;
+        int iFayili = ithagethi[기술], Ubukhulu = udidi[기술] == 2 ? imemori_uhlobo_loseto_lwefayile.isayizi_uludwe[iFayili] : 0;
+        int 허가 = udidi[기술] == 2 ? imemori_uhlobo_loseto_lwefayile.허가들[iFayili] : 438;
         실행관리.수쓰기(idilesi, 1);
-        실행관리.수쓰기(idilesi + 4, 종류[기술] == 2 ? iFayili + 1 : 100 + 기술);
-        실행관리.수쓰기(idilesi + 8, (종류[기술] == 2 ? 32768 : (종류[기술] == 1 ? 8192 : 49152)) | 허가);
-        실행관리.수쓰기(idilesi + 12, 종류[기술] == 2 && imemori_uhlobo_loseto_lwefayile.이름들[iFayili * 64] == 0 ? 0 : 1);
+        실행관리.수쓰기(idilesi + 4, udidi[기술] == 2 ? iFayili + 1 : 100 + 기술);
+        실행관리.수쓰기(idilesi + 8, (udidi[기술] == 2 ? 32768 : (udidi[기술] == 1 ? 8192 : 49152)) | 허가);
+        실행관리.수쓰기(idilesi + 12, udidi[기술] == 2 && imemori_uhlobo_loseto_lwefayile.이름들[iFayili * 64] == 0 ? 0 : 1);
         실행관리.수쓰기(idilesi + 28, Ubukhulu); 실행관리.수쓰기(idilesi + 32, 512);
         실행관리.수쓰기(idilesi + 36, (Ubukhulu + 511) / 512);
         return 0;
@@ -217,7 +217,7 @@ public final class 파일서술자관리 {
     static int 종단점기술(int 서술자) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        return 종류[기술] == 3 ? 기술 : -88;
+        return udidi[기술] == 3 ? 기술 : -88;
     }
     static int idilesi_32(int idilesi) {
         return isixhobo_ixabiso.기억읽기(idilesi) << 24 | isixhobo_ixabiso.기억읽기(idilesi + 1) << 16
@@ -257,8 +257,8 @@ public final class 파일서술자관리 {
         if (ubude_ixabiso < 0 || ubude_ixabiso > 1024) return -90;
         if (ubude_ixabiso != 0 && !실행관리.ikliphu(iingcombolo_idilesi, ubude_ixabiso)) return -14;
         if (!실행관리.ikliphu(요청주소, 8)) return -14;
-        int idilesi = 실행관리.수(요청주소);
-        int 결과 = jonga_idilesi(idilesi, 실행관리.수(요청주소 + 4));
+        int idilesi = 실행관리.inamba(요청주소);
+        int 결과 = jonga_idilesi(idilesi, 실행관리.inamba(요청주소 + 4));
         if (결과 < 0) return 결과;
         int 접속번호 = isixhobo_ixabiso.기억읽기(idilesi + 2) << 8 | isixhobo_ixabiso.기억읽기(idilesi + 3);
         if (접속번호 == 0) return -22;
@@ -286,10 +286,10 @@ public final class 파일서술자관리 {
         int idilesi = 0, idilesi_ubude_idilesi = 0, idilesi_ubude = 0;
         if (요청주소 != 0) {
             if (!실행관리.ikliphu(요청주소, 8)) return -14;
-            idilesi = 실행관리.수(요청주소); idilesi_ubude_idilesi = 실행관리.수(요청주소 + 4);
+            idilesi = 실행관리.inamba(요청주소); idilesi_ubude_idilesi = 실행관리.inamba(요청주소 + 4);
             if (idilesi != 0) {
                 if (!실행관리.ikliphu(idilesi_ubude_idilesi, 4)) return -14;
-                idilesi_ubude = 실행관리.수(idilesi_ubude_idilesi);
+                idilesi_ubude = 실행관리.inamba(idilesi_ubude_idilesi);
                 if (idilesi_ubude < 0) return -22;
                 if (!실행관리.ikliphu(idilesi, idilesi_ubude < 16 ? idilesi_ubude : 16)) return -14;
             }
@@ -318,7 +318,7 @@ public final class 파일서술자관리 {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
         if (!실행관리.ikliphu(ubude_idilesi, 4)) return -14;
-        int ubude_ixabiso = 실행관리.수(ubude_idilesi);
+        int ubude_ixabiso = 실행관리.inamba(ubude_idilesi);
         if (ubude_ixabiso < 0) return -22;
         if (!실행관리.ikliphu(idilesi, ubude_ixabiso < 16 ? ubude_ixabiso : 16)) return -14;
         int isithuba_ufako_nkcukacha = Inethiwekhi_fumba.indeksa(Inethiwekhi_isibambi[기술]);

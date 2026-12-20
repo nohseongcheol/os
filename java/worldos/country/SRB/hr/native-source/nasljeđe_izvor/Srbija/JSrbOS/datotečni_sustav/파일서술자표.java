@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int pomicati_se_položaj(int INDEX, int 거리, int akcija_korijen) {
+    public int pomicati_se_položaj(int INDEX, int udaljenost, int akcija_korijen) {
         서술자 unos_VALUE = 서술자들.get(Integer.valueOf(INDEX));
         if (unos_VALUE == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = podloga_VALUE + 거리;
+        int 새위치 = podloga_VALUE + udaljenost;
         if (새위치 < 0) {
             return -22;
         }

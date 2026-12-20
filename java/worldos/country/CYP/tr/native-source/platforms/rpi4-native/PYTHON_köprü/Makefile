@@ -18,9 +18,9 @@ INC = -I. -I$(TOP) -I$(BUILD) -I../kullanıcı_alanı -I../../../posix-kor/arm64
 CFLAGS = --target=aarch64-none-elf -mcpu=cortex-a72 -mgeneral-regs-only -std=gnu11 -Os -g \
     -ffreestanding -fno-builtin -fno-stack-protector -fno-pic -fno-unwind-tables \
     -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -DNDEBUG $(INC)
-SRC_C = çalıştır.c 제이코로스모듈.c shared/libc/string0.c shared/libc/printf.c shared/runtime/gchelper_native.c extmod/modhashlib.c extmod/modjson.c
-SRC_QSTR += çalıştır.c 제이코로스모듈.c extmod/modhashlib.c extmod/modjson.c
-OBJ = $(PY_CORE_O) $(addprefix $(BUILD)/,$(SRC_C:.c=.o)) $(BUILD)/수거저장기.o
+SRC_C = çalıştır.c jkorosModülü.c shared/libc/string0.c shared/libc/printf.c shared/runtime/gchelper_native.c extmod/modhashlib.c extmod/modjson.c
+SRC_QSTR += çalıştır.c jkorosModülü.c extmod/modhashlib.c extmod/modjson.c
+OBJ = $(PY_CORE_O) $(addprefix $(BUILD)/,$(SRC_C:.c=.o)) $(BUILD)/çöpToplayıcıYazmaçları.o
 all: ../build/user/python.elf
 ../build/user/python.elf: $(OBJ) ../build/user/start.o ../kullanıcı_alanı/bağlama_düzeni.ld
 	$(ECHO) "LINK $@"

@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(Տեքստ):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', Տեքստ):
         raise argparse.ArgumentTypeError('տարլուծում_արժեք ձեւաչափ_արժեք: 1920x1080')
-    너비, 높이 = map(int, Տեքստ.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('Աջակցում_արժեք հոլովակ: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    լայնություն, բարձրություն = map(int, Տեքստ.split('x'))
+    if not (640 <= լայնություն <= 1920 and 480 <= բարձրություն <= 1080):
+        raise argparse.ArgumentTypeError('Աջակցում_արժեք հոլովակ: լայնություն 640~1920, բարձրություն 480~1080')
+    return լայնություն, բարձրություն
 
 
 def Հրահանգ(տարլուծում_արժեք=(640, 480)):
@@ -61,17 +61,17 @@ def Հրահանգ(տարլուծում_արժեք=(640, 480)):
     지원목록 = subprocess.check_output(խորք_արժեք + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = 해상도읽기('{}x{}'.format(*տարլուծում_արժեք))
+    լայնություն, բարձրություն = 해상도읽기('{}x{}'.format(*տարլուծում_արժեք))
     return խորք_արժեք + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
-                   '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
+                   '-global', 'bcm2835-fb.xres=' + str(լայնություն),
+                   '-global', 'bcm2835-fb.yres=' + str(բարձրություն), '-kernel',
                    str(արձակել_արմատ / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
 
 def Գործարկել():
     인수해석기 = argparse.ArgumentParser(description='자체 Java Pi4 միջուկ_արժեք. 직렬 셸은 Ctrl+A X, --desktop은 Ctrl+C로 Ելք_ծրագիր.')
     인수해석기.add_argument('--display', default='none', help='none 또는 gtk/sdl (հոստ Աջակցում_արժեք 필요)')
-    인수해석기.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 화면 Չափս. 예: 1920x1080; սկզբնադիր_արժեք 640x480')
+    인수해석기.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 էկրան Չափս. 예: 1920x1080; սկզբնադիր_արժեք 640x480')
     인수해석기.add_argument('--vnc', help='예: 127.0.0.1:2 → VNC 포트 5902. ստեղն_արժեք 입력은 UART 터미널에서 합니다.')
     인수해석기.add_argument('--desktop', action='store_true', help='VNC 키보드/한글 입력을 UART로 연결하고 GUI 터미널을 엽니다.')
     인수해석기.add_argument('--port', type=int, default=5902, help='--desktop의 localhost VNC 포트')
@@ -84,7 +84,7 @@ def Գործարկել():
     인수해석기.add_argument('--pip', action='store_true', help='PyPI աղբյուր_ծառ փաթեթ 중계 Գործարկել (--network 필요, MicroPython 호환 소스만)')
     인수해석기.add_argument('--pip-port', type=int, default=8027, help='փաթեթ 중계의 localhost TCP 포트')
     인수해석기.add_argument('--pip-cache', type=Path, default=արձակել_արմատ/'build/pip-cache')
-    인수해석기.add_argument('--pip-offline', action='store_true', help='이미 받은 배포 파일만 제공')
+    인수해석기.add_argument('--pip-offline', action='store_true', help='이미 받은 Բաշխում 파일만 제공')
     արգումենտ_ԶԱՆԳՎԱԾ = 인수해석기.parse_args()
     if արգումենտ_ԶԱՆԳՎԱԾ.remote:
         արգումենտ_ԶԱՆԳՎԱԾ.network=True

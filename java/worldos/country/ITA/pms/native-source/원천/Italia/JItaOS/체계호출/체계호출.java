@@ -48,9 +48,9 @@ public final class 체계호출 {
         return 현재과정.파일서술자().Duverta(Nòm);
     }
 
-    public int 읽기(과정 현재과정, int 서술자, byte[] 받을곳, int 크기) {
+    public int 읽기(과정 현재과정, int 서술자, byte[] 받을곳, int Amzura_an_otet) {
         if (서술자 == 0) {
-            if (크기 <= 0 || 받을곳.length == 0) {
+            if (Amzura_an_otet <= 0 || 받을곳.length == 0) {
                 return 0;
             }
             입력사건 사건 = 입력관리.다음사건();
@@ -60,18 +60,18 @@ public final class 체계호출 {
             받을곳[0] = (byte) 사건.첫째값();
             return 1;
         }
-        return 현재과정.파일서술자().읽기(서술자, 받을곳, 크기);
+        return 현재과정.파일서술자().읽기(서술자, 받을곳, Amzura_an_otet);
     }
 
-    public int 쓰기(과정 현재과정, int 서술자, byte[] 자료, int 크기) {
+    public int 쓰기(과정 현재과정, int 서술자, byte[] 자료, int Amzura_an_otet) {
         if (서술자 != 1 && 서술자 != 2) {
             return 현재과정.파일서술자().열려있음(서술자) ? -30 : -9;
         }
-        if (크기 < 0 || 크기 > 자료.length) {
+        if (Amzura_an_otet < 0 || Amzura_an_otet > 자료.length) {
             return -22;
         }
-        장치.직렬출력(new String(자료, 0, 크기, java.nio.charset.StandardCharsets.UTF_8));
-        return 크기;
+        장치.직렬출력(new String(자료, 0, Amzura_an_otet, java.nio.charset.StandardCharsets.UTF_8));
+        return Amzura_an_otet;
     }
 
     public int 닫기(과정 현재과정, int 서술자) {
@@ -199,8 +199,8 @@ public final class 체계호출 {
 
     public int 프로그램끝늘리기(과정 현재과정, int 증가량) {
         int 이전끝 = 현재과정.프로그램끝();
-        int 결과 = 프로그램끝(현재과정, 이전끝 + 증가량);
-        return 결과 < 0 ? 결과 : 이전끝;
+        int arzultà = 프로그램끝(현재과정, 이전끝 + 증가량);
+        return arzultà < 0 ? arzultà : 이전끝;
     }
 
     public int 실행(과정 현재과정, byte[] 실행파일) {
@@ -218,11 +218,11 @@ public final class 체계호출 {
             return -7;
         }
         for (실행파일적재기.구역 구역 : 영상.구역들()) {
-            if ((구역.깃발() & 2) == 0 || 구역.크기() == 0) {
+            if ((구역.깃발() & 2) == 0 || 구역.Amzura_an_otet() == 0) {
                 continue;
             }
             int 첫쪽 = 구역.주소() / 쪽관리자.쪽크기;
-            int 끝쪽 = (구역.주소() + 구역.크기() + 쪽관리자.쪽크기 - 1) / 쪽관리자.쪽크기;
+            int 끝쪽 = (구역.주소() + 구역.Amzura_an_otet() + 쪽관리자.쪽크기 - 1) / 쪽관리자.쪽크기;
             for (int 번호 = 첫쪽; 번호 < 끝쪽; 번호++) {
                 int 주소 = 번호 * 쪽관리자.쪽크기;
                 try {
@@ -232,9 +232,9 @@ public final class 체계호출 {
                     쪽관리.쪽연결(현재과정.주소공간(), 주소, true);
                 }
             }
-            for (int 번호 = 0; 번호 < 구역.크기(); 번호++) {
-                byte 값 = 구역.종류() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
-                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.주소() + 번호, 값);
+            for (int 번호 = 0; 번호 < 구역.Amzura_an_otet(); 번호++) {
+                byte Valor = 구역.종류() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
+                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.주소() + 번호, Valor);
             }
         }
         현재과정.실행문맥설정(영상.시작주소(), 인자, 환경);

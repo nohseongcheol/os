@@ -26,7 +26,7 @@ static unsigned char 송신자료[32768];
 static unsigned 송신앞자리, 송신개수;
 static uint32_t RECEIVED_datogramma_COUNT, 보낸전문수, RECEIVED_byte_COUNT, 보낸바이트수, 버린전문수;
 typedef struct {
-    int TYPE_joma, saņemt_ports, informācijas_tehnoloģija_gaida, 연결됨, Fails_beigt_zvanu, Kļūda;
+    int TYPE_joma, saņemt_ports, informācijas_tehnoloģija_gaida, Savienots, Fails_beigt_zvanu, Kļūda;
     struct tcp_pcb *paziņa_vadība;
     struct udp_pcb *datogramma_vadība;
     unsigned priekšējā_ievade, ievade_COUNT;
@@ -86,13 +86,13 @@ static err_t 수신됨(void *부가인수, struct tcp_pcb *통신제어블록, s
 }
 static void 실패여부(void *부가인수, err_t Kļūda) { 통신끝점 *virkne_dati = 부가인수; virkne_dati->paziņa_vadība = 0; virkne_dati->Kļūda = kļūdas_numurs(Kļūda); }
 static void 되부름목록(통신끝점 *virkne_dati) { tcp_arg(virkne_dati->paziņa_vadība, virkne_dati); tcp_recv(virkne_dati->paziņa_vadība, 수신됨); tcp_err(virkne_dati->paziņa_vadība, 실패여부); }
-static err_t 연결됨(void *부가인수, struct tcp_pcb *통신제어블록, err_t Kļūda) {
-    통신끝점 *virkne_dati = 부가인수; (void)통신제어블록; if (Kļūda) virkne_dati->Kļūda = kļūdas_numurs(Kļūda); else virkne_dati->연결됨 = 1; return ERR_OK;
+static err_t Savienots(void *부가인수, struct tcp_pcb *통신제어블록, err_t Kļūda) {
+    통신끝점 *virkne_dati = 부가인수; (void)통신제어블록; if (Kļūda) virkne_dati->Kļūda = kļūdas_numurs(Kļūda); else virkne_dati->Savienots = 1; return ERR_OK;
 }
 static err_t 연결받음(void *부가인수, struct tcp_pcb *통신제어블록, err_t Kļūda) {
     통신끝점 *vecākobjekts = 부가인수; if (Kļūda) return Kļūda;
     int Fails_turis = 예약하기(1); if (Fails_turis < 0) return ERR_MEM;
-    통신끝점 *virkne_dati = &통신끝점들[Fails_turis]; virkne_dati->paziņa_vadība = 통신제어블록; virkne_dati->연결됨 = 1; virkne_dati->informācijas_tehnoloģija_gaida = (int)(vecākobjekts - 통신끝점들);
+    통신끝점 *virkne_dati = &통신끝점들[Fails_turis]; virkne_dati->paziņa_vadība = 통신제어블록; virkne_dati->Savienots = 1; virkne_dati->informācijas_tehnoloģija_gaida = (int)(vecākobjekts - 통신끝점들);
     virkne_dati->vienranga_adrese = lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(&통신제어블록->remote_ip))); virkne_dati->vienranga_dalībnieks_numurs = 통신제어블록->remote_port;
     되부름목록(virkne_dati); return ERR_OK;
 }
@@ -131,12 +131,12 @@ int NET_klausīties(int Fails_turis) {
 int NET_saziņa(int Fails_turis, uint32_t adrese, unsigned porta_numurs) {
     통신끝점 *virkne_dati = iegūt_VALUE(Fails_turis); if (!virkne_dati || virkne_dati->TYPE_joma != 1) return -9;
     if (virkne_dati->Kļūda) return virkne_dati->Kļūda;
-    if (virkne_dati->연결됨) return 0;
+    if (virkne_dati->Savienots) return 0;
     if (virkne_dati->vienranga_dalībnieks_numurs) return -115;
     if (!porta_numurs || porta_numurs > 65535 || !adrese) return -22;
     ip_addr_t interneta_adrese; ip_addr_set_ip4_u32(&interneta_adrese, lwip_htonl(adrese));
     virkne_dati->vienranga_adrese = adrese; virkne_dati->vienranga_dalībnieks_numurs = porta_numurs;
-    err_t 보조항목 = tcp_connect(virkne_dati->paziņa_vadība, &interneta_adrese, porta_numurs, 연결됨); return 보조항목 ? kļūdas_numurs(보조항목) : -115;
+    err_t 보조항목 = tcp_connect(virkne_dati->paziņa_vadība, &interneta_adrese, porta_numurs, Savienots); return 보조항목 ? kļūdas_numurs(보조항목) : -115;
 }
 int NET_akceptēt(int Fails_turis) {
     통신끝점 *virkne_dati = iegūt_VALUE(Fails_turis); if (!virkne_dati || !virkne_dati->saņemt_ports) return -22;
@@ -152,7 +152,7 @@ int 통신읽기(int Fails_turis, void *dati, unsigned krājums_COUNT) {
 }
 int NET_rakstīšana(int Fails_turis, const void *dati, unsigned krājums_COUNT) {
     통신끝점 *virkne_dati = iegūt_VALUE(Fails_turis); if (!virkne_dati || virkne_dati->TYPE_joma != 1) return -9;
-    if (virkne_dati->Kļūda) return virkne_dati->Kļūda; if (!virkne_dati->paziņa_vadība || !virkne_dati->연결됨) return -107;
+    if (virkne_dati->Kļūda) return virkne_dati->Kļūda; if (!virkne_dati->paziņa_vadība || !virkne_dati->Savienots) return -107;
     if (!krājums_COUNT) return 0; if (krājums_COUNT > tcp_sndbuf(virkne_dati->paziņa_vadība)) krājums_COUNT = tcp_sndbuf(virkne_dati->paziņa_vadība);
     if (!krājums_COUNT) return -11; if (krājums_COUNT > 1024) krājums_COUNT = 1024;
     err_t 보조항목 = tcp_write(virkne_dati->paziņa_vadība, dati, krājums_COUNT, TCP_WRITE_FLAG_COPY); if (보조항목) return kļūdas_numurs(보조항목);
@@ -233,7 +233,7 @@ uint32_t 망상태읽기(unsigned ievade_VALUE, unsigned INDEX) {
     if (ievade_VALUE == 11) return tīkls_porta_numurs(INDEX);
     if (ievade_VALUE == 12) return beigt_zvanu_p->vienranga_adrese;
     if (ievade_VALUE == 13) return beigt_zvanu_p->vienranga_dalībnieks_numurs;
-    if (ievade_VALUE == 14) return beigt_zvanu_p->saņemt_ports ? 1 : beigt_zvanu_p->Fails_beigt_zvanu ? 3 : beigt_zvanu_p->Kļūda ? 4 : beigt_zvanu_p->연결됨 ? 2 : 0;
+    if (ievade_VALUE == 14) return beigt_zvanu_p->saņemt_ports ? 1 : beigt_zvanu_p->Fails_beigt_zvanu ? 3 : beigt_zvanu_p->Kļūda ? 4 : beigt_zvanu_p->Savienots ? 2 : 0;
     if (ievade_VALUE == 15) return beigt_zvanu_p->ievade_COUNT;
     if (ievade_VALUE == 16) {
         const ip_addr_t *adrese = beigt_zvanu_p->TYPE_joma == 1 && beigt_zvanu_p->paziņa_vadība ? &beigt_zvanu_p->paziņa_vadība->local_ip :
@@ -309,3 +309,20 @@ int 응답시험읽기(unsigned ievade_VALUE) {
     통신망살피기();
     return ievade_VALUE == 0 ? atbilde_Statuss : ievade_VALUE == 1 ? (int)atbildes_laiks : ievade_VALUE == 2 ? (int)atbilde_SEQUENCE : -22;
 }
+
+extern __typeof__(Aizvērt_tīkls) net_close __attribute__((alias("Aizvērt_tīkls")));
+extern __typeof__(NET_BIND) net_bind __attribute__((alias("NET_BIND")));
+extern __typeof__(NET_akceptēt) net_accept __attribute__((alias("NET_akceptēt")));
+extern __typeof__(NET_klausīties) net_listen __attribute__((alias("NET_klausīties")));
+extern __typeof__(NET_rakstīšana) net_write __attribute__((alias("NET_rakstīšana")));
+extern __typeof__(NET_saziņa) net_connect __attribute__((alias("NET_saziņa")));
+extern __typeof__(NET_vienranga_adrese) net_peer_address __attribute__((alias("NET_vienranga_adrese")));
+extern __typeof__(Sagatavot_tīkls) network_init __attribute__((alias("Sagatavot_tīkls")));
+extern __typeof__(saņemt_datogramma) net_recvfrom __attribute__((alias("saņemt_datogramma")));
+extern __typeof__(sūtīt_datogramma) net_sendto __attribute__((alias("sūtīt_datogramma")));
+extern __typeof__(tīkls_porta_numurs) net_port __attribute__((alias("tīkls_porta_numurs")));
+extern __typeof__(vienranga_porta_numurs) net_peer_port __attribute__((alias("vienranga_porta_numurs")));
+extern __typeof__(통신끝점만들기) net_socket __attribute__((alias("통신끝점만들기")));
+extern __typeof__(통신망살피기) network_poll __attribute__((alias("통신망살피기")));
+extern __typeof__(통신읽기) net_read __attribute__((alias("통신읽기")));
+extern __typeof__(통신주소재사용) net_reuse __attribute__((alias("통신주소재사용")));

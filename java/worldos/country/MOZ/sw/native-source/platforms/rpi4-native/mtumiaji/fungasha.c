@@ -68,12 +68,12 @@ int 꾸러미열기(const char *faili_ingizo_jina) {
     unsigned 현재위치=중앙목록;
     for(unsigned 순번=0;순번<항목수;순번++) {
         if(!dondoo(현재위치,46,tamatia_Chipua)||네바이트읽기(현재위치)!=0x02014b50||두바이트읽기(현재위치+34))return -8;
-        unsigned 이름길이=두바이트읽기(현재위치+28),다음=46+이름길이+두바이트읽기(현재위치+30)+두바이트읽기(현재위치+32);
-        if(!이름길이||이름길이>511||!dondoo(현재위치,다음,tamatia_Chipua)||네바이트읽기(현재위치+24)>16384)return -8;
+        unsigned 이름길이=두바이트읽기(현재위치+28),Mbele=46+이름길이+두바이트읽기(현재위치+30)+두바이트읽기(현재위치+32);
+        if(!이름길이||이름길이>511||!dondoo(현재위치,Mbele,tamatia_Chipua)||네바이트읽기(현재위치+24)>16384)return -8;
         for(unsigned 안쪽순번=0;안쪽순번<이름길이;안쪽순번++)if(!Hifadhi_eb6be19d[현재위치+46+안쪽순번])return -8;
         unsigned 다른항목=중앙목록;
         for(unsigned 안쪽순번=0;안쪽순번<순번;안쪽순번++){unsigned urefu_data=두바이트읽기(다른항목+28);if(urefu_data==이름길이&&같음(Hifadhi_eb6be19d+다른항목+46,Hifadhi_eb6be19d+현재위치+46,urefu_data))return -8;다른항목+=46+urefu_data+두바이트읽기(다른항목+30)+두바이트읽기(다른항목+32);}
-        현재위치+=다음;
+        현재위치+=Mbele;
     }
     if(현재위치!=tamatia_Chipua)return -8;항목들=항목수;
     unsigned char 꾸러미명세[4096];int Kikundi_panga_ukubwa=꾸러미읽기("META-INF/MANIFEST.MF",꾸러미명세,sizeof(꾸러미명세)-1);if(Kikundi_panga_ukubwa<0){항목들=0;return -8;}
@@ -84,13 +84,17 @@ int 꾸러미열기(const char *faili_ingizo_jina) {
         unsigned urefu_data=kielezo_thamani-endesha;if(kielezo_thamani<(unsigned)Kikundi_panga_ukubwa)kielezo_thamani++;if(urefu_data && 꾸러미명세[endesha+urefu_data-1]=='\r')urefu_data--;
         if(사용량 && urefu_data && 꾸러미명세[endesha]==' ') {endesha++;urefu_data--;}
         else {
-            int 결과=sifa_data(논리크기,사용량,&진입점있음);if(결과)return 결과;
+            int tokeo=sifa_data(논리크기,사용량,&진입점있음);if(tokeo)return tokeo;
             사용량=0;if(!urefu_data)break;
         }
         if(urefu_data>sizeof(논리크기)-사용량)return -8;
         for(unsigned 순번=0;순번<urefu_data;순번++)논리크기[사용량++]=꾸러미명세[endesha+순번];
     }
     /* The last attribute may be followed by only one newline. */
-    int 결과=sifa_data(논리크기,사용량,&진입점있음);if(결과)return 결과;
+    int tokeo=sifa_data(논리크기,사용량,&진입점있음);if(tokeo)return tokeo;
     return 진입점있음?0:-8;
 }
+
+extern __typeof__(꾸러미열기) jar_open __attribute__((alias("꾸러미열기")));
+extern __typeof__(꾸러미읽기) jar_read __attribute__((alias("꾸러미읽기")));
+extern __typeof__(꾸러미진입클래스) jar_main __attribute__((alias("꾸러미진입클래스")));

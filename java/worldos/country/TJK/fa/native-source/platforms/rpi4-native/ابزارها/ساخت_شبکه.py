@@ -24,7 +24,7 @@ def ایجاد_شبکه_48d29d6d(جذر_مسیر, 시언어번역기, آرشیو
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        اجرا_فرمان([آرشیو_ابزار, 'rcs', 새라이브러리] + مقصد_فایل)
-        새라이브러리.replace(کتابخانه)
+        کتابخانه_جدید=Path(임시경로)/'libnetwork.a'
+        اجرا_فرمان([آرشیو_ابزار, 'rcs', کتابخانه_جدید] + مقصد_فایل)
+        کتابخانه_جدید.replace(کتابخانه)
     return کتابخانه

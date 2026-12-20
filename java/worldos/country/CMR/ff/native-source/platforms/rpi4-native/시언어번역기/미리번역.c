@@ -34,7 +34,7 @@ static int 서술자(unsigned 식별자,int*결과){
 }
 static void 속성들(void){unsigned 개수=절반값();for(unsigned 순번=0;순번<개수&&!잘못됨;순번++){절반값();unsigned waylude_etannde=가득참();가져오기(waylude_etannde);}}
 static int 해석하기(void){
-    if(가득참()!=0xcafebabe)return -1;unsigned 부버전=절반값(),판번호=절반값();if(부버전||판번호<45||판번호>52)return -1;
+    if(가득참()!=0xcafebabe)return -1;unsigned 부버전=절반값(),Yamre=절반값();if(부버전||Yamre<45||Yamre>52)return -1;
     상수모음=절반값();if(상수모음<1||상수모음>512)return -1;
     for(unsigned 순번=1;순번<상수모음&&!잘못됨;순번++){
         Tage_Doggol[순번]=oktee_keɓe();switch(Tage_Doggol[순번]){
@@ -147,7 +147,7 @@ static unsigned ɓoggol_ngootoñ(unsigned *자료위치,unsigned 끝위치){
     if(문자값<128)return 문자값;
     unsigned 개수=문자값>=0xc0&&문자값<=0xdf?1:문자값>=0xe0&&문자값<=0xef?2:3;
     if(개수==3||개수>끝위치-*자료위치){잘못됨=1;return 0;}unsigned njaru=문자값&((1u<<(6-개수))-1);
-    for(unsigned 순번=0;순번<개수;순번++){unsigned 다음=keɓe[(*자료위치)++];if((다음&0xc0)!=0x80)잘못됨=1;njaru=njaru<<6|(다음&63);}
+    for(unsigned 순번=0;순번<개수;순번++){unsigned Yeeso=keɓe[(*자료위치)++];if((Yeeso&0xc0)!=0x80)잘못됨=1;njaru=njaru<<6|(Yeeso&63);}
     if((개수==1&&njaru<128&&njaru!=0)||(개수==2&&njaru<2048))잘못됨=1;return njaru;
 }
 static void 문자열상수(unsigned 식별자){
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*innde){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",naatnugol_toɓɓere);
     return 잘못됨?0:binndi;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

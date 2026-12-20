@@ -73,10 +73,10 @@ class bro_3de4fe3a:
     def kjøring_bilde(자신, pakke_data):
         자신.informasjonssystemer_Venter[1] += struct.pack('!I', len(pakke_data)) + pakke_data
 
-    def spor_pakke(자신, 방향, pakke_data):
+    def spor_pakke(자신, Retning, pakke_data):
         if not 자신.hente or len(pakke_data)<20: return
         FORSKYVNING_VERDI=(pakke_data[0]&15)*4
-        oppføring_VERDI={'time':time.monotonic(),'direction':방향,'bytes':len(pakke_data),'protocol':pakke_data[9]}
+        oppføring_VERDI={'time':time.monotonic(),'direction':Retning,'bytes':len(pakke_data),'protocol':pakke_data[9]}
         if pakke_data[9]==6 and len(pakke_data)>=FORSKYVNING_VERDI+20:
             원본자료,mål_data_e_post,ordre_nummer,확인번호,konfigurasjon_BITS,Vindu=struct.unpack_from('!HHIIHH',pakke_data,FORSKYVNING_VERDI)
             oppføring_VERDI.update(source=원본자료,destination=mål_data_e_post,seq=ordre_nummer,ack=확인번호,flags=konfigurasjon_BITS&255,window=Vindu,

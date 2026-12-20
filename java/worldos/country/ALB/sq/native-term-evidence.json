@@ -51,5 +51,837 @@
     "etymology_review": "pending",
     "whole_roles": 1493,
     "pending_roles": 2134
+  },
+  "residual_names": {
+    "global_roles": {
+      "가운데": "mes",
+      "개발": "zhvillim",
+      "거리": "distancë",
+      "까닭": "arsye",
+      "너비": "gjerësia",
+      "넷째": "katërt",
+      "높이": "lartësia",
+      "다섯째": "pestë",
+      "덧셈": "shto",
+      "둘": "dy",
+      "둘째": "dytë",
+      "마감": "afat",
+      "문서": "dokumentimi",
+      "밀리초": "milisekondë",
+      "사각형": "drejtkëndësh",
+      "색": "ngjyrë",
+      "설명": "Përshkrimi",
+      "성공": "sukses",
+      "셋째": "tretë",
+      "왼쪽": "majtë",
+      "용량": "nxënësi",
+      "첫째": "parë",
+      "초": "sekondë",
+      "판번호": "Versioni",
+      "하나": "një",
+      "한쌍": "çift",
+      "화면": "ekran",
+      "간격": "Hapësira",
+      "나누기": "shenja_e_pjesëtimit_e_trashë",
+      "나라": "vis",
+      "더하기": "shenja_plus_e_trashë",
+      "방향": "drejtim",
+      "빼기": "shenja_minus_e_trashë",
+      "속도": "shpejtësi",
+      "수량": "sasi",
+      "예제": "ibret",
+      "접두": "parashtesë",
+      "조각": "thyez",
+      "환경": "ajër",
+      "후보": "kandidat",
+      "test_낱말": "test_llaf",
+      "test_언어": "test_Gjuha",
+      "계속": "Vazhdoni",
+      "깊이": "Thellësia",
+      "뒤로": "Mbrapsht",
+      "새라이브러리": "Biblotekë_e_re",
+      "새이름": "Emri_i_ri",
+      "수정": "Ndrysho",
+      "아래": "Poshtë",
+      "위": "Lartë",
+      "이후": "Pas",
+      "입력": "Hyrje",
+      "입력줄": "Rreshti_i_hyrjeve",
+      "자바": "Java",
+      "제한": "Limiti",
+      "최대": "Maksimum",
+      "최소": "Minimum",
+      "통신": "Komunikimi",
+      "특수": "Speciale",
+      "플래그": "Flamurët"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "mes",
+      "wikt/middle",
+      {
+        "entry_language": "Albanian",
+        "form": "*meTi",
+        "language": "sqj-pro",
+        "relation": "inherited"
+      }
+    ],
+    "간격": [
+      "Hapësira",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "개발": [
+      "zhvillim",
+      "wikt/development"
+    ],
+    "거리": [
+      "distancë",
+      "wikt/distance"
+    ],
+    "계속": [
+      "Vazhdoni",
+      "commonvoice/sq/pages/contribute/common.ftl#continue"
+    ],
+    "기계": [
+      "makinë",
+      "wikt/machine"
+    ],
+    "깊이": [
+      "Thellësia",
+      "ui/libreoffice/81f12a100b2e348a"
+    ],
+    "까닭": [
+      "arsye",
+      "wikt/cause",
+      {
+        "entry_language_code": "sq",
+        "form": "ratiōnem",
+        "language": "la",
+        "relation": "borrowed"
+      }
+    ],
+    "나누기": [
+      "shenja e pjesëtimit e trashë",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "vis",
+      "wikt-native/Albanian",
+      {
+        "entry_language": "Albanian",
+        "form": "*uitśi-(ā)",
+        "language": "sqj-pro",
+        "relation": "inherited"
+      }
+    ],
+    "너비": [
+      "gjerësia",
+      "wd/P2049"
+    ],
+    "넷째": [
+      "katërt",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "lartësia",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "pestë",
+      "wikt/fifth"
+    ],
+    "닫기": [
+      "Mbyll",
+      "ui/gtk/524b0a14d4e89900"
+    ],
+    "더하기": [
+      "shenja plus e trashë",
+      "cldr/annotation-➕"
+    ],
+    "덧셈": [
+      "shto",
+      "wikt/addition"
+    ],
+    "도구": [
+      "Mjete",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "dy",
+      "wikt/two",
+      {
+        "entry_language": "Albanian",
+        "form": "*duwō",
+        "language": "sqj-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "dytë",
+      "wikt/second"
+    ],
+    "뒤로": [
+      "Mbrapsht",
+      "commonvoice/sq/pages/demo.ftl#card-button-back"
+    ],
+    "마감": [
+      "afat",
+      "wikt/deadline",
+      {
+        "entry_language_code": "sq",
+        "form": "عفو اتمك",
+        "language": "ota",
+        "relation": "borrowed"
+      }
+    ],
+    "문서": [
+      "dokumentimi",
+      "wikt/documentation"
+    ],
+    "밀리초": [
+      "milisekondë",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "drejtim",
+      "wikt-native/Albanian"
+    ],
+    "빼기": [
+      "shenja minus e trashë",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "drejtkëndësh",
+      "wikt/rectangle"
+    ],
+    "새라이브러리": [
+      "Biblotekë e re",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "Emri i ri",
+      "ui/libreoffice/4db13c920910af6d"
+    ],
+    "색": [
+      "ngjyrë",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Përshkrimi",
+      "mw/listfiles_description"
+    ],
+    "설정": [
+      "Rregullime",
+      "ui/gtk/2762d4edf524f1a9"
+    ],
+    "성공": [
+      "sukses",
+      "wikt/success"
+    ],
+    "셋째": [
+      "tretë",
+      "wikt/third"
+    ],
+    "속도": [
+      "shpejtësi",
+      "wikt-native/Albanian"
+    ],
+    "수량": [
+      "sasi",
+      "wikt-native/Albanian"
+    ],
+    "수정": [
+      "Ndrysho",
+      "ui/libreoffice/c9c4ca6370b242f4"
+    ],
+    "아래": [
+      "Poshtë",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "언어": [
+      "Gjuha",
+      "mw/pagelang-language"
+    ],
+    "연결": [
+      "Lidhu",
+      "ui/gtk/4785f10a2c018e65"
+    ],
+    "열기": [
+      "Hap",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "예제": [
+      "ibret",
+      "wikt-native/Albanian",
+      {
+        "entry_language": "Albanian",
+        "form": "عبرت",
+        "language": "ota",
+        "relation": "borrowed"
+      }
+    ],
+    "왼쪽": [
+      "majtë",
+      "wikt/left"
+    ],
+    "용량": [
+      "nxënësi",
+      "wikt/capacity"
+    ],
+    "위": [
+      "Lartë",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "이후": [
+      "Pas",
+      "ui/libreoffice/b47c51753ad55bac"
+    ],
+    "입력": [
+      "Hyrje",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "입력줄": [
+      "Rreshti i hyrjeve",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자료": [
+      "të dhëna",
+      "wikt/data"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "parashtesë",
+      "wikt-native/Albanian"
+    ],
+    "정수": [
+      "numër i plotë",
+      "wd/Q12503"
+    ],
+    "제한": [
+      "Limiti",
+      "ui/libreoffice/407d857343cd6c8e"
+    ],
+    "조각": [
+      "thyez",
+      "wikt-native/Albanian"
+    ],
+    "중지": [
+      "Ndalo",
+      "ui/gtk/6ffda5fd75fe43e2"
+    ],
+    "첫째": [
+      "parë",
+      "wikt/first",
+      {
+        "entry_language": "Albanian",
+        "form": "*para",
+        "language": "sqj-pro",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "sekondë",
+      "cldr/duration-second",
+      {
+        "entry_language": "Albanian",
+        "form": "secundus",
+        "language": "la",
+        "relation": "borrowed"
+      }
+    ],
+    "최대": [
+      "Maksimum",
+      "ui/libreoffice/545df275cad7b585"
+    ],
+    "최소": [
+      "Minimum",
+      "ui/libreoffice/5ff2eba703adde53"
+    ],
+    "통신": [
+      "Komunikimi",
+      "ui/libreoffice/38d789ae55867e43"
+    ],
+    "특수": [
+      "Speciale",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "판번호": [
+      "Versioni",
+      "mw/version-software-version"
+    ],
+    "플래그": [
+      "Flamurët",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "하나": [
+      "një",
+      "wikt/one"
+    ],
+    "한쌍": [
+      "çift",
+      "wikt/pair",
+      {
+        "entry_language_code": "sq",
+        "form": "چفت",
+        "language": "ota",
+        "relation": "borrowed"
+      }
+    ],
+    "화면": [
+      "ekran",
+      "wikt/screen",
+      {
+        "entry_language_code": "sq",
+        "form": "écran",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "환경": [
+      "ajër",
+      "wikt-native/Albanian",
+      {
+        "entry_language": "Albanian",
+        "form": "āēr",
+        "language": "la",
+        "relation": "borrowed"
+      }
+    ],
+    "활성": [
+      "Aktiv",
+      "ui/gtk/bf46653e269a7507",
+      {
+        "entry_language_code": "sq",
+        "form": "active",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "후보": [
+      "kandidat",
+      "wikt-native/Albanian",
+      {
+        "entry_language": "Albanian",
+        "form": "candidatus",
+        "language": "la",
+        "relation": "learned borrowing"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "commonvoice/sq/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sq/pages/contribute/common.ftl"
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/81f12a100b2e348a": {
+      "component": "svx",
+      "context": "extrustiondepthdialog|label2",
+      "korean": "깊이",
+      "msgid": "Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/Albanian/vis": {
+      "url": "https://en.wiktionary.org/wiki/vis#Albanian",
+      "language": "sq"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "ui/gtk/524b0a14d4e89900": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "닫기(_C)",
+      "msgid": "_Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "wikt/addition": {
+      "url": "https://en.wiktionary.org/wiki/addition#English"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/sq/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sq/pages/demo.ftl"
+    },
+    "wikt/deadline": {
+      "url": "https://en.wiktionary.org/wiki/deadline#English"
+    },
+    "wikt/documentation": {
+      "url": "https://en.wiktionary.org/wiki/documentation#English"
+    },
+    "wikt-native/Albanian/drejtim": {
+      "url": "https://en.wiktionary.org/wiki/drejtim#Albanian",
+      "language": "sq"
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/4db13c920910af6d": {
+      "component": "sc",
+      "context": "movecopysheet|newNameLabel",
+      "korean": "새 이름(_N)",
+      "msgid": "New _name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/gtk/2762d4edf524f1a9": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "설정",
+      "msgid": "Settings",
+      "roles": [
+        "설정"
+      ]
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt-native/Albanian/shpejtësi": {
+      "url": "https://en.wiktionary.org/wiki/shpejt%C3%ABsi#Albanian",
+      "language": "sq"
+    },
+    "wikt-native/Albanian/sasi": {
+      "url": "https://en.wiktionary.org/wiki/sasi#Albanian",
+      "language": "sq"
+    },
+    "ui/libreoffice/c9c4ca6370b242f4": {
+      "component": "svx",
+      "context": "chinesedictionary|modify",
+      "korean": "수정(_M)",
+      "msgid": "_Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/gtk/4785f10a2c018e65": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_N)",
+      "msgid": "Co_nnect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt-native/Albanian/ibret": {
+      "url": "https://en.wiktionary.org/wiki/ibret#Albanian",
+      "language": "sq"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt/capacity": {
+      "url": "https://en.wiktionary.org/wiki/capacity#English"
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/libreoffice/b47c51753ad55bac": {
+      "component": "cui",
+      "context": "numberingoptionspage|suffixft",
+      "korean": "이후:",
+      "msgid": "After:",
+      "roles": [
+        "이후"
+      ]
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "wikt/data": {
+      "url": "https://en.wiktionary.org/wiki/data#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Albanian/parashtesë": {
+      "url": "https://en.wiktionary.org/wiki/parashtes%C3%AB#Albanian",
+      "language": "sq"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "ui/libreoffice/407d857343cd6c8e": {
+      "component": "dbaccess",
+      "context": "querypropertiesdialog|limit-label",
+      "korean": "제한:",
+      "msgid": "Limit:",
+      "roles": [
+        "제한"
+      ]
+    },
+    "wikt-native/Albanian/thyez": {
+      "url": "https://en.wiktionary.org/wiki/thyez#Albanian",
+      "language": "sq"
+    },
+    "ui/gtk/6ffda5fd75fe43e2": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "ui/libreoffice/545df275cad7b585": {
+      "component": "sc",
+      "context": "SCSTR_VALID_MAXIMUM",
+      "korean": "최대(~M)",
+      "msgid": "~Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "ui/libreoffice/5ff2eba703adde53": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최소",
+      "msgid": "Minimum",
+      "roles": [
+        "최소"
+      ]
+    },
+    "ui/libreoffice/38d789ae55867e43": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_COMMUNICATION",
+      "korean": "통신",
+      "msgid": "Communication",
+      "roles": [
+        "통신"
+      ]
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "wikt/screen": {
+      "url": "https://en.wiktionary.org/wiki/screen#English"
+    },
+    "wikt-native/Albanian/ajër": {
+      "url": "https://en.wiktionary.org/wiki/aj%C3%ABr#Albanian",
+      "language": "sq"
+    },
+    "ui/gtk/bf46653e269a7507": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "활성",
+      "msgid": "Active",
+      "roles": [
+        "활성"
+      ]
+    },
+    "wikt-native/Albanian/kandidat": {
+      "url": "https://en.wiktionary.org/wiki/kandidat#Albanian",
+      "language": "sq"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_llaf",
+      "subject_role": "단어",
+      "attestation": [
+        "llaf",
+        "wikt-native/Albanian",
+        {
+          "entry_language": "Albanian",
+          "form": "لاف",
+          "language": "ota",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "wikt-native/Albanian/llaf": {
+          "url": "https://en.wiktionary.org/wiki/llaf#Albanian",
+          "language": "sq"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Gjuha",
+      "subject_role": "언어",
+      "attestation": [
+        "Gjuha",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

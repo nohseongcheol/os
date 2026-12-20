@@ -38,10 +38,10 @@ static void 진단(const char *말,unsigned ajutuu) {
     char 숫자[12];unsigned 수=0;do{숫자[수++]='0'+ajutuu%10;ajutuu/=10;}while(ajutuu);
     while(수)보드글자쓰기(숫자[--수]);보드글자쓰기(10);
 }
-static assh_status_t 기억마련(void *atijaaya,void **ejepüsee,size_t 크기,enum assh_alloc_type_e 종류) {
+static assh_status_t 기억마련(void *atijaaya,void **ejepüsee,size_t Ajaꞌapüin,enum assh_alloc_type_e 종류) {
     (void)atijaaya;(void)종류;
-    if(!크기){원격해제(*ejepüsee);*ejepüsee=0;return ASSH_OK;}
-    void *새주소=원격재할당(*ejepüsee,크기);
+    if(!Ajaꞌapüin){원격해제(*ejepüsee);*ejepüsee=0;return ASSH_OK;}
+    void *새주소=원격재할당(*ejepüsee,Ajaꞌapüin);
     if(!새주소)return ASSH_ERR_MEM;*ejepüsee=새주소;return ASSH_OK;
 }
 static assh_status_t 난수준비(struct assh_context_s *atijaaya,const struct assh_buffer_s *씨앗) {

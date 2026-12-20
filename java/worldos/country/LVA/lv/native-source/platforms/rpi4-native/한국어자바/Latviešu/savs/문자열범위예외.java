@@ -4,6 +4,6 @@ package Latviešu.savs;
 /** 한국어로 deklarācija·던지기·잡기를 할 numurs 있는 문자열범위예외. */
 public class 문자열범위예외 extends 범위예외 {
     public 문자열범위예외() { super(); }
-    public 문자열범위예외(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public 문자열범위예외(String Apraksts) { super(Apraksts); }
+    public String Apraksts() { return getMessage(); }
 }

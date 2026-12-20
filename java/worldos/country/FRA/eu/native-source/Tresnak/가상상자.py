@@ -19,9 +19,9 @@ class 실행오류(RuntimeError):
 
 
 def exekutatu_shell_komando(Argumentuak):
-    환경 = dict(os.environ, LC_ALL='C')
+    Ingurunea = dict(os.environ, LC_ALL='C')
     EMAITZA = subprocess.run([str(balio) for balio in Argumentuak], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+                         env=Ingurunea, timeout=180)
     eduki_balio = EMAITZA.stdout.decode('utf-8', 'replace')
     if EMAITZA.returncode:
         raise 실행오류('Komandoa hutsegite_balio: ' + ' '.join(str(balio) for balio in Argumentuak) + '\n' + eduki_balio[-10000:])
@@ -223,8 +223,8 @@ def Exekutatu_2():
         raise 실행오류('/dev/vboxdrv에 접근할 수 없습니다. Ostalari 드라이버 또는 샌드박스 권한을 확인하세요. 자동 재설치/baimen_balio 변경은 하지 않습니다.')
     os.umask(0o077)
     exekutatu_komando.Bide_izena('lock').parent.mkdir(parents=True, exist_ok=True)
-    with exekutatu_komando.Bide_izena('lock').open('a') as 잠금:
-        try: fcntl.flock(잠금, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    with exekutatu_komando.Bide_izena('lock').open('a') as Blokeatu:
+        try: fcntl.flock(Blokeatu, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError: raise 실행오류('다른 jkoros VirtualBox exekutatu_komando 작업이 진행 중입니다.')
         print(json.dumps(exekutatu_komando.exekutatu_komando(), ensure_ascii=False, indent=2))
 

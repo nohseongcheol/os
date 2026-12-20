@@ -21,8 +21,8 @@ public final class 연결통로 {
         } catch (java.io.IOException Fehler) { throw 예외변환.입출력(Fehler); }
         catch (RuntimeException Fehler) { throw 예외변환.실행(Fehler); }
     }
-    public void 대기시간(int 밀리초) throws 입출력예외 {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void 대기시간(int Millisekunnen) throws 입출력예외 {
+        try { 표준연결.setSoTimeout(Millisekunnen);
         } catch (java.io.IOException Fehler) { throw 예외변환.입출력(Fehler); }
         catch (RuntimeException Fehler) { throw 예외변환.실행(Fehler); }
     }

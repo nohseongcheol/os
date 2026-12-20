@@ -10,7 +10,7 @@ struct sockaddr { sa_family_t sa_family; char sa_data[14]; };
 #define MSG_DONTWAIT 64
 #define SOL_SOCKET 1
 #define SO_RCVTIMEO 20
-int socket(int 주소체계, int rete_Kind, int caso_numero);
+int socket(int schemaDiIndirizzamento, int rete_Kind, int caso_numero);
 int bind(int File_descrittore, const struct sockaddr *e_mail, socklen_t e_mail_durata);
 ssize_t sendto(int File_descrittore, const void *dati, size_t byte_CONTA_NUMERI, int Impostazioni,
                const struct sockaddr *e_mail, socklen_t e_mail_durata);

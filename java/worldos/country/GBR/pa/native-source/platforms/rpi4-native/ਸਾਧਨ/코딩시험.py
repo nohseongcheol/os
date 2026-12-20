@@ -26,8 +26,8 @@ def ਚਲਾਓ_2():
         실행파일=ਮਾਪ_ਸਮੱਗਰੀ/'ਸਟ੍ਰੀਮ_ਕੀਮਤ.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/ਸਟ੍ਰੀਮ_ਕੀਮਤ.c'),'-o',str(실행파일)])
         ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼('korean-python',ਪ੍ਰੋਜੈਕਟ_ਰੂਟ/'예제/한글코딩/인사.py',['--include',str(ਪ੍ਰੋਜੈਕਟ_ਰੂਟ/'예제/한글코딩/ਪੰਜਾਬੀ.py')],'안녕하세요 누리')
-        ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼('guest-korean-javac',ਪ੍ਰੋਜੈਕਟ_ਰੂਟ/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼('korean-python',ਪ੍ਰੋਜੈਕਟ_ਰੂਟ/'ਉਦਾਹਰਨਾਂ/한글코딩/인사.py',['--include',str(ਪ੍ਰੋਜੈਕਟ_ਰੂਟ/'ਉਦਾਹਰਨਾਂ/한글코딩/ਪੰਜਾਬੀ.py')],'안녕하세요 누리')
+        ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼('guest-korean-javac',ਪ੍ਰੋਜੈਕਟ_ਰੂਟ/'ਉਦਾਹਰਨਾਂ/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         ਮਾਨਤਾ_ਵਿਵਰਨ['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(ਮਾਪ_ਸਮੱਗਰੀ/'report.json').write_text(json.dumps(ਮਾਨਤਾ_ਵਿਵਰਨ,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':ਚਲਾਓ_2()

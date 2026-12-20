@@ -31,9 +31,9 @@ public final class Mtandao_kiendeshaji {
 
     static boolean Weka_upya_thamani() {
         kifaa_thamani.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int endesha = kifaa_thamani.밀리초();
+        int endesha = kifaa_thamani.millisekunde();
         while ((kifaa_thamani.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (kifaa_thamani.밀리초() - endesha > 100) return false;
+            if (kifaa_thamani.millisekunde() - endesha > 100) return false;
         수신위치 = 0; 송신칸 = 0;
         kifaa_thamani.입출력정수쓰기(입출력기준주소 + 0x30, kifaa_thamani.Mtandao_kumbukumbu());
         for (int kielezo = 0; kielezo < 4; kielezo++) kifaa_thamani.입출력정수쓰기(입출력기준주소 + 0x20 + kielezo * 4, kifaa_thamani.Mtandao_kumbukumbu() + 12288);
@@ -49,16 +49,16 @@ public final class Mtandao_kiendeshaji {
         if (입출력기준주소 == 0) return -19;
         if (urefu_thamani < 14 || urefu_thamani > 1514) return -90;
         int hali_kituo = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int endesha = kifaa_thamani.밀리초();
+        int endesha = kifaa_thamani.millisekunde();
         while ((kifaa_thamani.입출력정수읽기(hali_kituo) & 0x2000) == 0)
-            if (kifaa_thamani.밀리초() - endesha > 100) return -110;
+            if (kifaa_thamani.millisekunde() - endesha > 100) return -110;
         int panga_ukubwa = urefu_thamani < 60 ? 60 : urefu_thamani;
         for (int kielezo = 0; kielezo < panga_ukubwa; kielezo++)
             kifaa_thamani.andika_kumbukumbu(kifaa_thamani.Mtandao_kumbukumbu() + 12288 + kielezo, kielezo < urefu_thamani ? data[kielezo] : 0);
         kifaa_thamani.입출력정수쓰기(hali_kituo, panga_ukubwa | 0x00080000);
-        endesha = kifaa_thamani.밀리초();
+        endesha = kifaa_thamani.millisekunde();
         while ((kifaa_thamani.입출력정수읽기(hali_kituo) & 0xe0008000) == 0)
-            if (kifaa_thamani.밀리초() - endesha > 100) return -110;
+            if (kifaa_thamani.millisekunde() - endesha > 100) return -110;
         if ((kifaa_thamani.입출력정수읽기(hali_kituo) & 0x8000) == 0) { 오류수++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;

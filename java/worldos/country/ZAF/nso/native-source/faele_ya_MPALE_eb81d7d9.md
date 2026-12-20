@@ -4,7 +4,7 @@
 
 자체 ARM64 판의 `ipconfig`/`ip`, `ping`, `ps`/`top`, `free`/`df`, `poweroff`와 한국어 명령은 [네트워크·tshepedišotirišo_boleng Taelo faele_ya_MPALE_eb81d7d9](platforms/rpi4-native/네트워크와체계명령.md)를 참고한다. 새 커널을 부팅한 Morago_boleng `help system`으로 볼 수 있다.
 
-Raspberry Pi 4 **자체 Java ARM64 khenele_boleng**은 [자체 Pi4 faele_ya_MPALE_eb81d7d9](platforms/rpi4-native/faele_ya_MPALE_eb81d7d9.md)에 있다. Linux 없이 부팅하며 GUI 터미널·vi, 자체 JVM의 Swing 일부 API, TCP/UDP·FTP, 게스트 TinyCC·MicroPython, C/C++의 posix-kor 호출을 제공한다. [한국어 Java 통신·예외 API](platforms/rpi4-native/한국어자바/faele_ya_MPALE_eb81d7d9.md)와 [한국어 mohlodi_mohlare 명명](platforms/rpi4-native/명명/faele_ya_MPALE_eb81d7d9.md)을 지원한다. [자체 SSH·VNC 및 GENET 드라이버](platforms/rpi4-native/외부접속안내.md)를 포함하며, 네트워크는 QEMU의 UART SLIP 경로로 검증했다. kgonthe_data Pi 4 GENET 동작은 미검증이고, USB 입력·영속 저장과 전체 OpenJDK·Swing은 아직 Thekgo_boleng setsopolwa 밖이다.
+Raspberry Pi 4 **자체 Java ARM64 khenele_boleng**은 [자체 Pi4 faele_ya_MPALE_eb81d7d9](platforms/rpi4-native/faele_ya_MPALE_eb81d7d9.md)에 있다. Linux 없이 부팅하며 GUI 터미널·vi, 자체 JVM의 Swing 일부 API, TCP/UDP·FTP, 게스트 TinyCC·MicroPython, C/C++의 posix-kor 호출을 제공한다. [한국어 Java Poledišano·예외 API](platforms/rpi4-native/한국어자바/faele_ya_MPALE_eb81d7d9.md)와 [한국어 mohlodi_mohlare 명명](platforms/rpi4-native/명명/faele_ya_MPALE_eb81d7d9.md)을 지원한다. [자체 SSH·VNC 및 GENET 드라이버](platforms/rpi4-native/외부접속안내.md)를 포함하며, 네트워크는 QEMU의 UART SLIP 경로로 검증했다. kgonthe_data Pi 4 GENET 동작은 미검증이고, USB Tlaleletšo·영속 저장과 전체 OpenJDK·Swing은 아직 Thekgo_boleng setsopolwa 밖이다.
 
 Raspberry Pi 4용 Linux·OpenJDK 실행판과 mošomiši 환경 šuthiša_boleng 기능은 [라즈베리파이 실행판](platforms/rpi4/README.md)에 있다. kgonthe_data ARM64 JDK/JRE와 시스템·mošomiši aga_seswantšho aga_lenaneo 경로를 제공한다. 기존 자체 x86 커널과는 별도 phethagatša_taelo 기반이다. 일반 Java `.class`/JAR의 phethagatša_taelo Faele 생성은 [OpenJDK phethagatša_taelo Faele](compiler/OpenJDK-실행파일.md), 한국어 API는 [한국어 Java Bokgobadata](한국어자바/faele_ya_MPALE_eb81d7d9.md)를 참고한다.
 
@@ -12,14 +12,14 @@ Raspberry Pi 4용 Linux·OpenJDK 실행판과 mošomiši 환경 šuthiša_boleng
 
 ## 현재 구현
 
-아래 목록은 기존 `ya_kgale_mohlodi/`의 JVM 관리 커널에 대한 것이다. kgonthe_data 네이티브 커널의 범위는 `os/faele_ya_MPALE_eb81d7d9.md`에서 별도로 설명한다.
+Tlase 목록은 기존 `ya_kgale_mohlodi/`의 JVM 관리 커널에 대한 것이다. kgonthe_data 네이티브 커널의 범위는 `os/faele_ya_MPALE_eb81d7d9.md`에서 별도로 설명한다.
 
 - tsepanya_boleng 할당과 해제를 지원하는 기억공간 molaodi_boleng
 - atrese 공간, letlakala_boleng Ikgokaganye, Ngwala 시 kopiša_boleng(COW)
 - tiragalo_boleng sešupi_boleng, Lokišetša 대기열, fork/wait boemo_boleng
 - 과정별 Faele 서술자, open/read/seek/dup/close
 - ELF32 식별 및 karolo_boleng 검사
-- 키보드·마우스 입력 tiragalo 대기열
+- 키보드·마우스 Tlaleletšo tiragalo 대기열
 - 직렬 단말과 네이티브 하드웨어 경계
 - 관리 khenele_boleng 전체 자동 시험
 
@@ -31,21 +31,21 @@ Raspberry Pi 4용 Linux·OpenJDK 실행판과 mošomiši 환경 šuthiša_boleng
 
 ```sh
 cd /home/user/jkoros
-make                 # 네이티브 계산 예제 + Java khenele_boleng ELF
+make                 # 네이티브 계산 Mohlala + Java khenele_boleng ELF
 make iso             # os/build/kernel.iso
-make run             # QEMU 직렬 단말; help 입력 (종료는 Ctrl+A, X)
-make run-gui         # ISO를 QEMU 화면/PS2 키보드로 phethagatša_taelo
+make run             # QEMU 직렬 단말; help Tlaleletšo (종료는 Ctrl+A, X)
+make run-gui         # ISO를 QEMU Sekirini/PS2 키보드로 phethagatša_taelo
 make vbox            # 전용 VirtualBox VM 자동 생성·phethagatša_taelo (GUI)
 make vbox-status     # VirtualBox boemo_boleng·ISO·직렬 pego_rei Tsejana kgonthiša
 make test-vbox       # VirtualBox tirišo_sethala_tirišo boemo_boleng tiragalo_boleng_go_tsenya_tshedimošo 시험 (kgonthe_data VM fetoša_boleng 없음)
-make test            # 컴파일러 시험 + ELF/ISO 부팅 및 Taelo 입력 시험
+make test            # 컴파일러 시험 + ELF/ISO 부팅 및 Taelo Tlaleletšo 시험
 make apps            # 독립 mošomiši ELF tirišo_f5044b9b aga_lenaneo
 make test-network    # mošomiši mokgwa_boleng_a83655ea·UDP 왕복·memori_data šireletša_boleng 시험
 make test-java       # 게스트 javac/JVM + OpenJDK 양방향 교차 phethagatša_taelo 시험
 make posix-kor       # 한국어 C 헤더와 kgonthe_data khenele_boleng 호출 Bokgobadata
 make test-posix      # Faele/UDP/lota_boleng/Java Faele I_O 시험
 make -C os run-store # 전용 lota_boleng 매체로 QEMU 부팅
-make legacy-test     # 아래 기존 JVM 관리 커널의 47개 시험
+make legacy-test     # Tlase 기존 JVM 관리 커널의 47개 시험
 ```
 
 `compiler/`는 호스트의 `javac`를 문법·thaepa_boleng 검사 전단으로 사용하고 자체 바이트코드→x86 변환기로 ELF32 기계어를 만든다. 빌드할 때는 JDK가 필요하지만 생성된 커널과 ELF는 외부 JVM 없이 실행된다. 전체 Java, selo_boleng 모델, 표준 라이브러리와 기존 관리 khenele_boleng 전체의 AOT 변환은 아직 지원하지 않는다. 자세한 Thekgo_boleng 문법과 명령은 [컴파일러 faele_ya_MPALE_eb81d7d9](compiler/faele_ya_MPALE_eb81d7d9.md), kgonthe_data 부팅 기능과 한계는 [네이티브 tshepedišotirišo faele_ya_MPALE_eb81d7d9](os/faele_ya_MPALE_eb81d7d9.md)를 참고한다.

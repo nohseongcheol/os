@@ -28,26 +28,26 @@ class 가짜상자:
             경로.parent.mkdir(parents=True, exist_ok=True)
             경로.write_bytes(b'fake-iso-for-launcher-test')
             return 'build complete\n'
-        동작 = 인수[1]
-        if 동작 == 'list':
-            return '\n'.join('"{}" {{{}}}'.format(값['name'], 번호) for 번호, 값 in self.가상기계들.items())
-        if 동작 == 'createvm':
-            번호, 이름 = 인수[인수.index('--uuid') + 1], 인수[인수.index('--name') + 1]
-            self.가상기계들[번호] = {'UUID': 번호, 'name': 이름, 'VMState': 'poweroff',
-                'CfgFile': str(self.뿌리 / '.vbox/machines' / 이름 / (이름 + '.vbox')), 'owner': None}
+        Амал = 인수[1]
+        if Амал == 'list':
+            return '\n'.join('"{}" {{{}}}'.format(Қиймат['name'], 번호) for 번호, Қиймат in self.가상기계들.items())
+        if Амал == 'createvm':
+            번호, Номи = 인수[인수.index('--uuid') + 1], 인수[인수.index('--name') + 1]
+            self.가상기계들[번호] = {'UUID': 번호, 'name': Номи, 'VMState': 'poweroff',
+                'CfgFile': str(self.뿌리 / '.vbox/machines' / Номи / (Номи + '.vbox')), 'owner': None}
             return ''
         기계 = self.가상기계들[인수[2]]
-        if 동작 == 'showvminfo':
-            return '\n'.join('{}={}'.format(json.dumps(이름), json.dumps(값)) for 이름, 값 in 기계.items() if 이름 != 'owner')
-        if 동작 == 'getextradata': return 'Value: ' + 기계['owner'] if 기계['owner'] else 'No value set!'
-        if 동작 == 'setextradata': 기계['owner'] = 인수[4]
-        elif 동작 == 'storagectl': 기계['storagecontrollername0'] = 'JKOROS IDE'
-        elif 동작 == 'storageattach': 기계['JKOROS IDE-0-0'] = 인수[인수.index('--medium') + 1]
-        elif 동작 == 'startvm': 기계['VMState'] = 'running'
-        elif 동작 == 'controlvm':
+        if Амал == 'showvminfo':
+            return '\n'.join('{}={}'.format(json.dumps(Номи), json.dumps(Қиймат)) for Номи, Қиймат in 기계.items() if Номи != 'owner')
+        if Амал == 'getextradata': return 'Value: ' + 기계['owner'] if 기계['owner'] else 'No value set!'
+        if Амал == 'setextradata': 기계['owner'] = 인수[4]
+        elif Амал == 'storagectl': 기계['storagecontrollername0'] = 'JKOROS IDE'
+        elif Амал == 'storageattach': 기계['JKOROS IDE-0-0'] = 인수[인수.index('--medium') + 1]
+        elif Амал == 'startvm': 기계['VMState'] = 'running'
+        elif Амал == 'controlvm':
             assert 인수[3] == 'resume'
             기계['VMState'] = 'running'
-        elif 동작 != 'modifyvm': raise AssertionError(인수)
+        elif Амал != 'modifyvm': raise AssertionError(인수)
         return ''
 
 

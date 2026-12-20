@@ -9,7 +9,7 @@ static char unos_poduka[256];
 static unsigned 두바이트읽기(unsigned redovno_položaj) { return Arhiva[redovno_položaj] | Arhiva[redovno_položaj+1] << 8; }
 static uint32_t 네바이트읽기(unsigned redovno_položaj) { return 두바이트읽기(redovno_položaj) | (uint32_t)두바이트읽기(redovno_položaj+2) << 16; }
 static int isječak(unsigned redovno_položaj, unsigned artikl_COUNT, unsigned 한도) { return redovno_položaj <= 한도 && artikl_COUNT <= 한도-redovno_položaj; }
-static size_t 길이(const char *niz_podaci) { size_t artikl_COUNT=0; while(niz_podaci[artikl_COUNT]) artikl_COUNT++; return artikl_COUNT; }
+static size_t duljina(const char *niz_podaci) { size_t artikl_COUNT=0; while(niz_podaci[artikl_COUNT]) artikl_COUNT++; return artikl_COUNT; }
 static int 같음(const unsigned char *첫째값, const unsigned char *SECOND_VALUE, unsigned artikl_COUNT) { for(unsigned 순번=0;순번<artikl_COUNT;순번++)if(첫째값[순번]!=SECOND_VALUE[순번])return 0;return 1; }
 static int Datoteka_završiti_razgovor(void *미사용값) { (void)미사용값; return -1; }
 static int atribut_podaci(const char *red,unsigned 사용량,int *진입점있음) {
@@ -45,7 +45,7 @@ static int član(unsigned redovno_položaj, unsigned char *KR_podaci, unsigned �
     return izdati_promijeniti_veličinu;
 }
 int 꾸러미읽기(const char *Ime, unsigned char *KR_podaci, unsigned međuspremnik_kapacitet) {
-    if(!항목들)return -2;unsigned artikl_COUNT=길이(Ime),redovno_položaj=중앙목록;
+    if(!항목들)return -2;unsigned artikl_COUNT=duljina(Ime),redovno_položaj=중앙목록;
     for(unsigned 순번=0;순번<항목들;순번++) {
         unsigned 이름길이=두바이트읽기(redovno_položaj+28);
         if(이름길이==artikl_COUNT && 같음(Arhiva+redovno_položaj+46,(const unsigned char*)Ime,artikl_COUNT))return član(redovno_položaj,KR_podaci,međuspremnik_kapacitet);
@@ -94,3 +94,7 @@ int 꾸러미열기(const char *Datoteka_unos_naziv) {
     int REZULTAT=atribut_podaci(논리크기,사용량,&진입점있음);if(REZULTAT)return REZULTAT;
     return 진입점있음?0:-8;
 }
+
+extern __typeof__(꾸러미열기) jar_open __attribute__((alias("꾸러미열기")));
+extern __typeof__(꾸러미읽기) jar_read __attribute__((alias("꾸러미읽기")));
+extern __typeof__(꾸러미진입클래스) jar_main __attribute__((alias("꾸러미진입클래스")));

@@ -34,7 +34,7 @@ def ማስኬጃ():
             기다리기(b'jkoros-native> ',0)
             ሼል('terminal');እጀታ_ፍጻሜ(.3)
             ሼል('mkdir first; cd first; export NAME=one')
-            ላክ('vi 첫째.py\n'.encode(),b'NORMAL')
+            ላክ('vi አንደኛ.py\n'.encode(),b'NORMAL')
             ላክ('i값 = 21\nprint(እሴት * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             ጨርስ_ዝንፍ=time.monotonic()+3
@@ -42,22 +42,22 @@ def ማስኬጃ():
             ላክ(አቋራጭ_እሴት(1),b'TERMINAL FOCUS 2');እጀታ_ፍጻሜ(.2)
             assert b'/\r\n' in ሼል('pwd')
             ሼል('export NAME=two')
-            ላክ('vi 둘째.txt\n'.encode(),b'NORMAL')
+            ላክ('vi ሁለተኛ.txt\n'.encode(),b'NORMAL')
             ላክ('i두 번째 መስኮት\n'.encode(),b'INSERT')
             ላክ(ጠቅ_አድርግ_አዝራር(180,12),b'TERMINAL FOCUS 1');እጀታ_ፍጻሜ(.2)
             ትእዛዝ_ሁነታ();ላክ(b':wq\r')
             assert b'one:/first' in ሼል('echo "$NAME:$PWD"')
-            assert 'እሴት = 21\r\nprint(እሴት * 2)'.encode() in ሼል('cat 첫째.py')
-            ልኬት=ሼል('python 첫째.py');assert b'42\r\n' in ልኬት,ልኬት
+            assert 'እሴት = 21\r\nprint(እሴት * 2)'.encode() in ሼል('cat አንደኛ.py')
+            ልኬት=ሼል('python አንደኛ.py');assert b'42\r\n' in ልኬት,ልኬት
             # Close the first shell with its actual title-bar X; second editor resumes.
             ላክ(ጠቅ_አድርግ_አዝራር(560,63),b'TERMINAL FOCUS 2');እጀታ_ፍጻሜ(.2)
             ትእዛዝ_ሁነታ();ላክ(b':wq\r')
             assert b'two:/' in ሼል('echo "$NAME:$PWD"')
-            assert '두 번째 መስኮት'.encode() in ሼል('cat 둘째.txt')
+            assert '두 번째 መስኮት'.encode() in ሼል('cat ሁለተኛ.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            ላክ('vi 둘째.txt\n'.encode(),b'NORMAL');ላክ(b'xu',b'NORMAL')
+            ላክ('vi ሁለተኛ.txt\n'.encode(),b'NORMAL');ላክ(b'xu',b'NORMAL')
             ላክ(b'iX',b'INSERT');ትእዛዝ_ሁነታ();ላክ(b':q\r',b'Unsaved')
-            ላክ(b':q!\r');assert '두 번째 መስኮት'.encode() in ሼል('cat 둘째.txt')
+            ላክ(b':q!\r');assert '두 번째 መስኮት'.encode() in ሼል('cat ሁለተኛ.txt')
             ላክ(አቋራጭ_እሴት(1),b'TERMINAL FOCUS 1');እጀታ_ፍጻሜ(.2)
             ላክ(አቋራጭ_እሴት(1),b'TERMINAL FOCUS 3');እጀታ_ፍጻሜ(.2)
             ላክ(አቋራጭ_እሴት(1),b'TERMINAL FOCUS 4');እጀታ_ፍጻሜ(.2)

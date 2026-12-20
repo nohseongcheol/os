@@ -4,6 +4,6 @@ package Íslenska.eigin;
 /** 한국어로 skýrsla·던지기·잡기를 할 númer 있는 undantekning. */
 public class undantekning extends java.lang.Exception {
     public undantekning() { super(); }
-    public undantekning(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public undantekning(String Lýsing) { super(Lýsing); }
+    public String Lýsing() { return getMessage(); }
 }

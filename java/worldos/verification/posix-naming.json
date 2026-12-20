@@ -1,0 +1,120 @@
+{
+  "date": "2026-12-01",
+  "country_count": 249,
+  "hosted_editions": 1578,
+  "hosted_languages": 777,
+  "changed_workbench_terms_in_active_languages": 2115,
+  "changed_workbench_languages": 327,
+  "changed_workbench_editions": 804,
+  "editions_without_fallback": 422,
+  "editions_with_fallback": 1156,
+  "untranslated_terms_in_active_languages": 39975,
+  "source_and_untranslated_inventory": [
+    "naming/terms.json",
+    "build/naming-review/pending.tsv",
+    "editions.json"
+  ],
+  "hosted": {
+    "countries": 249,
+    "editions": 1578,
+    "isolated_jars": 1578,
+    "native_headers_compiled": 1578,
+    "distinct_headers_compiled": 333,
+    "generated_files_verified": 19222
+  },
+  "hosted_java_sources_compiled": 3156,
+  "hosted_java_examples_compiled": 1578,
+  "hosted_runtime": {
+    "distinct_c_interfaces": 333,
+    "cplusplus_header_compile": true,
+    "checks": [
+      "create mode",
+      "open without mode",
+      "write/sync/seek/read/EOF",
+      "errno",
+      "unlink",
+      "local socket connect and I/O"
+    ]
+  },
+  "native": {
+    "editions": 1827,
+    "translation_units": 7308,
+    "distinct_compilations": 532,
+    "failures": [],
+    "targets": [
+      "i386-none-elf",
+      "aarch64-none-elf"
+    ],
+    "compiler_mode": "clang -c; identical translation units with identical headers compiled once"
+  },
+  "native_second_migration_changes": 0,
+  "arm64_bridge_host_tests": {
+    "editions": [
+      "KOR",
+      "FRA",
+      "JPN",
+      "USA",
+      "KEN/sw"
+    ],
+    "service": "byte-at-a-time JFS test implementation"
+  },
+  "newc_archive": {
+    "editions": 286,
+    "languages": 16,
+    "byte_identical": true,
+    "normal_launcher_imports_checked": true
+  },
+  "korean_guest_tests": {
+    "규약시험.json": {
+      "path": "country/KOR/원문/os/build/규약시험.json",
+      "result_keys": [
+        "elf",
+        "iso",
+        "host_datagrams"
+      ]
+    },
+    "보존시험.json": {
+      "path": "country/KOR/원문/os/build/보존시험.json",
+      "result_keys": [
+        "save",
+        "restore",
+        "checksum_fallback",
+        "foreign_disk_unchanged"
+      ]
+    },
+    "자바파일시험.json": {
+      "path": "country/KOR/원문/os/build/자바파일시험.json",
+      "result_keys": [
+        "elf",
+        "iso"
+      ]
+    }
+  },
+  "korean_guest_test_network": "QEMU 10.0.2.15/24, gateway 10.0.2.2 (UDP fixture)",
+  "native_naming_regressions": {
+    "test_methods_run": 48,
+    "failure_records": 14,
+    "reproduced_with_previous_terms": true,
+    "details": [
+      "FAIL: test_all_supported_java_prose_profiles_cover_generated_comments (test_naming_review.NamingReviewTests) (language='en')",
+      "FAIL: test_all_supported_java_prose_profiles_cover_generated_comments (test_naming_review.NamingReviewTests) (language='ja')",
+      "FAIL: test_all_supported_java_prose_profiles_cover_generated_comments (test_naming_review.NamingReviewTests) (language='vi')",
+      "FAIL: test_all_supported_java_prose_profiles_cover_generated_comments (test_naming_review.NamingReviewTests) (language='de')",
+      "FAIL: test_all_supported_java_prose_profiles_cover_generated_comments (test_naming_review.NamingReviewTests) (language='fr')",
+      "FAIL: test_all_supported_java_prose_profiles_cover_generated_comments (test_naming_review.NamingReviewTests) (language='es')",
+      "FAIL: test_all_supported_java_prose_profiles_cover_generated_comments (test_naming_review.NamingReviewTests) (language='mr')",
+      "FAIL: test_all_supported_java_prose_profiles_cover_generated_comments (test_naming_review.NamingReviewTests) (language='my')",
+      "FAIL: test_all_supported_java_prose_profiles_cover_generated_comments (test_naming_review.NamingReviewTests) (language='zh')",
+      "FAIL: test_all_supported_java_prose_profiles_cover_generated_comments (test_naming_review.NamingReviewTests) (language='zh_Hans')",
+      "FAIL: test_all_supported_java_prose_profiles_cover_generated_comments (test_naming_review.NamingReviewTests) (language='zh_Hant')",
+      "FAIL: test_burmese_dictionary_covers_owned_java_names_including_host_launcher (test_naming_review.NamingReviewTests)",
+      "FAIL: test_english_role_inventory_covers_new_launcher_fields_without_merging_roles (test_naming_review.NamingReviewTests)",
+      "FAIL: test_marathi_covers_original_paths_and_program_symbols (test_naming_review.NamingReviewTests)"
+    ],
+    "source": "The inventory and comment checks load current sources from sibling jkoros, including multiuser, web and IP configuration sources."
+  },
+  "limitations": [
+    "Native-speaker and all-language etymology review pending",
+    "QEMU ELF/ISO runtime suite exercised on KOR; other native editions were cross-compiled"
+  ]
+}

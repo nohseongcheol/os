@@ -14,17 +14,17 @@ def ክፍሊ_ምእታው_ሽም(path):
     """Read this_class, accepting all current constant-pool tags."""
     from 컴파일러 import 자료읽기, 수정유티에프해독, 컴파일오류
     r = 자료읽기(Path(path).read_bytes())
-    if r.수('I') != 0xcafebabe:
+    if r.ቁጽሪ('I') != 0xcafebabe:
         raise 컴파일오류('Java ክፍሊ_ዋጋ 표식이 아님: ' + str(path))
     r.읽기(4)
-    pool = [None] * r.수('H')
+    pool = [None] * r.ቁጽሪ('H')
     i = 1
     while i < len(pool):
-        tag = r.수('B')
+        tag = r.ቁጽሪ('B')
         if tag == 1:
-            pool[i] = 수정유티에프해독(r.읽기(r.수('H')))
+            pool[i] = 수정유티에프해독(r.읽기(r.ቁጽሪ('H')))
         elif tag in (7, 8, 16, 19, 20):
-            pool[i] = r.수('H')
+            pool[i] = r.ቁጽሪ('H')
         elif tag in (3, 4, 9, 10, 11, 12, 17, 18):
             r.읽기(4)
         elif tag in (5, 6):
@@ -33,11 +33,11 @@ def ክፍሊ_ምእታው_ሽም(path):
         elif tag == 15:
             r.읽기(3)
         else:
-            raise 컴파일오류('알 수 없는 መረራኽቦ_ዋጋ 종류: ' + str(tag))
+            raise 컴파일오류('알 ቁጽሪ 없는 መረራኽቦ_ዋጋ 종류: ' + str(tag))
         i += 1
     r.읽기(2)
     try:
-        name = pool[pool[r.수('H')]]
+        name = pool[pool[r.ቁጽሪ('H')]]
     except (IndexError, TypeError):
         raise 컴파일오류('잘못된 ክፍሊ_ዋጋ ሽም መወከሲ')
     if not isinstance(name, str) or any(p in ('', '.', '..') for p in name.split('/')) or '\\' in name:
@@ -55,9 +55,9 @@ def ፍጠር_ምእታው(args):
     from 컴파일러 import 컴파일오류
     output = Path(args.output).absolute()
     if ':' in str(output):
-        raise 컴파일오류('ተግብር_ትእዛዝ ፋይል 경로에는 Java ክፍሊ_ዋጋ መገዲ 구분자인 콜론(:)을 사용할 수 없음')
+        raise 컴파일오류('ተግብር_ትእዛዝ ፋይል 경로에는 Java ክፍሊ_ዋጋ መገዲ 구분자인 콜론(:)을 사용할 ቁጽሪ 없음')
     if output.is_symlink():
-        raise 컴파일오류('출력은 심볼릭 링크일 수 없음')
+        raise 컴파일오류('출력은 심볼릭 링크일 ቁጽሪ 없음')
     inputs = [Path(p).resolve() for p in args.sources]
     dependencies = [Path(p).resolve() for p in args.classpath]
     if output.resolve() in inputs + dependencies:
@@ -86,7 +86,7 @@ def ፍጠር_ምእታው(args):
         for i, p in enumerate(inputs + dependencies):
             if p.is_dir():
                 if p == output.parent or p in output.parents:
-                    raise 컴파일오류('출력 디렉터리를 포함한 입력 디렉터리는 사용할 수 없음')
+                    raise 컴파일오류('출력 디렉터리를 포함한 입력 디렉터리는 사용할 ቁጽሪ 없음')
                 dest = lib / ('dependency-' + str(i))
                 shutil.copytree(str(p), str(dest), symlinks=False)
                 paths.append(str(dest.relative_to(app)))
@@ -120,7 +120,7 @@ def ፍጠር_ምእታው(args):
                 with zipfile.ZipFile(str(app / p)) as z:
                     found = found or entry_file in z.namelist()
         if not found:
-            raise 컴파일오류('ምእታው_ነጥቢ_ዋጋ 클래스를 찾을 수 없음: ' + args.entry)
+            raise 컴파일오류('ምእታው_ነጥቢ_ዋጋ 클래스를 찾을 ቁጽሪ 없음: ' + args.entry)
         if args.bundle_runtime:
             runtime = Path(args.bundle_runtime).resolve()
             if not (runtime / 'bin/java').is_file():

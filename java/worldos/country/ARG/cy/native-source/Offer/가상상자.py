@@ -19,9 +19,9 @@ class 실행오류(RuntimeError):
 
 
 def Gweithredu_cragen_gorchymyn(인수):
-    환경 = dict(os.environ, LC_ALL='C')
+    amgylchedd = dict(os.environ, LC_ALL='C')
     mesur = subprocess.run([str(VALUE) for VALUE in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+                         env=amgylchedd, timeout=180)
     Cynnwys_VALUE = mesur.stdout.decode('utf-8', 'replace')
     if mesur.returncode:
         raise 실행오류('Gorchymyn methiant_VALUE: ' + ' '.join(str(VALUE) for VALUE in 인수) + '\n' + Cynnwys_VALUE[-10000:])
@@ -223,8 +223,8 @@ def Gweithredu_2():
         raise 실행오류('/dev/vboxdrv에 접근할 수 없습니다. lletya 드라이버 또는 샌드박스 권한을 확인하세요. 자동 재설치/hawl_VALUE 변경은 하지 않습니다.')
     os.umask(0o077)
     Gweithredu_gorchymyn.LLWYBR('lock').parent.mkdir(parents=True, exist_ok=True)
-    with Gweithredu_gorchymyn.LLWYBR('lock').open('a') as 잠금:
-        try: fcntl.flock(잠금, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    with Gweithredu_gorchymyn.LLWYBR('lock').open('a') as Cloi:
+        try: fcntl.flock(Cloi, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError: raise 실행오류('다른 jkoros VirtualBox Gweithredu_gorchymyn 작업이 진행 중입니다.')
         print(json.dumps(Gweithredu_gorchymyn.Gweithredu_gorchymyn(), ensure_ascii=False, indent=2))
 

@@ -60,9 +60,9 @@ def సిద్ధం_చేయు(ప్రొజెక్ట్_మూలం=
 if __name__ == '__main__':
     పార్సర్_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     పార్సర్_48ee4b1b.add_argument('చర్య', choices=['show', 'prepare'], nargs='?', default='prepare')
-    인수 = పార్సర్_48ee4b1b.parse_args()
+    వాదనలు = పార్సర్_48ee4b1b.parse_args()
     డేటా = సిద్ధం_చేయు()
-    if 인수.చర్య == 'show':
+    if వాదనలు.చర్య == 'show':
         print(json.dumps(డేటా, ensure_ascii=False, indent=2))
     else:
         print('장치별 రిమోట్_మూల్యం కనెక్షన్_e05f319b అమరికలు 준비됨. అనుమతిపదం_మూల్యం సరిచూడు: python3 ఉపకరణాలు/రిమోట్_సెట్టింగ్_లు.py show')

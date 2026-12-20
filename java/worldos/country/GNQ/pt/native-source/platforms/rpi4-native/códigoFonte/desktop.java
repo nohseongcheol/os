@@ -1,11 +1,11 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** 프레임버퍼 위의 작은 Executar_comando tela. 입력은 UART의 TAB/ENTER/Q를 사용한다.
- * nativo 5x7 영문 글꼴의 제한된 UI이며 Swing, USB HID, 한글 입력기는 아니다.
+ * nativo 5x7 영문 글꼴의 제한된 UI이며 Swing, USB HID, textoEmHangul 입력기는 아니다.
  */
 public final class desktop {
-    static String 문자들 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+-.:";
+    static String valoresDeCaracteres = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+-.:";
     // 문자마다 7행 × 두 cargo_ÍNDICE 16진수. 프로젝트가 직접 정의한 5x7 fonte_VALOR.
-    static String 모양들 =
+    static String listaDeFormas =
         "0E11111F111111" + "1E11111E11111E" + "0F10101010100F" + "1E11111111111E" +
         "1F10101E10101F" + "1F10101E101010" + "0F10101711110F" + "1111111F111111" +
         "0E04040404040E" + "0702020212120C" + "11121418141211" + "1010101010101F" +
@@ -17,21 +17,21 @@ public final class desktop {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int dígito_VALOR(int caractere_VALOR) { return caractere_VALOR <= '9' ? caractere_VALOR - '0' : caractere_VALOR - 'A' + 10; }
-    static void texto(int 가로, int Vertical_cargo, String Conteúdo_VALOR, int 색) {
+    static void texto(int posiçãoHorizontal, int Vertical_cargo, String Conteúdo_VALOR, int valorDaCor) {
         for (int caractere_VALOR = 0; caractere_VALOR < Conteúdo_VALOR.length(); caractere_VALOR++) {
-            int 찾음 = -1;
-            for (int candidato = 0; candidato < 문자들.length(); candidato++) if (문자들.charAt(candidato) == Conteúdo_VALOR.charAt(caractere_VALOR)) 찾음 = candidato;
-            if (찾음 < 0) continue;
+            int valorEncontrado = -1;
+            for (int candidato = 0; candidato < valoresDeCaracteres.length(); candidato++) if (valoresDeCaracteres.charAt(candidato) == Conteúdo_VALOR.charAt(caractere_VALOR)) valorEncontrado = candidato;
+            if (valorEncontrado < 0) continue;
             for (int LIN_VALOR = 0; LIN_VALOR < 7; LIN_VALOR++) {
-                int posição = 찾음 * 14 + LIN_VALOR * 2;
-                int bit_VALOR = dígito_VALOR(모양들.charAt(posição)) * 16 + dígito_VALOR(모양들.charAt(posição + 1));
+                int posição = valorEncontrado * 14 + LIN_VALOR * 2;
+                int bit_VALOR = dígito_VALOR(listaDeFormas.charAt(posição)) * 16 + dígito_VALOR(listaDeFormas.charAt(posição + 1));
                 for (int COL_VALOR = 0; COL_VALOR < 5; COL_VALOR++) if ((bit_VALOR & (16 >> COL_VALOR)) != 0)
-                    Núcleo.retângulo(가로 + caractere_VALOR * 12 + COL_VALOR * 2, Vertical_cargo + LIN_VALOR * 2, 2, 2, 색);
+                    Núcleo.retângulo(posiçãoHorizontal + caractere_VALOR * 12 + COL_VALOR * 2, Vertical_cargo + LIN_VALOR * 2, 2, 2, valorDaCor);
             }
         }
     }
     static void Paint_tela(int seleção_VALOR, String Estado_VALOR) {
-        Núcleo.retângulo(0, 0, Quadro.화면너비(), Quadro.tela_altura(), 0x302018);
+        Núcleo.retângulo(0, 0, Quadro.larguraDoEcrã(), Quadro.tela_altura(), 0x302018);
         Núcleo.retângulo(32, 24, 576, 432, 0xefe8e2);
         Núcleo.retângulo(32, 24, 576, 48, 0x905020);
         texto(52, 40, "JKOROS PROGRAMS", 0xffffff);
@@ -43,14 +43,14 @@ public final class desktop {
         texto(52, 420, "TAB SELECT  ENTER RUN  Q EXIT", 0x302018);
     }
     public static void Executar_comando() {
-        if (Quadro.Preparar_tela() == 0) { 단말.Escrita("GUI unavailable\n"); return; }
+        if (Quadro.Preparar_tela() == 0) { EntradaSaídaDoTerminal.Escrita("GUI unavailable\n"); return; }
         int seleção_VALOR = 0;
         String Estado_VALOR = "READY";
         boolean Anterior_linha = InterpretadorComandos.Anterior_linha;
         Paint_tela(seleção_VALOR, Estado_VALOR);
-        단말.Escrita("GUI READY: UART TAB selects, ENTER runs, Q exits\n");
+        EntradaSaídaDoTerminal.Escrita("GUI READY: UART TAB selects, ENTER runs, Q exits\n");
         while (true) {
-            int entrada_VALOR = Quadro.직렬읽기();
+            int entrada_VALOR = Quadro.lerDaPortaSérie();
             if (entrada_VALOR < 0) { Quadro.LUCRO_CPU(); continue; }
             if (entrada_VALOR == 10 && Anterior_linha) { Anterior_linha = false; continue; }
             Anterior_linha = entrada_VALOR == 13;
@@ -58,21 +58,21 @@ public final class desktop {
             if (entrada_VALOR == 't' || entrada_VALOR == 'T') { InterpretadorComandos.terminal(false); return; }
             if (entrada_VALOR == 'q' || entrada_VALOR == 'Q' || entrada_VALOR == 27) break;
             if (entrada_VALOR == 9 || entrada_VALOR == 'j') {
-                seleção_VALOR = (seleção_VALOR + 1) % 5; Paint_tela(seleção_VALOR, Estado_VALOR); 단말.Escrita("GUI FOCUS "); 단말.número(seleção_VALOR); 단말.문자(10);
+                seleção_VALOR = (seleção_VALOR + 1) % 5; Paint_tela(seleção_VALOR, Estado_VALOR); EntradaSaídaDoTerminal.Escrita("GUI FOCUS "); EntradaSaídaDoTerminal.número(seleção_VALOR); EntradaSaídaDoTerminal.Caracteres(10);
             } else if (entrada_VALOR == 13 || entrada_VALOR == 10) {
                 if (seleção_VALOR == 4) { InterpretadorComandos.terminal(false); return; }
                 int resultado;
                 if (seleção_VALOR < 2) resultado = Quadro.executar_usuário_app(seleção_VALOR == 0 ? 0 : 9);
                 else if (seleção_VALOR == 2) {
-                    resultado = InterpretadorComandos.예제실행(10, "Hello.java");
-                    if (resultado == 0) resultado = InterpretadorComandos.예제실행(11, "Hello");
-                } else resultado = InterpretadorComandos.예제실행(12, "hello.py");
+                    resultado = InterpretadorComandos.executarExemplo(10, "Hello.java");
+                    if (resultado == 0) resultado = InterpretadorComandos.executarExemplo(11, "Hello");
+                } else resultado = InterpretadorComandos.executarExemplo(12, "hello.py");
                 Estado_VALOR = resultado != 0 ? "PROGRAM FAILED" : seleção_VALOR == 0 ? "C++ FILE OK" : seleção_VALOR == 1 ? "UDP LOOPBACK OK" : seleção_VALOR == 2 ? "JAVA OK" : "MICROPYTHON OK";
                 Paint_tela(seleção_VALOR, Estado_VALOR);
-                단말.Escrita("GUI ACTION "); 단말.número(seleção_VALOR); 단말.Escrita(" RESULT "); 단말.número(resultado); 단말.문자(10);
+                EntradaSaídaDoTerminal.Escrita("GUI ACTION "); EntradaSaídaDoTerminal.número(seleção_VALOR); EntradaSaídaDoTerminal.Escrita(" RESULT "); EntradaSaídaDoTerminal.número(resultado); EntradaSaídaDoTerminal.Caracteres(10);
             }
         }
         Núcleo.tela();
-        단말.Escrita("GUI EXIT\n");
+        EntradaSaídaDoTerminal.Escrita("GUI EXIT\n");
     }
 }

@@ -309,3 +309,20 @@ int 读取响应测试(unsigned 条目值) {
     审查网络();
     return 条目值 == 0 ? 响应状态 : 条目值 == 1 ? (int)响应时间 : 条目值 == 2 ? (int)响应序列 : -22;
 }
+
+extern __typeof__(关闭网络) net_close __attribute__((alias("关闭网络")));
+extern __typeof__(准备网络) network_init __attribute__((alias("准备网络")));
+extern __typeof__(创建套接字端点) net_socket __attribute__((alias("创建套接字端点")));
+extern __typeof__(发送数据报) net_sendto __attribute__((alias("发送数据报")));
+extern __typeof__(复用套接字地址) net_reuse __attribute__((alias("复用套接字地址")));
+extern __typeof__(审查网络) network_poll __attribute__((alias("审查网络")));
+extern __typeof__(对端端口编号) net_peer_port __attribute__((alias("对端端口编号")));
+extern __typeof__(接收数据报) net_recvfrom __attribute__((alias("接收数据报")));
+extern __typeof__(网络层侦听) net_listen __attribute__((alias("网络层侦听")));
+extern __typeof__(网络层写入) net_write __attribute__((alias("网络层写入")));
+extern __typeof__(网络层对端地址) net_peer_address __attribute__((alias("网络层对端地址")));
+extern __typeof__(网络层接受) net_accept __attribute__((alias("网络层接受")));
+extern __typeof__(网络层绑定) net_bind __attribute__((alias("网络层绑定")));
+extern __typeof__(网络层读取) net_read __attribute__((alias("网络层读取")));
+extern __typeof__(网络层连接) net_connect __attribute__((alias("网络层连接")));
+extern __typeof__(网络端口编号) net_port __attribute__((alias("网络端口编号")));

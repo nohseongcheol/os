@@ -16,7 +16,7 @@ int 화면보임(int vlasnik_objekat){if(vlasnik_objekat<0||vlasnik_objekat>=4)r
 void 화면초기화(int vlasnik_objekat){memset(요소들[vlasnik_objekat],0,sizeof(요소들[vlasnik_objekat]));stavka_COUNT_8f7753a1[vlasnik_objekat]=첫항목[vlasnik_objekat]=U_fokusu[vlasnik_objekat]=긴부호없는값[vlasnik_objekat]=0;}
 static void pozicija(int vlasnik_objekat,vidžet_Status *너비값,int *x_koordinata,int *세로좌표){*x_koordinata=너비값->x_koordinata;*세로좌표=너비값->세로좌표;int podaci_pozicija=너비값->nadređen;for(int stavka_COUNT=0;podaci_pozicija&&stavka_COUNT<32;stavka_COUNT++){vidžet_Status *위쪽=element_VALUE(vlasnik_objekat,podaci_pozicija);if(!위쪽)break;*x_koordinata+=위쪽->x_koordinata;*세로좌표+=위쪽->세로좌표+(위쪽->oblast_VALUE==1?30:0);podaci_pozicija=위쪽->nadređen;}}
 static int 표시됨(int vlasnik_objekat,vidžet_Status *너비값){for(int stavka_COUNT=0;stavka_COUNT<32;stavka_COUNT++){if(!너비값->보이는지)return 0;if(너비값->oblast_VALUE==1)return 1;너비값=element_VALUE(vlasnik_objekat,너비값->nadređen);if(!너비값)return 0;}return 0;}
-static void SMS(int x_koordinata,int 세로좌표,vidžet_Status *너비값,int 최대값,unsigned 색상,unsigned 배경색){int aktuelno_pozicija=0;for(unsigned 순번=0;순번<너비값->길이;순번++){unsigned kodiranje_znakova=너비값->SMS[순번],너비=kodiranje_znakova>=256?16:8;if(aktuelno_pozicija+(int)너비>최대값)break;Terminal_glif(x_koordinata+aktuelno_pozicija,세로좌표,kodiranje_znakova,색상,배경색);aktuelno_pozicija+=너비;}}
+static void SMS(int x_koordinata,int 세로좌표,vidžet_Status *너비값,int 최대값,unsigned 색상,unsigned 배경색){int aktuelno_pozicija=0;for(unsigned 순번=0;순번<너비값->길이;순번++){unsigned kodiranje_znakova=너비값->SMS[순번],Širina=kodiranje_znakova>=256?16:8;if(aktuelno_pozicija+(int)Širina>최대값)break;Terminal_glif(x_koordinata+aktuelno_pozicija,세로좌표,kodiranje_znakova,색상,배경색);aktuelno_pozicija+=Širina;}}
 void 화면다시그림(int vlasnik_objekat){
     if(!화면보임(vlasnik_objekat))return;
     for(int obrada_poručiti=1;obrada_poručiti<=5;obrada_poručiti++)for(int 순번=0;순번<32;순번++){
@@ -74,3 +74,11 @@ int 화면호출(int vlasnik_objekat,unsigned radnja,int identifikator_VALUE,int
     if(이전표시||표시됨(vlasnik_objekat,너비값))Tabla_Terminal(3);return 0;
 }
 int 화면글(int vlasnik_objekat,int identifikator_VALUE,const uint32_t *podaci,unsigned stavka_COUNT){vidžet_Status *너비값=element_VALUE(vlasnik_objekat,identifikator_VALUE);if(!너비값)return -9;if(stavka_COUNT>127)return -22;for(unsigned 순번=0;순번<stavka_COUNT;순번++){unsigned kodiranje_znakova=podaci[순번];if(kodiranje_znakova>0x10ffff||(kodiranje_znakova>=0xd800&&kodiranje_znakova<=0xdfff))return -22;}for(unsigned 순번=0;순번<stavka_COUNT;순번++)너비값->SMS[순번]=podaci[순번];너비값->길이=stavka_COUNT;if(표시됨(vlasnik_objekat,너비값))Tabla_Terminal(3);return 0;}
+
+extern __typeof__(화면가리킴) gui_pointer __attribute__((alias("화면가리킴")));
+extern __typeof__(화면글) gui_text __attribute__((alias("화면글")));
+extern __typeof__(화면누름) gui_key __attribute__((alias("화면누름")));
+extern __typeof__(화면다시그림) gui_redraw __attribute__((alias("화면다시그림")));
+extern __typeof__(화면보임) gui_visible __attribute__((alias("화면보임")));
+extern __typeof__(화면초기화) gui_reset __attribute__((alias("화면초기화")));
+extern __typeof__(화면호출) gui_call __attribute__((alias("화면호출")));

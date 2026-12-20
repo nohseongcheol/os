@@ -4,7 +4,7 @@ heap_used	halda_využití
 new_array	přidělit_pole
 checked	šek_pole_INDEX
 length	get_pole_délka
-divide	나누기
+divide	znak_dělení
 remainder	나머지여부
 arithmetic_shift	부호유지옮기기
 count	zboží_POČET

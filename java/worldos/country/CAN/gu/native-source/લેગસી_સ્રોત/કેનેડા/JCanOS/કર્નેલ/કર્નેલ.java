@@ -3,7 +3,7 @@ package કેનેડા.JCanOS.કર્નેલ;
 
 import કેનેડા.JCanOS.기억공간.મેમરી_પ્રબંધક;
 import કેનેડા.JCanOS.기억공간.પેજ_પ્રબંધક;
-import કેનેડા.JCanOS.입력.입력관리자;
+import કેનેડા.JCanOS.ઈનપુટ.입력관리자;
 import કેનેડા.JCanOS.작업.પ્રક્રિયા_મૂલ્ય;
 import કેનેડા.JCanOS.작업.શેડ્યૂલર;
 import કેનેડા.JCanOS.체계호출.체계호출;

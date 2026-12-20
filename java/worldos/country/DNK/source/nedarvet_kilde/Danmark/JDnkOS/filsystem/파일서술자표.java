@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int flytte_placere(int INDEKS, int 거리, int To_do_rod) {
+    public int flytte_placere(int INDEKS, int afstand, int To_do_rod) {
         서술자 post_VÆRDI_962f286b = 서술자들.get(Integer.valueOf(INDEKS));
         if (post_VÆRDI_962f286b == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = Baggrund_VÆRDI + 거리;
+        int 새위치 = Baggrund_VÆRDI + afstand;
         if (새위치 < 0) {
             return -22;
         }

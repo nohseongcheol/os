@@ -19,10 +19,10 @@ public final class tīkls_Rīki {
                 | (dati[Novietojums + 3] & 0xffL);
     }
 
-    public static int mākonis_kontrolsumma(byte[] dati, int Palaist, int 길이) {
-        čeks_diapazons(dati, Palaist, 길이);
+    public static int mākonis_kontrolsumma(byte[] dati, int Palaist, int garums) {
+        čeks_diapazons(dati, Palaist, garums);
         long SUM_VALUE = 0;
-        int 끝 = Palaist + 길이;
+        int 끝 = Palaist + garums;
         int Novietojums = Palaist;
         while (Novietojums + 1 < 끝) {
             SUM_VALUE += 큰순서짧은정수(dati, Novietojums);
@@ -57,8 +57,8 @@ public final class tīkls_Rīki {
         return versija_VALUE == 4 && 머리길이 >= 20 && dati.length - Novietojums >= 머리길이;
     }
 
-    private static void čeks_diapazons(byte[] dati, int Palaist, int 길이) {
-        if (dati == null || Palaist < 0 || 길이 < 0 || Palaist > dati.length - 길이) {
+    private static void čeks_diapazons(byte[] dati, int Palaist, int garums) {
+        if (dati == null || Palaist < 0 || garums < 0 || Palaist > dati.length - garums) {
             throw new IllegalArgumentException("tīkls_kopa dati 범위를 벗어났습니다.");
         }
     }

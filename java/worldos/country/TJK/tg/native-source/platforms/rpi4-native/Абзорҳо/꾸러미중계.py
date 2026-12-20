@@ -158,12 +158,12 @@ class 꾸러미저장소:
             Маълумоти_система = json.loads(웹읽기(суроға, 4194304).decode())
             if Маълумоти_система['info'].get('requires_dist'):
                 raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다.')
-            후보 = [ворида_қимат for ворида_қимат in Маълумоти_система['urls'] if not ворида_қимат.get('yanked') and ворида_қимат['filename'].endswith('-none-any.whl')]
-            if not 후보 and Ном.startswith('micropython-'):
-                후보 = [ворида_қимат for ворида_қимат in Маълумоти_система['urls'] if not ворида_қимат.get('yanked') and ворида_қимат['filename'].endswith('.tar.gz')]
-            if not 후보:
+            номзад = [ворида_қимат for ворида_қимат in Маълумоти_система['urls'] if not ворида_қимат.get('yanked') and ворида_қимат['filename'].endswith('-none-any.whl')]
+            if not номзад and Ном.startswith('micropython-'):
+                номзад = [ворида_қимат for ворида_қимат in Маълумоти_система['urls'] if not ворида_қимат.get('yanked') and ворида_қимат['filename'].endswith('.tar.gz')]
+            if not номзад:
                 raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
-            интихоб_қимат = 후보[0]
+            интихоб_қимат = номзад[0]
             иттилоот = 웹읽기(интихоб_қимат['url'], 4194304)
             if hashlib.sha256(иттилоот).hexdigest() != интихоб_қимат['digests']['sha256']:
                 raise ValueError('PyPI 배포 Файл SHA-256 불일치')

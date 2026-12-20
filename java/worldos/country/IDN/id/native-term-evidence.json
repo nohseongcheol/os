@@ -6,7 +6,16 @@
     "WorldOS native/terms.py (current implementation roles)"
   ],
   "review": "Native-speaker review pending; proposals are not official standard terminology.",
-  "lexical_evidence": [],
+  "lexical_evidence": [
+    {
+      "lexeme": "daftar",
+      "role": "list of registered virtual machines",
+      "reference": "https://kbbi.co.id/arti-kata/daftar",
+      "verified": "dictionary usage",
+      "historical_etymology": "KBBI records lists of names, figures and other entries. Its borrowing route is unverified here.",
+      "compound_status": "modern function-based project proposal"
+    }
+  ],
   "thread_example": {
     "name": "작업가닥",
     "meaning": "An independently scheduled execution sequence; current kernel schedules cooperatively.",
@@ -51,5 +60,1193 @@
     "etymology_review": "pending",
     "whole_roles": 1726,
     "pending_roles": 1865
+  },
+  "residual_names": {
+    "global_roles": {
+      "가상상자": "PengelolaVirtualBox",
+      "가상상자실행": "MenjalankanDenganVirtualBox",
+      "가짜상자": "TiruanVirtualBox",
+      "등록목록": "bacaDaftarMesinTerdaftar",
+      "리눅스시작": "TitikMasukProsesLinux",
+      "문서": "Dokumentasi",
+      "읽은값": "nilaiTerbaca",
+      "가운데": "tengah",
+      "개발": "perkembangan",
+      "거리": "jarak",
+      "까닭": "kausa",
+      "너비": "lebar",
+      "넷째": "keempat",
+      "높이": "tinggi",
+      "다섯째": "kelima",
+      "덧셈": "penambahan",
+      "둘": "dua",
+      "둘째": "kedua",
+      "밀리초": "milidetik",
+      "색": "warna",
+      "설명": "Deskripsi",
+      "성공": "keberhasilan",
+      "셋째": "ketiga",
+      "속도": "kelajuan",
+      "예제": "misal",
+      "왼쪽": "kiri",
+      "이유": "alasan",
+      "접두": "Prefiks",
+      "차이": "selisih",
+      "첫째": "pertama",
+      "초": "detik",
+      "최대": "maksimum",
+      "컴파일러": "kompilator",
+      "하나": "satu",
+      "하드웨어": "perangkat_keras",
+      "화면": "layar",
+      "간격": "Jarak",
+      "경계": "batas",
+      "계산": "hisab",
+      "나누기": "bagi",
+      "나라": "desa",
+      "뜻": "arti",
+      "방향": "Arah",
+      "빼기": "kurang",
+      "수량": "kebanyakan",
+      "연결됨": "Tersambung",
+      "웹": "Web",
+      "조각": "fragmen",
+      "주소범위": "Rentang_Alamat",
+      "최소": "minimum",
+      "플래그": "Penanda",
+      "후보": "aspiran",
+      "test_낱말": "test_kalimah",
+      "test_언어": "test_Bahasa",
+      "계속": "Lanjut",
+      "깊이": "Kedalaman",
+      "나눗셈": "perbagian",
+      "나중에": "Nanti",
+      "뒤로": "Kembali",
+      "문맥": "Konteks",
+      "배포": "Distribusi",
+      "새라이브러리": "Pustaka_Baru",
+      "새이름": "Nama_baru",
+      "소켓": "Soket",
+      "수정": "Ubah",
+      "아래": "Terbawah",
+      "위": "Teratas",
+      "음수": "Negatif",
+      "이후": "Sesudah",
+      "입력": "Masukan",
+      "입력줄": "Baris_masukan",
+      "자바": "Java",
+      "제한": "Batas",
+      "특수": "Khusus"
+    },
+    "launcher_local_roles": {
+      "기대해시": "ringkasanYangDiharapkan",
+      "명령출력": "bacaKeluaranPerintah",
+      "부분": "bagianJalur",
+      "빈칸": "lewatiSpasiPutih",
+      "소유파일들": "berkasMilikEdisi",
+      "작업경로": "direktoriKerja",
+      "추가인수": "argumenTambahan",
+      "호출": "jalankanAlat"
+    },
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "tengah",
+      "wikt/middle",
+      {
+        "entry_language": "Indonesian",
+        "form": "tengah",
+        "language": "ms",
+        "relation": "inherited"
+      }
+    ],
+    "간격": [
+      "Jarak",
+      "ui/gtk/176e8c515ba16d7e",
+      {
+        "entry_language_code": "id",
+        "form": "jarak",
+        "language": "ms",
+        "relation": "inherited"
+      }
+    ],
+    "개발": [
+      "perkembangan",
+      "wikt/development"
+    ],
+    "거리": [
+      "jarak",
+      "wikt/distance",
+      {
+        "entry_language": "Indonesian",
+        "form": "jarak",
+        "language": "ms",
+        "relation": "inherited"
+      }
+    ],
+    "결과": [
+      "hasil",
+      "wikt/result",
+      {
+        "entry_language_code": "id",
+        "form": "hasil",
+        "language": "ms",
+        "relation": "inherited"
+      }
+    ],
+    "경계": [
+      "batas",
+      "wikt-native/Indonesian",
+      {
+        "entry_language": "Indonesian",
+        "form": "batas",
+        "language": "ms",
+        "relation": "inherited"
+      }
+    ],
+    "경로": [
+      "jalur",
+      "wikt/path",
+      {
+        "entry_language_code": "id",
+        "form": "jalur",
+        "language": "ms",
+        "relation": "inherited"
+      }
+    ],
+    "계산": [
+      "hisab",
+      "wikt-native/Indonesian",
+      {
+        "entry_language": "Indonesian",
+        "form": "hisab",
+        "language": "ms",
+        "relation": "inherited"
+      }
+    ],
+    "계속": [
+      "Lanjut",
+      "commonvoice/id/pages/contribute/common.ftl#continue"
+    ],
+    "구현": [
+      "implementasi",
+      "wikt/implementation",
+      {
+        "entry_language_code": "id",
+        "form": "implementatie",
+        "language": "nl",
+        "relation": "borrowed"
+      }
+    ],
+    "글쇠판": [
+      "keyboard",
+      "cldr/keyboard"
+    ],
+    "기계": [
+      "mesin",
+      "wikt/machine",
+      {
+        "entry_language": "Indonesian",
+        "form": "machine",
+        "language": "nl",
+        "relation": "borrowed"
+      }
+    ],
+    "깊이": [
+      "Kedalaman",
+      "ui/libreoffice/dbef70447901f730"
+    ],
+    "까닭": [
+      "kausa",
+      "wikt/cause",
+      {
+        "entry_language_code": "id",
+        "form": "causa",
+        "language": "la",
+        "relation": "learned borrowing"
+      }
+    ],
+    "나누기": [
+      "bagi",
+      "cldr/annotation-➗"
+    ],
+    "나눗셈": [
+      "perbagian",
+      "wikt-fr/40102092/2"
+    ],
+    "나라": [
+      "desa",
+      "wikt-native/Indonesian",
+      {
+        "entry_language": "Indonesian",
+        "form": "desa",
+        "language": "ms",
+        "relation": "inherited"
+      }
+    ],
+    "나중에": [
+      "Nanti",
+      "ui/libreoffice/fd798b6e034b7a70"
+    ],
+    "너비": [
+      "lebar",
+      "wd/P2049",
+      {
+        "entry_language_code": "id",
+        "form": "lebar",
+        "language": "ms",
+        "relation": "inherited"
+      }
+    ],
+    "넷째": [
+      "keempat",
+      "wikt/fourth",
+      {
+        "entry_language": "Indonesian",
+        "form": "keempat",
+        "language": "ms",
+        "relation": "inherited"
+      }
+    ],
+    "높이": [
+      "tinggi",
+      "wd/P2048",
+      {
+        "entry_language": "Indonesian",
+        "form": "tinggi",
+        "language": "ms",
+        "relation": "inherited"
+      }
+    ],
+    "다섯째": [
+      "kelima",
+      "wikt/fifth"
+    ],
+    "닫기": [
+      "Tutup",
+      "ui/gtk/5aed754f0aa692e2",
+      {
+        "entry_language_code": "id",
+        "form": "tutup",
+        "language": "ms",
+        "relation": "inherited"
+      }
+    ],
+    "덧셈": [
+      "penambahan",
+      "wikt/addition"
+    ],
+    "둘": [
+      "dua",
+      "wikt/two",
+      {
+        "comparative_evidence": {
+          "etymon_id": "30558",
+          "form": "*duSa",
+          "language": "PAN",
+          "reference": "https://github.com/lexibank/acd/blob/16085f25f14b43878d3d84d484ee1092f9e40335/cldf/cognatesets.csv",
+          "relation": "cognate in reconstructed set"
+        },
+        "entry_language": "Indonesian",
+        "form": "dua",
+        "language": "ms",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "kedua",
+      "wikt/second",
+      {
+        "entry_language": "Indonesian",
+        "form": "kedua",
+        "language": "ms",
+        "relation": "inherited"
+      }
+    ],
+    "뒤로": [
+      "Kembali",
+      "commonvoice/id/pages/demo.ftl#card-button-back"
+    ],
+    "뜻": [
+      "arti",
+      "wikt-native/Indonesian",
+      {
+        "entry_language": "Indonesian",
+        "form": "ꦲꦂꦠꦶ",
+        "language": "jv",
+        "relation": "borrowed"
+      }
+    ],
+    "마침": [
+      "Selesai",
+      "ui/libreoffice/7fd4c35f8df13346"
+    ],
+    "문맥": [
+      "Konteks",
+      "ui/libreoffice/26e52601a5874f73"
+    ],
+    "밀리초": [
+      "milidetik",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "Arah",
+      "ui/gtk/60041dd87409b06f",
+      {
+        "entry_language_code": "id",
+        "form": "arah",
+        "language": "ms",
+        "relation": "inherited"
+      }
+    ],
+    "배포": [
+      "Distribusi",
+      "ui/libreoffice/955a34cb783ae2f2"
+    ],
+    "빼기": [
+      "kurang",
+      "cldr/annotation-➖"
+    ],
+    "새라이브러리": [
+      "Pustaka Baru",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "Nama baru",
+      "ui/libreoffice/4db13c920910af6d"
+    ],
+    "색": [
+      "warna",
+      "wd/Q1075",
+      {
+        "form": "warṇa",
+        "language": "Old Javanese",
+        "reference": "https://wold.clld.org/word/71261839634588480",
+        "relation": "documented borrowing"
+      }
+    ],
+    "설명": [
+      "Deskripsi",
+      "mw/listfiles_description",
+      {
+        "entry_language_code": "id",
+        "form": "descriptie",
+        "language": "nl",
+        "relation": "borrowed"
+      }
+    ],
+    "성공": [
+      "keberhasilan",
+      "wikt/success"
+    ],
+    "셋째": [
+      "ketiga",
+      "wikt/third",
+      {
+        "entry_language": "Indonesian",
+        "form": "ketiga",
+        "language": "ms",
+        "relation": "inherited"
+      }
+    ],
+    "소켓": [
+      "Soket",
+      "ui/libreoffice/c195335caddc066e"
+    ],
+    "속도": [
+      "kelajuan",
+      "wikt/speed",
+      {
+        "entry_language_code": "id",
+        "form": "kelajuan",
+        "language": "ms",
+        "relation": "inherited"
+      }
+    ],
+    "수량": [
+      "kebanyakan",
+      "wikt-native/Indonesian",
+      {
+        "entry_language": "Indonesian",
+        "form": "kebanyakan",
+        "language": "ms",
+        "relation": "inherited"
+      }
+    ],
+    "수정": [
+      "Ubah",
+      "ui/libreoffice/c9c4ca6370b242f4"
+    ],
+    "아래": [
+      "Terbawah",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "언어": [
+      "Bahasa",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "id",
+        "form": "bahasa",
+        "language": "ms",
+        "relation": "inherited"
+      }
+    ],
+    "연결": [
+      "Sambung",
+      "ui/gtk/4785f10a2c018e65"
+    ],
+    "연결됨": [
+      "Tersambung",
+      "ui/gtk/f357a636d8d50424"
+    ],
+    "열기": [
+      "Buka",
+      "ui/gtk/37641390454eacb7",
+      {
+        "entry_language_code": "id",
+        "form": "buka",
+        "language": "ms",
+        "relation": "inherited"
+      }
+    ],
+    "예외": [
+      "pengecualian",
+      "wikt/exception"
+    ],
+    "예제": [
+      "misal",
+      "wikt/example",
+      {
+        "entry_language": "Indonesian",
+        "form": "misal",
+        "language": "ms",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "kiri",
+      "wikt/left",
+      {
+        "entry_language_code": "id",
+        "form": "kiri",
+        "language": "ms",
+        "relation": "inherited"
+      }
+    ],
+    "웹": [
+      "Web",
+      "ui/gnome-builder/fc37207c12ba0519",
+      {
+        "entry_language_code": "id",
+        "form": "web",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "위": [
+      "Teratas",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "음수": [
+      "Negatif",
+      "ui/libreoffice/c2742fbd8c63866e"
+    ],
+    "이유": [
+      "alasan",
+      "wikt/reason",
+      {
+        "entry_language": "Indonesian",
+        "form": "alasan",
+        "language": "ms",
+        "relation": "inherited"
+      }
+    ],
+    "이후": [
+      "Sesudah",
+      "ui/libreoffice/b47c51753ad55bac"
+    ],
+    "입력": [
+      "Masukan",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "입력줄": [
+      "Baris masukan",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자료": [
+      "data",
+      "wikt/data",
+      {
+        "entry_language_code": "id",
+        "form": "data",
+        "language": "nl",
+        "relation": "borrowed"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "Prefiks",
+      "mw/interwiki-prefix-label",
+      {
+        "entry_language_code": "id",
+        "form": "prefix",
+        "language": "nl",
+        "relation": "borrowed"
+      }
+    ],
+    "정수": [
+      "bilangan bulat",
+      "wd/Q12503"
+    ],
+    "제한": [
+      "Batas",
+      "ui/libreoffice/407d857343cd6c8e",
+      {
+        "entry_language_code": "id",
+        "form": "batas",
+        "language": "ms",
+        "relation": "inherited"
+      }
+    ],
+    "조각": [
+      "fragmen",
+      "wikt-native/Indonesian",
+      {
+        "entry_language": "Indonesian",
+        "form": "fragment",
+        "language": "nl",
+        "relation": "borrowed"
+      }
+    ],
+    "주소범위": [
+      "Rentang Alamat",
+      "ui/gnome-builder/4b263fde009f481f"
+    ],
+    "중지": [
+      "Hentikan",
+      "ui/gtk/6ffda5fd75fe43e2"
+    ],
+    "차이": [
+      "selisih",
+      "wikt/difference"
+    ],
+    "첫째": [
+      "pertama",
+      "wikt/first",
+      {
+        "entry_language": "Indonesian",
+        "form": "pertama",
+        "language": "ms",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "detik",
+      "cldr/duration-second",
+      {
+        "entry_language": "Indonesian",
+        "form": "detik",
+        "language": "ms",
+        "relation": "inherited"
+      }
+    ],
+    "최대": [
+      "maksimum",
+      "wikt/maximum"
+    ],
+    "최소": [
+      "minimum",
+      "wikt-native/Indonesian",
+      {
+        "entry_language": "Indonesian",
+        "form": "minimum",
+        "language": "nl",
+        "relation": "borrowed"
+      }
+    ],
+    "컴파일러": [
+      "kompilator",
+      "wikt/compiler",
+      {
+        "entry_language_code": "id",
+        "form": "compilator",
+        "language": "nl",
+        "relation": "borrowed"
+      }
+    ],
+    "특수": [
+      "Khusus",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "파일": [
+      "berkas",
+      "wikt/file",
+      {
+        "entry_language_code": "id",
+        "form": "berkas",
+        "language": "ms",
+        "relation": "inherited"
+      }
+    ],
+    "플래그": [
+      "Penanda",
+      "ui/gtk/c2bab480a2dd1121"
+    ],
+    "하나": [
+      "satu",
+      "wikt/one",
+      {
+        "entry_language": "Indonesian",
+        "form": "satu",
+        "language": "ms",
+        "relation": "inherited"
+      }
+    ],
+    "하드웨어": [
+      "perangkat keras",
+      "wikt/hardware"
+    ],
+    "호스트": [
+      "host",
+      "ui/libreoffice/0d95b52504a64ea2"
+    ],
+    "화면": [
+      "layar",
+      "wikt/screen"
+    ],
+    "활성": [
+      "Aktif",
+      "ui/gtk/bf46653e269a7507",
+      {
+        "entry_language_code": "id",
+        "form": "actief",
+        "language": "nl",
+        "relation": "borrowed"
+      }
+    ],
+    "후보": [
+      "aspiran",
+      "wikt-native/Indonesian",
+      {
+        "entry_language": "Indonesian",
+        "form": "aspirant",
+        "language": "nl",
+        "relation": "borrowed"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "wikt/result": {
+      "url": "https://en.wiktionary.org/wiki/result#English"
+    },
+    "wikt-native/Indonesian/batas": {
+      "url": "https://en.wiktionary.org/wiki/batas#Indonesian",
+      "language": "id"
+    },
+    "wikt/path": {
+      "url": "https://en.wiktionary.org/wiki/path#English"
+    },
+    "wikt-native/Indonesian/hisab": {
+      "url": "https://en.wiktionary.org/wiki/hisab#Indonesian",
+      "language": "id"
+    },
+    "commonvoice/id/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/id/pages/contribute/common.ftl"
+    },
+    "wikt/implementation": {
+      "url": "https://en.wiktionary.org/wiki/implementation#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/dbef70447901f730": {
+      "component": "svx",
+      "context": "docking3deffects|depthft",
+      "korean": "깊이(_D)",
+      "msgid": "_Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "wikt-fr/40102092/2": {
+      "entry": "division",
+      "role": "나눗셈",
+      "translation_section": 2,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40102092"
+    },
+    "wikt-native/Indonesian/desa": {
+      "url": "https://en.wiktionary.org/wiki/desa#Indonesian",
+      "language": "id"
+    },
+    "ui/libreoffice/fd798b6e034b7a70": {
+      "component": "dbaccess",
+      "context": "migrationwarndialog|later",
+      "korean": "나중에(_L)",
+      "msgid": "_Later",
+      "roles": [
+        "나중에"
+      ]
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "ui/gtk/5aed754f0aa692e2": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기",
+      "msgid": "Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "wikt/addition": {
+      "url": "https://en.wiktionary.org/wiki/addition#English"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/id/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/id/pages/demo.ftl"
+    },
+    "wikt-native/Indonesian/arti": {
+      "url": "https://en.wiktionary.org/wiki/arti#Indonesian",
+      "language": "id"
+    },
+    "ui/libreoffice/7fd4c35f8df13346": {
+      "component": "svx",
+      "context": "RID_SVXSTR_RECOVERYONLY_FINISH",
+      "korean": "마침(~F)",
+      "msgid": "~Finish",
+      "roles": [
+        "마침"
+      ]
+    },
+    "ui/libreoffice/26e52601a5874f73": {
+      "component": "cui",
+      "context": "optctlpage|numerals",
+      "korean": "문맥",
+      "msgid": "Context",
+      "roles": [
+        "문맥"
+      ]
+    },
+    "ui/gtk/60041dd87409b06f": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "ui/libreoffice/955a34cb783ae2f2": {
+      "component": "sc",
+      "context": "randomnumbergenerator|distribution-label",
+      "korean": "배포:",
+      "msgid": "Distribution:",
+      "roles": [
+        "배포"
+      ]
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/4db13c920910af6d": {
+      "component": "sc",
+      "context": "movecopysheet|newNameLabel",
+      "korean": "새 이름(_N)",
+      "msgid": "New _name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "ui/libreoffice/c195335caddc066e": {
+      "component": "dbaccess",
+      "context": "generalspecialjdbcdetailspage|socketLabel",
+      "korean": "소켓:",
+      "msgid": "Socket:",
+      "roles": [
+        "소켓"
+      ]
+    },
+    "wikt/speed": {
+      "url": "https://en.wiktionary.org/wiki/speed#English"
+    },
+    "wikt-native/Indonesian/kebanyakan": {
+      "url": "https://en.wiktionary.org/wiki/kebanyakan#Indonesian",
+      "language": "id"
+    },
+    "ui/libreoffice/c9c4ca6370b242f4": {
+      "component": "svx",
+      "context": "chinesedictionary|modify",
+      "korean": "수정(_M)",
+      "msgid": "_Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/gtk/4785f10a2c018e65": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_N)",
+      "msgid": "Co_nnect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/gtk/f357a636d8d50424": {
+      "component": "po",
+      "context": "",
+      "korean": "연결됨",
+      "msgid": "Connected",
+      "roles": [
+        "연결됨"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt/exception": {
+      "url": "https://en.wiktionary.org/wiki/exception#English"
+    },
+    "wikt/example": {
+      "url": "https://en.wiktionary.org/wiki/example#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "ui/gnome-builder": {
+      "sha256": "4687b93c47cd1e33665a2dc503790b6213ee827872fc004d978d14bcbfa9b495",
+      "url": "https://download.gnome.org/sources/gnome-builder/47/gnome-builder-47.2.tar.xz"
+    },
+    "ui/gnome-builder/fc37207c12ba0519": {
+      "component": "po",
+      "context": "",
+      "korean": "웹",
+      "msgid": "Web",
+      "roles": [
+        "웹"
+      ]
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/libreoffice/c2742fbd8c63866e": {
+      "component": "sfx2",
+      "context": "editdurationdialog|negative",
+      "korean": "음수(_N)",
+      "msgid": "_Negative",
+      "roles": [
+        "음수"
+      ]
+    },
+    "wikt/reason": {
+      "url": "https://en.wiktionary.org/wiki/reason#English"
+    },
+    "ui/libreoffice/b47c51753ad55bac": {
+      "component": "cui",
+      "context": "numberingoptionspage|suffixft",
+      "korean": "이후:",
+      "msgid": "After:",
+      "roles": [
+        "이후"
+      ]
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "wikt/data": {
+      "url": "https://en.wiktionary.org/wiki/data#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "ui/libreoffice/407d857343cd6c8e": {
+      "component": "dbaccess",
+      "context": "querypropertiesdialog|limit-label",
+      "korean": "제한:",
+      "msgid": "Limit:",
+      "roles": [
+        "제한"
+      ]
+    },
+    "wikt-native/Indonesian/fragmen": {
+      "url": "https://en.wiktionary.org/wiki/fragmen#Indonesian",
+      "language": "id"
+    },
+    "ui/gnome-builder/4b263fde009f481f": {
+      "component": "po",
+      "context": "",
+      "korean": "주소 범위",
+      "msgid": "Address Range",
+      "roles": [
+        "주소범위"
+      ]
+    },
+    "ui/gtk/6ffda5fd75fe43e2": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "wikt/difference": {
+      "url": "https://en.wiktionary.org/wiki/difference#English"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wikt/maximum": {
+      "url": "https://en.wiktionary.org/wiki/maximum#English"
+    },
+    "wikt-native/Indonesian/minimum": {
+      "url": "https://en.wiktionary.org/wiki/minimum#Indonesian",
+      "language": "id"
+    },
+    "wikt/compiler": {
+      "url": "https://en.wiktionary.org/wiki/compiler#English"
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "wikt/file": {
+      "url": "https://en.wiktionary.org/wiki/file#English"
+    },
+    "ui/gtk/c2bab480a2dd1121": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/hardware": {
+      "url": "https://en.wiktionary.org/wiki/hardware#English"
+    },
+    "ui/libreoffice/0d95b52504a64ea2": {
+      "component": "svtools",
+      "context": "STR_SVT_HOST",
+      "korean": "호스트",
+      "msgid": "host",
+      "roles": [
+        "호스트"
+      ]
+    },
+    "wikt/screen": {
+      "url": "https://en.wiktionary.org/wiki/screen#English"
+    },
+    "ui/gtk/bf46653e269a7507": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "활성",
+      "msgid": "Active",
+      "roles": [
+        "활성"
+      ]
+    },
+    "wikt-native/Indonesian/aspiran": {
+      "url": "https://en.wiktionary.org/wiki/aspiran#Indonesian",
+      "language": "id"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_kalimah",
+      "subject_role": "단어",
+      "attestation": [
+        "kalimah",
+        "wikt-native/Indonesian",
+        {
+          "entry_language": "Indonesian",
+          "form": "kalimah",
+          "language": "ms",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Indonesian/kalimah": {
+          "url": "https://en.wiktionary.org/wiki/kalimah#Indonesian",
+          "language": "id"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Bahasa",
+      "subject_role": "언어",
+      "attestation": [
+        "Bahasa",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "id",
+          "form": "bahasa",
+          "language": "ms",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

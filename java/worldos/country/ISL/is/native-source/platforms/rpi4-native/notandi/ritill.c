@@ -3,7 +3,7 @@
 #include "파일규약.h"
 #define ritill_afkastageta 16384
 static unsigned char Texti[ritill_afkastageta],afturkalla_gögn[ritill_afkastageta],복사자료[ritill_afkastageta],mæld_stærð_gögn[1024];
-static int lengd_VALUE,INDEX_VALUE,맨위,왼쪽,변경됨,setja_inn,afturkalla_lengd,위쪽,afturkalla_Breytingar,되돌림있음,afrita_lengd,사용량,COLUMNS=68,ROW_COUNT=19;
+static int lengd_VALUE,INDEX_VALUE,맨위,vinstri,변경됨,setja_inn,afturkalla_lengd,위쪽,afturkalla_Breytingar,되돌림있음,afrita_lengd,사용량,COLUMNS=68,ROW_COUNT=19;
 static char skrá_færsla_heiti[64],Skipun[128],FIND_færsla[128];
 static const char *알림문="NORMAL  i:insert  :w:save  :q:quit";
 static unsigned Í_bið_Lykill;
@@ -17,24 +17,24 @@ static int 이전항목(int gögn_staða){if(gögn_staða){gögn_staða--;while(
 static int Áfram_vara(int gögn_staða){if(gögn_staða<lengd_VALUE){gögn_staða++;while(gögn_staða<lengd_VALUE&&(Texti[gögn_staða]&192)==128)gögn_staða++;}return gögn_staða;}
 static int Keyra_2(int gögn_staða){while(gögn_staða>0&&Texti[gögn_staða-1]!='\n')gögn_staða--;return gögn_staða;}
 static int ljúka_OFFSET(int gögn_staða){while(gögn_staða<lengd_VALUE&&Texti[gögn_staða]!='\n')gögn_staða++;return gögn_staða;}
-static int 너비(unsigned stafkóði){return stafkóði>=196?2:1;}
-static int COLUMN(int gögn_staða){int stafkóði=0;for(int 순번=Keyra_2(gögn_staða);순번<gögn_staða;순번=Áfram_vara(순번))stafkóði+=Texti[순번]=='\t'?4-stafkóði%4:너비(Texti[순번]);return stafkóði;}
+static int breidd(unsigned stafkóði){return stafkóði>=196?2:1;}
+static int COLUMN(int gögn_staða){int stafkóði=0;for(int 순번=Keyra_2(gögn_staða);순번<gögn_staða;순번=Áfram_vara(순번))stafkóði+=Texti[순번]=='\t'?4-stafkóði%4:breidd(Texti[순번]);return stafkóði;}
 static void gátstaður(void){for(int 순번=0;순번<lengd_VALUE;순번++)afturkalla_gögn[순번]=Texti[순번];afturkalla_lengd=lengd_VALUE;위쪽=INDEX_VALUE;afturkalla_Breytingar=변경됨;되돌림있음=1;}
 static void 바이트지우기(int 출발위치,int 도착위치){gátstaður();for(int 순번=도착위치;순번<lengd_VALUE;순번++)Texti[출발위치+순번-도착위치]=Texti[순번];lengd_VALUE-=도착위치-출발위치;INDEX_VALUE=출발위치;변경됨=1;}
 static int 덧붙이기(const unsigned char *strengur_gögn,int vara_COUNT){if(vara_COUNT>ritill_afkastageta-lengd_VALUE){알림문="File full (16384 bytes)";return 0;}gátstaður();for(int 순번=lengd_VALUE-1;순번>=INDEX_VALUE;순번--)Texti[순번+vara_COUNT]=Texti[순번];for(int 순번=0;순번<vara_COUNT;순번++)Texti[INDEX_VALUE+순번]=strengur_gögn[순번];lengd_VALUE+=vara_COUNT;INDEX_VALUE+=vara_COUNT;변경됨=1;return 1;}
-static void Lóðrétt(int 차이){int COLUMN_staða=COLUMN(INDEX_VALUE),gögn_staða=Keyra_2(INDEX_VALUE);if(차이<0){if(!gögn_staða)return;gögn_staða=Keyra_2(gögn_staða-1);}else{gögn_staða=ljúka_OFFSET(gögn_staða);if(gögn_staða==lengd_VALUE)return;gögn_staða++;}int stafkóði=0;while(gögn_staða<lengd_VALUE&&Texti[gögn_staða]!='\n'&&stafkóði<COLUMN_staða){stafkóði+=Texti[gögn_staða]=='\t'?4-stafkóði%4:너비(Texti[gögn_staða]);gögn_staða=Áfram_vara(gögn_staða);}INDEX_VALUE=gögn_staða;}
+static void Lóðrétt(int mismunur){int COLUMN_staða=COLUMN(INDEX_VALUE),gögn_staða=Keyra_2(INDEX_VALUE);if(mismunur<0){if(!gögn_staða)return;gögn_staða=Keyra_2(gögn_staða-1);}else{gögn_staða=ljúka_OFFSET(gögn_staða);if(gögn_staða==lengd_VALUE)return;gögn_staða++;}int stafkóði=0;while(gögn_staða<lengd_VALUE&&Texti[gögn_staða]!='\n'&&stafkóði<COLUMN_staða){stafkóði+=Texti[gögn_staða]=='\t'?4-stafkóði%4:breidd(Texti[gögn_staða]);gögn_staða=Áfram_vara(gögn_staða);}INDEX_VALUE=gögn_staða;}
 static void 화면그리기(void){
     if(INDEX_VALUE>lengd_VALUE)INDEX_VALUE=lengd_VALUE;if(맨위>INDEX_VALUE)맨위=Keyra_2(INDEX_VALUE);맨위=Keyra_2(맨위);
     int ROW_staða=0;for(int 순번=맨위;순번<INDEX_VALUE;순번++)if(Texti[순번]=='\n')ROW_staða++;
     while(ROW_staða>=ROW_COUNT-1){맨위=ljúka_OFFSET(맨위);if(맨위<lengd_VALUE)맨위++;ROW_staða--;}
-    int COLUMN_staða=COLUMN(INDEX_VALUE);if(COLUMN_staða<왼쪽)왼쪽=COLUMN_staða;if(COLUMN_staða-왼쪽>=COLUMNS-1)왼쪽=COLUMN_staða-COLUMNS+2;
+    int COLUMN_staða=COLUMN(INDEX_VALUE);if(COLUMN_staða<vinstri)vinstri=COLUMN_staða;if(COLUMN_staða-vinstri>=COLUMNS-1)vinstri=COLUMN_staða-COLUMNS+2;
     글내보내기("\033[?25l");int gögn_staða=맨위;
     for(int 반환값=0;반환값<ROW_COUNT-1;반환값++){
         færa_VALUE(반환값+1,1);글내보내기("\033[0m\033[2K");int stafkóði=0,그려진상태=0;
         if(gögn_staða>=lengd_VALUE&&반환값>ROW_staða){글내보내기("\033[90m~\033[0m");continue;}
         while(gögn_staða<lengd_VALUE&&Texti[gögn_staða]!='\n'){
-            int Áfram_OFFSET=Áfram_vara(gögn_staða),너비값=Texti[gögn_staða]=='\t'?4-stafkóði%4:너비(Texti[gögn_staða]);
-            if(stafkóði>=왼쪽&&stafkóði-왼쪽+너비값<COLUMNS){
+            int Áfram_OFFSET=Áfram_vara(gögn_staða),너비값=Texti[gögn_staða]=='\t'?4-stafkóði%4:breidd(Texti[gögn_staða]);
+            if(stafkóði>=vinstri&&stafkóði-vinstri+너비값<COLUMNS){
                 if(Texti[gögn_staða]=='\t'){for(int 안쪽순번=0;안쪽순번<너비값;안쪽순번++)bæti_gögn(' ');}else if(Texti[gögn_staða]<32||Texti[gögn_staða]==127){bæti_gögn('?');}else for(int 안쪽순번=gögn_staða;안쪽순번<Áfram_OFFSET;안쪽순번++)bæti_gögn(Texti[안쪽순번]);그려진상태+=너비값;
             }stafkóði+=너비값;gögn_staða=Áfram_OFFSET;
         }
@@ -45,7 +45,7 @@ static void 화면그리기(void){
     글내보내기("L");int Lína=1;for(int 순번=0;순번<INDEX_VALUE;순번++)if(Texti[순번]=='\n')Lína++;수치(Lína);글내보내기(" ");
     // A second status is printed only when it fits; command/message is ASCII.
     if(알림문){int vara_COUNT=0;글내보내기(" | ");while(알림문[vara_COUNT]&&vara_COUNT<20)bæti_gögn(알림문[vara_COUNT++]);}
-    staða_mynd=0;글내보내기("\033[0m");færa_VALUE(ROW_staða+1,COLUMN_staða-왼쪽+1);글내보내기("\033[?25h");출력비우기();
+    staða_mynd=0;글내보내기("\033[0m");færa_VALUE(ROW_staða+1,COLUMN_staða-vinstri+1);글내보내기("\033[?25h");출력비우기();
 }
 static int 누름값(void){
     if(Í_bið_Lykill){int 셋째순번=Í_bið_Lykill;Í_bið_Lykill=0;return 셋째순번;}

@@ -12,9 +12,9 @@ public final class uređivač_redaka {
         for(int indeks_položaja=START_položaj;indeks_položaja<završiti_razgovor_položaj;indeks_položaja++) {
             int kodna_točka=unos_Popis.charAt(indeks_položaja);
             if(kodna_točka>=0xd800 && kodna_točka<=0xdbff && indeks_položaja+1<završiti_razgovor_položaj)kodna_točka=0x10000+((kodna_točka-0xd800)<<10)+unos_Popis.charAt(++indeks_položaja)-0xdc00;
-            int 수=kodna_točka<128?1:kodna_točka<2048?2:kodna_točka<65536?3:4;
-            if(bajt_COUNT+수>62)return;
-            for(int SEQUENCE_VALUE=수-1;SEQUENCE_VALUE>=0;SEQUENCE_VALUE--)명령후보[bajt_COUNT++]=수==1?kodna_točka:SEQUENCE_VALUE==수-1?(수==2?0xc0:수==3?0xe0:0xf0)|(kodna_točka>>(6*SEQUENCE_VALUE)):0x80|((kodna_točka>>(6*SEQUENCE_VALUE))&63);
+            int broj=kodna_točka<128?1:kodna_točka<2048?2:kodna_točka<65536?3:4;
+            if(bajt_COUNT+broj>62)return;
+            for(int SEQUENCE_VALUE=broj-1;SEQUENCE_VALUE>=0;SEQUENCE_VALUE--)명령후보[bajt_COUNT++]=broj==1?kodna_točka:SEQUENCE_VALUE==broj-1?(broj==2?0xc0:broj==3?0xe0:0xf0)|(kodna_točka>>(6*SEQUENCE_VALUE)):0x80|((kodna_točka>>(6*SEQUENCE_VALUE))&63);
         }
         if(bajt_COUNT<입력길이)return;
         for(int indeks_položaja=0;indeks_položaja<입력길이;indeks_položaja++)if(명령후보[indeks_položaja]!=명령해석기.red[indeks_položaja])return;
@@ -29,8 +29,8 @@ public final class uređivač_redaka {
         return 글칸수;
     }
     static void pokušati_ponovno_VALUE() {
-        단말.Zapisuj("\r\u001b[2K");
-        단말.Zapisuj(naredbeni_redak ? "jkoros-native> " : "edit> ");
+        terminal.Zapisuj("\r\u001b[2K");
+        terminal.Zapisuj(naredbeni_redak ? "jkoros-native> " : "edit> ");
         보이는줄();
     }
     // 한 물리 red 안에서 좌우로 이동한다. 긴 명령의 재표시가 위쪽 출력을 지우지 않는다.
@@ -40,11 +40,11 @@ public final class uređivač_redaka {
         while (폭(START_prozor, kursor_VALUE) > 보이는폭()) START_prozor = TRAG_VALUE(START_prozor);
         int završiti_razgovor_položaj = START_prozor;
         while (završiti_razgovor_položaj < Veličina && 폭(START_prozor, TRAG_VALUE(završiti_razgovor_položaj)) <= 보이는폭()) završiti_razgovor_položaj = TRAG_VALUE(završiti_razgovor_položaj);
-        단말.Zapisuj("\r\u001b["); 단말.수(naredbeni_redak ? 16 : 7); 단말.Zapisuj("G\u001b[K");
-        if (START_prozor > 0) 단말.문자('<');
+        terminal.Zapisuj("\r\u001b["); terminal.broj(naredbeni_redak ? 16 : 7); terminal.Zapisuj("G\u001b[K");
+        if (START_prozor > 0) terminal.문자('<');
         for (int Loop_INDEX = START_prozor; Loop_INDEX < završiti_razgovor_položaj; Loop_INDEX++) pano.직렬쓰기(명령해석기.red[Loop_INDEX]);
-        단말.문자(završiti_razgovor_položaj < Veličina ? '>' : ' ');
-        단말.Zapisuj("\u001b["); 단말.수(폭(kursor_VALUE, završiti_razgovor_položaj) + 1); 단말.문자('D');
+        terminal.문자(završiti_razgovor_položaj < Veličina ? '>' : ' ');
+        terminal.Zapisuj("\u001b["); terminal.broj(폭(kursor_VALUE, završiti_razgovor_položaj) + 1); terminal.문자('D');
         가로보기 = START_prozor > 0 || završiti_razgovor_položaj < Veličina || 폭(0, Veličina) > 보이는폭();
     }
     static void dodati_LOG() {
@@ -67,8 +67,8 @@ public final class uređivač_redaka {
     }
     static void emisija_LOG() {
         for (int unos_COUNT = 0; unos_COUNT < LOG_COUNT; unos_COUNT++) {
-            int 보관칸 = (LOG_zapis_završiti_razgovor + 16 - LOG_COUNT + unos_COUNT) % 16; 단말.수(unos_COUNT + 1); 단말.Zapisuj("  ");
-            for (int Loop_INDEX = 0; Loop_INDEX < 기록길이[보관칸]; Loop_INDEX++) pano.직렬쓰기(LOG_zapis[보관칸 * 1024 + Loop_INDEX]); 단말.문자(10);
+            int 보관칸 = (LOG_zapis_završiti_razgovor + 16 - LOG_COUNT + unos_COUNT) % 16; terminal.broj(unos_COUNT + 1); terminal.Zapisuj("  ");
+            for (int Loop_INDEX = 0; Loop_INDEX < 기록길이[보관칸]; Loop_INDEX++) pano.직렬쓰기(LOG_zapis[보관칸 * 1024 + Loop_INDEX]); terminal.문자(10);
         }
     }
     static void 후보넣기(int[] podaci_ARRAY, int START_položaj, int unos_COUNT, int 접두말, int ukupni_zbroj_COUNT, boolean 폴더번호) {
@@ -110,8 +110,8 @@ public final class uređivač_redaka {
         kursor_VALUE = Veličina; pokušati_ponovno_VALUE();
     }
     static int 탈출읽기() {
-        int 시작점 = pano.밀리초();
-        while (pano.밀리초() - 시작점 < 80) { int bajt_podaci = pano.직렬읽기(); if (bajt_podaci >= 0) return bajt_podaci; pano.YIELD_CPU(); }
+        int 시작점 = pano.milisekunda();
+        while (pano.milisekunda() - 시작점 < 80) { int bajt_podaci = pano.직렬읽기(); if (bajt_podaci >= 0) return bajt_podaci; pano.YIELD_CPU(); }
         return -1;
     }
     static void 탈출() {
@@ -138,9 +138,9 @@ public final class uređivač_redaka {
             if (pano.Terminal(14) != 0) pokušati_ponovno_VALUE(); if (bajt_podaci < 0) { pano.YIELD_CPU(); continue; }
             if (bajt_podaci == 10 && 명령해석기.앞줄) { 명령해석기.앞줄 = false; continue; } 명령해석기.앞줄 = bajt_podaci == 13;
             if (bajt_podaci == 27) { 탈출(); continue; }
-            if (bajt_podaci == 3) { 단말.Zapisuj("^C\n"); return -1; }
+            if (bajt_podaci == 3) { terminal.Zapisuj("^C\n"); return -1; }
             if (bajt_podaci == 4 && Veličina == 0 && naredbeni_redak) { if (pano.Terminal(2) != 0) 명령해석기.Terminal(true); return -1; }
-            if (bajt_podaci == 13 || bajt_podaci == 10) { 단말.문자(10); if (!preljev) dodati_LOG(); return preljev ? -2 : Veličina; }
+            if (bajt_podaci == 13 || bajt_podaci == 10) { terminal.문자(10); if (!preljev) dodati_LOG(); return preljev ? -2 : Veličina; }
             if (bajt_podaci == 9 && naredbeni_redak) { Dovršeno_VALUE(); continue; }
             if (bajt_podaci == 1 || bajt_podaci == 5) { kursor_VALUE = bajt_podaci == 1 ? 0 : Veličina; pokušati_ponovno_VALUE(); continue; }
             if (bajt_podaci == 8 || bajt_podaci == 127 || bajt_podaci == 21) {

@@ -7,7 +7,7 @@ from keyra_skipun import verk_rót,Skipun
 def Keyra_2():
     endastaður_VALUE_staða=verk_rót/'build/verification/swing';endastaður_VALUE_staða.mkdir(parents=True,exist_ok=True)
     klasi_slóð=verk_rót/'build/verification/new-java';klasi_slóð.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(verk_rót/'dist/jkoros-native-korean.jar'),'-d',str(klasi_slóð),str(verk_rót/'시험/자바/스윙시험.java'),str(verk_rót/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(verk_rót/'dist/jkoros-native-korean.jar'),'-d',str(klasi_slóð),str(verk_rót/'시험/Java/스윙시험.java'),str(verk_rót/'시험/Java/한글창시험.java')])
     prófun_skrá={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((verk_rót/'build/kernel8.img').read_bytes()).hexdigest()};LOG_lína=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

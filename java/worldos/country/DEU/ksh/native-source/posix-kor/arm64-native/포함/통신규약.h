@@ -57,10 +57,10 @@ int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
 #ifdef __cplusplus
 }
 #endif
-static inline uint16_t 망차례짧은수(uint16_t 값) { return (uint16_t)((값 >> 8) | (값 << 8)); }
-static inline uint32_t 망차례정수(uint32_t 값) { return ((값 & 255u) << 24) | ((값 & 0xff00u) << 8) | ((값 >> 8) & 0xff00u) | (값 >> 24); }
-static inline uint16_t 장치차례짧은수(uint16_t 값) { return 망차례짧은수(값); }
-static inline uint32_t 장치차례정수(uint32_t 값) { return 망차례정수(값); }
+static inline uint16_t 망차례짧은수(uint16_t Kännong_udder_Nahme) { return (uint16_t)((Kännong_udder_Nahme >> 8) | (Kännong_udder_Nahme << 8)); }
+static inline uint32_t 망차례정수(uint32_t Kännong_udder_Nahme) { return ((Kännong_udder_Nahme & 255u) << 24) | ((Kännong_udder_Nahme & 0xff00u) << 8) | ((Kännong_udder_Nahme >> 8) & 0xff00u) | (Kännong_udder_Nahme >> 24); }
+static inline uint16_t 장치차례짧은수(uint16_t Kännong_udder_Nahme) { return 망차례짧은수(Kännong_udder_Nahme); }
+static inline uint32_t 장치차례정수(uint32_t Kännong_udder_Nahme) { return 망차례정수(Kännong_udder_Nahme); }
 static inline uint16_t pk_htons(uint16_t x) { return 망차례짧은수(x); }
 static inline uint32_t pk_htonl(uint32_t x) { return 망차례정수(x); }
 #endif

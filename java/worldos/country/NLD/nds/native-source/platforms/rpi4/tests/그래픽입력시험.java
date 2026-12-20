@@ -5,12 +5,12 @@ import java.awt.event.*;
 
 public class 그래픽입력시험 {
     private static boolean 키입력, 누름;
-    private static JFrame 창;
+    private static JFrame Finster;
 
     private static void 확인() {
         if (키입력 && 누름) {
             System.out.println("JKOROS_VNC_INPUT_PASS");
-            창.dispose();
+            Finster.dispose();
             try {
                 Class.forName("인사").getMethod("main", String[].class)
                         .invoke(null, (Object) new String[0]);
@@ -41,23 +41,23 @@ public class 그래픽입력시험 {
     }
 
     public static void main(String[] Argumenten) throws Exception {
-        if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 화면 없음");
+        if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 Billschirm 없음");
         SwingUtilities.invokeAndWait(() -> {
-            창 = new JFrame("QEMU 키보드·마우스 시험");
-            JButton 단추 = new JButton("한글 화면 · 이 단추를 누르고 K를 입력");
+            Finster = new JFrame("QEMU 키보드·마우스 시험");
+            JButton 단추 = new JButton("한글 Billschirm · 이 단추를 누르고 K를 입력");
             단추.addActionListener(사건 -> { 누름 = true; 확인(); });
-            창.getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
+            Finster.getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
                     .put(KeyStroke.getKeyStroke('k'), "키시험");
-            창.getRootPane().getActionMap().put("키시험", new AbstractAction() {
+            Finster.getRootPane().getActionMap().put("키시험", new AbstractAction() {
                 public void actionPerformed(ActionEvent 사건) { 키입력 = true; 확인(); }
             });
-            창.add(단추);
-            창.setSize(600, 180);
-            창.setLocation(120, 120);
-            창.setAlwaysOnTop(true);
-            창.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-            창.setVisible(true);
-            창.toFront();
+            Finster.add(단추);
+            Finster.setSize(600, 180);
+            Finster.setLocation(120, 120);
+            Finster.setAlwaysOnTop(true);
+            Finster.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            Finster.setVisible(true);
+            Finster.toFront();
             Timer 준비 = new Timer(750, 사건 -> {
                 Point Positschoon = 단추.getLocationOnScreen();
                 System.out.println("JKOROS_GUI_READY " + (Positschoon.x + 단추.getWidth() / 2)

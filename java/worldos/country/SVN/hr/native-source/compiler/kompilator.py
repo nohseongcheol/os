@@ -20,14 +20,14 @@ class 자료읽기:
         자신.podaci = podaci
         자신.Položaj = 0
 
-    def Čitaj(자신, 길이):
-        if 길이 < 0 or 자신.Položaj + 길이 > len(자신.podaci):
+    def Čitaj(자신, duljina):
+        if duljina < 0 or 자신.Položaj + duljina > len(자신.podaci):
             raise pogreška_u_kompiliranju('잘린 poduka_VALUE 또는 Naredba podaci')
-        REZULTAT = 자신.podaci[자신.Položaj:자신.Položaj + 길이]
-        자신.Položaj += 길이
+        REZULTAT = 자신.podaci[자신.Položaj:자신.Položaj + duljina]
+        자신.Položaj += duljina
         return REZULTAT
 
-    def 수(자신, oblik_VALUE):
+    def broj(자신, oblik_VALUE):
         return struct.unpack('>' + oblik_VALUE, 자신.Čitaj(struct.calcsize('>' + oblik_VALUE)))[0]
 
 
@@ -41,36 +41,36 @@ class poduka_VALUE:
     def __init__(자신, PUTANJA):
         자신.PUTANJA = PUTANJA
         Čitač_VALUE = 자료읽기(PUTANJA.read_bytes())
-        if Čitač_VALUE.수('I') != 0xcafebabe:
+        if Čitač_VALUE.broj('I') != 0xcafebabe:
             raise pogreška_u_kompiliranju('Java poduka_VALUE 표식이 아님')
         Čitač_VALUE.Čitaj(4)
-        artikl_COUNT = Čitač_VALUE.수('H')
+        artikl_COUNT = Čitač_VALUE.broj('H')
         자신.konstanta_VALUE = [None] * artikl_COUNT
         INDEX = 1
         while INDEX < artikl_COUNT:
-            종류 = Čitač_VALUE.수('B')
+            종류 = Čitač_VALUE.broj('B')
             if 종류 == 1:
-                VALUE = 수정유티에프해독(Čitač_VALUE.Čitaj(Čitač_VALUE.수('H')))
+                VALUE = 수정유티에프해독(Čitač_VALUE.Čitaj(Čitač_VALUE.broj('H')))
             elif 종류 == 3:
-                VALUE = Čitač_VALUE.수('i')
+                VALUE = Čitač_VALUE.broj('i')
             elif 종류 == 4:
                 VALUE = Čitač_VALUE.Čitaj(4)
             elif 종류 in (5, 6):
                 VALUE = Čitač_VALUE.Čitaj(8)
             elif 종류 in (7, 8, 16):
-                VALUE = Čitač_VALUE.수('H')
+                VALUE = Čitač_VALUE.broj('H')
             elif 종류 in (9, 10, 11, 12, 18):
-                VALUE = (Čitač_VALUE.수('H'), Čitač_VALUE.수('H'))
+                VALUE = (Čitač_VALUE.broj('H'), Čitač_VALUE.broj('H'))
             elif 종류 == 15:
-                VALUE = (Čitač_VALUE.수('B'), Čitač_VALUE.수('H'))
+                VALUE = (Čitač_VALUE.broj('B'), Čitač_VALUE.broj('H'))
             else:
                 raise pogreška_u_kompiliranju('지원하지 않는 konstanta_VALUE 종류: {}'.format(종류))
             자신.konstanta_VALUE[INDEX] = (종류, VALUE)
             INDEX += 2 if 종류 in (5, 6) else 1
-        자신.pristup_unos = Čitač_VALUE.수('H')
-        자신.Ime = 자신.naziv_klase(Čitač_VALUE.수('H'))
-        roditeljski_VALUE = Čitač_VALUE.수('H')
-        if 자신.naziv_klase(roditeljski_VALUE) != 'java/lang/Object' or Čitač_VALUE.수('H') != 0:
+        자신.pristup_unos = Čitač_VALUE.broj('H')
+        자신.Ime = 자신.naziv_klase(Čitač_VALUE.broj('H'))
+        roditeljski_VALUE = Čitač_VALUE.broj('H')
+        if 자신.naziv_klase(roditeljski_VALUE) != 'java/lang/Object' or Čitač_VALUE.broj('H') != 0:
             raise pogreška_u_kompiliranju(자신.Ime + ': 상속 및 인터페이스는 아직 지원하지 않음')
         자신.vrijednost_polja = 자신.멤버읽기(Čitač_VALUE)
         자신.FUNCTION_VALUE = 자신.멤버읽기(Čitač_VALUE)
@@ -91,17 +91,17 @@ class poduka_VALUE:
 
     def 속성읽기(자신, Čitač_VALUE):
         REZULTAT = {}
-        for _ in range(Čitač_VALUE.수('H')):
-            Ime = 자신.문자(Čitač_VALUE.수('H'))
-            REZULTAT[Ime] = Čitač_VALUE.Čitaj(Čitač_VALUE.수('I'))
+        for _ in range(Čitač_VALUE.broj('H')):
+            Ime = 자신.문자(Čitač_VALUE.broj('H'))
+            REZULTAT[Ime] = Čitač_VALUE.Čitaj(Čitač_VALUE.broj('I'))
         return REZULTAT
 
     def 멤버읽기(자신, Čitač_VALUE):
         REZULTAT = []
-        for _ in range(Čitač_VALUE.수('H')):
-            pristup_unos = Čitač_VALUE.수('H')
-            Ime = 자신.문자(Čitač_VALUE.수('H'))
-            oblik_VALUE = 자신.문자(Čitač_VALUE.수('H'))
+        for _ in range(Čitač_VALUE.broj('H')):
+            pristup_unos = Čitač_VALUE.broj('H')
+            Ime = 자신.문자(Čitač_VALUE.broj('H'))
+            oblik_VALUE = 자신.문자(Čitač_VALUE.broj('H'))
             REZULTAT.append((pristup_unos, Ime, oblik_VALUE, 자신.속성읽기(Čitač_VALUE)))
         return REZULTAT
 
@@ -143,7 +143,7 @@ def Izvrši_naredba(Argumenti=None):
     analizator_48ee4b1b.add_argument('--bundle-runtime', help='Izvrši_naredba 파일과 함께 제공할 같은 CPU/OS용 JDK/JRE 디렉터리')
     analizator_48ee4b1b.add_argument('--cc', default='cc', help='OpenJDK program_pokretač/izvor_stablo 빌드의 C kompilator')
     analizator_48ee4b1b.add_argument('--cxx', help='openjdk-build의 C++ kompilator')
-    analizator_48ee4b1b.add_argument('--jobs', type=int, default=2, help='openjdk-build의 međuverzija_sustav 작업 수')
+    analizator_48ee4b1b.add_argument('--jobs', type=int, default=2, help='openjdk-build의 međuverzija_sustav 작업 broj')
     analizator_48ee4b1b.add_argument('--openjdk-target', help='공식 OpenJDK 교차 međuverzija_sustav cilj (예: aarch64-linux-gnu)')
     analizator_48ee4b1b.add_argument('--sysroot', help='교차 međuverzija_sustav 대상의 libc/헤더/biblioteka 루트')
     analizator_48ee4b1b.add_argument('--configure-arg', action='append', default=[], help='공식 configure에 전달할 옵션; --configure-arg=--옵션 oblik_VALUE')

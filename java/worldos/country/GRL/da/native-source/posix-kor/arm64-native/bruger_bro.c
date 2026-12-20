@@ -5,33 +5,33 @@
 static int fejlkode;
 int *pk_errno_location(void) { return &fejlkode; }
 static intptr_t 결과검사(intptr_t KR) { if (KR < 0) { fejlkode = -KR; return -1; } return KR; }
-int pk_open(const char *path, int flags, ...) { return 결과검사(사용자호출(3, (uintptr_t)path, flags, 0, 0, 0, 0)); }
-입출력결과형 pk_read(int fd, void *p, size_t n) { return 결과검사(사용자호출(2, fd, (uintptr_t)p, n, 0, 0, 0)); }
-입출력결과형 pk_write(int fd, const void *p, size_t n) { return 결과검사(사용자호출(1, fd, (uintptr_t)p, n, 0, 0, 0)); }
+int pk_open(const char *Sti, int åben_Indstillinger, ...) { return 결과검사(사용자호출(3, (uintptr_t)Sti, åben_Indstillinger, 0, 0, 0, 0)); }
+입출력결과형 pk_read(int fd, void *data_placere, size_t n) { return 결과검사(사용자호출(2, fd, (uintptr_t)data_placere, n, 0, 0, 0)); }
+입출력결과형 pk_write(int fd, const void *data_placere, size_t n) { return 결과검사(사용자호출(1, fd, (uintptr_t)data_placere, n, 0, 0, 0)); }
 int pk_close(int fd) { return 결과검사(사용자호출(4, fd, 0, 0, 0, 0, 0)); }
-fil_FORSKYDNING_Type pk_lseek(int fd, fil_FORSKYDNING_Type offset, int origin) { return 결과검사(사용자호출(5, fd, offset, origin, 0, 0, 0)); }
-int pk_unlink(const char *path) { return 결과검사(사용자호출(11, (uintptr_t)path, 0, 0, 0, 0, 0)); }
-int pk_ftruncate(int fd, fil_FORSKYDNING_Type size) { return 결과검사(사용자호출(10, fd, size, 0, 0, 0, 0)); }
+fil_FORSKYDNING_Type pk_lseek(int fd, fil_FORSKYDNING_Type FORSKYDNING_VÆRDI, int søge_begyndelsespunkt) { return 결과검사(사용자호출(5, fd, FORSKYDNING_VÆRDI, søge_begyndelsespunkt, 0, 0, 0)); }
+int pk_unlink(const char *Sti) { return 결과검사(사용자호출(11, (uintptr_t)Sti, 0, 0, 0, 0, 0)); }
+int pk_ftruncate(int fd, fil_FORSKYDNING_Type Størrelse) { return 결과검사(사용자호출(10, fd, Størrelse, 0, 0, 0, 0)); }
 int pk_fsync(int fd) { return 결과검사(사용자호출(12, fd, 0, 0, 0, 0, 0)); }
 int pk_size(int fd) { return 결과검사(사용자호출(9, fd, 0, 0, 0, 0, 0)); }
-int pk_socket(int domain, int type, int protocol) { return 결과검사(사용자호출(32, domain, type, protocol, 0, 0, 0)); }
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return 결과검사(사용자호출(33, fd, (uintptr_t)address, length, 0, 0, 0));
+int pk_socket(int mail_serie, int type, int overføre_protokol) { return 결과검사(사용자호출(32, mail_serie, type, overføre_protokol, 0, 0, 0)); }
+int pk_bind(int fd, const struct pk_sockaddr *mail, pk_socklen_t varighed_VÆRDI) {
+    return 결과검사(사용자호출(33, fd, (uintptr_t)mail, varighed_VÆRDI, 0, 0, 0));
 }
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return 결과검사(사용자호출(34, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, length));
+intptr_t pk_sendto(int fd, const void *data, size_t byte_TÆL, int Indstillinger, const struct pk_sockaddr *mail, pk_socklen_t varighed_VÆRDI) {
+    return 결과검사(사용자호출(34, fd, (uintptr_t)data, byte_TÆL, Indstillinger, (uintptr_t)mail, varighed_VÆRDI));
 }
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return 결과검사(사용자호출(35, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, (uintptr_t)length));
+intptr_t pk_recvfrom(int fd, void *data, size_t byte_TÆL, int Indstillinger, struct pk_sockaddr *mail, pk_socklen_t *varighed_VÆRDI) {
+    return 결과검사(사용자호출(35, fd, (uintptr_t)data, byte_TÆL, Indstillinger, (uintptr_t)mail, (uintptr_t)varighed_VÆRDI));
 }
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return 결과검사(사용자호출(36, fd, (uintptr_t)address, (uintptr_t)length, 0, 0, 0));
+int pk_getsockname(int fd, struct pk_sockaddr *mail, pk_socklen_t *varighed_VÆRDI) {
+    return 결과검사(사용자호출(36, fd, (uintptr_t)mail, (uintptr_t)varighed_VÆRDI, 0, 0, 0));
 }
-int pk_connect(int fd,const struct pk_sockaddr *address,pk_socklen_t length){return 결과검사(사용자호출(37,fd,(uintptr_t)address,length,0,0,0));}
-int pk_listen(int fd,int backlog){return 결과검사(사용자호출(38,fd,backlog,0,0,0,0));}
-int pk_accept(int fd,struct pk_sockaddr *address,pk_socklen_t *length){return 결과검사(사용자호출(39,fd,(uintptr_t)address,(uintptr_t)length,0,0,0));}
+int pk_connect(int fd,const struct pk_sockaddr *mail,pk_socklen_t varighed_VÆRDI){return 결과검사(사용자호출(37,fd,(uintptr_t)mail,varighed_VÆRDI,0,0,0));}
+int pk_listen(int fd,int Venter_TÆL){return 결과검사(사용자호출(38,fd,Venter_TÆL,0,0,0,0));}
+int pk_accept(int fd,struct pk_sockaddr *mail,pk_socklen_t *varighed_VÆRDI){return 결과검사(사용자호출(39,fd,(uintptr_t)mail,(uintptr_t)varighed_VÆRDI,0,0,0));}
 
-/* Dansk 공개 함수의 faktisk_data EL0 구현. 구조체는 SVC에서 kopiere_VÆRDI·검증한다. */
+/* Dansk 공개 함수의 faktisk_data EL0 implementering. 구조체는 SVC에서 kopiere_VÆRDI·검증한다. */
 int åbne_slutpunkt(int mail_serie,int 통신방식,int overføre_protokol) {
     return 결과검사(사용자호출(32,mail_serie,통신방식,overføre_protokol,0,0,0));
 }
@@ -62,7 +62,7 @@ int åben_fil(const char *Sti,int metode_HYPPIGST,...) { return 결과검사(사
 입출력결과형 파일자료읽기(int Fil,void *data,size_t vare_TÆL) { return 결과검사(사용자호출(2,Fil,(uintptr_t)data,vare_TÆL,0,0,0)); }
 입출력결과형 skrive_fil_data(int Fil,const void *data,size_t vare_TÆL) { return 결과검사(사용자호출(1,Fil,(uintptr_t)data,vare_TÆL,0,0,0)); }
 int Luk_fil(int Fil) { return 결과검사(사용자호출(4,Fil,0,0,0,0,0)); }
-fil_FORSKYDNING_Type søge_fil(int Fil,fil_FORSKYDNING_Type 거리,int To_do_rod) { return 결과검사(사용자호출(5,Fil,거리,To_do_rod,0,0,0)); }
+fil_FORSKYDNING_Type søge_fil(int Fil,fil_FORSKYDNING_Type afstand,int To_do_rod) { return 결과검사(사용자호출(5,Fil,afstand,To_do_rod,0,0,0)); }
 int fjerne_fil_post_navn(const char *Sti) { return 결과검사(사용자호출(11,(uintptr_t)Sti,0,0,0,0,0)); }
 int sæt_fil_varighed(int Fil,fil_FORSKYDNING_Type Størrelse) { return 결과검사(사용자호출(10,Fil,Størrelse,0,0,0,0)); }
 int udføre_Files(int Fil) { return 결과검사(사용자호출(12,Fil,0,0,0,0,0)); }

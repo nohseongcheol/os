@@ -28,8 +28,8 @@ def నడుపుము():
             def వ్రాయి_సెట్టింగ్_లు(డేటా):
                 సెట్టింగ్_లు_ఫైలు.write_text(json.dumps(డేటా, ensure_ascii=False) + '\n')
                 సెట్టింగ్_లు_ఫైలు.chmod(0o600)
-            def సరిచూడు_సెట్టింగ్_లు(షెల్, 화면):
-                వ్రాయి_సెట్టింగ్_లు({'user': 'user', 'ssh_password': షెల్, 'vnc_password': 화면})
+            def సరిచూడు_సెట్టింగ్_లు(షెల్, తెర):
+                వ్రాయి_సెట్టింగ్_లు({'user': 'user', 'ssh_password': షెల్, 'vnc_password': తెర})
                 원본 = సెట్టింగ్_లు_ఫైలు.read_bytes()
                 సిద్ధం_చేయు(시험터)
                 assert సెట్టింగ్_లు_ఫైలు.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def నడుపుము():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (సెట్టింగ్_లు_పథం / 'ప్రొఫైల్.h').stat().st_mode & 0o777 == 0o600
-            for షెల్, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for షెల్, తెర in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                సరిచూడు_సెట్టింగ్_లు(షెల్, 화면)
+                సరిచూడు_సెట్టింగ్_లు(షెల్, తెర)
             నివేదిక_మూల్యం['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for మార్చు_మూల్యం, ప్రవేశం_మూల్యం in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -58,12 +58,12 @@ def నడుపుము():
             번역기 = os.environ.get('ARM64_CC', 'clang')
             అనుసంధకం = os.environ.get('ARM64_LD', 'aarch64-linux-gnu-ld')
             ఆర్కైవ్_ఉపకరణం = os.environ.get('ARM64_AR', 'aarch64-linux-gnu-ar')
-            def అమలు_చేయి_ఆదేశం(인수, లాగ్_వరుస):
-                subprocess.run(list(map(str, 인수)), cwd=str(ప్రొజెక్ట్_మూలం), stdout=లాగ్_వరుస,
+            def అమలు_చేయి_ఆదేశం(వాదనలు, లాగ్_వరుస):
+                subprocess.run(list(map(str, వాదనలు)), cwd=str(ప్రొజెక్ట్_మూలం), stdout=లాగ్_వరుస,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for పేరు, షెల్, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for పేరు, షెల్, తెర in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + పేరు, flush=True)
-                సరిచూడు_సెట్టింగ్_లు(షెల్, 화면)
+                సరిచూడు_సెట్టింగ్_లు(షెల్, తెర)
                 ప్రమాణం = అవుట్పుట్ / పేరు
                 ప్రమాణం.mkdir(exist_ok=True)
                 with (ప్రమాణం / 'build.log').open('wb') as లాగ్_వరుస:

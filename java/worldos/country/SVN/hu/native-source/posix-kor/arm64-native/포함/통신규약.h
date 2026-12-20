@@ -46,14 +46,14 @@ int KAPCSOLAT_hálózat(int végpont, const struct szoftvercsatorna_CÍM *CÍM, 
 int 통신연결기다리기(int végpont, int Várok_DARAB);
 int elfogad_hálózati_kapcsolat(int végpont, struct szoftvercsatorna_CÍM *CÍM, szoftvercsatorna_CÍM_hossz_beír *hossz_ÉRTÉK);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_connect(int fd, const struct pk_sockaddr *CÍM, pk_socklen_t hossz_ÉRTÉK);
+int pk_listen(int fd, int Várok_DARAB);
+int pk_accept(int fd, struct pk_sockaddr *CÍM, pk_socklen_t *hossz_ÉRTÉK);
+int pk_socket(int CÍM_Család, int kommunikáció_mód, int átvisz_protokoll);
+int pk_bind(int fd, const struct pk_sockaddr *CÍM, pk_socklen_t hossz_ÉRTÉK);
+intptr_t pk_sendto(int fd, const void *adat, size_t bájt_DARAB, int Beállítások, const struct pk_sockaddr *CÍM, pk_socklen_t hossz_ÉRTÉK);
+intptr_t pk_recvfrom(int fd, void *adat, size_t bájt_DARAB, int Beállítások, struct pk_sockaddr *CÍM, pk_socklen_t *hossz_ÉRTÉK);
+int pk_getsockname(int fd, struct pk_sockaddr *CÍM, pk_socklen_t *hossz_ÉRTÉK);
 #ifdef __cplusplus
 }
 #endif

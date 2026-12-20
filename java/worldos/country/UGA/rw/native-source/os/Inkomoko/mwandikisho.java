@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** PC/AT PS/2 Gusemura_inkomoko 집합 1 폴링 입력. agaciro_gasanzweho 미국식 자판, Shift, Backspace, Enter. */
+/** PC/AT PS/2 Gusemura_inkomoko 집합 1 폴링 Iyinjiza. agaciro_gasanzweho 미국식 자판, Shift, Backspace, Enter. */
 public final class mwandikisho {
     static boolean 왼올림 = false;
     static boolean 오른올림 = false;

@@ -17,13 +17,13 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 OpenJDK는 Java Kōnae 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI TŪHONO,
 tauaha_uara 라이브러리의 C/C++ 구현, kaupapa_pūwhiri_taupānga, kōwae_uara hanga_IMAGE 및 waihanga 도구를 함께 빌드한다.
 따라서 자체 AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
-공식 절차는 [OpenJDK hanga_pūnaha 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
+공식 절차는 [OpenJDK hanga_pūnaha mauhanga](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
 
 ## pūtake_rākau hanga_pūnaha tono
 
 호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ 컴파일러·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux puna 빌드에는 X11·momotuhi_uara 등의
-개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
+whakapakaritanga 헤더를 준비한다. Swing/AWT의 Linux puna 빌드에는 X11·momotuhi_uara 등의
+whakapakaritanga 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
 cd /home/user/jkoros
@@ -40,7 +40,7 @@ pūtake_rākau·hanga_pūnaha·부트 JDK 경로에 공백을 허용하지 않�
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI puna
-- `jkoros-openjdk-build.json`: atamira_uara·tono·pūtake_rākau 식별 hash_kōnae·성공/rahunga_uara·ABI 검사
+- `jkoros-openjdk-build.json`: atamira_uara·tono·pūtake_rākau 식별 hash_kōnae·angitu/rahunga_uara·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 LOG_uara
 
 실패하면 Putaatu_kaupapa 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -82,7 +82,7 @@ java·libjvm 해시가 일치하는지도 확인한 결과다.
 [kawe_tono 시험](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 kawe_tono 시험은 새로 빌드한 java/javac로 한글 pūtake_rākau, long/double, UTF-8 Kōnae,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 tūturu_raraunga JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 tūturu_raraunga JFrame mata 시험을 뜻하지 않는다.
 Linux에서 한 시험이 자체 kākano_uara_0611a8a8 시험으로 바뀌는 것은 아니다.
 
 ```sh
@@ -164,7 +164,7 @@ OpenJDK의 네이티브 VM도 pūnaha_mahi ABI를 갖춘 kaiwhakamahi 프로그�
    표준 Kōnae/Karaka 인터페이스, Pōhēhē INDEX·C 런타임·ūnga sysroot를 구현한다.
 2. **tūturu_raraunga 네이티브 스레드와 tukutahi**: pthread에 대응하는 스케줄링·TLS·뮤텍스·here 변수,
    원자 mahi_uara·Pūmahara_raraunga whakaraupapa_uara·중단/깨우기, 신호/예외 문맥과 가드 페이지를 제공한다.
-   현재 vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
+   현재 vi/Swing의 kōkuhunga 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 puna·TLS 또는 이식에 맞는 pateko_uara TŪHONO,
    JVM 네이티브 tohu 해결, 영속 Kōnae 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
 4. **HotSpot OS 포트**: hanga_pūnaha 시스템과 `src/hotspot/os`, `os_cpu`에 자체 OS/AArch64 경계를
@@ -172,14 +172,14 @@ OpenJDK의 네이티브 VM도 pūnaha_mahi ABI를 갖춘 kaiwhakamahi 프로그�
    첫 kawe_tono 목표는 `java -Xint -version`과 작은 HelloWorld다.
 5. **tauaha_uara puna·javac**: java.base의 JNI/Kōnae/네트워크/프로세스 연결과 kōwae_uara 적재를
    구현한 Hoki_uara 자체 kākano_uara_0611a8a8 안에서 `javac Hello.java`, `java Hello`를 확인한다.
-6. **GUI와 외부 네트워크**: AWT/Java2D의 matapihi·입력·momotuhi_uara 백엔드와 tūturu_raraunga NIC/TCP/IP를
+6. **GUI와 외부 네트워크**: AWT/Java2D의 matapihi·kōkuhunga·momotuhi_uara 백엔드와 tūturu_raraunga NIC/TCP/IP를
    이식한다. 현재 자체 Swing 부분집합이나 루프백 API가 OpenJDK의 구현을 대신하지 않는다.
 7. **whakamana**: 단계별 OS ABI 시험, OpenJDK jtreg 시험, GUI/한글/네트워크 부하 시험,
    tūturu_raraunga Pi4 검증을 수행한다. 일부 시험 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.
 
 근거가 되는 OpenJDK CODE_uara:
 [POSIX Pūmahara_raraunga·OS 구현](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/posix/os_posix.cpp),
-[Linux AArch64 OS 경계](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
+[Linux AArch64 OS kotinga](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
 [Linux 스레드·신호·Pūmahara_raraunga Hātepe_uara_tāurunga](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/linux/os_linux.cpp).
 
 자체 Java AOT 자체를 OpenJDK의 Java CODE_uara 전체를 처리하도록 확장하는 경로도 별도 개발이다.

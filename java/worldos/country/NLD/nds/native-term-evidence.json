@@ -38,5 +38,844 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "글표지": "Beschriften",
+      "창": "Finster",
+      "도구": "Warktüüch",
+      "취소": "Afbreken",
+      "파일명": "Dateinaam",
+      "글쇠판": "tastatur",
+      "길이": "Längd",
+      "높이": "Höögd",
+      "둘": "twei",
+      "밀리초": "Millisekunnen",
+      "색": "Klöör",
+      "설명": "Beschrieven",
+      "암호": "Passwoort",
+      "언어": "Spraak",
+      "오른쪽": "rechts",
+      "왼쪽": "links",
+      "접두": "Präfix",
+      "정수": "Hele_Tall",
+      "첫째": "eerst",
+      "체계": "Bedriefsysteem",
+      "초": "Sekunnen",
+      "판번호": "Version",
+      "하나": "een",
+      "간격": "Avstand",
+      "값": "Wert",
+      "글꼴": "Schriftart",
+      "기계": "Maschien",
+      "기호": "Teken",
+      "나라": "land",
+      "너비": "Brede",
+      "단어": "Woord",
+      "단위": "Eenheit",
+      "명령줄": "Orderreeg",
+      "모드": "Modus",
+      "바꾸기": "Överschrieven",
+      "방향": "Weg",
+      "변환": "Konverteren",
+      "복사": "Koperen",
+      "붙여넣기": "Infögen",
+      "선택": "Utwahl",
+      "셋째": "darde",
+      "소유자": "Besitter",
+      "수": "Nummer",
+      "시간": "Tied",
+      "여백": "Kanten",
+      "연결끊기": "Verbinnen_trennen",
+      "예제": "Bispeel",
+      "지금": "Nu",
+      "채움": "Füllen",
+      "커서": "Wieser",
+      "파일체계": "Dateisystem",
+      "패턴": "Muster",
+      "편집": "Bewarken",
+      "화면": "Billschirm",
+      "활성": "Aktiv",
+      "test_낱말": "test_Woord",
+      "test_언어": "test_Spraak",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "간격": [
+      "Avstand",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "값": [
+      "Wert",
+      "ui/gtk/a6348e1cee1b4fa1"
+    ],
+    "글꼴": [
+      "Schriftart",
+      "ui/gtk/ad2dbca791c67614"
+    ],
+    "글쇠판": [
+      "tastatur",
+      "wd/Q250"
+    ],
+    "기계": [
+      "Maschien",
+      "wikt-native/Low German"
+    ],
+    "기호": [
+      "Teken",
+      "wikt-native/Low German",
+      {
+        "entry_language": "Low German",
+        "form": "têken",
+        "language": "gml",
+        "relation": "inherited"
+      }
+    ],
+    "길이": [
+      "Längd",
+      "wd/P2043",
+      {
+        "entry_language": "Low German",
+        "form": "lengde",
+        "language": "gml",
+        "relation": "inherited"
+      }
+    ],
+    "나라": [
+      "land",
+      "plm/34353/nds-000"
+    ],
+    "너비": [
+      "Brede",
+      "ui/gtk/35b93ae761a78831"
+    ],
+    "높이": [
+      "Höögd",
+      "wd/P2048"
+    ],
+    "단어": [
+      "Woord",
+      "wikt-native/Low German",
+      {
+        "entry_language": "Low German",
+        "form": "wôrt",
+        "language": "gml",
+        "relation": "inherited"
+      }
+    ],
+    "단위": [
+      "Eenheit",
+      "ui/gtk/05ba1407caa14510"
+    ],
+    "닫기": [
+      "Sluten",
+      "ui/gtk/524b0a14d4e89900"
+    ],
+    "도구": [
+      "Warktüüch",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "twei",
+      "wikt/two",
+      {
+        "entry_language": "Low German",
+        "form": "twê",
+        "language": "gml",
+        "relation": "inherited"
+      }
+    ],
+    "명령줄": [
+      "Orderreeg",
+      "ui/gtk/0e4d38536d49d9ad"
+    ],
+    "모드": [
+      "Modus",
+      "ui/gtk/c91eb97a6a5ea42f"
+    ],
+    "밀리초": [
+      "Millisekunnen",
+      "cldr/duration-millisecond"
+    ],
+    "바꾸기": [
+      "Överschrieven",
+      "ui/gtk/51c7679061863427"
+    ],
+    "방향": [
+      "Weg",
+      "wikt-native/Low German",
+      {
+        "entry_language": "Low German",
+        "form": "wech",
+        "language": "gml",
+        "relation": "inherited"
+      }
+    ],
+    "변환": [
+      "Konverteren",
+      "ui/gtk/c3d9f540b5890330"
+    ],
+    "복사": [
+      "Koperen",
+      "ui/gtk/447becc64715f496"
+    ],
+    "붙여넣기": [
+      "Infögen",
+      "ui/gtk/7fd9d6b85bbfe40b"
+    ],
+    "색": [
+      "Klöör",
+      "wd/Q1075",
+      {
+        "entry_language": "Low German",
+        "form": "couleur",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "선택": [
+      "Utwahl",
+      "ui/gtk/c89a6cb738c2139e"
+    ],
+    "설명": [
+      "Beschrieven",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "darde",
+      "wikt-native/Low German"
+    ],
+    "소유자": [
+      "Besitter",
+      "ui/nautilus/3e28ea53311746cb"
+    ],
+    "수": [
+      "Nummer",
+      "plm/37301377/nds-000"
+    ],
+    "시간": [
+      "Tied",
+      "plm/37301444/nds-000",
+      {
+        "entry_language_code": "nds",
+        "form": "tît",
+        "language": "gml",
+        "relation": "inherited"
+      }
+    ],
+    "암호": [
+      "Passwoort",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Spraak",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "nds",
+        "form": "sprâke",
+        "language": "gml",
+        "relation": "inherited"
+      }
+    ],
+    "여백": [
+      "Kanten",
+      "ui/gtk/dfc52eff96d05161"
+    ],
+    "연결": [
+      "Verbinnen",
+      "ui/gtk/4785f10a2c018e65"
+    ],
+    "연결끊기": [
+      "Verbinnen trennen",
+      "ui/gtk/a7622d32a2a68192"
+    ],
+    "열기": [
+      "Opmaken",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "예제": [
+      "Bispeel",
+      "wikt-native/Low German",
+      {
+        "entry_language": "Low German",
+        "form": "bîspil",
+        "language": "gml",
+        "relation": "inherited"
+      }
+    ],
+    "오류": [
+      "Fehler",
+      "ui/gtk/74a3e7670ad9e74e"
+    ],
+    "오른쪽": [
+      "rechts",
+      "panlex/207/nds-001/199"
+    ],
+    "왼쪽": [
+      "links",
+      "panlex/207/nds-001/200"
+    ],
+    "위치": [
+      "Positschoon",
+      "ui/gtk/0b99c5b0c00a3636"
+    ],
+    "이름": [
+      "Naam",
+      "wd/Q82799",
+      {
+        "entry_language": "Low German",
+        "form": "nāme",
+        "language": "gml",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "Präfix",
+      "mw/interwiki-prefix-label"
+    ],
+    "정수": [
+      "Hele Tall",
+      "wd/Q12503"
+    ],
+    "지금": [
+      "Nu",
+      "ui/gtk/14b30289393fb03b"
+    ],
+    "창": [
+      "Finster",
+      "ui/gtk/528cf8107333e52d"
+    ],
+    "채움": [
+      "Füllen",
+      "ui/gtk/fa54b9a80dc68ae8"
+    ],
+    "첫째": [
+      "eerst",
+      "wikt/first"
+    ],
+    "체계": [
+      "Bedriefsysteem",
+      "wikt/operating system"
+    ],
+    "초": [
+      "Sekunnen",
+      "cldr/duration-second"
+    ],
+    "커서": [
+      "Wieser",
+      "ui/gtk/3b3402d08fc2b652"
+    ],
+    "크기": [
+      "Gröte",
+      "ui/gtk/00d9ea57eea249ec"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일": [
+      "Datei",
+      "ui/gtk/ba8235817b8cc2e5"
+    ],
+    "파일명": [
+      "Dateinaam",
+      "ui/gtk/3eb40d60cd9638a5"
+    ],
+    "파일체계": [
+      "Dateisystem",
+      "ui/gtk/beed4b8dd9c53e3d"
+    ],
+    "판번호": [
+      "Version",
+      "mw/version-software-version"
+    ],
+    "패턴": [
+      "Muster",
+      "ui/gtk/1c2b451e803c1111"
+    ],
+    "편집": [
+      "Bewarken",
+      "ui/gtk/f8fcd75ed5904024"
+    ],
+    "하나": [
+      "een",
+      "wikt/one",
+      {
+        "entry_language_code": "nds",
+        "form": "en",
+        "language": "gml",
+        "relation": "inherited"
+      }
+    ],
+    "화면": [
+      "Billschirm",
+      "ui/gtk/ae7e01f36b8da1ac"
+    ],
+    "활성": [
+      "Aktiv",
+      "ui/gtk/bf46653e269a7507"
+    ]
+  },
+  "dictionary_sources": {
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "ui/gtk/a6348e1cee1b4fa1": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "값",
+      "msgid": "Value",
+      "roles": [
+        "값"
+      ]
+    },
+    "ui/gtk/ad2dbca791c67614": {
+      "component": "po",
+      "context": "",
+      "korean": "글꼴",
+      "msgid": "Font",
+      "roles": [
+        "글꼴"
+      ]
+    },
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "wikt-native/Low German/Maschien": {
+      "url": "https://en.wiktionary.org/wiki/Maschien#Low_German",
+      "language": "nds"
+    },
+    "wikt-native/Low German/Teken": {
+      "url": "https://en.wiktionary.org/wiki/Teken#Low_German",
+      "language": "nds"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wd/P2043": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2043.json",
+      "revision": 2581058780
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "ui/gtk/35b93ae761a78831": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "너비",
+      "msgid": "Width",
+      "roles": [
+        "너비"
+      ]
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt-native/Low German/Woord": {
+      "url": "https://en.wiktionary.org/wiki/Woord#Low_German",
+      "language": "nds"
+    },
+    "ui/gtk/05ba1407caa14510": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "단위",
+      "msgid": "Unit",
+      "roles": [
+        "단위"
+      ]
+    },
+    "ui/gtk/524b0a14d4e89900": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "닫기(_C)",
+      "msgid": "_Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "ui/gtk/0e4d38536d49d9ad": {
+      "component": "po",
+      "context": "",
+      "korean": "명령행",
+      "msgid": "Command Line",
+      "roles": [
+        "명령줄"
+      ]
+    },
+    "ui/gtk/c91eb97a6a5ea42f": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "모드",
+      "msgid": "Mode",
+      "roles": [
+        "모드"
+      ]
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "ui/gtk/51c7679061863427": {
+      "component": "po",
+      "context": "",
+      "korean": "바꾸기(_R)",
+      "msgid": "_Replace",
+      "roles": [
+        "바꾸기"
+      ]
+    },
+    "wikt-native/Low German/Weg": {
+      "url": "https://en.wiktionary.org/wiki/Weg#Low_German",
+      "language": "nds"
+    },
+    "ui/gtk/c3d9f540b5890330": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "변환(_C)",
+      "msgid": "_Convert",
+      "roles": [
+        "변환"
+      ]
+    },
+    "ui/gtk/447becc64715f496": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "복사(_C)",
+      "msgid": "_Copy",
+      "roles": [
+        "복사"
+      ]
+    },
+    "ui/gtk/7fd9d6b85bbfe40b": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "붙여넣기(_P)",
+      "msgid": "_Paste",
+      "roles": [
+        "붙여넣기"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/gtk/c89a6cb738c2139e": {
+      "component": "po",
+      "context": "",
+      "korean": "선택(_L)",
+      "msgid": "Se_lection",
+      "roles": [
+        "선택"
+      ]
+    },
+    "wikt-native/Low German/darde": {
+      "url": "https://en.wiktionary.org/wiki/darde#Low_German",
+      "language": "nds"
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/3e28ea53311746cb": {
+      "component": "po",
+      "context": "",
+      "korean": "소유자",
+      "msgid": "Owner",
+      "roles": [
+        "소유자"
+      ]
+    },
+    "ui/gtk/dfc52eff96d05161": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "여백",
+      "msgid": "Margin",
+      "roles": [
+        "여백"
+      ]
+    },
+    "ui/gtk/4785f10a2c018e65": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_N)",
+      "msgid": "Co_nnect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/gtk/a7622d32a2a68192": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "연결 끊기(_D)",
+      "msgid": "_Disconnect",
+      "roles": [
+        "연결끊기"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt-native/Low German/Bispeel": {
+      "url": "https://en.wiktionary.org/wiki/Bispeel#Low_German",
+      "language": "nds"
+    },
+    "ui/gtk/74a3e7670ad9e74e": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "오류",
+      "msgid": "Error",
+      "roles": [
+        "오류"
+      ]
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "ui/gtk/0b99c5b0c00a3636": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "위치",
+      "msgid": "Position",
+      "roles": [
+        "위치"
+      ]
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "ui/gtk/14b30289393fb03b": {
+      "component": "po",
+      "context": "",
+      "korean": "지금(_N)",
+      "msgid": "_Now",
+      "roles": [
+        "지금"
+      ]
+    },
+    "ui/gtk/528cf8107333e52d": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "창",
+      "msgid": "Window",
+      "roles": [
+        "창"
+      ]
+    },
+    "ui/gtk/fa54b9a80dc68ae8": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "채움",
+      "msgid": "Fill",
+      "roles": [
+        "채움"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wikt/operating system": {
+      "url": "https://en.wiktionary.org/wiki/operating%20system#English"
+    },
+    "ui/gtk/3b3402d08fc2b652": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "커서",
+      "msgid": "Cursor",
+      "roles": [
+        "커서"
+      ]
+    },
+    "ui/gtk/00d9ea57eea249ec": {
+      "component": "po",
+      "context": "",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "ui/gtk/ba8235817b8cc2e5": {
+      "component": "po",
+      "context": "",
+      "korean": "파일",
+      "msgid": "File",
+      "roles": [
+        "파일"
+      ]
+    },
+    "ui/gtk/3eb40d60cd9638a5": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "파일 이름",
+      "msgid": "Filename",
+      "roles": [
+        "파일명"
+      ]
+    },
+    "ui/gtk/beed4b8dd9c53e3d": {
+      "component": "po",
+      "context": "",
+      "korean": "파일시스템",
+      "msgid": "File System",
+      "roles": [
+        "파일체계"
+      ]
+    },
+    "ui/gtk/1c2b451e803c1111": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "패턴",
+      "msgid": "Pattern",
+      "roles": [
+        "패턴"
+      ]
+    },
+    "ui/gtk/f8fcd75ed5904024": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "편집(_E)",
+      "msgid": "_Edit",
+      "roles": [
+        "편집"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "ui/gtk/ae7e01f36b8da1ac": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "화면",
+      "msgid": "Screen",
+      "roles": [
+        "화면"
+      ]
+    },
+    "ui/gtk/bf46653e269a7507": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "활성",
+      "msgid": "Active",
+      "roles": [
+        "활성"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_Woord",
+      "subject_role": "단어",
+      "attestation": [
+        "Woord",
+        "wikt-native/Low German",
+        {
+          "entry_language": "Low German",
+          "form": "wôrt",
+          "language": "gml",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Low German/Woord": {
+          "url": "https://en.wiktionary.org/wiki/Woord#Low_German",
+          "language": "nds"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Spraak",
+      "subject_role": "언어",
+      "attestation": [
+        "Spraak",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "nds",
+          "form": "sprâke",
+          "language": "gml",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

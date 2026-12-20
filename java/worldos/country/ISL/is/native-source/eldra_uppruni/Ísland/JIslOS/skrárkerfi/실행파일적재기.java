@@ -8,22 +8,22 @@ import java.util.List;
 /** ELF32 little-endian keyra_skipun 파일의 머리부와 적재 구역을 검증한다. */
 public final class 실행파일적재기 {
     public static final class hluti_VALUE {
-        private final int 종류;
+        private final int stíll;
         private final int flagg_VALUE;
         private final int slóð;
         private final int skrá_staða_2aa21a9a;
         private final int Stærð;
 
-        hluti_VALUE(int 종류, int flagg_VALUE, int slóð, int skrá_staða_2aa21a9a, int Stærð) {
-            this.종류 = 종류;
+        hluti_VALUE(int stíll, int flagg_VALUE, int slóð, int skrá_staða_2aa21a9a, int Stærð) {
+            this.stíll = stíll;
             this.flagg_VALUE = flagg_VALUE;
             this.slóð = slóð;
             this.skrá_staða_2aa21a9a = skrá_staða_2aa21a9a;
             this.Stærð = Stærð;
         }
 
-        public int 종류() {
-            return 종류;
+        public int stíll() {
+            return stíll;
         }
 
         public int flagg_VALUE() {
@@ -80,15 +80,15 @@ public final class 실행파일적재기 {
         List<hluti_VALUE> 구역들 = new ArrayList<hluti_VALUE>();
         for (int INDEX = 0; INDEX < hluti_COUNT; INDEX++) {
             int Staðsetning = hluti_tafla_staða + INDEX * hluti_færsla_breyta_stærð;
-            int 종류 = þátta_heiltala(gögn, Staðsetning + 4);
+            int stíll = þátta_heiltala(gögn, Staðsetning + 4);
             int flagg_VALUE = þátta_heiltala(gögn, Staðsetning + 8);
             int slóð = þátta_heiltala(gögn, Staðsetning + 12);
             int skrá_staða_2aa21a9a = þátta_heiltala(gögn, Staðsetning + 16);
             int Stærð = þátta_heiltala(gögn, Staðsetning + 20);
-            if (Stærð < 0 || (종류 != 8 && ((long) skrá_staða_2aa21a9a + Stærð > gögn.length || skrá_staða_2aa21a9a < 0))) {
+            if (Stærð < 0 || (stíll != 8 && ((long) skrá_staða_2aa21a9a + Stærð > gögn.length || skrá_staða_2aa21a9a < 0))) {
                 throw new IllegalArgumentException("ELF hluti_VALUE gögn 범위가 올바르지 않습니다.");
             }
-            구역들.add(new hluti_VALUE(종류, flagg_VALUE, slóð, skrá_staða_2aa21a9a, Stærð));
+            구역들.add(new hluti_VALUE(stíll, flagg_VALUE, slóð, skrá_staða_2aa21a9a, Stærð));
         }
         return new mynd(Opna_slóð, 구역들);
     }

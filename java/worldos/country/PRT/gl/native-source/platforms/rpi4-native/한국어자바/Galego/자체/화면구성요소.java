@@ -4,5 +4,5 @@ package Galego.자체;
 public abstract class 화면구성요소 {
     public native String 글읽기();
     public native void escribir_SMS(String Texto);
-    public native void 자리정하기(int 가로, int Vertical_cargo, int 폭, int 높이);
+    public native void 자리정하기(int 가로, int Vertical_cargo, int 폭, int altura);
 }

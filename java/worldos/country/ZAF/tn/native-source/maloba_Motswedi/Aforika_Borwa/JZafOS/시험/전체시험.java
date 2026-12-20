@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import Aforika_Borwa.JZafOS.기억공간.memori_motsamaisi;
 import Aforika_Borwa.JZafOS.기억공간.tsebe_motsamaisi;
-import Aforika_Borwa.JZafOS.입력.입력사건;
+import Aforika_Borwa.JZafOS.Tsenya.입력사건;
 import Aforika_Borwa.JZafOS.작업.Thulaganyo_Boleng;
 import Aforika_Borwa.JZafOS.체계호출.체계호출;
 import Aforika_Borwa.JZafOS.setsamaisadifaele.실행파일적재기;
@@ -79,7 +79,7 @@ public final class 전체시험 {
         byte[] 받을곳 = new byte[Diteng_Boleng.length];
         netefatsa(호출.읽기(부모, 서술자, 받을곳, 받을곳.length) == Diteng_Boleng.length, "faele 읽기");
         netefatsa(Arrays.equals(Diteng_Boleng, 받을곳), "faele Diteng_Boleng");
-        netefatsa(호출.위치옮기기(부모, 서술자, 0, 체계호출.batla_simolola) == 0, "faele 위치 sutisa_Boleng");
+        netefatsa(호출.위치옮기기(부모, 서술자, 0, 체계호출.batla_simolola) == 0, "faele felo sutisa_Boleng");
 
         int 복제서술자 = 호출.서술자복제(부모, 서술자);
         netefatsa(복제서술자 >= 0, "서술자 복제");
@@ -217,16 +217,16 @@ public final class 전체시험 {
         netefatsa(tshupanako.지난밀리초() == 100, "tshupanako 틱 변환");
     }
 
-    private static void kwala_Palotlalo_Boleng(byte[] tshedimosetso, int 위치, int Boleng) {
-        tshedimosetso[위치] = (byte) Boleng;
-        tshedimosetso[위치 + 1] = (byte) (Boleng >>> 8);
-        tshedimosetso[위치 + 2] = (byte) (Boleng >>> 16);
-        tshedimosetso[위치 + 3] = (byte) (Boleng >>> 24);
+    private static void kwala_Palotlalo_Boleng(byte[] tshedimosetso, int felo, int Boleng) {
+        tshedimosetso[felo] = (byte) Boleng;
+        tshedimosetso[felo + 1] = (byte) (Boleng >>> 8);
+        tshedimosetso[felo + 2] = (byte) (Boleng >>> 16);
+        tshedimosetso[felo + 3] = (byte) (Boleng >>> 24);
     }
 
-    private static void 짧은정수쓰기(byte[] tshedimosetso, int 위치, int Boleng) {
-        tshedimosetso[위치] = (byte) Boleng;
-        tshedimosetso[위치 + 1] = (byte) (Boleng >>> 8);
+    private static void 짧은정수쓰기(byte[] tshedimosetso, int felo, int Boleng) {
+        tshedimosetso[felo] = (byte) Boleng;
+        tshedimosetso[felo + 1] = (byte) (Boleng >>> 8);
     }
 
     private static void netefatsa(boolean boemo, String leina) {

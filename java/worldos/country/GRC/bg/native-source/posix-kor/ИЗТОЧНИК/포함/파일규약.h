@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define отварям_Файл open
-#define Създаване_Файл creat
-#define 파일자료읽기 read
-#define записване_Файл_данни write
-#define затварям_Файл close
-#define търся_Файл lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define премахвам_Файл_запис_препратка_към_клетка unlink
-#define 파일길이정하기 ftruncate
-#define фиксиране_място_за_съхранение_на_файлове fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int отварям_Файл(const char *Файл_запис_препратка_към_клетка, int отварям_Настройки, ...);
+int Създаване_Файл(const char *Файл_запис_препратка_към_клетка, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *данни, size_t 바이트수);
+ssize_t записване_Файл_данни(int 파일서술자, const void *данни, size_t 바이트수);
+int затварям_Файл(int 파일서술자);
+off_t търся_Файл(int 파일서술자, off_t Изместване_стойност, int проект_корен);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int премахвам_Файл_запис_препратка_към_клетка(const char *Файл_запис_препратка_към_клетка);
+int 파일길이정하기(int 파일서술자, off_t 바이트수);
+int фиксиране_място_за_съхранение_на_файлове(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *Състояние_стойност);
+int 파일서술자제어(int 파일서술자, int Команда, ...);
+#ifdef __cplusplus
+}
+#endif
 #define само_за_четене_стойност O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define 읽고쓰기 O_RDWR

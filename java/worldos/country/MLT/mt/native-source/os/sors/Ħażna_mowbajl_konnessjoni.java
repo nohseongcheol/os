@@ -7,8 +7,8 @@ public final class Ħażna_mowbajl_konnessjoni {
         for (int INDEX = 0; INDEX < 4; INDEX++) mowbajl_VALUE.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int serje = mowbajl_VALUE.밀리초();
-        while (mowbajl_VALUE.밀리초() - serje < 500) {
+        int serje = mowbajl_VALUE.millisekonda();
+        while (mowbajl_VALUE.millisekonda() - serje < 500) {
             int stat_VALUE = mowbajl_VALUE.입출력바이트읽기(0x1f7);
             if (stat_VALUE == 0 || stat_VALUE == 255) return -19;
             if ((stat_VALUE & 128) == 0) {

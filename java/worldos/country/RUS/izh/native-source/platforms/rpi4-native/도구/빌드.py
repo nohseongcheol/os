@@ -34,12 +34,12 @@ def 시작():
     글꼴정보 = json.loads((기준 / 'vendor/terminal-font.json').read_text())
     글꼴자료 = (기준 / 'vendor/terminal-font.bin').read_bytes()
     if len(글꼴자료) != 65616 * 32 or hashlib.sha256(글꼴자료).hexdigest() != 글꼴정보['sha256']:
-        raise SystemExit('터미널 글꼴 크기/SHA256 불일치')
+        raise SystemExit('터미널 글꼴 suurus/SHA256 불일치')
     공개목록 = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.입력', 'java_task': '핵심.작업', 'jfs_path_start': '기억파일.경로시작',
                'jfs_path_byte': '기억파일.경로바이트', 'jfs_open': '기억파일.열기',
                'jfs_read': '기억파일.읽기', 'jfs_write': '기억파일.쓰기',
                'jfs_seek': '기억파일.옮기기', 'jfs_close': '기억파일.닫기',
-               'jfs_size': '기억파일.크기', 'jfs_unlink': '기억파일.지우기',
+               'jfs_size': '기억파일.suurus', 'jfs_unlink': '기억파일.지우기',
                'jfs_truncate': '기억파일.길이정하기'}
     공개목록.update({'jfs_entry_count': '기억파일.파일한도', 'jfs_entry_length': '기억파일.공개이름길이', 'jfs_entry_byte': '기억파일.공개이름바이트', 'jfs_entry_size': '기억파일.공개파일크기'})
     공개목록.update({'jdraw_prepare': '화면합성.준비', 'jdraw_width': '화면합성.너비얻기',
@@ -58,7 +58,7 @@ def 시작():
         if 심볼.startswith('jstream_') or 심볼.startswith('jnet_') and 심볼 not in ('jnet_put', 'jnet_get'):
             공개목록[심볼.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = 공개목록.pop(심볼)
     예제들 = ['public final class 꾸러미 { public static void 준비() {']
-    for 경로 in sorted((기준 / '예제').iterdir()):
+    for 경로 in sorted((기준 / 'esimerkki').iterdir()):
         if 경로.is_file():
             예제들.append('명령해석기.정적파일(%s, %s);' %
                 (json.dumps(경로.name), json.dumps(경로.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -83,12 +83,12 @@ def 시작():
     원격사용 = 원격만들기(기준, 시언어번역기, 묶음도구, 설정비트, 실행)
     포함인수 = ['-I', 포직스경로 / '포함', '-I', 빌드경로]
     빌드작업 = [(시언어번역기, [], 빌드경로 / 'terminal-font.S', 'font.o'),
-            (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 기준 / '기계/터미널.c', 'terminal.o'),
-            (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 기준 / '기계/화면요소.c', 'widgets.o'),
+            (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 기준 / 'mašina/터미널.c', 'terminal.o'),
+            (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 기준 / 'mašina/화면요소.c', 'widgets.o'),
             (시언어번역기, ['-std=c11'], 빌드경로 / 'kernel-java.c', 'java.o'),
-            (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 기준 / '기계/보드.c', 'board.o'),
-            (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 기준 / '기계/화면그림.c', 'drawing.o'),
-            (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 기준 / '기계/사용자.c', 'user.o'),
+            (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 기준 / 'mašina/보드.c', 'board.o'),
+            (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 기준 / 'mašina/화면그림.c', 'drawing.o'),
+            (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 기준 / 'mašina/사용자.c', 'user.o'),
             (시언어번역기, [], 기준 / '부팅/진입.S', 'entry.o'),
             (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 포직스경로 / '연결.c', 'posix.o'),
             (시플플번역기, ['-std=c++11', '-fno-exceptions', '-fno-rtti', '-Wall', '-Wextra', '-Werror'], 기준 / '시험/파일호출.cpp', 'cpp.o')]
@@ -97,7 +97,7 @@ def 시작():
         실행([번역기] + 원본설정 + 추가영역 + 포함인수 + ['-c', 원본자료, '-o', 빌드경로 / 출력결과])
     실행([묶음도구, 'rcs', 빌드경로 / 'libposix-kor-arm64.a', 빌드경로 / 'posix.o'])
     실행([연결편집기, '--gc-sections', '-T', 기준 / '부팅/배치.ld', '-Map', 빌드경로 / 'kernel.map', '-o', 빌드경로 / 'kernel.elf'] +
-        [빌드경로 / 이름 for 이름 in ('entry.o', 'java.o', 'board.o', 'drawing.o', 'terminal.o', 'widgets.o', 'font.o', 'user.o', 'programs.o', 'cpp.o')] + ['--start-group', 빌드경로 / 'libposix-kor-arm64.a', 통신사용, 원격사용, 빌드경로 / 'remote/libassh.a', 빌드경로 / 'remote/libbearssl.a', '--end-group'])
+        [빌드경로 / nimi for nimi in ('entry.o', 'java.o', 'board.o', 'drawing.o', 'terminal.o', 'widgets.o', 'font.o', 'user.o', 'programs.o', 'cpp.o')] + ['--start-group', 빌드경로 / 'libposix-kor-arm64.a', 통신사용, 원격사용, 빌드경로 / 'remote/libassh.a', 빌드경로 / 'remote/libbearssl.a', '--end-group'])
     실행([목적파일변환기, '-O', 'binary', 빌드경로 / 'kernel.elf', 빌드경로 / 'kernel8.img'])
     꾸러미명세 = {'target': 'raspberry-pi-4-bare-metal-aarch64', 'linux': False,
                 'java': 'static subset AOT through freestanding C',
@@ -134,8 +134,8 @@ def 시작():
                 'rdp': False,
                 'gui': 'four native terminal windows and Swing subset peers; guest VNC server with native input; optional QEMU VNC bridge',
                 'native_usb_input': False, 'full_swing': False, 'swing_subset': True, 'sha256': {}}
-    for 이름 in ('kernel8.img', 'kernel.elf', 'libposix-kor-arm64.a', 'libposix-kor-user.a', 'user/demo.elf', 'user/fault.elf', 'user/network.elf', 'user/java-tools.elf', 'user/python.elf', 'user/vi.elf', 'user/cc.elf'):
-        꾸러미명세['sha256'][이름] = hashlib.sha256((빌드경로 / 이름).read_bytes()).hexdigest()
+    for nimi in ('kernel8.img', 'kernel.elf', 'libposix-kor-arm64.a', 'libposix-kor-user.a', 'user/demo.elf', 'user/fault.elf', 'user/network.elf', 'user/java-tools.elf', 'user/python.elf', 'user/vi.elf', 'user/cc.elf'):
+        꾸러미명세['sha256'][nimi] = hashlib.sha256((빌드경로 / nimi).read_bytes()).hexdigest()
     (빌드경로 / 'build.json').write_text(json.dumps(꾸러미명세, indent=2) + '\n')
     print('완료:', 빌드경로 / 'kernel8.img')
 

@@ -36,7 +36,7 @@ extern int משתמש_הזן(uintptr_t נקודת_כניסה, uintptr_t רמז_�
 extern void משתמש_החזר(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t בסיס_למען[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t אֶמְצַע[4][512] __attribute__((aligned(4096)));
 static uint64_t דף_רשימה[사용자쪽수] __attribute__((aligned(4096)));
 static uint8_t הרשאות_רשימה[사용자쪽수];
 static int זמין, קובץ_רשימה[16], 리눅스규약;
@@ -101,22 +101,22 @@ static void עצר_פסק_זמן(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void התחל_פסק_זמן(void) {
-    uint64_t 간격 = תדר * 2, הפעלה_0b9ce0d7 = 1;
-    תאריך_יעד_זמן = שעון_ערך() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(הפעלה_0b9ce0d7) : "memory");
+    uint64_t ריווח = תדר * 2, הפעלה_0b9ce0d7 = 1;
+    תאריך_יעד_זמן = שעון_ערך() + ריווח;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(ריווח), "r"(הפעלה_0b9ce0d7) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned נתונים_בלוק = 0; נתונים_בלוק < 4; נתונים_בלוק++) {
-        בסיס_למען[נתונים_בלוק] = (uintptr_t)가운데[נתונים_בלוק] | 3;
+        בסיס_למען[נתונים_בלוק] = (uintptr_t)אֶמְצַע[נתונים_בלוק] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t למען = ((uintptr_t)נתונים_בלוק << 30) | ((uintptr_t)순번 << 21);
-            가운데[נתונים_בלוק][순번] = למען | 1 | גישה_סמן | משתמש_לא_לבצע;
-            if (למען >= 0xfc000000ul) 가운데[נתונים_בלוק][순번] |= לא_לבצע_הרשאה; // Device-nGnRnE
-            else 가운데[נתונים_בלוק][순번] |= רגיל_זיכרון; // Normal, non-cacheable
+            אֶמְצַע[נתונים_בלוק][순번] = למען | 1 | גישה_סמן | משתמש_לא_לבצע;
+            if (למען >= 0xfc000000ul) אֶמְצַע[נתונים_בלוק][순번] |= לא_לבצע_הרשאה; // Device-nGnRnE
+            else אֶמְצַע[נתונים_בלוק][순번] |= רגיל_זיכרון; // Normal, non-cacheable
         }
     }
     for (unsigned 둘째값 = 0; 둘째값 < 사용자쪽수 / 512; 둘째값++)
-        가운데[0][(사용자바탕 >> 21) + 둘째값] = (uintptr_t)(דף_רשימה + 둘째값 * 512) | 3;
+        אֶמְצַע[0][(사용자바탕 >> 21) + 둘째값] = (uintptr_t)(דף_רשימה + 둘째값 * 512) | 3;
     for (unsigned 순번 = 0; 순번 < 사용자쪽수; 순번++) דף_רשימה[순번] = (사용자바탕 + 순번 * גודל_עמוד) | ליבה_דף;
     uint64_t זיכרון_תכונה_אוגר = 0x4400, למען_תרגום_פקד = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -235,9 +235,9 @@ static int מופע_נתיב(uintptr_t למען, char *נתיב) {
 static intptr_t ליבה_תוצאה(intptr_t תוצאה) { return תוצאה < 0 ? -מספר_שגיאה : תוצאה; }
 static int 대응파일기술자(uint64_t קובץ_נקודת_אחיזה) { return קובץ_נקודת_אחיזה >= 3 && קובץ_נקודת_אחיזה < 19 ? קובץ_רשימה[קובץ_נקודת_אחיזה - 3] : -1; }
 static int 통신끝점소유(uint64_t קובץ_נקודת_אחיזה) { return קובץ_נקודת_אחיזה >= 32 && קובץ_נקודת_אחיזה < 56 && 통신끝점들[קובץ_נקודת_אחיזה - 32]; }
-static int למען_קלט(uintptr_t 가리킴값, size_t 길이, struct pk_sockaddr_in *למען) {
-    if (길이 != sizeof(*למען)) return -22;
-    if (!משתמש_טווח(가리킴값, 길이, 0)) return -14;
+static int למען_קלט(uintptr_t 가리킴값, size_t אורך, struct pk_sockaddr_in *למען) {
+    if (אורך != sizeof(*למען)) return -22;
+    if (!משתמש_טווח(가리킴값, אורך, 0)) return -14;
     memcpy(למען, (const void *)가리킴값, sizeof(*למען));
     return למען->sin_family == AF_INET ? 0 : -97;
 }
@@ -252,7 +252,7 @@ static void למען_פלט(uintptr_t 가리킴값, uintptr_t 길이포인터, p
     struct pk_sockaddr_in ערך; memset(&ערך, 0, sizeof(ערך));
     ערך.sin_family = AF_INET; ערך.sin_port = pk_htons(מספר_יציאה); ערך.sin_addr.s_addr = pk_htonl(למען);
     if (מאגר_קיבולת) memcpy((void *)가리킴값, &ערך, מאגר_קיבולת);
-    pk_socklen_t 길이 = sizeof(ערך); memcpy((void *)길이포인터, &길이, sizeof(길이));
+    pk_socklen_t אורך = sizeof(ערך); memcpy((void *)길이포인터, &אורך, sizeof(אורך));
 }
 extern uintptr_t לוח_ערוץ(uintptr_t, uintptr_t);
 static intptr_t מקורי_מערכת_שיחה(משתמש_למסגר *קובץ_ערך) {
@@ -267,7 +267,7 @@ static intptr_t מקורי_מערכת_שיחה(משתמש_למסגר *קובץ_�
         if (첫째값 == 1 || 첫째값 == 2) {
             uint64_t התחל_פלט=שעון_ערך();
             for (size_t 순번 = 0; 순번 < נקודת_קוד; 순번++) לוח_ערוץ(첫째값, ((const unsigned char *)둘째값)[순번]);
-            /* 큰 tty를 그린 ליבה_ערך 시간만 돌려준다. EL0 계산 기한은 늘리지 않는다. */
+            /* 큰 tty를 그린 ליבה_ערך 시간만 돌려준다. EL0 חישוב 기한은 늘리지 않는다. */
             if(אינטראקטיבי){
                 תאריך_יעד_זמן+=שעון_ערך()-התחל_פלט;
                 __asm__ volatile("msr cntp_cval_el0, %0; isb" :: "r"(תאריך_יעד_זמן) : "memory");
@@ -348,7 +348,7 @@ static intptr_t מקורי_מערכת_שיחה(משתמש_למסגר *קובץ_�
         return 0;
     }
     case 14: return (int32_t)보드글자읽기();
-    case 15: // args(-1,0,0)=개수; args(index,buffer,capacity)=UTF-8 길이
+    case 15: // args(-1,0,0)=개수; args(index,buffer,capacity)=UTF-8 אורך
         if (첫째값 == UINTPTR_MAX) return 전달인수개수;
         if (첫째값 >= 전달인수개수) return -22;
         if (נקודת_קוד <= 전달인수길이[첫째값]) return -36;
@@ -363,7 +363,7 @@ static intptr_t מקורי_מערכת_שיחה(משתמש_למסגר *קובץ_�
         תוצאה=(int32_t)보드글자읽기();
         if(תוצאה==-4096)return תוצאה;
         התחל_פסק_זמן();return תוצאה<0?-11:תוצאה;
-    case 17: { // 유한한 협력 רק_רגע_ערך: 통신 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
+    case 17: { // 유한한 협력 רק_רגע_ערך: תקשורת 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
         if (첫째값 > 100) return -22;
         uint64_t סיים_שיחה_זמן = שעון_ערך() + תדר * 첫째값 / 1000;
         do { 통신망살피기(); 파일전송살피기(); __asm__ volatile("yield"); } while (שעון_ערך() < סיים_שיחה_זמן);
@@ -372,9 +372,9 @@ static intptr_t מקורי_מערכת_שיחה(משתמש_למסגר *קובץ_�
     case 18: { // kind(0), mkdir(1), rmdir(2); VFS가 경로와 אב_ערך·빈 폴더를 검사한다.
         if (둘째값 > 2) return -22;
         תוצאה = מופע_נתיב(첫째값, נתיב); if (תוצאה) return תוצאה;
-        unsigned 길이 = 0; while (נתיב[길이]) 길이++;
-        תוצאה = 자바경로시작(길이); if (תוצאה < 0) return תוצאה;
-        for (unsigned 순번 = 0; 순번 < 길이; 순번++) 자바경로바이트(순번, (unsigned char)נתיב[순번]);
+        unsigned אורך = 0; while (נתיב[אורך]) אורך++;
+        תוצאה = 자바경로시작(אורך); if (תוצאה < 0) return תוצאה;
+        for (unsigned 순번 = 0; 순번 < אורך; 순번++) 자바경로바이트(순번, (unsigned char)נתיב[순번]);
         return 둘째값 == 0 ? 자바항목종류() : 둘째값 == 1 ? 자바폴더만들기() : 자바폴더지우기();
     }
     case 20:
@@ -384,7 +384,7 @@ static intptr_t מקורי_מערכת_שיחה(משתמש_למסגר *קובץ_�
     case 21:
         if(נקודת_קוד>127)return -22;if(!משתמש_טווח(둘째값,נקודת_קוד*sizeof(uint32_t),0))return -14;
         return 화면글(בעלים_אובייקט,첫째값,(const uint32_t *)둘째값,נקודת_קוד);
-    case 22: // 화면 גודל שאילתה_ערך: 0=너비, 1=גובה_ערך. 사용자에게 주소를 노출하지 않는다.
+    case 22: // מָסָךְ גודל שאילתה_ערך: 0=רוחב, 1=גובה_ערך. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t מקורי_מערכת_שיחה(משתמש_למסגר *קובץ_�
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(משתמש_למסגר *קובץ_ערך) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(קובץ_ערך) : מקורי_מערכת_שיחה(קובץ_ערך);
 }
 static void החזר_ליבה(משתמש_למסגר *קובץ_ערך, int תוצאה) {
@@ -581,3 +581,14 @@ uintptr_t לוח_משתמש_לאמת(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].נתונים, 잘못된실행항목들[순번].גודל) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(חריגת_משתמש) user_exception __attribute__((alias("חריגת_משתמש")));
+extern __typeof__(לוח_משתמש_לאמת) board_user_validate __attribute__((alias("לוח_משתמש_לאמת")));
+extern __typeof__(לוח_משתמש_להפעיל) board_user_run __attribute__((alias("לוח_משתמש_להפעיל")));
+extern __typeof__(לוח_משתמש_קובץ) board_user_file __attribute__((alias("לוח_משתמש_קובץ")));
+extern __typeof__(לוח_פקד_משתמש) board_user_control __attribute__((alias("לוח_פקד_משתמש")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

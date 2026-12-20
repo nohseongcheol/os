@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == atsakyti_dydis) { atsakyti_dydis = 응답전송량 = 0; if (išeiti_programa) atjungti(); }
 }
+
+extern __typeof__(failo_perdavimas_valdymas) ftp_control __attribute__((alias("failo_perdavimas_valdymas")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

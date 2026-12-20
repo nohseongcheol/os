@@ -15,8 +15,8 @@ public final class ražojums_Stream {
         } catch (java.io.IOException Kļūda) { throw CONVERT_izņēmums.ievadizvade(Kļūda); }
         catch (RuntimeException Kļūda) { throw CONVERT_izņēmums.Izpildīt_komanda(Kļūda); }
     }
-    public void Rakstīt(byte[] dati, int Palaist, int 길이) throws ievadizvade_izņēmums {
-        try { 표준흐름.write(dati, Palaist, 길이);
+    public void Rakstīt(byte[] dati, int Palaist, int garums) throws ievadizvade_izņēmums {
+        try { 표준흐름.write(dati, Palaist, garums);
         } catch (java.io.IOException Kļūda) { throw CONVERT_izņēmums.ievadizvade(Kļūda); }
         catch (RuntimeException Kļūda) { throw CONVERT_izņēmums.Izpildīt_komanda(Kļūda); }
     }

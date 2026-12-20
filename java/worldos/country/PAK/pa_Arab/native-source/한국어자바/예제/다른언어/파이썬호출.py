@@ -7,12 +7,12 @@ import subprocess
 
 
 def 코드포인트수(اجزاء_قدر, لائبریری, درجہ_ڈائریکٹری):
-    결과 = subprocess.run(
+    نَتِیجَہ = subprocess.run(
         ['java', '-Dfile.encoding=UTF-8', '-cp',
          os.pathsep.join([str(لائبریری), str(درجہ_ڈائریکٹری)]), '문자명령', اجزاء_قدر],
         check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
         encoding='utf-8', timeout=60)
-    return int(결과.stdout.strip())
+    return int(نَتِیجَہ.stdout.strip())
 
 
 if __name__ == '__main__':
@@ -21,5 +21,5 @@ if __name__ == '__main__':
     인수해석.add_argument('--classes', type=Path, default=Path(__file__).resolve().parent / 'classes')
     인수해석.add_argument('--text', default='한글 😀')
     인수 = 인수해석.parse_args()
-    print('Python → 한국어.자바.문자.코드포인트수:',
+    print('Python → 한국어.Java.문자.코드포인트수:',
           코드포인트수(인수.text, 인수.jar, 인수.classes))

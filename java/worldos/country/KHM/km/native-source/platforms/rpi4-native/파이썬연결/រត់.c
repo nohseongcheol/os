@@ -92,3 +92,5 @@ int អ្នកប្រើ_ផ្តើម(int 미사용값) {
     }
     mp_deinit(); return ភាព_តំលៃ;
 }
+
+extern __typeof__(អ្នកប្រើ_ផ្តើម) user_start __attribute__((alias("អ្នកប្រើ_ផ្តើម")));

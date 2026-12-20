@@ -24,8 +24,8 @@ public final class 파일서술자표 {
         this.a_yatawaajiraaya_anaajaalaairua = a_yatawaajiraaya_anaajaalaairua;
     }
 
-    public int 열기(String 이름) {
-        a_yatawaajiraaya_anaajaalaairua.열린파일 열린파일 = a_yatawaajiraaya_anaajaalaairua.열기(이름);
+    public int 열기(String anülia) {
+        a_yatawaajiraaya_anaajaalaairua.열린파일 열린파일 = a_yatawaajiraaya_anaajaalaairua.열기(anülia);
         if (열린파일 == null) {
             return -2;
         }
@@ -37,16 +37,16 @@ public final class 파일서술자표 {
         return ee_iyatialujuna;
     }
 
-    public int 읽기(int ee_iyatialujuna, byte[] 받을곳, int 크기) {
+    public int 읽기(int ee_iyatialujuna, byte[] 받을곳, int Ajaꞌapüin) {
         서술자 ekeroliaa_ajutuu = 서술자들.get(Integer.valueOf(ee_iyatialujuna));
         if (ekeroliaa_ajutuu == null) {
             return -9;
         }
-        if (크기 < 0 || 크기 > 받을곳.length) {
+        if (Ajaꞌapüin < 0 || Ajaꞌapüin > 받을곳.length) {
             return -22;
         }
         int 남음 = ekeroliaa_ajutuu.열린파일.atijaaya.length - ekeroliaa_ajutuu.열린파일.위치;
-        int 읽을크기 = Math.min(크기, Math.max(남음, 0));
+        int 읽을크기 = Math.min(Ajaꞌapüin, Math.max(남음, 0));
         System.arraycopy(ekeroliaa_ajutuu.열린파일.atijaaya, ekeroliaa_ajutuu.열린파일.위치, 받을곳, 0, 읽을크기);
         ekeroliaa_ajutuu.열린파일.위치 += 읽을크기;
         return 읽을크기;

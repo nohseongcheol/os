@@ -10,7 +10,7 @@ public final class 쪽관리자 {
     public static final int 쪽크기 = 4096;
 
     private static final class 쪽 {
-        private byte[] 자료 = new byte[쪽크기];
+        private byte[] податак = new byte[쪽크기];
         private int 참조수 = 1;
         private boolean 쓰기가능 = true;
         private boolean 쓰기시복사;
@@ -46,20 +46,20 @@ public final class 쪽관리자 {
     }
 
     public byte 바이트읽기(주소공간 공간, int 가상주소) {
-        쪽 대상 = 쪽찾기(공간, 가상주소);
-        return 대상.자료[Math.floorMod(가상주소, 쪽크기)];
+        쪽 Мета = 쪽찾기(공간, 가상주소);
+        return Мета.податак[Math.floorMod(가상주소, 쪽크기)];
     }
 
-    public void 바이트쓰기(주소공간 공간, int 가상주소, byte 값) {
+    public void 바이트쓰기(주소공간 공간, int 가상주소, byte Вредност) {
         int 번호 = 쪽번호(가상주소);
-        쪽 대상 = 쪽찾기(공간, 가상주소);
-        if (!대상.쓰기가능) {
-            if (!대상.쓰기시복사) {
+        쪽 Мета = 쪽찾기(공간, 가상주소);
+        if (!Мета.쓰기가능) {
+            if (!Мета.쓰기시복사) {
                 throw new IllegalStateException("Чита 전용 쪽입니다.");
             }
-            대상 = 개인쪽만들기(공간, 번호, 대상);
+            Мета = 개인쪽만들기(공간, 번호, Мета);
         }
-        대상.자료[Math.floorMod(가상주소, 쪽크기)] = 값;
+        Мета.податак[Math.floorMod(가상주소, 쪽크기)] = Вредност;
     }
 
     public void 범위개인쓰기(주소공간 공간, int 시작주소, int Величина) {
@@ -67,26 +67,26 @@ public final class 쪽관리자 {
             throw new IllegalArgumentException("크기가 음수입니다.");
         }
         int 끝주소 = Math.addExact(시작주소, Величина);
-        for (int 주소 = 시작주소; 주소 < 끝주소; 주소 = (쪽번호(주소) + 1) * 쪽크기) {
-            int 번호 = 쪽번호(주소);
-            쪽 대상 = 쪽찾기(공간, 주소);
-            if (대상.쓰기시복사) {
-                개인쪽만들기(공간, 번호, 대상);
+        for (int Адреса = 시작주소; Адреса < 끝주소; Адреса = (쪽번호(Адреса) + 1) * 쪽크기) {
+            int 번호 = 쪽번호(Адреса);
+            쪽 Мета = 쪽찾기(공간, Адреса);
+            if (Мета.쓰기시복사) {
+                개인쪽만들기(공간, 번호, Мета);
             } else {
-                대상.쓰기가능 = true;
+                Мета.쓰기가능 = true;
             }
         }
     }
 
-    public void 범위쓰기(주소공간 공간, int 시작주소, byte[] 자료) {
-        for (int 번호 = 0; 번호 < 자료.length; 번호++) {
-            바이트쓰기(공간, 시작주소 + 번호, 자료[번호]);
+    public void 범위쓰기(주소공간 공간, int 시작주소, byte[] податак) {
+        for (int 번호 = 0; 번호 < податак.length; 번호++) {
+            바이트쓰기(공간, 시작주소 + 번호, податак[번호]);
         }
     }
 
     private 쪽 개인쪽만들기(주소공간 공간, int 번호, 쪽 공유쪽) {
         쪽 개인쪽 = new 쪽();
-        개인쪽.자료 = Arrays.copyOf(공유쪽.자료, 공유쪽.자료.length);
+        개인쪽.податак = Arrays.copyOf(공유쪽.податак, 공유쪽.податак.length);
         개인쪽.쓰기가능 = true;
         개인쪽.쓰기시복사 = false;
         공유쪽.참조수--;
@@ -94,19 +94,19 @@ public final class 쪽관리자 {
         return 개인쪽;
     }
 
-    private 쪽 쪽찾기(주소공간 공간, int 주소) {
-        쪽 대상 = 공간.쪽표.get(Integer.valueOf(쪽번호(주소)));
-        if (대상 == null) {
+    private 쪽 쪽찾기(주소공간 공간, int Адреса) {
+        쪽 Мета = 공간.쪽표.get(Integer.valueOf(쪽번호(Адреса)));
+        if (Мета == null) {
             throw new IllegalStateException("연결되지 않은 가상 주소입니다.");
         }
-        return 대상;
+        return Мета;
     }
 
-    private int 쪽번호(int 주소) {
-        if (주소 < 0) {
+    private int 쪽번호(int Адреса) {
+        if (Адреса < 0) {
             throw new IllegalArgumentException("주소가 음수입니다.");
         }
-        return 주소 / 쪽크기;
+        return Адреса / 쪽크기;
     }
 }
 

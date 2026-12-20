@@ -47,10 +47,10 @@ unsigned long strtoul(const char *ናይ_ቃል_ጸወታ_ጽሑፍ, char **끝,
     const char *처음=ናይ_ቃል_ጸወታ_ጽሑፍ;
     for(;;ናይ_ቃል_ጸወታ_ጽሑፍ++) {
         unsigned ፊደል_ዋጋ=(unsigned char)*ናይ_ቃል_ጸወታ_ጽሑፍ;
-        unsigned 수=ፊደል_ዋጋ>='0'&&ፊደል_ዋጋ<='9'?ፊደል_ዋጋ-'0':ፊደል_ዋጋ>='a'&&ፊደል_ዋጋ<='z'?ፊደል_ዋጋ-'a'+10:ፊደል_ዋጋ>='A'&&ፊደል_ዋጋ<='Z'?ፊደል_ዋጋ-'A'+10:36;
-        if(수>=(unsigned)밑)break;
-        if(ዋጋ>(~0ul-수)/(unsigned)밑)ፍሳስ_ዋጋ=1;
-        if(!ፍሳስ_ዋጋ)ዋጋ=ዋጋ*(unsigned)밑+수;
+        unsigned ቁጽሪ=ፊደል_ዋጋ>='0'&&ፊደል_ዋጋ<='9'?ፊደል_ዋጋ-'0':ፊደል_ዋጋ>='a'&&ፊደል_ዋጋ<='z'?ፊደል_ዋጋ-'a'+10:ፊደል_ዋጋ>='A'&&ፊደል_ዋጋ<='Z'?ፊደል_ዋጋ-'A'+10:36;
+        if(ቁጽሪ>=(unsigned)밑)break;
+        if(ዋጋ>(~0ul-ቁጽሪ)/(unsigned)밑)ፍሳስ_ዋጋ=1;
+        if(!ፍሳስ_ዋጋ)ዋጋ=ዋጋ*(unsigned)밑+ቁጽሪ;
     }
     if(끝)*끝=(char*)(ናይ_ቃል_ጸወታ_ጽሑፍ==처음?ምንጪ:ናይ_ቃል_ጸወታ_ጽሑፍ);
     return ፍሳስ_ዋጋ?~0ul:음수?0ul-ዋጋ:ዋጋ;
@@ -67,7 +67,7 @@ void 원격요약(const void *ሓበሬታ, size_t ንውሓት_ዋጋ, unsigned
     br_sha256_init(&ኣተኣታትዋ_ዋጋ); br_sha256_update(&ኣተኣታትዋ_ዋጋ, ሓበሬታ, ንውሓት_ዋጋ); br_sha256_out(&ኣተኣታትዋ_ዋጋ, 결과);
     memset(&ኣተኣታትዋ_ዋጋ, 0, sizeof(ኣተኣታትዋ_ዋጋ));
 }
-#define 난수저장기(위치) (*(volatile uint32_t*)(uintptr_t)(0xfe104000ul+(위치)))
+#define 난수저장기(ኣቀማምጣ) (*(volatile uint32_t*)(uintptr_t)(0xfe104000ul+(ኣቀማምጣ)))
 int 원격난수(unsigned char *መዓልቦ_ዋጋ,unsigned ንውሓት_ዋጋ){
     if(!씨앗상태){volatile unsigned char *ሓበሬታ=(void*)0x01ff0000ul;const char *표식="JKRENRG1";unsigned 차이=0;
         for(unsigned 순번=0;순번<8;순번++)차이|=ሓበሬታ[순번]^(unsigned char)표식[순번];
@@ -76,7 +76,7 @@ int 원격난수(unsigned char *መዓልቦ_ዋጋ,unsigned ንውሓት_ዋጋ
     }
     if(씨앗상태==2){while(ንውሓት_ዋጋ){unsigned char 다음[32],입력[33];memcpy(입력,모의씨앗,32);입력[32]=0;원격요약(입력,33,다음);
         입력[32]=1;원격요약(입력,33,모의씨앗);memset(입력,0,33);
-        unsigned 수=ንውሓት_ዋጋ<32?ንውሓት_ዋጋ:32;memcpy(መዓልቦ_ዋጋ,다음,수);memset(다음,0,32);መዓልቦ_ዋጋ+=수;ንውሓት_ዋጋ-=수;}return 0;}
+        unsigned ቁጽሪ=ንውሓት_ዋጋ<32?ንውሓት_ዋጋ:32;memcpy(መዓልቦ_ዋጋ,다음,ቁጽሪ);memset(다음,0,32);መዓልቦ_ዋጋ+=ቁጽሪ;ንውሓት_ዋጋ-=ቁጽሪ;}return 0;}
     uintptr_t 제한=보드밀리초()+1000;
     while(ንውሓት_ዋጋ){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>제한)return -1;
         if(!(난수저장기(0x24)&255))continue;uint32_t ዋጋ=난수저장기(0x20);

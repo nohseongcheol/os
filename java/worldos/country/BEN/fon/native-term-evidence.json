@@ -38,5 +38,138 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Tito_é_ba_wɛ_é_ɖé_é",
+      "파일": "Wégba",
+      "도구": "Azɔwanú",
+      "취소": "Lɛ̌kɔ",
+      "설명": "Xóɖɔdówú",
+      "암호": "Hɔnhunxokwin",
+      "언어": "Gbé",
+      "넷째": "ɛnɛgɔ_ɔ",
+      "둘": "we",
+      "둘째": "wegɔ_ɔ",
+      "셋째": "atɔngɔ_ɔ",
+      "이름": "nyi",
+      "첫째": "nukɔnnukɔntɔn_ɔ",
+      "하나": "ɖokpó",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_Gbé"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "넷째": [
+      "ɛnɛgɔ’ ɔ’",
+      "number-tables/fon.htm"
+    ],
+    "도구": [
+      "Azɔwanú",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "we",
+      "number-tables/fon.htm"
+    ],
+    "둘째": [
+      "wegɔ’ ɔ’",
+      "number-tables/fon.htm"
+    ],
+    "설명": [
+      "Xóɖɔdówú",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "atɔngɔ’ ɔ’",
+      "number-tables/fon.htm"
+    ],
+    "암호": [
+      "Hɔnhunxokwin",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Gbé",
+      "mw/pagelang-language"
+    ],
+    "이름": [
+      "nyi",
+      "wikt-native/Fon"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "nukɔnnukɔntɔn ɔ’",
+      "number-tables/fon.htm"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ɖokpó",
+      "number-tables/fon.htm"
+    ]
+  },
+  "dictionary_sources": {
+    "number-tables/fon.htm": {
+      "language": "Fon",
+      "sha256": "ccb9dd60d9da92445dd0d2b63f013ac16946cfc0a2be9b60b4fd2cab347ffb0a",
+      "url": "https://www.omniglot.com/language/numbers/fon.htm"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Fon/nyi": {
+      "url": "https://en.wiktionary.org/wiki/nyi#Fon",
+      "language": "fon"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_Gbé",
+      "subject_role": "언어",
+      "attestation": [
+        "Gbé",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

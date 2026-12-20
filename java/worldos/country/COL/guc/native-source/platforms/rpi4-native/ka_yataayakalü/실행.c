@@ -11,3 +11,5 @@ int ka_yataayakalü_achuwalaa(int 전달값) {
 }
 void *memset(void *자료위치, int ajutuu, size_t 항목수) { unsigned char *jalamüinjatü_atijaaya = 자료위치; while (항목수--) *jalamüinjatü_atijaaya++ = ajutuu; return 자료위치; }
 void *memcpy(void *jalamüinjatü_atijaaya, const void *kaleena_atijaaya, size_t 항목수) { unsigned char *첫째값 = jalamüinjatü_atijaaya; const unsigned char *둘째값 = kaleena_atijaaya; while (항목수--) *첫째값++ = *둘째값++; return jalamüinjatü_atijaaya; }
+
+extern __typeof__(ka_yataayakalü_achuwalaa) user_start __attribute__((alias("ka_yataayakalü_achuwalaa")));

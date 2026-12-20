@@ -34,15 +34,15 @@ def هلائڻ():
                 except (SyntaxError, UnicodeError) as نقص:
                     داخلا_قدر['parse_error'] = str(نقص)
             لاگ_صف.append(داخلا_قدر)
-    결과 = {'scope': 'first-party Java/C/C++/Python, entire jkoros repository',
+    نتيجو = {'scope': 'first-party Java/C/C++/Python, entire jkoros repository',
           'excluded_directory_names': sorted(제외), 'files': لاگ_صف,
           'file_count': len(لاگ_صف), 'ascii_filename_count': sum(داخلا_قدر['ascii_filename'] for داخلا_قدر in لاگ_صف),
           'python_files_with_ascii_declarations': sum(bool(داخلا_قدر.get('ascii_python_declarations')) for داخلا_قدر in لاگ_صف),
           'all_repository_identifiers_korean': False,
           'note': '표준 ڪنيڪٽ 계약과 호환 진입점도 목록에 포함한다. ASCII가 곧 결함이라는 뜻은 아니다. C 의미 분석은 naming/report.json을 본다.'}
     منزل_مقصود_قدر = 기준/'build/verification/naming'; منزل_مقصود_قدر.mkdir(parents=True, exist_ok=True)
-    (منزل_مقصود_قدر/'source-review.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2)+'\n')
-    print('ماخذ', 결과['file_count'], '개; ASCII فائل_نالو_متن', 결과['ascii_filename_count'],
-          '개; 영어 선언이 남은 Python فائل', 결과['python_files_with_ascii_declarations'], '개')
+    (منزل_مقصود_قدر/'source-review.json').write_text(json.dumps(نتيجو, ensure_ascii=False, indent=2)+'\n')
+    print('ماخذ', نتيجو['file_count'], '개; ASCII فائل_نالو_متن', نتيجو['ascii_filename_count'],
+          '개; 영어 선언이 남은 Python فائل', نتيجو['python_files_with_ascii_declarations'], '개')
 
 if __name__ == '__main__': هلائڻ()

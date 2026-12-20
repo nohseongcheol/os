@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""faktisks_dati RFB 클라이언트로 QEMU 창의 한글/Atslēga_VALUE/클립보드/마우스와 화면 전송을 검사한다."""
+"""faktisks_dati RFB 클라이언트로 QEMU 창의 한글/Atslēga_VALUE/클립보드/마우스와 ekrāns 전송을 검사한다."""
 import hashlib
 import json
 import re
@@ -61,7 +61,7 @@ def Palaist():
             까지('한글 읽'.encode(),Nobīde_VALUE); 까지(b'jkoros-native> ',Nobīde_VALUE)
             Nobīde_VALUE=len(transkripcija); 글자입력('help ko\n')
             까지('한/nulle_operands Atslēga_VALUE, Shift+Space 또는 F9'.encode(),Nobīde_VALUE); 까지(b'jkoros-native> ',Nobīde_VALUE)
-            Nobīde_VALUE=len(transkripcija); 글자입력('clear\necho "VNC 한글 입력 😀"\n'); 까지('VNC 한글 입력 😀\r\n'.encode(),Nobīde_VALUE)
+            Nobīde_VALUE=len(transkripcija); 글자입력('clear\necho "VNC 한글 Ievade 😀"\n'); 까지('VNC 한글 Ievade 😀\r\n'.encode(),Nobīde_VALUE)
             Nobīde_VALUE=len(transkripcija); 누름값(0xffe3); 누름값(ord('u')); 누름값(ord('u'),False); 누름값(0xffe3,False); 글자입력('echo CONTROL_OK\n'); 까지(b'\r\nCONTROL_OK\r\n',Nobīde_VALUE)
             # A shared clipboard is not a paste command. Require explicit Ctrl+Shift+V.
             starpliktuve_VALUE='echo "ielīmēt_VALUE 완료"\n'.encode(); Nobīde_VALUE=len(transkripcija)

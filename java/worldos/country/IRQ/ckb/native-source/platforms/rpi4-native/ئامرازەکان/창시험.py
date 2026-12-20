@@ -34,7 +34,7 @@ def ڕادان():
             기다리기(b'jkoros-native> ',0)
             توێکڵ('terminal');دەسک_پێشهات(.3)
             توێکڵ('mkdir first; cd first; export NAME=one')
-            ناردن('vi 첫째.py\n'.encode(),b'NORMAL')
+            ناردن('vi یەکەم.py\n'.encode(),b'NORMAL')
             ناردن('i값 = 21\nprint(نرخ * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             دوایی_کردن_ئۆفسێت=time.monotonic()+3
@@ -42,22 +42,22 @@ def ڕادان():
             ناردن(کورتەڕێ_نرخ(1),b'TERMINAL FOCUS 2');دەسک_پێشهات(.2)
             assert b'/\r\n' in توێکڵ('pwd')
             توێکڵ('export NAME=two')
-            ناردن('vi 둘째.txt\n'.encode(),b'NORMAL')
+            ناردن('vi دوەم.txt\n'.encode(),b'NORMAL')
             ناردن('i두 번째 پەنجەرە\n'.encode(),b'INSERT')
             ناردن(کرته_کردن_دوگمه(180,12),b'TERMINAL FOCUS 1');دەسک_پێشهات(.2)
             فەرمان_دۆخ();ناردن(b':wq\r')
             assert b'one:/first' in توێکڵ('echo "$NAME:$PWD"')
-            assert 'نرخ = 21\r\nprint(نرخ * 2)'.encode() in توێکڵ('cat 첫째.py')
-            결과=توێکڵ('python 첫째.py');assert b'42\r\n' in 결과,결과
+            assert 'نرخ = 21\r\nprint(نرخ * 2)'.encode() in توێکڵ('cat یەکەم.py')
+            ئەنجام=توێکڵ('python یەکەم.py');assert b'42\r\n' in ئەنجام,ئەنجام
             # Close the first shell with its actual title-bar X; second editor resumes.
             ناردن(کرته_کردن_دوگمه(560,63),b'TERMINAL FOCUS 2');دەسک_پێشهات(.2)
             فەرمان_دۆخ();ناردن(b':wq\r')
             assert b'two:/' in توێکڵ('echo "$NAME:$PWD"')
-            assert '두 번째 پەنجەرە'.encode() in توێکڵ('cat 둘째.txt')
+            assert '두 번째 پەنجەرە'.encode() in توێکڵ('cat دوەم.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            ناردن('vi 둘째.txt\n'.encode(),b'NORMAL');ناردن(b'xu',b'NORMAL')
+            ناردن('vi دوەم.txt\n'.encode(),b'NORMAL');ناردن(b'xu',b'NORMAL')
             ناردن(b'iX',b'INSERT');فەرمان_دۆخ();ناردن(b':q\r',b'Unsaved')
-            ناردن(b':q!\r');assert '두 번째 پەنجەرە'.encode() in توێکڵ('cat 둘째.txt')
+            ناردن(b':q!\r');assert '두 번째 پەنجەرە'.encode() in توێکڵ('cat دوەم.txt')
             ناردن(کورتەڕێ_نرخ(1),b'TERMINAL FOCUS 1');دەسک_پێشهات(.2)
             ناردن(کورتەڕێ_نرخ(1),b'TERMINAL FOCUS 3');دەسک_پێشهات(.2)
             ناردن(کورتەڕێ_نرخ(1),b'TERMINAL FOCUS 4');دەسک_پێشهات(.2)

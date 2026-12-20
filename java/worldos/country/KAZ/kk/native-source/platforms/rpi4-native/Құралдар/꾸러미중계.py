@@ -31,7 +31,7 @@ def тексеру_жол(Аты, орнатым_жол=True):
     if '\\' in Аты or any(ord(таңба_мән) < 32 or ord(таңба_мән) == 127 for таңба_мән in Аты):
         raise ValueError('잘못된 жинау Жол_2 문자')
     if орнатым_жол and (len(('/lib/' + Аты).encode()) > 63 or Аты in ('한국어.py', 'жинау.py')):
-        raise ValueError('жинау Жол_2 제한 또는 әдепкі_мән кітапхана 충돌: ' + Аты)
+        raise ValueError('жинау Жол_2 Шегі 또는 әдепкі_мән кітапхана 충돌: ' + Аты)
     return Аты
 
 
@@ -43,7 +43,7 @@ def қысылған_файлды_қалпына_келтіру(файл_енг�
         if Жол_2 in 파일들:
             raise ValueError('중복 жинау Жол_2: ' + Жол_2)
         if len(мазмұн_мән) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + Жол_2)
+            raise ValueError('파일당 16 KiB Шегі 초과: ' + Жол_2)
         мазмұн_мән.decode('utf-8')
         파일들[Жол_2] = мазмұн_мән
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def қысылған_файлды_қалпына_келтіру(файл_енг�
         with zipfile.ZipFile(io.BytesIO(деректер)) as жинау:
             항목들 = жинау.infolist()
             if len(항목들) > 256 or sum(енгізу_мән.file_size for енгізу_мән in 항목들) > 1048576:
-                raise ValueError('Мұрағат_мән шығарылым_Жад Өлшемі 제한 초과')
+                raise ValueError('Мұрағат_мән шығарылым_Жад Өлшемі Шегі 초과')
             іс_Тізім = [енгізу_мән for енгізу_мән in 항목들 if енгізу_мән.filename.endswith('.dist-info/WHEEL')]
             if len(іс_Тізім) != 1:
                 raise ValueError('wheel іс_мән 명세가 필요합니다.')
@@ -83,7 +83,7 @@ def қысылған_файлды_қалпына_келтіру(файл_енг�
                 항목수 += 1
                 전체크기 += енгізу_мән.size
                 if 항목수 > 256 or 전체크기 > 1048576:
-                    raise ValueError('Мұрағат_мән шығарылым_Жад Өлшемі 제한 초과')
+                    raise ValueError('Мұрағат_мән шығарылым_Жад Өлшемі Шегі 초과')
                 тексеру_жол(енгізу_мән.name, False)
                 부분들 = енгізу_мән.name.split('/')
                 뿌리들.add(부분들[0])
@@ -104,10 +104,10 @@ def қысылған_файлды_қалпына_келтіру(файл_енг�
     else:
         raise ValueError('순수 Python wheel 또는 micropython-* көз_дарақ 배포형이 필요합니다.')
     if not 파일들 or len(명세들) != 1:
-        raise ValueError('소스와 배포 메타데이터가 필요합니다.')
+        raise ValueError('소스와 Үлестірім 메타데이터가 필요합니다.')
     сипаттама = email.parser.Parser().parsestr(명세들[0])
     if 요청해석(сипаттама.get('Name', ''))[0] != Аты or сипаттама.get('Version') != нұсқа_мән:
-        raise ValueError('배포 메타데이터의 Аты·버전 불일치')
+        raise ValueError('Үлестірім 메타데이터의 Аты·버전 불일치')
     if сипаттама.get_all('Requires-Dist') or сипаттама.get_all('Requires'):
         raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다. 의존성 없는 호환 꾸러미를 사용하십시오.')
     return 파일들
@@ -115,13 +115,13 @@ def қысылған_файлды_қалпына_келтіру(файл_енг�
 
 def 웹읽기(мекенжай, 한도):
     if not мекенжай.startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-        raise ValueError('PyPI HTTPS 배포 주소만 허용합니다.')
+        raise ValueError('PyPI HTTPS Үлестірім 주소만 허용합니다.')
     with urllib.request.urlopen(мекенжай, timeout=30) as жауап:
         if not жауап.geturl().startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-            raise ValueError('예상하지 않은 배포 мекенжай жылжыту_мән')
+            raise ValueError('예상하지 않은 Үлестірім мекенжай жылжыту_мән')
         деректер = жауап.read(한도 + 1)
     if len(деректер) > 한도:
-        raise ValueError('배포 Файл Өлшемі 제한 초과')
+        raise ValueError('Үлестірім Файл Өлшемі Шегі 초과')
     return деректер
 
 
@@ -150,7 +150,7 @@ class жинау_репозиторий:
             журнал_жол = json.loads(журнал_жол_5f8d12bf.read_text())
             деректер = 배포경로.read_bytes()
             if hashlib.sha256(деректер).hexdigest() != журнал_жол['sha256']:
-                raise ValueError('저장된 배포 파일의 SHA-256 불일치')
+                raise ValueError('저장된 Үлестірім 파일의 SHA-256 불일치')
         else:
             if 자신.ақпараттық_жүйелер_Офлайн:
                 raise ValueError('ақпараттық_жүйелер_Офлайн 저장소에 없는 жинау: ' + 요청)
@@ -162,11 +162,11 @@ class жинау_репозиторий:
             if not 후보 and Аты.startswith('micropython-'):
                 후보 = [енгізу_мән for енгізу_мән in Жүйелік_ақпарат['urls'] if not енгізу_мән.get('yanked') and енгізу_мән['filename'].endswith('.tar.gz')]
             if not 후보:
-                raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
+                raise ValueError('지원되는 순수 Python Үлестірім 파일이 없습니다.')
             таңдау_мән = 후보[0]
             деректер = 웹읽기(таңдау_мән['url'], 4194304)
             if hashlib.sha256(деректер).hexdigest() != таңдау_мән['digests']['sha256']:
-                raise ValueError('PyPI 배포 Файл SHA-256 불일치')
+                raise ValueError('PyPI Үлестірім Файл SHA-256 불일치')
             журнал_жол = {'name': Аты, 'version': Жүйелік_ақпарат['info']['version'], 'filename': таңдау_мән['filename'],
                     'url': таңдау_мән['url'], 'sha256': таңдау_мән['digests']['sha256']}
             # 검사가 끝나기 전에는 저장하지 않는다.
@@ -226,7 +226,7 @@ def Орындау_2():
     талдау_құралы_48ee4b1b.add_argument('--port', type=int, default=8027)
     талдау_құралы_48ee4b1b.add_argument('--cache', type=Path, default=жоба_түбір/'build/pip-cache')
     талдау_құралы_48ee4b1b.add_argument('--offline', action='store_true')
-    талдау_құралы_48ee4b1b.add_argument('--fetch', help='орындау_пәрмен 없이 호환 배포 파일을 내려받아 검사·сақтау_мән')
+    талдау_құралы_48ee4b1b.add_argument('--fetch', help='орындау_пәрмен 없이 호환 Үлестірім 파일을 내려받아 검사·сақтау_мән')
     Аргументтер = талдау_құралы_48ee4b1b.parse_args()
     if Аргументтер.fetch:
         деректер = жинау_репозиторий(Аргументтер.cache, Аргументтер.offline).Дайындау(Аргументтер.fetch)

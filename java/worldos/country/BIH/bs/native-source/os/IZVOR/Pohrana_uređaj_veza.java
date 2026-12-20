@@ -7,8 +7,8 @@ public final class Pohrana_uređaj_veza {
         for (int INDEX = 0; INDEX < 4; INDEX++) uređaj_VALUE.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int Pokreni = uređaj_VALUE.밀리초();
-        while (uređaj_VALUE.밀리초() - Pokreni < 500) {
+        int Pokreni = uređaj_VALUE.milisekunda();
+        while (uređaj_VALUE.milisekunda() - Pokreni < 500) {
             int stanje_VALUE = uređaj_VALUE.입출력바이트읽기(0x1f7);
             if (stanje_VALUE == 0 || stanje_VALUE == 255) return -19;
             if ((stanje_VALUE & 128) == 0) {

@@ -7,7 +7,7 @@ from үтәргә_команда import экранга_җибәрү_тамыр,�
 def эшләтү():
     күчерү_урыны_VALUE_урнаштыру=экранга_җибәрү_тамыр/'build/verification/swing';күчерү_урыны_VALUE_урнаштыру.mkdir(parents=True,exist_ok=True)
     класс_юл=экранга_җибәрү_тамыр/'build/verification/new-java';класс_юл.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(экранга_җибәрү_тамыр/'dist/jkoros-native-korean.jar'),'-d',str(класс_юл),str(экранга_җибәрү_тамыр/'시험/자바/스윙시험.java'),str(экранга_җибәрү_тамыр/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(экранга_җибәрү_тамыр/'dist/jkoros-native-korean.jar'),'-d',str(класс_юл),str(экранга_җибәрү_тамыр/'시험/Java/스윙시험.java'),str(экранга_җибәрү_тамыр/'시험/Java/한글창시험.java')])
     раслау_отчет={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((экранга_җибәрү_тамыр/'build/kernel8.img').read_bytes()).hexdigest()};LOG_юл=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

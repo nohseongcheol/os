@@ -11,7 +11,7 @@ public final class conexión {
         } catch (java.io.IOException ERRO) { throw CONVERTER_excepción.E_S(ERRO); }
         catch (RuntimeException ERRO) { throw CONVERTER_excepción.executar_comando(ERRO); }
     }
-    public 입력흐름 입력() throws E_S_excepción {
+    public 입력흐름 Entrada() throws E_S_excepción {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException ERRO) { throw CONVERTER_excepción.E_S(ERRO); }
         catch (RuntimeException ERRO) { throw CONVERTER_excepción.executar_comando(ERRO); }
@@ -21,15 +21,15 @@ public final class conexión {
         } catch (java.io.IOException ERRO) { throw CONVERTER_excepción.E_S(ERRO); }
         catch (RuntimeException ERRO) { throw CONVERTER_excepción.executar_comando(ERRO); }
     }
-    public void TIMEOUT(int 밀리초) throws E_S_excepción {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void TIMEOUT(int milisegundo) throws E_S_excepción {
+        try { 표준연결.setSoTimeout(milisegundo);
         } catch (java.io.IOException ERRO) { throw CONVERTER_excepción.E_S(ERRO); }
         catch (RuntimeException ERRO) { throw CONVERTER_excepción.executar_comando(ERRO); }
     }
     public int número_do_porto() { return 표준연결.getPort(); }
     public int local_número_do_porto() { return 표준연결.getLocalPort(); }
     public boolean 닫힘() { return 표준연결.isClosed(); }
-    public boolean 연결됨() { return 표준연결.isConnected(); }
+    public boolean Conectado() { return 표준연결.isConnected(); }
     public void Pechar() throws E_S_excepción {
         try { 표준연결.close();
         } catch (java.io.IOException ERRO) { throw CONVERTER_excepción.E_S(ERRO); }

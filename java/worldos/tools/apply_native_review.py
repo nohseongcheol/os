@@ -242,7 +242,9 @@ def plan(folder,config,new,entry,revision):
             ','.join(sorted(ambiguous))+'. Apply the final dictionary to the original owned sources; sequential text renaming would also change standard calls: '+str(folder))
     rename=renamer({k:v for k,v in changes.items() if k not in scoped_aliases and not (alias_key and k==old[alias_key])});manifest=folder/'native-generated.json';previous=json.loads(manifest.read_text())
     profile = (folder/config['source']/config['native']/'input.json').read_text()
-    originals = canonical_source_order(config['language'], config['native_name'], profile)
+    originals = config.get('owned_origins')
+    if originals is None:
+        originals = canonical_source_order(config['language'], config['native_name'], profile)
     assert len(originals) == len(config['owned_files']), 'Source inventory length changed'
     old_names, new_names = make_renamer(old), make_renamer(new)
     mismatches = [(a,b) for a,b in zip(originals,config['owned_files']) if old_names(a)!=b]
@@ -291,7 +293,7 @@ def plan(folder,config,new,entry,revision):
         if localized!=name or updated!=data:backups[name]=(data,path.stat().st_mode&0o777)
     if config['language'] == 'ko':
         pending.clear()  # Korean is the intended language in a Korean edition.
-    config=dict(config,identifiers=new,owned_files=[canonical_paths[n] for n in config['owned_files']],
+    config=dict(config,identifiers=new,owned_origins=list(originals),owned_files=[canonical_paths[n] for n in config['owned_files']],
         examples={k:new.get(k,rename(v)) for k,v in config['examples'].items()})
     for field in ('builder','runner','image_builder','system_tester'):
         if field in config:config[field]=rename(config[field])

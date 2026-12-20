@@ -1,18 +1,18 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 화면 izrezati_VALUE·띠 합성·pokazivač 밑그림을 관리한다. stvaran_podaci 화면 Memorija_podaci 접근은 보드가 담당한다. */
+/** Ekran izrezati_VALUE·띠 합성·pokazivač 밑그림을 관리한다. stvaran_podaci Ekran Memorija_podaci 접근은 보드가 담당한다. */
 public final class 화면합성 {
-    static int 너비, 높이, 합성중, 왼경계, 위경계, 오른경계, 아래경계;
+    static int širina, visina, 합성중, 왼경계, 위경계, 오른경계, 아래경계;
     static int pokazivač_X, pokazivač_Y, pokazivač_oblik;
     static int 기록아래낱말, 기록위낱말;
     static int[] 완성그림 = new int[32 * 1920];
     static int[] pokazivač_poster = new int[21 * 21];
     static int[] 잘린범위 = new int[4];
     public static void Pripremiti(int 폭, int dužina_VALUE) {
-        너비 = 폭; 높이 = dužina_VALUE; 합성중 = 0; pokazivač_oblik = 0;
+        širina = 폭; visina = dužina_VALUE; 합성중 = 0; pokazivač_oblik = 0;
         기록아래낱말 = 0; 기록위낱말 = 0;
     }
-    public static int 너비얻기() { return 너비; }
-    public static int 높이얻기() { return 높이; }
+    public static int 너비얻기() { return širina; }
+    public static int 높이얻기() { return visina; }
     public static int 기록아래얻기() { return 기록아래낱말; }
     public static int 기록위얻기() { return 기록위낱말; }
     public static int isječak_VALUE(int 순번) { return 잘린범위[순번]; }
@@ -21,11 +21,11 @@ public final class 화면합성 {
         return START_VALUE + dužina_VALUE;
     }
     public static int isječak(int 가로, int Vertikalno_položaj, int 폭, int dužina_VALUE) {
-        if (너비 == 0 || 폭 <= 0 || dužina_VALUE <= 0) return 0;
+        if (širina == 0 || 폭 <= 0 || dužina_VALUE <= 0) return 0;
         int RIGHT = 양의길이더하기(가로, 폭), 아래쪽 = 양의길이더하기(Vertikalno_položaj, dužina_VALUE);
-        int 왼쪽 = 합성중 != 0 ? 왼경계 : 0, 위쪽 = 합성중 != 0 ? 위경계 : 0;
-        int 최대가로 = 합성중 != 0 ? 오른경계 : 너비, 최대세로 = 합성중 != 0 ? 아래경계 : 높이;
-        if (가로 < 왼쪽) 가로 = 왼쪽;
+        int Lijevo = 합성중 != 0 ? 왼경계 : 0, 위쪽 = 합성중 != 0 ? 위경계 : 0;
+        int 최대가로 = 합성중 != 0 ? 오른경계 : širina, 최대세로 = 합성중 != 0 ? 아래경계 : visina;
+        if (가로 < Lijevo) 가로 = Lijevo;
         if (Vertikalno_položaj < 위쪽) Vertikalno_položaj = 위쪽;
         if (RIGHT > 최대가로) RIGHT = 최대가로;
         if (아래쪽 > 최대세로) 아래쪽 = 최대세로;
@@ -54,14 +54,14 @@ public final class 화면합성 {
             if (pokazivač_bit(가로 + prostor_za_unos_unos, Vertikalno_položaj + Linija, pokazivač_oblik)) return 1;
         return 0;
     }
-    static void ekran_pel(int 가로, int Vertikalno_položaj, int 색) {
+    static void ekran_pel(int 가로, int Vertikalno_položaj, int boja) {
         int prostor_za_unos_unos = 가로 - pokazivač_X, Linija = Vertikalno_položaj - pokazivač_Y;
         if (pokazivač_oblik != 0 && prostor_za_unos_unos >= 0 && Linija >= 0 && prostor_za_unos_unos < 21 && Linija < 21) {
-            pokazivač_poster[Linija * 21 + prostor_za_unos_unos] = 색;
-            int p_VALUE = pokazivač_pel(prostor_za_unos_unos, Linija); if (p_VALUE != 0) 색 = p_VALUE == 2 ? 0xffffff : 0x101010;
+            pokazivač_poster[Linija * 21 + prostor_za_unos_unos] = boja;
+            int p_VALUE = pokazivač_pel(prostor_za_unos_unos, Linija); if (p_VALUE != 0) boja = p_VALUE == 2 ? 0xffffff : 0x101010;
         }
-        if (ploča.표시화소읽기(가로, Vertikalno_položaj) != 색) {
-            ploča.pisati_ekran_pel(가로, Vertikalno_položaj, 색);
+        if (ploča.표시화소읽기(가로, Vertikalno_položaj) != boja) {
+            ploča.pisati_ekran_pel(가로, Vertikalno_položaj, boja);
             기록아래낱말++; if (기록아래낱말 == 0) 기록위낱말++;
         }
     }
@@ -71,34 +71,34 @@ public final class 화면합성 {
             ekran_pel(prostor_za_unos_unos, Linija, 완성그림[(Linija - 위경계) * 1920 + prostor_za_unos_unos]);
         합성중 = 0;
     }
-    public static int pel(int 가로, int Vertikalno_položaj, int 색) {
-        if (가로 < 0 || Vertikalno_položaj < 0 || 가로 >= 너비 || Vertikalno_položaj >= 높이) return 0;
+    public static int pel(int 가로, int Vertikalno_položaj, int boja) {
+        if (가로 < 0 || Vertikalno_položaj < 0 || 가로 >= širina || Vertikalno_položaj >= visina) return 0;
         if (합성중 != 0) {
             if (가로 >= 왼경계 && 가로 < 오른경계 && Vertikalno_položaj >= 위경계 && Vertikalno_položaj < 아래경계)
-                완성그림[(Vertikalno_položaj - 위경계) * 1920 + 가로] = 색;
-        } else ekran_pel(가로, Vertikalno_položaj, 색);
+                완성그림[(Vertikalno_položaj - 위경계) * 1920 + 가로] = boja;
+        } else ekran_pel(가로, Vertikalno_položaj, boja);
         return 0;
     }
-    public static void 사각그림(int 가로, int Vertikalno_položaj, int 폭, int dužina_VALUE, int 색) {
+    public static void 사각그림(int 가로, int Vertikalno_položaj, int 폭, int dužina_VALUE, int boja) {
         if (isječak(가로, Vertikalno_položaj, 폭, dužina_VALUE) == 0) return;
         가로 = 잘린범위[0]; Vertikalno_položaj = 잘린범위[1]; 폭 = 잘린범위[2]; dužina_VALUE = 잘린범위[3];
         for (int Linija = Vertikalno_položaj; Linija < Vertikalno_položaj + dužina_VALUE; Linija++) for (int prostor_za_unos_unos = 가로; prostor_za_unos_unos < 가로 + 폭; prostor_za_unos_unos++) {
-            if (합성중 != 0) 완성그림[(Linija - 위경계) * 1920 + prostor_za_unos_unos] = 색;
-            else ekran_pel(prostor_za_unos_unos, Linija, 색);
+            if (합성중 != 0) 완성그림[(Linija - 위경계) * 1920 + prostor_za_unos_unos] = boja;
+            else ekran_pel(prostor_za_unos_unos, Linija, boja);
         }
     }
     public static void pokazivač(int 가로, int Vertikalno_položaj, int oblik_VALUE) {
-        if (너비 == 0) return;
+        if (širina == 0) return;
         int 새가로 = 가로 - (oblik_VALUE >= 2 ? 10 : 0), 새세로 = Vertikalno_položaj - (oblik_VALUE >= 2 ? 10 : 0);
         if (pokazivač_oblik == oblik_VALUE && pokazivač_X == 새가로 && pokazivač_Y == 새세로) return;
         if (pokazivač_oblik != 0) for (int Linija = 0; Linija < 21; Linija++) for (int prostor_za_unos_unos = 0; prostor_za_unos_unos < 21; prostor_za_unos_unos++) {
             int 가 = pokazivač_X + prostor_za_unos_unos, 세 = pokazivač_Y + Linija;
-            if (가 >= 0 && 세 >= 0 && 가 < 너비 && 세 < 높이) ploča.pisati_ekran_pel(가, 세, pokazivač_poster[Linija * 21 + prostor_za_unos_unos]);
+            if (가 >= 0 && 세 >= 0 && 가 < širina && 세 < visina) ploča.pisati_ekran_pel(가, 세, pokazivač_poster[Linija * 21 + prostor_za_unos_unos]);
         }
         pokazivač_oblik = oblik_VALUE; pokazivač_X = 새가로; pokazivač_Y = 새세로;
         if (oblik_VALUE != 0) for (int Linija = 0; Linija < 21; Linija++) for (int prostor_za_unos_unos = 0; prostor_za_unos_unos < 21; prostor_za_unos_unos++) {
             int 가 = pokazivač_X + prostor_za_unos_unos, 세 = pokazivač_Y + Linija;
-            if (가 >= 0 && 세 >= 0 && 가 < 너비 && 세 < 높이) {
+            if (가 >= 0 && 세 >= 0 && 가 < širina && 세 < visina) {
                 pokazivač_poster[Linija * 21 + prostor_za_unos_unos] = ploča.표시화소읽기(가, 세);
                 int p_VALUE = pokazivač_pel(prostor_za_unos_unos, Linija); if (p_VALUE != 0) ploča.pisati_ekran_pel(가, 세, p_VALUE == 2 ? 0xffffff : 0x101010);
             }

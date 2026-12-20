@@ -52,7 +52,7 @@ long double strtold(const char*문자열값,char**끝위치){
     for(;;){int 문자값=*문자열값,목적자료=문자값>='0'&&문자값<='9'?문자값-'0':문자값>='a'&&문자값<='f'?문자값-'a'+10:문자값>='A'&&문자값<='F'?문자값-'A'+10:99;
         if(문자값=='.'&&!소수부){소수부=1;문자열값++;continue;}if(목적자료>=바탕)break;하나라도=1;문자열값++;임시값=임시값*바탕+목적자료;if(소수부)크기배율*=바탕;
     }임시값/=크기배율;
-    if((바탕==10&&(*문자열값=='e'||*문자열값=='E'))||(바탕==16&&(*문자열값=='p'||*문자열값=='P'))){const char*표시=문자열값++;int 빼기=0;if(*문자열값=='-'||*문자열값=='+')빼기=*문자열값++=='-';int 개수=0,항목수=0;while(*문자열값>='0'&&*문자열값<='9'){항목수++;if(개수<20000)개수=개수*10+*문자열값-'0';문자열값++;}if(!항목수)문자열값=표시;else{long double 배율=바탕==16?2:10;while(개수-->0&&개수<200000)임시값=빼기?임시값/배율:임시값*배율;}}
+    if((바탕==10&&(*문자열값=='e'||*문자열값=='E'))||(바탕==16&&(*문자열값=='p'||*문자열값=='P'))){const char*표시=문자열값++;int 粗减号=0;if(*문자열값=='-'||*문자열값=='+')粗减号=*문자열값++=='-';int 개수=0,항목수=0;while(*문자열값>='0'&&*문자열값<='9'){항목수++;if(개수<20000)개수=개수*10+*문자열값-'0';문자열값++;}if(!항목수)문자열값=표시;else{long double 배율=바탕==16?2:10;while(개수-->0&&개수<200000)임시값=粗减号?임시값/배율:임시값*배율;}}
     if(끝위치)*끝위치=(char*)(하나라도?문자열값:시작위치);return 음수여부?-임시값:임시값;
 }
 double strtod(const char*문자열값,char**보조항목){return (double)strtold(문자열값,보조항목);}float strtof(const char*문자열값,char**보조항목){return (float)strtold(문자열값,보조항목);}
@@ -127,3 +127,5 @@ int sprintf(char*결과자료,const char*파일항목,...){va_list 첫째값;va_
 int vfprintf(FILE*흐름,const char*파일항목,va_list 첫째값){char 둘째값[2048];int 개수=vsnprintf(둘째값,sizeof(둘째값),파일항목,첫째값);if(개수>2047)개수=2047;return fwrite(둘째값,1,개수,흐름)==(size_t)개수?개수:-1;}
 int fprintf(FILE*흐름,const char*파일항목,...){va_list 첫째값;va_start(첫째값,파일항목);int 반환값=vfprintf(흐름,파일항목,첫째값);va_end(첫째값);return 반환값;}
 int printf(const char*파일항목,...){va_list 첫째값;va_start(첫째값,파일항목);int 반환값=vfprintf(stdout,파일항목,첫째값);va_end(첫째값);return 반환값;}
+
+extern __typeof__(시언어출력) cc_output __attribute__((alias("시언어출력")));

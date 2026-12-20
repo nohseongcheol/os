@@ -22,15 +22,15 @@ char *strstr(const char*ɓoggol_keɓe,const char*터미널항목){size_t 개수=
 int memcmp(const void*첫째값,const void*둘째값,size_t 개수){const unsigned char*가로좌표=첫째값,*세로좌표=둘째값;while(개수--){if(*가로좌표!=*세로좌표)return *가로좌표-*세로좌표;가로좌표++;세로좌표++;}return 0;}
 void *memmove(void*tiindaare_keɓe,const void*ɓoggol_keɓe,size_t 개수){unsigned char*가로좌표=tiindaare_keɓe;const unsigned char*세로좌표=ɓoggol_keɓe;if(가로좌표<세로좌표){for(size_t 순번=0;순번<개수;순번++)가로좌표[순번]=세로좌표[순번];}else while(개수){개수--;가로좌표[개수]=세로좌표[개수];}return tiindaare_keɓe;}
 static unsigned char 할당마당[6*1024*1024] __attribute__((aligned(16)));
-typedef struct 자료덩이 {size_t waylude_etannde;struct 자료덩이*다음;int 남은공간;int 채울크기;uint64_t ponndugol_ngootoñ;} 자료덩이;
+typedef struct 자료덩이 {size_t waylude_etannde;struct 자료덩이*Yeeso;int 남은공간;int 채울크기;uint64_t ponndugol_ngootoñ;} 자료덩이;
 static 자료덩이 *첫항목;
-void free(void*자료위치){if(!자료위치)return;자료덩이*둘째값=(자료덩이*)자료위치-1;둘째값->남은공간=1;for(자료덩이*다음위치=첫항목;다음위치&&다음위치->다음;){if(다음위치->남은공간&&다음위치->다음->남은공간){다음위치->waylude_etannde+=sizeof(자료덩이)+다음위치->다음->waylude_etannde;다음위치->다음=다음위치->다음->다음;}else 다음위치=다음위치->다음;}}
+void free(void*자료위치){if(!자료위치)return;자료덩이*둘째값=(자료덩이*)자료위치-1;둘째값->남은공간=1;for(자료덩이*다음위치=첫항목;다음위치&&다음위치->Yeeso;){if(다음위치->남은공간&&다음위치->Yeeso->남은공간){다음위치->waylude_etannde+=sizeof(자료덩이)+다음위치->Yeeso->waylude_etannde;다음위치->Yeeso=다음위치->Yeeso->Yeeso;}else 다음위치=다음위치->Yeeso;}}
 void *realloc(void*자료위치,size_t 개수){
     if(!개수){free(자료위치);return 0;}if(개수>sizeof(할당마당)-sizeof(자료덩이))return 0;개수=(개수+15)&~(size_t)15;
-    if(!첫항목){첫항목=(자료덩이*)할당마당;첫항목->waylude_etannde=sizeof(할당마당)-sizeof(자료덩이);첫항목->남은공간=1;첫항목->다음=0;}
+    if(!첫항목){첫항목=(자료덩이*)할당마당;첫항목->waylude_etannde=sizeof(할당마당)-sizeof(자료덩이);첫항목->남은공간=1;첫항목->Yeeso=0;}
     자료덩이*이전=자료위치?(자료덩이*)자료위치-1:0;if(이전&&이전->waylude_etannde>=개수)return 자료위치;
-    for(자료덩이*둘째값=첫항목;둘째값;둘째값=둘째값->다음)if(둘째값->남은공간&&둘째값->waylude_etannde>=개수){
-        if(둘째값->waylude_etannde>=개수+sizeof(자료덩이)+16){자료덩이*나머지부분=(자료덩이*)((unsigned char*)(둘째값+1)+개수);나머지부분->waylude_etannde=둘째값->waylude_etannde-개수-sizeof(자료덩이);나머지부분->다음=둘째값->다음;나머지부분->남은공간=1;둘째값->다음=나머지부분;둘째값->waylude_etannde=개수;}
+    for(자료덩이*둘째값=첫항목;둘째값;둘째값=둘째값->Yeeso)if(둘째값->남은공간&&둘째값->waylude_etannde>=개수){
+        if(둘째값->waylude_etannde>=개수+sizeof(자료덩이)+16){자료덩이*나머지부분=(자료덩이*)((unsigned char*)(둘째값+1)+개수);나머지부분->waylude_etannde=둘째값->waylude_etannde-개수-sizeof(자료덩이);나머지부분->Yeeso=둘째값->Yeeso;나머지부분->남은공간=1;둘째값->Yeeso=나머지부분;둘째값->waylude_etannde=개수;}
         둘째값->남은공간=0;void*반환값=둘째값+1;if(이전){memcpy(반환값,자료위치,이전->waylude_etannde);free(자료위치);}return 반환값;
     }juumre=12;return 0;
 }
@@ -127,3 +127,5 @@ int sprintf(char*결과자료,const char*fiilde_naatnugol,...){va_list 첫째값
 int vfprintf(FILE*waraango_njaru,const char*fiilde_naatnugol,va_list 첫째값){char 둘째값[2048];int 개수=vsnprintf(둘째값,sizeof(둘째값),fiilde_naatnugol,첫째값);if(개수>2047)개수=2047;return fwrite(둘째값,1,개수,waraango_njaru)==(size_t)개수?개수:-1;}
 int fprintf(FILE*waraango_njaru,const char*fiilde_naatnugol,...){va_list 첫째값;va_start(첫째값,fiilde_naatnugol);int 반환값=vfprintf(waraango_njaru,fiilde_naatnugol,첫째값);va_end(첫째값);return 반환값;}
 int printf(const char*fiilde_naatnugol,...){va_list 첫째값;va_start(첫째값,fiilde_naatnugol);int 반환값=vfprintf(stdout,fiilde_naatnugol,첫째값);va_end(첫째값);return 반환값;}
+
+extern __typeof__(시언어출력) cc_output __attribute__((alias("시언어출력")));

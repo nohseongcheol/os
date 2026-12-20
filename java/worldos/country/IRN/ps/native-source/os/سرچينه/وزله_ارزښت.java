@@ -21,7 +21,7 @@ public final class وزله_ارزښت {
     public static native void 사용자준비();
     public static native void کارن_پاک_منځپانګې();
     public static native int 사용자실행(int ننوت_پته, int 스택주소);
-    public static native int 밀리초();
+    public static native int ملی_ثانیه();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

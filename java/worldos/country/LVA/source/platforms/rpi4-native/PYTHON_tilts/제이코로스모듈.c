@@ -77,18 +77,18 @@ static mp_obj_t UDP_sūtīt(mp_obj_t Fails_turis, mp_obj_t porta_numurs, mp_obj_
 }
 static MP_DEFINE_CONST_FUN_OBJ_3(UDP_sūtīt_OBJ, UDP_sūtīt);
 static uint32_t 인터넷주소읽기(mp_obj_t VALUE) {
-    size_t 길이; const char *Teksts=mp_obj_str_get_data(VALUE,&길이);
+    size_t garums; const char *Teksts=mp_obj_str_get_data(VALUE,&garums);
     unsigned pašreizējais_amats=0; uint32_t adrese=0;
     for(unsigned 부분=0;부분<4;부분++) {
         unsigned VALUE=0,cipars_COUNT=0;
-        while(pašreizējais_amats<길이&&Teksts[pašreizējais_amats]>='0'&&Teksts[pašreizējais_amats]<='9') {
+        while(pašreizējais_amats<garums&&Teksts[pašreizējais_amats]>='0'&&Teksts[pašreizējais_amats]<='9') {
             VALUE=VALUE*10+Teksts[pašreizējais_amats++]-'0'; if(++cipars_COUNT>3||VALUE>255)mp_raise_OSError(MP_EINVAL);
         }
         if(!cipars_COUNT)mp_raise_OSError(MP_EINVAL);
         adrese=adrese<<8|VALUE;
-        if(부분<3&&(pašreizējais_amats>=길이||Teksts[pašreizējais_amats++]!='.'))mp_raise_OSError(MP_EINVAL);
+        if(부분<3&&(pašreizējais_amats>=garums||Teksts[pašreizējais_amats++]!='.'))mp_raise_OSError(MP_EINVAL);
     }
-    if(pašreizējais_amats!=길이)mp_raise_OSError(MP_EINVAL);
+    if(pašreizējais_amats!=garums)mp_raise_OSError(MP_EINVAL);
     return adrese;
 }
 static mp_obj_t 전문주소전송(size_t ievade_COUNT, const mp_obj_t *arg_ARRAY) {
@@ -121,9 +121,9 @@ static mp_obj_t saziņa_Stream(mp_obj_t dalībnieks,mp_obj_t adrese_SMS,mp_obj_t
 }
 static MP_DEFINE_CONST_FUN_OBJ_3(Stream_Savienotājs_objekts,saziņa_Stream);
 static mp_obj_t 흐름읽기(mp_obj_t dalībnieks,mp_obj_t 한도) {
-    int 길이=mp_obj_get_int(한도); if(길이<1||길이>512)mp_raise_OSError(MP_EINVAL);
+    int garums=mp_obj_get_int(한도); if(garums<1||garums>512)mp_raise_OSError(MP_EINVAL);
     unsigned char dati[512];
-    intptr_t krājums_COUNT=결과검사(사용자호출(2,mp_obj_get_int(dalībnieks),(uintptr_t)dati,길이,0,0,0));
+    intptr_t krājums_COUNT=결과검사(사용자호출(2,mp_obj_get_int(dalībnieks),(uintptr_t)dati,garums,0,0,0));
     return mp_obj_new_bytes(dati,krājums_COUNT);
 }
 static MP_DEFINE_CONST_FUN_OBJ_2(Stream_Lasītājs_objekts,흐름읽기);

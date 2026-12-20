@@ -3,7 +3,7 @@
 #include "파일규약.h"
 #define 편집용량 16384
 static unsigned char SMS[편집용량],tendua_data[편집용량],복사자료[편집용량],결과자료[1024];
-static int urefu_thamani,kielezo_thamani,맨위,왼쪽,변경됨,chomeka,tendua_urefu,위쪽,tendua_Mabadiliko,되돌림있음,mfano_urefu,사용량,열수=68,행수=19;
+static int urefu_thamani,kielezo_thamani,맨위,kushoto,변경됨,chomeka,tendua_urefu,위쪽,tendua_Mabadiliko,되돌림있음,mfano_urefu,사용량,열수=68,행수=19;
 static char faili_ingizo_jina[64],amri[128],gundua_ingizo[128];
 static const char *알림문="NORMAL  i:insert  :w:save  :q:quit";
 static unsigned inayosubiri_Kitufe;
@@ -14,27 +14,27 @@ static void 글내보내기(const char *tungo_data){while(*tungo_data)baiti_data
 static void 수치(unsigned 개수){char 둘째값[12];int 순번=0;do{둘째값[순번++]='0'+개수%10;개수/=10;}while(개수);while(순번)baiti_data(둘째값[--순번]);}
 static void hamisha_thamani(int 행위치,int 열위치){글내보내기("\033[");수치(행위치);baiti_data(';');수치(열위치);baiti_data('H');}
 static int 이전항목(int 자료위치){if(자료위치){자료위치--;while(자료위치>0&&(SMS[자료위치]&192)==128)자료위치--;}return 자료위치;}
-static int 다음(int 자료위치){if(자료위치<urefu_thamani){자료위치++;while(자료위치<urefu_thamani&&(SMS[자료위치]&192)==128)자료위치++;}return 자료위치;}
+static int Mbele(int 자료위치){if(자료위치<urefu_thamani){자료위치++;while(자료위치<urefu_thamani&&(SMS[자료위치]&192)==128)자료위치++;}return 자료위치;}
 static int endesha(int 자료위치){while(자료위치>0&&SMS[자료위치-1]!='\n')자료위치--;return 자료위치;}
 static int tamatia_Chipua(int 자료위치){while(자료위치<urefu_thamani&&SMS[자료위치]!='\n')자료위치++;return 자료위치;}
-static int 너비(unsigned msimbo_wa_kibambo){return msimbo_wa_kibambo>=196?2:1;}
-static int safuwima(int 자료위치){int msimbo_wa_kibambo=0;for(int 순번=endesha(자료위치);순번<자료위치;순번=다음(순번))msimbo_wa_kibambo+=SMS[순번]=='\t'?4-msimbo_wa_kibambo%4:너비(SMS[순번]);return msimbo_wa_kibambo;}
+static int upana(unsigned msimbo_wa_kibambo){return msimbo_wa_kibambo>=196?2:1;}
+static int safuwima(int 자료위치){int msimbo_wa_kibambo=0;for(int 순번=endesha(자료위치);순번<자료위치;순번=Mbele(순번))msimbo_wa_kibambo+=SMS[순번]=='\t'?4-msimbo_wa_kibambo%4:upana(SMS[순번]);return msimbo_wa_kibambo;}
 static void kituo_cha_ukaguzi(void){for(int 순번=0;순번<urefu_thamani;순번++)tendua_data[순번]=SMS[순번];tendua_urefu=urefu_thamani;위쪽=kielezo_thamani;tendua_Mabadiliko=변경됨;되돌림있음=1;}
 static void 바이트지우기(int 출발위치,int 도착위치){kituo_cha_ukaguzi();for(int 순번=도착위치;순번<urefu_thamani;순번++)SMS[출발위치+순번-도착위치]=SMS[순번];urefu_thamani-=도착위치-출발위치;kielezo_thamani=출발위치;변경됨=1;}
 static int 덧붙이기(const unsigned char *tungo_data,int 개수){if(개수>편집용량-urefu_thamani){알림문="File full (16384 bytes)";return 0;}kituo_cha_ukaguzi();for(int 순번=urefu_thamani-1;순번>=kielezo_thamani;순번--)SMS[순번+개수]=SMS[순번];for(int 순번=0;순번<개수;순번++)SMS[kielezo_thamani+순번]=tungo_data[순번];urefu_thamani+=개수;kielezo_thamani+=개수;변경됨=1;return 1;}
-static void Wima(int 차이){int 열위치=safuwima(kielezo_thamani),자료위치=endesha(kielezo_thamani);if(차이<0){if(!자료위치)return;자료위치=endesha(자료위치-1);}else{자료위치=tamatia_Chipua(자료위치);if(자료위치==urefu_thamani)return;자료위치++;}int msimbo_wa_kibambo=0;while(자료위치<urefu_thamani&&SMS[자료위치]!='\n'&&msimbo_wa_kibambo<열위치){msimbo_wa_kibambo+=SMS[자료위치]=='\t'?4-msimbo_wa_kibambo%4:너비(SMS[자료위치]);자료위치=다음(자료위치);}kielezo_thamani=자료위치;}
+static void Wima(int 차이){int 열위치=safuwima(kielezo_thamani),자료위치=endesha(kielezo_thamani);if(차이<0){if(!자료위치)return;자료위치=endesha(자료위치-1);}else{자료위치=tamatia_Chipua(자료위치);if(자료위치==urefu_thamani)return;자료위치++;}int msimbo_wa_kibambo=0;while(자료위치<urefu_thamani&&SMS[자료위치]!='\n'&&msimbo_wa_kibambo<열위치){msimbo_wa_kibambo+=SMS[자료위치]=='\t'?4-msimbo_wa_kibambo%4:upana(SMS[자료위치]);자료위치=Mbele(자료위치);}kielezo_thamani=자료위치;}
 static void 화면그리기(void){
     if(kielezo_thamani>urefu_thamani)kielezo_thamani=urefu_thamani;if(맨위>kielezo_thamani)맨위=endesha(kielezo_thamani);맨위=endesha(맨위);
     int 행위치=0;for(int 순번=맨위;순번<kielezo_thamani;순번++)if(SMS[순번]=='\n')행위치++;
     while(행위치>=행수-1){맨위=tamatia_Chipua(맨위);if(맨위<urefu_thamani)맨위++;행위치--;}
-    int 열위치=safuwima(kielezo_thamani);if(열위치<왼쪽)왼쪽=열위치;if(열위치-왼쪽>=열수-1)왼쪽=열위치-열수+2;
+    int 열위치=safuwima(kielezo_thamani);if(열위치<kushoto)kushoto=열위치;if(열위치-kushoto>=열수-1)kushoto=열위치-열수+2;
     글내보내기("\033[?25l");int 자료위치=맨위;
     for(int 반환값=0;반환값<행수-1;반환값++){
         hamisha_thamani(반환값+1,1);글내보내기("\033[0m\033[2K");int msimbo_wa_kibambo=0,그려진상태=0;
         if(자료위치>=urefu_thamani&&반환값>행위치){글내보내기("\033[90m~\033[0m");continue;}
         while(자료위치<urefu_thamani&&SMS[자료위치]!='\n'){
-            int 다음위치=다음(자료위치),너비값=SMS[자료위치]=='\t'?4-msimbo_wa_kibambo%4:너비(SMS[자료위치]);
-            if(msimbo_wa_kibambo>=왼쪽&&msimbo_wa_kibambo-왼쪽+너비값<열수){
+            int 다음위치=Mbele(자료위치),너비값=SMS[자료위치]=='\t'?4-msimbo_wa_kibambo%4:upana(SMS[자료위치]);
+            if(msimbo_wa_kibambo>=kushoto&&msimbo_wa_kibambo-kushoto+너비값<열수){
                 if(SMS[자료위치]=='\t'){for(int 안쪽순번=0;안쪽순번<너비값;안쪽순번++)baiti_data(' ');}else if(SMS[자료위치]<32||SMS[자료위치]==127){baiti_data('?');}else for(int 안쪽순번=자료위치;안쪽순번<다음위치;안쪽순번++)baiti_data(SMS[안쪽순번]);그려진상태+=너비값;
             }msimbo_wa_kibambo+=너비값;자료위치=다음위치;
         }
@@ -45,7 +45,7 @@ static void 화면그리기(void){
     글내보내기("L");int laini=1;for(int 순번=0;순번<kielezo_thamani;순번++)if(SMS[순번]=='\n')laini++;수치(laini);글내보내기(" ");
     // A second status is printed only when it fits; command/message is ASCII.
     if(알림문){int 개수=0;글내보내기(" | ");while(알림문[개수]&&개수<20)baiti_data(알림문[개수++]);}
-    hali_picha=0;글내보내기("\033[0m");hamisha_thamani(행위치+1,열위치-왼쪽+1);글내보내기("\033[?25h");출력비우기();
+    hali_picha=0;글내보내기("\033[0m");hamisha_thamani(행위치+1,열위치-kushoto+1);글내보내기("\033[?25h");출력비우기();
 }
 static int 누름값(void){
     if(inayosubiri_Kitufe){int 셋째순번=inayosubiri_Kitufe;inayosubiri_Kitufe=0;return 셋째순번;}
@@ -97,13 +97,13 @@ int Anza_mtumiaji_programu(int 무시값){
     글내보내기("\033[2J\033[H");출력비우기();
     int 앞부분=0,끝내기=0;
     while(!끝내기){화면그리기();int 셋째순번=누름값();if(셋째순번==27)셋째순번=탈출됨();알림문=0;
-        if(셋째순번==1001){Wima(-1);continue;}if(셋째순번==1002){Wima(1);continue;}if(셋째순번==1003){kielezo_thamani=다음(kielezo_thamani);continue;}if(셋째순번==1004){kielezo_thamani=이전항목(kielezo_thamani);continue;}
+        if(셋째순번==1001){Wima(-1);continue;}if(셋째순번==1002){Wima(1);continue;}if(셋째순번==1003){kielezo_thamani=Mbele(kielezo_thamani);continue;}if(셋째순번==1004){kielezo_thamani=이전항목(kielezo_thamani);continue;}
         if(셋째순번==1005){kielezo_thamani=endesha(kielezo_thamani);continue;}if(셋째순번==1006){kielezo_thamani=tamatia_Chipua(kielezo_thamani);continue;}
         if(셋째순번==1008||셋째순번==1009){for(int 순번=0;순번<행수-2;순번++)Wima(셋째순번==1008?-1:1);continue;}
         if(chomeka){
             if(셋째순번==27||셋째순번==3){chomeka=0;continue;}
             if(셋째순번==127||셋째순번==8){if(kielezo_thamani)바이트지우기(이전항목(kielezo_thamani),kielezo_thamani);continue;}
-            if(셋째순번==1007){if(kielezo_thamani<urefu_thamani)바이트지우기(kielezo_thamani,다음(kielezo_thamani));continue;}
+            if(셋째순번==1007){if(kielezo_thamani<urefu_thamani)바이트지우기(kielezo_thamani,Mbele(kielezo_thamani));continue;}
             if(셋째순번==13)셋째순번=10;if(셋째순번==10||셋째순번==9||(셋째순번>=32&&셋째순번<256)){
                 unsigned char 둘째값[4];둘째값[0]=셋째순번;int 개수=셋째순번<128?1:셋째순번>=0xc2&&셋째순번<0xe0?2:셋째순번<0xf0?3:셋째순번<=0xf4?4:0;
                 if(!개수){알림문="Invalid UTF-8";continue;}int 유효함=1;for(int 순번=1;순번<개수;순번++){int msimbo_wa_kibambo=누름값();if(msimbo_wa_kibambo<128||msimbo_wa_kibambo>191){inayosubiri_Kitufe=msimbo_wa_kibambo;유효함=0;break;}둘째값[순번]=msimbo_wa_kibambo;}
@@ -111,13 +111,13 @@ int Anza_mtumiaji_programu(int 무시값){
             }continue;
         }
         if(앞부분){int 자료위치=앞부분;앞부분=0;if(자료위치=='g'&&셋째순번=='g'){kielezo_thamani=0;continue;}if(자료위치=='Z'&&셋째순번=='Z'){끝내기=Store_thamani();continue;}if((자료위치=='d'&&셋째순번=='d')||(자료위치=='y'&&셋째순번=='y')){int 첫째값=endesha(kielezo_thamani),둘째값=tamatia_Chipua(kielezo_thamani);if(둘째값<urefu_thamani)둘째값++;mfano_urefu=둘째값-첫째값;for(int 순번=0;순번<mfano_urefu;순번++)복사자료[순번]=SMS[첫째값+순번];if(자료위치=='d')바이트지우기(첫째값,둘째값);continue;}}
-        if(셋째순번=='i'){chomeka=1;continue;}if(셋째순번=='a'){if(kielezo_thamani<tamatia_Chipua(kielezo_thamani))kielezo_thamani=다음(kielezo_thamani);chomeka=1;continue;}
+        if(셋째순번=='i'){chomeka=1;continue;}if(셋째순번=='a'){if(kielezo_thamani<tamatia_Chipua(kielezo_thamani))kielezo_thamani=Mbele(kielezo_thamani);chomeka=1;continue;}
         if(셋째순번=='I'){kielezo_thamani=endesha(kielezo_thamani);chomeka=1;continue;}if(셋째순번=='A'){kielezo_thamani=tamatia_Chipua(kielezo_thamani);chomeka=1;continue;}
         if(셋째순번=='o'||셋째순번=='O'){unsigned char laini_tamatia='\n';kielezo_thamani=셋째순번=='o'?tamatia_Chipua(kielezo_thamani):endesha(kielezo_thamani);if(덧붙이기(&laini_tamatia,1)){if(셋째순번=='O')kielezo_thamani--;chomeka=1;}continue;}
-        if(셋째순번=='h'){kielezo_thamani=이전항목(kielezo_thamani);continue;}if(셋째순번=='l'){kielezo_thamani=다음(kielezo_thamani);continue;}if(셋째순번=='j'){Wima(1);continue;}if(셋째순번=='k'){Wima(-1);continue;}
+        if(셋째순번=='h'){kielezo_thamani=이전항목(kielezo_thamani);continue;}if(셋째순번=='l'){kielezo_thamani=Mbele(kielezo_thamani);continue;}if(셋째순번=='j'){Wima(1);continue;}if(셋째순번=='k'){Wima(-1);continue;}
         if(셋째순번=='0'){kielezo_thamani=endesha(kielezo_thamani);continue;}if(셋째순번=='$'){kielezo_thamani=tamatia_Chipua(kielezo_thamani);continue;}if(셋째순번=='G'){kielezo_thamani=endesha(urefu_thamani);continue;}
         if(셋째순번=='g'||셋째순번=='d'||셋째순번=='y'||셋째순번=='Z'){앞부분=셋째순번;continue;}
-        if(셋째순번=='x'||셋째순번==1007){if(kielezo_thamani<urefu_thamani)바이트지우기(kielezo_thamani,다음(kielezo_thamani));continue;}
+        if(셋째순번=='x'||셋째순번==1007){if(kielezo_thamani<urefu_thamani)바이트지우기(kielezo_thamani,Mbele(kielezo_thamani));continue;}
         if(셋째순번=='p'&&mfano_urefu){kielezo_thamani=tamatia_Chipua(kielezo_thamani);if(kielezo_thamani<urefu_thamani)kielezo_thamani++;덧붙이기(복사자료,mfano_urefu);continue;}
         if(셋째순번=='u'&&되돌림있음){for(int 순번=0;순번<편집용량;순번++){unsigned char 둘째값=SMS[순번];SMS[순번]=tendua_data[순번];tendua_data[순번]=둘째값;}int 개수=urefu_thamani;urefu_thamani=tendua_urefu;tendua_urefu=개수;개수=kielezo_thamani;kielezo_thamani=위쪽;위쪽=개수;개수=변경됨;변경됨=tendua_Mabadiliko;tendua_Mabadiliko=개수;continue;}
         if(셋째순번==':'||셋째순번=='/'){끝내기=kisituo(셋째순번);continue;}if(셋째순번=='n'){다음찾기();continue;}

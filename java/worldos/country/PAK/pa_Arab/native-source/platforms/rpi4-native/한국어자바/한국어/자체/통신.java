@@ -27,7 +27,7 @@ public final class 통신 {
     public static String 받기(DatagramSocket 종단) throws 입출력예외 {
         try {
         byte[] بائٹ_قدر = new byte[512]; DatagramPacket 전문 = new DatagramPacket(بائٹ_قدر, بائٹ_قدر.length); 종단.receive(전문);
-        byte[] 결과 = new byte[전문.getLength()]; System.arraycopy(بائٹ_قدر, 0, 결과, 0, 결과.length); return 문자.ضابطہ_کشائی_کرو_کوائف(결과);
+        byte[] نَتِیجَہ = new byte[전문.getLength()]; System.arraycopy(بائٹ_قدر, 0, نَتِیجَہ, 0, نَتِیجَہ.length); return 문자.ضابطہ_کشائی_کرو_کوائف(نَتِیجَہ);
         } catch (java.io.IOException نقص) { throw 예외변환.입출력(نقص); }
         catch (RuntimeException نقص) { throw 예외변환.نفاذ_کرو_حکم(نقص); }
     }

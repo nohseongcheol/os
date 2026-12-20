@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 자체 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 உள்ளீடு·RAM 되돌림을 자체 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -46,9 +46,9 @@ def காசோலை_ஓம்பு():
 
 
 def வெறுமை_முனைய_எண்():
-    with socket.socket() as 소켓:
-        소켓.bind(('127.0.0.1', 0))
-        return 소켓.getsockname()[1]
+    with socket.socket() as வாய்:
+        வாய்.bind(('127.0.0.1', 0))
+        return வாய்.getsockname()[1]
 
 
 def செயல்படுத்துக():
@@ -62,14 +62,14 @@ def செயல்படுத்துக():
     அளவிடக்கூடியது_பாதை.mkdir(parents=True, exist_ok=True)
     சேமிப்பகம்_பாதை = அளவிடக்கூடியது_பாதை/'cache'
     சேமிப்பகம்_பாதை.mkdir(exist_ok=True)
-    # அசல்_தரவு PyPI 배포 கோப்பின்_பெயர். 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
+    # அசல்_தரவு PyPI விநியோகம் கோப்பின்_பெயர். 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
     மூட்டை_தொகுபதிவகம்(திட்டப்பணி_மூலம்/'build/pip-cache').தயார்படுத்த('micropython-bisect==3.3.3')
     for இறுதிப்பகுதி_மதிப்பு in ('.archive', '.json'):
         shutil.copyfile(str(திட்டப்பணி_மூலம்/'build/pip-cache'/('micropython-bisect==3.3.3'+இறுதிப்பகுதி_மதிப்பு)), str(சேமிப்பகம்_பாதை/('micropython-bisect==3.3.3'+இறுதிப்பகுதி_மதிப்பு)))
     실물기록 = json.loads((சேமிப்பகம்_பாதை/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for பெயர், 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import கூட்டற்குறி\n', '검증꾸러미/계산.py': 'def கூட்டற்குறி(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'மதிப்பு=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         தரவு = 시험휠(பெயர், 파일들)
@@ -113,17 +113,17 @@ def செயல்படுத்துக():
     try:
         기다리기()
         இயக்கு_கட்டளை('pip --help', 'MicroPython மூலம்_மரம் 설치기')
-        பதிவேற்று_கோப்புகள்('오류시험.py', (திட்டப்பணி_மூலம்/'시험/파이썬/한국어오류시험.py').read_bytes())
+        பதிவேற்று_கோப்புகள்('오류시험.py', (திட்டப்பணி_மூலம்/'시험/பைத்தான்/한국어오류시험.py').read_bytes())
         இயக்கு_கட்டளை('python 오류시험.py', 'தமிழ் கோப்பின்_பெயர் விதிவிலக்கு சரிபார்')
         இயக்கு_கட்டளை('pip install micropython-bisect==3.3.3 --port '+str(முனைய_எண்), 'நிறுவு_மதிப்பு 완료: micropython-bisect 3.3.3')
         இயக்கு_கட்டளை('python -c \'from bisect import insort as 순서대로넣기; மதிப்பு=[1,5]; 순서대로넣기(மதிப்பு,3); print(மதிப்பு)\'', '[1, 3, 5]')
         இயக்கு_கட்டளை('python -m pip list', 'micropython-bisect 3.3.3')
         இயக்கு_கட்டளை('pip install micropython-bisect==3.3.3 --port '+str(முனைய_எண்), '이미 설치됨:')
         இயக்கு_கட்டளை('pip install jkoros-fixture==1.0 --port '+str(முனைய_எண்), 'நிறுவு_மதிப்பு 완료: jkoros-fixture')
-        இயக்கு_கட்டளை('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        இயக்கு_கட்டளை('python -c \'from 검증꾸러미 import கூட்டற்குறி; print(கூட்டற்குறி(20,22))\'', '\n42\n')
         இயக்கு_கட்டளை('pip install jkoros-syntax==1.0 --port '+str(முனைய_எண்), 'மூட்டை பிழை:', 1)
         இயக்கு_கட்டளை('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 பிழை 보존")\'', '구문 பிழை 보존')
-        பதிவேற்று_கோப்புகள்('공간시험.py', (திட்டப்பணி_மூலம்/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        பதிவேற்று_கோப்புகள்('공간시험.py', (திட்டப்பணி_மூலம்/'시험/பைத்தான்/꾸러미공간시험.py').read_bytes())
         இயக்கு_கட்டளை('python 공간시험.py '+str(முனைய_எண்), 'மூட்டை 공간 부족 되돌림 சரிபார்')
         இயக்கு_கட்டளை('pip uninstall jkoros-fixture', 'அகற்று_உள்ளீடு 완료: jkoros-fixture')
         இயக்கு_கட்டளை('pip uninstall micropython-bisect', 'அகற்று_உள்ளீடு 완료: micropython-bisect')

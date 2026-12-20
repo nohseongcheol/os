@@ -20,7 +20,7 @@ def ukwenza_umyalelo():
     바꿀선언 = {EYODWA_ixabiso:igama_itheyibhile[ufako_nkcukacha_ixabiso['Igama']] for EYODWA_ixabiso,ufako_nkcukacha_ixabiso in 선언표.items()
                 if ufako_nkcukacha_ixabiso['Igama'] in igama_itheyibhile and ufako_nkcukacha_ixabiso['Igama'] not in I_SD}
     uqhagamshelo_itheyibhile = {ufako_nkcukacha_ixabiso['Igama']:igama_itheyibhile[ufako_nkcukacha_ixabiso['Igama']] for ufako_nkcukacha_ixabiso in 선언표.values()
-              if ufako_nkcukacha_ixabiso.get('Nxulumanisa')==4 and ufako_nkcukacha_ixabiso['종류'] in (8,9)
+              if ufako_nkcukacha_ixabiso.get('Nxulumanisa')==4 and ufako_nkcukacha_ixabiso['udidi'] in (8,9)
               and ufako_nkcukacha_ixabiso['Igama'] in igama_itheyibhile and ufako_nkcukacha_ixabiso['Igama'] not in I_SD}
     # 생성 AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Nxulumanisa 이름만 유지한다.
     머리 = ['/* isiXhosa umthombo_umthi 이름과 기존 umatshini Nxulumanisa isiganeko_ixabiso. 자동 생성: 명명/시언어이름.json */',
@@ -46,15 +46,15 @@ def ukwenza_umyalelo():
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')
     imakhro_ixabiso = {ufako_nkcukacha_ixabiso['Igama']:igama_itheyibhile[ufako_nkcukacha_ixabiso['Igama']] for ufako_nkcukacha_ixabiso in 선언표.values()
-              if ufako_nkcukacha_ixabiso['종류']==501 and ufako_nkcukacha_ixabiso['Igama'] in igama_itheyibhile and ufako_nkcukacha_ixabiso['Igama'] not in I_SD}
+              if ufako_nkcukacha_ixabiso['udidi']==501 and ufako_nkcukacha_ixabiso['Igama'] in igama_itheyibhile and ufako_nkcukacha_ixabiso['Igama'] not in I_SD}
     for INDLELA in sorted({Path(ufako_nkcukacha_ixabiso['iFayili']) for ufako_nkcukacha_ixabiso in 선언표.values()}):
         umgca_uludwe = INDLELA.read_text().splitlines(True); 이어짐 = False
         for indeksa,umgca in enumerate(umgca_uludwe):
             전처리 = 이어짐 or bool(re.match(r'\s*#',umgca))
             이어짐 = 전처리 and umgca.rstrip().endswith('\\')
             if 전처리:
-                표 = igama_itheyibhile if re.match(r'\s*#\s*define\b',umgca) or 이어짐 else imakhro_ixabiso
-                umgca_uludwe[indeksa] = 낱말.sub(lambda 맞음: 표.get(맞음[0],맞음[0]) if 맞음[0] not in I_SD else 맞음[0],umgca)
+                Itheyibhile = igama_itheyibhile if re.match(r'\s*#\s*define\b',umgca) or 이어짐 else imakhro_ixabiso
+                umgca_uludwe[indeksa] = 낱말.sub(lambda 맞음: Itheyibhile.get(맞음[0],맞음[0]) if 맞음[0] not in I_SD else 맞음[0],umgca)
         INDLELA.write_text(''.join(umgca_uludwe))
     # 각 자체 Ukuguqulela_umthombo 단위에만 연결표를 넣는다. 외부 배포본에는 전파하지 않는다.
     for INDLELA in sorted({Path(ufako_nkcukacha_ixabiso['iFayili']) for ufako_nkcukacha_ixabiso in 선언표.values()}):

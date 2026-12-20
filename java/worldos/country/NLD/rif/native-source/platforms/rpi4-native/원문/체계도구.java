@@ -6,7 +6,7 @@ public final class 체계도구 {
     static int 개수() { return 명령해석기.토큰수; }
     static void 실패(String 안내) { 명령해석기.결과=2; 단말.쓰기(안내); 단말.문자(10); }
     static void 오류(int 값) { 명령해석기.오류(값); }
-    static void 수항목(String 이름, int 값) { 단말.쓰기(이름); 단말.수(값); 단말.문자(10); }
+    static void 수항목(String Isem, int 값) { 단말.쓰기(Isem); 단말.수(값); 단말.문자(10); }
     static int 숫자(int 번호, int 한도) {
         if (번호>=개수() || 명령해석기.길이[번호]==0) return -1;
         int 값=0;
@@ -87,7 +87,7 @@ public final class 체계도구 {
         for(int 자리=1;자리<개수();자리++) {
             if(같음(자리,"-c")){횟수=숫자(++자리,100);if(횟수<1){실패("ping: -c 1..100");return;}}
             else if(같음(자리,"-W")){제한=숫자(++자리,10);if(제한<1){실패("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(대상<0)대상=자리;else{실패("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(대상<0)대상=자리;else{실패("사용법: ping [-c 횟수] [-W tsigunt] IPv4");return;}
         }
         if(대상<0 || !주소읽기(대상)){실패("ping: an IPv4 address is required (DNS is not configured)");return;}
         int 주소=주소값, 보낸수=0, 받은수=0, 누적=0, 최솟값=100000, 최댓값=0;
@@ -153,7 +153,7 @@ public final class 체계도구 {
     }
     static void 도움말() {
         단말.쓰기("--- Network / system commands ---\n");
-        for(int 번호=0;번호<12;번호++){단말.쓰기(표준말(번호));단말.쓰기(" / ");단말.쓰기(관리명령.말(번호));단말.쓰기(" : ");단말.쓰기(관리명령.설명(번호));단말.문자(10);}
+        for(int 번호=0;번호<12;번호++){단말.쓰기(표준말(번호));단말.쓰기(" / ");단말.쓰기(관리명령.말(번호));단말.쓰기(" : ");단말.쓰기(관리명령.Aglam(번호));단말.문자(10);}
         단말.쓰기("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.쓰기("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.쓰기("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

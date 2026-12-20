@@ -7,7 +7,7 @@ public final class 명령해석기 {
     static boolean 앞줄;
     static void 원바이트(int balio) { arbel.직렬쓰기(balio); }
     static int 줄읽기() { return lerro_editore.Irakurri(); }
-    static boolean 나누기(int Tamaina) {
+    static boolean zatitu(int Tamaina) {
         int Posizioa = 0, 끝 = 0; token_ZENBATU = 0;
         while (Posizioa < Tamaina) {
             while (Posizioa < Tamaina && (Marra[Posizioa] == 32 || Marra[Posizioa] == 9)) Posizioa++;
@@ -61,14 +61,14 @@ public final class 명령해석기 {
         int EMAITZA = Bide_izena(1); if (EMAITZA < 0) { errorea(EMAITZA); return; }
         edizio_izen_luzera = luzera_balio[1];
         for (int Loop_INDIZE = 0; Loop_INDIZE < edizio_izen_luzera; Loop_INDIZE++) edizio_izen[Loop_INDIZE] = token_balio[시작점[1] + Loop_INDIZE];
-        단말.Idatzi("EDIT: Fitxategia 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
+        단말.Idatzi("EDIT: Fitxategia 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(Gehienekoa 16384바이트)\n");
         int Tamaina = 0;
         while (true) {
-            단말.Idatzi("edit> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Idatzi("EDIT CANCELLED\n"); return; }
-            if (입력 == 1 && Marra[0] == '.') break;
-            if (입력 + 1 > Editatutakoak_Edukia.length - Tamaina) { 단말.Idatzi("EDIT CANCELLED: file too large\n"); return; }
-            for (int Loop_INDIZE = 0; Loop_INDIZE < 입력; Loop_INDIZE++) Editatutakoak_Edukia[Tamaina++] = Marra[Loop_INDIZE];
+            단말.Idatzi("edit> "); int Sarrera = 줄읽기();
+            if (Sarrera < 0) { 단말.Idatzi("EDIT CANCELLED\n"); return; }
+            if (Sarrera == 1 && Marra[0] == '.') break;
+            if (Sarrera + 1 > Editatutakoak_Edukia.length - Tamaina) { 단말.Idatzi("EDIT CANCELLED: file too large\n"); return; }
+            for (int Loop_INDIZE = 0; Loop_INDIZE < Sarrera; Loop_INDIZE++) Editatutakoak_Edukia[Tamaina++] = Marra[Loop_INDIZE];
             Editatutakoak_Edukia[Tamaina++] = 10;
         }
         Memoria_Fitxategiak.bide_izen_HASI(edizio_izen_luzera);
@@ -103,11 +103,11 @@ public final class 명령해석기 {
         단말.Idatzi("LOAD: 두 자리씩 십육진수를 입력하세요. .은 보존, Ctrl-C는 취소합니다\n");
         int Tamaina = 0;
         while (true) {
-            단말.Idatzi("hex> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Idatzi("LOAD CANCELLED\n"); return; }
-            if (입력 == 1 && Marra[0] == '.') break;
+            단말.Idatzi("hex> "); int Sarrera = 줄읽기();
+            if (Sarrera < 0) { 단말.Idatzi("LOAD CANCELLED\n"); return; }
+            if (Sarrera == 1 && Marra[0] == '.') break;
             int aurrekoa_balio = -1;
-            for (int Loop_INDIZE = 0; Loop_INDIZE < 입력; Loop_INDIZE++) {
+            for (int Loop_INDIZE = 0; Loop_INDIZE < Sarrera; Loop_INDIZE++) {
                 if (Marra[Loop_INDIZE] == 32 || Marra[Loop_INDIZE] == 9) continue;
                 int balio = hamaseitarra_balio(Marra[Loop_INDIZE]);
                 if (balio < 0 || Tamaina >= Editatutakoak_Edukia.length) { 단말.Idatzi("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.Idatzi("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.Idatzi("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.Idatzi("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.Idatzi("모서리 + 왼쪽 버튼 arrastatu_balio: Terminala Tamaina aldatu_balio; terminal size: zutabe_balio/ERRENKADA_balio\n");
+        단말.Idatzi("모서리 + ezker 버튼 arrastatu_balio: Terminala Tamaina aldatu_balio; terminal size: zutabe_balio/ERRENKADA_balio\n");
         단말.Idatzi("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.Idatzi("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.Idatzi("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -280,14 +280,14 @@ public final class 명령해석기 {
         else if (같음(0, "env")) shell_sintaxi.환경보기();
         else if (같음(0, "export") || 같음(0, "unset")) {
             if (token_ZENBATU == 1) shell_sintaxi.환경보기();
-            for (int Loop_INDIZE = 1; Loop_INDIZE < token_ZENBATU; Loop_INDIZE++) { int 처리값 = shell_sintaxi.환경설정(Loop_INDIZE, 같음(0, "unset")); if (처리값 != 0) { EMAITZA = 처리값; 단말.Idatzi("Komandoa analizatu_balio: 변수 이름이 잘못되었거나 예약된 이름이거나 환경 공간이 가득 찼습니다\n"); } }
+            for (int Loop_INDIZE = 1; Loop_INDIZE < token_ZENBATU; Loop_INDIZE++) { int 처리값 = shell_sintaxi.환경설정(Loop_INDIZE, 같음(0, "unset")); if (처리값 != 0) { EMAITZA = 처리값; 단말.Idatzi("Komandoa analizatu_balio: Aldakorra 이름이 잘못되었거나 예약된 이름이거나 Ingurunea 공간이 가득 찼습니다\n"); } }
         }
         else if (같음(0, "sh") || 같음(0, "source")) shell_sintaxi.exekutatu_fitxategi();
         else if (같음(0, "true")) EMAITZA = 0;
         else if (같음(0, "false")) EMAITZA = 1;
         else if (같음(0, "history")) lerro_editore.erakutsi_LOG();
         else if (같음(0, "exit")) {
-            if (shell_sintaxi.깊이 > 0) { EMAITZA = token_ZENBATU == 1 ? shell_sintaxi.Egoera_balio : shell_Tresnak.digitu_balio(1); if (EMAITZA < 0 || EMAITZA > 255) EMAITZA = 2; shell_sintaxi.script_amaitu = true; }
+            if (shell_sintaxi.Sakonera > 0) { EMAITZA = token_ZENBATU == 1 ? shell_sintaxi.Egoera_balio : shell_Tresnak.digitu_balio(1); if (EMAITZA < 0 || EMAITZA > 255) EMAITZA = 2; shell_sintaxi.script_amaitu = true; }
             else if (arbel.Terminala(2) != 0) Terminala(true);
             else 단말.Idatzi("Use Ctrl+A then X to stop QEMU.\n");
         }
@@ -332,7 +332,7 @@ public final class 명령해석기 {
         else if (같음(0, "samples")) { multzo.준비(); 단말.Idatzi("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
             int Hizkuntza = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (token_ZENBATU != 2 || Hizkuntza < 0) 단말.Idatzi("example java|c|python: Irteera, Fitxategia, 네트워크, 그래픽, Java Swing Leihoa 예제\n");
+            if (token_ZENBATU != 2 || Hizkuntza < 0) 단말.Idatzi("example java|c|python: Irteera, Fitxategia, 네트워크, 그래픽, Java Swing Leihoa adibide\n");
             else { int 처리값 = 예제꾸러미.instalatu_balio(Hizkuntza); if (처리값 < 0) { errorea(처리값); if (처리값 == -28) 단말.Idatzi("RAM full: remove unused files, then retry example\n"); } else 단말.Idatzi("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {

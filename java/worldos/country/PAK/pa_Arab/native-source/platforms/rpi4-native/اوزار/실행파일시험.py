@@ -32,9 +32,9 @@ def چلاؤ():
     결과자료.mkdir(parents=True, exist_ok=True)
     (결과자료/'report.json').write_text('{"passed": false}\n')
     실행가능파일, 예상결과 = 리눅스예제(결과자료)
-    결과 = subprocess.check_output(['python3', str(기준/'اوزار/نفاذ_کرو_فائل.py'), '--linux', str(실행가능파일), '한글인수']).decode().replace('\r\n', '\n')
-    assert 예상결과+'exit 0' in 결과, 결과
-    (결과자료/'serial.log').write_text(결과)
+    نَتِیجَہ = subprocess.check_output(['python3', str(기준/'اوزار/نفاذ_کرو_فائل.py'), '--linux', str(실행가능파일), '한글인수']).decode().replace('\r\n', '\n')
+    assert 예상결과+'exit 0' in نَتِیجَہ, نَتِیجَہ
+    (결과자료/'serial.log').write_text(نَتِیجَہ)
     원본=실행가능파일.read_bytes()
     ایپ_سرتحریر_آف_سیٹ=struct.unpack_from('<Q',원본,32)[0]
     for ناں,آف_سیٹ_قدر,وضع_b87fd068,قدر in [('wrong-cpu',18,'H',62),('pie',16,'H',3),

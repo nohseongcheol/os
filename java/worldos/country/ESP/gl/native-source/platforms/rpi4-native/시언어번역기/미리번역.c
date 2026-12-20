@@ -34,7 +34,7 @@ static int 서술자(unsigned 식별자,int*RESULTANTE){
 }
 static void atributos(void){unsigned elemento_CONTAR=절반값();for(unsigned 순번=0;순번<elemento_CONTAR&&!Tecnoloxía_da_información_TI_non_válido;순번++){절반값();unsigned Tamaño=가득참();COLLER_VALOR(Tamaño);}}
 static int 해석하기(void){
-    if(가득참()!=0xcafebabe)return -1;unsigned menor_versión=절반값(),판번호=절반값();if(menor_versión||판번호<45||판번호>52)return -1;
+    if(가득참()!=0xcafebabe)return -1;unsigned menor_versión=절반값(),Versión=절반값();if(menor_versión||Versión<45||Versión>52)return -1;
     constante_grupo=절반값();if(constante_grupo<1||constante_grupo>512)return -1;
     for(unsigned 순번=1;순번<constante_grupo&&!Tecnoloxía_da_información_TI_non_válido;순번++){
         Etiquetas_Lista[순번]=byte_datos();switch(Etiquetas_Lista[순번]){
@@ -124,7 +124,7 @@ static void 메소드번역(unsigned Busca_ÍNDICE){
         else if(cirurxía_VALOR==108||cirurxía_VALOR==112)내보내기("q=Q();r=Q();P((unsigned)jdivide((int)r,(int)q,%d));",cirurxía_VALOR==112);
         else if(cirurxía_VALOR==116)내보내기("P(0U-(unsigned)Q());");
         else if(cirurxía_VALOR==122)내보내기("q=Q();r=Q();P((unsigned)((int)r>>((unsigned)q&31)));");
-        else if(cirurxía_VALOR==132){unsigned 순번=byte_datos();int 차이=(int8_t)byte_datos();if(순번>=묶음수->지역변수들)Tecnoloxía_da_información_TI_non_válido=1;내보내기("v[%u]=(unsigned)v[%u]+%uU;",순번,순번,(unsigned)차이);}
+        else if(cirurxía_VALOR==132){unsigned 순번=byte_datos();int diferenza=(int8_t)byte_datos();if(순번>=묶음수->지역변수들)Tecnoloxía_da_información_TI_non_válido=1;내보내기("v[%u]=(unsigned)v[%u]+%uU;",순번,순번,(unsigned)diferenza);}
         else if(cirurxía_VALOR>=145&&cirurxía_VALOR<=147)내보내기("P((unsigned)(%s)Q());",cirurxía_VALOR==145?"signed char":cirurxía_VALOR==146?"unsigned short":"short");
         else if(cirurxía_VALOR>=153&&cirurxía_VALOR<=166){int obxectivo_VALOR=(int)comando_cargo+(int16_t)절반값();const char*Comparación_VALOR[]={"==","!=","<",">=",">","<="};if(obxectivo_VALOR<0||obxectivo_VALOR>=(int)묶음수->Tamaño){Tecnoloxía_da_información_TI_non_válido=1;break;}if(cirurxía_VALOR<159)내보내기("if((int)Q()%s0)goto L%d;",Comparación_VALOR[cirurxía_VALOR-153],obxectivo_VALOR);else if(cirurxía_VALOR<165)내보내기("q=Q();r=Q();if((int)r%s(int)q)goto L%d;",Comparación_VALOR[cirurxía_VALOR-159],obxectivo_VALOR);else 내보내기("q=Q();r=Q();if(r%sq)goto L%d;",cirurxía_VALOR==165?"==":"!=",obxectivo_VALOR);}
         else if(cirurxía_VALOR==167){int obxectivo_VALOR=(int)comando_cargo+(int16_t)절반값();if(obxectivo_VALOR<0||obxectivo_VALOR>=(int)묶음수->Tamaño)Tecnoloxía_da_información_TI_non_válido=1;내보내기("goto L%d;",obxectivo_VALOR);}
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Nome){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",introdución_p);
     return Tecnoloxía_da_información_TI_non_válido?0:Texto;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

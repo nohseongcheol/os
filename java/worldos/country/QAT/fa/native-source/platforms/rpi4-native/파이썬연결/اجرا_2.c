@@ -92,3 +92,5 @@ int کاربر_شروع(int 미사용값) {
     }
     mp_deinit(); return وضعیت_مقدار;
 }
+
+extern __typeof__(کاربر_شروع) user_start __attribute__((alias("کاربر_شروع")));

@@ -13,7 +13,7 @@ kernel	화면점	(III)V	board_pixel
 kernel	양보	()V	board_yield
 kernel	작업만들기	(I)I	board_task_create
 kernel	작업상태	(I)I	board_task_state
-kernel	중지	(I)V	board_stop
+kernel	Emisa	(I)V	board_stop
 kernel	시피유권한	()I	board_el
 kernel	터미널	(I)I	board_terminal
 kernel	사용자제어	(I)I	board_user_control

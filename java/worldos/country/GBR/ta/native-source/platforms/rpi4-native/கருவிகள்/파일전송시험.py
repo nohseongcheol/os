@@ -84,7 +84,7 @@ def செயல்படுத்துக():
             உரை = கூடு('./인사.jar 세상')
             assert 'JAR இயக்கு_கட்டளை: 세상' in உரை and 'exit 0' in உரை, உரை
             செல்லுபடியாக்கம்_அறிக்கை['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct தரவு { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct தரவு மதிப்பு = {합(10), 1.25}; if (மதிப்பு.수 != 55 || மதிப்பு.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = திற_கோப்பு("cc.txt", படிக்க_எழுத | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; எழுது_கோப்பு_தரவு(문서, 인사, sizeof(인사)-1); மூடு_கோப்பு(문서); எழுது_கோப்பு_தரவு(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct தரவு { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct தரவு மதிப்பு = {합(10), 1.25}; if (மதிப்பு.수 != 55 || மதிப்பு.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int ஆவணமாக்கம் = திற_கோப்பு("cc.txt", படிக்க_எழுத | 없으면만들기 | 내용비우기, 0600); if (ஆவணமாக்கம் < 0) return 1; எழுது_கோப்பு_தரவு(ஆவணமாக்கம், 인사, sizeof(인사)-1); மூடு_கோப்பு(ஆவணமாக்கம்); எழுது_கோப்பு_தரவு(1, 인사, sizeof(인사)-1); return 0; }\n'
             கோப்பு_இடமாற்று_இணைப்பு.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             உரை = கூடு('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in உரை and 'exit 0' in உரை, உரை
             உரை = கூடு('run 한글.elf'); assert 'CC NATIVE PASS' in உரை and 'exit 0' in உரை, உரை
@@ -103,8 +103,8 @@ def செயல்படுத்துக():
             உரை=கூடு('run --linux 리눅스인사 한글인수');assert 예상결과+'exit 0' in உரை,உரை
             assert 'LINUX ELF FILE IO' in கூடு('cat linux.txt')
             கோப்பு_இடமாற்று_இணைப்பு.delete('리눅스인사');கோப்பு_இடமாற்று_இணைப்பு.delete('linux.txt')
-            கோப்பு_இடமாற்று_இணைப்பு.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in கூடு('./거짓.elf');கோப்பு_இடமாற்று_இணைப்பு.delete('거짓.elf')
+            கோப்பு_இடமாற்று_இணைப்பு.storbinary('STOR பொய்.elf',io.BytesIO(b'plain text'))
+            assert '실행할 수 없습니다:' in கூடு('./பொய்.elf');கோப்பு_இடமாற்று_இணைப்பு.delete('பொய்.elf')
             செல்லுபடியாக்கம்_அறிக்கை['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as 되돌림서버항목:
                 통신원문 = அளவிடக்கூடியது_தரவு/'바깥통신.java'
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] மூலக்_கோப்பு = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<மூலக்_கோப்பு.length;i++) if (இணைக்க.getInputStream().read() != (மூலக்_கோப்பு[i]&255)) throw new RuntimeException("TCP mismatch");
  இணைக்க.close();
- DatagramSocket முடிவுப்_புள்ளி = தமிழ்.자체.통신.திற(0); தமிழ்.자체.통신.대기시간(முடிவுப்_புள்ளி, 500);
- தமிழ்.자체.통신.அனுப்பு(முடிவுப்_புள்ளி, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!தமிழ்.자체.통신.받기(முடிவுப்_புள்ளி).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket முடிவுப்_புள்ளி = தமிழ்.자체.தொடர்பு.திற(0); தமிழ்.자체.தொடர்பு.대기시간(முடிவுப்_புள்ளி, 500);
+ தமிழ்.자체.தொடர்பு.அனுப்பு(முடிவுப்_புள்ளி, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!தமிழ்.자체.தொடர்பு.받기(முடிவுப்_புள்ளி).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  முடிவுப்_புள்ளி.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(திட்டப்பணி_மூலம்/'build/java-library/classes'),'-d',str(அளவிடக்கூடியது_தரவு),str(통신원문)])

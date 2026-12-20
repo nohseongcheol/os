@@ -54,7 +54,7 @@ public final class 체계호출 {
                 return 0;
             }
             입력사건 ìgbéṣẹ̀ = 입력관리.다음사건();
-            if (ìgbéṣẹ̀ == null || ìgbéṣẹ̀.사건종류() != 입력사건.종류.키누름) {
+            if (ìgbéṣẹ̀ == null || ìgbéṣẹ̀.사건종류() != 입력사건.ẹka.키누름) {
                 return -11;
             }
             받을곳[0] = (byte) ìgbéṣẹ̀.첫째값();
@@ -233,7 +233,7 @@ public final class 체계호출 {
                 }
             }
             for (int wá_atọ̀ka_àkóónú = 0; wá_atọ̀ka_àkóónú < abala_iye.Ìwọ̀n(); wá_atọ̀ka_àkóónú++) {
-                byte iye = abala_iye.종류() == 8 ? 0 : 실행파일[abala_iye.파일위치() + wá_atọ̀ka_àkóónú];
+                byte iye = abala_iye.ẹka() == 8 ? 0 : 실행파일[abala_iye.파일위치() + wá_atọ̀ka_àkóónú];
                 쪽관리.kọ_báìtì_iye(현재과정.àdírẹ́ẹ̀sì_àlàfo(), abala_iye.àdírẹ́ẹ̀sì() + wá_atọ̀ka_àkóónú, iye);
             }
         }

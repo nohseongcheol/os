@@ -57,3 +57,6 @@ int main(void){
     printf("PASS: 80 moves, 40 resizes, 4 overlapping windows; %.3f ms/move; %llu framebuffer writes/move\n",移动量时间*1000/80,(unsigned long long)(移动日志/80));
     return 0;
 }
+
+extern __typeof__(内核致命停止) kernel_panic __attribute__((alias("内核致命停止")));
+extern __typeof__(板帧缓冲) board_framebuffer __attribute__((alias("板帧缓冲")));

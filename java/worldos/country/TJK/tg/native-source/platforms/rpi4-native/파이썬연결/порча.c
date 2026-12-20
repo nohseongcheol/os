@@ -20,8 +20,8 @@ static mp_obj_t кушодан_файл_объект(size_t 개수, const mp_obj
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, кушодан_файл_объект);
 
 mp_uint_t mp_hal_stdout_tx_strn(const char *Матн, size_t дарозӣ_қимат) {
-    intptr_t 결과 = 사용자호출(1, 1, (uintptr_t)Матн, дарозӣ_қимат, 0, 0, 0);
-    return 결과 < 0 ? 0 : 결과;
+    intptr_t натиҷа = 사용자호출(1, 1, (uintptr_t)Матн, дарозӣ_қимат, 0, 0, 0);
+    return натиҷа < 0 ? 0 : натиҷа;
 }
 void mp_hal_stdout_tx_str(const char *сатр_иттилоот) { mp_hal_stdout_tx_strn(сатр_иттилоот, strlen(сатр_иттилоот)); }
 void mp_hal_stdout_tx_strn_cooked(const char *сатр_иттилоот, size_t 개수) { mp_hal_stdout_tx_strn(сатр_иттилоот, 개수); }
@@ -92,3 +92,5 @@ int корбар_Оғоз(int 미사용값) {
     }
     mp_deinit(); return вазъият_қимат;
 }
+
+extern __typeof__(корбар_Оғоз) user_start __attribute__((alias("корбар_Оғоз")));

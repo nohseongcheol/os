@@ -55,7 +55,7 @@ def prepare(root,runtime,tests=None):
     shutil.copy2(str(root/info['posix']),str(stage/'posix.h'))
     (stage/'identity').write_text(info['country']+'/'+info['language']+'\n',encoding='utf-8')
     if 'identifiers' in info:
-        names=info['identifiers']
+        names=info.get('posix_identifiers', info['identifiers'])
         local_c='#include <errno.h>\n#include <string.h>\n#include <stdio.h>\n#include "/opt/worldos/posix.h"\nint main(void) { int fd='+names['open']+'("/home/user/workspace/local-posix.txt",O_CREAT|O_RDWR|O_TRUNC,0600); char data[4]={0}; if(fd<0 || '+names['write']+'(fd,"ok",2)!=2 || '+names['sync']+'(fd) || '+names['seek']+'(fd,0,SEEK_SET)<0 || '+names['read']+'(fd,data,2)!=2 || strcmp(data,"ok") || '+names['close']+'(fd)) return 1; puts("PASS localized-posix-names"); return 0; }\n'
         (stage/'posix-local-test.c').write_text(local_c,encoding='utf-8')
     engine=info.get('input_method',{}).get('engine','keyboard-us')

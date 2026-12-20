@@ -18,13 +18,13 @@ public final class Workspace {
     private final JTextField path = new JTextField("source.java", 26);
     private final JTextField Namme = new JTextField("source", 15);
     private final JTextField Arguminten = new JTextField(25);
-    private final Properties messages = new Properties();
+    private final Properties Alle_wikiberjochten = new Properties();
     private final Path Triemtafel = Paths.get(System.getProperty("user.home"), "workspace");
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private volatile Process process;
 
     private String label(String key) {
-        return messages.getProperty(key, key);
+        return Alle_wikiberjochten.getProperty(key, key);
     }
 
     private void append(String Tekst) {
@@ -51,7 +51,7 @@ public final class Workspace {
         } catch (Exception exception) { Flater(exception); }
     }
 
-    private boolean save() {
+    private boolean Feroarings_bewarje() {
         try {
             Path Bestân = Triemtafel.resolve(path.getText()).normalize();
             Files.createDirectories(Bestân.getParent());
@@ -74,7 +74,7 @@ public final class Workspace {
     }
 
     private void compile(boolean Start) {
-        if (!save()) return;
+        if (!Feroarings_bewarje()) return;
         String Bestân = Triemtafel.resolve(path.getText()).toString();
         String Klasse = Namme.getText().trim();
         String Tekst = Arguminten.getText();
@@ -110,7 +110,7 @@ public final class Workspace {
         catch (Exception exception) { Flater(exception); }
     }
 
-    private void choose() {
+    private void Bestân_selektearje() {
         JFileChooser chooser = new JFileChooser(Triemtafel.toFile());
         if (chooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION) {
             path.setText(chooser.getSelectedFile().getAbsolutePath());
@@ -120,7 +120,7 @@ public final class Workspace {
 
     private void initialize() {
         try (Reader reader = new InputStreamReader(Workspace.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
-            messages.load(reader);
+            Alle_wikiberjochten.load(reader);
             Files.createDirectories(Triemtafel);
         } catch (Exception exception) { throw new IllegalStateException(exception); }
         window.setTitle(label("workspace") + " · WorldOS " + label("identity"));
@@ -139,17 +139,17 @@ public final class Workspace {
         Bestân.add(new JLabel(label("file"))); Bestân.add(path);
         Paniel.add(Bestân);
         JPanel Arkbalke = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        button(Arkbalke, "open", () -> choose());
-        button(Arkbalke, "save", () -> save());
+        button(Arkbalke, "open", () -> Bestân_selektearje());
+        button(Arkbalke, "save", () -> Feroarings_bewarje());
         button(Arkbalke, "compile", () -> compile(false));
         button(Arkbalke, "run", () -> compile(true));
         button(Arkbalke, "stop", () -> Hâld_op());
         button(Arkbalke, "terminal", () -> terminal());
         Paniel.add(Arkbalke);
-        JPanel settings = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        settings.add(new JLabel(label("class"))); settings.add(Namme);
-        settings.add(new JLabel(label("arguments"))); settings.add(Arguminten);
-        Paniel.add(settings);
+        JPanel Ynstellings = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        Ynstellings.add(new JLabel(label("class"))); Ynstellings.add(Namme);
+        Ynstellings.add(new JLabel(label("arguments"))); Ynstellings.add(Arguminten);
+        Paniel.add(Ynstellings);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(source), new JScrollPane(output));
         split.setResizeWeight(0.72);
         window.add(Paniel, BorderLayout.NORTH);

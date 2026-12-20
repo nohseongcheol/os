@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(text):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', text):
         raise argparse.ArgumentTypeError('řešení_HODNOTA formát_HODNOTA: 1920x1080')
-    너비, výška_HODNOTA = map(int, text.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= výška_HODNOTA <= 1080):
-        raise argparse.ArgumentTypeError('vzpěra_HODNOTA oříznout: 너비 640~1920, výška_HODNOTA 480~1080')
-    return 너비, výška_HODNOTA
+    šířka, výška_HODNOTA = map(int, text.split('x'))
+    if not (640 <= šířka <= 1920 and 480 <= výška_HODNOTA <= 1080):
+        raise argparse.ArgumentTypeError('vzpěra_HODNOTA oříznout: šířka 640~1920, výška_HODNOTA 480~1080')
+    return šířka, výška_HODNOTA
 
 
 def příkaz(řešení_HODNOTA=(640, 480)):
@@ -61,9 +61,9 @@ def příkaz(řešení_HODNOTA=(640, 480)):
     지원목록 = subprocess.check_output(Pozadí_HODNOTA + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, výška_HODNOTA = 해상도읽기('{}x{}'.format(*řešení_HODNOTA))
+    šířka, výška_HODNOTA = 해상도읽기('{}x{}'.format(*řešení_HODNOTA))
     return Pozadí_HODNOTA + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
+                   '-global', 'bcm2835-fb.xres=' + str(šířka),
                    '-global', 'bcm2835-fb.yres=' + str(výška_HODNOTA), '-kernel',
                    str(akce_kořen / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
@@ -71,7 +71,7 @@ def příkaz(řešení_HODNOTA=(640, 480)):
 def Spustit_2():
     analyzátor = argparse.ArgumentParser(description='vlastní Java Pi4 jádro_HODNOTA. 직렬 셸은 Ctrl+A X, --desktop은 Ctrl+C로 Konec_program.')
     analyzátor.add_argument('--display', default='none', help='none 또는 gtk/sdl (hostit vzpěra_HODNOTA 필요)')
-    analyzátor.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='spuštění_stroje 화면 Velikost. 예: 1920x1080; výchozí_hodnota 640x480')
+    analyzátor.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='spuštění_stroje obrazovka Velikost. 예: 1920x1080; výchozí_hodnota 640x480')
     analyzátor.add_argument('--vnc', help='예: 127.0.0.1:2 → VNC hardware_port 5902. Klíč_HODNOTA 입력은 UART 터미널에서 합니다.')
     analyzátor.add_argument('--desktop', action='store_true', help='VNC 키보드/한글 입력을 UART로 연결하고 GUI 터미널을 엽니다.')
     analyzátor.add_argument('--port', type=int, default=5902, help='--desktop의 localhost VNC hardware_port')

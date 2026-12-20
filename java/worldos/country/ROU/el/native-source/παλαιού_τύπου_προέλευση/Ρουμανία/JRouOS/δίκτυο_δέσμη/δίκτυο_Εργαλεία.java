@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package Ρουμανία.JRouOS.δίκτυο_δέσμη;
 
-/** Ethernet/ARP/IPv4/ICMP/UDP 계층이 공유하는 바이트 순서와 άθροισμα_ελέγχου 도구다. */
+/** Ethernet/ARP/IPv4/ICMP/UDP 계층이 공유하는 μπάιτ 순서와 άθροισμα_ελέγχου 도구다. */
 public final class δίκτυο_Εργαλεία {
     private δίκτυο_Εργαλεία() {
     }

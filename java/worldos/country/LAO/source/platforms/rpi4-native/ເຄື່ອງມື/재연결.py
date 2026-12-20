@@ -19,7 +19,7 @@ def ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ(ຄໍາ_ເວົ້າ_ຂ�
 def ແລ່ນ():
     ຕົວແຍກວິເຄາະ_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     ຕົວແຍກວິເຄາະ_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 확인')
-    ຕົວແຍກວິເຄາະ_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
+    ຕົວແຍກວິເຄາະ_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 ປັບປຸງ·컴파일한 libassh.a 사용')
     ຕົວແຍກວິເຄາະ_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     ຕົວແຍກວິເຄາະ_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     인수 = ຕົວແຍກວິເຄາະ_48ee4b1b.parse_args()
@@ -50,15 +50,15 @@ def ແລ່ນ():
     if 인수.tinycc:
         if not 인수.sdk:
             ຕົວແຍກວິເຄາະ_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = 인수.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        ການພັດທະນາ = 인수.sdk.resolve()
+        산술 = sorted((ການພັດທະນາ / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (ການພັດທະນາ / 'usr/include/stdio.h').is_file():
             ຕົວແຍກວິເຄາະ_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [ການ_ເລືອກ_ຄ່າ for ການ_ເລືອກ_ຄ່າ in ການຕັ້ງຄ່າ if ການ_ເລືອກ_ຄ່າ != '-mgeneral-regs-only']
         ປາຍທາງ_ຄ່າ = 새묶음 / '번역기.o'
         ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', ໂຄງ_ການ_ເລກຮາກ / '시언어번역기', '-I', ໂຄງ_ການ_ເລກຮາກ / 'vendor/tinycc', '-I', ໂຄງ_ການ_ເລກຮາກ / 'ຜູ້ໃຊ້',
-             '-I', ສ້າງ_ລະບົບ / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', ໂຄງ_ການ_ເລກຮາກ / '시언어번역기/번역기.c', '-o', ປາຍທາງ_ຄ່າ])
+             '-I', ສ້າງ_ລະບົບ / 'ccompiler', '-isystem', ການພັດທະນາ / 'usr/include', '-c', ໂຄງ_ການ_ເລກຮາກ / '시언어번역기/번역기.c', '-o', ປາຍທາງ_ຄ່າ])
         ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ([ຕົວ_ເຊື່ອມ_ຕໍ່, '--gc-sections', '-T', ໂຄງ_ການ_ເລກຮາກ / 'ຜູ້ໃຊ້/ລິ້ງ_ຮູບແບບ.ld', '-z', 'max-page-size=4096',
              '-o', ສ້າງ_ລະບົບ / 'user/cc.elf', ສ້າງ_ລະບົບ / 'user/start.o', ສ້າງ_ລະບົບ / 'user/runtime.o', ປາຍທາງ_ຄ່າ] +
              [ສ້າງ_ລະບົບ / 'ccompiler' / (ຊື່ + '.o') for ຊື່ in ('실행지원', 'ແລ່ນ', '미리번역', '되돌림')] +

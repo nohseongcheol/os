@@ -19,7 +19,7 @@ def Täida_käsk(Word_SMS):
 def Käivita_2():
     parser_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     parser_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 kinnitama')
-    parser_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a kasutus_VALUE')
+    parser_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 Muuda·컴파일한 libassh.a kasutus_VALUE')
     parser_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 uuesti_proovima_VALUE 컴파일하고 커널에 탑재')
     parser_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     Argumendid = parser_48ee4b1b.parse_args()
@@ -50,15 +50,15 @@ def Käivita_2():
     if Argumendid.tinycc:
         if not Argumendid.sdk:
             parser_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = Argumendid.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        areng = Argumendid.sdk.resolve()
+        산술 = sorted((areng / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (areng / 'usr/include/stdio.h').is_file():
             parser_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [valim_VALUE for valim_VALUE in Seaded if valim_VALUE != '-mgeneral-regs-only']
         sihtkoht_VALUE = 새묶음 / 'kompilaator_tööriist.o'
         Täida_käsk([kompilaator_tööriist] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', Project_juur / '_15_kompilaator', '-I', Project_juur / 'vendor/tinycc', '-I', Project_juur / 'kasutaja',
-             '-I', järk_süsteem / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', Project_juur / '_15_kompilaator/kompilaator_tööriist.c', '-o', sihtkoht_VALUE])
+             '-I', järk_süsteem / 'ccompiler', '-isystem', areng / 'usr/include', '-c', Project_juur / '_15_kompilaator/kompilaator_tööriist.c', '-o', sihtkoht_VALUE])
         Täida_käsk([liitmik, '--gc-sections', '-T', Project_juur / 'kasutaja/Link_küljend.ld', '-z', 'max-page-size=4096',
              '-o', järk_süsteem / 'user/cc.elf', järk_süsteem / 'user/start.o', järk_süsteem / 'user/runtime.o', sihtkoht_VALUE] +
              [järk_süsteem / 'ccompiler' / (Nimi_2 + '.o') for Nimi_2 in ('CLR_tugi', 'Käivita_2', '미리번역', 'tagasi_saatma_sild')] +

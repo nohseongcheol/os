@@ -38,5 +38,361 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Dagiti_pannakaisaad",
+      "오류": "Biddut",
+      "이름": "Nagan",
+      "크기": "Kadakkel",
+      "파일": "Papeles",
+      "도구": "Ramramit",
+      "취소": "Ukasen",
+      "파일명": "Nagan_ti_papeles",
+      "값": "Pateg",
+      "둘": "dua",
+      "밀리초": "milisegundo",
+      "색": "maris",
+      "설명": "Deskripsion",
+      "암호": "Kontrasenias",
+      "언어": "Pagsasao",
+      "오른쪽": "kannawan",
+      "왼쪽": "kanigid",
+      "접두": "Pasakbay",
+      "초": "segundo",
+      "판번호": "Bersion",
+      "거리": "distansia",
+      "길이": "unday",
+      "넷째": "maikapat",
+      "높이": "rang_ay",
+      "다섯째": "maikalima",
+      "단어": "sao",
+      "도움": "saklolo",
+      "둘째": "maikadua",
+      "성공": "gun_od",
+      "셋째": "maikatlo",
+      "예제": "alagad",
+      "정보": "pakaammo",
+      "체계": "Sistema_ti_panangpaandar",
+      "통신": "komunikasion",
+      "하나": "uno",
+      "test_낱말": "test_sao",
+      "test_언어": "test_Pagsasao",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Pateg",
+      "mw/redirect-value"
+    ],
+    "거리": [
+      "distansia",
+      "wikt-native/Ilocano",
+      {
+        "entry_language": "Ilocano",
+        "form": "distancia",
+        "language": "es",
+        "relation": "borrowed"
+      }
+    ],
+    "길이": [
+      "unday",
+      "wikt-native/Ilocano"
+    ],
+    "넷째": [
+      "maikapat",
+      "number-tables/iloko.htm"
+    ],
+    "높이": [
+      "rang-ay",
+      "wikt-native/Ilocano"
+    ],
+    "다섯째": [
+      "maikalima",
+      "number-tables/iloko.htm"
+    ],
+    "단어": [
+      "sao",
+      "wikt-native/Ilocano",
+      {
+        "entry_language": "Ilocano",
+        "form": "*sahuq",
+        "language": "phi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "Ramramit",
+      "mw/toolbox"
+    ],
+    "도움": [
+      "saklolo",
+      "wikt-native/Ilocano",
+      {
+        "entry_language": "Ilocano",
+        "form": "socorro",
+        "language": "es-ear",
+        "relation": "borrowed"
+      }
+    ],
+    "둘": [
+      "dua",
+      "wikt/two",
+      {
+        "entry_language": "Ilocano",
+        "form": "-",
+        "language": "phi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "maikadua",
+      "number-tables/iloko.htm"
+    ],
+    "밀리초": [
+      "milisegundo",
+      "wd/Q723733"
+    ],
+    "색": [
+      "maris",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Deskripsion",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "gun-od",
+      "wikt-native/Ilocano"
+    ],
+    "셋째": [
+      "maikatlo",
+      "number-tables/iloko.htm"
+    ],
+    "암호": [
+      "Kontrasenias",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Pagsasao",
+      "mw/pagelang-language"
+    ],
+    "예제": [
+      "alagad",
+      "wikt-native/Ilocano",
+      {
+        "entry_language": "Ilocano",
+        "form": "*alagad",
+        "language": "phi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "오른쪽": [
+      "kannawan",
+      "panlex/207/ilo-000/199"
+    ],
+    "왼쪽": [
+      "kanigid",
+      "wikt/left"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "Pasakbay",
+      "mw/interwiki-prefix-label"
+    ],
+    "정보": [
+      "pakaammo",
+      "plm/27901406/ilo-000"
+    ],
+    "체계": [
+      "Sistema ti panangpaandar",
+      "plm/1249164/ilo-000"
+    ],
+    "초": [
+      "segundo",
+      "wd/Q11574"
+    ],
+    "통신": [
+      "komunikasion",
+      "wikt-native/Ilocano",
+      {
+        "entry_language": "Ilocano",
+        "form": "comunicación",
+        "language": "es",
+        "relation": "borrowed"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Nagan ti papeles",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "Bersion",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "uno",
+      "wikt-native/Ilocano",
+      {
+        "entry_language": "Ilocano",
+        "form": "uno",
+        "language": "es",
+        "relation": "borrowed"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Ilocano/distansia": {
+      "url": "https://en.wiktionary.org/wiki/distansia#Ilocano",
+      "language": "ilo"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Ilocano/unday": {
+      "url": "https://en.wiktionary.org/wiki/unday#Ilocano",
+      "language": "ilo"
+    },
+    "number-tables/iloko.htm": {
+      "language": "Iloko",
+      "sha256": "44874fe9818f4db2f5fc71d7b61d09928b4682a4cb8312f6203691b7b94b0eb3",
+      "url": "https://www.omniglot.com/language/numbers/iloko.htm"
+    },
+    "wikt-native/Ilocano/rang-ay": {
+      "url": "https://en.wiktionary.org/wiki/rang-ay#Ilocano",
+      "language": "ilo"
+    },
+    "wikt-native/Ilocano/sao": {
+      "url": "https://en.wiktionary.org/wiki/sao#Ilocano",
+      "language": "ilo"
+    },
+    "wikt-native/Ilocano/saklolo": {
+      "url": "https://en.wiktionary.org/wiki/saklolo#Ilocano",
+      "language": "ilo"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wd/Q723733": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q723733.json",
+      "revision": 2574973049
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt-native/Ilocano/gun-od": {
+      "url": "https://en.wiktionary.org/wiki/gun-od#Ilocano",
+      "language": "ilo"
+    },
+    "wikt-native/Ilocano/alagad": {
+      "url": "https://en.wiktionary.org/wiki/alagad#Ilocano",
+      "language": "ilo"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "wikt-native/Ilocano/komunikasion": {
+      "url": "https://en.wiktionary.org/wiki/komunikasion#Ilocano",
+      "language": "ilo"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt-native/Ilocano/uno": {
+      "url": "https://en.wiktionary.org/wiki/uno#Ilocano",
+      "language": "ilo"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_sao",
+      "subject_role": "단어",
+      "attestation": [
+        "sao",
+        "wikt-native/Ilocano",
+        {
+          "entry_language": "Ilocano",
+          "form": "*sahuq",
+          "language": "phi-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Ilocano/sao": {
+          "url": "https://en.wiktionary.org/wiki/sao#Ilocano",
+          "language": "ilo"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Pagsasao",
+      "subject_role": "언어",
+      "attestation": [
+        "Pagsasao",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

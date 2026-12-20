@@ -20,7 +20,7 @@ def 자바라이브러리만들기(기준경로, 실행):
             raise ValueError('JVM class/name limit: ' + 이름)
         항목들.append((상대경로, 이름, 내용자료))
     머리부 = ['/* Generated class resources; accessed only within the EL0 JVM. */',
-              'typedef struct { const char *이름; const unsigned char *자료; unsigned 크기; } 자바자원;']
+              'typedef struct { const char *이름; const unsigned char *자료; unsigned Mapimo; } 자바자원;']
     for 순번, (_, 이름, 내용자료) in enumerate(항목들):
         머리부.append('static const unsigned char 자바클래스자료_%d[] = {%s};' % (순번, ','.join(str(둘째값) for 둘째값 in 내용자료)))
     머리부.append('static const 자바자원 자바클래스들[] = {')

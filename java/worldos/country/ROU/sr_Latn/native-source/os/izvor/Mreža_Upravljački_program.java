@@ -31,9 +31,9 @@ public final class Mreža_Upravljački_program {
 
     static boolean vrati_VALUE() {
         uređaj_VALUE.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int koristiti = uređaj_VALUE.밀리초();
+        int koristiti = uređaj_VALUE.milisekunda();
         while ((uređaj_VALUE.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (uređaj_VALUE.밀리초() - koristiti > 100) return false;
+            if (uređaj_VALUE.milisekunda() - koristiti > 100) return false;
         primiti_pozicija = 0; 송신칸 = 0;
         uređaj_VALUE.입출력정수쓰기(입출력기준주소 + 0x30, uređaj_VALUE.Mreža_Memorija());
         for (int INDEX = 0; INDEX < 4; INDEX++) uređaj_VALUE.입출력정수쓰기(입출력기준주소 + 0x20 + INDEX * 4, uređaj_VALUE.Mreža_Memorija() + 12288);
@@ -49,16 +49,16 @@ public final class Mreža_Upravljački_program {
         if (입출력기준주소 == 0) return -19;
         if (길이 < 14 || 길이 > 1514) return -90;
         int status_port = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int koristiti = uređaj_VALUE.밀리초();
+        int koristiti = uređaj_VALUE.milisekunda();
         while ((uređaj_VALUE.입출력정수읽기(status_port) & 0x2000) == 0)
-            if (uređaj_VALUE.밀리초() - koristiti > 100) return -110;
+            if (uređaj_VALUE.milisekunda() - koristiti > 100) return -110;
         int promeniti_veličinu = 길이 < 60 ? 60 : 길이;
         for (int INDEX = 0; INDEX < promeniti_veličinu; INDEX++)
             uređaj_VALUE.기억쓰기(uređaj_VALUE.Mreža_Memorija() + 12288 + INDEX, INDEX < 길이 ? podaci[INDEX] : 0);
         uređaj_VALUE.입출력정수쓰기(status_port, promeniti_veličinu | 0x00080000);
-        koristiti = uređaj_VALUE.밀리초();
+        koristiti = uređaj_VALUE.milisekunda();
         while ((uređaj_VALUE.입출력정수읽기(status_port) & 0xe0008000) == 0)
-            if (uređaj_VALUE.밀리초() - koristiti > 100) return -110;
+            if (uređaj_VALUE.milisekunda() - koristiti > 100) return -110;
         if ((uređaj_VALUE.입출력정수읽기(status_port) & 0x8000) == 0) { greška_COUNT++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;

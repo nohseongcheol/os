@@ -11,7 +11,7 @@ def BIND_slutpunkt():
     opdele_tekst_VÆRDI.add_argument('files', nargs='+', help='Navn=ELF경로')
     parameter_argument = opdele_tekst_VÆRDI.parse_args()
     if len(parameter_argument.files) > 32:
-        opdele_tekst_VÆRDI.error('app_f5044b9b 최대 32개')
+        opdele_tekst_VÆRDI.error('app_f5044b9b maksimum 32개')
     항목들 = []
     이름들 = set()
     for post_VÆRDI_962f286b in parameter_argument.files:

@@ -76,10 +76,10 @@ def Жүргүзүү():
                 for 자리 in range(0, len(시험), 64):
                     жөнөтүү(시험[자리:자리+64].hex(), b'hex> ')
                 assert b'LOADED' in жөнөтүү('.')
-                결과 = жөнөтүү('cc /relink.c -o /relink')
-                assert b'Compiled native ARM64 ELF' in 결과, 결과
-                결과 = жөнөтүү('run /relink')
-                assert b'LGPL_RELINKED_TINYCC_2026' in 결과 and b'exit 0' in 결과, 결과
+                натыйжа = жөнөтүү('cc /relink.c -o /relink')
+                assert b'Compiled native ARM64 ELF' in натыйжа, натыйжа
+                натыйжа = жөнөтүү('run /relink')
+                assert b'LGPL_RELINKED_TINYCC_2026' in натыйжа and b'exit 0' in натыйжа, натыйжа
                 отчет_маани_ddf2aaf3['checks'].append('Booted modified kernel; guest cc compiled source requiring new macro; resulting ELF executed')
             finally:
                 белгилөө_маани.close()

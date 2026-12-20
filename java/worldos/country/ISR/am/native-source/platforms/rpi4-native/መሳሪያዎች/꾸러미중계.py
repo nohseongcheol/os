@@ -63,7 +63,7 @@ def 압축풀기(ፋይል_ምዝግብ_ስም, ውሂብ, ስም, ስሪት_እ
                 መተላለፊያ = ምዝግብ_እሴት.filename.rstrip('/')
                 ትክክለኛነት_አረጋግጥ_ዱካ(መተላለፊያ, False)
                 if (ምዝግብ_እሴት.external_attr >> 16) & 0o170000 == 0o120000:
-                    raise ValueError('심볼릭 링크는 설치할 수 없습니다.')
+                    raise ValueError('심볼릭 링크는 설치할 ቁጥር 없습니다.')
                 if ምዝግብ_እሴት.filename.endswith('/'):
                     continue
                 if '.dist-info/' in መተላለፊያ:
@@ -104,10 +104,10 @@ def 압축풀기(ፋይል_ምዝግብ_ስም, ውሂብ, ስም, ስሪት_እ
     else:
         raise ValueError('순수 Python wheel 또는 micropython-* ምንጭ_ዛፍ 배포형이 필요합니다.')
     if not 파일들 or len(명세들) != 1:
-        raise ValueError('소스와 배포 메타데이터가 필요합니다.')
+        raise ValueError('소스와 ስርጭት 메타데이터가 필요합니다.')
     명세 = email.parser.Parser().parsestr(명세들[0])
     if 요청해석(명세.get('Name', ''))[0] != ስም or 명세.get('Version') != ስሪት_እሴት:
-        raise ValueError('배포 메타데이터의 ስም·버전 불일치')
+        raise ValueError('ስርጭት 메타데이터의 ስም·버전 불일치')
     if 명세.get_all('Requires-Dist') or 명세.get_all('Requires'):
         raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다. 의존성 없는 호환 꾸러미를 사용하십시오.')
     return 파일들
@@ -115,13 +115,13 @@ def 압축풀기(ፋይል_ምዝግብ_ስም, ውሂብ, ስም, ስሪት_እ
 
 def 웹읽기(አድራሻ, 한도):
     if not አድራሻ.startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-        raise ValueError('PyPI HTTPS 배포 주소만 허용합니다.')
+        raise ValueError('PyPI HTTPS ስርጭት 주소만 허용합니다.')
     with urllib.request.urlopen(አድራሻ, timeout=30) as መልስ:
         if not መልስ.geturl().startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-            raise ValueError('예상하지 않은 배포 አድራሻ አንቀሳቅስ_እሴት')
+            raise ValueError('예상하지 않은 ስርጭት አድራሻ አንቀሳቅስ_እሴት')
         ውሂብ = መልስ.read(한도 + 1)
     if len(ውሂብ) > 한도:
-        raise ValueError('배포 ፋይል መጠን 제한 초과')
+        raise ValueError('ስርጭት ፋይል መጠን 제한 초과')
     return ውሂብ
 
 
@@ -150,7 +150,7 @@ class ቀርቅብ_ማከማቻ:
             መዝግብ_ረድፍ = json.loads(መዝግብ_ዱካ.read_text())
             ውሂብ = 배포경로.read_bytes()
             if hashlib.sha256(ውሂብ).hexdigest() != መዝግብ_ረድፍ['sha256']:
-                raise ValueError('저장된 배포 파일의 SHA-256 불일치')
+                raise ValueError('저장된 ስርጭት 파일의 SHA-256 불일치')
         else:
             if 자신.የመረጃ_ቴክኖሎጂ_ከመስመር_ውጪ:
                 raise ValueError('የመረጃ_ቴክኖሎጂ_ከመስመር_ውጪ 저장소에 없는 ቀርቅብ: ' + 요청)
@@ -162,11 +162,11 @@ class ቀርቅብ_ማከማቻ:
             if not 후보 and ስም.startswith('micropython-'):
                 후보 = [ምዝግብ_እሴት for ምዝግብ_እሴት in የስርዓት_መረጃ['urls'] if not ምዝግብ_እሴት.get('yanked') and ምዝግብ_እሴት['filename'].endswith('.tar.gz')]
             if not 후보:
-                raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
+                raise ValueError('지원되는 순수 Python ስርጭት 파일이 없습니다.')
             የተመረጠ_እሴት = 후보[0]
             ውሂብ = 웹읽기(የተመረጠ_እሴት['url'], 4194304)
             if hashlib.sha256(ውሂብ).hexdigest() != የተመረጠ_እሴት['digests']['sha256']:
-                raise ValueError('PyPI 배포 ፋይል SHA-256 불일치')
+                raise ValueError('PyPI ስርጭት ፋይል SHA-256 불일치')
             መዝግብ_ረድፍ = {'name': ስም, 'version': የስርዓት_መረጃ['info']['version'], 'filename': የተመረጠ_እሴት['filename'],
                     'url': የተመረጠ_እሴት['url'], 'sha256': የተመረጠ_እሴት['digests']['sha256']}
             # 검사가 끝나기 전에는 저장하지 않는다.
@@ -226,7 +226,7 @@ def ማስኬጃ():
     አግልሎ_ማስቀመጥ_48ee4b1b.add_argument('--port', type=int, default=8027)
     አግልሎ_ማስቀመጥ_48ee4b1b.add_argument('--cache', type=Path, default=አሳይ_ስር/'build/pip-cache')
     አግልሎ_ማስቀመጥ_48ee4b1b.add_argument('--offline', action='store_true')
-    አግልሎ_ማስቀመጥ_48ee4b1b.add_argument('--fetch', help='ፈጽም_ትእዛዝ 없이 호환 배포 파일을 내려받아 검사·ማከማቻ_እሴት')
+    አግልሎ_ማስቀመጥ_48ee4b1b.add_argument('--fetch', help='ፈጽም_ትእዛዝ 없이 호환 ስርጭት 파일을 내려받아 검사·ማከማቻ_እሴት')
     인수 = አግልሎ_ማስቀመጥ_48ee4b1b.parse_args()
     if 인수.fetch:
         ውሂብ = ቀርቅብ_ማከማቻ(인수.cache, 인수.offline).አዘጋጅ_9ce364fc(인수.fetch)

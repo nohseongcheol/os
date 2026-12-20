@@ -24,8 +24,8 @@ public final class 전문통로 {
         } catch (java.io.IOException Ката) { throw 예외변환.киргизүү_чыгаруу(Ката); }
         catch (RuntimeException Ката) { throw 예외변환.аткаруу_буйрук(Ката); }
     }
-    public void 대기시간(int 밀리초) throws 입출력예외 {
-        try { 통신.대기시간(표준종단, 밀리초);
+    public void 대기시간(int миллисекунд) throws 입출력예외 {
+        try { 통신.대기시간(표준종단, миллисекунд);
         } catch (java.io.IOException Ката) { throw 예외변환.киргизүү_чыгаруу(Ката); }
         catch (RuntimeException Ката) { throw 예외변환.аткаруу_буйрук(Ката); }
     }

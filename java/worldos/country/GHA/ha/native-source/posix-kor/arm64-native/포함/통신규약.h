@@ -46,14 +46,14 @@ int HAƊI_Hanyar_sadarwa(int 종단, const struct 통신주소 *imel, 통신주�
 int 통신연결기다리기(int 종단, int 대기수);
 int 통신연결받기(int 종단, struct 통신주소 *imel, 통신주소길이형 *Tsawo_Daraja);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
+int pk_connect(int fd, const struct pk_sockaddr *imel, pk_socklen_t Tsawo_Daraja);
 int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_accept(int fd, struct pk_sockaddr *imel, pk_socklen_t *Tsawo_Daraja);
+int pk_socket(int imel_Iyali, int type, int Gusar_da_furotukol);
+int pk_bind(int fd, const struct pk_sockaddr *imel, pk_socklen_t Tsawo_Daraja);
+intptr_t pk_sendto(int fd, const void *Tarin_bayani, size_t count, int Saituna, const struct pk_sockaddr *imel, pk_socklen_t Tsawo_Daraja);
+intptr_t pk_recvfrom(int fd, void *Tarin_bayani, size_t count, int Saituna, struct pk_sockaddr *imel, pk_socklen_t *Tsawo_Daraja);
+int pk_getsockname(int fd, struct pk_sockaddr *imel, pk_socklen_t *Tsawo_Daraja);
 #ifdef __cplusplus
 }
 #endif

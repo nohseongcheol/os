@@ -88,7 +88,7 @@ def Жүргүзүү():
             subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',терезе,str(결과자료/'remmina-korean.png')])
             누름값('F9','Return')
             기다리기(b'jkoros-native> ',Жылбышуу_маани)
-            # актуалдуу_берилмелер Remmina의 화면 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
+            # актуалдуу_берилмелер Remmina의 экран 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
             from PIL import Image
             чийүү_маани=Image.open(str(결과자료/'remmina-korean.png')).convert('RGB')
             башжазуу_тилкеси=None
@@ -116,10 +116,10 @@ def Жүргүзүү():
             화상기다리기('remmina-resized.png',[
                 ((башжазуу_тилкеси[0]+447,башжазуу_тилкеси[1]+279),(39,49,64)),((가로,세로),(24,32,48))])
             if shutil.which('dpkg-query'):
-                판번호=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
+                Нуска=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
             else:
-                판번호=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
-            ырастоо_отчет.update(passed=True,display=환경['DISPLAY'],remmina_version=판번호,
+                Нуска=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
+            ырастоо_отчет.update(passed=True,display=환경['DISPLAY'],remmina_version=Нуска,
                 checks=['actual Remmina VNC client, isolated X display and D-Bus',
                         'English ASCII keys -> F9 -> Korean composition -> English',
                         'Shift+Space toggles with compound vowels/final splitting',

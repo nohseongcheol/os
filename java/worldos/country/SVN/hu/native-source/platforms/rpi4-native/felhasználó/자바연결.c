@@ -238,3 +238,28 @@ gép_szó eszköz_vizuális_felület_SMS(gép_szó azonosító_ÉRTÉK,gép_szó
     for(gép_szó 순번=0;순번<cikk_DARAB;순번++){unsigned karakterkódolás=원본주소[순번+1];if(karakterkódolás>=0xd800&&karakterkódolás<=0xdbff&&순번+1<cikk_DARAB){unsigned 낮은값=원본주소[++순번+1];if(낮은값<0xdc00||낮은값>0xdfff)return (uint32_t)-22;karakterkódolás=0x10000+((karakterkódolás-0xd800)<<10)+낮은값-0xdc00;}if(bejegyzés_DARAB==127)return (uint32_t)-22;adat[bejegyzés_DARAB++]=karakterkódolás;}
     return (uint32_t)사용자호출(21,azonosító_ÉRTÉK,(gép_szó)adat,bejegyzés_DARAB,0,0,0);
 }
+
+extern __typeof__(eszköz_Altípus) tool_kind __attribute__((alias("eszköz_Altípus")));
+extern __typeof__(eszköz_KAPCSOLAT) tool_connect __attribute__((alias("eszköz_KAPCSOLAT")));
+extern __typeof__(eszköz_Stream) tool_stream __attribute__((alias("eszköz_Stream")));
+extern __typeof__(eszköz_UDP_készít) tool_udp_open __attribute__((alias("eszköz_UDP_készít")));
+extern __typeof__(eszköz_UDP_küld) tool_udp_send __attribute__((alias("eszköz_UDP_küld")));
+extern __typeof__(eszköz_UDP_küld_CÍM) tool_udp_send_address __attribute__((alias("eszköz_UDP_küld_CÍM")));
+extern __typeof__(eszköz_UDP_port) tool_udp_port __attribute__((alias("eszköz_UDP_port")));
+extern __typeof__(eszköz_argumentum) tool_argument __attribute__((alias("eszköz_argumentum")));
+extern __typeof__(eszköz_bezár) tool_close __attribute__((alias("eszköz_bezár")));
+extern __typeof__(eszköz_grafika_várj) tool_graphics_wait __attribute__((alias("eszköz_grafika_várj")));
+extern __typeof__(eszköz_karakter) tool_character __attribute__((alias("eszköz_karakter")));
+extern __typeof__(eszköz_készít) tool_open __attribute__((alias("eszköz_készít")));
+extern __typeof__(eszköz_téglalap) tool_rectangle __attribute__((alias("eszköz_téglalap")));
+extern __typeof__(eszköz_vizuális_felület) tool_gui __attribute__((alias("eszköz_vizuális_felület")));
+extern __typeof__(eszköz_vizuális_felület_SMS) tool_gui_text __attribute__((alias("eszköz_vizuális_felület_SMS")));
+extern __typeof__(eszköz_ír) tool_write __attribute__((alias("eszköz_ír")));
+extern __typeof__(eszköz_ír_bájt) tool_write_byte __attribute__((alias("eszköz_ír_bájt")));
+extern __typeof__(도구밀리초) tool_millis __attribute__((alias("도구밀리초")));
+extern __typeof__(도구바이트읽기) tool_read_byte __attribute__((alias("도구바이트읽기")));
+extern __typeof__(도구인수개수) tool_argc __attribute__((alias("도구인수개수")));
+extern __typeof__(도구읽기) tool_read __attribute__((alias("도구읽기")));
+extern __typeof__(도구전문받기) tool_udp_recv __attribute__((alias("도구전문받기")));
+extern __typeof__(도구출력) tool_print __attribute__((alias("도구출력")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

@@ -25,9 +25,9 @@ def Paleisti():
             Vykdyti_komanda('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=KR_duomenys/'Stream_VALUE.elf'
         subprocess.check_call(['python3',str(programuotojo_rinkinys/'compile.py'),str(programuotojo_rinkinys/'examples/Stream_VALUE.c'),'-o',str(실행파일)])
-        Vykdyti_komanda('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        Vykdyti_komanda('korean-python',Project_šaknis/'예제/한글코딩/인사.py',['--include',str(Project_šaknis/'예제/한글코딩/Lietuvių.py')],'안녕하세요 누리')
-        Vykdyti_komanda('guest-korean-javac',Project_šaknis/'예제/한글코딩/인사.java',[],'안녕하세요 · bendras_VALUE=42')
+        Vykdyti_komanda('c-stream-queues',실행파일,[],'C posix-kor 연결형 Ryšiai PASS')
+        Vykdyti_komanda('korean-python',Project_šaknis/'Pavyzdžiai/한글코딩/인사.py',['--include',str(Project_šaknis/'Pavyzdžiai/한글코딩/Lietuvių.py')],'안녕하세요 누리')
+        Vykdyti_komanda('guest-korean-javac',Project_šaknis/'Pavyzdžiai/한글코딩/인사.java',[],'안녕하세요 · bendras_VALUE=42')
         tikrinimas_pranešti['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(KR_duomenys/'report.json').write_text(json.dumps(tikrinimas_pranešti,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':Paleisti()

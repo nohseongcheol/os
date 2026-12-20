@@ -70,9 +70,9 @@ public final class 파일보존 {
             СМС_Терминал.язу("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         Саклагыч_мобиль_тоташу.사용가능 = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { СМС_Терминал.язу("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int беренче = 보존본검사(0), икенче = 보존본검사(1);
+        if (беренче < 0 && икенче < 0) { СМС_Терминал.язу("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = беренче >= икенче ? 0 : 1; 세대번호 = беренче >= икенче ? беренче : икенче;
         if (йөкләү(현재보존본) < 0) {
             СМС_Терминал.язу("STORE read failed; halted to preserve files\n"); мобиль_VALUE.정지();
         }

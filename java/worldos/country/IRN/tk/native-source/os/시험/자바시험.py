@@ -24,13 +24,13 @@ def redaktirle_baha(kompýuter, Ad, Mazmun_baha, Store_baha=True):
         kompýuter.기다림('...> ', Bitir)
     Bitir = len(kompýuter.hasaba_alyş_setir)
     kompýuter.직렬.sendall(b'.save\n' if Store_baha else b'.cancel\n')
-    결과 = kompýuter.기다림('jkoros> ', Bitir)
-    assert ('Saved:' if Store_baha else 'Cancelled; original preserved') in 결과, 결과
+    netije = kompýuter.기다림('jkoros> ', Bitir)
+    assert ('Saved:' if Store_baha else 'Cancelled; original preserved') in netije, netije
 
 
 def faýl_salgy():
-    결과 = subprocess.check_output(['nm', '-n', str(위치 / 'build/kernel.elf')], universal_newlines=True)
-    for setir in 결과.splitlines():
+    netije = subprocess.check_output(['nm', '-n', str(위치 / 'build/kernel.elf')], universal_newlines=True)
+    for setir in netije.splitlines():
         if setir.endswith(' ram_files'):
             return int(setir.split()[0], 16)
     raise AssertionError('ram_files symbol missing')
@@ -50,7 +50,7 @@ def 게스트파일(kompýuter, ýer_baha, Ululyk, Ýol):
 
 def 실행시험(종류):
     kompýuter = hyýaly_kompýuter(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, Tor_baha=False)
-    결과 = {}
+    netije = {}
     try:
         kompýuter.buýruk('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
         kompýuter.buýruk('java -version', ['class 45..52 subset; not OpenJDK', 'Exit: 0'])
@@ -99,7 +99,7 @@ def 실행시험(종류):
         기대 = ['720', '21', '0', 'true', 'false', 'true', '-2147483648', 'guest', '5', '2',
                 'sum=21', '12xfalse', 'logic=true', 'b', 'letter=b', '20']
         출력 = kompýuter.buýruk('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
-        결과['guest_output'] = 출력
+        netije['guest_output'] = 출력
         girizmeklik_Sanaw = kompýuter.buýruk('ls', ['Calc.class'])
         Ululyk = int(re.search(r'Calc\.class\s+(\d+) bytes', girizmeklik_Sanaw).group(1))
         with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as katalog_baha:
@@ -107,8 +107,8 @@ def 실행시험(종류):
             maglumat = 게스트파일(kompýuter, 3, Ululyk, Ýol)
             hakyky_maglumat = subprocess.check_output(['java', '-Xverify:all', '-cp', katalog_baha, 'Calc', '6', 'guest'], universal_newlines=True)
             assert hakyky_maglumat.splitlines() == 기대, hakyky_maglumat
-            결과['class_sha256'] = hashlib.sha256(maglumat).hexdigest()
-            결과['openjdk_output'] = hakyky_maglumat
+            netije['class_sha256'] = hashlib.sha256(maglumat).hexdigest()
+            netije['openjdk_output'] = hakyky_maglumat
         # 실패한 redaktirle_baha/컴파일은 기존 class를 보존한다.
         redaktirle_baha(kompýuter, 'Calc.java', 'not Java at all', Store_baha=False)
         kompýuter.buýruk('javac Calc.java', ['Compiled:', 'Exit: 0'])
@@ -156,9 +156,9 @@ def 실행시험(종류):
         kompýuter.buýruk('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
         kompýuter.buýruk('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in kompýuter.hasaba_alyş_setir.decode('utf-8', 'replace')
-        결과['serial'] = kompýuter.hasaba_alyş_setir.decode('utf-8', 'replace')
+        netije['serial'] = kompýuter.hasaba_alyş_setir.decode('utf-8', 'replace')
         print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
-        return 결과
+        return netije
     finally:
         kompýuter.Ýap()
 
@@ -259,6 +259,6 @@ if __name__ == '__main__':
     seljer_baha = argparse.ArgumentParser()
     seljer_baha.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
     인수 = seljer_baha.parse_args()
-    결과 = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
-    결과['import'] = 적재시험()
-    (위치 / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')
+    netije = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
+    netije['import'] = 적재시험()
+    (위치 / 'build/자바시험.json').write_text(json.dumps(netije, ensure_ascii=False, indent=2) + '\n')

@@ -77,23 +77,23 @@ def test_언어(언어,되돌림서버항목,결과자료):
         받은수=bytearray();파일전송접속.retrbinary('RETR 함께.txt',받은수.extend);assert 받은수==내용자료;파일전송접속.delete('함께.txt')
         # No installation command: every language and the manual exist at boot.
         목록보내기=셸('ls /example')
-        assert all(이름 in 목록보내기 for 이름 in ('java/','c/','python/','README.md')),목록보내기
+        assert all(it in 목록보내기 for it in ('java/','c/','python/','README.md')),목록보내기
         if 언어=='java':
             꾸러미명세=json.loads((기준/'build/examples/manifest.json').read_text())
             for 경로,진입점 in 꾸러미명세.items():
                 셸('cp '+경로+' /example-check.bin')
-                내용=bytearray();파일전송접속.retrbinary('RETR example-check.bin',내용.extend)
-                assert len(내용)==진입점['bytes'] and hashlib.sha256(내용).hexdigest()==진입점['sha256'],경로
+                masou=bytearray();파일전송접속.retrbinary('RETR example-check.bin',masou.extend)
+                assert len(masou)==진입점['bytes'] and hashlib.sha256(masou).hexdigest()==진입점['sha256'],경로
             파일전송접속.delete('example-check.bin')
             # Exercise packed file bytes, the last byte of a full file, and root
             # FTP listing for file slots above the former 16-entry limit.
             실행바이너리=bytes(range(256))*64
             파일전송접속.storbinary('STOR boundary.bin',io.BytesIO(실행바이너리))
-            내용=bytearray();파일전송접속.retrbinary('RETR boundary.bin',내용.extend)
-            assert 내용==실행바이너리 and 'boundary.bin' in 파일전송접속.nlst()
+            masou=bytearray();파일전송접속.retrbinary('RETR boundary.bin',masou.extend)
+            assert masou==실행바이너리 and 'boundary.bin' in 파일전송접속.nlst()
             셸('cp /boundary.bin /boundary-copy.bin')
-            내용=bytearray();파일전송접속.retrbinary('RETR boundary-copy.bin',내용.extend)
-            assert 내용==실행바이너리
+            masou=bytearray();파일전송접속.retrbinary('RETR boundary-copy.bin',masou.extend)
+            assert masou==실행바이너리
             파일전송접속.delete('boundary.bin');파일전송접속.delete('boundary-copy.bin')
         assert '출력예제' in 셸('ls /example/'+언어)
         셸('cd /example/'+언어)
@@ -105,15 +105,15 @@ def test_언어(언어,되돌림서버항목,결과자료):
             실행('java 네트워크예제 {} {}'.format(되돌림서버항목.연결접속번호,되돌림서버항목.전문접속번호),'JAVA 네트워크 확인: TCP UDP 한글')
             그림명령='java 그래픽예제'
         elif 언어=='c':
-            for 이름,전달값,예상결과 in [('출력','', 'C 출력: 안녕하세요 😀'),('파일','',예상파일),
+            for it,전달값,예상결과 in [('출력','', 'C 출력: 안녕하세요 😀'),('파일','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.전문접속번호),'C 네트워크 확인: UDP 한글')]:
-                실행('cc '+이름+'예제.c -o 실행','Compiled native ARM64 ELF:')
+                실행('cc '+it+'예제.c -o 실행','Compiled native ARM64 ELF:')
                 실행('./실행'+전달값,예상결과)
             실행('cc 그래픽예제.c -o 실행','Compiled native ARM64 ELF:');그림명령='./실행'
         else:
-            for 이름,전달값,예상결과 in [('출력','','PYTHON 출력: 안녕하세요 😀'),('파일','',예상파일),
+            for it,전달값,예상결과 in [('출력','','PYTHON 출력: 안녕하세요 😀'),('파일','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.전문접속번호),'PYTHON 네트워크 확인: UDP 한글')]:
-                실행('python '+이름+'예제.py'+전달값,예상결과)
+                실행('python '+it+'예제.py'+전달값,예상결과)
             그림명령='python 그래픽예제.py'
         그림시작=시작위치(그림명령)
         글=수신하기('그림을 확인한 뒤 Enter를 누르세요.\r\n'.encode(),그림시작)

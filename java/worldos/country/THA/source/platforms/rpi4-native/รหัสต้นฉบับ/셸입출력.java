@@ -15,7 +15,7 @@ public final class 셸입출력 {
         else ผลผลิต_ข้อมูล[출력길이++] = ค่า;
         return 1;
     }
-    public static int 입력() {
+    public static int ป้อนค่า() {
         if (ไฟล์อินพุท >= 3) { int 처리값 = แฟ้มในหน่วยความจํา.อ่าน(ไฟล์อินพุท); return 처리값 == 256 ? -2 : 처리값; }
         if (파이프입력) return 입력위치 < 입력길이 ? 입력자료[입력위치++] : -2;
         return -3; // UART로 ส่งต่อ_ค่า_24592b8a

@@ -9,6 +9,6 @@ if __name__ == '__main__':
     program_ecrane_de_lansare.run_module('되돌림시험서버', run_name='__main__', alter_sys=True)
 else:
     구현 = TAKE_VALUE.import_module('되돌림시험서버')
-    mapare_VALUE = {'data': 'date', 'e': '보조항목', 'connection': 'conexiune_e05f319b', 'f': 'Fișier_intrare', 'peer': 'pereche_VALUE', 'self': '자신', 'udp': 'diagramă_informații_control', 't': 'Terminal_intrare', 'tcp': 'conexiune_control', 'EchoFixture': '되돌림시험서버', 'args': 'argument_ARRAY', 'chunk': '조각'}
+    mapare_VALUE = {'data': 'date', 'e': '보조항목', 'connection': 'conexiune_e05f319b', 'f': 'Fișier_intrare', 'peer': 'pereche_VALUE', 'self': '자신', 'udp': 'diagramă_informații_control', 't': 'Terminal_intrare', 'tcp': 'conexiune_control', 'EchoFixture': '되돌림시험서버', 'args': 'argument_ARRAY', 'chunk': 'crâmpei'}
     for Anteriorul_element, curent_element in mapare_VALUE.items():
         if hasattr(구현, curent_element): globals()[Anteriorul_element] = getattr(구현, curent_element)

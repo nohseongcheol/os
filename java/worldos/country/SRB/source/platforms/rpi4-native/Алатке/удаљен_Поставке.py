@@ -47,7 +47,7 @@ def Припремити(пројектовати_корен=пројектов�
     # The native DES code must always receive exactly eight bytes, even for "".
     화면열쇠 = 화면암호[:8].ljust(8, b'\0')
     def низ_вриједност(Назив, вриједност):
-        return 'static const unsigned char '+Назив+'[] = {'+','.join(str(수) for 수 in вриједност)+'};\n'
+        return 'static const unsigned char '+Назив+'[] = {'+','.join(str(број) for број in вриједност)+'};\n'
     머리 = низ_вриједност('уређај_Кључ', Кључ_вриједност.read_bytes())
     머리 += низ_вриједност('љуска_лозинка_резиме', hashlib.sha256(љуска_лозинка).digest())
     머리 += низ_вриједност('화면암호', 화면열쇠)

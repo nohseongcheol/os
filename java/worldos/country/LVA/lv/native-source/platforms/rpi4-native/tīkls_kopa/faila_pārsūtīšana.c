@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == atbilde_mainīt_izmērus) { atbilde_mainīt_izmērus = 응답전송량 = 0; if (iziet_programma) atvienot(); }
 }
+
+extern __typeof__(faila_pārsūtīšana_vadība) ftp_control __attribute__((alias("faila_pārsūtīšana_vadība")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

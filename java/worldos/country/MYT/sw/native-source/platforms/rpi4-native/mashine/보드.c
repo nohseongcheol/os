@@ -16,8 +16,18 @@ static volatile uint32_t kikasha_barua_data[64] __attribute__((aligned(16)));
 static unsigned 화면준비됨;
 static uint32_t 팔기억킬로바이트;
 
-void *memset(void *자료위치, int msimbo_wa_kibambo, size_t 개수) { unsigned char *다음위치 = 자료위치; while (개수--) *다음위치++ = msimbo_wa_kibambo; return 자료위치; }
-void *memcpy(void *fikio_data, const void *tungo_data, size_t 개수) { unsigned char *첫째값 = fikio_data; const unsigned char *둘째값 = tungo_data; while (개수--) *첫째값++ = *둘째값++; return fikio_data; }
+void *jazaBaitiZaKumbukumbu(void *anwaniLengwa, int thamaniYaKujaza, size_t idadiYaBaiti) {
+    for (size_t faharasaYaBaiti = 0; faharasaYaBaiti < idadiYaBaiti; ++faharasaYaBaiti) {
+        ((unsigned char *)anwaniLengwa)[faharasaYaBaiti] = (unsigned char)thamaniYaKujaza;
+    }
+    return anwaniLengwa;
+}
+void *nakiliBaitiZaKumbukumbu(void *anwaniLengwa, const void *anwaniChanzo, size_t idadiYaBaiti) {
+    for (size_t faharasaYaBaiti = 0; faharasaYaBaiti < idadiYaBaiti; ++faharasaYaBaiti) {
+        ((unsigned char *)anwaniLengwa)[faharasaYaBaiti] = ((const unsigned char *)anwaniChanzo)[faharasaYaBaiti];
+    }
+    return anwaniLengwa;
+}
 
 static int kikasha_barua(void) {
     uint32_t 요청 = (uint32_t)(uintptr_t)kikasha_barua_data | 8;
@@ -66,7 +76,7 @@ mashine_Neno 보드원시글자읽기(void) {
     return thamani & 255;
 }
 mashine_Neno 보드글자읽기(void) {
-    network_poll();
+    통신망살피기();
     static unsigned 꾸러미안쪽,사용량; static unsigned char pakiti_data[6];
     if(터미널대기())return (uint32_t)-4096;
     if(흐름목록){int32_t msimbo_wa_kibambo=자바셸입력();if(msimbo_wa_kibambo!=-3)return (uint32_t)msimbo_wa_kibambo;}
@@ -88,8 +98,8 @@ mashine_Neno 보드멈추기(mashine_Neno hali_thamani) {
     직렬글출력("\r\nHALTED "); 직렬열여섯진출력(hali_thamani); 직렬글출력("\r\n");
     for (;;) __asm__ volatile("wfe");
 }
-void 커널중단(const char *까닭) __attribute__((noreturn));
-void 커널중단(const char *까닭) { 직렬글출력("\r\nPANIC: "); 직렬글출력(까닭); 보드멈추기(1); __builtin_unreachable(); }
+void 커널중단(const char *sababu) __attribute__((noreturn));
+void 커널중단(const char *sababu) { 직렬글출력("\r\nPANIC: "); 직렬글출력(sababu); 보드멈추기(1); __builtin_unreachable(); }
 void 보드예외(mashine_Neno vighairi_hali, mashine_Neno 명령위치, mashine_Neno batili_anwani) {
     직렬글출력("\r\nEXCEPTION ESR="); 직렬열여섯진출력(vighairi_hali);
     직렬글출력(" PC="); 직렬열여섯진출력(명령위치); 직렬글출력(" FAR="); 직렬열여섯진출력(batili_anwani);
@@ -118,11 +128,11 @@ void 보드준비(void) {
     kikasha_barua_data[0] = 36; kikasha_barua_data[1] = 0; kikasha_barua_data[2] = 0x38002; kikasha_barua_data[3] = 12;
     kikasha_barua_data[4] = 0; kikasha_barua_data[5] = 2; kikasha_barua_data[6] = 48000000; kikasha_barua_data[7] = 0; kikasha_barua_data[8] = 0;
     int 시계정상 = kikasha_barua();
-    uint32_t 속도 = 시계정상 && kikasha_barua_data[6] >= 1843200 ? kikasha_barua_data[6] : 48000000;
+    uint32_t haraka = 시계정상 && kikasha_barua_data[6] >= 1843200 ? kikasha_barua_data[6] : 48000000;
     kikasha_barua_data[0]=32; kikasha_barua_data[1]=0; kikasha_barua_data[2]=0x10005; kikasha_barua_data[3]=8; kikasha_barua_data[4]=0;
     kikasha_barua_data[5]=kikasha_barua_data[6]=kikasha_barua_data[7]=0;
     if (kikasha_barua() && kikasha_barua_data[4]==0x80000008u) 팔기억킬로바이트=kikasha_barua_data[6]/1024;
-    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)속도 * 4 + 57600) / 115200);
+    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)haraka * 4 + 57600) / 115200);
     mashine_sajili(직렬장치 + 0x44) = 0x7ff;
     mashine_sajili(직렬장치 + 0x24) = 육십사배나눔수 / 64;
     mashine_sajili(직렬장치 + 0x28) = 육십사배나눔수 % 64;
@@ -132,15 +142,15 @@ void 보드준비(void) {
     기억장벽();
     직렬글출력("JKOROS AARCH64 BARE METAL\r\n");
     사용자체계준비();
-    network_init();
+    Andaa_Mtandao();
 }
-mashine_Neno 보드파일전송(mashine_Neno Kitendo) { return (uint32_t)ftp_control((int)Kitendo); }
+mashine_Neno 보드파일전송(mashine_Neno Kitendo) { return (uint32_t)faili_hamisha_udhibiti((int)Kitendo); }
 mashine_Neno 보드망상태(mashine_Neno ingizo_thamani, mashine_Neno kielezo) { return 망상태읽기(ingizo_thamani, kielezo); }
 mashine_Neno 보드망설정(mashine_Neno Kitendo, mashine_Neno anwani, mashine_Neno barakoa_thamani, mashine_Neno kichanganishi_mtandao_thamani) { return (uint32_t)sanidi_Mtandao(Kitendo, anwani, barakoa_thamani, kichanganishi_mtandao_thamani); }
 mashine_Neno 보드응답보내기(mashine_Neno anwani, mashine_Neno mpangilio_thamani) { return (uint32_t)응답시험시작(anwani, mpangilio_thamani); }
 mashine_Neno 보드응답읽기(mashine_Neno ingizo_thamani) { return (uint32_t)응답시험읽기(ingizo_thamani); }
 mashine_Neno 보드전원끄기(void) {
-    ftp_control(0);
+    faili_hamisha_udhibiti(0);
     for (unsigned kielezo=0; kielezo<32; kielezo++) funga_Mtandao(kielezo);
     for (unsigned kielezo=0; kielezo<4; kielezo++) 보드사용자제어(32+kielezo);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -207,15 +217,15 @@ static int 현재작업;
 extern void Muktadha_badili(Muktadha *, Muktadha *);
 extern void 자바작업(int32_t);
 mashine_Neno 보드양보(void) {
-    network_poll();
-    int 이전 = 현재작업, 다음 = (이전 + 1) % 3;
-    while (다음 != 이전 && !teknolojia_ya_maelezo_Kukimbia[다음]) 다음 = (다음 + 1) % 3;
-    if (다음 != 이전) {
+    통신망살피기();
+    int 이전 = 현재작업, Mbele = (이전 + 1) % 3;
+    while (Mbele != 이전 && !teknolojia_ya_maelezo_Kukimbia[Mbele]) Mbele = (Mbele + 1) % 3;
+    if (Mbele != 이전) {
         for (unsigned 순번 = 0; 순번 < 2; 순번++)
             if (teknolojia_ya_maelezo_Kukimbia[순번 + 1] && *(uint64_t *)쌓임공간들[순번] != 0x6b6f726f7373746bull)
                 커널중단("task stack guard");
-        현재작업 = 다음;
-        Muktadha_badili(&작업문맥들[이전], &작업문맥들[다음]);
+        현재작업 = Mbele;
+        Muktadha_badili(&작업문맥들[이전], &작업문맥들[Mbele]);
     }
     return 0;
 }
@@ -227,7 +237,7 @@ static void kazi_uwashaji(void) {
 }
 mashine_Neno 보드작업만들기(mashine_Neno kitambulishi_thamani) {
     if (kitambulishi_thamani < 1 || kitambulishi_thamani > 2 || teknolojia_ya_maelezo_Kukimbia[kitambulishi_thamani]) return (uint32_t)-1;
-    memset(&작업문맥들[kitambulishi_thamani], 0, sizeof(Muktadha));
+    jazaBaitiZaKumbukumbu(&작업문맥들[kitambulishi_thamani], 0, sizeof(Muktadha));
     *(uint64_t *)쌓임공간들[kitambulishi_thamani - 1] = 0x6b6f726f7373746bull;
     작업문맥들[kitambulishi_thamani].저장값[11] = (uintptr_t)kazi_uwashaji;
     작업문맥들[kitambulishi_thamani].저장값[12] = (uintptr_t)(쌓임공간들[kitambulishi_thamani - 1] + sizeof(쌓임공간들[0]));
@@ -248,3 +258,22 @@ mashine_Neno 보드체계조회(mashine_Neno ingizo_thamani, mashine_Neno kielez
     return 0;
 }
 int *pk_errno_location(void) { static int 오류들[3]; return &오류들[현재작업]; }
+
+extern __typeof__(보드글자쓰기) board_putc __attribute__((alias("보드글자쓰기")));
+extern __typeof__(보드글자읽기) board_getc __attribute__((alias("보드글자읽기")));
+extern __typeof__(보드멈추기) board_stop __attribute__((alias("보드멈추기")));
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));
+extern __typeof__(보드양보) board_yield __attribute__((alias("보드양보")));
+extern __typeof__(보드예외) board_exception __attribute__((alias("보드예외")));
+extern __typeof__(보드예외수준) board_el __attribute__((alias("보드예외수준")));
+extern __typeof__(보드원시글자읽기) board_raw_getc __attribute__((alias("보드원시글자읽기")));
+extern __typeof__(보드작업만들기) board_task_create __attribute__((alias("보드작업만들기")));
+extern __typeof__(보드작업상태) board_task_state __attribute__((alias("보드작업상태")));
+extern __typeof__(보드준비) board_init __attribute__((alias("보드준비")));
+extern __typeof__(보드통로) board_channel __attribute__((alias("보드통로")));
+extern __typeof__(보드파일전송) board_ftp __attribute__((alias("보드파일전송")));
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(보드흐름설정) board_streams __attribute__((alias("보드흐름설정")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));
+extern __typeof__(jazaBaitiZaKumbukumbu) memset __attribute__((alias("jazaBaitiZaKumbukumbu")));
+extern __typeof__(nakiliBaitiZaKumbukumbu) memcpy __attribute__((alias("nakiliBaitiZaKumbukumbu")));

@@ -156,12 +156,12 @@ void 파일전송살피기(void) {
         if (개수 < 0) { روڪيو_منتقلي(); جواب_ڏيو("426 Data connection failed\r\n"); break; }
         سرگرمي = 보드밀리초();
         if (개수 == 0) {
-            int 결과 = -1;
+            int نتيجو = -1;
             if (!실패여부) {
                 int فائل_منهن_ڏيڻ = pk_open(منتقلي_نالو, 쓰기전용 | 없으면만들기 | 내용비우기, 0600);
-                if (فائل_منهن_ڏيڻ >= 0) { 결과 = pk_write(فائل_منهن_ڏيڻ, منتقلي_حالت, 사용량); pk_close(فائل_منهن_ڏيڻ); }
+                if (فائل_منهن_ڏيڻ >= 0) { نتيجو = pk_write(فائل_منهن_ڏيڻ, منتقلي_حالت, 사용량); pk_close(فائل_منهن_ڏيڻ); }
             }
-            int 성공여부 = !실패여부 && 결과 == (int)사용량; روڪيو_منتقلي(); جواب_ڏيو(성공여부 ? "226 Upload committed to RAM\r\n" : "552 File exceeds RAM limit or storage full\r\n"); break;
+            int 성공여부 = !실패여부 && نتيجو == (int)사용량; روڪيو_منتقلي(); جواب_ڏيو(성공여부 ? "226 Upload committed to RAM\r\n" : "552 File exceeds RAM limit or storage full\r\n"); break;
         }
         if ((unsigned)개수 > sizeof(منتقلي_حالت) - 사용량) 실패여부 = 1;
         if (!실패여부) { memcpy(منتقلي_حالت + 사용량, ڪوائف_بلاڪ_ڪريو, 개수); 사용량 += 개수; }
@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == جواب_ڏيو_سائيز) { جواب_ڏيو_سائيز = 응답전송량 = 0; if (끝내기) منقطع_ڪريو(); }
 }
+
+extern __typeof__(فائل_منتقلي_ڪنٽرول) ftp_control __attribute__((alias("فائل_منتقلي_ڪنٽرول")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

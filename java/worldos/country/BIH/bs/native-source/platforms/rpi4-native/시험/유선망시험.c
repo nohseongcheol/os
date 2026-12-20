@@ -38,7 +38,7 @@ int main(void){
     assert(Pripremiti_ožičen_Mreža(&uređaj_VALUE)==ERR_OK);assert(ožičen_VALUE.물리주소==1);
     assert(유선저장기(GENET_RX_DMA_CTRL)==0x20001&&유선저장기(GENET_TX_DMA_CTRL)==0x20001);
     assert(유선저장기(0x80c)==0x02010203&&유선저장기(0x810)==0x0405);
-    유선망살피기(&uređaj_VALUE);assert(netif_is_link_up(&uređaj_VALUE));assert(ožičen_VALUE.속도==1000);
+    유선망살피기(&uređaj_VALUE);assert(netif_is_link_up(&uređaj_VALUE));assert(ožičen_VALUE.brzina==1000);
     ožičen_VALUE.생산=ožičen_VALUE.소비=65534;유선저장기(GENET_TX_DMA_CONS_INDEX(16))=65534;
     struct pbuf *전문=pbuf_alloc(PBUF_RAW,40,PBUF_RAM);memset(전문->payload,0x42,40);
     for(unsigned 순번=0;순번<3;순번++){assert(전문보내기(&uređaj_VALUE,전문)==ERR_OK);유선저장기(GENET_TX_DMA_CONS_INDEX(16))=ožičen_VALUE.생산;}
@@ -52,3 +52,5 @@ int main(void){
     물리작동=0;assert(물리전송(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));

@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java ọ̀wọ́_iye 파일에서 독립 ARM64 커널용 C 원문을 만든다. olùpèsè JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Ìtumọ̀_àṣìṣe extends RuntimeException {
-        Ìtumọ̀_àṣìṣe(String 설명) { super(설명); }
+        Ìtumọ̀_àṣìṣe(String Ìjúwe) { super(Ìjúwe); }
     }
     static final class détà_akàwé {
         final byte[] détà;
@@ -56,8 +56,8 @@ public final class 기계어미리번역 {
             akàwé_iye.Kàá(4);
             int 개수 = akàwé_iye.두바이트(); 상수종류 = new int[개수]; aláìṣeéyípadà_détà = new Object[개수];
             for (int 순번 = 1; 순번 < 개수; 순번++) {
-                int 종류 = akàwé_iye.한바이트(); 상수종류[순번] = 종류;
-                switch (종류) {
+                int ẹka = akàwé_iye.한바이트(); 상수종류[순번] = ẹka;
+                switch (ẹka) {
                     case 1:
                         int gígùn_iye = akàwé_iye.두바이트();
                         byte[] ẹyọ_ọ̀rọ̀_àká = akàwé_iye.Kàá(gígùn_iye), 길이붙인자료 = new byte[gígùn_iye + 2];
@@ -71,7 +71,7 @@ public final class 기계어미리번역 {
                     case 9: case 10: case 11: case 12: case 18:
                         aláìṣeéyípadà_détà[순번] = new int[]{akàwé_iye.두바이트(), akàwé_iye.두바이트()}; break;
                     case 15: aláìṣeéyípadà_détà[순번] = new int[]{akàwé_iye.한바이트(), akàwé_iye.두바이트()}; break;
-                    default: throw new Ìtumọ̀_àṣìṣe("지원하지 않는 aláìṣeéyípadà_iye 종류: " + 종류);
+                    default: throw new Ìtumọ̀_àṣìṣe("지원하지 않는 aláìṣeéyípadà_iye ẹka: " + ẹka);
                 }
             }
             akàwé_iye.두바이트(); Orúkọ = ọ̀wọ́_orúkọ(akàwé_iye.두바이트());
@@ -134,10 +134,10 @@ public final class 기계어미리번역 {
         }
         return 결과;
     }
-    static String àmì(String 종류, String... 부분들) {
+    static String àmì(String ẹka, String... 부분들) {
         try {
             byte[] burú_fáìlì = MessageDigest.getInstance("SHA-256").digest(String.join("\0", 부분들).getBytes(StandardCharsets.UTF_8));
-            StringBuilder SMS = new StringBuilder("j_" + 종류 + "_");
+            StringBuilder SMS = new StringBuilder("j_" + ẹka + "_");
             for (int 순번 = 0; 순번 < 12; 순번++) SMS.append(String.format(Locale.ROOT, "%02x", burú_fáìlì[순번] & 255));
             return SMS.toString();
         } catch (Exception àṣìṣe) { throw new Ìtumọ̀_àṣìṣe(àṣìṣe.toString()); }

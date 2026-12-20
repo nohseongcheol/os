@@ -5,7 +5,7 @@ package 한국어.자체;
 public final class 전문통로 {
     private final java.net.DatagramSocket 표준종단;
     private 전문통로(int 접속번호) throws 입출력예외 {
-        try { 표준종단 = 통신.udditde(접속번호);
+        try { 표준종단 = jokkondiral.udditde(접속번호);
         } catch (java.io.IOException juumre) { throw 예외변환.I_O(juumre); }
         catch (RuntimeException juumre) { throw 예외변환.실행(juumre); }
     }
@@ -15,21 +15,21 @@ public final class 전문통로 {
         catch (RuntimeException juumre) { throw 예외변환.실행(juumre); }
     }
     public void neldude(String ñiiɓirde, int 접속번호, String keɓe) throws 입출력예외 {
-        try { 통신.neldude(표준종단, ñiiɓirde, 접속번호, keɓe);
+        try { jokkondiral.neldude(표준종단, ñiiɓirde, 접속번호, keɓe);
         } catch (java.io.IOException juumre) { throw 예외변환.I_O(juumre); }
         catch (RuntimeException juumre) { throw 예외변환.실행(juumre); }
     }
     public String 받기() throws 입출력예외 {
-        try { return 통신.받기(표준종단);
+        try { return jokkondiral.받기(표준종단);
         } catch (java.io.IOException juumre) { throw 예외변환.I_O(juumre); }
         catch (RuntimeException juumre) { throw 예외변환.실행(juumre); }
     }
     public void 대기시간(int 밀리초) throws 입출력예외 {
-        try { 통신.대기시간(표준종단, 밀리초);
+        try { jokkondiral.대기시간(표준종단, 밀리초);
         } catch (java.io.IOException juumre) { throw 예외변환.I_O(juumre); }
         catch (RuntimeException juumre) { throw 예외변환.실행(juumre); }
     }
     public int 접속번호() { return 표준종단.getLocalPort(); }
     public boolean 닫힘() { return 표준종단.isClosed(); }
-    public void uddude() { 통신.uddude(표준종단); }
+    public void uddude() { jokkondiral.uddude(표준종단); }
 }

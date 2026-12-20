@@ -29,12 +29,12 @@ def Opprett_brukar_område(rot_bane, 저장소경로, 시언어번역기, 시플
         Utfør_kommando([연결편집기, '-T', 원본자료 / 'kople_Oppsett.ld', '-z', 'max-page-size=4096', '-o', 출력결과 / (Namn + '.elf'),
              출력결과 / 'start.o', 출력결과 / 'runtime.o', 출력결과 / (Namn + '.o'), bygg_bane / 'libposix-kor-user.a'])
     자바라이브러리만들기(rot_bane, Utfør_kommando)
-    # 기존 자체 Java 컴파일러/JVM을 별도의 EL0 ELF로 재사용한다.
+    # 기존 자체 Java kompilator/JVM을 별도의 EL0 ELF로 재사용한다.
     with tempfile.TemporaryDirectory(prefix='java-tools-', dir=str(bygg_bane)) as 작업경로:
         time_bane = Path(작업경로)
         Utfør_kommando(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', time_bane, '-sourcepath', time_bane, '-d', time_bane] +
-            [data_plassere for data_plassere in sorted((저장소경로 / 'os/brukar/자바').glob('*.java')) if data_plassere.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [data_plassere for data_plassere in sorted((저장소경로 / 'os/brukar/Programmeringsspråket_Java').glob('*.java')) if data_plassere.name != '자바가상기계.java'] + sorted((원본자료 / 'Programmeringsspråket_Java').glob('*.java')))
         Utfør_kommando(['sh', 저장소경로 / 'compiler/미리번역.sh', '--entry', 'verktøy_oppføring.Køyr_2',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(time_bane.glob('*.class')))
     압축해제경로 = rot_bane / 'vendor/uzlib'

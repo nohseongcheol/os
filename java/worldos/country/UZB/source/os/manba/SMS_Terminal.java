@@ -2,7 +2,7 @@
 /** COM1 직렬 출력과 VGA 80x25 문자 화면. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class SMS_Terminal {
     static int in_kiritish = 0;
-    static int 색 = 7;
+    static int rang = 7;
 
     static void Tayyorlamoq() {
         qurilma_VALUE.입출력바이트쓰기(0x3f9, 0);
@@ -24,7 +24,7 @@ public final class SMS_Terminal {
     static void tozalash_kiritish() {
         for (int INDEX = 0; INDEX < 2000; INDEX++) {
             qurilma_VALUE.yozmoq_Xotira(0xb8000 + INDEX * 2, 32);
-            qurilma_VALUE.yozmoq_Xotira(0xb8001 + INDEX * 2, 색);
+            qurilma_VALUE.yozmoq_Xotira(0xb8001 + INDEX * 2, rang);
         }
         in_kiritish = 0;
         kursor_VALUE();
@@ -48,7 +48,7 @@ public final class SMS_Terminal {
             }
         } else {
             qurilma_VALUE.yozmoq_Xotira(0xb8000 + in_kiritish * 2, VALUE < 128 ? VALUE : '?');
-            qurilma_VALUE.yozmoq_Xotira(0xb8001 + in_kiritish * 2, 색);
+            qurilma_VALUE.yozmoq_Xotira(0xb8001 + in_kiritish * 2, rang);
             in_kiritish++;
         }
         if (in_kiritish >= 2000) {
@@ -56,7 +56,7 @@ public final class SMS_Terminal {
                 qurilma_VALUE.yozmoq_Xotira(0xb8000 + INDEX, qurilma_VALUE.기억읽기(0xb80a0 + INDEX));
             for (int INDEX = 1920; INDEX < 2000; INDEX++) {
                 qurilma_VALUE.yozmoq_Xotira(0xb8000 + INDEX * 2, 32);
-                qurilma_VALUE.yozmoq_Xotira(0xb8001 + INDEX * 2, 색);
+                qurilma_VALUE.yozmoq_Xotira(0xb8001 + INDEX * 2, rang);
             }
             in_kiritish = 1920;
         }

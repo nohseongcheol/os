@@ -1,17 +1,17 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** UTF-8 바이트 경계를 지키는 삽입/삭제, 방향키, 명령 기록, Tab 완성. */
+/** UTF-8 בײַט 경계를 지키는 삽입/삭제, 방향키, 명령 기록, Tab 완성. */
 public final class 줄편집 {
     static boolean 명령줄;
-    static int[] 기록 = new int[16 * 1024], 기록길이 = new int[16], 저장 = new int[4096], 후보 = new int[64];
+    static int[] 기록 = new int[16 * 1024], 기록길이 = new int[16], היט_אפ = new int[4096], 후보 = new int[64];
     static int 기록수, 기록끝, 탐색, 저장길이, גרײס, 커서, 후보수, 후보길이, 창시작;
     static boolean 가로보기;
     static String 명령들 = "help info pwd cd ls mkdir rmdir touch cp mv rm cat edit load hex echo clear wc grep head tail tee env export unset history sh source true false exit terminal gui vi javac java python pip jaot cc tcc ftpd sshd vncd 보안셸 원격화면 run samples example tasks selftest ipconfig ip ifconfig ping route netstat ss ps top free df uptime poweroff";
     static int[] 명령후보 = new int[128];
-    static void 명령후보넣기(String 목록, int 시작자리, int 끝자리, int 입력길이) {
+    static void 명령후보넣기(String רשימה, int 시작자리, int 끝자리, int 입력길이) {
         int 바이트수=0;
         for(int 자리=시작자리;자리<끝자리;자리++) {
-            int 문자값=목록.charAt(자리);
-            if(문자값>=0xd800 && 문자값<=0xdbff && 자리+1<끝자리)문자값=0x10000+((문자값-0xd800)<<10)+목록.charAt(++자리)-0xdc00;
+            int 문자값=רשימה.charAt(자리);
+            if(문자값>=0xd800 && 문자값<=0xdbff && 자리+1<끝자리)문자값=0x10000+((문자값-0xd800)<<10)+רשימה.charAt(++자리)-0xdc00;
             int 수=문자값<128?1:문자값<2048?2:문자값<65536?3:4;
             if(바이트수+수>62)return;
             for(int 차례=수-1;차례>=0;차례--)명령후보[바이트수++]=수==1?문자값:차례==수-1?(수==2?0xc0:수==3?0xe0:0xf0)|(문자값>>(6*차례)):0x80|((문자값>>(6*차례))&63);
@@ -59,9 +59,9 @@ public final class 줄편집 {
     }
     static void 기록이동(int 변화량) {
         if (!명령줄) return;
-        if (탐색 == 0 && 변화량 > 0) { 저장길이 = גרײס; for (int 반복자리 = 0; 반복자리 < גרײס; 반복자리++) 저장[반복자리] = 명령해석기.줄[반복자리]; }
+        if (탐색 == 0 && 변화량 > 0) { 저장길이 = גרײס; for (int 반복자리 = 0; 반복자리 < גרײס; 반복자리++) היט_אפ[반복자리] = 명령해석기.줄[반복자리]; }
         int 다음자리 = 탐색 + 변화량; if (다음자리 < 0 || 다음자리 > 기록수) return; 탐색 = 다음자리;
-        if (탐색 == 0) { גרײס = 저장길이; for (int 반복자리 = 0; 반복자리 < גרײס; 반복자리++) 명령해석기.줄[반복자리] = 저장[반복자리]; }
+        if (탐색 == 0) { גרײס = 저장길이; for (int 반복자리 = 0; 반복자리 < גרײס; 반복자리++) 명령해석기.줄[반복자리] = היט_אפ[반복자리]; }
         else { int 보관칸 = (기록끝 + 16 - 탐색) % 16; גרײס = 기록길이[보관칸]; for (int 반복자리 = 0; 반복자리 < גרײס; 반복자리++) 명령해석기.줄[반복자리] = 기록[보관칸 * 1024 + 반복자리]; }
         커서 = גרײס; 다시();
     }
@@ -84,11 +84,11 @@ public final class 줄편집 {
         후보수 = 0; int 항목수 = גרײס - 시작점;
         if (시작점 == 0) {
             for(int 목록번호=0;목록번호<2;목록번호++) {
-                String 목록=목록번호==0?명령들:관리명령.완성어();
+                String רשימה=목록번호==0?명령들:관리명령.완성어();
                 int 읽는자리=0;
-                while(읽는자리<목록.length()) {
-                    int 끝자리=읽는자리;while(끝자리<목록.length() && 목록.charAt(끝자리)!=' ')끝자리++;
-                    명령후보넣기(목록,읽는자리,끝자리,항목수);읽는자리=끝자리+1;
+                while(읽는자리<רשימה.length()) {
+                    int 끝자리=읽는자리;while(끝자리<רשימה.length() && רשימה.charAt(끝자리)!=' ')끝자리++;
+                    명령후보넣기(רשימה,읽는자리,끝자리,항목수);읽는자리=끝자리+1;
                 }
             }
         } else {

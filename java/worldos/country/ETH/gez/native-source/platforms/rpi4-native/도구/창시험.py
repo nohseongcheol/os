@@ -34,7 +34,7 @@ def 시작():
             기다리기(b'jkoros-native> ',0)
             셸('terminal');사건처리(.3)
             셸('mkdir first; cd first; export NAME=one')
-            보내기('vi 첫째.py\n'.encode(),b'NORMAL')
+            보내기('vi ቀዳሚ.py\n'.encode(),b'NORMAL')
             보내기('i값 = 21\nprint(값 * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             끝위치=time.monotonic()+3
@@ -42,22 +42,22 @@ def 시작():
             보내기(바로가기(1),b'TERMINAL FOCUS 2');사건처리(.2)
             assert b'/\r\n' in 셸('pwd')
             셸('export NAME=two')
-            보내기('vi 둘째.txt\n'.encode(),b'NORMAL')
+            보내기('vi ካልእ.txt\n'.encode(),b'NORMAL')
             보내기('i두 번째 창\n'.encode(),b'INSERT')
             보내기(누르기(180,12),b'TERMINAL FOCUS 1');사건처리(.2)
             명령방식();보내기(b':wq\r')
             assert b'one:/first' in 셸('echo "$NAME:$PWD"')
-            assert '값 = 21\r\nprint(값 * 2)'.encode() in 셸('cat 첫째.py')
-            결과=셸('python 첫째.py');assert b'42\r\n' in 결과,결과
+            assert '값 = 21\r\nprint(값 * 2)'.encode() in 셸('cat ቀዳሚ.py')
+            결과=셸('python ቀዳሚ.py');assert b'42\r\n' in 결과,결과
             # Close the first shell with its actual title-bar X; second editor resumes.
             보내기(누르기(560,63),b'TERMINAL FOCUS 2');사건처리(.2)
             명령방식();보내기(b':wq\r')
             assert b'two:/' in 셸('echo "$NAME:$PWD"')
-            assert '두 번째 창'.encode() in 셸('cat 둘째.txt')
+            assert '두 번째 창'.encode() in 셸('cat ካልእ.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            보내기('vi 둘째.txt\n'.encode(),b'NORMAL');보내기(b'xu',b'NORMAL')
+            보내기('vi ካልእ.txt\n'.encode(),b'NORMAL');보내기(b'xu',b'NORMAL')
             보내기(b'iX',b'INSERT');명령방식();보내기(b':q\r',b'Unsaved')
-            보내기(b':q!\r');assert '두 번째 창'.encode() in 셸('cat 둘째.txt')
+            보내기(b':q!\r');assert '두 번째 창'.encode() in 셸('cat ካልእ.txt')
             보내기(바로가기(1),b'TERMINAL FOCUS 1');사건처리(.2)
             보내기(바로가기(1),b'TERMINAL FOCUS 3');사건처리(.2)
             보내기(바로가기(1),b'TERMINAL FOCUS 4');사건처리(.2)

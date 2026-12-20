@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[고리개수][миёнҷӣ_андоза_кардан];
     unsigned char фиристодан[고리개수][миёнҷӣ_андоза_кардан];
     uint16_t 소비, 생산;
-    int 물리주소, Омода_кардан, 속도;
+    int 물리주소, Омода_кардан, зудӣ;
     uint32_t 집계[5];
     uintptr_t 다음확인;
 } 유선 __attribute__((aligned(64)));
@@ -148,7 +148,7 @@ static int 물리준비(void) {
 static void Омода_кардан_ҳалқа(unsigned Пасзамина_қимат) {
     /* Default queue layout from FreeBSD gen_init_{rx,tx}ring. */
     unsigned ҳалқа_қимат = Пасзамина_қимат + 0xc00 + GENET_DMA_RING_SIZE * 고리번호;
-    for (unsigned 위치 = 0; 위치 <= 0x30; 위치 += 4) 유선저장기(ҳалқа_қимат + 위치) = 0;
+    for (unsigned макон = 0; макон <= 0x30; макон += 4) 유선저장기(ҳалқа_қимат + макон) = 0;
     유선저장기(ҳалқа_қимат + 0x10) = (고리개수 << 16) | миёнҷӣ_андоза_кардан;
     유선저장기(ҳалқа_қимат + 0x1c) = 고리개수 * GENET_DMA_DESC_SIZE / 4 - 1;
     if (Пасзамина_қимат == GENET_RX_BASE) 유선저장기(ҳалқа_қимат + 0x28) = (5 << 16) | (고리개수 >> 4);
@@ -191,8 +191,8 @@ int 유선장치있음(void) {
 err_t 유선망준비(struct netif *мобилӣ_қимат) {
     unsigned char суроға[6];
     if (!유선장치있음() || !보드기계주소(суроға) || (суроға[0] & 1)) return ERR_IF;
-    unsigned 합 = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) 합 |= суроға[순번];
-    if (!합) return ERR_IF;
+    unsigned Ҳамагӣ = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) Ҳамагӣ |= суроға[순번];
+    if (!Ҳамагӣ) return ERR_IF;
     memset(&유선, 0, sizeof(유선));
     유선저장기(GENET_INTRL2_CPU_SET_MASK) = UINT32_MAX;
     유선저장기(GENET_RX_DMA_CTRL) = 유선저장기(GENET_TX_DMA_CTRL) = 0;
@@ -228,20 +228,20 @@ err_t 유선망준비(struct netif *мобилӣ_қимат) {
 }
 void 유선망살피기(struct netif *мобилӣ_қимат) {
     if (!유선.Омода_кардан) return;
-    uintptr_t 지금 = 보드밀리초();
-    if (지금 >= 유선.다음확인) {
-        유선.다음확인 = 지금 + 500;
+    uintptr_t Ҳозир = 보드밀리초();
+    if (Ҳозир >= 유선.다음확인) {
+        유선.다음확인 = Ҳозир + 500;
         물리읽기(BRGPHY_MII_BMSR);
         int вазъият_қимат = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned сабк_ҳолат = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = сабк_ҳолат == 7 ? 1000 : сабк_ҳолат == 5 ? 100 : сабк_ҳолат == 2 ? 10 : 0;
-        유선.속도 = вазъият_қимат >= 0 && (вазъият_қимат & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (유선.속도) {
+        int зудӣ = сабк_ҳолат == 7 ? 1000 : сабк_ҳолат == 5 ? 100 : сабк_ҳолат == 2 ? 10 : 0;
+        유선.зудӣ = вазъият_қимат >= 0 && (вазъият_қимат & BRGPHY_BMSR_LINK) ? зудӣ : 0;
+        if (유선.зудӣ) {
             uint32_t Танзимот = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Танзимот &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Танзимот | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Танзимот = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Танзимот | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Танзимот | (зудӣ == 1000 ? GENET_UMAC_CMD_SPEED_1000 : зудӣ == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(мобилӣ_қимат)) netif_set_link_up(мобилӣ_қимат);
         } else if (netif_is_link_up(мобилӣ_қимат)) netif_set_link_down(мобилӣ_қимат);
     }
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *мобилӣ_қимат) {
     }
 }
 uint32_t 유선망집계(unsigned ворида_қимат) {
-    return ворида_қимат < 5 ? 유선.집계[ворида_қимат] : ворида_қимат == 5 ? 유선.속도 : ворида_қимат == 6 ? 유선.Омода_кардан : 0;
+    return ворида_қимат < 5 ? 유선.집계[ворида_қимат] : ворида_қимат == 5 ? 유선.зудӣ : ворида_қимат == 6 ? 유선.Омода_кардан : 0;
 }

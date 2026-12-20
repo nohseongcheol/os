@@ -53,8 +53,8 @@ def yenza_umyalo():
             전처리 = 이어짐 or bool(re.match(r'\s*#',umugqa))
             이어짐 = 전처리 and umugqa.rstrip().endswith('\\')
             if 전처리:
-                표 = igama_ithebula if re.match(r'\s*#\s*define\b',umugqa) or 이어짐 else imakhro_inani
-                umugqa_Uhlu[thola_inkomba] = 낱말.sub(lambda 맞음: 표.get(맞음[0],맞음[0]) if 맞음[0] not in I_SD else 맞음[0],umugqa)
+                Itafula = igama_ithebula if re.match(r'\s*#\s*define\b',umugqa) or 이어짐 else imakhro_inani
+                umugqa_Uhlu[thola_inkomba] = 낱말.sub(lambda 맞음: Itafula.get(맞음[0],맞음[0]) if 맞음[0] not in I_SD else 맞음[0],umugqa)
         Indlela_2.write_text(''.join(umugqa_Uhlu))
     # 각 자체 Ukuhumusha_umthombo 단위에만 연결표를 넣는다. 외부 배포본에는 전파하지 않는다.
     for Indlela_2 in sorted({Path(okufakwayo_inani['Ihele']) for okufakwayo_inani in 선언표.values()}):

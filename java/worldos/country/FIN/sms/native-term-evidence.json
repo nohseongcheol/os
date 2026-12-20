@@ -38,5 +38,256 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Asetõõzz",
+      "오류": "Vââʹǩǩ",
+      "이름": "Nõmm",
+      "크기": "Šorradvuõtt",
+      "파일": "teâttõs",
+      "도구": "Neävv",
+      "취소": "Jõõsk_seeid_muʹttmest",
+      "파일명": "Teâttõsnõmm",
+      "값": "Ärvv",
+      "글쇠판": "puällpåʹrdd",
+      "너비": "kobddâdvuõtt",
+      "높이": "õllivuõtt",
+      "다섯째": "viiđad",
+      "색": "euʹnn",
+      "설명": "Deskriptt",
+      "암호": "Peittsääʹnn",
+      "언어": "Ǩiõll",
+      "초": "sekuntt",
+      "판번호": "Versio",
+      "하나": "õhtt",
+      "화소": "piksel",
+      "단어": "sääˊnn",
+      "둘": "kuåhht",
+      "셋째": "kuälmad",
+      "수": "nââmar",
+      "test_낱말": "test_sääˊnn",
+      "test_언어": "test_Ǩiõll",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Ärvv",
+      "mw/redirect-value"
+    ],
+    "글쇠판": [
+      "puällpåʹrdd",
+      "wd/Q250"
+    ],
+    "너비": [
+      "kobddâdvuõtt",
+      "wd/P2049"
+    ],
+    "높이": [
+      "õllivuõtt",
+      "wikt/height"
+    ],
+    "다섯째": [
+      "viiđad",
+      "wikt/fifth"
+    ],
+    "단어": [
+      "sääˊnn",
+      "plm/27961480/sms-000"
+    ],
+    "도구": [
+      "Neävv",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "kuåhht",
+      "wikt-native/Skolt Sami",
+      {
+        "entry_language": "Skolt Sami",
+        "form": "*kuoktē",
+        "language": "smi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "색": [
+      "euʹnn",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Deskriptt",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "kuälmad",
+      "plm/28612062/sms-000"
+    ],
+    "수": [
+      "nââmar",
+      "plm/37301377/sms-000"
+    ],
+    "암호": [
+      "Peittsääʹnn",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Ǩiõll",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "sms",
+        "form": "*kielë",
+        "language": "smi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "초": [
+      "sekuntt",
+      "wd/Q11574"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Teâttõsnõmm",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "Versio",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "õhtt",
+      "wikt/one",
+      {
+        "entry_language": "Skolt Sami",
+        "form": "*ëktë",
+        "language": "smi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "화소": [
+      "piksel",
+      "wd/Q355198"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt/height": {
+      "url": "https://en.wiktionary.org/wiki/height#English"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt-native/Skolt Sami/kuåhht": {
+      "url": "https://en.wiktionary.org/wiki/ku%C3%A5hht#Skolt_Sami",
+      "language": "sms"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wd/Q355198": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q355198.json",
+      "revision": 2576862428
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_sääˊnn",
+      "subject_role": "단어",
+      "attestation": [
+        "sääˊnn",
+        "plm/27961480/sms-000"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Ǩiõll",
+      "subject_role": "언어",
+      "attestation": [
+        "Ǩiõll",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "sms",
+          "form": "*kielë",
+          "language": "smi-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

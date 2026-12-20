@@ -30,7 +30,7 @@ def ئىجرا_قىل_2():
     if تۈر_قىممىتى not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         인수해석기.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(دەلىل_رەت.arguments) > 7 or any(len(ھەرپ_تىزمىسى_مەلۇمات.encode('utf-8')) > 255 or '\n' in ھەرپ_تىزمىسى_مەلۇمات or '\r' in ھەرپ_تىزمىسى_مەلۇمات for ھەرپ_تىزمىسى_مەلۇمات in دەلىل_رەت.arguments):
-        인수해석기.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        인수해석기.error('인수는 ئەڭ_چوڭ 7개, 각각 UTF-8 255바이트 이하입니다.')
     تاللانمىلار = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if دەلىل_رەت.vnc: تاللانمىلار += ['-vnc', دەلىل_رەت.vnc]
     جەريان = subprocess.Popen(بۇيرۇق() + تاللانمىلار, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)

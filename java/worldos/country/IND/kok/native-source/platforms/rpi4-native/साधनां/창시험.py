@@ -34,7 +34,7 @@ def चलोवप():
             기다리기(b'jkoros-native> ',0)
             शॅल('terminal');हँडल_प्रसंग(.3)
             शॅल('mkdir first; cd first; export NAME=one')
-            धाडचें('vi 첫째.py\n'.encode(),b'NORMAL')
+            धाडचें('vi पयलें.py\n'.encode(),b'NORMAL')
             धाडचें('i값 = 21\nprint(मोल * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             सोपोवचें_ऑफसॅट=time.monotonic()+3
@@ -47,8 +47,8 @@ def चलोवप():
             धाडचें(क्लिक_करचें_बटन(180,12),b'TERMINAL FOCUS 1');हँडल_प्रसंग(.2)
             आदेश_मोड();धाडचें(b':wq\r')
             assert b'one:/first' in शॅल('echo "$NAME:$PWD"')
-            assert 'मोल = 21\r\nprint(मोल * 2)'.encode() in शॅल('cat 첫째.py')
-            मेजप=शॅल('python 첫째.py');assert b'42\r\n' in मेजप,मेजप
+            assert 'मोल = 21\r\nprint(मोल * 2)'.encode() in शॅल('cat पयलें.py')
+            मेजप=शॅल('python पयलें.py');assert b'42\r\n' in मेजप,मेजप
             # Close the first shell with its actual title-bar X; second editor resumes.
             धाडचें(क्लिक_करचें_बटन(560,63),b'TERMINAL FOCUS 2');हँडल_प्रसंग(.2)
             आदेश_मोड();धाडचें(b':wq\r')

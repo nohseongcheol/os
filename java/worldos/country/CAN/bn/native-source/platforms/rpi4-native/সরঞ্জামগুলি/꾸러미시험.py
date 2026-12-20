@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 নিজ 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 ইনপুট·RAM 되돌림을 নিজ 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -62,14 +62,14 @@ def চালনা():
     পরিমাপ_পথ.mkdir(parents=True, exist_ok=True)
     স্টোরেজ_পথ = পরিমাপ_পথ/'cache'
     স্টোরেজ_পথ.mkdir(exist_ok=True)
-    # প্রকৃত_ডাটা PyPI 배포 নথির_নাম. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
+    # প্রকৃত_ডাটা PyPI বিতরণ নথির_নাম. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
     পাঁজা_সংগ্রহস্থলের(প্রকল্প_মূল/'build/pip-cache').প্রস্তুত_করুন('micropython-bisect==3.3.3')
     for লেজুড়_মান in ('.archive', '.json'):
         shutil.copyfile(str(প্রকল্প_মূল/'build/pip-cache'/('micropython-bisect==3.3.3'+লেজুড়_মান)), str(স্টোরেজ_পথ/('micropython-bisect==3.3.3'+লেজুড়_মান)))
     হার্ডওয়্যার_লগ = json.loads((স্টোরেজ_পথ/'micropython-bisect==3.3.3.json').read_text())
     assert হার্ডওয়্যার_লগ['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for নাম, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .গণনা import যোগ\n', '검증꾸러미/গণনা.py': 'def যোগ(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'মান=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         ডাটা = 시험휠(নাম, 파일들)
@@ -92,9 +92,9 @@ def চালনা():
             if time.monotonic() > 끝 or প্রসেস.poll() is not None:
                 raise AssertionError('게스트 উত্তর_দিন 없음: '+সামগ্রি_মান.decode('utf-8','replace'))
             for ভুক্তি_মান, _ in নির্বাচক_a916db4e.select(.1):
-                조각 = ভুক্তি_মান.fileobj.read(4096)
-                সামগ্রি_মান.extend(조각)
-                대화기록.extend(조각)
+                খণ্ড = ভুক্তি_মান.fileobj.read(4096)
+                সামগ্রি_মান.extend(খণ্ড)
+                대화기록.extend(খণ্ড)
         return সামগ্রি_মান.decode('utf-8', 'replace').replace('\r\n','\n')
     def শেল(আদেশ, শো_মান=b'jkoros-native> '):
         প্রসেস.stdin.write(আদেশ.encode()+b'\n')
@@ -113,17 +113,17 @@ def চালনা():
     try:
         기다리기()
         কার্যকর_করুন_আদেশ('pip --help', 'MicroPython উত্স_ট্রী 설치기')
-        আপলোড_ফাইলগুলি('오류시험.py', (প্রকল্প_মূল/'시험/파이썬/한국어오류시험.py').read_bytes())
+        আপলোড_ফাইলগুলি('오류시험.py', (প্রকল্প_মূল/'시험/পাইথন/한국어오류시험.py').read_bytes())
         কার্যকর_করুন_আদেশ('python 오류시험.py', 'বাংলা নথির_নাম ব্যতিক্রম যাচাই_করা')
         কার্যকর_করুন_আদেশ('pip install micropython-bisect==3.3.3 --port '+str(পোর্ট_নম্বর), 'ইনস্টল_করুন_মান 완료: micropython-bisect 3.3.3')
         কার্যকর_করুন_আদেশ('python -c \'from bisect import insort as 순서대로넣기; মান=[1,5]; 순서대로넣기(মান,3); print(মান)\'', '[1, 3, 5]')
         কার্যকর_করুন_আদেশ('python -m pip list', 'micropython-bisect 3.3.3')
         কার্যকর_করুন_আদেশ('pip install micropython-bisect==3.3.3 --port '+str(পোর্ট_নম্বর), '이미 설치됨:')
         কার্যকর_করুন_আদেশ('pip install jkoros-fixture==1.0 --port '+str(পোর্ট_নম্বর), 'ইনস্টল_করুন_মান 완료: jkoros-fixture')
-        কার্যকর_করুন_আদেশ('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        কার্যকর_করুন_আদেশ('python -c \'from 검증꾸러미 import যোগ; print(যোগ(20,22))\'', '\n42\n')
         কার্যকর_করুন_আদেশ('pip install jkoros-syntax==1.0 --port '+str(পোর্ট_নম্বর), 'পাঁজা ত্রুটি:', 1)
         কার্যকর_করুন_আদেশ('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 ত্রুটি 보존")\'', '구문 ত্রুটি 보존')
-        আপলোড_ফাইলগুলি('공간시험.py', (প্রকল্প_মূল/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        আপলোড_ফাইলগুলি('공간시험.py', (প্রকল্প_মূল/'시험/পাইথন/꾸러미공간시험.py').read_bytes())
         কার্যকর_করুন_আদেশ('python 공간시험.py '+str(পোর্ট_নম্বর), 'পাঁজা 공간 부족 되돌림 যাচাই_করা')
         কার্যকর_করুন_আদেশ('pip uninstall jkoros-fixture', 'সরানো_ভুক্তি 완료: jkoros-fixture')
         কার্যকর_করুন_আদেশ('pip uninstall micropython-bisect', 'সরানো_ভুক্তি 완료: micropython-bisect')

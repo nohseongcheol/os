@@ -19,13 +19,13 @@ import time
 
 
 def Գործարկել():
-    해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');인수=해석기.parse_args()
+    해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');արգումենտ=해석기.parse_args()
     արձակել_արմատ=Path(__file__).resolve().parents[1];Նախընտրանքներ={};անուն_աղյուսակ={}
-    if 인수.edition:
-        나라=인수.edition.resolve();Նախընտրանքներ=json.loads((나라/'native.json').read_text());անուն_աղյուսակ=Նախընտրանքներ['identifiers'];արձակել_արմատ=나라/Նախընտրանքներ['source']/Նախընտրանքներ['native']
+    if արգումենտ.edition:
+        երկիր=արգումենտ.edition.resolve();Նախընտրանքներ=json.loads((երկիր/'native.json').read_text());անուն_աղյուսակ=Նախընտրանքներ['identifiers'];արձակել_արմատ=երկիր/Նախընտրանքներ['source']/Նախընտրանքներ['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        հոստ=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(երկիր/'native-edition.py'),'check'])
+        հոստ=երկիր/'host/qemu'
         if հոստ.is_file():os.environ['QEMU_AARCH64']=str(հոստ)
     Գործիքներ=արձակել_արմատ/Path(Նախընտրանքներ.get('runner','Գործիքներ/կատարել_հրաման.py')).parent
     sys.path.insert(0,str(Գործիքներ))
@@ -43,19 +43,19 @@ def Գործարկել():
                '10.0.2.2':ipSettings['GATEWAY'],'255.255.255.0':ipSettings['NETMASK']}
     def ipTestText(text):
         return re.sub(r'10\.0\.2\.(?:254|15|20|21|0|2)(?![0-9])|255\.255\.255\.0',lambda match:ipTestMap[match.group()],text)
-    Ելք=인수.output or արձակել_արմատ/'build/verification/system-tools';Ելք.mkdir(parents=True,exist_ok=True)
+    Ելք=արգումենտ.output or արձակել_արմատ/'build/verification/system-tools';Ելք.mkdir(parents=True,exist_ok=True)
     զեկույց_արժեք={'passed':False,'country':Նախընտրանքներ.get('country','jkoros'),'linux_loaded':False,'kernel_sha256':hashlib.sha256((արձակել_արմատ/'build/kernel8.img').read_bytes()).hexdigest(),'checks':[]}
     մատյան_տող=bytearray();차례=[0]
     with tempfile.TemporaryDirectory(prefix='native-system-') as 임시:
         հսկում_ուղի=Path(임시)/'qmp.sock'
         while True:
-            with socket.socket() as որոնել_արժեք:որոնել_արժեք.bind(('127.0.0.1',0));접속번호=որոնել_արժեք.getsockname()[1]
-            if not 50000<=접속번호<=50007:break
-        with կամուրջ_մուտքագրել(접속번호,նկարահանել=True,հյուր_հասցե=ipTestText('10.0.2.20'),հոստ_հասցե='127.0.0.2') as կամուրջ_արժեք:
+            with socket.socket() as որոնել_արժեք:որոնել_արժեք.bind(('127.0.0.1',0));Հանգույցի_թիվը=որոնել_արժեք.getsockname()[1]
+            if not 50000<=Հանգույցի_թիվը<=50007:break
+        with կամուրջ_մուտքագրել(Հանգույցի_թիվը,նկարահանել=True,հյուր_հասցե=ipTestText('10.0.2.20'),հոստ_հասցե='127.0.0.2') as կամուրջ_արժեք:
             Ընթացք_արժեք=subprocess.Popen(Հրահանգ()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(հսկում_ուղի)]+կամուրջ_արժեք.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             ընտրել_միավոր=selectors.DefaultSelector();ընտրել_միավոր.register(Ընթացք_արժեք.stdout,selectors.EVENT_READ)
-            def 받기(ցուցադրել_արժեք,Գործարկել=0,제한=45):
-                끝=time.monotonic()+제한
+            def 받기(ցուցադրել_արժեք,Գործարկել=0,Սահմանափակում=45):
+                끝=time.monotonic()+Սահմանափակում
                 while ցուցադրել_արժեք not in մատյան_տող[Գործարկել:]:
                     if time.monotonic()>끝 or Ընթացք_արժեք.poll() is not None:raise AssertionError('Missing '+repr(ցուցադրել_արժեք)+'\n'+մատյան_տող[Գործարկել:].decode('utf-8','replace'))
                     for ստեղն_արժեք,_ in ընտրել_միավոր.select(.1):
@@ -77,7 +77,7 @@ def Գործարկել():
                 return պատասխանել
             try:
                 받기(b'jkoros-native> ')
-                if not 인수.poweroff_only:
+                if not արգումենտ.poweroff_only:
                     օգնություն_արժեք=հաստատել('help system','ipconfig','ping','ps','top','df','poweroff')
                     for 별칭 in այլանուն_արժեք.values():assert 별칭 in օգնություն_արժեք,(별칭,օգնություն_արժեք)
                     հաստատել(այլանուն_արժեք['help']+' system','Network / system')
@@ -98,7 +98,7 @@ def Գործարկել():
                     հաստատել(այլանուն_արժեք['netstat'],'10.0.2.20:21','LISTEN');հաստատել('ss','LISTEN')
                     հաստատել('ipconfig set 10.0.2.21 255.255.255.0 10.0.2.2','Սխալ -16')
                     with ftplib.FTP() as սպասառու_արժեք:
-                        սպասառու_արժեք.connect('127.0.0.2',접속번호,timeout=20);սպասառու_արժեք.login();տվյալ=b'Network address was changed in the guest.\n'
+                        սպասառու_արժեք.connect('127.0.0.2',Հանգույցի_թիվը,timeout=20);սպասառու_արժեք.login();տվյալ=b'Network address was changed in the guest.\n'
                         սպասառու_արժեք.storbinary('STOR net-state.txt',io.BytesIO(տվյալ));받은자료=bytearray();սպասառու_արժեք.retrbinary('RETR net-state.txt',받은자료.extend);assert 받은자료==տվյալ;սպասառու_արժեք.delete('net-state.txt')
                     հաստատել('ftpd stop','FTP stopped');հաստատել('ipconfig set 10.0.2.15 255.255.255.0 10.0.2.2','inet 10.0.2.15')
                     զեկույց_արժեք['checks'].append('IPv4 validation, real address/link/route changes, ICMP success/timeout, FTP after IP change, socket table')
@@ -123,7 +123,7 @@ def Գործարկել():
                 with socket.socket(socket.AF_UNIX) as հսկում_արժեք:
                     հսկում_արժեք.settimeout(15);հսկում_արժեք.connect(str(հսկում_ուղի));հոսք_արժեք=հսկում_արժեք.makefile('rwb');json.loads(հոսք_արժեք.readline());հոսք_արժեք.write(b'{"execute":"qmp_capabilities"}\n');հոսք_արժեք.flush()
                     while 'return' not in json.loads(հոսք_արժեք.readline()):pass
-                    ուղարկել((('poweroff' if 인수.poweroff_only else այլանուն_արժեք['poweroff'])+'\n').encode())
+                    ուղարկել((('poweroff' if արգումենտ.poweroff_only else այլանուն_արժեք['poweroff'])+'\n').encode())
                     while True:
                         միջոցառում=json.loads(հոսք_արժեք.readline())
                         if միջոցառում.get('event')=='SHUTDOWN':break
@@ -131,7 +131,7 @@ def Գործարկել():
                     assert Ընթացք_արժեք.wait(timeout=15)==0
                     զեկույց_արժեք['shutdown']=միջոցառում;զեկույց_արժեք['checks'].append('guest poweroff causes QEMU SHUTDOWN and clean process exit')
                 զեկույց_արժեք['network_trace']=կամուրջ_արժեք.추적기록
-                assert 인수.poweroff_only or any(մուտքագրում_արժեք['protocol']==1 and մուտքագրում_արժեք['direction']=='from_guest' for մուտքագրում_արժեք in կամուրջ_արժեք.추적기록)
+                assert արգումենտ.poweroff_only or any(մուտքագրում_արժեք['protocol']==1 and մուտքագրում_արժեք['direction']=='from_guest' for մուտքագրում_արժեք in կամուրջ_արժեք.추적기록)
                 զեկույց_արժեք['passed']=True
             finally:
                 if Ընթացք_արժեք.poll() is None:os.killpg(Ընթացք_արժեք.pid,signal.SIGTERM)

@@ -17,13 +17,13 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 OpenJDK는 Java ឯកសារ 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI ភ្ជាប់,
 ថ្នាក់_តំលៃ 라이브러리의 C/C++ 구현, កម្មវិធី_ថត_កម្មវិធី, ម៉ូឌុល_តំលៃ_6d2d8bf4 ចងក្រង_រូបថត 및 បង្កើត 도구를 함께 빌드한다.
 따라서 자체 AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
-공식 절차는 [OpenJDK ចងក្រង_ប្រព័ន្ធ 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
+공식 절차는 [OpenJDK ចងក្រង_ប្រព័ន្ធ ឯកសារកម្ម](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
 
 ## ប្រភព_មែកធាង ចងក្រង_ប្រព័ន្ធ ពាក្យ_បញ្ជា
 
 호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ 컴파일러·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux បណ្ណាល័យ 빌드에는 X11·ពុម្ពអក្សរ_តំលៃ 등의
-개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
+អភិវឌ្ឍន៍ 헤더를 준비한다. Swing/AWT의 Linux បណ្ណាល័យ 빌드에는 X11·ពុម្ពអក្សរ_តំលៃ 등의
+អភិវឌ្ឍន៍ 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
 cd /home/user/jkoros
@@ -40,7 +40,7 @@ python3 compiler/컴파일러.py --target openjdk-build \
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI បណ្ណាល័យ
-- `jkoros-openjdk-build.json`: ឆាក_តំលៃ·ពាក្យ_បញ្ជា·ប្រភព_មែកធាង 식별 ហាស_ឯកសារ·성공/បរាជ័យ_តំលៃ·ABI 검사
+- `jkoros-openjdk-build.json`: ឆាក_តំលៃ·ពាក្យ_បញ្ជា·ប្រភព_មែកធាង 식별 ហាស_ឯកសារ·ជោគជ័យ/បរាជ័យ_តំលៃ·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 កំណត់_ហេតុ_តំលៃ
 
 실패하면 ចេញ_កម្មវិធី 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -82,7 +82,7 @@ java·libjvm 해시가 일치하는지도 확인한 결과다.
 [អនុវត្ត_ពាក្យបញ្ជា 시험](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 អនុវត្ត_ពាក្យបញ្ជា 시험은 새로 빌드한 java/javac로 한글 ប្រភព_មែកធាង, long/double, UTF-8 ឯកសារ,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 ដែលពិត_ទិន្នន័យ JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 ដែលពិត_ទិន្នន័យ JFrame អេក្រង់ 시험을 뜻하지 않는다.
 Linux에서 한 시험이 자체 ខឺណេល_តំលៃ 시험으로 바뀌는 것은 아니다.
 
 ```sh
@@ -91,7 +91,7 @@ python3 compiler/test_openjdk_image.py \
 ```
 
 현재 별도 환경에서 만든 JDK는 **Linux x86_64 musl용**이다. 일반 glibc 호스트에서
-경로만 지정해 실행할 수 없으며, 준비한 musl 환경 또는 일치하는 Linux 환경이 필요하다.
+경로만 지정해 실행할 수 없으며, 준비한 musl បរិស្ថាន 또는 일치하는 Linux 환경이 필요하다.
 Raspberry Pi용 ARM64 산출물이라고 표시하지 않는다.
 
 준비된 이 작업 공간에서는 បន្ទាប់_ធាតុ 단축 명령으로 같은 musl 환경을 사용한다.

@@ -38,5 +38,495 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "크기": "Mooadys",
+      "도구": "Kishtey_greie",
+      "취소": "Doll_magh",
+      "파일명": "Ennym_y_choadan",
+      "넷째": "kerroo",
+      "높이": "yrjid",
+      "다섯째": "queiggoo",
+      "둘": "daa",
+      "둘째": "derrey",
+      "색": "daah",
+      "설명": "Coontey",
+      "셋째": "treeoo",
+      "소유자": "shellooder",
+      "암호": "Fockle_yn_arrey",
+      "언어": "çhengey",
+      "이름": "ennym",
+      "첫째": "kied",
+      "판번호": "Lhieggan",
+      "하나": "nane",
+      "거리": "foddeeaght",
+      "계산": "coontys",
+      "글": "teks",
+      "내용": "cummal",
+      "단어": "fockle",
+      "닫기": "Dooiney",
+      "바꾸기": "Cur_ayns_ynnyd_jeh",
+      "수": "earroo",
+      "시간": "am",
+      "연결": "Cochiangley",
+      "연결끊기": "Scuirr_yn_co_chiangley",
+      "열기": "Foashley",
+      "자료": "nheeghyn",
+      "정보": "fys",
+      "중지": "Scuirr",
+      "통신": "coraa",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_fockle",
+      "test_언어": "test_çhengey",
+      "계속": "Gow_er",
+      "도움말": "Cooney",
+      "성공": "Rah"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "거리": [
+      "foddeeaght",
+      "wikt-native/Manx"
+    ],
+    "계산": [
+      "coontys",
+      "wikt-native/Manx"
+    ],
+    "계속": [
+      "Gow er",
+      "commonvoice/gv/pages/contribute/common.ftl#continue"
+    ],
+    "글": [
+      "teks",
+      "plm/27950522/glv-000",
+      {
+        "entry_language_code": "gv",
+        "form": "text",
+        "language": "en",
+        "relation": "derived"
+      }
+    ],
+    "내용": [
+      "cummal",
+      "wikt-native/Manx",
+      {
+        "entry_language": "Manx",
+        "form": "congbál",
+        "language": "sga",
+        "relation": "inherited"
+      }
+    ],
+    "넷째": [
+      "kerroo",
+      "wikt/fourth",
+      {
+        "entry_language": "Manx",
+        "form": "cethramad",
+        "language": "sga",
+        "relation": "inherited"
+      }
+    ],
+    "높이": [
+      "yrjid",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "queiggoo",
+      "wikt/fifth"
+    ],
+    "단어": [
+      "fockle",
+      "wikt-native/Manx",
+      {
+        "entry_language": "Manx",
+        "form": "focul",
+        "language": "sga",
+        "relation": "inherited"
+      }
+    ],
+    "닫기": [
+      "Dooiney",
+      "ui/nautilus/7034d1f8cb1ea033"
+    ],
+    "도구": [
+      "Kishtey greie",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "Cooney",
+      "commonvoice/gv/pages/common.ftl#help"
+    ],
+    "둘": [
+      "daa",
+      "wikt/two",
+      {
+        "entry_language": "Manx",
+        "form": "dá",
+        "language": "sga",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "derrey",
+      "wikt/second"
+    ],
+    "바꾸기": [
+      "Cur ayns ynnyd jeh",
+      "ui/nautilus/51c7679061863427"
+    ],
+    "색": [
+      "daah",
+      "wd/Q1075",
+      {
+        "entry_language_code": "gv",
+        "form": "dath",
+        "language": "sga",
+        "relation": "inherited"
+      }
+    ],
+    "설명": [
+      "Coontey",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "Rah",
+      "commonvoice/gv/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "treeoo",
+      "wikt/third",
+      {
+        "entry_language": "Manx",
+        "form": "*trímad",
+        "language": "mga",
+        "relation": "inherited"
+      }
+    ],
+    "소유자": [
+      "shellooder",
+      "wikt/owner"
+    ],
+    "수": [
+      "earroo",
+      "plm/27917043/glv-000",
+      {
+        "entry_language_code": "gv",
+        "form": "áram",
+        "language": "sga",
+        "relation": "inherited"
+      }
+    ],
+    "시간": [
+      "am",
+      "plm/28534963/glv-000"
+    ],
+    "암호": [
+      "Fockle yn arrey",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "çhengey",
+      "wikt/language",
+      {
+        "entry_language_code": "gv",
+        "form": "tengae",
+        "language": "sga",
+        "relation": "inherited"
+      }
+    ],
+    "연결": [
+      "Cochiangley",
+      "ui/nautilus/bfdc4be015b68425"
+    ],
+    "연결끊기": [
+      "Scuirr yn co-chiangley",
+      "ui/nautilus/d797f8fcf714e94d"
+    ],
+    "열기": [
+      "Foashley",
+      "ui/nautilus/762bb841546f6657"
+    ],
+    "이름": [
+      "ennym",
+      "wikt/name",
+      {
+        "entry_language": "Manx",
+        "form": "ainm",
+        "language": "sga",
+        "relation": "inherited"
+      }
+    ],
+    "자료": [
+      "nheeghyn",
+      "plm/28014811/glv-000"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정보": [
+      "fys",
+      "wikt-native/Manx",
+      {
+        "entry_language": "Manx",
+        "form": "fis",
+        "language": "mga",
+        "relation": "inherited"
+      }
+    ],
+    "중지": [
+      "Scuirr",
+      "ui/nautilus/4efdc7308a32ade8"
+    ],
+    "첫째": [
+      "kied",
+      "wikt/first"
+    ],
+    "통신": [
+      "coraa",
+      "wikt-native/Manx"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Lhieggan",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "'nane",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Manx/foddeeaght": {
+      "url": "https://en.wiktionary.org/wiki/foddeeaght#Manx",
+      "language": "gv"
+    },
+    "wikt-native/Manx/coontys": {
+      "url": "https://en.wiktionary.org/wiki/coontys#Manx",
+      "language": "gv"
+    },
+    "commonvoice/gv/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/gv/pages/contribute/common.ftl"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Manx/cummal": {
+      "url": "https://en.wiktionary.org/wiki/cummal#Manx",
+      "language": "gv"
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt-native/Manx/fockle": {
+      "url": "https://en.wiktionary.org/wiki/fockle#Manx",
+      "language": "gv"
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/7034d1f8cb1ea033": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기(_C)",
+      "msgid": "_Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/gv/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/gv/pages/common.ftl"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "ui/nautilus/51c7679061863427": {
+      "component": "po",
+      "context": "",
+      "korean": "바꾸기(_R)",
+      "msgid": "_Replace",
+      "roles": [
+        "바꾸기"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "commonvoice/gv/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/gv/pages/contribute/common.ftl"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt/owner": {
+      "url": "https://en.wiktionary.org/wiki/owner#English"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "ui/nautilus/bfdc4be015b68425": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_C)",
+      "msgid": "_Connect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/nautilus/d797f8fcf714e94d": {
+      "component": "po",
+      "context": "",
+      "korean": "연결 끊기(_D)",
+      "msgid": "_Disconnect",
+      "roles": [
+        "연결끊기"
+      ]
+    },
+    "ui/nautilus/762bb841546f6657": {
+      "component": "po",
+      "context": "",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Manx/fys": {
+      "url": "https://en.wiktionary.org/wiki/fys#Manx",
+      "language": "gv"
+    },
+    "ui/nautilus/4efdc7308a32ade8": {
+      "component": "po",
+      "context": "",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wikt-native/Manx/coraa": {
+      "url": "https://en.wiktionary.org/wiki/coraa#Manx",
+      "language": "gv"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_fockle",
+      "subject_role": "단어",
+      "attestation": [
+        "fockle",
+        "wikt-native/Manx",
+        {
+          "entry_language": "Manx",
+          "form": "focul",
+          "language": "sga",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Manx/fockle": {
+          "url": "https://en.wiktionary.org/wiki/fockle#Manx",
+          "language": "gv"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_çhengey",
+      "subject_role": "언어",
+      "attestation": [
+        "çhengey",
+        "wikt/language",
+        {
+          "entry_language_code": "gv",
+          "form": "tengae",
+          "language": "sga",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

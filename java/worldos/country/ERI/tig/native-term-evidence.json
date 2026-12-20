@@ -38,5 +38,252 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "ቃነዮት",
+      "오류": "ጌጋ",
+      "이름": "ስሜት",
+      "파일": "ፈይል",
+      "도구": "መትሻቀዪ",
+      "취소": "ኣትርፍ",
+      "파일명": "ስሜት_ፋይል",
+      "둘": "ክልኦት",
+      "둘째": "ካልእ",
+      "암호": "መሕለፊ_ቃል",
+      "언어": "ሉቀት",
+      "첫째": "ቀዳም",
+      "하나": "ዎሮት",
+      "test_언어": "test_ሉቀት",
+      "계속": "ዋሰል",
+      "내려받기": "ኣውርድ",
+      "다음": "ላለታለ",
+      "닫기": "ደብአ",
+      "도움말": "ስድየት",
+      "뒤로": "ጉራ",
+      "성공": "ነጃሕ",
+      "자바": "Java",
+      "저장": "ዓቅብ",
+      "크기": "ሓጅም",
+      "파이썬": "Python",
+      "판번호": "እስዳር"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "계속": [
+      "ዋሰል",
+      "commonvoice/tig/pages/contribute/common.ftl#continue"
+    ],
+    "내려받기": [
+      "ኣውርድ",
+      "commonvoice/tig/pages/datasets.ftl#download"
+    ],
+    "다음": [
+      "ላለታለ",
+      "commonvoice/tig/pages/demo.ftl#card-button-next"
+    ],
+    "닫기": [
+      "ደብአ",
+      "commonvoice/tig/pages/profile/info.ftl#profile-close"
+    ],
+    "도구": [
+      "መትሻቀዪ",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "ስድየት",
+      "commonvoice/tig/pages/common.ftl#help"
+    ],
+    "둘": [
+      "ክልኦት",
+      "wikt/two",
+      {
+        "entry_language": "Tigre",
+        "form": "*kilʾ-",
+        "language": "sem-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "ካልእ",
+      "wikt/second"
+    ],
+    "뒤로": [
+      "ጉራ",
+      "commonvoice/tig/pages/demo.ftl#card-button-back"
+    ],
+    "성공": [
+      "ነጃሕ",
+      "commonvoice/tig/pages/contribute/common.ftl#success"
+    ],
+    "암호": [
+      "መሕለፊ ቃል",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "ሉቀት",
+      "wd/Q34770"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "ዓቅብ",
+      "commonvoice/tig/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "첫째": [
+      "ቀዳም",
+      "wikt/first"
+    ],
+    "크기": [
+      "ሓጅም",
+      "commonvoice/tig/pages/datasets.ftl#size"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "ስሜት ፋይል",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "እስዳር",
+      "commonvoice/tig/pages/datasets.ftl#dataset-version"
+    ],
+    "하나": [
+      "ዎሮት",
+      "wikt/one"
+    ]
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_ሉቀት",
+      "subject_role": "언어",
+      "attestation": [
+        "ሉቀት",
+        "wd/Q34770"
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        }
+      }
+    }
+  },
+  "dictionary_sources": {
+    "commonvoice/tig/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/tig/pages/contribute/common.ftl"
+    },
+    "commonvoice/tig/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/tig/pages/datasets.ftl"
+    },
+    "commonvoice/tig/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/tig/pages/demo.ftl"
+    },
+    "commonvoice/tig/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/tig/pages/profile/info.ftl"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/tig/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/tig/pages/common.ftl"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/tig/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/tig/pages/demo.ftl"
+    },
+    "commonvoice/tig/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/tig/pages/contribute/common.ftl"
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/tig/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/tig/pages/profile/info.ftl"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "commonvoice/tig/pages/datasets.ftl#size": {
+      "key": "size",
+      "english": "Size",
+      "korean": "크기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/tig/pages/datasets.ftl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "commonvoice/tig/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/tig/pages/datasets.ftl"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
   }
 }

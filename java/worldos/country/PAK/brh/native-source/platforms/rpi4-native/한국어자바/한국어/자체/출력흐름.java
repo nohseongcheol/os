@@ -15,8 +15,8 @@ public final class 출력흐름 {
         } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
         catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
     }
-    public void 쓰기(byte[] 자료, int 시작, int 길이) throws 입출력예외 {
-        try { 표준흐름.write(자료, 시작, 길이);
+    public void 쓰기(byte[] 자료, int 시작, int مُرغنی) throws 입출력예외 {
+        try { 표준흐름.write(자료, 시작, مُرغنی);
         } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
         catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
     }
@@ -25,7 +25,7 @@ public final class 출력흐름 {
         } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
         catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
     }
-    public void 닫기() throws 입출력예외 {
+    public void بند() throws 입출력예외 {
         try { 표준흐름.close();
         } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
         catch (RuntimeException 오류) { throw 예외변환.실행(오류); }

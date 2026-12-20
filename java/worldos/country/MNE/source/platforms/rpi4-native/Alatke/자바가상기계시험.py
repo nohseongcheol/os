@@ -13,7 +13,7 @@ def koristiti():
     출력결과 = radnja_koren / 'build/verification/jvm'
     Razred_putanja = 출력결과 / 'classes'; Razred_putanja.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = radnja_koren / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((radnja_koren / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((radnja_koren / '시험/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(Razred_putanja)] + [str(niska_podaci) for niska_podaci in 원문목록])
     시험목록 = [('객체시험', ['poster_VALUE', 'grana_VALUE', '계산가능']), ('예외시험', []), ('모음시험', []),
              ('가닥시험', ['brojač_VALUE', 'obaveza_radnja', 'nit_VALUE']), ('한글시험', []), ('통신시험', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('potvrditi.꾸러미시험', []), ('진입호환시험', [])]
@@ -27,7 +27,7 @@ def koristiti():
             명령인수 = ['python3', str(radnja_koren / 'Alatke/Izvrši_Datoteka.py'), str(Razred_putanja / (ime.replace('.', '/') + '.class'))]
             if '.' in ime: 명령인수 += ['--class-name', ime]
             for uključiti in 포함인수: 명령인수 += ['--include', str(Razred_putanja / (uključiti + '.class'))]
-            if ime == '한글소스': 명령인수[2] = str(radnja_koren / '시험/자바/한글소스.java')
+            if ime == '한글소스': 명령인수[2] = str(radnja_koren / '시험/Java/한글소스.java')
             Dovršeno_iznos = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             stvarni_KR = Dovršeno_iznos.stdout.decode('utf-8').replace('\r\n', '\n')
             (출력결과 / (ime + '.log')).write_text(stvarni_KR, encoding='utf-8')

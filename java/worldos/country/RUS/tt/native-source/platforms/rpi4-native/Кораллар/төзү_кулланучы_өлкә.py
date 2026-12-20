@@ -34,7 +34,7 @@ def Төзү_кулланучы_өлкә(тамыр_юл, 저장소경로, 시�
         класс_юл = Path(작업경로)
         үтәргә_команда(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', класс_юл, '-sourcepath', класс_юл, '-d', класс_юл] +
-            [мәгълүмат_урнаштыру for мәгълүмат_урнаштыру in sorted((저장소경로 / 'os/кулланучы/자바').glob('*.java')) if мәгълүмат_урнаштыру.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [мәгълүмат_урнаштыру for мәгълүмат_урнаштыру in sorted((저장소경로 / 'os/кулланучы/Java').glob('*.java')) if мәгълүмат_урнаштыру.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         үтәргә_команда(['sh', 저장소경로 / 'compiler/미리번역.sh', '--entry', 'чара_кертү.эшләтү',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(класс_юл.glob('*.class')))
     압축해제경로 = тамыр_юл / 'vendor/uzlib'

@@ -1,6 +1,6 @@
 #include "../명명/기계연결이름.h"
 #include "화면정보.h"
-// EL0 실행 기계 계층. 파일 자료/정책은 기존 AOT Java 커널에 위임한다.
+// EL0 실행 기계 계층. Failo 자료/정책은 기존 AOT Java 커널에 위임한다.
 #include "사용자.h"
 #include "파일규약.h"
 #include "통신규약.h"
@@ -58,12 +58,12 @@ typedef struct {
     unsigned char 실수저장상태[528] __attribute__((aligned(16)));
 } 저장된작업;
 static 저장된작업 저장값[4];
-static int 소유자,대화형;
+static int mwene,대화형;
 static uint32_t 사용자번호[4], 사용자시작시각[4], 사용자누적시각[4], 사용자실행시각[4], 다음사용자번호=10;
 static unsigned char 사용자명령이름[4][288];
 uint32_t 사용자상태읽기(unsigned 항목, unsigned 번호) {
     unsigned 자리=번호&3;
-    int 상태=(활성 && 소유자==(int)자리) ? 1 : 저장값[자리].멈춤상태 ? 2 : 0;
+    int 상태=(활성 && mwene==(int)자리) ? 1 : 저장값[자리].멈춤상태 ? 2 : 0;
     if (항목==0) return 상태;
     if (!상태) return 0;
     if (항목==1) return 사용자번호[자리];
@@ -164,9 +164,9 @@ static int 부가정보검사(const unsigned char *자료위치, size_t 크기) 
         uint64_t 이름영역크기 = ((uint64_t)낱말들[0] + 3) & ~3ul;
         uint64_t 설명크기 = ((uint64_t)낱말들[1] + 3) & ~3ul;
         if (!포함된범위(현재위치, 이름영역크기, 크기) || !포함된범위(현재위치 + 이름영역크기, 설명크기, 크기)) return 0;
-        const unsigned char 이름[] = {'J','K','O','R','O','S',0};
-        int 일치 = 낱말들[0] == sizeof(이름) && 낱말들[1] == 4 && 낱말들[2] == 1;
-        if (일치) for (unsigned 순번 = 0; 순번 < sizeof(이름); 순번++) if (자료위치[현재위치 + 순번] != 이름[순번]) 일치 = 0;
+        const unsigned char rĩĩtwa[] = {'J','K','O','R','O','S',0};
+        int 일치 = 낱말들[0] == sizeof(rĩĩtwa) && 낱말들[1] == 4 && 낱말들[2] == 1;
+        if (일치) for (unsigned 순번 = 0; 순번 < sizeof(rĩĩtwa); 순번++) if (자료위치[현재위치 + 순번] != rĩĩtwa[순번]) 일치 = 0;
         uint32_t 판번호 = 0;
         if (일치) memcpy(&판번호, 자료위치 + 현재위치 + 이름영역크기, 4);
         if (일치 && 판번호 == 1) return 1;
@@ -235,9 +235,9 @@ static int 경로복사(uintptr_t 주소, char *경로) {
 static intptr_t 커널결과(intptr_t 결과) { return 결과 < 0 ? -오류번호 : 결과; }
 static int 대응파일기술자(uint64_t 파일기술자) { return 파일기술자 >= 3 && 파일기술자 < 19 ? 파일목록[파일기술자 - 3] : -1; }
 static int 통신끝점소유(uint64_t 파일기술자) { return 파일기술자 >= 32 && 파일기술자 < 56 && 통신끝점들[파일기술자 - 32]; }
-static int 주소입력(uintptr_t 가리킴값, size_t 길이, struct pk_sockaddr_in *주소) {
-    if (길이 != sizeof(*주소)) return -22;
-    if (!사용자범위(가리킴값, 길이, 0)) return -14;
+static int 주소입력(uintptr_t 가리킴값, size_t ũraihu, struct pk_sockaddr_in *주소) {
+    if (ũraihu != sizeof(*주소)) return -22;
+    if (!사용자범위(가리킴값, ũraihu, 0)) return -14;
     memcpy(주소, (const void *)가리킴값, sizeof(*주소));
     return 주소->sin_family == AF_INET ? 0 : -97;
 }
@@ -252,7 +252,7 @@ static void 주소출력(uintptr_t 가리킴값, uintptr_t 길이포인터, pk_s
     struct pk_sockaddr_in 값; memset(&값, 0, sizeof(값));
     값.sin_family = AF_INET; 값.sin_port = pk_htons(접속번호); 값.sin_addr.s_addr = pk_htonl(주소);
     if (수용량) memcpy((void *)가리킴값, &값, 수용량);
-    pk_socklen_t 길이 = sizeof(값); memcpy((void *)길이포인터, &길이, sizeof(길이));
+    pk_socklen_t ũraihu = sizeof(값); memcpy((void *)길이포인터, &ũraihu, sizeof(ũraihu));
 }
 extern uintptr_t 보드통로(uintptr_t, uintptr_t);
 static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
@@ -261,7 +261,7 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
     int 파일기술자, 결과;
     switch (파일항목->저장기값[8]) {
     case 0: return 1; // 자체 ABI 버전
-    case 1: // write: 포인터 전체를 검사한 뒤 출력/파일 변경
+    case 1: // write: 포인터 전체를 검사한 뒤 출력/Failo 변경
         if (문자값 > 65536) return -22;
         if (!사용자범위(둘째값, 문자값, 0)) return -14;
         if (첫째값 == 1 || 첫째값 == 2) {
@@ -348,7 +348,7 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
         return 0;
     }
     case 14: return (int32_t)보드글자읽기();
-    case 15: // args(-1,0,0)=개수; args(index,buffer,capacity)=UTF-8 길이
+    case 15: // args(-1,0,0)=개수; args(index,buffer,capacity)=UTF-8 ũraihu
         if (첫째값 == UINTPTR_MAX) return 전달인수개수;
         if (첫째값 >= 전달인수개수) return -22;
         if (문자값 <= 전달인수길이[첫째값]) return -36;
@@ -372,18 +372,18 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
     case 18: { // kind(0), mkdir(1), rmdir(2); VFS가 경로와 부모·빈 폴더를 검사한다.
         if (둘째값 > 2) return -22;
         결과 = 경로복사(첫째값, 경로); if (결과) return 결과;
-        unsigned 길이 = 0; while (경로[길이]) 길이++;
-        결과 = 자바경로시작(길이); if (결과 < 0) return 결과;
-        for (unsigned 순번 = 0; 순번 < 길이; 순번++) 자바경로바이트(순번, (unsigned char)경로[순번]);
+        unsigned ũraihu = 0; while (경로[ũraihu]) ũraihu++;
+        결과 = 자바경로시작(ũraihu); if (결과 < 0) return 결과;
+        for (unsigned 순번 = 0; 순번 < ũraihu; 순번++) 자바경로바이트(순번, (unsigned char)경로[순번]);
         return 둘째값 == 0 ? 자바항목종류() : 둘째값 == 1 ? 자바폴더만들기() : 자바폴더지우기();
     }
     case 20:
-        if(첫째값==5){int 글자=(int32_t)보드글자읽기();if(글자==-4096)return 글자;if(글자>=0)화면누름(소유자,글자);시간제한시작();}
+        if(첫째값==5){int 글자=(int32_t)보드글자읽기();if(글자==-4096)return 글자;if(글자>=0)화면누름(mwene,글자);시간제한시작();}
         if(첫째값==3&&문자값){if(!자바셸대화형())return -95;대화형=1;보드터미널(300);}
-        return 화면호출(소유자,첫째값,둘째값,문자값,파일항목->저장기값[3],파일항목->저장기값[4],파일항목->저장기값[5]);
+        return 화면호출(mwene,첫째값,둘째값,문자값,파일항목->저장기값[3],파일항목->저장기값[4],파일항목->저장기값[5]);
     case 21:
         if(문자값>127)return -22;if(!사용자범위(둘째값,문자값*sizeof(uint32_t),0))return -14;
-        return 화면글(소유자,첫째값,(const uint32_t *)둘째값,문자값);
+        return 화면글(mwene,첫째값,(const uint32_t *)둘째값,문자값);
     case 22: // 화면 크기 조회: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(사용자실행틀 *파일항목) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(파일항목) : 자체체계호출(파일항목);
 }
 static void 커널돌아가기(사용자실행틀 *파일항목, int 결과) {
@@ -471,8 +471,8 @@ int 사용자예외(사용자실행틀 *파일항목, unsigned 가로채기) {
         else {
             intptr_t 결과=체계호출(파일항목);
             if(결과==-4096&&대화형){
-                저장값[소유자].실행틀=*파일항목;저장값[소유자].실행틀.명령위치-=4;
-                사용자실수보관(저장값[소유자].실수저장상태);커널돌아가기(파일항목,사용자중단됨);
+                저장값[mwene].실행틀=*파일항목;저장값[mwene].실행틀.명령위치-=4;
+                사용자실수보관(저장값[mwene].실수저장상태);커널돌아가기(파일항목,사용자중단됨);
             }else 파일항목->저장기값[0]=(uint64_t)결과;
         }
     } else 커널돌아가기(파일항목, 예외분류 == 0x24 ? 사용자자료오류 : 예외분류 == 0x20 ? 사용자실행오류 : 사용자잘못된명령);
@@ -484,15 +484,15 @@ typedef struct { const unsigned char *자료; size_t 크기; unsigned 전달값;
 #include "programs.h"
 static void *상태갈무리(unsigned 자리){return (void *)(0x04000000ul+자리*(사용자끝-사용자바탕));}
 static int 프로그램마치기(int 결과){
-    사용자누적시각[소유자]+=(uint32_t)보드밀리초()-사용자실행시각[소유자];
+    사용자누적시각[mwene]+=(uint32_t)보드밀리초()-사용자실행시각[mwene];
     시간제한멈춤();활성=0;
     if(결과==사용자중단됨){
-        저장된작업 *문자열값=&저장값[소유자];문자열값->멈춤상태=1;문자열값->대화형=대화형;문자열값->리눅스규약=리눅스규약;문자열값->동적기억공간=동적기억끝;문자열값->인수개수=전달인수개수;
+        저장된작업 *문자열값=&저장값[mwene];문자열값->멈춤상태=1;문자열값->대화형=대화형;문자열값->리눅스규약=리눅스규약;문자열값->동적기억공간=동적기억끝;문자열값->인수개수=전달인수개수;
         memcpy(문자열값->권한목록,권한목록,sizeof(권한목록));memcpy(문자열값->파일목록,파일목록,sizeof(파일목록));memcpy(문자열값->통신끝점들,통신끝점들,sizeof(통신끝점들));
         memcpy(문자열값->인수배열,전달인수,sizeof(전달인수));memcpy(문자열값->인수길이,전달인수길이,sizeof(전달인수길이));
-        for(unsigned 순번=0;순번<사용자쪽수;순번++)if(권한목록[순번])memcpy((unsigned char *)상태갈무리(소유자)+순번*쪽크기,(void *)(사용자바탕+순번*쪽크기),쪽크기);
+        for(unsigned 순번=0;순번<사용자쪽수;순번++)if(권한목록[순번])memcpy((unsigned char *)상태갈무리(mwene)+순번*쪽크기,(void *)(사용자바탕+순번*쪽크기),쪽크기);
     }else{
-        저장값[소유자].멈춤상태=0;화면초기화(소유자);
+        저장값[mwene].멈춤상태=0;화면초기화(mwene);
         for(unsigned 순번=0;순번<16;순번++)if(파일목록[순번]>=0)pk_close(파일목록[순번]);
         for(unsigned 순번=0;순번<24;순번++)if(통신끝점들[순번])통신끝점닫기(순번+32);
     }
@@ -504,7 +504,7 @@ uintptr_t 보드사용자제어(uintptr_t 동작){
     if(동작>=32){if(문자열값->멈춤상태){for(unsigned 순번=0;순번<16;순번++)if(문자열값->파일목록[순번]>=0)pk_close(문자열값->파일목록[순번]);for(unsigned 순번=0;순번<24;순번++)if(문자열값->통신끝점들[순번])통신끝점닫기(순번+32);}문자열값->멈춤상태=0;화면초기화(자리);return 0;}
     if(동작>=16)return 문자열값->멈춤상태;
     if(!문자열값->멈춤상태)return (uint32_t)-22;
-    소유자=자리;대화형=문자열값->대화형;리눅스규약=문자열값->리눅스규약;동적기억끝=문자열값->동적기억공간;전달인수개수=문자열값->인수개수;
+    mwene=자리;대화형=문자열값->대화형;리눅스규약=문자열값->리눅스규약;동적기억끝=문자열값->동적기억공간;전달인수개수=문자열값->인수개수;
     memcpy(파일목록,문자열값->파일목록,sizeof(파일목록));memcpy(통신끝점들,문자열값->통신끝점들,sizeof(통신끝점들));memcpy(전달인수,문자열값->인수배열,sizeof(전달인수));memcpy(전달인수길이,문자열값->인수길이,sizeof(전달인수길이));
     for(unsigned 순번=0;순번<사용자쪽수;순번++)쪽목록[순번]=(사용자바탕+순번*쪽크기)|커널쪽;변환표맞추기();
     memset((void *)사용자바탕,0,사용자끝-사용자바탕);
@@ -512,23 +512,23 @@ uintptr_t 보드사용자제어(uintptr_t 동작){
     memcpy(권한목록,문자열값->권한목록,sizeof(권한목록));
     for(unsigned 순번=0;순번<사용자쪽수;순번++){unsigned 자료위치=권한목록[순번];쪽목록[순번]=자료위치?(사용자바탕+순번*쪽크기)|(자료위치==3?사용자읽고쓰기:자료위치==5?사용자읽고실행:사용자읽기전용):0;}
     변환표맞추기();__asm__ volatile("ic iallu; dsb sy; isb" ::: "memory");활성=1;문자열값->멈춤상태=0;시간제한시작();
-    사용자실행시각[소유자]=보드밀리초();
+    사용자실행시각[mwene]=보드밀리초();
     return (uint32_t)프로그램마치기(사용자재개(&문자열값->실행틀,문자열값->실수저장상태));
 }
-static int 프로그램실행(const unsigned char *자료, size_t 크기, unsigned 전달값, int 리눅스방식, const char *이름) {
+static int 프로그램실행(const unsigned char *자료, size_t 크기, unsigned 전달값, int 리눅스방식, const char *rĩĩtwa) {
     if (활성) return -16;
-    소유자=보드터미널(11);if(소유자<0||소유자>3||저장값[소유자].멈춤상태)return -16;대화형=0;
+    mwene=보드터미널(11);if(mwene<0||mwene>3||저장값[mwene].멈춤상태)return -16;대화형=0;
     int 유효함 = 실행파일검사(자료, 크기, 리눅스방식); if (유효함) return 유효함;
     리눅스규약 = 리눅스방식;
     unsigned 이름자리=0;
-    while (*이름 && 이름자리<31) 사용자명령이름[소유자][이름자리++]=(unsigned char)*이름++;
+    while (*rĩĩtwa && 이름자리<31) 사용자명령이름[mwene][이름자리++]=(unsigned char)*rĩĩtwa++;
     if (전달인수개수 && 전달인수길이[0]) {
-        if (이름자리) 사용자명령이름[소유자][이름자리++]=' ';
-        for (unsigned 자리=0; 자리<전달인수길이[0]; 자리++) 사용자명령이름[소유자][이름자리++]=전달인수[0][자리];
+        if (이름자리) 사용자명령이름[mwene][이름자리++]=' ';
+        for (unsigned 자리=0; 자리<전달인수길이[0]; 자리++) 사용자명령이름[mwene][이름자리++]=전달인수[0][자리];
     }
-    사용자명령이름[소유자][이름자리]=0; 사용자번호[소유자]=다음사용자번호++;
+    사용자명령이름[mwene][이름자리]=0; 사용자번호[mwene]=다음사용자번호++;
     if (다음사용자번호>0x7fffffffu) 다음사용자번호=10;
-    사용자시작시각[소유자]=보드밀리초(); 사용자누적시각[소유자]=0;
+    사용자시작시각[mwene]=보드밀리초(); 사용자누적시각[mwene]=0;
     for (unsigned 순번 = 0; 순번 < 사용자쪽수; 순번++) 쪽목록[순번] = (사용자바탕 + 순번 * 쪽크기) | 커널쪽;
     변환표맞추기();
     memset((void *)사용자바탕, 0, 사용자끝 - 사용자바탕);
@@ -554,14 +554,14 @@ static int 프로그램실행(const unsigned char *자료, size_t 크기, unsign
     memset(통신끝점들, 0, sizeof(통신끝점들));
     동적기억끝 = 사용자영상끝;
     활성 = 1; 시간제한시작();
-    사용자실행시각[소유자]=보드밀리초();
+    사용자실행시각[mwene]=보드밀리초();
     int 결과 = 사용자진입(실행머리.진입점, 초기쌓임공간, 전달값);
     return 프로그램마치기(결과);
 }
 uintptr_t 보드사용자실행(uintptr_t 색인) {
     if (색인 >= sizeof(실행항목들) / sizeof(실행항목들[0])) return (uint32_t)-22;
-    const char *이름=색인==10?"javac":색인==11?"java":색인==12?"python":색인==13?"vi":색인==14?"jar":색인==15?"cc":색인==16?"jaot":"ELF";
-    return (uint32_t)프로그램실행(실행항목들[색인].자료, 실행항목들[색인].크기, 실행항목들[색인].전달값, 0, 이름);
+    const char *rĩĩtwa=색인==10?"javac":색인==11?"java":색인==12?"python":색인==13?"vi":색인==14?"jar":색인==15?"cc":색인==16?"jaot":"ELF";
+    return (uint32_t)프로그램실행(실행항목들[색인].자료, 실행항목들[색인].크기, 실행항목들[색인].전달값, 0, rĩĩtwa);
 }
 static uintptr_t 파일실행(int 리눅스방식) {
     static unsigned char 실행영상[16384];
@@ -581,3 +581,14 @@ uintptr_t 보드사용자검사(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].자료, 잘못된실행항목들[순번].크기) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(보드사용자검사) board_user_validate __attribute__((alias("보드사용자검사")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드사용자실행) board_user_run __attribute__((alias("보드사용자실행")));
+extern __typeof__(보드사용자제어) board_user_control __attribute__((alias("보드사용자제어")));
+extern __typeof__(보드사용자파일) board_user_file __attribute__((alias("보드사용자파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자예외) user_exception __attribute__((alias("사용자예외")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

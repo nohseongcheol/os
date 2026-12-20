@@ -74,3 +74,11 @@ int bildschirmAufrufen(int eigentümerObjekt,unsigned aktion,int bezeichnerWert,
     if(warAngezeigt||istDargestellt(eigentümerObjekt,angefordertBreiteWert))platineTerminal(3);return 0;
 }
 int bildschirmText(int eigentümerObjekt,int bezeichnerWert,const uint32_t *Daten,unsigned elementeintragAnzahl){bedienelementStatuswert *angefordertBreiteWert=elementWert(eigentümerObjekt,bezeichnerWert);if(!angefordertBreiteWert)return -9;if(elementeintragAnzahl>127)return -22;for(unsigned ordnungszahlIndex=0;ordnungszahlIndex<elementeintragAnzahl;ordnungszahlIndex++){unsigned zeichenKodierung=Daten[ordnungszahlIndex];if(zeichenKodierung>0x10ffff||(zeichenKodierung>=0xd800&&zeichenKodierung<=0xdfff))return -22;}for(unsigned ordnungszahlIndex=0;ordnungszahlIndex<elementeintragAnzahl;ordnungszahlIndex++)angefordertBreiteWert->Text[ordnungszahlIndex]=Daten[ordnungszahlIndex];angefordertBreiteWert->Länge=elementeintragAnzahl;if(istDargestellt(eigentümerObjekt,angefordertBreiteWert))platineTerminal(3);return 0;}
+
+extern __typeof__(bildschirmAufrufen) gui_call __attribute__((alias("bildschirmAufrufen")));
+extern __typeof__(bildschirmDrücken) gui_key __attribute__((alias("bildschirmDrücken")));
+extern __typeof__(bildschirmInitialisieren) gui_reset __attribute__((alias("bildschirmInitialisieren")));
+extern __typeof__(bildschirmSichtbar) gui_visible __attribute__((alias("bildschirmSichtbar")));
+extern __typeof__(bildschirmText) gui_text __attribute__((alias("bildschirmText")));
+extern __typeof__(bildschirmZeiger) gui_pointer __attribute__((alias("bildschirmZeiger")));
+extern __typeof__(neuzeichnenBildschirm) gui_redraw __attribute__((alias("neuzeichnenBildschirm")));

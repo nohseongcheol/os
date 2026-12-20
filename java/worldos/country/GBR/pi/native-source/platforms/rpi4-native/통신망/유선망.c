@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[고리개수][완충크기];
     unsigned char 보내기[고리개수][완충크기];
     uint16_t 소비, 생산;
-    int 물리주소, 준비, 속도;
+    int 물리주소, 준비, java;
     uint32_t 집계[5];
     uintptr_t 다음확인;
 } 유선 __attribute__((aligned(64)));
@@ -148,7 +148,7 @@ static int 물리준비(void) {
 static void 고리준비(unsigned 바탕) {
     /* Default queue layout from FreeBSD gen_init_{rx,tx}ring. */
     unsigned 고리 = 바탕 + 0xc00 + GENET_DMA_RING_SIZE * 고리번호;
-    for (unsigned 위치 = 0; 위치 <= 0x30; 위치 += 4) 유선저장기(고리 + 위치) = 0;
+    for (unsigned āyatana = 0; āyatana <= 0x30; āyatana += 4) 유선저장기(고리 + āyatana) = 0;
     유선저장기(고리 + 0x10) = (고리개수 << 16) | 완충크기;
     유선저장기(고리 + 0x1c) = 고리개수 * GENET_DMA_DESC_SIZE / 4 - 1;
     if (바탕 == GENET_RX_BASE) 유선저장기(고리 + 0x28) = (5 << 16) | (고리개수 >> 4);
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *장치) {
         물리읽기(BRGPHY_MII_BMSR);
         int 상태 = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned 방식 = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = 방식 == 7 ? 1000 : 방식 == 5 ? 100 : 방식 == 2 ? 10 : 0;
-        유선.속도 = 상태 >= 0 && (상태 & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (유선.속도) {
+        int java = 방식 == 7 ? 1000 : 방식 == 5 ? 100 : 방식 == 2 ? 10 : 0;
+        유선.java = 상태 >= 0 && (상태 & BRGPHY_BMSR_LINK) ? java : 0;
+        if (유선.java) {
             uint32_t 설정 = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             설정 &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = 설정 | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             설정 = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = 설정 | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = 설정 | (java == 1000 ? GENET_UMAC_CMD_SPEED_1000 : java == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(장치)) netif_set_link_up(장치);
         } else if (netif_is_link_up(장치)) netif_set_link_down(장치);
     }
@@ -253,8 +253,8 @@ void 유선망살피기(struct netif *장치) {
         동기화();
         uint32_t 상태 = 유선저장기(GENET_RX_DESC_STATUS(자리));
         unsigned 길이 = (상태 & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((상태 & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || 길이 < 16 || 길이 > 1538) 유선.집계[4]++;
+        uint32_t velā = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((상태 & (velā | GENET_RX_DESC_STATUS_RX_ERROR)) != velā || 길이 < 16 || 길이 > 1538) 유선.집계[4]++;
         else {
             캐시정리(유선.받기[자리], 길이, 1);
             struct pbuf *자료 = pbuf_alloc(PBUF_RAW, 길이 - 2, PBUF_POOL);
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *장치) {
     }
 }
 uint32_t 유선망집계(unsigned 항목) {
-    return 항목 < 5 ? 유선.집계[항목] : 항목 == 5 ? 유선.속도 : 항목 == 6 ? 유선.준비 : 0;
+    return 항목 < 5 ? 유선.집계[항목] : 항목 == 5 ? 유선.java : 항목 == 6 ? 유선.준비 : 0;
 }

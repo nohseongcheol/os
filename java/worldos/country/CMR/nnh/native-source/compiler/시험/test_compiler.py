@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.폴더 = Path(self.임시.name)
 
-    def 컴파일(self, 원문, 추가=None, 성공=True, 대상='linux', 내보냄=None):
+    def 컴파일(self, 원문, 추가=None, Mmó_gie_me_gÿǒ_á_pǔm=True, 대상='linux', 내보냄=None):
         경로들 = []
         for 이름, 내용 in dict({'시험': 원문}, **(추가 or {})).items():
             경로 = self.폴더 / (이름 + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: 명령 += ['--export', 내보냄]
         결과 = subprocess.run(명령 + 경로들,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if Mmó_gie_me_gÿǒ_á_pǔm:
             self.assertEqual(결과.returncode, 0, 결과.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(결과.returncode, 0)
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
-                self.컴파일('public class 시험 { ' + 몸체 + ' }', 성공=False)
+                self.컴파일('public class 시험 { ' + 몸체 + ' }', Mmó_gie_me_gÿǒ_á_pǔm=False)
 
     def test_실패시기존출력보존(self):
         출력 = self.폴더 / 'native'
         출력.write_bytes(b'original-output')
-        self.컴파일('public class 시험 { public static int 시작() { return missing; } }', 성공=False)
+        self.컴파일('public class 시험 { public static int 시작() { return missing; } }', Mmó_gie_me_gÿǒ_á_pǔm=False)
         self.assertEqual(출력.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.폴더 / 'native')]))
         # 사용자 ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.컴파일('public class 시험 { public static int 시작() { return 장치.포트읽기(1); } }',
-                    {'장치': 'public class 장치 { public static native int 포트읽기(int 값); }'}, 성공=False, 대상='user')
+                    {'장치': 'public class 장치 { public static native int 포트읽기(int 값); }'}, Mmó_gie_me_gÿǒ_á_pǔm=False, 대상='user')
 
     def test_내보내기검증(self):
         원문 = 'public class 시험 { public static int 시작() { return 0; } static int 호출(int 값) { return 값; } }'
         self.컴파일(원문, 대상='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.폴더 / 'native')]))
-        self.컴파일(원문, 성공=False, 내보냄='bad;name=시험.호출')
-        self.컴파일(원문, 성공=False, 내보냄='missing=시험.없음')
+        self.컴파일(원문, Mmó_gie_me_gÿǒ_á_pǔm=False, 내보냄='bad;name=시험.호출')
+        self.컴파일(원문, Mmó_gie_me_gÿǒ_á_pǔm=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

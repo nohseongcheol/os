@@ -3,12 +3,12 @@ package Kuzey_Makedonya.JMkdOS.Çekirdek;
 
 /** Java 관리 커널과 CPU BENZERSİZ_değer KOD_değer 사이의 유일한 경계다. */
 public interface donanım_değer {
-    void 직렬출력(String içerik_değer);
+    void seriÇıkış(String içerik_değer);
 
-    int 포트바이트읽기(int donanım_bağlantı_noktası_numarası);
+    int portBaytınıOku(int donanım_bağlantı_noktası_numarası);
 
     void yazma_taşımak_bayt(int donanım_bağlantı_noktası_numarası, int değer);
 
-    void 중앙처리장치멈춤();
+    void işlemciyiDurdur();
 }
 

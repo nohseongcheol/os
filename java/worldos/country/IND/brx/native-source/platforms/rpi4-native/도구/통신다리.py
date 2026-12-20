@@ -27,11 +27,11 @@ class 통신다리:
         자신.ip_config = read_config(Path(__file__).resolve().parents[1])
         게스트주소 = 게스트주소 or 자신.ip_config['IP']
         qemu_network(자신.ip_config, 게스트주소)
-        주소=ipaddress.IPv4Address(게스트주소)
-        자신.게스트주소=str(주소); 자신.현재주소=주소.packed
-        주소=ipaddress.IPv4Address(호스트주소)
-        if 주소.is_multicast or str(주소)=='255.255.255.255':raise ValueError('Network forwarding host must be a unicast IPv4 address or 0.0.0.0')
-        자신.호스트주소=str(주소)
+        थं=ipaddress.IPv4Address(게스트주소)
+        자신.게스트주소=str(थं); 자신.현재주소=थं.packed
+        थं=ipaddress.IPv4Address(호스트주소)
+        if थं.is_multicast or str(थं)=='255.255.255.255':raise ValueError('Network forwarding host must be a unicast IPv4 address or 0.0.0.0')
+        자신.호스트주소=str(थं)
         자신.포착여부 = 포착여부; 자신.추적기록 = []
         자신.전달규칙들 = []
         사용중주소 = {('tcp', 파일전송접속번호)} | {('tcp', 자료위치) for 자료위치 in range(50000,50008)}
@@ -51,7 +51,7 @@ class 통신다리:
         자신.접속자들 = [None, None]
         자신.대기중 = [bytearray(), bytearray()]
         자신.이더넷자료 = bytearray(); 자신.직렬전문 = bytearray(); 자신.탈출됨 = 자신.잘못됨 = False
-        자신.멈춤사건 = threading.Event(); 자신.오류 = None
+        자신.멈춤사건 = threading.Event(); 자신.गोरोनथि = None
         자신.커널수신틀수 = 자신.커널발신틀수 = 0
         자신.작업가닥 = threading.Thread(target=자신.순환, daemon=True)
         자신.작업가닥.start()
@@ -73,10 +73,10 @@ class 통신다리:
     def 실행틀(자신, 꾸러미자료):
         자신.대기중[1] += struct.pack('!I', len(꾸러미자료)) + 꾸러미자료
 
-    def 전문추적(자신, 방향, 꾸러미자료):
+    def 전문추적(자신, बिथिं, 꾸러미자료):
         if not 자신.포착여부 or len(꾸러미자료)<20: return
         변위=(꾸러미자료[0]&15)*4
-        항목={'time':time.monotonic(),'direction':방향,'bytes':len(꾸러미자료),'protocol':꾸러미자료[9]}
+        항목={'time':time.monotonic(),'direction':बिथिं,'bytes':len(꾸러미자료),'protocol':꾸러미자료[9]}
         if 꾸러미자료[9]==6 and len(꾸러미자료)>=변위+20:
             원본자료,목적자료주소,순서번호,확인번호,설정비트,창=struct.unpack_from('!HHIIHH',꾸러미자료,변위)
             항목.update(source=원본자료,destination=목적자료주소,seq=순서번호,ack=확인번호,flags=설정비트&255,window=창,
@@ -91,10 +91,10 @@ class 통신다리:
                     # Learn the actual SLIP source after guest ipconfig changes.
                     # The bridge still only answers ARP for one current address.
                     if len(자신.직렬전문)>=20 and 자신.직렬전문[0]>>4==4:
-                        주소=bytes(자신.직렬전문[12:16])
+                        थं=bytes(자신.직렬전문[12:16])
                         try:
-                            qemu_network(자신.ip_config, str(ipaddress.IPv4Address(주소)))
-                            자신.현재주소=주소
+                            qemu_network(자신.ip_config, str(ipaddress.IPv4Address(थं)))
+                            자신.현재주소=थं
                         except ValueError:
                             pass
                     자신.전문추적('from_guest',자신.직렬전문)
@@ -152,12 +152,12 @@ class 통신다리:
                 if any(len(둘째값) > 1024 * 1024 for 둘째값 in 자신.대기중):
                     raise RuntimeError('SLIP bridge queue exhausted')
         except Exception as 보조항목:
-            if not 자신.멈춤사건.is_set(): 자신.오류 = str(보조항목)
+            if not 자신.멈춤사건.is_set(): 자신.गोरोनथि = str(보조항목)
 
-    def 닫기(자신):
+    def बन्द_खालाम(자신):
         자신.멈춤사건.set(); 자신.작업가닥.join(timeout=2)
         for 문자열값 in 자신.수신창구들 + 자신.접속자들:
             if 문자열값 is not None: 문자열값.close()
 
     def __enter__(자신): return 자신
-    def __exit__(자신, *인수배열): 자신.닫기()
+    def __exit__(자신, *인수배열): 자신.बन्द_खालाम()

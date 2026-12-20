@@ -11,11 +11,13 @@ int bruker_START(int 미사용값){
 void *memset(void*data_plassere,int tegnkode,size_t vare_ANTALL){unsigned char*mål_data=data_plassere;while(vare_ANTALL--)*mål_data++=tegnkode;return data_plassere;}
 void *memcpy(void*mål_data,const void*streng_data,size_t vare_ANTALL){unsigned char*첫째값=mål_data;const unsigned char*SEKUND_VERDI=streng_data;while(vare_ANTALL--)*첫째값++=*SEKUND_VERDI++;return mål_data;}
 /* 게스트 ELF는 16 KiB 이하: 두 이름이 같은 SVC 본문을 복제하지 않게 한다. */
-__attribute__((noinline)) int pk_rectangle(unsigned x_koordinat,unsigned Y_koordinat,unsigned 너비,unsigned 높이,unsigned 색상){return skjermbilde_rektangel(x_koordinat,Y_koordinat,너비,높이,색상);}
+__attribute__((noinline)) int pk_rectangle(unsigned x_koordinat,unsigned Y_koordinat,unsigned bredde,unsigned høyde,unsigned 색상){return skjermbilde_rektangel(x_koordinat,Y_koordinat,bredde,høyde,색상);}
 __attribute__((noinline)) unsigned pk_ticks_ms(void){return 사용자호출(7,0,0,0,0,0,0);}
 __attribute__((noinline)) int pk_graphics_wait(void){return 화면키기다리기();}
-int Tegn_rektangel(unsigned 가로,unsigned vertikal_plassere,unsigned 너비,unsigned 높이,unsigned 색상){return pk_rectangle(가로,vertikal_plassere,너비,높이,색상);}
-unsigned 밀리초(void){return pk_ticks_ms();}
+int Tegn_rektangel(unsigned 가로,unsigned vertikal_plassere,unsigned bredde,unsigned høyde,unsigned 색상){return pk_rectangle(가로,vertikal_plassere,bredde,høyde,색상);}
+unsigned millisekund(void){return pk_ticks_ms();}
 int 그림기다리기(void){return pk_graphics_wait();}
 int 화면너비(void){return 화면너비읽기();}
 int 화면높이(void){return 화면높이읽기();}
+
+extern __typeof__(bruker_START) user_start __attribute__((alias("bruker_START")));

@@ -21,7 +21,7 @@ static uint32_t 가득참(void){uint32_t kgokagano_ya_x=절반값();return kgoka
 static int Unicode_Boleng(unsigned 순번,const char*dikwalwa_tshedimosetso){return 순번>0&&순번<상수모음&&Ditlhopha_lenaane[순번]==1&&strlen(dikwalwa_tshedimosetso)==둘째값[순번]&&!memcmp(tshedimosetso+첫째값[순번],dikwalwa_tshedimosetso,둘째값[순번]);}
 static int 같음(unsigned kgokagano_ya_x,unsigned 세로좌표){return kgokagano_ya_x>0&&kgokagano_ya_x<상수모음&&세로좌표>0&&세로좌표<상수모음&&Ditlhopha_lenaane[kgokagano_ya_x]==1&&Ditlhopha_lenaane[세로좌표]==1&&둘째값[kgokagano_ya_x]==둘째값[세로좌표]&&!memcmp(tshedimosetso+첫째값[kgokagano_ya_x],tshedimosetso+첫째값[세로좌표],둘째값[kgokagano_ya_x]);}
 static void 내보내기(const char*faele_tsenyo,...){if(잘못됨)return;va_list Thulaganyo_setlhopha;va_start(Thulaganyo_setlhopha,faele_tsenyo);int 개수=vsnprintf(SMS+bogolo_jwa_ditlhaka,sizeof(SMS)-bogolo_jwa_ditlhaka,faele_tsenyo,Thulaganyo_setlhopha);va_end(Thulaganyo_setlhopha);if(개수<0||(unsigned)개수>=sizeof(SMS)-bogolo_jwa_ditlhaka){잘못됨=1;return;}bogolo_jwa_ditlhaka+=개수;}
-static int 서술자(unsigned setlhaodi_Boleng,int*결과){
+static int 서술자(unsigned setlhaodi_Boleng,int*botso){
     if(setlhaodi_Boleng<1||setlhaodi_Boleng>=상수모음||Ditlhopha_lenaane[setlhaodi_Boleng]!=1)return -1;unsigned 자료위치=첫째값[setlhaodi_Boleng],kgaola_Baya_ka_Tekatekanyo=자료위치+둘째값[setlhaodi_Boleng];if(자료위치>=kgaola_Baya_ka_Tekatekanyo||tshedimosetso[자료위치++]!='(')return -1;int 항목수=0;
     while(자료위치<kgaola_Baya_ka_Tekatekanyo&&tshedimosetso[자료위치]!=')'){
         unsigned khoutuletshwao=tshedimosetso[자료위치++];while(khoutuletshwao=='['&&자료위치<kgaola_Baya_ka_Tekatekanyo)khoutuletshwao=tshedimosetso[자료위치++];
@@ -29,12 +29,12 @@ static int 서술자(unsigned setlhaodi_Boleng,int*결과){
         else if(khoutuletshwao!='I'&&khoutuletshwao!='Z'&&khoutuletshwao!='B'&&khoutuletshwao!='C'&&khoutuletshwao!='S')return -1;
         if(++항목수>16)return -1;
     }
-    if(자료위치+1>=kgaola_Baya_ka_Tekatekanyo||tshedimosetso[자료위치++]!=')')return -1;*결과=tshedimosetso[자료위치]=='V'?0:1;
+    if(자료위치+1>=kgaola_Baya_ka_Tekatekanyo||tshedimosetso[자료위치++]!=')')return -1;*botso=tshedimosetso[자료위치]=='V'?0:1;
     if(tshedimosetso[자료위치]=='J'||tshedimosetso[자료위치]=='D'||tshedimosetso[자료위치]=='F')return -1;return 항목수;
 }
 static void 속성들(void){unsigned 개수=절반값();for(unsigned 순번=0;순번<개수&&!잘못됨;순번++){절반값();unsigned lekanya=가득참();가져오기(lekanya);}}
 static int 해석하기(void){
-    if(가득참()!=0xcafebabe)return -1;unsigned ngwana_kgaolo=절반값(),판번호=절반값();if(ngwana_kgaolo||판번호<45||판번호>52)return -1;
+    if(가득참()!=0xcafebabe)return -1;unsigned ngwana_kgaolo=절반값(),Thanolelo=절반값();if(ngwana_kgaolo||Thanolelo<45||Thanolelo>52)return -1;
     상수모음=절반값();if(상수모음<1||상수모음>512)return -1;
     for(unsigned 순번=1;순번<상수모음&&!잘못됨;순번++){
         Ditlhopha_lenaane[순번]=baete_tshedimosetso();switch(Ditlhopha_lenaane[순번]){
@@ -79,12 +79,12 @@ static void tlhomameng_Boleng(unsigned setlhaodi_Boleng){
 }
 static void 호출(unsigned setlhaodi_Boleng,int seka_letsa){
     if(setlhaodi_Boleng<1||setlhaodi_Boleng>=상수모음||(Ditlhopha_lenaane[setlhaodi_Boleng]!=10&&Ditlhopha_lenaane[setlhaodi_Boleng]!=11)||첫째값[setlhaodi_Boleng]<1||첫째값[setlhaodi_Boleng]>=상수모음||Ditlhopha_lenaane[첫째값[setlhaodi_Boleng]]!=7||둘째값[setlhaodi_Boleng]<1||둘째값[setlhaodi_Boleng]>=상수모음||Ditlhopha_lenaane[둘째값[setlhaodi_Boleng]]!=12){잘못됨=1;return;}
-    unsigned mong_selwana=첫째값[첫째값[setlhaodi_Boleng]],leina=첫째값[둘째값[setlhaodi_Boleng]],서술값=둘째값[둘째값[setlhaodi_Boleng]];int 결과=0,개수=서술자(서술값,&결과);if(개수<0){잘못됨=1;return;}
+    unsigned mong_selwana=첫째값[첫째값[setlhaodi_Boleng]],leina=첫째값[둘째값[setlhaodi_Boleng]],서술값=둘째값[둘째값[setlhaodi_Boleng]];int botso=0,개수=서술자(서술값,&botso);if(개수<0){잘못됨=1;return;}
     for(int 순번=개수;순번>0;순번--)내보내기("x[%d]=Q();",순번-1);if(seka_letsa)내보내기("Q();");
     if(!seka_letsa&&같음(mong_selwana,첫째값[ga_jaana_mofuta])){
         unsigned setlhopha_lekanya=0;for(;setlhopha_lekanya<메소드개수;setlhopha_lekanya++)if(같음(leina,메소드목록[setlhopha_lekanya].leina)&&같음(서술값,메소드목록[setlhopha_lekanya].서술값))break;
         if(setlhopha_lekanya==메소드개수||!(메소드목록[setlhopha_lekanya].설정비트&8)){잘못됨=1;return;}
-        if(결과)내보내기("P(");내보내기("m%u(",setlhopha_lekanya);for(int 순번=0;순번<개수;순번++)내보내기(순번?",x[%d]":"x[%d]",순번);내보내기(결과?"));":" );");return;
+        if(botso)내보내기("P(");내보내기("m%u(",setlhopha_lekanya);for(int 순번=0;순번<개수;순번++)내보내기(순번?",x[%d]":"x[%d]",순번);내보내기(botso?"));":" );");return;
     }
     if((seka_letsa&&Unicode_Boleng(mong_selwana,"java/io/PrintStream")&& (Unicode_Boleng(leina,"print")||Unicode_Boleng(leina,"println")))||(!seka_letsa&&Unicode_Boleng(mong_selwana,"한국어/자체/출력"))){
         if(Unicode_Boleng(서술값,"(I)V")&&(Unicode_Boleng(leina,"print")||Unicode_Boleng(leina,"println")||Unicode_Boleng(leina,"수쓰기"))){내보내기("jprint(x[0],1,%d);",Unicode_Boleng(leina,"print")?0:1);return;}
@@ -98,7 +98,7 @@ static void 호출(unsigned setlhaodi_Boleng,int seka_letsa){
     잘못됨=1;
 }
 static void aga_mokgwa(unsigned 색인){
-    mokgwa_tsenyo*setlhopha_lekanya=메소드목록+색인;if(Unicode_Boleng(setlhopha_lekanya->leina,"<init>"))return;int 결과,개수=서술자(setlhopha_lekanya->서술값,&결과);if(개수<0){잘못됨=1;return;}
+    mokgwa_tsenyo*setlhopha_lekanya=메소드목록+색인;if(Unicode_Boleng(setlhopha_lekanya->leina,"<init>"))return;int botso,개수=서술자(setlhopha_lekanya->서술값,&botso);if(개수<0){잘못됨=1;return;}
     내보내기("static W m%u(",색인);for(int 순번=0;순번<개수;순번++)내보내기(순번?",W a%d":"W a%d",순번);if(!개수)내보내기("void");
     if((unsigned)개수>setlhopha_lekanya->지역변수들){잘못됨=1;return;}
     내보내기("){W v[%u]={0},s[128],x[16];int sp=0;W q,r;\n",setlhopha_lekanya->지역변수들?setlhopha_lekanya->지역변수들:1);for(int 순번=0;순번<개수;순번++)내보내기("v[%d]=a%d;",순번,순번);
@@ -147,7 +147,7 @@ static unsigned dikwalwa_thuto(unsigned *자료위치,unsigned kgaola_Baya_ka_Te
     if(khoutuletshwao<128)return khoutuletshwao;
     unsigned 개수=khoutuletshwao>=0xc0&&khoutuletshwao<=0xdf?1:khoutuletshwao>=0xe0&&khoutuletshwao<=0xef?2:3;
     if(개수==3||개수>kgaola_Baya_ka_Tekatekanyo-*자료위치){잘못됨=1;return 0;}unsigned Boleng=khoutuletshwao&((1u<<(6-개수))-1);
-    for(unsigned 순번=0;순번<개수;순번++){unsigned 다음=tshedimosetso[(*자료위치)++];if((다음&0xc0)!=0x80)잘못됨=1;Boleng=Boleng<<6|(다음&63);}
+    for(unsigned 순번=0;순번<개수;순번++){unsigned E_e_Latelang=tshedimosetso[(*자료위치)++];if((E_e_Latelang&0xc0)!=0x80)잘못됨=1;Boleng=Boleng<<6|(E_e_Latelang&63);}
     if((개수==1&&Boleng<128&&Boleng!=0)||(개수==2&&Boleng<2048))잘못됨=1;return Boleng;
 }
 static void dikwalwa_tlhomameng(unsigned setlhaodi_Boleng){
@@ -173,7 +173,7 @@ const char *자바미리번역원문(const char*leina){
     if(잘못됨)return 0;
     int tsenyo_ntlha=-1,초기값=-1;
     for(unsigned 순번=0;순번<메소드개수;순번++)if(!Unicode_Boleng(메소드목록[순번].leina,"<init>")){
-        int 결과,항목수=서술자(메소드목록[순번].서술값,&결과);if(항목수<0)return 0;내보내기("static W m%u(",순번);for(int 안쪽순번=0;안쪽순번<항목수;안쪽순번++)내보내기(안쪽순번?",W":"W");if(!항목수)내보내기("void");내보내기(");\n");
+        int botso,항목수=서술자(메소드목록[순번].서술값,&botso);if(항목수<0)return 0;내보내기("static W m%u(",순번);for(int 안쪽순번=0;안쪽순번<항목수;안쪽순번++)내보내기(안쪽순번?",W":"W");if(!항목수)내보내기("void");내보내기(");\n");
         if(Unicode_Boleng(메소드목록[순번].leina,"main")&&Unicode_Boleng(메소드목록[순번].서술값,"([Ljava/lang/String;)V")&&(메소드목록[순번].설정비트&9)==9)tsenyo_ntlha=순번;
         if(Unicode_Boleng(메소드목록[순번].leina,"<clinit>"))초기값=순번;
     }
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*leina){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",tsenyo_ntlha);
     return 잘못됨?0:SMS;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

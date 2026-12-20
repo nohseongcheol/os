@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package ελληνικά.ίδιο;
 
-/** Σύνδεση(連結)·Κανάλι_καταχώρηση(通路): 상대와 이어진 TCP 바이트 흐름의 τελικό_σημείο. */
+/** Σύνδεση(連結)·Κανάλι_καταχώρηση(通路): 상대와 이어진 TCP μπάιτ 흐름의 τελικό_σημείο. */
 public final class σύνδεση {
     private final java.net.Socket 표준연결;
     σύνδεση(java.net.Socket 표준연결) { this.표준연결 = 표준연결; }
@@ -21,15 +21,15 @@ public final class σύνδεση {
         } catch (java.io.IOException ΣΦΑΛΜΑ) { throw μετατρέπω_εξαίρεση.είσοδος_έξοδος(ΣΦΑΛΜΑ); }
         catch (RuntimeException ΣΦΑΛΜΑ) { throw μετατρέπω_εξαίρεση.εκτελώ_εντολή(ΣΦΑΛΜΑ); }
     }
-    public void ΤΕΛΟΣ_ΧΡΟΝΟΥ(int 밀리초) throws είσοδος_έξοδος_εξαίρεση {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void ΤΕΛΟΣ_ΧΡΟΝΟΥ(int χιλιοστό_του_δευτερολέπτου) throws είσοδος_έξοδος_εξαίρεση {
+        try { 표준연결.setSoTimeout(χιλιοστό_του_δευτερολέπτου);
         } catch (java.io.IOException ΣΦΑΛΜΑ) { throw μετατρέπω_εξαίρεση.είσοδος_έξοδος(ΣΦΑΛΜΑ); }
         catch (RuntimeException ΣΦΑΛΜΑ) { throw μετατρέπω_εξαίρεση.εκτελώ_εντολή(ΣΦΑΛΜΑ); }
     }
     public int αριθμός_θύρας() { return 표준연결.getPort(); }
     public int τοπικός_αριθμός_θύρας() { return 표준연결.getLocalPort(); }
     public boolean πληροφοριακά_συστήματα_κλειστή() { return 표준연결.isClosed(); }
-    public boolean 연결됨() { return 표준연결.isConnected(); }
+    public boolean Συνδεδεμένο() { return 표준연결.isConnected(); }
     public void Κλείσιμο() throws είσοδος_έξοδος_εξαίρεση {
         try { 표준연결.close();
         } catch (java.io.IOException ΣΦΑΛΜΑ) { throw μετατρέπω_εξαίρεση.είσοδος_έξοδος(ΣΦΑΛΜΑ); }

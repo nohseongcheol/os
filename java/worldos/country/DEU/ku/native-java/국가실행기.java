@@ -5,7 +5,7 @@ import java.nio.file.*;
 import java.security.MessageDigest;
 import java.util.*;
 
-/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */
+/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java Qutiya_amûran. */
 public final class 국가실행기 {
     static final class 자료해석기 {
         final String ÇAVKANÎ; int Cih;
@@ -46,18 +46,18 @@ public final class 국가실행기 {
             }
             int Bimeşîne = Cih - 1;
             while (Cih < ÇAVKANÎ.length() && ",]} \t\r\n".indexOf(ÇAVKANÎ.charAt(Cih)) < 0) Cih++;
-            String 값 = ÇAVKANÎ.substring(Bimeşîne, Cih);
-            if (값.equals("true")) return Boolean.TRUE; if (값.equals("false")) return Boolean.FALSE; if (값.equals("null")) return null;
-            return Double.valueOf(값);
+            String Nirx = ÇAVKANÎ.substring(Bimeşîne, Cih);
+            if (Nirx.equals("true")) return Boolean.TRUE; if (Nirx.equals("false")) return Boolean.FALSE; if (Nirx.equals("null")) return null;
+            return Double.valueOf(Nirx);
         }
     }
     static String 해시(Path RÊ) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] 자료 = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(RÊ)) { for (int 길이; (길이 = 입력.read(자료)) >= 0;) 계산.update(자료,0,길이); }
+        try (InputStream 입력 = Files.newInputStream(RÊ)) { for (int dirêjahî; (dirêjahî = 입력.read(자료)) >= 0;) 계산.update(자료,0,dirêjahî); }
         return 해시글(계산.digest());
     }
     static String 해시글(byte[] 자료) {
-        StringBuilder Nivîs = new StringBuilder(); for (byte 값 : 자료) Nivîs.append(String.format(Locale.ROOT,"%02x",값 & 255)); return Nivîs.toString();
+        StringBuilder Nivîs = new StringBuilder(); for (byte Nirx : 자료) Nivîs.append(String.format(Locale.ROOT,"%02x",Nirx & 255)); return Nivîs.toString();
     }
     static Path 내부경로(Path 기준, String Nav) {
         Path 결과 = 기준.resolve(Nav).normalize();
@@ -81,10 +81,10 @@ public final class 국가실행기 {
         int 상태 = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",압축.toString(),"-C",목적.toString()).inheritIO().start().waitFor();
         if (상태 != 0) throw new IOException("의존성 압축 해제 실패");
     }
-    static void 호출(Path 작업경로, Path 도구, List<String> 인수, Map<String,String> 환경) throws Exception {
-        List<String> Ferman = new ArrayList<>(Arrays.asList("python3", 도구.toString())); Ferman.addAll(인수);
+    static void 호출(Path 작업경로, Path Qutiya_amûran, List<String> 인수, Map<String,String> 환경) throws Exception {
+        List<String> Ferman = new ArrayList<>(Arrays.asList("python3", Qutiya_amûran.toString())); Ferman.addAll(인수);
         ProcessBuilder 실행 = new ProcessBuilder(Ferman).directory(작업경로.toFile()).inheritIO(); 실행.environment().putAll(환경);
-        int 상태 = 실행.start().waitFor(); if (상태 != 0) throw new IOException("도구 실패: " + 도구 + " (" + 상태 + ")");
+        int 상태 = 실행.start().waitFor(); if (상태 != 0) throw new IOException("Qutiya_amûran 실패: " + Qutiya_amûran + " (" + 상태 + ")");
     }
     @SuppressWarnings("unchecked")
     public static void main(String[] 인수) throws Exception {

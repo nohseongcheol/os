@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(લખાણ):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', લખાણ):
         raise argparse.ArgumentTypeError('રિઝોલ્યૂશન_મૂલ્ય સ્વરૂપ_મૂલ્ય: 1920x1080')
-    너비, 높이 = map(int, લખાણ.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('સપોર્ટ_મૂલ્ય ક્લિપ: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    પહોળાઈ, ઉંચાઈ = map(int, લખાણ.split('x'))
+    if not (640 <= પહોળાઈ <= 1920 and 480 <= ઉંચાઈ <= 1080):
+        raise argparse.ArgumentTypeError('સપોર્ટ_મૂલ્ય ક્લિપ: પહોળાઈ 640~1920, ઉંચાઈ 480~1080')
+    return પહોળાઈ, ઉંચાઈ
 
 
 def આદેશ(રિઝોલ્યૂશન_મૂલ્ય=(640, 480)):
@@ -61,17 +61,17 @@ def આદેશ(રિઝોલ્યૂશન_મૂલ્ય=(640, 480)):
     지원목록 = subprocess.check_output(વૉલપેપર_મૂલ્ય + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = 해상도읽기('{}x{}'.format(*રિઝોલ્યૂશન_મૂલ્ય))
+    પહોળાઈ, ઉંચાઈ = 해상도읽기('{}x{}'.format(*રિઝોલ્યૂશન_મૂલ્ય))
     return વૉલપેપર_મૂલ્ય + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
-                   '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
+                   '-global', 'bcm2835-fb.xres=' + str(પહોળાઈ),
+                   '-global', 'bcm2835-fb.yres=' + str(ઉંચાઈ), '-kernel',
                    str(પ્રોજેક્ટ_રૂટ / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
 
 def ચલાવો_2():
     인수해석기 = argparse.ArgumentParser(description='자체 Java Pi4 કર્નેલ_મૂલ્ય. 직렬 셸은 Ctrl+A X, --desktop은 Ctrl+C로 પ્રસ્થાન_એપ્લિકેશન.')
     인수해석기.add_argument('--display', default='none', help='none 또는 gtk/sdl (હોસ્ટ સપોર્ટ_મૂલ્ય 필요)')
-    인수해석기.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 화면 માપ. 예: 1920x1080; ડિફૉલ્ટ_મૂલ્ય 640x480')
+    인수해석기.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 સ્ક્રીન માપ. 예: 1920x1080; ડિફૉલ્ટ_મૂલ્ય 640x480')
     인수해석기.add_argument('--vnc', help='예: 127.0.0.1:2 → VNC હાર્ડવેર_પૉર્ટ 5902. કી_મૂલ્ય 입력은 UART 터미널에서 합니다.')
     인수해석기.add_argument('--desktop', action='store_true', help='VNC 키보드/한글 입력을 UART로 연결하고 GUI 터미널을 엽니다.')
     인수해석기.add_argument('--port', type=int, default=5902, help='--desktop의 localhost VNC હાર્ડવેર_પૉર્ટ')

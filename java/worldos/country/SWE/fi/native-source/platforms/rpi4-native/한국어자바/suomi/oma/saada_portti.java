@@ -20,8 +20,8 @@ public final class saada_portti {
         catch (RuntimeException VIRHE) { throw MUUNNA_poikkeus.Suorita_komento(VIRHE); }
     }
     public int portin_numero() { return Vakio_portti.getLocalPort(); }
-    public void AIKAKATKAISU(int 밀리초) throws I_O_poikkeus {
-        try { Vakio_portti.setSoTimeout(밀리초);
+    public void AIKAKATKAISU(int millisekunti) throws I_O_poikkeus {
+        try { Vakio_portti.setSoTimeout(millisekunti);
         } catch (java.io.IOException VIRHE) { throw MUUNNA_poikkeus.I_O(VIRHE); }
         catch (RuntimeException VIRHE) { throw MUUNNA_poikkeus.Suorita_komento(VIRHE); }
     }

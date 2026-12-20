@@ -2,7 +2,7 @@
 /** COM1 직렬 출력과 VGA 80x25 문자 화면. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class 문자단말 {
     static int 칸 = 0;
-    static int 색 = 7;
+    static int kolor = 7;
 
     static void 준비() {
         장치.입출력바이트쓰기(0x3f9, 0);
@@ -24,7 +24,7 @@ public final class 문자단말 {
     static void 지우기() {
         for (int 번호 = 0; 번호 < 2000; 번호++) {
             장치.기억쓰기(0xb8000 + 번호 * 2, 32);
-            장치.기억쓰기(0xb8001 + 번호 * 2, 색);
+            장치.기억쓰기(0xb8001 + 번호 * 2, kolor);
         }
         칸 = 0;
         커서();
@@ -48,7 +48,7 @@ public final class 문자단말 {
             }
         } else {
             장치.기억쓰기(0xb8000 + 칸 * 2, 값 < 128 ? 값 : '?');
-            장치.기억쓰기(0xb8001 + 칸 * 2, 색);
+            장치.기억쓰기(0xb8001 + 칸 * 2, kolor);
             칸++;
         }
         if (칸 >= 2000) {
@@ -56,7 +56,7 @@ public final class 문자단말 {
                 장치.기억쓰기(0xb8000 + 번호, 장치.기억읽기(0xb80a0 + 번호));
             for (int 번호 = 1920; 번호 < 2000; 번호++) {
                 장치.기억쓰기(0xb8000 + 번호 * 2, 32);
-                장치.기억쓰기(0xb8001 + 번호 * 2, 색);
+                장치.기억쓰기(0xb8001 + 번호 * 2, kolor);
             }
             칸 = 1920;
         }
@@ -78,8 +78,8 @@ public final class 문자단말 {
         화면문자(값);
     }
 
-    static void 쓰기(String 내용) {
-        for (int 번호 = 0; 번호 < 내용.length(); 번호++) 문자(내용.charAt(번호));
+    static void 쓰기(String unod) {
+        for (int 번호 = 0; 번호 < unod.length(); 번호++) 문자(unod.charAt(번호));
     }
 
     static void 수쓰기(int 값) {

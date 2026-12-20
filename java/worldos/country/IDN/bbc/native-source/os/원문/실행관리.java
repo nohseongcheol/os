@@ -14,8 +14,8 @@ public final class 실행관리 {
 
     static int 수(int 주소) { return 기억공간.정수읽기(주소); }
     static int 짧은수(int 주소) { return 장치.기억읽기(주소) | 장치.기억읽기(주소 + 1) << 8; }
-    static void 수쓰기(int 주소, int 값) {
-        for (int 번호 = 0; 번호 < 4; 번호++) 장치.기억쓰기(주소 + 번호, 값 >>> (번호 * 8));
+    static void 수쓰기(int 주소, int Arga) {
+        for (int 번호 = 0; 번호 < 4; 번호++) 장치.기억쓰기(주소 + 번호, Arga >>> (번호 * 8));
     }
 
     static int 묶음개수() {

@@ -35,19 +35,19 @@ class 통신다리:
         자신.포착여부 = 포착여부; 자신.추적기록 = []
         자신.전달규칙들 = []
         사용중주소 = {('tcp', 파일전송접속번호)} | {('tcp', 자료위치) for 자료위치 in range(50000,50008)}
-        for 규칙 in 전달규칙들:
-            경로부분 = 규칙.split(':')
+        for regel in 전달규칙들:
+            경로부분 = regel.split(':')
             if len(경로부분) != 3 or 경로부분[0] not in ('tcp', 'udp'):
                 raise ValueError('forward must be tcp:HOST_PORT:GUEST_PORT or udp:HOST_PORT:GUEST_PORT')
             통신규약, 호스트, 커널실행 = 경로부분[0], int(경로부분[1]), int(경로부분[2])
             if not 1024 <= 호스트 <= 65535 or not 1 <= 커널실행 <= 65535 or (통신규약, 호스트) in 사용중주소:
-                raise ValueError('invalid or duplicate forward: ' + 규칙)
+                raise ValueError('invalid or duplicate forward: ' + regel)
             사용중주소.add((통신규약, 호스트)); 자신.전달규칙들.append((통신규약, 호스트, 커널실행))
         자신.수신창구들 = []
         for _ in range(2):
-            서버 = socket.socket()
-            서버.bind(('127.0.0.1', 0)); 서버.listen(1); 서버.setblocking(False)
-            자신.수신창구들.append(서버)
+            tjener = socket.socket()
+            tjener.bind(('127.0.0.1', 0)); tjener.listen(1); tjener.setblocking(False)
+            자신.수신창구들.append(tjener)
         자신.접속자들 = [None, None]
         자신.대기중 = [bytearray(), bytearray()]
         자신.이더넷자료 = bytearray(); 자신.직렬전문 = bytearray(); 자신.탈출됨 = 자신.잘못됨 = False

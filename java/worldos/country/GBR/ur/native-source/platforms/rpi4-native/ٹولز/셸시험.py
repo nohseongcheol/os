@@ -25,8 +25,8 @@ def چلائیں():
             while 확인표시 not in کوائف:
                 if time.monotonic()>اختتام_آفسٹ or عمل_کاری.poll() is not None: raise AssertionError('UART timeout/exit: '+کوائف.decode('utf-8','replace'))
                 for 누름값,_ in 준비살피미.select(.1):
-                    조각=누름값.fileobj.read(4096)
-                    if 조각: کوائف.extend(조각); 대화기록.extend(조각)
+                    پارچہ=누름값.fileobj.read(4096)
+                    if پارچہ: کوائف.extend(پارچہ); 대화기록.extend(پارچہ)
                 if b'PANIC:' in کوائف or b'FAIL ' in کوائف: raise AssertionError(کوائف)
             return کوائف.decode('utf-8','replace').replace('\r\n','\n')
         def بھیجیں(کوائف, 확인표시=b'jkoros-native> '):
@@ -72,11 +72,11 @@ def چلائیں():
             شیل('echo recovered | wc -c','10\n')
             شیل("python -c 'import jkoros; print(jkoros.read("+'"/작업/ایپ_f5044b9b.txt"'+"))'",'456','exit 0')
             شیل('cd /; javac Hello.java','Compiled:','exit 0')
-            شیل('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in فائل_کا_نام('/작업/자바.txt')
+            شیل('java Hello > /작업/جاوا.txt'); assert '안녕하세요'.encode() in فائل_کا_نام('/작업/جاوا.txt')
             شیل('cd 작업; echo "echo script > 실행결과" > حکم.sh; echo "false || echo recovered >> 실행결과" >> حکم.sh; sh حکم.sh')
             assert فائل_کا_نام('실행결과')==b'script\nrecovered\n'
             شیل('rm 실행결과; echo "exit 7" > خروج_ایپ.sh; sh خروج_ایپ.sh; echo $?','7\n')
-            شیل('rm خروج_ایپ.sh حکم.sh ایپ_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            شیل('rm خروج_ایپ.sh حکم.sh ایپ_f5044b9b.txt جاوا.txt 인사.txt; cd /; rmdir 작업')
             توثیق_رپورٹ['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             شیل('echo history-proof','history-proof')
             پیمائش=بھیجیں(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert پیمائش.count('history-proof')>=2, پیمائش

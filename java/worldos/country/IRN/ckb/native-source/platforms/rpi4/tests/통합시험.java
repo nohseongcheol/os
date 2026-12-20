@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.جاڤا.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -31,10 +31,10 @@ public class 통합시험 {
         سەلماندن(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("ڕەوایی"); }
         catch (IOException 예외) { سەلماندن(예외.getMessage().equals("ڕەوایی"), "EXCEPTION"); }
-        AtomicInteger 합 = new AtomicInteger();
-        Thread ڕستە_نرخ = 작업.ڕادان("한글 ڕستە_نرخ", () -> 합.set(123));
+        AtomicInteger کۆ = new AtomicInteger();
+        Thread ڕستە_نرخ = 작업.ڕادان("한글 ڕستە_نرخ", () -> کۆ.set(123));
         작업.기다리기(ڕستە_نرخ);
-        سەلماندن(합.get() == 123, "THREAD");
+        سەلماندن(کۆ.get() == 123, "THREAD");
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
         try (ServerSocket ڕاژەکار_نرخ = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> وەڵامدانەوه = 일꾼.submit(() -> {

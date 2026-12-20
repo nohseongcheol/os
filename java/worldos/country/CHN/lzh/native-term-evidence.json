@@ -38,5 +38,134 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "簿註",
+      "오류": "有誤",
+      "크기": "幅_位元組",
+      "터미널": "擬終端器",
+      "파일": "電腦文件",
+      "도구": "多寶",
+      "취소": "捨",
+      "파일명": "名",
+      "색": "彩",
+      "설명": "述",
+      "암호": "符節",
+      "언어": "語",
+      "접두": "前",
+      "정수": "整數",
+      "초": "秒",
+      "판번호": "版",
+      "test_언어": "test_語",
+      "자바": "爪哇程式語",
+      "파이썬": "蟒語"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "도구": [
+      "多寶",
+      "mw/toolbox"
+    ],
+    "색": [
+      "彩",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "述",
+      "mw/listfiles_description"
+    ],
+    "암호": [
+      "符節",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "語",
+      "mw/pagelang-language"
+    ],
+    "자바": [
+      "爪哇程式語",
+      "wd/Q251"
+    ],
+    "접두": [
+      "前",
+      "mw/interwiki-prefix-label"
+    ],
+    "정수": [
+      "整數",
+      "wd/Q12503"
+    ],
+    "초": [
+      "秒",
+      "wd/Q11574"
+    ],
+    "파이썬": [
+      "蟒語",
+      "wd/Q28865"
+    ],
+    "판번호": [
+      "版",
+      "mw/version-software-version"
+    ]
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_語",
+      "subject_role": "언어",
+      "attestation": [
+        "語",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wd/Q251": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q251.json",
+      "revision": 2582093256
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "wd/Q28865": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q28865.json",
+      "revision": 2579905709
+    }
   }
 }

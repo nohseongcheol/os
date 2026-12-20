@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""რეალური_მონაცემები RFB 클라이언트로 QEMU 창의 한글/კლავიში_მნიშვნელობა/클립보드/마우스와 화면 전송을 검사한다."""
+"""რეალური_მონაცემები RFB 클라이언트로 QEMU 창의 한글/კლავიში_მნიშვნელობა/클립보드/마우스와 ეკრანი 전송을 검사한다."""
 import hashlib
 import json
 import re
@@ -28,8 +28,8 @@ def გაშვება():
         return bytes(대화기록[გაშვება:])
     try:
         까지(b'TERMINAL READY')
-        접속번호=int(re.search(rb'DESKTOP VNC 127.0.0.1:(\d+)',대화기록).group(1))
-        with socket.create_connection(('127.0.0.1',접속번호),timeout=10) as კლიენტი:
+        პორტის_ნომერი=int(re.search(rb'DESKTOP VNC 127.0.0.1:(\d+)',대화기록).group(1))
+        with socket.create_connection(('127.0.0.1',პორტის_ნომერი),timeout=10) as კლიენტი:
             assert 정확한값(კლიენტი,12)==b'RFB 003.008\n'; კლიენტი.sendall(b'RFB 003.008\n')
             assert 1 in 정확한값(კლიენტი,정확한값(კლიენტი,1)[0]); კლიენტი.sendall(b'\x01'); assert 정확한값(კლიენტი,4)==b'\0'*4
             კლიენტი.sendall(b'\x01'); 초기값=정확한값(კლიენტი,24); assert struct.unpack('>HH',초기값[:4])==(640,480); 정확한값(კლიენტი,struct.unpack('>I',초기값[20:])[0])

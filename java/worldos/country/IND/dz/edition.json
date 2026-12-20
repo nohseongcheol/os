@@ -10,7 +10,7 @@
     "འབྱུང_ཁུངས/Workspace.java",
     "འབྱུང_ཁུངས/SystemCalls.java"
   ],
-  "messages": "messages.properties",
+  "messages": "རིམ_ལུགས_འཕྲིན_དོན.properties",
   "examples": "སྣོད_ཐོ",
   "posix": "posix-IND/SystemCalls.h",
   "identifiers": {
@@ -41,7 +41,7 @@
     "label": "ཁ_ཡིག",
     "line": "line",
     "load": "ལྗིད_ཚད",
-    "messages": "messages",
+    "messages": "རིམ_ལུགས_འཕྲིན_དོན",
     "mode": "ཐབས_ལམ",
     "name": "མིང",
     "open": "ཁ_ཕྱེ",
@@ -74,6 +74,16 @@
     "workspace": "Workspace",
     "write": "བྲིས"
   },
+  "posix_identifiers": {
+    "open": "ཁ_ཕྱེ",
+    "read": "ལྷག",
+    "write": "བྲིས",
+    "close": "ཁ_བསྡམས",
+    "seek": "seek",
+    "sync": "SystemCalls_sync",
+    "remove": "རྩ_བསྐྲད_གཏང",
+    "connect": "མཐུད"
+  },
   "untranslated": [
     "address",
     "api",
@@ -92,7 +102,6 @@
     "initialize",
     "key",
     "line",
-    "messages",
     "output",
     "parser",
     "reader",

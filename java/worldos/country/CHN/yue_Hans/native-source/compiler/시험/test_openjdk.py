@@ -22,7 +22,7 @@ class OpenJDKPackaging(unittest.TestCase):
         return result.stdout
 
     def package(self, inputs, entry='예제.Main', extra=()):
-        output = self.root / '배포 폴더' / '프로그램'
+        output = self.root / '배포 文件夹' / '프로그램'
         self.run_command([sys.executable, COMPILER, '--target', 'openjdk', '--entry', entry,
                           '-o', output] + list(extra) + list(inputs))
         self.assertEqual(output.read_bytes()[:4], b'\x7fELF')

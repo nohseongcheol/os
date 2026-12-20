@@ -25,9 +25,9 @@ def เรียกใช้งาน():
             ดําเนินการ_คําสั่ง('korean-'+뒷부분,แฟ้มปฏิบัติการ,[],'posix-kor 호출')
         แฟ้มปฏิบัติการ=เมตริก_ข้อมูล/'สตรีม_ค่า.elf'
         subprocess.check_call(['python3',str(ชุดเครื่องมือการพัฒนา/'compile.py'),str(ชุดเครื่องมือการพัฒนา/'examples/สตรีม_ค่า.c'),'-o',str(แฟ้มปฏิบัติการ)])
-        ดําเนินการ_คําสั่ง('c-stream-queues',แฟ้มปฏิบัติการ,[],'C posix-kor 연결형 통신 PASS')
-        ดําเนินการ_คําสั่ง('korean-python',แสดง_ราก/'예제/한글코딩/인사.py',['--include',str(แสดง_ราก/'예제/한글코딩/ไทย.py')],'안녕하세요 누리')
-        ดําเนินการ_คําสั่ง('guest-korean-javac',แสดง_ราก/'예제/한글코딩/인사.java',[],'안녕하세요 · รวม_ค่า=42')
+        ดําเนินการ_คําสั่ง('c-stream-queues',แฟ้มปฏิบัติการ,[],'C posix-kor 연결형 การสื่อสาร PASS')
+        ดําเนินการ_คําสั่ง('korean-python',แสดง_ราก/'ตัวอย่าง/한글코딩/인사.py',['--include',str(แสดง_ราก/'ตัวอย่าง/한글코딩/ไทย.py')],'안녕하세요 누리')
+        ดําเนินการ_คําสั่ง('guest-korean-javac',แสดง_ราก/'ตัวอย่าง/한글코딩/인사.java',[],'안녕하세요 · รวม_ค่า=42')
         การตรวจสอบความถูกต้อง_รายงาน['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(เมตริก_ข้อมูล/'report.json').write_text(json.dumps(การตรวจสอบความถูกต้อง_รายงาน,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':เรียกใช้งาน()

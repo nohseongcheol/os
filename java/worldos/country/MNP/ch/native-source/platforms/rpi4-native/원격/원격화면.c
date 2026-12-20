@@ -27,8 +27,8 @@ static uint32_t 읽기32(const unsigned char *자료위치){return(uint32_t)자�
 static void 쓰기16(unsigned char *자료위치,unsigned 값){자료위치[0]=값>>8;자료위치[1]=값;}
 static void 쓰기32(unsigned char *자료위치,uint32_t 값){자료위치[0]=값>>24;자료위치[1]=값>>16;자료위치[2]=값>>8;자료위치[3]=값;}
 static void 닫기(void){if(상대>=0)통신닫기(상대);상대=-1;단계=0;입력수=출력수=보낸수=0;타일수=타일자리=0;닫을예정=0;원격글쇠초기화();다시받을때=보드밀리초()+500;}
-static void 내보내기(const void *자료,unsigned 수){memcpy(출력,자료,수);출력수=수;보낸수=0;}
-static void 소비(unsigned 수){입력수-=수;memmove(입력,입력+수,입력수);}
+static void 내보내기(const void *자료,unsigned numiru){memcpy(출력,자료,numiru);출력수=numiru;보낸수=0;}
+static void 소비(unsigned numiru){입력수-=numiru;memmove(입력,입력+numiru,입력수);}
 int 원격화면제어(unsigned 동작){
     if(동작==0){닫기();if(듣는곳>=0)통신닫기(듣는곳);듣는곳=-1;return 0;}
     if(동작!=1)return 듣는곳>=0;
@@ -76,7 +76,7 @@ void 원격화면살피기(void){
         접속시각=보드밀리초();단계=1;내보내기("RFB 003.008\n",12);memset(지난요약,0,sizeof(지난요약));
         화소크기=4;큰끝=0;빨강최대=초록최대=파랑최대=255;빨강이동=16;초록이동=8;파랑이동=0;}
     if(단계<5&&보드밀리초()-접속시각>15000){닫기();return;}
-    if(출력수){int 수=통신쓰기(상대,출력+보낸수,출력수-보낸수);if(수>0){보낸수+=수;if(보낸수==출력수)출력수=보낸수=0;}else if(수!=-11){닫기();return;}}
+    if(출력수){int numiru=통신쓰기(상대,출력+보낸수,출력수-보낸수);if(numiru>0){보낸수+=numiru;if(보낸수==출력수)출력수=보낸수=0;}else if(numiru!=-11){닫기();return;}}
     if(!출력수&&닫을예정){닫기();return;}
     if(!출력수&&타일자리<타일수)타일보내기();
     if(입력수==sizeof(입력)){닫기();return;}
@@ -96,12 +96,12 @@ void 원격화면살피기(void){
         if(!보드터미널(7)){const unsigned char 사건[]={30,2,1,0,0,0,0};원격입력넣기(사건,7);}
         memset(출력,0,40);쓰기16(출력,너비);쓰기16(출력+2,높이);출력[4]=32;출력[5]=24;출력[7]=1;
         쓰기16(출력+8,255);쓰기16(출력+10,255);쓰기16(출력+12,255);출력[14]=16;출력[15]=8;
-        const char *이름="jkoros native";쓰기32(출력+20,strlen(이름));memcpy(출력+24,이름,strlen(이름));출력수=24+strlen(이름);보낸수=0;단계=5;return;}
+        const char *naʼan="jkoros native";쓰기32(출력+20,strlen(naʼan));memcpy(출력+24,naʼan,strlen(naʼan));출력수=24+strlen(naʼan);보낸수=0;단계=5;return;}
     if(단계!=5||!입력수)return;
     unsigned 유형=입력[0],필요=유형==0?20:유형==2?4:유형==3?10:유형==4?8:유형==5?6:유형==6?8:0;
     if(!필요){닫기();return;}if(입력수<필요)return;
-    if(유형==2){unsigned 수=읽기16(입력+2);if(수>128){닫기();return;}필요+=수*4;}
-    if(유형==6){unsigned 수=읽기32(입력+4);if(수>4096){닫기();return;}필요+=수;}
+    if(유형==2){unsigned numiru=읽기16(입력+2);if(numiru>128){닫기();return;}필요+=numiru*4;}
+    if(유형==6){unsigned numiru=읽기32(입력+4);if(numiru>4096){닫기();return;}필요+=numiru;}
     if(입력수<필요)return;
     if(유형==0){unsigned 비트=입력[4],빨=읽기16(입력+8),초=읽기16(입력+10),파=읽기16(입력+12),빨이=입력[14],초이=입력[15],파이=입력[16];
         if((비트!=16&&비트!=32)||!입력[7]||입력[6]>1||!빨||!초||!파||빨>255||초>255||파>255||빨이>24||초이>24||파이>24||

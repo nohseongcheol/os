@@ -101,9 +101,9 @@ static void 시간제한멈춤(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void 시간제한시작(void) {
-    uint64_t 간격 = 진동수 * 2, ukuvula = 1;
-    마감시각 = iwotshi_ixabiso() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(ukuvula) : "memory");
+    uint64_t Ukunika_izithuba = 진동수 * 2, ukuvula = 1;
+    마감시각 = iwotshi_ixabiso() + Ukunika_izithuba;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(Ukunika_izithuba), "r"(ukuvula) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned iingcombolo_thintela = 0; iingcombolo_thintela < 4; iingcombolo_thintela++) {
@@ -139,7 +139,7 @@ void 사용자체계준비(void) {
     umatshini_bhalisa(i_IRQ_i_CPU_isinxulumanisi + 4) = 0xff;
     umatshini_bhalisa(i_IRQ_i_CPU_isinxulumanisi + 8) = 0;
     // Security 확장이 없는 GICv2는 Secure 뷰로 보인다. Group1 enable과
-    // AckCtl을 함께 설정해야 IRQ 30을 IAR에서 정상 확인할 수 있다.
+    // AckCtl을 함께 설정해야 IRQ 30을 IAR에서 정상 확인할 inamba 있다.
     int Ukhuseleko = (umatshini_bhalisa(i_IRQ_umhambisi + 4) & (1u << 10)) != 0;
     umatshini_bhalisa(i_IRQ_umhambisi) = Ukhuseleko ? 1 : 3;
     umatshini_bhalisa(i_IRQ_i_CPU_isinxulumanisi) = Ukhuseleko ? 1 : 7;
@@ -147,7 +147,7 @@ void 사용자체계준비(void) {
 }
 
 typedef struct {
-    unsigned char 형식식별[16]; uint16_t uhlobo_udidi, umatshini_uhlobo; uint32_t 판번호;
+    unsigned char 형식식별[16]; uint16_t uhlobo_udidi, umatshini_uhlobo; uint32_t Inguqulelo;
     uint64_t ufako_nkcukacha_inqaku, inkqubo_Iheda_Ukulinganisa, icandelo_Iheda_Ukulinganisa; uint32_t 설정비트;
     uint16_t 실행머리크기, inkqubo_Iheda_ufako_nkcukacha_isayizi, 프로그램머리개수, icandelo_Iheda_ufako_nkcukacha_isayizi, 구역머리개수, icandelo_igama_itheyibhile_indeksa;
 } 실행파일머리;
@@ -167,9 +167,9 @@ static int 부가정보검사(const unsigned char *자료위치, size_t Ubukhulu
         const unsigned char Igama[] = {'J','K','O','R','O','S',0};
         int 일치 = 낱말들[0] == sizeof(Igama) && 낱말들[1] == 4 && 낱말들[2] == 1;
         if (일치) for (unsigned 순번 = 0; 순번 < sizeof(Igama); 순번++) if (자료위치[현재위치 + 순번] != Igama[순번]) 일치 = 0;
-        uint32_t 판번호 = 0;
-        if (일치) memcpy(&판번호, 자료위치 + 현재위치 + 이름영역크기, 4);
-        if (일치 && 판번호 == 1) return 1;
+        uint32_t Inguqulelo = 0;
+        if (일치) memcpy(&Inguqulelo, 자료위치 + 현재위치 + 이름영역크기, 4);
+        if (일치 && Inguqulelo == 1) return 1;
         현재위치 += 이름영역크기 + 설명크기;
     }
     return 0;
@@ -179,7 +179,7 @@ static int 실행파일검사(const unsigned char *iingcombolo, size_t Ubukhulu,
     실행파일머리 실행머리; memcpy(&실행머리, iingcombolo, sizeof(실행머리));
     if (실행머리.형식식별[0] != 127 || 실행머리.형식식별[1] != 'E' || 실행머리.형식식별[2] != 'L' || 실행머리.형식식별[3] != 'F' ||
         실행머리.형식식별[4] != 2 || 실행머리.형식식별[5] != 1 || 실행머리.형식식별[6] != 1 || (실행머리.형식식별[7] != 0 && (!리눅스방식 || 실행머리.형식식별[7] != 3)) ||
-        실행머리.uhlobo_udidi != 2 || 실행머리.umatshini_uhlobo != 183 || 실행머리.판번호 != 1 || 실행머리.설정비트 || 실행머리.실행머리크기 != sizeof(실행머리) ||
+        실행머리.uhlobo_udidi != 2 || 실행머리.umatshini_uhlobo != 183 || 실행머리.Inguqulelo != 1 || 실행머리.설정비트 || 실행머리.실행머리크기 != sizeof(실행머리) ||
         실행머리.inkqubo_Iheda_ufako_nkcukacha_isayizi != sizeof(실행파일구획) || !실행머리.프로그램머리개수 || 실행머리.프로그램머리개수 > 16 ||
         실행머리.inkqubo_Iheda_Ukulinganisa < sizeof(실행머리) || !포함된범위(실행머리.inkqubo_Iheda_Ukulinganisa, (uint64_t)실행머리.프로그램머리개수 * sizeof(실행파일구획), Ubukhulu)) return 사용자실행파일오류;
     uint8_t 사용량[(umsebenzisi_umfanekiso_phela - 사용자바탕) / ubungakanani_bekhasi] = {0};
@@ -363,7 +363,7 @@ static intptr_t 자체체계호출(umsebenzisi_ifreyim *ifayile_ufako_nkcukacha)
         결과=(int32_t)보드글자읽기();
         if(결과==-4096)return 결과;
         시간제한시작();return 결과<0?-11:결과;
-    case 17: { // 유한한 협력 대기: 통신 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
+    case 17: { // 유한한 협력 대기: Unxibelelwano 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
         if (첫째값 > 100) return -22;
         uint64_t 끝시각 = iwotshi_ixabiso() + 진동수 * 첫째값 / 1000;
         do { 통신망살피기(); 파일전송살피기(); __asm__ volatile("yield"); } while (iwotshi_ixabiso() < 끝시각);
@@ -384,7 +384,7 @@ static intptr_t 자체체계호출(umsebenzisi_ifreyim *ifayile_ufako_nkcukacha)
     case 21:
         if(ikhowudi_yekharakhtha>127)return -22;if(!사용자범위(둘째값,ikhowudi_yekharakhtha*sizeof(uint32_t),0))return -14;
         return 화면글(umnini_into,첫째값,(const uint32_t *)둘째값,ikhowudi_yekharakhtha);
-    case 22: // 화면 Ubukhulu umbuzo_ixabiso: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // Iskrini Ubukhulu umbuzo_ixabiso: 0=Ububanzi, 1=Umphakamo. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(umsebenzisi_ifreyim *ifayile_ufako_nkcukacha)
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(umsebenzisi_ifreyim *ifayile_ufako_nkcukacha) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(ifayile_ufako_nkcukacha) : 자체체계호출(ifayile_ufako_nkcukacha);
 }
 static void 커널돌아가기(umsebenzisi_ifreyim *ifayile_ufako_nkcukacha, int 결과) {
@@ -581,3 +581,14 @@ uintptr_t 보드사용자검사(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].iingcombolo, 잘못된실행항목들[순번].Ubukhulu) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(보드사용자검사) board_user_validate __attribute__((alias("보드사용자검사")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드사용자실행) board_user_run __attribute__((alias("보드사용자실행")));
+extern __typeof__(보드사용자제어) board_user_control __attribute__((alias("보드사용자제어")));
+extern __typeof__(보드사용자파일) board_user_file __attribute__((alias("보드사용자파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자예외) user_exception __attribute__((alias("사용자예외")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

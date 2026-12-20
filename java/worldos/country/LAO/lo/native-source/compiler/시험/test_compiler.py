@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.ກຸ່ມຂໍ້ມູນ_ຄ່າ = Path(self.임시.name)
 
-    def ສ້າງ_ແຫຼ່ງທີ່ມາ(self, ແຫຼ່ງທີ່ມາ, 추가=None, 성공=True, ເປົ້າ_ຫມາຍ='linux', 내보냄=None):
+    def ສ້າງ_ແຫຼ່ງທີ່ມາ(self, ແຫຼ່ງທີ່ມາ, 추가=None, ຄວາມສໍາເລັດ=True, ເປົ້າ_ຫມາຍ='linux', 내보냄=None):
         ທາງໂຄຈອນ_ລາຍຊື່ = []
         for ຊື່, ເນື້ອໃນ_ຄ່າ_cb0f2404 in dict({'시험': ແຫຼ່ງທີ່ມາ}, **(추가 or {})).items():
             ທາງໂຄຈອນ = self.ກຸ່ມຂໍ້ມູນ_ຄ່າ / (ຊື່ + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: ຄໍາສັ່ງ_1f12b8e2 += ['--export', 내보냄]
         ມາດຕະການ = subprocess.run(ຄໍາສັ່ງ_1f12b8e2 + ທາງໂຄຈອນ_ລາຍຊື່,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if ຄວາມສໍາເລັດ:
             self.assertEqual(ມາດຕະການ.returncode, 0, ມາດຕະການ.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(ມາດຕະການ.returncode, 0)
@@ -52,14 +52,14 @@ class 네이티브시험(unittest.TestCase):
                     + (가 << 나) + (가 >> 나) + (가 >>> 나);
             }
             public static int ແລ່ນ() {
-                int 합 = 7;
+                int ຜົນລວມ = 7;
                 int ຄ່າ = 12345;
                 for (int ດັດຊະນີ = -65; ດັດຊະນີ <= 65; ດັດຊະນີ++) {
                     ຄ່າ = ຄ່າ * 1664525 + 1013904223;
-                    합 = 합 * 31 + 섞기(ຄ່າ, ດັດຊະນີ);
-                    합 += (byte)ຄ່າ + (short)ຄ່າ + (char)ຄ່າ;
+                    ຜົນລວມ = ຜົນລວມ * 31 + 섞기(ຄ່າ, ດັດຊະນີ);
+                    ຜົນລວມ += (byte)ຄ່າ + (short)ຄ່າ + (char)ຄ່າ;
                 }
-                return (합 & 0x7fffffff) % 251;
+                return (ຜົນລວມ & 0x7fffffff) % 251;
             }
         }''')
 
@@ -67,11 +67,11 @@ class 네이티브시험(unittest.TestCase):
         self.자바대조('''public class 시험 {
             static int[] ຄ່າ = {0, 1, -1, 7, -7, 2147483647, -2147483648};
             public static int ແລ່ນ() {
-                int 합 = 13;
+                int ຜົນລວມ = 13;
                 for (int 가 = 0; 가 < ຄ່າ.length; 가++)
                     for (int 나 = 1; 나 < ຄ່າ.length; 나++)
-                        합 = 합 * 31 + ຄ່າ[가] / ຄ່າ[나] + ຄ່າ[가] % ຄ່າ[나];
-                return (합 & 0x7fffffff) % 251;
+                        ຜົນລວມ = ຜົນລວມ * 31 + ຄ່າ[가] / ຄ່າ[나] + ຄ່າ[가] % ຄ່າ[나];
+                return (ຜົນລວມ & 0x7fffffff) % 251;
             }
         }''')
 
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         ການປະກາດ = '\n'.join('int ຄ່າ{} = {};'.format(ດັດຊະນີ, ດັດຊະນີ) for ດັດຊະນີ in range(270))
         덧셈 = '+'.join('ຄ່າ{}'.format(ດັດຊະນີ) for ດັດຊະນີ in range(270))
         self.자바대조('public class 시험 { public static int ແລ່ນ() {' + ການປະກາດ +
-                    'ຄ່າ_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'ຄ່າ269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for ເນື້ອໃນ_ຄ່າ in 경우들:
             with self.subTest(ເນື້ອໃນ_ຄ່າ=ເນື້ອໃນ_ຄ່າ):
-                self.ສ້າງ_ແຫຼ່ງທີ່ມາ('public class 시험 { ' + ເນື້ອໃນ_ຄ່າ + ' }', 성공=False)
+                self.ສ້າງ_ແຫຼ່ງທີ່ມາ('public class 시험 { ' + ເນື້ອໃນ_ຄ່າ + ' }', ຄວາມສໍາເລັດ=False)
 
     def test_실패시기존출력보존(self):
         출력 = self.ກຸ່ມຂໍ້ມູນ_ຄ່າ / 'native'
         출력.write_bytes(b'original-output')
-        self.ສ້າງ_ແຫຼ່ງທີ່ມາ('public class 시험 { public static int ແລ່ນ() { return missing; } }', 성공=False)
+        self.ສ້າງ_ແຫຼ່ງທີ່ມາ('public class 시험 { public static int ແລ່ນ() { return missing; } }', ຄວາມສໍາເລັດ=False)
         self.assertEqual(출력.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.ກຸ່ມຂໍ້ມູນ_ຄ່າ / 'native')]))
         # ຜູ້ໃຊ້ ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.ສ້າງ_ແຫຼ່ງທີ່ມາ('public class 시험 { public static int ແລ່ນ() { return ມືຖື_ຄ່າ.포트읽기(1); } }',
-                    {'ມືຖື_ຄ່າ': 'public class ມືຖື_ຄ່າ { public static native int 포트읽기(int ຄ່າ); }'}, 성공=False, ເປົ້າ_ຫມາຍ='user')
+                    {'ມືຖື_ຄ່າ': 'public class ມືຖື_ຄ່າ { public static native int 포트읽기(int ຄ່າ); }'}, ຄວາມສໍາເລັດ=False, ເປົ້າ_ຫມາຍ='user')
 
     def test_내보내기검증(self):
         ແຫຼ່ງທີ່ມາ = 'public class 시험 { public static int ແລ່ນ() { return 0; } static int 호출(int ຄ່າ) { return ຄ່າ; } }'
         self.ສ້າງ_ແຫຼ່ງທີ່ມາ(ແຫຼ່ງທີ່ມາ, ເປົ້າ_ຫມາຍ='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.ກຸ່ມຂໍ້ມູນ_ຄ່າ / 'native')]))
-        self.ສ້າງ_ແຫຼ່ງທີ່ມາ(ແຫຼ່ງທີ່ມາ, 성공=False, 내보냄='bad;name=시험.호출')
-        self.ສ້າງ_ແຫຼ່ງທີ່ມາ(ແຫຼ່ງທີ່ມາ, 성공=False, 내보냄='missing=시험.없음')
+        self.ສ້າງ_ແຫຼ່ງທີ່ມາ(ແຫຼ່ງທີ່ມາ, ຄວາມສໍາເລັດ=False, 내보냄='bad;name=시험.호출')
+        self.ສ້າງ_ແຫຼ່ງທີ່ມາ(ແຫຼ່ງທີ່ມາ, ຄວາມສໍາເລັດ=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

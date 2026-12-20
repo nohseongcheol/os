@@ -5,7 +5,7 @@ package ગુજરાતી.자체;
 public final class 전문통로 {
     private final java.net.DatagramSocket 표준종단;
     private 전문통로(int પોર્ટ_નંબર) throws 입출력예외 {
-        try { 표준종단 = 통신.ખોલો(પોર્ટ_નંબર);
+        try { 표준종단 = સંદેશાવ્યવહાર.ખોલો(પોર્ટ_નંબર);
         } catch (java.io.IOException ભૂલ) { throw 예외변환.ઇનપુટ_આઉટપુટ(ભૂલ); }
         catch (RuntimeException ભૂલ) { throw 예외변환.અમલ_કરો_આદેશ(ભૂલ); }
     }
@@ -15,21 +15,21 @@ public final class 전문통로 {
         catch (RuntimeException ભૂલ) { throw 예외변환.અમલ_કરો_આદેશ(ભૂલ); }
     }
     public void મોકલો(String સરનામું, int પોર્ટ_નંબર, String ડેટા) throws 입출력예외 {
-        try { 통신.મોકલો(표준종단, સરનામું, પોર્ટ_નંબર, ડેટા);
+        try { સંદેશાવ્યવહાર.મોકલો(표준종단, સરનામું, પોર્ટ_નંબર, ડેટા);
         } catch (java.io.IOException ભૂલ) { throw 예외변환.ઇનપુટ_આઉટપુટ(ભૂલ); }
         catch (RuntimeException ભૂલ) { throw 예외변환.અમલ_કરો_આદેશ(ભૂલ); }
     }
     public String 받기() throws 입출력예외 {
-        try { return 통신.받기(표준종단);
+        try { return સંદેશાવ્યવહાર.받기(표준종단);
         } catch (java.io.IOException ભૂલ) { throw 예외변환.ઇનપુટ_આઉટપુટ(ભૂલ); }
         catch (RuntimeException ભૂલ) { throw 예외변환.અમલ_કરો_આદેશ(ભૂલ); }
     }
-    public void 대기시간(int 밀리초) throws 입출력예외 {
-        try { 통신.대기시간(표준종단, 밀리초);
+    public void 대기시간(int મિલિસેકન્ડ) throws 입출력예외 {
+        try { સંદેશાવ્યવહાર.대기시간(표준종단, મિલિસેકન્ડ);
         } catch (java.io.IOException ભૂલ) { throw 예외변환.ઇનપુટ_આઉટપુટ(ભૂલ); }
         catch (RuntimeException ભૂલ) { throw 예외변환.અમલ_કરો_આદેશ(ભૂલ); }
     }
     public int પોર્ટ_નંબર() { return 표준종단.getLocalPort(); }
     public boolean 닫힘() { return 표준종단.isClosed(); }
-    public void બંધ_કરો() { 통신.બંધ_કરો(표준종단); }
+    public void બંધ_કરો() { સંદેશાવ્યવહાર.બંધ_કરો(표준종단); }
 }

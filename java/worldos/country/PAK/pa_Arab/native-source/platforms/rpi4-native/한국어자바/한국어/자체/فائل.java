@@ -11,7 +11,7 @@ public final class فائل {
         try {
             byte[] 임시 = new byte[16384]; int 수 = 0, قدر;
             while ((قدر = سٹریم_قدر.read()) != -1) { if (수 == 임시.length) throw new 입출력예외("فائل سائز 제한"); 임시[수++] = (byte)قدر; }
-            byte[] 결과 = new byte[수]; System.arraycopy(임시, 0, 결과, 0, 수); return 결과;
+            byte[] نَتِیجَہ = new byte[수]; System.arraycopy(임시, 0, نَتِیجَہ, 0, 수); return نَتِیجَہ;
         } finally { سٹریم_قدر.close(); }
         } catch (java.io.IOException نقص) { throw 예외변환.입출력(نقص); }
         catch (RuntimeException نقص) { throw 예외변환.نفاذ_کرو_حکم(نقص); }

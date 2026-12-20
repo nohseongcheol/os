@@ -7,7 +7,7 @@ from ýerine_ýetir_buýruk import 기준,buýruk
 def Bitir():
     목적위치=기준/'build/verification/swing';목적위치.mkdir(parents=True,exist_ok=True)
     klas_ýol=기준/'build/verification/new-java';klas_ýol.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(기준/'dist/jkoros-native-korean.jar'),'-d',str(klas_ýol),str(기준/'시험/자바/스윙시험.java'),str(기준/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(기준/'dist/jkoros-native-korean.jar'),'-d',str(klas_ýol),str(기준/'시험/Java/스윙시험.java'),str(기준/'시험/Java/한글창시험.java')])
     barlag_hasabat={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest()};hasaba_alyş_setir=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'
@@ -47,10 +47,10 @@ def Bitir():
             자료위치.stdin.write('누리'.encode());자료위치.stdin.flush()
             tamamla_Süýşüriş=time.monotonic()+.3
             while time.monotonic()<tamamla_Süýşüriş:ryçag_waka(.05)
-            결과=iber(bas_düwme(200,255),'SWING CLICK 이름누리'.encode())
-            기다리기(b'true',len(hasaba_alyş_setir)-len(결과))
+            netije=iber(bas_düwme(200,255),'SWING CLICK 이름누리'.encode())
+            기다리기(b'true',len(hasaba_alyş_setir)-len(netije))
             iber(ýarlyk_baha(1),b'TERMINAL FOCUS 2')
-            결과=gabyjak('echo GUI_SUSPENDED_OK');assert b'GUI_SUSPENDED_OK' in 결과
+            netije=gabyjak('echo GUI_SUSPENDED_OK');assert b'GUI_SUSPENDED_OK' in netije
             iber(bas_düwme(180,12),b'TERMINAL FOCUS 1')
             tamamla_Süýşüriş=time.monotonic()+.3
             while time.monotonic()<tamamla_Süýşüriş:ryçag_waka(.05)

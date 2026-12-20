@@ -87,8 +87,8 @@ public class sprejeti_sprejemati_prejeti_prejemati_preveriti {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             CHOOSE_element = selectors.DefaultSelector()
             CHOOSE_element.register(Proces_VALUE.stdout, selectors.EVENT_READ)
-            def sprejeti_sprejemati_prejeti_prejemati(oddaja_VALUE_487749b8=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def sprejeti_sprejemati_prejeti_prejemati(oddaja_VALUE_487749b8=b'jkoros-native> ', 처음=0, Meja=60):
+                끝 = time.monotonic() + Meja
                 while oddaja_VALUE_487749b8 not in LOG_zapis[처음:]:
                     if time.monotonic() > 끝 or Proces_VALUE.poll() is not None:
                         raise AssertionError('Missing ' + repr(oddaja_VALUE_487749b8) + '\n' + LOG_zapis[처음:].decode('utf-8', 'replace'))
@@ -164,7 +164,7 @@ public class sprejeti_sprejemati_prejeti_prejemati_preveriti {
                     assert 'OUTBOUND_TCP_UDP_PASS' in Besedilo and 'exit 0' in Besedilo, Besedilo
                     assert enakovreden_VALUE.수신됨 == {'tcp': 'TCP 한글\n'.encode(), 'udp': 'UDP 한글'.encode()}, enakovreden_VALUE.수신됨
                     assert not enakovreden_VALUE.오류들, enakovreden_VALUE.오류들
-                    prijavi_VALUE['outbound_peers'] = {종류: podatki.decode() for 종류, podatki in enakovreden_VALUE.수신됨.items()}
+                    prijavi_VALUE['outbound_peers'] = {vrsta: podatki.decode() for vrsta, podatki in enakovreden_VALUE.수신됨.items()}
                 처음 = len(LOG_zapis)
                 poslati('java sprejeti_sprejemati_prejeti_prejemati_preveriti\n'.encode())
                 sprejeti_sprejemati_prejeti_prejemati(b'INBOUND_READY\r\n', 처음)
@@ -184,7 +184,7 @@ public class sprejeti_sprejemati_prejeti_prejemati_preveriti {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOG_zapis)
                 poslati('java PrimerOkna\n'.encode())
-                sprejeti_sprejemati_prejeti_prejemati('GUI 예제 Pripravi: PrimerOkna\r\n'.encode(), 처음)
+                sprejeti_sprejemati_prejeti_prejemati('GUI primer Pripravi: PrimerOkna\r\n'.encode(), 처음)
                 처음 = len(LOG_zapis)
                 poslati(bytes([30, 2, 1, 0, 0, 0, 0]))
                 sprejeti_sprejemati_prejeti_prejemati(처음=처음)

@@ -8,6 +8,6 @@ int main(void) {
     char 읽은글[128]={0};int ubude_ixabiso=파일자료읽기(iFayili,읽은글,sizeof(읽은글)-1);
     vala_ifayile(iFayili);
     if(ubude_ixabiso!=sizeof(iingcombolo)-1)return 4;
-    for(int 수=0;수<ubude_ixabiso;수++)if(iingcombolo[수]!=읽은글[수])return 5;
+    for(int inamba=0;inamba<ubude_ixabiso;inamba++)if(iingcombolo[inamba]!=읽은글[inamba])return 5;
     return 출력(읽은글);
 }

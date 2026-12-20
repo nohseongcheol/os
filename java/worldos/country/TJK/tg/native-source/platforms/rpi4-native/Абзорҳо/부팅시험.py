@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""воқеӣ_иттилоот raspi4b 부팅, UART 입력, 재실행, framebuffer 픽셀을 검사한다."""
+"""воқеӣ_иттилоот raspi4b 부팅, UART Дохилкунӣ, 재실행, framebuffer 픽셀을 검사한다."""
 import hashlib
 import json
 from pathlib import Path
@@ -51,12 +51,12 @@ def порча():
             with socket.socket(socket.AF_UNIX) as 화면접속자:
                 화면접속자.settimeout(5); 화면접속자.connect(str(Path(작업경로) / 'vnc.sock'))
                 def 정확한값(андоза_кардан):
-                    결과 = b''
-                    while len(결과) < андоза_кардан:
-                        조각 = 화면접속자.recv(андоза_кардан - len(결과))
+                    натиҷа = b''
+                    while len(натиҷа) < андоза_кардан:
+                        조각 = 화면접속자.recv(андоза_кардан - len(натиҷа))
                         if not 조각: raise AssertionError('VNC disconnected')
-                        결과 += 조각
-                    return 결과
+                        натиҷа += 조각
+                    return натиҷа
                 assert 정확한값(12) == b'RFB 003.008\n'
                 화면접속자.sendall(b'RFB 003.008\n')
                 assert 1 in 정확한값(정확한값(1)[0]); 화면접속자.sendall(b'\x01')
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             восит('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             нақша_масир = 출력결과 / 'java-framebuffer'; нақша_масир.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(нақша_масир), str(기준 / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(нақша_масир), str(기준 / '시험/Java/화면시험.java')])
             бор_кардан_Файлҳо('화면시험.class', (нақша_масир / '화면시험.class').read_bytes())
-            восит('java 화면시험', ['화면 клип 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            восит('java 화면시험', ['экран клип 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             восит('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as муштарӣ:
                 муштарӣ.settimeout(10)

@@ -122,51 +122,51 @@ class ເຊື່ອມຕໍ່_ເດັສທັອບ:
         finally: 자신.닫힘=True
 
     def ລູກຂ່າຍ(자신, ລູກຂ່າຍ, ທາງໂຄຈອນ):
-        서버=socket.socket(socket.AF_UNIX); 서버.settimeout(10); ລູກຂ່າຍ.settimeout(10)
+        ເຊີຟເວີ=socket.socket(socket.AF_UNIX); ເຊີຟເວີ.settimeout(10); ລູກຂ່າຍ.settimeout(10)
         ແປ້ນພິມ_ເຂົ້າໃນ=ແປ້ນພິມ(자신.ສົ່ງ,lambda 한글여부:자신.ສົ່ງ(bytes([30,3,int(한글여부),0,0,0,0])))
         이전단추=0
         try:
-            서버.connect(str(ທາງໂຄຈອນ))
+            ເຊີຟເວີ.connect(str(ທາງໂຄຈອນ))
             # 초기 협상은 순서대로 끝낸다. 이후 출력 가닥만 클라이언트에 쓴다.
-            ລູກຂ່າຍ.sendall(정확한값(서버,12))
+            ລູກຂ່າຍ.sendall(정확한값(ເຊີຟເວີ,12))
             판번호=정확한값(ລູກຂ່າຍ,12)
             if 판번호 not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
-            서버.sendall(판번호)
-            개수=정확한값(서버,1);ລູກຂ່າຍ.sendall(개수+정확한값(서버,개수[0]))
+            ເຊີຟເວີ.sendall(판번호)
+            개수=정확한값(ເຊີຟເວີ,1);ລູກຂ່າຍ.sendall(개수+정확한값(ເຊີຟເວີ,개수[0]))
             ຄວາມປອດໄພ=정확한값(ລູກຂ່າຍ,1)
             if ຄວາມປອດໄພ!=b'\x01': raise ValueError('unexpected security type')
-            서버.sendall(ຄວາມປອດໄພ)
-            if 판번호==b'RFB 003.008\n':ລູກຂ່າຍ.sendall(정확한값(서버,4))
-            서버.sendall(정확한값(ລູກຂ່າຍ,1))
-            초기값=정확한값(서버,24)
-            ລູກຂ່າຍ.sendall(초기값+정확한값(서버,struct.unpack('>I',초기값[20:])[0]))
+            ເຊີຟເວີ.sendall(ຄວາມປອດໄພ)
+            if 판번호==b'RFB 003.008\n':ລູກຂ່າຍ.sendall(정확한값(ເຊີຟເວີ,4))
+            ເຊີຟເວີ.sendall(정확한값(ລູກຂ່າຍ,1))
+            초기값=정확한값(ເຊີຟເວີ,24)
+            ລູກຂ່າຍ.sendall(초기값+정확한값(ເຊີຟເວີ,struct.unpack('>I',초기값[20:])[0]))
             화소바이트=초기값[4]//8;포인터지원=False
-            ລູກຂ່າຍ.settimeout(None);서버.settimeout(None)
+            ລູກຂ່າຍ.settimeout(None);ເຊີຟເວີ.settimeout(None)
             def 출력결과():
                 try:
                     while True:
-                        ຫມວດ_ຄ່າ=정확한값(서버,1)[0]
+                        ຫມວດ_ຄ່າ=정확한값(ເຊີຟເວີ,1)[0]
                         if ຫມວດ_ຄ່າ==0:
-                            머리=정확한값(서버,3);항목수=struct.unpack('>H',머리[1:])[0]
+                            머리=정확한값(ເຊີຟເວີ,3);항목수=struct.unpack('>H',머리[1:])[0]
                             # RFC 6143 §7.8.1: 커널이 그린 포인터와 ທາງ_ໄກ_ຄ່າ 포인터의 중복을 피한다.
                             ເຊື່ອງໄວ້ໄດ້_ຄ່າ=포인터지원
                             if ເຊື່ອງໄວ້ໄດ້_ຄ່າ:ລູກຂ່າຍ.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             ລູກຂ່າຍ.sendall(bytes([ຫມວດ_ຄ່າ])+머리)
                             for _ in range(항목수):
-                                사각형=정확한값(서버,12);가로,ລວງຕັ້ງ_ຈັດຕໍາແຫນ່ງ,폭,높이,ເຂົ້າລະຫັດ_ຄ່າ=struct.unpack('>HHHHi',사각형)
+                                ຮູບສີ່ແຈສາກ=정확한값(ເຊີຟເວີ,12);가로,ລວງຕັ້ງ_ຈັດຕໍາແຫນ່ງ,폭,ຄວາມສຸງ,ເຂົ້າລະຫັດ_ຄ່າ=struct.unpack('>HHHHi',ຮູບສີ່ແຈສາກ)
                                 if ເຂົ້າລະຫັດ_ຄ່າ!=0:raise ValueError('unexpected framebuffer encoding: '+str(ເຂົ້າລະຫັດ_ຄ່າ))
-                                ລູກຂ່າຍ.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                ລູກຂ່າຍ.sendall(ຮູບສີ່ແຈສາກ)
+                                남음=폭*ຄວາມສຸງ*화소바이트
                                 while 남음:
-                                    ຂໍ້ມູນ=정확한값(서버,min(남음,65536));ລູກຂ່າຍ.sendall(ຂໍ້ມູນ);남음-=len(ຂໍ້ມູນ)
+                                    ຂໍ້ມູນ=정확한값(ເຊີຟເວີ,min(남음,65536));ລູກຂ່າຍ.sendall(ຂໍ້ມູນ);남음-=len(ຂໍ້ມູນ)
                         elif ຫມວດ_ຄ່າ==1:
-                            머리=정확한값(서버,5);개수=struct.unpack('>H',머리[3:])[0]
-                            ລູກຂ່າຍ.sendall(bytes([ຫມວດ_ຄ່າ])+머리+정확한값(서버,개수*6))
+                            머리=정확한값(ເຊີຟເວີ,5);개수=struct.unpack('>H',머리[3:])[0]
+                            ລູກຂ່າຍ.sendall(bytes([ຫມວດ_ຄ່າ])+머리+정확한값(ເຊີຟເວີ,개수*6))
                         elif ຫມວດ_ຄ່າ==2:ລູກຂ່າຍ.sendall(bytes([ຫມວດ_ຄ່າ]))
                         elif ຫມວດ_ຄ່າ==3:
-                            머리=정확한값(서버,7);개수=struct.unpack('>I',머리[3:])[0]
+                            머리=정확한값(ເຊີຟເວີ,7);개수=struct.unpack('>I',머리[3:])[0]
                             if 개수>1048576:raise ValueError('server clipboard too large')
-                            ລູກຂ່າຍ.sendall(bytes([ຫມວດ_ຄ່າ])+머리+정확한값(서버,개수))
+                            ລູກຂ່າຍ.sendall(bytes([ຫມວດ_ຄ່າ])+머리+정확한값(ເຊີຟເວີ,개수))
                         else:raise ValueError('unexpected RFB server message: '+str(ຫມວດ_ຄ່າ))
                 except (OSError,EOFError,ValueError):pass
                 finally:
@@ -198,7 +198,7 @@ class ເຊື່ອມຕໍ່_ເດັສທັອບ:
                         try: ແປ້ນພິມ_ເຂົ້າໃນ.ຄລິບບອດ_ຄ່າ=ຂໍ້ຄວາມ.decode('utf-8').encode('utf-8')
                         except UnicodeDecodeError: ແປ້ນພິມ_ເຂົ້າໃນ.ຄລິບບອດ_ຄ່າ=ຂໍ້ຄວາມ.decode('latin-1').encode('utf-8')
                         ແປ້ນພິມ_ເຂົ້າໃນ.ຄລິບບອດ_ຄ່າ=ແປ້ນພິມ_ເຂົ້າໃນ.ຄລິບບອດ_ຄ່າ[:65536].decode('utf-8','ignore').encode('utf-8')
-                    서버.sendall(bytes([ຫມວດ_ຄ່າ])+ເນື້ອໃນເອກະສານ+ຂໍ້ຄວາມ); continue
+                    ເຊີຟເວີ.sendall(bytes([ຫມວດ_ຄ່າ])+ເນື້ອໃນເອກະສານ+ຂໍ້ຄວາມ); continue
                 if ຫມວດ_ຄ່າ==0:
                     ເນື້ອໃນເອກະສານ=정확한값(ລູກຂ່າຍ,19)
                     if ເນື້ອໃນເອກະສານ[3] not in (8,16,32):raise ValueError('unsupported pixel size')
@@ -208,7 +208,7 @@ class ເຊື່ອມຕໍ່_ເດັສທັອບ:
                     if 항목수>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(항목수)+'i',정확한값(ລູກຂ່າຍ,항목수*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 ຄ່າທີ່ກໍານົດໄວ້ແລ້ວ Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 ຫນ້າຈໍ 중계는 ຄ່າທີ່ກໍານົດໄວ້ແລ້ວ Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     ເນື້ອໃນເອກະສານ=struct.pack('>BHi',0,1,0)
                 elif ຫມວດ_ຄ່າ in (3,150): ເນື້ອໃນເອກະສານ=정확한값(ລູກຂ່າຍ,9)
                 elif ຫມວດ_ຄ່າ==248:
@@ -221,11 +221,11 @@ class ເຊື່ອມຕໍ່_ເດັສທັອບ:
                     if ເນື້ອໃນເອກະສານ[5]>16: raise ValueError('too many screens')
                     ເນື້ອໃນເອກະສານ+=정확한값(ລູກຂ່າຍ,ເນື້ອໃນເອກະສານ[5]*16)
                 else: raise ValueError('unsupported RFB message {}'.format(ຫມວດ_ຄ່າ))
-                서버.sendall(bytes([ຫມວດ_ຄ່າ])+ເນື້ອໃນເອກະສານ)
+                ເຊີຟເວີ.sendall(bytes([ຫມວດ_ຄ່າ])+ເນື້ອໃນເອກະສານ)
         except (OSError,EOFError,ValueError) as ຂໍ້ຜິດພາດ:
             if str(ຂໍ້ຜິດພາດ): print('VNC client:',ຂໍ້ຜິດພາດ,file=sys.stderr,flush=True)
         finally:
-            for 소켓 in (ລູກຂ່າຍ,서버):
+            for 소켓 in (ລູກຂ່າຍ,ເຊີຟເວີ):
                 try: 소켓.shutdown(socket.SHUT_RDWR)
                 except OSError: pass
                 소켓.close()

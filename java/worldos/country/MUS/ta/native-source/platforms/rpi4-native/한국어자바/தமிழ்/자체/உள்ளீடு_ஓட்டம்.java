@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package தமிழ்.자체;
 
-/** 입력(入力)과 தொடரோடி_மதிப்பு: 순서대로 들어오는 바이트를 읽는 சேனல்_உள்ளீடு. */
+/** உள்ளீடு(入力)과 தொடரோடி_மதிப்பு: 순서대로 들어오는 바이트를 읽는 சேனல்_உள்ளீடு. */
 public final class உள்ளீடு_ஓட்டம் {
     private final java.io.InputStream 표준흐름;
     உள்ளீடு_ஓட்டம்(java.io.InputStream 표준흐름) { this.표준흐름 = 표준흐름; }

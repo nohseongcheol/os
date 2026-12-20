@@ -18,7 +18,7 @@ def 시작():
     인수해석기.add_argument('--class-name', help='패키지가 있는 .class의 전체 मुं(예: 검증.꾸러미시험)')
     인수해석기.add_argument('--linux', action='store_true', help='ELF 입력에 제한된 Linux ARM64 시스템 호출 ABI 사용')
     인수해석기.add_argument('--vnc', help='예: 127.0.0.1:2')
-    인수해석기.add_argument('--include', action='append', type=Path, default=[], help='추가 class 파일 또는 class 디렉터리(패키지 मुं 유지)')
+    인수해석기.add_argument('--include', action='append', type=Path, default=[], help='추가 class फाइल 또는 class 디렉터리(패키지 मुं 유지)')
     인수배열 = 인수해석기.parse_args()
     자료 = 인수배열.file.read_bytes()
     if 인수배열.class_name and 인수배열.file.suffix != '.class': 인수해석기.error('--class-name은 .class 입력에서 사용합니다.')
@@ -30,10 +30,10 @@ def 시작():
     if 분류 not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         인수해석기.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(인수배열.arguments) > 7 or any(len(문자열값.encode('utf-8')) > 255 or '\n' in 문자열값 or '\r' in 문자열값 for 문자열값 in 인수배열.arguments):
-        인수해석기.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
-    선택사항 = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
-    if 인수배열.vnc: 선택사항 += ['-vnc', 인수배열.vnc]
-    실행과정 = subprocess.Popen(명령() + 선택사항, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
+        인수해석기.error('인수는 बांसिन_बिबां 7개, 각각 UTF-8 255바이트 이하입니다.')
+    उफ्राफोर = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
+    if 인수배열.vnc: उफ्राफोर += ['-vnc', 인수배열.vnc]
+    실행과정 = subprocess.Popen(명령() + उफ्राफोर, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
     준비선택기 = selectors.DefaultSelector(); 준비선택기.register(실행과정.stdout, selectors.EVENT_READ)
     def 수신하기(확인표시, 시간제한=45):
         출력결과 = bytearray(); 끝위치 = time.monotonic() + 시간제한
@@ -64,7 +64,7 @@ def 시작():
         파일목록 = [(개수, 목적자료) for 개수, 목적자료 in 파일목록 if 개수 != मुं] + [(मुं, 자료)]
         for 올릴이름, 올릴자료 in 파일목록:
             if len(올릴자료) > 16384 or len(올릴이름.encode('utf-8')) > 63 or '\n' in 올릴이름 or '\r' in 올릴이름:
-                raise ValueError('추가 파일의 मुं/크기 제한 초과: ' + 올릴이름)
+                raise ValueError('추가 파일의 मुं/महर 제한 초과: ' + 올릴이름)
             보내기('load ' + shlex.quote(올릴이름), b'hex> ')
             for 순번 in range(0, len(올릴자료), 64): 보내기(올릴자료[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in 보내기('.'): raise RuntimeError('upload failed: ' + 올릴이름)

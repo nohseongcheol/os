@@ -34,7 +34,7 @@ def සාදන්න_පරිශීලක_ස්ථානය(기준경로, �
         පන්තිය_පෙත = Path(작업경로)
         ක්_රියාත්මක_කරන්න_විධානය(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', පන්තිය_පෙත, '-sourcepath', පන්තිය_පෙත, '-d', පන්තිය_පෙත] +
-            [자료위치 for 자료위치 in sorted((저장소경로 / 'os/පරිශීලක/자바').glob('*.java')) if 자료위치.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [자료위치 for 자료위치 in sorted((저장소경로 / 'os/පරිශීලක/ජාවා').glob('*.java')) if 자료위치.name != '자바가상기계.java'] + sorted((원본자료 / 'ජාවා').glob('*.java')))
         ක්_රියාත්මක_කරන්න_විධානය(['sh', 저장소경로 / 'compiler/미리번역.sh', '--entry', 'මෙවලම_පිවිසුම.ක්_රියාත්මක_කරන්න_2',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(පන්තිය_පෙත.glob('*.class')))
     압축해제경로 = 기준경로 / 'vendor/uzlib'

@@ -75,7 +75,7 @@ extern uintptr_t 보드밀리초(void);
 extern int 보드실물(void);
 extern int 보드기계주소(unsigned char *);
 #ifndef 유선저장기
-#define 유선저장기(주소) (*(volatile uint32_t *)(uintptr_t)(0xfd580000ul + (주소)))
+#define 유선저장기(पता) (*(volatile uint32_t *)(uintptr_t)(0xfd580000ul + (पता)))
 #endif
 enum { 고리번호 = 16, 고리개수 = 256, 완충크기 = 2048 };
 static struct {
@@ -92,15 +92,15 @@ static void 동기화(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 #endif
 }
-static void 캐시정리(void *자료, unsigned 길이, int 받기) {
+static void 캐시정리(void *자료, unsigned लंबाई, int 받기) {
 #ifndef JKOROS_GENET_TEST
-    uintptr_t 끝 = (uintptr_t)자료 + 길이;
-    for (uintptr_t 주소 = (uintptr_t)자료 & ~(uintptr_t)63; 주소 < 끝; 주소 += 64) {
-        if (받기) __asm__ volatile("dc ivac, %0" :: "r"(주소) : "memory");
-        else __asm__ volatile("dc cvac, %0" :: "r"(주소) : "memory");
+    uintptr_t 끝 = (uintptr_t)자료 + लंबाई;
+    for (uintptr_t पता = (uintptr_t)자료 & ~(uintptr_t)63; पता < 끝; पता += 64) {
+        if (받기) __asm__ volatile("dc ivac, %0" :: "r"(पता) : "memory");
+        else __asm__ volatile("dc cvac, %0" :: "r"(पता) : "memory");
     }
 #else
-    (void)자료; (void)길이; (void)받기;
+    (void)자료; (void)लंबाई; (void)받기;
 #endif
     동기화();
 }
@@ -108,9 +108,9 @@ static void 잠깐(void) {
     uintptr_t 끝 = 보드밀리초() + 1;
     while (보드밀리초() < 끝) {}
 }
-static int 물리전송(unsigned 주소, unsigned 번호, int लिखू, unsigned 값) {
+static int 물리전송(unsigned पता, unsigned 번호, int लिखू, unsigned मूल्य) {
     uint32_t कमांड = (लिखू ? GENET_MDIO_WRITE : GENET_MDIO_READ) |
-        (주소 << GENET_MDIO_ADDR_SHIFT) | (번호 << GENET_MDIO_REG_SHIFT) | (값 & 65535);
+        (पता << GENET_MDIO_ADDR_SHIFT) | (번호 << GENET_MDIO_REG_SHIFT) | (मूल्य & 65535);
     유선저장기(GENET_MDIO_CMD) = कमांड;
     유선저장기(GENET_MDIO_CMD) = कमांड | GENET_MDIO_START_BUSY;
     uintptr_t 끝 = 보드밀리초() + 20;
@@ -122,25 +122,25 @@ static int 물리전송(unsigned 주소, unsigned 번호, int लिखू, unsi
     }
 }
 static int 물리읽기(unsigned 번호) { return 물리전송(유선.물리주소, 번호, 0, 0); }
-static int 물리쓰기(unsigned 번호, unsigned 값) { return 물리전송(유선.물리주소, 번호, 1, 값); }
+static int 물리쓰기(unsigned 번호, unsigned मूल्य) { return 물리전송(유선.물리주소, 번호, 1, मूल्य); }
 static int 물리준비(void) {
     유선.물리주소 = -1;
-    for (unsigned 주소 = 0; 주소 < 32; 주소++) {
-        int 식별 = 물리전송(주소, 2, 0, 0);
-        if (식별 > 0 && 식별 != 65535) { 유선.물리주소 = 주소; break; }
+    for (unsigned पता = 0; पता < 32; पता++) {
+        int 식별 = 물리전송(पता, 2, 0, 0);
+        if (식별 > 0 && 식별 != 65535) { 유선.물리주소 = पता; break; }
     }
     if (유선.물리주소 < 0) return -1;
     /* FreeBSD brgphy_bcm54xx_clock_delay: Pi4 uses RGMII-RXID. */
     if (물리쓰기(BRGPHY_MII_AUXCTL, BRGPHY_AUXCTL_SHADOW_MISC |
         BRGPHY_AUXCTL_SHADOW_MISC << BRGPHY_AUXCTL_MISC_READ_SHIFT) < 0) return -1;
-    int 값 = 물리읽기(BRGPHY_MII_AUXCTL);
-    if (값 < 0 || 물리쓰기(BRGPHY_MII_AUXCTL, BRGPHY_AUXCTL_MISC_WRITE_EN |
-        BRGPHY_AUXCTL_SHADOW_MISC | (값 & BRGPHY_AUXCTL_MISC_DATA_MASK) |
+    int मूल्य = 물리읽기(BRGPHY_MII_AUXCTL);
+    if (मूल्य < 0 || 물리쓰기(BRGPHY_MII_AUXCTL, BRGPHY_AUXCTL_MISC_WRITE_EN |
+        BRGPHY_AUXCTL_SHADOW_MISC | (मूल्य & BRGPHY_AUXCTL_MISC_DATA_MASK) |
         BRGPHY_AUXCTL_MISC_RGMII_SKEW_EN) < 0) return -1;
     if (물리쓰기(BRGPHY_MII_SHADOW_1C, BRGPHY_SHADOW_1C_CLK_CTRL) < 0) return -1;
-    값 = 물리읽기(BRGPHY_MII_SHADOW_1C);
-    if (값 < 0 || 물리쓰기(BRGPHY_MII_SHADOW_1C, BRGPHY_SHADOW_1C_WRITE_EN |
-        BRGPHY_SHADOW_1C_CLK_CTRL | (값 & BRGPHY_SHADOW_1C_DATA_MASK & ~BRGPHY_SHADOW_1C_GTXCLK_EN)) < 0) return -1;
+    मूल्य = 물리읽기(BRGPHY_MII_SHADOW_1C);
+    if (मूल्य < 0 || 물리쓰기(BRGPHY_MII_SHADOW_1C, BRGPHY_SHADOW_1C_WRITE_EN |
+        BRGPHY_SHADOW_1C_CLK_CTRL | (मूल्य & BRGPHY_SHADOW_1C_DATA_MASK & ~BRGPHY_SHADOW_1C_GTXCLK_EN)) < 0) return -1;
     /* IEEE 802.3 autonegotiation: advertise full duplex 10/100/1000. */
     if (물리쓰기(4, 0x0141) < 0 || 물리쓰기(9, 0x0200) < 0) return -1;
     return 물리쓰기(BRGPHY_MII_BMCR, BRGPHY_BMCR_AUTOEN | BRGPHY_BMCR_STARTNEG);
@@ -157,10 +157,10 @@ static void 고리준비(unsigned 바탕) {
     유선저장기(바탕 + 0x1040) = __BIT(고리번호);
 }
 static void 받는주소(unsigned 자리) {
-    uintptr_t 주소 = (uintptr_t)유선.받기[자리];
-    캐시정리((void *)주소, 완충크기, 0);
-    유선저장기(GENET_RX_DESC_ADDRESS_LO(자리)) = (uint32_t)주소;
-    유선저장기(GENET_RX_DESC_ADDRESS_HI(자리)) = (uint64_t)주소 >> 32;
+    uintptr_t पता = (uintptr_t)유선.받기[자리];
+    캐시정리((void *)पता, 완충크기, 0);
+    유선저장기(GENET_RX_DESC_ADDRESS_LO(자리)) = (uint32_t)पता;
+    유선저장기(GENET_RX_DESC_ADDRESS_HI(자리)) = (uint64_t)पता >> 32;
     유선저장기(GENET_RX_DESC_STATUS(자리)) = 완충크기 << 16;
 }
 static err_t 전문보내기(struct netif *장치, struct pbuf *전문) {
@@ -189,10 +189,10 @@ int 유선장치있음(void) {
     return 보드실물() && ((유선저장기(GENET_SYS_REV_CTRL) & REV_MAJOR) >> REV_MAJOR_SHIFT) == REV_MAJOR_V5;
 }
 err_t 유선망준비(struct netif *장치) {
-    unsigned char 주소[6];
-    if (!유선장치있음() || !보드기계주소(주소) || (주소[0] & 1)) return ERR_IF;
-    unsigned 합 = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) 합 |= 주소[순번];
-    if (!합) return ERR_IF;
+    unsigned char पता[6];
+    if (!유선장치있음() || !보드기계주소(पता) || (पता[0] & 1)) return ERR_IF;
+    unsigned जोड़ = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) जोड़ |= पता[순번];
+    if (!जोड़) return ERR_IF;
     memset(&유선, 0, sizeof(유선));
     유선저장기(GENET_INTRL2_CPU_SET_MASK) = UINT32_MAX;
     유선저장기(GENET_RX_DMA_CTRL) = 유선저장기(GENET_TX_DMA_CTRL) = 0;
@@ -207,8 +207,8 @@ err_t 유선망준비(struct netif *장치) {
     유선저장기(GENET_UMAC_MIB_CTRL) = 0;
     유선저장기(GENET_SYS_PORT_CTRL) = GENET_SYS_PORT_MODE_EXT_GPHY;
     if (물리준비() < 0) return ERR_IF;
-    유선저장기(GENET_UMAC_MAC0) = (uint32_t)주소[0] << 24 | (uint32_t)주소[1] << 16 | 주소[2] << 8 | 주소[3];
-    유선저장기(GENET_UMAC_MAC1) = 주소[4] << 8 | 주소[5];
+    유선저장기(GENET_UMAC_MAC0) = (uint32_t)पता[0] << 24 | (uint32_t)पता[1] << 16 | पता[2] << 8 | पता[3];
+    유선저장기(GENET_UMAC_MAC1) = पता[4] << 8 | पता[5];
     고리준비(GENET_TX_BASE); 고리준비(GENET_RX_BASE);
     for (unsigned 순번 = 0; 순번 < 고리개수; 순번++) 받는주소(순번);
     동기화();
@@ -220,7 +220,7 @@ err_t 유선망준비(struct netif *장치) {
     유선저장기(GENET_UMAC_MDF_CTRL) = 0;
     유선저장기(GENET_UMAC_CMD) = GENET_UMAC_CMD_TXEN | GENET_UMAC_CMD_RXEN | GENET_UMAC_CMD_PROMISC;
     장치->name[0] = 'e'; 장치->name[1] = 'n'; 장치->mtu = 1500;
-    장치->hwaddr_len = 6; memcpy(장치->hwaddr, 주소, 6);
+    장치->hwaddr_len = 6; memcpy(장치->hwaddr, पता, 6);
     장치->flags = NETIF_FLAG_BROADCAST | NETIF_FLAG_ETHARP | NETIF_FLAG_ETHERNET;
     장치->output = etharp_output; 장치->linkoutput = 전문보내기;
     유선.준비 = 1;
@@ -228,9 +228,9 @@ err_t 유선망준비(struct netif *장치) {
 }
 void 유선망살피기(struct netif *장치) {
     if (!유선.준비) return;
-    uintptr_t 지금 = 보드밀리초();
-    if (지금 >= 유선.다음확인) {
-        유선.다음확인 = 지금 + 500;
+    uintptr_t आब = 보드밀리초();
+    if (आब >= 유선.다음확인) {
+        유선.다음확인 = आब + 500;
         물리읽기(BRGPHY_MII_BMSR);
         int 상태 = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned 방식 = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
@@ -252,16 +252,16 @@ void 유선망살피기(struct netif *장치) {
         unsigned 자리 = 유선.소비 % 고리개수;
         동기화();
         uint32_t 상태 = 유선저장기(GENET_RX_DESC_STATUS(자리));
-        unsigned 길이 = (상태 & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
+        unsigned लंबाई = (상태 & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
         uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((상태 & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || 길이 < 16 || 길이 > 1538) 유선.집계[4]++;
+        if ((상태 & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || लंबाई < 16 || लंबाई > 1538) 유선.집계[4]++;
         else {
-            캐시정리(유선.받기[자리], 길이, 1);
-            struct pbuf *자료 = pbuf_alloc(PBUF_RAW, 길이 - 2, PBUF_POOL);
+            캐시정리(유선.받기[자리], लंबाई, 1);
+            struct pbuf *자료 = pbuf_alloc(PBUF_RAW, लंबाई - 2, PBUF_POOL);
             if (!자료) 유선.집계[4]++;
-            else if (pbuf_take(자료, 유선.받기[자리] + 2, 길이 - 2) != ERR_OK || 장치->input(자료, 장치) != ERR_OK) {
+            else if (pbuf_take(자료, 유선.받기[자리] + 2, लंबाई - 2) != ERR_OK || 장치->input(자료, 장치) != ERR_OK) {
                 pbuf_free(자료); 유선.집계[4]++;
-            } else { 유선.집계[0]++; 유선.집계[1] += 길이 - 2; }
+            } else { 유선.집계[0]++; 유선.집계[1] += लंबाई - 2; }
         }
         받는주소(자리); 동기화(); 유선.소비++;
         유선저장기(GENET_RX_DMA_CONS_INDEX(고리번호)) = 유선.소비;

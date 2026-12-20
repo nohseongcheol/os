@@ -1,0 +1,3406 @@
+edition	language	layer	korean_identifiers	korean_filenames	korean_directories	example_identifier	example_file	example_directory	tracked_files_verified
+country/ABW	nl	native	1325	117	12	COSL배포	COSL배포.py	개발규약	524
+country/AFG	fa	native	2071	213	23	COSL배포	COSL배포.py	개발규약	524
+country/AGO	pt	native	1145	0	0	_난수정리			524
+country/AIA	en	native	0	0	0				524
+country/ALA	sv	native	1305	118	12	COSL배포	COSL배포.py	개발규약	524
+country/ALB	sq	native	1978	228	25	COSL배포	COSL배포.py	개발규약	524
+country/AND	ca	native	1895	207	23	COSL배포	COSL배포.py	개발규약	524
+country/ARE	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	524
+country/ARG	es	native	0	0	0				524
+country/ARM	hy	native	2236	242	28	COSL배포	COSL배포.py	개발규약	524
+country/ASM	sm	native	3436	350	42	COSL배포	COSL배포.py	개발규약	524
+country/ATA	und	native	3438	350	43	COSL배포	COSL배포.py	개발규약	524
+country/ATF	fr	native	0	0	0				524
+country/ATG	en	native	0	0	0				524
+country/AUS	en	native	0	0	0				524
+country/AUT	de	native	0	0	0				524
+country/AZE	az_Latn	native	2004	226	25	COSL배포	COSL배포.py	개발규약	524
+country/BDI	rn	native	3433	349	42	COSL배포	COSL배포.py	개발규약	524
+country/BEL	nl	native	1325	117	12	COSL배포	COSL배포.py	개발규약	524
+country/BEN	fr	native	0	0	0				524
+country/BES	nl	native	1325	117	12	COSL배포	COSL배포.py	개발규약	524
+country/BFA	fr	native	0	0	0				524
+country/BGD	bn	native	2095	217	25	COSL배포	COSL배포.py	개발규약	524
+country/BGR	bg	native	1914	208	23	COSL배포	COSL배포.py	개발규약	524
+country/BHR	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	524
+country/BHS	en	native	0	0	0				524
+country/BIH	bs_Cyrl	native	2597	278	32	COSL배포	COSL배포.py	개발규약	524
+country/BLM	fr	native	0	0	0				524
+country/BLR	be	native	2244	245	27	COSL배포	COSL배포.py	개발규약	524
+country/BLZ	en	native	0	0	0				524
+country/BMU	en	native	0	0	0				524
+country/BOL	es	native	0	0	0				524
+country/BRA	pt	native	1145	0	0	_난수정리			524
+country/BRB	en	native	0	0	0				524
+country/BRN	ms_Latn	native	1774	175	17	COSL배포	COSL배포.py	개발규약	524
+country/BTN	dz	native	3414	344	41	COSL배포	COSL배포.py	개발규약	524
+country/BVT	und	native	3438	350	43	COSL배포	COSL배포.py	개발규약	524
+country/BWA	en	native	0	0	0				524
+country/CAF	fr	native	0	0	0				524
+country/CAN	en	native	0	0	0				524
+country/CCK	en	native	0	0	0				524
+country/CHE	de	native	0	0	0				524
+country/CHL	es	native	0	0	0				524
+country/CHN	zh_Hans	native	0	0	0				524
+country/CIV	fr	native	0	0	0				524
+country/CMR	fr	native	0	0	0				524
+country/COD	fr	native	0	0	0				524
+country/COG	fr	native	0	0	0				524
+country/COK	en	native	0	0	0				524
+country/COL	es	native	0	0	0				524
+country/COM	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	524
+country/CPV	pt	native	1145	0	0	_난수정리			524
+country/CRI	es	native	0	0	0				524
+country/CUB	es	native	0	0	0				524
+country/CUW	pap	native	3433	349	42	COSL배포	COSL배포.py	개발규약	524
+country/CXR	en	native	0	0	0				524
+country/CYM	en	native	0	0	0				524
+country/CYP	el	native	1677	149	20	COSL배포	COSL배포.py	개발규약	524
+country/CZE	cs	native	1361	117	12	COSL배포	COSL배포.py	개발규약	524
+country/DEU	de	native	0	0	0				524
+country/DJI	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	524
+country/DMA	en	native	0	0	0				524
+country/DNK	da	native	1412	127	18	COSL배포	COSL배포.py	개발규약	524
+country/DOM	es	native	0	0	0				524
+country/DZA	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	524
+country/ECU	es	native	0	0	0				524
+country/EGY	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	524
+country/ERI	ti	native	2402	254	27	COSL배포	COSL배포.py	개발규약	524
+country/ESH	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	524
+country/ESP	es	native	0	0	0				524
+country/EST	et	native	1724	186	20	COSL배포	COSL배포.py	개발규약	524
+country/ETH	am	native	2147	234	26	COSL배포	COSL배포.py	개발규약	524
+country/FIN	fi	native	1373	130	13	COSL배포	COSL배포.py	개발규약	524
+country/FJI	en	native	0	0	0				524
+country/FLK	en	native	0	0	0				524
+country/FRA	fr	native	0	0	0				524
+country/FRO	fo	native	3425	344	42	COSL배포	COSL배포.py	개발규약	524
+country/FSM	en	native	0	0	0				524
+country/GAB	fr	native	0	0	0				524
+country/GBR	en	native	0	0	0				524
+country/GEO	ka	native	2198	242	28	COSL배포	COSL배포.py	개발규약	524
+country/GGY	en	native	0	0	0				524
+country/GHA	en	native	0	0	0				524
+country/GIB	en	native	0	0	0				524
+country/GIN	fr	native	0	0	0				524
+country/GLP	fr	native	0	0	0				524
+country/GMB	en	native	0	0	0				524
+country/GNB	pt	native	1145	0	0	_난수정리			524
+country/GNQ	es	native	0	0	0				524
+country/GRC	el	native	1677	149	20	COSL배포	COSL배포.py	개발규약	524
+country/GRD	en	native	0	0	0				524
+country/GRL	kl	native	3435	349	42	COSL배포	COSL배포.py	개발규약	524
+country/GTM	es	native	0	0	0				524
+country/GUF	fr	native	0	0	0				524
+country/GUM	en	native	0	0	0				524
+country/GUY	en	native	0	0	0				524
+country/HKG	zh_Hant	native	0	0	0				524
+country/HMD	und	native	3438	350	43	COSL배포	COSL배포.py	개발규약	524
+country/HND	es	native	0	0	0				524
+country/HRV	hr	native	1767	182	19	COSL배포	COSL배포.py	개발규약	524
+country/HTI	ht	native	3433	349	42	COSL배포	COSL배포.py	개발규약	524
+country/HUN	hu	native	1414	126	17	COSL배포	COSL배포.py	개발규약	524
+country/IDN	id	native	1718	187	16	COSL배포	COSL배포.py	개발규약	524
+country/IMN	en	native	0	0	0				524
+country/IND	hi	native	1841	175	20	COSL배포	COSL배포.py	개발규약	524
+country/IOT	en	native	0	0	0				524
+country/IRL	en	native	0	0	0				524
+country/IRN	fa	native	2071	213	23	COSL배포	COSL배포.py	개발규약	524
+country/IRQ	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	524
+country/ISL	is	native	1857	203	22	COSL배포	COSL배포.py	개발규약	524
+country/ISR	he	native	1692	153	19	COSL배포	COSL배포.py	개발규약	524
+country/ITA	it	native	1173	0	0	_난수정리			524
+country/JAM	en	native	0	0	0				524
+country/JEY	en	native	0	0	0				524
+country/JOR	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	524
+country/JPN	ja	native	0	0	0				524
+country/KAZ	ru	native	1198	0	0	_난수정리			524
+country/KEN	sw	native	2204	242	25	COSL배포	COSL배포.py	개발규약	524
+country/KGZ	ky_Cyrl	native	2363	253	28	COSL배포	COSL배포.py	개발규약	524
+country/KHM	km	native	2139	239	27	COSL배포	COSL배포.py	개발규약	524
+country/KIR	en	native	0	0	0				524
+country/KNA	en	native	0	0	0				524
+country/KOR	ko	native	3534	359	44	COSL배포	COSL배포.py	개발규약	533
+country/KWT	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	524
+country/LAO	lo	native	2154	242	27	COSL배포	COSL배포.py	개발규약	524
+country/LBN	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	524
+country/LBR	en	native	0	0	0				524
+country/LBY	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	524
+country/LCA	en	native	0	0	0				524
+country/LIE	de	native	0	0	0				524
+country/LKA	si	native	2346	251	28	COSL배포	COSL배포.py	개발규약	524
+country/LSO	st	native	3436	349	42	COSL배포	COSL배포.py	개발규약	524
+country/LTU	lt	native	1716	183	20	COSL배포	COSL배포.py	개발규약	524
+country/LUX	fr	native	0	0	0				524
+country/LVA	lv	native	1696	180	20	COSL배포	COSL배포.py	개발규약	524
+country/MAC	zh_Hant	native	0	0	0				524
+country/MAF	fr	native	0	0	0				524
+country/MAR	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	524
+country/MCO	fr	native	0	0	0				524
+country/MDA	ro	native	1698	182	19	COSL배포	COSL배포.py	개발규약	524
+country/MDG	mg	native	3417	345	41	COSL배포	COSL배포.py	개발규약	524
+country/MDV	dv	native	3434	349	42	COSL배포	COSL배포.py	개발규약	524
+country/MEX	es	native	0	0	0				524
+country/MHL	en	native	0	0	0				524
+country/MKD	mk	native	1991	226	24	COSL배포	COSL배포.py	개발규약	524
+country/MLI	fr	native	0	0	0				524
+country/MLT	mt	native	2117	238	25	COSL배포	COSL배포.py	개발규약	524
+country/MMR	my	native	781	0	0	_난수정리			524
+country/MNE	sr_Latn	native	1835	206	23	COSL배포	COSL배포.py	개발규약	524
+country/MNG	mn_Cyrl	native	2363	254	28	COSL배포	COSL배포.py	개발규약	524
+country/MNP	en	native	0	0	0				524
+country/MOZ	pt	native	1145	0	0	_난수정리			524
+country/MRT	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	524
+country/MSR	en	native	0	0	0				524
+country/MTQ	fr	native	0	0	0				524
+country/MUS	en	native	0	0	0				524
+country/MWI	en	native	0	0	0				524
+country/MYS	ms_Latn	native	1774	175	17	COSL배포	COSL배포.py	개발규약	524
+country/MYT	fr	native	0	0	0				524
+country/NAM	en	native	0	0	0				524
+country/NCL	fr	native	0	0	0				524
+country/NER	fr	native	0	0	0				524
+country/NFK	en	native	0	0	0				524
+country/NGA	en	native	0	0	0				524
+country/NIC	es	native	0	0	0				524
+country/NIU	en	native	0	0	0				524
+country/NLD	nl	native	1325	117	12	COSL배포	COSL배포.py	개발규약	524
+country/NOR	nb	native	1419	125	18	COSL배포	COSL배포.py	개발규약	524
+country/NPL	ne	native	2214	226	26	COSL배포	COSL배포.py	개발규약	524
+country/NRU	en	native	0	0	0				524
+country/NZL	en	native	0	0	0				524
+country/OMN	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	524
+country/PAK	ur	native	2160	217	26	COSL배포	COSL배포.py	개발규약	524
+country/PAN	es	native	0	0	0				524
+country/PCN	en	native	0	0	0				524
+country/PER	es	native	0	0	0				524
+country/PHL	en	native	0	0	0				524
+country/PLW	pau	native	3438	350	43	COSL배포	COSL배포.py	개발규약	524
+country/PNG	tpi	native	3433	349	42	COSL배포	COSL배포.py	개발규약	524
+country/POL	pl	native	1344	109	12	COSL배포	COSL배포.py	개발규약	524
+country/PRI	es	native	0	0	0				524
+country/PRK	ko	native	3444	350	44	COSL배포	COSL배포.py	개발규약	524
+country/PRT	pt	native	1145	0	0	_난수정리			524
+country/PRY	gn	native	3432	349	42	COSL배포	COSL배포.py	개발규약	524
+country/PSE	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	524
+country/PYF	fr	native	0	0	0				524
+country/QAT	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	524
+country/REU	fr	native	0	0	0				524
+country/ROU	ro	native	1698	182	19	COSL배포	COSL배포.py	개발규약	524
+country/RUS	ru	native	1198	0	0	_난수정리			524
+country/RWA	rw	native	2390	254	27	COSL배포	COSL배포.py	개발규약	524
+country/SAU	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	524
+country/SDN	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	524
+country/SEN	wo	native	2345	249	28	COSL배포	COSL배포.py	개발규약	524
+country/SGP	en	native	0	0	0				524
+country/SGS	und	native	3438	350	43	COSL배포	COSL배포.py	개발규약	524
+country/SHN	en	native	0	0	0				524
+country/SJM	nb	native	1419	125	18	COSL배포	COSL배포.py	개발규약	524
+country/SLB	en	native	0	0	0				524
+country/SLE	en	native	0	0	0				524
+country/SLV	es	native	0	0	0				524
+country/SMR	it	native	1173	0	0	_난수정리			524
+country/SOM	so	native	3432	349	42	COSL배포	COSL배포.py	개발규약	524
+country/SPM	fr	native	0	0	0				524
+country/SRB	sr_Cyrl	native	2005	229	27	COSL배포	COSL배포.py	개발규약	524
+country/SSD	en	native	0	0	0				524
+country/STP	pt	native	1145	0	0	_난수정리			524
+country/SUR	nl	native	1325	117	12	COSL배포	COSL배포.py	개발규약	524
+country/SVK	sk	native	1630	157	20	COSL배포	COSL배포.py	개발규약	524
+country/SVN	sl	native	1689	152	21	COSL배포	COSL배포.py	개발규약	524
+country/SWE	sv	native	1305	118	12	COSL배포	COSL배포.py	개발규약	524
+country/SWZ	en	native	0	0	0				524
+country/SXM	en	native	0	0	0				524
+country/SYC	fr	native	0	0	0				524
+country/SYR	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	524
+country/TCA	en	native	0	0	0				524
+country/TCD	fr	native	0	0	0				524
+country/TGO	fr	native	0	0	0				524
+country/THA	th	native	1810	167	23	COSL배포	COSL배포.py	개발규약	524
+country/TJK	tg_Cyrl	native	2376	255	28	COSL배포	COSL배포.py	개발규약	524
+country/TKL	en	native	0	0	0				524
+country/TKM	tk_Latn	native	2363	254	28	COSL배포	COSL배포.py	개발규약	524
+country/TLS	pt	native	1145	0	0	_난수정리			524
+country/TON	to	native	3432	349	42	COSL배포	COSL배포.py	개발규약	524
+country/TTO	en	native	0	0	0				524
+country/TUN	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	524
+country/TUR	tr	native	1363	113	12	COSL배포	COSL배포.py	개발규약	524
+country/TUV	tvl	native	3438	350	43	COSL배포	COSL배포.py	개발규약	524
+country/TWN	zh_Hant	native	0	0	0				524
+country/TZA	sw	native	2204	242	25	COSL배포	COSL배포.py	개발규약	524
+country/UGA	sw	native	2204	242	25	COSL배포	COSL배포.py	개발규약	524
+country/UKR	uk	native	1857	185	18	COSL배포	COSL배포.py	개발규약	524
+country/UMI	en	native	0	0	0				524
+country/URY	es	native	0	0	0				524
+country/USA	en	native	0	0	0				524
+country/UZB	uz_Latn	native	2062	233	27	COSL배포	COSL배포.py	개발규약	524
+country/VAT	it	native	1173	0	0	_난수정리			524
+country/VCT	en	native	0	0	0				524
+country/VEN	es	native	0	0	0				524
+country/VGB	en	native	0	0	0				524
+country/VIR	en	native	0	0	0				524
+country/VNM	vi	native	0	0	0				524
+country/VUT	bi	native	3438	350	43	COSL배포	COSL배포.py	개발규약	524
+country/WLF	fr	native	0	0	0				524
+country/WSM	sm	native	3436	350	42	COSL배포	COSL배포.py	개발규약	524
+country/YEM	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	524
+country/ZAF	en	native	0	0	0				524
+country/ZMB	en	native	0	0	0				524
+country/ZWE	sn	native	3430	349	42	COSL배포	COSL배포.py	개발규약	524
+country/ABW/en	en	native	0	0	0				525
+country/ABW/nl	nl	native	1325	117	12	COSL배포	COSL배포.py	개발규약	525
+country/ABW/pap	pap	native	3426	347	40	COSL배포	COSL배포.py	개발규약	525
+country/AFG/bgn	bgn	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/AFG/fa	fa	native	2071	213	23	COSL배포	COSL배포.py	개발규약	525
+country/AFG/haz	haz	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/AFG/kaa	kaa	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/AFG/kk_Arab	kk_Arab	native	3431	348	42	COSL배포	COSL배포.py	개발규약	525
+country/AFG/prd	prd	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/AFG/ps	ps	native	2902	299	33	COSL배포	COSL배포.py	개발규약	525
+country/AFG/tk	tk	native	2363	254	28	COSL배포	COSL배포.py	개발규약	525
+country/AFG/ug	ug	native	2255	242	28	COSL배포	COSL배포.py	개발규약	525
+country/AFG/uz_Arab	uz_Arab	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/AGO/kmb	kmb	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/AGO/ln	ln	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/AGO/pt	pt	native	1145	0	0	_난수정리			525
+country/AGO/umb	umb	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/AIA/en	en	native	0	0	0				525
+country/ALA/sv	sv	native	1305	118	12	COSL배포	COSL배포.py	개발규약	525
+country/ALB/el	el	native	1677	149	20	COSL배포	COSL배포.py	개발규약	525
+country/ALB/mk	mk	native	1991	226	24	COSL배포	COSL배포.py	개발규약	525
+country/ALB/sq	sq	native	1978	228	25	COSL배포	COSL배포.py	개발규약	525
+country/AND/ca	ca	native	1895	207	23	COSL배포	COSL배포.py	개발규약	525
+country/AND/es	es	native	0	0	0				525
+country/AND/fr	fr	native	0	0	0				525
+country/ARE/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/ARE/bal	bal	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/ARE/en	en	native	0	0	0				525
+country/ARE/fa	fa	native	2071	213	23	COSL배포	COSL배포.py	개발규약	525
+country/ARE/ml	ml	native	2056	226	27	COSL배포	COSL배포.py	개발규약	525
+country/ARE/ps	ps	native	2902	299	33	COSL배포	COSL배포.py	개발규약	525
+country/ARG/cy	cy	native	2009	224	25	COSL배포	COSL배포.py	개발규약	525
+country/ARG/en	en	native	0	0	0				525
+country/ARG/es	es	native	0	0	0				525
+country/ARG/gn	gn	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/ARM/az	az	native	2004	226	25	COSL배포	COSL배포.py	개발규약	525
+country/ARM/hy	hy	native	2236	242	28	COSL배포	COSL배포.py	개발규약	525
+country/ARM/ku	ku	native	3417	345	42	COSL배포	COSL배포.py	개발규약	525
+country/ARM/ku_Cyrl	ku_Cyrl	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/ARM/ru	ru	native	1198	0	0	_난수정리			525
+country/ASM/en	en	native	0	0	0				525
+country/ASM/sm	sm	native	3436	350	42	COSL배포	COSL배포.py	개발규약	525
+country/ATA/und	und	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/ATF/fr	fr	native	0	0	0				525
+country/ATG/en	en	native	0	0	0				525
+country/ATG/pt	pt	native	1145	0	0	_난수정리			525
+country/AUS/en	en	native	0	0	0				525
+country/AUS/hnj	hnj	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/AUS/it	it	native	1173	0	0	_난수정리			525
+country/AUS/wbp	wbp	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/AUS/zh_Hant	zh_Hant	native	0	0	0				525
+country/AUT/bar	bar	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/AUT/de	de	native	0	0	0				525
+country/AUT/en	en	native	0	0	0				525
+country/AUT/fr	fr	native	0	0	0				525
+country/AUT/hr	hr	native	1767	182	19	COSL배포	COSL배포.py	개발규약	525
+country/AUT/hu	hu	native	1414	126	17	COSL배포	COSL배포.py	개발규약	525
+country/AUT/it	it	native	1173	0	0	_난수정리			525
+country/AUT/sl	sl	native	1689	152	21	COSL배포	COSL배포.py	개발규약	525
+country/AZE/az	az	native	2004	226	25	COSL배포	COSL배포.py	개발규약	525
+country/AZE/az_Cyrl	az_Cyrl	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/AZE/ku	ku	native	3417	345	42	COSL배포	COSL배포.py	개발규약	525
+country/AZE/ku_Cyrl	ku_Cyrl	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/AZE/tkr	tkr	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/AZE/tly	tly	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/AZE/ttt	ttt	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/BDI/en	en	native	0	0	0				525
+country/BDI/fr	fr	native	0	0	0				525
+country/BDI/rn	rn	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/BDI/sw	sw	native	2204	242	25	COSL배포	COSL배포.py	개발규약	525
+country/BEL/de	de	native	0	0	0				525
+country/BEL/en	en	native	0	0	0				525
+country/BEL/fr	fr	native	0	0	0				525
+country/BEL/nl	nl	native	1325	117	12	COSL배포	COSL배포.py	개발규약	525
+country/BEL/vls	vls	native	3437	350	42	COSL배포	COSL배포.py	개발규약	525
+country/BEL/wa	wa	native	3413	343	41	COSL배포	COSL배포.py	개발규약	525
+country/BEN/blo	blo	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/BEN/fon	fon	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/BEN/fr	fr	native	0	0	0				525
+country/BEN/yo	yo	native	2339	250	28	COSL배포	COSL배포.py	개발규약	525
+country/BES/nl	nl	native	1325	117	12	COSL배포	COSL배포.py	개발규약	525
+country/BES/pap	pap	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/BFA/dyu	dyu	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/BFA/ff	ff	native	2730	290	33	COSL배포	COSL배포.py	개발규약	525
+country/BFA/ff_Adlm	ff_Adlm	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/BFA/fr	fr	native	0	0	0				525
+country/BFA/mos	mos	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/BGD/bn	bn	native	2095	217	25	COSL배포	COSL배포.py	개발규약	525
+country/BGD/ccp	ccp	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/BGD/en	en	native	0	0	0				525
+country/BGD/grt	grt	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/BGD/mni	mni	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/BGD/mro	mro	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/BGD/my	my	native	781	0	0	_난수정리			525
+country/BGD/rhg	rhg	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/BGD/rkt	rkt	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/BGD/syl	syl	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/BGR/bg	bg	native	1914	208	23	COSL배포	COSL배포.py	개발규약	525
+country/BGR/de	de	native	0	0	0				525
+country/BGR/en	en	native	0	0	0				525
+country/BGR/ru	ru	native	1198	0	0	_난수정리			525
+country/BGR/tr	tr	native	1363	113	12	COSL배포	COSL배포.py	개발규약	525
+country/BHR/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/BHR/ml	ml	native	2056	226	27	COSL배포	COSL배포.py	개발규약	525
+country/BHS/en	en	native	0	0	0				525
+country/BIH/bs	bs	native	1936	220	26	COSL배포	COSL배포.py	개발규약	525
+country/BIH/bs_Cyrl	bs_Cyrl	native	2597	278	32	COSL배포	COSL배포.py	개발규약	525
+country/BIH/en	en	native	0	0	0				525
+country/BIH/hr	hr	native	1767	182	19	COSL배포	COSL배포.py	개발규약	525
+country/BIH/sr	sr	native	3408	341	42	COSL배포	COSL배포.py	개발규약	525
+country/BIH/sr_Latn	sr_Latn	native	1835	206	23	COSL배포	COSL배포.py	개발규약	525
+country/BLM/fr	fr	native	0	0	0				525
+country/BLR/be	be	native	2244	245	27	COSL배포	COSL배포.py	개발규약	525
+country/BLR/ru	ru	native	1198	0	0	_난수정리			525
+country/BLZ/bzj	bzj	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/BLZ/cab	cab	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/BLZ/en	en	native	0	0	0				525
+country/BLZ/es	es	native	0	0	0				525
+country/BLZ/kek	kek	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/BLZ/mop	mop	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/BMU/en	en	native	0	0	0				525
+country/BOL/aro	aro	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/BOL/ay	ay	native	3435	349	43	COSL배포	COSL배포.py	개발규약	525
+country/BOL/es	es	native	0	0	0				525
+country/BOL/gn	gn	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/BOL/qu	qu	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/BRA/de	de	native	0	0	0				525
+country/BRA/en	en	native	0	0	0				525
+country/BRA/es	es	native	0	0	0				525
+country/BRA/gub	gub	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/BRA/it	it	native	1173	0	0	_난수정리			525
+country/BRA/ja	ja	native	0	0	0				525
+country/BRA/kgp	kgp	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/BRA/ko	ko	native	3444	350	44	COSL배포	COSL배포.py	개발규약	525
+country/BRA/pt	pt	native	1145	0	0	_난수정리			525
+country/BRA/vec	vec	native	3432	350	42	COSL배포	COSL배포.py	개발규약	525
+country/BRA/xav	xav	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/BRA/yrl	yrl	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/BRB/en	en	native	0	0	0				525
+country/BRN/en	en	native	0	0	0				525
+country/BRN/ms	ms	native	1774	175	17	COSL배포	COSL배포.py	개발규약	525
+country/BRN/ms_Arab	ms_Arab	native	3430	348	42	COSL배포	COSL배포.py	개발규약	525
+country/BRN/zh_Hant	zh_Hant	native	0	0	0				525
+country/BTN/dz	dz	native	3414	344	41	COSL배포	COSL배포.py	개발규약	525
+country/BTN/en	en	native	0	0	0				525
+country/BTN/lep	lep	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/BTN/ne	ne	native	2214	226	26	COSL배포	COSL배포.py	개발규약	525
+country/BTN/tsj	tsj	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/BVT/no	no	native	3436	350	43	COSL배포	COSL배포.py	개발규약	525
+country/BWA/af	af	native	2017	225	25	COSL배포	COSL배포.py	개발규약	525
+country/BWA/en	en	native	0	0	0				525
+country/BWA/tn	tn	native	2329	252	28	COSL배포	COSL배포.py	개발규약	525
+country/CAF/fr	fr	native	0	0	0				525
+country/CAF/ln	ln	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/CAF/sg	sg	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/CAN/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/CAN/atj	atj	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/CAN/bla	bla	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CAN/bn	bn	native	2095	217	25	COSL배포	COSL배포.py	개발규약	525
+country/CAN/chp	chp	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CAN/clc	clc	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CAN/cr	cr	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CAN/crg	crg	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CAN/crk	crk	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CAN/crl	crl	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CAN/csw	csw	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CAN/dak	dak	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CAN/de	de	native	0	0	0				525
+country/CAN/den	den	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CAN/dgr	dgr	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CAN/el	el	native	1677	149	20	COSL배포	COSL배포.py	개발규약	525
+country/CAN/en	en	native	0	0	0				525
+country/CAN/es	es	native	0	0	0				525
+country/CAN/fa	fa	native	2071	213	23	COSL배포	COSL배포.py	개발규약	525
+country/CAN/fil	fil	native	1993	227	25	COSL배포	COSL배포.py	개발규약	525
+country/CAN/fr	fr	native	0	0	0				525
+country/CAN/gu	gu	native	2191	239	27	COSL배포	COSL배포.py	개발규약	525
+country/CAN/gwi	gwi	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CAN/hi	hi	native	1841	175	20	COSL배포	COSL배포.py	개발규약	525
+country/CAN/hr	hr	native	1767	182	19	COSL배포	COSL배포.py	개발규약	525
+country/CAN/hu	hu	native	1414	126	17	COSL배포	COSL배포.py	개발규약	525
+country/CAN/hur	hur	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CAN/it	it	native	1173	0	0	_난수정리			525
+country/CAN/iu	iu	native	2625	285	32	COSL배포	COSL배포.py	개발규약	525
+country/CAN/iu_Latn	iu_Latn	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CAN/ja	ja	native	0	0	0				525
+country/CAN/ko	ko	native	3444	350	44	COSL배포	COSL배포.py	개발규약	525
+country/CAN/kwk	kwk	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CAN/lil	lil	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CAN/mic	mic	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CAN/moe	moe	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CAN/moh	moh	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CAN/nl	nl	native	1325	117	12	COSL배포	COSL배포.py	개발규약	525
+country/CAN/nsk	nsk	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CAN/oj	oj	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CAN/ojs	ojs	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CAN/ojw	ojw	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CAN/oka	oka	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CAN/pa	pa	native	2237	241	27	COSL배포	COSL배포.py	개발규약	525
+country/CAN/pdt	pdt	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/CAN/pl	pl	native	1344	109	12	COSL배포	COSL배포.py	개발규약	525
+country/CAN/pqm	pqm	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CAN/pt	pt	native	1145	0	0	_난수정리			525
+country/CAN/ro	ro	native	1698	182	19	COSL배포	COSL배포.py	개발규약	525
+country/CAN/ru	ru	native	1198	0	0	_난수정리			525
+country/CAN/so	so	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/CAN/sr	sr	native	3408	341	42	COSL배포	COSL배포.py	개발규약	525
+country/CAN/ta	ta	native	2056	226	26	COSL배포	COSL배포.py	개발규약	525
+country/CAN/tr	tr	native	1363	113	12	COSL배포	COSL배포.py	개발규약	525
+country/CAN/uk	uk	native	1857	185	18	COSL배포	COSL배포.py	개발규약	525
+country/CAN/ur	ur	native	2160	217	26	COSL배포	COSL배포.py	개발규약	525
+country/CAN/vi	vi	native	0	0	0				525
+country/CAN/war	war	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/CAN/yue	yue	native	3436	348	43	COSL배포	COSL배포.py	개발규약	525
+country/CAN/zh	zh	native	0	0	0				525
+country/CCK/en	en	native	0	0	0				525
+country/CCK/ms_Arab	ms_Arab	native	3430	348	42	COSL배포	COSL배포.py	개발규약	525
+country/CHE/de	de	native	0	0	0				525
+country/CHE/en	en	native	0	0	0				525
+country/CHE/fr	fr	native	0	0	0				525
+country/CHE/gsw	gsw	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/CHE/it	it	native	1173	0	0	_난수정리			525
+country/CHE/lmo	lmo	native	3431	350	42	COSL배포	COSL배포.py	개발규약	525
+country/CHE/pt	pt	native	1145	0	0	_난수정리			525
+country/CHE/rm	rm	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/CHE/rmo	rmo	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CHE/wae	wae	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CHL/arn	arn	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/CHL/en	en	native	0	0	0				525
+country/CHL/es	es	native	0	0	0				525
+country/CHN/bo	bo	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/CHN/en	en	native	0	0	0				525
+country/CHN/gan	gan	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CHN/hak	hak	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CHN/hnj	hnj	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CHN/hsn	hsn	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/CHN/ii	ii	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CHN/khb	khb	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CHN/kk_Arab	kk_Arab	native	3431	348	42	COSL배포	COSL배포.py	개발규약	525
+country/CHN/ko	ko	native	3444	350	44	COSL배포	COSL배포.py	개발규약	525
+country/CHN/ky_Arab	ky_Arab	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CHN/lcp	lcp	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CHN/lis	lis	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CHN/lzh	lzh	native	3430	348	42	COSL배포	COSL배포.py	개발규약	525
+country/CHN/mn_Mong	mn_Mong	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CHN/mww	mww	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CHN/nan	nan	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CHN/nxq	nxq	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CHN/ru	ru	native	1198	0	0	_난수정리			525
+country/CHN/stu_Tale	stu_Tale	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CHN/tdd	tdd	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/CHN/ug	ug	native	2255	242	28	COSL배포	COSL배포.py	개발규약	525
+country/CHN/uz_Cyrl	uz_Cyrl	native	3417	343	42	COSL배포	COSL배포.py	개발규약	525
+country/CHN/vi	vi	native	0	0	0				525
+country/CHN/wuu	wuu	native	3437	349	43	COSL배포	COSL배포.py	개발규약	525
+country/CHN/yue	yue	native	3436	348	43	COSL배포	COSL배포.py	개발규약	525
+country/CHN/yue_Hans	yue_Hans	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CHN/za	za	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/CHN/zh	zh	native	0	0	0				525
+country/CIV/bci	bci	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/CIV/bqv	bqv	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CIV/dnj	dnj	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CIV/fr	fr	native	0	0	0				525
+country/CIV/kfo	kfo	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CIV/sef	sef	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CMR/agq	agq	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CMR/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/CMR/bas	bas	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CMR/bax	bax	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CMR/bbj	bbj	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CMR/bfd	bfd	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CMR/bkm	bkm	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CMR/bss	bss	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CMR/bum	bum	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CMR/byv	byv	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CMR/dua	dua	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/CMR/en	en	native	0	0	0				525
+country/CMR/ewo	ewo	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CMR/ff	ff	native	2730	290	33	COSL배포	COSL배포.py	개발규약	525
+country/CMR/ff_Adlm	ff_Adlm	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CMR/fr	fr	native	0	0	0				525
+country/CMR/ha_Arab	ha_Arab	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CMR/jgo	jgo	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CMR/ken	ken	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CMR/kkj	kkj	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CMR/ksf	ksf	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CMR/maf	maf	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CMR/mgo	mgo	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CMR/mua	mua	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CMR/nmg	nmg	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CMR/nnh	nnh	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CMR/yav	yav	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CMR/ybb	ybb	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/COD/fr	fr	native	0	0	0				525
+country/COD/kg	kg	native	3430	348	42	COSL배포	COSL배포.py	개발규약	525
+country/COD/ln	ln	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/COD/lol	lol	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/COD/lu	lu	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/COD/lua	lua	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/COD/rw	rw	native	2390	254	27	COSL배포	COSL배포.py	개발규약	525
+country/COD/sw	sw	native	2204	242	25	COSL배포	COSL배포.py	개발규약	525
+country/COG/fr	fr	native	0	0	0				525
+country/COG/ln	ln	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/COK/en	en	native	0	0	0				525
+country/COL/es	es	native	0	0	0				525
+country/COL/guc	guc	native	2914	302	33	COSL배포	COSL배포.py	개발규약	525
+country/COL/yrl	yrl	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/COM/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/COM/fr	fr	native	0	0	0				525
+country/COM/wni	wni	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/COM/zdj	zdj	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CPV/kea	kea	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/CPV/pt	pt	native	1145	0	0	_난수정리			525
+country/CRI/es	es	native	0	0	0				525
+country/CUB/es	es	native	0	0	0				525
+country/CUW/es	es	native	0	0	0				525
+country/CUW/nl	nl	native	1325	117	12	COSL배포	COSL배포.py	개발규약	525
+country/CUW/pap	pap	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/CXR/en	en	native	0	0	0				525
+country/CYM/en	en	native	0	0	0				525
+country/CYP/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/CYP/ecy	ecy	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/CYP/el	el	native	1677	149	20	COSL배포	COSL배포.py	개발규약	525
+country/CYP/en	en	native	0	0	0				525
+country/CYP/fr	fr	native	0	0	0				525
+country/CYP/hy	hy	native	2236	242	28	COSL배포	COSL배포.py	개발규약	525
+country/CYP/tr	tr	native	1363	113	12	COSL배포	COSL배포.py	개발규약	525
+country/CZE/cs	cs	native	1361	117	12	COSL배포	COSL배포.py	개발규약	525
+country/CZE/de	de	native	0	0	0				525
+country/CZE/en	en	native	0	0	0				525
+country/CZE/pl	pl	native	1344	109	12	COSL배포	COSL배포.py	개발규약	525
+country/CZE/sk	sk	native	1630	157	20	COSL배포	COSL배포.py	개발규약	525
+country/DEU/bar	bar	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/DEU/da	da	native	1412	127	18	COSL배포	COSL배포.py	개발규약	525
+country/DEU/de	de	native	0	0	0				525
+country/DEU/dsb	dsb	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/DEU/el	el	native	1677	149	20	COSL배포	COSL배포.py	개발규약	525
+country/DEU/en	en	native	0	0	0				525
+country/DEU/es	es	native	0	0	0				525
+country/DEU/fr	fr	native	0	0	0				525
+country/DEU/frr	frr	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/DEU/frs	frs	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/DEU/gsw	gsw	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/DEU/hr	hr	native	1767	182	19	COSL배포	COSL배포.py	개발규약	525
+country/DEU/hsb	hsb	native	3424	349	42	COSL배포	COSL배포.py	개발규약	525
+country/DEU/it	it	native	1173	0	0	_난수정리			525
+country/DEU/ksh	ksh	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/DEU/ku	ku	native	3417	345	42	COSL배포	COSL배포.py	개발규약	525
+country/DEU/nds	nds	native	3409	342	41	COSL배포	COSL배포.py	개발규약	525
+country/DEU/nl	nl	native	1325	117	12	COSL배포	COSL배포.py	개발규약	525
+country/DEU/pfl	pfl	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/DEU/pl	pl	native	1344	109	12	COSL배포	COSL배포.py	개발규약	525
+country/DEU/ru	ru	native	1198	0	0	_난수정리			525
+country/DEU/stq	stq	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/DEU/swg	swg	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/DEU/tr	tr	native	1363	113	12	COSL배포	COSL배포.py	개발규약	525
+country/DEU/vmf	vmf	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/DJI/aa	aa	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/DJI/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/DJI/fr	fr	native	0	0	0				525
+country/DJI/so	so	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/DMA/en	en	native	0	0	0				525
+country/DNK/da	da	native	1412	127	18	COSL배포	COSL배포.py	개발규약	525
+country/DNK/de	de	native	0	0	0				525
+country/DNK/en	en	native	0	0	0				525
+country/DNK/fo	fo	native	3425	344	42	COSL배포	COSL배포.py	개발규약	525
+country/DNK/jut	jut	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/DNK/kl	kl	native	3435	349	42	COSL배포	COSL배포.py	개발규약	525
+country/DNK/sv	sv	native	1305	118	12	COSL배포	COSL배포.py	개발규약	525
+country/DOM/en	en	native	0	0	0				525
+country/DOM/es	es	native	0	0	0				525
+country/DZA/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/DZA/arq	arq	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/DZA/en	en	native	0	0	0				525
+country/DZA/fr	fr	native	0	0	0				525
+country/DZA/grr	grr	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/DZA/kab	kab	native	3428	347	42	COSL배포	COSL배포.py	개발규약	525
+country/DZA/mey	mey	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/DZA/mzb	mzb	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/ECU/es	es	native	0	0	0				525
+country/ECU/qu	qu	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/ECU/qug	qug	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/EGY/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/EGY/arz	arz	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/EGY/cop	cop	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/EGY/el	el	native	1677	149	20	COSL배포	COSL배포.py	개발규약	525
+country/EGY/en	en	native	0	0	0				525
+country/ERI/aa	aa	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/ERI/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/ERI/byn	byn	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/ERI/en	en	native	0	0	0				525
+country/ERI/ssy	ssy	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/ERI/ti	ti	native	2402	254	27	COSL배포	COSL배포.py	개발규약	525
+country/ERI/tig	tig	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/ESH/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/ESH/mey	mey	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/ESP/an	an	native	3431	348	42	COSL배포	COSL배포.py	개발규약	525
+country/ESP/ast	ast	native	3408	342	41	COSL배포	COSL배포.py	개발규약	525
+country/ESP/ca	ca	native	1895	207	23	COSL배포	COSL배포.py	개발규약	525
+country/ESP/en	en	native	0	0	0				525
+country/ESP/es	es	native	0	0	0				525
+country/ESP/eu	eu	native	2014	224	24	COSL배포	COSL배포.py	개발규약	525
+country/ESP/ext	ext	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/ESP/gl	gl	native	1987	223	24	COSL배포	COSL배포.py	개발규약	525
+country/ESP/oc	oc	native	3410	342	41	COSL배포	COSL배포.py	개발규약	525
+country/EST/en	en	native	0	0	0				525
+country/EST/et	et	native	1724	186	20	COSL배포	COSL배포.py	개발규약	525
+country/EST/fi	fi	native	1373	130	13	COSL배포	COSL배포.py	개발규약	525
+country/EST/ie	ie	native	3428	347	42	COSL배포	COSL배포.py	개발규약	525
+country/EST/ru	ru	native	1198	0	0	_난수정리			525
+country/EST/vro	vro	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/ETH/aa	aa	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/ETH/am	am	native	2147	234	26	COSL배포	COSL배포.py	개발규약	525
+country/ETH/en	en	native	0	0	0				525
+country/ETH/gez	gez	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/ETH/om	om	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/ETH/sid	sid	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/ETH/so	so	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/ETH/ti	ti	native	2402	254	27	COSL배포	COSL배포.py	개발규약	525
+country/ETH/wal	wal	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/FIN/de	de	native	0	0	0				525
+country/FIN/en	en	native	0	0	0				525
+country/FIN/et	et	native	1724	186	20	COSL배포	COSL배포.py	개발규약	525
+country/FIN/fi	fi	native	1373	130	13	COSL배포	COSL배포.py	개발규약	525
+country/FIN/rmf	rmf	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/FIN/ru	ru	native	1198	0	0	_난수정리			525
+country/FIN/se	se	native	3419	349	41	COSL배포	COSL배포.py	개발규약	525
+country/FIN/smn	smn	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/FIN/sms	sms	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/FIN/sv	sv	native	1305	118	12	COSL배포	COSL배포.py	개발규약	525
+country/FJI/en	en	native	0	0	0				525
+country/FJI/fj	fj	native	3436	350	42	COSL배포	COSL배포.py	개발규약	525
+country/FJI/hi	hi	native	1841	175	20	COSL배포	COSL배포.py	개발규약	525
+country/FJI/hif	hif	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/FJI/rtm	rtm	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/FLK/en	en	native	0	0	0				525
+country/FRA/br	br	native	3410	342	41	COSL배포	COSL배포.py	개발규약	525
+country/FRA/ca	ca	native	1895	207	23	COSL배포	COSL배포.py	개발규약	525
+country/FRA/co	co	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/FRA/de	de	native	0	0	0				525
+country/FRA/en	en	native	0	0	0				525
+country/FRA/es	es	native	0	0	0				525
+country/FRA/eu	eu	native	2014	224	24	COSL배포	COSL배포.py	개발규약	525
+country/FRA/fr	fr	native	0	0	0				525
+country/FRA/frp	frp	native	3426	346	42	COSL배포	COSL배포.py	개발규약	525
+country/FRA/gsw	gsw	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/FRA/hnj	hnj	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/FRA/ia	ia	native	3418	347	41	COSL배포	COSL배포.py	개발규약	525
+country/FRA/it	it	native	1173	0	0	_난수정리			525
+country/FRA/mww	mww	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/FRA/nl	nl	native	1325	117	12	COSL배포	COSL배포.py	개발규약	525
+country/FRA/oc	oc	native	3410	342	41	COSL배포	COSL배포.py	개발규약	525
+country/FRA/pcd	pcd	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/FRA/pt	pt	native	1145	0	0	_난수정리			525
+country/FRO/fo	fo	native	3425	344	42	COSL배포	COSL배포.py	개발규약	525
+country/FSM/chk	chk	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/FSM/en	en	native	0	0	0				525
+country/FSM/kos	kos	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/FSM/pon	pon	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/FSM/uli	uli	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/FSM/yap	yap	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GAB/fr	fr	native	0	0	0				525
+country/GAB/puu	puu	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GBR/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/GBR/bn	bn	native	2095	217	25	COSL배포	COSL배포.py	개발규약	525
+country/GBR/cy	cy	native	2009	224	25	COSL배포	COSL배포.py	개발규약	525
+country/GBR/de	de	native	0	0	0				525
+country/GBR/en	en	native	0	0	0				525
+country/GBR/en_Shaw	en_Shaw	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GBR/es	es	native	0	0	0				525
+country/GBR/fr	fr	native	0	0	0				525
+country/GBR/ga	ga	native	2023	221	23	COSL배포	COSL배포.py	개발규약	525
+country/GBR/gd	gd	native	2125	241	26	COSL배포	COSL배포.py	개발규약	525
+country/GBR/gu	gu	native	2191	239	27	COSL배포	COSL배포.py	개발규약	525
+country/GBR/it	it	native	1173	0	0	_난수정리			525
+country/GBR/kw	kw	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/GBR/lt	lt	native	1716	183	20	COSL배포	COSL배포.py	개발규약	525
+country/GBR/pa	pa	native	2237	241	27	COSL배포	COSL배포.py	개발규약	525
+country/GBR/pi	pi	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GBR/pl	pl	native	1344	109	12	COSL배포	COSL배포.py	개발규약	525
+country/GBR/pt	pt	native	1145	0	0	_난수정리			525
+country/GBR/ro	ro	native	1698	182	19	COSL배포	COSL배포.py	개발규약	525
+country/GBR/sco	sco	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/GBR/so	so	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/GBR/ta	ta	native	2056	226	26	COSL배포	COSL배포.py	개발규약	525
+country/GBR/tr	tr	native	1363	113	12	COSL배포	COSL배포.py	개발규약	525
+country/GBR/ur	ur	native	2160	217	26	COSL배포	COSL배포.py	개발규약	525
+country/GBR/zh_Hant	zh_Hant	native	0	0	0				525
+country/GEO/ab	ab	native	3428	347	42	COSL배포	COSL배포.py	개발규약	525
+country/GEO/hy	hy	native	2236	242	28	COSL배포	COSL배포.py	개발규약	525
+country/GEO/ka	ka	native	2198	242	28	COSL배포	COSL배포.py	개발규약	525
+country/GEO/ku_Cyrl	ku_Cyrl	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GEO/lzz_Geor	lzz_Geor	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GEO/os	os	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/GEO/ru	ru	native	1198	0	0	_난수정리			525
+country/GEO/xmf	xmf	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/GGY/en	en	native	0	0	0				525
+country/GHA/abr	abr	native	3437	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GHA/ada	ada	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GHA/ak	ak	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GHA/ee	ee	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/GHA/en	en	native	0	0	0				525
+country/GHA/ff	ff	native	2730	290	33	COSL배포	COSL배포.py	개발규약	525
+country/GHA/ff_Adlm	ff_Adlm	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GHA/gaa	gaa	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/GHA/gur	gur	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/GHA/ha	ha	native	2231	244	27	COSL배포	COSL배포.py	개발규약	525
+country/GHA/nzi	nzi	native	3437	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GHA/saf	saf	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GIB/en	en	native	0	0	0				525
+country/GIB/es	es	native	0	0	0				525
+country/GIN/ff	ff	native	2730	290	33	COSL배포	COSL배포.py	개발규약	525
+country/GIN/ff_Adlm	ff_Adlm	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GIN/fr	fr	native	0	0	0				525
+country/GIN/kpe	kpe	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GIN/man	man	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GIN/man_Nkoo	man_Nkoo	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GIN/nqo	nqo	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/GIN/sus	sus	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GLP/fr	fr	native	0	0	0				525
+country/GMB/en	en	native	0	0	0				525
+country/GMB/ff	ff	native	2730	290	33	COSL배포	COSL배포.py	개발규약	525
+country/GMB/ff_Adlm	ff_Adlm	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GMB/man	man	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GMB/man_Nkoo	man_Nkoo	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GNB/ff	ff	native	2730	290	33	COSL배포	COSL배포.py	개발규약	525
+country/GNB/ff_Adlm	ff_Adlm	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GNB/fr	fr	native	0	0	0				525
+country/GNB/knf	knf	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GNB/pt	pt	native	1145	0	0	_난수정리			525
+country/GNQ/bvb	bvb	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GNQ/es	es	native	0	0	0				525
+country/GNQ/fan	fan	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GNQ/fr	fr	native	0	0	0				525
+country/GNQ/pt	pt	native	1145	0	0	_난수정리			525
+country/GRC/bg	bg	native	1914	208	23	COSL배포	COSL배포.py	개발규약	525
+country/GRC/de	de	native	0	0	0				525
+country/GRC/el	el	native	1677	149	20	COSL배포	COSL배포.py	개발규약	525
+country/GRC/en	en	native	0	0	0				525
+country/GRC/fr	fr	native	0	0	0				525
+country/GRC/gmy	gmy	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GRC/grc	grc	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/GRC/mk	mk	native	1991	226	24	COSL배포	COSL배포.py	개발규약	525
+country/GRC/pnt	pnt	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/GRC/sq	sq	native	1978	228	25	COSL배포	COSL배포.py	개발규약	525
+country/GRC/tr	tr	native	1363	113	12	COSL배포	COSL배포.py	개발규약	525
+country/GRC/tsd	tsd	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GRD/en	en	native	0	0	0				525
+country/GRL/da	da	native	1412	127	18	COSL배포	COSL배포.py	개발규약	525
+country/GRL/kl	kl	native	3435	349	42	COSL배포	COSL배포.py	개발규약	525
+country/GTM/acr	acr	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GTM/agu	agu	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GTM/caa	caa	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GTM/cab	cab	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GTM/cac	cac	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GTM/cak	cak	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GTM/ckz	ckz	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GTM/en	en	native	0	0	0				525
+country/GTM/es	es	native	0	0	0				525
+country/GTM/itz	itz	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GTM/ixl	ixl	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GTM/jac	jac	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GTM/kek	kek	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GTM/kjb	kjb	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GTM/knj	knj	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GTM/mam	mam	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GTM/mop	mop	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GTM/poc	poc	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GTM/poh	poh	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GTM/quc	quc	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GTM/qum	qum	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GTM/quv	quv	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GTM/ttc	ttc	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GTM/tzj	tzj	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GTM/usp	usp	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GTM/xin	xin	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GUF/fr	fr	native	0	0	0				525
+country/GUF/gcr	gcr	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/GUF/hnj	hnj	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/GUF/zh_Hant	zh_Hant	native	0	0	0				525
+country/GUM/ch	ch	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/GUM/en	en	native	0	0	0				525
+country/GUY/en	en	native	0	0	0				525
+country/HKG/en	en	native	0	0	0				525
+country/HKG/yue	yue	native	3436	348	43	COSL배포	COSL배포.py	개발규약	525
+country/HKG/zh	zh	native	0	0	0				525
+country/HKG/zh_Hant	zh_Hant	native	0	0	0				525
+country/HMD/und	und	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/HND/cab	cab	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/HND/en	en	native	0	0	0				525
+country/HND/es	es	native	0	0	0				525
+country/HRV/en	en	native	0	0	0				525
+country/HRV/hr	hr	native	1767	182	19	COSL배포	COSL배포.py	개발규약	525
+country/HRV/it	it	native	1173	0	0	_난수정리			525
+country/HRV/vec	vec	native	3432	350	42	COSL배포	COSL배포.py	개발규약	525
+country/HTI/fr	fr	native	0	0	0				525
+country/HTI/ht	ht	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/HUN/de	de	native	0	0	0				525
+country/HUN/en	en	native	0	0	0				525
+country/HUN/fr	fr	native	0	0	0				525
+country/HUN/hr	hr	native	1767	182	19	COSL배포	COSL배포.py	개발규약	525
+country/HUN/hu	hu	native	1414	126	17	COSL배포	COSL배포.py	개발규약	525
+country/HUN/ro	ro	native	1698	182	19	COSL배포	COSL배포.py	개발규약	525
+country/HUN/sk	sk	native	1630	157	20	COSL배포	COSL배포.py	개발규약	525
+country/HUN/sl	sl	native	1689	152	21	COSL배포	COSL배포.py	개발규약	525
+country/IDN/ace	ace	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IDN/aoz	aoz	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IDN/ban	ban	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IDN/ban_Bali	ban_Bali	native	3437	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IDN/bbc	bbc	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IDN/bew	bew	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IDN/bjn	bjn	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IDN/bug	bug	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IDN/gay	gay	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IDN/gor	gor	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IDN/id	id	native	1718	187	16	COSL배포	COSL배포.py	개발규약	525
+country/IDN/jv	jv	native	3429	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IDN/kaw	kaw	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IDN/kge	kge	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IDN/kvr	kvr	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IDN/lbw	lbw	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IDN/ljp	ljp	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IDN/mad	mad	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IDN/mak	mak	native	3437	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IDN/mdr	mdr	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IDN/min	min	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IDN/ms	ms	native	1774	175	17	COSL배포	COSL배포.py	개발규약	525
+country/IDN/ms_Arab	ms_Arab	native	3430	348	42	COSL배포	COSL배포.py	개발규약	525
+country/IDN/mwv	mwv	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IDN/nij	nij	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IDN/rej	rej	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IDN/rob	rob	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IDN/sas	sas	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IDN/sly	sly	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IDN/su	su	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IDN/sxn	sxn	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IDN/zh_Hant	zh_Hant	native	0	0	0				525
+country/IMN/en	en	native	0	0	0				525
+country/IMN/gv	gv	native	3431	347	42	COSL배포	COSL배포.py	개발규약	525
+country/IND/as	as	native	2265	243	28	COSL배포	COSL배포.py	개발규약	525
+country/IND/awa	awa	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IND/bfq	bfq	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/bft	bft	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/bfy	bfy	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/bgc	bgc	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IND/bhb	bhb	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/bhi	bhi	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/bho	bho	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IND/bjj	bjj	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/bn	bn	native	2095	217	25	COSL배포	COSL배포.py	개발규약	525
+country/IND/bo	bo	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IND/bpy	bpy	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IND/bra	bra	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/brx	brx	native	3437	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/btv	btv	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/ccp	ccp	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IND/dcc	dcc	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/doi	doi	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/dv	dv	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IND/dz	dz	native	3414	344	41	COSL배포	COSL배포.py	개발규약	525
+country/IND/en	en	native	0	0	0				525
+country/IND/gbm	gbm	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/gon	gon	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/grt	grt	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/gu	gu	native	2191	239	27	COSL배포	COSL배포.py	개발규약	525
+country/IND/hi	hi	native	1841	175	20	COSL배포	COSL배포.py	개발규약	525
+country/IND/hi_Latn	hi_Latn	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/hne	hne	native	3434	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/hoc	hoc	native	3437	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/hoj	hoj	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/kfr	kfr	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/kfy	kfy	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/kha	kha	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/khn	khn	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/kht	kht	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/kn	kn	native	2125	233	26	COSL배포	COSL배포.py	개발규약	525
+country/IND/knn	knn	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/kok	kok	native	2108	237	26	COSL배포	COSL배포.py	개발규약	525
+country/IND/kru	kru	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/ks	ks	native	3428	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IND/kxv	kxv	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/lah	lah	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/lep	lep	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/lif	lif	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/lmn	lmn	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/mag	mag	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IND/mai	mai	native	3409	342	41	COSL배포	COSL배포.py	개발규약	525
+country/IND/ml	ml	native	2056	226	27	COSL배포	COSL배포.py	개발규약	525
+country/IND/mni	mni	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IND/mr	mr	native	0	0	0				525
+country/IND/mtr	mtr	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/mwr	mwr	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/ne	ne	native	2214	226	26	COSL배포	COSL배포.py	개발규약	525
+country/IND/njo	njo	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/noe	noe	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/or	or	native	2176	232	28	COSL배포	COSL배포.py	개발규약	525
+country/IND/pa	pa	native	2237	241	27	COSL배포	COSL배포.py	개발규약	525
+country/IND/pi_Deva	pi_Deva	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/raj	raj	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/ria	ria	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/rkt	rkt	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/sa	sa	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IND/sat	sat	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IND/saz	saz	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/sck	sck	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/sd	sd	native	2390	257	28	COSL배포	COSL배포.py	개발규약	525
+country/IND/sd_Deva	sd_Deva	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/srx	srx	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/swv	swv	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/ta	ta	native	2056	226	26	COSL배포	COSL배포.py	개발규약	525
+country/IND/tcy	tcy	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IND/te	te	native	2130	234	27	COSL배포	COSL배포.py	개발규약	525
+country/IND/unr	unr	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/unx	unx	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/ur	ur	native	2160	217	26	COSL배포	COSL배포.py	개발규약	525
+country/IND/wbq	wbq	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/wbr	wbr	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/wtm	wtm	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IND/xnr	xnr	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IOT/en	en	native	0	0	0				525
+country/IRL/en	en	native	0	0	0				525
+country/IRL/fr	fr	native	0	0	0				525
+country/IRL/ga	ga	native	2023	221	23	COSL배포	COSL배포.py	개발규약	525
+country/IRN/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/IRN/az_Arab	az_Arab	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IRN/bal	bal	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IRN/bgn	bgn	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IRN/bqi	bqi	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IRN/ckb	ckb	native	2373	256	28	COSL배포	COSL배포.py	개발규약	525
+country/IRN/fa	fa	native	2071	213	23	COSL배포	COSL배포.py	개발규약	525
+country/IRN/gbz	gbz	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IRN/glk	glk	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IRN/hy	hy	native	2236	242	28	COSL배포	COSL배포.py	개발규약	525
+country/IRN/ka	ka	native	2198	242	28	COSL배포	COSL배포.py	개발규약	525
+country/IRN/kaa	kaa	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IRN/kk_Arab	kk_Arab	native	3431	348	42	COSL배포	COSL배포.py	개발규약	525
+country/IRN/ku_Arab	ku_Arab	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IRN/lki	lki	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IRN/lrc	lrc	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IRN/luz	luz	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IRN/mzn	mzn	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IRN/prd	prd	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IRN/ps	ps	native	2902	299	33	COSL배포	COSL배포.py	개발규약	525
+country/IRN/rmt	rmt	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IRN/sdh	sdh	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IRN/tk	tk	native	2363	254	28	COSL배포	COSL배포.py	개발규약	525
+country/IRQ/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/IRQ/az_Arab	az_Arab	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IRQ/ckb	ckb	native	2373	256	28	COSL배포	COSL배포.py	개발규약	525
+country/IRQ/en	en	native	0	0	0				525
+country/IRQ/fa	fa	native	2071	213	23	COSL배포	COSL배포.py	개발규약	525
+country/IRQ/ku_Arab	ku_Arab	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/IRQ/lrc	lrc	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/IRQ/syr	syr	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/ISL/da	da	native	1412	127	18	COSL배포	COSL배포.py	개발규약	525
+country/ISL/is	is	native	1857	203	22	COSL배포	COSL배포.py	개발규약	525
+country/ISR/am	am	native	2147	234	26	COSL배포	COSL배포.py	개발규약	525
+country/ISR/apc	apc	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/ISR/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/ISR/en	en	native	0	0	0				525
+country/ISR/he	he	native	1692	153	19	COSL배포	COSL배포.py	개발규약	525
+country/ISR/hu	hu	native	1414	126	17	COSL배포	COSL배포.py	개발규약	525
+country/ISR/lad	lad	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/ISR/ml	ml	native	2056	226	27	COSL배포	COSL배포.py	개발규약	525
+country/ISR/pl	pl	native	1344	109	12	COSL배포	COSL배포.py	개발규약	525
+country/ISR/ro	ro	native	1698	182	19	COSL배포	COSL배포.py	개발규약	525
+country/ISR/ru	ru	native	1198	0	0	_난수정리			525
+country/ISR/ti	ti	native	2402	254	27	COSL배포	COSL배포.py	개발규약	525
+country/ISR/yi	yi	native	3425	348	42	COSL배포	COSL배포.py	개발규약	525
+country/ITA/ca	ca	native	1895	207	23	COSL배포	COSL배포.py	개발규약	525
+country/ITA/de	de	native	0	0	0				525
+country/ITA/egl	egl	native	3434	350	42	COSL배포	COSL배포.py	개발규약	525
+country/ITA/el	el	native	1677	149	20	COSL배포	COSL배포.py	개발규약	525
+country/ITA/en	en	native	0	0	0				525
+country/ITA/fr	fr	native	0	0	0				525
+country/ITA/fur	fur	native	3414	342	42	COSL배포	COSL배포.py	개발규약	525
+country/ITA/hr	hr	native	1767	182	19	COSL배포	COSL배포.py	개발규약	525
+country/ITA/it	it	native	1173	0	0	_난수정리			525
+country/ITA/lij	lij	native	3431	350	42	COSL배포	COSL배포.py	개발규약	525
+country/ITA/lld	lld	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/ITA/lmo	lmo	native	3431	350	42	COSL배포	COSL배포.py	개발규약	525
+country/ITA/mhn	mhn	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/ITA/nap	nap	native	3431	350	42	COSL배포	COSL배포.py	개발규약	525
+country/ITA/pms	pms	native	3428	349	42	COSL배포	COSL배포.py	개발규약	525
+country/ITA/rgn	rgn	native	3436	350	42	COSL배포	COSL배포.py	개발규약	525
+country/ITA/sc	sc	native	3429	349	42	COSL배포	COSL배포.py	개발규약	525
+country/ITA/scn	scn	native	3431	350	42	COSL배포	COSL배포.py	개발규약	525
+country/ITA/sdc	sdc	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/ITA/sl	sl	native	1689	152	21	COSL배포	COSL배포.py	개발규약	525
+country/ITA/vec	vec	native	3432	350	42	COSL배포	COSL배포.py	개발규약	525
+country/JAM/en	en	native	0	0	0				525
+country/JAM/jam	jam	native	3435	350	42	COSL배포	COSL배포.py	개발규약	525
+country/JEY/en	en	native	0	0	0				525
+country/JOR/apc	apc	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/JOR/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/JOR/en	en	native	0	0	0				525
+country/JPN/ja	ja	native	0	0	0				525
+country/JPN/ko	ko	native	3444	350	44	COSL배포	COSL배포.py	개발규약	525
+country/JPN/ryu	ryu	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/KAZ/de	de	native	0	0	0				525
+country/KAZ/en	en	native	0	0	0				525
+country/KAZ/kaa	kaa	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/KAZ/kk	kk	native	1969	224	27	COSL배포	COSL배포.py	개발규약	525
+country/KAZ/ru	ru	native	1198	0	0	_난수정리			525
+country/KAZ/ug_Cyrl	ug_Cyrl	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/KEN/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/KEN/dav	dav	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/KEN/ebu	ebu	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/KEN/en	en	native	0	0	0				525
+country/KEN/gu	gu	native	2191	239	27	COSL배포	COSL배포.py	개발규약	525
+country/KEN/guz	guz	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/KEN/kam	kam	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/KEN/ki	ki	native	3437	349	43	COSL배포	COSL배포.py	개발규약	525
+country/KEN/kln	kln	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/KEN/luo	luo	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/KEN/luy	luy	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/KEN/mas	mas	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/KEN/mer	mer	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/KEN/om	om	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/KEN/pa	pa	native	2237	241	27	COSL배포	COSL배포.py	개발규약	525
+country/KEN/pko	pko	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/KEN/saq	saq	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/KEN/so	so	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/KEN/sw	sw	native	2204	242	25	COSL배포	COSL배포.py	개발규약	525
+country/KEN/teo	teo	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/KGZ/kaa	kaa	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/KGZ/ky	ky	native	2363	253	28	COSL배포	COSL배포.py	개발규약	525
+country/KGZ/ru	ru	native	1198	0	0	_난수정리			525
+country/KHM/cja	cja	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/KHM/kdt	kdt	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/KHM/km	km	native	2139	239	27	COSL배포	COSL배포.py	개발규약	525
+country/KIR/en	en	native	0	0	0				525
+country/KIR/gil	gil	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/KNA/en	en	native	0	0	0				525
+country/KOR/ko	ko	native	3534	359	44	COSL배포	COSL배포.py	개발규약	534
+country/KWT/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/LAO/hnj	hnj	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/LAO/kdt	kdt	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/LAO/kjg	kjg	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/LAO/lo	lo	native	2154	242	27	COSL배포	COSL배포.py	개발규약	525
+country/LAO/mww	mww	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/LBN/apc	apc	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/LBN/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/LBN/en	en	native	0	0	0				525
+country/LBN/fr	fr	native	0	0	0				525
+country/LBN/hy	hy	native	2236	242	28	COSL배포	COSL배포.py	개발규약	525
+country/LBN/ku_Arab	ku_Arab	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/LBR/bsq	bsq	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/LBR/bza	bza	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/LBR/dnj	dnj	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/LBR/en	en	native	0	0	0				525
+country/LBR/ff	ff	native	2730	290	33	COSL배포	COSL배포.py	개발규약	525
+country/LBR/ff_Adlm	ff_Adlm	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/LBR/grb	grb	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/LBR/kpe	kpe	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/LBR/kro	kro	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/LBR/kss	kss	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/LBR/lir	lir	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/LBR/men	men	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/LBR/mev	mev	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/LBR/vai	vai	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/LBR/vai_Latn	vai_Latn	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/LBY/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/LCA/en	en	native	0	0	0				525
+country/LIE/de	de	native	0	0	0				525
+country/LIE/gsw	gsw	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/LIE/wae	wae	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/LKA/en	en	native	0	0	0				525
+country/LKA/pi_Sinh	pi_Sinh	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/LKA/si	si	native	2346	251	28	COSL배포	COSL배포.py	개발규약	525
+country/LKA/ta	ta	native	2056	226	26	COSL배포	COSL배포.py	개발규약	525
+country/LSO/en	en	native	0	0	0				525
+country/LSO/ss	ss	native	3436	350	42	COSL배포	COSL배포.py	개발규약	525
+country/LSO/st	st	native	3436	349	42	COSL배포	COSL배포.py	개발규약	525
+country/LSO/xh	xh	native	2338	250	27	COSL배포	COSL배포.py	개발규약	525
+country/LSO/zu	zu	native	2336	250	27	COSL배포	COSL배포.py	개발규약	525
+country/LTU/de	de	native	0	0	0				525
+country/LTU/en	en	native	0	0	0				525
+country/LTU/lt	lt	native	1716	183	20	COSL배포	COSL배포.py	개발규약	525
+country/LTU/ru	ru	native	1198	0	0	_난수정리			525
+country/LTU/sgs	sgs	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/LUX/de	de	native	0	0	0				525
+country/LUX/en	en	native	0	0	0				525
+country/LUX/fr	fr	native	0	0	0				525
+country/LUX/lb	lb	native	2104	240	26	COSL배포	COSL배포.py	개발규약	525
+country/LUX/pt	pt	native	1145	0	0	_난수정리			525
+country/LVA/en	en	native	0	0	0				525
+country/LVA/ltg	ltg	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/LVA/lv	lv	native	1696	180	20	COSL배포	COSL배포.py	개발규약	525
+country/LVA/ru	ru	native	1198	0	0	_난수정리			525
+country/MAC/en	en	native	0	0	0				525
+country/MAC/fil	fil	native	1993	227	25	COSL배포	COSL배포.py	개발규약	525
+country/MAC/nan_Hant	nan_Hant	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/MAC/pt	pt	native	1145	0	0	_난수정리			525
+country/MAC/yue	yue	native	3436	348	43	COSL배포	COSL배포.py	개발규약	525
+country/MAC/zh	zh	native	0	0	0				525
+country/MAC/zh_Hant	zh_Hant	native	0	0	0				525
+country/MAF/fr	fr	native	0	0	0				525
+country/MAR/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/MAR/ary	ary	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/MAR/en	en	native	0	0	0				525
+country/MAR/es	es	native	0	0	0				525
+country/MAR/fr	fr	native	0	0	0				525
+country/MAR/mey	mey	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MAR/rif	rif	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/MAR/rif_Tfng	rif_Tfng	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MAR/shi	shi	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/MAR/shi_Latn	shi_Latn	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MAR/tzm	tzm	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/MAR/zgh	zgh	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/MCO/fr	fr	native	0	0	0				525
+country/MDA/bg	bg	native	1914	208	23	COSL배포	COSL배포.py	개발규약	525
+country/MDA/gag	gag	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/MDA/ro	ro	native	1698	182	19	COSL배포	COSL배포.py	개발규약	525
+country/MDA/ru	ru	native	1198	0	0	_난수정리			525
+country/MDA/uk	uk	native	1857	185	18	COSL배포	COSL배포.py	개발규약	525
+country/MDG/en	en	native	0	0	0				525
+country/MDG/fr	fr	native	0	0	0				525
+country/MDG/mg	mg	native	3417	345	41	COSL배포	COSL배포.py	개발규약	525
+country/MDV/dv	dv	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/MDV/en	en	native	0	0	0				525
+country/MEX/en	en	native	0	0	0				525
+country/MEX/es	es	native	0	0	0				525
+country/MEX/maz	maz	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MEX/nch	nch	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MEX/nhe	nhe	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MEX/nhw	nhw	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MEX/sei	sei	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/MEX/vec	vec	native	3432	350	42	COSL배포	COSL배포.py	개발규약	525
+country/MEX/yua	yua	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/MHL/en	en	native	0	0	0				525
+country/MHL/mh	mh	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MKD/mk	mk	native	1991	226	24	COSL배포	COSL배포.py	개발규약	525
+country/MKD/sq	sq	native	1978	228	25	COSL배포	COSL배포.py	개발규약	525
+country/MKD/tr	tr	native	1363	113	12	COSL배포	COSL배포.py	개발규약	525
+country/MLI/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/MLI/bm	bm	native	3435	349	42	COSL배포	COSL배포.py	개발규약	525
+country/MLI/bm_Nkoo	bm_Nkoo	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MLI/bmq	bmq	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MLI/bze	bze	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MLI/dtm	dtm	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MLI/ffm	ffm	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MLI/fr	fr	native	0	0	0				525
+country/MLI/kao	kao	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MLI/khq	khq	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MLI/mwk	mwk	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MLI/ses	ses	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/MLI/snk	snk	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MLI/tmh	tmh	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MLT/en	en	native	0	0	0				525
+country/MLT/fr	fr	native	0	0	0				525
+country/MLT/it	it	native	1173	0	0	_난수정리			525
+country/MLT/mt	mt	native	2117	238	25	COSL배포	COSL배포.py	개발규약	525
+country/MMR/hnj	hnj	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MMR/kac	kac	native	3437	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MMR/kht	kht	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MMR/mnw	mnw	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/MMR/my	my	native	781	0	0	_난수정리			525
+country/MMR/pi_Mymr	pi_Mymr	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MMR/rhg	rhg	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MMR/shn	shn	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/MMR/stu	stu	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MNE/sq	sq	native	1978	228	25	COSL배포	COSL배포.py	개발규약	525
+country/MNE/sr	sr	native	3408	341	42	COSL배포	COSL배포.py	개발규약	525
+country/MNE/sr_Latn	sr_Latn	native	1835	206	23	COSL배포	COSL배포.py	개발규약	525
+country/MNG/kk_Arab	kk_Arab	native	3431	348	42	COSL배포	COSL배포.py	개발규약	525
+country/MNG/mn	mn	native	2362	253	27	COSL배포	COSL배포.py	개발규약	525
+country/MNG/ru	ru	native	1198	0	0	_난수정리			525
+country/MNG/ug_Cyrl	ug_Cyrl	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MNG/zh	zh	native	0	0	0				525
+country/MNP/ch	ch	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/MNP/en	en	native	0	0	0				525
+country/MOZ/mgh	mgh	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MOZ/ndc	ndc	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MOZ/ngl	ngl	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MOZ/ny	ny	native	3437	350	42	COSL배포	COSL배포.py	개발규약	525
+country/MOZ/pt	pt	native	1145	0	0	_난수정리			525
+country/MOZ/rng	rng	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MOZ/seh	seh	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MOZ/sw	sw	native	2204	242	25	COSL배포	COSL배포.py	개발규약	525
+country/MOZ/ts	ts	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/MOZ/vmw	vmw	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/MOZ/yao	yao	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MOZ/zu	zu	native	2336	250	27	COSL배포	COSL배포.py	개발규약	525
+country/MRT/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/MRT/ff	ff	native	2730	290	33	COSL배포	COSL배포.py	개발규약	525
+country/MRT/ff_Adlm	ff_Adlm	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MRT/fr	fr	native	0	0	0				525
+country/MRT/mey	mey	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MRT/wo	wo	native	2345	249	28	COSL배포	COSL배포.py	개발규약	525
+country/MSR/en	en	native	0	0	0				525
+country/MTQ/fr	fr	native	0	0	0				525
+country/MUS/bho	bho	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/MUS/en	en	native	0	0	0				525
+country/MUS/fr	fr	native	0	0	0				525
+country/MUS/mfe	mfe	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MUS/ta	ta	native	2056	226	26	COSL배포	COSL배포.py	개발규약	525
+country/MUS/ur	ur	native	2160	217	26	COSL배포	COSL배포.py	개발규약	525
+country/MWI/en	en	native	0	0	0				525
+country/MWI/ny	ny	native	3437	350	42	COSL배포	COSL배포.py	개발규약	525
+country/MWI/tog	tog	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MWI/tum	tum	native	3434	350	42	COSL배포	COSL배포.py	개발규약	525
+country/MWI/zu	zu	native	2336	250	27	COSL배포	COSL배포.py	개발규약	525
+country/MYS/bjn	bjn	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/MYS/bug	bug	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/MYS/dtp	dtp	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/MYS/en	en	native	0	0	0				525
+country/MYS/iba	iba	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/MYS/jv	jv	native	3429	349	42	COSL배포	COSL배포.py	개발규약	525
+country/MYS/ml	ml	native	2056	226	27	COSL배포	COSL배포.py	개발규약	525
+country/MYS/ms	ms	native	1774	175	17	COSL배포	COSL배포.py	개발규약	525
+country/MYS/ta	ta	native	2056	226	26	COSL배포	COSL배포.py	개발규약	525
+country/MYS/zh	zh	native	0	0	0				525
+country/MYS/zmi	zmi	native	3437	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MYT/buc	buc	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/MYT/fr	fr	native	0	0	0				525
+country/MYT/sw	sw	native	2204	242	25	COSL배포	COSL배포.py	개발규약	525
+country/MYT/swb	swb	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NAM/af	af	native	2017	225	25	COSL배포	COSL배포.py	개발규약	525
+country/NAM/de	de	native	0	0	0				525
+country/NAM/en	en	native	0	0	0				525
+country/NAM/hz	hz	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NAM/kj	kj	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NAM/naq	naq	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NAM/ng	ng	native	3437	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NAM/tn	tn	native	2329	252	28	COSL배포	COSL배포.py	개발규약	525
+country/NCL/fr	fr	native	0	0	0				525
+country/NER/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/NER/dje	dje	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NER/ff	ff	native	2730	290	33	COSL배포	COSL배포.py	개발규약	525
+country/NER/ff_Adlm	ff_Adlm	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NER/fr	fr	native	0	0	0				525
+country/NER/fuq	fuq	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NER/ha	ha	native	2231	244	27	COSL배포	COSL배포.py	개발규약	525
+country/NER/tmh	tmh	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NER/twq	twq	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NFK/en	en	native	0	0	0				525
+country/NGA/amo	amo	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NGA/ann	ann	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/NGA/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/NGA/bin	bin	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NGA/cch	cch	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NGA/efi	efi	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/NGA/en	en	native	0	0	0				525
+country/NGA/ff	ff	native	2730	290	33	COSL배포	COSL배포.py	개발규약	525
+country/NGA/ff_Adlm	ff_Adlm	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NGA/fuv	fuv	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NGA/ha	ha	native	2231	244	27	COSL배포	COSL배포.py	개발규약	525
+country/NGA/ha_Arab	ha_Arab	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NGA/ibb	ibb	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/NGA/ig	ig	native	2356	251	28	COSL배포	COSL배포.py	개발규약	525
+country/NGA/kaj	kaj	native	3437	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NGA/kcg	kcg	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/NGA/pcm	pcm	native	3434	350	42	COSL배포	COSL배포.py	개발규약	525
+country/NGA/tiv	tiv	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NGA/yo	yo	native	2339	250	28	COSL배포	COSL배포.py	개발규약	525
+country/NIC/es	es	native	0	0	0				525
+country/NIU/en	en	native	0	0	0				525
+country/NIU/niu	niu	native	3436	350	42	COSL배포	COSL배포.py	개발규약	525
+country/NLD/de	de	native	0	0	0				525
+country/NLD/en	en	native	0	0	0				525
+country/NLD/fr	fr	native	0	0	0				525
+country/NLD/fy	fy	native	3419	347	42	COSL배포	COSL배포.py	개발규약	525
+country/NLD/gos	gos	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NLD/id	id	native	1718	187	16	COSL배포	COSL배포.py	개발규약	525
+country/NLD/li	li	native	3421	346	42	COSL배포	COSL배포.py	개발규약	525
+country/NLD/nds	nds	native	3409	342	41	COSL배포	COSL배포.py	개발규약	525
+country/NLD/nl	nl	native	1325	117	12	COSL배포	COSL배포.py	개발규약	525
+country/NLD/rif	rif	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/NLD/tr	tr	native	1363	113	12	COSL배포	COSL배포.py	개발규약	525
+country/NLD/zea	zea	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/NOR/nb	nb	native	1419	125	18	COSL배포	COSL배포.py	개발규약	525
+country/NOR/nn	nn	native	1967	224	25	COSL배포	COSL배포.py	개발규약	525
+country/NOR/no	no	native	3436	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NOR/se	se	native	3419	349	41	COSL배포	COSL배포.py	개발규약	525
+country/NPL/awa	awa	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/NPL/bap	bap	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NPL/bfy	bfy	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NPL/bho	bho	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/NPL/bn	bn	native	2095	217	25	COSL배포	COSL배포.py	개발규약	525
+country/NPL/bo	bo	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/NPL/dty	dty	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/NPL/en	en	native	0	0	0				525
+country/NPL/gvr	gvr	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NPL/hi	hi	native	1841	175	20	COSL배포	COSL배포.py	개발규약	525
+country/NPL/jml	jml	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NPL/lep	lep	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NPL/lif	lif	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NPL/mai	mai	native	3409	342	41	COSL배포	COSL배포.py	개발규약	525
+country/NPL/mgp	mgp	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NPL/mrd	mrd	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NPL/ne	ne	native	2214	226	26	COSL배포	COSL배포.py	개발규약	525
+country/NPL/new	new	native	3436	349	42	COSL배포	COSL배포.py	개발규약	525
+country/NPL/rjs	rjs	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NPL/suz	suz	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NPL/taj	taj	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NPL/tdg	tdg	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NPL/tdh	tdh	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NPL/thl	thl	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NPL/thq	thq	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NPL/thr	thr	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NPL/tkt	tkt	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NPL/unr_Deva	unr_Deva	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NPL/xsr	xsr	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NRU/en	en	native	0	0	0				525
+country/NRU/na	na	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/NZL/en	en	native	0	0	0				525
+country/NZL/mi	mi	native	2116	238	25	COSL배포	COSL배포.py	개발규약	525
+country/OMN/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/OMN/bal	bal	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/OMN/fa	fa	native	2071	213	23	COSL배포	COSL배포.py	개발규약	525
+country/PAK/bal	bal	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/PAK/bft	bft	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/PAK/bgn	bgn	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/PAK/brh	brh	native	3435	349	42	COSL배포	COSL배포.py	개발규약	525
+country/PAK/btv	btv	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/PAK/en	en	native	0	0	0				525
+country/PAK/fa	fa	native	2071	213	23	COSL배포	COSL배포.py	개발규약	525
+country/PAK/gjk	gjk	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/PAK/gju	gju	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/PAK/hnd	hnd	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/PAK/hno	hno	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/PAK/khw	khw	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/PAK/ks	ks	native	3428	349	42	COSL배포	COSL배포.py	개발규약	525
+country/PAK/kvx	kvx	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/PAK/kxp	kxp	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/PAK/lah	lah	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/PAK/mvy	mvy	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/PAK/pa_Arab	pa_Arab	native	2374	255	28	COSL배포	COSL배포.py	개발규약	525
+country/PAK/ps	ps	native	2902	299	33	COSL배포	COSL배포.py	개발규약	525
+country/PAK/sd	sd	native	2390	257	28	COSL배포	COSL배포.py	개발규약	525
+country/PAK/skr	skr	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/PAK/tg_Arab	tg_Arab	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/PAK/trw	trw	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/PAK/ur	ur	native	2160	217	26	COSL배포	COSL배포.py	개발규약	525
+country/PAN/en	en	native	0	0	0				525
+country/PAN/es	es	native	0	0	0				525
+country/PAN/zh_Hant	zh_Hant	native	0	0	0				525
+country/PCN/en	en	native	0	0	0				525
+country/PER/ay	ay	native	3435	349	43	COSL배포	COSL배포.py	개발규약	525
+country/PER/es	es	native	0	0	0				525
+country/PER/qu	qu	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/PHL/bik	bik	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/PHL/bku	bku	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/PHL/bto	bto	native	3434	350	42	COSL배포	COSL배포.py	개발규약	525
+country/PHL/ceb	ceb	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/PHL/cps	cps	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/PHL/en	en	native	0	0	0				525
+country/PHL/es	es	native	0	0	0				525
+country/PHL/fbl	fbl	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/PHL/fil	fil	native	1993	227	25	COSL배포	COSL배포.py	개발규약	525
+country/PHL/hil	hil	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/PHL/hnn	hnn	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/PHL/ilo	ilo	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/PHL/krj	krj	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/PHL/mdh	mdh	native	3437	350	43	COSL배포	COSL배포.py	개발규약	525
+country/PHL/pag	pag	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/PHL/pam	pam	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/PHL/tbw	tbw	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/PHL/tsg	tsg	native	3437	350	43	COSL배포	COSL배포.py	개발규약	525
+country/PHL/war	war	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/PHL/zh_Hant	zh_Hant	native	0	0	0				525
+country/PLW/en	en	native	0	0	0				525
+country/PLW/pau	pau	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/PNG/en	en	native	0	0	0				525
+country/PNG/ho	ho	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/PNG/tpi	tpi	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/POL/be	be	native	2244	245	27	COSL배포	COSL배포.py	개발규약	525
+country/POL/csb	csb	native	3425	349	42	COSL배포	COSL배포.py	개발규약	525
+country/POL/de	de	native	0	0	0				525
+country/POL/en	en	native	0	0	0				525
+country/POL/lt	lt	native	1716	183	20	COSL배포	COSL배포.py	개발규약	525
+country/POL/pl	pl	native	1344	109	12	COSL배포	COSL배포.py	개발규약	525
+country/POL/prg	prg	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/POL/ru	ru	native	1198	0	0	_난수정리			525
+country/POL/sli	sli	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/POL/szl	szl	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/POL/uk	uk	native	1857	185	18	COSL배포	COSL배포.py	개발규약	525
+country/PRI/en	en	native	0	0	0				525
+country/PRI/es	es	native	0	0	0				525
+country/PRK/ko	ko	native	3444	350	44	COSL배포	COSL배포.py	개발규약	525
+country/PRT/en	en	native	0	0	0				525
+country/PRT/es	es	native	0	0	0				525
+country/PRT/fr	fr	native	0	0	0				525
+country/PRT/gl	gl	native	1987	223	24	COSL배포	COSL배포.py	개발규약	525
+country/PRT/pt	pt	native	1145	0	0	_난수정리			525
+country/PRY/de	de	native	0	0	0				525
+country/PRY/es	es	native	0	0	0				525
+country/PRY/gn	gn	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/PSE/apc	apc	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/PSE/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/PYF/fr	fr	native	0	0	0				525
+country/PYF/ty	ty	native	3437	349	43	COSL배포	COSL배포.py	개발규약	525
+country/PYF/zh_Hant	zh_Hant	native	0	0	0				525
+country/QAT/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/QAT/fa	fa	native	2071	213	23	COSL배포	COSL배포.py	개발규약	525
+country/QAT/ml	ml	native	2056	226	27	COSL배포	COSL배포.py	개발규약	525
+country/REU/fr	fr	native	0	0	0				525
+country/REU/rcf	rcf	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/REU/ta	ta	native	2056	226	26	COSL배포	COSL배포.py	개발규약	525
+country/ROU/bg	bg	native	1914	208	23	COSL배포	COSL배포.py	개발규약	525
+country/ROU/de	de	native	0	0	0				525
+country/ROU/el	el	native	1677	149	20	COSL배포	COSL배포.py	개발규약	525
+country/ROU/en	en	native	0	0	0				525
+country/ROU/es	es	native	0	0	0				525
+country/ROU/fr	fr	native	0	0	0				525
+country/ROU/hu	hu	native	1414	126	17	COSL배포	COSL배포.py	개발규약	525
+country/ROU/pl	pl	native	1344	109	12	COSL배포	COSL배포.py	개발규약	525
+country/ROU/ro	ro	native	1698	182	19	COSL배포	COSL배포.py	개발규약	525
+country/ROU/sr_Latn	sr_Latn	native	1835	206	23	COSL배포	COSL배포.py	개발규약	525
+country/ROU/tr	tr	native	1363	113	12	COSL배포	COSL배포.py	개발규약	525
+country/RUS/abq	abq	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/RUS/ady	ady	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/RUS/alt	alt	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/RUS/av	av	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/RUS/az_Cyrl	az_Cyrl	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/RUS/ba	ba	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/RUS/bua	bua	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/RUS/ce	ce	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/RUS/chm	chm	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/RUS/cu	cu	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/RUS/cv	cv	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/RUS/dar	dar	native	3437	350	43	COSL배포	COSL배포.py	개발규약	525
+country/RUS/fi	fi	native	1373	130	13	COSL배포	COSL배포.py	개발규약	525
+country/RUS/hy	hy	native	2236	242	28	COSL배포	COSL배포.py	개발규약	525
+country/RUS/inh	inh	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/RUS/izh	izh	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/RUS/kaa	kaa	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/RUS/kbd	kbd	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/RUS/koi	koi	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/RUS/krc	krc	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/RUS/krl	krl	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/RUS/kum	kum	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/RUS/kv	kv	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/RUS/lbe	lbe	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/RUS/lez	lez	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/RUS/mdf	mdf	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/RUS/mn	mn	native	2362	253	27	COSL배포	COSL배포.py	개발규약	525
+country/RUS/mrj	mrj	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/RUS/myv	myv	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/RUS/os	os	native	3431	349	42	COSL배포	COSL배포.py	개발규약	525
+country/RUS/pnt_Cyrl	pnt_Cyrl	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/RUS/ru	ru	native	1198	0	0	_난수정리			525
+country/RUS/sah	sah	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/RUS/sr	sr	native	3408	341	42	COSL배포	COSL배포.py	개발규약	525
+country/RUS/tt	tt	native	2115	237	25	COSL배포	COSL배포.py	개발규약	525
+country/RUS/tyv	tyv	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/RUS/udm	udm	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/RUS/vep	vep	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/RUS/vot	vot	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/RWA/en	en	native	0	0	0				525
+country/RWA/fr	fr	native	0	0	0				525
+country/RWA/rw	rw	native	2390	254	27	COSL배포	COSL배포.py	개발규약	525
+country/SAU/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/SAU/ars	ars	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SDN/apd	apd	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SDN/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/SDN/bej	bej	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SDN/en	en	native	0	0	0				525
+country/SDN/fia	fia	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SDN/fvr	fvr	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/SDN/ha_Arab	ha_Arab	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SDN/mls	mls	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SDN/zag	zag	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SEN/bjt	bjt	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SEN/bsc	bsc	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SEN/dyo	dyo	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SEN/ff	ff	native	2730	290	33	COSL배포	COSL배포.py	개발규약	525
+country/SEN/ff_Adlm	ff_Adlm	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SEN/fr	fr	native	0	0	0				525
+country/SEN/knf	knf	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SEN/mey_Latn	mey_Latn	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SEN/mfv	mfv	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SEN/sav	sav	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SEN/snf	snf	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SEN/srr	srr	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SEN/tnr	tnr	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SEN/wo	wo	native	2345	249	28	COSL배포	COSL배포.py	개발규약	525
+country/SGP/en	en	native	0	0	0				525
+country/SGP/ml	ml	native	2056	226	27	COSL배포	COSL배포.py	개발규약	525
+country/SGP/ms	ms	native	1774	175	17	COSL배포	COSL배포.py	개발규약	525
+country/SGP/pa	pa	native	2237	241	27	COSL배포	COSL배포.py	개발규약	525
+country/SGP/ta	ta	native	2056	226	26	COSL배포	COSL배포.py	개발규약	525
+country/SGP/zh	zh	native	0	0	0				525
+country/SGS/en	en	native	0	0	0				525
+country/SHN/en	en	native	0	0	0				525
+country/SJM/nb	nb	native	1419	125	18	COSL배포	COSL배포.py	개발규약	525
+country/SJM/ru	ru	native	1198	0	0	_난수정리			525
+country/SLB/en	en	native	0	0	0				525
+country/SLB/pis	pis	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SLB/rug	rug	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SLE/en	en	native	0	0	0				525
+country/SLE/ff	ff	native	2730	290	33	COSL배포	COSL배포.py	개발규약	525
+country/SLE/ff_Adlm	ff_Adlm	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SLE/kri	kri	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/SLE/men	men	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SLE/tem	tem	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SLV/ccr	ccr	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SLV/es	es	native	0	0	0				525
+country/SLV/len	len	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SLV/ppl	ppl	native	3437	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SMR/eo	eo	native	3408	341	41	COSL배포	COSL배포.py	개발규약	525
+country/SMR/it	it	native	1173	0	0	_난수정리			525
+country/SOM/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/SOM/om	om	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/SOM/so	so	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/SOM/sw	sw	native	2204	242	25	COSL배포	COSL배포.py	개발규약	525
+country/SPM/en	en	native	0	0	0				525
+country/SPM/fr	fr	native	0	0	0				525
+country/SRB/hr	hr	native	1767	182	19	COSL배포	COSL배포.py	개발규약	525
+country/SRB/hu	hu	native	1414	126	17	COSL배포	COSL배포.py	개발규약	525
+country/SRB/ro	ro	native	1698	182	19	COSL배포	COSL배포.py	개발규약	525
+country/SRB/sk	sk	native	1630	157	20	COSL배포	COSL배포.py	개발규약	525
+country/SRB/sq	sq	native	1978	228	25	COSL배포	COSL배포.py	개발규약	525
+country/SRB/sr	sr	native	3408	341	42	COSL배포	COSL배포.py	개발규약	525
+country/SRB/sr_Latn	sr_Latn	native	1835	206	23	COSL배포	COSL배포.py	개발규약	525
+country/SRB/uk	uk	native	1857	185	18	COSL배포	COSL배포.py	개발규약	525
+country/SSD/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/SSD/en	en	native	0	0	0				525
+country/SSD/nus	nus	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/STP/fr	fr	native	0	0	0				525
+country/STP/pt	pt	native	1145	0	0	_난수정리			525
+country/SUR/hnj	hnj	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SUR/nl	nl	native	1325	117	12	COSL배포	COSL배포.py	개발규약	525
+country/SUR/srn	srn	native	3433	350	42	COSL배포	COSL배포.py	개발규약	525
+country/SUR/zh_Hant	zh_Hant	native	0	0	0				525
+country/SVK/cs	cs	native	1361	117	12	COSL배포	COSL배포.py	개발규약	525
+country/SVK/de	de	native	0	0	0				525
+country/SVK/en	en	native	0	0	0				525
+country/SVK/hu	hu	native	1414	126	17	COSL배포	COSL배포.py	개발규약	525
+country/SVK/pl	pl	native	1344	109	12	COSL배포	COSL배포.py	개발규약	525
+country/SVK/sk	sk	native	1630	157	20	COSL배포	COSL배포.py	개발규약	525
+country/SVK/uk	uk	native	1857	185	18	COSL배포	COSL배포.py	개발규약	525
+country/SVN/de	de	native	0	0	0				525
+country/SVN/en	en	native	0	0	0				525
+country/SVN/hr	hr	native	1767	182	19	COSL배포	COSL배포.py	개발규약	525
+country/SVN/hu	hu	native	1414	126	17	COSL배포	COSL배포.py	개발규약	525
+country/SVN/it	it	native	1173	0	0	_난수정리			525
+country/SVN/sl	sl	native	1689	152	21	COSL배포	COSL배포.py	개발규약	525
+country/SVN/vec	vec	native	3432	350	42	COSL배포	COSL배포.py	개발규약	525
+country/SWE/en	en	native	0	0	0				525
+country/SWE/fi	fi	native	1373	130	13	COSL배포	COSL배포.py	개발규약	525
+country/SWE/fit	fit	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/SWE/ia	ia	native	3418	347	41	COSL배포	COSL배포.py	개발규약	525
+country/SWE/rmu	rmu	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SWE/se	se	native	3419	349	41	COSL배포	COSL배포.py	개발규약	525
+country/SWE/sma	sma	native	3436	349	43	COSL배포	COSL배포.py	개발규약	525
+country/SWE/smj	smj	native	3437	349	43	COSL배포	COSL배포.py	개발규약	525
+country/SWE/sv	sv	native	1305	118	12	COSL배포	COSL배포.py	개발규약	525
+country/SWE/yi	yi	native	3425	348	42	COSL배포	COSL배포.py	개발규약	525
+country/SWZ/en	en	native	0	0	0				525
+country/SWZ/ss	ss	native	3436	350	42	COSL배포	COSL배포.py	개발규약	525
+country/SWZ/ts	ts	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/SWZ/zu	zu	native	2336	250	27	COSL배포	COSL배포.py	개발규약	525
+country/SXM/en	en	native	0	0	0				525
+country/SXM/es	es	native	0	0	0				525
+country/SXM/nl	nl	native	1325	117	12	COSL배포	COSL배포.py	개발규약	525
+country/SXM/vic	vic	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SYC/crs	crs	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/SYC/en	en	native	0	0	0				525
+country/SYC/fr	fr	native	0	0	0				525
+country/SYR/apc	apc	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/SYR/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/SYR/fr	fr	native	0	0	0				525
+country/SYR/hy	hy	native	2236	242	28	COSL배포	COSL배포.py	개발규약	525
+country/SYR/ku	ku	native	3417	345	42	COSL배포	COSL배포.py	개발규약	525
+country/SYR/syr	syr	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/TCA/en	en	native	0	0	0				525
+country/TCD/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/TCD/fr	fr	native	0	0	0				525
+country/TGO/blo	blo	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/TGO/ee	ee	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/TGO/fr	fr	native	0	0	0				525
+country/TGO/ife	ife	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/THA/en	en	native	0	0	0				525
+country/THA/hnj	hnj	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/THA/kdt	kdt	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/THA/kxm	kxm	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/THA/lcp	lcp	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/THA/lwl	lwl	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/THA/mfa	mfa	native	3437	350	43	COSL배포	COSL배포.py	개발규약	525
+country/THA/mnw	mnw	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/THA/mww	mww	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/THA/nod	nod	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/THA/pi_Thai	pi_Thai	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/THA/shn	shn	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/THA/sou	sou	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/THA/th	th	native	1810	167	23	COSL배포	COSL배포.py	개발규약	525
+country/THA/tts	tts	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/THA/zh_Hant	zh_Hant	native	0	0	0				525
+country/TJK/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/TJK/fa	fa	native	2071	213	23	COSL배포	COSL배포.py	개발규약	525
+country/TJK/ru	ru	native	1198	0	0	_난수정리			525
+country/TJK/tg	tg	native	2376	255	28	COSL배포	COSL배포.py	개발규약	525
+country/TKL/en	en	native	0	0	0				525
+country/TKL/sm	sm	native	3436	350	42	COSL배포	COSL배포.py	개발규약	525
+country/TKL/tkl	tkl	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/TKM/kaa	kaa	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/TKM/ku_Cyrl	ku_Cyrl	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/TKM/ru	ru	native	1198	0	0	_난수정리			525
+country/TKM/tk	tk	native	2363	254	28	COSL배포	COSL배포.py	개발규약	525
+country/TKM/uz	uz	native	2062	233	27	COSL배포	COSL배포.py	개발규약	525
+country/TLS/pt	pt	native	1145	0	0	_난수정리			525
+country/TLS/tet	tet	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/TON/en	en	native	0	0	0				525
+country/TON/to	to	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/TTO/en	en	native	0	0	0				525
+country/TTO/es	es	native	0	0	0				525
+country/TUN/aeb	aeb	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/TUN/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/TUN/fr	fr	native	0	0	0				525
+country/TUR/ab	ab	native	3428	347	42	COSL배포	COSL배포.py	개발규약	525
+country/TUR/abq_Latn	abq_Latn	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/TUR/ady	ady	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/TUR/apc	apc	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/TUR/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/TUR/az	az	native	2004	226	25	COSL배포	COSL배포.py	개발규약	525
+country/TUR/az_Arab	az_Arab	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/TUR/bg	bg	native	1914	208	23	COSL배포	COSL배포.py	개발규약	525
+country/TUR/bgx	bgx	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/TUR/el	el	native	1677	149	20	COSL배포	COSL배포.py	개발규약	525
+country/TUR/en	en	native	0	0	0				525
+country/TUR/hy	hy	native	2236	242	28	COSL배포	COSL배포.py	개발규약	525
+country/TUR/ka	ka	native	2198	242	28	COSL배포	COSL배포.py	개발규약	525
+country/TUR/kaa	kaa	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/TUR/kbd	kbd	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/TUR/kiu	kiu	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/TUR/kk	kk	native	1969	224	27	COSL배포	COSL배포.py	개발규약	525
+country/TUR/ku	ku	native	3417	345	42	COSL배포	COSL배포.py	개발규약	525
+country/TUR/ky_Latn	ky_Latn	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/TUR/lzz	lzz	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/TUR/pnt_Latn	pnt_Latn	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/TUR/sq	sq	native	1978	228	25	COSL배포	COSL배포.py	개발규약	525
+country/TUR/sr_Latn	sr_Latn	native	1835	206	23	COSL배포	COSL배포.py	개발규약	525
+country/TUR/tr	tr	native	1363	113	12	COSL배포	COSL배포.py	개발규약	525
+country/TUR/tru	tru	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/TUR/uz	uz	native	2062	233	27	COSL배포	COSL배포.py	개발규약	525
+country/TUR/zza	zza	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/TUV/en	en	native	0	0	0				525
+country/TUV/tvl	tvl	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/TWN/hak_Hant	hak_Hant	native	3436	350	43	COSL배포	COSL배포.py	개발규약	525
+country/TWN/nan_Hant	nan_Hant	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/TWN/trv	trv	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/TWN/zh_Hant	zh_Hant	native	0	0	0				525
+country/TZA/asa	asa	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/TZA/bez	bez	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/TZA/en	en	native	0	0	0				525
+country/TZA/jmc	jmc	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/TZA/kde	kde	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/TZA/ksb	ksb	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/TZA/lag	lag	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/TZA/mas	mas	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/TZA/mgy	mgy	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/TZA/nym	nym	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/TZA/rof	rof	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/TZA/rwk	rwk	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/TZA/sbp	sbp	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/TZA/suk	suk	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/TZA/sw	sw	native	2204	242	25	COSL배포	COSL배포.py	개발규약	525
+country/TZA/vun	vun	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/UGA/ach	ach	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/UGA/cgg	cgg	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/UGA/en	en	native	0	0	0				525
+country/UGA/hi	hi	native	1841	175	20	COSL배포	COSL배포.py	개발규약	525
+country/UGA/laj	laj	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/UGA/lg	lg	native	3420	344	41	COSL배포	COSL배포.py	개발규약	525
+country/UGA/myx	myx	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/UGA/nyn	nyn	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/UGA/rw	rw	native	2390	254	27	COSL배포	COSL배포.py	개발규약	525
+country/UGA/sw	sw	native	2204	242	25	COSL배포	COSL배포.py	개발규약	525
+country/UGA/teo	teo	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/UGA/ttj	ttj	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/UGA/xog	xog	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/UKR/be	be	native	2244	245	27	COSL배포	COSL배포.py	개발규약	525
+country/UKR/bg	bg	native	1914	208	23	COSL배포	COSL배포.py	개발규약	525
+country/UKR/crh	crh	native	3417	344	42	COSL배포	COSL배포.py	개발규약	525
+country/UKR/el	el	native	1677	149	20	COSL배포	COSL배포.py	개발규약	525
+country/UKR/hu	hu	native	1414	126	17	COSL배포	COSL배포.py	개발규약	525
+country/UKR/pl	pl	native	1344	109	12	COSL배포	COSL배포.py	개발규약	525
+country/UKR/ro	ro	native	1698	182	19	COSL배포	COSL배포.py	개발규약	525
+country/UKR/ru	ru	native	1198	0	0	_난수정리			525
+country/UKR/rue	rue	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/UKR/tr	tr	native	1363	113	12	COSL배포	COSL배포.py	개발규약	525
+country/UKR/uk	uk	native	1857	185	18	COSL배포	COSL배포.py	개발규약	525
+country/UKR/yi	yi	native	3425	348	42	COSL배포	COSL배포.py	개발규약	525
+country/UMI/en	en	native	0	0	0				525
+country/URY/es	es	native	0	0	0				525
+country/USA/cad	cad	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/USA/cho	cho	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/USA/chr	chr	native	2585	265	31	COSL배포	COSL배포.py	개발규약	525
+country/USA/cic	cic	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/USA/dak	dak	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/USA/de	de	native	0	0	0				525
+country/USA/en	en	native	0	0	0				525
+country/USA/es	es	native	0	0	0				525
+country/USA/esu	esu	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/USA/fil	fil	native	1993	227	25	COSL배포	COSL배포.py	개발규약	525
+country/USA/fr	fr	native	0	0	0				525
+country/USA/frc	frc	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/USA/haw	haw	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/USA/hnj	hnj	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/USA/ik	ik	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/USA/io	io	native	3429	348	42	COSL배포	COSL배포.py	개발규약	525
+country/USA/it	it	native	1173	0	0	_난수정리			525
+country/USA/jbo	jbo	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/USA/ko	ko	native	3444	350	44	COSL배포	COSL배포.py	개발규약	525
+country/USA/lkt	lkt	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/USA/mus	mus	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/USA/mww	mww	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/USA/nv	nv	native	3435	349	42	COSL배포	COSL배포.py	개발규약	525
+country/USA/oka	oka	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/USA/osa	osa	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/USA/pdc	pdc	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/USA/ru	ru	native	1198	0	0	_난수정리			525
+country/USA/vi	vi	native	0	0	0				525
+country/USA/yi	yi	native	3425	348	42	COSL배포	COSL배포.py	개발규약	525
+country/USA/zh_Hant	zh_Hant	native	0	0	0				525
+country/UZB/kaa	kaa	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/UZB/ru	ru	native	1198	0	0	_난수정리			525
+country/UZB/tr	tr	native	1363	113	12	COSL배포	COSL배포.py	개발규약	525
+country/UZB/uz	uz	native	2062	233	27	COSL배포	COSL배포.py	개발규약	525
+country/UZB/uz_Cyrl	uz_Cyrl	native	3417	343	42	COSL배포	COSL배포.py	개발규약	525
+country/VAT/it	it	native	1173	0	0	_난수정리			525
+country/VAT/la	la	native	3429	347	42	COSL배포	COSL배포.py	개발규약	525
+country/VCT/en	en	native	0	0	0				525
+country/VEN/es	es	native	0	0	0				525
+country/VEN/yrl	yrl	native	3432	349	42	COSL배포	COSL배포.py	개발규약	525
+country/VGB/en	en	native	0	0	0				525
+country/VIR/en	en	native	0	0	0				525
+country/VNM/blt	blt	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/VNM/cjm	cjm	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/VNM/hnj	hnj	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/VNM/mww	mww	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/VNM/vi	vi	native	0	0	0				525
+country/VNM/zh_Hant	zh_Hant	native	0	0	0				525
+country/VUT/bi	bi	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/VUT/en	en	native	0	0	0				525
+country/VUT/fr	fr	native	0	0	0				525
+country/WLF/fr	fr	native	0	0	0				525
+country/WLF/fud	fud	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/WLF/wls	wls	native	3433	349	42	COSL배포	COSL배포.py	개발규약	525
+country/WSM/en	en	native	0	0	0				525
+country/WSM/sm	sm	native	3436	350	42	COSL배포	COSL배포.py	개발규약	525
+country/YEM/ar	ar	native	1592	149	15	COSL배포	COSL배포.py	개발규약	525
+country/YEM/en	en	native	0	0	0				525
+country/ZAF/af	af	native	2017	225	25	COSL배포	COSL배포.py	개발규약	525
+country/ZAF/en	en	native	0	0	0				525
+country/ZAF/hi	hi	native	1841	175	20	COSL배포	COSL배포.py	개발규약	525
+country/ZAF/nr	nr	native	3437	350	43	COSL배포	COSL배포.py	개발규약	525
+country/ZAF/nso	nso	native	2350	254	28	COSL배포	COSL배포.py	개발규약	525
+country/ZAF/ss	ss	native	3436	350	42	COSL배포	COSL배포.py	개발규약	525
+country/ZAF/st	st	native	3436	349	42	COSL배포	COSL배포.py	개발규약	525
+country/ZAF/sw	sw	native	2204	242	25	COSL배포	COSL배포.py	개발규약	525
+country/ZAF/tn	tn	native	2329	252	28	COSL배포	COSL배포.py	개발규약	525
+country/ZAF/ts	ts	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/ZAF/ve	ve	native	3437	350	43	COSL배포	COSL배포.py	개발규약	525
+country/ZAF/xh	xh	native	2338	250	27	COSL배포	COSL배포.py	개발규약	525
+country/ZAF/zu	zu	native	2336	250	27	COSL배포	COSL배포.py	개발규약	525
+country/ZMB/bem	bem	native	3437	350	43	COSL배포	COSL배포.py	개발규약	525
+country/ZMB/en	en	native	0	0	0				525
+country/ZMB/kqn	kqn	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/ZMB/leb	leb	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/ZMB/loz	loz	native	3434	349	42	COSL배포	COSL배포.py	개발규약	525
+country/ZMB/lue	lue	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/ZMB/lun	lun	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/ZMB/nse	nse	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/ZMB/ny	ny	native	3437	350	42	COSL배포	COSL배포.py	개발규약	525
+country/ZMB/toi	toi	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/ZMB/tum	tum	native	3434	350	42	COSL배포	COSL배포.py	개발규약	525
+country/ZWE/en	en	native	0	0	0				525
+country/ZWE/kck	kck	native	3437	350	43	COSL배포	COSL배포.py	개발규약	525
+country/ZWE/mxc	mxc	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/ZWE/nd	nd	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/ZWE/ndc	ndc	native	3438	350	43	COSL배포	COSL배포.py	개발규약	525
+country/ZWE/ny	ny	native	3437	350	42	COSL배포	COSL배포.py	개발규약	525
+country/ZWE/sn	sn	native	3430	349	42	COSL배포	COSL배포.py	개발규약	525
+country/ZWE/tn	tn	native	2329	252	28	COSL배포	COSL배포.py	개발규약	525
+country/ZWE/ve	ve	native	3437	350	43	COSL배포	COSL배포.py	개발규약	525
+country/ABW/en	en	hosted	0	0	0				12
+country/ABW/nl	nl	hosted	0	0	0				12
+country/ABW/pap	pap	hosted	0	0	0				12
+country/AFG/bgn	bgn	hosted	0	0	0				12
+country/AFG/fa	fa	hosted	0	0	0				13
+country/AFG/haz	haz	hosted	0	0	0				12
+country/AFG/kaa	kaa	hosted	0	0	0				12
+country/AFG/kk_Arab	kk_Arab	hosted	0	0	0				12
+country/AFG/prd	prd	hosted	0	0	0				12
+country/AFG/ps	ps	hosted	0	0	0				12
+country/AFG/tk	tk	hosted	0	0	0				12
+country/AFG/ug	ug	hosted	0	0	0				12
+country/AFG/uz_Arab	uz_Arab	hosted	0	0	0				12
+country/AGO/kmb	kmb	hosted	0	0	0				12
+country/AGO/ln	ln	hosted	0	0	0				12
+country/AGO/pt	pt	hosted	0	0	0				13
+country/AGO/umb	umb	hosted	0	0	0				12
+country/AIA/en	en	hosted	0	0	0				12
+country/ALA/sv	sv	hosted	0	0	0				12
+country/ALB/el	el	hosted	0	0	0				13
+country/ALB/mk	mk	hosted	0	0	0				12
+country/ALB/sq	sq	hosted	0	0	0				12
+country/AND/ca	ca	hosted	0	0	0				12
+country/AND/es	es	hosted	0	0	0				13
+country/AND/fr	fr	hosted	0	0	0				13
+country/ARE/ar	ar	hosted	0	0	0				13
+country/ARE/bal	bal	hosted	0	0	0				12
+country/ARE/en	en	hosted	0	0	0				12
+country/ARE/fa	fa	hosted	0	0	0				13
+country/ARE/ml	ml	hosted	0	0	0				12
+country/ARE/ps	ps	hosted	0	0	0				12
+country/ARG/cy	cy	hosted	0	0	0				12
+country/ARG/en	en	hosted	0	0	0				12
+country/ARG/es	es	hosted	0	0	0				13
+country/ARG/gn	gn	hosted	0	0	0				12
+country/ARM/az	az	hosted	0	0	0				12
+country/ARM/hy	hy	hosted	0	0	0				12
+country/ARM/ku	ku	hosted	0	0	0				12
+country/ARM/ku_Cyrl	ku_Cyrl	hosted	0	0	0				12
+country/ARM/ru	ru	hosted	0	0	0				13
+country/ASM/en	en	hosted	0	0	0				12
+country/ASM/sm	sm	hosted	0	0	0				12
+country/ATA/und	und	hosted	0	0	0				12
+country/ATF/fr	fr	hosted	0	0	0				13
+country/ATG/en	en	hosted	0	0	0				12
+country/ATG/pt	pt	hosted	0	0	0				13
+country/AUS/en	en	hosted	0	0	0				12
+country/AUS/hnj	hnj	hosted	0	0	0				12
+country/AUS/it	it	hosted	0	0	0				13
+country/AUS/wbp	wbp	hosted	0	0	0				12
+country/AUS/zh_Hant	zh_Hant	hosted	0	0	0				13
+country/AUT/bar	bar	hosted	0	0	0				12
+country/AUT/de	de	hosted	0	0	0				13
+country/AUT/en	en	hosted	0	0	0				12
+country/AUT/fr	fr	hosted	0	0	0				13
+country/AUT/hr	hr	hosted	0	0	0				12
+country/AUT/hu	hu	hosted	0	0	0				12
+country/AUT/it	it	hosted	0	0	0				13
+country/AUT/sl	sl	hosted	0	0	0				12
+country/AZE/az	az	hosted	0	0	0				12
+country/AZE/az_Cyrl	az_Cyrl	hosted	0	0	0				12
+country/AZE/ku	ku	hosted	0	0	0				12
+country/AZE/ku_Cyrl	ku_Cyrl	hosted	0	0	0				12
+country/AZE/tkr	tkr	hosted	0	0	0				12
+country/AZE/tly	tly	hosted	0	0	0				12
+country/AZE/ttt	ttt	hosted	0	0	0				12
+country/BDI/en	en	hosted	0	0	0				12
+country/BDI/fr	fr	hosted	0	0	0				13
+country/BDI/rn	rn	hosted	0	0	0				12
+country/BDI/sw	sw	hosted	0	0	0				13
+country/BEL/de	de	hosted	0	0	0				13
+country/BEL/en	en	hosted	0	0	0				12
+country/BEL/fr	fr	hosted	0	0	0				13
+country/BEL/nl	nl	hosted	0	0	0				12
+country/BEL/vls	vls	hosted	0	0	0				12
+country/BEL/wa	wa	hosted	0	0	0				12
+country/BEN/blo	blo	hosted	0	0	0				12
+country/BEN/fon	fon	hosted	0	0	0				12
+country/BEN/fr	fr	hosted	0	0	0				13
+country/BEN/yo	yo	hosted	0	0	0				12
+country/BES/nl	nl	hosted	0	0	0				12
+country/BES/pap	pap	hosted	0	0	0				12
+country/BFA/dyu	dyu	hosted	0	0	0				12
+country/BFA/ff	ff	hosted	0	0	0				12
+country/BFA/ff_Adlm	ff_Adlm	hosted	0	0	0				12
+country/BFA/fr	fr	hosted	0	0	0				13
+country/BFA/mos	mos	hosted	0	0	0				12
+country/BGD/bn	bn	hosted	0	0	0				13
+country/BGD/ccp	ccp	hosted	0	0	0				12
+country/BGD/en	en	hosted	0	0	0				12
+country/BGD/grt	grt	hosted	0	0	0				12
+country/BGD/mni	mni	hosted	0	0	0				12
+country/BGD/mro	mro	hosted	0	0	0				12
+country/BGD/my	my	hosted	0	0	0				12
+country/BGD/rhg	rhg	hosted	0	0	0				12
+country/BGD/rkt	rkt	hosted	0	0	0				12
+country/BGD/syl	syl	hosted	0	0	0				12
+country/BGR/bg	bg	hosted	0	0	0				13
+country/BGR/de	de	hosted	0	0	0				13
+country/BGR/en	en	hosted	0	0	0				12
+country/BGR/ru	ru	hosted	0	0	0				13
+country/BGR/tr	tr	hosted	0	0	0				13
+country/BHR/ar	ar	hosted	0	0	0				13
+country/BHR/ml	ml	hosted	0	0	0				12
+country/BHS/en	en	hosted	0	0	0				12
+country/BIH/bs	bs	hosted	0	0	0				12
+country/BIH/bs_Cyrl	bs_Cyrl	hosted	0	0	0				12
+country/BIH/en	en	hosted	0	0	0				12
+country/BIH/hr	hr	hosted	0	0	0				12
+country/BIH/sr	sr	hosted	0	0	0				12
+country/BIH/sr_Latn	sr_Latn	hosted	0	0	0				12
+country/BLM/fr	fr	hosted	0	0	0				13
+country/BLR/be	be	hosted	0	0	0				12
+country/BLR/ru	ru	hosted	0	0	0				13
+country/BLZ/bzj	bzj	hosted	0	0	0				12
+country/BLZ/cab	cab	hosted	0	0	0				12
+country/BLZ/en	en	hosted	0	0	0				12
+country/BLZ/es	es	hosted	0	0	0				13
+country/BLZ/kek	kek	hosted	0	0	0				12
+country/BLZ/mop	mop	hosted	0	0	0				12
+country/BMU/en	en	hosted	0	0	0				12
+country/BOL/aro	aro	hosted	0	0	0				12
+country/BOL/ay	ay	hosted	0	0	0				12
+country/BOL/es	es	hosted	0	0	0				13
+country/BOL/gn	gn	hosted	0	0	0				12
+country/BOL/qu	qu	hosted	0	0	0				12
+country/BRA/de	de	hosted	0	0	0				13
+country/BRA/en	en	hosted	0	0	0				12
+country/BRA/es	es	hosted	0	0	0				13
+country/BRA/gub	gub	hosted	0	0	0				12
+country/BRA/it	it	hosted	0	0	0				13
+country/BRA/ja	ja	hosted	0	0	0				13
+country/BRA/kgp	kgp	hosted	0	0	0				12
+country/BRA/ko	ko	hosted	77	8	2	가동하기	부팅파일묶음.py	원문	13
+country/BRA/pt	pt	hosted	0	0	0				13
+country/BRA/vec	vec	hosted	0	0	0				12
+country/BRA/xav	xav	hosted	0	0	0				12
+country/BRA/yrl	yrl	hosted	0	0	0				12
+country/BRB/en	en	hosted	0	0	0				12
+country/BRN/en	en	hosted	0	0	0				12
+country/BRN/ms	ms	hosted	0	0	0				12
+country/BRN/ms_Arab	ms_Arab	hosted	0	0	0				12
+country/BRN/zh_Hant	zh_Hant	hosted	0	0	0				13
+country/BTN/dz	dz	hosted	0	0	0				12
+country/BTN/en	en	hosted	0	0	0				12
+country/BTN/lep	lep	hosted	0	0	0				12
+country/BTN/ne	ne	hosted	0	0	0				12
+country/BTN/tsj	tsj	hosted	0	0	0				12
+country/BVT/no	no	hosted	0	0	0				12
+country/BWA/af	af	hosted	0	0	0				12
+country/BWA/en	en	hosted	0	0	0				12
+country/BWA/tn	tn	hosted	0	0	0				12
+country/CAF/fr	fr	hosted	0	0	0				13
+country/CAF/ln	ln	hosted	0	0	0				12
+country/CAF/sg	sg	hosted	0	0	0				12
+country/CAN/ar	ar	hosted	0	0	0				13
+country/CAN/atj	atj	hosted	0	0	0				12
+country/CAN/bla	bla	hosted	0	0	0				12
+country/CAN/bn	bn	hosted	0	0	0				13
+country/CAN/chp	chp	hosted	0	0	0				12
+country/CAN/clc	clc	hosted	0	0	0				12
+country/CAN/cr	cr	hosted	0	0	0				12
+country/CAN/crg	crg	hosted	0	0	0				12
+country/CAN/crk	crk	hosted	0	0	0				12
+country/CAN/crl	crl	hosted	0	0	0				12
+country/CAN/csw	csw	hosted	0	0	0				12
+country/CAN/dak	dak	hosted	0	0	0				12
+country/CAN/de	de	hosted	0	0	0				13
+country/CAN/den	den	hosted	0	0	0				12
+country/CAN/dgr	dgr	hosted	0	0	0				12
+country/CAN/el	el	hosted	0	0	0				13
+country/CAN/en	en	hosted	0	0	0				12
+country/CAN/es	es	hosted	0	0	0				13
+country/CAN/fa	fa	hosted	0	0	0				13
+country/CAN/fil	fil	hosted	0	0	0				12
+country/CAN/fr	fr	hosted	0	0	0				13
+country/CAN/gu	gu	hosted	0	0	0				13
+country/CAN/gwi	gwi	hosted	0	0	0				12
+country/CAN/hi	hi	hosted	0	0	0				13
+country/CAN/hr	hr	hosted	0	0	0				12
+country/CAN/hu	hu	hosted	0	0	0				12
+country/CAN/hur	hur	hosted	0	0	0				12
+country/CAN/it	it	hosted	0	0	0				13
+country/CAN/iu	iu	hosted	0	0	0				12
+country/CAN/iu_Latn	iu_Latn	hosted	0	0	0				12
+country/CAN/ja	ja	hosted	0	0	0				13
+country/CAN/ko	ko	hosted	77	8	2	가동하기	부팅파일묶음.py	원문	13
+country/CAN/kwk	kwk	hosted	0	0	0				12
+country/CAN/lil	lil	hosted	0	0	0				12
+country/CAN/mic	mic	hosted	0	0	0				12
+country/CAN/moe	moe	hosted	0	0	0				12
+country/CAN/moh	moh	hosted	0	0	0				12
+country/CAN/nl	nl	hosted	0	0	0				12
+country/CAN/nsk	nsk	hosted	0	0	0				12
+country/CAN/oj	oj	hosted	0	0	0				12
+country/CAN/ojs	ojs	hosted	0	0	0				12
+country/CAN/ojw	ojw	hosted	0	0	0				12
+country/CAN/oka	oka	hosted	0	0	0				12
+country/CAN/pa	pa	hosted	0	0	0				12
+country/CAN/pdt	pdt	hosted	0	0	0				12
+country/CAN/pl	pl	hosted	0	0	0				12
+country/CAN/pqm	pqm	hosted	0	0	0				12
+country/CAN/pt	pt	hosted	0	0	0				13
+country/CAN/ro	ro	hosted	0	0	0				12
+country/CAN/ru	ru	hosted	0	0	0				13
+country/CAN/so	so	hosted	0	0	0				12
+country/CAN/sr	sr	hosted	0	0	0				12
+country/CAN/ta	ta	hosted	0	0	0				13
+country/CAN/tr	tr	hosted	0	0	0				13
+country/CAN/uk	uk	hosted	0	0	0				13
+country/CAN/ur	ur	hosted	0	0	0				13
+country/CAN/vi	vi	hosted	0	0	0				13
+country/CAN/war	war	hosted	0	0	0				12
+country/CAN/yue	yue	hosted	0	0	0				13
+country/CAN/zh	zh	hosted	0	0	0				13
+country/CCK/en	en	hosted	0	0	0				12
+country/CCK/ms_Arab	ms_Arab	hosted	0	0	0				12
+country/CHE/de	de	hosted	0	0	0				13
+country/CHE/en	en	hosted	0	0	0				12
+country/CHE/fr	fr	hosted	0	0	0				13
+country/CHE/gsw	gsw	hosted	0	0	0				12
+country/CHE/it	it	hosted	0	0	0				13
+country/CHE/lmo	lmo	hosted	0	0	0				12
+country/CHE/pt	pt	hosted	0	0	0				13
+country/CHE/rm	rm	hosted	0	0	0				12
+country/CHE/rmo	rmo	hosted	0	0	0				12
+country/CHE/wae	wae	hosted	0	0	0				12
+country/CHL/arn	arn	hosted	0	0	0				12
+country/CHL/en	en	hosted	0	0	0				12
+country/CHL/es	es	hosted	0	0	0				13
+country/CHN/bo	bo	hosted	0	0	0				12
+country/CHN/en	en	hosted	0	0	0				12
+country/CHN/gan	gan	hosted	0	0	0				12
+country/CHN/hak	hak	hosted	0	0	0				12
+country/CHN/hnj	hnj	hosted	0	0	0				12
+country/CHN/hsn	hsn	hosted	0	0	0				12
+country/CHN/ii	ii	hosted	0	0	0				12
+country/CHN/khb	khb	hosted	0	0	0				12
+country/CHN/kk_Arab	kk_Arab	hosted	0	0	0				12
+country/CHN/ko	ko	hosted	77	8	2	가동하기	부팅파일묶음.py	원문	13
+country/CHN/ky_Arab	ky_Arab	hosted	0	0	0				12
+country/CHN/lcp	lcp	hosted	0	0	0				12
+country/CHN/lis	lis	hosted	0	0	0				12
+country/CHN/lzh	lzh	hosted	0	0	0				12
+country/CHN/mn_Mong	mn_Mong	hosted	0	0	0				12
+country/CHN/mww	mww	hosted	0	0	0				12
+country/CHN/nan	nan	hosted	0	0	0				12
+country/CHN/nxq	nxq	hosted	0	0	0				12
+country/CHN/ru	ru	hosted	0	0	0				13
+country/CHN/stu_Tale	stu_Tale	hosted	0	0	0				12
+country/CHN/tdd	tdd	hosted	0	0	0				12
+country/CHN/ug	ug	hosted	0	0	0				12
+country/CHN/uz_Cyrl	uz_Cyrl	hosted	0	0	0				12
+country/CHN/vi	vi	hosted	0	0	0				13
+country/CHN/wuu	wuu	hosted	0	0	0				12
+country/CHN/yue	yue	hosted	0	0	0				13
+country/CHN/yue_Hans	yue_Hans	hosted	0	0	0				12
+country/CHN/za	za	hosted	0	0	0				12
+country/CHN/zh	zh	hosted	0	0	0				13
+country/CIV/bci	bci	hosted	0	0	0				12
+country/CIV/bqv	bqv	hosted	0	0	0				12
+country/CIV/dnj	dnj	hosted	0	0	0				12
+country/CIV/fr	fr	hosted	0	0	0				13
+country/CIV/kfo	kfo	hosted	0	0	0				12
+country/CIV/sef	sef	hosted	0	0	0				12
+country/CMR/agq	agq	hosted	0	0	0				12
+country/CMR/ar	ar	hosted	0	0	0				13
+country/CMR/bas	bas	hosted	0	0	0				12
+country/CMR/bax	bax	hosted	0	0	0				12
+country/CMR/bbj	bbj	hosted	0	0	0				12
+country/CMR/bfd	bfd	hosted	0	0	0				12
+country/CMR/bkm	bkm	hosted	0	0	0				12
+country/CMR/bss	bss	hosted	0	0	0				12
+country/CMR/bum	bum	hosted	0	0	0				12
+country/CMR/byv	byv	hosted	0	0	0				12
+country/CMR/dua	dua	hosted	0	0	0				12
+country/CMR/en	en	hosted	0	0	0				12
+country/CMR/ewo	ewo	hosted	0	0	0				12
+country/CMR/ff	ff	hosted	0	0	0				12
+country/CMR/ff_Adlm	ff_Adlm	hosted	0	0	0				12
+country/CMR/fr	fr	hosted	0	0	0				13
+country/CMR/ha_Arab	ha_Arab	hosted	0	0	0				12
+country/CMR/jgo	jgo	hosted	0	0	0				12
+country/CMR/ken	ken	hosted	0	0	0				12
+country/CMR/kkj	kkj	hosted	0	0	0				12
+country/CMR/ksf	ksf	hosted	0	0	0				12
+country/CMR/maf	maf	hosted	0	0	0				12
+country/CMR/mgo	mgo	hosted	0	0	0				12
+country/CMR/mua	mua	hosted	0	0	0				12
+country/CMR/nmg	nmg	hosted	0	0	0				12
+country/CMR/nnh	nnh	hosted	0	0	0				12
+country/CMR/yav	yav	hosted	0	0	0				12
+country/CMR/ybb	ybb	hosted	0	0	0				12
+country/COD/fr	fr	hosted	0	0	0				13
+country/COD/kg	kg	hosted	0	0	0				12
+country/COD/ln	ln	hosted	0	0	0				12
+country/COD/lol	lol	hosted	0	0	0				12
+country/COD/lu	lu	hosted	0	0	0				12
+country/COD/lua	lua	hosted	0	0	0				12
+country/COD/rw	rw	hosted	0	0	0				12
+country/COD/sw	sw	hosted	0	0	0				13
+country/COG/fr	fr	hosted	0	0	0				13
+country/COG/ln	ln	hosted	0	0	0				12
+country/COK/en	en	hosted	0	0	0				12
+country/COL/es	es	hosted	0	0	0				13
+country/COL/guc	guc	hosted	0	0	0				12
+country/COL/yrl	yrl	hosted	0	0	0				12
+country/COM/ar	ar	hosted	0	0	0				13
+country/COM/fr	fr	hosted	0	0	0				13
+country/COM/wni	wni	hosted	0	0	0				12
+country/COM/zdj	zdj	hosted	0	0	0				12
+country/CPV/kea	kea	hosted	0	0	0				12
+country/CPV/pt	pt	hosted	0	0	0				13
+country/CRI/es	es	hosted	0	0	0				13
+country/CUB/es	es	hosted	0	0	0				13
+country/CUW/es	es	hosted	0	0	0				13
+country/CUW/nl	nl	hosted	0	0	0				12
+country/CUW/pap	pap	hosted	0	0	0				12
+country/CXR/en	en	hosted	0	0	0				12
+country/CYM/en	en	hosted	0	0	0				12
+country/CYP/ar	ar	hosted	0	0	0				13
+country/CYP/ecy	ecy	hosted	0	0	0				12
+country/CYP/el	el	hosted	0	0	0				13
+country/CYP/en	en	hosted	0	0	0				12
+country/CYP/fr	fr	hosted	0	0	0				13
+country/CYP/hy	hy	hosted	0	0	0				12
+country/CYP/tr	tr	hosted	0	0	0				13
+country/CZE/cs	cs	hosted	0	0	0				12
+country/CZE/de	de	hosted	0	0	0				13
+country/CZE/en	en	hosted	0	0	0				12
+country/CZE/pl	pl	hosted	0	0	0				12
+country/CZE/sk	sk	hosted	0	0	0				12
+country/DEU/bar	bar	hosted	0	0	0				12
+country/DEU/da	da	hosted	0	0	0				12
+country/DEU/de	de	hosted	0	0	0				13
+country/DEU/dsb	dsb	hosted	0	0	0				12
+country/DEU/el	el	hosted	0	0	0				13
+country/DEU/en	en	hosted	0	0	0				12
+country/DEU/es	es	hosted	0	0	0				13
+country/DEU/fr	fr	hosted	0	0	0				13
+country/DEU/frr	frr	hosted	0	0	0				12
+country/DEU/frs	frs	hosted	0	0	0				12
+country/DEU/gsw	gsw	hosted	0	0	0				12
+country/DEU/hr	hr	hosted	0	0	0				12
+country/DEU/hsb	hsb	hosted	0	0	0				12
+country/DEU/it	it	hosted	0	0	0				13
+country/DEU/ksh	ksh	hosted	0	0	0				12
+country/DEU/ku	ku	hosted	0	0	0				12
+country/DEU/nds	nds	hosted	0	0	0				12
+country/DEU/nl	nl	hosted	0	0	0				12
+country/DEU/pfl	pfl	hosted	0	0	0				12
+country/DEU/pl	pl	hosted	0	0	0				12
+country/DEU/ru	ru	hosted	0	0	0				13
+country/DEU/stq	stq	hosted	0	0	0				12
+country/DEU/swg	swg	hosted	0	0	0				12
+country/DEU/tr	tr	hosted	0	0	0				13
+country/DEU/vmf	vmf	hosted	0	0	0				12
+country/DJI/aa	aa	hosted	0	0	0				12
+country/DJI/ar	ar	hosted	0	0	0				13
+country/DJI/fr	fr	hosted	0	0	0				13
+country/DJI/so	so	hosted	0	0	0				12
+country/DMA/en	en	hosted	0	0	0				12
+country/DNK/da	da	hosted	0	0	0				12
+country/DNK/de	de	hosted	0	0	0				13
+country/DNK/en	en	hosted	0	0	0				12
+country/DNK/fo	fo	hosted	0	0	0				12
+country/DNK/jut	jut	hosted	0	0	0				12
+country/DNK/kl	kl	hosted	0	0	0				12
+country/DNK/sv	sv	hosted	0	0	0				12
+country/DOM/en	en	hosted	0	0	0				12
+country/DOM/es	es	hosted	0	0	0				13
+country/DZA/ar	ar	hosted	0	0	0				13
+country/DZA/arq	arq	hosted	0	0	0				12
+country/DZA/en	en	hosted	0	0	0				12
+country/DZA/fr	fr	hosted	0	0	0				13
+country/DZA/grr	grr	hosted	0	0	0				12
+country/DZA/kab	kab	hosted	0	0	0				12
+country/DZA/mey	mey	hosted	0	0	0				12
+country/DZA/mzb	mzb	hosted	0	0	0				12
+country/ECU/es	es	hosted	0	0	0				13
+country/ECU/qu	qu	hosted	0	0	0				12
+country/ECU/qug	qug	hosted	0	0	0				12
+country/EGY/ar	ar	hosted	0	0	0				13
+country/EGY/arz	arz	hosted	0	0	0				12
+country/EGY/cop	cop	hosted	0	0	0				12
+country/EGY/el	el	hosted	0	0	0				13
+country/EGY/en	en	hosted	0	0	0				12
+country/ERI/aa	aa	hosted	0	0	0				12
+country/ERI/ar	ar	hosted	0	0	0				13
+country/ERI/byn	byn	hosted	0	0	0				12
+country/ERI/en	en	hosted	0	0	0				12
+country/ERI/ssy	ssy	hosted	0	0	0				12
+country/ERI/ti	ti	hosted	0	0	0				12
+country/ERI/tig	tig	hosted	0	0	0				12
+country/ESH/ar	ar	hosted	0	0	0				13
+country/ESH/mey	mey	hosted	0	0	0				12
+country/ESP/an	an	hosted	0	0	0				12
+country/ESP/ast	ast	hosted	0	0	0				12
+country/ESP/ca	ca	hosted	0	0	0				12
+country/ESP/en	en	hosted	0	0	0				12
+country/ESP/es	es	hosted	0	0	0				13
+country/ESP/eu	eu	hosted	0	0	0				12
+country/ESP/ext	ext	hosted	0	0	0				12
+country/ESP/gl	gl	hosted	0	0	0				12
+country/ESP/oc	oc	hosted	0	0	0				12
+country/EST/en	en	hosted	0	0	0				12
+country/EST/et	et	hosted	0	0	0				12
+country/EST/fi	fi	hosted	0	0	0				12
+country/EST/ie	ie	hosted	0	0	0				12
+country/EST/ru	ru	hosted	0	0	0				13
+country/EST/vro	vro	hosted	0	0	0				12
+country/ETH/aa	aa	hosted	0	0	0				12
+country/ETH/am	am	hosted	0	0	0				12
+country/ETH/en	en	hosted	0	0	0				12
+country/ETH/gez	gez	hosted	0	0	0				12
+country/ETH/om	om	hosted	0	0	0				12
+country/ETH/sid	sid	hosted	0	0	0				12
+country/ETH/so	so	hosted	0	0	0				12
+country/ETH/ti	ti	hosted	0	0	0				12
+country/ETH/wal	wal	hosted	0	0	0				12
+country/FIN/de	de	hosted	0	0	0				13
+country/FIN/en	en	hosted	0	0	0				12
+country/FIN/et	et	hosted	0	0	0				12
+country/FIN/fi	fi	hosted	0	0	0				12
+country/FIN/rmf	rmf	hosted	0	0	0				12
+country/FIN/ru	ru	hosted	0	0	0				13
+country/FIN/se	se	hosted	0	0	0				12
+country/FIN/smn	smn	hosted	0	0	0				12
+country/FIN/sms	sms	hosted	0	0	0				12
+country/FIN/sv	sv	hosted	0	0	0				12
+country/FJI/en	en	hosted	0	0	0				12
+country/FJI/fj	fj	hosted	0	0	0				12
+country/FJI/hi	hi	hosted	0	0	0				13
+country/FJI/hif	hif	hosted	0	0	0				12
+country/FJI/rtm	rtm	hosted	0	0	0				12
+country/FLK/en	en	hosted	0	0	0				12
+country/FRA/br	br	hosted	0	0	0				12
+country/FRA/ca	ca	hosted	0	0	0				12
+country/FRA/co	co	hosted	0	0	0				12
+country/FRA/de	de	hosted	0	0	0				13
+country/FRA/en	en	hosted	0	0	0				12
+country/FRA/es	es	hosted	0	0	0				13
+country/FRA/eu	eu	hosted	0	0	0				12
+country/FRA/fr	fr	hosted	0	0	0				13
+country/FRA/frp	frp	hosted	0	0	0				12
+country/FRA/gsw	gsw	hosted	0	0	0				12
+country/FRA/hnj	hnj	hosted	0	0	0				12
+country/FRA/ia	ia	hosted	0	0	0				12
+country/FRA/it	it	hosted	0	0	0				13
+country/FRA/mww	mww	hosted	0	0	0				12
+country/FRA/nl	nl	hosted	0	0	0				12
+country/FRA/oc	oc	hosted	0	0	0				12
+country/FRA/pcd	pcd	hosted	0	0	0				12
+country/FRA/pt	pt	hosted	0	0	0				13
+country/FRO/fo	fo	hosted	0	0	0				12
+country/FSM/chk	chk	hosted	0	0	0				12
+country/FSM/en	en	hosted	0	0	0				12
+country/FSM/kos	kos	hosted	0	0	0				12
+country/FSM/pon	pon	hosted	0	0	0				12
+country/FSM/uli	uli	hosted	0	0	0				12
+country/FSM/yap	yap	hosted	0	0	0				12
+country/GAB/fr	fr	hosted	0	0	0				13
+country/GAB/puu	puu	hosted	0	0	0				12
+country/GBR/ar	ar	hosted	0	0	0				13
+country/GBR/bn	bn	hosted	0	0	0				13
+country/GBR/cy	cy	hosted	0	0	0				12
+country/GBR/de	de	hosted	0	0	0				13
+country/GBR/en	en	hosted	0	0	0				12
+country/GBR/en_Shaw	en_Shaw	hosted	0	0	0				12
+country/GBR/es	es	hosted	0	0	0				13
+country/GBR/fr	fr	hosted	0	0	0				13
+country/GBR/ga	ga	hosted	0	0	0				12
+country/GBR/gd	gd	hosted	0	0	0				12
+country/GBR/gu	gu	hosted	0	0	0				13
+country/GBR/it	it	hosted	0	0	0				13
+country/GBR/kw	kw	hosted	0	0	0				12
+country/GBR/lt	lt	hosted	0	0	0				12
+country/GBR/pa	pa	hosted	0	0	0				12
+country/GBR/pi	pi	hosted	0	0	0				12
+country/GBR/pl	pl	hosted	0	0	0				12
+country/GBR/pt	pt	hosted	0	0	0				13
+country/GBR/ro	ro	hosted	0	0	0				12
+country/GBR/sco	sco	hosted	0	0	0				12
+country/GBR/so	so	hosted	0	0	0				12
+country/GBR/ta	ta	hosted	0	0	0				13
+country/GBR/tr	tr	hosted	0	0	0				13
+country/GBR/ur	ur	hosted	0	0	0				13
+country/GBR/zh_Hant	zh_Hant	hosted	0	0	0				13
+country/GEO/ab	ab	hosted	0	0	0				12
+country/GEO/hy	hy	hosted	0	0	0				12
+country/GEO/ka	ka	hosted	0	0	0				12
+country/GEO/ku_Cyrl	ku_Cyrl	hosted	0	0	0				12
+country/GEO/lzz_Geor	lzz_Geor	hosted	0	0	0				12
+country/GEO/os	os	hosted	0	0	0				12
+country/GEO/ru	ru	hosted	0	0	0				13
+country/GEO/xmf	xmf	hosted	0	0	0				12
+country/GGY/en	en	hosted	0	0	0				12
+country/GHA/abr	abr	hosted	0	0	0				12
+country/GHA/ada	ada	hosted	0	0	0				12
+country/GHA/ak	ak	hosted	0	0	0				12
+country/GHA/ee	ee	hosted	0	0	0				12
+country/GHA/en	en	hosted	0	0	0				12
+country/GHA/ff	ff	hosted	0	0	0				12
+country/GHA/ff_Adlm	ff_Adlm	hosted	0	0	0				12
+country/GHA/gaa	gaa	hosted	0	0	0				12
+country/GHA/gur	gur	hosted	0	0	0				12
+country/GHA/ha	ha	hosted	0	0	0				12
+country/GHA/nzi	nzi	hosted	0	0	0				12
+country/GHA/saf	saf	hosted	0	0	0				12
+country/GIB/en	en	hosted	0	0	0				12
+country/GIB/es	es	hosted	0	0	0				13
+country/GIN/ff	ff	hosted	0	0	0				12
+country/GIN/ff_Adlm	ff_Adlm	hosted	0	0	0				12
+country/GIN/fr	fr	hosted	0	0	0				13
+country/GIN/kpe	kpe	hosted	0	0	0				12
+country/GIN/man	man	hosted	0	0	0				12
+country/GIN/man_Nkoo	man_Nkoo	hosted	0	0	0				12
+country/GIN/nqo	nqo	hosted	0	0	0				12
+country/GIN/sus	sus	hosted	0	0	0				12
+country/GLP/fr	fr	hosted	0	0	0				13
+country/GMB/en	en	hosted	0	0	0				12
+country/GMB/ff	ff	hosted	0	0	0				12
+country/GMB/ff_Adlm	ff_Adlm	hosted	0	0	0				12
+country/GMB/man	man	hosted	0	0	0				12
+country/GMB/man_Nkoo	man_Nkoo	hosted	0	0	0				12
+country/GNB/ff	ff	hosted	0	0	0				12
+country/GNB/ff_Adlm	ff_Adlm	hosted	0	0	0				12
+country/GNB/fr	fr	hosted	0	0	0				13
+country/GNB/knf	knf	hosted	0	0	0				12
+country/GNB/pt	pt	hosted	0	0	0				13
+country/GNQ/bvb	bvb	hosted	0	0	0				12
+country/GNQ/es	es	hosted	0	0	0				13
+country/GNQ/fan	fan	hosted	0	0	0				12
+country/GNQ/fr	fr	hosted	0	0	0				13
+country/GNQ/pt	pt	hosted	0	0	0				13
+country/GRC/bg	bg	hosted	0	0	0				13
+country/GRC/de	de	hosted	0	0	0				13
+country/GRC/el	el	hosted	0	0	0				13
+country/GRC/en	en	hosted	0	0	0				12
+country/GRC/fr	fr	hosted	0	0	0				13
+country/GRC/gmy	gmy	hosted	0	0	0				12
+country/GRC/grc	grc	hosted	0	0	0				12
+country/GRC/mk	mk	hosted	0	0	0				12
+country/GRC/pnt	pnt	hosted	0	0	0				12
+country/GRC/sq	sq	hosted	0	0	0				12
+country/GRC/tr	tr	hosted	0	0	0				13
+country/GRC/tsd	tsd	hosted	0	0	0				12
+country/GRD/en	en	hosted	0	0	0				12
+country/GRL/da	da	hosted	0	0	0				12
+country/GRL/kl	kl	hosted	0	0	0				12
+country/GTM/acr	acr	hosted	0	0	0				12
+country/GTM/agu	agu	hosted	0	0	0				12
+country/GTM/caa	caa	hosted	0	0	0				12
+country/GTM/cab	cab	hosted	0	0	0				12
+country/GTM/cac	cac	hosted	0	0	0				12
+country/GTM/cak	cak	hosted	0	0	0				12
+country/GTM/ckz	ckz	hosted	0	0	0				12
+country/GTM/en	en	hosted	0	0	0				12
+country/GTM/es	es	hosted	0	0	0				13
+country/GTM/itz	itz	hosted	0	0	0				12
+country/GTM/ixl	ixl	hosted	0	0	0				12
+country/GTM/jac	jac	hosted	0	0	0				12
+country/GTM/kek	kek	hosted	0	0	0				12
+country/GTM/kjb	kjb	hosted	0	0	0				12
+country/GTM/knj	knj	hosted	0	0	0				12
+country/GTM/mam	mam	hosted	0	0	0				12
+country/GTM/mop	mop	hosted	0	0	0				12
+country/GTM/poc	poc	hosted	0	0	0				12
+country/GTM/poh	poh	hosted	0	0	0				12
+country/GTM/quc	quc	hosted	0	0	0				12
+country/GTM/qum	qum	hosted	0	0	0				12
+country/GTM/quv	quv	hosted	0	0	0				12
+country/GTM/ttc	ttc	hosted	0	0	0				12
+country/GTM/tzj	tzj	hosted	0	0	0				12
+country/GTM/usp	usp	hosted	0	0	0				12
+country/GTM/xin	xin	hosted	0	0	0				12
+country/GUF/fr	fr	hosted	0	0	0				13
+country/GUF/gcr	gcr	hosted	0	0	0				12
+country/GUF/hnj	hnj	hosted	0	0	0				12
+country/GUF/zh_Hant	zh_Hant	hosted	0	0	0				13
+country/GUM/ch	ch	hosted	0	0	0				12
+country/GUM/en	en	hosted	0	0	0				12
+country/GUY/en	en	hosted	0	0	0				12
+country/HKG/en	en	hosted	0	0	0				12
+country/HKG/yue	yue	hosted	0	0	0				13
+country/HKG/zh	zh	hosted	0	0	0				13
+country/HKG/zh_Hant	zh_Hant	hosted	0	0	0				13
+country/HMD/und	und	hosted	0	0	0				12
+country/HND/cab	cab	hosted	0	0	0				12
+country/HND/en	en	hosted	0	0	0				12
+country/HND/es	es	hosted	0	0	0				13
+country/HRV/en	en	hosted	0	0	0				12
+country/HRV/hr	hr	hosted	0	0	0				12
+country/HRV/it	it	hosted	0	0	0				13
+country/HRV/vec	vec	hosted	0	0	0				12
+country/HTI/fr	fr	hosted	0	0	0				13
+country/HTI/ht	ht	hosted	0	0	0				12
+country/HUN/de	de	hosted	0	0	0				13
+country/HUN/en	en	hosted	0	0	0				12
+country/HUN/fr	fr	hosted	0	0	0				13
+country/HUN/hr	hr	hosted	0	0	0				12
+country/HUN/hu	hu	hosted	0	0	0				12
+country/HUN/ro	ro	hosted	0	0	0				12
+country/HUN/sk	sk	hosted	0	0	0				12
+country/HUN/sl	sl	hosted	0	0	0				12
+country/IDN/ace	ace	hosted	0	0	0				12
+country/IDN/aoz	aoz	hosted	0	0	0				12
+country/IDN/ban	ban	hosted	0	0	0				12
+country/IDN/ban_Bali	ban_Bali	hosted	0	0	0				12
+country/IDN/bbc	bbc	hosted	0	0	0				12
+country/IDN/bew	bew	hosted	0	0	0				12
+country/IDN/bjn	bjn	hosted	0	0	0				12
+country/IDN/bug	bug	hosted	0	0	0				12
+country/IDN/gay	gay	hosted	0	0	0				12
+country/IDN/gor	gor	hosted	0	0	0				12
+country/IDN/id	id	hosted	0	0	0				13
+country/IDN/jv	jv	hosted	0	0	0				12
+country/IDN/kaw	kaw	hosted	0	0	0				12
+country/IDN/kge	kge	hosted	0	0	0				12
+country/IDN/kvr	kvr	hosted	0	0	0				12
+country/IDN/lbw	lbw	hosted	0	0	0				12
+country/IDN/ljp	ljp	hosted	0	0	0				12
+country/IDN/mad	mad	hosted	0	0	0				12
+country/IDN/mak	mak	hosted	0	0	0				12
+country/IDN/mdr	mdr	hosted	0	0	0				12
+country/IDN/min	min	hosted	0	0	0				12
+country/IDN/ms	ms	hosted	0	0	0				12
+country/IDN/ms_Arab	ms_Arab	hosted	0	0	0				12
+country/IDN/mwv	mwv	hosted	0	0	0				12
+country/IDN/nij	nij	hosted	0	0	0				12
+country/IDN/rej	rej	hosted	0	0	0				12
+country/IDN/rob	rob	hosted	0	0	0				12
+country/IDN/sas	sas	hosted	0	0	0				12
+country/IDN/sly	sly	hosted	0	0	0				12
+country/IDN/su	su	hosted	0	0	0				12
+country/IDN/sxn	sxn	hosted	0	0	0				12
+country/IDN/zh_Hant	zh_Hant	hosted	0	0	0				13
+country/IMN/en	en	hosted	0	0	0				12
+country/IMN/gv	gv	hosted	0	0	0				12
+country/IND/as	as	hosted	0	0	0				12
+country/IND/awa	awa	hosted	0	0	0				12
+country/IND/bfq	bfq	hosted	0	0	0				12
+country/IND/bft	bft	hosted	0	0	0				12
+country/IND/bfy	bfy	hosted	0	0	0				12
+country/IND/bgc	bgc	hosted	0	0	0				12
+country/IND/bhb	bhb	hosted	0	0	0				12
+country/IND/bhi	bhi	hosted	0	0	0				12
+country/IND/bho	bho	hosted	0	0	0				12
+country/IND/bjj	bjj	hosted	0	0	0				12
+country/IND/bn	bn	hosted	0	0	0				13
+country/IND/bo	bo	hosted	0	0	0				12
+country/IND/bpy	bpy	hosted	0	0	0				12
+country/IND/bra	bra	hosted	0	0	0				12
+country/IND/brx	brx	hosted	0	0	0				12
+country/IND/btv	btv	hosted	0	0	0				12
+country/IND/ccp	ccp	hosted	0	0	0				12
+country/IND/dcc	dcc	hosted	0	0	0				12
+country/IND/doi	doi	hosted	0	0	0				12
+country/IND/dv	dv	hosted	0	0	0				12
+country/IND/dz	dz	hosted	0	0	0				12
+country/IND/en	en	hosted	0	0	0				12
+country/IND/gbm	gbm	hosted	0	0	0				12
+country/IND/gon	gon	hosted	0	0	0				12
+country/IND/grt	grt	hosted	0	0	0				12
+country/IND/gu	gu	hosted	0	0	0				13
+country/IND/hi	hi	hosted	0	0	0				13
+country/IND/hi_Latn	hi_Latn	hosted	0	0	0				12
+country/IND/hne	hne	hosted	0	0	0				12
+country/IND/hoc	hoc	hosted	0	0	0				12
+country/IND/hoj	hoj	hosted	0	0	0				12
+country/IND/kfr	kfr	hosted	0	0	0				12
+country/IND/kfy	kfy	hosted	0	0	0				12
+country/IND/kha	kha	hosted	0	0	0				12
+country/IND/khn	khn	hosted	0	0	0				12
+country/IND/kht	kht	hosted	0	0	0				12
+country/IND/kn	kn	hosted	0	0	0				12
+country/IND/knn	knn	hosted	0	0	0				12
+country/IND/kok	kok	hosted	0	0	0				12
+country/IND/kru	kru	hosted	0	0	0				12
+country/IND/ks	ks	hosted	0	0	0				12
+country/IND/kxv	kxv	hosted	0	0	0				12
+country/IND/lah	lah	hosted	0	0	0				12
+country/IND/lep	lep	hosted	0	0	0				12
+country/IND/lif	lif	hosted	0	0	0				12
+country/IND/lmn	lmn	hosted	0	0	0				12
+country/IND/mag	mag	hosted	0	0	0				12
+country/IND/mai	mai	hosted	0	0	0				12
+country/IND/ml	ml	hosted	0	0	0				12
+country/IND/mni	mni	hosted	0	0	0				12
+country/IND/mr	mr	hosted	0	0	0				13
+country/IND/mtr	mtr	hosted	0	0	0				12
+country/IND/mwr	mwr	hosted	0	0	0				12
+country/IND/ne	ne	hosted	0	0	0				12
+country/IND/njo	njo	hosted	0	0	0				12
+country/IND/noe	noe	hosted	0	0	0				12
+country/IND/or	or	hosted	0	0	0				12
+country/IND/pa	pa	hosted	0	0	0				12
+country/IND/pi_Deva	pi_Deva	hosted	0	0	0				12
+country/IND/raj	raj	hosted	0	0	0				12
+country/IND/ria	ria	hosted	0	0	0				12
+country/IND/rkt	rkt	hosted	0	0	0				12
+country/IND/sa	sa	hosted	0	0	0				12
+country/IND/sat	sat	hosted	0	0	0				12
+country/IND/saz	saz	hosted	0	0	0				12
+country/IND/sck	sck	hosted	0	0	0				12
+country/IND/sd	sd	hosted	0	0	0				12
+country/IND/sd_Deva	sd_Deva	hosted	0	0	0				12
+country/IND/srx	srx	hosted	0	0	0				12
+country/IND/swv	swv	hosted	0	0	0				12
+country/IND/ta	ta	hosted	0	0	0				13
+country/IND/tcy	tcy	hosted	0	0	0				12
+country/IND/te	te	hosted	0	0	0				13
+country/IND/unr	unr	hosted	0	0	0				12
+country/IND/unx	unx	hosted	0	0	0				12
+country/IND/ur	ur	hosted	0	0	0				13
+country/IND/wbq	wbq	hosted	0	0	0				12
+country/IND/wbr	wbr	hosted	0	0	0				12
+country/IND/wtm	wtm	hosted	0	0	0				12
+country/IND/xnr	xnr	hosted	0	0	0				12
+country/IOT/en	en	hosted	0	0	0				12
+country/IRL/en	en	hosted	0	0	0				12
+country/IRL/fr	fr	hosted	0	0	0				13
+country/IRL/ga	ga	hosted	0	0	0				12
+country/IRN/ar	ar	hosted	0	0	0				13
+country/IRN/az_Arab	az_Arab	hosted	0	0	0				12
+country/IRN/bal	bal	hosted	0	0	0				12
+country/IRN/bgn	bgn	hosted	0	0	0				12
+country/IRN/bqi	bqi	hosted	0	0	0				12
+country/IRN/ckb	ckb	hosted	0	0	0				12
+country/IRN/fa	fa	hosted	0	0	0				13
+country/IRN/gbz	gbz	hosted	0	0	0				12
+country/IRN/glk	glk	hosted	0	0	0				12
+country/IRN/hy	hy	hosted	0	0	0				12
+country/IRN/ka	ka	hosted	0	0	0				12
+country/IRN/kaa	kaa	hosted	0	0	0				12
+country/IRN/kk_Arab	kk_Arab	hosted	0	0	0				12
+country/IRN/ku_Arab	ku_Arab	hosted	0	0	0				12
+country/IRN/lki	lki	hosted	0	0	0				12
+country/IRN/lrc	lrc	hosted	0	0	0				12
+country/IRN/luz	luz	hosted	0	0	0				12
+country/IRN/mzn	mzn	hosted	0	0	0				12
+country/IRN/prd	prd	hosted	0	0	0				12
+country/IRN/ps	ps	hosted	0	0	0				12
+country/IRN/rmt	rmt	hosted	0	0	0				12
+country/IRN/sdh	sdh	hosted	0	0	0				12
+country/IRN/tk	tk	hosted	0	0	0				12
+country/IRQ/ar	ar	hosted	0	0	0				13
+country/IRQ/az_Arab	az_Arab	hosted	0	0	0				12
+country/IRQ/ckb	ckb	hosted	0	0	0				12
+country/IRQ/en	en	hosted	0	0	0				12
+country/IRQ/fa	fa	hosted	0	0	0				13
+country/IRQ/ku_Arab	ku_Arab	hosted	0	0	0				12
+country/IRQ/lrc	lrc	hosted	0	0	0				12
+country/IRQ/syr	syr	hosted	0	0	0				12
+country/ISL/da	da	hosted	0	0	0				12
+country/ISL/is	is	hosted	0	0	0				12
+country/ISR/am	am	hosted	0	0	0				12
+country/ISR/apc	apc	hosted	0	0	0				12
+country/ISR/ar	ar	hosted	0	0	0				13
+country/ISR/en	en	hosted	0	0	0				12
+country/ISR/he	he	hosted	0	0	0				13
+country/ISR/hu	hu	hosted	0	0	0				12
+country/ISR/lad	lad	hosted	0	0	0				12
+country/ISR/ml	ml	hosted	0	0	0				12
+country/ISR/pl	pl	hosted	0	0	0				12
+country/ISR/ro	ro	hosted	0	0	0				12
+country/ISR/ru	ru	hosted	0	0	0				13
+country/ISR/ti	ti	hosted	0	0	0				12
+country/ISR/yi	yi	hosted	0	0	0				12
+country/ITA/ca	ca	hosted	0	0	0				12
+country/ITA/de	de	hosted	0	0	0				13
+country/ITA/egl	egl	hosted	0	0	0				12
+country/ITA/el	el	hosted	0	0	0				13
+country/ITA/en	en	hosted	0	0	0				12
+country/ITA/fr	fr	hosted	0	0	0				13
+country/ITA/fur	fur	hosted	0	0	0				12
+country/ITA/hr	hr	hosted	0	0	0				12
+country/ITA/it	it	hosted	0	0	0				13
+country/ITA/lij	lij	hosted	0	0	0				12
+country/ITA/lld	lld	hosted	0	0	0				12
+country/ITA/lmo	lmo	hosted	0	0	0				12
+country/ITA/mhn	mhn	hosted	0	0	0				12
+country/ITA/nap	nap	hosted	0	0	0				12
+country/ITA/pms	pms	hosted	0	0	0				12
+country/ITA/rgn	rgn	hosted	0	0	0				12
+country/ITA/sc	sc	hosted	0	0	0				12
+country/ITA/scn	scn	hosted	0	0	0				12
+country/ITA/sdc	sdc	hosted	0	0	0				12
+country/ITA/sl	sl	hosted	0	0	0				12
+country/ITA/vec	vec	hosted	0	0	0				12
+country/JAM/en	en	hosted	0	0	0				12
+country/JAM/jam	jam	hosted	0	0	0				12
+country/JEY/en	en	hosted	0	0	0				12
+country/JOR/apc	apc	hosted	0	0	0				12
+country/JOR/ar	ar	hosted	0	0	0				13
+country/JOR/en	en	hosted	0	0	0				12
+country/JPN/ja	ja	hosted	0	0	0				13
+country/JPN/ko	ko	hosted	77	8	2	가동하기	부팅파일묶음.py	원문	13
+country/JPN/ryu	ryu	hosted	0	0	0				12
+country/KAZ/de	de	hosted	0	0	0				13
+country/KAZ/en	en	hosted	0	0	0				12
+country/KAZ/kaa	kaa	hosted	0	0	0				12
+country/KAZ/kk	kk	hosted	0	0	0				12
+country/KAZ/ru	ru	hosted	0	0	0				13
+country/KAZ/ug_Cyrl	ug_Cyrl	hosted	0	0	0				12
+country/KEN/ar	ar	hosted	0	0	0				13
+country/KEN/dav	dav	hosted	0	0	0				12
+country/KEN/ebu	ebu	hosted	0	0	0				12
+country/KEN/en	en	hosted	0	0	0				12
+country/KEN/gu	gu	hosted	0	0	0				13
+country/KEN/guz	guz	hosted	0	0	0				12
+country/KEN/kam	kam	hosted	0	0	0				12
+country/KEN/ki	ki	hosted	0	0	0				12
+country/KEN/kln	kln	hosted	0	0	0				12
+country/KEN/luo	luo	hosted	0	0	0				12
+country/KEN/luy	luy	hosted	0	0	0				12
+country/KEN/mas	mas	hosted	0	0	0				12
+country/KEN/mer	mer	hosted	0	0	0				12
+country/KEN/om	om	hosted	0	0	0				12
+country/KEN/pa	pa	hosted	0	0	0				12
+country/KEN/pko	pko	hosted	0	0	0				12
+country/KEN/saq	saq	hosted	0	0	0				12
+country/KEN/so	so	hosted	0	0	0				12
+country/KEN/sw	sw	hosted	0	0	0				13
+country/KEN/teo	teo	hosted	0	0	0				12
+country/KGZ/kaa	kaa	hosted	0	0	0				12
+country/KGZ/ky	ky	hosted	0	0	0				12
+country/KGZ/ru	ru	hosted	0	0	0				13
+country/KHM/cja	cja	hosted	0	0	0				12
+country/KHM/kdt	kdt	hosted	0	0	0				12
+country/KHM/km	km	hosted	0	0	0				12
+country/KIR/en	en	hosted	0	0	0				12
+country/KIR/gil	gil	hosted	0	0	0				12
+country/KNA/en	en	hosted	0	0	0				12
+country/KOR/ko	ko	hosted	77	8	2	가동하기	부팅파일묶음.py	원문	13
+country/KWT/ar	ar	hosted	0	0	0				13
+country/LAO/hnj	hnj	hosted	0	0	0				12
+country/LAO/kdt	kdt	hosted	0	0	0				12
+country/LAO/kjg	kjg	hosted	0	0	0				12
+country/LAO/lo	lo	hosted	0	0	0				12
+country/LAO/mww	mww	hosted	0	0	0				12
+country/LBN/apc	apc	hosted	0	0	0				12
+country/LBN/ar	ar	hosted	0	0	0				13
+country/LBN/en	en	hosted	0	0	0				12
+country/LBN/fr	fr	hosted	0	0	0				13
+country/LBN/hy	hy	hosted	0	0	0				12
+country/LBN/ku_Arab	ku_Arab	hosted	0	0	0				12
+country/LBR/bsq	bsq	hosted	0	0	0				12
+country/LBR/bza	bza	hosted	0	0	0				12
+country/LBR/dnj	dnj	hosted	0	0	0				12
+country/LBR/en	en	hosted	0	0	0				12
+country/LBR/ff	ff	hosted	0	0	0				12
+country/LBR/ff_Adlm	ff_Adlm	hosted	0	0	0				12
+country/LBR/grb	grb	hosted	0	0	0				12
+country/LBR/kpe	kpe	hosted	0	0	0				12
+country/LBR/kro	kro	hosted	0	0	0				12
+country/LBR/kss	kss	hosted	0	0	0				12
+country/LBR/lir	lir	hosted	0	0	0				12
+country/LBR/men	men	hosted	0	0	0				12
+country/LBR/mev	mev	hosted	0	0	0				12
+country/LBR/vai	vai	hosted	0	0	0				12
+country/LBR/vai_Latn	vai_Latn	hosted	0	0	0				12
+country/LBY/ar	ar	hosted	0	0	0				13
+country/LCA/en	en	hosted	0	0	0				12
+country/LIE/de	de	hosted	0	0	0				13
+country/LIE/gsw	gsw	hosted	0	0	0				12
+country/LIE/wae	wae	hosted	0	0	0				12
+country/LKA/en	en	hosted	0	0	0				12
+country/LKA/pi_Sinh	pi_Sinh	hosted	0	0	0				12
+country/LKA/si	si	hosted	0	0	0				12
+country/LKA/ta	ta	hosted	0	0	0				13
+country/LSO/en	en	hosted	0	0	0				12
+country/LSO/ss	ss	hosted	0	0	0				12
+country/LSO/st	st	hosted	0	0	0				12
+country/LSO/xh	xh	hosted	0	0	0				12
+country/LSO/zu	zu	hosted	0	0	0				12
+country/LTU/de	de	hosted	0	0	0				13
+country/LTU/en	en	hosted	0	0	0				12
+country/LTU/lt	lt	hosted	0	0	0				12
+country/LTU/ru	ru	hosted	0	0	0				13
+country/LTU/sgs	sgs	hosted	0	0	0				12
+country/LUX/de	de	hosted	0	0	0				13
+country/LUX/en	en	hosted	0	0	0				12
+country/LUX/fr	fr	hosted	0	0	0				13
+country/LUX/lb	lb	hosted	0	0	0				12
+country/LUX/pt	pt	hosted	0	0	0				13
+country/LVA/en	en	hosted	0	0	0				12
+country/LVA/ltg	ltg	hosted	0	0	0				12
+country/LVA/lv	lv	hosted	0	0	0				12
+country/LVA/ru	ru	hosted	0	0	0				13
+country/MAC/en	en	hosted	0	0	0				12
+country/MAC/fil	fil	hosted	0	0	0				12
+country/MAC/nan_Hant	nan_Hant	hosted	0	0	0				12
+country/MAC/pt	pt	hosted	0	0	0				13
+country/MAC/yue	yue	hosted	0	0	0				13
+country/MAC/zh	zh	hosted	0	0	0				13
+country/MAC/zh_Hant	zh_Hant	hosted	0	0	0				13
+country/MAF/fr	fr	hosted	0	0	0				13
+country/MAR/ar	ar	hosted	0	0	0				13
+country/MAR/ary	ary	hosted	0	0	0				12
+country/MAR/en	en	hosted	0	0	0				12
+country/MAR/es	es	hosted	0	0	0				13
+country/MAR/fr	fr	hosted	0	0	0				13
+country/MAR/mey	mey	hosted	0	0	0				12
+country/MAR/rif	rif	hosted	0	0	0				12
+country/MAR/rif_Tfng	rif_Tfng	hosted	0	0	0				12
+country/MAR/shi	shi	hosted	0	0	0				12
+country/MAR/shi_Latn	shi_Latn	hosted	0	0	0				12
+country/MAR/tzm	tzm	hosted	0	0	0				12
+country/MAR/zgh	zgh	hosted	0	0	0				12
+country/MCO/fr	fr	hosted	0	0	0				13
+country/MDA/bg	bg	hosted	0	0	0				13
+country/MDA/gag	gag	hosted	0	0	0				12
+country/MDA/ro	ro	hosted	0	0	0				12
+country/MDA/ru	ru	hosted	0	0	0				13
+country/MDA/uk	uk	hosted	0	0	0				13
+country/MDG/en	en	hosted	0	0	0				12
+country/MDG/fr	fr	hosted	0	0	0				13
+country/MDG/mg	mg	hosted	0	0	0				12
+country/MDV/dv	dv	hosted	0	0	0				12
+country/MDV/en	en	hosted	0	0	0				12
+country/MEX/en	en	hosted	0	0	0				12
+country/MEX/es	es	hosted	0	0	0				13
+country/MEX/maz	maz	hosted	0	0	0				12
+country/MEX/nch	nch	hosted	0	0	0				12
+country/MEX/nhe	nhe	hosted	0	0	0				12
+country/MEX/nhw	nhw	hosted	0	0	0				12
+country/MEX/sei	sei	hosted	0	0	0				12
+country/MEX/vec	vec	hosted	0	0	0				12
+country/MEX/yua	yua	hosted	0	0	0				12
+country/MHL/en	en	hosted	0	0	0				12
+country/MHL/mh	mh	hosted	0	0	0				12
+country/MKD/mk	mk	hosted	0	0	0				12
+country/MKD/sq	sq	hosted	0	0	0				12
+country/MKD/tr	tr	hosted	0	0	0				13
+country/MLI/ar	ar	hosted	0	0	0				13
+country/MLI/bm	bm	hosted	0	0	0				12
+country/MLI/bm_Nkoo	bm_Nkoo	hosted	0	0	0				12
+country/MLI/bmq	bmq	hosted	0	0	0				12
+country/MLI/bze	bze	hosted	0	0	0				12
+country/MLI/dtm	dtm	hosted	0	0	0				12
+country/MLI/ffm	ffm	hosted	0	0	0				12
+country/MLI/fr	fr	hosted	0	0	0				13
+country/MLI/kao	kao	hosted	0	0	0				12
+country/MLI/khq	khq	hosted	0	0	0				12
+country/MLI/mwk	mwk	hosted	0	0	0				12
+country/MLI/ses	ses	hosted	0	0	0				12
+country/MLI/snk	snk	hosted	0	0	0				12
+country/MLI/tmh	tmh	hosted	0	0	0				12
+country/MLT/en	en	hosted	0	0	0				12
+country/MLT/fr	fr	hosted	0	0	0				13
+country/MLT/it	it	hosted	0	0	0				13
+country/MLT/mt	mt	hosted	0	0	0				12
+country/MMR/hnj	hnj	hosted	0	0	0				12
+country/MMR/kac	kac	hosted	0	0	0				12
+country/MMR/kht	kht	hosted	0	0	0				12
+country/MMR/mnw	mnw	hosted	0	0	0				12
+country/MMR/my	my	hosted	0	0	0				12
+country/MMR/pi_Mymr	pi_Mymr	hosted	0	0	0				12
+country/MMR/rhg	rhg	hosted	0	0	0				12
+country/MMR/shn	shn	hosted	0	0	0				12
+country/MMR/stu	stu	hosted	0	0	0				12
+country/MNE/sq	sq	hosted	0	0	0				12
+country/MNE/sr	sr	hosted	0	0	0				12
+country/MNE/sr_Latn	sr_Latn	hosted	0	0	0				12
+country/MNG/kk_Arab	kk_Arab	hosted	0	0	0				12
+country/MNG/mn	mn	hosted	0	0	0				12
+country/MNG/ru	ru	hosted	0	0	0				13
+country/MNG/ug_Cyrl	ug_Cyrl	hosted	0	0	0				12
+country/MNG/zh	zh	hosted	0	0	0				13
+country/MNP/ch	ch	hosted	0	0	0				12
+country/MNP/en	en	hosted	0	0	0				12
+country/MOZ/mgh	mgh	hosted	0	0	0				12
+country/MOZ/ndc	ndc	hosted	0	0	0				12
+country/MOZ/ngl	ngl	hosted	0	0	0				12
+country/MOZ/ny	ny	hosted	0	0	0				12
+country/MOZ/pt	pt	hosted	0	0	0				13
+country/MOZ/rng	rng	hosted	0	0	0				12
+country/MOZ/seh	seh	hosted	0	0	0				12
+country/MOZ/sw	sw	hosted	0	0	0				13
+country/MOZ/ts	ts	hosted	0	0	0				12
+country/MOZ/vmw	vmw	hosted	0	0	0				12
+country/MOZ/yao	yao	hosted	0	0	0				12
+country/MOZ/zu	zu	hosted	0	0	0				12
+country/MRT/ar	ar	hosted	0	0	0				13
+country/MRT/ff	ff	hosted	0	0	0				12
+country/MRT/ff_Adlm	ff_Adlm	hosted	0	0	0				12
+country/MRT/fr	fr	hosted	0	0	0				13
+country/MRT/mey	mey	hosted	0	0	0				12
+country/MRT/wo	wo	hosted	0	0	0				12
+country/MSR/en	en	hosted	0	0	0				12
+country/MTQ/fr	fr	hosted	0	0	0				13
+country/MUS/bho	bho	hosted	0	0	0				12
+country/MUS/en	en	hosted	0	0	0				12
+country/MUS/fr	fr	hosted	0	0	0				13
+country/MUS/mfe	mfe	hosted	0	0	0				12
+country/MUS/ta	ta	hosted	0	0	0				13
+country/MUS/ur	ur	hosted	0	0	0				13
+country/MWI/en	en	hosted	0	0	0				12
+country/MWI/ny	ny	hosted	0	0	0				12
+country/MWI/tog	tog	hosted	0	0	0				12
+country/MWI/tum	tum	hosted	0	0	0				12
+country/MWI/zu	zu	hosted	0	0	0				12
+country/MYS/bjn	bjn	hosted	0	0	0				12
+country/MYS/bug	bug	hosted	0	0	0				12
+country/MYS/dtp	dtp	hosted	0	0	0				12
+country/MYS/en	en	hosted	0	0	0				12
+country/MYS/iba	iba	hosted	0	0	0				12
+country/MYS/jv	jv	hosted	0	0	0				12
+country/MYS/ml	ml	hosted	0	0	0				12
+country/MYS/ms	ms	hosted	0	0	0				12
+country/MYS/ta	ta	hosted	0	0	0				13
+country/MYS/zh	zh	hosted	0	0	0				13
+country/MYS/zmi	zmi	hosted	0	0	0				12
+country/MYT/buc	buc	hosted	0	0	0				12
+country/MYT/fr	fr	hosted	0	0	0				13
+country/MYT/sw	sw	hosted	0	0	0				13
+country/MYT/swb	swb	hosted	0	0	0				12
+country/NAM/af	af	hosted	0	0	0				12
+country/NAM/de	de	hosted	0	0	0				13
+country/NAM/en	en	hosted	0	0	0				12
+country/NAM/hz	hz	hosted	0	0	0				12
+country/NAM/kj	kj	hosted	0	0	0				12
+country/NAM/naq	naq	hosted	0	0	0				12
+country/NAM/ng	ng	hosted	0	0	0				12
+country/NAM/tn	tn	hosted	0	0	0				12
+country/NCL/fr	fr	hosted	0	0	0				13
+country/NER/ar	ar	hosted	0	0	0				13
+country/NER/dje	dje	hosted	0	0	0				12
+country/NER/ff	ff	hosted	0	0	0				12
+country/NER/ff_Adlm	ff_Adlm	hosted	0	0	0				12
+country/NER/fr	fr	hosted	0	0	0				13
+country/NER/fuq	fuq	hosted	0	0	0				12
+country/NER/ha	ha	hosted	0	0	0				12
+country/NER/tmh	tmh	hosted	0	0	0				12
+country/NER/twq	twq	hosted	0	0	0				12
+country/NFK/en	en	hosted	0	0	0				12
+country/NGA/amo	amo	hosted	0	0	0				12
+country/NGA/ann	ann	hosted	0	0	0				12
+country/NGA/ar	ar	hosted	0	0	0				13
+country/NGA/bin	bin	hosted	0	0	0				12
+country/NGA/cch	cch	hosted	0	0	0				12
+country/NGA/efi	efi	hosted	0	0	0				12
+country/NGA/en	en	hosted	0	0	0				12
+country/NGA/ff	ff	hosted	0	0	0				12
+country/NGA/ff_Adlm	ff_Adlm	hosted	0	0	0				12
+country/NGA/fuv	fuv	hosted	0	0	0				12
+country/NGA/ha	ha	hosted	0	0	0				12
+country/NGA/ha_Arab	ha_Arab	hosted	0	0	0				12
+country/NGA/ibb	ibb	hosted	0	0	0				12
+country/NGA/ig	ig	hosted	0	0	0				12
+country/NGA/kaj	kaj	hosted	0	0	0				12
+country/NGA/kcg	kcg	hosted	0	0	0				12
+country/NGA/pcm	pcm	hosted	0	0	0				12
+country/NGA/tiv	tiv	hosted	0	0	0				12
+country/NGA/yo	yo	hosted	0	0	0				12
+country/NIC/es	es	hosted	0	0	0				13
+country/NIU/en	en	hosted	0	0	0				12
+country/NIU/niu	niu	hosted	0	0	0				12
+country/NLD/de	de	hosted	0	0	0				13
+country/NLD/en	en	hosted	0	0	0				12
+country/NLD/fr	fr	hosted	0	0	0				13
+country/NLD/fy	fy	hosted	0	0	0				12
+country/NLD/gos	gos	hosted	0	0	0				12
+country/NLD/id	id	hosted	0	0	0				13
+country/NLD/li	li	hosted	0	0	0				12
+country/NLD/nds	nds	hosted	0	0	0				12
+country/NLD/nl	nl	hosted	0	0	0				12
+country/NLD/rif	rif	hosted	0	0	0				12
+country/NLD/tr	tr	hosted	0	0	0				13
+country/NLD/zea	zea	hosted	0	0	0				12
+country/NOR/nb	nb	hosted	0	0	0				12
+country/NOR/nn	nn	hosted	0	0	0				12
+country/NOR/no	no	hosted	0	0	0				12
+country/NOR/se	se	hosted	0	0	0				12
+country/NPL/awa	awa	hosted	0	0	0				12
+country/NPL/bap	bap	hosted	0	0	0				12
+country/NPL/bfy	bfy	hosted	0	0	0				12
+country/NPL/bho	bho	hosted	0	0	0				12
+country/NPL/bn	bn	hosted	0	0	0				13
+country/NPL/bo	bo	hosted	0	0	0				12
+country/NPL/dty	dty	hosted	0	0	0				12
+country/NPL/en	en	hosted	0	0	0				12
+country/NPL/gvr	gvr	hosted	0	0	0				12
+country/NPL/hi	hi	hosted	0	0	0				13
+country/NPL/jml	jml	hosted	0	0	0				12
+country/NPL/lep	lep	hosted	0	0	0				12
+country/NPL/lif	lif	hosted	0	0	0				12
+country/NPL/mai	mai	hosted	0	0	0				12
+country/NPL/mgp	mgp	hosted	0	0	0				12
+country/NPL/mrd	mrd	hosted	0	0	0				12
+country/NPL/ne	ne	hosted	0	0	0				12
+country/NPL/new	new	hosted	0	0	0				12
+country/NPL/rjs	rjs	hosted	0	0	0				12
+country/NPL/suz	suz	hosted	0	0	0				12
+country/NPL/taj	taj	hosted	0	0	0				12
+country/NPL/tdg	tdg	hosted	0	0	0				12
+country/NPL/tdh	tdh	hosted	0	0	0				12
+country/NPL/thl	thl	hosted	0	0	0				12
+country/NPL/thq	thq	hosted	0	0	0				12
+country/NPL/thr	thr	hosted	0	0	0				12
+country/NPL/tkt	tkt	hosted	0	0	0				12
+country/NPL/unr_Deva	unr_Deva	hosted	0	0	0				12
+country/NPL/xsr	xsr	hosted	0	0	0				12
+country/NRU/en	en	hosted	0	0	0				12
+country/NRU/na	na	hosted	0	0	0				12
+country/NZL/en	en	hosted	0	0	0				12
+country/NZL/mi	mi	hosted	0	0	0				12
+country/OMN/ar	ar	hosted	0	0	0				13
+country/OMN/bal	bal	hosted	0	0	0				12
+country/OMN/fa	fa	hosted	0	0	0				13
+country/PAK/bal	bal	hosted	0	0	0				12
+country/PAK/bft	bft	hosted	0	0	0				12
+country/PAK/bgn	bgn	hosted	0	0	0				12
+country/PAK/brh	brh	hosted	0	0	0				12
+country/PAK/btv	btv	hosted	0	0	0				12
+country/PAK/en	en	hosted	0	0	0				12
+country/PAK/fa	fa	hosted	0	0	0				13
+country/PAK/gjk	gjk	hosted	0	0	0				12
+country/PAK/gju	gju	hosted	0	0	0				12
+country/PAK/hnd	hnd	hosted	0	0	0				12
+country/PAK/hno	hno	hosted	0	0	0				12
+country/PAK/khw	khw	hosted	0	0	0				12
+country/PAK/ks	ks	hosted	0	0	0				12
+country/PAK/kvx	kvx	hosted	0	0	0				12
+country/PAK/kxp	kxp	hosted	0	0	0				12
+country/PAK/lah	lah	hosted	0	0	0				12
+country/PAK/mvy	mvy	hosted	0	0	0				12
+country/PAK/pa_Arab	pa_Arab	hosted	0	0	0				12
+country/PAK/ps	ps	hosted	0	0	0				12
+country/PAK/sd	sd	hosted	0	0	0				12
+country/PAK/skr	skr	hosted	0	0	0				12
+country/PAK/tg_Arab	tg_Arab	hosted	0	0	0				12
+country/PAK/trw	trw	hosted	0	0	0				12
+country/PAK/ur	ur	hosted	0	0	0				13
+country/PAN/en	en	hosted	0	0	0				12
+country/PAN/es	es	hosted	0	0	0				13
+country/PAN/zh_Hant	zh_Hant	hosted	0	0	0				13
+country/PCN/en	en	hosted	0	0	0				12
+country/PER/ay	ay	hosted	0	0	0				12
+country/PER/es	es	hosted	0	0	0				13
+country/PER/qu	qu	hosted	0	0	0				12
+country/PHL/bik	bik	hosted	0	0	0				12
+country/PHL/bku	bku	hosted	0	0	0				12
+country/PHL/bto	bto	hosted	0	0	0				12
+country/PHL/ceb	ceb	hosted	0	0	0				12
+country/PHL/cps	cps	hosted	0	0	0				12
+country/PHL/en	en	hosted	0	0	0				12
+country/PHL/es	es	hosted	0	0	0				13
+country/PHL/fbl	fbl	hosted	0	0	0				12
+country/PHL/fil	fil	hosted	0	0	0				12
+country/PHL/hil	hil	hosted	0	0	0				12
+country/PHL/hnn	hnn	hosted	0	0	0				12
+country/PHL/ilo	ilo	hosted	0	0	0				12
+country/PHL/krj	krj	hosted	0	0	0				12
+country/PHL/mdh	mdh	hosted	0	0	0				12
+country/PHL/pag	pag	hosted	0	0	0				12
+country/PHL/pam	pam	hosted	0	0	0				12
+country/PHL/tbw	tbw	hosted	0	0	0				12
+country/PHL/tsg	tsg	hosted	0	0	0				12
+country/PHL/war	war	hosted	0	0	0				12
+country/PHL/zh_Hant	zh_Hant	hosted	0	0	0				13
+country/PLW/en	en	hosted	0	0	0				12
+country/PLW/pau	pau	hosted	0	0	0				12
+country/PNG/en	en	hosted	0	0	0				12
+country/PNG/ho	ho	hosted	0	0	0				12
+country/PNG/tpi	tpi	hosted	0	0	0				12
+country/POL/be	be	hosted	0	0	0				12
+country/POL/csb	csb	hosted	0	0	0				12
+country/POL/de	de	hosted	0	0	0				13
+country/POL/en	en	hosted	0	0	0				12
+country/POL/lt	lt	hosted	0	0	0				12
+country/POL/pl	pl	hosted	0	0	0				12
+country/POL/prg	prg	hosted	0	0	0				12
+country/POL/ru	ru	hosted	0	0	0				13
+country/POL/sli	sli	hosted	0	0	0				12
+country/POL/szl	szl	hosted	0	0	0				12
+country/POL/uk	uk	hosted	0	0	0				13
+country/PRI/en	en	hosted	0	0	0				12
+country/PRI/es	es	hosted	0	0	0				13
+country/PRK/ko	ko	hosted	77	8	2	가동하기	부팅파일묶음.py	원문	13
+country/PRT/en	en	hosted	0	0	0				12
+country/PRT/es	es	hosted	0	0	0				13
+country/PRT/fr	fr	hosted	0	0	0				13
+country/PRT/gl	gl	hosted	0	0	0				12
+country/PRT/pt	pt	hosted	0	0	0				13
+country/PRY/de	de	hosted	0	0	0				13
+country/PRY/es	es	hosted	0	0	0				13
+country/PRY/gn	gn	hosted	0	0	0				12
+country/PSE/apc	apc	hosted	0	0	0				12
+country/PSE/ar	ar	hosted	0	0	0				13
+country/PYF/fr	fr	hosted	0	0	0				13
+country/PYF/ty	ty	hosted	0	0	0				12
+country/PYF/zh_Hant	zh_Hant	hosted	0	0	0				13
+country/QAT/ar	ar	hosted	0	0	0				13
+country/QAT/fa	fa	hosted	0	0	0				13
+country/QAT/ml	ml	hosted	0	0	0				12
+country/REU/fr	fr	hosted	0	0	0				13
+country/REU/rcf	rcf	hosted	0	0	0				12
+country/REU/ta	ta	hosted	0	0	0				13
+country/ROU/bg	bg	hosted	0	0	0				13
+country/ROU/de	de	hosted	0	0	0				13
+country/ROU/el	el	hosted	0	0	0				13
+country/ROU/en	en	hosted	0	0	0				12
+country/ROU/es	es	hosted	0	0	0				13
+country/ROU/fr	fr	hosted	0	0	0				13
+country/ROU/hu	hu	hosted	0	0	0				12
+country/ROU/pl	pl	hosted	0	0	0				12
+country/ROU/ro	ro	hosted	0	0	0				12
+country/ROU/sr_Latn	sr_Latn	hosted	0	0	0				12
+country/ROU/tr	tr	hosted	0	0	0				13
+country/RUS/abq	abq	hosted	0	0	0				12
+country/RUS/ady	ady	hosted	0	0	0				12
+country/RUS/alt	alt	hosted	0	0	0				12
+country/RUS/av	av	hosted	0	0	0				12
+country/RUS/az_Cyrl	az_Cyrl	hosted	0	0	0				12
+country/RUS/ba	ba	hosted	0	0	0				12
+country/RUS/bua	bua	hosted	0	0	0				12
+country/RUS/ce	ce	hosted	0	0	0				12
+country/RUS/chm	chm	hosted	0	0	0				12
+country/RUS/cu	cu	hosted	0	0	0				12
+country/RUS/cv	cv	hosted	0	0	0				12
+country/RUS/dar	dar	hosted	0	0	0				12
+country/RUS/fi	fi	hosted	0	0	0				12
+country/RUS/hy	hy	hosted	0	0	0				12
+country/RUS/inh	inh	hosted	0	0	0				12
+country/RUS/izh	izh	hosted	0	0	0				12
+country/RUS/kaa	kaa	hosted	0	0	0				12
+country/RUS/kbd	kbd	hosted	0	0	0				12
+country/RUS/koi	koi	hosted	0	0	0				12
+country/RUS/krc	krc	hosted	0	0	0				12
+country/RUS/krl	krl	hosted	0	0	0				12
+country/RUS/kum	kum	hosted	0	0	0				12
+country/RUS/kv	kv	hosted	0	0	0				12
+country/RUS/lbe	lbe	hosted	0	0	0				12
+country/RUS/lez	lez	hosted	0	0	0				12
+country/RUS/mdf	mdf	hosted	0	0	0				12
+country/RUS/mn	mn	hosted	0	0	0				12
+country/RUS/mrj	mrj	hosted	0	0	0				12
+country/RUS/myv	myv	hosted	0	0	0				12
+country/RUS/os	os	hosted	0	0	0				12
+country/RUS/pnt_Cyrl	pnt_Cyrl	hosted	0	0	0				12
+country/RUS/ru	ru	hosted	0	0	0				13
+country/RUS/sah	sah	hosted	0	0	0				12
+country/RUS/sr	sr	hosted	0	0	0				12
+country/RUS/tt	tt	hosted	0	0	0				12
+country/RUS/tyv	tyv	hosted	0	0	0				12
+country/RUS/udm	udm	hosted	0	0	0				12
+country/RUS/vep	vep	hosted	0	0	0				12
+country/RUS/vot	vot	hosted	0	0	0				12
+country/RWA/en	en	hosted	0	0	0				12
+country/RWA/fr	fr	hosted	0	0	0				13
+country/RWA/rw	rw	hosted	0	0	0				12
+country/SAU/ar	ar	hosted	0	0	0				13
+country/SAU/ars	ars	hosted	0	0	0				12
+country/SDN/apd	apd	hosted	0	0	0				12
+country/SDN/ar	ar	hosted	0	0	0				13
+country/SDN/bej	bej	hosted	0	0	0				12
+country/SDN/en	en	hosted	0	0	0				12
+country/SDN/fia	fia	hosted	0	0	0				12
+country/SDN/fvr	fvr	hosted	0	0	0				12
+country/SDN/ha_Arab	ha_Arab	hosted	0	0	0				12
+country/SDN/mls	mls	hosted	0	0	0				12
+country/SDN/zag	zag	hosted	0	0	0				12
+country/SEN/bjt	bjt	hosted	0	0	0				12
+country/SEN/bsc	bsc	hosted	0	0	0				12
+country/SEN/dyo	dyo	hosted	0	0	0				12
+country/SEN/ff	ff	hosted	0	0	0				12
+country/SEN/ff_Adlm	ff_Adlm	hosted	0	0	0				12
+country/SEN/fr	fr	hosted	0	0	0				13
+country/SEN/knf	knf	hosted	0	0	0				12
+country/SEN/mey_Latn	mey_Latn	hosted	0	0	0				12
+country/SEN/mfv	mfv	hosted	0	0	0				12
+country/SEN/sav	sav	hosted	0	0	0				12
+country/SEN/snf	snf	hosted	0	0	0				12
+country/SEN/srr	srr	hosted	0	0	0				12
+country/SEN/tnr	tnr	hosted	0	0	0				12
+country/SEN/wo	wo	hosted	0	0	0				12
+country/SGP/en	en	hosted	0	0	0				12
+country/SGP/ml	ml	hosted	0	0	0				12
+country/SGP/ms	ms	hosted	0	0	0				12
+country/SGP/pa	pa	hosted	0	0	0				12
+country/SGP/ta	ta	hosted	0	0	0				13
+country/SGP/zh	zh	hosted	0	0	0				13
+country/SGS/en	en	hosted	0	0	0				12
+country/SHN/en	en	hosted	0	0	0				12
+country/SJM/nb	nb	hosted	0	0	0				12
+country/SJM/ru	ru	hosted	0	0	0				13
+country/SLB/en	en	hosted	0	0	0				12
+country/SLB/pis	pis	hosted	0	0	0				12
+country/SLB/rug	rug	hosted	0	0	0				12
+country/SLE/en	en	hosted	0	0	0				12
+country/SLE/ff	ff	hosted	0	0	0				12
+country/SLE/ff_Adlm	ff_Adlm	hosted	0	0	0				12
+country/SLE/kri	kri	hosted	0	0	0				12
+country/SLE/men	men	hosted	0	0	0				12
+country/SLE/tem	tem	hosted	0	0	0				12
+country/SLV/ccr	ccr	hosted	0	0	0				12
+country/SLV/es	es	hosted	0	0	0				13
+country/SLV/len	len	hosted	0	0	0				12
+country/SLV/ppl	ppl	hosted	0	0	0				12
+country/SMR/eo	eo	hosted	0	0	0				12
+country/SMR/it	it	hosted	0	0	0				13
+country/SOM/ar	ar	hosted	0	0	0				13
+country/SOM/om	om	hosted	0	0	0				12
+country/SOM/so	so	hosted	0	0	0				12
+country/SOM/sw	sw	hosted	0	0	0				13
+country/SPM/en	en	hosted	0	0	0				12
+country/SPM/fr	fr	hosted	0	0	0				13
+country/SRB/hr	hr	hosted	0	0	0				12
+country/SRB/hu	hu	hosted	0	0	0				12
+country/SRB/ro	ro	hosted	0	0	0				12
+country/SRB/sk	sk	hosted	0	0	0				12
+country/SRB/sq	sq	hosted	0	0	0				12
+country/SRB/sr	sr	hosted	0	0	0				12
+country/SRB/sr_Latn	sr_Latn	hosted	0	0	0				12
+country/SRB/uk	uk	hosted	0	0	0				13
+country/SSD/ar	ar	hosted	0	0	0				13
+country/SSD/en	en	hosted	0	0	0				12
+country/SSD/nus	nus	hosted	0	0	0				12
+country/STP/fr	fr	hosted	0	0	0				13
+country/STP/pt	pt	hosted	0	0	0				13
+country/SUR/hnj	hnj	hosted	0	0	0				12
+country/SUR/nl	nl	hosted	0	0	0				12
+country/SUR/srn	srn	hosted	0	0	0				12
+country/SUR/zh_Hant	zh_Hant	hosted	0	0	0				13
+country/SVK/cs	cs	hosted	0	0	0				12
+country/SVK/de	de	hosted	0	0	0				13
+country/SVK/en	en	hosted	0	0	0				12
+country/SVK/hu	hu	hosted	0	0	0				12
+country/SVK/pl	pl	hosted	0	0	0				12
+country/SVK/sk	sk	hosted	0	0	0				12
+country/SVK/uk	uk	hosted	0	0	0				13
+country/SVN/de	de	hosted	0	0	0				13
+country/SVN/en	en	hosted	0	0	0				12
+country/SVN/hr	hr	hosted	0	0	0				12
+country/SVN/hu	hu	hosted	0	0	0				12
+country/SVN/it	it	hosted	0	0	0				13
+country/SVN/sl	sl	hosted	0	0	0				12
+country/SVN/vec	vec	hosted	0	0	0				12
+country/SWE/en	en	hosted	0	0	0				12
+country/SWE/fi	fi	hosted	0	0	0				12
+country/SWE/fit	fit	hosted	0	0	0				12
+country/SWE/ia	ia	hosted	0	0	0				12
+country/SWE/rmu	rmu	hosted	0	0	0				12
+country/SWE/se	se	hosted	0	0	0				12
+country/SWE/sma	sma	hosted	0	0	0				12
+country/SWE/smj	smj	hosted	0	0	0				12
+country/SWE/sv	sv	hosted	0	0	0				12
+country/SWE/yi	yi	hosted	0	0	0				12
+country/SWZ/en	en	hosted	0	0	0				12
+country/SWZ/ss	ss	hosted	0	0	0				12
+country/SWZ/ts	ts	hosted	0	0	0				12
+country/SWZ/zu	zu	hosted	0	0	0				12
+country/SXM/en	en	hosted	0	0	0				12
+country/SXM/es	es	hosted	0	0	0				13
+country/SXM/nl	nl	hosted	0	0	0				12
+country/SXM/vic	vic	hosted	0	0	0				12
+country/SYC/crs	crs	hosted	0	0	0				12
+country/SYC/en	en	hosted	0	0	0				12
+country/SYC/fr	fr	hosted	0	0	0				13
+country/SYR/apc	apc	hosted	0	0	0				12
+country/SYR/ar	ar	hosted	0	0	0				13
+country/SYR/fr	fr	hosted	0	0	0				13
+country/SYR/hy	hy	hosted	0	0	0				12
+country/SYR/ku	ku	hosted	0	0	0				12
+country/SYR/syr	syr	hosted	0	0	0				12
+country/TCA/en	en	hosted	0	0	0				12
+country/TCD/ar	ar	hosted	0	0	0				13
+country/TCD/fr	fr	hosted	0	0	0				13
+country/TGO/blo	blo	hosted	0	0	0				12
+country/TGO/ee	ee	hosted	0	0	0				12
+country/TGO/fr	fr	hosted	0	0	0				13
+country/TGO/ife	ife	hosted	0	0	0				12
+country/THA/en	en	hosted	0	0	0				12
+country/THA/hnj	hnj	hosted	0	0	0				12
+country/THA/kdt	kdt	hosted	0	0	0				12
+country/THA/kxm	kxm	hosted	0	0	0				12
+country/THA/lcp	lcp	hosted	0	0	0				12
+country/THA/lwl	lwl	hosted	0	0	0				12
+country/THA/mfa	mfa	hosted	0	0	0				12
+country/THA/mnw	mnw	hosted	0	0	0				12
+country/THA/mww	mww	hosted	0	0	0				12
+country/THA/nod	nod	hosted	0	0	0				12
+country/THA/pi_Thai	pi_Thai	hosted	0	0	0				12
+country/THA/shn	shn	hosted	0	0	0				12
+country/THA/sou	sou	hosted	0	0	0				12
+country/THA/th	th	hosted	0	0	0				12
+country/THA/tts	tts	hosted	0	0	0				12
+country/THA/zh_Hant	zh_Hant	hosted	0	0	0				13
+country/TJK/ar	ar	hosted	0	0	0				13
+country/TJK/fa	fa	hosted	0	0	0				13
+country/TJK/ru	ru	hosted	0	0	0				13
+country/TJK/tg	tg	hosted	0	0	0				12
+country/TKL/en	en	hosted	0	0	0				12
+country/TKL/sm	sm	hosted	0	0	0				12
+country/TKL/tkl	tkl	hosted	0	0	0				12
+country/TKM/kaa	kaa	hosted	0	0	0				12
+country/TKM/ku_Cyrl	ku_Cyrl	hosted	0	0	0				12
+country/TKM/ru	ru	hosted	0	0	0				13
+country/TKM/tk	tk	hosted	0	0	0				12
+country/TKM/uz	uz	hosted	0	0	0				12
+country/TLS/pt	pt	hosted	0	0	0				13
+country/TLS/tet	tet	hosted	0	0	0				12
+country/TON/en	en	hosted	0	0	0				12
+country/TON/to	to	hosted	0	0	0				12
+country/TTO/en	en	hosted	0	0	0				12
+country/TTO/es	es	hosted	0	0	0				13
+country/TUN/aeb	aeb	hosted	0	0	0				12
+country/TUN/ar	ar	hosted	0	0	0				13
+country/TUN/fr	fr	hosted	0	0	0				13
+country/TUR/ab	ab	hosted	0	0	0				12
+country/TUR/abq_Latn	abq_Latn	hosted	0	0	0				12
+country/TUR/ady	ady	hosted	0	0	0				12
+country/TUR/apc	apc	hosted	0	0	0				12
+country/TUR/ar	ar	hosted	0	0	0				13
+country/TUR/az	az	hosted	0	0	0				12
+country/TUR/az_Arab	az_Arab	hosted	0	0	0				12
+country/TUR/bg	bg	hosted	0	0	0				13
+country/TUR/bgx	bgx	hosted	0	0	0				12
+country/TUR/el	el	hosted	0	0	0				13
+country/TUR/en	en	hosted	0	0	0				12
+country/TUR/hy	hy	hosted	0	0	0				12
+country/TUR/ka	ka	hosted	0	0	0				12
+country/TUR/kaa	kaa	hosted	0	0	0				12
+country/TUR/kbd	kbd	hosted	0	0	0				12
+country/TUR/kiu	kiu	hosted	0	0	0				12
+country/TUR/kk	kk	hosted	0	0	0				12
+country/TUR/ku	ku	hosted	0	0	0				12
+country/TUR/ky_Latn	ky_Latn	hosted	0	0	0				12
+country/TUR/lzz	lzz	hosted	0	0	0				12
+country/TUR/pnt_Latn	pnt_Latn	hosted	0	0	0				12
+country/TUR/sq	sq	hosted	0	0	0				12
+country/TUR/sr_Latn	sr_Latn	hosted	0	0	0				12
+country/TUR/tr	tr	hosted	0	0	0				13
+country/TUR/tru	tru	hosted	0	0	0				12
+country/TUR/uz	uz	hosted	0	0	0				12
+country/TUR/zza	zza	hosted	0	0	0				12
+country/TUV/en	en	hosted	0	0	0				12
+country/TUV/tvl	tvl	hosted	0	0	0				12
+country/TWN/hak_Hant	hak_Hant	hosted	0	0	0				12
+country/TWN/nan_Hant	nan_Hant	hosted	0	0	0				12
+country/TWN/trv	trv	hosted	0	0	0				12
+country/TWN/zh_Hant	zh_Hant	hosted	0	0	0				13
+country/TZA/asa	asa	hosted	0	0	0				12
+country/TZA/bez	bez	hosted	0	0	0				12
+country/TZA/en	en	hosted	0	0	0				12
+country/TZA/jmc	jmc	hosted	0	0	0				12
+country/TZA/kde	kde	hosted	0	0	0				12
+country/TZA/ksb	ksb	hosted	0	0	0				12
+country/TZA/lag	lag	hosted	0	0	0				12
+country/TZA/mas	mas	hosted	0	0	0				12
+country/TZA/mgy	mgy	hosted	0	0	0				12
+country/TZA/nym	nym	hosted	0	0	0				12
+country/TZA/rof	rof	hosted	0	0	0				12
+country/TZA/rwk	rwk	hosted	0	0	0				12
+country/TZA/sbp	sbp	hosted	0	0	0				12
+country/TZA/suk	suk	hosted	0	0	0				12
+country/TZA/sw	sw	hosted	0	0	0				13
+country/TZA/vun	vun	hosted	0	0	0				12
+country/UGA/ach	ach	hosted	0	0	0				12
+country/UGA/cgg	cgg	hosted	0	0	0				12
+country/UGA/en	en	hosted	0	0	0				12
+country/UGA/hi	hi	hosted	0	0	0				13
+country/UGA/laj	laj	hosted	0	0	0				12
+country/UGA/lg	lg	hosted	0	0	0				12
+country/UGA/myx	myx	hosted	0	0	0				12
+country/UGA/nyn	nyn	hosted	0	0	0				12
+country/UGA/rw	rw	hosted	0	0	0				12
+country/UGA/sw	sw	hosted	0	0	0				13
+country/UGA/teo	teo	hosted	0	0	0				12
+country/UGA/ttj	ttj	hosted	0	0	0				12
+country/UGA/xog	xog	hosted	0	0	0				12
+country/UKR/be	be	hosted	0	0	0				12
+country/UKR/bg	bg	hosted	0	0	0				13
+country/UKR/crh	crh	hosted	0	0	0				12
+country/UKR/el	el	hosted	0	0	0				13
+country/UKR/hu	hu	hosted	0	0	0				12
+country/UKR/pl	pl	hosted	0	0	0				12
+country/UKR/ro	ro	hosted	0	0	0				12
+country/UKR/ru	ru	hosted	0	0	0				13
+country/UKR/rue	rue	hosted	0	0	0				12
+country/UKR/tr	tr	hosted	0	0	0				13
+country/UKR/uk	uk	hosted	0	0	0				13
+country/UKR/yi	yi	hosted	0	0	0				12
+country/UMI/en	en	hosted	0	0	0				12
+country/URY/es	es	hosted	0	0	0				13
+country/USA/cad	cad	hosted	0	0	0				12
+country/USA/cho	cho	hosted	0	0	0				12
+country/USA/chr	chr	hosted	0	0	0				12
+country/USA/cic	cic	hosted	0	0	0				12
+country/USA/dak	dak	hosted	0	0	0				12
+country/USA/de	de	hosted	0	0	0				13
+country/USA/en	en	hosted	0	0	0				12
+country/USA/es	es	hosted	0	0	0				13
+country/USA/esu	esu	hosted	0	0	0				12
+country/USA/fil	fil	hosted	0	0	0				12
+country/USA/fr	fr	hosted	0	0	0				13
+country/USA/frc	frc	hosted	0	0	0				12
+country/USA/haw	haw	hosted	0	0	0				12
+country/USA/hnj	hnj	hosted	0	0	0				12
+country/USA/ik	ik	hosted	0	0	0				12
+country/USA/io	io	hosted	0	0	0				12
+country/USA/it	it	hosted	0	0	0				13
+country/USA/jbo	jbo	hosted	0	0	0				12
+country/USA/ko	ko	hosted	77	8	2	가동하기	부팅파일묶음.py	원문	13
+country/USA/lkt	lkt	hosted	0	0	0				12
+country/USA/mus	mus	hosted	0	0	0				12
+country/USA/mww	mww	hosted	0	0	0				12
+country/USA/nv	nv	hosted	0	0	0				12
+country/USA/oka	oka	hosted	0	0	0				12
+country/USA/osa	osa	hosted	0	0	0				12
+country/USA/pdc	pdc	hosted	0	0	0				12
+country/USA/ru	ru	hosted	0	0	0				13
+country/USA/vi	vi	hosted	0	0	0				13
+country/USA/yi	yi	hosted	0	0	0				12
+country/USA/zh_Hant	zh_Hant	hosted	0	0	0				13
+country/UZB/kaa	kaa	hosted	0	0	0				12
+country/UZB/ru	ru	hosted	0	0	0				13
+country/UZB/tr	tr	hosted	0	0	0				13
+country/UZB/uz	uz	hosted	0	0	0				12
+country/UZB/uz_Cyrl	uz_Cyrl	hosted	0	0	0				12
+country/VAT/it	it	hosted	0	0	0				13
+country/VAT/la	la	hosted	0	0	0				12
+country/VCT/en	en	hosted	0	0	0				12
+country/VEN/es	es	hosted	0	0	0				13
+country/VEN/yrl	yrl	hosted	0	0	0				12
+country/VGB/en	en	hosted	0	0	0				12
+country/VIR/en	en	hosted	0	0	0				12
+country/VNM/blt	blt	hosted	0	0	0				12
+country/VNM/cjm	cjm	hosted	0	0	0				12
+country/VNM/hnj	hnj	hosted	0	0	0				12
+country/VNM/mww	mww	hosted	0	0	0				12
+country/VNM/vi	vi	hosted	0	0	0				13
+country/VNM/zh_Hant	zh_Hant	hosted	0	0	0				13
+country/VUT/bi	bi	hosted	0	0	0				12
+country/VUT/en	en	hosted	0	0	0				12
+country/VUT/fr	fr	hosted	0	0	0				13
+country/WLF/fr	fr	hosted	0	0	0				13
+country/WLF/fud	fud	hosted	0	0	0				12
+country/WLF/wls	wls	hosted	0	0	0				12
+country/WSM/en	en	hosted	0	0	0				12
+country/WSM/sm	sm	hosted	0	0	0				12
+country/YEM/ar	ar	hosted	0	0	0				13
+country/YEM/en	en	hosted	0	0	0				12
+country/ZAF/af	af	hosted	0	0	0				12
+country/ZAF/en	en	hosted	0	0	0				12
+country/ZAF/hi	hi	hosted	0	0	0				13
+country/ZAF/nr	nr	hosted	0	0	0				12
+country/ZAF/nso	nso	hosted	0	0	0				12
+country/ZAF/ss	ss	hosted	0	0	0				12
+country/ZAF/st	st	hosted	0	0	0				12
+country/ZAF/sw	sw	hosted	0	0	0				13
+country/ZAF/tn	tn	hosted	0	0	0				12
+country/ZAF/ts	ts	hosted	0	0	0				12
+country/ZAF/ve	ve	hosted	0	0	0				12
+country/ZAF/xh	xh	hosted	0	0	0				12
+country/ZAF/zu	zu	hosted	0	0	0				12
+country/ZMB/bem	bem	hosted	0	0	0				12
+country/ZMB/en	en	hosted	0	0	0				12
+country/ZMB/kqn	kqn	hosted	0	0	0				12
+country/ZMB/leb	leb	hosted	0	0	0				12
+country/ZMB/loz	loz	hosted	0	0	0				12
+country/ZMB/lue	lue	hosted	0	0	0				12
+country/ZMB/lun	lun	hosted	0	0	0				12
+country/ZMB/nse	nse	hosted	0	0	0				12
+country/ZMB/ny	ny	hosted	0	0	0				12
+country/ZMB/toi	toi	hosted	0	0	0				12
+country/ZMB/tum	tum	hosted	0	0	0				12
+country/ZWE/en	en	hosted	0	0	0				12
+country/ZWE/kck	kck	hosted	0	0	0				12
+country/ZWE/mxc	mxc	hosted	0	0	0				12
+country/ZWE/nd	nd	hosted	0	0	0				12
+country/ZWE/ndc	ndc	hosted	0	0	0				12
+country/ZWE/ny	ny	hosted	0	0	0				12
+country/ZWE/sn	sn	hosted	0	0	0				12
+country/ZWE/tn	tn	hosted	0	0	0				12
+country/ZWE/ve	ve	hosted	0	0	0				12

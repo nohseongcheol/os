@@ -23,8 +23,8 @@ int ବୋର୍ଡ୍_ମେସିନ୍_ଠିକଣା(unsigned char *ଠି�
 void netif_set_link_up(struct netif *ଡିଭାଇସ_ମୂଲ୍ୟ){ଡିଭାଇସ_ମୂଲ୍ୟ->flags|=NETIF_FLAG_LINK_UP;}
 void netif_set_link_down(struct netif *ଡିଭାଇସ_ମୂଲ୍ୟ){ଡିଭାଇସ_ମୂଲ୍ୟ->flags&=~NETIF_FLAG_LINK_UP;}
 err_t etharp_output(struct netif *ଡିଭାଇସ_ମୂଲ୍ୟ,struct pbuf *전문,const ip4_addr_t *ଠିକଣା){(void)ଡିଭାଇସ_ମୂଲ୍ୟ;(void)전문;(void)ଠିକଣା;return ERR_OK;}
-struct pbuf *pbuf_alloc(pbuf_layer ସ୍ତର_ଅନୁକ୍ରମଣିକା,u16_t 수,pbuf_type 종류){
-    (void)ସ୍ତର_ଅନୁକ୍ରମଣିକା;(void)종류;struct pbuf *ଡାଟା=calloc(1,sizeof(*ଡାଟା)+수);assert(ଡାଟା);ଡାଟା->payload=ଡାଟା+1;ଡାଟା->len=ଡାଟା->tot_len=수;return ଡାଟା;
+struct pbuf *pbuf_alloc(pbuf_layer ସ୍ତର_ଅନୁକ୍ରମଣିକା,u16_t 수,pbuf_type ଲେଖ){
+    (void)ସ୍ତର_ଅନୁକ୍ରମଣିକା;(void)ଲେଖ;struct pbuf *ଡାଟା=calloc(1,sizeof(*ଡାଟା)+수);assert(ଡାଟା);ଡାଟା->payload=ଡାଟା+1;ଡାଟା->len=ଡାଟା->tot_len=수;return ଡାଟା;
 }
 u8_t pbuf_free(struct pbuf *ଡାଟା){free(ଡାଟା);return 1;}
 err_t pbuf_take(struct pbuf *ଡାଟା,const void *원본,u16_t 수){assert(수<=ଡାଟା->len);memcpy(ଡାଟା->payload,원본,수);return ERR_OK;}
@@ -38,7 +38,7 @@ int main(void){
     assert(ପ୍ରସ୍ତୁତ_ତାରଯୁକ୍ତ_ନେଟ୍_ୱାର୍କ୍(&ଡିଭାଇସ_ମୂଲ୍ୟ)==ERR_OK);assert(ତାରଯୁକ୍ତ_ମୂଲ୍ୟ.물리주소==1);
     assert(유선저장기(GENET_RX_DMA_CTRL)==0x20001&&유선저장기(GENET_TX_DMA_CTRL)==0x20001);
     assert(유선저장기(0x80c)==0x02010203&&유선저장기(0x810)==0x0405);
-    유선망살피기(&ଡିଭାଇସ_ମୂଲ୍ୟ);assert(netif_is_link_up(&ଡିଭାଇସ_ମୂଲ୍ୟ));assert(ତାରଯୁକ୍ତ_ମୂଲ୍ୟ.속도==1000);
+    유선망살피기(&ଡିଭାଇସ_ମୂଲ୍ୟ);assert(netif_is_link_up(&ଡିଭାଇସ_ମୂଲ୍ୟ));assert(ତାରଯୁକ୍ତ_ମୂଲ୍ୟ.ଚାଲି==1000);
     ତାରଯୁକ୍ତ_ମୂଲ୍ୟ.생산=ତାରଯୁକ୍ତ_ମୂଲ୍ୟ.소비=65534;유선저장기(GENET_TX_DMA_CONS_INDEX(16))=65534;
     struct pbuf *전문=pbuf_alloc(PBUF_RAW,40,PBUF_RAM);memset(전문->payload,0x42,40);
     for(unsigned 순번=0;순번<3;순번++){assert(전문보내기(&ଡିଭାଇସ_ମୂଲ୍ୟ,전문)==ERR_OK);유선저장기(GENET_TX_DMA_CONS_INDEX(16))=ତାରଯୁକ୍ତ_ମୂଲ୍ୟ.생산;}
@@ -52,3 +52,5 @@ int main(void){
     물리작동=0;assert(물리전송(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));

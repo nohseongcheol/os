@@ -26,7 +26,7 @@ public class 창예제 implements 실행할일, 동작받이 {
         인사창.담기(인사말);
         인사창.담기(new 글표지("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.보이기();
-        출력.줄쓰기("GUI 예제 준비: 창예제");
+        출력.줄쓰기("GUI ezemplar 준비: 창예제");
     }
 
     public void 인사하기() {

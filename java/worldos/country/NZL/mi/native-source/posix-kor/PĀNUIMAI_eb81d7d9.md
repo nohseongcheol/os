@@ -59,10 +59,10 @@ int main(int 인수개수, char **tohenga_Rārangi) {
 | topenga | 구현 | 현재 제한 |
 |---|---|---|
 | Kōnae | open/creat/read/write/close/lseek/unlink/ftruncate/fstat/fsync | 루트의 단일 Ingoa, ASCII 63바이트, 8개 Kōnae, 파일당 16KiB |
-| 서술자 | dup/dup2, F_DUPFD/F_DUPFD_CLOEXEC/F_GETFD/F_SETFD/F_GETFL/F_SETFL | Hātepe_uara 하나, 최대 32개; 잠금·exec 미구현 |
+| 서술자 | dup/dup2, F_DUPFD/F_DUPFD_CLOEXEC/F_GETFD/F_SETFD/F_GETFL/F_SETFL | Hātepe_uara tahi, mōrahi 32개; 잠금·exec 미구현 |
 | I_O Ngā_Tautuhinga | O_RDONLY/O_WRONLY/O_RDWR/O_CREAT/O_EXCL/O_TRUNC/O_APPEND/O_NONBLOCK/O_CLOEXEC | 그 밖의 비트는 ENOTSUP; tūturu_raraunga kaiwhakamahi·그룹 uru_tāurunga mana_uru_uara 검사는 없음 |
-| 표준 단말 | 0 Pānuitia, 1·2 Tuhia, paita_uara ngā_wae_uara 입력 | Tauranga whakatika_uara·termios·시그널 없음, 한글 momotuhi_uara/입력기 없음 |
-| UDP | socket/bind/sendto/recvfrom/getsockname, SO_RCVTIMEO | IPv4 UDP만, 묶인 종단점 4개, 전문당 1,024바이트, 수신 대기 Ngā_Tautuhinga 최대 2초 |
+| 표준 단말 | 0 Pānuitia, 1·2 Tuhia, paita_uara ngā_wae_uara kōkuhunga | Tauranga whakatika_uara·termios·시그널 없음, 한글 momotuhi_uara/입력기 없음 |
+| UDP | socket/bind/sendto/recvfrom/getsockname, SO_RCVTIMEO | IPv4 UDP만, 묶인 종단점 4개, 전문당 1,024바이트, 수신 대기 Ngā_Tautuhinga mōrahi 2초 |
 | ADDRESS | htons/ntohs/htonl/ntohl/inet_pton/inet_ntop | IPv4 mati_uara 주소만; DNS/IPv6 없음 |
 | 작은 C Tautoko_uara | strlen/strcmp/memcpy/memset/memcmp/puts/putchar | 전체 libc·stdio FILE·malloc 없음 |
 | Store_uara | JKSTORE1 전용 IDE Store_uara, 두 보존본과 검사합 | FAT/ext pūnaha_kōnae·디렉터리·하드 링크·심볼릭 링크 없음 |
@@ -84,4 +84,4 @@ UDP는 QEMU RTL8139의 tūturu_raraunga taurima 왕복을 지원한다. 짧은 �
 
 복원된 Kōnae 목록은 부팅 이미지의 uara_taunoa 예제/`JAVA_FILES` 목록을 대체한다. 새 예제를 이미지에 추가해도 기존 Store_uara 매체를 연결하면 저장된 목록이 우선한다. 동기화하지 않은 변경은 재부팅 후 사라진다.
 
-`make test-posix`는 Reo_Māori pūtāutu_uara CONVERT_uara, ELF/ISO의 tūturu_raraunga C ABI 호출, 공유 tūranga, 삭제된 파일의 수명, Kōnae/서술자 고갈, atatohu Pōhēhē, 표준 입력, UDP, `fsync`, 재부팅, 손상된 최신 보존본의 회피, 다른 형식의 pāpāhotanga_uara 비변경, 게스트 Java Kōnae 처리와 OpenJDK 교차 실행을 확인한다. 기록은 `os/build/규약시험.json`, `보존시험.json`, `자바파일시험.json`이다.
+`make test-posix`는 Reo_Māori pūtāutu_uara CONVERT_uara, ELF/ISO의 tūturu_raraunga C ABI 호출, 공유 tūranga, 삭제된 파일의 수명, Kōnae/서술자 고갈, atatohu Pōhēhē, 표준 kōkuhunga, UDP, `fsync`, 재부팅, 손상된 최신 보존본의 회피, 다른 형식의 pāpāhotanga_uara 비변경, 게스트 Java Kōnae 처리와 OpenJDK 교차 실행을 확인한다. 기록은 `os/build/규약시험.json`, `보존시험.json`, `자바파일시험.json`이다.

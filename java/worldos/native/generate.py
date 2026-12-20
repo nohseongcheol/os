@@ -43,7 +43,8 @@ def translate(text, mapping):
 
 
 def translate_source(path, text, mapping):
-    return rename_source(path, text, translator(tuple(mapping.items())))
+    from source_names import preserve_test_discovery
+    return preserve_test_discovery(path, rename_source(path, text, translator(tuple(mapping.items()))), mapping)
 
 
 def sources():
@@ -199,6 +200,10 @@ def adapt(base,language,native_name,input_profile):
         return text
     edit('도구/바탕화면.py',bridge)
     result[NATIVE+'/도구/local_input.py']=(ROOT/'native/input.py').read_bytes()
+    if language == 'ko':
+        result[NATIVE+'/도구/언어입력.py']=(ROOT/'native/inputs/한국어입력.py').read_bytes()
+        result[NATIVE+'/도구/local_input.py']=(ROOT/'native/inputs/한국어입력호환.py').read_bytes()
+        result[NATIVE+'/도구/바탕화면.py']=result[NATIVE+'/도구/바탕화면.py'].decode().replace('from local_input import create','from 언어입력 import 입력기만들기').replace('= create(보내기,','= 입력기만들기(보내기,').replace("'profile'","'설정'").replace('altgr=True','오른쪽보조=True').encode()
     result[NATIVE+'/input.json']=(json.dumps(input_profile,ensure_ascii=False,indent=2)+'\n').encode()
     for path in list(result):
         if path.startswith('example/'):
@@ -249,10 +254,18 @@ def generate(row,base,vendor,host,inputs,edition=None):
             if name in translated:
                 raise ValueError('Localized source path collision: ' + name)
             translated[name]=data
+        from posix_bodies import implement
+        implement(translated, mapping, language)
+        from machine_entries import implement as implement_machine_entries
+        implement_machine_entries(translated)
+        from memory_entries import implement as implement_memory_entries
+        implement_memory_entries(translated, language)
         TRANSLATED[cache_key]=(translated,paths,untranslated,count,help_text)
     translated,paths,untranslated,count,help_text=TRANSLATED[cache_key]
     untranslated = set(untranslated)
     launcher_source = (ROOT / 'native/국가실행기.java').read_text()
+    from residual_names import dictionary_evidence, edition_dictionary_sources, role_sources, test_name_evidence, translate_launcher
+    launcher_source = translate_launcher(launcher_source, code, language, mapping)
     if language != 'ko':
         untranslated.update(t for t in identifiers('launcher.java', launcher_source)
                             if any('\uac00' <= c <= '\ud7a3' for c in t) and t not in mapping)
@@ -264,7 +277,7 @@ def generate(row,base,vendor,host,inputs,edition=None):
         'runner':translate('도구/실행.py',mapping),'image_builder':translate('도구/영상만들기.py',mapping),
         'vendor_sha256':archive_digest(vendor),
         'qemu_sha256':archive_digest(host),
-        'owned_files':owned,'help':help_text,'help_sentence_translated':language in HELP,'identifiers':mapping,
+        'owned_files':owned,'owned_origins':list(paths),'help':help_text,'help_sentence_translated':language in HELP,'identifiers':mapping,
         'commands':command_profile(language),
         'ip_configuration':{'file':'ip.conf','default_ip':'192.168.0.100','loaded_at':'build','shared_worldos_file':True},
         'system_tester':translate('도구/체계도구시험.py',mapping),
@@ -312,10 +325,15 @@ def generate(row,base,vendor,host,inputs,edition=None):
         relative=str(makefile.relative_to(ROOT))
         if relative in LEGACY_HASHES:UPDATED_LEGACY[relative]=hashlib.sha256(original).hexdigest()
     pending['native-names.tsv']=('original\tlocalized\tstatus\n'+''.join(old+'\t'+new+'\tfunctional-proposal\n' for old,new in sorted(mapping.items()))).encode()
+    attestations=dictionary_evidence(language, mapping)
     pending['native-term-evidence.json']=(json.dumps({'policy':'Whole-role functional proposals. Do not attribute a single philosophy to an entire country. Unreviewed etymologies are not asserted.',
         'sources':['WorldOS naming/terms.json (CLDR language selection and prior proposals)','golang/worldos/tools/naming_lexicon.py (whole-role paths)','WorldOS native/terms.py (current implementation roles)'],
         'review':'Native-speaker review pending; proposals are not official standard terminology.',
         'lexical_evidence':json.loads((ROOT/'native/inputs/term-evidence.json').read_text()).get(language,[]),
+        'native_role_sources':['naming/native-role-evidence.md'] + role_sources(language),
+        'test_names':test_name_evidence(language, mapping),
+        'dictionary_attestations':attestations,
+        'dictionary_sources':edition_dictionary_sources(language, attestations),
         'thread_example':{'name':mapping.get('작업가닥','작업가닥'),'meaning':'An independently scheduled execution sequence; current kernel schedules cooperatively.',
             'historical_root': 'German Faden: documented Middle/Old High German forms; the compound Arbeitsfaden is a project proposal, not an ancient computing term.' if language=='de' else 'No language-specific historical claim.',
             'reference':'https://www.duden.de/rechtschreibung/Faden' if language=='de' else None}},ensure_ascii=False,indent=2)+'\n').encode()

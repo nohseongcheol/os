@@ -20,10 +20,10 @@ public final class lời_gọi_hệ_thống {
     public static void Ghi(RandomAccessFile tậpTin, byte[] dữLiệu) throws IOException {
         tậpTin.write(dữLiệu);
     }
-    public static void seek(RandomAccessFile tậpTin, long vị_trí) throws IOException {
+    public static void đặtVịTríTệp(RandomAccessFile tậpTin, long vị_trí) throws IOException {
         tậpTin.seek(vị_trí);
     }
-    public static void sync(RandomAccessFile tậpTin) throws IOException {
+    public static void đồngBộTệp(RandomAccessFile tậpTin) throws IOException {
         tậpTin.getFD().sync();
     }
     public static void Đóng_tập_tin(RandomAccessFile tậpTin) throws IOException {
@@ -35,10 +35,10 @@ public final class lời_gọi_hệ_thống {
     public static long Kích_cỡ(String đườngDẫn) throws IOException {
         return Files.size(Paths.get(đườngDẫn));
     }
-    public static Socket Kết_nối(String address, int sốCổng) throws IOException {
-        return new Socket(address, sốCổng);
+    public static Socket Kết_nối(String địaChỉMạng, int sốCổng) throws IOException {
+        return new Socket(địaChỉMạng, sốCổng);
     }
-    public static DatagramSocket datagram(int sốCổng) throws SocketException {
+    public static DatagramSocket mởỔCắmGóiTin(int sốCổng) throws SocketException {
         return new DatagramSocket(sốCổng);
     }
     public static Thread luồngThựcThi(Runnable Hành_động) {

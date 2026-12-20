@@ -66,8 +66,8 @@ public class 수신점검 {
  }
 }''',
     }
-    for मुं, 원문 in 원문들.items():
-        (출력 / (मुं + '.java')).write_text(원문, encoding='utf-8')
+    for मुं, फुंखा_क_ड in 원문들.items():
+        (출력 / (मुं + '.java')).write_text(फुंखा_क_ड, encoding='utf-8')
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(출력)] +
                           [str(출력 / (मुं + '.java')) for मुं in 원문들])
     기록 = bytearray()
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(기록)
                 보내기('java 창예제\n'.encode())
-                받기('GUI 예제 준비: 창예제\r\n'.encode(), 처음)
+                받기('GUI बिदिन्थि 준비: 창예제\r\n'.encode(), 처음)
                 처음 = len(기록)
                 보내기(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)
@@ -194,13 +194,13 @@ public class 수신점검 {
                 assert 'java 창예제' in 보고['top'] and 'kernel/shell' in 보고['top']
                 보고['checks'].append('Bundled Java GUI parked on terminal switch; separate Java PID visible in ps and top')
                 보고['network_trace'] = 다리.추적기록
-                assert not 다리.오류, 다리.오류
+                assert not 다리.गोरोनथि, 다리.गोरोनथि
                 보내기(b'poweroff\n')
                 assert 과정.wait(timeout=15) == 0
                 보고['passed'] = True
             고르기.close()
-    except Exception as 오류:
-        보고['error'] = str(오류)
+    except Exception as गोरोनथि:
+        보고['error'] = str(गोरोनथि)
         raise
     finally:
         if 과정 is not None and 과정.poll() is None:

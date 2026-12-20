@@ -72,11 +72,11 @@ def រត់():
             셸('echo recovered | wc -c','10\n')
             셸("python -c 'import jkoros; print(jkoros.read("+'"/작업/កម្មវិធី_f5044b9b.txt"'+"))'",'456','exit 0')
             셸('cd /; javac Hello.java','Compiled:','exit 0')
-            셸('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in ឯកសារ('/작업/자바.txt')
+            셸('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in ឯកសារ('/작업/Java.txt')
             셸('cd 작업; echo "echo script > 실행결과" > ពាក្យ_បញ្ជា.sh; echo "false || echo recovered >> 실행결과" >> ពាក្យ_បញ្ជា.sh; sh ពាក្យ_បញ្ជា.sh')
             assert ឯកសារ('실행결과')==b'script\nrecovered\n'
             셸('rm 실행결과; echo "exit 7" > ចេញ_កម្មវិធី.sh; sh ចេញ_កម្មវិធី.sh; echo $?','7\n')
-            셸('rm ចេញ_កម្មវិធី.sh ពាក្យ_បញ្ជា.sh កម្មវិធី_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            셸('rm ចេញ_កម្មវិធី.sh ពាក្យ_បញ្ជា.sh កម្មវិធី_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             សុពលភាព_រាយការណ៍['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             셸('echo history-proof','history-proof')
             ការវាស់វែង=ផ្ញើ(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert ការវាស់វែង.count('history-proof')>=2, ការវាស់វែង

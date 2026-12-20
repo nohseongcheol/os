@@ -19,9 +19,9 @@ class 실행오류(RuntimeError):
 
 
 def Izpildīt_čaula_komanda(Parametri):
-    환경 = dict(os.environ, LC_ALL='C')
+    Vide = dict(os.environ, LC_ALL='C')
     mērs = subprocess.run([str(VALUE) for VALUE in Parametri], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+                         env=Vide, timeout=180)
     Saturs_VALUE = mērs.stdout.decode('utf-8', 'replace')
     if mērs.returncode:
         raise 실행오류('Komanda kļūme_VALUE: ' + ' '.join(str(VALUE) for VALUE in Parametri) + '\n' + Saturs_VALUE[-10000:])

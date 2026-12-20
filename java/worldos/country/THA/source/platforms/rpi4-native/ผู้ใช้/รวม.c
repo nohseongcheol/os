@@ -9,7 +9,7 @@ static char รายการ_คลาส[256];
 static unsigned 두바이트읽기(unsigned ปัจจุบัน_ตําแหน่ง) { return เก็บถาวร[ปัจจุบัน_ตําแหน่ง] | เก็บถาวร[ปัจจุบัน_ตําแหน่ง+1] << 8; }
 static uint32_t 네바이트읽기(unsigned ปัจจุบัน_ตําแหน่ง) { return 두바이트읽기(ปัจจุบัน_ตําแหน่ง) | (uint32_t)두바이트읽기(ปัจจุบัน_ตําแหน่ง+2) << 16; }
 static int คลิป(unsigned ปัจจุบัน_ตําแหน่ง, unsigned 개수, unsigned 한도) { return ปัจจุบัน_ตําแหน่ง <= 한도 && 개수 <= 한도-ปัจจุบัน_ตําแหน่ง; }
-static size_t 길이(const char *สตริง_ข้อมูล) { size_t 개수=0; while(สตริง_ข้อมูล[개수]) 개수++; return 개수; }
+static size_t ความยาว(const char *สตริง_ข้อมูล) { size_t 개수=0; while(สตริง_ข้อมูล[개수]) 개수++; return 개수; }
 static int 같음(const unsigned char *첫째값, const unsigned char *둘째값, unsigned 개수) { for(unsigned 순번=0;순번<개수;순번++)if(첫째값[순번]!=둘째값[순번])return 0;return 1; }
 static int แฟ้ม_สิ้นสุดการโทร(void *미사용값) { (void)미사용값; return -1; }
 static int แอตทริบิวต์_ข้อมูล(const char *บรรทัด,unsigned 사용량,int *진입점있음) {
@@ -45,7 +45,7 @@ static int สมาชิก(unsigned ปัจจุบัน_ตําแห�
     return ปล่อย_ขนาด;
 }
 int 꾸러미읽기(const char *ชื่อ, unsigned char *เมตริก_ข้อมูล, unsigned บัฟเฟอร์_ความจุ) {
-    if(!항목들)return -2;unsigned 개수=길이(ชื่อ),ปัจจุบัน_ตําแหน่ง=중앙목록;
+    if(!항목들)return -2;unsigned 개수=ความยาว(ชื่อ),ปัจจุบัน_ตําแหน่ง=중앙목록;
     for(unsigned 순번=0;순번<항목들;순번++) {
         unsigned 이름길이=두바이트읽기(ปัจจุบัน_ตําแหน่ง+28);
         if(이름길이==개수 && 같음(เก็บถาวร+ปัจจุบัน_ตําแหน่ง+46,(const unsigned char*)ชื่อ,개수))return สมาชิก(ปัจจุบัน_ตําแหน่ง,เมตริก_ข้อมูล,บัฟเฟอร์_ความจุ);
@@ -94,3 +94,7 @@ int 꾸러미열기(const char *แฟ้ม_รายการ_ชื่อ) {
     int ผลลัพธ์=แอตทริบิวต์_ข้อมูล(논리크기,사용량,&진입점있음);if(ผลลัพธ์)return ผลลัพธ์;
     return 진입점있음?0:-8;
 }
+
+extern __typeof__(꾸러미열기) jar_open __attribute__((alias("꾸러미열기")));
+extern __typeof__(꾸러미읽기) jar_read __attribute__((alias("꾸러미읽기")));
+extern __typeof__(꾸러미진입클래스) jar_main __attribute__((alias("꾸러미진입클래스")));

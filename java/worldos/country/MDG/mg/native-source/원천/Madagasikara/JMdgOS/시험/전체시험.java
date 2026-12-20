@@ -69,17 +69,17 @@ public final class 전체시험 {
     }
 
     private static void 파일과과정시험(핵심 커널) {
-        byte[] 내용 = "안녕하세요".getBytes(StandardCharsets.UTF_8);
-        커널.파일체계().파일추가("시험", 내용);
+        byte[] finaritra = "안녕하세요".getBytes(StandardCharsets.UTF_8);
+        커널.파일체계().파일추가("시험", finaritra);
         과정 부모 = 커널.첫과정();
         체계호출 호출 = 커널.체계호출();
         int 서술자 = 호출.Sokafy(부모, "/시험", 체계호출.읽기만);
         확인(서술자 >= 3, "Rakitra Sokafy");
 
-        byte[] 받을곳 = new byte[내용.length];
-        확인(호출.Mamaky(부모, 서술자, 받을곳, 받을곳.length) == 내용.length, "Rakitra Mamaky");
-        확인(Arrays.equals(내용, 받을곳), "Rakitra 내용");
-        확인(호출.위치옮기기(부모, 서술자, 0, 체계호출.찾기시작) == 0, "Rakitra 위치 이동");
+        byte[] 받을곳 = new byte[finaritra.length];
+        확인(호출.Mamaky(부모, 서술자, 받을곳, 받을곳.length) == finaritra.length, "Rakitra Mamaky");
+        확인(Arrays.equals(finaritra, 받을곳), "Rakitra finaritra");
+        확인(호출.위치옮기기(부모, 서술자, 0, 체계호출.찾기시작) == 0, "Rakitra petraka 이동");
 
         int 복제서술자 = 호출.서술자복제(부모, 서술자);
         확인(복제서술자 >= 0, "서술자 복제");
@@ -99,7 +99,7 @@ public final class 전체시험 {
         확인(호출.사용자식별자() == 0 && 호출.무리식별자() == 0, "사용자와 무리 식별자");
         확인("/".equals(호출.현재작업목록(2)) && 호출.작업목록바꾸기("/") == 0, "현재 작업 목록");
         확인(호출.단말인가(부모, 1), "표준 출력 단말");
-        확인("JMdgOS".equals(호출.체계정보().체계이름()), "체계 정보");
+        확인("JMdgOS".equals(호출.체계정보().체계이름()), "mpandrindra_milina vaovao");
     }
 
     private static void 실행파일시험(핵심 커널) {
@@ -121,10 +121,10 @@ public final class 전체시험 {
 
         실행파일적재기.실행영상 영상 = new 실행파일적재기().검사(자료);
         확인(영상.시작주소() == 0x04001000, "ELF Alefaso 주소");
-        확인(영상.구역들().size() == 1 && 영상.구역들().get(0).종류() == 8, "ELF 빈 자료 구역");
+        확인(영상.구역들().size() == 1 && 영상.구역들().get(0).lohavy() == 8, "ELF 빈 자료 구역");
         int 서술자 = 커널.체계호출().Sokafy(커널.첫과정(), "시험", 체계호출.읽기만);
         확인(커널.체계호출().파일제어(커널.첫과정(), 서술자, 2, 1) == 0, "실행 시 hidio Fandrindrana");
-        확인(커널.체계호출().실행(커널.첫과정(), 자료, new String[] {"시험", "값"}, new String[] {"언어=한국어"}) == 0, "ELF 실행 영상 적재");
+        확인(커널.체계호출().실행(커널.첫과정(), 자료, new String[] {"시험", "값"}, new String[] {"Fiteny=한국어"}) == 0, "ELF 실행 영상 적재");
         확인(커널.첫과정().실행시작주소() == 0x04001000, "실행 Alefaso 주소 반영");
         확인(커널.첫과정().실행인자().length == 2 && 커널.첫과정().환경값().length == 1, "실행 인자와 환경");
         확인(!커널.첫과정().파일서술자().열려있음(서술자), "실행 시 서술자 hidio");
@@ -136,7 +136,7 @@ public final class 전체시험 {
         커널.입력관리().쥐이동(3, -2);
         입력사건 첫사건 = 커널.입력관리().다음사건();
         입력사건 둘째사건 = 커널.입력관리().다음사건();
-        확인(첫사건.사건종류() == 입력사건.종류.키누름, "자판 사건");
+        확인(첫사건.사건종류() == 입력사건.lohavy.키누름, "자판 사건");
         확인(둘째사건.첫째값() == 3 && 둘째사건.둘째값() == -2, "쥐 이동 사건");
     }
 
@@ -191,9 +191,9 @@ public final class 전체시험 {
         정수쓰기(첫구역, 458, 1024);
         확인(new 기본분할영역표().Mamaky(첫구역).size() == 1, "기본 분할 영역표");
 
-        통신망계층 계층 = new 통신망계층();
+        통신망계층 herotra = new 통신망계층();
         int[] 받은수 = new int[1];
-        계층.사용자자료단위등록(7, (자료, Alefaso, 길이) -> 받은수[0]++);
+        herotra.사용자자료단위등록(7, (자료, Alefaso, halavana) -> 받은수[0]++);
         byte[] 틀 = new byte[14 + 20 + 8];
         틀[12] = 0x08;
         틀[13] = 0x00;
@@ -203,7 +203,7 @@ public final class 전체시험 {
         틀[23] = 17;
         틀[36] = 0;
         틀[37] = 7;
-        확인(계층.이더넷받기(틀) && 받은수[0] == 1, "사용자 자료 단위 분배");
+        확인(herotra.이더넷받기(틀) && 받은수[0] == 1, "사용자 자료 단위 분배");
     }
 
     private static void 화면과시계시험() {
@@ -217,21 +217,21 @@ public final class 전체시험 {
         확인(시계.지난밀리초() == 100, "시계 틱 변환");
     }
 
-    private static void 정수쓰기(byte[] 자료, int 위치, int 값) {
-        자료[위치] = (byte) 값;
-        자료[위치 + 1] = (byte) (값 >>> 8);
-        자료[위치 + 2] = (byte) (값 >>> 16);
-        자료[위치 + 3] = (byte) (값 >>> 24);
+    private static void 정수쓰기(byte[] 자료, int petraka, int Sanda) {
+        자료[petraka] = (byte) Sanda;
+        자료[petraka + 1] = (byte) (Sanda >>> 8);
+        자료[petraka + 2] = (byte) (Sanda >>> 16);
+        자료[petraka + 3] = (byte) (Sanda >>> 24);
     }
 
-    private static void 짧은정수쓰기(byte[] 자료, int 위치, int 값) {
-        자료[위치] = (byte) 값;
-        자료[위치 + 1] = (byte) (값 >>> 8);
+    private static void 짧은정수쓰기(byte[] 자료, int petraka, int Sanda) {
+        자료[petraka] = (byte) Sanda;
+        자료[petraka + 1] = (byte) (Sanda >>> 8);
     }
 
     private static void 확인(boolean 조건, String Anarana) {
         if (!조건) {
-            throw new AssertionError("실패: " + Anarana);
+            throw new AssertionError("diso: " + Anarana);
         }
         통과수++;
         System.out.println("통과: " + Anarana);

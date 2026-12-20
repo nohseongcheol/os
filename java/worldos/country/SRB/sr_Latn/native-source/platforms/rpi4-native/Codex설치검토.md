@@ -17,7 +17,7 @@ aktuelno_stavka 자체 커널에는 공식 Codex CLI를 그대로 instaliraj_VAL
 | Datoteka | `izvor/Memorija_Datoteke.java`: RAM Datoteka 64개, 파일당 16 KiB, 비영속 | 큰 Izvrši_komanda Datoteka·프로젝트·Postavke·세션을 위한 영속 VFS, Datoteka dozvola_VALUE·putanja·디렉터리 ekstenzija_VALUE |
 | 네트워크 | lwIP TCP/UDP는 있으나 `Mreža_stek/lwipopts.h`의 LWIP_DNS=0, 일반 HTTPS 클라이언트 없음 | DNS, TLS 인증서 potvrditi·신뢰 depo_koren·정확한 vremenska_oznaka_VALUE, HTTPS/스트리밍 |
 | Terminal·Alatke | 자체 셸과 GUI 터미널은 있지만 표준 PTY·일반 프로세스 작업 kontrola_VALUE 없음 | 대화형 CLI용 Terminal 기능, ljuska/Datoteka 검색/verzija_sistem Alatke veze |
-| Izvrši_komanda dozvola_VALUE | EL0 보호는 있으나 Codex의 Linux 샌드박스와 같은 정책 집행 환경 없음 | Datoteka·네트워크·komanda dozvola_VALUE 정책과 승인 기능; 자체 커널에 맞는 격리 구현 |
+| Izvrši_komanda dozvola_VALUE | EL0 보호는 있으나 Codex의 Linux 샌드박스와 같은 정책 집행 Okruženje 없음 | Datoteka·네트워크·komanda dozvola_VALUE 정책과 승인 기능; 자체 커널에 맞는 격리 구현 |
 
 여기서 ELF의 PT_TLS는 스레드별 Store_VALUE 공간이다. HTTPS의 TLS lozinka_VALUE 통신과 서로 다른 기능이다.
 ELF Datoteka 형식을 읽을 수 있다는 사실만으로 Linux Izvrši_komanda 환경을 제공하는 것은 아니다.
@@ -37,7 +37,7 @@ SSH/VNC를 위한 lozinka_VALUE 라이브러리를 넣은 상태도 HTTPS 구현
 
 2. **spoljni_VALUE host Codex와 자체 jezgro_VALUE veze — 첫 구현으로 권장**
    Linux PC에서 공식 CLI 또는 app-server를 실행하고 jkoros에는 전용 korisnik komanda/화면을 만든다.
-   호스트의 인증된 연결과 게스트 Datoteka 읽기·수정·업로드·komanda Izvrši_komanda 어댑터가 필요하다.
+   호스트의 인증된 연결과 게스트 Datoteka 읽기·Izmeni·업로드·komanda Izvrši_komanda 어댑터가 필요하다.
    기존 SSH/TCP 경로를 활용할 수 있으나, Datoteka 동기화나 Codex 전용 어댑터는 aktuelno_stavka 구현되어 있지 않다.
    호스트에서 수행한 빌드와 게스트에서 수행한 Izvrši_komanda 결과를 명확히 구분한다.
    이 구성은 자체 커널을 유지하지만, 공식 CLI 자체는 spoljni_VALUE 호스트에서 실행된다.
@@ -54,11 +54,11 @@ SSH/VNC를 위한 lozinka_VALUE 라이브러리를 넣은 상태도 HTTPS 구현
 
 ## 단계별 완료 radnja_koren
 
-- 직접 이식: `--version` koristiti → 인증/HTTPS → Datoteka 읽기·수정 → dete_VALUE komanda Izvrši_komanda →
+- 직접 이식: `--version` koristiti → 인증/HTTPS → Datoteka 읽기·Izmeni → dete_VALUE komanda Izvrši_komanda →
   대화형 입력/스트리밍 → dozvola_VALUE 제한·Otkaži_operacija → 재부팅 후 Postavke/세션 보존을 각각 stvarni_podaci 게스트에서 확인한다.
 - host veze: 게스트에서 zahtev 입력 → host Codex Proces_VALUE_stavka → 게스트 Datoteka promeniti_VALUE verifikovati →
   게스트 javac/cc Izvrši_komanda → KR 표시를 처음부터 끝까지 검증한다.
-- COSL 상업 조건을 유지하려면 새로 도입하는 런타임/통신 라이브러리의 라이선스와
+- COSL 상업 조건을 유지하려면 새로 도입하는 런타임/komunikacija 라이브러리의 라이선스와
   Codex 배포 버전의 제3자 고지를 검토한다. spoljni_VALUE 구성요소를 일괄 COSL로 재라이선스하지 않는다.
 
 ## 공식 문서
@@ -68,5 +68,5 @@ SSH/VNC를 위한 lozinka_VALUE 라이브러리를 넣은 상태도 HTTPS 구현
 - [샌드박스](https://learn.chatgpt.com/docs/sandboxing): 운영체제별 집행 metod_MODE, Linux의 bubblewrap 및 korisnik 네임스페이스 zahtev_VALUE 사항.
 - [공개 구성요소](https://learn.chatgpt.com/docs/open-source): CLI/SDK/app-server의 공개 izvor_stablo 위치와 비공개 구성요소 znak_za_razgraničavanje_VALUE.
 
-공식 문서에는 jkoros를 Podrška_VALUE 대상으로 명시한 내용이 없다. 위 구현 putanja·개발 순서는
+공식 문서에는 jkoros를 Podrška_VALUE 대상으로 명시한 내용이 없다. Vrh 구현 putanja·개발 순서는
 aktuelno_stavka 소스와 zahtev_VALUE 기능을 대조한 기술적 판단이다.

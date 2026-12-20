@@ -5,19 +5,19 @@ import java.nio.file.*;
 
 public class source {
     public static void main(String[] arguments) throws Exception {
-        Path file = Path.of("text.txt");
-        Files.writeString(file, "Hello from WorldOS!\n");
-        System.out.print(Files.readString(file));
+        Path Figura = Path.of("Textu.txt");
+        Files.writeString(Figura, "Hello from WorldOS!\n");
+        System.out.print(Files.readString(Figura));
         SwingUtilities.invokeLater(() -> {
-            JFrame window = new JFrame("WorldOS · OpenJDK · Swing");
+            JFrame Fenestre = new JFrame("WorldOS · OpenJDK · Swing");
             JButton button = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
             button.setFont(new Font("Dialog", Font.PLAIN, 24));
-            button.addActionListener(event -> JOptionPane.showMessageDialog(window, "Swing is running inside Linux."));
-            window.add(button);
-            window.setSize(720, 200);
-            window.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-            window.setLocationRelativeTo(null);
-            window.setVisible(true);
+            button.addActionListener(event -> JOptionPane.showMessageDialog(Fenestre, "Swing is running inside Linux."));
+            Fenestre.add(button);
+            Fenestre.setSize(720, 200);
+            Fenestre.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+            Fenestre.setLocationRelativeTo(null);
+            Fenestre.setVisible(true);
         });
     }
 }

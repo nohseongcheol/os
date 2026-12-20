@@ -9,15 +9,15 @@ public final class 통신망 {
     static int[] 받은자료 = new int[4096], 찾은장치 = new int[6];
     static int 찾을주소 = 0, 찾은주소 = 0, 식별자 = 0, 폐기수 = 0;
 
-    static int 수16(int[] 틀, int 위치) { return (틀[위치] << 8) | 틀[위치 + 1]; }
-    static int 수32(int[] 틀, int 위치) { return (수16(틀, 위치) << 16) | 수16(틀, 위치 + 2); }
-    static void 넣기16(int[] 틀, int 위치, int 값) { 틀[위치] = (값 >>> 8) & 255; 틀[위치 + 1] = 값 & 255; }
-    static void 넣기32(int[] 틀, int 위치, int 값) { 넣기16(틀, 위치, 값 >>> 16); 넣기16(틀, 위치 + 2, 값); }
-    static int 합(int[] 틀, int 시작, int 길이, int 값) {
+    static int 수16(int[] 틀, int Oot) { return (틀[Oot] << 8) | 틀[Oot + 1]; }
+    static int 수32(int[] 틀, int Oot) { return (수16(틀, Oot) << 16) | 수16(틀, Oot + 2); }
+    static void 넣기16(int[] 틀, int Oot, int Kännong_udder_Nahme) { 틀[Oot] = (Kännong_udder_Nahme >>> 8) & 255; 틀[Oot + 1] = Kännong_udder_Nahme & 255; }
+    static void 넣기32(int[] 틀, int Oot, int Kännong_udder_Nahme) { 넣기16(틀, Oot, Kännong_udder_Nahme >>> 16); 넣기16(틀, Oot + 2, Kännong_udder_Nahme); }
+    static int 합(int[] 틀, int 시작, int 길이, int Kännong_udder_Nahme) {
         for (int 번호 = 0; 번호 < 길이; 번호 += 2)
-            값 += (틀[시작 + 번호] << 8) | (번호 + 1 < 길이 ? 틀[시작 + 번호 + 1] : 0);
-        while ((값 >>> 16) != 0) 값 = (값 & 65535) + (값 >>> 16);
-        return 값;
+            Kännong_udder_Nahme += (틀[시작 + 번호] << 8) | (번호 + 1 < 길이 ? 틀[시작 + 번호 + 1] : 0);
+        while ((Kännong_udder_Nahme >>> 16) != 0) Kännong_udder_Nahme = (Kännong_udder_Nahme & 65535) + (Kännong_udder_Nahme >>> 16);
+        return Kännong_udder_Nahme;
     }
     static int 가상머리합(int 출발, int 도착, int 길이) {
         return (출발 >>> 16) + (출발 & 65535) + (도착 >>> 16) + (도착 & 65535) + 17 + 길이;
@@ -140,9 +140,9 @@ public final class 통신망 {
         int 다음 = (주소 & 망경계) == (내주소 & 망경계) ? 주소 : 관문;
         if (다음 == 찾은주소) return 0;
         찾을주소 = 다음;
-        int 시작 = 장치.밀리초(), 다음요청 = 시작;
-        while (장치.밀리초() - 시작 < 1000) {
-            if (장치.밀리초() - 다음요청 >= 0) { 주소요청(다음); 다음요청 += 300; }
+        int 시작 = 장치.Millisekunde(), 다음요청 = 시작;
+        while (장치.Millisekunde() - 시작 < 1000) {
+            if (장치.Millisekunde() - 다음요청 >= 0) { 주소요청(다음); 다음요청 += 300; }
             확인();
             if (찾은주소 == 다음) return 0;
             장치.잠시양보();
@@ -154,8 +154,8 @@ public final class 통신망 {
         if (칸 < 0) return -9;
         if (망장치구동기.입출력기준주소 == 0) return -19;
         if (접속번호 < 1 || 접속번호 > 65535 || 길이 < 0 || 길이 > 1024) return -22;
-        int 결과 = 주소찾기(주소);
-        if (결과 < 0) return 결과;
+        int Ressoltaht = 주소찾기(주소);
+        if (Ressoltaht < 0) return Ressoltaht;
         바깥머리(0x0800, false);
         출력틀[14] = 0x45; 출력틀[15] = 0; 넣기16(출력틀, 16, 28 + 길이);
         넣기16(출력틀, 18, 식별자++); 넣기16(출력틀, 20, 0x4000);
@@ -167,13 +167,13 @@ public final class 통신망 {
         for (int 번호 = 0; 번호 < 길이; 번호++) 출력틀[42 + 번호] = 자료[번호] & 255;
         int 검사합 = (~합(출력틀, 34, 길이 + 8, 가상머리합(내주소, 주소, 길이 + 8))) & 65535;
         넣기16(출력틀, 40, 검사합 == 0 ? 65535 : 검사합);
-        결과 = 망장치구동기.보내기(출력틀, 길이 + 42);
-        return 결과 < 0 ? 결과 : 길이;
+        Ressoltaht = 망장치구동기.보내기(출력틀, 길이 + 42);
+        return Ressoltaht < 0 ? Ressoltaht : 길이;
     }
     static int 받기(int 손잡이, int[] 자료, int 용량, int 제한) {
         int 칸 = 번호(손잡이);
         if (칸 < 0) return -9;
-        int 시작 = 장치.밀리초();
+        int 시작 = 장치.Millisekunde();
         while (true) {
             확인();
             int 길이 = 받은길이[칸];
@@ -184,7 +184,7 @@ public final class 통신망 {
                 return 길이;
             }
             if (제한 == 0) return -11;
-            if (장치.밀리초() - 시작 >= 제한) return -110;
+            if (장치.Millisekunde() - 시작 >= 제한) return -110;
             장치.잠시양보();
         }
     }

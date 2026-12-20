@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자체.창;
+import 한국어.자체.Pencere;
 import 한국어.자체.Etiket;
 import 한국어.자체.입력칸;
 import 한국어.자체.단추;
@@ -9,15 +9,15 @@ import 한국어.자체.실행할일;
 import 한국어.자체.동작받이;
 import 한국어.자체.동작알림;
 
-/** 자체 커널의 Swing 창: crh 입력 → 단추 → 안내 Metin 갱신. */
+/** 자체 커널의 Swing Pencere: crh 입력 → 단추 → 안내 Metin 갱신. */
 public class 창예제 implements 실행할일, 동작받이 {
-    private 창 인사창;
+    private Pencere 인사창;
     private 입력칸 이름입력;
     private Etiket 인사말;
     private int 인사횟수;
 
     public void 창열기() {
-        인사창 = new 창("crh Swing", 460, 300);
+        인사창 = new Pencere("crh Swing", 460, 300);
         인사창.담기(new Etiket("crh", 20, 20, 420, 28));
         이름입력 = new 입력칸("crh", 20, 64, 420, 30);
         인사말 = new Etiket("crh", 20, 152, 420, 28);

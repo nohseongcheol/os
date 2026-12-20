@@ -80,7 +80,7 @@ installer_VERDI 시 문법을 검사하지만 모든 Utfør_kommando 경로의 �
 faktisk_data Raspberry Pi 4의 LAN을 통한 설치는 검증하지 않았으며 betalt_vare 중계는 QEMU용이다.
 
 MicroPython 자체의 패키지 체계와 CPython pip의 차이는
-[MicroPython 패키지 문서](https://docs.micropython.org/en/v1.24.0/reference/packages.html),
+[MicroPython 패키지 dokumentasjon](https://docs.micropython.org/en/v1.24.0/reference/packages.html),
 wheel 형식은 [PyPA distribusjon_VERDI format_VERDI SD](https://packaging.python.org/en/latest/specifications/binary-distribution-format/)을 참고한다.
 
 ```sh

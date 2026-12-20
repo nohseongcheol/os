@@ -41,10 +41,10 @@ public class 그래픽입력시험 {
     }
 
     public static void main(String[] Argumente) throws Exception {
-        if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 화면 없음");
+        if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 ecran 없음");
         SwingUtilities.invokeAndWait(() -> {
-            Fereastră = new JFrame("QEMU 키보드·마우스 시험");
-            JButton buton = new JButton("한글 화면 · 이 단추를 누르고 K를 입력");
+            Fereastră = new JFrame("QEMU 키보드·마우스 Teste");
+            JButton buton = new JButton("한글 ecran · 이 단추를 누르고 K를 intrare");
             buton.addActionListener(Eveniment -> { apăsa_VALUE = true; verifica(); });
             Fereastră.getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
                     .put(KeyStroke.getKeyStroke('k'), "키시험");

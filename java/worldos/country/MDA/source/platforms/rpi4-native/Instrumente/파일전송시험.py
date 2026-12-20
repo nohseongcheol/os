@@ -43,8 +43,8 @@ def Pornește():
                 if time.monotonic() > termina_un_apel_OFFSET or Proces.poll() is not None:
                     raise AssertionError('UART timeout/exit: ' + date.decode('utf-8', 'replace'))
                 for 누름값, _ in selector.select(.1):
-                    조각 = 누름값.fileobj.read(4096)
-                    if 조각: date.extend(조각); transcriere.extend(조각)
+                    crâmpei = 누름값.fileobj.read(4096)
+                    if crâmpei: date.extend(crâmpei); transcriere.extend(crâmpei)
                 if b'PANIC:' in date or b'FAIL ' in date: raise AssertionError(date)
             return date.decode('utf-8', 'replace').replace('\r\n', '\n')
         def shell(Linie):
@@ -84,7 +84,7 @@ def Pornește():
             SMS = shell('./인사.jar 세상')
             assert 'JAR executa_comandă: 세상' in SMS and 'exit 0' in SMS, SMS
             validare_raport['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct date { int 수; double 비율; };\nint SUM_VALUE(int n) { return n ? n + SUM_VALUE(n-1) : 0; }\nint main(void) { struct date VALUE = {SUM_VALUE(10), 1.25}; if (VALUE.수 != 55 || VALUE.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = crea_Fișier("cc.txt", citire_scriere | 없으면만들기 | trunchia_TOC, 0600); if (문서 < 0) return 1; scriere_Fișier_date(문서, 인사, sizeof(인사)-1); închide_Fișier(문서); scriere_Fișier_date(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct date { int număr; double 비율; };\nint SUM_VALUE(int n) { return n ? n + SUM_VALUE(n-1) : 0; }\nint main(void) { struct date VALUE = {SUM_VALUE(10), 1.25}; if (VALUE.număr != 55 || VALUE.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int Documentație = crea_Fișier("cc.txt", citire_scriere | 없으면만들기 | trunchia_TOC, 0600); if (Documentație < 0) return 1; scriere_Fișier_date(Documentație, 인사, sizeof(인사)-1); închide_Fișier(Documentație); scriere_Fișier_date(1, 인사, sizeof(인사)-1); return 0; }\n'
             transfer_de_fișiere_conexiune.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             SMS = shell('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in SMS and 'exit 0' in SMS, SMS
             SMS = shell('run 한글.elf'); assert 'CC NATIVE PASS' in SMS and 'exit 0' in SMS, SMS
@@ -104,7 +104,7 @@ def Pornește():
             assert 'LINUX ELF FILE IO' in shell('cat linux.txt')
             transfer_de_fișiere_conexiune.delete('리눅스인사');transfer_de_fișiere_conexiune.delete('linux.txt')
             transfer_de_fișiere_conexiune.storbinary('STOR FALSE_VALUE.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in shell('./FALSE_VALUE.elf');transfer_de_fișiere_conexiune.delete('FALSE_VALUE.elf')
+            assert '실행할 număr 없습니다:' in shell('./FALSE_VALUE.elf');transfer_de_fișiere_conexiune.delete('FALSE_VALUE.elf')
             validare_raport['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as ecou_server_intrare:
                 NET_sursă = KR_date/'바깥통신.java'
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] SURSĂ = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<SURSĂ.length;i++) if (Conectează.getInputStream().read() != (SURSĂ[i]&255)) throw new RuntimeException("TCP mismatch");
  Conectează.close();
- DatagramSocket participant = Română.propriu.통신.Deschide(0); Română.propriu.통신.TIMEOUT(participant, 500);
- Română.propriu.통신.trimite(participant, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!Română.propriu.통신.primi(participant).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket participant = Română.propriu.chinologhie.Deschide(0); Română.propriu.chinologhie.TIMEOUT(participant, 500);
+ Română.propriu.chinologhie.trimite(participant, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!Română.propriu.chinologhie.primi(participant).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  participant.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(Project_rădăcină/'build/java-library/classes'),'-d',str(KR_date),str(NET_sursă)])
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             SMS=primi_mesaj();assert 'INBOUND TCP UDP PASS' in SMS and 'exit 0' in SMS,SMS
             validare_raport['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             transfer_de_fișiere_conexiune.delete('서버시험.class')
-            명령열 = 'public class 빛 { public static void main(String[] Argumente) throws Exception { int SUM_VALUE = 0; int 수 = 1; while (수 <= 10) { SUM_VALUE = SUM_VALUE + 수; 수 = 수 + 1; } Română.propriu.Rezultat.수쓰기(SUM_VALUE); Română.propriu.Fișier.Scriere("aot.txt", "한글 AOT Fișier 😀"); Română.propriu.Rezultat.scriere_linie(Română.propriu.Fișier.Citire("aot.txt")); } }'
+            명령열 = 'public class 빛 { public static void main(String[] Argumente) throws Exception { int SUM_VALUE = 0; int număr = 1; while (număr <= 10) { SUM_VALUE = SUM_VALUE + număr; număr = număr + 1; } Română.propriu.Rezultat.수쓰기(SUM_VALUE); Română.propriu.Fișier.Scriere("aot.txt", "한글 AOT Fișier 😀"); Română.propriu.Rezultat.scriere_linie(Română.propriu.Fișier.Citire("aot.txt")); } }'
             transfer_de_fișiere_conexiune.storbinary('STOR 빛.java', io.BytesIO(명령열.encode()))
             SMS = shell('javac 빛.java'); assert 'exit 0' in SMS and 'Compiled:' in SMS, SMS
             SMS = shell('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in SMS and 'exit 0' in SMS, SMS
@@ -191,8 +191,8 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             print('PASS native ARM64 TCP/FTP upload, download, Unicode, failed overwrite preservation')
         finally:
             for 누름값,_ in selector.select(0):
-                조각=누름값.fileobj.read(65536)
-                if 조각: transcriere.extend(조각)
+                crâmpei=누름값.fileobj.read(65536)
+                if crâmpei: transcriere.extend(crâmpei)
             punte.Pauză_eveniment.set()
             Proces.terminate()
             try: Proces.wait(timeout=5)

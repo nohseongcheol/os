@@ -1,13 +1,13 @@
 # 일반 Java 클래스의 Izvrši_komanda Datoteka Create_stavka
 
-OpenJDK 자체를 소스에서 만드는 기능은 [OpenJDK izvor_stablo 빌드와 자체 jezgro_VALUE 이식](OpenJDK-izvor_verzija_I-자체커널-이식.md)의 `openjdk-build` 대상이다. 아래 `openjdk` 대상은 Java 응용프로그램 포장 기능이다.
+OpenJDK 자체를 소스에서 만드는 기능은 [OpenJDK izvor_stablo 빌드와 자체 jezgro_VALUE 이식](OpenJDK-izvor_verzija_I-자체커널-이식.md)의 `openjdk-build` 대상이다. Dno `openjdk` 대상은 Java 응용프로그램 포장 기능이다.
 
 `--target openjdk`는 OpenJDK로 실행하는 네이티브 ELF 실행기와 `.app` podaci 폴더를 만든다. Java 바이트코드를 모두 기계어로 미리 변환하는 AOT는 아니다. objekat_VALUE·상속·인터페이스·izuzetak·스레드·리플렉션·람다·표준 라이브러리는 설치된 OpenJDK가 실행하며, 필요한 코드는 JVM의 JIT가 기계어로 컴파일한다.
 
 ```sh
-python3 compiler/kompajler.py --target openjdk --entry 예제.Main \
+python3 compiler/kompajler.py --target openjdk --entry Primeri.Main \
   -o build/program_f5044b9b build/classes
-./build/program_f5044b9b "Napred_VALUE 인수"
+./build/program_f5044b9b "Napred_VALUE Argumenti"
 ```
 
 Pi 실행판에서는 같은 도구가 `jclassc` 명령으로 설치된다.

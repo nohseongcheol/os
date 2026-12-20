@@ -24,7 +24,7 @@ def ক্রিয়েট_নেটওয়ার্ক(মূল_পথ, �
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        কার্যকর_করুন_আদেশ([সংগ্রহ_করা_টুল, 'rcs', 새라이브러리] + গন্তব্য_ফাইলগুলি)
-        새라이브러리.replace(লাইব্রেরি)
+        নতুন_লাইব্রেরি=Path(임시경로)/'libnetwork.a'
+        কার্যকর_করুন_আদেশ([সংগ্রহ_করা_টুল, 'rcs', নতুন_লাইব্রেরি] + গন্তব্য_ফাইলগুলি)
+        নতুন_লাইব্রেরি.replace(লাইব্রেরি)
     return লাইব্রেরি

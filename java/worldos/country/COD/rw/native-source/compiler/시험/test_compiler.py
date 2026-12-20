@@ -1,4 +1,4 @@
-"""nyakuri_amakurushingiro ELF gukora_ibwiriza + OpenJDK 결과 대조. 임시 시험 자료만 생성한다."""
+"""nyakuri_amakurushingiro ELF gukora_ibwiriza + OpenJDK Igisubizo 대조. 임시 시험 자료만 생성한다."""
 from pathlib import Path
 import subprocess
 import sys
@@ -22,14 +22,14 @@ class 네이티브시험(unittest.TestCase):
             inzira_Urutonde.append(str(Inzira))
         Icyo_wifuza = [sys.executable, str(컴파일러), '--target', gusimbuza_igishya, '--entry', '시험.ihuriro', '-o', str(self.ububiko_agaciro_e5561a2b / 'native')]
         if 내보냄 is not None: Icyo_wifuza += ['--export', 내보냄]
-        결과 = subprocess.run(Icyo_wifuza + inzira_Urutonde,
+        Igisubizo = subprocess.run(Icyo_wifuza + inzira_Urutonde,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
         if 성공:
-            self.assertEqual(결과.returncode, 0, 결과.stderr.decode('utf-8'))
+            self.assertEqual(Igisubizo.returncode, 0, Igisubizo.stderr.decode('utf-8'))
         else:
-            self.assertNotEqual(결과.returncode, 0)
-            self.assertIn('gusohora_inkomoko IKOSA'.encode(), 결과.stderr)
-        return 결과
+            self.assertNotEqual(Igisubizo.returncode, 0)
+            self.assertIn('gusohora_inkomoko IKOSA'.encode(), Igisubizo.stderr)
+        return Igisubizo
 
     def 실행결과(self):
         return subprocess.run([str(self.ububiko_agaciro_e5561a2b / 'native')], timeout=5).returncode
@@ -52,14 +52,14 @@ class 네이티브시험(unittest.TestCase):
                     + (가 << 나) + (가 >> 나) + (가 >>> 나);
             }
             public static int ihuriro() {
-                int 합 = 7;
+                int Igiteranyo = 7;
                 int agaciro = 12345;
                 for (int umugerekashakiro = -65; umugerekashakiro <= 65; umugerekashakiro++) {
                     agaciro = agaciro * 1664525 + 1013904223;
-                    합 = 합 * 31 + 섞기(agaciro, umugerekashakiro);
-                    합 += (byte)agaciro + (short)agaciro + (char)agaciro;
+                    Igiteranyo = Igiteranyo * 31 + 섞기(agaciro, umugerekashakiro);
+                    Igiteranyo += (byte)agaciro + (short)agaciro + (char)agaciro;
                 }
-                return (합 & 0x7fffffff) % 251;
+                return (Igiteranyo & 0x7fffffff) % 251;
             }
         }''')
 
@@ -67,11 +67,11 @@ class 네이티브시험(unittest.TestCase):
         self.자바대조('''public class 시험 {
             static int[] agaciro = {0, 1, -1, 7, -7, 2147483647, -2147483648};
             public static int ihuriro() {
-                int 합 = 13;
+                int Igiteranyo = 13;
                 for (int 가 = 0; 가 < agaciro.length; 가++)
                     for (int 나 = 1; 나 < agaciro.length; 나++)
-                        합 = 합 * 31 + agaciro[가] / agaciro[나] + agaciro[가] % agaciro[나];
-                return (합 & 0x7fffffff) % 251;
+                        Igiteranyo = Igiteranyo * 31 + agaciro[가] / agaciro[나] + agaciro[가] % agaciro[나];
+                return (Igiteranyo & 0x7fffffff) % 251;
             }
         }''')
 
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         선언 = '\n'.join('int agaciro{} = {};'.format(umugerekashakiro, umugerekashakiro) for umugerekashakiro in range(270))
         덧셈 = '+'.join('agaciro{}'.format(umugerekashakiro) for umugerekashakiro in range(270))
         self.자바대조('public class 시험 { public static int ihuriro() {' + 선언 +
-                    'agaciro_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'agaciro269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -174,8 +174,8 @@ class 네이티브시험(unittest.TestCase):
     def test_ELF와독립실행(self):
         self.gusohora_inkomoko('public class 시험 { public static int ihuriro() { return 37; } }')
         self.assertEqual((self.ububiko_agaciro_e5561a2b / 'native').read_bytes()[:5], b'\x7fELF\x01')
-        표 = subprocess.check_output(['readelf', '-l', str(self.ububiko_agaciro_e5561a2b / 'native')])
-        self.assertNotIn(b'INTERP', 표)
+        Imbonerahamwe = subprocess.check_output(['readelf', '-l', str(self.ububiko_agaciro_e5561a2b / 'native')])
+        self.assertNotIn(b'INTERP', Imbonerahamwe)
         self.assertEqual(self.실행결과(), 37)
 
     def test_사용자ELF와ABI분리(self):

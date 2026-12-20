@@ -6,5 +6,5 @@ dados_cargo=argparse.ArgumentParser(description=__doc__);dados_cargo.add_argumen
 dados=argumento_MATRIZ.file.read_bytes();Nome=argumento_MATRIZ.name or argumento_MATRIZ.file.name
 if len(dados)>16384 or not 1<=len(Nome.encode('utf-8'))<=63 or any(ord(ponto_de_código)<32 for ponto_de_código in Nome):dados_cargo.error('RAM file <=16384 bytes and UTF-8 name <=63 bytes required')
 print('load '+shlex.quote(Nome))
-for 순번 in range(0,len(dados),64):print(dados[순번:순번+64].hex())
+for índiceOrdinal in range(0,len(dados),64):print(dados[índiceOrdinal:índiceOrdinal+64].hex())
 print('.')

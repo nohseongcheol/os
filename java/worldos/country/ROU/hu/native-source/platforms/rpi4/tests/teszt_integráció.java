@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import magyar.자바.*;
+import magyar.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -58,7 +58,7 @@ public class teszt_integráció {
                 igazol(betűkészlet_ÉRTÉK.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea szövegmező_d6e55852 = new JTextArea(Szöveg);
                 szövegmező_d6e55852.setFont(betűkészlet_ÉRTÉK);
-                JFrame Ablak = 화면.Ablak("그래픽 ellenőriz", szövegmező_d6e55852, 800, 240);
+                JFrame Ablak = képernyő.Ablak("그래픽 ellenőriz", szövegmező_d6e55852, 800, 240);
                 BufferedImage rajz_ÉRTÉK = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = rajz_ÉRTÉK.createGraphics();
                 Ablak.paint(붓); 붓.dispose();

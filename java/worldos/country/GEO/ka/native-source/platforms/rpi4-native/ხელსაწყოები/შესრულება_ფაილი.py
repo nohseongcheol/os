@@ -30,7 +30,7 @@ def გაშვება():
     if კატეგორია_მნიშვნელობა not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         인수해석기.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(არგუმენტი_მასივი.arguments) > 7 or any(len(სტრიქონი_მონაცემები.encode('utf-8')) > 255 or '\n' in სტრიქონი_მონაცემები or '\r' in სტრიქონი_მონაცემები for სტრიქონი_მონაცემები in არგუმენტი_მასივი.arguments):
-        인수해석기.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        인수해석기.error('인수는 მაქსიმუმი 7개, 각각 UTF-8 255바이트 이하입니다.')
     ვარიანტები = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if არგუმენტი_მასივი.vnc: ვარიანტები += ['-vnc', არგუმენტი_მასივი.vnc]
     პროცესი = subprocess.Popen(ბრძანება() + ვარიანტები, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -40,8 +40,8 @@ def გაშვება():
         while 확인표시 not in 출력결과:
             if time.monotonic() > დასასრული_ოფსეტი: raise RuntimeError('UART timeout: ' + 출력결과.decode('utf-8', 'replace'))
             for 누름값, _ in სელექტორი.select(0.1):
-                조각 = 누름값.fileobj.read(4096)
-                if 조각: 출력결과.extend(조각)
+                ფარჩა = 누름값.fileobj.read(4096)
+                if ფარჩა: 출력결과.extend(ფარჩა)
             if b'PANIC:' in 출력결과 or b'FAIL ' in 출력결과: raise RuntimeError(출력결과.decode('utf-8', 'replace'))
             if პროცესი.poll() is not None: raise RuntimeError('QEMU exited: ' + 출력결과.decode('utf-8', 'replace'))
         return bytes(출력결과)
@@ -64,7 +64,7 @@ def გაშვება():
         ფაილი_სია = [(개수, მიმართულება_მონაცემები) for 개수, მიმართულება_მონაცემები in ფაილი_სია if 개수 != სახელი] + [(სახელი, მონაცემები)]
         for ატვირთვა_სახელი, ატვირთვა_მონაცემები in ფაილი_სია:
             if len(ატვირთვა_მონაცემები) > 16384 or len(ატვირთვა_სახელი.encode('utf-8')) > 63 or '\n' in ატვირთვა_სახელი or '\r' in ატვირთვა_სახელი:
-                raise ValueError('추가 파일의 სახელი/ზომა 제한 초과: ' + ატვირთვა_სახელი)
+                raise ValueError('추가 파일의 სახელი/ზომა ზღვარი 초과: ' + ატვირთვა_სახელი)
             გაგზავნა('load ' + shlex.quote(ატვირთვა_სახელი), b'hex> ')
             for 순번 in range(0, len(ატვირთვა_მონაცემები), 64): გაგზავნა(ატვირთვა_მონაცემები[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in გაგზავნა('.'): raise RuntimeError('upload failed: ' + ატვირთვა_სახელი)

@@ -34,12 +34,12 @@ def 시작():
     글꼴정보 = json.loads((기준 / 'vendor/terminal-font.json').read_text())
     글꼴자료 = (기준 / 'vendor/terminal-font.bin').read_bytes()
     if len(글꼴자료) != 65616 * 32 or hashlib.sha256(글꼴자료).hexdigest() != 글꼴정보['sha256']:
-        raise SystemExit('터미널 글꼴 크기/SHA256 불일치')
+        raise SystemExit('터미널 글꼴 saiz/SHA256 불일치')
     공개목록 = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.입력', 'java_task': '핵심.작업', 'jfs_path_start': '기억파일.경로시작',
                'jfs_path_byte': '기억파일.경로바이트', 'jfs_open': '기억파일.열기',
                'jfs_read': '기억파일.읽기', 'jfs_write': '기억파일.쓰기',
                'jfs_seek': '기억파일.옮기기', 'jfs_close': '기억파일.닫기',
-               'jfs_size': '기억파일.크기', 'jfs_unlink': '기억파일.지우기',
+               'jfs_size': '기억파일.saiz', 'jfs_unlink': '기억파일.지우기',
                'jfs_truncate': '기억파일.길이정하기'}
     공개목록.update({'jfs_entry_count': '기억파일.파일한도', 'jfs_entry_length': '기억파일.공개이름길이', 'jfs_entry_byte': '기억파일.공개이름바이트', 'jfs_entry_size': '기억파일.공개파일크기'})
     공개목록.update({'jdraw_prepare': '화면합성.준비', 'jdraw_width': '화면합성.너비얻기',

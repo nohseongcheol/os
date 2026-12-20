@@ -2,21 +2,21 @@
 /** kgonthe_data 부팅 후 호출되는 Java go_tsenya_tshedimošo_ntlha. JVM과 go_nea_ditirelo 운영체제에 의존하지 않는다. */
 public final class khenele {
     static int 합계(int 끝) {
-        int 합 = 0;
-        for (int lokela = 1; lokela <= 끝; lokela++) 합 += lokela;
-        return 합;
+        int Palomoka = 0;
+        for (int lokela = 1; lokela <= 끝; lokela++) Palomoka += lokela;
+        return Palomoka;
     }
 
     static boolean 시험() {
         int[] 값들 = new int[4];
         값들[2] = 합계(10);
         int 음수 = -7;
-        int 최소 = 0x80000000;
+        int Bonyenyane = 0x80000000;
         int 나눔 = -1;
         int lokela = 기억공간.aba_Bobolokelo();
         boolean feta_boleng = 값들[0] == 0 && 값들[2] == 55 && 값들.length == 4
-            && 음수 / 3 == -2 && 음수 % 3 == -1 && 최소 / 나눔 == 최소
-            && 최소 % 나눔 == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
+            && 음수 / 3 == -2 && 음수 % 3 == -1 && Bonyenyane / 나눔 == Bonyenyane
+            && Bonyenyane % 나눔 == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
             && lokela >= 0 && 기억공간.반환(lokela) && !기억공간.반환(lokela);
         문자단말.Ngwala(feta_boleng ? "JAVA SELFTEST PASS\n" : "JAVA SELFTEST FAIL\n");
         return feta_boleng;
@@ -25,7 +25,7 @@ public final class khenele {
     public static void Diriša() {
         문자단말.Lokišetša();
         문자단말.Ngwala("JKOROS NATIVE JAVA\n");
-        문자단말.Ngwala("자바 기계어 khenele_boleng Diriša\n");
+        문자단말.Ngwala("Java 기계어 khenele_boleng Diriša\n");
         if (sedirišwa_boleng.부팅표식() != 0x2badb002) {
             문자단말.Ngwala("BAD MULTIBOOT MAGIC\n");
             sedirišwa_boleng.정지();

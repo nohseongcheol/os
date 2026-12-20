@@ -28,7 +28,7 @@ class 네이티브시험(unittest.TestCase):
             self.assertEqual(결과.returncode, 0, 결과.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(결과.returncode, 0)
-            self.assertIn('컴파일 오류'.encode(), 결과.stderr)
+            self.assertIn('컴파일 Klaida'.encode(), 결과.stderr)
         return 결과
 
     def 실행결과(self):
@@ -77,7 +77,7 @@ class 네이티브시험(unittest.TestCase):
 
     def test_배열과참조(self):
         self.자바대조('''public class 시험 {
-            static int[] 만들기(int 크기) { return new int[크기]; }
+            static int[] 만들기(int Dėdloms) { return new int[Dėdloms]; }
             public static int 시작() {
                 int[] 가 = 만들기(8); int[] 나 = 가; int[] 빈것 = new int[0];
                 if (가 != 나 || 가 == null || 빈것.length != 0 || 가[7] != 0) return 99;
@@ -155,7 +155,7 @@ class 네이티브시험(unittest.TestCase):
             'static long 값; public static int 시작() { return 0; }',
             'public static int 시작() { Object 값 = new Object(); return 0; }',
             'public static int 시작() { System.out.println("hello"); return 0; }',
-            'public static int 시작() { try { return 1; } catch (Exception 오류) { return 2; } }',
+            'public static int 시작() { try { return 1; } catch (Exception Klaida) { return 2; } }',
             'public static synchronized int 시작() { return 0; }',
             'public static int 시작() { return new byte[3].length; }',
             'static native int 외부(); public static int 시작() { return 외부(); }',

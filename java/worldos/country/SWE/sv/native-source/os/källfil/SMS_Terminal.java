@@ -2,7 +2,7 @@
 /** COM1 직렬 출력과 VGA 80x25 문자 skärmbild. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class SMS_Terminal {
     static int fack_post = 0;
-    static int 색 = 7;
+    static int färg = 7;
 
     static void Förbereda() {
         enhet_värde.입출력바이트쓰기(0x3f9, 0);
@@ -24,7 +24,7 @@ public final class SMS_Terminal {
     static void radera_post() {
         for (int INDEX = 0; INDEX < 2000; INDEX++) {
             enhet_värde.skriva_Minne(0xb8000 + INDEX * 2, 32);
-            enhet_värde.skriva_Minne(0xb8001 + INDEX * 2, 색);
+            enhet_värde.skriva_Minne(0xb8001 + INDEX * 2, färg);
         }
         fack_post = 0;
         markör_värde_04ee3e20();
@@ -48,7 +48,7 @@ public final class SMS_Terminal {
             }
         } else {
             enhet_värde.skriva_Minne(0xb8000 + fack_post * 2, värde < 128 ? värde : '?');
-            enhet_värde.skriva_Minne(0xb8001 + fack_post * 2, 색);
+            enhet_värde.skriva_Minne(0xb8001 + fack_post * 2, färg);
             fack_post++;
         }
         if (fack_post >= 2000) {
@@ -56,7 +56,7 @@ public final class SMS_Terminal {
                 enhet_värde.skriva_Minne(0xb8000 + INDEX, enhet_värde.läsa_Minne(0xb80a0 + INDEX));
             for (int INDEX = 1920; INDEX < 2000; INDEX++) {
                 enhet_värde.skriva_Minne(0xb8000 + INDEX * 2, 32);
-                enhet_värde.skriva_Minne(0xb8001 + INDEX * 2, 색);
+                enhet_värde.skriva_Minne(0xb8001 + INDEX * 2, färg);
             }
             fack_post = 1920;
         }

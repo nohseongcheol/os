@@ -30,7 +30,7 @@ def jalankan():
     if area_VALUE not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         parser.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(argumen_ARRAY.arguments) > 7 or any(len(string_data.encode('utf-8')) > 255 or '\n' in string_data or '\r' in string_data for string_data in argumen_ARRAY.arguments):
-        parser.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        parser.error('인수는 maksimum 7개, 각각 UTF-8 255바이트 이하입니다.')
     Opsi = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if argumen_ARRAY.vnc: Opsi += ['-vnc', argumen_ARRAY.vnc]
     Proses = subprocess.Popen(perintah() + Opsi, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -40,8 +40,8 @@ def jalankan():
         while 확인표시 not in 출력결과:
             if time.monotonic() > mengakhiri_OFFSET: raise RuntimeError('UART timeout: ' + 출력결과.decode('utf-8', 'replace'))
             for 누름값, _ in pemilih.select(0.1):
-                조각 = 누름값.fileobj.read(4096)
-                if 조각: 출력결과.extend(조각)
+                fragmen = 누름값.fileobj.read(4096)
+                if fragmen: 출력결과.extend(fragmen)
             if b'PANIC:' in 출력결과 or b'FAIL ' in 출력결과: raise RuntimeError(출력결과.decode('utf-8', 'replace'))
             if Proses.poll() is not None: raise RuntimeError('QEMU exited: ' + 출력결과.decode('utf-8', 'replace'))
         return bytes(출력결과)
@@ -64,7 +64,7 @@ def jalankan():
         file_Daftar = [(item_COUNT, tujuan_data) for item_COUNT, tujuan_data in file_Daftar if item_COUNT != Nama_2] + [(Nama_2, data)]
         for Upload_nama, Upload_data in file_Daftar:
             if len(Upload_data) > 16384 or len(Upload_nama.encode('utf-8')) > 63 or '\n' in Upload_nama or '\r' in Upload_nama:
-                raise ValueError('tambah_entri 파일의 Nama_2/Ukuran 제한 초과: ' + Upload_nama)
+                raise ValueError('tambah_entri 파일의 Nama_2/Ukuran Batas 초과: ' + Upload_nama)
             kirim('load ' + shlex.quote(Upload_nama), b'hex> ')
             for 순번 in range(0, len(Upload_data), 64): kirim(Upload_data[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in kirim('.'): raise RuntimeError('upload failed: ' + Upload_nama)

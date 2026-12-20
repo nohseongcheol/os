@@ -9,9 +9,9 @@ public final class ફાઈલ {
         try {
         FileInputStream સ્ટ્રીમ_મૂલ્ય = new FileInputStream(નામ);
         try {
-            byte[] 임시 = new byte[16384]; int 수 = 0, મૂલ્ય;
-            while ((મૂલ્ય = સ્ટ્રીમ_મૂલ્ય.read()) != -1) { if (수 == 임시.length) throw new 입출력예외("ફાઈલ માપ 제한"); 임시[수++] = (byte)મૂલ્ય; }
-            byte[] પરિમાણ = new byte[수]; System.arraycopy(임시, 0, પરિમાણ, 0, 수); return પરિમાણ;
+            byte[] 임시 = new byte[16384]; int નંબર = 0, મૂલ્ય;
+            while ((મૂલ્ય = સ્ટ્રીમ_મૂલ્ય.read()) != -1) { if (નંબર == 임시.length) throw new 입출력예외("ફાઈલ માપ 제한"); 임시[નંબર++] = (byte)મૂલ્ય; }
+            byte[] પરિમાણ = new byte[નંબર]; System.arraycopy(임시, 0, પરિમાણ, 0, નંબર); return પરિમાણ;
         } finally { સ્ટ્રીમ_મૂલ્ય.close(); }
         } catch (java.io.IOException ભૂલ) { throw 예외변환.ઇનપુટ_આઉટપુટ(ભૂલ); }
         catch (RuntimeException ભૂલ) { throw 예외변환.અમલ_કરો_આદેશ(ભૂલ); }

@@ -38,5 +38,582 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "값": "Nirx",
+      "길이": "dirêjahî",
+      "너비": "panî",
+      "높이": "bilindahî",
+      "도구": "Qutiya_amûran",
+      "색": "reng",
+      "설명": "Danasîn",
+      "암호": "Şîfre",
+      "언어": "Ziman",
+      "정수": "tamjimar",
+      "초": "sanîye",
+      "파일명": "Navê_dosyeyê",
+      "판번호": "Guherto",
+      "폴더": "Peldank",
+      "간격": "Navber",
+      "글꼴": "Cureyê_nivîsê",
+      "명령줄": "Rêzika_Fermanê",
+      "모드": "Mod",
+      "바꾸기": "Guhestin",
+      "변환": "Veguherandin",
+      "복사": "Kopîkirin",
+      "붙여넣기": "Pêvekirin",
+      "선택": "Hilbijartin",
+      "소유자": "Xwedî",
+      "여백": "Kelek",
+      "연결끊기": "Girêdanê_qutkirin",
+      "예제": "Mînak",
+      "오른쪽": "Rast",
+      "왼쪽": "Çep",
+      "지금": "Niha",
+      "채움": "Tijî_bike",
+      "파일체계": "Pergala_Pelan",
+      "편집": "Sererastkirin",
+      "화면": "Monîtor",
+      "활성": "Çalak",
+      "test_언어": "test_Ziman",
+      "운영체제": "pergala_xebitandinê",
+      "자바": "Java",
+      "파이썬": "Python",
+      "하나": "yek",
+      "하드웨어": "hişkalav"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "간격": [
+      "Navber",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "값": [
+      "Nirx",
+      "mw/redirect-value"
+    ],
+    "글꼴": [
+      "Cureyê nivîsê",
+      "ui/gtk/ad2dbca791c67614"
+    ],
+    "길이": [
+      "dirêjahî",
+      "wd/P2043"
+    ],
+    "너비": [
+      "panî",
+      "wd/P2049"
+    ],
+    "높이": [
+      "bilindahî",
+      "wd/P2048"
+    ],
+    "도구": [
+      "Qutiya amûran",
+      "mw/toolbox"
+    ],
+    "동작": [
+      "Çalakî",
+      "ui/gtk/31c4e9becb1436f8"
+    ],
+    "명령줄": [
+      "Rêzika Fermanê",
+      "ui/gtk/0e4d38536d49d9ad"
+    ],
+    "모드": [
+      "Mod",
+      "ui/gtk/c91eb97a6a5ea42f"
+    ],
+    "바꾸기": [
+      "Guhestin",
+      "ui/gtk/51c7679061863427"
+    ],
+    "변환": [
+      "Veguherandin",
+      "ui/gtk/c3d9f540b5890330"
+    ],
+    "복사": [
+      "Kopîkirin",
+      "ui/gtk/447becc64715f496"
+    ],
+    "붙여넣기": [
+      "Pêvekirin",
+      "ui/gtk/7fd9d6b85bbfe40b"
+    ],
+    "색": [
+      "reng",
+      "wd/Q1075"
+    ],
+    "선택": [
+      "Hilbijartin",
+      "ui/gtk/c89a6cb738c2139e"
+    ],
+    "설명": [
+      "Danasîn",
+      "mw/listfiles_description"
+    ],
+    "소유자": [
+      "Xwedî",
+      "ui/nautilus/3e28ea53311746cb"
+    ],
+    "암호": [
+      "Şîfre",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Ziman",
+      "mw/pagelang-language"
+    ],
+    "여백": [
+      "Kelek",
+      "ui/gtk/dfc52eff96d05161"
+    ],
+    "연결끊기": [
+      "Girêdanê qutkirin",
+      "ui/gtk/a7622d32a2a68192"
+    ],
+    "예제": [
+      "Mînak",
+      "ui/nautilus/9538a137951cd508"
+    ],
+    "오류": [
+      "Çewtî",
+      "ui/gtk/74a3e7670ad9e74e"
+    ],
+    "오른쪽": [
+      "Rast",
+      "ui/gtk/4a89e5ce60013949"
+    ],
+    "왼쪽": [
+      "Çep",
+      "ui/gtk/ee2d65d716bcff19"
+    ],
+    "운영체제": [
+      "pergala xebitandinê",
+      "wikt-fr/39960505/1"
+    ],
+    "위치": [
+      "Cih",
+      "ui/gtk/0b99c5b0c00a3636"
+    ],
+    "자바": [
+      "Java",
+      "wd/Q251"
+    ],
+    "정수": [
+      "tamjimar",
+      "wd/Q12503"
+    ],
+    "중지": [
+      "Bisekine",
+      "ui/gtk/6ffda5fd75fe43e2"
+    ],
+    "지금": [
+      "Niha",
+      "ui/gtk/14b30289393fb03b"
+    ],
+    "채움": [
+      "Tijî bike",
+      "ui/gtk/fa54b9a80dc68ae8"
+    ],
+    "초": [
+      "sanîye",
+      "cldr/duration-second"
+    ],
+    "크기": [
+      "Mezinahî",
+      "ui/gtk/00d9ea57eea249ec"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일": [
+      "Pel",
+      "ui/gtk/ba8235817b8cc2e5"
+    ],
+    "파일명": [
+      "Navê dosyeyê",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "파일체계": [
+      "Pergala Pelan",
+      "ui/gtk/beed4b8dd9c53e3d"
+    ],
+    "판번호": [
+      "Guherto",
+      "mw/version-software-version"
+    ],
+    "편집": [
+      "Sererastkirin",
+      "ui/gtk/f8fcd75ed5904024"
+    ],
+    "폴더": [
+      "Peldank",
+      "wd/Q201456"
+    ],
+    "하나": [
+      "yek",
+      "wikt-fr/40072376/8"
+    ],
+    "하드웨어": [
+      "hişkalav",
+      "wikt-fr/39810832/2"
+    ],
+    "화면": [
+      "Monîtor",
+      "ui/gtk/ae7e01f36b8da1ac"
+    ],
+    "활성": [
+      "Çalak",
+      "ui/gtk/bf46653e269a7507"
+    ]
+  },
+  "dictionary_sources": {
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "ui/gtk/ad2dbca791c67614": {
+      "component": "po",
+      "context": "",
+      "korean": "글꼴",
+      "msgid": "Font",
+      "roles": [
+        "글꼴"
+      ]
+    },
+    "wd/P2043": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2043.json",
+      "revision": 2581058780
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "ui/gtk/31c4e9becb1436f8": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "동작",
+      "msgid": "Action",
+      "roles": [
+        "동작"
+      ]
+    },
+    "ui/gtk/0e4d38536d49d9ad": {
+      "component": "po",
+      "context": "",
+      "korean": "명령행",
+      "msgid": "Command Line",
+      "roles": [
+        "명령줄"
+      ]
+    },
+    "ui/gtk/c91eb97a6a5ea42f": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "모드",
+      "msgid": "Mode",
+      "roles": [
+        "모드"
+      ]
+    },
+    "ui/gtk/51c7679061863427": {
+      "component": "po",
+      "context": "",
+      "korean": "바꾸기(_R)",
+      "msgid": "_Replace",
+      "roles": [
+        "바꾸기"
+      ]
+    },
+    "ui/gtk/c3d9f540b5890330": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "변환(_C)",
+      "msgid": "_Convert",
+      "roles": [
+        "변환"
+      ]
+    },
+    "ui/gtk/447becc64715f496": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "복사(_C)",
+      "msgid": "_Copy",
+      "roles": [
+        "복사"
+      ]
+    },
+    "ui/gtk/7fd9d6b85bbfe40b": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "붙여넣기(_P)",
+      "msgid": "_Paste",
+      "roles": [
+        "붙여넣기"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/gtk/c89a6cb738c2139e": {
+      "component": "po",
+      "context": "",
+      "korean": "선택(_L)",
+      "msgid": "Se_lection",
+      "roles": [
+        "선택"
+      ]
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/3e28ea53311746cb": {
+      "component": "po",
+      "context": "",
+      "korean": "소유자",
+      "msgid": "Owner",
+      "roles": [
+        "소유자"
+      ]
+    },
+    "ui/gtk/dfc52eff96d05161": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "여백",
+      "msgid": "Margin",
+      "roles": [
+        "여백"
+      ]
+    },
+    "ui/gtk/a7622d32a2a68192": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "연결 끊기(_D)",
+      "msgid": "_Disconnect",
+      "roles": [
+        "연결끊기"
+      ]
+    },
+    "ui/nautilus/9538a137951cd508": {
+      "component": "po",
+      "context": "",
+      "korean": "예제: ",
+      "msgid": "Examples: ",
+      "roles": [
+        "예제"
+      ]
+    },
+    "ui/gtk/74a3e7670ad9e74e": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "오류",
+      "msgid": "Error",
+      "roles": [
+        "오류"
+      ]
+    },
+    "ui/gtk/4a89e5ce60013949": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "오른쪽(_R)",
+      "msgid": "_Right",
+      "roles": [
+        "오른쪽"
+      ]
+    },
+    "ui/gtk/ee2d65d716bcff19": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "왼쪽(_L)",
+      "msgid": "_Left",
+      "roles": [
+        "왼쪽"
+      ]
+    },
+    "wikt-fr/39960505/1": {
+      "entry": "système d’exploitation",
+      "role": "운영체제",
+      "translation_section": 1,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39960505"
+    },
+    "ui/gtk/0b99c5b0c00a3636": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "위치",
+      "msgid": "Position",
+      "roles": [
+        "위치"
+      ]
+    },
+    "wd/Q251": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q251.json",
+      "revision": 2582093256
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "ui/gtk/6ffda5fd75fe43e2": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "ui/gtk/14b30289393fb03b": {
+      "component": "po",
+      "context": "",
+      "korean": "지금(_N)",
+      "msgid": "_Now",
+      "roles": [
+        "지금"
+      ]
+    },
+    "ui/gtk/fa54b9a80dc68ae8": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "채움",
+      "msgid": "Fill",
+      "roles": [
+        "채움"
+      ]
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "ui/gtk/00d9ea57eea249ec": {
+      "component": "po",
+      "context": "",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "ui/gtk/ba8235817b8cc2e5": {
+      "component": "po",
+      "context": "",
+      "korean": "파일",
+      "msgid": "File",
+      "roles": [
+        "파일"
+      ]
+    },
+    "ui/gtk/beed4b8dd9c53e3d": {
+      "component": "po",
+      "context": "",
+      "korean": "파일시스템",
+      "msgid": "File System",
+      "roles": [
+        "파일체계"
+      ]
+    },
+    "ui/gtk/f8fcd75ed5904024": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "편집(_E)",
+      "msgid": "_Edit",
+      "roles": [
+        "편집"
+      ]
+    },
+    "wd/Q201456": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q201456.json",
+      "revision": 2566836789
+    },
+    "wikt-fr/40072376/8": {
+      "entry": "un",
+      "role": "하나",
+      "translation_section": 8,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40072376"
+    },
+    "wikt-fr/39810832/2": {
+      "entry": "matériel",
+      "role": "하드웨어",
+      "translation_section": 2,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39810832"
+    },
+    "ui/gtk/ae7e01f36b8da1ac": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "화면",
+      "msgid": "Screen",
+      "roles": [
+        "화면"
+      ]
+    },
+    "ui/gtk/bf46653e269a7507": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "활성",
+      "msgid": "Active",
+      "roles": [
+        "활성"
+      ]
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_Ziman",
+      "subject_role": "언어",
+      "attestation": [
+        "Ziman",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

@@ -36,7 +36,7 @@ extern int atuqtuq_naqilli(uintptr_t Iliniku_puinti, uintptr_t 쌓임공간, uin
 extern void 사용자복귀(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t 뿌리주소[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t ᕿᑎᖅ[4][512] __attribute__((aligned(4096)));
 static uint64_t mappigaq_Titiqpalliagaq[사용자쪽수] __attribute__((aligned(4096)));
 static uint8_t pijunnaqtitaujut_Titiqpalliagaq[사용자쪽수];
 static int pigiaqtisimajuq, ini_Titiqpalliagaq[16], 리눅스규약;
@@ -107,16 +107,16 @@ static void 시간제한시작(void) {
 }
 void 사용자체계준비(void) {
     for (unsigned titiqqat_sapummili = 0; titiqqat_sapummili < 4; titiqqat_sapummili++) {
-        뿌리주소[titiqqat_sapummili] = (uintptr_t)가운데[titiqqat_sapummili] | 3;
+        뿌리주소[titiqqat_sapummili] = (uintptr_t)ᕿᑎᖅ[titiqqat_sapummili] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t turaarut = ((uintptr_t)titiqqat_sapummili << 30) | ((uintptr_t)순번 << 21);
-            가운데[titiqqat_sapummili][순번] = turaarut | 1 | 접근표시 | 사용자실행금지;
-            if (turaarut >= 0xfc000000ul) 가운데[titiqqat_sapummili][순번] |= 권한실행금지; // Device-nGnRnE
-            else 가운데[titiqqat_sapummili][순번] |= 보통기억; // Normal, non-cacheable
+            ᕿᑎᖅ[titiqqat_sapummili][순번] = turaarut | 1 | 접근표시 | 사용자실행금지;
+            if (turaarut >= 0xfc000000ul) ᕿᑎᖅ[titiqqat_sapummili][순번] |= 권한실행금지; // Device-nGnRnE
+            else ᕿᑎᖅ[titiqqat_sapummili][순번] |= 보통기억; // Normal, non-cacheable
         }
     }
     for (unsigned 둘째값 = 0; 둘째값 < 사용자쪽수 / 512; 둘째값++)
-        가운데[0][(사용자바탕 >> 21) + 둘째값] = (uintptr_t)(mappigaq_Titiqpalliagaq + 둘째값 * 512) | 3;
+        ᕿᑎᖅ[0][(사용자바탕 >> 21) + 둘째값] = (uintptr_t)(mappigaq_Titiqpalliagaq + 둘째값 * 512) | 3;
     for (unsigned 순번 = 0; 순번 < 사용자쪽수; 순번++) mappigaq_Titiqpalliagaq[순번] = (사용자바탕 + 순번 * mappigap_angininga) | kernel_mappigaq;
     uint64_t 기억속성저장값 = 0x4400, 주소변환제어 = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -139,7 +139,7 @@ void 사용자체계준비(void) {
     기계저장기(IRQ_CPU_saqqijaagaq + 4) = 0xff;
     기계저장기(IRQ_CPU_saqqijaagaq + 8) = 0;
     // Security 확장이 없는 GICv2는 Secure 뷰로 보인다. Group1 enable과
-    // AckCtl을 함께 설정해야 IRQ 30을 IAR에서 정상 확인할 수 있다.
+    // AckCtl을 함께 설정해야 IRQ 30을 IAR에서 정상 확인할 ᓈᓴᐅᑦ 있다.
     int pijjaiqsimajuq = (기계저장기(가로채기분배기 + 4) & (1u << 10)) != 0;
     기계저장기(가로채기분배기) = pijjaiqsimajuq ? 1 : 3;
     기계저장기(IRQ_CPU_saqqijaagaq) = pijjaiqsimajuq ? 1 : 7;
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(atuqtuq_avalu *ini_Iliniku) {
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(atuqtuq_avalu *ini_Iliniku) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(ini_Iliniku) : 자체체계호출(ini_Iliniku);
 }
 static void 커널돌아가기(atuqtuq_avalu *ini_Iliniku, int 결과) {
@@ -581,3 +581,14 @@ uintptr_t 보드사용자검사(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].titiqqat, 잘못된실행항목들[순번].anininga) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(보드사용자검사) board_user_validate __attribute__((alias("보드사용자검사")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드사용자실행) board_user_run __attribute__((alias("보드사용자실행")));
+extern __typeof__(보드사용자제어) board_user_control __attribute__((alias("보드사용자제어")));
+extern __typeof__(보드사용자파일) board_user_file __attribute__((alias("보드사용자파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자예외) user_exception __attribute__((alias("사용자예외")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

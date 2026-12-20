@@ -15,17 +15,17 @@ from COSL배포 import 묶기
 
 
 def 해시계산(경로):
-    값 = hashlib.sha256()
+    बेसेन = hashlib.sha256()
     with 경로.open('rb') as 파일항목:
-        for 자료덩이 in iter(lambda: 파일항목.read(1024 * 1024), b''): 값.update(자료덩이)
-    return 값.hexdigest()
+        for 자료덩이 in iter(lambda: 파일항목.read(1024 * 1024), b''): बेसेन.update(자료덩이)
+    return बेसेन.hexdigest()
 
 
 def 시작():
     해석기 = argparse.ArgumentParser(description=__doc__)
-    해석기.add_argument('--resolution', choices=('640x480', '1280x720', '1920x1080'), default='640x480', help='SD 부팅 HDMI/프레임버퍼 크기')
+    해석기.add_argument('--resolution', choices=('640x480', '1280x720', '1920x1080'), default='640x480', help='SD 부팅 HDMI/프레임버퍼 महर')
     해상도 = 해석기.parse_args().resolution
-    너비, 높이 = map(int, 해상도.split('x'))
+    गुवारथि, गोजौथि = map(int, 해상도.split('x'))
     화면무리, 화면방식 = {'640x480': (2, 4), '1280x720': (1, 4), '1920x1080': (1, 16)}[해상도]
     기초제어프로그램 = 기준 / 'vendor/pi4-firmware.tar.gz'
     예상결과 = 기초제어프로그램.with_name(기초제어프로그램.name + '.sha256')
@@ -35,7 +35,7 @@ def 시작():
     if 해시계산(기초제어프로그램) != 예상결과.read_text().split()[0]:
         raise SystemExit('펌웨어 묶음 SHA256 불일치')
     if not 이용허락파일.is_file():
-        raise SystemExit('부팅 펌웨어 라이선스 파일 없음: ' + str(이용허락파일))
+        raise SystemExit('부팅 펌웨어 라이선스 फाइल 없음: ' + str(이용허락파일))
     배포경로 = 기준 / 'dist'
     배포경로.mkdir(exist_ok=True)
     재연결꾸러미 = 묶기()
@@ -53,10 +53,10 @@ def 시작():
                 with 압축꾸러미.extractfile(구성원) as 원본주소, (부팅경로 / मुं).open('wb') as 목적위치:
                     shutil.copyfileobj(원본주소, 목적위치)
         shutil.copyfile(str(기준 / 'build/kernel8.img'), str(부팅경로 / 'kernel8.img'))
-        설정 = (기준 / '부팅/config.txt').read_text()
-        설정 = 설정.replace('hdmi_group=2', 'hdmi_group=' + str(화면무리)).replace('hdmi_mode=4', 'hdmi_mode=' + str(화면방식))
-        설정 = 설정.replace('framebuffer_width=640', 'framebuffer_width=' + str(너비)).replace('framebuffer_height=480', 'framebuffer_height=' + str(높이))
-        (부팅경로 / 'config.txt').write_text(설정)
+        फज_नाय = (기준 / '부팅/config.txt').read_text()
+        फज_नाय = फज_नाय.replace('hdmi_group=2', 'hdmi_group=' + str(화면무리)).replace('hdmi_mode=4', 'hdmi_mode=' + str(화면방식))
+        फज_नाय = फज_नाय.replace('framebuffer_width=640', 'framebuffer_width=' + str(गुवारथि)).replace('framebuffer_height=480', 'framebuffer_height=' + str(गोजौथि))
+        (부팅경로 / 'config.txt').write_text(फज_नाय)
         shutil.copyfile(str(이용허락파일), str(부팅경로 / 'LICENCE.broadcom'))
         shutil.copyfile(str(기준 / 'vendor/LICENSE.micropython'), str(부팅경로 / 'LICENSE.micropython'))
         for मुं in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
@@ -120,7 +120,7 @@ def 시작():
                     'gui': 'four resizable terminal windows and native Swing subset peers',
                     'terminal_resize': 'hover corner; hold left mouse button and drag; live shell/vi grid',
                     'java_gui_example': '/example/java/창예제.java; run: java 창예제',
-                    'framebuffer_resolution': [너비, 높이], 'framebuffer_format': 'RGB32',
+                    'framebuffer_resolution': [गुवारथि, गोजौथि], 'framebuffer_format': 'RGB32',
                     'vi': 'EL0 vi command subset', 'cooperative_user_sessions': 4, 'full_swing': False,
                     'shell': 'directories, scripts, variables, sequential 16 KiB pipes, redirects',
                     'qemu_input': 'host VNC-to-UART bridge', 'native_usb_input': False,

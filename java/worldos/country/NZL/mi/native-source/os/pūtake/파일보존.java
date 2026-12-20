@@ -70,9 +70,9 @@ public final class 파일보존 {
             TEXT_Tauranga.Tuhia("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         Rokiroki_pūkoro_hononga.사용가능 = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { TEXT_Tauranga.Tuhia("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int tuatahi = 보존본검사(0), tuarua = 보존본검사(1);
+        if (tuatahi < 0 && tuarua < 0) { TEXT_Tauranga.Tuhia("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = tuatahi >= tuarua ? 0 : 1; 세대번호 = tuatahi >= tuarua ? tuatahi : tuarua;
         if (uta(현재보존본) < 0) {
             TEXT_Tauranga.Tuhia("STORE read failed; halted to preserve files\n"); pūkoro_uara.정지();
         }

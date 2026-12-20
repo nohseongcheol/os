@@ -37,10 +37,10 @@ public final class 문자 {
         for (int Loop_INDEX = 0; Loop_INDEX < byte_VALUE.length;) {
             int teiknkode = byte_VALUE[Loop_INDEX++] & 255, 수 = teiknkode < 128 ? 0 : teiknkode >= 194 && teiknkode < 224 ? 1 : teiknkode >= 224 && teiknkode < 240 ? 2 : teiknkode >= 240 && teiknkode <= 244 ? 3 : -1;
             if (수 < 0 || byte_VALUE.length - Loop_INDEX < 수) throw new ugyldig_argument_unntak("잘못된 UTF-8");
-            int 최소 = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
+            int minimum = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
             if (수 > 0) teiknkode &= (1 << (6 - 수)) - 1;
             for (int indre_kopling_plassere = 0; indre_kopling_plassere < 수; indre_kopling_plassere++) { int TILBAKE_VALUE = byte_VALUE[Loop_INDEX++] & 255; if ((TILBAKE_VALUE & 192) != 128) throw new ugyldig_argument_unntak("잘못된 UTF-8"); teiknkode = teiknkode << 6 | TILBAKE_VALUE & 63; }
-            if (teiknkode < 최소 || teiknkode > 0x10ffff || teiknkode >= 0xd800 && teiknkode <= 0xdfff) throw new ugyldig_argument_unntak("잘못된 UTF-8");
+            if (teiknkode < minimum || teiknkode > 0x10ffff || teiknkode >= 0xd800 && teiknkode <= 0xdfff) throw new ugyldig_argument_unntak("잘못된 UTF-8");
             if (teiknkode < 65536) forretningsmål.append((char)teiknkode);
             else { teiknkode -= 65536; forretningsmål.append((char)(0xd800 | teiknkode >> 10)); forretningsmål.append((char)(0xdc00 | teiknkode & 1023)); }
         }

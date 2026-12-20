@@ -37,9 +37,9 @@ public final class aukabúnaður_tengibraut_stjórnandi {
     }
 
     public tæki_VALUE FIND_færsla(int söluaðili_auðkenni, int tæki_auðkenni) {
-        for (tæki_VALUE 후보 : Tæki_Listi) {
-            if (후보.söluaðili_auðkenni == söluaðili_auðkenni && 후보.tæki_auðkenni == tæki_auðkenni) {
-                return 후보;
+        for (tæki_VALUE frambjóðandi : Tæki_Listi) {
+            if (frambjóðandi.söluaðili_auðkenni == söluaðili_auðkenni && frambjóðandi.tæki_auðkenni == tæki_auðkenni) {
+                return frambjóðandi;
             }
         }
         return null;

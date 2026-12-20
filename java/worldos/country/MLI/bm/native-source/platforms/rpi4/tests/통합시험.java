@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -15,15 +15,15 @@ public class 통합시험 {
     interface 값 { long 읽기(); }
     static class 부모 { protected long 값 = 42; }
     static class 자식 extends 부모 implements 값 { public long 읽기() { return 값; } }
-    private static void 확인(boolean 조건, String 이름) {
-        if (!조건) throw new AssertionError(이름);
+    private static void 확인(boolean táalan, String 이름) {
+        if (!táalan) throw new AssertionError(이름);
         System.out.println("PASS " + 이름);
     }
     public static void main(String[] 인수) throws Exception {
         String 글 = "한글 日本語 العربية हिन्दी 😀";
-        Path 저장 = Path.of(System.getProperty("user.home"), "검증자료.txt");
-        파일.쓰기(저장, 글);
-        확인(파일.읽기(저장).equals(글), "UTF8_FILE");
+        Path Ka_mara = Path.of(System.getProperty("user.home"), "검증자료.txt");
+        Janin.쓰기(Ka_mara, 글);
+        확인(Janin.읽기(Ka_mara).equals(글), "UTF8_FILE");
         확인(문자.코드포인트수("한😀") == 2, "UNICODE");
         확인(문자.정규화("\u1100\u1161").equals("가"), "NORMALIZATION");
         값 객체 = new 자식();

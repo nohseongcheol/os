@@ -43,7 +43,7 @@ def poziční_index(položka_HODNOTA):
 def Provést_příkaz():
     VYHLEDAT_INDEX = generovat(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # kompilátor_nástroj.c는 vlastní deklarace_4f4f026b 없이 TinyCC externí_HODNOTA 단일 převést_zdroj 단위만 포함한다.
-    # externí_HODNOTA 선언을 vlastní 이름으로 세지 않으며, skutečný_data 빌드에서는 계속 컴파일한다.
+    # externí_HODNOTA 선언을 vlastní 이름으로 세지 않으며, skutečný_data 빌드에서는 Pokračovat 컴파일한다.
     소유파일 = {str(cesta_2.resolve()) for cesta_2 in akce_kořen.rglob('*') if cesta_2.suffix in ('.c','.h','.cpp','.inc')
               and not set(cesta_2.relative_to(akce_kořen).parts)&{'build','dist','vendor','__pycache__'}
               and cesta_2.relative_to(akce_kořen).as_posix() != 'C_kompilátor/kompilátor_nástroj.c'}

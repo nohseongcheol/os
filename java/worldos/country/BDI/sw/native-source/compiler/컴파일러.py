@@ -23,9 +23,9 @@ class 자료읽기:
     def 읽기(자신, urefu_thamani):
         if urefu_thamani < 0 or 자신.위치 + urefu_thamani > len(자신.data):
             raise 컴파일오류('잘린 tabaka_thamani_55654bf1 또는 amri data')
-        결과 = 자신.data[자신.위치:자신.위치 + urefu_thamani]
+        tokeo = 자신.data[자신.위치:자신.위치 + urefu_thamani]
         자신.위치 += urefu_thamani
-        return 결과
+        return tokeo
 
     def 수(자신, umbiza_thamani):
         return struct.unpack('>' + umbiza_thamani, 자신.읽기(struct.calcsize('>' + umbiza_thamani)))[0]
@@ -90,34 +90,34 @@ class tabaka_thamani_55654bf1:
         return 자신.tabaka_jina(mmiliki_thamani), 자신.문자(Jina), 자신.문자(umbiza_thamani)
 
     def 속성읽기(자신, msomaji_thamani):
-        결과 = {}
+        tokeo = {}
         for _ in range(msomaji_thamani.수('H')):
             Jina = 자신.문자(msomaji_thamani.수('H'))
-            결과[Jina] = msomaji_thamani.읽기(msomaji_thamani.수('I'))
-        return 결과
+            tokeo[Jina] = msomaji_thamani.읽기(msomaji_thamani.수('I'))
+        return tokeo
 
     def 멤버읽기(자신, msomaji_thamani):
-        결과 = []
+        tokeo = []
         for _ in range(msomaji_thamani.수('H')):
             fikia_ingizo = msomaji_thamani.수('H')
             Jina = 자신.문자(msomaji_thamani.수('H'))
             umbiza_thamani = 자신.문자(msomaji_thamani.수('H'))
-            결과.append((fikia_ingizo, Jina, umbiza_thamani, 자신.속성읽기(msomaji_thamani)))
-        return 결과
+            tokeo.append((fikia_ingizo, Jina, umbiza_thamani, 자신.속성읽기(msomaji_thamani)))
+        return tokeo
 
 
 def 형식읽기(tungo_thamani):
-    결과 = []
+    tokeo = []
     위치 = 0
     while 위치 < len(tungo_thamani):
         for umbiza_thamani in ('Ljava/lang/String;', '[I', 'I', 'Z', 'B', 'C', 'S', 'V'):
             if tungo_thamani.startswith(umbiza_thamani, 위치):
-                결과.append(umbiza_thamani)
+                tokeo.append(umbiza_thamani)
                 위치 += len(umbiza_thamani)
                 break
         else:
             raise 컴파일오류('지원하지 않는 aina_ya_data: ' + tungo_thamani)
-    return 결과
+    return tokeo
 
 
 def 함수형식(서술):

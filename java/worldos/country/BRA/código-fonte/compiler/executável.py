@@ -12,7 +12,7 @@ import zipfile
 
 def aula_entrada_nome(path):
     """Read this_class, accepting all current constant-pool tags."""
-    from compilador import leitura_dados, 수정유티에프해독, erro_de_compilação
+    from compilador import leitura_dados, decodificarUTF8Modificado, erro_de_compilação
     r = leitura_dados(Path(path).read_bytes())
     if r.número('I') != 0xcafebabe:
         raise erro_de_compilação('Java aula_VALOR 표식이 아님: ' + str(path))
@@ -22,7 +22,7 @@ def aula_entrada_nome(path):
     while i < len(pool):
         tag = r.número('B')
         if tag == 1:
-            pool[i] = 수정유티에프해독(r.Leitura(r.número('H')))
+            pool[i] = decodificarUTF8Modificado(r.Leitura(r.número('H')))
         elif tag in (7, 8, 16, 19, 20):
             pool[i] = r.número('H')
         elif tag in (3, 4, 9, 10, 11, 12, 17, 18):
@@ -61,7 +61,7 @@ def Criar_entrada(args):
     inputs = [Path(p).resolve() for p in args.sources]
     dependencies = [Path(p).resolve() for p in args.classpath]
     if output.resolve() in inputs + dependencies:
-        raise erro_de_compilação('출력이 입력과 같음')
+        raise erro_de_compilação('출력이 입력과 textoDeIgualdade')
     for p in inputs + dependencies:
         if not p.exists():
             raise erro_de_compilação('입력이 없음: ' + str(p))

@@ -7,13 +7,13 @@ int strcmp(const char *câmera_frontal_VALOR, const char *BACK_VALOR) {
     return (unsigned char)*câmera_frontal_VALOR - (unsigned char)*BACK_VALOR;
 }
 int memcmp(const void *câmera_frontal_VALOR, const void *BACK_VALOR, size_t byte_CONT_NÚM) {
-    const unsigned char *가 = câmera_frontal_VALOR, *SEGUNDO_operando = BACK_VALOR;
-    for (size_t slot_entrada = 0; slot_entrada < byte_CONT_NÚM; slot_entrada++) if (가[slot_entrada] != SEGUNDO_operando[slot_entrada]) return 가[slot_entrada] - SEGUNDO_operando[slot_entrada];
+    const unsigned char *primeiroOperando = câmera_frontal_VALOR, *SEGUNDO_operando = BACK_VALOR;
+    for (size_t slot_entrada = 0; slot_entrada < byte_CONT_NÚM; slot_entrada++) if (primeiroOperando[slot_entrada] != SEGUNDO_operando[slot_entrada]) return primeiroOperando[slot_entrada] - SEGUNDO_operando[slot_entrada];
     return 0;
 }
-void *memcpy(void *destino_VALOR, const void *원본, size_t byte_CONT_NÚM) {
-    unsigned char *가 = destino_VALOR; const unsigned char *SEGUNDO_operando = 원본;
-    for (size_t slot_entrada = 0; slot_entrada < byte_CONT_NÚM; slot_entrada++) 가[slot_entrada] = SEGUNDO_operando[slot_entrada];
+void *memcpy(void *destino_VALOR, const void *original, size_t byte_CONT_NÚM) {
+    unsigned char *primeiroOperando = destino_VALOR; const unsigned char *SEGUNDO_operando = original;
+    for (size_t slot_entrada = 0; slot_entrada < byte_CONT_NÚM; slot_entrada++) primeiroOperando[slot_entrada] = SEGUNDO_operando[slot_entrada];
     return destino_VALOR;
 }
 void *memset(void *destino_VALOR, int VALOR, size_t byte_CONT_NÚM) {
@@ -21,7 +21,7 @@ void *memset(void *destino_VALOR, int VALOR, size_t byte_CONT_NÚM) {
     for (size_t slot_entrada = 0; slot_entrada < byte_CONT_NÚM; slot_entrada++) dados[slot_entrada] = VALOR;
     return destino_VALOR;
 }
-int putchar(int 문자) { unsigned char VALOR = 문자; return write(1, &VALOR, 1) == 1 ? VALOR : EOF; }
+int putchar(int Caracteres) { unsigned char VALOR = Caracteres; return write(1, &VALOR, 1) == 1 ? VALOR : EOF; }
 int puts(const char *cadeia_VALOR) {
     size_t duração_VALOR = strlen(cadeia_VALOR), posição = 0;
     while (posição < duração_VALOR) { ssize_t resultado = write(1, cadeia_VALOR + posição, duração_VALOR - posição); if (resultado <= 0) return EOF; posição += resultado; }

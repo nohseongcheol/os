@@ -124,7 +124,7 @@ static void kompilovat_metoda(unsigned VYHLEDAT_INDEX){
         else if(operace_HODNOTA==108||operace_HODNOTA==112)내보내기("q=Q();r=Q();P((unsigned)jdivide((int)r,(int)q,%d));",operace_HODNOTA==112);
         else if(operace_HODNOTA==116)내보내기("P(0U-(unsigned)Q());");
         else if(operace_HODNOTA==122)내보내기("q=Q();r=Q();P((unsigned)((int)r>>((unsigned)q&31)));");
-        else if(operace_HODNOTA==132){unsigned 순번=bajt_data();int 차이=(int8_t)bajt_data();if(순번>=Skupina_změnit_velikost->지역변수들)informační_systémy_neplatný=1;내보내기("v[%u]=(unsigned)v[%u]+%uU;",순번,순번,(unsigned)차이);}
+        else if(operace_HODNOTA==132){unsigned 순번=bajt_data();int rozdíl=(int8_t)bajt_data();if(순번>=Skupina_změnit_velikost->지역변수들)informační_systémy_neplatný=1;내보내기("v[%u]=(unsigned)v[%u]+%uU;",순번,순번,(unsigned)rozdíl);}
         else if(operace_HODNOTA>=145&&operace_HODNOTA<=147)내보내기("P((unsigned)(%s)Q());",operace_HODNOTA==145?"signed char":operace_HODNOTA==146?"unsigned short":"short");
         else if(operace_HODNOTA>=153&&operace_HODNOTA<=166){int cílová_úroveň=(int)příkaz_pozice+(int16_t)절반값();const char*Porovnání_HODNOTA[]={"==","!=","<",">=",">","<="};if(cílová_úroveň<0||cílová_úroveň>=(int)Skupina_změnit_velikost->Velikost){informační_systémy_neplatný=1;break;}if(operace_HODNOTA<159)내보내기("if((int)Q()%s0)goto L%d;",Porovnání_HODNOTA[operace_HODNOTA-153],cílová_úroveň);else if(operace_HODNOTA<165)내보내기("q=Q();r=Q();if((int)r%s(int)q)goto L%d;",Porovnání_HODNOTA[operace_HODNOTA-159],cílová_úroveň);else 내보내기("q=Q();r=Q();if(r%sq)goto L%d;",operace_HODNOTA==165?"==":"!=",cílová_úroveň);}
         else if(operace_HODNOTA==167){int cílová_úroveň=(int)příkaz_pozice+(int16_t)절반값();if(cílová_úroveň<0||cílová_úroveň>=(int)Skupina_změnit_velikost->Velikost)informační_systémy_neplatný=1;내보내기("goto L%d;",cílová_úroveň);}
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Název){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",vstupní_bod);
     return informační_systémy_neplatný?0:text;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

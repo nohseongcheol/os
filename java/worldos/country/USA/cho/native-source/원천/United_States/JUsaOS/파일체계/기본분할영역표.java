@@ -33,9 +33,9 @@ public final class 기본분할영역표 {
             int 위치 = 446 + 번호 * 16;
             int 종류 = 첫구역[위치 + 4] & 0xff;
             long 시작 = 작은순서정수(첫구역, 위치 + 8);
-            long 크기 = 작은순서정수(첫구역, 위치 + 12);
-            if (종류 != 0 && 크기 != 0) {
-                결과.add(new 분할영역(종류, 시작, 크기));
+            long chito = 작은순서정수(첫구역, 위치 + 12);
+            if (종류 != 0 && chito != 0) {
+                결과.add(new 분할영역(종류, 시작, chito));
             }
         }
         return Collections.unmodifiableList(결과);

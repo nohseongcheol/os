@@ -48,25 +48,25 @@ class ọ̀wọ́_iye:
         자신.aláìṣeéyípadà_iye = [None] * 개수
         wá_atọ̀ka_àkóónú = 1
         while wá_atọ̀ka_àkóónú < 개수:
-            종류 = akàwé_iye.수('B')
-            if 종류 == 1:
+            ẹka = akàwé_iye.수('B')
+            if ẹka == 1:
                 iye = 수정유티에프해독(akàwé_iye.Kàá(akàwé_iye.수('H')))
-            elif 종류 == 3:
+            elif ẹka == 3:
                 iye = akàwé_iye.수('i')
-            elif 종류 == 4:
+            elif ẹka == 4:
                 iye = akàwé_iye.Kàá(4)
-            elif 종류 in (5, 6):
+            elif ẹka in (5, 6):
                 iye = akàwé_iye.Kàá(8)
-            elif 종류 in (7, 8, 16):
+            elif ẹka in (7, 8, 16):
                 iye = akàwé_iye.수('H')
-            elif 종류 in (9, 10, 11, 12, 18):
+            elif ẹka in (9, 10, 11, 12, 18):
                 iye = (akàwé_iye.수('H'), akàwé_iye.수('H'))
-            elif 종류 == 15:
+            elif ẹka == 15:
                 iye = (akàwé_iye.수('B'), akàwé_iye.수('H'))
             else:
-                raise 컴파일오류('지원하지 않는 aláìṣeéyípadà_iye 종류: {}'.format(종류))
-            자신.aláìṣeéyípadà_iye[wá_atọ̀ka_àkóónú] = (종류, iye)
-            wá_atọ̀ka_àkóónú += 2 if 종류 in (5, 6) else 1
+                raise 컴파일오류('지원하지 않는 aláìṣeéyípadà_iye ẹka: {}'.format(ẹka))
+            자신.aláìṣeéyípadà_iye[wá_atọ̀ka_àkóónú] = (ẹka, iye)
+            wá_atọ̀ka_àkóónú += 2 if ẹka in (5, 6) else 1
         자신.wáyè_sí_ìgbéwọlé = akàwé_iye.수('H')
         자신.Orúkọ = 자신.ọ̀wọ́_orúkọ(akàwé_iye.수('H'))
         부모 = akàwé_iye.수('H')
@@ -129,9 +129,9 @@ def 함수형식(서술):
     return 인수, 반환
 
 
-def àmì(종류, *부분):
+def àmì(ẹka, *부분):
     orísun = '\x00'.join(부분).encode('utf-8')
-    return 'j_{}_{}'.format(종류, hashlib.sha256(orísun).hexdigest()[:24])
+    return 'j_{}_{}'.format(ẹka, hashlib.sha256(orísun).hexdigest()[:24])
 
 
 # CPU 경계는 이 클래스와 정확한 ÀKÀNṢEFỌMÚLÀ_iye 서술에 대해서만 허용한다.

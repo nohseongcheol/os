@@ -51,5 +51,717 @@
     "etymology_review": "pending",
     "whole_roles": 1287,
     "pending_roles": 2327
+  },
+  "residual_names": {
+    "global_roles": {
+      "가운데": "وسط",
+      "개발": "تَرَقِّی",
+      "거리": "دُوری",
+      "까닭": "وجہ",
+      "너비": "اونچائی",
+      "넷째": "چوتھا",
+      "높이": "قد",
+      "다섯째": "پانچواں",
+      "둘": "دو",
+      "둘째": "دوسرا",
+      "밀리초": "ملی_سیکنڈ",
+      "사각형": "مُسْتَطِیل",
+      "색": "رنگ",
+      "설명": "وضاحت",
+      "성공": "کامْیابی",
+      "셋째": "تیسرا",
+      "오른쪽": "دائیں",
+      "왼쪽": "بایاں",
+      "이유": "وَجَہ",
+      "접두": "سابقے",
+      "첫째": "پہلا",
+      "초": "سیکنڈ",
+      "판번호": "نسخہ",
+      "하나": "ایک",
+      "하드웨어": "ہارڈ_ویئر",
+      "한쌍": "جوڑا",
+      "화면": "سْکْرِین",
+      "경계": "حلقہ",
+      "나누기": "تقسیم",
+      "나라": "خطہ",
+      "더하기": "جمع",
+      "뜻": "معنی",
+      "방향": "طرف",
+      "빼기": "منفی",
+      "속도": "رفتار",
+      "수량": "مان",
+      "예제": "ندرشن",
+      "조각": "پارچہ",
+      "치수": "طول_و_عرض",
+      "환경": "ماحول",
+      "회전": "گردش",
+      "test_낱말": "test_کلام",
+      "test_언어": "test_زبان",
+      "거짓": "جھوٹ",
+      "계속": "جاری_رکھیں",
+      "뒤로": "پیچھے",
+      "변수": "ویری_ایبل",
+      "새라이브러리": "نئی_لائبریری",
+      "자바": "جاوا",
+      "참": "درست",
+      "파이썬": "پائیتھن"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "وسط",
+      "wikt/middle"
+    ],
+    "값": [
+      "قدر",
+      "mw/redirect-value",
+      {
+        "entry_language_code": "ur",
+        "form": "قَدْر",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "개발": [
+      "تَرَقِّی",
+      "wikt/development"
+    ],
+    "거리": [
+      "دُوری",
+      "wikt/distance"
+    ],
+    "거짓": [
+      "جھوٹ",
+      "ui/libreoffice/6b1ce6e34b2305b9"
+    ],
+    "경계": [
+      "حلقہ",
+      "wikt-native/Urdu",
+      {
+        "entry_language": "Urdu",
+        "form": "حَلْقَه",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "계속": [
+      "جاری رکھیں",
+      "commonvoice/ur/pages/contribute/common.ftl#continue"
+    ],
+    "글쇠판": [
+      "کی بورڈ",
+      "cldr/keyboard"
+    ],
+    "까닭": [
+      "وجہ",
+      "wikt/cause",
+      {
+        "entry_language_code": "ur",
+        "form": "وَجْه",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "나누기": [
+      "تقسیم",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "خطہ",
+      "wikt-native/Urdu",
+      {
+        "entry_language": "Urdu",
+        "form": "خِطَّه",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "너비": [
+      "اونچائی",
+      "wd/P2049"
+    ],
+    "넷째": [
+      "چوتھا",
+      "wikt/fourth",
+      {
+        "entry_language": "Urdu",
+        "form": "𑀘𑀉𑀢𑁆𑀣",
+        "language": "pra-sau",
+        "relation": "inherited"
+      }
+    ],
+    "높이": [
+      "قد",
+      "wd/P2048",
+      {
+        "entry_language_code": "ur",
+        "form": "قَد",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "다섯째": [
+      "پانچواں",
+      "wikt/fifth"
+    ],
+    "닫기": [
+      "بند کریں",
+      "ui/libreoffice/c524b245de422074"
+    ],
+    "대상": [
+      "ہدف",
+      "wikt-native/Urdu"
+    ],
+    "더하기": [
+      "جمع",
+      "cldr/annotation-➕"
+    ],
+    "둘": [
+      "دو",
+      "wikt/two",
+      {
+        "entry_language": "Urdu",
+        "form": "दो",
+        "language": "inc-ohi",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "دوسرا",
+      "wikt/second",
+      {
+        "entry_language": "Urdu",
+        "form": "*द्विःसर",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "뒤로": [
+      "پیچھے",
+      "commonvoice/ur/pages/demo.ftl#card-button-back"
+    ],
+    "뜻": [
+      "معنی",
+      "wikt-native/Urdu",
+      {
+        "entry_language": "Urdu",
+        "form": "مَعْنِی",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "밀리초": [
+      "ملی سیکنڈ",
+      "wd/Q723733"
+    ],
+    "방향": [
+      "طرف",
+      "wikt-native/Urdu",
+      {
+        "entry_language": "Urdu",
+        "form": "طَرَف",
+        "language": "ar",
+        "relation": "derived"
+      }
+    ],
+    "변수": [
+      "ویری ایبل",
+      "ui/libreoffice/f610103f1760dc15"
+    ],
+    "빼기": [
+      "منفی",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "مُسْتَطِیل",
+      "wikt/rectangle"
+    ],
+    "새라이브러리": [
+      "نئی لائبریری",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "색": [
+      "رنگ",
+      "wd/Q1075"
+    ],
+    "선택사항": [
+      "اختیارات",
+      "ui/libreoffice/29c4cb07d8bf5f46"
+    ],
+    "설명": [
+      "وضاحت",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "کامْیابی",
+      "wikt/success"
+    ],
+    "셋째": [
+      "تیسرا",
+      "wikt/third",
+      {
+        "entry_language": "Urdu",
+        "form": "*त्रिःसर",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "속도": [
+      "رفتار",
+      "wikt-native/Urdu",
+      {
+        "entry_language": "Urdu",
+        "form": "رَفْتَار",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "수량": [
+      "مان",
+      "wikt-native/Urdu"
+    ],
+    "언어": [
+      "زبان",
+      "mw/pagelang-language",
+      {
+        "entry_language": "Urdu",
+        "form": "زبان",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "예제": [
+      "ندرشن",
+      "wikt-native/Urdu",
+      {
+        "entry_language": "Urdu",
+        "form": "निदर्शन",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "오른쪽": [
+      "دائیں",
+      "wikt/right"
+    ],
+    "왼쪽": [
+      "بایاں",
+      "wikt/left",
+      {
+        "entry_language_code": "ur",
+        "form": "वामक",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "이름": [
+      "نام",
+      "wd/Q82799",
+      {
+        "entry_language": "Urdu",
+        "form": "𑀡𑀸𑀫",
+        "language": "pra-sau",
+        "relation": "inherited"
+      }
+    ],
+    "이유": [
+      "وَجَہ",
+      "wikt/reason"
+    ],
+    "자바": [
+      "جاوا",
+      "wd/Q251"
+    ],
+    "접두": [
+      "سابقے",
+      "mw/interwiki-prefix-label"
+    ],
+    "조각": [
+      "پارچہ",
+      "wikt-native/Urdu",
+      {
+        "entry_language": "Urdu",
+        "form": "پَارْچَه",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "참": [
+      "درست",
+      "ui/libreoffice/9f9fa95c9ef33971"
+    ],
+    "첫째": [
+      "پہلا",
+      "wikt/first",
+      {
+        "entry_language": "Urdu",
+        "form": "पहिल",
+        "language": "inc-asa",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "سیکنڈ",
+      "wd/Q11574"
+    ],
+    "치수": [
+      "طول و عرض",
+      "wikt-native/Urdu"
+    ],
+    "파이썬": [
+      "پائیتھن",
+      "wd/Q28865"
+    ],
+    "판번호": [
+      "نسخہ",
+      "mw/version-software-version",
+      {
+        "entry_language_code": "ur",
+        "form": "نُسْخَه",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "하나": [
+      "ایک",
+      "wikt/one",
+      {
+        "entry_language": "Urdu",
+        "form": "एक",
+        "language": "inc-ohi",
+        "relation": "inherited"
+      }
+    ],
+    "하드웨어": [
+      "ہارڈ ویئر",
+      "wikt/hardware"
+    ],
+    "한쌍": [
+      "جوڑا",
+      "wikt/pair",
+      {
+        "entry_language_code": "ur",
+        "form": "𑀚𑁄𑀟",
+        "language": "pra",
+        "relation": "inherited"
+      }
+    ],
+    "화면": [
+      "سْکْرِین",
+      "wikt/screen"
+    ],
+    "화소": [
+      "پکسل",
+      "cldr/graphics-pixel"
+    ],
+    "환경": [
+      "ماحول",
+      "wikt-native/Urdu",
+      {
+        "entry_language": "Urdu",
+        "form": "مَا حَوْلَ",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "회전": [
+      "گردش",
+      "wikt-native/Urdu",
+      {
+        "entry_language": "Urdu",
+        "form": "گردش",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/6b1ce6e34b2305b9": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_FALSE",
+      "korean": "거짓",
+      "msgid": "False",
+      "roles": [
+        "거짓"
+      ]
+    },
+    "wikt-native/Urdu/حلقہ": {
+      "url": "https://en.wiktionary.org/wiki/%D8%AD%D9%84%D9%82%DB%81#Urdu",
+      "language": "ur"
+    },
+    "commonvoice/ur/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ur/pages/contribute/common.ftl"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "wikt-native/Urdu/خطہ": {
+      "url": "https://en.wiktionary.org/wiki/%D8%AE%D8%B7%DB%81#Urdu",
+      "language": "ur"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "ui/libreoffice/c524b245de422074": {
+      "component": "xmlsecurity",
+      "context": "stock",
+      "korean": "닫기(_C)",
+      "msgid": "_Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "wikt-native/Urdu/ہدف": {
+      "url": "https://en.wiktionary.org/wiki/%DB%81%D8%AF%D9%81#Urdu",
+      "language": "ur"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/ur/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ur/pages/demo.ftl"
+    },
+    "wikt-native/Urdu/معنی": {
+      "url": "https://en.wiktionary.org/wiki/%D9%85%D8%B9%D9%86%DB%8C#Urdu",
+      "language": "ur"
+    },
+    "wd/Q723733": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q723733.json",
+      "revision": 2574973049
+    },
+    "wikt-native/Urdu/طرف": {
+      "url": "https://en.wiktionary.org/wiki/%D8%B7%D8%B1%D9%81#Urdu",
+      "language": "ur"
+    },
+    "ui/libreoffice/f610103f1760dc15": {
+      "component": "basctl",
+      "context": "dockingwatch|RID_STR_WATCHVARIABLE",
+      "korean": "변수",
+      "msgid": "Variable",
+      "roles": [
+        "변수"
+      ]
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/libreoffice/29c4cb07d8bf5f46": {
+      "component": "sfx2",
+      "context": "STR_GID_OPTIONS",
+      "korean": "선택사항",
+      "msgid": "Options",
+      "roles": [
+        "선택사항"
+      ]
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt-native/Urdu/رفتار": {
+      "url": "https://en.wiktionary.org/wiki/%D8%B1%D9%81%D8%AA%D8%A7%D8%B1#Urdu",
+      "language": "ur"
+    },
+    "wikt-native/Urdu/مان": {
+      "url": "https://en.wiktionary.org/wiki/%D9%85%D8%A7%D9%86#Urdu",
+      "language": "ur"
+    },
+    "wikt-native/Urdu/ندرشن": {
+      "url": "https://en.wiktionary.org/wiki/%D9%86%D8%AF%D8%B1%D8%B4%D9%86#Urdu",
+      "language": "ur"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "wikt/reason": {
+      "url": "https://en.wiktionary.org/wiki/reason#English"
+    },
+    "wd/Q251": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q251.json",
+      "revision": 2582093256
+    },
+    "wikt-native/Urdu/پارچہ": {
+      "url": "https://en.wiktionary.org/wiki/%D9%BE%D8%A7%D8%B1%DA%86%DB%81#Urdu",
+      "language": "ur"
+    },
+    "ui/libreoffice/9f9fa95c9ef33971": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_TRUE",
+      "korean": "참",
+      "msgid": "True",
+      "roles": [
+        "참"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "wikt-native/Urdu/طول و عرض": {
+      "url": "https://en.wiktionary.org/wiki/%D8%B7%D9%88%D9%84_%D9%88_%D8%B9%D8%B1%D8%B6#Urdu",
+      "language": "ur"
+    },
+    "wd/Q28865": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q28865.json",
+      "revision": 2579905709
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/hardware": {
+      "url": "https://en.wiktionary.org/wiki/hardware#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "wikt/screen": {
+      "url": "https://en.wiktionary.org/wiki/screen#English"
+    },
+    "wikt-native/Urdu/ماحول": {
+      "url": "https://en.wiktionary.org/wiki/%D9%85%D8%A7%D8%AD%D9%88%D9%84#Urdu",
+      "language": "ur"
+    },
+    "wikt-native/Urdu/گردش": {
+      "url": "https://en.wiktionary.org/wiki/%DA%AF%D8%B1%D8%AF%D8%B4#Urdu",
+      "language": "ur"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_کلام",
+      "subject_role": "단어",
+      "attestation": [
+        "کلام",
+        "wikt-native/Urdu",
+        {
+          "entry_language": "Urdu",
+          "form": "كَلَام",
+          "language": "ar",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "wikt-native/Urdu/کلام": {
+          "url": "https://en.wiktionary.org/wiki/%DA%A9%D9%84%D8%A7%D9%85#Urdu",
+          "language": "ur"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_زبان",
+      "subject_role": "언어",
+      "attestation": [
+        "زبان",
+        "mw/pagelang-language",
+        {
+          "entry_language": "Urdu",
+          "form": "زبان",
+          "language": "fa-cls",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

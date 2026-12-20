@@ -18,3 +18,14 @@ void affichageJava(motMachine positionDonnées,int valeurNumérique,int nouvelle
 }
 motMachine écritureFichierJava(motMachine chemin,motMachine valeur){const char*donnéesChaîne=(const char*)valeur;unsigned nombreÉlémentsÉlémentListe=longueur(donnéesChaîne);int poignéeFichier=ouvrirFichier((const char*)chemin,écrireValeurSeulement|ManquantSiCréer|ContenuTronquer,0600);if(poignéeFichier<0)testÉchecJava();int valeurRetourné=écrireDonnéesFichier(poignéeFichier,donnéesChaîne,nombreÉlémentsÉlémentListe);fermerFichier(poignéeFichier);if(valeurRetourné!=(int)nombreÉlémentsÉlémentListe)testÉchecJava();return 0;}
 motMachine lectureFichierJava(motMachine chemin){int poignéeFichier=ouvrirFichier((const char*)chemin,lireValeurSeulement,0);if(poignéeFichier<0)testÉchecJava();int nombreÉlémentsÉlémentListe=tailleFichier(poignéeFichier);if(nombreÉlémentsÉlémentListe<0||nombreÉlémentsÉlémentListe>16384||(unsigned)(nombreÉlémentsÉlémentListe+8)/8>8192-capacitéUtilisé)testÉchecJava();char*positionDonnées=(char*)(stockageTas+capacitéUtilisé);capacitéUtilisé+=(nombreÉlémentsÉlémentListe+8)/8;int valeurRetourné=lireDonnéesFichier(poignéeFichier,positionDonnées,nombreÉlémentsÉlémentListe);fermerFichier(poignéeFichier);if(valeurRetourné!=nombreÉlémentsÉlémentListe)testÉchecJava();positionDonnées[nombreÉlémentsÉlémentListe]=0;return (motMachine)positionDonnées;}
+
+extern __typeof__(affichageJava) jprint __attribute__((alias("affichageJava")));
+extern __typeof__(divisionJava) jdivide __attribute__((alias("divisionJava")));
+extern __typeof__(empilageJava) jpush __attribute__((alias("empilageJava")));
+extern __typeof__(indiceJava) jindex __attribute__((alias("indiceJava")));
+extern __typeof__(lectureFichierJava) jfread __attribute__((alias("lectureFichierJava")));
+extern __typeof__(longueurJava) jlength __attribute__((alias("longueurJava")));
+extern __typeof__(tableauJava) jarray __attribute__((alias("tableauJava")));
+extern __typeof__(testÉchecJava) jfail __attribute__((alias("testÉchecJava")));
+extern __typeof__(valeurDépilerJava) jpop __attribute__((alias("valeurDépilerJava")));
+extern __typeof__(écritureFichierJava) jfwrite __attribute__((alias("écritureFichierJava")));

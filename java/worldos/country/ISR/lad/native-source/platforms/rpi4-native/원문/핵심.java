@@ -8,7 +8,7 @@ public final class 핵심 {
     static int 난수씨 = 17;
 
     static void 확인(boolean 조건, int 번호) {
-        if (!조건) { 단말.쓰기("FAIL "); 단말.수(번호); 보드.중지(번호); }
+        if (!조건) { 단말.쓰기("FAIL "); 단말.נומירו(번호); 보드.중지(번호); }
     }
     static int 분기(int 값) {
         switch (값) { case -100: return 7; case 2: return 9; case 1000: return 11; default: return 3; }
@@ -73,8 +73,8 @@ public final class 핵심 {
         사각형(60, 110, 240, 140, 0x90b050);
         사각형(320, 110, 260, 140, 0xd0a040);
         사각형(60, 290, 520, 120, 0xd8d0c8);
-        단말.쓰기("FRAMEBUFFER PASS "); 단말.수(보드.화면너비()); 단말.문자('x');
-        단말.수(보드.화면높이()); 단말.쓰기(" RGB32 (drawing only)\n");
+        단말.쓰기("FRAMEBUFFER PASS "); 단말.נומירו(보드.화면너비()); 단말.문자('x');
+        단말.נומירו(보드.화면높이()); 단말.쓰기(" RGB32 (drawing only)\n");
     }
     static void 씨시험() {
         int 결과 = 보드.씨플러스시험();
@@ -85,14 +85,14 @@ public final class 핵심 {
         확인(보드.사용자검사() == 0, 200);
         단말.쓰기("ELF64 REJECT PASS malformed / ABI / bounds / W^X\n");
         int 처음결과 = 보드.사용자실행(0);
-        if (처음결과 != 0) { 단말.쓰기("USER DEMO RESULT "); 단말.수(처음결과); 단말.문자(10); }
+        if (처음결과 != 0) { 단말.쓰기("USER DEMO RESULT "); 단말.נומירו(처음결과); 단말.문자(10); }
         확인(처음결과 == 0, 201);
         단말.쓰기("EL0 C++ PASS constructors / RAII / file / heap / syscall pointers\n");
         int[] 예상 = new int[]{-1001, -1001, -1002, -1001, -1003, -1004, -1001, -1002};
         for (int 번호 = 0; 번호 < 예상.length; 번호++) {
-            단말.쓰기("USER CHECK "); 단말.수(번호); 단말.문자(10);
+            단말.쓰기("USER CHECK "); 단말.נומירו(번호); 단말.문자(10);
             int 결과 = 보드.사용자실행(번호 + 1);
-            if (결과 != 예상[번호]) { 단말.쓰기("USER RESULT "); 단말.수(결과); 단말.문자(10); }
+            if (결과 != 예상[번호]) { 단말.쓰기("USER RESULT "); 단말.נומירו(결과); 단말.문자(10); }
             확인(결과 == 예상[번호], 210 + 번호);
         }
         확인(보드.사용자실행(0) == 0, 220);
@@ -100,7 +100,7 @@ public final class 핵심 {
     }
     static void 통신시험() {
         int 결과 = 보드.사용자실행(9);
-        if (결과 != 0) { 단말.쓰기("UDP RESULT "); 단말.수(결과); 단말.문자(10); }
+        if (결과 != 0) { 단말.쓰기("UDP RESULT "); 단말.נומירו(결과); 단말.문자(10); }
         확인(결과 == 0, 230);
     }
     static void 정보() {

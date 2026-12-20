@@ -43,7 +43,7 @@ def 자리(dugal_xabaar_xëyma):
 def def_ndigel():
     색인 = 생성(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # 번역기.c는 자체 선언 없이 TinyCC 외부 단일 Tekki_Cosaan 단위만 포함한다.
-    # 외부 선언을 자체 이름으로 세지 않으며, liteew_mbir 빌드에서는 계속 컴파일한다.
+    # 외부 선언을 자체 이름으로 세지 않으며, liteew_mbir 빌드에서는 Wéyal 컴파일한다.
     소유파일 = {str(Yoonu_jëmale.resolve()) for Yoonu_jëmale in 기준.rglob('*') if Yoonu_jëmale.suffix in ('.c','.h','.cpp','.inc')
               and not set(Yoonu_jëmale.relative_to(기준).parts)&{'build','dist','vendor','__pycache__'}
               and Yoonu_jëmale.relative_to(기준).as_posix() != '시언어번역기/번역기.c'}

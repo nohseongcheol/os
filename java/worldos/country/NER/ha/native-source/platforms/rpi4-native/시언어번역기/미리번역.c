@@ -34,7 +34,7 @@ static int 서술자(unsigned mai_ganewa_Daraja,int*결과){
 }
 static void 속성들(void){unsigned 개수=절반값();for(unsigned 순번=0;순번<개수&&!kimiyar_bayanai_mara_ƙarfi;순번++){절반값();unsigned Girma=가득참();가져오기(Girma);}}
 static int 해석하기(void){
-    if(가득참()!=0xcafebabe)return -1;unsigned mara_balaga_siga=절반값(),판번호=절반값();if(mara_balaga_siga||판번호<45||판번호>52)return -1;
+    if(가득참()!=0xcafebabe)return -1;unsigned mara_balaga_siga=절반값(),Nau_i=절반값();if(mara_balaga_siga||Nau_i<45||Nau_i>52)return -1;
     상수모음=절반값();if(상수모음<1||상수모음>512)return -1;
     for(unsigned 순번=1;순번<상수모음&&!kimiyar_bayanai_mara_ƙarfi;순번++){
         Nau_o_i_Jeri[순번]=bayit_Tarin_bayani();switch(Nau_o_i_Jeri[순번]){
@@ -147,7 +147,7 @@ static unsigned Zare_darasi(unsigned *자료위치,unsigned Ƙarshe_Sassautawa){
     if(Lambar_sirrin_harafi<128)return Lambar_sirrin_harafi;
     unsigned 개수=Lambar_sirrin_harafi>=0xc0&&Lambar_sirrin_harafi<=0xdf?1:Lambar_sirrin_harafi>=0xe0&&Lambar_sirrin_harafi<=0xef?2:3;
     if(개수==3||개수>Ƙarshe_Sassautawa-*자료위치){kimiyar_bayanai_mara_ƙarfi=1;return 0;}unsigned Daraja=Lambar_sirrin_harafi&((1u<<(6-개수))-1);
-    for(unsigned 순번=0;순번<개수;순번++){unsigned 다음=Tarin_bayani[(*자료위치)++];if((다음&0xc0)!=0x80)kimiyar_bayanai_mara_ƙarfi=1;Daraja=Daraja<<6|(다음&63);}
+    for(unsigned 순번=0;순번<개수;순번++){unsigned Na_gaba=Tarin_bayani[(*자료위치)++];if((Na_gaba&0xc0)!=0x80)kimiyar_bayanai_mara_ƙarfi=1;Daraja=Daraja<<6|(Na_gaba&63);}
     if((개수==1&&Daraja<128&&Daraja!=0)||(개수==2&&Daraja<2048))kimiyar_bayanai_mara_ƙarfi=1;return Daraja;
 }
 static void Zare_Jurarre(unsigned mai_ganewa_Daraja){
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Suna){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",Mashigar_bayanai_maki);
     return kimiyar_bayanai_mara_ƙarfi?0:SMS;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

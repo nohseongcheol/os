@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""실제 ring 3 ELF/호스트 UDP 왕복/보호 오류/시간 제한/잘못된 ELF를 검증한다."""
+"""실제 ring 3 ELF/호스트 UDP 왕복/보호 出问题哒/시간 제한/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -154,9 +154,9 @@ def 보호커널(폴더):
     잘못 = bytearray(정상); 표 = struct.unpack_from('<I', 잘못, 28)[0]
     struct.pack_into('<I', 잘못, 표 + 20, 0x7fffffff); 변형들['badsize'] = 잘못
     for 이름, 자료 in 변형들.items():
-        파일 = 폴더 / (이름 + '.elf'); 파일.write_bytes(자료)
-        항목들.append(이름 + '=' + str(파일))
-    subprocess.run([sys.executable, str(위치 / '도구/묶기.py'), '-o', str(폴더 / 'apps.bin')] + 항목들, check=True)
+        文檔 = 폴더 / (이름 + '.elf'); 文檔.write_bytes(자료)
+        항목들.append(이름 + '=' + str(文檔))
+    subprocess.run([sys.executable, str(위치 / '工具/묶기.py'), '-o', str(폴더 / 'apps.bin')] + 항목들, check=True)
     원문 = 폴더 / 'apps.s'
     원문.write_text('.section .rodata.apps,"a"\n.globl app_blob_start,app_blob_end\napp_blob_start:\n.incbin "' +
                    str(폴더 / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')

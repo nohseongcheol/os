@@ -3,7 +3,7 @@ package ഇസ്രായേൽ.JIsrOS.കെര്_ണല്;
 
 import ഇസ്രായേൽ.JIsrOS.기억공간.മെമ്മറി_മാനേജര്;
 import ഇസ്രായേൽ.JIsrOS.기억공간.പേജ്_മാനേജര്;
-import ഇസ്രായേൽ.JIsrOS.입력.입력관리자;
+import ഇസ്രായേൽ.JIsrOS.ഇന്പുട്ട്.입력관리자;
 import ഇസ്രായേൽ.JIsrOS.작업.പ്രോസസ്_മൂല്യം;
 import ഇസ്രായേൽ.JIsrOS.작업.ഷെഡ്യൂളർ;
 import ഇസ്രായേൽ.JIsrOS.체계호출.체계호출;

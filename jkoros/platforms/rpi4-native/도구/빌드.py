@@ -51,6 +51,7 @@ def 시작():
         'jdraw_end': '화면합성.마침', 'jdraw_pixel': '화면합성.화소',
         'jdraw_rectangle': '화면합성.사각그림', 'jdraw_pointer': '화면합성.포인터'})
     공개목록.update({'jfs_mkdir': '기억파일.폴더만들기', 'jfs_rmdir': '기억파일.폴더지우기', 'jfs_kind': '기억파일.항목종류'})
+    공개목록.update({'jfs_service_begin': '기억파일.봉사시작', 'jfs_service_end': '기억파일.봉사끝'})
     공개목록.update({'jnet_socket': '되돌림망.만들기', 'jnet_bind': '되돌림망.묶기',
         'jnet_put': '되돌림망.자료넣기', 'jnet_get': '되돌림망.자료읽기', 'jnet_send': '되돌림망.보내기',
         'jnet_recv': '되돌림망.받기', 'jnet_port': '되돌림망.창구읽기', 'jnet_address': '되돌림망.주소읽기',
@@ -94,7 +95,7 @@ def 시작():
             (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 기준 / '기계/화면그림.c', 'drawing.o'),
             (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 기준 / '기계/사용자.c', 'user.o'),
             (시언어번역기, [], 기준 / '부팅/진입.S', 'entry.o'),
-            (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 포직스경로 / '연결.c', 'posix.o'),
+            (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 포직스경로 / '커널파일연결.c', 'posix.o'),
             (시플플번역기, ['-std=c++11', '-fno-exceptions', '-fno-rtti', '-Wall', '-Wextra', '-Werror'], 기준 / '시험/파일호출.cpp', 'cpp.o')]
     for 번역기, 추가영역, 원본자료, 출력결과 in 빌드작업:
         원본설정 = [파일항목 for 파일항목 in 설정비트 if 파일항목 != '-mgeneral-regs-only'] if 원본자료.suffix == '.S' else 설정비트
@@ -125,16 +126,16 @@ def 시작():
                 'ping': 'real ICMPv4 echo, numeric or DNS names, count/timeout/RTT',
                 'poweroff': 'BCM2835 PM firmware-halt watchdog; QEMU guest shutdown; physical Pi untested',
                 'pipe_capacity_bytes': 16384, 'posix_shell_complete': False,
-                'ram_files': {'count': 64, 'bytes_each': 16384, 'directories': 16, 'persistent': False},
+                'ram_files': {'count': 64, 'bytes_each': 16384, 'directories': 32, 'persistent': False},
                 'user_abi': 1, 'user_elf64': True, 'elf_extension_required': False,
                 'linux_static_elf_subset': True, 'full_linux_binary_compatibility': False,
                 'mmu': True, 'user_timeout_seconds': 2, 'cooperative_user_sessions': 4,
                 'interactive_wait_renews_deadline': True, 'vi': 'native EL0 UTF-8 vi subset',
                 'network': 'lwIP 2.2.0 IPv4 TCP/UDP/ARP/ICMP; GENET v5 Ethernet or UART1 SLIP', 'external_network': True,
                 'external_network_transport': 'Pi4 GENET (hardware untested); QEMU auxiliary UART SLIP bridge',
-                'ftp': 'guest service, passive binary transfers, anonymous root RAM workspace',
+                'ftp': 'guest service, passive binary transfers, separate anonymous RAM workspace; private homes inaccessible',
                 'genet_ethernet': True, 'genet_driver_status': 'implemented; MMIO/MDIO model tests only', 'physical_network_tested': False,
-                'ssh': {'implementation': 'guest libassh 1.1 / LGPL-2.1-or-later', 'port': 22, 'password_auth': True, 'console': 'shared kernel shell', 'independent_sessions': False, 'sftp': False, 'port_forwarding': False},
+                'ssh': {'implementation': 'guest libassh 1.1 / LGPL-2.1-or-later', 'port': 22, 'password_auth': True, 'console': 'private command sessions', 'independent_sessions': True, 'max_connections': 4, 'max_accounts': 8, 'command_execution': 'serialized; prompt input multiplexed', 'private_homes': True, 'remote_gui': False, 'sftp': False, 'port_forwarding': False},
                 'vnc': {'implementation': 'guest RFB 3.8 / VNC authentication / raw incremental tiles', 'port': 5900, 'encrypted_pixels': False, 'clients': 1, 'korean_input': 'native two-set F9/Shift+Space'},
                 'rdp': False,
                 'gui': 'four native terminal windows and Swing subset peers; guest VNC server with native input; optional QEMU VNC bridge',

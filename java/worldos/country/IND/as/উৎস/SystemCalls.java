@@ -14,11 +14,11 @@ public final class SystemCalls {
     public static RandomAccessFile খোলো(String পথ, String মোড) throws IOException {
         return new RandomAccessFile(পথ, মোড);
     }
-    public static int পড়া(RandomAccessFile নথিপত্ৰ, byte[] data) throws IOException {
-        return নথিপত্ৰ.read(data);
+    public static int পড়া(RandomAccessFile নথিপত্ৰ, byte[] ডাটা) throws IOException {
+        return নথিপত্ৰ.read(ডাটা);
     }
-    public static void লিখা(RandomAccessFile নথিপত্ৰ, byte[] data) throws IOException {
-        নথিপত্ৰ.write(data);
+    public static void লিখা(RandomAccessFile নথিপত্ৰ, byte[] ডাটা) throws IOException {
+        নথিপত্ৰ.write(ডাটা);
     }
     public static void seek(RandomAccessFile নথিপত্ৰ, long অৱস্থান) throws IOException {
         নথিপত্ৰ.seek(অৱস্থান);

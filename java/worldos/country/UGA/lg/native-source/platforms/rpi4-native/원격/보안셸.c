@@ -146,11 +146,11 @@ static void 요청처리(struct assh_event_request_s *사건) {
 void 원격살피기(void) {
     원격화면살피기();
     if(듣는곳<0)return;
-    uintptr_t 지금=보드밀리초();
-    if(상대<0){if(지금<재접속시각)return;상대=망연결받기(듣는곳);if(상대<0)return;
-        접속시각=지금;assh_status_t Kiremya=assh_session_create(문맥,&접속);
+    uintptr_t Kakati=보드밀리초();
+    if(상대<0){if(Kakati<재접속시각)return;상대=망연결받기(듣는곳);if(상대<0)return;
+        접속시각=Kakati;assh_status_t Kiremya=assh_session_create(문맥,&접속);
         if(Kiremya){접속=0;진단("SSH session error ",Kiremya);연결닫기();return;}}
-    if((!인증됨&&지금-접속시각>30000)||닫을예정==2||(닫을예정&&지금>=닫는시각)){연결닫기();return;}
+    if((!인증됨&&Kakati-접속시각>30000)||닫을예정==2||(닫을예정&&Kakati>=닫는시각)){연결닫기();return;}
     if(통로&&셸시작됨&&!닫을예정) {
         if(출력수){size_t 수=sizeof(출력줄)-출력앞;if(수>출력수)수=출력수;if(수>2048)수=2048;
             assh_status_t Kiremya=assh_channel_data(통로,출력줄+출력앞,&수);
@@ -159,12 +159,12 @@ void 원격살피기(void) {
         }
         if(끝상태>=0&&!출력수){unsigned char 상태[4];assh_store_u32(상태,(uint32_t)끝상태);
             if(assh_request(접속,통로,"exit-status",11,상태,4,0)||assh_channel_eof(통로)||assh_channel_close(통로)) {연결닫기();return;}
-            닫을예정=1;닫는시각=지금+3000;
+            닫을예정=1;닫는시각=Kakati+3000;
         }
     }
     for(unsigned 차례=0;차례<16;차례++) {
         struct assh_event_s 사건;
-        if(!assh_event_get(접속,&사건,지금/1000)){연결닫기();return;}
+        if(!assh_event_get(접속,&사건,Kakati/1000)){연결닫기();return;}
         assh_status_t Kiremya=ASSH_OK;int 쉬기=0,끊기=0;
         switch(사건.id) {
         case ASSH_EVENT_READ: {
@@ -211,7 +211,7 @@ void 원격살피기(void) {
         }
         case ASSH_EVENT_CHANNEL_EOF: break; /* stdin EOF does not close stdout. */
         case ASSH_EVENT_CHANNEL_CLOSE:
-        case ASSH_EVENT_CHANNEL_ABORT: 통로=0;셸시작됨=0;닫을예정=1;닫는시각=지금+1000;break;
+        case ASSH_EVENT_CHANNEL_ABORT: 통로=0;셸시작됨=0;닫을예정=1;닫는시각=Kakati+1000;break;
         case ASSH_EVENT_SESSION_ERROR: 인증됨=셸시작됨=0;진단("SSH error ",사건.session.error.code);끊기=1;break;
         case ASSH_EVENT_DISCONNECT: 끊기=1;break;
         default: break;

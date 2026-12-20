@@ -110,8 +110,8 @@ public final class rindiņas_redaktors {
         kursors_VALUE = Izmērs; mēģināt_vēlreiz_VALUE();
     }
     static int 탈출읽기() {
-        int 시작점 = Panelis.밀리초();
-        while (Panelis.밀리초() - 시작점 < 80) { int byte_dati = Panelis.직렬읽기(); if (byte_dati >= 0) return byte_dati; Panelis.YIELD_apstrādātājs(); }
+        int 시작점 = Panelis.milisekunde();
+        while (Panelis.milisekunde() - 시작점 < 80) { int byte_dati = Panelis.직렬읽기(); if (byte_dati >= 0) return byte_dati; Panelis.YIELD_apstrādātājs(); }
         return -1;
     }
     static void 탈출() {

@@ -32,21 +32,21 @@ class 가짜상자:
         if 동작 == 'list':
             return '\n'.join('"{}" {{{}}}'.format(값['name'], 번호) for 번호, 값 in self.가상기계들.items())
         if 동작 == 'createvm':
-            번호, 이름 = 인수[인수.index('--uuid') + 1], 인수[인수.index('--name') + 1]
-            self.가상기계들[번호] = {'UUID': 번호, 'name': 이름, 'VMState': 'poweroff',
-                'CfgFile': str(self.뿌리 / '.vbox/machines' / 이름 / (이름 + '.vbox')), 'owner': None}
+            번호, migaq = 인수[인수.index('--uuid') + 1], 인수[인수.index('--name') + 1]
+            self.가상기계들[번호] = {'UUID': 번호, 'name': migaq, 'VMState': 'poweroff',
+                'CfgFile': str(self.뿌리 / '.vbox/machines' / migaq / (migaq + '.vbox')), 'owner': None}
             return ''
-        기계 = self.가상기계들[인수[2]]
+        makiina = self.가상기계들[인수[2]]
         if 동작 == 'showvminfo':
-            return '\n'.join('{}={}'.format(json.dumps(이름), json.dumps(값)) for 이름, 값 in 기계.items() if 이름 != 'owner')
-        if 동작 == 'getextradata': return 'Value: ' + 기계['owner'] if 기계['owner'] else 'No value set!'
-        if 동작 == 'setextradata': 기계['owner'] = 인수[4]
-        elif 동작 == 'storagectl': 기계['storagecontrollername0'] = 'JKOROS IDE'
-        elif 동작 == 'storageattach': 기계['JKOROS IDE-0-0'] = 인수[인수.index('--medium') + 1]
-        elif 동작 == 'startvm': 기계['VMState'] = 'running'
+            return '\n'.join('{}={}'.format(json.dumps(migaq), json.dumps(값)) for migaq, 값 in makiina.items() if migaq != 'owner')
+        if 동작 == 'getextradata': return 'Value: ' + makiina['owner'] if makiina['owner'] else 'No value set!'
+        if 동작 == 'setextradata': makiina['owner'] = 인수[4]
+        elif 동작 == 'storagectl': makiina['storagecontrollername0'] = 'JKOROS IDE'
+        elif 동작 == 'storageattach': makiina['JKOROS IDE-0-0'] = 인수[인수.index('--medium') + 1]
+        elif 동작 == 'startvm': makiina['VMState'] = 'running'
         elif 동작 == 'controlvm':
             assert 인수[3] == 'resume'
-            기계['VMState'] = 'running'
+            makiina['VMState'] = 'running'
         elif 동작 != 'modifyvm': raise AssertionError(인수)
         return ''
 
@@ -61,17 +61,17 @@ class 실행시험(unittest.TestCase):
         self.실행 = 모듈.실행기(self.뿌리, 'jkoros operating system', 명령=self.상자)
 
     def 만들기(self):
-        결과 = self.실행.실행()
+        xalu = self.실행.실행()
         self.상자.명령들.clear()
-        return self.상자.가상기계들[결과['uuid']]
+        return self.상자.가상기계들[xalu['uuid']]
 
     def 변경없음(self):
         self.assertTrue(all(명령[0] == 'VBoxManage' and 명령[1] in ('list', 'showvminfo', 'getextradata') for 명령 in self.상자.명령들))
 
     def test_첫생성과광학부팅(self):
-        결과 = self.실행.실행()
-        self.assertEqual(결과['state'], 'running')
-        self.assertTrue(Path(결과['iso']).is_file())
+        xalu = self.실행.실행()
+        self.assertEqual(xalu['state'], 'running')
+        self.assertTrue(Path(xalu['iso']).is_file())
         self.assertTrue(any('--nic1' in 명령 and 'none' in 명령 for 명령 in self.상자.명령들))
         self.assertFalse(any('hdd' in 명령 or 'discardstate' in 명령 or 'createmedium' in 명령 for 명령 in self.상자.명령들))
 
@@ -81,8 +81,8 @@ class 실행시험(unittest.TestCase):
         self.변경없음()
 
     def test_저장상태재개와로그보존(self):
-        기계 = self.만들기()
-        기계['VMState'] = 'saved'
+        makiina = self.만들기()
+        makiina['VMState'] = 'saved'
         로그 = self.실행.경로(self.실행.읽기()['serial_log'])
         로그.write_text('saved log')
         self.실행.실행()
@@ -111,9 +111,9 @@ class 실행시험(unittest.TestCase):
         self.변경없음()
 
     def test_사용자추가디스크보존(self):
-        기계 = self.만들기()
-        기계['VMState'] = 'poweroff'
-        기계['JKOROS IDE-0-1'] = '/external/user.vdi'
+        makiina = self.만들기()
+        makiina['VMState'] = 'poweroff'
+        makiina['JKOROS IDE-0-1'] = '/external/user.vdi'
         with self.assertRaises(모듈.실행오류): self.실행.실행()
         self.변경없음()
 
@@ -129,12 +129,12 @@ class 실행시험(unittest.TestCase):
         self.변경없음()
 
     def test_빌드실패시VM유지(self):
-        기계 = self.만들기()
-        기계['VMState'] = 'poweroff'
-        이전 = dict(기계)
+        makiina = self.만들기()
+        makiina['VMState'] = 'poweroff'
+        이전 = dict(makiina)
         self.상자.실패 = 'make'
         with self.assertRaises(모듈.실행오류): self.실행.실행()
-        self.assertEqual(기계, 이전)
+        self.assertEqual(makiina, 이전)
 
     def test_중단된소유표식설정복구(self):
         self.상자.실패 = 'setextradata'
@@ -144,9 +144,9 @@ class 실행시험(unittest.TestCase):
         self.assertFalse(any(명령[1] == 'createvm' for 명령 in self.상자.명령들))
 
     def test_보존ISO변조거부(self):
-        기계 = self.만들기()
-        기계['VMState'] = 'poweroff'
-        Path(기계['JKOROS IDE-0-0']).write_bytes(b'changed')
+        makiina = self.만들기()
+        makiina['VMState'] = 'poweroff'
+        Path(makiina['JKOROS IDE-0-0']).write_bytes(b'changed')
         with self.assertRaises(모듈.실행오류): self.실행.실행()
 
     def test_상태미생성(self):
@@ -160,9 +160,9 @@ class 실행시험(unittest.TestCase):
         with self.assertRaises(모듈.실행오류): self.실행.경로('media/kernel.iso')
 
     def test_VirtualBox52복합속성(self):
-        결과 = 모듈.속성('VMState="running"\nVideoMode="720,400,0"@0,0 1\n"IDE-0-0"="/a b.iso"')
-        self.assertEqual(결과['VMState'], 'running')
-        self.assertEqual(결과['IDE-0-0'], '/a b.iso')
+        xalu = 모듈.속성('VMState="running"\nVideoMode="720,400,0"@0,0 1\n"IDE-0-0"="/a b.iso"')
+        self.assertEqual(xalu['VMState'], 'running')
+        self.assertEqual(xalu['IDE-0-0'], '/a b.iso')
 
 
 if __name__ == '__main__': unittest.main()

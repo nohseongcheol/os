@@ -84,7 +84,7 @@ def Keyra_2():
             Texti = skel('./인사.jar 세상')
             assert 'JAR keyra_skipun: 세상' in Texti and 'exit 0' in Texti, Texti
             prófun_skrá['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct gögn { int númer; double 비율; };\nint SUM_VALUE(int n) { return n ? n + SUM_VALUE(n-1) : 0; }\nint main(void) { struct gögn VALUE = {SUM_VALUE(10), 1.25}; if (VALUE.númer != 55 || VALUE.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = opið_skrá("cc.txt", les_skrifheimild | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; skrifa_skrá_gögn(문서, 인사, sizeof(인사)-1); loka_skrá(문서); skrifa_skrá_gögn(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct gögn { int númer; double 비율; };\nint SUM_VALUE(int n) { return n ? n + SUM_VALUE(n-1) : 0; }\nint main(void) { struct gögn VALUE = {SUM_VALUE(10), 1.25}; if (VALUE.númer != 55 || VALUE.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int hjálparskjöl = opið_skrá("cc.txt", les_skrifheimild | 없으면만들기 | 내용비우기, 0600); if (hjálparskjöl < 0) return 1; skrifa_skrá_gögn(hjálparskjöl, 인사, sizeof(인사)-1); loka_skrá(hjálparskjöl); skrifa_skrá_gögn(1, 인사, sizeof(인사)-1); return 0; }\n'
             skrá_flytja_tenging.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             Texti = skel('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in Texti and 'exit 0' in Texti, Texti
             Texti = skel('run 한글.elf'); assert 'CC NATIVE PASS' in Texti and 'exit 0' in Texti, Texti
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] Uppruni = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<Uppruni.length;i++) if (Tengjast.getInputStream().read() != (Uppruni[i]&255)) throw new RuntimeException("TCP mismatch");
  Tengjast.close();
- DatagramSocket endastöð = Íslenska.eigin.통신.Opna(0); Íslenska.eigin.통신.TIMEOUT(endastöð, 500);
- Íslenska.eigin.통신.senda(endastöð, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!Íslenska.eigin.통신.받기(endastöð).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket endastöð = Íslenska.eigin.Samskipti.Opna(0); Íslenska.eigin.Samskipti.TIMEOUT(endastöð, 500);
+ Íslenska.eigin.Samskipti.senda(endastöð, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!Íslenska.eigin.Samskipti.받기(endastöð).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  endastöð.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(verk_rót/'build/java-library/classes'),'-d',str(mæld_stærð_gögn),str(nettó_uppruni)])

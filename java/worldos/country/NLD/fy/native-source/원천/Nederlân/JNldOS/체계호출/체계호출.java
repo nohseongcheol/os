@@ -7,9 +7,9 @@ import Nederlân.JNldOS.작업.배정기;
 import Nederlân.JNldOS.파일체계.실행파일적재기;
 import Nederlân.JNldOS.파일체계.파일체계;
 import Nederlân.JNldOS.파일체계.파일정보;
-import Nederlân.JNldOS.핵심.하드웨어;
-import Nederlân.JNldOS.입력.입력관리자;
-import Nederlân.JNldOS.입력.입력사건;
+import Nederlân.JNldOS.핵심.hardware;
+import Nederlân.JNldOS.Ynfier.입력관리자;
+import Nederlân.JNldOS.Ynfier.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {
@@ -22,14 +22,14 @@ public final class 체계호출 {
     private final 쪽관리자 쪽관리;
     private final 배정기 배정기;
     private final 실행파일적재기 적재기 = new 실행파일적재기();
-    private final 하드웨어 장치;
+    private final hardware Apparaat;
     private final 입력관리자 입력관리;
 
-    public 체계호출(파일체계 파일체계, 쪽관리자 쪽관리, 배정기 배정기, 하드웨어 장치, 입력관리자 입력관리) {
+    public 체계호출(파일체계 파일체계, 쪽관리자 쪽관리, 배정기 배정기, hardware Apparaat, 입력관리자 입력관리) {
         this.파일체계 = 파일체계;
         this.쪽관리 = 쪽관리;
         this.배정기 = 배정기;
-        this.장치 = 장치;
+        this.Apparaat = Apparaat;
         this.입력관리 = 입력관리;
     }
 
@@ -70,7 +70,7 @@ public final class 체계호출 {
         if (Grutte < 0 || Grutte > 자료.length) {
             return -22;
         }
-        장치.직렬출력(new String(자료, 0, Grutte, java.nio.charset.StandardCharsets.UTF_8));
+        Apparaat.직렬출력(new String(자료, 0, Grutte, java.nio.charset.StandardCharsets.UTF_8));
         return Grutte;
     }
 
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().Slute(서술자);
     }
 
-    public int 위치옮기기(과정 현재과정, int 서술자, int 거리, int 기준) {
-        return 현재과정.파일서술자().위치옮기기(서술자, 거리, 기준);
+    public int 위치옮기기(과정 현재과정, int 서술자, int distânsje, int 기준) {
+        return 현재과정.파일서술자().위치옮기기(서술자, distânsje, 기준);
     }
 
     public int 서술자복제(과정 현재과정, int 서술자) {
@@ -185,11 +185,11 @@ public final class 체계호출 {
         int 끝쪽 = (새끝 + 쪽관리자.쪽크기 - 1) / 쪽관리자.쪽크기;
         if (새끝 > 이전끝) {
             for (int 번호 = 첫쪽; 번호 < 끝쪽; 번호++) {
-                int 주소 = 번호 * 쪽관리자.쪽크기;
+                int Adres = 번호 * 쪽관리자.쪽크기;
                 try {
-                    쪽관리.바이트읽기(현재과정.주소공간(), 주소);
+                    쪽관리.바이트읽기(현재과정.주소공간(), Adres);
                 } catch (IllegalStateException Flater) {
-                    쪽관리.쪽연결(현재과정.주소공간(), 주소, true);
+                    쪽관리.쪽연결(현재과정.주소공간(), Adres, true);
                 }
             }
         }
@@ -199,45 +199,45 @@ public final class 체계호출 {
 
     public int 프로그램끝늘리기(과정 현재과정, int 증가량) {
         int 이전끝 = 현재과정.프로그램끝();
-        int 결과 = 프로그램끝(현재과정, 이전끝 + 증가량);
-        return 결과 < 0 ? 결과 : 이전끝;
+        int ôfrin = 프로그램끝(현재과정, 이전끝 + 증가량);
+        return ôfrin < 0 ? ôfrin : 이전끝;
     }
 
     public int 실행(과정 현재과정, byte[] 실행파일) {
         return 실행(현재과정, 실행파일, new String[0], new String[0]);
     }
 
-    public int 실행(과정 현재과정, byte[] 실행파일, String[] 인자, String[] 환경) {
+    public int 실행(과정 현재과정, byte[] 실행파일, String[] 인자, String[] fermidden) {
         실행파일적재기.실행영상 영상;
         try {
             영상 = 적재기.검사(실행파일);
         } catch (IllegalArgumentException Flater) {
             return -8;
         }
-        if (인자 == null || 환경 == null || 인자.length > 16 || 환경.length > 16) {
+        if (인자 == null || fermidden == null || 인자.length > 16 || fermidden.length > 16) {
             return -7;
         }
         for (실행파일적재기.구역 구역 : 영상.구역들()) {
             if ((구역.깃발() & 2) == 0 || 구역.Grutte() == 0) {
                 continue;
             }
-            int 첫쪽 = 구역.주소() / 쪽관리자.쪽크기;
-            int 끝쪽 = (구역.주소() + 구역.Grutte() + 쪽관리자.쪽크기 - 1) / 쪽관리자.쪽크기;
+            int 첫쪽 = 구역.Adres() / 쪽관리자.쪽크기;
+            int 끝쪽 = (구역.Adres() + 구역.Grutte() + 쪽관리자.쪽크기 - 1) / 쪽관리자.쪽크기;
             for (int 번호 = 첫쪽; 번호 < 끝쪽; 번호++) {
-                int 주소 = 번호 * 쪽관리자.쪽크기;
+                int Adres = 번호 * 쪽관리자.쪽크기;
                 try {
-                    쪽관리.바이트읽기(현재과정.주소공간(), 주소);
-                    쪽관리.범위개인쓰기(현재과정.주소공간(), 주소, 쪽관리자.쪽크기);
+                    쪽관리.바이트읽기(현재과정.주소공간(), Adres);
+                    쪽관리.범위개인쓰기(현재과정.주소공간(), Adres, 쪽관리자.쪽크기);
                 } catch (IllegalStateException Flater) {
-                    쪽관리.쪽연결(현재과정.주소공간(), 주소, true);
+                    쪽관리.쪽연결(현재과정.주소공간(), Adres, true);
                 }
             }
             for (int 번호 = 0; 번호 < 구역.Grutte(); 번호++) {
-                byte 값 = 구역.종류() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
-                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.주소() + 번호, 값);
+                byte Wearde = 구역.종류() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
+                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.Adres() + 번호, Wearde);
             }
         }
-        현재과정.실행문맥설정(영상.시작주소(), 인자, 환경);
+        현재과정.실행문맥설정(영상.시작주소(), 인자, fermidden);
         현재과정.파일서술자().실행시닫기();
         return 0;
     }

@@ -21,7 +21,7 @@ public final class cihaz_VALUE {
     public static native void Hazırla_istifadəçi_proqram();
     public static native void istifadəçi_təmizləmək_TOC();
     public static native int icra_istifadəçi_proqram(int daxiletmə_ünvan, int 스택주소);
-    public static native int 밀리초();
+    public static native int millisaniyə();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

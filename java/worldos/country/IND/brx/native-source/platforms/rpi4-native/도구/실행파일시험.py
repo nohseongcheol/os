@@ -13,13 +13,13 @@ def 리눅스예제(결과자료):
         subprocess.check_call(['clang', '--target=aarch64-linux-gnu', '-mcpu=cortex-a72',
             '-ffreestanding', '-fno-builtin', '-fno-stack-protector', '-fno-pic',
             '-fno-unwind-tables', '-fno-asynchronous-unwind-tables', '-O2',
-            '-c', str(기준/'예제/리눅스ABI'/원본자료), '-o', str(결과자료/मुं)])
+            '-c', str(기준/'बिदिन्थि/리눅스ABI'/원본자료), '-o', str(결과자료/मुं)])
     실행가능파일 = 결과자료/'리눅스인사'
     subprocess.check_call(['aarch64-linux-gnu-ld', '-static', '-z', 'max-page-size=4096',
         '-Ttext-segment=0x02000000', '-s', '-o', str(실행가능파일), str(결과자료/'start.o'), str(결과자료/'hello.o')])
-    내용 = 실행가능파일.read_bytes()
-    assert len(내용) <= 16384 and 내용[:7] == b'\x7fELF\x02\x01\x01'
-    assert struct.unpack_from('<HH', 내용, 16) == (2, 183) and b'JKOROS\0' not in 내용
+    थानाय_आयदा = 실행가능파일.read_bytes()
+    assert len(थानाय_आयदा) <= 16384 and थानाय_आयदा[:7] == b'\x7fELF\x02\x01\x01'
+    assert struct.unpack_from('<HH', थानाय_आयदा, 16) == (2, 183) and b'JKOROS\0' not in थानाय_आयदा
     예상결과 = 'LINUX ARM64 ELF PASS\n한글인수\n'
     비교기준 = subprocess.check_output(['qemu-aarch64', str(실행가능파일), '한글인수'], cwd=str(결과자료)).decode()
     assert 비교기준 == 예상결과, 비교기준
@@ -32,14 +32,14 @@ def 시작():
     결과자료.mkdir(parents=True, exist_ok=True)
     (결과자료/'report.json').write_text('{"passed": false}\n')
     실행가능파일, 예상결과 = 리눅스예제(결과자료)
-    결과 = subprocess.check_output(['python3', str(기준/'도구/파일실행.py'), '--linux', str(실행가능파일), '한글인수']).decode().replace('\r\n', '\n')
-    assert 예상결과+'exit 0' in 결과, 결과
-    (결과자료/'serial.log').write_text(결과)
+    फिथाय = subprocess.check_output(['python3', str(기준/'도구/파일실행.py'), '--linux', str(실행가능파일), '한글인수']).decode().replace('\r\n', '\n')
+    assert 예상결과+'exit 0' in फिथाय, फिथाय
+    (결과자료/'serial.log').write_text(फिथाय)
     원본=실행가능파일.read_bytes()
     프로그램머리변위=struct.unpack_from('<Q',원본,32)[0]
-    for मुं,변위,형식지정,값 in [('wrong-cpu',18,'H',62),('pie',16,'H',3),
+    for मुं,변위,형식지정,बेसेन in [('wrong-cpu',18,'H',62),('pie',16,'H',3),
             ('write-execute',프로그램머리변위+4,'I',7),('kernel-address',프로그램머리변위+16,'Q',0x400000)]:
-        잘못된자료=bytearray(원본);struct.pack_into('<'+형식지정,잘못된자료,변위,값)
+        잘못된자료=bytearray(원본);struct.pack_into('<'+형식지정,잘못된자료,변위,बेसेन)
         경로=결과자료/मुं;경로.write_bytes(잘못된자료)
         거부결과=subprocess.run(['python3',str(기준/'도구/파일실행.py'),'--linux',str(경로)],stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
         assert 거부결과.returncode==1 and b'exit -8' in 거부결과.stdout,(मुं,거부결과.stdout)

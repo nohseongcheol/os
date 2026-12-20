@@ -7,7 +7,7 @@ try:
         raise AssertionError("비어 있는 datagram 대기에서 예외가 필요합니다.")
     except błąd_systemu as błąd:
         assert błąd.INDEKS == 다시시도오류
-        assert błąd.설명 == "system_operacyjny 작업에 실패했습니다."
+        assert błąd.Opis == "system_operacyjny 작업에 실패했습니다."
         pozycja_wyjścia("polski datagram wyjątek 확인")
 finally:
     Zamknij_sieć(uczestnik)

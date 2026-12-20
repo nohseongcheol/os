@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""нақты_деректер RFB 클라이언트로 QEMU 창의 한글/Кілт_мән/클립보드/마우스와 화면 전송을 검사한다."""
+"""нақты_деректер RFB 클라이언트로 QEMU 창의 한글/Кілт_мән/클립보드/마우스와 бейнебет 전송을 검사한다."""
 import hashlib
 import json
 import re
@@ -61,7 +61,7 @@ def Орындау_2():
             까지('한글 읽'.encode(),жылжыту_мән_450fc799); 까지(b'jkoros-native> ',жылжыту_мән_450fc799)
             жылжыту_мән_450fc799=len(대화기록); 글자입력('help ko\n')
             까지('한/영 Кілт_мән, Shift+Space 또는 F9'.encode(),жылжыту_мән_450fc799); 까지(b'jkoros-native> ',жылжыту_мән_450fc799)
-            жылжыту_мән_450fc799=len(대화기록); 글자입력('clear\necho "VNC 한글 입력 😀"\n'); 까지('VNC 한글 입력 😀\r\n'.encode(),жылжыту_мән_450fc799)
+            жылжыту_мән_450fc799=len(대화기록); 글자입력('clear\necho "VNC 한글 Кіріс 😀"\n'); 까지('VNC 한글 Кіріс 😀\r\n'.encode(),жылжыту_мән_450fc799)
             жылжыту_мән_450fc799=len(대화기록); 누름값(0xffe3); 누름값(ord('u')); 누름값(ord('u'),False); 누름값(0xffe3,False); 글자입력('echo CONTROL_OK\n'); 까지(b'\r\nCONTROL_OK\r\n',жылжыту_мән_450fc799)
             # A shared clipboard is not a paste command. Require explicit Ctrl+Shift+V.
             аралық_сақтағыш_мән='echo "қою_мән 완료"\n'.encode(); жылжыту_мән_450fc799=len(대화기록)

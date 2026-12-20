@@ -20,10 +20,10 @@ public final class sistem_çağrısı {
     public static void Yazma(RandomAccessFile dosya, byte[] veri) throws IOException {
         dosya.write(veri);
     }
-    public static void seek(RandomAccessFile dosya, long konum) throws IOException {
+    public static void dosyaKonumunuAyarla(RandomAccessFile dosya, long konum) throws IOException {
         dosya.seek(konum);
     }
-    public static void sync(RandomAccessFile dosya) throws IOException {
+    public static void dosyayıEşitle(RandomAccessFile dosya) throws IOException {
         dosya.getFD().sync();
     }
     public static void Kapat(RandomAccessFile dosya) throws IOException {
@@ -35,10 +35,10 @@ public final class sistem_çağrısı {
     public static long Boyut(String yol) throws IOException {
         return Files.size(Paths.get(yol));
     }
-    public static Socket Bağlan(String address, int bağlantıNoktasıNumarası) throws IOException {
-        return new Socket(address, bağlantıNoktasıNumarası);
+    public static Socket Bağlan(String ağAdresi, int bağlantıNoktasıNumarası) throws IOException {
+        return new Socket(ağAdresi, bağlantıNoktasıNumarası);
     }
-    public static DatagramSocket datagram(int bağlantıNoktasıNumarası) throws SocketException {
+    public static DatagramSocket veriBirimiSoketiAç(int bağlantıNoktasıNumarası) throws SocketException {
         return new DatagramSocket(bağlantıNoktasıNumarası);
     }
     public static Thread yürütmeİşParçacığı(Runnable Eylem) {

@@ -72,11 +72,11 @@ def ચલાવો_2():
             શેલ('echo recovered | wc -c','10\n')
             શેલ("python -c 'import jkoros; print(jkoros.read("+'"/작업/એપ્લિકેશન_f5044b9b.txt"'+"))'",'456','exit 0')
             શેલ('cd /; javac Hello.java','Compiled:','exit 0')
-            શેલ('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in ફાઈલ('/작업/자바.txt')
+            શેલ('java Hello > /작업/જાવા.txt'); assert '안녕하세요'.encode() in ફાઈલ('/작업/જાવા.txt')
             શેલ('cd 작업; echo "echo script > 실행결과" > આદેશ.sh; echo "false || echo recovered >> 실행결과" >> આદેશ.sh; sh આદેશ.sh')
             assert ફાઈલ('실행결과')==b'script\nrecovered\n'
             શેલ('rm 실행결과; echo "exit 7" > પ્રસ્થાન_એપ્લિકેશન.sh; sh પ્રસ્થાન_એપ્લિકેશન.sh; echo $?','7\n')
-            શેલ('rm પ્રસ્થાન_એપ્લિકેશન.sh આદેશ.sh એપ્લિકેશન_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            શેલ('rm પ્રસ્થાન_એપ્લિકેશન.sh આદેશ.sh એપ્લિકેશન_f5044b9b.txt જાવા.txt 인사.txt; cd /; rmdir 작업')
             માન્યતા_અહેવાલ['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             શેલ('echo history-proof','history-proof')
             પરિમાણ=મોકલો(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert પરિમાણ.count('history-proof')>=2, પરિમાણ

@@ -51,5 +51,762 @@
     "etymology_review": "pending",
     "whole_roles": 1128,
     "pending_roles": 2510
+  },
+  "residual_names": {
+    "global_roles": {
+      "거리": "ibanga",
+      "까닭": "umsuka",
+      "높이": "ukuphakama",
+      "둘": "bili",
+      "색": "Umbala",
+      "오른쪽": "kwesokudla",
+      "왼쪽": "kwesokunxele",
+      "초": "isekhondi",
+      "하나": "nye",
+      "가운데": "phakathi",
+      "나누기": "uphawu_lokwahlukanisa_oluwugqinsi",
+      "넷째": "okwesine",
+      "다섯째": "okwesihlanu",
+      "더하기": "hlanganisa",
+      "둘째": "okwesibili",
+      "뜻": "umqondo",
+      "빼기": "uphawu_lokususa_oluwugqinsi",
+      "사각형": "unxande",
+      "설명": "Ukulanda",
+      "셋째": "okwesithathu",
+      "속도": "ijubane",
+      "시간": "inkathi",
+      "예제": "umzekelo",
+      "접두": "isiqalo",
+      "첫째": "okokuqala",
+      "환경": "inhlalo",
+      "test_낱말": "test_igama",
+      "test_언어": "test_izilimi",
+      "간격": "Isikhala",
+      "거짓": "Amanga",
+      "계속": "Qhubeka",
+      "깊이": "Ukujula",
+      "너비": "Ububanzi",
+      "다음": "Okulandelayo",
+      "뒤로": "Emuva",
+      "방향": "Indlela",
+      "새라이브러리": "Umtapo_wolwazi_Omusha",
+      "성공": "Impumelelo",
+      "수정": "Lungisa",
+      "아래": "Ezansi",
+      "위": "Phezulu",
+      "위치": "Isimo",
+      "입력": "Umfakela",
+      "자바": "Java",
+      "참": "Kuyiqiniso",
+      "최대": "Okukhulu",
+      "최소": "Okuncane",
+      "통신": "Ukuxoxisana",
+      "특수": "Okukhethiwe",
+      "파이썬": "Python",
+      "판번호": "Inguqulo",
+      "표": "Itafula",
+      "플래그": "Aamafulegi",
+      "합": "Inani"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "phakathi",
+      "plm/56139/zul-000"
+    ],
+    "간격": [
+      "Isikhala",
+      "ui/libreoffice/e94cca7ab8b39a8e"
+    ],
+    "거리": [
+      "ibanga",
+      "wikt/distance"
+    ],
+    "거짓": [
+      "Amanga",
+      "ui/libreoffice/6b1ce6e34b2305b9"
+    ],
+    "계속": [
+      "Qhubeka",
+      "commonvoice/zu/pages/contribute/common.ftl#continue"
+    ],
+    "글쇠판": [
+      "ikhibhodi",
+      "cldr/keyboard"
+    ],
+    "기계": [
+      "umshini",
+      "wikt-native/Zulu",
+      {
+        "entry_language": "Zulu",
+        "form": "machine",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "깊이": [
+      "Ukujula",
+      "ui/libreoffice/81f12a100b2e348a"
+    ],
+    "까닭": [
+      "umsuka",
+      "wikt/cause"
+    ],
+    "나누기": [
+      "uphawu lokwahlukanisa oluwugqinsi",
+      "cldr/annotation-➗"
+    ],
+    "너비": [
+      "Ububanzi",
+      "ui/libreoffice/dc80f64ce14149bb"
+    ],
+    "넷째": [
+      "okwesine",
+      "number-tables/zulu.htm"
+    ],
+    "높이": [
+      "ukuphakama",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "okwesihlanu",
+      "number-tables/zulu.htm"
+    ],
+    "다음": [
+      "Okulandelayo",
+      "commonvoice/zu/pages/demo.ftl#card-button-next"
+    ],
+    "단추": [
+      "inkinobho",
+      "wikt/button"
+    ],
+    "닫기": [
+      "Vala",
+      "ui/nautilus/7034d1f8cb1ea033"
+    ],
+    "더하기": [
+      "hlanganisa",
+      "cldr/annotation-➕"
+    ],
+    "둘": [
+      "bili",
+      "wikt/two",
+      {
+        "entry_language_code": "zu",
+        "form": "*-bàdɪ́",
+        "language": "bnt-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "okwesibili",
+      "number-tables/zulu.htm"
+    ],
+    "뒤로": [
+      "Emuva",
+      "commonvoice/zu/pages/demo.ftl#card-button-back"
+    ],
+    "뜻": [
+      "umqondo",
+      "wikt-native/Zulu"
+    ],
+    "마침": [
+      "Qeda",
+      "ui/libreoffice/7fd4c35f8df13346"
+    ],
+    "방향": [
+      "Indlela",
+      "ui/libreoffice/10083f0d7768a0dd"
+    ],
+    "보내기": [
+      "Thumela",
+      "ui/libreoffice/1bac23feaf43a440"
+    ],
+    "빼기": [
+      "uphawu lokususa oluwugqinsi",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "unxande",
+      "wikt-native/Zulu"
+    ],
+    "새라이브러리": [
+      "Umtapo wolwazi Omusha",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "색": [
+      "Umbala",
+      "wd/Q1075"
+    ],
+    "선택사항": [
+      "Izinketho",
+      "ui/libreoffice/29c4cb07d8bf5f46"
+    ],
+    "설명": [
+      "Ukulanda",
+      "ui/nautilus/e12d1cce9c3a0ac3"
+    ],
+    "성공": [
+      "Impumelelo",
+      "commonvoice/zu/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "okwesithathu",
+      "number-tables/zulu.htm"
+    ],
+    "속도": [
+      "ijubane",
+      "wikt-native/Zulu"
+    ],
+    "수정": [
+      "Lungisa",
+      "ui/libreoffice/e7f16165711fa81c"
+    ],
+    "시간": [
+      "inkathi",
+      "plm/28534963/zul-000"
+    ],
+    "아래": [
+      "Ezansi",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "연결": [
+      "Xhumanisa",
+      "ui/nautilus/bfdc4be015b68425"
+    ],
+    "열기": [
+      "Vula",
+      "ui/nautilus/d704d29068fbb8ba"
+    ],
+    "예제": [
+      "umzekelo",
+      "wikt-native/Zulu"
+    ],
+    "오류": [
+      "Iphutha",
+      "ui/libreoffice/b50a6e41412bb184"
+    ],
+    "오른쪽": [
+      "kwesokudla",
+      "panlex/207/zul-000/199"
+    ],
+    "왼쪽": [
+      "kwesokunxele",
+      "panlex/207/zul-000/200"
+    ],
+    "위": [
+      "Phezulu",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "위치": [
+      "Isimo",
+      "ui/libreoffice/eeb059cb9a8c43fc"
+    ],
+    "입력": [
+      "Umfakela",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "isiqalo",
+      "wikt-native/Zulu"
+    ],
+    "중지": [
+      "Ima",
+      "ui/nautilus/4efdc7308a32ade8"
+    ],
+    "참": [
+      "Kuyiqiniso",
+      "ui/libreoffice/9f9fa95c9ef33971"
+    ],
+    "첫째": [
+      "okokuqala",
+      "number-tables/zulu.htm"
+    ],
+    "초": [
+      "isekhondi",
+      "cldr/duration-second",
+      {
+        "entry_language_code": "zu",
+        "form": "second",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "최대": [
+      "Okukhulu",
+      "ui/libreoffice/d9b6bb85e0bebf57"
+    ],
+    "최소": [
+      "Okuncane",
+      "ui/libreoffice/5ff2eba703adde53"
+    ],
+    "통신": [
+      "Ukuxoxisana",
+      "ui/libreoffice/38d789ae55867e43"
+    ],
+    "특수": [
+      "Okukhethiwe",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Inguqulo",
+      "commonvoice/zu/pages/datasets.ftl#dataset-version"
+    ],
+    "표": [
+      "Itafula",
+      "ui/libreoffice/976fe587f6e22673"
+    ],
+    "플래그": [
+      "Aamafulegi",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "하나": [
+      "nye",
+      "wikt/one",
+      {
+        "entry_language_code": "zu",
+        "form": "*-mòì",
+        "language": "bnt-pro",
+        "relation": "inherited"
+      }
+    ],
+    "합": [
+      "Inani",
+      "ui/libreoffice/7c479273f4bb9e78"
+    ],
+    "환경": [
+      "inhlalo",
+      "wikt-native/Zulu"
+    ]
+  },
+  "dictionary_sources": {
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/e94cca7ab8b39a8e": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "ui/libreoffice/6b1ce6e34b2305b9": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_FALSE",
+      "korean": "거짓",
+      "msgid": "False",
+      "roles": [
+        "거짓"
+      ]
+    },
+    "commonvoice/zu/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/zu/pages/contribute/common.ftl"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/Zulu/umshini": {
+      "url": "https://en.wiktionary.org/wiki/umshini#Zulu",
+      "language": "zu"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/libreoffice/81f12a100b2e348a": {
+      "component": "svx",
+      "context": "extrustiondepthdialog|label2",
+      "korean": "깊이",
+      "msgid": "Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "ui/libreoffice/dc80f64ce14149bb": {
+      "component": "svx",
+      "context": "compressgraphicdialog|label3",
+      "korean": "너비:",
+      "msgid": "Width:",
+      "roles": [
+        "너비"
+      ]
+    },
+    "number-tables/zulu.htm": {
+      "language": "Zulu",
+      "sha256": "63486f115959b7d99f9e4166a6cc2c52ce3c9de40ba498d000e31682de388ea7",
+      "url": "https://www.omniglot.com/language/numbers/zulu.htm"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "commonvoice/zu/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/zu/pages/demo.ftl"
+    },
+    "wikt/button": {
+      "url": "https://en.wiktionary.org/wiki/button#English"
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/7034d1f8cb1ea033": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기(_C)",
+      "msgid": "_Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "commonvoice/zu/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/zu/pages/demo.ftl"
+    },
+    "wikt-native/Zulu/umqondo": {
+      "url": "https://en.wiktionary.org/wiki/umqondo#Zulu",
+      "language": "zu"
+    },
+    "ui/libreoffice/7fd4c35f8df13346": {
+      "component": "svx",
+      "context": "RID_SVXSTR_RECOVERYONLY_FINISH",
+      "korean": "마침(~F)",
+      "msgid": "~Finish",
+      "roles": [
+        "마침"
+      ]
+    },
+    "ui/libreoffice/10083f0d7768a0dd": {
+      "component": "sc",
+      "context": "filldlg|label1",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "ui/libreoffice/1bac23feaf43a440": {
+      "component": "sfx2",
+      "context": "STR_PDF_EXPORT_SEND",
+      "korean": "보내기",
+      "msgid": "Send",
+      "roles": [
+        "보내기"
+      ]
+    },
+    "wikt-native/Zulu/unxande": {
+      "url": "https://en.wiktionary.org/wiki/unxande#Zulu",
+      "language": "zu"
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/libreoffice/29c4cb07d8bf5f46": {
+      "component": "sfx2",
+      "context": "STR_GID_OPTIONS",
+      "korean": "선택사항",
+      "msgid": "Options",
+      "roles": [
+        "선택사항"
+      ]
+    },
+    "ui/nautilus/e12d1cce9c3a0ac3": {
+      "component": "po",
+      "context": "",
+      "korean": "설명",
+      "msgid": "Description",
+      "roles": [
+        "설명"
+      ]
+    },
+    "commonvoice/zu/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/zu/pages/contribute/common.ftl"
+    },
+    "wikt-native/Zulu/ijubane": {
+      "url": "https://en.wiktionary.org/wiki/ijubane#Zulu",
+      "language": "zu"
+    },
+    "ui/libreoffice/e7f16165711fa81c": {
+      "component": "sfx2",
+      "context": "STR_GID_MODIFY",
+      "korean": "수정",
+      "msgid": "Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/nautilus/bfdc4be015b68425": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_C)",
+      "msgid": "_Connect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/nautilus/d704d29068fbb8ba": {
+      "component": "po",
+      "context": "",
+      "korean": "열기",
+      "msgid": "Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt-native/Zulu/umzekelo": {
+      "url": "https://en.wiktionary.org/wiki/umzekelo#Zulu",
+      "language": "zu"
+    },
+    "ui/libreoffice/b50a6e41412bb184": {
+      "component": "vcl",
+      "context": "SV_MSGBOX_ERROR",
+      "korean": "오류",
+      "msgid": "Error",
+      "roles": [
+        "오류"
+      ]
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/libreoffice/eeb059cb9a8c43fc": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "위치",
+      "msgid": "Position",
+      "roles": [
+        "위치"
+      ]
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Zulu/isiqalo": {
+      "url": "https://en.wiktionary.org/wiki/isiqalo#Zulu",
+      "language": "zu"
+    },
+    "ui/nautilus/4efdc7308a32ade8": {
+      "component": "po",
+      "context": "",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "ui/libreoffice/9f9fa95c9ef33971": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_TRUE",
+      "korean": "참",
+      "msgid": "True",
+      "roles": [
+        "참"
+      ]
+    },
+    "ui/libreoffice/d9b6bb85e0bebf57": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최대",
+      "msgid": "Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "ui/libreoffice/5ff2eba703adde53": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최소",
+      "msgid": "Minimum",
+      "roles": [
+        "최소"
+      ]
+    },
+    "ui/libreoffice/38d789ae55867e43": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_COMMUNICATION",
+      "korean": "통신",
+      "msgid": "Communication",
+      "roles": [
+        "통신"
+      ]
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "commonvoice/zu/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/zu/pages/datasets.ftl"
+    },
+    "ui/libreoffice/976fe587f6e22673": {
+      "component": "svx",
+      "context": "RID_RSC_TABWIN_PREFIX",
+      "korean": "표",
+      "msgid": "Table",
+      "roles": [
+        "표"
+      ]
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "ui/libreoffice/7c479273f4bb9e78": {
+      "component": "sc",
+      "context": "consolidatedialog|func",
+      "korean": "합",
+      "msgid": "Sum",
+      "roles": [
+        "합"
+      ]
+    },
+    "wikt-native/Zulu/inhlalo": {
+      "url": "https://en.wiktionary.org/wiki/inhlalo#Zulu",
+      "language": "zu"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_igama",
+      "subject_role": "단어",
+      "attestation": [
+        "igama",
+        "wikt-native/Zulu"
+      ],
+      "sources": {
+        "wikt-native/Zulu/igama": {
+          "url": "https://en.wiktionary.org/wiki/igama#Zulu",
+          "language": "zu"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_izilimi",
+      "subject_role": "언어",
+      "attestation": [
+        "izilimi",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

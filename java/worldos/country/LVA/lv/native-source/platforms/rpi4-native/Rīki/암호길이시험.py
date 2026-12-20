@@ -28,8 +28,8 @@ def Palaist():
             def rakstīšana_Iestatījumi(dati):
                 Iestatījumi_Fails.write_text(json.dumps(dati, ensure_ascii=False) + '\n')
                 Iestatījumi_Fails.chmod(0o600)
-            def verificēt_Iestatījumi(čaula, 화면):
-                rakstīšana_Iestatījumi({'user': 'user', 'ssh_password': čaula, 'vnc_password': 화면})
+            def verificēt_Iestatījumi(čaula, ekrāns):
+                rakstīšana_Iestatījumi({'user': 'user', 'ssh_password': čaula, 'vnc_password': ekrāns})
                 원본 = Iestatījumi_Fails.read_bytes()
                 Sagatavot(시험터)
                 assert Iestatījumi_Fails.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def Palaist():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (Iestatījumi_ceļš / 'Profils.h').stat().st_mode & 0o777 == 0o600
-            for čaula, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for čaula, ekrāns in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                verificēt_Iestatījumi(čaula, 화면)
+                verificēt_Iestatījumi(čaula, ekrāns)
             ziņot_VALUE['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for mainīt_VALUE, ievade_VALUE in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,9 +61,9 @@ def Palaist():
             def Izpildīt_komanda(Parametri, LOG_RECORD):
                 subprocess.run(list(map(str, Parametri)), cwd=str(Project_sakne), stdout=LOG_RECORD,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for Nosaukums, čaula, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for Nosaukums, čaula, ekrāns in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + Nosaukums, flush=True)
-                verificēt_Iestatījumi(čaula, 화면)
+                verificēt_Iestatījumi(čaula, ekrāns)
                 mērs = Izvade / Nosaukums
                 mērs.mkdir(exist_ok=True)
                 with (mērs / 'build.log').open('wb') as LOG_RECORD:

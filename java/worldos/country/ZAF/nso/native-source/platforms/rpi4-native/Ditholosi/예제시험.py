@@ -16,7 +16,7 @@ from 예제되돌림서버 import 되돌림서버
 from phethagatša_taelo import 기준
 
 
-def test_언어(Polelo,되돌림서버항목,결과자료):
+def test_polelo(Polelo,되돌림서버항목,결과자료):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));파일전송접속번호=임시자원.getsockname()[1]
     tiragalo_a7054519=subprocess.Popen(['python3',str(기준/'Ditholosi/phethagatša_taelo.py'),'--desktop','--network','--port','0','--ftp-port',str(파일전송접속번호)],
@@ -107,13 +107,13 @@ def test_언어(Polelo,되돌림서버항목,결과자료):
         elif Polelo=='c':
             for Leina,전달값,예상결과 in [('출력','', 'C 출력: 안녕하세요 😀'),('Faele','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.전문접속번호),'C 네트워크 kgonthiša: UDP 한글')]:
-                phethagatša_taelo('cc '+Leina+'예제.c -o phethagatša_taelo','Compiled native ARM64 ELF:')
+                phethagatša_taelo('cc '+Leina+'Mohlala.c -o phethagatša_taelo','Compiled native ARM64 ELF:')
                 phethagatša_taelo('./phethagatša_taelo'+전달값,예상결과)
             phethagatša_taelo('cc 그래픽예제.c -o phethagatša_taelo','Compiled native ARM64 ELF:');그림명령='./phethagatša_taelo'
         else:
             for Leina,전달값,예상결과 in [('출력','','PYTHON 출력: 안녕하세요 😀'),('Faele','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.전문접속번호),'PYTHON 네트워크 kgonthiša: UDP 한글')]:
-                phethagatša_taelo('python '+Leina+'예제.py'+전달값,예상결과)
+                phethagatša_taelo('python '+Leina+'Mohlala.py'+전달값,예상결과)
             그림명령='python 그래픽예제.py'
         Thomišo_sethalwa=Thomišo_E_Šetšego(그림명령)
         Sengwalwa=수신하기('그림을 확인한 Morago_boleng Enter를 누르세요.\r\n'.encode(),Thomišo_sethalwa)
@@ -130,7 +130,7 @@ def test_언어(Polelo,되돌림서버항목,결과자료):
         assert 'exit 0' in 수신하기(b'jkoros-native> ',Thomišo_sethalwa)
         if Polelo=='java':
             Thomišo_lefastere=Thomišo_E_Šetšego('java 창예제')
-            수신하기('GUI 예제 Lokišetša: 창예제'.encode(),Thomišo_lefastere)
+            수신하기('GUI Mohlala Lokišetša: 창예제'.encode(),Thomišo_lefastere)
             def klika_boleng(가로,세로):
                 for konope in (1,0):klaente.sendall(struct.pack('>BBHH',5,konope,가로,세로))
             time.sleep(.3)
@@ -176,7 +176,7 @@ def Diriša():
     try:
         with 되돌림서버() as 되돌림서버항목:
             for Polelo in ('java','c','python'):
-                test_언어(Polelo,되돌림서버항목,결과자료);tiišetšo_pego['languages'].append(Polelo)
+                test_polelo(Polelo,되돌림서버항목,결과자료);tiišetšo_pego['languages'].append(Polelo)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert 되돌림서버항목.수신됨==[(legoro_boleng,data.encode()) for legoro_boleng,data in 예상결과],되돌림서버항목.수신됨
             tiišetšo_pego['host_network_payloads']=[{'protocol':legoro_boleng,'text':data.decode()} for legoro_boleng,data in 되돌림서버항목.수신됨]

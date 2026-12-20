@@ -43,8 +43,8 @@ def Ekzekuto():
                 if time.monotonic() > mbaroj_OFFSET or Proçes.poll() is not None:
                     raise AssertionError('UART timeout/exit: ' + të_dhëna.decode('utf-8', 'replace'))
                 for 누름값, _ in përzgjedhësi.select(.1):
-                    조각 = 누름값.fileobj.read(4096)
-                    if 조각: të_dhëna.extend(조각); 대화기록.extend(조각)
+                    thyez = 누름값.fileobj.read(4096)
+                    if thyez: të_dhëna.extend(thyez); 대화기록.extend(thyez)
                 if b'PANIC:' in të_dhëna or b'FAIL ' in të_dhëna: raise AssertionError(të_dhëna)
             return të_dhëna.decode('utf-8', 'replace').replace('\r\n', '\n')
         def pasues(linjë):
@@ -84,7 +84,7 @@ def Ekzekuto():
             Teksti = pasues('./인사.jar 세상')
             assert 'JAR zbatoj_komandë: 세상' in Teksti and 'exit 0' in Teksti, Teksti
             miratim_raport['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct të_dhëna { int 수; double 비율; };\nint SUM_VALUE(int n) { return n ? n + SUM_VALUE(n-1) : 0; }\nint main(void) { struct të_dhëna VALUE = {SUM_VALUE(10), 1.25}; if (VALUE.수 != 55 || VALUE.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = hap_skedar("cc.txt", lexoj_shkruaj | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; shkruaj_skedar_të_dhëna(문서, 인사, sizeof(인사)-1); mbyll_skedar(문서); shkruaj_skedar_të_dhëna(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct të_dhëna { int 수; double 비율; };\nint SUM_VALUE(int n) { return n ? n + SUM_VALUE(n-1) : 0; }\nint main(void) { struct të_dhëna VALUE = {SUM_VALUE(10), 1.25}; if (VALUE.수 != 55 || VALUE.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int dokumentimi = hap_skedar("cc.txt", lexoj_shkruaj | 없으면만들기 | 내용비우기, 0600); if (dokumentimi < 0) return 1; shkruaj_skedar_të_dhëna(dokumentimi, 인사, sizeof(인사)-1); mbyll_skedar(dokumentimi); shkruaj_skedar_të_dhëna(1, 인사, sizeof(인사)-1); return 0; }\n'
             skedar_transferim_lidhje.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             Teksti = pasues('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in Teksti and 'exit 0' in Teksti, Teksti
             Teksti = pasues('run 한글.elf'); assert 'CC NATIVE PASS' in Teksti and 'exit 0' in Teksti, Teksti
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] BURIMI = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<BURIMI.length;i++) if (Lidhu.getInputStream().read() != (BURIMI[i]&255)) throw new RuntimeException("TCP mismatch");
  Lidhu.close();
- DatagramSocket 종단 = 한국어.자체.통신.Hap(0); 한국어.자체.통신.TIMEOUT(종단, 500);
- 한국어.자체.통신.dërgoj(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!한국어.자체.통신.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket 종단 = 한국어.자체.Komunikimi.Hap(0); 한국어.자체.Komunikimi.TIMEOUT(종단, 500);
+ 한국어.자체.Komunikimi.dërgoj(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!한국어.자체.Komunikimi.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  종단.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(Project_rrënjë/'build/java-library/classes'),'-d',str(llogaritje_të_dhëna),str(통신원문)])
@@ -191,8 +191,8 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             print('PASS native ARM64 TCP/FTP upload, download, Unicode, failed overwrite preservation')
         finally:
             for 누름값,_ in përzgjedhësi.select(0):
-                조각=누름값.fileobj.read(65536)
-                if 조각: 대화기록.extend(조각)
+                thyez=누름값.fileobj.read(65536)
+                if thyez: 대화기록.extend(thyez)
             urë.pezulloj_ngjarje.set()
             Proçes.terminate()
             try: Proçes.wait(timeout=5)

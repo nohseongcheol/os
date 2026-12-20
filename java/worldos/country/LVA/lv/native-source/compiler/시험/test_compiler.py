@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.Direktorijs_VALUE = Path(self.임시.name)
 
-    def kompilēt_avots(self, AVOTS, Pievienot_ievade=None, 성공=True, mērķis='linux', 내보냄=None):
+    def kompilēt_avots(self, AVOTS, Pievienot_ievade=None, veiksme=True, mērķis='linux', 내보냄=None):
         ceļš_Saraksts = []
         for Nosaukums, Saturs_VALUE in dict({'시험': AVOTS}, **(Pievienot_ievade or {})).items():
             CEĻŠ = self.Direktorijs_VALUE / (Nosaukums + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: Komanda += ['--export', 내보냄]
         mērs = subprocess.run(Komanda + ceļš_Saraksts,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if veiksme:
             self.assertEqual(mērs.returncode, 0, mērs.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(mērs.returncode, 0)
@@ -42,7 +42,7 @@ class 네이티브시험(unittest.TestCase):
                        [str(CEĻŠ) for CEĻŠ in self.Direktorijs_VALUE.glob('*.java')], check=True, timeout=30)
         기대 = subprocess.run(['java', '-cp', str(self.Direktorijs_VALUE), 'viesot'], timeout=5).returncode
         faktisks_dati = self.실행결과()
-        self.assertGreaterEqual(faktisks_dati, 0, '신호로 종료됨 (샌드박스의 32비트 syscall 제한 여부 verificēt)')
+        self.assertGreaterEqual(faktisks_dati, 0, '신호로 종료됨 (샌드박스의 32비트 syscall Robeža 여부 verificēt)')
         self.assertEqual(faktisks_dati, 기대)
 
     def test_정수연산과이동(self):
@@ -131,9 +131,9 @@ class 네이티브시험(unittest.TestCase):
 
     def test_wide지역변수(self):
         deklarācija = '\n'.join('int VALUE{} = {};'.format(INDEX, INDEX) for INDEX in range(270))
-        덧셈 = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
+        saskaitīšana = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
         self.자바대조('public class 시험 { public static int Palaist() {' + deklarācija +
-                    'VALUE_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'VALUE269 += 300; return (' + saskaitīšana + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for pamatteksts_VALUE in 경우들:
             with self.subTest(pamatteksts_VALUE=pamatteksts_VALUE):
-                self.kompilēt_avots('public class 시험 { ' + pamatteksts_VALUE + ' }', 성공=False)
+                self.kompilēt_avots('public class 시험 { ' + pamatteksts_VALUE + ' }', veiksme=False)
 
     def test_실패시기존출력보존(self):
         Izvade = self.Direktorijs_VALUE / 'native'
         Izvade.write_bytes(b'original-output')
-        self.kompilēt_avots('public class 시험 { public static int Palaist() { return missing; } }', 성공=False)
+        self.kompilēt_avots('public class 시험 { public static int Palaist() { return missing; } }', veiksme=False)
         self.assertEqual(Izvade.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.Direktorijs_VALUE / 'native')]))
         # lietotājs ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.kompilēt_avots('public class 시험 { public static int Palaist() { return ierīce_VALUE.포트읽기(1); } }',
-                    {'ierīce_VALUE': 'public class ierīce_VALUE { public static native int 포트읽기(int VALUE); }'}, 성공=False, mērķis='user')
+                    {'ierīce_VALUE': 'public class ierīce_VALUE { public static native int 포트읽기(int VALUE); }'}, veiksme=False, mērķis='user')
 
     def test_내보내기검증(self):
         AVOTS = 'public class 시험 { public static int Palaist() { return 0; } static int 호출(int VALUE) { return VALUE; } }'
         self.kompilēt_avots(AVOTS, mērķis='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.Direktorijs_VALUE / 'native')]))
-        self.kompilēt_avots(AVOTS, 성공=False, 내보냄='bad;name=시험.호출')
-        self.kompilēt_avots(AVOTS, 성공=False, 내보냄='missing=시험.없음')
+        self.kompilēt_avots(AVOTS, veiksme=False, 내보냄='bad;name=시험.호출')
+        self.kompilēt_avots(AVOTS, veiksme=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

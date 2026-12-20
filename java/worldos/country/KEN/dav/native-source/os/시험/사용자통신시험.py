@@ -44,7 +44,7 @@ class 가상기계:
             self.감시.sendall(b'cont\n')
             self.기다림('jkoros> ')
         except BaseException:
-            self.닫기()
+            self.Funga()
             raise
 
     def 기다림(self, 문구, 시작=0, 제한=15):
@@ -69,7 +69,7 @@ class 가상기계:
         assert 'PANIC' not in 결과, 결과
         return 결과
 
-    def 닫기(self):
+    def Funga(self):
         self.직렬.close()
         self.감시.close()
         if self.과정.poll() is None:
@@ -204,14 +204,14 @@ def 실행():
                 try: 기계.명령('net', [])
                 except Exception: pass
                 (위치 / 'build/사용자통신-last.log').write_bytes(기계.기록)
-                기계.닫기()
+                기계.Funga()
         기계 = 가상기계(위치 / 'build/kernel.elf', 망=False)
         try:
             기계.명령('net', ['NET unavailable'])
             기계.명령('run udp 10.0.2.2 9 hello', ['UDP OPEN FAILED', 'Exit: 3'])
             기계.명령('run hello', ['USER MODE ring 3', 'Exit: 0'])
             결과['no_nic'] = 기계.기록.decode()
-        finally: 기계.닫기()
+        finally: 기계.Funga()
         with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as 임시:
             기계 = 가상기계(보호커널(Path(임시)), 망=False)
             try:
@@ -223,7 +223,7 @@ def 실행():
                 print('PASS: 사용자 메모리/포트 격리, 잘못된 포인터/ELF, CPU 예외, 무한 반복 제한', flush=True)
             finally:
                 (위치 / 'build/보호시험-last.log').write_bytes(기계.기록)
-                기계.닫기()
+                기계.Funga()
     finally:
         종료.set()
         일꾼.join(timeout=2)

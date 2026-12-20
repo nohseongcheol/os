@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define vula_ifayela open
-#define yakha_ifayela creat
-#define 파일자료읽기 read
-#define bhala_ifayela_imininingwane write
-#define vala_ifayela close
-#define cinga_ifayela lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define khipha_ifayela_okufakwayo_igama unlink
-#define isethi_ifayela_ubude ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int vula_ifayela(const char *ifayela_okufakwayo_igama, int vula_Amasethingi, ...);
+int yakha_ifayela(const char *ifayela_okufakwayo_igama, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *imininingwane, size_t 바이트수);
+ssize_t bhala_ifayela_imininingwane(int 파일서술자, const void *imininingwane, size_t 바이트수);
+int vala_ifayela(int 파일서술자);
+off_t cinga_ifayela(int 파일서술자, off_t I_ofisethi_inani, int 기준);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int khipha_ifayela_okufakwayo_igama(const char *ifayela_okufakwayo_igama);
+int isethi_ifayela_ubude(int 파일서술자, off_t 바이트수);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *isimo_inani);
+int 파일서술자제어(int 파일서술자, int Umlayelo, ...);
+#ifdef __cplusplus
+}
+#endif
 #define fundwayo_kuphela_inani O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define fundeka_bhaleka O_RDWR

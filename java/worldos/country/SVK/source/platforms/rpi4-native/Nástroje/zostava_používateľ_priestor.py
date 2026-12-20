@@ -34,7 +34,7 @@ def Create_používateľ_priestor(koreň_cesta, odkladací_priestor_cesta, C_kom
         lekcia_cesta = Path(작업경로)
         Vykonať_príkaz(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', lekcia_cesta, '-sourcepath', lekcia_cesta, '-d', lekcia_cesta] +
-            [údaje_pozícia for údaje_pozícia in sorted((odkladací_priestor_cesta / 'os/používateľ/자바').glob('*.java')) if údaje_pozícia.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [údaje_pozícia for údaje_pozícia in sorted((odkladací_priestor_cesta / 'os/používateľ/Java').glob('*.java')) if údaje_pozícia.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         Vykonať_príkaz(['sh', odkladací_priestor_cesta / 'compiler/미리번역.sh', '--entry', 'nástroj_položka.Spustiť_2',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(lekcia_cesta.glob('*.class')))
     압축해제경로 = koreň_cesta / 'vendor/uzlib'

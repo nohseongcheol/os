@@ -67,10 +67,10 @@ public final class Proces_VALUE {
         aplikacija_odmor = 새끝;
     }
 
-    public void 실행문맥설정(int Start_naslov, String[] parameter_argument, String[] 환경) {
+    public void 실행문맥설정(int Start_naslov, String[] parameter_argument, String[] Okolje) {
         실행시작주소 = Start_naslov;
         실행인자 = parameter_argument.clone();
-        환경값 = 환경.clone();
+        환경값 = Okolje.clone();
     }
 
     public int 실행시작주소() { return 실행시작주소; }

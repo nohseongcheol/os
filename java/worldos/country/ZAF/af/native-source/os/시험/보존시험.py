@@ -65,7 +65,7 @@ def uitvoer_bevel():
         assert hashlib.sha256(다른매체.read_bytes()).hexdigest() == 이전
         maatreël['foreign_disk_unchanged'] = True
     (Posisie / 'build/보존시험.json').write_text(json.dumps(maatreël, ensure_ascii=False, indent=2))
-    print('PASS: POSIX fsync/IDE bêre_VALUE/ISO 재부팅/검사합 herwin_stand/다른 media_VALUE 비변경', flush=True)
+    print('PASS: POSIX fsync/IDE bêre_VALUE/ISO 재부팅/kontrolesom herwin_stand/다른 media_VALUE 비변경', flush=True)
 
 if __name__ == '__main__':
     uitvoer_bevel()

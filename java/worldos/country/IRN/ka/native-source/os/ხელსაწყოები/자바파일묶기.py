@@ -36,10 +36,10 @@ if __name__ == '__main__':
     ანალიზი_მნიშვნელობა = argparse.ArgumentParser(description=__doc__)
     ანალიზი_მნიშვნელობა.add_argument('-o', required=True)
     ანალიზი_მნიშვნელობა.add_argument('files', nargs='*', help='NAME=PATH')
-    인수 = ანალიზი_მნიშვნელობა.parse_args()
+    არგუმენტები = ანალიზი_მნიშვნელობა.parse_args()
     try:
-        მონაცემები = 묶기(인수.files)
-        მიმართულება_მნიშვნელობა = Path(인수.o)
+        მონაცემები = 묶기(არგუმენტები.files)
+        მიმართულება_მნიშვნელობა = Path(არგუმენტები.o)
         if not მიმართულება_მნიშვნელობა.exists() or მიმართულება_მნიშვნელობა.read_bytes() != მონაცემები:
             임시 = მიმართულება_მნიშვნელობა.with_name(მიმართულება_მნიშვნელობა.name + '.tmp')
             임시.write_bytes(მონაცემები)

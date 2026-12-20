@@ -1,4 +1,4 @@
-"""자체 keetnerü_ajutuu MicroPython에서 사용하는 한글 함수 이름."""
+"""자체 keetnerü_ajutuu MicroPython에서 사용하는 한글 함수 anülia."""
 import jkoros as a_yatawajiraaya_a_laülaasü
 출력 = print
 파일읽기 = a_yatawajiraaya_a_laülaasü.read

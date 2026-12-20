@@ -28,8 +28,8 @@ def Ekzekuto():
             def shkruaj_cilësimet(të_dhëna):
                 cilësimet_skedar.write_text(json.dumps(të_dhëna, ensure_ascii=False) + '\n')
                 cilësimet_skedar.chmod(0o600)
-            def verifikoj_cilësimet(pasues, 화면):
-                shkruaj_cilësimet({'user': 'user', 'ssh_password': pasues, 'vnc_password': 화면})
+            def verifikoj_cilësimet(pasues, ekran):
+                shkruaj_cilësimet({'user': 'user', 'ssh_password': pasues, 'vnc_password': ekran})
                 원본 = cilësimet_skedar.read_bytes()
                 Përgatit(시험터)
                 assert cilësimet_skedar.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def Ekzekuto():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (cilësimet_shteg / 'profil.h').stat().st_mode & 0o777 == 0o600
-            for pasues, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for pasues, ekran in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                verifikoj_cilësimet(pasues, 화면)
+                verifikoj_cilësimet(pasues, ekran)
             raport_VALUE['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for ndryshoj_VALUE, futje_VALUE in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,9 +61,9 @@ def Ekzekuto():
             def zbatoj_komandë(Argumente, LOG_RECORD):
                 subprocess.run(list(map(str, Argumente)), cwd=str(Project_rrënjë), stdout=LOG_RECORD,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for Emër, pasues, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for Emër, pasues, ekran in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + Emër, flush=True)
-                verifikoj_cilësimet(pasues, 화면)
+                verifikoj_cilësimet(pasues, ekran)
                 llogaritje = 출력 / Emër
                 llogaritje.mkdir(exist_ok=True)
                 with (llogaritje / 'build.log').open('wb') as LOG_RECORD:

@@ -4,6 +4,6 @@ package magyar.saját;
 /** 한국어로 bevallás·던지기·잡기를 할 szám 있는 szál_Állapot_kivétel. */
 public class szál_Állapot_kivétel extends java.lang.IllegalThreadStateException {
     public szál_Állapot_kivétel() { super(); }
-    public szál_Állapot_kivétel(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public szál_Állapot_kivétel(String Leírás) { super(Leírás); }
+    public String Leírás() { return getMessage(); }
 }

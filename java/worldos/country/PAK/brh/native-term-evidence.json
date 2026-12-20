@@ -38,5 +38,261 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "파일": "Fáil",
+      "도구": "Aozár_ák",
+      "취소": "Paşomán",
+      "둘": "ارا",
+      "언어": "زَبَان",
+      "이름": "پن",
+      "넷째": "چارمی",
+      "다섯째": "پولِنگی",
+      "둘째": "اِرَٹَمیکو",
+      "자바": "Java",
+      "첫째": "اَوّل",
+      "파이썬": "Python",
+      "test_언어": "test_زَبَان",
+      "계속": "برجا",
+      "길이": "مُرغنی",
+      "내려받기": "ڈاؤن_لوڈ",
+      "다음": "مُستی",
+      "닫기": "بند",
+      "도움말": "کمک",
+      "뒤로": "پدا",
+      "설정": "سیٹنگز",
+      "성공": "سرسہبی",
+      "저장": "خوندی_کبو",
+      "크기": "سائز",
+      "판번호": "ورژن"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "계속": [
+      "برجا",
+      "commonvoice/brh/pages/contribute/common.ftl#continue"
+    ],
+    "길이": [
+      "مُرغنی",
+      "commonvoice/brh/pages/guidelines.ftl#adding-sentences-subheader-length"
+    ],
+    "내려받기": [
+      "ڈاؤن لوڈ",
+      "commonvoice/brh/pages/datasets.ftl#download"
+    ],
+    "넷째": [
+      "چارمی",
+      "number-tables/brahui.htm"
+    ],
+    "다섯째": [
+      "پولِنگی",
+      "number-tables/brahui.htm"
+    ],
+    "다음": [
+      "مُستی",
+      "commonvoice/brh/pages/demo.ftl#card-button-next"
+    ],
+    "닫기": [
+      "بند",
+      "commonvoice/brh/pages/profile/info.ftl#profile-close"
+    ],
+    "도움말": [
+      "کمک",
+      "commonvoice/brh/pages/common.ftl#help"
+    ],
+    "둘": [
+      "ارا",
+      "wikt/two"
+    ],
+    "둘째": [
+      "اِرَٹَمیکو",
+      "number-tables/brahui.htm"
+    ],
+    "뒤로": [
+      "پدا",
+      "commonvoice/brh/pages/demo.ftl#card-button-back"
+    ],
+    "설정": [
+      "سیٹنگز",
+      "commonvoice/brh/pages/profile/info.ftl#settings"
+    ],
+    "성공": [
+      "سرسہبی",
+      "commonvoice/brh/pages/contribute/common.ftl#success"
+    ],
+    "언어": [
+      "زَبَان",
+      "wikt/language"
+    ],
+    "이름": [
+      "پن",
+      "wikt-native/Brahui",
+      {
+        "entry_language": "Brahui",
+        "form": "*pinccVr",
+        "language": "dra-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "خوندی کبو",
+      "commonvoice/brh/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "첫째": [
+      "اَوّل",
+      "number-tables/brahui.htm"
+    ],
+    "크기": [
+      "سائز",
+      "commonvoice/brh/pages/datasets.ftl#size"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "ورژن",
+      "commonvoice/brh/pages/datasets.ftl#dataset-version"
+    ]
+  },
+  "dictionary_sources": {
+    "commonvoice/brh/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/brh/pages/contribute/common.ftl"
+    },
+    "commonvoice/brh/pages/guidelines.ftl#adding-sentences-subheader-length": {
+      "key": "adding-sentences-subheader-length",
+      "english": "Length",
+      "korean": "길이",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/brh/pages/guidelines.ftl"
+    },
+    "commonvoice/brh/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/brh/pages/datasets.ftl"
+    },
+    "number-tables/brahui.htm": {
+      "language": "Brahui",
+      "sha256": "5d342001562b3ce054d5602f8ef64ffb0d55a1659829666226d805d116f28820",
+      "url": "https://www.omniglot.com/language/numbers/brahui.htm"
+    },
+    "commonvoice/brh/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/brh/pages/demo.ftl"
+    },
+    "commonvoice/brh/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/brh/pages/profile/info.ftl"
+    },
+    "commonvoice/brh/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/brh/pages/common.ftl"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "commonvoice/brh/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/brh/pages/demo.ftl"
+    },
+    "commonvoice/brh/pages/profile/info.ftl#settings": {
+      "key": "settings",
+      "english": "Settings",
+      "korean": "설정",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/brh/pages/profile/info.ftl"
+    },
+    "commonvoice/brh/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/brh/pages/contribute/common.ftl"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt-native/Brahui/پن": {
+      "url": "https://en.wiktionary.org/wiki/%D9%BE%D9%86#Brahui",
+      "language": "brh"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/brh/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/brh/pages/profile/info.ftl"
+    },
+    "commonvoice/brh/pages/datasets.ftl#size": {
+      "key": "size",
+      "english": "Size",
+      "korean": "크기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/brh/pages/datasets.ftl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "commonvoice/brh/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/brh/pages/datasets.ftl"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_زَبَان",
+      "subject_role": "언어",
+      "attestation": [
+        "زَبَان",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

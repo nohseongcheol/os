@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""기존 LALANA 호환 진입점. 실제 구현: ../도구/실행.py"""
+"""기존 LALANA 호환 진입점. 실제 구현: ../Fitaovana/실행.py"""
 import importlib as 가져오기
-import sys as 체계
+import sys as mpandrindra_milina
 from pathlib import Path as LALANA
-체계.path.insert(0, str(LALANA(__file__).resolve().parents[1] / '도구'))
+mpandrindra_milina.path.insert(0, str(LALANA(__file__).resolve().parents[1] / 'Fitaovana'))
 if __name__ == '__main__':
     import runpy as 실행기
     실행기.run_module('실행', run_name='__main__', alter_sys=True)

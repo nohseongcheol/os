@@ -5,7 +5,7 @@ package 한국어.자체;
 public final class 전문통로 {
     private final java.net.DatagramSocket 표준종단;
     private 전문통로(int പോര്_ട്ട്_നമ്പര്) throws ഇന്_പുട്ട്_ഔട്ട്_പുട്ട്_ഒഴിവാക്കൽ {
-        try { 표준종단 = 통신.തുറക്കുക(പോര്_ട്ട്_നമ്പര്);
+        try { 표준종단 = ആശയവിനിമയം.തുറക്കുക(പോര്_ട്ട്_നമ്പര്);
         } catch (java.io.IOException പിശക്) { throw 예외변환.ഇന്_പുട്ട്_ഔട്ട്_പുട്ട്(പിശക്); }
         catch (RuntimeException പിശക്) { throw 예외변환.നടപ്പാക്കുക_കമാന്_ഡ്(പിശക്); }
     }
@@ -15,21 +15,21 @@ public final class 전문통로 {
         catch (RuntimeException പിശക്) { throw 예외변환.നടപ്പാക്കുക_കമാന്_ഡ്(പിശക്); }
     }
     public void അയയ്ക്കുക(String ഇമെയിൽ, int പോര്_ട്ട്_നമ്പര്, String ഡാറ്റാ) throws ഇന്_പുട്ട്_ഔട്ട്_പുട്ട്_ഒഴിവാക്കൽ {
-        try { 통신.അയയ്ക്കുക(표준종단, ഇമെയിൽ, പോര്_ട്ട്_നമ്പര്, ഡാറ്റാ);
+        try { ആശയവിനിമയം.അയയ്ക്കുക(표준종단, ഇമെയിൽ, പോര്_ട്ട്_നമ്പര്, ഡാറ്റാ);
         } catch (java.io.IOException പിശക്) { throw 예외변환.ഇന്_പുട്ട്_ഔട്ട്_പുട്ട്(പിശക്); }
         catch (RuntimeException പിശക്) { throw 예외변환.നടപ്പാക്കുക_കമാന്_ഡ്(പിശക്); }
     }
     public String 받기() throws ഇന്_പുട്ട്_ഔട്ട്_പുട്ട്_ഒഴിവാക്കൽ {
-        try { return 통신.받기(표준종단);
+        try { return ആശയവിനിമയം.받기(표준종단);
         } catch (java.io.IOException പിശക്) { throw 예외변환.ഇന്_പുട്ട്_ഔട്ട്_പുട്ട്(പിശക്); }
         catch (RuntimeException പിശക്) { throw 예외변환.നടപ്പാക്കുക_കമാന്_ഡ്(പിശക്); }
     }
-    public void ടൈംഔട്ട്(int 밀리초) throws ഇന്_പുട്ട്_ഔട്ട്_പുട്ട്_ഒഴിവാക്കൽ {
-        try { 통신.ടൈംഔട്ട്(표준종단, 밀리초);
+    public void ടൈംഔട്ട്(int മില്ലിസെക്കൻഡ്) throws ഇന്_പുട്ട്_ഔട്ട്_പുട്ട്_ഒഴിവാക്കൽ {
+        try { ആശയവിനിമയം.ടൈംഔട്ട്(표준종단, മില്ലിസെക്കൻഡ്);
         } catch (java.io.IOException പിശക്) { throw 예외변환.ഇന്_പുട്ട്_ഔട്ട്_പുട്ട്(പിശക്); }
         catch (RuntimeException പിശക്) { throw 예외변환.നടപ്പാക്കുക_കമാന്_ഡ്(പിശക്); }
     }
     public int പോര്_ട്ട്_നമ്പര്() { return 표준종단.getLocalPort(); }
     public boolean 닫힘() { return 표준종단.isClosed(); }
-    public void അടയ്ക്കു() { 통신.അടയ്ക്കു(표준종단); }
+    public void അടയ്ക്കു() { ആശയവിനിമയം.അടയ്ക്കു(표준종단); }
 }

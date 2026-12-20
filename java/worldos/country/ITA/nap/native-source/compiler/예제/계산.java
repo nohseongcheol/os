@@ -1,9 +1,9 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 public final class 계산 {
     static int 합계(int 끝) {
-        int 결과 = 0;
-        for (int 번호 = 1; 번호 <= 끝; 번호++) 결과 += 번호;
-        return 결과;
+        int resultato = 0;
+        for (int 번호 = 1; 번호 <= 끝; 번호++) resultato += 번호;
+        return resultato;
     }
 
     public static int 시작() {

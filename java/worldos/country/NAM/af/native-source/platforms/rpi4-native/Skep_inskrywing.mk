@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) Nutsmiddels/개발꾸러미내보내기.py
 
-.PHONY: 모두 bou_stelsel uitvoer_bevel 시험 통신 werkskerm_bekyk foto_VALUE 개발꾸러미
+.PHONY: 모두 bou_stelsel uitvoer_bevel 시험 Kommunikasie werkskerm_bekyk foto_VALUE 개발꾸러미
 모두: all
 bou_stelsel: build
 uitvoer_bevel: run
 시험: test
-통신: network
+Kommunikasie: network
 werkskerm_bekyk: desktop
 foto_VALUE: image
 개발꾸러미: sdk

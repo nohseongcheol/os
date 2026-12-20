@@ -8,17 +8,17 @@ import subprocess
 import tempfile
 import time
 
-위치 = Path(__file__).resolve().parents[1]
+støða = Path(__file__).resolve().parents[1]
 
 
-def 기다리기(검사, 설명, 제한=15):
+def 기다리기(검사, Frágreiðing, 제한=15):
     끝 = time.monotonic() + 제한
     while time.monotonic() < 끝:
-        결과 = 검사()
-        if 결과:
-            return 결과
+        úrslit = 검사()
+        if úrslit:
+            return úrslit
         time.sleep(0.05)
-    raise AssertionError('시간 초과: ' + 설명)
+    raise AssertionError('시간 초과: ' + Frágreiðing)
 
 
 def 시험(종류):
@@ -29,8 +29,8 @@ def 시험(종류):
         Stýriboð = ['qemu-system-i386', '-m', '64M', '-display', 'none', '-no-reboot',
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(감시경로) + ',server,nowait']
-        Stýriboð += ['-kernel', str(위치 / 'build/kernel.elf')] if 종류 == 'elf' else [
-            '-cdrom', str(위치 / 'build/kernel.iso'), '-boot', 'd']
+        Stýriboð += ['-kernel', str(støða / 'build/kernel.elf')] if 종류 == 'elf' else [
+            '-cdrom', str(støða / 'build/kernel.iso'), '-boot', 'd']
         # 직렬 클라이언트가 연결되기 전에 출력이 유실되지 않도록 CPU를 일시 정지한다.
         Stýriboð += ['-S']
         과정 = subprocess.Popen(Stýriboð, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -51,10 +51,10 @@ def 시험(종류):
             def 포함(문자열, Koyr=0):
                 읽기, _, _ = select.select([직렬], [], [], 0.1)
                 if 읽기:
-                    자료 = 직렬.recv(65536)
-                    if not 자료:
-                        raise AssertionError('직렬 연결 종료')
-                    기록.extend(자료)
+                    dáta = 직렬.recv(65536)
+                    if not dáta:
+                        raise AssertionError('직렬 Sambind 종료')
+                    기록.extend(dáta)
                 if 과정.poll() is not None:
                     raise AssertionError('QEMU 비정상 종료: ' + str(과정.returncode))
                 return 문자열.encode('utf-8') in 기록[Koyr:]
@@ -67,7 +67,7 @@ def 시험(종류):
 
             기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
             assert b'JAVA SELFTEST PASS' in 기록
-            assert '자바 기계어 커널 Koyr'.encode() in 기록
+            assert 'Java 기계어 커널 Koyr'.encode() in 기록
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')
@@ -81,7 +81,7 @@ def 시험(종류):
             명령시험('alloc\n', '구역 번호: 3')
             명령시험('free 0\n', '반환됨')
             명령시험('test\n', 'JAVA SELFTEST PASS')
-            명령시험('unknown\n', '알 수 없는 명령입니다')
+            명령시험('unknown\n', '알 tal 없는 명령입니다')
             명령시험('clear\n', 'jkoros> ')
 
             # GUI 자판과 동일한 PS/2 장치를 통해 명령을 주입한다.
@@ -108,5 +108,5 @@ def 시험(종류):
 
 
 if __name__ == '__main__':
-    결과 = {종류: 시험(종류) for 종류 in ('elf', 'iso')}
-    (위치 / 'build/부팅시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    úrslit = {종류: 시험(종류) for 종류 in ('elf', 'iso')}
+    (støða / 'build/부팅시험.json').write_text(json.dumps(úrslit, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

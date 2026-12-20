@@ -11,3 +11,5 @@ int χρήστης_αρχή(int 전달값) {
 }
 void *memset(void *δεδομένα_θέση, int τιμή, size_t 항목수) { unsigned char *προορισμός_δεδομένα = δεδομένα_θέση; while (항목수--) *προορισμός_δεδομένα++ = τιμή; return δεδομένα_θέση; }
 void *memcpy(void *προορισμός_δεδομένα, const void *συμβολοσειρά_δεδομένα, size_t 항목수) { unsigned char *첫째값 = προορισμός_δεδομένα; const unsigned char *둘째값 = συμβολοσειρά_δεδομένα; while (항목수--) *첫째값++ = *둘째값++; return προορισμός_δεδομένα; }
+
+extern __typeof__(χρήστης_αρχή) user_start __attribute__((alias("χρήστης_αρχή")));

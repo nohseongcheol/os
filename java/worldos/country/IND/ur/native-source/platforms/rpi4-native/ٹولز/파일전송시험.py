@@ -43,8 +43,8 @@ def چلائیں():
                 if time.monotonic() > اختتام_آفسٹ or عمل_کاری.poll() is not None:
                     raise AssertionError('UART timeout/exit: ' + کوائف.decode('utf-8', 'replace'))
                 for 누름값, _ in منتخب_کنندہ.select(.1):
-                    조각 = 누름값.fileobj.read(4096)
-                    if 조각: کوائف.extend(조각); 대화기록.extend(조각)
+                    پارچہ = 누름값.fileobj.read(4096)
+                    if پارچہ: کوائف.extend(پارچہ); 대화기록.extend(پارچہ)
                 if b'PANIC:' in کوائف or b'FAIL ' in کوائف: raise AssertionError(کوائف)
             return کوائف.decode('utf-8', 'replace').replace('\r\n', '\n')
         def شیل(اندراج_کی_سطر):
@@ -103,8 +103,8 @@ def چلائیں():
             متن=شیل('run --linux 리눅스인사 한글인수');assert 예상결과+'exit 0' in متن,متن
             assert 'LINUX ELF FILE IO' in شیل('cat linux.txt')
             فائل_منتقلی_رابطہ.delete('리눅스인사');فائل_منتقلی_رابطہ.delete('linux.txt')
-            فائل_منتقلی_رابطہ.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in شیل('./거짓.elf');فائل_منتقلی_رابطہ.delete('거짓.elf')
+            فائل_منتقلی_رابطہ.storbinary('STOR جھوٹ.elf',io.BytesIO(b'plain text'))
+            assert '실행할 수 없습니다:' in شیل('./جھوٹ.elf');فائل_منتقلی_رابطہ.delete('جھوٹ.elf')
             توثیق_رپورٹ['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as 되돌림서버항목:
                 통신원문 = پیمائش_کوائف/'바깥통신.java'
@@ -191,8 +191,8 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             print('PASS native ARM64 TCP/FTP upload, download, Unicode, failed overwrite preservation')
         finally:
             for 누름값,_ in منتخب_کنندہ.select(0):
-                조각=누름값.fileobj.read(65536)
-                if 조각: 대화기록.extend(조각)
+                پارچہ=누름값.fileobj.read(65536)
+                if پارچہ: 대화기록.extend(پارچہ)
             برج.توقف_ایونٹ.set()
             عمل_کاری.terminate()
             try: عمل_کاری.wait(timeout=5)

@@ -38,5 +38,170 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "Mali",
+      "이름": "Lagyu",
+      "크기": "Dagul",
+      "파일": "simpan",
+      "도구": "Kasangkapan",
+      "취소": "E_taglus",
+      "파일명": "Lagyungsimpan_filename",
+      "둘": "addua",
+      "언어": "amanu",
+      "이유": "sangkan",
+      "판번호": "Bersion",
+      "하나": "metung",
+      "가운데": "libutad",
+      "사각형": "parisukat",
+      "속도": "salusu",
+      "test_낱말": "test_amanu",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "libutad",
+      "wikt-native/Kapampangan"
+    ],
+    "도구": [
+      "Kasangkapan",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "addua",
+      "wikt/two",
+      {
+        "entry_language": "Kapampangan",
+        "form": "*duha",
+        "language": "phi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "사각형": [
+      "parisukat",
+      "wikt-native/Kapampangan"
+    ],
+    "속도": [
+      "salusu",
+      "wikt-native/Kapampangan"
+    ],
+    "언어": [
+      "amanu",
+      "wd/Q34770"
+    ],
+    "이유": [
+      "sangkan",
+      "wikt/reason"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일": [
+      "simpan",
+      "wikt/file"
+    ],
+    "판번호": [
+      "Bersion",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "metung",
+      "wikt/one",
+      {
+        "entry_language": "Kapampangan",
+        "form": "*qituŋ",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Kapampangan/libutad": {
+      "url": "https://en.wiktionary.org/wiki/libutad#Kapampangan",
+      "language": "pam"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Kapampangan/parisukat": {
+      "url": "https://en.wiktionary.org/wiki/parisukat#Kapampangan",
+      "language": "pam"
+    },
+    "wikt-native/Kapampangan/salusu": {
+      "url": "https://en.wiktionary.org/wiki/salusu#Kapampangan",
+      "language": "pam"
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "wikt/reason": {
+      "url": "https://en.wiktionary.org/wiki/reason#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/file": {
+      "url": "https://en.wiktionary.org/wiki/file#English"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_amanu",
+      "subject_role": "단어",
+      "attestation": [
+        "amanu",
+        "wikt-native/Kapampangan"
+      ],
+      "sources": {
+        "wikt-native/Kapampangan/amanu": {
+          "url": "https://en.wiktionary.org/wiki/amanu#Kapampangan",
+          "language": "pam"
+        }
+      }
+    }
   }
 }

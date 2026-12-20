@@ -11,3 +11,5 @@ int mošomiši_Thomišo(int 전달값) {
 }
 void *memset(void *자료위치, int boleng, size_t 항목수) { unsigned char *boyo_data = 자료위치; while (항목수--) *boyo_data++ = boleng; return 자료위치; }
 void *memcpy(void *boyo_data, const void *molokoloko_data, size_t 항목수) { unsigned char *첫째값 = boyo_data; const unsigned char *둘째값 = molokoloko_data; while (항목수--) *첫째값++ = *둘째값++; return boyo_data; }
+
+extern __typeof__(mošomiši_Thomišo) user_start __attribute__((alias("mošomiši_Thomišo")));

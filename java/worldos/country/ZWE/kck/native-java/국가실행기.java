@@ -92,15 +92,15 @@ public final class 국가실행기 {
         String 동작 = 인수[0];
         if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(동작)) throw new IllegalArgumentException("알 수 없는 동작");
         Path 기준 = Paths.get(System.getProperty("worldos.edition.root")).toAbsolutePath().normalize();
-        Map<String,Object> 설정 = (Map<String,Object>)new 자료해석기(Files.readString(기준.resolve("native.json"),StandardCharsets.UTF_8)).읽기();
-        Path 소스 = 내부경로(기준,(String)설정.get("source")), 커널 = 내부경로(소스,(String)설정.get("native"));
-        List<String> 소유파일들 = (List<String>)(List<?>)설정.get("owned_files");
+        Map<String,Object> Zila_yobakanya = (Map<String,Object>)new 자료해석기(Files.readString(기준.resolve("native.json"),StandardCharsets.UTF_8)).읽기();
+        Path 소스 = 내부경로(기준,(String)Zila_yobakanya.get("source")), 커널 = 내부경로(소스,(String)Zila_yobakanya.get("native"));
+        List<String> 소유파일들 = (List<String>)(List<?>)Zila_yobakanya.get("owned_files");
         for (String 이름 : 소유파일들) if (!Files.isRegularFile(내부경로(소스,이름))) throw new IOException("소스 없음: " + 이름);
-        if (동작.equals("check")) { System.out.println(설정.get("country") + " " + 설정.get("language") + " 독립 소스 확인 완료"); return; }
-        String 자원상대 = (String)설정.getOrDefault("resource_root", ".");
+        if (동작.equals("check")) { System.out.println(Zila_yobakanya.get("country") + " " + Zila_yobakanya.get("language") + " 독립 소스 확인 완료"); return; }
+        String 자원상대 = (String)Zila_yobakanya.getOrDefault("resource_root", ".");
         if (!자원상대.equals(".") && !자원상대.equals("..")) throw new IllegalArgumentException("의존성 기준 경로 오류");
         Path 자원 = 기준.resolve(자원상대).normalize(); Path 압축 = 자원.resolve("native-vendor.tar.gz");
-        String 기대해시 = (String)설정.get("vendor_sha256");
+        String 기대해시 = (String)Zila_yobakanya.get("vendor_sha256");
         if (!해시(압축).equals(기대해시)) throw new IOException("의존성 SHA-256 불일치");
         Path 표식 = 소스.resolve(".vendor-sha256");
         if (!Files.isRegularFile(표식) || !Files.readString(표식).trim().equals(기대해시)) { 풀기(압축, 소스); Files.writeString(표식,기대해시 + "\n"); }
@@ -115,7 +115,7 @@ public final class 국가실행기 {
         환경.put("IP_CONFIG", ipConfig.toString());
         if (Arrays.asList("run","desktop","test-system").contains(동작) && !환경.containsKey("QEMU_AARCH64")) {
             Path 실행기 = 자원.resolve("host/qemu"), 실행기표식 = 자원.resolve("host/.qemu-sha256");
-            String 실행기해시 = (String)설정.get("qemu_sha256");
+            String 실행기해시 = (String)Zila_yobakanya.get("qemu_sha256");
             if (!Files.isRegularFile(실행기) || !Files.isRegularFile(실행기표식) || !Files.readString(실행기표식).trim().equals(실행기해시)) {
                 Path 실행기압축 = 자원.resolve("qemu-host.tar.gz"); if (!해시(실행기압축).equals(실행기해시)) throw new IOException("QEMU SHA-256 불일치");
                 풀기(실행기압축,자원.resolve("host")); Files.writeString(실행기표식,실행기해시 + "\n");
@@ -127,17 +127,17 @@ public final class 국가실행기 {
         계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
         String 소스해시 = 해시글(계산.digest()); Path 빌드표식 = 커널.resolve("build/worldos-source.sha256");
         if (동작.equals("build") || !Files.isRegularFile(빌드표식) || !Files.readString(빌드표식).trim().equals(소스해시)) {
-            호출(커널,내부경로(커널,(String)설정.get("builder")),Collections.emptyList(),환경);
+            호출(커널,내부경로(커널,(String)Zila_yobakanya.get("builder")),Collections.emptyList(),환경);
             Files.writeString(빌드표식,소스해시 + "\n");
         }
         List<String> 추가인수 = new ArrayList<>(Arrays.asList(인수).subList(1,인수.length));
         if (동작.equals("run") || 동작.equals("desktop")) {
             if (동작.equals("desktop")) 추가인수.add(0,"--desktop");
-            호출(커널,내부경로(커널,(String)설정.get("runner")),추가인수,환경);
-        } else if (동작.equals("image")) 호출(커널,내부경로(커널,(String)설정.get("image_builder")),추가인수,환경);
+            호출(커널,내부경로(커널,(String)Zila_yobakanya.get("runner")),추가인수,환경);
+        } else if (동작.equals("image")) 호출(커널,내부경로(커널,(String)Zila_yobakanya.get("image_builder")),추가인수,환경);
         else if (동작.equals("test-system")) {
             추가인수.add(0,기준.toString()); 추가인수.add(0,"--edition");
-            호출(커널,내부경로(커널,(String)설정.get("system_tester")),추가인수,환경);
+            호출(커널,내부경로(커널,(String)Zila_yobakanya.get("system_tester")),추가인수,환경);
         }
     }
 }

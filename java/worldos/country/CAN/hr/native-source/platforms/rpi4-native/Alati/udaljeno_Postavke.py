@@ -42,12 +42,12 @@ def Pripremi(akcija_korijen=akcija_korijen):
     try:
         화면암호 = podaci['vnc_password'].encode('ascii')
     except UnicodeEncodeError:
-        raise SystemExit('access.json: vnc_password는 VNC 클라이언트 호환을 위해 ASCII 문자로 작성하세요. 길이 제한은 없습니다.')
+        raise SystemExit('access.json: vnc_password는 VNC 클라이언트 호환을 위해 ASCII 문자로 작성하세요. duljina 제한은 없습니다.')
     # RFB 3.8 VNC Authentication (RFC 6143, 7.2.2): truncate or zero-pad.
     # The native DES code must always receive exactly eight bytes, even for "".
     화면열쇠 = 화면암호[:8].ljust(8, b'\0')
     def ARRAY_VALUE(Ime, VALUE):
-        return 'static const unsigned char '+Ime+'[] = {'+','.join(str(수) for 수 in VALUE)+'};\n'
+        return 'static const unsigned char '+Ime+'[] = {'+','.join(str(broj) for broj in VALUE)+'};\n'
     머리 = ARRAY_VALUE('uređaj_Ključ', Ključ_VALUE.read_bytes())
     머리 += ARRAY_VALUE('ljuska_lozinka_sažetak', hashlib.sha256(ljuska_lozinka).digest())
     머리 += ARRAY_VALUE('화면암호', 화면열쇠)

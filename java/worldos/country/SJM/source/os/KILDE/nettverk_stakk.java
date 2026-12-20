@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** statisk_VERDI IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** statisk_VERDI IPv4/ARP/UDP. maksimum 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class nettverk_stakk {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int nettverksmaske = 0xffffff00; /* ip.conf:NETMASK */
@@ -140,9 +140,9 @@ public final class nettverk_stakk {
         int Neste_vare = (e_post & nettverksmaske) == (내주소 & nettverksmaske) ? e_post : gateway_VERDI;
         if (Neste_vare == 찾은주소) return 0;
         찾을주소 = Neste_vare;
-        int Kjør_2 = enhet_VERDI.밀리초(), Neste_forespørsel = Kjør_2;
-        while (enhet_VERDI.밀리초() - Kjør_2 < 1000) {
-            if (enhet_VERDI.밀리초() - Neste_forespørsel >= 0) { forespørsel_e_post(Neste_vare); Neste_forespørsel += 300; }
+        int Kjør_2 = enhet_VERDI.millisekund(), Neste_forespørsel = Kjør_2;
+        while (enhet_VERDI.millisekund() - Kjør_2 < 1000) {
+            if (enhet_VERDI.millisekund() - Neste_forespørsel >= 0) { forespørsel_e_post(Neste_vare); Neste_forespørsel += 300; }
             bekrefte();
             if (찾은주소 == Neste_vare) return 0;
             enhet_VERDI.잠시양보();
@@ -170,10 +170,10 @@ public final class nettverk_stakk {
         KR = nettverk_driver.sende(produksjon_bilde, lengde_VERDI + 42);
         return KR < 0 ? KR : lengde_VERDI;
     }
-    static int motta(int håndtak_VERDI, int[] data, int kapasitet_VERDI, int 제한) {
+    static int motta(int håndtak_VERDI, int[] data, int kapasitet_VERDI, int Grense) {
         int åpning_oppføring = INDEKS(håndtak_VERDI);
         if (åpning_oppføring < 0) return -9;
-        int Kjør_2 = enhet_VERDI.밀리초();
+        int Kjør_2 = enhet_VERDI.millisekund();
         while (true) {
             bekrefte();
             int lengde_VERDI = MOTTATT_AVKAST_lengde[åpning_oppføring];
@@ -183,8 +183,8 @@ public final class nettverk_stakk {
                 for (int INDEKS = 0; INDEKS < lengde_VERDI; INDEKS++) data[INDEKS] = MOTTATT_AVKAST_data[åpning_oppføring * 1024 + INDEKS];
                 return lengde_VERDI;
             }
-            if (제한 == 0) return -11;
-            if (enhet_VERDI.밀리초() - Kjør_2 >= 제한) return -110;
+            if (Grense == 0) return -11;
+            if (enhet_VERDI.millisekund() - Kjør_2 >= Grense) return -110;
             enhet_VERDI.잠시양보();
         }
     }

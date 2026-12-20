@@ -6,10 +6,10 @@ final class CONVERTER_excepción {
     private CONVERTER_excepción() {}
     public static E_S_excepción E_S(java.io.IOException ERRO) {
         if (ERRO instanceof E_S_excepción) return (E_S_excepción)ERRO;
-        if (ERRO instanceof java.net.SocketTimeoutException) return new agarda_TIMEOUT_excepción("통신 대기시간을 넘었습니다.");
+        if (ERRO instanceof java.net.SocketTimeoutException) return new agarda_TIMEOUT_excepción("comunicación 대기시간을 넘었습니다.");
         if (ERRO instanceof java.net.UnknownHostException) return new ENDEREZO_Busca_excepción("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (ERRO instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 COLUMNA_VALOR 수 없습니다.");
-        if (ERRO instanceof java.net.SocketException) return new 통신예외("통신 Conectar 작업 erro_VALOR: " + ERRO.getMessage());
+        if (ERRO instanceof java.net.SocketException) return new 통신예외("comunicación Conectar 작업 erro_VALOR: " + ERRO.getMessage());
         return new E_S_excepción("E_S 작업 erro_VALOR: " + ERRO.getMessage());
     }
     public static RuntimeException executar_comando(RuntimeException ERRO) {

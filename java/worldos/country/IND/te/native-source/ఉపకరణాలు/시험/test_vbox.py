@@ -17,37 +17,37 @@ class 가짜상자:
         self.가상기계들 = {}
         self.వైఫల్యం_మూల్యం = None
 
-    def __call__(self, 인수):
-        인수 = list(map(str, 인수))
-        self.명령들.append(인수)
-        if self.వైఫల్యం_మూల్యం == 인수[1] or (인수[0] == 'make' and self.వైఫల్యం_మూల్యం == 'make'):
+    def __call__(self, వాదనలు):
+        వాదనలు = list(map(str, వాదనలు))
+        self.명령들.append(వాదనలు)
+        if self.వైఫల్యం_మూల్యం == వాదనలు[1] or (వాదనలు[0] == 'make' and self.వైఫల్యం_మూల్యం == 'make'):
             self.వైఫల్యం_మూల్యం = None
             raise మాడ్యూల్_మూల్యం.실행오류('시험용 వైఫల్యం_మూల్యం')
-        if 인수[0] == 'make':
+        if వాదనలు[0] == 'make':
             పాత్ = self.మూలం_మూల్యం / 'os/build/kernel.iso'
             పాత్.parent.mkdir(parents=True, exist_ok=True)
             పాత్.write_bytes(b'fake-iso-for-launcher-test')
             return 'build complete\n'
-        చర్య = 인수[1]
+        చర్య = వాదనలు[1]
         if చర్య == 'list':
             return '\n'.join('"{}" {{{}}}'.format(మూల్యం['name'], సూచీ) for సూచీ, మూల్యం in self.가상기계들.items())
         if చర్య == 'createvm':
-            సూచీ, పేరు = 인수[인수.index('--uuid') + 1], 인수[인수.index('--name') + 1]
+            సూచీ, పేరు = వాదనలు[వాదనలు.index('--uuid') + 1], వాదనలు[వాదనలు.index('--name') + 1]
             self.가상기계들[సూచీ] = {'UUID': సూచీ, 'name': పేరు, 'VMState': 'poweroff',
                 'CfgFile': str(self.మూలం_మూల్యం / '.vbox/machines' / పేరు / (పేరు + '.vbox')), 'owner': None}
             return ''
-        యంత్రం = self.가상기계들[인수[2]]
+        యంత్రం = self.가상기계들[వాదనలు[2]]
         if చర్య == 'showvminfo':
             return '\n'.join('{}={}'.format(json.dumps(పేరు), json.dumps(మూల్యం)) for పేరు, మూల్యం in యంత్రం.items() if పేరు != 'owner')
         if చర్య == 'getextradata': return 'Value: ' + యంత్రం['owner'] if యంత్రం['owner'] else 'No value set!'
-        if చర్య == 'setextradata': యంత్రం['owner'] = 인수[4]
+        if చర్య == 'setextradata': యంత్రం['owner'] = వాదనలు[4]
         elif చర్య == 'storagectl': యంత్రం['storagecontrollername0'] = 'JKOROS IDE'
-        elif చర్య == 'storageattach': యంత్రం['JKOROS IDE-0-0'] = 인수[인수.index('--medium') + 1]
+        elif చర్య == 'storageattach': యంత్రం['JKOROS IDE-0-0'] = వాదనలు[వాదనలు.index('--medium') + 1]
         elif చర్య == 'startvm': యంత్రం['VMState'] = 'running'
         elif చర్య == 'controlvm':
-            assert 인수[3] == 'resume'
+            assert వాదనలు[3] == 'resume'
             యంత్రం['VMState'] = 'running'
-        elif చర్య != 'modifyvm': raise AssertionError(인수)
+        elif చర్య != 'modifyvm': raise AssertionError(వాదనలు)
         return ''
 
 

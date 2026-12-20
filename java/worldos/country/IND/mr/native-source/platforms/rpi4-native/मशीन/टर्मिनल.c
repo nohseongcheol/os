@@ -251,3 +251,11 @@ void टर्मिनल_त्वरितकळ(unsigned दाबलेल�
     if(कृती==3){पुनर्रेखाटन();return 0;}टर्मिनल_प्रविष्टी=&खिडक्या_यादी[प्रदान];if(!टर्मिनल_प्रविष्टी->आहे_कार्यरत_73008c3a)return 0;
     if(कृती==4)साफ_करा_सामुग्री();if(कृती==5||कृती==6){unsigned मागील_आयटम=बटणे;टर्मिनल_निर्देशक(कृती==5?8:16,0,0);बटणे=मागील_आयटम;}return 1;
 }
+
+extern __typeof__(टर्मिनल_आदान_मोड) terminal_input_mode __attribute__((alias("टर्मिनल_आदान_मोड")));
+extern __typeof__(टर्मिनल_ग्लिफ) terminal_glyph __attribute__((alias("टर्मिनल_ग्लिफ")));
+extern __typeof__(टर्मिनल_त्वरितकळ) terminal_hotkey __attribute__((alias("टर्मिनल_त्वरितकळ")));
+extern __typeof__(टर्मिनल_निर्देशक) terminal_pointer __attribute__((alias("टर्मिनल_निर्देशक")));
+extern __typeof__(टर्मिनल_प्रलंबित) terminal_pending __attribute__((alias("टर्मिनल_प्रलंबित")));
+extern __typeof__(टर्मिनल_बाइट) terminal_byte __attribute__((alias("टर्मिनल_बाइट")));
+extern __typeof__(बोर्ड_टर्मिनल) board_terminal __attribute__((alias("बोर्ड_टर्मिनल")));

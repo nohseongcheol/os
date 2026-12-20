@@ -2,7 +2,7 @@
 #define nativo_C_E_S_padrão_Cabeçalho
 #include <stddef.h>
 #include <stdarg.h>
-typedef struct { int identificador_de_arquivo, erro, 사용량; } FILE;
+typedef struct { int identificador_de_arquivo, erro, capacidadeUsada; } FILE;
 extern FILE *stdout, *stderr;
 #define EOF (-1)
 #define SEEK_SET 0

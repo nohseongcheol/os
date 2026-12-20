@@ -90,10 +90,10 @@ def 시작():
             기다리기(b'jkoros-native> ',변위)
             # 실제 Remmina의 화면 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
             from PIL import Image
-            그림=Image.open(str(결과자료/'remmina-korean.png')).convert('RGB')
+            सावगारि=Image.open(str(결과자료/'remmina-korean.png')).convert('RGB')
             제목줄=None
-            for 세로 in range(그림.height):
-                가로들=[가로 for 가로 in range(그림.width) if 그림.getpixel((가로,세로))==(32,80,144)]
+            for 세로 in range(सावगारि.height):
+                가로들=[가로 for 가로 in range(सावगारि.width) if सावगारि.getpixel((가로,세로))==(32,80,144)]
                 if len(가로들)>=500:제목줄=(min(가로들),세로);break
             assert 제목줄,'native terminal title bar not found'
             가로,세로=제목줄[0]+564,제목줄[1]+356
@@ -102,8 +102,8 @@ def 시작():
                 마감=time.monotonic()+15
                 while True:
                     subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',창,str(결과자료/मुं)])
-                    화상=Image.open(str(결과자료/मुं)).convert('RGB')
-                    if all(화상.getpixel(위치)==빛 for 위치,빛 in 점들):return
+                    बिटमेप=Image.open(str(결과자료/मुं)).convert('RGB')
+                    if all(बिटमेप.getpixel(थासारि)==빛 for थासारि,빛 in 점들):return
                     assert time.monotonic()<마감,'Remmina framebuffer did not settle: '+मुं
                     time.sleep(.1)
             화상기다리기('remmina-resize-cursor.png',[

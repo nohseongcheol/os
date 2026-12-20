@@ -198,10 +198,10 @@ static void Matsar_da_sakegirma(int 가로,int 세로) {
     taga->gamayyar_x=왼쪽;taga->Maɓallin_Y_Mai_tsarawa=위쪽;taga->너비=오른쪽-왼쪽;taga->높이=아래쪽-위쪽;
     창자리그리기(옛가로,옛세로,옛폭,옛길이,taga);
 }
-void 터미널가리킴(unsigned 다음,int gamayyar_x,int Maɓallin_Y_Mai_tsarawa){
-    unsigned 눌림=다음&~단추들;단추들=다음;
+void 터미널가리킴(unsigned Na_gaba,int gamayyar_x,int Maɓallin_Y_Mai_tsarawa){
+    unsigned 눌림=Na_gaba&~단추들;단추들=Na_gaba;
     if(!destof_s){Jawo_abu_Daraja=-1;sakegirma_Jawo_abu=-1;보드포인터(gamayyar_x,Maɓallin_Y_Mai_tsarawa,1);return;}
-    if(!(다음&1)){Jawo_abu_Daraja=-1;sakegirma_Jawo_abu=-1;}
+    if(!(Na_gaba&1)){Jawo_abu_Daraja=-1;sakegirma_Jawo_abu=-1;}
     if(sakegirma_Jawo_abu>=0&&!창들[sakegirma_Jawo_abu].살아있음)sakegirma_Jawo_abu=-1;
     if(Jawo_abu_Daraja>=0&&!창들[Jawo_abu_Daraja].살아있음)Jawo_abu_Daraja=-1;
     if(sakegirma_Jawo_abu>=0){
@@ -251,3 +251,11 @@ na_ura_mai_kwakwalwa_Microsoft_Word 보드터미널(na_ura_mai_kwakwalwa_Microso
     if(Aiki==3){다시그리기();return 0;}터미널항목=&창들[출력결과];if(!터미널항목->살아있음)return 0;
     if(Aiki==4)Share_TOC();if(Aiki==5||Aiki==6){unsigned 이전=단추들;터미널가리킴(Aiki==5?8:16,0,0);단추들=이전;}return 1;
 }
+
+extern __typeof__(보드터미널) board_terminal __attribute__((alias("보드터미널")));
+extern __typeof__(터미널가리킴) terminal_pointer __attribute__((alias("터미널가리킴")));
+extern __typeof__(터미널글자그림) terminal_glyph __attribute__((alias("터미널글자그림")));
+extern __typeof__(터미널대기) terminal_pending __attribute__((alias("터미널대기")));
+extern __typeof__(터미널바로가기키) terminal_hotkey __attribute__((alias("터미널바로가기키")));
+extern __typeof__(터미널바이트) terminal_byte __attribute__((alias("터미널바이트")));
+extern __typeof__(터미널입력방식) terminal_input_mode __attribute__((alias("터미널입력방식")));

@@ -6,7 +6,7 @@
 #include <stdint.h>
 extern const unsigned char *시언어출력(size_t *);
 extern const char *자바미리번역원문(const char *);
-typedef struct { unsigned char ፈላዪ_ዋጋ_5b7b8b77[16];uint16_t ዓይነት_መደብ,ማሽን_ዓይነት;uint32_t 판번호;uint64_t ምእታው_ነጥቢ,መተግበሪ_ርእሲ_ሽፋን,ክፋል_ርእሲ_ሽፋን;uint32_t 설정비트;uint16_t መጠን,መተግበሪ_ርእሲ_መጠን,프로그램머리개수,ክፋል_ርእሲ_መጠን,구역머리개수,ክፋል_ሽም_ሰሌዳ; } ርእሲ_ዋጋ;
+typedef struct { unsigned char ፈላዪ_ዋጋ_5b7b8b77[16];uint16_t ዓይነት_መደብ,ማሽን_ዓይነት;uint32_t ሕታም;uint64_t ምእታው_ነጥቢ,መተግበሪ_ርእሲ_ሽፋን,ክፋል_ርእሲ_ሽፋን;uint32_t 설정비트;uint16_t መጠን,መተግበሪ_ርእሲ_መጠን,프로그램머리개수,ክፋል_ርእሲ_መጠን,구역머리개수,ክፋል_ሽም_ሰሌዳ; } ርእሲ_ዋጋ;
 typedef struct {uint32_t ዓይነት_መደብ,설정비트;uint64_t ሽፋን_ዋጋ,ኣድራሻ,물리주소,파일영역크기,기억영역크기,맞춤;} ክፋል_ዋጋ_32e9301f;
 static unsigned char ምስሊ[16384];
 static int ሓትም_ምእታው(const char *ሽም){

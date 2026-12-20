@@ -13,7 +13,7 @@ def 리눅스예제(결과자료):
         subprocess.check_call(['clang', '--target=aarch64-linux-gnu', '-mcpu=cortex-a72',
             '-ffreestanding', '-fno-builtin', '-fno-stack-protector', '-fno-pic',
             '-fno-unwind-tables', '-fno-asynchronous-unwind-tables', '-O2',
-            '-c', str(기준/'예제/리눅스ABI'/원본자료), '-o', str(결과자료/Jina)])
+            '-c', str(기준/'mifano/리눅스ABI'/원본자료), '-o', str(결과자료/Jina)])
     실행가능파일 = 결과자료/'리눅스인사'
     subprocess.check_call(['aarch64-linux-gnu-ld', '-static', '-z', 'max-page-size=4096',
         '-Ttext-segment=0x02000000', '-s', '-o', str(실행가능파일), str(결과자료/'start.o'), str(결과자료/'hello.o')])
@@ -32,9 +32,9 @@ def endesha():
     결과자료.mkdir(parents=True, exist_ok=True)
     (결과자료/'report.json').write_text('{"passed": false}\n')
     실행가능파일, 예상결과 = 리눅스예제(결과자료)
-    결과 = subprocess.check_output(['python3', str(기준/'Zana/tekeleza_faili.py'), '--linux', str(실행가능파일), '한글인수']).decode().replace('\r\n', '\n')
-    assert 예상결과+'exit 0' in 결과, 결과
-    (결과자료/'serial.log').write_text(결과)
+    tokeo = subprocess.check_output(['python3', str(기준/'Zana/tekeleza_faili.py'), '--linux', str(실행가능파일), '한글인수']).decode().replace('\r\n', '\n')
+    assert 예상결과+'exit 0' in tokeo, tokeo
+    (결과자료/'serial.log').write_text(tokeo)
     원본=실행가능파일.read_bytes()
     programu_kichwa_Chipua=struct.unpack_from('<Q',원본,32)[0]
     for Jina,Chipua_thamani,umbiza_b87fd068,thamani in [('wrong-cpu',18,'H',62),('pie',16,'H',3),

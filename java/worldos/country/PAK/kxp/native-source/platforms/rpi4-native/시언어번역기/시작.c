@@ -6,7 +6,7 @@
 #include <stdint.h>
 extern const unsigned char *시언어출력(size_t *);
 extern const char *자바미리번역원문(const char *);
-typedef struct { unsigned char 식별자[16];uint16_t 유형,기계유형;uint32_t 판번호;uint64_t 진입점,프로그램머리변위,구역머리변위;uint32_t 설정비트;uint16_t 크기,프로그램머리크기,프로그램머리개수,구역머리크기,구역머리개수,구역이름표; } 머리부;
+typedef struct { unsigned char 식별자[16];uint16_t 유형,기계유형;uint32_t ورزن;uint64_t 진입점,프로그램머리변위,구역머리변위;uint32_t 설정비트;uint16_t مقدار_سائيز,프로그램머리크기,프로그램머리개수,구역머리크기,구역머리개수,구역이름표; } 머리부;
 typedef struct {uint32_t 유형,설정비트;uint64_t 변위,주소,물리주소,파일영역크기,기억영역크기,맞춤;} 구획;
 static unsigned char 실행영상[16384];
 static int 공개하기(const char *이름){

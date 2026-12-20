@@ -10,7 +10,7 @@ public final class 쪽관리자 {
     public static final int 쪽크기 = 4096;
 
     private static final class 쪽 {
-        private byte[] 자료 = new byte[쪽크기];
+        private byte[] דאַטן = new byte[쪽크기];
         private int 참조수 = 1;
         private boolean 쓰기가능 = true;
         private boolean 쓰기시복사;
@@ -47,10 +47,10 @@ public final class 쪽관리자 {
 
     public byte 바이트읽기(주소공간 공간, int 가상주소) {
         쪽 대상 = 쪽찾기(공간, 가상주소);
-        return 대상.자료[Math.floorMod(가상주소, 쪽크기)];
+        return 대상.דאַטן[Math.floorMod(가상주소, 쪽크기)];
     }
 
-    public void 바이트쓰기(주소공간 공간, int 가상주소, byte 값) {
+    public void 바이트쓰기(주소공간 공간, int 가상주소, byte ווערט) {
         int 번호 = 쪽번호(가상주소);
         쪽 대상 = 쪽찾기(공간, 가상주소);
         if (!대상.쓰기가능) {
@@ -59,7 +59,7 @@ public final class 쪽관리자 {
             }
             대상 = 개인쪽만들기(공간, 번호, 대상);
         }
-        대상.자료[Math.floorMod(가상주소, 쪽크기)] = 값;
+        대상.דאַטן[Math.floorMod(가상주소, 쪽크기)] = ווערט;
     }
 
     public void 범위개인쓰기(주소공간 공간, int 시작주소, int גרײס) {
@@ -78,15 +78,15 @@ public final class 쪽관리자 {
         }
     }
 
-    public void 범위쓰기(주소공간 공간, int 시작주소, byte[] 자료) {
-        for (int 번호 = 0; 번호 < 자료.length; 번호++) {
-            바이트쓰기(공간, 시작주소 + 번호, 자료[번호]);
+    public void 범위쓰기(주소공간 공간, int 시작주소, byte[] דאַטן) {
+        for (int 번호 = 0; 번호 < דאַטן.length; 번호++) {
+            바이트쓰기(공간, 시작주소 + 번호, דאַטן[번호]);
         }
     }
 
     private 쪽 개인쪽만들기(주소공간 공간, int 번호, 쪽 공유쪽) {
         쪽 개인쪽 = new 쪽();
-        개인쪽.자료 = Arrays.copyOf(공유쪽.자료, 공유쪽.자료.length);
+        개인쪽.דאַטן = Arrays.copyOf(공유쪽.דאַטן, 공유쪽.דאַטן.length);
         개인쪽.쓰기가능 = true;
         개인쪽.쓰기시복사 = false;
         공유쪽.참조수--;

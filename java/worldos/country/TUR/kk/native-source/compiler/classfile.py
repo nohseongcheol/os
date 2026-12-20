@@ -5,7 +5,7 @@ This validates file structure and instruction boundaries, not JVM type safety.
 import struct
 import zipfile
 from pathlib import Path
-from 컴파일러 import құрастыру_қатесі, 자료읽기, 수정유티에프해독
+from компилятор import құрастыру_қатесі, 자료읽기, 수정유티에프해독
 
 
 NAMES = '''nop aconst_null iconst_m1 iconst_0 iconst_1 iconst_2 iconst_3 iconst_4 iconst_5

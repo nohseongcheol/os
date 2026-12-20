@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** RAM berkas 64개, 파일당 16384바이트, 서술자 16개. 모든 data/정책은 Java에 있다.
  * 호출 도중 양보하지 않으므로 현재의 단일 코어 협력식 작업 사이에서 원자적이다.
- * 디스크 저장이나 POSIX 전체 구현을 뜻하지 않는다. 음수 반환은 galat 번호다.
+ * 디스크 저장이나 POSIX 전체 구현을 뜻하지 않는다. Negatif 반환은 galat 번호다.
  */
 public final class BerkasMemori {
     static final int file_COUNT = 64;
@@ -37,19 +37,19 @@ public final class BerkasMemori {
         jalur[INDEX] = VALUE; return 0;
     }
     static int FIND_entri() {
-        for (int file_INDEX = 0; file_INDEX < file_COUNT; file_INDEX++) if (이름길이[file_INDEX] > 0 && 이름길이[file_INDEX] == 정규길이 && 접두(Nama_2, file_INDEX * 64, 이름길이[file_INDEX], 정규, 정규길이)) return file_INDEX;
+        for (int file_INDEX = 0; file_INDEX < file_COUNT; file_INDEX++) if (이름길이[file_INDEX] > 0 && 이름길이[file_INDEX] == 정규길이 && Prefiks(Nama_2, file_INDEX * 64, 이름길이[file_INDEX], 정규, 정규길이)) return file_INDEX;
         return -1;
     }
-    public static int Buka(int 플래그) {
-        if (jalur_panjang == 0 || (플래그 & ~0x6c3) != 0 || (플래그 & 3) == 3) return -22;
+    public static int Buka(int Penanda) {
+        if (jalur_panjang == 0 || (Penanda & ~0x6c3) != 0 || (Penanda & 3) == 3) return -22;
         for (int Loop_INDEX = 0; Loop_INDEX < jalur_panjang; Loop_INDEX++) if (jalur[Loop_INDEX] == 0) return -22;
-        if ((플래그 & 0x200) != 0 && (플래그 & 3) == 0) return -22;
+        if ((Penanda & 0x200) != 0 && (Penanda & 3) == 0) return -22;
         int hasil = normalkan_VALUE(); if (hasil < 0) return hasil;
         if (FIND_Direktori(정규길이) >= 0) return -21;
         hasil = cek_induk(); if (hasil < 0) return hasil;
         int berkas = FIND_entri();
-        if (berkas >= 0 && (플래그 & 0xc0) == 0xc0) return -17;
-        if (berkas < 0 && (플래그 & 0x40) == 0) return -2;
+        if (berkas >= 0 && (Penanda & 0xc0) == 0xc0) return -17;
+        if (berkas < 0 && (Penanda & 0x40) == 0) return -2;
         int 서술자 = -1;
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) if (gunakan_VALUE[Loop_INDEX] == 0) { 서술자 = Loop_INDEX; break; }
         if (서술자 < 0) return -24;
@@ -60,8 +60,8 @@ public final class BerkasMemori {
             for (int Loop_INDEX = 0; Loop_INDEX < 정규길이; Loop_INDEX++) Nama_2[berkas * 64 + Loop_INDEX] = 정규[Loop_INDEX];
             panjang_VALUE[berkas] = 0;
         }
-        if ((플래그 & 0x200) != 0) panjang_VALUE[berkas] = 0;
-        gunakan_VALUE[서술자] = 1; target[서술자] = berkas; posisi[서술자] = 0; metode_MODE[서술자] = 플래그;
+        if ((Penanda & 0x200) != 0) panjang_VALUE[berkas] = 0;
+        gunakan_VALUE[서술자] = 1; target[서술자] = berkas; posisi[서술자] = 0; metode_MODE[서술자] = Penanda;
         Referensi_COUNT[berkas]++;
         return 서술자 + 3;
     }
@@ -86,11 +86,11 @@ public final class BerkasMemori {
         if (panjang_VALUE[berkas] < posisi[slot_entri]) panjang_VALUE[berkas] = posisi[slot_entri];
         return 1;
     }
-    public static int cari_posisi(int 서술자, int 거리, int Tugas_akar) {
+    public static int cari_posisi(int 서술자, int jarak, int Tugas_akar) {
         int slot_entri = periksa(서술자);
         if (slot_entri < 0) return -9;
-        if (Tugas_akar < 0 || Tugas_akar > 2 || 거리 < -16384 || 거리 > 16384) return -22;
-        int 새위치 = 거리 + (Tugas_akar == 0 ? 0 : Tugas_akar == 1 ? posisi[slot_entri] : panjang_VALUE[target[slot_entri]]);
+        if (Tugas_akar < 0 || Tugas_akar > 2 || jarak < -16384 || jarak > 16384) return -22;
+        int 새위치 = jarak + (Tugas_akar == 0 ? 0 : Tugas_akar == 1 ? posisi[slot_entri] : panjang_VALUE[target[slot_entri]]);
         if (새위치 < 0 || 새위치 > 16384) return -22;
         posisi[slot_entri] = 새위치; return 새위치;
     }
@@ -133,7 +133,7 @@ public final class BerkasMemori {
     public static int 공개파일크기(int INDEX) { return INDEX >= 0 && INDEX < file_COUNT ? panjang_VALUE[INDEX] : -22; }
     static int[] 정규 = new int[64], saat_ini_item = new int[64], Direktori_nama = new int[16 * 64], Direktori_panjang = new int[16];
     static int 정규길이, saat_ini_panjang;
-    static boolean 접두(int[] 이름들, int jalankan, int jalur_VALUE, int[] depan_VALUE, int spasi_baris_jalur) {
+    static boolean Prefiks(int[] 이름들, int jalankan, int jalur_VALUE, int[] depan_VALUE, int spasi_baris_jalur) {
         if (jalur_VALUE < spasi_baris_jalur) return false;
         for (int Loop_INDEX = 0; Loop_INDEX < spasi_baris_jalur; Loop_INDEX++) if (이름들[jalankan + Loop_INDEX] != depan_VALUE[Loop_INDEX]) return false;
         return true;
@@ -160,7 +160,7 @@ public final class BerkasMemori {
     }
     static int FIND_Direktori(int entri_COUNT) {
         if (entri_COUNT == 0) return 0;
-        for (int Loop_INDEX = 1; Loop_INDEX < 16; Loop_INDEX++) if (Direktori_panjang[Loop_INDEX] == entri_COUNT && 접두(Direktori_nama, Loop_INDEX * 64, entri_COUNT, 정규, entri_COUNT)) return Loop_INDEX;
+        for (int Loop_INDEX = 1; Loop_INDEX < 16; Loop_INDEX++) if (Direktori_panjang[Loop_INDEX] == entri_COUNT && Prefiks(Direktori_nama, Loop_INDEX * 64, entri_COUNT, 정규, entri_COUNT)) return Loop_INDEX;
         return -1;
     }
     static int cek_induk() {
@@ -189,12 +189,12 @@ public final class BerkasMemori {
     public static int hapus_Direktori() {
         int 처리값 = normalkan_VALUE(); if (처리값 < 0) return 처리값;
         int 폴더번호 = FIND_Direktori(정규길이); if (폴더번호 < 0) return -2; if (폴더번호 == 0) return -16;
-        if (saat_ini_panjang == 정규길이 && 접두(saat_ini_item, 0, saat_ini_panjang, 정규, 정규길이)) return -16;
+        if (saat_ini_panjang == 정규길이 && Prefiks(saat_ini_item, 0, saat_ini_panjang, 정규, 정규길이)) return -16;
         for (int Loop_INDEX = 0; Loop_INDEX < file_COUNT; Loop_INDEX++) {
-            if (이름길이[Loop_INDEX] > 정규길이 && 접두(Nama_2, Loop_INDEX * 64, 이름길이[Loop_INDEX], 정규, 정규길이) && Nama_2[Loop_INDEX * 64 + 정규길이] == '/') return -39;
+            if (이름길이[Loop_INDEX] > 정규길이 && Prefiks(Nama_2, Loop_INDEX * 64, 이름길이[Loop_INDEX], 정규, 정규길이) && Nama_2[Loop_INDEX * 64 + 정규길이] == '/') return -39;
         }
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) {
-            if (Direktori_panjang[Loop_INDEX] > 정규길이 && 접두(Direktori_nama, Loop_INDEX * 64, Direktori_panjang[Loop_INDEX], 정규, 정규길이) && Direktori_nama[Loop_INDEX * 64 + 정규길이] == '/') return -39;
+            if (Direktori_panjang[Loop_INDEX] > 정규길이 && Prefiks(Direktori_nama, Loop_INDEX * 64, Direktori_panjang[Loop_INDEX], 정규, 정규길이) && Direktori_nama[Loop_INDEX * 64 + 정규길이] == '/') return -39;
         }
         Direktori_panjang[폴더번호] = 0; return 0;
     }
@@ -208,7 +208,7 @@ public final class BerkasMemori {
         이름길이[원본번호] = 정규길이; for (int Loop_INDEX = 0; Loop_INDEX < 정규길이; Loop_INDEX++) Nama_2[원본번호 * 64 + Loop_INDEX] = 정규[Loop_INDEX]; return 0;
     }
     static int entri_Mulai(int[] data_ARRAY, int 시작점, int entri_COUNT) {
-        if (!접두(data_ARRAY, 시작점, entri_COUNT, 정규, 정규길이)) return -1;
+        if (!Prefiks(data_ARRAY, 시작점, entri_COUNT, 정규, 정규길이)) return -1;
         int Mulai_posisi = 정규길이;
         if (Mulai_posisi > 0) { if (entri_COUNT <= Mulai_posisi || data_ARRAY[시작점 + Mulai_posisi] != '/') return -1; Mulai_posisi++; }
         if (entri_COUNT <= Mulai_posisi) return -1;

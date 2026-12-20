@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(Besedilo):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', Besedilo):
         raise argparse.ArgumentTypeError('ločljivost_VALUE oblika_VALUE: 1920x1080')
-    너비, višina_VALUE = map(int, Besedilo.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= višina_VALUE <= 1080):
-        raise argparse.ArgumentTypeError('Podpora_VALUE izrezek: 너비 640~1920, višina_VALUE 480~1080')
-    return 너비, višina_VALUE
+    širina, višina_VALUE = map(int, Besedilo.split('x'))
+    if not (640 <= širina <= 1920 and 480 <= višina_VALUE <= 1080):
+        raise argparse.ArgumentTypeError('Podpora_VALUE izrezek: širina 640~1920, višina_VALUE 480~1080')
+    return širina, višina_VALUE
 
 
 def Ukaz(ločljivost_VALUE=(640, 480)):
@@ -61,9 +61,9 @@ def Ukaz(ločljivost_VALUE=(640, 480)):
     지원목록 = subprocess.check_output(Ozadje_VALUE + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, višina_VALUE = 해상도읽기('{}x{}'.format(*ločljivost_VALUE))
+    širina, višina_VALUE = 해상도읽기('{}x{}'.format(*ločljivost_VALUE))
     return Ozadje_VALUE + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
+                   '-global', 'bcm2835-fb.xres=' + str(širina),
                    '-global', 'bcm2835-fb.yres=' + str(višina_VALUE), '-kernel',
                    str(pobuda_koren / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
@@ -71,7 +71,7 @@ def Ukaz(ločljivost_VALUE=(640, 480)):
 def Zaženi():
     razčlenjevalnik = argparse.ArgumentParser(description='lastno Java Pi4 jedro_VALUE. 직렬 셸은 Ctrl+A X, --desktop은 Ctrl+C로 Izhod_aplikacija.')
     razčlenjevalnik.add_argument('--display', default='none', help='none 또는 gtk/sdl (gostiti Podpora_VALUE 필요)')
-    razčlenjevalnik.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 화면 Velikost. 예: 1920x1080; privzeta_vrednost 640x480')
+    razčlenjevalnik.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 ekran Velikost. 예: 1920x1080; privzeta_vrednost 640x480')
     razčlenjevalnik.add_argument('--vnc', help='예: 127.0.0.1:2 → VNC strojna_oprema_vrata 5902. Ključ_VALUE 입력은 UART 터미널에서 합니다.')
     razčlenjevalnik.add_argument('--desktop', action='store_true', help='VNC 키보드/한글 입력을 UART로 연결하고 GUI 터미널을 엽니다.')
     razčlenjevalnik.add_argument('--port', type=int, default=5902, help='--desktop의 localhost VNC strojna_oprema_vrata')
@@ -84,7 +84,7 @@ def Zaženi():
     razčlenjevalnik.add_argument('--pip', action='store_true', help='PyPI vir_drevo sveženj 중계 Zaženi (--network 필요, MicroPython 호환 소스만)')
     razčlenjevalnik.add_argument('--pip-port', type=int, default=8027, help='sveženj 중계의 localhost TCP strojna_oprema_vrata')
     razčlenjevalnik.add_argument('--pip-cache', type=Path, default=pobuda_koren/'build/pip-cache')
-    razčlenjevalnik.add_argument('--pip-offline', action='store_true', help='이미 받은 배포 파일만 제공')
+    razčlenjevalnik.add_argument('--pip-offline', action='store_true', help='이미 받은 Porazdelitev 파일만 제공')
     argument_ARRAY = razčlenjevalnik.parse_args()
     if argument_ARRAY.remote:
         argument_ARRAY.network=True

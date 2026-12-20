@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 같은 RAM VFS와 표준 입출력을 쓰는 셸 내장 도구. */
+/** 같은 RAM VFS와 표준 입출력을 쓰는 셸 내장 Ebikozesebwa. */
 public final class 셸도구 {
     static int[] 자료 = new int[16384];
     static int 입력파일 = -1;
@@ -41,7 +41,7 @@ public final class 셸도구 {
         }
         if (처리값 < 0) 명령해석기.Kiremya(처리값);
     }
-    static void 복사(boolean 이동여부) {
+    static void Koppa(boolean 이동여부) {
         if (명령해석기.토큰수 != 3) { 명령해석기.KIGENDERWA = 2; 단말.쓰기("사용법: cp/mv 원본 목적지 (Fayiro)\n"); return; }
         int 처리값 = 명령해석기.경로(1); if (처리값 >= 0) 처리값 = 기억파일.정규화();
         if (처리값 < 0) { 명령해석기.Kiremya(처리값); return; }

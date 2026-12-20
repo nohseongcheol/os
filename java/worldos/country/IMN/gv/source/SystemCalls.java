@@ -29,10 +29,10 @@ public final class SystemCalls {
     public static void close(RandomAccessFile COADAN) throws IOException {
         COADAN.close();
     }
-    public static void remove(String path) throws IOException {
+    public static void Scryss_y_coadan(String path) throws IOException {
         Files.delete(Paths.get(path));
     }
-    public static long size(String path) throws IOException {
+    public static long Mooadys(String path) throws IOException {
         return Files.size(Paths.get(path));
     }
     public static Socket connect(String address, int port) throws IOException {

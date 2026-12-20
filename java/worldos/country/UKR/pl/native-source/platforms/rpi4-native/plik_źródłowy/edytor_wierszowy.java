@@ -29,8 +29,8 @@ public final class edytor_wierszowy {
         return 글칸수;
     }
     static void 다시() {
-        단말.Zapis("\r\u001b[2K");
-        단말.Zapis(wiersz_polecenia ? "jkoros-native> " : "edit> ");
+        terminal.Zapis("\r\u001b[2K");
+        terminal.Zapis(wiersz_polecenia ? "jkoros-native> " : "edit> ");
         보이는줄();
     }
     // 한 물리 wiersz_wejścia 안에서 좌우로 이동한다. 긴 명령의 재표시가 위쪽 출력을 지우지 않는다.
@@ -40,11 +40,11 @@ public final class edytor_wierszowy {
         while (폭(START_okno, kursor_WARTOŚĆ) > 보이는폭()) START_okno = BACK_WARTOŚĆ(START_okno);
         int Koniec_stanowisko = START_okno;
         while (Koniec_stanowisko < Rozmiar && 폭(START_okno, BACK_WARTOŚĆ(Koniec_stanowisko)) <= 보이는폭()) Koniec_stanowisko = BACK_WARTOŚĆ(Koniec_stanowisko);
-        단말.Zapis("\r\u001b["); 단말.identyfikator(wiersz_polecenia ? 16 : 7); 단말.Zapis("G\u001b[K");
-        if (START_okno > 0) 단말.문자('<');
+        terminal.Zapis("\r\u001b["); terminal.identyfikator(wiersz_polecenia ? 16 : 7); terminal.Zapis("G\u001b[K");
+        if (START_okno > 0) terminal.문자('<');
         for (int Loop_INDEKS = START_okno; Loop_INDEKS < Koniec_stanowisko; Loop_INDEKS++) Tablica.직렬쓰기(polecenie_interpreter.wiersz_wejścia[Loop_INDEKS]);
-        단말.문자(Koniec_stanowisko < Rozmiar ? '>' : ' ');
-        단말.Zapis("\u001b["); 단말.identyfikator(폭(kursor_WARTOŚĆ, Koniec_stanowisko) + 1); 단말.문자('D');
+        terminal.문자(Koniec_stanowisko < Rozmiar ? '>' : ' ');
+        terminal.Zapis("\u001b["); terminal.identyfikator(폭(kursor_WARTOŚĆ, Koniec_stanowisko) + 1); terminal.문자('D');
         가로보기 = START_okno > 0 || Koniec_stanowisko < Rozmiar || 폭(0, Rozmiar) > 보이는폭();
     }
     static void dołączać_LOG() {
@@ -67,8 +67,8 @@ public final class edytor_wierszowy {
     }
     static void program_LOG() {
         for (int wpis_ILE_LICZB = 0; wpis_ILE_LICZB < LOG_ILE_LICZB; wpis_ILE_LICZB++) {
-            int 보관칸 = (LOG_zapis_Koniec + 16 - LOG_ILE_LICZB + wpis_ILE_LICZB) % 16; 단말.identyfikator(wpis_ILE_LICZB + 1); 단말.Zapis("  ");
-            for (int Loop_INDEKS = 0; Loop_INDEKS < LOG_długość[보관칸]; Loop_INDEKS++) Tablica.직렬쓰기(LOG_zapis[보관칸 * 1024 + Loop_INDEKS]); 단말.문자(10);
+            int 보관칸 = (LOG_zapis_Koniec + 16 - LOG_ILE_LICZB + wpis_ILE_LICZB) % 16; terminal.identyfikator(wpis_ILE_LICZB + 1); terminal.Zapis("  ");
+            for (int Loop_INDEKS = 0; Loop_INDEKS < LOG_długość[보관칸]; Loop_INDEKS++) Tablica.직렬쓰기(LOG_zapis[보관칸 * 1024 + Loop_INDEKS]); terminal.문자(10);
         }
     }
     static void Dodaj_kandydat(int[] dane_TABLICA, int START_stanowisko, int wpis_ILE_LICZB, int 접두말, int suma_ILE_LICZB, boolean Katalog_identyfikator) {
@@ -110,8 +110,8 @@ public final class edytor_wierszowy {
         kursor_WARTOŚĆ = Rozmiar; 다시();
     }
     static int 탈출읽기() {
-        int 시작점 = Tablica.밀리초();
-        while (Tablica.밀리초() - 시작점 < 80) { int bajt_dane = Tablica.직렬읽기(); if (bajt_dane >= 0) return bajt_dane; Tablica.Dochód_CPU(); }
+        int 시작점 = Tablica.milisekunda();
+        while (Tablica.milisekunda() - 시작점 < 80) { int bajt_dane = Tablica.직렬읽기(); if (bajt_dane >= 0) return bajt_dane; Tablica.Dochód_CPU(); }
         return -1;
     }
     static void 탈출() {
@@ -138,9 +138,9 @@ public final class edytor_wierszowy {
             if (Tablica.interpretator_poleceń(14) != 0) 다시(); if (bajt_dane < 0) { Tablica.Dochód_CPU(); continue; }
             if (bajt_dane == 10 && polecenie_interpreter.Wstecz_linia) { polecenie_interpreter.Wstecz_linia = false; continue; } polecenie_interpreter.Wstecz_linia = bajt_dane == 13;
             if (bajt_dane == 27) { 탈출(); continue; }
-            if (bajt_dane == 3) { 단말.Zapis("^C\n"); return -1; }
+            if (bajt_dane == 3) { terminal.Zapis("^C\n"); return -1; }
             if (bajt_dane == 4 && Rozmiar == 0 && wiersz_polecenia) { if (Tablica.interpretator_poleceń(2) != 0) polecenie_interpreter.interpretator_poleceń(true); return -1; }
-            if (bajt_dane == 13 || bajt_dane == 10) { 단말.문자(10); if (!przepełnienie) dołączać_LOG(); return przepełnienie ? -2 : Rozmiar; }
+            if (bajt_dane == 13 || bajt_dane == 10) { terminal.문자(10); if (!przepełnienie) dołączać_LOG(); return przepełnienie ? -2 : Rozmiar; }
             if (bajt_dane == 9 && wiersz_polecenia) { Wykonane_WARTOŚĆ(); continue; }
             if (bajt_dane == 1 || bajt_dane == 5) { kursor_WARTOŚĆ = bajt_dane == 1 ? 0 : Rozmiar; 다시(); continue; }
             if (bajt_dane == 8 || bajt_dane == 127 || bajt_dane == 21) {

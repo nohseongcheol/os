@@ -59,14 +59,14 @@ def നടപ്പിലാക്കുക():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            പരിസരം = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def സുരക്ഷിതം_ഷെല്(പാസ്_വേഡ്_മൂല്യം, നിര്_ദേശം_മൂല്യം, 추가=()):
-                환경['JKOROS_TEST_PASSWORD']=പാസ്_വേഡ്_മൂല്യം
+                പരിസരം['JKOROS_TEST_PASSWORD']=പാസ്_വേഡ്_മൂല്യം
                 인수=['ssh','-v']+list(추가)+['-p',str(ഷെല്_പോര്_ട്ട്),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',നിര്_ദേശം_മൂല്യം]
                 അളവ്=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                                    env=പരിസരം,start_new_session=True,timeout=50)
                 return അളവ്
             അളവ്=സുരക്ഷിതം_ഷെല്('!' + സജ്ജീകരണം['ssh_password'], 'echo SHOULD_NOT_RUN')
             (ഫലം/'ssh-rejected.log').write_bytes(അളവ്.stderr)
@@ -98,7 +98,7 @@ def നടപ്പിലാക്കുക():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(ഷെല്_പോര്_ട്ട്),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            ഇടപെടാനുതകുന്ന_സെഷൻ=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            ഇടപെടാനുതകുന്ന_സെഷൻ=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=പരിസരം,start_new_session=True,bufsize=0)
             대화기록=bytearray();തിരഞ്ഞെടുക്കല്_മൂല്യം=selectors.DefaultSelector();തിരഞ്ഞെടുക്കല്_മൂല്യം.register(ഇടപെടാനുതകുന്ന_സെഷൻ.stdout,selectors.EVENT_READ)
             def 대화읽기(പ്രദർശനം_മൂല്യം):
                 마감=time.monotonic()+30
@@ -139,22 +139,22 @@ def നടപ്പിലാക്കുക():
             నివేదిక_മൂല്യം['checks'].append('VNC incorrect password rejected')
             കണക്ടു്_ചെയ്യുക,അവസ്ഥ_മൂല്യം=화면인증(സജ്ജീകരണം['vnc_password']);assert അവസ്ഥ_മൂല്യം==0
             with കണക്ടു്_ചെയ്യുക:
-                കണക്ടു്_ചെയ്യുക.sendall(b'\x01');초기=정확히(കണക്ടു്_ചെയ്യുക,24);너비,높이=struct.unpack('!HH',초기[:4]);പേരു്=정확히(കണക്ടു്_ചെയ്യുക,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==പേരു്
+                കണക്ടു്_ചെയ്യുക.sendall(b'\x01');초기=정확히(കണക്ടു്_ചെയ്യുക,24);വീതി,ഉയരം=struct.unpack('!HH',초기[:4]);പേരു്=정확히(കണക്ടു്_ചെയ്യുക,struct.unpack('!I',초기[20:24])[0])
+                assert (വീതി,ഉയരം)==(640,480) and b'jkoros native'==പേരു്
                 def 화면(증분=0):
-                    കണക്ടു്_ചെയ്യുക.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(കണക്ടു്_ചെയ്യുക,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    ഡ്രോയിംഗ്_മൂല്യം=bytearray(너비*높이*4)
+                    കണക്ടു്_ചെയ്യുക.sendall(struct.pack('!BBHHHH',3,증분,0,0,വീതി,ഉയരം));머리=정확히(കണക്ടു്_ചെയ്യുക,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    ഡ്രോയിംഗ്_മൂല്യം=bytearray(വീതി*ഉയരം*4)
                     for _ in range(수):
-                        x_ഏകോപനം,Y_ബട്ടൺ_ഏകോപനം,영역너비,영역높이,విధానం_മോഡ്=struct.unpack('!HHHHi',정확히(കണക്ടു്_ചെയ്യുക,12));assert విధానం_മോഡ്==0 and x_ഏകോപനം+영역너비<=너비 and Y_ബട്ടൺ_ഏകോപനം+영역높이<=높이
+                        x_ഏകോപനം,Y_ബട്ടൺ_ഏകോപനം,영역너비,영역높이,విధానం_മോഡ്=struct.unpack('!HHHHi',정확히(കണക്ടു്_ചെയ്യുക,12));assert విధానం_മോഡ്==0 and x_ഏകോപനം+영역너비<=വീതി and Y_ബട്ടൺ_ഏകോപനം+영역높이<=ഉയരം
                         പെല്=정확히(കണക്ടു്_ചെയ്യുക,영역너비*영역높이*4);합계+=len(പെല്)
-                        for ലൈൻ in range(영역높이):ഡ്രോയിംഗ്_മൂല്യം[((Y_ബട്ടൺ_ഏകോപനം+ലൈൻ)*너비+x_ഏകോപനം)*4:((Y_ബട്ടൺ_ഏകോപനം+ലൈൻ)*너비+x_ഏകോപനം+영역너비)*4]=പെല്[ലൈൻ*영역너비*4:(ലൈൻ+1)*영역너비*4]
+                        for ലൈൻ in range(영역높이):ഡ്രോയിംഗ്_മൂല്യം[((Y_ബട്ടൺ_ഏകോപനം+ലൈൻ)*വീതി+x_ഏകോപനം)*4:((Y_ബട്ടൺ_ഏകോപനം+ലൈൻ)*വീതി+x_ഏകോപനം+영역너비)*4]=പെല്[ലൈൻ*영역너비*4:(ലൈൻ+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(ഡ്രോയിംഗ്_മൂല്യം),'raw','BGRX').save(str(ഫലം/'native-vnc.png'))
+                        Image.frombytes('RGB',(വീതി,ഉയരം),bytes(ഡ്രോയിംഗ്_മൂല്യം),'raw','BGRX').save(str(ഫലം/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=화면();assert 수>0 and 합계==വീതി*ഉയരം*4
                 నివేదిక_മൂല്യം['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=화면(1);assert 합계<വീതി*ഉയരം*4
                 నివేదిక_മൂല്യം['checks'].append('RFB incremental update')
                 처음=len(ലോഗ്_രേഖ)
                 for പ്രതീകം_മൂല്യം in 'echo VNC_NATIVE_PASS\r':

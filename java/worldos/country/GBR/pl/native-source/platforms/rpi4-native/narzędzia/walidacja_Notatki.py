@@ -24,7 +24,7 @@ def Uruchom_2():
         ścieżka_względna = 'report.json' if Nazwa == 'boot' else Nazwa+'/report.json'
         dane = json.loads((walidacja_ścieżka/ścieżka_względna).read_text())
         if not dane.get('passed') or dane.get('kernel_sha256') != jądro_skrót:
-            raise SystemExit('bieżący_towar 커널에 대한 성공 기록이 필요합니다: '+ścieżka_względna)
+            raise SystemExit('bieżący_towar 커널에 대한 powodzenie 기록이 필요합니다: '+ścieżka_względna)
         기록들[Nazwa] = {'passed': True, 'report': ścieżka_względna}
     czek_nazwa = json.loads((walidacja_ścieżka/'naming/report.json').read_text())
     if not czek_nazwa['passed'] or not czek_nazwa['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -32,7 +32,7 @@ def Uruchom_2():
         if skrót_Plik(Project_korzeń/ścieżka_2) != 기대값: raise SystemExit('명명 검사 BACK_WARTOŚĆ 바뀐 C plik_źródłowy: '+ścieżka_2)
     자바검사 = json.loads((walidacja_ścieżka/'jvm/report.json').read_text())
     직접화면 = json.loads((walidacja_ścieżka/'swing/report.json').read_text())
-    if not 직접화면.get('direct_korean_gui'): raise SystemExit('polski 직접 화면 Wykonaj_polecenie testy 필요')
+    if not 직접화면.get('direct_korean_gui'): raise SystemExit('polski 직접 ekran Wykonaj_polecenie testy 필요')
     czek_bajt_WARTOŚĆ = json.loads((walidacja_ścieżka/'naming/direct-bytecode.json').read_text())
     if not czek_bajt_WARTOŚĆ['passed'] or czek_bajt_WARTOŚĆ['jar_sha256'] != skrót_Plik(Project_korzeń/'dist/jkoros-native-korean.jar'):
         raise SystemExit('bieżący_towar polski 라이브러리의 직접 호출 바이트코드 확인 필요')
@@ -49,18 +49,18 @@ def Uruchom_2():
     if sorted(czek_zmienić_rozmiar['resolutions']) != [[640,480],[1920,1080]]:
         raise SystemExit('두 해상도의 모서리 Rozmiar 조절 testy 필요')
     if not 예제검사.get('swing_example_korean_input_button_label_and_close') or 예제검사['examples_executed'] != 13:
-        raise SystemExit('polski Swing 창을 포함한 예제 13개 testy 필요')
+        raise SystemExit('polski Swing 창을 포함한 przykład 13개 testy 필요')
     if sorted(czek_rozdzielczość['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
-        raise SystemExit('640×480, 1280×720, 1920×1080 rzeczywisty_dane 화면 testy 필요')
+        raise SystemExit('640×480, 1280×720, 1920×1080 rzeczywisty_dane ekran testy 필요')
     if 자바검사['korean_library_sha256'] != skrót_Plik(Project_korzeń/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 testy BACK_WARTOŚĆ 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java testy BACK_WARTOŚĆ 라이브러리가 바뀌었습니다.')
     for Nazwa in ('한국어통신시험','한국어예외시험'):
         if not any(wpis_WARTOŚĆ['name']==Nazwa and wpis_WARTOŚĆ.get('openjdk_output_equal') for wpis_WARTOŚĆ in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 testy 필요: '+Nazwa)
     wyjątek_Lista = sorted(ścieżka_2.stem for ścieżka_2 in (Project_korzeń/'한국어자바/polski/własny').glob('*wyjątek.java'))
     wyjątek_LOG = (walidacja_ścieżka/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for Nazwa in wyjątek_Lista:
-        if '\n'+Nazwa+'\n' not in wyjątek_LOG: raise SystemExit('wyjątek generować·잡기·설명 testy 필요: '+Nazwa)
+        if '\n'+Nazwa+'\n' not in wyjątek_LOG: raise SystemExit('wyjątek generować·잡기·Opis testy 필요: '+Nazwa)
     명세 = json.loads((Project_korzeń/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != skrót_Plik(Project_korzeń/'dist/jkoros-native-rpi4.img'):
         raise SystemExit('dystrybucja_WARTOŚĆ OBRAZ_WARTOŚĆ skrót_Plik 불일치')
@@ -70,14 +70,14 @@ def Uruchom_2():
         부팅설정 = pakiet.read('config.txt')
         for Nazwa, Rozmiar in zip(('width', 'height'), 명세['framebuffer_resolution']):
             if 'framebuffer_'+Nazwa+'='+str(Rozmiar) not in 부팅설정.decode().splitlines():
-                raise SystemExit('rozruch_maszyny ZIP 화면 Ustawienia 불일치')
+                raise SystemExit('rozruch_maszyny ZIP ekran Ustawienia 불일치')
     with tempfile.TemporaryDirectory(prefix='release-check-', dir=str(Project_korzeń/'build')) as 임시:
         복사본 = Path(임시)/'kernel8.img'
         subprocess.check_call(['mcopy','-i',str(Project_korzeń/'dist/jkoros-native-rpi4.img')+'@@1048576','::/kernel8.img',str(복사본)])
         if skrót_Plik(복사본) != jądro_skrót: raise SystemExit('SD OBRAZ_WARTOŚĆ jądro_WARTOŚĆ 불일치')
         kopiować_Ustawienia = Path(임시)/'config.txt'
         subprocess.check_call(['mcopy','-i',str(Project_korzeń/'dist/jkoros-native-rpi4.img')+'@@1048576','::/config.txt',str(kopiować_Ustawienia)])
-        if kopiować_Ustawienia.read_bytes() != 부팅설정: raise SystemExit('SD 영상과 ZIP 화면 Ustawienia 불일치')
+        if kopiować_Ustawienia.read_bytes() != 부팅설정: raise SystemExit('SD 영상과 ZIP ekran Ustawienia 불일치')
     LOG_zapis = {'passed': True, 'verified_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
             'target': 'own Java AOT kernel, Raspberry Pi 4 ARM64', 'kernel_sha256': jądro_skrót,
             'linux_kernel_loaded': False, 'physical_board_tested': False,

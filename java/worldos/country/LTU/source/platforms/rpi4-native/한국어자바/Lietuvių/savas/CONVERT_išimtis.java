@@ -6,10 +6,10 @@ final class CONVERT_išimtis {
     private CONVERT_išimtis() {}
     public static Į_I_išimtis Į_I(java.io.IOException KLAIDA) {
         if (KLAIDA instanceof Į_I_išimtis) return (Į_I_išimtis)KLAIDA;
-        if (KLAIDA instanceof java.net.SocketTimeoutException) return new Palauk_SKIRTASIS_LAIKAS_išimtis("통신 대기시간을 넘었습니다.");
+        if (KLAIDA instanceof java.net.SocketTimeoutException) return new Palauk_SKIRTASIS_LAIKAS_išimtis("Ryšiai 대기시간을 넘었습니다.");
         if (KLAIDA instanceof java.net.UnknownHostException) return new ADDRESS_LOOKUP_išimtis("주소를 확인할 numeris 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (KLAIDA instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 COLUMN_VALUE numeris 없습니다.");
-        if (KLAIDA instanceof java.net.SocketException) return new 통신예외("통신 Prisijungti 작업 triktis_VALUE: " + KLAIDA.getMessage());
+        if (KLAIDA instanceof java.net.SocketException) return new 통신예외("Ryšiai Prisijungti 작업 triktis_VALUE: " + KLAIDA.getMessage());
         return new Į_I_išimtis("Į_I 작업 triktis_VALUE: " + KLAIDA.getMessage());
     }
     public static RuntimeException Vykdyti_komanda(RuntimeException KLAIDA) {

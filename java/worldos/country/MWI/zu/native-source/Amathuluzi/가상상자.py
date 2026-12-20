@@ -19,9 +19,9 @@ class 실행오류(RuntimeError):
 
 
 def yenza_isihumushi_miyalelo_umyalo(인수):
-    환경 = dict(os.environ, LC_ALL='C')
+    inhlalo = dict(os.environ, LC_ALL='C')
     결과 = subprocess.run([str(inani) for inani in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+                         env=inhlalo, timeout=180)
     Okuqukethwe_inani = 결과.stdout.decode('utf-8', 'replace')
     if 결과.returncode:
         raise 실행오류('Umlayelo ukwehluleka_inani: ' + ' '.join(str(inani) for inani in 인수) + '\n' + Okuqukethwe_inani[-10000:])
@@ -103,8 +103,8 @@ class i_app_ikhabethe_le_app:
         if isimo_inani['uuid'] not in 등록됨:
             raise 실행오류('관리 VM이 등록되어 있지 않습니다. 기존 .vbox/machines 안의 VM 등록을 복구하세요. 새 VM으로 덮어쓰지 않습니다.')
         I_msinfo32_exe = isibaluli_inani(self.Umlayelo(['VBoxManage', 'showvminfo', isimo_inani['uuid'], '--machinereadable']))
-        위치 = Path(I_msinfo32_exe.get('CfgFile', '')).resolve()
-        if self.Indlela_2('machines').resolve() not in 위치.parents or I_msinfo32_exe.get('UUID') != isimo_inani['uuid']:
+        Isimo = Path(I_msinfo32_exe.get('CfgFile', '')).resolve()
+        if self.Indlela_2('machines').resolve() not in Isimo.parents or I_msinfo32_exe.get('UUID') != isimo_inani['uuid']:
             raise 실행오류('이 프로젝트의 VM Izinhlelo Indlela_2/UUID와 일치하지 않아 변경하지 않습니다.')
         표식 = self.Umlayelo(['VBoxManage', 'getextradata', isimo_inani['uuid'], 'JKOROS/Owner']).strip()
         if 표식 != 'Value: ' + isimo_inani['owner']:

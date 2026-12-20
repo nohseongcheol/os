@@ -17,7 +17,7 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 OpenJDK는 Java 파일 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI 연결,
 클래스 라이브러리의 C/C++ 구현, 실행기, 모듈 이미지 및 생성 도구를 함께 빌드한다.
 따라서 자체 AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
-공식 절차는 [OpenJDK 빌드 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
+공식 절차는 [OpenJDK 빌드 نوشتانک](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
 
 ## 소스 빌드 명령
 

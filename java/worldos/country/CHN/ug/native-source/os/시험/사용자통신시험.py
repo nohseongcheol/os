@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ھەقىقىي_مەلۇمات ring 3 ELF/باقار UDP 왕복/قوغدىماق_قىممىتى خاتالىق/시간 제한/잘못된 ELF를 검증한다."""
+"""ھەقىقىي_مەلۇمات ring 3 ELF/باقار UDP 왕복/قوغدىماق_قىممىتى خاتالىق/زامان 제한/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -16,7 +16,7 @@ import time
 
 
 class مەۋھۇم_ماشىنا:
-    def __init__(self, يول, 종류='elf', تور_قىممىتى=True, 저장매체=None):
+    def __init__(self, يول, تۈر='elf', تور_قىممىتى=True, 저장매체=None):
         self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
         مۇندەرىجە_قىممىتى = Path(self.임시.name)
         self.خاتىرە_قۇر = bytearray()
@@ -27,7 +27,7 @@ class مەۋھۇم_ماشىنا:
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(كۆرسەتكۈچ_يول) + ',server,nowait']
         بۇيرۇق += ['-netdev', 'user,id=net0', '-device', 'rtl8139,netdev=net0'] if تور_قىممىتى else ['-net', 'none']
-        بۇيرۇق += ['-kernel', str(يول)] if 종류 == 'elf' else ['-cdrom', str(يول), '-boot', 'd']
+        بۇيرۇق += ['-kernel', str(يول)] if تۈر == 'elf' else ['-cdrom', str(يول), '-boot', 'd']
         if 저장매체 is not None:
             بۇيرۇق += ['-drive', 'file=' + str(저장매체) + ',format=raw,if=ide,index=0']
         self.جەريان_قىممىتى = subprocess.Popen(بۇيرۇق, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -36,7 +36,7 @@ class مەۋھۇم_ماشىنا:
             while not (직렬경로.exists() and كۆرسەتكۈچ_يول.exists()):
                 if self.جەريان_قىممىتى.poll() is not None:
                     raise AssertionError(self.جەريان_قىممىتى.stderr.read().decode())
-                if time.monotonic() > 끝: raise AssertionError('QEMU ئىجرا_قىل_2 시간 초과')
+                if time.monotonic() > 끝: raise AssertionError('QEMU ئىجرا_قىل_2 زامان 초과')
                 time.sleep(0.03)
             self.직렬.connect(str(직렬경로))
             self.كۆرسەتكۈچ_قىممىتى.connect(str(كۆرسەتكۈچ_يول))
@@ -184,8 +184,8 @@ def ئىجرا_قىلىش_بۇيرۇق():
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            ماشىنا = مەۋھۇم_ماشىنا(ئورۇن / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+        for تۈر in ('elf', 'iso'):
+            ماشىنا = مەۋھۇم_ماشىنا(ئورۇن / ('build/kernel.elf' if تۈر == 'elf' else 'build/kernel.iso'), تۈر)
             try:
                 ماشىنا.بۇيرۇق('apps', ['hello', 'udp', 'netcheck', 'stress'])
                 ماشىنا.بۇيرۇق('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
@@ -198,8 +198,8 @@ def ئىجرا_قىلىش_بۇيرۇق():
                 ماشىنا.بۇيرۇق('run stress {}'.format(ئېغىز_قىممىتى), ['UDP STRESS PASS', 'Exit: 0'])
                 ماشىنا.بۇيرۇق('run udp 10.0.2.2 {} drop-me'.format(ئېغىز_قىممىتى), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 ماشىنا.بۇيرۇق('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                ئۆلچەم[종류] = ماشىنا.خاتىرە_قۇر.decode('utf-8', 'replace')
-                print('PASS: {} ئىشلەتكۈچى ELF/ring 3/ئۆزگەرگۈچىلەر/UDP باقار 왕복/시간 초과/قاپ 복귀'.format(종류), flush=True)
+                ئۆلچەم[تۈر] = ماشىنا.خاتىرە_قۇر.decode('utf-8', 'replace')
+                print('PASS: {} ئىشلەتكۈچى ELF/ring 3/ئۆزگەرگۈچىلەر/UDP باقار 왕복/زامان 초과/قاپ 복귀'.format(تۈر), flush=True)
             finally:
                 try: ماشىنا.بۇيرۇق('net', [])
                 except Exception: pass

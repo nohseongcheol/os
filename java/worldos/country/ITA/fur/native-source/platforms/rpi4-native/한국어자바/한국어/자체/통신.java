@@ -27,7 +27,7 @@ public final class 통신 {
     public static String 받기(DatagramSocket 종단) throws 입출력예외 {
         try {
         byte[] 바이트 = new byte[512]; DatagramPacket 전문 = new DatagramPacket(바이트, 바이트.length); 종단.receive(전문);
-        byte[] 결과 = new byte[전문.getLength()]; System.arraycopy(바이트, 0, 결과, 0, 결과.length); return 문자.복호화(결과);
+        byte[] ôfrin = new byte[전문.getLength()]; System.arraycopy(바이트, 0, ôfrin, 0, ôfrin.length); return 문자.복호화(ôfrin);
         } catch (java.io.IOException Erôr) { throw 예외변환.입출력(Erôr); }
         catch (RuntimeException Erôr) { throw 예외변환.실행(Erôr); }
     }

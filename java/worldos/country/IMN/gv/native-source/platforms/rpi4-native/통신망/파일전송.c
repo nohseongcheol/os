@@ -6,7 +6,7 @@
 extern uintptr_t 보드밀리초(void);
 extern int32_t 자바파일항목길이(int32_t), 자바파일항목바이트(int32_t,int32_t), 자바파일항목크기(int32_t);
 extern int32_t 자바파일항목개수(void);
-static int 수신창구 = -1, 제어연결 = -1, 수동연결 = -1, 자료 = -1;
+static int 수신창구 = -1, 제어연결 = -1, 수동연결 = -1, nheeghyn = -1;
 static unsigned 로그인됨, 사용자확인, 줄길이, 줄오류, 끝내기, 수행작업, 사용량, 보낸수, 실패여부;
 static unsigned 응답크기, 응답전송량, 다음접속번호;
 static uint32_t 활동시각;
@@ -25,27 +25,27 @@ static void 수치(unsigned 값, char *결과자료, unsigned *개수) {
     while (항목수) 결과자료[(*개수)++] = 숫자수[--항목수];
 }
 static void 전송멈추기(void) {
-    if (자료 >= 0) 통신닫기(자료); if (수동연결 >= 0) 통신닫기(수동연결);
-    자료 = 수동연결 = -1; 수행작업 = 사용량 = 보낸수 = 실패여부 = 0;
+    if (nheeghyn >= 0) 통신닫기(nheeghyn); if (수동연결 >= 0) 통신닫기(수동연결);
+    nheeghyn = 수동연결 = -1; 수행작업 = 사용량 = 보낸수 = 실패여부 = 0;
 }
-static void 연결끊기(void) {
+static void Scuirr_yn_co_chiangley(void) {
     전송멈추기(); if (제어연결 >= 0) 통신닫기(제어연결); 제어연결 = -1;
     로그인됨 = 사용자확인 = 줄길이 = 줄오류 = 응답크기 = 응답전송량 = 끝내기 = 0;
 }
 int 파일전송제어(int 동작) {
     if (동작 == 2) return 수신창구 >= 0;
-    if (동작 == 0) { 연결끊기(); if (수신창구 >= 0) 통신닫기(수신창구); 수신창구 = -1; return 0; }
+    if (동작 == 0) { Scuirr_yn_co_chiangley(); if (수신창구 >= 0) 통신닫기(수신창구); 수신창구 = -1; return 0; }
     if (동작 != 1) return -22; if (수신창구 >= 0) return 0;
     수신창구 = 통신끝점만들기(1); if (수신창구 < 0) return 수신창구;
     int 반환값 = 망주소묶기(수신창구, 망상태읽기(0,0), 21); if (!반환값) 반환값 = 연결기다리기(수신창구);
     if (반환값 < 0) { 통신닫기(수신창구); 수신창구 = -1; } return 반환값;
 }
-static int 경로(const char *이름) {
-    unsigned 개수 = 0; if (*이름 == '/') 이름++;
-    if (!*이름 || 같은지(이름, ".") || 같은지(이름, "..")) return 0;
+static int 경로(const char *ennym) {
+    unsigned 개수 = 0; if (*ennym == '/') ennym++;
+    if (!*ennym || 같은지(ennym, ".") || 같은지(ennym, "..")) return 0;
     파일이름[개수++] = '/';
-    while (*이름) {
-        unsigned char 문자값 = *이름++;
+    while (*ennym) {
+        unsigned char 문자값 = *ennym++;
         if (개수 >= 63 || 문자값 < 32 || 문자값 == 127 || 문자값 == '/' || 문자값 == '\\') return 0;
         파일이름[개수++] = 문자값;
     }
@@ -103,7 +103,7 @@ static void 명령(void) {
     else if (같은지(줄, "DELE")) { 응답(경로(부가인수) && pk_unlink(파일이름) == 0 ? "250 Deleted\r\n" : "550 Cannot delete file\r\n"); }
     else if (같은지(줄, "LIST") || 같은지(줄, "NLST") || 같은지(줄, "MLSD")) {
         if (수행작업) { 응답("450 Transfer in progress\r\n"); return; }
-        if (수동연결 < 0 && 자료 < 0) { 응답("425 Use PASV or EPSV\r\n"); return; }
+        if (수동연결 < 0 && nheeghyn < 0) { 응답("425 Use PASV or EPSV\r\n"); return; }
         if (*부가인수 && !같은지(부가인수,"/") && !같은지(부가인수,".") && !같은지(부가인수,"-a") && !같은지(부가인수,"-l") && !같은지(부가인수,"-la")) { 응답("550 Root listing only\r\n"); return; }
         목록보내기(같은지(줄,"MLSD") ? 2 : 같은지(줄,"LIST") ? 1 : 0); 수행작업 = 2;
         응답("150 Opening directory listing\r\n");
@@ -111,11 +111,11 @@ static void 명령(void) {
     else if (같은지(줄, "SIZE")) {
         if (!경로(부가인수)) { 응답("550 Invalid filename\r\n"); return; }
         int 파일기술자 = pk_open(파일이름, 읽기전용, 0); if (파일기술자 < 0) { 응답("550 File unavailable\r\n"); return; }
-        int 크기 = pk_size(파일기술자); pk_close(파일기술자); char 응답자료[32] = "213 "; unsigned 개수 = 4;
-        수치(크기, 응답자료, &개수); 응답자료[개수++] = '\r'; 응답자료[개수++] = '\n'; 응답자료[개수] = 0; 응답(응답자료);
+        int Mooadys = pk_size(파일기술자); pk_close(파일기술자); char 응답자료[32] = "213 "; unsigned 개수 = 4;
+        수치(Mooadys, 응답자료, &개수); 응답자료[개수++] = '\r'; 응답자료[개수++] = '\n'; 응답자료[개수] = 0; 응답(응답자료);
     } else if (같은지(줄, "STOR") || 같은지(줄, "RETR")) {
         if (수행작업) { 응답("450 Transfer in progress\r\n"); return; }
-        if (수동연결 < 0 && 자료 < 0) { 응답("425 Use PASV or EPSV\r\n"); return; }
+        if (수동연결 < 0 && nheeghyn < 0) { 응답("425 Use PASV or EPSV\r\n"); return; }
         if (!경로(부가인수)) { 응답("550 Invalid filename\r\n"); return; }
         수행작업 = 같은지(줄, "STOR") ? 1 : 2; 사용량 = 보낸수 = 실패여부 = 0;
         memcpy(전송파일이름, 파일이름, strlen(파일이름) + 1);
@@ -136,22 +136,22 @@ void 파일전송살피기(void) {
         else { 제어연결 = 들어온연결; 활동시각 = 보드밀리초(); 응답("220 jkoros native ARM64 FTP ready\r\n"); }
     }
     if (제어연결 < 0) return;
-    if ((uint32_t)(보드밀리초() - 활동시각) > 60000) { 연결끊기(); return; }
+    if ((uint32_t)(보드밀리초() - 활동시각) > 60000) { Scuirr_yn_co_chiangley(); return; }
     if (!끝내기) for (unsigned 처리한도 = 0; 처리한도 < 256; 처리한도++) {
         unsigned char 문자값; int 반환값 = 통신읽기(제어연결, &문자값, 1);
-        if (반환값 == -11) break; if (반환값 <= 0) { 연결끊기(); return; } 활동시각 = 보드밀리초();
+        if (반환값 == -11) break; if (반환값 <= 0) { Scuirr_yn_co_chiangley(); return; } 활동시각 = 보드밀리초();
         if (문자값 == '\n') { if (줄오류) 응답("500 Command too long or invalid\r\n"); else 명령(); 줄길이 = 줄오류 = 0; if (끝내기) break; }
         else if (문자값 != '\r') { if (!문자값 || 줄길이 >= sizeof(줄) - 1) 줄오류 = 1; else 줄[줄길이++] = 문자값; }
     }
-    if (수동연결 >= 0 && 자료 < 0) {
+    if (수동연결 >= 0 && nheeghyn < 0) {
         int 반환값 = 망연결받기(수동연결);
         if (반환값 >= 0) {
             if (상대통신주소(반환값) != 상대통신주소(제어연결)) 통신닫기(반환값);
-            else { 자료 = 반환값; 통신닫기(수동연결); 수동연결 = -1; 활동시각 = 보드밀리초(); }
+            else { nheeghyn = 반환값; 통신닫기(수동연결); 수동연결 = -1; 활동시각 = 보드밀리초(); }
         }
     }
-    if (수행작업 == 1 && 자료 >= 0) for (unsigned 처리한도 = 0; 처리한도 < 8; 처리한도++) {
-        unsigned char 자료덩이[512]; int 개수 = 통신읽기(자료, 자료덩이, sizeof(자료덩이));
+    if (수행작업 == 1 && nheeghyn >= 0) for (unsigned 처리한도 = 0; 처리한도 < 8; 처리한도++) {
+        unsigned char 자료덩이[512]; int 개수 = 통신읽기(nheeghyn, 자료덩이, sizeof(자료덩이));
         if (개수 == -11) break;
         if (개수 < 0) { 전송멈추기(); 응답("426 Data connection failed\r\n"); break; }
         활동시각 = 보드밀리초();
@@ -166,14 +166,17 @@ void 파일전송살피기(void) {
         if ((unsigned)개수 > sizeof(전송상태) - 사용량) 실패여부 = 1;
         if (!실패여부) { memcpy(전송상태 + 사용량, 자료덩이, 개수); 사용량 += 개수; }
     }
-    if (수행작업 == 2 && 자료 >= 0) {
-        int 개수 = 통신쓰기(자료, 전송상태 + 보낸수, 사용량 - 보낸수);
+    if (수행작업 == 2 && nheeghyn >= 0) {
+        int 개수 = 통신쓰기(nheeghyn, 전송상태 + 보낸수, 사용량 - 보낸수);
         if (개수 >= 0) { 보낸수 += 개수; 활동시각 = 보드밀리초(); if (보낸수 == 사용량) { 전송멈추기(); 응답("226 Transfer complete\r\n"); } }
         else if (개수 != -11) { 전송멈추기(); 응답("426 Data connection failed\r\n"); }
     }
     if (응답전송량 < 응답크기) {
         int 개수 = 통신쓰기(제어연결, 응답모음 + 응답전송량, 응답크기 - 응답전송량);
-        if (개수 > 0) 응답전송량 += 개수; else if (개수 != -11) { 연결끊기(); return; }
+        if (개수 > 0) 응답전송량 += 개수; else if (개수 != -11) { Scuirr_yn_co_chiangley(); return; }
     }
-    if (응답전송량 == 응답크기) { 응답크기 = 응답전송량 = 0; if (끝내기) 연결끊기(); }
+    if (응답전송량 == 응답크기) { 응답크기 = 응답전송량 = 0; if (끝내기) Scuirr_yn_co_chiangley(); }
 }
+
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));
+extern __typeof__(파일전송제어) ftp_control __attribute__((alias("파일전송제어")));

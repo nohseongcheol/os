@@ -45,23 +45,23 @@ public final class uitvoerbaar_laadprogramma {
 
     public static final class kopie {
         private final int START_ADRES;
-        private final List<sectie_WAARDE> 구역들;
+        private final List<sectie_WAARDE> sectielijst;
 
-        kopie(int START_ADRES, List<sectie_WAARDE> 구역들) {
+        kopie(int START_ADRES, List<sectie_WAARDE> sectielijst) {
             this.START_ADRES = START_ADRES;
-            this.구역들 = Collections.unmodifiableList(구역들);
+            this.sectielijst = Collections.unmodifiableList(sectielijst);
         }
 
         public int START_ADRES() {
             return START_ADRES;
         }
 
-        public List<sectie_WAARDE> 구역들() {
-            return 구역들;
+        public List<sectie_WAARDE> sectielijst() {
+            return sectielijst;
         }
     }
 
-    public kopie 검사(byte[] gegevens) {
+    public kopie Controles(byte[] gegevens) {
         if (gegevens == null || gegevens.length < 52
                 || gegevens[0] != 0x7f || gegevens[1] != 'E' || gegevens[2] != 'L' || gegevens[3] != 'F') {
             throw new IllegalArgumentException("ELF 마법값이 올바르지 않습니다.");
@@ -71,13 +71,13 @@ public final class uitvoerbaar_laadprogramma {
         }
         int START_ADRES = parseren_geheel_getal(gegevens, 24);
         int sectie_tabel_functie = parseren_geheel_getal(gegevens, 32);
-        int sectie_invoer_formaat_wijzigen = 짧은정수읽기(gegevens, 46);
-        int sectie_AANTAL = 짧은정수읽기(gegevens, 48);
+        int sectie_invoer_formaat_wijzigen = leesKorteGeheleWaarde(gegevens, 46);
+        int sectie_AANTAL = leesKorteGeheleWaarde(gegevens, 48);
         if (sectie_invoer_formaat_wijzigen < 40 || sectie_tabel_functie < 0
                 || (long) sectie_tabel_functie + (long) sectie_invoer_formaat_wijzigen * sectie_AANTAL > gegevens.length) {
             throw new IllegalArgumentException("ELF 구역표 범위가 올바르지 않습니다.");
         }
-        List<sectie_WAARDE> 구역들 = new ArrayList<sectie_WAARDE>();
+        List<sectie_WAARDE> sectielijst = new ArrayList<sectie_WAARDE>();
         for (int INDEX = 0; INDEX < sectie_AANTAL; INDEX++) {
             int positie = sectie_tabel_functie + INDEX * sectie_invoer_formaat_wijzigen;
             int soort_WAARDE = parseren_geheel_getal(gegevens, positie + 4);
@@ -88,9 +88,9 @@ public final class uitvoerbaar_laadprogramma {
             if (Grootte < 0 || (soort_WAARDE != 8 && ((long) Bestand_functie + Grootte > gegevens.length || Bestand_functie < 0))) {
                 throw new IllegalArgumentException("ELF sectie_WAARDE gegevens 범위가 올바르지 않습니다.");
             }
-            구역들.add(new sectie_WAARDE(soort_WAARDE, vlag_WAARDE, ADRES, Bestand_functie, Grootte));
+            sectielijst.add(new sectie_WAARDE(soort_WAARDE, vlag_WAARDE, ADRES, Bestand_functie, Grootte));
         }
-        return new kopie(START_ADRES, 구역들);
+        return new kopie(START_ADRES, sectielijst);
     }
 
     private int parseren_geheel_getal(byte[] gegevens, int positie) {
@@ -103,7 +103,7 @@ public final class uitvoerbaar_laadprogramma {
                 | ((gegevens[positie + 3] & 0xff) << 24);
     }
 
-    private int 짧은정수읽기(byte[] gegevens, int positie) {
+    private int leesKorteGeheleWaarde(byte[] gegevens, int positie) {
         if (positie < 0 || positie > gegevens.length - 2) {
             throw new IllegalArgumentException("ELF 짧은 geheel_getal 범위를 벗어났습니다.");
         }

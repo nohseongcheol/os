@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 정적 IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** Static IPv4/ARP/UDP. maxim 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class rețea_Teanc {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int rețea_mască = 0xffffff00; /* ip.conf:NETMASK */
@@ -58,12 +58,12 @@ public final class rețea_Teanc {
     static int pereche_adresa(int handle_VALUE) { int 칸 = INDEX(handle_VALUE); return 칸 < 0 ? -9 : RECEIVED_adresa[칸]; }
     static int pereche_număr_port(int handle_VALUE) { int 칸 = INDEX(handle_VALUE); return 칸 < 0 ? -9 : RECEIVED_număr_port[칸]; }
 
-    static void 바깥머리(int 종류, boolean difuza_VALUE) {
+    static void 바깥머리(int tipar, boolean difuza_VALUE) {
         for (int INDEX = 0; INDEX < 6; INDEX++) {
             출력틀[INDEX] = difuza_VALUE ? 255 : 찾은장치[INDEX];
             출력틀[6 + INDEX] = rețea_driver.mobil_adresa[INDEX];
         }
-        넣기16(출력틀, 12, 종류);
+        넣기16(출력틀, 12, tipar);
     }
     static void cerere_adresa(int destinație_VALUE) {
         바깥머리(0x0806, true);
@@ -78,14 +78,14 @@ public final class rețea_Teanc {
     static void Proces_adresa(int lungime_VALUE) {
         if (lungime_VALUE < 42 || întreg_16(입력틀, 14) != 1 || întreg_16(입력틀, 16) != 0x0800
             || 입력틀[18] != 6 || 입력틀[19] != 4 || întreg_32(입력틀, 38) != 내주소) { 폐기수++; return; }
-        int 종류 = întreg_16(입력틀, 20), pereche_VALUE = întreg_32(입력틀, 28);
-        if (종류 == 2 && pereche_VALUE == 찾을주소) {
+        int tipar = întreg_16(입력틀, 20), pereche_VALUE = întreg_32(입력틀, 28);
+        if (tipar == 2 && pereche_VALUE == 찾을주소) {
             for (int INDEX = 0; INDEX < 6; INDEX++) {
                 if (입력틀[6 + INDEX] != 입력틀[22 + INDEX] || 입력틀[32 + INDEX] != rețea_driver.mobil_adresa[INDEX]) return;
             }
             for (int INDEX = 0; INDEX < 6; INDEX++) 찾은장치[INDEX] = 입력틀[22 + INDEX];
             찾은주소 = pereche_VALUE;
-        } else if (종류 == 1) {
+        } else if (tipar == 1) {
             바깥머리(0x0806, false);
             넣기16(출력틀, 14, 1); 넣기16(출력틀, 16, 0x0800);
             출력틀[18] = 6; 출력틀[19] = 4; 넣기16(출력틀, 20, 2);
@@ -140,9 +140,9 @@ public final class rețea_Teanc {
         int Următorul_element = (adresa & rețea_mască) == (내주소 & rețea_mască) ? adresa : gateway_VALUE;
         if (Următorul_element == 찾은주소) return 0;
         찾을주소 = Următorul_element;
-        int Pornește = mobil_VALUE.밀리초(), Următorul_cerere = Pornește;
-        while (mobil_VALUE.밀리초() - Pornește < 1000) {
-            if (mobil_VALUE.밀리초() - Următorul_cerere >= 0) { cerere_adresa(Următorul_element); Următorul_cerere += 300; }
+        int Pornește = mobil_VALUE.milisecundă(), Următorul_cerere = Pornește;
+        while (mobil_VALUE.milisecundă() - Pornește < 1000) {
+            if (mobil_VALUE.milisecundă() - Următorul_cerere >= 0) { cerere_adresa(Următorul_element); Următorul_cerere += 300; }
             verifica();
             if (찾은주소 == Următorul_element) return 0;
             mobil_VALUE.잠시양보();
@@ -170,10 +170,10 @@ public final class rețea_Teanc {
         KR = rețea_driver.trimite(출력틀, lungime_VALUE + 42);
         return KR < 0 ? KR : lungime_VALUE;
     }
-    static int primi(int handle_VALUE, int[] date, int capacitate_VALUE, int 제한) {
+    static int primi(int handle_VALUE, int[] date, int capacitate_VALUE, int Limită) {
         int 칸 = INDEX(handle_VALUE);
         if (칸 < 0) return -9;
-        int Pornește = mobil_VALUE.밀리초();
+        int Pornește = mobil_VALUE.milisecundă();
         while (true) {
             verifica();
             int lungime_VALUE = RECEIVED_lungime[칸];
@@ -183,8 +183,8 @@ public final class rețea_Teanc {
                 for (int INDEX = 0; INDEX < lungime_VALUE; INDEX++) date[INDEX] = RECEIVED_date[칸 * 1024 + INDEX];
                 return lungime_VALUE;
             }
-            if (제한 == 0) return -11;
-            if (mobil_VALUE.밀리초() - Pornește >= 제한) return -110;
+            if (Limită == 0) return -11;
+            if (mobil_VALUE.milisecundă() - Pornește >= Limită) return -110;
             mobil_VALUE.잠시양보();
         }
     }

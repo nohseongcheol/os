@@ -9,46 +9,46 @@ import java.util.Map;
 /** engos FAT 읽기 계층과 같은 읽기 전용 COADAN 저장소의 관리 모델이다. */
 public final class 파일체계 {
     static final class 열린파일 {
-        final byte[] 자료;
+        final byte[] nheeghyn;
         int 위치;
         int 참조수 = 1;
 
-        열린파일(byte[] 자료) {
-            this.자료 = 자료;
+        열린파일(byte[] nheeghyn) {
+            this.nheeghyn = nheeghyn;
         }
     }
 
     private final Map<String, byte[]> 파일들 = new LinkedHashMap<String, byte[]>();
 
-    public void 파일추가(String 이름, byte[] 자료) {
-        파일들.put(정규이름(이름), Arrays.copyOf(자료, 자료.length));
+    public void 파일추가(String ennym, byte[] nheeghyn) {
+        파일들.put(정규이름(ennym), Arrays.copyOf(nheeghyn, nheeghyn.length));
     }
 
-    열린파일 열기(String 이름) {
-        byte[] 자료 = 파일들.get(정규이름(이름));
-        if (자료 == null) {
+    열린파일 Foashley(String ennym) {
+        byte[] nheeghyn = 파일들.get(정규이름(ennym));
+        if (nheeghyn == null) {
             return null;
         }
-        return new 열린파일(자료);
+        return new 열린파일(nheeghyn);
     }
 
-    public boolean 존재함(String 이름) {
-        return 파일들.containsKey(정규이름(이름));
+    public boolean 존재함(String ennym) {
+        return 파일들.containsKey(정규이름(ennym));
     }
 
-    public 파일정보 정보(String 이름) {
-        byte[] 자료 = 파일들.get(정규이름(이름));
-        if (자료 == null) {
+    public 파일정보 fys(String ennym) {
+        byte[] nheeghyn = 파일들.get(정규이름(ennym));
+        if (nheeghyn == null) {
             return null;
         }
-        return new 파일정보(자료.length, 0100444);
+        return new 파일정보(nheeghyn.length, 0100444);
     }
 
-    private String 정규이름(String 이름) {
-        if (이름 == null) {
+    private String 정규이름(String ennym) {
+        if (ennym == null) {
             throw new NullPointerException("COADAN 이름이 없습니다.");
         }
-        String 결과 = 이름.startsWith("/") ? 이름.substring(1) : 이름;
+        String 결과 = ennym.startsWith("/") ? ennym.substring(1) : ennym;
         return 결과.toUpperCase(Locale.ROOT);
     }
 }

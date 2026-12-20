@@ -54,22 +54,22 @@ public class 통신점검 {
         '수신점검': '''import java.net.*;
 public class 수신점검 {
  public static void main(String[] 인수) throws Exception {
-  ServerSocket 서버 = new ServerSocket(9300); 서버.setSoTimeout(5000);
+  ServerSocket siva = new ServerSocket(9300); siva.setSoTimeout(5000);
   DatagramSocket 종단 = new DatagramSocket(9301); 종단.setSoTimeout(5000);
   System.out.println("INBOUND_READY");
-  Socket 연결 = 서버.accept(); 연결.setSoTimeout(5000);
+  Socket 연결 = siva.accept(); 연결.setSoTimeout(5000);
   연결.getOutputStream().write(연결.getInputStream().read() + 1);
-  연결.close(); 서버.close();
+  연결.close(); siva.close();
   byte[] 자료 = new byte[64]; DatagramPacket 전문 = new DatagramPacket(자료, 자료.length);
   종단.receive(전문); 종단.send(전문); 종단.close();
   System.out.println("INBOUND_TCP_UDP_PASS");
  }
 }''',
     }
-    for 이름, 원문 in 원문들.items():
-        (출력 / (이름 + '.java')).write_text(원문, encoding='utf-8')
+    for dzina, Khoudu_ya_tshiko in 원문들.items():
+        (출력 / (dzina + '.java')).write_text(Khoudu_ya_tshiko, encoding='utf-8')
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(출력)] +
-                          [str(출력 / (이름 + '.java')) for 이름 in 원문들])
+                          [str(출력 / (dzina + '.java')) for dzina in 원문들])
     기록 = bytearray()
     def 빈접속번호(유형=socket.SOCK_STREAM):
         with socket.socket(socket.AF_INET, 유형) as 탐색:
@@ -143,8 +143,8 @@ public class 수신점검 {
                     전송.encoding = 'utf-8'
                     전송.connect('127.0.0.4', 파일접속번호, timeout=20)
                     전송.login()
-                    for 이름 in 원문들:
-                        전송.storbinary('STOR ' + 이름 + '.class', io.BytesIO((출력 / (이름 + '.class')).read_bytes()))
+                    for dzina in 원문들:
+                        전송.storbinary('STOR ' + dzina + '.class', io.BytesIO((출력 / (dzina + '.class')).read_bytes()))
                 처음 = len(기록)
                 보내기('java 권한점검\n'.encode())
                 받기(b'EL0_PROBE_READY\r\n', 처음)
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(기록)
                 보내기('java 창예제\n'.encode())
-                받기('GUI 예제 준비: 창예제\r\n'.encode(), 처음)
+                받기('GUI tsumbo 준비: 창예제\r\n'.encode(), 처음)
                 처음 = len(기록)
                 보내기(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)
@@ -194,13 +194,13 @@ public class 수신점검 {
                 assert 'java 창예제' in 보고['top'] and 'kernel/shell' in 보고['top']
                 보고['checks'].append('Bundled Java GUI parked on terminal switch; separate Java PID visible in ps and top')
                 보고['network_trace'] = 다리.추적기록
-                assert not 다리.오류, 다리.오류
+                assert not 다리.Vhukhakhi, 다리.Vhukhakhi
                 보내기(b'poweroff\n')
                 assert 과정.wait(timeout=15) == 0
                 보고['passed'] = True
             고르기.close()
-    except Exception as 오류:
-        보고['error'] = str(오류)
+    except Exception as Vhukhakhi:
+        보고['error'] = str(Vhukhakhi)
         raise
     finally:
         if 과정 is not None and 과정.poll() is None:

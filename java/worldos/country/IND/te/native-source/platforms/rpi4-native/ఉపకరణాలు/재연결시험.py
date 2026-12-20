@@ -15,7 +15,7 @@ from అమలు_చేయి_ఆదేశం import ప్రొజెక్�
 def నడుపుము():
     పార్సర్_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     పార్సర్_48ee4b1b.add_argument('--sdk', type=Path, default=ప్రొజెక్ట్_మూలం.parent / 'rpi4/build/rootfs')
-    인수 = పార్సర్_48ee4b1b.parse_args()
+    వాదనలు = పార్సర్_48ee4b1b.parse_args()
     అవుట్పుట్ = ప్రొజెక్ట్_మూలం / 'build/verification/cosl-relink'
     అవుట్పుట్.mkdir(parents=True, exist_ok=True)
     నివేదిక_మూల్యం = {'passed': False, 'physical_board_tested': False, 'checks': [],
@@ -41,7 +41,7 @@ def నడుపుము():
             స్థానము = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
             assert ప్రధాన_పాఠం.count(స్థానము) == 1
             번역기.write_text(ప్రధాన_పాఠం.replace(స్థానము, స్థానము + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
-            재연결('modified-tinycc.log', ['--tinycc', '--sdk', str(인수.sdk.resolve()),
+            재연결('modified-tinycc.log', ['--tinycc', '--sdk', str(వాదనలు.sdk.resolve()),
                                          '--libassh-archive', 'build/relinked/libassh.a'])
             చిత్రం_మూల్యం = వనరు / 'build/relinked/kernel8.img'
             నివేదిక_మూల్యం['modified_kernel_sha256'] = hashlib.sha256(చిత్రం_మూల్యం.read_bytes()).hexdigest()

@@ -61,15 +61,15 @@ def 시작():
             까지('한글 읽'.encode(),변위); 까지(b'jkoros-native> ',변위)
             변위=len(대화기록); 글자입력('help ko\n')
             까지('한/영 키, Shift+Space 또는 F9'.encode(),변위); 까지(b'jkoros-native> ',변위)
-            변위=len(대화기록); 글자입력('clear\necho "VNC 한글 입력 😀"\n'); 까지('VNC 한글 입력 😀\r\n'.encode(),변위)
+            변위=len(대화기록); 글자입력('clear\necho "VNC 한글 Okufakwako 😀"\n'); 까지('VNC 한글 Okufakwako 😀\r\n'.encode(),변위)
             변위=len(대화기록); 누름값(0xffe3); 누름값(ord('u')); 누름값(ord('u'),False); 누름값(0xffe3,False); 글자입력('echo CONTROL_OK\n'); 까지(b'\r\nCONTROL_OK\r\n',변위)
             # A shared clipboard is not a paste command. Require explicit Ctrl+Shift+V.
-            붙임판='echo "붙여넣기 완료"\n'.encode(); 변위=len(대화기록)
+            붙임판='echo "Namathisela 완료"\n'.encode(); 변위=len(대화기록)
             접속자.sendall(struct.pack('>B3xI',6,len(붙임판))+붙임판)
             for 사건,_ in 준비살피미.select(.15):
                 자료덩이=사건.fileobj.read(4096)
                 if 자료덩이: 대화기록.extend(자료덩이)
-            assert '붙여넣기 완료'.encode() not in 대화기록[변위:]
+            assert 'Namathisela 완료'.encode() not in 대화기록[변위:]
             누름값(0xffe3); 누름값(0xffe1); 누름값(ord('v')); 누름값(ord('v'),False); 누름값(0xffe1,False); 누름값(0xffe3,False)
             # The prompt follows the guest's terminal redraw after command completion.
             까지('\r\n붙여넣기 완료\r\njkoros-native> '.encode(),변위)

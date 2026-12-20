@@ -28,24 +28,24 @@ def 실행():
     일꾼.start()
     try:
         for 종류 in ('elf', 'iso'):
-            기계 = 가상기계(Positschoon / ('build/kernel.' + 종류), 종류)
+            Maschien = 가상기계(Positschoon / ('build/kernel.' + 종류), 종류)
             try:
                 for 반복 in range(2):
-                    기계.Order('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
-                    기계.Order('run posixudp ' + str(접속번호), ['POSIX UDP CHECK PASS', 'Exit: 0'])
-                Starte = len(기계.기록)
-                기계.직렬.sendall(b'run posixinput\n')
-                기계.기다림('POSIX INPUT READY', Starte)
-                기계.직렬.sendall(b'abcdef')
-                Utgaav = 기계.기다림('jkoros> ', Starte)
+                    Maschien.Order('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
+                    Maschien.Order('run posixudp ' + str(접속번호), ['POSIX UDP CHECK PASS', 'Exit: 0'])
+                Starte = len(Maschien.기록)
+                Maschien.직렬.sendall(b'run posixinput\n')
+                Maschien.기다림('POSIX INPUT READY', Starte)
+                Maschien.직렬.sendall(b'abcdef')
+                Utgaav = Maschien.기다림('jkoros> ', Starte)
                 assert 'POSIX INPUT PASS' in Utgaav and 'Exit: 0' in Utgaav, Utgaav
-                기계.Order('javac Hello.java', ['Exit: 0'])
-                기계.Order('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
-                기계.Order('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                결과[종류] = 기계.기록.decode('utf-8', 'replace')
+                Maschien.Order('javac Hello.java', ['Exit: 0'])
+                Maschien.Order('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
+                Maschien.Order('run hello recovered', ['arg: recovered', 'Exit: 0'])
+                결과[종류] = Maschien.기록.decode('utf-8', 'replace')
                 print('PASS:', 종류, 'POSIX Datei/공유 Positschoon/삭제 수명/주소 보호/UDP/표준 입력/기존 Java', flush=True)
             finally:
-                기계.Sluten()
+                Maschien.Sluten()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료
     finally:
         끝냄.set(); 일꾼.join(timeout=2); 서버.close()

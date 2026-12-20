@@ -38,5 +38,248 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Configuracion",
+      "도구": "Outils",
+      "취소": "Anular",
+      "파일명": "Nom_du_fichiér",
+      "값": "Valor",
+      "색": "Colors",
+      "설명": "Dèscripcion",
+      "암호": "Contresegno",
+      "언어": "lengoua",
+      "접두": "Prèfixo",
+      "판번호": "Vèrsion",
+      "길이": "longior",
+      "까닭": "côsa",
+      "나라": "payis",
+      "높이": "hôtor",
+      "둘": "doux",
+      "아이피": "adrèce_IP",
+      "초": "sèconda",
+      "하나": "yon",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_lengoua"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Valor",
+      "mw/redirect-value"
+    ],
+    "길이": [
+      "longior",
+      "wikt-native/Franco-Provençal"
+    ],
+    "까닭": [
+      "côsa",
+      "wikt-native/Franco-Provençal",
+      {
+        "entry_language": "Franco-Provençal",
+        "form": "cause",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "나라": [
+      "payis",
+      "wikt-native/Franco-Provençal",
+      {
+        "entry_language": "Franco-Provençal",
+        "form": "pagēnsis",
+        "language": "la-lat",
+        "relation": "inherited"
+      }
+    ],
+    "높이": [
+      "hôtor",
+      "wikt-native/Franco-Provençal"
+    ],
+    "도구": [
+      "Outils",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "doux",
+      "wikt-native/Franco-Provençal",
+      {
+        "entry_language": "Franco-Provençal",
+        "form": "duo",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "색": [
+      "Colors",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Dèscripcion",
+      "mw/listfiles_description"
+    ],
+    "아이피": [
+      "adrèce IP",
+      "plm/28077299/frp-000"
+    ],
+    "암호": [
+      "Contresegno",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "lengoua",
+      "wd/Q34770",
+      {
+        "entry_language": "Franco-Provençal",
+        "form": "lingua",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "Prèfixo",
+      "mw/interwiki-prefix-label"
+    ],
+    "초": [
+      "sèconda",
+      "wikt-native/Franco-Provençal",
+      {
+        "entry_language": "Franco-Provençal",
+        "form": "seconde",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Nom du fichiér",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "Vèrsion",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "yon",
+      "wikt-native/Franco-Provençal",
+      {
+        "entry_language": "Franco-Provençal",
+        "form": "ūnus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Franco-Provençal/longior": {
+      "url": "https://en.wiktionary.org/wiki/longior#Franco-Proven%C3%A7al",
+      "language": "frp"
+    },
+    "wikt-native/Franco-Provençal/côsa": {
+      "url": "https://en.wiktionary.org/wiki/c%C3%B4sa#Franco-Proven%C3%A7al",
+      "language": "frp"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Franco-Provençal/payis": {
+      "url": "https://en.wiktionary.org/wiki/payis#Franco-Proven%C3%A7al",
+      "language": "frp"
+    },
+    "wikt-native/Franco-Provençal/hôtor": {
+      "url": "https://en.wiktionary.org/wiki/h%C3%B4tor#Franco-Proven%C3%A7al",
+      "language": "frp"
+    },
+    "wikt-native/Franco-Provençal/doux": {
+      "url": "https://en.wiktionary.org/wiki/doux#Franco-Proven%C3%A7al",
+      "language": "frp"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Franco-Provençal/sèconda": {
+      "url": "https://en.wiktionary.org/wiki/s%C3%A8conda#Franco-Proven%C3%A7al",
+      "language": "frp"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt-native/Franco-Provençal/yon": {
+      "url": "https://en.wiktionary.org/wiki/yon#Franco-Proven%C3%A7al",
+      "language": "frp"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_lengoua",
+      "subject_role": "언어",
+      "attestation": [
+        "lengoua",
+        "wd/Q34770",
+        {
+          "entry_language": "Franco-Provençal",
+          "form": "lingua",
+          "language": "la",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

@@ -38,5 +38,166 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Appangatorongeng",
+      "오류": "Éroroq",
+      "파일": "Attarong",
+      "도구": "Pakkakkasaq",
+      "취소": "Déqnajaji",
+      "둘": "dua",
+      "암호": "Liwengngada",
+      "언어": "basa",
+      "오른쪽": "atau",
+      "왼쪽": "abeo",
+      "이름": "aseng",
+      "하나": "si",
+      "나라": "tana",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_basa"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "나라": [
+      "tana",
+      "wikt-native/Buginese"
+    ],
+    "도구": [
+      "Pakkakkasaq",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "dua",
+      "wikt/two",
+      {
+        "comparative_evidence": {
+          "etymon_id": "30558",
+          "form": "*duSa",
+          "language": "PAN",
+          "reference": "https://github.com/lexibank/acd/blob/16085f25f14b43878d3d84d484ee1092f9e40335/cldf/cognatesets.csv",
+          "relation": "cognate in reconstructed set"
+        },
+        "entry_language": "Buginese",
+        "form": "*dua",
+        "language": "poz-ssw-pro",
+        "relation": "inherited"
+      }
+    ],
+    "암호": [
+      "Liwengngada",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "basa",
+      "wikt/language"
+    ],
+    "오른쪽": [
+      "atau",
+      "panlex/207/bug-001/199"
+    ],
+    "왼쪽": [
+      "abeo",
+      "wikt/left"
+    ],
+    "이름": [
+      "aseng",
+      "wikt/name",
+      {
+        "entry_language": "Buginese",
+        "form": "*azan",
+        "language": "poz-ssw-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "si",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Buginese/tana": {
+      "url": "https://en.wiktionary.org/wiki/tana#Buginese",
+      "language": "bug"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_basa",
+      "subject_role": "언어",
+      "attestation": [
+        "basa",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

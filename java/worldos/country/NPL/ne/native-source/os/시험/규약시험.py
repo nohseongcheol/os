@@ -37,8 +37,8 @@ def कार्यान्वयन_गर्नुहोस्_आदेश()
                 मेशिन.직렬.sendall(b'run posixinput\n')
                 मेशिन.기다림('POSIX INPUT READY', चलाउनुहोस्)
                 मेशिन.직렬.sendall(b'abcdef')
-                출력 = मेशिन.기다림('jkoros> ', चलाउनुहोस्)
-                assert 'POSIX INPUT PASS' in 출력 and 'Exit: 0' in 출력, 출력
+                आगत = मेशिन.기다림('jkoros> ', चलाउनुहोस्)
+                assert 'POSIX INPUT PASS' in आगत and 'Exit: 0' in आगत, आगत
                 मेशिन.आदेश('javac Hello.java', ['Exit: 0'])
                 मेशिन.आदेश('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 मेशिन.आदेश('run hello recovered', ['arg: recovered', 'Exit: 0'])

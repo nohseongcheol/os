@@ -6,7 +6,7 @@ import socket
 import threading
 from 사용자통신시험 import መሳሊ_ማሽን
 
-위치 = Path(__file__).resolve().parents[1]
+ኣቀማምጣ = Path(__file__).resolve().parents[1]
 
 def ተግብር_ትእዛዝ():
     결과 = {}
@@ -28,7 +28,7 @@ def ተግብር_ትእዛዝ():
     일꾼.start()
     try:
         for 종류 in ('elf', 'iso'):
-            ማሽን = መሳሊ_ማሽን(위치 / ('build/kernel.' + 종류), 종류)
+            ማሽን = መሳሊ_ማሽን(ኣቀማምጣ / ('build/kernel.' + 종류), 종류)
             try:
                 for ዝርዝር_ዋጋ in range(2):
                     ማሽን.ትእዛዝ('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
@@ -43,14 +43,14 @@ def ተግብር_ትእዛዝ():
                 ማሽን.ትእዛዝ('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 ማሽን.ትእዛዝ('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 결과[종류] = ማሽን.ምዝጉብ_ሪጋ.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX ፋይል/공유 위치/삭제 수명/ኣድራሻ ሓልው_ዋጋ/UDP/표준 입력/기존 Java', flush=True)
+                print('PASS:', 종류, 'POSIX ፋይል/공유 ኣቀማምጣ/삭제 수명/ኣድራሻ ሓልው_ዋጋ/UDP/표준 입력/기존 Java', flush=True)
             finally:
                 ማሽን.ዕጸው()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료
     finally:
         끝냄.set(); 일꾼.join(timeout=2); ኣገልጋሊ_ዋጋ.close()
     결과['host_datagrams'] = [ሓበሬታ.decode() for ሓበሬታ in 받은자료]
-    (위치 / 'build/규약시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+    (ኣቀማምጣ / 'build/규약시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':
     ተግብር_ትእዛዝ()

@@ -14,8 +14,8 @@ def Crea_PYTHON(radice_percorso, C_compilatore, linker_strumento):
     Archivio = radice_percorso / 'vendor' / (Nome + '.tar.gz')
     if not Archivio.is_file() or hashlib.sha256(Archivio.read_bytes()).hexdigest() != convalida_hash:
         raise SystemExit('MicroPython fonte_albero 없음/hash_File 불일치: ' + str(Archivio))
-    원본자료 = radice_percorso / 'build' / Nome
-    if not (원본자료 / '.jkoros-source-sha256').is_file():
+    datiDiOrigine = radice_percorso / 'build' / Nome
+    if not (datiDiOrigine / '.jkoros-source-sha256').is_file():
         with tarfile.open(str(Archivio)) as tar_aggregare:
             for membro in tar_aggregare.getmembers():
                 percorso = Path(membro.name)
@@ -23,8 +23,8 @@ def Crea_PYTHON(radice_percorso, C_compilatore, linker_strumento):
                     raise SystemExit('안전하지 않은 fonte_albero percorso')
                 if membro.isfile() or membro.isdir():
                     tar_aggregare.extract(membro, str(radice_percorso / 'build'))
-        (원본자료 / '.jkoros-source-sha256').write_text(convalida_hash + '\n')
-    뉴리브포함경로 = os.environ.get('NEWLIB_INCLUDE', '/usr/include/newlib')
-    if not (Path(뉴리브포함경로) / 'stdio.h').is_file():
-        raise SystemExit('libnewlib-dev 헤더 또는 NEWLIB_INCLUDE 필요')
-    subprocess.check_call(['make', '-j2', 'CC=' + C_compilatore, 'LD=' + linker_strumento, 'NEWLIB_INCLUDE=' + 뉴리브포함경로], cwd=str(radice_percorso / 'PYTHON_bridge'))
+        (datiDiOrigine / '.jkoros-source-sha256').write_text(convalida_hash + '\n')
+    percorsoDelleIntestazioniNewlib = os.environ.get('NEWLIB_INCLUDE', '/usr/include/newlib')
+    if not (Path(percorsoDelleIntestazioniNewlib) / 'stdio.h').is_file():
+        raise SystemExit('libnewlib-dev 헤더 또는 NEWLIB_INCLUDE valoreNecessario')
+    subprocess.check_call(['make', '-j2', 'CC=' + C_compilatore, 'LD=' + linker_strumento, 'NEWLIB_INCLUDE=' + percorsoDelleIntestazioniNewlib], cwd=str(radice_percorso / 'PYTHON_bridge'))

@@ -38,5 +38,527 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "파일": "Assiliaq",
+      "도구": "Atortut",
+      "취소": "Unitsiguk",
+      "글쇠판": "tastatur",
+      "둘": "marluk",
+      "밀리초": "millisekundi",
+      "색": "qalipaat",
+      "암호": "isissutissaq",
+      "언어": "oqaatsit",
+      "예제": "assersuut",
+      "이름": "ateq",
+      "초": "sekundi",
+      "하나": "ataaseq",
+      "까닭": "pissut",
+      "나누기": "division",
+      "나라": "nunaat",
+      "넷째": "sisamaat",
+      "다섯째": "tallimaat",
+      "단어": "oqaaseq",
+      "더하기": "plus",
+      "동작": "suliaq",
+      "둘째": "aappaa",
+      "빼기": "minus",
+      "셋째": "pingajuat",
+      "속도": "sukkassuseq",
+      "수": "normoru",
+      "시간": "piffissaq",
+      "첫째": "siulleq",
+      "폴더": "mappe",
+      "test_낱말": "test_oqaaseq",
+      "test_언어": "test_oqaatsit",
+      "값": "Nalinga",
+      "계속": "Ingerlaqqigit",
+      "닫기": "Matuuk",
+      "라이브러리": "Biblioteki",
+      "바꾸기": "Taarseruk",
+      "보기": "takuuk",
+      "새라이브러리": "Biblioteki_Nuataaq",
+      "선택사항": "Qinigassat",
+      "성공": "Iluatsippoq",
+      "열기": "Ammaruk",
+      "자바": "Java",
+      "중지": "Unitsinguk",
+      "쪽": "Qupperneq",
+      "파이썬": "Python",
+      "파일명": "Filip_atia",
+      "편집": "Allanngortiguk",
+      "확장": "ilassut"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Nalinga",
+      "ui/libreoffice/7755e521cc79c909"
+    ],
+    "계속": [
+      "Ingerlaqqigit",
+      "commonvoice/kl/pages/contribute/common.ftl#continue"
+    ],
+    "글쇠판": [
+      "tastatur",
+      "cldr/keyboard"
+    ],
+    "까닭": [
+      "pissut",
+      "wikt-native/Greenlandic"
+    ],
+    "나누기": [
+      "division",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "nunaat",
+      "wikt-native/Greenlandic"
+    ],
+    "넷째": [
+      "sisamaat",
+      "wikt-native/Greenlandic"
+    ],
+    "다섯째": [
+      "tallimaat",
+      "wikt-native/Greenlandic"
+    ],
+    "단어": [
+      "oqaaseq",
+      "wikt-native/Greenlandic"
+    ],
+    "닫기": [
+      "Matuuk",
+      "ui/libreoffice/59326a022e29736a"
+    ],
+    "더하기": [
+      "plus",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "Atortut",
+      "mw/toolbox"
+    ],
+    "동작": [
+      "suliaq",
+      "wikt-native/Greenlandic"
+    ],
+    "둘": [
+      "marluk",
+      "wikt/two",
+      {
+        "entry_language": "Greenlandic",
+        "form": "*malʁu-",
+        "language": "esx-inu-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "aappaa",
+      "wikt-native/Greenlandic"
+    ],
+    "라이브러리": [
+      "Biblioteki",
+      "ui/libreoffice/cb76cac3151e6a0b"
+    ],
+    "밀리초": [
+      "millisekundi",
+      "cldr/duration-millisecond"
+    ],
+    "바꾸기": [
+      "Taarseruk",
+      "ui/libreoffice/f86140f37368df80"
+    ],
+    "보기": [
+      "takuuk",
+      "ui/libreoffice/65cceef74cf3d153"
+    ],
+    "빼기": [
+      "minus",
+      "cldr/annotation-➖"
+    ],
+    "새라이브러리": [
+      "Biblioteki Nuataaq",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "색": [
+      "qalipaat",
+      "wikt/color"
+    ],
+    "선택사항": [
+      "Qinigassat",
+      "ui/libreoffice/29c4cb07d8bf5f46"
+    ],
+    "성공": [
+      "Iluatsippoq",
+      "commonvoice/kl/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "pingajuat",
+      "wikt-native/Greenlandic"
+    ],
+    "속도": [
+      "sukkassuseq",
+      "wikt-native/Greenlandic"
+    ],
+    "수": [
+      "normoru",
+      "plm/37301377/kal-000"
+    ],
+    "시간": [
+      "piffissaq",
+      "plm/37301444/kal-000",
+      {
+        "entry_language_code": "kl",
+        "form": "*piviɣ",
+        "language": "esx-inu-pro",
+        "relation": "inherited"
+      }
+    ],
+    "암호": [
+      "isissutissaq",
+      "wikt/password"
+    ],
+    "언어": [
+      "oqaatsit",
+      "wikt/language"
+    ],
+    "열기": [
+      "Ammaruk",
+      "ui/libreoffice/a8b14ed880b7831a"
+    ],
+    "예제": [
+      "assersuut",
+      "wikt/example"
+    ],
+    "이름": [
+      "ateq",
+      "wikt/name",
+      {
+        "entry_language": "Greenlandic",
+        "form": "*atǝʁ",
+        "language": "esx-inu-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "중지": [
+      "Unitsinguk",
+      "ui/libreoffice/ce744045a2aecd35"
+    ],
+    "쪽": [
+      "Qupperneq",
+      "ui/libreoffice/d13f933c25dfef3f"
+    ],
+    "첫째": [
+      "siulleq",
+      "wikt-native/Greenlandic"
+    ],
+    "초": [
+      "sekundi",
+      "cldr/duration-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Filip atia",
+      "ui/libreoffice/4ca1f69322937722"
+    ],
+    "편집": [
+      "Allanngortiguk",
+      "ui/libreoffice/3e9f1d962c22258f"
+    ],
+    "폴더": [
+      "mappe",
+      "cldr/annotation-📁"
+    ],
+    "하나": [
+      "ataaseq",
+      "wikt/one",
+      {
+        "entry_language": "Greenlandic",
+        "form": "*ätạụccị-",
+        "language": "esx-inu-pro",
+        "relation": "inherited"
+      }
+    ],
+    "확장": [
+      "ilassut",
+      "ui/libreoffice/106c083572856f38"
+    ]
+  },
+  "dictionary_sources": {
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/7755e521cc79c909": {
+      "component": "sfx2",
+      "context": "custominfopage|value",
+      "korean": "값",
+      "msgid": "Value",
+      "roles": [
+        "값"
+      ]
+    },
+    "commonvoice/kl/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kl/pages/contribute/common.ftl"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/Greenlandic/pissut": {
+      "url": "https://en.wiktionary.org/wiki/pissut#Greenlandic",
+      "language": "kl"
+    },
+    "wikt-native/Greenlandic/nunaat": {
+      "url": "https://en.wiktionary.org/wiki/nunaat#Greenlandic",
+      "language": "kl"
+    },
+    "wikt-native/Greenlandic/sisamaat": {
+      "url": "https://en.wiktionary.org/wiki/sisamaat#Greenlandic",
+      "language": "kl"
+    },
+    "wikt-native/Greenlandic/tallimaat": {
+      "url": "https://en.wiktionary.org/wiki/tallimaat#Greenlandic",
+      "language": "kl"
+    },
+    "wikt-native/Greenlandic/oqaaseq": {
+      "url": "https://en.wiktionary.org/wiki/oqaaseq#Greenlandic",
+      "language": "kl"
+    },
+    "ui/libreoffice/59326a022e29736a": {
+      "component": "vcl",
+      "context": "SV_HELPTEXT_CLOSE",
+      "korean": "닫기",
+      "msgid": "Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Greenlandic/suliaq": {
+      "url": "https://en.wiktionary.org/wiki/suliaq#Greenlandic",
+      "language": "kl"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Greenlandic/aappaa": {
+      "url": "https://en.wiktionary.org/wiki/aappaa#Greenlandic",
+      "language": "kl"
+    },
+    "ui/libreoffice/cb76cac3151e6a0b": {
+      "component": "cui",
+      "context": "STR_LIBRARY",
+      "korean": "라이브러리",
+      "msgid": "Library",
+      "roles": [
+        "라이브러리"
+      ]
+    },
+    "ui/libreoffice/f86140f37368df80": {
+      "component": "sc",
+      "context": "STR_UNDO_REPLACE",
+      "korean": "바꾸기",
+      "msgid": "Replace",
+      "roles": [
+        "바꾸기"
+      ]
+    },
+    "ui/libreoffice/65cceef74cf3d153": {
+      "component": "sfx2",
+      "context": "STR_GID_VIEW",
+      "korean": "보기",
+      "msgid": "View",
+      "roles": [
+        "보기"
+      ]
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "wikt/color": {
+      "url": "https://en.wiktionary.org/wiki/color#English"
+    },
+    "ui/libreoffice/29c4cb07d8bf5f46": {
+      "component": "sfx2",
+      "context": "STR_GID_OPTIONS",
+      "korean": "선택사항",
+      "msgid": "Options",
+      "roles": [
+        "선택사항"
+      ]
+    },
+    "commonvoice/kl/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kl/pages/contribute/common.ftl"
+    },
+    "wikt-native/Greenlandic/pingajuat": {
+      "url": "https://en.wiktionary.org/wiki/pingajuat#Greenlandic",
+      "language": "kl"
+    },
+    "wikt-native/Greenlandic/sukkassuseq": {
+      "url": "https://en.wiktionary.org/wiki/sukkassuseq#Greenlandic",
+      "language": "kl"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt/password": {
+      "url": "https://en.wiktionary.org/wiki/password#English"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "ui/libreoffice/a8b14ed880b7831a": {
+      "component": "dbaccess",
+      "context": "generalpagewizard|openDatabase",
+      "korean": "열기",
+      "msgid": "Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt/example": {
+      "url": "https://en.wiktionary.org/wiki/example#English"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "ui/libreoffice/ce744045a2aecd35": {
+      "component": "sc",
+      "context": "erroralerttabpage|actionCB",
+      "korean": "중지",
+      "msgid": "Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "ui/libreoffice/d13f933c25dfef3f": {
+      "component": "sc",
+      "context": "pagetemplatedialog|page",
+      "korean": "쪽",
+      "msgid": "Page",
+      "roles": [
+        "쪽"
+      ]
+    },
+    "wikt-native/Greenlandic/siulleq": {
+      "url": "https://en.wiktionary.org/wiki/siulleq#Greenlandic",
+      "language": "kl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "ui/libreoffice/4ca1f69322937722": {
+      "component": "basctl",
+      "context": "RID_STR_FILENAME",
+      "korean": "파일 이름:",
+      "msgid": "File name:",
+      "roles": [
+        "파일명"
+      ]
+    },
+    "ui/libreoffice/3e9f1d962c22258f": {
+      "component": "svx",
+      "context": "filtermenu|edit",
+      "korean": "편집(_E)",
+      "msgid": "_Edit",
+      "roles": [
+        "편집"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "ui/libreoffice/106c083572856f38": {
+      "component": "desktop",
+      "context": "RID_STR_PACKAGE_BUNDLE",
+      "korean": "확장",
+      "msgid": "Extension",
+      "roles": [
+        "확장"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_oqaaseq",
+      "subject_role": "단어",
+      "attestation": [
+        "oqaaseq",
+        "wikt-native/Greenlandic"
+      ],
+      "sources": {
+        "wikt-native/Greenlandic/oqaaseq": {
+          "url": "https://en.wiktionary.org/wiki/oqaaseq#Greenlandic",
+          "language": "kl"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_oqaatsit",
+      "subject_role": "언어",
+      "attestation": [
+        "oqaatsit",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

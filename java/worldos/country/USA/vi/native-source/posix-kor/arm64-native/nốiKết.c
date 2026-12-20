@@ -11,74 +11,74 @@ extern int32_t jfs_unlink(void);
 extern int32_t jfs_truncate(int32_t, int32_t);
 extern int32_t jfs_size(int32_t);
 
-static int result(int value) {
-    if (value < 0) { sốLỗi = -value; return -1; }
-    return value;
+static int kếtQuảLờiGọi(int giáTrị) {
+    if (giáTrị < 0) { sốLỗi = -giáTrị; return -1; }
+    return giáTrị;
 }
-static int path_set(const char *path) {
-    if (!path) return result(-14);
-    size_t length = 0;
-    while (length < 64 && path[length]) length++;
-    if (result(jfs_path_start((int32_t)length)) < 0) return -1;
-    for (size_t i = 0; i < length; i++)
-        if (result(jfs_path_byte(i, (unsigned char)path[i])) < 0) return -1;
+static int chuyểnĐườngDẫnChoNhân(const char *đườngDẫn) {
+    if (!đườngDẫn) return kếtQuảLờiGọi(-14);
+    size_t độDài = 0;
+    while (độDài < 64 && đườngDẫn[độDài]) độDài++;
+    if (kếtQuảLờiGọi(jfs_path_start((int32_t)độDài)) < 0) return -1;
+    for (size_t giáTrịChỉSốDưới = 0; giáTrịChỉSốDưới < độDài; giáTrịChỉSốDưới++)
+        if (kếtQuảLờiGọi(jfs_path_byte(giáTrịChỉSốDưới, (unsigned char)đườngDẫn[giáTrịChỉSốDưới])) < 0) return -1;
     return 0;
 }
-int pk_open(const char *path, int flags, ...) {
+int mởTệp(const char *đườngDẫn, int mởCácThiếtLập, ...) {
     // phầnMụcHiệnTại 파일에는 cácQuyềnTruyCập 메타데이터가 없다. 가변 mode 인수는 저장하지 않는다.
-    if (path_set(path) < 0) return -1;
-    return result(jfs_open(flags));
+    if (chuyểnĐườngDẫnChoNhân(đườngDẫn) < 0) return -1;
+    return kếtQuảLờiGọi(jfs_open(mởCácThiếtLập));
 }
-kiểuKếtQuảVàoRa pk_read(int fd, void *buffer, size_t count) {
-    if (count > INTPTR_MAX) return result(-22);
-    if (!buffer && count) return result(-14);
-    if (!count) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
-    unsigned char *p = buffer;
-    size_t done = 0;
-    while (done < count) {
-        int value = jfs_read(fd);
-        if (value < 0) return done ? (kiểuKếtQuảVàoRa)done : result(value);
-        if (value == 256) break;
-        p[done++] = value;
+kiểuKếtQuảVàoRa đọcDữLiệuTệp(int bộMôTảTệp, void *DữLiệu, size_t sốLượngByte) {
+    if (sốLượngByte > INTPTR_MAX) return kếtQuảLờiGọi(-22);
+    if (!DữLiệu && sốLượngByte) return kếtQuảLờiGọi(-14);
+    if (!sốLượngByte) return kếtQuảLờiGọi(jfs_seek(bộMôTảTệp, 0, 1)) < 0 ? -1 : 0;
+    unsigned char *vịTríDữLiệu = DữLiệu;
+    size_t sốLượngĐãHoànTất = 0;
+    while (sốLượngĐãHoànTất < sốLượngByte) {
+        int giáTrị = jfs_read(bộMôTảTệp);
+        if (giáTrị < 0) return sốLượngĐãHoànTất ? (kiểuKếtQuảVàoRa)sốLượngĐãHoànTất : kếtQuảLờiGọi(giáTrị);
+        if (giáTrị == 256) break;
+        vịTríDữLiệu[sốLượngĐãHoànTất++] = giáTrị;
     }
-    return done;
+    return sốLượngĐãHoànTất;
 }
-kiểuKếtQuảVàoRa pk_write(int fd, const void *buffer, size_t count) {
-    if (count > INTPTR_MAX) return result(-22);
-    if (!buffer && count) return result(-14);
-    if (!count) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
-    const unsigned char *p = buffer;
-    size_t done = 0;
-    while (done < count) {
-        int value = jfs_write(fd, p[done]);
-        if (value < 0) return done ? (kiểuKếtQuảVàoRa)done : result(value);
-        done++;
+kiểuKếtQuảVàoRa ghiDữLiệuTệp(int bộMôTảTệp, const void *DữLiệu, size_t sốLượngByte) {
+    if (sốLượngByte > INTPTR_MAX) return kếtQuảLờiGọi(-22);
+    if (!DữLiệu && sốLượngByte) return kếtQuảLờiGọi(-14);
+    if (!sốLượngByte) return kếtQuảLờiGọi(jfs_seek(bộMôTảTệp, 0, 1)) < 0 ? -1 : 0;
+    const unsigned char *vịTríDữLiệu = DữLiệu;
+    size_t sốLượngĐãHoànTất = 0;
+    while (sốLượngĐãHoànTất < sốLượngByte) {
+        int giáTrị = jfs_write(bộMôTảTệp, vịTríDữLiệu[sốLượngĐãHoànTất]);
+        if (giáTrị < 0) return sốLượngĐãHoànTất ? (kiểuKếtQuảVàoRa)sốLượngĐãHoànTất : kếtQuảLờiGọi(giáTrị);
+        sốLượngĐãHoànTất++;
     }
-    return done;
+    return sốLượngĐãHoànTất;
 }
-int pk_close(int fd) { return result(jfs_close(fd)); }
-kiểuĐộLệchTệp pk_lseek(int fd, kiểuĐộLệchTệp offset, int origin) {
-    if (offset < -16384 || offset > 16384) return result(-22);
-    return result(jfs_seek(fd, (int32_t)offset, origin));
+int đóngTệp(int bộMôTảTệp) { return kếtQuảLờiGọi(jfs_close(bộMôTảTệp)); }
+kiểuĐộLệchTệp dịchVịTệp(int bộMôTảTệp, kiểuĐộLệchTệp giáTrịĐộLệch, int dịchVịGốc) {
+    if (giáTrịĐộLệch < -16384 || giáTrịĐộLệch > 16384) return kếtQuảLờiGọi(-22);
+    return kếtQuảLờiGọi(jfs_seek(bộMôTảTệp, (int32_t)giáTrịĐộLệch, dịchVịGốc));
 }
-int pk_unlink(const char *path) { return path_set(path) < 0 ? -1 : result(jfs_unlink()); }
-int pk_ftruncate(int fd, kiểuĐộLệchTệp size) {
-    if (size < 0 || size > 16384) return result(-22);
-    return result(jfs_truncate(fd, (int32_t)size));
+int gỡTênMụcTệp(const char *đườngDẫn) { return chuyểnĐườngDẫnChoNhân(đườngDẫn) < 0 ? -1 : kếtQuảLờiGọi(jfs_unlink()); }
+int đặtGiáTrịĐộDàiTệp(int bộMôTảTệp, kiểuĐộLệchTệp cỡ) {
+    if (cỡ < 0 || cỡ > 16384) return kếtQuảLờiGọi(-22);
+    return kếtQuảLờiGọi(jfs_truncate(bộMôTảTệp, (int32_t)cỡ));
 }
-int pk_fsync(int fd) {
-    if (result(jfs_size(fd)) < 0) return -1;
-    return result(-38); // ENOSYS: RAM 내용이 디스크에 저장되었다고 giáTrịSaiLuậnLý 응답하지 않는다.
+int lưuTrữTệpChốt(int bộMôTảTệp) {
+    if (kếtQuảLờiGọi(jfs_size(bộMôTảTệp)) < 0) return -1;
+    return kếtQuảLờiGọi(-38); // ENOSYS: RAM 내용이 디스크에 저장되었다고 giáTrịSaiLuậnLý 응답하지 않는다.
 }
-int pk_size(int fd) { return result(jfs_size(fd)); }
+int cỡTệp(int bộMôTảTệp) { return kếtQuảLờiGọi(jfs_size(bộMôTảTệp)); }
 
 /* Tệp 함수도 독립된 tiếngViệt Hàm 심볼로 제공한다. */
-int mởTệp(const char *đườngDẫn,int chếĐộPhươngThức,...) { return pk_open(đườngDẫn,chếĐộPhươngThức); }
-kiểuKếtQuảVàoRa đọcDữLiệuTệp(int Tệp,void *DữLiệu,size_t sốLượngPhầnMục) { return pk_read(Tệp,DữLiệu,sốLượngPhầnMục); }
-kiểuKếtQuảVàoRa ghiDữLiệuTệp(int Tệp,const void *DữLiệu,size_t sốLượngPhầnMục) { return pk_write(Tệp,DữLiệu,sốLượngPhầnMục); }
-int đóngTệp(int Tệp) { return pk_close(Tệp); }
-kiểuĐộLệchTệp dịchVịTệp(int Tệp,kiểuĐộLệchTệp giáTrịKhoảngCách,int gốcCâyDựÁn) { return pk_lseek(Tệp,giáTrịKhoảngCách,gốcCâyDựÁn); }
-int gỡTênMụcTệp(const char *đườngDẫn) { return pk_unlink(đườngDẫn); }
-int đặtGiáTrịĐộDàiTệp(int Tệp,kiểuĐộLệchTệp cỡ) { return pk_ftruncate(Tệp,cỡ); }
-int lưuTrữTệpChốt(int Tệp) { return pk_fsync(Tệp); }
-int cỡTệp(int Tệp) { return pk_size(Tệp); }
+int pk_open(const char *đườngDẫn,int chếĐộPhươngThức,...) { return mởTệp(đườngDẫn,chếĐộPhươngThức); }
+kiểuKếtQuảVàoRa pk_read(int Tệp,void *DữLiệu,size_t sốLượngPhầnMục) { return đọcDữLiệuTệp(Tệp,DữLiệu,sốLượngPhầnMục); }
+kiểuKếtQuảVàoRa pk_write(int Tệp,const void *DữLiệu,size_t sốLượngPhầnMục) { return ghiDữLiệuTệp(Tệp,DữLiệu,sốLượngPhầnMục); }
+int pk_close(int Tệp) { return đóngTệp(Tệp); }
+kiểuĐộLệchTệp pk_lseek(int Tệp,kiểuĐộLệchTệp giáTrịKhoảngCách,int gốcCâyDựÁn) { return dịchVịTệp(Tệp,giáTrịKhoảngCách,gốcCâyDựÁn); }
+int pk_unlink(const char *đườngDẫn) { return gỡTênMụcTệp(đườngDẫn); }
+int pk_ftruncate(int Tệp,kiểuĐộLệchTệp cỡ) { return đặtGiáTrịĐộDàiTệp(Tệp,cỡ); }
+int pk_fsync(int Tệp) { return lưuTrữTệpChốt(Tệp); }
+int pk_size(int Tệp) { return cỡTệp(Tệp); }

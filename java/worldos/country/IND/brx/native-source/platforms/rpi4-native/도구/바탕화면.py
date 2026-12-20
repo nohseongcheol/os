@@ -17,10 +17,10 @@ from 실행 import 명령
 from local_input import create
 
 
-def 정확한값(소켓, 크기):
+def 정확한값(소켓, महर):
     자료 = bytearray()
-    while len(자료) < 크기:
-        조각 = 소켓.recv(크기 - len(자료))
+    while len(자료) < महर:
+        조각 = 소켓.recv(महर - len(자료))
         if not 조각: raise EOFError()
         자료.extend(조각)
     return bytes(자료)
@@ -57,8 +57,8 @@ class 글쇠판:
         if 자신.유니코드입력 is not None:
             if 글쇠기호 in (32,0xff0d):
                 try:
-                    값=int(자신.유니코드입력,16)
-                    if 32<=값<=0x10ffff and not 0xd800<=값<=0xdfff: 자신.보내기(chr(값).encode('utf-8'))
+                    बेसेन=int(자신.유니코드입력,16)
+                    if 32<=बेसेन<=0x10ffff and not 0xd800<=बेसेन<=0xdfff: 자신.보내기(chr(बेसेन).encode('utf-8'))
                 except ValueError: pass
                 자신.유니코드입력=None
             elif 글쇠기호==0xff1b: 자신.유니코드입력=None
@@ -153,10 +153,10 @@ class 바탕화면연결:
                             if 숨김:접속자.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             접속자.sendall(bytes([분류])+머리)
                             for _ in range(항목수):
-                                사각형=정확한값(서버,12);가로,세로,폭,높이,부호=struct.unpack('>HHHHi',사각형)
+                                사각형=정확한값(서버,12);가로,세로,폭,गोजौथि,부호=struct.unpack('>HHHHi',사각형)
                                 if 부호!=0:raise ValueError('unexpected framebuffer encoding: '+str(부호))
                                 접속자.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                남음=폭*गोजौथि*화소바이트
                                 while 남음:
                                     자료=정확한값(서버,min(남음,65536));접속자.sendall(자료);남음-=len(자료)
                         elif 분류==1:
@@ -191,10 +191,10 @@ class 바탕화면연결:
                     else: 자신.보내기(bytes([30,1,단추들,가로좌표&255,가로좌표>>8,세로좌표&255,세로좌표>>8]))
                     continue
                 if 분류==6:
-                    본문=정확한값(접속자,7); 길이=struct.unpack('>i',본문[3:])[0]
-                    if abs(길이)>65536: raise ValueError('clipboard too large')
-                    글=정확한값(접속자,abs(길이))
-                    if 길이>=0:
+                    본문=정확한값(접속자,7); गोलावथि=struct.unpack('>i',본문[3:])[0]
+                    if abs(गोलावथि)>65536: raise ValueError('clipboard too large')
+                    글=정확한값(접속자,abs(गोलावथि))
+                    if गोलावथि>=0:
                         try: 글쇠판항목.붙임판=글.decode('utf-8').encode('utf-8')
                         except UnicodeDecodeError: 글쇠판항목.붙임판=글.decode('latin-1').encode('utf-8')
                         글쇠판항목.붙임판=글쇠판항목.붙임판[:65536].decode('utf-8','ignore').encode('utf-8')
@@ -222,8 +222,8 @@ class 바탕화면연결:
                     본문+=정확한값(접속자,본문[5]*16)
                 else: raise ValueError('unsupported RFB message {}'.format(분류))
                 서버.sendall(bytes([분류])+본문)
-        except (OSError,EOFError,ValueError) as 오류:
-            if str(오류): print('VNC client:',오류,file=sys.stderr,flush=True)
+        except (OSError,EOFError,ValueError) as गोरोनथि:
+            if str(गोरोनथि): print('VNC client:',गोरोनथि,file=sys.stderr,flush=True)
         finally:
             for 소켓 in (접속자,서버):
                 try: 소켓.shutdown(socket.SHUT_RDWR)
@@ -267,7 +267,7 @@ def 바탕화면실행(접속번호=5902, 통신사용=False, 파일전송접속
                     try: 실행과정.wait(timeout=5)
                     except subprocess.TimeoutExpired: 실행과정.kill(); 실행과정.wait()
                 읽기작업.join(timeout=2); 실행과정.stdin.close(); 실행과정.stdout.close(); signal.signal(signal.SIGTERM,이전항목)
-            if 통신다리항목 and 통신다리항목.오류: raise RuntimeError('network bridge: '+통신다리항목.오류)
+            if 통신다리항목 and 통신다리항목.गोरोनथि: raise RuntimeError('network bridge: '+통신다리항목.गोरोनथि)
             return 0 if 가로채기됨 else 실행과정.returncode
 
 

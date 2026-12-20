@@ -1,7 +1,7 @@
 # Reo_Māori Java 통신·I_O·예외 API
 
 패키지는 `Reo_Māori.자체`다. taurima `javac --release 8`로 컴파일한 class를
-자체 ARM64 커널의 JVM에서 실행한다. 통신·Kōnae·예외 API는 OpenJDK와 대조한다. 아래의 직접 구현한 화면·작업 miro_uara API는 자체 JVM 전용이다.
+자체 ARM64 커널의 JVM에서 실행한다. 통신·Kōnae·예외 API는 OpenJDK와 대조한다. 아래의 직접 구현한 mata·작업 miro_uara API는 자체 JVM 전용이다.
 기존 표준 Java puna 전체의 Reo_Māori 번역판은 아니다.
 
 ```java
@@ -12,11 +12,11 @@ public class whatunga {
         hononga_d584d28a TŪHONO = hononga_d584d28a.Huaki("10.0.2.2", 9000);
         try {
             TŪHONO.KUA_PAU_TE_WĀ(700);
-            TŪHONO.출력().Tuhia(문자.부호화("안녕하세요\n"));
-            입력흐름 입력 = TŪHONO.입력();
-            출력.수쓰기(입력.Pānuitia());
+            TŪHONO.huaputa().Tuhia(문자.부호화("안녕하세요\n"));
+            입력흐름 kōkuhunga = TŪHONO.kōkuhunga();
+            huaputa.수쓰기(kōkuhunga.Pānuitia());
         } catch (대기시간초과예외 Pōhēhē) {
-            출력.tuhi_hononga(Pōhēhē.설명());
+            huaputa.tuhi_hononga(Pōhēhē.Whakaaturanga());
         } finally {
             TŪHONO.Kati();
         }
@@ -31,13 +31,13 @@ kaiwhakamahi 예제에서 직접 호출할 필요가 없다. `try/catch/throws` 
 
 | tauaha_uara | Reo_Māori 호출 |
 |---|---|
-| hononga_d584d28a | `Huaki(ADDRESS, 접속번호)`, `입력()`, `출력()`, `KUA_PAU_TE_WĀ(밀리초)`, `접속번호()`, `지역접속번호()`, `연결됨()`, `닫힘()`, `Kati()` |
-| 수신창구 | `Huaki(접속번호)`, `받기()`, `접속번호()`, `KUA_PAU_TE_WĀ(밀리초)`, `닫힘()`, `Kati()` |
+| hononga_d584d28a | `Huaki(ADDRESS, 접속번호)`, `kōkuhunga()`, `huaputa()`, `KUA_PAU_TE_WĀ(hēkonamano)`, `접속번호()`, `지역접속번호()`, `연결됨()`, `닫힘()`, `Kati()` |
+| 수신창구 | `Huaki(접속번호)`, `받기()`, `접속번호()`, `KUA_PAU_TE_WĀ(hēkonamano)`, `닫힘()`, `Kati()` |
 | 입력흐름 | `Pānuitia()`, `Pānuitia(byte[])`, `Pānuitia(byte[], whakahaere, roa_uara)`, `Kati()` |
 | 출력흐름 | `Tuhia(int)`, `Tuhia(byte[])`, `Tuhia(byte[], whakahaere, roa_uara)`, `내보내기()`, `Kati()` |
-| 전문통로 | `Huaki(접속번호)`, `tuku(ADDRESS, 접속번호, Ngā_kupu)`, `받기()`, `KUA_PAU_TE_WĀ(밀리초)`, `접속번호()`, `닫힘()`, `Kati()` |
+| 전문통로 | `Huaki(접속번호)`, `tuku(ADDRESS, 접속번호, Ngā_kupu)`, `받기()`, `KUA_PAU_TE_WĀ(hēkonamano)`, `접속번호()`, `닫힘()`, `Kati()` |
 | 연결통신 | `Huaki(...)`, `수신열기(...)`는 위 Reo_Māori 객체를 반환 |
-| 검사 | `참인지(here, 까닭)` |
+| 검사 | `참인지(here, whakataenga)` |
 
 TCP 입력은 한 번에 요청한 모든 바이트가 도착한다고 가정하지 않는다.
 `Pānuitia()`의 Kōnae 끝은 -1, HUĀNGA_uara 읽기의 반환값은 tūturu_raraunga 읽은 길이다.
@@ -50,8 +50,8 @@ UDP 전문은 현재 자체 커널에서 512바이트까지 받으며, 주소는
 
 ## Reo_Māori 예외
 
-모든 아래 클래스는 uara_taunoa 생성자, `새예외("설명")` 형태의 aho_uara 생성자와
-`설명()`을 제공한다. tūturu_raraunga waihanga 문법은 `new 대기시간초과예외("기다림 끝")`이다.
+모든 아래 클래스는 uara_taunoa 생성자, `새예외("Whakaaturanga")` 형태의 aho_uara 생성자와
+`Whakaaturanga()`을 제공한다. tūturu_raraunga waihanga 문법은 `new 대기시간초과예외("기다림 끝")`이다.
 
 | Reo_Māori 예외 | 상위 tauaha_uara / 용도 |
 |---|---|
@@ -92,7 +92,7 @@ Reo_Māori API가 표준 I_O 오류를 Reo_Māori 예외로 변환한다.
 cd /home/user/jkoros/platforms/rpi4-native
 make hanga_pūnaha
 javac --release 8 -encoding UTF-8 -cp dist/jkoros-native-korean.jar \
-  -d build/한국어사용 시험/자바/한국어통신시험.java
+  -d build/한국어사용 시험/Java/한국어통신시험.java
 python3 Ngā_Utauta/kawe_kōnae.py build/한국어사용/한국어통신시험.class
 make test-jvm
 ```
@@ -111,7 +111,7 @@ pūtake_rākau 명명 원칙은 [명명 PĀNUIMAI_eb81d7d9](../명명/PĀNUIMAI_
 ## Swing matapihi 예제
 
 `/example/java/창예제.java`와 컴파일된 `.class`가 부팅 시 준비된다.
-`cd /example/java` Panuku_tuemi `java 창예제`로 연다. Ingoa 입력, 인사하기 버튼,
+`cd /example/java` Panuku_tuemi `java 창예제`로 연다. Ingoa kōkuhunga, 인사하기 버튼,
 인사말과 pāwhiri_uara 횟수 tāmata, X 닫기를 지원한다.
 
 | 기능 | Reo_Māori 직접 API |
@@ -119,17 +119,17 @@ pūtake_rākau 명명 원칙은 [명명 PĀNUIMAI_eb81d7d9](../명명/PĀNUIMAI_
 | Runnable / run | `실행할일.kawe_tūmahi()` |
 | ActionListener / actionPerformed | `동작받이.동작받기(동작알림 알림)` |
 | ActionEvent | `동작알림.tono_TEXT()`, `hui_pūtake()`, `INDEX()` |
-| JFrame | `matapihi(matapihi_Taitara, 폭, 높이)`, `tāpiri_huānga(화면구성요소)`, `whakaatu_matapihi()`, `Kati()`, `보이는가()` |
-| JButton | `pātene(Ngā_kupu, 가로, Poutū_tūranga, 폭, 높이, 받이)`, `동작맡기기(받이)` |
+| JFrame | `matapihi(matapihi_Taitara, 폭, tiketike)`, `tāpiri_huānga(화면구성요소)`, `whakaatu_matapihi()`, `Kati()`, `보이는가()` |
+| JButton | `pātene(Ngā_kupu, 가로, Poutū_tūranga, 폭, tiketike, 받이)`, `동작맡기기(받이)` |
 | JLabel / JTextField | `tapanga(...)`, `āpure_kuputuhi(...)` |
-| 공통 화면 huānga_uara | `화면구성요소.글읽기()`, `tuhi_TEXT(Ngā_kupu)`, `자리정하기(가로, Poutū_tūranga, 폭, 높이)` |
+| 공통 mata huānga_uara | `화면구성요소.글읽기()`, `tuhi_TEXT(Ngā_kupu)`, `자리정하기(가로, Poutū_tūranga, 폭, tiketike)` |
 | SwingUtilities.invokeLater | `hui_tūtira.나중에실행(실행할일)`, `사건처리중인가()` |
 | Thread | `작업가닥(실행할일)`, `Start_tūmahi()`, `기다리기()`, `살아있는가()`, `YIELD_tūmahi()` |
 | 명령행 | `whakahaere()`, `실행인수.tuemi_COUNT()`, `실행인수.Ngā_kupu(순번)` |
 
 위 클래스들은 `JButton`·`Thread` 등의 객체를 만들거나 보관하지 않는다.
 자체 JVM의 `한국어화면호출`, `Hātepe_miro`가 Reo_Māori tauaha_uara·aratuka_uara·서술자를
-해석해 화면 요소와 kawe_tono 가닥을 직접 만든다. hohenga 알림도 자체 객체이며
+해석해 mata 요소와 kawe_tono 가닥을 직접 만든다. hohenga 알림도 자체 객체이며
 콜백으로 `kawe_tūmahi`와 `동작받기`를 직접 찾는다. 표준 Swing/Thread를
 사용하는 기존 프로그램의 kawe_tono 경로는 별도로 남아 있다.
 
@@ -137,12 +137,12 @@ Java 소스의 `native` 선언은 자체 JVM에 구현한 계약이다. 생성�
 이 계약이 없는 taurima JVM에서 무동작 객체가 생기지 않도록 하는 거부 경로다.
 자체 JVM은 생성자를 직접 처리한다. 일반 OpenJDK에서는 이 직접 구현 API를
 실행할 수 없다. taurima javac로 컴파일한 Hoki_uara 자체 JVM에서 실행한다.
-`StringUtilities`라는 표준 Swing 클래스는 없으며, 화면 큐 기능은 `SwingUtilities`에 해당한다.
+`StringUtilities`라는 표준 Swing 클래스는 없으며, mata 큐 기능은 `SwingUtilities`에 해당한다.
 
 ```java
 import Reo_Māori.자체.*;
 public class 가닥예제 implements 실행할일 {
-    public void kawe_tūmahi() { 출력.tuhi_hononga("Reo_Māori 작업 kawe_tono"); }
+    public void kawe_tūmahi() { huaputa.tuhi_hononga("Reo_Māori 작업 kawe_tono"); }
     public static void whakahaere() throws 대기중단예외 {
         작업가닥 miro_uara = 작업.whakahaere(new 가닥예제());
         작업.기다리기(miro_uara);
@@ -152,9 +152,9 @@ public class 가닥예제 implements 실행할일 {
 
 `example/java`의 다섯 소스는 예약어·리터럴 외 식별자를 한국어로 작성한다.
 HUĀNGA_uara 인수 대신 `실행인수`, 길이는 `문자.paita_COUNT`를 사용한다.
-표준 Java의 `main(String[])`도 계속 지원한다. 둘 다 정의되어 있으면
+표준 Java의 `main(String[])`도 계속 지원한다. rua 다 정의되어 있으면
 자체 실행기는 인수 없는 `whakahaere()`을 우선한다.
-기존 Reo_Māori 화면 래퍼의 표준 `Component`/`Runnable`/`ActionListener` 인수와
+기존 Reo_Māori mata 래퍼의 표준 `Component`/`Runnable`/`ActionListener` 인수와
 `작업.whakahaere(Runnable)`을 사용하던 코드는 새 Reo_Māori 계약으로 수정하고 재컴파일한다.
 이는 전체 AWT/Swing·Thread API Tautoko_uara 또는 모든 JDK 소스의 번역을 뜻하지 않는다.
 

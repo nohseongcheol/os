@@ -8,8 +8,8 @@ public final class 실행관리 {
     static int arg_COUNT = 0;
     static int[] arg_adrese = new int[16];
 
-    static boolean klips(int adrese, int 길이) {
-        return adrese >= Sākt_lietotājs_programma && adrese < lietotājs_beigt_zvanu && 길이 >= 0 && 길이 <= lietotājs_beigt_zvanu - adrese;
+    static boolean klips(int adrese, int garums) {
+        return adrese >= Sākt_lietotājs_programma && adrese < lietotājs_beigt_zvanu && garums >= 0 && garums <= lietotājs_beigt_zvanu - adrese;
     }
 
     static int numurs(int adrese) { return atmiņa_reģions.parsēt_vesels_skaitlis(adrese); }
@@ -35,27 +35,27 @@ public final class 실행관리 {
         }
     }
 
-    static int FIND_ievade(int[] 입력, int Palaist, int 길이) {
-        if (길이 <= 0 || 길이 >= 16) return 0;
+    static int FIND_ievade(int[] Ievade, int Palaist, int garums) {
+        if (garums <= 0 || garums >= 16) return 0;
         for (int INDEX = 0; INDEX < Grupa_COUNT(); INDEX++) {
             int ievade_VALUE = ierīce_VALUE.izpildāms_fails_saistīt() + 8 + INDEX * 24;
-            boolean 같음 = ierīce_VALUE.기억읽기(ievade_VALUE + 길이) == 0;
-            for (int rakstzīme_VALUE = 0; rakstzīme_VALUE < 길이; rakstzīme_VALUE++)
-                if (입력[Palaist + rakstzīme_VALUE] != ierīce_VALUE.기억읽기(ievade_VALUE + rakstzīme_VALUE)) 같음 = false;
+            boolean 같음 = ierīce_VALUE.기억읽기(ievade_VALUE + garums) == 0;
+            for (int rakstzīme_VALUE = 0; rakstzīme_VALUE < garums; rakstzīme_VALUE++)
+                if (Ievade[Palaist + rakstzīme_VALUE] != ierīce_VALUE.기억읽기(ievade_VALUE + rakstzīme_VALUE)) 같음 = false;
             if (같음) return ievade_VALUE;
         }
         return 0;
     }
 
-    static int validēt(int Fails, int 길이) {
-        if (길이 < 52 || numurs(Fails) != 0x464c457f || ierīce_VALUE.기억읽기(Fails + 4) != 1
+    static int validēt(int Fails, int garums) {
+        if (garums < 52 || numurs(Fails) != 0x464c457f || ierīce_VALUE.기억읽기(Fails + 4) != 1
             || ierīce_VALUE.기억읽기(Fails + 5) != 1 || ierīce_VALUE.기억읽기(Fails + 6) != 1
             || 짧은수(Fails + 16) != 2 || 짧은수(Fails + 18) != 3 || numurs(Fails + 20) != 1
             || 짧은수(Fails + 40) != 52 || 짧은수(Fails + 42) != 32) return -8;
         int ieejas_punkts_VALUE = numurs(Fails + 24);
         int tabula_amats = numurs(Fails + 28);
         int krājums_COUNT = 짧은수(Fails + 44);
-        if (krājums_COUNT == 0 || krājums_COUNT > 16 || tabula_amats < 52 || tabula_amats > 길이 - krājums_COUNT * 32) return -8;
+        if (krājums_COUNT == 0 || krājums_COUNT > 16 || tabula_amats < 52 || tabula_amats > garums - krājums_COUNT * 32) return -8;
         boolean informācijas_tehnoloģija_izpildāms_fails = false;
         for (int INDEX = 0; INDEX < krājums_COUNT; INDEX++) {
             int LOOKUP_tabula = Fails + tabula_amats + INDEX * 32;
@@ -65,7 +65,7 @@ public final class 실행관리 {
             int Novietojums = numurs(LOOKUP_tabula + 4), adrese = numurs(LOOKUP_tabula + 8), faila_lielums = numurs(LOOKUP_tabula + 16), atmiņa_mainīt_izmērus = numurs(LOOKUP_tabula + 20);
             int līdzināt_VALUE = numurs(LOOKUP_tabula + 28);
             if (adrese < Sākt_lietotājs_programma || adrese >= IMAGE_beigt_zvanu_adrese || atmiņa_mainīt_izmērus < 0 || atmiņa_mainīt_izmērus > IMAGE_beigt_zvanu_adrese - adrese
-                || faila_lielums < 0 || faila_lielums > atmiņa_mainīt_izmērus || Novietojums < 0 || (faila_lielums > 0 && Novietojums > 길이 - faila_lielums)
+                || faila_lielums < 0 || faila_lielums > atmiņa_mainīt_izmērus || Novietojums < 0 || (faila_lielums > 0 && Novietojums > garums - faila_lielums)
                 || (līdzināt_VALUE != 0 && (līdzināt_VALUE < 0 || (līdzināt_VALUE & (līdzināt_VALUE - 1)) != 0
                     || ((adrese - Novietojums) & (līdzināt_VALUE - 1)) != 0))) return -8;
             for (int priekšējā_VALUE = 0; priekšējā_VALUE < INDEX; priekšējā_VALUE++) {
@@ -78,11 +78,11 @@ public final class 실행관리 {
         return informācijas_tehnoloģija_izpildāms_fails ? ieejas_punkts_VALUE : -8;
     }
 
-    static int Izpildīt_komanda(int[] 입력, int Palaist, int 길이) {
-        while (Palaist < 길이 && 입력[Palaist] == ' ') Palaist++;
+    static int Izpildīt_komanda(int[] Ievade, int Palaist, int garums) {
+        while (Palaist < garums && Ievade[Palaist] == ' ') Palaist++;
         int 끝 = Palaist;
-        while (끝 < 길이 && 입력[끝] != ' ') 끝++;
-        int ievade_VALUE = FIND_ievade(입력, Palaist, 끝 - Palaist);
+        while (끝 < garums && Ievade[끝] != ' ') 끝++;
+        int ievade_VALUE = FIND_ievade(Ievade, Palaist, 끝 - Palaist);
         if (ievade_VALUE == 0) return -2;
         int Novietojums = numurs(ievade_VALUE + 16), Izmērs = numurs(ievade_VALUE + 20);
         if (Novietojums < 8 + Grupa_COUNT() * 24 || Izmērs < 52 || Novietojums > ierīce_VALUE.izpildāms_fails_saistīt_mainīt_izmērus() - Izmērs) return -8;
@@ -99,15 +99,15 @@ public final class 실행관리 {
         }
         arg_COUNT = 0;
         int Store_VALUE = arg_Sākt;
-        while (끝 < 길이) {
-            while (끝 < 길이 && 입력[끝] == ' ') 끝++;
-            if (끝 == 길이) break;
+        while (끝 < garums) {
+            while (끝 < garums && Ievade[끝] == ' ') 끝++;
+            if (끝 == garums) break;
             if (arg_COUNT == arg_adrese.length) return -22;
             Palaist = 끝;
-            while (끝 < 길이 && 입력[끝] != ' ') 끝++;
+            while (끝 < garums && Ievade[끝] != ' ') 끝++;
             arg_adrese[arg_COUNT++] = Store_VALUE;
             rakstīšana_numurs(Store_VALUE, 끝 - Palaist);
-            for (int rakstzīme_VALUE = Palaist; rakstzīme_VALUE < 끝; rakstzīme_VALUE++) rakstīšana_numurs(Store_VALUE + 4 + (rakstzīme_VALUE - Palaist) * 4, 입력[rakstzīme_VALUE]);
+            for (int rakstzīme_VALUE = Palaist; rakstzīme_VALUE < 끝; rakstzīme_VALUE++) rakstīšana_numurs(Store_VALUE + 4 + (rakstzīme_VALUE - Palaist) * 4, Ievade[rakstzīme_VALUE]);
             Store_VALUE += 4 + (끝 - Palaist) * 4;
         }
         tīkls_kopa.CLEAN_Process();

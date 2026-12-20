@@ -17,7 +17,7 @@ def Izvrši_komanda():
             Uredi_VALUE(računar, 'FileDemo.java', izvor)
             računar.komanda('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
             for sprint_VALUE in range(2):
-                출력 = računar.komanda('java FileDemo', ['65\r\n255\r\n66\r\n-1\r\n', 'JAVA FILE IO PASS', 'Exit: 0'])
+                izlaz = računar.komanda('java FileDemo', ['65\r\n255\r\n66\r\n-1\r\n', 'JAVA FILE IO PASS', 'Exit: 0'])
             stavka_Lista = računar.komanda('ls', ['java.txt  3 bytes'])
             promeniti_veličinu = int(re.search(r'FileDemo.class\s+(\d+) bytes', stavka_Lista)[1])
             with tempfile.TemporaryDirectory(prefix='jkoros-stream-class-') as 임시:

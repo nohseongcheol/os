@@ -31,7 +31,7 @@ static struct assh_session_s *veza_e05f319b;
 static struct assh_channel_s *kanal_unos;
 static int 듣는곳=-1,peer_VALUE=-1,인증됨,셸시작됨,komanda_TYPE,završiti_stanje=-1,닫을예정,pokretanje_greška,ljuska_Čekanje;
 static uintptr_t veza_TIME,재접속시각,닫는시각;
-static unsigned char 입력줄[8192],출력줄[65536];
+static unsigned char Linija_unosa[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *Word_SMS,unsigned VALUE) {
     while(*Word_SMS)보드글자쓰기(*Word_SMS++);
@@ -61,11 +61,11 @@ static void zatvoriti_veza(void) {
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
 int 원격입력넣기(const unsigned char *podaci,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=podaci[순번];return 수;
+    if(수>sizeof(Linija_unosa)-입력수)return -11;
+    for(unsigned 순번=0;순번<수;순번++)Linija_unosa[(입력앞+입력수++)%sizeof(Linija_unosa)]=podaci[순번];return 수;
 }
 int 원격입력(void) {
-    if(!입력수)return -1;int znak_VALUE=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return znak_VALUE;
+    if(!입력수)return -1;int znak_VALUE=Linija_unosa[입력앞];입력앞=(입력앞+1)%sizeof(Linija_unosa);입력수--;return znak_VALUE;
 }
 void 원격출력(unsigned char znak_VALUE) {
     if(!셸시작됨||닫을예정)return;
@@ -137,7 +137,7 @@ static void hvatište_HTTP_zahtjev(struct assh_event_request_s *događaj) {
         for(unsigned 순번=0;순번<dužina_VALUE;순번++)if(!Naredba[순번])return;
         komanda_TYPE=1;
     }else if(!같은말(&događaj->type,"shell")||događaj->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<dužina_VALUE+2)return;
+    if(sizeof(Linija_unosa)-입력수<dužina_VALUE+2)return;
     const unsigned char 지움=21,끝=13;
     원격입력넣기(&지움,1);if(dužina_VALUE)원격입력넣기(Naredba,dužina_VALUE);원격입력넣기(&끝,1);
     셸시작됨=1;događaj->reply=ASSH_CONNECTION_REPLY_SUCCESS;
@@ -203,7 +203,7 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *podaci=&događaj.connection.channel_data;
             if(!셸시작됨||podaci->ch!=kanal_unos||podaci->ext){prekinuti_vezu_završna_tačka=1;break;}
-            unsigned 수=podaci->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
+            unsigned 수=podaci->data.size;if(수>sizeof(Linija_unosa)-입력수)수=sizeof(Linija_unosa)-입력수;
             for(unsigned 순번=0;순번<수;순번++)if(podaci->data.data[순번]==4){završiti_stanje=0;수=순번;podaci->transferred=podaci->data.size;break;}
             원격입력넣기(podaci->data.data,수);if(!podaci->transferred)podaci->transferred=수;
             if(!수&&završiti_stanje<0)쉬기=1;

@@ -58,7 +58,7 @@ def 시작():
         if 심볼.startswith('jstream_') or 심볼.startswith('jnet_') and 심볼 not in ('jnet_put', 'jnet_get'):
             공개목록[심볼.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = 공개목록.pop(심볼)
     예제들 = ['public final class 꾸러미 { public static void 준비() {']
-    for 경로 in sorted((기준 / '예제').iterdir()):
+    for 경로 in sorted((기준 / 'مثال').iterdir()):
         if 경로.is_file():
             예제들.append('명령해석기.정적파일(%s, %s);' %
                 (json.dumps(경로.name), json.dumps(경로.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -97,7 +97,7 @@ def 시작():
         실행([번역기] + 원본설정 + 추가영역 + 포함인수 + ['-c', 원본자료, '-o', 빌드경로 / 출력결과])
     실행([묶음도구, 'rcs', 빌드경로 / 'libposix-kor-arm64.a', 빌드경로 / 'posix.o'])
     실행([연결편집기, '--gc-sections', '-T', 기준 / '부팅/배치.ld', '-Map', 빌드경로 / 'kernel.map', '-o', 빌드경로 / 'kernel.elf'] +
-        [빌드경로 / 이름 for 이름 in ('entry.o', 'java.o', 'board.o', 'drawing.o', 'terminal.o', 'widgets.o', 'font.o', 'user.o', 'programs.o', 'cpp.o')] + ['--start-group', 빌드경로 / 'libposix-kor-arm64.a', 통신사용, 원격사용, 빌드경로 / 'remote/libassh.a', 빌드경로 / 'remote/libbearssl.a', '--end-group'])
+        [빌드경로 / نام for نام in ('entry.o', 'java.o', 'board.o', 'drawing.o', 'terminal.o', 'widgets.o', 'font.o', 'user.o', 'programs.o', 'cpp.o')] + ['--start-group', 빌드경로 / 'libposix-kor-arm64.a', 통신사용, 원격사용, 빌드경로 / 'remote/libassh.a', 빌드경로 / 'remote/libbearssl.a', '--end-group'])
     실행([목적파일변환기, '-O', 'binary', 빌드경로 / 'kernel.elf', 빌드경로 / 'kernel8.img'])
     꾸러미명세 = {'target': 'raspberry-pi-4-bare-metal-aarch64', 'linux': False,
                 'java': 'static subset AOT through freestanding C',
@@ -134,8 +134,8 @@ def 시작():
                 'rdp': False,
                 'gui': 'four native terminal windows and Swing subset peers; guest VNC server with native input; optional QEMU VNC bridge',
                 'native_usb_input': False, 'full_swing': False, 'swing_subset': True, 'sha256': {}}
-    for 이름 in ('kernel8.img', 'kernel.elf', 'libposix-kor-arm64.a', 'libposix-kor-user.a', 'user/demo.elf', 'user/fault.elf', 'user/network.elf', 'user/java-tools.elf', 'user/python.elf', 'user/vi.elf', 'user/cc.elf'):
-        꾸러미명세['sha256'][이름] = hashlib.sha256((빌드경로 / 이름).read_bytes()).hexdigest()
+    for نام in ('kernel8.img', 'kernel.elf', 'libposix-kor-arm64.a', 'libposix-kor-user.a', 'user/demo.elf', 'user/fault.elf', 'user/network.elf', 'user/java-tools.elf', 'user/python.elf', 'user/vi.elf', 'user/cc.elf'):
+        꾸러미명세['sha256'][نام] = hashlib.sha256((빌드경로 / نام).read_bytes()).hexdigest()
     (빌드경로 / 'build.json').write_text(json.dumps(꾸러미명세, indent=2) + '\n')
     print('완료:', 빌드경로 / 'kernel8.img')
 

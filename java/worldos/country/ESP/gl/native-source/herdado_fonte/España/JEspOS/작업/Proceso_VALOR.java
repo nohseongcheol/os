@@ -67,10 +67,10 @@ public final class Proceso_VALOR {
         apl_pausa = 새끝;
     }
 
-    public void 실행문맥설정(int START_ENDEREZO, String[] parámetro_argumento, String[] 환경) {
+    public void 실행문맥설정(int START_ENDEREZO, String[] parámetro_argumento, String[] Ambiente) {
         실행시작주소 = START_ENDEREZO;
         실행인자 = parámetro_argumento.clone();
-        환경값 = 환경.clone();
+        환경값 = Ambiente.clone();
     }
 
     public int 실행시작주소() { return 실행시작주소; }

@@ -2,7 +2,7 @@
 /** UTF-8 baidht_VALUE 경계를 지키는 삽입/삭제, 방향키, àithne LOG_ràgh, Tab 완성. */
 public final class loidhne_deasaiche {
     static boolean loidhne_àithne;
-    static int[] LOG_ràgh = new int[16 * 1024], LOG_faid = new int[16], Store_VALUE = new int[4096], 후보 = new int[64];
+    static int[] LOG_ràgh = new int[16 * 1024], LOG_faid = new int[16], Store_VALUE = new int[4096], tagraiche = new int[64];
     static int LOG_COUNT, LOG_ràgh_crìochnaich, lorg_VALUE, 저장길이, atharraich_am_meud, cursair_VALUE, 후보수, 후보길이, Start_uinneag;
     static boolean 가로보기;
     static String 명령들 = "help info pwd cd ls mkdir rmdir touch cp mv rm cat edit load hex echo clear wc grep head tail tee env export unset history sh source true false exit terminal gui vi javac java python pip jaot cc tcc ftpd sshd vncd tèarainte_slige cian_taisbean run samples example tasks selftest ipconfig ip ifconfig ping route netstat ss ps top free df uptime poweroff";
@@ -19,7 +19,7 @@ public final class loidhne_deasaiche {
         if(baidht_COUNT<입력길이)return;
         for(int suidhich_INDEX=0;suidhich_INDEX<입력길이;suidhich_INDEX++)if(명령후보[suidhich_INDEX]!=명령해석기.loidhne[suidhich_INDEX])return;
         후보수++;후보길이=baidht_COUNT+1;
-        for(int suidhich_INDEX=0;suidhich_INDEX<baidht_COUNT;suidhich_INDEX++)후보[suidhich_INDEX]=명령후보[suidhich_INDEX];후보[baidht_COUNT]=' ';
+        for(int suidhich_INDEX=0;suidhich_INDEX<baidht_COUNT;suidhich_INDEX++)tagraiche[suidhich_INDEX]=명령후보[suidhich_INDEX];tagraiche[baidht_COUNT]=' ';
     }
     static int 앞(int 읽는자리) { if (읽는자리 > 0) { 읽는자리--; while (읽는자리 > 0 && (명령해석기.loidhne[읽는자리] & 192) == 128) 읽는자리--; } return 읽는자리; }
     static int Air_ais_VALUE(int 읽는자리) { if (읽는자리 < atharraich_am_meud) { 읽는자리++; while (읽는자리 < atharraich_am_meud && (명령해석기.loidhne[읽는자리] & 192) == 128) 읽는자리++; } return 읽는자리; }
@@ -75,7 +75,7 @@ public final class loidhne_deasaiche {
         if (cur_a_steach_COUNT < 총수 || cur_a_steach_COUNT > 62) return;
         for (int lùb_INDEX = 0; lùb_INDEX < 총수; lùb_INDEX++) if (dàta_ARRAY[Start_suidhich + lùb_INDEX] != 명령해석기.loidhne[접두말 + lùb_INDEX]) return;
         후보수++; 후보길이 = cur_a_steach_COUNT + 1;
-        for (int lùb_INDEX = 0; lùb_INDEX < cur_a_steach_COUNT; lùb_INDEX++) 후보[lùb_INDEX] = dàta_ARRAY[Start_suidhich + lùb_INDEX]; 후보[cur_a_steach_COUNT] = 폴더번호 ? '/' : ' ';
+        for (int lùb_INDEX = 0; lùb_INDEX < cur_a_steach_COUNT; lùb_INDEX++) tagraiche[lùb_INDEX] = dàta_ARRAY[Start_suidhich + lùb_INDEX]; tagraiche[cur_a_steach_COUNT] = 폴더번호 ? '/' : ' ';
     }
     static void 완성() {
         if (!loidhne_àithne || cursair_VALUE != atharraich_am_meud) return;
@@ -104,14 +104,14 @@ public final class loidhne_deasaiche {
         }
         if (후보수 != 1) { bòrd.직렬쓰기(7); return; }
         for (int lùb_INDEX = cur_a_steach_COUNT; lùb_INDEX < 후보길이 && atharraich_am_meud < 명령해석기.loidhne.length - 1; lùb_INDEX++) {
-            if (후보[lùb_INDEX] == ' ' && lùb_INDEX != 후보길이 - 1) 명령해석기.loidhne[atharraich_am_meud++] = '\\';
-            명령해석기.loidhne[atharraich_am_meud++] = 후보[lùb_INDEX];
+            if (tagraiche[lùb_INDEX] == ' ' && lùb_INDEX != 후보길이 - 1) 명령해석기.loidhne[atharraich_am_meud++] = '\\';
+            명령해석기.loidhne[atharraich_am_meud++] = tagraiche[lùb_INDEX];
         }
         cursair_VALUE = atharraich_am_meud; 다시();
     }
     static int 탈출읽기() {
-        int 시작점 = bòrd.밀리초();
-        while (bòrd.밀리초() - 시작점 < 80) { int baidht_dàta = bòrd.직렬읽기(); if (baidht_dàta >= 0) return baidht_dàta; bòrd.YIELD_CPU(); }
+        int 시작점 = bòrd.mhili_diog();
+        while (bòrd.mhili_diog() - 시작점 < 80) { int baidht_dàta = bòrd.직렬읽기(); if (baidht_dàta >= 0) return baidht_dàta; bòrd.YIELD_CPU(); }
         return -1;
     }
     static void 탈출() {

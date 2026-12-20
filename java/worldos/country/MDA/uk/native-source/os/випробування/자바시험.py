@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 Виконати_команда, неполадка_значення/ресурс_значення 경계 випробування."""
+"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 Виконати_команда, неполадка_значення/ресурс_значення кордон випробування."""
 import argparse
 import hashlib
 import json
@@ -48,8 +48,8 @@ def гість_Файл(комп_ютер, 슬롯, Розмір, шлях):
     raise AssertionError('guest file export failed')
 
 
-def 실행시험(종류):
-    комп_ютер = ВМ(позиція / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, мережа_значення=False)
+def 실행시험(тип):
+    комп_ютер = ВМ(позиція / ('build/kernel.elf' if тип == 'elf' else 'build/kernel.iso'), тип, мережа_значення=False)
     результат = {}
     try:
         комп_ютер.команда('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
@@ -127,7 +127,7 @@ def 실행시험(종류):
             комп_ютер.команда('javac Calc.java', ['javac error:', 'Exit: 1'])
             комп_ютер.команда('java Calc 6 guest', ['\r\n720\r\n', 'Exit: 0'])
         # спринт_значення 실행은 простір_користувача динамічна_пам_ять_значення/프레임을 매번 초기화한다.
-        for 수 in range(12):
+        for числівник in range(12):
             комп_ютер.команда('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         комп_ютер.команда('java Calc nope guest', ['NumberFormatException', 'Exit: 1'])
         комп_ютер.команда('java Calc 6', ['ArrayIndexOutOfBoundsException', 'Exit: 1'])
@@ -151,13 +151,13 @@ def 실행시험(종류):
         комп_ютер.команда('.save', ['Too much input; original preserved'])
         комп_ютер.команда('javac Hello.java', ['Compiled:', 'Exit: 0'])
         правка_значення(комп_ютер, 'Full.java', 'public class Full { public static void main(String[] args) {} }')
-        for 수 in range(3):
-            правка_значення(комп_ютер, 'f' + str(수), 'occupied')
+        for числівник in range(3):
+            правка_значення(комп_ютер, 'f' + str(числівник), 'occupied')
         комп_ютер.команда('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
         комп_ютер.команда('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in комп_ютер.журнал_запис.decode('utf-8', 'replace')
         результат['serial'] = комп_ютер.журнал_запис.decode('utf-8', 'replace')
-        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
+        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(тип))
         return результат
     finally:
         комп_ютер.Закрити()
@@ -177,25 +177,25 @@ def 주코드(дані):
         посада_значення += 4
         return значення
     문자들 = {}
-    for 수 in range(1, 짧()):
-        종류 = дані[посада_значення]
+    for числівник in range(1, 짧()):
+        тип = дані[посада_значення]
         посада_значення += 1
-        if 종류 == 1:
-            길이 = 짧()
-            문자들[수] = дані[посада_значення:посада_значення + 길이]
-            посада_значення += 길이
-        elif 종류 in (7, 8): посада_значення += 2
-        elif 종류 in (3, 9, 10, 12): посада_значення += 4
-        else: raise AssertionError(종류)
+        if тип == 1:
+            довжина_або_відстань = 짧()
+            문자들[числівник] = дані[посада_значення:посада_значення + довжина_або_відстань]
+            посада_значення += довжина_або_відстань
+        elif тип in (7, 8): посада_значення += 2
+        elif тип in (3, 9, 10, 12): посада_значення += 4
+        else: raise AssertionError(тип)
     посада_значення += 6
     개수 = 짧()
     посада_значення += 개수 * 2
     assert 짧() == 0
-    for 수 in range(짧()):
+    for числівник in range(짧()):
         짧()
         Назва = 짧()
         짧()
-        for 수 in range(짧()):
+        for числівник in range(짧()):
             атрибут_значення = 짧()
             Розмір = 정()
             if 문자들[Назва] == b'main' and 문자들[атрибут_значення] == b'Code':
@@ -220,15 +220,15 @@ def 적재시험():
 }''')
         subprocess.run(['javac', '--release', '8', '-encoding', 'UTF-8', str(вихіднийКод)], check=True)
         원본 = (Каталог_значення / 'Imported.class').read_bytes()
-        код_значення, 길이 = 주코드(원본)
+        код_значення, довжина_або_відстань = 주코드(원본)
         변형 = {}
         дані = bytearray(원본); дані[0] = 0; 변형['BadMagic'] = дані
         дані = bytearray(원본); дані[7] = 61; 변형['BadVer'] = дані
         дані = bytearray(원본); дані[8:10] = b'\xff\xff'; 변형['BadPool'] = дані
-        дані = bytearray(원본); дані[код_значення:код_значення + 길이] = bytes(길이)
-        дані[код_значення:код_значення + 3] = b'\xa7\x00\x01'; дані[код_значення + 길이 - 1] = 177; 변형['BadJump'] = дані
-        дані = bytearray(원본); дані[код_значення:код_значення + 길이] = bytes(길이)
-        дані[код_значення] = 87; дані[код_значення + 길이 - 1] = 177; 변형['BadStack'] = дані
+        дані = bytearray(원본); дані[код_значення:код_значення + довжина_або_відстань] = bytes(довжина_або_відстань)
+        дані[код_значення:код_значення + 3] = b'\xa7\x00\x01'; дані[код_значення + довжина_або_відстань - 1] = 177; 변형['BadJump'] = дані
+        дані = bytearray(원본); дані[код_значення:код_значення + довжина_або_відстань] = bytes(довжина_або_відстань)
+        дані[код_значення] = 87; дані[код_значення + довжина_або_відстань - 1] = 177; 변형['BadStack'] = дані
         # Назва 검사를 통과시켜 фактично_дані Виконати_команда 중의 операнд_Стіс 오류까지 검사한다.
         변형['BadStack'] = 변형['BadStack'].replace(b'Imported', b'BadStack')
         запис_значення_962f286b = ['Imported.class=' + str(Каталог_значення / 'Imported.class'), 'Imported.java=' + str(вихіднийКод)]
@@ -259,6 +259,6 @@ if __name__ == '__main__':
     аналізувати_значення = argparse.ArgumentParser()
     аналізувати_значення.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
     аргументи = аналізувати_значення.parse_args()
-    результат = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if аргументи.boot == 'both' else (аргументи.boot,))}
+    результат = {тип: 실행시험(тип) for тип in (('elf', 'iso') if аргументи.boot == 'both' else (аргументи.boot,))}
     результат['import'] = 적재시험()
     (позиція / 'build/자바시험.json').write_text(json.dumps(результат, ensure_ascii=False, indent=2) + '\n')

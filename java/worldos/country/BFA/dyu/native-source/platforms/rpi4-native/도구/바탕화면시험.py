@@ -79,7 +79,7 @@ def 시작():
                 알림문=정확한값(접속자,1)[0]
                 if 알림문==2: continue
                 if 알림문==3:
-                    크기=struct.unpack('>I',정확한값(접속자,7)[3:])[0]; 정확한값(접속자,크기); continue
+                    Kundama=struct.unpack('>I',정확한값(접속자,7)[3:])[0]; 정확한값(접속자,Kundama); continue
                 assert 알림문==0,알림문
                 사각형들=struct.unpack('>H',정확한값(접속자,3)[1:])[0]
                 for _ in range(사각형들):

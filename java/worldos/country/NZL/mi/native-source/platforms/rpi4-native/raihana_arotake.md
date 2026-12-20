@@ -7,7 +7,7 @@
 
 검토일: 2026-10-04. 대상은 현재 작업 중인 `platforms/rpi4-native`이다. Linux 실행판, 과거 x86 커널, 저장소 전체의 모든 파일에 대한 법률 감사는 아니다. 별도 상용 라이선스 계약이 제시되지 않아 포함된 오픈소스 조건을 기준으로 검토했다. 이 문서는 프로젝트 전체의 라이선스를 새로 지정하는 선언이 아니다.
 
-**무료 배포는 의무가 아니다. 현재 GPL 구성요소를 그대로 결합한 커널을 다른 사람에게 배포한다면 해당 결합 저작물의 소스 제공 의무가 발생하는 구조다.** 개인·조직 내부에서만 개발·사용하는 경우 GPL은 일반적으로 공개 배포를 요구하지 않는다. 수령자에게 제공하는 것이 핵심이며, 언제나 GitHub에 전 세계 공개를 해야 한다는 뜻은 아니다. 다만 수령자의 GPL상 수정·재배포 권리를 NDA나 별도 계약으로 제한할 수는 없다. [GNU의 비공개 사용 설명](https://www.gnu.org/licenses/gpl-faq.html#GPLRequireSourcePostedPublic), [유료 판매 설명](https://www.gnu.org/licenses/gpl-faq.html#DoesTheGPLAllowMoney), [GPLv3 본문](https://www.gnu.org/licenses/gpl-3.0.en.html)
+**무료 배포는 의무가 아니다. 현재 GPL 구성요소를 그대로 결합한 커널을 다른 사람에게 배포한다면 해당 결합 저작물의 소스 제공 의무가 발생하는 구조다.** 개인·조직 내부에서만 whakapakaritanga·사용하는 경우 GPL은 일반적으로 공개 배포를 요구하지 않는다. 수령자에게 제공하는 것이 핵심이며, 언제나 GitHub에 전 세계 공개를 해야 한다는 뜻은 아니다. 다만 수령자의 GPL상 수정·재배포 권리를 NDA나 별도 계약으로 제한할 수는 없다. [GNU의 비공개 사용 Whakaaturanga](https://www.gnu.org/licenses/gpl-faq.html#GPLRequireSourcePostedPublic), [유료 판매 Whakaaturanga](https://www.gnu.org/licenses/gpl-faq.html#DoesTheGPLAllowMoney), [GPLv3 본문](https://www.gnu.org/licenses/gpl-3.0.en.html)
 
 ## 현재 확인한 구성
 
@@ -23,21 +23,21 @@
 
 버전별 실제 파일과 최신 공식 안내를 함께 확인했다. 과거 wolfSSL 문서의 GPLv2 설명을 이번 5.9.4에 그대로 적용하면 안 된다. [wolfSSL 5.9.4 다운로드·라이선스](https://www.wolfssl.com/download/), [wolfSSH 공식 라이선스](https://www.wolfssl.com/products/wolfssh/)
 
-현재 `Ngā_Utauta/hanga_pūnaha.py`는 Java AOT 커널, 보드 코드, `libnetwork.a`, `libremote.a`를 하나의 `kernel.elf`로 연결한다. 이에 따라 GPL 경로로 이 실행 파일을 배포하면 **라이브러리 원본만 제공하는 것으로는 부족하고, 결합된 자체 커널의 해당 소스와 수정 사항·빌드 스크립트 등을 포함한 Corresponding Source를 제공해야 한다고 판단한다.** 적용 범위의 판단 근거는 현재 연결 구조와 GNU의 결합 저작물 설명이다. [정적·동적 연결에 대한 GNU 설명](https://www.gnu.org/licenses/gpl-faq.html#GPLStaticVsDynamic)
+현재 `Ngā_Utauta/hanga_pūnaha.py`는 Java AOT 커널, 보드 코드, `libnetwork.a`, `libremote.a`를 하나의 `kernel.elf`로 연결한다. 이에 따라 GPL 경로로 이 실행 파일을 배포하면 **라이브러리 원본만 제공하는 것으로는 부족하고, 결합된 자체 커널의 해당 소스와 수정 사항·빌드 스크립트 등을 포함한 Corresponding Source를 제공해야 한다고 판단한다.** 적용 범위의 판단 근거는 현재 연결 구조와 GNU의 결합 저작물 설명이다. [정적·동적 연결에 대한 GNU Whakaaturanga](https://www.gnu.org/licenses/gpl-faq.html#GPLStaticVsDynamic)
 
-반면 독립적인 사용자 Java/C/Python 프로그램, 단순히 같은 저장 매체에 들어 있는 별도 도구, 과거의 별도 운영체제까지 자동으로 모두 GPL이 되는 것은 아니다. 실제 파생·결합 관계를 확인해야 한다. 컴파일러를 실행했다는 사실만으로 그 출력물이 자동으로 GPL이 되는 것도 아니다. [GPLv3의 결합·단순 집합 구분](https://www.gnu.org/licenses/gpl-3.0.en.html#section5), [컴파일러 출력에 대한 GNU 설명](https://www.gnu.org/licenses/gpl-faq.html#CanIUseGPLToolsForNF)
+반면 독립적인 사용자 Java/C/Python 프로그램, 단순히 같은 저장 매체에 들어 있는 별도 도구, 과거의 별도 운영체제까지 자동으로 모두 GPL이 되는 것은 아니다. 실제 파생·결합 관계를 확인해야 한다. 컴파일러를 실행했다는 사실만으로 그 출력물이 자동으로 GPL이 되는 것도 아니다. [GPLv3의 결합·단순 집합 구분](https://www.gnu.org/licenses/gpl-3.0.en.html#section5), [컴파일러 출력에 대한 GNU Whakaaturanga](https://www.gnu.org/licenses/gpl-faq.html#CanIUseGPLToolsForNF)
 
 ## 배포 방식별 결론
 
 | 원하는 방식 | 현재 구성에서의 판단 |
 |---|---|
-| 개인 개발·사내 시험 | 외부 배포가 없다면 일반적으로 소스 공개 의무 없음 |
+| 개인 whakapakaritanga·사내 시험 | 외부 배포가 없다면 일반적으로 소스 공개 의무 없음 |
 | GPL 조건을 지키며 무료 배포 | 가능. 해당 소스·수정·고지·라이선스 및 배포 방식에 맞는 제공 수단 필요 |
 | GPL 조건을 지키며 유료 판매 | 가능. 판매 가격과 소스 제공 의무는 별개 |
 | 현재 커널의 바이너리만 판매하고 해당 소스 비공개 유지 | 별도 허가 없이 현재 GPL 구성 그대로는 곤란 |
 | 비공개 제품으로 배포 | wolfSSH/wolfCrypt 상용 허가 확보 또는 교체와 함께, GPL GENET 코드 교체/별도 허가 및 나머지 의존성 검토 필요 |
 
-공개 소스·유료 제품을 선택할 수도 있고, 공개 의무가 없는 구성으로 교체할 수도 있다. 다만 저작권 주석 삭제, 한국어 이름 변경, AOT 컴파일, 단순한 동적 연결 전환만으로 원래 라이선스 의무가 없어지지는 않는다. 실제 판매·하드웨어 제품 배포 전에는 해당 버전·계약·배포 형태를 기준으로 최종 법률 검토를 받는 것이 적절하다.
+공개 소스·유료 제품을 선택할 수도 있고, 공개 의무가 없는 구성으로 교체할 수도 있다. 다만 저작권 주석 삭제, 한국어 이름 변경, AOT 컴파일, 단순한 동적 연결 전환만으로 원래 라이선스 의무가 없어지지는 않는다. 실제 판매·pūmārō 제품 배포 전에는 해당 버전·계약·배포 형태를 기준으로 최종 법률 검토를 받는 것이 적절하다.
 
 ## 배포 예정인 nohseongcheol/os 라이선스와의 비교
 

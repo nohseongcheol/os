@@ -25,7 +25,7 @@ def scriere_LOG(Cale, date):
 
 def verifica_cale(Cale):
     if not isinstance(Cale, str) or not Cale.endswith(".py"):
-        raise ValueError("Python 소스만 설치할 수 있습니다.")
+        raise ValueError("Python 소스만 설치할 număr 있습니다.")
     if any(부분 in ("", ".", "..") or 부분.startswith(".") for 부분 in Cale.split("/")):
         raise ValueError("허용하지 않는 set Cale")
     if "\\" in Cale or any(ord(caracter_VALUE) < 32 or ord(caracter_VALUE) == 127 for caracter_VALUE in Cale):
@@ -148,13 +148,13 @@ def instala_VALUE(cerere, număr_port):
     try:
         for Cale, date in 파일들.items():
             부분들 = Cale.split("/")
-            for 수 in range(2, len(부분들)):
-                Director_VALUE = "/".join(부분들[:수])
-                종류 = sistem_de_operare.path_kind(Director_VALUE)
-                if 종류 == 0:
+            for număr in range(2, len(부분들)):
+                Director_VALUE = "/".join(부분들[:număr])
+                tipar = sistem_de_operare.path_kind(Director_VALUE)
+                if tipar == 0:
                     sistem_de_operare.mkdir(Director_VALUE)
                     만든폴더.append(Director_VALUE)
-                elif 종류 != 2:
+                elif tipar != 2:
                     raise ValueError("Director_VALUE 경로에 파일이 있습니다: " + Director_VALUE)
             만든파일.append(Cale)
             scriere_LOG(Cale, date)

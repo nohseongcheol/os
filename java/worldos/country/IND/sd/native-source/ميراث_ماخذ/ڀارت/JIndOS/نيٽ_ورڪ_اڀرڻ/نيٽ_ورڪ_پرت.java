@@ -16,8 +16,8 @@ public final class نيٽ_ورڪ_پرت {
     private final Map<Integer, 자료처리기> 사용자자료단위처리기 = new HashMap<Integer, 자료처리기>();
     private final Map<Integer, 자료처리기> 전송제어처리기 = new HashMap<Integer, 자료처리기>();
 
-    public void 이더넷등록(int 종류, 자료처리기 처리기) {
-        이더넷처리기.put(Integer.valueOf(종류 & 0xffff), 처리기);
+    public void 이더넷등록(int قسم, 자료처리기 처리기) {
+        이더넷처리기.put(Integer.valueOf(قسم & 0xffff), 처리기);
     }
 
     public void 상호통신망등록(int حالت_قدر_102996da, 자료처리기 처리기) {
@@ -36,13 +36,13 @@ public final class نيٽ_ورڪ_پرت {
         if (!نيٽ_ورڪ_اوزار.이더넷틀인가(فريم_ابتدائي)) {
             return false;
         }
-        int 종류 = نيٽ_ورڪ_اوزار.이더넷상위규약(فريم_ابتدائي);
-        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(종류));
+        int قسم = نيٽ_ورڪ_اوزار.이더넷상위규약(فريم_ابتدائي);
+        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(قسم));
         if (직접처리기 != null) {
             직접처리기.عمل_قدر_داخلا(فريم_ابتدائي, 14, فريم_ابتدائي.length - 14);
             return true;
         }
-        return 종류 == 0x0800 && 상호통신망받기(فريم_ابتدائي, 14);
+        return قسم == 0x0800 && 상호통신망받기(فريم_ابتدائي, 14);
     }
 
     private boolean 상호통신망받기(byte[] ڪوائف, int هلائڻ) {

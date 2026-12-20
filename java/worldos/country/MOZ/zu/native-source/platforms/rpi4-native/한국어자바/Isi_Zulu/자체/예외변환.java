@@ -6,10 +6,10 @@ final class 예외변환 {
     private 예외변환() {}
     public static 입출력예외 i_I_O(java.io.IOException Iphutha) {
         if (Iphutha instanceof 입출력예외) return (입출력예외)Iphutha;
-        if (Iphutha instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("통신 대기시간을 넘었습니다.");
+        if (Iphutha instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("Ukuxoxisana 대기시간을 넘었습니다.");
         if (Iphutha instanceof java.net.UnknownHostException) return new 주소확인예외("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (Iphutha instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 ikholomu_inani 수 없습니다.");
-        if (Iphutha instanceof java.net.SocketException) return new 통신예외("통신 Xhumanisa 작업 ukwehluleka_inani: " + Iphutha.getMessage());
+        if (Iphutha instanceof java.net.SocketException) return new 통신예외("Ukuxoxisana Xhumanisa 작업 ukwehluleka_inani: " + Iphutha.getMessage());
         return new 입출력예외("i_I_O 작업 ukwehluleka_inani: " + Iphutha.getMessage());
     }
     public static RuntimeException yenza_umyalo(RuntimeException Iphutha) {

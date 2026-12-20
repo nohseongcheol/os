@@ -15,9 +15,9 @@ public final class 단말 {
         for (int INDEX = 0; INDEX < SMS.length(); INDEX++) {
             int मोल = SMS.charAt(INDEX);
             if (मोल >= 0xd800 && मोल <= 0xdbff && INDEX + 1 < SMS.length()) {
-                int 아래 = SMS.charAt(INDEX + 1);
-                if (아래 >= 0xdc00 && 아래 <= 0xdfff) {
-                    मोल = 0x10000 + ((मोल - 0xd800) << 10) + 아래 - 0xdc00; INDEX++;
+                int तळ = SMS.charAt(INDEX + 1);
+                if (तळ >= 0xdc00 && तळ <= 0xdfff) {
+                    मोल = 0x10000 + ((मोल - 0xd800) << 10) + तळ - 0xdc00; INDEX++;
                 }
             }
             if (मोल >= 0xd800 && मोल <= 0xdfff) मोल = 0xfffd;

@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define संचिका_उघडा open
-#define संचिका_तयार_करा creat
-#define संचिका_डेटा_वाचा read
-#define संचिका_डेटा_लिहा write
-#define संचिका_मिटवा close
-#define शोधा_संचिका lseek
-#define प्रतिरूप_संचिका_विवरणक dup
-#define प्रतिरूप_संचिका_विवरणक_येथे dup2
-#define संचिका_प्रविष्टी_नाव_काढणे unlink
-#define संचिका_लांबी_संच ftruncate
-#define स्थिरकरा_फाईल_संग्रहण fsync
-#define संचिका_राज्य_वाचा fstat
-#define नियंत्रण_संचिका_विवरणक fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int संचिका_उघडा(const char *संचिका_प्रविष्टी_नाव, int सेटिंग्ज_उघडा, ...);
+int संचिका_तयार_करा(const char *संचिका_प्रविष्टी_नाव, mode_t अनुमती_परवानगी);
+ssize_t संचिका_डेटा_वाचा(int संचिका_विवरणक, void *डेटा, size_t बाइट_संख्या);
+ssize_t संचिका_डेटा_लिहा(int संचिका_विवरणक, const void *डेटा, size_t बाइट_संख्या);
+int संचिका_मिटवा(int संचिका_विवरणक);
+off_t शोधा_संचिका(int संचिका_विवरणक, off_t ऑफसेट_मूल्य, int प्रोजेक्ट_मूळ);
+int प्रतिरूप_संचिका_विवरणक(int संचिका_विवरणक);
+int प्रतिरूप_संचिका_विवरणक_येथे(int संचिका_विवरणक, int नवे_विवरणक);
+int संचिका_प्रविष्टी_नाव_काढणे(const char *संचिका_प्रविष्टी_नाव);
+int संचिका_लांबी_संच(int संचिका_विवरणक, off_t बाइट_संख्या);
+int स्थिरकरा_फाईल_संग्रहण(int संचिका_विवरणक);
+int संचिका_राज्य_वाचा(int संचिका_विवरणक, struct stat *राज्य_मूल्य);
+int नियंत्रण_संचिका_विवरणक(int संचिका_विवरणक, int आदेश, ...);
+#ifdef __cplusplus
+}
+#endif
 #define केवळ_मूल्य_वाचा O_RDONLY
 #define केवळ_मूल्य_लिहा O_WRONLY
 #define वाचणे_लिहिणे O_RDWR

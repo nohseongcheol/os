@@ -9,6 +9,6 @@ if __name__ == '__main__':
     kaupapa_pūwhiri_taupānga.run_module('되돌림시험서버', run_name='__main__', alter_sys=True)
 else:
     구현 = TAKE_uara.import_module('되돌림시험서버')
-    대응 = {'data': 'raraunga', 'e': '보조항목', 'connection': 'hononga_e05f319b', 'f': 'kōnae_tāurunga', 'peer': 'hoa_uara', 'self': '자신', 'udp': '전문제어', 't': 'Tauranga_tāurunga', 'tcp': 'hononga_mana', 'EchoFixture': '되돌림시험서버', 'args': 'tohenga_HUĀNGA', 'chunk': '조각'}
+    대응 = {'data': 'raraunga', 'e': '보조항목', 'connection': 'hononga_e05f319b', 'f': 'kōnae_tāurunga', 'peer': 'hoa_uara', 'self': '자신', 'udp': '전문제어', 't': 'Tauranga_tāurunga', 'tcp': 'hononga_mana', 'EchoFixture': '되돌림시험서버', 'args': 'tohenga_HUĀNGA', 'chunk': 'kongakonga'}
     for 이전, 현재 in 대응.items():
         if hasattr(구현, 현재): globals()[이전] = getattr(구현, 현재)

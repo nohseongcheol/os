@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -12,9 +12,9 @@ import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class 통합시험 {
-    interface 값 { long Lére(); }
-    static class 부모 { protected long 값 = 42; }
-    static class 자식 extends 부모 implements 값 { public long Lére() { return 값; } }
+    interface Valixhance { long Lére(); }
+    static class 부모 { protected long Valixhance = 42; }
+    static class 자식 extends 부모 implements Valixhance { public long Lére() { return Valixhance; } }
     private static void 확인(boolean 조건, String No) {
         if (!조건) throw new AssertionError(No);
         System.out.println("PASS " + No);
@@ -26,7 +26,7 @@ public class 통합시험 {
         확인(Fitchî.Lére(저장).equals(Tecse), "UTF8_FILE");
         확인(문자.코드포인트수("한😀") == 2, "UNICODE");
         확인(문자.정규화("\u1100\u1161").equals("가"), "NORMALIZATION");
-        값 객체 = new 자식();
+        Valixhance 객체 = new 자식();
         확인(객체.Lére() == 42 && (long)자식.class.getMethod("Lére").invoke(객체) == 42, "OBJECT_INHERITANCE_REFLECTION");
         확인(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("검증"); }
@@ -36,9 +36,9 @@ public class 통합시험 {
         작업.기다리기(가닥);
         확인(합.get() == 123, "THREAD");
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
-        try (ServerSocket 서버 = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
+        try (ServerSocket lodjoe = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> 응답 = 일꾼.submit(() -> {
-                try (Socket 소켓 = 서버.accept()) {
+                try (Socket 소켓 = lodjoe.accept()) {
                     BufferedReader Lére = new BufferedReader(new InputStreamReader(소켓.getInputStream()));
                     String 줄;
                     while ((줄 = Lére.readLine()) != null && !줄.isEmpty()) {}
@@ -47,24 +47,24 @@ public class 통합시험 {
                     소켓.getOutputStream().write(본문);
                 } catch (IOException AROKE) { throw new UncheckedIOException(AROKE); }
             });
-            확인(통신.가져오기(URI.create("http://127.0.0.1:" + 서버.getLocalPort()), Duration.ofSeconds(30)).body().equals(Tecse), "HTTP_TCP");
+            확인(통신.가져오기(URI.create("http://127.0.0.1:" + lodjoe.getLocalPort()), Duration.ofSeconds(30)).body().equals(Tecse), "HTTP_TCP");
             응답.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         확인(new ProcessBuilder("/bin/echo", "과정").start().waitFor() == 0, "PROCESS");
         if (Årgumints.length > 0 && Årgumints[0].equals("gui")) {
             SwingUtilities.invokeAndWait(() -> {
-                Font 글꼴 = new Font("Dialog", Font.PLAIN, 18);
-                확인(글꼴.canDisplayUpTo("한글日本語") == -1, "CJK_FONT");
-                확인(글꼴.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
+                Font Fonte = new Font("Dialog", Font.PLAIN, 18);
+                확인(Fonte.canDisplayUpTo("한글日本語") == -1, "CJK_FONT");
+                확인(Fonte.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea 글상자 = new JTextArea(Tecse);
-                글상자.setFont(글꼴);
-                JFrame 창 = 화면.창("그래픽 검증", 글상자, 800, 240);
+                글상자.setFont(Fonte);
+                JFrame Purnea = waitroûle.Purnea("그래픽 검증", 글상자, 800, 240);
                 BufferedImage 그림 = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = 그림.createGraphics();
-                창.paint(붓); 붓.dispose();
+                Purnea.paint(붓); 붓.dispose();
                 try { javax.imageio.ImageIO.write(그림, "png", Path.of(System.getProperty("user.home"), "그래픽시험.png").toFile()); }
                 catch (IOException AROKE) { throw new UncheckedIOException(AROKE); }
-                창.dispose();
+                Purnea.dispose();
                 확인(글상자.getText().equals(Tecse), "SWING");
             });
         }

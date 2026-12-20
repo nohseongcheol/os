@@ -53,7 +53,7 @@ public final class 국가실행기 {
     }
     static String हॅश_फायल(Path पाथ) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] डेटा = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(पाथ)) { for (int लांबाय_मोल; (लांबाय_मोल = 입력.read(डेटा)) >= 0;) 계산.update(डेटा,0,लांबाय_मोल); }
+        try (InputStream आदान = Files.newInputStream(पाथ)) { for (int लांबाय_मोल; (लांबाय_मोल = आदान.read(डेटा)) >= 0;) 계산.update(डेटा,0,लांबाय_मोल); }
         return हॅश_SMS(계산.digest());
     }
     static String हॅश_SMS(byte[] डेटा) {
@@ -76,7 +76,7 @@ public final class 국가실행기 {
     static void ओडप(Path संग्रह_मोल, Path नियुक्त_स्थान_मोल) throws Exception {
         for (String नांव : 명령출력(Arrays.asList("tar","-tzf",संग्रह_मोल.toString())).split("\n")) 내부경로(नियुक्त_स्थान_मोल, नांव);
         for (String रेग : 명령출력(Arrays.asList("tar","-tvzf",संग्रह_मोल.toString())).split("\n"))
-            if (!रेग.isEmpty() && रेग.charAt(0) != '-' && रेग.charAt(0) != 'd') throw new IOException("외부 링크 또는 특수 파일을 포함한 의존성");
+            if (!रेग.isEmpty() && रेग.charAt(0) != '-' && रेग.charAt(0) != 'd') throw new IOException("외부 링크 또는 खाशेलें 파일을 포함한 의존성");
         Files.createDirectories(नियुक्त_स्थान_मोल);
         int स्थिती_मोल_e10195a1 = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",संग्रह_मोल.toString(),"-C",नियुक्त_स्थान_मोल.toString()).inheritIO().start().waitFor();
         if (स्थिती_मोल_e10195a1 != 0) throw new IOException("의존성 संग्रह_मोल रिलीज_सांठवण अपेस_मोल");

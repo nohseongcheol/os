@@ -5,5 +5,5 @@ public final class ಔಟ್_ಪುಟ್ {
     private ಔಟ್_ಪುಟ್() {}
     public static void ಬರೆ(String ಪಠ್ಯ) { System.out.print(ಪಠ್ಯ); }
     public static void ಬರೆ_ಸಾಲು(String ಪಠ್ಯ) { System.out.println(ಪಠ್ಯ); }
-    public static void 수쓰기(int 수) { System.out.println(수); }
+    public static void 수쓰기(int ಅಂಕಿ) { System.out.println(ಅಂಕಿ); }
 }

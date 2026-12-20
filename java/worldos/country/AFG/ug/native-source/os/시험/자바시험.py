@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 ئىجرا_قىلىش_بۇيرۇق, مەغلۇپ_بولۇش_قىممىتى/مەنبە_قىممىتى 경계 시험."""
+"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 ئىجرا_قىلىش_بۇيرۇق, مەغلۇپ_بولۇش_قىممىتى/مەنبە_قىممىتى چېگرا 시험."""
 import argparse
 import hashlib
 import json
@@ -48,8 +48,8 @@ def مېھمان_ھۆججەت(ماشىنا, ئوقۇر_قىممىتى, چوڭل�
     raise AssertionError('guest file export failed')
 
 
-def 실행시험(종류):
-    ماشىنا = مەۋھۇم_ماشىنا(ئورۇن / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, تور_قىممىتى=False)
+def 실행시험(تۈر):
+    ماشىنا = مەۋھۇم_ماشىنا(ئورۇن / ('build/kernel.elf' if تۈر == 'elf' else 'build/kernel.iso'), تۈر, تور_قىممىتى=False)
     ئۆلچەم = {}
     try:
         ماشىنا.بۇيرۇق('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
@@ -127,7 +127,7 @@ def 실행시험(종류):
             ماشىنا.بۇيرۇق('javac Calc.java', ['javac error:', 'Exit: 1'])
             ماشىنا.بۇيرۇق('java Calc 6 guest', ['\r\n720\r\n', 'Exit: 0'])
         # ئېنتىراتسىيە_قىممىتى 실행은 ئىشلەتكۈچى 힙/프레임을 매번 초기화한다.
-        for 수 in range(12):
+        for سان in range(12):
             ماشىنا.بۇيرۇق('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         ماشىنا.بۇيرۇق('java Calc nope guest', ['NumberFormatException', 'Exit: 1'])
         ماشىنا.بۇيرۇق('java Calc 6', ['ArrayIndexOutOfBoundsException', 'Exit: 1'])
@@ -151,13 +151,13 @@ def 실행시험(종류):
         ماشىنا.بۇيرۇق('.save', ['Too much input; original preserved'])
         ماشىنا.بۇيرۇق('javac Hello.java', ['Compiled:', 'Exit: 0'])
         تەھرىرلەش_قىممىتى(ماشىنا, 'Full.java', 'public class Full { public static void main(String[] args) {} }')
-        for 수 in range(3):
-            تەھرىرلەش_قىممىتى(ماشىنا, 'f' + str(수), 'occupied')
+        for سان in range(3):
+            تەھرىرلەش_قىممىتى(ماشىنا, 'f' + str(سان), 'occupied')
         ماشىنا.بۇيرۇق('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
         ماشىنا.بۇيرۇق('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in ماشىنا.خاتىرە_قۇر.decode('utf-8', 'replace')
         ئۆلچەم['serial'] = ماشىنا.خاتىرە_قۇر.decode('utf-8', 'replace')
-        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
+        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(تۈر))
         return ئۆلچەم
     finally:
         ماشىنا.ياپ()
@@ -177,25 +177,25 @@ def 주코드(مەلۇمات):
         ئورۇنلاشتۇرۇش_قىممىتى += 4
         return قىممىتى
     문자들 = {}
-    for 수 in range(1, 짧()):
-        종류 = مەلۇمات[ئورۇنلاشتۇرۇش_قىممىتى]
+    for سان in range(1, 짧()):
+        تۈر = مەلۇمات[ئورۇنلاشتۇرۇش_قىممىتى]
         ئورۇنلاشتۇرۇش_قىممىتى += 1
-        if 종류 == 1:
+        if تۈر == 1:
             ئۇزۇنلۇق_قىممىتى = 짧()
-            문자들[수] = مەلۇمات[ئورۇنلاشتۇرۇش_قىممىتى:ئورۇنلاشتۇرۇش_قىممىتى + ئۇزۇنلۇق_قىممىتى]
+            문자들[سان] = مەلۇمات[ئورۇنلاشتۇرۇش_قىممىتى:ئورۇنلاشتۇرۇش_قىممىتى + ئۇزۇنلۇق_قىممىتى]
             ئورۇنلاشتۇرۇش_قىممىتى += ئۇزۇنلۇق_قىممىتى
-        elif 종류 in (7, 8): ئورۇنلاشتۇرۇش_قىممىتى += 2
-        elif 종류 in (3, 9, 10, 12): ئورۇنلاشتۇرۇش_قىممىتى += 4
-        else: raise AssertionError(종류)
+        elif تۈر in (7, 8): ئورۇنلاشتۇرۇش_قىممىتى += 2
+        elif تۈر in (3, 9, 10, 12): ئورۇنلاشتۇرۇش_قىممىتى += 4
+        else: raise AssertionError(تۈر)
     ئورۇنلاشتۇرۇش_قىممىتى += 6
     개수 = 짧()
     ئورۇنلاشتۇرۇش_قىممىتى += 개수 * 2
     assert 짧() == 0
-    for 수 in range(짧()):
+    for سان in range(짧()):
         짧()
         ئاتى = 짧()
         짧()
-        for 수 in range(짧()):
+        for سان in range(짧()):
             خاسلىق_قىممىتى = 짧()
             چوڭلۇقى = 정()
             if 문자들[ئاتى] == b'main' and 문자들[خاسلىق_قىممىتى] == b'Code':
@@ -259,6 +259,6 @@ if __name__ == '__main__':
     해석 = argparse.ArgumentParser()
     해석.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
     ئۆزگەرگۈچىلەر = 해석.parse_args()
-    ئۆلچەم = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if ئۆزگەرگۈچىلەر.boot == 'both' else (ئۆزگەرگۈچىلەر.boot,))}
+    ئۆلچەم = {تۈر: 실행시험(تۈر) for تۈر in (('elf', 'iso') if ئۆزگەرگۈچىلەر.boot == 'both' else (ئۆزگەرگۈچىلەر.boot,))}
     ئۆلچەم['import'] = 적재시험()
     (ئورۇن / 'build/자바시험.json').write_text(json.dumps(ئۆلچەم, ensure_ascii=False, indent=2) + '\n')

@@ -15,9 +15,9 @@ public final class 단말 {
         for (int lokela = 0; lokela < Sengwalwa.length(); lokela++) {
             int boleng = Sengwalwa.charAt(lokela);
             if (boleng >= 0xd800 && boleng <= 0xdbff && lokela + 1 < Sengwalwa.length()) {
-                int 아래 = Sengwalwa.charAt(lokela + 1);
-                if (아래 >= 0xdc00 && 아래 <= 0xdfff) {
-                    boleng = 0x10000 + ((boleng - 0xd800) << 10) + 아래 - 0xdc00; lokela++;
+                int Tlase = Sengwalwa.charAt(lokela + 1);
+                if (Tlase >= 0xdc00 && Tlase <= 0xdfff) {
+                    boleng = 0x10000 + ((boleng - 0xd800) << 10) + Tlase - 0xdc00; lokela++;
                 }
             }
             if (boleng >= 0xd800 && boleng <= 0xdfff) boleng = 0xfffd;

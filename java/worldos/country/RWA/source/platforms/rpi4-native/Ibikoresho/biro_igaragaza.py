@@ -153,10 +153,10 @@ class Guhuza_biro:
                             if cyahishwe_agaciro:umukiriya.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             umukiriya.sendall(bytes([icyiciro_agaciro])+머리)
                             for _ in range(항목수):
-                                사각형=정확한값(seriveri_agaciro,12);가로,세로,폭,높이,gusobeka_agaciro=struct.unpack('>HHHHi',사각형)
+                                사각형=정확한값(seriveri_agaciro,12);가로,세로,폭,uburebure,gusobeka_agaciro=struct.unpack('>HHHHi',사각형)
                                 if gusobeka_agaciro!=0:raise ValueError('unexpected framebuffer encoding: '+str(gusobeka_agaciro))
                                 umukiriya.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                남음=폭*uburebure*화소바이트
                                 while 남음:
                                     amakurushingiro=정확한값(seriveri_agaciro,min(남음,65536));umukiriya.sendall(amakurushingiro);남음-=len(amakurushingiro)
                         elif icyiciro_agaciro==1:
@@ -208,7 +208,7 @@ class Guhuza_biro:
                     if 항목수>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(항목수)+'i',정확한값(umukiriya,항목수*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 agaciro_gasanzweho Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 Ikirahuri 중계는 agaciro_gasanzweho Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     igihimba_cy_umwandiko=struct.pack('>BHi',0,1,0)
                 elif icyiciro_agaciro in (3,150): igihimba_cy_umwandiko=정확한값(umukiriya,9)
                 elif icyiciro_agaciro==248:

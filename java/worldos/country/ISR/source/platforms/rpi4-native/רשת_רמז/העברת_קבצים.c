@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == מענה_גודל) { מענה_גודל = 응답전송량 = 0; if (יציאה_תוכנית_55b3a1cd) נתק(); }
 }
+
+extern __typeof__(העברת_קבצים_פקד) ftp_control __attribute__((alias("העברת_קבצים_פקד")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

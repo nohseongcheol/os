@@ -9,7 +9,7 @@ from 사용자통신시험 import hyýaly_kompýuter
 위치 = Path(__file__).resolve().parents[1]
 
 def ýerine_ýetir_buýruk():
-    결과 = {}
+    netije = {}
     serwer_baha = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     serwer_baha.bind(('127.0.0.1', 0))
     serwer_baha.settimeout(0.1)
@@ -42,15 +42,15 @@ def ýerine_ýetir_buýruk():
                 kompýuter.buýruk('javac Hello.java', ['Exit: 0'])
                 kompýuter.buýruk('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 kompýuter.buýruk('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                결과[종류] = kompýuter.hasaba_alyş_setir.decode('utf-8', 'replace')
+                netije[종류] = kompýuter.hasaba_alyş_setir.decode('utf-8', 'replace')
                 print('PASS:', 종류, 'POSIX Faýl/공유 위치/삭제 수명/salgy gora_baha/UDP/표준 입력/기존 Java', flush=True)
             finally:
                 kompýuter.Ýap()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료
     finally:
         끝냄.set(); 일꾼.join(timeout=2); serwer_baha.close()
-    결과['host_datagrams'] = [maglumat.decode() for maglumat in 받은자료]
-    (위치 / 'build/규약시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+    netije['host_datagrams'] = [maglumat.decode() for maglumat in 받은자료]
+    (위치 / 'build/규약시험.json').write_text(json.dumps(netije, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':
     ýerine_ýetir_buýruk()

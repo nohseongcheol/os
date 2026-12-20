@@ -59,8 +59,8 @@ class 한글조합:
                 첫소리,가운뎃소리,끝소리 = karakter_data,'',''
                 Geskiedenis = [('','','')]
         elif 끝소리:
-            왼쪽,RIGHT = 끝소리가르기.get(끝소리, ('',끝소리))
-            자신.stand_CODE = 첫소리,가운뎃소리,왼쪽
+            links,RIGHT = 끝소리가르기.get(끝소리, ('',끝소리))
+            자신.stand_CODE = 첫소리,가운뎃소리,links
             확정글 = 자신.Teks()
             첫소리,가운뎃소리,끝소리 = RIGHT,karakter_data,''
             Geskiedenis = [('','',''),(RIGHT,'','')]

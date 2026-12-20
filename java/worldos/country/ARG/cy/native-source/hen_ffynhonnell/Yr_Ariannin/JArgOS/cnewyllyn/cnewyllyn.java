@@ -3,7 +3,7 @@ package Yr_Ariannin.JArgOS.cnewyllyn;
 
 import Yr_Ariannin.JArgOS.기억공간.Cof_rheolwr;
 import Yr_Ariannin.JArgOS.기억공간.tudalen_rheolwr;
-import Yr_Ariannin.JArgOS.입력.입력관리자;
+import Yr_Ariannin.JArgOS.mewnbwn.입력관리자;
 import Yr_Ariannin.JArgOS.작업.Proses_VALUE;
 import Yr_Ariannin.JArgOS.작업.Trefnwr;
 import Yr_Ariannin.JArgOS.체계호출.체계호출;
@@ -12,7 +12,7 @@ import Yr_Ariannin.JArgOS.system_ffeiliau.system_ffeiliau;
 
 /** Java 관리 커널의 조립과 시작을 담당한다. */
 public final class cnewyllyn {
-    private final 하드웨어 dyfais_VALUE;
+    private final caledwedd dyfais_VALUE;
     private final Cof_rheolwr 기억공간 = new Cof_rheolwr(32 * 1024 * 1024);
     private final tudalen_rheolwr 쪽관리 = new tudalen_rheolwr();
     private final system_ffeiliau system_ffeiliau = new system_ffeiliau();
@@ -21,7 +21,7 @@ public final class cnewyllyn {
     private final Proses_VALUE 첫과정;
     private final 체계호출 체계호출;
 
-    public cnewyllyn(하드웨어 dyfais_VALUE) {
+    public cnewyllyn(caledwedd dyfais_VALUE) {
         this.dyfais_VALUE = dyfais_VALUE;
         첫과정 = Trefnwr.첫과정(new 파일서술자표(system_ffeiliau));
         체계호출 = new 체계호출(system_ffeiliau, 쪽관리, Trefnwr, dyfais_VALUE, 입력관리);

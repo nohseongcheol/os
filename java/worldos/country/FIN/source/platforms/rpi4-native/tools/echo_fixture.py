@@ -9,6 +9,6 @@ if __name__ == '__main__':
     ohjelma_sovellusvalikko.run_module('되돌림시험서버', run_name='__main__', alter_sys=True)
 else:
     toteutus = OTA_ARVO.import_module('되돌림시험서버')
-    yhdistämismääritys_ARVO = {'data': 'data', 'e': '보조항목', 'connection': 'yhteys_e05f319b', 'f': 'Tiedosto_merkintä', 'peer': 'vertaissolmu_ARVO', 'self': '자신', 'udp': 'datagrammi_ohjain', 't': 'Pääte_merkintä', 'tcp': 'yhteys_ohjain', 'EchoFixture': '되돌림시험서버', 'args': 'argumentti_MATRIISI', 'chunk': '조각'}
+    yhdistämismääritys_ARVO = {'data': 'data', 'e': '보조항목', 'connection': 'yhteys_e05f319b', 'f': 'Tiedosto_merkintä', 'peer': 'vertaissolmu_ARVO', 'self': '자신', 'udp': 'datagrammi_ohjain', 't': 'Pääte_merkintä', 'tcp': 'yhteys_ohjain', 'EchoFixture': '되돌림시험서버', 'args': 'argumentti_MATRIISI', 'chunk': 'fragmentti'}
     for Edellinen_kohde, nykyinen_kohde in yhdistämismääritys_ARVO.items():
         if hasattr(toteutus, nykyinen_kohde): globals()[Edellinen_kohde] = getattr(toteutus, nykyinen_kohde)

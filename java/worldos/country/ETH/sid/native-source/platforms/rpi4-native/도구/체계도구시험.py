@@ -20,19 +20,19 @@ import time
 
 def 시작():
     해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');인수=해석기.parse_args()
-    기준=Path(__file__).resolve().parents[1];설정={};이름표={}
+    기준=Path(__file__).resolve().parents[1];Darguwa={};이름표={}
     if 인수.edition:
-        나라=인수.edition.resolve();설정=json.loads((나라/'native.json').read_text());이름표=설정['identifiers'];기준=나라/설정['source']/설정['native']
+        gobba=인수.edition.resolve();Darguwa=json.loads((gobba/'native.json').read_text());이름표=Darguwa['identifiers'];기준=gobba/Darguwa['source']/Darguwa['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        호스트=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(gobba/'native-edition.py'),'check'])
+        호스트=gobba/'host/qemu'
         if 호스트.is_file():os.environ['QEMU_AARCH64']=str(호스트)
-    도구=기준/Path(설정.get('runner','도구/실행.py')).parent
+    도구=기준/Path(Darguwa.get('runner','도구/실행.py')).parent
     sys.path.insert(0,str(도구))
-    def 읽기(이름):
-        경로=도구/(이름표.get(이름,이름)+'.py');규약=importlib.util.spec_from_file_location('test_'+이름,str(경로));모듈=importlib.util.module_from_spec(규약);규약.loader.exec_module(모듈);return 모듈
+    def 읽기(suʼma):
+        경로=도구/(이름표.get(suʼma,suʼma)+'.py');규약=importlib.util.spec_from_file_location('test_'+suʼma,str(경로));Mojule=importlib.util.module_from_spec(규약);규약.loader.exec_module(Mojule);return Mojule
     실행모듈=읽기('실행');망모듈=읽기('통신다리');명령=getattr(실행모듈,이름표.get('명령','명령'));다리형=getattr(망모듈,이름표.get('통신다리','통신다리'))
-    별명=설정.get('commands',{}).get('aliases',{'ipconfig':'아이피설정','ip':'아이피','ping':'응답시험','route':'경로표','netstat':'통신현황','ps':'작업목록','top':'작업현황','free':'기억현황','df':'저장현황','uptime':'가동시간','poweroff':'전원끄기','help':'도움말'})
+    별명=Darguwa.get('commands',{}).get('aliases',{'ipconfig':'아이피설정','ip':'아이피','ping':'응답시험','route':'경로표','netstat':'통신현황','ps':'작업목록','top':'작업현황','free':'기억현황','df':'저장현황','uptime':'가동시간','poweroff':'전원끄기','help':'도움말'})
     sys.path.insert(0,str(기준/'tools'))
     from ip_config import read_config
     import ipaddress
@@ -44,7 +44,7 @@ def 시작():
     def ipTestText(text):
         return re.sub(r'10\.0\.2\.(?:254|15|20|21|0|2)(?![0-9])|255\.255\.255\.0',lambda match:ipTestMap[match.group()],text)
     출력=인수.output or 기준/'build/verification/system-tools';출력.mkdir(parents=True,exist_ok=True)
-    보고={'passed':False,'country':설정.get('country','jkoros'),'linux_loaded':False,'kernel_sha256':hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest(),'checks':[]}
+    보고={'passed':False,'country':Darguwa.get('country','jkoros'),'linux_loaded':False,'kernel_sha256':hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest(),'checks':[]}
     기록=bytearray();차례=[0]
     with tempfile.TemporaryDirectory(prefix='native-system-') as 임시:
         제어경로=Path(임시)/'qmp.sock'
@@ -62,18 +62,18 @@ def 시작():
                         자료=키.fileobj.read(65536)
                         if 자료:기록.extend(자료)
                 return 기록[시작:].decode('utf-8','replace').replace('\r\n','\n')
-            def 보내기(자료):과정.stdin.write(자료);과정.stdin.flush()
+            def Soy(자료):과정.stdin.write(자료);과정.stdin.flush()
             def 셸(글):
                 글=ipTestText(글)
                 print(보고['country'],글,flush=True);차례[0]+=1;표시='__SYSTEM_DONE_'+str(차례[0])+'__';시작=len(기록)
-                보내기((글+'; echo; echo '+표시+'\n').encode())
+                Soy((글+'; echo; echo '+표시+'\n').encode())
                 끝표시=('\r\n'+표시+'\r\n').encode();받기(끝표시,시작)
                 끝자리=기록.index(끝표시,시작)+len(끝표시)
                 받기(b'jkoros-native> ',끝자리)
                 return 기록[시작:].decode('utf-8','replace').replace('\r\n','\n')
             def 확인(글,*값들):
                 응답=셸(글)
-                for 값 in 값들:assert ipTestText(값) in 응답,(글,값,응답)
+                for Hornyo in 값들:assert ipTestText(Hornyo) in 응답,(글,Hornyo,응답)
                 return 응답
             try:
                 받기(b'jkoros-native> ')
@@ -84,19 +84,19 @@ def 시작():
                     확인('ipconfig','inet 10.0.2.15','netmask 255.255.255.0','gateway 10.0.2.2')
                     확인(별명['ipconfig'],'inet 10.0.2.15');확인('ip addr show','sl0: UP');확인('ifconfig','sl0: UP')
                     for 잘못된설정 in ['999.0.2.15 255.255.255.0 10.0.2.2','10.0.2.20 255.0.255.0 10.0.2.2','10.0.2.20 255.255.255.0 10.1.2.2','10.0.2.0 255.255.255.0 10.0.2.2']:
-                        오류=확인('ipconfig set '+잘못된설정+'; echo STATUS=$?','STATUS=');assert 'STATUS=0\n' not in 오류,오류
+                        So_ro=확인('ipconfig set '+잘못된설정+'; echo STATUS=$?','STATUS=');assert 'STATUS=0\n' not in So_ro,So_ro
                         확인('ipconfig','inet 10.0.2.15')
                     확인('ping -c 1 10.0.2.15','1 transmitted, 1 received, 0% packet loss')
                     확인(별명['ping']+' -c 2 10.0.2.2','2 transmitted, 2 received, 0% packet loss')
                     확인('ping -c 1 -W 1 10.0.2.254; echo STATUS=$?','1 transmitted, 0 received, 100% packet loss','STATUS=1')
-                    확인('ip link set dev sl0 down','sl0: DOWN');확인('ping -c 1 10.0.2.2; echo STATUS=$?','오류 -100','STATUS=1')
+                    확인('ip link set dev sl0 down','sl0: DOWN');확인('ping -c 1 10.0.2.2; echo STATUS=$?','So_ro -100','STATUS=1')
                     확인('ipconfig up','sl0: UP')
                     확인(별명['ipconfig']+' set 10.0.2.20 255.255.255.0 10.0.2.2','configuration applied','inet 10.0.2.20')
                     확인('ping -c 2 10.0.2.2','2 transmitted, 2 received, 0% packet loss')
                     확인('ip route show','10.0.2.0 255.255.255.0','10.0.2.2 sl0');확인(별명['route'],'10.0.2.2 sl0')
                     확인('ftpd start','FTP listening')
                     확인(별명['netstat'],'10.0.2.20:21','LISTEN');확인('ss','LISTEN')
-                    확인('ipconfig set 10.0.2.21 255.255.255.0 10.0.2.2','오류 -16')
+                    확인('ipconfig set 10.0.2.21 255.255.255.0 10.0.2.2','So_ro -16')
                     with ftplib.FTP() as 고객:
                         고객.connect('127.0.0.2',접속번호,timeout=20);고객.login();자료=b'Network address was changed in the guest.\n'
                         고객.storbinary('STOR net-state.txt',io.BytesIO(자료));받은자료=bytearray();고객.retrbinary('RETR net-state.txt',받은자료.extend);assert 받은자료==자료;고객.delete('net-state.txt')
@@ -111,19 +111,19 @@ def 시작():
                     확인(별명['ps'],'kernel/shell');확인(별명['uptime'],'seconds')
                     현황=확인(별명['top']+' -n 2','kernel/shell');assert 현황.count('PID SLOT STATE')==2,현황
                     # Park a real EL0 editor in terminal 0, inspect it from terminal 1.
-                    확인('terminal','TERMINAL READY');시작=len(기록);보내기(b'vi process.txt\n');받기(b'NORMAL',시작)
-                    시작=len(기록);보내기(bytes([30,2,1,0,0,0,0]));받기(b'jkoros-native> ',시작)
-                    목록=확인('ps','SUSPENDED','vi process.txt');찾음=re.search(r'\n(\d+) 0 SUSPENDED (\d+) (\d+) (\d+) vi process.txt',목록);assert 찾음 and int(찾음.group(2))>0,목록
+                    확인('terminal','TERMINAL READY');시작=len(기록);Soy(b'vi process.txt\n');받기(b'NORMAL',시작)
+                    시작=len(기록);Soy(bytes([30,2,1,0,0,0,0]));받기(b'jkoros-native> ',시작)
+                    Dirto=확인('ps','SUSPENDED','vi process.txt');찾음=re.search(r'\n(\d+) 0 SUSPENDED (\d+) (\d+) (\d+) vi process.txt',Dirto);assert 찾음 and int(찾음.group(2))>0,Dirto
                     확인('free','EL0 mapped KiB: '+찾음.group(2))
-                    시작=len(기록);보내기(b'top\n');받기(b'PID SLOT STATE',시작);보내기(b'q');받기(b'jkoros-native> ',시작)
+                    시작=len(기록);Soy(b'top\n');받기(b'PID SLOT STATE',시작);Soy(b'q');받기(b'jkoros-native> ',시작)
                     # Test a multibyte prefix through the real shell completion path.
                     if 별명['df']!='df':
-                        시작=len(기록);보내기((별명['df'][:-1]+'\t\n').encode());받기(b'RAM only',시작);받기(b'jkoros-native> ',시작)
+                        시작=len(기록);Soy((별명['df'][:-1]+'\t\n').encode());받기(b'RAM only',시작);받기(b'jkoros-native> ',시작)
                     보고['checks'].append('df create/delete counters, real AOT heap, suspended vi PID/memory, top refresh/quit, UTF-8 aliases and Tab')
                 with socket.socket(socket.AF_UNIX) as 제어:
                     제어.settimeout(15);제어.connect(str(제어경로));흐름=제어.makefile('rwb');json.loads(흐름.readline());흐름.write(b'{"execute":"qmp_capabilities"}\n');흐름.flush()
                     while 'return' not in json.loads(흐름.readline()):pass
-                    보내기((('poweroff' if 인수.poweroff_only else 별명['poweroff'])+'\n').encode())
+                    Soy((('poweroff' if 인수.poweroff_only else 별명['poweroff'])+'\n').encode())
                     while True:
                         사건=json.loads(흐름.readline())
                         if 사건.get('event')=='SHUTDOWN':break
@@ -138,7 +138,7 @@ def 시작():
                 try:과정.wait(timeout=10)
                 except subprocess.TimeoutExpired:과정.kill();과정.wait()
                 고르기.close();(출력/'serial.log').write_bytes(기록);(출력/'report.json').write_text(json.dumps(보고,ensure_ascii=False,indent=2)+'\n')
-    print(json.dumps({키:값 for 키,값 in 보고.items() if 키!='network_trace'},ensure_ascii=False),flush=True)
+    print(json.dumps({키:Hornyo for 키,Hornyo in 보고.items() if 키!='network_trace'},ensure_ascii=False),flush=True)
 
 
 if __name__=='__main__':시작()

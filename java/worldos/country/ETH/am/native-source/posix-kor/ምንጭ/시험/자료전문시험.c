@@ -21,11 +21,11 @@ int main(int 인수개수, char **ነጋሪ_እሴት_ዝርዝር) {
     አረጋግጥ(አጣምር_አድራሻ(종단점, (struct sockaddr *)&የአካባቢ_ስፋት, sizeof የአካባቢ_ስፋት) == 0);
     አረጋግጥ(통신주소읽기(종단점, (struct sockaddr *)&የአካባቢ_ስፋት, &ርዝመት_እሴት) == 0 && ntohs(የአካባቢ_ስፋት.sin_port) >= 49152);
     አረጋግጥ(አጣምር_አድራሻ(종단점, (struct sockaddr *)&የአካባቢ_ስፋት, sizeof የአካባቢ_ስፋት) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    አረጋግጥ(bind(둘째, (struct sockaddr *)&የአካባቢ_ስፋት, sizeof የአካባቢ_ስፋት) == -1 && errno == EADDRINUSE);
-    አረጋግጥ(close(둘째) == 0);
-    둘째 = dup(종단점);
-    አረጋግጥ(close(종단점) == 0); 종단점 = 둘째;
+    int ሁለተኛ = socket(AF_INET, SOCK_DGRAM, 0);
+    አረጋግጥ(bind(ሁለተኛ, (struct sockaddr *)&የአካባቢ_ስፋት, sizeof የአካባቢ_ስፋት) == -1 && errno == EADDRINUSE);
+    አረጋግጥ(close(ሁለተኛ) == 0);
+    ሁለተኛ = dup(종단점);
+    አረጋግጥ(close(종단점) == 0); 종단점 = ሁለተኛ;
     አቻ_እሴት.sin_family = AF_INET; አቻ_እሴት.sin_port = 망차례짧은수(የወደብ_ቁጥር);
     አረጋግጥ(ተንትን_መረብ_አድራሻ(AF_INET, "10.0.2.2", &አቻ_እሴት.sin_addr) == 1);
     struct timeval መጠበቅ_እሴት = {0, 200000};

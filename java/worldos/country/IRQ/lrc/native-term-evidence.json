@@ -38,5 +38,130 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "میزوکاریا",
+      "오류": "خٱتا",
+      "크기": "أنازە",
+      "파일": "جانؽا",
+      "도구": "ٱڤزارؽا",
+      "취소": "ٱنجوم_شیڤسن",
+      "파일명": "نوم_جانیا",
+      "값": "ٱرزایش",
+      "설명": "شرح",
+      "암호": "پٱسڤورد",
+      "언어": "زون",
+      "판번호": "نسقه",
+      "둘": "دۏ",
+      "초": "ثانیە",
+      "하나": "یٱک",
+      "test_언어": "test_زون",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "ٱرزایش",
+      "mw/redirect-value"
+    ],
+    "도구": [
+      "ٱڤزارؽا",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "دۏ",
+      "cldr/rbnf-spellout-cardinal-2"
+    ],
+    "설명": [
+      "شرح",
+      "mw/listfiles_description"
+    ],
+    "암호": [
+      "پٱسڤورد",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "زون",
+      "mw/pagelang-language"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "초": [
+      "ثانیە",
+      "cldr/date-field-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "نوم جانیا",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "نسقه",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "یٱک",
+      "cldr/rbnf-spellout-cardinal-1"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_زون",
+      "subject_role": "언어",
+      "attestation": [
+        "زون",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

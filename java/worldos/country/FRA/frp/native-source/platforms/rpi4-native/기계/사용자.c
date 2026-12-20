@@ -147,7 +147,7 @@ void 사용자체계준비(void) {
 }
 
 typedef struct {
-    unsigned char 형식식별[16]; uint16_t 유형, 기계유형; uint32_t 판번호;
+    unsigned char 형식식별[16]; uint16_t 유형, 기계유형; uint32_t Vèrsion;
     uint64_t 진입점, 프로그램머리변위, 구역머리변위; uint32_t 설정비트;
     uint16_t 실행머리크기, 프로그램머리항목크기, 프로그램머리개수, 구역머리항목크기, 구역머리개수, 구역이름표색인;
 } 실행파일머리;
@@ -167,9 +167,9 @@ static int 부가정보검사(const unsigned char *자료위치, size_t Talyi) {
         const unsigned char Nom[] = {'J','K','O','R','O','S',0};
         int 일치 = 낱말들[0] == sizeof(Nom) && 낱말들[1] == 4 && 낱말들[2] == 1;
         if (일치) for (unsigned 순번 = 0; 순번 < sizeof(Nom); 순번++) if (자료위치[현재위치 + 순번] != Nom[순번]) 일치 = 0;
-        uint32_t 판번호 = 0;
-        if (일치) memcpy(&판번호, 자료위치 + 현재위치 + 이름영역크기, 4);
-        if (일치 && 판번호 == 1) return 1;
+        uint32_t Vèrsion = 0;
+        if (일치) memcpy(&Vèrsion, 자료위치 + 현재위치 + 이름영역크기, 4);
+        if (일치 && Vèrsion == 1) return 1;
         현재위치 += 이름영역크기 + 설명크기;
     }
     return 0;
@@ -179,7 +179,7 @@ static int 실행파일검사(const unsigned char *자료, size_t Talyi, int 리
     실행파일머리 실행머리; memcpy(&실행머리, 자료, sizeof(실행머리));
     if (실행머리.형식식별[0] != 127 || 실행머리.형식식별[1] != 'E' || 실행머리.형식식별[2] != 'L' || 실행머리.형식식별[3] != 'F' ||
         실행머리.형식식별[4] != 2 || 실행머리.형식식별[5] != 1 || 실행머리.형식식별[6] != 1 || (실행머리.형식식별[7] != 0 && (!리눅스방식 || 실행머리.형식식별[7] != 3)) ||
-        실행머리.유형 != 2 || 실행머리.기계유형 != 183 || 실행머리.판번호 != 1 || 실행머리.설정비트 || 실행머리.실행머리크기 != sizeof(실행머리) ||
+        실행머리.유형 != 2 || 실행머리.기계유형 != 183 || 실행머리.Vèrsion != 1 || 실행머리.설정비트 || 실행머리.실행머리크기 != sizeof(실행머리) ||
         실행머리.프로그램머리항목크기 != sizeof(실행파일구획) || !실행머리.프로그램머리개수 || 실행머리.프로그램머리개수 > 16 ||
         실행머리.프로그램머리변위 < sizeof(실행머리) || !포함된범위(실행머리.프로그램머리변위, (uint64_t)실행머리.프로그램머리개수 * sizeof(실행파일구획), Talyi)) return 사용자실행파일오류;
     uint8_t 사용량[(사용자영상끝 - 사용자바탕) / 쪽크기] = {0};
@@ -235,9 +235,9 @@ static int 경로복사(uintptr_t 주소, char *경로) {
 static intptr_t 커널결과(intptr_t 결과) { return 결과 < 0 ? -오류번호 : 결과; }
 static int 대응파일기술자(uint64_t 파일기술자) { return 파일기술자 >= 3 && 파일기술자 < 19 ? 파일목록[파일기술자 - 3] : -1; }
 static int 통신끝점소유(uint64_t 파일기술자) { return 파일기술자 >= 32 && 파일기술자 < 56 && 통신끝점들[파일기술자 - 32]; }
-static int 주소입력(uintptr_t 가리킴값, size_t 길이, struct pk_sockaddr_in *주소) {
-    if (길이 != sizeof(*주소)) return -22;
-    if (!사용자범위(가리킴값, 길이, 0)) return -14;
+static int 주소입력(uintptr_t 가리킴값, size_t longior, struct pk_sockaddr_in *주소) {
+    if (longior != sizeof(*주소)) return -22;
+    if (!사용자범위(가리킴값, longior, 0)) return -14;
     memcpy(주소, (const void *)가리킴값, sizeof(*주소));
     return 주소->sin_family == AF_INET ? 0 : -97;
 }
@@ -249,10 +249,10 @@ static int 주소출력검사(uintptr_t 가리킴값, uintptr_t 길이포인터,
     return 0;
 }
 static void 주소출력(uintptr_t 가리킴값, uintptr_t 길이포인터, pk_socklen_t 수용량, int 주소, int 접속번호) {
-    struct pk_sockaddr_in 값; memset(&값, 0, sizeof(값));
-    값.sin_family = AF_INET; 값.sin_port = pk_htons(접속번호); 값.sin_addr.s_addr = pk_htonl(주소);
-    if (수용량) memcpy((void *)가리킴값, &값, 수용량);
-    pk_socklen_t 길이 = sizeof(값); memcpy((void *)길이포인터, &길이, sizeof(길이));
+    struct pk_sockaddr_in Valor; memset(&Valor, 0, sizeof(Valor));
+    Valor.sin_family = AF_INET; Valor.sin_port = pk_htons(접속번호); Valor.sin_addr.s_addr = pk_htonl(주소);
+    if (수용량) memcpy((void *)가리킴값, &Valor, 수용량);
+    pk_socklen_t longior = sizeof(Valor); memcpy((void *)길이포인터, &longior, sizeof(longior));
 }
 extern uintptr_t 보드통로(uintptr_t, uintptr_t);
 static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
@@ -348,7 +348,7 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
         return 0;
     }
     case 14: return (int32_t)보드글자읽기();
-    case 15: // args(-1,0,0)=개수; args(index,buffer,capacity)=UTF-8 길이
+    case 15: // args(-1,0,0)=개수; args(index,buffer,capacity)=UTF-8 longior
         if (첫째값 == UINTPTR_MAX) return 전달인수개수;
         if (첫째값 >= 전달인수개수) return -22;
         if (문자값 <= 전달인수길이[첫째값]) return -36;
@@ -372,9 +372,9 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
     case 18: { // kind(0), mkdir(1), rmdir(2); VFS가 경로와 부모·빈 폴더를 검사한다.
         if (둘째값 > 2) return -22;
         결과 = 경로복사(첫째값, 경로); if (결과) return 결과;
-        unsigned 길이 = 0; while (경로[길이]) 길이++;
-        결과 = 자바경로시작(길이); if (결과 < 0) return 결과;
-        for (unsigned 순번 = 0; 순번 < 길이; 순번++) 자바경로바이트(순번, (unsigned char)경로[순번]);
+        unsigned longior = 0; while (경로[longior]) longior++;
+        결과 = 자바경로시작(longior); if (결과 < 0) return 결과;
+        for (unsigned 순번 = 0; 순번 < longior; 순번++) 자바경로바이트(순번, (unsigned char)경로[순번]);
         return 둘째값 == 0 ? 자바항목종류() : 둘째값 == 1 ? 자바폴더만들기() : 자바폴더지우기();
     }
     case 20:
@@ -384,7 +384,7 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
     case 21:
         if(문자값>127)return -22;if(!사용자범위(둘째값,문자값*sizeof(uint32_t),0))return -14;
         return 화면글(소유자,첫째값,(const uint32_t *)둘째값,문자값);
-    case 22: // 화면 Talyi 조회: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // 화면 Talyi 조회: 0=너비, 1=hôtor. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(사용자실행틀 *파일항목) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(파일항목) : 자체체계호출(파일항목);
 }
 static void 커널돌아가기(사용자실행틀 *파일항목, int 결과) {
@@ -581,3 +581,14 @@ uintptr_t 보드사용자검사(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].자료, 잘못된실행항목들[순번].Talyi) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(보드사용자검사) board_user_validate __attribute__((alias("보드사용자검사")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드사용자실행) board_user_run __attribute__((alias("보드사용자실행")));
+extern __typeof__(보드사용자제어) board_user_control __attribute__((alias("보드사용자제어")));
+extern __typeof__(보드사용자파일) board_user_file __attribute__((alias("보드사용자파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자예외) user_exception __attribute__((alias("사용자예외")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

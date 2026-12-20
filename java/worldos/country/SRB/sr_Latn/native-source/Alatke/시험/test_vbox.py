@@ -17,37 +17,37 @@ class 가짜상자:
         self.가상기계들 = {}
         self.otkazivanje_VALUE = None
 
-    def __call__(self, 인수):
-        인수 = list(map(str, 인수))
-        self.명령들.append(인수)
-        if self.otkazivanje_VALUE == 인수[1] or (인수[0] == 'make' and self.otkazivanje_VALUE == 'make'):
+    def __call__(self, Argumenti):
+        Argumenti = list(map(str, Argumenti))
+        self.명령들.append(Argumenti)
+        if self.otkazivanje_VALUE == Argumenti[1] or (Argumenti[0] == 'make' and self.otkazivanje_VALUE == 'make'):
             self.otkazivanje_VALUE = None
             raise modul_VALUE.실행오류('시험용 otkazivanje_VALUE')
-        if 인수[0] == 'make':
+        if Argumenti[0] == 'make':
             putanja = self.koren_VALUE / 'os/build/kernel.iso'
             putanja.parent.mkdir(parents=True, exist_ok=True)
             putanja.write_bytes(b'fake-iso-for-launcher-test')
             return 'build complete\n'
-        radnja = 인수[1]
+        radnja = Argumenti[1]
         if radnja == 'list':
             return '\n'.join('"{}" {{{}}}'.format(VALUE['name'], INDEX) for INDEX, VALUE in self.가상기계들.items())
         if radnja == 'createvm':
-            INDEX, ime = 인수[인수.index('--uuid') + 1], 인수[인수.index('--name') + 1]
+            INDEX, ime = Argumenti[Argumenti.index('--uuid') + 1], Argumenti[Argumenti.index('--name') + 1]
             self.가상기계들[INDEX] = {'UUID': INDEX, 'name': ime, 'VMState': 'poweroff',
                 'CfgFile': str(self.koren_VALUE / '.vbox/machines' / ime / (ime + '.vbox')), 'owner': None}
             return ''
-        računar = self.가상기계들[인수[2]]
+        računar = self.가상기계들[Argumenti[2]]
         if radnja == 'showvminfo':
             return '\n'.join('{}={}'.format(json.dumps(ime), json.dumps(VALUE)) for ime, VALUE in računar.items() if ime != 'owner')
         if radnja == 'getextradata': return 'Value: ' + računar['owner'] if računar['owner'] else 'No value set!'
-        if radnja == 'setextradata': računar['owner'] = 인수[4]
+        if radnja == 'setextradata': računar['owner'] = Argumenti[4]
         elif radnja == 'storagectl': računar['storagecontrollername0'] = 'JKOROS IDE'
-        elif radnja == 'storageattach': računar['JKOROS IDE-0-0'] = 인수[인수.index('--medium') + 1]
+        elif radnja == 'storageattach': računar['JKOROS IDE-0-0'] = Argumenti[Argumenti.index('--medium') + 1]
         elif radnja == 'startvm': računar['VMState'] = 'running'
         elif radnja == 'controlvm':
-            assert 인수[3] == 'resume'
+            assert Argumenti[3] == 'resume'
             računar['VMState'] = 'running'
-        elif radnja != 'modifyvm': raise AssertionError(인수)
+        elif radnja != 'modifyvm': raise AssertionError(Argumenti)
         return ''
 
 

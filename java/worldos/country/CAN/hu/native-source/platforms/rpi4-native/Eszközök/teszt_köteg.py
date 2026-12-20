@@ -69,7 +69,7 @@ def Futtatás():
     hardver_LOG = json.loads((tár_útvonal/'micropython-bisect==3.3.3.json').read_text())
     assert hardver_LOG['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Név, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,MPERC_operandus):\n return 가+MPERC_operandus\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .kalkuláció import plusz\n', '검증꾸러미/kalkuláció.py': 'def plusz(가,MPERC_operandus):\n return 가+MPERC_operandus\n'}),
             ('jkoros-space', {'space%d.py' % szám: 'ÉRTÉK=1\n' for szám in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         adat = teszt_tárcsa(Név, 파일들)
@@ -113,17 +113,17 @@ def Futtatás():
     try:
         기다리기()
         végrehajt_parancs('pip --help', 'MicroPython forrás_fa 설치기')
-        feltölt_Files('오류시험.py', (teendő_gyök/'시험/PYTHON/한국어오류시험.py').read_bytes())
+        feltölt_Files('오류시험.py', (teendő_gyök/'Tesztek/PYTHON/한국어오류시험.py').read_bytes())
         végrehajt_parancs('python 오류시험.py', 'magyar Fájl kivétel igazol')
         végrehajt_parancs('pip install micropython-bisect==3.3.3 --port '+str(portszám), 'telepít_ÉRTÉK 완료: micropython-bisect 3.3.3')
         végrehajt_parancs('python -c \'from bisect import insort as 순서대로넣기; ÉRTÉK=[1,5]; 순서대로넣기(ÉRTÉK,3); print(ÉRTÉK)\'', '[1, 3, 5]')
         végrehajt_parancs('python -m pip list', 'micropython-bisect 3.3.3')
         végrehajt_parancs('pip install micropython-bisect==3.3.3 --port '+str(portszám), '이미 설치됨:')
         végrehajt_parancs('pip install jkoros-fixture==1.0 --port '+str(portszám), 'telepít_ÉRTÉK 완료: jkoros-fixture')
-        végrehajt_parancs('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        végrehajt_parancs('python -c \'from 검증꾸러미 import plusz; print(plusz(20,22))\'', '\n42\n')
         végrehajt_parancs('pip install jkoros-syntax==1.0 --port '+str(portszám), 'köteg HIBA:', 1)
         végrehajt_parancs('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 HIBA 보존")\'', '구문 HIBA 보존')
-        feltölt_Files('공간시험.py', (teendő_gyök/'시험/PYTHON/köteg_névtér_teszt.py').read_bytes())
+        feltölt_Files('공간시험.py', (teendő_gyök/'Tesztek/PYTHON/köteg_névtér_teszt.py').read_bytes())
         végrehajt_parancs('python 공간시험.py '+str(portszám), 'köteg CÍM_régió 부족 visszaküld_híd igazol')
         végrehajt_parancs('pip uninstall jkoros-fixture', 'eltávolít_bejegyzés 완료: jkoros-fixture')
         végrehajt_parancs('pip uninstall micropython-bisect', 'eltávolít_bejegyzés 완료: micropython-bisect')

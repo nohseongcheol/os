@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""faktisk_data raspi4b 부팅, UART 입력, 재실행, framebuffer 픽셀을 검사한다."""
+"""faktisk_data raspi4b 부팅, UART Inndata, 재실행, framebuffer 픽셀을 검사한다."""
 import hashlib
 import json
 from pathlib import Path
@@ -192,7 +192,7 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             grensesnitt('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             teikning_bane = 출력결과 / 'java-framebuffer'; teikning_bane.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(spegle_rot / 'dist/jkoros-native-korean.jar'), '-d', str(teikning_bane), str(spegle_rot / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(spegle_rot / 'dist/jkoros-native-korean.jar'), '-d', str(teikning_bane), str(spegle_rot / '시험/Programmeringsspråket_Java/화면시험.java')])
             Upload_Filer('화면시험.class', (teikning_bane / '화면시험.class').read_bytes())
             grensesnitt('java 화면시험', ['화면 klipp avvise_VALUE', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             grensesnitt('rm 화면시험.class', [])

@@ -15,7 +15,7 @@ kernel	입출력짧은수읽기	(I)I	rt_in16
 kernel	Przygotuj_użytkownik_program	()V	rt_user_setup
 kernel	użytkownik_czyścić_Spis_treści	()V	rt_user_clear
 kernel	przebieg_użytkownik_program	(II)I	rt_enter_user
-kernel	밀리초	()I	rt_millis
+kernel	milisekunda	()I	rt_millis
 kernel	사용자남은밀리초	()I	rt_user_remaining
 kernel	wykonywalny_pakiet	()I	rt_app_blob
 kernel	wykonywalny_pakiet_zmienić_rozmiar	()I	rt_app_blob_size

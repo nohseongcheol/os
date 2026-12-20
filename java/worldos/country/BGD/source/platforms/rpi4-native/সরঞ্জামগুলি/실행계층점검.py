@@ -93,9 +93,9 @@ public class 수신점검 {
                     if time.monotonic() > 끝 or প্রসেসর_মান.poll() is not None:
                         raise AssertionError('Missing ' + repr(শো_মান) + '\n' + লগ_সারি[처음:].decode('utf-8', 'replace'))
                     for কী_মান, _ in চয়ন_করা_দফা.select(.05):
-                        조각 = কী_মান.fileobj.read(65536)
-                        if 조각:
-                            লগ_সারি.extend(조각)
+                        খণ্ড = কী_মান.fileobj.read(65536)
+                        if খণ্ড:
+                            লগ_সারি.extend(খণ্ড)
                 return লগ_সারি[처음:].decode('utf-8', 'replace').replace('\r\n', '\n')
             def পাঠান(ডাটা):
                 প্রসেসর_মান.stdin.write(ডাটা)
@@ -164,7 +164,7 @@ public class 수신점검 {
                     assert 'OUTBOUND_TCP_UDP_PASS' in পাঠ and 'exit 0' in পাঠ, পাঠ
                     assert পিয়ার_মান.수신됨 == {'tcp': 'TCP 한글\n'.encode(), 'udp': 'UDP 한글'.encode()}, পিয়ার_মান.수신됨
                     assert not পিয়ার_মান.오류들, পিয়ার_মান.오류들
-                    রিপোর্ট_মান['outbound_peers'] = {종류: ডাটা.decode() for 종류, ডাটা in পিয়ার_মান.수신됨.items()}
+                    রিপোর্ট_মান['outbound_peers'] = {জিনিস: ডাটা.decode() for জিনিস, ডাটা in পিয়ার_মান.수신됨.items()}
                 처음 = len(লগ_সারি)
                 পাঠান('java 수신점검\n'.encode())
                 받기(b'INBOUND_READY\r\n', 처음)
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(লগ_সারি)
                 পাঠান('java জানালানমুনা\n'.encode())
-                받기('GUI 예제 প্রস্তুত_করুন: জানালানমুনা\r\n'.encode(), 처음)
+                받기('GUI উদাহরণ প্রস্তুত_করুন: জানালানমুনা\r\n'.encode(), 처음)
                 처음 = len(লগ_সারি)
                 পাঠান(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

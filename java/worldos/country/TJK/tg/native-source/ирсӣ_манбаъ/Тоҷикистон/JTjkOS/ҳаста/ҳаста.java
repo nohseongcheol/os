@@ -3,7 +3,7 @@ package Тоҷикистон.JTjkOS.ҳаста;
 
 import Тоҷикистон.JTjkOS.기억공간.ҳофиза_мудир;
 import Тоҷикистон.JTjkOS.기억공간.саҳифа_мудир;
-import Тоҷикистон.JTjkOS.입력.입력관리자;
+import Тоҷикистон.JTjkOS.Дохилкунӣ.입력관리자;
 import Тоҷикистон.JTjkOS.작업.Раванд_қимат;
 import Тоҷикистон.JTjkOS.작업.배정기;
 import Тоҷикистон.JTjkOS.체계호출.체계호출;

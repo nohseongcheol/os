@@ -5,33 +5,33 @@
 static int hibakód;
 int *pk_errno_location(void) { return &hibakód; }
 static intptr_t 결과검사(intptr_t KR) { if (KR < 0) { hibakód = -KR; return -1; } return KR; }
-int pk_open(const char *path, int flags, ...) { return 결과검사(사용자호출(3, (uintptr_t)path, flags, 0, 0, 0, 0)); }
-입출력결과형 pk_read(int fd, void *p, size_t n) { return 결과검사(사용자호출(2, fd, (uintptr_t)p, n, 0, 0, 0)); }
-입출력결과형 pk_write(int fd, const void *p, size_t n) { return 결과검사(사용자호출(1, fd, (uintptr_t)p, n, 0, 0, 0)); }
+int pk_open(const char *ÚTVONAL, int készít_Gépház, ...) { return 결과검사(사용자호출(3, (uintptr_t)ÚTVONAL, készít_Gépház, 0, 0, 0, 0)); }
+입출력결과형 pk_read(int fd, void *adat_pozíció, size_t n) { return 결과검사(사용자호출(2, fd, (uintptr_t)adat_pozíció, n, 0, 0, 0)); }
+입출력결과형 pk_write(int fd, const void *adat_pozíció, size_t n) { return 결과검사(사용자호출(1, fd, (uintptr_t)adat_pozíció, n, 0, 0, 0)); }
 int pk_close(int fd) { return 결과검사(사용자호출(4, fd, 0, 0, 0, 0, 0)); }
-Fájl_Ofszet_beír pk_lseek(int fd, Fájl_Ofszet_beír offset, int origin) { return 결과검사(사용자호출(5, fd, offset, origin, 0, 0, 0)); }
-int pk_unlink(const char *path) { return 결과검사(사용자호출(11, (uintptr_t)path, 0, 0, 0, 0, 0)); }
-int pk_ftruncate(int fd, Fájl_Ofszet_beír size) { return 결과검사(사용자호출(10, fd, size, 0, 0, 0, 0)); }
+Fájl_Ofszet_beír pk_lseek(int fd, Fájl_Ofszet_beír Ofszet_ÉRTÉK, int keres_eredet) { return 결과검사(사용자호출(5, fd, Ofszet_ÉRTÉK, keres_eredet, 0, 0, 0)); }
+int pk_unlink(const char *ÚTVONAL) { return 결과검사(사용자호출(11, (uintptr_t)ÚTVONAL, 0, 0, 0, 0, 0)); }
+int pk_ftruncate(int fd, Fájl_Ofszet_beír Méret) { return 결과검사(사용자호출(10, fd, Méret, 0, 0, 0, 0)); }
 int pk_fsync(int fd) { return 결과검사(사용자호출(12, fd, 0, 0, 0, 0, 0)); }
 int pk_size(int fd) { return 결과검사(사용자호출(9, fd, 0, 0, 0, 0, 0)); }
-int pk_socket(int domain, int type, int protocol) { return 결과검사(사용자호출(32, domain, type, protocol, 0, 0, 0)); }
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return 결과검사(사용자호출(33, fd, (uintptr_t)address, length, 0, 0, 0));
+int pk_socket(int CÍM_Család, int kommunikáció_mód, int átvisz_protokoll) { return 결과검사(사용자호출(32, CÍM_Család, kommunikáció_mód, átvisz_protokoll, 0, 0, 0)); }
+int pk_bind(int fd, const struct pk_sockaddr *CÍM, pk_socklen_t hossz_ÉRTÉK) {
+    return 결과검사(사용자호출(33, fd, (uintptr_t)CÍM, hossz_ÉRTÉK, 0, 0, 0));
 }
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return 결과검사(사용자호출(34, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, length));
+intptr_t pk_sendto(int fd, const void *adat, size_t bájt_DARAB, int Beállítások, const struct pk_sockaddr *CÍM, pk_socklen_t hossz_ÉRTÉK) {
+    return 결과검사(사용자호출(34, fd, (uintptr_t)adat, bájt_DARAB, Beállítások, (uintptr_t)CÍM, hossz_ÉRTÉK));
 }
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return 결과검사(사용자호출(35, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, (uintptr_t)length));
+intptr_t pk_recvfrom(int fd, void *adat, size_t bájt_DARAB, int Beállítások, struct pk_sockaddr *CÍM, pk_socklen_t *hossz_ÉRTÉK) {
+    return 결과검사(사용자호출(35, fd, (uintptr_t)adat, bájt_DARAB, Beállítások, (uintptr_t)CÍM, (uintptr_t)hossz_ÉRTÉK));
 }
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return 결과검사(사용자호출(36, fd, (uintptr_t)address, (uintptr_t)length, 0, 0, 0));
+int pk_getsockname(int fd, struct pk_sockaddr *CÍM, pk_socklen_t *hossz_ÉRTÉK) {
+    return 결과검사(사용자호출(36, fd, (uintptr_t)CÍM, (uintptr_t)hossz_ÉRTÉK, 0, 0, 0));
 }
-int pk_connect(int fd,const struct pk_sockaddr *address,pk_socklen_t length){return 결과검사(사용자호출(37,fd,(uintptr_t)address,length,0,0,0));}
-int pk_listen(int fd,int backlog){return 결과검사(사용자호출(38,fd,backlog,0,0,0,0));}
-int pk_accept(int fd,struct pk_sockaddr *address,pk_socklen_t *length){return 결과검사(사용자호출(39,fd,(uintptr_t)address,(uintptr_t)length,0,0,0));}
+int pk_connect(int fd,const struct pk_sockaddr *CÍM,pk_socklen_t hossz_ÉRTÉK){return 결과검사(사용자호출(37,fd,(uintptr_t)CÍM,hossz_ÉRTÉK,0,0,0));}
+int pk_listen(int fd,int Várok_DARAB){return 결과검사(사용자호출(38,fd,Várok_DARAB,0,0,0,0));}
+int pk_accept(int fd,struct pk_sockaddr *CÍM,pk_socklen_t *hossz_ÉRTÉK){return 결과검사(사용자호출(39,fd,(uintptr_t)CÍM,(uintptr_t)hossz_ÉRTÉK,0,0,0));}
 
-/* magyar 공개 함수의 tényleges_adat EL0 구현. 구조체는 SVC에서 másol_ÉRTÉK·검증한다. */
+/* magyar 공개 함수의 tényleges_adat EL0 végrehajtás. 구조체는 SVC에서 másol_ÉRTÉK·검증한다. */
 int készít_végpont(int CÍM_Család,int kommunikáció_mód,int átvisz_protokoll) {
     return 결과검사(사용자호출(32,CÍM_Család,kommunikáció_mód,átvisz_protokoll,0,0,0));
 }
@@ -62,7 +62,7 @@ int készít_Fájl(const char *ÚTVONAL,int metódus_mód,...) { return 결과�
 입출력결과형 파일자료읽기(int Fájl,void *adat,size_t cikk_DARAB) { return 결과검사(사용자호출(2,Fájl,(uintptr_t)adat,cikk_DARAB,0,0,0)); }
 입출력결과형 ír_Fájl_adat(int Fájl,const void *adat,size_t cikk_DARAB) { return 결과검사(사용자호출(1,Fájl,(uintptr_t)adat,cikk_DARAB,0,0,0)); }
 int bezár_Fájl(int Fájl) { return 결과검사(사용자호출(4,Fájl,0,0,0,0,0)); }
-Fájl_Ofszet_beír keres_Fájl(int Fájl,Fájl_Ofszet_beír 거리,int teendő_gyök) { return 결과검사(사용자호출(5,Fájl,거리,teendő_gyök,0,0,0)); }
+Fájl_Ofszet_beír keres_Fájl(int Fájl,Fájl_Ofszet_beír táv,int teendő_gyök) { return 결과검사(사용자호출(5,Fájl,táv,teendő_gyök,0,0,0)); }
 int eltávolít_Fájl_bejegyzés_név(const char *ÚTVONAL) { return 결과검사(사용자호출(11,(uintptr_t)ÚTVONAL,0,0,0,0,0)); }
 int halmaz_Fájl_hossz(int Fájl,Fájl_Ofszet_beír Méret) { return 결과검사(사용자호출(10,Fájl,Méret,0,0,0,0)); }
 int véglegesít_Files(int Fájl) { return 결과검사(사용자호출(12,Fájl,0,0,0,0,0)); }

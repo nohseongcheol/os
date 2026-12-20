@@ -9,6 +9,6 @@ if __name__ == '__main__':
     app_Launcher.run_module('BLD_rede', run_name='__main__', alter_sys=True)
 else:
     implementação = PEGAR_VALOR.import_module('BLD_rede')
-    mapeamento_VALOR = {'obj': 'arquivo_de_destino', 'objects': 'destino_Arquivos', 'library': 'biblioteca', 'output': 'saída', 'port': 'número_da_porta', 'root': 'raiz_email', 'files': 'lista_de_arquivos', 'source': '원본자료', 'run': 'Executar_comando', 'flags': 'Configuração_BITS', 'path': 'caminho', 'build_network': 'Criar_rede', 'cc': 'C_compilador', 'ar': 'arquivo_ferramenta'}
+    mapeamento_VALOR = {'obj': 'arquivo_de_destino', 'objects': 'destino_Arquivos', 'library': 'biblioteca', 'output': 'saída', 'port': 'número_da_porta', 'root': 'raiz_email', 'files': 'lista_de_arquivos', 'source': 'dadosDeOrigem', 'run': 'Executar_comando', 'flags': 'Configuração_BITS', 'path': 'caminho', 'build_network': 'Criar_rede', 'cc': 'C_compilador', 'ar': 'arquivo_ferramenta'}
     for Anterior_item, em_dia_item in mapeamento_VALOR.items():
         if hasattr(implementação, em_dia_item): globals()[Anterior_item] = getattr(implementação, em_dia_item)

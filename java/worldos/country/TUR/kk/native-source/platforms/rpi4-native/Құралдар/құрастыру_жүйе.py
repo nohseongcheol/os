@@ -35,7 +35,7 @@ def Орындау_2():
     қаріп_деректер = (жоба_түбір / 'vendor/terminal-font.bin').read_bytes()
     if len(қаріп_деректер) != 65616 * 32 or hashlib.sha256(қаріп_деректер).hexdigest() != қаріп_ақпарат['sha256']:
         raise SystemExit('Терминал қаріп_мән Өлшемі/SHA256 불일치')
-    экспорттау_кесте = {'jshell_interactive': '셸입출력.ақпараттық_жүйелер_көзбе_көз_белсенді', 'jshell_output': '셸입출력.Шығысы', 'jshell_input': '셸입출력.입력', 'java_task': 'ядро.작업', 'jfs_path_start': 'Жад_Файлдар.жол_басы',
+    экспорттау_кесте = {'jshell_interactive': '셸입출력.ақпараттық_жүйелер_көзбе_көз_белсенді', 'jshell_output': '셸입출력.Шығысы', 'jshell_input': '셸입출력.Кіріс', 'java_task': 'ядро.작업', 'jfs_path_start': 'Жад_Файлдар.жол_басы',
                'jfs_path_byte': 'Жад_Файлдар.жол_байт', 'jfs_open': 'Жад_Файлдар.Ашу',
                'jfs_read': 'Жад_Файлдар.Оқу', 'jfs_write': 'Жад_Файлдар.Жазу',
                'jfs_seek': 'Жад_Файлдар.іздеу_лауазым', 'jfs_close': 'Жад_Файлдар.Жабу',
@@ -58,7 +58,7 @@ def Орындау_2():
         if символ_мән.startswith('jstream_') or символ_мән.startswith('jnet_') and символ_мән not in ('jnet_put', 'jnet_get'):
             экспорттау_кесте[символ_мән.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = экспорттау_кесте.pop(символ_мән)
     예제들 = ['public final class жинау { public static void Дайындау() {']
-    for Жол_2 in sorted((жоба_түбір / '예제').iterdir()):
+    for Жол_2 in sorted((жоба_түбір / 'мысал').iterdir()):
         if Жол_2.is_file():
             예제들.append('명령해석기.тұрақты_файл(%s, %s);' %
                 (json.dumps(Жол_2.name), json.dumps(Жол_2.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def Орындау_2():
         оқу_жол = Path(작업경로)
         орындау_пәрмен(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', оқу_жол, '-sourcepath', оқу_жол, '-d', оқу_жол] + sorted((жоба_түбір / 'Неден').glob('*.java')) + [құрастыру_жол / 'жинау.java', құрастыру_жол / '예제꾸러미.java'])
-        # Файл·қоршам·Терезе 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # Файл·қоршам·Терезе 세션·통신과 Java бейнебет 합성 배열을 모두 수용한다.
         аргумент_массив = ['sh', репозиторий_түбір / 'compiler/미리번역.sh', '--entry', 'ядро.Орындау_2', '--heap-words', '1048576', '-o', құрастыру_жол / 'kernel-java.c']
         for символ_мән, әдіс_енгізу in sorted(экспорттау_кесте.items()):
             аргумент_массив += ['--export', символ_мән + '=' + әдіс_енгізу]

@@ -21,7 +21,7 @@ def నడుపుము():
               'kernel_sha256': hashlib.sha256((ప్రొజెక్ట్_మూలం / 'build/kernel8.img').read_bytes()).hexdigest()}
     대화기록 = bytearray()
     자바원문 = ప్రమాణం_డేటా / '꾸러미시험.java'
-    자바원문.write_text('public class 꾸러미시험 { public static void main(String[] 인수) throws Exception { 한국어.자체.అవుట్పుట్.వ్రాయి_పంక్తి("JAR అమలు_చేయి_ఆదేశం: " + 인수[0]); 한국어.자체.దస్త్రం.వ్రాయుము("jar.txt", "자체 కెర్నల్_మూల్యం దస్త్రం"); 한국어.자체.అవుట్పుట్.వ్రాయి_పంక్తి(한국어.자체.దస్త్రం.చదువు("jar.txt")); } }', encoding='utf-8')
+    자바원문.write_text('public class 꾸러미시험 { public static void main(String[] వాదనలు) throws Exception { 한국어.자체.అవుట్పుట్.వ్రాయి_పంక్తి("JAR అమలు_చేయి_ఆదేశం: " + వాదనలు[0]); 한국어.자체.దస్త్రం.వ్రాయుము("jar.txt", "자체 కెర్నల్_మూల్యం దస్త్రం"); 한국어.자체.అవుట్పుట్.వ్రాయి_పంక్తి(한국어.자체.దస్త్రం.చదువు("jar.txt")); } }', encoding='utf-8')
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(ప్రొజెక్ట్_మూలం/'build/java-library/classes'), '-d', str(ప్రమాణం_డేటా), str(자바원문)])
     ఆర్కైవ్ = io.BytesIO()
     with zipfile.ZipFile(ఆర్కైవ్, 'w', zipfile.ZIP_DEFLATED) as 자바꾸러미:
@@ -84,7 +84,7 @@ def నడుపుము():
             పాఠ్యము = షెల్('./인사.jar 세상')
             assert 'JAR అమలు_చేయి_ఆదేశం: 세상' in పాఠ్యము and 'exit 0' in పాఠ్యము, పాఠ్యము
             నిర్ధారణ_నివేదిక['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct డేటా { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct డేటా మూల్యం = {합(10), 1.25}; if (మూల్యం.수 != 55 || మూల్యం.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = తెరువు_ఫైలు("cc.txt", పఠన_లేఖన | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; వ్రాయి_ఫైలు_డేటా(문서, 인사, sizeof(인사)-1); మూసివేయి_ఫైలు(문서); వ్రాయి_ఫైలు_డేటా(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct డేటా { int 수; double 비율; };\nint మొత్తము(int n) { return n ? n + మొత్తము(n-1) : 0; }\nint main(void) { struct డేటా మూల్యం = {మొత్తము(10), 1.25}; if (మూల్యం.수 != 55 || మూల్యం.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int పత్రికీకరణ = తెరువు_ఫైలు("cc.txt", పఠన_లేఖన | 없으면만들기 | 내용비우기, 0600); if (పత్రికీకరణ < 0) return 1; వ్రాయి_ఫైలు_డేటా(పత్రికీకరణ, 인사, sizeof(인사)-1); మూసివేయి_ఫైలు(పత్రికీకరణ); వ్రాయి_ఫైలు_డేటా(1, 인사, sizeof(인사)-1); return 0; }\n'
             ఫైలు_బదిలీ_కనెక్షన్.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             పాఠ్యము = షెల్('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in పాఠ్యము and 'exit 0' in పాఠ్యము, పాఠ్యము
             పాఠ్యము = షెల్('run 한글.elf'); assert 'CC NATIVE PASS' in పాఠ్యము and 'exit 0' in పాఠ్యము, పాఠ్యము
@@ -103,8 +103,8 @@ def నడుపుము():
             పాఠ్యము=షెల్('run --linux 리눅스인사 한글인수');assert 예상결과+'exit 0' in పాఠ్యము,పాఠ్యము
             assert 'LINUX ELF FILE IO' in షెల్('cat linux.txt')
             ఫైలు_బదిలీ_కనెక్షన్.delete('리눅스인사');ఫైలు_బదిలీ_కనెక్షన్.delete('linux.txt')
-            ఫైలు_బదిలీ_కనెక్షన్.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in షెల్('./거짓.elf');ఫైలు_బదిలీ_కనెక్షన్.delete('거짓.elf')
+            ఫైలు_బదిలీ_కనెక్షన్.storbinary('STOR అబద్దము.elf',io.BytesIO(b'plain text'))
+            assert '실행할 수 없습니다:' in షెల్('./అబద్దము.elf');ఫైలు_బదిలీ_కనెక్షన్.delete('అబద్దము.elf')
             నిర్ధారణ_నివేదిక['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as 되돌림서버항목:
                 통신원문 = ప్రమాణం_డేటా/'바깥통신.java'
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] వనరు = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<వనరు.length;i++) if (కనెక్టుచేయి.getInputStream().read() != (వనరు[i]&255)) throw new RuntimeException("TCP mismatch");
  కనెక్టుచేయి.close();
- DatagramSocket 종단 = 한국어.자체.통신.తెరువు(0); 한국어.자체.통신.대기시간(종단, 500);
- 한국어.자체.통신.పంపు(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!한국어.자체.통신.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket 종단 = 한국어.자체.కమ్యూనికేషన్.తెరువు(0); 한국어.자체.కమ్యూనికేషన్.대기시간(종단, 500);
+ 한국어.자체.కమ్యూనికేషన్.పంపు(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!한국어.자체.కమ్యూనికేషన్.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  종단.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(ప్రొజెక్ట్_మూలం/'build/java-library/classes'),'-d',str(ప్రమాణం_డేటా),str(통신원문)])
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             పాఠ్యము=수신하기();assert 'INBOUND TCP UDP PASS' in పాఠ్యము and 'exit 0' in పాఠ్యము,పాఠ్యము
             నిర్ధారణ_నివేదిక['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             ఫైలు_బదిలీ_కనెక్షన్.delete('서버시험.class')
-            명령열 = 'public class 빛 { public static void main(String[] 인수) throws Exception { int 합 = 0; int 수 = 1; while (수 <= 10) { 합 = 합 + 수; 수 = 수 + 1; } 한국어.자체.అవుట్పుట్.수쓰기(합); 한국어.자체.దస్త్రం.వ్రాయుము("aot.txt", "한글 AOT దస్త్రం 😀"); 한국어.자체.అవుట్పుట్.వ్రాయి_పంక్తి(한국어.자체.దస్త్రం.చదువు("aot.txt")); } }'
+            명령열 = 'public class 빛 { public static void main(String[] వాదనలు) throws Exception { int మొత్తము = 0; int 수 = 1; while (수 <= 10) { మొత్తము = మొత్తము + 수; 수 = 수 + 1; } 한국어.자체.అవుట్పుట్.수쓰기(మొత్తము); 한국어.자체.దస్త్రం.వ్రాయుము("aot.txt", "한글 AOT దస్త్రం 😀"); 한국어.자체.అవుట్పుట్.వ్రాయి_పంక్తి(한국어.자체.దస్త్రం.చదువు("aot.txt")); } }'
             ఫైలు_బదిలీ_కనెక్షన్.storbinary('STOR 빛.java', io.BytesIO(명령열.encode()))
             పాఠ్యము = షెల్('javac 빛.java'); assert 'exit 0' in పాఠ్యము and 'Compiled:' in పాఠ్యము, పాఠ్యము
             పాఠ్యము = షెల్('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in పాఠ్యము and 'exit 0' in పాఠ్యము, పాఠ్యము
@@ -169,10 +169,10 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             నిశ్చల_మూలం=ప్రమాణం_డేటా/'정적시험.java'
             నిశ్చల_మూలం.write_text('''public class 정적시험 {
  static int ప్రొజెక్ట్_మూలం = 3;
- static int 합(int n) { return n == 0 ? 0 : n + 합(n-1); }
- public static void main(String[] 인수) {
-  int[] మూల్యం = new int[] {ప్రొజెక్ట్_మూలం, 합(10)};
-  System.out.println(మూల్యం[0] + మూల్యం[1]); System.out.println(인수[0]);
+ static int మొత్తము(int n) { return n == 0 ? 0 : n + మొత్తము(n-1); }
+ public static void main(String[] వాదనలు) {
+  int[] మూల్యం = new int[] {ప్రొజెక్ట్_మూలం, మొత్తము(10)};
+  System.out.println(మూల్యం[0] + మూల్యం[1]); System.out.println(వాదనలు[0]);
  }
 }''',encoding='utf-8')
             subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-d',str(ప్రమాణం_డేటా),str(నిశ్చల_మూలం)])

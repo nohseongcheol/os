@@ -11,7 +11,7 @@ OpenJDK 11 이상과 함께 쓰는 프로젝트 소유 API다. 표준 Java tukis
 | naliannuungavik_atuutilik | 제공 기능 |
 |---|---|
 | ini | UTF-8 텍스트·byte_atuutilik 읽기/titiraq, 디렉터리·Iliniku_Titiqpalliagaq |
-| 문자 | UTF-8 변환, NFC naammasitilli_atuutilik, 코드 포인트 수, 언어별 낱말 경계 |
+| 문자 | UTF-8 변환, NFC naammasitilli_atuutilik, 코드 포인트 ᓈᓴᐅᑦ, 언어별 낱말 경계 |
 | 통신 | HTTP(S) 요청, 제한시간을 가진 TCP kasurli |
 | 작업 | 스레드 시작·합류·대기, 작업 실행기 |
 | 화면 | Swing 이벤트 처리와 igalaangujaq 생성 |

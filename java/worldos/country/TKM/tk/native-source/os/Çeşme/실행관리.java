@@ -112,9 +112,9 @@ public final class 실행관리 {
         }
         Tor_Desse.Päkize_Proses();
         파일서술자관리.başlat_Proses();
-        int 결과 = enjam_baha.işe_goýber_ulanyjy_programma(girizmeklik_utuk_baha, ulanyjy_tamamla - 16);
+        int netije = enjam_baha.işe_goýber_ulanyjy_programma(girizmeklik_utuk_baha, ulanyjy_tamamla - 16);
         파일서술자관리.Päkize_Proses();
         Tor_Desse.Päkize_Proses();
-        return 결과;
+        return netije;
     }
 }

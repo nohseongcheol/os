@@ -23,8 +23,8 @@ int Tavle_absolut_adresse(unsigned char *mail){const unsigned char VÆRDI[]={2,1
 void netif_set_link_up(struct netif *enhed_VÆRDI){enhed_VÆRDI->flags|=NETIF_FLAG_LINK_UP;}
 void netif_set_link_down(struct netif *enhed_VÆRDI){enhed_VÆRDI->flags&=~NETIF_FLAG_LINK_UP;}
 err_t etharp_output(struct netif *enhed_VÆRDI,struct pbuf *datagram,const ip4_addr_t *mail){(void)enhed_VÆRDI;(void)datagram;(void)mail;return ERR_OK;}
-struct pbuf *pbuf_alloc(pbuf_layer lag_INDEKS,u16_t tal,pbuf_type 종류){
-    (void)lag_INDEKS;(void)종류;struct pbuf *data=calloc(1,sizeof(*data)+tal);assert(data);data->payload=data+1;data->len=data->tot_len=tal;return data;
+struct pbuf *pbuf_alloc(pbuf_layer lag_INDEKS,u16_t tal,pbuf_type art){
+    (void)lag_INDEKS;(void)art;struct pbuf *data=calloc(1,sizeof(*data)+tal);assert(data);data->payload=data+1;data->len=data->tot_len=tal;return data;
 }
 u8_t pbuf_free(struct pbuf *data){free(data);return 1;}
 err_t pbuf_take(struct pbuf *data,const void *원본,u16_t tal){assert(tal<=data->len);memcpy(data->payload,원본,tal);return ERR_OK;}
@@ -38,7 +38,7 @@ int main(void){
     assert(Tilrettelæg_traditionel_netværk(&enhed_VÆRDI)==ERR_OK);assert(traditionel_VÆRDI.물리주소==1);
     assert(유선저장기(GENET_RX_DMA_CTRL)==0x20001&&유선저장기(GENET_TX_DMA_CTRL)==0x20001);
     assert(유선저장기(0x80c)==0x02010203&&유선저장기(0x810)==0x0405);
-    유선망살피기(&enhed_VÆRDI);assert(netif_is_link_up(&enhed_VÆRDI));assert(traditionel_VÆRDI.속도==1000);
+    유선망살피기(&enhed_VÆRDI);assert(netif_is_link_up(&enhed_VÆRDI));assert(traditionel_VÆRDI.hastighed==1000);
     traditionel_VÆRDI.생산=traditionel_VÆRDI.bruge_VÆRDI=65534;유선저장기(GENET_TX_DMA_CONS_INDEX(16))=65534;
     struct pbuf *datagram=pbuf_alloc(PBUF_RAW,40,PBUF_RAM);memset(datagram->payload,0x42,40);
     for(unsigned 순번=0;순번<3;순번++){assert(maile_datagram(&enhed_VÆRDI,datagram)==ERR_OK);유선저장기(GENET_TX_DMA_CONS_INDEX(16))=traditionel_VÆRDI.생산;}
@@ -52,3 +52,5 @@ int main(void){
     물리작동=0;assert(물리전송(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));

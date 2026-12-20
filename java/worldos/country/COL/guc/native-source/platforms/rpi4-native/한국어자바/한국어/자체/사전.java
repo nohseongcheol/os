@@ -8,6 +8,6 @@ public final class 사전 {
     public String 찾기(String 열쇠) { return ekeroliaa_ajutuu.get(열쇠); }
     public boolean 있는가(String 열쇠) { return ekeroliaa_ajutuu.containsKey(열쇠); }
     public String 지우기(String 열쇠) { return ekeroliaa_ajutuu.remove(열쇠); }
-    public int 크기() { return ekeroliaa_ajutuu.size(); }
+    public int Ajaꞌapüin() { return ekeroliaa_ajutuu.size(); }
     public void ama_inrüinjiraa_TA() { ekeroliaa_ajutuu.clear(); }
 }

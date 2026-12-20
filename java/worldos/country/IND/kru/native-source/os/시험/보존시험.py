@@ -19,7 +19,7 @@ def 편집(기계, 내용):
     return 기계.기다림('jkoros> ', 시작)
 
 def 실행():
-    결과 = {}
+    ख़ंजपा = {}
     with tempfile.TemporaryDirectory(prefix='jkoros-store-') as 임시:
         매체 = Path(임시) / 'files.img'
         매체도구.만들기(매체)
@@ -31,7 +31,7 @@ def 실행():
             편집(기계, 'generation-two')
             기계.명령('sync', ['Sync: 0'])
             편집(기계, 'unsynced-three')
-            결과['save'] = 기계.기록.decode('utf-8', 'replace')
+            ख़ंजपा['save'] = 기계.기록.decode('utf-8', 'replace')
         finally:
             기계.닫기()
         기계 = 가상기계(위치 / 'build/kernel.iso', 'iso', 저장매체=매체)
@@ -39,7 +39,7 @@ def 실행():
             출력 = 기계.명령('cat note.txt', ['generation-two'])
             assert 'unsynced-three' not in 출력
             기계.명령('cat stored.txt', ['saved-from-C'])
-            결과['restore'] = 기계.기록.decode('utf-8', 'replace')
+            ख़ंजपा['restore'] = 기계.기록.decode('utf-8', 'replace')
         finally:
             기계.닫기()
         자료 = bytearray(매체.read_bytes())
@@ -51,7 +51,7 @@ def 실행():
         try:
             기계.명령('cat note.txt', ['generation-one'])
             기계.명령('cat stored.txt', ['saved-from-C'])
-            결과['checksum_fallback'] = 기계.기록.decode('utf-8', 'replace')
+            ख़ंजपा['checksum_fallback'] = 기계.기록.decode('utf-8', 'replace')
         finally:
             기계.닫기()
         다른매체 = Path(임시) / 'foreign.img'
@@ -63,8 +63,8 @@ def 실행():
         finally:
             기계.닫기()
         assert hashlib.sha256(다른매체.read_bytes()).hexdigest() == 이전
-        결과['foreign_disk_unchanged'] = True
-    (위치 / 'build/보존시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+        ख़ंजपा['foreign_disk_unchanged'] = True
+    (위치 / 'build/보존시험.json').write_text(json.dumps(ख़ंजपा, ensure_ascii=False, indent=2))
     print('PASS: POSIX fsync/IDE 저장/ISO 재부팅/검사합 복구/다른 매체 비변경', flush=True)
 
 if __name__ == '__main__':

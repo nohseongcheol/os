@@ -30,7 +30,7 @@ def Kjør_2():
     if område_VERDI not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         parser.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(argument_MATRISE.arguments) > 7 or any(len(streng_data.encode('utf-8')) > 255 or '\n' in streng_data or '\r' in streng_data for streng_data in argument_MATRISE.arguments):
-        parser.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        parser.error('인수는 maksimum 7개, 각각 UTF-8 255바이트 이하입니다.')
     Alternativer = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if argument_MATRISE.vnc: Alternativer += ['-vnc', argument_MATRISE.vnc]
     Prosess = subprocess.Popen(Kommando() + Alternativer, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -64,7 +64,7 @@ def Kjør_2():
         filliste = [(vare_ANTALL, mål_data) for vare_ANTALL, mål_data in filliste if vare_ANTALL != Navn] + [(Navn, data)]
         for Upload_navn, Upload_data in filliste:
             if len(Upload_data) > 16384 or len(Upload_navn.encode('utf-8')) > 63 or '\n' in Upload_navn or '\r' in Upload_navn:
-                raise ValueError('Tilføye_oppføring 파일의 Navn/Størrelse 제한 초과: ' + Upload_navn)
+                raise ValueError('Tilføye_oppføring 파일의 Navn/Størrelse Grense 초과: ' + Upload_navn)
             sende('load ' + shlex.quote(Upload_navn), b'hex> ')
             for 순번 in range(0, len(Upload_data), 64): sende(Upload_data[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in sende('.'): raise RuntimeError('upload failed: ' + Upload_navn)

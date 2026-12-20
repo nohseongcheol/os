@@ -51,5 +51,1001 @@
     "etymology_review": "pending",
     "whole_roles": 1364,
     "pending_roles": 2287
+  },
+  "residual_names": {
+    "global_roles": {
+      "가운데": "meadhan",
+      "개발": "adhartas",
+      "거리": "eadar_dhealachadh",
+      "까닭": "adhbhar",
+      "너비": "leud",
+      "넷째": "an_ceathramh",
+      "높이": "àirde",
+      "다섯째": "còigeamh",
+      "둘": "dà",
+      "둘째": "an_dara",
+      "마감": "ceann_ama",
+      "밀리초": "mhili_diog",
+      "사각형": "dronn_uileannag",
+      "색": "dath",
+      "설명": "Tuairisgeul",
+      "셋째": "treas",
+      "왼쪽": "ceàrr",
+      "첫째": "a_chiad",
+      "초": "diog",
+      "판번호": "Tionndadh",
+      "표기": "comharrachadh",
+      "하나": "aon",
+      "하드웨어": "bathar_cruaidh",
+      "한쌍": "càraid",
+      "화면": "sgàilean",
+      "간격": "Beàrnadh",
+      "나누기": "roinn",
+      "더하기": "cuir_ris",
+      "방향": "Comhair",
+      "성공": "sonas",
+      "속도": "astar",
+      "연결됨": "Ceangailte",
+      "예제": "Buill_eisimpleir",
+      "인수": "Argamaidean",
+      "접두": "ro_leasachan",
+      "종류": "clò",
+      "좌표": "co_chomharra",
+      "출력": "às_chur",
+      "환경": "àrainneachd",
+      "후보": "tagraiche",
+      "거부": "Diùlt",
+      "깊이": "Doimhne",
+      "나중에": "Às_a_dhèidh_seo",
+      "배포": "Sgaoileadh",
+      "변수": "Caochladair",
+      "새라이브러리": "Leabharlann_ùr",
+      "새이름": "Ainm_ùr",
+      "소켓": "Socaid",
+      "수정": "Atharraich",
+      "아래": "Bonn",
+      "위": "Bàrr",
+      "음수": "Àicheil",
+      "이유": "Adhbhar",
+      "이후": "Na_dhèidh",
+      "입력": "Innteart",
+      "입력줄": "Loidhne_a_chuir_a_steach",
+      "자바": "Java",
+      "잠금": "Glais",
+      "접속번호": "Àireamh_a_phuirt",
+      "제한": "Crìoch",
+      "최대": "Meud_as_motha",
+      "최소": "Meud_as_lugha",
+      "통신": "Conaltradh",
+      "특수": "Sònraichte",
+      "플래그": "Brataichean",
+      "test_낱말": "test_facal",
+      "test_언어": "test_Cànan"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "meadhan",
+      "wikt/middle",
+      {
+        "entry_language_code": "gd",
+        "form": "medón",
+        "language": "sga",
+        "relation": "inherited"
+      }
+    ],
+    "간격": [
+      "Beàrnadh",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "개발": [
+      "adhartas",
+      "wikt/development"
+    ],
+    "거리": [
+      "eadar-dhealachadh",
+      "wikt/distance"
+    ],
+    "거부": [
+      "Diùlt",
+      "ui/libreoffice/ec9d2f305865973c"
+    ],
+    "경로": [
+      "Slighe",
+      "ui/gtk/696dcda53f7e14ba",
+      {
+        "entry_language_code": "gd",
+        "form": "slige",
+        "language": "mga",
+        "relation": "inherited"
+      }
+    ],
+    "글쇠판": [
+      "meur-chlàr",
+      "cldr/keyboard"
+    ],
+    "기계": [
+      "inneal",
+      "wikt/machine",
+      {
+        "entry_language_code": "gd",
+        "form": "indell",
+        "language": "sga",
+        "relation": "inherited"
+      }
+    ],
+    "깊이": [
+      "Doimhne",
+      "ui/libreoffice/dbef70447901f730"
+    ],
+    "까닭": [
+      "adhbhar",
+      "wikt/cause",
+      {
+        "entry_language_code": "gd",
+        "form": "adbar",
+        "language": "sga",
+        "relation": "inherited"
+      }
+    ],
+    "나누기": [
+      "roinn",
+      "cldr/annotation-➗"
+    ],
+    "나중에": [
+      "Às a dhèidh seo",
+      "ui/libreoffice/fd798b6e034b7a70"
+    ],
+    "너비": [
+      "leud",
+      "wikt/width"
+    ],
+    "넷째": [
+      "an ceathramh",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "àirde",
+      "wd/P2048",
+      {
+        "entry_language": "Scottish Gaelic",
+        "form": "ardae",
+        "language": "sga",
+        "relation": "inherited"
+      }
+    ],
+    "다섯째": [
+      "còigeamh",
+      "wikt/fifth",
+      {
+        "entry_language": "Scottish Gaelic",
+        "form": "cóiced",
+        "language": "sga",
+        "relation": "inherited"
+      }
+    ],
+    "더하기": [
+      "cuir ris",
+      "cldr/annotation-➕"
+    ],
+    "둘": [
+      "dà",
+      "wikt/two",
+      {
+        "entry_language": "Scottish Gaelic",
+        "form": "dá",
+        "language": "sga",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "an dara",
+      "wikt/second"
+    ],
+    "마감": [
+      "ceann-ama",
+      "wikt/deadline"
+    ],
+    "밀리초": [
+      "mhili-diog",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "Comhair",
+      "ui/gtk/60041dd87409b06f"
+    ],
+    "배포": [
+      "Sgaoileadh",
+      "ui/libreoffice/955a34cb783ae2f2"
+    ],
+    "변수": [
+      "Caochladair",
+      "ui/libreoffice/f610103f1760dc15"
+    ],
+    "사각형": [
+      "dronn-uileannag",
+      "wikt/rectangle"
+    ],
+    "새라이브러리": [
+      "Leabharlann ùr",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "Ainm ùr",
+      "ui/libreoffice/4db13c920910af6d"
+    ],
+    "색": [
+      "dath",
+      "wd/Q1075",
+      {
+        "entry_language_code": "gd",
+        "form": "dath",
+        "language": "sga",
+        "relation": "inherited"
+      }
+    ],
+    "선택사항": [
+      "Roghainnean",
+      "ui/libreoffice/29c4cb07d8bf5f46"
+    ],
+    "설명": [
+      "Tuairisgeul",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "sonas",
+      "wikt-native/Scottish Gaelic",
+      {
+        "entry_language": "Scottish Gaelic",
+        "form": "sonus",
+        "language": "mga",
+        "relation": "inherited"
+      }
+    ],
+    "셋째": [
+      "treas",
+      "wikt/third",
+      {
+        "entry_language": "Scottish Gaelic",
+        "form": "tres",
+        "language": "mga",
+        "relation": "derived"
+      }
+    ],
+    "소켓": [
+      "Socaid",
+      "ui/libreoffice/c195335caddc066e"
+    ],
+    "속도": [
+      "astar",
+      "wikt-native/Scottish Gaelic"
+    ],
+    "수정": [
+      "Atharraich",
+      "ui/libreoffice/c9c4ca6370b242f4"
+    ],
+    "아래": [
+      "Bonn",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "연결됨": [
+      "Ceangailte",
+      "ui/gtk/f357a636d8d50424"
+    ],
+    "예제": [
+      "Buill-eisimpleir",
+      "ui/nautilus/9538a137951cd508"
+    ],
+    "오류": [
+      "Mearachd",
+      "ui/gtk/dc45e90c35588b8b"
+    ],
+    "왼쪽": [
+      "ceàrr",
+      "wikt/left",
+      {
+        "entry_language_code": "gd",
+        "form": "cerr",
+        "language": "sga",
+        "relation": "inherited"
+      }
+    ],
+    "위": [
+      "Bàrr",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "음수": [
+      "Àicheil",
+      "ui/libreoffice/c2742fbd8c63866e"
+    ],
+    "이름": [
+      "Ainm",
+      "wd/Q82799",
+      {
+        "entry_language_code": "gd",
+        "form": "ainmm",
+        "language": "sga",
+        "relation": "inherited"
+      }
+    ],
+    "이유": [
+      "Adhbhar",
+      "ui/libreoffice/cb85db0002355232",
+      {
+        "entry_language_code": "gd",
+        "form": "adbar",
+        "language": "sga",
+        "relation": "inherited"
+      }
+    ],
+    "이후": [
+      "'Na dhèidh",
+      "ui/libreoffice/b47c51753ad55bac"
+    ],
+    "인수": [
+      "Argamaidean",
+      "ui/glib/ba23e6e8b44596bf"
+    ],
+    "입력": [
+      "Innteart",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "입력줄": [
+      "Loidhne a' chuir a-steach",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자료": [
+      "dàta",
+      "wikt/data"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "잠금": [
+      "Glais",
+      "ui/libreoffice/976c9c2982d4019a"
+    ],
+    "접두": [
+      "ro-leasachan",
+      "wikt-native/Scottish Gaelic"
+    ],
+    "접속번호": [
+      "Àireamh a’ phuirt",
+      "ui/libreoffice/9eb54facc7255ac2"
+    ],
+    "정수": [
+      "àireamh shlàn",
+      "wd/Q12503"
+    ],
+    "제한": [
+      "Crìoch",
+      "ui/libreoffice/407d857343cd6c8e"
+    ],
+    "종류": [
+      "clò",
+      "wikt-native/Scottish Gaelic"
+    ],
+    "좌표": [
+      "co-chomharra",
+      "wikt-native/Scottish Gaelic"
+    ],
+    "중지": [
+      "Stad",
+      "ui/gtk/6ffda5fd75fe43e2",
+      {
+        "entry_language_code": "gd",
+        "form": "stad",
+        "language": "sga",
+        "relation": "inherited"
+      }
+    ],
+    "첫째": [
+      "a' chiad",
+      "wikt/first"
+    ],
+    "초": [
+      "diog",
+      "cldr/duration-second"
+    ],
+    "최대": [
+      "Meud as motha",
+      "ui/libreoffice/96fe0a9efb7f4407"
+    ],
+    "최소": [
+      "Meud as lugha",
+      "ui/libreoffice/3d5c810b82a592d0"
+    ],
+    "출력": [
+      "às-chur",
+      "ui/gtk/84220478db5f0902"
+    ],
+    "통신": [
+      "Conaltradh",
+      "ui/libreoffice/38d789ae55867e43"
+    ],
+    "특수": [
+      "Sònraichte",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "파일": [
+      "faidhle",
+      "wikt/file",
+      {
+        "entry_language_code": "gd",
+        "form": "file",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "판번호": [
+      "Tionndadh",
+      "mw/version-software-version",
+      {
+        "entry_language_code": "gd",
+        "form": "tintúd",
+        "language": "mga",
+        "relation": "inherited"
+      }
+    ],
+    "표기": [
+      "comharrachadh",
+      "wikt/notation"
+    ],
+    "플래그": [
+      "Brataichean",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "하나": [
+      "aon",
+      "wikt/one",
+      {
+        "entry_language": "Scottish Gaelic",
+        "form": "óen",
+        "language": "sga",
+        "relation": "inherited"
+      }
+    ],
+    "하드웨어": [
+      "bathar-cruaidh",
+      "wikt/hardware"
+    ],
+    "한쌍": [
+      "càraid",
+      "wikt/pair"
+    ],
+    "호스트": [
+      "òstair",
+      "ui/libreoffice/0d95b52504a64ea2"
+    ],
+    "화면": [
+      "sgàilean",
+      "wikt/screen"
+    ],
+    "환경": [
+      "àrainneachd",
+      "wikt-native/Scottish Gaelic"
+    ],
+    "후보": [
+      "tagraiche",
+      "wikt-native/Scottish Gaelic"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/ec9d2f305865973c": {
+      "component": "svx",
+      "context": "acceptrejectchangesdialog|reject",
+      "korean": "거부(_R)",
+      "msgid": "_Reject",
+      "roles": [
+        "거부"
+      ]
+    },
+    "ui/gtk/696dcda53f7e14ba": {
+      "component": "po",
+      "context": "",
+      "korean": "경로",
+      "msgid": "Path",
+      "roles": [
+        "경로"
+      ]
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "ui/libreoffice/dbef70447901f730": {
+      "component": "svx",
+      "context": "docking3deffects|depthft",
+      "korean": "깊이(_D)",
+      "msgid": "_Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "ui/libreoffice/fd798b6e034b7a70": {
+      "component": "dbaccess",
+      "context": "migrationwarndialog|later",
+      "korean": "나중에(_L)",
+      "msgid": "_Later",
+      "roles": [
+        "나중에"
+      ]
+    },
+    "wikt/width": {
+      "url": "https://en.wiktionary.org/wiki/width#English"
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "wikt/deadline": {
+      "url": "https://en.wiktionary.org/wiki/deadline#English"
+    },
+    "ui/gtk/60041dd87409b06f": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "ui/libreoffice/955a34cb783ae2f2": {
+      "component": "sc",
+      "context": "randomnumbergenerator|distribution-label",
+      "korean": "배포:",
+      "msgid": "Distribution:",
+      "roles": [
+        "배포"
+      ]
+    },
+    "ui/libreoffice/f610103f1760dc15": {
+      "component": "basctl",
+      "context": "dockingwatch|RID_STR_WATCHVARIABLE",
+      "korean": "변수",
+      "msgid": "Variable",
+      "roles": [
+        "변수"
+      ]
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/4db13c920910af6d": {
+      "component": "sc",
+      "context": "movecopysheet|newNameLabel",
+      "korean": "새 이름(_N)",
+      "msgid": "New _name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/libreoffice/29c4cb07d8bf5f46": {
+      "component": "sfx2",
+      "context": "STR_GID_OPTIONS",
+      "korean": "선택사항",
+      "msgid": "Options",
+      "roles": [
+        "선택사항"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Scottish Gaelic/sonas": {
+      "url": "https://en.wiktionary.org/wiki/sonas#Scottish_Gaelic",
+      "language": "gd"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "ui/libreoffice/c195335caddc066e": {
+      "component": "dbaccess",
+      "context": "generalspecialjdbcdetailspage|socketLabel",
+      "korean": "소켓:",
+      "msgid": "Socket:",
+      "roles": [
+        "소켓"
+      ]
+    },
+    "wikt-native/Scottish Gaelic/astar": {
+      "url": "https://en.wiktionary.org/wiki/astar#Scottish_Gaelic",
+      "language": "gd"
+    },
+    "ui/libreoffice/c9c4ca6370b242f4": {
+      "component": "svx",
+      "context": "chinesedictionary|modify",
+      "korean": "수정(_M)",
+      "msgid": "_Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/gtk/f357a636d8d50424": {
+      "component": "po",
+      "context": "",
+      "korean": "연결됨",
+      "msgid": "Connected",
+      "roles": [
+        "연결됨"
+      ]
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/9538a137951cd508": {
+      "component": "po",
+      "context": "",
+      "korean": "예제: ",
+      "msgid": "Examples: ",
+      "roles": [
+        "예제"
+      ]
+    },
+    "ui/gtk/dc45e90c35588b8b": {
+      "component": "po",
+      "context": "",
+      "korean": "오류",
+      "msgid": "Error",
+      "roles": [
+        "오류"
+      ]
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/libreoffice/c2742fbd8c63866e": {
+      "component": "sfx2",
+      "context": "editdurationdialog|negative",
+      "korean": "음수(_N)",
+      "msgid": "_Negative",
+      "roles": [
+        "음수"
+      ]
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "ui/libreoffice/cb85db0002355232": {
+      "component": "filter",
+      "context": "pdfsignpage|label14",
+      "korean": "이유:",
+      "msgid": "Reason:",
+      "roles": [
+        "이유"
+      ]
+    },
+    "ui/libreoffice/b47c51753ad55bac": {
+      "component": "cui",
+      "context": "numberingoptionspage|suffixft",
+      "korean": "이후:",
+      "msgid": "After:",
+      "roles": [
+        "이후"
+      ]
+    },
+    "ui/glib": {
+      "sha256": "05c2031f9bdf6b5aba7a06ca84f0b4aced28b19bf1b50c6ab25cc675277cbc3f",
+      "url": "https://download.gnome.org/sources/glib/2.82/glib-2.82.5.tar.xz"
+    },
+    "ui/glib/ba23e6e8b44596bf": {
+      "component": "po",
+      "context": "",
+      "korean": "인수:\n",
+      "msgid": "Arguments:\n",
+      "roles": [
+        "인수"
+      ]
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "wikt/data": {
+      "url": "https://en.wiktionary.org/wiki/data#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "ui/libreoffice/976c9c2982d4019a": {
+      "component": "sc",
+      "context": "notebookbar_groups|lockb",
+      "korean": "잠금",
+      "msgid": "Lock",
+      "roles": [
+        "잠금"
+      ]
+    },
+    "wikt-native/Scottish Gaelic/ro-leasachan": {
+      "url": "https://en.wiktionary.org/wiki/ro-leasachan#Scottish_Gaelic",
+      "language": "gd"
+    },
+    "ui/libreoffice/9eb54facc7255ac2": {
+      "component": "dbaccess",
+      "context": "generalspecialjdbcdetailspage|label3",
+      "korean": "포트 번호(_P):",
+      "msgid": "_Port number:",
+      "roles": [
+        "접속번호"
+      ]
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "ui/libreoffice/407d857343cd6c8e": {
+      "component": "dbaccess",
+      "context": "querypropertiesdialog|limit-label",
+      "korean": "제한:",
+      "msgid": "Limit:",
+      "roles": [
+        "제한"
+      ]
+    },
+    "wikt-native/Scottish Gaelic/clò": {
+      "url": "https://en.wiktionary.org/wiki/cl%C3%B2#Scottish_Gaelic",
+      "language": "gd"
+    },
+    "wikt-native/Scottish Gaelic/co-chomharra": {
+      "url": "https://en.wiktionary.org/wiki/co-chomharra#Scottish_Gaelic",
+      "language": "gd"
+    },
+    "ui/gtk/6ffda5fd75fe43e2": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "ui/libreoffice/96fe0a9efb7f4407": {
+      "component": "svx",
+      "context": "functionmenu|max",
+      "korean": "최대",
+      "msgid": "Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "ui/libreoffice/3d5c810b82a592d0": {
+      "component": "svx",
+      "context": "functionmenu|min",
+      "korean": "최소",
+      "msgid": "Minimum",
+      "roles": [
+        "최소"
+      ]
+    },
+    "ui/gtk/84220478db5f0902": {
+      "component": "po",
+      "context": "",
+      "korean": "출력",
+      "msgid": "output",
+      "roles": [
+        "출력"
+      ]
+    },
+    "ui/libreoffice/38d789ae55867e43": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_COMMUNICATION",
+      "korean": "통신",
+      "msgid": "Communication",
+      "roles": [
+        "통신"
+      ]
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "wikt/file": {
+      "url": "https://en.wiktionary.org/wiki/file#English"
+    },
+    "wikt/notation": {
+      "url": "https://en.wiktionary.org/wiki/notation#English"
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/hardware": {
+      "url": "https://en.wiktionary.org/wiki/hardware#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "ui/libreoffice/0d95b52504a64ea2": {
+      "component": "svtools",
+      "context": "STR_SVT_HOST",
+      "korean": "호스트",
+      "msgid": "host",
+      "roles": [
+        "호스트"
+      ]
+    },
+    "wikt/screen": {
+      "url": "https://en.wiktionary.org/wiki/screen#English"
+    },
+    "wikt-native/Scottish Gaelic/àrainneachd": {
+      "url": "https://en.wiktionary.org/wiki/%C3%A0rainneachd#Scottish_Gaelic",
+      "language": "gd"
+    },
+    "wikt-native/Scottish Gaelic/tagraiche": {
+      "url": "https://en.wiktionary.org/wiki/tagraiche#Scottish_Gaelic",
+      "language": "gd"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_facal",
+      "subject_role": "단어",
+      "attestation": [
+        "facal",
+        "wikt-native/Scottish Gaelic",
+        {
+          "entry_language": "Scottish Gaelic",
+          "form": "focul",
+          "language": "sga",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Scottish Gaelic/facal": {
+          "url": "https://en.wiktionary.org/wiki/facal#Scottish_Gaelic",
+          "language": "gd"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Cànan",
+      "subject_role": "언어",
+      "attestation": [
+        "Cànan",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

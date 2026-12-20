@@ -6,7 +6,7 @@ import java.util.LinkedHashMap;
 import java.util.Locale;
 import java.util.Map;
 
-/** engos FAT 읽기 계층과 같은 읽기 전용 파일 저장소의 관리 모델이다. */
+/** engos FAT 읽기 계층과 같은 읽기 전용 Gomôrgo 저장소의 관리 모델이다. */
 public final class 파일체계 {
     static final class 열린파일 {
         final byte[] 자료;
@@ -46,7 +46,7 @@ public final class 파일체계 {
 
     private String 정규이름(String 이름) {
         if (이름 == null) {
-            throw new NullPointerException("파일 이름이 없습니다.");
+            throw new NullPointerException("Gomôrgo 이름이 없습니다.");
         }
         String 결과 = 이름.startsWith("/") ? 이름.substring(1) : 이름;
         return 결과.toUpperCase(Locale.ROOT);

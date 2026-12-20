@@ -43,7 +43,7 @@ def pożizzjoni_INDEX(entrata_VALUE):
 def eżegwixxa_kmand():
     LOOKUP_INDEX = iġġenera(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # 번역기.c는 자체 선언 없이 TinyCC 외부 단일 Ittraduċi_sors 단위만 포함한다.
-    # 외부 선언을 자체 이름으로 세지 않으며, attwali_data 빌드에서는 계속 컴파일한다.
+    # 외부 선언을 자체 이름으로 세지 않으며, attwali_data 빌드에서는 Kompli 컴파일한다.
     소유파일 = {str(mogħdija.resolve()) for mogħdija in pprojetta_għerq.rglob('*') if mogħdija.suffix in ('.c','.h','.cpp','.inc')
               and not set(mogħdija.relative_to(pprojetta_għerq).parts)&{'build','dist','vendor','__pycache__'}
               and mogħdija.relative_to(pprojetta_għerq).as_posix() != '시언어번역기/번역기.c'}

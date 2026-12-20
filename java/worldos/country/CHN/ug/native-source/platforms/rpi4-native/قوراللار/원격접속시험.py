@@ -59,14 +59,14 @@ def ئىجرا_قىل_2():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            مۇھىت = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def بىخەتەر_قاپ(پارول_قىممىتى, بۇيرۇق_قىممىتى, 추가=()):
-                환경['JKOROS_TEST_PASSWORD']=پارول_قىممىتى
+                مۇھىت['JKOROS_TEST_PASSWORD']=پارول_قىممىتى
                 ئۆزگەرگۈچىلەر=['ssh','-v']+list(추가)+['-p',str(قاپ_ئېغىز),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',بۇيرۇق_قىممىتى]
                 ئۆلچەم=subprocess.run(ئۆزگەرگۈچىلەر,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                                    env=مۇھىت,start_new_session=True,timeout=50)
                 return ئۆلچەم
             ئۆلچەم=بىخەتەر_قاپ('!' + تەڭشەكلەر['ssh_password'], 'echo SHOULD_NOT_RUN')
             (چىقار/'ssh-rejected.log').write_bytes(ئۆلچەم.stderr)
@@ -98,7 +98,7 @@ def ئىجرا_قىل_2():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(قاپ_ئېغىز),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            ئۆز_ئارا_پاراڭ=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            ئۆز_ئارا_پاراڭ=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=مۇھىت,start_new_session=True,bufsize=0)
             대화기록=bytearray();تاللاش_قىممىتى=selectors.DefaultSelector();تاللاش_قىممىتى.register(ئۆز_ئارا_پاراڭ.stdout,selectors.EVENT_READ)
             def 대화읽기(كۆرسەتمەك_قىممىتى):
                 마감=time.monotonic()+30
@@ -117,10 +117,10 @@ def ئىجرا_قىل_2():
                 تاللاش_قىممىتى.close()
                 if ئۆز_ئارا_پاراڭ.poll() is None:ئۆز_ئارا_پاراڭ.kill();ئۆز_ئارا_پاراڭ.wait()
             خەۋەر_قىممىتى['checks'].append('SSH interactive terminal request, command, Ctrl-D disconnect')
-            def 정확히(ئۇلا, 수):
+            def 정확히(ئۇلا, سان):
                 مەلۇمات=bytearray()
-                while len(مەلۇمات)<수:
-                    덩이=ئۇلا.recv(수-len(مەلۇمات))
+                while len(مەلۇمات)<سان:
+                    덩이=ئۇلا.recv(سان-len(مەلۇمات))
                     if not 덩이: raise AssertionError('RFB EOF')
                     مەلۇمات.extend(덩이)
                 return bytes(مەلۇمات)
@@ -130,7 +130,7 @@ def ئىجرا_قىل_2():
                 ئۇلا.sendall(b'RFB 003.008\n');assert 정확히(ئۇلا,2)==b'\x01\x02'
                 ئۇلا.sendall(b'\x02');سۈرۈشتۈرۈش_قىممىتى=정확히(ئۇلا,16)
                 입력암호=پارول_قىممىتى.encode('ascii')[:8].ljust(8, b'\0')
-                열쇠=bytes(int('{:08b}'.format(수)[::-1],2) for 수 in 입력암호)
+                열쇠=bytes(int('{:08b}'.format(سان)[::-1],2) for سان in 입력암호)
                 ئۇلا.sendall(DES.new(열쇠,DES.MODE_ECB).encrypt(سۈرۈشتۈرۈش_قىممىتى))
                 ھالەت_قىممىتى=struct.unpack('!I',정확히(ئۇلا,4))[0]
                 return ئۇلا,ھالەت_قىممىتى
@@ -139,22 +139,22 @@ def ئىجرا_قىل_2():
             خەۋەر_قىممىتى['checks'].append('VNC incorrect password rejected')
             ئۇلا,ھالەت_قىممىتى=화면인증(تەڭشەكلەر['vnc_password']);assert ھالەت_قىممىتى==0
             with ئۇلا:
-                ئۇلا.sendall(b'\x01');초기=정확히(ئۇلا,24);너비,높이=struct.unpack('!HH',초기[:4]);ئاتى=정확히(ئۇلا,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==ئاتى
-                def 화면(증분=0):
-                    ئۇلا.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(ئۇلا,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    سىزىش_قىممىتى=bytearray(너비*높이*4)
-                    for _ in range(수):
-                        x_كوردىنات,세로좌표,영역너비,영역높이,ئۇسۇل_ھالەت=struct.unpack('!HHHHi',정확히(ئۇلا,12));assert ئۇسۇل_ھالەت==0 and x_كوردىنات+영역너비<=너비 and 세로좌표+영역높이<=높이
+                ئۇلا.sendall(b'\x01');초기=정확히(ئۇلا,24);كەڭلىك,ئېگىزلىك=struct.unpack('!HH',초기[:4]);ئاتى=정확히(ئۇلا,struct.unpack('!I',초기[20:24])[0])
+                assert (كەڭلىك,ئېگىزلىك)==(640,480) and b'jkoros native'==ئاتى
+                def ئېكران(증분=0):
+                    ئۇلا.sendall(struct.pack('!BBHHHH',3,증분,0,0,كەڭلىك,ئېگىزلىك));머리=정확히(ئۇلا,4);سان=struct.unpack('!H',머리[2:])[0];합계=0
+                    سىزىش_قىممىتى=bytearray(كەڭلىك*ئېگىزلىك*4)
+                    for _ in range(سان):
+                        x_كوردىنات,세로좌표,영역너비,영역높이,ئۇسۇل_ھالەت=struct.unpack('!HHHHi',정확히(ئۇلا,12));assert ئۇسۇل_ھالەت==0 and x_كوردىنات+영역너비<=كەڭلىك and 세로좌표+영역높이<=ئېگىزلىك
                         پىكسېل=정확히(ئۇلا,영역너비*영역높이*4);합계+=len(پىكسېل)
-                        for قۇر in range(영역높이):سىزىش_قىممىتى[((세로좌표+قۇر)*너비+x_كوردىنات)*4:((세로좌표+قۇر)*너비+x_كوردىنات+영역너비)*4]=پىكسېل[قۇر*영역너비*4:(قۇر+1)*영역너비*4]
+                        for قۇر in range(영역높이):سىزىش_قىممىتى[((세로좌표+قۇر)*كەڭلىك+x_كوردىنات)*4:((세로좌표+قۇر)*كەڭلىك+x_كوردىنات+영역너비)*4]=پىكسېل[قۇر*영역너비*4:(قۇر+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(سىزىش_قىممىتى),'raw','BGRX').save(str(چىقار/'native-vnc.png'))
-                    return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                        Image.frombytes('RGB',(كەڭلىك,ئېگىزلىك),bytes(سىزىش_قىممىتى),'raw','BGRX').save(str(چىقار/'native-vnc.png'))
+                    return سان,합계
+                سان,합계=ئېكران();assert سان>0 and 합계==كەڭلىك*ئېگىزلىك*4
                 خەۋەر_قىممىتى['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                سان,합계=ئېكران(1);assert 합계<كەڭلىك*ئېگىزلىك*4
                 خەۋەر_قىممىتى['checks'].append('RFB incremental update')
                 처음=len(خاتىرە_قۇر)
                 for ھەرپ_بەلگە_قىممىتى in 'echo VNC_NATIVE_PASS\r':

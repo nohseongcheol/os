@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""dearbh_dàta ring 3 ELF/òstair UDP 왕복/dìon_VALUE Mearachd/TIME_VALUE 제한/잘못된 ELF를 검증한다."""
+"""dearbh_dàta ring 3 ELF/òstair UDP 왕복/dìon_VALUE Mearachd/TIME_VALUE Crìoch/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -16,7 +16,7 @@ suidhich = Path(__file__).resolve().parents[1]
 
 
 class mas_fhìor_inneal:
-    def __init__(self, Slighe, 종류='elf', lìonra_VALUE=True, stòras_meadhanach=None):
+    def __init__(self, Slighe, clò='elf', lìonra_VALUE=True, stòras_meadhanach=None):
         self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
         eòlaire_VALUE = Path(self.임시.name)
         self.LOG_ràgh = bytearray()
@@ -27,7 +27,7 @@ class mas_fhìor_inneal:
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(monatair_slighe) + ',server,nowait']
         àithne += ['-netdev', 'user,id=net0', '-device', 'rtl8139,netdev=net0'] if lìonra_VALUE else ['-net', 'none']
-        àithne += ['-kernel', str(Slighe)] if 종류 == 'elf' else ['-cdrom', str(Slighe), '-boot', 'd']
+        àithne += ['-kernel', str(Slighe)] if clò == 'elf' else ['-cdrom', str(Slighe), '-boot', 'd']
         if stòras_meadhanach is not None:
             àithne += ['-drive', 'file=' + str(stòras_meadhanach) + ',format=raw,if=ide,index=0']
         self.Pròiseas_VALUE = subprocess.Popen(àithne, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -47,8 +47,8 @@ class mas_fhìor_inneal:
             self.dùin()
             raise
 
-    def fuirich_cor(self, 문구, ruith=0, 제한=15):
-        끝 = time.monotonic() + 제한
+    def fuirich_cor(self, 문구, ruith=0, Crìoch=15):
+        끝 = time.monotonic() + Crìoch
         while time.monotonic() < 끝:
             if 문구.encode() in self.LOG_ràgh[ruith:]:
                 return self.LOG_ràgh[ruith:].decode('utf-8', 'replace')
@@ -184,8 +184,8 @@ def gnìomhaich_àithne():
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            inneal = mas_fhìor_inneal(suidhich / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+        for clò in ('elf', 'iso'):
+            inneal = mas_fhìor_inneal(suidhich / ('build/kernel.elf' if clò == 'elf' else 'build/kernel.iso'), clò)
             try:
                 inneal.àithne('apps', ['hello', 'udp', 'netcheck', 'stress'])
                 inneal.àithne('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
@@ -198,8 +198,8 @@ def gnìomhaich_àithne():
                 inneal.àithne('run stress {}'.format(port_VALUE), ['UDP STRESS PASS', 'Exit: 0'])
                 inneal.àithne('run udp 10.0.2.2 {} drop-me'.format(port_VALUE), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 inneal.àithne('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                tomhas[종류] = inneal.LOG_ràgh.decode('utf-8', 'replace')
-                print('PASS: {} cleachdaiche ELF/ring 3/인수/UDP òstair 왕복/TIME_VALUE 초과/slige 복귀'.format(종류), flush=True)
+                tomhas[clò] = inneal.LOG_ràgh.decode('utf-8', 'replace')
+                print('PASS: {} cleachdaiche ELF/ring 3/Argamaidean/UDP òstair 왕복/TIME_VALUE 초과/slige 복귀'.format(clò), flush=True)
             finally:
                 try: inneal.àithne('net', [])
                 except Exception: pass
@@ -220,7 +220,7 @@ def gnìomhaich_àithne():
                     inneal.àithne('run ' + Ainm, ['Exit: ' + str(cor_VALUE)])
                     inneal.àithne('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 tomhas['protection'] = inneal.LOG_ràgh.decode()
-                print('PASS: cleachdaiche cuimhne_dàta/포트 격리, 잘못된 tomhaire/ELF, CPU 예외, 무한 ath_thriall_VALUE 제한', flush=True)
+                print('PASS: cleachdaiche cuimhne_dàta/포트 격리, 잘못된 tomhaire/ELF, CPU 예외, 무한 ath_thriall_VALUE Crìoch', flush=True)
             finally:
                 (suidhich / 'build/보호시험-last.log').write_bytes(inneal.LOG_ràgh)
                 inneal.dùin()

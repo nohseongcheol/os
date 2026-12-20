@@ -5,7 +5,7 @@ public final class 체계호출 {
 
     static int ARRAY_lengte(int adres) {
         if (!실행관리.snit(adres, 4)) return -14;
-        int lengte_VALUE = 실행관리.수(adres);
+        int lengte_VALUE = 실행관리.aantal(adres);
         if (lengte_VALUE < 0 || lengte_VALUE > (실행관리.gebruiker_beëindig - adres - 4) / 4) return -14;
         return lengte_VALUE;
     }
@@ -38,7 +38,7 @@ public final class 체계호출 {
             int lengte_VALUE = ARRAY_lengte(가);
             if (lengte_VALUE < 0) return lengte_VALUE;
             if (lengte_VALUE > 4096) return -90;
-            for (int karakter_VALUE = 0; karakter_VALUE < lengte_VALUE; karakter_VALUE++) SMS_Terminaal.문자(실행관리.수(가 + 4 + karakter_VALUE * 4) & 65535);
+            for (int karakter_VALUE = 0; karakter_VALUE < lengte_VALUE; karakter_VALUE++) SMS_Terminaal.문자(실행관리.aantal(가 + 4 + karakter_VALUE * 4) & 65535);
             return lengte_VALUE;
         }
         if (INDEX == 2) return 실행관리.argument_COUNT;
@@ -48,7 +48,7 @@ public final class 체계호출 {
             int lengte_VALUE = ARRAY_lengte(라);
             if (lengte_VALUE < 0) return lengte_VALUE;
             if (마 < 0 || 마 > lengte_VALUE || 마 > 1024) return -90;
-            for (int Posisie = 0; Posisie < 마; Posisie++) 임시자료[Posisie] = 실행관리.수(라 + 4 + Posisie * 4) & 255;
+            for (int Posisie = 0; Posisie < 마; Posisie++) 임시자료[Posisie] = 실행관리.aantal(라 + 4 + Posisie * 4) & 255;
             return Netwerk_Stapel.e_pos(가, 나, 다, 임시자료, 마);
         }
         if (INDEX == 12) {
@@ -72,8 +72,8 @@ public final class 체계호출 {
             if (naam_verstel < 0 || data_verstel < 0) return -14;
             if (naam_verstel < 1 || naam_verstel > 64) return -22;
             int lengte_VALUE = 0;
-            while (lengte_VALUE < naam_verstel && 실행관리.수(가 + 4 + lengte_VALUE * 4) != 0) {
-                Geheue_lêerstelsel.Naam[lengte_VALUE] = 실행관리.수(가 + 4 + lengte_VALUE * 4);
+            while (lengte_VALUE < naam_verstel && 실행관리.aantal(가 + 4 + lengte_VALUE * 4) != 0) {
+                Geheue_lêerstelsel.Naam[lengte_VALUE] = 실행관리.aantal(가 + 4 + lengte_VALUE * 4);
                 lengte_VALUE++;
             }
             if (!Geheue_lêerstelsel.tjek_naam(Geheue_lêerstelsel.Naam, lengte_VALUE)) return -22;
@@ -83,12 +83,12 @@ public final class 체계호출 {
                 int Grootte = Geheue_lêerstelsel.verstel_Lys[Lêer];
                 if (Grootte > data_verstel) return -90;
                 int adres = mobiel_VALUE.lêer_Geheue() + Lêer * Geheue_lêerstelsel.최대크기;
-                for (int 수 = 0; 수 < Grootte; 수++) 실행관리.수쓰기(나 + 4 + 수 * 4, mobiel_VALUE.기억읽기(adres + 수));
+                for (int aantal = 0; aantal < Grootte; aantal++) 실행관리.수쓰기(나 + 4 + aantal * 4, mobiel_VALUE.기억읽기(adres + aantal));
                 return Grootte;
             }
             if (다 < 0 || 다 > data_verstel) return -22;
             if (다 > Geheue_lêerstelsel.최대크기) return -90;
-            for (int 수 = 0; 수 < 다; 수++) Geheue_lêerstelsel.redigeer_VALUE[수] = 실행관리.수(나 + 4 + 수 * 4) & 255;
+            for (int aantal = 0; aantal < 다; aantal++) Geheue_lêerstelsel.redigeer_VALUE[aantal] = 실행관리.aantal(나 + 4 + aantal * 4) & 255;
             return Geheue_lêerstelsel.bêre_VALUE(Geheue_lêerstelsel.Naam, lengte_VALUE, Geheue_lêerstelsel.redigeer_VALUE, 다);
         }
         return -38;

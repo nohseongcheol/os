@@ -27,7 +27,7 @@ def ማስኬጃ():
         'ፈቃድ_ቼክ': '''public class ፈቃድ_ቼክ {
  public static void main(String[] 인수) {
   System.out.println("EL0_PROBE_READY");
-  int 수 = 0; while (true) { 수++; }
+  int ቁጥር = 0; while (true) { ቁጥር++; }
  }
 }''',
         'መረብ_ቼክ': '''import java.net.*;
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(መዝግብ_ረድፍ)
                 ላክ('java 창예제\n'.encode())
-                받기('GUI 예제 አዘጋጅ_9ce364fc: 창예제\r\n'.encode(), 처음)
+                받기('GUI ፈለግ አዘጋጅ_9ce364fc: 창예제\r\n'.encode(), 처음)
                 처음 = len(መዝግብ_ረድፍ)
                 ላክ(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

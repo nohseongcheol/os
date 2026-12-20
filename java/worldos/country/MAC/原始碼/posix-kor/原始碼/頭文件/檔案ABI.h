@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define 打開檔案 open
-#define 創建檔案 creat
-#define 讀取檔案資料 read
-#define 寫入檔案資料 write
-#define 關閉檔案 close
-#define 尋道檔案 lseek
-#define 複製副本檔案描述符 dup
-#define 複製副本檔案描述符位置 dup2
-#define 移除檔案條目名稱 unlink
-#define 設定檔案長度 ftruncate
-#define 提交檔案存儲裝置 fsync
-#define 讀取檔案運行狀態 fstat
-#define 控制檔案描述符 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int 打開檔案(const char *檔案條目名稱, int 打開設置, ...);
+int 創建檔案(const char *檔案條目名稱, mode_t 授權權限);
+ssize_t 讀取檔案資料(int 檔案描述符, void *資料, size_t 位元組個數);
+ssize_t 寫入檔案資料(int 檔案描述符, const void *資料, size_t 位元組個數);
+int 關閉檔案(int 檔案描述符);
+off_t 尋道檔案(int 檔案描述符, off_t 偏移值, int 項目根);
+int 複製副本檔案描述符(int 檔案描述符);
+int 複製副本檔案描述符位置(int 檔案描述符, int 新建描述符);
+int 移除檔案條目名稱(const char *檔案條目名稱);
+int 設定檔案長度(int 檔案描述符, off_t 位元組個數);
+int 提交檔案存儲裝置(int 檔案描述符);
+int 讀取檔案運行狀態(int 檔案描述符, struct stat *狀態值);
+int 控制檔案描述符(int 檔案描述符, int 命令, ...);
+#ifdef __cplusplus
+}
+#endif
 #define 讀取僅用值 O_RDONLY
 #define 寫入僅用值 O_WRONLY
 #define 讀取寫入 O_RDWR

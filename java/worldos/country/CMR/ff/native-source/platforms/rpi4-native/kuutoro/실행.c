@@ -11,3 +11,5 @@ int kuutoro_huɓɓude(int 전달값) {
 }
 void *memset(void *자료위치, int njaru, size_t 항목수) { unsigned char *tiindaare_keɓe = 자료위치; while (항목수--) *tiindaare_keɓe++ = njaru; return 자료위치; }
 void *memcpy(void *tiindaare_keɓe, const void *ɓoggol_keɓe, size_t 항목수) { unsigned char *첫째값 = tiindaare_keɓe; const unsigned char *둘째값 = ɓoggol_keɓe; while (항목수--) *첫째값++ = *둘째값++; return tiindaare_keɓe; }
+
+extern __typeof__(kuutoro_huɓɓude) user_start __attribute__((alias("kuutoro_huɓɓude")));

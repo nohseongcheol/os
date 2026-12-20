@@ -74,42 +74,42 @@ public final class system_offeryn {
         }
         단말.Ysgrifennu("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
-    static boolean aros_cyflwr(int 밀리초) {
-        int Gweithredu_2=bwrdd.밀리초();
-        while(bwrdd.밀리초()-Gweithredu_2<밀리초) {
+    static boolean aros_cyflwr(int milieiliad) {
+        int Gweithredu_2=bwrdd.milieiliad();
+        while(bwrdd.milieiliad()-Gweithredu_2<milieiliad) {
             if(셸입출력.technoleg_gwybodaeth_rhyngweithiol()!=0){int nod_VALUE=bwrdd.직렬읽기();if(nod_VALUE==3 || nod_VALUE=='q' || nod_VALUE=='Q' || nod_VALUE==27 || nod_VALUE==-4096)return false;}
             bwrdd.atal_CPU();
         }
         return true;
     }
     static void 응답시험() {
-        int 횟수=4, 제한=1000, targed=-1;
+        int 횟수=4, Terfyn=1000, targed=-1;
         for(int safle_INDEX=1;safle_INDEX<eitem_COUNT();safle_INDEX++) {
             if(같음(safle_INDEX,"-c")){횟수=digid_VALUE(++safle_INDEX,100);if(횟수<1){methiant_VALUE("ping: -c 1..100");return;}}
-            else if(같음(safle_INDEX,"-W")){제한=digid_VALUE(++safle_INDEX,10);if(제한<1){methiant_VALUE("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(targed<0)targed=safle_INDEX;else{methiant_VALUE("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(같음(safle_INDEX,"-W")){Terfyn=digid_VALUE(++safle_INDEX,10);if(Terfyn<1){methiant_VALUE("ping: -W 1..10 seconds");return;}Terfyn*=1000;}
+            else if(targed<0)targed=safle_INDEX;else{methiant_VALUE("사용법: ping [-c 횟수] [-W eiliad] IPv4");return;}
         }
         if(targed<0 || !주소읽기(targed)){methiant_VALUE("ping: an IPv4 address is required (DNS is not configured)");return;}
         int ADDRESS=ADDRESS_VALUE, 보낸수=0, RECEIVED_COUNT=0, 누적=0, 최솟값=100000, 최댓값=0;
         단말.Ysgrifennu("PING ");ysgrifennu_ADDRESS(ADDRESS);단말.Ysgrifennu(" 32 ICMP bytes\n");
-        boolean 계속=true;
-        for(int trefn_VALUE=1;trefn_VALUE<=횟수 && 계속;trefn_VALUE++) {
+        boolean Parhau=true;
+        for(int trefn_VALUE=1;trefn_VALUE<=횟수 && Parhau;trefn_VALUE++) {
             int 처리값=bwrdd.응답보내기(ADDRESS,trefn_VALUE);
             if(처리값<0){Gwall(처리값);break;}보낸수++;
-            int Gweithredu_2=bwrdd.밀리초();
-            while(bwrdd.응답읽기(0)==-11 && bwrdd.밀리초()-Gweithredu_2<제한)if(!aros_cyflwr(1)){계속=false;break;}
-            if(!계속)break;
+            int Gweithredu_2=bwrdd.milieiliad();
+            while(bwrdd.응답읽기(0)==-11 && bwrdd.milieiliad()-Gweithredu_2<Terfyn)if(!aros_cyflwr(1)){Parhau=false;break;}
+            if(!Parhau)break;
             if(bwrdd.응답읽기(0)==0){
                 int TIME_VALUE=bwrdd.응답읽기(1);RECEIVED_COUNT++;누적+=TIME_VALUE;if(TIME_VALUE<최솟값)최솟값=TIME_VALUE;if(TIME_VALUE>최댓값)최댓값=TIME_VALUE;
                 단말.Ysgrifennu("32 bytes from ");ysgrifennu_ADDRESS(ADDRESS);단말.Ysgrifennu(" seq=");단말.수(trefn_VALUE);단말.Ysgrifennu(" ttl=");단말.수(bwrdd.응답읽기(2));단말.Ysgrifennu(" time=");단말.수(TIME_VALUE);단말.Ysgrifennu(" ms\n");
             }else{단말.Ysgrifennu("Request timeout seq=");단말.수(trefn_VALUE);단말.문자(10);}
-            if(trefn_VALUE<횟수)계속=aros_cyflwr(200);
+            if(trefn_VALUE<횟수)Parhau=aros_cyflwr(200);
         }
         단말.수(보낸수);단말.Ysgrifennu(" transmitted, ");단말.수(RECEIVED_COUNT);단말.Ysgrifennu(" received, ");단말.수(보낸수==0?100:(보낸수-RECEIVED_COUNT)*100/보낸수);단말.Ysgrifennu("% packet loss\n");
         if(RECEIVED_COUNT>0){단말.Ysgrifennu("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/RECEIVED_COUNT);단말.문자('/');단말.수(최댓값);단말.Ysgrifennu(" ms\n");}
-        명령해석기.mesur=계속?(RECEIVED_COUNT==0?1:0):130;
+        명령해석기.mesur=Parhau?(RECEIVED_COUNT==0?1:0):130;
     }
-    static void sioe_Gweithgarwch() { 단말.Ysgrifennu("up ");단말.수(bwrdd.밀리초()/1000);단말.Ysgrifennu(" seconds\n"); }
+    static void sioe_Gweithgarwch() { 단말.Ysgrifennu("up ");단말.수(bwrdd.milieiliad()/1000);단말.Ysgrifennu(" seconds\n"); }
     static void sioe_Cof() {
         수항목("ARM RAM KiB (firmware): ",bwrdd.ymholiad_system(0,0));
         수항목("Kernel image+BSS+stack KiB: ",bwrdd.ymholiad_system(1,0));
@@ -123,7 +123,7 @@ public final class system_offeryn {
     }
     static void sioe_Tasks() {
         단말.Ysgrifennu("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.Ysgrifennu("1 - RUN - - ");단말.수(bwrdd.밀리초());단말.Ysgrifennu(" kernel/shell\n");
+        단말.Ysgrifennu("1 - RUN - - ");단말.수(bwrdd.milieiliad());단말.Ysgrifennu(" kernel/shell\n");
         for(int INDEX=1;INDEX<3;INDEX++)if(bwrdd.tasg_cyflwr(INDEX)>0){단말.수(INDEX+1);단말.Ysgrifennu(" - READY 64 - - kernel-task\n");}
         for(int INDEX=0;INDEX<4;INDEX++){
             int cyflwr_VALUE=bwrdd.ymholiad_system(20,INDEX);if(cyflwr_VALUE==0)continue;
@@ -153,7 +153,7 @@ public final class system_offeryn {
     }
     static void sioe_help() {
         단말.Ysgrifennu("--- Network / system commands ---\n");
-        for(int INDEX=0;INDEX<12;INDEX++){단말.Ysgrifennu(표준말(INDEX));단말.Ysgrifennu(" / ");단말.Ysgrifennu(관리명령.Word_SMS(INDEX));단말.Ysgrifennu(" : ");단말.Ysgrifennu(관리명령.설명(INDEX));단말.문자(10);}
+        for(int INDEX=0;INDEX<12;INDEX++){단말.Ysgrifennu(표준말(INDEX));단말.Ysgrifennu(" / ");단말.Ysgrifennu(관리명령.Word_SMS(INDEX));단말.Ysgrifennu(" : ");단말.Ysgrifennu(관리명령.Disgrifiad(INDEX));단말.문자(10);}
         단말.Ysgrifennu("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.Ysgrifennu("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.Ysgrifennu("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

@@ -19,7 +19,7 @@ public final class Workspace {
     private final JTextField name = new JTextField("source", 15);
     private final JTextField arguments = new JTextField(25);
     private final Properties messages = new Properties();
-    private final Path directory = Paths.get(System.getProperty("user.home"), "workspace");
+    private final Path پەلدانک = Paths.get(System.getProperty("user.home"), "workspace");
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private volatile Process process;
 
@@ -46,14 +46,14 @@ public final class Workspace {
 
     private void load() {
         try {
-            source.setText(Files.readString(directory.resolve(path.getText()), StandardCharsets.UTF_8));
+            source.setText(Files.readString(پەلدانک.resolve(path.getText()), StandardCharsets.UTF_8));
             source.setCaretPosition(0);
         } catch (Exception exception) { error(exception); }
     }
 
     private boolean save() {
         try {
-            Path file = directory.resolve(path.getText()).normalize();
+            Path file = پەلدانک.resolve(path.getText()).normalize();
             Files.createDirectories(file.getParent());
             Files.writeString(file, source.getText(), StandardCharsets.UTF_8);
             append(label("save") + ": " + file + "\n");
@@ -62,7 +62,7 @@ public final class Workspace {
     }
 
     private int execute(List<String> command) throws Exception {
-        process = new ProcessBuilder(command).directory(directory.toFile()).redirectErrorStream(true).start();
+        process = new ProcessBuilder(command).directory(پەلدانک.toFile()).redirectErrorStream(true).start();
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8))) {
             String line;
             while ((line = reader.readLine()) != null) append(line + "\n");
@@ -75,16 +75,16 @@ public final class Workspace {
 
     private void compile(boolean run) {
         if (!save()) return;
-        String file = directory.resolve(path.getText()).toString();
+        String file = پەلدانک.resolve(path.getText()).toString();
         String className = name.getText().trim();
         String text = arguments.getText();
         worker.submit(() -> {
             try {
-                Files.createDirectories(directory.resolve("classes"));
+                Files.createDirectories(پەلدانک.resolve("classes"));
                 int result = execute(Arrays.asList("javac", "-encoding", "UTF-8", "-cp", "/opt/worldos/edition.jar",
-                        "-d", directory.resolve("classes").toString(), file));
+                        "-d", پەلدانک.resolve("classes").toString(), file));
                 if (run && result == 0) {
-                    List<String> command = new ArrayList<>(Arrays.asList("java", "-cp", directory.resolve("classes")
+                    List<String> command = new ArrayList<>(Arrays.asList("java", "-cp", پەلدانک.resolve("classes")
                             + File.pathSeparator + "/opt/worldos/edition.jar", className));
                     StreamTokenizer parser = new StreamTokenizer(new StringReader(text));
                     parser.resetSyntax(); parser.wordChars(33, 65535); parser.whitespaceChars(0, 32);
@@ -106,12 +106,12 @@ public final class Workspace {
 
     private void terminal() {
         try { new ProcessBuilder("xterm", "-fa", "monospace", "-fs", "12", "-e", "/bin/sh")
-                .directory(directory.toFile()).start(); }
+                .directory(پەلدانک.toFile()).start(); }
         catch (Exception exception) { error(exception); }
     }
 
     private void choose() {
-        JFileChooser chooser = new JFileChooser(directory.toFile());
+        JFileChooser chooser = new JFileChooser(پەلدانک.toFile());
         if (chooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION) {
             path.setText(chooser.getSelectedFile().getAbsolutePath());
             load();
@@ -121,7 +121,7 @@ public final class Workspace {
     private void initialize() {
         try (Reader reader = new InputStreamReader(Workspace.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
             messages.load(reader);
-            Files.createDirectories(directory);
+            Files.createDirectories(پەلدانک);
         } catch (Exception exception) { throw new IllegalStateException(exception); }
         window.setTitle(label("workspace") + " · WorldOS " + label("identity"));
         window.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);

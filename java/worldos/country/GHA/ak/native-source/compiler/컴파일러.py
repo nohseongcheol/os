@@ -68,10 +68,10 @@ class 클래스:
             자신.상수[번호] = (종류, 값)
             번호 += 2 if 종류 in (5, 6) else 1
         자신.접근 = 읽개.수('H')
-        자신.이름 = 자신.클래스명(읽개.수('H'))
+        자신.edin = 자신.클래스명(읽개.수('H'))
         부모 = 읽개.수('H')
         if 자신.클래스명(부모) != 'java/lang/Object' or 읽개.수('H') != 0:
-            raise 컴파일오류(자신.이름 + ': 상속 및 인터페이스는 아직 지원하지 않음')
+            raise 컴파일오류(자신.edin + ': 상속 및 인터페이스는 아직 지원하지 않음')
         자신.필드 = 자신.멤버읽기(읽개)
         자신.함수 = 자신.멤버읽기(읽개)
         자신.속성읽기(읽개)
@@ -86,23 +86,23 @@ class 클래스:
 
     def 참조(자신, 번호):
         소유, 이름형식 = 자신.상수[번호][1]
-        이름, 형식 = 자신.상수[이름형식][1]
-        return 자신.클래스명(소유), 자신.문자(이름), 자신.문자(형식)
+        edin, 형식 = 자신.상수[이름형식][1]
+        return 자신.클래스명(소유), 자신.문자(edin), 자신.문자(형식)
 
     def 속성읽기(자신, 읽개):
         결과 = {}
         for _ in range(읽개.수('H')):
-            이름 = 자신.문자(읽개.수('H'))
-            결과[이름] = 읽개.읽기(읽개.수('I'))
+            edin = 자신.문자(읽개.수('H'))
+            결과[edin] = 읽개.읽기(읽개.수('I'))
         return 결과
 
     def 멤버읽기(자신, 읽개):
         결과 = []
         for _ in range(읽개.수('H')):
             접근 = 읽개.수('H')
-            이름 = 자신.문자(읽개.수('H'))
+            edin = 자신.문자(읽개.수('H'))
             형식 = 자신.문자(읽개.수('H'))
-            결과.append((접근, 이름, 형식, 자신.속성읽기(읽개)))
+            결과.append((접근, edin, 형식, 자신.속성읽기(읽개)))
         return 결과
 
 
@@ -148,7 +148,7 @@ def 실행(인수=None):
     해석기.add_argument('--sysroot', help='교차 빌드 대상의 libc/헤더/라이브러리 루트')
     해석기.add_argument('--configure-arg', action='append', default=[], help='공식 configure에 전달할 옵션; --configure-arg=--옵션 형식')
     해석기.add_argument('--export', action='append', default=[], help='외부기호=클래스.함수 (자체 스택 ABI)')
-    해석기.add_argument('--entry', help='예: 계산.시작 (openjdk-build 이외 대상에서 필수)')
+    해석기.add_argument('--entry', help='예: akontabuo.시작 (openjdk-build 이외 대상에서 필수)')
     해석기.add_argument('-o', '--output', required=True, help='실행 ELF/.o 출력; openjdk-build는 전용 빌드 디렉터리')
     해석기.add_argument('sources', nargs='+')
     인자 = 해석기.parse_args(인수)

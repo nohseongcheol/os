@@ -32,9 +32,9 @@ def Выканаць():
         def адправіць(дадзеныя, 확인표시=b'jkoros-native> '):
             Працэс.stdin.write(дадзеныя); Працэс.stdin.flush(); return 수신하기(확인표시)
         def абалонка(лінія, *예상결과):
-            결과=адправіць(лінія.encode()+b'\n')
-            for значэнне in 예상결과: assert значэнне in 결과, (лінія,значэнне,결과)
-            return 결과
+            рэзультат=адправіць(лінія.encode()+b'\n')
+            for значэнне in 예상결과: assert значэнне in рэзультат, (лінія,значэнне,рэзультат)
+            return рэзультат
         def Файл(Назва):
             Тэкст=абалонка('hex '+Назва,'HEX BEGIN','HEX END'); 찾은결과=re.search(r'HEX BEGIN (\d+)\n(.*?)HEX END',Тэкст,re.S)
             дадзеныя=bytes.fromhex(''.join(찾은결과.group(2).split())); assert len(дадзеныя)==int(찾은결과.group(1)); return дадзеныя
@@ -72,20 +72,20 @@ def Выканаць():
             абалонка('echo recovered | wc -c','10\n')
             абалонка("python -c 'import jkoros; print(jkoros.read("+'"/작업/праграма_f5044b9b.txt"'+"))'",'456','exit 0')
             абалонка('cd /; javac Hello.java','Compiled:','exit 0')
-            абалонка('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Файл('/작업/자바.txt')
+            абалонка('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Файл('/작업/Java.txt')
             абалонка('cd 작업; echo "echo script > 실행결과" > Загад.sh; echo "false || echo recovered >> 실행결과" >> Загад.sh; sh Загад.sh')
             assert Файл('실행결과')==b'script\nrecovered\n'
             абалонка('rm 실행결과; echo "exit 7" > Выхад_праграма.sh; sh Выхад_праграма.sh; echo $?','7\n')
-            абалонка('rm Выхад_праграма.sh Загад.sh праграма_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            абалонка('rm Выхад_праграма.sh Загад.sh праграма_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             праверка_справаздача['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             абалонка('echo history-proof','history-proof')
-            결과=адправіць(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert 결과.count('history-proof')>=2, 결과
+            рэзультат=адправіць(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert рэзультат.count('history-proof')>=2, рэзультат
             адправіць(b'echo eraseX\x7f\n',b'\r\nerase\r\njkoros-native> ')
-            결과=адправіць(b'echo ac\x1b[Db\n',b'\r\nabc\r\njkoros-native> '); assert '\nabc\n' in 결과, 결과
-            결과=адправіць(b'ec\tcomplete\n',b'\r\ncomplete\r\njkoros-native> '); assert '\ncomplete\n' in 결과,결과
-            결과=адправіць('echo 한글X'.encode()+b'\x7f\n', '\r\n한글\r\njkoros-native> '.encode()); assert '\n한글\n' in 결과,결과
+            рэзультат=адправіць(b'echo ac\x1b[Db\n',b'\r\nabc\r\njkoros-native> '); assert '\nabc\n' in рэзультат, рэзультат
+            рэзультат=адправіць(b'ec\tcomplete\n',b'\r\ncomplete\r\njkoros-native> '); assert '\ncomplete\n' in рэзультат,рэзультат
+            рэзультат=адправіць('echo 한글X'.encode()+b'\x7f\n', '\r\n한글\r\njkoros-native> '.encode()); assert '\n한글\n' in рэзультат,рэзультат
             긴글='한글'*50
-            결과=адправіць(('echo '+긴글+'X').encode()+b'\x7f\x01\x05\n', ('\r\n'+긴글+'\r\njkoros-native> ').encode()); assert '\n'+긴글+'\n' in 결과
+            рэзультат=адправіць(('echo '+긴글+'X').encode()+b'\x7f\x01\x05\n', ('\r\n'+긴글+'\r\njkoros-native> ').encode()); assert '\n'+긴글+'\n' in рэзультат
             абалонка('terminal','TERMINAL READY')
             абалонка('clear')
             абалонка('echo "한글 Тэрмінал ABC xyz 012 😀"','한글 Тэрмінал ABC xyz 012 😀')
@@ -117,7 +117,7 @@ def Выканаць():
                     for 순번 in range(27): абалонка('echo scroll-'+str(순번),'scroll-'+str(순번))
                     адправіць(b'\x1b[5~\x1b[6~\n')
                     호출('screendump',{'filename':str(출력결과/'terminal-scroll.png'),'format':'png'})
-                    결과=адправіць(b'\x1b[24~\n',b'jkoros-native> '); assert 'TERMINAL CLOSED' in 결과,결과
+                    рэзультат=адправіць(b'\x1b[24~\n',b'jkoros-native> '); assert 'TERMINAL CLOSED' in рэзультат,рэзультат
                     абалонка('rm visible.txt')
                     호출('quit')
             Працэс.wait(timeout=5)

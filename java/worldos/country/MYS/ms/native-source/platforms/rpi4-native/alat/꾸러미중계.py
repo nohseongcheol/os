@@ -158,12 +158,12 @@ class pakej_repositori:
             msinfo32_exe = json.loads(웹읽기(e_mel, 4194304).decode())
             if msinfo32_exe['info'].get('requires_dist'):
                 raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다.')
-            후보 = [pemasukan_VALUE for pemasukan_VALUE in msinfo32_exe['urls'] if not pemasukan_VALUE.get('yanked') and pemasukan_VALUE['filename'].endswith('-none-any.whl')]
-            if not 후보 and Nama.startswith('micropython-'):
-                후보 = [pemasukan_VALUE for pemasukan_VALUE in msinfo32_exe['urls'] if not pemasukan_VALUE.get('yanked') and pemasukan_VALUE['filename'].endswith('.tar.gz')]
-            if not 후보:
+            calon = [pemasukan_VALUE for pemasukan_VALUE in msinfo32_exe['urls'] if not pemasukan_VALUE.get('yanked') and pemasukan_VALUE['filename'].endswith('-none-any.whl')]
+            if not calon and Nama.startswith('micropython-'):
+                calon = [pemasukan_VALUE for pemasukan_VALUE in msinfo32_exe['urls'] if not pemasukan_VALUE.get('yanked') and pemasukan_VALUE['filename'].endswith('.tar.gz')]
+            if not calon:
                 raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
-            pilihan_VALUE = 후보[0]
+            pilihan_VALUE = calon[0]
             data = 웹읽기(pilihan_VALUE['url'], 4194304)
             if hashlib.sha256(data).hexdigest() != pilihan_VALUE['digests']['sha256']:
                 raise ValueError('PyPI 배포 Fail SHA-256 불일치')
@@ -185,10 +185,10 @@ class pakej_permintaan(socketserver.BaseRequestHandler):
         try:
             permintaan = bytearray()
             while b'\n' not in permintaan and len(permintaan) < 100:
-                조각 = 자신.request.recv(100 - len(permintaan))
-                if not 조각:
+                serpih = 자신.request.recv(100 - len(permintaan))
+                if not serpih:
                     return
-                permintaan.extend(조각)
+                permintaan.extend(serpih)
             if not permintaan.endswith(b'\n') or permintaan.count(b'\n') != 1:
                 raise ValueError('잘못된 pakej permintaan')
             balas = 자신.server.repositori_akar.Sediakan(permintaan[:-1].decode('ascii'))
@@ -215,7 +215,7 @@ class 꾸러미중계:
         자신.urutan_VALUE.start()
         return 자신
 
-    def __exit__(자신, *인수):
+    def __exit__(자신, *Argumen):
         자신.pelayan_VALUE.shutdown()
         자신.pelayan_VALUE.server_close()
         자신.urutan_VALUE.join(timeout=2)
@@ -227,12 +227,12 @@ def Jalan():
     penghurai_48ee4b1b.add_argument('--cache', type=Path, default=projek_akar/'build/pip-cache')
     penghurai_48ee4b1b.add_argument('--offline', action='store_true')
     penghurai_48ee4b1b.add_argument('--fetch', help='laksanakan_perintah 없이 호환 배포 파일을 내려받아 검사·stor_VALUE')
-    인수 = penghurai_48ee4b1b.parse_args()
-    if 인수.fetch:
-        data = pakej_repositori(인수.cache, 인수.offline).Sediakan(인수.fetch)
-        print('pakej Sediakan 완료:', 인수.fetch, len(data), 'bait_VALUE')
+    Argumen = penghurai_48ee4b1b.parse_args()
+    if Argumen.fetch:
+        data = pakej_repositori(Argumen.cache, Argumen.offline).Sediakan(Argumen.fetch)
+        print('pakej Sediakan 완료:', Argumen.fetch, len(data), 'bait_VALUE')
         return
-    with 꾸러미중계(인수.port, 인수.cache, 인수.offline) as 중계:
+    with 꾸러미중계(Argumen.port, Argumen.cache, Argumen.offline) as 중계:
         print('pakej 중계: 127.0.0.1:' + str(중계.nombor_port), flush=True)
         try:
             중계.urutan_VALUE.join()

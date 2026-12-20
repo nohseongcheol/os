@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""mwenyeji 루프백 주소에만 바인딩하는 UDP 시험 seva_thamani. Ctrl+C로 종료한다."""
+"""mwenyeji 루프백 주소에만 바인딩하는 UDP Majaribio seva_thamani. Ctrl+C로 종료한다."""
 import argparse
 import socket
 

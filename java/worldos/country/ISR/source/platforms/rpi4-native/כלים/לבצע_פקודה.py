@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(טקסט):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', טקסט):
         raise argparse.ArgumentTypeError('רזולוציה_ערך לעצב_ערך: 1920x1080')
-    너비, גובה_ערך = map(int, טקסט.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= גובה_ערך <= 1080):
-        raise argparse.ArgumentTypeError('תמך_ערך לגזור: 너비 640~1920, גובה_ערך 480~1080')
-    return 너비, גובה_ערך
+    רוחב, גובה_ערך = map(int, טקסט.split('x'))
+    if not (640 <= רוחב <= 1920 and 480 <= גובה_ערך <= 1080):
+        raise argparse.ArgumentTypeError('תמך_ערך לגזור: רוחב 640~1920, גובה_ערך 480~1080')
+    return רוחב, גובה_ערך
 
 
 def פקודה(רזולוציה_ערך=(640, 480)):
@@ -61,9 +61,9 @@ def פקודה(רזולוציה_ערך=(640, 480)):
     지원목록 = subprocess.check_output(טפט_ערך + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, גובה_ערך = 해상도읽기('{}x{}'.format(*רזולוציה_ערך))
+    רוחב, גובה_ערך = 해상도읽기('{}x{}'.format(*רזולוציה_ערך))
     return טפט_ערך + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
+                   '-global', 'bcm2835-fb.xres=' + str(רוחב),
                    '-global', 'bcm2835-fb.yres=' + str(גובה_ערך), '-kernel',
                    str(לשקף_בסיס / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
@@ -71,7 +71,7 @@ def פקודה(רזולוציה_ערך=(640, 480)):
 def הפעלה():
     מנתח = argparse.ArgumentParser(description='עצמי Java Pi4 ליבה_ערך. 직렬 셸은 Ctrl+A X, --desktop은 Ctrl+C로 יציאה_תוכנית.')
     מנתח.add_argument('--display', default='none', help='none 또는 gtk/sdl (ארח תמך_ערך 필요)')
-    מנתח.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 화면 גודל. 예: 1920x1080; ערך_ברירת_מחדל 640x480')
+    מנתח.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 מָסָךְ גודל. 예: 1920x1080; ערך_ברירת_מחדל 640x480')
     מנתח.add_argument('--vnc', help='예: 127.0.0.1:2 → VNC חומרה_הסב 5902. מקש_ערך 입력은 UART 터미널에서 합니다.')
     מנתח.add_argument('--desktop', action='store_true', help='VNC 키보드/한글 입력을 UART로 연결하고 GUI 터미널을 엽니다.')
     מנתח.add_argument('--port', type=int, default=5902, help='--desktop의 localhost VNC חומרה_הסב')

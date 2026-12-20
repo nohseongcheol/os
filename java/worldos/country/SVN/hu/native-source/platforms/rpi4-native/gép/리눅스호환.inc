@@ -32,7 +32,7 @@ static intptr_t 리눅스체계호출(felhasználó_doboz *Fájl_bejegyzés) {
     case 113: {                           /* clock_gettime, MONOTONIC only */
         if (Fájl_bejegyzés->jegyzék_adat[0] != 1) return -22;
         if (!felhasználó_tartomány(Fájl_bejegyzés->jegyzék_adat[1], 16, 1)) return -14;
-        uint64_t 밀리초 = 보드밀리초(), ÉRTÉK[2] = {밀리초 / 1000, (밀리초 % 1000) * 1000000};
+        uint64_t ezredmásodperc = 보드밀리초(), ÉRTÉK[2] = {ezredmásodperc / 1000, (ezredmásodperc % 1000) * 1000000};
         memcpy((void *)Fájl_bejegyzés->jegyzék_adat[1], ÉRTÉK, sizeof(ÉRTÉK)); return 0;
     }
     case 172:                             /* getpid */

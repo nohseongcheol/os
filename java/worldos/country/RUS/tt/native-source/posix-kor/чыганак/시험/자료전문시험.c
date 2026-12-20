@@ -21,11 +21,11 @@ int main(int 인수개수, char **аргумент_Исемлек) {
     раслау(BIND_адрес(종단점, (struct sockaddr *)&локаль_даирә, sizeof локаль_даирә) == 0);
     раслау(통신주소읽기(종단점, (struct sockaddr *)&локаль_даирә, &озынлык_VALUE) == 0 && ntohs(локаль_даирә.sin_port) >= 49152);
     раслау(BIND_адрес(종단점, (struct sockaddr *)&локаль_даирә, sizeof локаль_даирә) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    раслау(bind(둘째, (struct sockaddr *)&локаль_даирә, sizeof локаль_даирә) == -1 && errno == EADDRINUSE);
-    раслау(close(둘째) == 0);
-    둘째 = dup(종단점);
-    раслау(close(종단점) == 0); 종단점 = 둘째;
+    int икенче = socket(AF_INET, SOCK_DGRAM, 0);
+    раслау(bind(икенче, (struct sockaddr *)&локаль_даирә, sizeof локаль_даирә) == -1 && errno == EADDRINUSE);
+    раслау(close(икенче) == 0);
+    икенче = dup(종단점);
+    раслау(close(종단점) == 0); 종단점 = икенче;
     тиңдәш_VALUE.sin_family = AF_INET; тиңдәш_VALUE.sin_port = 망차례짧은수(접속번호);
     раслау(бүлү_Челтәр_адрес(AF_INET, "10.0.2.2", &тиңдәш_VALUE.sin_addr) == 1);
     struct timeval 대기 = {0, 200000};

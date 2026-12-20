@@ -31,8 +31,8 @@ public final class 통신 {
         } catch (java.io.IOException error) { throw CONVERT_pagbubukod.I_O(error); }
         catch (RuntimeException error) { throw CONVERT_pagbubukod.Mag_execute_utos(error); }
     }
-    public static void TIMEOUT(DatagramSocket 종단, int 밀리초) throws I_O_pagbubukod {
-        try { 종단.setSoTimeout(밀리초);
+    public static void TIMEOUT(DatagramSocket 종단, int milisegundo) throws I_O_pagbubukod {
+        try { 종단.setSoTimeout(milisegundo);
         } catch (java.io.IOException error) { throw CONVERT_pagbubukod.I_O(error); }
         catch (RuntimeException error) { throw CONVERT_pagbubukod.Mag_execute_utos(error); }
     }

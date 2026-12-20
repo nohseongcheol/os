@@ -16,7 +16,7 @@ from 예제되돌림서버 import atbalss_Serveri
 from Izpildīt_komanda import Project_sakne
 
 
-def test_언어(Valodas,atbalss_serveris_ievade,mērs_dati):
+def test_Valoda(Valodas,atbalss_serveris_ievade,mērs_dati):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));faila_pārsūtīšana_porta_numurs=임시자원.getsockname()[1]
     Process=subprocess.Popen(['python3',str(Project_sakne/'Rīki/Izpildīt_komanda.py'),'--desktop','--network','--port','0','--ftp-port',str(faila_pārsūtīšana_porta_numurs)],
@@ -102,18 +102,18 @@ def test_언어(Valodas,atbalss_serveris_ievade,mērs_dati):
         if Valodas=='java':
             Izpildīt_komanda('javac IzvadesPiemērs.java','Compiled:');Izpildīt_komanda('java IzvadesPiemērs','JAVA Izvade: 안녕하세요 😀')
             Izpildīt_komanda('javac DatnesPiemērs.java','Compiled:');Izpildīt_komanda('java DatnesPiemērs',예상파일)
-            Izpildīt_komanda('java TīklaPiemērs {} {}'.format(atbalss_serveris_ievade.TCP_ports,atbalss_serveris_ievade.UDP_ports),'JAVA 네트워크 verificēt: TCP UDP 한글')
+            Izpildīt_komanda('java TīklaPiemērs {} {}'.format(atbalss_serveris_ievade.TCP_ports,atbalss_serveris_ievade.UDP_ports),'JAVA datortīkls verificēt: TCP UDP 한글')
             grafika_komanda='java ZīmējumaPiemērs'
         elif Valodas=='c':
             for Nosaukums,전달값,예상결과 in [('Izvade','', 'C Izvade: 안녕하세요 😀'),('Fails','',예상파일),
-                    ('네트워크',' '+str(atbalss_serveris_ievade.UDP_ports),'C 네트워크 verificēt: UDP 한글')]:
-                Izpildīt_komanda('cc '+Nosaukums+'예제.c -o Izpildīt_komanda','Compiled native ARM64 ELF:')
+                    ('datortīkls',' '+str(atbalss_serveris_ievade.UDP_ports),'C datortīkls verificēt: UDP 한글')]:
+                Izpildīt_komanda('cc '+Nosaukums+'piemērs.c -o Izpildīt_komanda','Compiled native ARM64 ELF:')
                 Izpildīt_komanda('./Izpildīt_komanda'+전달값,예상결과)
             Izpildīt_komanda('cc ZīmējumaPiemērs.c -o Izpildīt_komanda','Compiled native ARM64 ELF:');grafika_komanda='./Izpildīt_komanda'
         else:
             for Nosaukums,전달값,예상결과 in [('Izvade','','PYTHON Izvade: 안녕하세요 😀'),('Fails','',예상파일),
-                    ('네트워크',' '+str(atbalss_serveris_ievade.UDP_ports),'PYTHON 네트워크 verificēt: UDP 한글')]:
-                Izpildīt_komanda('python '+Nosaukums+'예제.py'+전달값,예상결과)
+                    ('datortīkls',' '+str(atbalss_serveris_ievade.UDP_ports),'PYTHON datortīkls verificēt: UDP 한글')]:
+                Izpildīt_komanda('python '+Nosaukums+'piemērs.py'+전달값,예상결과)
             grafika_komanda='python ZīmējumaPiemērs.py'
         Sākt_zīmējums=Sākt_Nobīde(grafika_komanda)
         Teksts=saņemt_ziņa('그림을 확인한 ATPAKAĻ_VALUE Enter를 누르세요.\r\n'.encode(),Sākt_zīmējums)
@@ -130,7 +130,7 @@ def test_언어(Valodas,atbalss_serveris_ievade,mērs_dati):
         assert 'exit 0' in saņemt_ziņa(b'jkoros-native> ',Sākt_zīmējums)
         if Valodas=='java':
             Sākt_logs=Sākt_Nobīde('java LogaPiemērs')
-            saņemt_ziņa('GUI 예제 Sagatavot: LogaPiemērs'.encode(),Sākt_logs)
+            saņemt_ziņa('GUI piemērs Sagatavot: LogaPiemērs'.encode(),Sākt_logs)
             def klikšķis_VALUE(가로,vertikāle_amats):
                 for Pogas in (1,0):klients.sendall(struct.pack('>BBHH',5,Pogas,가로,vertikāle_amats))
             time.sleep(.3)
@@ -176,7 +176,7 @@ def Palaist():
     try:
         with atbalss_Serveri() as atbalss_serveris_ievade:
             for Valodas in ('java','c','python'):
-                test_언어(Valodas,atbalss_serveris_ievade,mērs_dati);validācija_ziņot['languages'].append(Valodas)
+                test_Valoda(Valodas,atbalss_serveris_ievade,mērs_dati);validācija_ziņot['languages'].append(Valodas)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert atbalss_serveris_ievade.수신됨==[(joma_VALUE,dati.encode()) for joma_VALUE,dati in 예상결과],atbalss_serveris_ievade.수신됨
             validācija_ziņot['host_network_payloads']=[{'protocol':joma_VALUE,'text':dati.decode()} for joma_VALUE,dati in atbalss_serveris_ievade.수신됨]

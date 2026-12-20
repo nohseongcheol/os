@@ -47,7 +47,7 @@ def Προετοίμασε(έργο_ρίζα=έργο_ρίζα):
     # The native DES code must always receive exactly eight bytes, even for "".
     화면열쇠 = 화면암호[:8].ljust(8, b'\0')
     def πίνακας_τιμή(Όνομα, τιμή):
-        return 'static const unsigned char '+Όνομα+'[] = {'+','.join(str(수) for 수 in τιμή)+'};\n'
+        return 'static const unsigned char '+Όνομα+'[] = {'+','.join(str(αριθμός) for αριθμός in τιμή)+'};\n'
     머리 = πίνακας_τιμή('συσκευή_Κλειδί', Κλειδί_τιμή.read_bytes())
     머리 += πίνακας_τιμή('κέλυφος_κωδικός_πρόσβασης_σύνοψη', hashlib.sha256(κέλυφος_κωδικός_πρόσβασης).digest())
     머리 += πίνακας_τιμή('화면암호', 화면열쇠)

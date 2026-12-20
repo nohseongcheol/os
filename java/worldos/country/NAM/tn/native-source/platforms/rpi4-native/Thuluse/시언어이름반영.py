@@ -53,8 +53,8 @@ def diragatsa_Taelo():
             전처리 = 이어짐 or bool(re.match(r'\s*#',Mola))
             이어짐 = 전처리 and Mola.rstrip().endswith('\\')
             if 전처리:
-                표 = leina_lenaneothalo if re.match(r'\s*#\s*define\b',Mola) or 이어짐 else makhero_Boleng
-                Mola_lenaane[tshupane] = 낱말.sub(lambda 맞음: 표.get(맞음[0],맞음[0]) if 맞음[0] not in SD else 맞음[0],Mola)
+                Tafole = leina_lenaneothalo if re.match(r'\s*#\s*define\b',Mola) or 이어짐 else makhero_Boleng
+                Mola_lenaane[tshupane] = 낱말.sub(lambda 맞음: Tafole.get(맞음[0],맞음[0]) if 맞음[0] not in SD else 맞음[0],Mola)
         tsela.write_text(''.join(Mola_lenaane))
     # 각 자체 Ranola_Motswedi 단위에만 연결표를 넣는다. 외부 배포본에는 전파하지 않는다.
     for tsela in sorted({Path(tsenyo_Boleng['faele']) for tsenyo_Boleng in 선언표.values()}):

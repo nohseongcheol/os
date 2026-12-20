@@ -16,8 +16,8 @@ public final class Rede_capa {
     private final Map<Integer, 자료처리기> 사용자자료단위처리기 = new HashMap<Integer, 자료처리기>();
     private final Map<Integer, 자료처리기> 전송제어처리기 = new HashMap<Integer, 자료처리기>();
 
-    public void rexistrarse_Ethernet(int 종류, 자료처리기 처리기) {
-        이더넷처리기.put(Integer.valueOf(종류 & 0xffff), 처리기);
+    public void rexistrarse_Ethernet(int tipo, 자료처리기 처리기) {
+        이더넷처리기.put(Integer.valueOf(tipo & 0xffff), 처리기);
     }
 
     public void rexistrarse_IP(int caso_VALOR, 자료처리기 처리기) {
@@ -36,13 +36,13 @@ public final class Rede_capa {
         if (!Rede_Ferramentas.Tecnoloxía_da_información_TI_Ethernet_marco(marco_ÍNDICE)) {
             return false;
         }
-        int 종류 = Rede_Ferramentas.Ethernet_MAIÚSCULA_protocolo(marco_ÍNDICE);
-        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(종류));
+        int tipo = Rede_Ferramentas.Ethernet_MAIÚSCULA_protocolo(marco_ÍNDICE);
+        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(tipo));
         if (직접처리기 != null) {
             직접처리기.Proceso_VALOR_introdución(marco_ÍNDICE, 14, marco_ÍNDICE.length - 14);
             return true;
         }
-        return 종류 == 0x0800 && 상호통신망받기(marco_ÍNDICE, 14);
+        return tipo == 0x0800 && 상호통신망받기(marco_ÍNDICE, 14);
     }
 
     private boolean 상호통신망받기(byte[] datos, int Executar_2) {

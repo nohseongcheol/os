@@ -24,8 +24,8 @@ public final class datagram_Kanal {
         } catch (java.io.IOException fel) { throw KONVERTERA_fel.indata_utleverans(fel); }
         catch (RuntimeException fel) { throw KONVERTERA_fel.köra_kommando(fel); }
     }
-    public void TIMEOUT(int 밀리초) throws indata_utleverans_fel {
-        try { kommunikation.TIMEOUT(Standard_deltagare, 밀리초);
+    public void TIMEOUT(int millisekund) throws indata_utleverans_fel {
+        try { kommunikation.TIMEOUT(Standard_deltagare, millisekund);
         } catch (java.io.IOException fel) { throw KONVERTERA_fel.indata_utleverans(fel); }
         catch (RuntimeException fel) { throw KONVERTERA_fel.köra_kommando(fel); }
     }

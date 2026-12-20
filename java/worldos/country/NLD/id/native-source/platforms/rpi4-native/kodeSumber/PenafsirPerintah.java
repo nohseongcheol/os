@@ -7,7 +7,7 @@ public final class PenafsirPerintah {
     static boolean 앞줄;
     static void 원바이트(int VALUE) { Papan.직렬쓰기(VALUE); }
     static int baca_baris_masukan() { return editor_baris.Baca(); }
-    static boolean 나누기(int Ukuran) {
+    static boolean bagi(int Ukuran) {
         int posisi = 0, 끝 = 0; token_COUNT = 0;
         while (posisi < Ukuran) {
             while (posisi < Ukuran && (baris_masukan[posisi] == 32 || baris_masukan[posisi] == 9)) posisi++;
@@ -61,14 +61,14 @@ public final class PenafsirPerintah {
         int hasil = jalur(1); if (hasil < 0) { galat(hasil); return; }
         Edit_nama_panjang = panjang_VALUE[1];
         for (int Loop_INDEX = 0; Loop_INDEX < Edit_nama_panjang; Loop_INDEX++) Edit_nama[Loop_INDEX] = token_VALUE[시작점[1] + Loop_INDEX];
-        단말.Tulis("EDIT: berkas 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
+        단말.Tulis("EDIT: berkas 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(maksimum 16384바이트)\n");
         int Ukuran = 0;
         while (true) {
-            단말.Tulis("edit> "); int 입력 = baca_baris_masukan();
-            if (입력 < 0) { 단말.Tulis("EDIT CANCELLED\n"); return; }
-            if (입력 == 1 && baris_masukan[0] == '.') break;
-            if (입력 + 1 > Diedit_Isi.length - Ukuran) { 단말.Tulis("EDIT CANCELLED: file too large\n"); return; }
-            for (int Loop_INDEX = 0; Loop_INDEX < 입력; Loop_INDEX++) Diedit_Isi[Ukuran++] = baris_masukan[Loop_INDEX];
+            단말.Tulis("edit> "); int Masukan = baca_baris_masukan();
+            if (Masukan < 0) { 단말.Tulis("EDIT CANCELLED\n"); return; }
+            if (Masukan == 1 && baris_masukan[0] == '.') break;
+            if (Masukan + 1 > Diedit_Isi.length - Ukuran) { 단말.Tulis("EDIT CANCELLED: file too large\n"); return; }
+            for (int Loop_INDEX = 0; Loop_INDEX < Masukan; Loop_INDEX++) Diedit_Isi[Ukuran++] = baris_masukan[Loop_INDEX];
             Diedit_Isi[Ukuran++] = 10;
         }
         BerkasMemori.jalur_Mulai(Edit_nama_panjang);
@@ -103,11 +103,11 @@ public final class PenafsirPerintah {
         단말.Tulis("LOAD: 두 자리씩 십육진수를 입력하세요. .은 보존, Ctrl-C는 취소합니다\n");
         int Ukuran = 0;
         while (true) {
-            단말.Tulis("hex> "); int 입력 = baca_baris_masukan();
-            if (입력 < 0) { 단말.Tulis("LOAD CANCELLED\n"); return; }
-            if (입력 == 1 && baris_masukan[0] == '.') break;
+            단말.Tulis("hex> "); int Masukan = baca_baris_masukan();
+            if (Masukan < 0) { 단말.Tulis("LOAD CANCELLED\n"); return; }
+            if (Masukan == 1 && baris_masukan[0] == '.') break;
             int depan_VALUE = -1;
-            for (int Loop_INDEX = 0; Loop_INDEX < 입력; Loop_INDEX++) {
+            for (int Loop_INDEX = 0; Loop_INDEX < Masukan; Loop_INDEX++) {
                 if (baris_masukan[Loop_INDEX] == 32 || baris_masukan[Loop_INDEX] == 9) continue;
                 int VALUE = heks_VALUE(baris_masukan[Loop_INDEX]);
                 if (VALUE < 0 || Ukuran >= Diedit_Isi.length) { 단말.Tulis("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
@@ -225,7 +225,7 @@ public final class PenafsirPerintah {
         단말.Tulis("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.Tulis("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.Tulis("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.Tulis("모서리 + 왼쪽 버튼 seret_VALUE: terminal Ukuran ubah_VALUE; terminal size: kolom_VALUE/ROW_VALUE\n");
+        단말.Tulis("모서리 + kiri 버튼 seret_VALUE: terminal Ukuran ubah_VALUE; terminal size: kolom_VALUE/ROW_VALUE\n");
         단말.Tulis("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.Tulis("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.Tulis("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -287,7 +287,7 @@ public final class PenafsirPerintah {
         else if (같음(0, "false")) hasil = 1;
         else if (같음(0, "history")) editor_baris.show_LOG();
         else if (같음(0, "exit")) {
-            if (shell_sintaksis.깊이 > 0) { hasil = token_COUNT == 1 ? shell_sintaksis.Status_VALUE : shell_Alat.angka_VALUE(1); if (hasil < 0 || hasil > 255) hasil = 2; shell_sintaksis.skrip_mengakhiri = true; }
+            if (shell_sintaksis.Kedalaman > 0) { hasil = token_COUNT == 1 ? shell_sintaksis.Status_VALUE : shell_Alat.angka_VALUE(1); if (hasil < 0 || hasil > 255) hasil = 2; shell_sintaksis.skrip_mengakhiri = true; }
             else if (Papan.terminal(2) != 0) terminal(true);
             else 단말.Tulis("Use Ctrl+A then X to stop QEMU.\n");
         }
@@ -317,7 +317,7 @@ public final class PenafsirPerintah {
         else if (같음(0, "gui") || 같음(0, "v")) { Papan.terminal(9); desktop.Jalankan_perintah(); }
         else if (같음(0, "c")) Inti.씨시험();
         else if (같음(0, "tasks") || 같음(0, "t")) Inti.작업시험();
-        else if (같음(0, "g")) Inti.화면();
+        else if (같음(0, "g")) Inti.layar();
         else if (같음(0, "selftest") || 같음(0, "u")) Inti.사용자시험();
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = Papan.eksekusi_pengguna_apl(0); if (처리값 == 0) 단말.Tulis("ELF DEMO PASS\n"); else galat(처리값);
@@ -332,7 +332,7 @@ public final class PenafsirPerintah {
         else if (같음(0, "samples")) { paket.Siapkan(); 단말.Tulis("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
             int Bahasa = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (token_COUNT != 2 || Bahasa < 0) 단말.Tulis("example java|c|python: keluaranTeks, berkas, 네트워크, 그래픽, Java Swing Jendela 예제\n");
+            if (token_COUNT != 2 || Bahasa < 0) 단말.Tulis("example java|c|python: keluaranTeks, berkas, 네트워크, 그래픽, Java Swing Jendela misal\n");
             else { int 처리값 = 예제꾸러미.instal_VALUE(Bahasa); if (처리값 < 0) { galat(처리값); if (처리값 == -28) 단말.Tulis("RAM full: remove unused files, then retry example\n"); } else 단말.Tulis("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {

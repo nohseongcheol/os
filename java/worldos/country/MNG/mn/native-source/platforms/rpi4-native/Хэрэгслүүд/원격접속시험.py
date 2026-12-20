@@ -23,8 +23,8 @@ def Ажиллуулах():
     해석기.add_argument('--access', type=Path, default=기준 / 'build/remote/access.json')
     해석기.add_argument('--output', type=Path, default=기준 / 'build/verification/native-remote')
     인수 = 해석기.parse_args()
-    출력 = 인수.output
-    출력.mkdir(parents=True, exist_ok=True)
+    Хариу = 인수.output
+    Хариу.mkdir(parents=True, exist_ok=True)
     Тохиргоо = json.loads(인수.access.read_text())
     тайлан_утга_ddf2aaf3 = {'passed': False, 'physical_board_tested': False, 'linux_loaded': False,
           'kernel_sha256': hashlib.sha256(인수.kernel.read_bytes()).hexdigest(), 'checks': []}
@@ -49,8 +49,8 @@ def Ажиллуулах():
                     бичих_мөр_6e8b375a.extend(өгөгдөл)
             яриа_утга = threading.Thread(target=수집, daemon=True)
             яриа_утга.start()
-            def 기다림(Үгэн_Бичвэр, 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def 기다림(Үгэн_Бичвэр, 처음=0, Хязгаарлалт=60):
+                끝 = time.monotonic() + Хязгаарлалт
                 while Үгэн_Бичвэр not in бичих_мөр_6e8b375a[처음:]:
                     if time.monotonic()>끝 or үйл_явц_утга.poll() is not None:
                         raise AssertionError('Missing '+repr(Үгэн_Бичвэр)+'\n'+бичих_мөр_6e8b375a[처음:].decode('utf-8','replace'))
@@ -65,35 +65,35 @@ def Ажиллуулах():
                 인수=['ssh','-v']+list(추가)+['-p',str(бүрхүүл_порт),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',заавар_утга]
-                결과=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                дүн=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                                     env=환경,start_new_session=True,timeout=50)
-                return 결과
-            결과=аюулгүй_бүрхүүл('!' + Тохиргоо['ssh_password'], 'echo SHOULD_NOT_RUN')
-            (출력/'ssh-rejected.log').write_bytes(결과.stderr)
-            assert 결과.returncode!=0 and b'Permission denied' in 결과.stderr and b'SHOULD_NOT_RUN' not in бичих_мөр_6e8b375a, 결과.stderr
+                return дүн
+            дүн=аюулгүй_бүрхүүл('!' + Тохиргоо['ssh_password'], 'echo SHOULD_NOT_RUN')
+            (Хариу/'ssh-rejected.log').write_bytes(дүн.stderr)
+            assert дүн.returncode!=0 and b'Permission denied' in дүн.stderr and b'SHOULD_NOT_RUN' not in бичих_мөр_6e8b375a, дүн.stderr
             тайлан_утга_ddf2aaf3['checks'].append('SSH incorrect password rejected')
             time.sleep(.5)
-            결과=аюулгүй_бүрхүүл(Тохиргоо['ssh_password'], 'echo SSH_NATIVE_PASS')
-            (출력/'ssh.log').write_bytes(결과.stderr)
-            (출력/'ssh-output.txt').write_bytes(결과.stdout)
-            assert 결과.returncode==0 and b'SSH_NATIVE_PASS' in 결과.stdout, (결과.returncode,결과.stdout,결과.stderr)
+            дүн=аюулгүй_бүрхүүл(Тохиргоо['ssh_password'], 'echo SSH_NATIVE_PASS')
+            (Хариу/'ssh.log').write_bytes(дүн.stderr)
+            (Хариу/'ssh-output.txt').write_bytes(дүн.stdout)
+            assert дүн.returncode==0 and b'SSH_NATIVE_PASS' in дүн.stdout, (дүн.returncode,дүн.stdout,дүн.stderr)
             тайлан_утга_ddf2aaf3['checks'].append('OpenSSH password authentication and native shell exec')
-            assert b'cipher: aes128-ctr MAC: hmac-sha2-256' in 결과.stderr, 결과.stderr
+            assert b'cipher: aes128-ctr MAC: hmac-sha2-256' in дүн.stderr, дүн.stderr
             тайлан_утга_ddf2aaf3['checks'].append('Negotiated allowlisted AES-CTR / HMAC-SHA256')
             print('SSH authentication / exec PASS',flush=True)
             time.sleep(.3)
-            결과=аюулгүй_бүрхүүл(Тохиргоо['ssh_password'], 'cd /example/java; java 출력예제; cd /')
-            assert 결과.returncode==0 and 'JAVA 출력: 안녕하세요 😀'.encode() in 결과.stdout,결과.stdout
+            дүн=аюулгүй_бүрхүүл(Тохиргоо['ssh_password'], 'cd /example/java; java 출력예제; cd /')
+            assert дүн.returncode==0 and 'JAVA Хариу: 안녕하세요 😀'.encode() in дүн.stdout,дүн.stdout
             тайлан_утга_ddf2aaf3['checks'].append('SSH executes EL0 Java example with UTF-8 output')
             time.sleep(.3)
-            결과=аюулгүй_бүрхүүл(Тохиргоо['ssh_password'], 'missing_remote_command')
-            assert 결과.returncode==127,결과.returncode
+            дүн=аюулгүй_бүрхүүл(Тохиргоо['ssh_password'], 'missing_remote_command')
+            assert дүн.returncode==127,дүн.returncode
             тайлан_утга_ddf2aaf3['checks'].append('SSH nonzero command exit status')
             time.sleep(.3)
-            결과=аюулгүй_бүрхүүл(Тохиргоо['ssh_password'], 'cat /example/java/창예제.java', ('-o', 'RekeyLimit=1K'))
-            (출력/'ssh-rekey.log').write_bytes(결과.stderr)
-            assert 결과.returncode==0 and 'class 창예제'.encode() in 결과.stdout, (결과.returncode,결과.stdout,결과.stderr)
-            assert 결과.stderr.count(b'SSH2_MSG_NEWKEYS received')>=2, 결과.stderr
+            дүн=аюулгүй_бүрхүүл(Тохиргоо['ssh_password'], 'cat /example/java/창예제.java', ('-o', 'RekeyLimit=1K'))
+            (Хариу/'ssh-rekey.log').write_bytes(дүн.stderr)
+            assert дүн.returncode==0 and 'class 창예제'.encode() in дүн.stdout, (дүн.returncode,дүн.stdout,дүн.stderr)
+            assert дүн.stderr.count(b'SSH2_MSG_NEWKEYS received')>=2, дүн.stderr
             тайлан_утга_ddf2aaf3['checks'].append('OpenSSH rekey during native command output')
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(бүрхүүл_порт),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
@@ -112,7 +112,7 @@ def Ажиллуулах():
                 харилцан_хандах_логик_холболт.stdin.write(b'echo SSH_INTERACTIVE_PASS\r');харилцан_хандах_логик_холболт.stdin.flush();대화읽기(b'\r\nSSH_INTERACTIVE_PASS\r\n')
                 харилцан_хандах_логик_холболт.stdin.write(b'\x04');харилцан_хандах_логик_холболт.stdin.flush();나머지,Алдаа=харилцан_хандах_логик_холболт.communicate(timeout=15)
                 assert харилцан_хандах_логик_холболт.returncode==0 and b'PTY allocation request failed' not in Алдаа,(харилцан_хандах_логик_холболт.returncode,Алдаа)
-                (출력/'ssh-interactive.txt').write_bytes(대화기록+나머지)
+                (Хариу/'ssh-interactive.txt').write_bytes(대화기록+나머지)
             finally:
                 сонгосон_хэсэг_утга.close()
                 if харилцан_хандах_логик_холболт.poll() is None:харилцан_хандах_логик_холболт.kill();харилцан_хандах_логик_холболт.wait()
@@ -139,22 +139,22 @@ def Ажиллуулах():
             тайлан_утга_ddf2aaf3['checks'].append('VNC incorrect password rejected')
             Холбох,төлөв_утга=화면인증(Тохиргоо['vnc_password']);assert төлөв_утга==0
             with Холбох:
-                Холбох.sendall(b'\x01');초기=정확히(Холбох,24);너비,높이=struct.unpack('!HH',초기[:4]);Нэр=정확히(Холбох,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Нэр
+                Холбох.sendall(b'\x01');초기=정확히(Холбох,24);Өргөн,өндөр=struct.unpack('!HH',초기[:4]);Нэр=정확히(Холбох,struct.unpack('!I',초기[20:24])[0])
+                assert (Өргөн,өндөр)==(640,480) and b'jkoros native'==Нэр
                 def 화면(증분=0):
-                    Холбох.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(Холбох,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    зураг_утга_c143fe9e=bytearray(너비*높이*4)
+                    Холбох.sendall(struct.pack('!BBHHHH',3,증분,0,0,Өргөн,өндөр));머리=정확히(Холбох,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    зураг_утга_c143fe9e=bytearray(Өргөн*өндөр*4)
                     for _ in range(수):
-                        х_координат,세로좌표,영역너비,영역높이,арга_горим=struct.unpack('!HHHHi',정확히(Холбох,12));assert арга_горим==0 and х_координат+영역너비<=너비 and 세로좌표+영역높이<=높이
+                        х_координат,세로좌표,영역너비,영역높이,арга_горим=struct.unpack('!HHHHi',정확히(Холбох,12));assert арга_горим==0 and х_координат+영역너비<=Өргөн and 세로좌표+영역높이<=өндөр
                         нягтрал=정확히(Холбох,영역너비*영역높이*4);합계+=len(нягтрал)
-                        for Шугам in range(영역높이):зураг_утга_c143fe9e[((세로좌표+Шугам)*너비+х_координат)*4:((세로좌표+Шугам)*너비+х_координат+영역너비)*4]=нягтрал[Шугам*영역너비*4:(Шугам+1)*영역너비*4]
+                        for Шугам in range(영역높이):зураг_утга_c143fe9e[((세로좌표+Шугам)*Өргөн+х_координат)*4:((세로좌표+Шугам)*Өргөн+х_координат+영역너비)*4]=нягтрал[Шугам*영역너비*4:(Шугам+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(зураг_утга_c143fe9e),'raw','BGRX').save(str(출력/'native-vnc.png'))
+                        Image.frombytes('RGB',(Өргөн,өндөр),bytes(зураг_утга_c143fe9e),'raw','BGRX').save(str(Хариу/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=화면();assert 수>0 and 합계==Өргөн*өндөр*4
                 тайлан_утга_ddf2aaf3['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=화면(1);assert 합계<Өргөн*өндөр*4
                 тайлан_утга_ddf2aaf3['checks'].append('RFB incremental update')
                 처음=len(бичих_мөр_6e8b375a)
                 for тэмдэгт_утга in 'echo VNC_NATIVE_PASS\r':
@@ -179,8 +179,8 @@ def Ажиллуулах():
             үйл_явц_утга.terminate()
             try: үйл_явц_утга.wait(timeout=5)
             except subprocess.TimeoutExpired: үйл_явц_утга.kill();үйл_явц_утга.wait()
-        (출력/'serial.log').write_bytes(бичих_мөр_6e8b375a)
-        (출력/'report.json').write_text(json.dumps(тайлан_утга_ddf2aaf3,ensure_ascii=False,indent=2)+'\n')
+        (Хариу/'serial.log').write_bytes(бичих_мөр_6e8b375a)
+        (Хариу/'report.json').write_text(json.dumps(тайлан_утга_ddf2aaf3,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(тайлан_утга_ddf2aaf3,ensure_ascii=False,indent=2))
 
 

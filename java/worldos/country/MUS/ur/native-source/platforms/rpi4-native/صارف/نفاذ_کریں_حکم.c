@@ -11,3 +11,5 @@ int صارف_ابتدا(int 전달값) {
 }
 void *memset(void *کوائف_پوزیشن_ٹھیک_کریں, int قدر, size_t 항목수) { unsigned char *منزل_مقصود_کوائف = کوائف_پوزیشن_ٹھیک_کریں; while (항목수--) *منزل_مقصود_کوائف++ = قدر; return کوائف_پوزیشن_ٹھیک_کریں; }
 void *memcpy(void *منزل_مقصود_کوائف, const void *سلک_کوائف, size_t 항목수) { unsigned char *첫째값 = منزل_مقصود_کوائف; const unsigned char *둘째값 = سلک_کوائف; while (항목수--) *첫째값++ = *둘째값++; return منزل_مقصود_کوائف; }
+
+extern __typeof__(صارف_ابتدا) user_start __attribute__((alias("صارف_ابتدا")));

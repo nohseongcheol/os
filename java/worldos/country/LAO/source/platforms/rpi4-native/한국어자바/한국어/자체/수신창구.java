@@ -20,8 +20,8 @@ public final class 수신창구 {
         catch (RuntimeException ຂໍ້ຜິດພາດ) { throw 예외변환.ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ(ຂໍ້ຜິດພາດ); }
     }
     public int ຫມາຍເລກພອດ() { return 표준창구.getLocalPort(); }
-    public void 대기시간(int 밀리초) throws ໄອ_ໂອ_ຂໍ້ຍົກເວັ້ນ {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void 대기시간(int ມິນລີວິນາທີ) throws ໄອ_ໂອ_ຂໍ້ຍົກເວັ້ນ {
+        try { 표준창구.setSoTimeout(ມິນລີວິນາທີ);
         } catch (java.io.IOException ຂໍ້ຜິດພາດ) { throw 예외변환.ໄອ_ໂອ(ຂໍ້ຜິດພາດ); }
         catch (RuntimeException ຂໍ້ຜິດພາດ) { throw 예외변환.ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ(ຂໍ້ຜິດພາດ); }
     }

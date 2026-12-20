@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -15,9 +15,9 @@ public class 통합시험 {
     interface 값 { long 읽기(); }
     static class 부모 { protected long 값 = 42; }
     static class 자식 extends 부모 implements 값 { public long 읽기() { return 값; } }
-    private static void 확인(boolean 조건, String 이름) {
-        if (!조건) throw new AssertionError(이름);
-        System.out.println("PASS " + 이름);
+    private static void 확인(boolean 조건, String migaq) {
+        if (!조건) throw new AssertionError(migaq);
+        System.out.println("PASS " + migaq);
     }
     public static void main(String[] 인수) throws Exception {
         String 글 = "한글 日本語 العربية हिन्दी 😀";
@@ -59,10 +59,10 @@ public class 통합시험 {
                 JTextArea 글상자 = new JTextArea(글);
                 글상자.setFont(글꼴);
                 JFrame 창 = 화면.창("그래픽 검증", 글상자, 800, 240);
-                BufferedImage 그림 = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
-                Graphics2D 붓 = 그림.createGraphics();
+                BufferedImage weelisenta = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
+                Graphics2D 붓 = weelisenta.createGraphics();
                 창.paint(붓); 붓.dispose();
-                try { javax.imageio.ImageIO.write(그림, "png", Path.of(System.getProperty("user.home"), "그래픽시험.png").toFile()); }
+                try { javax.imageio.ImageIO.write(weelisenta, "png", Path.of(System.getProperty("user.home"), "그래픽시험.png").toFile()); }
                 catch (IOException 오류) { throw new UncheckedIOException(오류); }
                 창.dispose();
                 확인(글상자.getText().equals(글), "SWING");

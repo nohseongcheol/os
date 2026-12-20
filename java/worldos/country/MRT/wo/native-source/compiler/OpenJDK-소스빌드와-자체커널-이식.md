@@ -34,13 +34,13 @@ python3 compiler/컴파일러.py --target openjdk-build \
 
 `--entry`는 지정하지 않는다. `-o`는 Cosaan_tëralinuy_pàcc 트리 밖의 전용 tabax_kureel 디렉터리다.
 Cosaan_tëralinuy_pàcc·tabax_kureel·부트 JDK 경로에 공백을 허용하지 않는다. 다른 프로젝트의 비어 있지 않은
-디렉터리를 덮어쓰지 않으며, 같은 소스의 관리된 tabax_kureel 디렉터리는 재실행할 수 있다.
+디렉터리를 덮어쓰지 않으며, 같은 소스의 관리된 tabax_kureel 디렉터리는 재실행할 lim 있다.
 
 주요 산출물:
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI daaray_téere
-- `jkoros-openjdk-build.json`: pàcc_xëyma·ndigel·Cosaan_tëralinuy_pàcc 식별 caabiy_teqale_bi_bara_denc·성공/foo_xëyma·ABI 검사
+- `jkoros-openjdk-build.json`: pàcc_xëyma·ndigel·Cosaan_tëralinuy_pàcc 식별 caabiy_teqale_bi_bara_denc·Jaar_na_yoon/foo_xëyma·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 làq_xëyma
 
 실패하면 Génn_jëfekaay 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -91,11 +91,11 @@ python3 compiler/test_openjdk_image.py \
 ```
 
 현재 별도 환경에서 만든 JDK는 **Linux x86_64 musl용**이다. 일반 glibc 호스트에서
-경로만 지정해 실행할 수 없으며, 준비한 musl 환경 또는 일치하는 Linux 환경이 필요하다.
+경로만 지정해 실행할 lim 없으며, 준비한 musl 환경 또는 일치하는 Linux 환경이 필요하다.
 Raspberry Pi용 ARM64 산출물이라고 표시하지 않는다.
 
-준비된 이 작업 공간에서는 다음 단축 명령으로 같은 musl 환경을 사용한다.
-kiy_jariñoo_internet·마운트·PID 네임스페이스를 허용하는 호스트에서 실행하며, `build`는 앞의 고정 Cosaan_tëralinuy_pàcc/전용 환경을 재사용한다. 마운트는 새 네임스페이스 안에서만 생성되고 종료하면 사라진다. 네임스페이스를 사용할 수 없으면 `openjdk_local.py --proot build` 형식의 느린 대체 경로가 있다.
+준비된 이 작업 공간에서는 Bi_ci_topp 단축 명령으로 같은 musl 환경을 사용한다.
+kiy_jariñoo_internet·마운트·PID 네임스페이스를 허용하는 호스트에서 실행하며, `build`는 앞의 고정 Cosaan_tëralinuy_pàcc/전용 환경을 재사용한다. 마운트는 새 네임스페이스 안에서만 생성되고 종료하면 사라진다. 네임스페이스를 사용할 lim 없으면 `openjdk_local.py --proot build` 형식의 느린 대체 경로가 있다.
 
 ```sh
 python3 compiler/openjdk_local.py build
@@ -105,7 +105,7 @@ python3 compiler/openjdk_local.py javac -version
 ```
 
 `/home/user` 아래에서 호출하면 현재 디렉터리를 유지하므로, 한글 소스도 Nàttangoo_xëyma 경로로
-컴파일하고 실행할 수 있다. 예를 들어 앞의 시험에서 생성한 소스를 다시 실행하려면:
+컴파일하고 실행할 lim 있다. 예를 들어 앞의 시험에서 생성한 소스를 다시 실행하려면:
 
 ```sh
 python3 compiler/openjdk_local.py javac -encoding UTF-8 \
@@ -114,9 +114,9 @@ python3 compiler/openjdk_local.py java -Djava.awt.headless=true \
   -cp compiler/build/openjdk-port/smoke 자체빌드시험
 ```
 
-## 기존 ARM64 OpenJDK를 자체 커널에 복사할 수 있는가
+## 기존 ARM64 OpenJDK를 자체 커널에 복사할 lim 있는가
 
-현재는 실행할 수 없다. 저장되어 있는 ARM64 OpenJDK 25의 Soppeekoodi_xëyma 검사 결과는
+현재는 실행할 lim 없다. 저장되어 있는 ARM64 OpenJDK 25의 Soppeekoodi_xëyma 검사 결과는
 [arm64-runtime.json](build/openjdk-port/arm64-runtime.json)에 있다.
 검사 도구는 def_ndigel 파일을 **실행하지 않고** ELF와 동적 sembóol·모듈을 읽는다.
 
@@ -126,7 +126,7 @@ python3 compiler/openjdk_probe.py \
   -o compiler/build/openjdk-port/arm64-runtime.json --require-native
 ```
 
-자체 커널에 직접 적재할 수 없으면 검사 결과를 저장한 woñeeku_xëyma **Génn_jëfekaay 코드 3**을 반환한다.
+자체 커널에 직접 적재할 lim 없으면 검사 결과를 저장한 woñeeku_xëyma **Génn_jëfekaay 코드 3**을 반환한다.
 ELF 호환성 검사는 liteew_mbir xoox_xëyma 로더의 모든 검증을 대체하지 않는다.
 
 | 확인한 anam | ARM64 OpenJDK | 현재 자체 xoox_xëyma |
@@ -144,7 +144,7 @@ liteew_mbir ARM64 이미지의 `libjvm.so`는 19,708,720바이트, `lib/modules`
 [ELF 로더](../platforms/rpi4-native/masin/kiy_jariñoo_internet.c),
 [dëkkuwaay 공간 Tekki_baat_xëyma](../platforms/rpi4-native/masin/kiy_jariñoo_internet.h),
 [RAM bara_denc 구현](../platforms/rpi4-native/Cosaan/fatlekookaay_Fisiye_yi.java),
-[kiy_jariñoo_internet ABI](../platforms/rpi4-native/USER-ABI.md)에서 확인할 수 있다.
+[kiy_jariñoo_internet ABI](../platforms/rpi4-native/USER-ABI.md)에서 확인할 lim 있다.
 큰 내장 프로그램을 커널에 묶는 기존 경로는 RAM bara_denc 업로드 제한을 피하지만,
 OpenJDK에 필요한 dëkkuwaay 공간·스레드·동적 JOKKOO 기능까지 제공하지는 않는다.
 
@@ -154,7 +154,7 @@ bara_denc tolluwaay 제한이나 ELF dayo_xëyma 검사만 풀어도 해결되�
 ## 자체 커널을 유지하면서 이식하는 pàcc_xëyma
 
 커널을 Java로 작성했다는 사실은 이식의 장애가 아니다. 이미 제공하는 EL0 C/C++ 실행처럼
-OpenJDK의 네이티브 VM도 doxalukaay ABI를 갖춘 kiy_jariñoo_internet 프로그램으로 실행할 수 있다.
+OpenJDK의 네이티브 VM도 doxalukaay ABI를 갖춘 kiy_jariñoo_internet 프로그램으로 실행할 lim 있다.
 
 기술적으로는 새 운영체제용 OpenJDK jumtukaay_jël 또는 충분한 Linux kiy_jariñoo_internet ABI 호환 계층을
 구현하는 방식으로 가능하다. 아래는 현재 코드와 liteew_mbir 의존성에 근거한 설계 방향이며,
@@ -164,11 +164,11 @@ OpenJDK의 네이티브 VM도 doxalukaay ABI를 갖춘 kiy_jariñoo_internet 프
    표준 bara_denc/Yeetekaay_ak_Montar 인터페이스, njumte àlluwa_tur·C 런타임·luñu_name sysroot를 구현한다.
 2. **liteew_mbir 네이티브 스레드와 lëkkale**: pthread에 대응하는 스케줄링·TLS·뮤텍스·anam 변수,
    원자 sëfu_xayma_xëyma·fatlekookaay_mbir toftale_xëyma·중단/깨우기, 신호/예외 문맥과 가드 페이지를 제공한다.
-   현재 vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
+   현재 vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 lim 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 daaray_téere·TLS 또는 이식에 맞는 Soppeekoodi_xëyma JOKKOO,
    JVM 네이티브 sembóol 해결, 영속 bara_denc 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
 4. **HotSpot OS jumtukaay_jël**: tabax_kureel 시스템과 `src/hotspot/os`, `os_cpu`에 자체 OS/AArch64 경계를
-   구현한다. 기존 AArch64 ndigel 생성기는 재사용할 수 있지만 OS 종속부를 구현해야 한다.
+   구현한다. 기존 AArch64 ndigel 생성기는 재사용할 lim 있지만 OS 종속부를 구현해야 한다.
    첫 def_ndigel 목표는 `java -Xint -version`과 작은 HelloWorld다.
 5. **maas_xëyma daaray_téere·javac**: java.base의 JNI/bara_denc/네트워크/프로세스 연결과 모듈 적재를
    구현한 woñeeku_xëyma 자체 xoox_xëyma 안에서 `javac Hello.java`, `java Hello`를 확인한다.

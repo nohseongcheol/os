@@ -84,7 +84,7 @@ def Kjør_2():
             Tekst = Shell('./인사.jar 세상')
             assert 'JAR Utfør_kommando: 세상' in Tekst and 'exit 0' in Tekst, Tekst
             validering_rapport['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct data { int nummer; double 비율; };\nint SUMMER_VERDI(int n) { return n ? n + SUMMER_VERDI(n-1) : 0; }\nint main(void) { struct data VERDI = {SUMMER_VERDI(10), 1.25}; if (VERDI.nummer != 55 || VERDI.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = åpen_Fil("cc.txt", lese_og_skrive | 없으면만들기 | avkorte_Innhold, 0600); if (문서 < 0) return 1; skrive_Fil_data(문서, 인사, sizeof(인사)-1); Lukk_Fil(문서); skrive_Fil_data(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct data { int nummer; double 비율; };\nint SUMMER_VERDI(int n) { return n ? n + SUMMER_VERDI(n-1) : 0; }\nint main(void) { struct data VERDI = {SUMMER_VERDI(10), 1.25}; if (VERDI.nummer != 55 || VERDI.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int dokumentasjon = åpen_Fil("cc.txt", lese_og_skrive | 없으면만들기 | avkorte_Innhold, 0600); if (dokumentasjon < 0) return 1; skrive_Fil_data(dokumentasjon, 인사, sizeof(인사)-1); Lukk_Fil(dokumentasjon); skrive_Fil_data(1, 인사, sizeof(인사)-1); return 0; }\n'
             filoverføring_kontakt.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             Tekst = Shell('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in Tekst and 'exit 0' in Tekst, Tekst
             Tekst = Shell('run 한글.elf'); assert 'CC NATIVE PASS' in Tekst and 'exit 0' in Tekst, Tekst
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] KILDE = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<KILDE.length;i++) if (Koble_til.getInputStream().read() != (KILDE[i]&255)) throw new RuntimeException("TCP mismatch");
  Koble_til.close();
- DatagramSocket deltaker = norsk.eget.통신.Åpne(0); norsk.eget.통신.TIMEOUT(deltaker, 500);
- norsk.eget.통신.sende(deltaker, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!norsk.eget.통신.motta(deltaker).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket deltaker = norsk.eget.kommunikasjon.Åpne(0); norsk.eget.kommunikasjon.TIMEOUT(deltaker, 500);
+ norsk.eget.kommunikasjon.sende(deltaker, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!norsk.eget.kommunikasjon.motta(deltaker).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  deltaker.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(speile_rot/'build/java-library/classes'),'-d',str(KR_data),str(netto_kilde)])

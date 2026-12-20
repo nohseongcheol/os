@@ -39,8 +39,8 @@ extern "C" {
 #endif
 int 통신종단점만들기(int 주소갈래, int 통신방식, int 전송규약);
 int 통신주소묶기(int 종단, const struct 통신주소 *주소, 통신주소길이형 길이);
-intptr_t 자료전문보내기(int 종단, const void *자료, size_t 개수, int 선택, const struct 통신주소 *주소, 통신주소길이형 길이);
-intptr_t 자료전문받기(int 종단, void *자료, size_t 개수, int 선택, struct 통신주소 *주소, 통신주소길이형 *길이);
+intptr_t 자료전문보내기(int 종단, const void *자료, size_t 개수, int disoluele, const struct 통신주소 *주소, 통신주소길이형 길이);
+intptr_t 자료전문받기(int 종단, void *자료, size_t 개수, int disoluele, struct 통신주소 *주소, 통신주소길이형 *길이);
 int 통신주소읽기(int 종단, struct 통신주소 *주소, 통신주소길이형 *길이);
 int 통신연결하기(int 종단, const struct 통신주소 *주소, 통신주소길이형 길이);
 int 통신연결기다리기(int 종단, int 대기수);

@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* 한국어 자료형은 макрос_мән 별칭이 아닌 독립된 구조체다.
- * мекенжай(住所)는 도착할 곳, 갈래는 мекенжай операциялық_жүйе_мән, 전문(電文)은 경계 있는 통신 자료다. */
+ * мекенжай(住所)는 도착할 곳, 갈래는 мекенжай операциялық_жүйе_мән, 전문(電文)은 경계 있는 Байланыс 자료다. */
 enum желі_тұрақты_мән {
     бұлт_топ = 2, ағым_желі = 1, 전문통신 = 2,
     ағым_транспорт_протоколы = 6, 전문전송규약 = 17,
@@ -46,14 +46,14 @@ int қосу_желі(int қатысушы, const struct 통신주소 *меке�
 int 통신연결기다리기(int қатысушы, int 대기수);
 int қабылдау_желілік_байланыс(int қатысушы, struct 통신주소 *мекенжай, 통신주소길이형 *ұзындық_мән);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
+int pk_connect(int fd, const struct pk_sockaddr *мекенжай, pk_socklen_t ұзындық_мән);
 int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_accept(int fd, struct pk_sockaddr *мекенжай, pk_socklen_t *ұзындық_мән);
+int pk_socket(int мекенжай_топ, int type, int аудару_протокол);
+int pk_bind(int fd, const struct pk_sockaddr *мекенжай, pk_socklen_t ұзындық_мән);
+intptr_t pk_sendto(int fd, const void *деректер, size_t count, int Баптаулар, const struct pk_sockaddr *мекенжай, pk_socklen_t ұзындық_мән);
+intptr_t pk_recvfrom(int fd, void *деректер, size_t count, int Баптаулар, struct pk_sockaddr *мекенжай, pk_socklen_t *ұзындық_мән);
+int pk_getsockname(int fd, struct pk_sockaddr *мекенжай, pk_socklen_t *ұзындық_мән);
 #ifdef __cplusplus
 }
 #endif

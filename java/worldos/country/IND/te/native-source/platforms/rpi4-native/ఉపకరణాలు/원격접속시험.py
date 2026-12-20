@@ -22,12 +22,12 @@ def నడుపుము():
     పార్సర్_48ee4b1b.add_argument('--kernel', type=Path, default=ప్రొజెక్ట్_మూలం / 'build/kernel8.img')
     పార్సర్_48ee4b1b.add_argument('--access', type=Path, default=ప్రొజెక్ట్_మూలం / 'build/remote/access.json')
     పార్సర్_48ee4b1b.add_argument('--output', type=Path, default=ప్రొజెక్ట్_మూలం / 'build/verification/native-remote')
-    인수 = పార్సర్_48ee4b1b.parse_args()
-    అవుట్పుట్ = 인수.output
+    వాదనలు = పార్సర్_48ee4b1b.parse_args()
+    అవుట్పుట్ = వాదనలు.output
     అవుట్పుట్.mkdir(parents=True, exist_ok=True)
-    అమరికలు = json.loads(인수.access.read_text())
+    అమరికలు = json.loads(వాదనలు.access.read_text())
     నివేదిక_మూల్యం = {'passed': False, 'physical_board_tested': False, 'linux_loaded': False,
-          'kernel_sha256': hashlib.sha256(인수.kernel.read_bytes()).hexdigest(), 'checks': []}
+          'kernel_sha256': hashlib.sha256(వాదనలు.kernel.read_bytes()).hexdigest(), 'checks': []}
     def ఖాళీ_పోర్టు():
         with socket.socket() as కనెక్టుచేయి:
             కనెక్టుచేయి.bind(('127.0.0.5', 0))
@@ -39,7 +39,7 @@ def నడుపుము():
         with tempfile.TemporaryDirectory(prefix='jkoros-remote-') as 임시, నెట్_వర్క్_బ్రిడ్జ్(ఫైలు_పోర్టు,
                 ['tcp:{}:22'.format(షెల్_పోర్టు), 'tcp:{}:5900'.format(화면포트)], హోస్ట్_ఇమెయిల్='127.0.0.5') as బ్రిడ్జ్_మూల్యం:
             실행인수 = ఆదేశము()
-            실행인수[실행인수.index('-kernel') + 1] = str(인수.kernel.resolve())
+            실행인수[실행인수.index('-kernel') + 1] = str(వాదనలు.kernel.resolve())
             విధానం_మూల్యం = subprocess.Popen(실행인수 + ['-display','none','-monitor','none','-serial','stdio'] + బ్రిడ్జ్_మూల్యం.전달인수(),
                     stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             def 수집():
@@ -59,14 +59,14 @@ def నడుపుము():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            పరిసరం = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def సురక్షితం_షెల్(అనుమతిపదం_మూల్యం, సూచన_మూల్యం, 추가=()):
-                환경['JKOROS_TEST_PASSWORD']=అనుమతిపదం_మూల్యం
-                인수=['ssh','-v']+list(추가)+['-p',str(షెల్_పోర్టు),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
+                పరిసరం['JKOROS_TEST_PASSWORD']=అనుమతిపదం_మూల్యం
+                వాదనలు=['ssh','-v']+list(추가)+['-p',str(షెల్_పోర్టు),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',సూచన_మూల్యం]
-                ప్రమాణం=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                ప్రమాణం=subprocess.run(వాదనలు,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                                    env=పరిసరం,start_new_session=True,timeout=50)
                 return ప్రమాణం
             ప్రమాణం=సురక్షితం_షెల్('!' + అమరికలు['ssh_password'], 'echo SHOULD_NOT_RUN')
             (అవుట్పుట్/'ssh-rejected.log').write_bytes(ప్రమాణం.stderr)
@@ -98,7 +98,7 @@ def నడుపుము():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(షెల్_పోర్టు),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            పరస్పర_సెషన్=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            పరస్పర_సెషన్=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=పరిసరం,start_new_session=True,bufsize=0)
             대화기록=bytearray();ఎంపిక_మూల్యం=selectors.DefaultSelector();ఎంపిక_మూల్యం.register(పరస్పర_సెషన్.stdout,selectors.EVENT_READ)
             def 대화읽기(చూపించు_మూల్యం):
                 마감=time.monotonic()+30
@@ -139,22 +139,22 @@ def నడుపుము():
             నివేదిక_మూల్యం['checks'].append('VNC incorrect password rejected')
             కనెక్టుచేయి,స్థితి_మూల్యం=화면인증(అమరికలు['vnc_password']);assert స్థితి_మూల్యం==0
             with కనెక్టుచేయి:
-                కనెక్టుచేయి.sendall(b'\x01');초기=정확히(కనెక్టుచేయి,24);너비,높이=struct.unpack('!HH',초기[:4]);పేరు=정확히(కనెక్టుచేయి,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==పేరు
-                def 화면(증분=0):
-                    కనెక్టుచేయి.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(కనెక్టుచేయి,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    రేఖాచిత్రణ_మూల్యం=bytearray(너비*높이*4)
+                కనెక్టుచేయి.sendall(b'\x01');초기=정확히(కనెక్టుచేయి,24);వెడల్పు,ఎత్తు=struct.unpack('!HH',초기[:4]);పేరు=정확히(కనెక్టుచేయి,struct.unpack('!I',초기[20:24])[0])
+                assert (వెడల్పు,ఎత్తు)==(640,480) and b'jkoros native'==పేరు
+                def తెర(증분=0):
+                    కనెక్టుచేయి.sendall(struct.pack('!BBHHHH',3,증분,0,0,వెడల్పు,ఎత్తు));머리=정확히(కనెక్టుచేయి,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    రేఖాచిత్రణ_మూల్యం=bytearray(వెడల్పు*ఎత్తు*4)
                     for _ in range(수):
-                        x_నిర్దేశాంకం,Y_బటన్_సమన్వయపరుచు,영역너비,영역높이,విధానం_మోడ్_3f5e5497=struct.unpack('!HHHHi',정확히(కనెక్టుచేయి,12));assert విధానం_మోడ్_3f5e5497==0 and x_నిర్దేశాంకం+영역너비<=너비 and Y_బటన్_సమన్వయపరుచు+영역높이<=높이
+                        x_నిర్దేశాంకం,Y_బటన్_సమన్వయపరుచు,영역너비,영역높이,విధానం_మోడ్_3f5e5497=struct.unpack('!HHHHi',정확히(కనెక్టుచేయి,12));assert విధానం_మోడ్_3f5e5497==0 and x_నిర్దేశాంకం+영역너비<=వెడల్పు and Y_బటన్_సమన్వయపరుచు+영역높이<=ఎత్తు
                         పెల్=정확히(కనెక్టుచేయి,영역너비*영역높이*4);합계+=len(పెల్)
-                        for పంక్తి in range(영역높이):రేఖాచిత్రణ_మూల్యం[((Y_బటన్_సమన్వయపరుచు+పంక్తి)*너비+x_నిర్దేశాంకం)*4:((Y_బటన్_సమన్వయపరుచు+పంక్తి)*너비+x_నిర్దేశాంకం+영역너비)*4]=పెల్[పంక్తి*영역너비*4:(పంక్తి+1)*영역너비*4]
+                        for పంక్తి in range(영역높이):రేఖాచిత్రణ_మూల్యం[((Y_బటన్_సమన్వయపరుచు+పంక్తి)*వెడల్పు+x_నిర్దేశాంకం)*4:((Y_బటన్_సమన్వయపరుచు+పంక్తి)*వెడల్పు+x_నిర్దేశాంకం+영역너비)*4]=పెల్[పంక్తి*영역너비*4:(పంక్తి+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(రేఖాచిత్రణ_మూల్యం),'raw','BGRX').save(str(అవుట్పుట్/'native-vnc.png'))
+                        Image.frombytes('RGB',(వెడల్పు,ఎత్తు),bytes(రేఖాచిత్రణ_మూల్యం),'raw','BGRX').save(str(అవుట్పుట్/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=తెర();assert 수>0 and 합계==వెడల్పు*ఎత్తు*4
                 నివేదిక_మూల్యం['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=తెర(1);assert 합계<వెడల్పు*ఎత్తు*4
                 నివేదిక_మూల్యం['checks'].append('RFB incremental update')
                 처음=len(లాగ్_వరుస)
                 for అక్షరం_మూల్యం in 'echo VNC_NATIVE_PASS\r':

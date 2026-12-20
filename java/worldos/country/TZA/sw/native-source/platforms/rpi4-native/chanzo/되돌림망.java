@@ -22,9 +22,9 @@ public final class 되돌림망 {
     }
     static int 임시창구() {
         for (int 시도 = 0; 시도 < 16; 시도++) {
-            int 후보 = 다음창구++;
+            int mwaniaji = 다음창구++;
             if (다음창구 > 65535) 다음창구 = 49152;
-            if (!겹침(후보)) return 후보;
+            if (!겹침(mwaniaji)) return mwaniaji;
         }
         return -98;
     }
@@ -59,11 +59,11 @@ public final class 되돌림망 {
         if (창구번호 < 1 || 창구번호 > 65535) return -22;
         if (panga_ukubwa < 0 || panga_ukubwa > 512) return -90;
         if (kituo_thamani[Sloti_ingizo] == 0) {
-            int 결과 = 묶기(kielezo, 0x7f000001, 0);
-            if (결과 < 0) return 결과;
+            int tokeo = 묶기(kielezo, 0x7f000001, 0);
+            if (tokeo < 0) return tokeo;
         }
         int fikio_thamani = -1;
-        for (int 후보 = 0; 후보 < 8; 후보++) if (사용[후보] != 0 && kituo_thamani[후보] == 창구번호) fikio_thamani = 후보;
+        for (int mwaniaji = 0; mwaniaji < 8; mwaniaji++) if (사용[mwaniaji] != 0 && kituo_thamani[mwaniaji] == 창구번호) fikio_thamani = mwaniaji;
         if (fikio_thamani < 0) return -111;
         if (개수[fikio_thamani] == 4) return -11;
         int 자리 = fikio_thamani * 4 + (mbele_thamani[fikio_thamani] + 개수[fikio_thamani]) % 4;

@@ -12,7 +12,7 @@ public final class Gestione_pagine {
     private static final class pagina_VALORE {
         private byte[] dati = new byte[dimensioni_della_pagina];
         private int fonti_CONTA_NUMERI = 1;
-        private boolean 쓰기가능 = true;
+        private boolean scritturaConsentita = true;
         private boolean copia_su_scrittura;
     }
 
@@ -20,32 +20,32 @@ public final class Gestione_pagine {
         private final Map<Integer, pagina_VALORE> pagina_tabella = new HashMap<Integer, pagina_VALORE>();
     }
 
-    public spazio_indirizzi 새주소공간() {
+    public spazio_indirizzi nuovoSpazioDiIndirizzamento() {
         return new spazio_indirizzi();
     }
 
-    public void MAP_pagina(spazio_indirizzi e_mail_area, int indirizzo_virtuale, boolean 쓰기가능) {
+    public void MAP_pagina(spazio_indirizzi e_mail_area, int indirizzo_virtuale, boolean scritturaConsentita) {
         int INDICE = pagina_numero(indirizzo_virtuale);
-        pagina_VALORE 새쪽 = new pagina_VALORE();
-        새쪽.쓰기가능 = 쓰기가능;
-        e_mail_area.pagina_tabella.put(Integer.valueOf(INDICE), 새쪽);
+        pagina_VALORE nuovaPagina = new pagina_VALORE();
+        nuovaPagina.scritturaConsentita = scritturaConsentita;
+        e_mail_area.pagina_tabella.put(Integer.valueOf(INDICE), nuovaPagina);
     }
 
-    public spazio_indirizzi clone_copia_su_scrittura(spazio_indirizzi 원본) {
-        spazio_indirizzi 복제본 = new spazio_indirizzi();
-        for (Map.Entry<Integer, pagina_VALORE> voce_VALORE : 원본.pagina_tabella.entrySet()) {
+    public spazio_indirizzi clone_copia_su_scrittura(spazio_indirizzi originale) {
+        spazio_indirizzi valoreClonato = new spazio_indirizzi();
+        for (Map.Entry<Integer, pagina_VALORE> voce_VALORE : originale.pagina_tabella.entrySet()) {
             pagina_VALORE Condiviso_pagina = voce_VALORE.getValue();
             Condiviso_pagina.fonti_CONTA_NUMERI++;
-            if (Condiviso_pagina.쓰기가능) {
-                Condiviso_pagina.쓰기가능 = false;
+            if (Condiviso_pagina.scritturaConsentita) {
+                Condiviso_pagina.scritturaConsentita = false;
                 Condiviso_pagina.copia_su_scrittura = true;
             }
-            복제본.pagina_tabella.put(voce_VALORE.getKey(), Condiviso_pagina);
+            valoreClonato.pagina_tabella.put(voce_VALORE.getKey(), Condiviso_pagina);
         }
-        return 복제본;
+        return valoreClonato;
     }
 
-    public byte 바이트읽기(spazio_indirizzi e_mail_area, int indirizzo_virtuale) {
+    public byte leggiValoreDelByte(spazio_indirizzi e_mail_area, int indirizzo_virtuale) {
         pagina_VALORE target = TROVA_pagina(e_mail_area, indirizzo_virtuale);
         return target.dati[Math.floorMod(indirizzo_virtuale, dimensioni_della_pagina)];
     }
@@ -53,7 +53,7 @@ public final class Gestione_pagine {
     public void scrivere_byte_VALORE(spazio_indirizzi e_mail_area, int indirizzo_virtuale, byte VALORE) {
         int INDICE = pagina_numero(indirizzo_virtuale);
         pagina_VALORE target = TROVA_pagina(e_mail_area, indirizzo_virtuale);
-        if (!target.쓰기가능) {
+        if (!target.scritturaConsentita) {
             if (!target.copia_su_scrittura) {
                 throw new IllegalStateException("Lettura 전용 쪽입니다.");
             }
@@ -73,7 +73,7 @@ public final class Gestione_pagine {
             if (target.copia_su_scrittura) {
                 Crea_escludi_pagina(e_mail_area, INDICE, target);
             } else {
-                target.쓰기가능 = true;
+                target.scritturaConsentita = true;
             }
         }
     }
@@ -87,7 +87,7 @@ public final class Gestione_pagine {
     private pagina_VALORE Crea_escludi_pagina(spazio_indirizzi e_mail_area, int INDICE, pagina_VALORE Condiviso_pagina) {
         pagina_VALORE escludi_pagina = new pagina_VALORE();
         escludi_pagina.dati = Arrays.copyOf(Condiviso_pagina.dati, Condiviso_pagina.dati.length);
-        escludi_pagina.쓰기가능 = true;
+        escludi_pagina.scritturaConsentita = true;
         escludi_pagina.copia_su_scrittura = false;
         Condiviso_pagina.fonti_CONTA_NUMERI--;
         e_mail_area.pagina_tabella.put(Integer.valueOf(INDICE), escludi_pagina);

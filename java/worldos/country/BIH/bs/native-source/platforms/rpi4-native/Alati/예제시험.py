@@ -16,7 +16,7 @@ from 예제되돌림서버 import 되돌림서버
 from Izvrši_komanda import projicirati_koijen
 
 
-def test_언어(Jezik,되돌림서버항목,mjera_podaci):
+def test_Jezik(Jezik,되돌림서버항목,mjera_podaci):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));fajl_prijenos_broj_priključka=임시자원.getsockname()[1]
     proces=subprocess.Popen(['python3',str(projicirati_koijen/'Alati/Izvrši_komanda.py'),'--desktop','--network','--port','0','--ftp-port',str(fajl_prijenos_broj_priključka)],
@@ -107,13 +107,13 @@ def test_언어(Jezik,되돌림서버항목,mjera_podaci):
         elif Jezik=='c':
             for Naziv,전달값,예상결과 in [('Ispis','', 'C Ispis: 안녕하세요 😀'),('Fajl','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.UDP_port),'C 네트워크 potvrditi: UDP 한글')]:
-                Izvrši_komanda('cc '+Naziv+'예제.c -o Izvrši_komanda','Compiled native ARM64 ELF:')
+                Izvrši_komanda('cc '+Naziv+'Primjeri.c -o Izvrši_komanda','Compiled native ARM64 ELF:')
                 Izvrši_komanda('./Izvrši_komanda'+전달값,예상결과)
             Izvrši_komanda('cc 그래픽예제.c -o Izvrši_komanda','Compiled native ARM64 ELF:');grafika_komanda='./Izvrši_komanda'
         else:
             for Naziv,전달값,예상결과 in [('Ispis','','PYTHON Ispis: 안녕하세요 😀'),('Fajl','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.UDP_port),'PYTHON 네트워크 potvrditi: UDP 한글')]:
-                Izvrši_komanda('python '+Naziv+'예제.py'+전달값,예상결과)
+                Izvrši_komanda('python '+Naziv+'Primjeri.py'+전달값,예상결과)
             grafika_komanda='python 그래픽예제.py'
         START_ucrtavanje=START_Pomak(grafika_komanda)
         Tekst=수신하기('그림을 확인한 ZAD_VALUE Enter를 누르세요.\r\n'.encode(),START_ucrtavanje)
@@ -130,7 +130,7 @@ def test_언어(Jezik,되돌림서버항목,mjera_podaci):
         assert 'exit 0' in 수신하기(b'jkoros-native> ',START_ucrtavanje)
         if Jezik=='java':
             START_prozor=START_Pomak('java 창예제')
-            수신하기('GUI 예제 Pripremiti: 창예제'.encode(),START_prozor)
+            수신하기('GUI Primjeri Pripremiti: 창예제'.encode(),START_prozor)
             def klik_VALUE(가로,Vertikalno_položaj):
                 for dugme in (1,0):klijent.sendall(struct.pack('>BBHH',5,dugme,가로,Vertikalno_položaj))
             time.sleep(.3)
@@ -176,7 +176,7 @@ def Pokreni():
     try:
         with 되돌림서버() as 되돌림서버항목:
             for Jezik in ('java','c','python'):
-                test_언어(Jezik,되돌림서버항목,mjera_podaci);provjera_izvještaj['languages'].append(Jezik)
+                test_Jezik(Jezik,되돌림서버항목,mjera_podaci);provjera_izvještaj['languages'].append(Jezik)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert 되돌림서버항목.수신됨==[(oblast_VALUE,podaci.encode()) for oblast_VALUE,podaci in 예상결과],되돌림서버항목.수신됨
             provjera_izvještaj['host_network_payloads']=[{'protocol':oblast_VALUE,'text':podaci.decode()} for oblast_VALUE,podaci in 되돌림서버항목.수신됨]

@@ -25,7 +25,7 @@ def exekutatu_komando():
     # sortu AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Konektatu 이름만 유지한다.
     머리 = ['/* Euskara iturburu_zuhaitz 이름과 기존 gailu Konektatu kasu_balio. 자동 sortu: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
-    머리 += ['#define '+새이름+' '+옛이름 for 옛이름,새이름 in sorted(konexio_taula.items())]
+    머리 += ['#define '+Izen_berria+' '+옛이름 for 옛이름,Izen_berria in sorted(konexio_taula.items())]
     머리 += ['#endif','']
     (Project_erro/'명명/기계연결이름.h').write_text('\n'.join(머리))
     Aldaketak_Zerrenda = defaultdict(dict)
@@ -36,12 +36,12 @@ def exekutatu_komando():
     ez_ikusi_egin_balio = []
     for Fitxategia,aldatu_balio in Aldaketak_Zerrenda.items():
         Bide_izena = Path(Fitxategia); 원본 = Bide_izena.read_bytes(); datuak = 원본
-        for Geruzak_balio,(옛이름,새이름) in sorted(aldatu_balio.items(),reverse=True):
+        for Geruzak_balio,(옛이름,Izen_berria) in sorted(aldatu_balio.items(),reverse=True):
             끝 = Geruzak_balio+len(옛이름.encode())
             if 원본[Geruzak_balio:끝] != 옛이름.encode():
                 ez_ikusi_egin_balio.append((str(Bide_izena.relative_to(Project_erro)),Geruzak_balio,옛이름));continue
-            datuak = datuak[:Geruzak_balio]+새이름.encode()+datuak[끝:]
-            LOG_marka.append('{}\t{}\t{}\t{}'.format(Bide_izena.relative_to(Project_erro),Geruzak_balio,옛이름,새이름))
+            datuak = datuak[:Geruzak_balio]+Izen_berria.encode()+datuak[끝:]
+            LOG_marka.append('{}\t{}\t{}\t{}'.format(Bide_izena.relative_to(Project_erro),Geruzak_balio,옛이름,Izen_berria))
         Bide_izena.write_bytes(datuak)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')

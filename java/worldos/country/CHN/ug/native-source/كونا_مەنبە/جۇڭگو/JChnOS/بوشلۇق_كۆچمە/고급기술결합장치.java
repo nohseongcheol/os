@@ -34,7 +34,7 @@ public final class 고급기술결합장치 {
         System.arraycopy(쓸자료, 0, مەلۇمات, بۆلۈم_ئىندېكس * بۆلۈم_ئۆزگەرتمەك, بۆلۈم_ئۆزگەرتمەك);
     }
 
-    public void 지우기() {
+    public void ئۆچۈر() {
         if (ئوقۇشقىلا_بولىدىغان_قىممىتى) {
             throw new IllegalStateException("ئوقۇ 전용 장치입니다.");
         }

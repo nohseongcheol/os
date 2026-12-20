@@ -42,12 +42,12 @@ def 준비(प्रोजेक्ट_करें_मूल=प्रोजे
     try:
         화면암호 = आँकड़े['vnc_password'].encode('ascii')
     except UnicodeEncodeError:
-        raise SystemExit('access.json: vnc_password는 VNC 클라이언트 호환을 위해 ASCII 문자로 작성하세요. 길이 제한은 없습니다.')
+        raise SystemExit('access.json: vnc_password는 VNC 클라이언트 호환을 위해 ASCII 문자로 작성하세요. लंबाई 제한은 없습니다.')
     # RFB 3.8 VNC Authentication (RFC 6143, 7.2.2): truncate or zero-pad.
     # The native DES code must always receive exactly eight bytes, even for "".
     화면열쇠 = 화면암호[:8].ljust(8, b'\0')
     def सरणी_मान(नाम, मान):
-        return 'static const unsigned char '+नाम+'[] = {'+','.join(str(수) for 수 in मान)+'};\n'
+        return 'static const unsigned char '+नाम+'[] = {'+','.join(str(संख्या) for संख्या in मान)+'};\n'
     머리 = सरणी_मान('उपकरण_कुंजी', कुंजी_मान.read_bytes())
     머리 += सरणी_मान('शेल_पासवर्ड_सारांश', hashlib.sha256(शेल_पासवर्ड).digest())
     머리 += सरणी_मान('화면암호', 화면열쇠)

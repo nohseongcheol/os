@@ -58,7 +58,7 @@ SSH/VNC를 위한 password_VALUE 라이브러리를 넣은 상태도 HTTPS 구�
   interattiv 입력/스트리밍 → permess_VALUE 제한·kkanċella_operazzjoni → 재부팅 후 Settings/세션 보존을 각각 attwali_data 게스트에서 확인한다.
 - host AQBAD: 게스트에서 요청 입력 → host Codex Proċess_VALUE_entrata → 게스트 fajl bidel_VALUE vverifika →
   게스트 javac/cc eżegwixxa_kmand → miżura 표시를 처음부터 끝까지 검증한다.
-- COSL 상업 조건을 유지하려면 새로 도입하는 런타임/통신 라이브러리의 라이선스와
+- COSL 상업 조건을 유지하려면 새로 도입하는 런타임/komunikazzjoni 라이브러리의 라이선스와
   Codex 배포 버전의 제3자 고지를 검토한다. 외부 구성요소를 일괄 COSL로 재라이선스하지 않는다.
 
 ## 공식 문서

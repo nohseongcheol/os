@@ -92,3 +92,5 @@ int pengguna_Mulai(int 미사용값) {
     }
     mp_deinit(); return Status_VALUE;
 }
+
+extern __typeof__(pengguna_Mulai) user_start __attribute__((alias("pengguna_Mulai")));

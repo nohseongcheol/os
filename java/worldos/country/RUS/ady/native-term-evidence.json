@@ -38,5 +38,510 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "높이": "Икӏыхьагъэ",
+      "도구": "Ӏэмэ_псымэхэр",
+      "둘": "тӏу",
+      "언어": "Бзэ",
+      "이름": "цӏэ",
+      "첫째": "апэрэ",
+      "하나": "зы",
+      "가운데": "гузэгу",
+      "계층": "пцум",
+      "그림": "сурэт",
+      "기계": "макинэ",
+      "나라": "къэрал",
+      "너비": "бгъуагъэ",
+      "넷째": "яплӀэнэрэ",
+      "다섯째": "ятфэнэрэ",
+      "단계": "теуцогъу",
+      "단어": "гущыӏэ",
+      "둘째": "ятӀонэрэ",
+      "뜻": "мэхьанэ",
+      "모양": "шъыкӏэ",
+      "방향": "пакӏэ",
+      "사각형": "зэпэзэдакъ",
+      "색": "шъо",
+      "셋째": "ящэнэрэ",
+      "소유자": "бысым",
+      "수": "номер",
+      "시간": "уахътэ",
+      "예제": "шапхъэ",
+      "위치": "еры",
+      "조각": "къутаф",
+      "종류": "лӏакъо",
+      "좌표": "чӏытхъыцэхэр",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_гущыӏэ",
+      "test_언어": "test_Бзэ",
+      "계속": "Лъыгъэкӏуат",
+      "내려받기": "Къытех",
+      "다음": "Лъыкӏотэн",
+      "닫기": "Фэшӏ",
+      "도움말": "Ӏэпыӏэ",
+      "뒤로": "Зэкӏэкӏон",
+      "설정": "Тегъэпсыхьанхэр",
+      "성공": "Гъэхъагъэ",
+      "저장": "Гъэпыт",
+      "크기": "Инагъэр",
+      "판번호": "Версийон"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "гузэгу",
+      "wikt-native/West Circassian"
+    ],
+    "계속": [
+      "Лъыгъэкӏуат",
+      "commonvoice/ady/pages/contribute/common.ftl#continue"
+    ],
+    "계층": [
+      "пцум",
+      "wikt-native/West Circassian"
+    ],
+    "그림": [
+      "сурэт",
+      "wikt-native/West Circassian",
+      {
+        "entry_language": "West Circassian",
+        "form": "صُورَة",
+        "language": "ar",
+        "relation": "derived"
+      }
+    ],
+    "기계": [
+      "макинэ",
+      "wikt-native/West Circassian",
+      {
+        "entry_language": "West Circassian",
+        "form": "makine",
+        "language": "tr",
+        "relation": "borrowed"
+      }
+    ],
+    "나라": [
+      "къэрал",
+      "wikt-native/West Circassian"
+    ],
+    "내려받기": [
+      "Къытех",
+      "commonvoice/ady/pages/datasets.ftl#download"
+    ],
+    "너비": [
+      "бгъуагъэ",
+      "wikt-native/West Circassian"
+    ],
+    "넷째": [
+      "яплӀэнэрэ",
+      "number-tables/adyghe.htm"
+    ],
+    "높이": [
+      "Икӏыхьагъэ",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "ятфэнэрэ",
+      "number-tables/adyghe.htm"
+    ],
+    "다음": [
+      "Лъыкӏотэн",
+      "commonvoice/ady/pages/demo.ftl#card-button-next"
+    ],
+    "단계": [
+      "теуцогъу",
+      "wikt-native/West Circassian"
+    ],
+    "단어": [
+      "гущыӏэ",
+      "wikt-native/West Circassian"
+    ],
+    "닫기": [
+      "Фэшӏ",
+      "commonvoice/ady/pages/profile/info.ftl#profile-close"
+    ],
+    "도구": [
+      "Ӏэмэ-псымэхэр",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "Ӏэпыӏэ",
+      "commonvoice/ady/pages/common.ftl#help"
+    ],
+    "둘": [
+      "тӏу",
+      "wikt/two",
+      {
+        "entry_language_code": "ady",
+        "form": "*tʷʼə",
+        "language": "cau-cir-pro",
+        "relation": "derived"
+      }
+    ],
+    "둘째": [
+      "ятӀонэрэ",
+      "number-tables/adyghe.htm"
+    ],
+    "뒤로": [
+      "Зэкӏэкӏон",
+      "commonvoice/ady/pages/demo.ftl#card-button-back"
+    ],
+    "뜻": [
+      "мэхьанэ",
+      "wikt-native/West Circassian",
+      {
+        "entry_language": "West Circassian",
+        "form": "مَعْنًى",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "모양": [
+      "шъыкӏэ",
+      "wikt-native/West Circassian"
+    ],
+    "방향": [
+      "пакӏэ",
+      "wikt-native/West Circassian"
+    ],
+    "사각형": [
+      "зэпэзэдакъ",
+      "wikt-native/West Circassian"
+    ],
+    "색": [
+      "шъо",
+      "wikt-native/West Circassian",
+      {
+        "entry_language": "West Circassian",
+        "form": "*ɕʷa",
+        "language": "cau-cir-pro",
+        "relation": "inherited"
+      }
+    ],
+    "설정": [
+      "Тегъэпсыхьанхэр",
+      "commonvoice/ady/pages/profile/info.ftl#settings"
+    ],
+    "성공": [
+      "Гъэхъагъэ",
+      "commonvoice/ady/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "ящэнэрэ",
+      "number-tables/adyghe.htm"
+    ],
+    "소유자": [
+      "бысым",
+      "wikt-native/West Circassian",
+      {
+        "entry_language": "West Circassian",
+        "form": "фысым",
+        "language": "os",
+        "relation": "borrowed"
+      }
+    ],
+    "수": [
+      "номер",
+      "plm/37301377/ady-000"
+    ],
+    "시간": [
+      "уахътэ",
+      "plm/28534963/ady-000",
+      {
+        "entry_language_code": "ady",
+        "form": "وَقْت",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "언어": [
+      "Бзэ",
+      "mw/pagelang-language"
+    ],
+    "예제": [
+      "шапхъэ",
+      "wikt-native/West Circassian"
+    ],
+    "위치": [
+      "еры",
+      "plm/30771452/ady-000"
+    ],
+    "이름": [
+      "цӏэ",
+      "wikt/name"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Гъэпыт",
+      "commonvoice/ady/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "조각": [
+      "къутаф",
+      "wikt-native/West Circassian"
+    ],
+    "종류": [
+      "лӏакъо",
+      "wikt-native/West Circassian"
+    ],
+    "좌표": [
+      "чӏытхъыцэхэр",
+      "wikt-native/West Circassian"
+    ],
+    "첫째": [
+      "апэрэ",
+      "wikt/first"
+    ],
+    "크기": [
+      "Инагъэр",
+      "commonvoice/ady/pages/datasets.ftl#size"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Версийон",
+      "commonvoice/ady/pages/datasets.ftl#dataset-version"
+    ],
+    "하나": [
+      "зы",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/West Circassian/гузэгу": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B3%D1%83%D0%B7%D1%8D%D0%B3%D1%83#West_Circassian",
+      "language": "ady"
+    },
+    "commonvoice/ady/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ady/pages/contribute/common.ftl"
+    },
+    "wikt-native/West Circassian/пцум": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BF%D1%86%D1%83%D0%BC#West_Circassian",
+      "language": "ady"
+    },
+    "wikt-native/West Circassian/сурэт": {
+      "url": "https://en.wiktionary.org/wiki/%D1%81%D1%83%D1%80%D1%8D%D1%82#West_Circassian",
+      "language": "ady"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/West Circassian/макинэ": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BC%D0%B0%D0%BA%D0%B8%D0%BD%D1%8D#West_Circassian",
+      "language": "ady"
+    },
+    "wikt-native/West Circassian/къэрал": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BA%D1%8A%D1%8D%D1%80%D0%B0%D0%BB#West_Circassian",
+      "language": "ady"
+    },
+    "commonvoice/ady/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ady/pages/datasets.ftl"
+    },
+    "wikt-native/West Circassian/бгъуагъэ": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B1%D0%B3%D1%8A%D1%83%D0%B0%D0%B3%D1%8A%D1%8D#West_Circassian",
+      "language": "ady"
+    },
+    "number-tables/adyghe.htm": {
+      "language": "Adyghe",
+      "sha256": "45a5afcdf2c6cf403cc765e9951946af33ae228ebcc27f8717b8316383957bd6",
+      "url": "https://www.omniglot.com/language/numbers/adyghe.htm"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "commonvoice/ady/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ady/pages/demo.ftl"
+    },
+    "wikt-native/West Circassian/теуцогъу": {
+      "url": "https://en.wiktionary.org/wiki/%D1%82%D0%B5%D1%83%D1%86%D0%BE%D0%B3%D1%8A%D1%83#West_Circassian",
+      "language": "ady"
+    },
+    "wikt-native/West Circassian/гущыӏэ": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B3%D1%83%D1%89%D1%8B%D3%8F%D1%8D#West_Circassian",
+      "language": "ady"
+    },
+    "commonvoice/ady/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ady/pages/profile/info.ftl"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/ady/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ady/pages/common.ftl"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "commonvoice/ady/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ady/pages/demo.ftl"
+    },
+    "wikt-native/West Circassian/мэхьанэ": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BC%D1%8D%D1%85%D1%8C%D0%B0%D0%BD%D1%8D#West_Circassian",
+      "language": "ady"
+    },
+    "wikt-native/West Circassian/шъыкӏэ": {
+      "url": "https://en.wiktionary.org/wiki/%D1%88%D1%8A%D1%8B%D0%BA%D3%8F%D1%8D#West_Circassian",
+      "language": "ady"
+    },
+    "wikt-native/West Circassian/пакӏэ": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BF%D0%B0%D0%BA%D3%8F%D1%8D#West_Circassian",
+      "language": "ady"
+    },
+    "wikt-native/West Circassian/зэпэзэдакъ": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B7%D1%8D%D0%BF%D1%8D%D0%B7%D1%8D%D0%B4%D0%B0%D0%BA%D1%8A#West_Circassian",
+      "language": "ady"
+    },
+    "wikt-native/West Circassian/шъо": {
+      "url": "https://en.wiktionary.org/wiki/%D1%88%D1%8A%D0%BE#West_Circassian",
+      "language": "ady"
+    },
+    "commonvoice/ady/pages/profile/info.ftl#settings": {
+      "key": "settings",
+      "english": "Settings",
+      "korean": "설정",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ady/pages/profile/info.ftl"
+    },
+    "commonvoice/ady/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ady/pages/contribute/common.ftl"
+    },
+    "wikt-native/West Circassian/бысым": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B1%D1%8B%D1%81%D1%8B%D0%BC#West_Circassian",
+      "language": "ady"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt-native/West Circassian/шапхъэ": {
+      "url": "https://en.wiktionary.org/wiki/%D1%88%D0%B0%D0%BF%D1%85%D1%8A%D1%8D#West_Circassian",
+      "language": "ady"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/ady/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ady/pages/profile/info.ftl"
+    },
+    "wikt-native/West Circassian/къутаф": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BA%D1%8A%D1%83%D1%82%D0%B0%D1%84#West_Circassian",
+      "language": "ady"
+    },
+    "wikt-native/West Circassian/лӏакъо": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BB%D3%8F%D0%B0%D0%BA%D1%8A%D0%BE#West_Circassian",
+      "language": "ady"
+    },
+    "wikt-native/West Circassian/чӏытхъыцэхэр": {
+      "url": "https://en.wiktionary.org/wiki/%D1%87%D3%8F%D1%8B%D1%82%D1%85%D1%8A%D1%8B%D1%86%D1%8D%D1%85%D1%8D%D1%80#West_Circassian",
+      "language": "ady"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "commonvoice/ady/pages/datasets.ftl#size": {
+      "key": "size",
+      "english": "Size",
+      "korean": "크기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ady/pages/datasets.ftl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "commonvoice/ady/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ady/pages/datasets.ftl"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_гущыӏэ",
+      "subject_role": "단어",
+      "attestation": [
+        "гущыӏэ",
+        "wikt-native/West Circassian"
+      ],
+      "sources": {
+        "wikt-native/West Circassian/гущыӏэ": {
+          "url": "https://en.wiktionary.org/wiki/%D0%B3%D1%83%D1%89%D1%8B%D3%8F%D1%8D#West_Circassian",
+          "language": "ady"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Бзэ",
+      "subject_role": "언어",
+      "attestation": [
+        "Бзэ",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

@@ -8,17 +8,17 @@ import java.util.List;
 /** DOS MBR의 네 sukut_bo_yicha_qiymat 분할 영역을 읽는다. */
 public final class 기본분할영역표 {
     public static final class bo_lim_VALUE {
-        private final int 종류;
+        private final int jins;
         private final long Start_bo_lim;
         private final long bo_lim_COUNT;
 
-        bo_lim_VALUE(int 종류, long Start_bo_lim, long bo_lim_COUNT) {
-            this.종류 = 종류;
+        bo_lim_VALUE(int jins, long Start_bo_lim, long bo_lim_COUNT) {
+            this.jins = jins;
             this.Start_bo_lim = Start_bo_lim;
             this.bo_lim_COUNT = bo_lim_COUNT;
         }
 
-        public int 종류() { return 종류; }
+        public int jins() { return jins; }
         public long Start_bo_lim() { return Start_bo_lim; }
         public long bo_lim_COUNT() { return bo_lim_COUNT; }
     }
@@ -31,11 +31,11 @@ public final class 기본분할영역표 {
         List<bo_lim_VALUE> o_lchov = new ArrayList<bo_lim_VALUE>();
         for (int INDEX = 0; INDEX < 4; INDEX++) {
             int Holati = 446 + INDEX * 16;
-            int 종류 = 첫구역[Holati + 4] & 0xff;
+            int jins = 첫구역[Holati + 4] & 0xff;
             long Bajarish = 작은순서정수(첫구역, Holati + 8);
             long Hajmi = 작은순서정수(첫구역, Holati + 12);
-            if (종류 != 0 && Hajmi != 0) {
-                o_lchov.add(new bo_lim_VALUE(종류, Bajarish, Hajmi));
+            if (jins != 0 && Hajmi != 0) {
+                o_lchov.add(new bo_lim_VALUE(jins, Bajarish, Hajmi));
             }
         }
         return Collections.unmodifiableList(o_lchov);

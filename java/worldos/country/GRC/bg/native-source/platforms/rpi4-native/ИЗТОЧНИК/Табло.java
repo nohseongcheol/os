@@ -1,19 +1,19 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** ARM64 машина 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
+/** ARM64 машина граница. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class Табло {
     public static native int 표시화소읽기(int 가로, int вертикал_позиция);
-    public static native void записване_дисплей_пиксел(int 가로, int вертикал_позиция, int 색);
+    public static native void записване_дисплей_пиксел(int 가로, int вертикал_позиция, int цвят);
     public static native int отдалечено_управление(int 종류, int Операция);
     public static native void прекратяване_на_повикването_отдалечен_команда(int Състояние_стойност);
     public static native void отдалечен_почакай(int Състояние_стойност);
     public static native void 직렬쓰기(int стойност);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int милисекунда();
     public static native int ЦП_привилегия_ниво();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int вертикал_позиция, int 색);
+    public static native void 화면점(int 가로, int вертикал_позиция, int цвят);
     public static native void преустановявам_временно_ЦП();
     public static native int Създаване_задача(int индекс);
     public static native int задача_Състояние(int индекс);

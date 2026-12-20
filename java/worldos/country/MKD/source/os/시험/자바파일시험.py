@@ -17,7 +17,7 @@ def Изврши_наредба():
             уреди_VALUE(машина, 'FileDemo.java', ИЗВОР)
             машина.Команда('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
             for повторување_VALUE in range(2):
-                출력 = машина.Команда('java FileDemo', ['65\r\n255\r\n66\r\n-1\r\n', 'JAVA FILE IO PASS', 'Exit: 0'])
+                излезен_податок = машина.Команда('java FileDemo', ['65\r\n255\r\n66\r\n-1\r\n', 'JAVA FILE IO PASS', 'Exit: 0'])
             внес_Список = машина.Команда('ls', ['java.txt  3 bytes'])
             Големина = int(re.search(r'FileDemo.class\s+(\d+) bytes', внес_Список)[1])
             with tempfile.TemporaryDirectory(prefix='jkoros-stream-class-') as 임시:

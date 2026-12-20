@@ -4,6 +4,6 @@ package Eesti.oma;
 /** 한국어로 deklaratsioon·던지기·잡기를 할 number 있는 통신예외. */
 public class 통신예외 extends I_O_erand {
     public 통신예외() { super(); }
-    public 통신예외(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public 통신예외(String Kirjeldus) { super(Kirjeldus); }
+    public String Kirjeldus() { return getMessage(); }
 }

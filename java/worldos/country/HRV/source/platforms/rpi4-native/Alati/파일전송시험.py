@@ -84,7 +84,7 @@ def Pokreni():
             Tekst = ljuska('./인사.jar 세상')
             assert 'JAR Izvrši_naredba: 세상' in Tekst and 'exit 0' in Tekst, Tekst
             provjera_izvješće['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct podaci { int 수; double 비율; };\nint SUM_VALUE(int n) { return n ? n + SUM_VALUE(n-1) : 0; }\nint main(void) { struct podaci VALUE = {SUM_VALUE(10), 1.25}; if (VALUE.수 != 55 || VALUE.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = otvoreno_Datoteka("cc.txt", 읽고쓰기 | 없으면만들기 | skratiti_Sadržaj, 0600); if (문서 < 0) return 1; zapisivanje_Datoteka_podaci(문서, 인사, sizeof(인사)-1); Zatvori_Datoteka(문서); zapisivanje_Datoteka_podaci(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct podaci { int broj; double 비율; };\nint SUM_VALUE(int n) { return n ? n + SUM_VALUE(n-1) : 0; }\nint main(void) { struct podaci VALUE = {SUM_VALUE(10), 1.25}; if (VALUE.broj != 55 || VALUE.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int Dokumentacija = otvoreno_Datoteka("cc.txt", 읽고쓰기 | 없으면만들기 | skratiti_Sadržaj, 0600); if (Dokumentacija < 0) return 1; zapisivanje_Datoteka_podaci(Dokumentacija, 인사, sizeof(인사)-1); Zatvori_Datoteka(Dokumentacija); zapisivanje_Datoteka_podaci(1, 인사, sizeof(인사)-1); return 0; }\n'
             prijenos_datoteka_veza.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             Tekst = ljuska('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in Tekst and 'exit 0' in Tekst, Tekst
             Tekst = ljuska('run 한글.elf'); assert 'CC NATIVE PASS' in Tekst and 'exit 0' in Tekst, Tekst
@@ -104,7 +104,7 @@ def Pokreni():
             assert 'LINUX ELF FILE IO' in ljuska('cat linux.txt')
             prijenos_datoteka_veza.delete('리눅스인사');prijenos_datoteka_veza.delete('linux.txt')
             prijenos_datoteka_veza.storbinary('STOR FALSE_VALUE.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in ljuska('./FALSE_VALUE.elf');prijenos_datoteka_veza.delete('FALSE_VALUE.elf')
+            assert '실행할 broj 없습니다:' in ljuska('./FALSE_VALUE.elf');prijenos_datoteka_veza.delete('FALSE_VALUE.elf')
             provjera_izvješće['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as eho_server_unos:
                 NET_izvor = KR_podaci/'바깥통신.java'
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] IZVOR = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<IZVOR.length;i++) if (Spoji_se.getInputStream().read() != (IZVOR[i]&255)) throw new RuntimeException("TCP mismatch");
  Spoji_se.close();
- DatagramSocket sudionik = hrvatski.vlastiti.통신.Otvori(0); hrvatski.vlastiti.통신.TIMEOUT(sudionik, 500);
- hrvatski.vlastiti.통신.slati(sudionik, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!hrvatski.vlastiti.통신.primiti(sudionik).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket sudionik = hrvatski.vlastiti.komuniciranje.Otvori(0); hrvatski.vlastiti.komuniciranje.TIMEOUT(sudionik, 500);
+ hrvatski.vlastiti.komuniciranje.slati(sudionik, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!hrvatski.vlastiti.komuniciranje.primiti(sudionik).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  sudionik.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(akcija_korijen/'build/java-library/classes'),'-d',str(KR_podaci),str(NET_izvor)])
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             Tekst=primiti_poruka();assert 'INBOUND TCP UDP PASS' in Tekst and 'exit 0' in Tekst,Tekst
             provjera_izvješće['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             prijenos_datoteka_veza.delete('서버시험.class')
-            명령열 = 'public class 빛 { public static void main(String[] Argumenti) throws Exception { int SUM_VALUE = 0; int 수 = 1; while (수 <= 10) { SUM_VALUE = SUM_VALUE + 수; 수 = 수 + 1; } hrvatski.vlastiti.Izlaz.수쓰기(SUM_VALUE); hrvatski.vlastiti.Datoteka.Zapisuj("aot.txt", "한글 AOT Datoteka 😀"); hrvatski.vlastiti.Izlaz.zapisivanje_red(hrvatski.vlastiti.Datoteka.Čitaj("aot.txt")); } }'
+            명령열 = 'public class 빛 { public static void main(String[] Argumenti) throws Exception { int SUM_VALUE = 0; int broj = 1; while (broj <= 10) { SUM_VALUE = SUM_VALUE + broj; broj = broj + 1; } hrvatski.vlastiti.Izlaz.수쓰기(SUM_VALUE); hrvatski.vlastiti.Datoteka.Zapisuj("aot.txt", "한글 AOT Datoteka 😀"); hrvatski.vlastiti.Izlaz.zapisivanje_red(hrvatski.vlastiti.Datoteka.Čitaj("aot.txt")); } }'
             prijenos_datoteka_veza.storbinary('STOR 빛.java', io.BytesIO(명령열.encode()))
             Tekst = ljuska('javac 빛.java'); assert 'exit 0' in Tekst and 'Compiled:' in Tekst, Tekst
             Tekst = ljuska('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in Tekst and 'exit 0' in Tekst, Tekst

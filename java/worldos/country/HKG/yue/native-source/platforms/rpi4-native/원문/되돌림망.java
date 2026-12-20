@@ -10,7 +10,7 @@ public final class 되돌림망 {
     static int[] 앞 = new int[8];
     static int[] 개수 = new int[8];
     static int[] 받은창구 = new int[8];
-    static int[] 길이 = new int[32];
+    static int[] 長度 = new int[32];
     static int[] 보낸창구 = new int[32];
     static int[] 자료 = new int[32 * 512];
     static int[] 전달 = new int[512];
@@ -47,9 +47,9 @@ public final class 되돌림망 {
         if (겹침(창구번호)) return -98;
         창구[칸] = 창구번호; 주소[칸] = 망주소; return 0;
     }
-    public static int 자료넣기(int 번호, int 값) {
+    public static int 자료넣기(int 번호, int 值) {
         if (번호 < 0 || 번호 >= 512) return -22;
-        전달[번호] = 값 & 255; return 0;
+        전달[번호] = 值 & 255; return 0;
     }
     public static int 자료읽기(int 번호) { return 번호 >= 0 && 번호 < 512 ? 전달[번호] : -22; }
     public static int 보내기(int 번호, int 망주소, int 창구번호, int 크기) {
@@ -67,8 +67,8 @@ public final class 되돌림망 {
         if (목적 < 0) return -111;
         if (개수[목적] == 4) return -11;
         int 자리 = 목적 * 4 + (앞[목적] + 개수[목적]) % 4;
-        for (int 바이트 = 0; 바이트 < 크기; 바이트++) 자료[자리 * 512 + 바이트] = 전달[바이트];
-        길이[자리] = 크기; 보낸창구[자리] = 창구[칸]; 개수[목적]++;
+        for (int 字節 = 0; 字節 < 크기; 字節++) 자료[자리 * 512 + 字節] = 전달[字節];
+        長度[자리] = 크기; 보낸창구[자리] = 창구[칸]; 개수[목적]++;
         return 크기;
     }
     public static int 받기(int 번호, int 용량) {
@@ -77,8 +77,8 @@ public final class 되돌림망 {
         if (용량 < 0 || 용량 > 512) return -22;
         if (개수[칸] == 0) return -11;
         int 자리 = 칸 * 4 + 앞[칸];
-        int 크기 = 길이[자리] < 용량 ? 길이[자리] : 용량;
-        for (int 바이트 = 0; 바이트 < 크기; 바이트++) 전달[바이트] = 자료[자리 * 512 + 바이트];
+        int 크기 = 長度[자리] < 용량 ? 長度[자리] : 용량;
+        for (int 字節 = 0; 字節 < 크기; 字節++) 전달[字節] = 자료[자리 * 512 + 字節];
         받은창구[칸] = 보낸창구[자리]; 앞[칸] = (앞[칸] + 1) % 4; 개수[칸]--;
         return 크기;
     }

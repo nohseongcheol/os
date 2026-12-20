@@ -92,3 +92,5 @@ int mošomiši_Thomišo(int 미사용값) {
     }
     mp_deinit(); return boemo_boleng;
 }
+
+extern __typeof__(mošomiši_Thomišo) user_start __attribute__((alias("mošomiši_Thomišo")));

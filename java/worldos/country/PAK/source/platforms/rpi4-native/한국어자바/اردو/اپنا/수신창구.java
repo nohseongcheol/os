@@ -20,8 +20,8 @@ public final class 수신창구 {
         catch (RuntimeException غلطی) { throw 예외변환.نفاذ_کریں_حکم(غلطی); }
     }
     public int دہانہ_نمبر() { return 표준창구.getLocalPort(); }
-    public void ٹائم_آؤٹ(int 밀리초) throws ان_پٹ_آؤٹ_پٹ_استثنا {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void ٹائم_آؤٹ(int ملی_سیکنڈ) throws ان_پٹ_آؤٹ_پٹ_استثنا {
+        try { 표준창구.setSoTimeout(ملی_سیکنڈ);
         } catch (java.io.IOException غلطی) { throw 예외변환.ان_پٹ_آؤٹ_پٹ(غلطی); }
         catch (RuntimeException غلطی) { throw 예외변환.نفاذ_کریں_حکم(غلطی); }
     }

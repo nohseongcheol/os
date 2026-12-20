@@ -219,7 +219,7 @@ public final class 기억파일 {
     static int 경로목록() {
         int 처리값 = naammasitilli_atuutilik(); if (처리값 < 0) return 처리값;
         int ini_turaagaq = nanili_Iliniku();
-        if (ini_turaagaq >= 0) { for (int piliqqittaajuq_nalunaiqsimavik = 0; piliqqittaajuq_nalunaiqsimavik < 정규길이; piliqqittaajuq_nalunaiqsimavik++) 보드.직렬쓰기(정규[piliqqittaajuq_nalunaiqsimavik]); 단말.titiraq("  "); 단말.수(takininga_atuutilik[ini_turaagaq]); 단말.titiraq("byte_atuutilik(주기억 ini)\n"); return 0; }
+        if (ini_turaagaq >= 0) { for (int piliqqittaajuq_nalunaiqsimavik = 0; piliqqittaajuq_nalunaiqsimavik < 정규길이; piliqqittaajuq_nalunaiqsimavik++) 보드.직렬쓰기(정규[piliqqittaajuq_nalunaiqsimavik]); 단말.titiraq("  "); 단말.ᓈᓴᐅᑦ(takininga_atuutilik[ini_turaagaq]); 단말.titiraq("byte_atuutilik(주기억 ini)\n"); return 0; }
         if (nanili_tukimuagutiit(정규길이) < 0) return -2;
         for (int 뒷값 = 1; 뒷값 < 16; 뒷값++) if (tukimuagutiit_takininga[뒷값] > 0) {
             int 시작자리 = Iliniku_pigiarli(tukimuagutiit_atiq, 뒷값 * 64, tukimuagutiit_takininga[뒷값]); if (시작자리 < 0) continue;
@@ -228,7 +228,7 @@ public final class 기억파일 {
         for (int ini_nalunaiqsimavik = 0; ini_nalunaiqsimavik < 파일수; ini_nalunaiqsimavik++) if (이름길이[ini_nalunaiqsimavik] > 0) {
             int 시작자리 = Iliniku_pigiarli(atiq, ini_nalunaiqsimavik * 64, 이름길이[ini_nalunaiqsimavik]); if (시작자리 < 0) continue;
             for (int piliqqittaajuq_nalunaiqsimavik = 시작자리; piliqqittaajuq_nalunaiqsimavik < 이름길이[ini_nalunaiqsimavik]; piliqqittaajuq_nalunaiqsimavik++) 보드.직렬쓰기(atiq[ini_nalunaiqsimavik * 64 + piliqqittaajuq_nalunaiqsimavik]);
-            단말.titiraq("  "); 단말.수(takininga_atuutilik[ini_nalunaiqsimavik]); 단말.titiraq("byte_atuutilik(주기억 ini)\n");
+            단말.titiraq("  "); 단말.ᓈᓴᐅᑦ(takininga_atuutilik[ini_nalunaiqsimavik]); 단말.titiraq("byte_atuutilik(주기억 ini)\n");
         }
         return 0;
     }

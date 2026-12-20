@@ -21,7 +21,7 @@ public final class enhet_VERDI {
     public static native void Forbered_bruker_app();
     public static native void bruker_tømme_Innhold();
     public static native int kjøre_bruker_app(int oppføring_e_post, int operand_stakk_e_post);
-    public static native int 밀리초();
+    public static native int millisekund();
     public static native int 사용자남은밀리초();
     public static native int kjørbar_fil_bunt();
     public static native int kjørbar_fil_bunt_skalere();

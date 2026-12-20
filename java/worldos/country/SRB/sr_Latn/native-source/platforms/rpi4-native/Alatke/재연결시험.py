@@ -15,9 +15,9 @@ from Izvrši_komanda import radnja_koren, komanda
 def koristiti():
     analizator_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     analizator_48ee4b1b.add_argument('--sdk', type=Path, default=radnja_koren.parent / 'rpi4/build/rootfs')
-    인수 = analizator_48ee4b1b.parse_args()
-    출력 = radnja_koren / 'build/verification/cosl-relink'
-    출력.mkdir(parents=True, exist_ok=True)
+    Argumenti = analizator_48ee4b1b.parse_args()
+    izlaz = radnja_koren / 'build/verification/cosl-relink'
+    izlaz.mkdir(parents=True, exist_ok=True)
     izveštaj_VALUE = {'passed': False, 'physical_board_tested': False, 'checks': [],
           'kernel_sha256': hashlib.sha256((radnja_koren / 'build/kernel8.img').read_bytes()).hexdigest()}
     try:
@@ -30,7 +30,7 @@ def koristiti():
                 Grupa_VALUE.extractall(str(putanja))
             izvor = putanja / 'jkoros-native-relink'
             def 재연결(ime, 인수들):
-                with (출력 / ime).open('wb') as LOG_snimi:
+                with (izlaz / ime).open('wb') as LOG_snimi:
                     subprocess.run(['python3', 'relink.py'] + 인수들, cwd=str(izvor),
                                    stdout=LOG_snimi, stderr=subprocess.STDOUT, check=True, timeout=180)
             재연결('original.log', ['--verify'])
@@ -41,7 +41,7 @@ def koristiti():
             pozicija = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
             assert telo_teksta.count(pozicija) == 1
             kompajler_alatka.write_text(telo_teksta.replace(pozicija, pozicija + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
-            재연결('modified-tinycc.log', ['--tinycc', '--sdk', str(인수.sdk.resolve()),
+            재연결('modified-tinycc.log', ['--tinycc', '--sdk', str(Argumenti.sdk.resolve()),
                                          '--libassh-archive', 'build/relinked/libassh.a'])
             IMAGE_VALUE = izvor / 'build/relinked/kernel8.img'
             izveštaj_VALUE['modified_kernel_sha256'] = hashlib.sha256(IMAGE_VALUE.read_bytes()).hexdigest()
@@ -90,11 +90,11 @@ def koristiti():
                     except subprocess.TimeoutExpired:
                         Proces_VALUE.kill()
                         Proces_VALUE.wait()
-                (출력 / 'guest.log').write_bytes(LOG_snimi)
+                (izlaz / 'guest.log').write_bytes(LOG_snimi)
         izveštaj_VALUE['passed'] = True
         print(json.dumps(izveštaj_VALUE, ensure_ascii=False, indent=2))
     finally:
-        (출력 / 'report.json').write_text(json.dumps(izveštaj_VALUE, ensure_ascii=False, indent=2) + '\n')
+        (izlaz / 'report.json').write_text(json.dumps(izveštaj_VALUE, ensure_ascii=False, indent=2) + '\n')
 
 
 if __name__ == '__main__':

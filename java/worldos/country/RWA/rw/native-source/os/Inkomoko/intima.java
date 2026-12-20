@@ -2,21 +2,21 @@
 /** nyakuri_amakurushingiro 부팅 후 호출되는 Java icyinjizwa_inota. JVM과 gucumbikira 운영체제에 의존하지 않는다. */
 public final class intima {
     static int 합계(int 끝) {
-        int 합 = 0;
-        for (int umugerekashakiro = 1; umugerekashakiro <= 끝; umugerekashakiro++) 합 += umugerekashakiro;
-        return 합;
+        int Igiteranyo = 0;
+        for (int umugerekashakiro = 1; umugerekashakiro <= 끝; umugerekashakiro++) Igiteranyo += umugerekashakiro;
+        return Igiteranyo;
     }
 
     static boolean 시험() {
         int[] 값들 = new int[4];
         값들[2] = 합계(10);
         int 음수 = -7;
-        int 최소 = 0x80000000;
+        int Gito = 0x80000000;
         int 나눔 = -1;
         int umugerekashakiro = 기억공간.kugenera_Ububiko();
         boolean 통과 = 값들[0] == 0 && 값들[2] == 55 && 값들.length == 4
-            && 음수 / 3 == -2 && 음수 % 3 == -1 && 최소 / 나눔 == 최소
-            && 최소 % 나눔 == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
+            && 음수 / 3 == -2 && 음수 % 3 == -1 && Gito / 나눔 == Gito
+            && Gito % 나눔 == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
             && umugerekashakiro >= 0 && 기억공간.반환(umugerekashakiro) && !기억공간.반환(umugerekashakiro);
         문자단말.kwandika(통과 ? "JAVA SELFTEST PASS\n" : "JAVA SELFTEST FAIL\n");
         return 통과;
@@ -25,7 +25,7 @@ public final class intima {
     public static void ihuriro() {
         문자단말.Gutegura();
         문자단말.kwandika("JKOROS NATIVE JAVA\n");
-        문자단말.kwandika("자바 기계어 intima_agaciro ihuriro\n");
+        문자단말.kwandika("Java 기계어 intima_agaciro ihuriro\n");
         if (igendanwa_agaciro.부팅표식() != 0x2badb002) {
             문자단말.kwandika("BAD MULTIBOOT MAGIC\n");
             igendanwa_agaciro.정지();

@@ -9,15 +9,15 @@ import java.util.regex.*;
 /** Java कक्षा_मान 파일에서 독립 ARM64 커널용 C 원문을 만든다. आयोजक JDK에서 실행한다. */
 public final class पूर्वसंकलक {
     static final class अनुवाद_त्रुटि extends RuntimeException {
-        अनुवाद_त्रुटि(String 설명) { super(설명); }
+        अनुवाद_त्रुटि(String विवरण) { super(विवरण); }
     }
     static final class डेटा_पाठक {
         final byte[] आँकड़े;
         int स्थान;
         डेटा_पाठक(byte[] 입력자료) { आँकड़े = 입력자료; }
-        byte[] पढ़ें(int 길이) {
-            if (길이 < 0 || 길이 > आँकड़े.length - स्थान) throw new अनुवाद_त्रुटि("잘린 कक्षा_मान 또는 आदेश आँकड़े");
-            byte[] परिणाम = Arrays.copyOfRange(आँकड़े, स्थान, स्थान + 길이); स्थान += 길이; return परिणाम;
+        byte[] पढ़ें(int लंबाई) {
+            if (लंबाई < 0 || लंबाई > आँकड़े.length - स्थान) throw new अनुवाद_त्रुटि("잘린 कक्षा_मान 또는 आदेश आँकड़े");
+            byte[] परिणाम = Arrays.copyOfRange(आँकड़े, स्थान, स्थान + लंबाई); स्थान += लंबाई; return परिणाम;
         }
         int पढें_बाइट() { if (स्थान >= आँकड़े.length) throw new अनुवाद_त्रुटि("잘린 आदेश आँकड़े"); return आँकड़े[स्थान++] & 255; }
         int 두바이트() { return (पढें_बाइट() << 8) | पढें_बाइट(); }
@@ -59,10 +59,10 @@ public final class पूर्वसंकलक {
                 int 종류 = पाठक_मान.पढें_बाइट(); 상수종류[순번] = 종류;
                 switch (종류) {
                     case 1:
-                        int 길이 = पाठक_मान.두바이트();
-                        byte[] कैरेक्टर_बफ़र = पाठक_मान.पढ़ें(길이), 길이붙인자료 = new byte[길이 + 2];
-                        길이붙인자료[0] = (byte)(길이 >> 8); 길이붙인자료[1] = (byte)길이;
-                        System.arraycopy(कैरेक्टर_बफ़र, 0, 길이붙인자료, 2, 길이);
+                        int लंबाई = पाठक_मान.두바이트();
+                        byte[] कैरेक्टर_बफ़र = पाठक_मान.पढ़ें(लंबाई), 길이붙인자료 = new byte[लंबाई + 2];
+                        길이붙인자료[0] = (byte)(लंबाई >> 8); 길이붙인자료[1] = (byte)लंबाई;
+                        System.arraycopy(कैरेक्टर_बफ़र, 0, 길이붙인자료, 2, लंबाई);
                         अचर_डेटा[순번] = new DataInputStream(new ByteArrayInputStream(길이붙인자료)).readUTF(); break;
                     case 3: अचर_डेटा[순번] = पाठक_मान.네바이트(); break;
                     case 4: पाठक_मान.पढ़ें(4); break;
@@ -162,12 +162,12 @@ public final class पूर्वसंकलक {
             कक्षा_डेटा आँकड़े = new कक्षा_डेटा(पथ);
             if (클래스들.put(आँकड़े.नाम, आँकड़े) != null) throw new अनुवाद_त्रुटि("중복 कक्षा_मान: " + आँकड़े.नाम);
             for (सदस्य_डेटा फ़ील्ड_मान : आँकड़े.फ़ील्ड_मान) {
-                if ((फ़ील्ड_मान.पहुँच_एन्ट्री & 8) == 0 || 형식읽기(फ़ील्ड_मान.서술).equals(Collections.singletonList("V"))) throw new अनुवाद_त्रुटि("정적 필드만 समर्थन_मान");
+                if ((फ़ील्ड_मान.पहुँच_एन्ट्री & 8) == 0 || 형식읽기(फ़ील्ड_मान.서술).equals(Collections.singletonList("V"))) throw new अनुवाद_त्रुटि("स्थिर 필드만 समर्थन_मान");
                 if (필드들.put(new विधि_संदर्भ(आँकड़े.नाम, फ़ील्ड_मान.नाम, फ़ील्ड_मान.서술), फ़ील्ड_मान) != null) throw new अनुवाद_त्रुटि("중복 फ़ील्ड_मान");
             }
             for (सदस्य_डेटा फ़ंक्_शन_मान : आँकड़े.फ़ंक्_शन_मान) {
                 if (फ़ंक्_शन_मान.नाम.equals("<init>")) continue;
-                if ((फ़ंक्_शन_मान.पहुँच_एन्ट्री & 8) == 0 || (फ़ंक्_शन_मान.पहुँच_एन्ट्री & (0x20 | 0x400)) != 0) throw new अनुवाद_त्रुटि("정적 비동기화 함수만 समर्थन_मान");
+                if ((फ़ंक्_शन_मान.पहुँच_एन्ट्री & 8) == 0 || (फ़ंक्_शन_मान.पहुँच_एन्ट्री & (0x20 | 0x400)) != 0) throw new अनुवाद_त्रुटि("स्थिर 비동기화 함수만 समर्थन_मान");
                 new 함수형식(फ़ंक्_शन_मान.서술);
                 if (함수들.put(new विधि_संदर्भ(आँकड़े.नाम, फ़ंक्_शन_मान.नाम, फ़ंक्_शन_मान.서술), फ़ंक्_शन_मान) != null) throw new अनुवाद_त्रुटि("중복 फ़ंक्_शन_मान");
             }
@@ -242,9 +242,9 @@ public final class पूर्वसंकलक {
                 while (आदेश_डेटा.स्थान % 4 != 0) आदेश_डेटा.पढें_बाइट();
                 int डिफ़ॉल्ट_मान = आदेश_डेटा.네바이트(); निर्गम.add("a = POP();");
                 if (आदेश == 170) {
-                    int 아래 = आदेश_डेटा.네바이트(), 위 = आदेश_डेटा.네바이트(); long 개수 = (long)위 - 아래 + 1;
+                    int नीचे = आदेश_डेटा.네바이트(), ऊपर = आदेश_डेटा.네바이트(); long 개수 = (long)ऊपर - नीचे + 1;
                     if (개수 < 1 || 개수 > (आदेश_डेटा.आँकड़े.length - आदेश_डेटा.स्थान) / 4) throw new अनुवाद_त्रुटि("switch क्लिप त्रुटि");
-                    for (long मान = 아래; मान <= 위; मान++) 분기넣기(निर्गम, शाखा_सूची, स्थान, आदेश_डेटा.네바이트(), "(int32_t)a == (" + मान + ")");
+                    for (long मान = नीचे; मान <= ऊपर; मान++) 분기넣기(निर्गम, शाखा_सूची, स्थान, आदेश_डेटा.네바이트(), "(int32_t)a == (" + मान + ")");
                 } else {
                     int 개수 = आदेश_डेटा.네바이트(), सामने_डेटा = 0;
                     if (개수 < 0 || 개수 > (आदेश_डेटा.आँकड़े.length - आदेश_डेटा.स्थान) / 8) throw new अनुवाद_त्रुटि("switch आकार त्रुटि");
@@ -256,11 +256,11 @@ public final class पूर्वसंकलक {
                 분기넣기(निर्गम, शाखा_सूची, स्थान, डिफ़ॉल्ट_मान, null);
             } else if (आदेश == 172 || आदेश == 176 || आदेश == 177) निर्गम.add("return " + (आदेश == 177 ? "0" : "POP()") + ";");
             else if (आदेश == 178 || आदेश == 179) {
-                विधि_संदर्भ संदर्भ = कक्षा_मान.संदर्भ(आदेश_डेटा.두바이트()); if (!필드들.containsKey(संदर्भ)) throw new अनुवाद_त्रुटि("알 수 없는 फ़ील्ड_मान");
+                विधि_संदर्भ संदर्भ = कक्षा_मान.संदर्भ(आदेश_डेटा.두바이트()); if (!필드들.containsKey(संदर्भ)) throw new अनुवाद_त्रुटि("알 संख्या 없는 फ़ील्ड_मान");
                 निर्गम.add(प्रतीक("init", संदर्भ.स्वामी_मान) + "();"); String फ़ील्ड_मान = प्रतीक("field", संदर्भ.부분들());
                 निर्गम.add(आदेश == 178 ? "PUSH(" + फ़ील्ड_मान + ");" : फ़ील्ड_मान + " = POP();");
             } else if (आदेश == 184) {
-                विधि_संदर्भ संदर्भ = कक्षा_मान.संदर्भ(आदेश_डेटा.두바이트()); if (!함수들.containsKey(संदर्भ)) throw new अनुवाद_त्रुटि("알 수 없는 फ़ंक्_शन_मान");
+                विधि_संदर्भ संदर्भ = कक्षा_मान.संदर्भ(आदेश_डेटा.두바이트()); if (!함수들.containsKey(संदर्भ)) throw new अनुवाद_त्रुटि("알 संख्या 없는 फ़ंक्_शन_मान");
                 함수형식 호출형식 = new 함수형식(संदर्भ.서술); int 개수 = 호출형식.तर्क.size();
                 निर्गम.add(प्रतीक("init", संदर्भ.स्वामी_मान) + "();"); निर्गम.add("if(sp < " + 개수 + ") kernel_panic(\"call stack underflow\"); sp -= " + 개수 + ";");
                 List<String> 호출인수 = new ArrayList<>(); for (int 순번 = 0; 순번 < 개수; 순번++) 호출인수.add("s[sp + " + 순번 + "]");
@@ -295,7 +295,7 @@ public final class पूर्वसंकलक {
         }
         if (चयन_मान == null || (함수들.get(चयन_मान).पहुँच_एन्ट्री & 0x100) != 0) throw new अनुवाद_त्रुटि("내보낼 함수가 없음 또는 native फ़ंक्_शन_मान");
         함수형식 फॉर्मैट_मान = new 함수형식(चयन_मान.서술);
-        if ((진입점여부 && !फॉर्मैट_मान.तर्क.isEmpty()) || !Arrays.asList("V", "I").contains(फॉर्मैट_मान.वापस_करें_परिणाम)) throw new अनुवाद_त्रुटि("प्रवेश_बिदुं_मान 또는 C 경계 फॉर्मैट_मान त्रुटि");
+        if ((진입점여부 && !फॉर्मैट_मान.तर्क.isEmpty()) || !Arrays.asList("V", "I").contains(फॉर्मैट_मान.वापस_करें_परिणाम)) throw new अनुवाद_त्रुटि("प्रवेश_बिदुं_मान 또는 C सीमा फॉर्मैट_मान त्रुटि");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
         for (int 순번 = 0; 순번 < फॉर्मैट_मान.तर्क.size(); 순번++) {
             if (!फॉर्मैट_मान.तर्क.get(순번).equals("I")) throw new अनुवाद_त्रुटि("C 경계는 int 인수만 समर्थन_मान");
@@ -349,18 +349,18 @@ public final class पूर्वसंकलक {
         Pattern चंक_व्यंजक = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = चंक_व्यंजक.matcher(स्रोत); StringBuffer परिणाम = new StringBuffer();
         while (찾개.find()) {
-            String नाम = 찾개.group(), 새이름 = नाम;
+            String नाम = 찾개.group(), नया_नाम = नाम;
             if (!नाम.startsWith("//") && !नाम.startsWith("/*") && !नाम.startsWith("\"") && !नाम.startsWith("'") && !공개이름.contains(नाम)) {
-                새이름 = नाम_तालिका.getOrDefault(नाम, नाम);
-                if (नाम.matches("a[0-9]+")) 새이름 = "तर्क" + नाम.substring(1);
-                if (नाम.matches("b[0-9]+")) 새이름 = "शाखा" + नाम.substring(1);
+                नया_नाम = नाम_तालिका.getOrDefault(नाम, नाम);
+                if (नाम.matches("a[0-9]+")) नया_नाम = "तर्क" + नाम.substring(1);
+                if (नाम.matches("b[0-9]+")) नया_नाम = "शाखा" + नाम.substring(1);
                 if (범용표기) {
                     StringBuilder नोटेशन_मान = new StringBuilder();
-                    for (char कैरेक्टर_मान : 새이름.toCharArray()) नोटेशन_मान.append(कैरेक्टर_मान < 128 ? Character.toString(कैरेक्टर_मान) : String.format(Locale.ROOT, "\\u%04x", (int)कैरेक्टर_मान));
-                    새이름 = नोटेशन_मान.toString();
+                    for (char कैरेक्टर_मान : नया_नाम.toCharArray()) नोटेशन_मान.append(कैरेक्टर_मान < 128 ? Character.toString(कैरेक्टर_मान) : String.format(Locale.ROOT, "\\u%04x", (int)कैरेक्टर_मान));
+                    नया_नाम = नोटेशन_मान.toString();
                 }
             }
-            찾개.appendReplacement(परिणाम, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(परिणाम, Matcher.quoteReplacement(नया_नाम));
         }
         찾개.appendTail(परिणाम); return परिणाम.toString();
     }
@@ -419,21 +419,21 @@ public final class पूर्वसंकलक {
             } else if (आदेश == 170 || आदेश == 171) {
                 while (आदेश_डेटा.स्थान % 4 != 0) आदेश_डेटा.पढें_बाइट();
                 int डिफ़ॉल्ट_मान = स्थान + आदेश_डेटा.네바이트(); शाखा_सूची.add(डिफ़ॉल्ट_मान); पंक्ति.add("popl %eax");
-                int 개수, 아래 = 0;
-                if (आदेश == 170) { 아래 = आदेश_डेटा.네바이트(); int 위 = आदेश_डेटा.네바이트(); long 길이 = (long)위 - 아래 + 1; if (길이 < 1 || 길이 > (आदेश_डेटा.आँकड़े.length - आदेश_डेटा.स्थान) / 4) throw new अनुवाद_त्रुटि("switch क्लिप त्रुटि"); 개수 = (int)길이; }
+                int 개수, नीचे = 0;
+                if (आदेश == 170) { नीचे = आदेश_डेटा.네바이트(); int ऊपर = आदेश_डेटा.네바이트(); long लंबाई = (long)ऊपर - नीचे + 1; if (लंबाई < 1 || लंबाई > (आदेश_डेटा.आँकड़े.length - आदेश_डेटा.स्थान) / 4) throw new अनुवाद_त्रुटि("switch क्लिप त्रुटि"); 개수 = (int)लंबाई; }
                 else { 개수 = आदेश_डेटा.네바이트(); if (개수 < 0 || 개수 > (आदेश_डेटा.आँकड़े.length - आदेश_डेटा.स्थान) / 8) throw new अनुवाद_त्रुटि("switch आकार त्रुटि"); }
                 for (int 순번 = 0; 순번 < 개수; 순번++) {
-                    int मान = आदेश == 170 ? 아래 + 순번 : आदेश_डेटा.네바이트(), गंतव्य_मान = स्थान + आदेश_डेटा.네바이트(); शाखा_सूची.add(गंतव्य_मान);
+                    int मान = आदेश == 170 ? नीचे + 순번 : आदेश_डेटा.네바이트(), गंतव्य_मान = स्थान + आदेश_डेटा.네바이트(); शाखा_सूची.add(गंतव्य_मान);
                     Collections.addAll(पंक्ति,"cmpl $" + मान + ", %eax","je " + मार्कर_मान + "_b" + गंतव्य_मान);
                 }
                 पंक्ति.add("jmp " + मार्कर_मान + "_b" + डिफ़ॉल्ट_मान);
             } else if (आदेश == 172 || आदेश == 176 || आदेश == 177) {
                 if (आदेश != 177) पंक्ति.add("popl %eax"); Collections.addAll(पंक्ति,"leave","ret");
             } else if (आदेश == 178 || आदेश == 179) {
-                विधि_संदर्भ संदर्भ = कक्षा_मान.संदर्भ(आदेश_डेटा.두바이트()); if (!필드들.containsKey(संदर्भ)) throw new अनुवाद_त्रुटि("알 수 없는 फ़ील्ड_मान");
+                विधि_संदर्भ संदर्भ = कक्षा_मान.संदर्भ(आदेश_डेटा.두바이트()); if (!필드들.containsKey(संदर्भ)) throw new अनुवाद_त्रुटि("알 संख्या 없는 फ़ील्ड_मान");
                 Collections.addAll(पंक्ति,"call " + प्रतीक("init",संदर्भ.स्वामी_मान),(आदेश == 178 ? "pushl " : "popl ") + प्रतीक("field",संदर्भ.부분들()));
             } else if (आदेश == 184) {
-                विधि_संदर्भ संदर्भ = कक्षा_मान.संदर्भ(आदेश_डेटा.두바이트()); if (!함수들.containsKey(संदर्भ)) throw new अनुवाद_त्रुटि("알 수 없는 फ़ंक्_शन_मान");
+                विधि_संदर्भ संदर्भ = कक्षा_मान.संदर्भ(आदेश_डेटा.두바이트()); if (!함수들.containsKey(संदर्भ)) throw new अनुवाद_त्रुटि("알 संख्या 없는 फ़ंक्_शन_मान");
                 함수형식 호출형식 = new 함수형식(संदर्भ.서술); Collections.addAll(पंक्ति,"call " + प्रतीक("init",संदर्भ.स्वामी_मान),"call " + प्रतीक("method",संदर्भ.부분들()));
                 if (!호출형식.तर्क.isEmpty()) पंक्ति.add("addl $" + 호출형식.तर्क.size() * 4 + ", %esp");
                 if (!호출형식.वापस_करें_परिणाम.equals("V")) पंक्ति.add("pushl %eax");
@@ -508,10 +508,10 @@ public final class पूर्वसंकलक {
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",कक्षा_पथ.toString(),"-sourcepath",कक्षा_पथ.toString(),"-d",कक्षा_पथ.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int 원문수 = 0;
-            for (Path 입력 : 입력들) {
-                if (निर्गम.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new अनुवाद_त्रुटि("निर्गम 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); 원문수++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path इनपुट : 입력들) {
+                if (निर्गम.toAbsolutePath().normalize().equals(इनपुट.toAbsolutePath().normalize())) throw new अनुवाद_त्रुटि("निर्गम 파일과 입력이 같음");
+                if (इनपुट.toString().endsWith(".java")) { 자바명령.add(इनपुट.toString()); 원문수++; }
+                else if (इनपुट.toString().endsWith(".class")) 바이트코드.add(इनपुट);
                 else throw new अनुवाद_त्रुटि(".java 또는 .class만 समर्थन_मान");
             }
             if (원문수 > 0) निष्पादित_करें_उपकरण(자바명령);
@@ -524,7 +524,7 @@ public final class पूर्वसंकलक {
             List<String> जोड़ना = new ArrayList<>(Arrays.asList("ld","-m","elf_i386"));
             if (लक्ष्य.equals("kernel")) जोड़ना.add("-r");
             else {
-                निष्पादित_करें_उपकरण(Arrays.asList("as","--32","-o",임시.resolve("start.o").toString(),उपकरण_पद.resolve(लक्ष्य.equals("user") ? "प्रारंभ_उपयोगकर्ता_ऐप.s" : "리눅스시작.s").toString()));
+                निष्पादित_करें_उपकरण(Arrays.asList("as","--32","-o",임시.resolve("start.o").toString(),उपकरण_पद.resolve(लक्ष्य.equals("user") ? "प्रारंभ_उपयोगकर्ता_ऐप.s" : "लिनक्स_प्रक्रिया_प्रवेश.s").toString()));
                 Collections.addAll(जोड़ना,"-e","_start",임시.resolve("start.o").toString());
                 if (लक्ष्य.equals("user")) Collections.addAll(जोड़ना,"-T",उपकरण_पद.resolve("उपयोगकर्ता_लिंक_लेआउट.ld").toString());
             }
@@ -535,9 +535,9 @@ public final class पूर्वसंकलक {
             Files.writeString(Paths.get(निर्गम + ".s"),조립,StandardCharsets.UTF_8);
             List<String> प्रतीक_डेटा = new ArrayList<>(), स्रोत_डेटा = new ArrayList<>();
             for (विधि_संदर्भ संदर्भ : रूपांतरित_करें_मान.함수들.keySet()) प्रतीक_डेटा.add(डेटा_स्ट्रिंग(प्रतीक("method",संदर्भ.부분들())) + ":" + डेटा_स्ट्रिंग(संदर्भ.स्वामी_मान + "." + संदर्भ.नाम + संदर्भ.서술));
-            for (Path 입력 : 입력들) {
-                byte[] हैश_फ़ाइल = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder पाठ = new StringBuilder(); for (byte मान : हैश_फ़ाइल) पाठ.append(String.format(Locale.ROOT,"%02x",मान & 255));
-                स्रोत_डेटा.add(डेटा_स्ट्रिंग(입력.toAbsolutePath().toString()) + ":" + डेटा_स्ट्रिंग(पाठ.toString()));
+            for (Path इनपुट : 입력들) {
+                byte[] हैश_फ़ाइल = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(इनपुट)); StringBuilder पाठ = new StringBuilder(); for (byte मान : हैश_फ़ाइल) पाठ.append(String.format(Locale.ROOT,"%02x",मान & 255));
+                स्रोत_डेटा.add(डेटा_स्ट्रिंग(इनपुट.toAbsolutePath().toString()) + ":" + डेटा_स्ट्रिंग(पाठ.toString()));
             }
             Files.writeString(Paths.get(निर्गम + ".json"),"{\"target\":" + डेटा_स्ट्रिंग(लक्ष्य) + ",\"entry\":" + डेटा_स्ट्रिंग(प्रवेश_बिदुं) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",प्रतीक_डेटा) + "},\"sources\":{" + String.join(",",स्रोत_डेटा) + "}}\n",StandardCharsets.UTF_8);
         } finally {
@@ -559,13 +559,13 @@ public final class पूर्वसंकलक {
                     case "--export": 내보냄.add(तर्क[++순번]); break;
                     case "-o": 출력경로 = Paths.get(तर्क[++순번]); break;
                     case "--ucn": 범용표기 = true; break;
-                    default: if (मान.startsWith("-")) throw new अनुवाद_त्रुटि("알 수 없는 옵션: " + मान); पथ_सूची.add(Paths.get(मान));
+                    default: if (मान.startsWith("-")) throw new अनुवाद_त्रुटि("알 संख्या 없는 옵션: " + मान); पथ_सूची.add(Paths.get(मान));
                 }
             }
             if (प्रवेश_बिदुं == null || 출력경로 == null || पथ_सूची.isEmpty()) throw new अनुवाद_त्रुटि("--entry, -o, कक्षा_मान 파일이 필요합니다");
             Path संसाधन_मान = Paths.get(System.getProperty("jkoros.compiler.resources"));
             if (X_बटन_86_लक्ष्य != null) {
-                if (!Arrays.asList("linux","kernel","user").contains(X_बटन_86_लक्ष्य)) throw new अनुवाद_त्रुटि("알 수 없는 निष्पादित_करें_आदेश लक्ष्य");
+                if (!Arrays.asList("linux","kernel","user").contains(X_बटन_86_लक्ष्य)) throw new अनुवाद_त्रुटि("알 संख्या 없는 निष्पादित_करें_आदेश लक्ष्य");
                 X_बटन_86_अनुवाद(पथ_सूची,X_बटन_86_लक्ष्य,प्रवेश_बिदुं,내보냄,출력경로,संसाधन_मान); return;
             }
             String स्रोत = new पूर्वसंकलक(पथ_सूची, लक्ष्य, 낱말수, संसाधन_मान).जनरेट_करें(प्रवेश_बिदुं, 내보냄, 범용표기);

@@ -56,13 +56,13 @@ public final class Yaddaş_fayl_sistemi {
             : "임시 FAYL 8칸, 파일당 16384바이트; 다시 시작하면 사라짐\n");
     }
 
-    static void Əmr(int[] 입력, int İcra_Et, int uzunluq_VALUE, int Gedişat) {
-        while (İcra_Et < uzunluq_VALUE && 입력[İcra_Et] == ' ') İcra_Et++;
+    static void Əmr(int[] giriş, int İcra_Et, int uzunluq_VALUE, int Gedişat) {
+        while (İcra_Et < uzunluq_VALUE && giriş[İcra_Et] == ' ') İcra_Et++;
         int 끝 = uzunluq_VALUE;
-        while (끝 > İcra_Et && 입력[끝 - 1] == ' ') 끝--;
+        while (끝 > İcra_Et && giriş[끝 - 1] == ' ') 끝--;
         int 수 = 끝 - İcra_Et;
         if (수 < 1 || 수 > 63) { SMS_Terminal.Yazma("올바르지 않은 FAYL Ad\n"); return; }
-        for (int slot_daxiletmə = 0; slot_daxiletmə < 64; slot_daxiletmə++) Ad[slot_daxiletmə] = slot_daxiletmə < 수 ? 입력[İcra_Et + slot_daxiletmə] : 0;
+        for (int slot_daxiletmə = 0; slot_daxiletmə < 64; slot_daxiletmə++) Ad[slot_daxiletmə] = slot_daxiletmə < 수 ? giriş[İcra_Et + slot_daxiletmə] : 0;
         int INDEX = FIND_daxiletmə(Ad, 수);
         if (INDEX == -22) { SMS_Terminal.Yazma("올바르지 않은 FAYL Ad\n"); return; }
         if (Gedişat == 0) {
@@ -76,16 +76,16 @@ public final class Yaddaş_fayl_sistemi {
         } else { 이름들[INDEX * 64] = 0; ölçünü_dəyişmək_Siyahı[INDEX] = 0; SMS_Terminal.Yazma("파일을 지웠습니다\n"); }
     }
 
-    static boolean 정확(int[] 입력, int uzunluq_VALUE, String 문구) {
+    static boolean 정확(int[] giriş, int uzunluq_VALUE, String 문구) {
         if (uzunluq_VALUE != 문구.length()) return false;
-        for (int slot_daxiletmə = 0; slot_daxiletmə < uzunluq_VALUE; slot_daxiletmə++) if (입력[slot_daxiletmə] != 문구.charAt(slot_daxiletmə)) return false;
+        for (int slot_daxiletmə = 0; slot_daxiletmə < uzunluq_VALUE; slot_daxiletmə++) if (giriş[slot_daxiletmə] != 문구.charAt(slot_daxiletmə)) return false;
         return true;
     }
 
-    static void 편집줄(int[] 입력, int uzunluq_VALUE, boolean xətt_dolub_daşma) {
-        if (정확(입력, uzunluq_VALUE, ".cancel")) {
+    static void 편집줄(int[] giriş, int uzunluq_VALUE, boolean xətt_dolub_daşma) {
+        if (정확(giriş, uzunluq_VALUE, ".cancel")) {
             편집중 = false; SMS_Terminal.Yazma("취소했습니다. 원래 파일은 그대로입니다\n");
-        } else if (정확(입력, uzunluq_VALUE, ".save")) {
+        } else if (정확(giriş, uzunluq_VALUE, ".save")) {
             편집중 = false;
             if (dolub_daşma_VALUE) { SMS_Terminal.Yazma("입력이 너무 깁니다. 원래 파일은 그대로입니다\n"); return; }
             int 수 = 0;
@@ -95,19 +95,19 @@ public final class Yaddaş_fayl_sistemi {
             SMS_Terminal.수쓰기(ölçü); SMS_Terminal.문자(10);
         } else if (xətt_dolub_daşma || uzunluq_VALUE + 1 > 최대크기 - redaktə_ölçünü_dəyişmək) dolub_daşma_VALUE = true;
         else {
-            for (int 수 = 0; 수 < uzunluq_VALUE; 수++) redaktə_VALUE[redaktə_ölçünü_dəyişmək++] = 입력[수];
+            for (int 수 = 0; 수 < uzunluq_VALUE; 수++) redaktə_VALUE[redaktə_ölçünü_dəyişmək++] = giriş[수];
             redaktə_VALUE[redaktə_ölçünü_dəyişmək++] = 10;
         }
     }
 
-    static void 예제(String FAYL, String Məzmun_VALUE) {
+    static void illüstrasiya(String FAYL, String Məzmun_VALUE) {
         for (int 수 = 0; 수 < 64; 수++) Ad[수] = 수 < FAYL.length() ? FAYL.charAt(수) : 0;
         for (int 수 = 0; 수 < Məzmun_VALUE.length(); 수++) redaktə_VALUE[수] = Məzmun_VALUE.charAt(수);
         Store_VALUE(Ad, FAYL.length(), redaktə_VALUE, Məzmun_VALUE.length());
     }
 
     static void Hazırla() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        illüstrasiya("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int Qrup_VALUE = cihaz_VALUE.자바파일묶음(), Böyüklük = cihaz_VALUE.자바파일묶음크기();
         if (Böyüklük < 8 || 실행관리.수(Qrup_VALUE) != 0x464a4b4a) { SMS_Terminal.Yazma("올바르지 않은 Java FAYL Qrup_VALUE\n"); return; }
         int element_COUNT = 실행관리.수(Qrup_VALUE + 4);

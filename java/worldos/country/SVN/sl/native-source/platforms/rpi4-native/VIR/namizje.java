@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 프레임버퍼 위의 작은 Izvedi_ukaz 화면. 입력은 UART의 TAB/ENTER/Q를 사용한다.
+/** 프레임버퍼 위의 작은 Izvedi_ukaz ekran. 입력은 UART의 TAB/ENTER/Q를 사용한다.
  * lastno 5x7 영문 글꼴의 제한된 UI이며 Swing, USB HID, 한글 입력기는 아니다.
  */
 public final class namizje {
@@ -17,7 +17,7 @@ public final class namizje {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int številka_VALUE(int znak_VALUE) { return znak_VALUE <= '9' ? znak_VALUE - '0' : znak_VALUE - 'A' + 10; }
-    static void Besedilo(int 가로, int Navpično_položaj, String vsebina_VALUE, int 색) {
+    static void Besedilo(int 가로, int Navpično_položaj, String vsebina_VALUE, int barva) {
         for (int znak_VALUE = 0; znak_VALUE < vsebina_VALUE.length(); znak_VALUE++) {
             int 찾음 = -1;
             for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == vsebina_VALUE.charAt(znak_VALUE)) 찾음 = 후보;
@@ -26,7 +26,7 @@ public final class namizje {
                 int Položaj = 찾음 * 14 + ROW_VALUE * 2;
                 int bit_VALUE = številka_VALUE(모양들.charAt(Položaj)) * 16 + številka_VALUE(모양들.charAt(Položaj + 1));
                 for (int COLUMN_VALUE = 0; COLUMN_VALUE < 5; COLUMN_VALUE++) if ((bit_VALUE & (16 >> COLUMN_VALUE)) != 0)
-                    jedro.pravokotnik(가로 + znak_VALUE * 12 + COLUMN_VALUE * 2, Navpično_položaj + ROW_VALUE * 2, 2, 2, 색);
+                    jedro.pravokotnik(가로 + znak_VALUE * 12 + COLUMN_VALUE * 2, Navpično_položaj + ROW_VALUE * 2, 2, 2, barva);
             }
         }
     }
@@ -50,16 +50,16 @@ public final class namizje {
         그리기(izbor_VALUE, stanje_VALUE);
         단말.Pisanje("GUI READY: UART TAB selects, ENTER runs, Q exits\n");
         while (true) {
-            int 입력 = Tabla.직렬읽기();
-            if (입력 < 0) { Tabla.YIELD_CPE(); continue; }
-            if (입력 == 10 && 앞줄) { 앞줄 = false; continue; }
-            앞줄 = 입력 == 13;
-            if (입력 >= '1' && 입력 <= '5') { izbor_VALUE = 입력 - '1'; 입력 = 13; }
-            if (입력 == 't' || 입력 == 'T') { 명령해석기.Terminal(false); return; }
-            if (입력 == 'q' || 입력 == 'Q' || 입력 == 27) break;
-            if (입력 == 9 || 입력 == 'j') {
+            int Vnos = Tabla.직렬읽기();
+            if (Vnos < 0) { Tabla.YIELD_CPE(); continue; }
+            if (Vnos == 10 && 앞줄) { 앞줄 = false; continue; }
+            앞줄 = Vnos == 13;
+            if (Vnos >= '1' && Vnos <= '5') { izbor_VALUE = Vnos - '1'; Vnos = 13; }
+            if (Vnos == 't' || Vnos == 'T') { 명령해석기.Terminal(false); return; }
+            if (Vnos == 'q' || Vnos == 'Q' || Vnos == 27) break;
+            if (Vnos == 9 || Vnos == 'j') {
                 izbor_VALUE = (izbor_VALUE + 1) % 5; 그리기(izbor_VALUE, stanje_VALUE); 단말.Pisanje("GUI FOCUS "); 단말.수(izbor_VALUE); 단말.문자(10);
-            } else if (입력 == 13 || 입력 == 10) {
+            } else if (Vnos == 13 || Vnos == 10) {
                 if (izbor_VALUE == 4) { 명령해석기.Terminal(false); return; }
                 int REZULTAT;
                 if (izbor_VALUE < 2) REZULTAT = Tabla.izvajati_uporabnik_aplikacija(izbor_VALUE == 0 ? 0 : 9);
@@ -72,7 +72,7 @@ public final class namizje {
                 단말.Pisanje("GUI ACTION "); 단말.수(izbor_VALUE); 단말.Pisanje(" RESULT "); 단말.수(REZULTAT); 단말.문자(10);
             }
         }
-        jedro.화면();
+        jedro.ekran();
         단말.Pisanje("GUI EXIT\n");
     }
 }

@@ -9,7 +9,7 @@ import 한국어.자체.실행할일;
 import 한국어.자체.동작받이;
 import 한국어.자체.동작알림;
 
-/** 자체 커널의 Swing Dritare: sq 입력 → Buton → LEXOMË_eb81d7d9 Teksti freskoj. */
+/** 자체 커널의 Swing Dritare: sq Hyrje → Buton → LEXOMË_eb81d7d9 Teksti freskoj. */
 public class 창예제 implements 실행할일, 동작받이 {
     private Dritare 인사창;
     private SMS_fushë emër_fushë;
@@ -26,7 +26,7 @@ public class 창예제 implements 실행할일, 동작받이 {
         인사창.shto_element(인사말);
         인사창.shto_element(new Etiketë("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.shfaq_dritare();
-        출력.shkruaj_linjë("GUI 예제 Përgatit: 창예제");
+        출력.shkruaj_linjë("GUI ibret Përgatit: 창예제");
     }
 
     public void 인사하기() {

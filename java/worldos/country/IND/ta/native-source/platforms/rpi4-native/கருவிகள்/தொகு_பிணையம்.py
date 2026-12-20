@@ -24,7 +24,7 @@ def உருவாக்கு_பிணையம்(மூலம்_பாத�
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        இயக்கு_கட்டளை([காப்பகம்_கருவி, 'rcs', 새라이브러리] + இலக்கு_கோப்புகள்)
-        새라이브러리.replace(நூலகம்)
+        புதிய_தரவகம்=Path(임시경로)/'libnetwork.a'
+        இயக்கு_கட்டளை([காப்பகம்_கருவி, 'rcs', புதிய_தரவகம்] + இலக்கு_கோப்புகள்)
+        புதிய_தரவகம்.replace(நூலகம்)
     return நூலகம்

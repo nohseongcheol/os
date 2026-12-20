@@ -177,3 +177,6 @@ void inspectFileTransfer(void) {
     }
     if (replySent == replySize) { replySize = replySent = 0; if (quitProgram) disconnect(); }
 }
+
+extern __typeof__(fileTransferControl) ftp_control __attribute__((alias("fileTransferControl")));
+extern __typeof__(inspectFileTransfer) ftp_poll __attribute__((alias("inspectFileTransfer")));

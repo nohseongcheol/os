@@ -73,10 +73,10 @@ class punte_3de4fe3a:
     def executare_cadru(자신, pachet_date):
         자신.sisteme_de_informații_în_așteptare[1] += struct.pack('!I', len(pachet_date)) + pachet_date
 
-    def urmă_pachet(자신, 방향, pachet_date):
+    def urmă_pachet(자신, Direcție, pachet_date):
         if not 자신.captura or len(pachet_date)<20: return
         OFFSET_VALUE=(pachet_date[0]&15)*4
-        intrare_VALUE={'time':time.monotonic(),'direction':방향,'bytes':len(pachet_date),'protocol':pachet_date[9]}
+        intrare_VALUE={'time':time.monotonic(),'direction':Direcție,'bytes':len(pachet_date),'protocol':pachet_date[9]}
         if pachet_date[9]==6 and len(pachet_date)>=OFFSET_VALUE+20:
             원본자료,destinație_date_adresa,순서번호,확인번호,configurație_Serviciu_de_transfer_inteligent_în_fundal,Fereastră=struct.unpack_from('!HHIIHH',pachet_date,OFFSET_VALUE)
             intrare_VALUE.update(source=원본자료,destination=destinație_date_adresa,seq=순서번호,ack=확인번호,flags=configurație_Serviciu_de_transfer_inteligent_în_fundal&255,window=Fereastră,

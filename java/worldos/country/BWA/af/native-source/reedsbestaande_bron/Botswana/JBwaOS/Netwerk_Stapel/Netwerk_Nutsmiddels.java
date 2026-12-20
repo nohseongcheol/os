@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package Botswana.JBwaOS.Netwerk_Stapel;
 
-/** Ethernet/ARP/IPv4/ICMP/UDP 계층이 공유하는 greep_VALUE 순서와 검사합 도구다. */
+/** Ethernet/ARP/IPv4/ICMP/UDP 계층이 공유하는 greep_VALUE 순서와 kontrolesom 도구다. */
 public final class Netwerk_Nutsmiddels {
     private Netwerk_Nutsmiddels() {
     }

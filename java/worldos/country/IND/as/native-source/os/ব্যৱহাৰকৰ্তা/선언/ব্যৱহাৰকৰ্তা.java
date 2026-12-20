@@ -11,7 +11,7 @@ public final class ব্যৱহাৰকৰ্তা {
     public static native int লিখক_ফাইল(int[] নাম, int[] ডাটা, int দৈর্ঘ্য_মান);
     public static native int লিখা(String সামগ্ৰী_মান);
     public static native int 인수개수();
-    public static native String 인수(int ইনডেক্স);
+    public static native String তৰ্কসমূহ(int ইনডেক্স);
     public static native int 실행권한();
     public static native int খোলক_নেটৱৰ্ক(int স্থানীয়_পৰ্ট);
     public static native int ই_মেইল_কৰক_ডাটা(int হেণ্ডেল_মান, int ঠিকনা, int গন্তব্য_স্থান_পৰ্ট, int[] ডাটা, int দৈর্ঘ্য_মান);

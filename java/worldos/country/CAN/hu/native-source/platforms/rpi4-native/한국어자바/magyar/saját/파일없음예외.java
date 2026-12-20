@@ -4,6 +4,6 @@ package magyar.saját;
 /** 한국어로 bevallás·던지기·잡기를 할 szám 있는 파일없음예외. */
 public class 파일없음예외 extends I_O_kivétel {
     public 파일없음예외() { super(); }
-    public 파일없음예외(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public 파일없음예외(String Leírás) { super(Leírás); }
+    public String Leírás() { return getMessage(); }
 }

@@ -19,3 +19,5 @@ unsigned milisegundos(void){return pk_ticks_ms();}
 int esperarDibujoPara(void){return pk_graphics_wait();}
 int anchuraPantalla(void){return leerAnchuraPantalla();}
 int alturaPantalla(void){return leerAlturaPantalla();}
+
+extern __typeof__(iniciarUsuario) user_start __attribute__((alias("iniciarUsuario")));

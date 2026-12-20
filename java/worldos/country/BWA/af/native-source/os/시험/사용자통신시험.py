@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""werklik_data ring 3 ELF/hou UDP 왕복/beskerm_VALUE Fout/tyd_VALUE 제한/잘못된 ELF를 검증한다."""
+"""werklik_data ring 3 ELF/hou UDP 왕복/beskerm_VALUE Fout/tyd_VALUE Limiet/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -47,8 +47,8 @@ class virtueel_masjien:
             self.Sluit()
             raise
 
-    def wag_stand(self, 문구, Loop=0, 제한=15):
-        끝 = time.monotonic() + 제한
+    def wag_stand(self, 문구, Loop=0, Limiet=15):
+        끝 = time.monotonic() + Limiet
         while time.monotonic() < 끝:
             if 문구.encode() in self.LOG_ry[Loop:]:
                 return self.LOG_ry[Loop:].decode('utf-8', 'replace')
@@ -220,7 +220,7 @@ def uitvoer_bevel():
                     masjien.Opdrag('run ' + Naam, ['Exit: ' + str(stand_VALUE)])
                     masjien.Opdrag('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 maatreël['protection'] = masjien.LOG_ry.decode()
-                print('PASS: gebruiker Geheue_data/hardeware_ombou 격리, 잘못된 wyser/ELF, CPU uitsondering, 무한 sprint_VALUE 제한', flush=True)
+                print('PASS: gebruiker Geheue_data/hardeware_ombou 격리, 잘못된 wyser/ELF, CPU uitsondering, 무한 sprint_VALUE Limiet', flush=True)
             finally:
                 (Posisie / 'build/보호시험-last.log').write_bytes(masjien.LOG_ry)
                 masjien.Sluit()

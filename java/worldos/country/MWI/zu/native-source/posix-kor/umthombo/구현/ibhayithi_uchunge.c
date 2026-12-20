@@ -23,7 +23,7 @@ void *memset(void *isikhumulo_inani, int inani, size_t 바이트수) {
 }
 int putchar(int 문자) { unsigned char inani = 문자; return write(1, &inani, 1) == 1 ? inani : EOF; }
 int puts(const char *uchunge_inani) {
-    size_t ubude_inani = strlen(uchunge_inani), 위치 = 0;
-    while (위치 < ubude_inani) { ssize_t 결과 = write(1, uchunge_inani + 위치, ubude_inani - 위치); if (결과 <= 0) return EOF; 위치 += 결과; }
+    size_t ubude_inani = strlen(uchunge_inani), Isimo = 0;
+    while (Isimo < ubude_inani) { ssize_t 결과 = write(1, uchunge_inani + Isimo, ubude_inani - Isimo); if (결과 <= 0) return EOF; Isimo += 결과; }
     return putchar('\n') == EOF ? EOF : 0;
 }

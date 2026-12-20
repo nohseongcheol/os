@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.ডাইৰেক্টৰী_মান = Path(self.임시.name)
 
-    def বিল্ড_উৎস(self, উৎস, 추가=None, 성공=True, লক্ষ্য='linux', 내보냄=None):
+    def বিল্ড_উৎস(self, উৎস, 추가=None, সফল=True, লক্ষ্য='linux', 내보냄=None):
         পথ_সূচী = []
         for নাম, সামগ্ৰী_মান in dict({'시험': উৎস}, **(추가 or {})).items():
             পথ = self.ডাইৰেক্টৰী_মান / (নাম + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: কমান্ড += ['--export', 내보냄]
         পৰিমাপ = subprocess.run(কমান্ড + পথ_সূচী,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if সফল:
             self.assertEqual(পৰিমাপ.returncode, 0, পৰিমাপ.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(পৰিমাপ.returncode, 0)
@@ -37,7 +37,7 @@ class 네이티브시험(unittest.TestCase):
     def 자바대조(self, উৎস, 추가=None):
         self.বিল্ড_উৎস(উৎস, 추가)
         (self.ডাইৰেক্টৰী_মান / 'হ_ষ্ট.java').write_text(
-            'public class হ_ষ্ট { public static void main(String[] 인수) { System.exit(시험.সঞ্চালন()); } }', encoding='utf-8')
+            'public class হ_ষ্ট { public static void main(String[] তৰ্কসমূহ) { System.exit(시험.সঞ্চালন()); } }', encoding='utf-8')
         subprocess.run(['javac', '-encoding', 'UTF-8', '-d', str(self.ডাইৰেক্টৰী_মান)] +
                        [str(পথ) for পথ in self.ডাইৰেক্টৰী_মান.glob('*.java')], check=True, timeout=30)
         기대 = subprocess.run(['java', '-cp', str(self.ডাইৰেক্টৰী_মান), 'হ_ষ্ট'], timeout=5).returncode
@@ -52,14 +52,14 @@ class 네이티브시험(unittest.TestCase):
                     + (가 << 나) + (가 >> 나) + (가 >>> 나);
             }
             public static int সঞ্চালন() {
-                int 합 = 7;
+                int যোগফল = 7;
                 int মান = 12345;
                 for (int ইনডেক্স = -65; ইনডেক্স <= 65; ইনডেক্স++) {
                     মান = মান * 1664525 + 1013904223;
-                    합 = 합 * 31 + 섞기(মান, ইনডেক্স);
-                    합 += (byte)মান + (short)মান + (char)মান;
+                    যোগফল = যোগফল * 31 + 섞기(মান, ইনডেক্স);
+                    যোগফল += (byte)মান + (short)মান + (char)মান;
                 }
-                return (합 & 0x7fffffff) % 251;
+                return (যোগফল & 0x7fffffff) % 251;
             }
         }''')
 
@@ -67,11 +67,11 @@ class 네이티브시험(unittest.TestCase):
         self.자바대조('''public class 시험 {
             static int[] মান = {0, 1, -1, 7, -7, 2147483647, -2147483648};
             public static int সঞ্চালন() {
-                int 합 = 13;
+                int যোগফল = 13;
                 for (int 가 = 0; 가 < মান.length; 가++)
                     for (int 나 = 1; 나 < মান.length; 나++)
-                        합 = 합 * 31 + মান[가] / মান[나] + মান[가] % মান[나];
-                return (합 & 0x7fffffff) % 251;
+                        যোগফল = যোগফল * 31 + মান[가] / মান[나] + মান[가] % মান[나];
+                return (যোগফল & 0x7fffffff) % 251;
             }
         }''')
 
@@ -89,10 +89,10 @@ class 네이티브시험(unittest.TestCase):
     def test_정적필드와인수순서(self):
         self.자바대조('''public class 시험 {
             static int মান = 보조.초기값();
-            static int 계산(int 가, int 나, int 다, int 라, int 마) {
+            static int গণনা(int 가, int 나, int 다, int 라, int 마) {
                 return 가 + 나 * 2 + 다 * 3 + 라 * 4 + 마 * 5;
             }
-            public static int সঞ্চালন() { return 계산(1, 2, 3, 4, মান) + 보조.পড়া(); }
+            public static int সঞ্চালন() { return গণনা(1, 2, 3, 4, মান) + 보조.পড়া(); }
         }''', {'보조': '''public class 보조 {
             static int মান = 3;
             static int 초기값() { return ++মান; }
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         선언 = '\n'.join('int মান{} = {};'.format(ইনডেক্স, ইনডেক্স) for ইনডেক্স in range(270))
         덧셈 = '+'.join('মান{}'.format(ইনডেক্স) for ইনডেক্স in range(270))
         self.자바대조('public class 시험 { public static int সঞ্চালন() {' + 선언 +
-                    'মান_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'মান269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
-                self.বিল্ড_উৎস('public class 시험 { ' + 몸체 + ' }', 성공=False)
+                self.বিল্ড_উৎস('public class 시험 { ' + 몸체 + ' }', সফল=False)
 
     def test_실패시기존출력보존(self):
         নিৰ্গম = self.ডাইৰেক্টৰী_মান / 'native'
         নিৰ্গম.write_bytes(b'original-output')
-        self.বিল্ড_উৎস('public class 시험 { public static int সঞ্চালন() { return missing; } }', 성공=False)
+        self.বিল্ড_উৎস('public class 시험 { public static int সঞ্চালন() { return missing; } }', সফল=False)
         self.assertEqual(নিৰ্গম.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.ডাইৰেক্টৰী_মান / 'native')]))
         # ব্যৱহাৰকৰ্তা ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.বিল্ড_উৎস('public class 시험 { public static int সঞ্চালন() { return চেলফোন_মান.포트읽기(1); } }',
-                    {'চেলফোন_মান': 'public class চেলফোন_মান { public static native int 포트읽기(int মান); }'}, 성공=False, লক্ষ্য='user')
+                    {'চেলফোন_মান': 'public class চেলফোন_মান { public static native int 포트읽기(int মান); }'}, সফল=False, লক্ষ্য='user')
 
     def test_내보내기검증(self):
         উৎস = 'public class 시험 { public static int সঞ্চালন() { return 0; } static int 호출(int মান) { return মান; } }'
         self.বিল্ড_উৎস(উৎস, লক্ষ্য='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.ডাইৰেক্টৰী_মান / 'native')]))
-        self.বিল্ড_উৎস(উৎস, 성공=False, 내보냄='bad;name=시험.호출')
-        self.বিল্ড_উৎস(উৎস, 성공=False, 내보냄='missing=시험.없음')
+        self.বিল্ড_উৎস(উৎস, সফল=False, 내보냄='bad;name=시험.호출')
+        self.বিল্ড_উৎস(উৎস, সফল=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

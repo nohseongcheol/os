@@ -4,7 +4,7 @@ public final class sisitemu_igikoresho {
     static int aderesi_agaciro;
     static boolean 같음(int umugerekashakiro, String Ijambo_SMS) { return 명령해석기.같음(umugerekashakiro, Ijambo_SMS); }
     static int 개수() { return 명령해석기.토큰수; }
-    static void kudakora_agaciro(String NSOMA_eb81d7d9) { 명령해석기.결과=2; 단말.kwandika(NSOMA_eb81d7d9); 단말.문자(10); }
+    static void kudakora_agaciro(String NSOMA_eb81d7d9) { 명령해석기.Igisubizo=2; 단말.kwandika(NSOMA_eb81d7d9); 단말.문자(10); }
     static void IKOSA(int agaciro) { 명령해석기.IKOSA(agaciro); }
     static void 수항목(String Izina, int agaciro) { 단말.kwandika(Izina); 단말.수(agaciro); 단말.문자(10); }
     static int umubare_agaciro(int umugerekashakiro, int 한도) {
@@ -46,8 +46,8 @@ public final class sisitemu_igikoresho {
         int aderesi=aderesi_agaciro;
         if(!주소읽기(ihuriro+1)){kudakora_agaciro("Invalid IPv4 netmask");return;} int masiki_agaciro=aderesi_agaciro;
         if(!주소읽기(ihuriro+2)){kudakora_agaciro("Invalid IPv4 gateway");return;}
-        int 결과=보드.Urusobemiyoboro_Amagenamiterere(0,aderesi,masiki_agaciro,aderesi_agaciro);
-        if(결과<0) { IKOSA(결과); if(결과==-16)단말.kwandika("Close sockets and stop ftpd before changing address.\n"); }
+        int Igisubizo=보드.Urusobemiyoboro_Amagenamiterere(0,aderesi,masiki_agaciro,aderesi_agaciro);
+        if(Igisubizo<0) { IKOSA(Igisubizo); if(Igisubizo==-16)단말.kwandika("Close sockets and stop ftpd before changing address.\n"); }
         else { 단말.kwandika("IPv4 configuration applied (until reboot)\n"); kugaragaza_Urusobemiyoboro_imimerere(); }
     }
     static void Urusobemiyoboro_ibwiriza(boolean Aderesi_IP) {
@@ -74,9 +74,9 @@ public final class sisitemu_igikoresho {
         }
         단말.kwandika("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
-    static boolean 기다림(int 밀리초) {
-        int ihuriro=보드.밀리초();
-        while(보드.밀리초()-ihuriro<밀리초) {
+    static boolean 기다림(int milisegonda) {
+        int ihuriro=보드.milisegonda();
+        while(보드.milisegonda()-ihuriro<milisegonda) {
             if(셸입출력.대화가능()!=0){int inyuguti_agaciro=보드.직렬읽기();if(inyuguti_agaciro==3 || inyuguti_agaciro=='q' || inyuguti_agaciro=='Q' || inyuguti_agaciro==27 || inyuguti_agaciro==-4096)return false;}
             보드.gusubika_CPU();
         }
@@ -87,7 +87,7 @@ public final class sisitemu_igikoresho {
         for(int 자리=1;자리<개수();자리++) {
             if(같음(자리,"-c")){횟수=umubare_agaciro(++자리,100);if(횟수<1){kudakora_agaciro("ping: -c 1..100");return;}}
             else if(같음(자리,"-W")){제한=umubare_agaciro(++자리,10);if(제한<1){kudakora_agaciro("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(gusimbuza_igishya<0)gusimbuza_igishya=자리;else{kudakora_agaciro("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(gusimbuza_igishya<0)gusimbuza_igishya=자리;else{kudakora_agaciro("사용법: ping [-c 횟수] [-W amasogonda] IPv4");return;}
         }
         if(gusimbuza_igishya<0 || !주소읽기(gusimbuza_igishya)){kudakora_agaciro("ping: an IPv4 address is required (DNS is not configured)");return;}
         int aderesi=aderesi_agaciro, 보낸수=0, 받은수=0, 누적=0, 최솟값=100000, 최댓값=0;
@@ -96,20 +96,20 @@ public final class sisitemu_igikoresho {
         for(int umujyo_agaciro=1;umujyo_agaciro<=횟수 && 계속;umujyo_agaciro++) {
             int 처리값=보드.응답보내기(aderesi,umujyo_agaciro);
             if(처리값<0){IKOSA(처리값);break;}보낸수++;
-            int ihuriro=보드.밀리초();
-            while(보드.응답읽기(0)==-11 && 보드.밀리초()-ihuriro<제한)if(!기다림(1)){계속=false;break;}
+            int ihuriro=보드.milisegonda();
+            while(보드.응답읽기(0)==-11 && 보드.milisegonda()-ihuriro<제한)if(!기다림(1)){계속=false;break;}
             if(!계속)break;
             if(보드.응답읽기(0)==0){
-                int 시간=보드.응답읽기(1);받은수++;누적+=시간;if(시간<최솟값)최솟값=시간;if(시간>최댓값)최댓값=시간;
-                단말.kwandika("32 bytes from ");kwandika_aderesi(aderesi);단말.kwandika(" seq=");단말.수(umujyo_agaciro);단말.kwandika(" ttl=");단말.수(보드.응답읽기(2));단말.kwandika(" time=");단말.수(시간);단말.kwandika(" ms\n");
+                int igihe=보드.응답읽기(1);받은수++;누적+=igihe;if(igihe<최솟값)최솟값=igihe;if(igihe>최댓값)최댓값=igihe;
+                단말.kwandika("32 bytes from ");kwandika_aderesi(aderesi);단말.kwandika(" seq=");단말.수(umujyo_agaciro);단말.kwandika(" ttl=");단말.수(보드.응답읽기(2));단말.kwandika(" time=");단말.수(igihe);단말.kwandika(" ms\n");
             }else{단말.kwandika("Request timeout seq=");단말.수(umujyo_agaciro);단말.문자(10);}
             if(umujyo_agaciro<횟수)계속=기다림(200);
         }
         단말.수(보낸수);단말.kwandika(" transmitted, ");단말.수(받은수);단말.kwandika(" received, ");단말.수(보낸수==0?100:(보낸수-받은수)*100/보낸수);단말.kwandika("% packet loss\n");
         if(받은수>0){단말.kwandika("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/받은수);단말.문자('/');단말.수(최댓값);단말.kwandika(" ms\n");}
-        명령해석기.결과=계속?(받은수==0?1:0):130;
+        명령해석기.Igisubizo=계속?(받은수==0?1:0):130;
     }
-    static void kugaragaza_Igikorwa() { 단말.kwandika("up ");단말.수(보드.밀리초()/1000);단말.kwandika(" seconds\n"); }
+    static void kugaragaza_Igikorwa() { 단말.kwandika("up ");단말.수(보드.milisegonda()/1000);단말.kwandika(" seconds\n"); }
     static void kugaragaza_ububiko() {
         수항목("ARM RAM KiB (firmware): ",보드.isaba_sisitemu(0,0));
         수항목("Kernel image+BSS+stack KiB: ",보드.isaba_sisitemu(1,0));
@@ -123,7 +123,7 @@ public final class sisitemu_igikoresho {
     }
     static void 작업보기() {
         단말.kwandika("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.kwandika("1 - RUN - - ");단말.수(보드.밀리초());단말.kwandika(" kernel/shell\n");
+        단말.kwandika("1 - RUN - - ");단말.수(보드.milisegonda());단말.kwandika(" kernel/shell\n");
         for(int umugerekashakiro=1;umugerekashakiro<3;umugerekashakiro++)if(보드.umukoro_imimerere(umugerekashakiro)>0){단말.수(umugerekashakiro+1);단말.kwandika(" - READY 64 - - kernel-task\n");}
         for(int umugerekashakiro=0;umugerekashakiro<4;umugerekashakiro++){
             int imimerere_agaciro=보드.isaba_sisitemu(20,umugerekashakiro);if(imimerere_agaciro==0)continue;
@@ -153,7 +153,7 @@ public final class sisitemu_igikoresho {
     }
     static void kugaragaza_ifashayoboro() {
         단말.kwandika("--- Network / system commands ---\n");
-        for(int umugerekashakiro=0;umugerekashakiro<12;umugerekashakiro++){단말.kwandika(표준말(umugerekashakiro));단말.kwandika(" / ");단말.kwandika(관리명령.Ijambo_SMS(umugerekashakiro));단말.kwandika(" : ");단말.kwandika(관리명령.설명(umugerekashakiro));단말.문자(10);}
+        for(int umugerekashakiro=0;umugerekashakiro<12;umugerekashakiro++){단말.kwandika(표준말(umugerekashakiro));단말.kwandika(" / ");단말.kwandika(관리명령.Ijambo_SMS(umugerekashakiro));단말.kwandika(" : ");단말.kwandika(관리명령.Isobanuramiterere(umugerekashakiro));단말.문자(10);}
         단말.kwandika("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.kwandika("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.kwandika("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

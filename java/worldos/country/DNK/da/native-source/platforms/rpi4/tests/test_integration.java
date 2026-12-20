@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import Dansk.자바.*;
+import Dansk.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -47,7 +47,7 @@ public class test_integration {
                     socket_VÆRDI.getOutputStream().write(brødtekst);
                 } catch (IOException fejl) { throw new UncheckedIOException(fejl); }
             });
-            bekræfte(통신.TAG_VÆRDI(URI.create("http://127.0.0.1:" + server_VÆRDI.getLocalPort()), Duration.ofSeconds(30)).body().equals(Tekst), "HTTP_TCP");
+            bekræfte(kommunikation.TAG_VÆRDI(URI.create("http://127.0.0.1:" + server_VÆRDI.getLocalPort()), Duration.ofSeconds(30)).body().equals(Tekst), "HTTP_TCP");
             svar.get(30, TimeUnit.SECONDS);
         } finally { arbejder_VÆRDI.shutdownNow(); }
         bekræfte(new ProcessBuilder("/bin/echo", "Proces_VÆRDI").start().waitFor() == 0, "PROCESS");

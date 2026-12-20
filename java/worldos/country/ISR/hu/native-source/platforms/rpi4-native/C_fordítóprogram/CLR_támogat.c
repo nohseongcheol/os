@@ -52,7 +52,7 @@ long double strtold(const char*sztring_adat,char**megszüntet_Ofszet){
     for(;;){int kódpont=*sztring_adat,cél_adat=kódpont>='0'&&kódpont<='9'?kódpont-'0':kódpont>='a'&&kódpont<='f'?kódpont-'a'+10:kódpont>='A'&&kódpont<='F'?kódpont-'A'+10:99;
         if(kódpont=='.'&&!소수부){소수부=1;sztring_adat++;continue;}if(cél_adat>=Háttér_ÉRTÉK)break;하나라도=1;sztring_adat++;임시값=임시값*Háttér_ÉRTÉK+cél_adat;if(소수부)méret*=Háttér_ÉRTÉK;
     }임시값/=méret;
-    if((Háttér_ÉRTÉK==10&&(*sztring_adat=='e'||*sztring_adat=='E'))||(Háttér_ÉRTÉK==16&&(*sztring_adat=='p'||*sztring_adat=='P'))){const char*bemutató_ÉRTÉK=sztring_adat++;int 빼기=0;if(*sztring_adat=='-'||*sztring_adat=='+')빼기=*sztring_adat++=='-';int cikk_DARAB=0,bejegyzés_DARAB=0;while(*sztring_adat>='0'&&*sztring_adat<='9'){bejegyzés_DARAB++;if(cikk_DARAB<20000)cikk_DARAB=cikk_DARAB*10+*sztring_adat-'0';sztring_adat++;}if(!bejegyzés_DARAB)sztring_adat=bemutató_ÉRTÉK;else{long double tényező=Háttér_ÉRTÉK==16?2:10;while(cikk_DARAB-->0&&cikk_DARAB<200000)임시값=빼기?임시값/tényező:임시값*tényező;}}
+    if((Háttér_ÉRTÉK==10&&(*sztring_adat=='e'||*sztring_adat=='E'))||(Háttér_ÉRTÉK==16&&(*sztring_adat=='p'||*sztring_adat=='P'))){const char*bemutató_ÉRTÉK=sztring_adat++;int mínusz=0;if(*sztring_adat=='-'||*sztring_adat=='+')mínusz=*sztring_adat++=='-';int cikk_DARAB=0,bejegyzés_DARAB=0;while(*sztring_adat>='0'&&*sztring_adat<='9'){bejegyzés_DARAB++;if(cikk_DARAB<20000)cikk_DARAB=cikk_DARAB*10+*sztring_adat-'0';sztring_adat++;}if(!bejegyzés_DARAB)sztring_adat=bemutató_ÉRTÉK;else{long double tényező=Háttér_ÉRTÉK==16?2:10;while(cikk_DARAB-->0&&cikk_DARAB<200000)임시값=mínusz?임시값/tényező:임시값*tényező;}}
     if(megszüntet_Ofszet)*megszüntet_Ofszet=(char*)(하나라도?sztring_adat:START_Ofszet);return 음수여부?-임시값:임시값;
 }
 double strtod(const char*sztring_adat,char**보조항목){return (double)strtold(sztring_adat,보조항목);}float strtof(const char*sztring_adat,char**보조항목){return (float)strtold(sztring_adat,보조항목);}
@@ -71,7 +71,7 @@ int open(const char*Név,int konfiguráció_BITS,...){
 }
 int close(int fájlleíró){if(fájlleíró==100){kimenet_készít=0;return 0;}if(fájlleíró>=128&&fájlleíró<152){열림[fájlleíró-128].사용량=0;return 0;}intptr_t 반환값=사용자호출(4,fájlleíró,0,0,0,0,0);if(반환값<0){HIBA=-반환값;return -1;}return 0;}
 long read(int fájlleíró,void*adat,size_t cikk_DARAB){
-    if(fájlleíró>=128&&fájlleíró<152&&열림[fájlleíró-128].사용량){int 순번=fájlleíró-128;const fordítóprogram_erőforrás*반환값=&fordítóprogram_Források[열림[순번].KERES_INDEX];size_t 왼쪽=반환값->Méret-열림[순번].Pozíció;if(cikk_DARAB>왼쪽)cikk_DARAB=왼쪽;memcpy(adat,반환값->adat+열림[순번].Pozíció,cikk_DARAB);열림[순번].Pozíció+=cikk_DARAB;return cikk_DARAB;}
+    if(fájlleíró>=128&&fájlleíró<152&&열림[fájlleíró-128].사용량){int 순번=fájlleíró-128;const fordítóprogram_erőforrás*반환값=&fordítóprogram_Források[열림[순번].KERES_INDEX];size_t bal=반환값->Méret-열림[순번].Pozíció;if(cikk_DARAB>bal)cikk_DARAB=bal;memcpy(adat,반환값->adat+열림[순번].Pozíció,cikk_DARAB);열림[순번].Pozíció+=cikk_DARAB;return cikk_DARAB;}
     intptr_t 반환값=사용자호출(2,fájlleíró,(uintptr_t)adat,cikk_DARAB,0,0,0);if(반환값<0){HIBA=-반환값;return -1;}return 반환값;
 }
 long write(int fájlleíró,const void*adat,size_t cikk_DARAB){
@@ -99,8 +99,8 @@ int fputs(const char*sztring_adat,FILE*Fájl_bejegyzés){return fwrite(sztring_a
 static void 넣기(char*KR_adat,size_t 용량한도,size_t*aktuális_pozíció,char kódpont){if(*aktuális_pozíció+1<용량한도)KR_adat[*aktuális_pozíció]=kódpont;(*aktuális_pozíció)++;}
 int vsnprintf(char*KR_adat,size_t 용량한도,const char*formáz,va_list 가변인수){
     size_t aktuális_pozíció=0;while(*formáz){if(*formáz!='%'){넣기(KR_adat,용량한도,&aktuális_pozíció,*formáz++);continue;}formáz++;
-        int 왼쪽=0,nulla_ÉRTÉK=0,대체값=0;while(*formáz=='-'||*formáz=='0'||*formáz=='#'||*formáz=='+'||*formáz==' '){if(*formáz=='-')왼쪽=1;if(*formáz=='0')nulla_ÉRTÉK=1;if(*formáz=='#')대체값=1;formáz++;}
-        int 너비=0,pontosság_ÉRTÉK=-1;if(*formáz=='*'){너비=va_arg(가변인수,int);formáz++;}else while(*formáz>='0'&&*formáz<='9')너비=너비*10+*formáz++-'0';
+        int bal=0,nulla_ÉRTÉK=0,대체값=0;while(*formáz=='-'||*formáz=='0'||*formáz=='#'||*formáz=='+'||*formáz==' '){if(*formáz=='-')bal=1;if(*formáz=='0')nulla_ÉRTÉK=1;if(*formáz=='#')대체값=1;formáz++;}
+        int szélesség=0,pontosság_ÉRTÉK=-1;if(*formáz=='*'){szélesség=va_arg(가변인수,int);formáz++;}else while(*formáz>='0'&&*formáz<='9')szélesség=szélesség*10+*formáz++-'0';
         if(*formáz=='.'){formáz++;pontosság_ÉRTÉK=0;if(*formáz=='*'){pontosság_ÉRTÉK=va_arg(가변인수,int);formáz++;}else while(*formáz>='0'&&*formáz<='9')pontosság_ÉRTÉK=pontosság_ÉRTÉK*10+*formáz++-'0';}
         int kétbájtos_karakter=0;while(*formáz=='l'||*formáz=='z'||*formáz=='t'||*formáz=='j'||*formáz=='h'){if(*formáz!='h')kétbájtos_karakter=1;formáz++;}
         char beír_terület=*formáz?*formáz++:0,puffertár[80];const char*sztring_adat=puffertár;size_t cikk_DARAB=0;
@@ -115,11 +115,11 @@ int vsnprintf(char*KR_adat,size_t 용량한도,const char*formáz,va_list 가변
             do{számjegy_DARAB[사용량++]="0123456789abcdef"[ÉRTÉK%Háttér_ÉRTÉK];ÉRTÉK/=Háttér_ÉRTÉK;}while(ÉRTÉK);
             if(음수표시)puffertár[cikk_DARAB++]='-';if(beír_terület=='p'||(대체값&&Háttér_ÉRTÉK==16)){puffertár[cikk_DARAB++]='0';puffertár[cikk_DARAB++]='x';}
             for(int kitöltés_ÉRTÉK=(int)사용량;pontosság_ÉRTÉK>kitöltés_ÉRTÉK&&cikk_DARAB<sizeof(puffertár)-사용량;kitöltés_ÉRTÉK++)puffertár[cikk_DARAB++]='0';
-            if(nulla_ÉRTÉK&&!왼쪽&&pontosság_ÉRTÉK<0)while(너비>(int)(cikk_DARAB+사용량)&&cikk_DARAB<sizeof(puffertár)-사용량)puffertár[cikk_DARAB++]='0';
+            if(nulla_ÉRTÉK&&!bal&&pontosság_ÉRTÉK<0)while(szélesség>(int)(cikk_DARAB+사용량)&&cikk_DARAB<sizeof(puffertár)-사용량)puffertár[cikk_DARAB++]='0';
             while(사용량)puffertár[cikk_DARAB++]=számjegy_DARAB[--사용량];
         }else{puffertár[0]='?';cikk_DARAB=1;}
-        if(너비>4096)너비=4096;while(!왼쪽&&너비>(int)cikk_DARAB){넣기(KR_adat,용량한도,&aktuális_pozíció,' ');너비--;}
-        for(size_t 순번=0;순번<cikk_DARAB;순번++)넣기(KR_adat,용량한도,&aktuális_pozíció,sztring_adat[순번]);while(왼쪽&&너비>(int)cikk_DARAB){넣기(KR_adat,용량한도,&aktuális_pozíció,' ');너비--;}
+        if(szélesség>4096)szélesség=4096;while(!bal&&szélesség>(int)cikk_DARAB){넣기(KR_adat,용량한도,&aktuális_pozíció,' ');szélesség--;}
+        for(size_t 순번=0;순번<cikk_DARAB;순번++)넣기(KR_adat,용량한도,&aktuális_pozíció,sztring_adat[순번]);while(bal&&szélesség>(int)cikk_DARAB){넣기(KR_adat,용량한도,&aktuális_pozíció,' ');szélesség--;}
     }if(용량한도)KR_adat[aktuális_pozíció<용량한도?aktuális_pozíció:용량한도-1]=0;return aktuális_pozíció;
 }
 int snprintf(char*KR_adat,size_t 용량한도,const char*Fájl_bejegyzés,...){va_list 첫째값;va_start(첫째값,Fájl_bejegyzés);int 반환값=vsnprintf(KR_adat,용량한도,Fájl_bejegyzés,첫째값);va_end(첫째값);return 반환값;}
@@ -127,3 +127,5 @@ int sprintf(char*KR_adat,const char*Fájl_bejegyzés,...){va_list 첫째값;va_s
 int vfprintf(FILE*Stream_ÉRTÉK,const char*Fájl_bejegyzés,va_list 첫째값){char MPERC_ÉRTÉK[2048];int cikk_DARAB=vsnprintf(MPERC_ÉRTÉK,sizeof(MPERC_ÉRTÉK),Fájl_bejegyzés,첫째값);if(cikk_DARAB>2047)cikk_DARAB=2047;return fwrite(MPERC_ÉRTÉK,1,cikk_DARAB,Stream_ÉRTÉK)==(size_t)cikk_DARAB?cikk_DARAB:-1;}
 int fprintf(FILE*Stream_ÉRTÉK,const char*Fájl_bejegyzés,...){va_list 첫째값;va_start(첫째값,Fájl_bejegyzés);int 반환값=vfprintf(Stream_ÉRTÉK,Fájl_bejegyzés,첫째값);va_end(첫째값);return 반환값;}
 int printf(const char*Fájl_bejegyzés,...){va_list 첫째값;va_start(첫째값,Fájl_bejegyzés);int 반환값=vfprintf(stdout,Fájl_bejegyzés,첫째값);va_end(첫째값);return 반환값;}
+
+extern __typeof__(C_kimenet) cc_output __attribute__((alias("C_kimenet")));

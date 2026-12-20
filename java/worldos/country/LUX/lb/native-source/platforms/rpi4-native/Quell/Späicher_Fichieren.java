@@ -37,7 +37,7 @@ public final class Späicher_Fichieren {
         Wee[INDEX] = VALUE; return 0;
     }
     static int FIND_Agab() {
-        for (int Fichier_INDEX = 0; Fichier_INDEX < Fichier_COUNT; Fichier_INDEX++) if (이름길이[Fichier_INDEX] > 0 && 이름길이[Fichier_INDEX] == 정규길이 && 접두(Numm, Fichier_INDEX * 64, 이름길이[Fichier_INDEX], 정규, 정규길이)) return Fichier_INDEX;
+        for (int Fichier_INDEX = 0; Fichier_INDEX < Fichier_COUNT; Fichier_INDEX++) if (이름길이[Fichier_INDEX] > 0 && 이름길이[Fichier_INDEX] == 정규길이 && Prefix(Numm, Fichier_INDEX * 64, 이름길이[Fichier_INDEX], 정규, 정규길이)) return Fichier_INDEX;
         return -1;
     }
     public static int ariichten(int 플래그) {
@@ -86,11 +86,11 @@ public final class Späicher_Fichieren {
         if (Längt_VALUE[Fichier] < positionéieren[Slot_Agab]) Längt_VALUE[Fichier] = positionéieren[Slot_Agab];
         return 1;
     }
-    public static int sichen_positionéieren(int 서술자, int 거리, int projezéieren_Racinn) {
+    public static int sichen_positionéieren(int 서술자, int Distanz, int projezéieren_Racinn) {
         int Slot_Agab = verifizéieren(서술자);
         if (Slot_Agab < 0) return -9;
-        if (projezéieren_Racinn < 0 || projezéieren_Racinn > 2 || 거리 < -16384 || 거리 > 16384) return -22;
-        int 새위치 = 거리 + (projezéieren_Racinn == 0 ? 0 : projezéieren_Racinn == 1 ? positionéieren[Slot_Agab] : Längt_VALUE[Zil[Slot_Agab]]);
+        if (projezéieren_Racinn < 0 || projezéieren_Racinn > 2 || Distanz < -16384 || Distanz > 16384) return -22;
+        int 새위치 = Distanz + (projezéieren_Racinn == 0 ? 0 : projezéieren_Racinn == 1 ? positionéieren[Slot_Agab] : Längt_VALUE[Zil[Slot_Agab]]);
         if (새위치 < 0 || 새위치 > 16384) return -22;
         positionéieren[Slot_Agab] = 새위치; return 새위치;
     }
@@ -133,7 +133,7 @@ public final class Späicher_Fichieren {
     public static int 공개파일크기(int INDEX) { return INDEX >= 0 && INDEX < Fichier_COUNT ? Längt_VALUE[INDEX] : -22; }
     static int[] 정규 = new int[64], 현재 = new int[64], Verzeechnes_Numm = new int[16 * 64], Verzeechnes_Längt = new int[16];
     static int 정규길이, 현재길이;
-    static boolean 접두(int[] 이름들, int Laf, int Wee_VALUE, int[] 앞, int Anzuch_Wee) {
+    static boolean Prefix(int[] 이름들, int Laf, int Wee_VALUE, int[] 앞, int Anzuch_Wee) {
         if (Wee_VALUE < Anzuch_Wee) return false;
         for (int Loop_INDEX = 0; Loop_INDEX < Anzuch_Wee; Loop_INDEX++) if (이름들[Laf + Loop_INDEX] != 앞[Loop_INDEX]) return false;
         return true;
@@ -160,7 +160,7 @@ public final class Späicher_Fichieren {
     }
     static int FIND_Verzeechnes(int Agab_COUNT) {
         if (Agab_COUNT == 0) return 0;
-        for (int Loop_INDEX = 1; Loop_INDEX < 16; Loop_INDEX++) if (Verzeechnes_Längt[Loop_INDEX] == Agab_COUNT && 접두(Verzeechnes_Numm, Loop_INDEX * 64, Agab_COUNT, 정규, Agab_COUNT)) return Loop_INDEX;
+        for (int Loop_INDEX = 1; Loop_INDEX < 16; Loop_INDEX++) if (Verzeechnes_Längt[Loop_INDEX] == Agab_COUNT && Prefix(Verzeechnes_Numm, Loop_INDEX * 64, Agab_COUNT, 정규, Agab_COUNT)) return Loop_INDEX;
         return -1;
     }
     static int 부모확인() {
@@ -189,12 +189,12 @@ public final class Späicher_Fichieren {
     public static int ewechhuelen_Verzeechnes() {
         int 처리값 = normaliséieren_VALUE(); if (처리값 < 0) return 처리값;
         int 폴더번호 = FIND_Verzeechnes(정규길이); if (폴더번호 < 0) return -2; if (폴더번호 == 0) return -16;
-        if (현재길이 == 정규길이 && 접두(현재, 0, 현재길이, 정규, 정규길이)) return -16;
+        if (현재길이 == 정규길이 && Prefix(현재, 0, 현재길이, 정규, 정규길이)) return -16;
         for (int Loop_INDEX = 0; Loop_INDEX < Fichier_COUNT; Loop_INDEX++) {
-            if (이름길이[Loop_INDEX] > 정규길이 && 접두(Numm, Loop_INDEX * 64, 이름길이[Loop_INDEX], 정규, 정규길이) && Numm[Loop_INDEX * 64 + 정규길이] == '/') return -39;
+            if (이름길이[Loop_INDEX] > 정규길이 && Prefix(Numm, Loop_INDEX * 64, 이름길이[Loop_INDEX], 정규, 정규길이) && Numm[Loop_INDEX * 64 + 정규길이] == '/') return -39;
         }
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) {
-            if (Verzeechnes_Längt[Loop_INDEX] > 정규길이 && 접두(Verzeechnes_Numm, Loop_INDEX * 64, Verzeechnes_Längt[Loop_INDEX], 정규, 정규길이) && Verzeechnes_Numm[Loop_INDEX * 64 + 정규길이] == '/') return -39;
+            if (Verzeechnes_Längt[Loop_INDEX] > 정규길이 && Prefix(Verzeechnes_Numm, Loop_INDEX * 64, Verzeechnes_Längt[Loop_INDEX], 정규, 정규길이) && Verzeechnes_Numm[Loop_INDEX * 64 + 정규길이] == '/') return -39;
         }
         Verzeechnes_Längt[폴더번호] = 0; return 0;
     }
@@ -208,7 +208,7 @@ public final class Späicher_Fichieren {
         이름길이[원본번호] = 정규길이; for (int Loop_INDEX = 0; Loop_INDEX < 정규길이; Loop_INDEX++) Numm[원본번호 * 64 + Loop_INDEX] = 정규[Loop_INDEX]; return 0;
     }
     static int Agab_Start(int[] Daten_ARRAY, int 시작점, int Agab_COUNT) {
-        if (!접두(Daten_ARRAY, 시작점, Agab_COUNT, 정규, 정규길이)) return -1;
+        if (!Prefix(Daten_ARRAY, 시작점, Agab_COUNT, 정규, 정규길이)) return -1;
         int Start_positionéieren = 정규길이;
         if (Start_positionéieren > 0) { if (Agab_COUNT <= Start_positionéieren || Daten_ARRAY[시작점 + Start_positionéieren] != '/') return -1; Start_positionéieren++; }
         if (Agab_COUNT <= Start_positionéieren) return -1;

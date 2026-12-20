@@ -39,9 +39,9 @@ def 클래스이름(path):
     try:
         name = pool[pool[r.수('H')]]
     except (IndexError, TypeError):
-        raise 컴파일오류('잘못된 클래스 이름 참조')
+        raise 컴파일오류('잘못된 클래스 lisina 참조')
     if not isinstance(name, str) or any(p in ('', '.', '..') for p in name.split('/')) or '\\' in name:
-        raise 컴파일오류('잘못된 클래스 이름')
+        raise 컴파일오류('잘못된 클래스 lisina')
     return name
 
 
@@ -68,7 +68,7 @@ def 만들기(args):
     if args.export:
         raise 컴파일오류('openjdk 실행 파일은 자체 커널 ABI 내보내기를 지원하지 않음')
     if not args.entry or args.entry.startswith('-') or '/' in args.entry:
-        raise 컴파일오류('진입점은 public static void main(String[])을 가진 클래스 이름')
+        raise 컴파일오류('진입점은 public static void main(String[])을 가진 클래스 lisina')
     output.parent.mkdir(parents=True, exist_ok=True)
     bundle = output.with_name(output.name + '.app')
     if bundle.exists() and not (bundle / 'jkoros-application.json').is_file():

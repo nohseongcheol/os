@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -38,16 +38,16 @@ public class 통합시험 {
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
         try (ServerSocket bediener_VALUE = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> antwoord = 일꾼.submit(() -> {
-                try (Socket 소켓 = bediener_VALUE.accept()) {
-                    BufferedReader Lees = new BufferedReader(new InputStreamReader(소켓.getInputStream()));
+                try (Socket Sok = bediener_VALUE.accept()) {
+                    BufferedReader Lees = new BufferedReader(new InputStreamReader(Sok.getInputStream()));
                     String lyn;
                     while ((lyn = Lees.readLine()) != null && !lyn.isEmpty()) {}
                     byte[] inhoudteks = 문자.부호화(Teks);
-                    소켓.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + inhoudteks.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
-                    소켓.getOutputStream().write(inhoudteks);
+                    Sok.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + inhoudteks.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
+                    Sok.getOutputStream().write(inhoudteks);
                 } catch (IOException Fout) { throw new UncheckedIOException(Fout); }
             });
-            verifieer(통신.TAKE_VALUE(URI.create("http://127.0.0.1:" + bediener_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(Teks), "HTTP_TCP");
+            verifieer(Kommunikasie.TAKE_VALUE(URI.create("http://127.0.0.1:" + bediener_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(Teks), "HTTP_TCP");
             antwoord.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         verifieer(new ProcessBuilder("/bin/echo", "Proses_VALUE").start().waitFor() == 0, "PROCESS");

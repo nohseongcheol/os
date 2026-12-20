@@ -2,7 +2,7 @@
 #define systeemeigen_C_standaard_IO_header
 #include <stddef.h>
 #include <stdarg.h>
-typedef struct { int bestandsingang, fout, 사용량; } FILE;
+typedef struct { int bestandsingang, fout, gebruikteCapaciteit; } FILE;
 extern FILE *stdout, *stderr;
 #define EOF (-1)
 #define SEEK_SET 0

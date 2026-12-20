@@ -23,8 +23,8 @@ int 보드기계주소(unsigned char *پتا){const unsigned char قدر[]={2,1,
 void netif_set_link_up(struct netif *آلہ_قدر){آلہ_قدر->flags|=NETIF_FLAG_LINK_UP;}
 void netif_set_link_down(struct netif *آلہ_قدر){آلہ_قدر->flags&=~NETIF_FLAG_LINK_UP;}
 err_t etharp_output(struct netif *آلہ_قدر,struct pbuf *전문,const ip4_addr_t *پتا){(void)آلہ_قدر;(void)전문;(void)پتا;return ERR_OK;}
-struct pbuf *pbuf_alloc(pbuf_layer پرت_اشاریہ,u16_t 수,pbuf_type 종류){
-    (void)پرت_اشاریہ;(void)종류;struct pbuf *کوائف=calloc(1,sizeof(*کوائف)+수);assert(کوائف);کوائف->payload=کوائف+1;کوائف->len=کوائف->tot_len=수;return کوائف;
+struct pbuf *pbuf_alloc(pbuf_layer پرت_اشاریہ,u16_t 수,pbuf_type قسم){
+    (void)پرت_اشاریہ;(void)قسم;struct pbuf *کوائف=calloc(1,sizeof(*کوائف)+수);assert(کوائف);کوائف->payload=کوائف+1;کوائف->len=کوائف->tot_len=수;return کوائف;
 }
 u8_t pbuf_free(struct pbuf *کوائف){free(کوائف);return 1;}
 err_t pbuf_take(struct pbuf *کوائف,const void *원본,u16_t 수){assert(수<=کوائف->len);memcpy(کوائف->payload,원본,수);return ERR_OK;}
@@ -52,3 +52,5 @@ int main(void){
     물리작동=0;assert(물리전송(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));

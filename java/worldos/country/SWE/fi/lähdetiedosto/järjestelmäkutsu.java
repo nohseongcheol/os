@@ -14,16 +14,16 @@ public final class järjestelmäkutsu {
     public static RandomAccessFile Avaa(String polku_2, String Tila) throws IOException {
         return new RandomAccessFile(polku_2, Tila);
     }
-    public static int Luku(RandomAccessFile tiedoston_nimi, byte[] data) throws IOException {
-        return tiedoston_nimi.read(data);
+    public static int Luku(RandomAccessFile tiedoston_nimi, byte[] tavuaineisto) throws IOException {
+        return tiedoston_nimi.read(tavuaineisto);
     }
-    public static void Kirjoitus(RandomAccessFile tiedoston_nimi, byte[] data) throws IOException {
-        tiedoston_nimi.write(data);
+    public static void Kirjoitus(RandomAccessFile tiedoston_nimi, byte[] tavuaineisto) throws IOException {
+        tiedoston_nimi.write(tavuaineisto);
     }
-    public static void seek(RandomAccessFile tiedoston_nimi, long paikka) throws IOException {
+    public static void asetaTiedostosijainti(RandomAccessFile tiedoston_nimi, long paikka) throws IOException {
         tiedoston_nimi.seek(paikka);
     }
-    public static void sync(RandomAccessFile tiedoston_nimi) throws IOException {
+    public static void synkronoiTiedosto(RandomAccessFile tiedoston_nimi) throws IOException {
         tiedoston_nimi.getFD().sync();
     }
     public static void Sulje(RandomAccessFile tiedoston_nimi) throws IOException {
@@ -35,16 +35,16 @@ public final class järjestelmäkutsu {
     public static long Koko(String polku_2) throws IOException {
         return Files.size(Paths.get(polku_2));
     }
-    public static Socket Yhdistä(String address, int Portti) throws IOException {
-        return new Socket(address, Portti);
+    public static Socket Yhdistä(String verkkoOsoite, int Portti) throws IOException {
+        return new Socket(verkkoOsoite, Portti);
     }
-    public static DatagramSocket datagram(int Portti) throws SocketException {
+    public static DatagramSocket avaaDatagrammipistoke(int Portti) throws SocketException {
         return new DatagramSocket(Portti);
     }
-    public static Thread thread(Runnable Toiminto) {
-        Thread thread = new Thread(Toiminto);
-        thread.start();
-        return thread;
+    public static Thread käynnistäSäie(Runnable Toiminto) {
+        Thread käynnistäSäie = new Thread(Toiminto);
+        käynnistäSäie.start();
+        return käynnistäSäie;
     }
     public static Process Suorita(List<String> komento) throws IOException {
         return new ProcessBuilder(komento).start();

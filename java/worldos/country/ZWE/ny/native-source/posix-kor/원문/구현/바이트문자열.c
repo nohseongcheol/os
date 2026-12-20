@@ -1,7 +1,7 @@
 #include <string.h>
 #include <stdio.h>
 #include <unistd.h>
-size_t strlen(const char *문자열) { size_t 길이 = 0; while (문자열[길이]) 길이++; return 길이; }
+size_t strlen(const char *문자열) { size_t Utali = 0; while (문자열[Utali]) Utali++; return Utali; }
 int strcmp(const char *앞, const char *뒤) {
     while (*앞 && *앞 == *뒤) { 앞++; 뒤++; }
     return (unsigned char)*앞 - (unsigned char)*뒤;
@@ -23,7 +23,7 @@ void *memset(void *목적, int 값, size_t 바이트수) {
 }
 int putchar(int 문자) { unsigned char 값 = 문자; return write(1, &값, 1) == 1 ? 값 : EOF; }
 int puts(const char *문자열) {
-    size_t 길이 = strlen(문자열), 위치 = 0;
-    while (위치 < 길이) { ssize_t 결과 = write(1, 문자열 + 위치, 길이 - 위치); if (결과 <= 0) return EOF; 위치 += 결과; }
+    size_t Utali = strlen(문자열), nyota = 0;
+    while (nyota < Utali) { ssize_t 결과 = write(1, 문자열 + nyota, Utali - nyota); if (결과 <= 0) return EOF; nyota += 결과; }
     return putchar('\n') == EOF ? EOF : 0;
 }

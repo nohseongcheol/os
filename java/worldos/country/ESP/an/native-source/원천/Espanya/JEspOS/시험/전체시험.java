@@ -5,10 +5,10 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import Espanya.JEspOS.기억공간.기억공간관리자;
 import Espanya.JEspOS.기억공간.쪽관리자;
-import Espanya.JEspOS.입력.입력사건;
+import Espanya.JEspOS.Dentrada.입력사건;
 import Espanya.JEspOS.작업.과정;
 import Espanya.JEspOS.체계호출.체계호출;
-import Espanya.JEspOS.파일체계.실행파일적재기;
+import Espanya.JEspOS.Sistema_de_fichers.실행파일적재기;
 import Espanya.JEspOS.핵심.핵심;
 import Espanya.JEspOS.호스트.호스트하드웨어;
 import Espanya.JEspOS.개입중단.개입중단관리자;
@@ -19,8 +19,8 @@ import Espanya.JEspOS.통신망.통신망도구;
 import Espanya.JEspOS.통신망.통신망계층;
 import Espanya.JEspOS.장치.시계;
 import Espanya.JEspOS.서술자.작업상태구역;
-import Espanya.JEspOS.화면.문자화면;
-import Espanya.JEspOS.파일체계.기본분할영역표;
+import Espanya.JEspOS.Pantalla.문자화면;
+import Espanya.JEspOS.Sistema_de_fichers.기본분할영역표;
 
 public final class 전체시험 {
     private static int 통과수;
@@ -64,42 +64,42 @@ public final class 전체시험 {
         관리자.바이트쓰기(부모공간, 0x1010, (byte) 7);
         쪽관리자.주소공간 자식공간 = 관리자.쓰기시복사복제(부모공간);
         관리자.바이트쓰기(자식공간, 0x1010, (byte) 9);
-        확인(관리자.바이트읽기(부모공간, 0x1010) == 7, "쓰기 시 복사 부모 격리");
-        확인(관리자.바이트읽기(자식공간, 0x1010) == 9, "쓰기 시 복사 자식 쓰기");
+        확인(관리자.바이트읽기(부모공간, 0x1010) == 7, "쓰기 시 Copiar 부모 격리");
+        확인(관리자.바이트읽기(자식공간, 0x1010) == 9, "쓰기 시 Copiar 자식 쓰기");
     }
 
     private static void 파일과과정시험(핵심 커널) {
         byte[] 내용 = "안녕하세요".getBytes(StandardCharsets.UTF_8);
-        커널.파일체계().파일추가("시험", 내용);
+        커널.Sistema_de_fichers().파일추가("시험", 내용);
         과정 부모 = 커널.첫과정();
         체계호출 호출 = 커널.체계호출();
-        int 서술자 = 호출.열기(부모, "/시험", 체계호출.읽기만);
-        확인(서술자 >= 3, "파일 열기");
+        int 서술자 = 호출.Ubrir(부모, "/시험", 체계호출.읽기만);
+        확인(서술자 >= 3, "Fichero Ubrir");
 
         byte[] 받을곳 = new byte[내용.length];
-        확인(호출.읽기(부모, 서술자, 받을곳, 받을곳.length) == 내용.length, "파일 읽기");
-        확인(Arrays.equals(내용, 받을곳), "파일 내용");
-        확인(호출.위치옮기기(부모, 서술자, 0, 체계호출.찾기시작) == 0, "파일 위치 이동");
+        확인(호출.읽기(부모, 서술자, 받을곳, 받을곳.length) == 내용.length, "Fichero 읽기");
+        확인(Arrays.equals(내용, 받을곳), "Fichero 내용");
+        확인(호출.위치옮기기(부모, 서술자, 0, 체계호출.찾기시작) == 0, "Fichero Posición 이동");
 
         int 복제서술자 = 호출.서술자복제(부모, 서술자);
         확인(복제서술자 >= 0, "서술자 복제");
         과정 자식 = 호출.과정복제(부모);
         확인(자식.식별자() != 부모.식별자(), "과정 식별자 분리");
         확인(자식.부모식별자() == 부모.식별자(), "부모 과정 식별자");
-        확인(호출.닫기(자식, 서술자) == 0 && 부모.파일서술자().열려있음(서술자), "자식 닫기 격리");
+        확인(호출.Zarrar(자식, 서술자) == 0 && 부모.파일서술자().열려있음(서술자), "자식 Zarrar 격리");
 
         int 이전끝 = 호출.프로그램끝늘리기(부모, 8192);
-        확인(이전끝 == 0x06000000, "프로그램 끝 늘리기");
-        확인(부모.프로그램끝() == 0x06002000, "프로그램 끝 반영");
-        확인(자식.프로그램끝() == 0x06000000, "과정별 프로그램 끝 격리");
+        확인(이전끝 == 0x06000000, "Programa 끝 늘리기");
+        확인(부모.프로그램끝() == 0x06002000, "Programa 끝 반영");
+        확인(자식.프로그램끝() == 0x06000000, "과정별 Programa 끝 격리");
 
         자식.종료(7);
         확인(호출.자식기다리기(부모, 자식.식별자(), false) == (7 << 8), "자식 종료 기다리기");
         확인(호출.접근가능("시험", 1) == -13, "실행 권한 거부");
         확인(호출.사용자식별자() == 0 && 호출.무리식별자() == 0, "사용자와 무리 식별자");
-        확인("/".equals(호출.현재작업목록(2)) && 호출.작업목록바꾸기("/") == 0, "현재 작업 목록");
-        확인(호출.단말인가(부모, 1), "표준 출력 단말");
-        확인("JEspOS".equals(호출.체계정보().체계이름()), "체계 정보");
+        확인("/".equals(호출.현재작업목록(2)) && 호출.작업목록바꾸기("/") == 0, "현재 작업 Lista");
+        확인(호출.단말인가(부모, 1), "표준 salida 단말");
+        확인("JEspOS".equals(호출.체계정보().체계이름()), "Sistema_operatibo información");
     }
 
     private static void 실행파일시험(핵심 커널) {
@@ -120,14 +120,14 @@ public final class 전체시험 {
         정수쓰기(자료, 72, 64);
 
         실행파일적재기.실행영상 영상 = new 실행파일적재기().검사(자료);
-        확인(영상.시작주소() == 0x04001000, "ELF 시작 주소");
+        확인(영상.시작주소() == 0x04001000, "ELF 시작 Adreza");
         확인(영상.구역들().size() == 1 && 영상.구역들().get(0).종류() == 8, "ELF 빈 자료 구역");
-        int 서술자 = 커널.체계호출().열기(커널.첫과정(), "시험", 체계호출.읽기만);
-        확인(커널.체계호출().파일제어(커널.첫과정(), 서술자, 2, 1) == 0, "실행 시 닫기 설정");
-        확인(커널.체계호출().실행(커널.첫과정(), 자료, new String[] {"시험", "값"}, new String[] {"언어=한국어"}) == 0, "ELF 실행 영상 적재");
-        확인(커널.첫과정().실행시작주소() == 0x04001000, "실행 시작 주소 반영");
-        확인(커널.첫과정().실행인자().length == 2 && 커널.첫과정().환경값().length == 1, "실행 인자와 환경");
-        확인(!커널.첫과정().파일서술자().열려있음(서술자), "실행 시 서술자 닫기");
+        int 서술자 = 커널.체계호출().Ubrir(커널.첫과정(), "시험", 체계호출.읽기만);
+        확인(커널.체계호출().파일제어(커널.첫과정(), 서술자, 2, 1) == 0, "실행 시 Zarrar Opcions");
+        확인(커널.체계호출().실행(커널.첫과정(), 자료, new String[] {"시험", "값"}, new String[] {"idioma=한국어"}) == 0, "ELF 실행 영상 적재");
+        확인(커널.첫과정().실행시작주소() == 0x04001000, "실행 시작 Adreza 반영");
+        확인(커널.첫과정().실행인자().length == 2 && 커널.첫과정().환경값().length == 1, "실행 인자와 meyo_ambién");
+        확인(!커널.첫과정().파일서술자().열려있음(서술자), "실행 시 서술자 Zarrar");
         확인(커널.쪽관리().바이트읽기(커널.첫과정().주소공간(), 0x04002000) == 0, "빈 자료 구역 영 초기화");
     }
 
@@ -189,11 +189,11 @@ public final class 전체시험 {
         첫구역[450] = 0x0b;
         정수쓰기(첫구역, 454, 63);
         정수쓰기(첫구역, 458, 1024);
-        확인(new 기본분할영역표().읽기(첫구역).size() == 1, "기본 분할 영역표");
+        확인(new 기본분할영역표().읽기(첫구역).size() == 1, "Por_defecto 분할 영역표");
 
         통신망계층 계층 = new 통신망계층();
         int[] 받은수 = new int[1];
-        계층.사용자자료단위등록(7, (자료, 시작, 길이) -> 받은수[0]++);
+        계층.사용자자료단위등록(7, (자료, 시작, Longaria) -> 받은수[0]++);
         byte[] 틀 = new byte[14 + 20 + 8];
         틀[12] = 0x08;
         틀[13] = 0x00;
@@ -203,34 +203,34 @@ public final class 전체시험 {
         틀[23] = 17;
         틀[36] = 0;
         틀[37] = 7;
-        확인(계층.이더넷받기(틀) && 받은수[0] == 1, "사용자 자료 단위 분배");
+        확인(계층.이더넷받기(틀) && 받은수[0] == 1, "사용자 자료 Unidat 분배");
     }
 
     private static void 화면과시계시험() {
-        문자화면 화면 = new 문자화면();
-        화면.출력("가나\n다");
-        확인(화면.문자(0, 0) == '가' && 화면.문자(0, 1) == '다', "문자 화면 출력");
+        문자화면 Pantalla = new 문자화면();
+        Pantalla.salida("가나\n다");
+        확인(Pantalla.문자(0, 0) == '가' && Pantalla.문자(0, 1) == '다', "문자 Pantalla salida");
         시계 시계 = new 시계(100);
         for (int 번호 = 0; 번호 < 10; 번호++) {
             시계.틱();
         }
-        확인(시계.지난밀리초() == 100, "시계 틱 변환");
+        확인(시계.지난밀리초() == 100, "시계 틱 Convertir");
     }
 
-    private static void 정수쓰기(byte[] 자료, int 위치, int 값) {
-        자료[위치] = (byte) 값;
-        자료[위치 + 1] = (byte) (값 >>> 8);
-        자료[위치 + 2] = (byte) (값 >>> 16);
-        자료[위치 + 3] = (byte) (값 >>> 24);
+    private static void 정수쓰기(byte[] 자료, int Posición, int Valor) {
+        자료[Posición] = (byte) Valor;
+        자료[Posición + 1] = (byte) (Valor >>> 8);
+        자료[Posición + 2] = (byte) (Valor >>> 16);
+        자료[Posición + 3] = (byte) (Valor >>> 24);
     }
 
-    private static void 짧은정수쓰기(byte[] 자료, int 위치, int 값) {
-        자료[위치] = (byte) 값;
-        자료[위치 + 1] = (byte) (값 >>> 8);
+    private static void 짧은정수쓰기(byte[] 자료, int Posición, int Valor) {
+        자료[Posición] = (byte) Valor;
+        자료[Posición + 1] = (byte) (Valor >>> 8);
     }
 
-    private static void 확인(boolean 조건, String Nome) {
-        if (!조건) {
+    private static void 확인(boolean condición, String Nome) {
+        if (!condición) {
             throw new AssertionError("실패: " + Nome);
         }
         통과수++;

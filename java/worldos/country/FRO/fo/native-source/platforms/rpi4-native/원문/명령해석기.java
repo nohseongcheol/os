@@ -1,28 +1,28 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** UART UTF-8 명령줄. 따옴표, Backspace, Ctrl-U, Ctrl-C와 RAM 편집기를 제공한다. */
 public final class 명령해석기 {
-    static int[] 줄 = new int[4096], 토큰 = new int[4096], 시작점 = new int[32], 길이 = new int[32];
+    static int[] 줄 = new int[4096], 토큰 = new int[4096], 시작점 = new int[32], longd = new int[32];
     static int[] 편집내용 = new int[16384], 편집이름 = new int[63];
-    static int 토큰수, 편집이름길이, 결과;
+    static int 토큰수, 편집이름길이, úrslit;
     static boolean 앞줄;
-    static void 원바이트(int 값) { 보드.직렬쓰기(값); }
+    static void 원바이트(int Virði) { 보드.직렬쓰기(Virði); }
     static int 줄읽기() { return 줄편집.읽기(); }
-    static boolean 나누기(int Stødd) {
-        int 위치 = 0, 끝 = 0; 토큰수 = 0;
-        while (위치 < Stødd) {
-            while (위치 < Stødd && (줄[위치] == 32 || 줄[위치] == 9)) 위치++;
-            if (위치 == Stødd) break;
+    static boolean deila(int Stødd) {
+        int støða = 0, 끝 = 0; 토큰수 = 0;
+        while (støða < Stødd) {
+            while (støða < Stødd && (줄[støða] == 32 || 줄[støða] == 9)) støða++;
+            if (støða == Stødd) break;
             if (토큰수 == 16) { 단말.쓰기("Stýriboð 해석: 인수가 너무 많습니다\n"); return false; }
             시작점[토큰수] = 끝; int 인용 = 0;
-            while (위치 < Stødd) {
-                int 값 = 줄[위치++];
-                if (인용 == 0 && (값 == 32 || 값 == 9)) break;
-                if (값 == 인용) { 인용 = 0; continue; }
-                if (인용 == 0 && (값 == 39 || 값 == 34)) { 인용 = 값; continue; }
-                토큰[끝++] = 값;
+            while (støða < Stødd) {
+                int Virði = 줄[støða++];
+                if (인용 == 0 && (Virði == 32 || Virði == 9)) break;
+                if (Virði == 인용) { 인용 = 0; continue; }
+                if (인용 == 0 && (Virði == 39 || Virði == 34)) { 인용 = Virði; continue; }
+                토큰[끝++] = Virði;
             }
             if (인용 != 0) { 단말.쓰기("Stýriboð 해석: 따옴표가 닫히지 않았습니다\n"); return false; }
-            길이[토큰수] = 끝 - 시작점[토큰수]; 토큰수++;
+            longd[토큰수] = 끝 - 시작점[토큰수]; 토큰수++;
         }
         return true;
     }
@@ -34,32 +34,32 @@ public final class 명령해석기 {
             if (문자값>=0xd800 && 문자값<=0xdbff && 순번+1<말.length()) 문자값=0x10000+((문자값-0xd800)<<10)+말.charAt(++순번)-0xdc00;
             int 바이트수=문자값<128?1:문자값<2048?2:문자값<65536?3:4;
             for (int 차례=바이트수-1; 차례>=0; 차례--) {
-                int 값=바이트수==1?문자값:차례==바이트수-1?(바이트수==2?0xc0:바이트수==3?0xe0:0xf0)|(문자값>>(6*차례)):0x80|((문자값>>(6*차례))&63);
-                if (자리>=길이[번호] || 토큰[시작점[번호]+자리++]!=값) return false;
+                int Virði=바이트수==1?문자값:차례==바이트수-1?(바이트수==2?0xc0:바이트수==3?0xe0:0xf0)|(문자값>>(6*차례)):0x80|((문자값>>(6*차례))&63);
+                if (자리>=longd[번호] || 토큰[시작점[번호]+자리++]!=Virði) return false;
             }
         }
-        return 자리==길이[번호];
+        return 자리==longd[번호];
     }
     static int 경로(int 번호) {
         if (번호 >= 토큰수) return -22;
-        int 결과 = 기억파일.경로시작(길이[번호]); if (결과 < 0) return 결과;
-        for (int 반복자리 = 0; 반복자리 < 길이[번호]; 반복자리++) {
-            결과 = 기억파일.경로바이트(반복자리, 토큰[시작점[번호] + 반복자리]); if (결과 < 0) return 결과;
+        int úrslit = 기억파일.경로시작(longd[번호]); if (úrslit < 0) return úrslit;
+        for (int 반복자리 = 0; 반복자리 < longd[번호]; 반복자리++) {
+            úrslit = 기억파일.경로바이트(반복자리, 토큰[시작점[번호] + 반복자리]); if (úrslit < 0) return úrslit;
         }
         return 0;
     }
-    static void Brek(int 번호) { 결과 = 1; 단말.쓰기("Brek "); 단말.수(번호); 단말.문자(10); }
-    static void 보기() {
+    static void Brek(int 번호) { úrslit = 1; 단말.쓰기("Brek "); 단말.tal(번호); 단말.문자(10); }
+    static void Sýn() {
         if (토큰수 != 2) { 단말.쓰기("사용법: cat Fíla\n"); return; }
-        int 결과 = 경로(1); if (결과 < 0) { Brek(결과); return; }
-        int Fíla = 기억파일.열기(0); if (Fíla < 0) { Brek(Fíla); return; }
-        while (true) { int 값 = 기억파일.읽기(Fíla); if (값 == 256) break; if (값 < 0) { Brek(값); break; } 원바이트(값); }
-        기억파일.닫기(Fíla); 단말.문자(10);
+        int úrslit = 경로(1); if (úrslit < 0) { Brek(úrslit); return; }
+        int Fíla = 기억파일.Opna(0); if (Fíla < 0) { Brek(Fíla); return; }
+        while (true) { int Virði = 기억파일.읽기(Fíla); if (Virði == 256) break; if (Virði < 0) { Brek(Virði); break; } 원바이트(Virði); }
+        기억파일.Lat_aftur(Fíla); 단말.문자(10);
     }
     static void 편집() {
         if (토큰수 != 2) { 단말.쓰기("사용법: edit Fíla\n"); return; }
-        int 결과 = 경로(1); if (결과 < 0) { Brek(결과); return; }
-        편집이름길이 = 길이[1];
+        int úrslit = 경로(1); if (úrslit < 0) { Brek(úrslit); return; }
+        편집이름길이 = longd[1];
         for (int 반복자리 = 0; 반복자리 < 편집이름길이; 반복자리++) 편집이름[반복자리] = 토큰[시작점[1] + 반복자리];
         단말.쓰기("EDIT: Fíla 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
         int Stødd = 0;
@@ -73,32 +73,32 @@ public final class 명령해석기 {
         }
         기억파일.경로시작(편집이름길이);
         for (int 반복자리 = 0; 반복자리 < 편집이름길이; 반복자리++) 기억파일.경로바이트(반복자리, 편집이름[반복자리]);
-        int Fíla = 기억파일.열기(577); if (Fíla < 0) { Brek(Fíla); return; }
+        int Fíla = 기억파일.Opna(577); if (Fíla < 0) { Brek(Fíla); return; }
         for (int 반복자리 = 0; 반복자리 < Stødd; 반복자리++) 기억파일.쓰기(Fíla, 편집내용[반복자리]);
-        기억파일.닫기(Fíla); 단말.쓰기("SAVED "); 단말.수(Stødd); 단말.쓰기("바이트(주기억 Fíla)\n");
+        기억파일.Lat_aftur(Fíla); 단말.쓰기("SAVED "); 단말.tal(Stødd); 단말.쓰기("바이트(주기억 Fíla)\n");
     }
-    static int 십육(int 값) {
-        if (값 >= '0' && 값 <= '9') return 값 - '0';
-        if (값 >= 'a' && 값 <= 'f') return 값 - 'a' + 10;
-        if (값 >= 'A' && 값 <= 'F') return 값 - 'A' + 10;
+    static int 십육(int Virði) {
+        if (Virði >= '0' && Virði <= '9') return Virði - '0';
+        if (Virði >= 'a' && Virði <= 'f') return Virði - 'a' + 10;
+        if (Virði >= 'A' && Virði <= 'F') return Virði - 'A' + 10;
         return -1;
     }
     static void 이진입출력(boolean 넣기) {
         if (토큰수 != 2) { 단말.쓰기("사용법: load Fíla | hex Fíla\n"); return; }
-        int 결과 = 경로(1); if (결과 < 0) { Brek(결과); return; }
+        int úrslit = 경로(1); if (úrslit < 0) { Brek(úrslit); return; }
         if (!넣기) {
-            int Fíla = 기억파일.열기(0); if (Fíla < 0) { Brek(Fíla); return; }
-            단말.쓰기("HEX BEGIN "); 단말.수(기억파일.Stødd(Fíla)); 단말.문자(10);
+            int Fíla = 기억파일.Opna(0); if (Fíla < 0) { Brek(Fíla); return; }
+            단말.쓰기("HEX BEGIN "); 단말.tal(기억파일.Stødd(Fíla)); 단말.문자(10);
             int 항목수 = 0;
             while (true) {
-                int 값 = 기억파일.읽기(Fíla); if (값 < 0 || 값 == 256) break;
-                단말.문자("0123456789abcdef".charAt(값 >> 4)); 단말.문자("0123456789abcdef".charAt(값 & 15));
+                int Virði = 기억파일.읽기(Fíla); if (Virði < 0 || Virði == 256) break;
+                단말.문자("0123456789abcdef".charAt(Virði >> 4)); 단말.문자("0123456789abcdef".charAt(Virði & 15));
                 if (++항목수 % 32 == 0) 단말.문자(10);
             }
             if (항목수 % 32 != 0) 단말.문자(10);
-            기억파일.닫기(Fíla); 단말.쓰기("HEX END\n"); return;
+            기억파일.Lat_aftur(Fíla); 단말.쓰기("HEX END\n"); return;
         }
-        편집이름길이 = 길이[1];
+        편집이름길이 = longd[1];
         for (int 반복자리 = 0; 반복자리 < 편집이름길이; 반복자리++) 편집이름[반복자리] = 토큰[시작점[1] + 반복자리];
         단말.쓰기("LOAD: 두 자리씩 십육진수를 입력하세요. .은 보존, Ctrl-C는 취소합니다\n");
         int Stødd = 0;
@@ -109,27 +109,27 @@ public final class 명령해석기 {
             int 앞 = -1;
             for (int 반복자리 = 0; 반복자리 < 입력; 반복자리++) {
                 if (줄[반복자리] == 32 || 줄[반복자리] == 9) continue;
-                int 값 = 십육(줄[반복자리]);
-                if (값 < 0 || Stødd >= 편집내용.length) { 단말.쓰기("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
-                if (앞 < 0) 앞 = 값; else { 편집내용[Stødd++] = 앞 * 16 + 값; 앞 = -1; }
+                int Virði = 십육(줄[반복자리]);
+                if (Virði < 0 || Stødd >= 편집내용.length) { 단말.쓰기("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
+                if (앞 < 0) 앞 = Virði; else { 편집내용[Stødd++] = 앞 * 16 + Virði; 앞 = -1; }
             }
             if (앞 >= 0) { 단말.쓰기("LOAD CANCELLED: 한 바이트를 이루는 두 자리가 필요합니다\n"); return; }
         }
         기억파일.경로시작(편집이름길이);
         for (int 반복자리 = 0; 반복자리 < 편집이름길이; 반복자리++) 기억파일.경로바이트(반복자리, 편집이름[반복자리]);
-        int Fíla = 기억파일.열기(577); if (Fíla < 0) { Brek(Fíla); return; }
+        int Fíla = 기억파일.Opna(577); if (Fíla < 0) { Brek(Fíla); return; }
         for (int 반복자리 = 0; 반복자리 < Stødd; 반복자리++) 기억파일.쓰기(Fíla, 편집내용[반복자리]);
-        기억파일.닫기(Fíla); 단말.쓰기("LOADED "); 단말.수(Stødd); 단말.쓰기("바이트(주기억 Fíla)\n");
+        기억파일.Lat_aftur(Fíla); 단말.쓰기("LOADED "); 단말.tal(Stødd); 단말.쓰기("바이트(주기억 Fíla)\n");
     }
-    static int 도구(int 번호) {
+    static int Tól(int 번호) {
         return 도구시작(번호, 1);
     }
     static int 도구시작(int 번호, int Koyr) {
         if (토큰수 - Koyr > 8) return -22;
         보드.인수준비(토큰수 - Koyr);
         for (int 첫값 = Koyr; 첫값 < 토큰수; 첫값++) {
-            if (길이[첫값] > 255) return -36;
-            for (int 반복자리 = 0; 반복자리 < 길이[첫값]; 반복자리++) 보드.인수바이트(첫값 - Koyr, 반복자리, 토큰[시작점[첫값] + 반복자리]);
+            if (longd[첫값] > 255) return -36;
+            for (int 반복자리 = 0; 반복자리 < longd[첫값]; 반복자리++) 보드.인수바이트(첫값 - Koyr, 반복자리, 토큰[시작점[첫값] + 반복자리]);
         }
         return 번호 == -2 ? 보드.리눅스파일실행() : 번호 < 0 ? 보드.사용자파일실행() : 보드.사용자실행(번호);
     }
@@ -145,16 +145,16 @@ public final class 명령해석기 {
             else { 보드.인수바이트(0, 자리++, 0xe0 | (글자 >> 12)); 보드.인수바이트(0, 자리++, 0x80 | ((글자 >> 6) & 63)); 보드.인수바이트(0, 자리++, 0x80 | (글자 & 63)); }
         }
         for (int 순번 = 1; 순번 < 토큰수; 순번++) {
-            if (길이[순번] > 255) return -36;
-            for (int 글자 = 0; 글자 < 길이[순번]; 글자++) 보드.인수바이트(순번, 글자, 토큰[시작점[순번] + 글자]);
+            if (longd[순번] > 255) return -36;
+            for (int 글자 = 0; 글자 < longd[순번]; 글자++) 보드.인수바이트(순번, 글자, 토큰[시작점[순번] + 글자]);
         }
         return 보드.사용자실행(12);
     }
     static int 실행형식() {
         int 처리값 = 경로(0); if (처리값 < 0) return 처리값;
-        int Fíla = 기억파일.열기(0); if (Fíla < 0) return Fíla;
+        int Fíla = 기억파일.Opna(0); if (Fíla < 0) return Fíla;
         int 첫값 = 기억파일.읽기(Fíla), 바이트값 = 기억파일.읽기(Fíla), 문자값 = 기억파일.읽기(Fíla), 뒷값 = 기억파일.읽기(Fíla);
-        기억파일.닫기(Fíla);
+        기억파일.Lat_aftur(Fíla);
         if (첫값 == 127 && 바이트값 == 'E' && 문자값 == 'L' && 뒷값 == 'F') return 1;
         if (첫값 == 'P' && 바이트값 == 'K' && 문자값 == 3 && 뒷값 == 4) return 2;
         return 0;
@@ -164,23 +164,23 @@ public final class 명령해석기 {
         for (int 반복자리 = 0; 반복자리 < 인수.length(); 반복자리++) 보드.인수바이트(0, 반복자리, 인수.charAt(반복자리));
         return 보드.사용자실행(번호);
     }
-    static void 글바이트(int Fíla, int 값) { 기억파일.쓰기(Fíla, 값); }
+    static void 글바이트(int Fíla, int Virði) { 기억파일.쓰기(Fíla, Virði); }
     static void 정적파일(String Navn, String 내용) {
         // 꾸러미 파일명은 ASCII. Fíla 내용은 UTF-8로 저장한다.
         기억파일.경로시작(Navn.length());
         for (int 반복자리 = 0; 반복자리 < Navn.length(); 반복자리++) 기억파일.경로바이트(반복자리, Navn.charAt(반복자리));
-        int Fíla = 기억파일.열기(193); if (Fíla < 0) return;
+        int Fíla = 기억파일.Opna(193); if (Fíla < 0) return;
         for (int 반복자리 = 0; 반복자리 < 내용.length(); 반복자리++) {
             int 문자값 = 내용.charAt(반복자리);
             if (문자값 >= 0xd800 && 문자값 <= 0xdbff && 반복자리 + 1 < 내용.length()) 문자값 = 0x10000 + ((문자값 - 0xd800) << 10) + 내용.charAt(++반복자리) - 0xdc00;
             if (문자값 < 128) 글바이트(Fíla, 문자값);
             else {
-                int 수 = 문자값 < 2048 ? 2 : 문자값 < 65536 ? 3 : 4;
-                글바이트(Fíla, (수 == 2 ? 0xc0 : 수 == 3 ? 0xe0 : 0xf0) | (문자값 >> (6 * (수 - 1))));
-                for (int 항목수 = 수 - 1; 항목수 > 0; 항목수--) 글바이트(Fíla, 0x80 | ((문자값 >> (6 * (항목수 - 1))) & 63));
+                int tal = 문자값 < 2048 ? 2 : 문자값 < 65536 ? 3 : 4;
+                글바이트(Fíla, (tal == 2 ? 0xc0 : tal == 3 ? 0xe0 : 0xf0) | (문자값 >> (6 * (tal - 1))));
+                for (int 항목수 = tal - 1; 항목수 > 0; 항목수--) 글바이트(Fíla, 0x80 | ((문자값 >> (6 * (항목수 - 1))) & 63));
             }
         }
-        기억파일.닫기(Fíla);
+        기억파일.Lat_aftur(Fíla);
     }
     static void 한글도움말() {
         단말.쓰기("F9 / Shift+Space: [EN] ↔ [fo]\n");
@@ -207,25 +207,25 @@ public final class 명령해석기 {
         int 처리값 = 예제경로(Navn); if (처리값 < 0) return 처리값;
         처리값 = 기억파일.폴더만들기(); return 처리값 == -17 ? 0 : 처리값;
     }
-    static int 예제파일(String Navn, String 자료) {
+    static int 예제파일(String Navn, String dáta) {
         int 처리값 = 예제경로(Navn); if (처리값 < 0) return 처리값;
-        int Fíla = 기억파일.열기(193); if (Fíla == -17) return 0; if (Fíla < 0) return Fíla;
-        for (int 반복자리 = 0; 반복자리 < 자료.length(); 반복자리 += 2) {
-            처리값 = 기억파일.쓰기(Fíla, 십육(자료.charAt(반복자리)) * 16 + 십육(자료.charAt(반복자리 + 1)));
-            if (처리값 < 0) { 기억파일.닫기(Fíla); return 처리값; }
+        int Fíla = 기억파일.Opna(193); if (Fíla == -17) return 0; if (Fíla < 0) return Fíla;
+        for (int 반복자리 = 0; 반복자리 < dáta.length(); 반복자리 += 2) {
+            처리값 = 기억파일.쓰기(Fíla, 십육(dáta.charAt(반복자리)) * 16 + 십육(dáta.charAt(반복자리 + 1)));
+            if (처리값 < 0) { 기억파일.Lat_aftur(Fíla); return 처리값; }
         }
-        return 기억파일.닫기(Fíla);
+        return 기억파일.Lat_aftur(Fíla);
     }
-    static void 도움말() {
-        체계도구.도움말();
-        단말.쓰기("sshd / 보안셸 start|stop|status: SSH :22 (user, 장치별 암호)\n");
-        단말.쓰기("vncd / 원격화면 start|stop|status: VNC :5900 (장치별 암호)\n");
+    static void Hjálp() {
+        체계도구.Hjálp();
+        단말.쓰기("sshd / 보안셸 start|stop|status: SSH :22 (user, 장치별 Loyniorð)\n");
+        단말.쓰기("vncd / 원격화면 start|stop|status: VNC :5900 (장치별 Loyniorð)\n");
         단말.쓰기("SSH는 기존 콘솔 공유. RDP 서버는 아직 지원하지 않습니다.\n");
         단말.쓰기("help info pwd cd ls mkdir rmdir touch cp mv rm cat edit vi echo clear\n");
         단말.쓰기("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.쓰기("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.쓰기("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.쓰기("모서리 + 왼쪽 버튼 끌기: Útstøð Stødd 변경; terminal size: 열/행\n");
+        단말.쓰기("모서리 + vinstra 버튼 끌기: Útstøð Stødd 변경; terminal size: 열/행\n");
         단말.쓰기("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.쓰기("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.쓰기("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -257,8 +257,8 @@ public final class 명령해석기 {
             int 상태=보드.원격제어(종류,동작);
             if(상태<0)Brek(상태);else 단말.쓰기(보드.원격제어(종류,2)>0?"RUNNING\n":"STOPPED\n");return;
         }
-        if (같음(0, "help") || 같음(0, "h")) { if (같음(1, "ko") || 같음(1, "input")) 한글도움말(); else 도움말(); }
-        else if (같음(0, "info") || 같음(0, "i")) 핵심.정보();
+        if (같음(0, "help") || 같음(0, "h")) { if (같음(1, "ko") || 같음(1, "input")) 한글도움말(); else Hjálp(); }
+        else if (같음(0, "info") || 같음(0, "i")) 핵심.upplýsing();
         else if (같음(0, "pwd")) { 기억파일.현재쓰기(); 단말.문자(10); }
         else if (같음(0, "cd")) {
             int 처리값;
@@ -271,8 +271,8 @@ public final class 명령해석기 {
             if (처리값 >= 0) 처리값 = 기억파일.경로목록(); if (처리값 < 0) Brek(처리값);
         }
         else if (같음(0, "mkdir") || 같음(0, "rmdir") || 같음(0, "touch")) 셸도구.파일일(같음(0, "mkdir") ? "mkdir" : 같음(0, "rmdir") ? "rmdir" : "touch");
-        else if (같음(0, "cp") || 같음(0, "mv")) 셸도구.복사(같음(0, "mv"));
-        else if (같음(0, "cat")) 셸도구.보기();
+        else if (같음(0, "cp") || 같음(0, "mv")) 셸도구.Avrita(같음(0, "mv"));
+        else if (같음(0, "cat")) 셸도구.Sýn();
         else if (같음(0, "wc")) 셸도구.세기();
         else if (같음(0, "grep")) 셸도구.찾기();
         else if (같음(0, "head") || 같음(0, "tail")) 셸도구.머리(같음(0, "tail"));
@@ -280,38 +280,38 @@ public final class 명령해석기 {
         else if (같음(0, "env")) 셸문법.환경보기();
         else if (같음(0, "export") || 같음(0, "unset")) {
             if (토큰수 == 1) 셸문법.환경보기();
-            for (int 반복자리 = 1; 반복자리 < 토큰수; 반복자리++) { int 처리값 = 셸문법.환경설정(반복자리, 같음(0, "unset")); if (처리값 != 0) { 결과 = 처리값; 단말.쓰기("Stýriboð 해석: 변수 이름이 잘못되었거나 예약된 이름이거나 환경 공간이 가득 찼습니다\n"); } }
+            for (int 반복자리 = 1; 반복자리 < 토큰수; 반복자리++) { int 처리값 = 셸문법.환경설정(반복자리, 같음(0, "unset")); if (처리값 != 0) { úrslit = 처리값; 단말.쓰기("Stýriboð 해석: 변수 이름이 잘못되었거나 예약된 이름이거나 umhvørvi 공간이 가득 찼습니다\n"); } }
         }
         else if (같음(0, "sh") || 같음(0, "source")) 셸문법.파일실행();
-        else if (같음(0, "true")) 결과 = 0;
-        else if (같음(0, "false")) 결과 = 1;
+        else if (같음(0, "true")) úrslit = 0;
+        else if (같음(0, "false")) úrslit = 1;
         else if (같음(0, "history")) 줄편집.기록보기();
         else if (같음(0, "exit")) {
-            if (셸문법.깊이 > 0) { 결과 = 토큰수 == 1 ? 셸문법.상태 : 셸도구.숫자(1); if (결과 < 0 || 결과 > 255) 결과 = 2; 셸문법.스크립트끝 = true; }
+            if (셸문법.깊이 > 0) { úrslit = 토큰수 == 1 ? 셸문법.상태 : 셸도구.숫자(1); if (úrslit < 0 || úrslit > 255) úrslit = 2; 셸문법.스크립트끝 = true; }
             else if (보드.Útstøð(2) != 0) Útstøð(true);
             else 단말.쓰기("Use Ctrl+A then X to stop QEMU.\n");
         }
         else if (같음(0, "edit")) 편집();
         else if (같음(0, "load") || 같음(0, "hex")) 이진입출력(같음(0, "load"));
         else if (같음(0, "rm")) {
-            if (토큰수 < 2) { 결과 = 2; 단말.쓰기("사용법: rm Fíla...\n"); }
+            if (토큰수 < 2) { úrslit = 2; 단말.쓰기("사용법: rm Fíla...\n"); }
             for (int 반복자리 = 1; 반복자리 < 토큰수; 반복자리++) { int 처리값 = 경로(반복자리); if (처리값 == 0) 처리값 = 기억파일.지우기(); if (처리값 < 0) Brek(처리값); }
         }
         else if (같음(0, "echo")) {
             int 시작자리 = 같음(1, "-n") ? 2 : 1;
-            for (int 첫값 = 시작자리; 첫값 < 토큰수; 첫값++) { if (첫값 > 시작자리) 단말.문자(32); for (int 반복자리 = 0; 반복자리 < 길이[첫값]; 반복자리++) 보드.직렬쓰기(토큰[시작점[첫값] + 반복자리]); }
+            for (int 첫값 = 시작자리; 첫값 < 토큰수; 첫값++) { if (첫값 > 시작자리) 단말.문자(32); for (int 반복자리 = 0; 반복자리 < longd[첫값]; 반복자리++) 보드.직렬쓰기(토큰[시작점[첫값] + 반복자리]); }
             if (시작자리 == 1) 단말.문자(10);
         }
         else if (같음(0, "clear")) 단말.쓰기("\u001b[2J\u001b[H");
         else if (같음(0, "javac") || 같음(0, "java") || 같음(0, "python") || 같음(0, "pip")) {
-            int 처리값 = 같음(0, "pip") ? 파이썬꾸러미() : 도구(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
-            if (처리값 != -1005 && !셸문법.연결중) { 단말.쓰기("exit "); 단말.수(처리값); 단말.문자(10); }
+            int 처리값 = 같음(0, "pip") ? 파이썬꾸러미() : Tól(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); úrslit = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
+            if (처리값 != -1005 && !셸문법.연결중) { 단말.쓰기("exit "); 단말.tal(처리값); 단말.문자(10); }
         }
-        else if (같음(0, "vi")) { int 처리값 = 도구(13); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
-        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = 도구(15); 결과 = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.쓰기("exit "); 단말.수(처리값); 단말.문자(10); } }
-        else if (같음(0, "jaot")) { int 처리값 = 도구(16); 결과 = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.쓰기("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "vi")) { int 처리값 = Tól(13); úrslit = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
+        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = Tól(15); úrslit = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.쓰기("exit "); 단말.tal(처리값); 단말.문자(10); } }
+        else if (같음(0, "jaot")) { int 처리값 = Tól(16); úrslit = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.쓰기("exit "); 단말.tal(처리값); 단말.문자(10); } }
         else if (같음(0, "terminal")) {
-            if (같음(1, "size")) { int Stødd = 보드.Útstøð(13); 단말.쓰기("TERMINAL SIZE "); 단말.수(Stødd & 65535); 단말.문자('x'); 단말.수(Stødd >>> 16); 단말.문자(10); }
+            if (같음(1, "size")) { int Stødd = 보드.Útstøð(13); 단말.쓰기("TERMINAL SIZE "); 단말.tal(Stødd & 65535); 단말.문자('x'); 단말.tal(Stødd >>> 16); 단말.문자(10); }
             else Útstøð(false);
         }
         else if (같음(0, "gui") || 같음(0, "v")) { 보드.Útstøð(9); 화면마당.실행(); }
@@ -322,7 +322,7 @@ public final class 명령해석기 {
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = 보드.사용자실행(0); if (처리값 == 0) 단말.쓰기("ELF DEMO PASS\n"); else Brek(처리값);
         }
-        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? 도구시작(-2, 2) : 도구(-1); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !셸문법.연결중) { 단말.쓰기("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? 도구시작(-2, 2) : Tól(-1); úrslit = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !셸문법.연결중) { 단말.쓰기("exit "); 단말.tal(처리값); 단말.문자(10); } }
         else if (같음(0, "n") || (같음(0, "net") && 같음(1, "test"))) 핵심.통신시험();
         else if (같음(0, "ftpd")) {
             if (같음(1, "start")) { int 처리값 = 보드.파일전송서비스(1); if (처리값 < 0) Brek(처리값); else { 단말.쓰기("FTP listening "); 체계도구.주소쓰기(보드.망상태(0,0)); 단말.쓰기(":21 (SLIP / anonymous / RAM)\n"); } }
@@ -331,23 +331,23 @@ public final class 명령해석기 {
         }
         else if (같음(0, "samples")) { 꾸러미.준비(); 단말.쓰기("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
-            int 언어 = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (토큰수 != 2 || 언어 < 0) 단말.쓰기("example java|c|python: 출력, Fíla, 네트워크, 그래픽, Java Swing 창 예제\n");
-            else { int 처리값 = 예제꾸러미.설치(언어); if (처리값 < 0) { Brek(처리값); if (처리값 == -28) 단말.쓰기("RAM full: remove unused files, then retry example\n"); } else 단말.쓰기("EXAMPLES READY /example (existing files kept)\n"); }
+            int tungumál = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
+            if (토큰수 != 2 || tungumál < 0) 단말.쓰기("example java|c|python: 출력, Fíla, 네트워크, 그래픽, Java Swing 창 Dømi\n");
+            else { int 처리값 = 예제꾸러미.설치(tungumál); if (처리값 < 0) { Brek(처리값); if (처리값 == -28) 단말.쓰기("RAM full: remove unused files, then retry example\n"); } else 단말.쓰기("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {
             int 형식 = 실행형식();
             if (형식 == 1 || 형식 == 2) {
-                int 처리값 = 도구시작(형식 == 1 ? -1 : 14, 0); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
-                if (처리값 != -1005 && !셸문법.연결중) { 단말.쓰기("exit "); 단말.수(처리값); 단말.문자(10); }
-            } else if (형식 == 0) { 결과 = 126; 단말.쓰기("실행할 수 없습니다: ELF 또는 JAR 머리부가 필요합니다\n"); }
-            else { 결과 = 127; 단말.쓰기("Unknown command. help: commands\n"); }
+                int 처리값 = 도구시작(형식 == 1 ? -1 : 14, 0); úrslit = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
+                if (처리값 != -1005 && !셸문법.연결중) { 단말.쓰기("exit "); 단말.tal(처리값); 단말.문자(10); }
+            } else if (형식 == 0) { úrslit = 126; 단말.쓰기("실행할 tal 없습니다: ELF 또는 JAR 머리부가 필요합니다\n"); }
+            else { úrslit = 127; 단말.쓰기("Unknown command. help: commands\n"); }
         }
     }
     public static void 실행() {
         꾸러미.준비();
-        for (int 언어 = 0; 언어 < 3; 언어++) { int 처리값 = 예제꾸러미.설치(언어); if (처리값 < 0) Brek(처리값); }
-        도움말();
+        for (int tungumál = 0; tungumál < 3; tungumál++) { int 처리값 = 예제꾸러미.설치(tungumál); if (처리값 < 0) Brek(처리값); }
+        Hjálp();
         while (true) {
             창세션.처리(); if (창세션.재개()) continue;
             if (!창세션.이어읽기) 단말.쓰기("jkoros-native> "); 줄편집.명령줄 = true; 보드.원격대기(1); int Stødd = 줄읽기(); 보드.원격대기(0); 줄편집.명령줄 = false;

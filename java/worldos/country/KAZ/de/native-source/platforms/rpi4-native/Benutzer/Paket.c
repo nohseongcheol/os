@@ -94,3 +94,7 @@ int jARÖffnen(const char *dateiEintragName) {
     int ergebnis=attributDaten(logisch,benutztKapazität,&eintragPunktExistiert);if(ergebnis)return ergebnis;
     return eintragPunktExistiert?0:-8;
 }
+
+extern __typeof__(jARHauptvorgang) jar_main __attribute__((alias("jARHauptvorgang")));
+extern __typeof__(jARLesen) jar_read __attribute__((alias("jARLesen")));
+extern __typeof__(jARÖffnen) jar_open __attribute__((alias("jARÖffnen")));

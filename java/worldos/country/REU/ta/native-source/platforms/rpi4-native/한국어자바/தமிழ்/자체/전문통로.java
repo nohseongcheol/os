@@ -5,7 +5,7 @@ package தமிழ்.자체;
 public final class 전문통로 {
     private final java.net.DatagramSocket 표준종단;
     private 전문통로(int முனைய_எண்) throws உள்ளீடு_வெளியீடு_விதிவிலக்கு {
-        try { 표준종단 = 통신.திற(முனைய_எண்);
+        try { 표준종단 = தொடர்பு.திற(முனைய_எண்);
         } catch (java.io.IOException பிழை) { throw 예외변환.உள்ளீடு_வெளியீடு(பிழை); }
         catch (RuntimeException பிழை) { throw 예외변환.இயக்கு_கட்டளை(பிழை); }
     }
@@ -15,21 +15,21 @@ public final class 전문통로 {
         catch (RuntimeException பிழை) { throw 예외변환.இயக்கு_கட்டளை(பிழை); }
     }
     public void அனுப்பு(String முகவரி, int முனைய_எண், String தரவு) throws உள்ளீடு_வெளியீடு_விதிவிலக்கு {
-        try { 통신.அனுப்பு(표준종단, முகவரி, முனைய_எண், தரவு);
+        try { தொடர்பு.அனுப்பு(표준종단, முகவரி, முனைய_எண், தரவு);
         } catch (java.io.IOException பிழை) { throw 예외변환.உள்ளீடு_வெளியீடு(பிழை); }
         catch (RuntimeException பிழை) { throw 예외변환.இயக்கு_கட்டளை(பிழை); }
     }
     public String 받기() throws உள்ளீடு_வெளியீடு_விதிவிலக்கு {
-        try { return 통신.받기(표준종단);
+        try { return தொடர்பு.받기(표준종단);
         } catch (java.io.IOException பிழை) { throw 예외변환.உள்ளீடு_வெளியீடு(பிழை); }
         catch (RuntimeException பிழை) { throw 예외변환.இயக்கு_கட்டளை(பிழை); }
     }
-    public void 대기시간(int 밀리초) throws உள்ளீடு_வெளியீடு_விதிவிலக்கு {
-        try { 통신.대기시간(표준종단, 밀리초);
+    public void 대기시간(int மில்லிவிநாடி) throws உள்ளீடு_வெளியீடு_விதிவிலக்கு {
+        try { தொடர்பு.대기시간(표준종단, மில்லிவிநாடி);
         } catch (java.io.IOException பிழை) { throw 예외변환.உள்ளீடு_வெளியீடு(பிழை); }
         catch (RuntimeException பிழை) { throw 예외변환.இயக்கு_கட்டளை(பிழை); }
     }
     public int முனைய_எண்() { return 표준종단.getLocalPort(); }
     public boolean 닫힘() { return 표준종단.isClosed(); }
-    public void மூடு() { 통신.மூடு(표준종단); }
+    public void மூடு() { தொடர்பு.மூடு(표준종단); }
 }

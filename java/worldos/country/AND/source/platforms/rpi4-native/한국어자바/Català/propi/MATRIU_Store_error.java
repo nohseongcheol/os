@@ -4,6 +4,6 @@ package Català.propi;
 /** 한국어로 declaració·던지기·잡기를 할 수 있는 MATRIU_Store_error. */
 public class MATRIU_Store_error extends java.lang.ArrayStoreException {
     public MATRIU_Store_error() { super(); }
-    public MATRIU_Store_error(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public MATRIU_Store_error(String Descripció) { super(Descripció); }
+    public String Descripció() { return getMessage(); }
 }

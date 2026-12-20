@@ -10,7 +10,7 @@
     "source/Workspace.java",
     "source/SystemCalls.java"
   ],
-  "messages": "messages.properties",
+  "messages": "Alle_systeemberichte.properties",
   "examples": "Map",
   "posix": "posix-NLD/SystemCalls.h",
   "identifiers": {
@@ -20,7 +20,7 @@
     "append": "append",
     "arguments": "arguments",
     "button": "button",
-    "choose": "choose",
+    "choose": "Kees_e_bestandj",
     "chooser": "chooser",
     "class": "className",
     "close": "Sjloete",
@@ -41,7 +41,7 @@
     "label": "label",
     "line": "line",
     "load": "load",
-    "messages": "messages",
+    "messages": "Alle_systeemberichte",
     "mode": "Modus",
     "name": "Naam",
     "open": "Äöpene",
@@ -68,11 +68,21 @@
     "terminal": "terminal",
     "text": "Teks",
     "thread": "thread",
-    "toolbar": "toolbar",
+    "toolbar": "Bewèrkingswèrkbalk",
     "window": "window",
     "worker": "worker",
     "workspace": "Workspace",
     "write": "Sjrieve"
+  },
+  "posix_identifiers": {
+    "open": "Äöpene",
+    "read": "Laeze",
+    "write": "Sjrieve",
+    "close": "Sjloete",
+    "seek": "seek",
+    "sync": "SystemCalls_sync",
+    "remove": "Ewegdoon",
+    "connect": "Verbènje"
   },
   "untranslated": [
     "action",
@@ -81,7 +91,6 @@
     "append",
     "arguments",
     "button",
-    "choose",
     "chooser",
     "class",
     "command",
@@ -97,7 +106,6 @@
     "label",
     "line",
     "load",
-    "messages",
     "output",
     "parser",
     "port",
@@ -111,7 +119,6 @@
     "sync",
     "terminal",
     "thread",
-    "toolbar",
     "window",
     "worker",
     "workspace"

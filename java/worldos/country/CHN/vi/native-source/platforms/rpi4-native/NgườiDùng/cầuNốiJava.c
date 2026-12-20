@@ -238,3 +238,28 @@ từMáy vănBảnGiaoDiệnĐồHọaCôngCụ(từMáy giáTrịĐịnhDanh,t�
     for(từMáy chỉSốThứBậc=0;chỉSốThứBậc<sốLượngPhầnMục;chỉSốThứBậc++){unsigned mãHóaKýTự=địaChỉNguyênBản[chỉSốThứBậc+1];if(mãHóaKýTự>=0xd800&&mãHóaKýTự<=0xdbff&&chỉSốThứBậc+1<sốLượngPhầnMục){unsigned giáTrịThấp=địaChỉNguyênBản[++chỉSốThứBậc+1];if(giáTrịThấp<0xdc00||giáTrịThấp>0xdfff)return (uint32_t)-22;mãHóaKýTự=0x10000+((mãHóaKýTự-0xd800)<<10)+giáTrịThấp-0xdc00;}if(sốLượngMục==127)return (uint32_t)-22;DữLiệu[sốLượngMục++]=mãHóaKýTự;}
     return (uint32_t)gọiThựcHiệnNgườiDùng(21,giáTrịĐịnhDanh,(từMáy)DữLiệu,sốLượngMục,0,0,0);
 }
+
+extern __typeof__(byteGhiCôngCụ) tool_write_byte __attribute__((alias("byteGhiCôngCụ")));
+extern __typeof__(byteĐọcCôngCụ) tool_read_byte __attribute__((alias("byteĐọcCôngCụ")));
+extern __typeof__(chờĐồHọaCôngCụ) tool_graphics_wait __attribute__((alias("chờĐồHọaCôngCụ")));
+extern __typeof__(cổngUDPCôngCụ) tool_udp_port __attribute__((alias("cổngUDPCôngCụ")));
+extern __typeof__(dừngKhẩnNhân) kernel_panic __attribute__((alias("dừngKhẩnNhân")));
+extern __typeof__(ghiCôngCụ) tool_write __attribute__((alias("ghiCôngCụ")));
+extern __typeof__(giaoDiệnĐồHọaCôngCụ) tool_gui __attribute__((alias("giaoDiệnĐồHọaCôngCụ")));
+extern __typeof__(gửiUDPCôngCụ) tool_udp_send __attribute__((alias("gửiUDPCôngCụ")));
+extern __typeof__(hìnhChữNhậtCôngCụ) tool_rectangle __attribute__((alias("hìnhChữNhậtCôngCụ")));
+extern __typeof__(inCôngCụ) tool_print __attribute__((alias("inCôngCụ")));
+extern __typeof__(kýTựCôngCụ) tool_character __attribute__((alias("kýTựCôngCụ")));
+extern __typeof__(kếtNốiCôngCụ) tool_connect __attribute__((alias("kếtNốiCôngCụ")));
+extern __typeof__(loạiCôngCụ) tool_kind __attribute__((alias("loạiCôngCụ")));
+extern __typeof__(luồngCôngCụ) tool_stream __attribute__((alias("luồngCôngCụ")));
+extern __typeof__(miliGiâyGọnCôngCụ) tool_millis __attribute__((alias("miliGiâyGọnCôngCụ")));
+extern __typeof__(mởCôngCụ) tool_open __attribute__((alias("mởCôngCụ")));
+extern __typeof__(mởUDPCôngCụ) tool_udp_open __attribute__((alias("mởUDPCôngCụ")));
+extern __typeof__(nhậnGọnUDPCôngCụ) tool_udp_recv __attribute__((alias("nhậnGọnUDPCôngCụ")));
+extern __typeof__(sốĐốiSốCôngCụ) tool_argc __attribute__((alias("sốĐốiSốCôngCụ")));
+extern __typeof__(vănBảnGiaoDiệnĐồHọaCôngCụ) tool_gui_text __attribute__((alias("vănBảnGiaoDiệnĐồHọaCôngCụ")));
+extern __typeof__(đóngCôngCụ) tool_close __attribute__((alias("đóngCôngCụ")));
+extern __typeof__(địaChỉGửiUDPCôngCụ) tool_udp_send_address __attribute__((alias("địaChỉGửiUDPCôngCụ")));
+extern __typeof__(đọcCôngCụ) tool_read __attribute__((alias("đọcCôngCụ")));
+extern __typeof__(đốiSốCôngCụ) tool_argument __attribute__((alias("đốiSốCôngCụ")));

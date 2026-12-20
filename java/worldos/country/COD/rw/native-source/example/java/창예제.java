@@ -9,7 +9,7 @@ import Ikinyarwanda.자체.실행할일;
 import Ikinyarwanda.자체.동작받이;
 import Ikinyarwanda.자체.동작알림;
 
-/** 자체 커널의 Swing idirishya: rw 입력 → buto → NSOMA_eb81d7d9 Umwandiko kugaruraho. */
+/** 자체 커널의 Swing idirishya: rw Iyinjiza → buto → NSOMA_eb81d7d9 Umwandiko kugaruraho. */
 public class 창예제 implements 실행할일, 동작받이 {
     private idirishya 인사창;
     private SMS_umwanya izina_umwanya;
@@ -26,7 +26,7 @@ public class 창예제 implements 실행할일, 동작받이 {
         인사창.kongeraho_ikintu(인사말);
         인사창.kongeraho_ikintu(new Akarango("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.kugaragaza_idirishya();
-        출력.kwandika_umurongo("GUI 예제 Gutegura: 창예제");
+        출력.kwandika_umurongo("GUI Urugero Gutegura: 창예제");
     }
 
     public void 인사하기() {

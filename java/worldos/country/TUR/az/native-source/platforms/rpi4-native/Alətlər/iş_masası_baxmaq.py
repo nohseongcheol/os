@@ -127,7 +127,7 @@ class QOŞUN_iş_masası:
         이전단추=0
         try:
             server_VALUE.connect(str(Cığır))
-            # 초기 협상은 순서대로 끝낸다. 이후 출력 가닥만 클라이언트에 쓴다.
+            # 초기 협상은 순서대로 끝낸다. 이후 çıxış 가닥만 클라이언트에 쓴다.
             müştəri.sendall(EXACT_VALUE(server_VALUE,12))
             versiya_nömrəsi=EXACT_VALUE(müştəri,12)
             if versiya_nömrəsi not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
@@ -153,10 +153,10 @@ class QOŞUN_iş_masası:
                             if gizli_VALUE:müştəri.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             müştəri.sendall(bytes([sahə_VALUE])+머리)
                             for _ in range(daxiletmə_COUNT):
-                                사각형=EXACT_VALUE(server_VALUE,12);가로,Şaquli_yerinə_qoymaq,폭,높이,kodlaşdırma_VALUE=struct.unpack('>HHHHi',사각형)
+                                düzbucaq=EXACT_VALUE(server_VALUE,12);가로,Şaquli_yerinə_qoymaq,폭,ucalıq,kodlaşdırma_VALUE=struct.unpack('>HHHHi',düzbucaq)
                                 if kodlaşdırma_VALUE!=0:raise ValueError('unexpected framebuffer encoding: '+str(kodlaşdırma_VALUE))
-                                müştəri.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                müştəri.sendall(düzbucaq)
+                                남음=폭*ucalıq*화소바이트
                                 while 남음:
                                     verilənlər=EXACT_VALUE(server_VALUE,min(남음,65536));müştəri.sendall(verilənlər);남음-=len(verilənlər)
                         elif sahə_VALUE==1:
@@ -208,7 +208,7 @@ class QOŞUN_iş_masası:
                     if daxiletmə_COUNT>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(daxiletmə_COUNT)+'i',EXACT_VALUE(müştəri,daxiletmə_COUNT*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 standart_qiymət Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 ekran 중계는 standart_qiymət Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     əsas_mətn=struct.pack('>BHi',0,1,0)
                 elif sahə_VALUE in (3,150): əsas_mətn=EXACT_VALUE(müştəri,9)
                 elif sahə_VALUE==248:

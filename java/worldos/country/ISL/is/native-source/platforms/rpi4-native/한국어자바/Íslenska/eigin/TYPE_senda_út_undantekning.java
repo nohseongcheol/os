@@ -4,6 +4,6 @@ package Íslenska.eigin;
 /** 한국어로 skýrsla·던지기·잡기를 할 númer 있는 TYPE_senda_út_undantekning. */
 public class TYPE_senda_út_undantekning extends java.lang.ClassCastException {
     public TYPE_senda_út_undantekning() { super(); }
-    public TYPE_senda_út_undantekning(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public TYPE_senda_út_undantekning(String Lýsing) { super(Lýsing); }
+    public String Lýsing() { return getMessage(); }
 }

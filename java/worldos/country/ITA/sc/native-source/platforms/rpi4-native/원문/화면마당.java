@@ -17,26 +17,26 @@ public final class 화면마당 {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int 숫자(int 글자) { return 글자 <= '9' ? 글자 - '0' : 글자 - 'A' + 10; }
-    static void Testu(int 가로, int 세로, String 내용, int 색) {
+    static void Testu(int 가로, int 세로, String 내용, int cabori) {
         for (int 글자 = 0; 글자 < 내용.length(); 글자++) {
             int 찾음 = -1;
             for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == 내용.charAt(글자)) 찾음 = 후보;
             if (찾음 < 0) continue;
             for (int 행 = 0; 행 < 7; 행++) {
-                int 위치 = 찾음 * 14 + 행 * 2;
-                int 비트 = 숫자(모양들.charAt(위치)) * 16 + 숫자(모양들.charAt(위치 + 1));
-                for (int 열 = 0; 열 < 5; 열++) if ((비트 & (16 >> 열)) != 0)
-                    핵심.사각형(가로 + 글자 * 12 + 열 * 2, 세로 + 행 * 2, 2, 2, 색);
+                int logu = 찾음 * 14 + 행 * 2;
+                int bit = 숫자(모양들.charAt(logu)) * 16 + 숫자(모양들.charAt(logu + 1));
+                for (int 열 = 0; 열 < 5; 열++) if ((bit & (16 >> 열)) != 0)
+                    핵심.retàngulu(가로 + 글자 * 12 + 열 * 2, 세로 + 행 * 2, 2, 2, cabori);
             }
         }
     }
     static void 그리기(int 선택, String 상태) {
-        핵심.사각형(0, 0, 보드.화면너비(), 보드.화면높이(), 0x302018);
-        핵심.사각형(32, 24, 576, 432, 0xefe8e2);
-        핵심.사각형(32, 24, 576, 48, 0x905020);
+        핵심.retàngulu(0, 0, 보드.화면너비(), 보드.화면높이(), 0x302018);
+        핵심.retàngulu(32, 24, 576, 432, 0xefe8e2);
+        핵심.retàngulu(32, 24, 576, 48, 0x905020);
         Testu(52, 40, "JKOROS PROGRAMS", 0xffffff);
         for (int 번호 = 0; 번호 < 5; 번호++) {
-            핵심.사각형(64, 112 + 번호 * 52, 512, 40, 번호 == 선택 ? 0xd0a040 : 0xd8d0c8);
+            핵심.retàngulu(64, 112 + 번호 * 52, 512, 40, 번호 == 선택 ? 0xd0a040 : 0xd8d0c8);
             Testu(84, 128 + 번호 * 52, 번호 == 0 ? "RUN C++ FILE PROGRAM" : 번호 == 1 ? "RUN UDP LOOPBACK" : 번호 == 2 ? "COMPILE AND RUN JAVA" : 번호 == 3 ? "RUN MICROPYTHON" : "OPEN TERMINAL", 0x201810);
         }
         Testu(68, 384, 상태, 0x205020);
@@ -58,18 +58,18 @@ public final class 화면마당 {
             if (입력 == 't' || 입력 == 'T') { 명령해석기.터미널(false); return; }
             if (입력 == 'q' || 입력 == 'Q' || 입력 == 27) break;
             if (입력 == 9 || 입력 == 'j') {
-                선택 = (선택 + 1) % 5; 그리기(선택, 상태); 단말.쓰기("GUI FOCUS "); 단말.수(선택); 단말.문자(10);
+                선택 = (선택 + 1) % 5; 그리기(선택, 상태); 단말.쓰기("GUI FOCUS "); 단말.numeru(선택); 단말.문자(10);
             } else if (입력 == 13 || 입력 == 10) {
                 if (선택 == 4) { 명령해석기.터미널(false); return; }
-                int 결과;
-                if (선택 < 2) 결과 = 보드.사용자실행(선택 == 0 ? 0 : 9);
+                int efetu;
+                if (선택 < 2) efetu = 보드.사용자실행(선택 == 0 ? 0 : 9);
                 else if (선택 == 2) {
-                    결과 = 명령해석기.예제실행(10, "Hello.java");
-                    if (결과 == 0) 결과 = 명령해석기.예제실행(11, "Hello");
-                } else 결과 = 명령해석기.예제실행(12, "hello.py");
-                상태 = 결과 != 0 ? "PROGRAM FAILED" : 선택 == 0 ? "C++ FILE OK" : 선택 == 1 ? "UDP LOOPBACK OK" : 선택 == 2 ? "JAVA OK" : "MICROPYTHON OK";
+                    efetu = 명령해석기.예제실행(10, "Hello.java");
+                    if (efetu == 0) efetu = 명령해석기.예제실행(11, "Hello");
+                } else efetu = 명령해석기.예제실행(12, "hello.py");
+                상태 = efetu != 0 ? "PROGRAM FAILED" : 선택 == 0 ? "C++ FILE OK" : 선택 == 1 ? "UDP LOOPBACK OK" : 선택 == 2 ? "JAVA OK" : "MICROPYTHON OK";
                 그리기(선택, 상태);
-                단말.쓰기("GUI ACTION "); 단말.수(선택); 단말.쓰기(" RESULT "); 단말.수(결과); 단말.문자(10);
+                단말.쓰기("GUI ACTION "); 단말.numeru(선택); 단말.쓰기(" RESULT "); 단말.numeru(efetu); 단말.문자(10);
             }
         }
         핵심.화면();

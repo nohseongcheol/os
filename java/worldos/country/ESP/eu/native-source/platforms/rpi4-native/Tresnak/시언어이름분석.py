@@ -43,7 +43,7 @@ def kargu_INDIZE(sarrera_balio):
 def exekutatu_komando():
     BEGIRATU_INDIZE = sortu(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # 번역기.c는 자체 deklarazio 없이 TinyCC 외부 단일 ITZULI_iturburu 단위만 포함한다.
-    # 외부 선언을 자체 이름으로 세지 않으며, benetako_datuak 빌드에서는 계속 컴파일한다.
+    # 외부 선언을 자체 이름으로 세지 않으며, benetako_datuak 빌드에서는 Jarraitu 컴파일한다.
     소유파일 = {str(Bide_izena.resolve()) for Bide_izena in Project_erro.rglob('*') if Bide_izena.suffix in ('.c','.h','.cpp','.inc')
               and not set(Bide_izena.relative_to(Project_erro).parts)&{'build','dist','vendor','__pycache__'}
               and Bide_izena.relative_to(Project_erro).as_posix() != '시언어번역기/번역기.c'}
@@ -63,7 +63,7 @@ def exekutatu_komando():
             Argumentuak += ['-I'+str(Project_erro/'PYTHON_zubi'),'-I'+str(Project_erro/'build/micropython-1.24.1'),'-I'+str(Project_erro/'build/python'),'-isystem','/usr/include/newlib']
         if 'urruneko_balio' in Bide_izena.parts:
             Argumentuak += ['-isystem', '/usr/include/newlib']
-        if '배포' in Bide_izena.parts: Argumentuak += ['-D__JKOROS__=1']
+        if 'Banaketa' in Bide_izena.parts: Argumentuak += ['-D__JKOROS__=1']
         if Bide_izena.name=='multzo.c': Argumentuak += ['-I'+str(Project_erro/'vendor/uzlib'),'-DUZLIB_CONF_PARANOID_CHECKS=1']
         talde_balio = (씨.c_char_p*len(Argumentuak))(*[sarrera_balio.encode() for sarrera_balio in Argumentuak])
         Itzulpena_unitate = Analizatu_balio(BEGIRATU_INDIZE,str(Bide_izena).encode(),talde_balio,len(Argumentuak),None,0,1)

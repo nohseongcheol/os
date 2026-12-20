@@ -46,11 +46,11 @@ QEMU 가상 NIC의 DHCP پتا 취득도 확인했다. HTTP/TCP 시험은 루프
 
 اصلی_کوائف Xorg/VNC 화면에서 한국어 Java کام_جگہ, Swing 시험 کھڑکی, 기존 이미지의 `인사.java` 창을 표시했다. VNC를 통한 USB 마우스 클릭과 키보드 입력이 Swing 이벤트로 전달되는 것도 확인했다. خارج_کرو_ایپ 시 시스템 OverlayFS와 کوائف 파일시스템의 읽기 전용 전환을 확인했다. 이번 시험은 Xvfb를 사용하지 않는다.
 
-- [그래픽 시험 결과](build/verification/desktop.json)
+- [그래픽 시험 نَتِیجَہ](build/verification/desktop.json)
 - [그래픽 시험 لاگ_قدر](build/verification/desktop.log)
 - [키보드·마우스 시험 화면](build/verification/desktop-input.png)
 - [인사 예제 화면](build/verification/desktop-greeting.png)
-- [수정한 예제 원문의 화면 없는 نفاذ_کرو_حکم 결과](build/verification/headless-example.log)
+- [수정한 예제 원문의 화면 없는 نفاذ_کرو_حکم نَتِیجَہ](build/verification/headless-example.log)
 
 ماخذ 예제에는 `GraphicsEnvironment.isHeadless()` 분기를 추가했다. 화면이 없는 환경에서는 فائل·문자·스레드 기능을 실행하고 안내를 출력한다. صارف 홈의 기존 원문을 자동 교체하지는 않는다. 향후 بلڈ_نقش 빌드에는 udev의 `add` 이벤트를 명시적으로 발생시키는 수정도 반영된다.
 
@@ -62,7 +62,7 @@ QEMU 가상 NIC의 DHCP پتا 취득도 확인했다. HTTP/TCP 시험은 루프
 
 수정은 QEMU 전용 initramfs를 통해 صارف 시스템 변경분에 적용하며 배포 طےشدہ_قدر 이미지와 base-id는 유지한다. 기존 فائل 백업, 동일 수정의 تکرار_قدر 적용 방지, 손상된 수정 فائل 및 다른 base-id 거부, صارف 입력기 سیٹنگاں 병합에 대한 مہمان_b78e430d 시험 4개도 통과했다. 원래 صارف کوائف بلڈ_نقش `build/manual-user.img`는 시험에 사용하지 않았다.
 
-- [한글 입력·فانٹ_قدر 시험 결과](build/verification/korean.json)
+- [한글 입력·فانٹ_قدر 시험 نَتِیجَہ](build/verification/korean.json)
 - [입력·اصلی_کوائف فانٹ_قدر 로딩 لاگ_قدر](build/verification/korean.log)
 - [Swing·터미널 한글 화면](build/verification/korean-desktop.png)
 - [Java کام_جگہ فانٹ_قدر 화면](build/verification/korean-workbench.png)

@@ -47,7 +47,7 @@ def Pregătiți(Project_rădăcină=Project_rădăcină):
     # The native DES code must always receive exactly eight bytes, even for "".
     화면열쇠 = 화면암호[:8].ljust(8, b'\0')
     def ARRAY_VALUE(Nume, VALUE):
-        return 'static const unsigned char '+Nume+'[] = {'+','.join(str(수) for 수 in VALUE)+'};\n'
+        return 'static const unsigned char '+Nume+'[] = {'+','.join(str(număr) for număr in VALUE)+'};\n'
     머리 = ARRAY_VALUE('mobil_Cheie', Cheie_VALUE.read_bytes())
     머리 += ARRAY_VALUE('shell_parolă_rezumat', hashlib.sha256(shell_parolă).digest())
     머리 += ARRAY_VALUE('화면암호', 화면열쇠)

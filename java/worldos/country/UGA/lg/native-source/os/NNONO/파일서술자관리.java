@@ -22,7 +22,7 @@ public final class 파일서술자관리 {
         for (int 번호 = 0; 번호 < 서술자한도; 번호++) if (참조수[번호] == 0) return 번호;
         return -24;
     }
-    static int 연결(int 서술자, int 기술, int 파일종류, int 파일대상, int Enteekateeka) {
+    static int Weyungeko(int 서술자, int 기술, int 파일종류, int 파일대상, int Enteekateeka) {
         열린기술[서술자] = 기술 + 1; 서술자설정[서술자] = (Enteekateeka & 실행시닫기) != 0 ? 1 : 0;
         종류[기술] = 파일종류; 대상[기술] = 파일대상; 참조수[기술] = 1;
         열기설정[기술] = Enteekateeka & (3 | 이어쓰기 | 기다리지않기); 파일위치[기술] = 0;
@@ -31,7 +31,7 @@ public final class 파일서술자관리 {
     }
     static void 과정시작() {
         과정정리();
-        for (int 번호 = 0; 번호 < 3; 번호++) 연결(번호, 번호, 1, 번호, 번호 == 0 ? 0 : 1);
+        for (int 번호 = 0; 번호 < 3; 번호++) Weyungeko(번호, 번호, 1, 번호, 번호 == 0 ? 0 : 1);
     }
     static void 과정정리() {
         for (int 번호 = 0; 번호 < 서술자한도; 번호++) if (열린기술[번호] != 0) 파일닫기(번호);
@@ -72,7 +72,7 @@ public final class 파일서술자관리 {
         int 서술자 = 빈서술자(0), 기술 = 빈기술();
         if (서술자 < 0 || 기술 < 0) return -24;
         if (Fayiro == -2) {
-            int KIGENDERWA = 주기억파일체계.저장(경로이름, 길이, 경로이름, 0);
+            int KIGENDERWA = 주기억파일체계.Seevinga(경로이름, 길이, 경로이름, 0);
             if (KIGENDERWA < 0) return KIGENDERWA;
             Fayiro = 주기억파일체계.찾기(경로이름, 길이);
             주기억파일체계.허가들[Fayiro] = 허가 & 511;
@@ -80,7 +80,7 @@ public final class 파일서술자관리 {
         if (Fayiro < 0) return Fayiro;
         if ((Enteekateeka & 비우기) != 0) 주기억파일체계.크기들[Fayiro] = 0;
         주기억파일체계.열림수[Fayiro]++;
-        return 연결(서술자, 기술, 2, Fayiro, Enteekateeka);
+        return Weyungeko(서술자, 기술, 2, Fayiro, Enteekateeka);
     }
     static int 파일읽기(int 서술자, int 자료주소, int 길이) {
         int 기술 = 기술찾기(서술자);
@@ -212,7 +212,7 @@ public final class 파일서술자관리 {
         if (규약번호 != 0 && 규약번호 != 17) return -93;
         int 서술자 = 빈서술자(0), 기술 = 빈기술();
         if (서술자 < 0 || 기술 < 0) return -24;
-        return 연결(서술자, 기술, 3, 0, 읽기쓰기);
+        return Weyungeko(서술자, 기술, 3, 0, 읽기쓰기);
     }
     static int 종단점기술(int 서술자) {
         int 기술 = 기술찾기(서술자);

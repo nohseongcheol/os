@@ -20,10 +20,10 @@ public final class 실행관리 {
 
     static int 묶음개수() {
         int ejepüsee = serulaalü_ajutuu.실행묶음();
-        int 크기 = serulaalü_ajutuu.실행묶음크기();
-        if (크기 < 8 || 수(ejepüsee) != 0x50414b4a) return 0;
+        int Ajaꞌapüin = serulaalü_ajutuu.실행묶음크기();
+        if (Ajaꞌapüin < 8 || 수(ejepüsee) != 0x50414b4a) return 0;
         int 개수 = 수(ejepüsee + 4);
-        return 개수 >= 0 && 개수 <= 32 && 개수 <= (크기 - 8) / 24 ? 개수 : 0;
+        return 개수 >= 0 && 개수 <= 32 && 개수 <= (Ajaꞌapüin - 8) / 24 ? 개수 : 0;
     }
 
     static void 목록() {
@@ -84,10 +84,10 @@ public final class 실행관리 {
         while (끝 < akaliaa_ajutuu && 입력[끝] != ' ') 끝++;
         int ekeroliaa_ajutuu = 찾기(입력, 시작, 끝 - 시작);
         if (ekeroliaa_ajutuu == 0) return -2;
-        int 위치 = 수(ekeroliaa_ajutuu + 16), 크기 = 수(ekeroliaa_ajutuu + 20);
-        if (위치 < 8 + 묶음개수() * 24 || 크기 < 52 || 위치 > serulaalü_ajutuu.실행묶음크기() - 크기) return -8;
+        int 위치 = 수(ekeroliaa_ajutuu + 16), Ajaꞌapüin = 수(ekeroliaa_ajutuu + 20);
+        if (위치 < 8 + 묶음개수() * 24 || Ajaꞌapüin < 52 || 위치 > serulaalü_ajutuu.실행묶음크기() - Ajaꞌapüin) return -8;
         int anaajaalaa = serulaalü_ajutuu.실행묶음() + 위치;
-        int ekeroliaa_o_uchikanain_ajutuu = 검증(anaajaalaa, 크기);
+        int ekeroliaa_o_uchikanain_ajutuu = 검증(anaajaalaa, Ajaꞌapüin);
         if (ekeroliaa_o_uchikanain_ajutuu < 0) return ekeroliaa_o_uchikanain_ajutuu;
         serulaalü_ajutuu.ka_yataayakalü_ama_inrüinjiraa_TA();
         int 표위치 = 수(anaajaalaa + 28), 개수 = 짧은수(anaajaalaa + 44);

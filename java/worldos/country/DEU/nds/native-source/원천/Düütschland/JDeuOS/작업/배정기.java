@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Queue;
 import Düütschland.JDeuOS.기억공간.쪽관리자;
-import Düütschland.JDeuOS.파일체계.파일서술자표;
+import Düütschland.JDeuOS.Dateisystem.파일서술자표;
 
 /** 과정 식별자와 라운드로빈 준비 대기열을 관리한다. */
 public final class 배정기 {

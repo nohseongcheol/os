@@ -1,8 +1,8 @@
-# 이름은 셸에서 사용하는 ASCII 파일 이름, Java 클래스/함수는 한국어다.
+# 이름은 셸에서 사용하는 ASCII Berkas Jeneng, Java 클래스/함수는 한국어다.
 APP_NAMES := hello udp netcheck stress javac java
-APP_SOURCE_javac := 사용자/자바/자바도구.java 사용자/자바/자바컴파일러.java 사용자/자바/문자이름규칙.java
+APP_SOURCE_javac := 사용자/Java/자바도구.java 사용자/Java/자바컴파일러.java 사용자/Java/문자이름규칙.java
 APP_ENTRY_javac := 자바컴파일러.시작
-APP_SOURCE_java := 사용자/자바/자바도구.java 사용자/자바/자바가상기계.java
+APP_SOURCE_java := 사용자/Java/자바도구.java 사용자/Java/자바가상기계.java
 APP_ENTRY_java := 자바가상기계.시작
 APP_SOURCE_hello := 사용자/예제/인사.java
 APP_ENTRY_hello := 인사.시작

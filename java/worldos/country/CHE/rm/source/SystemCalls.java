@@ -14,25 +14,25 @@ public final class SystemCalls {
     public static RandomAccessFile open(String path, String mode) throws IOException {
         return new RandomAccessFile(path, mode);
     }
-    public static int read(RandomAccessFile file, byte[] data) throws IOException {
-        return file.read(data);
+    public static int read(RandomAccessFile Datoteca, byte[] data) throws IOException {
+        return Datoteca.read(data);
     }
-    public static void write(RandomAccessFile file, byte[] data) throws IOException {
-        file.write(data);
+    public static void write(RandomAccessFile Datoteca, byte[] data) throws IOException {
+        Datoteca.write(data);
     }
-    public static void seek(RandomAccessFile file, long position) throws IOException {
-        file.seek(position);
+    public static void seek(RandomAccessFile Datoteca, long position) throws IOException {
+        Datoteca.seek(position);
     }
-    public static void sync(RandomAccessFile file) throws IOException {
-        file.getFD().sync();
+    public static void sync(RandomAccessFile Datoteca) throws IOException {
+        Datoteca.getFD().sync();
     }
-    public static void close(RandomAccessFile file) throws IOException {
-        file.close();
+    public static void close(RandomAccessFile Datoteca) throws IOException {
+        Datoteca.close();
     }
-    public static void remove(String path) throws IOException {
+    public static void Stizzar_la_datoteca(String path) throws IOException {
         Files.delete(Paths.get(path));
     }
-    public static long size(String path) throws IOException {
+    public static long Grondezza(String path) throws IOException {
         return Files.size(Paths.get(path));
     }
     public static Socket connect(String address, int port) throws IOException {

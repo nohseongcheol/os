@@ -6,8 +6,8 @@ from دوورەدەس_ڕێكبەندەكان import ئامادە_کردن_9ce364
 
 
 def دروستکردن_دوورەدەس(기준, 번역기, ئەرشیف_ئامراز, ڕێكبەندەكان, جێبەجێکردن_فەرمان):
-    출력 = 기준 / 'build/remote'
-    출력.mkdir(exist_ok=True)
+    دەرخستە = 기준 / 'build/remote'
+    دەرخستە.mkdir(exist_ok=True)
     ئامادە_کردن_9ce364fc(기준)
     پارێزراو_توێکڵ = 기준 / 'vendor/libassh/src'
     نهێنوشە_نرخ = 기준 / 'vendor/bearssl'
@@ -20,21 +20,21 @@ def دروستکردن_دوورەدەس(기준, 번역기, ئەرشیف_ئامر
         'ecc_weierstrass', 'cipher_builtin_aes', 'cipher_builtin_arc4', 'cipher_builtin_chachapoly',
         'mac_builtin', 'compress_none', 'cipher_none', 'mac_none', 'sign_none', 'key_none')]
     인수 = ڕێكبەندەكان + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
-                    '-I', 기준 / 'دوورەدەس_نرخ', '-I', 출력, '-I', پارێزراو_توێکڵ,
+                    '-I', 기준 / 'دوورەدەس_نرخ', '-I', دەرخستە, '-I', پارێزراو_توێکڵ,
                     '-I', نهێنوشە_نرخ / 'inc', '-I', نهێنوشە_نرخ / 'src', '-isystem', '/usr/include/newlib']
-    def 묶기(ناو, گوزەر_لیست, 접두):
+    def 묶기(ناو, گوزەر_لیست, پێشگر):
         목적들 = []
         for گوزەر in گوزەر_لیست:
-            جێمەبەست_نرخ = 출력 / (접두 + گوزەر.stem + '.o')
+            جێمەبەست_نرخ = دەرخستە / (پێشگر + گوزەر.stem + '.o')
             جێبەجێکردن_فەرمان([번역기] + 인수 + ['-c', گوزەر, '-o', جێمەبەست_نرخ])
             목적들.append(جێمەبەست_نرخ)
-        with tempfile.TemporaryDirectory(dir=str(출력)) as 임시:
+        with tempfile.TemporaryDirectory(dir=str(دەرخستە)) as 임시:
             گروپ_نرخ = Path(임시) / ناو
             جێبەجێکردن_فەرمان([ئەرشیف_ئامراز, 'rcs', گروپ_نرخ] + 목적들)
-            گروپ_نرخ.replace(출력 / ناو)
-        return 출력 / ناو
+            گروپ_نرخ.replace(دەرخستە / ناو)
+        return دەرخستە / ناو
     묶기('libassh.a', 원본들, 'assh-')
-    (출력 / 'libassh-build.json').write_text(json.dumps({
+    (دەرخستە / 'libassh-build.json').write_text(json.dumps({
         'sources': [str(گوزەر.relative_to(기준)) for گوزەر in 원본들],
         'flags': list(map(str, ڕێكبەندەكان)), 'license': 'LGPL-2.1-or-later',
     }, ensure_ascii=False, indent=2) + '\n')

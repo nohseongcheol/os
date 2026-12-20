@@ -23,12 +23,12 @@ int سۇپا_ماشىنا_ئادرېس(unsigned char *ئادرېس){const unsign
 void netif_set_link_up(struct netif *كۆچمە_قىممىتى){كۆچمە_قىممىتى->flags|=NETIF_FLAG_LINK_UP;}
 void netif_set_link_down(struct netif *كۆچمە_قىممىتى){كۆچمە_قىممىتى->flags&=~NETIF_FLAG_LINK_UP;}
 err_t etharp_output(struct netif *كۆچمە_قىممىتى,struct pbuf *전문,const ip4_addr_t *ئادرېس){(void)كۆچمە_قىممىتى;(void)전문;(void)ئادرېس;return ERR_OK;}
-struct pbuf *pbuf_alloc(pbuf_layer قەۋەت_ئىندېكس,u16_t 수,pbuf_type 종류){
-    (void)قەۋەت_ئىندېكس;(void)종류;struct pbuf *مەلۇمات=calloc(1,sizeof(*مەلۇمات)+수);assert(مەلۇمات);مەلۇمات->payload=مەلۇمات+1;مەلۇمات->len=مەلۇمات->tot_len=수;return مەلۇمات;
+struct pbuf *pbuf_alloc(pbuf_layer قەۋەت_ئىندېكس,u16_t سان,pbuf_type تۈر){
+    (void)قەۋەت_ئىندېكس;(void)تۈر;struct pbuf *مەلۇمات=calloc(1,sizeof(*مەلۇمات)+سان);assert(مەلۇمات);مەلۇمات->payload=مەلۇمات+1;مەلۇمات->len=مەلۇمات->tot_len=سان;return مەلۇمات;
 }
 u8_t pbuf_free(struct pbuf *مەلۇمات){free(مەلۇمات);return 1;}
-err_t pbuf_take(struct pbuf *مەلۇمات,const void *원본,u16_t 수){assert(수<=مەلۇمات->len);memcpy(مەلۇمات->payload,원본,수);return ERR_OK;}
-u16_t pbuf_copy_partial(const struct pbuf *مەلۇمات,void *نىشان_قىممىتى,u16_t 수,u16_t ئىجرا_قىل_2){assert(ئىجرا_قىل_2+수<=مەلۇمات->len);memcpy(نىشان_قىممىتى,(char*)مەلۇمات->payload+ئىجرا_قىل_2,수);return 수;}
+err_t pbuf_take(struct pbuf *مەلۇمات,const void *원본,u16_t سان){assert(سان<=مەلۇمات->len);memcpy(مەلۇمات->payload,원본,سان);return ERR_OK;}
+u16_t pbuf_copy_partial(const struct pbuf *مەلۇمات,void *نىشان_قىممىتى,u16_t سان,u16_t ئىجرا_قىل_2){assert(ئىجرا_قىل_2+سان<=مەلۇمات->len);memcpy(نىشان_قىممىتى,(char*)مەلۇمات->payload+ئىجرا_قىل_2,سان);return سان;}
 static err_t قوبۇللاش_ئۇلىنىش(struct pbuf *مەلۇمات,struct netif *كۆچمە_قىممىتى){(void)كۆچمە_قىممىتى;assert(مەلۇمات->len==60);assert(((unsigned char*)مەلۇمات->payload)[0]==0x42);들어온수++;pbuf_free(مەلۇمات);return ERR_OK;}
 int main(void){
     struct netif كۆچمە_قىممىتى;memset(&كۆچمە_قىممىتى,0,sizeof(كۆچمە_قىممىتى));كۆچمە_قىممىتى.input=قوبۇللاش_ئۇلىنىش;
@@ -52,3 +52,5 @@ int main(void){
     물리작동=0;assert(물리전송(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));

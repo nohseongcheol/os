@@ -215,7 +215,7 @@ class 꾸러미중계:
         자신.థ్రెడ్_మూల్యం.start()
         return 자신
 
-    def __exit__(자신, *인수):
+    def __exit__(자신, *వాదనలు):
         자신.సర్వర్_మూల్యం.shutdown()
         자신.సర్వర్_మూల్యం.server_close()
         자신.థ్రెడ్_మూల్యం.join(timeout=2)
@@ -227,12 +227,12 @@ def నడుపుము():
     పార్సర్_48ee4b1b.add_argument('--cache', type=Path, default=ప్రొజెక్ట్_మూలం/'build/pip-cache')
     పార్సర్_48ee4b1b.add_argument('--offline', action='store_true')
     పార్సర్_48ee4b1b.add_argument('--fetch', help='అమలు_చేయి_ఆదేశం 없이 호환 배포 파일을 내려받아 검사·నిల్వ_మూల్యం')
-    인수 = పార్సర్_48ee4b1b.parse_args()
-    if 인수.fetch:
-        డేటా = బండిల్_రిపోజిటరీ(인수.cache, 인수.offline).సిద్ధం_చేయు(인수.fetch)
-        print('బండిల్ సిద్ధం_చేయు 완료:', 인수.fetch, len(డేటా), 'బైట్_మూల్యం')
+    వాదనలు = పార్సర్_48ee4b1b.parse_args()
+    if వాదనలు.fetch:
+        డేటా = బండిల్_రిపోజిటరీ(వాదనలు.cache, వాదనలు.offline).సిద్ధం_చేయు(వాదనలు.fetch)
+        print('బండిల్ సిద్ధం_చేయు 완료:', వాదనలు.fetch, len(డేటా), 'బైట్_మూల్యం')
         return
-    with 꾸러미중계(인수.port, 인수.cache, 인수.offline) as 중계:
+    with 꾸러미중계(వాదనలు.port, వాదనలు.cache, వాదనలు.offline) as 중계:
         print('బండిల్ 중계: 127.0.0.1:' + str(중계.పోర్ట్_సంఖ్య), flush=True)
         try:
             중계.థ్రెడ్_మూల్యం.join()

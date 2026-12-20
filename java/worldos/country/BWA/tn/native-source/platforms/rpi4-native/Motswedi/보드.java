@@ -2,7 +2,7 @@
 /** ARM64 motšhine 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class 보드 {
     public static native int 표시화소읽기(int 가로, int 세로);
-    public static native void kwala_bontsha_phele(int 가로, int 세로, int 색);
+    public static native void kwala_bontsha_phele(int 가로, int 세로, int mmala);
     public static native int ritifatsa(int 종류, int tiro);
     public static native void kgaola_kgakala_Taelo(int kemo_Boleng);
     public static native void 원격대기(int kemo_Boleng);
@@ -13,7 +13,7 @@ public final class 보드 {
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int 세로, int 색);
+    public static native void 화면점(int 가로, int 세로, int mmala);
     public static native void emisa_ka_nakwana_CPU();
     public static native int tlhama_Tiro(int tshupane);
     public static native int Tiro_kemo(int tshupane);
@@ -24,7 +24,7 @@ public final class 보드 {
     public static native int 인수준비(int 개수);
     public static native int diragatsa_modirisi_faele();
     public static native int 리눅스파일실행();
-    public static native int Thulaganyo_baete(int tshupane, int 위치, int Boleng);
+    public static native int Thulaganyo_baete(int tshupane, int felo, int Boleng);
     public static native int 터미널(int tiro);
     public static native int taolo_modirisi_Tiriso(int tiro);
     public static native void 입출력전환(int tiro);

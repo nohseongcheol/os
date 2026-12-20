@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.kaust_VALUE = Path(self.임시.name)
 
-    def kompileerima_lähe(self, ALLIKAS, Lisa_kirje=None, 성공=True, siht='linux', 내보냄=None):
+    def kompileerima_lähe(self, ALLIKAS, Lisa_kirje=None, edu=True, siht='linux', 내보냄=None):
         tee_Loend = []
         for Nimi_2, Sisu_VALUE in dict({'시험': ALLIKAS}, **(Lisa_kirje or {})).items():
             RADA = self.kaust_VALUE / (Nimi_2 + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: Käsk += ['--export', 내보냄]
         TULEMUS = subprocess.run(Käsk + tee_Loend,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if edu:
             self.assertEqual(TULEMUS.returncode, 0, TULEMUS.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(TULEMUS.returncode, 0)
@@ -42,7 +42,7 @@ class 네이티브시험(unittest.TestCase):
                        [str(RADA) for RADA in self.kaust_VALUE.glob('*.java')], check=True, timeout=30)
         기대 = subprocess.run(['java', '-cp', str(self.kaust_VALUE), 'host'], timeout=5).returncode
         tegelik_andmed = self.실행결과()
-        self.assertGreaterEqual(tegelik_andmed, 0, '신호로 종료됨 (샌드박스의 32비트 syscall 제한 여부 kinnitama)')
+        self.assertGreaterEqual(tegelik_andmed, 0, '신호로 종료됨 (샌드박스의 32비트 syscall Piirväärtus 여부 kinnitama)')
         self.assertEqual(tegelik_andmed, 기대)
 
     def test_정수연산과이동(self):
@@ -131,9 +131,9 @@ class 네이티브시험(unittest.TestCase):
 
     def test_wide지역변수(self):
         deklaratsioon = '\n'.join('int VALUE{} = {};'.format(INDEX, INDEX) for INDEX in range(270))
-        덧셈 = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
+        liitmine = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
         self.자바대조('public class 시험 { public static int Käivita_2() {' + deklaratsioon +
-                    'VALUE_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'VALUE269 += 300; return (' + liitmine + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for sisu_VALUE in 경우들:
             with self.subTest(sisu_VALUE=sisu_VALUE):
-                self.kompileerima_lähe('public class 시험 { ' + sisu_VALUE + ' }', 성공=False)
+                self.kompileerima_lähe('public class 시험 { ' + sisu_VALUE + ' }', edu=False)
 
     def test_실패시기존출력보존(self):
         Väljund = self.kaust_VALUE / 'native'
         Väljund.write_bytes(b'original-output')
-        self.kompileerima_lähe('public class 시험 { public static int Käivita_2() { return missing; } }', 성공=False)
+        self.kompileerima_lähe('public class 시험 { public static int Käivita_2() { return missing; } }', edu=False)
         self.assertEqual(Väljund.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.kaust_VALUE / 'native')]))
         # kasutaja ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.kompileerima_lähe('public class 시험 { public static int Käivita_2() { return seade_VALUE.포트읽기(1); } }',
-                    {'seade_VALUE': 'public class seade_VALUE { public static native int 포트읽기(int VALUE); }'}, 성공=False, siht='user')
+                    {'seade_VALUE': 'public class seade_VALUE { public static native int 포트읽기(int VALUE); }'}, edu=False, siht='user')
 
     def test_내보내기검증(self):
         ALLIKAS = 'public class 시험 { public static int Käivita_2() { return 0; } static int 호출(int VALUE) { return VALUE; } }'
         self.kompileerima_lähe(ALLIKAS, siht='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.kaust_VALUE / 'native')]))
-        self.kompileerima_lähe(ALLIKAS, 성공=False, 내보냄='bad;name=시험.호출')
-        self.kompileerima_lähe(ALLIKAS, 성공=False, 내보냄='missing=시험.없음')
+        self.kompileerima_lähe(ALLIKAS, edu=False, 내보냄='bad;name=시험.호출')
+        self.kompileerima_lähe(ALLIKAS, edu=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

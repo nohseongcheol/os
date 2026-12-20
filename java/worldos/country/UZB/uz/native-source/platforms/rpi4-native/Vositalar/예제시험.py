@@ -16,7 +16,7 @@ from 예제되돌림서버 import 되돌림서버
 from bajarmoq_buyruq import Project_ildiz
 
 
-def test_언어(Til,되돌림서버항목,o_lchov_ma_lumotlar):
+def test_Til(Til,되돌림서버항목,o_lchov_ma_lumotlar):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));파일전송접속번호=임시자원.getsockname()[1]
     Jarayon=subprocess.Popen(['python3',str(Project_ildiz/'Vositalar/bajarmoq_buyruq.py'),'--desktop','--network','--port','0','--ftp-port',str(파일전송접속번호)],
@@ -107,13 +107,13 @@ def test_언어(Til,되돌림서버항목,o_lchov_ma_lumotlar):
         elif Til=='c':
             for Nomi,전달값,예상결과 in [('출력','', 'C 출력: 안녕하세요 😀'),('Fayl','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.UDP_port),'C 네트워크 tasdiqlamoq: UDP 한글')]:
-                bajarmoq_buyruq('cc '+Nomi+'예제.c -o bajarmoq_buyruq','Compiled native ARM64 ELF:')
+                bajarmoq_buyruq('cc '+Nomi+'misol.c -o bajarmoq_buyruq','Compiled native ARM64 ELF:')
                 bajarmoq_buyruq('./bajarmoq_buyruq'+전달값,예상결과)
             bajarmoq_buyruq('cc 그래픽예제.c -o bajarmoq_buyruq','Compiled native ARM64 ELF:');grafika_buyruq='./bajarmoq_buyruq'
         else:
             for Nomi,전달값,예상결과 in [('출력','','PYTHON 출력: 안녕하세요 😀'),('Fayl','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.UDP_port),'PYTHON 네트워크 tasdiqlamoq: UDP 한글')]:
-                bajarmoq_buyruq('python '+Nomi+'예제.py'+전달값,예상결과)
+                bajarmoq_buyruq('python '+Nomi+'misol.py'+전달값,예상결과)
             grafika_buyruq='python 그래픽예제.py'
         Start_chizish=Start_OFFSET(grafika_buyruq)
         Matn=수신하기('그림을 확인한 Orqaga_VALUE Enter를 누르세요.\r\n'.encode(),Start_chizish)
@@ -130,7 +130,7 @@ def test_언어(Til,되돌림서버항목,o_lchov_ma_lumotlar):
         assert 'exit 0' in 수신하기(b'jkoros-native> ',Start_chizish)
         if Til=='java':
             Start_oyna=Start_OFFSET('java 창예제')
-            수신하기('GUI 예제 Tayyorlamoq: 창예제'.encode(),Start_oyna)
+            수신하기('GUI misol Tayyorlamoq: 창예제'.encode(),Start_oyna)
             def chertmoq_VALUE(가로,Vertikal_holat):
                 for tugma in (1,0):mijoz.sendall(struct.pack('>BBHH',5,tugma,가로,Vertikal_holat))
             time.sleep(.3)
@@ -176,7 +176,7 @@ def Bajarish():
     try:
         with 되돌림서버() as 되돌림서버항목:
             for Til in ('java','c','python'):
-                test_언어(Til,되돌림서버항목,o_lchov_ma_lumotlar);tasdiq_hisobot['languages'].append(Til)
+                test_Til(Til,되돌림서버항목,o_lchov_ma_lumotlar);tasdiq_hisobot['languages'].append(Til)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert 되돌림서버항목.수신됨==[(toifa_VALUE,ma_lumotlar.encode()) for toifa_VALUE,ma_lumotlar in 예상결과],되돌림서버항목.수신됨
             tasdiq_hisobot['host_network_payloads']=[{'protocol':toifa_VALUE,'text':ma_lumotlar.decode()} for toifa_VALUE,ma_lumotlar in 되돌림서버항목.수신됨]

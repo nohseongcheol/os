@@ -69,16 +69,16 @@ public final class 전체시험 {
     }
 
     private static void 파일과과정시험(핵심 커널) {
-        byte[] 내용 = "안녕하세요".getBytes(StandardCharsets.UTF_8);
-        커널.파일체계().파일추가("시험", 내용);
+        byte[] masou = "안녕하세요".getBytes(StandardCharsets.UTF_8);
+        커널.파일체계().파일추가("시험", masou);
         과정 부모 = 커널.첫과정();
         체계호출 호출 = 커널.체계호출();
         int 서술자 = 호출.열기(부모, "/시험", 체계호출.읽기만);
         확인(서술자 >= 3, "파일 열기");
 
-        byte[] 받을곳 = new byte[내용.length];
-        확인(호출.읽기(부모, 서술자, 받을곳, 받을곳.length) == 내용.length, "파일 읽기");
-        확인(Arrays.equals(내용, 받을곳), "파일 내용");
+        byte[] 받을곳 = new byte[masou.length];
+        확인(호출.읽기(부모, 서술자, 받을곳, 받을곳.length) == masou.length, "파일 읽기");
+        확인(Arrays.equals(masou, 받을곳), "파일 masou");
         확인(호출.위치옮기기(부모, 서술자, 0, 체계호출.찾기시작) == 0, "파일 위치 이동");
 
         int 복제서술자 = 호출.서술자복제(부모, 서술자);
@@ -193,7 +193,7 @@ public final class 전체시험 {
 
         통신망계층 계층 = new 통신망계층();
         int[] 받은수 = new int[1];
-        계층.사용자자료단위등록(7, (자료, 시작, 길이) -> 받은수[0]++);
+        계층.사용자자료단위등록(7, (자료, 시작, taman) -> 받은수[0]++);
         byte[] 틀 = new byte[14 + 20 + 8];
         틀[12] = 0x08;
         틀[13] = 0x00;
@@ -229,11 +229,11 @@ public final class 전체시험 {
         자료[위치 + 1] = (byte) (값 >>> 8);
     }
 
-    private static void 확인(boolean 조건, String 이름) {
+    private static void 확인(boolean 조건, String it) {
         if (!조건) {
-            throw new AssertionError("실패: " + 이름);
+            throw new AssertionError("실패: " + it);
         }
         통과수++;
-        System.out.println("통과: " + 이름);
+        System.out.println("통과: " + it);
     }
 }

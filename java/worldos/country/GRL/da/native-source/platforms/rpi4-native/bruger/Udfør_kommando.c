@@ -11,3 +11,5 @@ int bruger_START(int 전달값) {
 }
 void *memset(void *data_placere, int VÆRDI, size_t post_TÆL_8f7753a1) { unsigned char *destination_data = data_placere; while (post_TÆL_8f7753a1--) *destination_data++ = VÆRDI; return data_placere; }
 void *memcpy(void *destination_data, const void *streng_data, size_t post_TÆL_8f7753a1) { unsigned char *첫째값 = destination_data; const unsigned char *SEKUND_VÆRDI = streng_data; while (post_TÆL_8f7753a1--) *첫째값++ = *SEKUND_VÆRDI++; return destination_data; }
+
+extern __typeof__(bruger_START) user_start __attribute__((alias("bruger_START")));

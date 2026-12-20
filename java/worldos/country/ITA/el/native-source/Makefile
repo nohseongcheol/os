@@ -59,13 +59,13 @@ run-gui:
 	$(MAKE) -C os run-gui
 
 vbox:
-	$(PYTHON) Εργαλεία/가상상자.py run
+	$(PYTHON) Εργαλεία/ΔιαχειριστήςVirtualBox.py run
 
 vbox-status:
-	$(PYTHON) Εργαλεία/가상상자.py status
+	$(PYTHON) Εργαλεία/ΔιαχειριστήςVirtualBox.py status
 
 test-vbox:
-	$(PYTHON) -m unittest discover -s Εργαλεία/시험 -p 'test_*.py' -v
+	$(PYTHON) -m unittest discover -s Εργαλεία/Δοκιμές -p 'test_*.py' -v
 
 test:
 	$(MAKE) -C compiler test

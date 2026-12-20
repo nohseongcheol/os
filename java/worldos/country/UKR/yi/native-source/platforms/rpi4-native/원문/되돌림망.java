@@ -10,9 +10,9 @@ public final class 되돌림망 {
     static int[] 앞 = new int[8];
     static int[] 개수 = new int[8];
     static int[] 받은창구 = new int[8];
-    static int[] 길이 = new int[32];
+    static int[] לענג = new int[32];
     static int[] 보낸창구 = new int[32];
-    static int[] 자료 = new int[32 * 512];
+    static int[] דאַטן = new int[32 * 512];
     static int[] 전달 = new int[512];
     static int 다음창구 = 49152;
     static int 확인(int 번호) { return 번호 >= 32 && 번호 < 40 && 사용[번호 - 32] != 0 ? 번호 - 32 : -1; }
@@ -47,9 +47,9 @@ public final class 되돌림망 {
         if (겹침(창구번호)) return -98;
         창구[칸] = 창구번호; 주소[칸] = 망주소; return 0;
     }
-    public static int 자료넣기(int 번호, int 값) {
+    public static int 자료넣기(int 번호, int ווערט) {
         if (번호 < 0 || 번호 >= 512) return -22;
-        전달[번호] = 값 & 255; return 0;
+        전달[번호] = ווערט & 255; return 0;
     }
     public static int 자료읽기(int 번호) { return 번호 >= 0 && 번호 < 512 ? 전달[번호] : -22; }
     public static int 보내기(int 번호, int 망주소, int 창구번호, int גרײס) {
@@ -59,16 +59,16 @@ public final class 되돌림망 {
         if (창구번호 < 1 || 창구번호 > 65535) return -22;
         if (גרײס < 0 || גרײס > 512) return -90;
         if (창구[칸] == 0) {
-            int 결과 = 묶기(번호, 0x7f000001, 0);
-            if (결과 < 0) return 결과;
+            int רעזולטאַט = 묶기(번호, 0x7f000001, 0);
+            if (רעזולטאַט < 0) return רעזולטאַט;
         }
         int 목적 = -1;
         for (int 후보 = 0; 후보 < 8; 후보++) if (사용[후보] != 0 && 창구[후보] == 창구번호) 목적 = 후보;
         if (목적 < 0) return -111;
         if (개수[목적] == 4) return -11;
         int 자리 = 목적 * 4 + (앞[목적] + 개수[목적]) % 4;
-        for (int 바이트 = 0; 바이트 < גרײס; 바이트++) 자료[자리 * 512 + 바이트] = 전달[바이트];
-        길이[자리] = גרײס; 보낸창구[자리] = 창구[칸]; 개수[목적]++;
+        for (int בײַט = 0; בײַט < גרײס; בײַט++) דאַטן[자리 * 512 + בײַט] = 전달[בײַט];
+        לענג[자리] = גרײס; 보낸창구[자리] = 창구[칸]; 개수[목적]++;
         return גרײס;
     }
     public static int 받기(int 번호, int 용량) {
@@ -77,8 +77,8 @@ public final class 되돌림망 {
         if (용량 < 0 || 용량 > 512) return -22;
         if (개수[칸] == 0) return -11;
         int 자리 = 칸 * 4 + 앞[칸];
-        int גרײס = 길이[자리] < 용량 ? 길이[자리] : 용량;
-        for (int 바이트 = 0; 바이트 < גרײס; 바이트++) 전달[바이트] = 자료[자리 * 512 + 바이트];
+        int גרײס = לענג[자리] < 용량 ? לענג[자리] : 용량;
+        for (int בײַט = 0; בײַט < גרײס; בײַט++) 전달[בײַט] = דאַטן[자리 * 512 + בײַט];
         받은창구[칸] = 보낸창구[자리]; 앞[칸] = (앞[칸] + 1) % 4; 개수[칸]--;
         return גרײס;
     }

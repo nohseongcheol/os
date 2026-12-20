@@ -148,7 +148,7 @@ def Utfør_kommando(Argumenter=None):
     parser_48ee4b1b.add_argument('--sysroot', help='교차 bygg_System 대상의 libc/헤더/bibliotek 루트')
     parser_48ee4b1b.add_argument('--configure-arg', action='append', default=[], help='공식 configure에 전달할 옵션; --configure-arg=--옵션 format_VERDI')
     parser_48ee4b1b.add_argument('--export', action='append', default=[], help='외부기호=time_VERDI.FUNKSJON_VERDI (eget operand_stakk ABI)')
-    parser_48ee4b1b.add_argument('--entry', help='예: 계산.Kjør_2 (openjdk-build 이외 대상에서 필수)')
+    parser_48ee4b1b.add_argument('--entry', help='예: regning.Kjør_2 (openjdk-build 이외 대상에서 필수)')
     parser_48ee4b1b.add_argument('-o', '--output', required=True, help='Utfør_kommando ELF/.o Utgang; openjdk-build는 전용 bygg_System 디렉터리')
     parser_48ee4b1b.add_argument('sources', nargs='+')
     parameter_argument = parser_48ee4b1b.parse_args(Argumenter)

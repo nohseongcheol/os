@@ -7,7 +7,7 @@ from نفاذ_کریں_حکم import عکس_ڈالنا_روٹ,حکم
 def چلائیں():
     منزل_مقصود_قدر_پوزیشن_ٹھیک_کریں=عکس_ڈالنا_روٹ/'build/verification/swing';منزل_مقصود_قدر_پوزیشن_ٹھیک_کریں.mkdir(parents=True,exist_ok=True)
     صنف_راہ=عکس_ڈالنا_روٹ/'build/verification/new-java';صنف_راہ.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(عکس_ڈالنا_روٹ/'dist/jkoros-native-korean.jar'),'-d',str(صنف_راہ),str(عکس_ڈالنا_روٹ/'시험/자바/스윙시험.java'),str(عکس_ڈالنا_روٹ/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(عکس_ڈالنا_روٹ/'dist/jkoros-native-korean.jar'),'-d',str(صنف_راہ),str(عکس_ڈالنا_روٹ/'시험/جاوا/스윙시험.java'),str(عکس_ڈالنا_روٹ/'시험/جاوا/한글창시험.java')])
     توثیق_رپورٹ={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((عکس_ڈالنا_روٹ/'build/kernel8.img').read_bytes()).hexdigest()};لاگ_صف=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

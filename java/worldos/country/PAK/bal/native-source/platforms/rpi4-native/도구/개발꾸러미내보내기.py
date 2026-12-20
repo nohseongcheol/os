@@ -27,9 +27,9 @@ def 시작():
             기준 / 'build/user/runtime.o': 'lib/runtime.o',
             기준 / 'build/libposix-kor-user.a': 'lib/libposix-kor-user.a',
             기준 / '사용자/파일예제.cpp': 'examples/파일예제.cpp',
-            기준 / '예제/한글코딩/인사.c': 'examples/인사.c',
-            기준 / '예제/한글코딩/흐름.c': 'examples/흐름.c',
-            기준 / '예제/한글코딩/인사.cpp': 'examples/인사.cpp',
+            기준 / 'مثال/한글코딩/인사.c': 'examples/인사.c',
+            기준 / 'مثال/한글코딩/흐름.c': 'examples/흐름.c',
+            기준 / 'مثال/한글코딩/인사.cpp': 'examples/인사.cpp',
             기준 / '사용자/통신예제.cpp': 'examples/통신예제.cpp',
             기준 / 'build/user/demo.elf': 'examples/demo.elf',
             기준 / 'build/user/network.elf': 'examples/network.elf',
@@ -59,17 +59,17 @@ def 시작():
         # Supply the vendored LGPL compiler sources and local port/relink objects.
         번역기꾸러미 = Path(작업경로) / 'jkoros-native-compiler-source.tar.gz'
         with tarfile.open(str(번역기꾸러미), 'w:gz') as 결과자료:
-            for 이름 in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
-                결과자료.add(str(기준.parents[1] / 이름), arcname='jkoros-native/' + 이름)
+            for نام in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
+                결과자료.add(str(기준.parents[1] / نام), arcname='jkoros-native/' + نام)
             for 상대경로 in ('vendor/tinycc', 'vendor/uzlib', 'vendor/README.md', 'vendor/LICENSE.gcc-gpl3',
                              'vendor/LICENSE.libgcc-runtime', '시언어번역기', '사용자', '명명',
                              '도구/시언어번역기빌드.py', '도구/사용자영역빌드.py', '파일전송과번역.md'):
                 결과자료.add(str(기준 / 상대경로), arcname='jkoros-native/' + 상대경로)
-            for 이름 in ('crt.o', 'aot-runtime.o', '실행지원.o', '시작.o', '미리번역.o', '되돌림.o'):
-                목적파일 = 기준 / 'build/ccompiler' / 이름
-                결과자료.add(str(목적파일), arcname='jkoros-native/relink/' + 이름)
-            for 이름 in ('start.o','runtime.o','jar.o','tinflate.o','crc32.o','adler32.o'):
-                결과자료.add(str(기준 / 'build/user' / 이름), arcname='jkoros-native/relink/user/' + 이름)
+            for نام in ('crt.o', 'aot-runtime.o', '실행지원.o', '시작.o', '미리번역.o', '되돌림.o'):
+                목적파일 = 기준 / 'build/ccompiler' / نام
+                결과자료.add(str(목적파일), arcname='jkoros-native/relink/' + نام)
+            for نام in ('start.o','runtime.o','jar.o','tinflate.o','crc32.o','adler32.o'):
+                결과자료.add(str(기준 / 'build/user' / نام), arcname='jkoros-native/relink/user/' + نام)
             결과자료.add(str(기준 / 'build/ccompiler/resources.h'), arcname='jkoros-native/relink/resources.h')
             결과자료.add(str(포직스경로), arcname='posix-kor/arm64-native')
         번역기꾸러미.replace(배포경로 / 번역기꾸러미.name)

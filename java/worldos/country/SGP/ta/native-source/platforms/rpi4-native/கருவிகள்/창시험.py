@@ -34,7 +34,7 @@ def செயல்படுத்துக():
             기다리기(b'jkoros-native> ',0)
             கூடு('terminal');நடத்தி_நிகழ்வு(.3)
             கூடு('mkdir first; cd first; export NAME=one')
-            அனுப்பு('vi 첫째.py\n'.encode(),b'NORMAL')
+            அனுப்பு('vi முதல்.py\n'.encode(),b'NORMAL')
             அனுப்பு('i값 = 21\nprint(மதிப்பு * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             முடி_ஆஃப்செட்=time.monotonic()+3
@@ -42,22 +42,22 @@ def செயல்படுத்துக():
             அனுப்பு(குறுக்குவழி_மதிப்பு(1),b'TERMINAL FOCUS 2');நடத்தி_நிகழ்வு(.2)
             assert b'/\r\n' in கூடு('pwd')
             கூடு('export NAME=two')
-            அனுப்பு('vi 둘째.txt\n'.encode(),b'NORMAL')
+            அனுப்பு('vi இரண்டாம்.txt\n'.encode(),b'NORMAL')
             அனுப்பு('i두 번째 சாளரம்\n'.encode(),b'INSERT')
             அனுப்பு(கிளிக்_செய்_பொத்தான்(180,12),b'TERMINAL FOCUS 1');நடத்தி_நிகழ்வு(.2)
             கட்டளை_பயன்முறை();அனுப்பு(b':wq\r')
             assert b'one:/first' in கூடு('echo "$NAME:$PWD"')
-            assert 'மதிப்பு = 21\r\nprint(மதிப்பு * 2)'.encode() in கூடு('cat 첫째.py')
-            அளவிடக்கூடியது=கூடு('python 첫째.py');assert b'42\r\n' in அளவிடக்கூடியது,அளவிடக்கூடியது
+            assert 'மதிப்பு = 21\r\nprint(மதிப்பு * 2)'.encode() in கூடு('cat முதல்.py')
+            அளவிடக்கூடியது=கூடு('python முதல்.py');assert b'42\r\n' in அளவிடக்கூடியது,அளவிடக்கூடியது
             # Close the first shell with its actual title-bar X; second editor resumes.
             அனுப்பு(கிளிக்_செய்_பொத்தான்(560,63),b'TERMINAL FOCUS 2');நடத்தி_நிகழ்வு(.2)
             கட்டளை_பயன்முறை();அனுப்பு(b':wq\r')
             assert b'two:/' in கூடு('echo "$NAME:$PWD"')
-            assert '두 번째 சாளரம்'.encode() in கூடு('cat 둘째.txt')
+            assert '두 번째 சாளரம்'.encode() in கூடு('cat இரண்டாம்.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            அனுப்பு('vi 둘째.txt\n'.encode(),b'NORMAL');அனுப்பு(b'xu',b'NORMAL')
+            அனுப்பு('vi இரண்டாம்.txt\n'.encode(),b'NORMAL');அனுப்பு(b'xu',b'NORMAL')
             அனுப்பு(b'iX',b'INSERT');கட்டளை_பயன்முறை();அனுப்பு(b':q\r',b'Unsaved')
-            அனுப்பு(b':q!\r');assert '두 번째 சாளரம்'.encode() in கூடு('cat 둘째.txt')
+            அனுப்பு(b':q!\r');assert '두 번째 சாளரம்'.encode() in கூடு('cat இரண்டாம்.txt')
             அனுப்பு(குறுக்குவழி_மதிப்பு(1),b'TERMINAL FOCUS 1');நடத்தி_நிகழ்வு(.2)
             அனுப்பு(குறுக்குவழி_மதிப்பு(1),b'TERMINAL FOCUS 3');நடத்தி_நிகழ்வு(.2)
             அனுப்பு(குறுக்குவழி_மதிப்பு(1),b'TERMINAL FOCUS 4');நடத்தி_நிகழ்வு(.2)

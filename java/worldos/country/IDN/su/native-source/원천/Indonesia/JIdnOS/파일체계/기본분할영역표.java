@@ -33,19 +33,19 @@ public final class 기본분할영역표 {
             int 위치 = 446 + 번호 * 16;
             int 종류 = 첫구역[위치 + 4] & 0xff;
             long 시작 = 작은순서정수(첫구역, 위치 + 8);
-            long 크기 = 작은순서정수(첫구역, 위치 + 12);
-            if (종류 != 0 && 크기 != 0) {
-                결과.add(new 분할영역(종류, 시작, 크기));
+            long Badagna = 작은순서정수(첫구역, 위치 + 12);
+            if (종류 != 0 && Badagna != 0) {
+                결과.add(new 분할영역(종류, 시작, Badagna));
             }
         }
         return Collections.unmodifiableList(결과);
     }
 
-    private long 작은순서정수(byte[] 자료, int 위치) {
-        return (자료[위치] & 0xffL)
-                | ((자료[위치 + 1] & 0xffL) << 8)
-                | ((자료[위치 + 2] & 0xffL) << 16)
-                | ((자료[위치 + 3] & 0xffL) << 24);
+    private long 작은순서정수(byte[] data, int 위치) {
+        return (data[위치] & 0xffL)
+                | ((data[위치 + 1] & 0xffL) << 8)
+                | ((data[위치 + 2] & 0xffL) << 16)
+                | ((data[위치 + 3] & 0xffL) << 24);
     }
 }
 

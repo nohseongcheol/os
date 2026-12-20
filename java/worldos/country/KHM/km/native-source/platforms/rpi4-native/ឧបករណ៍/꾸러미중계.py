@@ -158,12 +158,12 @@ class បាច់_ឃ្លាំង_ផ្ទុក:
             ប្រព័ន្ធព័ត៌មាន = json.loads(웹읽기(អ៊ីម៉ែល, 4194304).decode())
             if ប្រព័ន្ធព័ត៌មាន['info'].get('requires_dist'):
                 raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다.')
-            후보 = [ការបញ្ចូល_តំលៃ for ការបញ្ចូល_តំលៃ in ប្រព័ន្ធព័ត៌មាន['urls'] if not ការបញ្ចូល_តំលៃ.get('yanked') and ការបញ្ចូល_តំលៃ['filename'].endswith('-none-any.whl')]
-            if not 후보 and ឈ្មោះ.startswith('micropython-'):
-                후보 = [ការបញ្ចូល_តំលៃ for ការបញ្ចូល_តំលៃ in ប្រព័ន្ធព័ត៌មាន['urls'] if not ការបញ្ចូល_តំលៃ.get('yanked') and ការបញ្ចូល_តំលៃ['filename'].endswith('.tar.gz')]
-            if not 후보:
+            បេក្ខជន = [ការបញ្ចូល_តំលៃ for ការបញ្ចូល_តំលៃ in ប្រព័ន្ធព័ត៌មាន['urls'] if not ការបញ្ចូល_តំលៃ.get('yanked') and ការបញ្ចូល_តំលៃ['filename'].endswith('-none-any.whl')]
+            if not បេក្ខជន and ឈ្មោះ.startswith('micropython-'):
+                បេក្ខជន = [ការបញ្ចូល_តំលៃ for ការបញ្ចូល_តំលៃ in ប្រព័ន្ធព័ត៌មាន['urls'] if not ការបញ្ចូល_តំលៃ.get('yanked') and ការបញ្ចូល_តំលៃ['filename'].endswith('.tar.gz')]
+            if not បេក្ខជន:
                 raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
-            ការជ្រើស_តំលៃ = 후보[0]
+            ការជ្រើស_តំលៃ = បេក្ខជន[0]
             ទិន្នន័យ = 웹읽기(ការជ្រើស_តំលៃ['url'], 4194304)
             if hashlib.sha256(ទិន្នន័យ).hexdigest() != ការជ្រើស_តំលៃ['digests']['sha256']:
                 raise ValueError('PyPI 배포 ឯកសារ SHA-256 불일치')

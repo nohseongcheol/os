@@ -31,9 +31,9 @@ public final class sare_kontrolatzaile {
 
     static boolean berrezarri_balio() {
         gailu_balio.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int Exekutatu_2 = gailu_balio.밀리초();
+        int Exekutatu_2 = gailu_balio.milisegundo();
         while ((gailu_balio.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (gailu_balio.밀리초() - Exekutatu_2 > 100) return false;
+            if (gailu_balio.milisegundo() - Exekutatu_2 > 100) return false;
         수신위치 = 0; 송신칸 = 0;
         gailu_balio.입출력정수쓰기(입출력기준주소 + 0x30, gailu_balio.sare_Memoria());
         for (int INDIZE = 0; INDIZE < 4; INDIZE++) gailu_balio.입출력정수쓰기(입출력기준주소 + 0x20 + INDIZE * 4, gailu_balio.sare_Memoria() + 12288);
@@ -49,16 +49,16 @@ public final class sare_kontrolatzaile {
         if (입출력기준주소 == 0) return -19;
         if (luzera_balio < 14 || luzera_balio > 1514) return -90;
         int egoera_ataka = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int Exekutatu_2 = gailu_balio.밀리초();
+        int Exekutatu_2 = gailu_balio.milisegundo();
         while ((gailu_balio.입출력정수읽기(egoera_ataka) & 0x2000) == 0)
-            if (gailu_balio.밀리초() - Exekutatu_2 > 100) return -110;
+            if (gailu_balio.milisegundo() - Exekutatu_2 > 100) return -110;
         int Tamaina = luzera_balio < 60 ? 60 : luzera_balio;
         for (int INDIZE = 0; INDIZE < Tamaina; INDIZE++)
             gailu_balio.idatzi_Memoria(gailu_balio.sare_Memoria() + 12288 + INDIZE, INDIZE < luzera_balio ? datuak[INDIZE] : 0);
         gailu_balio.입출력정수쓰기(egoera_ataka, Tamaina | 0x00080000);
-        Exekutatu_2 = gailu_balio.밀리초();
+        Exekutatu_2 = gailu_balio.milisegundo();
         while ((gailu_balio.입출력정수읽기(egoera_ataka) & 0xe0008000) == 0)
-            if (gailu_balio.밀리초() - Exekutatu_2 > 100) return -110;
+            if (gailu_balio.milisegundo() - Exekutatu_2 > 100) return -110;
         if ((gailu_balio.입출력정수읽기(egoera_ataka) & 0x8000) == 0) { errore_ZENBATU++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;

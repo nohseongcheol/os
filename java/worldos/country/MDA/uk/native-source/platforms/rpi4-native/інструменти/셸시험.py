@@ -25,8 +25,8 @@ def запустити():
             while маркер not in дані:
                 if time.monotonic()>завершити_виклик_Зміщена_копія or Процеси.poll() is not None: raise AssertionError('UART timeout/exit: '+дані.decode('utf-8','replace'))
                 for 누름값,_ in 준비살피미.select(.1):
-                    조각=누름값.fileobj.read(4096)
-                    if 조각: дані.extend(조각); транскрипт.extend(조각)
+                    фрагмент=누름값.fileobj.read(4096)
+                    if фрагмент: дані.extend(фрагмент); транскрипт.extend(фрагмент)
                 if b'PANIC:' in дані or b'FAIL ' in дані: raise AssertionError(дані)
             return дані.decode('utf-8','replace').replace('\r\n','\n')
         def надсилати(дані, маркер=b'jkoros-native> '):
@@ -72,11 +72,11 @@ def запустити():
             оболонка('echo recovered | wc -c','10\n')
             оболонка("python -c 'import jkoros; print(jkoros.read("+'"/작업/програма_f5044b9b.txt"'+"))'",'456','exit 0')
             оболонка('cd /; javac Hello.java','Compiled:','exit 0')
-            оболонка('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in файл('/작업/자바.txt')
+            оболонка('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in файл('/작업/Java.txt')
             оболонка('cd 작업; echo "echo script > 실행결과" > команда.sh; echo "false || echo recovered >> 실행결과" >> команда.sh; sh команда.sh')
             assert файл('실행결과')==b'script\nrecovered\n'
             оболонка('rm 실행결과; echo "exit 7" > Вийти_програма.sh; sh Вийти_програма.sh; echo $?','7\n')
-            оболонка('rm Вийти_програма.sh команда.sh програма_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            оболонка('rm Вийти_програма.sh команда.sh програма_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             перевірка_звіт['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             оболонка('echo history-proof','history-proof')
             результат=надсилати(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert результат.count('history-proof')>=2, результат

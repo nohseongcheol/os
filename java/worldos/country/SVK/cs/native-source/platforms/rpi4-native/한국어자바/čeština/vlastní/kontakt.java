@@ -21,15 +21,15 @@ public final class kontakt {
         } catch (java.io.IOException chyba) { throw CONVERT_výjimka.vstup_a_výstup(chyba); }
         catch (RuntimeException chyba) { throw CONVERT_výjimka.Provést_příkaz(chyba); }
     }
-    public void TIMEOUT(int 밀리초) throws vstup_a_výstup_výjimka {
-        try { Standard_knihovna_most.setSoTimeout(밀리초);
+    public void TIMEOUT(int milisekunda) throws vstup_a_výstup_výjimka {
+        try { Standard_knihovna_most.setSoTimeout(milisekunda);
         } catch (java.io.IOException chyba) { throw CONVERT_výjimka.vstup_a_výstup(chyba); }
         catch (RuntimeException chyba) { throw CONVERT_výjimka.Provést_příkaz(chyba); }
     }
     public int číslo_portu() { return Standard_knihovna_most.getPort(); }
     public int místní_číslo_portu() { return Standard_knihovna_most.getLocalPort(); }
     public boolean informační_systémy_uzavřeno() { return Standard_knihovna_most.isClosed(); }
-    public boolean 연결됨() { return Standard_knihovna_most.isConnected(); }
+    public boolean Připojeno() { return Standard_knihovna_most.isConnected(); }
     public void Zavřené() throws vstup_a_výstup_výjimka {
         try { Standard_knihovna_most.close();
         } catch (java.io.IOException chyba) { throw CONVERT_výjimka.vstup_a_výstup(chyba); }

@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_baat	functional-proposal
+test_언어	test_làmmiñ_wi	functional-proposal
 가닥	buumug_jokkale_xëyma	functional-proposal
 가닥객체	buumug_jokkale_yëf	functional-proposal
 가닥대상	buumug_jokkale_luñu_name	functional-proposal
@@ -53,6 +55,7 @@ original	localized	status
 경로이름	Yoonu_jëmale_tur	functional-proposal
 경로인수	Yoonu_jëmale_Tegtal	functional-proposal
 경로확인	wéral_Yoonu_jëmale_f98b46e1	functional-proposal
+계속	Wéyal	functional-proposal
 계승	ci_biir_xala	functional-proposal
 계층	déggoob_wet_xëyma	functional-proposal
 고객	lëkkalekat_xëyma	functional-proposal
@@ -170,6 +173,8 @@ original	localized	status
 끝점	jeexal_Tomb	functional-proposal
 끝주소	jeexal_dëkkuwaay	functional-proposal
 끼워넣기	dugal	functional-proposal
+나누기	màndargay_xaajale_bu_rëy	functional-proposal
+나라	réew	functional-proposal
 내려받기	yebbi	functional-proposal
 내보낼함수	toxal_doxalin	functional-proposal
 내부값	dënnd	functional-proposal
@@ -179,9 +184,12 @@ original	localized	status
 내용자료	njoxe_yu_solowu_mbir	functional-proposal
 넘침	luëppe_xëyma	functional-proposal
 넘침여부	luëppe	functional-proposal
+넷째	neenteel	functional-proposal
 누르기	bës_butoñ	functional-proposal
 다리	poŋ_xëyma	functional-proposal
 다리형	poŋ_xeet	functional-proposal
+다섯째	juroomeel	functional-proposal
+다음	Bi_ci_topp	functional-proposal
 단계	pàcc_xëyma	functional-proposal
 단어	Word_xëyma	functional-proposal
 단어값	Word_mbir	functional-proposal
@@ -196,6 +204,7 @@ original	localized	status
 대화	duglante_lël	functional-proposal
 대화허용	Maye_duglante	functional-proposal
 대화형	duglante	functional-proposal
+더하기	màndargay_yokk_bu_rëy	functional-proposal
 도구	Jumtukaay_yi	functional-proposal
 도구글자	jumtukaay_Araf	functional-proposal
 도구닫기	jumtukaay_Tej	functional-proposal
@@ -218,8 +227,11 @@ original	localized	status
 되돌림변경	jamonoy_dekkal_Coppite_yi	functional-proposal
 되돌림자료	jamonoy_dekkal_mbir	functional-proposal
 되돌림저장	barabu_caytu	functional-proposal
+둘	ñaar	functional-proposal
+둘째	ňaareel	functional-proposal
 뒤	woñeeku_xëyma	functional-proposal
 뒤길이	woñeeku_xëyma_diir	functional-proposal
+뒤로	Bi_jiitu	functional-proposal
 뒤형	woñeeku_xëyma_xeet	functional-proposal
 들어가기	dugal_851ea840	functional-proposal
 등록	bindu_dugal_xabaar	functional-proposal
@@ -406,6 +418,7 @@ original	localized	status
 빌드	tabax_kureel	functional-proposal
 빌드경로	tabax_Yoonu_jëmale	functional-proposal
 빌드하기	tabax	functional-proposal
+빼기	màndargay_wàññi_bu_rëy	functional-proposal
 사건	xewxew	functional-proposal
 사건들	Xew_xew_lim	functional-proposal
 사건목록	xewxew_lim	functional-proposal
@@ -464,6 +477,7 @@ original	localized	status
 상태열	nekkin_Topplante_xaarandi	functional-proposal
 상태포트	nekkin_jël	functional-proposal
 상호통신망등록	bindu_IP	functional-proposal
+색	melo	functional-proposal
 서버	dëggu_xëyma	functional-proposal
 서버연결접속번호	dëggu_dawal_jël	functional-proposal
 서버원문	dëggu_Cosaan	functional-proposal
@@ -471,6 +485,7 @@ original	localized	status
 선택	tanneef_xëyma	functional-proposal
 선택기	tànnkat_a916db4e	functional-proposal
 선택사항	tànneef	functional-proposal
+설명	Faramfacce	functional-proposal
 설정	Jekkal_yi	functional-proposal
 설정값	Jekkal_yi_xëyma	functional-proposal
 설정경로	Jekkal_yi_Yoonu_jëmale	functional-proposal
@@ -481,8 +496,10 @@ original	localized	status
 설정확인	luñutu_Jekkal_yi	functional-proposal
 설치	samp_xëyma	functional-proposal
 설치경로	samp_Yoonu_jëmale	functional-proposal
+성공	Jaar_na_yoon	functional-proposal
 세로이동	Taxaw	functional-proposal
 셈통	waññukaay_xëyma	functional-proposal
+셋째	ñettéélu	functional-proposal
 셸	Wëreef	functional-proposal
 셸도구	Wëreef_Jumtukaay_yi	functional-proposal
 셸문법	Wëreef_tëgg_waxin	functional-proposal
@@ -500,6 +517,7 @@ original	localized	status
 손님	gan_xëyma	functional-proposal
 손잡이	yombal_xëyma	functional-proposal
 송신	Yónnee_xëyma	functional-proposal
+수	lim	functional-proposal
 수16	lëmm_16	functional-proposal
 수32	lëmm_32	functional-proposal
 수동배치	téere_leeral_Tëralin	functional-proposal
@@ -602,11 +620,13 @@ original	localized	status
 오류	njumte	functional-proposal
 오류값	pasu_njumte	functional-proposal
 오류참조	njumte_Royukaay	functional-proposal
+오른쪽	ndɛǯoːr	functional-proposal
 올리기	toxalsi_Fisiye_yi	functional-proposal
 올릴이름	toxalsi_tur	functional-proposal
 올릴자료	toxalsi_mbir	functional-proposal
 완충공간	dencandikaay_Dencukaay	functional-proposal
 완충크기	dencandikaay_tolluwaay	functional-proposal
+왼쪽	čammɔːɲ	functional-proposal
 요소	cër_xëyma	functional-proposal
 우편자료	boyetu_bataaxal_mbir	functional-proposal
 우편함	boyetu_bataaxal	functional-proposal
@@ -669,6 +689,7 @@ original	localized	status
 이름형식	tur_dayo	functional-proposal
 이미지	tabax_nataal	functional-proposal
 이용허락파일	sañ_sañ	functional-proposal
+이유	xel	functional-proposal
 인수기억	Tegtal_fatlekookaay	functional-proposal
 인수목록	Tegtal_lim	functional-proposal
 인수바이트	Tegtal_okte	functional-proposal
@@ -708,6 +729,7 @@ original	localized	status
 자르기	dogandi_xëyma	functional-proposal
 자리값	àlluwa_tur_xëyma	functional-proposal
 자릿값	siifar	functional-proposal
+자바	Java	functional-proposal
 자식	xale_xëyma	functional-proposal
 자식공간	xale_Espace	functional-proposal
 자식식별자	xale_raññeekaay	functional-proposal
@@ -890,6 +912,7 @@ original	localized	status
 체계도구	kureel_jumtukaay	functional-proposal
 체계이름	kureel_tur	functional-proposal
 체계조회	laaj_kureel	functional-proposal
+초	saa	functional-proposal
 초기화	doortal	functional-proposal
 초점	Fës	functional-proposal
 초점요소	Yiñ_fësal	functional-proposal
@@ -974,6 +997,7 @@ original	localized	status
 틀처리	yokkute_kadar	functional-proposal
 틀초기화	doortal_kadar	functional-proposal
 틀함수	kadar_doxalin	functional-proposal
+파이썬	Python	functional-proposal
 파일	bara_denc	functional-proposal
 파일객체열기	sos_bara_denc_yëf	functional-proposal
 파일기술자	bara_denc_yombal	functional-proposal
@@ -1015,6 +1039,7 @@ original	localized	status
 파일항목	bara_denc_dugal_xabaar	functional-proposal
 파일흐름호출	bara_denc_dawal_Wuute	functional-proposal
 판	taalif_xëyma	functional-proposal
+판번호	Sumb	functional-proposal
 판이름	taalif_tur	functional-proposal
 패턴	Nataal_xëyma	functional-proposal
 편집	soppi_xëyma	functional-proposal
@@ -1059,6 +1084,7 @@ original	localized	status
 필드	barabu_denc_ab_joxe_xëyma	functional-proposal
 필드상수	barabu_denc_ab_joxe_Lees_dul_soppi	functional-proposal
 필드이름	turu_tool	functional-proposal
+하나	been	functional-proposal
 하드웨어	jumtukaay_xëyma	functional-proposal
 한국	Senegaal	functional-proposal
 할당	jagleel_Dencukaay	functional-proposal

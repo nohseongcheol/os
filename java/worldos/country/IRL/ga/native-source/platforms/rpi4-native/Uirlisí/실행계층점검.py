@@ -87,8 +87,8 @@ public class 수신점검 {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             CHOOSE_mír = selectors.DefaultSelector()
             CHOOSE_mír.register(Próiseas_VALUE.stdout, selectors.EVENT_READ)
-            def 받기(seó_VALUE=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def 받기(seó_VALUE=b'jkoros-native> ', 처음=0, Teorainn=60):
+                끝 = time.monotonic() + Teorainn
                 while seó_VALUE not in LOG_ró[처음:]:
                     if time.monotonic() > 끝 or Próiseas_VALUE.poll() is not None:
                         raise AssertionError('Missing ' + repr(seó_VALUE) + '\n' + LOG_ró[처음:].decode('utf-8', 'replace'))
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOG_ró)
                 seol('java 창예제\n'.encode())
-                받기('GUI 예제 Ullmhaigh: 창예제\r\n'.encode(), 처음)
+                받기('GUI sampla Ullmhaigh: 창예제\r\n'.encode(), 처음)
                 처음 = len(LOG_ró)
                 seol(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

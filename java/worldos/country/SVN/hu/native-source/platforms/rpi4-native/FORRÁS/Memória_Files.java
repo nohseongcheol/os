@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** RAM Fájl 64개, 파일당 16384바이트, 서술자 16개. 모든 adat/정책은 Java에 있다.
  * 호출 도중 양보하지 않으므로 현재의 단일 코어 협력식 작업 사이에서 원자적이다.
- * 디스크 저장이나 POSIX 전체 구현을 뜻하지 않는다. 음수 반환은 HIBA 번호다.
+ * 디스크 저장이나 POSIX 전체 구현을 뜻하지 않는다. Negatív 반환은 HIBA 번호다.
  */
 public final class Memória_Files {
     static final int Fájl_DARAB = 64;
@@ -37,19 +37,19 @@ public final class Memória_Files {
         ÚTVONAL[INDEX] = ÉRTÉK; return 0;
     }
     static int keres_bejegyzés() {
-        for (int Fájl_INDEX = 0; Fájl_INDEX < Fájl_DARAB; Fájl_INDEX++) if (이름길이[Fájl_INDEX] > 0 && 이름길이[Fájl_INDEX] == Canonical_hossz && 접두(Név, Fájl_INDEX * 64, 이름길이[Fájl_INDEX], Canonical_ÉRTÉK, Canonical_hossz)) return Fájl_INDEX;
+        for (int Fájl_INDEX = 0; Fájl_INDEX < Fájl_DARAB; Fájl_INDEX++) if (이름길이[Fájl_INDEX] > 0 && 이름길이[Fájl_INDEX] == Canonical_hossz && Előtag(Név, Fájl_INDEX * 64, 이름길이[Fájl_INDEX], Canonical_ÉRTÉK, Canonical_hossz)) return Fájl_INDEX;
         return -1;
     }
-    public static int Megnyitás(int 플래그) {
-        if (útvonal_hossz == 0 || (플래그 & ~0x6c3) != 0 || (플래그 & 3) == 3) return -22;
+    public static int Megnyitás(int Jelzők) {
+        if (útvonal_hossz == 0 || (Jelzők & ~0x6c3) != 0 || (Jelzők & 3) == 3) return -22;
         for (int Loop_INDEX = 0; Loop_INDEX < útvonal_hossz; Loop_INDEX++) if (ÚTVONAL[Loop_INDEX] == 0) return -22;
-        if ((플래그 & 0x200) != 0 && (플래그 & 3) == 0) return -22;
+        if ((Jelzők & 0x200) != 0 && (Jelzők & 3) == 0) return -22;
         int KR = normalizál_ÉRTÉK(); if (KR < 0) return KR;
         if (keres_címtár(Canonical_hossz) >= 0) return -21;
         KR = csekk_szülő(); if (KR < 0) return KR;
         int Fájl = keres_bejegyzés();
-        if (Fájl >= 0 && (플래그 & 0xc0) == 0xc0) return -17;
-        if (Fájl < 0 && (플래그 & 0x40) == 0) return -2;
+        if (Fájl >= 0 && (Jelzők & 0xc0) == 0xc0) return -17;
+        if (Fájl < 0 && (Jelzők & 0x40) == 0) return -2;
         int 서술자 = -1;
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) if (használ_ÉRTÉK[Loop_INDEX] == 0) { 서술자 = Loop_INDEX; break; }
         if (서술자 < 0) return -24;
@@ -60,8 +60,8 @@ public final class Memória_Files {
             for (int Loop_INDEX = 0; Loop_INDEX < Canonical_hossz; Loop_INDEX++) Név[Fájl * 64 + Loop_INDEX] = Canonical_ÉRTÉK[Loop_INDEX];
             hossz_ÉRTÉK[Fájl] = 0;
         }
-        if ((플래그 & 0x200) != 0) hossz_ÉRTÉK[Fájl] = 0;
-        használ_ÉRTÉK[서술자] = 1; cél[서술자] = Fájl; Pozíció[서술자] = 0; metódus_mód[서술자] = 플래그;
+        if ((Jelzők & 0x200) != 0) hossz_ÉRTÉK[Fájl] = 0;
+        használ_ÉRTÉK[서술자] = 1; cél[서술자] = Fájl; Pozíció[서술자] = 0; metódus_mód[서술자] = Jelzők;
         hivatkozik_DARAB[Fájl]++;
         return 서술자 + 3;
     }
@@ -86,11 +86,11 @@ public final class Memória_Files {
         if (hossz_ÉRTÉK[Fájl] < Pozíció[tárolóhely_bejegyzés]) hossz_ÉRTÉK[Fájl] = Pozíció[tárolóhely_bejegyzés];
         return 1;
     }
-    public static int keres_pozíció(int 서술자, int 거리, int teendő_gyök) {
+    public static int keres_pozíció(int 서술자, int táv, int teendő_gyök) {
         int tárolóhely_bejegyzés = igazol(서술자);
         if (tárolóhely_bejegyzés < 0) return -9;
-        if (teendő_gyök < 0 || teendő_gyök > 2 || 거리 < -16384 || 거리 > 16384) return -22;
-        int 새위치 = 거리 + (teendő_gyök == 0 ? 0 : teendő_gyök == 1 ? Pozíció[tárolóhely_bejegyzés] : hossz_ÉRTÉK[cél[tárolóhely_bejegyzés]]);
+        if (teendő_gyök < 0 || teendő_gyök > 2 || táv < -16384 || táv > 16384) return -22;
+        int 새위치 = táv + (teendő_gyök == 0 ? 0 : teendő_gyök == 1 ? Pozíció[tárolóhely_bejegyzés] : hossz_ÉRTÉK[cél[tárolóhely_bejegyzés]]);
         if (새위치 < 0 || 새위치 > 16384) return -22;
         Pozíció[tárolóhely_bejegyzés] = 새위치; return 새위치;
     }
@@ -133,7 +133,7 @@ public final class Memória_Files {
     public static int 공개파일크기(int INDEX) { return INDEX >= 0 && INDEX < Fájl_DARAB ? hossz_ÉRTÉK[INDEX] : -22; }
     static int[] Canonical_ÉRTÉK = new int[64], aktuális_cikk = new int[64], címtár_név = new int[16 * 64], címtár_hossz = new int[16];
     static int Canonical_hossz, aktuális_hossz;
-    static boolean 접두(int[] 이름들, int Futtatás, int útvonal_ÉRTÉK, int[] elülső_kamera_ÉRTÉK, int sorköz_útvonal) {
+    static boolean Előtag(int[] 이름들, int Futtatás, int útvonal_ÉRTÉK, int[] elülső_kamera_ÉRTÉK, int sorköz_útvonal) {
         if (útvonal_ÉRTÉK < sorköz_útvonal) return false;
         for (int Loop_INDEX = 0; Loop_INDEX < sorköz_útvonal; Loop_INDEX++) if (이름들[Futtatás + Loop_INDEX] != elülső_kamera_ÉRTÉK[Loop_INDEX]) return false;
         return true;
@@ -160,7 +160,7 @@ public final class Memória_Files {
     }
     static int keres_címtár(int bejegyzés_DARAB) {
         if (bejegyzés_DARAB == 0) return 0;
-        for (int Loop_INDEX = 1; Loop_INDEX < 16; Loop_INDEX++) if (címtár_hossz[Loop_INDEX] == bejegyzés_DARAB && 접두(címtár_név, Loop_INDEX * 64, bejegyzés_DARAB, Canonical_ÉRTÉK, bejegyzés_DARAB)) return Loop_INDEX;
+        for (int Loop_INDEX = 1; Loop_INDEX < 16; Loop_INDEX++) if (címtár_hossz[Loop_INDEX] == bejegyzés_DARAB && Előtag(címtár_név, Loop_INDEX * 64, bejegyzés_DARAB, Canonical_ÉRTÉK, bejegyzés_DARAB)) return Loop_INDEX;
         return -1;
     }
     static int csekk_szülő() {
@@ -189,12 +189,12 @@ public final class Memória_Files {
     public static int eltávolít_címtár() {
         int 처리값 = normalizál_ÉRTÉK(); if (처리값 < 0) return 처리값;
         int címtár_szám = keres_címtár(Canonical_hossz); if (címtár_szám < 0) return -2; if (címtár_szám == 0) return -16;
-        if (aktuális_hossz == Canonical_hossz && 접두(aktuális_cikk, 0, aktuális_hossz, Canonical_ÉRTÉK, Canonical_hossz)) return -16;
+        if (aktuális_hossz == Canonical_hossz && Előtag(aktuális_cikk, 0, aktuális_hossz, Canonical_ÉRTÉK, Canonical_hossz)) return -16;
         for (int Loop_INDEX = 0; Loop_INDEX < Fájl_DARAB; Loop_INDEX++) {
-            if (이름길이[Loop_INDEX] > Canonical_hossz && 접두(Név, Loop_INDEX * 64, 이름길이[Loop_INDEX], Canonical_ÉRTÉK, Canonical_hossz) && Név[Loop_INDEX * 64 + Canonical_hossz] == '/') return -39;
+            if (이름길이[Loop_INDEX] > Canonical_hossz && Előtag(Név, Loop_INDEX * 64, 이름길이[Loop_INDEX], Canonical_ÉRTÉK, Canonical_hossz) && Név[Loop_INDEX * 64 + Canonical_hossz] == '/') return -39;
         }
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) {
-            if (címtár_hossz[Loop_INDEX] > Canonical_hossz && 접두(címtár_név, Loop_INDEX * 64, címtár_hossz[Loop_INDEX], Canonical_ÉRTÉK, Canonical_hossz) && címtár_név[Loop_INDEX * 64 + Canonical_hossz] == '/') return -39;
+            if (címtár_hossz[Loop_INDEX] > Canonical_hossz && Előtag(címtár_név, Loop_INDEX * 64, címtár_hossz[Loop_INDEX], Canonical_ÉRTÉK, Canonical_hossz) && címtár_név[Loop_INDEX * 64 + Canonical_hossz] == '/') return -39;
         }
         címtár_hossz[címtár_szám] = 0; return 0;
     }
@@ -208,27 +208,27 @@ public final class Memória_Files {
         이름길이[원본번호] = Canonical_hossz; for (int Loop_INDEX = 0; Loop_INDEX < Canonical_hossz; Loop_INDEX++) Név[원본번호 * 64 + Loop_INDEX] = Canonical_ÉRTÉK[Loop_INDEX]; return 0;
     }
     static int bejegyzés_START(int[] adat_TÖMB, int 시작점, int bejegyzés_DARAB) {
-        if (!접두(adat_TÖMB, 시작점, bejegyzés_DARAB, Canonical_ÉRTÉK, Canonical_hossz)) return -1;
+        if (!Előtag(adat_TÖMB, 시작점, bejegyzés_DARAB, Canonical_ÉRTÉK, Canonical_hossz)) return -1;
         int START_pozíció = Canonical_hossz;
         if (START_pozíció > 0) { if (bejegyzés_DARAB <= START_pozíció || adat_TÖMB[시작점 + START_pozíció] != '/') return -1; START_pozíció++; }
         if (bejegyzés_DARAB <= START_pozíció) return -1;
         for (int Loop_INDEX = START_pozíció; Loop_INDEX < bejegyzés_DARAB; Loop_INDEX++) if (adat_TÖMB[시작점 + Loop_INDEX] == '/') return -1;
         return START_pozíció;
     }
-    static void aktuális_ír() { 단말.문자('/'); for (int Loop_INDEX = 0; Loop_INDEX < aktuális_hossz; Loop_INDEX++) fal.직렬쓰기(aktuális_cikk[Loop_INDEX]); }
+    static void aktuális_ír() { terminál.문자('/'); for (int Loop_INDEX = 0; Loop_INDEX < aktuális_hossz; Loop_INDEX++) fal.직렬쓰기(aktuális_cikk[Loop_INDEX]); }
     static int 경로목록() {
         int 처리값 = normalizál_ÉRTÉK(); if (처리값 < 0) return 처리값;
         int Fájl_cél = keres_bejegyzés();
-        if (Fájl_cél >= 0) { for (int Loop_INDEX = 0; Loop_INDEX < Canonical_hossz; Loop_INDEX++) fal.직렬쓰기(Canonical_ÉRTÉK[Loop_INDEX]); 단말.Írás("  "); 단말.szám(hossz_ÉRTÉK[Fájl_cél]); 단말.Írás("bájt_ÉRTÉK(주기억 Fájl)\n"); return 0; }
+        if (Fájl_cél >= 0) { for (int Loop_INDEX = 0; Loop_INDEX < Canonical_hossz; Loop_INDEX++) fal.직렬쓰기(Canonical_ÉRTÉK[Loop_INDEX]); terminál.Írás("  "); terminál.szám(hossz_ÉRTÉK[Fájl_cél]); terminál.Írás("bájt_ÉRTÉK(주기억 Fájl)\n"); return 0; }
         if (keres_címtár(Canonical_hossz) < 0) return -2;
         for (int 뒷값 = 1; 뒷값 < 16; 뒷값++) if (címtár_hossz[뒷값] > 0) {
             int START_pozíció = bejegyzés_START(címtár_név, 뒷값 * 64, címtár_hossz[뒷값]); if (START_pozíció < 0) continue;
-            for (int Loop_INDEX = START_pozíció; Loop_INDEX < címtár_hossz[뒷값]; Loop_INDEX++) fal.직렬쓰기(címtár_név[뒷값 * 64 + Loop_INDEX]); 단말.Írás("/\n");
+            for (int Loop_INDEX = START_pozíció; Loop_INDEX < címtár_hossz[뒷값]; Loop_INDEX++) fal.직렬쓰기(címtár_név[뒷값 * 64 + Loop_INDEX]); terminál.Írás("/\n");
         }
         for (int Fájl_INDEX = 0; Fájl_INDEX < Fájl_DARAB; Fájl_INDEX++) if (이름길이[Fájl_INDEX] > 0) {
             int START_pozíció = bejegyzés_START(Név, Fájl_INDEX * 64, 이름길이[Fájl_INDEX]); if (START_pozíció < 0) continue;
             for (int Loop_INDEX = START_pozíció; Loop_INDEX < 이름길이[Fájl_INDEX]; Loop_INDEX++) fal.직렬쓰기(Név[Fájl_INDEX * 64 + Loop_INDEX]);
-            단말.Írás("  "); 단말.szám(hossz_ÉRTÉK[Fájl_INDEX]); 단말.Írás("bájt_ÉRTÉK(주기억 Fájl)\n");
+            terminál.Írás("  "); terminál.szám(hossz_ÉRTÉK[Fájl_INDEX]); terminál.Írás("bájt_ÉRTÉK(주기억 Fájl)\n");
         }
         return 0;
     }

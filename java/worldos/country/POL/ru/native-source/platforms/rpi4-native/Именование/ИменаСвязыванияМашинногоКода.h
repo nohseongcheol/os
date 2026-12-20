@@ -1,0 +1,71 @@
+/* русский источник_дерево 이름과 기존 компьютер_5eb260fa Подключить сумма_контракта. 자동 генерировать: Именование/ИменаНаСи.json */
+#ifndef заголовокИмёнМашинногоСвязывания
+#define заголовокИмёнМашинногоСвязывания
+
+#pragma redefine_extname переключение_контекста context_switch
+
+#pragma redefine_extname записьJava java_entry
+#pragma redefine_extname задачаJava java_task
+
+#pragma redefine_extname байтЗаписиJava jfs_entry_byte
+#pragma redefine_extname числоЗаписейJava jfs_entry_count
+#pragma redefine_extname длинаЗаписиJava jfs_entry_length
+#pragma redefine_extname размерЗаписиJava jfs_entry_size
+
+#pragma redefine_extname началоПутиJava jfs_path_start
+#pragma redefine_extname байтПутиJava jfs_path_byte
+#pragma redefine_extname создатьКаталогJava jfs_mkdir
+#pragma redefine_extname удалитьКаталогJava jfs_rmdir
+#pragma redefine_extname видЗаписиJava jfs_kind
+
+#pragma redefine_extname адресЛокальнойДатаграммы jloopnet_address
+#pragma redefine_extname привязатьЛокальныйСокетДатаграмм jloopnet_bind
+#pragma redefine_extname закрытьЛокальныйСокетДатаграмм jloopnet_close
+#pragma redefine_extname удалённыйУзелЛокальнойДатаграммы jloopnet_peer
+#pragma redefine_extname портЛокальнойДатаграммы jloopnet_port
+#pragma redefine_extname принятьЛокальнуюДатаграмму jloopnet_recv
+#pragma redefine_extname отправитьЛокальнуюДатаграмму jloopnet_send
+#pragma redefine_extname создатьЛокальныйСокетДатаграмм jloopnet_socket
+#pragma redefine_extname принятьСоединениеЛокальногоПотока jloopstream_accept
+#pragma redefine_extname привязатьЛокальныйПоток jloopstream_bind
+#pragma redefine_extname закрытьЛокальныйПоток jloopstream_close
+#pragma redefine_extname подключитьЛокальныйПоток jloopstream_connect
+#pragma redefine_extname создатьЛокальныйПоток jloopstream_create
+#pragma redefine_extname слушатьЛокальныйПоток jloopstream_listen
+#pragma redefine_extname узелЛокальногоПотока jloopstream_peer
+#pragma redefine_extname портЛокальногоПотока jloopstream_port
+#pragma redefine_extname прочитатьИзЛокальногоПотока jloopstream_read
+#pragma redefine_extname записатьВЛокальныйПоток jloopstream_write
+
+#pragma redefine_extname прочитатьИзСетиJava jnet_get
+
+#pragma redefine_extname записатьВСетьJava jnet_put
+
+#pragma redefine_extname вводОболочкиJava jshell_input
+#pragma redefine_extname интерактивнаяОболочкаJava jshell_interactive
+#pragma redefine_extname выводОболочкиJava jshell_output
+
+#pragma redefine_extname Терминал_шрифт terminal_font
+
+#pragma redefine_extname пользователь_ввести user_enter
+
+#pragma redefine_extname сохранитьСостояниеПлавающейТочкиПользователя user_fp_save
+#pragma redefine_extname пользователь_резюме user_resume
+#pragma redefine_extname пользователь_Возврат user_return
+
+#pragma redefine_extname AOT_Память_Поиск aot_heap_info
+#pragma redefine_extname ВершинаСтека __stack_top
+
+#pragma redefine_extname подготовитьРисованиеJava jdraw_prepare
+#pragma redefine_extname закончитьРисованиеJava jdraw_end
+#pragma redefine_extname нарисоватьПрямоугольникJava jdraw_rectangle
+#pragma redefine_extname нарисоватьУказательJava jdraw_pointer
+#pragma redefine_extname ширинаРисункаJava jdraw_width
+#pragma redefine_extname высотаРисункаJava jdraw_height
+#pragma redefine_extname младшаяЧастьСчётчикаРисованияJava jdraw_count_low
+#pragma redefine_extname старшаяЧастьСчётчикаРисованияJava jdraw_count_high
+#pragma redefine_extname обрезатьРисунокJava jdraw_clip
+#pragma redefine_extname областьОтсеченияJava jdraw_clip_value
+#pragma redefine_extname начатьРисованиеJava jdraw_begin
+#pragma redefine_extname нарисоватьПиксельJava jdraw_pixel
+#endif

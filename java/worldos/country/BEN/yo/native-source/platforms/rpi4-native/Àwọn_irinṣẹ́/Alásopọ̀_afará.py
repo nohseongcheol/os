@@ -73,10 +73,10 @@ class Alásopọ̀_afará:
     def 실행틀(자신, 꾸러미자료):
         자신.대기중[1] += struct.pack('!I', len(꾸러미자료)) + 꾸러미자료
 
-    def 전문추적(자신, 방향, 꾸러미자료):
+    def 전문추적(자신, ọna, 꾸러미자료):
         if not 자신.gbàwòránsílẹ̀ or len(꾸러미자료)<20: return
         Ìtayọ_iye=(꾸러미자료[0]&15)*4
-        ìgbéwọlé_iye={'time':time.monotonic(),'direction':방향,'bytes':len(꾸러미자료),'protocol':꾸러미자료[9]}
+        ìgbéwọlé_iye={'time':time.monotonic(),'direction':ọna,'bytes':len(꾸러미자료),'protocol':꾸러미자료[9]}
         if 꾸러미자료[9]==6 and len(꾸러미자료)>=Ìtayọ_iye+20:
             원본자료,èbúté_détà_àdírẹ́ẹ̀sì,순서번호,확인번호,설정비트,wínńdò=struct.unpack_from('!HHIIHH',꾸러미자료,Ìtayọ_iye)
             ìgbéwọlé_iye.update(source=원본자료,destination=èbúté_détà_àdírẹ́ẹ̀sì,seq=순서번호,ack=확인번호,flags=설정비트&255,window=wínńdò,

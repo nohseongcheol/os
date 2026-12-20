@@ -54,8 +54,8 @@ def Uruchom_2():
         with mostek_TYP(numer_portu,Capture=True,gość_ADRES=ipTestText('10.0.2.20'),host_ADRES='127.0.0.2') as mostek_WARTOŚĆ:
             Proces_WARTOŚĆ=subprocess.Popen(polecenie()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(kontrola_ścieżka)]+mostek_WARTOŚĆ.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             WYBIERZ_towar=selectors.DefaultSelector();WYBIERZ_towar.register(Proces_WARTOŚĆ.stdout,selectors.EVENT_READ)
-            def odbierać(program_WARTOŚĆ,Uruchom_2=0,제한=45):
-                끝=time.monotonic()+제한
+            def odbierać(program_WARTOŚĆ,Uruchom_2=0,Ograniczenie=45):
+                끝=time.monotonic()+Ograniczenie
                 while program_WARTOŚĆ not in LOG_zapis[Uruchom_2:]:
                     if time.monotonic()>끝 or Proces_WARTOŚĆ.poll() is not None:raise AssertionError('Missing '+repr(program_WARTOŚĆ)+'\n'+LOG_zapis[Uruchom_2:].decode('utf-8','replace'))
                     for Klucz_WARTOŚĆ,_ in WYBIERZ_towar.select(.1):

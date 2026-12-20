@@ -6,11 +6,11 @@ public final class 패킷시험 {
     static int 횟수 = 0;
     static void kgonthiša(boolean boleng) { if (!boleng) throw new AssertionError("case " + 횟수); 횟수++; }
     static int 검사합(int[] boleng, int Diriša, int botelele_boleng, int 초기) {
-        int 합 = 초기;
-        for (int lokela = 0; lokela < botelele_boleng; lokela++) 합 += boleng[Diriša + lokela] << ((lokela & 1) == 0 ? 8 : 0);
-        합 = (합 & 65535) + (합 >>> 16);
-        합 = (합 & 65535) + (합 >>> 16);
-        return ~합 & 65535;
+        int Palomoka = 초기;
+        for (int lokela = 0; lokela < botelele_boleng; lokela++) Palomoka += boleng[Diriša + lokela] << ((lokela & 1) == 0 ? 8 : 0);
+        Palomoka = (Palomoka & 65535) + (Palomoka >>> 16);
+        Palomoka = (Palomoka & 65535) + (Palomoka >>> 16);
+        return ~Palomoka & 65535;
     }
     static void Lokišetša(int botelele_boleng) {
         Netweke_kgoboko.과정정리();
@@ -31,8 +31,8 @@ public final class 패킷시험 {
         Netweke_kgoboko.넣기16(freime_lokela, 24, 0); Netweke_kgoboko.넣기16(freime_lokela, 40, 0);
         Netweke_kgoboko.넣기16(freime_lokela, 24, 검사합(freime_lokela, 14, 20, 0));
         int 초기 = Netweke_kgoboko.가상머리합(Netweke_kgoboko.palotlalo_32(freime_lokela, 26), Netweke_kgoboko.내주소, botelele_boleng + 8);
-        int 합 = 검사합(freime_lokela, 34, botelele_boleng + 8, 초기);
-        Netweke_kgoboko.넣기16(freime_lokela, 40, 합 == 0 ? 65535 : 합);
+        int Palomoka = 검사합(freime_lokela, 34, botelele_boleng + 8, 초기);
+        Netweke_kgoboko.넣기16(freime_lokela, 40, Palomoka == 0 ? 65535 : Palomoka);
     }
     static void 거부(int botelele_boleng) { Netweke_kgoboko.tiragalo_freime(botelele_boleng); kgonthiša(Netweke_kgoboko.받은길이[0] == -1); }
     public static void main(String[] 인수) {

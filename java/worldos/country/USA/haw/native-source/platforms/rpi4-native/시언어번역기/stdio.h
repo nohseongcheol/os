@@ -2,7 +2,7 @@
 #define 자체시언어표준입출력머리
 #include <stddef.h>
 #include <stdarg.h>
-typedef struct { int 파일기술자, 오류, 사용량; } FILE;
+typedef struct { int 파일기술자, Hewa, 사용량; } FILE;
 extern FILE *stdout, *stderr;
 #define EOF (-1)
 #define SEEK_SET 0

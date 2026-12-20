@@ -30,7 +30,7 @@ def ක්_රියාත්මක_කරන්න_2():
     if ප්_රවර්ගය_අගය not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         인수해석기.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(විස්තාරකය_ආරා_ව.arguments) > 7 or any(len(අනුලකුණු_වැල_දත්ත.encode('utf-8')) > 255 or '\n' in අනුලකුණු_වැල_දත්ත or '\r' in අනුලකුණු_වැල_දත්ත for අනුලකුණු_වැල_දත්ත in විස්තාරකය_ආරා_ව.arguments):
-        인수해석기.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        인수해석기.error('인수는 උපරිම 7개, 각각 UTF-8 255바이트 이하입니다.')
     අභිරුචි = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if විස්තාරකය_ආරා_ව.vnc: අභිරුචි += ['-vnc', විස්තාරකය_ආරා_ව.vnc]
     සැකසුම = subprocess.Popen(විධානය() + අභිරුචි, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)

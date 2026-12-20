@@ -19,11 +19,11 @@ qurmaq_sistem host: Linux, Python 3.6 이상, JDK 11 이상(`javac --release 8`)
 ```sh
 cd /home/user/jkoros/compiler
 make
-./build/계산
-echo $?                  # 0이면 예제 시험 성공
+./build/haqq_hesab
+echo $?                  # 0이면 illüstrasiya 시험 uğur
 
-python3 컴파일러.py --target linux --entry 계산.İcra_Et \
-    -o build/계산 예제/계산.java
+python3 컴파일러.py --target linux --entry haqq_hesab.İcra_Et \
+    -o build/haqq_hesab illüstrasiya/haqq_hesab.java
 
 make test
 ```
@@ -41,16 +41,16 @@ python3 compiler/컴파일러.py --target kernel --entry nüvə.İcra_Et \
     -o os/build/java.o os/QAYNAQ/*.java
 ```
 
-`--target user`는 jkoros 셸에서 실행할 독립 ELF를 생성한다. `istifadəçi` 클래스의 제한된 native API는 `int 0x80` 시스템 호출로 연결하며 `cihaz_VALUE` 클래스의 하드웨어 직접 접근은 거부한다. istifadəçi ELF는 Linux icra_etmək_əmr FAYL ABI와 다르므로 호스트에서 실행하지 않는다. yarat·qeydiyyatdan_keçmək_daxiletmə 방법은 [istifadəçi icra_etmək_əmr OXUMƏNİ_eb81d7d9](../os/istifadəçi/OXUMƏNİ_eb81d7d9.md)에 있다. `--export 외부기호=Sinif_VALUE.FUNCTION_VALUE`는 오버로드되지 않은 statik_VALUE 함수를 자체 스택 ABI로 노출한다. 커널의 시스템 호출 진입점에 사용한다.
+`--target user`는 jkoros 셸에서 실행할 독립 ELF를 생성한다. `istifadəçi` 클래스의 제한된 native API는 `int 0x80` 시스템 호출로 연결하며 `cihaz_VALUE` 클래스의 aparat_təminatı 직접 접근은 거부한다. istifadəçi ELF는 Linux icra_etmək_əmr FAYL ABI와 다르므로 호스트에서 실행하지 않는다. yarat·qeydiyyatdan_keçmək_daxiletmə 방법은 [istifadəçi icra_etmək_əmr OXUMƏNİ_eb81d7d9](../os/istifadəçi/OXUMƏNİ_eb81d7d9.md)에 있다. `--export 외부기호=Sinif_VALUE.FUNCTION_VALUE`는 오버로드되지 않은 statik_VALUE 함수를 자체 스택 ABI로 노출한다. 커널의 시스템 호출 진입점에 사용한다.
 
-Java 파일은 필요한 클래스들을 한꺼번에 전달한다. 출력 옆의 `.s`는 생성된 어셈블리, `.json`은 QAYNAQ SHA-256 및 네이티브 simvol↔Java FUNCTION_VALUE 대응표다. 한국어 함수명은 원문과 대응표에 보존하고 ELF 내부에는 충돌 방지용 maşın 기호를 쓴다. qurmaq_mənbə·조립·Bağlan 중 실패하면 기존 ölçü 파일을 덮어쓰지 않는다.
+Java 파일은 필요한 클래스들을 한꺼번에 전달한다. çıxış 옆의 `.s`는 생성된 어셈블리, `.json`은 QAYNAQ SHA-256 및 네이티브 simvol↔Java FUNCTION_VALUE 대응표다. 한국어 함수명은 원문과 대응표에 보존하고 ELF 내부에는 충돌 방지용 maşın 기호를 쓴다. qurmaq_mənbə·조립·Bağlan 중 실패하면 기존 ölçü 파일을 덮어쓰지 않는다.
 
 ## Dəstək_VALUE klip
 
-- `int`, `boolean`, `byte`, `short`, `char`의 32비트 계산 및 TYPE_VALUE CONVERT_VALUE.
+- `int`, `boolean`, `byte`, `short`, `char`의 32비트 haqq_hesab 및 TYPE_VALUE CONVERT_VALUE.
 - statik_VALUE 필드와 statik_VALUE FUNCTION_VALUE, 매개변수·반환값, 재귀, 클래스별 지연 초기화와 ilkin_qiymət_vermək Dövrə_VALUE.
 - 조건문, 반복문, 단락 평가, 삼항식, tam_ədəd `switch`, 넓은 lokal_miqyas 변수 인덱스.
-- 덧셈·뺄셈·곱셈·나눗셈·나머지·bit_VALUE 연산과 hərəkət_etdir_VALUE. Java의 오버플로 및 `MIN_VALUE / -1` 동작을 유지한다.
+- 덧셈·뺄셈·곱셈·bölmə·나머지·bit_VALUE 연산과 hərəkət_etdir_VALUE. Java의 오버플로 및 `MIN_VALUE / -1` 동작을 유지한다.
 - `int[]` yarat·초기값 0·uzunluq_VALUE·Oxuma·Yazma·İstinad 비교. 256KiB 고정 ARRAY_VALUE 영역, 널/aşağı_indeks_VALUE/Böyüklük/공간 검사.
 - sətir_VALUE 리터럴과 `String` İstinad, `length()` 및 `charAt()`. 문자열은 UTF-16 kod_VALUE 단위로 저장하고 같은 리터럴은 공유한다. NUL 및 대리쌍도 시험한다.
 - 한국어 Sinif_VALUE·FUNCTION_VALUE·변수·FAYL Ad.
@@ -71,12 +71,12 @@ ARRAY_VALUE 영역은 증가식 할당이며 회수하지 않는다. 재귀 스�
 
 ## native 경계와 ABI
 
-nüvə_VALUE 대상에서는 `os/QAYNAQ/cihaz_VALUE.java`, istifadəçi 대상에서는 `os/istifadəçi/bəyannamə/istifadəçi.java`의 정확한 metod_ad_SMS·서술만 허용한다. 임의의 `native` 함수와 Linux/istifadəçi 대상의 하드웨어 접근은 거부한다. Java 인수를 왼쪽부터 32비트 한 칸씩 스택에 놓으며, 반환값은 EAX, EBP/ESP 이외 레지스터는 호출자가 보존한다고 가정하지 않는다. C의 cdecl/JNI ABI가 아니므로 C 함수와 바로 연결하면 안 된다.
+nüvə_VALUE 대상에서는 `os/QAYNAQ/cihaz_VALUE.java`, istifadəçi 대상에서는 `os/istifadəçi/bəyannamə/istifadəçi.java`의 정확한 metod_ad_SMS·서술만 허용한다. 임의의 `native` 함수와 Linux/istifadəçi 대상의 aparat_təminatı 접근은 거부한다. Java 인수를 왼쪽부터 32비트 한 칸씩 스택에 놓으며, 반환값은 EAX, EBP/ESP 이외 레지스터는 호출자가 보존한다고 가정하지 않는다. C의 cdecl/JNI ABI가 아니므로 C 함수와 바로 연결하면 안 된다.
 
 Java QAYNAQ 또는 `.class` 입력을 받는다. 전체 JVM 바이트코드 검증기는 제공하지 않는다. 어노테이션 처리는 비활성화하고 비어 있는 Sinif_VALUE Cığır/QAYNAQ 경로에서 명시한 소스만 컴파일한다.
 
 ## 검증과 구현 근거
 
-`시험/test_compiler.py`의 14개 시험에는 네이티브 ELF와 OpenJDK의 əməliyyat_VALUE ölçü 대조, Sinif_VALUE ilkin_qiymət_vermək, tam_ədəd 극값, sətir_VALUE/ARRAY_VALUE, 재귀·switch·wide, 런타임 오류와 미지원 기능 거부, xəta_VALUE 시 출력 보존, istifadəçi ELF/icazə_VALUE 경계 및 내보내기 검증이 포함된다. 이것은 Java 전체 적합성 시험은 아니다.
+`시험/test_compiler.py`의 14개 시험에는 네이티브 ELF와 OpenJDK의 əməliyyat_VALUE ölçü 대조, Sinif_VALUE ilkin_qiymət_vermək, tam_ədəd 극값, sətir_VALUE/ARRAY_VALUE, 재귀·switch·wide, 런타임 오류와 미지원 기능 거부, xəta_VALUE 시 çıxış 보존, istifadəçi ELF/icazə_VALUE 경계 및 내보내기 검증이 포함된다. 이것은 Java 전체 적합성 시험은 아니다.
 
 Əmr 의미와 Sinif_VALUE FAYL 형식은 Oracle의 [JVM Əmr 명세](https://docs.oracle.com/javase/specs/jvms/se11/html/jvms-6.html), [Sinif_VALUE FAYL 명세](https://docs.oracle.com/javase/specs/jvms/se11/html/jvms-4.html)를 참고했다.

@@ -8,13 +8,13 @@ public final class 사용자 {
     public static native int 파일저장확정(int 파일서술자);
     public static native int 파일읽기(int[] मुं, int[] 자료);
     public static native int 문자쓰기(int 문자);
-    public static native int 파일쓰기(int[] मुं, int[] 자료, int 길이);
-    public static native int 쓰기(String 내용);
+    public static native int 파일쓰기(int[] मुं, int[] 자료, int गोलावथि);
+    public static native int 쓰기(String थानाय_आयदा);
     public static native int 인수개수();
     public static native String 인수(int 번호);
     public static native int 실행권한();
     public static native int 통신열기(int 지역창구);
-    public static native int 자료보내기(int 손잡이, int 주소, int 목적창구, int[] 자료, int 길이);
+    public static native int 자료보내기(int 손잡이, int थं, int 목적창구, int[] 자료, int गोलावथि);
     public static native int 자료받기(int 손잡이, int[] 자료, int 제한밀리초);
     public static native int 통신닫기(int 손잡이);
     public static native int 내주소();

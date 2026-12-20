@@ -24,7 +24,7 @@ def Palaist():
         relatīvais_ceļš = 'report.json' if Nosaukums == 'boot' else Nosaukums+'/report.json'
         dati = json.loads((validācija_ceļš/relatīvais_ceļš).read_text())
         if not dati.get('passed') or dati.get('kernel_sha256') != kodols_jaukšana:
-            raise SystemExit('pašreizējais_krājums 커널에 대한 성공 기록이 필요합니다: '+relatīvais_ceļš)
+            raise SystemExit('pašreizējais_krājums 커널에 대한 veiksme 기록이 필요합니다: '+relatīvais_ceļš)
         기록들[Nosaukums] = {'passed': True, 'report': relatīvais_ceļš}
     čeks_nosaukums = json.loads((validācija_ceļš/'naming/report.json').read_text())
     if not čeks_nosaukums['passed'] or not čeks_nosaukums['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -32,7 +32,7 @@ def Palaist():
         if jaukšana_Fails(Project_sakne/CEĻŠ) != 기대값: raise SystemExit('명명 검사 ATPAKAĻ_VALUE 바뀐 C AVOTS: '+CEĻŠ)
     자바검사 = json.loads((validācija_ceļš/'jvm/report.json').read_text())
     직접화면 = json.loads((validācija_ceļš/'swing/report.json').read_text())
-    if not 직접화면.get('direct_korean_gui'): raise SystemExit('Latviešu 직접 화면 Izpildīt_komanda 시험 필요')
+    if not 직접화면.get('direct_korean_gui'): raise SystemExit('Latviešu 직접 ekrāns Izpildīt_komanda 시험 필요')
     čeks_byte_VALUE = json.loads((validācija_ceļš/'naming/direct-bytecode.json').read_text())
     if not čeks_byte_VALUE['passed'] or čeks_byte_VALUE['jar_sha256'] != jaukšana_Fails(Project_sakne/'dist/jkoros-native-korean.jar'):
         raise SystemExit('pašreizējais_krājums Latviešu 라이브러리의 직접 호출 바이트코드 verificēt 필요')
@@ -49,18 +49,18 @@ def Palaist():
     if sorted(čeks_mainīt_izmērus['resolutions']) != [[640,480],[1920,1080]]:
         raise SystemExit('두 해상도의 모서리 Izmērs 조절 시험 필요')
     if not 예제검사.get('swing_example_korean_input_button_label_and_close') or 예제검사['examples_executed'] != 13:
-        raise SystemExit('Latviešu Swing 창을 포함한 예제 13개 시험 필요')
+        raise SystemExit('Latviešu Swing 창을 포함한 piemērs 13개 시험 필요')
     if sorted(čeks_izšķirtspēja['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
-        raise SystemExit('640×480, 1280×720, 1920×1080 faktisks_dati 화면 시험 필요')
+        raise SystemExit('640×480, 1280×720, 1920×1080 faktisks_dati ekrāns 시험 필요')
     if 자바검사['korean_library_sha256'] != jaukšana_Fails(Project_sakne/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 ATPAKAĻ_VALUE 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java 시험 ATPAKAĻ_VALUE 라이브러리가 바뀌었습니다.')
     for Nosaukums in ('한국어통신시험','한국어예외시험'):
         if not any(ievade_VALUE['name']==Nosaukums and ievade_VALUE.get('openjdk_output_equal') for ievade_VALUE in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+Nosaukums)
     izņēmums_Saraksts = sorted(CEĻŠ.stem for CEĻŠ in (Project_sakne/'한국어자바/Latviešu/savs').glob('*izņēmums.java'))
     izņēmums_LOG = (validācija_ceļš/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for Nosaukums in izņēmums_Saraksts:
-        if '\n'+Nosaukums+'\n' not in izņēmums_LOG: raise SystemExit('izņēmums ģenerēt·잡기·설명 시험 필요: '+Nosaukums)
+        if '\n'+Nosaukums+'\n' not in izņēmums_LOG: raise SystemExit('izņēmums ģenerēt·잡기·Apraksts 시험 필요: '+Nosaukums)
     명세 = json.loads((Project_sakne/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != jaukšana_Fails(Project_sakne/'dist/jkoros-native-rpi4.img'):
         raise SystemExit('sadale_VALUE IMAGE_VALUE jaukšana_Fails 불일치')
@@ -70,14 +70,14 @@ def Palaist():
         부팅설정 = saistīt.read('config.txt')
         for Nosaukums, Izmērs in zip(('width', 'height'), 명세['framebuffer_resolution']):
             if 'framebuffer_'+Nosaukums+'='+str(Izmērs) not in 부팅설정.decode().splitlines():
-                raise SystemExit('부팅 ZIP 화면 Uzstādījumi 불일치')
+                raise SystemExit('부팅 ZIP ekrāns Uzstādījumi 불일치')
     with tempfile.TemporaryDirectory(prefix='release-check-', dir=str(Project_sakne/'build')) as 임시:
         복사본 = Path(임시)/'kernel8.img'
         subprocess.check_call(['mcopy','-i',str(Project_sakne/'dist/jkoros-native-rpi4.img')+'@@1048576','::/kernel8.img',str(복사본)])
         if jaukšana_Fails(복사본) != kodols_jaukšana: raise SystemExit('SD IMAGE_VALUE kodols_VALUE 불일치')
         kopēt_Iestatījumi = Path(임시)/'config.txt'
         subprocess.check_call(['mcopy','-i',str(Project_sakne/'dist/jkoros-native-rpi4.img')+'@@1048576','::/config.txt',str(kopēt_Iestatījumi)])
-        if kopēt_Iestatījumi.read_bytes() != 부팅설정: raise SystemExit('SD 영상과 ZIP 화면 Uzstādījumi 불일치')
+        if kopēt_Iestatījumi.read_bytes() != 부팅설정: raise SystemExit('SD 영상과 ZIP ekrāns Uzstādījumi 불일치')
     LOG_RECORD = {'passed': True, 'verified_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
             'target': 'own Java AOT kernel, Raspberry Pi 4 ARM64', 'kernel_sha256': kodols_jaukšana,
             'linux_kernel_loaded': False, 'physical_board_tested': False,

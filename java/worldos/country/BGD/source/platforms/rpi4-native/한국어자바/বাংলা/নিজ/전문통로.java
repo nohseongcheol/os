@@ -5,7 +5,7 @@ package বাংলা.নিজ;
 public final class 전문통로 {
     private final java.net.DatagramSocket 표준종단;
     private 전문통로(int পোর্ট_নম্বর) throws ইনপুট_আউটপুট_ব্যতিক্রম {
-        try { 표준종단 = 통신.খুলুন(পোর্ট_নম্বর);
+        try { 표준종단 = যোগাযোগ.খুলুন(পোর্ট_নম্বর);
         } catch (java.io.IOException ত্রুটি) { throw 예외변환.ইনপুট_আউটপুট(ত্রুটি); }
         catch (RuntimeException ত্রুটি) { throw 예외변환.কার্যকর_করুন_আদেশ(ত্রুটি); }
     }
@@ -15,21 +15,21 @@ public final class 전문통로 {
         catch (RuntimeException ত্রুটি) { throw 예외변환.কার্যকর_করুন_আদেশ(ত্রুটি); }
     }
     public void পাঠান(String ইমেইল, int পোর্ট_নম্বর, String ডাটা) throws ইনপুট_আউটপুট_ব্যতিক্রম {
-        try { 통신.পাঠান(표준종단, ইমেইল, পোর্ট_নম্বর, ডাটা);
+        try { যোগাযোগ.পাঠান(표준종단, ইমেইল, পোর্ট_নম্বর, ডাটা);
         } catch (java.io.IOException ত্রুটি) { throw 예외변환.ইনপুট_আউটপুট(ত্রুটি); }
         catch (RuntimeException ত্রুটি) { throw 예외변환.কার্যকর_করুন_আদেশ(ত্রুটি); }
     }
     public String 받기() throws ইনপুট_আউটপুট_ব্যতিক্রম {
-        try { return 통신.받기(표준종단);
+        try { return যোগাযোগ.받기(표준종단);
         } catch (java.io.IOException ত্রুটি) { throw 예외변환.ইনপুট_আউটপুট(ত্রুটি); }
         catch (RuntimeException ত্রুটি) { throw 예외변환.কার্যকর_করুন_আদেশ(ত্রুটি); }
     }
-    public void টাইমআউট(int 밀리초) throws ইনপুট_আউটপুট_ব্যতিক্রম {
-        try { 통신.টাইমআউট(표준종단, 밀리초);
+    public void টাইমআউট(int মিলিসেকেন্ড) throws ইনপুট_আউটপুট_ব্যতিক্রম {
+        try { যোগাযোগ.টাইমআউট(표준종단, মিলিসেকেন্ড);
         } catch (java.io.IOException ত্রুটি) { throw 예외변환.ইনপুট_আউটপুট(ত্রুটি); }
         catch (RuntimeException ত্রুটি) { throw 예외변환.কার্যকর_করুন_আদেশ(ত্রুটি); }
     }
     public int পোর্ট_নম্বর() { return 표준종단.getLocalPort(); }
     public boolean 닫힘() { return 표준종단.isClosed(); }
-    public void বন্ধ_করুন() { 통신.বন্ধ_করুন(표준종단); }
+    public void বন্ধ_করুন() { যোগাযোগ.বন্ধ_করুন(표준종단); }
 }

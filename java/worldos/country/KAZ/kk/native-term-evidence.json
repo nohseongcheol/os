@@ -51,5 +51,1105 @@
     "etymology_review": "pending",
     "whole_roles": 1499,
     "pending_roles": 2125
+  },
+  "residual_names": {
+    "global_roles": {
+      "가운데": "орта",
+      "개발": "даму",
+      "거리": "арақашықтық",
+      "너비": "ені",
+      "넷째": "төртінші",
+      "높이": "биіктік",
+      "다섯째": "бесінші",
+      "둘": "екі",
+      "둘째": "екінші",
+      "밀리초": "миллисекунд",
+      "색": "түс",
+      "설명": "Сипаттамасы",
+      "성공": "жетістік",
+      "셋째": "үшінші",
+      "예제": "мысал",
+      "오른쪽": "оң",
+      "왼쪽": "сол",
+      "이유": "себеп",
+      "접두": "Префикс",
+      "첫째": "бірінші",
+      "초": "секунд",
+      "최소": "ең_аз_шама",
+      "컴파일러": "компилятор",
+      "하나": "бір",
+      "한쌍": "жұп",
+      "화면": "бейнебет",
+      "간격": "Аралықтар",
+      "까닭": "себепкер",
+      "나누기": "бөлу",
+      "나라": "жер",
+      "더하기": "плюс",
+      "문서": "Құжаттама",
+      "방향": "беталыс",
+      "빼기": "минус",
+      "속도": "жылдамдық",
+      "연결됨": "Байланысқан",
+      "웹": "Веб",
+      "주소범위": "Адрестер_ауқымы",
+      "플래그": "Жалаушалар",
+      "환경": "Қоршам",
+      "회전": "айналу",
+      "test_낱말": "test_сөз",
+      "test_언어": "test_Тіл",
+      "거짓": "Жалған",
+      "계속": "Жалғастыру",
+      "고유": "Бірегей",
+      "깊이": "Тереңдігі",
+      "나중에": "Кейін",
+      "뒤로": "Артқа",
+      "문맥": "Контекст",
+      "배포": "Үлестірім",
+      "새라이브러리": "Жаңа_библиотека",
+      "새이름": "Жаңа_аты",
+      "소켓": "Сокет",
+      "수정": "Іске_асыру",
+      "아래": "Төменнен",
+      "위": "Жоғарыдан",
+      "음수": "Теріс",
+      "입력": "Кіріс",
+      "입력줄": "Енгізу_жолы",
+      "자바": "Java",
+      "제한": "Шегі",
+      "참": "Ақиқат",
+      "최대": "Максимум",
+      "통신": "Байланыс",
+      "특수": "Арнайы",
+      "파이썬": "Python",
+      "합": "Қосынды"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "орта",
+      "wikt/middle",
+      {
+        "entry_language_code": "kk",
+        "form": "*orta",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "간격": [
+      "Аралықтар",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "개발": [
+      "даму",
+      "wikt/development"
+    ],
+    "거리": [
+      "арақашықтық",
+      "wikt/distance"
+    ],
+    "거짓": [
+      "Жалған",
+      "ui/libreoffice/6b1ce6e34b2305b9"
+    ],
+    "계속": [
+      "Жалғастыру",
+      "commonvoice/kk/pages/contribute/common.ftl#continue"
+    ],
+    "고유": [
+      "Бірегей",
+      "ui/libreoffice/89ddbb084cd20ae5"
+    ],
+    "글쇠판": [
+      "пернетақта",
+      "cldr/keyboard"
+    ],
+    "기호": [
+      "символ",
+      "wikt/symbol"
+    ],
+    "깊이": [
+      "Тереңдігі",
+      "ui/libreoffice/dbef70447901f730"
+    ],
+    "까닭": [
+      "себепкер",
+      "wikt-native/Kazakh"
+    ],
+    "나누기": [
+      "бөлу",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "жер",
+      "wikt-native/Kazakh",
+      {
+        "entry_language": "Kazakh",
+        "form": "*yẹr",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "나중에": [
+      "Кейін",
+      "ui/libreoffice/fd798b6e034b7a70"
+    ],
+    "너비": [
+      "ені",
+      "wd/P2049"
+    ],
+    "넷째": [
+      "төртінші",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "биіктік",
+      "wikt/height"
+    ],
+    "다섯째": [
+      "бесінші",
+      "wikt/fifth"
+    ],
+    "단추": [
+      "батырма",
+      "wikt/button"
+    ],
+    "닫기": [
+      "Жабу",
+      "ui/gtk/5aed754f0aa692e2",
+      {
+        "entry_language_code": "kk",
+        "form": "*yap-",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "더하기": [
+      "плюс",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "Құралдар",
+      "mw/toolbox"
+    ],
+    "동작": [
+      "Әрекет",
+      "ui/gtk/deb5f0947cc1e3f4",
+      {
+        "entry_language_code": "kk",
+        "form": "حَرَكَة",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "둘": [
+      "екі",
+      "wikt/two",
+      {
+        "entry_language": "Kazakh",
+        "form": "*ẹk(k)i",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "екінші",
+      "wikt/second"
+    ],
+    "뒤로": [
+      "Артқа",
+      "commonvoice/kk/pages/demo.ftl#card-button-back"
+    ],
+    "문맥": [
+      "Контекст",
+      "ui/libreoffice/26e52601a5874f73"
+    ],
+    "문서": [
+      "Құжаттама",
+      "ui/gnome-builder/6a68a41e40649ed4"
+    ],
+    "밀리초": [
+      "миллисекунд",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "беталыс",
+      "wikt-native/Kazakh"
+    ],
+    "배포": [
+      "Үлестірім",
+      "ui/libreoffice/955a34cb783ae2f2"
+    ],
+    "빼기": [
+      "минус",
+      "cldr/annotation-➖"
+    ],
+    "새라이브러리": [
+      "Жаңа библиотека",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "Жаңа аты",
+      "ui/libreoffice/4db13c920910af6d"
+    ],
+    "색": [
+      "түс",
+      "wd/Q1075",
+      {
+        "entry_language": "Kazakh",
+        "form": "*tǖs",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "설명": [
+      "Сипаттамасы",
+      "mw/listfiles_description"
+    ],
+    "설정": [
+      "Баптаулар",
+      "ui/gtk/2762d4edf524f1a9"
+    ],
+    "성공": [
+      "жетістік",
+      "wikt/success"
+    ],
+    "셋째": [
+      "үшінші",
+      "wikt/third"
+    ],
+    "소켓": [
+      "Сокет",
+      "ui/libreoffice/c195335caddc066e"
+    ],
+    "속도": [
+      "жылдамдық",
+      "wikt-native/Kazakh"
+    ],
+    "수정": [
+      "Іске асыру",
+      "ui/libreoffice/c9c4ca6370b242f4"
+    ],
+    "아래": [
+      "Төменнен",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "언어": [
+      "Тіл",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "kk",
+        "form": "*til",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "연결됨": [
+      "Байланысқан",
+      "ui/gtk/f357a636d8d50424"
+    ],
+    "열기": [
+      "Ашу",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "예제": [
+      "мысал",
+      "wikt/example",
+      {
+        "entry_language": "Kazakh",
+        "form": "مِثَال",
+        "language": "ar",
+        "relation": "derived"
+      }
+    ],
+    "오류": [
+      "Қате",
+      "ui/gtk/dc45e90c35588b8b",
+      {
+        "entry_language_code": "kk",
+        "form": "خطا",
+        "language": "fa",
+        "relation": "borrowed"
+      }
+    ],
+    "오른쪽": [
+      "оң",
+      "wikt/right",
+      {
+        "entry_language_code": "kk",
+        "form": "*oŋ",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "сол",
+      "wikt/left",
+      {
+        "entry_language_code": "kk",
+        "form": "*sōl",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "웹": [
+      "Веб",
+      "ui/gnome-builder/fc37207c12ba0519"
+    ],
+    "위": [
+      "Жоғарыдан",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "위치": [
+      "Орны",
+      "ui/gtk/0b99c5b0c00a3636"
+    ],
+    "음수": [
+      "Теріс",
+      "ui/libreoffice/c2742fbd8c63866e"
+    ],
+    "이유": [
+      "себеп",
+      "wikt/reason",
+      {
+        "entry_language_code": "kk",
+        "form": "سَبَب",
+        "language": "ar",
+        "relation": "derived"
+      }
+    ],
+    "입력": [
+      "Кіріс",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "입력줄": [
+      "Енгізу жолы",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자료": [
+      "деректер",
+      "wikt/data"
+    ],
+    "자료형": [
+      "деректер түрі",
+      "plm/37168849/kaz-000"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "Префикс",
+      "mw/interwiki-prefix-label"
+    ],
+    "정수": [
+      "бүтін сан",
+      "wd/Q12503"
+    ],
+    "제한": [
+      "Шегі",
+      "ui/libreoffice/407d857343cd6c8e"
+    ],
+    "주소범위": [
+      "Адрестер ауқымы",
+      "ui/gnome-builder/4b263fde009f481f"
+    ],
+    "줄": [
+      "Жол",
+      "ui/gnome-builder/9fdd8e72d6da9130",
+      {
+        "entry_language_code": "kk",
+        "form": "*yōl",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "중지": [
+      "Тоқтату",
+      "ui/gtk/6ffda5fd75fe43e2"
+    ],
+    "참": [
+      "Ақиқат",
+      "ui/libreoffice/9f9fa95c9ef33971"
+    ],
+    "창": [
+      "Терезе",
+      "ui/gtk/528cf8107333e52d",
+      {
+        "entry_language_code": "kk",
+        "form": "دریچه",
+        "language": "fa",
+        "relation": "borrowed"
+      }
+    ],
+    "첫째": [
+      "бірінші",
+      "wikt/first"
+    ],
+    "초": [
+      "секунд",
+      "cldr/duration-second",
+      {
+        "entry_language": "Kazakh",
+        "form": "секу́нда",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "최대": [
+      "Максимум",
+      "ui/libreoffice/d9b6bb85e0bebf57"
+    ],
+    "최소": [
+      "ең аз шама",
+      "wikt/minimum"
+    ],
+    "컴파일러": [
+      "компилятор",
+      "wikt/compiler"
+    ],
+    "터미널": [
+      "Терминал",
+      "ui/gnome-builder/e996a4f0adf18a4c",
+      {
+        "entry_language_code": "kk",
+        "form": "термина́л",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "통신": [
+      "Байланыс",
+      "ui/libreoffice/38d789ae55867e43"
+    ],
+    "특수": [
+      "Арнайы",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "플래그": [
+      "Жалаушалар",
+      "ui/gtk/c2bab480a2dd1121"
+    ],
+    "하나": [
+      "бір",
+      "wikt/one",
+      {
+        "entry_language": "Kazakh",
+        "form": "*bīr",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "한쌍": [
+      "жұп",
+      "wikt/pair",
+      {
+        "entry_language_code": "kk",
+        "form": "جفت",
+        "language": "fa",
+        "relation": "derived"
+      }
+    ],
+    "합": [
+      "Қосынды",
+      "ui/libreoffice/31cc81ab3ef514dc"
+    ],
+    "화면": [
+      "бейнебет",
+      "wikt/screen"
+    ],
+    "화소": [
+      "нүкте",
+      "wd/Q355198",
+      {
+        "entry_language_code": "kk",
+        "form": "نُقْطَة",
+        "language": "ar",
+        "relation": "derived"
+      }
+    ],
+    "환경": [
+      "Қоршам",
+      "ui/gnome-builder/1f1229ebc81258ef"
+    ],
+    "회전": [
+      "айналу",
+      "wikt-native/Kazakh",
+      {
+        "entry_language": "Kazakh",
+        "form": "*ayla-",
+        "language": "trk-pro",
+        "relation": "derived"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/6b1ce6e34b2305b9": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_FALSE",
+      "korean": "거짓",
+      "msgid": "False",
+      "roles": [
+        "거짓"
+      ]
+    },
+    "commonvoice/kk/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kk/pages/contribute/common.ftl"
+    },
+    "ui/libreoffice/89ddbb084cd20ae5": {
+      "component": "dbaccess",
+      "context": "indexdesigndialog|UNIQUE",
+      "korean": "고유(_U)",
+      "msgid": "_Unique",
+      "roles": [
+        "고유"
+      ]
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/symbol": {
+      "url": "https://en.wiktionary.org/wiki/symbol#English"
+    },
+    "ui/libreoffice/dbef70447901f730": {
+      "component": "svx",
+      "context": "docking3deffects|depthft",
+      "korean": "깊이(_D)",
+      "msgid": "_Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wikt-native/Kazakh/себепкер": {
+      "url": "https://en.wiktionary.org/wiki/%D1%81%D0%B5%D0%B1%D0%B5%D0%BF%D0%BA%D0%B5%D1%80#Kazakh",
+      "language": "kk"
+    },
+    "wikt-native/Kazakh/жер": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B6%D0%B5%D1%80#Kazakh",
+      "language": "kk"
+    },
+    "ui/libreoffice/fd798b6e034b7a70": {
+      "component": "dbaccess",
+      "context": "migrationwarndialog|later",
+      "korean": "나중에(_L)",
+      "msgid": "_Later",
+      "roles": [
+        "나중에"
+      ]
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt/height": {
+      "url": "https://en.wiktionary.org/wiki/height#English"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt/button": {
+      "url": "https://en.wiktionary.org/wiki/button#English"
+    },
+    "ui/gtk/5aed754f0aa692e2": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기",
+      "msgid": "Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "ui/gtk/deb5f0947cc1e3f4": {
+      "component": "po",
+      "context": "",
+      "korean": "동작",
+      "msgid": "Action",
+      "roles": [
+        "동작"
+      ]
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/kk/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kk/pages/demo.ftl"
+    },
+    "ui/libreoffice/26e52601a5874f73": {
+      "component": "cui",
+      "context": "optctlpage|numerals",
+      "korean": "문맥",
+      "msgid": "Context",
+      "roles": [
+        "문맥"
+      ]
+    },
+    "ui/gnome-builder": {
+      "sha256": "4687b93c47cd1e33665a2dc503790b6213ee827872fc004d978d14bcbfa9b495",
+      "url": "https://download.gnome.org/sources/gnome-builder/47/gnome-builder-47.2.tar.xz"
+    },
+    "ui/gnome-builder/6a68a41e40649ed4": {
+      "component": "po",
+      "context": "",
+      "korean": "문서",
+      "msgid": "Documentation",
+      "roles": [
+        "문서"
+      ]
+    },
+    "wikt-native/Kazakh/беталыс": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B1%D0%B5%D1%82%D0%B0%D0%BB%D1%8B%D1%81#Kazakh",
+      "language": "kk"
+    },
+    "ui/libreoffice/955a34cb783ae2f2": {
+      "component": "sc",
+      "context": "randomnumbergenerator|distribution-label",
+      "korean": "배포:",
+      "msgid": "Distribution:",
+      "roles": [
+        "배포"
+      ]
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/4db13c920910af6d": {
+      "component": "sc",
+      "context": "movecopysheet|newNameLabel",
+      "korean": "새 이름(_N)",
+      "msgid": "New _name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/gtk/2762d4edf524f1a9": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "설정",
+      "msgid": "Settings",
+      "roles": [
+        "설정"
+      ]
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "ui/libreoffice/c195335caddc066e": {
+      "component": "dbaccess",
+      "context": "generalspecialjdbcdetailspage|socketLabel",
+      "korean": "소켓:",
+      "msgid": "Socket:",
+      "roles": [
+        "소켓"
+      ]
+    },
+    "wikt-native/Kazakh/жылдамдық": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B6%D1%8B%D0%BB%D0%B4%D0%B0%D0%BC%D0%B4%D1%8B%D2%9B#Kazakh",
+      "language": "kk"
+    },
+    "ui/libreoffice/c9c4ca6370b242f4": {
+      "component": "svx",
+      "context": "chinesedictionary|modify",
+      "korean": "수정(_M)",
+      "msgid": "_Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/gtk/f357a636d8d50424": {
+      "component": "po",
+      "context": "",
+      "korean": "연결됨",
+      "msgid": "Connected",
+      "roles": [
+        "연결됨"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt/example": {
+      "url": "https://en.wiktionary.org/wiki/example#English"
+    },
+    "ui/gtk/dc45e90c35588b8b": {
+      "component": "po",
+      "context": "",
+      "korean": "오류",
+      "msgid": "Error",
+      "roles": [
+        "오류"
+      ]
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "ui/gnome-builder/fc37207c12ba0519": {
+      "component": "po",
+      "context": "",
+      "korean": "웹",
+      "msgid": "Web",
+      "roles": [
+        "웹"
+      ]
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/gtk/0b99c5b0c00a3636": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "위치",
+      "msgid": "Position",
+      "roles": [
+        "위치"
+      ]
+    },
+    "ui/libreoffice/c2742fbd8c63866e": {
+      "component": "sfx2",
+      "context": "editdurationdialog|negative",
+      "korean": "음수(_N)",
+      "msgid": "_Negative",
+      "roles": [
+        "음수"
+      ]
+    },
+    "wikt/reason": {
+      "url": "https://en.wiktionary.org/wiki/reason#English"
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "wikt/data": {
+      "url": "https://en.wiktionary.org/wiki/data#English"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "ui/libreoffice/407d857343cd6c8e": {
+      "component": "dbaccess",
+      "context": "querypropertiesdialog|limit-label",
+      "korean": "제한:",
+      "msgid": "Limit:",
+      "roles": [
+        "제한"
+      ]
+    },
+    "ui/gnome-builder/4b263fde009f481f": {
+      "component": "po",
+      "context": "",
+      "korean": "주소 범위",
+      "msgid": "Address Range",
+      "roles": [
+        "주소범위"
+      ]
+    },
+    "ui/gnome-builder/9fdd8e72d6da9130": {
+      "component": "po",
+      "context": "",
+      "korean": "줄",
+      "msgid": "Line",
+      "roles": [
+        "줄"
+      ]
+    },
+    "ui/gtk/6ffda5fd75fe43e2": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "ui/libreoffice/9f9fa95c9ef33971": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_TRUE",
+      "korean": "참",
+      "msgid": "True",
+      "roles": [
+        "참"
+      ]
+    },
+    "ui/gtk/528cf8107333e52d": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "창",
+      "msgid": "Window",
+      "roles": [
+        "창"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "ui/libreoffice/d9b6bb85e0bebf57": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최대",
+      "msgid": "Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "wikt/minimum": {
+      "url": "https://en.wiktionary.org/wiki/minimum#English"
+    },
+    "wikt/compiler": {
+      "url": "https://en.wiktionary.org/wiki/compiler#English"
+    },
+    "ui/gnome-builder/e996a4f0adf18a4c": {
+      "component": "po",
+      "context": "",
+      "korean": "터미널",
+      "msgid": "Terminal",
+      "roles": [
+        "터미널"
+      ]
+    },
+    "ui/libreoffice/38d789ae55867e43": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_COMMUNICATION",
+      "korean": "통신",
+      "msgid": "Communication",
+      "roles": [
+        "통신"
+      ]
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "ui/gtk/c2bab480a2dd1121": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "ui/libreoffice/31cc81ab3ef514dc": {
+      "component": "svx",
+      "context": "functionmenu|sum",
+      "korean": "합",
+      "msgid": "Sum",
+      "roles": [
+        "합"
+      ]
+    },
+    "wikt/screen": {
+      "url": "https://en.wiktionary.org/wiki/screen#English"
+    },
+    "wd/Q355198": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q355198.json",
+      "revision": 2576862428
+    },
+    "ui/gnome-builder/1f1229ebc81258ef": {
+      "component": "po",
+      "context": "",
+      "korean": "환경",
+      "msgid": "Environment",
+      "roles": [
+        "환경"
+      ]
+    },
+    "wikt-native/Kazakh/айналу": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B0%D0%B9%D0%BD%D0%B0%D0%BB%D1%83#Kazakh",
+      "language": "kk"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_сөз",
+      "subject_role": "단어",
+      "attestation": [
+        "сөз",
+        "wikt-native/Kazakh",
+        {
+          "entry_language": "Kazakh",
+          "form": "*söŕ",
+          "language": "trk-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Kazakh/сөз": {
+          "url": "https://en.wiktionary.org/wiki/%D1%81%D3%A9%D0%B7#Kazakh",
+          "language": "kk"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Тіл",
+      "subject_role": "언어",
+      "attestation": [
+        "Тіл",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "kk",
+          "form": "*til",
+          "language": "trk-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

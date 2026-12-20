@@ -13,7 +13,7 @@ public final class 연결통신 {
         } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
         catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
     }
-    public static Socket 연결(String 주소, int 창구) throws 입출력예외 {
+    public static Socket Connecter(String 주소, int 창구) throws 입출력예외 {
         try { return new Socket(주소, 창구);
         } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
         catch (RuntimeException 오류) { throw 예외변환.실행(오류); }

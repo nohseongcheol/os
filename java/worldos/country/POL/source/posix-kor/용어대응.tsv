@@ -27,7 +27,7 @@ ntohl	urządzenie_zamówić_liczba_całkowita	FUNKCJA_WARTOŚĆ	32비트 값을 
 errno	numer_błędu	zmienna_WARTOŚĆ	실패한 C 호출의 양수 błąd INDEKS	errno.h
 fd	Plik_deskryptor	zmienna_WARTOŚĆ	Proces_WARTOŚĆ 안의 열린 대상을 식별하는 liczba_całkowita	Plik_We_Wy.c
 count	bajt_ILE_LICZB	zmienna_WARTOŚĆ	dane 전송량의 단위가 바이트임을 드러낸다	Plik_We_Wy.c
-offset	przesunąć_WARTOŚĆ_450fc799	zmienna_WARTOŚĆ	Project_korzeń 위치에 더할 Encoding_WARTOŚĆ 있는 거리	Plik_We_Wy.c
+offset	przesunąć_WARTOŚĆ_450fc799	zmienna_WARTOŚĆ	Project_korzeń 위치에 더할 Encoding_WARTOŚĆ 있는 dystans	Plik_We_Wy.c
 flags	otwarty_Ustawienia	zmienna_WARTOŚĆ	nazwa_pliku dostęp_wpis 방식과 Otwórz Akcja	Plik_We_Wy.c
 mode	udzielenie_pozwolenie	zmienna_WARTOŚĆ	generować 파일에 기록할 udzielenie_pozwolenie bit_WARTOŚĆ	Plik_We_Wy.c
 timeout	수신대기밀리초	zmienna_WARTOŚĆ	odbierać_WARTOŚĆ chwileczkę_WARTOŚĆ 시간의 단위를 명시한다	Plik_deskryptor_Menedżer.java

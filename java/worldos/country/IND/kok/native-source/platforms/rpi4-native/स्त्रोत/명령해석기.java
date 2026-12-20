@@ -7,7 +7,7 @@ public final class 명령해석기 {
     static boolean 앞줄;
     static void 원바이트(int मोल) { बोर्ड.직렬쓰기(मोल); }
     static int 줄읽기() { return रेग_संपादक.읽기(); }
-    static boolean 나누기(int आवाठ) {
+    static boolean भागाकार(int आवाठ) {
         int स्थिती = 0, 끝 = 0; टोकन_COUNT = 0;
         while (स्थिती < आवाठ) {
             while (स्थिती < आवाठ && (रेग[स्थिती] == 32 || रेग[स्थिती] == 9)) स्थिती++;
@@ -61,14 +61,14 @@ public final class 명령해석기 {
         int मेजप = पाथ(1); if (मेजप < 0) { चूक(मेजप); return; }
         संपादन_करचें_नांव_लांबाय = लांबाय_मोल[1];
         for (int लूप_INDEX = 0; लूप_INDEX < संपादन_करचें_नांव_लांबाय; लूप_INDEX++) संपादन_करचें_नांव[लूप_INDEX] = टोकन_मोल[시작점[1] + लूप_INDEX];
-        단말.बरोवचें("EDIT: फायल 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
+        단말.बरोवचें("EDIT: फायल 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(कमाल 16384바이트)\n");
         int आवाठ = 0;
         while (true) {
-            단말.बरोवचें("edit> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.बरोवचें("EDIT CANCELLED\n"); return; }
-            if (입력 == 1 && रेग[0] == '.') break;
-            if (입력 + 1 > 편집내용.length - आवाठ) { 단말.बरोवचें("EDIT CANCELLED: file too large\n"); return; }
-            for (int लूप_INDEX = 0; लूप_INDEX < 입력; लूप_INDEX++) 편집내용[आवाठ++] = रेग[लूप_INDEX];
+            단말.बरोवचें("edit> "); int आदान = 줄읽기();
+            if (आदान < 0) { 단말.बरोवचें("EDIT CANCELLED\n"); return; }
+            if (आदान == 1 && रेग[0] == '.') break;
+            if (आदान + 1 > 편집내용.length - आवाठ) { 단말.बरोवचें("EDIT CANCELLED: file too large\n"); return; }
+            for (int लूप_INDEX = 0; लूप_INDEX < आदान; लूप_INDEX++) 편집내용[आवाठ++] = रेग[लूप_INDEX];
             편집내용[आवाठ++] = 10;
         }
         मेमरी_फायली.पाथ_Start(संपादन_करचें_नांव_लांबाय);
@@ -103,11 +103,11 @@ public final class 명령해석기 {
         단말.बरोवचें("LOAD: 두 자리씩 십육진수를 입력하세요. .은 보존, Ctrl-C는 취소합니다\n");
         int आवाठ = 0;
         while (true) {
-            단말.बरोवचें("hex> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.बरोवचें("LOAD CANCELLED\n"); return; }
-            if (입력 == 1 && रेग[0] == '.') break;
+            단말.बरोवचें("hex> "); int आदान = 줄읽기();
+            if (आदान < 0) { 단말.बरोवचें("LOAD CANCELLED\n"); return; }
+            if (आदान == 1 && रेग[0] == '.') break;
             int 앞 = -1;
-            for (int लूप_INDEX = 0; लूप_INDEX < 입력; लूप_INDEX++) {
+            for (int लूप_INDEX = 0; लूप_INDEX < आदान; लूप_INDEX++) {
                 if (रेग[लूप_INDEX] == 32 || रेग[लूप_INDEX] == 9) continue;
                 int मोल = हॅक्स_मोल(रेग[लूप_INDEX]);
                 if (मोल < 0 || आवाठ >= 편집내용.length) { 단말.बरोवचें("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.बरोवचें("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.बरोवचें("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.बरोवचें("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.बरोवचें("모서리 + 왼쪽 버튼 ओडचें_मोल: टर्मिनल आवाठ बदलचें_मोल; terminal size: स्तंभ_मोल/ROW_मोल\n");
+        단말.बरोवचें("모서리 + दावे 버튼 ओडचें_मोल: टर्मिनल आवाठ बदलचें_मोल; terminal size: स्तंभ_मोल/ROW_मोल\n");
         단말.बरोवचें("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.बरोवचें("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.बरोवचें("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -287,7 +287,7 @@ public final class 명령해석기 {
         else if (같음(0, "false")) मेजप = 1;
         else if (같음(0, "history")) रेग_संपादक.शो_LOG();
         else if (같음(0, "exit")) {
-            if (शॅल_वाक्य_रचणूक.깊이 > 0) { मेजप = टोकन_COUNT == 1 ? शॅल_वाक्य_रचणूक.स्थिती_मोल_e10195a1 : शॅल_साधनां.अंक_मोल(1); if (मेजप < 0 || मेजप > 255) मेजप = 2; शॅल_वाक्य_रचणूक.स्क्रिप्ट_सोपोवचें = true; }
+            if (शॅल_वाक्य_रचणूक.खोलाय > 0) { मेजप = टोकन_COUNT == 1 ? शॅल_वाक्य_रचणूक.स्थिती_मोल_e10195a1 : शॅल_साधनां.अंक_मोल(1); if (मेजप < 0 || मेजप > 255) मेजप = 2; शॅल_वाक्य_रचणूक.स्क्रिप्ट_सोपोवचें = true; }
             else if (बोर्ड.टर्मिनल(2) != 0) टर्मिनल(true);
             else 단말.बरोवचें("Use Ctrl+A then X to stop QEMU.\n");
         }
@@ -332,7 +332,7 @@ public final class 명령해석기 {
         else if (같음(0, "samples")) { रास.तयार_करचें_9ce364fc(); 단말.बरोवचें("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
             int भास = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (टोकन_COUNT != 2 || भास < 0) 단말.बरोवचें("example java|c|python: 출력, फायल, 네트워크, 그래픽, Java Swing विंडो 예제\n");
+            if (टोकन_COUNT != 2 || भास < 0) 단말.बरोवचें("example java|c|python: 출력, फायल, 네트워크, 그래픽, Java Swing विंडो देख\n");
             else { int 처리값 = 예제꾸러미.स्थापणूक_मोल(भास); if (처리값 < 0) { चूक(처리값); if (처리값 == -28) 단말.बरोवचें("RAM full: remove unused files, then retry example\n"); } else 단말.बरोवचें("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {

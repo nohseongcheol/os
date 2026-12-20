@@ -79,12 +79,12 @@ public final class 실행파일적재기 {
         }
         List<karolo_Boleng> 구역들 = new ArrayList<karolo_Boleng>();
         for (int tshupane = 0; tshupane < 구역수; tshupane++) {
-            int 위치 = 구역표위치 + tshupane * karolo_tsenyo_lekanya;
-            int 종류 = go_lokolola_Palotlalo(tshedimosetso, 위치 + 4);
-            int folaga_Boleng = go_lokolola_Palotlalo(tshedimosetso, 위치 + 8);
-            int aterese = go_lokolola_Palotlalo(tshedimosetso, 위치 + 12);
-            int 파일위치 = go_lokolola_Palotlalo(tshedimosetso, 위치 + 16);
-            int lekanya = go_lokolola_Palotlalo(tshedimosetso, 위치 + 20);
+            int felo = 구역표위치 + tshupane * karolo_tsenyo_lekanya;
+            int 종류 = go_lokolola_Palotlalo(tshedimosetso, felo + 4);
+            int folaga_Boleng = go_lokolola_Palotlalo(tshedimosetso, felo + 8);
+            int aterese = go_lokolola_Palotlalo(tshedimosetso, felo + 12);
+            int 파일위치 = go_lokolola_Palotlalo(tshedimosetso, felo + 16);
+            int lekanya = go_lokolola_Palotlalo(tshedimosetso, felo + 20);
             if (lekanya < 0 || (종류 != 8 && ((long) 파일위치 + lekanya > tshedimosetso.length || 파일위치 < 0))) {
                 throw new IllegalArgumentException("ELF karolo_Boleng tshedimosetso 범위가 올바르지 않습니다.");
             }
@@ -93,20 +93,20 @@ public final class 실행파일적재기 {
         return new Setshwantsho(simolola_aterese, 구역들);
     }
 
-    private int go_lokolola_Palotlalo(byte[] tshedimosetso, int 위치) {
-        if (위치 < 0 || 위치 > tshedimosetso.length - 4) {
+    private int go_lokolola_Palotlalo(byte[] tshedimosetso, int felo) {
+        if (felo < 0 || felo > tshedimosetso.length - 4) {
             throw new IllegalArgumentException("ELF Palotlalo 범위를 벗어났습니다.");
         }
-        return (tshedimosetso[위치] & 0xff)
-                | ((tshedimosetso[위치 + 1] & 0xff) << 8)
-                | ((tshedimosetso[위치 + 2] & 0xff) << 16)
-                | ((tshedimosetso[위치 + 3] & 0xff) << 24);
+        return (tshedimosetso[felo] & 0xff)
+                | ((tshedimosetso[felo + 1] & 0xff) << 8)
+                | ((tshedimosetso[felo + 2] & 0xff) << 16)
+                | ((tshedimosetso[felo + 3] & 0xff) << 24);
     }
 
-    private int 짧은정수읽기(byte[] tshedimosetso, int 위치) {
-        if (위치 < 0 || 위치 > tshedimosetso.length - 2) {
+    private int 짧은정수읽기(byte[] tshedimosetso, int felo) {
+        if (felo < 0 || felo > tshedimosetso.length - 2) {
             throw new IllegalArgumentException("ELF 짧은 Palotlalo 범위를 벗어났습니다.");
         }
-        return (tshedimosetso[위치] & 0xff) | ((tshedimosetso[위치 + 1] & 0xff) << 8);
+        return (tshedimosetso[felo] & 0xff) | ((tshedimosetso[felo + 1] & 0xff) << 8);
     }
 }

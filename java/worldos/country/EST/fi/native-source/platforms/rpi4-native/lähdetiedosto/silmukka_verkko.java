@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 첫 네트워크 kerros_ARVO_e65604ef: 단일 ydin_ARVO 안의 IPv4/UDP 루프백 Siirrä_ARVO.
+/** 첫 netti kerros_ARVO_e65604ef: 단일 ydin_ARVO 안의 IPv4/UDP 루프백 Siirrä_ARVO.
  * ulkoinen_ARVO IP는 ENETUNREACH. Ethernet/IP 패킷 드라이버를 대신한다고 표시하지 않는다.
  * lopettaa_puhelu_piste 8개, 끝점당 datagrammi 4개, 전문당 512바이트. 모든 호출은 비차단이다.
  */
@@ -22,9 +22,9 @@ public final class silmukka_verkko {
     }
     static int 임시창구() {
         for (int 시도 = 0; 시도 < 16; 시도++) {
-            int 후보 = Seuraava_päätepiste++;
+            int kandidaatti = Seuraava_päätepiste++;
             if (Seuraava_päätepiste > 65535) Seuraava_päätepiste = 49152;
-            if (!겹침(후보)) return 후보;
+            if (!겹침(kandidaatti)) return kandidaatti;
         }
         return -98;
     }
@@ -63,7 +63,7 @@ public final class silmukka_verkko {
             if (TULOS < 0) return TULOS;
         }
         int kohde_ARVO = -1;
-        for (int 후보 = 0; 후보 < 8; 후보++) if (käyttö_ARVO[후보] != 0 && portti_ARVO[후보] == päätepiste_portin_numero) kohde_ARVO = 후보;
+        for (int kandidaatti = 0; kandidaatti < 8; kandidaatti++) if (käyttö_ARVO[kandidaatti] != 0 && portti_ARVO[kandidaatti] == päätepiste_portin_numero) kohde_ARVO = kandidaatti;
         if (kohde_ARVO < 0) return -111;
         if (kohde_LASKE[kohde_ARVO] == 4) return -11;
         int sijainti = kohde_ARVO * 4 + (etukamera_ARVO[kohde_ARVO] + kohde_LASKE[kohde_ARVO]) % 4;

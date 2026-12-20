@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int mover_cargo(int ÍNDICE, int 거리, int Project_raíz) {
+    public int mover_cargo(int ÍNDICE, int distancia, int Project_raíz) {
         서술자 introdución_VALOR = 서술자들.get(Integer.valueOf(ÍNDICE));
         if (introdución_VALOR == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = Fondo_VALOR + 거리;
+        int 새위치 = Fondo_VALOR + distancia;
         if (새위치 < 0) {
             return -22;
         }

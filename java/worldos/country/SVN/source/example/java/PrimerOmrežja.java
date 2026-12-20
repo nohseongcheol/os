@@ -16,9 +16,9 @@ public class PrimerOmrežja {
             Poveži.TIMEOUT(700);
             byte[] e_pošta = 문자.kodirati("JAVA TCP slovenščina\n");
             Poveži.Izpis().Pisanje(e_pošta);
-            vhodni_tok 입력 = Poveži.입력();
+            vhodni_tok Vnos = Poveži.Vnos();
             for (int 수 = 0; 수 < 문자.bajt_COUNT(e_pošta); 수++) {
-                검사.참인지(입력.Branje() == (e_pošta[수] & 255), "TCP odgovor 불일치");
+                검사.참인지(Vnos.Branje() == (e_pošta[수] & 255), "TCP odgovor 불일치");
             }
         } finally { Poveži.Zapri(); }
         datagram_Kanal končna_točka = datagram_Kanal.Odpri(0);

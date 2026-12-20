@@ -7,8 +7,8 @@ public final class Storan_peranti_hubungan {
         for (int INDEX = 0; INDEX < 4; INDEX++) peranti_VALUE.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int Jalan = peranti_VALUE.밀리초();
-        while (peranti_VALUE.밀리초() - Jalan < 500) {
+        int Jalan = peranti_VALUE.milisaat();
+        while (peranti_VALUE.milisaat() - Jalan < 500) {
             int status_VALUE = peranti_VALUE.입출력바이트읽기(0x1f7);
             if (status_VALUE == 0 || status_VALUE == 255) return -19;
             if ((status_VALUE & 128) == 0) {

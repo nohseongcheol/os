@@ -54,10 +54,10 @@ public final class Bobolokelo_sedirišwa_kgokaganya {
         sedirišwa_boleng.입출력바이트쓰기(0x1f7, 0xe7); 잠깐기다리기();
         return 준비기다리기(false);
     }
-    static int ripaganya_palotlalo(int 위치) {
-        return karolo_data[위치] | karolo_data[위치 + 1] << 8 | karolo_data[위치 + 2] << 16 | karolo_data[위치 + 3] << 24;
+    static int ripaganya_palotlalo(int Boemo) {
+        return karolo_data[Boemo] | karolo_data[Boemo + 1] << 8 | karolo_data[Boemo + 2] << 16 | karolo_data[Boemo + 3] << 24;
     }
-    static void ngwala_palotlalo_boleng(int 위치, int boleng) {
-        for (int lokela = 0; lokela < 4; lokela++) karolo_data[위치 + lokela] = (boleng >>> (lokela * 8)) & 255;
+    static void ngwala_palotlalo_boleng(int Boemo, int boleng) {
+        for (int lokela = 0; lokela < 4; lokela++) karolo_data[Boemo + lokela] = (boleng >>> (lokela * 8)) & 255;
     }
 }

@@ -5,7 +5,7 @@ import sys
 import tempfile
 import unittest
 
-컴파일러 = Path(__file__).resolve().parents[1] / '컴파일러.py'
+kompilator = Path(__file__).resolve().parents[1] / 'kompilator.py'
 
 
 class 네이티브시험(unittest.TestCase):
@@ -14,17 +14,17 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.Direktori_VALUE = Path(self.임시.name)
 
-    def bangun_sumber(self, kodeSumber, tambah_entri=None, 성공=True, target='linux', 내보냄=None):
+    def bangun_sumber(self, kodeSumber, tambah_entri=None, keberhasilan=True, target='linux', 내보냄=None):
         jalur_Daftar = []
         for Nama_2, Isi_VALUE in dict({'pengujian': kodeSumber}, **(tambah_entri or {})).items():
             jalur = self.Direktori_VALUE / (Nama_2 + '.java')
             jalur.write_text(Isi_VALUE, encoding='utf-8')
             jalur_Daftar.append(str(jalur))
-        perintah = [sys.executable, str(컴파일러), '--target', target, '--entry', 'pengujian.jalankan', '-o', str(self.Direktori_VALUE / 'native')]
+        perintah = [sys.executable, str(kompilator), '--target', target, '--entry', 'pengujian.jalankan', '-o', str(self.Direktori_VALUE / 'native')]
         if 내보냄 is not None: perintah += ['--export', 내보냄]
         hasil = subprocess.run(perintah + jalur_Daftar,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if keberhasilan:
             self.assertEqual(hasil.returncode, 0, hasil.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(hasil.returncode, 0)
@@ -42,7 +42,7 @@ class 네이티브시험(unittest.TestCase):
                        [str(jalur) for jalur in self.Direktori_VALUE.glob('*.java')], check=True, timeout=30)
         기대 = subprocess.run(['java', '-cp', str(self.Direktori_VALUE), 'host'], timeout=5).returncode
         aktual_data = self.실행결과()
-        self.assertGreaterEqual(aktual_data, 0, '신호로 종료됨 (샌드박스의 32비트 syscall 제한 여부 periksa)')
+        self.assertGreaterEqual(aktual_data, 0, '신호로 종료됨 (샌드박스의 32비트 syscall Batas 여부 periksa)')
         self.assertEqual(aktual_data, 기대)
 
     def test_정수연산과이동(self):
@@ -89,10 +89,10 @@ class 네이티브시험(unittest.TestCase):
     def test_정적필드와인수순서(self):
         self.자바대조('''public class pengujian {
             static int VALUE = 보조.초기값();
-            static int 계산(int 가, int SECOND_operand, int 다, int 라, int 마) {
+            static int hisab(int 가, int SECOND_operand, int 다, int 라, int 마) {
                 return 가 + SECOND_operand * 2 + 다 * 3 + 라 * 4 + 마 * 5;
             }
-            public static int jalankan() { return 계산(1, 2, 3, 4, VALUE) + 보조.Baca(); }
+            public static int jalankan() { return hisab(1, 2, 3, 4, VALUE) + 보조.Baca(); }
         }''', {'보조': '''public class 보조 {
             static int VALUE = 3;
             static int 초기값() { return ++VALUE; }
@@ -131,9 +131,9 @@ class 네이티브시험(unittest.TestCase):
 
     def test_wide지역변수(self):
         deklarasi_4f4f026b = '\n'.join('int VALUE{} = {};'.format(INDEX, INDEX) for INDEX in range(270))
-        덧셈 = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
+        penambahan = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
         self.자바대조('public class pengujian { public static int jalankan() {' + deklarasi_4f4f026b +
-                    'VALUE_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'VALUE269 += 300; return (' + penambahan + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for isi_VALUE_c6cb974f in 경우들:
             with self.subTest(isi_VALUE_c6cb974f=isi_VALUE_c6cb974f):
-                self.bangun_sumber('public class pengujian { ' + isi_VALUE_c6cb974f + ' }', 성공=False)
+                self.bangun_sumber('public class pengujian { ' + isi_VALUE_c6cb974f + ' }', keberhasilan=False)
 
     def test_실패시기존출력보존(self):
         keluaranTeks = self.Direktori_VALUE / 'native'
         keluaranTeks.write_bytes(b'original-output')
-        self.bangun_sumber('public class pengujian { public static int jalankan() { return missing; } }', 성공=False)
+        self.bangun_sumber('public class pengujian { public static int jalankan() { return missing; } }', keberhasilan=False)
         self.assertEqual(keluaranTeks.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.Direktori_VALUE / 'native')]))
         # ruang_pengguna ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.bangun_sumber('public class pengujian { public static int jalankan() { return Ponsel_VALUE.포트읽기(1); } }',
-                    {'Ponsel_VALUE': 'public class Ponsel_VALUE { public static native int 포트읽기(int VALUE); }'}, 성공=False, target='user')
+                    {'Ponsel_VALUE': 'public class Ponsel_VALUE { public static native int 포트읽기(int VALUE); }'}, keberhasilan=False, target='user')
 
     def test_내보내기검증(self):
         kodeSumber = 'public class pengujian { public static int jalankan() { return 0; } static int 호출(int VALUE) { return VALUE; } }'
         self.bangun_sumber(kodeSumber, target='kernel', 내보냄='kernel_dispatch=pengujian.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.Direktori_VALUE / 'native')]))
-        self.bangun_sumber(kodeSumber, 성공=False, 내보냄='bad;name=pengujian.호출')
-        self.bangun_sumber(kodeSumber, 성공=False, 내보냄='missing=pengujian.없음')
+        self.bangun_sumber(kodeSumber, keberhasilan=False, 내보냄='bad;name=pengujian.호출')
+        self.bangun_sumber(kodeSumber, keberhasilan=False, 내보냄='missing=pengujian.없음')
 
 
 if __name__ == '__main__':

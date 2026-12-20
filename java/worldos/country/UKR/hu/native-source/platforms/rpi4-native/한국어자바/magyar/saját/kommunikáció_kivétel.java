@@ -4,6 +4,6 @@ package magyar.saját;
 /** 한국어로 bevallás·던지기·잡기를 할 szám 있는 kommunikáció_kivétel. */
 public class kommunikáció_kivétel extends I_O_kivétel {
     public kommunikáció_kivétel() { super(); }
-    public kommunikáció_kivétel(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public kommunikáció_kivétel(String Leírás) { super(Leírás); }
+    public String Leírás() { return getMessage(); }
 }

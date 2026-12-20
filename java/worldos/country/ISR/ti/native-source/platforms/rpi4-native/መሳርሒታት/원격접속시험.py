@@ -117,10 +117,10 @@ def ኣኺድ():
                 ምሩጽ_ዋጋ.close()
                 if ንተጠቃሚ_ቀሊል_ክፍለ_ግዘ.poll() is None:ንተጠቃሚ_ቀሊል_ክፍለ_ግዘ.kill();ንተጠቃሚ_ቀሊል_ክፍለ_ግዘ.wait()
             ጸብጻብ_ዋጋ['checks'].append('SSH interactive terminal request, command, Ctrl-D disconnect')
-            def 정확히(ኣላግብ, 수):
+            def 정확히(ኣላግብ, ቁጽሪ):
                 ሓበሬታ=bytearray()
-                while len(ሓበሬታ)<수:
-                    덩이=ኣላግብ.recv(수-len(ሓበሬታ))
+                while len(ሓበሬታ)<ቁጽሪ:
+                    덩이=ኣላግብ.recv(ቁጽሪ-len(ሓበሬታ))
                     if not 덩이: raise AssertionError('RFB EOF')
                     ሓበሬታ.extend(덩이)
                 return bytes(ሓበሬታ)
@@ -130,7 +130,7 @@ def ኣኺድ():
                 ኣላግብ.sendall(b'RFB 003.008\n');assert 정확히(ኣላግብ,2)==b'\x01\x02'
                 ኣላግብ.sendall(b'\x02');ፈተና_ዋጋ=정확히(ኣላግብ,16)
                 입력암호=መሕለፊ_ቃል_ዋጋ.encode('ascii')[:8].ljust(8, b'\0')
-                열쇠=bytes(int('{:08b}'.format(수)[::-1],2) for 수 in 입력암호)
+                열쇠=bytes(int('{:08b}'.format(ቁጽሪ)[::-1],2) for ቁጽሪ in 입력암호)
                 ኣላግብ.sendall(DES.new(열쇠,DES.MODE_ECB).encrypt(ፈተና_ዋጋ))
                 ደረጃ_ዋጋ=struct.unpack('!I',정확히(ኣላግብ,4))[0]
                 return ኣላግብ,ደረጃ_ዋጋ
@@ -142,19 +142,19 @@ def ኣኺድ():
                 ኣላግብ.sendall(b'\x01');초기=정확히(ኣላግብ,24);너비,높이=struct.unpack('!HH',초기[:4]);ሽም=정확히(ኣላግብ,struct.unpack('!I',초기[20:24])[0])
                 assert (너비,높이)==(640,480) and b'jkoros native'==ሽም
                 def 화면(증분=0):
-                    ኣላግብ.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(ኣላግብ,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    ኣላግብ.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(ኣላግብ,4);ቁጽሪ=struct.unpack('!H',머리[2:])[0];합계=0
                     ስእሊ_ዋጋ=bytearray(너비*높이*4)
-                    for _ in range(수):
+                    for _ in range(ቁጽሪ):
                         가로좌표,세로좌표,영역너비,영역높이,ሜላ_ኹነት=struct.unpack('!HHHHi',정확히(ኣላግብ,12));assert ሜላ_ኹነት==0 and 가로좌표+영역너비<=너비 and 세로좌표+영역높이<=높이
                         ንጣብ=정확히(ኣላግብ,영역너비*영역높이*4);합계+=len(ንጣብ)
                         for መስመር in range(영역높이):ስእሊ_ዋጋ[((세로좌표+መስመር)*너비+가로좌표)*4:((세로좌표+መስመር)*너비+가로좌표+영역너비)*4]=ንጣብ[መስመር*영역너비*4:(መስመር+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
                         Image.frombytes('RGB',(너비,높이),bytes(ስእሊ_ዋጋ),'raw','BGRX').save(str(출력/'native-vnc.png'))
-                    return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                    return ቁጽሪ,합계
+                ቁጽሪ,합계=화면();assert ቁጽሪ>0 and 합계==너비*높이*4
                 ጸብጻብ_ዋጋ['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                ቁጽሪ,합계=화면(1);assert 합계<너비*높이*4
                 ጸብጻብ_ዋጋ['checks'].append('RFB incremental update')
                 처음=len(ምዝጉብ_ሪጋ)
                 for ፊደል_ዋጋ in 'echo VNC_NATIVE_PASS\r':

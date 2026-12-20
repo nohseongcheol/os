@@ -22,10 +22,10 @@ def Buat_jarak_jauh(Tugas_akar, 번역기, Arsip_alat, Konfigurasi, Jalankan_per
     argumen = Konfigurasi + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', Tugas_akar / 'jarak_jauh_VALUE', '-I', keluaranTeks, '-I', aman_shell,
                     '-I', sandi_VALUE / 'inc', '-I', sandi_VALUE / 'src', '-isystem', '/usr/include/newlib']
-    def ikat_peserta(Nama_2, jalur_Daftar, 접두):
+    def ikat_peserta(Nama_2, jalur_Daftar, Prefiks):
         목적들 = []
         for jalur in jalur_Daftar:
-            tujuan_VALUE = keluaranTeks / (접두 + jalur.stem + '.o')
+            tujuan_VALUE = keluaranTeks / (Prefiks + jalur.stem + '.o')
             Jalankan_perintah([번역기] + argumen + ['-c', jalur, '-o', tujuan_VALUE])
             목적들.append(tujuan_VALUE)
         with tempfile.TemporaryDirectory(dir=str(keluaranTeks)) as 임시:

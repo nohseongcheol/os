@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 নিষ্পাদন_আদেশ, বিফলতা_মান/সম্পদ_মান 경계 시험."""
+"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 নিষ্পাদন_আদেশ, বিফলতা_মান/সম্পদ_মান সীমানা 시험."""
 import argparse
 import hashlib
 import json
@@ -258,7 +258,7 @@ def 적재시험():
 if __name__ == '__main__':
     পাৰ্ছ_কৰক_মান = argparse.ArgumentParser()
     পাৰ্ছ_কৰক_মান.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
-    인수 = পাৰ্ছ_কৰক_মান.parse_args()
-    পৰিমাপ = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
+    তৰ্কসমূহ = পাৰ্ছ_কৰক_মান.parse_args()
+    পৰিমাপ = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if তৰ্কসমূহ.boot == 'both' else (তৰ্কসমূহ.boot,))}
     পৰিমাপ['import'] = 적재시험()
     (অৱস্থান / 'build/자바시험.json').write_text(json.dumps(পৰিমাপ, ensure_ascii=False, indent=2) + '\n')

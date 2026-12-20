@@ -9,7 +9,7 @@ import Íslenska.eigin.실행할일;
 import Íslenska.eigin.동작받이;
 import Íslenska.eigin.동작알림;
 
-/** eigin 커널의 Swing Gluggi: Íslenska 입력 → hnappur → LESTUMIG_eb81d7d9 Texti uppfæra. */
+/** eigin 커널의 Swing Gluggi: Íslenska Inntak → hnappur → LESTUMIG_eb81d7d9 Texti uppfæra. */
 public class Gluggadæmi implements 실행할일, 동작받이 {
     private Gluggi 인사창;
     private SMS_reitur heiti_reitur;
@@ -26,7 +26,7 @@ public class Gluggadæmi implements 실행할일, 동작받이 {
         인사창.bæta_við_eining(인사말);
         인사창.bæta_við_eining(new Skýring("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.sýna_gluggi();
-        úttak.skrifa_lína("GUI 예제 Undirbúa: Gluggadæmi");
+        úttak.skrifa_lína("GUI Dæmi Undirbúa: Gluggadæmi");
     }
 
     public void 인사하기() {

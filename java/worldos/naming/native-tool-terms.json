@@ -1,0 +1,1543 @@
+{
+  "attribution": "Community translators listed in @metadata.authors in each catalog at the cited release.",
+  "catalogs": {
+    "languages/i18n": {
+      "도구": "toolbox",
+      "취소": "cancel",
+      "파일명": "filename"
+    }
+  },
+  "languages": {
+    "ab": {
+      "도구": "Амаругақәа",
+      "취소": "Мап ацәкра",
+      "파일명": "Афаил ахьӡ"
+    },
+    "ace": {
+      "도구": "Alat",
+      "취소": "Pubateue",
+      "파일명": "Nan beureukah"
+    },
+    "af": {
+      "도구": "Gereedskap",
+      "취소": "Kanselleer",
+      "파일명": "Lêernaam"
+    },
+    "aln": {
+      "도구": "Veglat",
+      "취소": "Harroje"
+    },
+    "alt": {
+      "도구": "Јепселдер",
+      "취소": "Токтодыш",
+      "파일명": "Файлдыҥ ады"
+    },
+    "am": {
+      "도구": "መሣሪያዎች",
+      "취소": "ሰርዝ",
+      "파일명": "የፋይል ስም"
+    },
+    "an": {
+      "도구": "Ferramientas",
+      "취소": "Cancelar",
+      "파일명": "Nombre d'o fichero"
+    },
+    "ann": {
+      "도구": "Nroon̄",
+      "취소": "Gwak"
+    },
+    "apc": {
+      "도구": "أدوات",
+      "취소": "لغي"
+    },
+    "ar": {
+      "도구": "أدوات",
+      "취소": "إلغاء",
+      "파일명": "اسم الملف"
+    },
+    "arn": {
+      "도구": "Küdawpeyüm",
+      "취소": "Katrüntun"
+    },
+    "arq": {
+      "도구": "ادَوات",
+      "취소": "انيلي"
+    },
+    "ary": {
+      "도구": "أدوات",
+      "취소": "لغي",
+      "파일명": "سميت لفيشي"
+    },
+    "arz": {
+      "도구": "علبة العده",
+      "취소": "كانسل",
+      "파일명": "اسم الملف"
+    },
+    "as": {
+      "도구": "সঁজুলিসমূহ",
+      "취소": "বাতিল কৰক",
+      "파일명": "ফাইলনাম"
+    },
+    "ast": {
+      "도구": "Ferramientes",
+      "취소": "Zarrar",
+      "파일명": "Nome del ficheru"
+    },
+    "atj": {
+      "도구": "Irapitcitcikan",
+      "취소": "Ponipata"
+    },
+    "av": {
+      "도구": "ТӀагӀалаби",
+      "취소": "НахъчӀвазе"
+    },
+    "awa": {
+      "도구": "औजार कय बक्सा",
+      "취소": "रद्द करा जाय",
+      "파일명": "फ़ाइल कय नाँव"
+    },
+    "ay": {
+      "취소": "Jan saña"
+    },
+    "az": {
+      "도구": "Alətlər",
+      "취소": "İmtina",
+      "파일명": "Fayl adı"
+    },
+    "ba": {
+      "도구": "Ҡоралдар",
+      "취소": "Кире алырға",
+      "파일명": "Файл исеме"
+    },
+    "ban": {
+      "도구": "Piranti",
+      "취소": "Wangdé",
+      "파일명": "Aran berkas"
+    },
+    "bar": {
+      "도구": "Werkzeig",
+      "취소": "Obbrecha",
+      "파일명": "Daateinåm"
+    },
+    "bci": {
+      "도구": "Liké moun",
+      "취소": "Nan yé i koun",
+      "파일명": "Floua douman"
+    },
+    "be": {
+      "도구": "Інструменты",
+      "취소": "Скасаваць",
+      "파일명": "Назва файла"
+    },
+    "bew": {
+      "도구": "Peranti",
+      "취소": "Urungin",
+      "파일명": "Nama gepokan"
+    },
+    "bg": {
+      "도구": "Инструменти",
+      "취소": "Отказ",
+      "파일명": "Име на файл"
+    },
+    "bgc": {
+      "도구": "औजार",
+      "취소": "रद्द कर लेवें"
+    },
+    "bgn": {
+      "도구": "وسایللان",
+      "취소": "کنسیل",
+      "파일명": "فایلئ نام"
+    },
+    "bho": {
+      "도구": "औजार",
+      "취소": "कैंसिल",
+      "파일명": "फाइलनाँव"
+    },
+    "bjn": {
+      "도구": "Pakakas",
+      "취소": "Pasah",
+      "파일명": "Ngaran barakas"
+    },
+    "bm": {
+      "도구": "Minanw",
+      "취소": "A bali"
+    },
+    "bn": {
+      "도구": "সরঞ্জাম",
+      "취소": "বাতিল",
+      "파일명": "ফাইলের নাম"
+    },
+    "bo": {
+      "도구": "ལག་ཆའི་སྒམ།",
+      "취소": "རྩིས་མེད།",
+      "파일명": "ཡིག་ཆའི་མིང་།"
+    },
+    "bpy": {
+      "도구": "আতিয়ার",
+      "취소": "বাতিল করেদে",
+      "파일명": "ফাইলর নাঙ"
+    },
+    "bqi": {
+      "도구": "ٱڤزارٱل",
+      "취소": "ٱنجومشیڤستن",
+      "파일명": "نوم جانیا"
+    },
+    "br": {
+      "도구": "Ostilhoù",
+      "취소": "Nullañ",
+      "파일명": "Anv ar restr"
+    },
+    "brh": {
+      "도구": "Aozár ák",
+      "취소": "Paşomán"
+    },
+    "bs": {
+      "도구": "Alati",
+      "취소": "Otkaži",
+      "파일명": "Ime datoteke"
+    },
+    "bto": {
+      "도구": "Mga gamit",
+      "취소": "Galinon"
+    },
+    "bug": {
+      "도구": "Pakkakkasaq",
+      "취소": "Déqnajaji"
+    },
+    "ca": {
+      "도구": "Eines",
+      "취소": "Cancel·la",
+      "파일명": "Nom de fitxer"
+    },
+    "ccp": {
+      "도구": "𑄦𑄌𑄴𑄖𑄬𑄢𑄚𑄨",
+      "취소": "𑄝𑄖𑄴 𑄘𑄬"
+    },
+    "ce": {
+      "도구": "ГӀирсаш",
+      "취소": "Йухайаккха",
+      "파일명": "Файлан цӀе"
+    },
+    "ceb": {
+      "도구": "Galamiton",
+      "취소": "I-way bili"
+    },
+    "ch": {
+      "도구": "Kåhon ramienta",
+      "취소": "Kansela"
+    },
+    "chr": {
+      "도구": "ᎪᎱᏍᏗ ᎬᏔᏂᏓᏍᏗ ᎧᏁᏌᎢ",
+      "취소": "ᎠᏎᏒᏗ"
+    },
+    "ckb": {
+      "도구": "ئامرازەکان",
+      "취소": "ھەڵوەشاندنەوە",
+      "파일명": "ناوی پەڕگە"
+    },
+    "co": {
+      "도구": "Arnesi",
+      "취소": "Annullà",
+      "파일명": "Nome di u schedariu"
+    },
+    "cop": {
+      "도구": "Ϩⲁⲛⲥⲉⲑⲃⲁⲓⲟⲩ",
+      "취소": "Ⲕⲱⲣϥ"
+    },
+    "cps": {
+      "도구": "Mga galamiton",
+      "취소": "Kanselahon"
+    },
+    "cs": {
+      "도구": "Nástroje",
+      "취소": "Storno",
+      "파일명": "Soubor"
+    },
+    "csb": {
+      "도구": "Nôrzãdza",
+      "취소": "Anulëje",
+      "파일명": "Miono lopka"
+    },
+    "cu": {
+      "도구": "орѫдиꙗ",
+      "취소": "отъмѣтаниѥ",
+      "파일명": "дѣла имѧ"
+    },
+    "cv": {
+      "도구": "Хатĕрсем",
+      "취소": "Çырмасăр хăвар",
+      "파일명": "Файл ячĕ"
+    },
+    "cy": {
+      "도구": "Offer",
+      "취소": "Canslo",
+      "파일명": "Enw'r ffeil"
+    },
+    "da": {
+      "도구": "Værktøjer",
+      "취소": "Afbryd",
+      "파일명": "Filnavn"
+    },
+    "de": {
+      "도구": "Werkzeuge",
+      "취소": "Abbrechen",
+      "파일명": "Dateiname"
+    },
+    "dsb": {
+      "도구": "Rědy",
+      "취소": "Pśetergnuś",
+      "파일명": "Mě dataje"
+    },
+    "dtp": {
+      "도구": "Kakamot",
+      "취소": "Kinsilo'",
+      "파일명": "Ngaran fail"
+    },
+    "dty": {
+      "도구": "औजारअन",
+      "취소": "रद्द"
+    },
+    "dua": {
+      "도구": "Belongisan",
+      "취소": "Ɓáŋga"
+    },
+    "dv": {
+      "도구": "ސާމާނު",
+      "취소": "މަންސޫހު"
+    },
+    "dz": {
+      "도구": "ལག་ཆས་ཚུ་",
+      "취소": "ཆ་མེད་གཏང་།"
+    },
+    "ee": {
+      "도구": "Dɔwɔnuwo",
+      "취소": "Tasii"
+    },
+    "efi": {
+      "도구": "N̄kpọ utom",
+      "취소": "Kpọñ"
+    },
+    "egl": {
+      "도구": "Strumèint",
+      "취소": "Scanşèla",
+      "파일명": "Nòm dal file"
+    },
+    "el": {
+      "도구": "Εργαλεία",
+      "취소": "Ακύρωση",
+      "파일명": "Όνομα αρχείου"
+    },
+    "eo": {
+      "도구": "Iloj",
+      "취소": "Nuligi",
+      "파일명": "Dosiernomo"
+    },
+    "es": {
+      "도구": "Herramientas",
+      "취소": "Cancelar",
+      "파일명": "Nombre del archivo"
+    },
+    "et": {
+      "도구": "Tööriistad",
+      "취소": "Loobu",
+      "파일명": "Faili nimi"
+    },
+    "eu": {
+      "도구": "Tresnak",
+      "취소": "Utzi",
+      "파일명": "Fitxategi izena"
+    },
+    "ext": {
+      "도구": "Herramientas",
+      "취소": "Suspendel",
+      "파일명": "Nombri el archivu"
+    },
+    "fa": {
+      "도구": "ابزارها",
+      "취소": "لغو",
+      "파일명": "نام پرونده"
+    },
+    "ff": {
+      "도구": "Kuuruɗum",
+      "취소": "Haaytu"
+    },
+    "fi": {
+      "도구": "Työkalut",
+      "취소": "Peruuta",
+      "파일명": "Tiedoston nimi:"
+    },
+    "fit": {
+      "도구": "Työneuvot",
+      "취소": "Lopeta",
+      "파일명": "Fiilinimi"
+    },
+    "fj": {
+      "도구": "Iyaya",
+      "취소": "Sasamaki"
+    },
+    "fo": {
+      "도구": "Tól",
+      "취소": "Ógilda",
+      "파일명": "Fílunavn"
+    },
+    "fon": {
+      "도구": "Azɔwanú",
+      "취소": "Lɛ̌kɔ"
+    },
+    "fr": {
+      "도구": "Outils",
+      "취소": "Annuler",
+      "파일명": "Nom du fichier"
+    },
+    "frc": {
+      "도구": "Outils",
+      "취소": "Annuler",
+      "파일명": "Nom du fichier"
+    },
+    "frp": {
+      "도구": "Outils",
+      "취소": "Anular",
+      "파일명": "Nom du fichiér"
+    },
+    "frr": {
+      "도구": "Werktjüügen",
+      "취소": "Ufbreeg",
+      "파일명": "Dateinööm"
+    },
+    "fur": {
+      "도구": "imprescj",
+      "취소": "Scancele",
+      "파일명": "Non dal file"
+    },
+    "fvr": {
+      "도구": "Táárí'ŋ ótá",
+      "취소": "Báásjáa"
+    },
+    "fy": {
+      "도구": "Ark",
+      "취소": "Annulearje",
+      "파일명": "Bestânsnamme"
+    },
+    "ga": {
+      "도구": "Uirlisí",
+      "취소": "Cealaigh",
+      "파일명": "Comhadainm"
+    },
+    "gaa": {
+      "도구": "Nitsumɔ nibii",
+      "취소": "Foo mli"
+    },
+    "gag": {
+      "도구": "İnstrumentlär",
+      "취소": "Ret"
+    },
+    "gcr": {
+      "도구": "Zouti",
+      "취소": "Annilé"
+    },
+    "gd": {
+      "도구": "Innealan",
+      "취소": "Sguir dheth",
+      "파일명": "Ainm-faidhle"
+    },
+    "gl": {
+      "도구": "Ferramentas",
+      "취소": "Cancelar",
+      "파일명": "Nome do ficheiro"
+    },
+    "glk": {
+      "도구": "أبزارؤن",
+      "취소": "لغو"
+    },
+    "gn": {
+      "도구": "Tembiporu",
+      "취소": "Mbotove",
+      "파일명": "Téra jehai'aty"
+    },
+    "gor": {
+      "도구": "Pilākasi",
+      "취소": "Batali"
+    },
+    "grc": {
+      "도구": "Ἔργαλεῖα",
+      "취소": "Ἀκυροῦν",
+      "파일명": "Ὄνομα ἀρχείου"
+    },
+    "gsw": {
+      "도구": "Wärchzyyg",
+      "취소": "Abbräche",
+      "파일명": "Dateiname"
+    },
+    "gu": {
+      "도구": "સાધનો",
+      "취소": "રદ કરો",
+      "파일명": "ફાઇલ નામ"
+    },
+    "guc": {
+      "도구": "A’yataayaapala",
+      "취소": "Oo'ulawaa"
+    },
+    "gur": {
+      "도구": "Lɔgerɔ",
+      "취소": "Gu basɛ"
+    },
+    "gv": {
+      "도구": "Kishtey greie",
+      "취소": "Doll magh",
+      "파일명": "Ennym y choadan"
+    },
+    "ha": {
+      "도구": "Akwatin kayan aiki",
+      "취소": "Soke"
+    },
+    "hak_Hant": {
+      "파일명": "文件名"
+    },
+    "haw": {
+      "도구": "Hāmeʻa",
+      "취소": "Ho‘ōki",
+      "파일명": "Inoa waihona"
+    },
+    "he": {
+      "도구": "כלים",
+      "취소": "ביטול",
+      "파일명": "שם הקובץ"
+    },
+    "hi": {
+      "도구": "उपकरण",
+      "취소": "रद्द करें",
+      "파일명": "फ़ाइल का नाम"
+    },
+    "hil": {
+      "도구": "Mga Galamiton",
+      "취소": "Kanselahon",
+      "파일명": "Ngalan sang file"
+    },
+    "hno": {
+      "도구": "رچاݨی",
+      "취소": "رد کرو",
+      "파일명": "فائل دا ناں"
+    },
+    "hr": {
+      "도구": "Pomagala",
+      "취소": "Odustani",
+      "파일명": "Ime datoteke"
+    },
+    "hsb": {
+      "도구": "Nastroje",
+      "취소": "Přetorhnyć",
+      "파일명": "Mjeno dataje"
+    },
+    "hsn": {
+      "도구": "工具",
+      "취소": "退噶"
+    },
+    "ht": {
+      "도구": "Bwat zouti",
+      "취소": "Anile"
+    },
+    "hu": {
+      "도구": "Eszközök",
+      "취소": "Mégse",
+      "파일명": "Fájlnév"
+    },
+    "hy": {
+      "도구": "Գործիքներ",
+      "취소": "Չեղարկել",
+      "파일명": "Նիշքի անվանում"
+    },
+    "ia": {
+      "도구": "Instrumentos",
+      "취소": "Cancellar",
+      "파일명": "Nomine del file"
+    },
+    "iba": {
+      "도구": "Perengka",
+      "취소": "Kinsil"
+    },
+    "ibb": {
+      "도구": "Mkpo utom",
+      "취소": "Kpọñ"
+    },
+    "id": {
+      "도구": "Perkakas",
+      "취소": "Batalkan",
+      "파일명": "Nama berkas"
+    },
+    "ie": {
+      "도구": "Utensiles",
+      "취소": "Anullar",
+      "파일명": "File-nómine"
+    },
+    "ig": {
+      "도구": "Ngwaọrụ",
+      "취소": "Hapụ̀",
+      "파일명": "Áhà usòrò"
+    },
+    "ilo": {
+      "도구": "Ramramit",
+      "취소": "Ukasen",
+      "파일명": "Nagan ti papeles"
+    },
+    "inh": {
+      "도구": "Кечалаш",
+      "취소": "Юхадаккха",
+      "파일명": "Файла цӀи"
+    },
+    "io": {
+      "도구": "Utensili",
+      "취소": "Anular",
+      "파일명": "Arkivo-nomo"
+    },
+    "is": {
+      "도구": "Verkfæri",
+      "취소": "Hætta við",
+      "파일명": "Skráarheiti"
+    },
+    "it": {
+      "도구": "Strumenti",
+      "취소": "Annulla",
+      "파일명": "Nome del file"
+    },
+    "ja": {
+      "도구": "ツール",
+      "취소": "キャンセル",
+      "파일명": "ファイル名"
+    },
+    "jam": {
+      "도구": "Special function",
+      "취소": "Kiansl"
+    },
+    "jbo": {
+      "도구": "tutci",
+      "취소": "sisti"
+    },
+    "jut": {
+      "도구": "Wærktya",
+      "취소": "Åbryd"
+    },
+    "jv": {
+      "도구": "Piranti",
+      "취소": "Wurung",
+      "파일명": "Aran berkas"
+    },
+    "ka": {
+      "도구": "ხელსაწყოები",
+      "취소": "გაუქმება",
+      "파일명": "ფაილის სახელი"
+    },
+    "kaa": {
+      "도구": "Ásbaplar",
+      "취소": "Biykar etiw",
+      "파일명": "Fayl atı"
+    },
+    "kab": {
+      "도구": "Ifecka",
+      "취소": "Semmet",
+      "파일명": "Isem n ufaylu"
+    },
+    "kcg": {
+      "도구": "Nkyangta̱m",
+      "취소": "Lyang",
+      "파일명": "A̱lyoot-fail"
+    },
+    "kea": {
+      "도구": "Feramentas",
+      "취소": "Kansela"
+    },
+    "kg": {
+      "도구": "Bisadilu",
+      "취소": "Katula"
+    },
+    "kge": {
+      "도구": "Pakakas",
+      "취소": "Urung",
+      "파일명": "Golar berkas"
+    },
+    "khw": {
+      "도구": "ٹول بکس",
+      "취소": "کھینسل",
+      "파일명": "فایلو نام"
+    },
+    "kiu": {
+      "도구": "Haceti",
+      "취소": "Bıtexelne",
+      "파일명": "Namê dosya"
+    },
+    "kk_Arab": {
+      "도구": "قۇرالدار",
+      "취소": "بولدىرماۋ",
+      "파일명": "فايل اتاۋى"
+    },
+    "kl": {
+      "도구": "Atortut",
+      "취소": "Unitsiguk"
+    },
+    "km": {
+      "도구": "​ឧបករណ៍",
+      "취소": "បោះបង់",
+      "파일명": "ឈ្មោះឯកសារ"
+    },
+    "kn": {
+      "도구": "ಉಪಕರಣಗಳು",
+      "취소": "ರದ್ದುಮಾಡು",
+      "파일명": "ಕಡತದ ಹೆಸರು"
+    },
+    "ko": {
+      "도구": "도구",
+      "취소": "취소",
+      "파일명": "파일 이름"
+    },
+    "koi": {
+      "도구": "Инструменттэз",
+      "취소": "Дугдӧтны",
+      "파일명": "Файл ним"
+    },
+    "krc": {
+      "도구": "Адырла",
+      "취소": "Ызына ал",
+      "파일명": "Файлны аты"
+    },
+    "kri": {
+      "도구": "Tuldɛm",
+      "취소": "Kansul"
+    },
+    "krj": {
+      "도구": "Pambulig",
+      "취소": "Kanselar"
+    },
+    "krl": {
+      "도구": "Ruatokalut",
+      "취소": "Keškeytä"
+    },
+    "ks": {
+      "도구": "اَوزار",
+      "취소": "مَنسوٗخ",
+      "파일명": "فَیِل ناو"
+    },
+    "ksh": {
+      "도구": "Wärkzüsch",
+      "취소": "Stopp! Avbreche!",
+      "파일명": "Dä Nahme vun dä Dattei"
+    },
+    "kum": {
+      "도구": "Къураллар",
+      "취소": "Гери этмек",
+      "파일명": "Сапламны аты"
+    },
+    "kv": {
+      "도구": "Инструментъяс",
+      "취소": "Дугӧдны",
+      "파일명": "Файл ним"
+    },
+    "kw": {
+      "도구": "Toulys",
+      "취소": "Hedhi",
+      "파일명": "Hanow an restren"
+    },
+    "ky": {
+      "도구": "Куралдар",
+      "취소": "Жокко чыгаруу",
+      "파일명": "Файл аталышы"
+    },
+    "la": {
+      "도구": "Instrumenta",
+      "취소": "Abrogare",
+      "파일명": "Nomen fasciculi"
+    },
+    "lad": {
+      "도구": "Aparates",
+      "취소": "Anular",
+      "파일명": "Nombre de archivo"
+    },
+    "lb": {
+      "도구": "Geschierkëscht",
+      "취소": "Ofbriechen",
+      "파일명": "Numm vum Fichier"
+    },
+    "lbe": {
+      "도구": "Ярагъ",
+      "취소": "Дукьан дан"
+    },
+    "lez": {
+      "도구": "Алатар",
+      "취소": "Гьич авун",
+      "파일명": "Файлдин тIвар"
+    },
+    "lg": {
+      "도구": "Ebikozesebwa",
+      "취소": "Biveeko"
+    },
+    "li": {
+      "도구": "Gereidsjapskis",
+      "취소": "Aafbraeke",
+      "파일명": "Besjtandsnaom"
+    },
+    "lij": {
+      "도구": "Struménti",
+      "취소": "Scancélla",
+      "파일명": "Nómme do file"
+    },
+    "ljp": {
+      "도구": "Pekakas",
+      "취소": "Urung"
+    },
+    "lki": {
+      "도구": "ابزارەل",
+      "취소": "ئآهووسانن/لغو",
+      "파일명": "نام پرونده"
+    },
+    "lld": {
+      "도구": "Strumënc",
+      "취소": "Scancelea"
+    },
+    "lmo": {
+      "도구": "Istrument",
+      "취소": "Lassa perder",
+      "파일명": "Nom de l'archivi"
+    },
+    "ln": {
+      "도구": "Bisáleli",
+      "취소": "Kozóngela"
+    },
+    "lo": {
+      "도구": "ເຄື່ອງມື",
+      "취소": "ຍົກເລີກ"
+    },
+    "loz": {
+      "도구": "Sisebelisoni",
+      "취소": "Ngambu",
+      "파일명": "Imegi"
+    },
+    "lrc": {
+      "도구": "ٱڤزارؽا",
+      "취소": "ٱنجوم شیڤسن",
+      "파일명": "نوم جانیا"
+    },
+    "lt": {
+      "도구": "Įrankiai",
+      "취소": "Atšaukti",
+      "파일명": "Failo vardas"
+    },
+    "ltg": {
+      "도구": "Reiki",
+      "취소": "Atsaukt"
+    },
+    "lua": {
+      "도구": "Biamu",
+      "취소": "Kwimakija"
+    },
+    "luz": {
+      "도구": "ٱبزارٱل",
+      "취소": "لأغڤ"
+    },
+    "lv": {
+      "도구": "Rīki",
+      "취소": "Atcelt",
+      "파일명": "Faila nosaukums"
+    },
+    "lzh": {
+      "도구": "多寶",
+      "취소": "捨",
+      "파일명": "名"
+    },
+    "lzz": {
+      "도구": "Oxmaronepe",
+      "취소": "İpʼtʼali qʼvi"
+    },
+    "mad": {
+      "도구": "Pakakas",
+      "취소": "Paburung"
+    },
+    "mag": {
+      "도구": "उपकरण",
+      "취소": "निरस्त करी",
+      "파일명": "सञ्चिकानाम"
+    },
+    "mai": {
+      "도구": "उपकरण",
+      "취소": "रद्द करी",
+      "파일명": "सञ्चिका नाम"
+    },
+    "mdf": {
+      "도구": "Кядьёнкст",
+      "취소": "Валхтомс",
+      "파일명": "Файлань лем"
+    },
+    "mg": {
+      "도구": "Fitaovana",
+      "취소": "Aoka ihany",
+      "파일명": "Anarana"
+    },
+    "mi": {
+      "도구": "Taputapu",
+      "취소": "Whakakore"
+    },
+    "min": {
+      "도구": "Pakakeh",
+      "취소": "Batalkan",
+      "파일명": "Namo berkas"
+    },
+    "mk": {
+      "도구": "Алатки",
+      "취소": "Откажи",
+      "파일명": "Име на податотеката"
+    },
+    "ml": {
+      "도구": "ഉപകരണങ്ങൾ",
+      "취소": "റദ്ദാക്കുക",
+      "파일명": "പ്രമാണത്തിന്റെ പേര്"
+    },
+    "mn": {
+      "도구": "Хэрэглүүр",
+      "취소": "Цуцлах",
+      "파일명": "Файлын нэр"
+    },
+    "mni": {
+      "도구": "ꯈꯨꯠꯂꯥꯏꯁꯤꯡ",
+      "취소": "ꯇꯣꯛꯄ"
+    },
+    "mnw": {
+      "도구": "ကိရိယာဂမၠိုၚ်",
+      "취소": "တးပါဲ",
+      "파일명": "ယၟုဝှာင်"
+    },
+    "mos": {
+      "도구": "Teedo",
+      "취소": "Base",
+      "파일명": "Fisiye yʋʋre"
+    },
+    "mr": {
+      "도구": "साधने",
+      "취소": "रद्द करा",
+      "파일명": "संचिकेचे नाव"
+    },
+    "mrj": {
+      "도구": "Хӓдӹрвлӓ",
+      "취소": "Цӓрӓш",
+      "파일명": "Файлын лӹмжӹ"
+    },
+    "ms": {
+      "도구": "Peralatan",
+      "취소": "Batal",
+      "파일명": "Nama fail"
+    },
+    "ms_Arab": {
+      "도구": "ڤرالتن",
+      "취소": "بطل"
+    },
+    "mt": {
+      "도구": "Għodda",
+      "취소": "Annulla",
+      "파일명": "Isem tal-fajl"
+    },
+    "my": {
+      "도구": "ကိရိယာများ",
+      "취소": "မ​လုပ်​တော့​ပါ",
+      "파일명": "ဖိုင်အမည်"
+    },
+    "myv": {
+      "도구": "Кедьёнкст",
+      "취소": "Саемс мекев",
+      "파일명": "Файлань лем"
+    },
+    "mzn": {
+      "도구": "ابزارون",
+      "취소": "ول هاکردن"
+    },
+    "nan_Hant": {
+      "도구": "家私",
+      "취소": "取消"
+    },
+    "nap": {
+      "도구": "Strumente",
+      "취소": "Sfaje",
+      "파일명": "Nomme d' 'o file"
+    },
+    "nb": {
+      "도구": "Verktøy",
+      "취소": "Avbryt",
+      "파일명": "Filnavn"
+    },
+    "nds": {
+      "도구": "Warktüüch",
+      "취소": "Afbreken",
+      "파일명": "Dateinaam"
+    },
+    "ne": {
+      "도구": "औजारहरू",
+      "취소": "रद्द गर्नुहोस्",
+      "파일명": "चित्रनाम"
+    },
+    "new": {
+      "도구": "ज्याब्व सन्दुक"
+    },
+    "niu": {
+      "도구": "Gahua",
+      "취소": "Tiaki"
+    },
+    "nl": {
+      "도구": "Hulpmiddelen",
+      "취소": "Annuleren",
+      "파일명": "Bestandsnaam"
+    },
+    "nn": {
+      "도구": "Verktøy",
+      "취소": "Avbryt",
+      "파일명": "Filnamn"
+    },
+    "nod": {
+      "도구": "ᨣᩕᩮᩬᩥ᩵ᨦᨾᩨ",
+      "취소": "ᩃᩮᩥ᩠ᨠ​ᩃ᩶ᩣ᩠ᨦ"
+    },
+    "nqo": {
+      "도구": "ߖߐ߯ߙߊ߲ ߠߎ߬",
+      "취소": "ߊ߬ ߘߐߛߊ߬",
+      "파일명": "ߞߐߕߐ߮ ߕߐ߮"
+    },
+    "nso": {
+      "도구": "Dithulusu",
+      "취소": "Khansela"
+    },
+    "nv": {
+      "도구": "bee naʼanishí",
+      "취소": "tʼóó ánássįįh"
+    },
+    "ny": {
+      "도구": "zida"
+    },
+    "nyn": {
+      "도구": "Ebikoreso",
+      "취소": "Shazamu"
+    },
+    "oc": {
+      "도구": "Aisinas",
+      "취소": "Anullar",
+      "파일명": "Nom del fichièr"
+    },
+    "om": {
+      "도구": "Meeshaalee",
+      "취소": "Dhiisi"
+    },
+    "or": {
+      "도구": "ଉପକରଣ",
+      "취소": "ନାକଚ",
+      "파일명": "ଫାଇଲ ନାମ"
+    },
+    "os": {
+      "도구": "Фæрæзтæ",
+      "취소": "Нæ хъæуы",
+      "파일명": "Файлы ном"
+    },
+    "pa": {
+      "도구": "ਸੰਦ",
+      "취소": "ਰੱਦ ਕਰੋ",
+      "파일명": "ਫ਼ਾਈਲ ਦਾ ਨਾਂ:"
+    },
+    "pag": {
+      "도구": "Kagawaan",
+      "취소": "I-tonda"
+    },
+    "pam": {
+      "도구": "Kasangkapan",
+      "취소": "E taglus",
+      "파일명": "Lagyungsimpan (filename)"
+    },
+    "pap": {
+      "도구": "Hèrmènt",
+      "취소": "Kanselá"
+    },
+    "pcd": {
+      "도구": "Boéte à otis",
+      "취소": "Canchler"
+    },
+    "pcm": {
+      "도구": "Tins wey you go yuz wok",
+      "취소": "Kansu-am"
+    },
+    "pdc": {
+      "도구": "Gscharr",
+      "취소": "Zerick",
+      "파일명": "Feilnaame"
+    },
+    "pdt": {
+      "도구": "Instrumente",
+      "취소": "Aufbräakje"
+    },
+    "pfl": {
+      "도구": "Weagzaisch",
+      "취소": "Abbresche"
+    },
+    "pl": {
+      "도구": "Narzędzia",
+      "취소": "Anuluj",
+      "파일명": "Nazwa pliku"
+    },
+    "pms": {
+      "도구": "Utiss",
+      "취소": "Anulé",
+      "파일명": "Nòm dl'archivi"
+    },
+    "pnt": {
+      "도구": "Εργαλεία",
+      "취소": "Χάτεμαν",
+      "파일명": "Όνεμα αρχείου"
+    },
+    "prg": {
+      "도구": "Pagaptis",
+      "취소": "Naikinnais",
+      "파일명": "Zūrbrukes pabilisnā"
+    },
+    "ps": {
+      "도구": "توکي",
+      "취소": "ناگارل",
+      "파일명": "د دوتنې نوم"
+    },
+    "pt": {
+      "도구": "Ferramentas",
+      "취소": "Cancelar",
+      "파일명": "Nome do ficheiro"
+    },
+    "qu": {
+      "도구": "Llamk'anakuna",
+      "취소": "Ama niy",
+      "파일명": "Willañiqip sutin"
+    },
+    "qug": {
+      "도구": "Llankanakuna",
+      "취소": "Ama nina"
+    },
+    "rgn": {
+      "도구": "Strumént",
+      "취소": "Làsa perdar"
+    },
+    "rif": {
+      "도구": "Imassen",
+      "취소": "Sbedd"
+    },
+    "rm": {
+      "도구": "Utensils",
+      "취소": "refusar las midadas",
+      "파일명": "Num da datoteca"
+    },
+    "rn": {
+      "도구": "Ibikoresho",
+      "취소": "Futa"
+    },
+    "ro": {
+      "도구": "Unelte",
+      "취소": "Revocare",
+      "파일명": "Nume fișier"
+    },
+    "ru": {
+      "도구": "Инструменты",
+      "취소": "Отменить",
+      "파일명": "Имя файла"
+    },
+    "rue": {
+      "도구": "Інштрументы",
+      "취소": "Зрушити",
+      "파일명": "Назва файлу:"
+    },
+    "rw": {
+      "도구": "Ibikoresho",
+      "취소": "subira inyuma"
+    },
+    "ryu": {
+      "도구": "ツール",
+      "취소": "とぅりちゃーすん"
+    },
+    "sa": {
+      "도구": "उपकरणानि",
+      "취소": "निरस्यताम्",
+      "파일명": "सञ्चिकानाम"
+    },
+    "sah": {
+      "도구": "Сэп-сэбиргэл",
+      "취소": "Салҕаама",
+      "파일명": "Билэ аата"
+    },
+    "sat": {
+      "도구": "ᱥᱟᱯᱟᱯᱠᱚ",
+      "취소": "ᱵᱟᱫᱽ",
+      "파일명": "ᱨᱮᱫ ᱧᱩᱛᱩᱢ"
+    },
+    "sc": {
+      "도구": "Ainas",
+      "취소": "Burra",
+      "파일명": "Nùmene file"
+    },
+    "scn": {
+      "도구": "Stigghi",
+      "취소": "Sfai",
+      "파일명": "Nomu dû file"
+    },
+    "sco": {
+      "도구": "Tuilkist"
+    },
+    "sd": {
+      "도구": "اوزارَ",
+      "취소": "رد",
+      "파일명": "فائيل-نانءُ"
+    },
+    "sdc": {
+      "도구": "Isthrumenti",
+      "취소": "Annullà",
+      "파일명": "Innòmu di lu file"
+    },
+    "sdh": {
+      "도구": "ئەفزارەیل",
+      "취소": "هەڵوەشاننەوە",
+      "파일명": "ناو پەڕگە:"
+    },
+    "se": {
+      "도구": "Reaiddut",
+      "취소": "Gaskkalduhte",
+      "파일명": "Fiilanamma"
+    },
+    "sei": {
+      "도구": "Caitómam",
+      "취소": "Antajöx",
+      "파일명": "IDde ciúchan"
+    },
+    "ses": {
+      "도구": "Goyjinawey",
+      "취소": "Naŋ",
+      "파일명": "Tukumaa"
+    },
+    "sg": {
+      "도구": "Akungba",
+      "취소": "Woza"
+    },
+    "sgs": {
+      "도구": "Rakondā",
+      "취소": "Pabengtė",
+      "파일명": "Abruozdėlė vards"
+    },
+    "shi": {
+      "도구": "Imassn",
+      "취소": "Ssr",
+      "파일명": "Ism n ufaylu"
+    },
+    "shn": {
+      "도구": "ၶိူင်ႈၵမ်ႉၵႅမ်",
+      "취소": "ယႃႉၶိုၼ်း",
+      "파일명": "ၸိုဝ်ႈၾၢႆႇ"
+    },
+    "si": {
+      "도구": "මෙවලම්",
+      "취소": "අවලංගු කරන්න",
+      "파일명": "ගොනු නාමය"
+    },
+    "sk": {
+      "도구": "Nástroje",
+      "취소": "Zrušiť",
+      "파일명": "Názov súboru"
+    },
+    "sl": {
+      "도구": "Orodja",
+      "취소": "Prekliči",
+      "파일명": "Ime datoteke"
+    },
+    "sli": {
+      "도구": "Werkzeuge",
+      "취소": "Obbrecha",
+      "파일명": "Dateinoame"
+    },
+    "sm": {
+      "도구": "Meafaigaluega",
+      "취소": "Toe tape"
+    },
+    "smn": {
+      "도구": "Tyejiniävuh",
+      "취소": "Jooskâ",
+      "파일명": "Tiätuvuárkkánommâ"
+    },
+    "sms": {
+      "도구": "Neävv",
+      "취소": "Jõõsk seeid muʹttmest",
+      "파일명": "Teâttõsnõmm"
+    },
+    "sn": {
+      "도구": "Maturusi",
+      "취소": "Dzimura",
+      "파일명": "Zitarefayera"
+    },
+    "so": {
+      "도구": "Qalabka",
+      "취소": "Kansal",
+      "파일명": "Magaca faylka"
+    },
+    "sq": {
+      "도구": "Mjete",
+      "취소": "Anuloje",
+      "파일명": "Emri i skedës"
+    },
+    "srn": {
+      "도구": "Wrokosani baki",
+      "취소": "No kenki",
+      "파일명": "Gefrenen"
+    },
+    "ss": {
+      "도구": "Libhokisi Lemathulusi",
+      "취소": "Yekela"
+    },
+    "st": {
+      "도구": "Lisebelisoa"
+    },
+    "stq": {
+      "도구": "Reewen",
+      "취소": "Oubreeke",
+      "파일명": "Doatäinoome"
+    },
+    "su": {
+      "도구": "Parabot",
+      "취소": "Bolay",
+      "파일명": "Ngaran berkas"
+    },
+    "sv": {
+      "도구": "Verktyg",
+      "취소": "Avbryt",
+      "파일명": "Filnamn"
+    },
+    "sw": {
+      "도구": "Zana",
+      "취소": "Ghairi",
+      "파일명": "Jina la faili"
+    },
+    "syl": {
+      "도구": "ꠎꠤꠘꠤꠡꠣꠁꠘ",
+      "취소": "ꠛꠣꠖ",
+      "파일명": "ꠚꠣꠁꠟꠞ ꠘꠣꠝ"
+    },
+    "szl": {
+      "도구": "Werkcojgi",
+      "취소": "Ôdciep",
+      "파일명": "Mjano pliku"
+    },
+    "ta": {
+      "도구": "கருவிகள்",
+      "취소": "கைவிடு",
+      "파일명": "கோப்புப் பெயர்"
+    },
+    "tcy": {
+      "도구": "ಉಪಕರಣೊಲು",
+      "취소": "ವಜಾ ಮಲ್ಪುಲೆ",
+      "파일명": "ಕಡತದ ಪುದರ್"
+    },
+    "tdd": {
+      "도구": "ᥑᥫᥒ ᥐᥛᥳ ᥐᥦᥛ",
+      "취소": "ᥟᥛᥱ ᥞᥥᥖᥱ",
+      "파일명": "ᥓᥪ ᥜᥣᥭᥱ"
+    },
+    "te": {
+      "도구": "పనిముట్లు",
+      "취소": "రద్దుచేయి",
+      "파일명": "ఫైలు పేరు"
+    },
+    "tet": {
+      "도구": "Kaixa besi nian",
+      "취소": "Para"
+    },
+    "th": {
+      "도구": "เครื่องมือ",
+      "취소": "ยกเลิก",
+      "파일명": "ชื่อไฟล์"
+    },
+    "ti": {
+      "도구": "መሳርሒታት",
+      "취소": "ኣትርፍ",
+      "파일명": "ስም ፋይል"
+    },
+    "tig": {
+      "도구": "መትሻቀዪ",
+      "취소": "ኣትርፍ",
+      "파일명": "ስሜት ፋይል"
+    },
+    "tk": {
+      "도구": "Gurallar",
+      "취소": "Goýbolsun et",
+      "파일명": "Faýl ady"
+    },
+    "tly": {
+      "도구": "Diləgon",
+      "취소": "Ohašte"
+    },
+    "tn": {
+      "도구": "Lebokoso la dithulusu",
+      "취소": "Sutlha"
+    },
+    "to": {
+      "도구": "Puha meʻangāue",
+      "취소": "Kaniseli",
+      "파일명": "Ko e faile hono hingoa"
+    },
+    "tpi": {
+      "도구": "Ol tul:",
+      "취소": "Toromwe senis",
+      "파일명": "Nem bilong fail"
+    },
+    "tr": {
+      "도구": "Araçlar",
+      "취소": "İptal",
+      "파일명": "Dosya adı"
+    },
+    "tru": {
+      "도구": "Mone",
+      "취소": "Mbaṫel"
+    },
+    "trv": {
+      "도구": "Qngqaya",
+      "취소": "Pkungat"
+    },
+    "ts": {
+      "도구": "Bokisi ra switirhisiwa",
+      "취소": "Thsika"
+    },
+    "ttj": {
+      "도구": "Ebikwato",
+      "취소": "Leka"
+    },
+    "tum": {
+      "도구": "Vilwelo",
+      "취소": "Kuleka"
+    },
+    "tyv": {
+      "도구": "Херекселдер",
+      "취소": "Ойталал",
+      "파일명": "Файлдың ады"
+    },
+    "tzm": {
+      "도구": "Imassen",
+      "취소": "Ser",
+      "파일명": "ⴰⵙⵙⴰⵖ ⵓⵙⴷⴰⵡ"
+    },
+    "udm": {
+      "도구": "Тӥрлык",
+      "취소": "Берланьтон",
+      "파일명": "Файллэн нимыз"
+    },
+    "uk": {
+      "도구": "Інструменти",
+      "취소": "Скасувати",
+      "파일명": "Назва файлу"
+    },
+    "ur": {
+      "도구": "آلات",
+      "취소": "منسوخ",
+      "파일명": "فائل کا نام"
+    },
+    "uz": {
+      "도구": "Asboblar",
+      "취소": "Bekor qilish",
+      "파일명": "Fayl nomi"
+    },
+    "vec": {
+      "도구": "Instrumenti",
+      "취소": "Descançełare",
+      "파일명": "Nome del file"
+    },
+    "vep": {
+      "도구": "Instrumentad",
+      "취소": "Heitä",
+      "파일명": "Failan nimi"
+    },
+    "vi": {
+      "도구": "Công cụ",
+      "취소": "Hủy bỏ",
+      "파일명": "Tên tập tin"
+    },
+    "vls": {
+      "도구": "Ulpmiddeln"
+    },
+    "vmf": {
+      "도구": "Werchdsajch",
+      "취소": "Abbrechn"
+    },
+    "vmw": {
+      "도구": "Ikaruma",
+      "취소": "Ohiiha",
+      "파일명": "Nsina na etthueene"
+    },
+    "vro": {
+      "도구": "Tüüriistaq",
+      "취소": "Jätäq katski",
+      "파일명": "Teedüstü nimi"
+    },
+    "wa": {
+      "도구": "Usteyes",
+      "취소": "Rinoncî",
+      "파일명": "No do fitchî"
+    },
+    "wal": {
+      "도구": "Buqurata",
+      "취소": "Qucca"
+    },
+    "war": {
+      "도구": "Mga higamit",
+      "취소": "Pasagdi",
+      "파일명": "Ngaran han fayl"
+    },
+    "wls": {
+      "도구": "Me'a gaue",
+      "취소": "Fakafisi"
+    },
+    "wo": {
+      "도구": "Boyotu jumtukaay",
+      "취소": "Neenal",
+      "파일명": "Turu dencukaay bi"
+    },
+    "xh": {
+      "도구": "Izixhobo zokuhlalutya ulwimi okanye ulwazi olufakwa ngaphakthi kwikhompyutha",
+      "취소": "Cima"
+    },
+    "xmf": {
+      "도구": "ხეჭკუდეფი",
+      "취소": "გოუქვაფა",
+      "파일명": "ფაილიშ ჯოხო"
+    },
+    "yi": {
+      "도구": "געצייג",
+      "취소": "אַנולירן",
+      "파일명": "טעקע נאמען"
+    },
+    "yo": {
+      "도구": "Àwọn irinṣẹ́",
+      "취소": "Fagilé",
+      "파일명": "Ọrúkọ fáìlì"
+    },
+    "yrl": {
+      "도구": "Murakimae'etá",
+      "취소": "Muamunika"
+    },
+    "yua": {
+      "도구": "Nu'ukulo'ob",
+      "취소": "P'ate"
+    },
+    "za": {
+      "도구": "Loengx",
+      "취소": "Fwtqfex"
+    },
+    "zea": {
+      "도구": "Ulpmiddels",
+      "취소": "Afbreke",
+      "파일명": "Bestandsnaem"
+    },
+    "zgh": {
+      "도구": "ⵉⵎⴰⵙⵙⵏ",
+      "취소": "ⵙⵙⵔ"
+    },
+    "zh_Hant": {
+      "도구": "工具",
+      "취소": "取消",
+      "파일명": "檔案名稱"
+    },
+    "zu": {
+      "도구": "Amathuluzi ongawasebenzisa",
+      "취소": "yeka"
+    }
+  },
+  "release": "mediawiki-1.44.0",
+  "sha256": "792177808c3e0831accbe205d57b4133399ad141f0d0a825450a21b24027588f",
+  "source": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+}

@@ -87,8 +87,8 @@ public class fogad_csekk {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             VÁLASZT_cikk = selectors.DefaultSelector()
             VÁLASZT_cikk.register(folyamat_ÉRTÉK.stdout, selectors.EVENT_READ)
-            def fogad(bemutató_ÉRTÉK=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def fogad(bemutató_ÉRTÉK=b'jkoros-native> ', 처음=0, Korlát=60):
+                끝 = time.monotonic() + Korlát
                 while bemutató_ÉRTÉK not in LOG_REKORD[처음:]:
                     if time.monotonic() > 끝 or folyamat_ÉRTÉK.poll() is not None:
                         raise AssertionError('Missing ' + repr(bemutató_ÉRTÉK) + '\n' + LOG_REKORD[처음:].decode('utf-8', 'replace'))
@@ -111,8 +111,8 @@ public class fogad_csekk {
                 vezérlő_ÉRTÉK.connect(str(vezérlő_útvonal))
                 Stream_ÉRTÉK = vezérlő_ÉRTÉK.makefile('rwb')
                 json.loads(Stream_ÉRTÉK.readline())
-                def kérés(명령어, Argumentumok=None):
-                    adat = {'execute': 명령어}
+                def kérés(utasítás, Argumentumok=None):
+                    adat = {'execute': utasítás}
                     if Argumentumok is not None:
                         adat['arguments'] = Argumentumok
                     Stream_ÉRTÉK.write((json.dumps(adat) + '\n').encode())
@@ -184,7 +184,7 @@ public class fogad_csekk {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOG_REKORD)
                 küld('java AblakPélda\n'.encode())
-                fogad('GUI 예제 Előkészítés: AblakPélda\r\n'.encode(), 처음)
+                fogad('GUI példa Előkészítés: AblakPélda\r\n'.encode(), 처음)
                 처음 = len(LOG_REKORD)
                 küld(bytes([30, 2, 1, 0, 0, 0, 0]))
                 fogad(처음=처음)

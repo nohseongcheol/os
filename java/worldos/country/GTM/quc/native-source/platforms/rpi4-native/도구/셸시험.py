@@ -35,8 +35,8 @@ def 시작():
             결과=보내기(줄.encode()+b'\n')
             for 값 in 예상결과: assert 값 in 결과, (줄,값,결과)
             return 결과
-        def 파일(이름):
-            글=셸('hex '+이름,'HEX BEGIN','HEX END'); 찾은결과=re.search(r'HEX BEGIN (\d+)\n(.*?)HEX END',글,re.S)
+        def 파일(biʼ):
+            글=셸('hex '+biʼ,'HEX BEGIN','HEX END'); 찾은결과=re.search(r'HEX BEGIN (\d+)\n(.*?)HEX END',글,re.S)
             자료=bytes.fromhex(''.join(찾은결과.group(2).split())); assert len(자료)==int(찾은결과.group(1)); return 자료
         try:
             수신하기(b'jkoros-native> ')
@@ -72,11 +72,11 @@ def 시작():
             셸('echo recovered | wc -c','10\n')
             셸("python -c 'import jkoros; print(jkoros.read("+'"/작업/프로그램.txt"'+"))'",'456','exit 0')
             셸('cd /; javac Hello.java','Compiled:','exit 0')
-            셸('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in 파일('/작업/자바.txt')
+            셸('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in 파일('/작업/Java.txt')
             셸('cd 작업; echo "echo script > 실행결과" > 명령.sh; echo "false || echo recovered >> 실행결과" >> 명령.sh; sh 명령.sh')
             assert 파일('실행결과')==b'script\nrecovered\n'
             셸('rm 실행결과; echo "exit 7" > 종료.sh; sh 종료.sh; echo $?','7\n')
-            셸('rm 종료.sh 명령.sh 프로그램.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            셸('rm 종료.sh 명령.sh 프로그램.txt Java.txt 인사.txt; cd /; rmdir 작업')
             검증기록['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             셸('echo history-proof','history-proof')
             결과=보내기(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert 결과.count('history-proof')>=2, 결과
@@ -93,8 +93,8 @@ def 시작():
                 접속자.settimeout(10); 접속자.connect(str(모의제어접속))
                 with 접속자.makefile('rwb') as 흐름:
                     json.loads(흐름.readline())
-                    def 호출(이름,인수배열=None):
-                        통신문={'execute':이름}
+                    def 호출(biʼ,인수배열=None):
+                        통신문={'execute':biʼ}
                         if 인수배열: 통신문['arguments']=인수배열
                         흐름.write((json.dumps(통신문)+'\n').encode()); 흐름.flush()
                         while True:

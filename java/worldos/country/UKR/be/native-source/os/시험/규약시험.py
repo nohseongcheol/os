@@ -9,7 +9,7 @@ from 사용자통신시험 import віртуальны_камп_ютар
 Пазіцыя = Path(__file__).resolve().parents[1]
 
 def выканаць_каманда():
-    결과 = {}
+    рэзультат = {}
     сервер_значэнне = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     сервер_значэнне.bind(('127.0.0.1', 0))
     сервер_значэнне.settimeout(0.1)
@@ -42,15 +42,15 @@ def выканаць_каманда():
                 камп_ютар.Загад('javac Hello.java', ['Exit: 0'])
                 камп_ютар.Загад('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 камп_ютар.Загад('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                결과[종류] = камп_ютар.журнал_запіс.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX Файл/공유 Пазіцыя/삭제 수명/адрас ахоўваць_значэнне/UDP/표준 입력/기존 Java', flush=True)
+                рэзультат[종류] = камп_ютар.журнал_запіс.decode('utf-8', 'replace')
+                print('PASS:', 종류, 'POSIX Файл/공유 Пазіцыя/삭제 수명/адрас ахоўваць_значэнне/UDP/표준 Увод/기존 Java', flush=True)
             finally:
                 камп_ютар.Закрыць()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료
     finally:
         끝냄.set(); 일꾼.join(timeout=2); сервер_значэнне.close()
-    결과['host_datagrams'] = [дадзеныя.decode() for дадзеныя in 받은자료]
-    (Пазіцыя / 'build/규약시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+    рэзультат['host_datagrams'] = [дадзеныя.decode() for дадзеныя in 받은자료]
+    (Пазіцыя / 'build/규약시험.json').write_text(json.dumps(рэзультат, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':
     выканаць_каманда()

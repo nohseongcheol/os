@@ -5,7 +5,7 @@ import sys
 import tempfile
 import unittest
 
-컴파일러 = Path(__file__).resolve().parents[1] / '컴파일러.py'
+þýðandi = Path(__file__).resolve().parents[1] / 'þýðandi.py'
 
 
 class 네이티브시험(unittest.TestCase):
@@ -14,17 +14,17 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.skráasafn_VALUE = Path(self.임시.name)
 
-    def þýða_uppruni(self, Uppruni, 추가=None, 성공=True, markmið='linux', 내보냄=None):
+    def þýða_uppruni(self, Uppruni, 추가=None, velgengni=True, markmið='linux', 내보냄=None):
         slóð_Listi = []
         for Heiti, Efni_VALUE in dict({'시험': Uppruni}, **(추가 or {})).items():
             SLÓÐ = self.skráasafn_VALUE / (Heiti + '.java')
             SLÓÐ.write_text(Efni_VALUE, encoding='utf-8')
             slóð_Listi.append(str(SLÓÐ))
-        Skipun = [sys.executable, str(컴파일러), '--target', markmið, '--entry', '시험.Keyra_2', '-o', str(self.skráasafn_VALUE / 'native')]
+        Skipun = [sys.executable, str(þýðandi), '--target', markmið, '--entry', '시험.Keyra_2', '-o', str(self.skráasafn_VALUE / 'native')]
         if 내보냄 is not None: Skipun += ['--export', 내보냄]
         NIÐURSTAÐA = subprocess.run(Skipun + slóð_Listi,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if velgengni:
             self.assertEqual(NIÐURSTAÐA.returncode, 0, NIÐURSTAÐA.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(NIÐURSTAÐA.returncode, 0)
@@ -42,7 +42,7 @@ class 네이티브시험(unittest.TestCase):
                        [str(SLÓÐ) for SLÓÐ in self.skráasafn_VALUE.glob('*.java')], check=True, timeout=30)
         기대 = subprocess.run(['java', '-cp', str(self.skráasafn_VALUE), 'hýsa'], timeout=5).returncode
         raun_gögn = self.실행결과()
-        self.assertGreaterEqual(raun_gögn, 0, '신호로 종료됨 (샌드박스의 32비트 syscall 제한 여부 sannprófa)')
+        self.assertGreaterEqual(raun_gögn, 0, '신호로 종료됨 (샌드박스의 32비트 syscall Takmörk 여부 sannprófa)')
         self.assertEqual(raun_gögn, 기대)
 
     def test_정수연산과이동(self):
@@ -89,10 +89,10 @@ class 네이티브시험(unittest.TestCase):
     def test_정적필드와인수순서(self):
         self.자바대조('''public class 시험 {
             static int VALUE = 보조.초기값();
-            static int 계산(int 가, int 나, int 다, int 라, int 마) {
+            static int útreikningur(int 가, int 나, int 다, int 라, int 마) {
                 return 가 + 나 * 2 + 다 * 3 + 라 * 4 + 마 * 5;
             }
-            public static int Keyra_2() { return 계산(1, 2, 3, 4, VALUE) + 보조.Lestur(); }
+            public static int Keyra_2() { return útreikningur(1, 2, 3, 4, VALUE) + 보조.Lestur(); }
         }''', {'보조': '''public class 보조 {
             static int VALUE = 3;
             static int 초기값() { return ++VALUE; }
@@ -131,9 +131,9 @@ class 네이티브시험(unittest.TestCase):
 
     def test_wide지역변수(self):
         skýrsla = '\n'.join('int VALUE{} = {};'.format(INDEX, INDEX) for INDEX in range(270))
-        덧셈 = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
+        samlagning = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
         self.자바대조('public class 시험 { public static int Keyra_2() {' + skýrsla +
-                    'VALUE_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'VALUE269 += 300; return (' + samlagning + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for meginmál_VALUE in 경우들:
             with self.subTest(meginmál_VALUE=meginmál_VALUE):
-                self.þýða_uppruni('public class 시험 { ' + meginmál_VALUE + ' }', 성공=False)
+                self.þýða_uppruni('public class 시험 { ' + meginmál_VALUE + ' }', velgengni=False)
 
     def test_실패시기존출력보존(self):
         úttak = self.skráasafn_VALUE / 'native'
         úttak.write_bytes(b'original-output')
-        self.þýða_uppruni('public class 시험 { public static int Keyra_2() { return missing; } }', 성공=False)
+        self.þýða_uppruni('public class 시험 { public static int Keyra_2() { return missing; } }', velgengni=False)
         self.assertEqual(úttak.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.skráasafn_VALUE / 'native')]))
         # notandi ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.þýða_uppruni('public class 시험 { public static int Keyra_2() { return tæki_VALUE.포트읽기(1); } }',
-                    {'tæki_VALUE': 'public class tæki_VALUE { public static native int 포트읽기(int VALUE); }'}, 성공=False, markmið='user')
+                    {'tæki_VALUE': 'public class tæki_VALUE { public static native int 포트읽기(int VALUE); }'}, velgengni=False, markmið='user')
 
     def test_내보내기검증(self):
         Uppruni = 'public class 시험 { public static int Keyra_2() { return 0; } static int 호출(int VALUE) { return VALUE; } }'
         self.þýða_uppruni(Uppruni, markmið='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.skráasafn_VALUE / 'native')]))
-        self.þýða_uppruni(Uppruni, 성공=False, 내보냄='bad;name=시험.호출')
-        self.þýða_uppruni(Uppruni, 성공=False, 내보냄='missing=시험.없음')
+        self.þýða_uppruni(Uppruni, velgengni=False, 내보냄='bad;name=시험.호출')
+        self.þýða_uppruni(Uppruni, velgengni=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

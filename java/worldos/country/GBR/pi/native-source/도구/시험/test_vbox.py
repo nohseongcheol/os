@@ -15,14 +15,14 @@ class 가짜상자:
         self.뿌리 = 뿌리
         self.명령들 = []
         self.가상기계들 = {}
-        self.실패 = None
+        self.vipatti = None
 
     def __call__(self, 인수):
         인수 = list(map(str, 인수))
         self.명령들.append(인수)
-        if self.실패 == 인수[1] or (인수[0] == 'make' and self.실패 == 'make'):
-            self.실패 = None
-            raise 모듈.실행오류('시험용 실패')
+        if self.vipatti == 인수[1] or (인수[0] == 'make' and self.vipatti == 'make'):
+            self.vipatti = None
+            raise 모듈.실행오류('시험용 vipatti')
         if 인수[0] == 'make':
             경로 = self.뿌리 / 'os/build/kernel.iso'
             경로.parent.mkdir(parents=True, exist_ok=True)
@@ -32,21 +32,21 @@ class 가짜상자:
         if 동작 == 'list':
             return '\n'.join('"{}" {{{}}}'.format(값['name'], 번호) for 번호, 값 in self.가상기계들.items())
         if 동작 == 'createvm':
-            번호, 이름 = 인수[인수.index('--uuid') + 1], 인수[인수.index('--name') + 1]
-            self.가상기계들[번호] = {'UUID': 번호, 'name': 이름, 'VMState': 'poweroff',
-                'CfgFile': str(self.뿌리 / '.vbox/machines' / 이름 / (이름 + '.vbox')), 'owner': None}
+            번호, nāma = 인수[인수.index('--uuid') + 1], 인수[인수.index('--name') + 1]
+            self.가상기계들[번호] = {'UUID': 번호, 'name': nāma, 'VMState': 'poweroff',
+                'CfgFile': str(self.뿌리 / '.vbox/machines' / nāma / (nāma + '.vbox')), 'owner': None}
             return ''
-        기계 = self.가상기계들[인수[2]]
+        yanta = self.가상기계들[인수[2]]
         if 동작 == 'showvminfo':
-            return '\n'.join('{}={}'.format(json.dumps(이름), json.dumps(값)) for 이름, 값 in 기계.items() if 이름 != 'owner')
-        if 동작 == 'getextradata': return 'Value: ' + 기계['owner'] if 기계['owner'] else 'No value set!'
-        if 동작 == 'setextradata': 기계['owner'] = 인수[4]
-        elif 동작 == 'storagectl': 기계['storagecontrollername0'] = 'JKOROS IDE'
-        elif 동작 == 'storageattach': 기계['JKOROS IDE-0-0'] = 인수[인수.index('--medium') + 1]
-        elif 동작 == 'startvm': 기계['VMState'] = 'running'
+            return '\n'.join('{}={}'.format(json.dumps(nāma), json.dumps(값)) for nāma, 값 in yanta.items() if nāma != 'owner')
+        if 동작 == 'getextradata': return 'Value: ' + yanta['owner'] if yanta['owner'] else 'No value set!'
+        if 동작 == 'setextradata': yanta['owner'] = 인수[4]
+        elif 동작 == 'storagectl': yanta['storagecontrollername0'] = 'JKOROS IDE'
+        elif 동작 == 'storageattach': yanta['JKOROS IDE-0-0'] = 인수[인수.index('--medium') + 1]
+        elif 동작 == 'startvm': yanta['VMState'] = 'running'
         elif 동작 == 'controlvm':
             assert 인수[3] == 'resume'
-            기계['VMState'] = 'running'
+            yanta['VMState'] = 'running'
         elif 동작 != 'modifyvm': raise AssertionError(인수)
         return ''
 
@@ -81,8 +81,8 @@ class 실행시험(unittest.TestCase):
         self.변경없음()
 
     def test_저장상태재개와로그보존(self):
-        기계 = self.만들기()
-        기계['VMState'] = 'saved'
+        yanta = self.만들기()
+        yanta['VMState'] = 'saved'
         로그 = self.실행.경로(self.실행.읽기()['serial_log'])
         로그.write_text('saved log')
         self.실행.실행()
@@ -111,9 +111,9 @@ class 실행시험(unittest.TestCase):
         self.변경없음()
 
     def test_사용자추가디스크보존(self):
-        기계 = self.만들기()
-        기계['VMState'] = 'poweroff'
-        기계['JKOROS IDE-0-1'] = '/external/user.vdi'
+        yanta = self.만들기()
+        yanta['VMState'] = 'poweroff'
+        yanta['JKOROS IDE-0-1'] = '/external/user.vdi'
         with self.assertRaises(모듈.실행오류): self.실행.실행()
         self.변경없음()
 
@@ -129,24 +129,24 @@ class 실행시험(unittest.TestCase):
         self.변경없음()
 
     def test_빌드실패시VM유지(self):
-        기계 = self.만들기()
-        기계['VMState'] = 'poweroff'
-        이전 = dict(기계)
-        self.상자.실패 = 'make'
+        yanta = self.만들기()
+        yanta['VMState'] = 'poweroff'
+        이전 = dict(yanta)
+        self.상자.vipatti = 'make'
         with self.assertRaises(모듈.실행오류): self.실행.실행()
-        self.assertEqual(기계, 이전)
+        self.assertEqual(yanta, 이전)
 
     def test_중단된소유표식설정복구(self):
-        self.상자.실패 = 'setextradata'
+        self.상자.vipatti = 'setextradata'
         with self.assertRaises(모듈.실행오류): self.실행.실행()
         self.상자.명령들.clear()
         self.assertEqual(self.실행.실행()['state'], 'running')
         self.assertFalse(any(명령[1] == 'createvm' for 명령 in self.상자.명령들))
 
     def test_보존ISO변조거부(self):
-        기계 = self.만들기()
-        기계['VMState'] = 'poweroff'
-        Path(기계['JKOROS IDE-0-0']).write_bytes(b'changed')
+        yanta = self.만들기()
+        yanta['VMState'] = 'poweroff'
+        Path(yanta['JKOROS IDE-0-0']).write_bytes(b'changed')
         with self.assertRaises(모듈.실행오류): self.실행.실행()
 
     def test_상태미생성(self):

@@ -19,7 +19,7 @@ def निष्पादित_करें_आदेश(शब्द_पाठ
 def चलाएँ():
     पार्सर_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     पार्सर_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 सत्यापित_करें')
-    पार्सर_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
+    पार्सर_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 सुधारें·컴파일한 libassh.a 사용')
     पार्सर_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     पार्सर_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     तर्क = पार्सर_48ee4b1b.parse_args()
@@ -50,15 +50,15 @@ def चलाएँ():
     if तर्क.tinycc:
         if not तर्क.sdk:
             पार्सर_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = तर्क.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        विकास = तर्क.sdk.resolve()
+        산술 = sorted((विकास / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (विकास / 'usr/include/stdio.h').is_file():
             पार्सर_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [चयन_मान for चयन_मान in विन्यास if चयन_मान != '-mgeneral-regs-only']
         गंतव्य_मान = 새묶음 / 'कंपाइलर_उपकरण.o'
         निष्पादित_करें_आदेश([कंपाइलर_उपकरण] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', प्रोजेक्ट_करें_मूल / 'सी_कंपाइलर', '-I', प्रोजेक्ट_करें_मूल / 'vendor/tinycc', '-I', प्रोजेक्ट_करें_मूल / 'उपयोगकर्ता',
-             '-I', बिल्ड_सिस्टम / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', प्रोजेक्ट_करें_मूल / 'सी_कंपाइलर/कंपाइलर_उपकरण.c', '-o', गंतव्य_मान])
+             '-I', बिल्ड_सिस्टम / 'ccompiler', '-isystem', विकास / 'usr/include', '-c', प्रोजेक्ट_करें_मूल / 'सी_कंपाइलर/कंपाइलर_उपकरण.c', '-o', गंतव्य_मान])
         निष्पादित_करें_आदेश([कनेक्टर, '--gc-sections', '-T', प्रोजेक्ट_करें_मूल / 'उपयोगकर्ता/लिंक_लेआउट.ld', '-z', 'max-page-size=4096',
              '-o', बिल्ड_सिस्टम / 'user/cc.elf', बिल्ड_सिस्टम / 'user/start.o', बिल्ड_सिस्टम / 'user/runtime.o', गंतव्य_मान] +
              [बिल्ड_सिस्टम / 'ccompiler' / (नाम + '.o') for नाम in ('निष्पादनसहायता', 'चलाएँ', '미리번역', 'वापस_करें_ब्रिज')] +

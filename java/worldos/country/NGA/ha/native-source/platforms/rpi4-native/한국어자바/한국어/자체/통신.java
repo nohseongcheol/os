@@ -31,8 +31,8 @@ public final class 통신 {
         } catch (java.io.IOException Kuskure) { throw 예외변환.I_O(Kuskure); }
         catch (RuntimeException Kuskure) { throw 예외변환.gudanar_Umarni(Kuskure); }
     }
-    public static void 대기시간(DatagramSocket 종단, int 밀리초) throws I_O_banbanchi {
-        try { 종단.setSoTimeout(밀리초);
+    public static void 대기시간(DatagramSocket 종단, int millisakan) throws I_O_banbanchi {
+        try { 종단.setSoTimeout(millisakan);
         } catch (java.io.IOException Kuskure) { throw 예외변환.I_O(Kuskure); }
         catch (RuntimeException Kuskure) { throw 예외변환.gudanar_Umarni(Kuskure); }
     }

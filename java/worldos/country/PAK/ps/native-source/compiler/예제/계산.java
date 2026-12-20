@@ -1,9 +1,9 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 public final class 계산 {
     static int 합계(int 끝) {
-        int 결과 = 0;
-        for (int لړیال = 1; لړیال <= 끝; لړیال++) 결과 += لړیال;
-        return 결과;
+        int نتيجه = 0;
+        for (int لړیال = 1; لړیال <= 끝; لړیال++) نتيجه += لړیال;
+        return نتيجه;
     }
 
     public static int ځغلول() {

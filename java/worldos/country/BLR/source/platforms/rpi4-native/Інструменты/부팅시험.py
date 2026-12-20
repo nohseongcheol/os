@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""фактычны_дадзеныя raspi4b 부팅, UART 입력, 재실행, framebuffer 픽셀을 검사한다."""
+"""фактычны_дадзеныя raspi4b 부팅, UART Увод, 재실행, framebuffer 픽셀을 검사한다."""
 import hashlib
 import json
 from pathlib import Path
@@ -51,12 +51,12 @@ def Выканаць():
             with socket.socket(socket.AF_UNIX) as 화면접속자:
                 화면접속자.settimeout(5); 화면접속자.connect(str(Path(작업경로) / 'vnc.sock'))
                 def 정확한값(Памер):
-                    결과 = b''
-                    while len(결과) < Памер:
-                        조각 = 화면접속자.recv(Памер - len(결과))
+                    рэзультат = b''
+                    while len(рэзультат) < Памер:
+                        조각 = 화면접속자.recv(Памер - len(рэзультат))
                         if not 조각: raise AssertionError('VNC disconnected')
-                        결과 += 조각
-                    return 결과
+                        рэзультат += 조각
+                    return рэзультат
                 assert 정확한값(12) == b'RFB 003.008\n'
                 화면접속자.sendall(b'RFB 003.008\n')
                 assert 1 in 정확한값(정확한값(1)[0]); 화면접속자.sendall(b'\x01')
@@ -110,14 +110,14 @@ def Выканаць():
             абалонка('javac -version', ['subset compiler; not OpenJDK', 'exit 0'])
             абалонка('java -version', ['not OpenJDK', 'exit 0'])
             абалонка('javac Hello.java', ['Compiled: Hello.class', 'exit 0'])
-            абалонка('java Hello "한글 인수 😀"', ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 인수 😀', 'exit 0'])
+            абалонка('java Hello "한글 Аргументы 😀"', ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 Аргументы 😀', 'exit 0'])
             абалонка('python --version', ['MicroPython 1.24.1', 'exit 0'])
             абалонка('python hello.py', ['squares: [0, 1, 4, 9, 16, 25]', '한글 Файл', 'exit 0'])
             абалонка('cat python.txt', ['한글 Файл'])
             # The guest-produced .class must also pass the independent OpenJDK verifier.
             자바클래스 = 출력결과 / 'Hello.class'; 자바클래스.write_bytes(спампоўка('Hello.class'))
-            예상결과 = subprocess.check_output(['java', '-Xverify:all', '-cp', str(출력결과), 'Hello', '한글 인수 😀']).decode('utf-8')
-            assert 예상결과.splitlines() == ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 인수 😀'], 예상결과
+            예상결과 = subprocess.check_output(['java', '-Xverify:all', '-cp', str(출력결과), 'Hello', '한글 Аргументы 😀']).decode('utf-8')
+            assert 예상결과.splitlines() == ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 Аргументы 😀'], 예상결과
             рэдагаваць_значэнне('인사.java', 'public class 인사 { public static void main(String[] args) { int значэнне = 7; System.out.println("한글=" + значэнне); } }')
             абалонка('javac 인사.java', ['Compiled: 인사.class', 'exit 0'])
             абалонка('java 인사', ['한글=7', 'exit 0'])
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             абалонка('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             рукапісная_графіка_шлях = 출력결과 / 'java-framebuffer'; рукапісная_графіка_шлях.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(рукапісная_графіка_шлях), str(기준 / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(рукапісная_графіка_шлях), str(기준 / '시험/Java/화면시험.java')])
             запампоўка_Файлы('화면시험.class', (рукапісная_графіка_шлях / '화면시험.class').read_bytes())
-            абалонка('java 화면시험', ['화면 кліп адхіліць_значэнне', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            абалонка('java 화면시험', ['экран кліп адхіліць_значэнне', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             абалонка('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as кліент:
                 кліент.settimeout(10)

@@ -38,5 +38,203 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "تنظیمات",
+      "오류": "خِطا",
+      "크기": "قایده",
+      "파일": "فایل",
+      "도구": "ابزارون",
+      "취소": "ول_هاکردن",
+      "높이": "قد",
+      "암호": "رمز",
+      "언어": "زوون",
+      "이름": "نوم",
+      "하나": "یک",
+      "나라": "کشور",
+      "방향": "ور",
+      "초": "ثانیه",
+      "test_언어": "test_زوون",
+      "계속": "دمباله",
+      "닫기": "دَوِستن",
+      "도움말": "کومِک",
+      "성공": "موفق",
+      "자바": "Java",
+      "지우기": "حذف",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "계속": [
+      "دمباله",
+      "commonvoice/mzn/pages/contribute/common.ftl#continue"
+    ],
+    "나라": [
+      "کشور",
+      "wikt-native/Mazanderani"
+    ],
+    "높이": [
+      "قد",
+      "wd/P2048"
+    ],
+    "닫기": [
+      "دَوِستن",
+      "commonvoice/mzn/pages/common.ftl#close"
+    ],
+    "도구": [
+      "ابزارون",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "کومِک",
+      "commonvoice/mzn/pages/common.ftl#help"
+    ],
+    "방향": [
+      "ور",
+      "plm/27877915/mzn-000"
+    ],
+    "성공": [
+      "موفق",
+      "commonvoice/mzn/pages/contribute/common.ftl#success"
+    ],
+    "암호": [
+      "رمز",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "زوون",
+      "wd/Q34770"
+    ],
+    "이름": [
+      "نوم",
+      "wd/Q82799"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "지우기": [
+      "حذف",
+      "commonvoice/mzn/pages/common.ftl#delete"
+    ],
+    "초": [
+      "ثانیه",
+      "cldr/date-field-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "یک",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "commonvoice/mzn/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mzn/pages/contribute/common.ftl"
+    },
+    "wikt-native/Mazanderani/کشور": {
+      "url": "https://en.wiktionary.org/wiki/%DA%A9%D8%B4%D9%88%D8%B1#Mazanderani",
+      "language": "mzn"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "commonvoice/mzn/pages/common.ftl#close": {
+      "key": "close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mzn/pages/common.ftl"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/mzn/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mzn/pages/common.ftl"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "commonvoice/mzn/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mzn/pages/contribute/common.ftl"
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/mzn/pages/common.ftl#delete": {
+      "key": "delete",
+      "english": "Delete",
+      "korean": "삭제",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mzn/pages/common.ftl"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_زوون",
+      "subject_role": "언어",
+      "attestation": [
+        "زوون",
+        "wd/Q34770"
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        }
+      }
+    }
   }
 }

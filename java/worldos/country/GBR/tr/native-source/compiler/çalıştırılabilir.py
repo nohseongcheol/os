@@ -12,19 +12,19 @@ import zipfile
 
 def Sınıf_girdi_ad(path):
     """Read this_class, accepting all current constant-pool tags."""
-    from derleyici import 자료읽기, 수정유티에프해독, derleme_hatası
-    r = 자료읽기(Path(path).read_bytes())
-    if r.수('I') != 0xcafebabe:
+    from derleyici import veriyiOku, değiştirilmişUTF8Çöz, derleme_hatası
+    r = veriyiOku(Path(path).read_bytes())
+    if r.sayı('I') != 0xcafebabe:
         raise derleme_hatası('Java Sınıf_değer 표식이 아님: ' + str(path))
     r.Okuma(4)
-    pool = [None] * r.수('H')
+    pool = [None] * r.sayı('H')
     i = 1
     while i < len(pool):
-        tag = r.수('B')
+        tag = r.sayı('B')
         if tag == 1:
-            pool[i] = 수정유티에프해독(r.Okuma(r.수('H')))
+            pool[i] = değiştirilmişUTF8Çöz(r.Okuma(r.sayı('H')))
         elif tag in (7, 8, 16, 19, 20):
-            pool[i] = r.수('H')
+            pool[i] = r.sayı('H')
         elif tag in (3, 4, 9, 10, 11, 12, 17, 18):
             r.Okuma(4)
         elif tag in (5, 6):
@@ -33,11 +33,11 @@ def Sınıf_girdi_ad(path):
         elif tag == 15:
             r.Okuma(3)
         else:
-            raise derleme_hatası('알 수 없는 sabit_değer Tip_değer: ' + str(tag))
+            raise derleme_hatası('알 sayı 없는 sabit_değer Tip_değer: ' + str(tag))
         i += 1
     r.Okuma(2)
     try:
-        name = pool[pool[r.수('H')]]
+        name = pool[pool[r.sayı('H')]]
     except (IndexError, TypeError):
         raise derleme_hatası('잘못된 Sınıf_değer İsim Başvuru')
     if not isinstance(name, str) or any(p in ('', '.', '..') for p in name.split('/')) or '\\' in name:
@@ -55,13 +55,13 @@ def açmak_girdi(args):
     from derleyici import derleme_hatası
     output = Path(args.output).absolute()
     if ':' in str(output):
-        raise derleme_hatası('yürütmek_komut dosya 경로에는 Java Sınıf_değer yol 구분자인 콜론(:)을 사용할 수 없음')
+        raise derleme_hatası('yürütmek_komut dosya 경로에는 Java Sınıf_değer yol 구분자인 콜론(:)을 사용할 sayı 없음')
     if output.is_symlink():
-        raise derleme_hatası('출력은 심볼릭 링크일 수 없음')
+        raise derleme_hatası('출력은 심볼릭 링크일 sayı 없음')
     inputs = [Path(p).resolve() for p in args.sources]
     dependencies = [Path(p).resolve() for p in args.classpath]
     if output.resolve() in inputs + dependencies:
-        raise derleme_hatası('출력이 입력과 같음')
+        raise derleme_hatası('출력이 입력과 eşitMetin')
     for p in inputs + dependencies:
         if not p.exists():
             raise derleme_hatası('입력이 없음: ' + str(p))
@@ -86,7 +86,7 @@ def açmak_girdi(args):
         for i, p in enumerate(inputs + dependencies):
             if p.is_dir():
                 if p == output.parent or p in output.parents:
-                    raise derleme_hatası('metinÇıktısı 디렉터리를 포함한 artış_değer 디렉터리는 사용할 수 없음')
+                    raise derleme_hatası('metinÇıktısı 디렉터리를 포함한 artış_değer 디렉터리는 사용할 sayı 없음')
                 dest = lib / ('dependency-' + str(i))
                 shutil.copytree(str(p), str(dest), symlinks=False)
                 paths.append(str(dest.relative_to(app)))
@@ -120,7 +120,7 @@ def açmak_girdi(args):
                 with zipfile.ZipFile(str(app / p)) as z:
                     found = found or entry_file in z.namelist()
         if not found:
-            raise derleme_hatası('giriş_noktası_değer 클래스를 찾을 수 없음: ' + args.entry)
+            raise derleme_hatası('giriş_noktası_değer 클래스를 찾을 sayı 없음: ' + args.entry)
         if args.bundle_runtime:
             runtime = Path(args.bundle_runtime).resolve()
             if not (runtime / 'bin/java').is_file():

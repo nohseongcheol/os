@@ -52,9 +52,9 @@ public final class 국가실행기 {
         }
     }
     static String હૅશ_ફાઇલ(Path પથ) throws Exception {
-        MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] ડેટા = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(પથ)) { for (int લંબાઈ_મૂલ્ય; (લંબાઈ_મૂલ્ય = 입력.read(ડેટા)) >= 0;) 계산.update(ડેટા,0,લંબાઈ_મૂલ્ય); }
-        return હૅશ_પાઠ(계산.digest());
+        MessageDigest ગણના = MessageDigest.getInstance("SHA-256"); byte[] ડેટા = new byte[1024 * 1024];
+        try (InputStream ઈનપુટ = Files.newInputStream(પથ)) { for (int લંબાઈ_મૂલ્ય; (લંબાઈ_મૂલ્ય = ઈનપુટ.read(ડેટા)) >= 0;) ગણના.update(ડેટા,0,લંબાઈ_મૂલ્ય); }
+        return હૅશ_પાઠ(ગણના.digest());
     }
     static String હૅશ_પાઠ(byte[] ડેટા) {
         StringBuilder લખાણ = new StringBuilder(); for (byte મૂલ્ય : ડેટા) લખાણ.append(String.format(Locale.ROOT,"%02x",મૂલ્ય & 255)); return લખાણ.toString();
@@ -76,21 +76,21 @@ public final class 국가실행기 {
     static void બહાર_કાઢો(Path સંગ્રહ_મૂલ્ય, Path ગંતવ્ય_મૂલ્ય) throws Exception {
         for (String નામ : 명령출력(Arrays.asList("tar","-tzf",સંગ્રહ_મૂલ્ય.toString())).split("\n")) 내부경로(ગંતવ્ય_મૂલ્ય, નામ);
         for (String લાઇન : 명령출력(Arrays.asList("tar","-tvzf",સંગ્રહ_મૂલ્ય.toString())).split("\n"))
-            if (!લાઇન.isEmpty() && લાઇન.charAt(0) != '-' && લાઇન.charAt(0) != 'd') throw new IOException("외부 링크 또는 특수 파일을 포함한 의존성");
+            if (!લાઇન.isEmpty() && લાઇન.charAt(0) != '-' && લાઇન.charAt(0) != 'd') throw new IOException("외부 링크 또는 ખાસ 파일을 포함한 의존성");
         Files.createDirectories(ગંતવ્ય_મૂલ્ય);
         int સ્થિતિ_મૂલ્ય_e10195a1 = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",સંગ્રહ_મૂલ્ય.toString(),"-C",ગંતવ્ય_મૂલ્ય.toString()).inheritIO().start().waitFor();
         if (સ્થિતિ_મૂલ્ય_e10195a1 != 0) throw new IOException("의존성 સંગ્રહ_મૂલ્ય રિલીઝ_સંગ્રહ નિષ્ફળતા_મૂલ્ય");
     }
-    static void 호출(Path 작업경로, Path ઉપકરણો, List<String> દલીલો, Map<String,String> 환경) throws Exception {
+    static void 호출(Path 작업경로, Path ઉપકરણો, List<String> દલીલો, Map<String,String> પર્યાવરણ) throws Exception {
         List<String> આદેશ = new ArrayList<>(Arrays.asList("python3", ઉપકરણો.toString())); આદેશ.addAll(દલીલો);
-        ProcessBuilder અમલ_કરો_આદેશ = new ProcessBuilder(આદેશ).directory(작업경로.toFile()).inheritIO(); અમલ_કરો_આદેશ.environment().putAll(환경);
+        ProcessBuilder અમલ_કરો_આદેશ = new ProcessBuilder(આદેશ).directory(작업경로.toFile()).inheritIO(); અમલ_કરો_આદેશ.environment().putAll(પર્યાવરણ);
         int સ્થિતિ_મૂલ્ય_e10195a1 = અમલ_કરો_આદેશ.start().waitFor(); if (સ્થિતિ_મૂલ્ય_e10195a1 != 0) throw new IOException("ઉપકરણો નિષ્ફળતા_મૂલ્ય: " + ઉપકરણો + " (" + સ્થિતિ_મૂલ્ય_e10195a1 + ")");
     }
     @SuppressWarnings("unchecked")
     public static void main(String[] દલીલો) throws Exception {
         if (દલીલો.length < 1) throw new IllegalArgumentException("build, run, desktop, image, check, test-system 중 동작을 지정하세요");
         String ક્રિયા = દલીલો[0];
-        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(ક્રિયા)) throw new IllegalArgumentException("알 수 없는 ક્રિયા");
+        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(ક્રિયા)) throw new IllegalArgumentException("알 નંબર 없는 ક્રિયા");
         Path પ્રોજેક્ટ_રૂટ = Paths.get(System.getProperty("worldos.edition.root")).toAbsolutePath().normalize();
         Map<String,Object> સુયોજના = (Map<String,Object>)new 자료해석기(Files.readString(પ્રોજેક્ટ_રૂટ.resolve("native.json"),StandardCharsets.UTF_8)).વાંચો();
         Path સ્રોત_ટ્રી = 내부경로(પ્રોજેક્ટ_રૂટ,(String)સુયોજના.get("source")), કર્નેલ_મૂલ્ય = 내부경로(સ્રોત_ટ્રી,(String)સુયોજના.get("native"));
@@ -104,40 +104,40 @@ public final class 국가실행기 {
         if (!હૅશ_ફાઇલ(સંગ્રહ_મૂલ્ય).equals(기대해시)) throw new IOException("의존성 SHA-256 불일치");
         Path 표식 = સ્રોત_ટ્રી.resolve(".vendor-sha256");
         if (!Files.isRegularFile(표식) || !Files.readString(표식).trim().equals(기대해시)) { બહાર_કાઢો(સંગ્રહ_મૂલ્ય, સ્રોત_ટ્રી); Files.writeString(표식,기대해시 + "\n"); }
-        Map<String,String> 환경 = new HashMap<>(System.getenv());
+        Map<String,String> પર્યાવરણ = new HashMap<>(System.getenv());
         Path ipConfig = null;
-        if (환경.containsKey("IP_CONFIG")) ipConfig = Paths.get(환경.get("IP_CONFIG")).toAbsolutePath().normalize();
+        if (પર્યાવરણ.containsKey("IP_CONFIG")) ipConfig = Paths.get(પર્યાવરણ.get("IP_CONFIG")).toAbsolutePath().normalize();
         else for (Path parent = પ્રોજેક્ટ_રૂટ; parent != null; parent = parent.getParent()) {
             if (Files.isRegularFile(parent.resolve("ip.conf"))) { ipConfig = parent.resolve("ip.conf"); break; }
         }
         if (ipConfig == null) ipConfig = સ્રોત_ટ્રી.resolve("ip.conf");
         if (!Files.isRegularFile(ipConfig)) throw new IOException("Missing ip.conf: " + ipConfig);
-        환경.put("IP_CONFIG", ipConfig.toString());
-        if (Arrays.asList("run","desktop","test-system").contains(ક્રિયા) && !환경.containsKey("QEMU_AARCH64")) {
+        પર્યાવરણ.put("IP_CONFIG", ipConfig.toString());
+        if (Arrays.asList("run","desktop","test-system").contains(ક્રિયા) && !પર્યાવરણ.containsKey("QEMU_AARCH64")) {
             Path એપ્લિકેશન_લૉન્ચર = સાધન_મૂલ્ય.resolve("host/qemu"), 실행기표식 = સાધન_મૂલ્ય.resolve("host/.qemu-sha256");
             String લૉન્ચર_હૅશ = (String)સુયોજના.get("qemu_sha256");
             if (!Files.isRegularFile(એપ્લિકેશન_લૉન્ચર) || !Files.isRegularFile(실행기표식) || !Files.readString(실행기표식).trim().equals(લૉન્ચર_હૅશ)) {
                 Path લૉન્ચર_સંગ્રહ = સાધન_મૂલ્ય.resolve("qemu-host.tar.gz"); if (!હૅશ_ફાઇલ(લૉન્ચર_સંગ્રહ).equals(લૉન્ચર_હૅશ)) throw new IOException("QEMU SHA-256 불일치");
                 બહાર_કાઢો(લૉન્ચર_સંગ્રહ,સાધન_મૂલ્ય.resolve("host")); Files.writeString(실행기표식,લૉન્ચર_હૅશ + "\n");
             }
-            환경.put("QEMU_AARCH64",એપ્લિકેશન_લૉન્ચર.toString());
+            પર્યાવરણ.put("QEMU_AARCH64",એપ્લિકેશન_લૉન્ચર.toString());
         }
-        MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
-        for (String નામ : 소유파일들) { 계산.update(નામ.getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(내부경로(સ્રોત_ટ્રી,નામ))); }
-        계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
-        String સ્રોત_હૅશ = હૅશ_પાઠ(계산.digest()); Path 빌드표식 = કર્નેલ_મૂલ્ય.resolve("build/worldos-source.sha256");
+        MessageDigest ગણના = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
+        for (String નામ : 소유파일들) { ગણના.update(નામ.getBytes(StandardCharsets.UTF_8)); ગણના.update(Files.readAllBytes(내부경로(સ્રોત_ટ્રી,નામ))); }
+        ગણના.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); ગણના.update(Files.readAllBytes(ipConfig));
+        String સ્રોત_હૅશ = હૅશ_પાઠ(ગણના.digest()); Path 빌드표식 = કર્નેલ_મૂલ્ય.resolve("build/worldos-source.sha256");
         if (ક્રિયા.equals("build") || !Files.isRegularFile(빌드표식) || !Files.readString(빌드표식).trim().equals(સ્રોત_હૅશ)) {
-            호출(કર્નેલ_મૂલ્ય,내부경로(કર્નેલ_મૂલ્ય,(String)સુયોજના.get("builder")),Collections.emptyList(),환경);
+            호출(કર્નેલ_મૂલ્ય,내부경로(કર્નેલ_મૂલ્ય,(String)સુયોજના.get("builder")),Collections.emptyList(),પર્યાવરણ);
             Files.writeString(빌드표식,સ્રોત_હૅશ + "\n");
         }
         List<String> 추가인수 = new ArrayList<>(Arrays.asList(દલીલો).subList(1,દલીલો.length));
         if (ક્રિયા.equals("run") || ક્રિયા.equals("desktop")) {
             if (ક્રિયા.equals("desktop")) 추가인수.add(0,"--desktop");
-            호출(કર્નેલ_મૂલ્ય,내부경로(કર્નેલ_મૂલ્ય,(String)સુયોજના.get("runner")),추가인수,환경);
-        } else if (ક્રિયા.equals("image")) 호출(કર્નેલ_મૂલ્ય,내부경로(કર્નેલ_મૂલ્ય,(String)સુયોજના.get("image_builder")),추가인수,환경);
+            호출(કર્નેલ_મૂલ્ય,내부경로(કર્નેલ_મૂલ્ય,(String)સુયોજના.get("runner")),추가인수,પર્યાવરણ);
+        } else if (ક્રિયા.equals("image")) 호출(કર્નેલ_મૂલ્ય,내부경로(કર્નેલ_મૂલ્ય,(String)સુયોજના.get("image_builder")),추가인수,પર્યાવરણ);
         else if (ક્રિયા.equals("test-system")) {
             추가인수.add(0,પ્રોજેક્ટ_રૂટ.toString()); 추가인수.add(0,"--edition");
-            호출(કર્નેલ_મૂલ્ય,내부경로(કર્નેલ_મૂલ્ય,(String)સુયોજના.get("system_tester")),추가인수,환경);
+            호출(કર્નેલ_મૂલ્ય,내부경로(કર્નેલ_મૂલ્ય,(String)સુયોજના.get("system_tester")),추가인수,પર્યાવરણ);
         }
     }
 }

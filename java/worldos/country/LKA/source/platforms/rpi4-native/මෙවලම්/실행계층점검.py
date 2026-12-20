@@ -27,7 +27,7 @@ def ක්_රියාත්මක_කරන්න_2():
         'අවසරය_චෙක්පත': '''public class අවසරය_චෙක්පත {
  public static void main(String[] විස්තාරක) {
   System.out.println("EL0_PROBE_READY");
-  int 수 = 0; while (true) { 수++; }
+  int අංක = 0; while (true) { අංක++; }
  }
 }''',
         'ජාලය_චෙක්පත': '''import java.net.*;
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(ලොගය_පේළිය)
                 ඊමේල්('java 창예제\n'.encode())
-                받기('GUI 예제 පිළියෙල_කරන්න: 창예제\r\n'.encode(), 처음)
+                받기('GUI උදාහරණය පිළියෙල_කරන්න: 창예제\r\n'.encode(), 처음)
                 처음 = len(ලොගය_පේළිය)
                 ඊමේල්(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

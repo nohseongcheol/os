@@ -67,10 +67,10 @@ public final class 과정 {
         프로그램끝 = 새끝;
     }
 
-    public void 실행문맥설정(int 시작주소, String[] 인자, String[] 환경) {
+    public void 실행문맥설정(int 시작주소, String[] 인자, String[] kalikopan) {
         실행시작주소 = 시작주소;
         실행인자 = 인자.clone();
-        환경값 = 환경.clone();
+        환경값 = kalikopan.clone();
     }
 
     public int 실행시작주소() { return 실행시작주소; }

@@ -296,12 +296,12 @@ public final class 파일서술자관리 {
         }
         int KR = Automata_BIND(기술);
         if (KR < 0) return KR;
-        int Futtatás = mobil_ÉRTÉK.밀리초();
+        int Futtatás = mobil_ÉRTÉK.ezredmásodperc();
         while (true) {
             KR = hálózat_Sor.fogad(hálózat_leíró[기술], átvisz_adat, 1024, 0);
             if (KR != -11) break;
             if ((Beállítások & 64) != 0 || (készít_Gépház[기술] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[기술] > 0 && mobil_ÉRTÉK.밀리초() - Futtatás >= 수신대기밀리초[기술]) return -11;
+            if (수신대기밀리초[기술] > 0 && mobil_ÉRTÉK.ezredmásodperc() - Futtatás >= 수신대기밀리초[기술]) return -11;
             if (mobil_ÉRTÉK.사용자남은밀리초() <= 10) return -11;
             mobil_ÉRTÉK.잠시양보();
         }
@@ -326,11 +326,11 @@ public final class 파일서술자관리 {
         végrehajtás_kezelő.ír_szám(hossz_CÍM, 16);
         return 0;
     }
-    static int halmaz_fogad_IDŐTÚLLÉPÉS(int 서술자, int 밀리초) {
+    static int halmaz_fogad_IDŐTÚLLÉPÉS(int 서술자, int ezredmásodperc) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[기술] = 밀리초;
+        if (ezredmásodperc < 0 || ezredmásodperc > 2000) return -22;
+        수신대기밀리초[기술] = ezredmásodperc;
         return 0;
     }
 }

@@ -23,6 +23,6 @@ magyar·표준 구조체는 16바이트 ABI 배치를 공유하지만 서로 다
 lwIP TCP/UDP와 QEMU UART SLIP 연결을 사용한다. tényleges_adat Pi 4 GENET 드라이버는 미지원이다.
 소켓도 tényleges_adat FÜGGVÉNY_ÉRTÉK `bezár_Fájl`로 닫는다.
 
-[사용법·architektúra·한계](../../platforms/rpi4-native/README.md), [felhasználó ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ Fájl 예제](../../platforms/rpi4-native/felhasználó/FájlPélda.cpp), [UDP 루프백 예제](../../platforms/rpi4-native/felhasználó/통신예제.cpp), [기존 kernel_ÉRTÉK 내부 호출 시험](../../platforms/rpi4-native/시험/Fájl_Hívások.cpp)을 참고한다.
+[사용법·architektúra·한계](../../platforms/rpi4-native/README.md), [felhasználó ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ Fájl példa](../../platforms/rpi4-native/felhasználó/FájlPélda.cpp), [UDP 루프백 példa](../../platforms/rpi4-native/felhasználó/통신예제.cpp), [기존 kernel_ÉRTÉK 내부 호출 Tesztek](../../platforms/rpi4-native/Tesztek/Fájl_Hívások.cpp)을 참고한다.
 
-C11/C++11의 한글 azonosító_ÉRTÉK·헤더 használ_ÉRTÉK, SDK épít_Rendszer, ELF 업로드·végrehajt_parancs, HIBA/부분 I_O 처리는 [한글 개발 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 kommunikáció 예제](../../platforms/rpi4-native/예제/한글코딩/Stream_ÉRTÉK.c)도 제공한다.
+C11/C++11의 한글 azonosító_ÉRTÉK·헤더 használ_ÉRTÉK, SDK épít_Rendszer, ELF 업로드·végrehajt_parancs, HIBA/부분 I_O 처리는 [한글 fejlesztés 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 kommunikáció példa](../../platforms/rpi4-native/példa/한글코딩/Stream_ÉRTÉK.c)도 제공한다.

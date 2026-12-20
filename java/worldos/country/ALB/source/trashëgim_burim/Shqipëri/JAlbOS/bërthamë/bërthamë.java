@@ -3,7 +3,7 @@ package Shqipëri.JAlbOS.bërthamë;
 
 import Shqipëri.JAlbOS.기억공간.Memorie_menaxher;
 import Shqipëri.JAlbOS.기억공간.faqe_menaxher;
-import Shqipëri.JAlbOS.입력.입력관리자;
+import Shqipëri.JAlbOS.Hyrje.입력관리자;
 import Shqipëri.JAlbOS.작업.Proces_VALUE;
 import Shqipëri.JAlbOS.작업.Planifikuesi;
 import Shqipëri.JAlbOS.체계호출.체계호출;

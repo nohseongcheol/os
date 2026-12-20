@@ -3,6 +3,6 @@ package Соединенные_Штаты.JUsaOS.IRQ;
 
 @FunctionalInterface
 public interface IRQ_обработчик {
-    int Процесс_ЗНАЧЕН_ввод(int 저장된쌓임주소);
+    int Процесс_ЗНАЧЕН_ввод(int сохранённыйАдресСтека);
 }
 

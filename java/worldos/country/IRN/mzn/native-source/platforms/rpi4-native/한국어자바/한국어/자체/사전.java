@@ -7,7 +7,7 @@ public final class 사전 {
     public String 넣기(String 열쇠, String 값) { return 항목.put(열쇠, 값); }
     public String 찾기(String 열쇠) { return 항목.get(열쇠); }
     public boolean 있는가(String 열쇠) { return 항목.containsKey(열쇠); }
-    public String 지우기(String 열쇠) { return 항목.remove(열쇠); }
-    public int 크기() { return 항목.size(); }
+    public String حذف(String 열쇠) { return 항목.remove(열쇠); }
+    public int قایده() { return 항목.size(); }
     public void 비우기() { 항목.clear(); }
 }

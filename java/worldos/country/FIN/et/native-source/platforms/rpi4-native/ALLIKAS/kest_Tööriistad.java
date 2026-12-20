@@ -46,7 +46,7 @@ public final class kest_Tööriistad {
         int 처리값 = 명령해석기.RADA(1); if (처리값 >= 0) 처리값 = Mälu_Failid.normaliseerima_VALUE();
         if (처리값 < 0) { 명령해석기.VIGA(처리값); return; }
         int 원본번호 = Mälu_Failid.FIND_kirje(); if (원본번호 < 0) { 명령해석기.VIGA(-2); return; }
-        int kirje_COUNT = Mälu_Failid.길이[원본번호]; for (int Loop_INDEX = 0; Loop_INDEX < kirje_COUNT; Loop_INDEX++) andmed[Loop_INDEX] = Mälu_Failid.자료읽기(원본번호, Loop_INDEX);
+        int kirje_COUNT = Mälu_Failid.pikkus[원본번호]; for (int Loop_INDEX = 0; Loop_INDEX < kirje_COUNT; Loop_INDEX++) andmed[Loop_INDEX] = Mälu_Failid.자료읽기(원본번호, Loop_INDEX);
         처리값 = 명령해석기.RADA(2); if (처리값 >= 0) 처리값 = Mälu_Failid.normaliseerima_VALUE();
         if (처리값 < 0) { 명령해석기.VIGA(처리값); return; }
         if (Mälu_Failid.FIND_kirje() == 원본번호) { if (!이동여부) 명령해석기.VIGA(-22); return; }
@@ -57,7 +57,7 @@ public final class kest_Tööriistad {
     }
     static int number_VALUE(int argument_INDEX) {
         if (argument_INDEX >= 명령해석기.luba_COUNT) return -1;
-        int kirje_COUNT = 0; for (int Loop_INDEX = 0; Loop_INDEX < 명령해석기.길이[argument_INDEX]; Loop_INDEX++) { int koodipunkt = 명령해석기.luba_VALUE_eb540501[명령해석기.시작점[argument_INDEX] + Loop_INDEX]; if (koodipunkt < '0' || koodipunkt > '9' || kirje_COUNT > 10000) return -1; kirje_COUNT = kirje_COUNT * 10 + koodipunkt - '0'; } return kirje_COUNT;
+        int kirje_COUNT = 0; for (int Loop_INDEX = 0; Loop_INDEX < 명령해석기.pikkus[argument_INDEX]; Loop_INDEX++) { int koodipunkt = 명령해석기.luba_VALUE_eb540501[명령해석기.시작점[argument_INDEX] + Loop_INDEX]; if (koodipunkt < '0' || koodipunkt > '9' || kirje_COUNT > 10000) return -1; kirje_COUNT = kirje_COUNT * 10 + koodipunkt - '0'; } return kirje_COUNT;
     }
     static void 세기() {
         int argument_INDEX = 1, 선택번호 = 0;
@@ -78,8 +78,8 @@ public final class kest_Tööriistad {
             bait_andmed = Lugemine();
             if (bait_andmed == 10 || bait_andmed == 256 || bait_andmed < 0) {
                 boolean 찾은여부 = false;
-                for (int Loop_INDEX = 0; Loop_INDEX <= kirje_COUNT - 명령해석기.길이[1]; Loop_INDEX++) {
-                    boolean 같은여부 = true; for (int sisemine_ametikoht = 0; sisemine_ametikoht < 명령해석기.길이[1]; sisemine_ametikoht++) if (andmed[Loop_INDEX + sisemine_ametikoht] != 명령해석기.luba_VALUE_eb540501[명령해석기.시작점[1] + sisemine_ametikoht]) 같은여부 = false;
+                for (int Loop_INDEX = 0; Loop_INDEX <= kirje_COUNT - 명령해석기.pikkus[1]; Loop_INDEX++) {
+                    boolean 같은여부 = true; for (int sisemine_ametikoht = 0; sisemine_ametikoht < 명령해석기.pikkus[1]; sisemine_ametikoht++) if (andmed[Loop_INDEX + sisemine_ametikoht] != 명령해석기.luba_VALUE_eb540501[명령해석기.시작점[1] + sisemine_ametikoht]) 같은여부 = false;
                     if (같은여부) 찾은여부 = true;
                 }
                 if (찾은여부 && (kirje_COUNT > 0 || bait_andmed == 10)) { for (int Loop_INDEX = 0; Loop_INDEX < kirje_COUNT; Loop_INDEX++) Tahvel.직렬쓰기(andmed[Loop_INDEX]); 단말.문자(10); 일치수++; }

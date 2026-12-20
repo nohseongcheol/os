@@ -18,9 +18,9 @@ INC = -I. -I$(TOP) -I$(BUILD) -I../gebruikersruimte -I../../../posix-kor/arm64-n
 CFLAGS = --target=aarch64-none-elf -mcpu=cortex-a72 -mgeneral-regs-only -std=gnu11 -Os -g \
     -ffreestanding -fno-builtin -fno-stack-protector -fno-pic -fno-unwind-tables \
     -fno-asynchronous-unwind-tables -ffunction-sections -fdata-sections -DNDEBUG $(INC)
-SRC_C = starten.c 제이코로스모듈.c shared/libc/string0.c shared/libc/printf.c shared/runtime/gchelper_native.c extmod/modhashlib.c extmod/modjson.c
-SRC_QSTR += starten.c 제이코로스모듈.c extmod/modhashlib.c extmod/modjson.c
-OBJ = $(PY_CORE_O) $(addprefix $(BUILD)/,$(SRC_C:.c=.o)) $(BUILD)/수거저장기.o
+SRC_C = starten.c eigenKernelmodule.c shared/libc/string0.c shared/libc/printf.c shared/runtime/gchelper_native.c extmod/modhashlib.c extmod/modjson.c
+SRC_QSTR += starten.c eigenKernelmodule.c extmod/modhashlib.c extmod/modjson.c
+OBJ = $(PY_CORE_O) $(addprefix $(BUILD)/,$(SRC_C:.c=.o)) $(BUILD)/registersVanGeheugenopruimer.o
 all: ../build/user/python.elf
 ../build/user/python.elf: $(OBJ) ../build/user/start.o ../gebruikersruimte/koppelindeling.ld
 	$(ECHO) "LINK $@"

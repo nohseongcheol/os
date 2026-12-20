@@ -34,7 +34,7 @@ def Create_gumagamit_SPACE(root_path, repository_path, 시언어번역기, 시�
         kategorya_path = Path(작업경로)
         Mag_execute_utos(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', kategorya_path, '-sourcepath', kategorya_path, '-d', kategorya_path] +
-            [data_posisyon for data_posisyon in sorted((repository_path / 'os/gumagamit/자바').glob('*.java')) if data_posisyon.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [data_posisyon for data_posisyon in sorted((repository_path / 'os/gumagamit/Java').glob('*.java')) if data_posisyon.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         Mag_execute_utos(['sh', repository_path / 'compiler/미리번역.sh', '--entry', 'tool_pagpasok.run',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(kategorya_path.glob('*.class')))
     압축해제경로 = root_path / 'vendor/uzlib'

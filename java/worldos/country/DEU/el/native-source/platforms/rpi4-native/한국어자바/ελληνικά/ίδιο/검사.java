@@ -4,7 +4,7 @@ package ελληνικά.ίδιο;
 /** 검사(檢査): εκτελώ_εντολή 예제와 시험에서 기대한 조건을 확인한다. */
 public final class 검사 {
     private 검사() {}
-    public static void 참인지(boolean πάθηση, String 까닭) {
-        if (!πάθηση) throw new άκυρος_όρισμα_εξαίρεση(까닭);
+    public static void 참인지(boolean πάθηση, String αιτία) {
+        if (!πάθηση) throw new άκυρος_όρισμα_εξαίρεση(αιτία);
     }
 }

@@ -22,10 +22,10 @@ def Pokreni():
     해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');Argumenti=해석기.parse_args()
     projicirati_koijen=Path(__file__).resolve().parents[1];Postavke={};naziv_tabela={}
     if Argumenti.edition:
-        나라=Argumenti.edition.resolve();Postavke=json.loads((나라/'native.json').read_text());naziv_tabela=Postavke['identifiers'];projicirati_koijen=나라/Postavke['source']/Postavke['native']
+        zemlja=Argumenti.edition.resolve();Postavke=json.loads((zemlja/'native.json').read_text());naziv_tabela=Postavke['identifiers'];projicirati_koijen=zemlja/Postavke['source']/Postavke['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        organizator=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(zemlja/'native-edition.py'),'check'])
+        organizator=zemlja/'host/qemu'
         if organizator.is_file():os.environ['QEMU_AARCH64']=str(organizator)
     Alati=projicirati_koijen/Path(Postavke.get('runner','Alati/Izvrši_komanda.py')).parent
     sys.path.insert(0,str(Alati))

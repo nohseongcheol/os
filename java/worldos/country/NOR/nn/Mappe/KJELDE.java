@@ -9,15 +9,15 @@ public class KJELDE {
         Files.writeString(Fil, "Hello from WorldOS!\n");
         System.out.print(Files.readString(Fil));
         SwingUtilities.invokeLater(() -> {
-            JFrame window = new JFrame("WorldOS · OpenJDK · Swing");
+            JFrame vindauge = new JFrame("WorldOS · OpenJDK · Swing");
             JButton button = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
             button.setFont(new Font("Dialog", Font.PLAIN, 24));
-            button.addActionListener(Hending -> JOptionPane.showMessageDialog(window, "Swing is running inside Linux."));
-            window.add(button);
-            window.setSize(720, 200);
-            window.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-            window.setLocationRelativeTo(null);
-            window.setVisible(true);
+            button.addActionListener(Hending -> JOptionPane.showMessageDialog(vindauge, "Swing is running inside Linux."));
+            vindauge.add(button);
+            vindauge.setSize(720, 200);
+            vindauge.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+            vindauge.setLocationRelativeTo(null);
+            vindauge.setVisible(true);
         });
     }
 }

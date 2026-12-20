@@ -21,8 +21,8 @@ public final class Verbindung {
         } catch (java.io.IOException Feeler) { throw 예외변환.I_O(Feeler); }
         catch (RuntimeException Feeler) { throw 예외변환.ausféieren_Befeel(Feeler); }
     }
-    public void TIMEOUT(int 밀리초) throws 입출력예외 {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void TIMEOUT(int Millisekonn) throws 입출력예외 {
+        try { 표준연결.setSoTimeout(Millisekonn);
         } catch (java.io.IOException Feeler) { throw 예외변환.I_O(Feeler); }
         catch (RuntimeException Feeler) { throw 예외변환.ausféieren_Befeel(Feeler); }
     }

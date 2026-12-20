@@ -22,10 +22,10 @@ def Laf():
     해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');인수=해석기.parse_args()
     projezéieren_Racinn=Path(__file__).resolve().parents[1];Astellungen={};Numm_Tabell={}
     if 인수.edition:
-        나라=인수.edition.resolve();Astellungen=json.loads((나라/'native.json').read_text());Numm_Tabell=Astellungen['identifiers'];projezéieren_Racinn=나라/Astellungen['source']/Astellungen['native']
+        Land=인수.edition.resolve();Astellungen=json.loads((Land/'native.json').read_text());Numm_Tabell=Astellungen['identifiers'];projezéieren_Racinn=Land/Astellungen['source']/Astellungen['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        Host=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(Land/'native-edition.py'),'check'])
+        Host=Land/'host/qemu'
         if Host.is_file():os.environ['QEMU_AARCH64']=str(Host)
     Tools=projezéieren_Racinn/Path(Astellungen.get('runner','Tools/ausféieren_Befeel.py')).parent
     sys.path.insert(0,str(Tools))

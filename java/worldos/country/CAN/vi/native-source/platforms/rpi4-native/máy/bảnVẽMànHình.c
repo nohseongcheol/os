@@ -28,3 +28,7 @@ void bảnVẽHoànThànhBoMạch(void){kếtThúcVẽJava();}
 uintptr_t điểmẢnhBoMạch(uintptr_t vịTríNgang,uintptr_t vịTríDọc,uintptr_t giáTrịMàu){return (unsigned)điểmẢnhVẽJava((int)vịTríNgang,(int)vịTríDọc,(int)giáTrịMàu);}
 void lấpHìnhChữNhậtBoMạch(int vịTríNgang,int vịTríDọc,int khoảngTrảiRộng,int độDài,uint32_t giáTrịMàu){hìnhChữNhậtVẽJava(vịTríNgang,vịTríDọc,khoảngTrảiRộng,độDài,(int)giáTrịMàu);}
 void conTrỏBoMạch(int vịTríNgang,int vịTríDọc,unsigned giáTrịHình){conTrỏVẽJava(vịTríNgang,vịTríDọc,(int)giáTrịHình);}
+
+extern __typeof__(ghiBộĐệmKhungBoMạch) board_framebuffer_write __attribute__((alias("ghiBộĐệmKhungBoMạch")));
+extern __typeof__(điểmẢnhBoMạch) board_pixel __attribute__((alias("điểmẢnhBoMạch")));
+extern __typeof__(đọcBộĐệmKhungBoMạch) board_framebuffer_read __attribute__((alias("đọcBộĐệmKhungBoMạch")));

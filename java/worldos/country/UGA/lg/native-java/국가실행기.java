@@ -5,7 +5,7 @@ import java.nio.file.*;
 import java.security.MessageDigest;
 import java.util.*;
 
-/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */
+/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java Ebikozesebwa. */
 public final class 국가실행기 {
     static final class 자료해석기 {
         final String NNONO; int 위치;
@@ -33,15 +33,15 @@ public final class 국가실행기 {
             if (글자 == '"') {
                 StringBuilder KIGENDERWA = new StringBuilder();
                 while (true) {
-                    char 다음 = NNONO.charAt(위치++); if (다음 == '"') return KIGENDERWA.toString();
-                    if (다음 == '\\') {
-                        다음 = NNONO.charAt(위치++);
-                        if (다음 == 'u') { KIGENDERWA.append((char)Integer.parseInt(NNONO.substring(위치, 위치 + 4),16)); 위치 += 4; continue; }
-                        if (다음 == 'n') 다음 = '\n'; else if (다음 == 'r') 다음 = '\r'; else if (다음 == 't') 다음 = '\t';
-                        else if (다음 == 'b') 다음 = '\b'; else if (다음 == 'f') 다음 = '\f';
-                        else if (다음 != '"' && 다음 != '\\' && 다음 != '/') throw new IllegalArgumentException("문자 이스케이프 Kiremya");
+                    char ewaddako = NNONO.charAt(위치++); if (ewaddako == '"') return KIGENDERWA.toString();
+                    if (ewaddako == '\\') {
+                        ewaddako = NNONO.charAt(위치++);
+                        if (ewaddako == 'u') { KIGENDERWA.append((char)Integer.parseInt(NNONO.substring(위치, 위치 + 4),16)); 위치 += 4; continue; }
+                        if (ewaddako == 'n') ewaddako = '\n'; else if (ewaddako == 'r') ewaddako = '\r'; else if (ewaddako == 't') ewaddako = '\t';
+                        else if (ewaddako == 'b') ewaddako = '\b'; else if (ewaddako == 'f') ewaddako = '\f';
+                        else if (ewaddako != '"' && ewaddako != '\\' && ewaddako != '/') throw new IllegalArgumentException("문자 이스케이프 Kiremya");
                     }
-                    KIGENDERWA.append(다음);
+                    KIGENDERWA.append(ewaddako);
                 }
             }
             int Tandika = 위치 - 1;
@@ -81,10 +81,10 @@ public final class 국가실행기 {
         int 상태 = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",압축.toString(),"-C",목적.toString()).inheritIO().start().waitFor();
         if (상태 != 0) throw new IOException("의존성 압축 해제 실패");
     }
-    static void 호출(Path 작업경로, Path 도구, List<String> 인수, Map<String,String> 환경) throws Exception {
-        List<String> Mulimu = new ArrayList<>(Arrays.asList("python3", 도구.toString())); Mulimu.addAll(인수);
+    static void 호출(Path 작업경로, Path Ebikozesebwa, List<String> 인수, Map<String,String> 환경) throws Exception {
+        List<String> Mulimu = new ArrayList<>(Arrays.asList("python3", Ebikozesebwa.toString())); Mulimu.addAll(인수);
         ProcessBuilder 실행 = new ProcessBuilder(Mulimu).directory(작업경로.toFile()).inheritIO(); 실행.environment().putAll(환경);
-        int 상태 = 실행.start().waitFor(); if (상태 != 0) throw new IOException("도구 실패: " + 도구 + " (" + 상태 + ")");
+        int 상태 = 실행.start().waitFor(); if (상태 != 0) throw new IOException("Ebikozesebwa 실패: " + Ebikozesebwa + " (" + 상태 + ")");
     }
     @SuppressWarnings("unchecked")
     public static void main(String[] 인수) throws Exception {

@@ -19,7 +19,7 @@ def לבצע_פקודה(מילים_טקסט):
 def הפעלה():
     מנתח_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     מנתח_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 ודא_אמת')
-    מנתח_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a שימוש_ערך')
+    מנתח_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 שינוי·컴파일한 libassh.a שימוש_ערך')
     מנתח_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 נסה_שנית_ערך 컴파일하고 커널에 탑재')
     מנתח_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     ארגומנטים = מנתח_48ee4b1b.parse_args()
@@ -50,15 +50,15 @@ def הפעלה():
     if ארגומנטים.tinycc:
         if not ארגומנטים.sdk:
             מנתח_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = ארגומנטים.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        הִתְפַּתְּחוּת = ארגומנטים.sdk.resolve()
+        산술 = sorted((הִתְפַּתְּחוּת / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (הִתְפַּתְּחוּת / 'usr/include/stdio.h').is_file():
             מנתח_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [קטע_נבחר_ערך for קטע_נבחר_ערך in הגדרות if קטע_נבחר_ערך != '-mgeneral-regs-only']
         יעד_ערך = 새묶음 / 'מהדר_כלי.o'
         לבצע_פקודה([מהדר_כלי] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', לשקף_בסיס / 'מ_מהדר', '-I', לשקף_בסיס / 'vendor/tinycc', '-I', לשקף_בסיס / 'משתמש',
-             '-I', בנייה / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', לשקף_בסיס / 'מ_מהדר/מהדר_כלי.c', '-o', יעד_ערך])
+             '-I', בנייה / 'ccompiler', '-isystem', הִתְפַּתְּחוּת / 'usr/include', '-c', לשקף_בסיס / 'מ_מהדר/מהדר_כלי.c', '-o', יעד_ערך])
         לבצע_פקודה([מחבר, '--gc-sections', '-T', לשקף_בסיס / 'משתמש/לקשר_ניווט.ld', '-z', 'max-page-size=4096',
              '-o', בנייה / 'user/cc.elf', בנייה / 'user/start.o', בנייה / 'user/runtime.o', יעד_ערך] +
              [בנייה / 'ccompiler' / (שם + '.o') for שם in ('זמן_ריצה_תמך', 'הפעלה', '미리번역', 'החזר_גשר')] +

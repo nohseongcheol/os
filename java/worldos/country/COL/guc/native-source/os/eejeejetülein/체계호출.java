@@ -73,23 +73,23 @@ public final class 체계호출 {
             if (이름크기 < 1 || 이름크기 > 64) return -22;
             int akaliaa_ajutuu = 0;
             while (akaliaa_ajutuu < 이름크기 && 실행관리.수(가 + 4 + akaliaa_ajutuu * 4) != 0) {
-                주기억파일체계.이름[akaliaa_ajutuu] = 실행관리.수(가 + 4 + akaliaa_ajutuu * 4);
+                주기억파일체계.anülia[akaliaa_ajutuu] = 실행관리.수(가 + 4 + akaliaa_ajutuu * 4);
                 akaliaa_ajutuu++;
             }
-            if (!주기억파일체계.이름검사(주기억파일체계.이름, akaliaa_ajutuu)) return -22;
+            if (!주기억파일체계.이름검사(주기억파일체계.anülia, akaliaa_ajutuu)) return -22;
             if (ee_iyatialujuna == 20) {
-                int anaajaalaa = 주기억파일체계.찾기(주기억파일체계.이름, akaliaa_ajutuu);
+                int anaajaalaa = 주기억파일체계.찾기(주기억파일체계.anülia, akaliaa_ajutuu);
                 if (anaajaalaa < 0) return anaajaalaa;
-                int 크기 = 주기억파일체계.크기들[anaajaalaa];
-                if (크기 > 자료크기) return -90;
+                int Ajaꞌapüin = 주기억파일체계.크기들[anaajaalaa];
+                if (Ajaꞌapüin > 자료크기) return -90;
                 int ejepüsee = serulaalü_ajutuu.파일기억() + anaajaalaa * 주기억파일체계.최대크기;
-                for (int 수 = 0; 수 < 크기; 수++) 실행관리.수쓰기(나 + 4 + 수 * 4, serulaalü_ajutuu.기억읽기(ejepüsee + 수));
-                return 크기;
+                for (int 수 = 0; 수 < Ajaꞌapüin; 수++) 실행관리.수쓰기(나 + 4 + 수 * 4, serulaalü_ajutuu.기억읽기(ejepüsee + 수));
+                return Ajaꞌapüin;
             }
             if (다 < 0 || 다 > 자료크기) return -22;
             if (다 > 주기억파일체계.최대크기) return -90;
             for (int 수 = 0; 수 < 다; 수++) 주기억파일체계.anaataa_ajutuu[수] = 실행관리.수(나 + 4 + 수 * 4) & 255;
-            return 주기억파일체계.저장(주기억파일체계.이름, akaliaa_ajutuu, 주기억파일체계.anaataa_ajutuu, 다);
+            return 주기억파일체계.저장(주기억파일체계.anülia, akaliaa_ajutuu, 주기억파일체계.anaataa_ajutuu, 다);
         }
         return -38;
     }

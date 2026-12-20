@@ -1,4 +1,4 @@
-"""własny 커널의 nazwa_pliku·komunikacja·화면 호출과 polski wyjątek. 표준 이름은 이 연결부에서만 쓴다."""
+"""własny 커널의 nazwa_pliku·komunikacja·ekran 호출과 polski wyjątek. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as system_operacyjny
 import sys as CLR
 
@@ -13,10 +13,10 @@ liczba_całkowita = int
 다시시도오류 = 11
 
 class błąd_systemu(OSError):
-    def __init__(자신, INDEKS, 설명="system_operacyjny 작업에 실패했습니다."):
-        super().__init__(INDEKS, 설명)
+    def __init__(자신, INDEKS, Opis="system_operacyjny 작업에 실패했습니다."):
+        super().__init__(INDEKS, Opis)
         자신.INDEKS = INDEKS
-        자신.설명 = 설명
+        자신.Opis = Opis
 
 def 운영호출(FUNKCJA_WARTOŚĆ, *argumenty):
     try:
@@ -64,4 +64,4 @@ def 화면크기():
 def 그림기다리기():
     return 운영호출(system_operacyjny.wait_key)
 
-밀리초 = system_operacyjny.ticks_ms
+milisekunda = system_operacyjny.ticks_ms

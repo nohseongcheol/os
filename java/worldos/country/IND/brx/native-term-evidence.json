@@ -38,5 +38,1161 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "나라": "हादोर",
+      "언어": "राव",
+      "초": "सेकेण्ड",
+      "하나": "से",
+      "간격": "लांदां_जायगा_होनाय",
+      "값": "बेसेन",
+      "거짓": "नंखाय",
+      "결과": "फिथाय",
+      "계승": "फेक्टरियाल",
+      "그림": "सावगारि",
+      "글꼴": "फन्ट",
+      "길이": "गोलावथि",
+      "깊이": "गोथौ",
+      "내용": "थानाय_आयदा",
+      "너비": "गुवारथि",
+      "높이": "गोजौथि",
+      "단어": "सोदोब",
+      "닫기": "बन्द_खालाम",
+      "대상": "थांखिनाय",
+      "라이브러리": "बिजाब_बाख्रि",
+      "마침": "जोबनाय",
+      "매크로": "मेक्र",
+      "모드": "म_ड",
+      "목록": "फारिलाइ",
+      "무시": "नेवसि",
+      "바꾸기": "जायगा_सोलाय_हो",
+      "방향": "बिथिं",
+      "배열": "एररे",
+      "보기": "नुथाय",
+      "복사": "कपि_खालाम",
+      "사전": "सोदोब_बिहुं",
+      "새라이브러리": "गोदान_बिजाब_बाख्रि",
+      "색": "गाब",
+      "서식": "दाथाय",
+      "선택": "सायखनाय",
+      "선택사항": "उफ्राफोर",
+      "설명": "बेखेवनाय",
+      "설정": "फज_नाय",
+      "수정": "सोलाय_हो",
+      "시간": "सम",
+      "아래": "गाहाय",
+      "암호": "पासवर्ड",
+      "열": "खाम्फा",
+      "열기": "खेव",
+      "예제": "बिदिन्थि",
+      "오류": "गोरोनथि",
+      "오른쪽": "आगदा",
+      "왼쪽": "आगसि",
+      "원문": "फुंखा_क_ड",
+      "위": "गोजौ",
+      "위치": "थासारि",
+      "유니코드": "इउनिक_ड",
+      "이동": "लोरि",
+      "입력": "इनपुट_खालाम",
+      "입력줄": "इनपुट_सारि",
+      "자바": "Java",
+      "정수": "आबुं_अनजिमा",
+      "주소": "थं",
+      "줄간격": "सारि_लांदां_जायगा_होनाय",
+      "참": "थार",
+      "참조": "मखनाय",
+      "최대": "बांसिन_बिबां",
+      "최소": "खम_बिबां",
+      "크기": "महर",
+      "통신": "फोनांजाब",
+      "특수": "जुनिया",
+      "파이썬": "Python",
+      "파일": "फाइल",
+      "파일명": "फाइलनि_मुं",
+      "패턴": "नुमुना",
+      "편집": "सुजु",
+      "플래그": "फिरफिलाफोर",
+      "필드이름": "फोथारनि_मुं",
+      "함수": "हाबा_फारि",
+      "합": "दाजाबगासै",
+      "행": "सारि",
+      "화상": "बिटमेप",
+      "확장": "बांहोनाय",
+      "활성화": "हानाय_खालाम",
+      "test_낱말": "test_सोदोब",
+      "test_언어": "test_राव"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "간격": [
+      "लांदां जायगा होनाय",
+      "ui/libreoffice/e94cca7ab8b39a8e"
+    ],
+    "값": [
+      "बेसेन",
+      "ui/libreoffice/7755e521cc79c909"
+    ],
+    "거짓": [
+      "नंखाय",
+      "ui/libreoffice/6b1ce6e34b2305b9"
+    ],
+    "결과": [
+      "फिथाय",
+      "ui/libreoffice/6323aada9addc500"
+    ],
+    "계승": [
+      "फेक्टरियाल",
+      "ui/libreoffice/311a447e7f828ad1"
+    ],
+    "그림": [
+      "सावगारि",
+      "ui/libreoffice/f842b752840728ae"
+    ],
+    "글꼴": [
+      "फन्ट",
+      "ui/libreoffice/ca6a426d56096c7a"
+    ],
+    "길이": [
+      "गोलावथि",
+      "ui/libreoffice/97a030089de14e24"
+    ],
+    "깊이": [
+      "गोथौ",
+      "ui/libreoffice/81f12a100b2e348a"
+    ],
+    "나라": [
+      "हादोर",
+      "wikt-native/Bodo (India)"
+    ],
+    "내용": [
+      "थानाय आयदा",
+      "ui/libreoffice/3d4a13fea62a09d9"
+    ],
+    "너비": [
+      "गुवारथि-",
+      "ui/libreoffice/dc80f64ce14149bb"
+    ],
+    "높이": [
+      "गोजौथि",
+      "ui/libreoffice/b73fd14ac6541efd"
+    ],
+    "단어": [
+      "सोदोब",
+      "ui/libreoffice/c0671b4a202a9804"
+    ],
+    "닫기": [
+      "बन्द खालाम",
+      "ui/libreoffice/59326a022e29736a"
+    ],
+    "대상": [
+      "थांखिनाय",
+      "ui/libreoffice/449782fd8055d2a5"
+    ],
+    "라이브러리": [
+      "बिजाब बाख्रि",
+      "ui/libreoffice/cb76cac3151e6a0b"
+    ],
+    "마침": [
+      "जोबनाय",
+      "ui/libreoffice/7fd4c35f8df13346"
+    ],
+    "매크로": [
+      "मेक्र'",
+      "ui/libreoffice/a823835237b3aa2f"
+    ],
+    "모드": [
+      "म'ड",
+      "ui/libreoffice/03b4c481a1f60bf1"
+    ],
+    "목록": [
+      "फारिलाइ",
+      "ui/libreoffice/dc6d281fa1058592"
+    ],
+    "무시": [
+      "नेवसि",
+      "ui/libreoffice/e61d92fa4781193b"
+    ],
+    "바꾸기": [
+      "जायगा सोलाय हो",
+      "ui/libreoffice/e0ece8cfb85858ef"
+    ],
+    "방향": [
+      "बिथिं",
+      "ui/libreoffice/10083f0d7768a0dd"
+    ],
+    "배열": [
+      "एररे",
+      "ui/libreoffice/7fd34920e7f83e3b"
+    ],
+    "보기": [
+      "नुथाय",
+      "ui/libreoffice/65cceef74cf3d153"
+    ],
+    "복사": [
+      "कपि खालाम",
+      "ui/libreoffice/f27024c5c3dca3ae"
+    ],
+    "사전": [
+      "सोदोब बिहुं",
+      "ui/libreoffice/6115ee9293292e86"
+    ],
+    "새라이브러리": [
+      "गोदान बिजाब बाख्रि",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "색": [
+      "गाब",
+      "ui/libreoffice/3dde9a55dec2e4c9"
+    ],
+    "서식": [
+      "दाथाय",
+      "ui/libreoffice/74ec0397d624d287"
+    ],
+    "선택": [
+      "सायखनाय",
+      "ui/libreoffice/592a4ffe69dc3513"
+    ],
+    "선택사항": [
+      "उफ्राफोर",
+      "ui/libreoffice/29c4cb07d8bf5f46"
+    ],
+    "설명": [
+      "बेखेवनाय",
+      "ui/libreoffice/f1a360969e9b732b"
+    ],
+    "설정": [
+      "फज'नाय",
+      "ui/libreoffice/19af9411bbfe36a2"
+    ],
+    "수정": [
+      "सोलाय हो",
+      "ui/libreoffice/e7f16165711fa81c"
+    ],
+    "시간": [
+      "सम",
+      "ui/libreoffice/e57a31703aa1b1e8"
+    ],
+    "아래": [
+      "गाहाय",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "암호": [
+      "पासवर्ड",
+      "ui/libreoffice/616a3d9a1fa014ab"
+    ],
+    "언어": [
+      "राव",
+      "wikt-native/Bodo (India)"
+    ],
+    "열": [
+      "खाम्फा",
+      "ui/libreoffice/aa31e302f01fb7cd"
+    ],
+    "열기": [
+      "खेव",
+      "ui/libreoffice/801b8668ff1665e7"
+    ],
+    "예제": [
+      "बिदिन्थि",
+      "ui/libreoffice/eff2a4be19ac4dc0"
+    ],
+    "오류": [
+      "गोरोनथि",
+      "ui/libreoffice/b50a6e41412bb184"
+    ],
+    "오른쪽": [
+      "आगदा",
+      "ui/libreoffice/b7d81ff3022e008d"
+    ],
+    "왼쪽": [
+      "आगसि",
+      "ui/libreoffice/66987b005f92fa4e"
+    ],
+    "원문": [
+      "फुंखा क'ड",
+      "ui/libreoffice/406d822ed797f31f"
+    ],
+    "위": [
+      "गोजौ",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "위치": [
+      "थासारि",
+      "ui/libreoffice/eeb059cb9a8c43fc"
+    ],
+    "유니코드": [
+      "इउनिक'ड",
+      "ui/libreoffice/680f90bb786e8f2c"
+    ],
+    "이동": [
+      "लोरि",
+      "ui/libreoffice/e8848168f6e0cb7d"
+    ],
+    "이름": [
+      "मुं",
+      "wikt-native/Bodo (India)"
+    ],
+    "입력": [
+      "इनपुट खालाम",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "입력줄": [
+      "इनपुट सारि",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정수": [
+      "आबुं अनजिमा",
+      "ui/libreoffice/e1869bf0d3273a21"
+    ],
+    "주소": [
+      "थं",
+      "ui/libreoffice/8e7536b28d6052c3"
+    ],
+    "줄간격": [
+      "सारि लांदां जायगा होनाय",
+      "ui/libreoffice/ad92a177b87bc511"
+    ],
+    "참": [
+      "थार",
+      "ui/libreoffice/9f9fa95c9ef33971"
+    ],
+    "참조": [
+      "मखनाय",
+      "ui/libreoffice/f1ed8142e63429c0"
+    ],
+    "초": [
+      "सेकेण्ड",
+      "cldr/date-field-second"
+    ],
+    "최대": [
+      "बांसिन बिबां",
+      "ui/libreoffice/545df275cad7b585"
+    ],
+    "최소": [
+      "खम बिबां",
+      "ui/libreoffice/dbb6d68c23ac2c60"
+    ],
+    "크기": [
+      "महर",
+      "ui/libreoffice/8e7d261e1ea81fa9"
+    ],
+    "통신": [
+      "फोनांजाब",
+      "ui/libreoffice/38d789ae55867e43"
+    ],
+    "특수": [
+      "जुनिया",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일": [
+      "फाइल",
+      "ui/libreoffice/bdd1944fbf2007a3"
+    ],
+    "파일명": [
+      "फाइलनि मुं",
+      "ui/libreoffice/4ca1f69322937722"
+    ],
+    "패턴": [
+      "नुमुना",
+      "ui/libreoffice/0003b802e13f5b90"
+    ],
+    "편집": [
+      "सुजु",
+      "ui/libreoffice/5af193d074b8dfb4"
+    ],
+    "플래그": [
+      "फिरफिलाफोर",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "필드이름": [
+      "फोथारनि मुं",
+      "ui/libreoffice/776ce4b391d532c3"
+    ],
+    "하나": [
+      "से",
+      "wikt-native/Bodo (India)"
+    ],
+    "함수": [
+      "हाबा फारि",
+      "ui/libreoffice/083119b3cf3092d6"
+    ],
+    "합": [
+      "दाजाबगासै",
+      "ui/libreoffice/31cc81ab3ef514dc"
+    ],
+    "행": [
+      "सारि",
+      "ui/libreoffice/7168b46f550d4995"
+    ],
+    "화상": [
+      "बिटमेप",
+      "ui/libreoffice/2af532a5d4e475c2"
+    ],
+    "확장": [
+      "बांहोनाय",
+      "ui/libreoffice/106c083572856f38"
+    ],
+    "활성화": [
+      "हानाय खालाम",
+      "ui/libreoffice/9b8c49f563888432"
+    ]
+  },
+  "dictionary_sources": {
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/e94cca7ab8b39a8e": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "ui/libreoffice/7755e521cc79c909": {
+      "component": "sfx2",
+      "context": "custominfopage|value",
+      "korean": "값",
+      "msgid": "Value",
+      "roles": [
+        "값"
+      ]
+    },
+    "ui/libreoffice/6b1ce6e34b2305b9": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_FALSE",
+      "korean": "거짓",
+      "msgid": "False",
+      "roles": [
+        "거짓"
+      ]
+    },
+    "ui/libreoffice/6323aada9addc500": {
+      "component": "sc",
+      "context": "SC_OPCODE_IFS_MS",
+      "korean": "결과",
+      "msgid": "Result",
+      "roles": [
+        "결과"
+      ]
+    },
+    "ui/libreoffice/311a447e7f828ad1": {
+      "component": "starmath",
+      "context": "RID_FACTX_HELP",
+      "korean": "계승",
+      "msgid": "Factorial",
+      "roles": [
+        "계승"
+      ]
+    },
+    "ui/libreoffice/f842b752840728ae": {
+      "component": "svtools",
+      "context": "STR_DESCRIPTION_FACTORY_DRAW",
+      "korean": "그림",
+      "msgid": "Drawing",
+      "roles": [
+        "그림"
+      ]
+    },
+    "ui/libreoffice/ca6a426d56096c7a": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "글꼴",
+      "msgid": "Font",
+      "roles": [
+        "글꼴"
+      ]
+    },
+    "ui/libreoffice/97a030089de14e24": {
+      "component": "sc",
+      "context": "SC_OPCODE_REPLACE",
+      "korean": "길이",
+      "msgid": "Length",
+      "roles": [
+        "길이"
+      ]
+    },
+    "ui/libreoffice/81f12a100b2e348a": {
+      "component": "svx",
+      "context": "extrustiondepthdialog|label2",
+      "korean": "깊이",
+      "msgid": "Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wikt-native/Bodo (India)/हादोर": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%B9%E0%A4%BE%E0%A4%A6%E0%A5%8B%E0%A4%B0#Bodo_%28India%29",
+      "language": "brx"
+    },
+    "ui/libreoffice/3d4a13fea62a09d9": {
+      "component": "svx",
+      "context": "classificationdialog|label-Content",
+      "korean": "내용",
+      "msgid": "Content",
+      "roles": [
+        "내용"
+      ]
+    },
+    "ui/libreoffice/dc80f64ce14149bb": {
+      "component": "svx",
+      "context": "compressgraphicdialog|label3",
+      "korean": "너비:",
+      "msgid": "Width:",
+      "roles": [
+        "너비"
+      ]
+    },
+    "ui/libreoffice/b73fd14ac6541efd": {
+      "component": "svx",
+      "context": "compressgraphicdialog|label4",
+      "korean": "높이:",
+      "msgid": "Height:",
+      "roles": [
+        "높이"
+      ]
+    },
+    "ui/libreoffice/c0671b4a202a9804": {
+      "component": "cui",
+      "context": "hangulhanjaconversiondialog|label3",
+      "korean": "단어",
+      "msgid": "Word",
+      "roles": [
+        "단어"
+      ]
+    },
+    "ui/libreoffice/59326a022e29736a": {
+      "component": "vcl",
+      "context": "SV_HELPTEXT_CLOSE",
+      "korean": "닫기",
+      "msgid": "Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "ui/libreoffice/449782fd8055d2a5": {
+      "component": "sc",
+      "context": "SC_OPCODE_FORECAST_ETS_ADD",
+      "korean": "대상",
+      "msgid": "Target",
+      "roles": [
+        "대상"
+      ]
+    },
+    "ui/libreoffice/cb76cac3151e6a0b": {
+      "component": "cui",
+      "context": "STR_LIBRARY",
+      "korean": "라이브러리",
+      "msgid": "Library",
+      "roles": [
+        "라이브러리"
+      ]
+    },
+    "ui/libreoffice/7fd4c35f8df13346": {
+      "component": "svx",
+      "context": "RID_SVXSTR_RECOVERYONLY_FINISH",
+      "korean": "마침(~F)",
+      "msgid": "~Finish",
+      "roles": [
+        "마침"
+      ]
+    },
+    "ui/libreoffice/a823835237b3aa2f": {
+      "component": "sc",
+      "context": "erroralerttabpage|actionCB",
+      "korean": "매크로",
+      "msgid": "Macro",
+      "roles": [
+        "매크로"
+      ]
+    },
+    "ui/libreoffice/03b4c481a1f60bf1": {
+      "component": "svtools",
+      "context": "graphicexport|label12",
+      "korean": "모드",
+      "msgid": "Mode",
+      "roles": [
+        "모드"
+      ]
+    },
+    "ui/libreoffice/dc6d281fa1058592": {
+      "component": "sc",
+      "context": "validationcriteriapage|liststore1",
+      "korean": "목록",
+      "msgid": "List",
+      "roles": [
+        "목록"
+      ]
+    },
+    "ui/libreoffice/e61d92fa4781193b": {
+      "component": "vcl",
+      "context": "SV_BUTTONTEXT_IGNORE",
+      "korean": "무시(~I)",
+      "msgid": "~Ignore",
+      "roles": [
+        "무시"
+      ]
+    },
+    "ui/libreoffice/e0ece8cfb85858ef": {
+      "component": "svx",
+      "context": "RID_STR_DATANAV_SUBM_REPLACE",
+      "korean": "바꾸기: ",
+      "msgid": "Replace: ",
+      "roles": [
+        "바꾸기"
+      ]
+    },
+    "ui/libreoffice/10083f0d7768a0dd": {
+      "component": "sc",
+      "context": "filldlg|label1",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "ui/libreoffice/7fd34920e7f83e3b": {
+      "component": "sc",
+      "context": "SC_OPCODE_SUM_PRODUCT",
+      "korean": "배열 ",
+      "msgid": "Array ",
+      "roles": [
+        "배열"
+      ]
+    },
+    "ui/libreoffice/65cceef74cf3d153": {
+      "component": "sfx2",
+      "context": "STR_GID_VIEW",
+      "korean": "보기",
+      "msgid": "View",
+      "roles": [
+        "보기"
+      ]
+    },
+    "ui/libreoffice/f27024c5c3dca3ae": {
+      "component": "sfx2",
+      "context": "STR_HELP_MENU_TEXT_COPY",
+      "korean": "복사(~C)",
+      "msgid": "~Copy",
+      "roles": [
+        "복사"
+      ]
+    },
+    "ui/libreoffice/6115ee9293292e86": {
+      "component": "svtools",
+      "context": "STR_SVT_COLLATE_DICTIONARY",
+      "korean": "사전",
+      "msgid": "Dictionary",
+      "roles": [
+        "사전"
+      ]
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/3dde9a55dec2e4c9": {
+      "component": "sc",
+      "context": "databaroptions|fill_type",
+      "korean": "색",
+      "msgid": "Color",
+      "roles": [
+        "색"
+      ]
+    },
+    "ui/libreoffice/74ec0397d624d287": {
+      "component": "sfx2",
+      "context": "STR_GID_FORMAT",
+      "korean": "서식",
+      "msgid": "Format",
+      "roles": [
+        "서식"
+      ]
+    },
+    "ui/libreoffice/592a4ffe69dc3513": {
+      "component": "svx",
+      "context": "RID_SVXSTR_QRY_PRINT_SELECTION",
+      "korean": "선택(~S)",
+      "msgid": "~Selection",
+      "roles": [
+        "선택"
+      ]
+    },
+    "ui/libreoffice/29c4cb07d8bf5f46": {
+      "component": "sfx2",
+      "context": "STR_GID_OPTIONS",
+      "korean": "선택사항",
+      "msgid": "Options",
+      "roles": [
+        "선택사항"
+      ]
+    },
+    "ui/libreoffice/f1a360969e9b732b": {
+      "component": "xmlsecurity",
+      "context": "selectcertificatedialog|label2",
+      "korean": "설명:",
+      "msgid": "Description:",
+      "roles": [
+        "설명"
+      ]
+    },
+    "ui/libreoffice/19af9411bbfe36a2": {
+      "component": "sc",
+      "context": "solveroptionsdialog|label1",
+      "korean": "설정:",
+      "msgid": "Settings:",
+      "roles": [
+        "설정"
+      ]
+    },
+    "ui/libreoffice/e7f16165711fa81c": {
+      "component": "sfx2",
+      "context": "STR_GID_MODIFY",
+      "korean": "수정",
+      "msgid": "Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/e57a31703aa1b1e8": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_TIME",
+      "korean": "시간",
+      "msgid": "Time",
+      "roles": [
+        "시간"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/libreoffice/616a3d9a1fa014ab": {
+      "component": "svtools",
+      "context": "placeedit|passwordLabel",
+      "korean": "암호:",
+      "msgid": "Password:",
+      "roles": [
+        "암호"
+      ]
+    },
+    "wikt-native/Bodo (India)/राव": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%B5#Bodo_%28India%29",
+      "language": "brx"
+    },
+    "ui/libreoffice/aa31e302f01fb7cd": {
+      "component": "sc",
+      "context": "SC_OPCODE_ADDRESS",
+      "korean": "열",
+      "msgid": "Column",
+      "roles": [
+        "열"
+      ]
+    },
+    "ui/libreoffice/801b8668ff1665e7": {
+      "component": "sfx2",
+      "context": "STR_OPEN",
+      "korean": "열기(~O)",
+      "msgid": "~Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "ui/libreoffice/eff2a4be19ac4dc0": {
+      "component": "sc",
+      "context": "conditionalentry|preview|tooltip_text",
+      "korean": "예제",
+      "msgid": "Example",
+      "roles": [
+        "예제"
+      ]
+    },
+    "ui/libreoffice/b50a6e41412bb184": {
+      "component": "vcl",
+      "context": "SV_MSGBOX_ERROR",
+      "korean": "오류",
+      "msgid": "Error",
+      "roles": [
+        "오류"
+      ]
+    },
+    "ui/libreoffice/b7d81ff3022e008d": {
+      "component": "svx",
+      "context": "RID_SVXITEMS_PAGE_USAGE_RIGHT",
+      "korean": "오른쪽",
+      "msgid": "Right",
+      "roles": [
+        "오른쪽"
+      ]
+    },
+    "ui/libreoffice/66987b005f92fa4e": {
+      "component": "svx",
+      "context": "RID_SVXITEMS_PAGE_USAGE_LEFT",
+      "korean": "왼쪽",
+      "msgid": "Left",
+      "roles": [
+        "왼쪽"
+      ]
+    },
+    "ui/libreoffice/406d822ed797f31f": {
+      "component": "svtools",
+      "context": "STR_DESCRIPTION_SOURCEFILE",
+      "korean": "원본 코드",
+      "msgid": "Source code",
+      "roles": [
+        "원문"
+      ]
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/libreoffice/eeb059cb9a8c43fc": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "위치",
+      "msgid": "Position",
+      "roles": [
+        "위치"
+      ]
+    },
+    "ui/libreoffice/680f90bb786e8f2c": {
+      "component": "svtools",
+      "context": "STR_SVT_COLLATE_UNICODE",
+      "korean": "유니코드",
+      "msgid": "Unicode",
+      "roles": [
+        "유니코드"
+      ]
+    },
+    "ui/libreoffice/e8848168f6e0cb7d": {
+      "component": "sc",
+      "context": "STR_UNDO_MOVE",
+      "korean": "이동",
+      "msgid": "Move",
+      "roles": [
+        "이동"
+      ]
+    },
+    "wikt-native/Bodo (India)/मुं": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%AE%E0%A5%81%E0%A4%82#Bodo_%28India%29",
+      "language": "brx"
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "ui/libreoffice/e1869bf0d3273a21": {
+      "component": "sc",
+      "context": "SC_OPCODE_GCD",
+      "korean": "정수 ",
+      "msgid": "Integer ",
+      "roles": [
+        "정수"
+      ]
+    },
+    "ui/libreoffice/8e7536b28d6052c3": {
+      "component": "cui",
+      "context": "optuserpage|label1",
+      "korean": "주소",
+      "msgid": "Address",
+      "roles": [
+        "주소"
+      ]
+    },
+    "ui/libreoffice/ad92a177b87bc511": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "줄 간격",
+      "msgid": "Line spacing",
+      "roles": [
+        "줄간격"
+      ]
+    },
+    "ui/libreoffice/9f9fa95c9ef33971": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_TRUE",
+      "korean": "참",
+      "msgid": "True",
+      "roles": [
+        "참"
+      ]
+    },
+    "ui/libreoffice/f1ed8142e63429c0": {
+      "component": "svx",
+      "context": "RID_STR_DATANAV_SUBM_REF",
+      "korean": "참조: ",
+      "msgid": "Reference: ",
+      "roles": [
+        "참조"
+      ]
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "ui/libreoffice/545df275cad7b585": {
+      "component": "sc",
+      "context": "SCSTR_VALID_MAXIMUM",
+      "korean": "최대(~M)",
+      "msgid": "~Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "ui/libreoffice/dbb6d68c23ac2c60": {
+      "component": "sc",
+      "context": "SCSTR_VALID_MINIMUM",
+      "korean": "최소(~M)",
+      "msgid": "~Minimum",
+      "roles": [
+        "최소"
+      ]
+    },
+    "ui/libreoffice/8e7d261e1ea81fa9": {
+      "component": "svtools",
+      "context": "graphicexport|label1",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "ui/libreoffice/38d789ae55867e43": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_COMMUNICATION",
+      "korean": "통신",
+      "msgid": "Communication",
+      "roles": [
+        "통신"
+      ]
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "ui/libreoffice/bdd1944fbf2007a3": {
+      "component": "svtools",
+      "context": "STR_DESCRIPTION_FILE",
+      "korean": "파일",
+      "msgid": "File",
+      "roles": [
+        "파일"
+      ]
+    },
+    "ui/libreoffice/4ca1f69322937722": {
+      "component": "basctl",
+      "context": "RID_STR_FILENAME",
+      "korean": "파일 이름:",
+      "msgid": "File name:",
+      "roles": [
+        "파일명"
+      ]
+    },
+    "ui/libreoffice/0003b802e13f5b90": {
+      "component": "svx",
+      "context": "RID_SVXSTR_PATTERN",
+      "korean": "패턴",
+      "msgid": "Pattern",
+      "roles": [
+        "패턴"
+      ]
+    },
+    "ui/libreoffice/5af193d074b8dfb4": {
+      "component": "sfx2",
+      "context": "STR_EDIT_TEMPLATE",
+      "korean": "편집(~E)",
+      "msgid": "~Edit",
+      "roles": [
+        "편집"
+      ]
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "ui/libreoffice/776ce4b391d532c3": {
+      "component": "sc",
+      "context": "pivotfilterdialog|label3",
+      "korean": "필드명",
+      "msgid": "Field name",
+      "roles": [
+        "필드이름"
+      ]
+    },
+    "wikt-native/Bodo (India)/से": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A4%B8%E0%A5%87#Bodo_%28India%29",
+      "language": "brx"
+    },
+    "ui/libreoffice/083119b3cf3092d6": {
+      "component": "sc",
+      "context": "SC_OPCODE_AGGREGATE",
+      "korean": "함수",
+      "msgid": "Function",
+      "roles": [
+        "함수"
+      ]
+    },
+    "ui/libreoffice/31cc81ab3ef514dc": {
+      "component": "svx",
+      "context": "functionmenu|sum",
+      "korean": "합",
+      "msgid": "Sum",
+      "roles": [
+        "합"
+      ]
+    },
+    "ui/libreoffice/7168b46f550d4995": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "행",
+      "msgid": "Row",
+      "roles": [
+        "행"
+      ]
+    },
+    "ui/libreoffice/2af532a5d4e475c2": {
+      "component": "svx",
+      "context": "RID_SVXSTR_BITMAP",
+      "korean": "비트맵",
+      "msgid": "Bitmap",
+      "roles": [
+        "화상"
+      ]
+    },
+    "ui/libreoffice/106c083572856f38": {
+      "component": "desktop",
+      "context": "RID_STR_PACKAGE_BUNDLE",
+      "korean": "확장",
+      "msgid": "Extension",
+      "roles": [
+        "확장"
+      ]
+    },
+    "ui/libreoffice/9b8c49f563888432": {
+      "component": "desktop",
+      "context": "RID_CTX_ITEM_ENABLE",
+      "korean": "활성화(~E)",
+      "msgid": "~Enable",
+      "roles": [
+        "활성화"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_सोदोब",
+      "subject_role": "단어",
+      "attestation": [
+        "सोदोब",
+        "ui/libreoffice/c0671b4a202a9804"
+      ],
+      "sources": {
+        "ui/libreoffice": {
+          "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+          "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+        },
+        "ui/libreoffice/c0671b4a202a9804": {
+          "component": "cui",
+          "context": "hangulhanjaconversiondialog|label3",
+          "korean": "단어",
+          "msgid": "Word",
+          "roles": [
+            "단어"
+          ]
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_राव",
+      "subject_role": "언어",
+      "attestation": [
+        "राव",
+        "wikt-native/Bodo (India)"
+      ],
+      "sources": {
+        "wikt-native/Bodo (India)/राव": {
+          "url": "https://en.wiktionary.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%B5#Bodo_%28India%29",
+          "language": "brx"
+        }
+      }
+    }
   }
 }

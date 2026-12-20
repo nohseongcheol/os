@@ -21,15 +21,15 @@ public final class połączenie {
         } catch (java.io.IOException błąd) { throw KONWERTUJ_wyjątek.We_Wy(błąd); }
         catch (RuntimeException błąd) { throw KONWERTUJ_wyjątek.Wykonaj_polecenie(błąd); }
     }
-    public void TIMEOUT(int 밀리초) throws We_Wy_wyjątek {
-        try { Standard_biblioteka_mostek.setSoTimeout(밀리초);
+    public void TIMEOUT(int milisekunda) throws We_Wy_wyjątek {
+        try { Standard_biblioteka_mostek.setSoTimeout(milisekunda);
         } catch (java.io.IOException błąd) { throw KONWERTUJ_wyjątek.We_Wy(błąd); }
         catch (RuntimeException błąd) { throw KONWERTUJ_wyjątek.Wykonaj_polecenie(błąd); }
     }
     public int numer_portu() { return Standard_biblioteka_mostek.getPort(); }
     public int lokalny_numer_portu() { return Standard_biblioteka_mostek.getLocalPort(); }
     public boolean systemy_informacyjne_zamknięta() { return Standard_biblioteka_mostek.isClosed(); }
-    public boolean 연결됨() { return Standard_biblioteka_mostek.isConnected(); }
+    public boolean Połączone() { return Standard_biblioteka_mostek.isConnected(); }
     public void Zamknięte() throws We_Wy_wyjątek {
         try { Standard_biblioteka_mostek.close();
         } catch (java.io.IOException błąd) { throw KONWERTUJ_wyjątek.We_Wy(błąd); }

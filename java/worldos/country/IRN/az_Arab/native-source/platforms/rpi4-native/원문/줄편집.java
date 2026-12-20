@@ -7,11 +7,11 @@ public final class 줄편집 {
     static boolean 가로보기;
     static String 명령들 = "help info pwd cd ls mkdir rmdir touch cp mv rm cat edit load hex echo clear wc grep head tail tee env export unset history sh source true false exit terminal gui vi javac java python pip jaot cc tcc ftpd sshd vncd 보안셸 원격화면 run samples example tasks selftest ipconfig ip ifconfig ping route netstat ss ps top free df uptime poweroff";
     static int[] 명령후보 = new int[128];
-    static void 명령후보넣기(String 목록, int 시작자리, int 끝자리, int 입력길이) {
+    static void 명령후보넣기(String سیاهه, int 시작자리, int 끝자리, int 입력길이) {
         int 바이트수=0;
         for(int 자리=시작자리;자리<끝자리;자리++) {
-            int 문자값=목록.charAt(자리);
-            if(문자값>=0xd800 && 문자값<=0xdbff && 자리+1<끝자리)문자값=0x10000+((문자값-0xd800)<<10)+목록.charAt(++자리)-0xdc00;
+            int 문자값=سیاهه.charAt(자리);
+            if(문자값>=0xd800 && 문자값<=0xdbff && 자리+1<끝자리)문자값=0x10000+((문자값-0xd800)<<10)+سیاهه.charAt(++자리)-0xdc00;
             int 수=문자값<128?1:문자값<2048?2:문자값<65536?3:4;
             if(바이트수+수>62)return;
             for(int 차례=수-1;차례>=0;차례--)명령후보[바이트수++]=수==1?문자값:차례==수-1?(수==2?0xc0:수==3?0xe0:0xf0)|(문자값>>(6*차례)):0x80|((문자값>>(6*차례))&63);
@@ -84,11 +84,11 @@ public final class 줄편집 {
         후보수 = 0; int 항목수 = 크기 - 시작점;
         if (시작점 == 0) {
             for(int 목록번호=0;목록번호<2;목록번호++) {
-                String 목록=목록번호==0?명령들:관리명령.완성어();
+                String سیاهه=목록번호==0?명령들:관리명령.완성어();
                 int 읽는자리=0;
-                while(읽는자리<목록.length()) {
-                    int 끝자리=읽는자리;while(끝자리<목록.length() && 목록.charAt(끝자리)!=' ')끝자리++;
-                    명령후보넣기(목록,읽는자리,끝자리,항목수);읽는자리=끝자리+1;
+                while(읽는자리<سیاهه.length()) {
+                    int 끝자리=읽는자리;while(끝자리<سیاهه.length() && سیاهه.charAt(끝자리)!=' ')끝자리++;
+                    명령후보넣기(سیاهه,읽는자리,끝자리,항목수);읽는자리=끝자리+1;
                 }
             }
         } else {

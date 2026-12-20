@@ -48,25 +48,25 @@ class Sinif_VALUE:
         자신.sabit_VALUE = [None] * element_COUNT
         INDEX = 1
         while INDEX < element_COUNT:
-            종류 = oxucu_VALUE.수('B')
-            if 종류 == 1:
+            tip = oxucu_VALUE.수('B')
+            if tip == 1:
                 VALUE = 수정유티에프해독(oxucu_VALUE.Oxuma(oxucu_VALUE.수('H')))
-            elif 종류 == 3:
+            elif tip == 3:
                 VALUE = oxucu_VALUE.수('i')
-            elif 종류 == 4:
+            elif tip == 4:
                 VALUE = oxucu_VALUE.Oxuma(4)
-            elif 종류 in (5, 6):
+            elif tip in (5, 6):
                 VALUE = oxucu_VALUE.Oxuma(8)
-            elif 종류 in (7, 8, 16):
+            elif tip in (7, 8, 16):
                 VALUE = oxucu_VALUE.수('H')
-            elif 종류 in (9, 10, 11, 12, 18):
+            elif tip in (9, 10, 11, 12, 18):
                 VALUE = (oxucu_VALUE.수('H'), oxucu_VALUE.수('H'))
-            elif 종류 == 15:
+            elif tip == 15:
                 VALUE = (oxucu_VALUE.수('B'), oxucu_VALUE.수('H'))
             else:
-                raise 컴파일오류('지원하지 않는 sabit_VALUE 종류: {}'.format(종류))
-            자신.sabit_VALUE[INDEX] = (종류, VALUE)
-            INDEX += 2 if 종류 in (5, 6) else 1
+                raise 컴파일오류('지원하지 않는 sabit_VALUE tip: {}'.format(tip))
+            자신.sabit_VALUE[INDEX] = (tip, VALUE)
+            INDEX += 2 if tip in (5, 6) else 1
         자신.müraciət_daxiletmə = oxucu_VALUE.수('H')
         자신.Ad = 자신.Sinif_ad(oxucu_VALUE.수('H'))
         부모 = oxucu_VALUE.수('H')
@@ -129,9 +129,9 @@ def 함수형식(서술):
     return 인수, geri_qaytarmaq_ölçü
 
 
-def simvol(종류, *부분):
+def simvol(tip, *부분):
     QAYNAQ = '\x00'.join(부분).encode('utf-8')
-    return 'j_{}_{}'.format(종류, hashlib.sha256(QAYNAQ).hexdigest()[:24])
+    return 'j_{}_{}'.format(tip, hashlib.sha256(QAYNAQ).hexdigest()[:24])
 
 
 # CPU 경계는 이 클래스와 정확한 FUNCTION_VALUE 서술에 대해서만 허용한다.
@@ -148,8 +148,8 @@ def icra_etmək_əmr(인수=None):
     parser_48ee4b1b.add_argument('--sysroot', help='교차 qurmaq_sistem 대상의 libc/헤더/kitabxana 루트')
     parser_48ee4b1b.add_argument('--configure-arg', action='append', default=[], help='공식 configure에 전달할 옵션; --configure-arg=--옵션 format_VALUE')
     parser_48ee4b1b.add_argument('--export', action='append', default=[], help='외부기호=Sinif_VALUE.FUNCTION_VALUE (자체 스택 ABI)')
-    parser_48ee4b1b.add_argument('--entry', help='예: 계산.İcra_Et (openjdk-build 이외 대상에서 필수)')
-    parser_48ee4b1b.add_argument('-o', '--output', required=True, help='icra_etmək_əmr ELF/.o 출력; openjdk-build는 전용 qurmaq_sistem 디렉터리')
+    parser_48ee4b1b.add_argument('--entry', help='예: haqq_hesab.İcra_Et (openjdk-build 이외 대상에서 필수)')
+    parser_48ee4b1b.add_argument('-o', '--output', required=True, help='icra_etmək_əmr ELF/.o çıxış; openjdk-build는 전용 qurmaq_sistem 디렉터리')
     parser_48ee4b1b.add_argument('sources', nargs='+')
     인자 = parser_48ee4b1b.parse_args(인수)
     if 인자.target == 'openjdk-build':

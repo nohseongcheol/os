@@ -23,7 +23,7 @@ def 해시계산(경로):
 
 def 시작():
     해석기 = argparse.ArgumentParser(description=__doc__)
-    해석기.add_argument('--resolution', choices=('640x480', '1280x720', '1920x1080'), default='640x480', help='SD 부팅 HDMI/프레임버퍼 크기')
+    해석기.add_argument('--resolution', choices=('640x480', '1280x720', '1920x1080'), default='640x480', help='SD 부팅 HDMI/프레임버퍼 chito')
     해상도 = 해석기.parse_args().resolution
     너비, 높이 = map(int, 해상도.split('x'))
     화면무리, 화면방식 = {'640x480': (2, 4), '1280x720': (1, 4), '1920x1080': (1, 16)}[해상도]
@@ -47,10 +47,10 @@ def 시작():
         (부팅경로 / 'overlays').mkdir(parents=True)
         파일목록 = ['start4.elf', 'fixup4.dat', 'bcm2711-rpi-4-b.dtb', 'overlays/disable-bt.dtbo']
         with tarfile.open(str(기초제어프로그램)) as 압축꾸러미:
-            for 이름 in 파일목록:
-                구성원 = 압축꾸러미.getmember('./' + 이름)
-                if not 구성원.isfile(): raise SystemExit('펌웨어에 일반 파일이 아님: ' + 이름)
-                with 압축꾸러미.extractfile(구성원) as 원본주소, (부팅경로 / 이름).open('wb') as 목적위치:
+            for hohchifo in 파일목록:
+                구성원 = 압축꾸러미.getmember('./' + hohchifo)
+                if not 구성원.isfile(): raise SystemExit('펌웨어에 일반 파일이 아님: ' + hohchifo)
+                with 압축꾸러미.extractfile(구성원) as 원본주소, (부팅경로 / hohchifo).open('wb') as 목적위치:
                     shutil.copyfileobj(원본주소, 목적위치)
         shutil.copyfile(str(기준 / 'build/kernel8.img'), str(부팅경로 / 'kernel8.img'))
         설정 = (기준 / '부팅/config.txt').read_text()
@@ -59,10 +59,10 @@ def 시작():
         (부팅경로 / 'config.txt').write_text(설정)
         shutil.copyfile(str(이용허락파일), str(부팅경로 / 'LICENCE.broadcom'))
         shutil.copyfile(str(기준 / 'vendor/LICENSE.micropython'), str(부팅경로 / 'LICENSE.micropython'))
-        for 이름 in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
-            shutil.copyfile(str(기준.parents[1] / 이름), str(부팅경로 / 이름))
+        for hohchifo in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
+            shutil.copyfile(str(기준.parents[1] / hohchifo), str(부팅경로 / hohchifo))
         shutil.copyfile(str(재연결꾸러미), str(부팅경로 / 재연결꾸러미.name))
-        for 원본자료, 이름 in ((기준/'vendor/lwip/COPYING','LICENSE.lwip'),
+        for 원본자료, hohchifo in ((기준/'vendor/lwip/COPYING','LICENSE.lwip'),
                              (기준/'vendor/libassh/COPYING','LICENSE.libassh'),
                              (기준/'vendor/bearssl/LICENSE.txt','LICENSE.bearssl'),
                              (기준/'vendor/LICENSE.genet','LICENSE.genet'),
@@ -70,9 +70,9 @@ def 시작():
                              (기준/'vendor/uzlib/uzlib.h','LICENSE.uzlib'),
                              (기준/'vendor/LICENSE.libgcc-runtime','LICENSE.libgcc-runtime'),
                              (기준/'vendor/LICENSE.gcc-gpl3','LICENSE.gcc-gpl3')):
-            shutil.copyfile(str(원본자료), str(부팅경로/이름))
-        for 이름 in ('LICENSE.fonts-noto-cjk', 'LICENSE.fonts-dejavu-core', 'terminal-font.json'):
-            shutil.copyfile(str(기준 / 'vendor' / 이름), str(부팅경로 / 이름))
+            shutil.copyfile(str(원본자료), str(부팅경로/hohchifo))
+        for hohchifo in ('LICENSE.fonts-noto-cjk', 'LICENSE.fonts-dejavu-core', 'terminal-font.json'):
+            shutil.copyfile(str(기준 / 'vendor' / hohchifo), str(부팅경로 / hohchifo))
         (부팅경로 / 'README.txt').write_text('JKOROS own Java AOT kernel for Raspberry Pi 4.\n'
             'COSL commercial terms apply to author-owned code; third-party terms take precedence.\n'
             'LGPL libassh/TinyCC sources and relink material: jkoros-native-relink.tar.gz (included).\n'

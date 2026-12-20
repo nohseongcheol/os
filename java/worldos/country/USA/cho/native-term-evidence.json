@@ -38,5 +38,191 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "가운데": "iklʋnna",
+      "색": "color",
+      "언어": "hvt",
+      "왼쪽": "afabi",
+      "크기": "chito",
+      "하나": "ačǎfa",
+      "나라": "yakni",
+      "다섯째": "isht_tahlapi",
+      "둘": "toklo",
+      "둘째": "atukla",
+      "셋째": "atuchina",
+      "이름": "hohchifo",
+      "첫째": "tikba",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_hvt"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "iklʋnna",
+      "wikt/middle"
+    ],
+    "나라": [
+      "yakni",
+      "wikt-native/Choctaw",
+      {
+        "entry_language": "Choctaw",
+        "form": "*ixakanika",
+        "language": "nai-mus-pro",
+        "relation": "inherited"
+      }
+    ],
+    "다섯째": [
+      "isht tahlapi",
+      "number-tables/choctaw.htm"
+    ],
+    "둘": [
+      "toklo",
+      "wikt-native/Choctaw",
+      {
+        "entry_language": "Choctaw",
+        "form": "*toklo",
+        "language": "nai-mus-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "atukla",
+      "number-tables/choctaw.htm"
+    ],
+    "색": [
+      "color",
+      "wd/Q1075"
+    ],
+    "셋째": [
+      "atuchina",
+      "number-tables/choctaw.htm"
+    ],
+    "언어": [
+      "hvt",
+      "wd/Q34770"
+    ],
+    "왼쪽": [
+      "afabi",
+      "wikt/left"
+    ],
+    "이름": [
+      "hohchifo",
+      "wikt-native/Choctaw",
+      {
+        "entry_language": "Choctaw",
+        "form": "*xočixʷa",
+        "language": "nai-mus-pro",
+        "relation": "derived"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "tikba",
+      "number-tables/choctaw.htm"
+    ],
+    "크기": [
+      "chito",
+      "wikt/size"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ačǎfa",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "wikt-native/Choctaw/yakni": {
+      "url": "https://en.wiktionary.org/wiki/yakni#Choctaw",
+      "language": "cho"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "number-tables/choctaw.htm": {
+      "language": "Choctaw",
+      "sha256": "814747d04fa11f3952abde27da1a8c14b1b4d6db5b53dbe29224e2a19f70c86d",
+      "url": "https://www.omniglot.com/language/numbers/choctaw.htm"
+    },
+    "wikt-native/Choctaw/toklo": {
+      "url": "https://en.wiktionary.org/wiki/toklo#Choctaw",
+      "language": "cho"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt-native/Choctaw/hohchifo": {
+      "url": "https://en.wiktionary.org/wiki/hohchifo#Choctaw",
+      "language": "cho"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt/size": {
+      "url": "https://en.wiktionary.org/wiki/size#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_hvt",
+      "subject_role": "언어",
+      "attestation": [
+        "hvt",
+        "wd/Q34770"
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        }
+      }
+    }
   }
 }

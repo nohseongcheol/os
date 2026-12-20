@@ -13,7 +13,7 @@ public final class ububiko_Dosiye {
     static int[] 참조수 = new int[파일수];
     static int[] 사용 = new int[16];
     static int[] gusimbuza_igishya = new int[16];
-    static int[] 위치 = new int[16];
+    static int[] umwanya = new int[16];
     static int[] uburyo_uburyo = new int[16];
     static int[] Inzira = new int[64];
     static int inzira_uburebure;
@@ -40,16 +40,16 @@ public final class ububiko_Dosiye {
         for (int dosiye_umugerekashakiro = 0; dosiye_umugerekashakiro < 파일수; dosiye_umugerekashakiro++) if (이름길이[dosiye_umugerekashakiro] > 0 && 이름길이[dosiye_umugerekashakiro] == 정규길이 && 접두(Izina, dosiye_umugerekashakiro * 64, 이름길이[dosiye_umugerekashakiro], 정규, 정규길이)) return dosiye_umugerekashakiro;
         return -1;
     }
-    public static int Gufungura(int 플래그) {
-        if (inzira_uburebure == 0 || (플래그 & ~0x6c3) != 0 || (플래그 & 3) == 3) return -22;
+    public static int Gufungura(int Amabendera) {
+        if (inzira_uburebure == 0 || (Amabendera & ~0x6c3) != 0 || (Amabendera & 3) == 3) return -22;
         for (int gukora_mu_matsinda_umugerekashakiro = 0; gukora_mu_matsinda_umugerekashakiro < inzira_uburebure; gukora_mu_matsinda_umugerekashakiro++) if (Inzira[gukora_mu_matsinda_umugerekashakiro] == 0) return -22;
-        if ((플래그 & 0x200) != 0 && (플래그 & 3) == 0) return -22;
-        int 결과 = kuboneza_agaciro(); if (결과 < 0) return 결과;
+        if ((Amabendera & 0x200) != 0 && (Amabendera & 3) == 0) return -22;
+        int Igisubizo = kuboneza_agaciro(); if (Igisubizo < 0) return Igisubizo;
         if (gushaka_ububiko(정규길이) >= 0) return -21;
-        결과 = 부모확인(); if (결과 < 0) return 결과;
+        Igisubizo = 부모확인(); if (Igisubizo < 0) return Igisubizo;
         int Idosiye = gushaka_icyinjizwa();
-        if (Idosiye >= 0 && (플래그 & 0xc0) == 0xc0) return -17;
-        if (Idosiye < 0 && (플래그 & 0x40) == 0) return -2;
+        if (Idosiye >= 0 && (Amabendera & 0xc0) == 0xc0) return -17;
+        if (Idosiye < 0 && (Amabendera & 0x40) == 0) return -2;
         int 서술자 = -1;
         for (int gukora_mu_matsinda_umugerekashakiro = 0; gukora_mu_matsinda_umugerekashakiro < 16; gukora_mu_matsinda_umugerekashakiro++) if (사용[gukora_mu_matsinda_umugerekashakiro] == 0) { 서술자 = gukora_mu_matsinda_umugerekashakiro; break; }
         if (서술자 < 0) return -24;
@@ -60,8 +60,8 @@ public final class ububiko_Dosiye {
             for (int gukora_mu_matsinda_umugerekashakiro = 0; gukora_mu_matsinda_umugerekashakiro < 정규길이; gukora_mu_matsinda_umugerekashakiro++) Izina[Idosiye * 64 + gukora_mu_matsinda_umugerekashakiro] = 정규[gukora_mu_matsinda_umugerekashakiro];
             uburebure_agaciro[Idosiye] = 0;
         }
-        if ((플래그 & 0x200) != 0) uburebure_agaciro[Idosiye] = 0;
-        사용[서술자] = 1; gusimbuza_igishya[서술자] = Idosiye; 위치[서술자] = 0; uburyo_uburyo[서술자] = 플래그;
+        if ((Amabendera & 0x200) != 0) uburebure_agaciro[Idosiye] = 0;
+        사용[서술자] = 1; gusimbuza_igishya[서술자] = Idosiye; umwanya[서술자] = 0; uburyo_uburyo[서술자] = Amabendera;
         참조수[Idosiye]++;
         return 서술자 + 3;
     }
@@ -72,27 +72,27 @@ public final class ububiko_Dosiye {
         int umwanya_icyinjizwa = gusuzuma(서술자);
         if (umwanya_icyinjizwa < 0 || (uburyo_uburyo[umwanya_icyinjizwa] & 3) == 1) return -9;
         int Idosiye = gusimbuza_igishya[umwanya_icyinjizwa];
-        if (위치[umwanya_icyinjizwa] >= uburebure_agaciro[Idosiye]) return 256; // EOF와 nyakuri_amakurushingiro 0x00..0xff 구별
-        return 자료읽기(Idosiye, 위치[umwanya_icyinjizwa]++);
+        if (umwanya[umwanya_icyinjizwa] >= uburebure_agaciro[Idosiye]) return 256; // EOF와 nyakuri_amakurushingiro 0x00..0xff 구별
+        return 자료읽기(Idosiye, umwanya[umwanya_icyinjizwa]++);
     }
     public static int kwandika(int 서술자, int agaciro) {
         int umwanya_icyinjizwa = gusuzuma(서술자);
         if (umwanya_icyinjizwa < 0 || (uburyo_uburyo[umwanya_icyinjizwa] & 3) == 0) return -9;
         int Idosiye = gusimbuza_igishya[umwanya_icyinjizwa];
-        if ((uburyo_uburyo[umwanya_icyinjizwa] & 0x400) != 0) 위치[umwanya_icyinjizwa] = uburebure_agaciro[Idosiye];
-        if (위치[umwanya_icyinjizwa] >= 16384) return -28;
-        while (uburebure_agaciro[Idosiye] < 위치[umwanya_icyinjizwa]) kwandika_amakurushingiro(Idosiye, uburebure_agaciro[Idosiye]++, 0);
-        kwandika_amakurushingiro(Idosiye, 위치[umwanya_icyinjizwa]++, agaciro);
-        if (uburebure_agaciro[Idosiye] < 위치[umwanya_icyinjizwa]) uburebure_agaciro[Idosiye] = 위치[umwanya_icyinjizwa];
+        if ((uburyo_uburyo[umwanya_icyinjizwa] & 0x400) != 0) umwanya[umwanya_icyinjizwa] = uburebure_agaciro[Idosiye];
+        if (umwanya[umwanya_icyinjizwa] >= 16384) return -28;
+        while (uburebure_agaciro[Idosiye] < umwanya[umwanya_icyinjizwa]) kwandika_amakurushingiro(Idosiye, uburebure_agaciro[Idosiye]++, 0);
+        kwandika_amakurushingiro(Idosiye, umwanya[umwanya_icyinjizwa]++, agaciro);
+        if (uburebure_agaciro[Idosiye] < umwanya[umwanya_icyinjizwa]) uburebure_agaciro[Idosiye] = umwanya[umwanya_icyinjizwa];
         return 1;
     }
     public static int 옮기기(int 서술자, int 거리, int 기준) {
         int umwanya_icyinjizwa = gusuzuma(서술자);
         if (umwanya_icyinjizwa < 0) return -9;
         if (기준 < 0 || 기준 > 2 || 거리 < -16384 || 거리 > 16384) return -22;
-        int 새위치 = 거리 + (기준 == 0 ? 0 : 기준 == 1 ? 위치[umwanya_icyinjizwa] : uburebure_agaciro[gusimbuza_igishya[umwanya_icyinjizwa]]);
+        int 새위치 = 거리 + (기준 == 0 ? 0 : 기준 == 1 ? umwanya[umwanya_icyinjizwa] : uburebure_agaciro[gusimbuza_igishya[umwanya_icyinjizwa]]);
         if (새위치 < 0 || 새위치 > 16384) return -22;
-        위치[umwanya_icyinjizwa] = 새위치; return 새위치;
+        umwanya[umwanya_icyinjizwa] = 새위치; return 새위치;
     }
     public static int Gufunga(int 서술자) {
         int umwanya_icyinjizwa = gusuzuma(서술자);
@@ -112,9 +112,9 @@ public final class ububiko_Dosiye {
     }
     public static int 지우기() {
         if (inzira_uburebure == 0) return -22;
-        int 결과 = kuboneza_agaciro(); if (결과 < 0) return 결과;
+        int Igisubizo = kuboneza_agaciro(); if (Igisubizo < 0) return Igisubizo;
         if (gushaka_ububiko(정규길이) >= 0) return -21;
-        결과 = 부모확인(); if (결과 < 0) return 결과;
+        Igisubizo = 부모확인(); if (Igisubizo < 0) return Igisubizo;
         int Idosiye = gushaka_icyinjizwa();
         if (Idosiye < 0) return -2;
         이름길이[Idosiye] = 0; return 0; // 열려 있는 파일은 마지막 close까지 유지

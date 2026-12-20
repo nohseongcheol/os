@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 프레임버퍼 위의 작은 Suorita_komento 화면. 입력은 UART의 TAB/ENTER/Q를 사용한다.
+/** 프레임버퍼 위의 작은 Suorita_komento kuvaruutu. 입력은 UART의 TAB/ENTER/Q를 사용한다.
  * oma 5x7 영문 글꼴의 제한된 UI이며 Swing, USB HID, 한글 입력기는 아니다.
  */
 public final class työpöytä {
@@ -17,16 +17,16 @@ public final class työpöytä {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int numero_ARVO(int merkki_ARVO) { return merkki_ARVO <= '9' ? merkki_ARVO - '0' : merkki_ARVO - 'A' + 10; }
-    static void teksti(int 가로, int toimiala_toimi, String Sisältö_ARVO, int 색) {
+    static void teksti(int 가로, int toimiala_toimi, String Sisältö_ARVO, int väri) {
         for (int merkki_ARVO = 0; merkki_ARVO < Sisältö_ARVO.length(); merkki_ARVO++) {
             int 찾음 = -1;
-            for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == Sisältö_ARVO.charAt(merkki_ARVO)) 찾음 = 후보;
+            for (int kandidaatti = 0; kandidaatti < 문자들.length(); kandidaatti++) if (문자들.charAt(kandidaatti) == Sisältö_ARVO.charAt(merkki_ARVO)) 찾음 = kandidaatti;
             if (찾음 < 0) continue;
             for (int RIVI_ARVO = 0; RIVI_ARVO < 7; RIVI_ARVO++) {
                 int paikka = 찾음 * 14 + RIVI_ARVO * 2;
                 int bitti_ARVO = numero_ARVO(모양들.charAt(paikka)) * 16 + numero_ARVO(모양들.charAt(paikka + 1));
                 for (int SARAKE_ARVO = 0; SARAKE_ARVO < 5; SARAKE_ARVO++) if ((bitti_ARVO & (16 >> SARAKE_ARVO)) != 0)
-                    ydin.suorakulmio(가로 + merkki_ARVO * 12 + SARAKE_ARVO * 2, toimiala_toimi + RIVI_ARVO * 2, 2, 2, 색);
+                    ydin.suorakulmio(가로 + merkki_ARVO * 12 + SARAKE_ARVO * 2, toimiala_toimi + RIVI_ARVO * 2, 2, 2, väri);
             }
         }
     }
@@ -43,12 +43,12 @@ public final class työpöytä {
         teksti(52, 420, "TAB SELECT  ENTER RUN  Q EXIT", 0x302018);
     }
     public static void Suorita_komento() {
-        if (Taulu.화면준비() == 0) { 단말.Kirjoitus("GUI unavailable\n"); return; }
+        if (Taulu.화면준비() == 0) { pääte.Kirjoitus("GUI unavailable\n"); return; }
         int valinta_ARVO = 0;
         String Tila_ARVO = "READY";
         boolean Edellinen_rivi = 명령해석기.Edellinen_rivi;
         그리기(valinta_ARVO, Tila_ARVO);
-        단말.Kirjoitus("GUI READY: UART TAB selects, ENTER runs, Q exits\n");
+        pääte.Kirjoitus("GUI READY: UART TAB selects, ENTER runs, Q exits\n");
         while (true) {
             int syöte_ARVO = Taulu.직렬읽기();
             if (syöte_ARVO < 0) { Taulu.TUOTTO_suoritin(); continue; }
@@ -58,7 +58,7 @@ public final class työpöytä {
             if (syöte_ARVO == 't' || syöte_ARVO == 'T') { 명령해석기.komentotulkki(false); return; }
             if (syöte_ARVO == 'q' || syöte_ARVO == 'Q' || syöte_ARVO == 27) break;
             if (syöte_ARVO == 9 || syöte_ARVO == 'j') {
-                valinta_ARVO = (valinta_ARVO + 1) % 5; 그리기(valinta_ARVO, Tila_ARVO); 단말.Kirjoitus("GUI FOCUS "); 단말.numero(valinta_ARVO); 단말.문자(10);
+                valinta_ARVO = (valinta_ARVO + 1) % 5; 그리기(valinta_ARVO, Tila_ARVO); pääte.Kirjoitus("GUI FOCUS "); pääte.numero(valinta_ARVO); pääte.문자(10);
             } else if (syöte_ARVO == 13 || syöte_ARVO == 10) {
                 if (valinta_ARVO == 4) { 명령해석기.komentotulkki(false); return; }
                 int TULOS;
@@ -69,10 +69,10 @@ public final class työpöytä {
                 } else TULOS = 명령해석기.예제실행(12, "hello.py");
                 Tila_ARVO = TULOS != 0 ? "PROGRAM FAILED" : valinta_ARVO == 0 ? "C++ FILE OK" : valinta_ARVO == 1 ? "UDP LOOPBACK OK" : valinta_ARVO == 2 ? "JAVA OK" : "MICROPYTHON OK";
                 그리기(valinta_ARVO, Tila_ARVO);
-                단말.Kirjoitus("GUI ACTION "); 단말.numero(valinta_ARVO); 단말.Kirjoitus(" RESULT "); 단말.numero(TULOS); 단말.문자(10);
+                pääte.Kirjoitus("GUI ACTION "); pääte.numero(valinta_ARVO); pääte.Kirjoitus(" RESULT "); pääte.numero(TULOS); pääte.문자(10);
             }
         }
-        ydin.화면();
-        단말.Kirjoitus("GUI EXIT\n");
+        ydin.kuvaruutu();
+        pääte.Kirjoitus("GUI EXIT\n");
     }
 }

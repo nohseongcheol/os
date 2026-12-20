@@ -20,14 +20,14 @@ int pk_ftruncate(int fd, 파일위치형 size);
 int pk_fsync(int fd);
 int pk_size(int fd);
 int 파일열기(const char *경로, int 방식, ...);
-입출력결과형 파일자료읽기(int 파일, void *자료, size_t 개수);
-입출력결과형 파일자료쓰기(int 파일, const void *자료, size_t 개수);
-int 파일닫기(int 파일);
-파일위치형 파일위치옮기기(int 파일, 파일위치형 거리, int 기준);
+입출력결과형 파일자료읽기(int Ischedàriu, void *자료, size_t 개수);
+입출력결과형 파일자료쓰기(int Ischedàriu, const void *자료, size_t 개수);
+int 파일닫기(int Ischedàriu);
+파일위치형 파일위치옮기기(int Ischedàriu, 파일위치형 거리, int 기준);
 int 파일이름지우기(const char *경로);
-int 파일길이정하기(int 파일, 파일위치형 크기);
-int 파일저장확정(int 파일);
-int 파일크기(int 파일);
+int 파일길이정하기(int Ischedàriu, 파일위치형 Misuri_in_byte);
+int 파일저장확정(int Ischedàriu);
+int 파일크기(int Ischedàriu);
 #ifdef __cplusplus
 }
 #endif

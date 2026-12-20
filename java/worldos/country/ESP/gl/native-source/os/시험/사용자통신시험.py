@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""real_datos ring 3 ELF/hospedar UDP 왕복/protexer_VALOR ERRO/hora_VALOR 제한/잘못된 ELF를 검증한다."""
+"""real_datos ring 3 ELF/hospedar UDP 왕복/protexer_VALOR ERRO/hora_VALOR Límite/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -16,7 +16,7 @@ Posición = Path(__file__).resolve().parents[1]
 
 
 class máquina_virtual:
-    def __init__(self, CAMIÑO, 종류='elf', Rede_VALOR=True, 저장매체=None):
+    def __init__(self, CAMIÑO, tipo='elf', Rede_VALOR=True, 저장매체=None):
         self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
         directorio_VALOR = Path(self.임시.name)
         self.LOG_fila = bytearray()
@@ -27,7 +27,7 @@ class máquina_virtual:
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(monitor_camiño) + ',server,nowait']
         Orde += ['-netdev', 'user,id=net0', '-device', 'rtl8139,netdev=net0'] if Rede_VALOR else ['-net', 'none']
-        Orde += ['-kernel', str(CAMIÑO)] if 종류 == 'elf' else ['-cdrom', str(CAMIÑO), '-boot', 'd']
+        Orde += ['-kernel', str(CAMIÑO)] if tipo == 'elf' else ['-cdrom', str(CAMIÑO), '-boot', 'd']
         if 저장매체 is not None:
             Orde += ['-drive', 'file=' + str(저장매체) + ',format=raw,if=ide,index=0']
         self.Proceso_VALOR = subprocess.Popen(Orde, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -47,8 +47,8 @@ class máquina_virtual:
             self.Pechar()
             raise
 
-    def agarda_Estado(self, 문구, Executar_2=0, 제한=15):
-        끝 = time.monotonic() + 제한
+    def agarda_Estado(self, 문구, Executar_2=0, Límite=15):
+        끝 = time.monotonic() + Límite
         while time.monotonic() < 끝:
             if 문구.encode() in self.LOG_fila[Executar_2:]:
                 return self.LOG_fila[Executar_2:].decode('utf-8', 'replace')
@@ -184,8 +184,8 @@ def executar_comando():
     일꾼 = threading.Thread(target=eco_resposta, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            máquina = máquina_virtual(Posición / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+        for tipo in ('elf', 'iso'):
+            máquina = máquina_virtual(Posición / ('build/kernel.elf' if tipo == 'elf' else 'build/kernel.iso'), tipo)
             try:
                 máquina.Orde('apps', ['hello', 'udp', 'netcheck', 'stress'])
                 máquina.Orde('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
@@ -198,8 +198,8 @@ def executar_comando():
                 máquina.Orde('run stress {}'.format(porto_VALOR), ['UDP STRESS PASS', 'Exit: 0'])
                 máquina.Orde('run udp 10.0.2.2 {} drop-me'.format(porto_VALOR), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 máquina.Orde('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                RESULTANTE[종류] = máquina.LOG_fila.decode('utf-8', 'replace')
-                print('PASS: {} usuario ELF/ring 3/Argumentos/UDP hospedar 왕복/hora_VALOR 초과/shell 복귀'.format(종류), flush=True)
+                RESULTANTE[tipo] = máquina.LOG_fila.decode('utf-8', 'replace')
+                print('PASS: {} usuario ELF/ring 3/Argumentos/UDP hospedar 왕복/hora_VALOR 초과/shell 복귀'.format(tipo), flush=True)
             finally:
                 try: máquina.Orde('net', [])
                 except Exception: pass
@@ -220,7 +220,7 @@ def executar_comando():
                     máquina.Orde('run ' + Nome, ['Exit: ' + str(Estado_VALOR)])
                     máquina.Orde('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 RESULTANTE['protection'] = máquina.LOG_fila.decode()
-                print('PASS: usuario Memoria_datos/포트 격리, 잘못된 punteiro/ELF, CPU excepción, 무한 sprint_VALOR 제한', flush=True)
+                print('PASS: usuario Memoria_datos/포트 격리, 잘못된 punteiro/ELF, CPU excepción, 무한 sprint_VALOR Límite', flush=True)
             finally:
                 (Posición / 'build/보호시험-last.log').write_bytes(máquina.LOG_fila)
                 máquina.Pechar()

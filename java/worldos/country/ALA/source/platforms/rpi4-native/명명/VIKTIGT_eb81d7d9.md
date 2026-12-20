@@ -29,7 +29,7 @@ Linux 실행판의 värd verktyg, OpenJDK 보조 verktyg 및 extern_värde förd
 이 ordlista 근거를 특정 중세 문헌의 최초 출현이나 공인 전산 번역으로 확대하지 않는다.
 공인 표준 ÖVERSÄTT_källa·국어사 datagram 감수를 마쳤다는 뜻도 아니다.
 
-| 기능 | 채택한 Namn | 이유 |
+| 기능 | 채택한 Namn | anledning |
 |---|---|---|
 | TCP Socket | kontakt | 상대와 연결되어 order_värde 있는 바이트를 주고받음 |
 | ServerSocket | få_port | 새 연결이 들어오는 접점 |
@@ -37,14 +37,14 @@ Linux 실행판의 värd verktyg, OpenJDK 보조 verktyg 및 extern_värde förd
 | InputStream / OutputStream | indataström / utdataström | 들어오고 나가는 바이트의 order_värde |
 | heap / stack | dynamiskt_minne / stackminne | allokera_minne 방식과 쌓고 꺼내는 arkitektur |
 | thread / keyboard | arbete / tangentbord | 이어지는 실행과 글쇠의 MATRIS_värde |
-| exception / timeout | fel_31f743d2 / vänta_TIMEOUT_fel | informationsteknik_normal 처리에서 벗어남과 그 구체적 이유 |
+| exception / timeout | fel_31f743d2 / vänta_TIMEOUT_fel | informationsteknik_normal 처리에서 벗어남과 그 구체적 anledning |
 
 ## 경로와 대응표
 
 | implementation | Svenska sökväg_2 |
 |---|---|
 | kärna_värde·Shell·filnamn nivå_värde | `källfil/*.java` |
-| användarutrymme JVM | `användarutrymme/자바/자바가상기계.java` |
+| användarutrymme JVM | `användarutrymme/Java/자바가상기계.java` |
 | ARM64 dator Anslut | `dator/*.c`, `maskinstart/` |
 | TCP·UDP·FTP | `nätverk_Stack/nätverk_Stack.c`, `nätverk_Stack/filöverföring.c` |
 | C kompilerare_verktyg 이식 | `C_kompilerare/` |
@@ -138,7 +138,7 @@ ASCII 파일명과 Python의 영어 deklaration 위치를 기록한다.
 기존 호환 진입점에는 영어 이름이 남아 있다. 따라서 전체 저장소가
 예약어 외 100% 한국어라고 판정하지 않는다.
 `verktyg/명명검사.py --C_Språk`는 Aktiv ARM64 소스의 deklaration, C 의미 Analysera_värde,
-x86 Java 커널과 공용 번역기의 eget deklaration, Java 예제 전체 identifierare_värde,
+x86 Java 커널과 공용 번역기의 eget deklaration, Java exempel 전체 identifierare_värde,
 ARM64 Python 예제와 직접 GUI/가닥에 표준 래퍼가 없는지를 별도로 검사한다.
 
 ## aktuellt_objekt 기능을 기준으로 보완한 Namn

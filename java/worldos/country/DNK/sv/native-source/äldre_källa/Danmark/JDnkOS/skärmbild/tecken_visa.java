@@ -5,9 +5,9 @@ import java.util.Arrays;
 
 /** VGA 문자 방식과 같은 80x25 문자 skärmbild 모형이다. */
 public final class tecken_visa {
-    public static final int 너비 = 80;
-    public static final int 높이 = 25;
-    private final char[] 문자들 = new char[너비 * 높이];
+    public static final int bredd = 80;
+    public static final int höjd = 25;
+    private final char[] 문자들 = new char[bredd * höjd];
     private int 가로;
     private int bransch_placera;
 
@@ -24,11 +24,11 @@ public final class tecken_visa {
             } else {
                 skriva_ut_tecken(가로++, bransch_placera, 문자);
             }
-            if (가로 >= 너비) {
+            if (가로 >= bredd) {
                 가로 = 0;
                 bransch_placera++;
             }
-            if (bransch_placera >= 높이) {
+            if (bransch_placera >= höjd) {
                 위로밀기();
             }
         }
@@ -36,7 +36,7 @@ public final class tecken_visa {
 
     public char 문자(int 가로, int bransch_placera) {
         verifiera_placera(가로, bransch_placera);
-        return 문자들[bransch_placera * 너비 + 가로];
+        return 문자들[bransch_placera * bredd + 가로];
     }
 
     public void radera_post() {
@@ -47,17 +47,17 @@ public final class tecken_visa {
 
     private void skriva_ut_tecken(int 가로, int bransch_placera, char 문자) {
         verifiera_placera(가로, bransch_placera);
-        문자들[bransch_placera * 너비 + 가로] = 문자;
+        문자들[bransch_placera * bredd + 가로] = 문자;
     }
 
     private void 위로밀기() {
-        System.arraycopy(문자들, 너비, 문자들, 0, 너비 * (높이 - 1));
-        Arrays.fill(문자들, 너비 * (높이 - 1), 문자들.length, ' ');
-        bransch_placera = 높이 - 1;
+        System.arraycopy(문자들, bredd, 문자들, 0, bredd * (höjd - 1));
+        Arrays.fill(문자들, bredd * (höjd - 1), 문자들.length, ' ');
+        bransch_placera = höjd - 1;
     }
 
     private void verifiera_placera(int 가로, int bransch_placera) {
-        if (가로 < 0 || 가로 >= 너비 || bransch_placera < 0 || bransch_placera >= 높이) {
+        if (가로 < 0 || 가로 >= bredd || bransch_placera < 0 || bransch_placera >= höjd) {
             throw new IllegalArgumentException("skärmbild 위치가 올바르지 않습니다.");
         }
     }

@@ -54,8 +54,8 @@ def Pokreni():
         with most_TYPE(broj_priključka,snimiti=True,gost_adresa=ipTestText('10.0.2.20'),domaćin_adresa='127.0.0.2') as most_VALUE:
             Proces_VALUE=subprocess.Popen(Naredba()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(kontrola_put)]+most_VALUE.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             CHOOSE_artikl=selectors.DefaultSelector();CHOOSE_artikl.register(Proces_VALUE.stdout,selectors.EVENT_READ)
-            def primiti(emisija_VALUE,Pokreni=0,제한=45):
-                끝=time.monotonic()+제한
+            def primiti(emisija_VALUE,Pokreni=0,Ograničenje=45):
+                끝=time.monotonic()+Ograničenje
                 while emisija_VALUE not in LOG_zapis[Pokreni:]:
                     if time.monotonic()>끝 or Proces_VALUE.poll() is not None:raise AssertionError('Missing '+repr(emisija_VALUE)+'\n'+LOG_zapis[Pokreni:].decode('utf-8','replace'))
                     for Ključ_VALUE,_ in CHOOSE_artikl.select(.1):
@@ -107,7 +107,7 @@ def Pokreni():
                     전=저장값(provjeriti('df','RAM only'));provjeriti('echo disk-proof > sys-state.txt');후=저장값(provjeriti(prečac_VALUE_0a38607b['df'],'RAM only'))
                     assert 후[1]-전[1]==16384 and 후[4]-전[4]==1 and 후[3]-전[3]==11,(전,후)
                     provjeriti('rm sys-state.txt');assert 저장값(ljuska('df'))==전
-                    Memorija_VALUE=provjeriti(prečac_VALUE_0a38607b['free'],'AOT heap KiB total/used/free:','EL0 mapped KiB: 0');량=list(map(int,re.search(r'total/used/free: (\d+)/(\d+)/(\d+)',Memorija_VALUE).groups()));assert 0<량[1]<=량[0] and 량[1]+량[2]==량[0]
+                    Memorija_VALUE=provjeriti(prečac_VALUE_0a38607b['free'],'AOT heap KiB total/used/free:','EL0 mapped KiB: 0');količina=list(map(int,re.search(r'total/used/free: (\d+)/(\d+)/(\d+)',Memorija_VALUE).groups()));assert 0<količina[1]<=količina[0] and količina[1]+količina[2]==količina[0]
                     provjeriti(prečac_VALUE_0a38607b['ps'],'kernel/shell');provjeriti(prečac_VALUE_0a38607b['uptime'],'seconds')
                     stanje_informacija=provjeriti(prečac_VALUE_0a38607b['top']+' -n 2','kernel/shell');assert stanje_informacija.count('PID SLOT STATE')==2,stanje_informacija
                     # Park a real EL0 editor in terminal 0, inspect it from terminal 1.

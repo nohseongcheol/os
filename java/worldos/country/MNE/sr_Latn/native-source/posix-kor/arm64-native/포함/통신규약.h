@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* 한국어 자료형은 makro_VALUE 별칭이 아닌 독립된 구조체다.
- * adresa(住所)는 도착할 곳, 갈래는 adresa operativni_sistem_VALUE, datagram(電文)은 경계 있는 통신 자료다. */
+ * adresa(住所)는 도착할 곳, 갈래는 adresa operativni_sistem_VALUE, datagram(電文)은 경계 있는 komunikacija 자료다. */
 enum Mreža_konstanta {
     oblak_Porodica = 2, tok_Mreža = 1, datagramski_priključak = 2,
     tok_protokol_prenosa = 6, datagram_protokol = 17,
@@ -46,14 +46,14 @@ int veze_Mreža(int učesnik, const struct 통신주소 *adresa, 통신주소길
 int 통신연결기다리기(int učesnik, int 대기수);
 int prihvatiti_mrežna_veza(int učesnik, struct 통신주소 *adresa, 통신주소길이형 *길이);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
+int pk_connect(int fd, const struct pk_sockaddr *adresa, pk_socklen_t length);
 int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_accept(int fd, struct pk_sockaddr *adresa, pk_socklen_t *length);
+int pk_socket(int adresa_Porodica, int type, int prenos_protokol);
+int pk_bind(int fd, const struct pk_sockaddr *adresa, pk_socklen_t length);
+intptr_t pk_sendto(int fd, const void *podaci, size_t bajt_COUNT, int Postavke, const struct pk_sockaddr *adresa, pk_socklen_t length);
+intptr_t pk_recvfrom(int fd, void *podaci, size_t bajt_COUNT, int Postavke, struct pk_sockaddr *adresa, pk_socklen_t *length);
+int pk_getsockname(int fd, struct pk_sockaddr *adresa, pk_socklen_t *length);
 #ifdef __cplusplus
 }
 #endif

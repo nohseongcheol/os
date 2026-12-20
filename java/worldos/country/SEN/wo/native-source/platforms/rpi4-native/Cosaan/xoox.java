@@ -8,7 +8,7 @@ public final class xoox {
     static int 난수씨 = 17;
 
     static void luñutu(boolean anam, int àlluwa_tur) {
-        if (!anam) { 단말.biir("FAIL "); 단말.수(àlluwa_tur); 보드.tees(àlluwa_tur); }
+        if (!anam) { 단말.biir("FAIL "); 단말.lim(àlluwa_tur); 보드.tees(àlluwa_tur); }
     }
     static int car(int xëyma) {
         switch (xëyma) { case -100: return 7; case 2: return 9; case 1000: return 11; default: return 3; }
@@ -61,9 +61,9 @@ public final class xoox {
         luñutu(작업합[1] == 155 && 작업합[2] == 265, 23);
         단말.biir("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int 세로, int 너비, int 높이, int 색) {
+    static void 사각형(int 가로, int 세로, int 너비, int 높이, int melo) {
         for (int 세로좌표 = 세로; 세로좌표 < 세로 + 높이; 세로좌표++)
-            for (int rëddu_iks_yi = 가로; rëddu_iks_yi < 가로 + 너비; rëddu_iks_yi++) 보드.화면점(rëddu_iks_yi, 세로좌표, 색);
+            for (int rëddu_iks_yi = 가로; rëddu_iks_yi < 가로 + 너비; rëddu_iks_yi++) 보드.화면점(rëddu_iks_yi, 세로좌표, melo);
     }
     static void 화면() {
         if (보드.화면준비() == 0) { 단말.biir("FRAMEBUFFER unavailable\n"); return; }
@@ -73,8 +73,8 @@ public final class xoox {
         사각형(60, 110, 240, 140, 0x90b050);
         사각형(320, 110, 260, 140, 0xd0a040);
         사각형(60, 290, 520, 120, 0xd8d0c8);
-        단말.biir("FRAMEBUFFER PASS "); 단말.수(보드.화면너비()); 단말.문자('x');
-        단말.수(보드.화면높이()); 단말.biir(" RGB32 (drawing only)\n");
+        단말.biir("FRAMEBUFFER PASS "); 단말.lim(보드.화면너비()); 단말.문자('x');
+        단말.lim(보드.화면높이()); 단말.biir(" RGB32 (drawing only)\n");
     }
     static void 씨시험() {
         int 결과 = 보드.씨플러스시험();
@@ -85,14 +85,14 @@ public final class xoox {
         luñutu(보드.sek_kiy_jariñoo_internet_jëfekaay() == 0, 200);
         단말.biir("ELF64 REJECT PASS malformed / ABI / bounds / W^X\n");
         int 처음결과 = 보드.daw_kiy_jariñoo_internet_jëfekaay(0);
-        if (처음결과 != 0) { 단말.biir("USER DEMO RESULT "); 단말.수(처음결과); 단말.문자(10); }
+        if (처음결과 != 0) { 단말.biir("USER DEMO RESULT "); 단말.lim(처음결과); 단말.문자(10); }
         luñutu(처음결과 == 0, 201);
         단말.biir("EL0 C++ PASS constructors / RAII / file / heap / syscall pointers\n");
         int[] 예상 = new int[]{-1001, -1001, -1002, -1001, -1003, -1004, -1001, -1002};
         for (int àlluwa_tur = 0; àlluwa_tur < 예상.length; àlluwa_tur++) {
-            단말.biir("USER CHECK "); 단말.수(àlluwa_tur); 단말.문자(10);
+            단말.biir("USER CHECK "); 단말.lim(àlluwa_tur); 단말.문자(10);
             int 결과 = 보드.daw_kiy_jariñoo_internet_jëfekaay(àlluwa_tur + 1);
-            if (결과 != 예상[àlluwa_tur]) { 단말.biir("USER RESULT "); 단말.수(결과); 단말.문자(10); }
+            if (결과 != 예상[àlluwa_tur]) { 단말.biir("USER RESULT "); 단말.lim(결과); 단말.문자(10); }
             luñutu(결과 == 예상[àlluwa_tur], 210 + àlluwa_tur);
         }
         luñutu(보드.daw_kiy_jariñoo_internet_jëfekaay(0) == 0, 220);
@@ -100,7 +100,7 @@ public final class xoox {
     }
     static void 통신시험() {
         int 결과 = 보드.daw_kiy_jariñoo_internet_jëfekaay(9);
-        if (결과 != 0) { 단말.biir("UDP RESULT "); 단말.수(결과); 단말.문자(10); }
+        if (결과 != 0) { 단말.biir("UDP RESULT "); 단말.lim(결과); 단말.문자(10); }
         luñutu(결과 == 0, 230);
     }
     static void msinfo32_exe() {

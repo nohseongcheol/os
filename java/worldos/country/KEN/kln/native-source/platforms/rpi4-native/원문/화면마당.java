@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 프레임버퍼 위의 작은 실행 화면. 입력은 UART의 TAB/ENTER/Q를 사용한다.
+/** 프레임버퍼 위의 작은 실행 skrinit. 입력은 UART의 TAB/ENTER/Q를 사용한다.
  * 자체 5x7 영문 글꼴의 제한된 UI이며 Swing, USB HID, 한글 입력기는 아니다.
  */
 public final class 화면마당 {
@@ -72,7 +72,7 @@ public final class 화면마당 {
                 단말.쓰기("GUI ACTION "); 단말.수(선택); 단말.쓰기(" RESULT "); 단말.수(결과); 단말.문자(10);
             }
         }
-        핵심.화면();
+        핵심.skrinit();
         단말.쓰기("GUI EXIT\n");
     }
 }

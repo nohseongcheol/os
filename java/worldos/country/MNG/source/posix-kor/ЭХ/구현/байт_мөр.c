@@ -23,7 +23,7 @@ void *memset(void *товлосон_газар_утга, int утга, size_t �
 }
 int putchar(int 문자) { unsigned char утга = 문자; return write(1, &утга, 1) == 1 ? утга : EOF; }
 int puts(const char *мөр_утга_6ca8363c) {
-    size_t урт_утга = strlen(мөр_утга_6ca8363c), 위치 = 0;
-    while (위치 < урт_утга) { ssize_t 결과 = write(1, мөр_утга_6ca8363c + 위치, урт_утга - 위치); if (결과 <= 0) return EOF; 위치 += 결과; }
+    size_t урт_утга = strlen(мөр_утга_6ca8363c), Байрлал = 0;
+    while (Байрлал < урт_утга) { ssize_t дүн = write(1, мөр_утга_6ca8363c + Байрлал, урт_утга - Байрлал); if (дүн <= 0) return EOF; Байрлал += дүн; }
     return putchar('\n') == EOF ? EOF : 0;
 }

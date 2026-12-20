@@ -11,10 +11,10 @@ import subprocess
 import tarfile
 import tempfile
 from ينفذ_أمر import يعرض_جذر
-from COSL배포 import يربط_المشارك
+from توزيع_COSL import يربط_المشارك
 
 
-def 해시계산(مسار):
+def حساب_البصمة(مسار):
     قيمة = hashlib.sha256()
     with مسار.open('rb') as ملف_إدخال_3d0c1245:
         for بيانات_حظر in iter(lambda: ملف_إدخال_3d0c1245.read(1024 * 1024), b''): قيمة.update(بيانات_حظر)
@@ -25,44 +25,44 @@ def تشغيل():
     المحلل_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     المحلل_48ee4b1b.add_argument('--resolution', choices=('640x480', '1280x720', '1920x1080'), default='640x480', help='SD إقلاع_الآلة HDMI/프레임버퍼 حجم')
     دقة_قيمة = المحلل_48ee4b1b.parse_args().resolution
-    너비, ارتفاع_قيمة = map(int, دقة_قيمة.split('x'))
-    화면무리, 화면방식 = {'640x480': (2, 4), '1280x720': (1, 4), '1920x1080': (1, 16)}[دقة_قيمة]
+    العَرض, ارتفاع_قيمة = map(int, دقة_قيمة.split('x'))
+    مجموعة_الشاشة, نمط_الشاشة = {'640x480': (2, 4), '1280x720': (1, 4), '1920x1080': (1, 16)}[دقة_قيمة]
     برنامج_ثابت_قيمة = يعرض_جذر / 'vendor/pi4-firmware.tar.gz'
-    예상결과 = برنامج_ثابت_قيمة.with_name(برنامج_ثابت_قيمة.name + '.sha256')
+    الناتج_المتوقع = برنامج_ثابت_قيمة.with_name(برنامج_ثابت_قيمة.name + '.sha256')
     ترخيص = يعرض_جذر / 'vendor/LICENCE.broadcom'
-    if not برنامج_ثابت_قيمة.is_file() or not 예상결과.is_file():
-        raise SystemExit('공식 Pi إقلاع_الآلة 펌웨어 يجمع_قيمة 필요: ' + str(برنامج_ثابت_قيمة))
-    if 해시계산(برنامج_ثابت_قيمة) != 예상결과.read_text().split()[0]:
+    if not برنامج_ثابت_قيمة.is_file() or not الناتج_المتوقع.is_file():
+        raise SystemExit('공식 Pi إقلاع_الآلة 펌웨어 يجمع_قيمة القيمة_المطلوبة: ' + str(برنامج_ثابت_قيمة))
+    if حساب_البصمة(برنامج_ثابت_قيمة) != الناتج_المتوقع.read_text().split()[0]:
         raise SystemExit('펌웨어 يجمع_قيمة SHA256 불일치')
     if not ترخيص.is_file():
         raise SystemExit('إقلاع_الآلة 펌웨어 라이선스 ملف 없음: ' + str(ترخيص))
     توزيع_مسار = يعرض_جذر / 'dist'
     توزيع_مسار.mkdir(exist_ok=True)
-    재연결꾸러미 = يربط_المشارك()
+    إعادة_ربط_الحزمة = يربط_المشارك()
     إجمالي_قدرة, تشغيل = 128 * 1024 * 1024, 2048
-    섹터개수 = إجمالي_قدرة // 512 - تشغيل
-    with tempfile.TemporaryDirectory(prefix='image-', dir=str(يعرض_جذر / 'build')) as 작업경로:
-        لوحة_قيمة = Path(작업경로)
-        부팅경로 = لوحة_قيمة / 'boot'
-        (부팅경로 / 'overlays').mkdir(parents=True)
+    عدد_القطاعات = إجمالي_قدرة // 512 - تشغيل
+    with tempfile.TemporaryDirectory(prefix='image-', dir=str(يعرض_جذر / 'build')) as مسار_العمل:
+        لوحة_قيمة = Path(مسار_العمل)
+        مسار_الإقلاع = لوحة_قيمة / 'boot'
+        (مسار_الإقلاع / 'overlays').mkdir(parents=True)
         ملف_قائمة = ['start4.elf', 'fixup4.dat', 'bcm2711-rpi-4-b.dtb', 'overlays/disable-bt.dtbo']
         with tarfile.open(str(برنامج_ثابت_قيمة)) as أرشيف:
             for اسم in ملف_قائمة:
                 عضو = أرشيف.getmember('./' + اسم)
                 if not عضو.isfile(): raise SystemExit('펌웨어에 일반 파일이 아님: ' + اسم)
-                with أرشيف.extractfile(عضو) as 원본주소, (부팅경로 / اسم).open('wb') as وجهة_قيمة_منصب:
-                    shutil.copyfileobj(원본주소, وجهة_قيمة_منصب)
-        shutil.copyfile(str(يعرض_جذر / 'build/kernel8.img'), str(부팅경로 / 'kernel8.img'))
+                with أرشيف.extractfile(عضو) as العنوان_الأصلي, (مسار_الإقلاع / اسم).open('wb') as وجهة_قيمة_منصب:
+                    shutil.copyfileobj(العنوان_الأصلي, وجهة_قيمة_منصب)
+        shutil.copyfile(str(يعرض_جذر / 'build/kernel8.img'), str(مسار_الإقلاع / 'kernel8.img'))
         إعدادات = (يعرض_جذر / 'إقلاع_الآلة/config.txt').read_text()
-        إعدادات = إعدادات.replace('hdmi_group=2', 'hdmi_group=' + str(화면무리)).replace('hdmi_mode=4', 'hdmi_mode=' + str(화면방식))
-        إعدادات = إعدادات.replace('framebuffer_width=640', 'framebuffer_width=' + str(너비)).replace('framebuffer_height=480', 'framebuffer_height=' + str(ارتفاع_قيمة))
-        (부팅경로 / 'config.txt').write_text(إعدادات)
-        shutil.copyfile(str(ترخيص), str(부팅경로 / 'LICENCE.broadcom'))
-        shutil.copyfile(str(يعرض_جذر / 'vendor/LICENSE.micropython'), str(부팅경로 / 'LICENSE.micropython'))
+        إعدادات = إعدادات.replace('hdmi_group=2', 'hdmi_group=' + str(مجموعة_الشاشة)).replace('hdmi_mode=4', 'hdmi_mode=' + str(نمط_الشاشة))
+        إعدادات = إعدادات.replace('framebuffer_width=640', 'framebuffer_width=' + str(العَرض)).replace('framebuffer_height=480', 'framebuffer_height=' + str(ارتفاع_قيمة))
+        (مسار_الإقلاع / 'config.txt').write_text(إعدادات)
+        shutil.copyfile(str(ترخيص), str(مسار_الإقلاع / 'LICENCE.broadcom'))
+        shutil.copyfile(str(يعرض_جذر / 'vendor/LICENSE.micropython'), str(مسار_الإقلاع / 'LICENSE.micropython'))
         for اسم in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
-            shutil.copyfile(str(يعرض_جذر.parents[1] / اسم), str(부팅경로 / اسم))
-        shutil.copyfile(str(재연결꾸러미), str(부팅경로 / 재연결꾸러미.name))
-        for 원본자료, اسم in ((يعرض_جذر/'vendor/lwip/COPYING','LICENSE.lwip'),
+            shutil.copyfile(str(يعرض_جذر.parents[1] / اسم), str(مسار_الإقلاع / اسم))
+        shutil.copyfile(str(إعادة_ربط_الحزمة), str(مسار_الإقلاع / إعادة_ربط_الحزمة.name))
+        for البيانات_الأصلية, اسم in ((يعرض_جذر/'vendor/lwip/COPYING','LICENSE.lwip'),
                              (يعرض_جذر/'vendor/libassh/COPYING','LICENSE.libassh'),
                              (يعرض_جذر/'vendor/bearssl/LICENSE.txt','LICENSE.bearssl'),
                              (يعرض_جذر/'vendor/LICENSE.genet','LICENSE.genet'),
@@ -70,10 +70,10 @@ def تشغيل():
                              (يعرض_جذر/'vendor/uzlib/uzlib.h','LICENSE.uzlib'),
                              (يعرض_جذر/'vendor/LICENSE.libgcc-runtime','LICENSE.libgcc-runtime'),
                              (يعرض_جذر/'vendor/LICENSE.gcc-gpl3','LICENSE.gcc-gpl3')):
-            shutil.copyfile(str(원본자료), str(부팅경로/اسم))
+            shutil.copyfile(str(البيانات_الأصلية), str(مسار_الإقلاع/اسم))
         for اسم in ('LICENSE.fonts-noto-cjk', 'LICENSE.fonts-dejavu-core', 'terminal-font.json'):
-            shutil.copyfile(str(يعرض_جذر / 'vendor' / اسم), str(부팅경로 / اسم))
-        (부팅경로 / 'README.txt').write_text('JKOROS own Java AOT kernel for Raspberry Pi 4.\n'
+            shutil.copyfile(str(يعرض_جذر / 'vendor' / اسم), str(مسار_الإقلاع / اسم))
+        (مسار_الإقلاع / 'README.txt').write_text('JKOROS own Java AOT kernel for Raspberry Pi 4.\n'
             'COSL commercial terms apply to author-owned code; third-party terms take precedence.\n'
             'LGPL libassh/TinyCC sources and relink material: jkoros-native-relink.tar.gz (included).\n'
             'This product includes software developed by Bill Paul.\n'
@@ -88,26 +88,26 @@ def تشغيل():
             'Guest ftpd start: localhost FTP 2121. Korean examples: example java | example c | example python.\n'
             'All 13 examples are ready at boot in /example/java, /example/c and /example/python (64 RAM files).\n'
             'Remmina Hangul: F9 / Shift+Space / Hangul key toggles EN/KO two-set input. Guest help ko.\n'
-            'RAM files are volatile. See platforms/rpi4-native/안내.md.\n')
+            'RAM files are volatile. See platforms/rpi4-native/دليل_القراءة.md.\n')
         قسم_ملف = لوحة_قيمة / 'boot.fat'
-        with قسم_ملف.open('wb') as ملف_إدخال_3d0c1245: ملف_إدخال_3d0c1245.truncate(섹터개수 * 512)
+        with قسم_ملف.open('wb') as ملف_إدخال_3d0c1245: ملف_إدخال_3d0c1245.truncate(عدد_القطاعات * 512)
         subprocess.check_call(['mkfs.vfat', '-F', '32', '-h', str(تشغيل), '-n', 'JKJAVA', str(قسم_ملف)])
-        subprocess.check_call(['mcopy', '-i', str(قسم_ملف), '-s'] + [str(بيانات_منصب) for بيانات_منصب in sorted(부팅경로.iterdir())] + ['::/'])
-        # 이미지에서 꺼낸 커널이 بنية_نظام 결과와 같은지 확인한다.
-        추출자료 = لوحة_قيمة / 'checked-kernel.img'
-        subprocess.check_call(['mcopy', '-i', str(قسم_ملف), '::/kernel8.img', str(추출자료)])
-        if 해시계산(추출자료) != 해시계산(يعرض_جذر / 'build/kernel8.img'):
+        subprocess.check_call(['mcopy', '-i', str(قسم_ملف), '-s'] + [str(بيانات_منصب) for بيانات_منصب in sorted(مسار_الإقلاع.iterdir())] + ['::/'])
+        # 이미지에서 꺼낸 커널이 بنية_نظام 결과와 تساوي_القيم 확인한다.
+        تم_استخراجه = لوحة_قيمة / 'checked-kernel.img'
+        subprocess.check_call(['mcopy', '-i', str(قسم_ملف), '::/kernel8.img', str(تم_استخراجه)])
+        if حساب_البصمة(تم_استخراجه) != حساب_البصمة(يعرض_جذر / 'build/kernel8.img'):
             raise SystemExit('FAT 이미지에서 읽은 نواة_قيمة SHA256 불일치')
         صورة = لوحة_قيمة / 'jkoros-native-rpi4.img'
         سجل_الإقلاع_الرئيسي = bytearray(512)
-        سجل_الإقلاع_الرئيسي[446:462] = struct.pack('<B3sB3sII', 0x80, b'\xfe\xff\xff', 0x0c, b'\xfe\xff\xff', تشغيل, 섹터개수)
+        سجل_الإقلاع_الرئيسي[446:462] = struct.pack('<B3sB3sII', 0x80, b'\xfe\xff\xff', 0x0c, b'\xfe\xff\xff', تشغيل, عدد_القطاعات)
         سجل_الإقلاع_الرئيسي[510:512] = b'\x55\xaa'
         with صورة.open('wb') as مقياس_بيانات:
             مقياس_بيانات.truncate(إجمالي_قدرة); مقياس_بيانات.write(سجل_الإقلاع_الرئيسي); مقياس_بيانات.seek(تشغيل * 512)
-            with قسم_ملف.open('rb') as 원본주소: shutil.copyfileobj(원본주소, مقياس_بيانات)
+            with قسم_ملف.open('rb') as العنوان_الأصلي: shutil.copyfileobj(العنوان_الأصلي, مقياس_بيانات)
         يُجمع_بيان = {'target': 'Pi4 own Java kernel, protected user execution', 'linux': False,
                     'license': 'COSL with third-party/LGPL carve-outs',
-                    'relink_archive': 재연결꾸러미.name, 'relink_sha256': 해시계산(재연결꾸러미),
+                    'relink_archive': إعادة_ربط_الحزمة.name, 'relink_sha256': حساب_البصمة(إعادة_ربط_الحزمة),
                     'user_abi': 1, 'elf_extension_required': False, 'linux_static_elf_subset': True,
                     'full_linux_binary_compatibility': False,
                     'openjdk': False, 'guest_java': 'jkoros JVM 0.4 subset/JAR with Korean library and native Swing subset',
@@ -120,7 +120,7 @@ def تشغيل():
                     'gui': 'four resizable terminal windows and native Swing subset peers',
                     'terminal_resize': 'hover corner; hold left mouse button and drag; live shell/vi grid',
                     'java_gui_example': '/example/java/مثالنافذة.java; run: java مثالنافذة',
-                    'framebuffer_resolution': [너비, ارتفاع_قيمة], 'framebuffer_format': 'RGB32',
+                    'framebuffer_resolution': [العَرض, ارتفاع_قيمة], 'framebuffer_format': 'RGB32',
                     'vi': 'EL0 vi command subset', 'cooperative_user_sessions': 4, 'full_swing': False,
                     'shell': 'directories, scripts, variables, sequential 16 KiB pipes, redirects',
                     'qemu_input': 'host VNC-to-UART bridge', 'native_usb_input': False,
@@ -129,14 +129,14 @@ def تشغيل():
                     'examples_ready_at_boot': True, 'ram_file_slots': 64,
                     'vnc_hangul_input': 'two-set, F9 / Shift+Space / Hangul key, EN/KO title indicator',
                     'physical_board_tested': False, 'data_persistence': False,
-                    'source_archive': برنامج_ثابت_قيمة.name, 'source_sha256': 해시계산(برنامج_ثابت_قيمة),
-                    'image_sha256': 해시계산(صورة), 'boot_files': {}}
-        for بيانات_منصب in sorted(부팅경로.rglob('*')):
-            if بيانات_منصب.is_file(): يُجمع_بيان['boot_files'][str(بيانات_منصب.relative_to(부팅경로))] = 해시계산(بيانات_منصب)
+                    'source_archive': برنامج_ثابت_قيمة.name, 'source_sha256': حساب_البصمة(برنامج_ثابت_قيمة),
+                    'image_sha256': حساب_البصمة(صورة), 'boot_files': {}}
+        for بيانات_منصب in sorted(مسار_الإقلاع.rglob('*')):
+            if بيانات_منصب.is_file(): يُجمع_بيان['boot_files'][str(بيانات_منصب.relative_to(مسار_الإقلاع))] = حساب_البصمة(بيانات_منصب)
         # 네이티브 산출물 이름으로만 교체: 기존 Linux بنية_صورة/فضاء_المستخدم 디스크는 건드리지 않는다.
         os.replace(str(صورة), str(توزيع_مسار / صورة.name))
         أرشيف_أساس = لوحة_قيمة / 'jkoros-native-rpi4-boot'
-        shutil.make_archive(str(أرشيف_أساس), 'zip', str(부팅경로))
+        shutil.make_archive(str(أرشيف_أساس), 'zip', str(مسار_الإقلاع))
         os.replace(str(أرشيف_أساس) + '.zip', str(توزيع_مسار / 'jkoros-native-rpi4-boot.zip'))
         (توزيع_مسار / 'manifest.json').write_text(json.dumps(يُجمع_بيان, indent=2) + '\n')
     print('إنشاء:', توزيع_مسار / 'jkoros-native-rpi4.img')

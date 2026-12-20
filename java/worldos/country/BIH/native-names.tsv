@@ -254,6 +254,7 @@ original	localized	status
 문자자료	знак_бафер	functional-proposal
 문자화면	знак_екран	functional-proposal
 문장	изјава_вриједност	functional-proposal
+밀리초	милисекунда	functional-proposal
 밀어올리기	клизати	functional-proposal
 바꾸기	замијенити_вриједност	functional-proposal
 바로가기	пречица_вриједност	functional-proposal
@@ -549,6 +550,7 @@ original	localized	status
 자료형	врста_података	functional-proposal
 자르기	изрезати_вриједност	functional-proposal
 자리값	индекс_вриједност	functional-proposal
+자바	Java	functional-proposal
 자식	дијете_вриједност	functional-proposal
 자식공간	дијете_простор	functional-proposal
 자식요소	подређени_елемент	functional-proposal
@@ -693,6 +695,7 @@ original	localized	status
 체계도구	систем_алатка	functional-proposal
 체계이름	систем_назив	functional-proposal
 체계조회	упит_систем	functional-proposal
+초	секунда	functional-proposal
 초기화	иницијализирати	functional-proposal
 초점	Фокус	functional-proposal
 취소	отказати_операција	functional-proposal
@@ -754,6 +757,7 @@ original	localized	status
 틀명령	оквир_програмска_наредба	functional-proposal
 틀처리	процес_оквир	functional-proposal
 틀초기화	иницијализирати_оквир	functional-proposal
+파이썬	Python	functional-proposal
 파일	фајл	functional-proposal
 파일객체열기	отворити_фајл_објект	functional-proposal
 파일기술자	фајл_хватиште	functional-proposal

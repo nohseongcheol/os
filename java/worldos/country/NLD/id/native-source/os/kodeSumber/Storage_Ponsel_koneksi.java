@@ -7,8 +7,8 @@ public final class Storage_Ponsel_koneksi {
         for (int INDEX = 0; INDEX < 4; INDEX++) Ponsel_VALUE.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int jalankan = Ponsel_VALUE.밀리초();
-        while (Ponsel_VALUE.밀리초() - jalankan < 500) {
+        int jalankan = Ponsel_VALUE.milidetik();
+        while (Ponsel_VALUE.milidetik() - jalankan < 500) {
             int Status_VALUE = Ponsel_VALUE.입출력바이트읽기(0x1f7);
             if (Status_VALUE == 0 || Status_VALUE == 255) return -19;
             if ((Status_VALUE & 128) == 0) {

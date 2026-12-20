@@ -59,14 +59,14 @@ def រត់():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            បរិស្ថាន = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def 보안셸(លេខសម្ងាត់_តំលៃ, ការណែនាំ_តំលៃ, 추가=()):
-                환경['JKOROS_TEST_PASSWORD']=លេខសម្ងាត់_តំលៃ
+                បរិស្ថាន['JKOROS_TEST_PASSWORD']=លេខសម្ងាត់_តំលៃ
                 អាគុយម៉ង់=['ssh','-v']+list(추가)+['-p',str(셸포트),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',ការណែនាំ_តំលៃ]
                 ការវាស់វែង=subprocess.run(អាគុយម៉ង់,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                                    env=បរិស្ថាន,start_new_session=True,timeout=50)
                 return ការវាស់វែង
             ការវាស់វែង=보안셸('!' + ការកំណត់['ssh_password'], 'echo SHOULD_NOT_RUN')
             (លទ្ធផល/'ssh-rejected.log').write_bytes(ការវាស់វែង.stderr)
@@ -98,12 +98,12 @@ def រត់():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(셸포트),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            អន្តរកម្ម_ពេល=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            អន្តរកម្ម_ពេល=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=បរិស្ថាន,start_new_session=True,bufsize=0)
             대화기록=bytearray();ការជ្រើស_តំលៃ=selectors.DefaultSelector();ការជ្រើស_តំលៃ.register(អន្តរកម្ម_ពេល.stdout,selectors.EVENT_READ)
             def 대화읽기(បង្ហាញ_តំលៃ):
-                마감=time.monotonic()+30
+                ផុតកំណត់=time.monotonic()+30
                 while បង្ហាញ_តំលៃ not in 대화기록:
-                    if time.monotonic()>마감 or អន្តរកម្ម_ពេល.poll() is not None:raise AssertionError('SSH interactive missing '+repr(បង្ហាញ_តំលៃ)+' '+repr(bytes(대화기록)))
+                    if time.monotonic()>ផុតកំណត់ or អន្តរកម្ម_ពេល.poll() is not None:raise AssertionError('SSH interactive missing '+repr(បង្ហាញ_តំលៃ)+' '+repr(bytes(대화기록)))
                     for ការបញ្ចូល_តំលៃ,_ in ការជ្រើស_តំលៃ.select(.1):
                         조각=ការបញ្ចូល_តំលៃ.fileobj.read(4096)
                         if 조각:대화기록.extend(조각)
@@ -139,22 +139,22 @@ def រត់():
             រាយការណ៍_តំលៃ['checks'].append('VNC incorrect password rejected')
             ភ្ជាប់,ភាព_តំលៃ=화면인증(ការកំណត់['vnc_password']);assert ភាព_តំលៃ==0
             with ភ្ជាប់:
-                ភ្ជាប់.sendall(b'\x01');초기=정확히(ភ្ជាប់,24);너비,높이=struct.unpack('!HH',초기[:4]);ឈ្មោះ=정확히(ភ្ជាប់,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==ឈ្មោះ
-                def 화면(증분=0):
-                    ភ្ជាប់.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(ភ្ជាប់,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    ការគូរ_តំលៃ=bytearray(너비*높이*4)
+                ភ្ជាប់.sendall(b'\x01');초기=정확히(ភ្ជាប់,24);ទទីង,កំពស់=struct.unpack('!HH',초기[:4]);ឈ្មោះ=정확히(ភ្ជាប់,struct.unpack('!I',초기[20:24])[0])
+                assert (ទទីង,កំពស់)==(640,480) and b'jkoros native'==ឈ្មោះ
+                def អេក្រង់(증분=0):
+                    ភ្ជាប់.sendall(struct.pack('!BBHHHH',3,증분,0,0,ទទីង,កំពស់));머리=정확히(ភ្ជាប់,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    ការគូរ_តំលៃ=bytearray(ទទីង*កំពស់*4)
                     for _ in range(수):
-                        កូអរដោណេ_x,ប៊ូតុង_Y_កូអរដោនេ,영역너비,영역높이,វិធីសាស្រ្ត_ម៉ូដ=struct.unpack('!HHHHi',정확히(ភ្ជាប់,12));assert វិធីសាស្រ្ត_ម៉ូដ==0 and កូអរដោណេ_x+영역너비<=너비 and ប៊ូតុង_Y_កូអរដោនេ+영역높이<=높이
+                        កូអរដោណេ_x,ប៊ូតុង_Y_កូអរដោនេ,영역너비,영역높이,វិធីសាស្រ្ត_ម៉ូដ=struct.unpack('!HHHHi',정확히(ភ្ជាប់,12));assert វិធីសាស្រ្ត_ម៉ូដ==0 and កូអរដោណេ_x+영역너비<=ទទីង and ប៊ូតុង_Y_កូអរដោនេ+영역높이<=កំពស់
                         ចំនុចតូចៗ=정확히(ភ្ជាប់,영역너비*영역높이*4);합계+=len(ចំនុចតូចៗ)
-                        for បន្ទាត់ in range(영역높이):ការគូរ_តំលៃ[((ប៊ូតុង_Y_កូអរដោនេ+បន្ទាត់)*너비+កូអរដោណេ_x)*4:((ប៊ូតុង_Y_កូអរដោនេ+បន្ទាត់)*너비+កូអរដោណេ_x+영역너비)*4]=ចំនុចតូចៗ[បន្ទាត់*영역너비*4:(បន្ទាត់+1)*영역너비*4]
+                        for បន្ទាត់ in range(영역높이):ការគូរ_តំលៃ[((ប៊ូតុង_Y_កូអរដោនេ+បន្ទាត់)*ទទីង+កូអរដោណេ_x)*4:((ប៊ូតុង_Y_កូអរដោនេ+បន្ទាត់)*ទទីង+កូអរដោណេ_x+영역너비)*4]=ចំនុចតូចៗ[បន្ទាត់*영역너비*4:(បន្ទាត់+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(ការគូរ_តំលៃ),'raw','BGRX').save(str(លទ្ធផល/'native-vnc.png'))
+                        Image.frombytes('RGB',(ទទីង,កំពស់),bytes(ការគូរ_តំលៃ),'raw','BGRX').save(str(លទ្ធផល/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=អេក្រង់();assert 수>0 and 합계==ទទីង*កំពស់*4
                 រាយការណ៍_តំលៃ['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=អេក្រង់(1);assert 합계<ទទីង*កំពស់*4
                 រាយការណ៍_តំលៃ['checks'].append('RFB incremental update')
                 처음=len(កំណត់_ហេតុ_ថត)
                 for តួអក្សរ_តំលៃ in 'echo VNC_NATIVE_PASS\r':

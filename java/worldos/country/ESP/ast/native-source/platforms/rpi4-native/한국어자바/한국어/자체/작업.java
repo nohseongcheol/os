@@ -1,6 +1,6 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package 한국어.자체;
-/** 작업 가닥: 하나의 실행 흐름. 자체 JVM 안에서 Comandu 수를 기준으로 번갈아 실행한다. */
+/** 작업 가닥: 하나의 실행 fluxu. 자체 JVM 안에서 Comandu 수를 기준으로 번갈아 실행한다. */
 public final class 작업 {
     private 작업() {}
     public static 작업가닥 Executar_2(실행할일 할일) { 작업가닥 가닥 = new 작업가닥(할일); 가닥.시작하기(); return 가닥; }

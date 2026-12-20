@@ -25,7 +25,7 @@ public final class төш {
     public static void эшләтү() {
         СМС_Терминал.Әзерләү();
         СМС_Терминал.язу("JKOROS NATIVE JAVA\n");
-        СМС_Терминал.язу("자바 기계어 төш_VALUE эшләтү\n");
+        СМС_Терминал.язу("Java 기계어 төш_VALUE эшләтү\n");
         if (мобиль_VALUE.부팅표식() != 0x2badb002) {
             СМС_Терминал.язу("BAD MULTIBOOT MAGIC\n");
             мобиль_VALUE.정지();

@@ -72,8 +72,8 @@ public final class 파일서술자관리 {
         int 서술자 = 빈서술자(0), 기술 = tupu_kishiko();
         if (서술자 < 0 || 기술 < 0) return -24;
         if (faili == -2) {
-            int 결과 = kumbukumbu_mfumo_ya_mafaili.Store_thamani(njia_jina, urefu_thamani, njia_jina, 0);
-            if (결과 < 0) return 결과;
+            int tokeo = kumbukumbu_mfumo_ya_mafaili.Store_thamani(njia_jina, urefu_thamani, njia_jina, 0);
+            if (tokeo < 0) return tokeo;
             faili = kumbukumbu_mfumo_ya_mafaili.gundua_ingizo(njia_jina, urefu_thamani);
             kumbukumbu_mfumo_ya_mafaili.허가들[faili] = 허가 & 511;
         }
@@ -231,22 +231,22 @@ public final class 파일서술자관리 {
     static int FUNGA_anwani(int 서술자, int anwani, int urefu_thamani) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        int 결과 = hundi_anwani(anwani, urefu_thamani);
-        if (결과 < 0) return 결과;
+        int tokeo = hundi_anwani(anwani, urefu_thamani);
+        if (tokeo < 0) return tokeo;
         if (Mtandao_kishiko[기술] != 0) return -22;
         int Mtandao_anwani = anwani_32(anwani + 4);
         if (Mtandao_anwani != 0 && Mtandao_anwani != Mtandao_Mpororo.내주소) return -99;
         int namba_ya_kituo = kifaa_thamani.기억읽기(anwani + 2) << 8 | kifaa_thamani.기억읽기(anwani + 3);
-        결과 = Mtandao_Mpororo.unda(namba_ya_kituo);
-        if (결과 < 0) return 결과;
-        Mtandao_kishiko[기술] = 결과; lengo[기술] = Mtandao_anwani;
+        tokeo = Mtandao_Mpororo.unda(namba_ya_kituo);
+        if (tokeo < 0) return tokeo;
+        Mtandao_kishiko[기술] = tokeo; lengo[기술] = Mtandao_anwani;
         return 0;
     }
     static int Otomatiki_FUNGA(int 기술) {
         if (Mtandao_kishiko[기술] != 0) return 0;
-        int 결과 = Mtandao_Mpororo.unda(0);
-        if (결과 < 0) return 결과;
-        Mtandao_kishiko[기술] = 결과;
+        int tokeo = Mtandao_Mpororo.unda(0);
+        if (tokeo < 0) return tokeo;
+        Mtandao_kishiko[기술] = tokeo;
         return 0;
     }
     // sendto/recvfrom의 마지막 두 인자는 8바이트 요청 구조체로 전달한다.
@@ -258,12 +258,12 @@ public final class 파일서술자관리 {
         if (urefu_thamani != 0 && !실행관리.dondoo(data_anwani, urefu_thamani)) return -14;
         if (!실행관리.dondoo(요청주소, 8)) return -14;
         int anwani = 실행관리.수(요청주소);
-        int 결과 = hundi_anwani(anwani, 실행관리.수(요청주소 + 4));
-        if (결과 < 0) return 결과;
+        int tokeo = hundi_anwani(anwani, 실행관리.수(요청주소 + 4));
+        if (tokeo < 0) return tokeo;
         int namba_ya_kituo = kifaa_thamani.기억읽기(anwani + 2) << 8 | kifaa_thamani.기억읽기(anwani + 3);
         if (namba_ya_kituo == 0) return -22;
-        결과 = Otomatiki_FUNGA(기술);
-        if (결과 < 0) return 결과;
+        tokeo = Otomatiki_FUNGA(기술);
+        if (tokeo < 0) return tokeo;
         for (int kielezo = 0; kielezo < urefu_thamani; kielezo++) hamisha_data[kielezo] = kifaa_thamani.기억읽기(data_anwani + kielezo);
         return Mtandao_Mpororo.tuma(Mtandao_kishiko[기술], anwani_32(anwani + 4), namba_ya_kituo, hamisha_data, urefu_thamani);
     }
@@ -294,25 +294,25 @@ public final class 파일서술자관리 {
                 if (!실행관리.dondoo(anwani, anwani_urefu < 16 ? anwani_urefu : 16)) return -14;
             }
         }
-        int 결과 = Otomatiki_FUNGA(기술);
-        if (결과 < 0) return 결과;
-        int endesha = kifaa_thamani.밀리초();
+        int tokeo = Otomatiki_FUNGA(기술);
+        if (tokeo < 0) return tokeo;
+        int endesha = kifaa_thamani.millisekunde();
         while (true) {
-            결과 = Mtandao_Mpororo.받기(Mtandao_kishiko[기술], hamisha_data, 1024, 0);
-            if (결과 != -11) break;
+            tokeo = Mtandao_Mpororo.받기(Mtandao_kishiko[기술], hamisha_data, 1024, 0);
+            if (tokeo != -11) break;
             if ((Mipangilio & 64) != 0 || (unda_Mipangilio[기술] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[기술] > 0 && kifaa_thamani.밀리초() - endesha >= 수신대기밀리초[기술]) return -11;
+            if (수신대기밀리초[기술] > 0 && kifaa_thamani.millisekunde() - endesha >= 수신대기밀리초[기술]) return -11;
             if (kifaa_thamani.사용자남은밀리초() <= 10) return -11;
             kifaa_thamani.잠시양보();
         }
-        if (결과 < 0) return 결과;
-        if (결과 > urefu_thamani) 결과 = urefu_thamani;
-        for (int kielezo = 0; kielezo < 결과; kielezo++) kifaa_thamani.andika_kumbukumbu(data_anwani + kielezo, hamisha_data[kielezo]);
+        if (tokeo < 0) return tokeo;
+        if (tokeo > urefu_thamani) tokeo = urefu_thamani;
+        for (int kielezo = 0; kielezo < tokeo; kielezo++) kifaa_thamani.andika_kumbukumbu(data_anwani + kielezo, hamisha_data[kielezo]);
         if (anwani != 0) {
             andika_anwani(anwani, anwani_urefu, Mtandao_Mpororo.kompyuta_rika_anwani(Mtandao_kishiko[기술]), Mtandao_Mpororo.kompyuta_rika_namba_ya_kituo(Mtandao_kishiko[기술]));
             실행관리.수쓰기(anwani_urefu_anwani, 16);
         }
-        return 결과;
+        return tokeo;
     }
     static int 통신주소읽기(int 서술자, int anwani, int urefu_anwani) {
         int 기술 = 종단점기술(서술자);
@@ -326,11 +326,11 @@ public final class 파일서술자관리 {
         실행관리.수쓰기(urefu_anwani, 16);
         return 0;
     }
-    static int 수신대기정하기(int 서술자, int 밀리초) {
+    static int 수신대기정하기(int 서술자, int millisekunde) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[기술] = 밀리초;
+        if (millisekunde < 0 || millisekunde > 2000) return -22;
+        수신대기밀리초[기술] = millisekunde;
         return 0;
     }
 }

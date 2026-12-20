@@ -9,9 +9,9 @@ public final class Súbor {
         try {
         FileInputStream Stream_VALUE = new FileInputStream(Názov);
         try {
-            byte[] 임시 = new byte[16384]; int 수 = 0, VALUE;
-            while ((VALUE = Stream_VALUE.read()) != -1) { if (수 == 임시.length) throw new vstup_a_výstup_výnimka("Súbor Veľkosť 제한"); 임시[수++] = (byte)VALUE; }
-            byte[] KR = new byte[수]; System.arraycopy(임시, 0, KR, 0, 수); return KR;
+            byte[] 임시 = new byte[16384]; int číslo = 0, VALUE;
+            while ((VALUE = Stream_VALUE.read()) != -1) { if (číslo == 임시.length) throw new vstup_a_výstup_výnimka("Súbor Veľkosť Ohraničenie"); 임시[číslo++] = (byte)VALUE; }
+            byte[] KR = new byte[číslo]; System.arraycopy(임시, 0, KR, 0, číslo); return KR;
         } finally { Stream_VALUE.close(); }
         } catch (java.io.IOException chyba) { throw CONVERT_výnimka.vstup_a_výstup(chyba); }
         catch (RuntimeException chyba) { throw CONVERT_výnimka.Vykonať_príkaz(chyba); }

@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -12,21 +12,21 @@ import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class 통합시험 {
-    interface 값 { long 읽기(); }
-    static class 부모 { protected long 값 = 42; }
-    static class 자식 extends 부모 implements 값 { public long 읽기() { return 값; } }
-    private static void 확인(boolean 조건, String Nòm) {
-        if (!조건) throw new AssertionError(Nòm);
+    interface Valor { long 읽기(); }
+    static class 부모 { protected long Valor = 42; }
+    static class 자식 extends 부모 implements Valor { public long 읽기() { return Valor; } }
+    private static void 확인(boolean condission, String Nòm) {
+        if (!condission) throw new AssertionError(Nòm);
         System.out.println("PASS " + Nòm);
     }
     public static void main(String[] 인수) throws Exception {
         String Test = "한글 日本語 العربية हिन्दी 😀";
         Path 저장 = Path.of(System.getProperty("user.home"), "검증자료.txt");
-        파일.쓰기(저장, Test);
-        확인(파일.읽기(저장).equals(Test), "UTF8_FILE");
+        Archivi.쓰기(저장, Test);
+        확인(Archivi.읽기(저장).equals(Test), "UTF8_FILE");
         확인(문자.코드포인트수("한😀") == 2, "UNICODE");
         확인(문자.정규화("\u1100\u1161").equals("가"), "NORMALIZATION");
-        값 객체 = new 자식();
+        Valor 객체 = new 자식();
         확인(객체.읽기() == 42 && (long)자식.class.getMethod("읽기").invoke(객체) == 42, "OBJECT_INHERITANCE_REFLECTION");
         확인(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("검증"); }
@@ -47,7 +47,7 @@ public class 통합시험 {
                     소켓.getOutputStream().write(본문);
                 } catch (IOException Eror) { throw new UncheckedIOException(Eror); }
             });
-            확인(통신.가져오기(URI.create("http://127.0.0.1:" + 서버.getLocalPort()), Duration.ofSeconds(30)).body().equals(Test), "HTTP_TCP");
+            확인(comunicassion.가져오기(URI.create("http://127.0.0.1:" + 서버.getLocalPort()), Duration.ofSeconds(30)).body().equals(Test), "HTTP_TCP");
             응답.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         확인(new ProcessBuilder("/bin/echo", "과정").start().waitFor() == 0, "PROCESS");

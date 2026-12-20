@@ -5,7 +5,7 @@ import sys
 import tempfile
 import unittest
 
-컴파일러 = Path(__file__).resolve().parents[1] / '컴파일러.py'
+crynhoydd = Path(__file__).resolve().parents[1] / 'crynhoydd.py'
 
 
 class 네이티브시험(unittest.TestCase):
@@ -14,17 +14,17 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.cyfeiriadur_VALUE = Path(self.임시.name)
 
-    def llunio_ffynhonnell(self, FFYNHONNELL, 추가=None, 성공=True, targed='linux', 내보냄=None):
+    def llunio_ffynhonnell(self, FFYNHONNELL, 추가=None, llwyddiant=True, targed='linux', 내보냄=None):
         llwybr_Rhestr = []
         for Enw, Cynnwys_VALUE in dict({'시험': FFYNHONNELL}, **(추가 or {})).items():
             LLWYBR = self.cyfeiriadur_VALUE / (Enw + '.java')
             LLWYBR.write_text(Cynnwys_VALUE, encoding='utf-8')
             llwybr_Rhestr.append(str(LLWYBR))
-        Gorchymyn = [sys.executable, str(컴파일러), '--target', targed, '--entry', '시험.Gweithredu_2', '-o', str(self.cyfeiriadur_VALUE / 'native')]
+        Gorchymyn = [sys.executable, str(crynhoydd), '--target', targed, '--entry', '시험.Gweithredu_2', '-o', str(self.cyfeiriadur_VALUE / 'native')]
         if 내보냄 is not None: Gorchymyn += ['--export', 내보냄]
         mesur = subprocess.run(Gorchymyn + llwybr_Rhestr,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if llwyddiant:
             self.assertEqual(mesur.returncode, 0, mesur.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(mesur.returncode, 0)
@@ -42,7 +42,7 @@ class 네이티브시험(unittest.TestCase):
                        [str(LLWYBR) for LLWYBR in self.cyfeiriadur_VALUE.glob('*.java')], check=True, timeout=30)
         기대 = subprocess.run(['java', '-cp', str(self.cyfeiriadur_VALUE), 'lletya'], timeout=5).returncode
         go_iawn_data = self.실행결과()
-        self.assertGreaterEqual(go_iawn_data, 0, '신호로 종료됨 (샌드박스의 32비트 syscall 제한 여부 dilysu)')
+        self.assertGreaterEqual(go_iawn_data, 0, '신호로 종료됨 (샌드박스의 32비트 syscall Terfyn 여부 dilysu)')
         self.assertEqual(go_iawn_data, 기대)
 
     def test_정수연산과이동(self):
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         선언 = '\n'.join('int VALUE{} = {};'.format(INDEX, INDEX) for INDEX in range(270))
         덧셈 = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
         self.자바대조('public class 시험 { public static int Gweithredu_2() {' + 선언 +
-                    'VALUE_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'VALUE269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for corff_VALUE in 경우들:
             with self.subTest(corff_VALUE=corff_VALUE):
-                self.llunio_ffynhonnell('public class 시험 { ' + corff_VALUE + ' }', 성공=False)
+                self.llunio_ffynhonnell('public class 시험 { ' + corff_VALUE + ' }', llwyddiant=False)
 
     def test_실패시기존출력보존(self):
         Allbwn = self.cyfeiriadur_VALUE / 'native'
         Allbwn.write_bytes(b'original-output')
-        self.llunio_ffynhonnell('public class 시험 { public static int Gweithredu_2() { return missing; } }', 성공=False)
+        self.llunio_ffynhonnell('public class 시험 { public static int Gweithredu_2() { return missing; } }', llwyddiant=False)
         self.assertEqual(Allbwn.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.cyfeiriadur_VALUE / 'native')]))
         # defnyddiwr ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.llunio_ffynhonnell('public class 시험 { public static int Gweithredu_2() { return dyfais_VALUE.포트읽기(1); } }',
-                    {'dyfais_VALUE': 'public class dyfais_VALUE { public static native int 포트읽기(int VALUE); }'}, 성공=False, targed='user')
+                    {'dyfais_VALUE': 'public class dyfais_VALUE { public static native int 포트읽기(int VALUE); }'}, llwyddiant=False, targed='user')
 
     def test_내보내기검증(self):
         FFYNHONNELL = 'public class 시험 { public static int Gweithredu_2() { return 0; } static int 호출(int VALUE) { return VALUE; } }'
         self.llunio_ffynhonnell(FFYNHONNELL, targed='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.cyfeiriadur_VALUE / 'native')]))
-        self.llunio_ffynhonnell(FFYNHONNELL, 성공=False, 내보냄='bad;name=시험.호출')
-        self.llunio_ffynhonnell(FFYNHONNELL, 성공=False, 내보냄='missing=시험.없음')
+        self.llunio_ffynhonnell(FFYNHONNELL, llwyddiant=False, 내보냄='bad;name=시험.호출')
+        self.llunio_ffynhonnell(FFYNHONNELL, llwyddiant=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

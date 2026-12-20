@@ -129,14 +129,14 @@ class ялгау_классик:
             сервер_VALUE.connect(str(Yul))
             # 초기 협상은 순서대로 끝낸다. 이후 출력 가닥만 클라이언트에 쓴다.
             клиент.sendall(EXACT_VALUE(сервер_VALUE,12))
-            판번호=EXACT_VALUE(клиент,12)
-            if 판번호 not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
-            сервер_VALUE.sendall(판번호)
+            Юрама=EXACT_VALUE(клиент,12)
+            if Юрама not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
+            сервер_VALUE.sendall(Юрама)
             элемент_COUNT=EXACT_VALUE(сервер_VALUE,1);клиент.sendall(элемент_COUNT+EXACT_VALUE(сервер_VALUE,элемент_COUNT[0]))
             Иминлек=EXACT_VALUE(клиент,1)
             if Иминлек!=b'\x01': raise ValueError('unexpected security type')
             сервер_VALUE.sendall(Иминлек)
-            if 판번호==b'RFB 003.008\n':клиент.sendall(EXACT_VALUE(сервер_VALUE,4))
+            if Юрама==b'RFB 003.008\n':клиент.sendall(EXACT_VALUE(сервер_VALUE,4))
             сервер_VALUE.sendall(EXACT_VALUE(клиент,1))
             초기값=EXACT_VALUE(сервер_VALUE,24)
             клиент.sendall(초기값+EXACT_VALUE(сервер_VALUE,struct.unpack('>I',초기값[20:])[0]))
@@ -153,10 +153,10 @@ class ялгау_классик:
                             if яшерен_VALUE:клиент.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             клиент.sendall(bytes([категория_VALUE])+머리)
                             for _ in range(кертү_COUNT):
-                                사각형=EXACT_VALUE(сервер_VALUE,12);가로,Вертикаль_урнаштыру,폭,높이,кодлау_VALUE=struct.unpack('>HHHHi',사각형)
+                                турыпочмак=EXACT_VALUE(сервер_VALUE,12);가로,Вертикаль_урнаштыру,폭,Биеклек,кодлау_VALUE=struct.unpack('>HHHHi',турыпочмак)
                                 if кодлау_VALUE!=0:raise ValueError('unexpected framebuffer encoding: '+str(кодлау_VALUE))
-                                клиент.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                клиент.sendall(турыпочмак)
+                                남음=폭*Биеклек*화소바이트
                                 while 남음:
                                     мәгълүмат=EXACT_VALUE(сервер_VALUE,min(남음,65536));клиент.sendall(мәгълүмат);남음-=len(мәгълүмат)
                         elif категория_VALUE==1:

@@ -69,7 +69,7 @@ def چلائیں():
     실물기록 = json.loads((ذخیرہ_راہ/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for نام, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import جمع\n', '검증꾸러미/계산.py': 'def جمع(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'قدر=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         کوائف = 시험휠(نام, 파일들)
@@ -92,9 +92,9 @@ def چلائیں():
             if time.monotonic() > 끝 or عمل_کاری.poll() is not None:
                 raise AssertionError('게스트 جواب_دیں 없음: '+مشمول_قدر.decode('utf-8','replace'))
             for اندراج_قدر, _ in منتخب_کنندہ_a916db4e.select(.1):
-                조각 = اندراج_قدر.fileobj.read(4096)
-                مشمول_قدر.extend(조각)
-                대화기록.extend(조각)
+                پارچہ = اندراج_قدر.fileobj.read(4096)
+                مشمول_قدر.extend(پارچہ)
+                대화기록.extend(پارچہ)
         return مشمول_قدر.decode('utf-8', 'replace').replace('\r\n','\n')
     def شیل(حکم, دکھانا_قدر=b'jkoros-native> '):
         عمل_کاری.stdin.write(حکم.encode()+b'\n')
@@ -113,17 +113,17 @@ def چلائیں():
     try:
         기다리기()
         نفاذ_کریں_حکم('pip --help', 'MicroPython ماخذ_شجر 설치기')
-        اپ_لوڈ_کريں_فائلیں('오류시험.py', (عکس_ڈالنا_روٹ/'시험/파이썬/한국어오류시험.py').read_bytes())
+        اپ_لوڈ_کريں_فائلیں('오류시험.py', (عکس_ڈالنا_روٹ/'시험/پائیتھن/한국어오류시험.py').read_bytes())
         نفاذ_کریں_حکم('python 오류시험.py', 'اردو فائل_کا_نام استثنا تصدیق_کریں')
         نفاذ_کریں_حکم('pip install micropython-bisect==3.3.3 --port '+str(دہانہ_نمبر), 'نصب_کریں_قدر 완료: micropython-bisect 3.3.3')
         نفاذ_کریں_حکم('python -c \'from bisect import insort as 순서대로넣기; قدر=[1,5]; 순서대로넣기(قدر,3); print(قدر)\'', '[1, 3, 5]')
         نفاذ_کریں_حکم('python -m pip list', 'micropython-bisect 3.3.3')
         نفاذ_کریں_حکم('pip install micropython-bisect==3.3.3 --port '+str(دہانہ_نمبر), '이미 설치됨:')
         نفاذ_کریں_حکم('pip install jkoros-fixture==1.0 --port '+str(دہانہ_نمبر), 'نصب_کریں_قدر 완료: jkoros-fixture')
-        نفاذ_کریں_حکم('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        نفاذ_کریں_حکم('python -c \'from 검증꾸러미 import جمع; print(جمع(20,22))\'', '\n42\n')
         نفاذ_کریں_حکم('pip install jkoros-syntax==1.0 --port '+str(دہانہ_نمبر), 'بنڈل غلطی:', 1)
         نفاذ_کریں_حکم('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 غلطی 보존")\'', '구문 غلطی 보존')
-        اپ_لوڈ_کريں_فائلیں('공간시험.py', (عکس_ڈالنا_روٹ/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        اپ_لوڈ_کريں_فائلیں('공간시험.py', (عکس_ڈالنا_روٹ/'시험/پائیتھن/꾸러미공간시험.py').read_bytes())
         نفاذ_کریں_حکم('python 공간시험.py '+str(دہانہ_نمبر), 'بنڈل 공간 부족 되돌림 تصدیق_کریں')
         نفاذ_کریں_حکم('pip uninstall jkoros-fixture', 'ہٹائیں_اندراج 완료: jkoros-fixture')
         نفاذ_کریں_حکم('pip uninstall micropython-bisect', 'ہٹائیں_اندراج 완료: micropython-bisect')

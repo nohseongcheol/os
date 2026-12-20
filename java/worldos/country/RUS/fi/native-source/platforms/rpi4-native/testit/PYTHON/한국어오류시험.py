@@ -7,7 +7,7 @@ try:
         raise AssertionError("비어 있는 datagrammi 대기에서 예외가 필요합니다.")
     except järjestelmävirhe as VIRHE:
         assert VIRHE.INDEKSI == 다시시도오류
-        assert VIRHE.설명 == "käyttöjärjestelmä 작업에 실패했습니다."
+        assert VIRHE.Kuvaus == "käyttöjärjestelmä 작업에 실패했습니다."
         tulostuspaikka("suomi datagrammi poikkeus tarkistaa")
 finally:
     Sulje_verkko(päätepiste)

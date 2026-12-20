@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             prostředí('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             kreslení_cesta = výstup / 'java-framebuffer'; kreslení_cesta.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(akce_kořen / 'dist/jkoros-native-korean.jar'), '-d', str(kreslení_cesta), str(akce_kořen / 'zkoušky/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(akce_kořen / 'dist/jkoros-native-korean.jar'), '-d', str(kreslení_cesta), str(akce_kořen / 'zkoušky/Java/화면시험.java')])
             Upload_Files('화면시험.class', (kreslení_cesta / '화면시험.class').read_bytes())
-            prostředí('java 화면시험', ['화면 oříznout odmítnout_HODNOTA', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            prostředí('java 화면시험', ['obrazovka oříznout odmítnout_HODNOTA', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             prostředí('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as klient:
                 klient.settimeout(10)

@@ -36,8 +36,8 @@ def icra_etmək_əmr():
             maşın.Bağla()
         maşın = virtual_maşın(yerinə_qoymaq / 'build/kernel.iso', 'iso', 저장매체=매체)
         try:
-            출력 = maşın.Əmr('cat note.txt', ['generation-two'])
-            assert 'unsynced-three' not in 출력
+            çıxış = maşın.Əmr('cat note.txt', ['generation-two'])
+            assert 'unsynced-three' not in çıxış
             maşın.Əmr('cat stored.txt', ['saved-from-C'])
             ölçü['restore'] = maşın.LOG_yaz.decode('utf-8', 'replace')
         finally:

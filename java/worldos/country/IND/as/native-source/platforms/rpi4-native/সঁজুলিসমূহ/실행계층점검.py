@@ -25,15 +25,15 @@ def সঞ্চালন():
           'network_scope': 'QEMU guest <-> independent host TCP/UDP peers; not a public Internet or remote LAN test'}
     উৎস_ফাইলসমূহ = {
         'অনুমতি_পৰীক্ষণ': '''public class অনুমতি_পৰীক্ষণ {
- public static void main(String[] 인수) {
+ public static void main(String[] তৰ্কসমূহ) {
   System.out.println("EL0_PROBE_READY");
   int 수 = 0; while (true) { 수++; }
  }
 }''',
         'নেটৱৰ্ক_পৰীক্ষণ': '''import java.net.*;
 public class নেটৱৰ্ক_পৰীক্ষণ {
- public static void main(String[] 인수) throws Exception {
-  Socket সংযোগ_স্থাপনা = new Socket("10.0.2.2", Integer.parseInt(인수[0]));
+ public static void main(String[] তৰ্কসমূহ) throws Exception {
+  Socket সংযোগ_স্থাপনা = new Socket("10.0.2.2", Integer.parseInt(তৰ্কসমূহ[0]));
   সংযোগ_স্থাপনা.setSoTimeout(3000);
   byte[] টেক্সট = "TCP 한글\\n".getBytes("UTF-8");
   সংযোগ_স্থাপনা.getOutputStream().write(টেক্সট);
@@ -42,7 +42,7 @@ public class নেটৱৰ্ক_পৰীক্ষণ {
   সংযোগ_স্থাপনা.close();
   DatagramSocket 종단 = new DatagramSocket(); 종단.setSoTimeout(3000);
   টেক্সট = "UDP 한글".getBytes("UTF-8");
-  종단.send(new DatagramPacket(টেক্সট, টেক্সট.length, InetAddress.getByName("10.0.2.2"), Integer.parseInt(인수[1])));
+  종단.send(new DatagramPacket(টেক্সট, টেক্সট.length, InetAddress.getByName("10.0.2.2"), Integer.parseInt(তৰ্কসমূহ[1])));
   byte[] প্ৰত্যুত্তৰ_দিয়ক = new byte[64]; DatagramPacket 전문 = new DatagramPacket(প্ৰত্যুত্তৰ_দিয়ক, প্ৰত্যুত্তৰ_দিয়ক.length);
   종단.receive(전문);
   if (전문.getLength() != টেক্সট.length) throw new RuntimeException("UDP length");
@@ -53,7 +53,7 @@ public class নেটৱৰ্ক_পৰীক্ষণ {
 }''',
         '수신점검': '''import java.net.*;
 public class 수신점검 {
- public static void main(String[] 인수) throws Exception {
+ public static void main(String[] তৰ্কসমূহ) throws Exception {
   ServerSocket ছাৰ্ভাৰ_মান = new ServerSocket(9300); ছাৰ্ভাৰ_মান.setSoTimeout(5000);
   DatagramSocket 종단 = new DatagramSocket(9301); 종단.setSoTimeout(5000);
   System.out.println("INBOUND_READY");
@@ -111,10 +111,10 @@ public class 수신점검 {
                 নিয়ন্ত্রণ_মান.connect(str(নিয়ন্ত্রণ_পথ))
                 ষ্ট্ৰিম_মান = নিয়ন্ত্রণ_মান.makefile('rwb')
                 json.loads(ষ্ট্ৰিম_মান.readline())
-                def 요청(নিৰ্দেশনা_মান, 인수=None):
+                def 요청(নিৰ্দেশনা_মান, তৰ্কসমূহ=None):
                     ডাটা = {'execute': নিৰ্দেশনা_মান}
-                    if 인수 is not None:
-                        ডাটা['arguments'] = 인수
+                    if তৰ্কসমূহ is not None:
+                        ডাটা['arguments'] = তৰ্কসমূহ
                     ষ্ট্ৰিম_মান.write((json.dumps(ডাটা) + '\n').encode())
                     ষ্ট্ৰিম_মান.flush()
                     while True:
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(লগ_শাৰী)
                 ই_মেইল_কৰক('java 창예제\n'.encode())
-                받기('GUI 예제 প্ৰস্তুত_কৰক: 창예제\r\n'.encode(), 처음)
+                받기('GUI উদাহৰণসমূহ প্ৰস্তুত_কৰক: 창예제\r\n'.encode(), 처음)
                 처음 = len(লগ_শাৰী)
                 ই_মেইল_কৰক(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

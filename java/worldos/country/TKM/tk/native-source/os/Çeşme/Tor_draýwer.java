@@ -31,9 +31,9 @@ public final class Tor_draýwer {
 
     static boolean Nol_et_baha() {
         enjam_baha.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int Bitir = enjam_baha.밀리초();
+        int Bitir = enjam_baha.millisekunt();
         while ((enjam_baha.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (enjam_baha.밀리초() - Bitir > 100) return false;
+            if (enjam_baha.millisekunt() - Bitir > 100) return false;
         수신위치 = 0; 송신칸 = 0;
         enjam_baha.입출력정수쓰기(입출력기준주소 + 0x30, enjam_baha.Tor_ýat());
         for (int indeks = 0; indeks < 4; indeks++) enjam_baha.입출력정수쓰기(입출력기준주소 + 0x20 + indeks * 4, enjam_baha.Tor_ýat() + 12288);
@@ -49,16 +49,16 @@ public final class Tor_draýwer {
         if (입출력기준주소 == 0) return -19;
         if (dowamlylyk_baha < 14 || dowamlylyk_baha > 1514) return -90;
         int ýagdaý_port = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int Bitir = enjam_baha.밀리초();
+        int Bitir = enjam_baha.millisekunt();
         while ((enjam_baha.입출력정수읽기(ýagdaý_port) & 0x2000) == 0)
-            if (enjam_baha.밀리초() - Bitir > 100) return -110;
+            if (enjam_baha.millisekunt() - Bitir > 100) return -110;
         int Ululyk = dowamlylyk_baha < 60 ? 60 : dowamlylyk_baha;
         for (int indeks = 0; indeks < Ululyk; indeks++)
             enjam_baha.ýaz_ýat(enjam_baha.Tor_ýat() + 12288 + indeks, indeks < dowamlylyk_baha ? maglumat[indeks] : 0);
         enjam_baha.입출력정수쓰기(ýagdaý_port, Ululyk | 0x00080000);
-        Bitir = enjam_baha.밀리초();
+        Bitir = enjam_baha.millisekunt();
         while ((enjam_baha.입출력정수읽기(ýagdaý_port) & 0xe0008000) == 0)
-            if (enjam_baha.밀리초() - Bitir > 100) return -110;
+            if (enjam_baha.millisekunt() - Bitir > 100) return -110;
         if ((enjam_baha.입출력정수읽기(ýagdaý_port) & 0x8000) == 0) { 오류수++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;

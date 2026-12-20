@@ -4,6 +4,6 @@ package Svenska.eget;
 /** 한국어로 deklaration·던지기·잡기를 할 nummer 있는 tråd_status_fel. */
 public class tråd_status_fel extends java.lang.IllegalThreadStateException {
     public tråd_status_fel() { super(); }
-    public tråd_status_fel(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public tråd_status_fel(String Beskrivning) { super(Beskrivning); }
+    public String Beskrivning() { return getMessage(); }
 }

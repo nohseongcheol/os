@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package Польща.JPolOS.Ядро;
 
-/** Java 관리 커널과 CPU 고유 код_значення 사이의 유일한 경계다. */
+/** Java 관리 커널과 CPU Унікальний код_значення 사이의 유일한 경계다. */
 public interface обладнання_значення {
     void 직렬출력(String Вміст_значення);
 

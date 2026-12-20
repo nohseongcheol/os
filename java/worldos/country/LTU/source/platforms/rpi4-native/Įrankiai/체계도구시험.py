@@ -54,8 +54,8 @@ def Paleisti():
         with tiltas_TYPE(prievado_numeris,įrašyti=True,svečias_ADDRESS=ipTestText('10.0.2.20'),organizuoti_ADDRESS='127.0.0.2') as tiltas_VALUE:
             Procesas_VALUE=subprocess.Popen(Komanda()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(valdymas_kelias)]+tiltas_VALUE.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             CHOOSE_prekė=selectors.DefaultSelector();CHOOSE_prekė.register(Procesas_VALUE.stdout,selectors.EVENT_READ)
-            def gauti(laida_VALUE,Paleisti=0,제한=45):
-                끝=time.monotonic()+제한
+            def gauti(laida_VALUE,Paleisti=0,Riba=45):
+                끝=time.monotonic()+Riba
                 while laida_VALUE not in LOG_RECORD[Paleisti:]:
                     if time.monotonic()>끝 or Procesas_VALUE.poll() is not None:raise AssertionError('Missing '+repr(laida_VALUE)+'\n'+LOG_RECORD[Paleisti:].decode('utf-8','replace'))
                     for Raktas_VALUE,_ in CHOOSE_prekė.select(.1):

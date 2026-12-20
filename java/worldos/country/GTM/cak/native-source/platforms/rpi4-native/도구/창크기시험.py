@@ -107,7 +107,7 @@ def 창크기시험(너비, 높이, 결과경로):
             열,행=(창[2]-24)//8,(창[3]-56)//16
             글=셸('terminal size')
             assert 'TERMINAL SIZE {}x{}\r\n'.format(열,행) in 글,글
-            # 실제 창 테두리: 단지 크기 조회 값만 바뀐 것이 아닌지 확인한다.
+            # 실제 창 테두리: 단지 Nimilem 조회 값만 바뀐 것이 아닌지 확인한다.
             가리키기(너비-1,10,0);숨고르기()
             화소확인((창[0],창[1]),(32,80,144))
             그림=화소확인((창[0]+창[2]-1,창[1]+창[3]-1),(39,49,64))
@@ -155,12 +155,12 @@ def 창크기시험(너비, 높이, 결과경로):
         내용=bytearray();전송.retrbinary('RETR 크기자료.txt',내용.extend)
         assert 내용=='미저장 한글 자료\n작은 창에서도 이어 쓰기\n큰 창에서도 이어 쓰기\n'.encode(),내용
         크기확인().save(str(결과경로/(크기글+'-large.png')))
-        # 두 번째 창은 기본 크기, 다시 첫 창을 고르면 앞에서 바꾼 크기가 유지된다.
+        # 두 번째 창은 기본 Nimilem, 다시 첫 창을 고르면 앞에서 바꾼 크기가 유지된다.
         시작=len(기록);클릭(70,16);기다리기(b'TERMINAL FOCUS 2',시작)
         assert 'TERMINAL SIZE 68x19' in 셸('terminal size')
         시작=len(기록);클릭(180,16);기다리기(b'TERMINAL FOCUS 1',시작);크기확인()
         크기끌기(4,(-너비,-높이));크기확인().save(str(결과경로/(크기글+'-small.png')))
-        # 크기 변경 뒤 X 닫기도 새로운 오른쪽 가장자리를 사용한다.
+        # Nimilem 변경 뒤 X 닫기도 새로운 오른쪽 가장자리를 사용한다.
         시작=len(기록);클릭(창[0]+창[2]-20,창[1]+15);기다리기(b'TERMINAL FOCUS 2',시작)
         assert 'RESIZE CLOSED' in 셸('echo RESIZE CLOSED')
         print('PASS:',크기글,'four corners, left drag, cursor, limits, live shell/vi, independent windows',flush=True)

@@ -31,9 +31,9 @@ public final class Network_driver {
 
     static boolean I_reset_VALUE() {
         device_VALUE.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int run = device_VALUE.밀리초();
+        int run = device_VALUE.milisegundo();
         while ((device_VALUE.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (device_VALUE.밀리초() - run > 100) return false;
+            if (device_VALUE.milisegundo() - run > 100) return false;
         수신위치 = 0; 송신칸 = 0;
         device_VALUE.입출력정수쓰기(입출력기준주소 + 0x30, device_VALUE.Network_Memory());
         for (int INDEX = 0; INDEX < 4; INDEX++) device_VALUE.입출력정수쓰기(입출력기준주소 + 0x20 + INDEX * 4, device_VALUE.Network_Memory() + 12288);
@@ -49,16 +49,16 @@ public final class Network_driver {
         if (입출력기준주소 == 0) return -19;
         if (haba_VALUE < 14 || haba_VALUE > 1514) return -90;
         int katayuan_port = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int run = device_VALUE.밀리초();
+        int run = device_VALUE.milisegundo();
         while ((device_VALUE.입출력정수읽기(katayuan_port) & 0x2000) == 0)
-            if (device_VALUE.밀리초() - run > 100) return -110;
+            if (device_VALUE.milisegundo() - run > 100) return -110;
         int sukat_82232621 = haba_VALUE < 60 ? 60 : haba_VALUE;
         for (int INDEX = 0; INDEX < sukat_82232621; INDEX++)
             device_VALUE.sumulat_Memory(device_VALUE.Network_Memory() + 12288 + INDEX, INDEX < haba_VALUE ? data[INDEX] : 0);
         device_VALUE.입출력정수쓰기(katayuan_port, sukat_82232621 | 0x00080000);
-        run = device_VALUE.밀리초();
+        run = device_VALUE.milisegundo();
         while ((device_VALUE.입출력정수읽기(katayuan_port) & 0xe0008000) == 0)
-            if (device_VALUE.밀리초() - run > 100) return -110;
+            if (device_VALUE.milisegundo() - run > 100) return -110;
         if ((device_VALUE.입출력정수읽기(katayuan_port) & 0x8000) == 0) { error_COUNT++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;

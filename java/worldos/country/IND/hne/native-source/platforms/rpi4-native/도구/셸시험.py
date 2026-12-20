@@ -72,11 +72,11 @@ def 시작():
             셸('echo recovered | wc -c','10\n')
             셸("python -c 'import jkoros; print(jkoros.read("+'"/작업/프로그램.txt"'+"))'",'456','exit 0')
             셸('cd /; javac Hello.java','Compiled:','exit 0')
-            셸('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in 파일('/작업/자바.txt')
+            셸('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in 파일('/작업/Java.txt')
             셸('cd 작업; echo "echo script > 실행결과" > 명령.sh; echo "false || echo recovered >> 실행결과" >> 명령.sh; sh 명령.sh')
             assert 파일('실행결과')==b'script\nrecovered\n'
             셸('rm 실행결과; echo "exit 7" > 종료.sh; sh 종료.sh; echo $?','7\n')
-            셸('rm 종료.sh 명령.sh 프로그램.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            셸('rm 종료.sh 명령.sh 프로그램.txt Java.txt 인사.txt; cd /; rmdir 작업')
             검증기록['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             셸('echo history-proof','history-proof')
             결과=보내기(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert 결과.count('history-proof')>=2, 결과

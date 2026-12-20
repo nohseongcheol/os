@@ -11,3 +11,5 @@ int användare_START(int 전달값) {
 }
 void *memset(void *data_placera, int värde, size_t post_ANTAL) { unsigned char *mål_data = data_placera; while (post_ANTAL--) *mål_data++ = värde; return data_placera; }
 void *memcpy(void *mål_data, const void *sträng_data, size_t post_ANTAL) { unsigned char *첫째값 = mål_data; const unsigned char *SEKUND_värde = sträng_data; while (post_ANTAL--) *첫째값++ = *SEKUND_värde++; return mål_data; }
+
+extern __typeof__(användare_START) user_start __attribute__((alias("användare_START")));

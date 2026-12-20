@@ -16,7 +16,7 @@ int pk_open(const char *path, int flags, ...);
 int pk_close(int fd);
 파일위치형 pk_lseek(int fd, 파일위치형 offset, int origin);
 int pk_unlink(const char *path);
-int pk_ftruncate(int fd, 파일위치형 size);
+int pk_ftruncate(int fd, 파일위치형 नाप);
 int pk_fsync(int fd);
 int pk_size(int fd);
 int 파일열기(const char *경로, int 방식, ...);

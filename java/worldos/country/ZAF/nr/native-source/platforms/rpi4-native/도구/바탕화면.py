@@ -57,8 +57,8 @@ class 글쇠판:
         if 자신.유니코드입력 is not None:
             if 글쇠기호 in (32,0xff0d):
                 try:
-                    값=int(자신.유니코드입력,16)
-                    if 32<=값<=0x10ffff and not 0xd800<=값<=0xdfff: 자신.보내기(chr(값).encode('utf-8'))
+                    Ivelu=int(자신.유니코드입력,16)
+                    if 32<=Ivelu<=0x10ffff and not 0xd800<=Ivelu<=0xdfff: 자신.보내기(chr(Ivelu).encode('utf-8'))
                 except ValueError: pass
                 자신.유니코드입력=None
             elif 글쇠기호==0xff1b: 자신.유니코드입력=None
@@ -129,14 +129,14 @@ class 바탕화면연결:
             서버.connect(str(경로))
             # 초기 협상은 순서대로 끝낸다. 이후 출력 가닥만 클라이언트에 쓴다.
             접속자.sendall(정확한값(서버,12))
-            판번호=정확한값(접속자,12)
-            if 판번호 not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
-            서버.sendall(판번호)
+            Umbono=정확한값(접속자,12)
+            if Umbono not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
+            서버.sendall(Umbono)
             개수=정확한값(서버,1);접속자.sendall(개수+정확한값(서버,개수[0]))
             보호정책=정확한값(접속자,1)
             if 보호정책!=b'\x01': raise ValueError('unexpected security type')
             서버.sendall(보호정책)
-            if 판번호==b'RFB 003.008\n':접속자.sendall(정확한값(서버,4))
+            if Umbono==b'RFB 003.008\n':접속자.sendall(정확한값(서버,4))
             서버.sendall(정확한값(접속자,1))
             초기값=정확한값(서버,24)
             접속자.sendall(초기값+정확한값(서버,struct.unpack('>I',초기값[20:])[0]))
@@ -153,10 +153,10 @@ class 바탕화면연결:
                             if 숨김:접속자.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             접속자.sendall(bytes([분류])+머리)
                             for _ in range(항목수):
-                                사각형=정확한값(서버,12);가로,세로,폭,높이,부호=struct.unpack('>HHHHi',사각형)
+                                사각형=정확한값(서버,12);가로,세로,폭,Ukuphakama,부호=struct.unpack('>HHHHi',사각형)
                                 if 부호!=0:raise ValueError('unexpected framebuffer encoding: '+str(부호))
                                 접속자.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                남음=폭*Ukuphakama*화소바이트
                                 while 남음:
                                     자료=정확한값(서버,min(남음,65536));접속자.sendall(자료);남음-=len(자료)
                         elif 분류==1:
@@ -191,10 +191,10 @@ class 바탕화면연결:
                     else: 자신.보내기(bytes([30,1,단추들,가로좌표&255,가로좌표>>8,세로좌표&255,세로좌표>>8]))
                     continue
                 if 분류==6:
-                    본문=정확한값(접속자,7); 길이=struct.unpack('>i',본문[3:])[0]
-                    if abs(길이)>65536: raise ValueError('clipboard too large')
-                    글=정확한값(접속자,abs(길이))
-                    if 길이>=0:
+                    본문=정확한값(접속자,7); Ubude=struct.unpack('>i',본문[3:])[0]
+                    if abs(Ubude)>65536: raise ValueError('clipboard too large')
+                    글=정확한값(접속자,abs(Ubude))
+                    if Ubude>=0:
                         try: 글쇠판항목.붙임판=글.decode('utf-8').encode('utf-8')
                         except UnicodeDecodeError: 글쇠판항목.붙임판=글.decode('latin-1').encode('utf-8')
                         글쇠판항목.붙임판=글쇠판항목.붙임판[:65536].decode('utf-8','ignore').encode('utf-8')
@@ -208,7 +208,7 @@ class 바탕화면연결:
                     if 항목수>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(항목수)+'i',정확한값(접속자,항목수*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 기본 Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 화면 중계는 Ona Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     본문=struct.pack('>BHi',0,1,0)
                 elif 분류 in (3,150): 본문=정확한값(접속자,9)
                 elif 분류==248:
@@ -222,8 +222,8 @@ class 바탕화면연결:
                     본문+=정확한값(접속자,본문[5]*16)
                 else: raise ValueError('unsupported RFB message {}'.format(분류))
                 서버.sendall(bytes([분류])+본문)
-        except (OSError,EOFError,ValueError) as 오류:
-            if str(오류): print('VNC client:',오류,file=sys.stderr,flush=True)
+        except (OSError,EOFError,ValueError) as Iphoso:
+            if str(Iphoso): print('VNC client:',Iphoso,file=sys.stderr,flush=True)
         finally:
             for 소켓 in (접속자,서버):
                 try: 소켓.shutdown(socket.SHUT_RDWR)
@@ -267,7 +267,7 @@ def 바탕화면실행(접속번호=5902, 통신사용=False, 파일전송접속
                     try: 실행과정.wait(timeout=5)
                     except subprocess.TimeoutExpired: 실행과정.kill(); 실행과정.wait()
                 읽기작업.join(timeout=2); 실행과정.stdin.close(); 실행과정.stdout.close(); signal.signal(signal.SIGTERM,이전항목)
-            if 통신다리항목 and 통신다리항목.오류: raise RuntimeError('network bridge: '+통신다리항목.오류)
+            if 통신다리항목 and 통신다리항목.Iphoso: raise RuntimeError('network bridge: '+통신다리항목.Iphoso)
             return 0 if 가로채기됨 else 실행과정.returncode
 
 

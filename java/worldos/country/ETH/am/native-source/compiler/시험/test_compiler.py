@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.ማውጫ_እሴት = Path(self.임시.name)
 
-    def መገንባት_ምንጭ(self, ምንጭ, 추가=None, 성공=True, ዓላማ='linux', 내보냄=None):
+    def መገንባት_ምንጭ(self, ምንጭ, 추가=None, የተሳካ=True, ዓላማ='linux', 내보냄=None):
         ዱካ_ዝርዝር = []
         for ስም, ይዘት_እሴት in dict({'시험': ምንጭ}, **(추가 or {})).items():
             መተላለፊያ = self.ማውጫ_እሴት / (ስም + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: ትእዛዝ += ['--export', 내보냄]
         ልኬት = subprocess.run(ትእዛዝ + ዱካ_ዝርዝር,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if የተሳካ:
             self.assertEqual(ልኬት.returncode, 0, ልኬት.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(ልኬት.returncode, 0)
@@ -52,14 +52,14 @@ class 네이티브시험(unittest.TestCase):
                     + (가 << 나) + (가 >> 나) + (가 >>> 나);
             }
             public static int ማስኬጃ() {
-                int 합 = 7;
+                int ድምር = 7;
                 int እሴት = 12345;
                 for (int መረጃ_ጠቆመ = -65; መረጃ_ጠቆመ <= 65; መረጃ_ጠቆመ++) {
                     እሴት = እሴት * 1664525 + 1013904223;
-                    합 = 합 * 31 + 섞기(እሴት, መረጃ_ጠቆመ);
-                    합 += (byte)እሴት + (short)እሴት + (char)እሴት;
+                    ድምር = ድምር * 31 + 섞기(እሴት, መረጃ_ጠቆመ);
+                    ድምር += (byte)እሴት + (short)እሴት + (char)እሴት;
                 }
-                return (합 & 0x7fffffff) % 251;
+                return (ድምር & 0x7fffffff) % 251;
             }
         }''')
 
@@ -67,11 +67,11 @@ class 네이티브시험(unittest.TestCase):
         self.자바대조('''public class 시험 {
             static int[] እሴት = {0, 1, -1, 7, -7, 2147483647, -2147483648};
             public static int ማስኬጃ() {
-                int 합 = 13;
+                int ድምር = 13;
                 for (int 가 = 0; 가 < እሴት.length; 가++)
                     for (int 나 = 1; 나 < እሴት.length; 나++)
-                        합 = 합 * 31 + እሴት[가] / እሴት[나] + እሴት[가] % እሴት[나];
-                return (합 & 0x7fffffff) % 251;
+                        ድምር = ድምር * 31 + እሴት[가] / እሴት[나] + እሴት[가] % እሴት[나];
+                return (ድምር & 0x7fffffff) % 251;
             }
         }''')
 
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         እወጃ = '\n'.join('int እሴት{} = {};'.format(መረጃ_ጠቆመ, መረጃ_ጠቆመ) for መረጃ_ጠቆመ in range(270))
         덧셈 = '+'.join('እሴት{}'.format(መረጃ_ጠቆመ) for መረጃ_ጠቆመ in range(270))
         self.자바대조('public class 시험 { public static int ማስኬጃ() {' + እወጃ +
-                    'እሴት_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'እሴት269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for አካል_እሴት in 경우들:
             with self.subTest(አካል_እሴት=አካል_እሴት):
-                self.መገንባት_ምንጭ('public class 시험 { ' + አካል_እሴት + ' }', 성공=False)
+                self.መገንባት_ምንጭ('public class 시험 { ' + አካል_እሴት + ' }', የተሳካ=False)
 
     def test_실패시기존출력보존(self):
         ውጤት = self.ማውጫ_እሴት / 'native'
         ውጤት.write_bytes(b'original-output')
-        self.መገንባት_ምንጭ('public class 시험 { public static int ማስኬጃ() { return missing; } }', 성공=False)
+        self.መገንባት_ምንጭ('public class 시험 { public static int ማስኬጃ() { return missing; } }', የተሳካ=False)
         self.assertEqual(ውጤት.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.ማውጫ_እሴት / 'native')]))
         # ተጠቃሚ ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.መገንባት_ምንጭ('public class 시험 { public static int ማስኬጃ() { return መሳሪያ_እሴት.포트읽기(1); } }',
-                    {'መሳሪያ_እሴት': 'public class መሳሪያ_እሴት { public static native int 포트읽기(int እሴት); }'}, 성공=False, ዓላማ='user')
+                    {'መሳሪያ_እሴት': 'public class መሳሪያ_እሴት { public static native int 포트읽기(int እሴት); }'}, የተሳካ=False, ዓላማ='user')
 
     def test_내보내기검증(self):
         ምንጭ = 'public class 시험 { public static int ማስኬጃ() { return 0; } static int 호출(int እሴት) { return እሴት; } }'
         self.መገንባት_ምንጭ(ምንጭ, ዓላማ='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.ማውጫ_እሴት / 'native')]))
-        self.መገንባት_ምንጭ(ምንጭ, 성공=False, 내보냄='bad;name=시험.호출')
-        self.መገንባት_ምንጭ(ምንጭ, 성공=False, 내보냄='missing=시험.없음')
+        self.መገንባት_ምንጭ(ምንጭ, የተሳካ=False, 내보냄='bad;name=시험.호출')
+        self.መገንባት_ምንጭ(ምንጭ, የተሳካ=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

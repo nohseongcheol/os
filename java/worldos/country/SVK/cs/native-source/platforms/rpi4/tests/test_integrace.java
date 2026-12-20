@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import čeština.자바.*;
+import čeština.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -58,7 +58,7 @@ public class test_integrace {
                 ověřit(písmo_HODNOTA.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea textové_pole_d6e55852 = new JTextArea(text);
                 textové_pole_d6e55852.setFont(písmo_HODNOTA);
-                JFrame Okno = 화면.Okno("그래픽 ověřit_5fb2b747", textové_pole_d6e55852, 800, 240);
+                JFrame Okno = obrazovka.Okno("그래픽 ověřit_5fb2b747", textové_pole_d6e55852, 800, 240);
                 BufferedImage kreslení_HODNOTA = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D štětec_HODNOTA = kreslení_HODNOTA.createGraphics();
                 Okno.paint(štětec_HODNOTA); štětec_HODNOTA.dispose();

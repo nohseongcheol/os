@@ -53,7 +53,7 @@ public final class 국가실행기 {
     }
     static String պատահական_տվյալներ_նիշք(Path Ճանապարհ) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] տվյալ = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(Ճանապարհ)) { for (int տեւողություն_արժեք; (տեւողություն_արժեք = 입력.read(տվյալ)) >= 0;) 계산.update(տվյալ,0,տեւողություն_արժեք); }
+        try (InputStream Մուտք = Files.newInputStream(Ճանապարհ)) { for (int տեւողություն_արժեք; (տեւողություն_արժեք = Մուտք.read(տվյալ)) >= 0;) 계산.update(տվյալ,0,տեւողություն_արժեք); }
         return պատահական_տվյալներ_Գրվածք(계산.digest());
     }
     static String պատահական_տվյալներ_Գրվածք(byte[] տվյալ) {
@@ -76,20 +76,20 @@ public final class 국가실행기 {
     static void արտահանել(Path Պահոց_արժեք, Path նպատակակետ_արժեք) throws Exception {
         for (String Անուն : 명령출력(Arrays.asList("tar","-tzf",Պահոց_արժեք.toString())).split("\n")) 내부경로(նպատակակետ_արժեք, Անուն);
         for (String կապ : 명령출력(Arrays.asList("tar","-tvzf",Պահոց_արժեք.toString())).split("\n"))
-            if (!կապ.isEmpty() && կապ.charAt(0) != '-' && կապ.charAt(0) != 'd') throw new IOException("외부 링크 또는 특수 파일을 포함한 의존성");
+            if (!կապ.isEmpty() && կապ.charAt(0) != '-' && կապ.charAt(0) != 'd') throw new IOException("외부 링크 또는 Հատուկ 파일을 포함한 의존성");
         Files.createDirectories(նպատակակետ_արժեք);
         int վիճակ_արժեք = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",Պահոց_արժեք.toString(),"-C",նպատակակետ_արժեք.toString()).inheritIO().start().waitFor();
         if (վիճակ_արժեք != 0) throw new IOException("의존성 Պահոց_արժեք արձակել_Պահեստ ձախողում_արժեք");
     }
-    static void 호출(Path 작업경로, Path Գործիքներ, List<String> 인수, Map<String,String> 환경) throws Exception {
-        List<String> Հրահանգ = new ArrayList<>(Arrays.asList("python3", Գործիքներ.toString())); Հրահանգ.addAll(인수);
-        ProcessBuilder կատարել_հրաման = new ProcessBuilder(Հրահանգ).directory(작업경로.toFile()).inheritIO(); կատարել_հրաման.environment().putAll(환경);
+    static void 호출(Path 작업경로, Path Գործիքներ, List<String> արգումենտ, Map<String,String> Միջավայր) throws Exception {
+        List<String> Հրահանգ = new ArrayList<>(Arrays.asList("python3", Գործիքներ.toString())); Հրահանգ.addAll(արգումենտ);
+        ProcessBuilder կատարել_հրաման = new ProcessBuilder(Հրահանգ).directory(작업경로.toFile()).inheritIO(); կատարել_հրաման.environment().putAll(Միջավայր);
         int վիճակ_արժեք = կատարել_հրաման.start().waitFor(); if (վիճակ_արժեք != 0) throw new IOException("Գործիքներ ձախողում_արժեք: " + Գործիքներ + " (" + վիճակ_արժեք + ")");
     }
     @SuppressWarnings("unchecked")
-    public static void main(String[] 인수) throws Exception {
-        if (인수.length < 1) throw new IllegalArgumentException("build, run, desktop, image, check, test-system 중 동작을 지정하세요");
-        String Գործողություն = 인수[0];
+    public static void main(String[] արգումենտ) throws Exception {
+        if (արգումենտ.length < 1) throw new IllegalArgumentException("build, run, desktop, image, check, test-system 중 동작을 지정하세요");
+        String Գործողություն = արգումենտ[0];
         if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(Գործողություն)) throw new IllegalArgumentException("알 수 없는 Գործողություն");
         Path արձակել_արմատ = Paths.get(System.getProperty("worldos.edition.root")).toAbsolutePath().normalize();
         Map<String,Object> Նախընտրանքներ = (Map<String,Object>)new 자료해석기(Files.readString(արձակել_արմատ.resolve("native.json"),StandardCharsets.UTF_8)).Ընթերցում();
@@ -104,40 +104,40 @@ public final class 국가실행기 {
         if (!պատահական_տվյալներ_նիշք(Պահոց_արժեք).equals(기대해시)) throw new IOException("의존성 SHA-256 불일치");
         Path 표식 = աղբյուր_ծառ.resolve(".vendor-sha256");
         if (!Files.isRegularFile(표식) || !Files.readString(표식).trim().equals(기대해시)) { արտահանել(Պահոց_արժեք, աղբյուր_ծառ); Files.writeString(표식,기대해시 + "\n"); }
-        Map<String,String> 환경 = new HashMap<>(System.getenv());
+        Map<String,String> Միջավայր = new HashMap<>(System.getenv());
         Path ipConfig = null;
-        if (환경.containsKey("IP_CONFIG")) ipConfig = Paths.get(환경.get("IP_CONFIG")).toAbsolutePath().normalize();
+        if (Միջավայր.containsKey("IP_CONFIG")) ipConfig = Paths.get(Միջավայր.get("IP_CONFIG")).toAbsolutePath().normalize();
         else for (Path parent = արձակել_արմատ; parent != null; parent = parent.getParent()) {
             if (Files.isRegularFile(parent.resolve("ip.conf"))) { ipConfig = parent.resolve("ip.conf"); break; }
         }
         if (ipConfig == null) ipConfig = աղբյուր_ծառ.resolve("ip.conf");
         if (!Files.isRegularFile(ipConfig)) throw new IOException("Missing ip.conf: " + ipConfig);
-        환경.put("IP_CONFIG", ipConfig.toString());
-        if (Arrays.asList("run","desktop","test-system").contains(Գործողություն) && !환경.containsKey("QEMU_AARCH64")) {
+        Միջավայր.put("IP_CONFIG", ipConfig.toString());
+        if (Arrays.asList("run","desktop","test-system").contains(Գործողություն) && !Միջավայր.containsKey("QEMU_AARCH64")) {
             Path ծրագիր_թողարկիչ = միջոց_արժեք.resolve("host/qemu"), 실행기표식 = միջոց_արժեք.resolve("host/.qemu-sha256");
             String թողարկիչ_պատահական_տվյալներ = (String)Նախընտրանքներ.get("qemu_sha256");
             if (!Files.isRegularFile(ծրագիր_թողարկիչ) || !Files.isRegularFile(실행기표식) || !Files.readString(실행기표식).trim().equals(թողարկիչ_պատահական_տվյալներ)) {
                 Path թողարկիչ_Պահոց = միջոց_արժեք.resolve("qemu-host.tar.gz"); if (!պատահական_տվյալներ_նիշք(թողարկիչ_Պահոց).equals(թողարկիչ_պատահական_տվյալներ)) throw new IOException("QEMU SHA-256 불일치");
                 արտահանել(թողարկիչ_Պահոց,միջոց_արժեք.resolve("host")); Files.writeString(실행기표식,թողարկիչ_պատահական_տվյալներ + "\n");
             }
-            환경.put("QEMU_AARCH64",ծրագիր_թողարկիչ.toString());
+            Միջավայր.put("QEMU_AARCH64",ծրագիր_թողարկիչ.toString());
         }
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
         for (String Անուն : 소유파일들) { 계산.update(Անուն.getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(내부경로(աղբյուր_ծառ,Անուն))); }
         계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
         String աղբյուր_պատահական_տվյալներ = պատահական_տվյալներ_Գրվածք(계산.digest()); Path 빌드표식 = միջուկ_արժեք.resolve("build/worldos-source.sha256");
         if (Գործողություն.equals("build") || !Files.isRegularFile(빌드표식) || !Files.readString(빌드표식).trim().equals(աղբյուր_պատահական_տվյալներ)) {
-            호출(միջուկ_արժեք,내부경로(միջուկ_արժեք,(String)Նախընտրանքներ.get("builder")),Collections.emptyList(),환경);
+            호출(միջուկ_արժեք,내부경로(միջուկ_արժեք,(String)Նախընտրանքներ.get("builder")),Collections.emptyList(),Միջավայր);
             Files.writeString(빌드표식,աղբյուր_պատահական_տվյալներ + "\n");
         }
-        List<String> 추가인수 = new ArrayList<>(Arrays.asList(인수).subList(1,인수.length));
+        List<String> 추가인수 = new ArrayList<>(Arrays.asList(արգումենտ).subList(1,արգումենտ.length));
         if (Գործողություն.equals("run") || Գործողություն.equals("desktop")) {
             if (Գործողություն.equals("desktop")) 추가인수.add(0,"--desktop");
-            호출(միջուկ_արժեք,내부경로(միջուկ_արժեք,(String)Նախընտրանքներ.get("runner")),추가인수,환경);
-        } else if (Գործողություն.equals("image")) 호출(միջուկ_արժեք,내부경로(միջուկ_արժեք,(String)Նախընտրանքներ.get("image_builder")),추가인수,환경);
+            호출(միջուկ_արժեք,내부경로(միջուկ_արժեք,(String)Նախընտրանքներ.get("runner")),추가인수,Միջավայր);
+        } else if (Գործողություն.equals("image")) 호출(միջուկ_արժեք,내부경로(միջուկ_արժեք,(String)Նախընտրանքներ.get("image_builder")),추가인수,Միջավայր);
         else if (Գործողություն.equals("test-system")) {
             추가인수.add(0,արձակել_արմատ.toString()); 추가인수.add(0,"--edition");
-            호출(միջուկ_արժեք,내부경로(միջուկ_արժեք,(String)Նախընտրանքներ.get("system_tester")),추가인수,환경);
+            호출(միջուկ_արժեք,내부경로(միջուկ_արժեք,(String)Նախընտրանքներ.get("system_tester")),추가인수,Միջավայր);
         }
     }
 }

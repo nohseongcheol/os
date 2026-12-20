@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define matuirli_ini open
-#define 파일만들기 creat
-#define 파일자료읽기 read
-#define titiraq_ini_titiqqat write
-#define matuli_ini close
-#define qinirli_ini lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define sanirvalli_ini_Iliniku_atiq unlink
-#define attiqsimaniit_ini_takininga ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int matuirli_ini(const char *ini_Iliniku_atiq, int 열기설정, ...);
+int 파일만들기(const char *ini_Iliniku_atiq, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *titiqqat, size_t 바이트수);
+ssize_t titiraq_ini_titiqqat(int 파일서술자, const void *titiqqat, size_t 바이트수);
+int matuli_ini(int 파일서술자);
+off_t qinirli_ini(int 파일서술자, off_t 변위, int 기준);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int sanirvalli_ini_Iliniku_atiq(const char *ini_Iliniku_atiq);
+int attiqsimaniit_ini_takininga(int 파일서술자, off_t 바이트수);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *qanuilinganiq_atuutilik);
+int 파일서술자제어(int 파일서술자, int piqujijjut, ...);
+#ifdef __cplusplus
+}
+#endif
 #define takugatuinnaq_atuutilik O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define uqalimaarli_titirarli O_RDWR

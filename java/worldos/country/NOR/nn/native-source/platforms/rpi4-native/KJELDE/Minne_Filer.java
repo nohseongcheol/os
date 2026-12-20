@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** RAM Fil 64개, 파일당 16384바이트, 서술자 16개. 모든 data/정책은 Java에 있다.
  * 호출 도중 양보하지 않으므로 현재의 단일 코어 협력식 작업 사이에서 원자적이다.
- * 디스크 저장이나 POSIX 전체 구현을 뜻하지 않는다. 음수 반환은 FEIL 번호다.
+ * 디스크 저장이나 POSIX 전체 구현을 뜻하지 않는다. Negativ 반환은 FEIL 번호다.
  */
 public final class Minne_Filer {
     static final int fil_COUNT = 64;
@@ -37,19 +37,19 @@ public final class Minne_Filer {
         STIGE[INDEX] = VALUE; return 0;
     }
     static int Søk_oppføring() {
-        for (int fil_INDEX = 0; fil_INDEX < fil_COUNT; fil_INDEX++) if (이름길이[fil_INDEX] > 0 && 이름길이[fil_INDEX] == 정규길이 && 접두(Namn, fil_INDEX * 64, 이름길이[fil_INDEX], 정규, 정규길이)) return fil_INDEX;
+        for (int fil_INDEX = 0; fil_INDEX < fil_COUNT; fil_INDEX++) if (이름길이[fil_INDEX] > 0 && 이름길이[fil_INDEX] == 정규길이 && Førefeste(Namn, fil_INDEX * 64, 이름길이[fil_INDEX], 정규, 정규길이)) return fil_INDEX;
         return -1;
     }
-    public static int Opna(int 플래그) {
-        if (bane_lengd == 0 || (플래그 & ~0x6c3) != 0 || (플래그 & 3) == 3) return -22;
+    public static int Opna(int Flagg) {
+        if (bane_lengd == 0 || (Flagg & ~0x6c3) != 0 || (Flagg & 3) == 3) return -22;
         for (int Loop_INDEX = 0; Loop_INDEX < bane_lengd; Loop_INDEX++) if (STIGE[Loop_INDEX] == 0) return -22;
-        if ((플래그 & 0x200) != 0 && (플래그 & 3) == 0) return -22;
+        if ((Flagg & 0x200) != 0 && (Flagg & 3) == 0) return -22;
         int forretningsmål = normalisere_VALUE(); if (forretningsmål < 0) return forretningsmål;
         if (Søk_katalog(정규길이) >= 0) return -21;
         forretningsmål = sjekk_forelder(); if (forretningsmål < 0) return forretningsmål;
         int Fil = Søk_oppføring();
-        if (Fil >= 0 && (플래그 & 0xc0) == 0xc0) return -17;
-        if (Fil < 0 && (플래그 & 0x40) == 0) return -2;
+        if (Fil >= 0 && (Flagg & 0xc0) == 0xc0) return -17;
+        if (Fil < 0 && (Flagg & 0x40) == 0) return -2;
         int 서술자 = -1;
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) if (사용[Loop_INDEX] == 0) { 서술자 = Loop_INDEX; break; }
         if (서술자 < 0) return -24;
@@ -60,8 +60,8 @@ public final class Minne_Filer {
             for (int Loop_INDEX = 0; Loop_INDEX < 정규길이; Loop_INDEX++) Namn[Fil * 64 + Loop_INDEX] = 정규[Loop_INDEX];
             lengd_VALUE[Fil] = 0;
         }
-        if ((플래그 & 0x200) != 0) lengd_VALUE[Fil] = 0;
-        사용[서술자] = 1; mål[서술자] = Fil; Posisjon[서술자] = 0; metode_MODE[서술자] = 플래그;
+        if ((Flagg & 0x200) != 0) lengd_VALUE[Fil] = 0;
+        사용[서술자] = 1; mål[서술자] = Fil; Posisjon[서술자] = 0; metode_MODE[서술자] = Flagg;
         Oppslagsverk_COUNT[Fil]++;
         return 서술자 + 3;
     }
@@ -86,11 +86,11 @@ public final class Minne_Filer {
         if (lengd_VALUE[Fil] < Posisjon[felt_oppføring]) lengd_VALUE[Fil] = Posisjon[felt_oppføring];
         return 1;
     }
-    public static int søk_plassere(int 서술자, int 거리, int spegle_rot) {
+    public static int søk_plassere(int 서술자, int avstand, int spegle_rot) {
         int felt_oppføring = stadfeste(서술자);
         if (felt_oppføring < 0) return -9;
-        if (spegle_rot < 0 || spegle_rot > 2 || 거리 < -16384 || 거리 > 16384) return -22;
-        int 새위치 = 거리 + (spegle_rot == 0 ? 0 : spegle_rot == 1 ? Posisjon[felt_oppføring] : lengd_VALUE[mål[felt_oppføring]]);
+        if (spegle_rot < 0 || spegle_rot > 2 || avstand < -16384 || avstand > 16384) return -22;
+        int 새위치 = avstand + (spegle_rot == 0 ? 0 : spegle_rot == 1 ? Posisjon[felt_oppføring] : lengd_VALUE[mål[felt_oppføring]]);
         if (새위치 < 0 || 새위치 > 16384) return -22;
         Posisjon[felt_oppføring] = 새위치; return 새위치;
     }
@@ -133,7 +133,7 @@ public final class Minne_Filer {
     public static int 공개파일크기(int INDEX) { return INDEX >= 0 && INDEX < fil_COUNT ? lengd_VALUE[INDEX] : -22; }
     static int[] 정규 = new int[64], betalt_vare = new int[64], katalog_namn = new int[16 * 64], katalog_lengd = new int[16];
     static int 정규길이, betalt_lengd;
-    static boolean 접두(int[] 이름들, int Køyr_2, int bane_VALUE, int[] 앞, int lineavstand_bane) {
+    static boolean Førefeste(int[] 이름들, int Køyr_2, int bane_VALUE, int[] 앞, int lineavstand_bane) {
         if (bane_VALUE < lineavstand_bane) return false;
         for (int Loop_INDEX = 0; Loop_INDEX < lineavstand_bane; Loop_INDEX++) if (이름들[Køyr_2 + Loop_INDEX] != 앞[Loop_INDEX]) return false;
         return true;
@@ -160,7 +160,7 @@ public final class Minne_Filer {
     }
     static int Søk_katalog(int oppføring_COUNT) {
         if (oppføring_COUNT == 0) return 0;
-        for (int Loop_INDEX = 1; Loop_INDEX < 16; Loop_INDEX++) if (katalog_lengd[Loop_INDEX] == oppføring_COUNT && 접두(katalog_namn, Loop_INDEX * 64, oppføring_COUNT, 정규, oppføring_COUNT)) return Loop_INDEX;
+        for (int Loop_INDEX = 1; Loop_INDEX < 16; Loop_INDEX++) if (katalog_lengd[Loop_INDEX] == oppføring_COUNT && Førefeste(katalog_namn, Loop_INDEX * 64, oppføring_COUNT, 정규, oppføring_COUNT)) return Loop_INDEX;
         return -1;
     }
     static int sjekk_forelder() {
@@ -189,12 +189,12 @@ public final class Minne_Filer {
     public static int fjerne_katalog() {
         int 처리값 = normalisere_VALUE(); if (처리값 < 0) return 처리값;
         int 폴더번호 = Søk_katalog(정규길이); if (폴더번호 < 0) return -2; if (폴더번호 == 0) return -16;
-        if (betalt_lengd == 정규길이 && 접두(betalt_vare, 0, betalt_lengd, 정규, 정규길이)) return -16;
+        if (betalt_lengd == 정규길이 && Førefeste(betalt_vare, 0, betalt_lengd, 정규, 정규길이)) return -16;
         for (int Loop_INDEX = 0; Loop_INDEX < fil_COUNT; Loop_INDEX++) {
-            if (이름길이[Loop_INDEX] > 정규길이 && 접두(Namn, Loop_INDEX * 64, 이름길이[Loop_INDEX], 정규, 정규길이) && Namn[Loop_INDEX * 64 + 정규길이] == '/') return -39;
+            if (이름길이[Loop_INDEX] > 정규길이 && Førefeste(Namn, Loop_INDEX * 64, 이름길이[Loop_INDEX], 정규, 정규길이) && Namn[Loop_INDEX * 64 + 정규길이] == '/') return -39;
         }
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) {
-            if (katalog_lengd[Loop_INDEX] > 정규길이 && 접두(katalog_namn, Loop_INDEX * 64, katalog_lengd[Loop_INDEX], 정규, 정규길이) && katalog_namn[Loop_INDEX * 64 + 정규길이] == '/') return -39;
+            if (katalog_lengd[Loop_INDEX] > 정규길이 && Førefeste(katalog_namn, Loop_INDEX * 64, katalog_lengd[Loop_INDEX], 정규, 정규길이) && katalog_namn[Loop_INDEX * 64 + 정규길이] == '/') return -39;
         }
         katalog_lengd[폴더번호] = 0; return 0;
     }
@@ -208,7 +208,7 @@ public final class Minne_Filer {
         이름길이[원본번호] = 정규길이; for (int Loop_INDEX = 0; Loop_INDEX < 정규길이; Loop_INDEX++) Namn[원본번호 * 64 + Loop_INDEX] = 정규[Loop_INDEX]; return 0;
     }
     static int oppføring_START(int[] data_ARRAY, int 시작점, int oppføring_COUNT) {
-        if (!접두(data_ARRAY, 시작점, oppføring_COUNT, 정규, 정규길이)) return -1;
+        if (!Førefeste(data_ARRAY, 시작점, oppføring_COUNT, 정규, 정규길이)) return -1;
         int START_plassere = 정규길이;
         if (START_plassere > 0) { if (oppføring_COUNT <= START_plassere || data_ARRAY[시작점 + START_plassere] != '/') return -1; START_plassere++; }
         if (oppføring_COUNT <= START_plassere) return -1;

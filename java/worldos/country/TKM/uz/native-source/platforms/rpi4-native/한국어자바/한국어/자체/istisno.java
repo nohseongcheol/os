@@ -4,6 +4,6 @@ package 한국어.자체;
 /** 한국어로 e_lon_qilish·던지기·잡기를 할 수 있는 istisno. */
 public class istisno extends java.lang.Exception {
     public istisno() { super(); }
-    public istisno(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public istisno(String Taʼrif) { super(Taʼrif); }
+    public String Taʼrif() { return getMessage(); }
 }

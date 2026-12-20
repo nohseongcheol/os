@@ -23,16 +23,16 @@ def ஹாஷ்_கோப்பு(பாதை_2):
 def 점검():
     for பெயர் in ('vendor/wolfssh', 'vendor/wolfssl', 'தொலைநிலை_மதிப்பு/user_settings.h'):
         if (திட்டப்பணி_மூலம் / பெயர்).exists():
-            raise SystemExit('COSL 배포 நிறுத்து: 이전 GPL தொலைநிலை_மதிப்பு 구현이 மூலம்_மரம் 트리에 남아 있습니다: ' + பெயர்)
+            raise SystemExit('COSL விநியோகம் நிறுத்து: 이전 GPL தொலைநிலை_மதிப்பு 구현이 மூலம்_மரம் 트리에 남아 있습니다: ' + பெயர்)
     கம்பியிலான_மதிப்பு = (திட்டப்பணி_மூலம் / 'பிணையம்_அடுக்கு_49fba3da/கம்பியிலான_பிணையம்.c').read_text()
     if 'BSD-2-Clause AND BSD-4-Clause' not in கம்பியிலான_மதிப்பு or 'SPDX-License-Identifier: GPL' in கம்பியிலான_மதிப்பு:
-        raise SystemExit('COSL 배포 நிறுத்து: BSD GENET 구현·고지 சரிபார் 필요')
+        raise SystemExit('COSL விநியோகம் நிறுத்து: BSD GENET 구현·고지 சரிபார் 필요')
     for பெயர் in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
         if not (தொகுபதிவகம்_மூலம் / பெயர்).is_file():
-            raise SystemExit('COSL 배포 고지 없음: ' + பெயர்)
+            raise SystemExit('COSL விநியோகம் 고지 없음: ' + பெயர்)
     சின்னம்_மதிப்பு = subprocess.check_output(['aarch64-linux-gnu-nm', str(திட்டப்பணி_மூலம் / 'build/kernel.elf')]).decode()
     if re.search(r'\b(?:wolfSSH_|wolfSSL_|wc_[A-Z])\w*', சின்னம்_மதிப்பு):
-        raise SystemExit('COSL 배포 நிறுத்து: 커널에 이전 GPL கடவுச்சொல்_மதிப்பு/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
+        raise SystemExit('COSL விநியோகம் நிறுத்து: 커널에 이전 GPL கடவுச்சொல்_மதிப்பு/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
     for பெயர் in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
         if not re.search(r'\b' + பெயர் + r'$', சின்னம்_மதிப்பு, re.M):
             raise SystemExit('COSL 대체 구현 누락: ' + பெயர்)
@@ -53,8 +53,8 @@ def 점검():
 
 def கட்டு_முடிவுப்_புள்ளி():
     அறிக்கை_மதிப்பு = 점검()
-    배포 = திட்டப்பணி_மூலம் / 'dist'
-    배포.mkdir(exist_ok=True)
+    விநியோகம் = திட்டப்பணி_மூலம் / 'dist'
+    விநியோகம்.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='cosl-', dir=str(திட்டப்பணி_மூலம் / 'build')) as 임시:
         குழு_மதிப்பு = Path(임시) / 'jkoros-native-relink'
         குழு_மதிப்பு.mkdir()
@@ -129,13 +129,13 @@ This is a relink kit for one device image. Objects contain the same embedded dev
 key as that image. Keep personal development images and build/remote credentials
 out of public source uploads; provision appropriate images for recipients.
 ''')
-        இலக்கு = 배포 / 'jkoros-native-relink.tar.gz'
+        இலக்கு = விநியோகம் / 'jkoros-native-relink.tar.gz'
         임시압축 = Path(임시) / இலக்கு.name
         with tarfile.open(str(임시압축), 'w:gz') as காப்பகம்_மதிப்பு:
             காப்பகம்_மதிப்பு.add(str(குழு_மதிப்பு), arcname=குழு_மதிப்பு.name)
         임시압축.replace(இலக்கு)
     அறிக்கை_மதிப்பு['relink_archive_sha256'] = ஹாஷ்_கோப்பு(இலக்கு)
-    (배포 / 'cosl-distribution.json').write_text(json.dumps(அறிக்கை_மதிப்பு, ensure_ascii=False, indent=2) + '\n')
+    (விநியோகம் / 'cosl-distribution.json').write_text(json.dumps(அறிக்கை_மதிப்பு, ensure_ascii=False, indent=2) + '\n')
     return இலக்கு
 
 

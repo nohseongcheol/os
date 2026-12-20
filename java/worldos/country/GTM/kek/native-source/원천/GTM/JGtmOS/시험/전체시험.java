@@ -229,11 +229,11 @@ public final class 전체시험 {
         자료[위치 + 1] = (byte) (값 >>> 8);
     }
 
-    private static void 확인(boolean 조건, String 이름) {
+    private static void 확인(boolean 조건, String kʼabʼaʼej) {
         if (!조건) {
-            throw new AssertionError("실패: " + 이름);
+            throw new AssertionError("실패: " + kʼabʼaʼej);
         }
         통과수++;
-        System.out.println("통과: " + 이름);
+        System.out.println("통과: " + kʼabʼaʼej);
     }
 }

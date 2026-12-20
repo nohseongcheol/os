@@ -16,7 +16,7 @@ from 예제되돌림서버 import 되돌림서버
 from keyra_skipun import verk_rót
 
 
-def test_언어(Tungumál,되돌림서버항목,mæld_stærð_gögn):
+def test_Tungumál(Tungumál,되돌림서버항목,mæld_stærð_gögn):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));skrá_flytja_tengisnúmer=임시자원.getsockname()[1]
     Ferli=subprocess.Popen(['python3',str(verk_rót/'Verkfæri/keyra_skipun.py'),'--desktop','--network','--port','0','--ftp-port',str(skrá_flytja_tengisnúmer)],
@@ -107,13 +107,13 @@ def test_언어(Tungumál,되돌림서버항목,mæld_stærð_gögn):
         elif Tungumál=='c':
             for Heiti,전달값,예상결과 in [('úttak','', 'C úttak: 안녕하세요 😀'),('Skrá','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.UDP_gátt),'C 네트워크 sannprófa: UDP 한글')]:
-                keyra_skipun('cc '+Heiti+'예제.c -o keyra_skipun','Compiled native ARM64 ELF:')
+                keyra_skipun('cc '+Heiti+'Dæmi.c -o keyra_skipun','Compiled native ARM64 ELF:')
                 keyra_skipun('./keyra_skipun'+전달값,예상결과)
             keyra_skipun('cc Teiknidæmi.c -o keyra_skipun','Compiled native ARM64 ELF:');myndefni_skipun='./keyra_skipun'
         else:
             for Heiti,전달값,예상결과 in [('úttak','','PYTHON úttak: 안녕하세요 😀'),('Skrá','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.UDP_gátt),'PYTHON 네트워크 sannprófa: UDP 한글')]:
-                keyra_skipun('python '+Heiti+'예제.py'+전달값,예상결과)
+                keyra_skipun('python '+Heiti+'Dæmi.py'+전달값,예상결과)
             myndefni_skipun='python Teiknidæmi.py'
         Opna_teikning=Opna_OFFSET(myndefni_skipun)
         Texti=수신하기('그림을 확인한 TIL_BAKA_VALUE Enter를 누르세요.\r\n'.encode(),Opna_teikning)
@@ -130,7 +130,7 @@ def test_언어(Tungumál,되돌림서버항목,mæld_stærð_gögn):
         assert 'exit 0' in 수신하기(b'jkoros-native> ',Opna_teikning)
         if Tungumál=='java':
             Opna_gluggi=Opna_OFFSET('java Gluggadæmi')
-            수신하기('GUI 예제 Undirbúa: Gluggadæmi'.encode(),Opna_gluggi)
+            수신하기('GUI Dæmi Undirbúa: Gluggadæmi'.encode(),Opna_gluggi)
             def smella_VALUE(가로,Lóðrétt_staða):
                 for hnappur in (1,0):biðlari.sendall(struct.pack('>BBHH',5,hnappur,가로,Lóðrétt_staða))
             time.sleep(.3)
@@ -176,7 +176,7 @@ def Keyra_2():
     try:
         with 되돌림서버() as 되돌림서버항목:
             for Tungumál in ('java','c','python'):
-                test_언어(Tungumál,되돌림서버항목,mæld_stærð_gögn);prófun_skrá['languages'].append(Tungumál)
+                test_Tungumál(Tungumál,되돌림서버항목,mæld_stærð_gögn);prófun_skrá['languages'].append(Tungumál)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert 되돌림서버항목.수신됨==[(tegund_VALUE,gögn.encode()) for tegund_VALUE,gögn in 예상결과],되돌림서버항목.수신됨
             prófun_skrá['host_network_payloads']=[{'protocol':tegund_VALUE,'text':gögn.decode()} for tegund_VALUE,gögn in 되돌림서버항목.수신됨]

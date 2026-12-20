@@ -19,9 +19,9 @@ class 실행오류(RuntimeError):
 
 
 def നടപ്പാക്കുക_ഷെല്_കമാന്_ഡ്(인수):
-    환경 = dict(os.environ, LC_ALL='C')
+    പരിസരം = dict(os.environ, LC_ALL='C')
     അളവ് = subprocess.run([str(മൂല്യം) for മൂല്യം in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+                         env=പരിസരം, timeout=180)
     ഉള്ളടക്കം_മൂല്യം = അളവ്.stdout.decode('utf-8', 'replace')
     if അളവ്.returncode:
         raise 실행오류('ആജ്ഞ പരാജയം_മൂല്യം: ' + ' '.join(str(മൂല്യം) for മൂല്യം in 인수) + '\n' + ഉള്ളടക്കം_മൂല്യം[-10000:])

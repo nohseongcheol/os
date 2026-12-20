@@ -12,9 +12,9 @@ public final class riadkový_editor {
         for(int pozičný_index=START_pozícia;pozičný_index<ukončiť_hovor_pozícia;pozičný_index++) {
             int bod_kódu=položka_Zoznam.charAt(pozičný_index);
             if(bod_kódu>=0xd800 && bod_kódu<=0xdbff && pozičný_index+1<ukončiť_hovor_pozícia)bod_kódu=0x10000+((bod_kódu-0xd800)<<10)+položka_Zoznam.charAt(++pozičný_index)-0xdc00;
-            int 수=bod_kódu<128?1:bod_kódu<2048?2:bod_kódu<65536?3:4;
-            if(Byte_COUNT+수>62)return;
-            for(int SEQUENCE_VALUE=수-1;SEQUENCE_VALUE>=0;SEQUENCE_VALUE--)명령후보[Byte_COUNT++]=수==1?bod_kódu:SEQUENCE_VALUE==수-1?(수==2?0xc0:수==3?0xe0:0xf0)|(bod_kódu>>(6*SEQUENCE_VALUE)):0x80|((bod_kódu>>(6*SEQUENCE_VALUE))&63);
+            int číslo=bod_kódu<128?1:bod_kódu<2048?2:bod_kódu<65536?3:4;
+            if(Byte_COUNT+číslo>62)return;
+            for(int SEQUENCE_VALUE=číslo-1;SEQUENCE_VALUE>=0;SEQUENCE_VALUE--)명령후보[Byte_COUNT++]=číslo==1?bod_kódu:SEQUENCE_VALUE==číslo-1?(číslo==2?0xc0:číslo==3?0xe0:0xf0)|(bod_kódu>>(6*SEQUENCE_VALUE)):0x80|((bod_kódu>>(6*SEQUENCE_VALUE))&63);
         }
         if(Byte_COUNT<vstup_dĺžka)return;
         for(int pozičný_index=0;pozičný_index<vstup_dĺžka;pozičný_index++)if(명령후보[pozičný_index]!=명령해석기.riadok[pozičný_index])return;
@@ -40,11 +40,11 @@ public final class riadkový_editor {
         while (폭(START_okno, kurzor_VALUE) > 보이는폭()) START_okno = BACK_VALUE(START_okno);
         int ukončiť_hovor_pozícia = START_okno;
         while (ukončiť_hovor_pozícia < Veľkosť && 폭(START_okno, BACK_VALUE(ukončiť_hovor_pozícia)) <= 보이는폭()) ukončiť_hovor_pozícia = BACK_VALUE(ukončiť_hovor_pozícia);
-        단말.Zápis("\r\u001b["); 단말.수(príkazový_riadok ? 16 : 7); 단말.Zápis("G\u001b[K");
+        단말.Zápis("\r\u001b["); 단말.číslo(príkazový_riadok ? 16 : 7); 단말.Zápis("G\u001b[K");
         if (START_okno > 0) 단말.문자('<');
         for (int Loop_INDEX = START_okno; Loop_INDEX < ukončiť_hovor_pozícia; Loop_INDEX++) Panel.직렬쓰기(명령해석기.riadok[Loop_INDEX]);
         단말.문자(ukončiť_hovor_pozícia < Veľkosť ? '>' : ' ');
-        단말.Zápis("\u001b["); 단말.수(폭(kurzor_VALUE, ukončiť_hovor_pozícia) + 1); 단말.문자('D');
+        단말.Zápis("\u001b["); 단말.číslo(폭(kurzor_VALUE, ukončiť_hovor_pozícia) + 1); 단말.문자('D');
         가로보기 = START_okno > 0 || ukončiť_hovor_pozícia < Veľkosť || 폭(0, Veľkosť) > 보이는폭();
     }
     static void Pripojiť_LOG() {
@@ -67,7 +67,7 @@ public final class riadkový_editor {
     }
     static void zobraziť_LOG() {
         for (int položka_COUNT_8f7753a1 = 0; položka_COUNT_8f7753a1 < LOG_COUNT; položka_COUNT_8f7753a1++) {
-            int 보관칸 = (LOG_RECORD_ukončiť_hovor + 16 - LOG_COUNT + položka_COUNT_8f7753a1) % 16; 단말.수(položka_COUNT_8f7753a1 + 1); 단말.Zápis("  ");
+            int 보관칸 = (LOG_RECORD_ukončiť_hovor + 16 - LOG_COUNT + položka_COUNT_8f7753a1) % 16; 단말.číslo(položka_COUNT_8f7753a1 + 1); 단말.Zápis("  ");
             for (int Loop_INDEX = 0; Loop_INDEX < LOG_dĺžka[보관칸]; Loop_INDEX++) Panel.직렬쓰기(LOG_RECORD[보관칸 * 1024 + Loop_INDEX]); 단말.문자(10);
         }
     }
@@ -110,8 +110,8 @@ public final class riadkový_editor {
         kurzor_VALUE = Veľkosť; skúsiť_znova_VALUE();
     }
     static int 탈출읽기() {
-        int 시작점 = Panel.밀리초();
-        while (Panel.밀리초() - 시작점 < 80) { int Byte_údaje = Panel.직렬읽기(); if (Byte_údaje >= 0) return Byte_údaje; Panel.YIELD_procesor(); }
+        int 시작점 = Panel.milisekunda();
+        while (Panel.milisekunda() - 시작점 < 80) { int Byte_údaje = Panel.직렬읽기(); if (Byte_údaje >= 0) return Byte_údaje; Panel.YIELD_procesor(); }
         return -1;
     }
     static void 탈출() {

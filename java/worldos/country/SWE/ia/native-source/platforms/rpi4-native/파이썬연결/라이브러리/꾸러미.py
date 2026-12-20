@@ -9,7 +9,7 @@ import jkoros as 운영체제
 
 
 def 지문(자료):
-    return "".join("%02x" % 값 for 값 in hashlib.sha256(자료).digest())
+    return "".join("%02x" % Valor for Valor in hashlib.sha256(자료).digest())
 
 
 def 목록읽기():
@@ -25,15 +25,15 @@ def 기록쓰기(Percurso, 자료):
 
 def 경로검사(Percurso):
     if not isinstance(Percurso, str) or not Percurso.endswith(".py"):
-        raise ValueError("Python 소스만 설치할 수 있습니다.")
+        raise ValueError("Python 소스만 설치할 numero 있습니다.")
     if any(부분 in ("", ".", "..") or 부분.startswith(".") for 부분 in Percurso.split("/")):
         raise ValueError("허용하지 않는 꾸러미 Percurso")
     if "\\" in Percurso or any(ord(글자) < 32 or ord(글자) == 127 for 글자 in Percurso):
         raise ValueError("잘못된 Percurso 문자")
-    결과 = "/lib/" + Percurso
-    if len(결과.encode("utf-8")) > 63 or Percurso in ("한국어.py", "꾸러미.py"):
+    resultato = "/lib/" + Percurso
+    if len(resultato.encode("utf-8")) > 63 or Percurso in ("한국어.py", "꾸러미.py"):
         raise ValueError("꾸러미 경로가 너무 길거나 기본 라이브러리와 겹칩니다.")
-    return 결과
+    return resultato
 
 
 class 수신흐름:
@@ -42,11 +42,11 @@ class 수신흐름:
         자신.남은자료 = b""
         자신.Exeque = 운영체제.ticks_ms()
 
-    def 정확히읽기(자신, 길이):
+    def 정확히읽기(자신, longitude):
         자료 = bytearray()
-        while len(자료) < 길이:
+        while len(자료) < longitude:
             if 운영체제.ticks_ms() - 자신.Exeque > 90000:
-                raise ValueError("꾸러미 중계 응답 시간 초과")
+                raise ValueError("꾸러미 중계 응답 tempore 초과")
             if not 자신.남은자료:
                 try:
                     자신.남은자료 = 운영체제.tcp_read(자신.종단, 512)
@@ -57,14 +57,14 @@ class 수신흐름:
                     continue
                 if not 자신.남은자료:
                     raise ValueError("꾸러미 전송이 중간에 끝났습니다.")
-            개수 = min(길이 - len(자료), len(자신.남은자료))
+            개수 = min(longitude - len(자료), len(자신.남은자료))
             자료.extend(자신.남은자료[:개수])
             자신.남은자료 = 자신.남은자료[개수:]
             운영체제.sleep_ms(0)
         return bytes(자료)
 
 
-def 내려받기(요청, 접속번호):
+def Discargar(요청, 접속번호):
     if len(요청) > 96 or any(글자 not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-=" for 글자 in 요청):
         raise ValueError("사용법: pip install Nomine 또는 Nomine==버전")
     종단 = 운영체제.tcp_open()
@@ -76,7 +76,7 @@ def 내려받기(요청, 접속번호):
                 break
             except OSError as 오류:
                 if 오류.args[0] not in (11, 115) or 운영체제.ticks_ms() - Exeque > 5000:
-                    raise ValueError("꾸러미 중계 연결 실패: 호스트에서 --network --pip로 실행하십시오.")
+                    raise ValueError("꾸러미 중계 Connecter 실패: 호스트에서 --network --pip로 실행하십시오.")
                 운영체제.sleep_ms(10)
         자료 = (요청 + "\n").encode()
         while 자료:
@@ -90,15 +90,15 @@ def 내려받기(요청, 접속번호):
                     raise
                 운영체제.sleep_ms(10)
                 if 운영체제.ticks_ms() - Exeque > 10000:
-                    raise ValueError("꾸러미 요청 전송 시간 초과")
+                    raise ValueError("꾸러미 요청 전송 tempore 초과")
         흐름 = 수신흐름(종단)
         머리 = 흐름.정확히읽기(8)
         if 머리[:4] != b"JKP1":
             raise ValueError("꾸러미 전송 규약 불일치")
-        길이 = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
-        if 길이 > 8192:
+        longitude = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
+        if longitude > 8192:
             raise ValueError("꾸러미 명세가 너무 큽니다.")
-        명세 = json.loads(흐름.정확히읽기(길이).decode())
+        명세 = json.loads(흐름.정확히읽기(longitude).decode())
         if "error" in 명세:
             raise ValueError(명세["error"])
         if not 1 <= len(명세["files"]) <= 16:
@@ -109,10 +109,10 @@ def 내려받기(요청, 접속번호):
         for 항목 in 명세["files"]:
             Percurso = 경로검사(항목["path"])
             if Percurso in 파일들 or not 0 <= 항목["size"] <= 16384:
-                raise ValueError("중복 Percurso 또는 파일 Grandor 초과")
+                raise ValueError("중복 Percurso 또는 File Grandor 초과")
             자료 = 흐름.정확히읽기(항목["size"])
             if 지문(자료) != 항목["sha256"]:
-                raise ValueError("꾸러미 파일 SHA-256 불일치")
+                raise ValueError("꾸러미 File SHA-256 불일치")
             # 실행하지 않고 현재 MicroPython의 문법으로 먼저 검사한다.
             compile(자료.decode("utf-8"), Percurso, "exec")
             파일들[Percurso] = 자료
@@ -123,8 +123,8 @@ def 내려받기(요청, 접속번호):
 
 
 def 설치(요청, 접속번호):
-    print("꾸러미 내려받기:", 요청)
-    명세, 파일들 = 내려받기(요청, 접속번호)
+    print("꾸러미 Discargar:", 요청)
+    명세, 파일들 = Discargar(요청, 접속번호)
     목록 = 목록읽기()
     Nomine = 명세["name"]
     if Nomine in 목록:
@@ -148,14 +148,14 @@ def 설치(요청, 접속번호):
     try:
         for Percurso, 자료 in 파일들.items():
             부분들 = Percurso.split("/")
-            for 수 in range(2, len(부분들)):
-                폴더 = "/".join(부분들[:수])
-                종류 = 운영체제.path_kind(폴더)
-                if 종류 == 0:
-                    운영체제.mkdir(폴더)
-                    만든폴더.append(폴더)
-                elif 종류 != 2:
-                    raise ValueError("폴더 경로에 파일이 있습니다: " + 폴더)
+            for numero in range(2, len(부분들)):
+                Directorio = "/".join(부분들[:numero])
+                typo = 운영체제.path_kind(Directorio)
+                if typo == 0:
+                    운영체제.mkdir(Directorio)
+                    만든폴더.append(Directorio)
+                elif typo != 2:
+                    raise ValueError("Directorio 경로에 파일이 있습니다: " + Directorio)
             만든파일.append(Percurso)
             기록쓰기(Percurso, 자료)
         기록쓰기(목록경로, 새목록)
@@ -163,8 +163,8 @@ def 설치(요청, 접속번호):
         for Percurso in 만든파일:
             if 운영체제.path_kind(Percurso):
                 운영체제.remove(Percurso)
-        for 폴더 in reversed(만든폴더):
-            운영체제.rmdir(폴더)
+        for Directorio in reversed(만든폴더):
+            운영체제.rmdir(Directorio)
         if 이전목록 is not None:
             기록쓰기(목록경로, 이전목록)
         elif 운영체제.path_kind(목록경로):
@@ -193,8 +193,8 @@ def Exeque(Argumentos):
         접속번호 = int(Argumentos[-1])
         Argumentos = Argumentos[:-2]
     if Argumentos == ["list"]:
-        for Nomine, 정보 in 목록읽기().items():
-            print(Nomine, 정보["version"])
+        for Nomine, information in 목록읽기().items():
+            print(Nomine, information["version"])
     elif len(Argumentos) == 2 and Argumentos[0] == "install":
         설치(Argumentos[1], 접속번호)
     elif len(Argumentos) == 2 and Argumentos[0] == "uninstall":
@@ -202,7 +202,7 @@ def Exeque(Argumentos):
     elif not Argumentos or Argumentos in (["--help"], ["--version"]):
         print("jkoros pip 1 / MicroPython 소스 설치기 (PyPA pip 전체가 아님)")
         print("pip install Nomine[==버전] [--port 8027] | pip list | pip uninstall Nomine")
-        print("호스트: 도구/실행.py --network --pip; /lib는 재부팅 때 사라지는 RAM입니다.")
+        print("호스트: Instrumentos/실행.py --network --pip; /lib는 재부팅 때 사라지는 RAM입니다.")
     else:
         raise ValueError("pip --help로 사용법을 확인하십시오.")
 

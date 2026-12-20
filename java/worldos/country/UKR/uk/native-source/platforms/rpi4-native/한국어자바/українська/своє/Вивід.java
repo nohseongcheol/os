@@ -5,5 +5,5 @@ public final class Вивід {
     private Вивід() {}
     public static void Запис(String текст) { System.out.print(текст); }
     public static void записування_рядок(String текст) { System.out.println(текст); }
-    public static void 수쓰기(int 수) { System.out.println(수); }
+    public static void 수쓰기(int числівник) { System.out.println(числівник); }
 }

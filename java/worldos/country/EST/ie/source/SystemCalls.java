@@ -11,29 +11,29 @@ import java.util.*;
 /** Local-language Java entry points into the real JDK/Linux implementation. */
 public final class SystemCalls {
     private SystemCalls() { }
-    public static RandomAccessFile open(String path, String mode) throws IOException {
-        return new RandomAccessFile(path, mode);
+    public static RandomAccessFile Aperter(String Rute, String mode) throws IOException {
+        return new RandomAccessFile(Rute, mode);
     }
-    public static int read(RandomAccessFile file, byte[] data) throws IOException {
-        return file.read(data);
+    public static int read(RandomAccessFile Figura, byte[] data) throws IOException {
+        return Figura.read(data);
     }
-    public static void write(RandomAccessFile file, byte[] data) throws IOException {
-        file.write(data);
+    public static void write(RandomAccessFile Figura, byte[] data) throws IOException {
+        Figura.write(data);
     }
-    public static void seek(RandomAccessFile file, long position) throws IOException {
-        file.seek(position);
+    public static void seek(RandomAccessFile Figura, long position) throws IOException {
+        Figura.seek(position);
     }
-    public static void sync(RandomAccessFile file) throws IOException {
-        file.getFD().sync();
+    public static void sync(RandomAccessFile Figura) throws IOException {
+        Figura.getFD().sync();
     }
-    public static void close(RandomAccessFile file) throws IOException {
-        file.close();
+    public static void close(RandomAccessFile Figura) throws IOException {
+        Figura.close();
     }
-    public static void remove(String path) throws IOException {
-        Files.delete(Paths.get(path));
+    public static void Deleter_li_file(String Rute) throws IOException {
+        Files.delete(Paths.get(Rute));
     }
-    public static long size(String path) throws IOException {
-        return Files.size(Paths.get(path));
+    public static long Grandore(String Rute) throws IOException {
+        return Files.size(Paths.get(Rute));
     }
     public static Socket connect(String address, int port) throws IOException {
         return new Socket(address, port);

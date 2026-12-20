@@ -3,15 +3,15 @@ CC := gcc
 AR ?= ar
 AS ?= as
 LD ?= ld
-원문목록 := $(shell rg --files broncode)
-구현이름 := Bestand_I_O socket_eindpunt byte_tekenreeks gebruiker_invoeren
-object_bestandslijst := $(addprefix build/,$(addsuffix .o,$(구현이름))) build/besturingssysteem_Oproepen.o
-시험이름 := 파일규약시험 datagram_test STDIN_test 파일보존시험
-test_Lijst := $(addprefix build/,$(addsuffix .elf,$(시험이름)))
+bronbestanden := $(shell rg --files broncode)
+implementatienamen := Bestand_I_O socket_eindpunt byte_tekenreeks gebruiker_invoeren
+object_bestandslijst := $(addprefix build/,$(addsuffix .o,$(implementatienamen))) build/besturingssysteem_Oproepen.o
+testNamen := BestandsABITest datagram_test STDIN_test TestVoorBestandsbehoud
+test_Lijst := $(addprefix build/,$(addsuffix .elf,$(testNamen)))
 CFLAGS := -m32 -std=c11 -O2 -ffreestanding -fno-builtin -fno-pie -fno-pic -fno-stack-protector -fno-asynchronous-unwind-tables -fextended-identifiers -nostdinc -Wall -Wextra -Werror -Ibuild/broncode/declaraties
 .PHONY: all test test-tools
 all: build/libposix-kor.a $(test_Lijst)
-build/변환완료: $(원문목록) hulpmiddelen/id_omzetten.py
+build/변환완료: $(bronbestanden) hulpmiddelen/id_omzetten.py
 	mkdir -p build
 	$(PYTHON) hulpmiddelen/id_omzetten.py broncode build/broncode
 	touch $@

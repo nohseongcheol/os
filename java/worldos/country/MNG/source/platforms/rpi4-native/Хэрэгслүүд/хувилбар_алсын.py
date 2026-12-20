@@ -6,8 +6,8 @@ from алсын_Тохиргоо import Бэлтгэх
 
 
 def үүсгэх_алсын(기준, 번역기, Архив_хэрэгсэл, Тохиргоо, Гүйцэтгэх_команд):
-    출력 = 기준 / 'build/remote'
-    출력.mkdir(exist_ok=True)
+    Хариу = 기준 / 'build/remote'
+    Хариу.mkdir(exist_ok=True)
     Бэлтгэх(기준)
     аюулгүй_бүрхүүл = 기준 / 'vendor/libassh/src'
     нууц_үг_утга = 기준 / 'vendor/bearssl'
@@ -20,21 +20,21 @@ def үүсгэх_алсын(기준, 번역기, Архив_хэрэгсэл, То
         'ecc_weierstrass', 'cipher_builtin_aes', 'cipher_builtin_arc4', 'cipher_builtin_chachapoly',
         'mac_builtin', 'compress_none', 'cipher_none', 'mac_none', 'sign_none', 'key_none')]
     인수 = Тохиргоо + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
-                    '-I', 기준 / 'алсын_утга', '-I', 출력, '-I', аюулгүй_бүрхүүл,
+                    '-I', 기준 / 'алсын_утга', '-I', Хариу, '-I', аюулгүй_бүрхүүл,
                     '-I', нууц_үг_утга / 'inc', '-I', нууц_үг_утга / 'src', '-isystem', '/usr/include/newlib']
     def 묶기(Нэр, зам_Жагсаалт, 접두):
         목적들 = []
         for ЗАМ in зам_Жагсаалт:
-            товлосон_газар_утга = 출력 / (접두 + ЗАМ.stem + '.o')
+            товлосон_газар_утга = Хариу / (접두 + ЗАМ.stem + '.o')
             Гүйцэтгэх_команд([번역기] + 인수 + ['-c', ЗАМ, '-o', товлосон_газар_утга])
             목적들.append(товлосон_газар_утга)
-        with tempfile.TemporaryDirectory(dir=str(출력)) as 임시:
+        with tempfile.TemporaryDirectory(dir=str(Хариу)) as 임시:
             бүлэг_утга = Path(임시) / Нэр
             Гүйцэтгэх_команд([Архив_хэрэгсэл, 'rcs', бүлэг_утга] + 목적들)
-            бүлэг_утга.replace(출력 / Нэр)
-        return 출력 / Нэр
+            бүлэг_утга.replace(Хариу / Нэр)
+        return Хариу / Нэр
     묶기('libassh.a', 원본들, 'assh-')
-    (출력 / 'libassh-build.json').write_text(json.dumps({
+    (Хариу / 'libassh-build.json').write_text(json.dumps({
         'sources': [str(ЗАМ.relative_to(기준)) for ЗАМ in 원본들],
         'flags': list(map(str, Тохиргоо)), 'license': 'LGPL-2.1-or-later',
     }, ensure_ascii=False, indent=2) + '\n')

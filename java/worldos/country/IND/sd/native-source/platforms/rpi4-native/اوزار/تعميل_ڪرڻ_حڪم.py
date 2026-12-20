@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(متن):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', متن):
         raise argparse.ArgumentTypeError('جزيت_ڪاري_قدر وضع_قدر: 1920x1080')
-    너비, 높이 = map(int, متن.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('معاونت_قدر تراشه: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    ويڪر, اوچائي = map(int, متن.split('x'))
+    if not (640 <= ويڪر <= 1920 and 480 <= اوچائي <= 1080):
+        raise argparse.ArgumentTypeError('معاونت_قدر تراشه: ويڪر 640~1920, اوچائي 480~1080')
+    return ويڪر, اوچائي
 
 
 def حڪم(جزيت_ڪاري_قدر=(640, 480)):
@@ -61,10 +61,10 @@ def حڪم(جزيت_ڪاري_قدر=(640, 480)):
     지원목록 = subprocess.check_output(پس_منظر_قدر + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = 해상도읽기('{}x{}'.format(*جزيت_ڪاري_قدر))
+    ويڪر, اوچائي = 해상도읽기('{}x{}'.format(*جزيت_ڪاري_قدر))
     return پس_منظر_قدر + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
-                   '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
+                   '-global', 'bcm2835-fb.xres=' + str(ويڪر),
+                   '-global', 'bcm2835-fb.yres=' + str(اوچائي), '-kernel',
                    str(기준 / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
 

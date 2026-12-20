@@ -28,8 +28,8 @@ def Ажиллуулах():
         return bytes(대화기록[Ажиллуулах:])
     try:
         까지(b'TERMINAL READY')
-        접속번호=int(re.search(rb'DESKTOP VNC 127.0.0.1:(\d+)',대화기록).group(1))
-        with socket.create_connection(('127.0.0.1',접속번호),timeout=10) as клиент:
+        Портын_дугаар=int(re.search(rb'DESKTOP VNC 127.0.0.1:(\d+)',대화기록).group(1))
+        with socket.create_connection(('127.0.0.1',Портын_дугаар),timeout=10) as клиент:
             assert 정확한값(клиент,12)==b'RFB 003.008\n'; клиент.sendall(b'RFB 003.008\n')
             assert 1 in 정확한값(клиент,정확한값(клиент,1)[0]); клиент.sendall(b'\x01'); assert 정확한값(клиент,4)==b'\0'*4
             клиент.sendall(b'\x01'); 초기값=정확한값(клиент,24); assert struct.unpack('>HH',초기값[:4])==(640,480); 정확한값(клиент,struct.unpack('>I',초기값[20:])[0])
@@ -61,7 +61,7 @@ def Ажиллуулах():
             까지('한글 읽'.encode(),Оффсет_утга); 까지(b'jkoros-native> ',Оффсет_утга)
             Оффсет_утга=len(대화기록); 글자입력('help ko\n')
             까지('한/영 түлхүүр_утга, Shift+Space 또는 F9'.encode(),Оффсет_утга); 까지(b'jkoros-native> ',Оффсет_утга)
-            Оффсет_утга=len(대화기록); 글자입력('clear\necho "VNC 한글 입력 😀"\n'); 까지('VNC 한글 입력 😀\r\n'.encode(),Оффсет_утга)
+            Оффсет_утга=len(대화기록); 글자입력('clear\necho "VNC 한글 Оролт 😀"\n'); 까지('VNC 한글 Оролт 😀\r\n'.encode(),Оффсет_утга)
             Оффсет_утга=len(대화기록); 누름값(0xffe3); 누름값(ord('u')); 누름값(ord('u'),False); 누름값(0xffe3,False); 글자입력('echo CONTROL_OK\n'); 까지(b'\r\nCONTROL_OK\r\n',Оффсет_утга)
             # A shared clipboard is not a paste command. Require explicit Ctrl+Shift+V.
             санамж_утга='echo "оруулах_утга 완료"\n'.encode(); Оффсет_утга=len(대화기록)

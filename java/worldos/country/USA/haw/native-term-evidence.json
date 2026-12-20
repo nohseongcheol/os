@@ -6,7 +6,16 @@
     "WorldOS native/terms.py (current implementation roles)"
   ],
   "review": "Native-speaker review pending; proposals are not official standard terminology.",
-  "lexical_evidence": [],
+  "lexical_evidence": [
+    {
+      "lexeme": "inoa",
+      "role": "Name of a file or a named object",
+      "reference": "https://pollex.eva.mpg.de/entry/higoa/",
+      "verified": "comparative dictionary attestation and historical reconstruction",
+      "historical_etymology": "POLLEX lists this reflex under Proto-Polynesian *higoa.",
+      "compound_status": "lexeme attestation"
+    }
+  ],
   "thread_example": {
     "name": "작업가닥",
     "meaning": "An independently scheduled execution sequence; current kernel schedules cooperatively.",
@@ -38,5 +47,481 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "Hewa",
+      "크기": "Nui",
+      "파일": "Waihona",
+      "도구": "Hāmeʻa",
+      "취소": "Ho_ōki",
+      "파일명": "Inoa_waihona",
+      "값": "Helu",
+      "글꼴": "kinona_hua",
+      "길이": "lōʻihi",
+      "너비": "ākea",
+      "넷째": "hā",
+      "높이": "kiʻekiʻe",
+      "다섯째": "lima",
+      "둘": "lua",
+      "색": "kala",
+      "설명": "Hōʻike_ʻAno",
+      "셋째": "kolu",
+      "암호": "ʻŌlelo_hūnā",
+      "언어": "ʻōlelo",
+      "오른쪽": "ʻākau",
+      "왼쪽": "hema",
+      "이름": "inoa",
+      "정수": "helu_piha",
+      "첫째": "mua",
+      "초": "kekona",
+      "판번호": "Mana",
+      "하나": "ʻekahi",
+      "한쌍": "paʻa",
+      "가운데": "waena",
+      "거리": "mamao",
+      "경계": "anapuni",
+      "기계": "mīkini",
+      "나라": "kaumokuʻāina",
+      "단어": "huaʻōlelo",
+      "뜻": "manaʻo",
+      "소유자": "haku",
+      "속도": "miki",
+      "수": "helu",
+      "시간": "wā",
+      "실패": "hāʻule",
+      "정의": "wehewehe_ʻana",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_huaʻōlelo",
+      "test_언어": "test_ʻōlelo"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "waena",
+      "wikt-native/Hawaiian"
+    ],
+    "값": [
+      "Helu",
+      "mw/redirect-value"
+    ],
+    "거리": [
+      "mamao",
+      "wikt-native/Hawaiian",
+      {
+        "entry_language": "Hawaiian",
+        "form": "*mamaqo",
+        "language": "poz-pol-pro",
+        "relation": "inherited"
+      }
+    ],
+    "경계": [
+      "anapuni",
+      "wikt-native/Hawaiian"
+    ],
+    "글꼴": [
+      "kinona hua",
+      "wikt/font"
+    ],
+    "기계": [
+      "mīkini",
+      "wikt-native/Hawaiian",
+      {
+        "entry_language": "Hawaiian",
+        "form": "machine",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "길이": [
+      "lōʻihi",
+      "wd/P2043"
+    ],
+    "나라": [
+      "kaumokuʻāina",
+      "wikt-native/Hawaiian"
+    ],
+    "너비": [
+      "ākea",
+      "wd/P2049",
+      {
+        "entry_language_code": "haw",
+        "form": "*qaatea",
+        "language": "poz-pol-pro",
+        "relation": "inherited"
+      }
+    ],
+    "넷째": [
+      "hā",
+      "wikt/fourth",
+      {
+        "entry_language": "Hawaiian",
+        "form": "*fa",
+        "language": "poz-pol-pro",
+        "relation": "inherited"
+      }
+    ],
+    "높이": [
+      "kiʻekiʻe",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "lima",
+      "wikt/fifth",
+      {
+        "entry_language": "Hawaiian",
+        "form": "*lima",
+        "language": "poz-pep-pro",
+        "relation": "inherited"
+      }
+    ],
+    "단어": [
+      "huaʻōlelo",
+      "wikt-native/Hawaiian"
+    ],
+    "도구": [
+      "Hāmeʻa",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "lua",
+      "wikt/two",
+      {
+        "entry_language": "Hawaiian",
+        "form": "*rua",
+        "language": "poz-pep-pro",
+        "relation": "inherited"
+      }
+    ],
+    "뜻": [
+      "manaʻo",
+      "wikt-native/Hawaiian",
+      {
+        "entry_language": "Hawaiian",
+        "form": "*manako",
+        "language": "poz-pol-pro",
+        "relation": "inherited"
+      }
+    ],
+    "색": [
+      "kala",
+      "wd/Q1075",
+      {
+        "entry_language_code": "haw",
+        "form": "*tala",
+        "language": "poz-pol-pro",
+        "relation": "inherited"
+      }
+    ],
+    "설명": [
+      "Hōʻike ʻAno",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "kolu",
+      "wikt/third",
+      {
+        "entry_language": "Hawaiian",
+        "form": "*tolu",
+        "language": "poz-pol-pro",
+        "relation": "derived"
+      }
+    ],
+    "소유자": [
+      "haku",
+      "plm/31702308/haw-000"
+    ],
+    "속도": [
+      "miki",
+      "wikt-native/Hawaiian"
+    ],
+    "수": [
+      "helu",
+      "plm/27917043/haw-000"
+    ],
+    "시간": [
+      "wā",
+      "plm/28534963/haw-000",
+      {
+        "entry_language_code": "haw",
+        "form": "*wasa",
+        "language": "poz-pol-pro",
+        "relation": "inherited"
+      }
+    ],
+    "실패": [
+      "hāʻule",
+      "wikt-native/Hawaiian"
+    ],
+    "암호": [
+      "ʻŌlelo hūnā",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "ʻōlelo",
+      "wikt/language",
+      {
+        "entry_language_code": "haw",
+        "form": "*qalelo",
+        "language": "poz-pol-pro",
+        "relation": "inherited"
+      }
+    ],
+    "오른쪽": [
+      "ʻākau",
+      "wikt/right",
+      {
+        "entry_language_code": "haw",
+        "form": "*kataqu",
+        "language": "poz-oce-pro",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "hema",
+      "wikt/left",
+      {
+        "entry_language_code": "haw",
+        "form": "*sema",
+        "language": "poz-pol-pro",
+        "relation": "inherited"
+      }
+    ],
+    "이름": [
+      "inoa",
+      "wd/Q82799",
+      {
+        "form": "*higoa",
+        "language": "Proto-Polynesian",
+        "reference": "https://pollex.eva.mpg.de/entry/higoa/",
+        "relation": "reflex of reconstructed form"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정수": [
+      "helu piha",
+      "wd/Q12503"
+    ],
+    "정의": [
+      "wehewehe ʻana",
+      "plm/28379212/haw-000"
+    ],
+    "첫째": [
+      "mua",
+      "wikt/first",
+      {
+        "entry_language_code": "haw",
+        "form": "*muqa",
+        "language": "poz-pol-pro",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "kekona",
+      "cldr/duration-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Mana",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "ʻekahi",
+      "wikt/one"
+    ],
+    "한쌍": [
+      "paʻa",
+      "wikt/pair",
+      {
+        "entry_language_code": "haw",
+        "form": "*paka",
+        "language": "poz-pol-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Hawaiian/waena": {
+      "url": "https://en.wiktionary.org/wiki/waena#Hawaiian",
+      "language": "haw"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Hawaiian/mamao": {
+      "url": "https://en.wiktionary.org/wiki/mamao#Hawaiian",
+      "language": "haw"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Hawaiian/anapuni": {
+      "url": "https://en.wiktionary.org/wiki/anapuni#Hawaiian",
+      "language": "haw"
+    },
+    "wikt/font": {
+      "url": "https://en.wiktionary.org/wiki/font#English"
+    },
+    "wikt-native/Hawaiian/mīkini": {
+      "url": "https://en.wiktionary.org/wiki/m%C4%ABkini#Hawaiian",
+      "language": "haw"
+    },
+    "wd/P2043": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2043.json",
+      "revision": 2581058780
+    },
+    "wikt-native/Hawaiian/kaumokuʻāina": {
+      "url": "https://en.wiktionary.org/wiki/kaumoku%CA%BB%C4%81ina#Hawaiian",
+      "language": "haw"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt-native/Hawaiian/huaʻōlelo": {
+      "url": "https://en.wiktionary.org/wiki/hua%CA%BB%C5%8Dlelo#Hawaiian",
+      "language": "haw"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Hawaiian/manaʻo": {
+      "url": "https://en.wiktionary.org/wiki/mana%CA%BBo#Hawaiian",
+      "language": "haw"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt-native/Hawaiian/miki": {
+      "url": "https://en.wiktionary.org/wiki/miki#Hawaiian",
+      "language": "haw"
+    },
+    "wikt-native/Hawaiian/hāʻule": {
+      "url": "https://en.wiktionary.org/wiki/h%C4%81%CA%BBule#Hawaiian",
+      "language": "haw"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_huaʻōlelo",
+      "subject_role": "단어",
+      "attestation": [
+        "huaʻōlelo",
+        "wikt-native/Hawaiian"
+      ],
+      "sources": {
+        "wikt-native/Hawaiian/huaʻōlelo": {
+          "url": "https://en.wiktionary.org/wiki/hua%CA%BB%C5%8Dlelo#Hawaiian",
+          "language": "haw"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_ʻōlelo",
+      "subject_role": "언어",
+      "attestation": [
+        "ʻōlelo",
+        "wikt/language",
+        {
+          "entry_language_code": "haw",
+          "form": "*qalelo",
+          "language": "poz-pol-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

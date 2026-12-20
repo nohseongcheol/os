@@ -34,15 +34,15 @@ def порча():
                 except (SyntaxError, UnicodeError) as Хато:
                     ворида_қимат['parse_error'] = str(Хато)
             сабт_кардан_сабт.append(ворида_қимат)
-    결과 = {'scope': 'first-party Java/C/C++/Python, entire jkoros repository',
+    натиҷа = {'scope': 'first-party Java/C/C++/Python, entire jkoros repository',
           'excluded_directory_names': sorted(제외), 'files': сабт_кардан_сабт,
           'file_count': len(сабт_кардан_сабт), 'ascii_filename_count': sum(ворида_қимат['ascii_filename'] for ворида_қимат in сабт_кардан_сабт),
           'python_files_with_ascii_declarations': sum(bool(ворида_қимат.get('ascii_python_declarations')) for ворида_қимат in сабт_кардан_сабт),
           'all_repository_identifiers_korean': False,
           'note': '표준 ПАЙВАСТ 계약과 호환 진입점도 목록에 포함한다. ASCII가 곧 결함이라는 뜻은 아니다. C 의미 분석은 naming/report.json을 본다.'}
     ҷои_таъинот_қимат = 기준/'build/verification/naming'; ҷои_таъинот_қимат.mkdir(parents=True, exist_ok=True)
-    (ҷои_таъинот_қимат/'source-review.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2)+'\n')
-    print('манбаъ', 결과['file_count'], '개; ASCII файл_ном_Матн', 결과['ascii_filename_count'],
-          '개; 영어 선언이 남은 Python Файл', 결과['python_files_with_ascii_declarations'], '개')
+    (ҷои_таъинот_қимат/'source-review.json').write_text(json.dumps(натиҷа, ensure_ascii=False, indent=2)+'\n')
+    print('манбаъ', натиҷа['file_count'], '개; ASCII файл_ном_Матн', натиҷа['ascii_filename_count'],
+          '개; 영어 선언이 남은 Python Файл', натиҷа['python_files_with_ascii_declarations'], '개')
 
 if __name__ == '__main__': порча()

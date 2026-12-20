@@ -8,8 +8,8 @@ import Madžarska.JHunOS.datotečni_sistem.실행파일적재기;
 import Madžarska.JHunOS.datotečni_sistem.datotečni_sistem;
 import Madžarska.JHunOS.datotečni_sistem.Datoteka_informacije;
 import Madžarska.JHunOS.jedro.strojna_oprema_VALUE;
-import Madžarska.JHunOS.입력.입력관리자;
-import Madžarska.JHunOS.입력.입력사건;
+import Madžarska.JHunOS.Vnos.입력관리자;
+import Madžarska.JHunOS.Vnos.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {
@@ -54,7 +54,7 @@ public final class 체계호출 {
                 return 0;
             }
             입력사건 dogodek = 입력관리.Naprej_dogodek();
-            if (dogodek == null || dogodek.vrsta_dogodka() != 입력사건.종류.Ključ_ne_deluje) {
+            if (dogodek == null || dogodek.vrsta_dogodka() != 입력사건.vrsta.Ključ_ne_deluje) {
                 return -11;
             }
             sprejeti_sprejemati_prejeti_prejemati_cilj[0] = (byte) dogodek.첫째값();
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return sprotno_Proces.파일서술자().Zapri(서술자);
     }
 
-    public int premikati_položaj(Proces_VALUE sprotno_Proces, int 서술자, int 거리, int pobuda_koren) {
-        return sprotno_Proces.파일서술자().premikati_položaj(서술자, 거리, pobuda_koren);
+    public int premikati_položaj(Proces_VALUE sprotno_Proces, int 서술자, int oddaljenost, int pobuda_koren) {
+        return sprotno_Proces.파일서술자().premikati_položaj(서술자, oddaljenost, pobuda_koren);
     }
 
     public int 서술자복제(Proces_VALUE sprotno_Proces, int 서술자) {
@@ -207,14 +207,14 @@ public final class 체계호출 {
         return Izvedi_ukaz(sprotno_Proces, 실행파일, new String[0], new String[0]);
     }
 
-    public int Izvedi_ukaz(Proces_VALUE sprotno_Proces, byte[] 실행파일, String[] parameter_argument, String[] 환경) {
+    public int Izvedi_ukaz(Proces_VALUE sprotno_Proces, byte[] 실행파일, String[] parameter_argument, String[] Okolje) {
         실행파일적재기.IMAGE IMAGE_VALUE;
         try {
             IMAGE_VALUE = nalagalnik.검사(실행파일);
         } catch (IllegalArgumentException NAPAKA) {
             return -8;
         }
-        if (parameter_argument == null || 환경 == null || parameter_argument.length > 16 || 환경.length > 16) {
+        if (parameter_argument == null || Okolje == null || parameter_argument.length > 16 || Okolje.length > 16) {
             return -7;
         }
         for (실행파일적재기.odsek_VALUE odsek_VALUE : IMAGE_VALUE.구역들()) {
@@ -233,11 +233,11 @@ public final class 체계호출 {
                 }
             }
             for (int INDEX = 0; INDEX < odsek_VALUE.Velikost(); INDEX++) {
-                byte VALUE = odsek_VALUE.종류() == 8 ? 0 : 실행파일[odsek_VALUE.Datoteka_položaj() + INDEX];
+                byte VALUE = odsek_VALUE.vrsta() == 8 ? 0 : 실행파일[odsek_VALUE.Datoteka_položaj() + INDEX];
                 쪽관리.pisati_bajt_VALUE(sprotno_Proces.naslov_Space(), odsek_VALUE.naslov() + INDEX, VALUE);
             }
         }
-        sprotno_Proces.실행문맥설정(IMAGE_VALUE.Start_naslov(), parameter_argument, 환경);
+        sprotno_Proces.실행문맥설정(IMAGE_VALUE.Start_naslov(), parameter_argument, Okolje);
         sprotno_Proces.파일서술자().실행시닫기();
         return 0;
     }

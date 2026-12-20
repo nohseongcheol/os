@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""aktual_data ring 3 ELF/host UDP 왕복/amankan_VALUE galat/TIME_VALUE 제한/잘못된 ELF를 검증한다."""
+"""aktual_data ring 3 ELF/host UDP 왕복/amankan_VALUE galat/TIME_VALUE Batas/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -47,8 +47,8 @@ class mesin_virtual:
             self.Tutup()
             raise
 
-    def tunggu_Status(self, 문구, jalankan=0, 제한=15):
-        끝 = time.monotonic() + 제한
+    def tunggu_Status(self, 문구, jalankan=0, Batas=15):
+        끝 = time.monotonic() + Batas
         while time.monotonic() < 끝:
             if 문구.encode() in self.LOG_baris[jalankan:]:
                 return self.LOG_baris[jalankan:].decode('utf-8', 'replace')
@@ -220,7 +220,7 @@ def Jalankan_perintah():
                     mesin.perintah('run ' + Nama_2, ['Exit: ' + str(Status_VALUE)])
                     mesin.perintah('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 hasil['protection'] = mesin.LOG_baris.decode()
-                print('PASS: ruang_pengguna Memori_data/포트 격리, 잘못된 pointer/ELF, CPU pengecualian, 무한 sprint_VALUE 제한', flush=True)
+                print('PASS: ruang_pengguna Memori_data/포트 격리, 잘못된 pointer/ELF, CPU pengecualian, 무한 sprint_VALUE Batas', flush=True)
             finally:
                 (posisi / 'build/보호시험-last.log').write_bytes(mesin.LOG_baris)
                 mesin.Tutup()

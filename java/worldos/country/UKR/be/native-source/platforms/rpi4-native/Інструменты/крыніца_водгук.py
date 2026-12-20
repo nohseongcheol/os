@@ -34,15 +34,15 @@ def Выканаць():
                 except (SyntaxError, UnicodeError) as ПАМЫЛКА:
                     увядзенне_значэнне['parse_error'] = str(ПАМЫЛКА)
             журнал_запіс.append(увядзенне_значэнне)
-    결과 = {'scope': 'first-party Java/C/C++/Python, entire jkoros repository',
+    рэзультат = {'scope': 'first-party Java/C/C++/Python, entire jkoros repository',
           'excluded_directory_names': sorted(제외), 'files': журнал_запіс,
           'file_count': len(журнал_запіс), 'ascii_filename_count': sum(увядзенне_значэнне['ascii_filename'] for увядзенне_значэнне in журнал_запіс),
           'python_files_with_ascii_declarations': sum(bool(увядзенне_значэнне.get('ascii_python_declarations')) for увядзенне_значэнне in журнал_запіс),
           'all_repository_identifiers_korean': False,
           'note': '표준 Злучыцца 계약과 호환 진입점도 목록에 포함한다. ASCII가 곧 결함이라는 뜻은 아니다. C 의미 분석은 naming/report.json을 본다.'}
     прызначэнне_значэнне_a0fbc067 = 기준/'build/verification/naming'; прызначэнне_значэнне_a0fbc067.mkdir(parents=True, exist_ok=True)
-    (прызначэнне_значэнне_a0fbc067/'source-review.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2)+'\n')
-    print('КРЫНІЦА', 결과['file_count'], '개; ASCII файл_імя_Тэкст', 결과['ascii_filename_count'],
-          '개; 영어 선언이 남은 Python Файл', 결과['python_files_with_ascii_declarations'], '개')
+    (прызначэнне_значэнне_a0fbc067/'source-review.json').write_text(json.dumps(рэзультат, ensure_ascii=False, indent=2)+'\n')
+    print('КРЫНІЦА', рэзультат['file_count'], '개; ASCII файл_імя_Тэкст', рэзультат['ascii_filename_count'],
+          '개; 영어 선언이 남은 Python Файл', рэзультат['python_files_with_ascii_declarations'], '개')
 
 if __name__ == '__main__': Выканаць()

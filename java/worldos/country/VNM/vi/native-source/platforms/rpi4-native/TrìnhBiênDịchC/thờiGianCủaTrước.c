@@ -186,3 +186,5 @@ const char *nguồnBiênDịchTrướcJava(const char*tên){
     if(giáTrịBanĐầu>=0)phátGiáTrị("m%d();",giáTrịBanĐầu);phátGiáTrị("m%d((W)a);return 0;}\n",điểmMục);
     return làKhôngHợpLệ?0:vănBản;
 }
+
+extern __typeof__(nguồnBiênDịchTrướcJava) jaot_source __attribute__((alias("nguồnBiênDịchTrướcJava")));

@@ -11,7 +11,7 @@ public final class เพื่อน {
         } catch (java.io.IOException ข้อผิดพลาด) { throw แปลง_ข้อยกเว้น.รับเข้า_ส่งออก(ข้อผิดพลาด); }
         catch (RuntimeException ข้อผิดพลาด) { throw แปลง_ข้อยกเว้น.ดําเนินการ_คําสั่ง(ข้อผิดพลาด); }
     }
-    public กระแสข้อมูลที่ป้อนเข้า 입력() throws รับเข้า_ส่งออก_ข้อยกเว้น {
+    public กระแสข้อมูลที่ป้อนเข้า ป้อนค่า() throws รับเข้า_ส่งออก_ข้อยกเว้น {
         try { return new กระแสข้อมูลที่ป้อนเข้า(표준연결.getInputStream());
         } catch (java.io.IOException ข้อผิดพลาด) { throw แปลง_ข้อยกเว้น.รับเข้า_ส่งออก(ข้อผิดพลาด); }
         catch (RuntimeException ข้อผิดพลาด) { throw แปลง_ข้อยกเว้น.ดําเนินการ_คําสั่ง(ข้อผิดพลาด); }
@@ -21,8 +21,8 @@ public final class เพื่อน {
         } catch (java.io.IOException ข้อผิดพลาด) { throw แปลง_ข้อยกเว้น.รับเข้า_ส่งออก(ข้อผิดพลาด); }
         catch (RuntimeException ข้อผิดพลาด) { throw แปลง_ข้อยกเว้น.ดําเนินการ_คําสั่ง(ข้อผิดพลาด); }
     }
-    public void 대기시간(int 밀리초) throws รับเข้า_ส่งออก_ข้อยกเว้น {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void 대기시간(int มิลลิวินาที) throws รับเข้า_ส่งออก_ข้อยกเว้น {
+        try { 표준연결.setSoTimeout(มิลลิวินาที);
         } catch (java.io.IOException ข้อผิดพลาด) { throw แปลง_ข้อยกเว้น.รับเข้า_ส่งออก(ข้อผิดพลาด); }
         catch (RuntimeException ข้อผิดพลาด) { throw แปลง_ข้อยกเว้น.ดําเนินการ_คําสั่ง(ข้อผิดพลาด); }
     }

@@ -38,5 +38,483 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "기계": "yanta",
+      "기호": "saṅketa",
+      "넷째": "catuttha",
+      "다섯째": "pañcama",
+      "둘째": "dutiya",
+      "셋째": "tatiya",
+      "이름": "nāma",
+      "첫째": "paṭhama",
+      "하나": "eka",
+      "경계": "velā",
+      "규칙": "vidhi",
+      "까닭": "samuṭṭhāna",
+      "나라": "desa",
+      "단계": "bhūmi",
+      "단어": "vacana",
+      "둘": "dvi",
+      "뜻": "attha",
+      "목표": "anta",
+      "색": "vaṇṇa",
+      "성공": "samiddhi",
+      "소유자": "sāmin",
+      "속도": "java",
+      "시간": "kāla",
+      "실패": "vipatti",
+      "언어": "bhāsā",
+      "위치": "āyatana",
+      "이유": "ṭhāna",
+      "조건": "hetu",
+      "test_낱말": "test_vacana",
+      "test_언어": "test_bhāsā",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "경계": [
+      "velā",
+      "wikt-native/Pali"
+    ],
+    "규칙": [
+      "vidhi",
+      "wikt-native/Pali",
+      {
+        "entry_language": "Pali",
+        "form": "विधि",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "기계": [
+      "yanta",
+      "wikt/machine"
+    ],
+    "기호": [
+      "saṅketa",
+      "wikt/symbol",
+      {
+        "entry_language_code": "pi",
+        "form": "संकेत",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "까닭": [
+      "samuṭṭhāna",
+      "wikt-native/Pali"
+    ],
+    "나라": [
+      "desa",
+      "wikt-native/Pali",
+      {
+        "entry_language": "Pali",
+        "form": "देश",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "넷째": [
+      "catuttha",
+      "wikt/fourth",
+      {
+        "entry_language": "Pali",
+        "form": "चतुर्थ",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "다섯째": [
+      "pañcama",
+      "wikt/fifth",
+      {
+        "entry_language": "Pali",
+        "form": "पञ्चम",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "단계": [
+      "bhūmi",
+      "wikt-native/Pali",
+      {
+        "entry_language": "Pali",
+        "form": "भूमि",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "단어": [
+      "vacana",
+      "plm/28404033/pli-001",
+      {
+        "entry_language_code": "pi",
+        "form": "वचन",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "둘": [
+      "dvi",
+      "wikt-native/Pali",
+      {
+        "entry_language": "Pali",
+        "form": "द्व",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "dutiya",
+      "wikt/second",
+      {
+        "entry_language": "Pali",
+        "form": "द्वितीय",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "뜻": [
+      "attha",
+      "wikt-native/Pali",
+      {
+        "entry_language": "Pali",
+        "form": "अर्थ",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "목표": [
+      "anta",
+      "wikt-native/Pali",
+      {
+        "entry_language": "Pali",
+        "form": "अन्त",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "색": [
+      "vaṇṇa",
+      "wikt-native/Pali",
+      {
+        "entry_language": "Pali",
+        "form": "वर्ण",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "성공": [
+      "samiddhi",
+      "wikt-native/Pali",
+      {
+        "entry_language": "Pali",
+        "form": "समृद्धि",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "셋째": [
+      "tatiya",
+      "wikt/third",
+      {
+        "entry_language": "Pali",
+        "form": "तृतीय",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "소유자": [
+      "sāmin",
+      "wikt-native/Pali",
+      {
+        "entry_language": "Pali",
+        "form": "स्वामिन्",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "속도": [
+      "java",
+      "wikt-native/Pali",
+      {
+        "entry_language": "Pali",
+        "form": "जव",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "시간": [
+      "kāla",
+      "plm/28534963/pli-001",
+      {
+        "entry_language_code": "pi",
+        "form": "काल",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "실패": [
+      "vipatti",
+      "wikt-native/Pali"
+    ],
+    "언어": [
+      "bhāsā",
+      "wikt-native/Pali",
+      {
+        "entry_language": "Pali",
+        "form": "भाषा",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "위치": [
+      "āyatana",
+      "wikt-native/Pali"
+    ],
+    "이름": [
+      "nāma",
+      "wikt/name",
+      {
+        "entry_language": "Pali",
+        "form": "नामन्",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "이유": [
+      "ṭhāna",
+      "wikt-native/Pali",
+      {
+        "entry_language": "Pali",
+        "form": "स्थान",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "조건": [
+      "hetu",
+      "wikt-native/Pali",
+      {
+        "entry_language": "Pali",
+        "form": "हेतु",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "첫째": [
+      "paṭhama",
+      "wikt/first",
+      {
+        "entry_language": "Pali",
+        "form": "प्रथम",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "eka",
+      "wikt/one",
+      {
+        "entry_language": "Pali",
+        "form": "एक",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Pali/velā": {
+      "url": "https://en.wiktionary.org/wiki/vel%C4%81#Pali",
+      "language": "pi"
+    },
+    "wikt-native/Pali/vidhi": {
+      "url": "https://en.wiktionary.org/wiki/vidhi#Pali",
+      "language": "pi"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "wikt/symbol": {
+      "url": "https://en.wiktionary.org/wiki/symbol#English"
+    },
+    "wikt-native/Pali/samuṭṭhāna": {
+      "url": "https://en.wiktionary.org/wiki/samu%E1%B9%AD%E1%B9%ADh%C4%81na#Pali",
+      "language": "pi"
+    },
+    "wikt-native/Pali/desa": {
+      "url": "https://en.wiktionary.org/wiki/desa#Pali",
+      "language": "pi"
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt-native/Pali/bhūmi": {
+      "url": "https://en.wiktionary.org/wiki/bh%C5%ABmi#Pali",
+      "language": "pi"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt-native/Pali/dvi": {
+      "url": "https://en.wiktionary.org/wiki/dvi#Pali",
+      "language": "pi"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "wikt-native/Pali/attha": {
+      "url": "https://en.wiktionary.org/wiki/attha#Pali",
+      "language": "pi"
+    },
+    "wikt-native/Pali/anta": {
+      "url": "https://en.wiktionary.org/wiki/anta#Pali",
+      "language": "pi"
+    },
+    "wikt-native/Pali/vaṇṇa": {
+      "url": "https://en.wiktionary.org/wiki/va%E1%B9%87%E1%B9%87a#Pali",
+      "language": "pi"
+    },
+    "wikt-native/Pali/samiddhi": {
+      "url": "https://en.wiktionary.org/wiki/samiddhi#Pali",
+      "language": "pi"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt-native/Pali/sāmin": {
+      "url": "https://en.wiktionary.org/wiki/s%C4%81min#Pali",
+      "language": "pi"
+    },
+    "wikt-native/Pali/java": {
+      "url": "https://en.wiktionary.org/wiki/java#Pali",
+      "language": "pi"
+    },
+    "wikt-native/Pali/vipatti": {
+      "url": "https://en.wiktionary.org/wiki/vipatti#Pali",
+      "language": "pi"
+    },
+    "wikt-native/Pali/bhāsā": {
+      "url": "https://en.wiktionary.org/wiki/bh%C4%81s%C4%81#Pali",
+      "language": "pi"
+    },
+    "wikt-native/Pali/āyatana": {
+      "url": "https://en.wiktionary.org/wiki/%C4%81yatana#Pali",
+      "language": "pi"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "wikt-native/Pali/ṭhāna": {
+      "url": "https://en.wiktionary.org/wiki/%E1%B9%ADh%C4%81na#Pali",
+      "language": "pi"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Pali/hetu": {
+      "url": "https://en.wiktionary.org/wiki/hetu#Pali",
+      "language": "pi"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_vacana",
+      "subject_role": "단어",
+      "attestation": [
+        "vacana",
+        "plm/28404033/pli-001",
+        {
+          "entry_language_code": "pi",
+          "form": "वचन",
+          "language": "sa",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_bhāsā",
+      "subject_role": "언어",
+      "attestation": [
+        "bhāsā",
+        "wikt-native/Pali",
+        {
+          "entry_language": "Pali",
+          "form": "भाषा",
+          "language": "sa",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Pali/bhāsā": {
+          "url": "https://en.wiktionary.org/wiki/bh%C4%81s%C4%81#Pali",
+          "language": "pi"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

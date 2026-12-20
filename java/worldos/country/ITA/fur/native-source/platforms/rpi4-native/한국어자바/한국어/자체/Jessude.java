@@ -5,5 +5,5 @@ public final class Jessude {
     private Jessude() {}
     public static void Scrivi(String Test) { System.out.print(Test); }
     public static void 줄쓰기(String Test) { System.out.println(Test); }
-    public static void 수쓰기(int 수) { System.out.println(수); }
+    public static void 수쓰기(int numar) { System.out.println(numar); }
 }

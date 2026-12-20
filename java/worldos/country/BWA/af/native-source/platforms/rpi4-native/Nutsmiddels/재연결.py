@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배포 묶음에서 libassh/TinyCC를 교체하고 자체 커널을 다시 연결한다."""
+"""Verdeling 묶음에서 libassh/TinyCC를 교체하고 자체 커널을 다시 연결한다."""
 import argparse
 import hashlib
 import json
@@ -19,7 +19,7 @@ def uitvoer_bevel(Word_SMS):
 def Loop():
     ontleder_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     ontleder_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 verifieer')
-    ontleder_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
+    ontleder_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 Wysig·컴파일한 libassh.a 사용')
     ontleder_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     ontleder_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     인수 = ontleder_48ee4b1b.parse_args()
@@ -50,15 +50,15 @@ def Loop():
     if 인수.tinycc:
         if not 인수.sdk:
             ontleder_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = 인수.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        outwikkeling = 인수.sdk.resolve()
+        산술 = sorted((outwikkeling / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (outwikkeling / 'usr/include/stdio.h').is_file():
             ontleder_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [seleksie_VALUE for seleksie_VALUE in Instellings if seleksie_VALUE != '-mgeneral-regs-only']
         bestemming_VALUE = 새묶음 / '번역기.o'
         uitvoer_bevel([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', Project_wortel / '시언어번역기', '-I', Project_wortel / 'vendor/tinycc', '-I', Project_wortel / 'gebruiker',
-             '-I', bou_stelsel / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', Project_wortel / '시언어번역기/번역기.c', '-o', bestemming_VALUE])
+             '-I', bou_stelsel / 'ccompiler', '-isystem', outwikkeling / 'usr/include', '-c', Project_wortel / '시언어번역기/번역기.c', '-o', bestemming_VALUE])
         uitvoer_bevel([Verbinder, '--gc-sections', '-T', Project_wortel / 'gebruiker/Skakel_Uitleg.ld', '-z', 'max-page-size=4096',
              '-o', bou_stelsel / 'user/cc.elf', bou_stelsel / 'user/start.o', bou_stelsel / 'user/runtime.o', bestemming_VALUE] +
              [bou_stelsel / 'ccompiler' / (Naam + '.o') for Naam in ('algemene_taallooptyd_Bystand', 'Loop', '미리번역', 'teruggee_brug')] +

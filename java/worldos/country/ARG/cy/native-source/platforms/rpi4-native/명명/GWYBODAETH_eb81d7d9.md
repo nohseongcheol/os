@@ -2,26 +2,26 @@
 
 대상은 `platforms/rpi4-native`의 자체 Java cnewyllyn_VALUE, defnyddiwr JVM, C peiriant Cysylltu,
 TCP/UDP·FTP, C 번역기 이식부, MicroPython 이식부, llunio_system·Gweithredu_gorchymyn·시험 도구다.
-`golang/worldos/나라/KOR/FFYNHONNELL`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
+`golang/worldos/gwlad/KOR/FFYNHONNELL`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
 x86 Java 커널과 공용 x86·ARM64 미리 번역기의 자체 선언도 명명 검사에 포함한다.
-Linux 실행판의 lletya Offer, OpenJDK 보조 Offer 및 외부 배포 ffynhonnell_coeden 전체를
+Linux 실행판의 lletya Offer, OpenJDK 보조 Offer 및 외부 Dosbarthiad ffynhonnell_coeden 전체를
 한국어로 다시 작성했다는 뜻은 아니다.
 
 ## 명명 원칙과 말의 근거
 
 - 명사는 자료의 역할을 나타낸다: `ffeil_dolen`, `cymar_rhif_porth`, `동적기억공간`, `allweddell`.
 - 함수는 행위를 나타낸다: `Darllen`, `Ysgrifennu`, `Agor`, `Cau`, `망주소묶기`, `rhedeg_Rhaglen`.
-- TCP의 이어진 beit_VALUE 흐름과 UDP의 경계 있는 자료를 `cyswllt`와 `전문통로`로 구별한다.
+- TCP의 이어진 beit_VALUE 흐름과 UDP의 ffin 있는 자료를 `cyswllt`와 `전문통로`로 구별한다.
 - 짧은 영어 변수도 쓰임에 따라 `hyd_VALUE`, `data_safle`, `LOOKUP_INDEX`, `반환값`으로 풀어 쓴다.
   순번·임시 산술값처럼 여러 역할에 재사용되는 변수는 `순번`, `첫째값`, `SECOND_VALUE`으로 구별한다.
 - 이름이 같아도 외부 구조체의 필드와 자체 변수는 별도로 분석한다.
 
-`sianel_cofnod(通路)`는 이동이나 교류가 이루어지는 길이라는 기존 의미를 통신 연결에
+`sianel_cofnod(通路)`는 이동이나 교류가 이루어지는 길이라는 기존 의미를 Cyfathrebu 연결에
 적용했다. `porth_VALUE(窓口)`의 주고받는 접점이라는 의미를 연결을 받는 곳에 적용했다.
 이는 국립국어원 한국어기초사전의 [sianel_cofnod](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=49310),
 [porth_VALUE](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=24898)의 뜻에 근거한다.
 
-`전문(電文)`은 전보에 담는 글이라는 기존 통신 어휘에서 가져와, UDP 자료의
+`전문(電文)`은 전보에 담는 글이라는 기존 Cyfathrebu 어휘에서 가져와, UDP 자료의
 경계가 보존된다는 특징을 드러내는 데 쓴다. 근거는
 [한국어기초사전 전문](https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=74335)이다.
 `ffrwd_VALUE`, `edefyn_VALUE`, `쌓임`은 우리말의 움직임·이어짐·쌓이는 모양을 빌린 표현이다.
@@ -29,22 +29,22 @@ Linux 실행판의 lletya Offer, OpenJDK 보조 Offer 및 외부 배포 ffynhonn
 이 geiriadur 근거를 특정 중세 문헌의 최초 출현이나 공인 전산 번역으로 확대하지 않는다.
 공인 표준 Cyfieithu_ffynhonnell·국어사 전문 감수를 마쳤다는 뜻도 아니다.
 
-| 기능 | 채택한 Enw | 이유 |
+| 기능 | 채택한 Enw | Rheswm |
 |---|---|---|
 | TCP Socket | cyswllt | 상대와 연결되어 trefn_VALUE 있는 바이트를 주고받음 |
 | ServerSocket | 수신창구 | 새 연결이 들어오는 접점 |
-| DatagramSocket | 전문통로 | 각 자료의 경계를 보존하는 통신 |
+| DatagramSocket | 전문통로 | 각 자료의 경계를 보존하는 Cyfathrebu |
 | InputStream / OutputStream | 입력흐름 / 출력흐름 | 들어오고 나가는 바이트의 trefn_VALUE |
 | heap / stack | 동적기억공간 / pentwr_Storio | dyrannu_Storio 방식과 쌓고 꺼내는 구조 |
 | thread / keyboard | 작업가닥 / allweddell | 이어지는 실행과 글쇠의 ARAE_VALUE |
-| exception / timeout | eithriad / aros_TIMEOUT_eithriad | technoleg_gwybodaeth_normal 처리에서 벗어남과 그 구체적 이유 |
+| exception / timeout | eithriad / aros_TIMEOUT_eithriad | technoleg_gwybodaeth_normal 처리에서 벗어남과 그 구체적 Rheswm |
 
 ## 경로와 대응표
 
 | 구현 | Cymraeg LLWYBR |
 |---|---|
 | cnewyllyn_VALUE·cragen·Ffeil haen_VALUE | `FFYNHONNELL/*.java` |
-| defnyddiwr JVM | `defnyddiwr/자바/자바가상기계.java` |
+| defnyddiwr JVM | `defnyddiwr/Java/자바가상기계.java` |
 | ARM64 peiriant Cysylltu | `peiriant/*.c`, `부팅/` |
 | TCP·UDP·FTP | `Rhwydwaith_pentwr/Rhwydwaith_pentwr.c`, `Rhwydwaith_pentwr/ffeil_trosglwyddo.c` |
 | C 번역기 이식 | `시언어번역기/` |
@@ -61,14 +61,14 @@ LLWYBR 이동은 Ffeil 대응표를 함께 본다. 기존 `tools/*.py`는 Cymrae
 ## 보존하는 SD Enw
 
 `public`, `class`, `int`는 예약어다. `String`, `main`, 배열의 `length`는 예약어가 아니다.
-현재 다섯 Java 예제는 `Gweithredu_2()`·`실행인수`·Cymraeg 화면/edefyn_VALUE API를 사용해
-예약어·리터럴 외의 식별자를 한국어로 작성한다. 화면/가닥은 표준 객체를
+현재 다섯 Java 예제는 `Gweithredu_2()`·`실행인수`·Cymraeg Sgrin/edefyn_VALUE API를 사용해
+예약어·리터럴 외의 식별자를 한국어로 작성한다. Sgrin/가닥은 표준 객체를
 감싸지 않고 자체 JVM에 직접 구현했다. 자세한 계약은 [Cymraeg Java API](../한국어자바/GWYBODAETH_eb81d7d9.md)를 본다.
 
 표준 javac는 testun_VALUE 리터럴에 `java.lang.String`, testun_VALUE 결합에 `StringBuilder`
 같은 이름을 생성한다. 이들은 Cymraeg 소스에서도 바이트코드에 남을 수 있다.
 기존 표준 class를 실행하는 JVM의 대응 testun_VALUE, 아직 표준 라이브러리를 쓰는
-통신·Ffeil 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
+Cyfathrebu·Ffeil 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
 서술자·재정의·native 연결이 달라져 호환성이 깨진다.
 
 C 표준 SWYDDOGAETH_VALUE·cyfanrif_TYPE·POSIX ABI, CPU cofrestru_VALUE Enw, 어셈블리 Gorchymyn, 링커 절 Enw,
@@ -77,7 +77,7 @@ TinyCC·lwIP·MicroPython이 요구하는 Gosodiadau 매크로와 헤더 이름�
 자체 C 함수의 ffynhonnell_coeden 이름은 한국어이며, [기계연결이름.h](기계연결이름.h)가
 기존 AOT·어셈블리·SDK에 공개한 peiriant 심볼과 연결한다.
 Python의 `__init__`, `setUp`, `handle`, 표준 modiwl_VALUE priodoledd_VALUE, 명령행 옵션과 JSON 키도
-외부 계약이다. `build/`, 배포 바이너리 이름과 `/sdk`는 기존 Gweithredu_gorchymyn 경로를 유지한다.
+외부 계약이다. `build/`, Dosbarthiad 바이너리 이름과 `/sdk`는 기존 Gweithredu_gorchymyn 경로를 유지한다.
 외부 원본은 `vendor/`에서 이용허락·해시와 함께 관리한다.
 
 ## 검사와 재실행
@@ -95,7 +95,7 @@ python3 Offer/Gweithredu_gorchymyn.py --desktop --network
 `Offer/*이름반영.py`는 newid_VALUE 전 ffynhonnell_coeden·분석표를 필요로 하는 일회성 이행 도구다.
 이미 변경된 소스에 다시 적용하여 대응표를 덮어쓰지 않는다.
 
-## C 통신 구조체와 Python Gwall
+## C Cyfathrebu 구조체와 Python Gwall
 
 C 통신에서 `갈래`는 ADDRESS 체계를 구분하고 `rhif_porth`는 port, `ADDRESS_VALUE`은
 IPv4 주소의 32비트 값을 나타낸다. `전문전송규약`은 앞서 설명한 전문(電文)과
@@ -113,7 +113,7 @@ Cymraeg 구조체는 `#define` 치환이나 maes_VALUE 별칭이 아닌 별개 �
 표준 구조체와 같은 16바이트 배치를 선언하며 cnewyllyn_VALUE SVC에서 beit_VALUE 복사로
 검사한다. `통신종단점만들기`·`자료전문보내기`와 Ffeil 함수는 statig_VALUE 라이브러리에
 go_iawn_data Cymraeg 이름의 SWYDDOGAETH_VALUE 심볼을 갖는다. 기존 pk_* 심볼도 유지한다.
-이전 코드에서 Cymraeg 통신 함수에 pk_sockaddr*를 전달했다면 Cymraeg 구조체로
+이전 코드에서 Cymraeg Cyfathrebu 함수에 pk_sockaddr*를 전달했다면 Cymraeg 구조체로
 옮기거나, 표준 구조체와 pk_* 함수의 짝을 유지한다.
 
 Python의 `system_gwall`는 OSError의 Cymraeg 하위 클래스이며 연결부에서
@@ -138,14 +138,14 @@ ASCII 파일명과 Python의 영어 선언 위치를 기록한다.
 기존 호환 진입점에는 영어 이름이 남아 있다. 따라서 전체 저장소가
 예약어 외 100% 한국어라고 판정하지 않는다.
 `Offer/명명검사.py --시언어`는 Ar_gael ARM64 소스의 선언, C 의미 Dadansoddi_VALUE,
-x86 Java 커널과 공용 번역기의 자체 선언, Java 예제 전체 dynodwr_VALUE,
+x86 Java 커널과 공용 번역기의 자체 선언, Java enghraifft 전체 dynodwr_VALUE,
 ARM64 Python 예제와 직접 GUI/가닥에 표준 래퍼가 없는지를 별도로 검사한다.
 
 ## 현재 기능을 기준으로 보완한 Enw
 
 번역은 글자를 음역하는 대신 자료의 역할과 함수의 행동을 구분한다.
 동일한 영어 이름도 문맥이 다르면 Cymraeg 이름을 달리 정한다.
-Ffeil 이름은 주된 기능을 나타내고, SWYDDOGAETH_VALUE 이름은 행동을, 변수 이름은 담는 자료를 나타낸다.
+Ffeil 이름은 주된 기능을 나타내고, SWYDDOGAETH_VALUE 이름은 행동을, Newidyn 이름은 담는 자료를 나타낸다.
 예약어, 표준 API 및 외부 Cysylltu 규약은 따로 기록한다.
 
 | 이전 Enw | 적용한 Enw | 현재 기능 |
@@ -156,7 +156,7 @@ Ffeil 이름은 주된 기능을 나타내고, SWYDDOGAETH_VALUE 이름은 행�
 | `profile`, `heap_words` | `실행대상`, `동적기억낱말수` | cnewyllyn_VALUE·defnyddiwr 구분과 dyrannu_Storio Cof_VALUE 공간의 peiriant 낱말 수 |
 | `pc`, `op` | `gorchymyn_safle`, `명령번호` | 바이트코드에서의 위치와 수행할 명령의 INDEX |
 | `x`, `y`, `w`, `h` | `cyfesuryn_x`, `Y_cyfesuryn`, `영역너비`, `영역높이` | pell_VALUE 화면의 위치와 직사각형 Maint |
-| `p`, `n`, `i`, `j` | `data_safle`, `VALUE`, `순번`, `안쪽순번` | pell_VALUE 화면 data·digid_VALUE·iteriad_VALUE safle_INDEX; 파일별 기능을 확인해 적용 |
+| `p`, `n`, `i`, `j` | `data_safle`, `VALUE`, `순번`, `안쪽순번` | pell_VALUE Sgrin data·digid_VALUE·iteriad_VALUE safle_INDEX; 파일별 기능을 확인해 적용 |
 | `aot_heap_info`, `__stack_top` | `미리번역기억조회`, `커널쌓임공간끝` | peiriant Cysylltu 규약을 유지하면서 자체 소스에서 사용하는 Enw |
 | `앞캐리지` | `앞줄복귀` | 앞서 받은 문자가 줄복귀였는지 기억하여 중복 줄바꿈을 막음 |
 
@@ -164,7 +164,7 @@ Ffeil 이름은 주된 기능을 나타내고, SWYDDOGAETH_VALUE 이름은 행�
 추가로 보존한 C·POSIX/lwIP/libassh 이름의 이유는
 [규격이름근거.json](규격이름근거.json)에 기록한다.
 `시언어번역기/번역기.c`는 TinyCC 외부 원문을 포함하는 Cysylltu 파일로 자체 선언이 없어서
-C 자체 선언 분석에서는 제외한다. go_iawn_data cnewyllyn_VALUE 빌드에서는 계속 컴파일한다.
+C 자체 선언 분석에서는 제외한다. go_iawn_data cnewyllyn_VALUE 빌드에서는 Parhau 컴파일한다.
 
 ### 말의 뿌리와 새로운 복합 Enw
 
@@ -183,7 +183,7 @@ geiriadur 근거는 국립국어원 한국어기초사전의
 이 복합어가 옛 문헌에 그대로 있었다거나 특정 시대에 처음 나타났다는 뜻은 아니다.
 확인되지 않은 중세 형태나 최초 사용 연대는 어원 근거로 적지 않는다.
 
-생성되는 C의 내부 math_data·ARAE_VALUE·SWYDDOGAETH_VALUE·lleol_cwmpas 변수·cangen 이름도 한국어로 바꾼다.
+생성되는 C의 내부 math_data·ARAE_VALUE·SWYDDOGAETH_VALUE·lleol_cwmpas Newidyn·cangen 이름도 한국어로 바꾼다.
 직접 한글 식별자를 읽지 못하는 예전 GCC를 위해 호환 API는 같은 Cymraeg 이름을
 표준 C 범용 문자 표기로 출력한다. go_iawn_data ARM64 빌드는 Clang으로 읽을 수 있는 한글 원문을 사용한다.
 testun_VALUE, C 표준 SWYDDOGAETH_VALUE, `java_entry` 같은 공개 Cysylltu 이름은 바꾸지 않는다.

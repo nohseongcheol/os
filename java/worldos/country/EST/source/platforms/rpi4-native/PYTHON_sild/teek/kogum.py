@@ -42,9 +42,9 @@ class saama_voog:
         자신.남은자료 = b""
         자신.Käivita_2 = operatsioonisüsteem.ticks_ms()
 
-    def 정확히읽기(자신, 길이):
+    def 정확히읽기(자신, pikkus):
         andmed = bytearray()
-        while len(andmed) < 길이:
+        while len(andmed) < pikkus:
             if operatsioonisüsteem.ticks_ms() - 자신.Käivita_2 > 90000:
                 raise ValueError("kogum 중계 vastus Aeg_VALUE 초과")
             if not 자신.남은자료:
@@ -57,7 +57,7 @@ class saama_voog:
                     continue
                 if not 자신.남은자료:
                     raise ValueError("kogum 전송이 중간에 끝났습니다.")
-            kaup_COUNT = min(길이 - len(andmed), len(자신.남은자료))
+            kaup_COUNT = min(pikkus - len(andmed), len(자신.남은자료))
             andmed.extend(자신.남은자료[:kaup_COUNT])
             자신.남은자료 = 자신.남은자료[kaup_COUNT:]
             operatsioonisüsteem.sleep_ms(0)
@@ -95,10 +95,10 @@ def alla_laadima(päring, pordinumber):
         머리 = voog_VALUE.정확히읽기(8)
         if 머리[:4] != b"JKP1":
             raise ValueError("kogum Edasta_VALUE lepingu_väärtus 불일치")
-        길이 = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
-        if 길이 > 8192:
+        pikkus = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
+        if pikkus > 8192:
             raise ValueError("kogum 명세가 너무 큽니다.")
-        명세 = json.loads(voog_VALUE.정확히읽기(길이).decode())
+        명세 = json.loads(voog_VALUE.정확히읽기(pikkus).decode())
         if "error" in 명세:
             raise ValueError(명세["error"])
         if not 1 <= len(명세["files"]) <= 16:
@@ -150,11 +150,11 @@ def installima_VALUE(päring, pordinumber):
             부분들 = RADA.split("/")
             for number in range(2, len(부분들)):
                 kaust_VALUE = "/".join(부분들[:number])
-                종류 = operatsioonisüsteem.path_kind(kaust_VALUE)
-                if 종류 == 0:
+                tüüp = operatsioonisüsteem.path_kind(kaust_VALUE)
+                if tüüp == 0:
                     operatsioonisüsteem.mkdir(kaust_VALUE)
                     만든폴더.append(kaust_VALUE)
-                elif 종류 != 2:
+                elif tüüp != 2:
                     raise ValueError("kaust_VALUE 경로에 파일이 있습니다: " + kaust_VALUE)
             만든파일.append(RADA)
             kirjutamine_LOG(RADA, andmed)

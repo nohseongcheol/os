@@ -72,11 +72,11 @@ def Kør_2():
             Shell('echo recovered | wc -c','10\n')
             Shell("python -c 'import jkoros; print(jkoros.read("+'"/작업/app_f5044b9b.txt"'+"))'",'456','exit 0')
             Shell('cd /; javac Hello.java','Compiled:','exit 0')
-            Shell('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Fil('/작업/자바.txt')
+            Shell('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Fil('/작업/Java.txt')
             Shell('cd 작업; echo "echo script > udførelse_KR" > Kommando.sh; echo "false || echo recovered >> udførelse_KR" >> Kommando.sh; sh Kommando.sh')
             assert Fil('udførelse_KR')==b'script\nrecovered\n'
             Shell('rm udførelse_KR; echo "exit 7" > Afslut_app.sh; sh Afslut_app.sh; echo $?','7\n')
-            Shell('rm Afslut_app.sh Kommando.sh app_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            Shell('rm Afslut_app.sh Kommando.sh app_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             validering_rapport['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             Shell('echo history-proof','history-proof')
             KR=maile(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert KR.count('history-proof')>=2, KR

@@ -11,8 +11,8 @@ for გეზი in Path('მოძველებული_წყარო').rg
     if not სახელი.isidentifier() or unicodedata.normalize('NFC', სახელი) != სახელი:
         raise SystemExit('იდენტიფიკატორი_მნიშვნელობა 또는 მოწესრიგება_მნიშვნელობა შეცდომა: ' + str(გეზი))
     წყარო = გეზი.read_text(encoding='utf-8')
-    선언 = re.search(r'public\s+(?:(?:final|abstract)\s+)?(?:class|interface|enum)\s+([^\s<{]+)', წყარო)
-    if 선언 and 선언.group(1) != სახელი:
+    დეკლარაცია = re.search(r'public\s+(?:(?:final|abstract)\s+)?(?:class|interface|enum)\s+([^\s<{]+)', წყარო)
+    if დეკლარაცია and დეკლარაცია.group(1) != სახელი:
         raise SystemExit('ფაილი·공개 ფორმატი_მნიშვნელობა სახელი 불일치: ' + str(გეზი))
 print('UTF-8 공개 ფორმატი_მნიშვნელობა·ფაილი სახელი გადამოწმება 완료; 현지어 검토 상태는 국가판 명명 მონაცემები ცნობარები')
 PY

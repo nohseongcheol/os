@@ -55,9 +55,9 @@ public final class 체계호출 {
             int dowamlylyk_baha = ARRAY_dowamlylyk(나);
             if (dowamlylyk_baha < 0) return dowamlylyk_baha;
             if (다 < 0 || 다 > 2000) return -22;
-            int 결과 = Tor_Desse.받기(가, 임시자료, dowamlylyk_baha < 1024 ? dowamlylyk_baha : 1024, 다);
-            if (결과 >= 0) for (int 위치 = 0; 위치 < 결과; 위치++) 실행관리.수쓰기(나 + 4 + 위치 * 4, 임시자료[위치]);
-            return 결과;
+            int netije = Tor_Desse.받기(가, 임시자료, dowamlylyk_baha < 1024 ? dowamlylyk_baha : 1024, 다);
+            if (netije >= 0) for (int 위치 = 0; 위치 < netije; 위치++) 실행관리.수쓰기(나 + 4 + 위치 * 4, 임시자료[위치]);
+            return netije;
         }
         if (indeks == 13) return Tor_Desse.Ýap(가);
         if (indeks == 14) return Tor_Desse.내주소;

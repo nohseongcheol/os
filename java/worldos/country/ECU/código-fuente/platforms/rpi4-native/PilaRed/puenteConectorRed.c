@@ -73,3 +73,24 @@ int32_t puertoFlujoJava(int32_t manejadorArchivo){int númeroElementosElementoLi
 int32_t parRedFlujoJava(int32_t manejadorArchivo){int númeroElementosElementoLista=númeroExterno(manejadorArchivo);return númeroElementosElementoLista<0?parRedFlujoBucleJava(manejadorArchivo):(int32_t)númeroPuertoParRed(númeroElementosElementoLista);}
 int32_t direcciónFlujoJava(int32_t manejadorArchivo){return númeroExterno(manejadorArchivo)<0?0x7f000001:escuchadorDoble[manejadorArchivo-32]?0:leerEstadoRed(0,0);}
 int32_t cerrarFlujoJava(int32_t manejadorArchivo){int númeroElementosElementoLista=númeroExterno(manejadorArchivo);if(númeroElementosElementoLista>=0){cerrarRed(númeroElementosElementoLista);externo[manejadorArchivo-32]=0;}if(manejadorArchivo>=40&&manejadorArchivo<56)direcciónCualquiera[manejadorArchivo-32]=escuchadorDoble[manejadorArchivo-32]=0;return cerrarFlujoBucleJava(manejadorArchivo);}
+
+extern __typeof__(aceptarFlujoJava) jstream_accept __attribute__((alias("aceptarFlujoJava")));
+extern __typeof__(asociarFlujoJava) jstream_bind __attribute__((alias("asociarFlujoJava")));
+extern __typeof__(asociarRedJava) jnet_bind __attribute__((alias("asociarRedJava")));
+extern __typeof__(cerrarFlujoJava) jstream_close __attribute__((alias("cerrarFlujoJava")));
+extern __typeof__(cerrarRedJava) jnet_close __attribute__((alias("cerrarRedJava")));
+extern __typeof__(conectarFlujoJava) jstream_connect __attribute__((alias("conectarFlujoJava")));
+extern __typeof__(conectorRedRedJava) jnet_socket __attribute__((alias("conectorRedRedJava")));
+extern __typeof__(crearFlujoJava) jstream_create __attribute__((alias("crearFlujoJava")));
+extern __typeof__(direcciónFlujoJava) jstream_address __attribute__((alias("direcciónFlujoJava")));
+extern __typeof__(direcciónRedJava) jnet_address __attribute__((alias("direcciónRedJava")));
+extern __typeof__(enviarRedJava) jnet_send __attribute__((alias("enviarRedJava")));
+extern __typeof__(escribirFlujoJava) jstream_write __attribute__((alias("escribirFlujoJava")));
+extern __typeof__(escucharFlujoJava) jstream_listen __attribute__((alias("escucharFlujoJava")));
+extern __typeof__(leerFlujoJava) jstream_read __attribute__((alias("leerFlujoJava")));
+extern __typeof__(operaciónRecepciónRedJava) jnet_recv __attribute__((alias("operaciónRecepciónRedJava")));
+extern __typeof__(parRedFlujoJava) jstream_peer __attribute__((alias("parRedFlujoJava")));
+extern __typeof__(parRedRedJava) jnet_peer __attribute__((alias("parRedRedJava")));
+extern __typeof__(puertoFlujoJava) jstream_port __attribute__((alias("puertoFlujoJava")));
+extern __typeof__(puertoRedJava) jnet_port __attribute__((alias("puertoRedJava")));
+extern __typeof__(remotoRedJava) jnet_remote __attribute__((alias("remotoRedJava")));

@@ -22,8 +22,8 @@ class 기계어번역기:
             if 범용문자표기: Тушаал.append('--ucn')
             for 지정 in 내보내기목록: Тушаал.extend(['--export', 지정])
             Тушаал.extend(str(ЗАМ) for ЗАМ in 자신.зам_Жагсаалт)
-            결과 = subprocess.run(Тушаал, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-            if 결과.returncode: raise 컴파일오류(결과.stderr.decode('utf-8', 'replace'))
+            дүн = subprocess.run(Тушаал, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            if дүн.returncode: raise 컴파일오류(дүн.stderr.decode('utf-8', 'replace'))
             return 결과경로.read_text()
 
 def Ажиллуулах():

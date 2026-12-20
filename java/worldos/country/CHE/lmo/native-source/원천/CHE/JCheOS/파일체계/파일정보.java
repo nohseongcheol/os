@@ -2,16 +2,16 @@
 package CHE.JCheOS.파일체계;
 
 public final class 파일정보 {
-    private final int 크기;
+    private final int Grandezza_in_bait;
     private final int 형태;
 
-    public 파일정보(int 크기, int 형태) {
-        this.크기 = 크기;
+    public 파일정보(int Grandezza_in_bait, int 형태) {
+        this.Grandezza_in_bait = Grandezza_in_bait;
         this.형태 = 형태;
     }
 
-    public int 크기() {
-        return 크기;
+    public int Grandezza_in_bait() {
+        return Grandezza_in_bait;
     }
 
     public int 형태() {

@@ -28,8 +28,8 @@ def Loop():
         return bytes(대화기록[Loop:])
     try:
         까지(b'TERMINAL READY')
-        접속번호=int(re.search(rb'DESKTOP VNC 127.0.0.1:(\d+)',대화기록).group(1))
-        with socket.create_connection(('127.0.0.1',접속번호),timeout=10) as kliënt:
+        Poortnommer=int(re.search(rb'DESKTOP VNC 127.0.0.1:(\d+)',대화기록).group(1))
+        with socket.create_connection(('127.0.0.1',Poortnommer),timeout=10) as kliënt:
             assert EXACT_VALUE(kliënt,12)==b'RFB 003.008\n'; kliënt.sendall(b'RFB 003.008\n')
             assert 1 in EXACT_VALUE(kliënt,EXACT_VALUE(kliënt,1)[0]); kliënt.sendall(b'\x01'); assert EXACT_VALUE(kliënt,4)==b'\0'*4
             kliënt.sendall(b'\x01'); 초기값=EXACT_VALUE(kliënt,24); assert struct.unpack('>HH',초기값[:4])==(640,480); EXACT_VALUE(kliënt,struct.unpack('>I',초기값[20:])[0])
@@ -61,7 +61,7 @@ def Loop():
             까지('한글 읽'.encode(),OFFSET_VALUE); 까지(b'jkoros-native> ',OFFSET_VALUE)
             OFFSET_VALUE=len(대화기록); 글자입력('help ko\n')
             까지('한/영 Sleutel_VALUE, Shift+Space 또는 F9'.encode(),OFFSET_VALUE); 까지(b'jkoros-native> ',OFFSET_VALUE)
-            OFFSET_VALUE=len(대화기록); 글자입력('clear\necho "VNC 한글 입력 😀"\n'); 까지('VNC 한글 입력 😀\r\n'.encode(),OFFSET_VALUE)
+            OFFSET_VALUE=len(대화기록); 글자입력('clear\necho "VNC 한글 toevoer 😀"\n'); 까지('VNC 한글 toevoer 😀\r\n'.encode(),OFFSET_VALUE)
             OFFSET_VALUE=len(대화기록); 누름값(0xffe3); 누름값(ord('u')); 누름값(ord('u'),False); 누름값(0xffe3,False); 글자입력('echo CONTROL_OK\n'); 까지(b'\r\nCONTROL_OK\r\n',OFFSET_VALUE)
             # A shared clipboard is not a paste command. Require explicit Ctrl+Shift+V.
             knipbord_VALUE='echo "plak_VALUE 완료"\n'.encode(); OFFSET_VALUE=len(대화기록)

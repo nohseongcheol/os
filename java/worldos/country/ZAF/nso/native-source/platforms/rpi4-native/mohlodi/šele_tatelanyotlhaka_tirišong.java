@@ -4,7 +4,7 @@ public final class šele_tatelanyotlhaka_tirišong {
     static int[] mohlodi = new int[4 * 4096], 종류 = new int[4 * 128], Diriša = new int[4 * 128], 끝 = new int[4 * 128];
     static int[] 변수이름 = new int[16 * 32], 변수값 = new int[16 * 256], 이름길이 = new int[16], boleng_botelele = new int[16];
     static int[] skripte_boleng = new int[4 * 16384];
-    static int boemo_boleng, 깊이, 쓴수;
+    static int boemo_boleng, Botebo, 쓴수;
     static boolean 연결중, skripte_fetša, koketšo_phošo;
     static boolean leina_tlhaka(int khouto_ya_tlhaka) { return khouto_ya_tlhaka >= 'a' && khouto_ya_tlhaka <= 'z' || khouto_ya_tlhaka >= 'A' && khouto_ya_tlhaka <= 'Z' || khouto_ya_tlhaka == '_' || khouto_ya_tlhaka >= 128; }
     static boolean 이름뒤(int khouto_ya_tlhaka) { return leina_tlhaka(khouto_ya_tlhaka) || khouto_ya_tlhaka >= '0' && khouto_ya_tlhaka <= '9'; }
@@ -136,7 +136,7 @@ public final class šele_tatelanyotlhaka_tirišong {
                     명령해석기.토큰수 = 0; 쓴수 = 0; koketšo_phošo = false;
                     for (int ditaelopoeletšwa_lokela = 읽는자리; ditaelopoeletšwa_lokela < 다음자리; ditaelopoeletšwa_lokela++) {
                         int 자료종류 = 종류[중첩깊이 * 128 + ditaelopoeletšwa_lokela];
-                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { Phošo("입력 전환이 겹쳤습니다"); return; } 입력쪽 = ++ditaelopoeletšwa_lokela; } else { if (출력쪽 >= 0) { Phošo("출력 전환이 겹쳤습니다"); return; } 출력쪽 = ++ditaelopoeletšwa_lokela; 출력방식 = 자료종류; } continue; }
+                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { Phošo("Tlaleletšo 전환이 겹쳤습니다"); return; } 입력쪽 = ++ditaelopoeletšwa_lokela; } else { if (출력쪽 >= 0) { Phošo("출력 전환이 겹쳤습니다"); return; } 출력쪽 = ++ditaelopoeletšwa_lokela; 출력방식 = 자료종류; } continue; }
                         if (명령해석기.토큰수 == 32) { Phošo("인수가 너무 많습니다"); return; }
                         int akumente_lokela = 명령해석기.토큰수++; 명령해석기.시작점[akumente_lokela] = 쓴수;
                         if (!Thalokontšu_boleng(ditaelopoeletšwa_lokela, 중첩깊이)) return;
@@ -155,7 +155,7 @@ public final class šele_tatelanyotlhaka_tirišong {
                         if (입출력바꿈 == 0) 셸입출력.입력파일 = 처리값; else 셸입출력.faele_ya_tšweletšo = 처리값;
                     }
                     셸입출력.Dumelela_ya_kgokagano = 중첩깊이 == 0 && 읽는자리 == 0 && 다음자리 == 총수;
-                    깊이 = 중첩깊이; 명령해석기.결과 = 0; 보드.입출력전환(1);
+                    Botebo = 중첩깊이; 명령해석기.결과 = 0; 보드.입출력전환(1);
                     명령해석기.Taelo();
                     보드.터미널(3);
                     int 반환값 = 명령해석기.결과, Stream_phošo = 셸입출력.go_palelwa_boleng;
@@ -171,8 +171,8 @@ public final class šele_tatelanyotlhaka_tirišong {
         }
     }
     static void phethagatša_faele() {
-        if (명령해석기.토큰수 != 2 || 깊이 >= 3) { 명령해석기.결과 = 2; 단말.Ngwala("사용법: sh Faele (중첩 깊이 <= 3)\n"); return; }
-        int 중첩깊이 = 깊이 + 1, 처리값 = 명령해석기.Tsejana(1); if (처리값 >= 0) 처리값 = memori_Difaele.Bula(0);
+        if (명령해석기.토큰수 != 2 || Botebo >= 3) { 명령해석기.결과 = 2; 단말.Ngwala("사용법: sh Faele (중첩 Botebo <= 3)\n"); return; }
+        int 중첩깊이 = Botebo + 1, 처리값 = 명령해석기.Tsejana(1); if (처리값 >= 0) 처리값 = memori_Difaele.Bula(0);
         if (처리값 < 0) { 명령해석기.Phošo(처리값); return; }
         int 항목수 = 0, paete_data;
         while ((paete_data = memori_Difaele.Bala(처리값)) != 256 && paete_data >= 0 && 항목수 < 16384) skripte_boleng[중첩깊이 * 16384 + 항목수++] = paete_data;
@@ -182,6 +182,6 @@ public final class šele_tatelanyotlhaka_tirišong {
             int 유효길이 = 끝자리 - 읽는자리; if (유효길이 > 0 && skripte_boleng[중첩깊이 * 16384 + 끝자리 - 1] == 13) 유효길이--;
             phethagatša_taelo(skripte_boleng, 중첩깊이 * 16384 + 읽는자리, 유효길이, 중첩깊이); 읽는자리 = 끝자리 + 1;
         }
-        명령해석기.결과 = boemo_boleng; skripte_fetša = false; 깊이 = 중첩깊이 - 1;
+        명령해석기.결과 = boemo_boleng; skripte_fetša = false; Botebo = 중첩깊이 - 1;
     }
 }

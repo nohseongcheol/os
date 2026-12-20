@@ -25,9 +25,9 @@ def გაშვება():
             შესრულება_ბრძანება('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=გაზომვა_მონაცემები/'ნაკადი_მნიშვნელობა.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/ნაკადი_მნიშვნელობა.c'),'-o',str(실행파일)])
-        შესრულება_ბრძანება('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        შესრულება_ბრძანება('korean-python',პროეცირება_ფესვი/'예제/한글코딩/인사.py',['--include',str(პროეცირება_ფესვი/'예제/한글코딩/한국어.py')],'안녕하세요 누리')
-        შესრულება_ბრძანება('guest-korean-javac',პროეცირება_ფესვი/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        შესრულება_ბრძანება('c-stream-queues',실행파일,[],'C posix-kor 연결형 კომუნიკაცია PASS')
+        შესრულება_ბრძანება('korean-python',პროეცირება_ფესვი/'მაგალითები/한글코딩/인사.py',['--include',str(პროეცირება_ფესვი/'მაგალითები/한글코딩/한국어.py')],'안녕하세요 누리')
+        შესრულება_ბრძანება('guest-korean-javac',პროეცირება_ფესვი/'მაგალითები/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         გადამოწმება_ანგარიში['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(გაზომვა_მონაცემები/'report.json').write_text(json.dumps(გადამოწმება_ანგარიში,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':გაშვება()

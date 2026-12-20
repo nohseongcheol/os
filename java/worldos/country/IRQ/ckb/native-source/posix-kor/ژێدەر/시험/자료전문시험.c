@@ -21,11 +21,11 @@ int main(int 인수개수, char **ئارگیومێنت_لیست) {
     سەلماندن(BIND_ناونیشان(종단점, (struct sockaddr *)&مەحەلی_داوێنە, sizeof مەحەلی_داوێنە) == 0);
     سەلماندن(통신주소읽기(종단점, (struct sockaddr *)&مەحەلی_داوێنە, &درێژی_نرخ) == 0 && ntohs(مەحەلی_داوێنە.sin_port) >= 49152);
     سەلماندن(BIND_ناونیشان(종단점, (struct sockaddr *)&مەحەلی_داوێنە, sizeof مەحەلی_داوێنە) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    سەلماندن(bind(둘째, (struct sockaddr *)&مەحەلی_داوێنە, sizeof مەحەلی_داوێنە) == -1 && errno == EADDRINUSE);
-    سەلماندن(close(둘째) == 0);
-    둘째 = dup(종단점);
-    سەلماندن(close(종단점) == 0); 종단점 = 둘째;
+    int دوەم = socket(AF_INET, SOCK_DGRAM, 0);
+    سەلماندن(bind(دوەم, (struct sockaddr *)&مەحەلی_داوێنە, sizeof مەحەلی_داوێنە) == -1 && errno == EADDRINUSE);
+    سەلماندن(close(دوەم) == 0);
+    دوەم = dup(종단점);
+    سەلماندن(close(종단점) == 0); 종단점 = دوەم;
     هاوتا_نرخ.sin_family = AF_INET; هاوتا_نرخ.sin_port = 망차례짧은수(접속번호);
     سەلماندن(망주소해석하기(AF_INET, "10.0.2.2", &هاوتا_نرخ.sin_addr) == 1);
     struct timeval چاوەڕوان_کردن_نرخ = {0, 200000};

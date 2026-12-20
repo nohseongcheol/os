@@ -13,10 +13,10 @@ bitin = int
 다시시도오류 = 11
 
 class ulgam_säwlik(OSError):
-    def __init__(자신, indeks, 설명="operasiýa_ulgamy 작업에 실패했습니다."):
-        super().__init__(indeks, 설명)
+    def __init__(자신, indeks, Düşündiriş="operasiýa_ulgamy 작업에 실패했습니다."):
+        super().__init__(indeks, Düşündiriş)
         자신.indeks = indeks
-        자신.설명 = 설명
+        자신.Düşündiriş = Düşündiriş
 
 def 운영호출(FUNCTION_baha, *인수):
     try:
@@ -64,4 +64,4 @@ def 화면크기():
 def 그림기다리기():
     return 운영호출(operasiýa_ulgamy.wait_key)
 
-밀리초 = operasiýa_ulgamy.ticks_ms
+millisekunt = operasiýa_ulgamy.ticks_ms

@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int færa_staða(int INDEX, int 거리, int verk_rót) {
+    public int færa_staða(int INDEX, int fjarlægð, int verk_rót) {
         서술자 færsla_VALUE = 서술자들.get(Integer.valueOf(INDEX));
         if (færsla_VALUE == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = veggfóður_VALUE + 거리;
+        int 새위치 = veggfóður_VALUE + fjarlægð;
         if (새위치 < 0) {
             return -22;
         }

@@ -58,9 +58,9 @@ def Futtatás():
         if szimbólum_ÉRTÉK.startswith('jstream_') or szimbólum_ÉRTÉK.startswith('jnet_') and szimbólum_ÉRTÉK not in ('jnet_put', 'jnet_get'):
             exportál_tábla[szimbólum_ÉRTÉK.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = exportál_tábla.pop(szimbólum_ÉRTÉK)
     예제들 = ['public final class köteg { public static void Előkészítés() {']
-    for ÚTVONAL in sorted((teendő_gyök / '예제').iterdir()):
+    for ÚTVONAL in sorted((teendő_gyök / 'példa').iterdir()):
         if ÚTVONAL.is_file():
-            예제들.append('명령해석기.statikus_Fájl(%s, %s);' %
+            예제들.append('keretprogram.statikus_Fájl(%s, %s);' %
                 (json.dumps(ÚTVONAL.name), json.dumps(ÚTVONAL.read_text(encoding='utf-8'), ensure_ascii=True)))
     (épít_útvonal / 'köteg.java').write_text('\n'.join(예제들 + ['}}']), encoding='utf-8')
     예제만들기(teendő_gyök, adattár_gyök, végrehajt_parancs)
@@ -68,7 +68,7 @@ def Futtatás():
         tanóra_útvonal = Path(작업경로)
         végrehajt_parancs(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', tanóra_útvonal, '-sourcepath', tanóra_útvonal, '-d', tanóra_útvonal] + sorted((teendő_gyök / 'FORRÁS').glob('*.java')) + [épít_útvonal / 'köteg.java', épít_útvonal / '예제꾸러미.java'])
-        # Fájl·felület·Ablak 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # Fájl·felület·Ablak 세션·통신과 Java képernyő 합성 배열을 모두 수용한다.
         argumentum_TÖMB = ['sh', adattár_gyök / 'compiler/미리번역.sh', '--entry', 'kernel.Futtatás', '--heap-words', '1048576', '-o', épít_útvonal / 'kernel-java.c']
         for szimbólum_ÉRTÉK, metódus_bejegyzés in sorted(exportál_tábla.items()):
             argumentum_TÖMB += ['--export', szimbólum_ÉRTÉK + '=' + metódus_bejegyzés]
@@ -91,7 +91,7 @@ def Futtatás():
             (C_fordítóprogram, ['-std=c11', '-Wall', '-Wextra', '-Werror'], teendő_gyök / 'gép/felhasználó.c', 'user.o'),
             (C_fordítóprogram, [], teendő_gyök / '부팅/belépési_pont_ÉRTÉK.S', 'entry.o'),
             (C_fordítóprogram, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 포직스경로 / 'Kapcsolódás.c', 'posix.o'),
-            (시플플번역기, ['-std=c++11', '-fno-exceptions', '-fno-rtti', '-Wall', '-Wextra', '-Werror'], teendő_gyök / '시험/Fájl_Hívások.cpp', 'cpp.o')]
+            (시플플번역기, ['-std=c++11', '-fno-exceptions', '-fno-rtti', '-Wall', '-Wextra', '-Werror'], teendő_gyök / 'Tesztek/Fájl_Hívások.cpp', 'cpp.o')]
     for fordítóprogram_eszköz, 추가영역, 원본자료, kimenet in 빌드작업:
         원본설정 = [Fájl_bejegyzés for Fájl_bejegyzés in konfiguráció_BITS if Fájl_bejegyzés != '-mgeneral-regs-only'] if 원본자료.suffix == '.S' else konfiguráció_BITS
         végrehajt_parancs([fordítóprogram_eszköz] + 원본설정 + 추가영역 + 포함인수 + ['-c', 원본자료, '-o', épít_útvonal / kimenet])

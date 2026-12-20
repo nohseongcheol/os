@@ -18,7 +18,7 @@ public final class insomamabwiriza_Ibikoresho {
         if (입력파일 >= 3) return ububiko_Dosiye.읽기(입력파일);
         while (true) {
             int bayiti_amakurushingiro = 보드.직렬읽기(); if (bayiti_amakurushingiro == -2 || bayiti_amakurushingiro == 4) return 256;
-            if (bayiti_amakurushingiro == 3) { 명령해석기.결과 = 130; return 256; }
+            if (bayiti_amakurushingiro == 3) { 명령해석기.Igisubizo = 130; return 256; }
             if (bayiti_amakurushingiro >= 0) return bayiti_amakurushingiro; 보드.gusubika_CPU();
         }
     }
@@ -32,7 +32,7 @@ public final class insomamabwiriza_Ibikoresho {
         }
     }
     static void dosiye_ikibazo(String 동작번호) {
-        if (명령해석기.토큰수 != 2) { 명령해석기.결과 = 2; 단말.kwandika("사용법: mkdir/rmdir/touch Idosiye\n"); return; }
+        if (명령해석기.토큰수 != 2) { 명령해석기.Igisubizo = 2; 단말.kwandika("사용법: mkdir/rmdir/touch Idosiye\n"); return; }
         int 처리값 = 명령해석기.Inzira(1);
         if (처리값 >= 0) {
             if (동작번호.charAt(0) == 'm') 처리값 = ububiko_Dosiye.kurema_ububiko();
@@ -42,7 +42,7 @@ public final class insomamabwiriza_Ibikoresho {
         if (처리값 < 0) 명령해석기.IKOSA(처리값);
     }
     static void kopi_agaciro(boolean 이동여부) {
-        if (명령해석기.토큰수 != 3) { 명령해석기.결과 = 2; 단말.kwandika("사용법: cp/mv 원본 목적지 (Idosiye)\n"); return; }
+        if (명령해석기.토큰수 != 3) { 명령해석기.Igisubizo = 2; 단말.kwandika("사용법: cp/mv 원본 목적지 (Idosiye)\n"); return; }
         int 처리값 = 명령해석기.Inzira(1); if (처리값 >= 0) 처리값 = ububiko_Dosiye.kuboneza_agaciro();
         if (처리값 < 0) { 명령해석기.IKOSA(처리값); return; }
         int 원본번호 = ububiko_Dosiye.gushaka_icyinjizwa(); if (원본번호 < 0) { 명령해석기.IKOSA(-2); return; }
@@ -62,7 +62,7 @@ public final class insomamabwiriza_Ibikoresho {
     static void 세기() {
         int ingingo_umugerekashakiro = 1, 선택번호 = 0;
         if (명령해석기.같음(1, "-c") || 명령해석기.같음(1, "-l") || 명령해석기.같음(1, "-w")) { 선택번호 = 명령해석기.같음(1, "-c") ? 1 : 명령해석기.같음(1, "-l") ? 2 : 3; ingingo_umugerekashakiro++; }
-        if (명령해석기.토큰수 > ingingo_umugerekashakiro + 1) { 명령해석기.결과 = 2; 단말.kwandika("사용법: wc [-c|-l|-w] [Idosiye]\n"); return; }
+        if (명령해석기.토큰수 > ingingo_umugerekashakiro + 1) { 명령해석기.Igisubizo = 2; 단말.kwandika("사용법: wc [-c|-l|-w] [Idosiye]\n"); return; }
         if (!입력준비(ingingo_umugerekashakiro)) return;
         int 바이트수 = 0, 줄수 = 0, 낱말수 = 0, bayiti_amakurushingiro; boolean 낱말 = false;
         while ((bayiti_amakurushingiro = 읽기()) >= 0 && bayiti_amakurushingiro != 256) { 바이트수++; if (bayiti_amakurushingiro == 10) 줄수++; boolean akanya = bayiti_amakurushingiro == 32 || bayiti_amakurushingiro >= 9 && bayiti_amakurushingiro <= 13; if (!akanya && !낱말) 낱말수++; 낱말 = !akanya; }
@@ -71,7 +71,7 @@ public final class insomamabwiriza_Ibikoresho {
         else { 단말.수(줄수); 단말.문자(' '); 단말.수(낱말수); 단말.문자(' '); 단말.수(바이트수); } 단말.문자(10);
     }
     static void gushaka_icyinjizwa() {
-        if (명령해석기.토큰수 < 2 || 명령해석기.토큰수 > 3) { 명령해석기.결과 = 2; 단말.kwandika("사용법: grep 찾을문구 [Idosiye]\n"); return; }
+        if (명령해석기.토큰수 < 2 || 명령해석기.토큰수 > 3) { 명령해석기.Igisubizo = 2; 단말.kwandika("사용법: grep 찾을문구 [Idosiye]\n"); return; }
         if (!입력준비(2)) return;
         int 항목수 = 0, bayiti_amakurushingiro, 일치수 = 0;
         while (true) {
@@ -87,12 +87,12 @@ public final class insomamabwiriza_Ibikoresho {
             } else if (항목수 < amakurushingiro.length) amakurushingiro[항목수++] = bayiti_amakurushingiro;
             else { 명령해석기.IKOSA(-28); Gufunga(); return; }
         }
-        Gufunga(); if (bayiti_amakurushingiro < 0) 명령해석기.IKOSA(bayiti_amakurushingiro); else if (명령해석기.결과 == 0) 명령해석기.결과 = 일치수 == 0 ? 1 : 0;
+        Gufunga(); if (bayiti_amakurushingiro < 0) 명령해석기.IKOSA(bayiti_amakurushingiro); else if (명령해석기.Igisubizo == 0) 명령해석기.Igisubizo = 일치수 == 0 ? 1 : 0;
     }
     static void 머리(boolean 뒤쪽자리) {
         int ingingo_umugerekashakiro = 1, 줄수 = 10;
         if (명령해석기.같음(1, "-n")) { 줄수 = umubare_agaciro(2); ingingo_umugerekashakiro = 3; }
-        if (줄수 < 0 || 명령해석기.토큰수 > ingingo_umugerekashakiro + 1) { 명령해석기.결과 = 2; 단말.kwandika("사용법: head/tail [-n 줄수] [Idosiye]\n"); return; }
+        if (줄수 < 0 || 명령해석기.토큰수 > ingingo_umugerekashakiro + 1) { 명령해석기.Igisubizo = 2; 단말.kwandika("사용법: head/tail [-n 줄수] [Idosiye]\n"); return; }
         if (!입력준비(ingingo_umugerekashakiro)) return;
         int 항목수 = 0, bayiti_amakurushingiro;
         while ((bayiti_amakurushingiro = 읽기()) != 256 && bayiti_amakurushingiro >= 0) { if (항목수 == amakurushingiro.length) { 명령해석기.IKOSA(-28); Gufunga(); return; } amakurushingiro[항목수++] = bayiti_amakurushingiro; }
@@ -105,7 +105,7 @@ public final class insomamabwiriza_Ibikoresho {
     }
     static void 함께쓰기() {
         boolean 덧붙임여부 = 명령해석기.같음(1, "-a"); int ingingo_umugerekashakiro = 덧붙임여부 ? 2 : 1;
-        if (명령해석기.토큰수 != ingingo_umugerekashakiro + 1) { 명령해석기.결과 = 2; 단말.kwandika("사용법: tee [-a] Idosiye\n"); return; }
+        if (명령해석기.토큰수 != ingingo_umugerekashakiro + 1) { 명령해석기.Igisubizo = 2; 단말.kwandika("사용법: tee [-a] Idosiye\n"); return; }
         int 열린파일번호 = kurema_dosiye(ingingo_umugerekashakiro, 덧붙임여부 ? 1089 : 577); if (열린파일번호 < 0) { 명령해석기.IKOSA(열린파일번호); return; }
         입력파일 = -1; int bayiti_amakurushingiro;
         while ((bayiti_amakurushingiro = 읽기()) != 256 && bayiti_amakurushingiro >= 0) { int 처리값 = ububiko_Dosiye.kwandika(열린파일번호, bayiti_amakurushingiro); if (처리값 < 0) { 명령해석기.IKOSA(처리값); break; } 보드.직렬쓰기(bayiti_amakurushingiro); }

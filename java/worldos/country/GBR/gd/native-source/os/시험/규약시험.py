@@ -13,7 +13,7 @@ def gnìomhaich_àithne():
     frithealaiche_VALUE = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     frithealaiche_VALUE.bind(('127.0.0.1', 0))
     frithealaiche_VALUE.settimeout(0.1)
-    접속번호 = frithealaiche_VALUE.getsockname()[1]
+    Àireamh_a_phuirt = frithealaiche_VALUE.getsockname()[1]
     RECEIVED_dàta = []
     끝냄 = threading.Event()
     def 되보내기():
@@ -27,23 +27,23 @@ def gnìomhaich_àithne():
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            inneal = mas_fhìor_inneal(suidhich / ('build/kernel.' + 종류), 종류)
+        for clò in ('elf', 'iso'):
+            inneal = mas_fhìor_inneal(suidhich / ('build/kernel.' + clò), clò)
             try:
                 for ath_thriall_VALUE in range(2):
                     inneal.àithne('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
-                    inneal.àithne('run posixudp ' + str(접속번호), ['POSIX UDP CHECK PASS', 'Exit: 0'])
+                    inneal.àithne('run posixudp ' + str(Àireamh_a_phuirt), ['POSIX UDP CHECK PASS', 'Exit: 0'])
                 ruith = len(inneal.LOG_ràgh)
                 inneal.직렬.sendall(b'run posixinput\n')
                 inneal.fuirich_cor('POSIX INPUT READY', ruith)
                 inneal.직렬.sendall(b'abcdef')
-                출력 = inneal.fuirich_cor('jkoros> ', ruith)
-                assert 'POSIX INPUT PASS' in 출력 and 'Exit: 0' in 출력, 출력
+                às_chur = inneal.fuirich_cor('jkoros> ', ruith)
+                assert 'POSIX INPUT PASS' in às_chur and 'Exit: 0' in às_chur, às_chur
                 inneal.àithne('javac Hello.java', ['Exit: 0'])
                 inneal.àithne('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 inneal.àithne('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                tomhas[종류] = inneal.LOG_ràgh.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX faidhle/공유 suidhich/삭제 수명/ADDRESS dìon_VALUE/UDP/표준 입력/기존 Java', flush=True)
+                tomhas[clò] = inneal.LOG_ràgh.decode('utf-8', 'replace')
+                print('PASS:', clò, 'POSIX faidhle/공유 suidhich/삭제 수명/ADDRESS dìon_VALUE/UDP/표준 Innteart/기존 Java', flush=True)
             finally:
                 inneal.dùin()
         assert b'posix-udp' in RECEIVED_dàta and b'truncate' in RECEIVED_dàta and b'' in RECEIVED_dàta

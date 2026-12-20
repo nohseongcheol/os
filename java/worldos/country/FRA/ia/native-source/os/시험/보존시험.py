@@ -9,29 +9,29 @@ import tempfile
 from 사용자통신시험 import 가상기계
 
 위치 = Path(__file__).resolve().parents[1]
-명세 = importlib.util.spec_from_file_location('매체도구', 위치 / '도구/저장매체만들기.py')
+명세 = importlib.util.spec_from_file_location('매체도구', 위치 / 'Instrumentos/저장매체만들기.py')
 매체도구 = importlib.util.module_from_spec(명세)
 명세.loader.exec_module(매체도구)
 
-def 편집(기계, 내용):
+def Modificar(기계, 내용):
     Exeque = len(기계.기록)
     기계.직렬.sendall(('edit note.txt\n' + 내용 + '\n.save\n').encode())
     return 기계.기다림('jkoros> ', Exeque)
 
 def 실행():
-    결과 = {}
+    resultato = {}
     with tempfile.TemporaryDirectory(prefix='jkoros-store-') as 임시:
         매체 = Path(임시) / 'files.img'
         매체도구.만들기(매체)
         기계 = 가상기계(위치 / 'build/kernel.elf', 저장매체=매체)
         try:
             기계.Commando('run posixstore', ['POSIX FSYNC PASS', 'Exit: 0'])
-            편집(기계, 'generation-one')
+            Modificar(기계, 'generation-one')
             기계.Commando('sync', ['Sync: 0'])
-            편집(기계, 'generation-two')
+            Modificar(기계, 'generation-two')
             기계.Commando('sync', ['Sync: 0'])
-            편집(기계, 'unsynced-three')
-            결과['save'] = 기계.기록.decode('utf-8', 'replace')
+            Modificar(기계, 'unsynced-three')
+            resultato['save'] = 기계.기록.decode('utf-8', 'replace')
         finally:
             기계.Clauder()
         기계 = 가상기계(위치 / 'build/kernel.iso', 'iso', 저장매체=매체)
@@ -39,7 +39,7 @@ def 실행():
             Exito = 기계.Commando('cat note.txt', ['generation-two'])
             assert 'unsynced-three' not in Exito
             기계.Commando('cat stored.txt', ['saved-from-C'])
-            결과['restore'] = 기계.기록.decode('utf-8', 'replace')
+            resultato['restore'] = 기계.기록.decode('utf-8', 'replace')
         finally:
             기계.Clauder()
         자료 = bytearray(매체.read_bytes())
@@ -51,7 +51,7 @@ def 실행():
         try:
             기계.Commando('cat note.txt', ['generation-one'])
             기계.Commando('cat stored.txt', ['saved-from-C'])
-            결과['checksum_fallback'] = 기계.기록.decode('utf-8', 'replace')
+            resultato['checksum_fallback'] = 기계.기록.decode('utf-8', 'replace')
         finally:
             기계.Clauder()
         다른매체 = Path(임시) / 'foreign.img'
@@ -63,9 +63,9 @@ def 실행():
         finally:
             기계.Clauder()
         assert hashlib.sha256(다른매체.read_bytes()).hexdigest() == 이전
-        결과['foreign_disk_unchanged'] = True
-    (위치 / 'build/보존시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
-    print('PASS: POSIX fsync/IDE 저장/ISO 재부팅/검사합 복구/다른 매체 비변경', flush=True)
+        resultato['foreign_disk_unchanged'] = True
+    (위치 / 'build/보존시험.json').write_text(json.dumps(resultato, ensure_ascii=False, indent=2))
+    print('PASS: POSIX fsync/IDE Salvar/ISO 재부팅/검사합 복구/다른 매체 비변경', flush=True)
 
 if __name__ == '__main__':
     실행()

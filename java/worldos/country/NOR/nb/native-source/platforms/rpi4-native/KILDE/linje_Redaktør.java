@@ -110,8 +110,8 @@ public final class linje_Redaktør {
         markør_VERDI = Størrelse; prøve_på_nytt_VERDI();
     }
     static int 탈출읽기() {
-        int 시작점 = Tavle.밀리초();
-        while (Tavle.밀리초() - 시작점 < 80) { int byte_data = Tavle.직렬읽기(); if (byte_data >= 0) return byte_data; Tavle.AVKAST_CPU(); }
+        int 시작점 = Tavle.millisekund();
+        while (Tavle.millisekund() - 시작점 < 80) { int byte_data = Tavle.직렬읽기(); if (byte_data >= 0) return byte_data; Tavle.AVKAST_CPU(); }
         return -1;
     }
     static void 탈출() {

@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** statisk_VÆRDI IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** statisk_VÆRDI IPv4/ARP/UDP. maksimum 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class netværk_Stak {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int netværksmaske = 0xffffff00; /* ip.conf:NETMASK */
@@ -58,12 +58,12 @@ public final class netværk_Stak {
     static int peer_mail(int handle_VÆRDI) { int udvidelsesstik_post = INDEKS(handle_VÆRDI); return udvidelsesstik_post < 0 ? -9 : MODTAGET_VED_UDLØB_mail[udvidelsesstik_post]; }
     static int peer_portnummer(int handle_VÆRDI) { int udvidelsesstik_post = INDEKS(handle_VÆRDI); return udvidelsesstik_post < 0 ? -9 : MODTAGET_VED_UDLØB_portnummer[udvidelsesstik_post]; }
 
-    static void 바깥머리(int 종류, boolean udsende_VÆRDI) {
+    static void 바깥머리(int art, boolean udsende_VÆRDI) {
         for (int INDEKS = 0; INDEKS < 6; INDEKS++) {
             produktoutput_ramme[INDEKS] = udsende_VÆRDI ? 255 : 찾은장치[INDEKS];
             produktoutput_ramme[6 + INDEKS] = netværk_driver.enhed_mail[INDEKS];
         }
-        넣기16(produktoutput_ramme, 12, 종류);
+        넣기16(produktoutput_ramme, 12, art);
     }
     static void anmodning_mail(int destination_VÆRDI) {
         바깥머리(0x0806, true);
@@ -78,14 +78,14 @@ public final class netværk_Stak {
     static void Proces_mail(int varighed_VÆRDI) {
         if (varighed_VÆRDI < 42 || heltal_16(input_ramme, 14) != 1 || heltal_16(input_ramme, 16) != 0x0800
             || input_ramme[18] != 6 || input_ramme[19] != 4 || heltal_32(input_ramme, 38) != 내주소) { 폐기수++; return; }
-        int 종류 = heltal_16(input_ramme, 20), peer_VÆRDI = heltal_32(input_ramme, 28);
-        if (종류 == 2 && peer_VÆRDI == 찾을주소) {
+        int art = heltal_16(input_ramme, 20), peer_VÆRDI = heltal_32(input_ramme, 28);
+        if (art == 2 && peer_VÆRDI == 찾을주소) {
             for (int INDEKS = 0; INDEKS < 6; INDEKS++) {
                 if (input_ramme[6 + INDEKS] != input_ramme[22 + INDEKS] || input_ramme[32 + INDEKS] != netværk_driver.enhed_mail[INDEKS]) return;
             }
             for (int INDEKS = 0; INDEKS < 6; INDEKS++) 찾은장치[INDEKS] = input_ramme[22 + INDEKS];
             찾은주소 = peer_VÆRDI;
-        } else if (종류 == 1) {
+        } else if (art == 1) {
             바깥머리(0x0806, false);
             넣기16(produktoutput_ramme, 14, 1); 넣기16(produktoutput_ramme, 16, 0x0800);
             produktoutput_ramme[18] = 6; produktoutput_ramme[19] = 4; 넣기16(produktoutput_ramme, 20, 2);
@@ -140,9 +140,9 @@ public final class netværk_Stak {
         int Næste_vare = (mail & netværksmaske) == (내주소 & netværksmaske) ? mail : gateway_VÆRDI;
         if (Næste_vare == 찾은주소) return 0;
         찾을주소 = Næste_vare;
-        int Kør_2 = enhed_VÆRDI.밀리초(), Næste_anmodning = Kør_2;
-        while (enhed_VÆRDI.밀리초() - Kør_2 < 1000) {
-            if (enhed_VÆRDI.밀리초() - Næste_anmodning >= 0) { anmodning_mail(Næste_vare); Næste_anmodning += 300; }
+        int Kør_2 = enhed_VÆRDI.millisekund(), Næste_anmodning = Kør_2;
+        while (enhed_VÆRDI.millisekund() - Kør_2 < 1000) {
+            if (enhed_VÆRDI.millisekund() - Næste_anmodning >= 0) { anmodning_mail(Næste_vare); Næste_anmodning += 300; }
             bekræfte();
             if (찾은주소 == Næste_vare) return 0;
             enhed_VÆRDI.잠시양보();
@@ -170,10 +170,10 @@ public final class netværk_Stak {
         KR = netværk_driver.maile(produktoutput_ramme, varighed_VÆRDI + 42);
         return KR < 0 ? KR : varighed_VÆRDI;
     }
-    static int modtage(int handle_VÆRDI, int[] data, int kapacitet_VÆRDI, int 제한) {
+    static int modtage(int handle_VÆRDI, int[] data, int kapacitet_VÆRDI, int Begrænsning) {
         int udvidelsesstik_post = INDEKS(handle_VÆRDI);
         if (udvidelsesstik_post < 0) return -9;
-        int Kør_2 = enhed_VÆRDI.밀리초();
+        int Kør_2 = enhed_VÆRDI.millisekund();
         while (true) {
             bekræfte();
             int varighed_VÆRDI = MODTAGET_VED_UDLØB_varighed[udvidelsesstik_post];
@@ -183,8 +183,8 @@ public final class netværk_Stak {
                 for (int INDEKS = 0; INDEKS < varighed_VÆRDI; INDEKS++) data[INDEKS] = MODTAGET_VED_UDLØB_data[udvidelsesstik_post * 1024 + INDEKS];
                 return varighed_VÆRDI;
             }
-            if (제한 == 0) return -11;
-            if (enhed_VÆRDI.밀리초() - Kør_2 >= 제한) return -110;
+            if (Begrænsning == 0) return -11;
+            if (enhed_VÆRDI.millisekund() - Kør_2 >= Begrænsning) return -110;
             enhed_VÆRDI.잠시양보();
         }
     }

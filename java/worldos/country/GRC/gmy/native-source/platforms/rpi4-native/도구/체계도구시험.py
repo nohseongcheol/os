@@ -22,10 +22,10 @@ def 시작():
     해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');인수=해석기.parse_args()
     기준=Path(__file__).resolve().parents[1];설정={};이름표={}
     if 인수.edition:
-        나라=인수.edition.resolve();설정=json.loads((나라/'native.json').read_text());이름표=설정['identifiers'];기준=나라/설정['source']/설정['native']
+        𐀀𐀒𐀫=인수.edition.resolve();설정=json.loads((𐀀𐀒𐀫/'native.json').read_text());이름표=설정['identifiers'];기준=𐀀𐀒𐀫/설정['source']/설정['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        호스트=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(𐀀𐀒𐀫/'native-edition.py'),'check'])
+        호스트=𐀀𐀒𐀫/'host/qemu'
         if 호스트.is_file():os.environ['QEMU_AARCH64']=str(호스트)
     도구=기준/Path(설정.get('runner','도구/실행.py')).parent
     sys.path.insert(0,str(도구))

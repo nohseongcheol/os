@@ -18,13 +18,13 @@ public final class Workspace {
     private final JTextField path = new JTextField("source.java", 26);
     private final JTextField name = new JTextField("source", 15);
     private final JTextField arguments = new JTextField(25);
-    private final Properties messages = new Properties();
+    private final Properties Çhaghteraghtyn_corys = new Properties();
     private final Path directory = Paths.get(System.getProperty("user.home"), "workspace");
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private volatile Process process;
 
     private String label(String key) {
-        return messages.getProperty(key, key);
+        return Çhaghteraghtyn_corys.getProperty(key, key);
     }
 
     private void append(String text) {
@@ -120,7 +120,7 @@ public final class Workspace {
 
     private void initialize() {
         try (Reader reader = new InputStreamReader(Workspace.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
-            messages.load(reader);
+            Çhaghteraghtyn_corys.load(reader);
             Files.createDirectories(directory);
         } catch (Exception exception) { throw new IllegalStateException(exception); }
         window.setTitle(label("workspace") + " · WorldOS " + label("identity"));
@@ -138,14 +138,14 @@ public final class Workspace {
         JPanel COADAN = new JPanel(new FlowLayout(FlowLayout.LEADING));
         COADAN.add(new JLabel(label("file"))); COADAN.add(path);
         Pannyl.add(COADAN);
-        JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        button(toolbar, "open", () -> choose());
-        button(toolbar, "save", () -> save());
-        button(toolbar, "compile", () -> compile(false));
-        button(toolbar, "run", () -> compile(true));
-        button(toolbar, "stop", () -> stop());
-        button(toolbar, "terminal", () -> terminal());
-        Pannyl.add(toolbar);
+        JPanel Barr_greieyn_reaghey = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        button(Barr_greieyn_reaghey, "open", () -> choose());
+        button(Barr_greieyn_reaghey, "save", () -> save());
+        button(Barr_greieyn_reaghey, "compile", () -> compile(false));
+        button(Barr_greieyn_reaghey, "run", () -> compile(true));
+        button(Barr_greieyn_reaghey, "stop", () -> stop());
+        button(Barr_greieyn_reaghey, "terminal", () -> terminal());
+        Pannyl.add(Barr_greieyn_reaghey);
         JPanel settings = new JPanel(new FlowLayout(FlowLayout.LEADING));
         settings.add(new JLabel(label("class"))); settings.add(name);
         settings.add(new JLabel(label("arguments"))); settings.add(arguments);
@@ -159,8 +159,8 @@ public final class Workspace {
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         source.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         output.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
-        Dimension size = Toolkit.getDefaultToolkit().getScreenSize();
-        window.setSize(Math.min(1240, size.width - 40), Math.min(760, size.height - 60));
+        Dimension Mooadys = Toolkit.getDefaultToolkit().getScreenSize();
+        window.setSize(Math.min(1240, Mooadys.width - 40), Math.min(760, Mooadys.height - 60));
         window.setLocationRelativeTo(null);
         window.setVisible(true);
         load();

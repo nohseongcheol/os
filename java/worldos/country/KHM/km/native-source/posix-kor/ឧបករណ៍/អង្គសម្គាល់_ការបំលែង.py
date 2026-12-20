@@ -6,7 +6,7 @@ import re
 
 កាក់_តំលៃ = re.compile(r'(?P<보존>//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|^[ \t]*#[ \t]*include[ \t]*<[^>]*>)|(?P<អង្គសម្គាល់_តំលៃ>[^\W\d]\w*)', re.S | re.M)
 
-def 변환(ប្រភព):
+def បម្លែង(ប្រភព):
     def ជំនួស_តំលៃ(일치):
         if 일치.lastgroup == '보존':
             return 일치[0]
@@ -25,7 +25,7 @@ def អនុវត្ត_ពាក្យបញ្ជា():
             continue
         លទ្ធផល = អាគុយម៉ង់.លទ្ធផល / ឯកសារ.relative_to(អាគុយម៉ង់.원본)
         លទ្ធផល.parent.mkdir(parents=True, exist_ok=True)
-        새원문 = 변환(ឯកសារ.read_text())
+        새원문 = បម្លែង(ឯកសារ.read_text())
         if not លទ្ធផល.exists() or លទ្ធផល.read_text() != 새원문:
             លទ្ធផល.write_text(새원문)
 

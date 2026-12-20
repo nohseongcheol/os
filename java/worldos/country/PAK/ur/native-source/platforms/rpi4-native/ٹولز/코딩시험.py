@@ -26,8 +26,8 @@ def چلائیں():
         실행파일=پیمائش_کوائف/'بہاؤ_قدر.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/بہاؤ_قدر.c'),'-o',str(실행파일)])
         نفاذ_کریں_حکم('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        نفاذ_کریں_حکم('korean-python',عکس_ڈالنا_روٹ/'예제/한글코딩/인사.py',['--include',str(عکس_ڈالنا_روٹ/'예제/한글코딩/اردو.py')],'안녕하세요 누리')
-        نفاذ_کریں_حکم('guest-korean-javac',عکس_ڈالنا_روٹ/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        نفاذ_کریں_حکم('korean-python',عکس_ڈالنا_روٹ/'ندرشن/한글코딩/인사.py',['--include',str(عکس_ڈالنا_روٹ/'ندرشن/한글코딩/اردو.py')],'안녕하세요 누리')
+        نفاذ_کریں_حکم('guest-korean-javac',عکس_ڈالنا_روٹ/'ندرشن/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         توثیق_رپورٹ['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(پیمائش_کوائف/'report.json').write_text(json.dumps(توثیق_رپورٹ,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':چلائیں()

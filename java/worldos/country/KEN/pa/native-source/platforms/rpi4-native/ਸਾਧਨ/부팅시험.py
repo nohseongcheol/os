@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             ਸ਼ੈਲ('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             ਚਿੱਤਰ_ਬਨਾਉਣਾ_ਰਸਤਾ = 출력결과 / 'java-framebuffer'; ਚਿੱਤਰ_ਬਨਾਉਣਾ_ਰਸਤਾ.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(ਪ੍ਰੋਜੈਕਟ_ਰੂਟ / 'dist/jkoros-native-korean.jar'), '-d', str(ਚਿੱਤਰ_ਬਨਾਉਣਾ_ਰਸਤਾ), str(ਪ੍ਰੋਜੈਕਟ_ਰੂਟ / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(ਪ੍ਰੋਜੈਕਟ_ਰੂਟ / 'dist/jkoros-native-korean.jar'), '-d', str(ਚਿੱਤਰ_ਬਨਾਉਣਾ_ਰਸਤਾ), str(ਪ੍ਰੋਜੈਕਟ_ਰੂਟ / '시험/ਜਾਵਾ_ਪ੍ਰੋਗਰਾਮਿੰਗ_ਭਾਸ਼ਾ/화면시험.java')])
             ਅਪਲੋਡ_ਕਰੋ_ਫ਼ਾਈਲਾਂ('화면시험.class', (ਚਿੱਤਰ_ਬਨਾਉਣਾ_ਰਸਤਾ / '화면시험.class').read_bytes())
-            ਸ਼ੈਲ('java 화면시험', ['화면 ਕਲਿਪ 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            ਸ਼ੈਲ('java 화면시험', ['ਸਕਰੀਨ ਕਲਿਪ 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             ਸ਼ੈਲ('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as ਗਾਹਕ:
                 ਗਾਹਕ.settimeout(10)

@@ -1,179 +1,71 @@
 /* français arbreSource 이름과 기존 machine connecter valeurContrat. 자동 générer: nommage/nomsC.json */
 #ifndef entêteNomsLierMachineNatif
 #define entêteNomsLierMachineNatif
-#define débutPositionArgumentsAppelCarteMatérielle board_args_begin
-#define octetArgumentsAppelCarteMatérielle board_args_byte
-#define canalCarteMatérielle board_channel
-#define niveauExceptionCarteMatérielle board_el
-#define exceptionCarteMatérielle board_exception
-#define tamponImageCarteMatérielle board_framebuffer
-#define fTPCarteMatérielle board_ftp
-#define obtenirCaractèreCarteMatérielle board_getc
-#define opérationInitialisationCarteMatérielle board_init
-#define millisecondesÉcouléesCarteMatérielle board_millis
-#define pixelCarteMatérielle board_pixel
-#define écrireCaractèreCarteMatérielle board_putc
-#define obtenirCaractèreBrutCarteMatérielle board_raw_getc
-#define arrêterCarteMatérielle board_stop
-#define fluxListeCarteMatérielle board_streams
-#define créerTâcheCarteMatérielle board_task_create
-#define étatValeurTâcheCarteMatérielle board_task_state
-#define terminalCarteMatérielle board_terminal
-#define contrôleUtilisateurCarteMatérielle board_user_control
-#define fichierUtilisateurCarteMatérielle board_user_file
-#define fichierLinuxUtilisateurCarteMatérielle board_user_linux_file
-#define lancerUtilisateurCarteMatérielle board_user_run
-#define validerUtilisateurCarteMatérielle board_user_validate
-#define céderCarteMatérielle board_yield
-#define sortieC cc_output
-#define commuterContexte context_switch
-#define testProgrammesCpp cpp_test
-#define contrôleTransfertFichier ftp_control
-#define inspecterTransfertFichier ftp_poll
-#define invoquerÉcran gui_call
-#define enfoncerÉcran gui_key
-#define pointeurÉcran gui_pointer
-#define écranRedessiner gui_redraw
-#define initialiserÉcran gui_reset
-#define texteÉcran gui_text
-#define visibleÉcran gui_visible
-#define sourceCompilationJavaAnticipée jaot_source
-#define principalJAR jar_main
-#define ouvrirJAR jar_open
-#define lireJAR jar_read
-#define tableauJava jarray
-#define entréeÉlémentJava java_entry
-#define tâcheJava java_task
-#define divisionJava jdivide
-#define testÉchecJava jfail
-#define lectureFichierJava jfread
-#define octetEntréeÉlémentSystèmeFichiersJava jfs_entry_byte
-#define nombreÉlémentsEntréeÉlémentSystèmeFichiersJava jfs_entry_count
-#define longueurEntréeÉlémentSystèmeFichiersJava jfs_entry_length
-#define tailleEntréeÉlémentSystèmeFichiersJava jfs_entry_size
-#define écritureFichierJava jfwrite
-#define démarrerCheminJava jfs_path_start
-#define octetCheminJava jfs_path_byte
-#define répertoireCréerJava jfs_mkdir
-#define répertoireSupprimerJava jfs_rmdir
-#define genreEntréeÉlémentJava jfs_kind
-#define indiceJava jindex
-#define longueurJava jlength
-#define adresseRéseauBoucleJava jloopnet_address
-#define associerRéseauBoucleJava jloopnet_bind
-#define fermerRéseauBoucleJava jloopnet_close
-#define pairRéseauRéseauBoucleJava jloopnet_peer
-#define portRéseauBoucleJava jloopnet_port
-#define opérationRéceptionRéseauBoucleJava jloopnet_recv
-#define envoyerRéseauBoucleJava jloopnet_send
-#define priseRéseauRéseauBoucleJava jloopnet_socket
-#define accepterFluxBoucleJava jloopstream_accept
-#define associerFluxBoucleJava jloopstream_bind
-#define fermerFluxBoucleJava jloopstream_close
-#define connecterFluxBoucleJava jloopstream_connect
-#define créerFluxBoucleJava jloopstream_create
-#define écouterFluxBoucleJava jloopstream_listen
-#define pairRéseauFluxBoucleJava jloopstream_peer
-#define portFluxBoucleJava jloopstream_port
-#define lireFluxBoucleJava jloopstream_read
-#define écrireFluxBoucleJava jloopstream_write
-#define adresseRéseauJava jnet_address
-#define associerRéseauJava jnet_bind
-#define fermerRéseauJava jnet_close
-#define obtenirRéseauJava jnet_get
-#define pairRéseauRéseauJava jnet_peer
-#define portRéseauJava jnet_port
-#define placerRéseauJava jnet_put
-#define opérationRéceptionRéseauJava jnet_recv
-#define distantRéseauJava jnet_remote
-#define envoyerRéseauJava jnet_send
-#define priseRéseauRéseauJava jnet_socket
-#define valeurDépilerJava jpop
-#define affichageJava jprint
-#define empilageJava jpush
-#define entréeConsoleJava jshell_input
-#define interactifConsoleJava jshell_interactive
-#define sortieConsoleJava jshell_output
-#define accepterFluxJava jstream_accept
-#define adresseFluxJava jstream_address
-#define associerFluxJava jstream_bind
-#define fermerFluxJava jstream_close
-#define connecterFluxJava jstream_connect
-#define créerFluxJava jstream_create
-#define écouterFluxJava jstream_listen
-#define pairRéseauFluxJava jstream_peer
-#define portFluxJava jstream_port
-#define lireFluxJava jstream_read
-#define écrireFluxJava jstream_write
-#define arrêtFatalNoyau kernel_panic
-#define accepterRéseauCourt net_accept
-#define associerRéseauCourt net_bind
-#define fermerRéseau net_close
-#define connecterRéseauCourt net_connect
-#define écouterRéseauCourt net_listen
-#define adressePairRéseauRéseauCourt net_peer_address
-#define numéroPortPairRéseau net_peer_port
-#define numéroPortRéseau net_port
-#define lireRéseauCourt net_read
-#define recevoirDatagramme net_recvfrom
-#define adressePriseRéseauRéutiliser net_reuse
-#define envoyerDatagramme net_sendto
-#define créerExtrémitéPriseRéseau net_socket
-#define écrireRéseauCourt net_write
-#define préparerRéseau network_init
-#define inspecterRéseau network_poll
-#define octetTerminal terminal_byte
-#define policeTerminal terminal_font
-#define glypheTerminal terminal_glyph
-#define raccourciClavierTerminal terminal_hotkey
-#define modeEntréeTerminal terminal_input_mode
-#define enAttenteTerminal terminal_pending
-#define pointeurTerminal terminal_pointer
-#define nombreArgumentsOutil tool_argc
-#define argumentOutil tool_argument
-#define caractèreOutil tool_character
-#define fermerOutil tool_close
-#define connecterOutil tool_connect
-#define attendreGraphismeOutil tool_graphics_wait
-#define gUIOutil tool_gui
-#define texteGUIOutil tool_gui_text
-#define genreOutil tool_kind
-#define millisecondesÉcouléesOutil tool_millis
-#define ouvrirOutil tool_open
-#define imprimerOutil tool_print
-#define lireOutil tool_read
-#define octetLireOutil tool_read_byte
-#define rectangleOutil tool_rectangle
-#define fluxOutil tool_stream
-#define ouvrirUDPOutil tool_udp_open
-#define portUDPOutil tool_udp_port
-#define opérationRéceptionUDPOutil tool_udp_recv
-#define envoyerUDPOutil tool_udp_send
-#define adresseEnvoyerUDPOutil tool_udp_send_address
-#define écrireOutil tool_write
-#define octetÉcrireOutil tool_write_byte
-#define entrerUtilisateur user_enter
-#define exceptionUtilisateur user_exception
-#define enregistrerVirguleFlottanteUtilisateur user_fp_save
-#define reprendreUtilisateur user_resume
-#define retournerUtilisateur user_return
-#define démarrerUtilisateur user_start
-#define opérationInitialisationSystèmeUtilisateur user_system_init
-#define eLFValiderUtilisateur user_validate_elf
-#define rechercherMémoireCompilationAnticipée aot_heap_info
-#define SommetPile __stack_top
-#define lireTamponImageCarteMatérielle board_framebuffer_read
-#define écrireTamponImageCarteMatérielle board_framebuffer_write
-#define préparerDessinJava jdraw_prepare
-#define finDessinJava jdraw_end
-#define rectangleDessinJava jdraw_rectangle
-#define pointeurDessinJava jdraw_pointer
-#define largeurDessinJava jdraw_width
-#define hauteurDessinJava jdraw_height
-#define basNombreÉlémentsDessinJava jdraw_count_low
-#define hautNombreÉlémentsDessinJava jdraw_count_high
-#define rognerDessinJava jdraw_clip
-#define valeurRognerDessinJava jdraw_clip_value
-#define débutPositionDessinJava jdraw_begin
-#define pixelDessinJava jdraw_pixel
+
+#pragma redefine_extname commuterContexte context_switch
+
+#pragma redefine_extname entréeÉlémentJava java_entry
+#pragma redefine_extname tâcheJava java_task
+
+#pragma redefine_extname octetEntréeÉlémentSystèmeFichiersJava jfs_entry_byte
+#pragma redefine_extname nombreÉlémentsEntréeÉlémentSystèmeFichiersJava jfs_entry_count
+#pragma redefine_extname longueurEntréeÉlémentSystèmeFichiersJava jfs_entry_length
+#pragma redefine_extname tailleEntréeÉlémentSystèmeFichiersJava jfs_entry_size
+
+#pragma redefine_extname démarrerCheminJava jfs_path_start
+#pragma redefine_extname octetCheminJava jfs_path_byte
+#pragma redefine_extname répertoireCréerJava jfs_mkdir
+#pragma redefine_extname répertoireSupprimerJava jfs_rmdir
+#pragma redefine_extname genreEntréeÉlémentJava jfs_kind
+
+#pragma redefine_extname adresseRéseauBoucleJava jloopnet_address
+#pragma redefine_extname associerRéseauBoucleJava jloopnet_bind
+#pragma redefine_extname fermerRéseauBoucleJava jloopnet_close
+#pragma redefine_extname pairRéseauRéseauBoucleJava jloopnet_peer
+#pragma redefine_extname portRéseauBoucleJava jloopnet_port
+#pragma redefine_extname opérationRéceptionRéseauBoucleJava jloopnet_recv
+#pragma redefine_extname envoyerRéseauBoucleJava jloopnet_send
+#pragma redefine_extname priseRéseauRéseauBoucleJava jloopnet_socket
+#pragma redefine_extname accepterFluxBoucleJava jloopstream_accept
+#pragma redefine_extname associerFluxBoucleJava jloopstream_bind
+#pragma redefine_extname fermerFluxBoucleJava jloopstream_close
+#pragma redefine_extname connecterFluxBoucleJava jloopstream_connect
+#pragma redefine_extname créerFluxBoucleJava jloopstream_create
+#pragma redefine_extname écouterFluxBoucleJava jloopstream_listen
+#pragma redefine_extname pairRéseauFluxBoucleJava jloopstream_peer
+#pragma redefine_extname portFluxBoucleJava jloopstream_port
+#pragma redefine_extname lireFluxBoucleJava jloopstream_read
+#pragma redefine_extname écrireFluxBoucleJava jloopstream_write
+
+#pragma redefine_extname obtenirRéseauJava jnet_get
+
+#pragma redefine_extname placerRéseauJava jnet_put
+
+#pragma redefine_extname entréeConsoleJava jshell_input
+#pragma redefine_extname interactifConsoleJava jshell_interactive
+#pragma redefine_extname sortieConsoleJava jshell_output
+
+#pragma redefine_extname policeTerminal terminal_font
+
+#pragma redefine_extname entrerUtilisateur user_enter
+
+#pragma redefine_extname enregistrerVirguleFlottanteUtilisateur user_fp_save
+#pragma redefine_extname reprendreUtilisateur user_resume
+#pragma redefine_extname retournerUtilisateur user_return
+
+#pragma redefine_extname rechercherMémoireCompilationAnticipée aot_heap_info
+#pragma redefine_extname SommetPile __stack_top
+
+#pragma redefine_extname préparerDessinJava jdraw_prepare
+#pragma redefine_extname finDessinJava jdraw_end
+#pragma redefine_extname rectangleDessinJava jdraw_rectangle
+#pragma redefine_extname pointeurDessinJava jdraw_pointer
+#pragma redefine_extname largeurDessinJava jdraw_width
+#pragma redefine_extname hauteurDessinJava jdraw_height
+#pragma redefine_extname basNombreÉlémentsDessinJava jdraw_count_low
+#pragma redefine_extname hautNombreÉlémentsDessinJava jdraw_count_high
+#pragma redefine_extname rognerDessinJava jdraw_clip
+#pragma redefine_extname valeurRognerDessinJava jdraw_clip_value
+#pragma redefine_extname débutPositionDessinJava jdraw_begin
+#pragma redefine_extname pixelDessinJava jdraw_pixel
 #endif

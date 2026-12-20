@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define fosgail_faidhle open
-#define Create_faidhle creat
-#define 파일자료읽기 read
-#define sgrìobh_faidhle_dàta write
-#define dùin_faidhle close
-#define sir_faidhle lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define thoir_air_falbh_faidhle_cur_a_steach_ainm unlink
-#define seata_faidhle_faid ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int fosgail_faidhle(const char *faidhle_cur_a_steach_ainm, int fosgail_roghainnean, ...);
+int Create_faidhle(const char *faidhle_cur_a_steach_ainm, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *dàta, size_t baidht_COUNT);
+ssize_t sgrìobh_faidhle_dàta(int 파일서술자, const void *dàta, size_t baidht_COUNT);
+int dùin_faidhle(int 파일서술자);
+off_t sir_faidhle(int 파일서술자, off_t OFFSET_VALUE, int tilg_freumh);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int thoir_air_falbh_faidhle_cur_a_steach_ainm(const char *faidhle_cur_a_steach_ainm);
+int seata_faidhle_faid(int 파일서술자, off_t baidht_COUNT);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *cor_VALUE);
+int 파일서술자제어(int 파일서술자, int àithne, ...);
+#ifdef __cplusplus
+}
+#endif
 #define ri_leughadh_a_mhàin_VALUE O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define so_leughte_so_sgrìobhte O_RDWR

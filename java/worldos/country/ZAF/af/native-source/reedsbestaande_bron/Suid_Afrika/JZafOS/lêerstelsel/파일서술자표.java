@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int skuif_plaas(int INDEX, int 거리, int Project_wortel) {
+    public int skuif_plaas(int INDEX, int afstand, int Project_wortel) {
         서술자 inskrywing_VALUE = 서술자들.get(Integer.valueOf(INDEX));
         if (inskrywing_VALUE == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = muur_VALUE + 거리;
+        int 새위치 = muur_VALUE + afstand;
         if (새위치 < 0) {
             return -22;
         }

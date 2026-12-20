@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int жылжыту_лауазым(int индекс, int 거리, int жоба_түбір) {
+    public int жылжыту_лауазым(int индекс, int арақашықтық, int жоба_түбір) {
         서술자 енгізу_мән = 서술자들.get(Integer.valueOf(индекс));
         if (енгізу_мән == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = Фон_мән + 거리;
+        int 새위치 = Фон_мән + арақашықтық;
         if (새위치 < 0) {
             return -22;
         }

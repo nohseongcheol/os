@@ -25,7 +25,7 @@ def Utfør_kommando():
     # generere AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Kopla_til 이름만 유지한다.
     머리 = ['/* 한국어 kjelde_tre 이름과 기존 maskin Kopla_til sak_VALUE. 자동 generere: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
-    머리 += ['#define '+새이름+' '+옛이름 for 옛이름,새이름 in sorted(kontakt_tabell.items())]
+    머리 += ['#define '+Nytt_namn+' '+옛이름 for 옛이름,Nytt_namn in sorted(kontakt_tabell.items())]
     머리 += ['#endif','']
     (spegle_rot/'명명/기계연결이름.h').write_text('\n'.join(머리))
     Endringar_Liste = defaultdict(dict)
@@ -36,12 +36,12 @@ def Utfør_kommando():
     ignorere_VALUE = []
     for Fil,endre_VALUE in Endringar_Liste.items():
         STIGE = Path(Fil); 원본 = STIGE.read_bytes(); data = 원본
-        for OFFSET_VALUE,(옛이름,새이름) in sorted(endre_VALUE.items(),reverse=True):
+        for OFFSET_VALUE,(옛이름,Nytt_namn) in sorted(endre_VALUE.items(),reverse=True):
             끝 = OFFSET_VALUE+len(옛이름.encode())
             if 원본[OFFSET_VALUE:끝] != 옛이름.encode():
                 ignorere_VALUE.append((str(STIGE.relative_to(spegle_rot)),OFFSET_VALUE,옛이름));continue
-            data = data[:OFFSET_VALUE]+새이름.encode()+data[끝:]
-            LOG_rad.append('{}\t{}\t{}\t{}'.format(STIGE.relative_to(spegle_rot),OFFSET_VALUE,옛이름,새이름))
+            data = data[:OFFSET_VALUE]+Nytt_namn.encode()+data[끝:]
+            LOG_rad.append('{}\t{}\t{}\t{}'.format(STIGE.relative_to(spegle_rot),OFFSET_VALUE,옛이름,Nytt_namn))
         STIGE.write_bytes(data)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')

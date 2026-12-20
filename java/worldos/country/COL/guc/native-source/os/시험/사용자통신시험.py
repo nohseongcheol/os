@@ -138,14 +138,14 @@ def 보호커널(anaajaalee_ajutuu):
         ''',
     }
     항목들 = ['hello=' + str(위치 / 'build/apps/hello.elf')]
-    for 이름, alu_ujatüü_ajutuu in 사례들.items():
-        eejeejetülein = anaajaalee_ajutuu / (이름 + '.s')
+    for anülia, alu_ujatüü_ajutuu in 사례들.items():
+        eejeejetülein = anaajaalee_ajutuu / (anülia + '.s')
         eejeejetülein.write_text('.code32\n.text\n.globl _start\n_start:\n' + alu_ujatüü_ajutuu +
                        '\nmovl $99,%ebx\nxorl %eax,%eax\nint $0x80\n.section .note.GNU-stack,"",@progbits\n')
-        subprocess.run(['as', '--32', '-o', str(anaajaalee_ajutuu / (이름 + '.o')), str(eejeejetülein)], check=True)
+        subprocess.run(['as', '--32', '-o', str(anaajaalee_ajutuu / (anülia + '.o')), str(eejeejetülein)], check=True)
         subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치.parent / 'compiler/ka_yataayakalü_wopu_akumajiakuai_pa.ld'),
-                        '-o', str(anaajaalee_ajutuu / (이름 + '.elf')), str(anaajaalee_ajutuu / (이름 + '.o'))], check=True)
-        항목들.append(이름 + '=' + str(anaajaalee_ajutuu / (이름 + '.elf')))
+                        '-o', str(anaajaalee_ajutuu / (anülia + '.elf')), str(anaajaalee_ajutuu / (anülia + '.o'))], check=True)
+        항목들.append(anülia + '=' + str(anaajaalee_ajutuu / (anülia + '.elf')))
     정상 = bytearray((위치 / 'build/apps/hello.elf').read_bytes())
     변형들 = {}
     잘못 = bytearray(정상); 잘못[0] = 0; 변형들['badelf'] = 잘못
@@ -153,10 +153,10 @@ def 보호커널(anaajaalee_ajutuu):
     잘못 = bytearray(정상); struct.pack_into('<I', 잘못, 28, 0x7fffffff); 변형들['badtable'] = 잘못
     잘못 = bytearray(정상); 표 = struct.unpack_from('<I', 잘못, 28)[0]
     struct.pack_into('<I', 잘못, 표 + 20, 0x7fffffff); 변형들['badsize'] = 잘못
-    for 이름, atijaaya in 변형들.items():
-        anaajaalaa = anaajaalee_ajutuu / (이름 + '.elf'); anaajaalaa.write_bytes(atijaaya)
-        항목들.append(이름 + '=' + str(anaajaalaa))
-    subprocess.run([sys.executable, str(위치 / '도구/묶기.py'), '-o', str(anaajaalee_ajutuu / 'apps.bin')] + 항목들, check=True)
+    for anülia, atijaaya in 변형들.items():
+        anaajaalaa = anaajaalee_ajutuu / (anülia + '.elf'); anaajaalaa.write_bytes(atijaaya)
+        항목들.append(anülia + '=' + str(anaajaalaa))
+    subprocess.run([sys.executable, str(위치 / 'A_yataayaapala/묶기.py'), '-o', str(anaajaalee_ajutuu / 'apps.bin')] + 항목들, check=True)
     eejeejetülein = anaajaalee_ajutuu / 'apps.s'
     eejeejetülein.write_text('.section .rodata.apps,"a"\n.globl app_blob_start,app_blob_end\napp_blob_start:\n.incbin "' +
                    str(anaajaalee_ajutuu / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')
@@ -215,9 +215,9 @@ def 실행():
         with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as 임시:
             기계 = 가상기계(보호커널(Path(임시)), kusu_ajutuu=False)
             try:
-                for 이름, jamakua_iparülein_ajutuu in [('badmem', 142), ('badport', 141), ('badptr', 0), ('badfile', 0), ('fault', 134),
+                for anülia, jamakua_iparülein_ajutuu in [('badmem', 142), ('badport', 141), ('badptr', 0), ('badfile', 0), ('fault', 134),
                                    ('spin', 124), ('badelf', -8), ('badentry', -8), ('badtable', -8), ('badsize', -8)]:
-                    기계.aluwataaya('run ' + 이름, ['Exit: ' + str(jamakua_iparülein_ajutuu)])
+                    기계.aluwataaya('run ' + anülia, ['Exit: ' + str(jamakua_iparülein_ajutuu)])
                     기계.aluwataaya('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 결과['protection'] = 기계.aa_innachikimaajatü_aparatsee.decode()
                 print('PASS: ka_yataayakalü 메모리/포트 격리, 잘못된 포인터/ELF, CPU 예외, 무한 a_lakaa_ajutuu 제한', flush=True)

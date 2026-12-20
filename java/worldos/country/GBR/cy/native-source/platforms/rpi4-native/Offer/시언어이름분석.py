@@ -43,7 +43,7 @@ def safle_INDEX(cofnod_VALUE):
 def Gweithredu_gorchymyn():
     LOOKUP_INDEX = cynhyrchu(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # 번역기.c는 자체 선언 없이 TinyCC 외부 단일 Cyfieithu_ffynhonnell 단위만 포함한다.
-    # 외부 선언을 자체 이름으로 세지 않으며, go_iawn_data 빌드에서는 계속 컴파일한다.
+    # 외부 선언을 자체 이름으로 세지 않으며, go_iawn_data 빌드에서는 Parhau 컴파일한다.
     소유파일 = {str(LLWYBR.resolve()) for LLWYBR in prosiect_gwraidd.rglob('*') if LLWYBR.suffix in ('.c','.h','.cpp','.inc')
               and not set(LLWYBR.relative_to(prosiect_gwraidd).parts)&{'build','dist','vendor','__pycache__'}
               and LLWYBR.relative_to(prosiect_gwraidd).as_posix() != '시언어번역기/번역기.c'}
@@ -63,7 +63,7 @@ def Gweithredu_gorchymyn():
             인수 += ['-I'+str(prosiect_gwraidd/'PYTHON_pont'),'-I'+str(prosiect_gwraidd/'build/micropython-1.24.1'),'-I'+str(prosiect_gwraidd/'build/python'),'-isystem','/usr/include/newlib']
         if 'pell_VALUE' in LLWYBR.parts:
             인수 += ['-isystem', '/usr/include/newlib']
-        if '배포' in LLWYBR.parts: 인수 += ['-D__JKOROS__=1']
+        if 'Dosbarthiad' in LLWYBR.parts: 인수 += ['-D__JKOROS__=1']
         if LLWYBR.name=='bwndel.c': 인수 += ['-I'+str(prosiect_gwraidd/'vendor/uzlib'),'-DUZLIB_CONF_PARANOID_CHECKS=1']
         Grŵp_VALUE = (씨.c_char_p*len(인수))(*[cofnod_VALUE.encode() for cofnod_VALUE in 인수])
         Cyfieithu_gwers = Dadansoddi_VALUE(LOOKUP_INDEX,str(LLWYBR).encode(),Grŵp_VALUE,len(인수),None,0,1)

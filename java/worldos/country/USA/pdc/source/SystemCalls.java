@@ -14,25 +14,25 @@ public final class SystemCalls {
     public static RandomAccessFile open(String path, String mode) throws IOException {
         return new RandomAccessFile(path, mode);
     }
-    public static int read(RandomAccessFile file, byte[] data) throws IOException {
-        return file.read(data);
+    public static int read(RandomAccessFile Feil, byte[] data) throws IOException {
+        return Feil.read(data);
     }
-    public static void write(RandomAccessFile file, byte[] data) throws IOException {
-        file.write(data);
+    public static void write(RandomAccessFile Feil, byte[] data) throws IOException {
+        Feil.write(data);
     }
-    public static void seek(RandomAccessFile file, long position) throws IOException {
-        file.seek(position);
+    public static void seek(RandomAccessFile Feil, long position) throws IOException {
+        Feil.seek(position);
     }
-    public static void sync(RandomAccessFile file) throws IOException {
-        file.getFD().sync();
+    public static void sync(RandomAccessFile Feil) throws IOException {
+        Feil.getFD().sync();
     }
-    public static void close(RandomAccessFile file) throws IOException {
-        file.close();
+    public static void close(RandomAccessFile Feil) throws IOException {
+        Feil.close();
     }
     public static void remove(String path) throws IOException {
         Files.delete(Paths.get(path));
     }
-    public static long size(String path) throws IOException {
+    public static long Grees(String path) throws IOException {
         return Files.size(Paths.get(path));
     }
     public static Socket connect(String address, int port) throws IOException {
@@ -46,7 +46,7 @@ public final class SystemCalls {
         thread.start();
         return thread;
     }
-    public static Process execute(List<String> command) throws IOException {
-        return new ProcessBuilder(command).start();
+    public static Process execute(List<String> Befehl) throws IOException {
+        return new ProcessBuilder(Befehl).start();
     }
 }

@@ -9,7 +9,7 @@ static char एन्ट्री_कक्षा[256];
 static unsigned 두바이트읽기(unsigned अद्यतित_पद) { return संग्रह[अद्यतित_पद] | संग्रह[अद्यतित_पद+1] << 8; }
 static uint32_t 네바이트읽기(unsigned अद्यतित_पद) { return 두바이트읽기(अद्यतित_पद) | (uint32_t)두바이트읽기(अद्यतित_पद+2) << 16; }
 static int क्लिप(unsigned अद्यतित_पद, unsigned 개수, unsigned 한도) { return अद्यतित_पद <= 한도 && 개수 <= 한도-अद्यतित_पद; }
-static size_t 길이(const char *स्ट्रिंग_डेटा) { size_t 개수=0; while(स्ट्रिंग_डेटा[개수]) 개수++; return 개수; }
+static size_t लंबाई(const char *स्ट्रिंग_डेटा) { size_t 개수=0; while(स्ट्रिंग_डेटा[개수]) 개수++; return 개수; }
 static int 같음(const unsigned char *첫째값, const unsigned char *둘째값, unsigned 개수) { for(unsigned 순번=0;순번<개수;순번++)if(첫째값[순번]!=둘째값[순번])return 0;return 1; }
 static int फ़ाइल_समाप्त_करें(void *미사용값) { (void)미사용값; return -1; }
 static int विशेषता_डेटा(const char *पंक्ति,unsigned 사용량,int *진입점있음) {
@@ -45,7 +45,7 @@ static int सदस्य(unsigned अद्यतित_पद, unsigned char 
     return रिलीज़_आकार;
 }
 int 꾸러미읽기(const char *नाम, unsigned char *परिणाम_डेटा, unsigned बफ़र_क्षमता) {
-    if(!항목들)return -2;unsigned 개수=길이(नाम),अद्यतित_पद=중앙목록;
+    if(!항목들)return -2;unsigned 개수=लंबाई(नाम),अद्यतित_पद=중앙목록;
     for(unsigned 순번=0;순번<항목들;순번++) {
         unsigned 이름길이=두바이트읽기(अद्यतित_पद+28);
         if(이름길이==개수 && 같음(संग्रह+अद्यतित_पद+46,(const unsigned char*)नाम,개수))return सदस्य(अद्यतित_पद,परिणाम_डेटा,बफ़र_क्षमता);
@@ -94,3 +94,7 @@ int 꾸러미열기(const char *फ़ाइल_एन्ट्री_नाम)
     int परिणाम=विशेषता_डेटा(논리크기,사용량,&진입점있음);if(परिणाम)return परिणाम;
     return 진입점있음?0:-8;
 }
+
+extern __typeof__(꾸러미열기) jar_open __attribute__((alias("꾸러미열기")));
+extern __typeof__(꾸러미읽기) jar_read __attribute__((alias("꾸러미읽기")));
+extern __typeof__(꾸러미진입클래스) jar_main __attribute__((alias("꾸러미진입클래스")));

@@ -4,8 +4,8 @@
 int pk_rectangle(unsigned x,unsigned y,unsigned width,unsigned height,unsigned color);
 unsigned pk_ticks_ms(void);
 int pk_graphics_wait(void);
-int Piirrä_suorakulmio(unsigned 가로,unsigned toimiala_toimi,unsigned 너비,unsigned 높이,unsigned 색상);
-unsigned 밀리초(void);
+int Piirrä_suorakulmio(unsigned 가로,unsigned toimiala_toimi,unsigned leveys,unsigned korkeus,unsigned 색상);
+unsigned millisekunti(void);
 int 그림기다리기(void);
 int 화면너비(void);
 int 화면높이(void);

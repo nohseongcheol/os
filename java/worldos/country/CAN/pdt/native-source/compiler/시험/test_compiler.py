@@ -16,8 +16,8 @@ class 네이티브시험(unittest.TestCase):
 
     def 컴파일(self, 원문, 추가=None, 성공=True, 대상='linux', 내보냄=None):
         경로들 = []
-        for 이름, 내용 in dict({'시험': 원문}, **(추가 or {})).items():
-            경로 = self.폴더 / (이름 + '.java')
+        for Nomen, 내용 in dict({'시험': 원문}, **(추가 or {})).items():
+            경로 = self.폴더 / (Nomen + '.java')
             경로.write_text(내용, encoding='utf-8')
             경로들.append(str(경로))
         명령 = [sys.executable, str(컴파일러), '--target', 대상, '--entry', '시험.시작', '-o', str(self.폴더 / 'native')]
@@ -28,7 +28,7 @@ class 네이티브시험(unittest.TestCase):
             self.assertEqual(결과.returncode, 0, 결과.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(결과.returncode, 0)
-            self.assertIn('컴파일 오류'.encode(), 결과.stderr)
+            self.assertIn('컴파일 Fehla'.encode(), 결과.stderr)
         return 결과
 
     def 실행결과(self):
@@ -52,14 +52,14 @@ class 네이티브시험(unittest.TestCase):
                     + (가 << 나) + (가 >> 나) + (가 >>> 나);
             }
             public static int 시작() {
-                int 합 = 7;
+                int Somm = 7;
                 int 값 = 12345;
                 for (int 번호 = -65; 번호 <= 65; 번호++) {
                     값 = 값 * 1664525 + 1013904223;
-                    합 = 합 * 31 + 섞기(값, 번호);
-                    합 += (byte)값 + (short)값 + (char)값;
+                    Somm = Somm * 31 + 섞기(값, 번호);
+                    Somm += (byte)값 + (short)값 + (char)값;
                 }
-                return (합 & 0x7fffffff) % 251;
+                return (Somm & 0x7fffffff) % 251;
             }
         }''')
 
@@ -67,11 +67,11 @@ class 네이티브시험(unittest.TestCase):
         self.자바대조('''public class 시험 {
             static int[] 값 = {0, 1, -1, 7, -7, 2147483647, -2147483648};
             public static int 시작() {
-                int 합 = 13;
+                int Somm = 13;
                 for (int 가 = 0; 가 < 값.length; 가++)
                     for (int 나 = 1; 나 < 값.length; 나++)
-                        합 = 합 * 31 + 값[가] / 값[나] + 값[가] % 값[나];
-                return (합 & 0x7fffffff) % 251;
+                        Somm = Somm * 31 + 값[가] / 값[나] + 값[가] % 값[나];
+                return (Somm & 0x7fffffff) % 251;
             }
         }''')
 
@@ -155,7 +155,7 @@ class 네이티브시험(unittest.TestCase):
             'static long 값; public static int 시작() { return 0; }',
             'public static int 시작() { Object 값 = new Object(); return 0; }',
             'public static int 시작() { System.out.println("hello"); return 0; }',
-            'public static int 시작() { try { return 1; } catch (Exception 오류) { return 2; } }',
+            'public static int 시작() { try { return 1; } catch (Exception Fehla) { return 2; } }',
             'public static synchronized int 시작() { return 0; }',
             'public static int 시작() { return new byte[3].length; }',
             'static native int 외부(); public static int 시작() { return 외부(); }',

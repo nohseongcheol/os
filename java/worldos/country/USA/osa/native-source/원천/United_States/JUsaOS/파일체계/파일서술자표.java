@@ -24,8 +24,8 @@ public final class 파일서술자표 {
         this.파일체계 = 파일체계;
     }
 
-    public int 열기(String 이름) {
-        파일체계.열린파일 열린파일 = 파일체계.열기(이름);
+    public int 열기(String 𐓻𐓘́𐓻𐓟) {
+        파일체계.열린파일 열린파일 = 파일체계.열기(𐓻𐓘́𐓻𐓟);
         if (열린파일 == null) {
             return -2;
         }

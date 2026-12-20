@@ -121,12 +121,12 @@ def 형식읽기(అక్షరసరం_మూల్యం):
 
 
 def 함수형식(서술):
-    인수, 반환 = 서술[1:].split(')')
-    인수 = 형식읽기(인수)
+    వాదనలు, 반환 = 서술[1:].split(')')
+    వాదనలు = 형식읽기(వాదనలు)
     반환형 = 형식읽기(반환)
-    if 'V' in 인수 or len(반환형) != 1:
+    if 'V' in వాదనలు or len(반환형) != 1:
         raise 컴파일오류('కార్యం_మూల్యం 서술 ఆకృతి_మూల్యం దోషం: ' + 서술)
-    return 인수, 반환
+    return వాదనలు, 반환
 
 
 def చిహ్నం(종류, *부분):
@@ -135,7 +135,7 @@ def చిహ్నం(종류, *부분):
 
 
 # CPU 경계는 이 클래스와 정확한 కార్యం_మూల్యం 서술에 대해서만 허용한다.
-def అమలు_చేయి_ఆదేశం(인수=None):
+def అమలు_చేయి_ఆదేశం(వాదనలు=None):
     పార్సర్_48ee4b1b = argparse.ArgumentParser(description='자체 Java AOT, OpenJDK 앱 포장 또는 공식 OpenJDK మూలం_వృక్షాకృతి బిల్డ్_సిస్టం')
     పార్సర్_48ee4b1b.add_argument('--target', choices=['linux', 'kernel', 'user', 'openjdk', 'openjdk-build'], default='linux')
     పార్సర్_48ee4b1b.add_argument('--classpath', action='append', default=[], help='openjdk 대상의 추가 JAR/తరగతి_మూల్యం 디렉터리')
@@ -151,7 +151,7 @@ def అమలు_చేయి_ఆదేశం(인수=None):
     పార్సర్_48ee4b1b.add_argument('--entry', help='예: 계산.నడుపుము (openjdk-build 이외 대상에서 필수)')
     పార్సర్_48ee4b1b.add_argument('-o', '--output', required=True, help='అమలు_చేయి_ఆదేశం ELF/.o అవుట్పుట్; openjdk-build는 전용 బిల్డ్_సిస్టం 디렉터리')
     పార్సర్_48ee4b1b.add_argument('sources', nargs='+')
-    పారామీటర్_కారకం = పార్సర్_48ee4b1b.parse_args(인수)
+    పారామీటర్_కారకం = పార్సర్_48ee4b1b.parse_args(వాదనలు)
     if పారామీటర్_కారకం.target == 'openjdk-build':
         if len(పారామీటర్_కారకం.sources) != 1 or not పారామీటర్_కారకం.java_home or పారామీటర్_కారకం.entry or పారామీటర్_కారకం.export or పారామీటర్_కారకం.classpath or పారామీటర్_కారకం.bundle_runtime:
             raise 컴파일오류('openjdk-build: OpenJDK మూలం_వృక్షాకృతి 디렉터리 하나와 --java-home 부트 JDK, -o బిల్డ్_సిస్టం 디렉터리를 지정하세요')

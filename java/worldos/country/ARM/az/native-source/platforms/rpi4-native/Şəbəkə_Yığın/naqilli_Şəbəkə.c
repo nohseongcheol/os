@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[Loop_COUNT][bufer_ölçünü_dəyişmək];
     unsigned char göndərmək[Loop_COUNT][bufer_ölçünü_dəyişmək];
     uint16_t 소비, 생산;
-    int 물리주소, Hazırla, 속도;
+    int 물리주소, Hazırla, sürət;
     uint32_t 집계[5];
     uintptr_t yoxlamaq_Sonrakı_element;
 } naqilli_VALUE __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *cihaz_VALUE) {
         물리읽기(BRGPHY_MII_BMSR);
         int vəziyyət_VALUE = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned metod_MODE = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = metod_MODE == 7 ? 1000 : metod_MODE == 5 ? 100 : metod_MODE == 2 ? 10 : 0;
-        naqilli_VALUE.속도 = vəziyyət_VALUE >= 0 && (vəziyyət_VALUE & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (naqilli_VALUE.속도) {
+        int sürət = metod_MODE == 7 ? 1000 : metod_MODE == 5 ? 100 : metod_MODE == 2 ? 10 : 0;
+        naqilli_VALUE.sürət = vəziyyət_VALUE >= 0 && (vəziyyət_VALUE & BRGPHY_BMSR_LINK) ? sürət : 0;
+        if (naqilli_VALUE.sürət) {
             uint32_t Sazlama = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Sazlama &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Sazlama | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Sazlama = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Sazlama | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Sazlama | (sürət == 1000 ? GENET_UMAC_CMD_SPEED_1000 : sürət == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(cihaz_VALUE)) netif_set_link_up(cihaz_VALUE);
         } else if (netif_is_link_up(cihaz_VALUE)) netif_set_link_down(cihaz_VALUE);
     }
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *cihaz_VALUE) {
     }
 }
 uint32_t 유선망집계(unsigned daxiletmə_VALUE) {
-    return daxiletmə_VALUE < 5 ? naqilli_VALUE.집계[daxiletmə_VALUE] : daxiletmə_VALUE == 5 ? naqilli_VALUE.속도 : daxiletmə_VALUE == 6 ? naqilli_VALUE.Hazırla : 0;
+    return daxiletmə_VALUE < 5 ? naqilli_VALUE.집계[daxiletmə_VALUE] : daxiletmə_VALUE == 5 ? naqilli_VALUE.sürət : daxiletmə_VALUE == 6 ? naqilli_VALUE.Hazırla : 0;
 }

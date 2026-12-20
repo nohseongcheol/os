@@ -4,27 +4,27 @@
 #include <stdio.h>
 
 static int 검사항목수;
-static void 검사(int 조건, int Llinia) {
+static void 검사(int condición, int Llinia) {
     검사항목수++;
-    if (!조건) {
+    if (!condición) {
         puts("POSIX CHECK FAILED");
-        char 숫자[12]; int 길이 = 0;
-        do { 숫자[길이++] = '0' + Llinia % 10; Llinia /= 10; } while (Llinia);
-        while (길이) putchar(숫자[--길이]);
+        char 숫자[12]; int llonxitú = 0;
+        do { 숫자[llonxitú++] = '0' + Llinia % 10; Llinia /= 10; } while (Llinia);
+        while (llonxitú) putchar(숫자[--llonxitú]);
         putchar('\n'); _exit(1);
     }
 }
-#define 확인(조건) 검사((조건), __LINE__)
+#define 확인(condición) 검사((condición), __LINE__)
 
 int main(int 인수개수, char **인수목록) {
     char 자료[32]; struct stat 상태;
     확인(인수개수 == 2 && strcmp(인수목록[1], "check") == 0 && 인수목록[2] == 0);
     확인(sizeof(struct stat) == 48 && sizeof(struct sockaddr_in) == 16);
-    확인(파일열기("absent", 읽기전용) == -1 && 오류번호 == ENOENT);
-    int Ficheru = 파일열기("/posix.txt", 읽고쓰기 | 새파일만들기, 0640);
+    확인(Abrir_un_ficheru("absent", 읽기전용) == -1 && 오류번호 == ENOENT);
+    int Ficheru = Abrir_un_ficheru("/posix.txt", 읽고쓰기 | 새파일만들기, 0640);
     확인(Ficheru == 3);
     확인(파일자료쓰기(Ficheru, "abcd", 4) == 4);
-    확인(파일열기("posix.txt", O_RDWR | O_CREAT | O_EXCL, 0600) == -1 && errno == EEXIST);
+    확인(Abrir_un_ficheru("posix.txt", O_RDWR | O_CREAT | O_EXCL, 0600) == -1 && errno == EEXIST);
     확인(파일상태읽기(Ficheru, &상태) == 0 && 상태.st_size == 4 && S_ISREG(상태.st_mode));
     확인((상태.st_mode & 0777) == 0640 && 상태.st_nlink == 1);
     확인(파일위치옮기기(Ficheru, 0, 처음기준) == 0);
@@ -85,12 +85,12 @@ int main(int 인수개수, char **인수목록) {
     확인(fstat(1, &상태) == 0 && S_ISCHR(상태.st_mode));
     확인(socket(AF_INET, SOCK_STREAM, 0) == -1 && errno == EPROTONOSUPPORT);
     확인(socket(99, SOCK_DGRAM, 0) == -1 && errno == EAFNOSUPPORT);
-    struct in_addr 주소; char 주소글[16];
-    확인(inet_pton(AF_INET, "10.0.2.2", &주소) == 1 && ntohl(주소.s_addr) == 0x0a000202U);
-    확인(inet_ntop(AF_INET, &주소, 주소글, sizeof 주소글) == 주소글 && strcmp(주소글, "10.0.2.2") == 0);
-    확인(inet_pton(AF_INET, "256.0.0.1", &주소) == 0 && ntohl(주소.s_addr) == 0x0a000202U);
-    확인(inet_pton(AF_INET, "01.0.0.1", &주소) == 0);
-    확인(inet_ntop(AF_INET, &주소, 주소글, 3) == NULL && errno == ENOSPC);
+    struct in_addr Señes; char 주소글[16];
+    확인(inet_pton(AF_INET, "10.0.2.2", &Señes) == 1 && ntohl(Señes.s_addr) == 0x0a000202U);
+    확인(inet_ntop(AF_INET, &Señes, 주소글, sizeof 주소글) == 주소글 && strcmp(주소글, "10.0.2.2") == 0);
+    확인(inet_pton(AF_INET, "256.0.0.1", &Señes) == 0 && ntohl(Señes.s_addr) == 0x0a000202U);
+    확인(inet_pton(AF_INET, "01.0.0.1", &Señes) == 0);
+    확인(inet_ntop(AF_INET, &Señes, 주소글, 3) == NULL && errno == ENOSPC);
     확인(ntohs(htons(12345)) == 12345 && ntohl(htonl(0x89abcdef)) == 0x89abcdef);
     int 보관[8], 개수 = 0; char Nome[] = "slot0";
     for (int 번호 = 0; 번호 < 8; 번호++) {

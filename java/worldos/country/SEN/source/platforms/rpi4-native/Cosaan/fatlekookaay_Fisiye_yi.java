@@ -219,7 +219,7 @@ public final class fatlekookaay_Fisiye_yi {
     static int 경로목록() {
         int 처리값 = yonnal_xëyma(); if (처리값 < 0) return 처리값;
         int bara_denc_luñu_name = seet_dugal_xabaar();
-        if (bara_denc_luñu_name >= 0) { for (int wërngël_àlluwa_tur = 0; wërngël_àlluwa_tur < 정규길이; wërngël_àlluwa_tur++) 보드.직렬쓰기(정규[wërngël_àlluwa_tur]); 단말.biir("  "); 단말.수(diir_xëyma[bara_denc_luñu_name]); 단말.biir("okte_xëyma(주기억 bara_denc)\n"); return 0; }
+        if (bara_denc_luñu_name >= 0) { for (int wërngël_àlluwa_tur = 0; wërngël_àlluwa_tur < 정규길이; wërngël_àlluwa_tur++) 보드.직렬쓰기(정규[wërngël_àlluwa_tur]); 단말.biir("  "); 단말.lim(diir_xëyma[bara_denc_luñu_name]); 단말.biir("okte_xëyma(주기억 bara_denc)\n"); return 0; }
         if (seet_dàmb(정규길이) < 0) return -2;
         for (int 뒷값 = 1; 뒷값 < 16; 뒷값++) if (dàmb_diir[뒷값] > 0) {
             int 시작자리 = dugal_xabaar_Door(dàmb_tur, 뒷값 * 64, dàmb_diir[뒷값]); if (시작자리 < 0) continue;
@@ -228,7 +228,7 @@ public final class fatlekookaay_Fisiye_yi {
         for (int bara_denc_àlluwa_tur = 0; bara_denc_àlluwa_tur < 파일수; bara_denc_àlluwa_tur++) if (이름길이[bara_denc_àlluwa_tur] > 0) {
             int 시작자리 = dugal_xabaar_Door(tur_253d1510, bara_denc_àlluwa_tur * 64, 이름길이[bara_denc_àlluwa_tur]); if (시작자리 < 0) continue;
             for (int wërngël_àlluwa_tur = 시작자리; wërngël_àlluwa_tur < 이름길이[bara_denc_àlluwa_tur]; wërngël_àlluwa_tur++) 보드.직렬쓰기(tur_253d1510[bara_denc_àlluwa_tur * 64 + wërngël_àlluwa_tur]);
-            단말.biir("  "); 단말.수(diir_xëyma[bara_denc_àlluwa_tur]); 단말.biir("okte_xëyma(주기억 bara_denc)\n");
+            단말.biir("  "); 단말.lim(diir_xëyma[bara_denc_àlluwa_tur]); 단말.biir("okte_xëyma(주기억 bara_denc)\n");
         }
         return 0;
     }

@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int 위치옮기기(int لړیال, int 거리, int 기준) {
+    public int 위치옮기기(int لړیال, int واټن, int 기준) {
         서술자 ننوت_ارزښت = 서술자들.get(Integer.valueOf(لړیال));
         if (ننوت_ارزښت == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = شاليد_ارزښت + 거리;
+        int 새위치 = شاليد_ارزښت + واټن;
         if (새위치 < 0) {
             return -22;
         }
@@ -160,14 +160,14 @@ public final class 파일서술자표 {
     }
 
     public 파일서술자표 복제() {
-        파일서술자표 결과 = new 파일서술자표(دوتنه_سېسټم);
+        파일서술자표 نتيجه = new 파일서술자표(دوتنه_سېسټم);
         for (Map.Entry<Integer, 서술자> ننوت_ارزښت : 서술자들.entrySet()) {
             ننوت_ارزښت.getValue().열린파일.참조수++;
             서술자 새서술자 = new 서술자(ننوت_ارزښت.getValue().열린파일);
             새서술자.실행시닫기 = ننوت_ارزښت.getValue().실행시닫기;
-            결과.서술자들.put(ننوت_ارزښت.getKey(), 새서술자);
+            نتيجه.서술자들.put(ننوت_ارزښت.getKey(), 새서술자);
         }
-        return 결과;
+        return نتيجه;
     }
 
     private int 빈번호(int 최소번호) {

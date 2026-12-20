@@ -30,10 +30,10 @@ def tlhola_tsela(tsela):
         raise ValueError("허용하지 않는 ngatanngwe tsela")
     if "\\" in tsela or any(ord(Letshwao_Boleng) < 32 or ord(Letshwao_Boleng) == 127 for Letshwao_Boleng in tsela):
         raise ValueError("잘못된 tsela 문자")
-    결과 = "/lib/" + tsela
-    if len(결과.encode("utf-8")) > 63 or tsela in ("한국어.py", "ngatanngwe.py"):
+    botso = "/lib/" + tsela
+    if len(botso.encode("utf-8")) > 63 or tsela in ("한국어.py", "ngatanngwe.py"):
         raise ValueError("ngatanngwe 경로가 너무 길거나 boleng_jo_bo_rulaganyeditsweng_ruri 라이브러리와 겹칩니다.")
-    return 결과
+    return botso
 
 
 class 수신흐름:
@@ -46,7 +46,7 @@ class 수신흐름:
         tshedimosetso = bytearray()
         while len(tshedimosetso) < boleele_Boleng:
             if Tsamaisotiriso.ticks_ms() - 자신.dirisa > 90000:
-                raise ValueError("ngatanngwe 중계 araba 시간 초과")
+                raise ValueError("ngatanngwe 중계 araba nako 초과")
             if not 자신.남은자료:
                 try:
                     자신.남은자료 = Tsamaisotiriso.tcp_read(자신.종단, 512)
@@ -90,7 +90,7 @@ def laisolola(요청, 접속번호):
                     raise
                 Tsamaisotiriso.sleep_ms(10)
                 if Tsamaisotiriso.ticks_ms() - dirisa > 10000:
-                    raise ValueError("ngatanngwe 요청 fudusa_Boleng 시간 초과")
+                    raise ValueError("ngatanngwe 요청 fudusa_Boleng nako 초과")
         moela_Boleng = 수신흐름(종단)
         머리 = moela_Boleng.정확히읽기(8)
         if 머리[:4] != b"JKP1":

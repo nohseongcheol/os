@@ -7,16 +7,16 @@ int jkoros_main(void) {
     if (개수 < 0 || 개수 > 16) return 126;
     /* 현재 커널의 argv는 실행 이름을 제외한다. C argv[0]은 고정 식별 이름이다. */
     인수목록[0] = "jkoros-app";
-    int 위치 = 0;
+    int kotus = 0;
     for (int 번호 = 0; 번호 < 개수; 번호++) {
         const int *원본 = (const int *)jkoros_syscall(3, 번호, 0, 0, 0, 0);
         if (!원본 || 원본[0] < 0 || 원본[0] > 127) return 126;
-        인수목록[번호 + 1] = 인수기억 + 위치;
+        인수목록[번호 + 1] = 인수기억 + kotus;
         for (int 칸 = 0; 칸 < 원본[0]; 칸++) {
-            if (위치 >= 2047) return 126;
-            인수기억[위치++] = 원본[칸 + 1];
+            if (kotus >= 2047) return 126;
+            인수기억[kotus++] = 원본[칸 + 1];
         }
-        인수기억[위치++] = 0;
+        인수기억[kotus++] = 0;
     }
     인수목록[개수 + 1] = 0;
     return main(개수 + 1, 인수목록);

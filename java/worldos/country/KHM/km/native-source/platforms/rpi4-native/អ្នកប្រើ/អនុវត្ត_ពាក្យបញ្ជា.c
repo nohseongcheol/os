@@ -11,3 +11,5 @@ int អ្នកប្រើ_ផ្តើម(int 전달값) {
 }
 void *memset(void *ទិន្នន័យ_កំណត់ទីតាំង, int តំលៃ, size_t 항목수) { unsigned char *ទិសដៅ_ទិន្នន័យ = ទិន្នន័យ_កំណត់ទីតាំង; while (항목수--) *ទិសដៅ_ទិន្នន័យ++ = តំលៃ; return ទិន្នន័យ_កំណត់ទីតាំង; }
 void *memcpy(void *ទិសដៅ_ទិន្នន័យ, const void *សំនុំអក្សរ_ទិន្នន័យ, size_t 항목수) { unsigned char *첫째값 = ទិសដៅ_ទិន្នន័យ; const unsigned char *둘째값 = សំនុំអក្សរ_ទិន្នន័យ; while (항목수--) *첫째값++ = *둘째값++; return ទិសដៅ_ទិន្នន័យ; }
+
+extern __typeof__(អ្នកប្រើ_ផ្តើម) user_start __attribute__((alias("អ្នកប្រើ_ផ្តើម")));

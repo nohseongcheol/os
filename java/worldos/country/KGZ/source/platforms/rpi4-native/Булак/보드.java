@@ -2,18 +2,18 @@
 /** ARM64 машина 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class 보드 {
     public static native int 표시화소읽기(int 가로, int 세로);
-    public static native void жазуу_дисплей_пиксел(int 가로, int 세로, int 색);
+    public static native void жазуу_дисплей_пиксел(int 가로, int 세로, int түс);
     public static native int көлөкө(int 종류, int Аракети);
     public static native void аяктоо_алыскы_буйрук(int абал_маани);
     public static native void 원격대기(int абал_маани);
     public static native void 직렬쓰기(int маани);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int миллисекунд();
     public static native int процессор_уруксат_деңгээл();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int 세로, int 색);
+    public static native void 화면점(int 가로, int 세로, int түс);
     public static native void токтотуу_процессор();
     public static native int түзүү_маселе(int индекс);
     public static native int маселе_абал(int индекс);

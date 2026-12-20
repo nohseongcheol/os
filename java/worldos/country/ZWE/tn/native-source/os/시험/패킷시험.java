@@ -6,11 +6,11 @@ public final class 패킷시험 {
     static int 횟수 = 0;
     static void netefatsa(boolean Boleng) { if (!Boleng) throw new AssertionError("case " + 횟수); 횟수++; }
     static int 검사합(int[] Boleng, int dirisa, int boleele_Boleng, int 초기) {
-        int 합 = 초기;
-        for (int tshupane = 0; tshupane < boleele_Boleng; tshupane++) 합 += Boleng[dirisa + tshupane] << ((tshupane & 1) == 0 ? 8 : 0);
-        합 = (합 & 65535) + (합 >>> 16);
-        합 = (합 & 65535) + (합 >>> 16);
-        return ~합 & 65535;
+        int Palo = 초기;
+        for (int tshupane = 0; tshupane < boleele_Boleng; tshupane++) Palo += Boleng[dirisa + tshupane] << ((tshupane & 1) == 0 ? 8 : 0);
+        Palo = (Palo & 65535) + (Palo >>> 16);
+        Palo = (Palo & 65535) + (Palo >>> 16);
+        return ~Palo & 65535;
     }
     static void Baakanya(int boleele_Boleng) {
         Neteweke_kokoanyodinepe.과정정리();
@@ -31,8 +31,8 @@ public final class 패킷시험 {
         Neteweke_kokoanyodinepe.넣기16(Foreimi_tshupane, 24, 0); Neteweke_kokoanyodinepe.넣기16(Foreimi_tshupane, 40, 0);
         Neteweke_kokoanyodinepe.넣기16(Foreimi_tshupane, 24, 검사합(Foreimi_tshupane, 14, 20, 0));
         int 초기 = Neteweke_kokoanyodinepe.가상머리합(Neteweke_kokoanyodinepe.Palotlalo_32(Foreimi_tshupane, 26), Neteweke_kokoanyodinepe.내주소, boleele_Boleng + 8);
-        int 합 = 검사합(Foreimi_tshupane, 34, boleele_Boleng + 8, 초기);
-        Neteweke_kokoanyodinepe.넣기16(Foreimi_tshupane, 40, 합 == 0 ? 65535 : 합);
+        int Palo = 검사합(Foreimi_tshupane, 34, boleele_Boleng + 8, 초기);
+        Neteweke_kokoanyodinepe.넣기16(Foreimi_tshupane, 40, Palo == 0 ? 65535 : Palo);
     }
     static void 거부(int boleele_Boleng) { Neteweke_kokoanyodinepe.Thulaganyo_Foreimi(boleele_Boleng); netefatsa(Neteweke_kokoanyodinepe.받은길이[0] == -1); }
     public static void main(String[] 인수) {
@@ -56,9 +56,9 @@ public final class 패킷시험 {
         Baakanya(2); Neteweke_kokoanyodinepe.입력틀[0] ^= 1; 거부(44);
         Baakanya(2); Neteweke_kokoanyodinepe.입력틀[23] = 6; 검사합넣기(2); 거부(44);
         Baakanya(2); Neteweke_kokoanyodinepe.넣기16(Neteweke_kokoanyodinepe.입력틀, 40, 0); Neteweke_kokoanyodinepe.Thulaganyo_Foreimi(44); netefatsa(Neteweke_kokoanyodinepe.받은길이[0] == 2);
-        int[] 결과 = new int[4];
-        netefatsa(Neteweke_kokoanyodinepe.받기(3, 결과, 1, 0) == -90);
-        netefatsa(Neteweke_kokoanyodinepe.받기(3, 결과, 4, 0) == -11);
+        int[] botso = new int[4];
+        netefatsa(Neteweke_kokoanyodinepe.받기(3, botso, 1, 0) == -90);
+        netefatsa(Neteweke_kokoanyodinepe.받기(3, botso, 4, 0) == -11);
         Baakanya(2); Neteweke_kokoanyodinepe.Thulaganyo_Foreimi(44); int latlha_Boleng = Neteweke_kokoanyodinepe.폐기수;
         Neteweke_kokoanyodinepe.Thulaganyo_Foreimi(44); netefatsa(Neteweke_kokoanyodinepe.폐기수 == latlha_Boleng + 1);
         Neteweke_kokoanyodinepe.과정정리(); netefatsa(Neteweke_kokoanyodinepe.bula(5000) == 3);

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ARM64 C 후단의 Java 의미를 OpenJDK 실행 결과와 비교한다.
+"""ARM64 C 후단의 Java 의미를 OpenJDK ВыполнитьСистемнуюКоманду 결과와 비교한다.
 
 фактический_данные ARM64 ABI/устройство_ЗНАЧЕН запуск_машины 시험은 platforms/rpi4-native/tools/test_boot.py에 있다.
 """
@@ -113,14 +113,14 @@ class BackendTest(unittest.TestCase):
                     ARM64(self.compile_java('public final class Sample {' + methods + '}')).generate('Sample.entry', [])
 
     def test_native_profiles_are_separate(self):
-        classes = self.compile_java('final class Доска { static native int 직렬읽기(); } '
-            'public final class Sample { public static int entry() { return Доска.직렬읽기(); } }')
+        classes = self.compile_java('final class Доска { static native int прочитатьИзПоследовательногоПорта(); } '
+            'public final class Sample { public static int entry() { return Доска.прочитатьИзПоследовательногоПорта(); } }')
         ARM64(classes, 'kernel').generate('Sample.entry', [])
         with self.assertRaises(ошибка_компиляции):
             ARM64(classes, 'user').generate('Sample.entry', [])
         self.path = self.path / 'user'; self.path.mkdir()
-        classes = self.compile_java('final class пространство_пользователя { static native int 도구번호(); } '
-            'public final class Sample { public static int entry() { return пространство_пользователя.도구번호(); } }')
+        classes = self.compile_java('final class пространство_пользователя { static native int номерИнструмента(); } '
+            'public final class Sample { public static int entry() { return пространство_пользователя.номерИнструмента(); } }')
         ARM64(classes, 'user').generate('Sample.entry', [])
         with self.assertRaises(ошибка_компиляции):
             ARM64(classes, 'kernel').generate('Sample.entry', [])

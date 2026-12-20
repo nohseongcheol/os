@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (اشاریہ==10) return "بند-کریں";
         return "مدد";
     }
-    static String 설명(int اشاریہ) {
+    static String وضاحت(int اشاریہ) {
         if (اشاریہ==0) return "IPv4 settings: address, netmask, gateway";
         if (اشاریہ==1) return "IPv4 interface and route tools";
         if (اشاریہ==2) return "ICMP echo and round-trip time";

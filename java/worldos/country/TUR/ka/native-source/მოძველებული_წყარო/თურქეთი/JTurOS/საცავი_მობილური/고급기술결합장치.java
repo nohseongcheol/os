@@ -34,7 +34,7 @@ public final class 고급기술결합장치 {
         System.arraycopy(쓸자료, 0, მონაცემები, სექცია_ინდექსი * სექცია_ზომის_შეცვლა, სექცია_ზომის_შეცვლა);
     }
 
-    public void 지우기() {
+    public void წაშლა() {
         if (მხოლოდ_კითხვადი_მნიშვნელობა) {
             throw new IllegalStateException("კითხვა 전용 장치입니다.");
         }

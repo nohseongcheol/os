@@ -1,4 +1,4 @@
-/* tényleges_adat 화면 메모리와 기존 C 호출 규약만 연결한다. 합성 구현은 FORRÁS/화면합성.java. */
+/* tényleges_adat képernyő 메모리와 기존 C 호출 규약만 연결한다. 합성 구현은 FORRÁS/화면합성.java. */
 #include "../명명/기계연결이름.h"
 #include "화면정보.h"
 static volatile uint32_t *화소들;
@@ -9,8 +9,8 @@ extern int 자바그림범위(int,int,int,int),자바그림범위값(int),자바
 uintptr_t 보드표시화소읽기(uintptr_t 가로,uintptr_t szektor_pozíció){
     return 화소들&&가로<화면너비&&szektor_pozíció<화면높이?화소들[szektor_pozíció*화면줄낱말수+가로]:0;
 }
-void 보드표시화소쓰기(uintptr_t 가로,uintptr_t szektor_pozíció,uintptr_t 색){
-    if(화소들&&가로<화면너비&&szektor_pozíció<화면높이)화소들[szektor_pozíció*화면줄낱말수+가로]=(uint32_t)색;
+void 보드표시화소쓰기(uintptr_t 가로,uintptr_t szektor_pozíció,uintptr_t szín){
+    if(화소들&&가로<화면너비&&szektor_pozíció<화면높이)화소들[szektor_pozíció*화면줄낱말수+가로]=(uint32_t)szín;
 }
 void fal_Előkészítés_rajz(volatile uint32_t *adat,unsigned 폭,unsigned hossz_ÉRTÉK,unsigned sorköz_ÉRTÉK){
     화소들=adat;화면너비=폭;화면높이=hossz_ÉRTÉK;화면줄낱말수=sorköz_ÉRTÉK/4;자바그림준비((int)폭,(int)hossz_ÉRTÉK);
@@ -25,6 +25,10 @@ int 보드그림범위(int *가로,int *szektor_pozíció,int *폭,int *hossz_É
 }
 int fal_START_rajz(int 가로,int szektor_pozíció,int 폭,int hossz_ÉRTÉK){return 자바그림시작(가로,szektor_pozíció,폭,hossz_ÉRTÉK);}
 void fal_Befejezés_rajz(void){자바그림마침();}
-uintptr_t fal_képpont(uintptr_t 가로,uintptr_t szektor_pozíció,uintptr_t 색){return (unsigned)자바그림화소((int)가로,(int)szektor_pozíció,(int)색);}
-void fal_téglalap_kitöltés(int 가로,int szektor_pozíció,int 폭,int hossz_ÉRTÉK,uint32_t 색){자바사각그림(가로,szektor_pozíció,폭,hossz_ÉRTÉK,(int)색);}
+uintptr_t fal_képpont(uintptr_t 가로,uintptr_t szektor_pozíció,uintptr_t szín){return (unsigned)자바그림화소((int)가로,(int)szektor_pozíció,(int)szín);}
+void fal_téglalap_kitöltés(int 가로,int szektor_pozíció,int 폭,int hossz_ÉRTÉK,uint32_t szín){자바사각그림(가로,szektor_pozíció,폭,hossz_ÉRTÉK,(int)szín);}
 void fal_mutató(int 가로,int szektor_pozíció,unsigned alakzat_ÉRTÉK){자바포인터(가로,szektor_pozíció,(int)alakzat_ÉRTÉK);}
+
+extern __typeof__(fal_képpont) board_pixel __attribute__((alias("fal_képpont")));
+extern __typeof__(보드표시화소쓰기) board_framebuffer_write __attribute__((alias("보드표시화소쓰기")));
+extern __typeof__(보드표시화소읽기) board_framebuffer_read __attribute__((alias("보드표시화소읽기")));

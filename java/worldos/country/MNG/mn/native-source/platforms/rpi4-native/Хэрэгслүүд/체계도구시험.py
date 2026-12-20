@@ -43,19 +43,19 @@ def Ажиллуулах():
                '10.0.2.2':ipSettings['GATEWAY'],'255.255.255.0':ipSettings['NETMASK']}
     def ipTestText(text):
         return re.sub(r'10\.0\.2\.(?:254|15|20|21|0|2)(?![0-9])|255\.255\.255\.0',lambda match:ipTestMap[match.group()],text)
-    출력=인수.output or 기준/'build/verification/system-tools';출력.mkdir(parents=True,exist_ok=True)
+    Хариу=인수.output or 기준/'build/verification/system-tools';Хариу.mkdir(parents=True,exist_ok=True)
     тайлан_утга_ddf2aaf3={'passed':False,'country':Тохиргоо.get('country','jkoros'),'linux_loaded':False,'kernel_sha256':hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest(),'checks':[]}
     бичих_мөр_6e8b375a=bytearray();ДАРААЛАЛ_утга=[0]
     with tempfile.TemporaryDirectory(prefix='native-system-') as 임시:
         хяналт_зам=Path(임시)/'qmp.sock'
         while True:
-            with socket.socket() as Хайх_утга:Хайх_утга.bind(('127.0.0.1',0));접속번호=Хайх_утга.getsockname()[1]
-            if not 50000<=접속번호<=50007:break
-        with 다리형(접속번호,авах=True,게스트주소=ipTestText('10.0.2.20'),хост_хаяг='127.0.0.2') as 다리:
+            with socket.socket() as Хайх_утга:Хайх_утга.bind(('127.0.0.1',0));Портын_дугаар=Хайх_утга.getsockname()[1]
+            if not 50000<=Портын_дугаар<=50007:break
+        with 다리형(Портын_дугаар,авах=True,게스트주소=ipTestText('10.0.2.20'),хост_хаяг='127.0.0.2') as 다리:
             үйл_явц_утга=subprocess.Popen(Тушаал()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(хяналт_зам)]+다리.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             сонгох_зүйл=selectors.DefaultSelector();сонгох_зүйл.register(үйл_явц_утга.stdout,selectors.EVENT_READ)
-            def 받기(үзүүлэх_утга,Ажиллуулах=0,제한=45):
-                끝=time.monotonic()+제한
+            def 받기(үзүүлэх_утга,Ажиллуулах=0,Хязгаарлалт=45):
+                끝=time.monotonic()+Хязгаарлалт
                 while үзүүлэх_утга not in бичих_мөр_6e8b375a[Ажиллуулах:]:
                     if time.monotonic()>끝 or үйл_явц_утга.poll() is not None:raise AssertionError('Missing '+repr(үзүүлэх_утга)+'\n'+бичих_мөр_6e8b375a[Ажиллуулах:].decode('utf-8','replace'))
                     for түлхүүр_утга,_ in сонгох_зүйл.select(.1):
@@ -98,7 +98,7 @@ def Ажиллуулах():
                     шалгах(нэр_утга['netstat'],'10.0.2.20:21','LISTEN');шалгах('ss','LISTEN')
                     шалгах('ipconfig set 10.0.2.21 255.255.255.0 10.0.2.2','Алдаа -16')
                     with ftplib.FTP() as клиент_утга:
-                        клиент_утга.connect('127.0.0.2',접속번호,timeout=20);клиент_утга.login();өгөгдөл=b'Network address was changed in the guest.\n'
+                        клиент_утга.connect('127.0.0.2',Портын_дугаар,timeout=20);клиент_утга.login();өгөгдөл=b'Network address was changed in the guest.\n'
                         клиент_утга.storbinary('STOR net-state.txt',io.BytesIO(өгөгдөл));받은자료=bytearray();клиент_утга.retrbinary('RETR net-state.txt',받은자료.extend);assert 받은자료==өгөгдөл;клиент_утга.delete('net-state.txt')
                     шалгах('ftpd stop','FTP stopped');шалгах('ipconfig set 10.0.2.15 255.255.255.0 10.0.2.2','inet 10.0.2.15')
                     тайлан_утга_ddf2aaf3['checks'].append('IPv4 validation, real address/link/route changes, ICMP success/timeout, FTP after IP change, socket table')
@@ -137,7 +137,7 @@ def Ажиллуулах():
                 if үйл_явц_утга.poll() is None:os.killpg(үйл_явц_утга.pid,signal.SIGTERM)
                 try:үйл_явц_утга.wait(timeout=10)
                 except subprocess.TimeoutExpired:үйл_явц_утга.kill();үйл_явц_утга.wait()
-                сонгох_зүйл.close();(출력/'serial.log').write_bytes(бичих_мөр_6e8b375a);(출력/'report.json').write_text(json.dumps(тайлан_утга_ddf2aaf3,ensure_ascii=False,indent=2)+'\n')
+                сонгох_зүйл.close();(Хариу/'serial.log').write_bytes(бичих_мөр_6e8b375a);(Хариу/'report.json').write_text(json.dumps(тайлан_утга_ddf2aaf3,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({түлхүүр_утга:утга for түлхүүр_утга,утга in тайлан_утга_ddf2aaf3.items() if түлхүүр_утга!='network_trace'},ensure_ascii=False),flush=True)
 
 

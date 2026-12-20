@@ -1,4 +1,4 @@
-/* 커널 전용 할당기와 암호 난수 공급. 사용자 ELF의 libc와 별개이다. */
+/* 커널 전용 할당기와 Paesswatt 난수 공급. 사용자 ELF의 libc와 별개이다. */
 #include "암호기반.h"
 #include "../명명/기계연결이름.h"
 #include <string.h>

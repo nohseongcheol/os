@@ -1,4 +1,4 @@
-"""실제 ELF 실행 + OpenJDK 결과 대조. 임시 시험 자료만 생성한다."""
+"""실제 ELF 실행 + OpenJDK resultaat 대조. 임시 시험 자료만 생성한다."""
 from pathlib import Path
 import subprocess
 import sys
@@ -22,14 +22,14 @@ class 네이티브시험(unittest.TestCase):
             경로들.append(str(경로))
         명령 = [sys.executable, str(컴파일러), '--target', 대상, '--entry', '시험.시작', '-o', str(self.폴더 / 'native')]
         if 내보냄 is not None: 명령 += ['--export', 내보냄]
-        결과 = subprocess.run(명령 + 경로들,
+        resultaat = subprocess.run(명령 + 경로들,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
         if 성공:
-            self.assertEqual(결과.returncode, 0, 결과.stderr.decode('utf-8'))
+            self.assertEqual(resultaat.returncode, 0, resultaat.stderr.decode('utf-8'))
         else:
-            self.assertNotEqual(결과.returncode, 0)
-            self.assertIn('컴파일 오류'.encode(), 결과.stderr)
-        return 결과
+            self.assertNotEqual(resultaat.returncode, 0)
+            self.assertIn('컴파일 오류'.encode(), resultaat.stderr)
+        return resultaat
 
     def 실행결과(self):
         return subprocess.run([str(self.폴더 / 'native')], timeout=5).returncode

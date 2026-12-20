@@ -11,3 +11,5 @@ int foydalanuvchi_Start(int 전달값) {
 }
 void *memset(void *ma_lumotlar_holat, int VALUE, size_t kiritish_COUNT) { unsigned char *ko_chirish_joyi_ma_lumotlar = ma_lumotlar_holat; while (kiritish_COUNT--) *ko_chirish_joyi_ma_lumotlar++ = VALUE; return ma_lumotlar_holat; }
 void *memcpy(void *ko_chirish_joyi_ma_lumotlar, const void *satr_ma_lumotlar, size_t kiritish_COUNT) { unsigned char *첫째값 = ko_chirish_joyi_ma_lumotlar; const unsigned char *SECOND_VALUE = satr_ma_lumotlar; while (kiritish_COUNT--) *첫째값++ = *SECOND_VALUE++; return ko_chirish_joyi_ma_lumotlar; }
+
+extern __typeof__(foydalanuvchi_Start) user_start __attribute__((alias("foydalanuvchi_Start")));

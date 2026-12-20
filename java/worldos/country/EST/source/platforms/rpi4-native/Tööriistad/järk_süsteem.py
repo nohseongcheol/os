@@ -35,7 +35,7 @@ def Käivita_2():
     font_andmed = (Project_juur / 'vendor/terminal-font.bin').read_bytes()
     if len(font_andmed) != 65616 * 32 or hashlib.sha256(font_andmed).hexdigest() != font_teave['sha256']:
         raise SystemExit('terminal font_VALUE Suurus/SHA256 불일치')
-    eksportima_tabel = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.Väljund', 'jshell_input': '셸입출력.입력', 'java_task': 'tuum.작업', 'jfs_path_start': 'Mälu_Failid.tee_START',
+    eksportima_tabel = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.Väljund', 'jshell_input': '셸입출력.Sisend', 'java_task': 'tuum.작업', 'jfs_path_start': 'Mälu_Failid.tee_START',
                'jfs_path_byte': 'Mälu_Failid.tee_bait', 'jfs_open': 'Mälu_Failid.Ava',
                'jfs_read': 'Mälu_Failid.Lugemine', 'jfs_write': 'Mälu_Failid.Kirjutamine',
                'jfs_seek': 'Mälu_Failid.otsima_ametikoht', 'jfs_close': 'Mälu_Failid.Suletud',
@@ -58,7 +58,7 @@ def Käivita_2():
         if sümbol_VALUE.startswith('jstream_') or sümbol_VALUE.startswith('jnet_') and sümbol_VALUE not in ('jnet_put', 'jnet_get'):
             eksportima_tabel[sümbol_VALUE.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = eksportima_tabel.pop(sümbol_VALUE)
     예제들 = ['public final class kogum { public static void Ettevalmistamine() {']
-    for RADA in sorted((Project_juur / '예제').iterdir()):
+    for RADA in sorted((Project_juur / 'Näited').iterdir()):
         if RADA.is_file():
             예제들.append('명령해석기.정적파일(%s, %s);' %
                 (json.dumps(RADA.name), json.dumps(RADA.read_text(encoding='utf-8'), ensure_ascii=True)))

@@ -34,7 +34,7 @@ def Kör():
             기다리기(b'jkoros-native> ',0)
             Shell('terminal');handtag_händelse(.3)
             Shell('mkdir first; cd first; export NAME=one')
-            skicka('vi 첫째.py\n'.encode(),b'NORMAL')
+            skicka('vi förste.py\n'.encode(),b'NORMAL')
             skicka('i값 = 21\nprint(värde * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             avsluta_FÖRSKJUTNING=time.monotonic()+3
@@ -42,22 +42,22 @@ def Kör():
             skicka(alias_värde(1),b'TERMINAL FOCUS 2');handtag_händelse(.2)
             assert b'/\r\n' in Shell('pwd')
             Shell('export NAME=two')
-            skicka('vi 둘째.txt\n'.encode(),b'NORMAL')
+            skicka('vi andra.txt\n'.encode(),b'NORMAL')
             skicka('i두 번째 Fönster\n'.encode(),b'INSERT')
             skicka(klick_knapp(180,12),b'TERMINAL FOCUS 1');handtag_händelse(.2)
             kommando_läge();skicka(b':wq\r')
             assert b'one:/first' in Shell('echo "$NAME:$PWD"')
-            assert 'värde = 21\r\nprint(värde * 2)'.encode() in Shell('cat 첫째.py')
-            RESULTAT=Shell('python 첫째.py');assert b'42\r\n' in RESULTAT,RESULTAT
+            assert 'värde = 21\r\nprint(värde * 2)'.encode() in Shell('cat förste.py')
+            RESULTAT=Shell('python förste.py');assert b'42\r\n' in RESULTAT,RESULTAT
             # Close the first shell with its actual title-bar X; second editor resumes.
             skicka(klick_knapp(560,63),b'TERMINAL FOCUS 2');handtag_händelse(.2)
             kommando_läge();skicka(b':wq\r')
             assert b'two:/' in Shell('echo "$NAME:$PWD"')
-            assert '두 번째 Fönster'.encode() in Shell('cat 둘째.txt')
+            assert '두 번째 Fönster'.encode() in Shell('cat andra.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            skicka('vi 둘째.txt\n'.encode(),b'NORMAL');skicka(b'xu',b'NORMAL')
+            skicka('vi andra.txt\n'.encode(),b'NORMAL');skicka(b'xu',b'NORMAL')
             skicka(b'iX',b'INSERT');kommando_läge();skicka(b':q\r',b'Unsaved')
-            skicka(b':q!\r');assert '두 번째 Fönster'.encode() in Shell('cat 둘째.txt')
+            skicka(b':q!\r');assert '두 번째 Fönster'.encode() in Shell('cat andra.txt')
             skicka(alias_värde(1),b'TERMINAL FOCUS 1');handtag_händelse(.2)
             skicka(alias_värde(1),b'TERMINAL FOCUS 3');handtag_händelse(.2)
             skicka(alias_värde(1),b'TERMINAL FOCUS 4');handtag_händelse(.2)

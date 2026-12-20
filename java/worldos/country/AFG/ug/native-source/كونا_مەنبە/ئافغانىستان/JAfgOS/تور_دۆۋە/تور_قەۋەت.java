@@ -16,8 +16,8 @@ public final class تور_قەۋەت {
     private final Map<Integer, 자료처리기> 사용자자료단위처리기 = new HashMap<Integer, 자료처리기>();
     private final Map<Integer, 자료처리기> 전송제어처리기 = new HashMap<Integer, 자료처리기>();
 
-    public void تىزىملىتىش_ئىسېرنېت(int 종류, 자료처리기 처리기) {
-        이더넷처리기.put(Integer.valueOf(종류 & 0xffff), 처리기);
+    public void تىزىملىتىش_ئىسېرنېت(int تۈر, 자료처리기 처리기) {
+        이더넷처리기.put(Integer.valueOf(تۈر & 0xffff), 처리기);
     }
 
     public void تىزىملىتىش_ئىنتېرنېت_كېلىشىمى(int خىزمەت_قىممىتى, 자료처리기 처리기) {
@@ -36,13 +36,13 @@ public final class تور_قەۋەت {
         if (!تور_قوراللار.이더넷틀인가(رامكا_ئىندېكس)) {
             return false;
         }
-        int 종류 = تور_قوراللار.이더넷상위규약(رامكا_ئىندېكس);
-        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(종류));
+        int تۈر = تور_قوراللار.이더넷상위규약(رامكا_ئىندېكس);
+        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(تۈر));
         if (직접처리기 != null) {
             직접처리기.جەريان_قىممىتى_كىرگۈزۈش(رامكا_ئىندېكس, 14, رامكا_ئىندېكس.length - 14);
             return true;
         }
-        return 종류 == 0x0800 && 상호통신망받기(رامكا_ئىندېكس, 14);
+        return تۈر == 0x0800 && 상호통신망받기(رامكا_ئىندېكس, 14);
     }
 
     private boolean 상호통신망받기(byte[] مەلۇمات, int ئىجرا_قىل_2) {

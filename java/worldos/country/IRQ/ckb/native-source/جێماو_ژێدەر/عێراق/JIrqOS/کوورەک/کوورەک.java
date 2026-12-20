@@ -3,7 +3,7 @@ package عێراق.JIrqOS.کوورەک;
 
 import عێراق.JIrqOS.기억공간.بیرگە_بەڕێوەبەر;
 import عێراق.JIrqOS.기억공간.لاپەڕە_بەڕێوەبەر;
-import عێراق.JIrqOS.입력.입력관리자;
+import عێراق.JIrqOS.تێخستە.입력관리자;
 import عێراق.JIrqOS.작업.پرۆسە_نرخ;
 import عێراق.JIrqOS.작업.배정기;
 import عێراق.JIrqOS.체계호출.체계호출;

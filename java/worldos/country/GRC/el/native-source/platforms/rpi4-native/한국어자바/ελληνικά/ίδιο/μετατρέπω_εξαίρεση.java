@@ -6,10 +6,10 @@ final class μετατρέπω_εξαίρεση {
     private μετατρέπω_εξαίρεση() {}
     public static είσοδος_έξοδος_εξαίρεση είσοδος_έξοδος(java.io.IOException ΣΦΑΛΜΑ) {
         if (ΣΦΑΛΜΑ instanceof είσοδος_έξοδος_εξαίρεση) return (είσοδος_έξοδος_εξαίρεση)ΣΦΑΛΜΑ;
-        if (ΣΦΑΛΜΑ instanceof java.net.SocketTimeoutException) return new περίμενε_ΤΕΛΟΣ_ΧΡΟΝΟΥ_εξαίρεση("통신 대기시간을 넘었습니다.");
-        if (ΣΦΑΛΜΑ instanceof java.net.UnknownHostException) return new διεύθυνση_Αναζήτηση_εξαίρεση("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
-        if (ΣΦΑΛΜΑ instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 στήλη_τιμή 수 없습니다.");
-        if (ΣΦΑΛΜΑ instanceof java.net.SocketException) return new 통신예외("통신 Σύνδεση 작업 αποτυχία_τιμή: " + ΣΦΑΛΜΑ.getMessage());
+        if (ΣΦΑΛΜΑ instanceof java.net.SocketTimeoutException) return new περίμενε_ΤΕΛΟΣ_ΧΡΟΝΟΥ_εξαίρεση("συνεννόηση 대기시간을 넘었습니다.");
+        if (ΣΦΑΛΜΑ instanceof java.net.UnknownHostException) return new διεύθυνση_Αναζήτηση_εξαίρεση("주소를 확인할 αριθμός 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
+        if (ΣΦΑΛΜΑ instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 στήλη_τιμή αριθμός 없습니다.");
+        if (ΣΦΑΛΜΑ instanceof java.net.SocketException) return new 통신예외("συνεννόηση Σύνδεση 작업 αποτυχία_τιμή: " + ΣΦΑΛΜΑ.getMessage());
         return new είσοδος_έξοδος_εξαίρεση("είσοδος_έξοδος 작업 αποτυχία_τιμή: " + ΣΦΑΛΜΑ.getMessage());
     }
     public static RuntimeException εκτελώ_εντολή(RuntimeException ΣΦΑΛΜΑ) {

@@ -19,14 +19,14 @@ def క్రియేట్_రిమోట్(ప్రొజెక్ట్_�
     원본들 += [సురక్షితం_షెల్ / (పేరు + '.c') for పేరు in (
         'ecc_weierstrass', 'cipher_builtin_aes', 'cipher_builtin_arc4', 'cipher_builtin_chachapoly',
         'mac_builtin', 'compress_none', 'cipher_none', 'mac_none', 'sign_none', 'key_none')]
-    인수 = అమరికలు + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
+    వాదనలు = అమరికలు + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', ప్రొజెక్ట్_మూలం / 'రిమోట్_మూల్యం', '-I', అవుట్పుట్, '-I', సురక్షితం_షెల్,
                     '-I', అనుమతిపదం_మూల్యం / 'inc', '-I', అనుమతిపదం_మూల్యం / 'src', '-isystem', '/usr/include/newlib']
-    def 묶기(పేరు, పథం_జాబితా, 접두):
+    def 묶기(పేరు, పథం_జాబితా, ఉపసర్గ):
         목적들 = []
         for పాత్ in పథం_జాబితా:
-            గమ్యం_మూల్యం = అవుట్పుట్ / (접두 + పాత్.stem + '.o')
-            అమలు_చేయి_ఆదేశం([번역기] + 인수 + ['-c', పాత్, '-o', గమ్యం_మూల్యం])
+            గమ్యం_మూల్యం = అవుట్పుట్ / (ఉపసర్గ + పాత్.stem + '.o')
+            అమలు_చేయి_ఆదేశం([번역기] + వాదనలు + ['-c', పాత్, '-o', గమ్యం_మూల్యం])
             목적들.append(గమ్యం_మూల్యం)
         with tempfile.TemporaryDirectory(dir=str(అవుట్పుట్)) as 임시:
             సమూహం_మూల్యం = Path(임시) / పేరు

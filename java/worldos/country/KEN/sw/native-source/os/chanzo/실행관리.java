@@ -58,12 +58,12 @@ public final class 실행관리 {
         if (개수 == 0 || 개수 > 16 || 표위치 < 52 || 표위치 > urefu_thamani - 개수 * 32) return -8;
         boolean 실행가능 = false;
         for (int kielezo = 0; kielezo < 개수; kielezo++) {
-            int 표 = faili + 표위치 + kielezo * 32;
-            int 종류 = 수(표);
+            int meza = faili + 표위치 + kielezo * 32;
+            int 종류 = 수(meza);
             if (종류 == 2 || 종류 == 3) return -8; // 동적 UNGANISHA/kichanganuzi_48ee4b1b 미지원
             if (종류 != 1) continue;
-            int 위치 = 수(표 + 4), anwani = 수(표 + 8), faili_panga_ukubwa = 수(표 + 16), kumbukumbu_panga_ukubwa = 수(표 + 20);
-            int pangilia_thamani = 수(표 + 28);
+            int 위치 = 수(meza + 4), anwani = 수(meza + 8), faili_panga_ukubwa = 수(meza + 16), kumbukumbu_panga_ukubwa = 수(meza + 20);
+            int pangilia_thamani = 수(meza + 28);
             if (anwani < Anza_mtumiaji_programu || anwani >= picha_tamatia_anwani || kumbukumbu_panga_ukubwa < 0 || kumbukumbu_panga_ukubwa > picha_tamatia_anwani - anwani
                 || faili_panga_ukubwa < 0 || faili_panga_ukubwa > kumbukumbu_panga_ukubwa || 위치 < 0 || (faili_panga_ukubwa > 0 && 위치 > urefu_thamani - faili_panga_ukubwa)
                 || (pangilia_thamani != 0 && (pangilia_thamani < 0 || (pangilia_thamani & (pangilia_thamani - 1)) != 0
@@ -73,7 +73,7 @@ public final class 실행관리 {
                 if (수(이전) == 1 && kumbukumbu_panga_ukubwa > 0 && 수(이전 + 20) > 0
                     && anwani < 수(이전 + 8) + 수(이전 + 20) && 수(이전 + 8) < anwani + kumbukumbu_panga_ukubwa) return -8;
             }
-            if ((수(표 + 24) & 1) != 0 && ingizo_pointi_thamani >= anwani && ingizo_pointi_thamani - anwani < faili_panga_ukubwa) 실행가능 = true;
+            if ((수(meza + 24) & 1) != 0 && ingizo_pointi_thamani >= anwani && ingizo_pointi_thamani - anwani < faili_panga_ukubwa) 실행가능 = true;
         }
         return 실행가능 ? ingizo_pointi_thamani : -8;
     }
@@ -92,9 +92,9 @@ public final class 실행관리 {
         kifaa_thamani.mtumiaji_ondoa_YAL();
         int 표위치 = 수(faili + 28), 개수 = 짧은수(faili + 44);
         for (int kielezo = 0; kielezo < 개수; kielezo++) {
-            int 표 = faili + 표위치 + kielezo * 32;
-            if (수(표) != 1) continue;
-            int 원본 = faili + 수(표 + 4), fikio_thamani = 수(표 + 8), faili_panga_ukubwa = 수(표 + 16);
+            int meza = faili + 표위치 + kielezo * 32;
+            if (수(meza) != 1) continue;
+            int 원본 = faili + 수(meza + 4), fikio_thamani = 수(meza + 8), faili_panga_ukubwa = 수(meza + 16);
             for (int baiti_thamani = 0; baiti_thamani < faili_panga_ukubwa; baiti_thamani++) kifaa_thamani.andika_kumbukumbu(fikio_thamani + baiti_thamani, kifaa_thamani.기억읽기(원본 + baiti_thamani));
         }
         인수수 = 0;
@@ -112,9 +112,9 @@ public final class 실행관리 {
         }
         Mtandao_Mpororo.Safi_Mchakato();
         파일서술자관리.Anza_Mchakato();
-        int 결과 = kifaa_thamani.endesha_mtumiaji_programu(ingizo_pointi_thamani, mtumiaji_tamatia - 16);
+        int tokeo = kifaa_thamani.endesha_mtumiaji_programu(ingizo_pointi_thamani, mtumiaji_tamatia - 16);
         파일서술자관리.Safi_Mchakato();
         Mtandao_Mpororo.Safi_Mchakato();
-        return 결과;
+        return tokeo;
     }
 }

@@ -4,6 +4,6 @@ package 한국어.자체;
 /** 한국어로 선언·던지기·잡기를 할 수 있는 빈참조예외. */
 public class 빈참조예외 extends java.lang.NullPointerException {
     public 빈참조예외() { super(); }
-    public 빈참조예외(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public 빈참조예외(String Ebpeisāsenis) { super(Ebpeisāsenis); }
+    public String Ebpeisāsenis() { return getMessage(); }
 }

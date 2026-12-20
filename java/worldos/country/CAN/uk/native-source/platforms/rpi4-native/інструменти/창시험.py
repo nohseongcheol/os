@@ -34,7 +34,7 @@ def запустити():
             기다리기(b'jkoros-native> ',0)
             оболонка('terminal');маркер_подія(.3)
             оболонка('mkdir first; cd first; export NAME=one')
-            надсилати('vi 첫째.py\n'.encode(),b'NORMAL')
+            надсилати('vi перший.py\n'.encode(),b'NORMAL')
             надсилати('i값 = 21\nprint(значення * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             завершити_виклик_Зміщена_копія=time.monotonic()+3
@@ -42,22 +42,22 @@ def запустити():
             надсилати(ярлик_значення(1),b'TERMINAL FOCUS 2');маркер_подія(.2)
             assert b'/\r\n' in оболонка('pwd')
             оболонка('export NAME=two')
-            надсилати('vi 둘째.txt\n'.encode(),b'NORMAL')
+            надсилати('vi другий.txt\n'.encode(),b'NORMAL')
             надсилати('i두 번째 Вікно\n'.encode(),b'INSERT')
             надсилати(клік_кнопка(180,12),b'TERMINAL FOCUS 1');маркер_подія(.2)
             команда_режим();надсилати(b':wq\r')
             assert b'one:/first' in оболонка('echo "$NAME:$PWD"')
-            assert 'значення = 21\r\nprint(значення * 2)'.encode() in оболонка('cat 첫째.py')
-            результат=оболонка('python 첫째.py');assert b'42\r\n' in результат,результат
+            assert 'значення = 21\r\nprint(значення * 2)'.encode() in оболонка('cat перший.py')
+            результат=оболонка('python перший.py');assert b'42\r\n' in результат,результат
             # Close the first shell with its actual title-bar X; second editor resumes.
             надсилати(клік_кнопка(560,63),b'TERMINAL FOCUS 2');маркер_подія(.2)
             команда_режим();надсилати(b':wq\r')
             assert b'two:/' in оболонка('echo "$NAME:$PWD"')
-            assert '두 번째 Вікно'.encode() in оболонка('cat 둘째.txt')
+            assert '두 번째 Вікно'.encode() in оболонка('cat другий.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            надсилати('vi 둘째.txt\n'.encode(),b'NORMAL');надсилати(b'xu',b'NORMAL')
+            надсилати('vi другий.txt\n'.encode(),b'NORMAL');надсилати(b'xu',b'NORMAL')
             надсилати(b'iX',b'INSERT');команда_режим();надсилати(b':q\r',b'Unsaved')
-            надсилати(b':q!\r');assert '두 번째 Вікно'.encode() in оболонка('cat 둘째.txt')
+            надсилати(b':q!\r');assert '두 번째 Вікно'.encode() in оболонка('cat другий.txt')
             надсилати(ярлик_значення(1),b'TERMINAL FOCUS 1');маркер_подія(.2)
             надсилати(ярлик_значення(1),b'TERMINAL FOCUS 3');маркер_подія(.2)
             надсилати(ярлик_значення(1),b'TERMINAL FOCUS 4');маркер_подія(.2)

@@ -16,7 +16,7 @@ import time
 
 
 class ବାସ୍ତବ_ମେସିନ୍:
-    def __init__(self, ପଥ, 종류='elf', ନେଟ୍_ୱାର୍କ୍_ମୂଲ୍ୟ=True, 저장매체=None):
+    def __init__(self, ପଥ, ଲେଖ='elf', ନେଟ୍_ୱାର୍କ୍_ମୂଲ୍ୟ=True, 저장매체=None):
         self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
         ଡିରେକ୍ଟୋରୀ_ମୂଲ୍ୟ = Path(self.임시.name)
         self.ଲଗ୍_ଧାଡ଼ି = bytearray()
@@ -27,7 +27,7 @@ class ବାସ୍ତବ_ମେସିନ୍:
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(ମନିଟର୍_ପଥ) + ',server,nowait']
         ନିର୍ଦ୍ଦେଶ += ['-netdev', 'user,id=net0', '-device', 'rtl8139,netdev=net0'] if ନେଟ୍_ୱାର୍କ୍_ମୂଲ୍ୟ else ['-net', 'none']
-        ନିର୍ଦ୍ଦେଶ += ['-kernel', str(ପଥ)] if 종류 == 'elf' else ['-cdrom', str(ପଥ), '-boot', 'd']
+        ନିର୍ଦ୍ଦେଶ += ['-kernel', str(ପଥ)] if ଲେଖ == 'elf' else ['-cdrom', str(ପଥ), '-boot', 'd']
         if 저장매체 is not None:
             ନିର୍ଦ୍ଦେଶ += ['-drive', 'file=' + str(저장매체) + ',format=raw,if=ide,index=0']
         self.ପ୍ରୋସେସ୍_ମୂଲ୍ୟ = subprocess.Popen(ନିର୍ଦ୍ଦେଶ, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -184,8 +184,8 @@ def ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ():
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            ମେସିନ୍ = ବାସ୍ତବ_ମେସିନ୍(ଅବସ୍ଥାନ / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+        for ଲେଖ in ('elf', 'iso'):
+            ମେସିନ୍ = ବାସ୍ତବ_ମେସିନ୍(ଅବସ୍ଥାନ / ('build/kernel.elf' if ଲେଖ == 'elf' else 'build/kernel.iso'), ଲେଖ)
             try:
                 ମେସିନ୍.ନିର୍ଦ୍ଦେଶ('apps', ['hello', 'udp', 'netcheck', 'stress'])
                 ମେସିନ୍.ନିର୍ଦ୍ଦେଶ('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
@@ -198,8 +198,8 @@ def ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ():
                 ମେସିନ୍.ନିର୍ଦ୍ଦେଶ('run stress {}'.format(ପୋର୍ଟ_ମୂଲ୍ୟ), ['UDP STRESS PASS', 'Exit: 0'])
                 ମେସିନ୍.ନିର୍ଦ୍ଦେଶ('run udp 10.0.2.2 {} drop-me'.format(ପୋର୍ଟ_ମୂଲ୍ୟ), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 ମେସିନ୍.ନିର୍ଦ୍ଦେଶ('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                ମାପ[종류] = ମେସିନ୍.ଲଗ୍_ଧାଡ଼ି.decode('utf-8', 'replace')
-                print('PASS: {} ଉପଭୋକ୍ତା ELF/ring 3/인수/UDP ଆୟୋଜକ 왕복/ସମୟ_ମୂଲ୍ୟ 초과/ଖୋଳ 복귀'.format(종류), flush=True)
+                ମାପ[ଲେଖ] = ମେସିନ୍.ଲଗ୍_ଧାଡ଼ି.decode('utf-8', 'replace')
+                print('PASS: {} ଉପଭୋକ୍ତା ELF/ring 3/ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ/UDP ଆୟୋଜକ 왕복/ସମୟ_ମୂଲ୍ୟ 초과/ଖୋଳ 복귀'.format(ଲେଖ), flush=True)
             finally:
                 try: ମେସିନ୍.ନିର୍ଦ୍ଦେଶ('net', [])
                 except Exception: pass

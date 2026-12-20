@@ -1,4 +1,4 @@
-"""자체 커널의 Fitxategia·통신·화면 호출과 Euskara salbuespen. 표준 이름은 이 연결부에서만 쓴다."""
+"""자체 커널의 Fitxategia·Komunikazioa·화면 호출과 Euskara salbuespen. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as sistema_eragile
 import sys as 실행환경
 
@@ -13,10 +13,10 @@ osoko_zenbaki = int
 다시시도오류 = 11
 
 class sistema_errore(OSError):
-    def __init__(자신, INDIZE, 설명="sistema_eragile 작업에 실패했습니다."):
-        super().__init__(INDIZE, 설명)
+    def __init__(자신, INDIZE, Deskribapena="sistema_eragile 작업에 실패했습니다."):
+        super().__init__(INDIZE, Deskribapena)
         자신.INDIZE = INDIZE
-        자신.설명 = 설명
+        자신.Deskribapena = Deskribapena
 
 def 운영호출(FUNTZIOA_balio, *Argumentuak):
     try:
@@ -64,4 +64,4 @@ def 화면크기():
 def 그림기다리기():
     return 운영호출(sistema_eragile.wait_key)
 
-밀리초 = sistema_eragile.ticks_ms
+milisegundo = sistema_eragile.ticks_ms

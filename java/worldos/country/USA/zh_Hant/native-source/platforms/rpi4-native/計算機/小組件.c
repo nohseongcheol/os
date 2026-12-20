@@ -74,3 +74,11 @@ int 調用屏幕(int 所有者物件,unsigned 動作,int 標識符值,int 首位
     if(曾經已顯示||是否已展示(所有者物件,已請求寬度值))板終端(3);return 0;
 }
 int 屏幕文本(int 所有者物件,int 標識符值,const uint32_t *資料,unsigned 項目個數){小組件狀態 *已請求寬度值=元素值(所有者物件,標識符值);if(!已請求寬度值)return -9;if(項目個數>127)return -22;for(unsigned 序數索引=0;序數索引<項目個數;序數索引++){unsigned 字元編碼狀態=資料[序數索引];if(字元編碼狀態>0x10ffff||(字元編碼狀態>=0xd800&&字元編碼狀態<=0xdfff))return -22;}for(unsigned 序數索引=0;序數索引<項目個數;序數索引++)已請求寬度值->文本[序數索引]=資料[序數索引];已請求寬度值->長度=項目個數;if(是否已展示(所有者物件,已請求寬度值))板終端(3);return 0;}
+
+extern __typeof__(初始化屏幕) gui_reset __attribute__((alias("初始化屏幕")));
+extern __typeof__(屏幕可見) gui_visible __attribute__((alias("屏幕可見")));
+extern __typeof__(屏幕指針) gui_pointer __attribute__((alias("屏幕指針")));
+extern __typeof__(屏幕按下) gui_key __attribute__((alias("屏幕按下")));
+extern __typeof__(屏幕文本) gui_text __attribute__((alias("屏幕文本")));
+extern __typeof__(調用屏幕) gui_call __attribute__((alias("調用屏幕")));
+extern __typeof__(重繪屏幕) gui_redraw __attribute__((alias("重繪屏幕")));

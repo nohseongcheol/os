@@ -9,7 +9,7 @@ import subprocess
 teilgean_fréamh = Path(__file__).resolve().parents[1]
 
 def Rith_2():
-    foinse_Comhaid = ['시험/화면갱신.c', 'meaisín/화면그림.c', 'meaisín/Teirminéal.c', 'meaisín/giuirléid.c']
+    foinse_Comhaid = ['Tástálacha/화면갱신.c', 'meaisín/화면그림.c', 'meaisín/Teirminéal.c', 'meaisín/giuirléid.c']
     검증원문들 = foinse_Comhaid + ['FOINSE/화면합성.java', 'FOINSE/clár.java', '../../compiler/자바도구/기계어미리번역.java']
     sprioc_VALUE = teilgean_fréamh/'build/verification/redraw'; sprioc_VALUE.mkdir(parents=True, exist_ok=True)
     LOG_ró = {'passed': False, 'test_environment': 'host CPU, Java AOT framebuffer composition and native terminal/widgets with memory framebuffer',

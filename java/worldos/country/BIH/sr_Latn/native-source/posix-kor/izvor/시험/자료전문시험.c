@@ -21,11 +21,11 @@ int main(int 인수개수, char **argument_Lista) {
     verifikovati(povezati_adresa(učesnik_VALUE, (struct sockaddr *)&lokalni_skup, sizeof lokalni_skup) == 0);
     verifikovati(통신주소읽기(učesnik_VALUE, (struct sockaddr *)&lokalni_skup, &길이) == 0 && ntohs(lokalni_skup.sin_port) >= 49152);
     verifikovati(povezati_adresa(učesnik_VALUE, (struct sockaddr *)&lokalni_skup, sizeof lokalni_skup) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    verifikovati(bind(둘째, (struct sockaddr *)&lokalni_skup, sizeof lokalni_skup) == -1 && errno == EADDRINUSE);
-    verifikovati(close(둘째) == 0);
-    둘째 = dup(učesnik_VALUE);
-    verifikovati(close(učesnik_VALUE) == 0); učesnik_VALUE = 둘째;
+    int drugi = socket(AF_INET, SOCK_DGRAM, 0);
+    verifikovati(bind(drugi, (struct sockaddr *)&lokalni_skup, sizeof lokalni_skup) == -1 && errno == EADDRINUSE);
+    verifikovati(close(drugi) == 0);
+    drugi = dup(učesnik_VALUE);
+    verifikovati(close(učesnik_VALUE) == 0); učesnik_VALUE = drugi;
     ravnopravni_uređaj_VALUE.sin_family = AF_INET; ravnopravni_uređaj_VALUE.sin_port = 망차례짧은수(broj_porta);
     verifikovati(raščlaniti_ID_mreže(AF_INET, "10.0.2.2", &ravnopravni_uređaj_VALUE.sin_addr) == 1);
     struct timeval čekaj_VALUE = {0, 200000};

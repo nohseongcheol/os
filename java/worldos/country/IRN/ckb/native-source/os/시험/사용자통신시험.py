@@ -12,7 +12,7 @@ import tempfile
 import threading
 import time
 
-위치 = Path(__file__).resolve().parents[1]
+شوێن = Path(__file__).resolve().parents[1]
 
 
 class مەجازی_مەکینه:
@@ -63,11 +63,11 @@ class مەجازی_مەکینه:
     def فەرمان(self, رست_نرخ, 기대):
         ڕادان = len(self.تۆمار_ڕزن)
         self.직렬.sendall((رست_نرخ + '\n').encode())
-        결과 = self.چاوەڕوان_کردن_دۆخ('jkoros> ', ڕادان)
+        ئەنجام = self.چاوەڕوان_کردن_دۆخ('jkoros> ', ڕادان)
         for 문구 in 기대:
-            assert 문구 in 결과, (رست_نرخ, 문구, 결과)
-        assert 'PANIC' not in 결과, 결과
-        return 결과
+            assert 문구 in ئەنجام, (رست_نرخ, 문구, ئەنجام)
+        assert 'PANIC' not in ئەنجام, ئەنجام
+        return ئەنجام
 
     def داخستن(self):
         self.직렬.close()
@@ -137,38 +137,38 @@ def 보호커널(ڕێبەرنامە_نرخ):
         negative: .long -1
         ''',
     }
-    항목들 = ['hello=' + str(위치 / 'build/apps/hello.elf')]
+    항목들 = ['hello=' + str(شوێن / 'build/apps/hello.elf')]
     for ناو, ناوەرۆک_نرخ in 사례들.items():
         ژێدەر = ڕێبەرنامە_نرخ / (ناو + '.s')
         ژێدەر.write_text('.code32\n.text\n.globl _start\n_start:\n' + ناوەرۆک_نرخ +
                        '\nmovl $99,%ebx\nxorl %eax,%eax\nint $0x80\n.section .note.GNU-stack,"",@progbits\n')
         subprocess.run(['as', '--32', '-o', str(ڕێبەرنامە_نرخ / (ناو + '.o')), str(ژێدەر)], check=True)
-        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치.parent / 'compiler/بەکارهێنەر_لینك_ڕیزبەست.ld'),
+        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(شوێن.parent / 'compiler/بەکارهێنەر_لینك_ڕیزبەست.ld'),
                         '-o', str(ڕێبەرنامە_نرخ / (ناو + '.elf')), str(ڕێبەرنامە_نرخ / (ناو + '.o'))], check=True)
         항목들.append(ناو + '=' + str(ڕێبەرنامە_نرخ / (ناو + '.elf')))
-    정상 = bytearray((위치 / 'build/apps/hello.elf').read_bytes())
+    정상 = bytearray((شوێن / 'build/apps/hello.elf').read_bytes())
     변형들 = {}
     잘못 = bytearray(정상); 잘못[0] = 0; 변형들['badelf'] = 잘못
     잘못 = bytearray(정상); struct.pack_into('<I', 잘못, 24, 0x00100000); 변형들['badentry'] = 잘못
     잘못 = bytearray(정상); struct.pack_into('<I', 잘못, 28, 0x7fffffff); 변형들['badtable'] = 잘못
-    잘못 = bytearray(정상); 표 = struct.unpack_from('<I', 잘못, 28)[0]
-    struct.pack_into('<I', 잘못, 표 + 20, 0x7fffffff); 변형들['badsize'] = 잘못
+    잘못 = bytearray(정상); خشتە = struct.unpack_from('<I', 잘못, 28)[0]
+    struct.pack_into('<I', 잘못, خشتە + 20, 0x7fffffff); 변형들['badsize'] = 잘못
     for ناو, دەیتا in 변형들.items():
         فایل = ڕێبەرنامە_نرخ / (ناو + '.elf'); فایل.write_bytes(دەیتا)
         항목들.append(ناو + '=' + str(فایل))
-    subprocess.run([sys.executable, str(위치 / 'ئامرازەکان/묶기.py'), '-o', str(ڕێبەرنامە_نرخ / 'apps.bin')] + 항목들, check=True)
+    subprocess.run([sys.executable, str(شوێن / 'ئامرازەکان/묶기.py'), '-o', str(ڕێبەرنامە_نرخ / 'apps.bin')] + 항목들, check=True)
     ژێدەر = ڕێبەرنامە_نرخ / 'apps.s'
     ژێدەر.write_text('.section .rodata.apps,"a"\n.globl app_blob_start,app_blob_end\napp_blob_start:\n.incbin "' +
                    str(ڕێبەرنامە_نرخ / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')
     subprocess.run(['as', '--32', '-o', str(ڕێبەرنامە_نرخ / 'apps.o'), str(ژێدەر)], check=True)
     کوورەک_نرخ = ڕێبەرنامە_نرخ / 'kernel.elf'
-    subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/لینك_ڕیزبەست.ld'), '-o', str(کوورەک_نرخ),
-                    str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(위치 / 'build/user.o'), str(ڕێبەرنامە_نرخ / 'apps.o')], check=True)
+    subprocess.run(['ld', '-m', 'elf_i386', '-T', str(شوێن / '부팅/لینك_ڕیزبەست.ld'), '-o', str(کوورەک_نرخ),
+                    str(شوێن / 'build/boot.o'), str(شوێن / 'build/java.o'), str(شوێن / 'build/user.o'), str(ڕێبەرنامە_نرخ / 'apps.o')], check=True)
     return کوورەک_نرخ
 
 
 def جێبەجێکردن_فەرمان():
-    결과 = {}
+    ئەنجام = {}
     ڕاژەکار_نرخ = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     ڕاژەکار_نرخ.bind(('127.0.0.1', 0))
     ڕاژەکار_نرخ.settimeout(0.1)
@@ -185,7 +185,7 @@ def جێبەجێکردن_فەرمان():
     일꾼.start()
     try:
         for 종류 in ('elf', 'iso'):
-            مەکینه = مەجازی_مەکینه(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+            مەکینه = مەجازی_مەکینه(شوێن / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
             try:
                 مەکینه.فەرمان('apps', ['hello', 'udp', 'netcheck', 'stress'])
                 مەکینه.فەرمان('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
@@ -198,19 +198,19 @@ def جێبەجێکردن_فەرمان():
                 مەکینه.فەرمان('run stress {}'.format(دەرگا_نرخ), ['UDP STRESS PASS', 'Exit: 0'])
                 مەکینه.فەرمان('run udp 10.0.2.2 {} drop-me'.format(دەرگا_نرخ), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 مەکینه.فەرمان('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                결과[종류] = مەکینه.تۆمار_ڕزن.decode('utf-8', 'replace')
+                ئەنجام[종류] = مەکینه.تۆمار_ڕزن.decode('utf-8', 'replace')
                 print('PASS: {} بەکارهێنەر ELF/ring 3/인수/UDP جێدەر 왕복/کات_نرخ 초과/توێکڵ 복귀'.format(종류), flush=True)
             finally:
                 try: مەکینه.فەرمان('net', [])
                 except Exception: pass
-                (위치 / 'build/사용자통신-last.log').write_bytes(مەکینه.تۆمار_ڕزن)
+                (شوێن / 'build/사용자통신-last.log').write_bytes(مەکینه.تۆمار_ڕزن)
                 مەکینه.داخستن()
-        مەکینه = مەجازی_مەکینه(위치 / 'build/kernel.elf', تۆڕ_نرخ=False)
+        مەکینه = مەجازی_مەکینه(شوێن / 'build/kernel.elf', تۆڕ_نرخ=False)
         try:
             مەکینه.فەرمان('net', ['NET unavailable'])
             مەکینه.فەرمان('run udp 10.0.2.2 9 hello', ['UDP OPEN FAILED', 'Exit: 3'])
             مەکینه.فەرمان('run hello', ['USER MODE ring 3', 'Exit: 0'])
-            결과['no_nic'] = مەکینه.تۆمار_ڕزن.decode()
+            ئەنجام['no_nic'] = مەکینه.تۆمار_ڕزن.decode()
         finally: مەکینه.داخستن()
         with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as 임시:
             مەکینه = مەجازی_مەکینه(보호커널(Path(임시)), تۆڕ_نرخ=False)
@@ -219,17 +219,17 @@ def جێبەجێکردن_فەرمان():
                                    ('spin', 124), ('badelf', -8), ('badentry', -8), ('badtable', -8), ('badsize', -8)]:
                     مەکینه.فەرمان('run ' + ناو, ['Exit: ' + str(دۆخ_نرخ)])
                     مەکینه.فەرمان('run hello', ['USER MODE ring 3', 'Exit: 0'])
-                결과['protection'] = مەکینه.تۆمار_ڕزن.decode()
+                ئەنجام['protection'] = مەکینه.تۆمار_ڕزن.decode()
                 print('PASS: بەکارهێنەر بیرگە_دەیتا/포트 격리, 잘못된 نیشاندەر/ELF, CPU 예외, 무한 دووبارەکردنەوە_نرخ 제한', flush=True)
             finally:
-                (위치 / 'build/보호시험-last.log').write_bytes(مەکینه.تۆمار_ڕزن)
+                (شوێن / 'build/보호시험-last.log').write_bytes(مەکینه.تۆمار_ڕزن)
                 مەکینه.داخستن()
     finally:
         بزربوون_بەرنامە.set()
         일꾼.join(timeout=2)
         ڕاژەکار_نرخ.close()
-    결과['host_udp_received'] = [{'length': len(دەیتا), 'sha256': hashlib.sha256(دەیتا).hexdigest()} for دەیتا in 받은것]
-    (위치 / 'build/사용자통신시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    ئەنجام['host_udp_received'] = [{'length': len(دەیتا), 'sha256': hashlib.sha256(دەیتا).hexdigest()} for دەیتا in 받은것]
+    (شوێن / 'build/사용자통신시험.json').write_text(json.dumps(ئەنجام, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

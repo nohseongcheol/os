@@ -52,3 +52,5 @@ int main(void){
     thaoTácVậtLý=0;assert(chuyểnGiaoVậtLý(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(miliGiâyGọnBoMạch) board_millis __attribute__((alias("miliGiâyGọnBoMạch")));

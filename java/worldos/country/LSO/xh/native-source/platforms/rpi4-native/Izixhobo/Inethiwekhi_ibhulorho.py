@@ -73,10 +73,10 @@ class Inethiwekhi_ibhulorho:
     def 실행틀(자신, ipakethe_iingcombolo):
         자신.대기중[1] += struct.pack('!I', len(ipakethe_iingcombolo)) + ipakethe_iingcombolo
 
-    def ithreyisi_ipakethe(자신, 방향, ipakethe_iingcombolo):
+    def ithreyisi_ipakethe(자신, Intsingiselo, ipakethe_iingcombolo):
         if not 자신.bamba or len(ipakethe_iingcombolo)<20: return
         Ukulinganisa_ixabiso=(ipakethe_iingcombolo[0]&15)*4
-        ufako_nkcukacha_ixabiso={'time':time.monotonic(),'direction':방향,'bytes':len(ipakethe_iingcombolo),'protocol':ipakethe_iingcombolo[9]}
+        ufako_nkcukacha_ixabiso={'time':time.monotonic(),'direction':Intsingiselo,'bytes':len(ipakethe_iingcombolo),'protocol':ipakethe_iingcombolo[9]}
         if ipakethe_iingcombolo[9]==6 and len(ipakethe_iingcombolo)>=Ukulinganisa_ixabiso+20:
             원본자료,indawo_ekuyiwa_kuyo_iingcombolo_idilesi,순서번호,확인번호,설정비트,i_window=struct.unpack_from('!HHIIHH',ipakethe_iingcombolo,Ukulinganisa_ixabiso)
             ufako_nkcukacha_ixabiso.update(source=원본자료,destination=indawo_ekuyiwa_kuyo_iingcombolo_idilesi,seq=순서번호,ack=확인번호,flags=설정비트&255,window=i_window,

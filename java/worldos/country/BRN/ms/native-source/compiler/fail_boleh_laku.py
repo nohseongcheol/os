@@ -12,7 +12,7 @@ import zipfile
 
 def Kelas_pemasukan_nama(path):
     """Read this_class, accepting all current constant-pool tags."""
-    from 컴파일러 import 자료읽기, 수정유티에프해독, ralat_kompilasi
+    from Pengkompil import 자료읽기, 수정유티에프해독, ralat_kompilasi
     r = 자료읽기(Path(path).read_bytes())
     if r.수('I') != 0xcafebabe:
         raise ralat_kompilasi('Java Kelas_VALUE 표식이 아님: ' + str(path))
@@ -33,7 +33,7 @@ def Kelas_pemasukan_nama(path):
         elif tag == 15:
             r.Baca(3)
         else:
-            raise ralat_kompilasi('알 수 없는 pemalar_VALUE 종류: ' + str(tag))
+            raise ralat_kompilasi('알 수 없는 pemalar_VALUE jenis: ' + str(tag))
         i += 1
     r.Baca(2)
     try:
@@ -52,7 +52,7 @@ def C_rentetan(text):
 
 
 def cipta_pemasukan(args):
-    from 컴파일러 import ralat_kompilasi
+    from Pengkompil import ralat_kompilasi
     output = Path(args.output).absolute()
     if ':' in str(output):
         raise ralat_kompilasi('laksanakan_perintah Fail 경로에는 Java Kelas_VALUE LALUAN 구분자인 콜론(:)을 사용할 수 없음')
@@ -86,7 +86,7 @@ def cipta_pemasukan(args):
         for i, p in enumerate(inputs + dependencies):
             if p.is_dir():
                 if p == output.parent or p in output.parents:
-                    raise ralat_kompilasi('출력 디렉터리를 포함한 입력 디렉터리는 사용할 수 없음')
+                    raise ralat_kompilasi('output 디렉터리를 포함한 입력 디렉터리는 사용할 수 없음')
                 dest = lib / ('dependency-' + str(i))
                 shutil.copytree(str(p), str(dest), symlinks=False)
                 paths.append(str(dest.relative_to(app)))

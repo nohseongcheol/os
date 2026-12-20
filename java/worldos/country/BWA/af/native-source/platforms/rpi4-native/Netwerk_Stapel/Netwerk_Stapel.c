@@ -26,7 +26,7 @@ static unsigned char 송신자료[32768];
 static unsigned 송신앞자리, 송신개수;
 static uint32_t 받은전문수, 보낸전문수, RECEIVED_greep_COUNT, 보낸바이트수, 버린전문수;
 typedef struct {
-    int TYPE_kategorie, 수신창구, 대기중, 연결됨, lêer_beëindig, Fout;
+    int TYPE_kategorie, 수신창구, 대기중, Gekoppel, lêer_beëindig, Fout;
     struct tcp_pcb *verbinding_kontrole;
     struct udp_pcb *전문제어;
     unsigned voor_inskrywing, inskrywing_COUNT;
@@ -86,22 +86,22 @@ static err_t 수신됨(void *부가인수, struct tcp_pcb *oordrag_kontrole_blok
 }
 static void 실패여부(void *부가인수, err_t Fout) { 통신끝점 *string_data = 부가인수; string_data->verbinding_kontrole = 0; string_data->Fout = 오류번호(Fout); }
 static void 되부름목록(통신끝점 *string_data) { tcp_arg(string_data->verbinding_kontrole, string_data); tcp_recv(string_data->verbinding_kontrole, 수신됨); tcp_err(string_data->verbinding_kontrole, 실패여부); }
-static err_t 연결됨(void *부가인수, struct tcp_pcb *oordrag_kontrole_blokkeer, err_t Fout) {
-    통신끝점 *string_data = 부가인수; (void)oordrag_kontrole_blokkeer; if (Fout) string_data->Fout = 오류번호(Fout); else string_data->연결됨 = 1; return ERR_OK;
+static err_t Gekoppel(void *부가인수, struct tcp_pcb *oordrag_kontrole_blokkeer, err_t Fout) {
+    통신끝점 *string_data = 부가인수; (void)oordrag_kontrole_blokkeer; if (Fout) string_data->Fout = 오류번호(Fout); else string_data->Gekoppel = 1; return ERR_OK;
 }
 static err_t 연결받음(void *부가인수, struct tcp_pcb *oordrag_kontrole_blokkeer, err_t Fout) {
     통신끝점 *부모항목 = 부가인수; if (Fout) return Fout;
     int lêer_handvatsel = 예약하기(1); if (lêer_handvatsel < 0) return ERR_MEM;
-    통신끝점 *string_data = &통신끝점들[lêer_handvatsel]; string_data->verbinding_kontrole = oordrag_kontrole_blokkeer; string_data->연결됨 = 1; string_data->대기중 = (int)(부모항목 - 통신끝점들);
+    통신끝점 *string_data = &통신끝점들[lêer_handvatsel]; string_data->verbinding_kontrole = oordrag_kontrole_blokkeer; string_data->Gekoppel = 1; string_data->대기중 = (int)(부모항목 - 통신끝점들);
     string_data->portuur_adres = lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(&oordrag_kontrole_blokkeer->remote_ip))); string_data->상대창구번호 = oordrag_kontrole_blokkeer->remote_port;
     되부름목록(string_data); return ERR_OK;
 }
-static void 전문(void *부가인수, struct udp_pcb *oordrag_kontrole_blokkeer, struct pbuf *data_plaas, const ip_addr_t *adres, u16_t 접속번호) {
+static void 전문(void *부가인수, struct udp_pcb *oordrag_kontrole_blokkeer, struct pbuf *data_plaas, const ip_addr_t *adres, u16_t Poortnommer) {
     통신끝점 *string_data = 부가인수; (void)oordrag_kontrole_blokkeer;
     if (string_data->inskrywing_COUNT < 4 && data_plaas->tot_len <= 512) {
         unsigned plaas_INDEX = (string_data->voor_inskrywing + string_data->inskrywing_COUNT) % 4;
         pbuf_copy_partial(data_plaas, string_data->data + plaas_INDEX * 512, data_plaas->tot_len, 0);
-        string_data->길이목록[plaas_INDEX] = data_plaas->tot_len; string_data->접속번호들[plaas_INDEX] = 접속번호;
+        string_data->길이목록[plaas_INDEX] = data_plaas->tot_len; string_data->접속번호들[plaas_INDEX] = Poortnommer;
         string_data->주소목록[plaas_INDEX] = lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(adres))); string_data->inskrywing_COUNT++;
     }
     pbuf_free(data_plaas);
@@ -115,11 +115,11 @@ int 통신끝점만들기(int TYPE_kategorie) {
     else { string_data->전문제어 = udp_new(); if (string_data->전문제어) udp_recv(string_data->전문제어, 전문, string_data); }
     if (!string_data->verbinding_kontrole && !string_data->전문제어) { string_data->TYPE_kategorie = 0; return -12; } return lêer_handvatsel;
 }
-int 망주소묶기(int lêer_handvatsel, uint32_t adres, unsigned 접속번호) {
+int 망주소묶기(int lêer_handvatsel, uint32_t adres, unsigned Poortnommer) {
     통신끝점 *string_data = kry_VALUE(lêer_handvatsel); if (!string_data) return -9;
-    if (접속번호 > 65535 || (adres && adres != lwip_ntohl(ip4_addr_get_u32(netif_ip4_addr(&verbinding_mobiel))) && adres != 0x7f000001)) return -99;
+    if (Poortnommer > 65535 || (adres && adres != lwip_ntohl(ip4_addr_get_u32(netif_ip4_addr(&verbinding_mobiel))) && adres != 0x7f000001)) return -99;
     ip_addr_t internetadres; ip_addr_set_ip4_u32(&internetadres, lwip_htonl(adres));
-    err_t 보조항목 = string_data->TYPE_kategorie == 1 ? tcp_bind(string_data->verbinding_kontrole, &internetadres, 접속번호) : udp_bind(string_data->전문제어, &internetadres, 접속번호); return 보조항목 ? 오류번호(보조항목) : 0;
+    err_t 보조항목 = string_data->TYPE_kategorie == 1 ? tcp_bind(string_data->verbinding_kontrole, &internetadres, Poortnommer) : udp_bind(string_data->전문제어, &internetadres, Poortnommer); return 보조항목 ? 오류번호(보조항목) : 0;
 }
 void 통신주소재사용(int lêer_handvatsel) { 통신끝점 *string_data = kry_VALUE(lêer_handvatsel); if (string_data && string_data->verbinding_kontrole) ip_set_option(string_data->verbinding_kontrole, SOF_REUSEADDR); }
 int 연결기다리기(int lêer_handvatsel) {
@@ -128,15 +128,15 @@ int 연결기다리기(int lêer_handvatsel) {
     err_t 보조항목; struct tcp_pcb *oordrag_kontrole_blokkeer = tcp_listen_with_backlog_and_err(string_data->verbinding_kontrole, 4, &보조항목);
     if (!oordrag_kontrole_blokkeer) return 오류번호(보조항목); string_data->verbinding_kontrole = oordrag_kontrole_blokkeer; string_data->수신창구 = 1; tcp_arg(oordrag_kontrole_blokkeer, string_data); tcp_accept(oordrag_kontrole_blokkeer, 연결받음); return 0;
 }
-int 망연결하기(int lêer_handvatsel, uint32_t adres, unsigned 접속번호) {
+int 망연결하기(int lêer_handvatsel, uint32_t adres, unsigned Poortnommer) {
     통신끝점 *string_data = kry_VALUE(lêer_handvatsel); if (!string_data || string_data->TYPE_kategorie != 1) return -9;
     if (string_data->Fout) return string_data->Fout;
-    if (string_data->연결됨) return 0;
+    if (string_data->Gekoppel) return 0;
     if (string_data->상대창구번호) return -115;
-    if (!접속번호 || 접속번호 > 65535 || !adres) return -22;
+    if (!Poortnommer || Poortnommer > 65535 || !adres) return -22;
     ip_addr_t internetadres; ip_addr_set_ip4_u32(&internetadres, lwip_htonl(adres));
-    string_data->portuur_adres = adres; string_data->상대창구번호 = 접속번호;
-    err_t 보조항목 = tcp_connect(string_data->verbinding_kontrole, &internetadres, 접속번호, 연결됨); return 보조항목 ? 오류번호(보조항목) : -115;
+    string_data->portuur_adres = adres; string_data->상대창구번호 = Poortnommer;
+    err_t 보조항목 = tcp_connect(string_data->verbinding_kontrole, &internetadres, Poortnommer, Gekoppel); return 보조항목 ? 오류번호(보조항목) : -115;
 }
 int 망연결받기(int lêer_handvatsel) {
     통신끝점 *string_data = kry_VALUE(lêer_handvatsel); if (!string_data || !string_data->수신창구) return -22;
@@ -152,18 +152,18 @@ int 통신읽기(int lêer_handvatsel, void *data, unsigned item_COUNT) {
 }
 int 통신쓰기(int lêer_handvatsel, const void *data, unsigned item_COUNT) {
     통신끝점 *string_data = kry_VALUE(lêer_handvatsel); if (!string_data || string_data->TYPE_kategorie != 1) return -9;
-    if (string_data->Fout) return string_data->Fout; if (!string_data->verbinding_kontrole || !string_data->연결됨) return -107;
+    if (string_data->Fout) return string_data->Fout; if (!string_data->verbinding_kontrole || !string_data->Gekoppel) return -107;
     if (!item_COUNT) return 0; if (item_COUNT > tcp_sndbuf(string_data->verbinding_kontrole)) item_COUNT = tcp_sndbuf(string_data->verbinding_kontrole);
     if (!item_COUNT) return -11; if (item_COUNT > 1024) item_COUNT = 1024;
     err_t 보조항목 = tcp_write(string_data->verbinding_kontrole, data, item_COUNT, TCP_WRITE_FLAG_COPY); if (보조항목) return 오류번호(보조항목);
     tcp_output(string_data->verbinding_kontrole); return item_COUNT;
 }
-int 전문보내기(int lêer_handvatsel, const void *data, unsigned item_COUNT, uint32_t adres, unsigned 접속번호) {
+int 전문보내기(int lêer_handvatsel, const void *data, unsigned item_COUNT, uint32_t adres, unsigned Poortnommer) {
     통신끝점 *string_data = kry_VALUE(lêer_handvatsel); if (!string_data || string_data->TYPE_kategorie != 2) return -9;
-    if (item_COUNT > 512) return -90; if (!접속번호 || 접속번호 > 65535) return -22;
+    if (item_COUNT > 512) return -90; if (!Poortnommer || Poortnommer > 65535) return -22;
     struct pbuf *data_plaas = pbuf_alloc(PBUF_TRANSPORT, item_COUNT, PBUF_RAM); if (!data_plaas) return -11;
     pbuf_take(data_plaas, data, item_COUNT); ip_addr_t internetadres; ip_addr_set_ip4_u32(&internetadres, lwip_htonl(adres));
-    err_t 보조항목 = udp_sendto(string_data->전문제어, data_plaas, &internetadres, 접속번호); pbuf_free(data_plaas); return 보조항목 ? 오류번호(보조항목) : (int)item_COUNT;
+    err_t 보조항목 = udp_sendto(string_data->전문제어, data_plaas, &internetadres, Poortnommer); pbuf_free(data_plaas); return 보조항목 ? 오류번호(보조항목) : (int)item_COUNT;
 }
 int 전문받기(int lêer_handvatsel, void *data, unsigned item_COUNT) {
     통신끝점 *string_data = kry_VALUE(lêer_handvatsel); if (!string_data || string_data->TYPE_kategorie != 2) return -9;
@@ -233,7 +233,7 @@ uint32_t 망상태읽기(unsigned inskrywing_VALUE, unsigned INDEX) {
     if (inskrywing_VALUE == 11) return 통신접속번호(INDEX);
     if (inskrywing_VALUE == 12) return beëindig_p->portuur_adres;
     if (inskrywing_VALUE == 13) return beëindig_p->상대창구번호;
-    if (inskrywing_VALUE == 14) return beëindig_p->수신창구 ? 1 : beëindig_p->lêer_beëindig ? 3 : beëindig_p->Fout ? 4 : beëindig_p->연결됨 ? 2 : 0;
+    if (inskrywing_VALUE == 14) return beëindig_p->수신창구 ? 1 : beëindig_p->lêer_beëindig ? 3 : beëindig_p->Fout ? 4 : beëindig_p->Gekoppel ? 2 : 0;
     if (inskrywing_VALUE == 15) return beëindig_p->inskrywing_COUNT;
     if (inskrywing_VALUE == 16) {
         const ip_addr_t *adres = beëindig_p->TYPE_kategorie == 1 && beëindig_p->verbinding_kontrole ? &beëindig_p->verbinding_kontrole->local_ip :
@@ -309,3 +309,20 @@ int 응답시험읽기(unsigned inskrywing_VALUE) {
     통신망살피기();
     return inskrywing_VALUE == 0 ? 응답상태 : inskrywing_VALUE == 1 ? (int)응답시간 : inskrywing_VALUE == 2 ? (int)응답차례 : -22;
 }
+
+extern __typeof__(Maak_gereed_Netwerk) network_init __attribute__((alias("Maak_gereed_Netwerk")));
+extern __typeof__(sluit_Netwerk) net_close __attribute__((alias("sluit_Netwerk")));
+extern __typeof__(망연결받기) net_accept __attribute__((alias("망연결받기")));
+extern __typeof__(망연결하기) net_connect __attribute__((alias("망연결하기")));
+extern __typeof__(망주소묶기) net_bind __attribute__((alias("망주소묶기")));
+extern __typeof__(상대접속번호) net_peer_port __attribute__((alias("상대접속번호")));
+extern __typeof__(상대통신주소) net_peer_address __attribute__((alias("상대통신주소")));
+extern __typeof__(연결기다리기) net_listen __attribute__((alias("연결기다리기")));
+extern __typeof__(전문받기) net_recvfrom __attribute__((alias("전문받기")));
+extern __typeof__(전문보내기) net_sendto __attribute__((alias("전문보내기")));
+extern __typeof__(통신끝점만들기) net_socket __attribute__((alias("통신끝점만들기")));
+extern __typeof__(통신망살피기) network_poll __attribute__((alias("통신망살피기")));
+extern __typeof__(통신쓰기) net_write __attribute__((alias("통신쓰기")));
+extern __typeof__(통신읽기) net_read __attribute__((alias("통신읽기")));
+extern __typeof__(통신접속번호) net_port __attribute__((alias("통신접속번호")));
+extern __typeof__(통신주소재사용) net_reuse __attribute__((alias("통신주소재사용")));

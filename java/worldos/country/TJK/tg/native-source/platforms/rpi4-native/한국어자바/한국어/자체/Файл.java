@@ -11,7 +11,7 @@ public final class Файл {
         try {
             byte[] 임시 = new byte[16384]; int 수 = 0, қимат;
             while ((қимат = ҷараён_қимат.read()) != -1) { if (수 == 임시.length) throw new 입출력예외("Файл андоза_кардан 제한"); 임시[수++] = (byte)қимат; }
-            byte[] 결과 = new byte[수]; System.arraycopy(임시, 0, 결과, 0, 수); return 결과;
+            byte[] натиҷа = new byte[수]; System.arraycopy(임시, 0, натиҷа, 0, 수); return натиҷа;
         } finally { ҷараён_қимат.close(); }
         } catch (java.io.IOException Хато) { throw 예외변환.вуруд_хуруҷ(Хато); }
         catch (RuntimeException Хато) { throw 예외변환.иҷро_кардан_фармон(Хато); }

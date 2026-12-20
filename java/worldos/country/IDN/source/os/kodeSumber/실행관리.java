@@ -35,13 +35,13 @@ public final class 실행관리 {
         }
     }
 
-    static int FIND_entri(int[] 입력, int jalankan, int panjang_VALUE) {
+    static int FIND_entri(int[] Masukan, int jalankan, int panjang_VALUE) {
         if (panjang_VALUE <= 0 || panjang_VALUE >= 16) return 0;
         for (int INDEX = 0; INDEX < grup_COUNT(); INDEX++) {
             int entri_VALUE = Ponsel_VALUE.실행묶음() + 8 + INDEX * 24;
             boolean 같음 = Ponsel_VALUE.기억읽기(entri_VALUE + panjang_VALUE) == 0;
             for (int karakter_VALUE = 0; karakter_VALUE < panjang_VALUE; karakter_VALUE++)
-                if (입력[jalankan + karakter_VALUE] != Ponsel_VALUE.기억읽기(entri_VALUE + karakter_VALUE)) 같음 = false;
+                if (Masukan[jalankan + karakter_VALUE] != Ponsel_VALUE.기억읽기(entri_VALUE + karakter_VALUE)) 같음 = false;
             if (같음) return entri_VALUE;
         }
         return 0;
@@ -78,11 +78,11 @@ public final class 실행관리 {
         return 실행가능 ? entri_p_VALUE : -8;
     }
 
-    static int Jalankan_perintah(int[] 입력, int jalankan, int panjang_VALUE) {
-        while (jalankan < panjang_VALUE && 입력[jalankan] == ' ') jalankan++;
+    static int Jalankan_perintah(int[] Masukan, int jalankan, int panjang_VALUE) {
+        while (jalankan < panjang_VALUE && Masukan[jalankan] == ' ') jalankan++;
         int 끝 = jalankan;
-        while (끝 < panjang_VALUE && 입력[끝] != ' ') 끝++;
-        int entri_VALUE = FIND_entri(입력, jalankan, 끝 - jalankan);
+        while (끝 < panjang_VALUE && Masukan[끝] != ' ') 끝++;
+        int entri_VALUE = FIND_entri(Masukan, jalankan, 끝 - jalankan);
         if (entri_VALUE == 0) return -2;
         int posisi = 수(entri_VALUE + 16), Ukuran = 수(entri_VALUE + 20);
         if (posisi < 8 + grup_COUNT() * 24 || Ukuran < 52 || posisi > Ponsel_VALUE.실행묶음크기() - Ukuran) return -8;
@@ -100,14 +100,14 @@ public final class 실행관리 {
         argumen_COUNT = 0;
         int Store_VALUE = argumen_Mulai;
         while (끝 < panjang_VALUE) {
-            while (끝 < panjang_VALUE && 입력[끝] == ' ') 끝++;
+            while (끝 < panjang_VALUE && Masukan[끝] == ' ') 끝++;
             if (끝 == panjang_VALUE) break;
             if (argumen_COUNT == argumen_surel.length) return -22;
             jalankan = 끝;
-            while (끝 < panjang_VALUE && 입력[끝] != ' ') 끝++;
+            while (끝 < panjang_VALUE && Masukan[끝] != ' ') 끝++;
             argumen_surel[argumen_COUNT++] = Store_VALUE;
             수쓰기(Store_VALUE, 끝 - jalankan);
-            for (int karakter_VALUE = jalankan; karakter_VALUE < 끝; karakter_VALUE++) 수쓰기(Store_VALUE + 4 + (karakter_VALUE - jalankan) * 4, 입력[karakter_VALUE]);
+            for (int karakter_VALUE = jalankan; karakter_VALUE < 끝; karakter_VALUE++) 수쓰기(Store_VALUE + 4 + (karakter_VALUE - jalankan) * 4, Masukan[karakter_VALUE]);
             Store_VALUE += 4 + (끝 - jalankan) * 4;
         }
         jaringan_tumpuk.CLEAN_Proses();

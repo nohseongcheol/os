@@ -26,7 +26,7 @@ public class Vindueseksempel implements 실행할일, 동작받이 {
         인사창.Tilføj_element(인사말);
         인사창.Tilføj_element(new Etiket("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.vise_vindue();
-        Udgang.skrive_linje("GUI 예제 Tilrettelæg: Vindueseksempel");
+        Udgang.skrive_linje("GUI Eksempler Tilrettelæg: Vindueseksempel");
     }
 
     public void 인사하기() {

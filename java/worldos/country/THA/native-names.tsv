@@ -1,4 +1,5 @@
 original	localized	status
+test_낱말	test_คํา	functional-proposal
 test_내보내기검증	การทดสอบ_ส่งออก_การตรวจสอบความถูกต้อง	functional-proposal
 test_다른VM이름충돌	การทดสอบ_อัทเธอร์_เครื่องเสมือน_ชื่อ_ความขัดแย้ง	functional-proposal
 test_언어	การทดสอบ_ภาษา	functional-proposal
@@ -21,11 +22,14 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 가림값	บิตมาสก์	functional-proposal
 가상기계	เครื่องเสมือน	functional-proposal
 가상주소	เลขที่อยู่เสมือน	functional-proposal
+가운데	กลาง	functional-proposal
 가지	สาขา_ค่า	functional-proposal
+간격	ช่องไฟ	functional-proposal
 감시	จอภาพ_ค่า	functional-proposal
 감시경로	จอภาพ_พาธ	functional-proposal
 값	ค่า	functional-proposal
 값269	ค่า_269	functional-proposal
+개발	การพัฒนา	functional-proposal
 개발꾸러미	ชุดเครื่องมือการพัฒนา	functional-proposal
 개인설정	ส่วนตัว_การตั้งค่า	functional-proposal
 개인쪽	ส่วนตัว_เพจ	functional-proposal
@@ -37,7 +41,9 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 객체유효	เทคโนโลยีสารสนเทศ_ถูกต้อง_วัตถุ	functional-proposal
 객체참조	วัตถุ_อ้างอิง	functional-proposal
 갱신	รีเฟรช	functional-proposal
+거리	ระยะห่าง	functional-proposal
 거부	ปฏิเสธ_ค่า	functional-proposal
+거짓	เท็จ	functional-proposal
 검사식	เช็ค_นิพจน์	functional-proposal
 검사자리	เช็ค_ตําแหน่ง	functional-proposal
 검증	ตรวจสอบความถูกต้อง	functional-proposal
@@ -54,6 +60,7 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 결과자료	เมตริก_ข้อมูล	functional-proposal
 겹	การซ้อน_ค่า	functional-proposal
 겹찾기	ค้นพบ_สําเนา	functional-proposal
+경계	เขต	functional-proposal
 경로	เส้นทาง	functional-proposal
 경로검사	เช็ค_พาธ	functional-proposal
 경로들	พาธ_รายการ	functional-proposal
@@ -65,6 +72,7 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 경로이름	พาธ_ชื่อ	functional-proposal
 경로인수	พาธ_อาร์กิวเมนต์	functional-proposal
 경로확인	ตรวจสอบความถูกต้อง_พาธ	functional-proposal
+계속	ดําเนินการต่อ	functional-proposal
 계승	แฟกทอเรียล	functional-proposal
 계층	เลเยอร์_ค่า	functional-proposal
 고객	ไคลเอ็นต์_ค่า	functional-proposal
@@ -72,6 +80,7 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 고리	วน_ค่า	functional-proposal
 고리번호	วน_หมายเลข	functional-proposal
 고리준비	จัดเตรียม_วน	functional-proposal
+고유	ไม่ซ้ํา	functional-proposal
 공간	อีเมล_ขอบเขต	functional-proposal
 공개목록	ส่งออก_ตาราง	functional-proposal
 공개하기	ประกาศ_รายการ	functional-proposal
@@ -191,7 +200,10 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 기호	สัญลักษณ์	functional-proposal
 기호자료	สัญลักษณ์_ข้อมูล	functional-proposal
 길	พาธ_ค่า	functional-proposal
+길이	ความยาว	functional-proposal
 깃발	ค่าสถานะ_ค่า	functional-proposal
+깊이	ความลึก	functional-proposal
+까닭	สาเหตุ	functional-proposal
 꺼내기	ป๊อบ_ค่า	functional-proposal
 꼬리표들	แท็ก_รายการ	functional-proposal
 꾸러미	รวม	functional-proposal
@@ -217,8 +229,11 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 끝주소	สิ้นสุดการโทร_อีเมล	functional-proposal
 끝표시	สิ้นสุดการโทร_มาร์กเกอร์	functional-proposal
 끼워넣기	แทรก	functional-proposal
+나누기	หาร	functional-proposal
 나눔	ฝ่าย_เมตริก	functional-proposal
+나눗셈	การหาร	functional-proposal
 나라	คันทรี_ค่า	functional-proposal
+나중에	ไว้ทีหลัง	functional-proposal
 내려받기	ดาวน์โหลด	functional-proposal
 내보낼함수	ส่งออก_เมธอด	functional-proposal
 내부값	ท้องถิ่น	functional-proposal
@@ -226,12 +241,15 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 내용	เนื้อหา_ค่า	functional-proposal
 내용시작	เนื้อหา_เริ่ม	functional-proposal
 내용자료	ส่วนข้อมูล_ข้อมูล	functional-proposal
+너비	ความกว้าง	functional-proposal
 넓은글자	อักขระแบบกว้าง	functional-proposal
 넘침	ยาวเกิน_ค่า	functional-proposal
 넘침여부	ยาวเกิน	functional-proposal
 네모그리기	วาด_สี่เหลี่ยมผืนผ้า	functional-proposal
 네이티브시험	การทดสอบ_ดั้งเดิม	functional-proposal
 네트워크예제	เครือข่าย	functional-proposal
+넷째	ที่สี่	functional-proposal
+높이	ความสูง	functional-proposal
 누르기	คลิก_ปุ่ม	functional-proposal
 누름	กด_ค่า	functional-proposal
 다른매체	อัทเธอร์_สื่อข้อมูล	functional-proposal
@@ -239,6 +257,7 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 다른항목	อัทเธอร์_รายการ	functional-proposal
 다리	บริดจ์_ค่า	functional-proposal
 다리형	บริดจ์_ชนิด	functional-proposal
+다섯째	ที่ห้า	functional-proposal
 다시	ลองอีกครั้ง_ค่า	functional-proposal
 다음	ถัดไป_รายการ	functional-proposal
 다음가닥	ถัดไป_เธรด	functional-proposal
@@ -254,6 +273,7 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 다음찾기	ค้นพบ_ถัดไป	functional-proposal
 다음확인	ยืนยัน_ถัดไป_รายการ	functional-proposal
 단계	สเตจ_ค่า	functional-proposal
+단말	เครื่องปลายทาง	functional-proposal
 단말인가	เทคโนโลยีสารสนเทศ_เทอร์มินัล	functional-proposal
 단어	คํา_ค่า	functional-proposal
 단어값	คํา_ข้อมูล	functional-proposal
@@ -271,9 +291,11 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 대응	การแมป_ค่า	functional-proposal
 대입	แล็บ_ค่า	functional-proposal
 대화기록	การถอดความ	functional-proposal
+더하기	บวก	functional-proposal
 덧붙이기	ผนวก_ค่า	functional-proposal
 덧붙임	ผนวก_โหมด	functional-proposal
 덧붙임여부	ผนวก	functional-proposal
+덧셈	การบวก	functional-proposal
 도구	เครื่องมือ	functional-proposal
 도구글자	เครื่องมือ_อักขระ	functional-proposal
 도구닫기	เครื่องมือ_ปิด	functional-proposal
@@ -307,7 +329,10 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 되돌림자료	เลิกทํา_ข้อมูล	functional-proposal
 되돌림저장	จุดตรวจสอบ	functional-proposal
 되돌림주소	ที่อยู่ย้อนกลับ	functional-proposal
+둘	สอง	functional-proposal
+둘째	ที่สอง	functional-proposal
 뒤	ย้อนกลับ_ค่า	functional-proposal
+뒤로	กลับ	functional-proposal
 뒤형	ย้อนกลับ_ชนิดค่า	functional-proposal
 듣기	รอการติดต่อ_ปลายทาง	functional-proposal
 듣는곳	กําลังฟัง_ปลายทาง	functional-proposal
@@ -416,6 +441,7 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 묶인주소	ขอบเขต_อีเมล	functional-proposal
 묶임	เทคโนโลยีสารสนเทศ_ขอบเขต	functional-proposal
 문맥	บริบท_ค่า	functional-proposal
+문서	เอกสาร	functional-proposal
 문서관리	เอกสาร_ผู้จัดการ	functional-proposal
 문자값	รหัสอักขระ	functional-proposal
 문자단말	ข้อความ_เทอร์มินัล	functional-proposal
@@ -433,9 +459,11 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 문자출력	พิมพ์_อักขระ	functional-proposal
 문자화면	อักขระ_แสดง	functional-proposal
 문장	คําสั่ง_ค่า	functional-proposal
+밀리초	มิลลิวินาที	functional-proposal
 밀어올리기	การค้นหา	functional-proposal
 밑	ฐาน_ค่า	functional-proposal
 바깥전문보내기	ส่ง_ภายนอก_เดตาแกรม	functional-proposal
+바꾸기	แทนที่	functional-proposal
 바꿈요청	เปลี่ยนแปลง_คําขอ	functional-proposal
 바로가기	ทางลัด_ค่า	functional-proposal
 바이트	ไบต์_ค่า	functional-proposal
@@ -457,6 +485,7 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 받음	ยอมรับ_เพื่อน	functional-proposal
 방송	ออกอากาศ_ค่า	functional-proposal
 방식	เมธอด_โหมด	functional-proposal
+방향	ทิศทาง	functional-proposal
 배열	อาร์เรย์_ค่า	functional-proposal
 배열돌려주기	ส่งคืน_อาร์เรย์	functional-proposal
 배열만들기	จัดสรร_อาร์เรย์	functional-proposal
@@ -588,6 +617,7 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 빌드하기	รุ่น	functional-proposal
 빨강이동	แดง_เลื่อน	functional-proposal
 빨이	แดง_ช่อง_เลื่อน	functional-proposal
+빼기	ลบ	functional-proposal
 뿌리	ราก_ค่า	functional-proposal
 뿌리주소	ราก_อีเมล	functional-proposal
 사각그림	สี่เหลี่ยมผืนผ้า_เติม	functional-proposal
@@ -673,7 +703,10 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 상호통신망규약사판인가	เทคโนโลยีสารสนเทศ_วัคซีนป้องกันโปลิโอ_4_โพรโทคอล	functional-proposal
 상호통신망등록	ทะเบียน_อินเทอร์เน็ตโปรโตคอล	functional-proposal
 상호통신망받기	รับ_คลาวด์_แพคเก็ต	functional-proposal
+새라이브러리	ไลบรารีใหม่	functional-proposal
 새번호	หมายเลขใหม่	functional-proposal
+새이름	ชื่อใหม่	functional-proposal
+색	สี	functional-proposal
 색인	การค้นหา_ดัชนี	functional-proposal
 생성	สร้าง_167eff27	functional-proposal
 서버	เซิร์ฟเวอร์_ค่า	functional-proposal
@@ -688,6 +721,7 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 선택	การเลือก_ค่า	functional-proposal
 선택기	ตัวเลือก_a916db4e	functional-proposal
 선택사항	ตัวเลือก	functional-proposal
+설명	คําอธิบาย	functional-proposal
 설정	ตั้งค่า	functional-proposal
 설정값	การตั้งค่า_ค่า	functional-proposal
 설정경로	การตั้งค่า_พาธ	functional-proposal
@@ -697,9 +731,11 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 설정확인	ยืนยัน_การตั้งค่า	functional-proposal
 설치	ติดตั้ง_ค่า	functional-proposal
 설치경로	การติดตั้ง_พาธ	functional-proposal
+성공	ความสําเร็จ	functional-proposal
 세로	แนวตั้ง_ตําแหน่ง	functional-proposal
 세로이동	แนวตั้ง	functional-proposal
 셈통	ตัวนับ_ค่า	functional-proposal
+셋째	ที่สาม	functional-proposal
 셸	เชลล์	functional-proposal
 셸대기중	เชลล์_กําลังรอ	functional-proposal
 셸도구	เชลล์_เครื่องมือ	functional-proposal
@@ -716,6 +752,8 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 소유자	เจ้าของ_วัตถุ	functional-proposal
 소유종	เจ้าของ	functional-proposal
 소유표식	ความเป็นเจ้าของ_มาร์กเกอร์	functional-proposal
+소켓	ซ็อกเก็ต	functional-proposal
+속도	อัตราเร็ว	functional-proposal
 속성	แอตทริบิวต์_ค่า	functional-proposal
 속성값	แอตทริบิวต์_ข้อมูล	functional-proposal
 속성건너	ข้าม_แอตทริบิวต์	functional-proposal
@@ -730,6 +768,7 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 수동배치	ด้วยตนเอง_การนําทาง	functional-proposal
 수동연결	ด้วยตนเอง_เพื่อน	functional-proposal
 수동연결준비	จัดเตรียม_ด้วยตนเอง_เพื่อน	functional-proposal
+수량	ปริมาณ	functional-proposal
 수문자	ตัวเลข_อักขระ	functional-proposal
 수신	รับ_ค่า	functional-proposal
 수신사용량	รับ_การใช้	functional-proposal
@@ -743,6 +782,7 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 수신하기	รับ_อีเมล	functional-proposal
 수신흐름	รับ_สตรีม	functional-proposal
 수용량	บัฟเฟอร์_ความจุ	functional-proposal
+수정	เปลี่ยนแปลง	functional-proposal
 수항목	หมายเลข_รายการ_fc4c6122	functional-proposal
 순서	ลําดับ_ค่า	functional-proposal
 순서들	ลําดับ_รายการ	functional-proposal
@@ -841,6 +881,7 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 쓰기전용	แบบเขียนอย่างเดียว_ค่า	functional-proposal
 씨앗	ค่าข้อมูลเริ่มต้น	functional-proposal
 씨앗상태	ข้อมูลเริ่มต้น_สถานะ	functional-proposal
+아래	ขอบล่าง	functional-proposal
 아이피	ที่อยู่_IP	functional-proposal
 안내문	พร้อมท์	functional-proposal
 안내분류	ความช่วยเหลือ_ประเภท	functional-proposal
@@ -924,6 +965,7 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 예외종	ข้อยกเว้น_คลาส	functional-proposal
 예외참조	ข้อยกเว้น_อ้างอิง	functional-proposal
 예외처리	จุดจับ_ข้อยกเว้น	functional-proposal
+예제	ตัวอย่าง	functional-proposal
 오류	ข้อผิดพลาด	functional-proposal
 오류값	รหัสข้อผิดพลาด	functional-proposal
 오류번호	หมายเลขข้อผิดพลาด	functional-proposal
@@ -948,6 +990,7 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 외부원문	อัพสตรีม	functional-proposal
 외부접속안내	ภายนอก_เพื่อน_เส้นบอกแนว	functional-proposal
 외부참조	ภายนอก_อ้างอิง	functional-proposal
+왼쪽	ซ้าย	functional-proposal
 요구	ข้อกําหนด_ค่า	functional-proposal
 요소	องค์ประกอบ_ค่า	functional-proposal
 요약	สรุป_ค่า	functional-proposal
@@ -993,6 +1036,7 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 원소형식	คอมโพเนนต์	functional-proposal
 원천	ดั้งเดิม_แหล่ง	functional-proposal
 원천파일	ดั้งเดิม_แหล่ง_ไฟล์	functional-proposal
+위	ขอบบน	functional-proposal
 위치	ตําแหน่ง	functional-proposal
 위치값	ตําแหน่ง_ค่า	functional-proposal
 위치얻기	ดึง_ตําแหน่ง	functional-proposal
@@ -1000,6 +1044,7 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 위치정수	ตําแหน่ง_จํานวนเต็ม	functional-proposal
 위치확인	ยืนยัน_ตําแหน่ง	functional-proposal
 윗글쇠	เลื่อน_คีย์	functional-proposal
+유니코드	ยูนิโค้ด	functional-proposal
 유선	แบบผ่านสาย_ค่า	functional-proposal
 유선망	แบบผ่านสาย_เครือข่าย	functional-proposal
 유선망시험	แบบผ่านสาย_เครือข่าย_การทดสอบ	functional-proposal
@@ -1009,6 +1054,7 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 유효무리식별자	ได้ผล_กลุ่ม_ตัวระบุ	functional-proposal
 유효사용자식별자	ได้ผล_รหัสผู้ใช้	functional-proposal
 유효함	ถูกต้อง	functional-proposal
+음수	ค่าลบ	functional-proposal
 응답	ตอบกลับ	functional-proposal
 응답끝점	การตอบ_ปลายทาง	functional-proposal
 응답보내기	ส่ง_การตอบ	functional-proposal
@@ -1047,7 +1093,9 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 이름형식	ชื่อ_รูปแบบ	functional-proposal
 이미지	รุ่น_รูป	functional-proposal
 이용허락파일	สิทธิการใช้งาน	functional-proposal
+이유	เหตุผล	functional-proposal
 이파일대응	แฟ้ม_การแมป	functional-proposal
+이후	หลัง	functional-proposal
 인수	อาร์กิวเมนต์	functional-proposal
 인수기억	อาร์กิวเมนต์_ความจํา	functional-proposal
 인수목록	อาร์กิวเมนต์_รายการ	functional-proposal
@@ -1073,6 +1121,8 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 읽기전용	อ่านอย่างเดียว_ค่า	functional-proposal
 읽기전용값	อ่านอย่างเดียว_รหัส	functional-proposal
 임시파일	แฟ้มชั่วคราว	functional-proposal
+입력	ป้อนค่า	functional-proposal
+입력줄	บรรทัดป้อนข้อมูล	functional-proposal
 입력칸	เขตข้อมูลข้อความ	functional-proposal
 입력파일	ไฟล์อินพุท	functional-proposal
 입력흐름	กระแสข้อมูลที่ป้อนเข้า	functional-proposal
@@ -1103,6 +1153,7 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 자리	ดัชนีชี้ตําแหน่ง	functional-proposal
 자리값	ดัชนี_ค่า	functional-proposal
 자릿값	ตัวเลข	functional-proposal
+자바	ภาษาจาวา	functional-proposal
 자식	ลูก_ค่า	functional-proposal
 자식공간	ลูก_สเปซ	functional-proposal
 자식식별자	ลูก_ตัวระบุ	functional-proposal
@@ -1202,6 +1253,7 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 접근값	เข้าถึง_ค่า	functional-proposal
 접근권한	สิทธิ์_40947486	functional-proposal
 접근표시	เข้าถึง_มาร์กเกอร์	functional-proposal
+접두	คํานําหน้า	functional-proposal
 접속	เพื่อน_e05f319b	functional-proposal
 접속번호	หมายเลขพอร์ต	functional-proposal
 접속설정	โปรไฟล์	functional-proposal
@@ -1234,6 +1286,7 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 제어연결	ควบคุม	functional-proposal
 제어열처리	จุดจับ_ควบคุม_ลําดับ	functional-proposal
 제이코로스	JThaOS	functional-proposal
+제한	ขีดจํากัด	functional-proposal
 제한시간	ขีดจํากัดเวลา	functional-proposal
 조건	โรค	functional-proposal
 조합	องค์ประกอบ_ค่า_40acfcb7	functional-proposal
@@ -1255,6 +1308,7 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 종접면	คลาส_ส่วนติดต่อ	functional-proposal
 종찾기	ค้นพบ_คลาส_คําจํากัดความ	functional-proposal
 종크기	คลาส_คําจํากัดความ_ขนาด	functional-proposal
+좌표	พิกัด	functional-proposal
 좌표쌍	คู่พิกัด	functional-proposal
 주기억파일체계	ความจํา_ระบบแฟ้ม	functional-proposal
 주변장치	ชิ้นส่วนประกอบ	functional-proposal
@@ -1271,6 +1325,7 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 주소글	อีเมล_ข้อความ	functional-proposal
 주소문자	อีเมล_อักขระ	functional-proposal
 주소바이트	อีเมล_ไบต์	functional-proposal
+주소범위	ช่วงแอดเดรส	functional-proposal
 주소변환제어	อีเมล_การแปล_ควบคุม	functional-proposal
 주소설정	ชุด_อีเมล	functional-proposal
 주소요청	คําขอ_อีเมล	functional-proposal
@@ -1295,6 +1350,7 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 줄편집	สาย_ตัวแก้ไข	functional-proposal
 중지	หยุด	functional-proposal
 중첩	การซ้อน_ค่า_8aa7e241	functional-proposal
+지금	เดี๋ยวนี้	functional-proposal
 지난기록	ประวัติ	functional-proposal
 지역	ท้องถิ่น_ขอบเขต	functional-proposal
 지역값	ท้องถิ่น_ค่า	functional-proposal
@@ -1329,6 +1385,8 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 쪽크기	ขนาดหน้ากระดาษ	functional-proposal
 쪽표	เพจ_ตาราง	functional-proposal
 차례	ลําดับ_ค่า_e9fa7815	functional-proposal
+차이	ผลต่าง	functional-proposal
+참	จริง	functional-proposal
 참거짓	แบบบูลีน_ค่า	functional-proposal
 참조	อ้างอิง	functional-proposal
 참조얻기	ดึง_อ้างอิง	functional-proposal
@@ -1359,12 +1417,14 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 처리차례	การประมวลผล_ลําดับ	functional-proposal
 처리한도	งบประมาณ	functional-proposal
 첨자	ตัวห้อย_ค่า	functional-proposal
+첫째	ที่หนึ่ง	functional-proposal
 체계	ระบบปฏิบัติการ_ค่า	functional-proposal
 체계도구	ระบบ_เครื่องมือ	functional-proposal
 체계도구시험	การทดสอบ_ระบบ_เครื่องมือ	functional-proposal
 체계이름	ระบบ_ชื่อ	functional-proposal
 체계정보	ระบบ_รายละเอียด	functional-proposal
 체계조회	คิวรี_ระบบ	functional-proposal
+초	วินาที	functional-proposal
 초기	สภาวะเริ่มต้น	functional-proposal
 초기화	เริ่มต้น	functional-proposal
 초기화시험	การทดสอบ_การเตรียมใช้งาน	functional-proposal
@@ -1375,6 +1435,8 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 초점요소	โฟกัส_f7e69dab	functional-proposal
 총량	รวม_ความจุ	functional-proposal
 최근	ล่าสุด_ค่า	functional-proposal
+최대	ค่ามากสุด	functional-proposal
+최소	ขั้นต่ํา	functional-proposal
 추가	ผนวก_รายการ	functional-proposal
 추적기록	แฟ้มบันทึกการติดตาม	functional-proposal
 출력	ข้อความออก	functional-proposal
@@ -1453,6 +1515,7 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 통과	ส่งต่อ_ค่า	functional-proposal
 통로	ช่อง_รายการ	functional-proposal
 통로번호	ช่อง	functional-proposal
+통신	การสื่อสาร	functional-proposal
 통신기억	เครือข่าย_ความจํา	functional-proposal
 통신다리	บริดจ์_3de4fe3a	functional-proposal
 통신다리항목	บริดจ์_รายการ	functional-proposal
@@ -1483,6 +1546,7 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 통신주소묶기	ผูก_อีเมล	functional-proposal
 통신창구	เครือข่าย_แปลง	functional-proposal
 통합시험	การทดสอบ_การหาปริพันธ์	functional-proposal
+특수	พิเศษ	functional-proposal
 특수문자	อักขระพิเศษ	functional-proposal
 틀	กรอบ_ดัชนี	functional-proposal
 틀스택	กรอบ_สแตก	functional-proposal
@@ -1493,6 +1557,7 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 틱수	จํานวนสัญญาณนาฬิกา	functional-proposal
 파랑이동	น้ําเงิน_เลื่อน	functional-proposal
 파이	น้ําเงิน_ช่อง_เลื่อน	functional-proposal
+파이썬	ภาษาไพทอน	functional-proposal
 파이프출력	ไปป์_ผลผลิต	functional-proposal
 파일	แฟ้ม	functional-proposal
 파일객체열기	เปิด_แฟ้ม_วัตถุ	functional-proposal
@@ -1596,14 +1661,17 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 프로그램머리크기	แอป_ส่วนหัว_ขนาด	functional-proposal
 프로그램머리항목크기	แอป_ส่วนหัว_รายการ_ขนาด	functional-proposal
 프로그램실행	ใช้งาน_แอป	functional-proposal
+플래그	ธง	functional-proposal
 필드	ค่าเขตข้อมูล	functional-proposal
 필드상수	เขตข้อมูล_ค่าคงที่	functional-proposal
 필드이름	ชื่อเขตข้อมูล	functional-proposal
+하나	หนึ่ง	functional-proposal
 하드웨어	ฮาร์ดแวร์_ค่า	functional-proposal
 하드웨어시험	การทดสอบ_ฮาร์ดแวร์	functional-proposal
 한국	ประเทศไทย	functional-proposal
 한국어	ไทย	functional-proposal
 한단계실행	ดําเนินการ_ขั้นตอน	functional-proposal
+한쌍	คู่	functional-proposal
 할당	จัดสรร_ที่เก็บ	functional-proposal
 할당마당	การจัดสรร_สนามประลอง	functional-proposal
 할일	งาน_แอคชัน	functional-proposal
@@ -1627,6 +1695,7 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 함수코드	เมธอด_รหัส	functional-proposal
 함수형	เมธอด_ชนิด	functional-proposal
 함수호출	โทร_เมธอด	functional-proposal
+합	ผลรวม	functional-proposal
 합계	รวม_ค่า	functional-proposal
 항목	รายการ_ค่า	functional-proposal
 항목시작	รายการ_เริ่ม	functional-proposal
@@ -1674,6 +1743,7 @@ test_초기화순환	การทดสอบ_การเตรียมใช�
 호스트주소	โฮสต์_อีเมล	functional-proposal
 호스트하드웨어	โฮสต์_ฮาร์ดแวร์	functional-proposal
 호출틀	กรอบ	functional-proposal
+화면	หน้าจอ	functional-proposal
 화면갈무리	สกรีนช็อต	functional-proposal
 화면마당	เดสก์ท็อป	functional-proposal
 화면요소	วิดเจ็ต	functional-proposal

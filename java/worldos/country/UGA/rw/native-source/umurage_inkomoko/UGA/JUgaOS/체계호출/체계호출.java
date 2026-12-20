@@ -8,8 +8,8 @@ import UGA.JUgaOS.sisitemu_ya_dosiye.실행파일적재기;
 import UGA.JUgaOS.sisitemu_ya_dosiye.sisitemu_ya_dosiye;
 import UGA.JUgaOS.sisitemu_ya_dosiye.dosiye_amakuru;
 import UGA.JUgaOS.intima.하드웨어;
-import UGA.JUgaOS.입력.입력관리자;
-import UGA.JUgaOS.입력.입력사건;
+import UGA.JUgaOS.Iyinjiza.입력관리자;
+import UGA.JUgaOS.Iyinjiza.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {
@@ -199,8 +199,8 @@ public final class 체계호출 {
 
     public int 프로그램끝늘리기(Inzira_agaciro 현재과정, int 증가량) {
         int 이전끝 = 현재과정.프로그램끝();
-        int 결과 = 프로그램끝(현재과정, 이전끝 + 증가량);
-        return 결과 < 0 ? 결과 : 이전끝;
+        int Igisubizo = 프로그램끝(현재과정, 이전끝 + 증가량);
+        return Igisubizo < 0 ? Igisubizo : 이전끝;
     }
 
     public int gukora_ibwiriza(Inzira_agaciro 현재과정, byte[] 실행파일) {

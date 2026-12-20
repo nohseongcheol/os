@@ -17,7 +17,7 @@ def कार्यान्वयन_गर्नुहोस्_आदेश()
             सम्पादन_गर्नुहोस्_मान(मेशिन, 'FileDemo.java', स्रोत)
             मेशिन.आदेश('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
             for दोहर्_याउनु_मान in range(2):
-                출력 = मेशिन.आदेश('java FileDemo', ['65\r\n255\r\n66\r\n-1\r\n', 'JAVA FILE IO PASS', 'Exit: 0'])
+                आगत = मेशिन.आदेश('java FileDemo', ['65\r\n255\r\n66\r\n-1\r\n', 'JAVA FILE IO PASS', 'Exit: 0'])
             प्रविष्टि_सूची = मेशिन.आदेश('ls', ['java.txt  3 bytes'])
             आकार = int(re.search(r'FileDemo.class\s+(\d+) bytes', प्रविष्टि_सूची)[1])
             with tempfile.TemporaryDirectory(prefix='jkoros-stream-class-') as 임시:

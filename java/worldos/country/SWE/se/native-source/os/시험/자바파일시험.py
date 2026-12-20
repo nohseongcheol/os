@@ -9,40 +9,40 @@ from 사용자통신시험 import 가상기계, 위치
 from 자바시험 import 편집, 게스트파일
 
 def 실행():
-    결과 = {}
+    boađus = {}
     Gáldu = (위치.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
     for 종류 in ('elf', 'iso'):
-        기계 = 가상기계(위치 / ('build/kernel.' + 종류), 종류, 망=False)
+        mašiidna = 가상기계(위치 / ('build/kernel.' + 종류), 종류, 망=False)
         try:
-            편집(기계, 'FileDemo.java', Gáldu)
-            기계.Gohččun('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
+            편집(mašiidna, 'FileDemo.java', Gáldu)
+            mašiidna.Gohččun('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
             for 반복 in range(2):
-                출력 = 기계.Gohččun('java FileDemo', ['65\r\n255\r\n66\r\n-1\r\n', 'JAVA FILE IO PASS', 'Exit: 0'])
-            목록 = 기계.Gohččun('ls', ['java.txt  3 bytes'])
-            크기 = int(re.search(r'FileDemo.class\s+(\d+) bytes', 목록)[1])
+                출력 = mašiidna.Gohččun('java FileDemo', ['65\r\n255\r\n66\r\n-1\r\n', 'JAVA FILE IO PASS', 'Exit: 0'])
+            목록 = mašiidna.Gohččun('ls', ['java.txt  3 bytes'])
+            Sturrodat = int(re.search(r'FileDemo.class\s+(\d+) bytes', 목록)[1])
             with tempfile.TemporaryDirectory(prefix='jkoros-stream-class-') as 임시:
                 폴더 = Path(임시)
-                게스트파일(기계, 2, 크기, 폴더 / 'FileDemo.class')
+                게스트파일(mašiidna, 2, Sturrodat, 폴더 / 'FileDemo.class')
                 호스트 = subprocess.check_output(['java', '-Xverify:all', '-cp', str(폴더), 'FileDemo'], cwd=str(폴더), universal_newlines=True)
                 assert 호스트 == '65\n255\n66\n-1\nJAVA FILE IO PASS\n', 호스트
                 assert (폴더 / 'java.txt').read_bytes() == b'A\xffB'
-            편집(기계, 'FileDemo.java', Gáldu.replace('output.write(65);', 'output.close(); output.write(65);'))
-            기계.Gohččun('javac FileDemo.java', ['Exit: 0'])
-            기계.Gohččun('java FileDemo', ['IOException: stream closed', 'Exit: 1'])
-            편집(기계, 'FileDemo.java', '''import java.io.FileInputStream;
+            편집(mašiidna, 'FileDemo.java', Gáldu.replace('output.write(65);', 'output.close(); output.write(65);'))
+            mašiidna.Gohččun('javac FileDemo.java', ['Exit: 0'])
+            mašiidna.Gohččun('java FileDemo', ['IOException: stream closed', 'Exit: 1'])
+            편집(mašiidna, 'FileDemo.java', '''import java.io.FileInputStream;
 public class FileDemo {
  public static void main(String[] args) throws Exception {
   FileInputStream input = new FileInputStream("missing.dat");
  }
 }''')
-            기계.Gohččun('javac FileDemo.java', ['Exit: 0'])
-            기계.Gohččun('java FileDemo', ['FileNotFoundException', 'Exit: 1'])
-            기계.Gohččun('run hello recovered', ['Exit: 0'])
-            결과[종류] = 기계.기록.decode('utf-8', 'replace')
+            mašiidna.Gohččun('javac FileDemo.java', ['Exit: 0'])
+            mašiidna.Gohččun('java FileDemo', ['FileNotFoundException', 'Exit: 1'])
+            mašiidna.Gohččun('run hello recovered', ['Exit: 0'])
+            boađus[종류] = mašiidna.기록.decode('utf-8', 'replace')
         finally:
-            기계.Gidde()
+            mašiidna.Gidde()
         print('PASS:', 종류, '게스트 Java Fiila 생성/이어쓰기/바이트/EOF/닫힘/실패/OpenJDK 교차 실행', flush=True)
-    (위치 / 'build/자바파일시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+    (위치 / 'build/자바파일시험.json').write_text(json.dumps(boađus, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':
     실행()

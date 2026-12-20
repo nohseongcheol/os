@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_ຄວາມ	functional-proposal
+test_언어	test_ພາສາ	functional-proposal
 가닥	ສອດຕໍ່_ຄ່າ	functional-proposal
 가닥객체	ສອດຕໍ່_ວັດ_ຖຸ	functional-proposal
 가닥대상	ສອດຕໍ່_ເປົ້າຫມາຍ	functional-proposal
@@ -19,12 +21,15 @@ original	localized	status
 가상주소	ທີ່ຢູ່ຈໍາລອງ	functional-proposal
 가상표시장치	ຈໍາລອງ_ສະແດງຜົນ	functional-proposal
 가상호출	ຈໍາລອງ_ໂທ	functional-proposal
+가운데	ກາງ	functional-proposal
 가지	ສາຂາ_ຄ່າ	functional-proposal
+간격	ການເວັ້ນວ່າງ	functional-proposal
 감시	ຫນ້າຈໍ_ຄ່າ	functional-proposal
 감시경로	ຫນ້າຈໍ_ທາງໂຄຈອນ	functional-proposal
 값	ຄ່າ	functional-proposal
 값269	ຄ່າ_269	functional-proposal
 값길이	ຄ່າ_ຄວາມຍາວ	functional-proposal
+개발	ການພັດທະນາ	functional-proposal
 개인설정	ຕັ້ງຄ່າສ່ວນຕົວ	functional-proposal
 개인쪽	ສ່ວນຕົວ_ຫນ້າ	functional-proposal
 개인쪽만들기	ສ້າງ_ສ່ວນຕົວ_ຫນ້າ	functional-proposal
@@ -32,7 +37,9 @@ original	localized	status
 객체	ວັດ_ຖຸ_ຄ່າ	functional-proposal
 객체참조	ວັດ_ຖຸ_ການ_ອ້າງ_ອີງ	functional-proposal
 갱신	ລຶ້ມຄືນໃຫມ່	functional-proposal
+거리	ໄລຍະຫ່າງ	functional-proposal
 거부	ປະຕິເສດ_ຄ່າ	functional-proposal
+거짓	ຜິດ	functional-proposal
 검사식	ເຊັກເງິນ_ສະແດງສົມຜົນ	functional-proposal
 검사자리	ເຊັກເງິນ_ຈັດຕໍາແຫນ່ງ	functional-proposal
 검증	ຮັບ_ຮອງ	functional-proposal
@@ -59,6 +66,7 @@ original	localized	status
 경로이름	ທາງໂຄຈອນ_ຊື່	functional-proposal
 경로인수	ທາງໂຄຈອນ_ຂໍ້ພິສູດ	functional-proposal
 경로확인	ຮັບ_ຮອງ_ທາງໂຄຈອນ	functional-proposal
+계속	ສືບຕໍ່	functional-proposal
 계승	ແຟັກ_ຕໍ_ຣຽ_ລ	functional-proposal
 계층	ຊັ້ນ_ຄ່າ	functional-proposal
 고객	ລູກຂ່າຍ_ຄ່າ	functional-proposal
@@ -171,6 +179,7 @@ original	localized	status
 길이주소	ຄວາມຍາວ_ອີເມວ	functional-proposal
 길이포인터	ຄວາມຍາວ_ລູກສອນເມົ້າ	functional-proposal
 깃발	ທຸງ_ຄ່າ	functional-proposal
+깊이	ສ່ວນເລິກ	functional-proposal
 꼬리	ຫາງ_ຄ່າ	functional-proposal
 꼬리표들	ແທັກ_ລາຍຊື່	functional-proposal
 꾸러미	ຊຸດ	functional-proposal
@@ -191,6 +200,7 @@ original	localized	status
 끝주소	ຈົບ_ອີເມວ	functional-proposal
 끼워넣기	ການແຊກໃສ່	functional-proposal
 나눔	ການຫານ_ມາດຕະການ	functional-proposal
+나라	ເມືອງ	functional-proposal
 내려받기	ດາວໂຫຼດ	functional-proposal
 내보낼함수	ສົ່ງອອກ_ວິ_ທີ	functional-proposal
 내부값	ໃນເຄື່ອງ	functional-proposal
@@ -198,11 +208,15 @@ original	localized	status
 내용길이	ເນື້ອໃນ_ຄວາມຍາວ	functional-proposal
 내용시작	ເນື້ອໃນ_ເລີ່ມ	functional-proposal
 내용자료	ນ້ໍາຫນັກບັນທຸກ_ຂໍ້ມູນ	functional-proposal
+너비	ຄວາມກວ້າງ	functional-proposal
 넘침	ລົ້ນ_ຄ່າ	functional-proposal
 넘침여부	ລົ້ນ	functional-proposal
+넷째	ທີ່ສີ່	functional-proposal
+높이	ຄວາມສຸງ	functional-proposal
 누르기	ກົດ_ປຸ່ມ	functional-proposal
 다리	ຕົວເຊື່ອມ_ຄ່າ	functional-proposal
 다리형	ຕົວເຊື່ອມ_ພິມ	functional-proposal
+다섯째	ທີ່ຫ້າ	functional-proposal
 다음	ຕໍ່ໄປ_ລາຍການ	functional-proposal
 다음가닥	ຕໍ່ໄປ_ສອດຕໍ່	functional-proposal
 다음과정	ຕໍ່ໄປ_ຂະ_ບວນ_ການ	functional-proposal
@@ -231,6 +245,7 @@ original	localized	status
 대화가능	ເທັກໂນໂລຢີຂໍ້ມູນຂ່າວສານ_ແບບໂຕ້ຕອບ	functional-proposal
 대화허용	ອະນຸຍາດ_ແບບໂຕ້ຕອບ	functional-proposal
 대화형	ແບບໂຕ້ຕອບ	functional-proposal
+더하기	ເຄື່ອງຫມາຍບວກ	functional-proposal
 도구	ເຄື່ອງມື	functional-proposal
 도구글자	ເຄື່ອງມື_ຕົວອັກສອນ	functional-proposal
 도구닫기	ເຄື່ອງມື_ປິດ	functional-proposal
@@ -259,13 +274,17 @@ original	localized	status
 되돌림변경	ຍົກເລີກ_ການປ່ຽນແປງ	functional-proposal
 되돌림자료	ຍົກເລີກ_ຂໍ້ມູນ	functional-proposal
 되돌림저장	ຈຸດກວດກາ	functional-proposal
+둘	ສອງ	functional-proposal
+둘째	ທີ່ສອງ	functional-proposal
 뒤	ກັບ_ຄືນ_ຄ່າ	functional-proposal
 뒤길이	ກັບ_ຄືນ_ຄ່າ_ຄວາມຍາວ	functional-proposal
+뒤로	ກັບຄືນ	functional-proposal
 뒤형	ກັບ_ຄືນ_ຄ່າ_ພິມ	functional-proposal
 들어가기	ປ້ອນ_ເຂົ້າ	functional-proposal
 들어온연결	ເຂົ້າມາ_ການເຊື່ອມຕໍ່	functional-proposal
 등록	ລົງທະບຽນ_ເຂົ້າໃນ	functional-proposal
 따옴표	ອ້າງອີງ	functional-proposal
+뜻	ຄວາມຫມາຍ	functional-proposal
 라이브러리	ຫໍສະຫມຸດ	functional-proposal
 라이선스검토	ໃບອະນຸຍາດ_ທົບ_ທວນ_ຄືນ	functional-proposal
 로그	ບັນທຶກ_ຄ່າ	functional-proposal
@@ -373,7 +392,9 @@ original	localized	status
 문자자료	ຕົວອັກສອນ_ບ່ອນເກັບຊົ່ວຄາວ	functional-proposal
 문자화면	ຕົວອັກສອນ_ສະແດງຜົນ	functional-proposal
 문장	ຄໍາສັ່ງ_ຄ່າ	functional-proposal
+밀리초	ມິນລີວິນາທີ	functional-proposal
 밀어올리기	ເລື່ອນ	functional-proposal
+바꾸기	ແທນທີ່	functional-proposal
 바로가기	ທາງລັດ_ຄ່າ	functional-proposal
 바이트	ໄບ_ຄ່າ	functional-proposal
 바이트값	ໄບ_ຂໍ້ມູນ	functional-proposal
@@ -389,6 +410,7 @@ original	localized	status
 받음	ຕອບຮັບ_ການເຊື່ອມຕໍ່	functional-proposal
 방송	ອອກອາກາດ_ຄ່າ	functional-proposal
 방식	ວິ_ທີ_ໂຫມດ	functional-proposal
+방향	ທິດທາງ	functional-proposal
 배열	ການຈັດຄ່າຮອບວຽນ_ຄ່າ	functional-proposal
 배열길이	ການຈັດຄ່າຮອບວຽນ_ຄວາມຍາວ	functional-proposal
 배열만들기	ຈັດສັນ_ການຈັດຄ່າຮອບວຽນ	functional-proposal
@@ -495,8 +517,10 @@ original	localized	status
 빌드	ສ້າງ_ລະບົບ	functional-proposal
 빌드경로	ສ້າງ_ທາງໂຄຈອນ	functional-proposal
 빌드하기	ສ້າງ_3bf98865	functional-proposal
+빼기	ເຄື່ອງຫມາຍລົບ	functional-proposal
 뿌리	ເລກຮາກ_ຄ່າ	functional-proposal
 뿌리주소	ເລກຮາກ_ອີເມວ	functional-proposal
+사각형	ຮູບສີ່ແຈສາກ	functional-proposal
 사건	ງານ	functional-proposal
 사건목록	ງານ_ລາຍຊື່	functional-proposal
 사건처리	ຈັດ_ການ_ງານ	functional-proposal
@@ -562,8 +586,11 @@ original	localized	status
 상태예외	ສະຖານະ_ຂໍ້ຍົກເວັ້ນ	functional-proposal
 상태포트	ສະຖານະ_ຜອດ	functional-proposal
 상호통신망등록	ລົງທະບຽນ_ໄອພີ	functional-proposal
+새라이브러리	ກຸ່ມແຟ້ມໃຫມ່	functional-proposal
+색	ສີ	functional-proposal
 색인	ຄົ້ນຫາ_ດັດຊະນີ	functional-proposal
 생성	ສ້າງ_167eff27	functional-proposal
+서버	ເຊີຟເວີ	functional-proposal
 서식	ຮູບແບບ	functional-proposal
 선언	ການປະກາດ	functional-proposal
 선언표	ການປະກາດ_ຕາຕະລາງ	functional-proposal
@@ -571,6 +598,7 @@ original	localized	status
 선택	ການ_ເລືອກ_ຄ່າ	functional-proposal
 선택기	ຕົວ_ໃຊ້_ເລືອກ_a916db4e	functional-proposal
 선택사항	ຕົວເລືອກ	functional-proposal
+설명	ລາຍລະອຽດ	functional-proposal
 설정	ການຕັ້ງຄ່າ	functional-proposal
 설정값	ການຕັ້ງຄ່າ_ຄ່າ	functional-proposal
 설정경로	ການຕັ້ງຄ່າ_ທາງໂຄຈອນ	functional-proposal
@@ -581,10 +609,12 @@ original	localized	status
 설정파일	ການຕັ້ງຄ່າ_ຟາຍ	functional-proposal
 설치	ຕິດຕັ້ງ_ຄ່າ	functional-proposal
 설치경로	ການຕິດຕັ້ງ_ທາງໂຄຈອນ	functional-proposal
+성공	ຄວາມສໍາເລັດ	functional-proposal
 세로	ລວງຕັ້ງ_ຈັດຕໍາແຫນ່ງ	functional-proposal
 세로이동	ລວງຕັ້ງ	functional-proposal
 세로좌표	ປຸ່ມ_Y_ຈຸດປະສານ	functional-proposal
 셈통	ເຄື່ອງ_ນັບ_ຄ່າ	functional-proposal
+셋째	ທີ່ສາມ	functional-proposal
 셸	ເຊລ	functional-proposal
 셸대기중	ເຊລ_ກໍາ_ລັງລໍຖ້າ	functional-proposal
 셸도구	ເຊລ_ເຄື່ອງມື	functional-proposal
@@ -608,7 +638,9 @@ original	localized	status
 수동배치	ເຮັດເອົາເອງ_ຮູບແບບ	functional-proposal
 수동연결	ເຮັດເອົາເອງ_ການເຊື່ອມຕໍ່	functional-proposal
 수동연결준비	ກະ_ກຽມ_ເຮັດເອົາເອງ_ການເຊື່ອມຕໍ່	functional-proposal
+수량	ປະລິມານ	functional-proposal
 수문자	ຕົວເລກ_ຕົວອັກສອນ	functional-proposal
+수정	ປັບປຸງ	functional-proposal
 순서	ລໍາດັບ_ຄ່າ	functional-proposal
 순서들	ລໍາດັບ_ລາຍຊື່	functional-proposal
 순환	ຮອບ_ຄ່າ	functional-proposal
@@ -669,6 +701,7 @@ original	localized	status
 쓰기위치	ຂຽນ_ຈັດຕໍາແຫນ່ງ	functional-proposal
 씨앗	ຊີດ_ຄ່າ	functional-proposal
 씨앗상태	ຊີດ_ສະຖານະ	functional-proposal
+아래	ລຸ່ມ	functional-proposal
 아이피	ທີ່ຢູ່_IP	functional-proposal
 안내	ຂໍ້ແນະນໍາການໃຊ້_eb81d7d9	functional-proposal
 안내문	ພຣອມ	functional-proposal
@@ -732,9 +765,11 @@ original	localized	status
 예외종	ຂໍ້ຍົກເວັ້ນ_ປະເພດສິ່ງຂອງ	functional-proposal
 예외참조	ຂໍ້ຍົກເວັ້ນ_ການ_ອ້າງ_ອີງ	functional-proposal
 예외처리	ຈັດ_ການ_ຂໍ້ຍົກເວັ້ນ	functional-proposal
+예제	ຕົວຢ່າງ	functional-proposal
 오류	ຂໍ້ຜິດພາດ	functional-proposal
 오류값	ລະຫັດຂັດຂ້ອງ	functional-proposal
 오류참조	ຂໍ້ຜິດພາດ_ການ_ອ້າງ_ອີງ	functional-proposal
+오른쪽	ຂວາ	functional-proposal
 오프라인	ເທັກໂນໂລຢີຂໍ້ມູນຂ່າວສານ_ອອບລາຍ	functional-proposal
 올리기	ໂອນອອກ_ໄຟລ໌	functional-proposal
 올릴이름	ໂອນອອກ_ຊື່	functional-proposal
@@ -744,6 +779,7 @@ original	localized	status
 완충크기	ບ່ອນເກັບຊົ່ວຄາວ_ຂະ_ຫນາດ	functional-proposal
 외부원문	ຕົ້ນນ້ໍາ	functional-proposal
 외부참조	ການ_ອ້າງ_ອີງ_ທາງນອກ	functional-proposal
+왼쪽	ຊ້າຍ	functional-proposal
 요소	ອົງປະກອບ_ຄ່າ	functional-proposal
 우편자료	ກ່ອງເມວ_ຂໍ້ມູນ	functional-proposal
 우편함	ກ່ອງເມວ	functional-proposal
@@ -776,6 +812,7 @@ original	localized	status
 원소형식	ອົງປະກອບ	functional-proposal
 원천	ດັ້ງເດີມ_ແຫຼ່ງທີ່ມາ	functional-proposal
 원천파일	ດັ້ງເດີມ_ແຫຼ່ງທີ່ມາ_ໄຟລ໌	functional-proposal
+위	ເທິງ	functional-proposal
 위치	ຈັດຕໍາແຫນ່ງ	functional-proposal
 위치값	ຈັດຕໍາແຫນ່ງ_ຄ່າ	functional-proposal
 위치얻기	ຮັບ_ຈັດຕໍາແຫນ່ງ	functional-proposal
@@ -795,6 +832,7 @@ original	localized	status
 이더넷접속번호	ການເຊື່ອມຕໍ່ແບບຜ່ານສາຍ_ຜອດ	functional-proposal
 이더넷틀	ການເຊື່ອມຕໍ່ແບບຜ່ານສາຍ_ກອບ	functional-proposal
 이더넷틀인가	ເທັກໂນໂລຢີຂໍ້ມູນຂ່າວສານ_ການເຊື່ອມຕໍ່ແບບຜ່ານສາຍ_ກອບ	functional-proposal
+이동	ຍ້າຍ	functional-proposal
 이름	ຊື່	functional-proposal
 이름값	ຊື່_ຄ່າ	functional-proposal
 이름검사	ເຊັກເງິນ_ຊື່	functional-proposal
@@ -812,6 +850,7 @@ original	localized	status
 이름형식	ຊື່_ຮູບແບບ	functional-proposal
 이미지	ສ້າງ_ຮູບ_302bae12	functional-proposal
 이용허락파일	ໃບອະນຸຍາດ	functional-proposal
+이유	ເຫດຜົນ	functional-proposal
 인수기억	ຂໍ້ພິສູດ_ຄວາມຈໍາ	functional-proposal
 인수목록	ຂໍ້ພິສູດ_ລາຍຊື່	functional-proposal
 인수바이트	ຂໍ້ພິສູດ_ໄບ	functional-proposal
@@ -834,6 +873,8 @@ original	localized	status
 읽기작업	ຜູ້ອ່ານ	functional-proposal
 읽기전용	ອ່ານ_ເທົ່າ_ນັ້ນ_ຄ່າ	functional-proposal
 읽기전용값	ອ່ານ_ເທົ່າ_ນັ້ນ_ລະຫັດ	functional-proposal
+입력	ຂາເຂົ້າ	functional-proposal
+입력줄	ໃສ່ເສັ້ນ	functional-proposal
 입력칸	ຂໍ້ຄວາມ_ຊ່ອງຂໍ້ມູນ	functional-proposal
 입출력	ໄອ_ໂອ	functional-proposal
 입출력예외	ໄອ_ໂອ_ຂໍ້ຍົກເວັ້ນ	functional-proposal
@@ -860,6 +901,7 @@ original	localized	status
 자리	ຈັດຕໍາແຫນ່ງ_ດັດຊະນີ	functional-proposal
 자리값	ດັດຊະນີ_ຄ່າ	functional-proposal
 자릿값	ຕົວເລກ	functional-proposal
+자바	ພາສາຈາວາ	functional-proposal
 자식	ເດັກ_ນ້ອຍ_ຄ່າ	functional-proposal
 자식공간	ເດັກ_ນ້ອຍ_ພື້ນທີ່	functional-proposal
 자식식별자	ເດັກ_ນ້ອຍ_ຕົວ_ກໍາ_ນົດ	functional-proposal
@@ -1036,6 +1078,8 @@ original	localized	status
 쪽찾기	ຊອກຫາ_ຫນ້າ	functional-proposal
 쪽크기	ຂະ_ຫນາດ_ຫນ້າ	functional-proposal
 쪽표	ຫນ້າ_ຕາຕະລາງ	functional-proposal
+차이	ຜົນລັບ	functional-proposal
+참	ຖືກ	functional-proposal
 참조	ການ_ອ້າງ_ອີງ	functional-proposal
 참조얻기	ຮັບ_ການ_ອ້າງ_ອີງ	functional-proposal
 참조이름	ການ_ອ້າງ_ອີງ_ຊື່	functional-proposal
@@ -1060,14 +1104,18 @@ original	localized	status
 처리	ຂະ_ບວນ_ການ_ຄ່າ_ເຂົ້າໃນ	functional-proposal
 처리방식	ຂະ_ບວນ_ການ_ໂຫມດ	functional-proposal
 첨자	ຕົວ_ຫ້ອຍ_ຄ່າ	functional-proposal
+첫째	ທີ່ນຶ່ງ	functional-proposal
 체계	ລະບົບປະຕິບັດການ_ຄ່າ	functional-proposal
 체계도구	ລະບົບ_ເຄື່ອງມື	functional-proposal
 체계이름	ລະບົບ_ຊື່	functional-proposal
 체계조회	ຄິວຣີ_ລະບົບ	functional-proposal
+초	ວິນາທີ	functional-proposal
 초기화	ລິເລີ່ມ	functional-proposal
 초점	ໂຟກັສ	functional-proposal
 초점요소	ຮວມ	functional-proposal
 최근	ບໍ່_ດົນ_ມາ_ນີ້_ຄ່າ	functional-proposal
+최대	ໃຫ່ຍສຸດ	functional-proposal
+최소	ນ້ອຍສຸດ	functional-proposal
 출력파일	ໄຟລ໌ສົ່ງອອກ	functional-proposal
 취소	ຍົກເລີກ_ການຄໍານວນ	functional-proposal
 층	ຊັ້ນ_ດັດຊະນີ	functional-proposal
@@ -1132,6 +1180,7 @@ original	localized	status
 통과	ປີ້_ຄ່າ	functional-proposal
 통로	ຊ່ອງທາງ_ເຂົ້າໃນ	functional-proposal
 통로번호	ຊ່ອງທາງ	functional-proposal
+통신	ການຕິດຕໍ່	functional-proposal
 통신기억	ເຄືອຂ່າຍ_ຄວາມຈໍາ	functional-proposal
 통신다리	ເຄືອຂ່າຍ_ຕົວເຊື່ອມ	functional-proposal
 통신다리항목	ເຄືອຂ່າຍ_ຕົວເຊື່ອມ_ເຂົ້າໃນ	functional-proposal
@@ -1158,6 +1207,7 @@ original	localized	status
 통신제어블록	ການສົ່ງ_ຄວບຄຸມ_ບລັອກ	functional-proposal
 통신주소묶기	ຜູກ_ມັດ_ອີເມວ	functional-proposal
 통신창구	ເຄືອຂ່າຍ_ຜອດ	functional-proposal
+특수	ພິເສດ	functional-proposal
 특수문자	ຕົວ_ອັກ_ສອນ_ພິ_ເສດ	functional-proposal
 틀	ກອບ_ດັດຊະນີ	functional-proposal
 틀명령	ກອບ_ຄໍາແນະນໍາ	functional-proposal
@@ -1166,6 +1216,7 @@ original	localized	status
 틀처리	ຂະ_ບວນ_ການ_ກອບ	functional-proposal
 틀초기화	ລິເລີ່ມ_ກອບ	functional-proposal
 틀함수	ກອບ_ວິ_ທີ	functional-proposal
+파이썬	ໄພທອນ	functional-proposal
 파일	ຟາຍ	functional-proposal
 파일객체열기	ສ້າງ_ຟາຍ_ວັດ_ຖຸ	functional-proposal
 파일기술자	ຟາຍ_ຈັດ_ການ	functional-proposal
@@ -1251,10 +1302,13 @@ original	localized	status
 프로그램머리크기	ແອັບ_ສ່ວນຫົວ_ຂະ_ຫນາດ	functional-proposal
 프로그램머리항목크기	ແອັບ_ສ່ວນຫົວ_ເຂົ້າໃນ_ຂະ_ຫນາດ	functional-proposal
 프로그램실행	ແລ່ນ_ແອັບ	functional-proposal
+플래그	ທຸງ	functional-proposal
 필드	ຊ່ອງຂໍ້ມູນ_ຄ່າ	functional-proposal
 필드상수	ຊ່ອງຂໍ້ມູນ_ຄ່າຄົງທີ່	functional-proposal
 필드이름	ຊື່_ບ່ອນ_ປ້ອນ_ຂໍ້_ມູນ	functional-proposal
+하나	ຫນຶ່ງ	functional-proposal
 한국	ລາວ	functional-proposal
+한쌍	ຄູ່	functional-proposal
 할당	ຈັດສັນ_ບ່ອນເກັບຂໍ້ມູນ	functional-proposal
 할당마당	ການຈັດສັນ_ເວທີ	functional-proposal
 할일	ຫນ້າວຽກ_ຄໍາສັ່ງ	functional-proposal
@@ -1277,6 +1331,7 @@ original	localized	status
 함수코드	ວິ_ທີ_ລະຫັດ	functional-proposal
 함수형	ວິ_ທີ_ພິມ	functional-proposal
 함수호출	ໂທ_ວິ_ທີ	functional-proposal
+합	ຜົນລວມ	functional-proposal
 항목	ເຂົ້າໃນ_ຄ່າ	functional-proposal
 항목시작	ເຂົ້າໃນ_ເລີ່ມ	functional-proposal
 항목자리	ເຂົ້າໃນ_ຈັດຕໍາແຫນ່ງ	functional-proposal
@@ -1307,6 +1362,7 @@ original	localized	status
 호스트시작	ໂຮສ_ການ_ເລີ່ມ_ຕົ້ນ	functional-proposal
 호스트주소	ໂຮສ_ອີເມວ	functional-proposal
 호출틀	ກອບ	functional-proposal
+화면	ຫນ້າຈໍ	functional-proposal
 화면갈무리	ພາບຫນ້າຈໍ	functional-proposal
 화면마당	ເດັສທັອບ	functional-proposal
 화면요소	ວິດເຈັດ	functional-proposal
@@ -1320,6 +1376,7 @@ original	localized	status
 화소확인	ເຊັກເງິນ_ເປ_ລ	functional-proposal
 확장	ສ່ວນຂະຫຍາຍ_ຄ່າ	functional-proposal
 확장오류	ສ່ວນຂະຫຍາຍ_ຂໍ້ຜິດພາດ	functional-proposal
+환경	ສະພາບແວດລ້ອມ	functional-proposal
 활동시각	ກິດ_ຈະ_ກໍາ	functional-proposal
 활성	ວ່າງ	functional-proposal
 활성인가	ເທັກໂນໂລຢີຂໍ້ມູນຂ່າວສານ_ວ່າງ	functional-proposal

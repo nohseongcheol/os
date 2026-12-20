@@ -55,5 +55,627 @@
     "verified_lexeme_history": null,
     "whole_roles": 1544,
     "pending_roles": 2087
+  },
+  "residual_names": {
+    "global_roles": {
+      "너비": "širina",
+      "높이": "visina",
+      "둘": "dva",
+      "밀리초": "milisekunda",
+      "색": "boja",
+      "설명": "Opis",
+      "접두": "Prefiks",
+      "초": "sekunda",
+      "가운데": "među",
+      "간격": "Prostor",
+      "나누기": "znak_dijeljenja",
+      "나라": "zemlja",
+      "더하기": "znak_plus",
+      "문서": "Dokumentacija",
+      "방향": "Pravac",
+      "빼기": "znak_minus",
+      "사각형": "pravougaonik",
+      "셋째": "treći",
+      "속도": "brzina",
+      "예제": "Primjeri",
+      "왼쪽": "Lijevo",
+      "첫째": "prvi",
+      "하나": "jedan",
+      "화면": "Ekran",
+      "깊이": "Dubina",
+      "나눗셈": "dijeljenje",
+      "넷째": "četvrti",
+      "다섯째": "peti",
+      "새라이브러리": "Nova_biblioteka",
+      "새이름": "Novi_naziv",
+      "수정": "Izmijeni",
+      "아래": "Dno",
+      "위": "Vrh",
+      "입력": "Ulaz",
+      "입력줄": "Linija_unosa",
+      "자바": "Java",
+      "최대": "Maksimum",
+      "최소": "Minimum",
+      "통신": "Komunikacija",
+      "특수": "Posebno",
+      "플래그": "Zastavice",
+      "test_낱말": "test_Riječ",
+      "test_언어": "test_Jezik"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "među",
+      "plm/56139/bos-000"
+    ],
+    "간격": [
+      "Prostor",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "글쇠판": [
+      "tastatura",
+      "cldr/keyboard"
+    ],
+    "기호": [
+      "simbol",
+      "plm/28403114/bos-000"
+    ],
+    "깊이": [
+      "Dubina",
+      "ui/libreoffice/81f12a100b2e348a"
+    ],
+    "나누기": [
+      "znak dijeljenja",
+      "cldr/annotation-➗"
+    ],
+    "나눗셈": [
+      "dijeljenje",
+      "wikt-fr/40102092/2"
+    ],
+    "나라": [
+      "zemlja",
+      "plm/34353/bos-000"
+    ],
+    "너비": [
+      "širina",
+      "wd/P2049"
+    ],
+    "넷째": [
+      "četvrti",
+      "number-tables/bosnian.htm"
+    ],
+    "높이": [
+      "visina",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "peti",
+      "number-tables/bosnian.htm"
+    ],
+    "더하기": [
+      "znak plus",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "Alati",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "dva",
+      "panlex/207/bos-000/23"
+    ],
+    "문서": [
+      "Dokumentacija",
+      "ui/gnome-builder/6a68a41e40649ed4"
+    ],
+    "밀리초": [
+      "milisekunda",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "Pravac",
+      "ui/gtk/60041dd87409b06f"
+    ],
+    "빼기": [
+      "znak minus",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "pravougaonik",
+      "plm/30786786/bos-000"
+    ],
+    "새라이브러리": [
+      "Nova biblioteka",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "Novi naziv",
+      "ui/libreoffice/4db13c920910af6d"
+    ],
+    "색": [
+      "boja",
+      "wd/Q1075"
+    ],
+    "선택사항": [
+      "Opcije",
+      "ui/libreoffice/29c4cb07d8bf5f46"
+    ],
+    "설명": [
+      "Opis",
+      "mw/listfiles_description"
+    ],
+    "설정": [
+      "Postavke",
+      "ui/gtk/2762d4edf524f1a9"
+    ],
+    "셋째": [
+      "treći",
+      "plm/28612062/bos-000"
+    ],
+    "속도": [
+      "brzina",
+      "plm/42945/bos-000"
+    ],
+    "수정": [
+      "Izmijeni",
+      "ui/libreoffice/c9c4ca6370b242f4"
+    ],
+    "아래": [
+      "Dno",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "언어": [
+      "Jezik",
+      "mw/pagelang-language"
+    ],
+    "열기": [
+      "Otvori",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "예제": [
+      "Primjeri",
+      "ui/nautilus/9538a137951cd508"
+    ],
+    "왼쪽": [
+      "Lijevo",
+      "ui/gtk/ee2d65d716bcff19"
+    ],
+    "위": [
+      "Vrh",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "위치": [
+      "Pozicija",
+      "ui/gtk/0b99c5b0c00a3636"
+    ],
+    "인수": [
+      "Argumenti",
+      "ui/glib/ba23e6e8b44596bf"
+    ],
+    "입력": [
+      "Ulaz",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "입력줄": [
+      "Linija unosa",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "Prefiks",
+      "mw/interwiki-prefix-label"
+    ],
+    "정수": [
+      "cijeli broj",
+      "wd/Q12503"
+    ],
+    "중지": [
+      "Zaustavi",
+      "ui/gtk/6ffda5fd75fe43e2"
+    ],
+    "첫째": [
+      "prvi",
+      "plm/30778232/bos-000"
+    ],
+    "초": [
+      "sekunda",
+      "cldr/duration-second"
+    ],
+    "최대": [
+      "Maksimum",
+      "ui/libreoffice/d9b6bb85e0bebf57"
+    ],
+    "최소": [
+      "Minimum",
+      "ui/libreoffice/5ff2eba703adde53"
+    ],
+    "크기": [
+      "Veličina",
+      "ui/gtk/2381f137c7b80bd8"
+    ],
+    "통신": [
+      "Komunikacija",
+      "ui/libreoffice/38d789ae55867e43"
+    ],
+    "특수": [
+      "Posebno",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "플래그": [
+      "Zastavice",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "하나": [
+      "jedan",
+      "plm/19702155/bos-000"
+    ],
+    "화면": [
+      "Ekran",
+      "ui/gtk/ae7e01f36b8da1ac"
+    ]
+  },
+  "dictionary_sources": {
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/81f12a100b2e348a": {
+      "component": "svx",
+      "context": "extrustiondepthdialog|label2",
+      "korean": "깊이",
+      "msgid": "Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wikt-fr/40102092/2": {
+      "entry": "division",
+      "role": "나눗셈",
+      "translation_section": 2,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40102092"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "number-tables/bosnian.htm": {
+      "language": "Bosnian",
+      "sha256": "366825f6535bd6244cc6f3413dc0532a8ae8a0836c483fca42666b27838063e3",
+      "url": "https://www.omniglot.com/language/numbers/bosnian.htm"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "ui/gnome-builder": {
+      "sha256": "4687b93c47cd1e33665a2dc503790b6213ee827872fc004d978d14bcbfa9b495",
+      "url": "https://download.gnome.org/sources/gnome-builder/47/gnome-builder-47.2.tar.xz"
+    },
+    "ui/gnome-builder/6a68a41e40649ed4": {
+      "component": "po",
+      "context": "",
+      "korean": "문서",
+      "msgid": "Documentation",
+      "roles": [
+        "문서"
+      ]
+    },
+    "ui/gtk/60041dd87409b06f": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/4db13c920910af6d": {
+      "component": "sc",
+      "context": "movecopysheet|newNameLabel",
+      "korean": "새 이름(_N)",
+      "msgid": "New _name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/libreoffice/29c4cb07d8bf5f46": {
+      "component": "sfx2",
+      "context": "STR_GID_OPTIONS",
+      "korean": "선택사항",
+      "msgid": "Options",
+      "roles": [
+        "선택사항"
+      ]
+    },
+    "ui/gtk/2762d4edf524f1a9": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "설정",
+      "msgid": "Settings",
+      "roles": [
+        "설정"
+      ]
+    },
+    "ui/libreoffice/c9c4ca6370b242f4": {
+      "component": "svx",
+      "context": "chinesedictionary|modify",
+      "korean": "수정(_M)",
+      "msgid": "_Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/9538a137951cd508": {
+      "component": "po",
+      "context": "",
+      "korean": "예제: ",
+      "msgid": "Examples: ",
+      "roles": [
+        "예제"
+      ]
+    },
+    "ui/gtk/ee2d65d716bcff19": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "왼쪽(_L)",
+      "msgid": "_Left",
+      "roles": [
+        "왼쪽"
+      ]
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/gtk/0b99c5b0c00a3636": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "위치",
+      "msgid": "Position",
+      "roles": [
+        "위치"
+      ]
+    },
+    "ui/glib": {
+      "sha256": "05c2031f9bdf6b5aba7a06ca84f0b4aced28b19bf1b50c6ab25cc675277cbc3f",
+      "url": "https://download.gnome.org/sources/glib/2.82/glib-2.82.5.tar.xz"
+    },
+    "ui/glib/ba23e6e8b44596bf": {
+      "component": "po",
+      "context": "",
+      "korean": "인수:\n",
+      "msgid": "Arguments:\n",
+      "roles": [
+        "인수"
+      ]
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "ui/gtk/6ffda5fd75fe43e2": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "ui/libreoffice/d9b6bb85e0bebf57": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최대",
+      "msgid": "Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "ui/libreoffice/5ff2eba703adde53": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최소",
+      "msgid": "Minimum",
+      "roles": [
+        "최소"
+      ]
+    },
+    "ui/gtk/2381f137c7b80bd8": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "ui/libreoffice/38d789ae55867e43": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_COMMUNICATION",
+      "korean": "통신",
+      "msgid": "Communication",
+      "roles": [
+        "통신"
+      ]
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "ui/gtk/ae7e01f36b8da1ac": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "화면",
+      "msgid": "Screen",
+      "roles": [
+        "화면"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_Riječ",
+      "subject_role": "단어",
+      "attestation": [
+        "Riječ",
+        "ui/libreoffice/a87ce2a1f348c0e8"
+      ],
+      "sources": {
+        "ui/libreoffice": {
+          "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+          "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+        },
+        "ui/libreoffice/a87ce2a1f348c0e8": {
+          "component": "cui",
+          "context": "editdictionarydialog|word_label",
+          "korean": "단어(_W)",
+          "msgid": "_Word",
+          "roles": [
+            "단어"
+          ]
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Jezik",
+      "subject_role": "언어",
+      "attestation": [
+        "Jezik",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

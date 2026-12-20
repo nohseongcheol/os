@@ -7,8 +7,8 @@ public final class úložné_zariadenie_kontakt {
         for (int INDEX = 0; INDEX < 4; INDEX++) telefón_VALUE.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int Spustiť_2 = telefón_VALUE.밀리초();
-        while (telefón_VALUE.밀리초() - Spustiť_2 < 500) {
+        int Spustiť_2 = telefón_VALUE.milisekunda();
+        while (telefón_VALUE.milisekunda() - Spustiť_2 < 500) {
             int Stav_VALUE = telefón_VALUE.입출력바이트읽기(0x1f7);
             if (Stav_VALUE == 0 || Stav_VALUE == 255) return -19;
             if ((Stav_VALUE & 128) == 0) {

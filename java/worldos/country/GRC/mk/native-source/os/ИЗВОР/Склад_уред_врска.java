@@ -7,8 +7,8 @@ public final class Склад_уред_врска {
         for (int INDEX = 0; INDEX < 4; INDEX++) уред_VALUE.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int Изврши_2 = уред_VALUE.밀리초();
-        while (уред_VALUE.밀리초() - Изврши_2 < 500) {
+        int Изврши_2 = уред_VALUE.милисекунда();
+        while (уред_VALUE.милисекунда() - Изврши_2 < 500) {
             int статус_VALUE = уред_VALUE.입출력바이트읽기(0x1f7);
             if (статус_VALUE == 0 || статус_VALUE == 255) return -19;
             if ((статус_VALUE & 128) == 0) {

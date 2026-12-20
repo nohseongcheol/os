@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_പദം	functional-proposal
+test_언어	test_ഭാഷ	functional-proposal
 가닥	ത്രെഡ്_മൂല്യം	functional-proposal
 가닥객체	ത്രെഡ്_ഓബ്ജക്റ്റ്	functional-proposal
 가닥대상	ത്രെഡ്_ലക്ഷ്യം	functional-proposal
@@ -19,12 +21,15 @@ original	localized	status
 가상주소	അയഥാര്_ഥ_വിലാസം	functional-proposal
 가상표시장치	അയഥാര്_ഥ_പ്രദര്_ശനം	functional-proposal
 가상호출	അയഥാര്_ഥ_കോൾ	functional-proposal
+가운데	നടുക്	functional-proposal
 가지	ശാഖ_മൂല്യം	functional-proposal
+간격	വിടവു്	functional-proposal
 감시	മോണിട്ടര്_മൂല്യം	functional-proposal
 감시경로	മോണിട്ടര്_പാത	functional-proposal
 값	മൂല്യം	functional-proposal
 값269	മൂല്യം_269	functional-proposal
 값길이	മൂല്യം_ദൈര്_ഘ്യം	functional-proposal
+개발	വികസനം	functional-proposal
 개인설정	സ്വകാര്യ_സജ്ജീകരണം	functional-proposal
 개인쪽	സ്വകാര്യ_പേജ്	functional-proposal
 개인쪽만들기	സൃഷ്_ടിക്കുക_സ്വകാര്യ_പേജ്	functional-proposal
@@ -34,7 +39,9 @@ original	localized	status
 객체유효	വിവര_സാങ്കേതികവിദ്യ_സാധുതയുളള_ഓബ്ജക്റ്റ്	functional-proposal
 객체참조	ഓബ്ജക്റ്റ്_റഫറൻസ്	functional-proposal
 갱신	പുതുക്കിയെടുക്കുക	functional-proposal
+거리	അകലം	functional-proposal
 거부	നിരസിക്കുക_മൂല്യം	functional-proposal
+거짓	തെറ്റ്	functional-proposal
 검사식	ചെക്ക്_വ്യഞ്ജകം	functional-proposal
 검사자리	ചെക്ക്_പദവി	functional-proposal
 검증	സാധൂകരിക്കുക	functional-proposal
@@ -50,6 +57,7 @@ original	localized	status
 결과경로	അളവ്_പാത	functional-proposal
 결과자료	അളവ്_ഡാറ്റാ	functional-proposal
 겹	ആവരണം_മൂല്യം	functional-proposal
+경계	അതിർത്തി	functional-proposal
 경로	വഴി	functional-proposal
 경로검사	ചെക്ക്_പാത	functional-proposal
 경로길이	പാത_ദൈര്_ഘ്യം	functional-proposal
@@ -62,6 +70,7 @@ original	localized	status
 경로이름	പാത_നാ_മം	functional-proposal
 경로인수	പാത_ആര്_ഗ്യുമെന്_റ്	functional-proposal
 경로확인	സാധൂകരിക്കുക_പാത	functional-proposal
+계속	തുടരുക	functional-proposal
 계승	ക്രമഗുണിതം	functional-proposal
 계층	ലെയര്_മൂല്യം	functional-proposal
 고객	ക്ലയന്_റ്_മൂല്യം	functional-proposal
@@ -176,6 +185,7 @@ original	localized	status
 길이주소	ദൈര്_ഘ്യം_ഇമെയിൽ	functional-proposal
 길이포인터	ദൈര്_ഘ്യം_പോയിന്_റര്	functional-proposal
 깃발	ഫ്ലാഗുചെയ്യുക_മൂല്യം	functional-proposal
+깊이	ആഴം	functional-proposal
 꺼내기	പോപ്പ്_മൂല്യം	functional-proposal
 꼬리	ടെയ്_ല്_മൂല്യം	functional-proposal
 꼬리표들	ടാഗുകള്_ലിസ്റ്റ്	functional-proposal
@@ -199,7 +209,10 @@ original	localized	status
 끝점	അവസാനിപ്പിക്കുക_പോയിന്റ്	functional-proposal
 끝주소	അവസാനിപ്പിക്കുക_ഇമെയിൽ	functional-proposal
 끼워넣기	ചേര്_ക്കുക	functional-proposal
+나누기	ഹരിക്കുക	functional-proposal
 나눔	ഹരണം_അളവ്	functional-proposal
+나눗셈	ഹരണം	functional-proposal
+나라	രാജ്യം	functional-proposal
 내려받기	ഡൗൺലോഡ്	functional-proposal
 내보낼함수	എക്_സ്_പോർട്ടുചെയ്യുക_విధానం	functional-proposal
 내부값	ലോക്കല്	functional-proposal
@@ -207,12 +220,16 @@ original	localized	status
 내용길이	ഉള്ളടക്കം_ദൈര്_ഘ്യം	functional-proposal
 내용시작	ഉള്ളടക്കം_ആരംഭം	functional-proposal
 내용자료	പേലോഡ്_ഡാറ്റാ	functional-proposal
+너비	വീതി	functional-proposal
 넓은글자	വിസ്തൃതമായ_പ്രതീകം	functional-proposal
 넘침	കവിഞ്ഞ്_പോകല്_മൂല്യം	functional-proposal
 넘침여부	കവിഞ്ഞ്_പോകല്	functional-proposal
+넷째	നാലാം	functional-proposal
+높이	ഉയരം	functional-proposal
 누르기	ക്ലിക്ക്_ചെയ്യുക_ബട്ടണ്	functional-proposal
 다리	ബ്രിഡ്_ജ്_മൂല്യം	functional-proposal
 다리형	ബ്രിഡ്_ജ്_ടൈപ്പ്_ചെയ്യുക	functional-proposal
+다섯째	അഞ്ചാം	functional-proposal
 다음	അടുത്തത്_ഇനം	functional-proposal
 다음가닥	അടുത്തത്_ത്രെഡ്	functional-proposal
 다음과정	അടുത്തത്_പ്രോസസ്	functional-proposal
@@ -246,6 +263,8 @@ original	localized	status
 대화가능	വിവര_സാങ്കേതികവിദ്യ_ഇടപെടാനുതകുന്ന	functional-proposal
 대화허용	അനുവദിക്കുക_ഇടപെടാനുതകുന്ന	functional-proposal
 대화형	ഇടപെടാനുതകുന്ന	functional-proposal
+더하기	കൂട്ടുക	functional-proposal
+덧셈	സങ്കലനം	functional-proposal
 도구	ഉപകരണങ്ങൾ	functional-proposal
 도구글자	ഉപകരണം_പ്രതീകം	functional-proposal
 도구닫기	ഉപകരണം_അടയ്ക്കുക	functional-proposal
@@ -273,8 +292,11 @@ original	localized	status
 되돌림변경	പൂര്_വ്വാവസ്ഥയിലാക്കുക_മാറ്റങ്ങൾ	functional-proposal
 되돌림자료	പൂര്_വ്വാവസ്ഥയിലാക്കുക_ഡാറ്റാ	functional-proposal
 되돌림저장	ചെക്ക്_പോയിന്_റ്	functional-proposal
+둘	രണ്ടു	functional-proposal
+둘째	രണ്ടാം	functional-proposal
 뒤	പിന്നിലേക്ക്_മൂല്യം	functional-proposal
 뒤길이	പിന്നിലേക്ക്_മൂല്യം_ദൈര്_ഘ്യം	functional-proposal
+뒤로	പിന്നോട്ട്	functional-proposal
 뒤형	പിന്നിലേക്ക്_മൂല്യതരം	functional-proposal
 듣기	ശ്രദ്ധിക്കുക_അവസാനബിന്ദു	functional-proposal
 듣는곳	ശ്രവിക്കൽ_അവസാനബിന്ദു	functional-proposal
@@ -282,6 +304,7 @@ original	localized	status
 들어온연결	ഇൻകമിംഗ്_കണക്ഷൻ	functional-proposal
 등록	രജിസ്_റ്റർ_ചെയ്യുക_എന്_ട്രി	functional-proposal
 따옴표	ഉദ്ധരണി	functional-proposal
+뜻	അർത്ഥം	functional-proposal
 라이브러리	లైబ్రరీ	functional-proposal
 라이선스검토	ലൈസൻസ്_അവലോകനം	functional-proposal
 로그	ലോഗ്_മൂല്യം	functional-proposal
@@ -371,6 +394,7 @@ original	localized	status
 묶음도구	ശേഖരം_ഉപകരണം	functional-proposal
 묶음수	സംഘം_വലുപ്പം_ക്രമീകരിക്കുക	functional-proposal
 문맥	സന്ദര്_ഭം_മൂല്യം	functional-proposal
+문서	വിവരണക്കുറിപ്പുകള്	functional-proposal
 문서관리	ഡോക്യുമെന്_റ്_മാനേജര്	functional-proposal
 문자값	പ്രതീകകോഡ്	functional-proposal
 문자단말	ലിഖിതം_ടെർമിനൽ	functional-proposal
@@ -389,6 +413,7 @@ original	localized	status
 문자자료	പ്രതീകം_ബഫര്	functional-proposal
 문자화면	പ്രതീകം_പ്രദര്_ശനം	functional-proposal
 문장	പ്രസ്താവന_മൂല്യം	functional-proposal
+밀리초	മില്ലിസെക്കൻഡ്	functional-proposal
 밀어올리기	സ്_ക്രോള്_ചെയ്യുക	functional-proposal
 바꾸기	പകരംവയ്ക്കുക_മൂല്യം	functional-proposal
 바꿈요청	മാറ്റികൊടുക്കുക_HTTP_അപേക്ഷ	functional-proposal
@@ -407,6 +432,7 @@ original	localized	status
 받음	സ്വീകരിക്കുക_കണക്ഷൻ	functional-proposal
 방송	പ്രക്ഷേപണം_മൂല്യം	functional-proposal
 방식	విధానం_മോഡ്	functional-proposal
+방향	ദിശ	functional-proposal
 배열	അരേ_മൂല്യം	functional-proposal
 배열길이	അരേ_ദൈര്_ഘ്യം	functional-proposal
 배열만들기	അനുവദിക്കുക_അരേ	functional-proposal
@@ -516,8 +542,10 @@ original	localized	status
 빌드	ബിൽഡ്_సిస్టమ్	functional-proposal
 빌드경로	ബിൽഡ്_പാത	functional-proposal
 빌드하기	ബിൽഡ്	functional-proposal
+빼기	കിഴിക്കുക	functional-proposal
 뿌리	വർഗ്ഗമൂലം_മൂല്യം	functional-proposal
 뿌리주소	വർഗ്ഗമൂലം_ഇമെയിൽ	functional-proposal
+사각형	ചതുരം	functional-proposal
 사건	ഇവന്റ്	functional-proposal
 사건들	ഇവന്_റുകൾ_ലിസ്റ്റ്	functional-proposal
 사건목록	ഇവന്റ്_ലിസ്റ്റ്	functional-proposal
@@ -588,6 +616,9 @@ original	localized	status
 상태예외	അവസ്ഥ_ഒഴിവാക്കൽ	functional-proposal
 상태포트	അവസ്ഥ_പോര്_ട്ട്	functional-proposal
 상호통신망등록	രജിസ്_റ്റർ_ചെയ്യുക_ഇന്_റര്_നെറ്റ്_പ്രോട്ടോക്കോള്	functional-proposal
+새라이브러리	പുതിയ_ലൈബ്രറി	functional-proposal
+새이름	പുതിയ_നാമം	functional-proposal
+색	നിറം	functional-proposal
 색인	തിരഞ്ഞു_നോക്കൽ_സൂചിക	functional-proposal
 생성	സൃഷ്_ടിക്കുക	functional-proposal
 서버	സെര്_വര്_മൂല്യം	functional-proposal
@@ -600,6 +631,7 @@ original	localized	status
 선택	തിരഞ്ഞെടുക്കല്_മൂല്യം	functional-proposal
 선택기	సెలక్టర్_a916db4e	functional-proposal
 선택사항	ഐച്ഛികങ്ങള്	functional-proposal
+설명	വിവരണം	functional-proposal
 설정	സജ്ജീകരണം	functional-proposal
 설정값	ക്രമീകരണം_മൂല്യം	functional-proposal
 설정경로	ക്രമീകരണം_പാത	functional-proposal
@@ -611,10 +643,12 @@ original	localized	status
 설정확인	പരിശോധിക്കുക_ക്രമീകരണം	functional-proposal
 설치	ഇന്_സ്റ്റാള്_ചെയ്യുക_മൂല്യം	functional-proposal
 설치경로	ഇന്_സ്റ്റാള്_ചെയ്യല്_പാത	functional-proposal
+성공	വിജയം	functional-proposal
 세로	ലംബം_പദവി	functional-proposal
 세로이동	ലംബം	functional-proposal
 세로좌표	Y_ബട്ടൺ_ഏകോപനം	functional-proposal
 셈통	కౌంటర్_മൂല്യം	functional-proposal
+셋째	മൂന്നാം	functional-proposal
 셸	ഷെല്	functional-proposal
 셸대기중	ഷെല്_കാക്കൽ	functional-proposal
 셸도구	ഷെല്_ഉപകരണങ്ങൾ	functional-proposal
@@ -627,6 +661,7 @@ original	localized	status
 소유	ഉടമ_മൂല്യം	functional-proposal
 소유자	ഉടമ_ഓബ്ജക്റ്റ്	functional-proposal
 소유종	ഉടമ	functional-proposal
+속도	വേഗത	functional-proposal
 속성	ആട്രിബ്യൂട്ട്_മൂല്യം	functional-proposal
 속성값	ആട്രിബ്യൂട്ട്_ഡാറ്റാ	functional-proposal
 속성이름	ആട്രിബ്യൂട്ട്_നാ_മം	functional-proposal
@@ -639,6 +674,7 @@ original	localized	status
 수동연결	കരകൃത_കണക്ഷൻ	functional-proposal
 수동연결준비	തയ്യാറാക്കുക_കരകൃത_കണക്ഷൻ	functional-proposal
 수문자	അക്കം_പ്രതീകം	functional-proposal
+수정	പരിഷ്കരിക്കുക	functional-proposal
 순서	ക്രമം_മൂല്യം	functional-proposal
 순서들	ക്രമം_ലിസ്റ്റ്	functional-proposal
 순환	സൈക്കിൾ_മൂല്യം	functional-proposal
@@ -717,6 +753,7 @@ original	localized	status
 쓰기전용	എഴുതാന്_മാത്രം_മൂല്യം	functional-proposal
 씨앗	സീഡ്_മൂല്യം	functional-proposal
 씨앗상태	സീഡ്_അവസ്ഥ	functional-proposal
+아래	താഴെ	functional-proposal
 아이피	IP_വിലാസം	functional-proposal
 안내	readme_ഫയല്_eb81d7d9	functional-proposal
 안내문	പ്രോംപ്റ്റ്	functional-proposal
@@ -785,9 +822,11 @@ original	localized	status
 예외종	ഒഴിവാക്കൽ_ക്ലാസ്	functional-proposal
 예외참조	ഒഴിവാക്കൽ_റഫറൻസ്	functional-proposal
 예외처리	കൈകാര്യംചെയ്യല്_ഒഴിവാക്കൽ	functional-proposal
+예제	ഉദാഹരണം	functional-proposal
 오류	പിശക്	functional-proposal
 오류값	തെറ്റ്_കോഡ്	functional-proposal
 오류참조	തെറ്റ്_റഫറൻസ്	functional-proposal
+오른쪽	വലത്	functional-proposal
 오프라인	വിവര_സാങ്കേതികവിദ്യ_ഓഫ്_ലൈന്	functional-proposal
 올리기	അപ്_ലോഡ്_ഫയലുകൾ	functional-proposal
 올릴이름	അപ്_ലോഡ്_നാ_മം	functional-proposal
@@ -796,6 +835,7 @@ original	localized	status
 완충공간	ബഫര്_സംഭരണം	functional-proposal
 완충크기	ബഫറിന്_റെ_വലുപ്പം	functional-proposal
 외부원문	അപ്_സ്_ട്രീം	functional-proposal
+왼쪽	ഇടത്	functional-proposal
 요소	ഘടകാംശം_മൂല്യം	functional-proposal
 요청	HTTP_അപേക്ഷ	functional-proposal
 요청값	HTTP_അപേക്ഷ_മൂല്യം	functional-proposal
@@ -832,6 +872,7 @@ original	localized	status
 원소형식	ഘടകഭാഗം	functional-proposal
 원천	പാരമ്പര്യ_ഉറവിടം	functional-proposal
 원천파일	പാരമ്പര്യ_ഉറവിടം_ഫയലുകൾ	functional-proposal
+위	മുകളില്	functional-proposal
 위치	സ്ഥാനം	functional-proposal
 위치값	പദവി_മൂല്യം	functional-proposal
 위치얻기	നേടുക_പദവി	functional-proposal
@@ -874,6 +915,8 @@ original	localized	status
 이름형식	നാ_മം_ఫార్మాట్	functional-proposal
 이미지	ബിൽഡ്_ഇമേജ്	functional-proposal
 이용허락파일	ലൈസൻസ്	functional-proposal
+이유	കാരണം	functional-proposal
+이후	ശേഷം	functional-proposal
 인수기억	ആര്_ഗ്യുമെന്_റ്_മെമ്മറി	functional-proposal
 인수목록	ആര്_ഗ്യുമെന്_റ്_ലിസ്റ്റ്	functional-proposal
 인수바이트	ആര്_ഗ്യുമെന്_റ്_బైట్	functional-proposal
@@ -898,6 +941,7 @@ original	localized	status
 읽기작업	റീഡര്	functional-proposal
 읽기전용	വായന_മാത്രം_മൂല്യം	functional-proposal
 읽기전용값	വായന_മാത്രം_കോഡ്	functional-proposal
+입력	ഇന്പുട്ട്	functional-proposal
 입력칸	പാഠ_മണ്ഡലം	functional-proposal
 입력흐름	ഇന്_പുട്ട്_തുടര്_ച്ച	functional-proposal
 입출력	ഇന്_പുട്ട്_ഔട്ട്_പുട്ട്	functional-proposal
@@ -925,6 +969,7 @@ original	localized	status
 자리	പദവി_സൂചിക	functional-proposal
 자리값	സൂചിക_മൂല്യം	functional-proposal
 자릿값	അക്കം	functional-proposal
+자바	ജാവ	functional-proposal
 자식	കുട്ടി_മൂല്യം	functional-proposal
 자식공간	കുട്ടി_സ്ഥലം	functional-proposal
 자식식별자	കുട്ടി_ఐడెంటిఫయర్	functional-proposal
@@ -991,6 +1036,7 @@ original	localized	status
 접근	ആക്സസ്_എന്_ട്രി	functional-proposal
 접근값	ആക്സസ്_മൂല്യം	functional-proposal
 접근권한	അനുമതി	functional-proposal
+접두	പൂർവ്വാക്ഷരങ്ങൾ	functional-proposal
 접속	കണക്ഷൻ_e05f319b	functional-proposal
 접속번호	പോര്_ട്ട്_നമ്പര്	functional-proposal
 접속설정	പ്രൊഫൈൽ	functional-proposal
@@ -1031,6 +1077,7 @@ original	localized	status
 종료값	പുറത്തുകടക്കൽ_കോഡ്	functional-proposal
 종료시키기	അവസാനിപ്പിക്കുക	functional-proposal
 종료정책	നയം	functional-proposal
+종류	ഗണം	functional-proposal
 종상태	ക്ലാസ്_നിർവ്വചനം_അവസ്ഥ	functional-proposal
 종이름	ക്ലാസ്_നിർവ്വചനം_നാ_മം	functional-proposal
 종잠금	ക്ലാസ്_ലോക്ക്	functional-proposal
@@ -1112,6 +1159,7 @@ original	localized	status
 쪽찾기	കണ്ടെത്തുക_പേജ്	functional-proposal
 쪽크기	പേജ്_വലുപ്പം	functional-proposal
 쪽표	പേജ്_పట్టిక	functional-proposal
+참	ശരി	functional-proposal
 참조	റഫറൻസ്	functional-proposal
 참조얻기	നേടുക_റഫറൻസ്	functional-proposal
 참조이름	റഫറൻസ്_നാ_മം	functional-proposal
@@ -1138,14 +1186,18 @@ original	localized	status
 처리	പ്രോസസ്_മൂല്യം_എന്_ട്രി	functional-proposal
 처리방식	പ്രോസസ്_മോഡ്	functional-proposal
 첨자	സബ്സ്ക്രിപ്റ്റ്_മൂല്യം	functional-proposal
+첫째	ഒന്നാം	functional-proposal
 체계	ഓപ്പറേറ്റിംഗ്_സിസ്റ്റം_മൂല്യം	functional-proposal
 체계도구	సిస్టమ్_ഉപകരണം	functional-proposal
 체계이름	సిస్టమ్_നാ_മം	functional-proposal
 체계조회	ചോദ്യം_సిస్టమ్	functional-proposal
+초	സെക്കൻഡ്	functional-proposal
 초기화	തുടക്കമിടുക	functional-proposal
 초점	ഫോക്കസ്	functional-proposal
 초점요소	ഫോക്കസ്_ഡ്	functional-proposal
 최근	സമീപകാലം_മൂല്യം	functional-proposal
+최대	ഏറ്റവും_കൂടിയ	functional-proposal
+최소	ഏറ്റവും_കുറഞ്ഞ	functional-proposal
 추적기록	ട്രെയ്സ്_ലോഗ്	functional-proposal
 출력	ഫലം	functional-proposal
 출력파일	ഔട്ട്_പുട്ട്_ഫയല്	functional-proposal
@@ -1216,6 +1268,7 @@ original	localized	status
 통과	കൈമാറുക_മൂല്യം	functional-proposal
 통로	ചാനല്_എന്_ട്രി	functional-proposal
 통로번호	ചാനല്	functional-proposal
+통신	ആശയവിനിമയം	functional-proposal
 통신기억	നെറ്റ്_വർക്ക്_മെമ്മറി	functional-proposal
 통신다리	നെറ്റ്_വർക്ക്_ബ്രിഡ്_ജ്	functional-proposal
 통신다리항목	നെറ്റ്_വർക്ക്_ബ്രിഡ്_ജ്_എന്_ട്രി	functional-proposal
@@ -1243,6 +1296,7 @@ original	localized	status
 통신종단점만들기	സൃഷ്_ടിക്കുക_അവസാനബിന്ദു	functional-proposal
 통신주소묶기	బైండ్_చేయి_ഇമെയിൽ	functional-proposal
 통신창구	നെറ്റ്_വർക്ക്_പോര്_ട്ട്	functional-proposal
+특수	വിശേഷ	functional-proposal
 특수문자	പ്രത്യേക_പ്രതീകം	functional-proposal
 틀	ఫ్రేమ్_സൂചിക	functional-proposal
 틀명령	ఫ్రేమ్_നിര്_ദേശം	functional-proposal
@@ -1252,6 +1306,7 @@ original	localized	status
 틀처리	പ്രോസസ്_ఫ్రేమ్	functional-proposal
 틀초기화	തുടക്കമിടുക_ఫ్రేమ్	functional-proposal
 틀함수	ఫ్రేమ్_విధానం	functional-proposal
+파이썬	പൈത്തൺ	functional-proposal
 파일	ഫയല്	functional-proposal
 파일객체열기	തുറക്കുക_ഫയല്_ഓബ്ജക്റ്റ്	functional-proposal
 파일기술자	ഫയല്_കൈകാര്യംചെയ്യല്	functional-proposal
@@ -1347,9 +1402,11 @@ original	localized	status
 프로그램머리크기	പ്രോഗ്രാം_ശീർഷകം_വലുപ്പം_ക്രമീകരിക്കുക	functional-proposal
 프로그램머리항목크기	പ്രോഗ്രാം_ശീർഷകം_എന്_ട്രി_വലുപ്പം_ക്രമീകരിക്കുക	functional-proposal
 프로그램실행	റണ്_പ്രോഗ്രാം	functional-proposal
+플래그	പതാക	functional-proposal
 필드	മണ്ഡലം_മൂല്യം	functional-proposal
 필드상수	മണ്ഡലം_സ്ഥിരം	functional-proposal
 필드이름	ഫീല്_ഡ്_നാമം	functional-proposal
+하나	ഒന്നു	functional-proposal
 한국	യുണൈറ്റഡ്_അറബ്_എമിറൈറ്റ്_സ്	functional-proposal
 할당	അനുവദിക്കുക_സംഭരണം	functional-proposal
 할당마당	അനുവദിക്കല്_അരീന	functional-proposal
@@ -1374,6 +1431,7 @@ original	localized	status
 함수코드	విధానం_കോഡ്	functional-proposal
 함수형	విధానం_ടൈപ്പ്_ചെയ്യുക	functional-proposal
 함수호출	കോൾ_విధానం	functional-proposal
+합	തുക	functional-proposal
 항목	എന്_ട്രി_മൂല്യം	functional-proposal
 항목시작	എന്_ട്രി_ആരംഭം	functional-proposal
 항목자리	എന്_ട്രി_പദവി	functional-proposal
@@ -1419,10 +1477,12 @@ original	localized	status
 확인	പരിശോധിക്കുക	functional-proposal
 확장	വിപുലീകരണം_മൂല്യം	functional-proposal
 확장오류	വിപുലീകരണം_തെറ്റ്	functional-proposal
+환경	പരിസരം	functional-proposal
 활동시각	പ്രവര്_ത്തനം	functional-proposal
 활성	സജീവ	functional-proposal
 활성인가	വിവര_സാങ്കേതികവിദ്യ_സജീവ	functional-proposal
 활성화	ഓൺ_ചെയ്യുക	functional-proposal
+회전	ഭ്രമണം	functional-proposal
 흐름	സ്ട്രീം_മൂല്യം	functional-proposal
 흐름쓰기	റൈറ്റ്_ചെയ്യുക_സ്ട്രീം	functional-proposal
 흐름쓰기객체	സ്ട്രീം_റൈറ്റര്_ഓബ്ജക്റ്റ്	functional-proposal

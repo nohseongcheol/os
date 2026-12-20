@@ -10,7 +10,7 @@ public final class povratna_zanka_mreža {
     static int[] sprednja_VALUE = new int[8];
     static int[] element_COUNT = new int[8];
     static int[] RECEIVED_vrata = new int[8];
-    static int[] 길이 = new int[32];
+    static int[] dolžina = new int[32];
     static int[] 보낸창구 = new int[32];
     static int[] podatki = new int[32 * 512];
     static int[] Naprej_VALUE = new int[512];
@@ -28,9 +28,9 @@ public final class povratna_zanka_mreža {
         }
         return -98;
     }
-    public static int Ustvari_vnos(int območje_VALUE_0e9a97ab, int 종류, int primer_VALUE) {
+    public static int Ustvari_vnos(int območje_VALUE_0e9a97ab, int vrsta, int primer_VALUE) {
         if (območje_VALUE_0e9a97ab != 2) return -97;
-        if (종류 != 2 || (primer_VALUE != 0 && primer_VALUE != 17)) return -93;
+        if (vrsta != 2 || (primer_VALUE != 0 && primer_VALUE != 17)) return -93;
         for (int 칸 = 0; 칸 < 8; 칸++) if (uporaba_VALUE[칸] == 0) {
             uporaba_VALUE[칸] = 1; vrata_VALUE[칸] = 0; naslov[칸] = 0; sprednja_VALUE[칸] = 0; element_COUNT[칸] = 0; RECEIVED_vrata[칸] = 0;
             return 칸 + 32;
@@ -68,7 +68,7 @@ public final class povratna_zanka_mreža {
         if (element_COUNT[cilj_VALUE] == 4) return -11;
         int kazalec_mesta = cilj_VALUE * 4 + (sprednja_VALUE[cilj_VALUE] + element_COUNT[cilj_VALUE]) % 4;
         for (int bajt_VALUE = 0; bajt_VALUE < Velikost; bajt_VALUE++) podatki[kazalec_mesta * 512 + bajt_VALUE] = Naprej_VALUE[bajt_VALUE];
-        길이[kazalec_mesta] = Velikost; 보낸창구[kazalec_mesta] = vrata_VALUE[칸]; element_COUNT[cilj_VALUE]++;
+        dolžina[kazalec_mesta] = Velikost; 보낸창구[kazalec_mesta] = vrata_VALUE[칸]; element_COUNT[cilj_VALUE]++;
         return Velikost;
     }
     public static int sprejeti_sprejemati_prejeti_prejemati(int INDEX, int zmogljivost_VALUE) {
@@ -77,7 +77,7 @@ public final class povratna_zanka_mreža {
         if (zmogljivost_VALUE < 0 || zmogljivost_VALUE > 512) return -22;
         if (element_COUNT[칸] == 0) return -11;
         int kazalec_mesta = 칸 * 4 + sprednja_VALUE[칸];
-        int Velikost = 길이[kazalec_mesta] < zmogljivost_VALUE ? 길이[kazalec_mesta] : zmogljivost_VALUE;
+        int Velikost = dolžina[kazalec_mesta] < zmogljivost_VALUE ? dolžina[kazalec_mesta] : zmogljivost_VALUE;
         for (int bajt_VALUE = 0; bajt_VALUE < Velikost; bajt_VALUE++) Naprej_VALUE[bajt_VALUE] = podatki[kazalec_mesta * 512 + bajt_VALUE];
         RECEIVED_vrata[칸] = 보낸창구[kazalec_mesta]; sprednja_VALUE[칸] = (sprednja_VALUE[칸] + 1) % 4; element_COUNT[칸]--;
         return Velikost;

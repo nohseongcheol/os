@@ -446,7 +446,7 @@ static intptr_t llamadaSistemaNativo(marcoUsuario *entradaElementoArchivo) {
 }
 #include "compatibilidadLinux.inc"
 static intptr_t LlamadaSistema(marcoUsuario *entradaElementoArchivo) {
-    network_poll();
+    inspeccionarRed();
     return aBILinux ? llamadaSistemaLinux(entradaElementoArchivo) : llamadaSistemaNativo(entradaElementoArchivo);
 }
 static void núcleoRetornar(marcoUsuario *entradaElementoArchivo, int resultado) {
@@ -581,3 +581,14 @@ uintptr_t validarUsuarioPlaca(void) {
         if (eLFValidarUsuario(ejecutablesInválido[índiceOrdinal].Datos, ejecutablesInválido[índiceOrdinal].tamaño) != errorCódigoEjecutableUsuario) return índiceOrdinal + 1;
     return 0;
 }
+
+extern __typeof__(archivoLinuxUsuarioPlaca) board_user_linux_file __attribute__((alias("archivoLinuxUsuarioPlaca")));
+extern __typeof__(archivoUsuarioPlaca) board_user_file __attribute__((alias("archivoUsuarioPlaca")));
+extern __typeof__(byteArgumentosLlamadaPlaca) board_args_byte __attribute__((alias("byteArgumentosLlamadaPlaca")));
+extern __typeof__(controlUsuarioPlaca) board_user_control __attribute__((alias("controlUsuarioPlaca")));
+extern __typeof__(eLFValidarUsuario) user_validate_elf __attribute__((alias("eLFValidarUsuario")));
+extern __typeof__(excepciónUsuario) user_exception __attribute__((alias("excepciónUsuario")));
+extern __typeof__(inicioPosiciónArgumentosLlamadaPlaca) board_args_begin __attribute__((alias("inicioPosiciónArgumentosLlamadaPlaca")));
+extern __typeof__(operaciónInicializaciónSistemaUsuario) user_system_init __attribute__((alias("operaciónInicializaciónSistemaUsuario")));
+extern __typeof__(ponerEnMarchaUsuarioPlaca) board_user_run __attribute__((alias("ponerEnMarchaUsuarioPlaca")));
+extern __typeof__(validarUsuarioPlaca) board_user_validate __attribute__((alias("validarUsuarioPlaca")));

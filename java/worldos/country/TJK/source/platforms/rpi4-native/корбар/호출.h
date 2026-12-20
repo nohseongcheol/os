@@ -2,7 +2,7 @@
 #define 자체사용자호출머리
 #include <stdint.h>
 #include <stddef.h>
-// JKOROS ABI v1: x8=호출 индекс, x0..x5=인수, x0=결과/음수 Хато. Linux ABI 아님.
+// JKOROS ABI v1: x8=호출 индекс, x0..x5=인수, x0=натиҷа/음수 Хато. Linux ABI 아님.
 static inline intptr_t 사용자호출(uintptr_t индекс, uintptr_t 가, uintptr_t 나, uintptr_t 다,
                                 uintptr_t 라, uintptr_t 마, uintptr_t 바) {
     register uintptr_t 저장기영 __asm__("x0") = 가;
@@ -22,11 +22,11 @@ static inline intptr_t корбар_ҳофиза_анҷом_додан(uintptr_t
 static inline intptr_t 화면너비읽기(void) { return 사용자호출(22, 0, 0, 0, 0, 0, 0); }
 static inline intptr_t 화면높이읽기(void) { return 사용자호출(22, 1, 0, 0, 0, 0, 0); }
 static inline intptr_t 화면키기다리기(void) {
-    intptr_t 결과 = 사용자호출(16, 0, 0, 0, 0, 0, 0);
-    if (결과 < 0) return 결과;
-    do { 결과 = 사용자호출(16, 1, 0, 0, 0, 0, 0); } while (결과 == -11);
+    intptr_t натиҷа = 사용자호출(16, 0, 0, 0, 0, 0, 0);
+    if (натиҷа < 0) return натиҷа;
+    do { натиҷа = 사용자호출(16, 1, 0, 0, 0, 0, 0); } while (натиҷа == -11);
     사용자호출(16, 2, 0, 0, 0, 0, 0);
-    return 결과;
+    return натиҷа;
 }
 static inline intptr_t 사용자인수개수(void) { return 사용자호출(15, UINTPTR_MAX, 0, 0, 0, 0, 0); }
 static inline intptr_t корбар_аргумент(unsigned индекс, char *Мӯҳтаво_қимат, size_t андоза_кардан) {

@@ -103,7 +103,7 @@ def main():
             script = "import pathlib; value=input('Ctrl+Space: '); pathlib.Path('/home/user/터미널입력검증.txt').write_text(value.strip(),encoding='utf-8'); print('입력 결과:',value); input('Enter to close: ')"
             encoded = base64.b64encode(script.encode()).decode()
             send("printf '%s' '" + encoded + "' | base64 -d > /tmp/terminal-input.py")
-            send('jkoros-terminal -report-fonts -geometry 88x8+120+420 -title "한글 터미널" -e python3 /tmp/terminal-input.py >/tmp/xterm-fonts.log 2>&1 &')
+            send('jkoros-terminal -report-fonts -geometry 88x8+120+420 -title "한글 擬終端器" -e python3 /tmp/terminal-input.py >/tmp/xterm-fonts.log 2>&1 &')
             time.sleep(10)
             type_hangul(client, 250, 480)
             send('for n in $(seq 1 60); do [ -f ~/터미널입력검증.txt ] && break; sleep 1; done')

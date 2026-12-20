@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""기존 འགྲུལ_ལམ 호환 진입점. 실제 구현: ../도구/터미널글꼴빌드.py"""
+"""기존 འགྲུལ_ལམ 호환 진입점. 실제 구현: ../ལག_ཆས_ཚུ/터미널글꼴빌드.py"""
 import importlib as 가져오기
 import sys as 체계
 from pathlib import Path as འགྲུལ_ལམ
-체계.path.insert(0, str(འགྲུལ_ལམ(__file__).resolve().parents[1] / '도구'))
+체계.path.insert(0, str(འགྲུལ_ལམ(__file__).resolve().parents[1] / 'ལག_ཆས_ཚུ'))
 if __name__ == '__main__':
     import runpy as 실행기
     실행기.run_module('터미널글꼴빌드', run_name='__main__', alter_sys=True)

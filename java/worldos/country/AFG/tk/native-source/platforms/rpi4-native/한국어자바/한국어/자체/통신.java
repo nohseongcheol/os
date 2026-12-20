@@ -27,12 +27,12 @@ public final class 통신 {
     public static String 받기(DatagramSocket 종단) throws 입출력예외 {
         try {
         byte[] baýt_baha = new byte[512]; DatagramPacket 전문 = new DatagramPacket(baýt_baha, baýt_baha.length); 종단.receive(전문);
-        byte[] 결과 = new byte[전문.getLength()]; System.arraycopy(baýt_baha, 0, 결과, 0, 결과.length); return 문자.koddan_aç_maglumat(결과);
+        byte[] netije = new byte[전문.getLength()]; System.arraycopy(baýt_baha, 0, netije, 0, netije.length); return 문자.koddan_aç_maglumat(netije);
         } catch (java.io.IOException Hata) { throw 예외변환.I_O(Hata); }
         catch (RuntimeException Hata) { throw 예외변환.ýerine_ýetir_buýruk(Hata); }
     }
-    public static void 대기시간(DatagramSocket 종단, int 밀리초) throws 입출력예외 {
-        try { 종단.setSoTimeout(밀리초);
+    public static void 대기시간(DatagramSocket 종단, int millisekunt) throws 입출력예외 {
+        try { 종단.setSoTimeout(millisekunt);
         } catch (java.io.IOException Hata) { throw 예외변환.I_O(Hata); }
         catch (RuntimeException Hata) { throw 예외변환.ýerine_ýetir_buýruk(Hata); }
     }

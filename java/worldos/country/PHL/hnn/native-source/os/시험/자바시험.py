@@ -181,9 +181,9 @@ def 주코드(자료):
         종류 = 자료[위치값]
         위치값 += 1
         if 종류 == 1:
-            길이 = 짧()
-            문자들[수] = 자료[위치값:위치값 + 길이]
-            위치값 += 길이
+            aba = 짧()
+            문자들[수] = 자료[위치값:위치값 + aba]
+            위치값 += aba
         elif 종류 in (7, 8): 위치값 += 2
         elif 종류 in (3, 9, 10, 12): 위치값 += 4
         else: raise AssertionError(종류)
@@ -220,15 +220,15 @@ def 적재시험():
 }''')
         subprocess.run(['javac', '--release', '8', '-encoding', 'UTF-8', str(원문)], check=True)
         원본 = (폴더 / 'Imported.class').read_bytes()
-        코드, 길이 = 주코드(원본)
+        코드, aba = 주코드(원본)
         변형 = {}
         자료 = bytearray(원본); 자료[0] = 0; 변형['BadMagic'] = 자료
         자료 = bytearray(원본); 자료[7] = 61; 변형['BadVer'] = 자료
         자료 = bytearray(원본); 자료[8:10] = b'\xff\xff'; 변형['BadPool'] = 자료
-        자료 = bytearray(원본); 자료[코드:코드 + 길이] = bytes(길이)
-        자료[코드:코드 + 3] = b'\xa7\x00\x01'; 자료[코드 + 길이 - 1] = 177; 변형['BadJump'] = 자료
-        자료 = bytearray(원본); 자료[코드:코드 + 길이] = bytes(길이)
-        자료[코드] = 87; 자료[코드 + 길이 - 1] = 177; 변형['BadStack'] = 자료
+        자료 = bytearray(원본); 자료[코드:코드 + aba] = bytes(aba)
+        자료[코드:코드 + 3] = b'\xa7\x00\x01'; 자료[코드 + aba - 1] = 177; 변형['BadJump'] = 자료
+        자료 = bytearray(원본); 자료[코드:코드 + aba] = bytes(aba)
+        자료[코드] = 87; 자료[코드 + aba - 1] = 177; 변형['BadStack'] = 자료
         # 이름 검사를 통과시켜 실제 실행 중의 스택 오류까지 검사한다.
         변형['BadStack'] = 변형['BadStack'].replace(b'Imported', b'BadStack')
         항목 = ['Imported.class=' + str(폴더 / 'Imported.class'), 'Imported.java=' + str(원문)]

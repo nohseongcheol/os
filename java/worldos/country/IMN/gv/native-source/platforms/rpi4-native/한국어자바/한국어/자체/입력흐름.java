@@ -10,17 +10,17 @@ public final class 입력흐름 {
         } catch (java.io.IOException Doilleid) { throw 예외변환.입출력(Doilleid); }
         catch (RuntimeException Doilleid) { throw 예외변환.실행(Doilleid); }
     }
-    public int 읽기(byte[] 자료) throws 입출력예외 {
-        try { return 표준흐름.read(자료);
+    public int 읽기(byte[] nheeghyn) throws 입출력예외 {
+        try { return 표준흐름.read(nheeghyn);
         } catch (java.io.IOException Doilleid) { throw 예외변환.입출력(Doilleid); }
         catch (RuntimeException Doilleid) { throw 예외변환.실행(Doilleid); }
     }
-    public int 읽기(byte[] 자료, int Roie, int 길이) throws 입출력예외 {
-        try { return 표준흐름.read(자료, Roie, 길이);
+    public int 읽기(byte[] nheeghyn, int Roie, int 길이) throws 입출력예외 {
+        try { return 표준흐름.read(nheeghyn, Roie, 길이);
         } catch (java.io.IOException Doilleid) { throw 예외변환.입출력(Doilleid); }
         catch (RuntimeException Doilleid) { throw 예외변환.실행(Doilleid); }
     }
-    public void 닫기() throws 입출력예외 {
+    public void Dooiney() throws 입출력예외 {
         try { 표준흐름.close();
         } catch (java.io.IOException Doilleid) { throw 예외변환.입출력(Doilleid); }
         catch (RuntimeException Doilleid) { throw 예외변환.실행(Doilleid); }

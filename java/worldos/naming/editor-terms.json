@@ -1,0 +1,2935 @@
+{
+  "attribution": "Community translators listed in @metadata.authors in each catalog at the cited release.",
+  "catalogs": {
+    "extensions/VisualEditor/lib/ve/i18n": {
+      "text": "visualeditor-linkcontext-label-label"
+    },
+    "extensions/WikiEditor/i18n": {
+      "toolbar": "wikieditor-toolbar"
+    },
+    "languages/i18n": {
+      "error": "error",
+      "file": "nstab-image",
+      "messages": "allmessages",
+      "name": "rcfilters-savedqueries-new-name-label",
+      "remove": "filedelete-legend",
+      "save": "savechanges",
+      "size": "listfiles_size"
+    },
+    "resources/lib/ooui/i18n": {
+      "choose": "ooui-selectfile-button-select"
+    },
+    "skins/MinervaNeue/i18n": {
+      "settings": "mobile-frontend-main-menu-settings"
+    }
+  },
+  "languages": {
+    "ab": {
+      "error": "Агха",
+      "file": "Афаил",
+      "settings": "Архиарақәа",
+      "size": "Ашәагаа"
+    },
+    "abr": {
+      "settings": "Sɛtense"
+    },
+    "ace": {
+      "choose": "Piléh beureukaih",
+      "error": "Seunalah",
+      "file": "Beureukah",
+      "messages": "Peusan sistem",
+      "save": "Keubah neuubah",
+      "settings": "Atô",
+      "size": "Rayek",
+      "toolbar": "Bateueng alat peusaneut"
+    },
+    "af": {
+      "choose": "Kies 'n lêer",
+      "error": "Fout",
+      "file": "Lêer",
+      "messages": "Stelselboodskappe",
+      "name": "Naam",
+      "remove": "Skrap lêer",
+      "save": "Stoor wysigings",
+      "settings": "Voorkeure",
+      "size": "Grootte",
+      "text": "Teks",
+      "toolbar": "Wysigingswerksbalk"
+    },
+    "aln": {
+      "error": "Gabim",
+      "file": "Skeda"
+    },
+    "alt": {
+      "error": "Јастыра",
+      "file": "Файл",
+      "messages": "Системаныҥ јетирӱзи",
+      "name": "Ады",
+      "remove": "Файлды јоголтор",
+      "save": "Солынтыларды артызар",
+      "settings": "Эптештирӱ",
+      "size": "Кеми"
+    },
+    "am": {
+      "error": "ስኅተት",
+      "file": "ፋይል",
+      "messages": "የድረገጽ መልክ መልእክቶች",
+      "remove": "ፋይልን ለማጥፋት",
+      "size": "መጠን (byte)"
+    },
+    "an": {
+      "file": "Fichero",
+      "messages": "Mensaches d'o sistema",
+      "remove": "Borrar fichero",
+      "size": "Grandaria (bytes)",
+      "toolbar": "Barra de ferramientas d'edición"
+    },
+    "ann": {
+      "error": "Nlilọ",
+      "file": "Failu",
+      "settings": "Onineen̄"
+    },
+    "apc": {
+      "error": "غلطة",
+      "file": "فايل",
+      "settings": "الإعدادات"
+    },
+    "ar": {
+      "choose": "اختر ملفا",
+      "error": "خطأ",
+      "file": "ملف",
+      "messages": "رسائل النظام",
+      "name": "الاسم",
+      "remove": "حذف الملف",
+      "save": "حفظ التغييرات",
+      "settings": "الإعدادات",
+      "size": "الحجم",
+      "text": "النص",
+      "toolbar": "شريط أدوات التحرير"
+    },
+    "arn": {
+      "choose": "Zullin kiñe eltukawün",
+      "error": "Welulkan",
+      "file": "Eltukawün",
+      "settings": "Trürümün"
+    },
+    "arq": {
+      "error": "غلطة",
+      "file": "ملف",
+      "save": "سجّل التبدال"
+    },
+    "ary": {
+      "error": "غلط",
+      "file": "فيشي",
+      "messages": "رسايل نظام",
+      "name": "السمية",
+      "remove": "سيپريمي كولشي",
+      "settings": "پاراميترات",
+      "size": "لحجم"
+    },
+    "arz": {
+      "error": "غلطه",
+      "file": "فايل",
+      "messages": "رسايل النظام",
+      "remove": "امسح الملف",
+      "settings": "إعدادات",
+      "size": "حجم",
+      "toolbar": "شريط عدّة التحرير"
+    },
+    "as": {
+      "choose": "ফাইল নিৰ্বাচন কৰক",
+      "error": "ভুল",
+      "file": "নথি",
+      "messages": "ব্যৱস্থাৰ বতৰা",
+      "remove": "ফাইল বিলোপ কৰক",
+      "save": "সাঁচি থওক",
+      "settings": "ছেটিং",
+      "size": "আকাৰ",
+      "text": "পাঠ্য",
+      "toolbar": "সম্পাদনা টুলবাৰ"
+    },
+    "ast": {
+      "choose": "Seleicionar un ficheru",
+      "file": "Ficheru",
+      "messages": "Mensaxes del sistema",
+      "name": "Nome",
+      "remove": "Desaniciar ficheru",
+      "save": "Guardar los cambios",
+      "settings": "Configuración",
+      "size": "Tamañu",
+      "text": "Testu",
+      "toolbar": "Editando la barra de ferramientes"
+    },
+    "atj": {
+      "error": "Oniparin",
+      "file": "Masinahikan"
+    },
+    "av": {
+      "error": "ГъалатӀ",
+      "file": "Файл",
+      "name": "ЦӀар",
+      "save": "Хиса-басиял цӀунизе",
+      "settings": "Рекъезариял"
+    },
+    "awa": {
+      "error": "त्रुटि",
+      "file": "फ़ाइल",
+      "messages": "व्यवस्था संदेश",
+      "name": "नाँव",
+      "remove": "फ़ाइल मिटावा जाय",
+      "save": "बदलाव सहेजा जाय",
+      "settings": "सेटिङ्ग",
+      "size": "आकार",
+      "toolbar": "संपादन अउजार पट्टी"
+    },
+    "ay": {
+      "error": "Pantja",
+      "file": "Q'ipi"
+    },
+    "az": {
+      "choose": "Fayl seç",
+      "error": "Xəta",
+      "file": "Fayl",
+      "messages": "Sistem məlumatları",
+      "name": "Ad",
+      "remove": "Faylı sil",
+      "save": "Dəyişiklikləri yadda saxla",
+      "settings": "Nizamlamalar",
+      "size": "Həcm",
+      "text": "Mətn",
+      "toolbar": "Redaktə alətlər paneli"
+    },
+    "ba": {
+      "choose": "Файлды һайлағыҙ",
+      "error": "Хата",
+      "file": "Файл",
+      "messages": "Система хәбәрҙәре",
+      "name": "Исеме",
+      "remove": "Файлды юйырға",
+      "save": "Үҙгәртеүҙәрҙе яҙҙырырға",
+      "settings": "Көйләүҙәр",
+      "size": "Күләм",
+      "text": "Текст",
+      "toolbar": "Мөхәррирләү ҡоралдары"
+    },
+    "ban": {
+      "choose": "Pilih aberkas",
+      "error": "Kaiwangan",
+      "file": "Berkas",
+      "messages": "Séwala sistem",
+      "name": "Peséngan",
+      "remove": "Usap berkas",
+      "save": "Raksa uahan",
+      "settings": "Pangaturan",
+      "size": "Ageng",
+      "text": "Suratan",
+      "toolbar": "Wilah piranti panguahan"
+    },
+    "ban_Bali": {
+      "settings": "ᬧᬗᬢᬸᬭᬦ᭄"
+    },
+    "bar": {
+      "error": "Feeler",
+      "file": "Datei",
+      "remove": "Lésch dé Daatei",
+      "settings": "Eihstellungan",
+      "size": "Greess"
+    },
+    "bci": {
+      "choose": "Fa floua koun",
+      "error": "Sa to fouanlè",
+      "file": "Floua",
+      "messages": "Systèmou i ngaliê moun",
+      "name": "Douman",
+      "remove": "Nounnoun floua nga",
+      "save": "Fa nigué nga bé kacthili bé moun fa sié",
+      "settings": "Liké siésiélè moun",
+      "size": "Sounzoulè",
+      "text": "Ndè mma"
+    },
+    "be": {
+      "choose": "Выбраць файл",
+      "error": "Памылка",
+      "file": "Файл",
+      "messages": "Сістэмныя паведамленні",
+      "name": "Назва",
+      "remove": "Выдаліць файл",
+      "save": "Запісаць змены",
+      "settings": "Налады",
+      "size": "Памер у байтах",
+      "text": "Тэкст",
+      "toolbar": "Панэль інструментаў"
+    },
+    "bew": {
+      "choose": "Pilih gepokan",
+      "error": "Kengabluan",
+      "file": "Gepokan",
+      "messages": "Pesen sistim",
+      "name": "Nama",
+      "remove": "Apus gepokan",
+      "save": "Simpen perobahan",
+      "settings": "Penyetèlan",
+      "size": "Ukuran",
+      "text": "Tèks",
+      "toolbar": "Palang peranti pemermakan"
+    },
+    "bg": {
+      "choose": "Избиране на файл",
+      "error": "Грешка",
+      "file": "Файл",
+      "messages": "Системни съобщения",
+      "name": "Име",
+      "remove": "Изтриване на файл",
+      "save": "Съхраняване на промените",
+      "settings": "Настройки",
+      "size": "Размер",
+      "text": "Текст",
+      "toolbar": "Лента за редактиране"
+    },
+    "bgc": {
+      "file": "संचिका",
+      "settings": "सैटिंग्स"
+    },
+    "bgn": {
+      "error": "خطا",
+      "file": "فایل",
+      "messages": "سیستم ئی پیام",
+      "remove": "فایلی پاک کورتین",
+      "size": "اندازه"
+    },
+    "bho": {
+      "choose": "एगो फाइल चुनीं",
+      "error": "खराबी",
+      "file": "फाइल",
+      "remove": "फाईल के मिटाईं",
+      "save": "बदलाव सहेजीं",
+      "settings": "सेटिंग्स"
+    },
+    "bjn": {
+      "choose": "Pilih barakas",
+      "error": "Kasalahan",
+      "file": "Barakas",
+      "messages": "Sistim papasanan",
+      "remove": "Hapus barakas",
+      "save": "Tabun paubahan",
+      "settings": "Pangaturan",
+      "size": "Ukuran",
+      "toolbar": "Kukuar pakakas mambabak"
+    },
+    "bm": {
+      "file": "Janin"
+    },
+    "bn": {
+      "choose": "একটি ফাইল নির্বাচন করুন",
+      "error": "ত্রুটি",
+      "file": "ফাইল",
+      "messages": "সিস্টেম বার্তাসমূহ",
+      "name": "নাম",
+      "remove": "ফাইল অপসারণ করুন",
+      "save": "পরিবর্তন সংরক্ষণ করুন",
+      "settings": "সেটিং",
+      "size": "আকার",
+      "text": "পাঠ্য",
+      "toolbar": "সম্পাদনা সরঞ্জামদণ্ড"
+    },
+    "bo": {
+      "error": "ནོར་འཁྲུལ།",
+      "file": "ཡིག་ཆ།",
+      "messages": "མ་ལག་གི་སྐད་ཆ།",
+      "remove": "ཡིག་ཆ་སུབས་ཤིག",
+      "save": "བཟོ་བཅོས་རྣམས་ཉར་ཚགས་གནོངས།",
+      "settings": "སྒྲིག་བཀོད།",
+      "size": "ཆེ་ཆུང་།"
+    },
+    "bpy": {
+      "error": "লালুইসে",
+      "file": "ফাইল",
+      "messages": "সিস্টেমর পৌহানি",
+      "size": "সাইজ",
+      "toolbar": "পতানির টুলবার"
+    },
+    "bqi": {
+      "choose": "گولإڤورچين کردن جانیا",
+      "error": "خٱتا",
+      "file": "جانیا",
+      "messages": "پاٛیغومٱل سیستمی",
+      "name": "نوم",
+      "remove": "پاکسا کردن جانیا",
+      "save": "کۊکرڌن آلشڌٱل",
+      "size": "ٱندازاْ"
+    },
+    "br": {
+      "choose": "Diuzañ ur restr",
+      "error": "Fazi",
+      "file": "Restr",
+      "messages": "Roll kemennoù ar reizhiad",
+      "name": "Anv",
+      "remove": "Diverkañ ar restr",
+      "save": "Enrollañ ar c'hemmoù",
+      "settings": "Arventennoù",
+      "size": "Ment (e bitoù)",
+      "text": "Testenn",
+      "toolbar": "Barrenn ostilhoù kemmañ"
+    },
+    "brh": {
+      "file": "Fáil"
+    },
+    "bs": {
+      "choose": "Izaberite datoteku",
+      "error": "Greška",
+      "file": "Datoteka",
+      "messages": "Sve sistemske poruke",
+      "name": "Naziv",
+      "remove": "Izbriši datoteku",
+      "save": "Sačuvaj izmjene",
+      "settings": "Postavke",
+      "size": "Veličina",
+      "text": "Tekst",
+      "toolbar": "Uređivanje alatne trake"
+    },
+    "bto": {
+      "error": "Sala",
+      "settings": "Mga kagustuhan"
+    },
+    "bug": {
+      "error": "Éroroq",
+      "file": "Attarong",
+      "messages": "Rampéng-dampéng sissiteng",
+      "remove": "Abbiyang attarong",
+      "settings": "Appangatorongeng"
+    },
+    "ca": {
+      "choose": "Seleccioneu un fitxer",
+      "file": "Fitxer",
+      "messages": "Tots els missatges del sistema",
+      "name": "Nom",
+      "remove": "Suprimeix el fitxer",
+      "save": "Desa els canvis",
+      "settings": "Configuració",
+      "size": "Mida (octets)",
+      "toolbar": "Barra d’eines d’edició"
+    },
+    "ccp": {
+      "choose": "𑄃𑄨𑄇𑄴𑄮 𑄜𑄭𑄣𑄴 𑄥𑄨𑄣𑄬𑄇𑄴𑄑𑄴 𑄉𑄧𑄢𑄴",
+      "file": "𑄜𑄭𑄣𑄴",
+      "settings": "𑄥𑄬𑄑𑄨𑄁𑄥𑄴"
+    },
+    "ce": {
+      "choose": "Харжа файл",
+      "error": "ГӀалат",
+      "file": "Файл",
+      "messages": "ГӀирса хаамаш",
+      "name": "ЦӀе",
+      "remove": "ДӀайаккха файл",
+      "save": "Хийцамаш дӀаӀалашбан",
+      "settings": "Параметраш",
+      "size": "Барам",
+      "text": "Текст",
+      "toolbar": "Тадаран меттиг"
+    },
+    "ceb": {
+      "error": "Sayop",
+      "file": "Payl",
+      "settings": "Mga setting"
+    },
+    "ch": {
+      "error": "Linachi",
+      "file": "Atkibu",
+      "messages": "Mensahen sistema siha"
+    },
+    "chr": {
+      "error": "ᎦᎵᏓᏍᏔᏅ",
+      "file": "ᎠᏍᏆᏂᎪᏙᏗ",
+      "size": "ᎢᎩᏓ"
+    },
+    "ckb": {
+      "choose": "پەڕگەیەک دەستنیشان بکە",
+      "error": "ھەڵە",
+      "file": "پەڕگە",
+      "messages": "پەیامەکانی سیستەم",
+      "name": "ناو",
+      "remove": "سڕینەوەی پەڕگە",
+      "save": "پاشەکەوتکردنی گۆڕانکارییەکان",
+      "settings": "ڕێکخستنەکان",
+      "size": "قەبارە",
+      "text": "دەق",
+      "toolbar": "شریتامرازی دەستکاریکردن"
+    },
+    "co": {
+      "error": "Errore",
+      "file": "Schedariu",
+      "messages": "Messagi di sistemu",
+      "settings": "Preferenze"
+    },
+    "cop": {
+      "file": "Ⲡⲕⲟⲓϩⲓ",
+      "settings": "Ϩⲁⲛϫⲓⲛⲥⲉⲙⲛⲓ"
+    },
+    "cps": {
+      "error": "Sala",
+      "file": "Akta"
+    },
+    "cs": {
+      "choose": "Vybrat soubor",
+      "error": "Chyba",
+      "file": "Soubor",
+      "messages": "Všechna systémová hlášení",
+      "name": "Název",
+      "remove": "Smazat soubor",
+      "save": "Uložit změny",
+      "settings": "Nastavení",
+      "size": "Velikost (bajtů)",
+      "toolbar": "Editační panel nástrojů"
+    },
+    "csb": {
+      "error": "Fela",
+      "file": "Lopk",
+      "messages": "Wszëtczé systemòwé ògłosë",
+      "settings": "Nastôwë"
+    },
+    "cu": {
+      "error": "блаꙁна",
+      "file": "дѣло",
+      "messages": "сѷстимьнꙑ напьсаниꙗ",
+      "remove": "дѣла поничьжєниѥ",
+      "settings": "строи",
+      "size": "мѣра"
+    },
+    "cv": {
+      "error": "Йăнăш",
+      "file": "Файл",
+      "messages": "Система сообщенисем",
+      "name": "Ят",
+      "remove": "Файла кăларса пăрах",
+      "save": "Çырса хур",
+      "settings": "Ӗнерлевсем",
+      "size": "Виҫи",
+      "toolbar": "Тӳрлетмелли панель"
+    },
+    "cy": {
+      "choose": "Dewis ffeil",
+      "error": "Gwall",
+      "file": "Ffeil",
+      "messages": "Pob neges",
+      "name": "Enw",
+      "remove": "Dileu ffeil",
+      "save": "Cadw newidiadau",
+      "settings": "Gosodiadau",
+      "size": "Maint",
+      "text": "Testun",
+      "toolbar": "Bar offer golygu"
+    },
+    "da": {
+      "choose": "Vælg en fil",
+      "error": "Fejl",
+      "file": "Fil",
+      "messages": "Alle beskeder",
+      "name": "Navn",
+      "remove": "Slet fil",
+      "save": "Gem ændringer",
+      "settings": "Indstillinger",
+      "size": "Størrelse (Byte)",
+      "text": "Tekst",
+      "toolbar": "Værktøjslinje til redigering"
+    },
+    "dar": {
+      "settings": "Баршес"
+    },
+    "de": {
+      "choose": "Eine Datei auswählen",
+      "error": "Fehler",
+      "file": "Datei",
+      "messages": "MediaWiki-Systemnachrichten",
+      "remove": "Lösche Datei",
+      "save": "Änderungen speichern",
+      "settings": "Einstellungen",
+      "size": "Größe",
+      "toolbar": "Bearbeiten-Werkzeugleiste"
+    },
+    "dsb": {
+      "error": "Zmólka",
+      "file": "Dataja",
+      "messages": "Systemowe zdźělenja",
+      "remove": "Wulašowaś dataje",
+      "settings": "Nastajenja",
+      "size": "Wjelikosć (byte)",
+      "toolbar": "Wobźěłowańska rědowa kšoma"
+    },
+    "dtp": {
+      "error": "Nosilopan",
+      "file": "Fail",
+      "name": "Ngaran",
+      "save": "Poopio kosimbanon",
+      "settings": "Katatapan",
+      "size": "Tipong"
+    },
+    "dty": {
+      "error": "त्रुटी",
+      "file": "फाइल",
+      "name": "नाउँ",
+      "save": "परिवर्तन सुरक्षित गर"
+    },
+    "dua": {
+      "error": "Diwusɛ",
+      "file": "Mambo",
+      "settings": "Poŋgilanɛ"
+    },
+    "dv": {
+      "error": "ކުށް",
+      "file": "ފައިލު",
+      "messages": "ނިޒާމުގެ މެސެޖުތައް"
+    },
+    "dz": {
+      "file": "ཡིག་སྣོད།",
+      "messages": "རིམ་ལུགས་འཕྲིན་དོན།",
+      "settings": "སྒྲིག་སྟངས་ཚུ།"
+    },
+    "ee": {
+      "error": "Kuxi",
+      "file": "Agbalẽ",
+      "messages": "Gbeƒãɖeɖewo",
+      "settings": "Nutiaƒe"
+    },
+    "efi": {
+      "file": "N̄wetnnịm n̄kpọ",
+      "settings": "Ndutịm"
+    },
+    "egl": {
+      "error": "Erōr"
+    },
+    "el": {
+      "choose": "Επιλέξτε ένα αρχείο",
+      "error": "Σφάλμα",
+      "file": "Αρχείο",
+      "messages": "Μηνύματα συστήματος",
+      "name": "Όνομα",
+      "remove": "Διαγραφή αρχείου",
+      "save": "Αποθήκευση αλλαγών",
+      "settings": "Ρυθμίσεις",
+      "size": "Μέγεθος",
+      "text": "Κείμενο",
+      "toolbar": "Εργαλειοθήκη επεξεργασίας"
+    },
+    "eo": {
+      "choose": "Elekti dosieron",
+      "error": "Eraro",
+      "file": "Dosiero",
+      "messages": "Ĉiuj mesaĝoj",
+      "name": "Nomo",
+      "remove": "Forigi dosieron.",
+      "save": "Konservi la ŝanĝojn",
+      "settings": "Agordoj",
+      "size": "Grandeco",
+      "text": "Teksto",
+      "toolbar": "Ilobreto por redaktoj"
+    },
+    "es": {
+      "choose": "Selecciona un archivo",
+      "file": "Archivo",
+      "messages": "Todos los mensajes de MediaWiki",
+      "name": "Nombre",
+      "remove": "Borrar archivo",
+      "save": "Guardar cambios",
+      "settings": "Configuración",
+      "size": "Tamaño",
+      "text": "Texto",
+      "toolbar": "Barra de herramientas de edición"
+    },
+    "et": {
+      "choose": "Vali fail",
+      "error": "Viga",
+      "file": "Fail",
+      "messages": "Kõik süsteemi sõnumid",
+      "name": "Nimi",
+      "remove": "Faili kustutamine",
+      "save": "Salvesta",
+      "settings": "Sätted",
+      "size": "Suurus",
+      "text": "Tekst",
+      "toolbar": "Toimetamise tööriistariba"
+    },
+    "eu": {
+      "choose": "Fitxategi bat aukeratu",
+      "error": "Errorea",
+      "file": "Fitxategia",
+      "messages": "Sistemako mezu guztiak",
+      "name": "Izena",
+      "remove": "Fitxategia ezabatu",
+      "save": "Aldaketak gorde",
+      "settings": "Ezarpenak",
+      "size": "Tamaina (byte)",
+      "text": "Testua",
+      "toolbar": "Tresna-barra aldatzen"
+    },
+    "ext": {
+      "error": "Marru",
+      "file": "Archivu",
+      "messages": "Mensahis el sistema",
+      "remove": "Aborral archivu",
+      "save": "Guardal muacionis",
+      "settings": "Ajustamientus",
+      "size": "Grandol"
+    },
+    "fa": {
+      "choose": "انتخاب یک پرونده",
+      "error": "خطا",
+      "file": "پرونده",
+      "messages": "پیام‌های سامانه",
+      "name": "نام",
+      "remove": "حذف پرونده",
+      "save": "ذخیره کردن تغییرات",
+      "settings": "تنظیمات",
+      "size": "اندازه",
+      "text": "متن",
+      "toolbar": "نوار ابزار ویرایش"
+    },
+    "ff": {
+      "error": "Faljere",
+      "file": "Fiilde",
+      "save": "Hollu bayle",
+      "settings": "Dartinde"
+    },
+    "fi": {
+      "choose": "Valitse tiedosto",
+      "error": "Virhe",
+      "file": "Tiedosto",
+      "messages": "Järjestelmäviestit",
+      "name": "Nimi",
+      "remove": "Poista tiedosto",
+      "save": "Tallenna muutokset",
+      "settings": "Asetukset",
+      "size": "Koko",
+      "text": "Teksti",
+      "toolbar": "Työkalupalkki muokkaukseen"
+    },
+    "fit": {
+      "error": "Virhe",
+      "file": "Fiili",
+      "remove": "Ota poies fiili",
+      "save": "Säästä muutokset",
+      "settings": "Inställninkit",
+      "toolbar": "Työkalupalkki mookkaukseen"
+    },
+    "fo": {
+      "error": "Villa",
+      "file": "Mynd",
+      "messages": "Øll kervisboð",
+      "remove": "Sletta fílu",
+      "size": "Stødd"
+    },
+    "fon": {
+      "file": "Wégba",
+      "settings": "Tito é ba wɛ é ɖé é"
+    },
+    "fr": {
+      "choose": "Sélectionner un fichier",
+      "error": "Erreur",
+      "file": "Fichier",
+      "messages": "Messages système",
+      "name": "Nom",
+      "remove": "Supprimer le fichier",
+      "save": "Enregistrer les modifications",
+      "settings": "Configuration",
+      "size": "Taille",
+      "text": "Texte",
+      "toolbar": "Barre d’outils de modification"
+    },
+    "frc": {
+      "error": "Erreur",
+      "file": "Dossier",
+      "remove": "Effacer le fichier",
+      "settings": "Configuration"
+    },
+    "frp": {
+      "error": "Fôta",
+      "file": "Fichiér",
+      "messages": "Mèssâjos sistèmo",
+      "name": "Nom",
+      "remove": "Suprimar lo fichiér",
+      "save": "Enregistrar los changements",
+      "settings": "Configuracion",
+      "size": "Talye",
+      "toolbar": "Bârra d’outils d’èdicion"
+    },
+    "frr": {
+      "error": "Feeler",
+      "file": "Datei",
+      "messages": "MediaWiki-Süsteemnoorachten",
+      "remove": "Strik datei",
+      "save": "Sidj seekre",
+      "settings": "Iinstelangen",
+      "size": "Grate"
+    },
+    "fur": {
+      "error": "Erôr",
+      "file": "Figure",
+      "messages": "Ducj i messaçs di sistem",
+      "remove": "Elimine il file",
+      "settings": "Impuestazions",
+      "size": "Dimension in bytes"
+    },
+    "fvr": {
+      "file": "Gomôrgo",
+      "settings": "Jarímóŋá"
+    },
+    "fy": {
+      "choose": "Bestân selektearje",
+      "error": "Flater",
+      "file": "Bestân",
+      "messages": "Alle wikiberjochten",
+      "name": "Namme",
+      "remove": "Wiskje bestân",
+      "save": "Feroarings bewarje",
+      "settings": "Ynstellings",
+      "size": "Grutte",
+      "text": "Tekst",
+      "toolbar": "Bewurkingsbalke"
+    },
+    "ga": {
+      "error": "Earráid",
+      "file": "Comhad",
+      "messages": "Teachtaireachtaí córais",
+      "remove": "Scrios comhad",
+      "save": "Sábháil athruithe",
+      "settings": "Socruithe",
+      "size": "Méid"
+    },
+    "gaa": {
+      "error": "Tɔtɔmɔ",
+      "file": "Faili",
+      "remove": "Jiemɔ faili lɛ",
+      "save": "Kɛ tsakemɔi lɛ ato"
+    },
+    "gag": {
+      "error": "Kusurluk",
+      "file": "Fayl",
+      "messages": "Sistema tekstleri"
+    },
+    "gcr": {
+      "error": "Lérò",
+      "file": "Fiché",
+      "save": "Anréjistré modifikasyon-yan",
+      "settings": "Konfigirasyon"
+    },
+    "gd": {
+      "error": "Mearachd",
+      "file": "Faidhle",
+      "messages": "Teachdaireachdan an t-siostaim",
+      "remove": "Sguab às am faidhle",
+      "save": "Sàbhail na dh’atharraich thu",
+      "settings": "Roghainnean",
+      "size": "Meud",
+      "toolbar": "Am bàr-inneil deasachaidh"
+    },
+    "gl": {
+      "choose": "Seleccionar un ficheiro",
+      "error": "Erro",
+      "file": "Ficheiro",
+      "messages": "Mensaxes do sistema",
+      "name": "Nome",
+      "remove": "Eliminar un ficheiro",
+      "save": "Gardar os cambios",
+      "settings": "Configuración",
+      "size": "Tamaño",
+      "text": "Texto",
+      "toolbar": "Barra de ferramentas de edición"
+    },
+    "glk": {
+      "choose": "ىکته فاىله دؤجين بۊکۊنين",
+      "error": "سأب",
+      "file": "فاىل"
+    },
+    "gn": {
+      "error": "Jejavy",
+      "file": "Marandurenda",
+      "messages": "Opaite marandu MediaWikigua",
+      "remove": "Mboje'o jehai'aty",
+      "save": "Eñongatu umi ñemoambue",
+      "settings": "Ñemyatyrõ"
+    },
+    "gor": {
+      "choose": "Tulawota berkas tuwawu",
+      "error": "Tilala",
+      "file": "Berkas",
+      "save": "Tahuwa u biloli'o",
+      "settings": "Aaturu"
+    },
+    "grc": {
+      "error": "Σφάλμα",
+      "file": "Ἀρχεῖον",
+      "messages": "Μυνήματα συστήματος",
+      "remove": "Διαγράφειν ἀρχεῖον",
+      "settings": "Τὰ περιόντα",
+      "size": "Μέγεθος",
+      "toolbar": "Ἐργαλειοθήκη μεταγραφῆς"
+    },
+    "gsw": {
+      "error": "Fähler",
+      "file": "Bildli",
+      "messages": "Systemnochrichte",
+      "remove": "Lesch d Datei",
+      "settings": "Yystellige",
+      "size": "Gressi",
+      "toolbar": "Wärchzygchäschtli bearbeite"
+    },
+    "gu": {
+      "choose": "ફાઈલ પસંદ કરો",
+      "error": "ત્રુટિ",
+      "file": "ફાઇલ/દસ્તાવેજ",
+      "messages": "તંત્ર સંદેશાઓ",
+      "name": "નામ",
+      "remove": "ફાઇલ ભુસી નાખો.",
+      "save": "પરિવર્તન સાચવો",
+      "settings": "ગોઠવણીઓ",
+      "size": "માપ",
+      "toolbar": "ફેરફાર  સાધન કંપાસ"
+    },
+    "guc": {
+      "error": "Ajachitiaa",
+      "file": "Anaajaalaa",
+      "settings": "Apansajaa"
+    },
+    "gur": {
+      "choose": "Loe faali",
+      "error": "Tuurɛ",
+      "file": "Faali",
+      "name": "Yu’urɛ",
+      "settings": "Sɛkerɛ",
+      "text": "Gɔŋɔ",
+      "toolbar": "Demesego \"toolbar\""
+    },
+    "gv": {
+      "error": "Marranys",
+      "file": "Coadan",
+      "messages": "Çhaghteraghtyn corys",
+      "remove": "Scryss y coadan",
+      "size": "Mooadys",
+      "toolbar": "Barr greieyn reaghey"
+    },
+    "ha": {
+      "choose": "Zaɓi fayil",
+      "error": "Kuskure",
+      "file": "Fayil",
+      "settings": "Saituttuka",
+      "text": "Rubutu"
+    },
+    "hak_Hant": {
+      "size": "大細"
+    },
+    "haw": {
+      "error": "Hewa",
+      "file": "Waihona",
+      "messages": "Pūlono ʻōnaehana",
+      "remove": "Holoi i ka waihona",
+      "size": "Nui"
+    },
+    "he": {
+      "choose": "נא לבחור קובץ",
+      "error": "שגיאה",
+      "file": "קובץ",
+      "messages": "הודעות המערכת",
+      "name": "שם",
+      "remove": "מחיקת קובץ",
+      "save": "שמירת השינויים",
+      "settings": "הגדרות",
+      "size": "גודל",
+      "text": "טקסט",
+      "toolbar": "סרגל עריכה"
+    },
+    "hi": {
+      "choose": "फ़ाइल चुनें",
+      "error": "त्रुटि",
+      "file": "चित्र",
+      "messages": "व्यवस्था संदेश",
+      "name": "नाम",
+      "remove": "फ़ाइल हटाएँ",
+      "save": "बदलाव सहेजें",
+      "settings": "सेटिंग्स",
+      "size": "आकार",
+      "text": "टेक्स्ट",
+      "toolbar": "संपादन टूलबार"
+    },
+    "hil": {
+      "error": "Sala/Eror",
+      "file": "Tangkas",
+      "messages": "Mga mensahe sang sistema",
+      "name": "Ngalan",
+      "remove": "Papason ang file",
+      "save": "I-save ang mga pagbag-o",
+      "settings": "Pagkay-o",
+      "size": "Kadakuon"
+    },
+    "hne": {
+      "settings": "सेटिंग्स"
+    },
+    "hno": {
+      "error": "غلطی",
+      "file": "فائل",
+      "name": "ناں",
+      "remove": "فائل ہٹاؤ",
+      "settings": "سیٹنگاں",
+      "size": "قد"
+    },
+    "hoc": {
+      "settings": "𑢾𑣈𑣒𑣂𑣊 𑣌𑣉"
+    },
+    "hr": {
+      "choose": "Odaberi datoteku",
+      "error": "Pogreška",
+      "file": "Datoteka",
+      "messages": "Sve poruke sustava",
+      "name": "Naziv",
+      "remove": "Izbriši datoteku",
+      "save": "Sačuvaj stranicu",
+      "settings": "Postavke",
+      "size": "Veličina",
+      "text": "Tekst",
+      "toolbar": "Alatna vrpca"
+    },
+    "hsb": {
+      "choose": "Dataju wubrać",
+      "error": "Zmylk",
+      "file": "Dataja",
+      "messages": "Systemowe zdźělenki",
+      "name": "Mjeno",
+      "remove": "Wušmórnju dataju",
+      "save": "Změny składować",
+      "settings": "Nastajenja",
+      "size": "wulkosć (byte)",
+      "text": "Tekst",
+      "toolbar": "Gratowa lajsta za wobdźěłowanje"
+    },
+    "hsn": {
+      "error": "出问题哒",
+      "file": "文檔",
+      "settings": "設定"
+    },
+    "ht": {
+      "choose": "Chwazi yon fichye",
+      "error": "Erè",
+      "file": "Fichye",
+      "messages": "Mesaj sistèm yo",
+      "save": "Anrejistre chanjman yo",
+      "settings": "Konfigirasyon",
+      "text": "Tèks",
+      "toolbar": "Ba zouti modifikasyon"
+    },
+    "hu": {
+      "choose": "Fájl kiválasztása",
+      "error": "Hiba",
+      "file": "Fájl",
+      "messages": "Rendszerüzenetek",
+      "name": "Név",
+      "remove": "Fájl törlése",
+      "save": "Módosítások mentése",
+      "settings": "Beállítások",
+      "size": "Méret",
+      "text": "Szöveg",
+      "toolbar": "Szerkesztő-eszköztár"
+    },
+    "hy": {
+      "choose": "Ընտրել նիշք",
+      "error": "Սխալ",
+      "file": "Նիշք",
+      "messages": "Համակարգային ուղերձներ",
+      "name": "Անուն",
+      "remove": "Ջնջել նիշքը",
+      "save": "Պահպանել փոփոխությունները",
+      "settings": "Կարգավորումներ",
+      "size": "Չափ",
+      "text": "Տեքստ",
+      "toolbar": "Խմբագրման վահանակ"
+    },
+    "ia": {
+      "choose": "Selige un file",
+      "messages": "Messages del systema",
+      "name": "Nomine",
+      "remove": "Deler file",
+      "save": "Salveguardar modificationes",
+      "settings": "Configuration",
+      "size": "Grandor",
+      "text": "Texto",
+      "toolbar": "Instrumentario de modification"
+    },
+    "iba": {
+      "choose": "Pilih fail",
+      "error": "Penyalah",
+      "file": "Fail",
+      "save": "Simpan ubah",
+      "settings": "Atur",
+      "size": "Saiz",
+      "text": "Teks",
+      "toolbar": "Bar perengka pengedit"
+    },
+    "ibb": {
+      "file": "Nwed",
+      "settings": "Nto ukpungo mkpo"
+    },
+    "id": {
+      "choose": "Pilih berkas",
+      "error": "Kesalahan",
+      "file": "Berkas",
+      "messages": "Pesan sistem",
+      "name": "Nama",
+      "remove": "Hapus berkas",
+      "save": "Simpan perubahan",
+      "settings": "Pengaturan",
+      "size": "Ukuran",
+      "text": "Teks",
+      "toolbar": "Bilah alat penyuntingan"
+    },
+    "ie": {
+      "error": "Erra",
+      "file": "Figura",
+      "messages": "Liste de missages del sistema",
+      "name": "Nómine",
+      "remove": "Deleter li file",
+      "save": "Publicar changes",
+      "settings": "Configurationes"
+    },
+    "ig": {
+      "choose": "Họrọ faịlụ",
+      "error": "Nsogbú",
+      "file": "Àfabà",
+      "remove": "Kàcha usòrò",
+      "save": "Chekwa mgbanwe",
+      "settings": "Nhaziga",
+      "size": "Ívụ",
+      "text": "Mkpurụ edemede",
+      "toolbar": "Ogwe ngwaọrụ ndezi"
+    },
+    "ilo": {
+      "choose": "Agpili iti papeles",
+      "error": "Biddut",
+      "file": "Papeles",
+      "messages": "Dagiti mensahe ti sistema",
+      "name": "Nagan",
+      "remove": "Ikkaten ti papeles",
+      "save": "Idulin dagiti binaliwan",
+      "settings": "Dagiti pannakaisaad",
+      "size": "Kadakkel",
+      "toolbar": "Baras ti ramit ti panagurnos"
+    },
+    "inh": {
+      "choose": "Файл хьахаржа",
+      "error": "ГӀалат",
+      "file": "Файл",
+      "messages": "Системацара хоамаш",
+      "name": "ЦIи",
+      "remove": "Файл дӀаяккха",
+      "save": "ДӀаязъе оагӀув",
+      "settings": "Оттамаш",
+      "size": "Боарам",
+      "toolbar": "Хувцара панель"
+    },
+    "io": {
+      "choose": "Selektar dokumento",
+      "error": "Eroro",
+      "file": "Arkivo",
+      "messages": "Omna sistemo-mesaji",
+      "name": "Nomo",
+      "remove": "Efacar arkivo",
+      "save": "Konservez chanji",
+      "settings": "Parametri",
+      "size": "Grandeso",
+      "text": "Etiketo"
+    },
+    "is": {
+      "choose": "Velja skrá",
+      "error": "Villa",
+      "file": "Skrá",
+      "messages": "Kerfismeldingar",
+      "name": "Heiti",
+      "remove": "Eyða skrá",
+      "save": "Vista breytingar",
+      "settings": "Stillingar",
+      "size": "Stærð (bæti)",
+      "toolbar": "Breytingarstika"
+    },
+    "it": {
+      "choose": "Seleziona un file",
+      "error": "Errore",
+      "messages": "Messaggi di sistema",
+      "name": "Nome",
+      "remove": "Cancella il file",
+      "save": "Salva modifiche",
+      "settings": "Impostazioni",
+      "size": "Dimensione",
+      "text": "Testo",
+      "toolbar": "Barra degli strumenti di modifica"
+    },
+    "ja": {
+      "choose": "ファイルを選択",
+      "error": "エラー",
+      "file": "ファイル",
+      "messages": "システムメッセージの一覧",
+      "name": "名称",
+      "remove": "ファイルの削除",
+      "save": "変更を保存",
+      "settings": "設定",
+      "size": "サイズ",
+      "text": "文字列",
+      "toolbar": "編集ツールバー"
+    },
+    "jam": {
+      "error": "Era"
+    },
+    "jbo": {
+      "error": "nabmi",
+      "file": "vreji",
+      "save": "mo'u binxo",
+      "toolbar": "stika samtcikajna"
+    },
+    "jut": {
+      "error": "Fejl",
+      "file": "Fil",
+      "messages": "Åll beskede"
+    },
+    "jv": {
+      "choose": "Pilih berkas",
+      "error": "Masalah",
+      "file": "Berkas",
+      "messages": "Layang sistem",
+      "name": "Jeneng",
+      "remove": "Busek berkas",
+      "save": "Simpen owahan",
+      "settings": "Setèlan",
+      "size": "Ukuran (bèt)",
+      "text": "Tulisan",
+      "toolbar": "Wilah piranti besut"
+    },
+    "ka": {
+      "choose": "აირჩიეთ ფაილი",
+      "error": "შეცდომა",
+      "file": "ფაილი",
+      "messages": "ყველა სისტემური შეტყობინება",
+      "name": "სახელი",
+      "remove": "ფაილის წაშლა",
+      "save": "ცვლილებების შენახვა",
+      "settings": "კონფიგურაცია",
+      "size": "ზომა",
+      "text": "ტექსტი",
+      "toolbar": "რედაქტირების პანელი"
+    },
+    "kaa": {
+      "error": "Qátelik",
+      "file": "Fayl beti",
+      "messages": "Sistema xabarları",
+      "name": "At",
+      "remove": "Fayldı óshiriw",
+      "save": "Ózgerislerdi saqlaw",
+      "settings": "Sazlawlar",
+      "size": "Kólem",
+      "text": "Tekst",
+      "toolbar": "Redaktorlaw ásbapları paneli"
+    },
+    "kab": {
+      "choose": "Fren afaylu",
+      "error": "Agul",
+      "file": "Afaylu",
+      "messages": "Izen n system",
+      "name": "Isem",
+      "remove": "Kkes asebter",
+      "save": "Sekles asnifel",
+      "settings": "Iɣewwaṛen",
+      "size": "Tiddi (bytes/octets)"
+    },
+    "kac": {
+      "settings": "Setting ni"
+    },
+    "kaj": {
+      "settings": "Nseti"
+    },
+    "kcg": {
+      "choose": "Khai fail",
+      "error": "Ghyuap",
+      "file": "Fayit",
+      "name": "A̱lyoot",
+      "remove": "Ti̱n fail",
+      "save": "Sak a̱ka̱shai",
+      "settings": "A̱yaaseti",
+      "size": "Shi",
+      "text": "Lyuut"
+    },
+    "kck": {
+      "settings": "Zila yobakanya"
+    },
+    "kea": {
+      "error": "Eru",
+      "file": "Fixeru",
+      "save": "Guarda mudansas",
+      "settings": "Konfigurason"
+    },
+    "kg": {
+      "error": "Fôti",
+      "file": "Fisyé",
+      "settings": "Baparametre"
+    },
+    "kge": {
+      "error": "Kasalahan",
+      "file": "Bondol",
+      "name": "Golar",
+      "remove": "Hapus berkas",
+      "save": "Simpan parubahan",
+      "settings": "Pangaturan",
+      "size": "Ukuran"
+    },
+    "khw": {
+      "error": "Error/خطاء",
+      "file": "مسل"
+    },
+    "ki": {
+      "file": "Failo"
+    },
+    "kiu": {
+      "error": "Xeta",
+      "file": "Dosya",
+      "messages": "Mesacê sistemi",
+      "remove": "Dosya bestere",
+      "size": "Ebad"
+    },
+    "kk_Arab": {
+      "error": "قاتە",
+      "file": "فايل بەتى",
+      "messages": "جۇيە حابارلارى",
+      "remove": "فايلدى جويۋ",
+      "size": "مولشەرى"
+    },
+    "kl": {
+      "file": "Assiliaq"
+    },
+    "km": {
+      "choose": "ជ្រើសរើសឯកសារ",
+      "error": "មានបញ្ហា",
+      "file": "ឯកសារ",
+      "messages": "សាររបស់ប្រព័ន្ធ",
+      "name": "ឈ្មោះ",
+      "remove": "លុបឯកសារចោល",
+      "save": "រក្សាទុកបន្លាស់ប្ដូរ",
+      "settings": "ការ​កំណត់",
+      "size": "ទំហំ",
+      "text": "ឃ្លាអក្សរ",
+      "toolbar": "របារឧបករណ៍កែប្រែ"
+    },
+    "kn": {
+      "choose": "ಕಡತವನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+      "error": "ದೋಷ",
+      "file": "ಚಿತ್ರ",
+      "messages": "ಸಂಪರ್ಕ ಸಾಧನದ ಎಲ್ಲ ಸಂದೇಶಗಳು",
+      "name": "ಹೆಸರು",
+      "remove": "ಫೈಲನ್ನು ಅಳಿಸು",
+      "save": "ಬದಲಾವಣೆಗಳನ್ನು ಉಳಿಸಿ",
+      "settings": "ವ್ಯವಸ್ಥೆಗಳು",
+      "size": "ಗಾತ್ರ",
+      "toolbar": "ಸಂಪಾದನೆ ಪರಿಕರಪಟ್ಟಿ"
+    },
+    "ko": {
+      "choose": "파일을 선택하세요",
+      "error": "오류",
+      "file": "파일",
+      "messages": "시스템 메시지 목록",
+      "name": "이름",
+      "remove": "파일 삭제하기",
+      "save": "변경사항 저장",
+      "settings": "설정",
+      "size": "크기",
+      "text": "텍스트",
+      "toolbar": "편집 도구 모음"
+    },
+    "koi": {
+      "error": "Сорасьöм",
+      "file": "Файл",
+      "messages": "Системнӧй юӧртӧммез",
+      "name": "Ним",
+      "remove": "Чышкыны файл",
+      "save": "Кутны вежсьӧммез",
+      "settings": "Лӧсьӧтаннэз",
+      "size": "Ыжда"
+    },
+    "krc": {
+      "choose": "Файл сайла",
+      "error": "Халат",
+      "file": "Файл",
+      "messages": "Системаны билдириулери",
+      "name": "Ат",
+      "remove": "Файлны кетер",
+      "save": "Тюрлениулени сакъландыр",
+      "settings": "Джарашдырыўла",
+      "size": "Ёлчем",
+      "text": "Текст",
+      "toolbar": "Тюзетиулени панели"
+    },
+    "kri": {
+      "file": "Fayl",
+      "settings": "Sɛtindɛm"
+    },
+    "krj": {
+      "error": "Sayup",
+      "file": "Inayap",
+      "settings": "Manga seting"
+    },
+    "krl": {
+      "error": "Hairahuš",
+      "file": "Faili",
+      "settings": "Ašetukšet"
+    },
+    "ks": {
+      "error": "نُقُص",
+      "file": "فَیِل",
+      "name": "ناو",
+      "save": "تَبدیٖلی کٔرِو مَحفوٗظ",
+      "settings": "طَرٕز",
+      "toolbar": "ترمیمی خانہ آلات"
+    },
+    "ksh": {
+      "choose": "Söhg en Dattei uß",
+      "error": "Fähler",
+      "file": "Dattei",
+      "messages": "Aanzeije-Baustein, Täxte, un Nohreeschte vum Wiki-System",
+      "remove": "Schmieß de Dattei fott",
+      "save": "Afschpeijschere",
+      "size": "Byte",
+      "toolbar": "Werkzüsh för et Ändere"
+    },
+    "kum": {
+      "error": "Хата",
+      "file": "Саплам",
+      "messages": "Систем мактуплар",
+      "name": "Ат",
+      "remove": "Сапламны тайдырмакъ",
+      "size": "Гёлем"
+    },
+    "kv": {
+      "error": "Сорсьӧм",
+      "file": "Файл",
+      "messages": "Система юӧртӧмъяс",
+      "name": "Ним",
+      "remove": "Бырӧдны файл",
+      "save": "Видзны вежӧмъяс",
+      "settings": "Ладмӧданін",
+      "size": "Ыджда"
+    },
+    "kw": {
+      "error": "Gwall",
+      "file": "Restren",
+      "remove": "Dilea an restren",
+      "save": "Gwitha an chanjyow",
+      "settings": "Settyansow",
+      "size": "Myns",
+      "text": "Tekst",
+      "toolbar": "Toulvar golegi"
+    },
+    "ky": {
+      "choose": "Файлды тандоо",
+      "error": "Ката",
+      "file": "Файл",
+      "messages": "Системалык билдирүүлөр",
+      "name": "Аталыш",
+      "remove": "Файлды өчүрүү",
+      "save": "Өзгөртүүлөрдү сактоо",
+      "settings": "Параметрлер",
+      "size": "Өлчөм",
+      "text": "Текст"
+    },
+    "la": {
+      "error": "Erratum",
+      "file": "Fasciculus",
+      "messages": "Nuntia systematis",
+      "remove": "Fasciculum delere",
+      "save": "Mutationes divulgare",
+      "settings": "Modi",
+      "size": "Magnitudo"
+    },
+    "lad": {
+      "error": "Yerro",
+      "file": "Dosya",
+      "messages": "Mesajes del sistema",
+      "settings": "Ayares",
+      "size": "Boy"
+    },
+    "lb": {
+      "choose": "E Fichier eraussichen",
+      "error": "Feeler",
+      "file": "Fichier",
+      "messages": "All Systemmessagen",
+      "name": "Numm",
+      "remove": "Fichier läschen",
+      "save": "Ännerunge späicheren",
+      "settings": "Astellungen",
+      "size": "Gréisst",
+      "toolbar": "Ännerungsgeschierläischt"
+    },
+    "lbe": {
+      "file": "Сурат",
+      "settings": "Мурахасшиву"
+    },
+    "lez": {
+      "error": "ГъалатӀ",
+      "file": "Файл",
+      "remove": "Файл алудун",
+      "settings": "Низамарунар",
+      "size": "Кьадар"
+    },
+    "lg": {
+      "error": "Kiremya",
+      "file": "Fayiro",
+      "messages": "Bubaka bwa sisitemu",
+      "settings": "seetingi ez'enjawulo"
+    },
+    "li": {
+      "choose": "Kees e bestandj",
+      "error": "Fout",
+      "file": "Besjtand",
+      "messages": "Alle systeemberichte",
+      "name": "Naam",
+      "remove": "Wis bestand",
+      "save": "Verangeringe opsjlaon",
+      "settings": "Insjtèllinge",
+      "size": "Gruutde (bytes)",
+      "toolbar": "Bewèrkingswèrkbalk"
+    },
+    "lij": {
+      "choose": "Selession-a 'n file",
+      "error": "Erô",
+      "messages": "Mesàggi do scistêma",
+      "name": "Nómme",
+      "remove": "Scancélla o file",
+      "save": "Sàrva e modìfiche",
+      "settings": "Inpostaçioìn",
+      "size": "Dimensción",
+      "text": "Scrito",
+      "toolbar": "Bara di strumenti de modiffica"
+    },
+    "ljp": {
+      "error": "Kesalahan",
+      "file": "Bondol",
+      "name": "Gelar",
+      "save": "Sepon peghubahan",
+      "settings": "Pedandanan",
+      "text": "Tulisan"
+    },
+    "lki": {
+      "choose": "فایلئ انتخاب کۀ",
+      "error": "خطا",
+      "file": "فایل",
+      "messages": "پیغام‌های سامانه",
+      "remove": "حذف پرونده",
+      "save": "تغییراتی قید بکه",
+      "settings": "تنظیمۀل",
+      "size": "اندازۀ",
+      "toolbar": "نوار ابزار ویرایش"
+    },
+    "lld": {
+      "error": "Fal",
+      "file": "Documënt",
+      "messages": "Messaji dl sistem",
+      "save": "Salva i mudamënc",
+      "settings": "Impostaziuns",
+      "size": "Grandëza"
+    },
+    "lmo": {
+      "choose": "Cata foeura un fail",
+      "error": "Eror",
+      "file": "Fail",
+      "messages": "Tucc i messagg dal sistema",
+      "name": "Nom",
+      "remove": "Scancella l'archivi",
+      "save": "Salva i cambiament",
+      "settings": "Impostazzion",
+      "size": "Grandezza in bait",
+      "text": "Test",
+      "toolbar": "Sbarra di istrument de modifica"
+    },
+    "ln": {
+      "error": "Mbéba",
+      "file": "Kásá",
+      "settings": "Palamɛ́tɛlɛ"
+    },
+    "lo": {
+      "error": "ຂໍ້ຜິດພາດ",
+      "file": "ໄຟລ໌",
+      "messages": "ຂໍ້ຄວາມ ຂອງ ລະບົບ",
+      "settings": "ການຕັ້ງຄ່າ"
+    },
+    "loz": {
+      "error": "Bufosi",
+      "file": "Imegi",
+      "messages": "Mulumiwani",
+      "remove": "Afi kulobala imegi"
+    },
+    "lrc": {
+      "error": "خٱتا",
+      "file": "جانؽا",
+      "messages": "سامونه پیغومیا",
+      "remove": "فایل نه پاک کو",
+      "save": "اْمایٱ کردن آلشتکارؽا",
+      "settings": "میزوکاریا",
+      "size": "أنازە",
+      "toolbar": "اوزارگه ويرايشت"
+    },
+    "lt": {
+      "choose": "Pasirinkti failą",
+      "error": "Klaida",
+      "file": "Rinkmena",
+      "messages": "Visi sistemos tekstai bei pranešimai",
+      "name": "Pavadinimas",
+      "remove": "Trinti rinkmeną",
+      "save": "Išsaugoti pakeitimus",
+      "settings": "Nustatymai",
+      "size": "Dydis",
+      "text": "Tekstas",
+      "toolbar": "Redagavimo įrankių juosta"
+    },
+    "ltg": {
+      "error": "Klaida",
+      "file": "Fails",
+      "remove": "Iztreit failu",
+      "size": "Mārs"
+    },
+    "lua": {
+      "error": "Dilema",
+      "file": "Kasheta ka mfishii",
+      "settings": "Bulongolodi"
+    },
+    "luz": {
+      "error": "خطا",
+      "file": "فایل",
+      "settings": "تةنزی‌مةل"
+    },
+    "lv": {
+      "choose": "Izvēlies failu",
+      "error": "Kļūda",
+      "file": "Fails",
+      "messages": "Sistēmas ziņojumi",
+      "name": "Nosaukums",
+      "remove": "Dzēst failu",
+      "save": "Saglabāt izmaiņas",
+      "settings": "Iestatījumi",
+      "size": "Izmērs",
+      "text": "Teksts",
+      "toolbar": "Rediģēšanas rīku josla"
+    },
+    "lzh": {
+      "error": "有誤",
+      "file": "檔",
+      "messages": "官話",
+      "remove": "刪檔",
+      "settings": "簿註",
+      "size": "幅（位元組）"
+    },
+    "lzz": {
+      "error": "Çilata",
+      "file": "Dosya"
+    },
+    "mad": {
+      "error": "Alar",
+      "file": "Bhengkek",
+      "save": "Sèmpen obâ'ân",
+      "settings": "Pangatoran"
+    },
+    "mag": {
+      "choose": "सञ्चिका चुनी",
+      "error": "त्रुटि",
+      "file": "सञ्चिका",
+      "name": "नाम",
+      "save": "परिवर्तन सहेज",
+      "settings": "सेटिङ्ग्स्",
+      "size": "आकार",
+      "text": "पाठ",
+      "toolbar": "सम्पादन उपकरणपेटी"
+    },
+    "mai": {
+      "choose": "फ़ाइल चुरू",
+      "error": "भ्रम",
+      "file": "सञ्चिका",
+      "messages": "प्रणालीक सन्देश",
+      "name": "नाम",
+      "remove": "संचिका मेटाउ",
+      "save": "रक्षण करी",
+      "size": "आकार",
+      "text": "सूचक पत्र",
+      "toolbar": "सम्पादन उपकरण पट्टी"
+    },
+    "mak": {
+      "settings": "Panngatorang"
+    },
+    "mdf": {
+      "error": "Эльбятькс",
+      "file": "Файла",
+      "messages": "Системань пачфтематне",
+      "name": "Лем",
+      "remove": "Нардамс файлать",
+      "save": "Сёрмадомс полафткснень",
+      "settings": "Арафнемат",
+      "size": "Марсь"
+    },
+    "mdh": {
+      "settings": "Pagumbayan"
+    },
+    "mfa": {
+      "settings": "Tetakpe"
+    },
+    "mg": {
+      "choose": "Misafidia rakitra iray",
+      "error": "Tsy mety",
+      "file": "Rakitra",
+      "messages": "Hafatry ny rindrankajy",
+      "name": "Anarana",
+      "remove": "Fafao ilay rakitra",
+      "save": "Hitahiry ny fiovana",
+      "settings": "Safidy",
+      "size": "Habe"
+    },
+    "mi": {
+      "messages": "Pānui pūnaha"
+    },
+    "min": {
+      "choose": "Piliah berkas",
+      "error": "Kasalahan",
+      "file": "Berkas",
+      "messages": "Pasan sistem",
+      "name": "Namo",
+      "remove": "Hapuih berkas",
+      "save": "Simpan parubahan",
+      "settings": "Pangaturan",
+      "size": "Ukuaran",
+      "text": "Teks",
+      "toolbar": "Bilah suntiang"
+    },
+    "mk": {
+      "choose": "Одберете податотека",
+      "error": "Грешка",
+      "file": "Податотека",
+      "messages": "Системски пораки",
+      "name": "Назив",
+      "remove": "Избриши податотека",
+      "save": "Зачувај промени",
+      "settings": "Нагодувања",
+      "size": "Големина",
+      "text": "Текст",
+      "toolbar": "Алатник за уредување"
+    },
+    "ml": {
+      "choose": "പ്രമാണം തിരഞ്ഞെടുക്കുക",
+      "error": "പിഴവ്",
+      "file": "പ്രമാണം",
+      "messages": "സന്ദേശസഞ്ചയം",
+      "name": "പേര്‌",
+      "remove": "പ്രമാണം മായ്ക്കുക",
+      "save": "മാറ്റങ്ങൾ സേവ് ചെയ്യുക",
+      "settings": "സജ്ജീകരണങ്ങൾ",
+      "size": "വലിപ്പം",
+      "text": "എഴുത്ത്",
+      "toolbar": "തിരുത്തൽ പണിപ്പെട്ടി"
+    },
+    "mn": {
+      "choose": "Файлаа сонгох",
+      "error": "Aлдаа",
+      "file": "Файл",
+      "messages": "Системийн мэдэгдлүүд",
+      "remove": "Файлыг устга",
+      "settings": "Тохиргоо",
+      "size": "Хэмжээ （bytes）",
+      "toolbar": "Засварлах түүлбар"
+    },
+    "mni": {
+      "choose": "ꯐꯥꯏꯜ ꯱ ꯈꯟꯂꯨ",
+      "error": "ꯑꯔꯥꯟꯕ",
+      "file": "ꯈꯣꯝꯖꯤꯟꯗꯨꯅꯥ ꯍꯥꯞꯐꯝ",
+      "name": "ꯃꯃꯤꯡ",
+      "remove": "ꯐꯥꯏꯜ ꯀꯛꯊꯠꯂꯨ",
+      "save": "ꯑꯍꯣꯡꯕꯗꯨ ꯇꯨꯡꯁꯤꯟꯂꯨ",
+      "settings": "ꯁꯦꯝꯐꯝ",
+      "size": "ꯆꯥꯎꯕꯒꯤ ꯆꯥꯡ",
+      "text": "ꯋꯥꯍꯩ-ꯋꯥꯇꯥ"
+    },
+    "mnw": {
+      "error": "ဗၠေတ်",
+      "file": "ဝှာင်",
+      "name": "ယၟု",
+      "save": "သီဂိုၚ်မပြံၚ်လှာဲတအ်",
+      "settings": "ဖျေဟ်ဒၞာဲ",
+      "size": "ဇမၞော်ဇြာက်",
+      "toolbar": "ကရိယာမပလေဝ်ဒါန်"
+    },
+    "mos": {
+      "choose": "Yâk fisiye",
+      "error": "Yʋsg",
+      "file": "Fisiye",
+      "name": "Yʋʋre",
+      "remove": "Yãk-y n yiis-y",
+      "save": "Yãk-y n tall y sẽn toeemã",
+      "settings": "Lebse-zĩiga",
+      "size": "Tʋʋmdã sõor",
+      "text": "Gʋlsigo",
+      "toolbar": "Tékre bîis zĩiga"
+    },
+    "mr": {
+      "choose": "संचिका निवडा",
+      "error": "त्रुटी",
+      "file": "संचिका",
+      "messages": "सर्व प्रणाली-संदेश",
+      "name": "नाव",
+      "remove": "संचिका वगळा",
+      "save": "बदल जतन करा",
+      "settings": "मांडणी",
+      "size": "आकार (बाईट्स)",
+      "toolbar": "संपादन साधनपट्टी"
+    },
+    "mrj": {
+      "error": "Самынь",
+      "file": "Файл",
+      "messages": "Системӹштӹшӹ сирмӓшвлӓ",
+      "name": "Лӹм",
+      "remove": "Файлым карангдаш",
+      "save": "Вашталтмашвлӓм перегӓш",
+      "settings": "Настройкывлӓ",
+      "size": "Висӹк"
+    },
+    "ms": {
+      "choose": "Pilih fail",
+      "error": "Ralat",
+      "file": "Fail",
+      "messages": "Pesanan sistem",
+      "name": "Nama",
+      "remove": "Hapuskan fail",
+      "save": "Simpan perubahan",
+      "settings": "Tetapan",
+      "size": "Saiz",
+      "text": "Teks",
+      "toolbar": "Bar alatan penyuntingan"
+    },
+    "ms_Arab": {
+      "error": "رالت",
+      "file": "فاءيل",
+      "name": "نام",
+      "save": "سيمڤن ڤراوبهن",
+      "settings": "تتڤن",
+      "size": "ساءيز"
+    },
+    "mt": {
+      "error": "Problema",
+      "file": "Fajl",
+      "messages": "Messaġġi tas-sistema",
+      "name": "Isem",
+      "remove": "Ħassar il-fajl",
+      "save": "Salva l-bidliet",
+      "settings": "Konfigurazzjoni",
+      "size": "Daqs",
+      "toolbar": "Kaxxa tal-għodda għall-immodifikar"
+    },
+    "my": {
+      "choose": "ဖိုင်တစ်ခု ရွေးချယ်ရန်",
+      "error": "အမှား",
+      "file": "ဖိုင်",
+      "messages": "စနစ်၏ သတင်းများ",
+      "name": "အမည်",
+      "remove": "ဖိုင်ကိုဖျက်ပါ",
+      "save": "ပြောင်းလဲမှုများကို သိမ်းရန်",
+      "settings": "အပြင်အဆင်များ",
+      "size": "အရွယ်အစား",
+      "toolbar": "တည်းဖြတ် ကိရိယာဘား"
+    },
+    "myv": {
+      "choose": "Кочкамс файла",
+      "error": "Ильведевкс",
+      "file": "Файла",
+      "messages": "Системань нурька сёрмат",
+      "name": "Лем",
+      "remove": "Нардамс файланть",
+      "save": "Сёрмадомс полавтоматнень",
+      "settings": "Аравтнемат",
+      "size": "Покшолма"
+    },
+    "mzn": {
+      "error": "خِطا",
+      "file": "فایل",
+      "save": "ذخیره بوو",
+      "settings": "تنظیمات",
+      "size": "قایده"
+    },
+    "nan_Hant": {
+      "error": "錯誤",
+      "file": "檔案",
+      "remove": "刣檔案",
+      "settings": "設定"
+    },
+    "nap": {
+      "choose": "Sceglie nu file",
+      "error": "Sbaglio",
+      "messages": "'Mmasciate d''o sistema",
+      "name": "Nomme",
+      "remove": "Scancella 'o file",
+      "save": "Sarva",
+      "settings": "Mpustaziune",
+      "size": "Dimenzione",
+      "toolbar": "Barra 'e cagnamiente"
+    },
+    "nb": {
+      "choose": "Velg en fil",
+      "error": "Feil",
+      "file": "Fil",
+      "messages": "Systembeskjeder",
+      "name": "Navn",
+      "remove": "Slett fil",
+      "save": "Lagre endringer",
+      "settings": "Innstillinger",
+      "size": "Størrelse (byte)",
+      "text": "Tekst",
+      "toolbar": "Verktøylinje for redigering"
+    },
+    "nds": {
+      "choose": "En Datei utwählen",
+      "error": "Fehler",
+      "file": "Bild",
+      "messages": "Alle Systemnarichten",
+      "remove": "Datei wegsmieten",
+      "settings": "Instellungen",
+      "size": "Grött (Bytes)"
+    },
+    "ne": {
+      "choose": "फाइल चयन गर्नुहोस्",
+      "error": "त्रुटि",
+      "file": "चित्र",
+      "messages": "प्रणाली सन्देशहरू",
+      "name": "नाम",
+      "remove": "फाइल मेट्ने",
+      "save": "परिवर्तनहरू प्रकाशित गर्नुहोस्",
+      "settings": "मेरो अभिरुचिहरू",
+      "size": "आकार",
+      "text": "शब्द",
+      "toolbar": "सम्पादन उपकरणपट्टी"
+    },
+    "new": {
+      "file": "फाइल"
+    },
+    "ng": {
+      "settings": "ooSetingu"
+    },
+    "niu": {
+      "messages": "Tau fakailoaga"
+    },
+    "nl": {
+      "choose": "Selecteer een bestand",
+      "error": "Fout",
+      "file": "Bestand",
+      "messages": "Systeemteksten",
+      "name": "Naam",
+      "remove": "Bestand verwijderen",
+      "save": "Wijzigingen opslaan",
+      "settings": "Instellingen",
+      "size": "Grootte",
+      "text": "Tekst",
+      "toolbar": "Bewerkingswerkbalk"
+    },
+    "nn": {
+      "choose": "Vel ei fil",
+      "error": "Feil",
+      "file": "Fil",
+      "messages": "Systemmeldingar",
+      "name": "Namn",
+      "remove": "Slett fil",
+      "save": "Publiser endringane",
+      "settings": "Innstillingar",
+      "size": "Storleik",
+      "text": "Lenkjetekst",
+      "toolbar": "Verktøyline for redigering"
+    },
+    "nod": {
+      "file": "ᨼᩱᩃ᩼",
+      "settings": "ᨠᩣ᩠ᩁᨲᩢ᩠᩶ᨦᨣ᩵ᩤ"
+    },
+    "nqo": {
+      "choose": "ߞߐߕߐ߮ ߘߏ߫ ߓߊߕߐ߬ߡߐ߲߬",
+      "error": "ߝߎ߬ߕߎ߲߬ߕߌ",
+      "file": "ߞߐߕߐ߮",
+      "messages": "ߞߊ߲ߞߋ ߗߋߛߓߍ ߟߎ߬",
+      "name": "ߕߐ߮",
+      "remove": "ߞߐߕߐ߮ ߖߏ߰ߛߌ߬",
+      "save": "ߡߊ߬ߦߟߍ߬ߡߊ߲߬ߠߌ߲ ߠߊߞߎ߲߬ߘߎ߬",
+      "settings": "ߟߊ߬ߓߍ߲߬ߢߐ߲߰ߡߦߊ߬ߘߊ",
+      "size": "ߢߊ߲ߞߊ߲",
+      "text": "ߞߟߏߘߋ߲",
+      "toolbar": "ߖߐ߯ߙߊ߲߫ ߝߙߊߕߌ ߡߊ߬ߦߟߍ߬ߡߊ߲߬ߠߌ߲"
+    },
+    "nr": {
+      "settings": "Amasethingi"
+    },
+    "nso": {
+      "error": "Phošo",
+      "file": "Faele",
+      "messages": "Melaetša ya tlhamego",
+      "remove": "Phumula faele",
+      "size": "Bogolo"
+    },
+    "nv": {
+      "file": "eʼelyaaígíí"
+    },
+    "nyn": {
+      "file": "Fayiro",
+      "settings": "Ebi'kukwataho"
+    },
+    "nzi": {
+      "settings": "Kakyideɛ"
+    },
+    "oc": {
+      "choose": "Seleccionar un fichièr",
+      "file": "Fichièr",
+      "messages": "Lista dels messatges del sistèma",
+      "name": "Nom",
+      "remove": "Suprimir lo fichièr",
+      "save": "Enregistrar los cambiaments",
+      "settings": "Configuracion",
+      "size": "Talha (en octets)",
+      "toolbar": "Barra d’aisinas de modificacion"
+    },
+    "om": {
+      "choose": "Faayilii filadhu",
+      "error": "Dogoggora",
+      "file": "Faayila"
+    },
+    "or": {
+      "error": "ଭୁଲ",
+      "file": "ଫାଇଲ",
+      "messages": "ସିଷ୍ଟମ ମେସେଜ",
+      "name": "ନାମ",
+      "remove": "ଫାଇଲଟି ଲିଭାଇବେ",
+      "settings": "ସଜାଣି",
+      "size": "ଆକାର",
+      "text": "ପାଠ",
+      "toolbar": "ସମ୍ପାଦନା ଉପକରଣ ଟୁଲବାର"
+    },
+    "os": {
+      "error": "Рæдыд",
+      "file": "Файл",
+      "messages": "Системæйы фыстытæ",
+      "remove": "Схафын файл",
+      "settings": "Æрмадз",
+      "size": "Ас",
+      "toolbar": "Ивыны панель"
+    },
+    "pa": {
+      "choose": "ਫ਼ਾਈਲ ਚੁਣੋ",
+      "error": "ਗ਼ਲਤੀ",
+      "file": "ਫ਼ਾਈਲ",
+      "messages": "ਸਿਸਟਮ ਸੁਨੇਹੇ",
+      "name": "ਨਾਮ",
+      "remove": "ਫਾਇਲ ਹਟਾਓ",
+      "save": "ਤਬਦੀਲੀਆਂ ਸਾਂਭੋ",
+      "settings": "ਪਸੰਦਾਂ",
+      "size": "ਆਕਾਰ",
+      "text": "ਲਿਖਤ",
+      "toolbar": "ਸੰਪਾਦਨ ਟੂਲਬਾਰ"
+    },
+    "pag": {
+      "error": "Lingo",
+      "file": "Say File",
+      "messages": "Saray pakabat na oksoy",
+      "name": "Ngaran",
+      "settings": "Saray setting"
+    },
+    "pam": {
+      "error": "Mali",
+      "file": "Simpan (File)",
+      "messages": "Mensahi ning system",
+      "name": "Lagyu",
+      "remove": "Buran ya ing simpan (file)",
+      "size": "Dagul"
+    },
+    "pap": {
+      "error": "Eror",
+      "file": "Fail",
+      "messages": "Mensahenan di sistema",
+      "settings": "Konfigurashon"
+    },
+    "pcd": {
+      "error": "Bérlurache",
+      "file": "Fichié"
+    },
+    "pcm": {
+      "name": "Nem",
+      "remove": "Komot file",
+      "settings": "How you like am"
+    },
+    "pdc": {
+      "error": "Mischteek",
+      "file": "Feil",
+      "size": "Grees",
+      "toolbar": "Gscharr fer Enneringe"
+    },
+    "pdt": {
+      "error": "Fehla",
+      "file": "Datei",
+      "messages": "Sis'teem-Norejchte"
+    },
+    "pfl": {
+      "error": "Irrdumm",
+      "file": "Dadai",
+      "remove": "Dadai lesche",
+      "size": "Greeß"
+    },
+    "pl": {
+      "choose": "Wybierz plik",
+      "error": "Błąd",
+      "file": "Plik",
+      "messages": "Komunikaty systemowe",
+      "name": "Nazwa",
+      "remove": "Usuń plik",
+      "save": "Zapisz zmiany",
+      "settings": "Ustawienia",
+      "size": "Wielkość",
+      "text": "Tekst",
+      "toolbar": "Pasek narzędzi edycyjnych"
+    },
+    "pms": {
+      "error": "Eror",
+      "file": "Archivi",
+      "messages": "Mëssagi ëd sistema",
+      "name": "Nòm",
+      "remove": "Dëscancelé l'archivi",
+      "save": "Salvé ij cangiament",
+      "settings": "Paràmeter",
+      "size": "Amzura an otet",
+      "toolbar": "Bara d'utiss ëd modìfica"
+    },
+    "pnt": {
+      "error": "Σφάλμαν",
+      "file": "Εικόνα",
+      "messages": "Μενέματα συστηματί",
+      "size": "Μέγεθος"
+    },
+    "ppl": {
+      "settings": "Shikajshiti"
+    },
+    "prg": {
+      "error": "Blānda",
+      "file": "Zūrbrukis",
+      "messages": "Sistēmas pawakīsenei",
+      "remove": "Āupausinais zūrbrukin",
+      "settings": "Ensadīnsenei",
+      "size": "Debban"
+    },
+    "ps": {
+      "choose": "يوه دوتنه وټاکئ",
+      "error": "تېروتنه",
+      "file": "دوتنه",
+      "messages": "د غونډال پيغامونه",
+      "name": "نوم",
+      "remove": "دوتنه ړنگول",
+      "save": "بدلونونه خوندي کول",
+      "settings": "اوڼنې",
+      "size": "کچه (بايټونه)",
+      "text": "ليک",
+      "toolbar": "د سمون توک‌پټه"
+    },
+    "pt": {
+      "choose": "Selecionar um ficheiro",
+      "error": "Erro",
+      "file": "Ficheiro",
+      "messages": "Mensagens de sistema",
+      "name": "Nome",
+      "remove": "Eliminar ficheiro",
+      "save": "Gravar alterações",
+      "settings": "Definições",
+      "size": "Tamanho",
+      "text": "Texto",
+      "toolbar": "Barra de ferramentas de edição"
+    },
+    "qu": {
+      "error": "Pantasqa",
+      "file": "Rikcha",
+      "messages": "MediaWiki-p tukuy willayninkuna",
+      "remove": "Willañiqita qulluy",
+      "save": "Hukchasqata waqaychay",
+      "settings": "Churasqakuna",
+      "size": "Hatun kay",
+      "toolbar": "Llamk'apunapaq butunnintin uma siq'i"
+    },
+    "qug": {
+      "error": "Pantay",
+      "file": "Archivu"
+    },
+    "rif": {
+      "file": "Afaylu",
+      "messages": "inzan n unagraw",
+      "name": "Isem",
+      "remove": "Kkes afaylu"
+    },
+    "rm": {
+      "error": "Errur",
+      "file": "Datoteca",
+      "messages": "Messadis dal sistem",
+      "remove": "Stizzar la datoteca",
+      "size": "Grondezza"
+    },
+    "rn": {
+      "file": "Dosiye",
+      "name": "Izina",
+      "settings": "Imiterere"
+    },
+    "ro": {
+      "choose": "Alege un fișier",
+      "error": "Eroare",
+      "file": "Fișier",
+      "messages": "Toate mesajele",
+      "name": "Nume",
+      "remove": "Șterge fișierul",
+      "save": "Salvează modificările",
+      "settings": "Setări",
+      "size": "Mărime (octeți)",
+      "toolbar": "Modificarea barei de instrumente"
+    },
+    "ru": {
+      "choose": "Выберите файл",
+      "error": "Ошибка",
+      "file": "Файл",
+      "messages": "Системные сообщения",
+      "name": "Название",
+      "remove": "Удалить файл",
+      "save": "Записать изменения",
+      "settings": "Настройки",
+      "size": "Размер",
+      "text": "Текст",
+      "toolbar": "Панель редактирования"
+    },
+    "rue": {
+      "error": "Хыба",
+      "file": "Файл",
+      "messages": "Сістемны повідомлїня",
+      "name": "Назва",
+      "remove": "Змазати файл",
+      "save": "Уложыти зміны",
+      "settings": "Наставлїня",
+      "size": "Розмір (в байтах)",
+      "toolbar": "Едітачный панел інштрументів"
+    },
+    "rw": {
+      "choose": "Hitamo dosiye",
+      "file": "Dosiye",
+      "settings": "Igenamiterere",
+      "text": "Inyandiko"
+    },
+    "ryu": {
+      "file": "ファイル",
+      "settings": "設定"
+    },
+    "sa": {
+      "error": "दोषः",
+      "file": "सञ्चिका",
+      "messages": "व्यवस्था सन्देशाः",
+      "remove": "सञ्चिकाम् अपमर्जतु ।",
+      "save": "परिवर्तनानि रक्ष्यन्ताम्",
+      "size": "आकार",
+      "toolbar": "उपकरणपेटिका सम्पाद्यताम्"
+    },
+    "sah": {
+      "choose": "Билэни тал",
+      "error": "Алҕас",
+      "file": "Билэ",
+      "messages": "Тиһик биллэриилэрэ",
+      "name": "Аата",
+      "remove": "Билэни сот",
+      "save": "Уларытыылары бигэргэтии",
+      "settings": "Туруоруулар",
+      "size": "Кээмэйэ",
+      "text": "Ыстатыйаҕа көстөрө",
+      "toolbar": "Көннөрүү хаптаһына (панель)"
+    },
+    "sat": {
+      "error": "ᱦᱩᱲᱟᱹᱜ",
+      "file": "ᱨᱮᱫ",
+      "name": "ᱧᱩᱛᱩᱢ",
+      "save": "ᱵᱚᱫᱚᱞᱠᱚ ᱨᱩᱠᱷᱤᱭᱟᱹᱭ ᱢᱮ",
+      "settings": "ᱥᱟᱡᱟᱣᱠᱚ"
+    },
+    "sc": {
+      "choose": "Ischerta unu documentu",
+      "error": "Faddina",
+      "file": "Archìviu",
+      "remove": "Cantzella su file",
+      "settings": "Impostatziones",
+      "size": "Mannesa in byte",
+      "toolbar": "Barra de is ainas pro ssu càmbiu"
+    },
+    "scn": {
+      "choose": "Scarta nu file",
+      "error": "Erruri",
+      "messages": "Missaggi di sistema",
+      "name": "Nomu",
+      "remove": "Cancella lu file",
+      "save": "Sarba li canci",
+      "settings": "Cunfijurazzioni",
+      "size": "Grannizza",
+      "text": "Testu",
+      "toolbar": "Barra dî strummenta di canci"
+    },
+    "sco": {
+      "error": "Mistak",
+      "file": "Eemage",
+      "messages": "Aa seestem messages",
+      "save": "Save chynges",
+      "settings": "Settins"
+    },
+    "sd": {
+      "choose": "ڪو فائيل چونڊِو",
+      "error": "چُڪَ",
+      "file": "فائيل",
+      "messages": "سرشتائي نياپا",
+      "name": "نالو",
+      "remove": "فائيل ڊاهيو",
+      "save": "تبديليون سانڍيو",
+      "settings": "ترتيبون",
+      "size": "ماپَ",
+      "text": "متن",
+      "toolbar": "سنوار اوزار-پٽي"
+    },
+    "sdc": {
+      "error": "Errori",
+      "file": "Ischedàriu",
+      "messages": "Imbasciaddi di sisthema",
+      "remove": "Canzella lu file",
+      "save": "Saivvà li ciambamenti",
+      "settings": "Prifirènzi",
+      "size": "Misuri in byte"
+    },
+    "sdh": {
+      "error": "خەتا",
+      "file": "پەڕگە",
+      "name": "ناو",
+      "save": "پاشەکەفتکردن ئاڵشتکاریەیل",
+      "settings": "تەنزیمەیل",
+      "size": "ئەنازە"
+    },
+    "se": {
+      "choose": "Vállje fiilla",
+      "error": "Meattáhus",
+      "file": "Fiila",
+      "messages": "Vuogádatdieđáhusat",
+      "name": "Namma",
+      "remove": "Sihko fiilla",
+      "save": "Vurke rievdadusaid",
+      "settings": "Ásahusat",
+      "size": "Sturrodat",
+      "text": "Teaksta",
+      "toolbar": "Reaidoholga rievdadeapmái"
+    },
+    "sei": {
+      "error": "Römj",
+      "file": "Ciúchan",
+      "messages": "Iitóm systémóm",
+      "remove": "Ciúchan delatan",
+      "size": "Bajlip"
+    },
+    "ses": {
+      "error": "Firka",
+      "file": "Tuku",
+      "messages": "Dabariɲaa alhabarey",
+      "remove": "Tuku tuusu",
+      "save": "Barmawey gaabu",
+      "size": "Azzaati"
+    },
+    "sg": {
+      "file": "A yeke wara ni",
+      "settings": "A ngbakuru ti kussala"
+    },
+    "sgs": {
+      "error": "Klaida",
+      "file": "Abruozdielis",
+      "messages": "Vėsė sėstemas tekstā ė pranešėmā",
+      "remove": "Trintė faila",
+      "save": "Ėšsauguotė pakeitėmus",
+      "size": "Dėdloms"
+    },
+    "shi": {
+      "error": "Tazglt",
+      "file": "Afaylu",
+      "name": "Ism",
+      "remove": "Kks afaylu",
+      "settings": "Tisɣal"
+    },
+    "shn": {
+      "choose": "လိူၵ်ႈၾၢႆႇ",
+      "error": "ၽိတ်းပိူင်ႈ",
+      "file": "ၾၢႆႇ",
+      "messages": "ၶေႃႈၶၢဝ်ႇ ပိူင်သၢင်ႈ",
+      "name": "ၸိုဝ်ႈ",
+      "remove": "မွတ်ႇပႅတ်ႈ ၾၢႆႇ",
+      "save": "သိမ်းလွင်ႈလႅၵ်ႈလၢႆႈ",
+      "settings": "ၵၢၼ်လိူၵ်ႈၶၼ်",
+      "size": "သႅၼ်း"
+    },
+    "si": {
+      "error": "දෝෂය",
+      "file": "ගොනුව",
+      "messages": "පද්ධති පණිවුඩ",
+      "remove": "ගොනුව මකන්න",
+      "save": "වෙනස්කම් සුරකින්න",
+      "settings": "සැකසුම්",
+      "size": "විශාලත්වය",
+      "toolbar": "සංස්කරණ මෙවලම් තීරුව"
+    },
+    "sk": {
+      "choose": "Vybrať súbor",
+      "error": "Chyba",
+      "file": "Súbor",
+      "messages": "Všetky systémové správy",
+      "name": "Názov",
+      "remove": "Zmazať súbor",
+      "save": "Uložiť zmeny",
+      "settings": "Nastavenia",
+      "size": "Veľkosť (v bajtoch)",
+      "toolbar": "Panel nástrojov na úpravy"
+    },
+    "sl": {
+      "choose": "Izberite datoteko",
+      "error": "Napaka",
+      "file": "Datoteka",
+      "messages": "Sistemska sporočila",
+      "name": "Ime",
+      "remove": "Brisanje datoteke",
+      "save": "Shrani spremembe",
+      "settings": "Nastavitve",
+      "size": "Velikost",
+      "text": "Besedilo",
+      "toolbar": "Urejevalna orodna vrstica"
+    },
+    "sli": {
+      "file": "Datei",
+      "remove": "Läsche Datei",
+      "size": "Greeße"
+    },
+    "sma": {
+      "size": "Stoerre"
+    },
+    "smn": {
+      "choose": "Valjii tiätuvuárhá",
+      "error": "Feilâ",
+      "file": "Tiätuvuárkká",
+      "name": "Nommâ",
+      "remove": "Siho tiätuvuárhá",
+      "save": "Vuorkkii nubástusâid",
+      "settings": "Asâttâsah",
+      "size": "Stuárudâh",
+      "text": "Tekstâ"
+    },
+    "sms": {
+      "error": "Vââʹǩǩ",
+      "file": "Teâttõs",
+      "messages": "Riâžldõksaaǥǥ",
+      "name": "Nõmm",
+      "remove": "Jaukkâd teâttõõzz",
+      "save": "Ruõkk muttsid",
+      "settings": "Asetõõzz",
+      "size": "Šorradvuõtt",
+      "text": "Teʹkstt"
+    },
+    "sn": {
+      "choose": "Sarudza fayera",
+      "error": "Bosho",
+      "file": "Fayera",
+      "messages": "Mashoko esystem",
+      "name": "Zita",
+      "remove": "Bharanura fayera",
+      "save": "Kotsa zvishanduro",
+      "settings": "Marongero",
+      "size": "Makuriro"
+    },
+    "so": {
+      "error": "Qalad",
+      "file": "Fayl",
+      "messages": "Fariimaha sistamka",
+      "remove": "Tirtir fayl",
+      "settings": "Dookhyada"
+    },
+    "sq": {
+      "choose": "Përzgjidhni një kartelë",
+      "error": "Gabim",
+      "file": "Skedari",
+      "messages": "Mesazhet e sistemit",
+      "name": "Emri",
+      "remove": "Formulari i grisjes",
+      "save": "Ruaj ndryshimet",
+      "settings": "Rregullime",
+      "size": "Madhësia (bytes)",
+      "text": "Tekst",
+      "toolbar": "Paneli i veglave të editimit"
+    },
+    "srn": {
+      "error": "Fowtu",
+      "messages": "Boskopu fu a systeem",
+      "remove": "Gefre trowe",
+      "size": "Gran (byte)"
+    },
+    "st": {
+      "file": "Faele"
+    },
+    "stq": {
+      "error": "Failer",
+      "file": "Bielde",
+      "messages": "Aal Ättergjuchte",
+      "remove": "Läskje Doatäi",
+      "settings": "Ienstaalengen",
+      "size": "Grööte"
+    },
+    "su": {
+      "choose": "Pilih berkas",
+      "error": "Kasalahan",
+      "file": "Gambar",
+      "messages": "Talatah sistim",
+      "name": "Ngaran",
+      "remove": "Ngahapus gambar",
+      "save": "Simpen parobahan",
+      "settings": "Pangaturan",
+      "size": "Badagna",
+      "toolbar": "Tulbar paranti ngédit"
+    },
+    "sv": {
+      "choose": "Välj en fil",
+      "error": "Fel",
+      "file": "Fil",
+      "messages": "Systemmeddelanden",
+      "name": "Namn",
+      "remove": "Radera fil",
+      "save": "Spara ändringar",
+      "settings": "Inställningar",
+      "size": "Storlek (byte)",
+      "toolbar": "Redigeringsverktygsrad"
+    },
+    "sw": {
+      "error": "Hitilafu",
+      "file": "Faili",
+      "messages": "Jumbe za mfumo",
+      "name": "Jina",
+      "remove": "Futa faili",
+      "save": "Hifadhi mabadiliko",
+      "settings": "Mipangilio",
+      "size": "Ukubwa",
+      "toolbar": "Mwambaa zana wa kuhariri"
+    },
+    "syl": {
+      "error": "ꠛꠦꠠꠣ",
+      "file": "ꠚꠣꠁꠟ",
+      "name": "ꠘꠣꠝ",
+      "remove": "ꠚꠣꠁꠟ ꠙꠣꠟꠣꠁꠖꠦꠁꠘ",
+      "save": "ꠛꠖꠟꠣꠁꠟ ꠅꠔꠣ ꠎꠝꠣ ꠖꠦꠁꠘ",
+      "settings": "ꠑꠤꠇꠑꠣꠇ",
+      "size": "ꠍꠣꠁꠎ"
+    },
+    "szl": {
+      "error": "Feler",
+      "file": "Zbiōr",
+      "messages": "Komunikaty",
+      "remove": "Wyćep plik",
+      "settings": "Sztelōnki",
+      "size": "Rozmior (bajty)"
+    },
+    "ta": {
+      "error": "பிழை",
+      "file": "கோப்பு",
+      "messages": "அனைத்து முறைமைசார் தகவல்கள் அட்டவணை",
+      "name": "பெயர்",
+      "remove": "கோப்பை நீக்கு",
+      "save": "மாற்றங்களைச் சேமி",
+      "settings": "அமைப்புகள்",
+      "size": "அளவு",
+      "toolbar": "தொகுப்புக் கருவிப்பட்டை"
+    },
+    "tcy": {
+      "error": "ದೋಷ",
+      "file": "ಫೈಲ್",
+      "messages": "ಸಿಸ್ಟಮ್ ಸಂದೇಸೊಲು",
+      "name": "ಪುದರ್",
+      "remove": "ಕಡತನ್ ಮಾಜಾಲೆ",
+      "save": "ಬದಲಾವನೆನ್ ಒರಿಪಾಲೆ",
+      "settings": "ಸಂಯೋಜನೆಲು",
+      "size": "ಗಾತ್ರೊ"
+    },
+    "tdd": {
+      "choose": "ᥘᥫᥐ ᥜᥣᥭᥱ",
+      "error": "ᥚᥤᥖᥴ",
+      "file": "ᥜᥣᥭᥱ",
+      "name": "ᥓᥪ",
+      "save": "ᥔᥤᥛᥰ ᥘᥩᥒ ᥘᥦᥐ ᥘᥣᥭ",
+      "settings": "ᥐᥣᥢ ᥖᥒᥲ"
+    },
+    "te": {
+      "choose": "దస్త్రాన్ని ఎంచుకోండి",
+      "error": "లోపం",
+      "file": "దస్త్రం",
+      "messages": "అన్ని సిస్టం సందేశాలు",
+      "name": "పేరు",
+      "remove": "ఫైలుని తొలగించు",
+      "save": "మార్పులను భద్రపరచు",
+      "settings": "అమరికలు",
+      "size": "పరిమాణం",
+      "text": "పాఠ్యం",
+      "toolbar": "ఎడిటింగ్ టూల్‌బార్"
+    },
+    "tet": {
+      "error": "Sala",
+      "file": "Fail",
+      "settings": "Konfigurasaun"
+    },
+    "th": {
+      "choose": "เลือกไฟล์",
+      "error": "มีข้อผิดพลาด",
+      "file": "ไฟล์",
+      "messages": "ข้อความระบบ",
+      "name": "ชื่อ",
+      "remove": "ลบไฟล์",
+      "save": "บันทึกการเปลี่ยนแปลง",
+      "settings": "การตั้งค่า",
+      "size": "ขนาด",
+      "text": "ข้อความ",
+      "toolbar": "แถบเครื่องมือการแก้ไข"
+    },
+    "ti": {
+      "choose": "ፋይል ምረጽ",
+      "error": "ጌጋ",
+      "file": "ፋይል",
+      "name": "ስም",
+      "remove": "ፋይል ሰርዝ",
+      "save": "ለውጥታት ኣቐምጥ",
+      "settings": "ምምዕርራያት",
+      "size": "መጠን",
+      "text": "ጽሑፍ"
+    },
+    "tig": {
+      "choose": "ፋይል ሕረ",
+      "error": "ጌጋ",
+      "file": "ፈይል",
+      "name": "ስሜት",
+      "remove": "ፋይል ምሳሖ",
+      "save": "ተቅዪራት ሕፈዞ",
+      "settings": "ቃነዮት"
+    },
+    "tk": {
+      "choose": "Faýl saýlaň",
+      "error": "Säwlik",
+      "file": "Faýl",
+      "messages": "Ulgam habarlaşyklary",
+      "name": "At",
+      "remove": "Faýly öçür",
+      "save": "Üýtgeşmeleri ýazdyr",
+      "settings": "Sazlamalar",
+      "size": "Ölçeg",
+      "text": "Tekst",
+      "toolbar": "Redaktirleme gural paneli"
+    },
+    "tly": {
+      "choose": "Fajli byvyžyn",
+      "error": "Xəto",
+      "file": "Fajl",
+      "save": "Ovaxtəti ogəte",
+      "settings": "Səbəro",
+      "size": "Pamjə",
+      "text": "Mətn",
+      "toolbar": "Sərost karde panel"
+    },
+    "tn": {
+      "file": "Setshwantsho",
+      "messages": "Melaetsa ya maranyane",
+      "settings": "Didirisiwa"
+    },
+    "to": {
+      "error": "Halaʻi",
+      "file": "Faitā",
+      "messages": "Tala fakafounga",
+      "size": "Hono lahi (ʻū valu)"
+    },
+    "tpi": {
+      "error": "Birua",
+      "file": "Fail",
+      "messages": "Ol toksave bilong sistem",
+      "remove": "Rausim fail"
+    },
+    "tr": {
+      "choose": "Dosya seç",
+      "error": "Hata",
+      "file": "Dosya",
+      "messages": "Sistem iletileri",
+      "name": "Ad",
+      "remove": "Dosyayı sil",
+      "save": "Değişiklikleri kaydet",
+      "settings": "Ayarlar",
+      "size": "Boyut",
+      "text": "Metin",
+      "toolbar": "Araç çubuğu düzenleme"
+    },
+    "tru": {
+      "error": "Fawdo",
+      "file": "Fayl",
+      "messages": "Ṫebo duSistem dMEdiaWiki"
+    },
+    "trv": {
+      "error": "mqnuqu",
+      "file": "Pusu patas",
+      "name": "hangan",
+      "settings": "pha"
+    },
+    "ts": {
+      "error": "Xihoxo",
+      "file": "Fayili"
+    },
+    "tsg": {
+      "settings": "Kahatulan"
+    },
+    "ttj": {
+      "error": "Ensobi",
+      "file": "Fayiro",
+      "save": "Yahura empindura",
+      "settings": "Ebisemezibwa"
+    },
+    "tum": {
+      "choose": "Sankhani chinthu",
+      "error": "Suzgo",
+      "settings": "Kunozga"
+    },
+    "ty": {
+      "file": "Hōho’a"
+    },
+    "tyv": {
+      "error": "Алдаг",
+      "file": "Файл",
+      "messages": "Системниг медеглелдер",
+      "name": "Ат",
+      "remove": "Файлды балаар",
+      "save": "Өскертилгелерни шыгжаар",
+      "settings": "Өйлээшкиннер",
+      "size": "Хемчээл"
+    },
+    "tzm": {
+      "error": "ⴰⵣⴳⵍ",
+      "file": "Afaylu",
+      "remove": "Kes afaylu"
+    },
+    "udm": {
+      "error": "Янгыш",
+      "file": "Файл",
+      "messages": "Сӧзнэт ивортон",
+      "name": "Ним",
+      "remove": "Файлэз ӵушоно",
+      "save": "Воштонъёсты саклано",
+      "settings": "Ладъянъёс",
+      "size": "Быдӟалаез"
+    },
+    "uk": {
+      "choose": "Оберіть файл",
+      "error": "Помилка",
+      "file": "Файл",
+      "messages": "Системні повідомлення",
+      "name": "Назва",
+      "remove": "Вилучити файл",
+      "save": "Зберегти зміни",
+      "settings": "Налаштування",
+      "size": "Розмір (в байтах)",
+      "text": "Текст",
+      "toolbar": "Панель засобів редагування"
+    },
+    "ur": {
+      "choose": "فائل منتخب کریں",
+      "error": "نقص",
+      "file": "فائل",
+      "messages": "نظامی پیغام",
+      "name": "نام",
+      "remove": "فائل حذف کریں",
+      "save": "تبدیلیاں محفوظ کریں",
+      "settings": "ترتیبات",
+      "size": "حجم",
+      "toolbar": "ترمیمی خانہ آلات"
+    },
+    "uz": {
+      "choose": "Fayl tanlash",
+      "error": "Xato",
+      "file": "Fayl",
+      "messages": "Tizim xabarlari",
+      "name": "Nomi",
+      "save": "Oʻzgarishlarni saqlash",
+      "settings": "Moslamalar",
+      "size": "Oʻlchami",
+      "text": "Matn",
+      "toolbar": "Tahrirlash darchasi"
+    },
+    "ve": {
+      "error": "Vhukhakhi"
+    },
+    "vec": {
+      "choose": "Siegli un file",
+      "error": "Erore",
+      "messages": "Tuti i mesaji de sistema",
+      "remove": "Scancela el file",
+      "settings": "Inpostasion",
+      "size": "Dimension in byte",
+      "toolbar": "Bara dei strumenti de modifica"
+    },
+    "vep": {
+      "error": "Viga",
+      "file": "Fail",
+      "messages": "Sistemvestid",
+      "name": "Nimi",
+      "remove": "Heitä fail",
+      "save": "Kaiče vajehtused",
+      "settings": "Valičused",
+      "size": "Suruz’",
+      "toolbar": "Redaktiruindan panel'"
+    },
+    "vi": {
+      "choose": "Chọn tập tin",
+      "error": "Lỗi",
+      "file": "Tập tin",
+      "messages": "Thông điệp hệ thống",
+      "name": "Tên",
+      "remove": "Xóa tập tin",
+      "save": "Lưu các thay đổi",
+      "settings": "Tùy chọn",
+      "size": "Kích cỡ",
+      "text": "Văn bản",
+      "toolbar": "Thanh công cụ sửa đổi"
+    },
+    "vmf": {
+      "error": "Feelâr",
+      "file": "Dadhaj"
+    },
+    "vmw": {
+      "file": "Eyooniheryo",
+      "name": "Nsina",
+      "settings": "Itefyinisawu"
+    },
+    "vro": {
+      "error": "Viga",
+      "file": "Pilt",
+      "messages": "Tallitusteedüseq",
+      "remove": "Kistudaq teedüstü ärq",
+      "settings": "Säädmine",
+      "size": "Suurus (baidõn)"
+    },
+    "wa": {
+      "error": "Aroke",
+      "file": "Fitchî",
+      "messages": "Tos les messaedjes ratournåves",
+      "remove": "Disfacer fitchî",
+      "save": "Schaper l’&nbsp;pådje",
+      "settings": "Tchuzes",
+      "size": "Grandeu"
+    },
+    "wal": {
+      "choose": "Fayiliyaa doora",
+      "error": "Bala",
+      "file": "Fayliya",
+      "settings": "Giigissota",
+      "text": "Xuufiya",
+      "toolbar": "Toolbaariya giigissiiddi"
+    },
+    "war": {
+      "choose": "Pagpili hin file",
+      "error": "Sayop",
+      "file": "Paypay",
+      "messages": "Mga mensahe han sistema",
+      "name": "Ngaran",
+      "remove": "Igpara an file",
+      "settings": "Mga setting",
+      "size": "Kadako"
+    },
+    "wls": {
+      "error": "Hala",
+      "file": "Koga",
+      "settings": "Fiafai'aga"
+    },
+    "wo": {
+      "error": "Njuumte",
+      "file": "Dencukaay",
+      "remove": "Far bii dencukaay",
+      "size": "Dayoo",
+      "toolbar": "Banqaasu jumtukaayu coppite"
+    },
+    "xmf": {
+      "choose": "გეგშაგორით ფაილი",
+      "error": "ჩილათა",
+      "file": "ფაილი",
+      "messages": "არძა სისტემური გინაფა",
+      "name": "ჯოხო",
+      "remove": "ფაილიშ ლასუა",
+      "save": "თირუეფიშ ჩუალა",
+      "settings": "პარამეტრეფი",
+      "size": "ზჷმა",
+      "toolbar": "რედაქტირაფაშ პანელი"
+    },
+    "yi": {
+      "choose": "קלויבט א טעקע",
+      "error": "פֿעלער",
+      "file": "בילד טעקע",
+      "messages": "סיסטעם מעלדונגען",
+      "name": "נאָמען",
+      "remove": "מעק אויס טעקע",
+      "save": "אויפֿהיטן ענדערונגען",
+      "settings": "איינשטעלונגען",
+      "size": "גרייס",
+      "text": "באצייכענונג",
+      "toolbar": "רעדאקטירונג געצייג־פאס"
+    },
+    "yo": {
+      "error": "Àsìṣe",
+      "file": "Fáìlì",
+      "messages": "Àwọn ìránṣẹ́ sistẹmu",
+      "name": "Orúkọ",
+      "remove": "Ìparẹ́ fáìlì",
+      "save": "Ìfipamọ́ àtúnṣe",
+      "settings": "ètò",
+      "size": "Ìtóbi",
+      "toolbar": "Àtúnṣe sí pẹpẹ irinṣẹ́"
+    },
+    "yrl": {
+      "error": "Yawiçawa",
+      "file": "Mukatiurusawa",
+      "name": "Rera",
+      "save": "Ukarawatá sinimuka'etá",
+      "settings": "yumukaturuçawa'etá"
+    },
+    "yua": {
+      "error": "Eerror",
+      "file": "Aarchiboj",
+      "settings": "U kúuchíil útskinaj ba'alo'ob",
+      "toolbar": "Barra de nu'ukulo'ob edición"
+    },
+    "za": {
+      "error": "Loengloek",
+      "file": "Vwnzgen"
+    },
+    "zea": {
+      "error": "Fout",
+      "file": "Bestand"
+    },
+    "zgh": {
+      "error": "ⵜⴰⵣⴳⵍⵜ",
+      "file": "ⴰⴼⴰⵢⵍⵓ",
+      "name": "ⵉⵙⵎ",
+      "remove": "ⴽⴽⵙ ⴰⴼⴰⵢⵍⵓ",
+      "save": "ⵃⴹⵓ ⵉⵙⵏⴼⵍⵏ",
+      "settings": "ⵜⵉⵙⵖⴰⵍ"
+    },
+    "zh_Hant": {
+      "choose": "選擇檔案",
+      "error": "錯誤",
+      "file": "檔案",
+      "messages": "系統訊息",
+      "name": "名稱",
+      "remove": "刪除檔案",
+      "save": "儲存變更",
+      "settings": "設定",
+      "size": "大⁠小",
+      "text": "文字",
+      "toolbar": "編輯工具列"
+    },
+    "zmi": {
+      "settings": "Totapan"
+    },
+    "zu": {
+      "error": "Icala",
+      "file": "Ifayela",
+      "settings": "izichoyo"
+    }
+  },
+  "release": "mediawiki-1.44.0",
+  "sha256": "792177808c3e0831accbe205d57b4133399ad141f0d0a825450a21b24027588f",
+  "source": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+}

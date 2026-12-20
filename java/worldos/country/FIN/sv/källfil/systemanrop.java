@@ -14,16 +14,16 @@ public final class systemanrop {
     public static RandomAccessFile Öppna(String sökväg_2, String Läge) throws IOException {
         return new RandomAccessFile(sökväg_2, Läge);
     }
-    public static int Läs(RandomAccessFile filnamn, byte[] data) throws IOException {
-        return filnamn.read(data);
+    public static int Läs(RandomAccessFile filnamn, byte[] bytedata) throws IOException {
+        return filnamn.read(bytedata);
     }
-    public static void Skriv(RandomAccessFile filnamn, byte[] data) throws IOException {
-        filnamn.write(data);
+    public static void Skriv(RandomAccessFile filnamn, byte[] bytedata) throws IOException {
+        filnamn.write(bytedata);
     }
-    public static void seek(RandomAccessFile filnamn, long position) throws IOException {
+    public static void angeFilposition(RandomAccessFile filnamn, long position) throws IOException {
         filnamn.seek(position);
     }
-    public static void sync(RandomAccessFile filnamn) throws IOException {
+    public static void synkroniseraFil(RandomAccessFile filnamn) throws IOException {
         filnamn.getFD().sync();
     }
     public static void Stäng(RandomAccessFile filnamn) throws IOException {
@@ -35,16 +35,16 @@ public final class systemanrop {
     public static long Storlek(String sökväg_2) throws IOException {
         return Files.size(Paths.get(sökväg_2));
     }
-    public static Socket Anslut(String Adress, int port) throws IOException {
-        return new Socket(Adress, port);
+    public static Socket Anslut(String Adress, int portnummer) throws IOException {
+        return new Socket(Adress, portnummer);
     }
-    public static DatagramSocket datagram(int port) throws SocketException {
-        return new DatagramSocket(port);
+    public static DatagramSocket öppnaDatagramsockel(int portnummer) throws SocketException {
+        return new DatagramSocket(portnummer);
     }
-    public static Thread thread(Runnable Åtgärd) {
-        Thread thread = new Thread(Åtgärd);
-        thread.start();
-        return thread;
+    public static Thread startaTråd(Runnable Åtgärd) {
+        Thread startaTråd = new Thread(Åtgärd);
+        startaTråd.start();
+        return startaTråd;
     }
     public static Process Starta(List<String> kommando) throws IOException {
         return new ProcessBuilder(kommando).start();

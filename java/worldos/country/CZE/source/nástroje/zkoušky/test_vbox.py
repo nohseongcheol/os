@@ -5,12 +5,12 @@ import tempfile
 import unittest
 import uuid
 
-Definice_HODNOTA = importlib.util.spec_from_file_location('jkoros_vbox', str(Path(__file__).resolve().parents[1] / '가상상자.py'))
+Definice_HODNOTA = importlib.util.spec_from_file_location('jkoros_vbox', str(Path(__file__).resolve().parents[1] / 'SprávceVirtualBoxu.py'))
 modul_HODNOTA = importlib.util.module_from_spec(Definice_HODNOTA)
 Definice_HODNOTA.loader.exec_module(modul_HODNOTA)
 
 
-class 가짜상자:
+class NáhradaVirtualBoxu:
     def __init__(self, kořen_HODNOTA):
         self.kořen_HODNOTA = kořen_HODNOTA
         self.명령들 = []
@@ -57,7 +57,7 @@ class testovací_běh(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.kořen_HODNOTA = Path(self.임시.name)
         (self.kořen_HODNOTA / '.vbox').mkdir()
-        self.상자 = 가짜상자(self.kořen_HODNOTA)
+        self.상자 = NáhradaVirtualBoxu(self.kořen_HODNOTA)
         self.Provést_příkaz = modul_HODNOTA.program_Launcher(self.kořen_HODNOTA, 'jkoros operating system', příkaz=self.상자)
 
     def Create_položka(self):

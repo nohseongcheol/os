@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** fast_VALUE IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** fast_VALUE IPv4/ARP/UDP. Hámark 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class Net_bunki {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int Net_sía = 0xffffff00; /* ip.conf:NETMASK */
@@ -58,12 +58,12 @@ public final class Net_bunki {
     static int jafningi_slóð(int hald_VALUE) { int rauf_færsla = INDEX(hald_VALUE); return rauf_færsla < 0 ? -9 : RECEIVED_slóð[rauf_færsla]; }
     static int jafningi_tengisnúmer(int hald_VALUE) { int rauf_færsla = INDEX(hald_VALUE); return rauf_færsla < 0 ? -9 : RECEIVED_tengisnúmer[rauf_færsla]; }
 
-    static void 바깥머리(int 종류, boolean senda_út_VALUE) {
+    static void 바깥머리(int stíll, boolean senda_út_VALUE) {
         for (int INDEX = 0; INDEX < 6; INDEX++) {
             úttak_ramma[INDEX] = senda_út_VALUE ? 255 : 찾은장치[INDEX];
             úttak_ramma[6 + INDEX] = Net_rekill.tæki_slóð[INDEX];
         }
-        넣기16(úttak_ramma, 12, 종류);
+        넣기16(úttak_ramma, 12, stíll);
     }
     static void 주소요청(int endastaður_VALUE) {
         바깥머리(0x0806, true);
@@ -78,14 +78,14 @@ public final class Net_bunki {
     static void Ferli_slóð(int lengd_VALUE) {
         if (lengd_VALUE < 42 || heiltala_16(입력틀, 14) != 1 || heiltala_16(입력틀, 16) != 0x0800
             || 입력틀[18] != 6 || 입력틀[19] != 4 || heiltala_32(입력틀, 38) != 내주소) { 폐기수++; return; }
-        int 종류 = heiltala_16(입력틀, 20), jafningi_VALUE = heiltala_32(입력틀, 28);
-        if (종류 == 2 && jafningi_VALUE == 찾을주소) {
+        int stíll = heiltala_16(입력틀, 20), jafningi_VALUE = heiltala_32(입력틀, 28);
+        if (stíll == 2 && jafningi_VALUE == 찾을주소) {
             for (int INDEX = 0; INDEX < 6; INDEX++) {
                 if (입력틀[6 + INDEX] != 입력틀[22 + INDEX] || 입력틀[32 + INDEX] != Net_rekill.tæki_slóð[INDEX]) return;
             }
             for (int INDEX = 0; INDEX < 6; INDEX++) 찾은장치[INDEX] = 입력틀[22 + INDEX];
             찾은주소 = jafningi_VALUE;
-        } else if (종류 == 1) {
+        } else if (stíll == 1) {
             바깥머리(0x0806, false);
             넣기16(úttak_ramma, 14, 1); 넣기16(úttak_ramma, 16, 0x0800);
             úttak_ramma[18] = 6; úttak_ramma[19] = 4; 넣기16(úttak_ramma, 20, 2);
@@ -140,9 +140,9 @@ public final class Net_bunki {
         int Áfram_vara = (slóð & Net_sía) == (내주소 & Net_sía) ? slóð : gátt_VALUE_cfee51e8;
         if (Áfram_vara == 찾은주소) return 0;
         찾을주소 = Áfram_vara;
-        int Keyra_2 = tæki_VALUE.밀리초(), 다음요청 = Keyra_2;
-        while (tæki_VALUE.밀리초() - Keyra_2 < 1000) {
-            if (tæki_VALUE.밀리초() - 다음요청 >= 0) { 주소요청(Áfram_vara); 다음요청 += 300; }
+        int Keyra_2 = tæki_VALUE.millisekúnda(), 다음요청 = Keyra_2;
+        while (tæki_VALUE.millisekúnda() - Keyra_2 < 1000) {
+            if (tæki_VALUE.millisekúnda() - 다음요청 >= 0) { 주소요청(Áfram_vara); 다음요청 += 300; }
             sannprófa();
             if (찾은주소 == Áfram_vara) return 0;
             tæki_VALUE.잠시양보();
@@ -170,10 +170,10 @@ public final class Net_bunki {
         NIÐURSTAÐA = Net_rekill.senda(úttak_ramma, lengd_VALUE + 42);
         return NIÐURSTAÐA < 0 ? NIÐURSTAÐA : lengd_VALUE;
     }
-    static int 받기(int hald_VALUE, int[] gögn, int afkastageta_VALUE, int 제한) {
+    static int 받기(int hald_VALUE, int[] gögn, int afkastageta_VALUE, int Takmörk) {
         int rauf_færsla = INDEX(hald_VALUE);
         if (rauf_færsla < 0) return -9;
-        int Keyra_2 = tæki_VALUE.밀리초();
+        int Keyra_2 = tæki_VALUE.millisekúnda();
         while (true) {
             sannprófa();
             int lengd_VALUE = RECEIVED_lengd[rauf_færsla];
@@ -183,8 +183,8 @@ public final class Net_bunki {
                 for (int INDEX = 0; INDEX < lengd_VALUE; INDEX++) gögn[INDEX] = RECEIVED_gögn[rauf_færsla * 1024 + INDEX];
                 return lengd_VALUE;
             }
-            if (제한 == 0) return -11;
-            if (tæki_VALUE.밀리초() - Keyra_2 >= 제한) return -110;
+            if (Takmörk == 0) return -11;
+            if (tæki_VALUE.millisekúnda() - Keyra_2 >= Takmörk) return -110;
             tæki_VALUE.잠시양보();
         }
     }

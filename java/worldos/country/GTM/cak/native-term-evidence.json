@@ -38,5 +38,249 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "하나": "xun",
+      "가운데": "muxuʼx",
+      "단어": "tzij",
+      "둘": "ka_i",
+      "소유자": "ajaw",
+      "언어": "aqʼaj",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_tzij",
+      "test_언어": "test_aqʼaj",
+      "계속": "Titikïr_chik_el",
+      "내려받기": "Tiqasäx",
+      "닫기": "Titz_apïx",
+      "도움말": "Tob_äl",
+      "설정": "Taq_Runuk_ulem",
+      "성공": "Xojtikïr",
+      "저장": "Tiyak",
+      "크기": "Nimilem",
+      "판번호": "Ruwäch"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "muxuʼx",
+      "plm/31737684/cak-000"
+    ],
+    "계속": [
+      "Titikïr chik el",
+      "commonvoice/cak/pages/contribute/common.ftl#continue"
+    ],
+    "내려받기": [
+      "Tiqasäx",
+      "commonvoice/cak/pages/datasets.ftl#download"
+    ],
+    "단어": [
+      "tzij",
+      "wikt-native/Kaqchikel"
+    ],
+    "닫기": [
+      "Titz'apïx",
+      "commonvoice/cak/pages/profile/info.ftl#profile-close"
+    ],
+    "도움말": [
+      "Tob'äl",
+      "commonvoice/cak/pages/common.ftl#help"
+    ],
+    "둘": [
+      "ka'i'",
+      "number-tables/kaqchikel.htm",
+      {
+        "entry_language": "Kaqchikel",
+        "form": "*kaʔ-ibʼ",
+        "language": "myn-pro",
+        "relation": "inherited"
+      }
+    ],
+    "설정": [
+      "Taq Runuk'ulem",
+      "commonvoice/cak/pages/profile/info.ftl#settings"
+    ],
+    "성공": [
+      "Xojtikïr",
+      "commonvoice/cak/pages/contribute/common.ftl#success"
+    ],
+    "소유자": [
+      "ajaw",
+      "wikt-native/Kaqchikel",
+      {
+        "entry_language": "Kaqchikel",
+        "form": "*ajahw",
+        "language": "myn-pro",
+        "relation": "inherited"
+      }
+    ],
+    "언어": [
+      "aqʼaj",
+      "plm/31729014/cak-000"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Tiyak",
+      "commonvoice/cak/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "크기": [
+      "Nimilem",
+      "commonvoice/cak/pages/datasets.ftl#size"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Ruwäch",
+      "commonvoice/cak/pages/datasets.ftl#dataset-version"
+    ],
+    "하나": [
+      "xun",
+      "panlex/110/cak-001/63"
+    ]
+  },
+  "dictionary_sources": {
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "commonvoice/cak/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/cak/pages/contribute/common.ftl"
+    },
+    "commonvoice/cak/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/cak/pages/datasets.ftl"
+    },
+    "wikt-native/Kaqchikel/tzij": {
+      "url": "https://en.wiktionary.org/wiki/tzij#Kaqchikel",
+      "language": "cak"
+    },
+    "commonvoice/cak/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/cak/pages/profile/info.ftl"
+    },
+    "commonvoice/cak/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/cak/pages/common.ftl"
+    },
+    "number-tables/kaqchikel.htm": {
+      "language": "Kaqchikel",
+      "sha256": "c2bc645074cd0d0c7326d75d10ab76f6d6f389196f200f03bd23c618c63c53ee",
+      "url": "https://www.omniglot.com/language/numbers/kaqchikel.htm"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "commonvoice/cak/pages/profile/info.ftl#settings": {
+      "key": "settings",
+      "english": "Settings",
+      "korean": "설정",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/cak/pages/profile/info.ftl"
+    },
+    "commonvoice/cak/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/cak/pages/contribute/common.ftl"
+    },
+    "wikt-native/Kaqchikel/ajaw": {
+      "url": "https://en.wiktionary.org/wiki/ajaw#Kaqchikel",
+      "language": "cak"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/cak/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/cak/pages/profile/info.ftl"
+    },
+    "commonvoice/cak/pages/datasets.ftl#size": {
+      "key": "size",
+      "english": "Size",
+      "korean": "크기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/cak/pages/datasets.ftl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "commonvoice/cak/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/cak/pages/datasets.ftl"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_tzij",
+      "subject_role": "단어",
+      "attestation": [
+        "tzij",
+        "wikt-native/Kaqchikel"
+      ],
+      "sources": {
+        "wikt-native/Kaqchikel/tzij": {
+          "url": "https://en.wiktionary.org/wiki/tzij#Kaqchikel",
+          "language": "cak"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_aqʼaj",
+      "subject_role": "언어",
+      "attestation": [
+        "aqʼaj",
+        "plm/31729014/cak-000"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    }
   }
 }

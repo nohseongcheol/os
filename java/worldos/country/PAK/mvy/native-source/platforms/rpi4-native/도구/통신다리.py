@@ -154,10 +154,10 @@ class 통신다리:
         except Exception as 보조항목:
             if not 자신.멈춤사건.is_set(): 자신.오류 = str(보조항목)
 
-    def 닫기(자신):
+    def بندکرہ(자신):
         자신.멈춤사건.set(); 자신.작업가닥.join(timeout=2)
         for 문자열값 in 자신.수신창구들 + 자신.접속자들:
             if 문자열값 is not None: 문자열값.close()
 
     def __enter__(자신): return 자신
-    def __exit__(자신, *인수배열): 자신.닫기()
+    def __exit__(자신, *인수배열): 자신.بندکرہ()

@@ -3,7 +3,7 @@ package কানাডা.JCanOS.কারনেল;
 
 import কানাডা.JCanOS.기억공간.মেমরি_ব্যবস্থাপক;
 import কানাডা.JCanOS.기억공간.পৃষ্ঠা_ব্যবস্থাপক;
-import কানাডা.JCanOS.입력.입력관리자;
+import কানাডা.JCanOS.ইনপুট.입력관리자;
 import কানাডা.JCanOS.작업.প্রসেসর_মান;
 import কানাডা.JCanOS.작업.সময়সূচি_নির্ধারণকারী;
 import কানাডা.JCanOS.체계호출.체계호출;

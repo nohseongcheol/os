@@ -94,27 +94,27 @@ vbox-status:
 
 test: build/kernel.iso
 	$(MAKE) -C ../posix-kor test-tools
-	$(PYTHON) 시험/csomag_teszt.py
-	$(PYTHON) 시험/부팅시험.py
-	$(PYTHON) 시험/teszt_felhasználó_hálózat.py
-	$(PYTHON) 시험/자바시험.py
-	$(PYTHON) 시험/자바파일시험.py
-	$(PYTHON) 시험/eset_teszt.py
-	$(PYTHON) 시험/보존시험.py
+	$(PYTHON) Tesztek/csomag_teszt.py
+	$(PYTHON) Tesztek/부팅시험.py
+	$(PYTHON) Tesztek/teszt_felhasználó_hálózat.py
+	$(PYTHON) Tesztek/자바시험.py
+	$(PYTHON) Tesztek/자바파일시험.py
+	$(PYTHON) Tesztek/eset_teszt.py
+	$(PYTHON) Tesztek/보존시험.py
 
 .PHONY: test-posix
 test-posix: build/kernel.iso
 	$(MAKE) -C ../posix-kor test-tools
-	$(PYTHON) 시험/eset_teszt.py
-	$(PYTHON) 시험/보존시험.py
-	$(PYTHON) 시험/자바파일시험.py
+	$(PYTHON) Tesztek/eset_teszt.py
+	$(PYTHON) Tesztek/보존시험.py
+	$(PYTHON) Tesztek/자바파일시험.py
 
 test-java: build/kernel.iso
-	$(PYTHON) 시험/자바시험.py
-	$(PYTHON) 시험/자바파일시험.py
+	$(PYTHON) Tesztek/자바시험.py
+	$(PYTHON) Tesztek/자바파일시험.py
 
 test-network: build/kernel.iso
-	$(PYTHON) 시험/teszt_felhasználó_hálózat.py
+	$(PYTHON) Tesztek/teszt_felhasználó_hálózat.py
 
 .PHONY: clean
 clean:

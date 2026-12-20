@@ -94,27 +94,27 @@ vbox-status:
 
 test: build/kernel.iso
 	$(MAKE) -C ../posix-kor test-tools
-	$(PYTHON) 시험/πακέτο_δοκιμή.py
-	$(PYTHON) 시험/부팅시험.py
-	$(PYTHON) 시험/δοκιμή_χρήστης_δίκτυο.py
-	$(PYTHON) 시험/자바시험.py
-	$(PYTHON) 시험/자바파일시험.py
-	$(PYTHON) 시험/εργασία_δοκιμή.py
-	$(PYTHON) 시험/보존시험.py
+	$(PYTHON) Δοκιμές/πακέτο_δοκιμή.py
+	$(PYTHON) Δοκιμές/부팅시험.py
+	$(PYTHON) Δοκιμές/δοκιμή_χρήστης_δίκτυο.py
+	$(PYTHON) Δοκιμές/자바시험.py
+	$(PYTHON) Δοκιμές/자바파일시험.py
+	$(PYTHON) Δοκιμές/εργασία_δοκιμή.py
+	$(PYTHON) Δοκιμές/보존시험.py
 
 .PHONY: test-posix
 test-posix: build/kernel.iso
 	$(MAKE) -C ../posix-kor test-tools
-	$(PYTHON) 시험/εργασία_δοκιμή.py
-	$(PYTHON) 시험/보존시험.py
-	$(PYTHON) 시험/자바파일시험.py
+	$(PYTHON) Δοκιμές/εργασία_δοκιμή.py
+	$(PYTHON) Δοκιμές/보존시험.py
+	$(PYTHON) Δοκιμές/자바파일시험.py
 
 test-java: build/kernel.iso
-	$(PYTHON) 시험/자바시험.py
-	$(PYTHON) 시험/자바파일시험.py
+	$(PYTHON) Δοκιμές/자바시험.py
+	$(PYTHON) Δοκιμές/자바파일시험.py
 
 test-network: build/kernel.iso
-	$(PYTHON) 시험/δοκιμή_χρήστης_δίκτυο.py
+	$(PYTHON) Δοκιμές/δοκιμή_χρήστης_δίκτυο.py
 
 .PHONY: clean
 clean:

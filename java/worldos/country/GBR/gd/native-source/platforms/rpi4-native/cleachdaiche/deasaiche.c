@@ -3,7 +3,7 @@
 #include "파일규약.h"
 #define 편집용량 16384
 static unsigned char SMS[편집용량],neo_dhèan_dàta[편집용량],복사자료[편집용량],tomhas_dàta[1024];
-static int faid_VALUE,INDEX_VALUE,맨위,왼쪽,변경됨,cuir_a_steach,neo_dhèan_faid,위쪽,neo_dhèan_atharraichean,되돌림있음,ionstans_faid,사용량,COLUMNS=68,ROW_COUNT=19;
+static int faid_VALUE,INDEX_VALUE,맨위,ceàrr,변경됨,cuir_a_steach,neo_dhèan_faid,위쪽,neo_dhèan_atharraichean,되돌림있음,ionstans_faid,사용량,COLUMNS=68,ROW_COUNT=19;
 static char faidhle_cur_a_steach_ainm[64],àithne[128],FIND_cur_a_steach[128];
 static const char *알림문="NORMAL  i:insert  :w:save  :q:quit";
 static unsigned ri_dhèiligeadh_Iuchair;
@@ -17,24 +17,24 @@ static int 이전항목(int dàta_suidhich){if(dàta_suidhich){dàta_suidhich--;
 static int air_adhart_nì(int dàta_suidhich){if(dàta_suidhich<faid_VALUE){dàta_suidhich++;while(dàta_suidhich<faid_VALUE&&(SMS[dàta_suidhich]&192)==128)dàta_suidhich++;}return dàta_suidhich;}
 static int ruith(int dàta_suidhich){while(dàta_suidhich>0&&SMS[dàta_suidhich-1]!='\n')dàta_suidhich--;return dàta_suidhich;}
 static int crìochnaich_OFFSET(int dàta_suidhich){while(dàta_suidhich<faid_VALUE&&SMS[dàta_suidhich]!='\n')dàta_suidhich++;return dàta_suidhich;}
-static int 너비(unsigned còd_a_charactair){return còd_a_charactair>=196?2:1;}
-static int colbh(int dàta_suidhich){int còd_a_charactair=0;for(int 순번=ruith(dàta_suidhich);순번<dàta_suidhich;순번=air_adhart_nì(순번))còd_a_charactair+=SMS[순번]=='\t'?4-còd_a_charactair%4:너비(SMS[순번]);return còd_a_charactair;}
+static int leud(unsigned còd_a_charactair){return còd_a_charactair>=196?2:1;}
+static int colbh(int dàta_suidhich){int còd_a_charactair=0;for(int 순번=ruith(dàta_suidhich);순번<dàta_suidhich;순번=air_adhart_nì(순번))còd_a_charactair+=SMS[순번]=='\t'?4-còd_a_charactair%4:leud(SMS[순번]);return còd_a_charactair;}
 static void àite_dearbhaidh(void){for(int 순번=0;순번<faid_VALUE;순번++)neo_dhèan_dàta[순번]=SMS[순번];neo_dhèan_faid=faid_VALUE;위쪽=INDEX_VALUE;neo_dhèan_atharraichean=변경됨;되돌림있음=1;}
 static void 바이트지우기(int 출발위치,int 도착위치){àite_dearbhaidh();for(int 순번=도착위치;순번<faid_VALUE;순번++)SMS[출발위치+순번-도착위치]=SMS[순번];faid_VALUE-=도착위치-출발위치;INDEX_VALUE=출발위치;변경됨=1;}
 static int 덧붙이기(const unsigned char *sreang_dàta,int nì_COUNT){if(nì_COUNT>편집용량-faid_VALUE){알림문="File full (16384 bytes)";return 0;}àite_dearbhaidh();for(int 순번=faid_VALUE-1;순번>=INDEX_VALUE;순번--)SMS[순번+nì_COUNT]=SMS[순번];for(int 순번=0;순번<nì_COUNT;순번++)SMS[INDEX_VALUE+순번]=sreang_dàta[순번];faid_VALUE+=nì_COUNT;INDEX_VALUE+=nì_COUNT;변경됨=1;return 1;}
-static void inghearach(int 차이){int colbh_suidhich=colbh(INDEX_VALUE),dàta_suidhich=ruith(INDEX_VALUE);if(차이<0){if(!dàta_suidhich)return;dàta_suidhich=ruith(dàta_suidhich-1);}else{dàta_suidhich=crìochnaich_OFFSET(dàta_suidhich);if(dàta_suidhich==faid_VALUE)return;dàta_suidhich++;}int còd_a_charactair=0;while(dàta_suidhich<faid_VALUE&&SMS[dàta_suidhich]!='\n'&&còd_a_charactair<colbh_suidhich){còd_a_charactair+=SMS[dàta_suidhich]=='\t'?4-còd_a_charactair%4:너비(SMS[dàta_suidhich]);dàta_suidhich=air_adhart_nì(dàta_suidhich);}INDEX_VALUE=dàta_suidhich;}
+static void inghearach(int 차이){int colbh_suidhich=colbh(INDEX_VALUE),dàta_suidhich=ruith(INDEX_VALUE);if(차이<0){if(!dàta_suidhich)return;dàta_suidhich=ruith(dàta_suidhich-1);}else{dàta_suidhich=crìochnaich_OFFSET(dàta_suidhich);if(dàta_suidhich==faid_VALUE)return;dàta_suidhich++;}int còd_a_charactair=0;while(dàta_suidhich<faid_VALUE&&SMS[dàta_suidhich]!='\n'&&còd_a_charactair<colbh_suidhich){còd_a_charactair+=SMS[dàta_suidhich]=='\t'?4-còd_a_charactair%4:leud(SMS[dàta_suidhich]);dàta_suidhich=air_adhart_nì(dàta_suidhich);}INDEX_VALUE=dàta_suidhich;}
 static void 화면그리기(void){
     if(INDEX_VALUE>faid_VALUE)INDEX_VALUE=faid_VALUE;if(맨위>INDEX_VALUE)맨위=ruith(INDEX_VALUE);맨위=ruith(맨위);
     int ROW_suidhich=0;for(int 순번=맨위;순번<INDEX_VALUE;순번++)if(SMS[순번]=='\n')ROW_suidhich++;
     while(ROW_suidhich>=ROW_COUNT-1){맨위=crìochnaich_OFFSET(맨위);if(맨위<faid_VALUE)맨위++;ROW_suidhich--;}
-    int colbh_suidhich=colbh(INDEX_VALUE);if(colbh_suidhich<왼쪽)왼쪽=colbh_suidhich;if(colbh_suidhich-왼쪽>=COLUMNS-1)왼쪽=colbh_suidhich-COLUMNS+2;
+    int colbh_suidhich=colbh(INDEX_VALUE);if(colbh_suidhich<ceàrr)ceàrr=colbh_suidhich;if(colbh_suidhich-ceàrr>=COLUMNS-1)ceàrr=colbh_suidhich-COLUMNS+2;
     글내보내기("\033[?25l");int dàta_suidhich=맨위;
     for(int 반환값=0;반환값<ROW_COUNT-1;반환값++){
         gluais_VALUE(반환값+1,1);글내보내기("\033[0m\033[2K");int còd_a_charactair=0,그려진상태=0;
         if(dàta_suidhich>=faid_VALUE&&반환값>ROW_suidhich){글내보내기("\033[90m~\033[0m");continue;}
         while(dàta_suidhich<faid_VALUE&&SMS[dàta_suidhich]!='\n'){
-            int air_adhart_OFFSET=air_adhart_nì(dàta_suidhich),너비값=SMS[dàta_suidhich]=='\t'?4-còd_a_charactair%4:너비(SMS[dàta_suidhich]);
-            if(còd_a_charactair>=왼쪽&&còd_a_charactair-왼쪽+너비값<COLUMNS){
+            int air_adhart_OFFSET=air_adhart_nì(dàta_suidhich),너비값=SMS[dàta_suidhich]=='\t'?4-còd_a_charactair%4:leud(SMS[dàta_suidhich]);
+            if(còd_a_charactair>=ceàrr&&còd_a_charactair-ceàrr+너비값<COLUMNS){
                 if(SMS[dàta_suidhich]=='\t'){for(int 안쪽순번=0;안쪽순번<너비값;안쪽순번++)baidht_dàta(' ');}else if(SMS[dàta_suidhich]<32||SMS[dàta_suidhich]==127){baidht_dàta('?');}else for(int 안쪽순번=dàta_suidhich;안쪽순번<air_adhart_OFFSET;안쪽순번++)baidht_dàta(SMS[안쪽순번]);그려진상태+=너비값;
             }còd_a_charactair+=너비값;dàta_suidhich=air_adhart_OFFSET;
         }
@@ -45,7 +45,7 @@ static void 화면그리기(void){
     글내보내기("L");int loidhne=1;for(int 순번=0;순번<INDEX_VALUE;순번++)if(SMS[순번]=='\n')loidhne++;수치(loidhne);글내보내기(" ");
     // A second status is printed only when it fits; command/message is ASCII.
     if(알림문){int nì_COUNT=0;글내보내기(" | ");while(알림문[nì_COUNT]&&nì_COUNT<20)baidht_dàta(알림문[nì_COUNT++]);}
-    cor_IMAGE=0;글내보내기("\033[0m");gluais_VALUE(ROW_suidhich+1,colbh_suidhich-왼쪽+1);글내보내기("\033[?25h");출력비우기();
+    cor_IMAGE=0;글내보내기("\033[0m");gluais_VALUE(ROW_suidhich+1,colbh_suidhich-ceàrr+1);글내보내기("\033[?25h");출력비우기();
 }
 static int 누름값(void){
     if(ri_dhèiligeadh_Iuchair){int 셋째순번=ri_dhèiligeadh_Iuchair;ri_dhèiligeadh_Iuchair=0;return 셋째순번;}

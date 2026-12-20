@@ -38,19 +38,19 @@ static void 진단(const char *لفظ_متن,unsigned قدر) {
     char عدد_قدر[12];unsigned 수=0;do{عدد_قدر[수++]='0'+قدر%10;قدر/=10;}while(قدر);
     while(수)보드글자쓰기(عدد_قدر[--수]);보드글자쓰기(10);
 }
-static assh_status_t تیاری_کرو_میموری(void *کوائف,void **پتا,size_t سائز,enum assh_alloc_type_e 종류) {
-    (void)کوائف;(void)종류;
+static assh_status_t تیاری_کرو_میموری(void *کوائف,void **پتا,size_t سائز,enum assh_alloc_type_e قسم) {
+    (void)کوائف;(void)قسم;
     if(!سائز){اجراء_بعيد(*پتا);*پتا=0;return ASSH_OK;}
     void *새주소=원격재할당(*پتا,سائز);
     if(!새주소)return ASSH_ERR_MEM;*پتا=새주소;return ASSH_OK;
 }
 static assh_status_t 난수준비(struct assh_context_s *کوائف,const struct assh_buffer_s *نقلی_قدر) {
-    (void)کوائف;(void)نقلی_قدر;unsigned char 시험[32];int 결과=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
-    return 결과?ASSH_ERR_CRYPTO:ASSH_OK;
+    (void)کوائف;(void)نقلی_قدر;unsigned char 시험[32];int نَتِیجَہ=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
+    return نَتِیجَہ?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *کوائف,uint8_t *결과,size_t لمبائی_قدر,uint_fast8_t 종류) {
-    (void)کوائف;(void)종류;if(لمبائی_قدر>65536)return ASSH_ERR_CRYPTO;
-    return 원격난수(결과,لمبائی_قدر)?ASSH_ERR_CRYPTO:ASSH_OK;
+static assh_status_t 난수받기(struct assh_context_s *کوائف,uint8_t *نَتِیجَہ,size_t لمبائی_قدر,uint_fast8_t قسم) {
+    (void)کوائف;(void)قسم;if(لمبائی_قدر>65536)return ASSH_ERR_CRYPTO;
+    return 원격난수(نَتِیجَہ,لمبائی_قدر)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *کوائف){(void)کوائف;}
 static const struct assh_prng_s 난수기={난수준비,난수받기,난수끝};
@@ -97,11 +97,11 @@ static int تیاری_کرو_شیل(void) {
         if(نقص){진단("SSH init error ",نقص);assh_context_release(سیاق_قدر);سیاق_قدر=0;return -5;}
     }
     int دہانہ_قدر=통신끝점만들기(1);if(دہانہ_قدر<0)return دہانہ_قدر;통신주소재사용(دہانہ_قدر);
-    int 결과=망주소묶기(دہانہ_قدر,0,22);if(!결과)결과=연결기다리기(دہانہ_قدر);
-    if(결과<0){بند_کرو_نیٹ_ورک(دہانہ_قدر);return 결과;}듣는곳=دہانہ_قدر;return 0;
+    int نَتِیجَہ=망주소묶기(دہانہ_قدر,0,22);if(!نَتِیجَہ)نَتِیجَہ=연결기다리기(دہانہ_قدر);
+    if(نَتِیجَہ<0){بند_کرو_نیٹ_ورک(دہانہ_قدر);return نَتِیجَہ;}듣는곳=دہانہ_قدر;return 0;
 }
-uintptr_t 보드원격제어(uintptr_t 종류,uintptr_t کم) {
-    if(종류==1)return(uint32_t)کنٹرول_بعيد_ڈسپلے(کم);
+uintptr_t 보드원격제어(uintptr_t قسم,uintptr_t کم) {
+    if(قسم==1)return(uint32_t)کنٹرول_بعيد_ڈسپلے(کم);
     if(کم==0){بند_کرو_کنکشن();if(듣는곳>=0)بند_کرو_نیٹ_ورک(듣는곳);듣는곳=-1;return 0;}
     if(کم==1){آغاز_نقص=تیاری_کرو_شیل();return(uint32_t)آغاز_نقص;}
     return(uint32_t)(듣는곳>=0?1:آغاز_نقص);

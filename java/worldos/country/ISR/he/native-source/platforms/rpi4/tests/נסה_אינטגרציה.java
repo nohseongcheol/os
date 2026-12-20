@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import עברית.자바.*;
+import עברית.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -31,10 +31,10 @@ public class נסה_אינטגרציה {
         ודא_אמת(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("לאמת"); }
         catch (IOException חריגה) { ודא_אמת(חריגה.getMessage().equals("לאמת"), "EXCEPTION"); }
-        AtomicInteger 합 = new AtomicInteger();
-        Thread שרשור_ערך = 작업.הפעלה("한글 שרשור_ערך", () -> 합.set(123));
+        AtomicInteger סְכוּם = new AtomicInteger();
+        Thread שרשור_ערך = 작업.הפעלה("한글 שרשור_ערך", () -> סְכוּם.set(123));
         작업.기다리기(שרשור_ערך);
-        ודא_אמת(합.get() == 123, "THREAD");
+        ודא_אמת(סְכוּם.get() == 123, "THREAD");
         ExecutorService עובד_ערך = Executors.newSingleThreadExecutor();
         try (ServerSocket שרת_ערך = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> מענה = עובד_ערך.submit(() -> {
@@ -47,7 +47,7 @@ public class נסה_אינטגרציה {
                     소켓.getOutputStream().write(גוף_הטקסט);
                 } catch (IOException שגיאה) { throw new UncheckedIOException(שגיאה); }
             });
-            ודא_אמת(통신.가져오기(URI.create("http://127.0.0.1:" + שרת_ערך.getLocalPort()), Duration.ofSeconds(30)).body().equals(טקסט), "HTTP_TCP");
+            ודא_אמת(תקשורת.가져오기(URI.create("http://127.0.0.1:" + שרת_ערך.getLocalPort()), Duration.ofSeconds(30)).body().equals(טקסט), "HTTP_TCP");
             מענה.get(30, TimeUnit.SECONDS);
         } finally { עובד_ערך.shutdownNow(); }
         ודא_אמת(new ProcessBuilder("/bin/echo", "תהליך_ערך").start().waitFor() == 0, "PROCESS");
@@ -58,7 +58,7 @@ public class נסה_אינטגרציה {
                 ודא_אמת(גופן_ערך.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea תיבת_טקסט = new JTextArea(טקסט);
                 תיבת_טקסט.setFont(גופן_ערך);
-                JFrame חלון = 화면.חלון("그래픽 לאמת", תיבת_טקסט, 800, 240);
+                JFrame חלון = מָסָךְ.חלון("그래픽 לאמת", תיבת_טקסט, 800, 240);
                 BufferedImage ציור_ערך = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D מברשת_ערך = ציור_ערך.createGraphics();
                 חלון.paint(מברשת_ערך); מברשת_ערך.dispose();

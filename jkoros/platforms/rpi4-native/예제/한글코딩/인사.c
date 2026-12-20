@@ -1,4 +1,4 @@
-#include "파일규약.h"
+#include "파일호출규약.h"
 int 사용자시작(int 인수) {
     (void)인수;
     const char 인사말[] = "C에서 한글 이름과 posix-kor 호출\n";

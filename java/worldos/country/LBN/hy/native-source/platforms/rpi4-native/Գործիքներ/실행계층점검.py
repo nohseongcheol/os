@@ -25,15 +25,15 @@ def Գործարկել():
           'network_scope': 'QEMU guest <-> independent host TCP/UDP peers; not a public Internet or remote LAN test'}
     աղբյուր_Նիշքեր = {
         'թույլտվություն_կտրոն': '''public class թույլտվություն_կտրոն {
- public static void main(String[] 인수) {
+ public static void main(String[] արգումենտ) {
   System.out.println("EL0_PROBE_READY");
   int 수 = 0; while (true) { 수++; }
  }
 }''',
         'Ցանց_կտրոն': '''import java.net.*;
 public class Ցանց_կտրոն {
- public static void main(String[] 인수) throws Exception {
-  Socket Միացնել = new Socket("10.0.2.2", Integer.parseInt(인수[0]));
+ public static void main(String[] արգումենտ) throws Exception {
+  Socket Միացնել = new Socket("10.0.2.2", Integer.parseInt(արգումենտ[0]));
   Միացնել.setSoTimeout(3000);
   byte[] Տեքստ = "TCP 한글\\n".getBytes("UTF-8");
   Միացնել.getOutputStream().write(Տեքստ);
@@ -42,7 +42,7 @@ public class Ցանց_կտրոն {
   Միացնել.close();
   DatagramSocket 종단 = new DatagramSocket(); 종단.setSoTimeout(3000);
   Տեքստ = "UDP 한글".getBytes("UTF-8");
-  종단.send(new DatagramPacket(Տեքստ, Տեքստ.length, InetAddress.getByName("10.0.2.2"), Integer.parseInt(인수[1])));
+  종단.send(new DatagramPacket(Տեքստ, Տեքստ.length, InetAddress.getByName("10.0.2.2"), Integer.parseInt(արգումենտ[1])));
   byte[] պատասխանել = new byte[64]; DatagramPacket 전문 = new DatagramPacket(պատասխանել, պատասխանել.length);
   종단.receive(전문);
   if (전문.getLength() != Տեքստ.length) throw new RuntimeException("UDP length");
@@ -53,7 +53,7 @@ public class Ցանց_կտրոն {
 }''',
         '수신점검': '''import java.net.*;
 public class 수신점검 {
- public static void main(String[] 인수) throws Exception {
+ public static void main(String[] արգումենտ) throws Exception {
   ServerSocket սպասարկիչ_արժեք = new ServerSocket(9300); սպասարկիչ_արժեք.setSoTimeout(5000);
   DatagramSocket 종단 = new DatagramSocket(9301); 종단.setSoTimeout(5000);
   System.out.println("INBOUND_READY");
@@ -87,8 +87,8 @@ public class 수신점검 {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             ընտրել_միավոր = selectors.DefaultSelector()
             ընտրել_միավոր.register(Ընթացք_արժեք.stdout, selectors.EVENT_READ)
-            def 받기(ցուցադրել_արժեք=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def 받기(ցուցադրել_արժեք=b'jkoros-native> ', 처음=0, Սահմանափակում=60):
+                끝 = time.monotonic() + Սահմանափակում
                 while ցուցադրել_արժեք not in մատյան_տող[처음:]:
                     if time.monotonic() > 끝 or Ընթացք_արժեք.poll() is not None:
                         raise AssertionError('Missing ' + repr(ցուցադրել_արժեք) + '\n' + մատյան_տող[처음:].decode('utf-8', 'replace'))
@@ -111,10 +111,10 @@ public class 수신점검 {
                 հսկում_արժեք.connect(str(հսկում_ուղի))
                 հոսք_արժեք = հսկում_արժեք.makefile('rwb')
                 json.loads(հոսք_արժեք.readline())
-                def 요청(հրահանգ_արժեք, 인수=None):
+                def 요청(հրահանգ_արժեք, արգումենտ=None):
                     տվյալ = {'execute': հրահանգ_արժեք}
-                    if 인수 is not None:
-                        տվյալ['arguments'] = 인수
+                    if արգումենտ is not None:
+                        տվյալ['arguments'] = արգումենտ
                     հոսք_արժեք.write((json.dumps(տվյալ) + '\n').encode())
                     հոսք_արժեք.flush()
                     while True:
@@ -164,7 +164,7 @@ public class 수신점검 {
                     assert 'OUTBOUND_TCP_UDP_PASS' in Տեքստ and 'exit 0' in Տեքստ, Տեքստ
                     assert հավասարազոր_սարք_արժեք.수신됨 == {'tcp': 'TCP 한글\n'.encode(), 'udp': 'UDP 한글'.encode()}, հավասարազոր_սարք_արժեք.수신됨
                     assert not հավասարազոր_սարք_արժեք.오류들, հավասարազոր_սարք_արժեք.오류들
-                    զեկույց_արժեք['outbound_peers'] = {종류: տվյալ.decode() for 종류, տվյալ in հավասարազոր_սարք_արժեք.수신됨.items()}
+                    զեկույց_արժեք['outbound_peers'] = {տեսակ: տվյալ.decode() for տեսակ, տվյալ in հավասարազոր_սարք_արժեք.수신됨.items()}
                 처음 = len(մատյան_տող)
                 ուղարկել('java 수신점검\n'.encode())
                 받기(b'INBOUND_READY\r\n', 처음)
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(մատյան_տող)
                 ուղարկել('java 창예제\n'.encode())
-                받기('GUI 예제 Պատրաստել: 창예제\r\n'.encode(), 처음)
+                받기('GUI օրինակ Պատրաստել: 창예제\r\n'.encode(), 처음)
                 처음 = len(մատյան_տող)
                 ուղարկել(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

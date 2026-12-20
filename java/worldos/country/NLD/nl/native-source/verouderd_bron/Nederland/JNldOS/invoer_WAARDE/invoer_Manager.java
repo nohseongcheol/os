@@ -7,40 +7,40 @@ import java.util.Queue;
 /** 인터럽트와 관리 CODE_WAARDE 사이에서 invoer_WAARDE 사건을 안전하게 넘긴다. */
 public final class invoer_Manager {
     private final Queue<invoergebeurtenis> Evenementen_Lijst = new ArrayDeque<invoergebeurtenis>();
-    private final int 최대사건수;
-    private int 버린사건수;
+    private final int maximaleAantalGebeurtenissen;
+    private int aantalVerlorenGebeurtenissen;
 
-    public invoer_Manager(int 최대사건수) {
-        if (최대사건수 <= 0) {
+    public invoer_Manager(int maximaleAantalGebeurtenissen) {
+        if (maximaleAantalGebeurtenissen <= 0) {
             throw new IllegalArgumentException("Gebeurtenis 수가 올바르지 않습니다.");
         }
-        this.최대사건수 = 최대사건수;
+        this.maximaleAantalGebeurtenissen = maximaleAantalGebeurtenissen;
     }
 
     public synchronized void toets_offline(int toets_gegevens) {
-        넣기(new invoergebeurtenis(invoergebeurtenis.soort_WAARDE.toets_offline, toets_gegevens & 0xff, 0));
+        plaatsWaarde(new invoergebeurtenis(invoergebeurtenis.soort_WAARDE.toets_offline, toets_gegevens & 0xff, 0));
     }
 
-    public synchronized void 키놓음(int toets_gegevens) {
-        넣기(new invoergebeurtenis(invoergebeurtenis.soort_WAARDE.키놓음, toets_gegevens & 0xff, 0));
+    public synchronized void toetsLosgelaten(int toets_gegevens) {
+        plaatsWaarde(new invoergebeurtenis(invoergebeurtenis.soort_WAARDE.toetsLosgelaten, toets_gegevens & 0xff, 0));
     }
 
-    public synchronized void 쥐이동(int 가로, int Verticaal_functie) {
-        넣기(new invoergebeurtenis(invoergebeurtenis.soort_WAARDE.쥐이동, 가로, Verticaal_functie));
+    public synchronized void muisbeweging(int horizontalePositie, int Verticaal_functie) {
+        plaatsWaarde(new invoergebeurtenis(invoergebeurtenis.soort_WAARDE.muisbeweging, horizontalePositie, Verticaal_functie));
     }
 
     public synchronized invoergebeurtenis Volgende_gebeurtenis() {
         return Evenementen_Lijst.poll();
     }
 
-    public synchronized int 버린사건수() {
-        return 버린사건수;
+    public synchronized int aantalVerlorenGebeurtenissen() {
+        return aantalVerlorenGebeurtenissen;
     }
 
-    private void 넣기(invoergebeurtenis Gebeurtenis) {
-        if (Evenementen_Lijst.size() == 최대사건수) {
+    private void plaatsWaarde(invoergebeurtenis Gebeurtenis) {
+        if (Evenementen_Lijst.size() == maximaleAantalGebeurtenissen) {
             Evenementen_Lijst.poll();
-            버린사건수++;
+            aantalVerlorenGebeurtenissen++;
         }
         Evenementen_Lijst.offer(Gebeurtenis);
     }

@@ -25,7 +25,7 @@ public final class Kwara {
     public static void Tafiyar_da() {
         문자단말.Shirya();
         문자단말.Yi_Rubutu("JKOROS NATIVE JAVA\n");
-        문자단말.Yi_Rubutu("자바 기계어 Kwara_Daraja Tafiyar_da\n");
+        문자단말.Yi_Rubutu("Java_programming_language 기계어 Kwara_Daraja Tafiyar_da\n");
         if (na_ura_Daraja.부팅표식() != 0x2badb002) {
             문자단말.Yi_Rubutu("BAD MULTIBOOT MAGIC\n");
             na_ura_Daraja.정지();

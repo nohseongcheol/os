@@ -238,3 +238,28 @@ màquina_Word eina_GUI_SMS(màquina_Word identificador_VALOR,màquina_Word MATRI
     for(màquina_Word 순번=0;순번<element_COMPT;순번++){unsigned caràcter_codificació=원본주소[순번+1];if(caràcter_codificació>=0xd800&&caràcter_codificació<=0xdbff&&순번+1<element_COMPT){unsigned 낮은값=원본주소[++순번+1];if(낮은값<0xdc00||낮은값>0xdfff)return (uint32_t)-22;caràcter_codificació=0x10000+((caràcter_codificació-0xd800)<<10)+낮은값-0xdc00;}if(introducció_COMPT==127)return (uint32_t)-22;dades[introducció_COMPT++]=caràcter_codificació;}
     return (uint32_t)사용자호출(21,identificador_VALOR,(màquina_Word)dades,introducció_COMPT,0,0,0);
 }
+
+extern __typeof__(eina_CONNECTA) tool_connect __attribute__((alias("eina_CONNECTA")));
+extern __typeof__(eina_GUI) tool_gui __attribute__((alias("eina_GUI")));
+extern __typeof__(eina_GUI_SMS) tool_gui_text __attribute__((alias("eina_GUI_SMS")));
+extern __typeof__(eina_Tanca) tool_close __attribute__((alias("eina_Tanca")));
+extern __typeof__(eina_UDP_crear) tool_udp_open __attribute__((alias("eina_UDP_crear")));
+extern __typeof__(eina_UDP_enviar) tool_udp_send __attribute__((alias("eina_UDP_enviar")));
+extern __typeof__(eina_UDP_enviar_ADREÇA) tool_udp_send_address __attribute__((alias("eina_UDP_enviar_ADREÇA")));
+extern __typeof__(eina_UDP_port) tool_udp_port __attribute__((alias("eina_UDP_port")));
+extern __typeof__(eina_arg) tool_argument __attribute__((alias("eina_arg")));
+extern __typeof__(eina_caràcter) tool_character __attribute__((alias("eina_caràcter")));
+extern __typeof__(eina_crear) tool_open __attribute__((alias("eina_crear")));
+extern __typeof__(eina_escriure) tool_write __attribute__((alias("eina_escriure")));
+extern __typeof__(eina_escriure_byte) tool_write_byte __attribute__((alias("eina_escriure_byte")));
+extern __typeof__(eina_flux) tool_stream __attribute__((alias("eina_flux")));
+extern __typeof__(eina_gràfics_Espera) tool_graphics_wait __attribute__((alias("eina_gràfics_Espera")));
+extern __typeof__(eina_imprimir) tool_print __attribute__((alias("eina_imprimir")));
+extern __typeof__(eina_tancar) tool_read __attribute__((alias("eina_tancar")));
+extern __typeof__(eina_tancar_byte) tool_read_byte __attribute__((alias("eina_tancar_byte")));
+extern __typeof__(도구밀리초) tool_millis __attribute__((alias("도구밀리초")));
+extern __typeof__(도구분류) tool_kind __attribute__((alias("도구분류")));
+extern __typeof__(도구사각형) tool_rectangle __attribute__((alias("도구사각형")));
+extern __typeof__(도구인수개수) tool_argc __attribute__((alias("도구인수개수")));
+extern __typeof__(도구전문받기) tool_udp_recv __attribute__((alias("도구전문받기")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

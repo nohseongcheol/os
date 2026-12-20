@@ -17,26 +17,26 @@ public final class skjáborð {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int tölustafur_VALUE(int stafur_VALUE) { return stafur_VALUE <= '9' ? stafur_VALUE - '0' : stafur_VALUE - 'A' + 10; }
-    static void Texti(int 가로, int Lóðrétt_staða, String Efni_VALUE, int 색) {
+    static void Texti(int 가로, int Lóðrétt_staða, String Efni_VALUE, int litur) {
         for (int stafur_VALUE = 0; stafur_VALUE < Efni_VALUE.length(); stafur_VALUE++) {
             int 찾음 = -1;
-            for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == Efni_VALUE.charAt(stafur_VALUE)) 찾음 = 후보;
+            for (int frambjóðandi = 0; frambjóðandi < 문자들.length(); frambjóðandi++) if (문자들.charAt(frambjóðandi) == Efni_VALUE.charAt(stafur_VALUE)) 찾음 = frambjóðandi;
             if (찾음 < 0) continue;
             for (int ROW_VALUE = 0; ROW_VALUE < 7; ROW_VALUE++) {
                 int Staðsetning = 찾음 * 14 + ROW_VALUE * 2;
                 int biti_VALUE = tölustafur_VALUE(모양들.charAt(Staðsetning)) * 16 + tölustafur_VALUE(모양들.charAt(Staðsetning + 1));
                 for (int COLUMN_VALUE = 0; COLUMN_VALUE < 5; COLUMN_VALUE++) if ((biti_VALUE & (16 >> COLUMN_VALUE)) != 0)
-                    kjarni.사각형(가로 + stafur_VALUE * 12 + COLUMN_VALUE * 2, Lóðrétt_staða + ROW_VALUE * 2, 2, 2, 색);
+                    kjarni.rétthyrningur(가로 + stafur_VALUE * 12 + COLUMN_VALUE * 2, Lóðrétt_staða + ROW_VALUE * 2, 2, 2, litur);
             }
         }
     }
     static void 그리기(int val_VALUE, String staða_VALUE_e10195a1) {
-        kjarni.사각형(0, 0, bretti.화면너비(), bretti.화면높이(), 0x302018);
-        kjarni.사각형(32, 24, 576, 432, 0xefe8e2);
-        kjarni.사각형(32, 24, 576, 48, 0x905020);
+        kjarni.rétthyrningur(0, 0, bretti.화면너비(), bretti.화면높이(), 0x302018);
+        kjarni.rétthyrningur(32, 24, 576, 432, 0xefe8e2);
+        kjarni.rétthyrningur(32, 24, 576, 48, 0x905020);
         Texti(52, 40, "JKOROS PROGRAMS", 0xffffff);
         for (int INDEX = 0; INDEX < 5; INDEX++) {
-            kjarni.사각형(64, 112 + INDEX * 52, 512, 40, INDEX == val_VALUE ? 0xd0a040 : 0xd8d0c8);
+            kjarni.rétthyrningur(64, 112 + INDEX * 52, 512, 40, INDEX == val_VALUE ? 0xd0a040 : 0xd8d0c8);
             Texti(84, 128 + INDEX * 52, INDEX == 0 ? "RUN C++ FILE PROGRAM" : INDEX == 1 ? "RUN UDP LOOPBACK" : INDEX == 2 ? "COMPILE AND RUN JAVA" : INDEX == 3 ? "RUN MICROPYTHON" : "OPEN TERMINAL", 0x201810);
         }
         Texti(68, 384, staða_VALUE_e10195a1, 0x205020);
@@ -50,16 +50,16 @@ public final class skjáborð {
         그리기(val_VALUE, staða_VALUE_e10195a1);
         단말.Skrift("GUI READY: UART TAB selects, ENTER runs, Q exits\n");
         while (true) {
-            int 입력 = bretti.직렬읽기();
-            if (입력 < 0) { bretti.YIELD_örgjörvi(); continue; }
-            if (입력 == 10 && 앞줄) { 앞줄 = false; continue; }
-            앞줄 = 입력 == 13;
-            if (입력 >= '1' && 입력 <= '5') { val_VALUE = 입력 - '1'; 입력 = 13; }
-            if (입력 == 't' || 입력 == 'T') { 명령해석기.Skjáhermir(false); return; }
-            if (입력 == 'q' || 입력 == 'Q' || 입력 == 27) break;
-            if (입력 == 9 || 입력 == 'j') {
+            int Inntak = bretti.직렬읽기();
+            if (Inntak < 0) { bretti.YIELD_örgjörvi(); continue; }
+            if (Inntak == 10 && 앞줄) { 앞줄 = false; continue; }
+            앞줄 = Inntak == 13;
+            if (Inntak >= '1' && Inntak <= '5') { val_VALUE = Inntak - '1'; Inntak = 13; }
+            if (Inntak == 't' || Inntak == 'T') { 명령해석기.Skjáhermir(false); return; }
+            if (Inntak == 'q' || Inntak == 'Q' || Inntak == 27) break;
+            if (Inntak == 9 || Inntak == 'j') {
                 val_VALUE = (val_VALUE + 1) % 5; 그리기(val_VALUE, staða_VALUE_e10195a1); 단말.Skrift("GUI FOCUS "); 단말.númer(val_VALUE); 단말.문자(10);
-            } else if (입력 == 13 || 입력 == 10) {
+            } else if (Inntak == 13 || Inntak == 10) {
                 if (val_VALUE == 4) { 명령해석기.Skjáhermir(false); return; }
                 int NIÐURSTAÐA;
                 if (val_VALUE < 2) NIÐURSTAÐA = bretti.runa_notandi_forrit(val_VALUE == 0 ? 0 : 9);

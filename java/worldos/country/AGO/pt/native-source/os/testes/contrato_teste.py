@@ -15,9 +15,9 @@ def Executar_comando():
     servidor_VALOR.settimeout(0.1)
     número_da_porta = servidor_VALOR.getsockname()[1]
     RECEBER_dados = []
-    끝냄 = threading.Event()
+    estadoDeConclusão = threading.Event()
     def eco_resposta():
-        while not 끝냄.is_set():
+        while not estadoDeConclusão.is_set():
             try:
                 dados, Endereço = servidor_VALOR.recvfrom(4096)
             except socket.timeout:
@@ -34,9 +34,9 @@ def Executar_comando():
                     computador.comando('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
                     computador.comando('run posixudp ' + str(número_da_porta), ['POSIX UDP CHECK PASS', 'Exit: 0'])
                 iniciar = len(computador.LOG_linha)
-                computador.직렬.sendall(b'run posixinput\n')
+                computador.valorDaPortaSérie.sendall(b'run posixinput\n')
                 computador.estado_de_espera('POSIX INPUT READY', iniciar)
-                computador.직렬.sendall(b'abcdef')
+                computador.valorDaPortaSérie.sendall(b'abcdef')
                 saídaTexto = computador.estado_de_espera('jkoros> ', iniciar)
                 assert 'POSIX INPUT PASS' in saídaTexto and 'Exit: 0' in saídaTexto, saídaTexto
                 computador.comando('javac Hello.java', ['Exit: 0'])
@@ -48,7 +48,7 @@ def Executar_comando():
                 computador.Fechar()
         assert b'posix-udp' in RECEBER_dados and b'truncate' in RECEBER_dados and b'' in RECEBER_dados
     finally:
-        끝냄.set(); trabalho_VALOR.join(timeout=2); servidor_VALOR.close()
+        estadoDeConclusão.set(); trabalho_VALOR.join(timeout=2); servidor_VALOR.close()
     resultado['host_datagrams'] = [dados.decode() for dados in RECEBER_dados]
     (posição / 'build/contrato_teste.json').write_text(json.dumps(resultado, ensure_ascii=False, indent=2))
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배포 SDK에서 freestanding C/C++를 vlastiti ABI ELF64로 컴파일한다."""
+"""Raspodjela SDK에서 freestanding C/C++를 vlastiti ABI ELF64로 컴파일한다."""
 import argparse
 import os
 from pathlib import Path

@@ -5,7 +5,7 @@ import sys
 import tempfile
 import unittest
 
-컴파일러 = Path(__file__).resolve().parents[1] / '컴파일러.py'
+კომპილატორი = Path(__file__).resolve().parents[1] / 'კომპილატორი.py'
 
 
 class 네이티브시험(unittest.TestCase):
@@ -14,17 +14,17 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.საქაღალდე_მნიშვნელობა = Path(self.임시.name)
 
-    def აწყობა_წყარო(self, წყარო, 추가=None, 성공=True, მიზანი='linux', 내보냄=None):
+    def აწყობა_წყარო(self, წყარო, 추가=None, წარმატება=True, მიზანი='linux', 내보냄=None):
         მდებარეობა_სია = []
         for სახელი, შიგთავსი_მნიშვნელობა in dict({'시험': წყარო}, **(추가 or {})).items():
             გეზი = self.საქაღალდე_მნიშვნელობა / (სახელი + '.java')
             გეზი.write_text(შიგთავსი_მნიშვნელობა, encoding='utf-8')
             მდებარეობა_სია.append(str(გეზი))
-        ბრძანება = [sys.executable, str(컴파일러), '--target', მიზანი, '--entry', '시험.გაშვება', '-o', str(self.საქაღალდე_მნიშვნელობა / 'native')]
+        ბრძანება = [sys.executable, str(კომპილატორი), '--target', მიზანი, '--entry', '시험.გაშვება', '-o', str(self.საქაღალდე_მნიშვნელობა / 'native')]
         if 내보냄 is not None: ბრძანება += ['--export', 내보냄]
         გაზომვა = subprocess.run(ბრძანება + მდებარეობა_სია,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if წარმატება:
             self.assertEqual(გაზომვა.returncode, 0, გაზომვა.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(გაზომვა.returncode, 0)
@@ -37,12 +37,12 @@ class 네이티브시험(unittest.TestCase):
     def 자바대조(self, წყარო, 추가=None):
         self.აწყობა_წყარო(წყარო, 추가)
         (self.საქაღალდე_მნიშვნელობა / 'მასპინძელი.java').write_text(
-            'public class მასპინძელი { public static void main(String[] 인수) { System.exit(시험.გაშვება()); } }', encoding='utf-8')
+            'public class მასპინძელი { public static void main(String[] არგუმენტები) { System.exit(시험.გაშვება()); } }', encoding='utf-8')
         subprocess.run(['javac', '-encoding', 'UTF-8', '-d', str(self.საქაღალდე_მნიშვნელობა)] +
                        [str(გეზი) for გეზი in self.საქაღალდე_მნიშვნელობა.glob('*.java')], check=True, timeout=30)
         기대 = subprocess.run(['java', '-cp', str(self.საქაღალდე_მნიშვნელობა), 'მასპინძელი'], timeout=5).returncode
         რეალური_მონაცემები = self.실행결과()
-        self.assertGreaterEqual(რეალური_მონაცემები, 0, '신호로 종료됨 (샌드박스의 32비트 syscall 제한 여부 გადამოწმება)')
+        self.assertGreaterEqual(რეალური_მონაცემები, 0, '신호로 종료됨 (샌드박스의 32비트 syscall ზღვარი 여부 გადამოწმება)')
         self.assertEqual(რეალური_მონაცემები, 기대)
 
     def test_정수연산과이동(self):
@@ -52,14 +52,14 @@ class 네이티브시험(unittest.TestCase):
                     + (가 << 나) + (가 >> 나) + (가 >>> 나);
             }
             public static int გაშვება() {
-                int 합 = 7;
+                int ჯამი = 7;
                 int მნიშვნელობა = 12345;
                 for (int ინდექსი = -65; ინდექსი <= 65; ინდექსი++) {
                     მნიშვნელობა = მნიშვნელობა * 1664525 + 1013904223;
-                    합 = 합 * 31 + 섞기(მნიშვნელობა, ინდექსი);
-                    합 += (byte)მნიშვნელობა + (short)მნიშვნელობა + (char)მნიშვნელობა;
+                    ჯამი = ჯამი * 31 + 섞기(მნიშვნელობა, ინდექსი);
+                    ჯამი += (byte)მნიშვნელობა + (short)მნიშვნელობა + (char)მნიშვნელობა;
                 }
-                return (합 & 0x7fffffff) % 251;
+                return (ჯამი & 0x7fffffff) % 251;
             }
         }''')
 
@@ -67,11 +67,11 @@ class 네이티브시험(unittest.TestCase):
         self.자바대조('''public class 시험 {
             static int[] მნიშვნელობა = {0, 1, -1, 7, -7, 2147483647, -2147483648};
             public static int გაშვება() {
-                int 합 = 13;
+                int ჯამი = 13;
                 for (int 가 = 0; 가 < მნიშვნელობა.length; 가++)
                     for (int 나 = 1; 나 < მნიშვნელობა.length; 나++)
-                        합 = 합 * 31 + მნიშვნელობა[가] / მნიშვნელობა[나] + მნიშვნელობა[가] % მნიშვნელობა[나];
-                return (합 & 0x7fffffff) % 251;
+                        ჯამი = ჯამი * 31 + მნიშვნელობა[가] / მნიშვნელობა[나] + მნიშვნელობა[가] % მნიშვნელობა[나];
+                return (ჯამი & 0x7fffffff) % 251;
             }
         }''')
 
@@ -89,10 +89,10 @@ class 네이티브시험(unittest.TestCase):
     def test_정적필드와인수순서(self):
         self.자바대조('''public class 시험 {
             static int მნიშვნელობა = 보조.초기값();
-            static int 계산(int 가, int 나, int 다, int 라, int 마) {
+            static int ანგარიში(int 가, int 나, int 다, int 라, int 마) {
                 return 가 + 나 * 2 + 다 * 3 + 라 * 4 + 마 * 5;
             }
-            public static int გაშვება() { return 계산(1, 2, 3, 4, მნიშვნელობა) + 보조.კითხვა(); }
+            public static int გაშვება() { return ანგარიში(1, 2, 3, 4, მნიშვნელობა) + 보조.კითხვა(); }
         }''', {'보조': '''public class 보조 {
             static int მნიშვნელობა = 3;
             static int 초기값() { return ++მნიშვნელობა; }
@@ -130,10 +130,10 @@ class 네이티브시험(unittest.TestCase):
         }''')
 
     def test_wide지역변수(self):
-        선언 = '\n'.join('int მნიშვნელობა{} = {};'.format(ინდექსი, ინდექსი) for ინდექსი in range(270))
-        덧셈 = '+'.join('მნიშვნელობა{}'.format(ინდექსი) for ინდექსი in range(270))
-        self.자바대조('public class 시험 { public static int გაშვება() {' + 선언 +
-                    'მნიშვნელობა_269 += 300; return (' + 덧셈 + ') % 251; } }')
+        დეკლარაცია = '\n'.join('int მნიშვნელობა{} = {};'.format(ინდექსი, ინდექსი) for ინდექსი in range(270))
+        მიმატება = '+'.join('მნიშვნელობა{}'.format(ინდექსი) for ინდექსი in range(270))
+        self.자바대조('public class 시험 { public static int გაშვება() {' + დეკლარაცია +
+                    'მნიშვნელობა269 += 300; return (' + მიმატება + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,13 +163,13 @@ class 네이티브시험(unittest.TestCase):
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
-                self.აწყობა_წყარო('public class 시험 { ' + 몸체 + ' }', 성공=False)
+                self.აწყობა_წყარო('public class 시험 { ' + 몸체 + ' }', წარმატება=False)
 
     def test_실패시기존출력보존(self):
-        출력 = self.საქაღალდე_მნიშვნელობა / 'native'
-        출력.write_bytes(b'original-output')
-        self.აწყობა_წყარო('public class 시험 { public static int გაშვება() { return missing; } }', 성공=False)
-        self.assertEqual(출력.read_bytes(), b'original-output')
+        გამოტანა = self.საქაღალდე_მნიშვნელობა / 'native'
+        გამოტანა.write_bytes(b'original-output')
+        self.აწყობა_წყარო('public class 시험 { public static int გაშვება() { return missing; } }', წარმატება=False)
+        self.assertEqual(გამოტანა.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
         self.აწყობა_წყარო('public class 시험 { public static int გაშვება() { return 37; } }')
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.საქაღალდე_მნიშვნელობა / 'native')]))
         # მომხმარებელი ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.აწყობა_წყარო('public class 시험 { public static int გაშვება() { return მობილური_მნიშვნელობა.포트읽기(1); } }',
-                    {'მობილური_მნიშვნელობა': 'public class მობილური_მნიშვნელობა { public static native int 포트읽기(int მნიშვნელობა); }'}, 성공=False, მიზანი='user')
+                    {'მობილური_მნიშვნელობა': 'public class მობილური_მნიშვნელობა { public static native int 포트읽기(int მნიშვნელობა); }'}, წარმატება=False, მიზანი='user')
 
     def test_내보내기검증(self):
         წყარო = 'public class 시험 { public static int გაშვება() { return 0; } static int 호출(int მნიშვნელობა) { return მნიშვნელობა; } }'
         self.აწყობა_წყარო(წყარო, მიზანი='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.საქაღალდე_მნიშვნელობა / 'native')]))
-        self.აწყობა_წყარო(წყარო, 성공=False, 내보냄='bad;name=시험.호출')
-        self.აწყობა_წყარო(წყარო, 성공=False, 내보냄='missing=시험.없음')
+        self.აწყობა_წყარო(წყარო, წარმატება=False, 내보냄='bad;name=시험.호출')
+        self.აწყობა_წყარო(წყარო, წარმატება=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

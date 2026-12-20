@@ -5,14 +5,14 @@
 void Ullaich_lìonra(void);
 void 통신망살피기(void);
 int 통신끝점만들기(int TYPE_roinn_seòrsa);
-int 망주소묶기(int faidhle_làmhrachan, uint32_t ADDRESS, unsigned 접속번호);
+int 망주소묶기(int faidhle_làmhrachan, uint32_t ADDRESS, unsigned Àireamh_a_phuirt);
 int 연결기다리기(int faidhle_làmhrachan);
 void 통신주소재사용(int faidhle_làmhrachan);
-int 망연결하기(int faidhle_làmhrachan, uint32_t ADDRESS, unsigned 접속번호);
+int 망연결하기(int faidhle_làmhrachan, uint32_t ADDRESS, unsigned Àireamh_a_phuirt);
 int 망연결받기(int faidhle_làmhrachan);
 int 통신읽기(int faidhle_làmhrachan, void *dàta, unsigned nì_COUNT);
 int 통신쓰기(int faidhle_làmhrachan, const void *dàta, unsigned nì_COUNT);
-int 전문보내기(int faidhle_làmhrachan, const void *dàta, unsigned nì_COUNT, uint32_t ADDRESS, unsigned 접속번호);
+int 전문보내기(int faidhle_làmhrachan, const void *dàta, unsigned nì_COUNT, uint32_t ADDRESS, unsigned Àireamh_a_phuirt);
 int 전문받기(int faidhle_làmhrachan, void *dàta, unsigned nì_COUNT);
 unsigned 통신접속번호(int faidhle_làmhrachan);
 unsigned 상대접속번호(int faidhle_làmhrachan);

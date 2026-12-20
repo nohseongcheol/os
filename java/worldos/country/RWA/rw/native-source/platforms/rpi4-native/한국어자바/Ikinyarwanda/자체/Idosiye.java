@@ -11,7 +11,7 @@ public final class Idosiye {
         try {
             byte[] 임시 = new byte[16384]; int 수 = 0, agaciro;
             while ((agaciro = Stream_agaciro.read()) != -1) { if (수 == 임시.length) throw new 입출력예외("Idosiye Ingano 제한"); 임시[수++] = (byte)agaciro; }
-            byte[] 결과 = new byte[수]; System.arraycopy(임시, 0, 결과, 0, 수); return 결과;
+            byte[] Igisubizo = new byte[수]; System.arraycopy(임시, 0, Igisubizo, 0, 수); return Igisubizo;
         } finally { Stream_agaciro.close(); }
         } catch (java.io.IOException IKOSA) { throw 예외변환.I_O(IKOSA); }
         catch (RuntimeException IKOSA) { throw 예외변환.gukora_ibwiriza(IKOSA); }

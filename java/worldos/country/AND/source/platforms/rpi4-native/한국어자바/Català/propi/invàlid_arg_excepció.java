@@ -4,6 +4,6 @@ package Català.propi;
 /** 한국어로 declaració·던지기·잡기를 할 수 있는 invàlid_arg_excepció. */
 public class invàlid_arg_excepció extends java.lang.IllegalArgumentException {
     public invàlid_arg_excepció() { super(); }
-    public invàlid_arg_excepció(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public invàlid_arg_excepció(String Descripció) { super(Descripció); }
+    public String Descripció() { return getMessage(); }
 }

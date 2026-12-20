@@ -153,10 +153,10 @@ class جڑو_ڈیسک_ٹاپ:
                             if خفیہ_قدر:گاہک.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             گاہک.sendall(bytes([زمرہ_قدر])+머리)
                             for _ in range(항목수):
-                                사각형=정확한값(سرور_قدر,12);가로,세로,폭,높이,ضابطہ_ربائی_قدر=struct.unpack('>HHHHi',사각형)
+                                사각형=정확한값(سرور_قدر,12);가로,세로,폭,بوٹا,ضابطہ_ربائی_قدر=struct.unpack('>HHHHi',사각형)
                                 if ضابطہ_ربائی_قدر!=0:raise ValueError('unexpected framebuffer encoding: '+str(ضابطہ_ربائی_قدر))
                                 گاہک.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                남음=폭*بوٹا*화소바이트
                                 while 남음:
                                     کوائف=정확한값(سرور_قدر,min(남음,65536));گاہک.sendall(کوائف);남음-=len(کوائف)
                         elif زمرہ_قدر==1:

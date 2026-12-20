@@ -19,7 +19,7 @@ def bajarmoq_buyruq(Word_SMS):
 def Bajarish():
     parser_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     parser_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 tasdiqlamoq')
-    parser_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
+    parser_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 Oʻzgartirish·컴파일한 libassh.a 사용')
     parser_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     parser_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     인수 = parser_48ee4b1b.parse_args()
@@ -50,15 +50,15 @@ def Bajarish():
     if 인수.tinycc:
         if not 인수.sdk:
             parser_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = 인수.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        taraqqiyot = 인수.sdk.resolve()
+        산술 = sorted((taraqqiyot / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (taraqqiyot / 'usr/include/stdio.h').is_file():
             parser_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [tanlanma_VALUE for tanlanma_VALUE in Moslamalar if tanlanma_VALUE != '-mgeneral-regs-only']
         ko_chirish_joyi_VALUE = 새묶음 / '번역기.o'
         bajarmoq_buyruq([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', Project_ildiz / '시언어번역기', '-I', Project_ildiz / 'vendor/tinycc', '-I', Project_ildiz / 'foydalanuvchi',
-             '-I', nashr_tizim / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', Project_ildiz / '시언어번역기/번역기.c', '-o', ko_chirish_joyi_VALUE])
+             '-I', nashr_tizim / 'ccompiler', '-isystem', taraqqiyot / 'usr/include', '-c', Project_ildiz / '시언어번역기/번역기.c', '-o', ko_chirish_joyi_VALUE])
         bajarmoq_buyruq([Ulagich, '--gc-sections', '-T', Project_ildiz / 'foydalanuvchi/ulash_Maket.ld', '-z', 'max-page-size=4096',
              '-o', nashr_tizim / 'user/cc.elf', nashr_tizim / 'user/start.o', nashr_tizim / 'user/runtime.o', ko_chirish_joyi_VALUE] +
              [nashr_tizim / 'ccompiler' / (Nomi + '.o') for Nomi in ('umumiy_til_ish_jarayoni_madad', 'Bajarish', '미리번역', '되돌림')] +
@@ -67,7 +67,7 @@ def Bajarish():
         머리.write_text(re.sub(r'(\{user_blob_cc, )\d+', lambda 일치: 일치.group(1) + str((nashr_tizim / 'user/cc.elf').stat().st_size), 머리.read_text()))
         bajarmoq_buyruq([번역기] + Moslamalar + ['-c', nashr_tizim / 'programs.S', '-o', Project_ildiz / 'objects/programs.o'])
         bajarmoq_buyruq([번역기] + Moslamalar + ['-std=c11', '-I', Project_ildiz / 'posix-kor/arm64-native/포함', '-I', nashr_tizim,
-             '-c', Project_ildiz / '기계/foydalanuvchi.c', '-o', Project_ildiz / 'objects/user.o'])
+             '-c', Project_ildiz / 'mashina/foydalanuvchi.c', '-o', Project_ildiz / 'objects/user.o'])
     bajarmoq_buyruq([Ulagich, '--gc-sections', '-T', Project_ildiz / '부팅/ulash_Maket.ld', '-o', 새묶음 / 'kernel.elf'] +
          [Project_ildiz / yo_l for yo_l in 명세['objects']] + ['--start-group'] +
          [Xavfsizlik_to_plam if yo_l == 'objects/libassh.a' else Project_ildiz / yo_l for yo_l in 명세['libraries']] + ['--end-group'])

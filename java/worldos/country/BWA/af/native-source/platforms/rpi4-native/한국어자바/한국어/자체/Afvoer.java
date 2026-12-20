@@ -5,5 +5,5 @@ public final class Afvoer {
     private Afvoer() {}
     public static void Skryf(String Teks) { System.out.print(Teks); }
     public static void skryf_lyn(String Teks) { System.out.println(Teks); }
-    public static void 수쓰기(int 수) { System.out.println(수); }
+    public static void 수쓰기(int aantal) { System.out.println(aantal); }
 }

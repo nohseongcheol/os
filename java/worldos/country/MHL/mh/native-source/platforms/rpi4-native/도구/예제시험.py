@@ -16,7 +16,7 @@ from 예제되돌림서버 import 되돌림서버
 from 실행 import 기준
 
 
-def test_언어(언어,되돌림서버항목,결과자료):
+def test_kaj(kaj,되돌림서버항목,결과자료):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));파일전송접속번호=임시자원.getsockname()[1]
     실행과정=subprocess.Popen(['python3',str(기준/'도구/실행.py'),'--desktop','--network','--port','0','--ftp-port',str(파일전송접속번호)],
@@ -71,14 +71,14 @@ def test_언어(언어,되돌림서버항목,결과자료):
         접속자.sendall(struct.pack('>BBHi',2,0,1,0))
         assert 'FTP listening' in 셸('ftpd start')
         파일전송접속=ftplib.FTP();파일전송접속.encoding='utf-8';파일전송접속.connect('127.0.0.1',파일전송접속번호,timeout=20);파일전송접속.login()
-        내용자료=('GUI와 FTP 동시 사용 '+언어+' 😀\n').encode()
+        내용자료=('GUI와 FTP 동시 사용 '+kaj+' 😀\n').encode()
         파일전송접속.storbinary('STOR 함께.txt',io.BytesIO(내용자료))
         assert 내용자료.decode().strip() in 셸('cat /함께.txt')
         받은수=bytearray();파일전송접속.retrbinary('RETR 함께.txt',받은수.extend);assert 받은수==내용자료;파일전송접속.delete('함께.txt')
         # No installation command: every language and the manual exist at boot.
         목록보내기=셸('ls /example')
-        assert all(이름 in 목록보내기 for 이름 in ('java/','c/','python/','README.md')),목록보내기
-        if 언어=='java':
+        assert all(āt in 목록보내기 for āt in ('java/','c/','python/','README.md')),목록보내기
+        if kaj=='java':
             꾸러미명세=json.loads((기준/'build/examples/manifest.json').read_text())
             for 경로,진입점 in 꾸러미명세.items():
                 셸('cp '+경로+' /example-check.bin')
@@ -95,25 +95,25 @@ def test_언어(언어,되돌림서버항목,결과자료):
             내용=bytearray();파일전송접속.retrbinary('RETR boundary-copy.bin',내용.extend)
             assert 내용==실행바이너리
             파일전송접속.delete('boundary.bin');파일전송접속.delete('boundary-copy.bin')
-        assert '출력예제' in 셸('ls /example/'+언어)
-        셸('cd /example/'+언어)
-        이름표={'java':'JAVA','c':'C','python':'PYTHON'}[언어]
-        예상파일=이름표+' 파일: 한글 자료 😀\n'
-        if 언어=='java':
+        assert '출력예제' in 셸('ls /example/'+kaj)
+        셸('cd /example/'+kaj)
+        이름표={'java':'JAVA','c':'C','python':'PYTHON'}[kaj]
+        예상파일=이름표+' baeļ: 한글 자료 😀\n'
+        if kaj=='java':
             실행('javac 출력예제.java','Compiled:');실행('java 출력예제','JAVA 출력: 안녕하세요 😀')
             실행('javac 파일예제.java','Compiled:');실행('java 파일예제',예상파일)
             실행('java 네트워크예제 {} {}'.format(되돌림서버항목.연결접속번호,되돌림서버항목.전문접속번호),'JAVA 네트워크 확인: TCP UDP 한글')
             그림명령='java 그래픽예제'
-        elif 언어=='c':
-            for 이름,전달값,예상결과 in [('출력','', 'C 출력: 안녕하세요 😀'),('파일','',예상파일),
+        elif kaj=='c':
+            for āt,전달값,예상결과 in [('출력','', 'C 출력: 안녕하세요 😀'),('baeļ','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.전문접속번호),'C 네트워크 확인: UDP 한글')]:
-                실행('cc '+이름+'예제.c -o 실행','Compiled native ARM64 ELF:')
+                실행('cc '+āt+'jemānāe.c -o 실행','Compiled native ARM64 ELF:')
                 실행('./실행'+전달값,예상결과)
             실행('cc 그래픽예제.c -o 실행','Compiled native ARM64 ELF:');그림명령='./실행'
         else:
-            for 이름,전달값,예상결과 in [('출력','','PYTHON 출력: 안녕하세요 😀'),('파일','',예상파일),
+            for āt,전달값,예상결과 in [('출력','','PYTHON 출력: 안녕하세요 😀'),('baeļ','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.전문접속번호),'PYTHON 네트워크 확인: UDP 한글')]:
-                실행('python '+이름+'예제.py'+전달값,예상결과)
+                실행('python '+āt+'jemānāe.py'+전달값,예상결과)
             그림명령='python 그래픽예제.py'
         그림시작=시작위치(그림명령)
         글=수신하기('그림을 확인한 뒤 Enter를 누르세요.\r\n'.encode(),그림시작)
@@ -123,14 +123,14 @@ def test_언어(언어,되돌림서버항목,결과자료):
         받은수=bytearray();파일전송접속.retrbinary('RETR 도중.txt',받은수.extend);assert 받은수==b'FTP DURING GRAPHICS';파일전송접속.delete('도중.txt')
         빛삼원색=화소들()
         for 세로좌표,색상 in [(410,(255,0,0)),(435,(0,255,0)),(460,(0,0,255))]:
-            변위=(세로좌표*640+610)*3;assert tuple(빛삼원색[변위:변위+3])==색상,(언어,세로좌표,tuple(빛삼원색[변위:변위+3]))
+            변위=(세로좌표*640+610)*3;assert tuple(빛삼원색[변위:변위+3])==색상,(kaj,세로좌표,tuple(빛삼원색[변위:변위+3]))
         from PIL import Image
-        Image.frombytes('RGB',(640,480),bytes(빛삼원색)).save(str(결과자료/(언어+'-graphics.png')))
+        Image.frombytes('RGB',(640,480),bytes(빛삼원색)).save(str(결과자료/(kaj+'-graphics.png')))
         누름값(0xff0d);누름값(0xff0d,False)
         assert 'exit 0' in 수신하기(b'jkoros-native> ',그림시작)
-        if 언어=='java':
+        if kaj=='java':
             창시작=시작위치('java 창예제')
-            수신하기('GUI 예제 준비: 창예제'.encode(),창시작)
+            수신하기('GUI jemānāe 준비: 창예제'.encode(),창시작)
             def 클릭(가로,세로):
                 for 단추 in (1,0):접속자.sendall(struct.pack('>BBHH',5,단추,가로,세로))
             time.sleep(.3)
@@ -148,17 +148,17 @@ def test_언어(언어,되돌림서버항목,결과자료):
             시작=len(대화기록);클릭(535,105)
             assert 'exit 0' in 수신하기(b'jkoros-native> ',시작)
         # Download the guest-created bytes through FTP in the same GUI VM.
-        파일이름={'java':'java.txt','c':'c.txt','python':'python.txt'}[언어]
+        파일이름={'java':'java.txt','c':'c.txt','python':'python.txt'}[kaj]
         셸('cp '+파일이름+' /검증.txt')
         받은수=bytearray();파일전송접속.retrbinary('RETR 검증.txt',받은수.extend);assert 받은수==예상파일.encode()
-        셸('echo preserved > 출력예제.'+('py' if 언어=='python' else 언어))
-        assert 'EXAMPLES READY' in 셸('example '+언어)
-        assert '\npreserved\n' in 셸('cat 출력예제.'+('py' if 언어=='python' else 언어))
+        셸('echo preserved > 출력예제.'+('py' if kaj=='python' else kaj))
+        assert 'EXAMPLES READY' in 셸('example '+kaj)
+        assert '\npreserved\n' in 셸('cat 출력예제.'+('py' if kaj=='python' else kaj))
         assert '한/영 키, Shift+Space 또는 F9' in 셸('help ko')
         # VNC input remains usable while the FTP control/data connections are active.
         assert 'GUI NETWORK TOGETHER' in 셸('echo GUI NETWORK TOGETHER')
         파일전송접속.quit();파일전송접속=None;assert 'FTP stopped' in 셸('ftpd stop')
-        print('PASS '+언어+': Korean output, file bytes, external network and framebuffer in desktop+network VM',flush=True)
+        print('PASS '+kaj+': Korean output, file bytes, external network and framebuffer in desktop+network VM',flush=True)
     finally:
         if 파일전송접속:
             try:파일전송접속.close()
@@ -167,7 +167,7 @@ def test_언어(언어,되돌림서버항목,결과자료):
         실행과정.terminate()
         try:실행과정.wait(timeout=8)
         except subprocess.TimeoutExpired:실행과정.kill();실행과정.wait()
-        준비선택기.close();실행과정.stdout.close();(결과자료/(언어+'-serial.log')).write_bytes(대화기록)
+        준비선택기.close();실행과정.stdout.close();(결과자료/(kaj+'-serial.log')).write_bytes(대화기록)
 
 
 def 시작():
@@ -175,8 +175,8 @@ def 시작():
     검증기록={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest(),'languages':[]}
     try:
         with 되돌림서버() as 되돌림서버항목:
-            for 언어 in ('java','c','python'):
-                test_언어(언어,되돌림서버항목,결과자료);검증기록['languages'].append(언어)
+            for kaj in ('java','c','python'):
+                test_kaj(kaj,되돌림서버항목,결과자료);검증기록['languages'].append(kaj)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert 되돌림서버항목.수신됨==[(분류,자료.encode()) for 분류,자료 in 예상결과],되돌림서버항목.수신됨
             검증기록['host_network_payloads']=[{'protocol':분류,'text':자료.decode()} for 분류,자료 in 되돌림서버항목.수신됨]

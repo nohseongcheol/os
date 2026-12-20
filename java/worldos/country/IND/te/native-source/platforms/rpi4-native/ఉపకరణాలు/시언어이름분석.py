@@ -10,8 +10,8 @@ from pathlib import Path
 class అక్షరసరం_మూల్యం(씨.Structure): _fields_ = [('డేటా',씨.c_void_p),('చూపించు_మూల్యం',씨.c_uint)]
 class కర్సర్_మూల్యం(씨.Structure): _fields_ = [('종류',씨.c_uint),('보조',씨.c_int),('డేటా',씨.c_void_p*3)]
 class స్థానము(씨.Structure): _fields_ = [('డేటా',씨.c_void_p*2),('ఆఫ్_సెట్_మూల్యం',씨.c_uint)]
-def కార్యం_మూల్యం(పేరు, 반환, *인수):
-    ప్రవేశం_మూల్యం = getattr(구현, పేరు); ప్రవేశం_మూల్యం.restype = 반환; ప్రవేశం_మూల్యం.argtypes = list(인수); return ప్రవేశం_మూల్యం
+def కార్యం_మూల్యం(పేరు, 반환, *వాదనలు):
+    ప్రవేశం_మూల్యం = getattr(구현, పేరు); ప్రవేశం_మూల్యం.restype = 반환; ప్రవేశం_మూల్యం.argtypes = list(వాదనలు); return ప్రవేశం_మూల్యం
 పొందు_పాఠం = కార్యం_మూల్యం('clang_getCString',씨.c_char_p,అక్షరసరం_మూల్యం)
 విడుదల_పాఠం = కార్యం_మూల్యం('clang_disposeString',None,అక్షరసరం_మూల్యం)
 def పాఠ్యము(మూల్యం):
@@ -43,7 +43,7 @@ def స్థాయి_సూచీ(ప్రవేశం_మూల్యం):
 def అమలు_చేయి_ఆదేశం():
     అంశం_శోధన_సూచీ = రూపొందించు(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # 번역기.c는 자체 ప్రకటన 없이 TinyCC 외부 단일 అనువదించు_మూలం 단위만 포함한다.
-    # 외부 선언을 자체 이름으로 세지 않으며, వాస్తవ_డేటా 빌드에서는 계속 컴파일한다.
+    # 외부 선언을 자체 이름으로 세지 않으며, వాస్తవ_డేటా 빌드에서는 కొనసాగించు 컴파일한다.
     소유파일 = {str(పాత్.resolve()) for పాత్ in ప్రొజెక్ట్_మూలం.rglob('*') if పాత్.suffix in ('.c','.h','.cpp','.inc')
               and not set(పాత్.relative_to(ప్రొజెక్ట్_మూలం).parts)&{'build','dist','vendor','__pycache__'}
               and పాత్.relative_to(ప్రొజెక్ట్_మూలం).as_posix() != '시언어번역기/번역기.c'}
@@ -54,19 +54,19 @@ def అమలు_చేయి_ఆదేశం():
           '-I'+str(ప్రొజెక్ట్_మూలం/'vendor/lwip/src/include'),'-I'+str(ప్రొజెక్ట్_మూలం/'నెట్_వర్క్_దొంతర'),
           '-I'+str(ప్రొజెక్ట్_మూలం/'రిమోట్_మూల్యం'),'-I'+str(ప్రొజెక్ట్_మూలం/'시언어번역기')]
     for పాత్ in sorted(Path(పేరు) for పేరు in 소유파일 if పేరు.endswith(('.c','.cpp'))):
-        인수 = 공통 + ['-std=c++11' if పాత్.suffix=='.cpp' else '-std=c11']
-        if 'నెట్_వర్క్_దొంతర' in పాత్.parts: 인수 += ['-I'+str(ప్రొజెక్ట్_మూలం/'నెట్_వర్క్_దొంతర'),'-I'+str(ప్రొజెక్ట్_మూలం/'vendor/lwip/src/include')]
+        వాదనలు = 공통 + ['-std=c++11' if పాత్.suffix=='.cpp' else '-std=c11']
+        if 'నెట్_వర్క్_దొంతర' in పాత్.parts: వాదనలు += ['-I'+str(ప్రొజెక్ట్_మూలం/'నెట్_వర్క్_దొంతర'),'-I'+str(ప్రొజెక్ట్_మూలం/'vendor/lwip/src/include')]
         if '시언어번역기' in పాత్.parts:
-            인수 += ['-I'+str(ప్రొజెక్ట్_మూలం/'시언어번역기'),'-I'+str(ప్రొజెక్ట్_మూలం/'vendor/tinycc'),'-I'+str(ప్రొజెక్ట్_మూలం/'build/ccompiler'),
+            వాదనలు += ['-I'+str(ప్రొజెక్ట్_మూలం/'시언어번역기'),'-I'+str(ప్రొజెక్ట్_మూలం/'vendor/tinycc'),'-I'+str(ప్రొజెక్ట్_మూలం/'build/ccompiler'),
                     '-isystem',str(ప్రొజెక్ట్_మూలం.parent/'rpi4/build/rootfs/usr/include')]
         if '파이썬연결' in పాత్.parts:
-            인수 += ['-I'+str(ప్రొజెక్ట్_మూలం/'파이썬연결'),'-I'+str(ప్రొజెక్ట్_మూలం/'build/micropython-1.24.1'),'-I'+str(ప్రొజెక్ట్_మూలం/'build/python'),'-isystem','/usr/include/newlib']
+            వాదనలు += ['-I'+str(ప్రొజెక్ట్_మూలం/'파이썬연결'),'-I'+str(ప్రొజెక్ట్_మూలం/'build/micropython-1.24.1'),'-I'+str(ప్రొజెక్ట్_మూలం/'build/python'),'-isystem','/usr/include/newlib']
         if 'రిమోట్_మూల్యం' in పాత్.parts:
-            인수 += ['-isystem', '/usr/include/newlib']
-        if '배포' in పాత్.parts: 인수 += ['-D__JKOROS__=1']
-        if పాత్.name=='బండిల్.c': 인수 += ['-I'+str(ప్రొజెక్ట్_మూలం/'vendor/uzlib'),'-DUZLIB_CONF_PARANOID_CHECKS=1']
-        సమూహం_మూల్యం = (씨.c_char_p*len(인수))(*[ప్రవేశం_మూల్యం.encode() for ప్రవేశం_మూల్యం in 인수])
-        అనువాదం_పాఠం = 분석(అంశం_శోధన_సూచీ,str(పాత్).encode(),సమూహం_మూల్యం,len(인수),None,0,1)
+            వాదనలు += ['-isystem', '/usr/include/newlib']
+        if '배포' in పాత్.parts: వాదనలు += ['-D__JKOROS__=1']
+        if పాత్.name=='బండిల్.c': వాదనలు += ['-I'+str(ప్రొజెక్ట్_మూలం/'vendor/uzlib'),'-DUZLIB_CONF_PARANOID_CHECKS=1']
+        సమూహం_మూల్యం = (씨.c_char_p*len(వాదనలు))(*[ప్రవేశం_మూల్యం.encode() for ప్రవేశం_మూల్యం in వాదనలు])
+        అనువాదం_పాఠం = 분석(అంశం_శోధన_సూచీ,str(పాత్).encode(),సమూహం_మూల్యం,len(వాదనలు),None,0,1)
         for సూచీ in range(진단수(అనువాదం_పాఠం)):
             진단 = 진단얻기(అనువాదం_పాఠం,సూచీ)
             if తీవ్రత_మూల్యం(진단)>=3: 오류들.append((str(పాత్.relative_to(ప్రొజెక్ట్_మూలం)),పాఠ్యము(진단문(진단))))

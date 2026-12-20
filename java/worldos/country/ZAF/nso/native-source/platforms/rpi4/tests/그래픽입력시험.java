@@ -41,10 +41,10 @@ public class 그래픽입력시험 {
     }
 
     public static void main(String[] 인수) throws Exception {
-        if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 화면 없음");
+        if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 Sekirini 없음");
         SwingUtilities.invokeAndWait(() -> {
             lefastere = new JFrame("QEMU 키보드·마우스 시험");
-            JButton konope = new JButton("한글 화면 · 이 단추를 누르고 K를 입력");
+            JButton konope = new JButton("한글 Sekirini · 이 단추를 누르고 K를 Tlaleletšo");
             konope.addActionListener(tiragalo -> { 누름 = true; kgonthiša(); });
             lefastere.getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
                     .put(KeyStroke.getKeyStroke('k'), "키시험");
@@ -59,9 +59,9 @@ public class 그래픽입력시험 {
             lefastere.setVisible(true);
             lefastere.toFront();
             Timer Lokišetša = new Timer(750, tiragalo -> {
-                Point 위치 = konope.getLocationOnScreen();
-                System.out.println("JKOROS_GUI_READY " + (위치.x + konope.getWidth() / 2)
-                        + " " + (위치.y + konope.getHeight() / 2));
+                Point Boemo = konope.getLocationOnScreen();
+                System.out.println("JKOROS_GUI_READY " + (Boemo.x + konope.getWidth() / 2)
+                        + " " + (Boemo.y + konope.getHeight() / 2));
             });
             Lokišetša.setRepeats(false);
             Lokišetša.start();

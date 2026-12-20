@@ -16,7 +16,7 @@ public final class Workspace {
     private final JTextArea source = new JTextArea();
     private final JTextArea output = new JTextArea();
     private final JTextField path = new JTextField("source.java", 26);
-    private final JTextField name = new JTextField("source", 15);
+    private final JTextField ስሜት = new JTextField("source", 15);
     private final JTextField arguments = new JTextField(25);
     private final Properties messages = new Properties();
     private final Path directory = Paths.get(System.getProperty("user.home"), "workspace");
@@ -34,7 +34,7 @@ public final class Workspace {
         });
     }
 
-    private void error(Exception exception) {
+    private void ጌጋ(Exception exception) {
         append(label("error") + ": " + exception.toString() + "\n");
     }
 
@@ -48,17 +48,17 @@ public final class Workspace {
         try {
             source.setText(Files.readString(directory.resolve(path.getText()), StandardCharsets.UTF_8));
             source.setCaretPosition(0);
-        } catch (Exception exception) { error(exception); }
+        } catch (Exception exception) { ጌጋ(exception); }
     }
 
-    private boolean save() {
+    private boolean ተቅዪራት_ሕፈዞ() {
         try {
-            Path file = directory.resolve(path.getText()).normalize();
-            Files.createDirectories(file.getParent());
-            Files.writeString(file, source.getText(), StandardCharsets.UTF_8);
-            append(label("save") + ": " + file + "\n");
+            Path ፈይል = directory.resolve(path.getText()).normalize();
+            Files.createDirectories(ፈይል.getParent());
+            Files.writeString(ፈይል, source.getText(), StandardCharsets.UTF_8);
+            append(label("save") + ": " + ፈይል + "\n");
             return true;
-        } catch (Exception exception) { error(exception); return false; }
+        } catch (Exception exception) { ጌጋ(exception); return false; }
     }
 
     private int execute(List<String> command) throws Exception {
@@ -74,15 +74,15 @@ public final class Workspace {
     }
 
     private void compile(boolean run) {
-        if (!save()) return;
-        String file = directory.resolve(path.getText()).toString();
-        String className = name.getText().trim();
+        if (!ተቅዪራት_ሕፈዞ()) return;
+        String ፈይል = directory.resolve(path.getText()).toString();
+        String className = ስሜት.getText().trim();
         String text = arguments.getText();
         worker.submit(() -> {
             try {
                 Files.createDirectories(directory.resolve("classes"));
                 int result = execute(Arrays.asList("javac", "-encoding", "UTF-8", "-cp", "/opt/worldos/edition.jar",
-                        "-d", directory.resolve("classes").toString(), file));
+                        "-d", directory.resolve("classes").toString(), ፈይል));
                 if (run && result == 0) {
                     List<String> command = new ArrayList<>(Arrays.asList("java", "-cp", directory.resolve("classes")
                             + File.pathSeparator + "/opt/worldos/edition.jar", className));
@@ -92,7 +92,7 @@ public final class Workspace {
                     while (parser.nextToken() != StreamTokenizer.TT_EOF) command.add(parser.sval);
                     execute(command);
                 }
-            } catch (Exception exception) { error(exception); }
+            } catch (Exception exception) { ጌጋ(exception); }
         });
     }
 
@@ -107,10 +107,10 @@ public final class Workspace {
     private void terminal() {
         try { new ProcessBuilder("xterm", "-fa", "monospace", "-fs", "12", "-e", "/bin/sh")
                 .directory(directory.toFile()).start(); }
-        catch (Exception exception) { error(exception); }
+        catch (Exception exception) { ጌጋ(exception); }
     }
 
-    private void choose() {
+    private void ፋይል_ሕረ() {
         JFileChooser chooser = new JFileChooser(directory.toFile());
         if (chooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION) {
             path.setText(chooser.getSelectedFile().getAbsolutePath());
@@ -135,21 +135,21 @@ public final class Workspace {
         output.setFont(new Font("Monospaced", Font.PLAIN, 14));
         output.setEditable(false);
         JPanel panel = new JPanel(new GridLayout(0, 1));
-        JPanel file = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        file.add(new JLabel(label("file"))); file.add(path);
-        panel.add(file);
+        JPanel ፈይል = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        ፈይል.add(new JLabel(label("file"))); ፈይል.add(path);
+        panel.add(ፈይል);
         JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        button(toolbar, "open", () -> choose());
-        button(toolbar, "save", () -> save());
+        button(toolbar, "open", () -> ፋይል_ሕረ());
+        button(toolbar, "save", () -> ተቅዪራት_ሕፈዞ());
         button(toolbar, "compile", () -> compile(false));
         button(toolbar, "run", () -> compile(true));
         button(toolbar, "stop", () -> stop());
         button(toolbar, "terminal", () -> terminal());
         panel.add(toolbar);
-        JPanel settings = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        settings.add(new JLabel(label("class"))); settings.add(name);
-        settings.add(new JLabel(label("arguments"))); settings.add(arguments);
-        panel.add(settings);
+        JPanel ቃነዮት = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        ቃነዮት.add(new JLabel(label("class"))); ቃነዮት.add(ስሜት);
+        ቃነዮት.add(new JLabel(label("arguments"))); ቃነዮት.add(arguments);
+        panel.add(ቃነዮት);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(source), new JScrollPane(output));
         split.setResizeWeight(0.72);
         window.add(panel, BorderLayout.NORTH);

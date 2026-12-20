@@ -4,7 +4,7 @@ public final class نظام_ٹول {
     static int پتا_قدر;
     static boolean 같음(int اشاریہ, String لفظ_متن) { return 명령해석기.같음(اشاریہ, لفظ_متن); }
     static int 개수() { return 명령해석기.토큰수; }
-    static void ناکامی_قدر(String فائل_مینوں_پڑھو_eb81d7d9) { 명령해석기.결과=2; 단말.لکھو(فائل_مینوں_پڑھو_eb81d7d9); 단말.문자(10); }
+    static void ناکامی_قدر(String فائل_مینوں_پڑھو_eb81d7d9) { 명령해석기.نَتِیجَہ=2; 단말.لکھو(فائل_مینوں_پڑھو_eb81d7d9); 단말.문자(10); }
     static void نقص(int قدر) { 명령해석기.نقص(قدر); }
     static void 수항목(String ناں, int قدر) { 단말.لکھو(ناں); 단말.수(قدر); 단말.문자(10); }
     static int عدد_قدر(int اشاریہ, int 한도) {
@@ -46,8 +46,8 @@ public final class نظام_ٹول {
         int پتا=پتا_قدر;
         if(!주소읽기(چلاؤ+1)){ناکامی_قدر("Invalid IPv4 netmask");return;} int 가림=پتا_قدر;
         if(!주소읽기(چلاؤ+2)){ناکامی_قدر("Invalid IPv4 gateway");return;}
-        int 결과=보드.نیٹ_ورک_سیٹنگاں(0,پتا,가림,پتا_قدر);
-        if(결과<0) { نقص(결과); if(결과==-16)단말.لکھو("Close sockets and stop ftpd before changing address.\n"); }
+        int نَتِیجَہ=보드.نیٹ_ورک_سیٹنگاں(0,پتا,가림,پتا_قدر);
+        if(نَتِیجَہ<0) { نقص(نَتِیجَہ); if(نَتِیجَہ==-16)단말.لکھو("Close sockets and stop ftpd before changing address.\n"); }
         else { 단말.لکھو("IPv4 configuration applied (until reboot)\n"); نمایش_کرو_نیٹ_ورک_حالت(); }
     }
     static void نیٹ_ورک_حکم(boolean IP_پتا) {
@@ -107,7 +107,7 @@ public final class نظام_ٹول {
         }
         단말.수(보낸수);단말.لکھو(" transmitted, ");단말.수(받은수);단말.لکھو(" received, ");단말.수(보낸수==0?100:(보낸수-받은수)*100/보낸수);단말.لکھو("% packet loss\n");
         if(받은수>0){단말.لکھو("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/받은수);단말.문자('/');단말.수(최댓값);단말.لکھو(" ms\n");}
-        명령해석기.결과=계속?(받은수==0?1:0):130;
+        명령해석기.نَتِیجَہ=계속?(받은수==0?1:0):130;
     }
     static void نمایش_کرو_سرگرمی() { 단말.لکھو("up ");단말.수(보드.밀리초()/1000);단말.لکھو(" seconds\n"); }
     static void نمایش_کرو_میموری() {

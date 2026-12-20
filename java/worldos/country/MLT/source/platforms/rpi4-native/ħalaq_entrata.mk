@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) Għodod/개발꾸러미내보내기.py
 
-.PHONY: 모두 bena_sistema eżegwixxa_kmand 시험 통신 desktop_wera IMAGE_VALUE 개발꾸러미
+.PHONY: 모두 bena_sistema eżegwixxa_kmand 시험 komunikazzjoni desktop_wera IMAGE_VALUE 개발꾸러미
 모두: all
 bena_sistema: build
 eżegwixxa_kmand: run
 시험: test
-통신: network
+komunikazzjoni: network
 desktop_wera: desktop
 IMAGE_VALUE: image
 개발꾸러미: sdk

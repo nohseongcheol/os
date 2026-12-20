@@ -38,9 +38,9 @@ def Phumeza():
             # Only the extracted test copy is modified. The actual vendored source stays unchanged.
             번역기 = UMTHOMBO / 'vendor/tinycc/libtcc.c'
             isiqu_sombhalo = 번역기.read_text()
-            위치 = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
-            assert isiqu_sombhalo.count(위치) == 1
-            번역기.write_text(isiqu_sombhalo.replace(위치, 위치 + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
+            Indawo = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
+            assert isiqu_sombhalo.count(Indawo) == 1
+            번역기.write_text(isiqu_sombhalo.replace(Indawo, Indawo + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
             재연결('modified-tinycc.log', ['--tinycc', '--sdk', str(인수.sdk.resolve()),
                                          '--libassh-archive', 'build/relinked/libassh.a'])
             umfanekiso_ixabiso = UMTHOMBO / 'build/relinked/kernel8.img'

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""go_iawn_data raspi4b 부팅, UART 입력, 재실행, framebuffer 픽셀을 검사한다."""
+"""go_iawn_data raspi4b 부팅, UART mewnbwn, 재실행, framebuffer 픽셀을 검사한다."""
 import hashlib
 import json
 from pathlib import Path
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             cragen('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             lluniad_llwybr = 출력결과 / 'java-framebuffer'; lluniad_llwybr.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(prosiect_gwraidd / 'dist/jkoros-native-korean.jar'), '-d', str(lluniad_llwybr), str(prosiect_gwraidd / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(prosiect_gwraidd / 'dist/jkoros-native-korean.jar'), '-d', str(lluniad_llwybr), str(prosiect_gwraidd / '시험/Java/화면시험.java')])
             Upload_Ffeil('화면시험.class', (lluniad_llwybr / '화면시험.class').read_bytes())
-            cragen('java 화면시험', ['화면 clip gwrthod_VALUE', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            cragen('java 화면시험', ['Sgrin clip gwrthod_VALUE', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             cragen('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as cleient:
                 cleient.settimeout(10)

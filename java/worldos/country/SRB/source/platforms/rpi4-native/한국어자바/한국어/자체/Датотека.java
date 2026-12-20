@@ -9,9 +9,9 @@ public final class Датотека {
         try {
         FileInputStream ток_вриједност = new FileInputStream(Назив);
         try {
-            byte[] 임시 = new byte[16384]; int 수 = 0, вриједност;
-            while ((вриједност = ток_вриједност.read()) != -1) { if (수 == 임시.length) throw new У_И_изузетак("Датотека Величина 제한"); 임시[수++] = (byte)вриједност; }
-            byte[] ИСХОД = new byte[수]; System.arraycopy(임시, 0, ИСХОД, 0, 수); return ИСХОД;
+            byte[] 임시 = new byte[16384]; int број = 0, вриједност;
+            while ((вриједност = ток_вриједност.read()) != -1) { if (број == 임시.length) throw new У_И_изузетак("Датотека Величина 제한"); 임시[број++] = (byte)вриједност; }
+            byte[] ИСХОД = new byte[број]; System.arraycopy(임시, 0, ИСХОД, 0, број); return ИСХОД;
         } finally { ток_вриједност.close(); }
         } catch (java.io.IOException ГРЕШКА) { throw конвертовати_изузетак.У_И(ГРЕШКА); }
         catch (RuntimeException ГРЕШКА) { throw конвертовати_изузетак.Изврши_команда(ГРЕШКА); }

@@ -30,7 +30,7 @@ def ແລ່ນ():
     if ຫມວດ_ຄ່າ not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         ຕົວແຍກວິເຄາະ.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(ຂໍ້ພິສູດ_ການຈັດຄ່າຮອບວຽນ.arguments) > 7 or any(len(ສະຕຣິງ_ຂໍ້ມູນ.encode('utf-8')) > 255 or '\n' in ສະຕຣິງ_ຂໍ້ມູນ or '\r' in ສະຕຣິງ_ຂໍ້ມູນ for ສະຕຣິງ_ຂໍ້ມູນ in ຂໍ້ພິສູດ_ການຈັດຄ່າຮອບວຽນ.arguments):
-        ຕົວແຍກວິເຄາະ.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        ຕົວແຍກວິເຄາະ.error('인수는 ໃຫ່ຍສຸດ 7개, 각각 UTF-8 255바이트 이하입니다.')
     ຕົວເລືອກ = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if ຂໍ້ພິສູດ_ການຈັດຄ່າຮອບວຽນ.vnc: ຕົວເລືອກ += ['-vnc', ຂໍ້ພິສູດ_ການຈັດຄ່າຮອບວຽນ.vnc]
     ຂະ_ບວນ_ການ = subprocess.Popen(ຄໍາສັ່ງ_1f12b8e2() + ຕົວເລືອກ, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)

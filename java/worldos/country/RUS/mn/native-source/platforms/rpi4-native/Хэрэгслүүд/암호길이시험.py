@@ -14,8 +14,8 @@ from COSL배포 import товлосон_газар_нэр, сан
 
 
 def Ажиллуулах():
-    출력 = 기준 / 'build/verification/password-length'
-    출력.mkdir(parents=True, exist_ok=True)
+    Хариу = 기준 / 'build/verification/password-length'
+    Хариу.mkdir(parents=True, exist_ok=True)
     хувийн_тохиргоо = 기준 / 'build/remote/access.json'
     원래설정 = хувийн_тохиргоо.read_bytes()
     тайлан_утга_ddf2aaf3 = {'passed': False, 'checks': [], 'physical_board_tested': False}
@@ -64,9 +64,9 @@ def Ажиллуулах():
             for Нэр, бүрхүүл, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + Нэр, flush=True)
                 шалгах_Тохиргоо(бүрхүүл, 화면)
-                결과 = 출력 / Нэр
-                결과.mkdir(exist_ok=True)
-                with (결과 / 'build.log').open('wb') as бичих_мөр_6e8b375a:
+                дүн = Хариу / Нэр
+                дүн.mkdir(exist_ok=True)
+                with (дүн / 'build.log').open('wb') as бичих_мөр_6e8b375a:
                     목적들 = []
                     for 원본 in sorted((기준 / 'алсын_утга').glob('*.c')):
                         товлосон_газар_утга = 시험터 / (원본.stem + '.o')
@@ -82,10 +82,10 @@ def Ажиллуулах():
                          [алсын_багц if ЗАМ == 'remote/libremote.a' else 기준 / 'build' / ЗАМ for ЗАМ in сан] + ['--end-group'], бичих_мөр_6e8b375a)
                     Гүйцэтгэх_команд([os.environ.get('ARM64_OBJCOPY', 'aarch64-linux-gnu-objcopy'), '-O', 'binary',
                          시험터 / 'kernel.elf', 시험터 / 'kernel8.img'], бичих_мөр_6e8b375a)
-                with (결과 / 'remote-test.log').open('wb') as бичих_мөр_6e8b375a:
+                with (дүн / 'remote-test.log').open('wb') as бичих_мөр_6e8b375a:
                     Гүйцэтгэх_команд(['python3', 기준 / 'Хэрэгслүүд/원격접속시험.py', '--kernel', 시험터 / 'kernel8.img',
-                         '--access', Тохиргоо_файл, '--output', 결과], бичих_мөр_6e8b375a)
-                баталгаажуулах = json.loads((결과 / 'report.json').read_text())
+                         '--access', Тохиргоо_файл, '--output', дүн], бичих_мөр_6e8b375a)
+                баталгаажуулах = json.loads((дүн / 'report.json').read_text())
                 assert баталгаажуулах['passed']
                 тайлан_утга_ddf2aaf3['checks'].append(Нэр + ': actual OpenSSH authentication/exec and VNC authentication/framebuffer/input passed; wrong passwords rejected')
         тайлан_утга_ddf2aaf3['passed'] = True
@@ -94,7 +94,7 @@ def Ажиллуулах():
         if not тайлан_утга_ddf2aaf3['personal_settings_unchanged']:
             тайлан_утга_ddf2aaf3['passed'] = False
         тайлан_утга_ddf2aaf3['kernel_sha256'] = hashlib.sha256((기준 / 'build/kernel8.img').read_bytes()).hexdigest()
-        (출력 / 'report.json').write_text(json.dumps(тайлан_утга_ddf2aaf3, ensure_ascii=False, indent=2) + '\n')
+        (Хариу / 'report.json').write_text(json.dumps(тайлан_утга_ddf2aaf3, ensure_ascii=False, indent=2) + '\n')
     assert тайлан_утга_ddf2aaf3['personal_settings_unchanged'], 'Personal settings unexpectedly changed'
     print(json.dumps(тайлан_утга_ddf2aaf3, ensure_ascii=False, indent=2))
 

@@ -4,6 +4,6 @@ package 한국어.자체;
 /** 한국어로 bayyanarwa·던지기·잡기를 할 수 있는 TSARI_Ajiye_Kasa_aiki. */
 public class TSARI_Ajiye_Kasa_aiki extends java.lang.ArrayStoreException {
     public TSARI_Ajiye_Kasa_aiki() { super(); }
-    public TSARI_Ajiye_Kasa_aiki(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public TSARI_Ajiye_Kasa_aiki(String Kwatanci) { super(Kwatanci); }
+    public String Kwatanci() { return getMessage(); }
 }

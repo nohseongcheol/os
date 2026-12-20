@@ -20,16 +20,16 @@ class 실행오류(RuntimeError):
 
 def diragatsa_setlhalosataelo_Taelo(인수):
     환경 = dict(os.environ, LC_ALL='C')
-    결과 = subprocess.run([str(Boleng) for Boleng in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    botso = subprocess.run([str(Boleng) for Boleng in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                          env=환경, timeout=180)
-    Diteng_Boleng = 결과.stdout.decode('utf-8', 'replace')
-    if 결과.returncode:
+    Diteng_Boleng = botso.stdout.decode('utf-8', 'replace')
+    if botso.returncode:
         raise 실행오류('Taelo palelo_Boleng: ' + ' '.join(str(Boleng) for Boleng in 인수) + '\n' + Diteng_Boleng[-10000:])
     return Diteng_Boleng
 
 
 def nonofo_Boleng(Diteng_Boleng):
-    결과 = {}
+    botso = {}
     for Mola in Diteng_Boleng.splitlines():
         if '=' not in Mola:
             continue
@@ -43,16 +43,16 @@ def nonofo_Boleng(Diteng_Boleng):
                 if 끝 == len(Boleng): Boleng = 읽은값
             except ValueError:
                 raise 실행오류('VirtualBox nonofo_Boleng fometa_Boleng phoso: ' + Mola)
-        결과[leina] = Boleng
-    return 결과
+        botso[leina] = Boleng
+    return botso
 
 
 def 등록목록(Diteng_Boleng):
-    결과 = {}
+    botso = {}
     for Mola in Diteng_Boleng.splitlines():
         일치 = re.fullmatch(r'"(.*)" \{([0-9a-fA-F-]{36})\}', Mola)
-        if 일치: 결과[일치.group(2).lower()] = 일치.group(1)
-    return 결과
+        if 일치: botso[일치.group(2).lower()] = 일치.group(1)
+    return botso
 
 
 def 검사합(tsela):
@@ -74,12 +74,12 @@ class Tiriso_llae_ya_sediriso:
     def tsela(self, semphato_Boleng):
         if Path(semphato_Boleng).is_absolute() or '..' in Path(semphato_Boleng).parts:
             raise 실행오류('잘못된 관리 tsela: ' + str(semphato_Boleng))
-        결과 = self.보관
+        botso = self.보관
         for 부분 in ['.vbox'] + list(Path(semphato_Boleng).parts):
-            if 부분 == '.vbox': 결과 = self.보관
-            else: 결과 = 결과 / 부분
-            if 결과.is_symlink(): raise 실행오류('Golaganya 경로는 사용하지 않습니다: ' + str(결과))
-        return 결과
+            if 부분 == '.vbox': botso = self.보관
+            else: botso = botso / 부분
+            if botso.is_symlink(): raise 실행오류('Golaganya 경로는 사용하지 않습니다: ' + str(botso))
+        return botso
 
     def 읽기(self):
         tsela = self.tsela('state.json')
@@ -103,8 +103,8 @@ class Tiriso_llae_ya_sediriso:
         if kemo_Boleng['uuid'] not in 등록됨:
             raise 실행오류('관리 VM이 등록되어 있지 않습니다. 기존 .vbox/machines 안의 VM 등록을 복구하세요. 새 VM으로 덮어쓰지 않습니다.')
         msinfo32_exe = nonofo_Boleng(self.Taelo(['VBoxManage', 'showvminfo', kemo_Boleng['uuid'], '--machinereadable']))
-        위치 = Path(msinfo32_exe.get('CfgFile', '')).resolve()
-        if self.tsela('machines').resolve() not in 위치.parents or msinfo32_exe.get('UUID') != kemo_Boleng['uuid']:
+        felo = Path(msinfo32_exe.get('CfgFile', '')).resolve()
+        if self.tsela('machines').resolve() not in felo.parents or msinfo32_exe.get('UUID') != kemo_Boleng['uuid']:
             raise 실행오류('이 프로젝트의 VM Diseting tsela/UUID와 일치하지 않아 변경하지 않습니다.')
         표식 = self.Taelo(['VBoxManage', 'getextradata', kemo_Boleng['uuid'], 'JKOROS/Owner']).strip()
         if 표식 != 'Value: ' + kemo_Boleng['owner']:

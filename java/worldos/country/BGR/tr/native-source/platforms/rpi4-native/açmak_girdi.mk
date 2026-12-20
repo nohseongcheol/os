@@ -20,12 +20,12 @@ build:
 	$(PYTHON) araçlar/oluştur.py
 .PHONY: cosl-check cosl-dist test-relink
 cosl-check:
-	$(PYTHON) araçlar/COSL배포.py check
+	$(PYTHON) araçlar/COSLDağıtımı.py check
 cosl-dist: build
 	$(PYTHON) araçlar/açmak_RESİM.py --resolution $(RESOLUTION)
 test-relink:
-	$(PYTHON) araçlar/COSL배포.py bundle
-	$(PYTHON) araçlar/재연결시험.py
+	$(PYTHON) araçlar/COSLDağıtımı.py bundle
+	$(PYTHON) araçlar/YenidenBağlanmaSınaması.py
 desktop: build
 	$(PYTHON) araçlar/yürütmek_komut.py --desktop --resolution $(RESOLUTION) $(ARGS)
 test-shell: build
@@ -39,13 +39,13 @@ test-stream: build
 test-ftp: build
 	$(PYTHON) araçlar/test_FTP.py
 test-elf: build
-	$(PYTHON) araçlar/실행파일시험.py
+	$(PYTHON) araçlar/elfiSına.py
 test-examples: build
-	$(PYTHON) araçlar/예제시험.py
+	$(PYTHON) araçlar/örnekleriSına.py
 network: build
 	$(PYTHON) araçlar/yürütmek_komut.py --network --resolution $(RESOLUTION) $(ARGS)
 test-coding: build
-	$(PYTHON) araçlar/코딩시험.py
+	$(PYTHON) araçlar/kodlamayıSına.py
 test-desktop: build
 	$(PYTHON) araçlar/test_Masaüstü.py
 run: build
@@ -55,15 +55,15 @@ test-compiler:
 test-jvm: build
 	$(PYTHON) araçlar/test_Java_Sanal_Makinesi.py
 test: build test-compiler
-	$(PYTHON) araçlar/한글입력시험.py
+	$(PYTHON) araçlar/hangılGirdisiniSına.py
 	$(PYTHON) araçlar/test_kabuk.py
 	$(PYTHON) araçlar/test_Masaüstü.py
 	$(PYTHON) araçlar/test_Windows.py
 	$(PYTHON) araçlar/test_Swing.py
 	$(PYTHON) araçlar/test_akış.py
-	$(PYTHON) araçlar/코딩시험.py
+	$(PYTHON) araçlar/kodlamayıSına.py
 	$(PYTHON) araçlar/test_Java_Sanal_Makinesi.py
-	$(PYTHON) araçlar/부팅시험.py
+	$(PYTHON) araçlar/önyüklemeyiSına.py
 	$(PYTHON) araçlar/test_paket_iş.py
 	$(PYTHON) araçlar/çözme_test.py
 	$(PYTHON) araçlar/test_pencere_yeniden_boyutlandırma.py
@@ -73,8 +73,8 @@ image: build
 sdk: build
 	$(PYTHON) araçlar/dışarı_aktarmak_SDK.py
 
-.PHONY: 모두 oluştur yürütmek_komut sınamalar iletişim Masaüstü_Görünüm RESİM_değer geliştirme_seti
-모두: all
+.PHONY: tümünüDerle oluştur yürütmek_komut sınamalar iletişim Masaüstü_Görünüm RESİM_değer geliştirme_seti
+tümünüDerle: all
 oluştur: build
 yürütmek_komut: run
 sınamalar: test
@@ -85,12 +85,12 @@ geliştirme_seti: sdk
 
 .PHONY: test-boot test-remmina test-naming
 test-boot: build
-	$(PYTHON) araçlar/부팅시험.py
+	$(PYTHON) araçlar/önyüklemeyiSına.py
 test-remmina: build
-	$(PYTHON) araçlar/원격한글시험.py
+	$(PYTHON) araçlar/remminaSına.py
 test-naming:
-	$(PYTHON) araçlar/명명검사.py --C_Dil
-	$(PYTHON) araçlar/직접호출검사.py
+	$(PYTHON) araçlar/adlandırmayıDenetle.py --C_Dil
+	$(PYTHON) araçlar/doğrudanÇağrılarıDenetle.py
 	$(PYTHON) araçlar/kaynak_inceleme.py
 
 .PHONY: test-pip
@@ -107,7 +107,7 @@ test-resize: build
 
 .PHONY: test-redraw
 test-redraw: build
-	$(PYTHON) araçlar/화면갱신시험.py
+	$(PYTHON) araçlar/EkranYenilemeSınaması.py
 
 .PHONY: test-system
 test-system: build
@@ -115,7 +115,7 @@ test-system: build
 
 .PHONY: test-layers
 test-layers: build
-	$(PYTHON) araçlar/실행계층점검.py
+	$(PYTHON) araçlar/ÇalışmaZamanıDenetimleri.py
 
 .PHONY: clean
 clean:

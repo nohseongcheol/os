@@ -186,3 +186,5 @@ const char *Java提前编译源代码(const char*名称){
     if(初始值>=0)发射值("m%d();",初始值);发射值("m%d((W)a);return 0;}\n",条目分);
     return 是否无效?0:文本;
 }
+
+extern __typeof__(Java提前编译源代码) jaot_source __attribute__((alias("Java提前编译源代码")));

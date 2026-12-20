@@ -2,7 +2,7 @@
 /** COM1 직렬 출력과 VGA 80x25 문자 화면. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class SMS_Terminal {
     static int 칸 = 0;
-    static int 색 = 7;
+    static int kolore = 7;
 
     static void 준비() {
         gailu_balio.입출력바이트쓰기(0x3f9, 0);
@@ -24,7 +24,7 @@ public final class SMS_Terminal {
     static void ezabatu_sarrera() {
         for (int INDIZE = 0; INDIZE < 2000; INDIZE++) {
             gailu_balio.idatzi_Memoria(0xb8000 + INDIZE * 2, 32);
-            gailu_balio.idatzi_Memoria(0xb8001 + INDIZE * 2, 색);
+            gailu_balio.idatzi_Memoria(0xb8001 + INDIZE * 2, kolore);
         }
         칸 = 0;
         kurtsore_balio();
@@ -48,7 +48,7 @@ public final class SMS_Terminal {
             }
         } else {
             gailu_balio.idatzi_Memoria(0xb8000 + 칸 * 2, balio < 128 ? balio : '?');
-            gailu_balio.idatzi_Memoria(0xb8001 + 칸 * 2, 색);
+            gailu_balio.idatzi_Memoria(0xb8001 + 칸 * 2, kolore);
             칸++;
         }
         if (칸 >= 2000) {
@@ -56,7 +56,7 @@ public final class SMS_Terminal {
                 gailu_balio.idatzi_Memoria(0xb8000 + INDIZE, gailu_balio.기억읽기(0xb80a0 + INDIZE));
             for (int INDIZE = 1920; INDIZE < 2000; INDIZE++) {
                 gailu_balio.idatzi_Memoria(0xb8000 + INDIZE * 2, 32);
-                gailu_balio.idatzi_Memoria(0xb8001 + INDIZE * 2, 색);
+                gailu_balio.idatzi_Memoria(0xb8001 + INDIZE * 2, kolore);
             }
             칸 = 1920;
         }

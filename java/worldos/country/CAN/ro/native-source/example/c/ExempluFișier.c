@@ -8,6 +8,6 @@ int main(void) {
     char 읽은글[128]={0};int lungime_VALUE=파일자료읽기(Fișier,읽은글,sizeof(읽은글)-1);
     închide_Fișier(Fișier);
     if(lungime_VALUE!=sizeof(date)-1)return 4;
-    for(int 수=0;수<lungime_VALUE;수++)if(date[수]!=읽은글[수])return 5;
+    for(int număr=0;număr<lungime_VALUE;număr++)if(date[număr]!=읽은글[număr])return 5;
     return Rezultat(읽은글);
 }

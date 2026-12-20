@@ -38,5 +38,339 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "값": "قدر",
+      "도구": "اوزار",
+      "설명": "تفصیل",
+      "암호": "پاس_ورڈ",
+      "언어": "زبان",
+      "접두": "سابقے",
+      "파일명": "فائل_دا_ناں",
+      "판번호": "ورژن",
+      "단어": "لفظ",
+      "둘": "ݙو",
+      "하나": "ہک",
+      "test_낱말": "test_لفظ",
+      "test_언어": "test_زبان",
+      "계속": "جاری",
+      "길이": "لمباݨ",
+      "내려받기": "ڈاؤن_لوڈ",
+      "다음": "اڳلا",
+      "닫기": "بند_کرو",
+      "도움말": "مدد",
+      "뒤로": "پچھوں",
+      "설정": "ترتیباں",
+      "성공": "کامیابی",
+      "자바": "Java",
+      "저장": "محفوظ",
+      "지우기": "مٹاؤ",
+      "찾기": "ڳولو",
+      "취소": "منسوخ",
+      "크기": "سائز",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "قدر",
+      "mw/redirect-value"
+    ],
+    "계속": [
+      "جاری",
+      "commonvoice/skr/pages/contribute/common.ftl#continue"
+    ],
+    "길이": [
+      "لمباݨ",
+      "commonvoice/skr/pages/guidelines.ftl#adding-sentences-subheader-length"
+    ],
+    "내려받기": [
+      "ڈاؤن لوڈ",
+      "commonvoice/skr/pages/datasets.ftl#download"
+    ],
+    "다음": [
+      "اڳلا",
+      "commonvoice/skr/pages/demo.ftl#card-button-next"
+    ],
+    "단어": [
+      "لفظ",
+      "wikt-native/Saraiki",
+      {
+        "entry_language": "Saraiki",
+        "form": "لَفْظ",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "닫기": [
+      "بند کرو",
+      "commonvoice/skr/pages/common.ftl#close"
+    ],
+    "도구": [
+      "اوزار",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "مدد",
+      "commonvoice/skr/pages/common.ftl#help"
+    ],
+    "둘": [
+      "ݙو",
+      "wikt-native/Saraiki",
+      {
+        "entry_language": "Saraiki",
+        "form": "द्व",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "뒤로": [
+      "پچھوں",
+      "commonvoice/skr/pages/demo.ftl#card-button-back"
+    ],
+    "설명": [
+      "تفصیل",
+      "mw/listfiles_description"
+    ],
+    "설정": [
+      "ترتیباں",
+      "commonvoice/skr/pages/profile/info.ftl#settings"
+    ],
+    "성공": [
+      "کامیابی",
+      "commonvoice/skr/pages/contribute/common.ftl#success"
+    ],
+    "암호": [
+      "پاس ورڈ",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "زبان",
+      "mw/pagelang-language"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "محفوظ",
+      "commonvoice/skr/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "접두": [
+      "سابقے",
+      "mw/interwiki-prefix-label"
+    ],
+    "지우기": [
+      "مٹاؤ",
+      "commonvoice/skr/pages/common.ftl#delete"
+    ],
+    "찾기": [
+      "ڳولو",
+      "commonvoice/skr/pages/common.ftl#searchbox-default-aria-label"
+    ],
+    "취소": [
+      "منسوخ",
+      "commonvoice/skr/pages/common.ftl#cancel"
+    ],
+    "크기": [
+      "سائز",
+      "commonvoice/skr/pages/datasets.ftl#size"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "فائل دا ناں",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "ورژن",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "ہک",
+      "wikt-native/Saraiki",
+      {
+        "entry_language": "Saraiki",
+        "form": "एक",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/skr/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/skr/pages/contribute/common.ftl"
+    },
+    "commonvoice/skr/pages/guidelines.ftl#adding-sentences-subheader-length": {
+      "key": "adding-sentences-subheader-length",
+      "english": "Length",
+      "korean": "길이",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/skr/pages/guidelines.ftl"
+    },
+    "commonvoice/skr/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/skr/pages/datasets.ftl"
+    },
+    "commonvoice/skr/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/skr/pages/demo.ftl"
+    },
+    "wikt-native/Saraiki/لفظ": {
+      "url": "https://en.wiktionary.org/wiki/%D9%84%D9%81%D8%B8#Saraiki",
+      "language": "skr"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "commonvoice/skr/pages/common.ftl#close": {
+      "key": "close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/skr/pages/common.ftl"
+    },
+    "commonvoice/skr/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/skr/pages/common.ftl"
+    },
+    "wikt-native/Saraiki/ݙو": {
+      "url": "https://en.wiktionary.org/wiki/%DD%99%D9%88#Saraiki",
+      "language": "skr"
+    },
+    "commonvoice/skr/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/skr/pages/demo.ftl"
+    },
+    "commonvoice/skr/pages/profile/info.ftl#settings": {
+      "key": "settings",
+      "english": "Settings",
+      "korean": "설정",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/skr/pages/profile/info.ftl"
+    },
+    "commonvoice/skr/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/skr/pages/contribute/common.ftl"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/skr/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/skr/pages/profile/info.ftl"
+    },
+    "commonvoice/skr/pages/common.ftl#delete": {
+      "key": "delete",
+      "english": "Delete",
+      "korean": "삭제",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/skr/pages/common.ftl"
+    },
+    "commonvoice/skr/pages/common.ftl#searchbox-default-aria-label": {
+      "key": "searchbox-default-aria-label",
+      "english": "Search",
+      "korean": "검색",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/skr/pages/common.ftl"
+    },
+    "commonvoice/skr/pages/common.ftl#cancel": {
+      "key": "cancel",
+      "english": "Cancel",
+      "korean": "취소",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/skr/pages/common.ftl"
+    },
+    "commonvoice/skr/pages/datasets.ftl#size": {
+      "key": "size",
+      "english": "Size",
+      "korean": "크기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/skr/pages/datasets.ftl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt-native/Saraiki/ہک": {
+      "url": "https://en.wiktionary.org/wiki/%DB%81%DA%A9#Saraiki",
+      "language": "skr"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_لفظ",
+      "subject_role": "단어",
+      "attestation": [
+        "لفظ",
+        "wikt-native/Saraiki",
+        {
+          "entry_language": "Saraiki",
+          "form": "لَفْظ",
+          "language": "fa-cls",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "wikt-native/Saraiki/لفظ": {
+          "url": "https://en.wiktionary.org/wiki/%D9%84%D9%81%D8%B8#Saraiki",
+          "language": "skr"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_زبان",
+      "subject_role": "언어",
+      "attestation": [
+        "زبان",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

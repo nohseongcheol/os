@@ -73,10 +73,10 @@ class 통신다리:
     def 실행틀(자신, 꾸러미자료):
         자신.대기중[1] += struct.pack('!I', len(꾸러미자료)) + 꾸러미자료
 
-    def 전문추적(자신, 방향, 꾸러미자료):
+    def 전문추적(자신, طرف, 꾸러미자료):
         if not 자신.ڪيپچر or len(꾸러미자료)<20: return
         آف_سيٽ_قدر=(꾸러미자료[0]&15)*4
-        داخلا_قدر={'time':time.monotonic(),'direction':방향,'bytes':len(꾸러미자료),'protocol':꾸러미자료[9]}
+        داخلا_قدر={'time':time.monotonic(),'direction':طرف,'bytes':len(꾸러미자료),'protocol':꾸러미자료[9]}
         if 꾸러미자료[9]==6 and len(꾸러미자료)>=آف_سيٽ_قدر+20:
             원본자료,منزل_مقصود_ڪوائف_پتو,순서번호,확인번호,설정비트,دري=struct.unpack_from('!HHIIHH',꾸러미자료,آف_سيٽ_قدر)
             داخلا_قدر.update(source=원본자료,destination=منزل_مقصود_ڪوائف_پتو,seq=순서번호,ack=확인번호,flags=설정비트&255,window=دري,

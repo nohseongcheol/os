@@ -74,3 +74,11 @@ int invoquerÉcran(int objetPropriétaire,unsigned action,int valeurIdentificate
     if(affichéÉtait||estPrésenté(objetPropriétaire,valeurLargeurDemandé))terminalCarteMatérielle(3);return 0;
 }
 int texteÉcran(int objetPropriétaire,int valeurIdentificateur,const uint32_t *Données,unsigned nombreÉlémentsÉlémentListe){étatValeurComposantVisuel *valeurLargeurDemandé=valeurÉlément(objetPropriétaire,valeurIdentificateur);if(!valeurLargeurDemandé)return -9;if(nombreÉlémentsÉlémentListe>127)return -22;for(unsigned indiceOrdinal=0;indiceOrdinal<nombreÉlémentsÉlémentListe;indiceOrdinal++){unsigned encodageCaractère=Données[indiceOrdinal];if(encodageCaractère>0x10ffff||(encodageCaractère>=0xd800&&encodageCaractère<=0xdfff))return -22;}for(unsigned indiceOrdinal=0;indiceOrdinal<nombreÉlémentsÉlémentListe;indiceOrdinal++)valeurLargeurDemandé->texte[indiceOrdinal]=Données[indiceOrdinal];valeurLargeurDemandé->longueur=nombreÉlémentsÉlémentListe;if(estPrésenté(objetPropriétaire,valeurLargeurDemandé))terminalCarteMatérielle(3);return 0;}
+
+extern __typeof__(enfoncerÉcran) gui_key __attribute__((alias("enfoncerÉcran")));
+extern __typeof__(initialiserÉcran) gui_reset __attribute__((alias("initialiserÉcran")));
+extern __typeof__(invoquerÉcran) gui_call __attribute__((alias("invoquerÉcran")));
+extern __typeof__(pointeurÉcran) gui_pointer __attribute__((alias("pointeurÉcran")));
+extern __typeof__(texteÉcran) gui_text __attribute__((alias("texteÉcran")));
+extern __typeof__(visibleÉcran) gui_visible __attribute__((alias("visibleÉcran")));
+extern __typeof__(écranRedessiner) gui_redraw __attribute__((alias("écranRedessiner")));

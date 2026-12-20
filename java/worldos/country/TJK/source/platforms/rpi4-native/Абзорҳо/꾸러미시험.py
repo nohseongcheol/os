@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 자체 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 Дохилкунӣ·RAM 되돌림을 자체 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -69,7 +69,7 @@ def порча():
     실물기록 = json.loads((Захирагоҳ_масир/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Ном, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import аломати_вазнини_ҷамъ\n', '검증꾸러미/계산.py': 'def аломати_вазнини_ҷамъ(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'қимат=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         иттилоот = 시험휠(Ном, 파일들)
@@ -113,17 +113,17 @@ def порча():
     try:
         기다리기()
         иҷро_кардан_фармон('pip --help', 'MicroPython манбаъ_дарахт 설치기')
-        бор_кардан_Файлҳо('오류시험.py', (기준/'시험/파이썬/한국어오류시험.py').read_bytes())
+        бор_кардан_Файлҳо('오류시험.py', (기준/'시험/Python/한국어오류시험.py').read_bytes())
         иҷро_кардан_фармон('python 오류시험.py', '한국어 Файл 예외 тасдиқ_кардан')
         иҷро_кардан_фармон('pip install micropython-bisect==3.3.3 --port '+str(접속번호), 'насб_кардан_қимат 완료: micropython-bisect 3.3.3')
         иҷро_кардан_фармон('python -c \'from bisect import insort as 순서대로넣기; қимат=[1,5]; 순서대로넣기(қимат,3); print(қимат)\'', '[1, 3, 5]')
         иҷро_кардан_фармон('python -m pip list', 'micropython-bisect 3.3.3')
         иҷро_кардан_фармон('pip install micropython-bisect==3.3.3 --port '+str(접속번호), '이미 설치됨:')
         иҷро_кардан_фармон('pip install jkoros-fixture==1.0 --port '+str(접속번호), 'насб_кардан_қимат 완료: jkoros-fixture')
-        иҷро_кардан_фармон('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        иҷро_кардан_фармон('python -c \'from 검증꾸러미 import аломати_вазнини_ҷамъ; print(аломати_вазнини_ҷамъ(20,22))\'', '\n42\n')
         иҷро_кардан_фармон('pip install jkoros-syntax==1.0 --port '+str(접속번호), 'баста Хато:', 1)
         иҷро_кардан_фармон('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 Хато 보존")\'', '구문 Хато 보존')
-        бор_кардан_Файлҳо('공간시험.py', (기준/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        бор_кардан_Файлҳо('공간시험.py', (기준/'시험/Python/꾸러미공간시험.py').read_bytes())
         иҷро_кардан_фармон('python 공간시험.py '+str(접속번호), 'баста 공간 부족 되돌림 тасдиқ_кардан')
         иҷро_кардан_фармон('pip uninstall jkoros-fixture', 'тоза_кардан_ворида 완료: jkoros-fixture')
         иҷро_кардан_фармон('pip uninstall micropython-bisect', 'тоза_кардан_ворида 완료: micropython-bisect')

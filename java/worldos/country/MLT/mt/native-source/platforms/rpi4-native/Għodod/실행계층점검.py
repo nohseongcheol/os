@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOG_RECORD)
                 bagħat('java 창예제\n'.encode())
-                받기('GUI 예제 Ħejji: 창예제\r\n'.encode(), 처음)
+                받기('GUI eżempju Ħejji: 창예제\r\n'.encode(), 처음)
                 처음 = len(LOG_RECORD)
                 bagħat(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

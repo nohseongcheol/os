@@ -38,5 +38,118 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "सेटिंग्स",
+      "오류": "खराबी",
+      "파일": "फाइल",
+      "도구": "औजार",
+      "취소": "कैंसिल",
+      "파일명": "फाइलनाँव",
+      "값": "वैल्यू",
+      "글쇠판": "कीबोर्ड",
+      "바이트": "बाइट",
+      "색": "रंग",
+      "설명": "विवरण",
+      "이름": "नाँव",
+      "화소": "पिक्सेल",
+      "자바": "Java",
+      "파이썬": "पाइथन"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "वैल्यू",
+      "mw/redirect-value"
+    ],
+    "글쇠판": [
+      "कीबोर्ड",
+      "wd/Q250"
+    ],
+    "도구": [
+      "औजार",
+      "mw/toolbox"
+    ],
+    "바이트": [
+      "बाइट",
+      "wd/Q8799"
+    ],
+    "색": [
+      "रंग",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "विवरण",
+      "mw/listfiles_description"
+    ],
+    "이름": [
+      "नाँव",
+      "wd/Q82799"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "पाइथन",
+      "wd/Q28865"
+    ],
+    "화소": [
+      "पिक्सेल",
+      "wd/Q355198"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "wd/Q8799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q8799.json",
+      "revision": 2578747101
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q28865": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q28865.json",
+      "revision": 2579905709
+    },
+    "wd/Q355198": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q355198.json",
+      "revision": 2576862428
+    }
   }
 }

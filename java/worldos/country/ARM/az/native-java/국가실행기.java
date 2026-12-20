@@ -52,9 +52,9 @@ public final class 국가실행기 {
         }
     }
     static String heş_fayl(Path Cığır) throws Exception {
-        MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] verilənlər = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(Cığır)) { for (int uzunluq_VALUE; (uzunluq_VALUE = 입력.read(verilənlər)) >= 0;) 계산.update(verilənlər,0,uzunluq_VALUE); }
-        return heş_SMS(계산.digest());
+        MessageDigest haqq_hesab = MessageDigest.getInstance("SHA-256"); byte[] verilənlər = new byte[1024 * 1024];
+        try (InputStream giriş = Files.newInputStream(Cığır)) { for (int uzunluq_VALUE; (uzunluq_VALUE = giriş.read(verilənlər)) >= 0;) haqq_hesab.update(verilənlər,0,uzunluq_VALUE); }
+        return heş_SMS(haqq_hesab.digest());
     }
     static String heş_SMS(byte[] verilənlər) {
         StringBuilder Mətn = new StringBuilder(); for (byte VALUE : verilənlər) Mətn.append(String.format(Locale.ROOT,"%02x",VALUE & 255)); return Mətn.toString();
@@ -81,9 +81,9 @@ public final class 국가실행기 {
         int vəziyyət_VALUE = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",Arxiv_VALUE.toString(),"-C",təyinat_VALUE_a0fbc067.toString()).inheritIO().start().waitFor();
         if (vəziyyət_VALUE != 0) throw new IOException("의존성 Arxiv_VALUE burax_Yaddaş xəta_VALUE");
     }
-    static void 호출(Path 작업경로, Path Alətlər, List<String> 인수, Map<String,String> 환경) throws Exception {
+    static void 호출(Path 작업경로, Path Alətlər, List<String> 인수, Map<String,String> mühit) throws Exception {
         List<String> Əmr = new ArrayList<>(Arrays.asList("python3", Alətlər.toString())); Əmr.addAll(인수);
-        ProcessBuilder icra_etmək_əmr = new ProcessBuilder(Əmr).directory(작업경로.toFile()).inheritIO(); icra_etmək_əmr.environment().putAll(환경);
+        ProcessBuilder icra_etmək_əmr = new ProcessBuilder(Əmr).directory(작업경로.toFile()).inheritIO(); icra_etmək_əmr.environment().putAll(mühit);
         int vəziyyət_VALUE = icra_etmək_əmr.start().waitFor(); if (vəziyyət_VALUE != 0) throw new IOException("Alətlər xəta_VALUE: " + Alətlər + " (" + vəziyyət_VALUE + ")");
     }
     @SuppressWarnings("unchecked")
@@ -104,40 +104,40 @@ public final class 국가실행기 {
         if (!heş_fayl(Arxiv_VALUE).equals(기대해시)) throw new IOException("의존성 SHA-256 불일치");
         Path 표식 = mənbə_ağac.resolve(".vendor-sha256");
         if (!Files.isRegularFile(표식) || !Files.readString(표식).trim().equals(기대해시)) { çıxartmaq(Arxiv_VALUE, mənbə_ağac); Files.writeString(표식,기대해시 + "\n"); }
-        Map<String,String> 환경 = new HashMap<>(System.getenv());
+        Map<String,String> mühit = new HashMap<>(System.getenv());
         Path ipConfig = null;
-        if (환경.containsKey("IP_CONFIG")) ipConfig = Paths.get(환경.get("IP_CONFIG")).toAbsolutePath().normalize();
+        if (mühit.containsKey("IP_CONFIG")) ipConfig = Paths.get(mühit.get("IP_CONFIG")).toAbsolutePath().normalize();
         else for (Path parent = Project_kök; parent != null; parent = parent.getParent()) {
             if (Files.isRegularFile(parent.resolve("ip.conf"))) { ipConfig = parent.resolve("ip.conf"); break; }
         }
         if (ipConfig == null) ipConfig = mənbə_ağac.resolve("ip.conf");
         if (!Files.isRegularFile(ipConfig)) throw new IOException("Missing ip.conf: " + ipConfig);
-        환경.put("IP_CONFIG", ipConfig.toString());
-        if (Arrays.asList("run","desktop","test-system").contains(Gedişat) && !환경.containsKey("QEMU_AARCH64")) {
+        mühit.put("IP_CONFIG", ipConfig.toString());
+        if (Arrays.asList("run","desktop","test-system").contains(Gedişat) && !mühit.containsKey("QEMU_AARCH64")) {
             Path proqram_işəsalma = resurs_VALUE.resolve("host/qemu"), 실행기표식 = resurs_VALUE.resolve("host/.qemu-sha256");
             String işəsalma_heş = (String)Sazlama.get("qemu_sha256");
             if (!Files.isRegularFile(proqram_işəsalma) || !Files.isRegularFile(실행기표식) || !Files.readString(실행기표식).trim().equals(işəsalma_heş)) {
                 Path işəsalma_Arxiv = resurs_VALUE.resolve("qemu-host.tar.gz"); if (!heş_fayl(işəsalma_Arxiv).equals(işəsalma_heş)) throw new IOException("QEMU SHA-256 불일치");
                 çıxartmaq(işəsalma_Arxiv,resurs_VALUE.resolve("host")); Files.writeString(실행기표식,işəsalma_heş + "\n");
             }
-            환경.put("QEMU_AARCH64",proqram_işəsalma.toString());
+            mühit.put("QEMU_AARCH64",proqram_işəsalma.toString());
         }
-        MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
-        for (String Ad : 소유파일들) { 계산.update(Ad.getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(내부경로(mənbə_ağac,Ad))); }
-        계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
-        String mənbə_heş = heş_SMS(계산.digest()); Path 빌드표식 = nüvə_VALUE.resolve("build/worldos-source.sha256");
+        MessageDigest haqq_hesab = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
+        for (String Ad : 소유파일들) { haqq_hesab.update(Ad.getBytes(StandardCharsets.UTF_8)); haqq_hesab.update(Files.readAllBytes(내부경로(mənbə_ağac,Ad))); }
+        haqq_hesab.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); haqq_hesab.update(Files.readAllBytes(ipConfig));
+        String mənbə_heş = heş_SMS(haqq_hesab.digest()); Path 빌드표식 = nüvə_VALUE.resolve("build/worldos-source.sha256");
         if (Gedişat.equals("build") || !Files.isRegularFile(빌드표식) || !Files.readString(빌드표식).trim().equals(mənbə_heş)) {
-            호출(nüvə_VALUE,내부경로(nüvə_VALUE,(String)Sazlama.get("builder")),Collections.emptyList(),환경);
+            호출(nüvə_VALUE,내부경로(nüvə_VALUE,(String)Sazlama.get("builder")),Collections.emptyList(),mühit);
             Files.writeString(빌드표식,mənbə_heş + "\n");
         }
         List<String> 추가인수 = new ArrayList<>(Arrays.asList(인수).subList(1,인수.length));
         if (Gedişat.equals("run") || Gedişat.equals("desktop")) {
             if (Gedişat.equals("desktop")) 추가인수.add(0,"--desktop");
-            호출(nüvə_VALUE,내부경로(nüvə_VALUE,(String)Sazlama.get("runner")),추가인수,환경);
-        } else if (Gedişat.equals("image")) 호출(nüvə_VALUE,내부경로(nüvə_VALUE,(String)Sazlama.get("image_builder")),추가인수,환경);
+            호출(nüvə_VALUE,내부경로(nüvə_VALUE,(String)Sazlama.get("runner")),추가인수,mühit);
+        } else if (Gedişat.equals("image")) 호출(nüvə_VALUE,내부경로(nüvə_VALUE,(String)Sazlama.get("image_builder")),추가인수,mühit);
         else if (Gedişat.equals("test-system")) {
             추가인수.add(0,Project_kök.toString()); 추가인수.add(0,"--edition");
-            호출(nüvə_VALUE,내부경로(nüvə_VALUE,(String)Sazlama.get("system_tester")),추가인수,환경);
+            호출(nüvə_VALUE,내부경로(nüvə_VALUE,(String)Sazlama.get("system_tester")),추가인수,mühit);
         }
     }
 }

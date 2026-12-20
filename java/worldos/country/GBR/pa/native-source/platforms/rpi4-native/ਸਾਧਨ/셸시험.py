@@ -72,11 +72,11 @@ def ਚਲਾਓ_2():
             ਸ਼ੈਲ('echo recovered | wc -c','10\n')
             ਸ਼ੈਲ("python -c 'import jkoros; print(jkoros.read("+'"/작업/ਐਪਲੀਕੇਸ਼_f5044b9b.txt"'+"))'",'456','exit 0')
             ਸ਼ੈਲ('cd /; javac Hello.java','Compiled:','exit 0')
-            ਸ਼ੈਲ('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in ਫਾਇਲ('/작업/자바.txt')
+            ਸ਼ੈਲ('java Hello > /작업/ਜਾਵਾ_ਪ੍ਰੋਗਰਾਮਿੰਗ_ਭਾਸ਼ਾ.txt'); assert '안녕하세요'.encode() in ਫਾਇਲ('/작업/ਜਾਵਾ_ਪ੍ਰੋਗਰਾਮਿੰਗ_ਭਾਸ਼ਾ.txt')
             ਸ਼ੈਲ('cd 작업; echo "echo script > 실행결과" > ਕਮਾਂਡ.sh; echo "false || echo recovered >> 실행결과" >> ਕਮਾਂਡ.sh; sh ਕਮਾਂਡ.sh')
             assert ਫਾਇਲ('실행결과')==b'script\nrecovered\n'
             ਸ਼ੈਲ('rm 실행결과; echo "exit 7" > ਨਿਕਾਸ_ਐਪਲੀਕੇਸ਼.sh; sh ਨਿਕਾਸ_ਐਪਲੀਕੇਸ਼.sh; echo $?','7\n')
-            ਸ਼ੈਲ('rm ਨਿਕਾਸ_ਐਪਲੀਕੇਸ਼.sh ਕਮਾਂਡ.sh ਐਪਲੀਕੇਸ਼_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            ਸ਼ੈਲ('rm ਨਿਕਾਸ_ਐਪਲੀਕੇਸ਼.sh ਕਮਾਂਡ.sh ਐਪਲੀਕੇਸ਼_f5044b9b.txt ਜਾਵਾ_ਪ੍ਰੋਗਰਾਮਿੰਗ_ਭਾਸ਼ਾ.txt 인사.txt; cd /; rmdir 작업')
             ਮਾਨਤਾ_ਵਿਵਰਨ['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             ਸ਼ੈਲ('echo history-proof','history-proof')
             ਮਾਪ=ਈਮੇਲ(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert ਮਾਪ.count('history-proof')>=2, ਮਾਪ

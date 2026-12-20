@@ -34,7 +34,7 @@ def Жүргүзүү():
             기다리기(b'jkoros-native> ',0)
             сырты('terminal');тутка_окуя(.3)
             сырты('mkdir first; cd first; export NAME=one')
-            жөнөтүү('vi 첫째.py\n'.encode(),b'NORMAL')
+            жөнөтүү('vi биринчи.py\n'.encode(),b'NORMAL')
             жөнөтүү('i값 = 21\nprint(маани * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             аяктоо_Жылбышуу=time.monotonic()+3
@@ -42,22 +42,22 @@ def Жүргүзүү():
             жөнөтүү(тез_чакыргыч_маани(1),b'TERMINAL FOCUS 2');тутка_окуя(.2)
             assert b'/\r\n' in сырты('pwd')
             сырты('export NAME=two')
-            жөнөтүү('vi 둘째.txt\n'.encode(),b'NORMAL')
+            жөнөтүү('vi экинчи.txt\n'.encode(),b'NORMAL')
             жөнөтүү('i두 번째 терезе\n'.encode(),b'INSERT')
             жөнөтүү(баскылоо_баскыч(180,12),b'TERMINAL FOCUS 1');тутка_окуя(.2)
             буйрук_режим();жөнөтүү(b':wq\r')
             assert b'one:/first' in сырты('echo "$NAME:$PWD"')
-            assert 'маани = 21\r\nprint(маани * 2)'.encode() in сырты('cat 첫째.py')
-            결과=сырты('python 첫째.py');assert b'42\r\n' in 결과,결과
+            assert 'маани = 21\r\nprint(маани * 2)'.encode() in сырты('cat биринчи.py')
+            натыйжа=сырты('python биринчи.py');assert b'42\r\n' in натыйжа,натыйжа
             # Close the first shell with its actual title-bar X; second editor resumes.
             жөнөтүү(баскылоо_баскыч(560,63),b'TERMINAL FOCUS 2');тутка_окуя(.2)
             буйрук_режим();жөнөтүү(b':wq\r')
             assert b'two:/' in сырты('echo "$NAME:$PWD"')
-            assert '두 번째 терезе'.encode() in сырты('cat 둘째.txt')
+            assert '두 번째 терезе'.encode() in сырты('cat экинчи.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            жөнөтүү('vi 둘째.txt\n'.encode(),b'NORMAL');жөнөтүү(b'xu',b'NORMAL')
+            жөнөтүү('vi экинчи.txt\n'.encode(),b'NORMAL');жөнөтүү(b'xu',b'NORMAL')
             жөнөтүү(b'iX',b'INSERT');буйрук_режим();жөнөтүү(b':q\r',b'Unsaved')
-            жөнөтүү(b':q!\r');assert '두 번째 терезе'.encode() in сырты('cat 둘째.txt')
+            жөнөтүү(b':q!\r');assert '두 번째 терезе'.encode() in сырты('cat экинчи.txt')
             жөнөтүү(тез_чакыргыч_маани(1),b'TERMINAL FOCUS 1');тутка_окуя(.2)
             жөнөтүү(тез_чакыргыч_маани(1),b'TERMINAL FOCUS 3');тутка_окуя(.2)
             жөнөтүү(тез_чакыргыч_маани(1),b'TERMINAL FOCUS 4');тутка_окуя(.2)

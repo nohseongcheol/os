@@ -137,14 +137,14 @@ public final class 통신망 {
     }
     static int yiylaade_ñiiɓirde(int ñiiɓirde) {
         if (ñiiɓirde == 0 || ñiiɓirde == -1 || (ñiiɓirde >>> 28) >= 14 || (ñiiɓirde >>> 24) == 127 || ñiiɓirde == 내주소) return -101;
-        int 다음 = (ñiiɓirde & 망경계) == (내주소 & 망경계) ? ñiiɓirde : 관문;
-        if (다음 == 찾은주소) return 0;
-        찾을주소 = 다음;
+        int Yeeso = (ñiiɓirde & 망경계) == (내주소 & 망경계) ? ñiiɓirde : 관문;
+        if (Yeeso == 찾은주소) return 0;
+        찾을주소 = Yeeso;
         int huutoraade = kaɓirgal_njaru.밀리초(), 다음요청 = huutoraade;
         while (kaɓirgal_njaru.밀리초() - huutoraade < 1000) {
-            if (kaɓirgal_njaru.밀리초() - 다음요청 >= 0) { 주소요청(다음); 다음요청 += 300; }
+            if (kaɓirgal_njaru.밀리초() - 다음요청 >= 0) { 주소요청(Yeeso); 다음요청 += 300; }
             ƴeewtaade();
-            if (찾은주소 == 다음) return 0;
+            if (찾은주소 == Yeeso) return 0;
             kaɓirgal_njaru.잠시양보();
         }
         return -110;

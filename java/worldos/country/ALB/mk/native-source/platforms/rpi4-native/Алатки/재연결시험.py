@@ -16,8 +16,8 @@ def Изврши_2():
     анализатор_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     анализатор_48ee4b1b.add_argument('--sdk', type=Path, default=Project_корен.parent / 'rpi4/build/rootfs')
     Аргументи = анализатор_48ee4b1b.parse_args()
-    출력 = Project_корен / 'build/verification/cosl-relink'
-    출력.mkdir(parents=True, exist_ok=True)
+    излезен_податок = Project_корен / 'build/verification/cosl-relink'
+    излезен_податок.mkdir(parents=True, exist_ok=True)
     извештај_VALUE = {'passed': False, 'physical_board_tested': False, 'checks': [],
           'kernel_sha256': hashlib.sha256((Project_корен / 'build/kernel8.img').read_bytes()).hexdigest()}
     try:
@@ -30,7 +30,7 @@ def Изврши_2():
                 Група_VALUE.extractall(str(ПАТЕКА))
             ИЗВОР = ПАТЕКА / 'jkoros-native-relink'
             def 재연결(Име, 인수들):
-                with (출력 / Име).open('wb') as LOG_ред:
+                with (излезен_податок / Име).open('wb') as LOG_ред:
                     subprocess.run(['python3', 'relink.py'] + 인수들, cwd=str(ИЗВОР),
                                    stdout=LOG_ред, stderr=subprocess.STDOUT, check=True, timeout=180)
             재연결('original.log', ['--verify'])
@@ -90,11 +90,11 @@ def Изврши_2():
                     except subprocess.TimeoutExpired:
                         Процес_VALUE.kill()
                         Процес_VALUE.wait()
-                (출력 / 'guest.log').write_bytes(LOG_ред)
+                (излезен_податок / 'guest.log').write_bytes(LOG_ред)
         извештај_VALUE['passed'] = True
         print(json.dumps(извештај_VALUE, ensure_ascii=False, indent=2))
     finally:
-        (출력 / 'report.json').write_text(json.dumps(извештај_VALUE, ensure_ascii=False, indent=2) + '\n')
+        (излезен_податок / 'report.json').write_text(json.dumps(извештај_VALUE, ensure_ascii=False, indent=2) + '\n')
 
 
 if __name__ == '__main__':

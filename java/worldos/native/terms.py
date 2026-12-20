@@ -143,6 +143,8 @@ def names(language, include_snapshot=True):
     dictionaries=frozen_json('naming/terms.json')
     code={'zh_Hans':'zh'}.get(language,language)
     terms=dictionaries.get(code,dictionaries.get(code.split('_')[0],{}))
+    # The hosted workbench and the standalone kernel have different roles and callers.
+    terms = {key: row.get('native_source_term', row) for key, row in terms.items()}
     result={key:terms[concept]['identifier'] for key,concept in CONCEPTS.items() if concept in terms and terms[concept]['status']!='untranslated'}
     # Reuse whole-role proposals from the existing Go edition, never its
     # mechanically split identifier word dictionary (e.g. an unrelated "a").
@@ -182,6 +184,15 @@ def names(language, include_snapshot=True):
     snapshot = 'native/inputs/localized-roles/' + language + '.json'
     if include_snapshot and (ROOT / snapshot).is_file():
         result.update(frozen_json(snapshot)['names'])
+    from country_naming import extension_roles
+    result.update(extension_roles().get(language, {}))
+    from residual_names import dictionary_identifier, functional_corrections, proposals
+    for original, value in proposals(language).items():
+        if value not in RESERVED:
+            result.setdefault(original, value)
+    for role,(former,accurate) in functional_corrections(language).items():
+        if result.get(role) in (former, dictionary_identifier(language,former), accurate, None):
+            result[role]=accurate
     # Prevent global name merging; an uncertain second synonym stays unchanged.
     seen=set(); unique={}
     for old,new in result.items():
@@ -190,4 +201,11 @@ def names(language, include_snapshot=True):
         new=unicodedata.normalize('NFKC',new)
         if new in seen or new in {'char','class','int','double','float','long','short','byte','void','auto','default','switch','do','if','else','try','except','self','null','true','false'}:continue
         if new.isidentifier():unique[old]=new;seen.add(new)
+    # A pre-existing candidate can be rejected because another role already
+    # uses it. Keep the independently attested whole-role alternative available.
+    for old, candidate in proposals(language).items():
+        new = unicodedata.normalize('NFKC', candidate)
+        if old not in unique and new not in seen and new not in RESERVED and new.isidentifier():
+            unique[old] = new
+            seen.add(new)
     return unique

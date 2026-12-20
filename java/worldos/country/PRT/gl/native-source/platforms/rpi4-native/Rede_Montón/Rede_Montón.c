@@ -26,7 +26,7 @@ static unsigned char 송신자료[32768];
 static unsigned 송신앞자리, 송신개수;
 static uint32_t 받은전문수, 보낸전문수, RECIBIDO_byte_CONTAR, 보낸바이트수, 버린전문수;
 typedef struct {
-    int TIPO_Categoría, 수신창구, Tecnoloxía_da_información_TI_pendente, 연결됨, Ficheiro_finalizar, ERRO;
+    int TIPO_Categoría, 수신창구, Tecnoloxía_da_información_TI_pendente, Conectado, Ficheiro_finalizar, ERRO;
     struct tcp_pcb *conexión_control;
     struct udp_pcb *전문제어;
     unsigned frontal_introdución, introdución_CONTAR;
@@ -86,13 +86,13 @@ static err_t 수신됨(void *부가인수, struct tcp_pcb *transmisión_control_
 }
 static void 실패여부(void *부가인수, err_t ERRO) { 통신끝점 *cadea_datos = 부가인수; cadea_datos->conexión_control = 0; cadea_datos->ERRO = número_de_erro(ERRO); }
 static void 되부름목록(통신끝점 *cadea_datos) { tcp_arg(cadea_datos->conexión_control, cadea_datos); tcp_recv(cadea_datos->conexión_control, 수신됨); tcp_err(cadea_datos->conexión_control, 실패여부); }
-static err_t 연결됨(void *부가인수, struct tcp_pcb *transmisión_control_bloquear, err_t ERRO) {
-    통신끝점 *cadea_datos = 부가인수; (void)transmisión_control_bloquear; if (ERRO) cadea_datos->ERRO = número_de_erro(ERRO); else cadea_datos->연결됨 = 1; return ERR_OK;
+static err_t Conectado(void *부가인수, struct tcp_pcb *transmisión_control_bloquear, err_t ERRO) {
+    통신끝점 *cadea_datos = 부가인수; (void)transmisión_control_bloquear; if (ERRO) cadea_datos->ERRO = número_de_erro(ERRO); else cadea_datos->Conectado = 1; return ERR_OK;
 }
 static err_t 연결받음(void *부가인수, struct tcp_pcb *transmisión_control_bloquear, err_t ERRO) {
     통신끝점 *부모항목 = 부가인수; if (ERRO) return ERRO;
     int Ficheiro_agarradoira = 예약하기(1); if (Ficheiro_agarradoira < 0) return ERR_MEM;
-    통신끝점 *cadea_datos = &통신끝점들[Ficheiro_agarradoira]; cadea_datos->conexión_control = transmisión_control_bloquear; cadea_datos->연결됨 = 1; cadea_datos->Tecnoloxía_da_información_TI_pendente = (int)(부모항목 - 통신끝점들);
+    통신끝점 *cadea_datos = &통신끝점들[Ficheiro_agarradoira]; cadea_datos->conexión_control = transmisión_control_bloquear; cadea_datos->Conectado = 1; cadea_datos->Tecnoloxía_da_información_TI_pendente = (int)(부모항목 - 통신끝점들);
     cadea_datos->punto_ENDEREZO = lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(&transmisión_control_bloquear->remote_ip))); cadea_datos->상대창구번호 = transmisión_control_bloquear->remote_port;
     되부름목록(cadea_datos); return ERR_OK;
 }
@@ -131,12 +131,12 @@ int 연결기다리기(int Ficheiro_agarradoira) {
 int 망연결하기(int Ficheiro_agarradoira, uint32_t ENDEREZO, unsigned número_do_porto) {
     통신끝점 *cadea_datos = obter_VALOR(Ficheiro_agarradoira); if (!cadea_datos || cadea_datos->TIPO_Categoría != 1) return -9;
     if (cadea_datos->ERRO) return cadea_datos->ERRO;
-    if (cadea_datos->연결됨) return 0;
+    if (cadea_datos->Conectado) return 0;
     if (cadea_datos->상대창구번호) return -115;
     if (!número_do_porto || número_do_porto > 65535 || !ENDEREZO) return -22;
     ip_addr_t enderezo_de_internet; ip_addr_set_ip4_u32(&enderezo_de_internet, lwip_htonl(ENDEREZO));
     cadea_datos->punto_ENDEREZO = ENDEREZO; cadea_datos->상대창구번호 = número_do_porto;
-    err_t 보조항목 = tcp_connect(cadea_datos->conexión_control, &enderezo_de_internet, número_do_porto, 연결됨); return 보조항목 ? número_de_erro(보조항목) : -115;
+    err_t 보조항목 = tcp_connect(cadea_datos->conexión_control, &enderezo_de_internet, número_do_porto, Conectado); return 보조항목 ? número_de_erro(보조항목) : -115;
 }
 int 망연결받기(int Ficheiro_agarradoira) {
     통신끝점 *cadea_datos = obter_VALOR(Ficheiro_agarradoira); if (!cadea_datos || !cadea_datos->수신창구) return -22;
@@ -152,7 +152,7 @@ int 통신읽기(int Ficheiro_agarradoira, void *datos, unsigned elemento_CONTAR
 }
 int 통신쓰기(int Ficheiro_agarradoira, const void *datos, unsigned elemento_CONTAR) {
     통신끝점 *cadea_datos = obter_VALOR(Ficheiro_agarradoira); if (!cadea_datos || cadea_datos->TIPO_Categoría != 1) return -9;
-    if (cadea_datos->ERRO) return cadea_datos->ERRO; if (!cadea_datos->conexión_control || !cadea_datos->연결됨) return -107;
+    if (cadea_datos->ERRO) return cadea_datos->ERRO; if (!cadea_datos->conexión_control || !cadea_datos->Conectado) return -107;
     if (!elemento_CONTAR) return 0; if (elemento_CONTAR > tcp_sndbuf(cadea_datos->conexión_control)) elemento_CONTAR = tcp_sndbuf(cadea_datos->conexión_control);
     if (!elemento_CONTAR) return -11; if (elemento_CONTAR > 1024) elemento_CONTAR = 1024;
     err_t 보조항목 = tcp_write(cadea_datos->conexión_control, datos, elemento_CONTAR, TCP_WRITE_FLAG_COPY); if (보조항목) return número_de_erro(보조항목);
@@ -233,7 +233,7 @@ uint32_t 망상태읽기(unsigned introdución_VALOR, unsigned ÍNDICE) {
     if (introdución_VALOR == 11) return Rede_número_do_porto(ÍNDICE);
     if (introdución_VALOR == 12) return finalizar_p->punto_ENDEREZO;
     if (introdución_VALOR == 13) return finalizar_p->상대창구번호;
-    if (introdución_VALOR == 14) return finalizar_p->수신창구 ? 1 : finalizar_p->Ficheiro_finalizar ? 3 : finalizar_p->ERRO ? 4 : finalizar_p->연결됨 ? 2 : 0;
+    if (introdución_VALOR == 14) return finalizar_p->수신창구 ? 1 : finalizar_p->Ficheiro_finalizar ? 3 : finalizar_p->ERRO ? 4 : finalizar_p->Conectado ? 2 : 0;
     if (introdución_VALOR == 15) return finalizar_p->introdución_CONTAR;
     if (introdución_VALOR == 16) {
         const ip_addr_t *ENDEREZO = finalizar_p->TIPO_Categoría == 1 && finalizar_p->conexión_control ? &finalizar_p->conexión_control->local_ip :
@@ -309,3 +309,20 @@ int 응답시험읽기(unsigned introdución_VALOR) {
     통신망살피기();
     return introdución_VALOR == 0 ? resposta_Estado : introdución_VALOR == 1 ? (int)resposta_hora : introdución_VALOR == 2 ? (int)resposta_SECUENCIA : -22;
 }
+
+extern __typeof__(Rede_número_do_porto) net_port __attribute__((alias("Rede_número_do_porto")));
+extern __typeof__(peche_Rede) net_close __attribute__((alias("peche_Rede")));
+extern __typeof__(punto_número_do_porto) net_peer_port __attribute__((alias("punto_número_do_porto")));
+extern __typeof__(망연결받기) net_accept __attribute__((alias("망연결받기")));
+extern __typeof__(망연결하기) net_connect __attribute__((alias("망연결하기")));
+extern __typeof__(망주소묶기) net_bind __attribute__((alias("망주소묶기")));
+extern __typeof__(상대통신주소) net_peer_address __attribute__((alias("상대통신주소")));
+extern __typeof__(연결기다리기) net_listen __attribute__((alias("연결기다리기")));
+extern __typeof__(전문받기) net_recvfrom __attribute__((alias("전문받기")));
+extern __typeof__(전문보내기) net_sendto __attribute__((alias("전문보내기")));
+extern __typeof__(통신끝점만들기) net_socket __attribute__((alias("통신끝점만들기")));
+extern __typeof__(통신망살피기) network_poll __attribute__((alias("통신망살피기")));
+extern __typeof__(통신망준비) network_init __attribute__((alias("통신망준비")));
+extern __typeof__(통신쓰기) net_write __attribute__((alias("통신쓰기")));
+extern __typeof__(통신읽기) net_read __attribute__((alias("통신읽기")));
+extern __typeof__(통신주소재사용) net_reuse __attribute__((alias("통신주소재사용")));

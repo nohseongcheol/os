@@ -94,3 +94,7 @@ int mởJAR(const char *tênMụcTệp) {
     int kếtQuả=dữLiệuThuộcTính(luậnLýHọc,sứcChứaĐãDùng,&cóTồnTạiĐiểmMục);if(kếtQuả)return kếtQuả;
     return cóTồnTạiĐiểmMục?0:-8;
 }
+
+extern __typeof__(chínhJAR) jar_main __attribute__((alias("chínhJAR")));
+extern __typeof__(mởJAR) jar_open __attribute__((alias("mởJAR")));
+extern __typeof__(đọcJAR) jar_read __attribute__((alias("đọcJAR")));

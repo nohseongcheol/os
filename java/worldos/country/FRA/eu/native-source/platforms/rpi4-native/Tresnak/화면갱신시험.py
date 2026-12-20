@@ -23,12 +23,12 @@ def Exekutatu_2():
             'jdraw_count_low': '기록아래얻기', 'jdraw_count_high': '기록위얻기', 'jdraw_clip': 'klip',
             'jdraw_clip_value': 'klip_balio', 'jdraw_begin': 'Exekutatu_2', 'jdraw_end': 'Amaitu',
             'jdraw_pixel': 'pixel', 'jdraw_rectangle': '사각그림', 'jdraw_pointer': 'erakusle'}
-        번역명령 = ['sh', str(Project_erro.parents[1]/'compiler/미리번역.sh'), '--entry', '화면합성.너비얻기', '-o', str(helburu_balio_a0fbc067/'그림.c')]
+        번역명령 = ['sh', str(Project_erro.parents[1]/'compiler/미리번역.sh'), '--entry', '화면합성.너비얻기', '-o', str(helburu_balio_a0fbc067/'Marrazkia.c')]
         for Konektatu, FUNTZIOA_balio in esportatu_taula.items(): 번역명령.extend(['--export', Konektatu+'=화면합성.'+FUNTZIOA_balio])
         subprocess.check_call(번역명령+[str(Bide_izena) for Bide_izena in sorted(Gela_bide_izen.glob('*.class'))])
         Komandoa = ['clang', '-std=c11', '-O2', '-Wall', '-Wextra', '-Werror'] + iturburu_Fitxategiak
-        그림목적 = helburu_balio_a0fbc067/'그림.o'
-        subprocess.check_call(['clang', '-std=c11', '-O2', '-c', str(helburu_balio_a0fbc067/'그림.c'), '-o', str(그림목적)])
+        그림목적 = helburu_balio_a0fbc067/'Marrazkia.o'
+        subprocess.check_call(['clang', '-std=c11', '-O2', '-c', str(helburu_balio_a0fbc067/'Marrazkia.c'), '-o', str(그림목적)])
         subprocess.check_call(Komandoa+[str(그림목적), 'build/terminal-font.S', '-o', str(helburu_balio_a0fbc067/'화면갱신시험')], cwd=str(Project_erro))
         EMAITZA = subprocess.check_output([str(helburu_balio_a0fbc067/'화면갱신시험')], timeout=30).decode()
         (helburu_balio_a0fbc067/'baliozkotu.log').write_text(EMAITZA)

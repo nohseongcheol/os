@@ -39,7 +39,7 @@ def эшләтү():
                'jfs_path_byte': 'Хәтер_Файллар.юл_байт', 'jfs_open': 'Хәтер_Файллар.ачу',
                'jfs_read': 'Хәтер_Файллар.읽기', 'jfs_write': 'Хәтер_Файллар.язу',
                'jfs_seek': 'Хәтер_Файллар.эзләү_урнаштыру', 'jfs_close': 'Хәтер_Файллар.Yap',
-               'jfs_size': 'Хәтер_Файллар.үлчәмен_үзгәртү', 'jfs_unlink': 'Хәтер_Файллар.지우기',
+               'jfs_size': 'Хәтер_Файллар.үлчәмен_үзгәртү', 'jfs_unlink': 'Хәтер_Файллар.Бетерү',
                'jfs_truncate': 'Хәтер_Файллар.җыелма_озынлык'}
     экспортлау_таблица.update({'jfs_entry_count': 'Хәтер_Файллар.파일한도', 'jfs_entry_length': 'Хәтер_Файллар.공개이름길이', 'jfs_entry_byte': 'Хәтер_Файллар.공개이름바이트', 'jfs_entry_size': 'Хәтер_Файллар.공개파일크기'})
     экспортлау_таблица.update({'jdraw_prepare': '화면합성.Әзерләү', 'jdraw_width': '화면합성.너비얻기',
@@ -58,7 +58,7 @@ def эшләтү():
         if символ_VALUE.startswith('jstream_') or символ_VALUE.startswith('jnet_') and символ_VALUE not in ('jnet_put', 'jnet_get'):
             экспортлау_таблица[символ_VALUE.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = экспортлау_таблица.pop(символ_VALUE)
     예제들 = ['public final class пакет { public static void Әзерләү() {']
-    for Yul in sorted((экранга_җибәрү_тамыр / '예제').iterdir()):
+    for Yul in sorted((экранга_җибәрү_тамыр / 'мисал').iterdir()):
         if Yul.is_file():
             예제들.append('명령해석기.статик_файл(%s, %s);' %
                 (json.dumps(Yul.name), json.dumps(Yul.read_text(encoding='utf-8'), ensure_ascii=True)))

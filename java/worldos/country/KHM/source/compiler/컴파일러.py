@@ -148,7 +148,7 @@ def អនុវត្ត_ពាក្យបញ្ជា(អាគុយម៉�
     មុខងារ_ញែក_48ee4b1b.add_argument('--sysroot', help='교차 ចងក្រង_ប្រព័ន្ធ 대상의 libc/헤더/បណ្ណាល័យ 루트')
     មុខងារ_ញែក_48ee4b1b.add_argument('--configure-arg', action='append', default=[], help='공식 configure에 전달할 옵션; --configure-arg=--옵션 ទំរង់_តំលៃ')
     មុខងារ_ញែក_48ee4b1b.add_argument('--export', action='append', default=[], help='외부기호=ថ្នាក់_តំលៃ.អនុគមន៍_តំលៃ (자체 스택 ABI)')
-    មុខងារ_ញែក_48ee4b1b.add_argument('--entry', help='예: 계산.រត់ (openjdk-build 이외 대상에서 필수)')
+    មុខងារ_ញែក_48ee4b1b.add_argument('--entry', help='예: គណនា.រត់ (openjdk-build 이외 대상에서 필수)')
     មុខងារ_ញែក_48ee4b1b.add_argument('-o', '--output', required=True, help='អនុវត្ត_ពាក្យបញ្ជា ELF/.o លទ្ធផល; openjdk-build는 전용 ចងក្រង_ប្រព័ន្ធ 디렉터리')
     មុខងារ_ញែក_48ee4b1b.add_argument('sources', nargs='+')
     ប៉ារ៉ាម៉ែត្រ_អាគុយម៉ង់ = មុខងារ_ញែក_48ee4b1b.parse_args(អាគុយម៉ង់)

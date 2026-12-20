@@ -11,7 +11,7 @@ public final class korisnik {
     public static native int 파일쓰기(int[] ime, int[] podaci, int 길이);
     public static native int 쓰기(String Sadržaj_VALUE);
     public static native int 인수개수();
-    public static native String 인수(int INDEX);
+    public static native String Argumenti(int INDEX);
     public static native int 실행권한();
     public static native int otvoren_Mreža(int lokalni_port);
     public static native int poslati_podaci(int pokazivač_VALUE, int adresa, int odredište_port, int[] podaci, int 길이);

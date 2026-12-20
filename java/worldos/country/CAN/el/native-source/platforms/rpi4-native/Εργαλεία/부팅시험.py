@@ -47,7 +47,7 @@ def Εκτέλεση_2():
                        '안녕하세요 · 日本語 · العربية · 😀'.encode('utf-8'), b'NATIVE READY']
             for δείκτης_8b722c5f in 확인표시들:
                 assert δείκτης_8b722c5f in μεταγραφή, δείκτης_8b722c5f
-            # GTK 없는 τρέχων_στοιχείο 호스트에서도 VNC로 πραγματικός_δεδομένα GUI를 볼 수 있어야 한다.
+            # GTK 없는 τρέχων_στοιχείο 호스트에서도 VNC로 πραγματικός_δεδομένα GUI를 볼 αριθμός 있어야 한다.
             with socket.socket(socket.AF_UNIX) as 화면접속자:
                 화면접속자.settimeout(5); 화면접속자.connect(str(Path(작업경로) / 'vnc.sock'))
                 def 정확한값(Μέγεθος):
@@ -68,7 +68,7 @@ def Εκτέλεση_2():
             for 명령바이트, δείκτης_8b722c5f in [(b'c', b'C++ POSIX-KOR PASS')] * 20 + [(b't', b'TASK PASS')] * 3 + [
                     (b'e', b'ELF DEMO PASS')] * 20 + [(b'n', b'EL0 UDP LOOPBACK PASS')] * 12 + [
                     (b'u', b'USER PROTECTION PASS'),
-                    (b'f', '시험.txt'.encode('utf-8')), (b'i', b'Java subset + MicroPython; no full OpenJDK/CPython/Swing.')]:
+                    (b'f', 'Δοκιμές.txt'.encode('utf-8')), (b'i', b'Java subset + MicroPython; no full OpenJDK/CPython/Swing.')]:
                 Υπέρθεση_τιμή = len(μεταγραφή)
                 Διεργασία.stdin.write(명령바이트 + b'\n')
                 Διεργασία.stdin.flush()
@@ -192,7 +192,7 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             κέλυφος('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             σχέδιο_διαδρομή = 출력결과 / 'java-framebuffer'; σχέδιο_διαδρομή.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(έργο_ρίζα / 'dist/jkoros-native-korean.jar'), '-d', str(σχέδιο_διαδρομή), str(έργο_ρίζα / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(έργο_ρίζα / 'dist/jkoros-native-korean.jar'), '-d', str(σχέδιο_διαδρομή), str(έργο_ρίζα / 'Δοκιμές/Java/화면시험.java')])
             ανεβάζω_Αρχεία('화면시험.class', (σχέδιο_διαδρομή / '화면시험.class').read_bytes())
             κέλυφος('java 화면시험', ['화면 απόσπασμα απορρίπτω_τιμή', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             κέλυφος('rm 화면시험.class', [])
@@ -256,8 +256,8 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
                 assert Αρχείο_καταχώρηση.readline().strip() == b'255'
                 화소들 = Αρχείο_καταχώρηση.read()
             assert len(화소들) == 640 * 480 * 3
-            def 화소(συντεταγμένη_x, κουμπί_Y_συντονισμός): return list(화소들[(κουμπί_Y_συντονισμός * 640 + συντεταγμένη_x) * 3:(κουμπί_Y_συντονισμός * 640 + συντεταγμένη_x) * 3 + 3])
-            예제들 = {'background': 화소(5, 5), 'panel': 화소(45, 85), 'tile': 화소(65, 115)}
+            def εικονοστοιχείο(συντεταγμένη_x, κουμπί_Y_συντονισμός): return list(화소들[(κουμπί_Y_συντονισμός * 640 + συντεταγμένη_x) * 3:(κουμπί_Y_συντονισμός * 640 + συντεταγμένη_x) * 3 + 3])
+            예제들 = {'background': εικονοστοιχείο(5, 5), 'panel': εικονοστοιχείο(45, 85), 'tile': εικονοστοιχείο(65, 115)}
             assert 예제들 == {'background': [24, 32, 48], 'panel': [226, 232, 239], 'tile': [80, 176, 144]}, 예제들
             επικύρωση_έκθεση.update(passed=True, checks=['Java arithmetic/arrays/UTF-16/64-bit references/EL1',
                 'UTF-8 Korean/Japanese/Arabic/emoji UART', 'C++ direct RAM file API (21 runs)',

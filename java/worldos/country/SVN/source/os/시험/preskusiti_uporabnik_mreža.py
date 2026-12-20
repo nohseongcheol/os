@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""dejanski_podatki ring 3 ELF/gostiti UDP 왕복/zaščititi_VALUE NAPAKA/čas_VALUE 제한/잘못된 ELF를 검증한다."""
+"""dejanski_podatki ring 3 ELF/gostiti UDP 왕복/zaščititi_VALUE NAPAKA/čas_VALUE Meja/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -16,7 +16,7 @@ Položaj = Path(__file__).resolve().parents[1]
 
 
 class navidezni_računalnik:
-    def __init__(self, POT, 종류='elf', mreža_VALUE=True, Senzor_prostora_medij=None):
+    def __init__(self, POT, vrsta='elf', mreža_VALUE=True, Senzor_prostora_medij=None):
         self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
         Imenik_VALUE = Path(self.임시.name)
         self.LOG_zapis = bytearray()
@@ -27,7 +27,7 @@ class navidezni_računalnik:
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(monitor_pot) + ',server,nowait']
         Ukaz += ['-netdev', 'user,id=net0', '-device', 'rtl8139,netdev=net0'] if mreža_VALUE else ['-net', 'none']
-        Ukaz += ['-kernel', str(POT)] if 종류 == 'elf' else ['-cdrom', str(POT), '-boot', 'd']
+        Ukaz += ['-kernel', str(POT)] if vrsta == 'elf' else ['-cdrom', str(POT), '-boot', 'd']
         if Senzor_prostora_medij is not None:
             Ukaz += ['-drive', 'file=' + str(Senzor_prostora_medij) + ',format=raw,if=ide,index=0']
         self.Proces_VALUE = subprocess.Popen(Ukaz, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -47,8 +47,8 @@ class navidezni_računalnik:
             self.Zapri()
             raise
 
-    def čakalno_stanje(self, 문구, Zaženi=0, 제한=15):
-        끝 = time.monotonic() + 제한
+    def čakalno_stanje(self, 문구, Zaženi=0, Meja=15):
+        끝 = time.monotonic() + Meja
         while time.monotonic() < 끝:
             if 문구.encode() in self.LOG_zapis[Zaženi:]:
                 return self.LOG_zapis[Zaženi:].decode('utf-8', 'replace')
@@ -184,8 +184,8 @@ def Izvedi_ukaz():
     일꾼 = threading.Thread(target=odmev_odgovor, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            računalnik = navidezni_računalnik(Položaj / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+        for vrsta in ('elf', 'iso'):
+            računalnik = navidezni_računalnik(Položaj / ('build/kernel.elf' if vrsta == 'elf' else 'build/kernel.iso'), vrsta)
             try:
                 računalnik.Ukaz('apps', ['hello', 'udp', 'netcheck', 'stress'])
                 računalnik.Ukaz('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
@@ -198,8 +198,8 @@ def Izvedi_ukaz():
                 računalnik.Ukaz('run stress {}'.format(vrata_VALUE), ['UDP STRESS PASS', 'Exit: 0'])
                 računalnik.Ukaz('run udp 10.0.2.2 {} drop-me'.format(vrata_VALUE), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 računalnik.Ukaz('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                REZULTAT[종류] = računalnik.LOG_zapis.decode('utf-8', 'replace')
-                print('PASS: {} uporabnik ELF/ring 3/Argumenti/UDP gostiti 왕복/čas_VALUE 초과/lupina 복귀'.format(종류), flush=True)
+                REZULTAT[vrsta] = računalnik.LOG_zapis.decode('utf-8', 'replace')
+                print('PASS: {} uporabnik ELF/ring 3/Argumenti/UDP gostiti 왕복/čas_VALUE 초과/lupina 복귀'.format(vrsta), flush=True)
             finally:
                 try: računalnik.Ukaz('net', [])
                 except Exception: pass
@@ -220,7 +220,7 @@ def Izvedi_ukaz():
                     računalnik.Ukaz('run ' + Ime, ['Exit: ' + str(stanje_VALUE)])
                     računalnik.Ukaz('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 REZULTAT['protection'] = računalnik.LOG_zapis.decode()
-                print('PASS: uporabnik pomnilnik_podatki/strojna_oprema_vrata 격리, 잘못된 kazalec/ELF, CPU izjema, 무한 sprint_VALUE 제한', flush=True)
+                print('PASS: uporabnik pomnilnik_podatki/strojna_oprema_vrata 격리, 잘못된 kazalec/ELF, CPU izjema, 무한 sprint_VALUE Meja', flush=True)
             finally:
                 (Položaj / 'build/Zaščita_preskusiti-last.log').write_bytes(računalnik.LOG_zapis)
                 računalnik.Zapri()

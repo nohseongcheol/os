@@ -84,7 +84,7 @@ def Gweithredu_2():
             Testun = cragen('./인사.jar 세상')
             assert 'JAR Gweithredu_gorchymyn: 세상' in Testun and 'exit 0' in Testun, Testun
             dilysu_adrodd['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct data { int 수; double 비율; };\nint SUM_VALUE(int n) { return n ? n + SUM_VALUE(n-1) : 0; }\nint main(void) { struct data VALUE = {SUM_VALUE(10), 1.25}; if (VALUE.수 != 55 || VALUE.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = agor_ffeil("cc.txt", darllen_ysgrifennu | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; ysgrifennu_ffeil_data(문서, 인사, sizeof(인사)-1); cau_ffeil(문서); ysgrifennu_ffeil_data(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct data { int 수; double 비율; };\nint SUM_VALUE(int n) { return n ? n + SUM_VALUE(n-1) : 0; }\nint main(void) { struct data VALUE = {SUM_VALUE(10), 1.25}; if (VALUE.수 != 55 || VALUE.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int dogfennaeth = agor_ffeil("cc.txt", darllen_ysgrifennu | 없으면만들기 | 내용비우기, 0600); if (dogfennaeth < 0) return 1; ysgrifennu_ffeil_data(dogfennaeth, 인사, sizeof(인사)-1); cau_ffeil(dogfennaeth); ysgrifennu_ffeil_data(1, 인사, sizeof(인사)-1); return 0; }\n'
             ffeil_trosglwyddo_cyswllt.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             Testun = cragen('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in Testun and 'exit 0' in Testun, Testun
             Testun = cragen('run 한글.elf'); assert 'CC NATIVE PASS' in Testun and 'exit 0' in Testun, Testun
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] FFYNHONNELL = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<FFYNHONNELL.length;i++) if (Cysylltu.getInputStream().read() != (FFYNHONNELL[i]&255)) throw new RuntimeException("TCP mismatch");
  Cysylltu.close();
- DatagramSocket 종단 = Cymraeg.자체.통신.Agor(0); Cymraeg.자체.통신.TIMEOUT(종단, 500);
- Cymraeg.자체.통신.anfon(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!Cymraeg.자체.통신.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket 종단 = Cymraeg.자체.Cyfathrebu.Agor(0); Cymraeg.자체.Cyfathrebu.TIMEOUT(종단, 500);
+ Cymraeg.자체.Cyfathrebu.anfon(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!Cymraeg.자체.Cyfathrebu.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  종단.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(prosiect_gwraidd/'build/java-library/classes'),'-d',str(mesur_data),str(통신원문)])

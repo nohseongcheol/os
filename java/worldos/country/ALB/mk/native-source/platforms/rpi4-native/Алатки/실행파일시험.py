@@ -13,7 +13,7 @@ def 리눅스예제(мерка_податоци):
         subprocess.check_call(['clang', '--target=aarch64-linux-gnu', '-mcpu=cortex-a72',
             '-ffreestanding', '-fno-builtin', '-fno-stack-protector', '-fno-pic',
             '-fno-unwind-tables', '-fno-asynchronous-unwind-tables', '-O2',
-            '-c', str(Project_корен/'예제/리눅스ABI'/원본자료), '-o', str(мерка_податоци/Име)])
+            '-c', str(Project_корен/'пример/리눅스ABI'/원본자료), '-o', str(мерка_податоци/Име)])
     실행가능파일 = мерка_податоци/'리눅스인사'
     subprocess.check_call(['aarch64-linux-gnu-ld', '-static', '-z', 'max-page-size=4096',
         '-Ttext-segment=0x02000000', '-s', '-o', str(실행가능파일), str(мерка_податоци/'start.o'), str(мерка_податоци/'hello.o')])

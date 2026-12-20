@@ -10,7 +10,7 @@ public final class ciklinis_testas_tinklas {
     static int[] priekinis_VALUE = new int[8];
     static int[] prekė_COUNT = new int[8];
     static int[] RECEIVED_jungtis = new int[8];
-    static int[] 길이 = new int[32];
+    static int[] ilgis = new int[32];
     static int[] 보낸창구 = new int[32];
     static int[] duomenys = new int[32 * 512];
     static int[] Pirmyn_VALUE = new int[512];
@@ -68,7 +68,7 @@ public final class ciklinis_testas_tinklas {
         if (prekė_COUNT[vieta_VALUE] == 4) return -11;
         int vietos_rodyklė = vieta_VALUE * 4 + (priekinis_VALUE[vieta_VALUE] + prekė_COUNT[vieta_VALUE]) % 4;
         for (int baitas_VALUE = 0; baitas_VALUE < Dydis; baitas_VALUE++) duomenys[vietos_rodyklė * 512 + baitas_VALUE] = Pirmyn_VALUE[baitas_VALUE];
-        길이[vietos_rodyklė] = Dydis; 보낸창구[vietos_rodyklė] = jungtis_VALUE[칸]; prekė_COUNT[vieta_VALUE]++;
+        ilgis[vietos_rodyklė] = Dydis; 보낸창구[vietos_rodyklė] = jungtis_VALUE[칸]; prekė_COUNT[vieta_VALUE]++;
         return Dydis;
     }
     public static int gauti(int INDEX, int pajėgumas_VALUE) {
@@ -77,7 +77,7 @@ public final class ciklinis_testas_tinklas {
         if (pajėgumas_VALUE < 0 || pajėgumas_VALUE > 512) return -22;
         if (prekė_COUNT[칸] == 0) return -11;
         int vietos_rodyklė = 칸 * 4 + priekinis_VALUE[칸];
-        int Dydis = 길이[vietos_rodyklė] < pajėgumas_VALUE ? 길이[vietos_rodyklė] : pajėgumas_VALUE;
+        int Dydis = ilgis[vietos_rodyklė] < pajėgumas_VALUE ? ilgis[vietos_rodyklė] : pajėgumas_VALUE;
         for (int baitas_VALUE = 0; baitas_VALUE < Dydis; baitas_VALUE++) Pirmyn_VALUE[baitas_VALUE] = duomenys[vietos_rodyklė * 512 + baitas_VALUE];
         RECEIVED_jungtis[칸] = 보낸창구[vietos_rodyklė]; priekinis_VALUE[칸] = (priekinis_VALUE[칸] + 1) % 4; prekė_COUNT[칸]--;
         return Dydis;

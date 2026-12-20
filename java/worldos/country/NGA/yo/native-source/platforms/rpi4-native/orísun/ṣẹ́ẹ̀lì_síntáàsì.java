@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** 제한된 ìjọṣepọ̀ ṣẹ́ẹ̀lì 문법. 파이프는 순차 ṣiṣẹ́_àṣẹ, 환경은 같은 셸에서 공유한다. */
 public final class ṣẹ́ẹ̀lì_síntáàsì {
-    static int[] orísun = new int[4 * 4096], 종류 = new int[4 * 128], Rọ́ọ̀nù = new int[4 * 128], 끝 = new int[4 * 128];
+    static int[] orísun = new int[4 * 4096], ẹka = new int[4 * 128], Rọ́ọ̀nù = new int[4 * 128], 끝 = new int[4 * 128];
     static int[] 변수이름 = new int[16 * 32], 변수값 = new int[16 * 256], 이름길이 = new int[16], iye_gígùn = new int[16];
     static int[] ìlànà_ìṣe_léréfèé_iye = new int[4 * 16384];
     static int ipò_iye, 깊이, 쓴수;
@@ -39,16 +39,16 @@ public final class ṣẹ́ẹ̀lì_síntáàsì {
                     if (수치) { àṣìṣe("번호를 지정한 Fáìlì 서술자 I_O 전환은 지원하지 않습니다"); return -1; }
                 }
             }
-            종류[ẹyọ_ọ̀rọ̀_tódáyàtọ̀ + 총수] = 자료종류; Rọ́ọ̀nù[ẹyọ_ọ̀rọ̀_tódáyàtọ̀ + 총수] = 시작자리; 끝[ẹyọ_ọ̀rọ̀_tódáyàtọ̀ + 총수] = 현재자리; 총수++;
+            ẹka[ẹyọ_ọ̀rọ̀_tódáyàtọ̀ + 총수] = 자료종류; Rọ́ọ̀nù[ẹyọ_ọ̀rọ̀_tódáyàtọ̀ + 총수] = 시작자리; 끝[ẹyọ_ọ̀rọ̀_tódáyàtọ̀ + 총수] = 현재자리; 총수++;
         }
         boolean 낱말 = false;
         for (int ṣetúnṣe_wá_atọ̀ka_àkóónú = 0; ṣetúnṣe_wá_atọ̀ka_àkóónú < 총수; ṣetúnṣe_wá_atọ̀ka_àkóónú++) {
-            int 임시값 = 종류[ẹyọ_ọ̀rọ̀_tódáyàtọ̀ + ṣetúnṣe_wá_atọ̀ka_àkóónú];
+            int 임시값 = ẹka[ẹyọ_ọ̀rọ̀_tódáyàtọ̀ + ṣetúnṣe_wá_atọ̀ka_àkóónú];
             if (임시값 == 0) 낱말 = true;
-            else if (임시값 >= 5) { if (++ṣetúnṣe_wá_atọ̀ka_àkóónú == 총수 || 종류[ẹyọ_ọ̀rọ̀_tódáyàtọ̀ + ṣetúnṣe_wá_atọ̀ka_àkóónú] != 0) { àṣìṣe("I_O 전환에 Fáìlì 이름이 필요합니다"); return -1; } }
+            else if (임시값 >= 5) { if (++ṣetúnṣe_wá_atọ̀ka_àkóónú == 총수 || ẹka[ẹyọ_ọ̀rọ̀_tódáyàtọ̀ + ṣetúnṣe_wá_atọ̀ka_àkóónú] != 0) { àṣìṣe("I_O 전환에 Fáìlì 이름이 필요합니다"); return -1; } }
             else { if (!낱말 || ṣetúnṣe_wá_atọ̀ka_àkóónú == 총수 - 1 && 임시값 != 1) { àṣìṣe("명령이 빠졌습니다"); return -1; } 낱말 = false; }
         }
-        if (총수 > 0 && !낱말 && 종류[ẹyọ_ọ̀rọ̀_tódáyàtọ̀ + 총수 - 1] != 1) { àṣìṣe("명령이 빠졌습니다"); return -1; }
+        if (총수 > 0 && !낱말 && ẹka[ẹyọ_ọ̀rọ̀_tódáyàtọ̀ + 총수 - 1] != 1) { àṣìṣe("명령이 빠졌습니다"); return -1; }
         return 총수;
     }
     static boolean 구간말(int[] détà_ÀRÉÈ, int agbègbè_bẹ̀rẹ̀, int 항목수, String 문자위치) {
@@ -126,16 +126,16 @@ public final class ṣẹ́ẹ̀lì_síntáàsì {
         int 읽는자리 = 0, 조건성립 = 1;
         while (읽는자리 < 총수) {
             int Àjọṣe_parí = 읽는자리;
-            while (Àjọṣe_parí < 총수 && (종류[중첩깊이 * 128 + Àjọṣe_parí] == 0 || 종류[중첩깊이 * 128 + Àjọṣe_parí] >= 4)) Àjọṣe_parí++;
+            while (Àjọṣe_parí < 총수 && (ẹka[중첩깊이 * 128 + Àjọṣe_parí] == 0 || ẹka[중첩깊이 * 128 + Àjọṣe_parí] >= 4)) Àjọṣe_parí++;
             boolean ṣiṣẹ́ = 조건성립 == 1 || 조건성립 == 2 && ipò_iye == 0 || 조건성립 == 3 && ipò_iye != 0;
             if (ṣiṣẹ́) {
                 boolean 이전자리 = false;
                 while (읽는자리 < Àjọṣe_parí) {
-                    int 다음자리 = 읽는자리; while (다음자리 < Àjọṣe_parí && 종류[중첩깊이 * 128 + 다음자리] != 4) 다음자리++;
+                    int 다음자리 = 읽는자리; while (다음자리 < Àjọṣe_parí && ẹka[중첩깊이 * 128 + 다음자리] != 4) 다음자리++;
                     boolean SOMỌ́_Stream = 다음자리 < Àjọṣe_parí; int 입력쪽 = -1, 출력쪽 = -1, 출력방식 = 0;
                     명령해석기.토큰수 = 0; 쓴수 = 0; Àfikún_àṣìṣe = false;
                     for (int ṣetúnṣe_wá_atọ̀ka_àkóónú = 읽는자리; ṣetúnṣe_wá_atọ̀ka_àkóónú < 다음자리; ṣetúnṣe_wá_atọ̀ka_àkóónú++) {
-                        int 자료종류 = 종류[중첩깊이 * 128 + ṣetúnṣe_wá_atọ̀ka_àkóónú];
+                        int 자료종류 = ẹka[중첩깊이 * 128 + ṣetúnṣe_wá_atọ̀ka_àkóónú];
                         if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { àṣìṣe("입력 전환이 겹쳤습니다"); return; } 입력쪽 = ++ṣetúnṣe_wá_atọ̀ka_àkóónú; } else { if (출력쪽 >= 0) { àṣìṣe("출력 전환이 겹쳤습니다"); return; } 출력쪽 = ++ṣetúnṣe_wá_atọ̀ka_àkóónú; 출력방식 = 자료종류; } continue; }
                         if (명령해석기.토큰수 == 32) { àṣìṣe("인수가 너무 많습니다"); return; }
                         int ágúmẹ́ntì_wá_atọ̀ka_àkóónú = 명령해석기.토큰수++; 명령해석기.시작점[ágúmẹ́ntì_wá_atọ̀ka_àkóónú] = 쓴수;
@@ -166,7 +166,7 @@ public final class ṣẹ́ẹ̀lì_síntáàsì {
                     이전자리 = true; 읽는자리 = 다음자리 + 1;
                 }
             }
-            if (Àjọṣe_parí < 총수) 조건성립 = 종류[중첩깊이 * 128 + Àjọṣe_parí];
+            if (Àjọṣe_parí < 총수) 조건성립 = ẹka[중첩깊이 * 128 + Àjọṣe_parí];
             읽는자리 = Àjọṣe_parí + 1;
         }
     }

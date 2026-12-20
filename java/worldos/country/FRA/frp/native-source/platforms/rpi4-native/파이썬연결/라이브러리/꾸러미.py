@@ -9,7 +9,7 @@ import jkoros as 운영체제
 
 
 def 지문(자료):
-    return "".join("%02x" % 값 for 값 in hashlib.sha256(자료).digest())
+    return "".join("%02x" % Valor for Valor in hashlib.sha256(자료).digest())
 
 
 def 목록읽기():
@@ -42,9 +42,9 @@ class 수신흐름:
         자신.남은자료 = b""
         자신.Emprendre = 운영체제.ticks_ms()
 
-    def 정확히읽기(자신, 길이):
+    def 정확히읽기(자신, longior):
         자료 = bytearray()
-        while len(자료) < 길이:
+        while len(자료) < longior:
             if 운영체제.ticks_ms() - 자신.Emprendre > 90000:
                 raise ValueError("꾸러미 중계 응답 시간 초과")
             if not 자신.남은자료:
@@ -57,7 +57,7 @@ class 수신흐름:
                     continue
                 if not 자신.남은자료:
                     raise ValueError("꾸러미 전송이 중간에 끝났습니다.")
-            개수 = min(길이 - len(자료), len(자신.남은자료))
+            개수 = min(longior - len(자료), len(자신.남은자료))
             자료.extend(자신.남은자료[:개수])
             자신.남은자료 = 자신.남은자료[개수:]
             운영체제.sleep_ms(0)
@@ -95,10 +95,10 @@ def 내려받기(요청, 접속번호):
         머리 = 흐름.정확히읽기(8)
         if 머리[:4] != b"JKP1":
             raise ValueError("꾸러미 전송 규약 불일치")
-        길이 = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
-        if 길이 > 8192:
+        longior = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
+        if longior > 8192:
             raise ValueError("꾸러미 명세가 너무 큽니다.")
-        명세 = json.loads(흐름.정확히읽기(길이).decode())
+        명세 = json.loads(흐름.정확히읽기(longior).decode())
         if "error" in 명세:
             raise ValueError(명세["error"])
         if not 1 <= len(명세["files"]) <= 16:
@@ -202,7 +202,7 @@ def Emprendre(인수):
     elif not 인수 or 인수 in (["--help"], ["--version"]):
         print("jkoros pip 1 / MicroPython 소스 설치기 (PyPA pip 전체가 아님)")
         print("pip install Nom[==버전] [--port 8027] | pip list | pip uninstall Nom")
-        print("호스트: 도구/실행.py --network --pip; /lib는 재부팅 때 사라지는 RAM입니다.")
+        print("호스트: Outils/실행.py --network --pip; /lib는 재부팅 때 사라지는 RAM입니다.")
     else:
         raise ValueError("pip --help로 사용법을 확인하십시오.")
 

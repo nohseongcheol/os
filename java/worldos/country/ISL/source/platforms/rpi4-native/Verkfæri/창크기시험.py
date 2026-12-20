@@ -15,10 +15,10 @@ from skjáborð_Sýn import EXACT_VALUE
 from keyra_skipun import verk_rót
 
 
-def 창크기시험(너비, 높이, mæld_stærð_slóð):
+def 창크기시험(breidd, hæð, mæld_stærð_slóð):
     with socket.socket() as 임시:
         임시.bind(('127.0.0.1', 0)); tengisnúmer = 임시.getsockname()[1]
-    breyta_stærð_SMS = '{}x{}'.format(너비, 높이)
+    breyta_stærð_SMS = '{}x{}'.format(breidd, hæð)
     Ferli_VALUE = subprocess.Popen(['python3', str(verk_rót/'Verkfæri/keyra_skipun.py'), '--desktop', '--network', '--port', '0',
         '--ftp-port', str(tengisnúmer), '--resolution', breyta_stærð_SMS], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
     val_a916db4e = selectors.DefaultSelector(); val_a916db4e.register(Ferli_VALUE.stdout, selectors.EVENT_READ)
@@ -51,14 +51,14 @@ def 창크기시험(너비, 높이, mæld_stærð_slóð):
 
     def punktamynd_mynd():
         # 비증분 요청의 모든 사각형을 합친다. 각 화소의 stride도 raun_gögn 너비를 쓴다.
-        fjartengdur_VALUE.sendall(struct.pack('>BBHHHH', 3, 0, 0, 0, 너비, 높이))
-        teikning_VALUE = Image.new('RGB', (너비, 높이)); svæði_VALUE = 0
+        fjartengdur_VALUE.sendall(struct.pack('>BBHHHH', 3, 0, 0, 0, breidd, hæð))
+        teikning_VALUE = Image.new('RGB', (breidd, hæð)); svæði_VALUE = 0
         while True:
-            종류 = EXACT_VALUE(fjartengdur_VALUE, 1)[0]
-            if 종류 == 2: continue
-            if 종류 == 3:
+            stíll = EXACT_VALUE(fjartengdur_VALUE, 1)[0]
+            if stíll == 2: continue
+            if stíll == 3:
                 lengd_VALUE = struct.unpack('>I', EXACT_VALUE(fjartengdur_VALUE, 7)[3:])[0]; EXACT_VALUE(fjartengdur_VALUE, lengd_VALUE); continue
-            assert 종류 == 0, 종류
+            assert stíll == 0, stíll
             vara_COUNT = struct.unpack('>H', EXACT_VALUE(fjartengdur_VALUE, 3)[1:])[0]
             for _ in range(vara_COUNT):
                 가로, Lóðrétt_staða, 폭, lengd_VALUE, kóðun_VALUE = struct.unpack('>HHHHi', EXACT_VALUE(fjartengdur_VALUE, 12))
@@ -66,19 +66,19 @@ def 창크기시험(너비, 높이, mæld_stærð_slóð):
                     assert 폭==0 and lengd_VALUE==0, 'remote cursor must be hidden'
                     bendill_falið[0]=True
                     continue
-                assert kóðun_VALUE == 0 and 가로+폭 <= 너비 and Lóðrétt_staða+lengd_VALUE <= 높이
+                assert kóðun_VALUE == 0 and 가로+폭 <= breidd and Lóðrétt_staða+lengd_VALUE <= hæð
                 teikning_VALUE.paste(Image.frombytes('RGB', (폭, lengd_VALUE), EXACT_VALUE(fjartengdur_VALUE, 폭*lengd_VALUE*4), 'raw', 'BGRX'), (가로, Lóðrétt_staða))
                 svæði_VALUE += 폭*lengd_VALUE
             if svæði_VALUE:
-                assert svæði_VALUE == 너비*높이, svæði_VALUE
+                assert svæði_VALUE == breidd*hæð, svæði_VALUE
                 return teikning_VALUE
 
-    def athuga_díll(hnit_VALUE, 색):
+    def athuga_díll(hnit_VALUE, litur):
         마감 = time.monotonic()+10
         while True:
             teikning_VALUE = punktamynd_mynd()
-            if teikning_VALUE.getpixel(hnit_VALUE) == 색: return teikning_VALUE
-            if time.monotonic() > 마감: raise AssertionError((hnit_VALUE, teikning_VALUE.getpixel(hnit_VALUE), 색))
+            if teikning_VALUE.getpixel(hnit_VALUE) == litur: return teikning_VALUE
+            if time.monotonic() > 마감: raise AssertionError((hnit_VALUE, teikning_VALUE.getpixel(hnit_VALUE), litur))
 
     def hlaða_upp_Skrár(Heiti, gögn): flytja_VALUE.storbinary('STOR '+Heiti, io.BytesIO(gögn))
 
@@ -91,13 +91,13 @@ def 창크기시험(너비, 높이, mæld_stærð_slóð):
         assert EXACT_VALUE(fjartengdur_VALUE, 12) == b'RFB 003.008\n'; fjartengdur_VALUE.sendall(b'RFB 003.008\n')
         assert 1 in EXACT_VALUE(fjartengdur_VALUE, EXACT_VALUE(fjartengdur_VALUE, 1)[0]); fjartengdur_VALUE.sendall(b'\x01')
         assert EXACT_VALUE(fjartengdur_VALUE, 4) == b'\0'*4; fjartengdur_VALUE.sendall(b'\x01')
-        초기 = EXACT_VALUE(fjartengdur_VALUE, 24); assert struct.unpack('>HH', 초기[:4]) == (너비, 높이)
+        초기 = EXACT_VALUE(fjartengdur_VALUE, 24); assert struct.unpack('>HH', 초기[:4]) == (breidd, hæð)
         EXACT_VALUE(fjartengdur_VALUE, struct.unpack('>I', 초기[20:])[0])
         fjartengdur_VALUE.sendall(b'\0\0\0\0'+struct.pack('>BBBBHHHBBB3x', 32, 24, 0, 1, 255, 255, 255, 16, 8, 0))
         fjartengdur_VALUE.sendall(struct.pack('>BBHii', 2, 0, 2, 0, -239))
-        athuga_díll((너비-1, 높이-1), (24, 32, 48))
-        def 숨고르기(초=.25):
-            끝=time.monotonic()+초
+        athuga_díll((breidd-1, hæð-1), (24, 32, 48))
+        def 숨고르기(sekúnda=.25):
+            끝=time.monotonic()+sekúnda
             while time.monotonic()<끝:
                 for atvik,_ in val_a916db4e.select(.02):
                     gögn=atvik.fileobj.read(65536)
@@ -108,47 +108,47 @@ def 창크기시험(너비, 높이, mæld_stærð_slóð):
             Texti=skel('terminal size')
             assert 'TERMINAL SIZE {}x{}\r\n'.format(COLUMN_VALUE,ROW_VALUE) in Texti,Texti
             # raun_gögn Gluggi 테두리: 단지 Stærð fyrirspurn_VALUE 값만 바뀐 것이 아닌지 확인한다.
-            가리키기(너비-1,10,0);숨고르기()
+            가리키기(breidd-1,10,0);숨고르기()
             athuga_díll((Gluggi[0],Gluggi[1]),(32,80,144))
             teikning_VALUE=athuga_díll((Gluggi[0]+Gluggi[2]-1,Gluggi[1]+Gluggi[3]-1),(39,49,64))
             return teikning_VALUE
-        def 모서리(방향):
-            return (Gluggi[0]+(3 if 방향 in (1,3) else Gluggi[2]-4),Gluggi[1]+(3 if 방향<=2 else Gluggi[3]-4))
-        def breyta_stærð_draga(방향,차이,hnappur=1):
-            가,세=모서리(방향);가리키기(가,세,0);숨고르기()
+        def 모서리(átt):
+            return (Gluggi[0]+(3 if átt in (1,3) else Gluggi[2]-4),Gluggi[1]+(3 if átt<=2 else Gluggi[3]-4))
+        def breyta_stærð_draga(átt,mismunur,hnappur=1):
+            가,세=모서리(átt);가리키기(가,세,0);숨고르기()
             # 대각선 양방향 화살표의 흰 선과 반대 방향의 빈 점을 확인한다.
-            흰점=(가-7 if 방향 in (1,4) else 가+7,세-7)
+            흰점=(가-7 if átt in (1,4) else 가+7,세-7)
             athuga_díll(흰점,(255,255,255))
             가리키기(가,세,hnappur)
-            끝가=max(0,min(너비-1,가+차이[0]));ljúka_Lóðrétt=max(0,min(높이-1,세+차이[1]))
+            끝가=max(0,min(breidd-1,가+mismunur[0]));ljúka_Lóðrétt=max(0,min(hæð-1,세+mismunur[1]))
             가리키기(끝가,ljúka_Lóðrétt,hnappur);가리키기(끝가,ljúka_Lóðrétt,0);숨고르기()
             if hnappur==1:
-                LEFT_VALUE,위,폭,lengd_VALUE=Gluggi;RIGHT_VALUE,아래=LEFT_VALUE+폭,위+lengd_VALUE
-                if 방향 in (1,3):LEFT_VALUE=max(0,min(RIGHT_VALUE-360,LEFT_VALUE+끝가-가))
-                else:RIGHT_VALUE=max(LEFT_VALUE+360,min(너비,RIGHT_VALUE+끝가-가))
-                if 방향<=2:위=max(34,min(아래-216,위+ljúka_Lóðrétt-세))
-                else:아래=max(위+216,min(높이,아래+ljúka_Lóðrétt-세))
-                Gluggi[:]=[LEFT_VALUE,위,RIGHT_VALUE-LEFT_VALUE,아래-위]
+                LEFT_VALUE,Efst,폭,lengd_VALUE=Gluggi;RIGHT_VALUE,Neðst=LEFT_VALUE+폭,Efst+lengd_VALUE
+                if átt in (1,3):LEFT_VALUE=max(0,min(RIGHT_VALUE-360,LEFT_VALUE+끝가-가))
+                else:RIGHT_VALUE=max(LEFT_VALUE+360,min(breidd,RIGHT_VALUE+끝가-가))
+                if átt<=2:Efst=max(34,min(Neðst-216,Efst+ljúka_Lóðrétt-세))
+                else:Neðst=max(Efst+216,min(hæð,Neðst+ljúka_Lóðrétt-세))
+                Gluggi[:]=[LEFT_VALUE,Efst,RIGHT_VALUE-LEFT_VALUE,Neðst-Efst]
         sannprófa_breyta_stærð();assert bendill_falið[0]
         breyta_stærð_draga(4,(-100,-60),4);sannprófa_breyta_stærð() # RIGHT 버튼은 크기를 바꾸지 않는다.
-        for 방향,차이 in ((4,(-120,-80)),(1,(24,16)),(2,(40,16)),(3,(24,32))):
-            breyta_stærð_draga(방향,차이);sannprófa_breyta_stærð()
-        # 입력 중인 긴 한글 명령은 줄바꿈/가로 스크롤과 무관하게 그대로 실행된다.
+        for átt,mismunur in ((4,(-120,-80)),(1,(24,16)),(2,(40,16)),(3,(24,32))):
+            breyta_stærð_draga(átt,mismunur);sannprófa_breyta_stærð()
+        # Inntak 중인 긴 한글 명령은 줄바꿈/가로 스크롤과 무관하게 그대로 실행된다.
         긴글='크기가 바뀌어도 입력한 한글 명령이 그대로 남습니다 '*3
         senda_SMS("echo '"+긴글+"'");숨고르기()
         breyta_stærð_draga(4,(-1000,-1000));assert Gluggi[2:]==[360,216]
-        breyta_stærð_draga(4,(너비,높이))
+        breyta_stærð_draga(4,(breidd,hæð))
         Keyra_2=senda_SMS('\n');기다리기(('\r\n'+긴글+'\r\n').encode(),Keyra_2);sannprófa_breyta_stærð()
         # vi가 breyta_VALUE 중에 화면 크기를 다시 읽고, 저장하지 않은 한글도 유지한다.
         skel('ftpd start')
         flytja_VALUE=ftplib.FTP();flytja_VALUE.encoding='utf-8';flytja_VALUE.connect('127.0.0.1',tengisnúmer,timeout=20);flytja_VALUE.login()
         기다리기(b'NORMAL',senda_SMS('vi /크기자료.txt\n'))
         기다리기(b'INSERT',senda_SMS('i미저장 한글 gögn\n'));숨고르기()
-        breyta_stærð_draga(4,(-너비,-높이))
+        breyta_stærð_draga(4,(-breidd,-hæð))
         # ANSI ROW_VALUE 이동에 새 ROW_VALUE 수가 나타나는지, 한 글자도 입력하지 않고 확인한다.
         assert ('\x1b[{};1H'.format((Gluggi[3]-56)//16)).encode() in LOG_lína[-4096:]
         senda_SMS('작은 창에서도 이어 Skrift\n');숨고르기()
-        breyta_stærð_draga(4,(너비,높이))
+        breyta_stærð_draga(4,(breidd,hæð))
         senda_SMS('큰 창에서도 이어 Skrift\n');숨고르기()
         smella_hnappur(0xff1b);smella_hnappur(0xff1b,False);숨고르기()
         기다리기(b'jkoros-native> ',senda_SMS(':wq\n'))
@@ -159,7 +159,7 @@ def 창크기시험(너비, 높이, mæld_stærð_slóð):
         Keyra_2=len(LOG_lína);smella_VALUE(70,16);기다리기(b'TERMINAL FOCUS 2',Keyra_2)
         assert 'TERMINAL SIZE 68x19' in skel('terminal size')
         Keyra_2=len(LOG_lína);smella_VALUE(180,16);기다리기(b'TERMINAL FOCUS 1',Keyra_2);sannprófa_breyta_stærð()
-        breyta_stærð_draga(4,(-너비,-높이));sannprófa_breyta_stærð().save(str(mæld_stærð_slóð/(breyta_stærð_SMS+'-small.png')))
+        breyta_stærð_draga(4,(-breidd,-hæð));sannprófa_breyta_stærð().save(str(mæld_stærð_slóð/(breyta_stærð_SMS+'-small.png')))
         # Stærð breyta_VALUE_16f64fe4 TIL_BAKA_VALUE X 닫기도 새로운 RIGHT 가장자리를 사용한다.
         Keyra_2=len(LOG_lína);smella_VALUE(Gluggi[0]+Gluggi[2]-20,Gluggi[1]+15);기다리기(b'TERMINAL FOCUS 2',Keyra_2)
         assert 'RESIZE CLOSED' in skel('echo RESIZE CLOSED')
@@ -178,8 +178,8 @@ def Keyra_2():
     mæld_stærð_slóð=verk_rót/'build/verification/resize';mæld_stærð_slóð.mkdir(parents=True,exist_ok=True)
     LOG_lína={'passed':False,'kernel_sha256':hashlib.sha256((verk_rót/'build/kernel8.img').read_bytes()).hexdigest(),'resolutions':[]}
     try:
-        for 너비,높이 in ((640,480),(1920,1080)):
-            창크기시험(너비,높이,mæld_stærð_slóð);LOG_lína['resolutions'].append([너비,높이])
+        for breidd,hæð in ((640,480),(1920,1080)):
+            창크기시험(breidd,hæð,mæld_stærð_slóð);LOG_lína['resolutions'].append([breidd,hæð])
         LOG_lína.update(passed=True,checks=['native diagonal cursor pixels and hidden RFB cursor','all four corners use left drag; right drag ignored',
             'minimum/maximum geometry and current text rows/columns','long Korean shell input and unsaved vi text preserved',
             'vi redraws during idle resize','per-window geometry and resized X close'])

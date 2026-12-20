@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import slovenščina.자바.*;
+import slovenščina.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -47,7 +47,7 @@ public class preskusiti_integracija {
                     vtičnica_VALUE.getOutputStream().write(telo_besedila);
                 } catch (IOException NAPAKA) { throw new UncheckedIOException(NAPAKA); }
             });
-            확인(통신.TAKE_VALUE(URI.create("http://127.0.0.1:" + strežnik_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(Besedilo), "HTTP_TCP");
+            확인(Komunikacija.TAKE_VALUE(URI.create("http://127.0.0.1:" + strežnik_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(Besedilo), "HTTP_TCP");
             odgovor.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         확인(new ProcessBuilder("/bin/echo", "Proces_VALUE").start().waitFor() == 0, "PROCESS");
@@ -58,7 +58,7 @@ public class preskusiti_integracija {
                 확인(pisava_VALUE.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea vnosno_polje = new JTextArea(Besedilo);
                 vnosno_polje.setFont(pisava_VALUE);
-                JFrame okno = 화면.okno("그래픽 preveriti_veljavnost", vnosno_polje, 800, 240);
+                JFrame okno = ekran.okno("그래픽 preveriti_veljavnost", vnosno_polje, 800, 240);
                 BufferedImage risba_VALUE = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = risba_VALUE.createGraphics();
                 okno.paint(붓); 붓.dispose();

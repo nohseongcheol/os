@@ -19,3 +19,5 @@ unsigned milliseconds(void){return pk_ticks_ms();}
 int waitForDrawing(void){return pk_graphics_wait();}
 int screenWidth(void){return readScreenWidth();}
 int screenHeight(void){return readScreenHeight();}
+
+extern __typeof__(userStart) user_start __attribute__((alias("userStart")));

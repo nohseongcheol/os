@@ -27,7 +27,7 @@ class 자료읽기:
         자신.Pozícia += dĺžka_VALUE
         return KR
 
-    def 수(자신, formát_VALUE):
+    def číslo(자신, formát_VALUE):
         return struct.unpack('>' + formát_VALUE, 자신.Čítanie(struct.calcsize('>' + formát_VALUE)))[0]
 
 
@@ -41,36 +41,36 @@ class lekcia_VALUE:
     def __init__(자신, Cesta):
         자신.Cesta = Cesta
         Čítačka_VALUE = 자료읽기(Cesta.read_bytes())
-        if Čítačka_VALUE.수('I') != 0xcafebabe:
+        if Čítačka_VALUE.číslo('I') != 0xcafebabe:
             raise chyba_pri_kompilácii('Java lekcia_VALUE 표식이 아님')
         Čítačka_VALUE.Čítanie(4)
-        položka_COUNT = Čítačka_VALUE.수('H')
+        položka_COUNT = Čítačka_VALUE.číslo('H')
         자신.konštanta_VALUE = [None] * položka_COUNT
         INDEX = 1
         while INDEX < položka_COUNT:
-            종류 = Čítačka_VALUE.수('B')
+            종류 = Čítačka_VALUE.číslo('B')
             if 종류 == 1:
-                VALUE = 수정유티에프해독(Čítačka_VALUE.Čítanie(Čítačka_VALUE.수('H')))
+                VALUE = 수정유티에프해독(Čítačka_VALUE.Čítanie(Čítačka_VALUE.číslo('H')))
             elif 종류 == 3:
-                VALUE = Čítačka_VALUE.수('i')
+                VALUE = Čítačka_VALUE.číslo('i')
             elif 종류 == 4:
                 VALUE = Čítačka_VALUE.Čítanie(4)
             elif 종류 in (5, 6):
                 VALUE = Čítačka_VALUE.Čítanie(8)
             elif 종류 in (7, 8, 16):
-                VALUE = Čítačka_VALUE.수('H')
+                VALUE = Čítačka_VALUE.číslo('H')
             elif 종류 in (9, 10, 11, 12, 18):
-                VALUE = (Čítačka_VALUE.수('H'), Čítačka_VALUE.수('H'))
+                VALUE = (Čítačka_VALUE.číslo('H'), Čítačka_VALUE.číslo('H'))
             elif 종류 == 15:
-                VALUE = (Čítačka_VALUE.수('B'), Čítačka_VALUE.수('H'))
+                VALUE = (Čítačka_VALUE.číslo('B'), Čítačka_VALUE.číslo('H'))
             else:
                 raise chyba_pri_kompilácii('지원하지 않는 konštanta_VALUE 종류: {}'.format(종류))
             자신.konštanta_VALUE[INDEX] = (종류, VALUE)
             INDEX += 2 if 종류 in (5, 6) else 1
-        자신.prístup_položka = Čítačka_VALUE.수('H')
-        자신.Názov = 자신.názov_triedy(Čítačka_VALUE.수('H'))
-        nadradený_VALUE = Čítačka_VALUE.수('H')
-        if 자신.názov_triedy(nadradený_VALUE) != 'java/lang/Object' or Čítačka_VALUE.수('H') != 0:
+        자신.prístup_položka = Čítačka_VALUE.číslo('H')
+        자신.Názov = 자신.názov_triedy(Čítačka_VALUE.číslo('H'))
+        nadradený_VALUE = Čítačka_VALUE.číslo('H')
+        if 자신.názov_triedy(nadradený_VALUE) != 'java/lang/Object' or Čítačka_VALUE.číslo('H') != 0:
             raise chyba_pri_kompilácii(자신.Názov + ': 상속 및 인터페이스는 아직 지원하지 않음')
         자신.hodnota_poľa = 자신.멤버읽기(Čítačka_VALUE)
         자신.funkcia_VALUE = 자신.멤버읽기(Čítačka_VALUE)
@@ -91,17 +91,17 @@ class lekcia_VALUE:
 
     def 속성읽기(자신, Čítačka_VALUE):
         KR = {}
-        for _ in range(Čítačka_VALUE.수('H')):
-            Názov = 자신.문자(Čítačka_VALUE.수('H'))
-            KR[Názov] = Čítačka_VALUE.Čítanie(Čítačka_VALUE.수('I'))
+        for _ in range(Čítačka_VALUE.číslo('H')):
+            Názov = 자신.문자(Čítačka_VALUE.číslo('H'))
+            KR[Názov] = Čítačka_VALUE.Čítanie(Čítačka_VALUE.číslo('I'))
         return KR
 
     def 멤버읽기(자신, Čítačka_VALUE):
         KR = []
-        for _ in range(Čítačka_VALUE.수('H')):
-            prístup_položka = Čítačka_VALUE.수('H')
-            Názov = 자신.문자(Čítačka_VALUE.수('H'))
-            formát_VALUE = 자신.문자(Čítačka_VALUE.수('H'))
+        for _ in range(Čítačka_VALUE.číslo('H')):
+            prístup_položka = Čítačka_VALUE.číslo('H')
+            Názov = 자신.문자(Čítačka_VALUE.číslo('H'))
+            formát_VALUE = 자신.문자(Čítačka_VALUE.číslo('H'))
             KR.append((prístup_položka, Názov, formát_VALUE, 자신.속성읽기(Čítačka_VALUE)))
         return KR
 
@@ -143,12 +143,12 @@ def Vykonať_príkaz(Argumenty=None):
     analyzátor_48ee4b1b.add_argument('--bundle-runtime', help='Vykonať_príkaz 파일과 함께 제공할 같은 CPU/OS용 JDK/JRE 디렉터리')
     analyzátor_48ee4b1b.add_argument('--cc', default='cc', help='OpenJDK program_spúšťač/zdroj_strom 빌드의 C kompilátor')
     analyzátor_48ee4b1b.add_argument('--cxx', help='openjdk-build의 C++ kompilátor')
-    analyzátor_48ee4b1b.add_argument('--jobs', type=int, default=2, help='openjdk-build의 zostava_systém 작업 수')
+    analyzátor_48ee4b1b.add_argument('--jobs', type=int, default=2, help='openjdk-build의 zostava_systém 작업 číslo')
     analyzátor_48ee4b1b.add_argument('--openjdk-target', help='공식 OpenJDK 교차 zostava_systém cieľová_hodnota (예: aarch64-linux-gnu)')
     analyzátor_48ee4b1b.add_argument('--sysroot', help='교차 zostava_systém 대상의 libc/헤더/knižnica 루트')
     analyzátor_48ee4b1b.add_argument('--configure-arg', action='append', default=[], help='공식 configure에 전달할 옵션; --configure-arg=--옵션 formát_VALUE')
     analyzátor_48ee4b1b.add_argument('--export', action='append', default=[], help='외부기호=lekcia_VALUE.funkcia_VALUE (vlastné operand_Vrstvy ABI)')
-    analyzátor_48ee4b1b.add_argument('--entry', help='예: 계산.Spustiť_2 (openjdk-build 이외 대상에서 필수)')
+    analyzátor_48ee4b1b.add_argument('--entry', help='예: kalkulácia.Spustiť_2 (openjdk-build 이외 대상에서 필수)')
     analyzátor_48ee4b1b.add_argument('-o', '--output', required=True, help='Vykonať_príkaz ELF/.o Výstup; openjdk-build는 전용 zostava_systém 디렉터리')
     analyzátor_48ee4b1b.add_argument('sources', nargs='+')
     parameter_argument = analyzátor_48ee4b1b.parse_args(Argumenty)

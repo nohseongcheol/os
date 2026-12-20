@@ -100,14 +100,14 @@ public final class მეხსიერება_ფაილური_სი�
         }
     }
 
-    static void 예제(String ფაილი, String შიგთავსი_მნიშვნელობა) {
+    static void მაგალითები(String ფაილი, String შიგთავსი_მნიშვნელობა) {
         for (int 수 = 0; 수 < 64; 수++) სახელი[수] = 수 < ფაილი.length() ? ფაილი.charAt(수) : 0;
         for (int 수 = 0; 수 < შიგთავსი_მნიშვნელობა.length(); 수++) რედაქტირება_მნიშვნელობა[수] = შიგთავსი_მნიშვნელობა.charAt(수);
         შენახვა_მნიშვნელობა(სახელი, ფაილი.length(), რედაქტირება_მნიშვნელობა, შიგთავსი_მნიშვნელობა.length());
     }
 
     static void მომზადება() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        მაგალითები("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int ჯგუფი_მნიშვნელობა = მობილური_მნიშვნელობა.자바파일묶음(), ზომა = მობილური_მნიშვნელობა.자바파일묶음크기();
         if (ზომა < 8 || 실행관리.수(ჯგუფი_მნიშვნელობა) != 0x464a4b4a) { ტექსტი_ტერმინალი.ჩაწერა("올바르지 않은 Java ფაილი ჯგუფი_მნიშვნელობა\n"); return; }
         int 개수 = 실행관리.수(ჯგუფი_მნიშვნელობა + 4);

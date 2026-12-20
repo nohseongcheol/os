@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_haala	functional-proposal
+test_언어	test_ɗemŋgal	functional-proposal
 가닥	piilol_njaru	functional-proposal
 가닥객체	piilol_huunde	functional-proposal
 가닥대상	piilol_faandaare	functional-proposal
@@ -11,6 +13,7 @@ original	localized	status
 가상주소	paayaalo_ñiiɓirde	functional-proposal
 가상표시장치	paayaalo_jaytino	functional-proposal
 가상호출	paayaalo_noddude	functional-proposal
+가운데	hakkunde	functional-proposal
 감시	moniteer_njaru	functional-proposal
 감시경로	moniteer_laawol	functional-proposal
 값	njaru	functional-proposal
@@ -37,6 +40,7 @@ original	localized	status
 경로시작	laawol_huɓɓude	functional-proposal
 경로이름	laawol_innde	functional-proposal
 경로인수	laawol_hujja	functional-proposal
+계속	Jokku	functional-proposal
 계층	tekkeendi_njaru	functional-proposal
 고객	kiliyaan_njaru	functional-proposal
 고르기	labaade_geɗal	functional-proposal
@@ -123,7 +127,11 @@ original	localized	status
 내용시작	loowdi_huɓɓude	functional-proposal
 넘침	binndi_ɓurtuɗi_njaru	functional-proposal
 넘침여부	binndi_ɓurtuɗi	functional-proposal
+넷째	nawaɓo	functional-proposal
 누르기	dobaade_feɗoode	functional-proposal
+다섯째	jowaɓo	functional-proposal
+다음	Yeeso	functional-proposal
+단어	haala	functional-proposal
 단위	ngootoñ_njaru	functional-proposal
 단추	feɗoode	functional-proposal
 닫기	uddude	functional-proposal
@@ -133,6 +141,7 @@ original	localized	status
 대화	jokkondirtoo_jokkondiral	functional-proposal
 대화허용	Wellit_jokkondirtoo	functional-proposal
 대화형	jokkondirtoo	functional-proposal
+도구	Kuuruɗum	functional-proposal
 도구글자	kuutorgal_alkulal	functional-proposal
 도구닫기	kuutorgal_uddude	functional-proposal
 도구바이트쓰기	kuutorgal_winndude_oktee	functional-proposal
@@ -151,8 +160,11 @@ original	localized	status
 되돌림길이	firtude_njuuteendi	functional-proposal
 되돌림자료	firtude_keɓe	functional-proposal
 되돌림저장	aynirde	functional-proposal
+둘	ɗiɗi	functional-proposal
+둘째	ɗiɗaɓo	functional-proposal
 뒤	Caggal_njaru	functional-proposal
 뒤길이	Caggal_njaru_njuuteendi	functional-proposal
+뒤로	Rutto	functional-proposal
 들어가기	naatnude	functional-proposal
 라이브러리	defterdu	functional-proposal
 로그	suurnal_njaru	functional-proposal
@@ -303,19 +315,24 @@ original	localized	status
 상태보기	hollirde_ngonka	functional-proposal
 상태열	ngonka_lappol	functional-proposal
 상태포트	ngonka_poor	functional-proposal
+색	bagol	functional-proposal
 서버	sarworde_njaru	functional-proposal
 서버연결접속번호	sarworde_waraango_poor	functional-proposal
 서버원문	sarworde_sewnde	functional-proposal
 서식	formaa	functional-proposal
 선택	cuɓal_njaru	functional-proposal
 선택사항	Cuɓe	functional-proposal
+설정	Dartinde	functional-proposal
 설치	diiñde_njaru	functional-proposal
 설치경로	aafgol_laawol	functional-proposal
+성공	Moƴƴii	functional-proposal
+셋째	tatiaɓo	functional-proposal
 셸	laalagal	functional-proposal
 셸암호	laalagal_finnde	functional-proposal
 셸준비	Heblu_laalagal	functional-proposal
 셸포트	laalagal_poor	functional-proposal
 소스	sewnde_lekki	functional-proposal
+속도	yaawre	functional-proposal
 속성	mbaadi_njaru	functional-proposal
 속성값	mbaadi_keɓe	functional-proposal
 속성이름	mbaadi_innde	functional-proposal
@@ -365,6 +382,7 @@ original	localized	status
 압축	ƴeewtirde_njaru	functional-proposal
 압축꾸러미	ƴeewtirde	functional-proposal
 앞길	boowinol_gori_laawol	functional-proposal
+언어	ɗemŋgal	functional-proposal
 엑스시작	tafde_86	functional-proposal
 엑스지역검사	sek_86_nokkuwal	functional-proposal
 여백	hoolo_njaru	functional-proposal
@@ -451,6 +469,7 @@ original	localized	status
 자료형	fannu_keɓe	functional-proposal
 자르기	taƴde_njaru	functional-proposal
 자리값	joopirdu_njaru	functional-proposal
+자바	Java	functional-proposal
 자원	wallitorde_njaru	functional-proposal
 자원경로	wallitorde_laawol	functional-proposal
 자원관리	Ɓulnorɗe	functional-proposal
@@ -571,10 +590,12 @@ original	localized	status
 처리	Yuɓɓo_golle_njaru_naatnugol	functional-proposal
 처리방식	Yuɓɓo_golle_modd	functional-proposal
 첨자	limtoore_sakkiinde_njaru	functional-proposal
+첫째	arande	functional-proposal
 체계	yuɓɓo_kurdinɗo_njaru	functional-proposal
 체계도구	yuɓɓo_kuutorgal	functional-proposal
 체계이름	yuɓɓo_innde	functional-proposal
 체계조회	ɗaɓɓal_yuɓɓo	functional-proposal
+초	Majaango	functional-proposal
 초기화	ɓamtinde	functional-proposal
 취소	haaytude_hiisoore	functional-proposal
 층	tekkeendi_joopirdu	functional-proposal
@@ -606,6 +627,7 @@ original	localized	status
 탐색	njiilawu_njaru	functional-proposal
 통로	kanaal_naatnugol	functional-proposal
 통로번호	kanaal	functional-proposal
+통신	jokkondiral	functional-proposal
 통신기억	laylaytol_teskordu	functional-proposal
 통신닫기	uddude_laylaytol	functional-proposal
 통신망계층	laylaytol_tekkeendi	functional-proposal
@@ -626,6 +648,7 @@ original	localized	status
 틀명령	taƴtinnde_yamiroore	functional-proposal
 틀처리	Yuɓɓo_golle_taƴtinnde	functional-proposal
 틀초기화	ɓamtinde_taƴtinnde	functional-proposal
+파이썬	Python	functional-proposal
 파일	fiilde	functional-proposal
 파일객체열기	udditde_fiilde_huunde	functional-proposal
 파일기술자	fiilde_jaggoode	functional-proposal
@@ -661,6 +684,7 @@ original	localized	status
 파일항목	fiilde_naatnugol	functional-proposal
 파일흐름호출	fiilde_waraango_noddude	functional-proposal
 판	yamre_njaru	functional-proposal
+판번호	Yamre	functional-proposal
 판이름	yamre_innde	functional-proposal
 패턴	ŋeñol_njaru	functional-proposal
 편집	feewnditde_njaru	functional-proposal
@@ -688,6 +712,7 @@ original	localized	status
 프로그램실행	huutoraade_tafirde	functional-proposal
 필드	suudu_njaru	functional-proposal
 필드이름	suudu_innde	functional-proposal
+하나	go_o	functional-proposal
 한국	Ganaa	functional-proposal
 할일	golle_gollal	functional-proposal
 함수	juɓɓol_njaru	functional-proposal
@@ -709,6 +734,7 @@ original	localized	status
 호스트시작	njaatigi_kuɓɓagol	functional-proposal
 호스트주소	njaatigi_ñiiɓirde	functional-proposal
 호출틀	taƴtinnde	functional-proposal
+화면	peewnoowo	functional-proposal
 화면마당	biro	functional-proposal
 화면일정	saɗteende_lappol	functional-proposal
 화상	bitmap_natal	functional-proposal

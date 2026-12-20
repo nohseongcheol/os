@@ -61,18 +61,18 @@ public final class 핵심 {
         확인(작업합[1] == 155 && 작업합[2] == 265, 23);
         단말.쓰기("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int 세로, int 너비, int 높이, int 색) {
+    static void wiskhalla(int 가로, int 세로, int 너비, int 높이, int sami) {
         for (int 세로좌표 = 세로; 세로좌표 < 세로 + 높이; 세로좌표++)
-            for (int 가로좌표 = 가로; 가로좌표 < 가로 + 너비; 가로좌표++) 보드.화면점(가로좌표, 세로좌표, 색);
+            for (int 가로좌표 = 가로; 가로좌표 < 가로 + 너비; 가로좌표++) 보드.화면점(가로좌표, 세로좌표, sami);
     }
     static void 화면() {
         if (보드.화면준비() == 0) { 단말.쓰기("FRAMEBUFFER unavailable\n"); return; }
-        사각형(0, 0, 보드.화면너비(), 보드.화면높이(), 0x302018);
-        사각형(40, 40, 560, 400, 0xefe8e2);
-        사각형(40, 40, 560, 40, 0x905020);
-        사각형(60, 110, 240, 140, 0x90b050);
-        사각형(320, 110, 260, 140, 0xd0a040);
-        사각형(60, 290, 520, 120, 0xd8d0c8);
+        wiskhalla(0, 0, 보드.화면너비(), 보드.화면높이(), 0x302018);
+        wiskhalla(40, 40, 560, 400, 0xefe8e2);
+        wiskhalla(40, 40, 560, 40, 0x905020);
+        wiskhalla(60, 110, 240, 140, 0x90b050);
+        wiskhalla(320, 110, 260, 140, 0xd0a040);
+        wiskhalla(60, 290, 520, 120, 0xd8d0c8);
         단말.쓰기("FRAMEBUFFER PASS "); 단말.수(보드.화면너비()); 단말.문자('x');
         단말.수(보드.화면높이()); 단말.쓰기(" RGB32 (drawing only)\n");
     }

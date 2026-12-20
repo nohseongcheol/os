@@ -17,13 +17,13 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 OpenJDK는 Java ഫയല് 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI കണക്ടു്_ചെയ്യുക,
 ക്ലാസ്_മൂല്യം 라이브러리의 C/C++ 구현, പ്രോഗ്രാം_ആപ്പ്_ഡ്രോയർ, മൊഡ്യൂൾ_മൂല്യം ബിൽഡ്_ഇമേജ് 및 സൃഷ്_ടിക്കുക 도구를 함께 빌드한다.
 따라서 자체 AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
-공식 절차는 [OpenJDK ബിൽഡ്_సిస్టమ్ 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
+공식 절차는 [OpenJDK ബിൽഡ്_సిస్టమ్ വിവരണക്കുറിപ്പുകള്](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
 
 ## ഉറവിടം_ശാഖി ബിൽഡ്_సిస్టమ్ ആജ്ഞ
 
 호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ 컴파일러·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux లైబ్రరీ 빌드에는 X11·ഫോണ്ട്_മൂല്യം 등의
-개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
+വികസനം 헤더를 준비한다. Swing/AWT의 Linux లైబ్రరీ 빌드에는 X11·ഫോണ്ട്_മൂല്യം 등의
+വികസനം 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
 cd /home/user/jkoros
@@ -40,7 +40,7 @@ python3 compiler/컴파일러.py --target openjdk-build \
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI లైబ్రరీ
-- `jkoros-openjdk-build.json`: വേദി_മൂല്യം·ആജ്ഞ·ഉറവിടം_ശാഖി 식별 ഹാഷ്_ഫയല്·성공/പരാജയം_മൂല്യം·ABI 검사
+- `jkoros-openjdk-build.json`: വേദി_മൂല്യം·ആജ്ഞ·ഉറവിടം_ശാഖി 식별 ഹാഷ്_ഫയല്·വിജയം/പരാജയം_മൂല്യം·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 ലോഗ്_മൂല്യം
 
 실패하면 പുറത്തുകടക്കൽ_പ്രോഗ്രാം 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -91,7 +91,7 @@ python3 compiler/test_openjdk_image.py \
 ```
 
 현재 별도 환경에서 만든 JDK는 **Linux x86_64 musl용**이다. 일반 glibc 호스트에서
-경로만 지정해 실행할 수 없으며, 준비한 musl 환경 또는 일치하는 Linux 환경이 필요하다.
+경로만 지정해 실행할 수 없으며, 준비한 musl പരിസരം 또는 일치하는 Linux 환경이 필요하다.
 Raspberry Pi용 ARM64 산출물이라고 표시하지 않는다.
 
 준비된 이 작업 공간에서는 അടുത്തത്_ഇനം 단축 명령으로 같은 musl 환경을 사용한다.
@@ -164,7 +164,7 @@ OpenJDK의 네이티브 VM도 ഓപ്പറേറ്റിംഗ്_സിസ�
    표준 ഫയല്/ഘടികാരം 인터페이스, പിശക് സൂചിക·C 런타임·ലക്_ഷ്യം sysroot를 구현한다.
 2. **വാസ്തവമായ_ഡാറ്റാ 네이티브 스레드와 സമന്വയിപ്പിക്കുക**: pthread에 대응하는 스케줄링·TLS·뮤텍스·അവസ്ഥ 변수,
    원자 ഓപ്പറേഷൻ_മൂല്യം·മെമ്മറി_ഡാറ്റാ ക്രമം_മൂല്യം·중단/깨우기, 신호/ഒഴിവാക്കൽ 문맥과 가드 페이지를 제공한다.
-   현재 vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
+   현재 vi/Swing의 ഇന്പുട്ട് 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 లైబ్రరీ·TLS 또는 이식에 맞는 സ്ഥിരമായ_മൂല്യം കണക്ടു്_ചെയ്യുക,
    JVM 네이티브 nbsp_ചിഹ്നം 해결, 영속 ഫയല് 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
 4. **HotSpot OS 포트**: ബിൽഡ്_సిస్టమ్ 시스템과 `src/hotspot/os`, `os_cpu`에 자체 OS/AArch64 경계를
@@ -172,14 +172,14 @@ OpenJDK의 네이티브 VM도 ഓപ്പറേറ്റിംഗ്_സിസ�
    첫 നടപ്പാക്കുക_കമാന്_ഡ് 목표는 `java -Xint -version`과 작은 HelloWorld다.
 5. **ക്ലാസ്_മൂല്യം లైబ్రరీ·javac**: java.base의 JNI/ഫയല്/네트워크/프로세스 연결과 മൊഡ്യൂൾ_മൂല്യം 적재를
    구현한 പിന്നിലേക്ക്_മൂല്യം 자체 കെര്_ണല്_മൂല്യം 안에서 `javac Hello.java`, `java Hello`를 확인한다.
-6. **GUI와 외부 네트워크**: AWT/Java2D의 ജാലകം·입력·ഫോണ്ട്_മൂല്യം 백엔드와 വാസ്തവമായ_ഡാറ്റാ NIC/TCP/IP를
+6. **GUI와 외부 네트워크**: AWT/Java2D의 ജാലകം·ഇന്പുട്ട്·ഫോണ്ട്_മൂല്യം 백엔드와 വാസ്തവമായ_ഡാറ്റാ NIC/TCP/IP를
    이식한다. 현재 자체 Swing 부분집합이나 루프백 API가 OpenJDK의 구현을 대신하지 않는다.
 7. **സാധൂകരിക്കുക**: 단계별 OS ABI 시험, OpenJDK jtreg 시험, GUI/한글/네트워크 부하 시험,
    വാസ്തവമായ_ഡാറ്റാ Pi4 검증을 수행한다. 일부 시험 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.
 
 근거가 되는 OpenJDK കോഡ്_മൂല്യം:
 [POSIX മെമ്മറി_ഡാറ്റാ·OS 구현](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/posix/os_posix.cpp),
-[Linux AArch64 OS 경계](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
+[Linux AArch64 OS അതിർത്തി](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
 [Linux 스레드·신호·മെമ്മറി_ഡാറ്റാ പ്രോസസ്_മൂല്യം_എന്_ട്രി](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/linux/os_linux.cpp).
 
 자체 Java AOT 자체를 OpenJDK의 Java കോഡ്_മൂല്യം 전체를 처리하도록 확장하는 경로도 별도 개발이다.

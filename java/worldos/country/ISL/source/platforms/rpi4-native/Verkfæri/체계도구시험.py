@@ -22,10 +22,10 @@ def Keyra_2():
     þáttari_48ee4b1b=argparse.ArgumentParser();þáttari_48ee4b1b.add_argument('--edition',type=Path);þáttari_48ee4b1b.add_argument('--output',type=Path);þáttari_48ee4b1b.add_argument('--poweroff-only',action='store_true');Viðföng=þáttari_48ee4b1b.parse_args()
     verk_rót=Path(__file__).resolve().parents[1];Stillingar={};heiti_tafla={}
     if Viðföng.edition:
-        나라=Viðföng.edition.resolve();Stillingar=json.loads((나라/'native.json').read_text());heiti_tafla=Stillingar['identifiers'];verk_rót=나라/Stillingar['source']/Stillingar['native']
+        land=Viðföng.edition.resolve();Stillingar=json.loads((land/'native.json').read_text());heiti_tafla=Stillingar['identifiers'];verk_rót=land/Stillingar['source']/Stillingar['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        hýsa=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(land/'native-edition.py'),'check'])
+        hýsa=land/'host/qemu'
         if hýsa.is_file():os.environ['QEMU_AARCH64']=str(hýsa)
     Verkfæri=verk_rót/Path(Stillingar.get('runner','Verkfæri/keyra_skipun.py')).parent
     sys.path.insert(0,str(Verkfæri))
@@ -54,8 +54,8 @@ def Keyra_2():
         with brú_TYPE(tengisnúmer,fanga=True,gestur_slóð=ipTestText('10.0.2.20'),hýsa_slóð='127.0.0.2') as brú_VALUE:
             Ferli_VALUE=subprocess.Popen(Skipun()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(stýring_slóð)]+brú_VALUE.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             velja_vara=selectors.DefaultSelector();velja_vara.register(Ferli_VALUE.stdout,selectors.EVENT_READ)
-            def 받기(sýna_VALUE,Keyra_2=0,제한=45):
-                끝=time.monotonic()+제한
+            def 받기(sýna_VALUE,Keyra_2=0,Takmörk=45):
+                끝=time.monotonic()+Takmörk
                 while sýna_VALUE not in LOG_lína[Keyra_2:]:
                     if time.monotonic()>끝 or Ferli_VALUE.poll() is not None:raise AssertionError('Missing '+repr(sýna_VALUE)+'\n'+LOG_lína[Keyra_2:].decode('utf-8','replace'))
                     for Lykill_VALUE,_ in velja_vara.select(.1):

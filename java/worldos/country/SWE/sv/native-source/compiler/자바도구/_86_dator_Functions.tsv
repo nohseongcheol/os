@@ -15,7 +15,7 @@ kernel	입출력짧은수읽기	(I)I	rt_in16
 kernel	Förbereda_användare_app	()V	rt_user_setup
 kernel	användare_rensa_Innehåll	()V	rt_user_clear
 kernel	köra_användare_app	(II)I	rt_enter_user
-kernel	밀리초	()I	rt_millis
+kernel	millisekund	()I	rt_millis
 kernel	사용자남은밀리초	()I	rt_user_remaining
 kernel	körbar_fil_bunt	()I	rt_app_blob
 kernel	körbar_fil_bunt_storlek	()I	rt_app_blob_size

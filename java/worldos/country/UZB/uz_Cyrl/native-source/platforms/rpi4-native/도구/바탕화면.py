@@ -17,10 +17,10 @@ from 실행 import 명령
 from local_input import create
 
 
-def 정확한값(소켓, 크기):
+def 정확한값(소켓, Ўлчами):
     자료 = bytearray()
-    while len(자료) < 크기:
-        조각 = 소켓.recv(크기 - len(자료))
+    while len(자료) < Ўлчами:
+        조각 = 소켓.recv(Ўлчами - len(자료))
         if not 조각: raise EOFError()
         자료.extend(조각)
     return bytes(자료)
@@ -57,8 +57,8 @@ class 글쇠판:
         if 자신.유니코드입력 is not None:
             if 글쇠기호 in (32,0xff0d):
                 try:
-                    값=int(자신.유니코드입력,16)
-                    if 32<=값<=0x10ffff and not 0xd800<=값<=0xdfff: 자신.보내기(chr(값).encode('utf-8'))
+                    Қиймат=int(자신.유니코드입력,16)
+                    if 32<=Қиймат<=0x10ffff and not 0xd800<=Қиймат<=0xdfff: 자신.보내기(chr(Қиймат).encode('utf-8'))
                 except ValueError: pass
                 자신.유니코드입력=None
             elif 글쇠기호==0xff1b: 자신.유니코드입력=None
@@ -122,51 +122,51 @@ class Уланиш_ишчи_стол:
         finally: 자신.닫힘=True
 
     def 접속자(자신, 접속자, 경로):
-        서버=socket.socket(socket.AF_UNIX); 서버.settimeout(10); 접속자.settimeout(10)
+        сервер=socket.socket(socket.AF_UNIX); сервер.settimeout(10); 접속자.settimeout(10)
         글쇠판항목=글쇠판(자신.보내기,lambda 한글여부:자신.보내기(bytes([30,3,int(한글여부),0,0,0,0])))
         이전단추=0
         try:
-            서버.connect(str(경로))
+            сервер.connect(str(경로))
             # 초기 협상은 순서대로 끝낸다. 이후 출력 가닥만 클라이언트에 쓴다.
-            접속자.sendall(정확한값(서버,12))
+            접속자.sendall(정확한값(сервер,12))
             판번호=정확한값(접속자,12)
             if 판번호 not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
-            서버.sendall(판번호)
-            개수=정확한값(서버,1);접속자.sendall(개수+정확한값(서버,개수[0]))
+            сервер.sendall(판번호)
+            개수=정확한값(сервер,1);접속자.sendall(개수+정확한값(сервер,개수[0]))
             Хавфсизлик=정확한값(접속자,1)
             if Хавфсизлик!=b'\x01': raise ValueError('unexpected security type')
-            서버.sendall(Хавфсизлик)
-            if 판번호==b'RFB 003.008\n':접속자.sendall(정확한값(서버,4))
-            서버.sendall(정확한값(접속자,1))
-            초기값=정확한값(서버,24)
-            접속자.sendall(초기값+정확한값(서버,struct.unpack('>I',초기값[20:])[0]))
+            сервер.sendall(Хавфсизлик)
+            if 판번호==b'RFB 003.008\n':접속자.sendall(정확한값(сервер,4))
+            сервер.sendall(정확한값(접속자,1))
+            초기값=정확한값(сервер,24)
+            접속자.sendall(초기값+정확한값(сервер,struct.unpack('>I',초기값[20:])[0]))
             화소바이트=초기값[4]//8;포인터지원=False
-            접속자.settimeout(None);서버.settimeout(None)
+            접속자.settimeout(None);сервер.settimeout(None)
             def 출력결과():
                 try:
                     while True:
-                        분류=정확한값(서버,1)[0]
+                        분류=정확한값(сервер,1)[0]
                         if 분류==0:
-                            머리=정확한값(서버,3);항목수=struct.unpack('>H',머리[1:])[0]
+                            머리=정확한값(сервер,3);항목수=struct.unpack('>H',머리[1:])[0]
                             # RFC 6143 §7.8.1: 커널이 그린 포인터와 원격 포인터의 중복을 피한다.
                             숨김=포인터지원
                             if 숨김:접속자.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             접속자.sendall(bytes([분류])+머리)
                             for _ in range(항목수):
-                                사각형=정확한값(서버,12);가로,세로,폭,높이,부호=struct.unpack('>HHHHi',사각형)
+                                사각형=정확한값(сервер,12);가로,세로,폭,Баландлиги,부호=struct.unpack('>HHHHi',사각형)
                                 if 부호!=0:raise ValueError('unexpected framebuffer encoding: '+str(부호))
                                 접속자.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                남음=폭*Баландлиги*화소바이트
                                 while 남음:
-                                    자료=정확한값(서버,min(남음,65536));접속자.sendall(자료);남음-=len(자료)
+                                    자료=정확한값(сервер,min(남음,65536));접속자.sendall(자료);남음-=len(자료)
                         elif 분류==1:
-                            머리=정확한값(서버,5);개수=struct.unpack('>H',머리[3:])[0]
-                            접속자.sendall(bytes([분류])+머리+정확한값(서버,개수*6))
+                            머리=정확한값(сервер,5);개수=struct.unpack('>H',머리[3:])[0]
+                            접속자.sendall(bytes([분류])+머리+정확한값(сервер,개수*6))
                         elif 분류==2:접속자.sendall(bytes([분류]))
                         elif 분류==3:
-                            머리=정확한값(서버,7);개수=struct.unpack('>I',머리[3:])[0]
+                            머리=정확한값(сервер,7);개수=struct.unpack('>I',머리[3:])[0]
                             if 개수>1048576:raise ValueError('server clipboard too large')
-                            접속자.sendall(bytes([분류])+머리+정확한값(서버,개수))
+                            접속자.sendall(bytes([분류])+머리+정확한값(сервер,개수))
                         else:raise ValueError('unexpected RFB server message: '+str(분류))
                 except (OSError,EOFError,ValueError):pass
                 finally:
@@ -198,7 +198,7 @@ class Уланиш_ишчи_стол:
                         try: 글쇠판항목.붙임판=글.decode('utf-8').encode('utf-8')
                         except UnicodeDecodeError: 글쇠판항목.붙임판=글.decode('latin-1').encode('utf-8')
                         글쇠판항목.붙임판=글쇠판항목.붙임판[:65536].decode('utf-8','ignore').encode('utf-8')
-                    서버.sendall(bytes([분류])+본문+글); continue
+                    сервер.sendall(bytes([분류])+본문+글); continue
                 if 분류==0:
                     본문=정확한값(접속자,19)
                     if 본문[3] not in (8,16,32):raise ValueError('unsupported pixel size')
@@ -208,7 +208,7 @@ class Уланиш_ишчи_стол:
                     if 항목수>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(항목수)+'i',정확한값(접속자,항목수*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 기본 Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 Экран 중계는 기본 Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     본문=struct.pack('>BHi',0,1,0)
                 elif 분류 in (3,150): 본문=정확한값(접속자,9)
                 elif 분류==248:
@@ -221,11 +221,11 @@ class Уланиш_ишчи_стол:
                     if 본문[5]>16: raise ValueError('too many screens')
                     본문+=정확한값(접속자,본문[5]*16)
                 else: raise ValueError('unsupported RFB message {}'.format(분류))
-                서버.sendall(bytes([분류])+본문)
-        except (OSError,EOFError,ValueError) as 오류:
-            if str(오류): print('VNC client:',오류,file=sys.stderr,flush=True)
+                сервер.sendall(bytes([분류])+본문)
+        except (OSError,EOFError,ValueError) as Хатолик:
+            if str(Хатолик): print('VNC client:',Хатолик,file=sys.stderr,flush=True)
         finally:
-            for 소켓 in (접속자,서버):
+            for 소켓 in (접속자,сервер):
                 try: 소켓.shutdown(socket.SHUT_RDWR)
                 except OSError: pass
                 소켓.close()
@@ -267,7 +267,7 @@ def 바탕화면실행(접속번호=5902, 통신사용=False, 파일전송접속
                     try: 실행과정.wait(timeout=5)
                     except subprocess.TimeoutExpired: 실행과정.kill(); 실행과정.wait()
                 읽기작업.join(timeout=2); 실행과정.stdin.close(); 실행과정.stdout.close(); signal.signal(signal.SIGTERM,이전항목)
-            if 통신다리항목 and 통신다리항목.오류: raise RuntimeError('network bridge: '+통신다리항목.오류)
+            if 통신다리항목 and 통신다리항목.Хатолик: raise RuntimeError('network bridge: '+통신다리항목.Хатолик)
             return 0 if 가로채기됨 else 실행과정.returncode
 
 

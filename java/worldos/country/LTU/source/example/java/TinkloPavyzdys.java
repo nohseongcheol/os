@@ -16,9 +16,9 @@ public class TinkloPavyzdys {
             Prisijungti.SKIRTASIS_LAIKAS(700);
             byte[] žinutė = 문자.koduoti("JAVA TCP Lietuvių\n");
             Prisijungti.Išvestis().Rašymas(žinutė);
-            įvesties_srautas 입력 = Prisijungti.입력();
+            įvesties_srautas Įvesti = Prisijungti.Įvesti();
             for (int numeris = 0; numeris < 문자.baitas_COUNT(žinutė); numeris++) {
-                검사.참인지(입력.Skaitymas() == (žinutė[numeris] & 255), "TCP atsakyti 불일치");
+                검사.참인지(Įvesti.Skaitymas() == (žinutė[numeris] & 255), "TCP atsakyti 불일치");
             }
         } finally { Prisijungti.Užverti(); }
         paketų_kelio_schema_kanalas dalyvis = paketų_kelio_schema_kanalas.Atverti(0);

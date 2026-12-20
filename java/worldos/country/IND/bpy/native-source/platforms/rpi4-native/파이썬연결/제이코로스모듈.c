@@ -5,8 +5,8 @@
 #include "호출.h"
 #include "통신규약.h"
 static intptr_t 결과검사(intptr_t 결과) { if (결과 < 0) mp_raise_OSError(-결과); return 결과; }
-static const char *경로인수(mp_obj_t 값) {
-    size_t 개수; const char *경로 = mp_obj_str_get_data(값, &개수);
+static const char *경로인수(mp_obj_t মান) {
+    size_t 개수; const char *경로 = mp_obj_str_get_data(মান, &개수);
     if (!개수 || 개수 > 63) mp_raise_OSError(36 /* ENAMETOOLONG */);
     for (size_t 순번 = 0; 순번 < 개수; 순번++) if (!경로[순번]) mp_raise_OSError(MP_EINVAL);
     return 경로;
@@ -16,21 +16,21 @@ static mp_obj_t 파일읽기(mp_obj_t 이름) {
     // Allocate before opening would need a maximum-sized buffer. Protect fd across allocation failure.
     nlr_buf_t 비지역복귀;
     if (nlr_push(&비지역복귀) == 0) {
-        size_t 크기 = 결과검사(사용자호출(9, 파일기술자, 0, 0, 0, 0, 0));
-        vstr_t 자료; vstr_init_len(&자료, 크기);
-        intptr_t 결과 = 사용자호출(2, 파일기술자, (uintptr_t)자료.buf, 크기, 0, 0, 0);
+        size_t সাইজ = 결과검사(사용자호출(9, 파일기술자, 0, 0, 0, 0, 0));
+        vstr_t 자료; vstr_init_len(&자료, সাইজ);
+        intptr_t 결과 = 사용자호출(2, 파일기술자, (uintptr_t)자료.buf, সাইজ, 0, 0, 0);
         결과검사(결과); 자료.len = 결과;
-        mp_obj_t 값 = mp_obj_new_bytes_from_vstr(&자료);
-        nlr_pop(); 사용자호출(4, 파일기술자, 0, 0, 0, 0, 0); return 값;
+        mp_obj_t মান = mp_obj_new_bytes_from_vstr(&자료);
+        nlr_pop(); 사용자호출(4, 파일기술자, 0, 0, 0, 0, 0); return মান;
     }
     사용자호출(4, 파일기술자, 0, 0, 0, 0, 0); nlr_jump(비지역복귀.ret_val);
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(파일읽기객체, 파일읽기);
 static mp_obj_t 표준입력읽기(mp_obj_t 한도) {
-    mp_int_t 크기=mp_obj_get_int(한도);
-    if(크기<0||크기>16384) mp_raise_OSError(MP_EINVAL);
-    vstr_t 자료; vstr_init_len(&자료,크기);
-    intptr_t 개수=사용자호출(2,0,(uintptr_t)자료.buf,크기,0,0,0);
+    mp_int_t সাইজ=mp_obj_get_int(한도);
+    if(সাইজ<0||সাইজ>16384) mp_raise_OSError(MP_EINVAL);
+    vstr_t 자료; vstr_init_len(&자료,সাইজ);
+    intptr_t 개수=사용자호출(2,0,(uintptr_t)자료.buf,সাইজ,0,0,0);
     if(개수<0) { vstr_clear(&자료); 결과검사(개수); }
     자료.len=개수; return mp_obj_new_bytes_from_vstr(&자료);
 }
@@ -52,8 +52,8 @@ static mp_obj_t 사각형그리기(size_t 개수, const mp_obj_t *인수배열) 
 }
 static MP_DEFINE_CONST_FUN_OBJ_VAR_BETWEEN(사각형객체, 5, 5, 사각형그리기);
 static mp_obj_t 화면크기읽기(void) {
-    mp_obj_t 크기[2] = {mp_obj_new_int(결과검사(화면너비읽기())), mp_obj_new_int(결과검사(화면높이읽기()))};
-    return mp_obj_new_tuple(2, 크기);
+    mp_obj_t সাইজ[2] = {mp_obj_new_int(결과검사(화면너비읽기())), mp_obj_new_int(결과검사(화면높이읽기()))};
+    return mp_obj_new_tuple(2, সাইজ);
 }
 static MP_DEFINE_CONST_FUN_OBJ_0(화면크기객체, 화면크기읽기);
 static mp_obj_t 화면입력기다리기(void) { return mp_obj_new_int(결과검사(화면키기다리기())); }
@@ -76,16 +76,16 @@ static mp_obj_t 전문전송(mp_obj_t 파일기술자, mp_obj_t 접속번호, mp
     return mp_obj_new_int(결과검사(사용자호출(34, mp_obj_get_int(파일기술자), (uintptr_t)자료.buf, 자료.len, 0, (uintptr_t)&첫째값, sizeof(첫째값))));
 }
 static MP_DEFINE_CONST_FUN_OBJ_3(전문전송객체, 전문전송);
-static uint32_t 인터넷주소읽기(mp_obj_t 값) {
-    size_t 길이; const char *글=mp_obj_str_get_data(값,&길이);
+static uint32_t 인터넷주소읽기(mp_obj_t মান) {
+    size_t 길이; const char *글=mp_obj_str_get_data(মান,&길이);
     unsigned 현재위치=0; uint32_t 주소=0;
     for(unsigned 부분=0;부분<4;부분++) {
-        unsigned 값=0,숫자수=0;
+        unsigned মান=0,숫자수=0;
         while(현재위치<길이&&글[현재위치]>='0'&&글[현재위치]<='9') {
-            값=값*10+글[현재위치++]-'0'; if(++숫자수>3||값>255)mp_raise_OSError(MP_EINVAL);
+            মান=মান*10+글[현재위치++]-'0'; if(++숫자수>3||মান>255)mp_raise_OSError(MP_EINVAL);
         }
         if(!숫자수)mp_raise_OSError(MP_EINVAL);
-        주소=주소<<8|값;
+        주소=주소<<8|মান;
         if(부분<3&&(현재위치>=길이||글[현재위치++]!='.'))mp_raise_OSError(MP_EINVAL);
     }
     if(현재위치!=길이)mp_raise_OSError(MP_EINVAL);
@@ -101,8 +101,8 @@ static mp_obj_t 전문주소전송(size_t 항목수, const mp_obj_t *인수배�
 static MP_DEFINE_CONST_FUN_OBJ_VAR_BETWEEN(전문주소전송객체,4,4,전문주소전송);
 static mp_obj_t 전문수신(mp_obj_t 파일기술자) {
     unsigned char 자료[512]; struct pk_sockaddr_in 상대; pk_socklen_t 길이값 = sizeof(상대);
-    intptr_t 크기 = 결과검사(사용자호출(35, mp_obj_get_int(파일기술자), (uintptr_t)자료, 512, 0, (uintptr_t)&상대, (uintptr_t)&길이값));
-    mp_obj_t 값들[2] = {mp_obj_new_bytes(자료, 크기), MP_OBJ_NEW_SMALL_INT(pk_htons(상대.sin_port))};
+    intptr_t সাইজ = 결과검사(사용자호출(35, mp_obj_get_int(파일기술자), (uintptr_t)자료, 512, 0, (uintptr_t)&상대, (uintptr_t)&길이값));
+    mp_obj_t 값들[2] = {mp_obj_new_bytes(자료, সাইজ), MP_OBJ_NEW_SMALL_INT(pk_htons(상대.sin_port))};
     return mp_obj_new_tuple(2, 값들);
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(전문수신객체, 전문수신);

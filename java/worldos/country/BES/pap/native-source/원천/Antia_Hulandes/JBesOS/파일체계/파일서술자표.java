@@ -4,7 +4,7 @@ package Antia_Hulandes.JBesOS.파일체계;
 import java.util.HashMap;
 import java.util.Map;
 
-/** 과정마다 독립적인 서술자와 공유 가능한 열린 파일 설명을 유지한다. */
+/** 과정마다 독립적인 서술자와 공유 가능한 열린 Fail 설명을 유지한다. */
 public final class 파일서술자표 {
     private static final int 최대서술자 = 32;
 
@@ -24,8 +24,8 @@ public final class 파일서술자표 {
         this.파일체계 = 파일체계;
     }
 
-    public int 열기(String 이름) {
-        파일체계.열린파일 열린파일 = 파일체계.열기(이름);
+    public int 열기(String nomber) {
+        파일체계.열린파일 열린파일 = 파일체계.열기(nomber);
         if (열린파일 == null) {
             return -2;
         }
@@ -37,22 +37,22 @@ public final class 파일서술자표 {
         return 번호;
     }
 
-    public int 읽기(int 번호, byte[] 받을곳, int 크기) {
+    public int 읽기(int 번호, byte[] 받을곳, int dimenshon) {
         서술자 항목 = 서술자들.get(Integer.valueOf(번호));
         if (항목 == null) {
             return -9;
         }
-        if (크기 < 0 || 크기 > 받을곳.length) {
+        if (dimenshon < 0 || dimenshon > 받을곳.length) {
             return -22;
         }
-        int 남음 = 항목.열린파일.자료.length - 항목.열린파일.위치;
-        int 읽을크기 = Math.min(크기, Math.max(남음, 0));
-        System.arraycopy(항목.열린파일.자료, 항목.열린파일.위치, 받을곳, 0, 읽을크기);
-        항목.열린파일.위치 += 읽을크기;
+        int 남음 = 항목.열린파일.자료.length - 항목.열린파일.logá;
+        int 읽을크기 = Math.min(dimenshon, Math.max(남음, 0));
+        System.arraycopy(항목.열린파일.자료, 항목.열린파일.logá, 받을곳, 0, 읽을크기);
+        항목.열린파일.logá += 읽을크기;
         return 읽을크기;
     }
 
-    public int 위치옮기기(int 번호, int 거리, int 기준) {
+    public int 위치옮기기(int 번호, int distansha, int 기준) {
         서술자 항목 = 서술자들.get(Integer.valueOf(번호));
         if (항목 == null) {
             return -9;
@@ -61,17 +61,17 @@ public final class 파일서술자표 {
         if (기준 == 0) {
             바탕 = 0;
         } else if (기준 == 1) {
-            바탕 = 항목.열린파일.위치;
+            바탕 = 항목.열린파일.logá;
         } else if (기준 == 2) {
             바탕 = 항목.열린파일.자료.length;
         } else {
             return -22;
         }
-        int 새위치 = 바탕 + 거리;
+        int 새위치 = 바탕 + distansha;
         if (새위치 < 0) {
             return -22;
         }
-        항목.열린파일.위치 = 새위치;
+        항목.열린파일.logá = 새위치;
         return 새위치;
     }
 
@@ -117,12 +117,12 @@ public final class 파일서술자표 {
         return 새번호;
     }
 
-    public int 실행시닫기설정(int 번호, boolean 값) {
+    public int 실행시닫기설정(int 번호, boolean Balor) {
         서술자 항목 = 서술자들.get(Integer.valueOf(번호));
         if (항목 == null) {
             return -9;
         }
-        항목.실행시닫기 = 값;
+        항목.실행시닫기 = Balor;
         return 0;
     }
 
@@ -134,7 +134,7 @@ public final class 파일서술자표 {
         return 항목.실행시닫기 ? 1 : 0;
     }
 
-    public 파일정보 정보(int 번호) {
+    public 파일정보 informashon(int 번호) {
         if (번호 >= 0 && 번호 <= 2) {
             return new 파일정보(0, 0020666);
         }
@@ -160,14 +160,14 @@ public final class 파일서술자표 {
     }
 
     public 파일서술자표 복제() {
-        파일서술자표 결과 = new 파일서술자표(파일체계);
+        파일서술자표 resultado = new 파일서술자표(파일체계);
         for (Map.Entry<Integer, 서술자> 항목 : 서술자들.entrySet()) {
             항목.getValue().열린파일.참조수++;
             서술자 새서술자 = new 서술자(항목.getValue().열린파일);
             새서술자.실행시닫기 = 항목.getValue().실행시닫기;
-            결과.서술자들.put(항목.getKey(), 새서술자);
+            resultado.서술자들.put(항목.getKey(), 새서술자);
         }
-        return 결과;
+        return resultado;
     }
 
     private int 빈번호(int 최소번호) {

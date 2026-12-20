@@ -4,7 +4,7 @@ public final class tsamaiso_sediriswa {
     static int aterese_Boleng;
     static boolean 같음(int tshupane, String Lefoko_SMS) { return 명령해석기.같음(tshupane, Lefoko_SMS); }
     static int 개수() { return 명령해석기.토큰수; }
-    static void palelo_Boleng(String MPUISE_eb81d7d9) { 명령해석기.결과=2; 단말.kwala(MPUISE_eb81d7d9); 단말.문자(10); }
+    static void palelo_Boleng(String MPUISE_eb81d7d9) { 명령해석기.botso=2; 단말.kwala(MPUISE_eb81d7d9); 단말.문자(10); }
     static void phoso(int Boleng) { 명령해석기.phoso(Boleng); }
     static void 수항목(String leina, int Boleng) { 단말.kwala(leina); 단말.수(Boleng); 단말.문자(10); }
     static int dijite_Boleng(int tshupane, int 한도) {
@@ -46,8 +46,8 @@ public final class tsamaiso_sediriswa {
         int aterese=aterese_Boleng;
         if(!주소읽기(dirisa+1)){palelo_Boleng("Invalid IPv4 netmask");return;} int mmaseke_Boleng=aterese_Boleng;
         if(!주소읽기(dirisa+2)){palelo_Boleng("Invalid IPv4 gateway");return;}
-        int 결과=보드.Neteweke_Diseting(0,aterese,mmaseke_Boleng,aterese_Boleng);
-        if(결과<0) { phoso(결과); if(결과==-16)단말.kwala("Close sockets and stop ftpd before changing address.\n"); }
+        int botso=보드.Neteweke_Diseting(0,aterese,mmaseke_Boleng,aterese_Boleng);
+        if(botso<0) { phoso(botso); if(botso==-16)단말.kwala("Close sockets and stop ftpd before changing address.\n"); }
         else { 단말.kwala("IPv4 configuration applied (until reboot)\n"); bontsha_Neteweke_kemo(); }
     }
     static void Neteweke_Taelo(boolean IP_aterese) {
@@ -92,22 +92,22 @@ public final class tsamaiso_sediriswa {
         if(setotwa<0 || !주소읽기(setotwa)){palelo_Boleng("ping: an IPv4 address is required (DNS is not configured)");return;}
         int aterese=aterese_Boleng, 보낸수=0, 받은수=0, 누적=0, 최솟값=100000, 최댓값=0;
         단말.kwala("PING ");kwala_aterese(aterese);단말.kwala(" 32 ICMP bytes\n");
-        boolean 계속=true;
-        for(int thulaganyo_Boleng=1;thulaganyo_Boleng<=횟수 && 계속;thulaganyo_Boleng++) {
+        boolean Tswelela=true;
+        for(int thulaganyo_Boleng=1;thulaganyo_Boleng<=횟수 && Tswelela;thulaganyo_Boleng++) {
             int 처리값=보드.응답보내기(aterese,thulaganyo_Boleng);
             if(처리값<0){phoso(처리값);break;}보낸수++;
             int dirisa=보드.밀리초();
-            while(보드.응답읽기(0)==-11 && 보드.밀리초()-dirisa<제한)if(!기다림(1)){계속=false;break;}
-            if(!계속)break;
+            while(보드.응답읽기(0)==-11 && 보드.밀리초()-dirisa<제한)if(!기다림(1)){Tswelela=false;break;}
+            if(!Tswelela)break;
             if(보드.응답읽기(0)==0){
-                int 시간=보드.응답읽기(1);받은수++;누적+=시간;if(시간<최솟값)최솟값=시간;if(시간>최댓값)최댓값=시간;
-                단말.kwala("32 bytes from ");kwala_aterese(aterese);단말.kwala(" seq=");단말.수(thulaganyo_Boleng);단말.kwala(" ttl=");단말.수(보드.응답읽기(2));단말.kwala(" time=");단말.수(시간);단말.kwala(" ms\n");
+                int nako=보드.응답읽기(1);받은수++;누적+=nako;if(nako<최솟값)최솟값=nako;if(nako>최댓값)최댓값=nako;
+                단말.kwala("32 bytes from ");kwala_aterese(aterese);단말.kwala(" seq=");단말.수(thulaganyo_Boleng);단말.kwala(" ttl=");단말.수(보드.응답읽기(2));단말.kwala(" time=");단말.수(nako);단말.kwala(" ms\n");
             }else{단말.kwala("Request timeout seq=");단말.수(thulaganyo_Boleng);단말.문자(10);}
-            if(thulaganyo_Boleng<횟수)계속=기다림(200);
+            if(thulaganyo_Boleng<횟수)Tswelela=기다림(200);
         }
         단말.수(보낸수);단말.kwala(" transmitted, ");단말.수(받은수);단말.kwala(" received, ");단말.수(보낸수==0?100:(보낸수-받은수)*100/보낸수);단말.kwala("% packet loss\n");
         if(받은수>0){단말.kwala("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/받은수);단말.문자('/');단말.수(최댓값);단말.kwala(" ms\n");}
-        명령해석기.결과=계속?(받은수==0?1:0):130;
+        명령해석기.botso=Tswelela?(받은수==0?1:0):130;
     }
     static void bontsha_Tiro() { 단말.kwala("up ");단말.수(보드.밀리초()/1000);단말.kwala(" seconds\n"); }
     static void bontsha_memori() {
@@ -153,7 +153,7 @@ public final class tsamaiso_sediriswa {
     }
     static void bontsha_thuso() {
         단말.kwala("--- Network / system commands ---\n");
-        for(int tshupane=0;tshupane<12;tshupane++){단말.kwala(표준말(tshupane));단말.kwala(" / ");단말.kwala(관리명령.Lefoko_SMS(tshupane));단말.kwala(" : ");단말.kwala(관리명령.설명(tshupane));단말.문자(10);}
+        for(int tshupane=0;tshupane<12;tshupane++){단말.kwala(표준말(tshupane));단말.kwala(" / ");단말.kwala(관리명령.Lefoko_SMS(tshupane));단말.kwala(" : ");단말.kwala(관리명령.Tlhaloso(tshupane));단말.문자(10);}
         단말.kwala("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.kwala("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.kwala("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

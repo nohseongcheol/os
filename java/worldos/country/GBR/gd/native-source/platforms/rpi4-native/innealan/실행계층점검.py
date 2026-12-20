@@ -18,22 +18,22 @@ from 되돌림시험서버 import 되돌림시험서버
 
 
 def ruith():
-    출력 = tilg_freumh / 'build/verification/execution-network-review'
-    출력.mkdir(parents=True, exist_ok=True)
+    às_chur = tilg_freumh / 'build/verification/execution-network-review'
+    às_chur.mkdir(parents=True, exist_ok=True)
     aithisg_VALUE = {'passed': False, 'linux_loaded': False, 'checks': [],
           'kernel_sha256': hashlib.sha256((tilg_freumh / 'build/kernel8.img').read_bytes()).hexdigest(),
           'network_scope': 'QEMU guest <-> independent host TCP/UDP peers; not a public Internet or remote LAN test'}
     tùs_faidhlichean = {
         '권한점검': '''public class 권한점검 {
- public static void main(String[] 인수) {
+ public static void main(String[] Argamaidean) {
   System.out.println("EL0_PROBE_READY");
   int 수 = 0; while (true) { 수++; }
  }
 }''',
         'lìonra_seic': '''import java.net.*;
 public class lìonra_seic {
- public static void main(String[] 인수) throws Exception {
-  Socket CONNECT = new Socket("10.0.2.2", Integer.parseInt(인수[0]));
+ public static void main(String[] Argamaidean) throws Exception {
+  Socket CONNECT = new Socket("10.0.2.2", Integer.parseInt(Argamaidean[0]));
   CONNECT.setSoTimeout(3000);
   byte[] SMS = "TCP 한글\\n".getBytes("UTF-8");
   CONNECT.getOutputStream().write(SMS);
@@ -42,7 +42,7 @@ public class lìonra_seic {
   CONNECT.close();
   DatagramSocket 종단 = new DatagramSocket(); 종단.setSoTimeout(3000);
   SMS = "UDP 한글".getBytes("UTF-8");
-  종단.send(new DatagramPacket(SMS, SMS.length, InetAddress.getByName("10.0.2.2"), Integer.parseInt(인수[1])));
+  종단.send(new DatagramPacket(SMS, SMS.length, InetAddress.getByName("10.0.2.2"), Integer.parseInt(Argamaidean[1])));
   byte[] freagair = new byte[64]; DatagramPacket 전문 = new DatagramPacket(freagair, freagair.length);
   종단.receive(전문);
   if (전문.getLength() != SMS.length) throw new RuntimeException("UDP length");
@@ -53,7 +53,7 @@ public class lìonra_seic {
 }''',
         '수신점검': '''import java.net.*;
 public class 수신점검 {
- public static void main(String[] 인수) throws Exception {
+ public static void main(String[] Argamaidean) throws Exception {
   ServerSocket frithealaiche_VALUE = new ServerSocket(9300); frithealaiche_VALUE.setSoTimeout(5000);
   DatagramSocket 종단 = new DatagramSocket(9301); 종단.setSoTimeout(5000);
   System.out.println("INBOUND_READY");
@@ -67,9 +67,9 @@ public class 수신점검 {
 }''',
     }
     for Ainm, tùs in tùs_faidhlichean.items():
-        (출력 / (Ainm + '.java')).write_text(tùs, encoding='utf-8')
-    subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(출력)] +
-                          [str(출력 / (Ainm + '.java')) for Ainm in tùs_faidhlichean])
+        (às_chur / (Ainm + '.java')).write_text(tùs, encoding='utf-8')
+    subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(às_chur)] +
+                          [str(às_chur / (Ainm + '.java')) for Ainm in tùs_faidhlichean])
     LOG_ràgh = bytearray()
     def 빈접속번호(TYPE_roinn_seòrsa=socket.SOCK_STREAM):
         with socket.socket(socket.AF_INET, TYPE_roinn_seòrsa) as lorg_VALUE:
@@ -87,8 +87,8 @@ public class 수신점검 {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             tagh_nì = selectors.DefaultSelector()
             tagh_nì.register(Pròiseas_VALUE.stdout, selectors.EVENT_READ)
-            def 받기(show_VALUE=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def 받기(show_VALUE=b'jkoros-native> ', 처음=0, Crìoch=60):
+                끝 = time.monotonic() + Crìoch
                 while show_VALUE not in LOG_ràgh[처음:]:
                     if time.monotonic() > 끝 or Pròiseas_VALUE.poll() is not None:
                         raise AssertionError('Missing ' + repr(show_VALUE) + '\n' + LOG_ràgh[처음:].decode('utf-8', 'replace'))
@@ -111,10 +111,10 @@ public class 수신점검 {
                 smachd_VALUE.connect(str(smachd_slighe))
                 sruth_VALUE = smachd_VALUE.makefile('rwb')
                 json.loads(sruth_VALUE.readline())
-                def 요청(treòrachadh_VALUE, 인수=None):
+                def 요청(treòrachadh_VALUE, Argamaidean=None):
                     dàta = {'execute': treòrachadh_VALUE}
-                    if 인수 is not None:
-                        dàta['arguments'] = 인수
+                    if Argamaidean is not None:
+                        dàta['arguments'] = Argamaidean
                     sruth_VALUE.write((json.dumps(dàta) + '\n').encode())
                     sruth_VALUE.flush()
                     while True:
@@ -144,7 +144,7 @@ public class 수신점검 {
                     tar_chur_VALUE.connect('127.0.0.4', 파일접속번호, timeout=20)
                     tar_chur_VALUE.login()
                     for Ainm in tùs_faidhlichean:
-                        tar_chur_VALUE.storbinary('STOR ' + Ainm + '.class', io.BytesIO((출력 / (Ainm + '.class')).read_bytes()))
+                        tar_chur_VALUE.storbinary('STOR ' + Ainm + '.class', io.BytesIO((às_chur / (Ainm + '.class')).read_bytes()))
                 처음 = len(LOG_ràgh)
                 cuir('java 권한점검\n'.encode())
                 받기(b'EL0_PROBE_READY\r\n', 처음)
@@ -164,7 +164,7 @@ public class 수신점검 {
                     assert 'OUTBOUND_TCP_UDP_PASS' in SMS and 'exit 0' in SMS, SMS
                     assert seise_VALUE.수신됨 == {'tcp': 'TCP 한글\n'.encode(), 'udp': 'UDP 한글'.encode()}, seise_VALUE.수신됨
                     assert not seise_VALUE.오류들, seise_VALUE.오류들
-                    aithisg_VALUE['outbound_peers'] = {종류: dàta.decode() for 종류, dàta in seise_VALUE.수신됨.items()}
+                    aithisg_VALUE['outbound_peers'] = {clò: dàta.decode() for clò, dàta in seise_VALUE.수신됨.items()}
                 처음 = len(LOG_ràgh)
                 cuir('java 수신점검\n'.encode())
                 받기(b'INBOUND_READY\r\n', 처음)
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOG_ràgh)
                 cuir('java 창예제\n'.encode())
-                받기('GUI 예제 Ullaich: 창예제\r\n'.encode(), 처음)
+                받기('GUI Buill_eisimpleir Ullaich: 창예제\r\n'.encode(), 처음)
                 처음 = len(LOG_ràgh)
                 cuir(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)
@@ -210,8 +210,8 @@ public class 수신점검 {
             except subprocess.TimeoutExpired:
                 Pròiseas_VALUE.kill()
                 Pròiseas_VALUE.wait()
-        (출력 / 'serial.log').write_bytes(LOG_ràgh)
-        (출력 / 'report.json').write_text(json.dumps(aithisg_VALUE, ensure_ascii=False, indent=2) + '\n')
+        (às_chur / 'serial.log').write_bytes(LOG_ràgh)
+        (às_chur / 'report.json').write_text(json.dumps(aithisg_VALUE, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps({Iuchair_VALUE: aithisg_VALUE[Iuchair_VALUE] for Iuchair_VALUE in ('passed', 'checks', 'network_scope')}, ensure_ascii=False, indent=2))
 
 

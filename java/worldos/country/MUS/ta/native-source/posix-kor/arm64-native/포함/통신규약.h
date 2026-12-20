@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* தமிழ் 자료형은 மேக்ரோ_மதிப்பு 별칭이 아닌 독립된 구조체다.
- * முகவரி(住所)는 도착할 곳, 갈래는 முகவரி இயக்க_முறைமை_மதிப்பு, 전문(電文)은 경계 있는 통신 자료다. */
+ * முகவரி(住所)는 도착할 곳, 갈래는 முகவரி இயக்க_முறைமை_மதிப்பு, 전문(電文)은 எல்லை 있는 தொடர்பு 자료다. */
 enum பிணையம்_மாறிலி {
     இணையம்_குடும்பம் = 2, தொடரோடி_பிணையம் = 1, 전문통신 = 2,
     흐름전송규약 = 6, 전문전송규약 = 17,
@@ -46,14 +46,14 @@ int இணை_பிணையம்(int முடிவுப்_புள்ள
 int 통신연결기다리기(int முடிவுப்_புள்ளி, int 대기수);
 int ஏற்றுக்கொள்_நெட்வொர்க்_இணைப்பு(int முடிவுப்_புள்ளி, struct 통신주소 *முகவரி, 통신주소길이형 *நீளம்_மதிப்பு);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
+int pk_connect(int fd, const struct pk_sockaddr *முகவரி, pk_socklen_t நீளம்_மதிப்பு);
 int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_accept(int fd, struct pk_sockaddr *முகவரி, pk_socklen_t *நீளம்_மதிப்பு);
+int pk_socket(int முகவரி_குடும்பம், int type, int இடமாற்று_நெறிமுறை);
+int pk_bind(int fd, const struct pk_sockaddr *முகவரி, pk_socklen_t நீளம்_மதிப்பு);
+intptr_t pk_sendto(int fd, const void *தரவு, size_t count, int அமைப்புகள், const struct pk_sockaddr *முகவரி, pk_socklen_t நீளம்_மதிப்பு);
+intptr_t pk_recvfrom(int fd, void *தரவு, size_t count, int அமைப்புகள், struct pk_sockaddr *முகவரி, pk_socklen_t *நீளம்_மதிப்பு);
+int pk_getsockname(int fd, struct pk_sockaddr *முகவரி, pk_socklen_t *நீளம்_மதிப்பு);
 #ifdef __cplusplus
 }
 #endif

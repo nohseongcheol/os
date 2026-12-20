@@ -2,7 +2,7 @@
 
 대상은 `platforms/rpi4-native`의 자체 Java Khenele_Boleng, modirisi JVM, C motšhine Golaganya,
 TCP/UDP·FTP, C 번역기 이식부, MicroPython 이식부, aga_tsamaiso·diragatsa_Taelo·시험 도구다.
-`golang/worldos/나라/KOR/Motswedi`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
+`golang/worldos/fatshe/KOR/Motswedi`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
 x86 Java 커널과 공용 x86·ARM64 미리 번역기의 자체 선언도 명명 검사에 포함한다.
 Linux 실행판의 pinagare Thuluse, OpenJDK 보조 Thuluse 및 외부 배포 Motswedi_sebopego_sa_tshedimosetso 전체를
 한국어로 다시 작성했다는 뜻은 아니다.
@@ -44,7 +44,7 @@ Linux 실행판의 pinagare Thuluse, OpenJDK 보조 Thuluse 및 외부 배포 Mo
 | 구현 | 한국어 tsela |
 |---|---|
 | Khenele_Boleng·setlhalosataelo·faele boalo_Boleng | `Motswedi/*.java` |
-| modirisi JVM | `modirisi/자바/자바가상기계.java` |
+| modirisi JVM | `modirisi/Java/자바가상기계.java` |
 | ARM64 motšhine Golaganya | `motšhine/*.c`, `부팅/` |
 | TCP·UDP·FTP | `Neteweke_kokoanyodinepe/Neteweke_kokoanyodinepe.c`, `Neteweke_kokoanyodinepe/faele_fudusa.c` |
 | C 번역기 이식 | `시언어번역기/` |
@@ -138,7 +138,7 @@ ASCII 파일명과 Python의 영어 선언 위치를 기록한다.
 기존 호환 진입점에는 영어 이름이 남아 있다. 따라서 전체 저장소가
 예약어 외 100% 한국어라고 판정하지 않는다.
 `Thuluse/명명검사.py --시언어`는 e_e_dirisiwang ARM64 소스의 선언, C 의미 분석,
-x86 Java 커널과 공용 번역기의 자체 선언, Java 예제 전체 setlhaodi_Boleng,
+x86 Java 커널과 공용 번역기의 자체 선언, Java Sekai 전체 setlhaodi_Boleng,
 ARM64 Python 예제와 직접 GUI/가닥에 표준 래퍼가 없는지를 별도로 검사한다.
 
 ## ga_jaana_selwana 기능을 기준으로 보완한 leina
@@ -164,7 +164,7 @@ faele 이름은 주된 기능을 나타내고, TIRISO_Boleng 이름은 행동을
 추가로 보존한 C·POSIX/lwIP/libassh 이름의 이유는
 [규격이름근거.json](규격이름근거.json)에 기록한다.
 `시언어번역기/번역기.c`는 TinyCC 외부 원문을 포함하는 Golaganya 파일로 자체 선언이 없어서
-C 자체 선언 분석에서는 제외한다. tota_tshedimosetso Khenele_Boleng 빌드에서는 계속 컴파일한다.
+C 자체 선언 분석에서는 제외한다. tota_tshedimosetso Khenele_Boleng 빌드에서는 Tswelela 컴파일한다.
 
 ### 말의 뿌리와 새로운 복합 leina
 

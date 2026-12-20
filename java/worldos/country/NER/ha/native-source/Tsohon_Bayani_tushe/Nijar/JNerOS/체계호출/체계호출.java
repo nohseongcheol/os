@@ -78,8 +78,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().Rufe(서술자);
     }
 
-    public int 위치옮기기(haryar_aikin_na_ura_Daraja 현재과정, int 서술자, int 거리, int 기준) {
-        return 현재과정.파일서술자().위치옮기기(서술자, 거리, 기준);
+    public int 위치옮기기(haryar_aikin_na_ura_Daraja 현재과정, int 서술자, int nisa, int 기준) {
+        return 현재과정.파일서술자().위치옮기기(서술자, nisa, 기준);
     }
 
     public int 서술자복제(haryar_aikin_na_ura_Daraja 현재과정, int 서술자) {

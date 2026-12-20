@@ -38,5 +38,188 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Konfigurason",
+      "오류": "Eru",
+      "파일": "Fixeru",
+      "도구": "Feramentas",
+      "취소": "Kansela",
+      "둘": "dos",
+      "밀리초": "milisigundu",
+      "비트": "bit",
+      "설명": "Diskrison",
+      "실패": "fadja",
+      "암호": "Senha",
+      "초": "sigundu",
+      "하나": "un",
+      "화소": "piksel",
+      "나라": "país",
+      "위치": "lugar",
+      "이름": "nómi",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "나라": [
+      "país",
+      "wikt-native/Kabuverdianu",
+      {
+        "entry_language": "Kabuverdianu",
+        "form": "país",
+        "language": "pt",
+        "relation": "derived"
+      }
+    ],
+    "도구": [
+      "Feramentas",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "dos",
+      "wikt/two",
+      {
+        "entry_language": "Kabuverdianu",
+        "form": "dois",
+        "language": "pt",
+        "relation": "derived"
+      }
+    ],
+    "밀리초": [
+      "milisigundu",
+      "cldr/duration-millisecond"
+    ],
+    "비트": [
+      "bit",
+      "cldr/digital-bit"
+    ],
+    "설명": [
+      "Diskrison",
+      "mw/listfiles_description"
+    ],
+    "실패": [
+      "fadja",
+      "wikt/failure",
+      {
+        "entry_language": "Kabuverdianu",
+        "form": "falha",
+        "language": "pt",
+        "relation": "derived"
+      }
+    ],
+    "암호": [
+      "Senha",
+      "mw/userlogin-yourpassword"
+    ],
+    "위치": [
+      "lugar",
+      "wikt-native/Kabuverdianu",
+      {
+        "entry_language": "Kabuverdianu",
+        "form": "lugar",
+        "language": "pt",
+        "relation": "derived"
+      }
+    ],
+    "이름": [
+      "nómi",
+      "wikt-native/Kabuverdianu",
+      {
+        "entry_language": "Kabuverdianu",
+        "form": "nome",
+        "language": "pt",
+        "relation": "derived"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "초": [
+      "sigundu",
+      "cldr/duration-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "un",
+      "wikt/one",
+      {
+        "entry_language": "Kabuverdianu",
+        "form": "um",
+        "language": "pt",
+        "relation": "derived"
+      }
+    ],
+    "화소": [
+      "piksel",
+      "cldr/graphics-pixel"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Kabuverdianu/país": {
+      "url": "https://en.wiktionary.org/wiki/pa%C3%ADs#Kabuverdianu",
+      "language": "kea"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/failure": {
+      "url": "https://en.wiktionary.org/wiki/failure#English"
+    },
+    "wikt-native/Kabuverdianu/lugar": {
+      "url": "https://en.wiktionary.org/wiki/lugar#Kabuverdianu",
+      "language": "kea"
+    },
+    "wikt-native/Kabuverdianu/nómi": {
+      "url": "https://en.wiktionary.org/wiki/n%C3%B3mi#Kabuverdianu",
+      "language": "kea"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
   }
 }

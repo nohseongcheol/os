@@ -12,8 +12,8 @@ import zipfile
 
 def Corso_voce_nome(path):
     """Read this_class, accepting all current constant-pool tags."""
-    from compilatore import 자료읽기, 수정유티에프해독, errore_di_compilazione
-    r = 자료읽기(Path(path).read_bytes())
+    from compilatore import leggiDati, decodificaUTF8Modificato, errore_di_compilazione
+    r = leggiDati(Path(path).read_bytes())
     if r.numero('I') != 0xcafebabe:
         raise errore_di_compilazione('Java Corso_VALORE 표식이 아님: ' + str(path))
     r.Lettura(4)
@@ -22,7 +22,7 @@ def Corso_voce_nome(path):
     while i < len(pool):
         tag = r.numero('B')
         if tag == 1:
-            pool[i] = 수정유티에프해독(r.Lettura(r.numero('H')))
+            pool[i] = decodificaUTF8Modificato(r.Lettura(r.numero('H')))
         elif tag in (7, 8, 16, 19, 20):
             pool[i] = r.numero('H')
         elif tag in (3, 4, 9, 10, 11, 12, 17, 18):
@@ -61,7 +61,7 @@ def Crea_voce(args):
     inputs = [Path(p).resolve() for p in args.sources]
     dependencies = [Path(p).resolve() for p in args.classpath]
     if output.resolve() in inputs + dependencies:
-        raise errore_di_compilazione('출력이 입력과 같음')
+        raise errore_di_compilazione('출력이 입력과 testoDiUguaglianza')
     for p in inputs + dependencies:
         if not p.exists():
             raise errore_di_compilazione('입력이 없음: ' + str(p))

@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java ക്ലാസ്_മൂല്യം 파일에서 독립 ARM64 커널용 C 원문을 만든다. ഹോസ്റ്റ് JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class വിവർത്തനം_തെറ്റ് extends RuntimeException {
-        വിവർത്തനം_തെറ്റ്(String 설명) { super(설명); }
+        വിവർത്തനം_തെറ്റ്(String വിവരണം) { super(വിവരണം); }
     }
     static final class ഡാറ്റാ_റീഡര് {
         final byte[] ഡാറ്റാ;
@@ -56,8 +56,8 @@ public final class 기계어미리번역 {
             റീഡര്_മൂല്യം.വായന(4);
             int 개수 = റീഡര്_മൂല്യം.두바이트(); 상수종류 = new int[개수]; സ്ഥിരം_ഡാറ്റാ = new Object[개수];
             for (int 순번 = 1; 순번 < 개수; 순번++) {
-                int 종류 = റീഡര്_മൂല്യം.한바이트(); 상수종류[순번] = 종류;
-                switch (종류) {
+                int ഗണം = റീഡര്_മൂല്യം.한바이트(); 상수종류[순번] = ഗണം;
+                switch (ഗണം) {
                     case 1:
                         int ദൈര്_ഘ്യം_മൂല്യം = റീഡര്_മൂല്യം.두바이트();
                         byte[] പ്രതീകം_ബഫര് = റീഡര്_മൂല്യം.വായന(ദൈര്_ഘ്യം_മൂല്യം), 길이붙인자료 = new byte[ദൈര്_ഘ്യം_മൂല്യം + 2];
@@ -71,7 +71,7 @@ public final class 기계어미리번역 {
                     case 9: case 10: case 11: case 12: case 18:
                         സ്ഥിരം_ഡാറ്റാ[순번] = new int[]{റീഡര്_മൂല്യം.두바이트(), റീഡര്_മൂല്യം.두바이트()}; break;
                     case 15: സ്ഥിരം_ഡാറ്റാ[순번] = new int[]{റീഡര്_മൂല്യം.한바이트(), റീഡര്_മൂല്യം.두바이트()}; break;
-                    default: throw new വിവർത്തനം_തെറ്റ്("지원하지 않는 സ്ഥിരം_മൂല്യം 종류: " + 종류);
+                    default: throw new വിവർത്തനം_തെറ്റ്("지원하지 않는 സ്ഥിരം_മൂല്യം ഗണം: " + ഗണം);
                 }
             }
             റീഡര്_മൂല്യം.두바이트(); പേരു് = ക്ലാസ്_നാ_മം(റീഡര്_മൂല്യം.두바이트());
@@ -134,10 +134,10 @@ public final class 기계어미리번역 {
         }
         return അളവ്;
     }
-    static String nbsp_ചിഹ്നം(String 종류, String... 부분들) {
+    static String nbsp_ചിഹ്നം(String ഗണം, String... 부분들) {
         try {
             byte[] ഹാഷ്_ഫയല് = MessageDigest.getInstance("SHA-256").digest(String.join("\0", 부분들).getBytes(StandardCharsets.UTF_8));
-            StringBuilder പദാവലി = new StringBuilder("j_" + 종류 + "_");
+            StringBuilder പദാവലി = new StringBuilder("j_" + ഗണം + "_");
             for (int 순번 = 0; 순번 < 12; 순번++) പദാവലി.append(String.format(Locale.ROOT, "%02x", ഹാഷ്_ഫയല്[순번] & 255));
             return പദാവലി.toString();
         } catch (Exception പിശക്) { throw new വിവർത്തനം_തെറ്റ്(പിശക്.toString()); }
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (കമാന്_ഡ്_ഡാറ്റാ.സ്ഥാനം % 4 != 0) കമാന്_ഡ്_ഡാറ്റാ.한바이트();
                 int സ്ഥിരസ്ഥിതി_മൂല്യം = കമാന്_ഡ്_ഡാറ്റാ.네바이트(); ഫലം.add("a = POP();");
                 if (ആജ്ഞ == 170) {
-                    int 아래 = കമാന്_ഡ്_ഡാറ്റാ.네바이트(), 위 = കമാന്_ഡ്_ഡാറ്റാ.네바이트(); long 개수 = (long)위 - 아래 + 1;
+                    int താഴെ = കമാന്_ഡ്_ഡാറ്റാ.네바이트(), മുകളില് = കമാന്_ഡ്_ഡാറ്റാ.네바이트(); long 개수 = (long)മുകളില് - താഴെ + 1;
                     if (개수 < 1 || 개수 > (കമാന്_ഡ്_ഡാറ്റാ.ഡാറ്റാ.length - കമാന്_ഡ്_ഡാറ്റാ.സ്ഥാനം) / 4) throw new വിവർത്തനം_തെറ്റ്("switch ക്ലിപ്പ് പിശക്");
-                    for (long മൂല്യം = 아래; മൂല്യം <= 위; മൂല്യം++) 분기넣기(ഫലം, ശാഖ_ലിസ്റ്റ്, സ്ഥാനം, കമാന്_ഡ്_ഡാറ്റാ.네바이트(), "(int32_t)a == (" + മൂല്യം + ")");
+                    for (long മൂല്യം = താഴെ; മൂല്യം <= മുകളില്; മൂല്യം++) 분기넣기(ഫലം, ശാഖ_ലിസ്റ്റ്, സ്ഥാനം, കമാന്_ഡ്_ഡാറ്റാ.네바이트(), "(int32_t)a == (" + മൂല്യം + ")");
                 } else {
                     int 개수 = കമാന്_ഡ്_ഡാറ്റാ.네바이트(), മുൻവശം_ഡാറ്റാ = 0;
                     if (개수 < 0 || 개수 > (കമാന്_ഡ്_ഡാറ്റാ.ഡാറ്റാ.length - കമാന്_ഡ്_ഡാറ്റാ.സ്ഥാനം) / 8) throw new വിവർത്തനം_തെറ്റ്("switch വലിപ്പം പിശക്");
@@ -295,7 +295,7 @@ public final class 기계어미리번역 {
         }
         if (തിരഞ്ഞെടുക്കല്_മൂല്യം == null || (함수들.get(തിരഞ്ഞെടുക്കല്_മൂല്യം).ആക്സസ്_എന്_ട്രി & 0x100) != 0) throw new വിവർത്തനം_തെറ്റ്("내보낼 함수가 없음 또는 native കാര്യപ്രവര്_ത്തനം_മൂല്യം");
         함수형식 ఫార్మాట్_മൂല്യം = new 함수형식(തിരഞ്ഞെടുക്കല്_മൂല്യം.서술);
-        if ((진입점여부 && !ఫార్మాట్_മൂല്യം.인수.isEmpty()) || !Arrays.asList("V", "I").contains(ఫార్మాట్_മൂല്യം.반환)) throw new വിവർത്തനം_തെറ്റ്("എന്_ട്രി_പോയിന്_റ്_മൂല്യം 또는 C 경계 ఫార్మాట్_മൂല്യം പിശക്");
+        if ((진입점여부 && !ఫార్మాట్_മൂല്യം.인수.isEmpty()) || !Arrays.asList("V", "I").contains(ఫార్మాట్_മൂല്യം.반환)) throw new വിവർത്തനം_തെറ്റ്("എന്_ട്രി_പോയിന്_റ്_മൂല്യം 또는 C അതിർത്തി ఫార్మాట్_മൂല്യം പിശക്");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
         for (int 순번 = 0; 순번 < ఫార్మాట్_മൂല്യം.인수.size(); 순번++) {
             if (!ఫార్మాట్_മൂല്യം.인수.get(순번).equals("I")) throw new വിവർത്തനം_തെറ്റ്("C 경계는 int 인수만 പിന്തുണ_മൂല്യം");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = 토막식.matcher(ഉറവിടം); StringBuffer അളവ് = new StringBuffer();
         while (찾개.find()) {
-            String പേരു് = 찾개.group(), 새이름 = പേരു്;
+            String പേരു് = 찾개.group(), പുതിയ_നാമം = പേരു്;
             if (!പേരു്.startsWith("//") && !പേരു്.startsWith("/*") && !പേരു്.startsWith("\"") && !പേരു്.startsWith("'") && !공개이름.contains(പേരു്)) {
-                새이름 = നാ_മം_పట్టిక.getOrDefault(പേരു്, പേരു്);
-                if (പേരു്.matches("a[0-9]+")) 새이름 = "인수" + പേരു്.substring(1);
-                if (പേരു്.matches("b[0-9]+")) 새이름 = "ശാഖ" + പേരു്.substring(1);
+                പുതിയ_നാമം = നാ_മം_పట్టిక.getOrDefault(പേരു്, പേരു്);
+                if (പേരു്.matches("a[0-9]+")) പുതിയ_നാമം = "인수" + പേരു്.substring(1);
+                if (പേരു്.matches("b[0-9]+")) പുതിയ_നാമം = "ശാഖ" + പേരു്.substring(1);
                 if (범용표기) {
                     StringBuilder വ്യാഖ്യാനം_മൂല്യം = new StringBuilder();
-                    for (char പ്രതീകം_മൂല്യം : 새이름.toCharArray()) വ്യാഖ്യാനം_മൂല്യം.append(പ്രതീകം_മൂല്യം < 128 ? Character.toString(പ്രതീകം_മൂല്യം) : String.format(Locale.ROOT, "\\u%04x", (int)പ്രതീകം_മൂല്യം));
-                    새이름 = വ്യാഖ്യാനം_മൂല്യം.toString();
+                    for (char പ്രതീകം_മൂല്യം : പുതിയ_നാമം.toCharArray()) വ്യാഖ്യാനം_മൂല്യം.append(പ്രതീകം_മൂല്യം < 128 ? Character.toString(പ്രതീകം_മൂല്യം) : String.format(Locale.ROOT, "\\u%04x", (int)പ്രതീകം_മൂല്യം));
+                    പുതിയ_നാമം = വ്യാഖ്യാനം_മൂല്യം.toString();
                 }
             }
-            찾개.appendReplacement(അളവ്, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(അളവ്, Matcher.quoteReplacement(പുതിയ_നാമം));
         }
         찾개.appendTail(അളവ്); return അളവ്.toString();
     }
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (ആജ്ഞ == 170 || ആജ്ഞ == 171) {
                 while (കമാന്_ഡ്_ഡാറ്റാ.സ്ഥാനം % 4 != 0) കമാന്_ഡ്_ഡാറ്റാ.한바이트();
                 int സ്ഥിരസ്ഥിതി_മൂല്യം = സ്ഥാനം + കമാന്_ഡ്_ഡാറ്റാ.네바이트(); ശാഖ_ലിസ്റ്റ്.add(സ്ഥിരസ്ഥിതി_മൂല്യം); ലൈൻ.add("popl %eax");
-                int 개수, 아래 = 0;
-                if (ആജ്ഞ == 170) { 아래 = കമാന്_ഡ്_ഡാറ്റാ.네바이트(); int 위 = കമാന്_ഡ്_ഡാറ്റാ.네바이트(); long ദൈര്_ഘ്യം_മൂല്യം = (long)위 - 아래 + 1; if (ദൈര്_ഘ്യം_മൂല്യം < 1 || ദൈര്_ഘ്യം_മൂല്യം > (കമാന്_ഡ്_ഡാറ്റാ.ഡാറ്റാ.length - കമാന്_ഡ്_ഡാറ്റാ.സ്ഥാനം) / 4) throw new വിവർത്തനം_തെറ്റ്("switch ക്ലിപ്പ് പിശക്"); 개수 = (int)ദൈര്_ഘ്യം_മൂല്യം; }
+                int 개수, താഴെ = 0;
+                if (ആജ്ഞ == 170) { താഴെ = കമാന്_ഡ്_ഡാറ്റാ.네바이트(); int മുകളില് = കമാന്_ഡ്_ഡാറ്റാ.네바이트(); long ദൈര്_ഘ്യം_മൂല്യം = (long)മുകളില് - താഴെ + 1; if (ദൈര്_ഘ്യം_മൂല്യം < 1 || ദൈര്_ഘ്യം_മൂല്യം > (കമാന്_ഡ്_ഡാറ്റാ.ഡാറ്റാ.length - കമാന്_ഡ്_ഡാറ്റാ.സ്ഥാനം) / 4) throw new വിവർത്തനം_തെറ്റ്("switch ക്ലിപ്പ് പിശക്"); 개수 = (int)ദൈര്_ഘ്യം_മൂല്യം; }
                 else { 개수 = കമാന്_ഡ്_ഡാറ്റാ.네바이트(); if (개수 < 0 || 개수 > (കമാന്_ഡ്_ഡാറ്റാ.ഡാറ്റാ.length - കമാന്_ഡ്_ഡാറ്റാ.സ്ഥാനം) / 8) throw new വിവർത്തനം_തെറ്റ്("switch വലിപ്പം പിശക്"); }
                 for (int 순번 = 0; 순번 < 개수; 순번++) {
-                    int മൂല്യം = ആജ്ഞ == 170 ? 아래 + 순번 : കമാന്_ഡ്_ഡാറ്റാ.네바이트(), ഉദ്ദിഷ്ടസ്ഥാനം_മൂല്യം = സ്ഥാനം + കമാന്_ഡ്_ഡാറ്റാ.네바이트(); ശാഖ_ലിസ്റ്റ്.add(ഉദ്ദിഷ്ടസ്ഥാനം_മൂല്യം);
+                    int മൂല്യം = ആജ്ഞ == 170 ? താഴെ + 순번 : കമാന്_ഡ്_ഡാറ്റാ.네바이트(), ഉദ്ദിഷ്ടസ്ഥാനം_മൂല്യം = സ്ഥാനം + കമാന്_ഡ്_ഡാറ്റാ.네바이트(); ശാഖ_ലിസ്റ്റ്.add(ഉദ്ദിഷ്ടസ്ഥാനം_മൂല്യം);
                     Collections.addAll(ലൈൻ,"cmpl $" + മൂല്യം + ", %eax","je " + 표식 + "_b" + ഉദ്ദിഷ്ടസ്ഥാനം_മൂല്യം);
                 }
                 ലൈൻ.add("jmp " + 표식 + "_b" + സ്ഥിരസ്ഥിതി_മൂല്യം);
@@ -508,10 +508,10 @@ public final class 기계어미리번역 {
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",ക്ലാസ്_പാത.toString(),"-sourcepath",ക്ലാസ്_പാത.toString(),"-d",ക്ലാസ്_പാത.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int 원문수 = 0;
-            for (Path 입력 : 입력들) {
-                if (ഫലം.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new വിവർത്തനം_തെറ്റ്("ഫലം 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); 원문수++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path ഇന്പുട്ട് : 입력들) {
+                if (ഫലം.toAbsolutePath().normalize().equals(ഇന്പുട്ട്.toAbsolutePath().normalize())) throw new വിവർത്തനം_തെറ്റ്("ഫലം 파일과 입력이 같음");
+                if (ഇന്പുട്ട്.toString().endsWith(".java")) { 자바명령.add(ഇന്പുട്ട്.toString()); 원문수++; }
+                else if (ഇന്പുട്ട്.toString().endsWith(".class")) 바이트코드.add(ഇന്പുട്ട്);
                 else throw new വിവർത്തനം_തെറ്റ്(".java 또는 .class만 പിന്തുണ_മൂല്യം");
             }
             if (원문수 > 0) നടപ്പാക്കുക_ഉപകരണം(자바명령);
@@ -535,9 +535,9 @@ public final class 기계어미리번역 {
             Files.writeString(Paths.get(ഫലം + ".s"),조립,StandardCharsets.UTF_8);
             List<String> nbsp_ചിഹ്നം_ഡാറ്റാ = new ArrayList<>(), ഉറവിട_ഡാറ്റാ = new ArrayList<>();
             for (విధానం_റഫറൻസ് റഫറൻസ് : 변환.함수들.keySet()) nbsp_ചിഹ്നം_ഡാറ്റാ.add(ഡാറ്റാ_സ്ട്രിംഗ്(nbsp_ചിഹ്നം("method",റഫറൻസ്.부분들())) + ":" + ഡാറ്റാ_സ്ട്രിംഗ്(റഫറൻസ്.ഉടമ_മൂല്യം + "." + റഫറൻസ്.പേരു് + റഫറൻസ്.서술));
-            for (Path 입력 : 입력들) {
-                byte[] ഹാഷ്_ഫയല് = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder പദാവലി = new StringBuilder(); for (byte മൂല്യം : ഹാഷ്_ഫയല്) പദാവലി.append(String.format(Locale.ROOT,"%02x",മൂല്യം & 255));
-                ഉറവിട_ഡാറ്റാ.add(ഡാറ്റാ_സ്ട്രിംഗ്(입력.toAbsolutePath().toString()) + ":" + ഡാറ്റാ_സ്ട്രിംഗ്(പദാവലി.toString()));
+            for (Path ഇന്പുട്ട് : 입력들) {
+                byte[] ഹാഷ്_ഫയല് = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(ഇന്പുട്ട്)); StringBuilder പദാവലി = new StringBuilder(); for (byte മൂല്യം : ഹാഷ്_ഫയല്) പദാവലി.append(String.format(Locale.ROOT,"%02x",മൂല്യം & 255));
+                ഉറവിട_ഡാറ്റാ.add(ഡാറ്റാ_സ്ട്രിംഗ്(ഇന്പുട്ട്.toAbsolutePath().toString()) + ":" + ഡാറ്റാ_സ്ട്രിംഗ്(പദാവലി.toString()));
             }
             Files.writeString(Paths.get(ഫലം + ".json"),"{\"target\":" + ഡാറ്റാ_സ്ട്രിംഗ്(ലക്_ഷ്യം) + ",\"entry\":" + ഡാറ്റാ_സ്ട്രിംഗ്(എന്_ട്രി_പോയിന്_റ്) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",nbsp_ചിഹ്നം_ഡാറ്റാ) + "},\"sources\":{" + String.join(",",ഉറവിട_ഡാറ്റാ) + "}}\n",StandardCharsets.UTF_8);
         } finally {

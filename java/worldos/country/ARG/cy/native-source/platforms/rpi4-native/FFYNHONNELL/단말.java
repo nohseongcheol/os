@@ -15,9 +15,9 @@ public final class 단말 {
         for (int INDEX = 0; INDEX < Testun.length(); INDEX++) {
             int VALUE = Testun.charAt(INDEX);
             if (VALUE >= 0xd800 && VALUE <= 0xdbff && INDEX + 1 < Testun.length()) {
-                int 아래 = Testun.charAt(INDEX + 1);
-                if (아래 >= 0xdc00 && 아래 <= 0xdfff) {
-                    VALUE = 0x10000 + ((VALUE - 0xd800) << 10) + 아래 - 0xdc00; INDEX++;
+                int Gwaelod = Testun.charAt(INDEX + 1);
+                if (Gwaelod >= 0xdc00 && Gwaelod <= 0xdfff) {
+                    VALUE = 0x10000 + ((VALUE - 0xd800) << 10) + Gwaelod - 0xdc00; INDEX++;
                 }
             }
             if (VALUE >= 0xd800 && VALUE <= 0xdfff) VALUE = 0xfffd;

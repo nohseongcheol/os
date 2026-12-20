@@ -52,9 +52,9 @@ public final class 국가실행기 {
         }
     }
     static String ჰეში_ფაილი(Path გეზი) throws Exception {
-        MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] მონაცემები = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(გეზი)) { for (int სიგრძე_მნიშვნელობა; (სიგრძე_მნიშვნელობა = 입력.read(მონაცემები)) >= 0;) 계산.update(მონაცემები,0,სიგრძე_მნიშვნელობა); }
-        return ჰეში_ტექსტი(계산.digest());
+        MessageDigest ანგარიში = MessageDigest.getInstance("SHA-256"); byte[] მონაცემები = new byte[1024 * 1024];
+        try (InputStream 입력 = Files.newInputStream(გეზი)) { for (int სიგრძე_მნიშვნელობა; (სიგრძე_მნიშვნელობა = 입력.read(მონაცემები)) >= 0;) ანგარიში.update(მონაცემები,0,სიგრძე_მნიშვნელობა); }
+        return ჰეში_ტექსტი(ანგარიში.digest());
     }
     static String ჰეში_ტექსტი(byte[] მონაცემები) {
         StringBuilder ტექსტი = new StringBuilder(); for (byte მნიშვნელობა : მონაცემები) ტექსტი.append(String.format(Locale.ROOT,"%02x",მნიშვნელობა & 255)); return ტექსტი.toString();
@@ -76,20 +76,20 @@ public final class 국가실행기 {
     static void ამოღება(Path არქივი_მნიშვნელობა, Path მიმართულება_მნიშვნელობა) throws Exception {
         for (String სახელი : 명령출력(Arrays.asList("tar","-tzf",არქივი_მნიშვნელობა.toString())).split("\n")) 내부경로(მიმართულება_მნიშვნელობა, სახელი);
         for (String ხაზი : 명령출력(Arrays.asList("tar","-tvzf",არქივი_მნიშვნელობა.toString())).split("\n"))
-            if (!ხაზი.isEmpty() && ხაზი.charAt(0) != '-' && ხაზი.charAt(0) != 'd') throw new IOException("외부 링크 또는 특수 파일을 포함한 의존성");
+            if (!ხაზი.isEmpty() && ხაზი.charAt(0) != '-' && ხაზი.charAt(0) != 'd') throw new IOException("외부 링크 또는 სპეციალური 파일을 포함한 의존성");
         Files.createDirectories(მიმართულება_მნიშვნელობა);
         int სტატუსი_მნიშვნელობა = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",არქივი_მნიშვნელობა.toString(),"-C",მიმართულება_მნიშვნელობა.toString()).inheritIO().start().waitFor();
         if (სტატუსი_მნიშვნელობა != 0) throw new IOException("의존성 არქივი_მნიშვნელობა რელიზი_საცავი მარცხი_მნიშვნელობა");
     }
-    static void 호출(Path 작업경로, Path ხელსაწყოები, List<String> 인수, Map<String,String> 환경) throws Exception {
-        List<String> ბრძანება = new ArrayList<>(Arrays.asList("python3", ხელსაწყოები.toString())); ბრძანება.addAll(인수);
+    static void 호출(Path 작업경로, Path ხელსაწყოები, List<String> არგუმენტები, Map<String,String> 환경) throws Exception {
+        List<String> ბრძანება = new ArrayList<>(Arrays.asList("python3", ხელსაწყოები.toString())); ბრძანება.addAll(არგუმენტები);
         ProcessBuilder შესრულება_ბრძანება = new ProcessBuilder(ბრძანება).directory(작업경로.toFile()).inheritIO(); შესრულება_ბრძანება.environment().putAll(환경);
         int სტატუსი_მნიშვნელობა = შესრულება_ბრძანება.start().waitFor(); if (სტატუსი_მნიშვნელობა != 0) throw new IOException("ხელსაწყოები მარცხი_მნიშვნელობა: " + ხელსაწყოები + " (" + სტატუსი_მნიშვნელობა + ")");
     }
     @SuppressWarnings("unchecked")
-    public static void main(String[] 인수) throws Exception {
-        if (인수.length < 1) throw new IllegalArgumentException("build, run, desktop, image, check, test-system 중 동작을 지정하세요");
-        String ქმედება = 인수[0];
+    public static void main(String[] არგუმენტები) throws Exception {
+        if (არგუმენტები.length < 1) throw new IllegalArgumentException("build, run, desktop, image, check, test-system 중 동작을 지정하세요");
+        String ქმედება = არგუმენტები[0];
         if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(ქმედება)) throw new IllegalArgumentException("알 수 없는 ქმედება");
         Path პროეცირება_ფესვი = Paths.get(System.getProperty("worldos.edition.root")).toAbsolutePath().normalize();
         Map<String,Object> პარამეტრები = (Map<String,Object>)new 자료해석기(Files.readString(პროეცირება_ფესვი.resolve("native.json"),StandardCharsets.UTF_8)).კითხვა();
@@ -122,15 +122,15 @@ public final class 국가실행기 {
             }
             환경.put("QEMU_AARCH64",აპი_გამშვები.toString());
         }
-        MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
-        for (String სახელი : 소유파일들) { 계산.update(სახელი.getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(내부경로(წყარო_ხე,სახელი))); }
-        계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
-        String წყარო_ჰეში = ჰეში_ტექსტი(계산.digest()); Path 빌드표식 = ბირთვი_მნიშვნელობა.resolve("build/worldos-source.sha256");
+        MessageDigest ანგარიში = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
+        for (String სახელი : 소유파일들) { ანგარიში.update(სახელი.getBytes(StandardCharsets.UTF_8)); ანგარიში.update(Files.readAllBytes(내부경로(წყარო_ხე,სახელი))); }
+        ანგარიში.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); ანგარიში.update(Files.readAllBytes(ipConfig));
+        String წყარო_ჰეში = ჰეში_ტექსტი(ანგარიში.digest()); Path 빌드표식 = ბირთვი_მნიშვნელობა.resolve("build/worldos-source.sha256");
         if (ქმედება.equals("build") || !Files.isRegularFile(빌드표식) || !Files.readString(빌드표식).trim().equals(წყარო_ჰეში)) {
             호출(ბირთვი_მნიშვნელობა,내부경로(ბირთვი_მნიშვნელობა,(String)პარამეტრები.get("builder")),Collections.emptyList(),환경);
             Files.writeString(빌드표식,წყარო_ჰეში + "\n");
         }
-        List<String> 추가인수 = new ArrayList<>(Arrays.asList(인수).subList(1,인수.length));
+        List<String> 추가인수 = new ArrayList<>(Arrays.asList(არგუმენტები).subList(1,არგუმენტები.length));
         if (ქმედება.equals("run") || ქმედება.equals("desktop")) {
             if (ქმედება.equals("desktop")) 추가인수.add(0,"--desktop");
             호출(ბირთვი_მნიშვნელობა,내부경로(ბირთვი_მნიშვნელობა,(String)პარამეტრები.get("runner")),추가인수,환경);

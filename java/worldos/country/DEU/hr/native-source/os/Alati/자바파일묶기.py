@@ -26,8 +26,8 @@ def BIND_sudionik(항목들):
         raise ValueError('RAM file limit: 8 files including the default Hello.java')
     REZULTAT = bytearray(struct.pack('<4sI', b'JKJF', len(파일들)))
     REZULTAT.extend(bytes(72 * len(파일들)))
-    for 수, (Ime, podaci) in enumerate(파일들):
-        struct.pack_into('<64sII', REZULTAT, 8 + 수 * 72, Ime, len(REZULTAT), len(podaci))
+    for broj, (Ime, podaci) in enumerate(파일들):
+        struct.pack_into('<64sII', REZULTAT, 8 + broj * 72, Ime, len(REZULTAT), len(podaci))
         REZULTAT.extend(podaci)
     return bytes(REZULTAT)
 

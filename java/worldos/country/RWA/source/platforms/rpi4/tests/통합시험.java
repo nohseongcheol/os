@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import Ikinyarwanda.자바.*;
+import Ikinyarwanda.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -31,10 +31,10 @@ public class 통합시험 {
         gusuzuma(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("kwemeza"); }
         catch (IOException 예외) { gusuzuma(예외.getMessage().equals("kwemeza"), "EXCEPTION"); }
-        AtomicInteger 합 = new AtomicInteger();
-        Thread mugenaporogaramu_agaciro = 작업.ihuriro("한글 mugenaporogaramu_agaciro", () -> 합.set(123));
+        AtomicInteger Igiteranyo = new AtomicInteger();
+        Thread mugenaporogaramu_agaciro = 작업.ihuriro("한글 mugenaporogaramu_agaciro", () -> Igiteranyo.set(123));
         작업.기다리기(mugenaporogaramu_agaciro);
-        gusuzuma(합.get() == 123, "THREAD");
+        gusuzuma(Igiteranyo.get() == 123, "THREAD");
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
         try (ServerSocket seriveri_agaciro = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> gusubiza = 일꾼.submit(() -> {
@@ -47,7 +47,7 @@ public class 통합시험 {
                     소켓.getOutputStream().write(igihimba_cy_umwandiko);
                 } catch (IOException IKOSA) { throw new UncheckedIOException(IKOSA); }
             });
-            gusuzuma(통신.가져오기(URI.create("http://127.0.0.1:" + seriveri_agaciro.getLocalPort()), Duration.ofSeconds(30)).body().equals(Umwandiko), "HTTP_TCP");
+            gusuzuma(Itumanaho.가져오기(URI.create("http://127.0.0.1:" + seriveri_agaciro.getLocalPort()), Duration.ofSeconds(30)).body().equals(Umwandiko), "HTTP_TCP");
             gusubiza.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         gusuzuma(new ProcessBuilder("/bin/echo", "Inzira_agaciro").start().waitFor() == 0, "PROCESS");
@@ -58,7 +58,7 @@ public class 통합시험 {
                 gusuzuma(imyandikire_agaciro.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea akazu_k_umwandiko = new JTextArea(Umwandiko);
                 akazu_k_umwandiko.setFont(imyandikire_agaciro);
-                JFrame idirishya = 화면.idirishya("그래픽 kwemeza", akazu_k_umwandiko, 800, 240);
+                JFrame idirishya = Ikirahuri.idirishya("그래픽 kwemeza", akazu_k_umwandiko, 800, 240);
                 BufferedImage igishushanyo_agaciro = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = igishushanyo_agaciro.createGraphics();
                 idirishya.paint(붓); 붓.dispose();

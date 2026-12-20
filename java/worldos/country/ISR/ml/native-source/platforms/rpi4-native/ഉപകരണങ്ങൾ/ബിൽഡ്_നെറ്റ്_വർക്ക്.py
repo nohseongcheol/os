@@ -24,7 +24,7 @@ def സൃഷ്_ടിക്കുക_നെറ്റ്_വർക്ക്(വ
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        നടപ്പാക്കുക_കമാന്_ഡ്([ശേഖരം_ഉപകരണം, 'rcs', 새라이브러리] + ഉദ്ദിഷ്ടസ്ഥാനം_ഫയലുകൾ)
-        새라이브러리.replace(లైబ్రరీ)
+        പുതിയ_ലൈബ്രറി=Path(임시경로)/'libnetwork.a'
+        നടപ്പാക്കുക_കമാന്_ഡ്([ശേഖരം_ഉപകരണം, 'rcs', പുതിയ_ലൈബ്രറി] + ഉദ്ദിഷ്ടസ്ഥാനം_ഫയലുകൾ)
+        പുതിയ_ലൈബ്രറി.replace(లైబ్రరీ)
     return లైబ్రరీ

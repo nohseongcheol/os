@@ -165,14 +165,14 @@ static void 받는주소(unsigned 자리) {
 }
 static err_t 전문보내기(struct netif *장치, struct pbuf *전문) {
     if (!유선.준비 || !netif_is_link_up(장치)) return ERR_RTE;
-    unsigned 크기 = 전문->tot_len;
-    if (!크기 || 크기 > 1536) return ERR_BUF;
+    unsigned deezolo = 전문->tot_len;
+    if (!deezolo || deezolo > 1536) return ERR_BUF;
     uint16_t 소비 = 유선저장기(GENET_TX_DMA_CONS_INDEX(고리번호));
     if ((uint16_t)(유선.생산 - 소비) >= 고리개수 - 1) return ERR_MEM;
-    unsigned 자리 = 유선.생산 % 고리개수, 송신길이 = 크기 < 60 ? 60 : 크기;
+    unsigned 자리 = 유선.생산 % 고리개수, 송신길이 = deezolo < 60 ? 60 : deezolo;
     unsigned char *자료 = 유선.보내기[자리];
     memset(자료, 0, 송신길이);
-    if (pbuf_copy_partial(전문, 자료, 크기, 0) != 크기) return ERR_BUF;
+    if (pbuf_copy_partial(전문, 자료, deezolo, 0) != deezolo) return ERR_BUF;
     캐시정리(자료, 송신길이, 0);
     유선저장기(GENET_TX_DESC_ADDRESS_LO(자리)) = (uint32_t)(uintptr_t)자료;
     유선저장기(GENET_TX_DESC_ADDRESS_HI(자리)) = (uint64_t)(uintptr_t)자료 >> 32;
@@ -182,7 +182,7 @@ static err_t 전문보내기(struct netif *장치, struct pbuf *전문) {
     동기화();
     유선.생산++;
     유선저장기(GENET_TX_DMA_PROD_INDEX(고리번호)) = 유선.생산;
-    유선.집계[2]++; 유선.집계[3] += 크기;
+    유선.집계[2]++; 유선.집계[3] += deezolo;
     return ERR_OK;
 }
 int 유선장치있음(void) {
@@ -228,20 +228,20 @@ err_t 유선망준비(struct netif *장치) {
 }
 void 유선망살피기(struct netif *장치) {
     if (!유선.준비) return;
-    uintptr_t 지금 = 보드밀리초();
-    if (지금 >= 유선.다음확인) {
-        유선.다음확인 = 지금 + 500;
+    uintptr_t bubu = 보드밀리초();
+    if (bubu >= 유선.다음확인) {
+        유선.다음확인 = bubu + 500;
         물리읽기(BRGPHY_MII_BMSR);
         int 상태 = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned 방식 = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
         int 속도 = 방식 == 7 ? 1000 : 방식 == 5 ? 100 : 방식 == 2 ? 10 : 0;
         유선.속도 = 상태 >= 0 && (상태 & BRGPHY_BMSR_LINK) ? 속도 : 0;
         if (유선.속도) {
-            uint32_t 설정 = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
-            설정 &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
-            유선저장기(GENET_EXT_RGMII_OOB_CTRL) = 설정 | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
-            설정 = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = 설정 | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            uint32_t Baparametre = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
+            Baparametre &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
+            유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Baparametre | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
+            Baparametre = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
+            유선저장기(GENET_UMAC_CMD) = Baparametre | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(장치)) netif_set_link_up(장치);
         } else if (netif_is_link_up(장치)) netif_set_link_down(장치);
     }

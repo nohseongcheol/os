@@ -72,11 +72,11 @@ def ማስኬጃ():
             ሼል('echo recovered | wc -c','10\n')
             ሼል("python -c 'import jkoros; print(jkoros.read("+'"/작업/ፕሮግራም_f5044b9b.txt"'+"))'",'456','exit 0')
             ሼል('cd /; javac Hello.java','Compiled:','exit 0')
-            ሼል('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in ፋይል('/작업/자바.txt')
+            ሼል('java Hello > /작업/ጃቫ.txt'); assert '안녕하세요'.encode() in ፋይል('/작업/ጃቫ.txt')
             ሼል('cd 작업; echo "echo script > 실행결과" > ትእዛዝ.sh; echo "false || echo recovered >> 실행결과" >> ትእዛዝ.sh; sh ትእዛዝ.sh')
             assert ፋይል('실행결과')==b'script\nrecovered\n'
             ሼል('rm 실행결과; echo "exit 7" > ውጣ_ፕሮግራም.sh; sh ውጣ_ፕሮግራም.sh; echo $?','7\n')
-            ሼል('rm ውጣ_ፕሮግራም.sh ትእዛዝ.sh ፕሮግራም_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            ሼል('rm ውጣ_ፕሮግራም.sh ትእዛዝ.sh ፕሮግራም_f5044b9b.txt ጃቫ.txt 인사.txt; cd /; rmdir 작업')
             ማረጋገጥ_ዘገባ['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             ሼል('echo history-proof','history-proof')
             ልኬት=ላክ(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert ልኬት.count('history-proof')>=2, ልኬት

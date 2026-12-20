@@ -236,8 +236,8 @@ public final class 파일서술자관리 {
         if (Netwerk_handvatsel[기술] != 0) return -22;
         int Netwerk_adres = adres_32(adres + 4);
         if (Netwerk_adres != 0 && Netwerk_adres != Netwerk_Stapel.내주소) return -99;
-        int 접속번호 = mobiel_VALUE.기억읽기(adres + 2) << 8 | mobiel_VALUE.기억읽기(adres + 3);
-        maatreël = Netwerk_Stapel.skep(접속번호);
+        int Poortnommer = mobiel_VALUE.기억읽기(adres + 2) << 8 | mobiel_VALUE.기억읽기(adres + 3);
+        maatreël = Netwerk_Stapel.skep(Poortnommer);
         if (maatreël < 0) return maatreël;
         Netwerk_handvatsel[기술] = maatreël; teiken[기술] = Netwerk_adres;
         return 0;
@@ -257,22 +257,22 @@ public final class 파일서술자관리 {
         if (lengte_VALUE < 0 || lengte_VALUE > 1024) return -90;
         if (lengte_VALUE != 0 && !실행관리.snit(data_adres, lengte_VALUE)) return -14;
         if (!실행관리.snit(요청주소, 8)) return -14;
-        int adres = 실행관리.수(요청주소);
-        int maatreël = tjek_adres(adres, 실행관리.수(요청주소 + 4));
+        int adres = 실행관리.aantal(요청주소);
+        int maatreël = tjek_adres(adres, 실행관리.aantal(요청주소 + 4));
         if (maatreël < 0) return maatreël;
-        int 접속번호 = mobiel_VALUE.기억읽기(adres + 2) << 8 | mobiel_VALUE.기억읽기(adres + 3);
-        if (접속번호 == 0) return -22;
+        int Poortnommer = mobiel_VALUE.기억읽기(adres + 2) << 8 | mobiel_VALUE.기억읽기(adres + 3);
+        if (Poortnommer == 0) return -22;
         maatreël = Outo_BIND(기술);
         if (maatreël < 0) return maatreël;
         for (int INDEX = 0; INDEX < lengte_VALUE; INDEX++) oordra_data[INDEX] = mobiel_VALUE.기억읽기(data_adres + INDEX);
-        return Netwerk_Stapel.e_pos(Netwerk_handvatsel[기술], adres_32(adres + 4), 접속번호, oordra_data, lengte_VALUE);
+        return Netwerk_Stapel.e_pos(Netwerk_handvatsel[기술], adres_32(adres + 4), Poortnommer, oordra_data, lengte_VALUE);
     }
-    static void skryf_adres(int adres, int lengte_VALUE, int Netwerk_adres, int 접속번호) {
+    static void skryf_adres(int adres, int lengte_VALUE, int Netwerk_adres, int Poortnommer) {
         for (int INDEX = 0; INDEX < lengte_VALUE && INDEX < 16; INDEX++) {
             int VALUE = 0;
             if (INDEX == 0) VALUE = 2;
-            if (INDEX == 2) VALUE = 접속번호 >>> 8;
-            if (INDEX == 3) VALUE = 접속번호;
+            if (INDEX == 2) VALUE = Poortnommer >>> 8;
+            if (INDEX == 3) VALUE = Poortnommer;
             if (INDEX >= 4 && INDEX < 8) VALUE = Netwerk_adres >>> (56 - INDEX * 8);
             mobiel_VALUE.skryf_Geheue(adres + INDEX, VALUE & 255);
         }
@@ -286,22 +286,22 @@ public final class 파일서술자관리 {
         int adres = 0, adres_lengte_adres = 0, adres_lengte = 0;
         if (요청주소 != 0) {
             if (!실행관리.snit(요청주소, 8)) return -14;
-            adres = 실행관리.수(요청주소); adres_lengte_adres = 실행관리.수(요청주소 + 4);
+            adres = 실행관리.aantal(요청주소); adres_lengte_adres = 실행관리.aantal(요청주소 + 4);
             if (adres != 0) {
                 if (!실행관리.snit(adres_lengte_adres, 4)) return -14;
-                adres_lengte = 실행관리.수(adres_lengte_adres);
+                adres_lengte = 실행관리.aantal(adres_lengte_adres);
                 if (adres_lengte < 0) return -22;
                 if (!실행관리.snit(adres, adres_lengte < 16 ? adres_lengte : 16)) return -14;
             }
         }
         int maatreël = Outo_BIND(기술);
         if (maatreël < 0) return maatreël;
-        int Loop = mobiel_VALUE.밀리초();
+        int Loop = mobiel_VALUE.millisekonde();
         while (true) {
             maatreël = Netwerk_Stapel.받기(Netwerk_handvatsel[기술], oordra_data, 1024, 0);
             if (maatreël != -11) break;
             if ((Instellings & 64) != 0 || (skep_Instellings[기술] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[기술] > 0 && mobiel_VALUE.밀리초() - Loop >= 수신대기밀리초[기술]) return -11;
+            if (수신대기밀리초[기술] > 0 && mobiel_VALUE.millisekonde() - Loop >= 수신대기밀리초[기술]) return -11;
             if (mobiel_VALUE.사용자남은밀리초() <= 10) return -11;
             mobiel_VALUE.잠시양보();
         }
@@ -318,7 +318,7 @@ public final class 파일서술자관리 {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
         if (!실행관리.snit(lengte_adres, 4)) return -14;
-        int lengte_VALUE = 실행관리.수(lengte_adres);
+        int lengte_VALUE = 실행관리.aantal(lengte_adres);
         if (lengte_VALUE < 0) return -22;
         if (!실행관리.snit(adres, lengte_VALUE < 16 ? lengte_VALUE : 16)) return -14;
         int gleuf_inskrywing = Netwerk_Stapel.INDEX(Netwerk_handvatsel[기술]);
@@ -326,11 +326,11 @@ public final class 파일서술자관리 {
         실행관리.수쓰기(lengte_adres, 16);
         return 0;
     }
-    static int 수신대기정하기(int 서술자, int 밀리초) {
+    static int 수신대기정하기(int 서술자, int millisekonde) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[기술] = 밀리초;
+        if (millisekonde < 0 || millisekonde > 2000) return -22;
+        수신대기밀리초[기술] = millisekonde;
         return 0;
     }
 }

@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import isiXhosa.자바.*;
+import isiXhosa.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -31,10 +31,10 @@ public class 통합시험 {
         ngqinisisa(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("qinisekisa"); }
         catch (IOException 예외) { ngqinisisa(예외.getMessage().equals("qinisekisa"), "EXCEPTION"); }
-        AtomicInteger 합 = new AtomicInteger();
-        Thread ithredi_ixabiso = 작업.Phumeza("한글 ithredi_ixabiso", () -> 합.set(123));
+        AtomicInteger Isixa_esipheleleyo = new AtomicInteger();
+        Thread ithredi_ixabiso = 작업.Phumeza("한글 ithredi_ixabiso", () -> Isixa_esipheleleyo.set(123));
         작업.기다리기(ithredi_ixabiso);
-        ngqinisisa(합.get() == 123, "THREAD");
+        ngqinisisa(Isixa_esipheleleyo.get() == 123, "THREAD");
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
         try (ServerSocket iseva_ixabiso = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> phendula = 일꾼.submit(() -> {
@@ -47,7 +47,7 @@ public class 통합시험 {
                     소켓.getOutputStream().write(isiqu_sombhalo);
                 } catch (IOException Impazamo) { throw new UncheckedIOException(Impazamo); }
             });
-            ngqinisisa(통신.가져오기(URI.create("http://127.0.0.1:" + iseva_ixabiso.getLocalPort()), Duration.ofSeconds(30)).body().equals(Umbhalo), "HTTP_TCP");
+            ngqinisisa(Unxibelelwano.가져오기(URI.create("http://127.0.0.1:" + iseva_ixabiso.getLocalPort()), Duration.ofSeconds(30)).body().equals(Umbhalo), "HTTP_TCP");
             phendula.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         ngqinisisa(new ProcessBuilder("/bin/echo", "Inkqubo_ixabiso").start().waitFor() == 0, "PROCESS");
@@ -58,7 +58,7 @@ public class 통합시험 {
                 ngqinisisa(ifonti_ixabiso.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea indawo_yombhalo = new JTextArea(Umbhalo);
                 indawo_yombhalo.setFont(ifonti_ixabiso);
-                JFrame i_window = 화면.i_window("그래픽 qinisekisa", indawo_yombhalo, 800, 240);
+                JFrame i_window = Iskrini.i_window("그래픽 qinisekisa", indawo_yombhalo, 800, 240);
                 BufferedImage umzobo_ixabiso = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = umzobo_ixabiso.createGraphics();
                 i_window.paint(붓); 붓.dispose();

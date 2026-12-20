@@ -22,10 +22,10 @@ def Twórca_zdalny(Project_korzeń, kompilator_narzędzie, Archiwum_narzędzie, 
     argumenty = Ustawienia + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', Project_korzeń / 'zdalny_WARTOŚĆ', '-I', pozycja_wyjścia, '-I', SSH,
                     '-I', hasło_WARTOŚĆ / 'inc', '-I', hasło_WARTOŚĆ / 'src', '-isystem', '/usr/include/newlib']
-    def BIND_uczestnik(Nazwa, ścieżka_Lista, 접두):
+    def BIND_uczestnik(Nazwa, ścieżka_Lista, Przedrostek):
         목적들 = []
         for ścieżka_2 in ścieżka_Lista:
-            cel_WARTOŚĆ = pozycja_wyjścia / (접두 + ścieżka_2.stem + '.o')
+            cel_WARTOŚĆ = pozycja_wyjścia / (Przedrostek + ścieżka_2.stem + '.o')
             Wykonaj_polecenie([kompilator_narzędzie] + argumenty + ['-c', ścieżka_2, '-o', cel_WARTOŚĆ])
             목적들.append(cel_WARTOŚĆ)
         with tempfile.TemporaryDirectory(dir=str(pozycja_wyjścia)) as 임시:

@@ -6,7 +6,7 @@ def Phumeza():
     결과자료=기준/'build/verification/stream';결과자료.mkdir(parents=True,exist_ok=True)
     uqinisekiso_ingxelo={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest()}
     try:
-        subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-d',str(결과자료),str(기준/'시험/자바/흐름시험.java')])
+        subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-d',str(결과자료),str(기준/'시험/Java/흐름시험.java')])
         자료위치=subprocess.run(['python3',str(기준/'Izixhobo/ukwenza_ifayile.py'),str(결과자료/'흐름시험.class')],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=120)
         (결과자료/'serial.log').write_bytes(자료위치.stdout);assert 자료위치.returncode==0,자료위치.stdout.decode('utf-8','replace')
         Umbhalo=자료위치.stdout.decode('utf-8').replace('\r\n','\n');assert '\ntrue\n42\n-1\n시간 제한\nDNS 미지원\nSTREAM PASS\nexit 0\n' in Umbhalo,Umbhalo

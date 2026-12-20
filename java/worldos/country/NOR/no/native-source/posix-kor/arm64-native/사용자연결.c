@@ -31,7 +31,7 @@ int pk_connect(int fd,const struct pk_sockaddr *address,pk_socklen_t length){ret
 int pk_listen(int fd,int backlog){return 결과검사(사용자호출(38,fd,backlog,0,0,0,0));}
 int pk_accept(int fd,struct pk_sockaddr *address,pk_socklen_t *length){return 결과검사(사용자호출(39,fd,(uintptr_t)address,(uintptr_t)length,0,0,0));}
 
-/* 한국어 공개 함수의 실제 EL0 구현. 구조체는 SVC에서 복사·검증한다. */
+/* 한국어 공개 함수의 실제 EL0 iverksetting. 구조체는 SVC에서 복사·검증한다. */
 int 통신종단점만들기(int 주소갈래,int 통신방식,int 전송규약) {
     return 결과검사(사용자호출(32,주소갈래,통신방식,전송규약,0,0,0));
 }

@@ -29,8 +29,8 @@ def 시작():
                         raise AssertionError('Unsafe relink archive member: ' + 항목.name)
                 묶음.extractall(str(경로))
             원문 = 경로 / 'jkoros-native-relink'
-            def 재연결(이름, 인수들):
-                with (출력 / 이름).open('wb') as 기록:
+            def 재연결(nomme, 인수들):
+                with (출력 / nomme).open('wb') as 기록:
                     subprocess.run(['python3', 'relink.py'] + 인수들, cwd=str(원문),
                                    stdout=기록, stderr=subprocess.STDOUT, check=True, timeout=180)
             재연결('original.log', ['--verify'])

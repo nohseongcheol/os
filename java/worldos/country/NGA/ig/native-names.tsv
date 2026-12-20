@@ -1,4 +1,5 @@
 original	localized	status
+test_언어	test_asụsụ	functional-proposal
 가닥	treèd_valuu	functional-proposal
 가닥객체	treèd_ihe	functional-proposal
 가닥대상	treèd_ebenlereanya	functional-proposal
@@ -51,6 +52,7 @@ original	localized	status
 경로이름	ụzọ_ozi_akara_ahà	functional-proposal
 경로인수	ụzọ_ozi_agụment	functional-proposal
 경로확인	mee_ịbanihe_ụzọ_ozi	functional-proposal
+계속	Gàá_n_íhú	functional-proposal
 계승	faktorịalụ	functional-proposal
 계층	òkpùkpù_valuu	functional-proposal
 고객	klayènt_valuu	functional-proposal
@@ -175,9 +177,14 @@ original	localized	status
 내용길이	ndịnà_ogologo	functional-proposal
 내용시작	ndịnà_Mbido	functional-proposal
 내용자료	ebe_mbulingwa_datà	functional-proposal
+너비	obosara	functional-proposal
 넘침	njubigaoke_valuu	functional-proposal
 넘침여부	njubigaoke	functional-proposal
+넷째	nke_anọ	functional-proposal
+높이	Ogo_Ogologo	functional-proposal
 누르기	pịkịnye_ọdụmbi	functional-proposal
+다섯째	nke_ise	functional-proposal
+다음	Òsòtè	functional-proposal
 단계	ebedielu_valuu	functional-proposal
 단어	Mkpụrụokwu_valuu	functional-proposal
 단어값	Mkpụrụokwu_datà	functional-proposal
@@ -192,6 +199,7 @@ original	localized	status
 대화	kèmmekọrịta_oge	functional-proposal
 대화허용	Kwère_kèmmekọrịta	functional-proposal
 대화형	kèmmekọrịta	functional-proposal
+더하기	mgbakwunye	functional-proposal
 도구	Ngwaọrụ	functional-proposal
 도구글자	ngwaọrụ_mkpụrụedemede	functional-proposal
 도구닫기	ngwaọrụ_mmechi	functional-proposal
@@ -214,8 +222,11 @@ original	localized	status
 되돌림변경	mèghasịa_Mgbanwe_gasi	functional-proposal
 되돌림자료	mèghasịa_datà	functional-proposal
 되돌림저장	ebenlecha	functional-proposal
+둘	àbụ̀ọ	functional-proposal
+둘째	nke_abụọ	functional-proposal
 뒤	Àzụ_valuu	functional-proposal
 뒤길이	Àzụ_valuu_ogologo	functional-proposal
+뒤로	Àzụ́	functional-proposal
 뒤형	Àzụ_valuu_pinye	functional-proposal
 들어가기	tinye	functional-proposal
 라이브러리	ọbaakwụkwọ	functional-proposal
@@ -400,6 +411,7 @@ original	localized	status
 빌드	wue_sistèm	functional-proposal
 빌드경로	wue_ụzọ_ozi	functional-proposal
 빌드하기	wue	functional-proposal
+빼기	mwepụ	functional-proposal
 사건	mmèrème	functional-proposal
 사건들	Mmem_gasị_ndepụta	functional-proposal
 사건목록	mmèrème_ndepụta	functional-proposal
@@ -454,6 +466,7 @@ original	localized	status
 상태설정	Seti_ọnọdụ	functional-proposal
 상태열	ọnọdụ_ọgbàrànchere	functional-proposal
 상태포트	ọnọdụ_pọọt	functional-proposal
+색	àgwà	functional-proposal
 서버	savà_valuu	functional-proposal
 서버연결접속번호	savà_agịrị_pọọt	functional-proposal
 서버원문	savà_ebensìbịa	functional-proposal
@@ -461,6 +474,7 @@ original	localized	status
 선택	ebenhọrọ_valuu	functional-proposal
 선택기	ihe_nhọpụta_a916db4e	functional-proposal
 선택사항	Ihenhọrọga	functional-proposal
+설명	Nkówá	functional-proposal
 설정	Mwube	functional-proposal
 설정값	Mwube_valuu	functional-proposal
 설정경로	Mwube_ụzọ_ozi	functional-proposal
@@ -471,8 +485,10 @@ original	localized	status
 설정확인	nkwàdo_eziokwū_Mwube	functional-proposal
 설치	wùbe_valuu	functional-proposal
 설치경로	nkwakọnye_ụzọ_ozi	functional-proposal
+성공	Ọ́_gàrà_ǹkè_ọ́má	functional-proposal
 세로이동	Ndepụta_Nkwụọtọ	functional-proposal
 셈통	ǹgụ_valuu	functional-proposal
+셋째	nke_atọ	functional-proposal
 셸	nkọwannyemiwu	functional-proposal
 셸도구	nkọwannyemiwu_Ngwaọrụ	functional-proposal
 셸문법	nkọwannyemiwu_ndokọokwū	functional-proposal
@@ -701,6 +717,7 @@ original	localized	status
 자르기	gbubìte_valuu	functional-proposal
 자리값	indèks_valuu	functional-proposal
 자릿값	ọbula	functional-proposal
+자바	Java	functional-proposal
 자식	njìmebe_nnwā_valuu	functional-proposal
 자식공간	njìmebe_nnwā_ohere	functional-proposal
 자식식별자	njìmebe_nnwā_ihe_nkọwapụta	functional-proposal
@@ -845,6 +862,7 @@ original	localized	status
 지역추가	gbakwụnye_otù_ebe	functional-proposal
 지역크기	otù_ebe_ụha	functional-proposal
 지역형	otù_ebe_pinye	functional-proposal
+지우기	Hichapụ	functional-proposal
 지원	nkwado_valuu	functional-proposal
 진입	ndebà_akara_valuu	functional-proposal
 진입점	ndebà_akara	functional-proposal
@@ -882,6 +900,7 @@ original	localized	status
 체계도구	sistèm_ngwaọrụ	functional-proposal
 체계이름	sistèm_akara_ahà	functional-proposal
 체계조회	mgbaajụjụ_sistèm	functional-proposal
+초	sekọnd	functional-proposal
 초기화	kwàdo_mmàlite	functional-proposal
 초점	Mgbadoanya	functional-proposal
 초점요소	Mgbadoanya_f7e69dab	functional-proposal
@@ -963,6 +982,7 @@ original	localized	status
 틀처리	ùsòrò_okpokoro	functional-proposal
 틀초기화	kwàdo_mmàlite_okpokoro	functional-proposal
 틀함수	okpokoro_usoro	functional-proposal
+파이썬	Python	functional-proposal
 파일	Faịlụ	functional-proposal
 파일객체열기	mepee_ọbọakwụkwọ_ihe	functional-proposal
 파일기술자	ọbọakwụkwọ_ebenjìaka	functional-proposal
@@ -1004,6 +1024,7 @@ original	localized	status
 파일항목	ọbọakwụkwọ_ndebà	functional-proposal
 파일흐름호출	ọbọakwụkwọ_agịrị_oku	functional-proposal
 판	ụdị_valuu	functional-proposal
+판번호	Ùdị	functional-proposal
 판이름	ụdị_akara_ahà	functional-proposal
 패턴	nsìrìdị_valuu	functional-proposal
 편집	dezìmà_valuu	functional-proposal
@@ -1048,6 +1069,7 @@ original	localized	status
 필드	fild_valuu	functional-proposal
 필드상수	fild_ihendịgide	functional-proposal
 필드이름	ahà_fild	functional-proposal
+하나	otu	functional-proposal
 하드웨어	ngwaike_valuu	functional-proposal
 한국	Naịjịrịa	functional-proposal
 할당	kepụta_Nchekwa	functional-proposal

@@ -36,8 +36,8 @@ def gnìomhaich_àithne():
             inneal.dùin()
         inneal = mas_fhìor_inneal(suidhich / 'build/kernel.iso', 'iso', stòras_meadhanach=meadhanan_VALUE)
         try:
-            출력 = inneal.àithne('cat note.txt', ['generation-two'])
-            assert 'unsynced-three' not in 출력
+            às_chur = inneal.àithne('cat note.txt', ['generation-two'])
+            assert 'unsynced-three' not in às_chur
             inneal.àithne('cat stored.txt', ['saved-from-C'])
             tomhas['restore'] = inneal.LOG_ràgh.decode('utf-8', 'replace')
         finally:

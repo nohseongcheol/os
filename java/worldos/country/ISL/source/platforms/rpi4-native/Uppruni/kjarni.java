@@ -61,18 +61,18 @@ public final class kjarni {
         sannprófa(verk_SUM[1] == 155 && verk_SUM[2] == 265, 23);
         단말.Skrift("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int Lóðrétt_staða, int 너비, int 높이, int 색) {
-        for (int Y_hnit = Lóðrétt_staða; Y_hnit < Lóðrétt_staða + 높이; Y_hnit++)
-            for (int x_hnit = 가로; x_hnit < 가로 + 너비; x_hnit++) bretti.화면점(x_hnit, Y_hnit, 색);
+    static void rétthyrningur(int 가로, int Lóðrétt_staða, int breidd, int hæð, int litur) {
+        for (int Y_hnit = Lóðrétt_staða; Y_hnit < Lóðrétt_staða + hæð; Y_hnit++)
+            for (int x_hnit = 가로; x_hnit < 가로 + breidd; x_hnit++) bretti.화면점(x_hnit, Y_hnit, litur);
     }
     static void 화면() {
         if (bretti.화면준비() == 0) { 단말.Skrift("FRAMEBUFFER unavailable\n"); return; }
-        사각형(0, 0, bretti.화면너비(), bretti.화면높이(), 0x302018);
-        사각형(40, 40, 560, 400, 0xefe8e2);
-        사각형(40, 40, 560, 40, 0x905020);
-        사각형(60, 110, 240, 140, 0x90b050);
-        사각형(320, 110, 260, 140, 0xd0a040);
-        사각형(60, 290, 520, 120, 0xd8d0c8);
+        rétthyrningur(0, 0, bretti.화면너비(), bretti.화면높이(), 0x302018);
+        rétthyrningur(40, 40, 560, 400, 0xefe8e2);
+        rétthyrningur(40, 40, 560, 40, 0x905020);
+        rétthyrningur(60, 110, 240, 140, 0x90b050);
+        rétthyrningur(320, 110, 260, 140, 0xd0a040);
+        rétthyrningur(60, 290, 520, 120, 0xd8d0c8);
         단말.Skrift("FRAMEBUFFER PASS "); 단말.númer(bretti.화면너비()); 단말.문자('x');
         단말.númer(bretti.화면높이()); 단말.Skrift(" RGB32 (drawing only)\n");
     }

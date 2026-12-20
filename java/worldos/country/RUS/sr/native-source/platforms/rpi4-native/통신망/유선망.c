@@ -75,42 +75,42 @@ extern uintptr_t 보드밀리초(void);
 extern int 보드실물(void);
 extern int 보드기계주소(unsigned char *);
 #ifndef 유선저장기
-#define 유선저장기(주소) (*(volatile uint32_t *)(uintptr_t)(0xfd580000ul + (주소)))
+#define 유선저장기(Адреса) (*(volatile uint32_t *)(uintptr_t)(0xfd580000ul + (Адреса)))
 #endif
 enum { 고리번호 = 16, 고리개수 = 256, 완충크기 = 2048 };
 static struct {
     unsigned char 받기[고리개수][완충크기];
-    unsigned char 보내기[고리개수][완충크기];
+    unsigned char Пошаљи[고리개수][완충크기];
     uint16_t 소비, 생산;
-    int 물리주소, 준비, 속도;
+    int 물리주소, 준비, брзина;
     uint32_t 집계[5];
     uintptr_t 다음확인;
 } 유선 __attribute__((aligned(64)));
 
-static void 동기화(void) {
+static void Синхронизуј(void) {
 #ifndef JKOROS_GENET_TEST
     __asm__ volatile("dsb sy" ::: "memory");
 #endif
 }
-static void 캐시정리(void *자료, unsigned 길이, int 받기) {
+static void 캐시정리(void *податак, unsigned дужина, int 받기) {
 #ifndef JKOROS_GENET_TEST
-    uintptr_t 끝 = (uintptr_t)자료 + 길이;
-    for (uintptr_t 주소 = (uintptr_t)자료 & ~(uintptr_t)63; 주소 < 끝; 주소 += 64) {
-        if (받기) __asm__ volatile("dc ivac, %0" :: "r"(주소) : "memory");
-        else __asm__ volatile("dc cvac, %0" :: "r"(주소) : "memory");
+    uintptr_t 끝 = (uintptr_t)податак + дужина;
+    for (uintptr_t Адреса = (uintptr_t)податак & ~(uintptr_t)63; Адреса < 끝; Адреса += 64) {
+        if (받기) __asm__ volatile("dc ivac, %0" :: "r"(Адреса) : "memory");
+        else __asm__ volatile("dc cvac, %0" :: "r"(Адреса) : "memory");
     }
 #else
-    (void)자료; (void)길이; (void)받기;
+    (void)податак; (void)дужина; (void)받기;
 #endif
-    동기화();
+    Синхронизуј();
 }
 static void 잠깐(void) {
     uintptr_t 끝 = 보드밀리초() + 1;
     while (보드밀리초() < 끝) {}
 }
-static int 물리전송(unsigned 주소, unsigned 번호, int Пише, unsigned 값) {
+static int 물리전송(unsigned Адреса, unsigned 번호, int Пише, unsigned Вредност) {
     uint32_t Наредба = (Пише ? GENET_MDIO_WRITE : GENET_MDIO_READ) |
-        (주소 << GENET_MDIO_ADDR_SHIFT) | (번호 << GENET_MDIO_REG_SHIFT) | (값 & 65535);
+        (Адреса << GENET_MDIO_ADDR_SHIFT) | (번호 << GENET_MDIO_REG_SHIFT) | (Вредност & 65535);
     유선저장기(GENET_MDIO_CMD) = Наредба;
     유선저장기(GENET_MDIO_CMD) = Наредба | GENET_MDIO_START_BUSY;
     uintptr_t 끝 = 보드밀리초() + 20;
@@ -122,25 +122,25 @@ static int 물리전송(unsigned 주소, unsigned 번호, int Пише, unsigned
     }
 }
 static int 물리읽기(unsigned 번호) { return 물리전송(유선.물리주소, 번호, 0, 0); }
-static int 물리쓰기(unsigned 번호, unsigned 값) { return 물리전송(유선.물리주소, 번호, 1, 값); }
+static int 물리쓰기(unsigned 번호, unsigned Вредност) { return 물리전송(유선.물리주소, 번호, 1, Вредност); }
 static int 물리준비(void) {
     유선.물리주소 = -1;
-    for (unsigned 주소 = 0; 주소 < 32; 주소++) {
-        int 식별 = 물리전송(주소, 2, 0, 0);
-        if (식별 > 0 && 식별 != 65535) { 유선.물리주소 = 주소; break; }
+    for (unsigned Адреса = 0; Адреса < 32; Адреса++) {
+        int 식별 = 물리전송(Адреса, 2, 0, 0);
+        if (식별 > 0 && 식별 != 65535) { 유선.물리주소 = Адреса; break; }
     }
     if (유선.물리주소 < 0) return -1;
     /* FreeBSD brgphy_bcm54xx_clock_delay: Pi4 uses RGMII-RXID. */
     if (물리쓰기(BRGPHY_MII_AUXCTL, BRGPHY_AUXCTL_SHADOW_MISC |
         BRGPHY_AUXCTL_SHADOW_MISC << BRGPHY_AUXCTL_MISC_READ_SHIFT) < 0) return -1;
-    int 값 = 물리읽기(BRGPHY_MII_AUXCTL);
-    if (값 < 0 || 물리쓰기(BRGPHY_MII_AUXCTL, BRGPHY_AUXCTL_MISC_WRITE_EN |
-        BRGPHY_AUXCTL_SHADOW_MISC | (값 & BRGPHY_AUXCTL_MISC_DATA_MASK) |
+    int Вредност = 물리읽기(BRGPHY_MII_AUXCTL);
+    if (Вредност < 0 || 물리쓰기(BRGPHY_MII_AUXCTL, BRGPHY_AUXCTL_MISC_WRITE_EN |
+        BRGPHY_AUXCTL_SHADOW_MISC | (Вредност & BRGPHY_AUXCTL_MISC_DATA_MASK) |
         BRGPHY_AUXCTL_MISC_RGMII_SKEW_EN) < 0) return -1;
     if (물리쓰기(BRGPHY_MII_SHADOW_1C, BRGPHY_SHADOW_1C_CLK_CTRL) < 0) return -1;
-    값 = 물리읽기(BRGPHY_MII_SHADOW_1C);
-    if (값 < 0 || 물리쓰기(BRGPHY_MII_SHADOW_1C, BRGPHY_SHADOW_1C_WRITE_EN |
-        BRGPHY_SHADOW_1C_CLK_CTRL | (값 & BRGPHY_SHADOW_1C_DATA_MASK & ~BRGPHY_SHADOW_1C_GTXCLK_EN)) < 0) return -1;
+    Вредност = 물리읽기(BRGPHY_MII_SHADOW_1C);
+    if (Вредност < 0 || 물리쓰기(BRGPHY_MII_SHADOW_1C, BRGPHY_SHADOW_1C_WRITE_EN |
+        BRGPHY_SHADOW_1C_CLK_CTRL | (Вредност & BRGPHY_SHADOW_1C_DATA_MASK & ~BRGPHY_SHADOW_1C_GTXCLK_EN)) < 0) return -1;
     /* IEEE 802.3 autonegotiation: advertise full duplex 10/100/1000. */
     if (물리쓰기(4, 0x0141) < 0 || 물리쓰기(9, 0x0200) < 0) return -1;
     return 물리쓰기(BRGPHY_MII_BMCR, BRGPHY_BMCR_AUTOEN | BRGPHY_BMCR_STARTNEG);
@@ -157,29 +157,29 @@ static void 고리준비(unsigned 바탕) {
     유선저장기(바탕 + 0x1040) = __BIT(고리번호);
 }
 static void 받는주소(unsigned 자리) {
-    uintptr_t 주소 = (uintptr_t)유선.받기[자리];
-    캐시정리((void *)주소, 완충크기, 0);
-    유선저장기(GENET_RX_DESC_ADDRESS_LO(자리)) = (uint32_t)주소;
-    유선저장기(GENET_RX_DESC_ADDRESS_HI(자리)) = (uint64_t)주소 >> 32;
+    uintptr_t Адреса = (uintptr_t)유선.받기[자리];
+    캐시정리((void *)Адреса, 완충크기, 0);
+    유선저장기(GENET_RX_DESC_ADDRESS_LO(자리)) = (uint32_t)Адреса;
+    유선저장기(GENET_RX_DESC_ADDRESS_HI(자리)) = (uint64_t)Адреса >> 32;
     유선저장기(GENET_RX_DESC_STATUS(자리)) = 완충크기 << 16;
 }
-static err_t 전문보내기(struct netif *장치, struct pbuf *전문) {
-    if (!유선.준비 || !netif_is_link_up(장치)) return ERR_RTE;
+static err_t 전문보내기(struct netif *Уређај, struct pbuf *전문) {
+    if (!유선.준비 || !netif_is_link_up(Уређај)) return ERR_RTE;
     unsigned Величина = 전문->tot_len;
     if (!Величина || Величина > 1536) return ERR_BUF;
     uint16_t 소비 = 유선저장기(GENET_TX_DMA_CONS_INDEX(고리번호));
     if ((uint16_t)(유선.생산 - 소비) >= 고리개수 - 1) return ERR_MEM;
     unsigned 자리 = 유선.생산 % 고리개수, 송신길이 = Величина < 60 ? 60 : Величина;
-    unsigned char *자료 = 유선.보내기[자리];
-    memset(자료, 0, 송신길이);
-    if (pbuf_copy_partial(전문, 자료, Величина, 0) != Величина) return ERR_BUF;
-    캐시정리(자료, 송신길이, 0);
-    유선저장기(GENET_TX_DESC_ADDRESS_LO(자리)) = (uint32_t)(uintptr_t)자료;
-    유선저장기(GENET_TX_DESC_ADDRESS_HI(자리)) = (uint64_t)(uintptr_t)자료 >> 32;
+    unsigned char *податак = 유선.Пошаљи[자리];
+    memset(податак, 0, 송신길이);
+    if (pbuf_copy_partial(전문, податак, Величина, 0) != Величина) return ERR_BUF;
+    캐시정리(податак, 송신길이, 0);
+    유선저장기(GENET_TX_DESC_ADDRESS_LO(자리)) = (uint32_t)(uintptr_t)податак;
+    유선저장기(GENET_TX_DESC_ADDRESS_HI(자리)) = (uint64_t)(uintptr_t)податак >> 32;
     유선저장기(GENET_TX_DESC_STATUS(자리)) = (송신길이 << 16) |
         GENET_TX_DESC_STATUS_SOP | GENET_TX_DESC_STATUS_EOP |
         GENET_TX_DESC_STATUS_CRC | GENET_TX_DESC_STATUS_QTAG_MASK;
-    동기화();
+    Синхронизуј();
     유선.생산++;
     유선저장기(GENET_TX_DMA_PROD_INDEX(고리번호)) = 유선.생산;
     유선.집계[2]++; 유선.집계[3] += Величина;
@@ -188,11 +188,11 @@ static err_t 전문보내기(struct netif *장치, struct pbuf *전문) {
 int 유선장치있음(void) {
     return 보드실물() && ((유선저장기(GENET_SYS_REV_CTRL) & REV_MAJOR) >> REV_MAJOR_SHIFT) == REV_MAJOR_V5;
 }
-err_t 유선망준비(struct netif *장치) {
-    unsigned char 주소[6];
-    if (!유선장치있음() || !보드기계주소(주소) || (주소[0] & 1)) return ERR_IF;
-    unsigned 합 = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) 합 |= 주소[순번];
-    if (!합) return ERR_IF;
+err_t 유선망준비(struct netif *Уређај) {
+    unsigned char Адреса[6];
+    if (!유선장치있음() || !보드기계주소(Адреса) || (Адреса[0] & 1)) return ERR_IF;
+    unsigned Збир = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) Збир |= Адреса[순번];
+    if (!Збир) return ERR_IF;
     memset(&유선, 0, sizeof(유선));
     유선저장기(GENET_INTRL2_CPU_SET_MASK) = UINT32_MAX;
     유선저장기(GENET_RX_DMA_CTRL) = 유선저장기(GENET_TX_DMA_CTRL) = 0;
@@ -207,11 +207,11 @@ err_t 유선망준비(struct netif *장치) {
     유선저장기(GENET_UMAC_MIB_CTRL) = 0;
     유선저장기(GENET_SYS_PORT_CTRL) = GENET_SYS_PORT_MODE_EXT_GPHY;
     if (물리준비() < 0) return ERR_IF;
-    유선저장기(GENET_UMAC_MAC0) = (uint32_t)주소[0] << 24 | (uint32_t)주소[1] << 16 | 주소[2] << 8 | 주소[3];
-    유선저장기(GENET_UMAC_MAC1) = 주소[4] << 8 | 주소[5];
+    유선저장기(GENET_UMAC_MAC0) = (uint32_t)Адреса[0] << 24 | (uint32_t)Адреса[1] << 16 | Адреса[2] << 8 | Адреса[3];
+    유선저장기(GENET_UMAC_MAC1) = Адреса[4] << 8 | Адреса[5];
     고리준비(GENET_TX_BASE); 고리준비(GENET_RX_BASE);
     for (unsigned 순번 = 0; 순번 < 고리개수; 순번++) 받는주소(순번);
-    동기화();
+    Синхронизуј();
     유선저장기(GENET_TX_DMA_CTRL) = GENET_TX_DMA_CTRL_EN | GENET_TX_DMA_CTRL_RBUF_EN(고리번호);
     유선저장기(GENET_RX_DMA_CTRL) = GENET_RX_DMA_CTRL_EN | GENET_RX_DMA_CTRL_RBUF_EN(고리번호);
     유선저장기(GENET_UMAC_MAX_FRAME_LEN) = 1536;
@@ -219,54 +219,54 @@ err_t 유선망준비(struct netif *장치) {
     유선저장기(GENET_RBUF_TBUF_SIZE_CTRL) = 1;
     유선저장기(GENET_UMAC_MDF_CTRL) = 0;
     유선저장기(GENET_UMAC_CMD) = GENET_UMAC_CMD_TXEN | GENET_UMAC_CMD_RXEN | GENET_UMAC_CMD_PROMISC;
-    장치->name[0] = 'e'; 장치->name[1] = 'n'; 장치->mtu = 1500;
-    장치->hwaddr_len = 6; memcpy(장치->hwaddr, 주소, 6);
-    장치->flags = NETIF_FLAG_BROADCAST | NETIF_FLAG_ETHARP | NETIF_FLAG_ETHERNET;
-    장치->output = etharp_output; 장치->linkoutput = 전문보내기;
+    Уређај->name[0] = 'e'; Уређај->name[1] = 'n'; Уређај->mtu = 1500;
+    Уређај->hwaddr_len = 6; memcpy(Уређај->hwaddr, Адреса, 6);
+    Уређај->flags = NETIF_FLAG_BROADCAST | NETIF_FLAG_ETHARP | NETIF_FLAG_ETHERNET;
+    Уређај->output = etharp_output; Уређај->linkoutput = 전문보내기;
     유선.준비 = 1;
     return ERR_OK;
 }
-void 유선망살피기(struct netif *장치) {
+void 유선망살피기(struct netif *Уређај) {
     if (!유선.준비) return;
-    uintptr_t 지금 = 보드밀리초();
-    if (지금 >= 유선.다음확인) {
-        유선.다음확인 = 지금 + 500;
+    uintptr_t Сад = 보드밀리초();
+    if (Сад >= 유선.다음확인) {
+        유선.다음확인 = Сад + 500;
         물리읽기(BRGPHY_MII_BMSR);
         int 상태 = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned 방식 = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = 방식 == 7 ? 1000 : 방식 == 5 ? 100 : 방식 == 2 ? 10 : 0;
-        유선.속도 = 상태 >= 0 && (상태 & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (유선.속도) {
+        int брзина = 방식 == 7 ? 1000 : 방식 == 5 ? 100 : 방식 == 2 ? 10 : 0;
+        유선.брзина = 상태 >= 0 && (상태 & BRGPHY_BMSR_LINK) ? брзина : 0;
+        if (유선.брзина) {
             uint32_t Поставке = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Поставке &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Поставке | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Поставке = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Поставке | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
-            if (!netif_is_link_up(장치)) netif_set_link_up(장치);
-        } else if (netif_is_link_up(장치)) netif_set_link_down(장치);
+            유선저장기(GENET_UMAC_CMD) = Поставке | (брзина == 1000 ? GENET_UMAC_CMD_SPEED_1000 : брзина == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            if (!netif_is_link_up(Уређај)) netif_set_link_up(Уређај);
+        } else if (netif_is_link_up(Уређај)) netif_set_link_down(Уређај);
     }
     uint16_t 생산 = 유선저장기(GENET_RX_DMA_PROD_INDEX(고리번호));
     unsigned 남음 = (uint16_t)(생산 - 유선.소비);
     if (남음 > 고리개수) { 유선.집계[4]++; return; }
     for (unsigned 고리순번 = 0; 고리순번 < 남음 && 고리순번 < 32; 고리순번++) {
         unsigned 자리 = 유선.소비 % 고리개수;
-        동기화();
+        Синхронизуј();
         uint32_t 상태 = 유선저장기(GENET_RX_DESC_STATUS(자리));
-        unsigned 길이 = (상태 & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
+        unsigned дужина = (상태 & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
         uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((상태 & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || 길이 < 16 || 길이 > 1538) 유선.집계[4]++;
+        if ((상태 & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || дужина < 16 || дужина > 1538) 유선.집계[4]++;
         else {
-            캐시정리(유선.받기[자리], 길이, 1);
-            struct pbuf *자료 = pbuf_alloc(PBUF_RAW, 길이 - 2, PBUF_POOL);
-            if (!자료) 유선.집계[4]++;
-            else if (pbuf_take(자료, 유선.받기[자리] + 2, 길이 - 2) != ERR_OK || 장치->input(자료, 장치) != ERR_OK) {
-                pbuf_free(자료); 유선.집계[4]++;
-            } else { 유선.집계[0]++; 유선.집계[1] += 길이 - 2; }
+            캐시정리(유선.받기[자리], дужина, 1);
+            struct pbuf *податак = pbuf_alloc(PBUF_RAW, дужина - 2, PBUF_POOL);
+            if (!податак) 유선.집계[4]++;
+            else if (pbuf_take(податак, 유선.받기[자리] + 2, дужина - 2) != ERR_OK || Уређај->input(податак, Уређај) != ERR_OK) {
+                pbuf_free(податак); 유선.집계[4]++;
+            } else { 유선.집계[0]++; 유선.집계[1] += дужина - 2; }
         }
-        받는주소(자리); 동기화(); 유선.소비++;
+        받는주소(자리); Синхронизуј(); 유선.소비++;
         유선저장기(GENET_RX_DMA_CONS_INDEX(고리번호)) = 유선.소비;
     }
 }
 uint32_t 유선망집계(unsigned 항목) {
-    return 항목 < 5 ? 유선.집계[항목] : 항목 == 5 ? 유선.속도 : 항목 == 6 ? 유선.준비 : 0;
+    return 항목 < 5 ? 유선.집계[항목] : 항목 == 5 ? 유선.брзина : 항목 == 6 ? 유선.준비 : 0;
 }

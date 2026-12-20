@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import ELesotho.JLsoOS.기억공간.imemori_umphathi;
 import ELesotho.JLsoOS.기억공간.ikhasi_umphathi;
-import ELesotho.JLsoOS.입력.입력사건;
+import ELesotho.JLsoOS.Igalelo.입력사건;
 import ELesotho.JLsoOS.작업.Inkqubo_ixabiso;
 import ELesotho.JLsoOS.체계호출.체계호출;
 import ELesotho.JLsoOS.uhlobo_loseto_lwefayile.실행파일적재기;
@@ -19,7 +19,7 @@ import ELesotho.JLsoOS.Inethiwekhi_fumba.Inethiwekhi_Izixhobo;
 import ELesotho.JLsoOS.Inethiwekhi_fumba.Inethiwekhi_ileya;
 import ELesotho.JLsoOS.isixhobo_ixabiso.iwotshi;
 import ELesotho.JLsoOS.서술자.umsebenzi_imo_isahlulo;
-import ELesotho.JLsoOS.화면.ikharakhtha_bonisa;
+import ELesotho.JLsoOS.Iskrini.ikharakhtha_bonisa;
 import ELesotho.JLsoOS.uhlobo_loseto_lwefayile.기본분할영역표;
 
 public final class 전체시험 {
@@ -79,7 +79,7 @@ public final class 전체시험 {
         byte[] 받을곳 = new byte[Isiqulatho_ixabiso.length];
         ngqinisisa(호출.Funda(부모, 서술자, 받을곳, 받을곳.length) == Isiqulatho_ixabiso.length, "iFayili Funda");
         ngqinisisa(Arrays.equals(Isiqulatho_ixabiso, 받을곳), "iFayili Isiqulatho_ixabiso");
-        ngqinisisa(호출.위치옮기기(부모, 서술자, 0, 체계호출.Khangela_qala) == 0, "iFayili 위치 fudusa_ixabiso");
+        ngqinisisa(호출.위치옮기기(부모, 서술자, 0, 체계호출.Khangela_qala) == 0, "iFayili Indawo fudusa_ixabiso");
 
         int 복제서술자 = 호출.서술자복제(부모, 서술자);
         ngqinisisa(복제서술자 >= 0, "서술자 복제");
@@ -121,7 +121,7 @@ public final class 전체시험 {
 
         실행파일적재기.umfanekiso umfanekiso_ixabiso = new 실행파일적재기().검사(iingcombolo);
         ngqinisisa(umfanekiso_ixabiso.qala_idilesi() == 0x04001000, "ELF Phumeza idilesi");
-        ngqinisisa(umfanekiso_ixabiso.구역들().size() == 1 && umfanekiso_ixabiso.구역들().get(0).종류() == 8, "ELF 빈 iingcombolo icandelo_ixabiso");
+        ngqinisisa(umfanekiso_ixabiso.구역들().size() == 1 && umfanekiso_ixabiso.구역들().get(0).udidi() == 8, "ELF 빈 iingcombolo icandelo_ixabiso");
         int 서술자 = ikheneli_ixabiso.체계호출().Vula(ikheneli_ixabiso.첫과정(), "시험", 체계호출.efundwayo_kuphela_iflegi);
         ngqinisisa(ikheneli_ixabiso.체계호출().ifayile_isilawuli(ikheneli_ixabiso.첫과정(), 서술자, 2, 1) == 0, "ukwenza_umyalelo 시 Vala Imimiselo");
         ngqinisisa(ikheneli_ixabiso.체계호출().ukwenza_umyalelo(ikheneli_ixabiso.첫과정(), iingcombolo, new String[] {"시험", "값"}, new String[] {"Ulwimi=isiXhosa"}) == 0, "ELF ukwenza_umyalelo umfanekiso_ixabiso 적재");
@@ -136,7 +136,7 @@ public final class 전체시험 {
         ikheneli_ixabiso.입력관리().쥐이동(3, -2);
         입력사건 첫사건 = ikheneli_ixabiso.입력관리().다음사건();
         입력사건 둘째사건 = ikheneli_ixabiso.입력관리().다음사건();
-        ngqinisisa(첫사건.사건종류() == 입력사건.종류.키누름, "자판 umcimbi");
+        ngqinisisa(첫사건.사건종류() == 입력사건.udidi.키누름, "자판 umcimbi");
         ngqinisisa(둘째사건.첫째값() == 3 && 둘째사건.둘째값() == -2, "쥐 fudusa_ixabiso umcimbi");
     }
 
@@ -207,9 +207,9 @@ public final class 전체시험 {
     }
 
     private static void 화면과시계시험() {
-        ikharakhtha_bonisa 화면 = new ikharakhtha_bonisa();
-        화면.출력("가나\n다");
-        ngqinisisa(화면.문자(0, 0) == '가' && 화면.문자(0, 1) == '다', "문자 화면 출력");
+        ikharakhtha_bonisa Iskrini = new ikharakhtha_bonisa();
+        Iskrini.출력("가나\n다");
+        ngqinisisa(Iskrini.문자(0, 0) == '가' && Iskrini.문자(0, 1) == '다', "문자 Iskrini 출력");
         iwotshi iwotshi = new iwotshi(100);
         for (int indeksa = 0; indeksa < 10; indeksa++) {
             iwotshi.틱();
@@ -217,16 +217,16 @@ public final class 전체시험 {
         ngqinisisa(iwotshi.지난밀리초() == 100, "iwotshi 틱 변환");
     }
 
-    private static void bhala_inani_elipheleleyo_ixabiso(byte[] iingcombolo, int 위치, int ixabiso) {
-        iingcombolo[위치] = (byte) ixabiso;
-        iingcombolo[위치 + 1] = (byte) (ixabiso >>> 8);
-        iingcombolo[위치 + 2] = (byte) (ixabiso >>> 16);
-        iingcombolo[위치 + 3] = (byte) (ixabiso >>> 24);
+    private static void bhala_inani_elipheleleyo_ixabiso(byte[] iingcombolo, int Indawo, int ixabiso) {
+        iingcombolo[Indawo] = (byte) ixabiso;
+        iingcombolo[Indawo + 1] = (byte) (ixabiso >>> 8);
+        iingcombolo[Indawo + 2] = (byte) (ixabiso >>> 16);
+        iingcombolo[Indawo + 3] = (byte) (ixabiso >>> 24);
     }
 
-    private static void 짧은정수쓰기(byte[] iingcombolo, int 위치, int ixabiso) {
-        iingcombolo[위치] = (byte) ixabiso;
-        iingcombolo[위치 + 1] = (byte) (ixabiso >>> 8);
+    private static void 짧은정수쓰기(byte[] iingcombolo, int Indawo, int ixabiso) {
+        iingcombolo[Indawo] = (byte) ixabiso;
+        iingcombolo[Indawo + 1] = (byte) (ixabiso >>> 8);
     }
 
     private static void ngqinisisa(boolean imo, String Igama) {

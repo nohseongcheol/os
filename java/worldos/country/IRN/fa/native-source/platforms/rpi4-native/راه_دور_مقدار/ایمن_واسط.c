@@ -31,7 +31,7 @@ static struct assh_session_s *اتصال_e05f319b;
 static struct assh_channel_s *کانال_ورودی;
 static int 듣는곳=-1,مشابه_مقدار=-1,인증됨,셸시작됨,فرمان_تایپ_کردن,پایان_دادن_وضعیت=-1,닫을예정,راه_اندازی_خطا,واسط_در_حال_انتظار;
 static uintptr_t اتصال_زمان,재접속시각,닫는시각;
-static unsigned char 입력줄[8192],출력줄[65536];
+static unsigned char سطر_ورودی[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *کلمات_متن,unsigned مقدار) {
     while(*کلمات_متن)보드글자쓰기(*کلمات_متن++);
@@ -45,7 +45,7 @@ static assh_status_t آماده_کردن_حافظه(void *داده_ها,void **�
     if(!새주소)return ASSH_ERR_MEM;*آدرس=새주소;return ASSH_OK;
 }
 static assh_status_t 난수준비(struct assh_context_s *داده_ها,const struct assh_buffer_s *دانه_مقدار) {
-    (void)داده_ها;(void)دانه_مقدار;unsigned char 시험[32];int سنجش=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
+    (void)داده_ها;(void)دانه_مقدار;unsigned char آزمونها[32];int سنجش=원격난수(آزمونها,sizeof(آزمونها));memset(آزمونها,0,sizeof(آزمونها));
     return سنجش?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static assh_status_t 난수받기(struct assh_context_s *داده_ها,uint8_t *سنجش,size_t طول_مقدار,uint_fast8_t 종류) {
@@ -61,11 +61,11 @@ static void بستن_اتصال(void) {
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
 int 원격입력넣기(const unsigned char *داده_ها,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=داده_ها[순번];return 수;
+    if(수>sizeof(سطر_ورودی)-입력수)return -11;
+    for(unsigned 순번=0;순번<수;순번++)سطر_ورودی[(입력앞+입력수++)%sizeof(سطر_ورودی)]=داده_ها[순번];return 수;
 }
 int 원격입력(void) {
-    if(!입력수)return -1;int نویسه_مقدار=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return نویسه_مقدار;
+    if(!입력수)return -1;int نویسه_مقدار=سطر_ورودی[입력앞];입력앞=(입력앞+1)%sizeof(سطر_ورودی);입력수--;return نویسه_مقدار;
 }
 void 원격출력(unsigned char نویسه_مقدار) {
     if(!셸시작됨||닫을예정)return;
@@ -137,7 +137,7 @@ static void 요청처리(struct assh_event_request_s *رویداد) {
         for(unsigned 순번=0;순번<طول_مقدار;순번++)if(!فرمان[순번])return;
         فرمان_تایپ_کردن=1;
     }else if(!같은말(&رویداد->type,"shell")||رویداد->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<طول_مقدار+2)return;
+    if(sizeof(سطر_ورودی)-입력수<طول_مقدار+2)return;
     const unsigned char 지움=21,끝=13;
     원격입력넣기(&지움,1);if(طول_مقدار)원격입력넣기(فرمان,طول_مقدار);원격입력넣기(&끝,1);
     셸시작됨=1;رویداد->reply=ASSH_CONNECTION_REPLY_SUCCESS;
@@ -203,7 +203,7 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *داده_ها=&رویداد.connection.channel_data;
             if(!셸시작됨||داده_ها->ch!=کانال_ورودی||داده_ها->ext){끊기=1;break;}
-            unsigned 수=داده_ها->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
+            unsigned 수=داده_ها->data.size;if(수>sizeof(سطر_ورودی)-입력수)수=sizeof(سطر_ورودی)-입력수;
             for(unsigned 순번=0;순번<수;순번++)if(داده_ها->data.data[순번]==4){پایان_دادن_وضعیت=0;수=순번;داده_ها->transferred=داده_ها->data.size;break;}
             원격입력넣기(داده_ها->data.data,수);if(!داده_ها->transferred)داده_ها->transferred=수;
             if(!수&&پایان_دادن_وضعیت<0)쉬기=1;

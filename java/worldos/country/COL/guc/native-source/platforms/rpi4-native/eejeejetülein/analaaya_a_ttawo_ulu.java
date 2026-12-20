@@ -16,7 +16,7 @@ public final class analaaya_a_ttawo_ulu {
         matüriisü_ajutuu(liinia_anaatülü.aa_innachikimaajatü_aparatsee, 저장여부); matüriisü_ajutuu(liinia_anaatülü.aa_innachikimaajatü_akaliaa, 저장여부); matüriisü_ajutuu(liinia_anaatülü.저장, 저장여부); matüriisü_ajutuu(명령해석기.liinia, 저장여부);
         liinia_anaatülü.기록수 = ajutuu(liinia_anaatülü.기록수, 저장여부); liinia_anaatülü.aa_innachikimaajatü_aparatsee_ajattiraa = ajutuu(liinia_anaatülü.aa_innachikimaajatü_aparatsee_ajattiraa, 저장여부);
         liinia_anaatülü.Achajaaya_ajutuu = ajutuu(liinia_anaatülü.Achajaaya_ajutuu, 저장여부); liinia_anaatülü.저장길이 = ajutuu(liinia_anaatülü.저장길이, 저장여부);
-        liinia_anaatülü.크기 = ajutuu(liinia_anaatülü.크기, 저장여부); liinia_anaatülü.ee_iyatiaa_ajutuu = ajutuu(liinia_anaatülü.ee_iyatiaa_ajutuu, 저장여부); liinia_anaatülü.achuwalaa_analaaya = ajutuu(liinia_anaatülü.achuwalaa_analaaya, 저장여부);
+        liinia_anaatülü.Ajaꞌapüin = ajutuu(liinia_anaatülü.Ajaꞌapüin, 저장여부); liinia_anaatülü.ee_iyatiaa_ajutuu = ajutuu(liinia_anaatülü.ee_iyatiaa_ajutuu, 저장여부); liinia_anaatülü.achuwalaa_analaaya = ajutuu(liinia_anaatülü.achuwalaa_analaaya, 저장여부);
         준비[보관칸] = 1;
     }
     static void 처리() {

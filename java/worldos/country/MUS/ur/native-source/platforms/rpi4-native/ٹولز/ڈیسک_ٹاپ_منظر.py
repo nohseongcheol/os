@@ -20,9 +20,9 @@ from local_input import create
 def 정확한값(소켓, حجم):
     کوائف = bytearray()
     while len(کوائف) < حجم:
-        조각 = 소켓.recv(حجم - len(کوائف))
-        if not 조각: raise EOFError()
-        کوائف.extend(조각)
+        پارچہ = 소켓.recv(حجم - len(کوائف))
+        if not پارچہ: raise EOFError()
+        کوائف.extend(پارچہ)
     return bytes(کوائف)
 
 
@@ -129,14 +129,14 @@ class جڑیں_ڈیسک_ٹاپ:
             سرور_قدر.connect(str(راستہ_2))
             # 초기 협상은 순서대로 끝낸다. 이후 اخراج_کا_مقام 가닥만 클라이언트에 쓴다.
             کلائنٹ.sendall(정확한값(سرور_قدر,12))
-            판번호=정확한값(کلائنٹ,12)
-            if 판번호 not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
-            سرور_قدر.sendall(판번호)
+            نسخہ=정확한값(کلائنٹ,12)
+            if نسخہ not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
+            سرور_قدر.sendall(نسخہ)
             개수=정확한값(سرور_قدر,1);کلائنٹ.sendall(개수+정확한값(سرور_قدر,개수[0]))
             سلامتی=정확한값(کلائنٹ,1)
             if سلامتی!=b'\x01': raise ValueError('unexpected security type')
             سرور_قدر.sendall(سلامتی)
-            if 판번호==b'RFB 003.008\n':کلائنٹ.sendall(정확한값(سرور_قدر,4))
+            if نسخہ==b'RFB 003.008\n':کلائنٹ.sendall(정확한값(سرور_قدر,4))
             سرور_قدر.sendall(정확한값(کلائنٹ,1))
             초기값=정확한값(سرور_قدر,24)
             کلائنٹ.sendall(초기값+정확한값(سرور_قدر,struct.unpack('>I',초기값[20:])[0]))
@@ -153,10 +153,10 @@ class جڑیں_ڈیسک_ٹاپ:
                             if خفیہ_قدر:کلائنٹ.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             کلائنٹ.sendall(bytes([زمرہ_قدر])+머리)
                             for _ in range(항목수):
-                                사각형=정확한값(سرور_قدر,12);가로,عمودی_پوزیشن_ٹھیک_کریں,폭,높이,ضابطہ_بندی_قدر=struct.unpack('>HHHHi',사각형)
+                                مُسْتَطِیل=정확한값(سرور_قدر,12);가로,عمودی_پوزیشن_ٹھیک_کریں,폭,قد,ضابطہ_بندی_قدر=struct.unpack('>HHHHi',مُسْتَطِیل)
                                 if ضابطہ_بندی_قدر!=0:raise ValueError('unexpected framebuffer encoding: '+str(ضابطہ_بندی_قدر))
-                                کلائنٹ.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                کلائنٹ.sendall(مُسْتَطِیل)
+                                남음=폭*قد*화소바이트
                                 while 남음:
                                     کوائف=정확한값(سرور_قدر,min(남음,65536));کلائنٹ.sendall(کوائف);남음-=len(کوائف)
                         elif زمرہ_قدر==1:
@@ -208,7 +208,7 @@ class جڑیں_ڈیسک_ٹاپ:
                     if 항목수>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(항목수)+'i',정확한값(کلائنٹ,항목수*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 طے_شدہ_قدر Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 سْکْرِین 중계는 طے_شدہ_قدر Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     بنیادی_متن=struct.pack('>BHi',0,1,0)
                 elif زمرہ_قدر in (3,150): بنیادی_متن=정확한값(کلائنٹ,9)
                 elif زمرہ_قدر==248:

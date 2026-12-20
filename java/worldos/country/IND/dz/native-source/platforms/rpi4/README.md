@@ -26,7 +26,7 @@ JDK/JRE는 이 실행판과 같은 **Linux ARM64 + musl** 환경용이다. 다�
 1. Raspberry Pi Imager의 사용자 지정 이미지 기능으로 `jkoros-rpi4-system.img`를 microSD에 기록한다.
 2. **별도 USB 저장장치**에 `jkoros-user.img`를 기록한다. 이미지가 4 GiB이므로 그보다 큰 장치가 필요하다. 장치의 기존 데이터는 이미지 기록 시 지워진다.
 3. microSD와 USB 자료 장치, HDMI 화면, USB 키보드·마우스를 Raspberry Pi 4에 연결하고 부팅한다.
-4. 사용자 이름은 `user`, 홈은 `/home/user`, UID는 1000이다. 로컬 콘솔은 자동 로그인하며, `sudo`로 개발 도구·시스템 패키지를 설치할 수 있다. SSH 서버는 기본 제공하지 않는다.
+4. 사용자 이름은 `user`, 홈은 `/home/user`, UID는 1000이다. 로컬 콘솔은 자동 로그인하며, `sudo`로 개발 ལག_ཆས_ཚུ·시스템 패키지를 설치할 수 있다. SSH 서버는 기본 제공하지 않는다.
 
 압축 파일을 받은 경우 먼저 `gzip -dk 파일이름.img.gz`로 풀어 기록할 수 있다. 배포 파일이 모두 같은 폴더에 있으면 `sha256sum -c SHA256SUMS`로 무결성을 확인한다.
 
@@ -82,7 +82,7 @@ java 인사
 
 ### 한글 입력과 글꼴
 
-실행 중인 게스트에서 `sudo poweroff`한 다음, 호스트에서 다시 `make run`하고 위 Remmina 파일로 연결하면 입력기·글꼴 수정이 적용된다. 기존 `build/manual-user.img`와 시스템 이미지를 그대로 사용한다. `make image`나 자료 이미지 초기화는 필요하지 않다.
+실행 중인 게스트에서 `sudo poweroff`한 다음, 호스트에서 다시 `make run`하고 མགོ Remmina 파일로 연결하면 입력기·글꼴 수정이 적용된다. 기존 `build/manual-user.img`와 시스템 이미지를 그대로 사용한다. `make image`나 자료 이미지 초기화는 필요하지 않다.
 
 VNC 화면 안의 터미널이나 Java 편집기를 클릭하고 **Ctrl+Space**로 한·영을 전환한다. **한/영 키**도 등록되어 있다. 기본 한글 배열은 두벌식이다. `gksrmf` 키를 누르면 `한글`이 입력된다. 호스트 입력기는 영문 상태로 두고 게스트의 입력기로 조합한다. 호스트가 Ctrl+Space를 먼저 처리한다면 VNC 클라이언트의 키보드 잡기 기능을 사용한다.
 

@@ -1,6 +1,6 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package polski.własny;
-/** polski 화면 구성요소를 만드는 편의 FUNKCJA_WARTOŚĆ. */
+/** polski ekran 구성요소를 만드는 편의 FUNKCJA_WARTOŚĆ. */
 public final class element_ekranu {
     private element_ekranu() {}
     public static void 나중에실행(실행할일 zadanie_akcja) { konkurs_kolejka.나중에실행(zadanie_akcja); }

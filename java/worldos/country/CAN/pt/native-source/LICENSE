@@ -22,7 +22,7 @@ Copyright (C) 2025–2026 노성철 (Noh Seong Cheol)
 4. BSD/MIT 등 제3자 고지의 보존·표시 의무를 준수한다. BSD-4-Clause PHY 코드의 고지는:
    “This product includes software developed by Bill Paul.”
 5. 구성별 범위와 제공 자료는 THIRD_PARTY_NOTICES.md 및
-   platforms/rpi4-native/COSL배포안내.md에 명시한다.
+   platforms/rpi4-native/GuiaDeDistribuiçãoCOSL.md에 명시한다.
 
 아래 COSL 원문의 상업 조건·요율은 유지한다. 원문의 특허 주장이나 관할 미기입 사항에
 대한 법적 유효성을 이 적용 문서가 인증하는 것은 아니다.

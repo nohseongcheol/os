@@ -22,8 +22,8 @@ OpenJDK는 Java فائل_کا_نام 묶음만으로 이루어져 있지 않다.
 ## ماخذ_شجر بلڈ_نظام حکم
 
 호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ 컴파일러·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux لائبریری 빌드에는 X11·فانٹ_قدر 등의
-개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
+تَرَقِّی 헤더를 준비한다. Swing/AWT의 Linux لائبریری 빌드에는 X11·فانٹ_قدر 등의
+تَرَقِّی 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
 cd /home/user/jkoros
@@ -40,7 +40,7 @@ python3 compiler/컴파일러.py --target openjdk-build \
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI لائبریری
-- `jkoros-openjdk-build.json`: سٹیج_قدر·حکم·ماخذ_شجر 식별 ہيش_فائل·성공/ناکامی_قدر·ABI 검사
+- `jkoros-openjdk-build.json`: سٹیج_قدر·حکم·ماخذ_شجر 식별 ہيش_فائل·کامْیابی/ناکامی_قدر·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 لاگ_قدر
 
 실패하면 خروج_ایپ 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -82,7 +82,7 @@ java·libjvm 해시가 일치하는지도 확인한 결과다.
 [نفاذ_کریں_حکم 시험](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 نفاذ_کریں_حکم 시험은 새로 빌드한 java/javac로 한글 ماخذ_شجر, long/double, UTF-8 فائل_کا_نام,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 اصل_کوائف JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 اصل_کوائف JFrame سْکْرِین 시험을 뜻하지 않는다.
 Linux에서 한 시험이 اپنا کرنیل_قدر 시험으로 바뀌는 것은 아니다.
 
 ```sh
@@ -91,7 +91,7 @@ python3 compiler/test_openjdk_image.py \
 ```
 
 현재 별도 환경에서 만든 JDK는 **Linux x86_64 musl용**이다. 일반 glibc 호스트에서
-경로만 지정해 실행할 수 없으며, 준비한 musl 환경 또는 일치하는 Linux 환경이 필요하다.
+경로만 지정해 실행할 수 없으며, 준비한 musl ماحول 또는 일치하는 Linux 환경이 필요하다.
 Raspberry Pi용 ARM64 산출물이라고 표시하지 않는다.
 
 준비된 이 작업 공간에서는 اگلا_شے 단축 명령으로 같은 musl 환경을 사용한다.
@@ -162,7 +162,7 @@ OpenJDK의 네이티브 VM도 آپریٹنگ_سسٹم ABI를 갖춘 صارف 프
 
 1. **آپریٹنگ_سسٹم ABI와 libc 기반**: 큰 فائل_کا_نام·پتہ 공간, 페이지 예약/확정/해제와 بچانا_قدر تبدیل_کریں_قدر,
    표준 فائل_کا_نام/کلاک 인터페이스, غلطی اشاریہ·C 런타임·ہدف sysroot를 구현한다.
-2. **اصل_کوائف 네이티브 스레드와 ہم_وقت_ساز**: pthread에 대응하는 스케줄링·TLS·뮤텍스·شرط 변수,
+2. **اصل_کوائف 네이티브 스레드와 ہم_وقت_ساز**: pthread에 대응하는 스케줄링·TLS·뮤텍스·شرط ویری_ایبل,
    원자 عملیہ_قدر·میموری_کوائف ترتیم_قدر·중단/깨우기, 신호/استثنا 문맥과 가드 페이지를 제공한다.
    현재 vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 لائبریری·TLS 또는 이식에 맞는 جامد_قدر متصل_ہوں,
@@ -179,7 +179,7 @@ OpenJDK의 네이티브 VM도 آپریٹنگ_سسٹم ABI를 갖춘 صارف 프
 
 근거가 되는 OpenJDK 코드:
 [POSIX میموری_کوائف·OS 구현](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/posix/os_posix.cpp),
-[Linux AArch64 OS 경계](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
+[Linux AArch64 OS حلقہ](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
 [Linux 스레드·신호·میموری_کوائف عمل_قدر_اندراج](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/linux/os_linux.cpp).
 
 اپنا Java AOT 자체를 OpenJDK의 Java 코드 전체를 처리하도록 확장하는 경로도 별도 개발이다.

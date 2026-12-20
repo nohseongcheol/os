@@ -25,9 +25,9 @@ def ແລ່ນ():
             ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=ມາດຕະການ_ຂໍ້ມູນ/'ສະຕຣີມ_ຄ່າ.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/ສະຕຣີມ_ຄ່າ.c'),'-o',str(실행파일)])
-        ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ('korean-python',ໂຄງ_ການ_ເລກຮາກ/'예제/한글코딩/인사.py',['--include',str(ໂຄງ_ການ_ເລກຮາກ/'예제/한글코딩/한국어.py')],'안녕하세요 누리')
-        ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ('guest-korean-javac',ໂຄງ_ການ_ເລກຮາກ/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ('c-stream-queues',실행파일,[],'C posix-kor 연결형 ການຕິດຕໍ່ PASS')
+        ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ('korean-python',ໂຄງ_ການ_ເລກຮາກ/'ຕົວຢ່າງ/한글코딩/인사.py',['--include',str(ໂຄງ_ການ_ເລກຮາກ/'ຕົວຢ່າງ/한글코딩/한국어.py')],'안녕하세요 누리')
+        ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ('guest-korean-javac',ໂຄງ_ການ_ເລກຮາກ/'ຕົວຢ່າງ/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         ໃຊ້ໄດ້_ລາຍງານ['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(ມາດຕະການ_ຂໍ້ມູນ/'report.json').write_text(json.dumps(ໃຊ້ໄດ້_ລາຍງານ,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':ແລ່ນ()

@@ -34,7 +34,7 @@ def Bajarish():
             기다리기(b'jkoros-native> ',0)
             qobiq('terminal');deskriptor_hodisa(.3)
             qobiq('mkdir first; cd first; export NAME=one')
-            yuborish('vi 첫째.py\n'.encode(),b'NORMAL')
+            yuborish('vi birinchi.py\n'.encode(),b'NORMAL')
             yuborish('i값 = 21\nprint(VALUE * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             to_xtatmoq_OFFSET=time.monotonic()+3
@@ -42,22 +42,22 @@ def Bajarish():
             yuborish(yorliq_VALUE(1),b'TERMINAL FOCUS 2');deskriptor_hodisa(.2)
             assert b'/\r\n' in qobiq('pwd')
             qobiq('export NAME=two')
-            yuborish('vi 둘째.txt\n'.encode(),b'NORMAL')
+            yuborish('vi ikkinchi.txt\n'.encode(),b'NORMAL')
             yuborish('i두 번째 oyna\n'.encode(),b'INSERT')
             yuborish(chertmoq_tugma(180,12),b'TERMINAL FOCUS 1');deskriptor_hodisa(.2)
             buyruq_MODE();yuborish(b':wq\r')
             assert b'one:/first' in qobiq('echo "$NAME:$PWD"')
-            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in qobiq('cat 첫째.py')
-            o_lchov=qobiq('python 첫째.py');assert b'42\r\n' in o_lchov,o_lchov
+            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in qobiq('cat birinchi.py')
+            o_lchov=qobiq('python birinchi.py');assert b'42\r\n' in o_lchov,o_lchov
             # Close the first shell with its actual title-bar X; second editor resumes.
             yuborish(chertmoq_tugma(560,63),b'TERMINAL FOCUS 2');deskriptor_hodisa(.2)
             buyruq_MODE();yuborish(b':wq\r')
             assert b'two:/' in qobiq('echo "$NAME:$PWD"')
-            assert '두 번째 oyna'.encode() in qobiq('cat 둘째.txt')
+            assert '두 번째 oyna'.encode() in qobiq('cat ikkinchi.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            yuborish('vi 둘째.txt\n'.encode(),b'NORMAL');yuborish(b'xu',b'NORMAL')
+            yuborish('vi ikkinchi.txt\n'.encode(),b'NORMAL');yuborish(b'xu',b'NORMAL')
             yuborish(b'iX',b'INSERT');buyruq_MODE();yuborish(b':q\r',b'Unsaved')
-            yuborish(b':q!\r');assert '두 번째 oyna'.encode() in qobiq('cat 둘째.txt')
+            yuborish(b':q!\r');assert '두 번째 oyna'.encode() in qobiq('cat ikkinchi.txt')
             yuborish(yorliq_VALUE(1),b'TERMINAL FOCUS 1');deskriptor_hodisa(.2)
             yuborish(yorliq_VALUE(1),b'TERMINAL FOCUS 3');deskriptor_hodisa(.2)
             yuborish(yorliq_VALUE(1),b'TERMINAL FOCUS 4');deskriptor_hodisa(.2)

@@ -35,8 +35,8 @@ static unsigned char 입력줄[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *말,unsigned 값) {
     while(*말)보드글자쓰기(*말++);
-    char 숫자[12];unsigned 수=0;do{숫자[수++]='0'+값%10;값/=10;}while(값);
-    while(수)보드글자쓰기(숫자[--수]);보드글자쓰기(10);
+    char 숫자[12];unsigned سان=0;do{숫자[سان++]='0'+값%10;값/=10;}while(값);
+    while(سان)보드글자쓰기(숫자[--سان]);보드글자쓰기(10);
 }
 static assh_status_t 기억마련(void *자료,void **주소,size_t 크기,enum assh_alloc_type_e 종류) {
     (void)자료;(void)종류;
@@ -60,9 +60,9 @@ static void 연결닫기(void) {
     if(상대>=0)통신닫기(상대);상대=-1;명령형=0;끝상태=-1;닫을예정=0;
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
-int 원격입력넣기(const unsigned char *자료,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=자료[순번];return 수;
+int 원격입력넣기(const unsigned char *자료,unsigned سان) {
+    if(سان>sizeof(입력줄)-입력수)return -11;
+    for(unsigned 순번=0;순번<سان;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=자료[순번];return سان;
 }
 int 원격입력(void) {
     if(!입력수)return -1;int 글자=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return 글자;
@@ -152,9 +152,9 @@ void 원격살피기(void) {
         if(오류){접속=0;진단("SSH session error ",오류);연결닫기();return;}}
     if((!인증됨&&지금-접속시각>30000)||닫을예정==2||(닫을예정&&지금>=닫는시각)){연결닫기();return;}
     if(통로&&셸시작됨&&!닫을예정) {
-        if(출력수){size_t 수=sizeof(출력줄)-출력앞;if(수>출력수)수=출력수;if(수>2048)수=2048;
-            assh_status_t 오류=assh_channel_data(통로,출력줄+출력앞,&수);
-            if(!오류){출력앞=(출력앞+수)%sizeof(출력줄);출력수-=수;}
+        if(출력수){size_t سان=sizeof(출력줄)-출력앞;if(سان>출력수)سان=출력수;if(سان>2048)سان=2048;
+            assh_status_t 오류=assh_channel_data(통로,출력줄+출력앞,&سان);
+            if(!오류){출력앞=(출력앞+سان)%sizeof(출력줄);출력수-=سان;}
             else if(오류!=ASSH_NO_DATA){연결닫기();return;}
         }
         if(끝상태>=0&&!출력수){unsigned char 상태[4];assh_store_u32(상태,(uint32_t)끝상태);
@@ -168,15 +168,15 @@ void 원격살피기(void) {
         assh_status_t 오류=ASSH_OK;int 쉬기=0,끊기=0;
         switch(사건.id) {
         case ASSH_EVENT_READ: {
-            int 수=통신읽기(상대,사건.transport.read.buf.data,사건.transport.read.buf.size);
-            if(수>0)사건.transport.read.transferred=수;
-            else if(수==-11)쉬기=1;else 끊기=1;
+            int سان=통신읽기(상대,사건.transport.read.buf.data,사건.transport.read.buf.size);
+            if(سان>0)사건.transport.read.transferred=سان;
+            else if(سان==-11)쉬기=1;else 끊기=1;
             break;
         }
         case ASSH_EVENT_WRITE: {
-            int 수=통신쓰기(상대,사건.transport.write.buf.data,사건.transport.write.buf.size);
-            if(수>0)사건.transport.write.transferred=수;
-            else if(수==-11)쉬기=1;else 끊기=1;
+            int سان=통신쓰기(상대,사건.transport.write.buf.data,사건.transport.write.buf.size);
+            if(سان>0)사건.transport.write.transferred=سان;
+            else if(سان==-11)쉬기=1;else 끊기=1;
             break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_METHODS:
@@ -203,10 +203,10 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *자료=&사건.connection.channel_data;
             if(!셸시작됨||자료->ch!=통로||자료->ext){끊기=1;break;}
-            unsigned 수=자료->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
-            for(unsigned 순번=0;순번<수;순번++)if(자료->data.data[순번]==4){끝상태=0;수=순번;자료->transferred=자료->data.size;break;}
-            원격입력넣기(자료->data.data,수);if(!자료->transferred)자료->transferred=수;
-            if(!수&&끝상태<0)쉬기=1;
+            unsigned سان=자료->data.size;if(سان>sizeof(입력줄)-입력수)سان=sizeof(입력줄)-입력수;
+            for(unsigned 순번=0;순번<سان;순번++)if(자료->data.data[순번]==4){끝상태=0;سان=순번;자료->transferred=자료->data.size;break;}
+            원격입력넣기(자료->data.data,سان);if(!자료->transferred)자료->transferred=سان;
+            if(!سان&&끝상태<0)쉬기=1;
             break;
         }
         case ASSH_EVENT_CHANNEL_EOF: break; /* stdin EOF does not close stdout. */

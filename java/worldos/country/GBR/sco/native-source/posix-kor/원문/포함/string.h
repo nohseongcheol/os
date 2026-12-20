@@ -5,5 +5,5 @@ size_t strlen(const char *문자열);
 int strcmp(const char *앞, const char *뒤);
 int memcmp(const void *앞, const void *뒤, size_t 바이트수);
 void *memcpy(void *목적, const void *원본, size_t 바이트수);
-void *memset(void *목적, int 값, size_t 바이트수);
+void *memset(void *목적, int Value, size_t 바이트수);
 #endif

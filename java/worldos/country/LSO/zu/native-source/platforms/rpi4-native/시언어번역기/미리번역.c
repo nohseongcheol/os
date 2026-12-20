@@ -34,7 +34,7 @@ static int 서술자(unsigned isivezi_inani,int*결과){
 }
 static void 속성들(void){unsigned 개수=절반값();for(unsigned 순번=0;순번<개수&&!잘못됨;순번++){절반값();unsigned Ubungako=가득참();가져오기(Ubungako);}}
 static int 해석하기(void){
-    if(가득참()!=0xcafebabe)return -1;unsigned ingane_isibuyekezo=절반값(),판번호=절반값();if(ingane_isibuyekezo||판번호<45||판번호>52)return -1;
+    if(가득참()!=0xcafebabe)return -1;unsigned ingane_isibuyekezo=절반값(),Inguqulo=절반값();if(ingane_isibuyekezo||Inguqulo<45||Inguqulo>52)return -1;
     상수모음=절반값();if(상수모음<1||상수모음>512)return -1;
     for(unsigned 순번=1;순번<상수모음&&!잘못됨;순번++){
         Izigaba_Uhlu[순번]=ibhayithi_imininingwane();switch(Izigaba_Uhlu[순번]){
@@ -147,7 +147,7 @@ static unsigned uchunge_isifundo(unsigned *자료위치,unsigned yekisa_I_ofiset
     if(ikhodi_yohlamvu<128)return ikhodi_yohlamvu;
     unsigned 개수=ikhodi_yohlamvu>=0xc0&&ikhodi_yohlamvu<=0xdf?1:ikhodi_yohlamvu>=0xe0&&ikhodi_yohlamvu<=0xef?2:3;
     if(개수==3||개수>yekisa_I_ofisethi-*자료위치){잘못됨=1;return 0;}unsigned inani=ikhodi_yohlamvu&((1u<<(6-개수))-1);
-    for(unsigned 순번=0;순번<개수;순번++){unsigned 다음=imininingwane[(*자료위치)++];if((다음&0xc0)!=0x80)잘못됨=1;inani=inani<<6|(다음&63);}
+    for(unsigned 순번=0;순번<개수;순번++){unsigned Okulandelayo=imininingwane[(*자료위치)++];if((Okulandelayo&0xc0)!=0x80)잘못됨=1;inani=inani<<6|(Okulandelayo&63);}
     if((개수==1&&inani<128&&inani!=0)||(개수==2&&inani<2048))잘못됨=1;return inani;
 }
 static void uchunge_okungaguquki(unsigned isivezi_inani){
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Igama){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",okufakwayo_iphoyinti);
     return 잘못됨?0:Itekisi;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define kurti_Failas open
-#define kurti_Failas_e47823fb creat
-#define 파일자료읽기 read
-#define rašymas_Failas_duomenys write
-#define Uždaryti_Failas close
-#define ieškoti_Failas lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define pašalinti_Failas_įrašas_pavadinimas unlink
-#define 파일길이정하기 ftruncate
-#define vykdymas_failų_saugykla fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int kurti_Failas(const char *Failas_įrašas_pavadinimas, int kurti_Parametrai, ...);
+int kurti_Failas_e47823fb(const char *Failas_įrašas_pavadinimas, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *duomenys, size_t baitas_COUNT);
+ssize_t rašymas_Failas_duomenys(int 파일서술자, const void *duomenys, size_t baitas_COUNT);
+int Uždaryti_Failas(int 파일서술자);
+off_t ieškoti_Failas(int 파일서술자, off_t OFFSET_VALUE, int Project_šaknis);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int pašalinti_Failas_įrašas_pavadinimas(const char *Failas_įrašas_pavadinimas);
+int 파일길이정하기(int 파일서술자, off_t baitas_COUNT);
+int vykdymas_failų_saugykla(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *Būsena_VALUE);
+int 파일서술자제어(int 파일서술자, int Komanda, ...);
+#ifdef __cplusplus
+}
+#endif
 #define tik_skaitomas_VALUE O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define 읽고쓰기 O_RDWR

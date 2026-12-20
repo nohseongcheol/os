@@ -5,13 +5,13 @@ package 한국어.자체;
 public final class կապ_d584d28a {
     private final java.net.Socket 표준연결;
     կապ_d584d28a(java.net.Socket 표준연결) { this.표준연결 = 표준연결; }
-    public static կապ_d584d28a Բաց(String հասցե, int 접속번호) throws 입출력예외 {
+    public static կապ_d584d28a Բաց(String հասցե, int Հանգույցի_թիվը) throws 입출력예외 {
         try {
-            return new կապ_d584d28a(new java.net.Socket(հասցե, 접속번호));
+            return new կապ_d584d28a(new java.net.Socket(հասցե, Հանգույցի_թիվը));
         } catch (java.io.IOException Սխալ) { throw 예외변환.ներածում_արտածում(Սխալ); }
         catch (RuntimeException Սխալ) { throw 예외변환.կատարել_հրաման(Սխալ); }
     }
-    public 입력흐름 입력() throws 입출력예외 {
+    public 입력흐름 Մուտք() throws 입출력예외 {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException Սխալ) { throw 예외변환.ներածում_արտածում(Սխալ); }
         catch (RuntimeException Սխալ) { throw 예외변환.կատարել_հրաման(Սխալ); }
@@ -21,12 +21,12 @@ public final class կապ_d584d28a {
         } catch (java.io.IOException Սխալ) { throw 예외변환.ներածում_արտածում(Սխալ); }
         catch (RuntimeException Սխալ) { throw 예외변환.կատարել_հրաման(Սխալ); }
     }
-    public void 대기시간(int 밀리초) throws 입출력예외 {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void 대기시간(int միլիվայրկյան) throws 입출력예외 {
+        try { 표준연결.setSoTimeout(միլիվայրկյան);
         } catch (java.io.IOException Սխալ) { throw 예외변환.ներածում_արտածում(Սխալ); }
         catch (RuntimeException Սխալ) { throw 예외변환.կատարել_հրաման(Սխալ); }
     }
-    public int 접속번호() { return 표준연결.getPort(); }
+    public int Հանգույցի_թիվը() { return 표준연결.getPort(); }
     public int 지역접속번호() { return 표준연결.getLocalPort(); }
     public boolean 닫힘() { return 표준연결.isClosed(); }
     public boolean 연결됨() { return 표준연결.isConnected(); }

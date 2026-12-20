@@ -8,17 +8,17 @@ import java.util.List;
 /** DOS MBR의 네 սկզբնադիր_արժեք 분할 영역을 읽는다. */
 public final class 기본분할영역표 {
     public static final class մասնաբաժին_արժեք {
-        private final int 종류;
+        private final int տեսակ;
         private final long Մեկնարկ_խումբ;
         private final long 구역수;
 
-        մասնաբաժին_արժեք(int 종류, long Մեկնարկ_խումբ, long 구역수) {
-            this.종류 = 종류;
+        մասնաբաժին_արժեք(int տեսակ, long Մեկնարկ_խումբ, long 구역수) {
+            this.տեսակ = տեսակ;
             this.Մեկնարկ_խումբ = Մեկնարկ_խումբ;
             this.구역수 = 구역수;
         }
 
-        public int 종류() { return 종류; }
+        public int տեսակ() { return տեսակ; }
         public long Մեկնարկ_խումբ() { return Մեկնարկ_խումբ; }
         public long 구역수() { return 구역수; }
     }
@@ -31,11 +31,11 @@ public final class 기본분할영역표 {
         List<մասնաբաժին_արժեք> չափ = new ArrayList<մասնաբաժին_արժեք>();
         for (int դասիչ = 0; դասիչ < 4; դասիչ++) {
             int Դիրք = 446 + դասիչ * 16;
-            int 종류 = 첫구역[Դիրք + 4] & 0xff;
+            int տեսակ = 첫구역[Դիրք + 4] & 0xff;
             long Գործարկել = 작은순서정수(첫구역, Դիրք + 8);
             long Չափս = 작은순서정수(첫구역, Դիրք + 12);
-            if (종류 != 0 && Չափս != 0) {
-                չափ.add(new մասնաբաժին_արժեք(종류, Գործարկել, Չափս));
+            if (տեսակ != 0 && Չափս != 0) {
+                չափ.add(new մասնաբաժին_արժեք(տեսակ, Գործարկել, Չափս));
             }
         }
         return Collections.unmodifiableList(չափ);

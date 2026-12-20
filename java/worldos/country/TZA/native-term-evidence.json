@@ -6,7 +6,16 @@
     "WorldOS native/terms.py (current implementation roles)"
   ],
   "review": "Native-speaker review pending; proposals are not official standard terminology.",
-  "lexical_evidence": [],
+  "lexical_evidence": [
+    {
+      "lexeme": "amri",
+      "role": "run an external command",
+      "reference": "https://somabiblia.com/wp-content/uploads/2014/03/kamusi-swahili-english.pdf#page=24",
+      "verified": "dictionary etymology",
+      "historical_etymology": "The Kamusi Project records an Arabic origin and usages for commands and directives.",
+      "compound_status": "modern function-based project proposal"
+    }
+  ],
   "thread_example": {
     "name": "작업가닥",
     "meaning": "An independently scheduled execution sequence; current kernel schedules cooperatively.",
@@ -51,5 +60,524 @@
     "etymology_review": "pending",
     "whole_roles": 1269,
     "pending_roles": 2386
+  },
+  "residual_names": {
+    "global_roles": {
+      "가상기계들": "mashinePepe",
+      "가상상자": "KidhibitiChaVirtualBox",
+      "가상상자실행": "KuendeshaKwaVirtualBox",
+      "가짜상자": "KiigajiChaVirtualBox",
+      "등록목록": "somaOrodhaYaMashineZilizosajiliwa",
+      "리눅스시작": "KiingilioChaMchakatoWaLinux",
+      "문서": "Nyaraka",
+      "시험": "Majaribio",
+      "읽은값": "thamaniIliyosomwa",
+      "개발": "khuendelea",
+      "거리": "umbali",
+      "결과": "tokeo",
+      "경계": "mpaka",
+      "글쇠": "kibonyezo",
+      "너비": "upana",
+      "넷째": "ya_nne",
+      "높이": "Urefu",
+      "다섯째": "ya_tano",
+      "둘": "wili",
+      "둘째": "ya_pili",
+      "밀리초": "millisekunde",
+      "사각형": "mstatili",
+      "색": "rangi",
+      "설명": "Maelezo",
+      "성공": "mafanikio",
+      "셋째": "ya_tatu",
+      "예제": "mifano",
+      "오른쪽": "a_kuume",
+      "왼쪽": "kushoto",
+      "첫째": "a_kwanza",
+      "초": "sekunde",
+      "판번호": "Toleo",
+      "표": "meza",
+      "하나": "moja",
+      "하드웨어": "maunzi_ngumu",
+      "까닭": "sababu",
+      "나누기": "gawanya",
+      "더하기": "kuongeza",
+      "빼기": "kutoa",
+      "속도": "haraka",
+      "접두": "kiambishi_awali",
+      "회전": "mzunguko",
+      "후보": "mwaniaji",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_kalima",
+      "test_언어": "test_Lugha",
+      "계속": "Endelea",
+      "다음": "Mbele",
+      "뒤로": "Nyuma"
+    },
+    "launcher_local_roles": {
+      "계산": "kikokotoziChaMuhtasari",
+      "기대해시": "muhtasariUnaotarajiwa",
+      "명령출력": "somaMatokeoYaAmri",
+      "부분": "sehemuYaNjia",
+      "빈칸": "rukaNafasiTupu",
+      "소유파일들": "failiZaToleo",
+      "작업경로": "sarakaYaKazi",
+      "추가인수": "hojaZaZiada",
+      "호출": "endeshaZana"
+    },
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "개발": [
+      "khuendelea",
+      "wikt/development"
+    ],
+    "거리": [
+      "umbali",
+      "wikt/distance"
+    ],
+    "결과": [
+      "tokeo",
+      "wikt/result"
+    ],
+    "경계": [
+      "mpaka",
+      "wikt/boundary"
+    ],
+    "계속": [
+      "Endelea",
+      "commonvoice/sw/pages/contribute/common.ftl#continue"
+    ],
+    "글쇠": [
+      "kibonyezo",
+      "wikt/key"
+    ],
+    "글쇠판": [
+      "kibodi",
+      "cldr/keyboard",
+      {
+        "entry_language_code": "sw",
+        "form": "keyboard",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "기계": [
+      "mashine",
+      "wikt/machine",
+      {
+        "entry_language": "Swahili",
+        "form": "machine",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "까닭": [
+      "sababu",
+      "wikt-native/Swahili",
+      {
+        "entry_language": "Swahili",
+        "form": "سَبَبْ",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "나누기": [
+      "gawanya",
+      "cldr/annotation-➗"
+    ],
+    "너비": [
+      "upana",
+      "wikt/width"
+    ],
+    "넷째": [
+      "ya nne",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "Urefu",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "ya tano",
+      "wikt/fifth"
+    ],
+    "다음": [
+      "Mbele",
+      "commonvoice/sw/pages/demo.ftl#card-button-next"
+    ],
+    "단추": [
+      "kitufe",
+      "wikt/button"
+    ],
+    "더하기": [
+      "kuongeza",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "Zana",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "wili",
+      "wikt/two",
+      {
+        "entry_language": "Swahili",
+        "form": "*-bàdɪ́",
+        "language": "bnt-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "ya pili",
+      "wikt/second"
+    ],
+    "뒤로": [
+      "Nyuma",
+      "commonvoice/sw/pages/demo.ftl#card-button-back"
+    ],
+    "밀리초": [
+      "millisekunde",
+      "cldr/duration-millisecond"
+    ],
+    "빼기": [
+      "kutoa",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "mstatili",
+      "wikt/rectangle",
+      {
+        "entry_language": "Swahili",
+        "form": "مُسْتَطِيل",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "색": [
+      "rangi",
+      "wd/Q1075",
+      {
+        "entry_language_code": "sw",
+        "form": "رنج",
+        "language": "acx",
+        "relation": "borrowed"
+      }
+    ],
+    "설명": [
+      "Maelezo",
+      "mw/listfiles_description"
+    ],
+    "설정": [
+      "Mipangilio",
+      "commonvoice/sw/pages/profile/info.ftl#settings"
+    ],
+    "성공": [
+      "mafanikio",
+      "wikt/success"
+    ],
+    "셋째": [
+      "ya tatu",
+      "wikt/third"
+    ],
+    "속도": [
+      "haraka",
+      "wikt-native/Swahili",
+      {
+        "entry_language": "Swahili",
+        "form": "حَرَكَة",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "언어": [
+      "Lugha",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "sw",
+        "form": "لُغَة",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "예제": [
+      "mifano",
+      "wikt/example"
+    ],
+    "오른쪽": [
+      "-a kuume",
+      "wikt/right"
+    ],
+    "왼쪽": [
+      "kushoto",
+      "wikt/left"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "kiambishi awali",
+      "wikt-native/Swahili"
+    ],
+    "첫째": [
+      "-a kwanza",
+      "wikt/first"
+    ],
+    "초": [
+      "sekunde",
+      "wd/Q11574"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Toleo",
+      "mw/version-software-version"
+    ],
+    "표": [
+      "meza",
+      "wikt/table",
+      {
+        "entry_language_code": "sw",
+        "form": "ميز",
+        "language": "acx",
+        "relation": "borrowed"
+      }
+    ],
+    "하나": [
+      "moja",
+      "wikt/one",
+      {
+        "entry_language": "Swahili",
+        "form": "*-mòì",
+        "language": "bnt-pro",
+        "relation": "inherited"
+      }
+    ],
+    "하드웨어": [
+      "maunzi ngumu",
+      "wikt/hardware"
+    ],
+    "회전": [
+      "mzunguko",
+      "wikt-native/Swahili"
+    ],
+    "후보": [
+      "mwaniaji",
+      "wikt-native/Swahili"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "wikt/result": {
+      "url": "https://en.wiktionary.org/wiki/result#English"
+    },
+    "wikt/boundary": {
+      "url": "https://en.wiktionary.org/wiki/boundary#English"
+    },
+    "commonvoice/sw/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sw/pages/contribute/common.ftl"
+    },
+    "wikt/key": {
+      "url": "https://en.wiktionary.org/wiki/key#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "wikt-native/Swahili/sababu": {
+      "url": "https://en.wiktionary.org/wiki/sababu#Swahili",
+      "language": "sw"
+    },
+    "wikt/width": {
+      "url": "https://en.wiktionary.org/wiki/width#English"
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "commonvoice/sw/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sw/pages/demo.ftl"
+    },
+    "wikt/button": {
+      "url": "https://en.wiktionary.org/wiki/button#English"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/sw/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sw/pages/demo.ftl"
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "commonvoice/sw/pages/profile/info.ftl#settings": {
+      "key": "settings",
+      "english": "Settings",
+      "korean": "설정",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/sw/pages/profile/info.ftl"
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt-native/Swahili/haraka": {
+      "url": "https://en.wiktionary.org/wiki/haraka#Swahili",
+      "language": "sw"
+    },
+    "wikt/example": {
+      "url": "https://en.wiktionary.org/wiki/example#English"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Swahili/kiambishi awali": {
+      "url": "https://en.wiktionary.org/wiki/kiambishi_awali#Swahili",
+      "language": "sw"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/table": {
+      "url": "https://en.wiktionary.org/wiki/table#English"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/hardware": {
+      "url": "https://en.wiktionary.org/wiki/hardware#English"
+    },
+    "wikt-native/Swahili/mzunguko": {
+      "url": "https://en.wiktionary.org/wiki/mzunguko#Swahili",
+      "language": "sw"
+    },
+    "wikt-native/Swahili/mwaniaji": {
+      "url": "https://en.wiktionary.org/wiki/mwaniaji#Swahili",
+      "language": "sw"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_kalima",
+      "subject_role": "단어",
+      "attestation": [
+        "kalima",
+        "wikt-native/Swahili",
+        {
+          "entry_language": "Swahili",
+          "form": "كَلِمَة",
+          "language": "ar",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "wikt-native/Swahili/kalima": {
+          "url": "https://en.wiktionary.org/wiki/kalima#Swahili",
+          "language": "sw"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Lugha",
+      "subject_role": "언어",
+      "attestation": [
+        "Lugha",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "sw",
+          "form": "لُغَة",
+          "language": "ar",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

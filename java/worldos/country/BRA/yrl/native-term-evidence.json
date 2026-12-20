@@ -38,5 +38,236 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "yumukaturuçawa_etá",
+      "오류": "Yawiçawa",
+      "이름": "Rera",
+      "파일": "Mukatiurusawa",
+      "도구": "Murakimae_etá",
+      "취소": "Muamunika",
+      "값": "Çepí",
+      "둘": "mukũi",
+      "밀리초": "mirisegũdu_ita",
+      "바이트": "byte_ita",
+      "비트": "bit_ita",
+      "암호": "Password",
+      "언어": "Nhẽẽga",
+      "초": "segũdu",
+      "하나": "iepé",
+      "화소": "pikisel",
+      "넷째": "irundisaua",
+      "다섯째": "iepepusaua",
+      "단어": "nheenga",
+      "둘째": "mukũisaua",
+      "셋째": "musapirisaua",
+      "소유자": "yara",
+      "첫째": "iepesaua",
+      "test_낱말": "test_nheenga",
+      "test_언어": "test_Nhẽẽga",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Çepí",
+      "mw/redirect-value"
+    ],
+    "넷째": [
+      "irundisaua",
+      "number-tables/nheengatu.htm"
+    ],
+    "다섯째": [
+      "iepepusaua",
+      "number-tables/nheengatu.htm"
+    ],
+    "단어": [
+      "nheenga",
+      "wikt-native/Nheengatu",
+      {
+        "entry_language": "Nheengatu",
+        "form": "nhe'enga",
+        "language": "tpw",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "Murakimae'etá",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "mukũi",
+      "wikt/two",
+      {
+        "entry_language": "Nheengatu",
+        "form": "mokõî",
+        "language": "tpw",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "mukũisaua",
+      "number-tables/nheengatu.htm"
+    ],
+    "밀리초": [
+      "mirisegũdu-ita",
+      "cldr/duration-millisecond"
+    ],
+    "바이트": [
+      "byte-ita",
+      "cldr/digital-byte"
+    ],
+    "비트": [
+      "bit-ita",
+      "cldr/digital-bit"
+    ],
+    "셋째": [
+      "musapirisaua",
+      "number-tables/nheengatu.htm"
+    ],
+    "소유자": [
+      "yara",
+      "wikt-native/Nheengatu",
+      {
+        "entry_language": "Nheengatu",
+        "form": "îara",
+        "language": "tpw",
+        "relation": "inherited"
+      }
+    ],
+    "암호": [
+      "Password",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Nhẽẽga",
+      "mw/pagelang-language"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "iepesaua",
+      "number-tables/nheengatu.htm"
+    ],
+    "초": [
+      "segũdu",
+      "cldr/duration-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "iepé",
+      "wikt/one"
+    ],
+    "화소": [
+      "pikisel",
+      "cldr/graphics-pixel"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "number-tables/nheengatu.htm": {
+      "language": "Nheengatu",
+      "sha256": "f0485edc0a63e0d55bf5a464e8048a6abbd197753cd0fcb11623537ad2c26183",
+      "url": "https://www.omniglot.com/language/numbers/nheengatu.htm"
+    },
+    "wikt-native/Nheengatu/nheenga": {
+      "url": "https://en.wiktionary.org/wiki/nheenga#Nheengatu",
+      "language": "yrl"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/Nheengatu/yara": {
+      "url": "https://en.wiktionary.org/wiki/yara#Nheengatu",
+      "language": "yrl"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_nheenga",
+      "subject_role": "단어",
+      "attestation": [
+        "nheenga",
+        "wikt-native/Nheengatu",
+        {
+          "entry_language": "Nheengatu",
+          "form": "nhe'enga",
+          "language": "tpw",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Nheengatu/nheenga": {
+          "url": "https://en.wiktionary.org/wiki/nheenga#Nheengatu",
+          "language": "yrl"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Nhẽẽga",
+      "subject_role": "언어",
+      "attestation": [
+        "Nhẽẽga",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

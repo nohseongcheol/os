@@ -1,10 +1,10 @@
-# 자체 커널과 번역기의 한국어 이름
+# 자체 커널과 번역기의 한국어 anülia
 
 대상은 `platforms/rpi4-native`의 자체 Java keetnerü_ajutuu, ka_yataayakalü JVM, C 기계 a_ataa,
 TCP/UDP·FTP, C 번역기 이식부, MicroPython 이식부, akompiraajaa_a_yatawaajiraaya·실행·시험 도구다.
 `golang/worldos/나라/KOR/eejeejetülein`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
 x86 Java 커널과 공용 x86·ARM64 미리 번역기의 자체 선언도 명명 검사에 포함한다.
-Linux 실행판의 epiajatü 도구, OpenJDK 보조 도구 및 외부 배포 eejeejetülein_wunu_ulia 전체를
+Linux 실행판의 epiajatü A_yataayaapala, OpenJDK 보조 A_yataayaapala 및 외부 배포 eejeejetülein_wunu_ulia 전체를
 한국어로 다시 작성했다는 뜻은 아니다.
 
 ## 명명 원칙과 말의 근거
@@ -29,7 +29,7 @@ Linux 실행판의 epiajatü 도구, OpenJDK 보조 도구 및 외부 배포 eej
 이 사전 근거를 특정 중세 문헌의 최초 출현이나 공인 전산 번역으로 확대하지 않는다.
 공인 표준 번역·국어사 전문 감수를 마쳤다는 뜻도 아니다.
 
-| 기능 | 채택한 이름 | 이유 |
+| 기능 | 채택한 anülia | 이유 |
 |---|---|---|
 | TCP Socket | epe_ipajia | 상대와 연결되어 anaajiaakua_ipa_ajutuu 있는 바이트를 주고받음 |
 | ServerSocket | 수신창구 | 새 연결이 들어오는 접점 |
@@ -44,12 +44,12 @@ Linux 실행판의 epiajatü 도구, OpenJDK 보조 도구 및 외부 배포 eej
 | 구현 | 한국어 wopu_a_ttaaleemüin |
 |---|---|
 | keetnerü_ajutuu·aluwataalapu_u·anaajaalaa ayaleriaa_ajutuu | `eejeejetülein/*.java` |
-| ka_yataayakalü JVM | `ka_yataayakalü/자바/자바가상기계.java` |
+| ka_yataayakalü JVM | `ka_yataayakalü/Java/자바가상기계.java` |
 | ARM64 기계 a_ataa | `기계/*.c`, `부팅/` |
 | TCP·UDP·FTP | `통신망/통신망.c`, `통신망/anaajaalaa_alate_eraa.c` |
 | C 번역기 이식 | `시언어번역기/` |
 | MicroPython 이식 | `파이썬연결/` |
-| akompiraajaa_a_yatawaajiraaya·실행·시험 | `도구/`, `만들기.mk` |
+| akompiraajaa_a_yatawaajiraaya·실행·시험 | `A_yataayaapala/`, `만들기.mk` |
 | Java ka_yataayakalü API | `한국어자바/한국어/자체/` |
 
 [파일이름대응.tsv](파일이름대응.tsv), [자바이름대응.tsv](자바이름대응.tsv),
@@ -58,7 +58,7 @@ Linux 실행판의 epiajatü 도구, OpenJDK 보조 도구 및 외부 배포 eej
 wopu_a_ttaaleemüin 이동은 anaajaalaa 대응표를 함께 본다. 기존 `tools/*.py`는 한국어 구현을 호출하는
 호환 진입점이며 구현을 두 벌 유지하지 않는다.
 
-## 보존하는 규격 이름
+## 보존하는 규격 anülia
 
 `public`, `class`, `int`는 예약어다. `String`, `main`, 배열의 `length`는 예약어가 아니다.
 현재 다섯 Java 예제는 `시작()`·`실행인수`·한국어 화면/akumajia_ipa_ajutuu API를 사용해
@@ -71,8 +71,8 @@ wopu_a_ttaaleemüin 이동은 anaajaalaa 대응표를 함께 본다. 기존 `too
 통신·anaajaalaa 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
 서술자·재정의·native 연결이 달라져 호환성이 깨진다.
 
-C 표준 함수·정수형·POSIX ABI, CPU 저장기 이름, 어셈블리 aluwataaya, 링커 절 이름,
-TinyCC·lwIP·MicroPython이 요구하는 설정 매크로와 헤더 이름도 보존한다.
+C 표준 함수·정수형·POSIX ABI, CPU 저장기 anülia, 어셈블리 aluwataaya, 링커 절 anülia,
+TinyCC·lwIP·MicroPython이 요구하는 Apansajaa 매크로와 헤더 이름도 보존한다.
 예: `main`, `memcpy`, `pk_bind`, `mpconfigport.h`, `lwipopts.h`, `stdint.h`.
 자체 C 함수의 eejeejetülein_wunu_ulia 이름은 한국어이며, [기계연결이름.h](기계연결이름.h)가
 기존 AOT·어셈블리·SDK에 공개한 기계 심볼과 연결한다.
@@ -84,15 +84,15 @@ Python의 `__init__`, `setUp`, `handle`, 표준 모듈 anaajaalaakua_ipa_ajutuu,
 
 ```sh
 cd /home/user/jkoros/platforms/rpi4-native
-python3 도구/명명검사.py
+python3 A_yataayaapala/명명검사.py
 make akompiraajaa_a_yatawaajiraaya
 make 시험
 make test-examples test-ftp test-elf
-python3 도구/실행.py --desktop --network
+python3 A_yataayaapala/실행.py --desktop --network
 ```
 
-`도구/시언어이름분석.py`는 libclang 6으로 C 선언과 참조를 검사한다.
-`도구/*이름반영.py`는 변경 전 eejeejetülein_wunu_ulia·분석표를 필요로 하는 일회성 이행 도구다.
+`A_yataayaapala/시언어이름분석.py`는 libclang 6으로 C 선언과 참조를 검사한다.
+`A_yataayaapala/*이름반영.py`는 변경 전 eejeejetülein_wunu_ulia·분석표를 필요로 하는 일회성 이행 도구다.
 이미 변경된 소스에 다시 적용하여 대응표를 덮어쓰지 않는다.
 
 ## C 통신 구조체와 Python ajachitia
@@ -129,35 +129,35 @@ ajachitia 번호를 보존하여 변환한다. 일반 Python 문법과 외부 �
 결합한 프로젝트 이름이다. 새 복합어가 역사 문헌에 그대로 있었다거나
 특정 시대에 처음 쓰였다고 주장하지 않는다.
 
-전체 저장소는 `python3 도구/원문검토.py`로 검토한다.
+전체 저장소는 `python3 A_yataayaapala/원문검토.py`로 검토한다.
 결과는 `build/verification/naming/source-review.json`이며 파일별 해시,
 ASCII 파일명과 Python의 영어 선언 위치를 기록한다.
 공용 ARM64·x86 번역기의 구현은 `compiler/자바도구/기계어미리번역.java`로 전환했다. `compiler/기계어미리번역.py`는 호환 진입점이다.
 `compiler/arm64.py`는 이전 경로와 `ARM64(...).generate(...)` 호출을 이어 주는
-호환 진입점이다. `compiler/classfile.py`, OpenJDK 보조 도구, Linux 판 도구와
+호환 진입점이다. `compiler/classfile.py`, OpenJDK 보조 A_yataayaapala, Linux 판 도구와
 기존 호환 진입점에는 영어 이름이 남아 있다. 따라서 전체 저장소가
 예약어 외 100% 한국어라고 판정하지 않는다.
-`도구/명명검사.py --시언어`는 a_yataasü ARM64 소스의 선언, C 의미 분석,
+`A_yataayaapala/명명검사.py --시언어`는 a_yataasü ARM64 소스의 선언, C 의미 분석,
 x86 Java 커널과 공용 번역기의 자체 선언, Java 예제 전체 식별자,
 ARM64 Python 예제와 직접 GUI/가닥에 표준 래퍼가 없는지를 별도로 검사한다.
 
-## 현재 기능을 기준으로 보완한 이름
+## 현재 기능을 기준으로 보완한 anülia
 
 번역은 글자를 음역하는 대신 자료의 역할과 함수의 행동을 구분한다.
 동일한 영어 이름도 문맥이 다르면 한국어 이름을 달리 정한다.
 anaajaalaa 이름은 주된 기능을 나타내고, 함수 이름은 행동을, 변수 이름은 담는 자료를 나타낸다.
 예약어, 표준 API 및 외부 a_ataa 규약은 따로 기록한다.
 
-| 이전 이름 | 적용한 이름 | 현재 기능 |
+| 이전 anülia | 적용한 anülia | 현재 기능 |
 |---|---|---|
 | `arm64.py`의 구현 | `compiler/자바도구/기계어미리번역.java` | Java 바이트코드를 독립 실행용 C 원문으로 미리 번역 |
 | `ARM64`, `generate` | `기계어번역기`, `생성` | 번역 상태를 담는 객체와 C eejeejetülein 생성 행동 |
 | `prototype`, `method` | `함수원형`, `함수본문` | 함수의 akua_ipaa_ajutuu 선언과 실제 aluwataaya eejeejetülein |
 | `profile`, `heap_words` | `실행대상`, `동적기억낱말수` | keetnerü_ajutuu·ka_yataayakalü 구분과 할당 기억 공간의 기계 낱말 수 |
 | `pc`, `op` | `명령위치`, `명령번호` | 바이트코드에서의 위치와 수행할 명령의 ee_iyatialujuna |
-| `x`, `y`, `w`, `h` | `가로좌표`, `세로좌표`, `영역너비`, `영역높이` | 원격 화면의 위치와 직사각형 크기 |
+| `x`, `y`, `w`, `h` | `가로좌표`, `세로좌표`, `영역너비`, `영역높이` | 원격 화면의 위치와 직사각형 Ajaꞌapüin |
 | `p`, `n`, `i`, `j` | `자료위치`, `ajutuu`, `순번`, `안쪽순번` | 원격 화면 atijaaya·숫자·a_lakaa_ajutuu 자리; 파일별 기능을 확인해 적용 |
-| `aot_heap_info`, `__stack_top` | `미리번역기억조회`, `커널쌓임공간끝` | 기계 a_ataa 규약을 유지하면서 자체 소스에서 사용하는 이름 |
+| `aot_heap_info`, `__stack_top` | `미리번역기억조회`, `커널쌓임공간끝` | 기계 a_ataa 규약을 유지하면서 자체 소스에서 사용하는 anülia |
 | `앞캐리지` | `앞줄복귀` | 앞서 받은 문자가 줄복귀였는지 기억하여 중복 줄바꿈을 막음 |
 
 [공용번역기이름대응.tsv](공용번역기이름대응.tsv)에 번역기 참조의 실제 변경 기록을 남겼다.
@@ -166,7 +166,7 @@ anaajaalaa 이름은 주된 기능을 나타내고, 함수 이름은 행동을, 
 `시언어번역기/번역기.c`는 TinyCC 외부 원문을 포함하는 a_ataa 파일로 자체 선언이 없어서
 C 자체 선언 분석에서는 제외한다. 실제 keetnerü_ajutuu 빌드에서는 계속 컴파일한다.
 
-### 말의 뿌리와 새로운 복합 이름
+### 말의 뿌리와 새로운 복합 anülia
 
 `기억(記憶)`과 `색인(索引)`은 기존 한자어를 쓴다.
 기억은 자료를 간직하는 기능에, 색인은 anaajiaakua_ipa_ajutuu 있는 항목을 찾아 지정하는 기능에 적용한다.
@@ -190,5 +190,5 @@ kaleena_ajutuu, C 표준 함수, `java_entry` 같은 공개 a_ataa 이름은 바
 
 셸의 사용법·문법 ajachitia·anaajaalaa 및 기억 공간 안내도 한국어로 보완했다.
 `READY`, `PASS`, `HEX BEGIN`처럼 시험·anaajaalaa alate_eraa_ajutuu 도구가 읽는 표식,
-명령행 옵션과 기존 aluwataaya_ajutuu, JVM akotchijuushi_ajutuu_55654bf1 이름·anaajaalaa akua_ipaa_ajutuu·serulaalü_ajutuu 이름은 호환 표기로 남는다.
+명령행 옵션과 기존 aluwataaya_ajutuu, JVM akotchijuushi_ajutuu_55654bf1 anülia·anaajaalaa akua_ipaa_ajutuu·serulaalü_ajutuu 이름은 호환 표기로 남는다.
 x86 VGA 문자 화면은 한글을 표시하지 못하므로 한국어 문구는 UTF-8 직렬 단말에서 확인한다.

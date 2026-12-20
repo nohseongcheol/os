@@ -21,11 +21,11 @@ int main(int 인수개수, char **frumbreyta_Listi) {
     sannprófa(BIND_slóð(endastöð_VALUE, (struct sockaddr *)&staðbundið_umfang, sizeof staðbundið_umfang) == 0);
     sannprófa(통신주소읽기(endastöð_VALUE, (struct sockaddr *)&staðbundið_umfang, &lengd_VALUE) == 0 && ntohs(staðbundið_umfang.sin_port) >= 49152);
     sannprófa(BIND_slóð(endastöð_VALUE, (struct sockaddr *)&staðbundið_umfang, sizeof staðbundið_umfang) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    sannprófa(bind(둘째, (struct sockaddr *)&staðbundið_umfang, sizeof staðbundið_umfang) == -1 && errno == EADDRINUSE);
-    sannprófa(close(둘째) == 0);
-    둘째 = dup(endastöð_VALUE);
-    sannprófa(close(endastöð_VALUE) == 0); endastöð_VALUE = 둘째;
+    int annar = socket(AF_INET, SOCK_DGRAM, 0);
+    sannprófa(bind(annar, (struct sockaddr *)&staðbundið_umfang, sizeof staðbundið_umfang) == -1 && errno == EADDRINUSE);
+    sannprófa(close(annar) == 0);
+    annar = dup(endastöð_VALUE);
+    sannprófa(close(endastöð_VALUE) == 0); endastöð_VALUE = annar;
     jafningi_VALUE.sin_family = AF_INET; jafningi_VALUE.sin_port = 망차례짧은수(tengisnúmer);
     sannprófa(þátta_Net_slóð(AF_INET, "10.0.2.2", &jafningi_VALUE.sin_addr) == 1);
     struct timeval Bíddu_VALUE = {0, 200000};

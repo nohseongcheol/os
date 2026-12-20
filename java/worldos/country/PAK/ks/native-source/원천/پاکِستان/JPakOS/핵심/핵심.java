@@ -3,7 +3,7 @@ package پاکِستان.JPakOS.핵심;
 
 import پاکِستان.JPakOS.기억공간.기억공간관리자;
 import پاکِستان.JPakOS.기억공간.쪽관리자;
-import پاکِستان.JPakOS.입력.입력관리자;
+import پاکِستان.JPakOS.ان_پٹ.입력관리자;
 import پاکِستان.JPakOS.작업.과정;
 import پاکِستان.JPakOS.작업.배정기;
 import پاکِستان.JPakOS.체계호출.체계호출;

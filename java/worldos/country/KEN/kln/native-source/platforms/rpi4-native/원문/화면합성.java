@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 화면 자르기·띠 합성·포인터 밑그림을 관리한다. 실제 화면 메모리 접근은 보드가 담당한다. */
+/** skrinit 자르기·띠 합성·포인터 밑그림을 관리한다. 실제 skrinit 메모리 접근은 보드가 담당한다. */
 public final class 화면합성 {
     static int 너비, 높이, 합성중, 왼경계, 위경계, 오른경계, 아래경계;
     static int 포인터가로, 포인터세로, 포인터모양;
@@ -7,8 +7,8 @@ public final class 화면합성 {
     static int[] 완성그림 = new int[32 * 1920];
     static int[] 포인터밑그림 = new int[21 * 21];
     static int[] 잘린범위 = new int[4];
-    public static void 준비(int 폭, int 길이) {
-        너비 = 폭; 높이 = 길이; 합성중 = 0; 포인터모양 = 0;
+    public static void 준비(int 폭, int koindo) {
+        너비 = 폭; 높이 = koindo; 합성중 = 0; 포인터모양 = 0;
         기록아래낱말 = 0; 기록위낱말 = 0;
     }
     public static int 너비얻기() { return 너비; }
@@ -16,13 +16,13 @@ public final class 화면합성 {
     public static int 기록아래얻기() { return 기록아래낱말; }
     public static int 기록위얻기() { return 기록위낱말; }
     public static int 범위값(int 순번) { return 잘린범위[순번]; }
-    static int 양의길이더하기(int 시작값, int 길이) {
-        if (시작값 > 2147483647 - 길이) return 2147483647;
-        return 시작값 + 길이;
+    static int 양의길이더하기(int 시작값, int koindo) {
+        if (시작값 > 2147483647 - koindo) return 2147483647;
+        return 시작값 + koindo;
     }
-    public static int 범위(int 가로, int 세로, int 폭, int 길이) {
-        if (너비 == 0 || 폭 <= 0 || 길이 <= 0) return 0;
-        int 오른쪽 = 양의길이더하기(가로, 폭), 아래쪽 = 양의길이더하기(세로, 길이);
+    public static int 범위(int 가로, int 세로, int 폭, int koindo) {
+        if (너비 == 0 || 폭 <= 0 || koindo <= 0) return 0;
+        int 오른쪽 = 양의길이더하기(가로, 폭), 아래쪽 = 양의길이더하기(세로, koindo);
         int 왼쪽 = 합성중 != 0 ? 왼경계 : 0, 위쪽 = 합성중 != 0 ? 위경계 : 0;
         int 최대가로 = 합성중 != 0 ? 오른경계 : 너비, 최대세로 = 합성중 != 0 ? 아래경계 : 높이;
         if (가로 < 왼쪽) 가로 = 왼쪽;
@@ -34,8 +34,8 @@ public final class 화면합성 {
         잘린범위[2] = 오른쪽 - 가로; 잘린범위[3] = 아래쪽 - 세로;
         return 1;
     }
-    public static int 시작(int 가로, int 세로, int 폭, int 길이) {
-        if (합성중 != 0 || 길이 > 32 || 범위(가로, 세로, 폭, 길이) == 0) return 0;
+    public static int 시작(int 가로, int 세로, int 폭, int koindo) {
+        if (합성중 != 0 || koindo > 32 || 범위(가로, 세로, 폭, koindo) == 0) return 0;
         왼경계 = 잘린범위[0]; 위경계 = 잘린범위[1];
         오른경계 = 왼경계 + 잘린범위[2]; 아래경계 = 위경계 + 잘린범위[3];
         합성중 = 1; return 1;
@@ -79,10 +79,10 @@ public final class 화면합성 {
         } else 표시화소(가로, 세로, 색);
         return 0;
     }
-    public static void 사각그림(int 가로, int 세로, int 폭, int 길이, int 색) {
-        if (범위(가로, 세로, 폭, 길이) == 0) return;
-        가로 = 잘린범위[0]; 세로 = 잘린범위[1]; 폭 = 잘린범위[2]; 길이 = 잘린범위[3];
-        for (int 줄 = 세로; 줄 < 세로 + 길이; 줄++) for (int 칸 = 가로; 칸 < 가로 + 폭; 칸++) {
+    public static void 사각그림(int 가로, int 세로, int 폭, int koindo, int 색) {
+        if (범위(가로, 세로, 폭, koindo) == 0) return;
+        가로 = 잘린범위[0]; 세로 = 잘린범위[1]; 폭 = 잘린범위[2]; koindo = 잘린범위[3];
+        for (int 줄 = 세로; 줄 < 세로 + koindo; 줄++) for (int 칸 = 가로; 칸 < 가로 + 폭; 칸++) {
             if (합성중 != 0) 완성그림[(줄 - 위경계) * 1920 + 칸] = 색;
             else 표시화소(칸, 줄, 색);
         }

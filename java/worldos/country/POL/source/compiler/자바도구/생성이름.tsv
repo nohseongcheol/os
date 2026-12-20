@@ -4,7 +4,7 @@ heap_used	sterta_użycie
 new_array	przydzielić_TABLICA
 checked	czek_TABLICA_INDEKS
 length	pobrać_TABLICA_długość
-divide	나누기
+divide	znak_dzielenia
 remainder	나머지여부
 arithmetic_shift	부호유지옮기기
 count	towar_ILE_LICZB

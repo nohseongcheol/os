@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define کردنەوە_فایل open
-#define دروستکردن_فایل creat
-#define 파일자료읽기 read
-#define ڕایت_کردن_فایل_دەیتا write
-#define داخستن_فایل close
-#define گەڕان_فایل lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define لابردن_فایل_تێنووسین_ناو unlink
-#define سێت_فایل_درێژی ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int کردنەوە_فایل(const char *فایل_تێنووسین_ناو, int کردنەوە_ڕێكبەندەكان, ...);
+int دروستکردن_فایل(const char *فایل_تێنووسین_ناو, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *دەیتا, size_t 바이트수);
+ssize_t ڕایت_کردن_فایل_دەیتا(int 파일서술자, const void *دەیتا, size_t 바이트수);
+int داخستن_فایل(int 파일서술자);
+off_t گەڕان_فایل(int 파일서술자, off_t ئۆفسێت_نرخ, int 기준);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int لابردن_فایل_تێنووسین_ناو(const char *فایل_تێنووسین_ناو);
+int سێت_فایل_درێژی(int 파일서술자, off_t 바이트수);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *دۆخ_نرخ);
+int 파일서술자제어(int 파일서술자, int فەرمان, ...);
+#ifdef __cplusplus
+}
+#endif
 #define تەنیا_دەخوێنرێتەوە_نرخ O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define خوێندن_نووسین O_RDWR

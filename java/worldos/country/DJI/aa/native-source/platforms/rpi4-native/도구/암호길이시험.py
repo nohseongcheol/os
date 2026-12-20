@@ -61,12 +61,12 @@ def 시작():
             def 실행(인수, 기록):
                 subprocess.run(list(map(str, 인수)), cwd=str(기준), stdout=기록,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for 이름, 셸, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
-                print('Password authentication case: ' + 이름, flush=True)
+            for migaq, 셸, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+                print('Password authentication case: ' + migaq, flush=True)
                 설정확인(셸, 화면)
-                결과 = 출력 / 이름
-                결과.mkdir(exist_ok=True)
-                with (결과 / 'build.log').open('wb') as 기록:
+                xalu = 출력 / migaq
+                xalu.mkdir(exist_ok=True)
+                with (xalu / 'build.log').open('wb') as 기록:
                     목적들 = []
                     for 원본 in sorted((기준 / '원격').glob('*.c')):
                         목적 = 시험터 / (원본.stem + '.o')
@@ -78,16 +78,16 @@ def 시작():
                     원격묶음 = 시험터 / 'libremote.a'
                     실행([묶음도구, 'rcs', 원격묶음] + 목적들, 기록)
                     실행([연결기, '--gc-sections', '-T', 기준 / '부팅/배치.ld', '-o', 시험터 / 'kernel.elf'] +
-                         [기준 / 'build' / (이름 + '.o') for 이름 in 목적이름] + ['--start-group'] +
+                         [기준 / 'build' / (migaq + '.o') for migaq in 목적이름] + ['--start-group'] +
                          [원격묶음 if 경로 == 'remote/libremote.a' else 기준 / 'build' / 경로 for 경로 in 라이브러리] + ['--end-group'], 기록)
                     실행([os.environ.get('ARM64_OBJCOPY', 'aarch64-linux-gnu-objcopy'), '-O', 'binary',
                          시험터 / 'kernel.elf', 시험터 / 'kernel8.img'], 기록)
-                with (결과 / 'remote-test.log').open('wb') as 기록:
+                with (xalu / 'remote-test.log').open('wb') as 기록:
                     실행(['python3', 기준 / '도구/원격접속시험.py', '--kernel', 시험터 / 'kernel8.img',
-                         '--access', 설정파일, '--output', 결과], 기록)
-                검증 = json.loads((결과 / 'report.json').read_text())
+                         '--access', 설정파일, '--output', xalu], 기록)
+                검증 = json.loads((xalu / 'report.json').read_text())
                 assert 검증['passed']
-                보고['checks'].append(이름 + ': actual OpenSSH authentication/exec and VNC authentication/framebuffer/input passed; wrong passwords rejected')
+                보고['checks'].append(migaq + ': actual OpenSSH authentication/exec and VNC authentication/framebuffer/input passed; wrong passwords rejected')
         보고['passed'] = True
     finally:
         보고['personal_settings_unchanged'] = 개인설정.read_bytes() == 원래설정

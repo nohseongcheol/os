@@ -1,5 +1,4 @@
 identifier	status
-COSL배포	translation-review-required
 _난수정리	translation-review-required
 _난수파일들	translation-review-required
 test_VirtualBox52복합속성	translation-review-required
@@ -49,7 +48,6 @@ test_초기화순환	translation-review-required
 가운뎃소리	translation-review-required
 가운뎃소리목록	translation-review-required
 가짜상자	translation-review-required
-간격	translation-review-required
 갈무리자료	translation-review-required
 개발꾸러미	translation-review-required
 갱신검사	translation-review-required
@@ -77,7 +75,6 @@ test_초기화순환	translation-review-required
 규격	translation-review-required
 그려진상태	translation-review-required
 그림기다리기	translation-review-required
-글쇠	translation-review-required
 글쇠넣기	translation-review-required
 글쇠누르기	translation-review-required
 글자내보내기	translation-review-required
@@ -104,7 +101,6 @@ test_초기화순환	translation-review-required
 꾸러미인수이동	translation-review-required
 꾸러미읽기	translation-review-required
 꾸러미저장소	translation-review-required
-꾸러미중계	translation-review-required
 꾸러미진입클래스	translation-review-required
 끊기	translation-review-required
 끌기	translation-review-required
@@ -137,7 +133,6 @@ test_초기화순환	translation-review-required
 너비값	translation-review-required
 넓은글자	translation-review-required
 네바이트읽기	translation-review-required
-넷째	translation-review-required
 논리크기	translation-review-required
 높이값	translation-review-required
 누르기	translation-review-required
@@ -147,7 +142,6 @@ test_초기화순환	translation-review-required
 눌림	translation-review-required
 뉴리브포함경로	translation-review-required
 다른매체	translation-review-required
-다섯째	translation-review-required
 다시그리기	translation-review-required
 다시받을때	translation-review-required
 다시시도오류	translation-review-required
@@ -171,7 +165,6 @@ test_초기화순환	translation-review-required
 되돌림길이	translation-review-required
 되돌림변경	translation-review-required
 되돌림서버	translation-review-required
-되돌림시험서버	translation-review-required
 되돌림있음	translation-review-required
 되돌림자료	translation-review-required
 되돌림저장	translation-review-required
@@ -227,7 +220,6 @@ test_초기화순환	translation-review-required
 매체	translation-review-required
 매체검사	translation-review-required
 매체도구	translation-review-required
-매크로	translation-review-required
 맨앞	translation-review-required
 멈춤상태	translation-review-required
 메소드개수	translation-review-required
@@ -244,7 +236,6 @@ test_초기화순환	translation-review-required
 목록경로	translation-review-required
 목적들	translation-review-required
 목적파일변환기	translation-review-required
-무시	translation-review-required
 무시값	translation-review-required
 묶인자료	translation-review-required
 묶인주소	translation-review-required
@@ -264,7 +255,6 @@ test_초기화순환	translation-review-required
 받은전문수	translation-review-required
 받은줄간격	translation-review-required
 방문형	translation-review-required
-방향	translation-review-required
 배율	translation-review-required
 버린전문수	translation-review-required
 번역기자원들	translation-review-required
@@ -298,7 +288,6 @@ test_초기화순환	translation-review-required
 보드체계조회	translation-review-required
 보드파일전송	translation-review-required
 보드흐름설정	translation-review-required
-보안셸	translation-review-required
 보이는지	translation-review-required
 보조	translation-review-required
 보조글쇠	translation-review-required
@@ -339,7 +328,6 @@ test_초기화순환	translation-review-required
 사용자실행금지	translation-review-required
 사용자재개	translation-review-required
 사용자중단됨	translation-review-required
-사용자진입	translation-review-required
 사용자체계준비	translation-review-required
 사용자확인	translation-review-required
 사용중주소	translation-review-required
@@ -357,16 +345,13 @@ test_초기화순환	translation-review-required
 새조각	translation-review-required
 색상들	translation-review-required
 생산	translation-review-required
-서식	translation-review-required
 선택기	translation-review-required
-선택사항	translation-review-required
 선행값	translation-review-required
 설명크기	translation-review-required
 설정시	translation-review-required
 설치경로	translation-review-required
 세대들	translation-review-required
 세로이동	translation-review-required
-셋째	translation-review-required
 셋째순번	translation-review-required
 셸시작됨	translation-review-required
 소멸횟수	translation-review-required
@@ -384,7 +369,6 @@ test_초기화순환	translation-review-required
 수신됨	translation-review-required
 수신창구들	translation-review-required
 수용량	translation-review-required
-수정	translation-review-required
 수정사항	translation-review-required
 수정유티에프해독	translation-review-required
 수집	translation-review-required
@@ -400,7 +384,6 @@ test_초기화순환	translation-review-required
 시플플시험	translation-review-required
 시험휠	translation-review-required
 식별	translation-review-required
-식별자변환	translation-review-required
 실수	translation-review-required
 실수씨	translation-review-required
 실수저장상태	translation-review-required
@@ -432,7 +415,6 @@ test_초기화순환	translation-review-required
 양쪽수신창구	translation-review-required
 얻기	translation-review-required
 없으면만들기	translation-review-required
-여백	translation-review-required
 연결기	translation-review-required
 연결기다리기	translation-review-required
 연결받음	translation-review-required
@@ -585,7 +567,6 @@ test_초기화순환	translation-review-required
 잡은모서리	translation-review-required
 잡은세로	translation-review-required
 장면그리기	translation-review-required
-재연결	translation-review-required
 재연결꾸러미	translation-review-required
 재접속시각	translation-review-required
 저장기사	translation-review-required
@@ -645,11 +626,9 @@ test_초기화순환	translation-review-required
 준비살피미	translation-review-required
 준비선택기	translation-review-required
 준비완료	translation-review-required
-줄간격	translation-review-required
 줄오류	translation-review-required
 중계	translation-review-required
 중앙목록	translation-review-required
-지금	translation-review-required
 지문	translation-review-required
 지문값	translation-review-required
 지움	translation-review-required
@@ -669,7 +648,6 @@ test_초기화순환	translation-review-required
 집계	translation-review-required
 참조들	translation-review-required
 창자리그리기	translation-review-required
-창크기시험	translation-review-required
 채울크기	translation-review-required
 처리한도	translation-review-required
 처음가로	translation-review-required
@@ -716,7 +694,6 @@ test_초기화순환	translation-review-required
 터미널상태	translation-review-required
 토막	translation-review-required
 토막들	translation-review-required
-통신규약	translation-review-required
 통신끝점	translation-review-required
 통신끝점들	translation-review-required
 통신망살피기	translation-review-required
@@ -728,7 +705,6 @@ test_초기화순환	translation-review-required
 통신제어블록	translation-review-required
 통신주소재사용	translation-review-required
 파이썬검사	translation-review-required
-파일규약	translation-review-required
 파일서술자지정복제	translation-review-required
 파일영역크기	translation-review-required
 파일전송살피기	translation-review-required
@@ -753,7 +729,6 @@ test_초기화순환	translation-review-required
 한글넣기	translation-review-required
 한글여부	translation-review-required
 한글조합기	translation-review-required
-한쌍	translation-review-required
 할당마당	translation-review-required
 항목들	translation-review-required
 해석기	translation-review-required
@@ -763,9 +738,7 @@ test_초기화순환	translation-review-required
 형식지정	translation-review-required
 형제요소	translation-review-required
 호출결과	translation-review-required
-호출규약	translation-review-required
 호출규약정상	translation-review-required
-화면규약	translation-review-required
 화면누름	translation-review-required
 화면다시그림	translation-review-required
 화면덮음	translation-review-required

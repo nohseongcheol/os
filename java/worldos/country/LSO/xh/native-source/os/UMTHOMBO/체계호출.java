@@ -5,7 +5,7 @@ public final class 체계호출 {
 
     static int ULUHLU_ubude(int idilesi) {
         if (!실행관리.ikliphu(idilesi, 4)) return -14;
-        int ubude_ixabiso = 실행관리.수(idilesi);
+        int ubude_ixabiso = 실행관리.inamba(idilesi);
         if (ubude_ixabiso < 0 || ubude_ixabiso > (실행관리.umsebenzisi_phela - idilesi - 4) / 4) return -14;
         return ubude_ixabiso;
     }
@@ -31,14 +31,14 @@ public final class 체계호출 {
         if (indeksa == 47) {
             int 기술 = 파일서술자관리.기술찾기(가);
             if (기술 < 0) return -9;
-            if (파일서술자관리.종류[기술] != 2) return -22;
+            if (파일서술자관리.udidi[기술] != 2) return -22;
             return 파일보존.ngqamanisa();
         }
         if (indeksa == 1) {
             int ubude_ixabiso = ULUHLU_ubude(가);
             if (ubude_ixabiso < 0) return ubude_ixabiso;
             if (ubude_ixabiso > 4096) return -90;
-            for (int ikharakhtha_ixabiso = 0; ikharakhtha_ixabiso < ubude_ixabiso; ikharakhtha_ixabiso++) 문자단말.문자(실행관리.수(가 + 4 + ikharakhtha_ixabiso * 4) & 65535);
+            for (int ikharakhtha_ixabiso = 0; ikharakhtha_ixabiso < ubude_ixabiso; ikharakhtha_ixabiso++) 문자단말.문자(실행관리.inamba(가 + 4 + ikharakhtha_ixabiso * 4) & 65535);
             return ubude_ixabiso;
         }
         if (indeksa == 2) return 실행관리.인수수;
@@ -48,7 +48,7 @@ public final class 체계호출 {
             int ubude_ixabiso = ULUHLU_ubude(라);
             if (ubude_ixabiso < 0) return ubude_ixabiso;
             if (마 < 0 || 마 > ubude_ixabiso || 마 > 1024) return -90;
-            for (int 위치 = 0; 위치 < 마; 위치++) 임시자료[위치] = 실행관리.수(라 + 4 + 위치 * 4) & 255;
+            for (int Indawo = 0; Indawo < 마; Indawo++) 임시자료[Indawo] = 실행관리.inamba(라 + 4 + Indawo * 4) & 255;
             return Inethiwekhi_fumba.thumela(가, 나, 다, 임시자료, 마);
         }
         if (indeksa == 12) {
@@ -56,7 +56,7 @@ public final class 체계호출 {
             if (ubude_ixabiso < 0) return ubude_ixabiso;
             if (다 < 0 || 다 > 2000) return -22;
             int 결과 = Inethiwekhi_fumba.받기(가, 임시자료, ubude_ixabiso < 1024 ? ubude_ixabiso : 1024, 다);
-            if (결과 >= 0) for (int 위치 = 0; 위치 < 결과; 위치++) 실행관리.수쓰기(나 + 4 + 위치 * 4, 임시자료[위치]);
+            if (결과 >= 0) for (int Indawo = 0; Indawo < 결과; Indawo++) 실행관리.수쓰기(나 + 4 + Indawo * 4, 임시자료[Indawo]);
             return 결과;
         }
         if (indeksa == 13) return Inethiwekhi_fumba.Vala(가);
@@ -72,8 +72,8 @@ public final class 체계호출 {
             if (igama_isayizi < 0 || iingcombolo_isayizi < 0) return -14;
             if (igama_isayizi < 1 || igama_isayizi > 64) return -22;
             int ubude_ixabiso = 0;
-            while (ubude_ixabiso < igama_isayizi && 실행관리.수(가 + 4 + ubude_ixabiso * 4) != 0) {
-                imemori_uhlobo_loseto_lwefayile.Igama[ubude_ixabiso] = 실행관리.수(가 + 4 + ubude_ixabiso * 4);
+            while (ubude_ixabiso < igama_isayizi && 실행관리.inamba(가 + 4 + ubude_ixabiso * 4) != 0) {
+                imemori_uhlobo_loseto_lwefayile.Igama[ubude_ixabiso] = 실행관리.inamba(가 + 4 + ubude_ixabiso * 4);
                 ubude_ixabiso++;
             }
             if (!imemori_uhlobo_loseto_lwefayile.jonga_igama(imemori_uhlobo_loseto_lwefayile.Igama, ubude_ixabiso)) return -22;
@@ -83,12 +83,12 @@ public final class 체계호출 {
                 int Ubukhulu = imemori_uhlobo_loseto_lwefayile.isayizi_uludwe[iFayili];
                 if (Ubukhulu > iingcombolo_isayizi) return -90;
                 int idilesi = isixhobo_ixabiso.ifayile_imemori() + iFayili * imemori_uhlobo_loseto_lwefayile.최대크기;
-                for (int 수 = 0; 수 < Ubukhulu; 수++) 실행관리.수쓰기(나 + 4 + 수 * 4, isixhobo_ixabiso.기억읽기(idilesi + 수));
+                for (int inamba = 0; inamba < Ubukhulu; inamba++) 실행관리.수쓰기(나 + 4 + inamba * 4, isixhobo_ixabiso.기억읽기(idilesi + inamba));
                 return Ubukhulu;
             }
             if (다 < 0 || 다 > iingcombolo_isayizi) return -22;
             if (다 > imemori_uhlobo_loseto_lwefayile.최대크기) return -90;
-            for (int 수 = 0; 수 < 다; 수++) imemori_uhlobo_loseto_lwefayile.hlela_ixabiso[수] = 실행관리.수(나 + 4 + 수 * 4) & 255;
+            for (int inamba = 0; inamba < 다; inamba++) imemori_uhlobo_loseto_lwefayile.hlela_ixabiso[inamba] = 실행관리.inamba(나 + 4 + inamba * 4) & 255;
             return imemori_uhlobo_loseto_lwefayile.Store_ixabiso(imemori_uhlobo_loseto_lwefayile.Igama, ubude_ixabiso, imemori_uhlobo_loseto_lwefayile.hlela_ixabiso, 다);
         }
         return -38;

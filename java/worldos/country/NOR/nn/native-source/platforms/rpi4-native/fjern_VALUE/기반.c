@@ -37,9 +37,9 @@ int strncasecmp(const char *가,const char *나,size_t lengd_VALUE){while(lengd_
 int strcasecmp(const char *가,const char *나){return strncasecmp(가,나,(size_t)-1);}
 char *strtok_r(char *Word_SMS,const char *skiljeteikn_VALUE,char **Neste_vare){if(!Word_SMS)Word_SMS=*Neste_vare;while(*Word_SMS&&strchr(skiljeteikn_VALUE,*Word_SMS))Word_SMS++;if(!*Word_SMS){*Neste_vare=Word_SMS;return 0;}char *처음=Word_SMS;while(*Word_SMS&&!strchr(skiljeteikn_VALUE,*Word_SMS))Word_SMS++;if(*Word_SMS)*Word_SMS++=0;*Neste_vare=Word_SMS;return 처음;}
 unsigned long strtoul(const char *Word_SMS, char **끝, int BASE_VALUE) {
-    const char *KJELDE=Word_SMS;unsigned long VALUE=0;int 음수=0,overflyt_VALUE=0;
+    const char *KJELDE=Word_SMS;unsigned long VALUE=0;int Negativ=0,overflyt_VALUE=0;
     while(*Word_SMS==' '||(*Word_SMS>=9&&*Word_SMS<=13))Word_SMS++;
-    if(*Word_SMS=='-'||*Word_SMS=='+')음수=*Word_SMS++=='-';
+    if(*Word_SMS=='-'||*Word_SMS=='+')Negativ=*Word_SMS++=='-';
     if((BASE_VALUE==0||BASE_VALUE==16)&&Word_SMS[0]=='0'&&(Word_SMS[1]=='x'||Word_SMS[1]=='X')&&
        ((Word_SMS[2]>='0'&&Word_SMS[2]<='9')||(Word_SMS[2]>='a'&&Word_SMS[2]<='f')||(Word_SMS[2]>='A'&&Word_SMS[2]<='F'))) {BASE_VALUE=16;Word_SMS+=2;}
     if(!BASE_VALUE)BASE_VALUE=*Word_SMS=='0'?8:10;
@@ -53,7 +53,7 @@ unsigned long strtoul(const char *Word_SMS, char **끝, int BASE_VALUE) {
         if(!overflyt_VALUE)VALUE=VALUE*(unsigned)BASE_VALUE+수;
     }
     if(끝)*끝=(char*)(Word_SMS==처음?KJELDE:Word_SMS);
-    return overflyt_VALUE?~0ul:음수?0ul-VALUE:VALUE;
+    return overflyt_VALUE?~0ul:Negativ?0ul-VALUE:VALUE;
 }
 
 /* RNG200: BCM2711 peripheral map, health errors cause fail-closed.
@@ -74,11 +74,11 @@ int 원격난수(unsigned char *mål_VALUE,unsigned lengd_VALUE){
         if(!차이){for(unsigned 순번=0;순번<32;순번++)모의씨앗[순번]=data[8+순번];for(unsigned 순번=0;순번<40;순번++)data[순번]=0;startverdi_status=2;}
         else {startverdi_status=1;난수저장기(0)=(난수저장기(0)&~0x1fffu)|1;}
     }
-    if(startverdi_status==2){while(lengd_VALUE){unsigned char Neste_vare[32],입력[33];memcpy(입력,모의씨앗,32);입력[32]=0;fjern_samandrag(입력,33,Neste_vare);
-        입력[32]=1;fjern_samandrag(입력,33,모의씨앗);memset(입력,0,33);
+    if(startverdi_status==2){while(lengd_VALUE){unsigned char Neste_vare[32],Inndata[33];memcpy(Inndata,모의씨앗,32);Inndata[32]=0;fjern_samandrag(Inndata,33,Neste_vare);
+        Inndata[32]=1;fjern_samandrag(Inndata,33,모의씨앗);memset(Inndata,0,33);
         unsigned 수=lengd_VALUE<32?lengd_VALUE:32;memcpy(mål_VALUE,Neste_vare,수);memset(Neste_vare,0,32);mål_VALUE+=수;lengd_VALUE-=수;}return 0;}
-    uintptr_t 제한=보드밀리초()+1000;
-    while(lengd_VALUE){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>제한)return -1;
+    uintptr_t Avgrensing=보드밀리초()+1000;
+    while(lengd_VALUE){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>Avgrensing)return -1;
         if(!(난수저장기(0x24)&255))continue;uint32_t VALUE=난수저장기(0x20);
         for(unsigned 순번=0;순번<4&&lengd_VALUE;순번++,lengd_VALUE--){*mål_VALUE++=VALUE&255;VALUE>>=8;}}
     return 0;

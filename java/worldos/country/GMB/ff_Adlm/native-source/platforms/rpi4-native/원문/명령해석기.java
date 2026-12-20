@@ -75,7 +75,7 @@ public final class 명령해석기 {
         for (int 반복자리 = 0; 반복자리 < 편집이름길이; 반복자리++) 기억파일.경로바이트(반복자리, 편집이름[반복자리]);
         int 파일 = 기억파일.열기(577); if (파일 < 0) { 오류(파일); return; }
         for (int 반복자리 = 0; 반복자리 < 크기; 반복자리++) 기억파일.쓰기(파일, 편집내용[반복자리]);
-        기억파일.닫기(파일); 단말.쓰기("SAVED "); 단말.수(크기); 단말.쓰기("바이트(주기억 파일)\n");
+        기억파일.닫기(파일); 단말.쓰기("SAVED "); 단말.수(크기); 단말.쓰기("𞤶𞤫𞥅𞤼𞥆𞤵(주기억 파일)\n");
     }
     static int 십육(int 값) {
         if (값 >= '0' && 값 <= '9') return 값 - '0';
@@ -119,7 +119,7 @@ public final class 명령해석기 {
         for (int 반복자리 = 0; 반복자리 < 편집이름길이; 반복자리++) 기억파일.경로바이트(반복자리, 편집이름[반복자리]);
         int 파일 = 기억파일.열기(577); if (파일 < 0) { 오류(파일); return; }
         for (int 반복자리 = 0; 반복자리 < 크기; 반복자리++) 기억파일.쓰기(파일, 편집내용[반복자리]);
-        기억파일.닫기(파일); 단말.쓰기("LOADED "); 단말.수(크기); 단말.쓰기("바이트(주기억 파일)\n");
+        기억파일.닫기(파일); 단말.쓰기("LOADED "); 단말.수(크기); 단말.쓰기("𞤶𞤫𞥅𞤼𞥆𞤵(주기억 파일)\n");
     }
     static int 도구(int 번호) {
         return 도구시작(번호, 1);
@@ -317,7 +317,7 @@ public final class 명령해석기 {
         else if (같음(0, "gui") || 같음(0, "v")) { 보드.터미널(9); 화면마당.실행(); }
         else if (같음(0, "c")) 핵심.씨시험();
         else if (같음(0, "tasks") || 같음(0, "t")) 핵심.작업시험();
-        else if (같음(0, "g")) 핵심.화면();
+        else if (같음(0, "g")) 핵심.𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮();
         else if (같음(0, "selftest") || 같음(0, "u")) 핵심.사용자시험();
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = 보드.사용자실행(0); if (처리값 == 0) 단말.쓰기("ELF DEMO PASS\n"); else 오류(처리값);
@@ -331,9 +331,9 @@ public final class 명령해석기 {
         }
         else if (같음(0, "samples")) { 꾸러미.준비(); 단말.쓰기("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
-            int 언어 = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (토큰수 != 2 || 언어 < 0) 단말.쓰기("example java|c|python: 출력, 파일, 네트워크, 그래픽, Java Swing 창 예제\n");
-            else { int 처리값 = 예제꾸러미.설치(언어); if (처리값 < 0) { 오류(처리값); if (처리값 == -28) 단말.쓰기("RAM full: remove unused files, then retry example\n"); } else 단말.쓰기("EXAMPLES READY /example (existing files kept)\n"); }
+            int 𞤯𞤫𞤥𞤽𞤺𞤢𞤤 = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
+            if (토큰수 != 2 || 𞤯𞤫𞤥𞤽𞤺𞤢𞤤 < 0) 단말.쓰기("example java|c|python: 출력, 파일, 네트워크, 그래픽, Java Swing 창 예제\n");
+            else { int 처리값 = 예제꾸러미.설치(𞤯𞤫𞤥𞤽𞤺𞤢𞤤); if (처리값 < 0) { 오류(처리값); if (처리값 == -28) 단말.쓰기("RAM full: remove unused files, then retry example\n"); } else 단말.쓰기("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {
             int 형식 = 실행형식();
@@ -346,7 +346,7 @@ public final class 명령해석기 {
     }
     public static void 실행() {
         꾸러미.준비();
-        for (int 언어 = 0; 언어 < 3; 언어++) { int 처리값 = 예제꾸러미.설치(언어); if (처리값 < 0) 오류(처리값); }
+        for (int 𞤯𞤫𞤥𞤽𞤺𞤢𞤤 = 0; 𞤯𞤫𞤥𞤽𞤺𞤢𞤤 < 3; 𞤯𞤫𞤥𞤽𞤺𞤢𞤤++) { int 처리값 = 예제꾸러미.설치(𞤯𞤫𞤥𞤽𞤺𞤢𞤤); if (처리값 < 0) 오류(처리값); }
         도움말();
         while (true) {
             창세션.처리(); if (창세션.재개()) continue;

@@ -88,7 +88,7 @@ def Uruchom_2():
             subprocess.check_call(['import','-display',środowisko['DISPLAY'],'-window',Okno,str(KR_dane/'remmina-korean.png')])
             누름값('F9','Return')
             기다리기(b'jkoros-native> ',przesunąć_WARTOŚĆ_450fc799)
-            # rzeczywisty_dane Remmina의 화면 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
+            # rzeczywisty_dane Remmina의 ekran 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
             from PIL import Image
             rysunek_WARTOŚĆ=Image.open(str(KR_dane/'remmina-korean.png')).convert('RGB')
             pasek_tytułu=None

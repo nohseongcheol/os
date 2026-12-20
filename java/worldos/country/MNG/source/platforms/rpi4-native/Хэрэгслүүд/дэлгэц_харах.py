@@ -17,10 +17,10 @@ from Гүйцэтгэх_команд import Тушаал
 from local_input import create
 
 
-def 정확한값(소켓, Хэмжээ):
+def 정확한값(Залгуур, Хэмжээ):
     өгөгдөл = bytearray()
     while len(өгөгдөл) < Хэмжээ:
-        조각 = 소켓.recv(Хэмжээ - len(өгөгдөл))
+        조각 = Залгуур.recv(Хэмжээ - len(өгөгдөл))
         if not 조각: raise EOFError()
         өгөгдөл.extend(조각)
     return bytes(өгөгдөл)
@@ -127,16 +127,16 @@ class холбох_дэлгэц:
         이전단추=0
         try:
             сервер_утга.connect(str(ЗАМ))
-            # 초기 협상은 순서대로 끝낸다. 이후 출력 가닥만 클라이언트에 쓴다.
+            # 초기 협상은 순서대로 끝낸다. Дараа_нь Хариу 가닥만 클라이언트에 쓴다.
             клиент.sendall(정확한값(сервер_утга,12))
-            판번호=정확한값(клиент,12)
-            if 판번호 not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
-            сервер_утга.sendall(판번호)
+            Хувилбар=정확한값(клиент,12)
+            if Хувилбар not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
+            сервер_утга.sendall(Хувилбар)
             개수=정확한값(сервер_утга,1);клиент.sendall(개수+정확한값(сервер_утга,개수[0]))
             хамгаалалт=정확한값(клиент,1)
             if хамгаалалт!=b'\x01': raise ValueError('unexpected security type')
             сервер_утга.sendall(хамгаалалт)
-            if 판번호==b'RFB 003.008\n':клиент.sendall(정확한값(сервер_утга,4))
+            if Хувилбар==b'RFB 003.008\n':клиент.sendall(정확한값(сервер_утга,4))
             сервер_утга.sendall(정확한값(клиент,1))
             초기값=정확한값(сервер_утга,24)
             клиент.sendall(초기값+정확한값(сервер_утга,struct.unpack('>I',초기값[20:])[0]))
@@ -153,10 +153,10 @@ class холбох_дэлгэц:
                             if нуугдмал_утга:клиент.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             клиент.sendall(bytes([ангилал_утга])+머리)
                             for _ in range(항목수):
-                                사각형=정확한값(сервер_утга,12);가로,세로,폭,높이,кодчлол_утга=struct.unpack('>HHHHi',사각형)
+                                тэгш_өнцөгт=정확한값(сервер_утга,12);가로,세로,폭,өндөр,кодчлол_утга=struct.unpack('>HHHHi',тэгш_өнцөгт)
                                 if кодчлол_утга!=0:raise ValueError('unexpected framebuffer encoding: '+str(кодчлол_утга))
-                                клиент.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                клиент.sendall(тэгш_өнцөгт)
+                                남음=폭*өндөр*화소바이트
                                 while 남음:
                                     өгөгдөл=정확한값(сервер_утга,min(남음,65536));клиент.sendall(өгөгдөл);남음-=len(өгөгдөл)
                         elif ангилал_утга==1:
@@ -225,13 +225,13 @@ class холбох_дэлгэц:
         except (OSError,EOFError,ValueError) as Алдаа:
             if str(Алдаа): print('VNC client:',Алдаа,file=sys.stderr,flush=True)
         finally:
-            for 소켓 in (клиент,сервер_утга):
-                try: 소켓.shutdown(socket.SHUT_RDWR)
+            for Залгуур in (клиент,сервер_утга):
+                try: Залгуур.shutdown(socket.SHUT_RDWR)
                 except OSError: pass
-                소켓.close()
+                Залгуур.close()
 
 
-def ажиллах_дэлгэц(접속번호=5902, Сүлжээ=False, 파일전송접속번호=2121, 전달규칙들=(), нягтрал_утга=(640, 480), 게스트주소=None, хост_хаяг='127.0.0.1'):
+def ажиллах_дэлгэц(Портын_дугаар=5902, Сүлжээ=False, 파일전송접속번호=2121, 전달규칙들=(), нягтрал_утга=(640, 480), 게스트주소=None, хост_хаяг='127.0.0.1'):
     with ExitStack() as Эх_үүсвэрүүд, tempfile.TemporaryDirectory(prefix='jkoros-desktop-') as 작업경로:
         통신다리항목 = None
         if Сүлжээ:
@@ -240,7 +240,7 @@ def ажиллах_дэлгэц(접속번호=5902, Сүлжээ=False, 파일전
         ЗАМ=Path(작업경로)/'display.sock'
         with socket.socket() as 수신창구:
             수신창구.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
-            수신창구.bind(('127.0.0.1',접속번호)); 수신창구.listen(1); 수신창구.settimeout(.2)
+            수신창구.bind(('127.0.0.1',Портын_дугаар)); 수신창구.listen(1); 수신창구.settimeout(.2)
             원격화면접속번호=수신창구.getsockname()[1]
             if 통신다리항목 and (원격화면접속번호==파일전송접속번호 or 50000<=원격화면접속번호<=50007 or any(통신규약=='tcp' and хост==원격화면접속번호 for 통신규약,хост,_ in 통신다리항목.전달규칙들)):
                 raise ValueError('VNC port conflicts with an FTP/TCP forwarding port')

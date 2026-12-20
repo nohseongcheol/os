@@ -6,7 +6,7 @@
 #include <stdint.h>
 extern const unsigned char *시언어출력(size_t *);
 extern const char *자바미리번역원문(const char *);
-typedef struct { unsigned char 식별자[16];uint16_t TIPO_Categoría,máquina_TIPO;uint32_t 판번호;uint64_t introdución_p,apl_Cabeceira_DESPRAZAMENTO,sección_Cabeceira_DESPRAZAMENTO;uint32_t configuración_Servizo_de_transferencia_intelixente_en_segundo_plano;uint16_t Tamaño,프로그램머리크기,apl_Cabeceira_CONTAR,구역머리크기,sección_Cabeceira_CONTAR,sección_nome_táboa; } Cabeceira_VALOR;
+typedef struct { unsigned char 식별자[16];uint16_t TIPO_Categoría,máquina_TIPO;uint32_t Versión;uint64_t introdución_p,apl_Cabeceira_DESPRAZAMENTO,sección_Cabeceira_DESPRAZAMENTO;uint32_t configuración_Servizo_de_transferencia_intelixente_en_segundo_plano;uint16_t Tamaño,프로그램머리크기,apl_Cabeceira_CONTAR,구역머리크기,sección_Cabeceira_CONTAR,sección_nome_táboa; } Cabeceira_VALOR;
 typedef struct {uint32_t TIPO_Categoría,configuración_Servizo_de_transferencia_intelixente_en_segundo_plano;uint64_t DESPRAZAMENTO_VALOR,ENDEREZO,물리주소,파일영역크기,기억영역크기,맞춤;} segmento_VALOR;
 static unsigned char IMAXE[16384];
 static int publicar_introdución(const char *Nome){

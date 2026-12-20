@@ -37,9 +37,9 @@ public final class accessori_bus_administrador {
     }
 
     public dispositiu_VALOR BUSCA_introducció(int proveïdor_identificador, int dispositiu_identificador) {
-        for (dispositiu_VALOR 후보 : Dispositius_Llista) {
-            if (후보.proveïdor_identificador == proveïdor_identificador && 후보.dispositiu_identificador == dispositiu_identificador) {
-                return 후보;
+        for (dispositiu_VALOR candidat : Dispositius_Llista) {
+            if (candidat.proveïdor_identificador == proveïdor_identificador && candidat.dispositiu_identificador == dispositiu_identificador) {
+                return candidat;
             }
         }
         return null;

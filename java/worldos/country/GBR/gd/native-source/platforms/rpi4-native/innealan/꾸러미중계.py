@@ -31,7 +31,7 @@ def dearbh_slighe(Ainm, stàladh_slighe=True):
     if '\\' in Ainm or any(ord(caractar_VALUE) < 32 or ord(caractar_VALUE) == 127 for caractar_VALUE in Ainm):
         raise ValueError('잘못된 trusgan Slighe 문자')
     if stàladh_slighe and (len(('/lib/' + Ainm).encode()) > 63 or Ainm in ('한국어.py', 'trusgan.py')):
-        raise ValueError('trusgan Slighe 제한 또는 luach_bunaiteach leabhar_lann 충돌: ' + Ainm)
+        raise ValueError('trusgan Slighe Crìoch 또는 luach_bunaiteach leabhar_lann 충돌: ' + Ainm)
     return Ainm
 
 
@@ -43,7 +43,7 @@ def 압축풀기(faidhle_cur_a_steach_ainm, dàta, Ainm, tionndadh_VALUE):
         if Slighe in 파일들:
             raise ValueError('중복 trusgan Slighe: ' + Slighe)
         if len(susbaint_VALUE) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + Slighe)
+            raise ValueError('파일당 16 KiB Crìoch 초과: ' + Slighe)
         susbaint_VALUE.decode('utf-8')
         파일들[Slighe] = susbaint_VALUE
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def 압축풀기(faidhle_cur_a_steach_ainm, dàta, Ainm, tionndadh_VALUE):
         with zipfile.ZipFile(io.BytesIO(dàta)) as trusgan:
             항목들 = trusgan.infolist()
             if len(항목들) > 256 or sum(cur_a_steach_VALUE.file_size for cur_a_steach_VALUE in 항목들) > 1048576:
-                raise ValueError('taisg_VALUE sgaoileadh_stòras atharraich_am_meud 제한 초과')
+                raise ValueError('taisg_VALUE sgaoileadh_stòras atharraich_am_meud Crìoch 초과')
             cùis_Liosta = [cur_a_steach_VALUE for cur_a_steach_VALUE in 항목들 if cur_a_steach_VALUE.filename.endswith('.dist-info/WHEEL')]
             if len(cùis_Liosta) != 1:
                 raise ValueError('wheel cùis_VALUE 명세가 필요합니다.')
@@ -83,7 +83,7 @@ def 압축풀기(faidhle_cur_a_steach_ainm, dàta, Ainm, tionndadh_VALUE):
                 cur_a_steach_COUNT += 1
                 전체크기 += cur_a_steach_VALUE.size
                 if cur_a_steach_COUNT > 256 or 전체크기 > 1048576:
-                    raise ValueError('taisg_VALUE sgaoileadh_stòras atharraich_am_meud 제한 초과')
+                    raise ValueError('taisg_VALUE sgaoileadh_stòras atharraich_am_meud Crìoch 초과')
                 dearbh_slighe(cur_a_steach_VALUE.name, False)
                 부분들 = cur_a_steach_VALUE.name.split('/')
                 뿌리들.add(부분들[0])
@@ -104,10 +104,10 @@ def 압축풀기(faidhle_cur_a_steach_ainm, dàta, Ainm, tionndadh_VALUE):
     else:
         raise ValueError('순수 Python wheel 또는 micropython-* tùs_craobh 배포형이 필요합니다.')
     if not 파일들 or len(명세들) != 1:
-        raise ValueError('소스와 배포 메타데이터가 필요합니다.')
+        raise ValueError('소스와 Sgaoileadh 메타데이터가 필요합니다.')
     명세 = email.parser.Parser().parsestr(명세들[0])
     if 요청해석(명세.get('Name', ''))[0] != Ainm or 명세.get('Version') != tionndadh_VALUE:
-        raise ValueError('배포 메타데이터의 Ainm·버전 불일치')
+        raise ValueError('Sgaoileadh 메타데이터의 Ainm·버전 불일치')
     if 명세.get_all('Requires-Dist') or 명세.get_all('Requires'):
         raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다. 의존성 없는 호환 꾸러미를 사용하십시오.')
     return 파일들
@@ -115,13 +115,13 @@ def 압축풀기(faidhle_cur_a_steach_ainm, dàta, Ainm, tionndadh_VALUE):
 
 def 웹읽기(ADDRESS, 한도):
     if not ADDRESS.startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-        raise ValueError('PyPI HTTPS 배포 주소만 허용합니다.')
+        raise ValueError('PyPI HTTPS Sgaoileadh 주소만 허용합니다.')
     with urllib.request.urlopen(ADDRESS, timeout=30) as freagair:
         if not freagair.geturl().startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-            raise ValueError('예상하지 않은 배포 ADDRESS gluais_VALUE')
+            raise ValueError('예상하지 않은 Sgaoileadh ADDRESS gluais_VALUE')
         dàta = freagair.read(한도 + 1)
     if len(dàta) > 한도:
-        raise ValueError('배포 faidhle atharraich_am_meud 제한 초과')
+        raise ValueError('Sgaoileadh faidhle atharraich_am_meud Crìoch 초과')
     return dàta
 
 
@@ -150,7 +150,7 @@ class 꾸러미저장소:
             LOG_ràgh = json.loads(LOG_slighe.read_text())
             dàta = 배포경로.read_bytes()
             if hashlib.sha256(dàta).hexdigest() != LOG_ràgh['sha256']:
-                raise ValueError('저장된 배포 파일의 SHA-256 불일치')
+                raise ValueError('저장된 Sgaoileadh 파일의 SHA-256 불일치')
         else:
             if 자신.오프라인:
                 raise ValueError('오프라인 저장소에 없는 trusgan: ' + 요청)
@@ -158,15 +158,15 @@ class 꾸러미저장소:
             msinfo32_exe = json.loads(웹읽기(ADDRESS, 4194304).decode())
             if msinfo32_exe['info'].get('requires_dist'):
                 raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다.')
-            후보 = [cur_a_steach_VALUE for cur_a_steach_VALUE in msinfo32_exe['urls'] if not cur_a_steach_VALUE.get('yanked') and cur_a_steach_VALUE['filename'].endswith('-none-any.whl')]
-            if not 후보 and Ainm.startswith('micropython-'):
-                후보 = [cur_a_steach_VALUE for cur_a_steach_VALUE in msinfo32_exe['urls'] if not cur_a_steach_VALUE.get('yanked') and cur_a_steach_VALUE['filename'].endswith('.tar.gz')]
-            if not 후보:
-                raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
-            taghadh_VALUE = 후보[0]
+            tagraiche = [cur_a_steach_VALUE for cur_a_steach_VALUE in msinfo32_exe['urls'] if not cur_a_steach_VALUE.get('yanked') and cur_a_steach_VALUE['filename'].endswith('-none-any.whl')]
+            if not tagraiche and Ainm.startswith('micropython-'):
+                tagraiche = [cur_a_steach_VALUE for cur_a_steach_VALUE in msinfo32_exe['urls'] if not cur_a_steach_VALUE.get('yanked') and cur_a_steach_VALUE['filename'].endswith('.tar.gz')]
+            if not tagraiche:
+                raise ValueError('지원되는 순수 Python Sgaoileadh 파일이 없습니다.')
+            taghadh_VALUE = tagraiche[0]
             dàta = 웹읽기(taghadh_VALUE['url'], 4194304)
             if hashlib.sha256(dàta).hexdigest() != taghadh_VALUE['digests']['sha256']:
-                raise ValueError('PyPI 배포 faidhle SHA-256 불일치')
+                raise ValueError('PyPI Sgaoileadh faidhle SHA-256 불일치')
             LOG_ràgh = {'name': Ainm, 'version': msinfo32_exe['info']['version'], 'filename': taghadh_VALUE['filename'],
                     'url': taghadh_VALUE['url'], 'sha256': taghadh_VALUE['digests']['sha256']}
             # 검사가 끝나기 전에는 저장하지 않는다.
@@ -202,20 +202,20 @@ class 꾸러미요청(socketserver.BaseRequestHandler):
 
 
 class 꾸러미중계:
-    def __init__(자신, 접속번호=8027, Slighe=None, 오프라인=False):
-        자신.frithealaiche_VALUE = socketserver.TCPServer(('127.0.0.1', 접속번호), 꾸러미요청, bind_and_activate=False)
+    def __init__(자신, Àireamh_a_phuirt=8027, Slighe=None, 오프라인=False):
+        자신.frithealaiche_VALUE = socketserver.TCPServer(('127.0.0.1', Àireamh_a_phuirt), 꾸러미요청, bind_and_activate=False)
         자신.frithealaiche_VALUE.allow_reuse_address = True
         자신.frithealaiche_VALUE.server_bind()
         자신.frithealaiche_VALUE.server_activate()
         자신.frithealaiche_VALUE.저장소 = 꾸러미저장소(Slighe or tilg_freumh/'build/pip-cache', 오프라인)
-        자신.접속번호 = 자신.frithealaiche_VALUE.server_address[1]
+        자신.Àireamh_a_phuirt = 자신.frithealaiche_VALUE.server_address[1]
         자신.snàithlean_VALUE = threading.Thread(target=자신.frithealaiche_VALUE.serve_forever, kwargs={'poll_interval': .1}, daemon=True)
 
     def __enter__(자신):
         자신.snàithlean_VALUE.start()
         return 자신
 
-    def __exit__(자신, *인수):
+    def __exit__(자신, *Argamaidean):
         자신.frithealaiche_VALUE.shutdown()
         자신.frithealaiche_VALUE.server_close()
         자신.snàithlean_VALUE.join(timeout=2)
@@ -226,14 +226,14 @@ def ruith():
     해석기.add_argument('--port', type=int, default=8027)
     해석기.add_argument('--cache', type=Path, default=tilg_freumh/'build/pip-cache')
     해석기.add_argument('--offline', action='store_true')
-    해석기.add_argument('--fetch', help='gnìomhaich_àithne 없이 호환 배포 파일을 내려받아 검사·Store_VALUE')
-    인수 = 해석기.parse_args()
-    if 인수.fetch:
-        dàta = 꾸러미저장소(인수.cache, 인수.offline).Ullaich(인수.fetch)
-        print('trusgan Ullaich 완료:', 인수.fetch, len(dàta), 'baidht_VALUE')
+    해석기.add_argument('--fetch', help='gnìomhaich_àithne 없이 호환 Sgaoileadh 파일을 내려받아 검사·Store_VALUE')
+    Argamaidean = 해석기.parse_args()
+    if Argamaidean.fetch:
+        dàta = 꾸러미저장소(Argamaidean.cache, Argamaidean.offline).Ullaich(Argamaidean.fetch)
+        print('trusgan Ullaich 완료:', Argamaidean.fetch, len(dàta), 'baidht_VALUE')
         return
-    with 꾸러미중계(인수.port, 인수.cache, 인수.offline) as 중계:
-        print('trusgan 중계: 127.0.0.1:' + str(중계.접속번호), flush=True)
+    with 꾸러미중계(Argamaidean.port, Argamaidean.cache, Argamaidean.offline) as 중계:
+        print('trusgan 중계: 127.0.0.1:' + str(중계.Àireamh_a_phuirt), flush=True)
         try:
             중계.snàithlean_VALUE.join()
         except KeyboardInterrupt:

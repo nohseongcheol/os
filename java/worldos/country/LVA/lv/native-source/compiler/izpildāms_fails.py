@@ -86,7 +86,7 @@ def atvērt_ievade(args):
         for i, p in enumerate(inputs + dependencies):
             if p.is_dir():
                 if p == output.parent or p in output.parents:
-                    raise kompilēšanas_kļūda('Izvade 디렉터리를 포함한 입력 디렉터리는 사용할 numurs 없음')
+                    raise kompilēšanas_kļūda('Izvade 디렉터리를 포함한 Ievade 디렉터리는 사용할 numurs 없음')
                 dest = lib / ('dependency-' + str(i))
                 shutil.copytree(str(p), str(dest), symlinks=False)
                 paths.append(str(dest.relative_to(app)))
@@ -106,7 +106,7 @@ def atvērt_ievade(args):
                 shutil.copy2(str(p), str(dest))
                 paths.append(str(dest.relative_to(app)))
             else:
-                raise kompilēšanas_kļūda('Atbalsts_VALUE 입력: .java, .class, .jar, klase_VALUE/리소스 디렉터리')
+                raise kompilēšanas_kļūda('Atbalsts_VALUE Ievade: .java, .class, .jar, klase_VALUE/리소스 디렉터리')
             if p.is_file():
                 digests[str(p)] = hashlib.sha256(p.read_bytes()).hexdigest()
         if sources:

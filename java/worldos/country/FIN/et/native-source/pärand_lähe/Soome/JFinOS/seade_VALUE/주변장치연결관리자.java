@@ -37,9 +37,9 @@ public final class 주변장치연결관리자 {
     }
 
     public seade_VALUE FIND_kirje(int hankija_identifikaator, int seade_identifikaator) {
-        for (seade_VALUE 후보 : Seadmed_Loend) {
-            if (후보.hankija_identifikaator == hankija_identifikaator && 후보.seade_identifikaator == seade_identifikaator) {
-                return 후보;
+        for (seade_VALUE kandidaat : Seadmed_Loend) {
+            if (kandidaat.hankija_identifikaator == hankija_identifikaator && kandidaat.seade_identifikaator == seade_identifikaator) {
+                return kandidaat;
             }
         }
         return null;

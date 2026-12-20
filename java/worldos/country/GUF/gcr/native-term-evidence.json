@@ -38,5 +38,218 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Konfigirasyon",
+      "오류": "Lérò",
+      "파일": "Fiché",
+      "도구": "Zouti",
+      "취소": "Annilé",
+      "값": "Valò",
+      "결과": "rézilta",
+      "둘": "dé",
+      "둘째": "dézyèm",
+      "색": "koulò",
+      "암호": "Kodsigré",
+      "언어": "langaj",
+      "정수": "antyé_rélatif",
+      "초": "ségonn",
+      "단어": "mo",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_mo",
+      "test_언어": "test_langaj"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Valò",
+      "mw/redirect-value"
+    ],
+    "결과": [
+      "rézilta",
+      "wikt/result",
+      {
+        "entry_language": "Guianese Creole",
+        "form": "résultat",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "단어": [
+      "mo",
+      "wikt-native/Guianese Creole",
+      {
+        "entry_language": "Guianese Creole",
+        "form": "mot",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "Zouti",
+      "mw/toolbox",
+      {
+        "entry_language_code": "gcr",
+        "form": "outil",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "둘": [
+      "dé",
+      "wikt/two",
+      {
+        "entry_language": "Guianese Creole",
+        "form": "deux",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "dézyèm",
+      "wikt/second",
+      {
+        "entry_language": "Guianese Creole",
+        "form": "deuxième",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "색": [
+      "koulò",
+      "wd/Q1075"
+    ],
+    "암호": [
+      "Kodsigré",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "langaj",
+      "wd/Q34770"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정수": [
+      "antyé rélatif",
+      "wd/Q12503"
+    ],
+    "초": [
+      "ségonn",
+      "wd/Q11574"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/result": {
+      "url": "https://en.wiktionary.org/wiki/result#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Guianese Creole/mo": {
+      "url": "https://en.wiktionary.org/wiki/mo#Guianese_Creole",
+      "language": "gcr"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_mo",
+      "subject_role": "단어",
+      "attestation": [
+        "mo",
+        "wikt-native/Guianese Creole",
+        {
+          "entry_language": "Guianese Creole",
+          "form": "mot",
+          "language": "fr",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Guianese Creole/mo": {
+          "url": "https://en.wiktionary.org/wiki/mo#Guianese_Creole",
+          "language": "gcr"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_langaj",
+      "subject_role": "언어",
+      "attestation": [
+        "langaj",
+        "wd/Q34770"
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        }
+      }
+    }
   }
 }

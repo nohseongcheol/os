@@ -28,8 +28,8 @@ def เรียกใช้งาน():
             def 설정쓰기(ข้อมูล):
                 การตั้งค่า_แฟ้ม.write_text(json.dumps(ข้อมูล, ensure_ascii=False) + '\n')
                 การตั้งค่า_แฟ้ม.chmod(0o600)
-            def ยืนยัน_การตั้งค่า(เชลล์, 화면):
-                설정쓰기({'user': 'user', 'ssh_password': เชลล์, 'vnc_password': 화면})
+            def ยืนยัน_การตั้งค่า(เชลล์, หน้าจอ):
+                설정쓰기({'user': 'user', 'ssh_password': เชลล์, 'vnc_password': หน้าจอ})
                 원본 = การตั้งค่า_แฟ้ม.read_bytes()
                 จัดเตรียม(การทดสอบ_พื้นที่ทํางาน)
                 assert การตั้งค่า_แฟ้ม.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def เรียกใช้งาน():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (การตั้งค่า_พาธ / 'โปรไฟล์.h').stat().st_mode & 0o777 == 0o600
-            for เชลล์, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for เชลล์, หน้าจอ in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                ยืนยัน_การตั้งค่า(เชลล์, 화면)
+                ยืนยัน_การตั้งค่า(เชลล์, หน้าจอ)
             รายงาน_ค่า['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for เปลี่ยนแปลง_ค่า, รายการ_ค่า in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,9 +61,9 @@ def เรียกใช้งาน():
             def ดําเนินการ_คําสั่ง(อาร์กิวเมนต์, บันทึก_สถิติ):
                 subprocess.run(list(map(str, อาร์กิวเมนต์)), cwd=str(แสดง_ราก), stdout=บันทึก_สถิติ,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for ชื่อ, เชลล์, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for ชื่อ, เชลล์, หน้าจอ in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + ชื่อ, flush=True)
-                ยืนยัน_การตั้งค่า(เชลล์, 화면)
+                ยืนยัน_การตั้งค่า(เชลล์, หน้าจอ)
                 ผลลัพธ์ = ข้อความออก / ชื่อ
                 ผลลัพธ์.mkdir(exist_ok=True)
                 with (ผลลัพธ์ / 'build.log').open('wb') as บันทึก_สถิติ:

@@ -42,7 +42,7 @@ def 시작():
           'note': '표준 연결 계약과 호환 진입점도 목록에 포함한다. ASCII가 곧 결함이라는 뜻은 아니다. C 의미 분석은 naming/report.json을 본다.'}
     목적 = 기준/'build/verification/naming'; 목적.mkdir(parents=True, exist_ok=True)
     (목적/'source-review.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2)+'\n')
-    print('원문', 결과['file_count'], '개; ASCII 파일명', 결과['ascii_filename_count'],
+    print('원문', 결과['file_count'], '개; ASCII 文件名', 결과['ascii_filename_count'],
           '개; 영어 선언이 남은 Python 파일', 결과['python_files_with_ascii_declarations'], '개')
 
 if __name__ == '__main__': 시작()

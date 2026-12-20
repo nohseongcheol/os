@@ -21,7 +21,7 @@ public final class urządzenie_WARTOŚĆ {
     public static native void Przygotuj_użytkownik_program();
     public static native void użytkownik_czyścić_Spis_treści();
     public static native int przebieg_użytkownik_program(int wpis_ADRES, int operand_Stos_ADRES);
-    public static native int 밀리초();
+    public static native int milisekunda();
     public static native int 사용자남은밀리초();
     public static native int wykonywalny_pakiet();
     public static native int wykonywalny_pakiet_zmienić_rozmiar();

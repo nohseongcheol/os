@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java Klasa_WARTOŚĆ 파일에서 독립 ARM64 커널용 C 원문을 만든다. host JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class translacja_błąd extends RuntimeException {
-        translacja_błąd(String 설명) { super(설명); }
+        translacja_błąd(String Opis) { super(Opis); }
     }
     static final class dane_Czytnik {
         final byte[] dane;
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (polecenie_dane.pozycja % 4 != 0) polecenie_dane.한바이트();
                 int wartość_domyślna = polecenie_dane.네바이트(); pozycja_wyjścia.add("a = POP();");
                 if (polecenie == 170) {
-                    int 아래 = polecenie_dane.네바이트(), 위 = polecenie_dane.네바이트(); long towar_ILE_LICZB = (long)위 - 아래 + 1;
+                    int Do_dołu = polecenie_dane.네바이트(), Do_góry = polecenie_dane.네바이트(); long towar_ILE_LICZB = (long)Do_góry - Do_dołu + 1;
                     if (towar_ILE_LICZB < 1 || towar_ILE_LICZB > (polecenie_dane.dane.length - polecenie_dane.pozycja) / 4) throw new translacja_błąd("switch obcinać błąd");
-                    for (long WARTOŚĆ = 아래; WARTOŚĆ <= 위; WARTOŚĆ++) 분기넣기(pozycja_wyjścia, gałąź_Lista, pozycja, polecenie_dane.네바이트(), "(int32_t)a == (" + WARTOŚĆ + ")");
+                    for (long WARTOŚĆ = Do_dołu; WARTOŚĆ <= Do_góry; WARTOŚĆ++) 분기넣기(pozycja_wyjścia, gałąź_Lista, pozycja, polecenie_dane.네바이트(), "(int32_t)a == (" + WARTOŚĆ + ")");
                 } else {
                     int towar_ILE_LICZB = polecenie_dane.네바이트(), przód_dane = 0;
                     if (towar_ILE_LICZB < 0 || towar_ILE_LICZB > (polecenie_dane.dane.length - polecenie_dane.pozycja) / 8) throw new translacja_błąd("switch Rozmiar błąd");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern fragment_wyrażenie = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = fragment_wyrażenie.matcher(plik_źródłowy); StringBuffer WYNIK = new StringBuffer();
         while (찾개.find()) {
-            String Nazwa = 찾개.group(), 새이름 = Nazwa;
+            String Nazwa = 찾개.group(), Nowa_nazwa = Nazwa;
             if (!Nazwa.startsWith("//") && !Nazwa.startsWith("/*") && !Nazwa.startsWith("\"") && !Nazwa.startsWith("'") && !공개이름.contains(Nazwa)) {
-                새이름 = nazwa_tabela.getOrDefault(Nazwa, Nazwa);
-                if (Nazwa.matches("a[0-9]+")) 새이름 = "argumenty" + Nazwa.substring(1);
-                if (Nazwa.matches("b[0-9]+")) 새이름 = "gałąź_22e01337" + Nazwa.substring(1);
+                Nowa_nazwa = nazwa_tabela.getOrDefault(Nazwa, Nazwa);
+                if (Nazwa.matches("a[0-9]+")) Nowa_nazwa = "argumenty" + Nazwa.substring(1);
+                if (Nazwa.matches("b[0-9]+")) Nowa_nazwa = "gałąź_22e01337" + Nazwa.substring(1);
                 if (범용표기) {
                     StringBuilder notacja_WARTOŚĆ = new StringBuilder();
-                    for (char znak_WARTOŚĆ : 새이름.toCharArray()) notacja_WARTOŚĆ.append(znak_WARTOŚĆ < 128 ? Character.toString(znak_WARTOŚĆ) : String.format(Locale.ROOT, "\\u%04x", (int)znak_WARTOŚĆ));
-                    새이름 = notacja_WARTOŚĆ.toString();
+                    for (char znak_WARTOŚĆ : Nowa_nazwa.toCharArray()) notacja_WARTOŚĆ.append(znak_WARTOŚĆ < 128 ? Character.toString(znak_WARTOŚĆ) : String.format(Locale.ROOT, "\\u%04x", (int)znak_WARTOŚĆ));
+                    Nowa_nazwa = notacja_WARTOŚĆ.toString();
                 }
             }
-            찾개.appendReplacement(WYNIK, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(WYNIK, Matcher.quoteReplacement(Nowa_nazwa));
         }
         찾개.appendTail(WYNIK); return WYNIK.toString();
     }
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (polecenie == 170 || polecenie == 171) {
                 while (polecenie_dane.pozycja % 4 != 0) polecenie_dane.한바이트();
                 int wartość_domyślna = pozycja + polecenie_dane.네바이트(); gałąź_Lista.add(wartość_domyślna); wiersz_wejścia.add("popl %eax");
-                int towar_ILE_LICZB, 아래 = 0;
-                if (polecenie == 170) { 아래 = polecenie_dane.네바이트(); int 위 = polecenie_dane.네바이트(); long długość_WARTOŚĆ = (long)위 - 아래 + 1; if (długość_WARTOŚĆ < 1 || długość_WARTOŚĆ > (polecenie_dane.dane.length - polecenie_dane.pozycja) / 4) throw new translacja_błąd("switch obcinać błąd"); towar_ILE_LICZB = (int)długość_WARTOŚĆ; }
+                int towar_ILE_LICZB, Do_dołu = 0;
+                if (polecenie == 170) { Do_dołu = polecenie_dane.네바이트(); int Do_góry = polecenie_dane.네바이트(); long długość_WARTOŚĆ = (long)Do_góry - Do_dołu + 1; if (długość_WARTOŚĆ < 1 || długość_WARTOŚĆ > (polecenie_dane.dane.length - polecenie_dane.pozycja) / 4) throw new translacja_błąd("switch obcinać błąd"); towar_ILE_LICZB = (int)długość_WARTOŚĆ; }
                 else { towar_ILE_LICZB = polecenie_dane.네바이트(); if (towar_ILE_LICZB < 0 || towar_ILE_LICZB > (polecenie_dane.dane.length - polecenie_dane.pozycja) / 8) throw new translacja_błąd("switch Rozmiar błąd"); }
                 for (int 순번 = 0; 순번 < towar_ILE_LICZB; 순번++) {
-                    int WARTOŚĆ = polecenie == 170 ? 아래 + 순번 : polecenie_dane.네바이트(), cel_WARTOŚĆ = pozycja + polecenie_dane.네바이트(); gałąź_Lista.add(cel_WARTOŚĆ);
+                    int WARTOŚĆ = polecenie == 170 ? Do_dołu + 순번 : polecenie_dane.네바이트(), cel_WARTOŚĆ = pozycja + polecenie_dane.네바이트(); gałąź_Lista.add(cel_WARTOŚĆ);
                     Collections.addAll(wiersz_wejścia,"cmpl $" + WARTOŚĆ + ", %eax","je " + pisak_WARTOŚĆ + "_b" + cel_WARTOŚĆ);
                 }
                 wiersz_wejścia.add("jmp " + pisak_WARTOŚĆ + "_b" + wartość_domyślna);
@@ -524,7 +524,7 @@ public final class 기계어미리번역 {
             List<String> Połącz = new ArrayList<>(Arrays.asList("ld","-m","elf_i386"));
             if (wartość_docelowa.equals("kernel")) Połącz.add("-r");
             else {
-                Wykonaj_narzędzie(Arrays.asList("as","--32","-o",임시.resolve("start.o").toString(),narzędzie_stanowisko.resolve(wartość_docelowa.equals("user") ? "START_użytkownik_program.s" : "리눅스시작.s").toString()));
+                Wykonaj_narzędzie(Arrays.asList("as","--32","-o",임시.resolve("start.o").toString(),narzędzie_stanowisko.resolve(wartość_docelowa.equals("user") ? "START_użytkownik_program.s" : "PunktWejściaProcesuLinux.s").toString()));
                 Collections.addAll(Połącz,"-e","_start",임시.resolve("start.o").toString());
                 if (wartość_docelowa.equals("user")) Collections.addAll(Połącz,"-T",narzędzie_stanowisko.resolve("użytkownik_Link_Układ.ld").toString());
             }

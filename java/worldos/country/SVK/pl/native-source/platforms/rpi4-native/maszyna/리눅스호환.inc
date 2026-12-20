@@ -32,7 +32,7 @@ static intptr_t 리눅스체계호출(użytkownik_kadr *Plik_wpis) {
     case 113: {                           /* clock_gettime, MONOTONIC only */
         if (Plik_wpis->rejestr_dane[0] != 1) return -22;
         if (!użytkownik_zakres(Plik_wpis->rejestr_dane[1], 16, 1)) return -14;
-        uint64_t 밀리초 = 보드밀리초(), WARTOŚĆ[2] = {밀리초 / 1000, (밀리초 % 1000) * 1000000};
+        uint64_t milisekunda = 보드밀리초(), WARTOŚĆ[2] = {milisekunda / 1000, (milisekunda % 1000) * 1000000};
         memcpy((void *)Plik_wpis->rejestr_dane[1], WARTOŚĆ, sizeof(WARTOŚĆ)); return 0;
     }
     case 172:                             /* getpid */

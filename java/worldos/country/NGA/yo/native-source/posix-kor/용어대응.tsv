@@ -1,4 +1,4 @@
-기존이름또는개념	한국어이름	종류	기능에따른뜻	적용위치
+기존이름또는개념	한국어이름	ẹka	기능에따른뜻	적용위치
 open	ṣí_fáìlì	ÀKÀNṢEFỌMÚLÀ_iye	이름으로 파일을 열어 서술자를 얻는다	파일규약.h
 creat	Ṣẹ̀dá_fáìlì	ÀKÀNṢEFỌMÚLÀ_iye	Kọ 전용 생성 또는 Àkóónú_iye mú_kúrò_TOC	파일규약.h
 read	파일자료읽기	ÀKÀNṢEFỌMÚLÀ_iye	열린 대상에서 báìtì_iye 자료를 읽는다	파일규약.h
@@ -9,7 +9,7 @@ dup	파일서술자복제	ÀKÀNṢEFỌMÚLÀ_iye	같은 열린 Fáìlì 상태
 dup2	파일서술자지정복제	ÀKÀNṢEFỌMÚLÀ_iye	지정한 서술자 번호에 열린 상태를 연결한다	파일규약.h
 unlink	ṣèmúkúro_fáìlì_ìgbéwọlé_orúkọ	ÀKÀNṢEFỌMÚLÀ_iye	Orúkọ 연결을 없애고 열린 자료의 수명은 유지한다	파일규약.h
 ftruncate	ọ̀wọ̀_fáìlì_gígùn	ÀKÀNṢEFỌMÚLÀ_iye	열린 파일의 báìtì_iye 길이를 정한다	파일규약.h
-fstat	파일상태읽기	ÀKÀNṢEFỌMÚLÀ_iye	열린 대상의 종류 Ìwọ̀n 링크 수 등을 읽는다	파일규약.h
+fstat	파일상태읽기	ÀKÀNṢEFỌMÚLÀ_iye	열린 대상의 ẹka Ìwọ̀n 링크 수 등을 읽는다	파일규약.h
 fsync	파일저장확정	ÀKÀNṢEFỌMÚLÀ_iye	Store_iye 매체에 현재 Fáìlì 상태를 반영한다	파일규약.h
 fcntl	파일서술자제어	ÀKÀNṢEFỌMÚLÀ_iye	서술자별 설정과 공유 Ṣi 설정을 다룬다	파일규약.h
 socket	통신종단점만들기	ÀKÀNṢEFỌMÚLÀ_iye	자료전문을 주고받을 논리적 끝점을 만든다	통신규약.h

@@ -24,7 +24,7 @@ def Luo_verkko(juuri_polku, C_kääntäjä, Arkisto_työkalu, määritys_Backgro
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(tulos)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        Suorita_komento([Arkisto_työkalu, 'rcs', 새라이브러리] + kohde_Files)
-        새라이브러리.replace(kirjasto)
+        Uusi_kirjasto=Path(임시경로)/'libnetwork.a'
+        Suorita_komento([Arkisto_työkalu, 'rcs', Uusi_kirjasto] + kohde_Files)
+        Uusi_kirjasto.replace(kirjasto)
     return kirjasto

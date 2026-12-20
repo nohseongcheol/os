@@ -164,7 +164,7 @@ public class 수신점검 {
                     assert 'OUTBOUND_TCP_UDP_PASS' in Matn and 'exit 0' in Matn, Matn
                     assert bir_rangli_VALUE.수신됨 == {'tcp': 'TCP 한글\n'.encode(), 'udp': 'UDP 한글'.encode()}, bir_rangli_VALUE.수신됨
                     assert not bir_rangli_VALUE.오류들, bir_rangli_VALUE.오류들
-                    hisobot_VALUE['outbound_peers'] = {종류: ma_lumotlar.decode() for 종류, ma_lumotlar in bir_rangli_VALUE.수신됨.items()}
+                    hisobot_VALUE['outbound_peers'] = {jins: ma_lumotlar.decode() for jins, ma_lumotlar in bir_rangli_VALUE.수신됨.items()}
                 처음 = len(LOG_satr)
                 yuborish('java 수신점검\n'.encode())
                 받기(b'INBOUND_READY\r\n', 처음)
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOG_satr)
                 yuborish('java 창예제\n'.encode())
-                받기('GUI 예제 Tayyorlamoq: 창예제\r\n'.encode(), 처음)
+                받기('GUI misol Tayyorlamoq: 창예제\r\n'.encode(), 처음)
                 처음 = len(LOG_satr)
                 yuborish(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

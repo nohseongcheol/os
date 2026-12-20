@@ -11,74 +11,74 @@ extern int32_t jfs_unlink(void);
 extern int32_t jfs_truncate(int32_t, int32_t);
 extern int32_t jfs_size(int32_t);
 
-static int result(int value) {
-    if (value < 0) { त्रुटी_संख्या = -value; return -1; }
-    return value;
+static int आवाहन_मोजमाप(int मूल्य) {
+    if (मूल्य < 0) { त्रुटी_संख्या = -मूल्य; return -1; }
+    return मूल्य;
 }
-static int path_set(const char *path) {
-    if (!path) return result(-14);
-    size_t length = 0;
-    while (length < 64 && path[length]) length++;
-    if (result(jfs_path_start((int32_t)length)) < 0) return -1;
-    for (size_t i = 0; i < length; i++)
-        if (result(jfs_path_byte(i, (unsigned char)path[i])) < 0) return -1;
+static int कर्नलकडेमार्गपाठवा(const char *मार्ग) {
+    if (!मार्ग) return आवाहन_मोजमाप(-14);
+    size_t लांबी_मूल्य = 0;
+    while (लांबी_मूल्य < 64 && मार्ग[लांबी_मूल्य]) लांबी_मूल्य++;
+    if (आवाहन_मोजमाप(jfs_path_start((int32_t)लांबी_मूल्य)) < 0) return -1;
+    for (size_t उपलिपी_मूल्य = 0; उपलिपी_मूल्य < लांबी_मूल्य; उपलिपी_मूल्य++)
+        if (आवाहन_मोजमाप(jfs_path_byte(उपलिपी_मूल्य, (unsigned char)मार्ग[उपलिपी_मूल्य])) < 0) return -1;
     return 0;
 }
-int pk_open(const char *path, int flags, ...) {
+int संचिका_उघडा(const char *मार्ग, int सेटिंग्ज_उघडा, ...) {
     // सध्याचे_आयटम 파일에는 परवानगी 메타데이터가 없다. 가변 mode 인수는 저장하지 않는다.
-    if (path_set(path) < 0) return -1;
-    return result(jfs_open(flags));
+    if (कर्नलकडेमार्गपाठवा(मार्ग) < 0) return -1;
+    return आवाहन_मोजमाप(jfs_open(सेटिंग्ज_उघडा));
 }
-आदानप्रदान_मोजमाप_टाइप_करा pk_read(int fd, void *buffer, size_t count) {
-    if (count > INTPTR_MAX) return result(-22);
-    if (!buffer && count) return result(-14);
-    if (!count) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
-    unsigned char *p = buffer;
-    size_t done = 0;
-    while (done < count) {
-        int value = jfs_read(fd);
-        if (value < 0) return done ? (आदानप्रदान_मोजमाप_टाइप_करा)done : result(value);
-        if (value == 256) break;
-        p[done++] = value;
+आदानप्रदान_मोजमाप_टाइप_करा संचिका_डेटा_वाचा(int संचिका_विवरणक, void *डेटा, size_t बाइट_संख्या) {
+    if (बाइट_संख्या > INTPTR_MAX) return आवाहन_मोजमाप(-22);
+    if (!डेटा && बाइट_संख्या) return आवाहन_मोजमाप(-14);
+    if (!बाइट_संख्या) return आवाहन_मोजमाप(jfs_seek(संचिका_विवरणक, 0, 1)) < 0 ? -1 : 0;
+    unsigned char *डेटा_स्थान = डेटा;
+    size_t पूर्णझालेले_संख्या = 0;
+    while (पूर्णझालेले_संख्या < बाइट_संख्या) {
+        int मूल्य = jfs_read(संचिका_विवरणक);
+        if (मूल्य < 0) return पूर्णझालेले_संख्या ? (आदानप्रदान_मोजमाप_टाइप_करा)पूर्णझालेले_संख्या : आवाहन_मोजमाप(मूल्य);
+        if (मूल्य == 256) break;
+        डेटा_स्थान[पूर्णझालेले_संख्या++] = मूल्य;
     }
-    return done;
+    return पूर्णझालेले_संख्या;
 }
-आदानप्रदान_मोजमाप_टाइप_करा pk_write(int fd, const void *buffer, size_t count) {
-    if (count > INTPTR_MAX) return result(-22);
-    if (!buffer && count) return result(-14);
-    if (!count) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
-    const unsigned char *p = buffer;
-    size_t done = 0;
-    while (done < count) {
-        int value = jfs_write(fd, p[done]);
-        if (value < 0) return done ? (आदानप्रदान_मोजमाप_टाइप_करा)done : result(value);
-        done++;
+आदानप्रदान_मोजमाप_टाइप_करा संचिका_डेटा_लिहा(int संचिका_विवरणक, const void *डेटा, size_t बाइट_संख्या) {
+    if (बाइट_संख्या > INTPTR_MAX) return आवाहन_मोजमाप(-22);
+    if (!डेटा && बाइट_संख्या) return आवाहन_मोजमाप(-14);
+    if (!बाइट_संख्या) return आवाहन_मोजमाप(jfs_seek(संचिका_विवरणक, 0, 1)) < 0 ? -1 : 0;
+    const unsigned char *डेटा_स्थान = डेटा;
+    size_t पूर्णझालेले_संख्या = 0;
+    while (पूर्णझालेले_संख्या < बाइट_संख्या) {
+        int मूल्य = jfs_write(संचिका_विवरणक, डेटा_स्थान[पूर्णझालेले_संख्या]);
+        if (मूल्य < 0) return पूर्णझालेले_संख्या ? (आदानप्रदान_मोजमाप_टाइप_करा)पूर्णझालेले_संख्या : आवाहन_मोजमाप(मूल्य);
+        पूर्णझालेले_संख्या++;
     }
-    return done;
+    return पूर्णझालेले_संख्या;
 }
-int pk_close(int fd) { return result(jfs_close(fd)); }
-संचिका_ऑफसेट_टाइप_करा pk_lseek(int fd, संचिका_ऑफसेट_टाइप_करा offset, int origin) {
-    if (offset < -16384 || offset > 16384) return result(-22);
-    return result(jfs_seek(fd, (int32_t)offset, origin));
+int संचिका_मिटवा(int संचिका_विवरणक) { return आवाहन_मोजमाप(jfs_close(संचिका_विवरणक)); }
+संचिका_ऑफसेट_टाइप_करा शोधा_संचिका(int संचिका_विवरणक, संचिका_ऑफसेट_टाइप_करा ऑफसेट_मूल्य, int शोधा_उगम) {
+    if (ऑफसेट_मूल्य < -16384 || ऑफसेट_मूल्य > 16384) return आवाहन_मोजमाप(-22);
+    return आवाहन_मोजमाप(jfs_seek(संचिका_विवरणक, (int32_t)ऑफसेट_मूल्य, शोधा_उगम));
 }
-int pk_unlink(const char *path) { return path_set(path) < 0 ? -1 : result(jfs_unlink()); }
-int pk_ftruncate(int fd, संचिका_ऑफसेट_टाइप_करा size) {
-    if (size < 0 || size > 16384) return result(-22);
-    return result(jfs_truncate(fd, (int32_t)size));
+int संचिका_प्रविष्टी_नाव_काढणे(const char *मार्ग) { return कर्नलकडेमार्गपाठवा(मार्ग) < 0 ? -1 : आवाहन_मोजमाप(jfs_unlink()); }
+int संचिका_लांबी_संच(int संचिका_विवरणक, संचिका_ऑफसेट_टाइप_करा आकार) {
+    if (आकार < 0 || आकार > 16384) return आवाहन_मोजमाप(-22);
+    return आवाहन_मोजमाप(jfs_truncate(संचिका_विवरणक, (int32_t)आकार));
 }
-int pk_fsync(int fd) {
-    if (result(jfs_size(fd)) < 0) return -1;
-    return result(-38); // ENOSYS: RAM 내용이 디스크에 저장되었다고 असत्य_मूल्य 응답하지 않는다.
+int स्थिरकरा_फाईल_संग्रहण(int संचिका_विवरणक) {
+    if (आवाहन_मोजमाप(jfs_size(संचिका_विवरणक)) < 0) return -1;
+    return आवाहन_मोजमाप(-38); // ENOSYS: RAM 내용이 디스크에 저장되었다고 असत्य_मूल्य 응답하지 않는다.
 }
-int pk_size(int fd) { return result(jfs_size(fd)); }
+int संचिका_आकारा(int संचिका_विवरणक) { return आवाहन_मोजमाप(jfs_size(संचिका_विवरणक)); }
 
 /* फाइल 함수도 독립된 मराठी फलन_मूल्य 심볼로 제공한다. */
-int संचिका_उघडा(const char *मार्ग,int पद्धत_मोड,...) { return pk_open(मार्ग,पद्धत_मोड); }
-आदानप्रदान_मोजमाप_टाइप_करा संचिका_डेटा_वाचा(int फाइल,void *डेटा,size_t आयटम_संख्या) { return pk_read(फाइल,डेटा,आयटम_संख्या); }
-आदानप्रदान_मोजमाप_टाइप_करा संचिका_डेटा_लिहा(int फाइल,const void *डेटा,size_t आयटम_संख्या) { return pk_write(फाइल,डेटा,आयटम_संख्या); }
-int संचिका_मिटवा(int फाइल) { return pk_close(फाइल); }
-संचिका_ऑफसेट_टाइप_करा शोधा_संचिका(int फाइल,संचिका_ऑफसेट_टाइप_करा अंतर_मूल्य,int प्रोजेक्ट_मूळ) { return pk_lseek(फाइल,अंतर_मूल्य,प्रोजेक्ट_मूळ); }
-int संचिका_प्रविष्टी_नाव_काढणे(const char *मार्ग) { return pk_unlink(मार्ग); }
-int संचिका_लांबी_संच(int फाइल,संचिका_ऑफसेट_टाइप_करा आकार) { return pk_ftruncate(फाइल,आकार); }
-int स्थिरकरा_फाईल_संग्रहण(int फाइल) { return pk_fsync(फाइल); }
-int संचिका_आकारा(int फाइल) { return pk_size(फाइल); }
+int pk_open(const char *मार्ग,int पद्धत_मोड,...) { return संचिका_उघडा(मार्ग,पद्धत_मोड); }
+आदानप्रदान_मोजमाप_टाइप_करा pk_read(int फाइल,void *डेटा,size_t आयटम_संख्या) { return संचिका_डेटा_वाचा(फाइल,डेटा,आयटम_संख्या); }
+आदानप्रदान_मोजमाप_टाइप_करा pk_write(int फाइल,const void *डेटा,size_t आयटम_संख्या) { return संचिका_डेटा_लिहा(फाइल,डेटा,आयटम_संख्या); }
+int pk_close(int फाइल) { return संचिका_मिटवा(फाइल); }
+संचिका_ऑफसेट_टाइप_करा pk_lseek(int फाइल,संचिका_ऑफसेट_टाइप_करा अंतर_मूल्य,int प्रोजेक्ट_मूळ) { return शोधा_संचिका(फाइल,अंतर_मूल्य,प्रोजेक्ट_मूळ); }
+int pk_unlink(const char *मार्ग) { return संचिका_प्रविष्टी_नाव_काढणे(मार्ग); }
+int pk_ftruncate(int फाइल,संचिका_ऑफसेट_टाइप_करा आकार) { return संचिका_लांबी_संच(फाइल,आकार); }
+int pk_fsync(int फाइल) { return स्थिरकरा_फाईल_संग्रहण(फाइल); }
+int pk_size(int फाइल) { return संचिका_आकारा(फाइल); }

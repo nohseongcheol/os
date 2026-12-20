@@ -2,7 +2,7 @@
 /** UTF-8 bajt_HODNOTA 경계를 지키는 삽입/삭제, 방향키, příkaz LOGZ_ZÁZNAM, Tab dokončeno_HODNOTA. */
 public final class čára_Editor {
     static boolean příkazový_řádek;
-    static int[] LOGZ_ZÁZNAM = new int[16 * 1024], LOGZ_délka = new int[16], Store_HODNOTA = new int[4096], 후보 = new int[64];
+    static int[] LOGZ_ZÁZNAM = new int[16 * 1024], LOGZ_délka = new int[16], Store_HODNOTA = new int[4096], kandidát = new int[64];
     static int LOGZ_POČET, LOGZ_ZÁZNAM_konec, HLEDAT_HODNOTA, 저장길이, Velikost, kurzor_HODNOTA, 후보수, 후보길이, START_okno;
     static boolean 가로보기;
     static String 명령들 = "help info pwd cd ls mkdir rmdir touch cp mv rm cat edit load hex echo clear wc grep head tail tee env export unset history sh source true false exit terminal gui vi javac java python pip jaot cc tcc ftpd sshd vncd SSH vzdálený_displej run samples example tasks selftest ipconfig ip ifconfig ping route netstat ss ps top free df uptime poweroff";
@@ -19,7 +19,7 @@ public final class čára_Editor {
         if(bajt_POČET<vstup_délka)return;
         for(int poziční_index=0;poziční_index<vstup_délka;poziční_index++)if(명령후보[poziční_index]!=příkaz_interpret.vstupní_řádek[poziční_index])return;
         후보수++;후보길이=bajt_POČET+1;
-        for(int poziční_index=0;poziční_index<bajt_POČET;poziční_index++)후보[poziční_index]=명령후보[poziční_index];후보[bajt_POČET]=' ';
+        for(int poziční_index=0;poziční_index<bajt_POČET;poziční_index++)kandidát[poziční_index]=명령후보[poziční_index];kandidát[bajt_POČET]=' ';
     }
     static int přední_fotoaparát_HODNOTA(int 읽는자리) { if (읽는자리 > 0) { 읽는자리--; while (읽는자리 > 0 && (příkaz_interpret.vstupní_řádek[읽는자리] & 192) == 128) 읽는자리--; } return 읽는자리; }
     static int BACK_HODNOTA(int 읽는자리) { if (읽는자리 < Velikost) { 읽는자리++; while (읽는자리 < Velikost && (příkaz_interpret.vstupní_řádek[읽는자리] & 192) == 128) 읽는자리++; } return 읽는자리; }
@@ -29,8 +29,8 @@ public final class čára_Editor {
         return 글칸수;
     }
     static void zkusit_znovu_HODNOTA() {
-        단말.Zápis("\r\u001b[2K");
-        단말.Zápis(příkazový_řádek ? "jkoros-native> " : "edit> ");
+        terminál.Zápis("\r\u001b[2K");
+        terminál.Zápis(příkazový_řádek ? "jkoros-native> " : "edit> ");
         보이는줄();
     }
     // 한 물리 vstupní_řádek 안에서 좌우로 이동한다. 긴 명령의 재표시가 위쪽 출력을 지우지 않는다.
@@ -40,11 +40,11 @@ public final class čára_Editor {
         while (폭(START_okno, kurzor_HODNOTA) > 보이는폭()) START_okno = BACK_HODNOTA(START_okno);
         int konec_pozice = START_okno;
         while (konec_pozice < Velikost && 폭(START_okno, BACK_HODNOTA(konec_pozice)) <= 보이는폭()) konec_pozice = BACK_HODNOTA(konec_pozice);
-        단말.Zápis("\r\u001b["); 단말.číslo(příkazový_řádek ? 16 : 7); 단말.Zápis("G\u001b[K");
-        if (START_okno > 0) 단말.문자('<');
+        terminál.Zápis("\r\u001b["); terminál.číslo(příkazový_řádek ? 16 : 7); terminál.Zápis("G\u001b[K");
+        if (START_okno > 0) terminál.문자('<');
         for (int Loop_INDEX = START_okno; Loop_INDEX < konec_pozice; Loop_INDEX++) Panel.직렬쓰기(příkaz_interpret.vstupní_řádek[Loop_INDEX]);
-        단말.문자(konec_pozice < Velikost ? '>' : ' ');
-        단말.Zápis("\u001b["); 단말.číslo(폭(kurzor_HODNOTA, konec_pozice) + 1); 단말.문자('D');
+        terminál.문자(konec_pozice < Velikost ? '>' : ' ');
+        terminál.Zápis("\u001b["); terminál.číslo(폭(kurzor_HODNOTA, konec_pozice) + 1); terminál.문자('D');
         가로보기 = START_okno > 0 || konec_pozice < Velikost || 폭(0, Velikost) > 보이는폭();
     }
     static void Připojit_LOGZ() {
@@ -67,15 +67,15 @@ public final class čára_Editor {
     }
     static void zobrazit_LOGZ() {
         for (int položka_POČET = 0; položka_POČET < LOGZ_POČET; položka_POČET++) {
-            int 보관칸 = (LOGZ_ZÁZNAM_konec + 16 - LOGZ_POČET + položka_POČET) % 16; 단말.číslo(položka_POČET + 1); 단말.Zápis("  ");
-            for (int Loop_INDEX = 0; Loop_INDEX < LOGZ_délka[보관칸]; Loop_INDEX++) Panel.직렬쓰기(LOGZ_ZÁZNAM[보관칸 * 1024 + Loop_INDEX]); 단말.문자(10);
+            int 보관칸 = (LOGZ_ZÁZNAM_konec + 16 - LOGZ_POČET + položka_POČET) % 16; terminál.číslo(položka_POČET + 1); terminál.Zápis("  ");
+            for (int Loop_INDEX = 0; Loop_INDEX < LOGZ_délka[보관칸]; Loop_INDEX++) Panel.직렬쓰기(LOGZ_ZÁZNAM[보관칸 * 1024 + Loop_INDEX]); terminál.문자(10);
         }
     }
     static void 후보넣기(int[] data_pole, int START_pozice, int položka_POČET, int 접두말, int celkem_POČET, boolean Adresář_číslo) {
         if (položka_POČET < celkem_POČET || položka_POČET > 62) return;
         for (int Loop_INDEX = 0; Loop_INDEX < celkem_POČET; Loop_INDEX++) if (data_pole[START_pozice + Loop_INDEX] != příkaz_interpret.vstupní_řádek[접두말 + Loop_INDEX]) return;
         후보수++; 후보길이 = položka_POČET + 1;
-        for (int Loop_INDEX = 0; Loop_INDEX < položka_POČET; Loop_INDEX++) 후보[Loop_INDEX] = data_pole[START_pozice + Loop_INDEX]; 후보[položka_POČET] = Adresář_číslo ? '/' : ' ';
+        for (int Loop_INDEX = 0; Loop_INDEX < položka_POČET; Loop_INDEX++) kandidát[Loop_INDEX] = data_pole[START_pozice + Loop_INDEX]; kandidát[položka_POČET] = Adresář_číslo ? '/' : ' ';
     }
     static void dokončeno_HODNOTA() {
         if (!příkazový_řádek || kurzor_HODNOTA != Velikost) return;
@@ -104,14 +104,14 @@ public final class čára_Editor {
         }
         if (후보수 != 1) { Panel.직렬쓰기(7); return; }
         for (int Loop_INDEX = položka_POČET; Loop_INDEX < 후보길이 && Velikost < příkaz_interpret.vstupní_řádek.length - 1; Loop_INDEX++) {
-            if (후보[Loop_INDEX] == ' ' && Loop_INDEX != 후보길이 - 1) příkaz_interpret.vstupní_řádek[Velikost++] = '\\';
-            příkaz_interpret.vstupní_řádek[Velikost++] = 후보[Loop_INDEX];
+            if (kandidát[Loop_INDEX] == ' ' && Loop_INDEX != 후보길이 - 1) příkaz_interpret.vstupní_řádek[Velikost++] = '\\';
+            příkaz_interpret.vstupní_řádek[Velikost++] = kandidát[Loop_INDEX];
         }
         kurzor_HODNOTA = Velikost; zkusit_znovu_HODNOTA();
     }
     static int 탈출읽기() {
-        int 시작점 = Panel.밀리초();
-        while (Panel.밀리초() - 시작점 < 80) { int bajt_data = Panel.직렬읽기(); if (bajt_data >= 0) return bajt_data; Panel.YIELD_CPU(); }
+        int 시작점 = Panel.milisekunda();
+        while (Panel.milisekunda() - 시작점 < 80) { int bajt_data = Panel.직렬읽기(); if (bajt_data >= 0) return bajt_data; Panel.YIELD_CPU(); }
         return -1;
     }
     static void 탈출() {
@@ -138,9 +138,9 @@ public final class čára_Editor {
             if (Panel.interpret_příkazů(14) != 0) zkusit_znovu_HODNOTA(); if (bajt_data < 0) { Panel.YIELD_CPU(); continue; }
             if (bajt_data == 10 && příkaz_interpret.Předchozí_čára) { příkaz_interpret.Předchozí_čára = false; continue; } příkaz_interpret.Předchozí_čára = bajt_data == 13;
             if (bajt_data == 27) { 탈출(); continue; }
-            if (bajt_data == 3) { 단말.Zápis("^C\n"); return -1; }
+            if (bajt_data == 3) { terminál.Zápis("^C\n"); return -1; }
             if (bajt_data == 4 && Velikost == 0 && příkazový_řádek) { if (Panel.interpret_příkazů(2) != 0) příkaz_interpret.interpret_příkazů(true); return -1; }
-            if (bajt_data == 13 || bajt_data == 10) { 단말.문자(10); if (!přetečení) Připojit_LOGZ(); return přetečení ? -2 : Velikost; }
+            if (bajt_data == 13 || bajt_data == 10) { terminál.문자(10); if (!přetečení) Připojit_LOGZ(); return přetečení ? -2 : Velikost; }
             if (bajt_data == 9 && příkazový_řádek) { dokončeno_HODNOTA(); continue; }
             if (bajt_data == 1 || bajt_data == 5) { kurzor_HODNOTA = bajt_data == 1 ? 0 : Velikost; zkusit_znovu_HODNOTA(); continue; }
             if (bajt_data == 8 || bajt_data == 127 || bajt_data == 21) {

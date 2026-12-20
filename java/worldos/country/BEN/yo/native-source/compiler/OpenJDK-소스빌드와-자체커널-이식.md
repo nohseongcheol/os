@@ -40,7 +40,7 @@ orísun_ètò_afigijúwe·àtòpọ̀_ètò·부트 JDK 경로에 공백을 허�
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI ibi_ìpamọ́
-- `jkoros-openjdk-build.json`: ìpele_iye_29ee1bb7·Àṣẹ·orísun_ètò_afigijúwe 식별 burú_fáìlì·성공/ìkùnà_iye·ABI 검사
+- `jkoros-openjdk-build.json`: ìpele_iye_29ee1bb7·Àṣẹ·orísun_ètò_afigijúwe 식별 burú_fáìlì·Àṣeyọrí/ìkùnà_iye·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 àkọsílẹ̀_ìṣe_iye
 
 실패하면 jáde_àtòjọ_ètò 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아

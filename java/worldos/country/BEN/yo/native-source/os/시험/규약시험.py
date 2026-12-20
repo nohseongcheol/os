@@ -27,8 +27,8 @@ def ṣiṣẹ́_àṣẹ():
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            maṣíìnì = àfojúunúṣe_maṣíìnì(위치 / ('build/kernel.' + 종류), 종류)
+        for ẹka in ('elf', 'iso'):
+            maṣíìnì = àfojúunúṣe_maṣíìnì(위치 / ('build/kernel.' + ẹka), ẹka)
             try:
                 for àṣetúnṣe_iye in range(2):
                     maṣíìnì.Àṣẹ('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
@@ -42,8 +42,8 @@ def ṣiṣẹ́_àṣẹ():
                 maṣíìnì.Àṣẹ('javac Hello.java', ['Exit: 0'])
                 maṣíìnì.Àṣẹ('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 maṣíìnì.Àṣẹ('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                결과[종류] = maṣíìnì.àkọsílẹ̀_ìṣe_ìlà_ìbú.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX Fáìlì/공유 위치/삭제 수명/àdírẹ́ẹ̀sì dáàbòbò_iye/UDP/표준 입력/기존 Java', flush=True)
+                결과[ẹka] = maṣíìnì.àkọsílẹ̀_ìṣe_ìlà_ìbú.decode('utf-8', 'replace')
+                print('PASS:', ẹka, 'POSIX Fáìlì/공유 위치/삭제 수명/àdírẹ́ẹ̀sì dáàbòbò_iye/UDP/표준 입력/기존 Java', flush=True)
             finally:
                 maṣíìnì.Ti()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료

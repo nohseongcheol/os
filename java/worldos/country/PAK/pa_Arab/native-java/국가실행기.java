@@ -14,34 +14,34 @@ public final class 국가실행기 {
         Object 읽기() {
             빈칸(); char کریکٹر_قدر = ماخذ.charAt(위치++);
             if (کریکٹر_قدر == '{') {
-                Map<String,Object> 결과 = new LinkedHashMap<>(); 빈칸();
-                if (ماخذ.charAt(위치) == '}') { 위치++; return 결과; }
+                Map<String,Object> نَتِیجَہ = new LinkedHashMap<>(); 빈칸();
+                if (ماخذ.charAt(위치) == '}') { 위치++; return نَتِیجَہ; }
                 while (true) {
                     String ناں = (String)읽기(); 빈칸(); if (ماخذ.charAt(위치++) != ':') throw new IllegalArgumentException("کوائف حد_بندی_کرنڑ_آلا_قدر نقص");
-                    결과.put(ناں, 읽기()); 빈칸(); char حد_بندی_کرنڑ_آلا_قدر = ماخذ.charAt(위치++);
-                    if (حد_بندی_کرنڑ_آلا_قدر == '}') return 결과; if (حد_بندی_کرنڑ_آلا_قدر != ',') throw new IllegalArgumentException("کوائف حد_بندی_کرنڑ_آلا_قدر نقص");
+                    نَتِیجَہ.put(ناں, 읽기()); 빈칸(); char حد_بندی_کرنڑ_آلا_قدر = ماخذ.charAt(위치++);
+                    if (حد_بندی_کرنڑ_آلا_قدر == '}') return نَتِیجَہ; if (حد_بندی_کرنڑ_آلا_قدر != ',') throw new IllegalArgumentException("کوائف حد_بندی_کرنڑ_آلا_قدر نقص");
                 }
             }
             if (کریکٹر_قدر == '[') {
-                List<Object> 결과 = new ArrayList<>(); 빈칸();
-                if (ماخذ.charAt(위치) == ']') { 위치++; return 결과; }
+                List<Object> نَتِیجَہ = new ArrayList<>(); 빈칸();
+                if (ماخذ.charAt(위치) == ']') { 위치++; return نَتِیجَہ; }
                 while (true) {
-                    결과.add(읽기()); 빈칸(); char حد_بندی_کرنڑ_آلا_قدر = ماخذ.charAt(위치++);
-                    if (حد_بندی_کرنڑ_آلا_قدر == ']') return 결과; if (حد_بندی_کرنڑ_آلا_قدر != ',') throw new IllegalArgumentException("کوائف حد_بندی_کرنڑ_آلا_قدر نقص");
+                    نَتِیجَہ.add(읽기()); 빈칸(); char حد_بندی_کرنڑ_آلا_قدر = ماخذ.charAt(위치++);
+                    if (حد_بندی_کرنڑ_آلا_قدر == ']') return نَتِیجَہ; if (حد_بندی_کرنڑ_آلا_قدر != ',') throw new IllegalArgumentException("کوائف حد_بندی_کرنڑ_آلا_قدر نقص");
                 }
             }
             if (کریکٹر_قدر == '"') {
-                StringBuilder 결과 = new StringBuilder();
+                StringBuilder نَتِیجَہ = new StringBuilder();
                 while (true) {
-                    char 다음 = ماخذ.charAt(위치++); if (다음 == '"') return 결과.toString();
+                    char 다음 = ماخذ.charAt(위치++); if (다음 == '"') return نَتِیجَہ.toString();
                     if (다음 == '\\') {
                         다음 = ماخذ.charAt(위치++);
-                        if (다음 == 'u') { 결과.append((char)Integer.parseInt(ماخذ.substring(위치, 위치 + 4),16)); 위치 += 4; continue; }
+                        if (다음 == 'u') { نَتِیجَہ.append((char)Integer.parseInt(ماخذ.substring(위치, 위치 + 4),16)); 위치 += 4; continue; }
                         if (다음 == 'n') 다음 = '\n'; else if (다음 == 'r') 다음 = '\r'; else if (다음 == 't') 다음 = '\t';
                         else if (다음 == 'b') 다음 = '\b'; else if (다음 == 'f') 다음 = '\f';
                         else if (다음 != '"' && 다음 != '\\' && 다음 != '/') throw new IllegalArgumentException("문자 이스케이프 نقص");
                     }
-                    결과.append(다음);
+                    نَتِیجَہ.append(다음);
                 }
             }
             int چلاؤ = 위치 - 1;
@@ -52,26 +52,26 @@ public final class 국가실행기 {
         }
     }
     static String ہیش_فائل(Path راہ) throws Exception {
-        MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] کوائف = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(راہ)) { for (int لمبائی_قدر; (لمبائی_قدر = 입력.read(کوائف)) >= 0;) 계산.update(کوائف,0,لمبائی_قدر); }
-        return ہیش_متن(계산.digest());
+        MessageDigest لیکھا = MessageDigest.getInstance("SHA-256"); byte[] کوائف = new byte[1024 * 1024];
+        try (InputStream 입력 = Files.newInputStream(راہ)) { for (int لمبائی_قدر; (لمبائی_قدر = 입력.read(کوائف)) >= 0;) لیکھا.update(کوائف,0,لمبائی_قدر); }
+        return ہیش_متن(لیکھا.digest());
     }
     static String ہیش_متن(byte[] کوائف) {
         StringBuilder متن = new StringBuilder(); for (byte قدر : کوائف) متن.append(String.format(Locale.ROOT,"%02x",قدر & 255)); return متن.toString();
     }
     static Path 내부경로(Path 기준, String ناں) {
-        Path 결과 = 기준.resolve(ناں).normalize();
-        if (ناں.isEmpty() || Paths.get(ناں).isAbsolute() || !결과.startsWith(기준) || ناں.indexOf('\\') >= 0)
+        Path نَتِیجَہ = 기준.resolve(ناں).normalize();
+        if (ناں.isEmpty() || Paths.get(ناں).isAbsolute() || !نَتِیجَہ.startsWith(기준) || ناں.indexOf('\\') >= 0)
             throw new IllegalArgumentException("범위를 벗어난 راہ: " + ناں);
         for (Path 부분 : Paths.get(ناں)) if (부분.toString().equals("..")) throw new IllegalArgumentException("상위 راہ 금지: " + ناں);
-        for (Path 현재 = 결과; 현재 != null && 현재.startsWith(기준); 현재 = 현재.getParent())
+        for (Path 현재 = نَتِیجَہ; 현재 != null && 현재.startsWith(기준); 현재 = 현재.getParent())
             if (Files.isSymbolicLink(현재)) throw new IllegalArgumentException("의존성 경로의 링크 금지: " + ناں);
-        return 결과;
+        return نَتِیجَہ;
     }
     static String 명령출력(List<String> حکم) throws Exception {
         Process عمل_قدر = new ProcessBuilder(حکم).redirectError(ProcessBuilder.Redirect.INHERIT).start();
-        String 결과 = new String(عمل_قدر.getInputStream().readAllBytes(),StandardCharsets.UTF_8);
-        if (عمل_قدر.waitFor() != 0) throw new IOException("حکم ناکامی_قدر: " + حکم.get(0)); return 결과;
+        String نَتِیجَہ = new String(عمل_قدر.getInputStream().readAllBytes(),StandardCharsets.UTF_8);
+        if (عمل_قدر.waitFor() != 0) throw new IOException("حکم ناکامی_قدر: " + حکم.get(0)); return نَتِیجَہ;
     }
     static void باہر_کھچو(Path محفوظہ_قدر, Path منزل_مقصود_قدر) throws Exception {
         for (String ناں : 명령출력(Arrays.asList("tar","-tzf",محفوظہ_قدر.toString())).split("\n")) 내부경로(منزل_مقصود_قدر, ناں);
@@ -122,10 +122,10 @@ public final class 국가실행기 {
             }
             환경.put("QEMU_AARCH64",ایپ_عملے_دا_رکن.toString());
         }
-        MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
-        for (String ناں : 소유파일들) { 계산.update(ناں.getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(내부경로(ماخذ_شجرہ,ناں))); }
-        계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
-        String ماخذ_ہیش = ہیش_متن(계산.digest()); Path 빌드표식 = کرنل_قدر.resolve("build/worldos-source.sha256");
+        MessageDigest لیکھا = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
+        for (String ناں : 소유파일들) { لیکھا.update(ناں.getBytes(StandardCharsets.UTF_8)); لیکھا.update(Files.readAllBytes(내부경로(ماخذ_شجرہ,ناں))); }
+        لیکھا.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); لیکھا.update(Files.readAllBytes(ipConfig));
+        String ماخذ_ہیش = ہیش_متن(لیکھا.digest()); Path 빌드표식 = کرنل_قدر.resolve("build/worldos-source.sha256");
         if (کم.equals("build") || !Files.isRegularFile(빌드표식) || !Files.readString(빌드표식).trim().equals(ماخذ_ہیش)) {
             호출(کرنل_قدر,내부경로(کرنل_قدر,(String)سیٹنگاں.get("builder")),Collections.emptyList(),환경);
             Files.writeString(빌드표식,ماخذ_ہیش + "\n");

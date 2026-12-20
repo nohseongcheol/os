@@ -58,7 +58,7 @@ def serje():
         if simbolu_VALUE.startswith('jstream_') or simbolu_VALUE.startswith('jnet_') and simbolu_VALUE not in ('jnet_put', 'jnet_get'):
             esporta_tabella[simbolu_VALUE.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = esporta_tabella.pop(simbolu_VALUE)
     예제들 = ['public final class lott { public static void Ħejji() {']
-    for mogħdija in sorted((pprojetta_għerq / '예제').iterdir()):
+    for mogħdija in sorted((pprojetta_għerq / 'eżempju').iterdir()):
         if mogħdija.is_file():
             예제들.append('명령해석기.statiku_fajl(%s, %s);' %
                 (json.dumps(mogħdija.name), json.dumps(mogħdija.read_text(encoding='utf-8'), ensure_ascii=True)))

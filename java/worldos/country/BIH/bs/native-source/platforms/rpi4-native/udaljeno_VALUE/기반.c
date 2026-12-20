@@ -74,8 +74,8 @@ int 원격난수(unsigned char *odredište_VALUE,unsigned dužina_VALUE){
         if(!차이){for(unsigned 순번=0;순번<32;순번++)모의씨앗[순번]=podaci[8+순번];for(unsigned 순번=0;순번<40;순번++)podaci[순번]=0;dodavanje_baze_podataka_stanje=2;}
         else {dodavanje_baze_podataka_stanje=1;난수저장기(0)=(난수저장기(0)&~0x1fffu)|1;}
     }
-    if(dodavanje_baze_podataka_stanje==2){while(dužina_VALUE){unsigned char Dalje_stavka[32],입력[33];memcpy(입력,모의씨앗,32);입력[32]=0;udaljeno_rezime(입력,33,Dalje_stavka);
-        입력[32]=1;udaljeno_rezime(입력,33,모의씨앗);memset(입력,0,33);
+    if(dodavanje_baze_podataka_stanje==2){while(dužina_VALUE){unsigned char Dalje_stavka[32],Ulaz[33];memcpy(Ulaz,모의씨앗,32);Ulaz[32]=0;udaljeno_rezime(Ulaz,33,Dalje_stavka);
+        Ulaz[32]=1;udaljeno_rezime(Ulaz,33,모의씨앗);memset(Ulaz,0,33);
         unsigned 수=dužina_VALUE<32?dužina_VALUE:32;memcpy(odredište_VALUE,Dalje_stavka,수);memset(Dalje_stavka,0,32);odredište_VALUE+=수;dužina_VALUE-=수;}return 0;}
     uintptr_t 제한=보드밀리초()+1000;
     while(dužina_VALUE){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>제한)return -1;

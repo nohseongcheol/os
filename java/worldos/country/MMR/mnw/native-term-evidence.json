@@ -38,5 +38,373 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "ဖျေဟ်ဒၞာဲ",
+      "오류": "ဗၠေတ်",
+      "이름": "ယၟု",
+      "크기": "ဇမၞော်ဇြာက်",
+      "파일": "ဝှာင်",
+      "도구": "ကိရိယာဂမၠိုၚ်",
+      "취소": "တးပါဲ",
+      "파일명": "ယၟုဝှာင်",
+      "값": "င္ၚုဟ်မး",
+      "글쇠판": "ကဳဗောဒ်_ကောန်ပျူတာ",
+      "둘": "ၜါ",
+      "바이트": "ဗာတ်",
+      "설명": "မဗမံက်ထ္ၜး",
+      "암호": "မလိက်ပၞုက်",
+      "언어": "အရေဝ်ဘာသာ",
+      "오른쪽": "ပုၚ်",
+      "왼쪽": "ပဲါ",
+      "초": "စက္က",
+      "하나": "မွဲ",
+      "너비": "အနာံ",
+      "둘째": "ဒုတိယ",
+      "색": "အရံၚ်",
+      "첫째": "ပထမ",
+      "test_언어": "test_အရေဝ်ဘာသာ",
+      "계속": "ဆက်အာ",
+      "길이": "ဇမၠိၚ်",
+      "내려받기": "ဂၠေါၚ်ဖျေံ",
+      "다음": "အာဂတ",
+      "닫기": "ကၟာတ်",
+      "도움말": "အရီုဗၚ်",
+      "뒤로": "ကလေၚ်",
+      "성공": "အံၚ်ဇၞး",
+      "자바": "Java",
+      "저장": "ဂိုၚ်စွံ",
+      "지우기": "ဇိုတ်",
+      "찾기": "ဂၠာဲ",
+      "파이썬": "Python",
+      "판번호": "လၟေၚ်ဗာယှေန်"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "င္ၚုဟ်မး -",
+      "mw/redirect-value"
+    ],
+    "계속": [
+      "ဆက်အာ",
+      "commonvoice/mnw/pages/contribute/common.ftl#continue"
+    ],
+    "글쇠판": [
+      "ကဳဗောဒ် ကောန်ပျူတာ",
+      "wd/Q250"
+    ],
+    "길이": [
+      "ဇမၠိၚ်",
+      "commonvoice/mnw/pages/guidelines.ftl#adding-sentences-subheader-length"
+    ],
+    "내려받기": [
+      "ဂၠေါၚ်ဖျေံ",
+      "commonvoice/mnw/pages/datasets.ftl#download"
+    ],
+    "너비": [
+      "အနာံ",
+      "wikt-native/Mon",
+      {
+        "entry_language": "Mon",
+        "form": "အနံ",
+        "language": "my",
+        "relation": "borrowed"
+      }
+    ],
+    "다음": [
+      "အာဂတ",
+      "commonvoice/mnw/pages/demo.ftl#card-button-next"
+    ],
+    "닫기": [
+      "ကၟာတ်",
+      "commonvoice/mnw/pages/common.ftl#close"
+    ],
+    "도구": [
+      "ကိရိယာဂမၠိုၚ်",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "အရီုဗၚ်",
+      "commonvoice/mnw/pages/common.ftl#help"
+    ],
+    "둘": [
+      "ၜါ",
+      "wikt/two",
+      {
+        "entry_language": "Mon",
+        "form": "ၜါရ်",
+        "language": "omx",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "ဒုတိယ",
+      "wikt-native/Mon",
+      {
+        "entry_language": "Mon",
+        "form": "dutiya",
+        "language": "pi",
+        "relation": "borrowed"
+      }
+    ],
+    "뒤로": [
+      "ကလေၚ်",
+      "commonvoice/mnw/pages/demo.ftl#card-button-back"
+    ],
+    "바이트": [
+      "ဗာတ်",
+      "wd/Q8799"
+    ],
+    "색": [
+      "အရံၚ်",
+      "wikt-native/Mon",
+      {
+        "entry_language": "Mon",
+        "form": "အရောင်",
+        "language": "my",
+        "relation": "borrowed"
+      }
+    ],
+    "설명": [
+      "မဗမံက်ထ္ၜး",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "အံၚ်ဇၞး",
+      "commonvoice/mnw/pages/contribute/common.ftl#success"
+    ],
+    "암호": [
+      "မလိက်ပၞုက်",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "အရေဝ်ဘာသာ",
+      "mw/pagelang-language"
+    ],
+    "오른쪽": [
+      "ပုၚ်",
+      "panlex/207/mnw-000/199"
+    ],
+    "왼쪽": [
+      "ပဲါ",
+      "panlex/207/mnw-000/200"
+    ],
+    "이름": [
+      "ယၟု",
+      "panlex/207/mnw-000/207"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "ဂိုၚ်စွံ",
+      "commonvoice/mnw/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "지우기": [
+      "ဇိုတ်",
+      "commonvoice/mnw/pages/common.ftl#delete"
+    ],
+    "찾기": [
+      "ဂၠာဲ",
+      "commonvoice/mnw/pages/common.ftl#searchbox-default-aria-label"
+    ],
+    "첫째": [
+      "ပထမ",
+      "wikt-native/Mon",
+      {
+        "entry_language": "Mon",
+        "form": "paṭhama",
+        "language": "pi",
+        "relation": "borrowed"
+      }
+    ],
+    "초": [
+      "စက္က",
+      "wd/Q11574"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "လၟေၚ်ဗာယှေန်",
+      "commonvoice/mnw/pages/datasets.ftl#dataset-version"
+    ],
+    "하나": [
+      "မွဲ",
+      "wikt/one",
+      {
+        "entry_language": "Mon",
+        "form": "မွယ်",
+        "language": "mkh-mmn",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/mnw/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mnw/pages/contribute/common.ftl"
+    },
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "commonvoice/mnw/pages/guidelines.ftl#adding-sentences-subheader-length": {
+      "key": "adding-sentences-subheader-length",
+      "english": "Length",
+      "korean": "길이",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mnw/pages/guidelines.ftl"
+    },
+    "commonvoice/mnw/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mnw/pages/datasets.ftl"
+    },
+    "wikt-native/Mon/အနာံ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%80%A1%E1%80%94%E1%80%AC%E1%80%B6#Mon",
+      "language": "mnw"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "commonvoice/mnw/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mnw/pages/demo.ftl"
+    },
+    "commonvoice/mnw/pages/common.ftl#close": {
+      "key": "close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mnw/pages/common.ftl"
+    },
+    "commonvoice/mnw/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mnw/pages/common.ftl"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Mon/ဒုတိယ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%80%92%E1%80%AF%E1%80%90%E1%80%AD%E1%80%9A#Mon",
+      "language": "mnw"
+    },
+    "commonvoice/mnw/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mnw/pages/demo.ftl"
+    },
+    "wd/Q8799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q8799.json",
+      "revision": 2578747101
+    },
+    "wikt-native/Mon/အရံၚ်": {
+      "url": "https://en.wiktionary.org/wiki/%E1%80%A1%E1%80%9B%E1%80%B6%E1%81%9A%E1%80%BA#Mon",
+      "language": "mnw"
+    },
+    "commonvoice/mnw/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mnw/pages/contribute/common.ftl"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/mnw/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mnw/pages/profile/info.ftl"
+    },
+    "commonvoice/mnw/pages/common.ftl#delete": {
+      "key": "delete",
+      "english": "Delete",
+      "korean": "삭제",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mnw/pages/common.ftl"
+    },
+    "commonvoice/mnw/pages/common.ftl#searchbox-default-aria-label": {
+      "key": "searchbox-default-aria-label",
+      "english": "Search",
+      "korean": "검색",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mnw/pages/common.ftl"
+    },
+    "wikt-native/Mon/ပထမ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%80%95%E1%80%91%E1%80%99#Mon",
+      "language": "mnw"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "commonvoice/mnw/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mnw/pages/datasets.ftl"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_အရေဝ်ဘာသာ",
+      "subject_role": "언어",
+      "attestation": [
+        "အရေဝ်ဘာသာ",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

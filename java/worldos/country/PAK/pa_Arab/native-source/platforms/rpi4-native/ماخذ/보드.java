@@ -3,7 +3,7 @@
 public final class 보드 {
     public static native int 표시화소읽기(int 가로, int 세로);
     public static native void لکھو_ڈسپلے_دانہ(int 가로, int 세로, int 색);
-    public static native int سایہ_کای(int 종류, int کم);
+    public static native int سایہ_کای(int قسم, int کم);
     public static native void ختم_کرو_بعيد_حکم(int حالت_قدر);
     public static native void 원격대기(int حالت_قدر);
     public static native void 직렬쓰기(int قدر);

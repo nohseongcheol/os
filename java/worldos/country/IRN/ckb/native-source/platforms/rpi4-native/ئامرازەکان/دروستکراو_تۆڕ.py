@@ -24,7 +24,7 @@ def دروستکردن_تۆڕ(기준경로, 시언어번역기, ئەرشیف_ئ�
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        جێبەجێکردن_فەرمان([ئەرشیف_ئامراز, 'rcs', 새라이브러리] + جێمەبەست_فایله_کان)
-        새라이브러리.replace(کتێبخانە)
+        کتێبخانەی_نوێ=Path(임시경로)/'libnetwork.a'
+        جێبەجێکردن_فەرمان([ئەرشیف_ئامراز, 'rcs', کتێبخانەی_نوێ] + جێمەبەست_فایله_کان)
+        کتێبخانەی_نوێ.replace(کتێبخانە)
     return کتێبخانە

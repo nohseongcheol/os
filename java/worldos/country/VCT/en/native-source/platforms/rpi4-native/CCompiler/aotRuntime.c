@@ -18,3 +18,5 @@ void jprint(machineWord dataPosition,int numericValue,int newline){
 }
 machineWord jfwrite(machineWord path,machineWord value){const char*stringData=(const char*)value;unsigned itemCount=lengthValue(stringData);int fileHandle=openFile((const char*)path,writeOnlyValue|CreateIfMissing|TruncateContents,0600);if(fileHandle<0)jfail();int returnedValue=writeFileData(fileHandle,stringData,itemCount);closeFile(fileHandle);if(returnedValue!=(int)itemCount)jfail();return 0;}
 machineWord jfread(machineWord path){int fileHandle=openFile((const char*)path,readOnlyValue,0);if(fileHandle<0)jfail();int itemCount=fileSize(fileHandle);if(itemCount<0||itemCount>16384||(unsigned)(itemCount+8)/8>8192-usedCapacity)jfail();char*dataPosition=(char*)(heapStorage+usedCapacity);usedCapacity+=(itemCount+8)/8;int returnedValue=readFileData(fileHandle,dataPosition,itemCount);closeFile(fileHandle);if(returnedValue!=itemCount)jfail();dataPosition[itemCount]=0;return (machineWord)dataPosition;}
+
+extern __typeof__(javaPopValue) jpop __attribute__((alias("javaPopValue")));

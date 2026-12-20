@@ -8,8 +8,8 @@ import Botswana.JBwaOS.lêerstelsel.실행파일적재기;
 import Botswana.JBwaOS.lêerstelsel.lêerstelsel;
 import Botswana.JBwaOS.lêerstelsel.lêer_inligting;
 import Botswana.JBwaOS.kern.hardeware_VALUE;
-import Botswana.JBwaOS.입력.입력관리자;
-import Botswana.JBwaOS.입력.입력사건;
+import Botswana.JBwaOS.toevoer.입력관리자;
+import Botswana.JBwaOS.toevoer.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().Sluit(서술자);
     }
 
-    public int skuif_plaas(Proses_VALUE 현재과정, int 서술자, int 거리, int Project_wortel) {
-        return 현재과정.파일서술자().skuif_plaas(서술자, 거리, Project_wortel);
+    public int skuif_plaas(Proses_VALUE 현재과정, int 서술자, int afstand, int Project_wortel) {
+        return 현재과정.파일서술자().skuif_plaas(서술자, afstand, Project_wortel);
     }
 
     public int 서술자복제(Proses_VALUE 현재과정, int 서술자) {
@@ -207,14 +207,14 @@ public final class 체계호출 {
         return uitvoer_bevel(현재과정, 실행파일, new String[0], new String[0]);
     }
 
-    public int uitvoer_bevel(Proses_VALUE 현재과정, byte[] 실행파일, String[] 인자, String[] 환경) {
+    public int uitvoer_bevel(Proses_VALUE 현재과정, byte[] 실행파일, String[] 인자, String[] Omgewing) {
         실행파일적재기.foto foto_VALUE;
         try {
             foto_VALUE = 적재기.검사(실행파일);
         } catch (IllegalArgumentException Fout) {
             return -8;
         }
-        if (인자 == null || 환경 == null || 인자.length > 16 || 환경.length > 16) {
+        if (인자 == null || Omgewing == null || 인자.length > 16 || Omgewing.length > 16) {
             return -7;
         }
         for (실행파일적재기.seksie_VALUE seksie_VALUE : foto_VALUE.구역들()) {
@@ -237,7 +237,7 @@ public final class 체계호출 {
                 쪽관리.skryf_greep_VALUE(현재과정.adres_ruimte(), seksie_VALUE.adres() + INDEX, VALUE);
             }
         }
-        현재과정.실행문맥설정(foto_VALUE.BEGIN_adres(), 인자, 환경);
+        현재과정.실행문맥설정(foto_VALUE.BEGIN_adres(), 인자, Omgewing);
         현재과정.파일서술자().실행시닫기();
         return 0;
     }

@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** 디스크 Ysgrifennu 없이 동작하는 작은 직렬/PS2 명령해석기. */
 public final class 명령해석기 {
-    static int[] 입력 = new int[128];
+    static int[] mewnbwn = new int[128];
     static int hyd_VALUE = 0;
     static boolean 앞줄복귀 = false;
     static boolean llinell_gorlif = false;
@@ -9,8 +9,8 @@ public final class 명령해석기 {
     static boolean Gorchymyn(String Enw) {
         if (hyd_VALUE < Enw.length()) return false;
         for (int INDEX = 0; INDEX < Enw.length(); INDEX++)
-            if (입력[INDEX] != Enw.charAt(INDEX)) return false;
-        return hyd_VALUE == Enw.length() || 입력[Enw.length()] == ' ';
+            if (mewnbwn[INDEX] != Enw.charAt(INDEX)) return false;
+        return hyd_VALUE == Enw.length() || mewnbwn[Enw.length()] == ' ';
     }
 
     static void sioe_help() {
@@ -28,17 +28,17 @@ public final class 명령해석기 {
             SMS_Terfynell.Ysgrifennu("Sync: "); SMS_Terfynell.수쓰기(mesur); SMS_Terfynell.문자(10);
         }
         else if (Gorchymyn("ls")) Cof_system_ffeiliau.cofnod_Rhestr();
-        else if (Gorchymyn("edit")) Cof_system_ffeiliau.Gorchymyn(입력, 4, hyd_VALUE, 0);
-        else if (Gorchymyn("cat")) Cof_system_ffeiliau.Gorchymyn(입력, 3, hyd_VALUE, 1);
-        else if (Gorchymyn("rm")) Cof_system_ffeiliau.Gorchymyn(입력, 2, hyd_VALUE, 2);
+        else if (Gorchymyn("edit")) Cof_system_ffeiliau.Gorchymyn(mewnbwn, 4, hyd_VALUE, 0);
+        else if (Gorchymyn("cat")) Cof_system_ffeiliau.Gorchymyn(mewnbwn, 3, hyd_VALUE, 1);
+        else if (Gorchymyn("rm")) Cof_system_ffeiliau.Gorchymyn(mewnbwn, 2, hyd_VALUE, 2);
         else if (Gorchymyn("java") || Gorchymyn("javac")) {
-            int mesur = 실행관리.Gweithredu_gorchymyn(입력, 0, hyd_VALUE);
+            int mesur = 실행관리.Gweithredu_gorchymyn(mewnbwn, 0, hyd_VALUE);
             SMS_Terfynell.Ysgrifennu("Exit: "); SMS_Terfynell.수쓰기(mesur); SMS_Terfynell.문자(10);
         }
         else if (Gorchymyn("apps")) 실행관리.cofnod_Rhestr();
         else if (Gorchymyn("net")) Rhwydwaith_pentwr.cyflwr_VALUE();
         else if (Gorchymyn("run")) {
-            int mesur = 실행관리.Gweithredu_gorchymyn(입력, 3, hyd_VALUE);
+            int mesur = 실행관리.Gweithredu_gorchymyn(mewnbwn, 3, hyd_VALUE);
             SMS_Terfynell.Ysgrifennu("Exit: "); SMS_Terfynell.수쓰기(mesur); SMS_Terfynell.Ysgrifennu("\n");
         } else if (Gorchymyn("info")) {
             SMS_Terfynell.Ysgrifennu("JKOROS: Java AOT / x86 32-bit / embedded subset JVM / polling kernel\n");
@@ -51,13 +51,13 @@ public final class 명령해석기 {
             int INDEX = 기억공간.dyrannu_Storio();
             SMS_Terfynell.Ysgrifennu("adran_VALUE INDEX: "); SMS_Terfynell.수쓰기(INDEX); SMS_Terfynell.Ysgrifennu("\n");
         } else if (Gorchymyn("free")) {
-            if (hyd_VALUE == 6 && 입력[4] == ' ' && 입력[5] >= '0' && 입력[5] <= '7') {
-                SMS_Terfynell.Ysgrifennu(기억공간.return_mesur(입력[5] - '0') ? "반환됨\n" : "할당되지 않은 adran_VALUE\n");
+            if (hyd_VALUE == 6 && mewnbwn[4] == ' ' && mewnbwn[5] >= '0' && mewnbwn[5] <= '7') {
+                SMS_Terfynell.Ysgrifennu(기억공간.return_mesur(mewnbwn[5] - '0') ? "반환됨\n" : "할당되지 않은 adran_VALUE\n");
             } else SMS_Terfynell.Ysgrifennu("사용법: free 0..7\n");
         } else if (Gorchymyn("echo")) {
-            for (int INDEX = 5; INDEX < hyd_VALUE; INDEX++) SMS_Terfynell.문자(입력[INDEX]);
+            for (int INDEX = 5; INDEX < hyd_VALUE; INDEX++) SMS_Terfynell.문자(mewnbwn[INDEX]);
             SMS_Terfynell.문자(10);
-        } else if (Gorchymyn("clear")) SMS_Terfynell.지우기();
+        } else if (Gorchymyn("clear")) SMS_Terfynell.Dileu();
         else if (Gorchymyn("test")) cnewyllyn.시험();
         else if (Gorchymyn("halt")) {
             SMS_Terfynell.Ysgrifennu("HALTED\n");
@@ -70,7 +70,7 @@ public final class 명령해석기 {
         앞줄복귀 = VALUE == 13;
         if (VALUE == 10 || VALUE == 13) {
             SMS_Terfynell.문자(10);
-            if (Cof_system_ffeiliau.편집중) Cof_system_ffeiliau.편집줄(입력, hyd_VALUE, llinell_gorlif);
+            if (Cof_system_ffeiliau.편집중) Cof_system_ffeiliau.편집줄(mewnbwn, hyd_VALUE, llinell_gorlif);
             else Proses_VALUE_cofnod();
             hyd_VALUE = 0;
             llinell_gorlif = false;
@@ -81,8 +81,8 @@ public final class 명령해석기 {
                 SMS_Terfynell.직렬바이트(8); SMS_Terfynell.직렬바이트(32); SMS_Terfynell.직렬바이트(8);
                 SMS_Terfynell.화면문자(8);
             }
-        } else if (VALUE >= 32 && VALUE < 127 && hyd_VALUE < 입력.length) {
-            입력[hyd_VALUE++] = VALUE;
+        } else if (VALUE >= 32 && VALUE < 127 && hyd_VALUE < mewnbwn.length) {
+            mewnbwn[hyd_VALUE++] = VALUE;
             SMS_Terfynell.문자(VALUE);
         } else if (VALUE >= 32 && VALUE < 127) llinell_gorlif = true;
     }

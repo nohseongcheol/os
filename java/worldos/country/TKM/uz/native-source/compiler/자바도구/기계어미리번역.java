@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java Sinf_VALUE 파일에서 독립 ARM64 커널용 C 원문을 만든다. tashkilotchi JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Tarjima_xato extends RuntimeException {
-        Tarjima_xato(String 설명) { super(설명); }
+        Tarjima_xato(String Taʼrif) { super(Taʼrif); }
     }
     static final class ma_lumotlar_o_quvchi {
         final byte[] ma_lumotlar;
@@ -56,8 +56,8 @@ public final class 기계어미리번역 {
             o_quvchi_VALUE.Oʻqish(4);
             int element_COUNT = o_quvchi_VALUE.두바이트(); 상수종류 = new int[element_COUNT]; konstanta_ma_lumotlar = new Object[element_COUNT];
             for (int 순번 = 1; 순번 < element_COUNT; 순번++) {
-                int 종류 = o_quvchi_VALUE.한바이트(); 상수종류[순번] = 종류;
-                switch (종류) {
+                int jins = o_quvchi_VALUE.한바이트(); 상수종류[순번] = jins;
+                switch (jins) {
                     case 1:
                         int uzunlik_VALUE = o_quvchi_VALUE.두바이트();
                         byte[] belgi_bufer = o_quvchi_VALUE.Oʻqish(uzunlik_VALUE), 길이붙인자료 = new byte[uzunlik_VALUE + 2];
@@ -71,7 +71,7 @@ public final class 기계어미리번역 {
                     case 9: case 10: case 11: case 12: case 18:
                         konstanta_ma_lumotlar[순번] = new int[]{o_quvchi_VALUE.두바이트(), o_quvchi_VALUE.두바이트()}; break;
                     case 15: konstanta_ma_lumotlar[순번] = new int[]{o_quvchi_VALUE.한바이트(), o_quvchi_VALUE.두바이트()}; break;
-                    default: throw new Tarjima_xato("지원하지 않는 konstanta_VALUE 종류: " + 종류);
+                    default: throw new Tarjima_xato("지원하지 않는 konstanta_VALUE jins: " + jins);
                 }
             }
             o_quvchi_VALUE.두바이트(); Nomi = Sinf_nom(o_quvchi_VALUE.두바이트());
@@ -134,10 +134,10 @@ public final class 기계어미리번역 {
         }
         return o_lchov;
     }
-    static String ramz(String 종류, String... 부분들) {
+    static String ramz(String jins, String... 부분들) {
         try {
             byte[] tasodifiy_ma_lumot_fayl = MessageDigest.getInstance("SHA-256").digest(String.join("\0", 부분들).getBytes(StandardCharsets.UTF_8));
-            StringBuilder Matn = new StringBuilder("j_" + 종류 + "_");
+            StringBuilder Matn = new StringBuilder("j_" + jins + "_");
             for (int 순번 = 0; 순번 < 12; 순번++) Matn.append(String.format(Locale.ROOT, "%02x", tasodifiy_ma_lumot_fayl[순번] & 255));
             return Matn.toString();
         } catch (Exception Xato) { throw new Tarjima_xato(Xato.toString()); }
@@ -155,7 +155,7 @@ public final class 기계어미리번역 {
         기계클래스 = nishon.equals("kernel") ? "yozuv_taxtasi" : "foydalanuvchi";
         for (String satr : Files.readAllLines(resurs_VALUE.resolve("기계함수.tsv"), StandardCharsets.UTF_8)) {
             String[] 부분들 = satr.split("\t", -1);
-            if (부분들.length != 4) throw new Tarjima_xato("기계 FUNCTION_VALUE ma_lumotlar Xato");
+            if (부분들.length != 4) throw new Tarjima_xato("mashina FUNCTION_VALUE ma_lumotlar Xato");
             if (부분들[0].equals(nishon)) 기계함수들.put(부분들[1] + 부분들[2], 부분들[3]);
         }
         for (Path yo_l : yo_l_Ro_yxat) {
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (buyruq_ma_lumotlar.Holati % 4 != 0) buyruq_ma_lumotlar.한바이트();
                 int sukut_bo_yicha_qiymat = buyruq_ma_lumotlar.네바이트(); 출력.add("a = POP();");
                 if (Buyruq == 170) {
-                    int 아래 = buyruq_ma_lumotlar.네바이트(), 위 = buyruq_ma_lumotlar.네바이트(); long element_COUNT = (long)위 - 아래 + 1;
+                    int Pastda = buyruq_ma_lumotlar.네바이트(), Yuqorida = buyruq_ma_lumotlar.네바이트(); long element_COUNT = (long)Yuqorida - Pastda + 1;
                     if (element_COUNT < 1 || element_COUNT > (buyruq_ma_lumotlar.ma_lumotlar.length - buyruq_ma_lumotlar.Holati) / 4) throw new Tarjima_xato("switch klip Xato");
-                    for (long VALUE = 아래; VALUE <= 위; VALUE++) 분기넣기(출력, shox_Ro_yxat, Holati, buyruq_ma_lumotlar.네바이트(), "(int32_t)a == (" + VALUE + ")");
+                    for (long VALUE = Pastda; VALUE <= Yuqorida; VALUE++) 분기넣기(출력, shox_Ro_yxat, Holati, buyruq_ma_lumotlar.네바이트(), "(int32_t)a == (" + VALUE + ")");
                 } else {
                     int element_COUNT = buyruq_ma_lumotlar.네바이트(), old_kamera_ma_lumotlar = 0;
                     if (element_COUNT < 0 || element_COUNT > (buyruq_ma_lumotlar.ma_lumotlar.length - buyruq_ma_lumotlar.Holati) / 8) throw new Tarjima_xato("switch Hajmi Xato");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = 토막식.matcher(manba); StringBuffer o_lchov = new StringBuffer();
         while (찾개.find()) {
-            String Nomi = 찾개.group(), 새이름 = Nomi;
+            String Nomi = 찾개.group(), Yangi_nom = Nomi;
             if (!Nomi.startsWith("//") && !Nomi.startsWith("/*") && !Nomi.startsWith("\"") && !Nomi.startsWith("'") && !공개이름.contains(Nomi)) {
-                새이름 = nom_jadval.getOrDefault(Nomi, Nomi);
-                if (Nomi.matches("a[0-9]+")) 새이름 = "인수" + Nomi.substring(1);
-                if (Nomi.matches("b[0-9]+")) 새이름 = "shox" + Nomi.substring(1);
+                Yangi_nom = nom_jadval.getOrDefault(Nomi, Nomi);
+                if (Nomi.matches("a[0-9]+")) Yangi_nom = "인수" + Nomi.substring(1);
+                if (Nomi.matches("b[0-9]+")) Yangi_nom = "shox" + Nomi.substring(1);
                 if (범용표기) {
                     StringBuilder notatsiya_VALUE = new StringBuilder();
-                    for (char belgi_VALUE : 새이름.toCharArray()) notatsiya_VALUE.append(belgi_VALUE < 128 ? Character.toString(belgi_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)belgi_VALUE));
-                    새이름 = notatsiya_VALUE.toString();
+                    for (char belgi_VALUE : Yangi_nom.toCharArray()) notatsiya_VALUE.append(belgi_VALUE < 128 ? Character.toString(belgi_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)belgi_VALUE));
+                    Yangi_nom = notatsiya_VALUE.toString();
                 }
             }
-            찾개.appendReplacement(o_lchov, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(o_lchov, Matcher.quoteReplacement(Yangi_nom));
         }
         찾개.appendTail(o_lchov); return o_lchov.toString();
     }
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (Buyruq == 170 || Buyruq == 171) {
                 while (buyruq_ma_lumotlar.Holati % 4 != 0) buyruq_ma_lumotlar.한바이트();
                 int sukut_bo_yicha_qiymat = Holati + buyruq_ma_lumotlar.네바이트(); shox_Ro_yxat.add(sukut_bo_yicha_qiymat); satr.add("popl %eax");
-                int element_COUNT, 아래 = 0;
-                if (Buyruq == 170) { 아래 = buyruq_ma_lumotlar.네바이트(); int 위 = buyruq_ma_lumotlar.네바이트(); long uzunlik_VALUE = (long)위 - 아래 + 1; if (uzunlik_VALUE < 1 || uzunlik_VALUE > (buyruq_ma_lumotlar.ma_lumotlar.length - buyruq_ma_lumotlar.Holati) / 4) throw new Tarjima_xato("switch klip Xato"); element_COUNT = (int)uzunlik_VALUE; }
+                int element_COUNT, Pastda = 0;
+                if (Buyruq == 170) { Pastda = buyruq_ma_lumotlar.네바이트(); int Yuqorida = buyruq_ma_lumotlar.네바이트(); long uzunlik_VALUE = (long)Yuqorida - Pastda + 1; if (uzunlik_VALUE < 1 || uzunlik_VALUE > (buyruq_ma_lumotlar.ma_lumotlar.length - buyruq_ma_lumotlar.Holati) / 4) throw new Tarjima_xato("switch klip Xato"); element_COUNT = (int)uzunlik_VALUE; }
                 else { element_COUNT = buyruq_ma_lumotlar.네바이트(); if (element_COUNT < 0 || element_COUNT > (buyruq_ma_lumotlar.ma_lumotlar.length - buyruq_ma_lumotlar.Holati) / 8) throw new Tarjima_xato("switch Hajmi Xato"); }
                 for (int 순번 = 0; 순번 < element_COUNT; 순번++) {
-                    int VALUE = Buyruq == 170 ? 아래 + 순번 : buyruq_ma_lumotlar.네바이트(), ko_chirish_joyi_VALUE = Holati + buyruq_ma_lumotlar.네바이트(); shox_Ro_yxat.add(ko_chirish_joyi_VALUE);
+                    int VALUE = Buyruq == 170 ? Pastda + 순번 : buyruq_ma_lumotlar.네바이트(), ko_chirish_joyi_VALUE = Holati + buyruq_ma_lumotlar.네바이트(); shox_Ro_yxat.add(ko_chirish_joyi_VALUE);
                     Collections.addAll(satr,"cmpl $" + VALUE + ", %eax","je " + 표식 + "_b" + ko_chirish_joyi_VALUE);
                 }
                 satr.add("jmp " + 표식 + "_b" + sukut_bo_yicha_qiymat);
@@ -508,10 +508,10 @@ public final class 기계어미리번역 {
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",Sinf_yo_l.toString(),"-sourcepath",Sinf_yo_l.toString(),"-d",Sinf_yo_l.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int manba_COUNT = 0;
-            for (Path 입력 : 입력들) {
-                if (출력.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new Tarjima_xato("출력 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); manba_COUNT++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path Kiritish : 입력들) {
+                if (출력.toAbsolutePath().normalize().equals(Kiritish.toAbsolutePath().normalize())) throw new Tarjima_xato("출력 파일과 입력이 같음");
+                if (Kiritish.toString().endsWith(".java")) { 자바명령.add(Kiritish.toString()); manba_COUNT++; }
+                else if (Kiritish.toString().endsWith(".class")) 바이트코드.add(Kiritish);
                 else throw new Tarjima_xato(".java 또는 .class만 madad_VALUE");
             }
             if (manba_COUNT > 0) bajarmoq_vosita(자바명령);
@@ -535,9 +535,9 @@ public final class 기계어미리번역 {
             Files.writeString(Paths.get(출력 + ".s"),조립,StandardCharsets.UTF_8);
             List<String> ramz_ma_lumotlar = new ArrayList<>(), boshlang_ich_ma_lumotlar = new ArrayList<>();
             for (uslub_Ma_lumotnomalar Ma_lumotnomalar : CONVERT_VALUE.함수들.keySet()) ramz_ma_lumotlar.add(ma_lumotlar_satr(ramz("method",Ma_lumotnomalar.부분들())) + ":" + ma_lumotlar_satr(Ma_lumotnomalar.egasi_VALUE + "." + Ma_lumotnomalar.Nomi + Ma_lumotnomalar.서술));
-            for (Path 입력 : 입력들) {
-                byte[] tasodifiy_ma_lumot_fayl = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder Matn = new StringBuilder(); for (byte VALUE : tasodifiy_ma_lumot_fayl) Matn.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
-                boshlang_ich_ma_lumotlar.add(ma_lumotlar_satr(입력.toAbsolutePath().toString()) + ":" + ma_lumotlar_satr(Matn.toString()));
+            for (Path Kiritish : 입력들) {
+                byte[] tasodifiy_ma_lumot_fayl = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(Kiritish)); StringBuilder Matn = new StringBuilder(); for (byte VALUE : tasodifiy_ma_lumot_fayl) Matn.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
+                boshlang_ich_ma_lumotlar.add(ma_lumotlar_satr(Kiritish.toAbsolutePath().toString()) + ":" + ma_lumotlar_satr(Matn.toString()));
             }
             Files.writeString(Paths.get(출력 + ".json"),"{\"target\":" + ma_lumotlar_satr(nishon) + ",\"entry\":" + ma_lumotlar_satr(kiritish_nuqta) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",ramz_ma_lumotlar) + "},\"sources\":{" + String.join(",",boshlang_ich_ma_lumotlar) + "}}\n",StandardCharsets.UTF_8);
         } finally {

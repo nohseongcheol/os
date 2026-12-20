@@ -4,12 +4,12 @@ import 한국어.자체.bileag;
 import 한국어.자체.raon_teacsa;
 import 한국어.자체.putan;
 import 한국어.자체.tachartas_ciutha;
-import 한국어.자체.출력;
+import 한국어.자체.às_chur;
 import 한국어.자체.실행할일;
 import 한국어.자체.동작받이;
 import 한국어.자체.동작알림;
 
-/** 자체 커널의 Swing uinneag: gd 입력 → putan → LEUGHMI_eb81d7d9 SMS ath_nuadhaich. */
+/** 자체 커널의 Swing uinneag: gd Innteart → putan → LEUGHMI_eb81d7d9 SMS ath_nuadhaich. */
 public class 창예제 implements 실행할일, 동작받이 {
     private uinneag 인사창;
     private raon_teacsa ainm_raon;
@@ -26,18 +26,18 @@ public class 창예제 implements 실행할일, 동작받이 {
         인사창.cuir_ris_eileamaid(인사말);
         인사창.cuir_ris_eileamaid(new bileag("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.show_uinneag();
-        출력.sgrìobh_loidhne("GUI 예제 Ullaich: 창예제");
+        às_chur.sgrìobh_loidhne("GUI Buill_eisimpleir Ullaich: 창예제");
     }
 
     public void 인사하기() {
         인사횟수++;
         인사말.sgrìobh_SMS("gd, " + ainm_raon.글읽기() + "님! (" + 인사횟수 + ")");
-        출력.sgrìobh_loidhne("GUI 인사: " + 인사말.글읽기());
+        às_chur.sgrìobh_loidhne("GUI 인사: " + 인사말.글읽기());
     }
 
     public void Ruith() { fosgail_uinneag(); }
     public void 동작받기(동작알림 알림) {
-        출력.sgrìobh_loidhne("Gnìomh 알림: " + 알림.àithne_SMS());
+        às_chur.sgrìobh_loidhne("Gnìomh 알림: " + 알림.àithne_SMS());
         인사하기();
     }
     public static void ruith() {

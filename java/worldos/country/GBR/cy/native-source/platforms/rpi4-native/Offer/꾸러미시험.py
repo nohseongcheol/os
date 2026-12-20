@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 자체 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 mewnbwn·RAM 되돌림을 자체 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -46,9 +46,9 @@ def gwirio_lletya():
 
 
 def gwag_rhif_porth():
-    with socket.socket() as 소켓:
-        소켓.bind(('127.0.0.1', 0))
-        return 소켓.getsockname()[1]
+    with socket.socket() as Soced:
+        Soced.bind(('127.0.0.1', 0))
+        return Soced.getsockname()[1]
 
 
 def Gweithredu_2():
@@ -62,14 +62,14 @@ def Gweithredu_2():
     mesur_llwybr.mkdir(parents=True, exist_ok=True)
     Storio_llwybr = mesur_llwybr/'cache'
     Storio_llwybr.mkdir(exist_ok=True)
-    # go_iawn_data PyPI 배포 Ffeil. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
+    # go_iawn_data PyPI Dosbarthiad Ffeil. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
     꾸러미저장소(prosiect_gwraidd/'build/pip-cache').Paratoi('micropython-bisect==3.3.3')
     for cynffon_VALUE in ('.archive', '.json'):
         shutil.copyfile(str(prosiect_gwraidd/'build/pip-cache'/('micropython-bisect==3.3.3'+cynffon_VALUE)), str(Storio_llwybr/('micropython-bisect==3.3.3'+cynffon_VALUE)))
     실물기록 = json.loads((Storio_llwybr/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Enw, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import adio\n', '검증꾸러미/계산.py': 'def adio(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'VALUE=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         data = 시험휠(Enw, 파일들)
@@ -120,7 +120,7 @@ def Gweithredu_2():
         Gweithredu_gorchymyn('python -m pip list', 'micropython-bisect 3.3.3')
         Gweithredu_gorchymyn('pip install micropython-bisect==3.3.3 --port '+str(rhif_porth), '이미 설치됨:')
         Gweithredu_gorchymyn('pip install jkoros-fixture==1.0 --port '+str(rhif_porth), 'gosod_VALUE 완료: jkoros-fixture')
-        Gweithredu_gorchymyn('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        Gweithredu_gorchymyn('python -c \'from 검증꾸러미 import adio; print(adio(20,22))\'', '\n42\n')
         Gweithredu_gorchymyn('pip install jkoros-syntax==1.0 --port '+str(rhif_porth), 'bwndel Gwall:', 1)
         Gweithredu_gorchymyn('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 Gwall 보존")\'', '구문 Gwall 보존')
         Upload_Ffeil('공간시험.py', (prosiect_gwraidd/'시험/PYTHON/꾸러미공간시험.py').read_bytes())

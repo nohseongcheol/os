@@ -14,10 +14,10 @@ import java.io.*;
 import javax.swing.*;
 public class opprinnelig_bygg_test {
     public static void main(String[] Argumenter) throws Exception {
-        Path 문서 = Files.createTempFile("한글-", ".txt");
-        Files.writeString(문서, "안녕하세요 😀", StandardCharsets.UTF_8);
-        if (!Files.readString(문서).equals("안녕하세요 😀")) throw new AssertionError("file");
-        Files.delete(문서);
+        Path dokumentasjon = Files.createTempFile("한글-", ".txt");
+        Files.writeString(dokumentasjon, "안녕하세요 😀", StandardCharsets.UTF_8);
+        if (!Files.readString(dokumentasjon).equals("안녕하세요 😀")) throw new AssertionError("file");
+        Files.delete(dokumentasjon);
         long nummer = 0x123456789abcdef0L;
         if (Long.reverseBytes(Long.reverseBytes(nummer)) != nummer || Math.sqrt(81.0) != 9.0)
             throw new AssertionError("numeric");

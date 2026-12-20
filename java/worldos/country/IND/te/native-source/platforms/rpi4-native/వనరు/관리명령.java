@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (సూచీ==10) return "poweroff";
         return "help";
     }
-    static String 설명(int సూచీ) {
+    static String వివరణ(int సూచీ) {
         if (సూచీ==0) return "IPv4 settings: address, netmask, gateway";
         if (సూచీ==1) return "IPv4 interface and route tools";
         if (సూచీ==2) return "ICMP echo and round-trip time";

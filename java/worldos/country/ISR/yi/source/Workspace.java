@@ -18,13 +18,13 @@ public final class Workspace {
     private final JTextField path = new JTextField("source.java", 26);
     private final JTextField נאָמען = new JTextField("source", 15);
     private final JTextField arguments = new JTextField(25);
-    private final Properties messages = new Properties();
+    private final Properties סיסטעם_מעלדונגען = new Properties();
     private final Path directory = Paths.get(System.getProperty("user.home"), "workspace");
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private volatile Process process;
 
-    private String label(String key) {
-        return messages.getProperty(key, key);
+    private String עטיקעט(String key) {
+        return סיסטעם_מעלדונגען.getProperty(key, key);
     }
 
     private void append(String טעקסט) {
@@ -35,11 +35,11 @@ public final class Workspace {
     }
 
     private void טעות(Exception exception) {
-        append(label("error") + ": " + exception.toString() + "\n");
+        append(עטיקעט("error") + ": " + exception.toString() + "\n");
     }
 
     private void button(JPanel panel, String key, Runnable action) {
-        JButton button = new JButton(label(key));
+        JButton button = new JButton(עטיקעט(key));
         button.addActionListener(event -> action.run());
         panel.add(button);
     }
@@ -56,7 +56,7 @@ public final class Workspace {
             Path טעקע = directory.resolve(path.getText()).normalize();
             Files.createDirectories(טעקע.getParent());
             Files.writeString(טעקע, source.getText(), StandardCharsets.UTF_8);
-            append(label("save") + ": " + טעקע + "\n");
+            append(עטיקעט("save") + ": " + טעקע + "\n");
             return true;
         } catch (Exception exception) { טעות(exception); return false; }
     }
@@ -69,7 +69,7 @@ public final class Workspace {
         }
         int result = process.waitFor();
         process = null;
-        append(label("result") + ": " + result + "\n");
+        append(עטיקעט("result") + ": " + result + "\n");
         return result;
     }
 
@@ -110,7 +110,7 @@ public final class Workspace {
         catch (Exception exception) { טעות(exception); }
     }
 
-    private void choose() {
+    private void קלויבט_א_טעקע() {
         JFileChooser chooser = new JFileChooser(directory.toFile());
         if (chooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION) {
             path.setText(chooser.getSelectedFile().getAbsolutePath());
@@ -120,10 +120,10 @@ public final class Workspace {
 
     private void initialize() {
         try (Reader reader = new InputStreamReader(Workspace.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
-            messages.load(reader);
+            סיסטעם_מעלדונגען.load(reader);
             Files.createDirectories(directory);
         } catch (Exception exception) { throw new IllegalStateException(exception); }
-        window.setTitle(label("workspace") + " · WorldOS " + label("identity"));
+        window.setTitle(עטיקעט("workspace") + " · WorldOS " + עטיקעט("identity"));
         window.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
         window.addWindowListener(new WindowAdapter() {
             @Override public void windowClosed(WindowEvent event) {
@@ -136,25 +136,25 @@ public final class Workspace {
         output.setEditable(false);
         JPanel panel = new JPanel(new GridLayout(0, 1));
         JPanel טעקע = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        טעקע.add(new JLabel(label("file"))); טעקע.add(path);
+        טעקע.add(new JLabel(עטיקעט("file"))); טעקע.add(path);
         panel.add(טעקע);
-        JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        button(toolbar, "open", () -> choose());
-        button(toolbar, "save", () -> היט_אױף());
-        button(toolbar, "compile", () -> compile(false));
-        button(toolbar, "run", () -> compile(true));
-        button(toolbar, "stop", () -> ענדיק());
-        button(toolbar, "terminal", () -> terminal());
-        panel.add(toolbar);
-        JPanel settings = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        settings.add(new JLabel(label("class"))); settings.add(נאָמען);
-        settings.add(new JLabel(label("arguments"))); settings.add(arguments);
-        panel.add(settings);
+        JPanel רעדאקטירונג_געצייג_פאס = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        button(רעדאקטירונג_געצייג_פאס, "open", () -> קלויבט_א_טעקע());
+        button(רעדאקטירונג_געצייג_פאס, "save", () -> היט_אױף());
+        button(רעדאקטירונג_געצייג_פאס, "compile", () -> compile(false));
+        button(רעדאקטירונג_געצייג_פאס, "run", () -> compile(true));
+        button(רעדאקטירונג_געצייג_פאס, "stop", () -> ענדיק());
+        button(רעדאקטירונג_געצייג_פאס, "terminal", () -> terminal());
+        panel.add(רעדאקטירונג_געצייג_פאס);
+        JPanel איינשטעלונגען = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        איינשטעלונגען.add(new JLabel(עטיקעט("class"))); איינשטעלונגען.add(נאָמען);
+        איינשטעלונגען.add(new JLabel(עטיקעט("arguments"))); איינשטעלונגען.add(arguments);
+        panel.add(איינשטעלונגען);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(source), new JScrollPane(output));
         split.setResizeWeight(0.72);
         window.add(panel, BorderLayout.NORTH);
         window.add(split, BorderLayout.CENTER);
-        panel.applyComponentOrientation(ComponentOrientation.getOrientation(Locale.forLanguageTag(label("locale"))));
+        panel.applyComponentOrientation(ComponentOrientation.getOrientation(Locale.forLanguageTag(עטיקעט("locale"))));
         split.applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         source.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
@@ -166,7 +166,7 @@ public final class Workspace {
         load();
         split.setDividerLocation(0.72);
         append("OpenJDK " + System.getProperty("java.version") + " · " + System.getProperty("os.name") + "\n");
-        append(label("help") + "\n");
+        append(עטיקעט("help") + "\n");
     }
 
     public static void main(String[] arguments) {

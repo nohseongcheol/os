@@ -5,31 +5,31 @@
 static int koòdu_nzi_mmehìè;
 int *pk_errno_location(void) { return &koòdu_nzi_mmehìè; }
 static intptr_t 결과검사(intptr_t 결과) { if (결과 < 0) { koòdu_nzi_mmehìè = -결과; return -1; } return 결과; }
-int pk_open(const char *path, int flags, ...) { return 결과검사(사용자호출(3, (uintptr_t)path, flags, 0, 0, 0, 0)); }
+int pk_open(const char *ụzọ_ozi, int mepee_Mwube, ...) { return 결과검사(사용자호출(3, (uintptr_t)ụzọ_ozi, mepee_Mwube, 0, 0, 0, 0)); }
 입출력결과형 pk_read(int fd, void *p, size_t n) { return 결과검사(사용자호출(2, fd, (uintptr_t)p, n, 0, 0, 0)); }
 입출력결과형 pk_write(int fd, const void *p, size_t n) { return 결과검사(사용자호출(1, fd, (uintptr_t)p, n, 0, 0, 0)); }
 int pk_close(int fd) { return 결과검사(사용자호출(4, fd, 0, 0, 0, 0, 0)); }
-ọbọakwụkwọ_Nnokwata_pinye pk_lseek(int fd, ọbọakwụkwọ_Nnokwata_pinye offset, int origin) { return 결과검사(사용자호출(5, fd, offset, origin, 0, 0, 0)); }
-int pk_unlink(const char *path) { return 결과검사(사용자호출(11, (uintptr_t)path, 0, 0, 0, 0, 0)); }
-int pk_ftruncate(int fd, ọbọakwụkwọ_Nnokwata_pinye size) { return 결과검사(사용자호출(10, fd, size, 0, 0, 0, 0)); }
+ọbọakwụkwọ_Nnokwata_pinye pk_lseek(int fd, ọbọakwụkwọ_Nnokwata_pinye Nnokwata_valuu, int origin) { return 결과검사(사용자호출(5, fd, Nnokwata_valuu, origin, 0, 0, 0)); }
+int pk_unlink(const char *ụzọ_ozi) { return 결과검사(사용자호출(11, (uintptr_t)ụzọ_ozi, 0, 0, 0, 0, 0)); }
+int pk_ftruncate(int fd, ọbọakwụkwọ_Nnokwata_pinye Ụhara) { return 결과검사(사용자호출(10, fd, Ụhara, 0, 0, 0, 0)); }
 int pk_fsync(int fd) { return 결과검사(사용자호출(12, fd, 0, 0, 0, 0, 0)); }
 int pk_size(int fd) { return 결과검사(사용자호출(9, fd, 0, 0, 0, 0, 0)); }
-int pk_socket(int domain, int type, int protocol) { return 결과검사(사용자호출(32, domain, type, protocol, 0, 0, 0)); }
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return 결과검사(사용자호출(33, fd, (uintptr_t)address, length, 0, 0, 0));
+int pk_socket(int àdreèsì_Ezinụlọ, int type, int dògharịa_iwùùsòrò) { return 결과검사(사용자호출(32, àdreèsì_Ezinụlọ, type, dògharịa_iwùùsòrò, 0, 0, 0)); }
+int pk_bind(int fd, const struct pk_sockaddr *àdreèsì, pk_socklen_t ogologo_valuu) {
+    return 결과검사(사용자호출(33, fd, (uintptr_t)àdreèsì, ogologo_valuu, 0, 0, 0));
 }
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return 결과검사(사용자호출(34, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, length));
+intptr_t pk_sendto(int fd, const void *datà, size_t count, int Mwube, const struct pk_sockaddr *àdreèsì, pk_socklen_t ogologo_valuu) {
+    return 결과검사(사용자호출(34, fd, (uintptr_t)datà, count, Mwube, (uintptr_t)àdreèsì, ogologo_valuu));
 }
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return 결과검사(사용자호출(35, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, (uintptr_t)length));
+intptr_t pk_recvfrom(int fd, void *datà, size_t count, int Mwube, struct pk_sockaddr *àdreèsì, pk_socklen_t *ogologo_valuu) {
+    return 결과검사(사용자호출(35, fd, (uintptr_t)datà, count, Mwube, (uintptr_t)àdreèsì, (uintptr_t)ogologo_valuu));
 }
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return 결과검사(사용자호출(36, fd, (uintptr_t)address, (uintptr_t)length, 0, 0, 0));
+int pk_getsockname(int fd, struct pk_sockaddr *àdreèsì, pk_socklen_t *ogologo_valuu) {
+    return 결과검사(사용자호출(36, fd, (uintptr_t)àdreèsì, (uintptr_t)ogologo_valuu, 0, 0, 0));
 }
-int pk_connect(int fd,const struct pk_sockaddr *address,pk_socklen_t length){return 결과검사(사용자호출(37,fd,(uintptr_t)address,length,0,0,0));}
+int pk_connect(int fd,const struct pk_sockaddr *àdreèsì,pk_socklen_t ogologo_valuu){return 결과검사(사용자호출(37,fd,(uintptr_t)àdreèsì,ogologo_valuu,0,0,0));}
 int pk_listen(int fd,int backlog){return 결과검사(사용자호출(38,fd,backlog,0,0,0,0));}
-int pk_accept(int fd,struct pk_sockaddr *address,pk_socklen_t *length){return 결과검사(사용자호출(39,fd,(uintptr_t)address,(uintptr_t)length,0,0,0));}
+int pk_accept(int fd,struct pk_sockaddr *àdreèsì,pk_socklen_t *ogologo_valuu){return 결과검사(사용자호출(39,fd,(uintptr_t)àdreèsì,(uintptr_t)ogologo_valuu,0,0,0));}
 
 /* 한국어 공개 함수의 ǹdịnezie_datà EL0 구현. 구조체는 SVC에서 ṅomie_valuu·검증한다. */
 int 통신종단점만들기(int àdreèsì_Ezinụlọ,int 통신방식,int dògharịa_iwùùsòrò) {

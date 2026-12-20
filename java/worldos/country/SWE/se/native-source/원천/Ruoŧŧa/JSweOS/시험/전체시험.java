@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import Ruoŧŧa.JSweOS.기억공간.기억공간관리자;
 import Ruoŧŧa.JSweOS.기억공간.쪽관리자;
-import Ruoŧŧa.JSweOS.입력.입력사건;
+import Ruoŧŧa.JSweOS.biebman.입력사건;
 import Ruoŧŧa.JSweOS.작업.과정;
 import Ruoŧŧa.JSweOS.체계호출.체계호출;
 import Ruoŧŧa.JSweOS.파일체계.실행파일적재기;
@@ -19,7 +19,7 @@ import Ruoŧŧa.JSweOS.통신망.통신망도구;
 import Ruoŧŧa.JSweOS.통신망.통신망계층;
 import Ruoŧŧa.JSweOS.장치.시계;
 import Ruoŧŧa.JSweOS.서술자.작업상태구역;
-import Ruoŧŧa.JSweOS.화면.문자화면;
+import Ruoŧŧa.JSweOS.šearbma.문자화면;
 import Ruoŧŧa.JSweOS.파일체계.기본분할영역표;
 
 public final class 전체시험 {
@@ -69,16 +69,16 @@ public final class 전체시험 {
     }
 
     private static void 파일과과정시험(핵심 커널) {
-        byte[] 내용 = "안녕하세요".getBytes(StandardCharsets.UTF_8);
-        커널.파일체계().파일추가("시험", 내용);
+        byte[] sisdoallu = "안녕하세요".getBytes(StandardCharsets.UTF_8);
+        커널.파일체계().파일추가("시험", sisdoallu);
         과정 부모 = 커널.첫과정();
         체계호출 호출 = 커널.체계호출();
         int 서술자 = 호출.Raba(부모, "/시험", 체계호출.읽기만);
         확인(서술자 >= 3, "Fiila Raba");
 
-        byte[] 받을곳 = new byte[내용.length];
-        확인(호출.Loga(부모, 서술자, 받을곳, 받을곳.length) == 내용.length, "Fiila Loga");
-        확인(Arrays.equals(내용, 받을곳), "Fiila 내용");
+        byte[] 받을곳 = new byte[sisdoallu.length];
+        확인(호출.Loga(부모, 서술자, 받을곳, 받을곳.length) == sisdoallu.length, "Fiila Loga");
+        확인(Arrays.equals(sisdoallu, 받을곳), "Fiila sisdoallu");
         확인(호출.위치옮기기(부모, 서술자, 0, 체계호출.찾기시작) == 0, "Fiila 위치 이동");
 
         int 복제서술자 = 호출.서술자복제(부모, 서술자);
@@ -99,7 +99,7 @@ public final class 전체시험 {
         확인(호출.사용자식별자() == 0 && 호출.무리식별자() == 0, "사용자와 무리 식별자");
         확인("/".equals(호출.현재작업목록(2)) && 호출.작업목록바꾸기("/") == 0, "현재 작업 목록");
         확인(호출.단말인가(부모, 1), "표준 출력 단말");
-        확인("JSweOS".equals(호출.체계정보().체계이름()), "체계 정보");
+        확인("JSweOS".equals(호출.체계정보().체계이름()), "체계 informašuvdna");
     }
 
     private static void 실행파일시험(핵심 커널) {
@@ -123,10 +123,10 @@ public final class 전체시험 {
         확인(영상.시작주소() == 0x04001000, "ELF 시작 주소");
         확인(영상.구역들().size() == 1 && 영상.구역들().get(0).종류() == 8, "ELF 빈 자료 구역");
         int 서술자 = 커널.체계호출().Raba(커널.첫과정(), "시험", 체계호출.읽기만);
-        확인(커널.체계호출().파일제어(커널.첫과정(), 서술자, 2, 1) == 0, "실행 시 Gidde 설정");
-        확인(커널.체계호출().실행(커널.첫과정(), 자료, new String[] {"시험", "값"}, new String[] {"언어=한국어"}) == 0, "ELF 실행 영상 적재");
+        확인(커널.체계호출().파일제어(커널.첫과정(), 서술자, 2, 1) == 0, "실행 시 Gidde Ásahusat");
+        확인(커널.체계호출().실행(커널.첫과정(), 자료, new String[] {"시험", "값"}, new String[] {"Giella=한국어"}) == 0, "ELF 실행 영상 적재");
         확인(커널.첫과정().실행시작주소() == 0x04001000, "실행 시작 주소 반영");
-        확인(커널.첫과정().실행인자().length == 2 && 커널.첫과정().환경값().length == 1, "실행 인자와 환경");
+        확인(커널.첫과정().실행인자().length == 2 && 커널.첫과정().환경값().length == 1, "실행 인자와 luondu");
         확인(!커널.첫과정().파일서술자().열려있음(서술자), "실행 시 서술자 Gidde");
         확인(커널.쪽관리().바이트읽기(커널.첫과정().주소공간(), 0x04002000) == 0, "빈 자료 구역 영 초기화");
     }
@@ -193,7 +193,7 @@ public final class 전체시험 {
 
         통신망계층 계층 = new 통신망계층();
         int[] 받은수 = new int[1];
-        계층.사용자자료단위등록(7, (자료, 시작, 길이) -> 받은수[0]++);
+        계층.사용자자료단위등록(7, (자료, 시작, guhkkodat) -> 받은수[0]++);
         byte[] 틀 = new byte[14 + 20 + 8];
         틀[12] = 0x08;
         틀[13] = 0x00;
@@ -207,9 +207,9 @@ public final class 전체시험 {
     }
 
     private static void 화면과시계시험() {
-        문자화면 화면 = new 문자화면();
-        화면.출력("가나\n다");
-        확인(화면.문자(0, 0) == '가' && 화면.문자(0, 1) == '다', "문자 화면 출력");
+        문자화면 šearbma = new 문자화면();
+        šearbma.출력("가나\n다");
+        확인(šearbma.čálamearka(0, 0) == '가' && šearbma.čálamearka(0, 1) == '다', "čálamearka šearbma 출력");
         시계 시계 = new 시계(100);
         for (int 번호 = 0; 번호 < 10; 번호++) {
             시계.틱();
@@ -217,16 +217,16 @@ public final class 전체시험 {
         확인(시계.지난밀리초() == 100, "시계 틱 변환");
     }
 
-    private static void 정수쓰기(byte[] 자료, int 위치, int 값) {
-        자료[위치] = (byte) 값;
-        자료[위치 + 1] = (byte) (값 >>> 8);
-        자료[위치 + 2] = (byte) (값 >>> 16);
-        자료[위치 + 3] = (byte) (값 >>> 24);
+    private static void 정수쓰기(byte[] 자료, int 위치, int Árvu) {
+        자료[위치] = (byte) Árvu;
+        자료[위치 + 1] = (byte) (Árvu >>> 8);
+        자료[위치 + 2] = (byte) (Árvu >>> 16);
+        자료[위치 + 3] = (byte) (Árvu >>> 24);
     }
 
-    private static void 짧은정수쓰기(byte[] 자료, int 위치, int 값) {
-        자료[위치] = (byte) 값;
-        자료[위치 + 1] = (byte) (값 >>> 8);
+    private static void 짧은정수쓰기(byte[] 자료, int 위치, int Árvu) {
+        자료[위치] = (byte) Árvu;
+        자료[위치 + 1] = (byte) (Árvu >>> 8);
     }
 
     private static void 확인(boolean 조건, String Namma) {

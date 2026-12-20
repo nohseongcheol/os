@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_mot	functional-proposal
+test_언어	test_Idioma	functional-proposal
 가닥	fil_VALOR	functional-proposal
 가닥객체	fil_objecte	functional-proposal
 가닥대상	fil_objectiu	functional-proposal
@@ -20,13 +22,16 @@ original	localized	status
 가상주소	virtual_ADREÇA	functional-proposal
 가상표시장치	virtual_mostrar	functional-proposal
 가상호출	virtual_CRIDA	functional-proposal
+가운데	mig	functional-proposal
 가져오기	PREN_VALOR	functional-proposal
 가지	branca_VALOR	functional-proposal
+간격	Espaiament	functional-proposal
 감시	monitor_VALOR	functional-proposal
 감시경로	monitor_camí	functional-proposal
 값	VALOR	functional-proposal
 값269	VALOR_269	functional-proposal
 값길이	VALOR_durada	functional-proposal
+개발	desenvolupament	functional-proposal
 개수	element_COMPT	functional-proposal
 개인설정	configuració_personal	functional-proposal
 개인쪽	Privat_pàgina	functional-proposal
@@ -36,6 +41,7 @@ original	localized	status
 객체	objecte_VALOR	functional-proposal
 객체참조	objecte_Referència	functional-proposal
 갱신	actualitzar	functional-proposal
+거리	distància	functional-proposal
 거부	rebutjar_VALOR	functional-proposal
 거짓	FALS_VALOR	functional-proposal
 검사수	xec_COMPT	functional-proposal
@@ -57,6 +63,7 @@ original	localized	status
 결과자료	mesura_dades	functional-proposal
 겹	superposició_VALOR	functional-proposal
 겹찾기	BUSCA_dupl	functional-proposal
+경계	frontera	functional-proposal
 경로	Camí	functional-proposal
 경로검사	xec_camí	functional-proposal
 경로길이	camí_durada	functional-proposal
@@ -70,6 +77,8 @@ original	localized	status
 경로인수	camí_arg	functional-proposal
 경로읽기	tancar_camí	functional-proposal
 경로확인	validar_camí	functional-proposal
+계산	càlcul	functional-proposal
+계속	Continua	functional-proposal
 계승	factorial	functional-proposal
 계층	capa_VALOR	functional-proposal
 고객	client_VALOR	functional-proposal
@@ -109,6 +118,7 @@ original	localized	status
 구역크기	secció_canviar_la_mida	functional-proposal
 구역표위치	secció_taula_càrrec	functional-proposal
 구역항목크기	secció_introducció_canviar_la_mida	functional-proposal
+구현	implementació	functional-proposal
 구획	segment_VALOR	functional-proposal
 구획파일	partició_arxiu	functional-proposal
 권한	permís_VALOR	functional-proposal
@@ -136,6 +146,7 @@ original	localized	status
 글바이트	SMS_byte	functional-proposal
 글보내기	enviar_un_SMS	functional-proposal
 글상자	àrea_d_entrada_de_text	functional-proposal
+글쇠	tecla	functional-proposal
 글쇠기호	Clau_símbol	functional-proposal
 글쇠넣기	font_Clau	functional-proposal
 글쇠누르기	prémer_Clau	functional-proposal
@@ -206,6 +217,8 @@ original	localized	status
 길이주소	durada_ADREÇA	functional-proposal
 길이포인터	durada_punter	functional-proposal
 깃발	marcar_VALOR_58846146	functional-proposal
+깊이	Profunditat	functional-proposal
+까닭	causa	functional-proposal
 꺼내기	POP_VALOR	functional-proposal
 꼬리표들	Etiquetes_Llista	functional-proposal
 꾸러미	paquet	functional-proposal
@@ -227,7 +240,11 @@ original	localized	status
 끝점	finalitzar_p	functional-proposal
 끝주소	finalitzar_ADREÇA	functional-proposal
 끼워넣기	inserir	functional-proposal
+나누기	signe_de_dividir	functional-proposal
 나눔	divisió_mesura	functional-proposal
+나눗셈	divisió	functional-proposal
+나라	país	functional-proposal
+나중에	Després	functional-proposal
 내려받기	baixar	functional-proposal
 내부값	local	functional-proposal
 내부경로	intern_camí	functional-proposal
@@ -235,14 +252,18 @@ original	localized	status
 내용길이	contingut_durada	functional-proposal
 내용시작	contingut_Inici	functional-proposal
 내용자료	càrrega_dades	functional-proposal
+너비	amplada	functional-proposal
 넘침	sobreeiximent_VALOR	functional-proposal
 넘침여부	sobreeiximent	functional-proposal
 네바이트	tancar_ENTER	functional-proposal
 네트워크예제	ExempleXarxa	functional-proposal
+넷째	quart	functional-proposal
+높이	alçària	functional-proposal
 누르기	clic_botó	functional-proposal
 누름	prémer_VALOR	functional-proposal
 다리	pont_VALOR	functional-proposal
 다리형	pont_TIPUS	functional-proposal
+다섯째	cinquè	functional-proposal
 다시	tornar_ho_a_provar_VALOR	functional-proposal
 다음	Següent_element	functional-proposal
 다음가닥	Següent_fil	functional-proposal
@@ -259,6 +280,7 @@ original	localized	status
 다음확인	verificar_Següent_element	functional-proposal
 단계	fase_VALOR	functional-proposal
 단계수	fase_COMPT	functional-proposal
+단말	terminal	functional-proposal
 단말인가	tecnologies_de_la_informació_Terminal	functional-proposal
 단어	Word_VALOR	functional-proposal
 단어값	Word_dades	functional-proposal
@@ -280,9 +302,11 @@ original	localized	status
 대화읽기	tancar_interactiu	functional-proposal
 대화허용	Permet_interactiu	functional-proposal
 대화형	interactiu	functional-proposal
+더하기	signe_de_sumar	functional-proposal
 덧붙이기	Annexa_VALOR	functional-proposal
 덧붙임	Annexa_MODA	functional-proposal
 덧붙임여부	Annexa	functional-proposal
+덧셈	addició	functional-proposal
 도구	Eines	functional-proposal
 도구글자	eina_caràcter	functional-proposal
 도구닫기	eina_Tanca	functional-proposal
@@ -319,6 +343,8 @@ original	localized	status
 되돌림자료	desfer_dades	functional-proposal
 되돌림저장	punt_de_control	functional-proposal
 되보내기	eco_resposta	functional-proposal
+둘	dos	functional-proposal
+둘째	segon	functional-proposal
 둘째값	SEGON_VALOR	functional-proposal
 둘째글자	SEGON_caràcter	functional-proposal
 둘째사건	SEGON_incidència	functional-proposal
@@ -327,6 +353,7 @@ original	localized	status
 둘째화면	SEGON_GUI	functional-proposal
 뒤	ENRERE_VALOR	functional-proposal
 뒤길이	ENRERE_VALOR_durada	functional-proposal
+뒤로	Enrere	functional-proposal
 뒤형	ENRERE_VALOR_TIPUS	functional-proposal
 듣기	escoltar_extrem	functional-proposal
 듣는곳	S_està_escoltant_extrem	functional-proposal
@@ -335,9 +362,11 @@ original	localized	status
 들어온연결	Entrant_connexió	functional-proposal
 등록	registrar_se_introducció	functional-proposal
 따옴표	oferta	functional-proposal
+뜻	accepció	functional-proposal
 라이브러리	biblioteca	functional-proposal
 라이선스검토	llicència_revisió	functional-proposal
 로그	LOG_VALOR	functional-proposal
+마감	termini	functional-proposal
 마디	node_VALOR	functional-proposal
 마디이름	node_nom	functional-proposal
 마련	assignar_VALOR	functional-proposal
@@ -374,6 +403,7 @@ original	localized	status
 머리크기	Capçalera_canviar_la_mida	functional-proposal
 멈춤사건	Pausa_incidència	functional-proposal
 메모리	Memòria_dades	functional-proposal
+메서드	mètode	functional-proposal
 멤버자료	membre_dades	functional-proposal
 면적	àrea_VALOR	functional-proposal
 명령	Ordre	functional-proposal
@@ -391,6 +421,7 @@ original	localized	status
 명령줄	línia_d_ordres	functional-proposal
 명령코드	ordre_CODI	functional-proposal
 명령판	ordre_tauler	functional-proposal
+명령해석기	consola	functional-proposal
 명령형	ordre_TIPUS	functional-proposal
 모듈	mòdul_VALOR	functional-proposal
 모드	MODA_VALOR	functional-proposal
@@ -426,6 +457,8 @@ original	localized	status
 묶음끝	Grup_finalitzar	functional-proposal
 묶음도구	Arxiu_eina	functional-proposal
 묶음수	Grup_canviar_la_mida	functional-proposal
+문맥	Context	functional-proposal
+문서	documentació	functional-proposal
 문서관리	document_administrador	functional-proposal
 문자값	codi_de_caràcter	functional-proposal
 문자단말	SMS_Terminal	functional-proposal
@@ -483,6 +516,7 @@ original	localized	status
 받을크기	rebre_canviar_la_mida	functional-proposal
 받음	acceptar_connexió	functional-proposal
 방송	de_difusió_VALOR	functional-proposal
+방향	Direcció	functional-proposal
 배열	MATRIU_VALOR	functional-proposal
 배열길이	MATRIU_durada	functional-proposal
 배열돌려주기	tornar_les_tasques_MATRIU	functional-proposal
@@ -498,6 +532,7 @@ original	localized	status
 배치정책	disseny_norma	functional-proposal
 배치조건	disseny_condició	functional-proposal
 배치참조	disseny_Referència	functional-proposal
+배포	Distribució	functional-proposal
 번역	TRADUEIX_font	functional-proposal
 번역단위	Traducció_lliçó	functional-proposal
 번역오류	Traducció_error	functional-proposal
@@ -510,6 +545,7 @@ original	localized	status
 벡터	vector_VALOR	functional-proposal
 변경	canviar_VALOR	functional-proposal
 변경들	Canvis_Llista	functional-proposal
+변수	Variable	functional-proposal
 변위	DESPLAÇAMENT_VALOR	functional-proposal
 변화량	DELTA_VALOR	functional-proposal
 변환	CONVERT_VALOR	functional-proposal
@@ -592,8 +628,10 @@ original	localized	status
 빌드	generar_sistema	functional-proposal
 빌드경로	generar_camí	functional-proposal
 빌드하기	generar_3bf98865	functional-proposal
+빼기	signe_de_restar	functional-proposal
 뿌리	rel_VALOR	functional-proposal
 뿌리주소	rel_ADREÇA	functional-proposal
+사각형	rectangle	functional-proposal
 사건	Esdeveniment	functional-proposal
 사건들	Esdeveniments_Llista	functional-proposal
 사건목록	incidència_Llista	functional-proposal
@@ -659,7 +697,10 @@ original	localized	status
 상태포트	estat_port	functional-proposal
 상호통신망등록	registrar_se_IP	functional-proposal
 상호통신망받기	rebre_núvol_paquet	functional-proposal
+새라이브러리	Biblioteca_nova	functional-proposal
 새번호	Número_nou	functional-proposal
+새이름	Nom_nou	functional-proposal
+색	color	functional-proposal
 색인	Cerca_INDEX	functional-proposal
 생성	generar	functional-proposal
 서버	servidor_VALOR	functional-proposal
@@ -672,6 +713,7 @@ original	localized	status
 선언허용	Permet_declaració	functional-proposal
 선택	selecció_VALOR	functional-proposal
 선택사항	Opcions	functional-proposal
+설명	Descripció	functional-proposal
 설정	Ajusts	functional-proposal
 설정값	Configuració_VALOR	functional-proposal
 설정경로	Configuració_camí	functional-proposal
@@ -684,9 +726,11 @@ original	localized	status
 설정확인	verificar_Configuració	functional-proposal
 설치	instal_lar_VALOR	functional-proposal
 설치경로	instal_lació_camí	functional-proposal
+성공	succés	functional-proposal
 세로	Vertical_càrrec	functional-proposal
 세로이동	Vertical	functional-proposal
 세로좌표	Y_coordenada	functional-proposal
+셋째	tercer	functional-proposal
 셸	shell	functional-proposal
 셸과터미널	shell_I_Terminal	functional-proposal
 셸대기중	shell_Esperant	functional-proposal
@@ -702,6 +746,8 @@ original	localized	status
 소유	propietari_VALOR	functional-proposal
 소유자	propietari_objecte	functional-proposal
 소유종	propietari	functional-proposal
+소켓	Sòcol	functional-proposal
+속도	celeritat	functional-proposal
 속성	valor_d_atribut	functional-proposal
 속성값	atribut_dades	functional-proposal
 속성건너	ometre_atribut	functional-proposal
@@ -717,6 +763,7 @@ original	localized	status
 수동연결	manual_connexió	functional-proposal
 수동연결준비	Prepara_manual_connexió	functional-proposal
 수들	COMPT_Llista	functional-proposal
+수량	quantitat	functional-proposal
 수문자	dígit_caràcter	functional-proposal
 수신	rebre_VALOR	functional-proposal
 수신대기정하기	conjunt_rebre_TIMEOUT	functional-proposal
@@ -731,6 +778,7 @@ original	localized	status
 수신하기	rebre_correu	functional-proposal
 수신흐름	rebre_flux	functional-proposal
 수용량	memòria_intermèdia_capacitat	functional-proposal
+수정	Modifica	functional-proposal
 순서	comanda_VALOR	functional-proposal
 순서들	comanda_Llista	functional-proposal
 순환	Cicle_VALOR	functional-proposal
@@ -800,6 +848,7 @@ original	localized	status
 쓰기위치	escriure_càrrec	functional-proposal
 씨앗	valor_d_inicialització	functional-proposal
 씨앗상태	proveir_Estat	functional-proposal
+아래	Part_inferior	functional-proposal
 아이피	adreça_IP	functional-proposal
 안내	LLEGIU_ME_eb81d7d9	functional-proposal
 안내문	sol_licitar	functional-proposal
@@ -838,6 +887,7 @@ original	localized	status
 연결끊기	desconnectar	functional-proposal
 연결다리	pont	functional-proposal
 연결닫기	Tanca_connexió	functional-proposal
+연결됨	Connectat	functional-proposal
 연결요청처리	control_connexió_sol_licitud	functional-proposal
 연결장치	connexió_dispositiu	functional-proposal
 연결접속번호	TCP_port	functional-proposal
@@ -869,6 +919,7 @@ original	localized	status
 예외종	excepció_Classe	functional-proposal
 예외참조	excepció_Referència	functional-proposal
 예외처리	control_excepció	functional-proposal
+예제	exemple	functional-proposal
 오류	s_ha_produït_un_error	functional-proposal
 오류값	error_CODI	functional-proposal
 오류번호	número_d_error	functional-proposal
@@ -892,6 +943,7 @@ original	localized	status
 외부접속안내	extern_connexió_guia	functional-proposal
 외부참조	extern_Referència	functional-proposal
 왼	ESQUERRA_VALOR	functional-proposal
+왼쪽	esquerre	functional-proposal
 요구	requisit_VALOR	functional-proposal
 요소	element_VALOR	functional-proposal
 요약	resum_VALOR	functional-proposal
@@ -935,7 +987,9 @@ original	localized	status
 원소형식	component	functional-proposal
 원천	llegat_font	functional-proposal
 원천파일	llegat_font_Fitxers	functional-proposal
+웹	Web	functional-proposal
 웹읽기	tancar_WWW	functional-proposal
+위	Part_superior	functional-proposal
 위쪽기억크기	MAJUSC_Memòria_canviar_la_mida	functional-proposal
 위치	Posició	functional-proposal
 위치값	càrrec_VALOR	functional-proposal
@@ -951,6 +1005,7 @@ original	localized	status
 유형	TIPUS_Categoria	functional-proposal
 유효무리식별자	efectiu_Grup_identificador	functional-proposal
 유효사용자식별자	efectiu_ID_de_l_usuari	functional-proposal
+음수	Negativa	functional-proposal
 응답	resposta	functional-proposal
 응답길이	resposta_durada	functional-proposal
 응답끝점	resposta_extrem	functional-proposal
@@ -986,6 +1041,7 @@ original	localized	status
 이름형식	nom_format	functional-proposal
 이미지	generar_IMATGE	functional-proposal
 이용허락파일	llicència	functional-proposal
+인수	argument	functional-proposal
 인수기억	arg_Memòria	functional-proposal
 인수목록	arg_Llista	functional-proposal
 인수바이트	arg_byte	functional-proposal
@@ -1024,6 +1080,8 @@ original	localized	status
 읽은자료	tancar_dades_VALOR	functional-proposal
 읽을크기	tancar_canviar_la_mida	functional-proposal
 읽음	tancar_mesura	functional-proposal
+입력	Entrada	functional-proposal
+입력줄	Línia_d_entrada	functional-proposal
 입력칸	SMS_camp	functional-proposal
 입력파일	fitxer_d_entrada	functional-proposal
 입출력	E_S	functional-proposal
@@ -1055,6 +1113,7 @@ original	localized	status
 자리	càrrec_INDEX	functional-proposal
 자리값	INDEX_VALOR	functional-proposal
 자릿값	dígit	functional-proposal
+자바	Java	functional-proposal
 자식	nen_VALOR	functional-proposal
 자식공간	nen_espai	functional-proposal
 자식식별자	nen_identificador	functional-proposal
@@ -1135,6 +1194,7 @@ original	localized	status
 접근	accés_introducció	functional-proposal
 접근값	accés_VALOR	functional-proposal
 접근권한	permisos	functional-proposal
+접두	Prefix	functional-proposal
 접면수	interfície_COMPT	functional-proposal
 접속	connexió_e05f319b	functional-proposal
 접속번호	número_de_port	functional-proposal
@@ -1147,6 +1207,7 @@ original	localized	status
 정리	NETEJA_generar	functional-proposal
 정밀도	precisió_VALOR	functional-proposal
 정보	msinfo32_exe	functional-proposal
+정수	nombre_enter	functional-proposal
 정의	Definició_VALOR	functional-proposal
 정적	estàtic_VALOR	functional-proposal
 정적원문	estàtic_font	functional-proposal
@@ -1165,6 +1226,7 @@ original	localized	status
 제어연결	control	functional-proposal
 제어열처리	control_control_SEQÜÈNCIA	functional-proposal
 제이코로스	JFraOS	functional-proposal
+제한	Límit	functional-proposal
 제한시간	límit_de_temps	functional-proposal
 조건	condició	functional-proposal
 조회	cerca_VALOR	functional-proposal
@@ -1203,6 +1265,7 @@ original	localized	status
 주소길이주소	ADREÇA_durada_ADREÇA	functional-proposal
 주소문자	ADREÇA_caràcter	functional-proposal
 주소바이트	ADREÇA_byte	functional-proposal
+주소범위	Rang_d_adreces	functional-proposal
 주소변환제어	ADREÇA_Traducció_control	functional-proposal
 주소설정	conjunt_ADREÇA	functional-proposal
 주소쓰기	escriure_ADREÇA	functional-proposal
@@ -1224,6 +1287,7 @@ original	localized	status
 줄들	línia_Llista	functional-proposal
 줄쓰기	escriure_línia	functional-proposal
 줄편집	línia_Editor	functional-proposal
+중앙처리장치	processador	functional-proposal
 중지	Atura	functional-proposal
 중첩	imbricació_VALOR	functional-proposal
 지금	ARA_VALOR	functional-proposal
@@ -1260,6 +1324,7 @@ original	localized	status
 쪽크기	mida_de_la_pàgina	functional-proposal
 쪽표	pàgina_taula	functional-proposal
 차례	SEQÜÈNCIA_VALOR	functional-proposal
+차이	diferència	functional-proposal
 참	CERT_VALOR	functional-proposal
 참거짓	booleà_VALOR	functional-proposal
 참조	Referència	functional-proposal
@@ -1294,6 +1359,7 @@ original	localized	status
 처리차례	processament_comanda	functional-proposal
 처리한도	pressupost_assignat	functional-proposal
 첨자	subíndex_VALOR	functional-proposal
+첫째	primer	functional-proposal
 체계	sistema_operatiu_VALOR	functional-proposal
 체계도구	sistema_eina	functional-proposal
 체계이름	sistema_nom	functional-proposal
@@ -1306,10 +1372,13 @@ original	localized	status
 총량	total_capacitat	functional-proposal
 총수	total_COMPT	functional-proposal
 최근	recent_VALOR	functional-proposal
+최대	màxim	functional-proposal
+최소	mínim	functional-proposal
 추가	Annexa_introducció	functional-proposal
 추적기록	traça_LOG	functional-proposal
 출력	Sortida	functional-proposal
 출력예제	ExempleSortida	functional-proposal
+출력파일	Fitxer_de_sortida	functional-proposal
 취소	Cancel_la_cirurgia	functional-proposal
 층	capa_INDEX	functional-proposal
 캐시정리	NETEJA_memòria_cau	functional-proposal
@@ -1321,6 +1390,7 @@ original	localized	status
 커널해시	nucli_hash	functional-proposal
 커서	cursor_VALOR	functional-proposal
 컴파일	generar_font	functional-proposal
+컴파일러	compilador	functional-proposal
 코드	CODI_VALOR	functional-proposal
 코드길이	CODI_durada	functional-proposal
 코드크기	CODI_canviar_la_mida	functional-proposal
@@ -1371,6 +1441,7 @@ original	localized	status
 통과수	transmetre_COMPT	functional-proposal
 통로	Canal_introducció	functional-proposal
 통로번호	Canal	functional-proposal
+통신	comunicació	functional-proposal
 통신기억	xarxa_Memòria	functional-proposal
 통신다리	xarxa_pont	functional-proposal
 통신다리항목	xarxa_pont_introducció	functional-proposal
@@ -1398,6 +1469,7 @@ original	localized	status
 통신종단점만들기	Crear_extrem	functional-proposal
 통신주소묶기	enllaçar_ADREÇA	functional-proposal
 통신창구	xarxa_port	functional-proposal
+특수	Especial	functional-proposal
 특수문자	caràcter_especial	functional-proposal
 틀	marc_INDEX	functional-proposal
 틀명령	marc_instrucció	functional-proposal
@@ -1465,6 +1537,7 @@ original	localized	status
 파일흐름호출	arxiu_flux_CRIDA	functional-proposal
 판	versió_VALOR	functional-proposal
 판매자식별자	proveïdor_identificador	functional-proposal
+판번호	Versió	functional-proposal
 판이름	versió_nom	functional-proposal
 패턴	patró_VALOR	functional-proposal
 편집	Editar_VALOR	functional-proposal
@@ -1520,13 +1593,17 @@ original	localized	status
 프로그램머리크기	programa_Capçalera_canviar_la_mida	functional-proposal
 프로그램머리항목크기	programa_Capçalera_introducció_canviar_la_mida	functional-proposal
 프로그램실행	execució_programa	functional-proposal
+플래그	Indicadors	functional-proposal
 필드	camp_VALOR	functional-proposal
 필드수	camp_COMPT	functional-proposal
 필드이름	camp_nom	functional-proposal
+하나	u	functional-proposal
+하드웨어	maquinari	functional-proposal
 한국	França	functional-proposal
 한국어	Català	functional-proposal
 한단계실행	Executa_pas	functional-proposal
 한바이트	tancar_byte	functional-proposal
+한쌍	parella	functional-proposal
 할당	assignar_Emmagatzematge	functional-proposal
 할당마당	assignació_Arena	functional-proposal
 할일	tasca_acció	functional-proposal
@@ -1594,6 +1671,7 @@ original	localized	status
 활성인가	tecnologies_de_la_informació_Actiu	functional-proposal
 활성화	activar	functional-proposal
 회전	rotació_COMPT	functional-proposal
+후보	candidat	functional-proposal
 흐름	flux_VALOR	functional-proposal
 흐름목록	Seqüències	functional-proposal
 흐름쓰기	escriure_flux	functional-proposal

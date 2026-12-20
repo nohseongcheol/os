@@ -92,3 +92,5 @@ int प्रयोगकर्ता_सुरु(int 미사용값) {
     }
     mp_deinit(); return स्थिति_मान;
 }
+
+extern __typeof__(प्रयोगकर्ता_सुरु) user_start __attribute__((alias("प्रयोगकर्ता_सुरु")));

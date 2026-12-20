@@ -2,16 +2,16 @@
 package Tonga.JTonOS.파일체계;
 
 public final class 파일정보 {
-    private final int 크기;
+    private final int Hono_lahi_ʻū_valu;
     private final int 형태;
 
-    public 파일정보(int 크기, int 형태) {
-        this.크기 = 크기;
+    public 파일정보(int Hono_lahi_ʻū_valu, int 형태) {
+        this.Hono_lahi_ʻū_valu = Hono_lahi_ʻū_valu;
         this.형태 = 형태;
     }
 
-    public int 크기() {
-        return 크기;
+    public int Hono_lahi_ʻū_valu() {
+        return Hono_lahi_ʻū_valu;
     }
 
     public int 형태() {

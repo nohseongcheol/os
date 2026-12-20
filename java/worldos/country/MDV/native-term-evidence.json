@@ -38,5 +38,301 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "ކުށް",
+      "파일": "ފައިލު",
+      "도구": "ސާމާނު",
+      "취소": "މަންސޫހު",
+      "둘": "ދޭ",
+      "암호": "ސިއްރުބަސް",
+      "언어": "ބަސް",
+      "이름": "ނަން",
+      "첫째": "އެއްވަނަ",
+      "하나": "އެއް",
+      "규칙": "ގަވާއިދު",
+      "나라": "ރަށް",
+      "셋째": "ތިންވަނަ",
+      "속도": "ބާރު",
+      "수": "އަދަދު",
+      "시간": "ވަގުތު",
+      "현황": "ވަރު",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_ބަސް",
+      "내려받기": "ޑައުންލޯޑު",
+      "닫기": "ލައްޕާ",
+      "도움말": "އެހީ",
+      "설정": "ސެޓިންގް",
+      "저장": "ރައްކާކުރޭ",
+      "크기": "ބޮޑުކުޑަމިން"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "규칙": [
+      "ގަވާއިދު",
+      "wikt-native/Dhivehi",
+      {
+        "entry_language": "Dhivehi",
+        "form": "قاعده",
+        "language": "fa",
+        "relation": "borrowed"
+      }
+    ],
+    "나라": [
+      "ރަށް",
+      "wikt-native/Dhivehi",
+      {
+        "entry_language": "Dhivehi",
+        "form": "𑤧𑤖𑤳",
+        "language": "dv-old",
+        "relation": "inherited"
+      }
+    ],
+    "내려받기": [
+      "ޑައުންލޯޑު",
+      "commonvoice/dv/pages/datasets.ftl#download"
+    ],
+    "닫기": [
+      "ލައްޕާ",
+      "commonvoice/dv/pages/profile/info.ftl#profile-close"
+    ],
+    "도구": [
+      "ސާމާނު",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "އެހީ",
+      "commonvoice/dv/pages/common.ftl#help"
+    ],
+    "둘": [
+      "ދޭ",
+      "wikt/two"
+    ],
+    "설정": [
+      "ސެޓިންގް",
+      "commonvoice/dv/pages/profile/info.ftl#settings"
+    ],
+    "셋째": [
+      "ތިންވަނަ",
+      "plm/28612062/div-000"
+    ],
+    "속도": [
+      "ބާރު",
+      "wikt-native/Dhivehi"
+    ],
+    "수": [
+      "އަދަދު",
+      "plm/37301377/div-000"
+    ],
+    "시간": [
+      "ވަގުތު",
+      "plm/28534963/div-000",
+      {
+        "entry_language_code": "dv",
+        "form": "وَقْت",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "암호": [
+      "ސިއްރުބަސް",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "ބަސް",
+      "wikt/language",
+      {
+        "entry_language": "Dhivehi",
+        "form": "भाषा",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "이름": [
+      "ނަން",
+      "wikt/name",
+      {
+        "entry_language": "Dhivehi",
+        "form": "नामन्",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "ރައްކާކުރޭ",
+      "commonvoice/dv/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "첫째": [
+      "އެއްވަނަ",
+      "wikt/first"
+    ],
+    "크기": [
+      "ބޮޑުކުޑަމިން",
+      "commonvoice/dv/pages/datasets.ftl#size"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "އެއް",
+      "wikt/one",
+      {
+        "entry_language": "Dhivehi",
+        "form": "एक",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "현황": [
+      "ވަރު",
+      "wikt-native/Dhivehi",
+      {
+        "entry_language": "Dhivehi",
+        "form": "वीर्य",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Dhivehi/ގަވާއިދު": {
+      "url": "https://en.wiktionary.org/wiki/%DE%8E%DE%A6%DE%88%DE%A7%DE%87%DE%A8%DE%8B%DE%AA#Dhivehi",
+      "language": "dv"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Dhivehi/ރަށް": {
+      "url": "https://en.wiktionary.org/wiki/%DE%83%DE%A6%DE%81%DE%B0#Dhivehi",
+      "language": "dv"
+    },
+    "commonvoice/dv/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/dv/pages/datasets.ftl"
+    },
+    "commonvoice/dv/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/dv/pages/profile/info.ftl"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/dv/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/dv/pages/common.ftl"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "commonvoice/dv/pages/profile/info.ftl#settings": {
+      "key": "settings",
+      "english": "Settings",
+      "korean": "설정",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/dv/pages/profile/info.ftl"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt-native/Dhivehi/ބާރު": {
+      "url": "https://en.wiktionary.org/wiki/%DE%84%DE%A7%DE%83%DE%AA#Dhivehi",
+      "language": "dv"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/dv/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/dv/pages/profile/info.ftl"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "commonvoice/dv/pages/datasets.ftl#size": {
+      "key": "size",
+      "english": "Size",
+      "korean": "크기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/dv/pages/datasets.ftl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt-native/Dhivehi/ވަރު": {
+      "url": "https://en.wiktionary.org/wiki/%DE%88%DE%A6%DE%83%DE%AA#Dhivehi",
+      "language": "dv"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ބަސް",
+      "subject_role": "단어",
+      "attestation": [
+        "ބަސް",
+        "wikt-native/Dhivehi",
+        {
+          "entry_language": "Dhivehi",
+          "form": "भाषा",
+          "language": "sa",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Dhivehi/ބަސް": {
+          "url": "https://en.wiktionary.org/wiki/%DE%84%DE%A6%DE%90%DE%B0#Dhivehi",
+          "language": "dv"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

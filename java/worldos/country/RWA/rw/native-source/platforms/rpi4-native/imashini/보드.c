@@ -66,7 +66,7 @@ imashini_Ijambo 보드원시글자읽기(void) {
     return agaciro & 255;
 }
 imashini_Ijambo 보드글자읽기(void) {
-    network_poll();
+    통신망살피기();
     static unsigned 꾸러미안쪽,사용량; static unsigned char ipaki_amakurushingiro[6];
     if(터미널대기())return (uint32_t)-4096;
     if(흐름목록){int32_t 문자값=자바셸입력();if(문자값!=-3)return (uint32_t)문자값;}
@@ -105,8 +105,8 @@ int 보드기계주소(unsigned char *aderesi) {
     agasanduku_k_amabaruwa_amakurushingiro[0]=32;agasanduku_k_amabaruwa_amakurushingiro[1]=0;agasanduku_k_amabaruwa_amakurushingiro[2]=0x10003;agasanduku_k_amabaruwa_amakurushingiro[3]=8;agasanduku_k_amabaruwa_amakurushingiro[4]=0;
     agasanduku_k_amabaruwa_amakurushingiro[5]=agasanduku_k_amabaruwa_amakurushingiro[6]=agasanduku_k_amabaruwa_amakurushingiro[7]=0;
     if(!agasanduku_k_amabaruwa()||(agasanduku_k_amabaruwa_amakurushingiro[4]&0x80000000u)==0||(agasanduku_k_amabaruwa_amakurushingiro[4]&0xffff)!=6)return 0;
-    const unsigned char *amakurushingiro=(const unsigned char*)&agasanduku_k_amabaruwa_amakurushingiro[5];unsigned 합=0;
-    for(unsigned 순번=0;순번<6;순번++){aderesi[순번]=amakurushingiro[순번];합|=amakurushingiro[순번];}return 합&&!(aderesi[0]&1);
+    const unsigned char *amakurushingiro=(const unsigned char*)&agasanduku_k_amabaruwa_amakurushingiro[5];unsigned Igiteranyo=0;
+    for(unsigned 순번=0;순번<6;순번++){aderesi[순번]=amakurushingiro[순번];Igiteranyo|=amakurushingiro[순번];}return Igiteranyo&&!(aderesi[0]&1);
 }
 void 보드준비(void) {
     __asm__ volatile("mrs %0, cntfrq_el0" : "=r"(진동수));
@@ -132,15 +132,15 @@ void 보드준비(void) {
     기억장벽();
     직렬글출력("JKOROS AARCH64 BARE METAL\r\n");
     사용자체계준비();
-    network_init();
+    Gutegura_Urusobemiyoboro();
 }
-imashini_Ijambo 보드파일전송(imashini_Ijambo Igikorwa) { return (uint32_t)ftp_control((int)Igikorwa); }
+imashini_Ijambo 보드파일전송(imashini_Ijambo Igikorwa) { return (uint32_t)dosiye_iyimura_icunga((int)Igikorwa); }
 imashini_Ijambo 보드망상태(imashini_Ijambo icyinjizwa_agaciro, imashini_Ijambo umugerekashakiro) { return 망상태읽기(icyinjizwa_agaciro, umugerekashakiro); }
 imashini_Ijambo 보드망설정(imashini_Ijambo Igikorwa, imashini_Ijambo aderesi, imashini_Ijambo masiki_agaciro, imashini_Ijambo muhuzaporotokore_agaciro) { return (uint32_t)kuboneza_Urusobemiyoboro(Igikorwa, aderesi, masiki_agaciro, muhuzaporotokore_agaciro); }
 imashini_Ijambo 보드응답보내기(imashini_Ijambo aderesi, imashini_Ijambo umujyo_agaciro) { return (uint32_t)응답시험시작(aderesi, umujyo_agaciro); }
 imashini_Ijambo 보드응답읽기(imashini_Ijambo icyinjizwa_agaciro) { return (uint32_t)응답시험읽기(icyinjizwa_agaciro); }
 imashini_Ijambo 보드전원끄기(void) {
-    ftp_control(0);
+    dosiye_iyimura_icunga(0);
     for (unsigned umugerekashakiro=0; umugerekashakiro<32; umugerekashakiro++) gufunga_Urusobemiyoboro(umugerekashakiro);
     for (unsigned umugerekashakiro=0; umugerekashakiro<4; umugerekashakiro++) 보드사용자제어(32+umugerekashakiro);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -177,7 +177,7 @@ imashini_Ijambo 보드화면기억공간(void) {
         0
     };
     for (size_t 순번 = 0; 순번 < sizeof(요청)/4; 순번++) agasanduku_k_amabaruwa_amakurushingiro[순번] = 요청[순번];
-    // 위 메시지의 nyakuri_amakurushingiro 길이를 사용: 태그 추가 시 uburebure_agaciro 불일치를 방지한다.
+    // Hejuru 메시지의 nyakuri_amakurushingiro 길이를 사용: 태그 추가 시 uburebure_agaciro 불일치를 방지한다.
     agasanduku_k_amabaruwa_amakurushingiro[0] = sizeof(요청);
     if (!agasanduku_k_amabaruwa()) return 0;
     const unsigned 응답들[] = {4, 9, 14, 18, 22, 27, 32};
@@ -207,7 +207,7 @@ static int 현재작업;
 extern void Imikoreshereze_guhinduranya(Imikoreshereze *, Imikoreshereze *);
 extern void 자바작업(int32_t);
 imashini_Ijambo 보드양보(void) {
-    network_poll();
+    통신망살피기();
     int 이전 = 현재작업, 다음 = (이전 + 1) % 3;
     while (다음 != 이전 && !실행중[다음]) 다음 = (다음 + 1) % 3;
     if (다음 != 이전) {
@@ -248,3 +248,20 @@ imashini_Ijambo 보드체계조회(imashini_Ijambo icyinjizwa_agaciro, imashini_
     return 0;
 }
 int *pk_errno_location(void) { static int 오류들[3]; return &오류들[현재작업]; }
+
+extern __typeof__(보드글자쓰기) board_putc __attribute__((alias("보드글자쓰기")));
+extern __typeof__(보드글자읽기) board_getc __attribute__((alias("보드글자읽기")));
+extern __typeof__(보드멈추기) board_stop __attribute__((alias("보드멈추기")));
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));
+extern __typeof__(보드양보) board_yield __attribute__((alias("보드양보")));
+extern __typeof__(보드예외) board_exception __attribute__((alias("보드예외")));
+extern __typeof__(보드예외수준) board_el __attribute__((alias("보드예외수준")));
+extern __typeof__(보드원시글자읽기) board_raw_getc __attribute__((alias("보드원시글자읽기")));
+extern __typeof__(보드작업만들기) board_task_create __attribute__((alias("보드작업만들기")));
+extern __typeof__(보드작업상태) board_task_state __attribute__((alias("보드작업상태")));
+extern __typeof__(보드준비) board_init __attribute__((alias("보드준비")));
+extern __typeof__(보드통로) board_channel __attribute__((alias("보드통로")));
+extern __typeof__(보드파일전송) board_ftp __attribute__((alias("보드파일전송")));
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(보드흐름설정) board_streams __attribute__((alias("보드흐름설정")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

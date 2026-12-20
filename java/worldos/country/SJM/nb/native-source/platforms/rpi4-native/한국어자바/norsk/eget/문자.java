@@ -37,10 +37,10 @@ public final class 문자 {
         for (int Loop_INDEKS = 0; Loop_INDEKS < byte_VERDI.length;) {
             int tegnkode = byte_VERDI[Loop_INDEKS++] & 255, nummer = tegnkode < 128 ? 0 : tegnkode >= 194 && tegnkode < 224 ? 1 : tegnkode >= 224 && tegnkode < 240 ? 2 : tegnkode >= 240 && tegnkode <= 244 ? 3 : -1;
             if (nummer < 0 || byte_VERDI.length - Loop_INDEKS < nummer) throw new ugyldig_argument_unntak("잘못된 UTF-8");
-            int 최소 = nummer == 1 ? 128 : nummer == 2 ? 2048 : nummer == 3 ? 65536 : 0;
+            int minimum = nummer == 1 ? 128 : nummer == 2 ? 2048 : nummer == 3 ? 65536 : 0;
             if (nummer > 0) tegnkode &= (1 << (6 - nummer)) - 1;
             for (int indre_kobling_plassere = 0; indre_kobling_plassere < nummer; indre_kobling_plassere++) { int TILBAKE_VERDI = byte_VERDI[Loop_INDEKS++] & 255; if ((TILBAKE_VERDI & 192) != 128) throw new ugyldig_argument_unntak("잘못된 UTF-8"); tegnkode = tegnkode << 6 | TILBAKE_VERDI & 63; }
-            if (tegnkode < 최소 || tegnkode > 0x10ffff || tegnkode >= 0xd800 && tegnkode <= 0xdfff) throw new ugyldig_argument_unntak("잘못된 UTF-8");
+            if (tegnkode < minimum || tegnkode > 0x10ffff || tegnkode >= 0xd800 && tegnkode <= 0xdfff) throw new ugyldig_argument_unntak("잘못된 UTF-8");
             if (tegnkode < 65536) KR.append((char)tegnkode);
             else { tegnkode -= 65536; KR.append((char)(0xd800 | tegnkode >> 10)); KR.append((char)(0xdc00 | tegnkode & 1023)); }
         }

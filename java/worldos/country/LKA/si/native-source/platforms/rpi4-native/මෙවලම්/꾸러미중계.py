@@ -63,7 +63,7 @@ def 압축풀기(ගොනුව_පිවිසුම_නම, දත්ත, න
                 මාර්_ගය = පිවිසුම_අගය.filename.rstrip('/')
                 වලංගු_කරන්න_පෙත(මාර්_ගය, False)
                 if (පිවිසුම_අගය.external_attr >> 16) & 0o170000 == 0o120000:
-                    raise ValueError('심볼릭 링크는 설치할 수 없습니다.')
+                    raise ValueError('심볼릭 링크는 설치할 අංක 없습니다.')
                 if පිවිසුම_අගය.filename.endswith('/'):
                     continue
                 if '.dist-info/' in මාර්_ගය:

@@ -6,10 +6,10 @@ final class 예외변환 {
     private 예외변환() {}
     public static 입출력예외 ইনপুট_আউটপুট(java.io.IOException ত্ৰুটি) {
         if (ত্ৰুটি instanceof 입출력예외) return (입출력예외)ত্ৰুটি;
-        if (ত্ৰুটি instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("통신 대기시간을 넘었습니다.");
+        if (ত্ৰুটি instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("যোগাযোগ 대기시간을 넘었습니다.");
         if (ত্ৰুটি instanceof java.net.UnknownHostException) return new 주소확인예외("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (ত্ৰুটি instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 স্তম্ভ_মান 수 없습니다.");
-        if (ত্ৰুটি instanceof java.net.SocketException) return new 통신예외("통신 সংযোগ_স্থাপনা 작업 বিফলতা_মান: " + ত্ৰুটি.getMessage());
+        if (ত্ৰুটি instanceof java.net.SocketException) return new 통신예외("যোগাযোগ সংযোগ_স্থাপনা 작업 বিফলতা_মান: " + ত্ৰুটি.getMessage());
         return new 입출력예외("ইনপুট_আউটপুট 작업 বিফলতা_মান: " + ত্ৰুটি.getMessage());
     }
     public static RuntimeException নিষ্পাদন_আদেশ(RuntimeException ত্ৰুটি) {

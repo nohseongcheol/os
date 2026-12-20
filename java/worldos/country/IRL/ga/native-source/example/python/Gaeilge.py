@@ -1,4 +1,4 @@
-"""자체 커널의 Comhad·통신·화면 호출과 Gaeilge eisceacht. 표준 이름은 이 연결부에서만 쓴다."""
+"""자체 커널의 Comhad·cumarsáid·scáileán 호출과 Gaeilge eisceacht. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as córas_oibriúcháin
 import sys as am_rite_teanga_coiteann
 
@@ -13,10 +13,10 @@ slánuimhir = int
 다시시도오류 = 11
 
 class córas_earráid(OSError):
-    def __init__(자신, INDEX, 설명="córas_oibriúcháin 작업에 실패했습니다."):
-        super().__init__(INDEX, 설명)
+    def __init__(자신, INDEX, Tuairisc="córas_oibriúcháin 작업에 실패했습니다."):
+        super().__init__(INDEX, Tuairisc)
         자신.INDEX = INDEX
-        자신.설명 = 설명
+        자신.Tuairisc = Tuairisc
 
 def 운영호출(feidhm_VALUE, *Argóintí):
     try:

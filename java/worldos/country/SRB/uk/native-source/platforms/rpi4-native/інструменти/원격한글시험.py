@@ -88,7 +88,7 @@ def запустити():
             subprocess.check_call(['import','-display',середовище['DISPLAY'],'-window',Вікно,str(КР_дані/'remmina-korean.png')])
             누름값('F9','Return')
             기다리기(b'jkoros-native> ',Зміщена_копія_значення)
-            # фактично_дані Remmina의 화면 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
+            # фактично_дані Remmina의 екран 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
             from PIL import Image
             малювання_значення=Image.open(str(КР_дані/'remmina-korean.png')).convert('RGB')
             рядок_заголовка=None

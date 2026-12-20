@@ -14,34 +14,34 @@ public final class 국가실행기 {
         Object Oka() {
             빈칸(); char nyşan_baha_068c2631 = Çeşme.charAt(위치++);
             if (nyşan_baha_068c2631 == '{') {
-                Map<String,Object> 결과 = new LinkedHashMap<>(); 빈칸();
-                if (Çeşme.charAt(위치) == '}') { 위치++; return 결과; }
+                Map<String,Object> netije = new LinkedHashMap<>(); 빈칸();
+                if (Çeşme.charAt(위치) == '}') { 위치++; return netije; }
                 while (true) {
                     String Ad = (String)Oka(); 빈칸(); if (Çeşme.charAt(위치++) != ':') throw new IllegalArgumentException("maglumat bölüji_baha_d8ba4873 Hata");
-                    결과.put(Ad, Oka()); 빈칸(); char bölüji_baha_d8ba4873 = Çeşme.charAt(위치++);
-                    if (bölüji_baha_d8ba4873 == '}') return 결과; if (bölüji_baha_d8ba4873 != ',') throw new IllegalArgumentException("maglumat bölüji_baha_d8ba4873 Hata");
+                    netije.put(Ad, Oka()); 빈칸(); char bölüji_baha_d8ba4873 = Çeşme.charAt(위치++);
+                    if (bölüji_baha_d8ba4873 == '}') return netije; if (bölüji_baha_d8ba4873 != ',') throw new IllegalArgumentException("maglumat bölüji_baha_d8ba4873 Hata");
                 }
             }
             if (nyşan_baha_068c2631 == '[') {
-                List<Object> 결과 = new ArrayList<>(); 빈칸();
-                if (Çeşme.charAt(위치) == ']') { 위치++; return 결과; }
+                List<Object> netije = new ArrayList<>(); 빈칸();
+                if (Çeşme.charAt(위치) == ']') { 위치++; return netije; }
                 while (true) {
-                    결과.add(Oka()); 빈칸(); char bölüji_baha_d8ba4873 = Çeşme.charAt(위치++);
-                    if (bölüji_baha_d8ba4873 == ']') return 결과; if (bölüji_baha_d8ba4873 != ',') throw new IllegalArgumentException("maglumat bölüji_baha_d8ba4873 Hata");
+                    netije.add(Oka()); 빈칸(); char bölüji_baha_d8ba4873 = Çeşme.charAt(위치++);
+                    if (bölüji_baha_d8ba4873 == ']') return netije; if (bölüji_baha_d8ba4873 != ',') throw new IllegalArgumentException("maglumat bölüji_baha_d8ba4873 Hata");
                 }
             }
             if (nyşan_baha_068c2631 == '"') {
-                StringBuilder 결과 = new StringBuilder();
+                StringBuilder netije = new StringBuilder();
                 while (true) {
-                    char 다음 = Çeşme.charAt(위치++); if (다음 == '"') return 결과.toString();
-                    if (다음 == '\\') {
-                        다음 = Çeşme.charAt(위치++);
-                        if (다음 == 'u') { 결과.append((char)Integer.parseInt(Çeşme.substring(위치, 위치 + 4),16)); 위치 += 4; continue; }
-                        if (다음 == 'n') 다음 = '\n'; else if (다음 == 'r') 다음 = '\r'; else if (다음 == 't') 다음 = '\t';
-                        else if (다음 == 'b') 다음 = '\b'; else if (다음 == 'f') 다음 = '\f';
-                        else if (다음 != '"' && 다음 != '\\' && 다음 != '/') throw new IllegalArgumentException("문자 이스케이프 Hata");
+                    char Indiki = Çeşme.charAt(위치++); if (Indiki == '"') return netije.toString();
+                    if (Indiki == '\\') {
+                        Indiki = Çeşme.charAt(위치++);
+                        if (Indiki == 'u') { netije.append((char)Integer.parseInt(Çeşme.substring(위치, 위치 + 4),16)); 위치 += 4; continue; }
+                        if (Indiki == 'n') Indiki = '\n'; else if (Indiki == 'r') Indiki = '\r'; else if (Indiki == 't') Indiki = '\t';
+                        else if (Indiki == 'b') Indiki = '\b'; else if (Indiki == 'f') Indiki = '\f';
+                        else if (Indiki != '"' && Indiki != '\\' && Indiki != '/') throw new IllegalArgumentException("문자 이스케이프 Hata");
                     }
-                    결과.append(다음);
+                    netije.append(Indiki);
                 }
             }
             int Bitir = 위치 - 1;
@@ -60,18 +60,18 @@ public final class 국가실행기 {
         StringBuilder Metin = new StringBuilder(); for (byte baha : maglumat) Metin.append(String.format(Locale.ROOT,"%02x",baha & 255)); return Metin.toString();
     }
     static Path 내부경로(Path 기준, String Ad) {
-        Path 결과 = 기준.resolve(Ad).normalize();
-        if (Ad.isEmpty() || Paths.get(Ad).isAbsolute() || !결과.startsWith(기준) || Ad.indexOf('\\') >= 0)
+        Path netije = 기준.resolve(Ad).normalize();
+        if (Ad.isEmpty() || Paths.get(Ad).isAbsolute() || !netije.startsWith(기준) || Ad.indexOf('\\') >= 0)
             throw new IllegalArgumentException("범위를 벗어난 Ýol: " + Ad);
         for (Path 부분 : Paths.get(Ad)) if (부분.toString().equals("..")) throw new IllegalArgumentException("상위 Ýol 금지: " + Ad);
-        for (Path 현재 = 결과; 현재 != null && 현재.startsWith(기준); 현재 = 현재.getParent())
+        for (Path 현재 = netije; 현재 != null && 현재.startsWith(기준); 현재 = 현재.getParent())
             if (Files.isSymbolicLink(현재)) throw new IllegalArgumentException("의존성 경로의 링크 금지: " + Ad);
-        return 결과;
+        return netije;
     }
     static String 명령출력(List<String> buýruk) throws Exception {
         Process Proses_baha = new ProcessBuilder(buýruk).redirectError(ProcessBuilder.Redirect.INHERIT).start();
-        String 결과 = new String(Proses_baha.getInputStream().readAllBytes(),StandardCharsets.UTF_8);
-        if (Proses_baha.waitFor() != 0) throw new IOException("buýruk näsazlyk_baha: " + buýruk.get(0)); return 결과;
+        String netije = new String(Proses_baha.getInputStream().readAllBytes(),StandardCharsets.UTF_8);
+        if (Proses_baha.waitFor() != 0) throw new IOException("buýruk näsazlyk_baha: " + buýruk.get(0)); return netije;
     }
     static void sapla(Path Arhiw_baha, Path barylmaly_ýer_baha) throws Exception {
         for (String Ad : 명령출력(Arrays.asList("tar","-tzf",Arhiw_baha.toString())).split("\n")) 내부경로(barylmaly_ýer_baha, Ad);

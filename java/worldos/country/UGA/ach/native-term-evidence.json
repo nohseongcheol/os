@@ -6,7 +6,15 @@
     "WorldOS native/terms.py (current implementation roles)"
   ],
   "review": "Native-speaker review pending; proposals are not official standard terminology.",
-  "lexical_evidence": [],
+  "lexical_evidence": [
+    {
+      "lexeme": "aryo; me aryo",
+      "role": "Cardinal two and ordinal second",
+      "reference": "https://www.yojik.eu/languages/PeaceCorps/Acholi/Acholi%20Language%20Manual%20June%202009.pdf#page=83",
+      "verified": "Peace Corps Acholi Language Manual, ordinal formation; cardinal forms on page 61",
+      "compound_status": "The ordinal uses me before the cardinal stem."
+    }
+  ],
   "thread_example": {
     "name": "작업가닥",
     "meaning": "An independently scheduled execution sequence; current kernel schedules cooperatively.",
@@ -38,5 +46,90 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "넷째": "me_aŋwen",
+      "다섯째": "me_abic",
+      "둘": "aryo",
+      "둘째": "me_aryo",
+      "셋째": "me_adek",
+      "첫째": "me_acel",
+      "하나": "acel",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "넷째": [
+      "me aŋwen",
+      "number-tables/acholi.htm"
+    ],
+    "다섯째": [
+      "me abic",
+      "number-tables/acholi.htm"
+    ],
+    "둘": [
+      "aryo",
+      "number-tables/acholi.htm"
+    ],
+    "둘째": [
+      "me aryo",
+      "number-tables/acholi.htm"
+    ],
+    "셋째": [
+      "me adek",
+      "number-tables/acholi.htm"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "me acel",
+      "number-tables/acholi.htm"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "acel",
+      "number-tables/acholi.htm"
+    ]
+  },
+  "dictionary_sources": {
+    "number-tables/acholi.htm": {
+      "language": "Acholi",
+      "sha256": "7578244ba653be2b977c2d713850bdfc98967ef0dec04c80ca5f02f8e369c624",
+      "url": "https://www.omniglot.com/language/numbers/acholi.htm"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
   }
 }

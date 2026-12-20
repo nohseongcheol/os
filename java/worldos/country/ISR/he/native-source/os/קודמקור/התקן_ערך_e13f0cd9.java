@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** x86 명령과 물리 למען 접근만 담당하는 컴파일러의 제한된 native 경계. */
+/** x86 명령과 물리 למען 접근만 담당하는 컴파일러의 제한된 native גְּבוּל. */
 public final class התקן_ערך_e13f0cd9 {
     public static native int קובץ_זיכרון();
     public static native int 자바파일묶음();
@@ -21,7 +21,7 @@ public final class התקן_ערך_e13f0cd9 {
     public static native void להכין_משתמש_תוכנית();
     public static native void משתמש_נקה_תוכן();
     public static native int להפעיל_משתמש_תוכנית(int ערך_למען, int אופרנד_רמז_למען);
-    public static native int 밀리초();
+    public static native int אלפית_שנייה();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

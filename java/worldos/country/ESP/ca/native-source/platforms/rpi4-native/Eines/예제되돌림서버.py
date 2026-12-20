@@ -20,7 +20,7 @@ class eco_Servidors:
                 수신됨.append(('tcp',bytes(dades)));자신.request.sendall(dades)
         class 전문요청처리(socketserver.BaseRequestHandler):
             def handle(자신):
-                dades,소켓=자신.request;수신됨.append(('udp',dades));소켓.sendto(dades,자신.client_address)
+                dades,Sòcol=자신.request;수신됨.append(('udp',dades));Sòcol.sendto(dades,자신.client_address)
         자신.connexió_control=socketserver.ThreadingTCPServer(('127.0.0.1',TCP_port),control_connexió_sol_licitud)
         try:자신.전문제어=socketserver.ThreadingUDPServer(('127.0.0.1',UDP_port),전문요청처리)
         except Exception:자신.connexió_control.server_close();raise

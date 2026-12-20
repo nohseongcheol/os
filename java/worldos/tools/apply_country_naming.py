@@ -317,12 +317,17 @@ def main():
     destination.mkdir(parents=True, exist_ok=True)
     revision_inputs = [
         ROOT / 'native/country_naming.py', ROOT / 'native/inputs/english-functional-names.tsv',
+        ROOT / 'native/inputs/extension-roles.tsv',
         ROOT / 'native/inputs/english-source-names.json', ROOT / 'native/inputs/english-composed-names.json',
         ROOT / 'native/inputs/legal-sources.json', ROOT / 'native/terms.py',
         ROOT / 'native/localization_runtime.py', ROOT / 'tools/apply_native_review.py',
         ROOT / 'native/inputs/zh-default-input.json', ROOT / 'native/inputs/country-names.json',
         ROOT / 'tools/apply_country_naming.py', ROOT / 'native/source_names.py',
         ROOT / 'native/java_prose.py', ROOT / 'native/inputs/localized-java-prose.json']
+    revision_inputs += [ROOT/'native/residual_names.py', ROOT/'native/inputs/native-tool-roles.tsv',
+                        ROOT/'naming/desktop-terms.json', ROOT/'naming/editor-terms.json', ROOT/'naming/native-tool-terms.json',
+                        ROOT/'native/inputs/burmese-native-paths.tsv', ROOT/'native/inputs/native-path-roles.tsv',
+                        ROOT/'native/inputs/launcher-local-roles.tsv']
     revision_inputs += sorted((ROOT / 'native/inputs/localized-roles').glob('*.json'))
     revision = migration.sha(b''.join(str(p.relative_to(ROOT)).encode() + b'\0' + p.read_bytes() for p in revision_inputs))
     stamp = datetime.now().strftime('%Y%m%d-%H%M%S-%f')

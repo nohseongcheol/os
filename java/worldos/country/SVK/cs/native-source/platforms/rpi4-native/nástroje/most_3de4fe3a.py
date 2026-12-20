@@ -73,10 +73,10 @@ class most_3de4fe3a:
     def spuštění_rámec(자신, paket_data):
         자신.informační_systémy_probíhá[1] += struct.pack('!I', len(paket_data)) + paket_data
 
-    def stopa_paket(자신, 방향, paket_data):
+    def stopa_paket(자신, Směr, paket_data):
         if not 자신.čerpat or len(paket_data)<20: return
         POSUN_HODNOTA=(paket_data[0]&15)*4
-        položka_HODNOTA={'time':time.monotonic(),'direction':방향,'bytes':len(paket_data),'protocol':paket_data[9]}
+        položka_HODNOTA={'time':time.monotonic(),'direction':Směr,'bytes':len(paket_data),'protocol':paket_data[9]}
         if paket_data[9]==6 and len(paket_data)>=POSUN_HODNOTA+20:
             원본자료,cíl_data_ODKAZ,pořadí_číslo,확인번호,konfigurace_BITS,Okno=struct.unpack_from('!HHIIHH',paket_data,POSUN_HODNOTA)
             položka_HODNOTA.update(source=원본자료,destination=cíl_data_ODKAZ,seq=pořadí_číslo,ack=확인번호,flags=konfigurace_BITS&255,window=Okno,

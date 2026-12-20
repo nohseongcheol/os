@@ -7,8 +7,8 @@ public final class 저장장치접속 {
         for (int 번호 = 0; 번호 < 4; 번호++) 장치.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int 시작 = 장치.밀리초();
-        while (장치.밀리초() - 시작 < 500) {
+        int 시작 = 장치.millisekunda();
+        while (장치.millisekunda() - 시작 < 500) {
             int 상태 = 장치.입출력바이트읽기(0x1f7);
             if (상태 == 0 || 상태 == 255) return -19;
             if ((상태 & 128) == 0) {
@@ -23,8 +23,8 @@ public final class 저장장치접속 {
         if (구역 < 0 || 구역 >= 2048) return -22;
         장치.입출력바이트쓰기(0x3f6, 2); // polling; IDE IRQ 사용 안 함
         장치.입출력바이트쓰기(0x1f6, 0xe0); 잠깐기다리기();
-        int 결과 = 준비기다리기(false);
-        if (결과 < 0) return 결과;
+        int boađus = 준비기다리기(false);
+        if (boađus < 0) return boađus;
         장치.입출력바이트쓰기(0x1f2, 1);
         장치.입출력바이트쓰기(0x1f3, 구역 & 255);
         장치.입출력바이트쓰기(0x1f4, (구역 >>> 8) & 255);
@@ -33,18 +33,18 @@ public final class 저장장치접속 {
         return 준비기다리기(true);
     }
     static int Loga(int 구역) {
-        int 결과 = 요청(구역, 0x20);
-        if (결과 < 0) return 결과;
+        int boađus = 요청(구역, 0x20);
+        if (boađus < 0) return boađus;
         for (int 번호 = 0; 번호 < 256; 번호++) {
-            int 값 = 장치.입출력짧은수읽기(0x1f0);
-            구역자료[번호 * 2] = 값 & 255; 구역자료[번호 * 2 + 1] = 값 >>> 8;
+            int Árvu = 장치.입출력짧은수읽기(0x1f0);
+            구역자료[번호 * 2] = Árvu & 255; 구역자료[번호 * 2 + 1] = Árvu >>> 8;
         }
         잠깐기다리기(); return 준비기다리기(false);
     }
     static int Čále(int 구역) {
         if (!사용가능 || 구역 < 1 || 구역 > 518) return -19;
-        int 결과 = 요청(구역, 0x30);
-        if (결과 < 0) return 결과;
+        int boađus = 요청(구역, 0x30);
+        if (boađus < 0) return boađus;
         for (int 번호 = 0; 번호 < 256; 번호++)
             장치.입출력짧은수쓰기(0x1f0, 구역자료[번호 * 2] | 구역자료[번호 * 2 + 1] << 8);
         잠깐기다리기(); return 준비기다리기(false);
@@ -57,7 +57,7 @@ public final class 저장장치접속 {
     static int 정수읽기(int 위치) {
         return 구역자료[위치] | 구역자료[위치 + 1] << 8 | 구역자료[위치 + 2] << 16 | 구역자료[위치 + 3] << 24;
     }
-    static void 정수쓰기(int 위치, int 값) {
-        for (int 번호 = 0; 번호 < 4; 번호++) 구역자료[위치 + 번호] = (값 >>> (번호 * 8)) & 255;
+    static void 정수쓰기(int 위치, int Árvu) {
+        for (int 번호 = 0; 번호 < 4; 번호++) 구역자료[위치 + 번호] = (Árvu >>> (번호 * 8)) & 255;
     }
 }

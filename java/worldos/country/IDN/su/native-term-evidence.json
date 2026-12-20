@@ -38,5 +38,549 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Pangaturan",
+      "오류": "Kasalahan",
+      "이름": "Ngaran",
+      "크기": "Badagna",
+      "파일": "Gambar",
+      "도구": "Parabot",
+      "취소": "Bolay",
+      "파일명": "Ngaran_berkas",
+      "값": "Ajén",
+      "거리": "anggang",
+      "둘": "dua",
+      "사각형": "pasagi_burung",
+      "색": "warna",
+      "설명": "Pedaran",
+      "암호": "Kecap_sandi",
+      "언어": "Basa",
+      "오른쪽": "tengen",
+      "왼쪽": "kiwa",
+      "자료": "data",
+      "초": "detik",
+      "판번호": "Vérsi",
+      "하나": "hiji",
+      "기계": "mesin",
+      "까닭": "margi",
+      "내용": "eusi",
+      "단어": "dawuh",
+      "둘째": "kadua",
+      "방향": "ririg",
+      "셋째": "katilu",
+      "속도": "laju",
+      "시간": "waktu",
+      "정수": "wilangan_buleud",
+      "조건": "kaayaan",
+      "첫째": "kahiji",
+      "체계": "Sistim_Operasi",
+      "최대": "maksimeum",
+      "test_낱말": "test_dawuh",
+      "test_언어": "test_Basa",
+      "계속": "Teraskeun",
+      "길이": "Panjangna",
+      "내려받기": "Unduh",
+      "다음": "Teras",
+      "닫기": "Tutup",
+      "도움말": "Bantosan",
+      "뒤로": "Balik",
+      "성공": "Suksés",
+      "자바": "Java",
+      "저장": "Simpen",
+      "지우기": "Hapus",
+      "찾기": "Pilarian",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Ajén",
+      "mw/redirect-value"
+    ],
+    "거리": [
+      "anggang",
+      "wikt/distance"
+    ],
+    "계속": [
+      "Teraskeun",
+      "commonvoice/su/pages/contribute/common.ftl#continue"
+    ],
+    "기계": [
+      "mesin",
+      "wikt-native/Sundanese"
+    ],
+    "길이": [
+      "Panjangna",
+      "commonvoice/su/pages/guidelines.ftl#adding-sentences-subheader-length"
+    ],
+    "까닭": [
+      "margi",
+      "wikt-native/Sundanese",
+      {
+        "entry_language": "Sundanese",
+        "form": "ꦩꦂꦒꦶ",
+        "language": "jv",
+        "relation": "derived"
+      }
+    ],
+    "내려받기": [
+      "Unduh",
+      "commonvoice/su/pages/datasets.ftl#download"
+    ],
+    "내용": [
+      "eusi",
+      "wikt-native/Sundanese",
+      {
+        "entry_language": "Sundanese",
+        "form": "*həsi",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ],
+    "다음": [
+      "Teras",
+      "commonvoice/su/pages/demo.ftl#card-button-next"
+    ],
+    "단어": [
+      "dawuh",
+      "wikt-native/Sundanese",
+      {
+        "entry_language": "Sundanese",
+        "form": "dhawuh",
+        "language": "jv",
+        "relation": "borrowed"
+      }
+    ],
+    "닫기": [
+      "Tutup",
+      "commonvoice/su/pages/profile/info.ftl#profile-close"
+    ],
+    "도구": [
+      "Parabot",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "Bantosan",
+      "commonvoice/su/pages/common.ftl#help"
+    ],
+    "둘": [
+      "dua",
+      "panlex/207/sun-000/23",
+      {
+        "comparative_evidence": {
+          "etymon_id": "30558",
+          "form": "*duSa",
+          "language": "PAN",
+          "reference": "https://github.com/lexibank/acd/blob/16085f25f14b43878d3d84d484ee1092f9e40335/cldf/cognatesets.csv",
+          "relation": "cognate in reconstructed set"
+        },
+        "entry_language": "Sundanese",
+        "form": "*duha",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "kadua",
+      "wikt-native/Sundanese"
+    ],
+    "뒤로": [
+      "Balik",
+      "commonvoice/su/pages/demo.ftl#card-button-back"
+    ],
+    "방향": [
+      "ririg",
+      "wikt-native/Sundanese"
+    ],
+    "사각형": [
+      "pasagi burung",
+      "wikt/rectangle"
+    ],
+    "색": [
+      "warna",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Pedaran",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "Suksés",
+      "commonvoice/su/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "katilu",
+      "wikt-native/Sundanese"
+    ],
+    "속도": [
+      "laju",
+      "wikt-native/Sundanese"
+    ],
+    "시간": [
+      "waktu",
+      "plm/28534963/sun-000"
+    ],
+    "암호": [
+      "Kecap sandi",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Basa",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "su",
+        "form": "भाषा",
+        "language": "sa",
+        "relation": "derived"
+      }
+    ],
+    "오른쪽": [
+      "tengen",
+      "wikt/right",
+      {
+        "entry_language_code": "su",
+        "form": "ꦠꦼꦔꦼꦤ꧀",
+        "language": "jv",
+        "relation": "borrowed"
+      }
+    ],
+    "왼쪽": [
+      "kiwa",
+      "wikt/left",
+      {
+        "entry_language_code": "su",
+        "form": "ꦏꦶꦮ",
+        "language": "jv",
+        "relation": "borrowed"
+      }
+    ],
+    "이름": [
+      "Ngaran",
+      "wd/Q82799",
+      {
+        "entry_language_code": "su",
+        "form": "*ŋajan",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자료": [
+      "data",
+      "wikt/data"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Simpen",
+      "commonvoice/su/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "정수": [
+      "wilangan buleud",
+      "wikt-native/Sundanese"
+    ],
+    "조건": [
+      "kaayaan",
+      "wikt-native/Sundanese"
+    ],
+    "지우기": [
+      "Hapus",
+      "commonvoice/su/pages/common.ftl#delete"
+    ],
+    "찾기": [
+      "Pilarian",
+      "commonvoice/su/pages/common.ftl#searchbox-default-aria-label"
+    ],
+    "첫째": [
+      "kahiji",
+      "wikt-native/Sundanese"
+    ],
+    "체계": [
+      "Sistim Operasi",
+      "plm/1249164/sun-000"
+    ],
+    "초": [
+      "detik",
+      "wd/Q11574"
+    ],
+    "최대": [
+      "maksimeum",
+      "wikt-native/Sundanese",
+      {
+        "entry_language": "Sundanese",
+        "form": "maximum",
+        "language": "nl",
+        "relation": "borrowed"
+      }
+    ],
+    "취소": [
+      "Bolay",
+      "commonvoice/su/pages/common.ftl#cancel"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Ngaran berkas",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "Vérsi",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "hiji",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "commonvoice/su/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/su/pages/contribute/common.ftl"
+    },
+    "wikt-native/Sundanese/mesin": {
+      "url": "https://en.wiktionary.org/wiki/mesin#Sundanese",
+      "language": "su"
+    },
+    "commonvoice/su/pages/guidelines.ftl#adding-sentences-subheader-length": {
+      "key": "adding-sentences-subheader-length",
+      "english": "Length",
+      "korean": "길이",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/su/pages/guidelines.ftl"
+    },
+    "wikt-native/Sundanese/margi": {
+      "url": "https://en.wiktionary.org/wiki/margi#Sundanese",
+      "language": "su"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "commonvoice/su/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/su/pages/datasets.ftl"
+    },
+    "wikt-native/Sundanese/eusi": {
+      "url": "https://en.wiktionary.org/wiki/eusi#Sundanese",
+      "language": "su"
+    },
+    "commonvoice/su/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/su/pages/demo.ftl"
+    },
+    "wikt-native/Sundanese/dawuh": {
+      "url": "https://en.wiktionary.org/wiki/dawuh#Sundanese",
+      "language": "su"
+    },
+    "commonvoice/su/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/su/pages/profile/info.ftl"
+    },
+    "commonvoice/su/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/su/pages/common.ftl"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt-native/Sundanese/kadua": {
+      "url": "https://en.wiktionary.org/wiki/kadua#Sundanese",
+      "language": "su"
+    },
+    "commonvoice/su/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/su/pages/demo.ftl"
+    },
+    "wikt-native/Sundanese/ririg": {
+      "url": "https://en.wiktionary.org/wiki/ririg#Sundanese",
+      "language": "su"
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "commonvoice/su/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/su/pages/contribute/common.ftl"
+    },
+    "wikt-native/Sundanese/katilu": {
+      "url": "https://en.wiktionary.org/wiki/katilu#Sundanese",
+      "language": "su"
+    },
+    "wikt-native/Sundanese/laju": {
+      "url": "https://en.wiktionary.org/wiki/laju#Sundanese",
+      "language": "su"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "wikt/data": {
+      "url": "https://en.wiktionary.org/wiki/data#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/su/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/su/pages/profile/info.ftl"
+    },
+    "wikt-native/Sundanese/wilangan buleud": {
+      "url": "https://en.wiktionary.org/wiki/wilangan_buleud#Sundanese",
+      "language": "su"
+    },
+    "wikt-native/Sundanese/kaayaan": {
+      "url": "https://en.wiktionary.org/wiki/kaayaan#Sundanese",
+      "language": "su"
+    },
+    "commonvoice/su/pages/common.ftl#delete": {
+      "key": "delete",
+      "english": "Delete",
+      "korean": "삭제",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/su/pages/common.ftl"
+    },
+    "commonvoice/su/pages/common.ftl#searchbox-default-aria-label": {
+      "key": "searchbox-default-aria-label",
+      "english": "Search",
+      "korean": "검색",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/su/pages/common.ftl"
+    },
+    "wikt-native/Sundanese/kahiji": {
+      "url": "https://en.wiktionary.org/wiki/kahiji#Sundanese",
+      "language": "su"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "wikt-native/Sundanese/maksimeum": {
+      "url": "https://en.wiktionary.org/wiki/maksimeum#Sundanese",
+      "language": "su"
+    },
+    "commonvoice/su/pages/common.ftl#cancel": {
+      "key": "cancel",
+      "english": "Cancel",
+      "korean": "취소",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/su/pages/common.ftl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_dawuh",
+      "subject_role": "단어",
+      "attestation": [
+        "dawuh",
+        "wikt-native/Sundanese",
+        {
+          "entry_language": "Sundanese",
+          "form": "dhawuh",
+          "language": "jv",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "wikt-native/Sundanese/dawuh": {
+          "url": "https://en.wiktionary.org/wiki/dawuh#Sundanese",
+          "language": "su"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Basa",
+      "subject_role": "언어",
+      "attestation": [
+        "Basa",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "su",
+          "form": "भाषा",
+          "language": "sa",
+          "relation": "derived"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

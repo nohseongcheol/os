@@ -33,8 +33,8 @@ void nlr_jump_fail(void *മൂല്യം) {
 void abort(void) { nlr_jump_fail(NULL); }
 void gc_collect(void) { gc_collect_start(); gc_helper_collect_regs_and_stack(); gc_collect_end(); }
 mp_import_stat_t mp_import_stat(const char *വഴി) {
-    intptr_t 종류 = 사용자호출(18, (uintptr_t)വഴി, 0, 0, 0, 0, 0);
-    return 종류 == 2 ? MP_IMPORT_STAT_DIR : 종류 == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
+    intptr_t ഗണം = 사용자호출(18, (uintptr_t)വഴി, 0, 0, 0, 0, 0);
+    return ഗണം == 2 ? MP_IMPORT_STAT_DIR : ഗണം == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
 }
 mp_lexer_t *mp_lexer_new_from_file(qstr ഫയല്_എന്_ട്രി_നാ_മം) {
     intptr_t ഫയല്_കൈകാര്യംചെയ്യല് = 사용자호출(3, (uintptr_t)qstr_str(ഫയല്_എന്_ട്രി_നാ_മം), 0, 0, 0, 0, 0);
@@ -92,3 +92,5 @@ int ഉപയോക്താവ്_ആരംഭം(int 미사용값) {
     }
     mp_deinit(); return അവസ്ഥ_മൂല്യം;
 }
+
+extern __typeof__(ഉപയോക്താവ്_ആരംഭം) user_start __attribute__((alias("ഉപയോക്താവ്_ആരംഭം")));

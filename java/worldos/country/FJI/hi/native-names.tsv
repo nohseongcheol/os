@@ -1,6 +1,8 @@
 original	localized	status
 _난수파일들	यादृच्_छिक_फ़ाइलें	functional-proposal
 c문자열	सी_स्ट्रिंग	functional-proposal
+test_낱말	test_लुग़त	functional-proposal
+test_언어	test_भाषा	functional-proposal
 가닥	थ्रेड_मान	functional-proposal
 가닥객체	थ्रेड_ऑब्जेक्ट	functional-proposal
 가닥대상	थ्रेड_लक्ष्य	functional-proposal
@@ -18,12 +20,18 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 가림	मास्क_मान	functional-proposal
 가림값	बिटमास्क	functional-proposal
 가상기계	वर्चुअल_मशीन	functional-proposal
+가상기계들	आभासी_मशीनें	functional-proposal
+가상상자	VirtualBox_प्रबंधक	functional-proposal
+가상상자실행	VirtualBox_से_चलाना	functional-proposal
 가상주소	वर्चुअल_पता	functional-proposal
+가운데	मध्य	functional-proposal
 가지	शाखा_मान	functional-proposal
+가짜상자	VirtualBox_परीक्षण_प्रतिरूप	functional-proposal
 감시	मॉनीटर_मान	functional-proposal
 감시경로	मॉनीटर_पथ	functional-proposal
 값	मान	functional-proposal
 값269	मान_269	functional-proposal
+개발	विकास	functional-proposal
 개발꾸러미	डेवलपमेंट_किट	functional-proposal
 개발꾸러미내보내기	निर्यात_करें_सॉफ़्टवेयर_डेवलपमेंट_किट	functional-proposal
 개발꾸러미번역	सॉफ़्टवेयर_डेवलपमेंट_किट_कंपाइल	functional-proposal
@@ -36,7 +44,9 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 객체유효	सूचना_प्रौद्योगिकी_वैध_ऑब्जेक्ट	functional-proposal
 객체참조	ऑब्जेक्ट_संदर्भ	functional-proposal
 갱신	ताज़ा_करें	functional-proposal
+거리	दूरी	functional-proposal
 거부	अस्वीकृत_करें_मान	functional-proposal
+거짓	गलत	functional-proposal
 검사식	जाँचें_व्यंजक	functional-proposal
 검사자리	जाँचें_पद	functional-proposal
 검사합	योगफल_की_जाँच	functional-proposal
@@ -55,6 +65,7 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 결과자료	परिणाम_डेटा	functional-proposal
 겹	ओवरले_मान	functional-proposal
 겹찾기	खोजें_डुप्लिकेट	functional-proposal
+경계	सीमा	functional-proposal
 경로	पथ	functional-proposal
 경로검사	जाँचें_पथ	functional-proposal
 경로들	पथ_सूची	functional-proposal
@@ -67,6 +78,8 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 경로인수	पथ_तर्क	functional-proposal
 경로읽기	पढें_पथ	functional-proposal
 경로확인	मान्य_करें_पथ	functional-proposal
+계산	गणना	functional-proposal
+계속	जारी_रखें	functional-proposal
 계승	क्रमगुणन	functional-proposal
 계층	लेयर_मान	functional-proposal
 고객	क्लायंट_मान	functional-proposal
@@ -102,6 +115,7 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 구역크기	खंड_आकार	functional-proposal
 구역표위치	खंड_तालिका_पद	functional-proposal
 구역항목크기	खंड_एन्ट्री_आकार	functional-proposal
+구현	कार्यान्वयन	functional-proposal
 구획	विभाग_मान	functional-proposal
 구획파일	विभाजन_फ़ाइल	functional-proposal
 국가실행기	देशप्रवर्तक	functional-proposal
@@ -192,7 +206,10 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 기호	प्रतीक	functional-proposal
 기호자료	प्रतीक_डेटा	functional-proposal
 길	पथ_मान	functional-proposal
+길이	लंबाई	functional-proposal
 깃발	ध्वज_मान	functional-proposal
+깊이	गहराई	functional-proposal
+까닭	कारण	functional-proposal
 꺼내기	पॉप_मान	functional-proposal
 꼬리표들	टैग्स_सूची	functional-proposal
 꾸러미	बंडल	functional-proposal
@@ -216,6 +233,7 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 끝주소	समाप्त_करें_पता	functional-proposal
 끝표시	समाप्त_करें_मार्कर	functional-proposal
 끼워넣기	सम्मिलित_करना	functional-proposal
+나누기	भाग	functional-proposal
 나눔	विभाग_परिणाम	functional-proposal
 나라	कंट्री_मान	functional-proposal
 난수기	यादृच्_छिक_जनरेटर	functional-proposal
@@ -229,11 +247,14 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 내용비우기	कम_करें_सामग्री	functional-proposal
 내용시작	सामग्री_प्रारंभ	functional-proposal
 내용자료	पेलोड_डेटा	functional-proposal
+너비	चौड़ाई	functional-proposal
 넓은글자	वाइड_वर्ण	functional-proposal
 넘침	ओवरफ्लो_मान	functional-proposal
 넘침여부	ओवरफ्लो	functional-proposal
 네모그리기	आरेखित_करना_रेक्_टेंगल	functional-proposal
 네트워크예제	जालउदाहरण	functional-proposal
+넷째	चौथा	functional-proposal
+높이	ऊँचाई	functional-proposal
 누르기	क्लिक_करना_बटन	functional-proposal
 누름	दबाएँ_मान	functional-proposal
 다른매체	अदर_मीडिया	functional-proposal
@@ -241,6 +262,7 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 다른항목	अदर_एन्ट्री	functional-proposal
 다리	ब्रिज_मान	functional-proposal
 다리형	ब्रिज_लिखें	functional-proposal
+다섯째	पांचवां	functional-proposal
 다음	अगला_आइटम	functional-proposal
 다음가닥	अगला_थ्रेड	functional-proposal
 다음과정	अगला_प्रक्रिया	functional-proposal
@@ -269,9 +291,11 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 대상값	लक्ष्य_पता	functional-proposal
 대입	असाइनमेंट_मान	functional-proposal
 대화기록	बोला_गया_पाठ	functional-proposal
+더하기	धन_चिह्न	functional-proposal
 덧붙이기	जोड़ें_मान	functional-proposal
 덧붙임	जोड़ें_मोड	functional-proposal
 덧붙임여부	जोड़ें	functional-proposal
+덧셈	जोड़	functional-proposal
 덩이	चंक_मान	functional-proposal
 도구	उपकरण	functional-proposal
 도구글자	उपकरण_कैरेक्टर	functional-proposal
@@ -312,6 +336,8 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 되돌림저장	चेकपॉइंट	functional-proposal
 되돌림주소	लूपबैक_पता	functional-proposal
 되보내기	प्रतिध्वनि_उत्तर	functional-proposal
+둘	दो	functional-proposal
+둘째	दूसरा	functional-proposal
 뒤	वापस_मान	functional-proposal
 뒤형	वापस_उपयोगिता_प्रकार	functional-proposal
 듣기	सुनिए_एंडपॉइंट	functional-proposal
@@ -319,10 +345,13 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 들어가기	दर्ज_करें	functional-proposal
 들어온연결	इनकमिंग_कनेक्शन	functional-proposal
 등록	रजिस्टर_एन्ट्री	functional-proposal
+등록목록	पंजीकृत_मशीनों_की_सूची_पढ़ें	functional-proposal
 따옴표	कोट	functional-proposal
+뜻	मतलब	functional-proposal
 라이브러리	लाइब्रेरी	functional-proposal
 라이선스검토	लाइसेंस_समीक्षा	functional-proposal
 로그	लॉग_मान	functional-proposal
+리눅스시작	लिनक्स_प्रक्रिया_प्रवेश	functional-proposal
 마감	अंति_म_समय_सीमा_मान	functional-proposal
 마감시각	अंति_म_समय_सीमा_समय	functional-proposal
 마디	नोड_मान	functional-proposal
@@ -416,6 +445,7 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 묶음수	समूह_आकार	functional-proposal
 묶인주소	सीमा_पता	functional-proposal
 묶임	सूचना_प्रौद्योगिकी_सीमा	functional-proposal
+문서	प्रलेखन	functional-proposal
 문서관리	दस्तावेज़_प्रबंधक	functional-proposal
 문자값	वर्ण_कोड	functional-proposal
 문자단말	पाठ_टर्मिनल	functional-proposal
@@ -435,6 +465,7 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 문자출력	मुद्रित_करें_कैरेक्टर	functional-proposal
 문자화면	कैरेक्टर_डिस्प्ले	functional-proposal
 문장	स्टेटमेंट_मान	functional-proposal
+밀리초	मिलीसेकंड	functional-proposal
 밀어올리기	स्क्रॉल_करें	functional-proposal
 바꾸기	बदलें_मान	functional-proposal
 바꿈요청	परिवर्तित_करें_अनुरोध	functional-proposal
@@ -456,6 +487,7 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 받음	स्वीकार_करें_कनेक्शन	functional-proposal
 방송	प्रसारण_मान	functional-proposal
 방식	विधि_मोड	functional-proposal
+방향	दिशा	functional-proposal
 배열	सरणी_मान	functional-proposal
 배열돌려주기	वापस_करें_सरणी	functional-proposal
 배열만들기	आवंटित_करें_सरणी	functional-proposal
@@ -579,6 +611,7 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 빌드경로	बिल्ड_पथ	functional-proposal
 빌드표식	बिल्ड_मार्कर	functional-proposal
 빌드하기	बिल्ड	functional-proposal
+빼기	ऋण	functional-proposal
 뿌리	मूल_मान	functional-proposal
 뿌리주소	मूल_पता	functional-proposal
 사각그림	रेक्_टेंगल_भरण	functional-proposal
@@ -661,7 +694,10 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 상태예외	अवस्था_अपवाद	functional-proposal
 상태포트	स्थिति_पोर्ट	functional-proposal
 상호통신망등록	रजिस्टर_इंटरनेट_प्रोटोकॉल	functional-proposal
+새라이브러리	नयी_लाइब्रेरी	functional-proposal
 새번호	नया_नंबर	functional-proposal
+새이름	नया_नाम	functional-proposal
+색	रंग	functional-proposal
 색인	लुकअप_इंडेक्स	functional-proposal
 생성	जनरेट_करें	functional-proposal
 생성이름	निर्मितनाम	functional-proposal
@@ -673,6 +709,7 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 선택	चयन_मान	functional-proposal
 선택기	सिलेक्टर_a916db4e	functional-proposal
 선택사항	विकल्प	functional-proposal
+설명	विवरण	functional-proposal
 설정	विन्यास	functional-proposal
 설정값	सेटिंग_मान	functional-proposal
 설정경로	सेटिंग_पथ	functional-proposal
@@ -685,9 +722,11 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 설정확인	सत्यापित_करें_सेटिंग	functional-proposal
 설치	इंस्टॉल_करें_मान	functional-proposal
 설치경로	स्थापना_पथ	functional-proposal
+성공	सफलता	functional-proposal
 세로	अनुलंब_पद	functional-proposal
 세로이동	अनुलंब	functional-proposal
 셈통	काउंटर_मान	functional-proposal
+셋째	तीसरा	functional-proposal
 셸	शेल	functional-proposal
 셸대기중	शेल_प्रतीक्षा_कर_रहा_है	functional-proposal
 셸도구	शेल_उपकरण	functional-proposal
@@ -704,6 +743,7 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 소유표식	स्वामित्व_मार्कर	functional-proposal
 소켓	सॉकेट_मान	functional-proposal
 소켓연결	सॉकेट_ब्रिज	functional-proposal
+속도	गति	functional-proposal
 속성	विशेषता_मान	functional-proposal
 속성값	विशेषता_डेटा	functional-proposal
 속성건너	छोड़ें_विशेषता	functional-proposal
@@ -713,10 +753,12 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 손님	अतिथि_मान	functional-proposal
 손잡이	हैंडल_मान	functional-proposal
 송신	भेजें_मान	functional-proposal
+수	संख्या	functional-proposal
 수16	पूर्णांक_16	functional-proposal
 수32	पूर्णांक_32	functional-proposal
 수문자	अंक_कैरेक्टर	functional-proposal
 수용량	बफ़र_क्षमता	functional-proposal
+수정	सुधारें	functional-proposal
 순서	क्रम_मान	functional-proposal
 순서들	क्रम_सूची	functional-proposal
 순환	चक्र_मान	functional-proposal
@@ -751,6 +793,7 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 시작클래스	एन्ट्री_कक्षा	functional-proposal
 시작하기	प्रारंभ_कार्य	functional-proposal
 시피유권한	प्रोसेसर_अनुमति_लेवल	functional-proposal
+시험	परीक्षण	functional-proposal
 시험목록	परिक्षण_सूची	functional-proposal
 시험사례	परिक्षण_विषय	functional-proposal
 식	व्यंजक_मान	functional-proposal
@@ -809,6 +852,7 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 씨	सी_स्रोत	functional-proposal
 씨앗	सीड_मान	functional-proposal
 씨앗상태	मूल_अवस्था	functional-proposal
+아래	नीचे	functional-proposal
 아이피	IP_पता	functional-proposal
 안내	ReadMe_फ़ाइल_eb81d7d9	functional-proposal
 안내문	संकेत	functional-proposal
@@ -853,6 +897,7 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 연결다리	ब्रिज	functional-proposal
 연결닫기	बंद_कनेक्शन	functional-proposal
 연결대기한도	कार्य_संचय	functional-proposal
+연결됨	कनेक्टेड	functional-proposal
 연결요청처리	हैंडल_कनेक्शन_अनुरोध	functional-proposal
 연결장치	कनेक्शन_उपकरण	functional-proposal
 연결제어	कनेक्शन_नियंत्रण	functional-proposal
@@ -892,10 +937,12 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 예외종	अपवाद_कक्षा	functional-proposal
 예외참조	अपवाद_संदर्भ	functional-proposal
 예외처리	हैंडल_अपवाद	functional-proposal
+예제	उदाहरण	functional-proposal
 오류	त्रुटि	functional-proposal
 오류값	त्रुटि_कोड	functional-proposal
 오류번호	त्रुटि_संख्या	functional-proposal
 오류참조	त्रुटि_संदर्भ	functional-proposal
+오른쪽	दाहिना	functional-proposal
 오프라인	सूचना_प्रौद्योगिकी_ऑफलाइन	functional-proposal
 올리기	अपलोड_फ़ाइलें	functional-proposal
 올릴이름	अपलोड_नाम	functional-proposal
@@ -911,6 +958,7 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 외부원문	अपस्ट्रीम	functional-proposal
 외부접속안내	बाहरी_कनेक्शन_मार्गदर्शिका	functional-proposal
 외부참조	बाहरी_संदर्भ	functional-proposal
+왼쪽	बायाँ	functional-proposal
 요소	तत्व_मान	functional-proposal
 요약	सारांश_मान	functional-proposal
 요청	अनुरोध	functional-proposal
@@ -953,7 +1001,9 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 원소형식	घटक	functional-proposal
 원천	लिगेसी_स्रोत	functional-proposal
 원천파일	लिगेसी_स्रोत_फ़ाइलें	functional-proposal
+웹	वेब	functional-proposal
 웹읽기	पढें_वेब	functional-proposal
+위	ऊपर	functional-proposal
 위치	स्थान	functional-proposal
 위치값	पद_मान	functional-proposal
 위치얻기	दूरस्थ_कंप्यूटर_से_फ़ाइल_लेना_पद	functional-proposal
@@ -1043,6 +1093,8 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 읽을크기	पढें_आकार	functional-proposal
 읽음	पढें_परिणाम	functional-proposal
 임시파일	अस्थायी_फ़ाइल	functional-proposal
+입력	इनपुट	functional-proposal
+입력줄	इनपुट_लाइन	functional-proposal
 입력칸	पाठ_फ़ील्ड	functional-proposal
 입력파일	इनपुट_फ़ाइल	functional-proposal
 입력흐름	इनपुट_प्रवाह	functional-proposal
@@ -1072,6 +1124,7 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 자리	पद_इंडेक्स	functional-proposal
 자리값	इंडेक्स_मान	functional-proposal
 자릿값	अंक	functional-proposal
+자바	जावा	functional-proposal
 자바도구	जावासाधन	functional-proposal
 자식	बच्चा_मान	functional-proposal
 자식공간	बच्चा_स्थान	functional-proposal
@@ -1152,6 +1205,7 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 접근값	पहुँच_मान	functional-proposal
 접근권한	अनुमतियाँ	functional-proposal
 접근표시	पहुँच_मार्कर	functional-proposal
+접두	उपसर्ग	functional-proposal
 접속	कनेक्शन_e05f319b	functional-proposal
 접속번호	पोर्ट_संख्या	functional-proposal
 접속설정	प्रोफ़ाइल	functional-proposal
@@ -1170,6 +1224,7 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 정수저장	स्टोर_पूर्णांक	functional-proposal
 정수형	पूर्णांक_लिखें	functional-proposal
 정의	परिभाषा_मान	functional-proposal
+정적	स्थिर	functional-proposal
 제거	निकालें_एन्ट्री	functional-proposal
 제거여부	निकालें_01c31495	functional-proposal
 제목	विंडो_शीर्षक	functional-proposal
@@ -1182,6 +1237,7 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 제어연결	नियंत्रण	functional-proposal
 제이코로스	JFjiOS	functional-proposal
 제한시간	समय_सीमा	functional-proposal
+조각	खंडा	functional-proposal
 조건	शर्त	functional-proposal
 조회	क्वेरी_मान	functional-proposal
 종	कक्षा_परिभाषा	functional-proposal
@@ -1201,6 +1257,7 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 종찾기	खोजें_कक्षा_परिभाषा	functional-proposal
 종초기화	प्रारंभ_करें_कक्षा_परिभाषा	functional-proposal
 종크기	कक्षा_परिभाषा_आकार	functional-proposal
+좌표	निर्देशांक	functional-proposal
 좌표쌍	समन्वय_जोड़ी	functional-proposal
 주기억파일체계	मेमोरी_फ़ाइल_सिस्टम	functional-proposal
 주변장치	एक्सेसरी	functional-proposal
@@ -1217,6 +1274,7 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 주소글	पता_पाठ	functional-proposal
 주소문자	पता_कैरेक्टर	functional-proposal
 주소바이트	पता_बाइट	functional-proposal
+주소범위	पता_सीमा	functional-proposal
 주소변환제어	पता_अनुवाद_नियंत्रण	functional-proposal
 주소설정	सेट_पता	functional-proposal
 주소쓰기	लिखना_पता	functional-proposal
@@ -1240,6 +1298,7 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 줄쓰기	लिखना_लाइन	functional-proposal
 줄읽기	निवेश_पंक्ति_पढ़ना	functional-proposal
 줄편집	लाइन_संपादक	functional-proposal
+중앙처리장치	प्रोसेसर	functional-proposal
 중지	रोकें	functional-proposal
 중첩	नेस्टिंग_मान	functional-proposal
 증가	वृद्धि_मान	functional-proposal
@@ -1278,6 +1337,8 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 쪽찾기	खोजें_पेज	functional-proposal
 쪽크기	पृष्ठ_आकार	functional-proposal
 쪽표	पेज_तालिका	functional-proposal
+차이	भेद	functional-proposal
+참	सही	functional-proposal
 참거짓	बूलियन_मान	functional-proposal
 참조	संदर्भ	functional-proposal
 참조얻기	दूरस्थ_कंप्यूटर_से_फ़ाइल_लेना_संदर्भ	functional-proposal
@@ -1311,17 +1372,21 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 처리차례	संसाधन_क्रम	functional-proposal
 처리한도	आवंटित_बजट	functional-proposal
 첨자	सबस्क्रिप्ट_मान	functional-proposal
+첫째	पहला	functional-proposal
 체계	ऑपरेटिंग_सिस्टम_मान	functional-proposal
 체계도구	सिस्टम_उपकरण	functional-proposal
 체계이름	सिस्टम_नाम	functional-proposal
 체계정보	सिस्टम_विवरण	functional-proposal
 체계조회	क्वेरी_सिस्टम	functional-proposal
+초	सेकंड	functional-proposal
 초기	प्रारंभिक_स्थिति	functional-proposal
 초기화	आरंभ	functional-proposal
 초점	फ़ोकस	functional-proposal
 초점알리기	सिग्नल_फ़ोकस	functional-proposal
 초점요소	केंद्रित	functional-proposal
 최근	हाल_ही_का_मान	functional-proposal
+최대	अधिकतम	functional-proposal
+최소	न्यूनतम	functional-proposal
 추가	जोड़ें_एन्ट्री	functional-proposal
 추적기록	ट्रेस_लॉग	functional-proposal
 출력	निर्गम	functional-proposal
@@ -1395,6 +1460,7 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 통과	पास_करें_मान	functional-proposal
 통로	चैनल_एन्ट्री	functional-proposal
 통로번호	चैनल	functional-proposal
+통신	संचार	functional-proposal
 통신기억	नेटवर्क_मेमोरी	functional-proposal
 통신끝점	सॉकेट_एंडपॉइंट_3db661a2	functional-proposal
 통신끝점닫기	बंद_सॉकेट_एंडपॉइंट	functional-proposal
@@ -1428,6 +1494,7 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 통신주소읽기	पढें_सॉकेट_पता	functional-proposal
 통신주소형	सॉकेट_पता_लिखें	functional-proposal
 통신창구	नेटवर्क_पोर्ट	functional-proposal
+특수	विशेष	functional-proposal
 특수문자	विशेष_वर्ण	functional-proposal
 틀	फ़्रेम_इंडेक्स	functional-proposal
 틀스택	फ़्रेम_स्टैक	functional-proposal
@@ -1437,6 +1504,7 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 틀초기화	प्रारंभ_करें_फ़्रेम	functional-proposal
 틀함수	फ़्रेम_विधि	functional-proposal
 틱	टिक_मान	functional-proposal
+파이썬	पाइथन	functional-proposal
 파일	संचिका	functional-proposal
 파일객체열기	जारी_फ़ाइल_ऑब्जेक्ट	functional-proposal
 파일기술자	फ़ाइल_हैंडल	functional-proposal
@@ -1541,13 +1609,17 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 프로그램머리크기	ऐप_हेडर_आकार	functional-proposal
 프로그램머리항목크기	ऐप_हेडर_एन्ट्री_आकार	functional-proposal
 프로그램실행	चलाएँ_ऐप	functional-proposal
+플래그	पताका	functional-proposal
 필드	फ़ील्ड_मान	functional-proposal
 필드상수	कस्टम_नियंत्रण_अचर	functional-proposal
 필드이름	फ़ील्ड_नाम	functional-proposal
+하나	एक	functional-proposal
+하드웨어	हार्डवेयर	functional-proposal
 한국	फ़िजी	functional-proposal
 한국어	हिंदी	functional-proposal
 한단계실행	निष्पादित_करें_चरण	functional-proposal
 한바이트	पढें_बाइट	functional-proposal
+한쌍	जोड़ा	functional-proposal
 할당	आवंटित_करें_संग्रहण	functional-proposal
 할당마당	आबंटन_एरेना	functional-proposal
 할일	कार्य_एक्शन	functional-proposal
@@ -1618,6 +1690,7 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 호스트시작	आयोजक_स्टार्टअप	functional-proposal
 호스트주소	आयोजक_पता	functional-proposal
 호출틀	फ़्रेम	functional-proposal
+화면	स्क्रीन	functional-proposal
 화면갈무리	स्क्रीनशॉट	functional-proposal
 화면마당	डेस्कटॉप	functional-proposal
 화면요소	विजेट	functional-proposal
@@ -1638,10 +1711,13 @@ c문자열	सी_स्ट्रिंग	functional-proposal
 확장	एक्सटेंशन_मान	functional-proposal
 확장오류	एक्सटेंशन_त्रुटि	functional-proposal
 확정	कमिट_मान	functional-proposal
+환경	पर्यावरण	functional-proposal
 활동시각	गतिविधि	functional-proposal
 활성	सक्रिय	functional-proposal
 활성인가	सूचना_प्रौद्योगिकी_सक्रिय	functional-proposal
 활성화	चालू_करें	functional-proposal
+회전	परिसंचरण	functional-proposal
+후보	प्रत्याशी	functional-proposal
 흐름	स्ट्रीम_मान	functional-proposal
 흐름목록	स्ट्रीम्स	functional-proposal
 흐름쓰기	लिखना_स्ट्रीम	functional-proposal

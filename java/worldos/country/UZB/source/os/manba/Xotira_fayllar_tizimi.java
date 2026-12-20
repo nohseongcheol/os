@@ -56,13 +56,13 @@ public final class Xotira_fayllar_tizimi {
             : "임시 Fayl 8칸, 파일당 16384바이트; 다시 시작하면 사라짐\n");
     }
 
-    static void Buyruq(int[] 입력, int Bajarish, int uzunlik_VALUE, int Amal) {
-        while (Bajarish < uzunlik_VALUE && 입력[Bajarish] == ' ') Bajarish++;
+    static void Buyruq(int[] Kiritish, int Bajarish, int uzunlik_VALUE, int Amal) {
+        while (Bajarish < uzunlik_VALUE && Kiritish[Bajarish] == ' ') Bajarish++;
         int 끝 = uzunlik_VALUE;
-        while (끝 > Bajarish && 입력[끝 - 1] == ' ') 끝--;
+        while (끝 > Bajarish && Kiritish[끝 - 1] == ' ') 끝--;
         int 수 = 끝 - Bajarish;
         if (수 < 1 || 수 > 63) { SMS_Terminal.Yozish("올바르지 않은 Fayl Nomi\n"); return; }
-        for (int in_kiritish = 0; in_kiritish < 64; in_kiritish++) Nomi[in_kiritish] = in_kiritish < 수 ? 입력[Bajarish + in_kiritish] : 0;
+        for (int in_kiritish = 0; in_kiritish < 64; in_kiritish++) Nomi[in_kiritish] = in_kiritish < 수 ? Kiritish[Bajarish + in_kiritish] : 0;
         int INDEX = FIND_kiritish(Nomi, 수);
         if (INDEX == -22) { SMS_Terminal.Yozish("올바르지 않은 Fayl Nomi\n"); return; }
         if (Amal == 0) {
@@ -76,16 +76,16 @@ public final class Xotira_fayllar_tizimi {
         } else { 이름들[INDEX * 64] = 0; o_lcham_Ro_yxat[INDEX] = 0; SMS_Terminal.Yozish("파일을 지웠습니다\n"); }
     }
 
-    static boolean 정확(int[] 입력, int uzunlik_VALUE, String 문구) {
+    static boolean 정확(int[] Kiritish, int uzunlik_VALUE, String 문구) {
         if (uzunlik_VALUE != 문구.length()) return false;
-        for (int in_kiritish = 0; in_kiritish < uzunlik_VALUE; in_kiritish++) if (입력[in_kiritish] != 문구.charAt(in_kiritish)) return false;
+        for (int in_kiritish = 0; in_kiritish < uzunlik_VALUE; in_kiritish++) if (Kiritish[in_kiritish] != 문구.charAt(in_kiritish)) return false;
         return true;
     }
 
-    static void 편집줄(int[] 입력, int uzunlik_VALUE, boolean satr_to_lib_ketish) {
-        if (정확(입력, uzunlik_VALUE, ".cancel")) {
+    static void 편집줄(int[] Kiritish, int uzunlik_VALUE, boolean satr_to_lib_ketish) {
+        if (정확(Kiritish, uzunlik_VALUE, ".cancel")) {
             편집중 = false; SMS_Terminal.Yozish("취소했습니다. 원래 파일은 그대로입니다\n");
-        } else if (정확(입력, uzunlik_VALUE, ".save")) {
+        } else if (정확(Kiritish, uzunlik_VALUE, ".save")) {
             편집중 = false;
             if (to_lib_ketish_VALUE) { SMS_Terminal.Yozish("입력이 너무 깁니다. 원래 파일은 그대로입니다\n"); return; }
             int 수 = 0;
@@ -95,19 +95,19 @@ public final class Xotira_fayllar_tizimi {
             SMS_Terminal.수쓰기(o_lchov); SMS_Terminal.문자(10);
         } else if (satr_to_lib_ketish || uzunlik_VALUE + 1 > 최대크기 - tahrirlamoq_o_lcham) to_lib_ketish_VALUE = true;
         else {
-            for (int 수 = 0; 수 < uzunlik_VALUE; 수++) tahrirlamoq_VALUE[tahrirlamoq_o_lcham++] = 입력[수];
+            for (int 수 = 0; 수 < uzunlik_VALUE; 수++) tahrirlamoq_VALUE[tahrirlamoq_o_lcham++] = Kiritish[수];
             tahrirlamoq_VALUE[tahrirlamoq_o_lcham++] = 10;
         }
     }
 
-    static void 예제(String Fayl, String tarkib_VALUE) {
+    static void misol(String Fayl, String tarkib_VALUE) {
         for (int 수 = 0; 수 < 64; 수++) Nomi[수] = 수 < Fayl.length() ? Fayl.charAt(수) : 0;
         for (int 수 = 0; 수 < tarkib_VALUE.length(); 수++) tahrirlamoq_VALUE[수] = tarkib_VALUE.charAt(수);
         Store_VALUE(Nomi, Fayl.length(), tahrirlamoq_VALUE, tarkib_VALUE.length());
     }
 
     static void Tayyorlamoq() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        misol("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int Guruh_VALUE = qurilma_VALUE.자바파일묶음(), Hajmi = qurilma_VALUE.자바파일묶음크기();
         if (Hajmi < 8 || 실행관리.수(Guruh_VALUE) != 0x464a4b4a) { SMS_Terminal.Yozish("올바르지 않은 Java Fayl Guruh_VALUE\n"); return; }
         int element_COUNT = 실행관리.수(Guruh_VALUE + 4);

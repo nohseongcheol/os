@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[Loop_COUNT][biðminni_breyta_stærð];
     unsigned char senda[Loop_COUNT][biðminni_breyta_stærð];
     uint16_t nota_VALUE, 생산;
-    int 물리주소, Undirbúa, 속도;
+    int 물리주소, Undirbúa, ferð;
     uint32_t 집계[5];
     uintptr_t sannprófa_Áfram_vara;
 } vírað_VALUE __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *tæki_VALUE) {
         물리읽기(BRGPHY_MII_BMSR);
         int staða_VALUE_e10195a1 = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned aðferð_MODE = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = aðferð_MODE == 7 ? 1000 : aðferð_MODE == 5 ? 100 : aðferð_MODE == 2 ? 10 : 0;
-        vírað_VALUE.속도 = staða_VALUE_e10195a1 >= 0 && (staða_VALUE_e10195a1 & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (vírað_VALUE.속도) {
+        int ferð = aðferð_MODE == 7 ? 1000 : aðferð_MODE == 5 ? 100 : aðferð_MODE == 2 ? 10 : 0;
+        vírað_VALUE.ferð = staða_VALUE_e10195a1 >= 0 && (staða_VALUE_e10195a1 & BRGPHY_BMSR_LINK) ? ferð : 0;
+        if (vírað_VALUE.ferð) {
             uint32_t Stillingar = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Stillingar &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Stillingar | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Stillingar = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Stillingar | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Stillingar | (ferð == 1000 ? GENET_UMAC_CMD_SPEED_1000 : ferð == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(tæki_VALUE)) netif_set_link_up(tæki_VALUE);
         } else if (netif_is_link_up(tæki_VALUE)) netif_set_link_down(tæki_VALUE);
     }
@@ -253,8 +253,8 @@ void 유선망살피기(struct netif *tæki_VALUE) {
         samstilla();
         uint32_t staða_VALUE_e10195a1 = 유선저장기(GENET_RX_DESC_STATUS(staða_INDEX));
         unsigned lengd_VALUE = (staða_VALUE_e10195a1 & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((staða_VALUE_e10195a1 & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || lengd_VALUE < 16 || lengd_VALUE > 1538) vírað_VALUE.집계[4]++;
+        uint32_t jaðar = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((staða_VALUE_e10195a1 & (jaðar | GENET_RX_DESC_STATUS_RX_ERROR)) != jaðar || lengd_VALUE < 16 || lengd_VALUE > 1538) vírað_VALUE.집계[4]++;
         else {
             CLEAN_skyndiminni(vírað_VALUE.받기[staða_INDEX], lengd_VALUE, 1);
             struct pbuf *gögn = pbuf_alloc(PBUF_RAW, lengd_VALUE - 2, PBUF_POOL);
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *tæki_VALUE) {
     }
 }
 uint32_t 유선망집계(unsigned færsla_VALUE) {
-    return færsla_VALUE < 5 ? vírað_VALUE.집계[færsla_VALUE] : færsla_VALUE == 5 ? vírað_VALUE.속도 : færsla_VALUE == 6 ? vírað_VALUE.Undirbúa : 0;
+    return færsla_VALUE < 5 ? vírað_VALUE.집계[færsla_VALUE] : færsla_VALUE == 5 ? vírað_VALUE.ferð : færsla_VALUE == 6 ? vírað_VALUE.Undirbúa : 0;
 }

@@ -19,10 +19,10 @@ public final class võrk_Tööriistad {
                 | (andmed[Asukoht + 3] & 0xffL);
     }
 
-    public static int pilv_kontrollsumma(byte[] andmed, int Käivita_2, int 길이) {
-        tšekk_vahemik(andmed, Käivita_2, 길이);
+    public static int pilv_kontrollsumma(byte[] andmed, int Käivita_2, int pikkus) {
+        tšekk_vahemik(andmed, Käivita_2, pikkus);
         long SUM_VALUE = 0;
-        int 끝 = Käivita_2 + 길이;
+        int 끝 = Käivita_2 + pikkus;
         int Asukoht = Käivita_2;
         while (Asukoht + 1 < 끝) {
             SUM_VALUE += 큰순서짧은정수(andmed, Asukoht);
@@ -57,8 +57,8 @@ public final class võrk_Tööriistad {
         return versioon_VALUE == 4 && 머리길이 >= 20 && andmed.length - Asukoht >= 머리길이;
     }
 
-    private static void tšekk_vahemik(byte[] andmed, int Käivita_2, int 길이) {
-        if (andmed == null || Käivita_2 < 0 || 길이 < 0 || Käivita_2 > andmed.length - 길이) {
+    private static void tšekk_vahemik(byte[] andmed, int Käivita_2, int pikkus) {
+        if (andmed == null || Käivita_2 < 0 || pikkus < 0 || Käivita_2 > andmed.length - pikkus) {
             throw new IllegalArgumentException("võrk_Virn andmed 범위를 벗어났습니다.");
         }
     }

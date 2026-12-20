@@ -65,35 +65,35 @@ def چلاؤ():
                 인수=['ssh','-v']+list(추가)+['-p',str(شیل_دہانہ),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',ہدایت_قدر]
-                결과=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                نَتِیجَہ=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                                     env=환경,start_new_session=True,timeout=50)
-                return 결과
-            결과=محفوظ_شیل('!' + سیٹنگاں['ssh_password'], 'echo SHOULD_NOT_RUN')
-            (출력/'ssh-rejected.log').write_bytes(결과.stderr)
-            assert 결과.returncode!=0 and b'Permission denied' in 결과.stderr and b'SHOULD_NOT_RUN' not in لاگ_صف, 결과.stderr
+                return نَتِیجَہ
+            نَتِیجَہ=محفوظ_شیل('!' + سیٹنگاں['ssh_password'], 'echo SHOULD_NOT_RUN')
+            (출력/'ssh-rejected.log').write_bytes(نَتِیجَہ.stderr)
+            assert نَتِیجَہ.returncode!=0 and b'Permission denied' in نَتِیجَہ.stderr and b'SHOULD_NOT_RUN' not in لاگ_صف, نَتِیجَہ.stderr
             رپورٹ_قدر['checks'].append('SSH incorrect password rejected')
             time.sleep(.5)
-            결과=محفوظ_شیل(سیٹنگاں['ssh_password'], 'echo SSH_NATIVE_PASS')
-            (출력/'ssh.log').write_bytes(결과.stderr)
-            (출력/'ssh-output.txt').write_bytes(결과.stdout)
-            assert 결과.returncode==0 and b'SSH_NATIVE_PASS' in 결과.stdout, (결과.returncode,결과.stdout,결과.stderr)
+            نَتِیجَہ=محفوظ_شیل(سیٹنگاں['ssh_password'], 'echo SSH_NATIVE_PASS')
+            (출력/'ssh.log').write_bytes(نَتِیجَہ.stderr)
+            (출력/'ssh-output.txt').write_bytes(نَتِیجَہ.stdout)
+            assert نَتِیجَہ.returncode==0 and b'SSH_NATIVE_PASS' in نَتِیجَہ.stdout, (نَتِیجَہ.returncode,نَتِیجَہ.stdout,نَتِیجَہ.stderr)
             رپورٹ_قدر['checks'].append('OpenSSH password authentication and native shell exec')
-            assert b'cipher: aes128-ctr MAC: hmac-sha2-256' in 결과.stderr, 결과.stderr
+            assert b'cipher: aes128-ctr MAC: hmac-sha2-256' in نَتِیجَہ.stderr, نَتِیجَہ.stderr
             رپورٹ_قدر['checks'].append('Negotiated allowlisted AES-CTR / HMAC-SHA256')
             print('SSH authentication / exec PASS',flush=True)
             time.sleep(.3)
-            결과=محفوظ_شیل(سیٹنگاں['ssh_password'], 'cd /example/java; java 출력예제; cd /')
-            assert 결과.returncode==0 and 'JAVA 출력: 안녕하세요 😀'.encode() in 결과.stdout,결과.stdout
+            نَتِیجَہ=محفوظ_شیل(سیٹنگاں['ssh_password'], 'cd /example/java; java 출력예제; cd /')
+            assert نَتِیجَہ.returncode==0 and 'JAVA 출력: 안녕하세요 😀'.encode() in نَتِیجَہ.stdout,نَتِیجَہ.stdout
             رپورٹ_قدر['checks'].append('SSH executes EL0 Java example with UTF-8 output')
             time.sleep(.3)
-            결과=محفوظ_شیل(سیٹنگاں['ssh_password'], 'missing_remote_command')
-            assert 결과.returncode==127,결과.returncode
+            نَتِیجَہ=محفوظ_شیل(سیٹنگاں['ssh_password'], 'missing_remote_command')
+            assert نَتِیجَہ.returncode==127,نَتِیجَہ.returncode
             رپورٹ_قدر['checks'].append('SSH nonzero command exit status')
             time.sleep(.3)
-            결과=محفوظ_شیل(سیٹنگاں['ssh_password'], 'cat /example/java/창예제.java', ('-o', 'RekeyLimit=1K'))
-            (출력/'ssh-rekey.log').write_bytes(결과.stderr)
-            assert 결과.returncode==0 and 'class 창예제'.encode() in 결과.stdout, (결과.returncode,결과.stdout,결과.stderr)
-            assert 결과.stderr.count(b'SSH2_MSG_NEWKEYS received')>=2, 결과.stderr
+            نَتِیجَہ=محفوظ_شیل(سیٹنگاں['ssh_password'], 'cat /example/java/창예제.java', ('-o', 'RekeyLimit=1K'))
+            (출력/'ssh-rekey.log').write_bytes(نَتِیجَہ.stderr)
+            assert نَتِیجَہ.returncode==0 and 'class 창예제'.encode() in نَتِیجَہ.stdout, (نَتِیجَہ.returncode,نَتِیجَہ.stdout,نَتِیجَہ.stderr)
+            assert نَتِیجَہ.stderr.count(b'SSH2_MSG_NEWKEYS received')>=2, نَتِیجَہ.stderr
             رپورٹ_قدر['checks'].append('OpenSSH rekey during native command output')
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(شیل_دہانہ),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
@@ -139,22 +139,22 @@ def چلاؤ():
             رپورٹ_قدر['checks'].append('VNC incorrect password rejected')
             جڑو,حالت_قدر=화면인증(سیٹنگاں['vnc_password']);assert حالت_قدر==0
             with جڑو:
-                جڑو.sendall(b'\x01');초기=정확히(جڑو,24);너비,높이=struct.unpack('!HH',초기[:4]);ناں=정확히(جڑو,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==ناں
+                جڑو.sendall(b'\x01');초기=정확히(جڑو,24);너비,بوٹا=struct.unpack('!HH',초기[:4]);ناں=정확히(جڑو,struct.unpack('!I',초기[20:24])[0])
+                assert (너비,بوٹا)==(640,480) and b'jkoros native'==ناں
                 def 화면(증분=0):
-                    جڑو.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(جڑو,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    ڈرائنگ_قدر=bytearray(너비*높이*4)
+                    جڑو.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,بوٹا));머리=정확히(جڑو,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    ڈرائنگ_قدر=bytearray(너비*بوٹا*4)
                     for _ in range(수):
-                        x_محدد,세로좌표,영역너비,영역높이,طریقہ_موڈ=struct.unpack('!HHHHi',정확히(جڑو,12));assert طریقہ_موڈ==0 and x_محدد+영역너비<=너비 and 세로좌표+영역높이<=높이
+                        x_محدد,세로좌표,영역너비,영역높이,طریقہ_موڈ=struct.unpack('!HHHHi',정확히(جڑو,12));assert طریقہ_موڈ==0 and x_محدد+영역너비<=너비 and 세로좌표+영역높이<=بوٹا
                         دانہ=정확히(جڑو,영역너비*영역높이*4);합계+=len(دانہ)
                         for لائن in range(영역높이):ڈرائنگ_قدر[((세로좌표+لائن)*너비+x_محدد)*4:((세로좌표+لائن)*너비+x_محدد+영역너비)*4]=دانہ[لائن*영역너비*4:(لائن+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(ڈرائنگ_قدر),'raw','BGRX').save(str(출력/'native-vnc.png'))
+                        Image.frombytes('RGB',(너비,بوٹا),bytes(ڈرائنگ_قدر),'raw','BGRX').save(str(출력/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=화면();assert 수>0 and 합계==너비*بوٹا*4
                 رپورٹ_قدر['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=화면(1);assert 합계<너비*بوٹا*4
                 رپورٹ_قدر['checks'].append('RFB incremental update')
                 처음=len(لاگ_صف)
                 for کریکٹر_قدر in 'echo VNC_NATIVE_PASS\r':

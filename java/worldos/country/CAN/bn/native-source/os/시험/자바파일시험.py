@@ -11,8 +11,8 @@ from 자바시험 import সম্পাদন_মান, অতিথি_ফা
 def কার্যকর_করুন_আদেশ():
     পরিমাপ = {}
     উৎস_নথি = (অবস্থান.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
-    for 종류 in ('elf', 'iso'):
-        মেশিন = কল্পিত_মেশিন(অবস্থান / ('build/kernel.' + 종류), 종류, নেটওয়ার্ক_মান=False)
+    for জিনিস in ('elf', 'iso'):
+        মেশিন = কল্পিত_মেশিন(অবস্থান / ('build/kernel.' + জিনিস), জিনিস, নেটওয়ার্ক_মান=False)
         try:
             সম্পাদন_মান(মেশিন, 'FileDemo.java', উৎস_নথি)
             মেশিন.আদেশ('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
@@ -38,10 +38,10 @@ public class FileDemo {
             মেশিন.আদেশ('javac FileDemo.java', ['Exit: 0'])
             মেশিন.আদেশ('java FileDemo', ['FileNotFoundException', 'Exit: 1'])
             মেশিন.আদেশ('run hello recovered', ['Exit: 0'])
-            পরিমাপ[종류] = মেশিন.লগ_সারি.decode('utf-8', 'replace')
+            পরিমাপ[জিনিস] = মেশিন.লগ_সারি.decode('utf-8', 'replace')
         finally:
             মেশিন.বন্ধ_করুন()
-        print('PASS:', 종류, '게스트 Java নথির_নাম সৃষ্টি_করুন/이어쓰기/বাইট_মান/EOF/닫힘/বিফলতা_মান/OpenJDK 교차 কার্যকর_করুন_আদেশ', flush=True)
+        print('PASS:', জিনিস, '게스트 Java নথির_নাম সৃষ্টি_করুন/이어쓰기/বাইট_মান/EOF/닫힘/বিফলতা_মান/OpenJDK 교차 কার্যকর_করুন_আদেশ', flush=True)
     (অবস্থান / 'build/자바파일시험.json').write_text(json.dumps(পরিমাপ, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':

@@ -66,7 +66,7 @@ máquina_Word 보드원시글자읽기(void) {
     return VALOR & 255;
 }
 máquina_Word 보드글자읽기(void) {
-    network_poll();
+    통신망살피기();
     static unsigned 꾸러미안쪽,사용량; static unsigned char paquete_datos[6];
     if(Terminal_pendente())return (uint32_t)-4096;
     if(Secuencias){int32_t código_de_carácter=자바셸입력();if(código_de_carácter!=-3)return (uint32_t)código_de_carácter;}
@@ -88,8 +88,8 @@ máquina_Word Panel_Stop(máquina_Word Estado_VALOR) {
     직렬글출력("\r\nHALTED "); 직렬열여섯진출력(Estado_VALOR); 직렬글출력("\r\n");
     for (;;) __asm__ volatile("wfe");
 }
-void 커널중단(const char *까닭) __attribute__((noreturn));
-void 커널중단(const char *까닭) { 직렬글출력("\r\nPANIC: "); 직렬글출력(까닭); Panel_Stop(1); __builtin_unreachable(); }
+void 커널중단(const char *causa) __attribute__((noreturn));
+void 커널중단(const char *causa) { 직렬글출력("\r\nPANIC: "); 직렬글출력(causa); Panel_Stop(1); __builtin_unreachable(); }
 void Panel_excepción(máquina_Word excepción_Estado, máquina_Word comando_cargo, máquina_Word non_válido_ENDEREZO) {
     직렬글출력("\r\nEXCEPTION ESR="); 직렬열여섯진출력(excepción_Estado);
     직렬글출력(" PC="); 직렬열여섯진출력(comando_cargo); 직렬글출력(" FAR="); 직렬열여섯진출력(non_válido_ENDEREZO);
@@ -118,11 +118,11 @@ void 보드준비(void) {
     caixa_de_correo_datos[0] = 36; caixa_de_correo_datos[1] = 0; caixa_de_correo_datos[2] = 0x38002; caixa_de_correo_datos[3] = 12;
     caixa_de_correo_datos[4] = 0; caixa_de_correo_datos[5] = 2; caixa_de_correo_datos[6] = 48000000; caixa_de_correo_datos[7] = 0; caixa_de_correo_datos[8] = 0;
     int 시계정상 = caixa_de_correo();
-    uint32_t 속도 = 시계정상 && caixa_de_correo_datos[6] >= 1843200 ? caixa_de_correo_datos[6] : 48000000;
+    uint32_t velocidade = 시계정상 && caixa_de_correo_datos[6] >= 1843200 ? caixa_de_correo_datos[6] : 48000000;
     caixa_de_correo_datos[0]=32; caixa_de_correo_datos[1]=0; caixa_de_correo_datos[2]=0x10005; caixa_de_correo_datos[3]=8; caixa_de_correo_datos[4]=0;
     caixa_de_correo_datos[5]=caixa_de_correo_datos[6]=caixa_de_correo_datos[7]=0;
     if (caixa_de_correo() && caixa_de_correo_datos[4]==0x80000008u) 팔기억킬로바이트=caixa_de_correo_datos[6]/1024;
-    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)속도 * 4 + 57600) / 115200);
+    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)velocidade * 4 + 57600) / 115200);
     máquina_rexistrarse(직렬장치 + 0x44) = 0x7ff;
     máquina_rexistrarse(직렬장치 + 0x24) = 육십사배나눔수 / 64;
     máquina_rexistrarse(직렬장치 + 0x28) = 육십사배나눔수 % 64;
@@ -132,15 +132,15 @@ void 보드준비(void) {
     기억장벽();
     직렬글출력("JKOROS AARCH64 BARE METAL\r\n");
     사용자체계준비();
-    network_init();
+    통신망준비();
 }
-máquina_Word Panel_FTP(máquina_Word Acción) { return (uint32_t)ftp_control((int)Acción); }
+máquina_Word Panel_FTP(máquina_Word Acción) { return (uint32_t)transferencia_de_ficheiros_control((int)Acción); }
 máquina_Word Panel_Rede_estado(máquina_Word introdución_VALOR, máquina_Word ÍNDICE) { return 망상태읽기(introdución_VALOR, ÍNDICE); }
 máquina_Word Panel_Rede_Configuración(máquina_Word Acción, máquina_Word ENDEREZO, máquina_Word máscara_VALOR, máquina_Word pasarela_VALOR) { return (uint32_t)configurar_Rede(Acción, ENDEREZO, máscara_VALOR, pasarela_VALOR); }
 máquina_Word Panel_enviar_resposta(máquina_Word ENDEREZO, máquina_Word orde_VALOR) { return (uint32_t)응답시험시작(ENDEREZO, orde_VALOR); }
 máquina_Word 보드응답읽기(máquina_Word introdución_VALOR) { return (uint32_t)응답시험읽기(introdución_VALOR); }
 máquina_Word 보드전원끄기(void) {
-    ftp_control(0);
+    transferencia_de_ficheiros_control(0);
     for (unsigned ÍNDICE=0; ÍNDICE<32; ÍNDICE++) peche_Rede(ÍNDICE);
     for (unsigned ÍNDICE=0; ÍNDICE<4; ÍNDICE++) Panel_control_do_usuario(32+ÍNDICE);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -177,7 +177,7 @@ máquina_Word 보드화면기억공간(void) {
         0
     };
     for (size_t 순번 = 0; 순번 < sizeof(solicitude)/4; 순번++) caixa_de_correo_datos[순번] = solicitude[순번];
-    // 위 메시지의 real_datos 길이를 사용: 태그 Anexar_introdución 시 duración_VALOR 불일치를 방지한다.
+    // Superior 메시지의 real_datos 길이를 사용: 태그 Anexar_introdución 시 duración_VALOR 불일치를 방지한다.
     caixa_de_correo_datos[0] = sizeof(solicitude);
     if (!caixa_de_correo()) return 0;
     const unsigned 응답들[] = {4, 9, 14, 18, 22, 27, 32};
@@ -207,7 +207,7 @@ static int ao_corrente_tarefa;
 extern void 작업문맥바꾸기(작업문맥 *, 작업문맥 *);
 extern void 자바작업(int32_t);
 máquina_Word Panel_suspender(void) {
-    network_poll();
+    통신망살피기();
     int 이전 = ao_corrente_tarefa, Seguinte_elemento = (이전 + 1) % 3;
     while (Seguinte_elemento != 이전 && !Tecnoloxía_da_información_TI_Atletismo[Seguinte_elemento]) Seguinte_elemento = (Seguinte_elemento + 1) % 3;
     if (Seguinte_elemento != 이전) {
@@ -248,3 +248,20 @@ máquina_Word Panel_consulta_sistema(máquina_Word introdución_VALOR, máquina_
     return 0;
 }
 int *pk_errno_location(void) { static int 오류들[3]; return &오류들[ao_corrente_tarefa]; }
+
+extern __typeof__(Panel_Canle) board_channel __attribute__((alias("Panel_Canle")));
+extern __typeof__(Panel_FTP) board_ftp __attribute__((alias("Panel_FTP")));
+extern __typeof__(Panel_Secuencias) board_streams __attribute__((alias("Panel_Secuencias")));
+extern __typeof__(Panel_Stop) board_stop __attribute__((alias("Panel_Stop")));
+extern __typeof__(Panel_excepción) board_exception __attribute__((alias("Panel_excepción")));
+extern __typeof__(Panel_suspender) board_yield __attribute__((alias("Panel_suspender")));
+extern __typeof__(Panel_tarefa_Estado) board_task_state __attribute__((alias("Panel_tarefa_Estado")));
+extern __typeof__(Panel_tarefa_crear) board_task_create __attribute__((alias("Panel_tarefa_crear")));
+extern __typeof__(보드글자쓰기) board_putc __attribute__((alias("보드글자쓰기")));
+extern __typeof__(보드글자읽기) board_getc __attribute__((alias("보드글자읽기")));
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));
+extern __typeof__(보드예외수준) board_el __attribute__((alias("보드예외수준")));
+extern __typeof__(보드원시글자읽기) board_raw_getc __attribute__((alias("보드원시글자읽기")));
+extern __typeof__(보드준비) board_init __attribute__((alias("보드준비")));
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

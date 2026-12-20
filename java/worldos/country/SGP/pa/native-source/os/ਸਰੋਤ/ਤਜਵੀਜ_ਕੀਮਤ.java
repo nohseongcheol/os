@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** x86 명령과 물리 ਪਤਾ 접근만 담당하는 컴파일러의 제한된 native 경계. */
+/** x86 명령과 물리 ਪਤਾ 접근만 담당하는 컴파일러의 제한된 native ਸੀਂ. */
 public final class ਤਜਵੀਜ_ਕੀਮਤ {
     public static native int ਲਿਖਤ_ਪੱਤਰ_ਮੈਮਰੀ();
     public static native int 자바파일묶음();

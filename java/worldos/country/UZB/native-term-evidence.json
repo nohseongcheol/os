@@ -51,5 +51,762 @@
     "etymology_review": "pending",
     "whole_roles": 1411,
     "pending_roles": 2224
+  },
+  "residual_names": {
+    "global_roles": {
+      "가운데": "oʻrta",
+      "개발": "taraqqiyot",
+      "거리": "masofa",
+      "기계": "mashina",
+      "까닭": "sabab",
+      "너비": "kenglik",
+      "넷째": "toʻrtinchi",
+      "높이": "balandlik",
+      "다섯째": "beshinchi",
+      "둘": "ikki",
+      "둘째": "ikkinchi",
+      "밀리초": "millisoniya",
+      "사각형": "toʻgʻriburchak",
+      "색": "rang",
+      "설명": "Taʼrif",
+      "성공": "muvaffaqiyat",
+      "셋째": "uchinchi",
+      "예제": "misol",
+      "왼쪽": "soʻl",
+      "첫째": "birinchi",
+      "초": "soniya",
+      "판번호": "Versiyasi",
+      "하나": "bir",
+      "하드웨어": "apparat_ta_minot",
+      "한쌍": "juft",
+      "간격": "Oraliq",
+      "나누기": "boʻluv",
+      "나라": "mamlakat",
+      "더하기": "qoʻshuv",
+      "뜻": "maʼno",
+      "빼기": "ayiruv",
+      "속도": "jadal",
+      "종류": "jins",
+      "깊이": "Chuqurligi",
+      "방향": "Yoʻnalish",
+      "새라이브러리": "Yangi_kutubxona",
+      "새이름": "Yangi_nom",
+      "수정": "Oʻzgartirish",
+      "아래": "Pastda",
+      "위": "Yuqorida",
+      "입력": "Kiritish",
+      "입력줄": "Kiritish_qatori",
+      "자바": "Java",
+      "최대": "Maksimum",
+      "최소": "Minimum",
+      "통신": "Aloqa",
+      "특수": "Maxsus",
+      "플래그": "Bayroqlar",
+      "test_낱말": "test_Soʻz",
+      "test_언어": "test_Til",
+      "계속": "Davom_etish",
+      "뒤로": "Ortga"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "oʻrta",
+      "wikt/middle",
+      {
+        "entry_language": "Uzbek",
+        "form": "*orto",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "간격": [
+      "Oraliq",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "개발": [
+      "taraqqiyot",
+      "wikt/development",
+      {
+        "entry_language_code": "uz",
+        "form": "تَرَقِّيَات",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "거리": [
+      "masofa",
+      "wikt/distance",
+      {
+        "entry_language": "Uzbek",
+        "form": "مَسَافَة",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "계속": [
+      "Davom etish",
+      "commonvoice/uz/pages/contribute/common.ftl#continue"
+    ],
+    "글쇠판": [
+      "klaviatura",
+      "cldr/keyboard"
+    ],
+    "기계": [
+      "mashina",
+      "wikt/machine",
+      {
+        "entry_language_code": "uz",
+        "form": "маши́на",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "깊이": [
+      "Chuqurligi",
+      "ui/libreoffice/81f12a100b2e348a"
+    ],
+    "까닭": [
+      "sabab",
+      "wikt/cause",
+      {
+        "entry_language": "Uzbek",
+        "form": "سبب",
+        "language": "chg",
+        "relation": "inherited"
+      }
+    ],
+    "나누기": [
+      "boʻluv",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "mamlakat",
+      "wikt-native/Uzbek",
+      {
+        "entry_language": "Uzbek",
+        "form": "مَمْلَكَة",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "너비": [
+      "kenglik",
+      "wikt/width"
+    ],
+    "넷째": [
+      "toʻrtinchi",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "balandlik",
+      "wikt/height"
+    ],
+    "다섯째": [
+      "beshinchi",
+      "wikt/fifth"
+    ],
+    "닫기": [
+      "Yopish",
+      "ui/gtk/524b0a14d4e89900"
+    ],
+    "더하기": [
+      "qoʻshuv",
+      "cldr/annotation-➕"
+    ],
+    "둘": [
+      "ikki",
+      "wikt/two",
+      {
+        "entry_language": "Uzbek",
+        "form": "*ẹk(k)i",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "ikkinchi",
+      "wikt/second",
+      {
+        "entry_language": "Uzbek",
+        "form": "اكنج",
+        "language": "otk",
+        "relation": "derived"
+      }
+    ],
+    "뒤로": [
+      "Ortga",
+      "commonvoice/uz/pages/demo.ftl#card-button-back"
+    ],
+    "뜻": [
+      "maʼno",
+      "wikt-native/Uzbek",
+      {
+        "entry_language": "Uzbek",
+        "form": "مَعْنَى",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "밀리초": [
+      "millisoniya",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "Yoʻnalish",
+      "ui/libreoffice/10083f0d7768a0dd"
+    ],
+    "빼기": [
+      "ayiruv",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "toʻgʻriburchak",
+      "wikt/rectangle"
+    ],
+    "새라이브러리": [
+      "Yangi kutubxona",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "Yangi nom",
+      "ui/libreoffice/2fd63ad46ce3f4b2"
+    ],
+    "색": [
+      "rang",
+      "wd/Q1075",
+      {
+        "entry_language": "Uzbek",
+        "form": "رنگ",
+        "language": "fa-cls",
+        "relation": "derived"
+      }
+    ],
+    "설명": [
+      "Taʼrif",
+      "mw/listfiles_description"
+    ],
+    "설정": [
+      "Moslamalar",
+      "ui/gtk/2762d4edf524f1a9"
+    ],
+    "성공": [
+      "muvaffaqiyat",
+      "wikt/success"
+    ],
+    "셋째": [
+      "uchinchi",
+      "wikt/third",
+      {
+        "entry_language": "Uzbek",
+        "form": "اجنج",
+        "language": "otk",
+        "relation": "derived"
+      }
+    ],
+    "속도": [
+      "jadal",
+      "wikt-native/Uzbek",
+      {
+        "entry_language": "Uzbek",
+        "form": "جَدَل",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "수정": [
+      "Oʻzgartirish",
+      "ui/libreoffice/e7f16165711fa81c"
+    ],
+    "아래": [
+      "Pastda",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "언어": [
+      "Til",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "uz",
+        "form": "تیل",
+        "language": "chg",
+        "relation": "inherited"
+      }
+    ],
+    "연결": [
+      "Ulanish",
+      "ui/gtk/4785f10a2c018e65"
+    ],
+    "열기": [
+      "Ochish",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "예제": [
+      "misol",
+      "wikt/example",
+      {
+        "entry_language": "Uzbek",
+        "form": "مِثَال",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "왼쪽": [
+      "soʻl",
+      "wikt/left"
+    ],
+    "위": [
+      "Yuqorida",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "입력": [
+      "Kiritish",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "입력줄": [
+      "Kiritish qatori",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "종류": [
+      "jins",
+      "wikt-native/Uzbek",
+      {
+        "entry_language": "Uzbek",
+        "form": "جِنْس",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "중지": [
+      "Toʻxtatish",
+      "ui/gtk/6ffda5fd75fe43e2"
+    ],
+    "첫째": [
+      "birinchi",
+      "wikt/first"
+    ],
+    "초": [
+      "soniya",
+      "cldr/duration-second",
+      {
+        "entry_language": "Uzbek",
+        "form": "ثَانِيَة",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "최대": [
+      "Maksimum",
+      "ui/libreoffice/d9b6bb85e0bebf57"
+    ],
+    "최소": [
+      "Minimum",
+      "ui/libreoffice/5ff2eba703adde53"
+    ],
+    "통신": [
+      "Aloqa",
+      "ui/libreoffice/38d789ae55867e43"
+    ],
+    "특수": [
+      "Maxsus",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "판번호": [
+      "Versiyasi",
+      "mw/version-software-version"
+    ],
+    "플래그": [
+      "Bayroqlar",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "하나": [
+      "bir",
+      "wikt/one",
+      {
+        "entry_language": "Uzbek",
+        "form": "بر",
+        "language": "chg",
+        "relation": "inherited"
+      }
+    ],
+    "하드웨어": [
+      "apparat ta'minot",
+      "wikt/hardware"
+    ],
+    "한쌍": [
+      "juft",
+      "wikt/pair"
+    ],
+    "화소": [
+      "piksel",
+      "cldr/graphics-pixel"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "commonvoice/uz/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/uz/pages/contribute/common.ftl"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/81f12a100b2e348a": {
+      "component": "svx",
+      "context": "extrustiondepthdialog|label2",
+      "korean": "깊이",
+      "msgid": "Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "wikt-native/Uzbek/mamlakat": {
+      "url": "https://en.wiktionary.org/wiki/mamlakat#Uzbek",
+      "language": "uz_Latn"
+    },
+    "wikt/width": {
+      "url": "https://en.wiktionary.org/wiki/width#English"
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt/height": {
+      "url": "https://en.wiktionary.org/wiki/height#English"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "ui/gtk/524b0a14d4e89900": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "닫기(_C)",
+      "msgid": "_Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/uz/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/uz/pages/demo.ftl"
+    },
+    "wikt-native/Uzbek/maʼno": {
+      "url": "https://en.wiktionary.org/wiki/ma%CA%BCno#Uzbek",
+      "language": "uz_Latn"
+    },
+    "ui/libreoffice/10083f0d7768a0dd": {
+      "component": "sc",
+      "context": "filldlg|label1",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/2fd63ad46ce3f4b2": {
+      "component": "cui",
+      "context": "RID_SVXSTR_LABEL_NEW_NAME",
+      "korean": "새 이름(~N)",
+      "msgid": "~New name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "ui/gtk/2762d4edf524f1a9": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "설정",
+      "msgid": "Settings",
+      "roles": [
+        "설정"
+      ]
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt-native/Uzbek/jadal": {
+      "url": "https://en.wiktionary.org/wiki/jadal#Uzbek",
+      "language": "uz_Latn"
+    },
+    "ui/libreoffice/e7f16165711fa81c": {
+      "component": "sfx2",
+      "context": "STR_GID_MODIFY",
+      "korean": "수정",
+      "msgid": "Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/gtk/4785f10a2c018e65": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_N)",
+      "msgid": "Co_nnect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt/example": {
+      "url": "https://en.wiktionary.org/wiki/example#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Uzbek/jins": {
+      "url": "https://en.wiktionary.org/wiki/jins#Uzbek",
+      "language": "uz_Latn"
+    },
+    "ui/gtk/6ffda5fd75fe43e2": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "ui/libreoffice/d9b6bb85e0bebf57": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최대",
+      "msgid": "Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "ui/libreoffice/5ff2eba703adde53": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최소",
+      "msgid": "Minimum",
+      "roles": [
+        "최소"
+      ]
+    },
+    "ui/libreoffice/38d789ae55867e43": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_COMMUNICATION",
+      "korean": "통신",
+      "msgid": "Communication",
+      "roles": [
+        "통신"
+      ]
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/hardware": {
+      "url": "https://en.wiktionary.org/wiki/hardware#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_Soʻz",
+      "subject_role": "단어",
+      "attestation": [
+        "Soʻz",
+        "ui/libreoffice/c0671b4a202a9804"
+      ],
+      "sources": {
+        "ui/libreoffice": {
+          "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+          "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+        },
+        "ui/libreoffice/c0671b4a202a9804": {
+          "component": "cui",
+          "context": "hangulhanjaconversiondialog|label3",
+          "korean": "단어",
+          "msgid": "Word",
+          "roles": [
+            "단어"
+          ]
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Til",
+      "subject_role": "언어",
+      "attestation": [
+        "Til",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "uz",
+          "form": "تیل",
+          "language": "chg",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

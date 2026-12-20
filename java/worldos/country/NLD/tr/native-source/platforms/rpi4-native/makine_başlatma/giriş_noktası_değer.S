@@ -49,7 +49,7 @@ park:
     wfe
     b park
 
-// 예기치 않은 동기/IRQ 예외는 조용히 재시작하지 않고 진단 후 멈춘다.
+// 예기치 않은 동기/IRQ 예외는 조용히 재시작하지 않고 tanılamaDeğeri sonrakiDurum 멈춘다.
 .balign 2048
 vectors:
 .rept 8

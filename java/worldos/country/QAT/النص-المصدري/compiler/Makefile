@@ -1,9 +1,9 @@
 PYTHON ?= python3
 .PHONY: all test openjdk-build-local openjdk-test-local
-all: build/계산
+all: build/عملية_الحساب
 
-build/계산: 미리번역.sh $(wildcard أدواتجافا/*) دعمتشغيل.s 리눅스시작.s 예제/계산.java
-	sh 미리번역.sh --target linux --entry 계산.تشغيل -o $@ 예제/계산.java
+build/عملية_الحساب: الترجمة_المسبقة.sh $(wildcard أدواتجافا/*) دعمتشغيل.s نقطة_دخول_عملية_لينكس.s مِثَال/عملية_الحساب.java
+	sh الترجمة_المسبقة.sh --target linux --entry عملية_الحساب.تشغيل -o $@ مِثَال/عملية_الحساب.java
 
 test: all
 	$(PYTHON) -m unittest discover -s اختبارات -p 'test_*.py' -v

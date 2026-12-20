@@ -61,9 +61,9 @@ public final class kerne {
         bekræfte(job_SUM[1] == 155 && job_SUM[2] == 265, 23);
         단말.Skrive("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void rektangel(int 가로, int Lodret_placere, int 너비, int 높이, int 색) {
-        for (int Y_koordinat = Lodret_placere; Y_koordinat < Lodret_placere + 높이; Y_koordinat++)
-            for (int X_koordinat = 가로; X_koordinat < 가로 + 너비; X_koordinat++) Tavle.화면점(X_koordinat, Y_koordinat, 색);
+    static void rektangel(int 가로, int Lodret_placere, int bredde, int højde, int farve) {
+        for (int Y_koordinat = Lodret_placere; Y_koordinat < Lodret_placere + højde; Y_koordinat++)
+            for (int X_koordinat = 가로; X_koordinat < 가로 + bredde; X_koordinat++) Tavle.화면점(X_koordinat, Y_koordinat, farve);
     }
     static void skærmbillede() {
         if (Tavle.Tilrettelæg_skærmbillede() == 0) { 단말.Skrive("FRAMEBUFFER unavailable\n"); return; }
@@ -119,6 +119,6 @@ public final class kerne {
         사용자시험();
         test_Netværk();
         단말.Skrive("NATIVE READY\n");
-        명령해석기.Udfør_kommando();
+        skal.Udfør_kommando();
     }
 }

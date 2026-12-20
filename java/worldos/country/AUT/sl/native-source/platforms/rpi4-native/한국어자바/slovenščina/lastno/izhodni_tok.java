@@ -15,8 +15,8 @@ public final class izhodni_tok {
         } catch (java.io.IOException NAPAKA) { throw CONVERT_izjema.V_I(NAPAKA); }
         catch (RuntimeException NAPAKA) { throw CONVERT_izjema.Izvedi_ukaz(NAPAKA); }
     }
-    public void Pisanje(byte[] podatki, int Zaženi, int 길이) throws V_I_izjema {
-        try { 표준흐름.write(podatki, Zaženi, 길이);
+    public void Pisanje(byte[] podatki, int Zaženi, int dolžina) throws V_I_izjema {
+        try { 표준흐름.write(podatki, Zaženi, dolžina);
         } catch (java.io.IOException NAPAKA) { throw CONVERT_izjema.V_I(NAPAKA); }
         catch (RuntimeException NAPAKA) { throw CONVERT_izjema.Izvedi_ukaz(NAPAKA); }
     }

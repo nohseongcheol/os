@@ -27,7 +27,7 @@ def запустити():
         'право_перевіряти': '''public class право_перевіряти {
  public static void main(String[] аргументи) {
   System.out.println("EL0_PROBE_READY");
-  int 수 = 0; while (true) { 수++; }
+  int числівник = 0; while (true) { числівник++; }
  }
 }''',
         'мережа_перевіряти': '''import java.net.*;
@@ -87,15 +87,15 @@ public class отримувати_перевіряти {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             вибирати_елемент = selectors.DefaultSelector()
             вибирати_елемент.register(процес_значення.stdout, selectors.EVENT_READ)
-            def отримувати(показувати_значення=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def отримувати(показувати_значення=b'jkoros-native> ', 처음=0, Обмеження=60):
+                끝 = time.monotonic() + Обмеження
                 while показувати_значення not in журнал_запис[처음:]:
                     if time.monotonic() > 끝 or процес_значення.poll() is not None:
                         raise AssertionError('Missing ' + repr(показувати_значення) + '\n' + журнал_запис[처음:].decode('utf-8', 'replace'))
                     for Ключ_значення, _ in вибирати_елемент.select(.05):
-                        조각 = Ключ_значення.fileobj.read(65536)
-                        if 조각:
-                            журнал_запис.extend(조각)
+                        фрагмент = Ключ_значення.fileobj.read(65536)
+                        if фрагмент:
+                            журнал_запис.extend(фрагмент)
                 return журнал_запис[처음:].decode('utf-8', 'replace').replace('\r\n', '\n')
             def надсилати(дані):
                 процес_значення.stdin.write(дані)
@@ -164,7 +164,7 @@ public class отримувати_перевіряти {
                     assert 'OUTBOUND_TCP_UDP_PASS' in текст and 'exit 0' in текст, текст
                     assert точка_значення.수신됨 == {'tcp': 'TCP 한글\n'.encode(), 'udp': 'UDP 한글'.encode()}, точка_значення.수신됨
                     assert not точка_значення.오류들, точка_значення.오류들
-                    звіт_значення['outbound_peers'] = {종류: дані.decode() for 종류, дані in точка_значення.수신됨.items()}
+                    звіт_значення['outbound_peers'] = {тип: дані.decode() for тип, дані in точка_значення.수신됨.items()}
                 처음 = len(журнал_запис)
                 надсилати('java отримувати_перевіряти\n'.encode())
                 отримувати(b'INBOUND_READY\r\n', 처음)
@@ -184,7 +184,7 @@ public class отримувати_перевіряти {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(журнал_запис)
                 надсилати('java ПрикладВікна\n'.encode())
-                отримувати('GUI 예제 Готувати: ПрикладВікна\r\n'.encode(), 처음)
+                отримувати('GUI приклад Готувати: ПрикладВікна\r\n'.encode(), 처음)
                 처음 = len(журнал_запис)
                 надсилати(bytes([30, 2, 1, 0, 0, 0, 0]))
                 отримувати(처음=처음)

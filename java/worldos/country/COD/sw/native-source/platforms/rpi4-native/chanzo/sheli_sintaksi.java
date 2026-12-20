@@ -25,7 +25,7 @@ public final class sheli_sintaksi {
                 int 따옴표 = 0;
                 while (현재자리 < 항목수) {
                     msimbo_wa_kibambo = chanzo[기준자리 + 현재자리];
-                    if (msimbo_wa_kibambo == '`' && 따옴표 != 39 || msimbo_wa_kibambo == '$' && 따옴표 != 39 && 현재자리 + 1 < 항목수 && chanzo[기준자리 + 현재자리 + 1] == '(') { kosa("amri 결과 치환은 지원하지 않습니다"); return -1; }
+                    if (msimbo_wa_kibambo == '`' && 따옴표 != 39 || msimbo_wa_kibambo == '$' && 따옴표 != 39 && 현재자리 + 1 < 항목수 && chanzo[기준자리 + 현재자리 + 1] == '(') { kosa("amri tokeo 치환은 지원하지 않습니다"); return -1; }
                     if (msimbo_wa_kibambo == '\\' && 따옴표 != 39) { if (++현재자리 == 항목수) { kosa("laini 끝의 역빗금 뒤에 문자가 필요합니다"); return -1; } 현재자리++; continue; }
                     if (msimbo_wa_kibambo == 따옴표) { 따옴표 = 0; 현재자리++; continue; }
                     if (따옴표 == 0 && (msimbo_wa_kibambo == 39 || msimbo_wa_kibambo == 34)) { 따옴표 = msimbo_wa_kibambo; 현재자리++; continue; }
@@ -155,10 +155,10 @@ public final class sheli_sintaksi {
                         if (입출력바꿈 == 0) 셸입출력.입력파일 = 처리값; else 셸입출력.faili_towe = 처리값;
                     }
                     셸입출력.Ruhusu_ingiliani = 중첩깊이 == 0 && 읽는자리 == 0 && 다음자리 == 총수;
-                    깊이 = 중첩깊이; 명령해석기.결과 = 0; 보드.입출력전환(1);
+                    깊이 = 중첩깊이; 명령해석기.tokeo = 0; 보드.입출력전환(1);
                     명령해석기.amri();
                     보드.터미널(3);
-                    int 반환값 = 명령해석기.결과, Stream_kosa = 셸입출력.kushindwa_thamani;
+                    int 반환값 = 명령해석기.tokeo, Stream_kosa = 셸입출력.kushindwa_thamani;
                     셸입출력.끝(); 연결중 = false;
                     hali_thamani = Stream_kosa < 0 ? 1 : 반환값;
                     if (Stream_kosa < 0) { 명령해석기.kosa(Stream_kosa); return; }
@@ -171,7 +171,7 @@ public final class sheli_sintaksi {
         }
     }
     static void tekeleza_faili() {
-        if (명령해석기.토큰수 != 2 || 깊이 >= 3) { 명령해석기.결과 = 2; 단말.andika("사용법: sh faili (uingiliani_thamani 깊이 <= 3)\n"); return; }
+        if (명령해석기.토큰수 != 2 || 깊이 >= 3) { 명령해석기.tokeo = 2; 단말.andika("사용법: sh faili (uingiliani_thamani 깊이 <= 3)\n"); return; }
         int 중첩깊이 = 깊이 + 1, 처리값 = 명령해석기.njia(1); if (처리값 >= 0) 처리값 = kumbukumbu_Faili.unda(0);
         if (처리값 < 0) { 명령해석기.kosa(처리값); return; }
         int 항목수 = 0, baiti_data;
@@ -182,6 +182,6 @@ public final class sheli_sintaksi {
             int 유효길이 = 끝자리 - 읽는자리; if (유효길이 > 0 && hati_thamani[중첩깊이 * 16384 + 끝자리 - 1] == 13) 유효길이--;
             tekeleza_amri(hati_thamani, 중첩깊이 * 16384 + 읽는자리, 유효길이, 중첩깊이); 읽는자리 = 끝자리 + 1;
         }
-        명령해석기.결과 = hali_thamani; hati_tamatia = false; 깊이 = 중첩깊이 - 1;
+        명령해석기.tokeo = hali_thamani; hati_tamatia = false; 깊이 = 중첩깊이 - 1;
     }
 }

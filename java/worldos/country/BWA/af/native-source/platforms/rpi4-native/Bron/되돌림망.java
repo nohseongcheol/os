@@ -22,9 +22,9 @@ public final class 되돌림망 {
     }
     static int 임시창구() {
         for (int 시도 = 0; 시도 < 16; 시도++) {
-            int 후보 = 다음창구++;
+            int kandidaat = 다음창구++;
             if (다음창구 > 65535) 다음창구 = 49152;
-            if (!겹침(후보)) return 후보;
+            if (!겹침(kandidaat)) return kandidaat;
         }
         return -98;
     }
@@ -63,7 +63,7 @@ public final class 되돌림망 {
             if (maatreël < 0) return maatreël;
         }
         int bestemming_VALUE = -1;
-        for (int 후보 = 0; 후보 < 8; 후보++) if (사용[후보] != 0 && ombou_VALUE[후보] == 창구번호) bestemming_VALUE = 후보;
+        for (int kandidaat = 0; kandidaat < 8; kandidaat++) if (사용[kandidaat] != 0 && ombou_VALUE[kandidaat] == 창구번호) bestemming_VALUE = kandidaat;
         if (bestemming_VALUE < 0) return -111;
         if (item_COUNT[bestemming_VALUE] == 4) return -11;
         int plaas_INDEX = bestemming_VALUE * 4 + (voor_VALUE[bestemming_VALUE] + item_COUNT[bestemming_VALUE]) % 4;

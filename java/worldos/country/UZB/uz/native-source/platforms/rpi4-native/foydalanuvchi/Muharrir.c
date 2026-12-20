@@ -3,7 +3,7 @@
 #include "파일규약.h"
 #define 편집용량 16384
 static unsigned char Matn[편집용량],되돌림자료[편집용량],복사자료[편집용량],o_lchov_ma_lumotlar[1024];
-static int uzunlik_VALUE,INDEX_VALUE,맨위,왼쪽,변경됨,qo_shib_qo_ymoq,되돌림길이,위쪽,되돌림변경,되돌림있음,namuna_uzunlik,사용량,COLUMNS=68,ROW_COUNT=19;
+static int uzunlik_VALUE,INDEX_VALUE,맨위,soʻl,변경됨,qo_shib_qo_ymoq,되돌림길이,위쪽,되돌림변경,되돌림있음,namuna_uzunlik,사용량,COLUMNS=68,ROW_COUNT=19;
 static char fayl_kiritish_nom[64],Buyruq[128],FIND_kiritish[128];
 static const char *알림문="NORMAL  i:insert  :w:save  :q:quit";
 static unsigned 대기누름;
@@ -17,24 +17,24 @@ static int 이전항목(int ma_lumotlar_holat){if(ma_lumotlar_holat){ma_lumotlar
 static int Keyingi_element(int ma_lumotlar_holat){if(ma_lumotlar_holat<uzunlik_VALUE){ma_lumotlar_holat++;while(ma_lumotlar_holat<uzunlik_VALUE&&(Matn[ma_lumotlar_holat]&192)==128)ma_lumotlar_holat++;}return ma_lumotlar_holat;}
 static int Bajarish(int ma_lumotlar_holat){while(ma_lumotlar_holat>0&&Matn[ma_lumotlar_holat-1]!='\n')ma_lumotlar_holat--;return ma_lumotlar_holat;}
 static int to_xtatmoq_OFFSET(int ma_lumotlar_holat){while(ma_lumotlar_holat<uzunlik_VALUE&&Matn[ma_lumotlar_holat]!='\n')ma_lumotlar_holat++;return ma_lumotlar_holat;}
-static int 너비(unsigned belgi_kodi){return belgi_kodi>=196?2:1;}
-static int ustun(int ma_lumotlar_holat){int belgi_kodi=0;for(int 순번=Bajarish(ma_lumotlar_holat);순번<ma_lumotlar_holat;순번=Keyingi_element(순번))belgi_kodi+=Matn[순번]=='\t'?4-belgi_kodi%4:너비(Matn[순번]);return belgi_kodi;}
+static int kenglik(unsigned belgi_kodi){return belgi_kodi>=196?2:1;}
+static int ustun(int ma_lumotlar_holat){int belgi_kodi=0;for(int 순번=Bajarish(ma_lumotlar_holat);순번<ma_lumotlar_holat;순번=Keyingi_element(순번))belgi_kodi+=Matn[순번]=='\t'?4-belgi_kodi%4:kenglik(Matn[순번]);return belgi_kodi;}
 static void nazorat_nuqtasi(void){for(int 순번=0;순번<uzunlik_VALUE;순번++)되돌림자료[순번]=Matn[순번];되돌림길이=uzunlik_VALUE;위쪽=INDEX_VALUE;되돌림변경=변경됨;되돌림있음=1;}
 static void 바이트지우기(int 출발위치,int 도착위치){nazorat_nuqtasi();for(int 순번=도착위치;순번<uzunlik_VALUE;순번++)Matn[출발위치+순번-도착위치]=Matn[순번];uzunlik_VALUE-=도착위치-출발위치;INDEX_VALUE=출발위치;변경됨=1;}
 static int 덧붙이기(const unsigned char *satr_ma_lumotlar,int element_COUNT){if(element_COUNT>편집용량-uzunlik_VALUE){알림문="File full (16384 bytes)";return 0;}nazorat_nuqtasi();for(int 순번=uzunlik_VALUE-1;순번>=INDEX_VALUE;순번--)Matn[순번+element_COUNT]=Matn[순번];for(int 순번=0;순번<element_COUNT;순번++)Matn[INDEX_VALUE+순번]=satr_ma_lumotlar[순번];uzunlik_VALUE+=element_COUNT;INDEX_VALUE+=element_COUNT;변경됨=1;return 1;}
-static void Vertikal(int 차이){int ustun_holat=ustun(INDEX_VALUE),ma_lumotlar_holat=Bajarish(INDEX_VALUE);if(차이<0){if(!ma_lumotlar_holat)return;ma_lumotlar_holat=Bajarish(ma_lumotlar_holat-1);}else{ma_lumotlar_holat=to_xtatmoq_OFFSET(ma_lumotlar_holat);if(ma_lumotlar_holat==uzunlik_VALUE)return;ma_lumotlar_holat++;}int belgi_kodi=0;while(ma_lumotlar_holat<uzunlik_VALUE&&Matn[ma_lumotlar_holat]!='\n'&&belgi_kodi<ustun_holat){belgi_kodi+=Matn[ma_lumotlar_holat]=='\t'?4-belgi_kodi%4:너비(Matn[ma_lumotlar_holat]);ma_lumotlar_holat=Keyingi_element(ma_lumotlar_holat);}INDEX_VALUE=ma_lumotlar_holat;}
+static void Vertikal(int 차이){int ustun_holat=ustun(INDEX_VALUE),ma_lumotlar_holat=Bajarish(INDEX_VALUE);if(차이<0){if(!ma_lumotlar_holat)return;ma_lumotlar_holat=Bajarish(ma_lumotlar_holat-1);}else{ma_lumotlar_holat=to_xtatmoq_OFFSET(ma_lumotlar_holat);if(ma_lumotlar_holat==uzunlik_VALUE)return;ma_lumotlar_holat++;}int belgi_kodi=0;while(ma_lumotlar_holat<uzunlik_VALUE&&Matn[ma_lumotlar_holat]!='\n'&&belgi_kodi<ustun_holat){belgi_kodi+=Matn[ma_lumotlar_holat]=='\t'?4-belgi_kodi%4:kenglik(Matn[ma_lumotlar_holat]);ma_lumotlar_holat=Keyingi_element(ma_lumotlar_holat);}INDEX_VALUE=ma_lumotlar_holat;}
 static void 화면그리기(void){
     if(INDEX_VALUE>uzunlik_VALUE)INDEX_VALUE=uzunlik_VALUE;if(맨위>INDEX_VALUE)맨위=Bajarish(INDEX_VALUE);맨위=Bajarish(맨위);
     int ROW_holat=0;for(int 순번=맨위;순번<INDEX_VALUE;순번++)if(Matn[순번]=='\n')ROW_holat++;
     while(ROW_holat>=ROW_COUNT-1){맨위=to_xtatmoq_OFFSET(맨위);if(맨위<uzunlik_VALUE)맨위++;ROW_holat--;}
-    int ustun_holat=ustun(INDEX_VALUE);if(ustun_holat<왼쪽)왼쪽=ustun_holat;if(ustun_holat-왼쪽>=COLUMNS-1)왼쪽=ustun_holat-COLUMNS+2;
+    int ustun_holat=ustun(INDEX_VALUE);if(ustun_holat<soʻl)soʻl=ustun_holat;if(ustun_holat-soʻl>=COLUMNS-1)soʻl=ustun_holat-COLUMNS+2;
     글내보내기("\033[?25l");int ma_lumotlar_holat=맨위;
     for(int 반환값=0;반환값<ROW_COUNT-1;반환값++){
         ko_chirmoq_VALUE(반환값+1,1);글내보내기("\033[0m\033[2K");int belgi_kodi=0,그려진상태=0;
         if(ma_lumotlar_holat>=uzunlik_VALUE&&반환값>ROW_holat){글내보내기("\033[90m~\033[0m");continue;}
         while(ma_lumotlar_holat<uzunlik_VALUE&&Matn[ma_lumotlar_holat]!='\n'){
-            int Keyingi_OFFSET=Keyingi_element(ma_lumotlar_holat),너비값=Matn[ma_lumotlar_holat]=='\t'?4-belgi_kodi%4:너비(Matn[ma_lumotlar_holat]);
-            if(belgi_kodi>=왼쪽&&belgi_kodi-왼쪽+너비값<COLUMNS){
+            int Keyingi_OFFSET=Keyingi_element(ma_lumotlar_holat),너비값=Matn[ma_lumotlar_holat]=='\t'?4-belgi_kodi%4:kenglik(Matn[ma_lumotlar_holat]);
+            if(belgi_kodi>=soʻl&&belgi_kodi-soʻl+너비값<COLUMNS){
                 if(Matn[ma_lumotlar_holat]=='\t'){for(int 안쪽순번=0;안쪽순번<너비값;안쪽순번++)bayt_ma_lumotlar(' ');}else if(Matn[ma_lumotlar_holat]<32||Matn[ma_lumotlar_holat]==127){bayt_ma_lumotlar('?');}else for(int 안쪽순번=ma_lumotlar_holat;안쪽순번<Keyingi_OFFSET;안쪽순번++)bayt_ma_lumotlar(Matn[안쪽순번]);그려진상태+=너비값;
             }belgi_kodi+=너비값;ma_lumotlar_holat=Keyingi_OFFSET;
         }
@@ -45,7 +45,7 @@ static void 화면그리기(void){
     글내보내기("L");int satr=1;for(int 순번=0;순번<INDEX_VALUE;순번++)if(Matn[순번]=='\n')satr++;수치(satr);글내보내기(" ");
     // A second status is printed only when it fits; command/message is ASCII.
     if(알림문){int element_COUNT=0;글내보내기(" | ");while(알림문[element_COUNT]&&element_COUNT<20)bayt_ma_lumotlar(알림문[element_COUNT++]);}
-    holat_rasm=0;글내보내기("\033[0m");ko_chirmoq_VALUE(ROW_holat+1,ustun_holat-왼쪽+1);글내보내기("\033[?25h");출력비우기();
+    holat_rasm=0;글내보내기("\033[0m");ko_chirmoq_VALUE(ROW_holat+1,ustun_holat-soʻl+1);글내보내기("\033[?25h");출력비우기();
 }
 static int 누름값(void){
     if(대기누름){int 셋째순번=대기누름;대기누름=0;return 셋째순번;}

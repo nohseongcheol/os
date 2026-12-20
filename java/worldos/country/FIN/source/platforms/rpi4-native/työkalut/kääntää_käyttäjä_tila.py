@@ -34,7 +34,7 @@ def Luo_käyttäjä_tila(juuri_polku, säilö_polku, C_kääntäjä, 시플플�
         Luokka_polku = Path(작업경로)
         Suorita_komento(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', Luokka_polku, '-sourcepath', Luokka_polku, '-d', Luokka_polku] +
-            [data_toimi for data_toimi in sorted((säilö_polku / 'os/käyttäjätila/자바').glob('*.java')) if data_toimi.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [data_toimi for data_toimi in sorted((säilö_polku / 'os/käyttäjätila/Java').glob('*.java')) if data_toimi.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         Suorita_komento(['sh', säilö_polku / 'compiler/미리번역.sh', '--entry', 'työkalu_merkintä.Suorita_2',
              '--profile', 'user', '--heap-words', '1048576', '-o', tulos / 'java-tools.c'] + sorted(Luokka_polku.glob('*.class')))
     압축해제경로 = juuri_polku / 'vendor/uzlib'

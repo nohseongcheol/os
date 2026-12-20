@@ -47,10 +47,10 @@ unsigned long strtoul(const char *말, char **끝, int 밑) {
     const char *처음=말;
     for(;;말++) {
         unsigned immikkuuqtuq_atuutilik=(unsigned char)*말;
-        unsigned 수=immikkuuqtuq_atuutilik>='0'&&immikkuuqtuq_atuutilik<='9'?immikkuuqtuq_atuutilik-'0':immikkuuqtuq_atuutilik>='a'&&immikkuuqtuq_atuutilik<='z'?immikkuuqtuq_atuutilik-'a'+10:immikkuuqtuq_atuutilik>='A'&&immikkuuqtuq_atuutilik<='Z'?immikkuuqtuq_atuutilik-'A'+10:36;
-        if(수>=(unsigned)밑)break;
-        if(atuutilik>(~0ul-수)/(unsigned)밑)tatattuq_atuutilik=1;
-        if(!tatattuq_atuutilik)atuutilik=atuutilik*(unsigned)밑+수;
+        unsigned ᓈᓴᐅᑦ=immikkuuqtuq_atuutilik>='0'&&immikkuuqtuq_atuutilik<='9'?immikkuuqtuq_atuutilik-'0':immikkuuqtuq_atuutilik>='a'&&immikkuuqtuq_atuutilik<='z'?immikkuuqtuq_atuutilik-'a'+10:immikkuuqtuq_atuutilik>='A'&&immikkuuqtuq_atuutilik<='Z'?immikkuuqtuq_atuutilik-'A'+10:36;
+        if(ᓈᓴᐅᑦ>=(unsigned)밑)break;
+        if(atuutilik>(~0ul-ᓈᓴᐅᑦ)/(unsigned)밑)tatattuq_atuutilik=1;
+        if(!tatattuq_atuutilik)atuutilik=atuutilik*(unsigned)밑+ᓈᓴᐅᑦ;
     }
     if(끝)*끝=(char*)(말==처음?pivviujuq:말);
     return tatattuq_atuutilik?~0ul:음수?0ul-atuutilik:atuutilik;
@@ -76,7 +76,7 @@ int 원격난수(unsigned char *namunngarvik_atuutilik,unsigned takininga_atuuti
     }
     if(씨앗상태==2){while(takininga_atuutilik){unsigned char 다음[32],입력[33];memcpy(입력,모의씨앗,32);입력[32]=0;ungasittuq_naiglitiqsimajuq(입력,33,다음);
         입력[32]=1;ungasittuq_naiglitiqsimajuq(입력,33,모의씨앗);memset(입력,0,33);
-        unsigned 수=takininga_atuutilik<32?takininga_atuutilik:32;memcpy(namunngarvik_atuutilik,다음,수);memset(다음,0,32);namunngarvik_atuutilik+=수;takininga_atuutilik-=수;}return 0;}
+        unsigned ᓈᓴᐅᑦ=takininga_atuutilik<32?takininga_atuutilik:32;memcpy(namunngarvik_atuutilik,다음,ᓈᓴᐅᑦ);memset(다음,0,32);namunngarvik_atuutilik+=ᓈᓴᐅᑦ;takininga_atuutilik-=ᓈᓴᐅᑦ;}return 0;}
     uintptr_t 제한=보드밀리초()+1000;
     while(takininga_atuutilik){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>제한)return -1;
         if(!(난수저장기(0x24)&255))continue;uint32_t atuutilik=난수저장기(0x20);

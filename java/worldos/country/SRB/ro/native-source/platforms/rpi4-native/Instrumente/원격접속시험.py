@@ -49,8 +49,8 @@ def Pornește():
                     LOG_RECORD.extend(date)
             fir_VALUE = threading.Thread(target=수집, daemon=True)
             fir_VALUE.start()
-            def stare_de_așteptare(Word_SMS, 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def stare_de_așteptare(Word_SMS, 처음=0, Limită=60):
+                끝 = time.monotonic() + Limită
                 while Word_SMS not in LOG_RECORD[처음:]:
                     if time.monotonic()>끝 or Proces_VALUE.poll() is not None:
                         raise AssertionError('Missing '+repr(Word_SMS)+'\n'+LOG_RECORD[처음:].decode('utf-8','replace'))
@@ -59,14 +59,14 @@ def Pornește():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
-            def securizat_shell(parolă_VALUE, 명령어, adăuga_intrare=()):
-                환경['JKOROS_TEST_PASSWORD']=parolă_VALUE
+            Mediu = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            def securizat_shell(parolă_VALUE, instrucțiune, adăuga_intrare=()):
+                Mediu['JKOROS_TEST_PASSWORD']=parolă_VALUE
                 Argumente=['ssh','-v']+list(adăuga_intrare)+['-p',str(shell_muta),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
-                    '-o','ConnectTimeout=20','user@127.0.0.5',명령어]
+                    '-o','ConnectTimeout=20','user@127.0.0.5',instrucțiune]
                 KR=subprocess.run(Argumente,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                                    env=Mediu,start_new_session=True,timeout=50)
                 return KR
             KR=securizat_shell('!' + Setări['ssh_password'], 'echo SHOULD_NOT_RUN')
             (Rezultat/'ssh-rejected.log').write_bytes(KR.stderr)
@@ -98,15 +98,15 @@ def Pornește():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(shell_muta),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            대화=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            대화=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=Mediu,start_new_session=True,bufsize=0)
             transcriere=bytearray();selecție_VALUE=selectors.DefaultSelector();selecție_VALUE.register(대화.stdout,selectors.EVENT_READ)
             def 대화읽기(afișa_VALUE):
                 dată_limită_VALUE=time.monotonic()+30
                 while afișa_VALUE not in transcriere:
                     if time.monotonic()>dată_limită_VALUE or 대화.poll() is not None:raise AssertionError('SSH interactive missing '+repr(afișa_VALUE)+' '+repr(bytes(transcriere)))
                     for intrare_VALUE,_ in selecție_VALUE.select(.1):
-                        조각=intrare_VALUE.fileobj.read(4096)
-                        if 조각:transcriere.extend(조각)
+                        crâmpei=intrare_VALUE.fileobj.read(4096)
+                        if crâmpei:transcriere.extend(crâmpei)
             try:
                 대화읽기(b'shared native console')
                 대화.stdin.write(b'echo SSH_INTERACTIVE_PASS\r');대화.stdin.flush();대화읽기(b'\r\nSSH_INTERACTIVE_PASS\r\n')
@@ -117,10 +117,10 @@ def Pornește():
                 selecție_VALUE.close()
                 if 대화.poll() is None:대화.kill();대화.wait()
             raport_VALUE['checks'].append('SSH interactive terminal request, command, Ctrl-D disconnect')
-            def 정확히(Conectează, 수):
+            def 정확히(Conectează, număr):
                 date=bytearray()
-                while len(date)<수:
-                    bloc_VALUE=Conectează.recv(수-len(date))
+                while len(date)<număr:
+                    bloc_VALUE=Conectează.recv(număr-len(date))
                     if not bloc_VALUE: raise AssertionError('RFB EOF')
                     date.extend(bloc_VALUE)
                 return bytes(date)
@@ -130,7 +130,7 @@ def Pornește():
                 Conectează.sendall(b'RFB 003.008\n');assert 정확히(Conectează,2)==b'\x01\x02'
                 Conectează.sendall(b'\x02');verificare_VALUE=정확히(Conectează,16)
                 입력암호=parolă_VALUE.encode('ascii')[:8].ljust(8, b'\0')
-                열쇠=bytes(int('{:08b}'.format(수)[::-1],2) for 수 in 입력암호)
+                열쇠=bytes(int('{:08b}'.format(număr)[::-1],2) for număr in 입력암호)
                 Conectează.sendall(DES.new(열쇠,DES.MODE_ECB).encrypt(verificare_VALUE))
                 Stare_VALUE=struct.unpack('!I',정확히(Conectează,4))[0]
                 return Conectează,Stare_VALUE
@@ -139,22 +139,22 @@ def Pornește():
             raport_VALUE['checks'].append('VNC incorrect password rejected')
             Conectează,Stare_VALUE=화면인증(Setări['vnc_password']);assert Stare_VALUE==0
             with Conectează:
-                Conectează.sendall(b'\x01');stare_inițială=정확히(Conectează,24);너비,높이=struct.unpack('!HH',stare_inițială[:4]);Nume=정확히(Conectează,struct.unpack('!I',stare_inițială[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Nume
-                def 화면(increment_pas=0):
-                    Conectează.sendall(struct.pack('!BBHHHH',3,increment_pas,0,0,너비,높이));머리=정확히(Conectează,4);수=struct.unpack('!H',머리[2:])[0];total_VALUE=0
-                    desen_VALUE=bytearray(너비*높이*4)
-                    for _ in range(수):
-                        coordonata_X,세로좌표,영역너비,영역높이,metodă_mod=struct.unpack('!HHHHi',정확히(Conectează,12));assert metodă_mod==0 and coordonata_X+영역너비<=너비 and 세로좌표+영역높이<=높이
+                Conectează.sendall(b'\x01');stare_inițială=정확히(Conectează,24);lățime,înălțime=struct.unpack('!HH',stare_inițială[:4]);Nume=정확히(Conectează,struct.unpack('!I',stare_inițială[20:24])[0])
+                assert (lățime,înălțime)==(640,480) and b'jkoros native'==Nume
+                def ecran(increment_pas=0):
+                    Conectează.sendall(struct.pack('!BBHHHH',3,increment_pas,0,0,lățime,înălțime));머리=정확히(Conectează,4);număr=struct.unpack('!H',머리[2:])[0];total_VALUE=0
+                    desen_VALUE=bytearray(lățime*înălțime*4)
+                    for _ in range(număr):
+                        coordonata_X,세로좌표,영역너비,영역높이,metodă_mod=struct.unpack('!HHHHi',정확히(Conectează,12));assert metodă_mod==0 and coordonata_X+영역너비<=lățime and 세로좌표+영역높이<=înălțime
                         element_imagine=정확히(Conectează,영역너비*영역높이*4);total_VALUE+=len(element_imagine)
-                        for Linie in range(영역높이):desen_VALUE[((세로좌표+Linie)*너비+coordonata_X)*4:((세로좌표+Linie)*너비+coordonata_X+영역너비)*4]=element_imagine[Linie*영역너비*4:(Linie+1)*영역너비*4]
+                        for Linie in range(영역높이):desen_VALUE[((세로좌표+Linie)*lățime+coordonata_X)*4:((세로좌표+Linie)*lățime+coordonata_X+영역너비)*4]=element_imagine[Linie*영역너비*4:(Linie+1)*영역너비*4]
                     if not increment_pas:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(desen_VALUE),'raw','BGRX').save(str(Rezultat/'native-vnc.png'))
-                    return 수,total_VALUE
-                수,total_VALUE=화면();assert 수>0 and total_VALUE==너비*높이*4
+                        Image.frombytes('RGB',(lățime,înălțime),bytes(desen_VALUE),'raw','BGRX').save(str(Rezultat/'native-vnc.png'))
+                    return număr,total_VALUE
+                număr,total_VALUE=ecran();assert număr>0 and total_VALUE==lățime*înălțime*4
                 raport_VALUE['checks'].append('Native framebuffer RFB full update {} bytes'.format(total_VALUE))
-                수,total_VALUE=화면(1);assert total_VALUE<너비*높이*4
+                număr,total_VALUE=ecran(1);assert total_VALUE<lățime*înălțime*4
                 raport_VALUE['checks'].append('RFB incremental update')
                 처음=len(LOG_RECORD)
                 for caracter_VALUE in 'echo VNC_NATIVE_PASS\r':

@@ -24,7 +24,7 @@ def Jalan():
         laluan_relatif = 'report.json' if Nama == 'boot' else Nama+'/report.json'
         data = json.loads((pensahihan_laluan/laluan_relatif).read_text())
         if not data.get('passed') or data.get('kernel_sha256') != kernel_cincangan:
-            raise SystemExit('현재 커널에 대한 성공 기록이 필요합니다: '+laluan_relatif)
+            raise SystemExit('현재 커널에 대한 Berjaya 기록이 필요합니다: '+laluan_relatif)
         기록들[Nama] = {'passed': True, 'report': laluan_relatif}
     cek_nama = json.loads((pensahihan_laluan/'naming/report.json').read_text())
     if not cek_nama['passed'] or not cek_nama['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -32,7 +32,7 @@ def Jalan():
         if cincangan_fail(projek_akar/LALUAN) != 기대값: raise SystemExit('명명 검사 BACK_VALUE 바뀐 C SUMBER: '+LALUAN)
     자바검사 = json.loads((pensahihan_laluan/'jvm/report.json').read_text())
     직접화면 = json.loads((pensahihan_laluan/'swing/report.json').read_text())
-    if not 직접화면.get('direct_korean_gui'): raise SystemExit('Melayu 직접 화면 laksanakan_perintah ujian 필요')
+    if not 직접화면.get('direct_korean_gui'): raise SystemExit('Melayu 직접 skrin laksanakan_perintah ujian 필요')
     cek_bait_VALUE = json.loads((pensahihan_laluan/'naming/direct-bytecode.json').read_text())
     if not cek_bait_VALUE['passed'] or cek_bait_VALUE['jar_sha256'] != cincangan_fail(projek_akar/'dist/jkoros-native-korean.jar'):
         raise SystemExit('현재 Melayu 라이브러리의 직접 호출 바이트코드 tentu_sahkan 필요')
@@ -49,18 +49,18 @@ def Jalan():
     if sorted(cek_saiz['resolutions']) != [[640,480],[1920,1080]]:
         raise SystemExit('두 해상도의 모서리 Saiz 조절 ujian 필요')
     if not 예제검사.get('swing_example_korean_input_button_label_and_close') or 예제검사['examples_executed'] != 13:
-        raise SystemExit('Melayu Swing 창을 포함한 예제 13개 ujian 필요')
+        raise SystemExit('Melayu Swing 창을 포함한 contoh 13개 ujian 필요')
     if sorted(cek_resolusi['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
-        raise SystemExit('640×480, 1280×720, 1920×1080 sebenar_data 화면 ujian 필요')
+        raise SystemExit('640×480, 1280×720, 1920×1080 sebenar_data skrin ujian 필요')
     if 자바검사['korean_library_sha256'] != cincangan_fail(projek_akar/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 ujian BACK_VALUE 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java ujian BACK_VALUE 라이브러리가 바뀌었습니다.')
     for Nama in ('한국어통신시험','한국어예외시험'):
         if not any(pemasukan_VALUE['name']==Nama and pemasukan_VALUE.get('openjdk_output_equal') for pemasukan_VALUE in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 ujian 필요: '+Nama)
     pengecualian_Senarai = sorted(LALUAN.stem for LALUAN in (projek_akar/'한국어자바/Melayu/Asli').glob('*pengecualian.java'))
     pengecualian_LOG = (pensahihan_laluan/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for Nama in pengecualian_Senarai:
-        if '\n'+Nama+'\n' not in pengecualian_LOG: raise SystemExit('pengecualian jana·잡기·설명 ujian 필요: '+Nama)
+        if '\n'+Nama+'\n' not in pengecualian_LOG: raise SystemExit('pengecualian jana·잡기·Keterangan ujian 필요: '+Nama)
     명세 = json.loads((projek_akar/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != cincangan_fail(projek_akar/'dist/jkoros-native-rpi4.img'):
         raise SystemExit('배포 imej_VALUE cincangan_fail 불일치')
@@ -70,14 +70,14 @@ def Jalan():
         부팅설정 = pakej.read('config.txt')
         for Nama, Saiz in zip(('width', 'height'), 명세['framebuffer_resolution']):
             if 'framebuffer_'+Nama+'='+str(Saiz) not in 부팅설정.decode().splitlines():
-                raise SystemExit('permulaan_mesin ZIP 화면 Tetapan 불일치')
+                raise SystemExit('permulaan_mesin ZIP skrin Tetapan 불일치')
     with tempfile.TemporaryDirectory(prefix='release-check-', dir=str(projek_akar/'build')) as 임시:
         복사본 = Path(임시)/'kernel8.img'
         subprocess.check_call(['mcopy','-i',str(projek_akar/'dist/jkoros-native-rpi4.img')+'@@1048576','::/kernel8.img',str(복사본)])
         if cincangan_fail(복사본) != kernel_cincangan: raise SystemExit('SD imej_VALUE kernel_VALUE 불일치')
         tika_Seting = Path(임시)/'config.txt'
         subprocess.check_call(['mcopy','-i',str(projek_akar/'dist/jkoros-native-rpi4.img')+'@@1048576','::/config.txt',str(tika_Seting)])
-        if tika_Seting.read_bytes() != 부팅설정: raise SystemExit('SD 영상과 ZIP 화면 Tetapan 불일치')
+        if tika_Seting.read_bytes() != 부팅설정: raise SystemExit('SD 영상과 ZIP skrin Tetapan 불일치')
     LOG_baris = {'passed': True, 'verified_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
             'target': 'own Java AOT kernel, Raspberry Pi 4 ARM64', 'kernel_sha256': kernel_cincangan,
             'linux_kernel_loaded': False, 'physical_board_tested': False,

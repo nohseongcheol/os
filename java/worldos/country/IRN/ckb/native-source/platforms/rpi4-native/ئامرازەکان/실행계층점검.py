@@ -18,8 +18,8 @@ from 되돌림시험서버 import 되돌림시험서버
 
 
 def ڕادان():
-    출력 = 기준 / 'build/verification/execution-network-review'
-    출력.mkdir(parents=True, exist_ok=True)
+    دەرخستە = 기준 / 'build/verification/execution-network-review'
+    دەرخستە.mkdir(parents=True, exist_ok=True)
     ڕاپۆرت_نرخ = {'passed': False, 'linux_loaded': False, 'checks': [],
           'kernel_sha256': hashlib.sha256((기준 / 'build/kernel8.img').read_bytes()).hexdigest(),
           'network_scope': 'QEMU guest <-> independent host TCP/UDP peers; not a public Internet or remote LAN test'}
@@ -27,7 +27,7 @@ def ڕادان():
         '권한점검': '''public class 권한점검 {
  public static void main(String[] 인수) {
   System.out.println("EL0_PROBE_READY");
-  int 수 = 0; while (true) { 수++; }
+  int زمارە = 0; while (true) { زمارە++; }
  }
 }''',
         'تۆڕ_پشکنین': '''import java.net.*;
@@ -67,9 +67,9 @@ public class 수신점검 {
 }''',
     }
     for ناو, ژێدەر in ژێدەر_فایله_کان.items():
-        (출력 / (ناو + '.java')).write_text(ژێدەر, encoding='utf-8')
-    subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(출력)] +
-                          [str(출력 / (ناو + '.java')) for ناو in ژێدەر_فایله_کان])
+        (دەرخستە / (ناو + '.java')).write_text(ژێدەر, encoding='utf-8')
+    subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(دەرخستە)] +
+                          [str(دەرخستە / (ناو + '.java')) for ناو in ژێدەر_فایله_کان])
     تۆمار_ڕزن = bytearray()
     def 빈접속번호(چاپکردن_پۆل=socket.SOCK_STREAM):
         with socket.socket(socket.AF_INET, چاپکردن_پۆل) as گەڕان_نرخ:
@@ -144,7 +144,7 @@ public class 수신점검 {
                     گواستنەوە_نرخ_630ba093.connect('127.0.0.4', 파일접속번호, timeout=20)
                     گواستنەوە_نرخ_630ba093.login()
                     for ناو in ژێدەر_فایله_کان:
-                        گواستنەوە_نرخ_630ba093.storbinary('STOR ' + ناو + '.class', io.BytesIO((출력 / (ناو + '.class')).read_bytes()))
+                        گواستنەوە_نرخ_630ba093.storbinary('STOR ' + ناو + '.class', io.BytesIO((دەرخستە / (ناو + '.class')).read_bytes()))
                 처음 = len(تۆمار_ڕزن)
                 ناردن('java 권한점검\n'.encode())
                 받기(b'EL0_PROBE_READY\r\n', 처음)
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(تۆمار_ڕزن)
                 ناردن('java 창예제\n'.encode())
-                받기('GUI 예제 ئامادە_کردن_9ce364fc: 창예제\r\n'.encode(), 처음)
+                받기('GUI نمونە ئامادە_کردن_9ce364fc: 창예제\r\n'.encode(), 처음)
                 처음 = len(تۆمار_ڕزن)
                 ناردن(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)
@@ -210,8 +210,8 @@ public class 수신점검 {
             except subprocess.TimeoutExpired:
                 پرۆسە_نرخ.kill()
                 پرۆسە_نرخ.wait()
-        (출력 / 'serial.log').write_bytes(تۆمار_ڕزن)
-        (출력 / 'report.json').write_text(json.dumps(ڕاپۆرت_نرخ, ensure_ascii=False, indent=2) + '\n')
+        (دەرخستە / 'serial.log').write_bytes(تۆمار_ڕزن)
+        (دەرخستە / 'report.json').write_text(json.dumps(ڕاپۆرت_نرخ, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps({کلیل_نرخ: ڕاپۆرت_نرخ[کلیل_نرخ] for کلیل_نرخ in ('passed', 'checks', 'network_scope')}, ensure_ascii=False, indent=2))
 
 

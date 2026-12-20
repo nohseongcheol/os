@@ -22,9 +22,9 @@ public final class 되돌림망 {
     }
     static int 임시창구() {
         for (int 시도 = 0; 시도 < 16; 시도++) {
-            int 후보 = Següent_extrem++;
+            int candidat = Següent_extrem++;
             if (Següent_extrem > 65535) Següent_extrem = 49152;
-            if (!겹침(후보)) return 후보;
+            if (!겹침(candidat)) return candidat;
         }
         return -98;
     }
@@ -63,7 +63,7 @@ public final class 되돌림망 {
             if (RESULTAT < 0) return RESULTAT;
         }
         int destinació_VALOR = -1;
-        for (int 후보 = 0; 후보 < 8; 후보++) if (ús_VALOR[후보] != 0 && port_VALOR[후보] == extrem_número_de_port) destinació_VALOR = 후보;
+        for (int candidat = 0; candidat < 8; candidat++) if (ús_VALOR[candidat] != 0 && port_VALOR[candidat] == extrem_número_de_port) destinació_VALOR = candidat;
         if (destinació_VALOR < 0) return -111;
         if (element_COMPT[destinació_VALOR] == 4) return -11;
         int càrrec_INDEX = destinació_VALOR * 4 + (frontal_VALOR[destinació_VALOR] + element_COMPT[destinació_VALOR]) % 4;

@@ -34,7 +34,7 @@ def Rith_2():
             기다리기(b'jkoros-native> ',0)
             blaosc('terminal');hanla_ócáid(.3)
             blaosc('mkdir first; cd first; export NAME=one')
-            seol('vi 첫째.py\n'.encode(),b'NORMAL')
+            seol('vi aonú.py\n'.encode(),b'NORMAL')
             seol('i값 = 21\nprint(VALUE * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             cuir_deireadh_le_OFFSET=time.monotonic()+3
@@ -42,22 +42,22 @@ def Rith_2():
             seol(aicearra_VALUE(1),b'TERMINAL FOCUS 2');hanla_ócáid(.2)
             assert b'/\r\n' in blaosc('pwd')
             blaosc('export NAME=two')
-            seol('vi 둘째.txt\n'.encode(),b'NORMAL')
+            seol('vi dóú.txt\n'.encode(),b'NORMAL')
             seol('i두 번째 fuinneog\n'.encode(),b'INSERT')
             seol(cliceáil_cnaipe(180,12),b'TERMINAL FOCUS 1');hanla_ócáid(.2)
             ordú_mód();seol(b':wq\r')
             assert b'one:/first' in blaosc('echo "$NAME:$PWD"')
-            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in blaosc('cat 첫째.py')
-            tomhas=blaosc('python 첫째.py');assert b'42\r\n' in tomhas,tomhas
+            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in blaosc('cat aonú.py')
+            tomhas=blaosc('python aonú.py');assert b'42\r\n' in tomhas,tomhas
             # Close the first shell with its actual title-bar X; second editor resumes.
             seol(cliceáil_cnaipe(560,63),b'TERMINAL FOCUS 2');hanla_ócáid(.2)
             ordú_mód();seol(b':wq\r')
             assert b'two:/' in blaosc('echo "$NAME:$PWD"')
-            assert '두 번째 fuinneog'.encode() in blaosc('cat 둘째.txt')
+            assert '두 번째 fuinneog'.encode() in blaosc('cat dóú.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            seol('vi 둘째.txt\n'.encode(),b'NORMAL');seol(b'xu',b'NORMAL')
+            seol('vi dóú.txt\n'.encode(),b'NORMAL');seol(b'xu',b'NORMAL')
             seol(b'iX',b'INSERT');ordú_mód();seol(b':q\r',b'Unsaved')
-            seol(b':q!\r');assert '두 번째 fuinneog'.encode() in blaosc('cat 둘째.txt')
+            seol(b':q!\r');assert '두 번째 fuinneog'.encode() in blaosc('cat dóú.txt')
             seol(aicearra_VALUE(1),b'TERMINAL FOCUS 1');hanla_ócáid(.2)
             seol(aicearra_VALUE(1),b'TERMINAL FOCUS 3');hanla_ócáid(.2)
             seol(aicearra_VALUE(1),b'TERMINAL FOCUS 4');hanla_ócáid(.2)

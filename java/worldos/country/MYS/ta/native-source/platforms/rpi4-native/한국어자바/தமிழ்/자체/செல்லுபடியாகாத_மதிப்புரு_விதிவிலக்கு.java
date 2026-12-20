@@ -4,6 +4,6 @@ package தமிழ்.자체;
 /** 한국어로 அறிவிப்பு·던지기·잡기를 할 수 있는 செல்லுபடியாகாத_மதிப்புரு_விதிவிலக்கு. */
 public class செல்லுபடியாகாத_மதிப்புரு_விதிவிலக்கு extends java.lang.IllegalArgumentException {
     public செல்லுபடியாகாத_மதிப்புரு_விதிவிலக்கு() { super(); }
-    public செல்லுபடியாகாத_மதிப்புரு_விதிவிலக்கு(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public செல்லுபடியாகாத_மதிப்புரு_விதிவிலக்கு(String விளக்கம்) { super(விளக்கம்); }
+    public String விளக்கம்() { return getMessage(); }
 }

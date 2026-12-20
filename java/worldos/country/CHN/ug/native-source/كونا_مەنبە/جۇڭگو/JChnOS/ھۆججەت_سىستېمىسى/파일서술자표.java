@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int يۆتكىمەك_ئورۇنلاشتۇرۇش(int ئىندېكس, int 거리, int كۆرسىتىش_يىلتىز) {
+    public int يۆتكىمەك_ئورۇنلاشتۇرۇش(int ئىندېكس, int ئارىلىق, int كۆرسىتىش_يىلتىز) {
         서술자 كىرگۈزۈش_قىممىتى = 서술자들.get(Integer.valueOf(ئىندېكس));
         if (كىرگۈزۈش_قىممىتى == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = تەگلىك_قىممىتى + 거리;
+        int 새위치 = تەگلىك_قىممىتى + ئارىلىق;
         if (새위치 < 0) {
             return -22;
         }

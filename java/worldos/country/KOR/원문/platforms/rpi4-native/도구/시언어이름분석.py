@@ -47,15 +47,18 @@ def 실행():
     소유파일 = {str(경로.resolve()) for 경로 in 기준.rglob('*') if 경로.suffix in ('.c','.h','.cpp','.inc')
               and not set(경로.relative_to(기준).parts)&{'build','dist','vendor','__pycache__'}
               and 경로.relative_to(기준).as_posix() != '시언어번역기/번역기.c'}
+    포직스파일 = 기준.parents[1]/'posix-kor/arm64-native'
+    소유파일.update(str(파일.resolve()) for 파일 in 포직스파일.rglob('*') if 파일.is_file() and 파일.suffix in ('.c','.h'))
     공통 = ['--target=aarch64-none-elf','-mcpu=cortex-a72','-ffreestanding','-I'+str(기준/'사용자'),
           '-I'+str(기준.parents[1]/'posix-kor/arm64-native/포함'),'-I'+str(기준/'build'),'-I'+str(기준/'build/user'),
           '-I'+str(기준/'build/remote'),'-I'+str(기준/'vendor/bearssl/inc'),
           '-I'+str(기준/'vendor/bearssl/src'),'-I'+str(기준/'vendor/libassh/src'),
           '-I'+str(기준/'vendor/lwip/src/include'),'-I'+str(기준/'통신망'),
-          '-I'+str(기준/'원격'),'-I'+str(기준/'시언어번역기')]
+          '-I'+str(기준/'원격')]
+    공통 += ['-I'+str(기준/'build/web'),'-I'+str(기준/'build/network'),'-I'+str(기준/'기계')]
     for 경로 in sorted(Path(이름) for 이름 in 소유파일 if 이름.endswith(('.c','.cpp'))):
         인수 = 공통 + ['-std=c++11' if 경로.suffix=='.cpp' else '-std=c11']
-        if '통신망' in 경로.parts: 인수 += ['-I'+str(기준/'통신망'),'-I'+str(기준/'vendor/lwip/src/include')]
+        if '통신망' in 경로.parts: 인수 += ['-I'+str(기준/'통신망'),'-I'+str(기준/'vendor/lwip/src/include'),'-include',str(기준/'build/network/ip_config.h')]
         if '시언어번역기' in 경로.parts:
             인수 += ['-I'+str(기준/'시언어번역기'),'-I'+str(기준/'vendor/tinycc'),'-I'+str(기준/'build/ccompiler'),
                     '-isystem',str(기준.parent/'rpi4/build/rootfs/usr/include')]
@@ -63,13 +66,14 @@ def 실행():
             인수 += ['-I'+str(기준/'파이썬연결'),'-I'+str(기준/'build/micropython-1.24.1'),'-I'+str(기준/'build/python'),'-isystem','/usr/include/newlib']
         if '원격' in 경로.parts:
             인수 += ['-isystem', '/usr/include/newlib']
+        if '웹' in 경로.parts: 인수 = [값 for 값 in 인수 if 값 not in ('-I'+str(기준/'원격'),'-I'+str(기준/'통신망'))]
         if '배포' in 경로.parts: 인수 += ['-D__JKOROS__=1']
         if 경로.name=='꾸러미.c': 인수 += ['-I'+str(기준/'vendor/uzlib'),'-DUZLIB_CONF_PARANOID_CHECKS=1']
         묶음 = (씨.c_char_p*len(인수))(*[항목.encode() for 항목 in 인수])
         번역단위 = 분석(색인,str(경로).encode(),묶음,len(인수),None,0,1)
         for 번호 in range(진단수(번역단위)):
             진단 = 진단얻기(번역단위,번호)
-            if 심각도(진단)>=3: 오류들.append((str(경로.relative_to(기준)),글(진단문(진단))))
+            if 심각도(진단)>=3: 오류들.append((str(경로.relative_to(기준.parents[1])),글(진단문(진단))))
             진단해제(진단)
         @방문형
         def 살피기(항목,부모,자료):

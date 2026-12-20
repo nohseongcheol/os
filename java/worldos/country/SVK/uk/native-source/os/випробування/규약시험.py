@@ -27,8 +27,8 @@ def Виконати_команда():
     일꾼 = threading.Thread(target=відлуння_відповідь, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            комп_ютер = ВМ(позиція / ('build/kernel.' + 종류), 종류)
+        for тип in ('elf', 'iso'):
+            комп_ютер = ВМ(позиція / ('build/kernel.' + тип), тип)
             try:
                 for спринт_значення in range(2):
                     комп_ютер.команда('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
@@ -42,8 +42,8 @@ def Виконати_команда():
                 комп_ютер.команда('javac Hello.java', ['Exit: 0'])
                 комп_ютер.команда('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 комп_ютер.команда('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                результат[종류] = комп_ютер.журнал_запис.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX файл/공유 позиція/삭제 수명/Адреса захищати_значення/UDP/표준 입력/기존 Java', flush=True)
+                результат[тип] = комп_ютер.журнал_запис.decode('utf-8', 'replace')
+                print('PASS:', тип, 'POSIX файл/공유 позиція/삭제 수명/Адреса захищати_значення/UDP/표준 вхід/기존 Java', flush=True)
             finally:
                 комп_ютер.Закрити()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료

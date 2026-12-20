@@ -7,9 +7,9 @@ import Éire.JIrlOS.작업.Sceidealóir;
 import Éire.JIrlOS.córas_comhad.실행파일적재기;
 import Éire.JIrlOS.córas_comhad.córas_comhad;
 import Éire.JIrlOS.córas_comhad.comhad_faisnéis;
-import Éire.JIrlOS.eithne.하드웨어;
-import Éire.JIrlOS.입력.입력관리자;
-import Éire.JIrlOS.입력.입력사건;
+import Éire.JIrlOS.eithne.crua_earraí;
+import Éire.JIrlOS.ionchur.입력관리자;
+import Éire.JIrlOS.ionchur.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {
@@ -22,10 +22,10 @@ public final class 체계호출 {
     private final leathanach_bainisteoir 쪽관리;
     private final Sceidealóir Sceidealóir;
     private final 실행파일적재기 적재기 = new 실행파일적재기();
-    private final 하드웨어 gléas_VALUE;
+    private final crua_earraí gléas_VALUE;
     private final 입력관리자 입력관리;
 
-    public 체계호출(córas_comhad córas_comhad, leathanach_bainisteoir 쪽관리, Sceidealóir Sceidealóir, 하드웨어 gléas_VALUE, 입력관리자 입력관리) {
+    public 체계호출(córas_comhad córas_comhad, leathanach_bainisteoir 쪽관리, Sceidealóir Sceidealóir, crua_earraí gléas_VALUE, 입력관리자 입력관리) {
         this.córas_comhad = córas_comhad;
         this.쪽관리 = 쪽관리;
         this.Sceidealóir = Sceidealóir;
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().Dún(서술자);
     }
 
-    public int bog_suíomh(Próiseas_VALUE 현재과정, int 서술자, int 거리, int teilgean_fréamh) {
-        return 현재과정.파일서술자().bog_suíomh(서술자, 거리, teilgean_fréamh);
+    public int bog_suíomh(Próiseas_VALUE 현재과정, int 서술자, int achar, int teilgean_fréamh) {
+        return 현재과정.파일서술자().bog_suíomh(서술자, achar, teilgean_fréamh);
     }
 
     public int 서술자복제(Próiseas_VALUE 현재과정, int 서술자) {
@@ -207,14 +207,14 @@ public final class 체계호출 {
         return Rith_ordú(현재과정, 실행파일, new String[0], new String[0]);
     }
 
-    public int Rith_ordú(Próiseas_VALUE 현재과정, byte[] 실행파일, String[] paraiméadar_argóint, String[] 환경) {
+    public int Rith_ordú(Próiseas_VALUE 현재과정, byte[] 실행파일, String[] paraiméadar_argóint, String[] Timpeallacht) {
         실행파일적재기.IMAGE IMAGE_VALUE;
         try {
             IMAGE_VALUE = 적재기.검사(실행파일);
         } catch (IllegalArgumentException ERREÁID) {
             return -8;
         }
-        if (paraiméadar_argóint == null || 환경 == null || paraiméadar_argóint.length > 16 || 환경.length > 16) {
+        if (paraiméadar_argóint == null || Timpeallacht == null || paraiméadar_argóint.length > 16 || Timpeallacht.length > 16) {
             return -7;
         }
         for (실행파일적재기.rannán_VALUE rannán_VALUE : IMAGE_VALUE.구역들()) {
@@ -237,7 +237,7 @@ public final class 체계호출 {
                 쪽관리.scríobh_beart_VALUE(현재과정.ADDRESS_spás(), rannán_VALUE.ADDRESS() + INDEX, VALUE);
             }
         }
-        현재과정.실행문맥설정(IMAGE_VALUE.seoladh_tosaithe(), paraiméadar_argóint, 환경);
+        현재과정.실행문맥설정(IMAGE_VALUE.seoladh_tosaithe(), paraiméadar_argóint, Timpeallacht);
         현재과정.파일서술자().실행시닫기();
         return 0;
     }

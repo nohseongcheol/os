@@ -63,7 +63,7 @@ def 압축풀기(فایل_تێنووسین_ناو, دەیتا, ناو, وەشا�
                 گوزەر = تێنووسین_نرخ.filename.rstrip('/')
                 ڕەوایی_گوزەر(گوزەر, False)
                 if (تێنووسین_نرخ.external_attr >> 16) & 0o170000 == 0o120000:
-                    raise ValueError('심볼릭 링크는 설치할 수 없습니다.')
+                    raise ValueError('심볼릭 링크는 설치할 زمارە 없습니다.')
                 if تێنووسین_نرخ.filename.endswith('/'):
                     continue
                 if '.dist-info/' in گوزەر:
@@ -104,10 +104,10 @@ def 압축풀기(فایل_تێنووسین_ناو, دەیتا, ناو, وەشا�
     else:
         raise ValueError('순수 Python wheel 또는 micropython-* ژێدەر_دار 배포형이 필요합니다.')
     if not 파일들 or len(명세들) != 1:
-        raise ValueError('소스와 배포 메타데이터가 필요합니다.')
+        raise ValueError('소스와 دابەشکردن 메타데이터가 필요합니다.')
     명세 = email.parser.Parser().parsestr(명세들[0])
     if 요청해석(명세.get('Name', ''))[0] != ناو or 명세.get('Version') != وەشان_نرخ:
-        raise ValueError('배포 메타데이터의 ناو·버전 불일치')
+        raise ValueError('دابەشکردن 메타데이터의 ناو·버전 불일치')
     if 명세.get_all('Requires-Dist') or 명세.get_all('Requires'):
         raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다. 의존성 없는 호환 꾸러미를 사용하십시오.')
     return 파일들
@@ -115,13 +115,13 @@ def 압축풀기(فایل_تێنووسین_ناو, دەیتا, ناو, وەشا�
 
 def 웹읽기(ناونیشان, 한도):
     if not ناونیشان.startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-        raise ValueError('PyPI HTTPS 배포 주소만 허용합니다.')
+        raise ValueError('PyPI HTTPS دابەشکردن 주소만 허용합니다.')
     with urllib.request.urlopen(ناونیشان, timeout=30) as وەڵامدانەوه:
         if not وەڵامدانەوه.geturl().startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-            raise ValueError('예상하지 않은 배포 ناونیشان گواستنەوە_نرخ')
+            raise ValueError('예상하지 않은 دابەشکردن ناونیشان گواستنەوە_نرخ')
         دەیتا = وەڵامدانەوه.read(한도 + 1)
     if len(دەیتا) > 한도:
-        raise ValueError('배포 فایل گۆڕینی_ئەندازە 제한 초과')
+        raise ValueError('دابەشکردن فایل گۆڕینی_ئەندازە 제한 초과')
     return دەیتا
 
 
@@ -150,7 +150,7 @@ class 꾸러미저장소:
             تۆمار_ڕزن = json.loads(تۆمار_گوزەر.read_text())
             دەیتا = 배포경로.read_bytes()
             if hashlib.sha256(دەیتا).hexdigest() != تۆمار_ڕزن['sha256']:
-                raise ValueError('저장된 배포 파일의 SHA-256 불일치')
+                raise ValueError('저장된 دابەشکردن 파일의 SHA-256 불일치')
         else:
             if 자신.오프라인:
                 raise ValueError('오프라인 저장소에 없는 گورزە: ' + 요청)
@@ -162,11 +162,11 @@ class 꾸러미저장소:
             if not 후보 and ناو.startswith('micropython-'):
                 후보 = [تێنووسین_نرخ for تێنووسین_نرخ in msinfo32_exe['urls'] if not تێنووسین_نرخ.get('yanked') and تێنووسین_نرخ['filename'].endswith('.tar.gz')]
             if not 후보:
-                raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
+                raise ValueError('지원되는 순수 Python دابەشکردن 파일이 없습니다.')
             بژاردە_نرخ = 후보[0]
             دەیتا = 웹읽기(بژاردە_نرخ['url'], 4194304)
             if hashlib.sha256(دەیتا).hexdigest() != بژاردە_نرخ['digests']['sha256']:
-                raise ValueError('PyPI 배포 فایل SHA-256 불일치')
+                raise ValueError('PyPI دابەشکردن فایل SHA-256 불일치')
             تۆمار_ڕزن = {'name': ناو, 'version': msinfo32_exe['info']['version'], 'filename': بژاردە_نرخ['filename'],
                     'url': بژاردە_نرخ['url'], 'sha256': بژاردە_نرخ['digests']['sha256']}
             # 검사가 끝나기 전에는 저장하지 않는다.
@@ -226,7 +226,7 @@ def ڕادان():
     해석기.add_argument('--port', type=int, default=8027)
     해석기.add_argument('--cache', type=Path, default=기준/'build/pip-cache')
     해석기.add_argument('--offline', action='store_true')
-    해석기.add_argument('--fetch', help='جێبەجێکردن_فەرمان 없이 호환 배포 파일을 내려받아 검사·Store_نرخ')
+    해석기.add_argument('--fetch', help='جێبەجێکردن_فەرمان 없이 호환 دابەشکردن 파일을 내려받아 검사·Store_نرخ')
     인수 = 해석기.parse_args()
     if 인수.fetch:
         دەیتا = 꾸러미저장소(인수.cache, 인수.offline).ئامادە_کردن_9ce364fc(인수.fetch)

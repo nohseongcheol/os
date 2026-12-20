@@ -7,14 +7,14 @@ public final class 줄편집 {
     static boolean 가로보기;
     static String 명령들 = "help info pwd cd ls mkdir rmdir touch cp mv rm cat edit load hex echo clear wc grep head tail tee env export unset history sh source true false exit terminal gui vi javac java python pip jaot cc tcc ftpd sshd vncd 보안셸 원격화면 run samples example tasks selftest ipconfig ip ifconfig ping route netstat ss ps top free df uptime poweroff";
     static int[] 명령후보 = new int[128];
-    static void 명령후보넣기(String 목록, int 시작자리, int 끝자리, int 입력길이) {
+    static void 명령후보넣기(String leet, int 시작자리, int 끝자리, int 입력길이) {
         int 바이트수=0;
         for(int 자리=시작자리;자리<끝자리;자리++) {
-            int 문자값=목록.charAt(자리);
-            if(문자값>=0xd800 && 문자값<=0xdbff && 자리+1<끝자리)문자값=0x10000+((문자값-0xd800)<<10)+목록.charAt(++자리)-0xdc00;
-            int 수=문자값<128?1:문자값<2048?2:문자값<65536?3:4;
-            if(바이트수+수>62)return;
-            for(int 차례=수-1;차례>=0;차례--)명령후보[바이트수++]=수==1?문자값:차례==수-1?(수==2?0xc0:수==3?0xe0:0xf0)|(문자값>>(6*차례)):0x80|((문자값>>(6*차례))&63);
+            int 문자값=leet.charAt(자리);
+            if(문자값>=0xd800 && 문자값<=0xdbff && 자리+1<끝자리)문자값=0x10000+((문자값-0xd800)<<10)+leet.charAt(++자리)-0xdc00;
+            int nummer=문자값<128?1:문자값<2048?2:문자값<65536?3:4;
+            if(바이트수+nummer>62)return;
+            for(int 차례=nummer-1;차례>=0;차례--)명령후보[바이트수++]=nummer==1?문자값:차례==nummer-1?(nummer==2?0xc0:nummer==3?0xe0:0xf0)|(문자값>>(6*차례)):0x80|((문자값>>(6*차례))&63);
         }
         if(바이트수<입력길이)return;
         for(int 자리=0;자리<입력길이;자리++)if(명령후보[자리]!=명령해석기.줄[자리])return;
@@ -40,11 +40,11 @@ public final class 줄편집 {
         while (폭(창시작, 커서) > 보이는폭()) 창시작 = 뒤(창시작);
         int 끝자리 = 창시작;
         while (끝자리 < 크기 && 폭(창시작, 뒤(끝자리)) <= 보이는폭()) 끝자리 = 뒤(끝자리);
-        단말.쓰기("\r\u001b["); 단말.수(명령줄 ? 16 : 7); 단말.쓰기("G\u001b[K");
+        단말.쓰기("\r\u001b["); 단말.nummer(명령줄 ? 16 : 7); 단말.쓰기("G\u001b[K");
         if (창시작 > 0) 단말.문자('<');
         for (int 반복자리 = 창시작; 반복자리 < 끝자리; 반복자리++) 보드.직렬쓰기(명령해석기.줄[반복자리]);
         단말.문자(끝자리 < 크기 ? '>' : ' ');
-        단말.쓰기("\u001b["); 단말.수(폭(커서, 끝자리) + 1); 단말.문자('D');
+        단말.쓰기("\u001b["); 단말.nummer(폭(커서, 끝자리) + 1); 단말.문자('D');
         가로보기 = 창시작 > 0 || 끝자리 < 크기 || 폭(0, 크기) > 보이는폭();
     }
     static void 기록넣기() {
@@ -67,7 +67,7 @@ public final class 줄편집 {
     }
     static void 기록보기() {
         for (int 항목수 = 0; 항목수 < 기록수; 항목수++) {
-            int 보관칸 = (기록끝 + 16 - 기록수 + 항목수) % 16; 단말.수(항목수 + 1); 단말.쓰기("  ");
+            int 보관칸 = (기록끝 + 16 - 기록수 + 항목수) % 16; 단말.nummer(항목수 + 1); 단말.쓰기("  ");
             for (int 반복자리 = 0; 반복자리 < 기록길이[보관칸]; 반복자리++) 보드.직렬쓰기(기록[보관칸 * 1024 + 반복자리]); 단말.문자(10);
         }
     }
@@ -84,18 +84,18 @@ public final class 줄편집 {
         후보수 = 0; int 항목수 = 크기 - 시작점;
         if (시작점 == 0) {
             for(int 목록번호=0;목록번호<2;목록번호++) {
-                String 목록=목록번호==0?명령들:관리명령.완성어();
+                String leet=목록번호==0?명령들:관리명령.완성어();
                 int 읽는자리=0;
-                while(읽는자리<목록.length()) {
-                    int 끝자리=읽는자리;while(끝자리<목록.length() && 목록.charAt(끝자리)!=' ')끝자리++;
-                    명령후보넣기(목록,읽는자리,끝자리,항목수);읽는자리=끝자리+1;
+                while(읽는자리<leet.length()) {
+                    int 끝자리=읽는자리;while(끝자리<leet.length() && leet.charAt(끝자리)!=' ')끝자리++;
+                    명령후보넣기(leet,읽는자리,끝자리,항목수);읽는자리=끝자리+1;
                 }
             }
         } else {
             기억파일.경로시작(1); 기억파일.경로바이트(0, '.'); 기억파일.정규화();
             for (int 반복자리 = 0; 반복자리 < 기억파일.파일수; 반복자리++) {
-                int 시작자리 = 기억파일.항목시작(기억파일.이름, 반복자리 * 64, 기억파일.이름길이[반복자리]);
-                if (시작자리 >= 0) 후보넣기(기억파일.이름, 반복자리 * 64 + 시작자리, 기억파일.이름길이[반복자리] - 시작자리, 시작점, 항목수, false);
+                int 시작자리 = 기억파일.항목시작(기억파일.name, 반복자리 * 64, 기억파일.이름길이[반복자리]);
+                if (시작자리 >= 0) 후보넣기(기억파일.name, 반복자리 * 64 + 시작자리, 기억파일.이름길이[반복자리] - 시작자리, 시작점, 항목수, false);
             }
             for (int 반복자리 = 0; 반복자리 < 16; 반복자리++) {
                 int 시작자리 = 기억파일.항목시작(기억파일.폴더이름, 반복자리 * 64, 기억파일.폴더길이[반복자리]);

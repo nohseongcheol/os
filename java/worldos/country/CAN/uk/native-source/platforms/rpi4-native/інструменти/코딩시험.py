@@ -25,9 +25,9 @@ def запустити():
             Виконати_команда('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=КР_дані/'потік_значення.elf'
         subprocess.check_call(['python3',str(пакет_розробки/'compile.py'),str(пакет_розробки/'examples/потік_значення.c'),'-o',str(실행파일)])
-        Виконати_команда('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        Виконати_команда('korean-python',Дії_корінь/'예제/한글코딩/인사.py',['--include',str(Дії_корінь/'예제/한글코딩/українська.py')],'안녕하세요 누리')
-        Виконати_команда('guest-korean-javac',Дії_корінь/'예제/한글코딩/인사.java',[],'안녕하세요 · усього_значення=42')
+        Виконати_команда('c-stream-queues',실행파일,[],'C posix-kor 연결형 комунікація PASS')
+        Виконати_команда('korean-python',Дії_корінь/'приклад/한글코딩/인사.py',['--include',str(Дії_корінь/'приклад/한글코딩/українська.py')],'안녕하세요 누리')
+        Виконати_команда('guest-korean-javac',Дії_корінь/'приклад/한글코딩/인사.java',[],'안녕하세요 · усього_значення=42')
         перевірка_звіт['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(КР_дані/'report.json').write_text(json.dumps(перевірка_звіт,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':запустити()

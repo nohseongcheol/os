@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""실제 QEMU/VNC에서 화면 크기·경계·창 이동·Swing·언어별 그리기를 검사한다."""
+"""실제 QEMU/VNC에서 화면 महर·경계·창 लोरि·Swing·언어별 그리기를 검사한다."""
 import ftplib
 import hashlib
 import io
@@ -15,10 +15,10 @@ from 바탕화면 import 정확한값
 from 실행 import 기준
 
 
-def 해상도시험(너비, 높이, 결과경로):
+def 해상도시험(गुवारथि, गोजौथि, 결과경로):
     with socket.socket() as 임시:
         임시.bind(('127.0.0.1', 0)); 접속번호 = 임시.getsockname()[1]
-    크기글 = '{}x{}'.format(너비, 높이)
+    크기글 = '{}x{}'.format(गुवारथि, गोजौथि)
     과정 = subprocess.Popen(['python3', str(기준/'도구/실행.py'), '--desktop', '--network', '--port', '0',
         '--ftp-port', str(접속번호), '--resolution', 크기글], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
     선택기 = selectors.DefaultSelector(); 선택기.register(과정.stdout, selectors.EVENT_READ)
@@ -49,32 +49,32 @@ def 해상도시험(너비, 높이, 결과경로):
 
     def 클릭(가로, 세로): 가리키기(가로, 세로, 1); 가리키기(가로, 세로, 0)
 
-    def 화상():
+    def बिटमेप():
         # 비증분 요청의 모든 사각형을 합친다. 각 화소의 stride도 실제 너비를 쓴다.
-        원격.sendall(struct.pack('>BBHHHH', 3, 0, 0, 0, 너비, 높이))
-        그림 = Image.new('RGB', (너비, 높이)); 면적 = 0
+        원격.sendall(struct.pack('>BBHHHH', 3, 0, 0, 0, गुवारथि, गोजौथि))
+        सावगारि = Image.new('RGB', (गुवारथि, गोजौथि)); 면적 = 0
         while True:
             종류 = 정확한값(원격, 1)[0]
             if 종류 == 2: continue
             if 종류 == 3:
-                길이 = struct.unpack('>I', 정확한값(원격, 7)[3:])[0]; 정확한값(원격, 길이); continue
+                गोलावथि = struct.unpack('>I', 정확한값(원격, 7)[3:])[0]; 정확한값(원격, गोलावथि); continue
             assert 종류 == 0, 종류
             개수 = struct.unpack('>H', 정확한값(원격, 3)[1:])[0]
             for _ in range(개수):
-                가로, 세로, 폭, 길이, 부호 = struct.unpack('>HHHHi', 정확한값(원격, 12))
-                assert 부호 == 0 and 가로+폭 <= 너비 and 세로+길이 <= 높이
-                그림.paste(Image.frombytes('RGB', (폭, 길이), 정확한값(원격, 폭*길이*4), 'raw', 'BGRX'), (가로, 세로))
-                면적 += 폭*길이
+                가로, 세로, 폭, गोलावथि, 부호 = struct.unpack('>HHHHi', 정확한값(원격, 12))
+                assert 부호 == 0 and 가로+폭 <= गुवारथि and 세로+गोलावथि <= गोजौथि
+                सावगारि.paste(Image.frombytes('RGB', (폭, गोलावथि), 정확한값(원격, 폭*गोलावथि*4), 'raw', 'BGRX'), (가로, 세로))
+                면적 += 폭*गोलावथि
             if 면적:
-                assert 면적 == 너비*높이, 면적
-                return 그림
+                assert 면적 == गुवारथि*गोजौथि, 면적
+                return सावगारि
 
-    def 화소확인(좌표, 색):
+    def 화소확인(좌표, गाब):
         마감 = time.monotonic()+10
         while True:
-            그림 = 화상()
-            if 그림.getpixel(좌표) == 색: return 그림
-            if time.monotonic() > 마감: raise AssertionError((좌표, 그림.getpixel(좌표), 색))
+            सावगारि = बिटमेप()
+            if सावगारि.getpixel(좌표) == गाब: return सावगारि
+            if time.monotonic() > 마감: raise AssertionError((좌표, सावगारि.getpixel(좌표), गाब))
 
     def 올리기(मुं, 자료): 전송.storbinary('STOR '+मुं, io.BytesIO(자료))
 
@@ -87,101 +87,101 @@ def 해상도시험(너비, 높이, 결과경로):
         assert 정확한값(원격, 12) == b'RFB 003.008\n'; 원격.sendall(b'RFB 003.008\n')
         assert 1 in 정확한값(원격, 정확한값(원격, 1)[0]); 원격.sendall(b'\x01')
         assert 정확한값(원격, 4) == b'\0'*4; 원격.sendall(b'\x01')
-        초기 = 정확한값(원격, 24); assert struct.unpack('>HH', 초기[:4]) == (너비, 높이)
+        초기 = 정확한값(원격, 24); assert struct.unpack('>HH', 초기[:4]) == (गुवारथि, गोजौथि)
         정확한값(원격, struct.unpack('>I', 초기[20:])[0])
         원격.sendall(b'\0\0\0\0'+struct.pack('>BBBBHHHBBB3x', 32, 24, 0, 1, 255, 255, 255, 16, 8, 0))
         원격.sendall(struct.pack('>BBHi', 2, 0, 1, 0))
-        화소확인((너비-1, 높이-1), (24, 32, 48))
-        # 화면 오른쪽 아래까지 이동한다. 이전 640×480 경계 밖에서 X를 누른다.
-        가리키기(40, 60, 1); 가리키기(너비-568+28, 높이-360+12, 1); 가리키기(너비-568+28, 높이-360+12, 0)
-        화소확인((너비-568, 높이-360), (32, 80, 144))
-        시작 = len(기록); 클릭(너비-20, 높이-345); 기다리기(b'TERMINAL FOCUS 1', 시작)
-        화소확인((너비-568, 높이-360), (24, 32, 48))
+        화소확인((गुवारथि-1, गोजौथि-1), (24, 32, 48))
+        # 화면 आगदा 아래까지 이동한다. 이전 640×480 경계 밖에서 X를 누른다.
+        가리키기(40, 60, 1); 가리키기(गुवारथि-568+28, गोजौथि-360+12, 1); 가리키기(गुवारथि-568+28, गोजौथि-360+12, 0)
+        화소확인((गुवारथि-568, गोजौथि-360), (32, 80, 144))
+        시작 = len(기록); 클릭(गुवारथि-20, गोजौथि-345); 기다리기(b'TERMINAL FOCUS 1', 시작)
+        화소확인((गुवारथि-568, गोजौथि-360), (24, 32, 48))
         시작 = len(기록); 클릭(80, 16); 기다리기(b'TERMINAL FOCUS 1', 시작)
         셸('ftpd start')
         전송 = ftplib.FTP(); 전송.encoding = 'utf-8'; 전송.connect('127.0.0.1', 접속번호, timeout=20); 전송.login()
         # C 경계 검사는 32비트 unsigned 음수 변환·범위 밖·빈 사각형을 포함한다.
-        원문 = '''#include <화면규약.h>
+        फुंखा_क_ड = '''#include <화면규약.h>
 #include <파일규약.h>
 int main(void) {
-    unsigned 너비=화면너비(), 높이=화면높이();
-    if(너비!=WIDTH || 높이!=HEIGHT) return 1;
-    if(네모그리기(너비,높이,0,0,0)) return 2;
-    if(네모그리기(너비,높이-1,1,1,0)!=-22) return 3;
-    if(네모그리기(너비-1,높이,1,1,0)!=-22) return 4;
+    unsigned गुवारथि=화면너비(), गोजौथि=화면높이();
+    if(गुवारथि!=WIDTH || गोजौथि!=HEIGHT) return 1;
+    if(네모그리기(गुवारथि,गोजौथि,0,0,0)) return 2;
+    if(네모그리기(गुवारथि,गोजौथि-1,1,1,0)!=-22) return 3;
+    if(네모그리기(गुवारथि-1,गोजौथि,1,1,0)!=-22) return 4;
     if(네모그리기(-1,0,1,1,0)!=-22) return 5;
     if(네모그리기(0,0,-1,1,0)!=-22) return 6;
-    if(네모그리기(너비-1,높이-1,1,1,0x332211)) return 7;
+    if(네모그리기(गुवारथि-1,गोजौथि-1,1,1,0x332211)) return 7;
     파일자료쓰기(1,"C RESOLUTION PASS\\n",18);
     그림기다리기(); return 0;
 }
-'''.replace('WIDTH', str(너비)).replace('HEIGHT', str(높이))
-        올리기('화면시험.c', 원문.encode())
+'''.replace('WIDTH', str(गुवारथि)).replace('HEIGHT', str(गोजौथि))
+        올리기('화면시험.c', फुंखा_क_ड.encode())
         assert 'exit 0' in 셸('cc /화면시험.c -o /화면시험')
         기다리기(b'C RESOLUTION PASS', 글보내기('run /화면시험\n'))
-        화소확인((너비-1, 높이-1), (17, 34, 51))
+        화소확인((गुवारथि-1, गोजौथि-1), (17, 34, 51))
         기다리기(b'jkoros-native> ', 글보내기('q'))
-        원문 = '''from 한국어 import 화면크기, 네모그리기, 그림기다리기, 출력, 운영체제오류
-너비, 높이 = 화면크기()
-assert (너비, 높이) == (WIDTH, HEIGHT)
+        फुंखा_क_ड = '''from 한국어 import 화면크기, 네모그리기, 그림기다리기, 출력, 운영체제오류
+गुवारथि, गोजौथि = 화면크기()
+assert (गुवारथि, गोजौथि) == (WIDTH, HEIGHT)
 try:
-    네모그리기(너비, 높이-1, 1, 1, 0)
+    네모그리기(गुवारथि, गोजौथि-1, 1, 1, 0)
     raise AssertionError("boundary")
-except 운영체제오류 as 오류:
-    assert 오류.번호 == 22
-네모그리기(너비-1, 높이-1, 1, 1, 0x665544)
+except 운영체제오류 as गोरोनथि:
+    assert गोरोनथि.번호 == 22
+네모그리기(गुवारथि-1, गोजौथि-1, 1, 1, 0x665544)
 출력("PYTHON RESOLUTION PASS")
 그림기다리기()
-'''.replace('WIDTH', str(너비)).replace('HEIGHT', str(높이))
-        올리기('화면시험.py', 원문.encode())
+'''.replace('WIDTH', str(गुवारथि)).replace('HEIGHT', str(गोजौथि))
+        올리기('화면시험.py', फुंखा_क_ड.encode())
         기다리기(b'PYTHON RESOLUTION PASS', 글보내기('python /화면시험.py\n'))
-        화소확인((너비-1, 높이-1), (68, 85, 102))
+        화소확인((गुवारथि-1, गोजौथि-1), (68, 85, 102))
         기다리기(b'jkoros-native> ', 글보내기('q'))
-        원문 = '''import 한국어.자체.*;
+        फुंखा_क_ड = '''import 한국어.자체.*;
 public class 해상도시험 {
     public static void main(String[] 인수) {
-        int 너비=화면.너비(), 높이=화면.높이();
-        if (너비!=WIDTH || 높이!=HEIGHT) throw new 상태예외("크기");
-        try { 화면.사각형(너비,높이-1,1,1,0); throw new 상태예외("범위"); }
-        catch (잘못된인수예외 오류) { }
+        int गुवारथि=화면.गुवारथि(), गोजौथि=화면.गोजौथि();
+        if (गुवारथि!=WIDTH || गोजौथि!=HEIGHT) throw new 상태예외("महर");
+        try { 화면.사각형(गुवारथि,गोजौथि-1,1,1,0); throw new 상태예외("범위"); }
+        catch (잘못된인수예외 गोरोनथि) { }
         화면.지우기(0x302018);
-        화면.사각형(너비-1,높이-1,1,1,0x998877);
+        화면.사각형(गुवारथि-1,गोजौथि-1,1,1,0x998877);
         System.out.println("JAVA RESOLUTION PASS");
         화면.기다리기();
     }
 }
-'''.replace('WIDTH', str(너비)).replace('HEIGHT', str(높이))
+'''.replace('WIDTH', str(गुवारथि)).replace('HEIGHT', str(गोजौथि))
         # 예외 처리는 호스트 javac 결과를 자체 JVM에 올려 검사한다.
         경계원문 = 결과경로/'해상도경계시험.java'
-        경계원문.write_text(원문.replace('class 해상도시험', 'class 해상도경계시험'))
+        경계원문.write_text(फुंखा_क_ड.replace('class 해상도시험', 'class 해상도경계시험'))
         subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준/'dist/jkoros-native-korean.jar'), '-d', str(결과경로), str(경계원문)])
         올리기('해상도경계시험.class', (결과경로/'해상도경계시험.class').read_bytes())
         기다리기(b'JAVA RESOLUTION PASS', 글보내기('java 해상도경계시험\n'))
-        화소확인((너비-1, 높이-1), (119, 136, 153))
+        화소확인((गुवारथि-1, गोजौथि-1), (119, 136, 153))
         기다리기(b'jkoros-native> ', 글보내기('q'))
-        # 게스트 javac의 지원 문법으로 크기 조회·지우기·다섯 인수 그리기를 컴파일한다.
-        원문 = '''public class 해상도시험 {
+        # 게스트 javac의 지원 문법으로 महर 조회·지우기·다섯 인수 그리기를 컴파일한다.
+        फुंखा_क_ड = '''public class 해상도시험 {
     public static void main(String[] 인수) {
-        int 너비=한국어.자체.화면.너비();
-        int 높이=한국어.자체.화면.높이();
-        if (너비!=WIDTH || 높이!=HEIGHT) return;
+        int गुवारथि=한국어.자체.화면.गुवारथि();
+        int गोजौथि=한국어.자체.화면.गोजौथि();
+        if (गुवारथि!=WIDTH || गोजौथि!=HEIGHT) return;
         한국어.자체.화면.지우기(3153944);
-        한국어.자체.화면.사각형(너비-1,높이-1,1,1,10061943);
+        한국어.자체.화면.사각형(गुवारथि-1,गोजौथि-1,1,1,10061943);
         한국어.자체.출력.줄쓰기("JAVA RESOLUTION PASS");
         한국어.자체.화면.기다리기();
     }
 }
-'''.replace('WIDTH', str(너비)).replace('HEIGHT', str(높이))
-        올리기('해상도시험.java', 원문.encode())
-        결과 = 셸('javac 해상도시험.java'); assert 'exit 0' in 결과, 결과
+'''.replace('WIDTH', str(गुवारथि)).replace('HEIGHT', str(गोजौथि))
+        올리기('해상도시험.java', फुंखा_क_ड.encode())
+        फिथाय = 셸('javac 해상도시험.java'); assert 'exit 0' in फिथाय, फिथाय
         기다리기(b'JAVA RESOLUTION PASS', 글보내기('java 해상도시험\n'))
-        화소확인((너비-1, 높이-1), (119, 136, 153))
+        화소확인((गुवारथि-1, गोजौथि-1), (119, 136, 153))
         기다리기(b'jkoros-native> ', 글보내기('q'))
         올리기('스윙시험.class', (결과경로/'스윙시험.class').read_bytes())
         기다리기(b'SWING READY', 글보내기('java 스윙시험\n'))
-        가로, 세로 = (너비-400)//2, (높이-280)//2
-        그림 = 화소확인((가로, 세로), (32, 80, 144))
-        그림.save(str(결과경로/(크기글+'.png')))
+        가로, 세로 = (गुवारथि-400)//2, (गोजौथि-280)//2
+        सावगारि = 화소확인((가로, 세로), (32, 80, 144))
+        सावगारि.save(str(결과경로/(크기글+'.png')))
         시작 = len(기록); 클릭(가로+80, 세로+155)
         기다리기('SWING CLICK मुं'.encode(), 시작)
         시작 = len(기록); 클릭(가로+385, 세로+15); 기다리기(b'jkoros-native> ', 시작)
@@ -203,11 +203,11 @@ def 시작():
     기록 = {'passed': False, 'kernel_sha256': hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest(), 'resolutions': []}
     try:
         for 잘못된값 in ('0x0', '639x480', '1920x1081', '1921x1080', '1920*1080'):
-            결과 = subprocess.run(['python3', str(기준/'도구/실행.py'), '--resolution', 잘못된값], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-            assert 결과.returncode == 2 and b'--resolution' in 결과.stderr
-        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(결과경로), str(기준/'시험/자바/스윙시험.java')])
-        for 너비, 높이 in ((1920,1080), (1280,720), (640,480)):
-            해상도시험(너비, 높이, 결과경로); 기록['resolutions'].append([너비, 높이])
+            फिथाय = subprocess.run(['python3', str(기준/'도구/실행.py'), '--resolution', 잘못된값], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            assert फिथाय.returncode == 2 and b'--resolution' in फिथाय.stderr
+        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(결과경로), str(기준/'시험/Java/스윙시험.java')])
+        for गुवारथि, गोजौथि in ((1920,1080), (1280,720), (640,480)):
+            해상도시험(गुवारथि, गोजौथि, 결과경로); 기록['resolutions'].append([गुवारथि, गोजौथि])
         기록.update(passed=True, linux_loaded=False, physical_board_tested=False,
             checks=['RFB actual geometry and full-frame RGB32 pixels', 'terminal drag and close at bottom right',
                     'guest cc/javac and Python: Korean size API, last pixel, rejected out-of-bounds drawing',

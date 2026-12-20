@@ -30,7 +30,7 @@ def ማስኬጃ():
     if ምድብ_እሴት not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         አግልሎ_ማስቀመጥ.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(ነጋሪ_እሴት_ድርድር.arguments) > 7 or any(len(ኅብረቁምፊ_ውሂብ.encode('utf-8')) > 255 or '\n' in ኅብረቁምፊ_ውሂብ or '\r' in ኅብረቁምፊ_ውሂብ for ኅብረቁምፊ_ውሂብ in ነጋሪ_እሴት_ድርድር.arguments):
-        አግልሎ_ማስቀመጥ.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        አግልሎ_ማስቀመጥ.error('인수는 ከፍተኛ 7개, 각각 UTF-8 255바이트 이하입니다.')
     አማራጮች = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if ነጋሪ_እሴት_ድርድር.vnc: አማራጮች += ['-vnc', ነጋሪ_እሴት_ድርድር.vnc]
     ሂደቶች = subprocess.Popen(ትእዛዝ() + አማራጮች, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)

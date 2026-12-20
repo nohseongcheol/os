@@ -38,5 +38,796 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Көйләүҙәр",
+      "오류": "Хата",
+      "이름": "Исеме",
+      "크기": "Күләм",
+      "파일": "Файл",
+      "도구": "Ҡоралдар",
+      "취소": "Кире_алырға",
+      "파일명": "Файл_исеме",
+      "가운데": "урта",
+      "값": "Мәғәнәһе",
+      "개발": "үҫеш",
+      "거리": "ара",
+      "결과": "һөҙөмтә",
+      "글쇠판": "баҫмаҡтар",
+      "길이": "оҙонлоҡ",
+      "까닭": "сәбәп",
+      "내용": "эстәлек",
+      "너비": "киңлек",
+      "넷째": "дүртенсе",
+      "높이": "бейеклек",
+      "다섯째": "бишенсе",
+      "단추": "төймә",
+      "덧셈": "ҡушыу",
+      "동작": "ғәмәл",
+      "둘": "ике",
+      "둘째": "икенсе",
+      "망": "селтәр",
+      "목록": "исемлек",
+      "밀리초": "миллисекунд",
+      "바이트": "байт",
+      "비트": "бит",
+      "색": "төҫ",
+      "설명": "Тасуирлау",
+      "성공": "уңыш",
+      "셋째": "өсөнсө",
+      "소유자": "хужа",
+      "시간": "ваҡыт",
+      "암호": "Серһүҙ",
+      "언어": "Тел",
+      "열": "бағана",
+      "예제": "миҫал",
+      "오른쪽": "уң",
+      "왼쪽": "һул",
+      "위치": "вазифа",
+      "자료": "мәғлүмәт",
+      "장치": "ҡоролма",
+      "접두": "Префикс",
+      "정수": "тулы_һан",
+      "주소": "адрес",
+      "차이": "айырма",
+      "첫째": "беренсе",
+      "초": "секунд",
+      "판번호": "Өлгө",
+      "하나": "бер",
+      "합": "нәтижә",
+      "현황": "хәл",
+      "화소": "пиксел",
+      "기호": "билдә",
+      "나누기": "бүлеү",
+      "단어": "һүҙ",
+      "더하기": "плюс",
+      "방향": "йүнәлеш",
+      "빼기": "минус",
+      "폴더": "папка",
+      "환경": "мөхит",
+      "규칙": "ҡағиҙә",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_һүҙ",
+      "test_언어": "test_Тел",
+      "계속": "Дауам_итергә",
+      "내려받기": "Йөкләү",
+      "다음": "Артабан",
+      "닫기": "Ябыу",
+      "도움말": "Ярҙам",
+      "뒤로": "Кирегә",
+      "저장": "Һаҡлау"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "урта",
+      "wikt/middle",
+      {
+        "entry_language_code": "ba",
+        "form": "*or-",
+        "language": "trk-pro",
+        "relation": "derived"
+      }
+    ],
+    "값": [
+      "Мәғәнәһе",
+      "mw/redirect-value"
+    ],
+    "개발": [
+      "үҫеш",
+      "wikt/development"
+    ],
+    "거리": [
+      "ара",
+      "wikt/distance",
+      {
+        "entry_language_code": "ba",
+        "form": "*āra",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "결과": [
+      "һөҙөмтә",
+      "wikt/result"
+    ],
+    "계속": [
+      "Дауам итергә",
+      "commonvoice/ba/pages/contribute/common.ftl#continue"
+    ],
+    "규칙": [
+      "ҡағиҙә",
+      "wikt-fr/40062121/1"
+    ],
+    "글쇠판": [
+      "баҫмаҡтар",
+      "cldr/keyboard"
+    ],
+    "기호": [
+      "билдә",
+      "wikt-native/Bashkir"
+    ],
+    "길이": [
+      "оҙонлоҡ",
+      "wd/P2043"
+    ],
+    "까닭": [
+      "сәбәп",
+      "wikt/cause",
+      {
+        "entry_language_code": "ba",
+        "form": "سَبَب",
+        "language": "ar",
+        "relation": "derived"
+      }
+    ],
+    "나누기": [
+      "бүлеү",
+      "cldr/annotation-➗"
+    ],
+    "내려받기": [
+      "Йөкләү",
+      "commonvoice/ba/pages/datasets.ftl#download"
+    ],
+    "내용": [
+      "эстәлек",
+      "wikt/content"
+    ],
+    "너비": [
+      "киңлек",
+      "wd/P2049"
+    ],
+    "넷째": [
+      "дүртенсе",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "бейеклек",
+      "wikt/height"
+    ],
+    "다섯째": [
+      "бишенсе",
+      "wikt/fifth"
+    ],
+    "다음": [
+      "Артабан",
+      "commonvoice/ba/pages/demo.ftl#card-button-next"
+    ],
+    "단어": [
+      "һүҙ",
+      "wikt-native/Bashkir",
+      {
+        "entry_language": "Bashkir",
+        "form": "*söŕ",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "단추": [
+      "төймә",
+      "wikt/button",
+      {
+        "entry_language_code": "ba",
+        "form": "*tüg-",
+        "language": "trk-pro",
+        "relation": "derived"
+      }
+    ],
+    "닫기": [
+      "Ябыу",
+      "commonvoice/ba/pages/profile/info.ftl#profile-close"
+    ],
+    "더하기": [
+      "плюс",
+      "cldr/annotation-➕"
+    ],
+    "덧셈": [
+      "ҡушыу",
+      "wikt/addition"
+    ],
+    "도구": [
+      "Ҡоралдар",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "Ярҙам",
+      "commonvoice/ba/pages/common.ftl#help"
+    ],
+    "동작": [
+      "ғәмәл",
+      "wikt/action",
+      {
+        "entry_language_code": "ba",
+        "form": "عَمَل",
+        "language": "ar",
+        "relation": "derived"
+      }
+    ],
+    "둘": [
+      "ике",
+      "wikt/two",
+      {
+        "entry_language": "Bashkir",
+        "form": "*ẹk(k)i",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "икенсе",
+      "wikt/second",
+      {
+        "entry_language": "Bashkir",
+        "form": "*ẹk(k)i",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "뒤로": [
+      "Кирегә",
+      "commonvoice/ba/pages/demo.ftl#card-button-back"
+    ],
+    "망": [
+      "селтәр",
+      "wikt/network"
+    ],
+    "목록": [
+      "исемлек",
+      "wikt/list"
+    ],
+    "밀리초": [
+      "миллисекунд",
+      "cldr/duration-millisecond"
+    ],
+    "바이트": [
+      "байт",
+      "cldr/digital-byte"
+    ],
+    "방향": [
+      "йүнәлеш",
+      "wikt-native/Bashkir",
+      {
+        "entry_language": "Bashkir",
+        "form": "*yȫn",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "비트": [
+      "бит",
+      "cldr/digital-bit"
+    ],
+    "빼기": [
+      "минус",
+      "cldr/annotation-➖"
+    ],
+    "색": [
+      "төҫ",
+      "wd/Q1075",
+      {
+        "entry_language": "Bashkir",
+        "form": "*tǖs",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "설명": [
+      "Тасуирлау",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "уңыш",
+      "wikt/success"
+    ],
+    "셋째": [
+      "өсөнсө",
+      "wikt/third",
+      {
+        "entry_language": "Bashkir",
+        "form": "*üč",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "소유자": [
+      "хужа",
+      "wikt/owner",
+      {
+        "entry_language_code": "ba",
+        "form": "خواجه",
+        "language": "fa",
+        "relation": "borrowed"
+      }
+    ],
+    "시간": [
+      "ваҡыт",
+      "wikt/time",
+      {
+        "entry_language_code": "ba",
+        "form": "وَقْت",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "암호": [
+      "Серһүҙ",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Тел",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "ba",
+        "form": "*til",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "열": [
+      "бағана",
+      "wikt/column",
+      {
+        "entry_language_code": "ba",
+        "form": "*bakana",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "예제": [
+      "миҫал",
+      "wikt/example",
+      {
+        "entry_language": "Bashkir",
+        "form": "مِثَال",
+        "language": "ar",
+        "relation": "derived"
+      }
+    ],
+    "오른쪽": [
+      "уң",
+      "wikt/right",
+      {
+        "entry_language_code": "ba",
+        "form": "*oŋ",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "һул",
+      "wikt/left",
+      {
+        "entry_language_code": "ba",
+        "form": "*sōl",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "위치": [
+      "вазифа",
+      "wikt/position",
+      {
+        "entry_language_code": "ba",
+        "form": "وَظِيفَة",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "자료": [
+      "мәғлүмәт",
+      "wikt/data",
+      {
+        "entry_language_code": "ba",
+        "form": "مَعْلُومَات",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "장치": [
+      "ҡоролма",
+      "wikt/device"
+    ],
+    "저장": [
+      "Һаҡлау",
+      "commonvoice/ba/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "접두": [
+      "Префикс",
+      "mw/interwiki-prefix-label"
+    ],
+    "정수": [
+      "тулы һан",
+      "wd/Q12503"
+    ],
+    "주소": [
+      "адрес",
+      "wikt/address",
+      {
+        "entry_language_code": "ba",
+        "form": "а́дрес",
+        "language": "ru",
+        "relation": "derived"
+      }
+    ],
+    "차이": [
+      "айырма",
+      "wikt/difference"
+    ],
+    "첫째": [
+      "беренсе",
+      "wikt/first",
+      {
+        "entry_language": "Bashkir",
+        "form": "*bīrinč",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "секунд",
+      "cldr/duration-second",
+      {
+        "entry_language": "Bashkir",
+        "form": "секу́нда",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Файл исеме",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "Өлгө",
+      "mw/version-software-version"
+    ],
+    "폴더": [
+      "папка",
+      "cldr/annotation-📁"
+    ],
+    "하나": [
+      "бер",
+      "wikt/one",
+      {
+        "entry_language": "Bashkir",
+        "form": "*bīr",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "합": [
+      "нәтижә",
+      "wikt/sum",
+      {
+        "entry_language_code": "ba",
+        "form": "نَتِيجَة",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "현황": [
+      "хәл",
+      "wikt/status",
+      {
+        "entry_language_code": "ba",
+        "form": "حال",
+        "language": "fa",
+        "relation": "derived"
+      }
+    ],
+    "화소": [
+      "пиксел",
+      "cldr/graphics-pixel"
+    ],
+    "환경": [
+      "мөхит",
+      "wikt-native/Bashkir",
+      {
+        "entry_language": "Bashkir",
+        "form": "مُحِيط",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "wikt/result": {
+      "url": "https://en.wiktionary.org/wiki/result#English"
+    },
+    "commonvoice/ba/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ba/pages/contribute/common.ftl"
+    },
+    "wikt-fr/40062121/1": {
+      "entry": "règle",
+      "role": "규칙",
+      "translation_section": 1,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40062121"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/Bashkir/билдә": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B1%D0%B8%D0%BB%D0%B4%D3%99#Bashkir",
+      "language": "ba"
+    },
+    "wd/P2043": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2043.json",
+      "revision": 2581058780
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "commonvoice/ba/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ba/pages/datasets.ftl"
+    },
+    "wikt/content": {
+      "url": "https://en.wiktionary.org/wiki/content#English"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt/height": {
+      "url": "https://en.wiktionary.org/wiki/height#English"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "commonvoice/ba/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ba/pages/demo.ftl"
+    },
+    "wikt-native/Bashkir/һүҙ": {
+      "url": "https://en.wiktionary.org/wiki/%D2%BB%D2%AF%D2%99#Bashkir",
+      "language": "ba"
+    },
+    "wikt/button": {
+      "url": "https://en.wiktionary.org/wiki/button#English"
+    },
+    "commonvoice/ba/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ba/pages/profile/info.ftl"
+    },
+    "wikt/addition": {
+      "url": "https://en.wiktionary.org/wiki/addition#English"
+    },
+    "commonvoice/ba/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ba/pages/common.ftl"
+    },
+    "wikt/action": {
+      "url": "https://en.wiktionary.org/wiki/action#English"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/ba/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ba/pages/demo.ftl"
+    },
+    "wikt/network": {
+      "url": "https://en.wiktionary.org/wiki/network#English"
+    },
+    "wikt/list": {
+      "url": "https://en.wiktionary.org/wiki/list#English"
+    },
+    "wikt-native/Bashkir/йүнәлеш": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B9%D2%AF%D0%BD%D3%99%D0%BB%D0%B5%D1%88#Bashkir",
+      "language": "ba"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt/owner": {
+      "url": "https://en.wiktionary.org/wiki/owner#English"
+    },
+    "wikt/time": {
+      "url": "https://en.wiktionary.org/wiki/time#English"
+    },
+    "wikt/column": {
+      "url": "https://en.wiktionary.org/wiki/column#English"
+    },
+    "wikt/example": {
+      "url": "https://en.wiktionary.org/wiki/example#English"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt/position": {
+      "url": "https://en.wiktionary.org/wiki/position#English"
+    },
+    "wikt/data": {
+      "url": "https://en.wiktionary.org/wiki/data#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt/device": {
+      "url": "https://en.wiktionary.org/wiki/device#English"
+    },
+    "commonvoice/ba/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ba/pages/profile/info.ftl"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "wikt/address": {
+      "url": "https://en.wiktionary.org/wiki/address#English"
+    },
+    "wikt/difference": {
+      "url": "https://en.wiktionary.org/wiki/difference#English"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/sum": {
+      "url": "https://en.wiktionary.org/wiki/sum#English"
+    },
+    "wikt/status": {
+      "url": "https://en.wiktionary.org/wiki/status#English"
+    },
+    "wikt-native/Bashkir/мөхит": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BC%D3%A9%D1%85%D0%B8%D1%82#Bashkir",
+      "language": "ba"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_һүҙ",
+      "subject_role": "단어",
+      "attestation": [
+        "һүҙ",
+        "wikt-native/Bashkir",
+        {
+          "entry_language": "Bashkir",
+          "form": "*söŕ",
+          "language": "trk-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Bashkir/һүҙ": {
+          "url": "https://en.wiktionary.org/wiki/%D2%BB%D2%AF%D2%99#Bashkir",
+          "language": "ba"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Тел",
+      "subject_role": "언어",
+      "attestation": [
+        "Тел",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "ba",
+          "form": "*til",
+          "language": "trk-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

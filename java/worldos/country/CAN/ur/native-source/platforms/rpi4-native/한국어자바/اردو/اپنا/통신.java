@@ -31,8 +31,8 @@ public final class 통신 {
         } catch (java.io.IOException غلطی) { throw 예외변환.ان_پٹ_آؤٹ_پٹ(غلطی); }
         catch (RuntimeException غلطی) { throw 예외변환.نفاذ_کریں_حکم(غلطی); }
     }
-    public static void ٹائم_آؤٹ(DatagramSocket 종단, int 밀리초) throws ان_پٹ_آؤٹ_پٹ_استثنا {
-        try { 종단.setSoTimeout(밀리초);
+    public static void ٹائم_آؤٹ(DatagramSocket 종단, int ملی_سیکنڈ) throws ان_پٹ_آؤٹ_پٹ_استثنا {
+        try { 종단.setSoTimeout(ملی_سیکنڈ);
         } catch (java.io.IOException غلطی) { throw 예외변환.ان_پٹ_آؤٹ_پٹ(غلطی); }
         catch (RuntimeException غلطی) { throw 예외변환.نفاذ_کریں_حکم(غلطی); }
     }

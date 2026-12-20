@@ -7,9 +7,9 @@ import Itàlia.JItaOS.작업.Planificador;
 import Itàlia.JItaOS.sistema_d_arxius.실행파일적재기;
 import Itàlia.JItaOS.sistema_d_arxius.sistema_d_arxius;
 import Itàlia.JItaOS.sistema_d_arxius.arxiu_informació;
-import Itàlia.JItaOS.nucli.하드웨어;
-import Itàlia.JItaOS.입력.입력관리자;
-import Itàlia.JItaOS.입력.입력사건;
+import Itàlia.JItaOS.nucli.maquinari;
+import Itàlia.JItaOS.Entrada.입력관리자;
+import Itàlia.JItaOS.Entrada.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {
@@ -22,10 +22,10 @@ public final class 체계호출 {
     private final pàgina_administrador 쪽관리;
     private final Planificador Planificador;
     private final 실행파일적재기 적재기 = new 실행파일적재기();
-    private final 하드웨어 dispositiu_VALOR;
+    private final maquinari dispositiu_VALOR;
     private final 입력관리자 입력관리;
 
-    public 체계호출(sistema_d_arxius sistema_d_arxius, pàgina_administrador 쪽관리, Planificador Planificador, 하드웨어 dispositiu_VALOR, 입력관리자 입력관리) {
+    public 체계호출(sistema_d_arxius sistema_d_arxius, pàgina_administrador 쪽관리, Planificador Planificador, maquinari dispositiu_VALOR, 입력관리자 입력관리) {
         this.sistema_d_arxius = sistema_d_arxius;
         this.쪽관리 = 쪽관리;
         this.Planificador = Planificador;
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().Tanca(서술자);
     }
 
-    public int moure_càrrec(Procés_VALOR 현재과정, int 서술자, int 거리, int Project_rel) {
-        return 현재과정.파일서술자().moure_càrrec(서술자, 거리, Project_rel);
+    public int moure_càrrec(Procés_VALOR 현재과정, int 서술자, int distància, int Project_rel) {
+        return 현재과정.파일서술자().moure_càrrec(서술자, distància, Project_rel);
     }
 
     public int 서술자복제(Procés_VALOR 현재과정, int 서술자) {

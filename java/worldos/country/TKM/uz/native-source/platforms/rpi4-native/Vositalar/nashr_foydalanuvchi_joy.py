@@ -34,7 +34,7 @@ def Yaratish_foydalanuvchi_joy(ildiz_yo_l, repozitoriy_yo_l, 시언어번역기,
         Sinf_yo_l = Path(작업경로)
         bajarmoq_buyruq(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', Sinf_yo_l, '-sourcepath', Sinf_yo_l, '-d', Sinf_yo_l] +
-            [ma_lumotlar_holat for ma_lumotlar_holat in sorted((repozitoriy_yo_l / 'os/foydalanuvchi/자바').glob('*.java')) if ma_lumotlar_holat.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [ma_lumotlar_holat for ma_lumotlar_holat in sorted((repozitoriy_yo_l / 'os/foydalanuvchi/Java').glob('*.java')) if ma_lumotlar_holat.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         bajarmoq_buyruq(['sh', repozitoriy_yo_l / 'compiler/미리번역.sh', '--entry', 'vosita_kiritish.Bajarish',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(Sinf_yo_l.glob('*.class')))
     압축해제경로 = ildiz_yo_l / 'vendor/uzlib'

@@ -36,8 +36,8 @@ def Izvrši_komanda():
             računar.Zatvori()
         računar = VM(pozicija / 'build/kernel.iso', 'iso', Skladište_Srednja=매체)
         try:
-            출력 = računar.komanda('cat note.txt', ['generation-two'])
-            assert 'unsynced-three' not in 출력
+            izlaz = računar.komanda('cat note.txt', ['generation-two'])
+            assert 'unsynced-three' not in izlaz
             računar.komanda('cat stored.txt', ['saved-from-C'])
             KR['restore'] = računar.LOG_snimi.decode('utf-8', 'replace')
         finally:

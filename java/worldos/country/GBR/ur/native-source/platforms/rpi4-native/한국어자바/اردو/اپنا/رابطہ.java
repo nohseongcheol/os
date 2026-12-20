@@ -21,8 +21,8 @@ public final class رابطہ {
         } catch (java.io.IOException غلطی) { throw 예외변환.ان_پٹ_آؤٹ_پٹ(غلطی); }
         catch (RuntimeException غلطی) { throw 예외변환.نفاذ_کریں_حکم(غلطی); }
     }
-    public void ٹائم_آؤٹ(int 밀리초) throws ان_پٹ_آؤٹ_پٹ_استثنا {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void ٹائم_آؤٹ(int ملی_سیکنڈ) throws ان_پٹ_آؤٹ_پٹ_استثنا {
+        try { 표준연결.setSoTimeout(ملی_سیکنڈ);
         } catch (java.io.IOException غلطی) { throw 예외변환.ان_پٹ_آؤٹ_پٹ(غلطی); }
         catch (RuntimeException غلطی) { throw 예외변환.نفاذ_کریں_حکم(غلطی); }
     }

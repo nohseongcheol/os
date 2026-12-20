@@ -5,31 +5,31 @@ package 한국어.자체;
 public final class 전문통로 {
     private final java.net.DatagramSocket 표준종단;
     private 전문통로(int 접속번호) throws 입출력예외 {
-        try { 표준종단 = 통신.열기(접속번호);
-        } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
-        catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
+        try { 표준종단 = comunicazion.열기(접속번호);
+        } catch (java.io.IOException Fal) { throw 예외변환.입출력(Fal); }
+        catch (RuntimeException Fal) { throw 예외변환.실행(Fal); }
     }
     public static 전문통로 열기(int 접속번호) throws 입출력예외 {
         try { return new 전문통로(접속번호);
-        } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
-        catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
+        } catch (java.io.IOException Fal) { throw 예외변환.입출력(Fal); }
+        catch (RuntimeException Fal) { throw 예외변환.실행(Fal); }
     }
     public void 보내기(String 주소, int 접속번호, String 자료) throws 입출력예외 {
-        try { 통신.보내기(표준종단, 주소, 접속번호, 자료);
-        } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
-        catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
+        try { comunicazion.보내기(표준종단, 주소, 접속번호, 자료);
+        } catch (java.io.IOException Fal) { throw 예외변환.입출력(Fal); }
+        catch (RuntimeException Fal) { throw 예외변환.실행(Fal); }
     }
     public String 받기() throws 입출력예외 {
-        try { return 통신.받기(표준종단);
-        } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
-        catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
+        try { return comunicazion.받기(표준종단);
+        } catch (java.io.IOException Fal) { throw 예외변환.입출력(Fal); }
+        catch (RuntimeException Fal) { throw 예외변환.실행(Fal); }
     }
     public void 대기시간(int 밀리초) throws 입출력예외 {
-        try { 통신.대기시간(표준종단, 밀리초);
-        } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
-        catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
+        try { comunicazion.대기시간(표준종단, 밀리초);
+        } catch (java.io.IOException Fal) { throw 예외변환.입출력(Fal); }
+        catch (RuntimeException Fal) { throw 예외변환.실행(Fal); }
     }
     public int 접속번호() { return 표준종단.getLocalPort(); }
     public boolean 닫힘() { return 표준종단.isClosed(); }
-    public void 닫기() { 통신.닫기(표준종단); }
+    public void 닫기() { comunicazion.닫기(표준종단); }
 }

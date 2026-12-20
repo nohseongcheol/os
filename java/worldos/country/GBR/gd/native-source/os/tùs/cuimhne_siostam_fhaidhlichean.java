@@ -56,13 +56,13 @@ public final class cuimhne_siostam_fhaidhlichean {
             : "임시 faidhle 8칸, 파일당 16384바이트; 다시 시작하면 사라짐\n");
     }
 
-    static void àithne(int[] 입력, int ruith, int faid_VALUE, int Gnìomh) {
-        while (ruith < faid_VALUE && 입력[ruith] == ' ') ruith++;
+    static void àithne(int[] Innteart, int ruith, int faid_VALUE, int Gnìomh) {
+        while (ruith < faid_VALUE && Innteart[ruith] == ' ') ruith++;
         int 끝 = faid_VALUE;
-        while (끝 > ruith && 입력[끝 - 1] == ' ') 끝--;
+        while (끝 > ruith && Innteart[끝 - 1] == ' ') 끝--;
         int 수 = 끝 - ruith;
         if (수 < 1 || 수 > 63) { SMS_tèirmineal.sgrìobh("올바르지 않은 faidhle Ainm\n"); return; }
-        for (int slot_cur_a_steach = 0; slot_cur_a_steach < 64; slot_cur_a_steach++) Ainm[slot_cur_a_steach] = slot_cur_a_steach < 수 ? 입력[ruith + slot_cur_a_steach] : 0;
+        for (int slot_cur_a_steach = 0; slot_cur_a_steach < 64; slot_cur_a_steach++) Ainm[slot_cur_a_steach] = slot_cur_a_steach < 수 ? Innteart[ruith + slot_cur_a_steach] : 0;
         int INDEX = FIND_cur_a_steach(Ainm, 수);
         if (INDEX == -22) { SMS_tèirmineal.sgrìobh("올바르지 않은 faidhle Ainm\n"); return; }
         if (Gnìomh == 0) {
@@ -76,16 +76,16 @@ public final class cuimhne_siostam_fhaidhlichean {
         } else { 이름들[INDEX * 64] = 0; atharraich_am_meud_Liosta[INDEX] = 0; SMS_tèirmineal.sgrìobh("파일을 지웠습니다\n"); }
     }
 
-    static boolean 정확(int[] 입력, int faid_VALUE, String 문구) {
+    static boolean 정확(int[] Innteart, int faid_VALUE, String 문구) {
         if (faid_VALUE != 문구.length()) return false;
-        for (int slot_cur_a_steach = 0; slot_cur_a_steach < faid_VALUE; slot_cur_a_steach++) if (입력[slot_cur_a_steach] != 문구.charAt(slot_cur_a_steach)) return false;
+        for (int slot_cur_a_steach = 0; slot_cur_a_steach < faid_VALUE; slot_cur_a_steach++) if (Innteart[slot_cur_a_steach] != 문구.charAt(slot_cur_a_steach)) return false;
         return true;
     }
 
-    static void 편집줄(int[] 입력, int faid_VALUE, boolean loidhne_taomadh) {
-        if (정확(입력, faid_VALUE, ".cancel")) {
+    static void 편집줄(int[] Innteart, int faid_VALUE, boolean loidhne_taomadh) {
+        if (정확(Innteart, faid_VALUE, ".cancel")) {
             편집중 = false; SMS_tèirmineal.sgrìobh("취소했습니다. 원래 파일은 그대로입니다\n");
-        } else if (정확(입력, faid_VALUE, ".save")) {
+        } else if (정확(Innteart, faid_VALUE, ".save")) {
             편집중 = false;
             if (taomadh_VALUE) { SMS_tèirmineal.sgrìobh("입력이 너무 깁니다. 원래 파일은 그대로입니다\n"); return; }
             int 수 = 0;
@@ -95,19 +95,19 @@ public final class cuimhne_siostam_fhaidhlichean {
             SMS_tèirmineal.수쓰기(tomhas); SMS_tèirmineal.문자(10);
         } else if (loidhne_taomadh || faid_VALUE + 1 > 최대크기 - deasaich_atharraich_am_meud) taomadh_VALUE = true;
         else {
-            for (int 수 = 0; 수 < faid_VALUE; 수++) deasaich_VALUE[deasaich_atharraich_am_meud++] = 입력[수];
+            for (int 수 = 0; 수 < faid_VALUE; 수++) deasaich_VALUE[deasaich_atharraich_am_meud++] = Innteart[수];
             deasaich_VALUE[deasaich_atharraich_am_meud++] = 10;
         }
     }
 
-    static void 예제(String faidhle, String susbaint_VALUE) {
+    static void Buill_eisimpleir(String faidhle, String susbaint_VALUE) {
         for (int 수 = 0; 수 < 64; 수++) Ainm[수] = 수 < faidhle.length() ? faidhle.charAt(수) : 0;
         for (int 수 = 0; 수 < susbaint_VALUE.length(); 수++) deasaich_VALUE[수] = susbaint_VALUE.charAt(수);
         Store_VALUE(Ainm, faidhle.length(), deasaich_VALUE, susbaint_VALUE.length());
     }
 
     static void Ullaich() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        Buill_eisimpleir("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int buidheann_VALUE = uidheam_VALUE.자바파일묶음(), atharraich_am_meud = uidheam_VALUE.자바파일묶음크기();
         if (atharraich_am_meud < 8 || 실행관리.수(buidheann_VALUE) != 0x464a4b4a) { SMS_tèirmineal.sgrìobh("올바르지 않은 Java faidhle buidheann_VALUE\n"); return; }
         int nì_COUNT = 실행관리.수(buidheann_VALUE + 4);

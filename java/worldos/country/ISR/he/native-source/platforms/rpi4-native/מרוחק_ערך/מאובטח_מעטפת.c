@@ -38,19 +38,19 @@ static void 진단(const char *מילים_טקסט,unsigned ערך) {
     char ספרה_ערך[12];unsigned 수=0;do{ספרה_ערך[수++]='0'+ערך%10;ערך/=10;}while(ערך);
     while(수)보드글자쓰기(ספרה_ערך[--수]);보드글자쓰기(10);
 }
-static assh_status_t להכין_זיכרון(void *נתונים,void **למען,size_t גודל,enum assh_alloc_type_e 종류) {
-    (void)נתונים;(void)종류;
+static assh_status_t להכין_זיכרון(void *נתונים,void **למען,size_t גודל,enum assh_alloc_type_e מין) {
+    (void)נתונים;(void)מין;
     if(!גודל){לשחרר_מרוחק(*למען);*למען=0;return ASSH_OK;}
     void *새주소=원격재할당(*למען,גודל);
     if(!새주소)return ASSH_ERR_MEM;*למען=새주소;return ASSH_OK;
 }
 static assh_status_t 난수준비(struct assh_context_s *נתונים,const struct assh_buffer_s *ערך_זרע) {
-    (void)נתונים;(void)ערך_זרע;unsigned char 시험[32];int תוצאה=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
+    (void)נתונים;(void)ערך_זרע;unsigned char בדיקות[32];int תוצאה=원격난수(בדיקות,sizeof(בדיקות));memset(בדיקות,0,sizeof(בדיקות));
     return תוצאה?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *נתונים,uint8_t *תוצאה,size_t 길이,uint_fast8_t 종류) {
-    (void)נתונים;(void)종류;if(길이>65536)return ASSH_ERR_CRYPTO;
-    return 원격난수(תוצאה,길이)?ASSH_ERR_CRYPTO:ASSH_OK;
+static assh_status_t 난수받기(struct assh_context_s *נתונים,uint8_t *תוצאה,size_t אורך,uint_fast8_t מין) {
+    (void)נתונים;(void)מין;if(אורך>65536)return ASSH_ERR_CRYPTO;
+    return 원격난수(תוצאה,אורך)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *נתונים){(void)נתונים;}
 static const struct assh_prng_s 난수기={난수준비,난수받기,난수끝};
@@ -100,22 +100,22 @@ static int להכין_מעטפת(void) {
     int תוצאה=נטו_לאגד(הסב_ערך,0,22);if(!תוצאה)תוצאה=נטו_להאזין(הסב_ערך);
     if(תוצאה<0){סגור_רשת(הסב_ערך);return תוצאה;}מאזין_משתתף=הסב_ערך;return 0;
 }
-uintptr_t לוח_הוספת_צל(uintptr_t 종류,uintptr_t פעולה) {
-    if(종류==1)return(uint32_t)פקד_מרוחק_צג(פעולה);
+uintptr_t לוח_הוספת_צל(uintptr_t מין,uintptr_t פעולה) {
+    if(מין==1)return(uint32_t)פקד_מרוחק_צג(פעולה);
     if(פעולה==0){סגור_קשר();if(מאזין_משתתף>=0)סגור_רשת(מאזין_משתתף);מאזין_משתתף=-1;return 0;}
     if(פעולה==1){시작오류=להכין_מעטפת();return(uint32_t)시작오류;}
     return(uint32_t)(מאזין_משתתף>=0?1:시작오류);
 }
 void להכין_מרוחק(void){시작오류=להכין_מעטפת();פקד_מרוחק_צג(1);}
 static int 같은말(const struct assh_cbuffer_s *נתונים,const char *מילים_טקסט) {
-    size_t 길이=strlen(מילים_טקסט);return נתונים->size==길이&&!memcmp(נתונים->data,מילים_טקסט,길이);
+    size_t אורך=strlen(מילים_טקסט);return נתונים->size==אורך&&!memcmp(נתונים->data,מילים_טקסט,אורך);
 }
 static int מסוף_בקשה(const struct assh_cbuffer_s *נתונים) {
     if(נתונים->size<24)return 0;
-    const unsigned char *נתונים_עמדה=נתונים->data;unsigned 길이=assh_load_u32(נתונים_עמדה);
-    if(길이>128||נתונים->size<길이+24)return 0;
-    unsigned מצב_ערך_a83655ea=assh_load_u32(נתונים_עמדה+4+길이+16);
-    return מצב_ערך_a83655ea<=2048&&נתונים->size==길이+24+מצב_ערך_a83655ea;
+    const unsigned char *נתונים_עמדה=נתונים->data;unsigned אורך=assh_load_u32(נתונים_עמדה);
+    if(אורך>128||נתונים->size<אורך+24)return 0;
+    unsigned מצב_ערך_a83655ea=assh_load_u32(נתונים_עמדה+4+אורך+16);
+    return מצב_ערך_a83655ea<=2048&&נתונים->size==אורך+24+מצב_ערך_a83655ea;
 }
 static void נקודת_אחיזה_בקשה(struct assh_event_request_s *אירוע) {
     if(!인증됨||אירוע->ch!=ערוץ_ערך_a3973059||!ערוץ_ערך_a3973059)return;
@@ -128,18 +128,18 @@ static void נקודת_אחיזה_בקשה(struct assh_event_request_s *אירו
         return;
     }
     if(셸시작됨||!מעטפת_ממתין)return;
-    const unsigned char *פקודה=0;unsigned 길이=0;
+    const unsigned char *פקודה=0;unsigned אורך=0;
     if(같은말(&אירוע->type,"exec")) {
         if(אירוע->rq_data.size<4)return;
-        길이=assh_load_u32(אירוע->rq_data.data);
-        if(!길이||길이>2048||אירוע->rq_data.size!=길이+4)return;
+        אורך=assh_load_u32(אירוע->rq_data.data);
+        if(!אורך||אורך>2048||אירוע->rq_data.size!=אורך+4)return;
         פקודה=אירוע->rq_data.data+4;
-        for(unsigned 순번=0;순번<길이;순번++)if(!פקודה[순번])return;
+        for(unsigned 순번=0;순번<אורך;순번++)if(!פקודה[순번])return;
         פקודה_כתב=1;
     }else if(!같은말(&אירוע->type,"shell")||אירוע->rq_data.size)return;
-    if(sizeof(קלט_קו)-입력수<길이+2)return;
+    if(sizeof(קלט_קו)-입력수<אורך+2)return;
     const unsigned char 지움=21,끝=13;
-    הזנה_מרוחק_קלט(&지움,1);if(길이)הזנה_מרוחק_קלט(פקודה,길이);הזנה_מרוחק_קלט(&끝,1);
+    הזנה_מרוחק_קלט(&지움,1);if(אורך)הזנה_מרוחק_קלט(פקודה,אורך);הזנה_מרוחק_קלט(&끝,1);
     셸시작됨=1;אירוע->reply=ASSH_CONNECTION_REPLY_SUCCESS;
     if(!פקודה_כתב){const char *안내="\r\njkoros SSH: shared native console; Ctrl-D disconnects.\r\n";while(*안내)מרוחק_פלט(*안내++);}
 }
@@ -187,8 +187,8 @@ void 원격살피기(void) {
             struct assh_event_userauth_server_password_s *נתונים=&אירוע.userauth_server.password;
             if(같은말(&נתונים->username,"user")&&נתונים->password.size<=256&&!נתונים->new_password.size) {
                 unsigned char סיכום_ערך[32];מרוחק_סיכום(נתונים->password.data,נתונים->password.size,סיכום_ערך);
-                unsigned 차이=0;for(unsigned 순번=0;순번<32;순번++)차이|=סיכום_ערך[순번]^מעטפת_סיסמה_סיכום[순번];memset(סיכום_ערך,0,32);
-                if(!차이)נתונים->result=ASSH_SERVER_PWSTATUS_SUCCESS;
+                unsigned הֶפְרֵשׁ=0;for(unsigned 순번=0;순번<32;순번++)הֶפְרֵשׁ|=סיכום_ערך[순번]^מעטפת_סיסמה_סיכום[순번];memset(סיכום_ערך,0,32);
+                if(!הֶפְרֵשׁ)נתונים->result=ASSH_SERVER_PWSTATUS_SUCCESS;
             }break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_SUCCESS: 인증됨=1;break;

@@ -36,7 +36,7 @@ extern int korisnik_uneti(uintptr_t stavka_p, uintptr_t stek_Skladište, uintptr
 extern void korisnik_vratiti(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t koren_adresa[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t pupak[4][512] __attribute__((aligned(4096)));
 static uint64_t stranica_Lista[korisnik_stranica_COUNT] __attribute__((aligned(4096)));
 static uint8_t Dozvole_Lista[korisnik_stranica_COUNT];
 static int Aktivan, Datoteka_Lista[16], 리눅스규약;
@@ -48,7 +48,7 @@ extern int32_t 자바흐름만들기(void),자바흐름묶기(int32_t,int32_t,in
 static int 통신끝점닫기(unsigned Datoteka_pokazivač){return Datoteka_pokazivač<40?자바전문닫기(Datoteka_pokazivač):자바흐름닫기(Datoteka_pokazivač);}
 static uint64_t FREQUENCY, krajnji_rok_TIME;
 static uintptr_t 동적기억끝;
-// jezgro_VALUE 셸이 준비한 UTF-8 인수. EL0에는 instanca_VALUE 호출만 제공한다.
+// jezgro_VALUE 셸이 준비한 UTF-8 Argumenti. EL0에는 instanca_VALUE 호출만 제공한다.
 static unsigned 전달인수개수, 전달인수길이[8];
 static unsigned char 전달인수[8][256];
 typedef struct {
@@ -101,22 +101,22 @@ static void Stani_TIMEOUT(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void START_TIMEOUT(void) {
-    uint64_t 간격 = FREQUENCY * 2, omogućiti = 1;
-    krajnji_rok_TIME = Sat_VALUE() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(omogućiti) : "memory");
+    uint64_t Razmaci = FREQUENCY * 2, omogućiti = 1;
+    krajnji_rok_TIME = Sat_VALUE() + Razmaci;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(Razmaci), "r"(omogućiti) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned blok_podataka = 0; blok_podataka < 4; blok_podataka++) {
-        koren_adresa[blok_podataka] = (uintptr_t)가운데[blok_podataka] | 3;
+        koren_adresa[blok_podataka] = (uintptr_t)pupak[blok_podataka] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t adresa = ((uintptr_t)blok_podataka << 30) | ((uintptr_t)순번 << 21);
-            가운데[blok_podataka][순번] = adresa | 1 | pristup_označivač | korisnik_ne_Izvrši;
-            if (adresa >= 0xfc000000ul) 가운데[blok_podataka][순번] |= ne_Izvrši_dozvola; // Device-nGnRnE
-            else 가운데[blok_podataka][순번] |= 보통기억; // Normal, non-cacheable
+            pupak[blok_podataka][순번] = adresa | 1 | pristup_označivač | korisnik_ne_Izvrši;
+            if (adresa >= 0xfc000000ul) pupak[blok_podataka][순번] |= ne_Izvrši_dozvola; // Device-nGnRnE
+            else pupak[blok_podataka][순번] |= 보통기억; // Normal, non-cacheable
         }
     }
     for (unsigned SECOND_VALUE = 0; SECOND_VALUE < korisnik_stranica_COUNT / 512; SECOND_VALUE++)
-        가운데[0][(korisnik_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(stranica_Lista + SECOND_VALUE * 512) | 3;
+        pupak[0][(korisnik_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(stranica_Lista + SECOND_VALUE * 512) | 3;
     for (unsigned 순번 = 0; 순번 < korisnik_stranica_COUNT; 순번++) stranica_Lista[순번] = (korisnik_BASE + 순번 * veličina_stranice) | jezgro_stranica;
     uint64_t Memorija_atribut_registar = 0x4400, adresa_Prevođenje_kontrola = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -261,7 +261,7 @@ static intptr_t 자체체계호출(korisnik_kadar *Datoteka_stavka) {
     int Datoteka_pokazivač, KR;
     switch (Datoteka_stavka->registar_podaci[8]) {
     case 0: return 1; // 자체 ABI 버전
-    case 1: // write: pokazivač 전체를 검사한 NAZAD_VALUE 출력/Datoteka promeniti_VALUE
+    case 1: // write: pokazivač 전체를 검사한 NAZAD_VALUE izlaz/Datoteka promeniti_VALUE
         if (kôd_znaka > 65536) return -22;
         if (!korisnik_opseg(SECOND_VALUE, kôd_znaka, 0)) return -14;
         if (첫째값 == 1 || 첫째값 == 2) {
@@ -363,7 +363,7 @@ static intptr_t 자체체계호출(korisnik_kadar *Datoteka_stavka) {
         KR=(int32_t)보드글자읽기();
         if(KR==-4096)return KR;
         START_TIMEOUT();return KR<0?-11:KR;
-    case 17: { // 유한한 협력 čekaj_VALUE: 통신 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
+    case 17: { // 유한한 협력 čekaj_VALUE: komunikacija 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
         if (첫째값 > 100) return -22;
         uint64_t završiti_razgovor_TIME = Sat_VALUE() + FREQUENCY * 첫째값 / 1000;
         do { 통신망살피기(); 파일전송살피기(); __asm__ volatile("yield"); } while (Sat_VALUE() < završiti_razgovor_TIME);
@@ -384,7 +384,7 @@ static intptr_t 자체체계호출(korisnik_kadar *Datoteka_stavka) {
     case 21:
         if(kôd_znaka>127)return -22;if(!korisnik_opseg(SECOND_VALUE,kôd_znaka*sizeof(uint32_t),0))return -14;
         return 화면글(vlasnik_objekat,첫째값,(const uint32_t *)SECOND_VALUE,kôd_znaka);
-    case 22: // 화면 promeniti_veličinu upit_VALUE: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // Ekran promeniti_veličinu upit_VALUE: 0=Širina, 1=Visina. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(korisnik_kadar *Datoteka_stavka) {
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(korisnik_kadar *Datoteka_stavka) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(Datoteka_stavka) : 자체체계호출(Datoteka_stavka);
 }
 static void vratiti_jezgro(korisnik_kadar *Datoteka_stavka, int KR) {
@@ -581,3 +581,14 @@ uintptr_t Tabla_korisnik_potvrditi(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].podaci, 잘못된실행항목들[순번].promeniti_veličinu) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(Tabla_korisnik_Datoteka) board_user_file __attribute__((alias("Tabla_korisnik_Datoteka")));
+extern __typeof__(Tabla_korisnik_koristiti) board_user_run __attribute__((alias("Tabla_korisnik_koristiti")));
+extern __typeof__(Tabla_korisnik_potvrditi) board_user_validate __attribute__((alias("Tabla_korisnik_potvrditi")));
+extern __typeof__(Tabla_korisnička_kontrola) board_user_control __attribute__((alias("Tabla_korisnička_kontrola")));
+extern __typeof__(greška_u_korisničkom_režimu) user_exception __attribute__((alias("greška_u_korisničkom_režimu")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

@@ -34,7 +34,7 @@ def İcra_Et():
             기다리기(b'jkoros-native> ',0)
             örtük('terminal');tutacaq_hadisə(.3)
             örtük('mkdir first; cd first; export NAME=one')
-            göndərmək('vi 첫째.py\n'.encode(),b'NORMAL')
+            göndərmək('vi birinci.py\n'.encode(),b'NORMAL')
             göndərmək('i값 = 21\nprint(VALUE * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             bitirmək_OFFSET=time.monotonic()+3
@@ -42,22 +42,22 @@ def İcra_Et():
             göndərmək(qısayol_VALUE(1),b'TERMINAL FOCUS 2');tutacaq_hadisə(.2)
             assert b'/\r\n' in örtük('pwd')
             örtük('export NAME=two')
-            göndərmək('vi 둘째.txt\n'.encode(),b'NORMAL')
+            göndərmək('vi ikinci.txt\n'.encode(),b'NORMAL')
             göndərmək('i두 번째 pəncərə\n'.encode(),b'INSERT')
             göndərmək(klikləmə_düymə(180,12),b'TERMINAL FOCUS 1');tutacaq_hadisə(.2)
             əmr_MODE();göndərmək(b':wq\r')
             assert b'one:/first' in örtük('echo "$NAME:$PWD"')
-            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in örtük('cat 첫째.py')
-            ölçü=örtük('python 첫째.py');assert b'42\r\n' in ölçü,ölçü
+            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in örtük('cat birinci.py')
+            ölçü=örtük('python birinci.py');assert b'42\r\n' in ölçü,ölçü
             # Close the first shell with its actual title-bar X; second editor resumes.
             göndərmək(klikləmə_düymə(560,63),b'TERMINAL FOCUS 2');tutacaq_hadisə(.2)
             əmr_MODE();göndərmək(b':wq\r')
             assert b'two:/' in örtük('echo "$NAME:$PWD"')
-            assert '두 번째 pəncərə'.encode() in örtük('cat 둘째.txt')
+            assert '두 번째 pəncərə'.encode() in örtük('cat ikinci.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            göndərmək('vi 둘째.txt\n'.encode(),b'NORMAL');göndərmək(b'xu',b'NORMAL')
+            göndərmək('vi ikinci.txt\n'.encode(),b'NORMAL');göndərmək(b'xu',b'NORMAL')
             göndərmək(b'iX',b'INSERT');əmr_MODE();göndərmək(b':q\r',b'Unsaved')
-            göndərmək(b':q!\r');assert '두 번째 pəncərə'.encode() in örtük('cat 둘째.txt')
+            göndərmək(b':q!\r');assert '두 번째 pəncərə'.encode() in örtük('cat ikinci.txt')
             göndərmək(qısayol_VALUE(1),b'TERMINAL FOCUS 1');tutacaq_hadisə(.2)
             göndərmək(qısayol_VALUE(1),b'TERMINAL FOCUS 3');tutacaq_hadisə(.2)
             göndərmək(qısayol_VALUE(1),b'TERMINAL FOCUS 4');tutacaq_hadisə(.2)

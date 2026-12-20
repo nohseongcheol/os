@@ -76,7 +76,7 @@ def 내려받기(요청, 접속번호):
                 break
             except OSError as Kiremya:
                 if Kiremya.args[0] not in (11, 115) or 운영체제.ticks_ms() - Tandika > 5000:
-                    raise ValueError("꾸러미 중계 연결 실패: 호스트에서 --network --pip로 실행하십시오.")
+                    raise ValueError("꾸러미 중계 Weyungeko 실패: 호스트에서 --network --pip로 실행하십시오.")
                 운영체제.sleep_ms(10)
         자료 = (요청 + "\n").encode()
         while 자료:
@@ -202,7 +202,7 @@ def Tandika(인수):
     elif not 인수 or 인수 in (["--help"], ["--version"]):
         print("jkoros pip 1 / MicroPython 소스 설치기 (PyPA pip 전체가 아님)")
         print("pip install Linnya[==버전] [--port 8027] | pip list | pip uninstall Linnya")
-        print("호스트: 도구/실행.py --network --pip; /lib는 재부팅 때 사라지는 RAM입니다.")
+        print("호스트: Ebikozesebwa/실행.py --network --pip; /lib는 재부팅 때 사라지는 RAM입니다.")
     else:
         raise ValueError("pip --help로 사용법을 확인하십시오.")
 

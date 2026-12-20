@@ -57,30 +57,30 @@ def 창크기시험(너비, 높이, 결과경로):
             종류 = 정확한값(원격, 1)[0]
             if 종류 == 2: continue
             if 종류 == 3:
-                길이 = struct.unpack('>I', 정확한값(원격, 7)[3:])[0]; 정확한값(원격, 길이); continue
+                laʼbu = struct.unpack('>I', 정확한값(원격, 7)[3:])[0]; 정확한값(원격, laʼbu); continue
             assert 종류 == 0, 종류
             개수 = struct.unpack('>H', 정확한값(원격, 3)[1:])[0]
             for _ in range(개수):
-                가로, 세로, 폭, 길이, 부호 = struct.unpack('>HHHHi', 정확한값(원격, 12))
+                가로, 세로, 폭, laʼbu, 부호 = struct.unpack('>HHHHi', 정확한값(원격, 12))
                 if 부호 == -239:
-                    assert 폭==0 and 길이==0, 'remote cursor must be hidden'
+                    assert 폭==0 and laʼbu==0, 'remote cursor must be hidden'
                     포인터숨김[0]=True
                     continue
-                assert 부호 == 0 and 가로+폭 <= 너비 and 세로+길이 <= 높이
-                그림.paste(Image.frombytes('RGB', (폭, 길이), 정확한값(원격, 폭*길이*4), 'raw', 'BGRX'), (가로, 세로))
-                면적 += 폭*길이
+                assert 부호 == 0 and 가로+폭 <= 너비 and 세로+laʼbu <= 높이
+                그림.paste(Image.frombytes('RGB', (폭, laʼbu), 정확한값(원격, 폭*laʼbu*4), 'raw', 'BGRX'), (가로, 세로))
+                면적 += 폭*laʼbu
             if 면적:
                 assert 면적 == 너비*높이, 면적
                 return 그림
 
-    def 화소확인(좌표, 색):
+    def 화소확인(좌표, moncong):
         마감 = time.monotonic()+10
         while True:
             그림 = 화상()
-            if 그림.getpixel(좌표) == 색: return 그림
-            if time.monotonic() > 마감: raise AssertionError((좌표, 그림.getpixel(좌표), 색))
+            if 그림.getpixel(좌표) == moncong: return 그림
+            if time.monotonic() > 마감: raise AssertionError((좌표, 그림.getpixel(좌표), moncong))
 
-    def 올리기(이름, 자료): 전송.storbinary('STOR '+이름, io.BytesIO(자료))
+    def 올리기(areng, 자료): 전송.storbinary('STOR '+areng, io.BytesIO(자료))
 
     try:
         기다리기(b'TERMINAL READY')
@@ -123,14 +123,14 @@ def 창크기시험(너비, 높이, 결과경로):
             끝가=max(0,min(너비-1,가+차이[0]));끝세=max(0,min(높이-1,세+차이[1]))
             가리키기(끝가,끝세,단추);가리키기(끝가,끝세,0);숨고르기()
             if 단추==1:
-                왼,위,폭,길이=창;오른,아래=왼+폭,위+길이
+                왼,위,폭,laʼbu=창;오른,아래=왼+폭,위+laʼbu
                 if 방향 in (1,3):왼=max(0,min(오른-360,왼+끝가-가))
                 else:오른=max(왼+360,min(너비,오른+끝가-가))
                 if 방향<=2:위=max(34,min(아래-216,위+끝세-세))
                 else:아래=max(위+216,min(높이,아래+끝세-세))
                 창[:]=[왼,위,오른-왼,아래-위]
         크기확인();assert 포인터숨김[0]
-        크기끌기(4,(-100,-60),4);크기확인() # 오른쪽 버튼은 크기를 바꾸지 않는다.
+        크기끌기(4,(-100,-60),4);크기확인() # kamaŋ 버튼은 크기를 바꾸지 않는다.
         for 방향,차이 in ((4,(-120,-80)),(1,(24,16)),(2,(40,16)),(3,(24,32))):
             크기끌기(방향,차이);크기확인()
         # 입력 중인 긴 한글 명령은 줄바꿈/가로 스크롤과 무관하게 그대로 실행된다.
@@ -160,7 +160,7 @@ def 창크기시험(너비, 높이, 결과경로):
         assert 'TERMINAL SIZE 68x19' in 셸('terminal size')
         시작=len(기록);클릭(180,16);기다리기(b'TERMINAL FOCUS 1',시작);크기확인()
         크기끌기(4,(-너비,-높이));크기확인().save(str(결과경로/(크기글+'-small.png')))
-        # 크기 변경 뒤 X 닫기도 새로운 오른쪽 가장자리를 사용한다.
+        # 크기 변경 뒤 X 닫기도 새로운 kamaŋ 가장자리를 사용한다.
         시작=len(기록);클릭(창[0]+창[2]-20,창[1]+15);기다리기(b'TERMINAL FOCUS 2',시작)
         assert 'RESIZE CLOSED' in 셸('echo RESIZE CLOSED')
         print('PASS:',크기글,'four corners, left drag, cursor, limits, live shell/vi, independent windows',flush=True)

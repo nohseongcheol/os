@@ -24,7 +24,7 @@ def Create_Mreža(koren_putanja, C_kompajler, Arhiva_alatka, konfiguracija_Uslug
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        Izvrši_komanda([Arhiva_alatka, 'rcs', 새라이브러리] + odredište_Datoteke)
-        새라이브러리.replace(biblioteka)
+        Nova_biblioteka=Path(임시경로)/'libnetwork.a'
+        Izvrši_komanda([Arhiva_alatka, 'rcs', Nova_biblioteka] + odredište_Datoteke)
+        Nova_biblioteka.replace(biblioteka)
     return biblioteka

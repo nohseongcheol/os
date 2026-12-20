@@ -9,9 +9,9 @@ public final class ፋይል {
         try {
         FileInputStream ልቀቅ_እሴት = new FileInputStream(ስም);
         try {
-            byte[] 임시 = new byte[16384]; int 수 = 0, እሴት;
-            while ((እሴት = ልቀቅ_እሴት.read()) != -1) { if (수 == 임시.length) throw new ግቤት_ውጤት_ልዩነት("ፋይል መጠን 제한"); 임시[수++] = (byte)እሴት; }
-            byte[] ልኬት = new byte[수]; System.arraycopy(임시, 0, ልኬት, 0, 수); return ልኬት;
+            byte[] 임시 = new byte[16384]; int ቁጥር = 0, እሴት;
+            while ((እሴት = ልቀቅ_እሴት.read()) != -1) { if (ቁጥር == 임시.length) throw new ግቤት_ውጤት_ልዩነት("ፋይል መጠን 제한"); 임시[ቁጥር++] = (byte)እሴት; }
+            byte[] ልኬት = new byte[ቁጥር]; System.arraycopy(임시, 0, ልኬት, 0, ቁጥር); return ልኬት;
         } finally { ልቀቅ_እሴት.close(); }
         } catch (java.io.IOException ስህተት) { throw 예외변환.ግቤት_ውጤት(ስህተት); }
         catch (RuntimeException ስህተት) { throw 예외변환.ፈጽም_ትእዛዝ(ስህተት); }

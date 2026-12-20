@@ -14,34 +14,34 @@ import java.io.*;
 import javax.swing.*;
 public class собственный_BLD_тест {
     public static void main(String[] аргументы) throws Exception {
-        Path 문서 = Files.createTempFile("한글-", ".txt");
-        Files.writeString(문서, "안녕하세요 😀", StandardCharsets.UTF_8);
-        if (!Files.readString(문서).equals("안녕하세요 😀")) throw new AssertionError("file");
-        Files.delete(문서);
-        long 수 = 0x123456789abcdef0L;
-        if (Long.reverseBytes(Long.reverseBytes(수)) != 수 || Math.sqrt(81.0) != 9.0)
+        Path Документация = Files.createTempFile("한글-", ".txt");
+        Files.writeString(Документация, "안녕하세요 😀", StandardCharsets.UTF_8);
+        if (!Files.readString(Документация).equals("안녕하세요 😀")) throw new AssertionError("file");
+        Files.delete(Документация);
+        long числоЗаписи = 0x123456789abcdef0L;
+        if (Long.reverseBytes(Long.reverseBytes(числоЗаписи)) != числоЗаписи || Math.sqrt(81.0) != 9.0)
             throw new AssertionError("numeric");
         try (ServerSocket сервер_ЗНАЧЕН = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Throwable[] ошибка = new Throwable[1];
-            Thread 작업 = new Thread(() -> {
+            Thread Задачи = new Thread(() -> {
                 try (Socket Подключить = new Socket(InetAddress.getLoopbackAddress(), сервер_ЗНАЧЕН.getLocalPort())) {
                     new DataOutputStream(Подключить.getOutputStream()).writeUTF("한글 сокет_ЗНАЧЕН");
                 } catch (Throwable e) { ошибка[0] = e; }
             });
-            сервер_ЗНАЧЕН.setSoTimeout(10000); 작업.start();
+            сервер_ЗНАЧЕН.setSoTimeout(10000); Задачи.start();
             try (Socket 받은연결 = сервер_ЗНАЧЕН.accept()) {
                 받은연결.setSoTimeout(10000);
                 if (!new DataInputStream(받은연결.getInputStream()).readUTF().equals("한글 сокет_ЗНАЧЕН"))
                     throw new AssertionError("socket");
             }
-            작업.join(10000);
-            if (작업.isAlive() || ошибка[0] != null) throw new AssertionError("thread", ошибка[0]);
+            Задачи.join(10000);
+            if (Задачи.isAlive() || ошибка[0] != null) throw new AssertionError("thread", ошибка[0]);
         }
         SwingUtilities.invokeAndWait(() -> {
-            boolean[] 눌림 = {false};
+            boolean[] нажата = {false};
             JButton кнопка = new JButton("한글 кнопка");
-            кнопка.addActionListener(e -> 눌림[0] = true); кнопка.doClick();
-            if (!눌림[0] || !SwingUtilities.isEventDispatchThread()) throw new AssertionError("Swing");
+            кнопка.addActionListener(e -> нажата[0] = true); кнопка.doClick();
+            if (!нажата[0] || !SwingUtilities.isEventDispatchThread()) throw new AssertionError("Swing");
             if (аргументы.length != 0) {
                 JFrame Окно = new JFrame("OpenJDK свой сборка испытания");
                 Окно.add(кнопка); Окно.pack(); Окно.setVisible(true); Окно.dispose();

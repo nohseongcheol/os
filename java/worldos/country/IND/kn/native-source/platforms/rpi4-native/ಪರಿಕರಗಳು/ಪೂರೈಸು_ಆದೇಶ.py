@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(ಪಠ್ಯ):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', ಪಠ್ಯ):
         raise argparse.ArgumentTypeError('ರಿಸೊಲ್ಯೂಶನ್_ಮೌಲ್ಯ ಸ್ವರೂಪ_ಮೌಲ್ಯ: 1920x1080')
-    너비, 높이 = map(int, ಪಠ್ಯ.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('ಬೆಂಬಲ_ಮೌಲ್ಯ ಕ್ಲಿಪ್: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    ಅಗಲ, ಎತ್ತರ = map(int, ಪಠ್ಯ.split('x'))
+    if not (640 <= ಅಗಲ <= 1920 and 480 <= ಎತ್ತರ <= 1080):
+        raise argparse.ArgumentTypeError('ಬೆಂಬಲ_ಮೌಲ್ಯ ಕ್ಲಿಪ್: ಅಗಲ 640~1920, ಎತ್ತರ 480~1080')
+    return ಅಗಲ, ಎತ್ತರ
 
 
 def ಆಜ್ಞೆ(ರಿಸೊಲ್ಯೂಶನ್_ಮೌಲ್ಯ=(640, 480)):
@@ -61,10 +61,10 @@ def ಆಜ್ಞೆ(ರಿಸೊಲ್ಯೂಶನ್_ಮೌಲ್ಯ=(640, 480)
     지원목록 = subprocess.check_output(ಹಿನ್ನೆಲೆ_ಮೌಲ್ಯ + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = 해상도읽기('{}x{}'.format(*ರಿಸೊಲ್ಯೂಶನ್_ಮೌಲ್ಯ))
+    ಅಗಲ, ಎತ್ತರ = 해상도읽기('{}x{}'.format(*ರಿಸೊಲ್ಯೂಶನ್_ಮೌಲ್ಯ))
     return ಹಿನ್ನೆಲೆ_ಮೌಲ್ಯ + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
-                   '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
+                   '-global', 'bcm2835-fb.xres=' + str(ಅಗಲ),
+                   '-global', 'bcm2835-fb.yres=' + str(ಎತ್ತರ), '-kernel',
                    str(ಬಿಂಬಿಸು_ಮೂಲ / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
 

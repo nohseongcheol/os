@@ -16,7 +16,7 @@ from 예제되돌림서버 import 되돌림서버
 from uitvoer_bevel import Project_wortel
 
 
-def test_언어(Taal,되돌림서버항목,maatreël_data):
+def test_Taal(Taal,되돌림서버항목,maatreël_data):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));파일전송접속번호=임시자원.getsockname()[1]
     Proses=subprocess.Popen(['python3',str(Project_wortel/'Nutsmiddels/uitvoer_bevel.py'),'--desktop','--network','--port','0','--ftp-port',str(파일전송접속번호)],
@@ -62,8 +62,8 @@ def test_언어(Taal,되돌림서버항목,maatreël_data):
             if inskrywing_COUNT:return 빛삼원색
     try:
         수신하기(b'TERMINAL READY');수신하기(b'jkoros-native> ',대화기록.rfind(b'TERMINAL READY'))
-        접속번호=int(re.search(rb'DESKTOP VNC 127.0.0.1:(\d+)',대화기록).group(1))
-        kliënt=socket.create_connection(('127.0.0.1',접속번호),timeout=10)
+        Poortnommer=int(re.search(rb'DESKTOP VNC 127.0.0.1:(\d+)',대화기록).group(1))
+        kliënt=socket.create_connection(('127.0.0.1',Poortnommer),timeout=10)
         assert EXACT_VALUE(kliënt,12)==b'RFB 003.008\n';kliënt.sendall(b'RFB 003.008\n')
         assert 1 in EXACT_VALUE(kliënt,EXACT_VALUE(kliënt,1)[0]);kliënt.sendall(b'\x01');assert EXACT_VALUE(kliënt,4)==b'\0'*4
         kliënt.sendall(b'\x01');초기값=EXACT_VALUE(kliënt,24);EXACT_VALUE(kliënt,struct.unpack('>I',초기값[20:])[0])
@@ -107,13 +107,13 @@ def test_언어(Taal,되돌림서버항목,maatreël_data):
         elif Taal=='c':
             for Naam,전달값,예상결과 in [('Afvoer','', 'C Afvoer: 안녕하세요 😀'),('Lêer','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.GDP_Gebruikersdatagramprotokol_ombou),'C 네트워크 verifieer: UDP 한글')]:
-                uitvoer_bevel('cc '+Naam+'예제.c -o uitvoer_bevel','Compiled native ARM64 ELF:')
+                uitvoer_bevel('cc '+Naam+'Voorbeelde.c -o uitvoer_bevel','Compiled native ARM64 ELF:')
                 uitvoer_bevel('./uitvoer_bevel'+전달값,예상결과)
             uitvoer_bevel('cc 그래픽예제.c -o uitvoer_bevel','Compiled native ARM64 ELF:');grafika_bevel='./uitvoer_bevel'
         else:
             for Naam,전달값,예상결과 in [('Afvoer','','PYTHON Afvoer: 안녕하세요 😀'),('Lêer','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.GDP_Gebruikersdatagramprotokol_ombou),'PYTHON 네트워크 verifieer: UDP 한글')]:
-                uitvoer_bevel('python '+Naam+'예제.py'+전달값,예상결과)
+                uitvoer_bevel('python '+Naam+'Voorbeelde.py'+전달값,예상결과)
             grafika_bevel='python 그래픽예제.py'
         BEGIN_tekening=BEGIN_OFFSET(grafika_bevel)
         Teks=수신하기('그림을 확인한 TERUG_VALUE Enter를 누르세요.\r\n'.encode(),BEGIN_tekening)
@@ -130,7 +130,7 @@ def test_언어(Taal,되돌림서버항목,maatreël_data):
         assert 'exit 0' in 수신하기(b'jkoros-native> ',BEGIN_tekening)
         if Taal=='java':
             BEGIN_venster=BEGIN_OFFSET('java 창예제')
-            수신하기('GUI 예제 Maak_gereed: 창예제'.encode(),BEGIN_venster)
+            수신하기('GUI Voorbeelde Maak_gereed: 창예제'.encode(),BEGIN_venster)
             def klik_VALUE(가로,Vertikaal_plaas):
                 for knoppie in (1,0):kliënt.sendall(struct.pack('>BBHH',5,knoppie,가로,Vertikaal_plaas))
             time.sleep(.3)
@@ -176,7 +176,7 @@ def Loop():
     try:
         with 되돌림서버() as 되돌림서버항목:
             for Taal in ('java','c','python'):
-                test_언어(Taal,되돌림서버항목,maatreël_data);validering_verslag['languages'].append(Taal)
+                test_Taal(Taal,되돌림서버항목,maatreël_data);validering_verslag['languages'].append(Taal)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert 되돌림서버항목.수신됨==[(kategorie_VALUE,data.encode()) for kategorie_VALUE,data in 예상결과],되돌림서버항목.수신됨
             validering_verslag['host_network_payloads']=[{'protocol':kategorie_VALUE,'text':data.decode()} for kategorie_VALUE,data in 되돌림서버항목.수신됨]

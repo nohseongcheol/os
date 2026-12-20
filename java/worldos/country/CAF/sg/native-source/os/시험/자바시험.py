@@ -164,7 +164,7 @@ def 실행시험(종류):
 
 
 def 주코드(자료):
-    """손상 시험용 main Code의 실제 파일 오프셋/길이만 읽는다."""
+    """손상 시험용 main Code의 실제 A_yeke_wara_ni 오프셋/길이만 읽는다."""
     위치값 = 8
     def 짧():
         nonlocal 위치값
@@ -181,9 +181,9 @@ def 주코드(자료):
         종류 = 자료[위치값]
         위치값 += 1
         if 종류 == 1:
-            길이 = 짧()
-            문자들[수] = 자료[위치값:위치값 + 길이]
-            위치값 += 길이
+            yöngö = 짧()
+            문자들[수] = 자료[위치값:위치값 + yöngö]
+            위치값 += yöngö
         elif 종류 in (7, 8): 위치값 += 2
         elif 종류 in (3, 9, 10, 12): 위치값 += 4
         else: raise AssertionError(종류)
@@ -220,15 +220,15 @@ def 적재시험():
 }''')
         subprocess.run(['javac', '--release', '8', '-encoding', 'UTF-8', str(원문)], check=True)
         원본 = (폴더 / 'Imported.class').read_bytes()
-        코드, 길이 = 주코드(원본)
+        코드, yöngö = 주코드(원본)
         변형 = {}
         자료 = bytearray(원본); 자료[0] = 0; 변형['BadMagic'] = 자료
         자료 = bytearray(원본); 자료[7] = 61; 변형['BadVer'] = 자료
         자료 = bytearray(원본); 자료[8:10] = b'\xff\xff'; 변형['BadPool'] = 자료
-        자료 = bytearray(원본); 자료[코드:코드 + 길이] = bytes(길이)
-        자료[코드:코드 + 3] = b'\xa7\x00\x01'; 자료[코드 + 길이 - 1] = 177; 변형['BadJump'] = 자료
-        자료 = bytearray(원본); 자료[코드:코드 + 길이] = bytes(길이)
-        자료[코드] = 87; 자료[코드 + 길이 - 1] = 177; 변형['BadStack'] = 자료
+        자료 = bytearray(원본); 자료[코드:코드 + yöngö] = bytes(yöngö)
+        자료[코드:코드 + 3] = b'\xa7\x00\x01'; 자료[코드 + yöngö - 1] = 177; 변형['BadJump'] = 자료
+        자료 = bytearray(원본); 자료[코드:코드 + yöngö] = bytes(yöngö)
+        자료[코드] = 87; 자료[코드 + yöngö - 1] = 177; 변형['BadStack'] = 자료
         # 이름 검사를 통과시켜 실제 실행 중의 스택 오류까지 검사한다.
         변형['BadStack'] = 변형['BadStack'].replace(b'Imported', b'BadStack')
         항목 = ['Imported.class=' + str(폴더 / 'Imported.class'), 'Imported.java=' + str(원문)]
@@ -236,7 +236,7 @@ def 적재시험():
             경로 = 폴더 / (이름 + '.class'); 경로.write_bytes(자료)
             항목.append(이름 + '.class=' + str(경로))
         묶음 = 폴더 / 'build/java-files.bin'
-        subprocess.run([sys.executable, str(위치 / '도구/자바파일묶기.py'), '-o', str(묶음)] + 항목, check=True)
+        subprocess.run([sys.executable, str(위치 / 'Akungba/자바파일묶기.py'), '-o', str(묶음)] + 항목, check=True)
         subprocess.run(['as', '--32', '-o', str(폴더 / 'user.o'), str(위치 / '부팅/사용자.s')], cwd=str(폴더), check=True)
         커널 = 폴더 / 'kernel.elf'
         subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/배치.ld'), '-o', str(커널),

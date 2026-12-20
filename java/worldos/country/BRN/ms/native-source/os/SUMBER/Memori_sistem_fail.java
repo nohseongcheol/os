@@ -100,14 +100,14 @@ public final class Memori_sistem_fail {
         }
     }
 
-    static void 예제(String Fail, String Kandungan_VALUE) {
+    static void contoh(String Fail, String Kandungan_VALUE) {
         for (int 수 = 0; 수 < 64; 수++) Nama[수] = 수 < Fail.length() ? Fail.charAt(수) : 0;
         for (int 수 = 0; 수 < Kandungan_VALUE.length(); 수++) edit_VALUE[수] = Kandungan_VALUE.charAt(수);
         stor_VALUE(Nama, Fail.length(), edit_VALUE, Kandungan_VALUE.length());
     }
 
     static void Sediakan() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        contoh("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int Kumpulan_VALUE = peranti_VALUE.자바파일묶음(), Saiz = peranti_VALUE.자바파일묶음크기();
         if (Saiz < 8 || 실행관리.수(Kumpulan_VALUE) != 0x464a4b4a) { SMS_Terminal.Tulis("올바르지 않은 Java Fail Kumpulan_VALUE\n"); return; }
         int item_COUNT = 실행관리.수(Kumpulan_VALUE + 4);

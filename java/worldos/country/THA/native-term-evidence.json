@@ -51,5 +51,1341 @@
     "etymology_review": "pending",
     "whole_roles": 1671,
     "pending_roles": 1941
+  },
+  "residual_names": {
+    "global_roles": {
+      "가운데": "กลาง",
+      "개발": "การพัฒนา",
+      "거리": "ระยะห่าง",
+      "길이": "ความยาว",
+      "까닭": "สาเหตุ",
+      "너비": "ความกว้าง",
+      "넷째": "ที่สี่",
+      "높이": "ความสูง",
+      "다섯째": "ที่ห้า",
+      "단말": "เครื่องปลายทาง",
+      "덧셈": "การบวก",
+      "둘": "สอง",
+      "둘째": "ที่สอง",
+      "문서": "เอกสาร",
+      "밀리초": "มิลลิวินาที",
+      "색": "สี",
+      "설명": "คําอธิบาย",
+      "성공": "ความสําเร็จ",
+      "셋째": "ที่สาม",
+      "소켓": "ซ็อกเก็ต",
+      "왼쪽": "ซ้าย",
+      "이유": "เหตุผล",
+      "접두": "คํานําหน้า",
+      "차이": "ผลต่าง",
+      "첫째": "ที่หนึ่ง",
+      "초": "วินาที",
+      "하나": "หนึ่ง",
+      "한쌍": "คู่",
+      "화면": "หน้าจอ",
+      "간격": "ช่องไฟ",
+      "경계": "เขต",
+      "나누기": "หาร",
+      "더하기": "บวก",
+      "바꾸기": "แทนที่",
+      "방향": "ทิศทาง",
+      "빼기": "ลบ",
+      "속도": "อัตราเร็ว",
+      "수량": "ปริมาณ",
+      "예제": "ตัวอย่าง",
+      "좌표": "พิกัด",
+      "주소범위": "ช่วงแอดเดรส",
+      "지금": "เดี๋ยวนี้",
+      "최소": "ขั้นต่ํา",
+      "거짓": "เท็จ",
+      "고유": "ไม่ซ้ํา",
+      "깊이": "ความลึก",
+      "나눗셈": "การหาร",
+      "나중에": "ไว้ทีหลัง",
+      "새라이브러리": "ไลบรารีใหม่",
+      "새이름": "ชื่อใหม่",
+      "수정": "เปลี่ยนแปลง",
+      "아래": "ขอบล่าง",
+      "위": "ขอบบน",
+      "유니코드": "ยูนิโค้ด",
+      "음수": "ค่าลบ",
+      "이후": "หลัง",
+      "입력": "ป้อนค่า",
+      "입력줄": "บรรทัดป้อนข้อมูล",
+      "자바": "ภาษาจาวา",
+      "제한": "ขีดจํากัด",
+      "참": "จริง",
+      "최대": "ค่ามากสุด",
+      "통신": "การสื่อสาร",
+      "특수": "พิเศษ",
+      "파이썬": "ภาษาไพทอน",
+      "플래그": "ธง",
+      "합": "ผลรวม",
+      "test_낱말": "test_คํา",
+      "계속": "ดําเนินการต่อ",
+      "뒤로": "กลับ"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "กลาง",
+      "wikt/middle",
+      {
+        "entry_language_code": "th",
+        "form": "*klaːŋᴬ",
+        "language": "tai-pro",
+        "relation": "inherited"
+      }
+    ],
+    "간격": [
+      "ช่องไฟ",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "값": [
+      "ค่า",
+      "mw/redirect-value",
+      {
+        "entry_language_code": "th",
+        "form": "-",
+        "language": "ltc",
+        "relation": "borrowed"
+      }
+    ],
+    "개발": [
+      "การพัฒนา",
+      "wikt/development"
+    ],
+    "거리": [
+      "ระยะห่าง",
+      "wikt/distance"
+    ],
+    "거짓": [
+      "เท็จ",
+      "ui/libreoffice/6b1ce6e34b2305b9"
+    ],
+    "경계": [
+      "เขต",
+      "comparative/wold/Thai-19-17-1"
+    ],
+    "계속": [
+      "ดำเนินการต่อ",
+      "commonvoice/th/pages/contribute/common.ftl#continue"
+    ],
+    "계승": [
+      "แฟกทอเรียล",
+      "ui/libreoffice/311a447e7f828ad1"
+    ],
+    "고유": [
+      "ไม่ซ้ำ",
+      "ui/libreoffice/89ddbb084cd20ae5"
+    ],
+    "기계": [
+      "เครื่อง",
+      "wikt/machine"
+    ],
+    "기호": [
+      "สัญลักษณ์",
+      "wikt/symbol"
+    ],
+    "길이": [
+      "ความยาว",
+      "wd/P2043"
+    ],
+    "깊이": [
+      "ความลึก",
+      "ui/libreoffice/dbef70447901f730"
+    ],
+    "까닭": [
+      "สาเหตุ",
+      "wikt/cause",
+      {
+        "entry_language_code": "th",
+        "form": "sahetu",
+        "language": "pi",
+        "relation": "derived"
+      }
+    ],
+    "나누기": [
+      "หาร",
+      "cldr/annotation-➗"
+    ],
+    "나눗셈": [
+      "การหาร",
+      "wikt-fr/40102092/2"
+    ],
+    "나중에": [
+      "ไว้ทีหลัง",
+      "ui/libreoffice/fd798b6e034b7a70"
+    ],
+    "내려받기": [
+      "ดาวน์โหลด",
+      "commonvoice/th/pages/datasets.ftl#download"
+    ],
+    "너비": [
+      "ความกว้าง",
+      "wd/P2049"
+    ],
+    "넷째": [
+      "ที่สี่",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "ความสูง",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "ที่ห้า",
+      "wikt/fifth"
+    ],
+    "단말": [
+      "เครื่องปลายทาง",
+      "wikt/terminal"
+    ],
+    "단추": [
+      "ปุ่ม",
+      "wikt/button"
+    ],
+    "닫기": [
+      "ปิด",
+      "ui/gtk/5aed754f0aa692e2"
+    ],
+    "더하기": [
+      "บวก",
+      "cldr/annotation-➕"
+    ],
+    "덧셈": [
+      "การบวก",
+      "wikt/addition"
+    ],
+    "도구": [
+      "เครื่องมือ",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "สอง",
+      "wikt/two",
+      {
+        "entry_language_code": "th",
+        "form": "*sɔːŋᴬ¹",
+        "language": "tai-swe-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "ที่สอง",
+      "wikt/second"
+    ],
+    "뒤로": [
+      "กลับ",
+      "commonvoice/th/pages/demo.ftl#card-button-back"
+    ],
+    "라이브러리": [
+      "ไลบรารี",
+      "ui/gnome-builder/082e5901231d2767"
+    ],
+    "마침": [
+      "เสร็จสิ้น",
+      "ui/libreoffice/7fd4c35f8df13346"
+    ],
+    "명령줄": [
+      "บรรทัดคำสั่ง",
+      "ui/gtk/0e4d38536d49d9ad"
+    ],
+    "문서": [
+      "เอกสาร",
+      "wikt/documentation"
+    ],
+    "밀리초": [
+      "มิลลิวินาที",
+      "wd/Q723733"
+    ],
+    "바꾸기": [
+      "แทนที่",
+      "ui/gtk/51c7679061863427"
+    ],
+    "방향": [
+      "ทิศทาง",
+      "wikt-native/Thai"
+    ],
+    "보내기": [
+      "ส่ง",
+      "ui/libreoffice/1bac23feaf43a440"
+    ],
+    "빼기": [
+      "ลบ",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "สี่เหลี่ยมผืนผ้า",
+      "wikt/rectangle"
+    ],
+    "사용자": [
+      "ผู้ใช้",
+      "ui/libreoffice/9cd3d59b8cc3afb0"
+    ],
+    "사전": [
+      "พจนานุกรม",
+      "ui/libreoffice/6115ee9293292e86"
+    ],
+    "새라이브러리": [
+      "ไลบรารีใหม่",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "ชื่อใหม่",
+      "ui/libreoffice/4db13c920910af6d"
+    ],
+    "색": [
+      "สี",
+      "wd/Q1075"
+    ],
+    "서식": [
+      "รูปแบบ",
+      "ui/libreoffice/74ec0397d624d287"
+    ],
+    "선택사항": [
+      "ตัวเลือก",
+      "ui/libreoffice/29c4cb07d8bf5f46"
+    ],
+    "설명": [
+      "คำอธิบาย",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "ความสำเร็จ",
+      "wikt/success"
+    ],
+    "셋째": [
+      "ที่สาม",
+      "wikt/third"
+    ],
+    "소켓": [
+      "ซ็อกเก็ต",
+      "wikt/socket",
+      {
+        "entry_language_code": "th",
+        "form": "socket",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "속도": [
+      "อัตราเร็ว",
+      "wikt-native/Thai"
+    ],
+    "수량": [
+      "ปริมาณ",
+      "wikt-native/Thai",
+      {
+        "entry_language": "Thai",
+        "form": "परिमाण",
+        "language": "sa",
+        "relation": "derived"
+      }
+    ],
+    "수정": [
+      "เปลี่ยนแปลง",
+      "ui/libreoffice/c9c4ca6370b242f4"
+    ],
+    "아래": [
+      "ขอบล่าง",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "언어": [
+      "ภาษา",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "th",
+        "form": "bhāsā",
+        "language": "pi",
+        "relation": "borrowed"
+      }
+    ],
+    "연결": [
+      "เชื่อมต่อ",
+      "ui/gtk/4785f10a2c018e65"
+    ],
+    "열기": [
+      "เปิด",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "예제": [
+      "ตัวอย่าง",
+      "ui/nautilus/9538a137951cd508"
+    ],
+    "오류값": [
+      "รหัสข้อผิดพลาด",
+      "ui/libreoffice/a676c1110a71c34f"
+    ],
+    "왼쪽": [
+      "ซ้าย",
+      "wikt/left",
+      {
+        "entry_language_code": "th",
+        "form": "-",
+        "language": "och",
+        "relation": "borrowed"
+      }
+    ],
+    "운영체제": [
+      "ระบบปฏิบัติการ",
+      "ui/nautilus/520c20785188294a"
+    ],
+    "원문": [
+      "รหัสต้นฉบับ",
+      "wikt/source code"
+    ],
+    "위": [
+      "ขอบบน",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "위치": [
+      "ตำแหน่ง",
+      "wikt/position",
+      {
+        "entry_language_code": "th",
+        "form": "taṃneṅ",
+        "language": "okz",
+        "relation": "borrowed"
+      }
+    ],
+    "유니코드": [
+      "ยูนิโค้ด",
+      "ui/libreoffice/680f90bb786e8f2c"
+    ],
+    "음수": [
+      "ค่าลบ",
+      "ui/libreoffice/c2742fbd8c63866e"
+    ],
+    "이름": [
+      "ชื่อ",
+      "wd/Q82799",
+      {
+        "entry_language_code": "th",
+        "form": "*ɟɤːᴮ",
+        "language": "tai-pro",
+        "relation": "inherited"
+      }
+    ],
+    "이유": [
+      "เหตุผล",
+      "wikt/reason"
+    ],
+    "이후": [
+      "หลัง",
+      "ui/libreoffice/b47c51753ad55bac"
+    ],
+    "인수": [
+      "อาร์กิวเมนต์",
+      "ui/glib/ba23e6e8b44596bf"
+    ],
+    "입력": [
+      "ป้อนค่า",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "입력줄": [
+      "บรรทัดป้อนข้อมูล",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자료": [
+      "ข้อมูล",
+      "wikt/data"
+    ],
+    "자료형": [
+      "ชนิดข้อมูล",
+      "ui/libreoffice/412b3fe9613cb700"
+    ],
+    "자바": [
+      "ภาษาจาวา",
+      "wd/Q251"
+    ],
+    "접두": [
+      "คำนำหน้า",
+      "mw/interwiki-prefix-label"
+    ],
+    "접속번호": [
+      "หมายเลขพอร์ต",
+      "ui/libreoffice/9eb54facc7255ac2"
+    ],
+    "정수": [
+      "จำนวนเต็ม",
+      "wd/Q12503"
+    ],
+    "제한": [
+      "ขีดจำกัด",
+      "ui/libreoffice/407d857343cd6c8e"
+    ],
+    "좌표": [
+      "พิกัด",
+      "wikt-native/Thai"
+    ],
+    "주소범위": [
+      "ช่วงแอดเดรส",
+      "ui/gnome-builder/4b263fde009f481f"
+    ],
+    "줄": [
+      "บรรทัด",
+      "ui/gnome-builder/9fdd8e72d6da9130",
+      {
+        "entry_language_code": "th",
+        "form": "pandâtta",
+        "language": "okz",
+        "relation": "borrowed"
+      }
+    ],
+    "중지": [
+      "หยุด",
+      "ui/gtk/6ffda5fd75fe43e2"
+    ],
+    "지금": [
+      "เดี๋ยวนี้",
+      "ui/gtk/14b30289393fb03b"
+    ],
+    "차이": [
+      "ผลต่าง",
+      "wikt/difference"
+    ],
+    "참": [
+      "จริง",
+      "ui/libreoffice/9f9fa95c9ef33971"
+    ],
+    "참조": [
+      "อ้างอิง",
+      "ui/libreoffice/f1ed8142e63429c0"
+    ],
+    "창": [
+      "หน้าต่าง",
+      "ui/libreoffice/a808b3d31c394191"
+    ],
+    "첫째": [
+      "ที่หนึ่ง",
+      "wikt/first"
+    ],
+    "초": [
+      "วินาที",
+      "cldr/duration-second",
+      {
+        "entry_language_code": "th",
+        "form": "विनाडी",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "최대": [
+      "ค่ามากสุด",
+      "ui/libreoffice/96fe0a9efb7f4407"
+    ],
+    "최소": [
+      "ขั้นต่ำ",
+      "wikt-native/Thai"
+    ],
+    "컴파일러": [
+      "คอมไพเลอร์",
+      "wikt/compiler",
+      {
+        "entry_language_code": "th",
+        "form": "compiler",
+        "language": "en",
+        "relation": "derived"
+      }
+    ],
+    "크기": [
+      "ขนาด",
+      "wikt/size",
+      {
+        "entry_language_code": "th",
+        "form": "ខ្នាត",
+        "language": "km",
+        "relation": "borrowed"
+      }
+    ],
+    "터미널": [
+      "เทอร์มินัล",
+      "ui/gnome-builder/e996a4f0adf18a4c"
+    ],
+    "통신": [
+      "การสื่อสาร",
+      "ui/libreoffice/38d789ae55867e43"
+    ],
+    "특수": [
+      "พิเศษ",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "특수문자": [
+      "อักขระพิเศษ",
+      "ui/libreoffice/a923eaa06550fd8c"
+    ],
+    "파이썬": [
+      "ภาษาไพทอน",
+      "wd/Q28865"
+    ],
+    "파일체계": [
+      "ระบบแฟ้ม",
+      "ui/gtk/beed4b8dd9c53e3d"
+    ],
+    "플래그": [
+      "ธง",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "하나": [
+      "หนึ่ง",
+      "wikt/one",
+      {
+        "entry_language_code": "th",
+        "form": "*nɯːŋᴮ",
+        "language": "tai-pro",
+        "relation": "inherited"
+      }
+    ],
+    "한쌍": [
+      "คู่",
+      "wikt/pair",
+      {
+        "entry_language_code": "th",
+        "form": "*ɡuːᴮ",
+        "language": "tai-pro",
+        "relation": "inherited"
+      }
+    ],
+    "합": [
+      "ผลรวม",
+      "ui/libreoffice/31cc81ab3ef514dc"
+    ],
+    "호스트": [
+      "โฮสต์",
+      "ui/libreoffice/0d95b52504a64ea2"
+    ],
+    "화면": [
+      "หน้าจอ",
+      "wikt/screen"
+    ],
+    "화소": [
+      "พิกเซล",
+      "cldr/graphics-pixel"
+    ],
+    "환경": [
+      "สภาพแวดล้อม",
+      "ui/gnome-builder/1f1229ebc81258ef"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/6b1ce6e34b2305b9": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_FALSE",
+      "korean": "거짓",
+      "msgid": "False",
+      "roles": [
+        "거짓"
+      ]
+    },
+    "comparative/wold": {
+      "url": "https://github.com/lexibank/wold/tree/1df62b9bdc7292b35982aea49b4d5bd1951f6f3e/cldf"
+    },
+    "commonvoice/th/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/th/pages/contribute/common.ftl"
+    },
+    "ui/libreoffice/311a447e7f828ad1": {
+      "component": "starmath",
+      "context": "RID_FACTX_HELP",
+      "korean": "계승",
+      "msgid": "Factorial",
+      "roles": [
+        "계승"
+      ]
+    },
+    "ui/libreoffice/89ddbb084cd20ae5": {
+      "component": "dbaccess",
+      "context": "indexdesigndialog|UNIQUE",
+      "korean": "고유(_U)",
+      "msgid": "_Unique",
+      "roles": [
+        "고유"
+      ]
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "wikt/symbol": {
+      "url": "https://en.wiktionary.org/wiki/symbol#English"
+    },
+    "wd/P2043": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2043.json",
+      "revision": 2581058780
+    },
+    "ui/libreoffice/dbef70447901f730": {
+      "component": "svx",
+      "context": "docking3deffects|depthft",
+      "korean": "깊이(_D)",
+      "msgid": "_Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-fr/40102092/2": {
+      "entry": "division",
+      "role": "나눗셈",
+      "translation_section": 2,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40102092"
+    },
+    "ui/libreoffice/fd798b6e034b7a70": {
+      "component": "dbaccess",
+      "context": "migrationwarndialog|later",
+      "korean": "나중에(_L)",
+      "msgid": "_Later",
+      "roles": [
+        "나중에"
+      ]
+    },
+    "commonvoice/th/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/th/pages/datasets.ftl"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt/terminal": {
+      "url": "https://en.wiktionary.org/wiki/terminal#English"
+    },
+    "wikt/button": {
+      "url": "https://en.wiktionary.org/wiki/button#English"
+    },
+    "ui/gtk/5aed754f0aa692e2": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기",
+      "msgid": "Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "wikt/addition": {
+      "url": "https://en.wiktionary.org/wiki/addition#English"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/th/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/th/pages/demo.ftl"
+    },
+    "ui/gnome-builder": {
+      "sha256": "4687b93c47cd1e33665a2dc503790b6213ee827872fc004d978d14bcbfa9b495",
+      "url": "https://download.gnome.org/sources/gnome-builder/47/gnome-builder-47.2.tar.xz"
+    },
+    "ui/gnome-builder/082e5901231d2767": {
+      "component": "po",
+      "context": "",
+      "korean": "라이브러리",
+      "msgid": "Library",
+      "roles": [
+        "라이브러리"
+      ]
+    },
+    "ui/libreoffice/7fd4c35f8df13346": {
+      "component": "svx",
+      "context": "RID_SVXSTR_RECOVERYONLY_FINISH",
+      "korean": "마침(~F)",
+      "msgid": "~Finish",
+      "roles": [
+        "마침"
+      ]
+    },
+    "ui/gtk/0e4d38536d49d9ad": {
+      "component": "po",
+      "context": "",
+      "korean": "명령행",
+      "msgid": "Command Line",
+      "roles": [
+        "명령줄"
+      ]
+    },
+    "wikt/documentation": {
+      "url": "https://en.wiktionary.org/wiki/documentation#English"
+    },
+    "wd/Q723733": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q723733.json",
+      "revision": 2574973049
+    },
+    "ui/gtk/51c7679061863427": {
+      "component": "po",
+      "context": "",
+      "korean": "바꾸기(_R)",
+      "msgid": "_Replace",
+      "roles": [
+        "바꾸기"
+      ]
+    },
+    "wikt-native/Thai/ทิศทาง": {
+      "url": "https://en.wiktionary.org/wiki/%E0%B8%97%E0%B8%B4%E0%B8%A8%E0%B8%97%E0%B8%B2%E0%B8%87#Thai",
+      "language": "th"
+    },
+    "ui/libreoffice/1bac23feaf43a440": {
+      "component": "sfx2",
+      "context": "STR_PDF_EXPORT_SEND",
+      "korean": "보내기",
+      "msgid": "Send",
+      "roles": [
+        "보내기"
+      ]
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "ui/libreoffice/9cd3d59b8cc3afb0": {
+      "component": "svx",
+      "context": "RID_SVXSTRARY_PAPERSIZE_DRAW",
+      "korean": "사용자",
+      "msgid": "User",
+      "roles": [
+        "사용자"
+      ]
+    },
+    "ui/libreoffice/6115ee9293292e86": {
+      "component": "svtools",
+      "context": "STR_SVT_COLLATE_DICTIONARY",
+      "korean": "사전",
+      "msgid": "Dictionary",
+      "roles": [
+        "사전"
+      ]
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/4db13c920910af6d": {
+      "component": "sc",
+      "context": "movecopysheet|newNameLabel",
+      "korean": "새 이름(_N)",
+      "msgid": "New _name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/libreoffice/74ec0397d624d287": {
+      "component": "sfx2",
+      "context": "STR_GID_FORMAT",
+      "korean": "서식",
+      "msgid": "Format",
+      "roles": [
+        "서식"
+      ]
+    },
+    "ui/libreoffice/29c4cb07d8bf5f46": {
+      "component": "sfx2",
+      "context": "STR_GID_OPTIONS",
+      "korean": "선택사항",
+      "msgid": "Options",
+      "roles": [
+        "선택사항"
+      ]
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt/socket": {
+      "url": "https://en.wiktionary.org/wiki/socket#English"
+    },
+    "wikt-native/Thai/อัตราเร็ว": {
+      "url": "https://en.wiktionary.org/wiki/%E0%B8%AD%E0%B8%B1%E0%B8%95%E0%B8%A3%E0%B8%B2%E0%B9%80%E0%B8%A3%E0%B9%87%E0%B8%A7#Thai",
+      "language": "th"
+    },
+    "wikt-native/Thai/ปริมาณ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%B8%9B%E0%B8%A3%E0%B8%B4%E0%B8%A1%E0%B8%B2%E0%B8%93#Thai",
+      "language": "th"
+    },
+    "ui/libreoffice/c9c4ca6370b242f4": {
+      "component": "svx",
+      "context": "chinesedictionary|modify",
+      "korean": "수정(_M)",
+      "msgid": "_Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/gtk/4785f10a2c018e65": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_N)",
+      "msgid": "Co_nnect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/9538a137951cd508": {
+      "component": "po",
+      "context": "",
+      "korean": "예제: ",
+      "msgid": "Examples: ",
+      "roles": [
+        "예제"
+      ]
+    },
+    "ui/libreoffice/a676c1110a71c34f": {
+      "component": "dbaccess",
+      "context": "STR_EXCEPTION_ERRORCODE",
+      "korean": "오류 코드",
+      "msgid": "Error code",
+      "roles": [
+        "오류값"
+      ]
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "ui/nautilus/520c20785188294a": {
+      "component": "po",
+      "context": "",
+      "korean": "운영체제",
+      "msgid": "Operating System",
+      "roles": [
+        "운영체제",
+        "체계"
+      ]
+    },
+    "wikt/source code": {
+      "url": "https://en.wiktionary.org/wiki/source%20code#English"
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "wikt/position": {
+      "url": "https://en.wiktionary.org/wiki/position#English"
+    },
+    "ui/libreoffice/680f90bb786e8f2c": {
+      "component": "svtools",
+      "context": "STR_SVT_COLLATE_UNICODE",
+      "korean": "유니코드",
+      "msgid": "Unicode",
+      "roles": [
+        "유니코드"
+      ]
+    },
+    "ui/libreoffice/c2742fbd8c63866e": {
+      "component": "sfx2",
+      "context": "editdurationdialog|negative",
+      "korean": "음수(_N)",
+      "msgid": "_Negative",
+      "roles": [
+        "음수"
+      ]
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "wikt/reason": {
+      "url": "https://en.wiktionary.org/wiki/reason#English"
+    },
+    "ui/libreoffice/b47c51753ad55bac": {
+      "component": "cui",
+      "context": "numberingoptionspage|suffixft",
+      "korean": "이후:",
+      "msgid": "After:",
+      "roles": [
+        "이후"
+      ]
+    },
+    "ui/glib": {
+      "sha256": "05c2031f9bdf6b5aba7a06ca84f0b4aced28b19bf1b50c6ab25cc675277cbc3f",
+      "url": "https://download.gnome.org/sources/glib/2.82/glib-2.82.5.tar.xz"
+    },
+    "ui/glib/ba23e6e8b44596bf": {
+      "component": "po",
+      "context": "",
+      "korean": "인수:\n",
+      "msgid": "Arguments:\n",
+      "roles": [
+        "인수"
+      ]
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "wikt/data": {
+      "url": "https://en.wiktionary.org/wiki/data#English"
+    },
+    "ui/libreoffice/412b3fe9613cb700": {
+      "component": "svx",
+      "context": "adddataitemdialog|datatypeft",
+      "korean": "데이터 형식(_D):",
+      "msgid": "_Data type:",
+      "roles": [
+        "자료형"
+      ]
+    },
+    "wd/Q251": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q251.json",
+      "revision": 2582093256
+    },
+    "ui/libreoffice/9eb54facc7255ac2": {
+      "component": "dbaccess",
+      "context": "generalspecialjdbcdetailspage|label3",
+      "korean": "포트 번호(_P):",
+      "msgid": "_Port number:",
+      "roles": [
+        "접속번호"
+      ]
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "ui/libreoffice/407d857343cd6c8e": {
+      "component": "dbaccess",
+      "context": "querypropertiesdialog|limit-label",
+      "korean": "제한:",
+      "msgid": "Limit:",
+      "roles": [
+        "제한"
+      ]
+    },
+    "wikt-native/Thai/พิกัด": {
+      "url": "https://en.wiktionary.org/wiki/%E0%B8%9E%E0%B8%B4%E0%B8%81%E0%B8%B1%E0%B8%94#Thai",
+      "language": "th"
+    },
+    "ui/gnome-builder/4b263fde009f481f": {
+      "component": "po",
+      "context": "",
+      "korean": "주소 범위",
+      "msgid": "Address Range",
+      "roles": [
+        "주소범위"
+      ]
+    },
+    "ui/gnome-builder/9fdd8e72d6da9130": {
+      "component": "po",
+      "context": "",
+      "korean": "줄",
+      "msgid": "Line",
+      "roles": [
+        "줄"
+      ]
+    },
+    "ui/gtk/6ffda5fd75fe43e2": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "ui/gtk/14b30289393fb03b": {
+      "component": "po",
+      "context": "",
+      "korean": "지금(_N)",
+      "msgid": "_Now",
+      "roles": [
+        "지금"
+      ]
+    },
+    "wikt/difference": {
+      "url": "https://en.wiktionary.org/wiki/difference#English"
+    },
+    "ui/libreoffice/9f9fa95c9ef33971": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_TRUE",
+      "korean": "참",
+      "msgid": "True",
+      "roles": [
+        "참"
+      ]
+    },
+    "ui/libreoffice/f1ed8142e63429c0": {
+      "component": "svx",
+      "context": "RID_STR_DATANAV_SUBM_REF",
+      "korean": "참조: ",
+      "msgid": "Reference: ",
+      "roles": [
+        "참조"
+      ]
+    },
+    "ui/libreoffice/a808b3d31c394191": {
+      "component": "sc",
+      "context": "tpviewpage|label5",
+      "korean": "창",
+      "msgid": "Window",
+      "roles": [
+        "창"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "ui/libreoffice/96fe0a9efb7f4407": {
+      "component": "svx",
+      "context": "functionmenu|max",
+      "korean": "최대",
+      "msgid": "Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "wikt-native/Thai/ขั้นต่ำ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%B8%82%E0%B8%B1%E0%B9%89%E0%B8%99%E0%B8%95%E0%B9%88%E0%B8%B3#Thai",
+      "language": "th"
+    },
+    "wikt/compiler": {
+      "url": "https://en.wiktionary.org/wiki/compiler#English"
+    },
+    "wikt/size": {
+      "url": "https://en.wiktionary.org/wiki/size#English"
+    },
+    "ui/gnome-builder/e996a4f0adf18a4c": {
+      "component": "po",
+      "context": "",
+      "korean": "터미널",
+      "msgid": "Terminal",
+      "roles": [
+        "터미널"
+      ]
+    },
+    "ui/libreoffice/38d789ae55867e43": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_COMMUNICATION",
+      "korean": "통신",
+      "msgid": "Communication",
+      "roles": [
+        "통신"
+      ]
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "ui/libreoffice/a923eaa06550fd8c": {
+      "component": "cui",
+      "context": "spellingdialog|insert",
+      "korean": "특수 문자",
+      "msgid": "Special Character",
+      "roles": [
+        "특수문자"
+      ]
+    },
+    "wd/Q28865": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q28865.json",
+      "revision": 2579905709
+    },
+    "ui/gtk/beed4b8dd9c53e3d": {
+      "component": "po",
+      "context": "",
+      "korean": "파일시스템",
+      "msgid": "File System",
+      "roles": [
+        "파일체계"
+      ]
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "ui/libreoffice/31cc81ab3ef514dc": {
+      "component": "svx",
+      "context": "functionmenu|sum",
+      "korean": "합",
+      "msgid": "Sum",
+      "roles": [
+        "합"
+      ]
+    },
+    "ui/libreoffice/0d95b52504a64ea2": {
+      "component": "svtools",
+      "context": "STR_SVT_HOST",
+      "korean": "호스트",
+      "msgid": "host",
+      "roles": [
+        "호스트"
+      ]
+    },
+    "wikt/screen": {
+      "url": "https://en.wiktionary.org/wiki/screen#English"
+    },
+    "ui/gnome-builder/1f1229ebc81258ef": {
+      "component": "po",
+      "context": "",
+      "korean": "환경",
+      "msgid": "Environment",
+      "roles": [
+        "환경"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_คํา",
+      "subject_role": "단어",
+      "attestation": [
+        "คำ",
+        "wikt-native/Thai",
+        {
+          "entry_language": "Thai",
+          "form": "*ɡamᴬ⁴",
+          "language": "tai-swe-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Thai/คำ": {
+          "url": "https://en.wiktionary.org/wiki/%E0%B8%84%E0%B8%B3#Thai",
+          "language": "th"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

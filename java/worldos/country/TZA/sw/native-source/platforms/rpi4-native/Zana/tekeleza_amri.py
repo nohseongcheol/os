@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(SMS):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', SMS):
         raise argparse.ArgumentTypeError('mwonekano_thamani umbiza_thamani: 1920x1080')
-    너비, 높이 = map(int, SMS.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('Auni_thamani dondoo: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    upana, Urefu = map(int, SMS.split('x'))
+    if not (640 <= upana <= 1920 and 480 <= Urefu <= 1080):
+        raise argparse.ArgumentTypeError('Auni_thamani dondoo: upana 640~1920, Urefu 480~1080')
+    return upana, Urefu
 
 
 def amri(mwonekano_thamani=(640, 480)):
@@ -61,10 +61,10 @@ def amri(mwonekano_thamani=(640, 480)):
     지원목록 = subprocess.check_output(nyuma_thamani + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = 해상도읽기('{}x{}'.format(*mwonekano_thamani))
+    upana, Urefu = 해상도읽기('{}x{}'.format(*mwonekano_thamani))
     return nyuma_thamani + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
-                   '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
+                   '-global', 'bcm2835-fb.xres=' + str(upana),
+                   '-global', 'bcm2835-fb.yres=' + str(Urefu), '-kernel',
                    str(기준 / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
 

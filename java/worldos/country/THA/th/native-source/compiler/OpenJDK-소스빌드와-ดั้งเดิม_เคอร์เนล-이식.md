@@ -17,13 +17,13 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 OpenJDK는 Java แฟ้ม 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI เชื่อมต่อ,
 คลาส_ค่า 라이브러리의 C/C++ 구현, แอป_ลิ้นชักแอป, มอดูล_ค่า รุ่น_รูป 및 สร้าง_167eff27 도구를 함께 빌드한다.
 따라서 เอง AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
-공식 절차는 [OpenJDK สร้าง 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
+공식 절차는 [OpenJDK สร้าง เอกสาร](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
 
 ## แหล่ง_ทรี สร้าง คําสั่ง
 
 호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ คอมไพเลอร์·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux ไลบรารี 빌드에는 X11·ฟอนต์_ค่า 등의
-개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
+การพัฒนา 헤더를 준비한다. Swing/AWT의 Linux ไลบรารี 빌드에는 X11·ฟอนต์_ค่า 등의
+การพัฒนา 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
 cd /home/user/jkoros
@@ -40,7 +40,7 @@ python3 compiler/คอมไพเลอร์.py --target openjdk-build \
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI ไลบรารี
-- `jkoros-openjdk-build.json`: สเตจ_ค่า·คําสั่ง·แหล่ง_ทรี 식별 แฮช_แฟ้ม·성공/ความล้มเหลว_ค่า·ABI 검사
+- `jkoros-openjdk-build.json`: สเตจ_ค่า·คําสั่ง·แหล่ง_ทรี 식별 แฮช_แฟ้ม·ความสําเร็จ/ความล้มเหลว_ค่า·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 บันทึก_ค่า
 
 실패하면 ออก_แอป 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -82,7 +82,7 @@ java·libjvm 해시가 일치하는지도 확인한 결과다.
 [ดําเนินการ_คําสั่ง 시험](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 ดําเนินการ_คําสั่ง 시험은 새로 빌드한 java/javac로 한글 แหล่ง_ทรี, long/double, UTF-8 แฟ้ม,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 ค่าจริง_ข้อมูล JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 ค่าจริง_ข้อมูล JFrame หน้าจอ 시험을 뜻하지 않는다.
 Linux에서 한 시험이 เอง เคอร์เนล_ค่า 시험으로 바뀌는 것은 아니다.
 
 ```sh
@@ -164,22 +164,22 @@ OpenJDK의 네이티브 VM도 ระบบปฏิบัติการ ABI를 
    표준 แฟ้ม/นาฬิกา 인터페이스, ข้อผิดพลาด ดัชนี·C 런타임·เป้าหมาย sysroot를 구현한다.
 2. **ค่าจริง_ข้อมูล 네이티브 스레드와 ซิงค์**: pthread에 대응하는 스케줄링·TLS·뮤텍스·โรค ตัวแปร_ค่า_541034c4,
    원자 ศัลยกรรม_ค่า·ความจํา_ข้อมูล ลําดับ_ค่า·중단/깨우기, 신호/ข้อยกเว้น 문맥과 가드 페이지를 제공한다.
-   ปัจจุบัน_รายการ vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 หมายเลข 없다.
+   ปัจจุบัน_รายการ vi/Swing의 ป้อนค่า 대기에서 문맥을 보관하는 기능만으로 대체할 หมายเลข 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 ไลบรารี·TLS 또는 이식에 맞는 คงที่_ค่า เชื่อมต่อ,
-   JVM 네이티브 สัญลักษณ์ 해결, 영속 แฟ้ม 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
+   JVM 네이티브 สัญลักษณ์ 해결, 영속 แฟ้ม 시스템, 일반 프로그램의 2초 ขีดจํากัด 재설계를 수행한다.
 4. **HotSpot OS ฮาร์ดแวร์_แปลง**: สร้าง 시스템과 `src/hotspot/os`, `os_cpu`에 เอง OS/AArch64 경계를
    구현한다. 기존 AArch64 คําสั่ง 생성기는 재사용할 หมายเลข 있지만 OS 종속부를 구현해야 한다.
    첫 ดําเนินการ_คําสั่ง 목표는 `java -Xint -version`과 작은 HelloWorld다.
 5. **คลาส_ค่า ไลบรารี·javac**: java.base의 JNI/แฟ้ม/네트워크/프로세스 연결과 มอดูล_ค่า 적재를
    구현한 ย้อนกลับ_ค่า เอง เคอร์เนล_ค่า 안에서 `javac Hello.java`, `java Hello`를 확인한다.
-6. **GUI와 ภายนอก_ค่า 네트워크**: AWT/Java2D의 หน้าต่าง·입력·ฟอนต์_ค่า 백엔드와 ค่าจริง_ข้อมูล NIC/TCP/IP를
+6. **GUI와 ภายนอก_ค่า 네트워크**: AWT/Java2D의 หน้าต่าง·ป้อนค่า·ฟอนต์_ค่า 백엔드와 ค่าจริง_ข้อมูล NIC/TCP/IP를
    이식한다. ปัจจุบัน_รายการ เอง Swing 부분집합이나 루프백 API가 OpenJDK의 구현을 대신하지 않는다.
 7. **ตรวจสอบความถูกต้อง**: 단계별 OS ABI 시험, OpenJDK jtreg 시험, GUI/한글/네트워크 부하 시험,
    ค่าจริง_ข้อมูล Pi4 검증을 수행한다. 일부 시험 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.
 
 근거가 되는 OpenJDK รหัส_ค่า:
 [POSIX ความจํา_ข้อมูล·OS 구현](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/posix/os_posix.cpp),
-[Linux AArch64 OS 경계](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
+[Linux AArch64 OS เขต](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
 [Linux 스레드·신호·ความจํา_ข้อมูล กระบวนการ_ค่า_รายการ](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/linux/os_linux.cpp).
 
 เอง Java AOT 자체를 OpenJDK의 Java รหัส_ค่า 전체를 처리하도록 확장하는 경로도 별도 개발이다.

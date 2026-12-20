@@ -1,6 +1,6 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package ਪੰਜਾਬੀ.자체;
-/** 문자(文字), ਸੁਰੂ_ਤੋਂ_ਗਿਣਨਾ_ਕੀਮਤ(符號): UTF-8 바이트와 UTF-16 문자열의 변환. ਸਧਾਰਨ_ਬਨਾਉਣਾ_ਕੀਮਤ/조합 입력기는 별개다. */
+/** 문자(文字), ਸੁਰੂ_ਤੋਂ_ਗਿਣਨਾ_ਕੀਮਤ(符號): UTF-8 바이트와 UTF-16 문자열의 ਬਦਲੋ. ਸਧਾਰਨ_ਬਨਾਉਣਾ_ਕੀਮਤ/조합 입력기는 별개다. */
 public final class 문자 {
     public static int 바이트수(byte[] ਸਮੱਗਰੀ) { return ਸਮੱਗਰੀ.length; }
     private 문자() {}

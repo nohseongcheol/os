@@ -92,3 +92,5 @@ int корисник_почети(int 미사용값) {
     }
     mp_deinit(); return стање_вриједност;
 }
+
+extern __typeof__(корисник_почети) user_start __attribute__((alias("корисник_почети")));

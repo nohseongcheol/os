@@ -38,5 +38,140 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Fiafai_aga",
+      "오류": "Hala",
+      "파일": "Koga",
+      "도구": "Me_a_gaue",
+      "취소": "Fakafisi",
+      "값": "Ma_uhiga",
+      "둘": "lua",
+      "암호": "Kupu_hū",
+      "하나": "tahi",
+      "첫째": "mu_a",
+      "test_언어": "test_lea",
+      "언어": "lea",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Ma'uhiga",
+      "mw/redirect-value"
+    ],
+    "도구": [
+      "Me'a gaue",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "lua",
+      "panlex/110/wls-000/91",
+      {
+        "entry_language": "Wallisian",
+        "form": "*rua",
+        "language": "poz-pol-pro",
+        "relation": "inherited"
+      }
+    ],
+    "암호": [
+      "Kupu hū",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "lea",
+      "wikt-fr/40091513/2"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "mu'a",
+      "wikt-native/Wallisian"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "tahi",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-fr/40091513/2": {
+      "entry": "langue",
+      "role": "언어",
+      "translation_section": 2,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40091513"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Wallisian/mu'a": {
+      "url": "https://en.wiktionary.org/wiki/mu%27a#Wallisian",
+      "language": "wls"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_lea",
+      "subject_role": "언어",
+      "attestation": [
+        "lea",
+        "wikt-fr/40091513/2"
+      ],
+      "sources": {
+        "wikt-fr/40091513/2": {
+          "entry": "langue",
+          "role": "언어",
+          "translation_section": 2,
+          "url": "https://fr.wiktionary.org/w/index.php?oldid=40091513"
+        }
+      }
+    }
   }
 }

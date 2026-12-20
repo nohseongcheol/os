@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 네 터미널의 lupina stanje_VALUE. Datoteka 저장소는 공유하고 POT/변수/LOG_zapis/입력은 분리한다. */
+/** 네 터미널의 lupina stanje_VALUE. Datoteka 저장소는 공유하고 POT/Spremenljivka/LOG_zapis/입력은 분리한다. */
 public final class okno_seja {
     static int[] 보관 = new int[4 * 30000], Pripravi = new int[4];
     static int sprotno_element, Položaj;

@@ -24,8 +24,8 @@ public final class 파일서술자표 {
         this.파일체계 = 파일체계;
     }
 
-    public int 열기(String 이름) {
-        파일체계.열린파일 열린파일 = 파일체계.열기(이름);
+    public int 열기(String miono) {
+        파일체계.열린파일 열린파일 = 파일체계.열기(miono);
         if (열린파일 == null) {
             return -2;
         }
@@ -45,10 +45,10 @@ public final class 파일서술자표 {
         if (크기 < 0 || 크기 > 받을곳.length) {
             return -22;
         }
-        int 남음 = 항목.열린파일.자료.length - 항목.열린파일.위치;
+        int 남음 = 항목.열린파일.자료.length - 항목.열린파일.flach;
         int 읽을크기 = Math.min(크기, Math.max(남음, 0));
-        System.arraycopy(항목.열린파일.자료, 항목.열린파일.위치, 받을곳, 0, 읽을크기);
-        항목.열린파일.위치 += 읽을크기;
+        System.arraycopy(항목.열린파일.자료, 항목.열린파일.flach, 받을곳, 0, 읽을크기);
+        항목.열린파일.flach += 읽을크기;
         return 읽을크기;
     }
 
@@ -61,7 +61,7 @@ public final class 파일서술자표 {
         if (기준 == 0) {
             바탕 = 0;
         } else if (기준 == 1) {
-            바탕 = 항목.열린파일.위치;
+            바탕 = 항목.열린파일.flach;
         } else if (기준 == 2) {
             바탕 = 항목.열린파일.자료.length;
         } else {
@@ -71,7 +71,7 @@ public final class 파일서술자표 {
         if (새위치 < 0) {
             return -22;
         }
-        항목.열린파일.위치 = 새위치;
+        항목.열린파일.flach = 새위치;
         return 새위치;
     }
 
@@ -117,12 +117,12 @@ public final class 파일서술자표 {
         return 새번호;
     }
 
-    public int 실행시닫기설정(int 번호, boolean 값) {
+    public int 실행시닫기설정(int 번호, boolean Wôrtnota) {
         서술자 항목 = 서술자들.get(Integer.valueOf(번호));
         if (항목 == null) {
             return -9;
         }
-        항목.실행시닫기 = 값;
+        항목.실행시닫기 = Wôrtnota;
         return 0;
     }
 

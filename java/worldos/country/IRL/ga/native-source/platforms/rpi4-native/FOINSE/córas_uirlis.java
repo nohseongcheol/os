@@ -83,11 +83,11 @@ public final class córas_uirlis {
         return true;
     }
     static void 응답시험() {
-        int 횟수=4, 제한=1000, sprioc=-1;
+        int 횟수=4, Teorainn=1000, sprioc=-1;
         for(int suíomh_INDEX=1;suíomh_INDEX<mír_COUNT();suíomh_INDEX++) {
             if(같음(suíomh_INDEX,"-c")){횟수=digit_VALUE(++suíomh_INDEX,100);if(횟수<1){teip_VALUE("ping: -c 1..100");return;}}
-            else if(같음(suíomh_INDEX,"-W")){제한=digit_VALUE(++suíomh_INDEX,10);if(제한<1){teip_VALUE("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(sprioc<0)sprioc=suíomh_INDEX;else{teip_VALUE("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(같음(suíomh_INDEX,"-W")){Teorainn=digit_VALUE(++suíomh_INDEX,10);if(Teorainn<1){teip_VALUE("ping: -W 1..10 seconds");return;}Teorainn*=1000;}
+            else if(sprioc<0)sprioc=suíomh_INDEX;else{teip_VALUE("사용법: ping [-c 횟수] [-W soic] IPv4");return;}
         }
         if(sprioc<0 || !주소읽기(sprioc)){teip_VALUE("ping: an IPv4 address is required (DNS is not configured)");return;}
         int ADDRESS=ADDRESS_VALUE, 보낸수=0, RECEIVED_COUNT=0, 누적=0, 최솟값=100000, 최댓값=0;
@@ -97,7 +97,7 @@ public final class córas_uirlis {
             int 처리값=clár.응답보내기(ADDRESS,ord_VALUE);
             if(처리값<0){ERREÁID(처리값);break;}보낸수++;
             int Rith_2=clár.밀리초();
-            while(clár.응답읽기(0)==-11 && clár.밀리초()-Rith_2<제한)if(!기다림(1)){계속=false;break;}
+            while(clár.응답읽기(0)==-11 && clár.밀리초()-Rith_2<Teorainn)if(!기다림(1)){계속=false;break;}
             if(!계속)break;
             if(clár.응답읽기(0)==0){
                 int TIME_VALUE=clár.응답읽기(1);RECEIVED_COUNT++;누적+=TIME_VALUE;if(TIME_VALUE<최솟값)최솟값=TIME_VALUE;if(TIME_VALUE>최댓값)최댓값=TIME_VALUE;
@@ -153,7 +153,7 @@ public final class córas_uirlis {
     }
     static void seó_cabhair() {
         단말.Scríobh("--- Network / system commands ---\n");
-        for(int INDEX=0;INDEX<12;INDEX++){단말.Scríobh(표준말(INDEX));단말.Scríobh(" / ");단말.Scríobh(관리명령.Word_SMS(INDEX));단말.Scríobh(" : ");단말.Scríobh(관리명령.설명(INDEX));단말.문자(10);}
+        for(int INDEX=0;INDEX<12;INDEX++){단말.Scríobh(표준말(INDEX));단말.Scríobh(" / ");단말.Scríobh(관리명령.Word_SMS(INDEX));단말.Scríobh(" : ");단말.Scríobh(관리명령.Tuairisc(INDEX));단말.문자(10);}
         단말.Scríobh("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.Scríobh("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.Scríobh("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

@@ -7,7 +7,7 @@ import Malaysia.JMysOS.작업.Penjadual;
 import Malaysia.JMysOS.sistem_fail.실행파일적재기;
 import Malaysia.JMysOS.sistem_fail.sistem_fail;
 import Malaysia.JMysOS.sistem_fail.fail_info;
-import Malaysia.JMysOS.kernel.하드웨어;
+import Malaysia.JMysOS.kernel.perkakasan;
 import Malaysia.JMysOS.입력.입력관리자;
 import Malaysia.JMysOS.입력.입력사건;
 
@@ -22,10 +22,10 @@ public final class panggilan_sistem {
     private final halaman_pengurus 쪽관리;
     private final Penjadual Penjadual;
     private final 실행파일적재기 적재기 = new 실행파일적재기();
-    private final 하드웨어 peranti_VALUE;
+    private final perkakasan peranti_VALUE;
     private final 입력관리자 입력관리;
 
-    public panggilan_sistem(sistem_fail sistem_fail, halaman_pengurus 쪽관리, Penjadual Penjadual, 하드웨어 peranti_VALUE, 입력관리자 입력관리) {
+    public panggilan_sistem(sistem_fail sistem_fail, halaman_pengurus 쪽관리, Penjadual Penjadual, perkakasan peranti_VALUE, 입력관리자 입력관리) {
         this.sistem_fail = sistem_fail;
         this.쪽관리 = 쪽관리;
         this.Penjadual = Penjadual;
@@ -54,7 +54,7 @@ public final class panggilan_sistem {
                 return 0;
             }
             입력사건 Peristiwa = 입력관리.Seterusnya_acara();
-            if (Peristiwa == null || Peristiwa.jenis_peristiwa() != 입력사건.종류.Kunci_bawah) {
+            if (Peristiwa == null || Peristiwa.jenis_peristiwa() != 입력사건.jenis.Kunci_bawah) {
                 return -11;
             }
             받을곳[0] = (byte) Peristiwa.첫째값();
@@ -78,8 +78,8 @@ public final class panggilan_sistem {
         return 현재과정.파일서술자().Tutup(서술자);
     }
 
-    public int alih_jawatan(Proses_VALUE 현재과정, int 서술자, int 거리, int projek_akar) {
-        return 현재과정.파일서술자().alih_jawatan(서술자, 거리, projek_akar);
+    public int alih_jawatan(Proses_VALUE 현재과정, int 서술자, int jarak, int projek_akar) {
+        return 현재과정.파일서술자().alih_jawatan(서술자, jarak, projek_akar);
     }
 
     public int 서술자복제(Proses_VALUE 현재과정, int 서술자) {
@@ -233,7 +233,7 @@ public final class panggilan_sistem {
                 }
             }
             for (int INDEX = 0; INDEX < seksyen_VALUE.Saiz(); INDEX++) {
-                byte VALUE = seksyen_VALUE.종류() == 8 ? 0 : fail_boleh_laku[seksyen_VALUE.fail_jawatan() + INDEX];
+                byte VALUE = seksyen_VALUE.jenis() == 8 ? 0 : fail_boleh_laku[seksyen_VALUE.fail_jawatan() + INDEX];
                 쪽관리.tulis_bait_VALUE(현재과정.e_mel_SPACE(), seksyen_VALUE.e_mel() + INDEX, VALUE);
             }
         }

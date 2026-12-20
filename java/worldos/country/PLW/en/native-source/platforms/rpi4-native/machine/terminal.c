@@ -251,3 +251,11 @@ machineWord boardTerminal(machineWord action){
     if(action==3){redraw();return 0;}terminalEntry=&windowsList[output];if(!terminalEntry->isLiving)return 0;
     if(action==4)clearContents();if(action==5||action==6){unsigned previousItem=buttons;terminalPointer(action==5?8:16,0,0);buttons=previousItem;}return 1;
 }
+
+extern __typeof__(boardTerminal) board_terminal __attribute__((alias("boardTerminal")));
+extern __typeof__(terminalByte) terminal_byte __attribute__((alias("terminalByte")));
+extern __typeof__(terminalGlyph) terminal_glyph __attribute__((alias("terminalGlyph")));
+extern __typeof__(terminalHotkey) terminal_hotkey __attribute__((alias("terminalHotkey")));
+extern __typeof__(terminalInputMode) terminal_input_mode __attribute__((alias("terminalInputMode")));
+extern __typeof__(terminalPending) terminal_pending __attribute__((alias("terminalPending")));
+extern __typeof__(terminalPointer) terminal_pointer __attribute__((alias("terminalPointer")));

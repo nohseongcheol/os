@@ -9,6 +9,6 @@ if __name__ == '__main__':
     inkqubo_idrowa_yosetyenziso.run_module('한글입력시험', run_name='__main__', alter_sys=True)
 else:
     구현 = 가져오기.import_module('한글입력시험')
-    대응 = {'expected': '예상결과', 'Keyboard': 'ikhibhodi', 'press': '글쇠누르기', 'self': '자신', 'test_modes_repeat_and_commit': 'test_전환반복확정', 'keys': '누름열', 'test_paste_and_unicode': 'test_붙이기유니코드', 'data': 'iingcombolo', 'key': '누름값', 'send': 'thumela', 'test_words': 'test_낱말', 'InputTests': '한글입력시험', 'test_backspace': 'test_앞글자지우기', 'symbol': 'isimboli_ixabiso', 'char': 'ikharakhtha_iingcombolo', 'type': 'uhlobo_udidi'}
+    대응 = {'expected': '예상결과', 'Keyboard': 'ikhibhodi', 'press': '글쇠누르기', 'self': '자신', 'test_modes_repeat_and_commit': 'test_전환반복확정', 'keys': '누름열', 'test_paste_and_unicode': 'test_붙이기유니코드', 'data': 'iingcombolo', 'key': '누름값', 'send': 'thumela', 'test_words': 'test_ilizwi', 'InputTests': '한글입력시험', 'test_backspace': 'test_앞글자지우기', 'symbol': 'isimboli_ixabiso', 'char': 'ikharakhtha_iingcombolo', 'type': 'uhlobo_udidi'}
     for 이전, 현재 in 대응.items():
         if hasattr(구현, 현재): globals()[이전] = getattr(구현, 현재)

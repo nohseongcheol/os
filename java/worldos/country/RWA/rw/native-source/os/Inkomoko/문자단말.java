@@ -1,8 +1,8 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** COM1 직렬 출력과 VGA 80x25 문자 화면. 한글은 직렬 단말에 UTF-8로 출력한다. */
+/** COM1 직렬 출력과 VGA 80x25 문자 Ikirahuri. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class 문자단말 {
     static int umwanya_icyinjizwa = 0;
-    static int 색 = 7;
+    static int ibara = 7;
 
     static void Gutegura() {
         igendanwa_agaciro.입출력바이트쓰기(0x3f9, 0);
@@ -24,7 +24,7 @@ public final class 문자단말 {
     static void 지우기() {
         for (int umugerekashakiro = 0; umugerekashakiro < 2000; umugerekashakiro++) {
             igendanwa_agaciro.kwandika_ububiko(0xb8000 + umugerekashakiro * 2, 32);
-            igendanwa_agaciro.kwandika_ububiko(0xb8001 + umugerekashakiro * 2, 색);
+            igendanwa_agaciro.kwandika_ububiko(0xb8001 + umugerekashakiro * 2, ibara);
         }
         umwanya_icyinjizwa = 0;
         inyoboranyandika_agaciro();
@@ -48,7 +48,7 @@ public final class 문자단말 {
             }
         } else {
             igendanwa_agaciro.kwandika_ububiko(0xb8000 + umwanya_icyinjizwa * 2, agaciro < 128 ? agaciro : '?');
-            igendanwa_agaciro.kwandika_ububiko(0xb8001 + umwanya_icyinjizwa * 2, 색);
+            igendanwa_agaciro.kwandika_ububiko(0xb8001 + umwanya_icyinjizwa * 2, ibara);
             umwanya_icyinjizwa++;
         }
         if (umwanya_icyinjizwa >= 2000) {
@@ -56,7 +56,7 @@ public final class 문자단말 {
                 igendanwa_agaciro.kwandika_ububiko(0xb8000 + umugerekashakiro, igendanwa_agaciro.기억읽기(0xb80a0 + umugerekashakiro));
             for (int umugerekashakiro = 1920; umugerekashakiro < 2000; umugerekashakiro++) {
                 igendanwa_agaciro.kwandika_ububiko(0xb8000 + umugerekashakiro * 2, 32);
-                igendanwa_agaciro.kwandika_ububiko(0xb8001 + umugerekashakiro * 2, 색);
+                igendanwa_agaciro.kwandika_ububiko(0xb8001 + umugerekashakiro * 2, ibara);
             }
             umwanya_icyinjizwa = 1920;
         }

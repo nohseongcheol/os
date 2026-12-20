@@ -19,9 +19,9 @@ class 실행오류(RuntimeError):
 
 
 def ປະ_ຕິ_ບັດ_ເຊລ_ຄໍາສັ່ງ(인수):
-    환경 = dict(os.environ, LC_ALL='C')
+    ສະພາບແວດລ້ອມ = dict(os.environ, LC_ALL='C')
     ມາດຕະການ = subprocess.run([str(ຄ່າ) for ຄ່າ in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+                         env=ສະພາບແວດລ້ອມ, timeout=180)
     ເນື້ອໃນ_ຄ່າ_cb0f2404 = ມາດຕະການ.stdout.decode('utf-8', 'replace')
     if ມາດຕະການ.returncode:
         raise 실행오류('ຄໍາສັ່ງ_1f12b8e2 ຫຼົ້ມເຫຼວ_ຄ່າ: ' + ' '.join(str(ຄ່າ) for ຄ່າ in 인수) + '\n' + ເນື້ອໃນ_ຄ່າ_cb0f2404[-10000:])

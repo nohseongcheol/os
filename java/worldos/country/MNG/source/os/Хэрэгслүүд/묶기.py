@@ -11,7 +11,7 @@ def 묶기():
     задлан_ялгал_хийх_утга.add_argument('files', nargs='+', help='Нэр=ELF경로')
     인자 = задлан_ялгал_хийх_утга.parse_args()
     if len(인자.files) > 32:
-        задлан_ялгал_хийх_утга.error('програм_f5044b9b 최대 32개')
+        задлан_ялгал_хийх_утга.error('програм_f5044b9b Хамгийн_их 32개')
     항목들 = []
     이름들 = set()
     for оролт_утга in 인자.files:
@@ -23,13 +23,13 @@ def 묶기():
         if len(өгөгдөл) > 2 * 1024 * 1024:
             задлан_ялгал_хийх_утга.error('Гүйцэтгэх_команд 파일이 너무 큼')
         항목들.append((Нэр.encode(), өгөгдөл))
-    결과 = bytearray(8 + 24 * len(항목들))
-    struct.pack_into('<II', 결과, 0, 0x50414b4a, len(항목들))
+    дүн = bytearray(8 + 24 * len(항목들))
+    struct.pack_into('<II', дүн, 0, 0x50414b4a, len(항목들))
     for индекс, (Нэр, өгөгдөл) in enumerate(항목들):
-        결과.extend(bytes((-len(결과)) % 16))
-        struct.pack_into('<16sII', 결과, 8 + индекс * 24, Нэр, len(결과), len(өгөгдөл))
-        결과.extend(өгөгдөл)
-    Path(인자.o).write_bytes(결과)
+        дүн.extend(bytes((-len(дүн)) % 16))
+        struct.pack_into('<16sII', дүн, 8 + индекс * 24, Нэр, len(дүн), len(өгөгдөл))
+        дүн.extend(өгөгдөл)
+    Path(인자.o).write_bytes(дүн)
 
 if __name__ == '__main__':
     묶기()

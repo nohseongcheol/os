@@ -7,7 +7,7 @@ public final class 명령해석기 {
     static boolean 앞줄;
     static void 원바이트(int VALUE) { yozuv_taxtasi.직렬쓰기(VALUE); }
     static int 줄읽기() { return satr_Muharrir.Oʻqish(); }
-    static boolean 나누기(int Hajmi) {
+    static boolean boʻluv(int Hajmi) {
         int Holati = 0, 끝 = 0; token_COUNT = 0;
         while (Holati < Hajmi) {
             while (Holati < Hajmi && (satr[Holati] == 32 || satr[Holati] == 9)) Holati++;
@@ -61,14 +61,14 @@ public final class 명령해석기 {
         int o_lchov = yo_l(1); if (o_lchov < 0) { Xato(o_lchov); return; }
         tahrirlamoq_nom_uzunlik = uzunlik_VALUE[1];
         for (int Loop_INDEX = 0; Loop_INDEX < tahrirlamoq_nom_uzunlik; Loop_INDEX++) tahrirlamoq_nom[Loop_INDEX] = token_VALUE[시작점[1] + Loop_INDEX];
-        단말.Yozish("EDIT: Fayl 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
+        단말.Yozish("EDIT: Fayl 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(Maksimum 16384바이트)\n");
         int Hajmi = 0;
         while (true) {
-            단말.Yozish("edit> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Yozish("EDIT CANCELLED\n"); return; }
-            if (입력 == 1 && satr[0] == '.') break;
-            if (입력 + 1 > 편집내용.length - Hajmi) { 단말.Yozish("EDIT CANCELLED: file too large\n"); return; }
-            for (int Loop_INDEX = 0; Loop_INDEX < 입력; Loop_INDEX++) 편집내용[Hajmi++] = satr[Loop_INDEX];
+            단말.Yozish("edit> "); int Kiritish = 줄읽기();
+            if (Kiritish < 0) { 단말.Yozish("EDIT CANCELLED\n"); return; }
+            if (Kiritish == 1 && satr[0] == '.') break;
+            if (Kiritish + 1 > 편집내용.length - Hajmi) { 단말.Yozish("EDIT CANCELLED: file too large\n"); return; }
+            for (int Loop_INDEX = 0; Loop_INDEX < Kiritish; Loop_INDEX++) 편집내용[Hajmi++] = satr[Loop_INDEX];
             편집내용[Hajmi++] = 10;
         }
         Xotira_Fayllar.yo_l_Start(tahrirlamoq_nom_uzunlik);
@@ -103,11 +103,11 @@ public final class 명령해석기 {
         단말.Yozish("LOAD: 두 자리씩 십육진수를 입력하세요. .은 보존, Ctrl-C는 취소합니다\n");
         int Hajmi = 0;
         while (true) {
-            단말.Yozish("hex> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Yozish("LOAD CANCELLED\n"); return; }
-            if (입력 == 1 && satr[0] == '.') break;
+            단말.Yozish("hex> "); int Kiritish = 줄읽기();
+            if (Kiritish < 0) { 단말.Yozish("LOAD CANCELLED\n"); return; }
+            if (Kiritish == 1 && satr[0] == '.') break;
             int old_kamera_VALUE = -1;
-            for (int Loop_INDEX = 0; Loop_INDEX < 입력; Loop_INDEX++) {
+            for (int Loop_INDEX = 0; Loop_INDEX < Kiritish; Loop_INDEX++) {
                 if (satr[Loop_INDEX] == 32 || satr[Loop_INDEX] == 9) continue;
                 int VALUE = o_n_oltilik_VALUE(satr[Loop_INDEX]);
                 if (VALUE < 0 || Hajmi >= 편집내용.length) { 단말.Yozish("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.Yozish("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.Yozish("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.Yozish("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.Yozish("모서리 + 왼쪽 버튼 tortib_o_tkazmoq_VALUE: Terminal Hajmi o_zgartirmoq_VALUE; terminal size: ustun_VALUE/ROW_VALUE\n");
+        단말.Yozish("모서리 + soʻl 버튼 tortib_o_tkazmoq_VALUE: Terminal Hajmi o_zgartirmoq_VALUE; terminal size: ustun_VALUE/ROW_VALUE\n");
         단말.Yozish("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.Yozish("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.Yozish("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -252,10 +252,10 @@ public final class 명령해석기 {
         if (token_COUNT == 0) return;
         if (tizim_vosita.bajarmoq_buyruq()) return;
         if (같음(0,"sshd") || 같음(0,"xavfsiz_qobiq") || 같음(0,"vncd") || 같음(0,"masofaviy_ekran")) {
-            int 종류=같음(0,"vncd")||같음(0,"masofaviy_ekran")?1:0;
+            int jins=같음(0,"vncd")||같음(0,"masofaviy_ekran")?1:0;
             int Amal=같음(1,"start")||같음(1,"Bajarish")?1:같음(1,"stop")||같음(1,"Toʻxtatish")?0:2;
-            int holat_VALUE_e10195a1=yozuv_taxtasi.soyalashtirish(종류,Amal);
-            if(holat_VALUE_e10195a1<0)Xato(holat_VALUE_e10195a1);else 단말.Yozish(yozuv_taxtasi.soyalashtirish(종류,2)>0?"RUNNING\n":"STOPPED\n");return;
+            int holat_VALUE_e10195a1=yozuv_taxtasi.soyalashtirish(jins,Amal);
+            if(holat_VALUE_e10195a1<0)Xato(holat_VALUE_e10195a1);else 단말.Yozish(yozuv_taxtasi.soyalashtirish(jins,2)>0?"RUNNING\n":"STOPPED\n");return;
         }
         if (같음(0, "help") || 같음(0, "h")) { if (같음(1, "ko") || 같음(1, "input")) 한글도움말(); else ko_rsatmoq_yordam(); }
         else if (같음(0, "info") || 같음(0, "i")) o_zak.msinfo32_exe();
@@ -287,7 +287,7 @@ public final class 명령해석기 {
         else if (같음(0, "false")) o_lchov = 1;
         else if (같음(0, "history")) satr_Muharrir.ko_rsatmoq_LOG();
         else if (같음(0, "exit")) {
-            if (qobiq_sintaksis.깊이 > 0) { o_lchov = token_COUNT == 1 ? qobiq_sintaksis.holat_VALUE_e10195a1 : qobiq_Vositalar.raqam_VALUE(1); if (o_lchov < 0 || o_lchov > 255) o_lchov = 2; qobiq_sintaksis.ssenariy_to_xtatmoq = true; }
+            if (qobiq_sintaksis.Chuqurligi > 0) { o_lchov = token_COUNT == 1 ? qobiq_sintaksis.holat_VALUE_e10195a1 : qobiq_Vositalar.raqam_VALUE(1); if (o_lchov < 0 || o_lchov > 255) o_lchov = 2; qobiq_sintaksis.ssenariy_to_xtatmoq = true; }
             else if (yozuv_taxtasi.Terminal(2) != 0) Terminal(true);
             else 단말.Yozish("Use Ctrl+A then X to stop QEMU.\n");
         }
@@ -332,7 +332,7 @@ public final class 명령해석기 {
         else if (같음(0, "samples")) { to_plam.Tayyorlamoq(); 단말.Yozish("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
             int Til = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (token_COUNT != 2 || Til < 0) 단말.Yozish("example java|c|python: 출력, Fayl, 네트워크, 그래픽, Java Swing oyna 예제\n");
+            if (token_COUNT != 2 || Til < 0) 단말.Yozish("example java|c|python: 출력, Fayl, 네트워크, 그래픽, Java Swing oyna misol\n");
             else { int 처리값 = 예제꾸러미.o_rnatish_VALUE(Til); if (처리값 < 0) { Xato(처리값); if (처리값 == -28) 단말.Yozish("RAM full: remove unused files, then retry example\n"); } else 단말.Yozish("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {

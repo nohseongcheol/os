@@ -37,10 +37,10 @@ public final class 문자 {
         for (int Loop_INDEX = 0; Loop_INDEX < bajt_VALUE.length;) {
             int kôd_znaka = bajt_VALUE[Loop_INDEX++] & 255, 수 = kôd_znaka < 128 ? 0 : kôd_znaka >= 194 && kôd_znaka < 224 ? 1 : kôd_znaka >= 224 && kôd_znaka < 240 ? 2 : kôd_znaka >= 240 && kôd_znaka <= 244 ? 3 : -1;
             if (수 < 0 || bajt_VALUE.length - Loop_INDEX < 수) throw new nevažeće_argument_izuzetak("잘못된 UTF-8");
-            int 최소 = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
+            int Minimum = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
             if (수 > 0) kôd_znaka &= (1 << (6 - 수)) - 1;
             for (int unutrašnje_spajanje_položaj = 0; unutrašnje_spajanje_položaj < 수; unutrašnje_spajanje_položaj++) { int ZAD_VALUE = bajt_VALUE[Loop_INDEX++] & 255; if ((ZAD_VALUE & 192) != 128) throw new nevažeće_argument_izuzetak("잘못된 UTF-8"); kôd_znaka = kôd_znaka << 6 | ZAD_VALUE & 63; }
-            if (kôd_znaka < 최소 || kôd_znaka > 0x10ffff || kôd_znaka >= 0xd800 && kôd_znaka <= 0xdfff) throw new nevažeće_argument_izuzetak("잘못된 UTF-8");
+            if (kôd_znaka < Minimum || kôd_znaka > 0x10ffff || kôd_znaka >= 0xd800 && kôd_znaka <= 0xdfff) throw new nevažeće_argument_izuzetak("잘못된 UTF-8");
             if (kôd_znaka < 65536) mjera.append((char)kôd_znaka);
             else { kôd_znaka -= 65536; mjera.append((char)(0xd800 | kôd_znaka >> 10)); mjera.append((char)(0xdc00 | kôd_znaka & 1023)); }
         }

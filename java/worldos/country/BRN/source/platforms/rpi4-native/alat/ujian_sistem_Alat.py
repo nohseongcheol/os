@@ -19,13 +19,13 @@ import time
 
 
 def Jalan():
-    penghurai_48ee4b1b=argparse.ArgumentParser();penghurai_48ee4b1b.add_argument('--edition',type=Path);penghurai_48ee4b1b.add_argument('--output',type=Path);penghurai_48ee4b1b.add_argument('--poweroff-only',action='store_true');인수=penghurai_48ee4b1b.parse_args()
+    penghurai_48ee4b1b=argparse.ArgumentParser();penghurai_48ee4b1b.add_argument('--edition',type=Path);penghurai_48ee4b1b.add_argument('--output',type=Path);penghurai_48ee4b1b.add_argument('--poweroff-only',action='store_true');Argumen=penghurai_48ee4b1b.parse_args()
     projek_akar=Path(__file__).resolve().parents[1];Tetapan={};nama_jadual={}
-    if 인수.edition:
-        나라=인수.edition.resolve();Tetapan=json.loads((나라/'native.json').read_text());nama_jadual=Tetapan['identifiers'];projek_akar=나라/Tetapan['source']/Tetapan['native']
+    if Argumen.edition:
+        desa=Argumen.edition.resolve();Tetapan=json.loads((desa/'native.json').read_text());nama_jadual=Tetapan['identifiers'];projek_akar=desa/Tetapan['source']/Tetapan['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        hos=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(desa/'native-edition.py'),'check'])
+        hos=desa/'host/qemu'
         if hos.is_file():os.environ['QEMU_AARCH64']=str(hos)
     alat=projek_akar/Path(Tetapan.get('runner','alat/laksanakan_perintah.py')).parent
     sys.path.insert(0,str(alat))
@@ -43,7 +43,7 @@ def Jalan():
                '10.0.2.2':ipSettings['GATEWAY'],'255.255.255.0':ipSettings['NETMASK']}
     def ipTestText(text):
         return re.sub(r'10\.0\.2\.(?:254|15|20|21|0|2)(?![0-9])|255\.255\.255\.0',lambda match:ipTestMap[match.group()],text)
-    출력=인수.output or projek_akar/'build/verification/system-tools';출력.mkdir(parents=True,exist_ok=True)
+    output=Argumen.output or projek_akar/'build/verification/system-tools';output.mkdir(parents=True,exist_ok=True)
     lapor_VALUE={'passed':False,'country':Tetapan.get('country','jkoros'),'linux_loaded':False,'kernel_sha256':hashlib.sha256((projek_akar/'build/kernel8.img').read_bytes()).hexdigest(),'checks':[]}
     LOG_baris=bytearray();jujukan_VALUE=[0]
     with tempfile.TemporaryDirectory(prefix='native-system-') as 임시:
@@ -77,7 +77,7 @@ def Jalan():
                 return balas
             try:
                 받기(b'jkoros-native> ')
-                if not 인수.poweroff_only:
+                if not Argumen.poweroff_only:
                     bantu_VALUE=tentu_sahkan('help system','ipconfig','ping','ps','top','df','poweroff')
                     for 별칭 in alias_VALUE.values():assert 별칭 in bantu_VALUE,(별칭,bantu_VALUE)
                     tentu_sahkan(alias_VALUE['help']+' system','Network / system')
@@ -123,7 +123,7 @@ def Jalan():
                 with socket.socket(socket.AF_UNIX) as kawalan_VALUE:
                     kawalan_VALUE.settimeout(15);kawalan_VALUE.connect(str(kawalan_laluan));strim_VALUE=kawalan_VALUE.makefile('rwb');json.loads(strim_VALUE.readline());strim_VALUE.write(b'{"execute":"qmp_capabilities"}\n');strim_VALUE.flush()
                     while 'return' not in json.loads(strim_VALUE.readline()):pass
-                    e_mel_9aee63bd((('poweroff' if 인수.poweroff_only else alias_VALUE['poweroff'])+'\n').encode())
+                    e_mel_9aee63bd((('poweroff' if Argumen.poweroff_only else alias_VALUE['poweroff'])+'\n').encode())
                     while True:
                         Peristiwa=json.loads(strim_VALUE.readline())
                         if Peristiwa.get('event')=='SHUTDOWN':break
@@ -131,13 +131,13 @@ def Jalan():
                     assert Proses_VALUE.wait(timeout=15)==0
                     lapor_VALUE['shutdown']=Peristiwa;lapor_VALUE['checks'].append('guest poweroff causes QEMU SHUTDOWN and clean process exit')
                 lapor_VALUE['network_trace']=penghubung_VALUE.jejak_LOG
-                assert 인수.poweroff_only or any(pemasukan_VALUE['protocol']==1 and pemasukan_VALUE['direction']=='from_guest' for pemasukan_VALUE in penghubung_VALUE.jejak_LOG)
+                assert Argumen.poweroff_only or any(pemasukan_VALUE['protocol']==1 and pemasukan_VALUE['direction']=='from_guest' for pemasukan_VALUE in penghubung_VALUE.jejak_LOG)
                 lapor_VALUE['passed']=True
             finally:
                 if Proses_VALUE.poll() is None:os.killpg(Proses_VALUE.pid,signal.SIGTERM)
                 try:Proses_VALUE.wait(timeout=10)
                 except subprocess.TimeoutExpired:Proses_VALUE.kill();Proses_VALUE.wait()
-                pilih_item.close();(출력/'serial.log').write_bytes(LOG_baris);(출력/'report.json').write_text(json.dumps(lapor_VALUE,ensure_ascii=False,indent=2)+'\n')
+                pilih_item.close();(output/'serial.log').write_bytes(LOG_baris);(output/'report.json').write_text(json.dumps(lapor_VALUE,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({Kunci_VALUE:VALUE for Kunci_VALUE,VALUE in lapor_VALUE.items() if Kunci_VALUE!='network_trace'},ensure_ascii=False),flush=True)
 
 

@@ -69,8 +69,8 @@ def ኣኺድ():
     ሃርድዌር_ምዝጉብ = json.loads((መኽዘን_መገዲ/'micropython-bisect==3.3.3.json').read_text())
     assert ሃርድዌር_ምዝጉብ['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for ሽም, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
-            ('jkoros-space', {'space%d.py' % 수: 'ዋጋ=1\n' for 수 in range(4)}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import ምድማር\n', '검증꾸러미/계산.py': 'def ምድማር(가,나):\n return 가+나\n'}),
+            ('jkoros-space', {'space%d.py' % ቁጽሪ: 'ዋጋ=1\n' for ቁጽሪ in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         ሓበሬታ = 시험휠(ሽም, 파일들)
         (መኽዘን_መገዲ/(ሽም+'==1.0.archive')).write_bytes(ሓበሬታ)
@@ -113,17 +113,17 @@ def ኣኺድ():
     try:
         기다리기()
         ተግብር_ትእዛዝ('pip --help', 'MicroPython ምንጪ_ገረብ 설치기')
-        ስቐል_ፋይላት('오류시험.py', (기준/'시험/파이썬/한국어오류시험.py').read_bytes())
+        ስቐል_ፋይላት('오류시험.py', (기준/'시험/Python/한국어오류시험.py').read_bytes())
         ተግብር_ትእዛዝ('python 오류시험.py', 'ትግርኛ ፋይል 예외 ኣረጋግጽ')
         ተግብር_ትእዛዝ('pip install micropython-bisect==3.3.3 --port '+str(접속번호), 'ጸዓን_ዋጋ 완료: micropython-bisect 3.3.3')
         ተግብር_ትእዛዝ('python -c \'from bisect import insort as 순서대로넣기; ዋጋ=[1,5]; 순서대로넣기(ዋጋ,3); print(ዋጋ)\'', '[1, 3, 5]')
         ተግብር_ትእዛዝ('python -m pip list', 'micropython-bisect 3.3.3')
         ተግብር_ትእዛዝ('pip install micropython-bisect==3.3.3 --port '+str(접속번호), '이미 설치됨:')
         ተግብር_ትእዛዝ('pip install jkoros-fixture==1.0 --port '+str(접속번호), 'ጸዓን_ዋጋ 완료: jkoros-fixture')
-        ተግብር_ትእዛዝ('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        ተግብር_ትእዛዝ('python -c \'from 검증꾸러미 import ምድማር; print(ምድማር(20,22))\'', '\n42\n')
         ተግብር_ትእዛዝ('pip install jkoros-syntax==1.0 --port '+str(접속번호), 'ጥማር ጌጋ:', 1)
         ተግብር_ትእዛዝ('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 ጌጋ 보존")\'', '구문 ጌጋ 보존')
-        ስቐል_ፋይላት('공간시험.py', (기준/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        ስቐል_ፋይላት('공간시험.py', (기준/'시험/Python/꾸러미공간시험.py').read_bytes())
         ተግብር_ትእዛዝ('python 공간시험.py '+str(접속번호), 'ጥማር 공간 부족 되돌림 ኣረጋግጽ')
         ተግብር_ትእዛዝ('pip uninstall jkoros-fixture', 'ኣልግስ_ምእታው 완료: jkoros-fixture')
         ተግብር_ትእዛዝ('pip uninstall micropython-bisect', 'ኣልግስ_ምእታው 완료: micropython-bisect')

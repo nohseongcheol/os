@@ -148,7 +148,7 @@ static int 물리준비(void) {
 static void Gutegura_gukora_mu_matsinda(unsigned Imbuganyuma_agaciro) {
     /* Default queue layout from FreeBSD gen_init_{rx,tx}ring. */
     unsigned gukora_mu_matsinda_agaciro = Imbuganyuma_agaciro + 0xc00 + GENET_DMA_RING_SIZE * 고리번호;
-    for (unsigned 위치 = 0; 위치 <= 0x30; 위치 += 4) 유선저장기(gukora_mu_matsinda_agaciro + 위치) = 0;
+    for (unsigned umwanya = 0; umwanya <= 0x30; umwanya += 4) 유선저장기(gukora_mu_matsinda_agaciro + umwanya) = 0;
     유선저장기(gukora_mu_matsinda_agaciro + 0x10) = (고리개수 << 16) | ububiko_gateganyo_ingano;
     유선저장기(gukora_mu_matsinda_agaciro + 0x1c) = 고리개수 * GENET_DMA_DESC_SIZE / 4 - 1;
     if (Imbuganyuma_agaciro == GENET_RX_BASE) 유선저장기(gukora_mu_matsinda_agaciro + 0x28) = (5 << 16) | (고리개수 >> 4);
@@ -191,8 +191,8 @@ int 유선장치있음(void) {
 err_t Gutegura_y_umugozi_Urusobemiyoboro(struct netif *igendanwa_agaciro) {
     unsigned char aderesi[6];
     if (!유선장치있음() || !보드기계주소(aderesi) || (aderesi[0] & 1)) return ERR_IF;
-    unsigned 합 = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) 합 |= aderesi[순번];
-    if (!합) return ERR_IF;
+    unsigned Igiteranyo = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) Igiteranyo |= aderesi[순번];
+    if (!Igiteranyo) return ERR_IF;
     memset(&y_umugozi_agaciro, 0, sizeof(y_umugozi_agaciro));
     유선저장기(GENET_INTRL2_CPU_SET_MASK) = UINT32_MAX;
     유선저장기(GENET_RX_DMA_CTRL) = 유선저장기(GENET_TX_DMA_CTRL) = 0;

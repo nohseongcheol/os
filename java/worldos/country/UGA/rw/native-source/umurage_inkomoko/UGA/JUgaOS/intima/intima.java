@@ -3,7 +3,7 @@ package UGA.JUgaOS.intima;
 
 import UGA.JUgaOS.기억공간.ububiko_Umugenzuzi;
 import UGA.JUgaOS.기억공간.paji_Umugenzuzi;
-import UGA.JUgaOS.입력.입력관리자;
+import UGA.JUgaOS.Iyinjiza.입력관리자;
 import UGA.JUgaOS.작업.Inzira_agaciro;
 import UGA.JUgaOS.작업.배정기;
 import UGA.JUgaOS.체계호출.체계호출;

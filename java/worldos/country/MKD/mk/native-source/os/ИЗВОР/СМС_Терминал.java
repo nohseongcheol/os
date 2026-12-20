@@ -1,8 +1,8 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** COM1 직렬 출력과 VGA 80x25 문자 화면. 한글은 직렬 단말에 UTF-8로 출력한다. */
+/** COM1 직렬 출력과 VGA 80x25 문자 екра́н. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class СМС_Терминал {
     static int отвор_внес = 0;
-    static int 색 = 7;
+    static int боја = 7;
 
     static void Подготви() {
         уред_VALUE.입출력바이트쓰기(0x3f9, 0);
@@ -24,7 +24,7 @@ public final class СМС_Терминал {
     static void избриши_внес() {
         for (int INDEX = 0; INDEX < 2000; INDEX++) {
             уред_VALUE.запиши_Меморија(0xb8000 + INDEX * 2, 32);
-            уред_VALUE.запиши_Меморија(0xb8001 + INDEX * 2, 색);
+            уред_VALUE.запиши_Меморија(0xb8001 + INDEX * 2, боја);
         }
         отвор_внес = 0;
         покажувач_VALUE();
@@ -48,7 +48,7 @@ public final class СМС_Терминал {
             }
         } else {
             уред_VALUE.запиши_Меморија(0xb8000 + отвор_внес * 2, VALUE < 128 ? VALUE : '?');
-            уред_VALUE.запиши_Меморија(0xb8001 + отвор_внес * 2, 색);
+            уред_VALUE.запиши_Меморија(0xb8001 + отвор_внес * 2, боја);
             отвор_внес++;
         }
         if (отвор_внес >= 2000) {
@@ -56,7 +56,7 @@ public final class СМС_Терминал {
                 уред_VALUE.запиши_Меморија(0xb8000 + INDEX, уред_VALUE.기억읽기(0xb80a0 + INDEX));
             for (int INDEX = 1920; INDEX < 2000; INDEX++) {
                 уред_VALUE.запиши_Меморија(0xb8000 + INDEX * 2, 32);
-                уред_VALUE.запиши_Меморија(0xb8001 + INDEX * 2, 색);
+                уред_VALUE.запиши_Меморија(0xb8001 + INDEX * 2, боја);
             }
             отвор_внес = 1920;
         }

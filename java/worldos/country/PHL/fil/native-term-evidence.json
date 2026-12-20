@@ -51,5 +51,83 @@
     "etymology_review": "pending",
     "whole_roles": 1507,
     "pending_roles": 2149
+  },
+  "residual_names": {
+    "global_roles": {
+      "밀리초": "milisegundo",
+      "초": "segundo",
+      "나누기": "divide",
+      "더하기": "plus",
+      "둘": "dalawá",
+      "빼기": "minus",
+      "하나": "isá",
+      "자바": "Java"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "글쇠판": [
+      "keyboard",
+      "cldr/keyboard"
+    ],
+    "나누기": [
+      "divide",
+      "cldr/annotation-➗"
+    ],
+    "더하기": [
+      "plus",
+      "cldr/annotation-➕"
+    ],
+    "둘": [
+      "dalawá",
+      "cldr/rbnf-spellout-cardinal-2"
+    ],
+    "밀리초": [
+      "milisegundo",
+      "cldr/duration-millisecond"
+    ],
+    "빼기": [
+      "minus",
+      "cldr/annotation-➖"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "초": [
+      "segundo",
+      "cldr/duration-second"
+    ],
+    "하나": [
+      "isá",
+      "cldr/rbnf-spellout-cardinal-1"
+    ]
+  },
+  "dictionary_sources": {
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    }
   }
 }

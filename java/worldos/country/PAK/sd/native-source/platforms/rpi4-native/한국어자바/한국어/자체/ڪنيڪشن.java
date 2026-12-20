@@ -11,12 +11,12 @@ public final class ڪنيڪشن {
         } catch (java.io.IOException نقص) { throw 예외변환.입출력(نقص); }
         catch (RuntimeException نقص) { throw 예외변환.تعميل_ڪرڻ_حڪم(نقص); }
     }
-    public 입력흐름 입력() throws 입출력예외 {
+    public 입력흐름 اِن_پُٽ() throws 입출력예외 {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException نقص) { throw 예외변환.입출력(نقص); }
         catch (RuntimeException نقص) { throw 예외변환.تعميل_ڪرڻ_حڪم(نقص); }
     }
-    public 출력흐름 출력() throws 입출력예외 {
+    public 출력흐름 آئوٽ_پٽ() throws 입출력예외 {
         try { return new 출력흐름(표준연결.getOutputStream());
         } catch (java.io.IOException نقص) { throw 예외변환.입출력(نقص); }
         catch (RuntimeException نقص) { throw 예외변환.تعميل_ڪرڻ_حڪم(نقص); }

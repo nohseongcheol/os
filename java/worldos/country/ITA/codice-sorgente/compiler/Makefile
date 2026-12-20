@@ -1,9 +1,9 @@
 PYTHON ?= python3
 .PHONY: all test openjdk-build-local openjdk-test-local
-all: build/계산
+all: build/Calcolo
 
-build/계산: 미리번역.sh $(wildcard 자바도구/*) CLR_Supporto.s 리눅스시작.s 예제/계산.java
-	sh 미리번역.sh --target linux --entry 계산.avvia -o $@ 예제/계산.java
+build/Calcolo: compilaInAnticipo.sh $(wildcard StrumentiJava/*) CLR_Supporto.s IngressoProcessoLinux.s Esempi/Calcolo.java
+	sh compilaInAnticipo.sh --target linux --entry Calcolo.avvia -o $@ Esempi/Calcolo.java
 
 test: all
 	$(PYTHON) -m unittest discover -s prove -p 'test_*.py' -v

@@ -3,7 +3,7 @@ QEMU ?= qemu-system-i386
 AS ?= as
 LD ?= ld
 SOURCES := $(sort $(wildcard مصدر/*.java))
-COMPILER := ../compiler/미리번역.sh
+COMPILER := ../compiler/الترجمة_المسبقة.sh
 COMPILER_SOURCES := $(wildcard ../compiler/أدواتجافا/*)
 IP_CONFIG_TOOL := ../platforms/rpi4-native/tools/ip_config.py
 NET_ARGS ?= -netdev user,id=net0,$(shell $(PYTHON) $(IP_CONFIG_TOOL) --root .. --qemu) -device rtl8139,netdev=net0
@@ -29,8 +29,8 @@ build/java.o: $(SOURCES) $(COMPILER) $(COMPILER_SOURCES) ../compiler/دعمتش�
 build/boot.o: إقلاع_الآلة/نقطة_الإدخال_قيمة.s | build
 	$(AS) --32 -o $@ $<
 
-build/java-files.bin: FORCE أدوات/자바파일묶기.py | build
-	$(PYTHON) أدوات/자바파일묶기.py -o $@ $(JAVA_FILES)
+build/java-files.bin: FORCE أدوات/تجميع_ملفات_جافا.py | build
+	$(PYTHON) أدوات/تجميع_ملفات_جافا.py -o $@ $(JAVA_FILES)
 
 build/user.o: إقلاع_الآلة/فضاء_المستخدم.s build/java-files.bin | build
 	$(AS) --32 -o $@ $<
@@ -46,10 +46,10 @@ $(foreach app,$(APP_NAMES),$(eval $(call APP_RULE,$(app))))
 build/posix-ready: FORCE
 	$(MAKE) -C ../posix-kor
 	mkdir -p build/apps
-	cp -u ../posix-kor/build/파일규약시험.elf build/apps/posixcheck.elf
+	cp -u ../posix-kor/build/اختبار_واجهة_الملفات_الثنائية.elf build/apps/posixcheck.elf
 	cp -u ../posix-kor/build/مخطط_بيانات_يختبر.elf build/apps/posixudp.elf
 	cp -u ../posix-kor/build/إدخال_قياسي_يختبر.elf build/apps/posixinput.elf
-	cp -u ../posix-kor/build/파일보존시험.elf build/apps/posixstore.elf
+	cp -u ../posix-kor/build/اختبار_حفظ_الملف.elf build/apps/posixstore.elf
 
 $(POSIX_OBJECTS): build/posix-ready
 	@test -f $@
@@ -59,8 +59,8 @@ apps: $(USER_OBJECTS) $(POSIX_OBJECTS)
 build/apps.bin: $(USER_OBJECTS) $(POSIX_OBJECTS) فضاء_المستخدم/تطبيق_f5044b9b.mk أدوات/يربط_المشارك.py
 	$(PYTHON) أدوات/يربط_المشارك.py -o $@ $(foreach app,$(APP_NAMES) $(POSIX_NAMES),$(app)=build/apps/$(app).elf)
 
-build/apps.o: build/apps.bin إقلاع_الآلة/실행묶음.s
-	$(AS) --32 -o $@ إقلاع_الآلة/실행묶음.s
+build/apps.o: build/apps.bin إقلاع_الآلة/حزمة_تنفيذية.s
+	$(AS) --32 -o $@ إقلاع_الآلة/حزمة_تنفيذية.s
 
 build/kernel.elf: build/boot.o build/java.o build/user.o build/apps.o إقلاع_الآلة/تخطيط_الربط.ld
 	$(LD) -m elf_i386 -T إقلاع_الآلة/تخطيط_الربط.ld -o $@ build/boot.o build/java.o build/user.o build/apps.o
@@ -95,23 +95,23 @@ vbox-status:
 test: build/kernel.iso
 	$(MAKE) -C ../posix-kor test-tools
 	$(PYTHON) اختبارات/حزمة_يختبر.py
-	$(PYTHON) اختبارات/부팅시험.py
+	$(PYTHON) اختبارات/اختبار_الإقلاع.py
 	$(PYTHON) اختبارات/يختبر_مستخدم_شبكة.py
-	$(PYTHON) اختبارات/자바시험.py
-	$(PYTHON) اختبارات/자바파일시험.py
+	$(PYTHON) اختبارات/اختبار_جافا.py
+	$(PYTHON) اختبارات/اختبار_ملفات_جافا.py
 	$(PYTHON) اختبارات/عقد_يختبر.py
-	$(PYTHON) اختبارات/보존시험.py
+	$(PYTHON) اختبارات/اختبار_الحفظ.py
 
 .PHONY: test-posix
 test-posix: build/kernel.iso
 	$(MAKE) -C ../posix-kor test-tools
 	$(PYTHON) اختبارات/عقد_يختبر.py
-	$(PYTHON) اختبارات/보존시험.py
-	$(PYTHON) اختبارات/자바파일시험.py
+	$(PYTHON) اختبارات/اختبار_الحفظ.py
+	$(PYTHON) اختبارات/اختبار_ملفات_جافا.py
 
 test-java: build/kernel.iso
-	$(PYTHON) اختبارات/자바시험.py
-	$(PYTHON) اختبارات/자바파일시험.py
+	$(PYTHON) اختبارات/اختبار_جافا.py
+	$(PYTHON) اختبارات/اختبار_ملفات_جافا.py
 
 test-network: build/kernel.iso
 	$(PYTHON) اختبارات/يختبر_مستخدم_شبكة.py

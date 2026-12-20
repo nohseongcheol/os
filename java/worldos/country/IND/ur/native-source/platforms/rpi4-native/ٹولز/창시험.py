@@ -34,7 +34,7 @@ def چلائیں():
             기다리기(b'jkoros-native> ',0)
             شیل('terminal');ہینڈل_ایونٹ(.3)
             شیل('mkdir first; cd first; export NAME=one')
-            بھیجیں('vi 첫째.py\n'.encode(),b'NORMAL')
+            بھیجیں('vi پہلا.py\n'.encode(),b'NORMAL')
             بھیجیں('i값 = 21\nprint(قدر * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             اختتام_آفسٹ=time.monotonic()+3
@@ -42,22 +42,22 @@ def چلائیں():
             بھیجیں(تیز_راہ_قدر(1),b'TERMINAL FOCUS 2');ہینڈل_ایونٹ(.2)
             assert b'/\r\n' in شیل('pwd')
             شیل('export NAME=two')
-            بھیجیں('vi 둘째.txt\n'.encode(),b'NORMAL')
+            بھیجیں('vi دوسرا.txt\n'.encode(),b'NORMAL')
             بھیجیں('i두 번째 ونڈو\n'.encode(),b'INSERT')
             بھیجیں(کلک_بٹن(180,12),b'TERMINAL FOCUS 1');ہینڈل_ایونٹ(.2)
             حکم_موڈ();بھیجیں(b':wq\r')
             assert b'one:/first' in شیل('echo "$NAME:$PWD"')
-            assert 'قدر = 21\r\nprint(قدر * 2)'.encode() in شیل('cat 첫째.py')
-            پیمائش=شیل('python 첫째.py');assert b'42\r\n' in پیمائش,پیمائش
+            assert 'قدر = 21\r\nprint(قدر * 2)'.encode() in شیل('cat پہلا.py')
+            پیمائش=شیل('python پہلا.py');assert b'42\r\n' in پیمائش,پیمائش
             # Close the first shell with its actual title-bar X; second editor resumes.
             بھیجیں(کلک_بٹن(560,63),b'TERMINAL FOCUS 2');ہینڈل_ایونٹ(.2)
             حکم_موڈ();بھیجیں(b':wq\r')
             assert b'two:/' in شیل('echo "$NAME:$PWD"')
-            assert '두 번째 ونڈو'.encode() in شیل('cat 둘째.txt')
+            assert '두 번째 ونڈو'.encode() in شیل('cat دوسرا.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            بھیجیں('vi 둘째.txt\n'.encode(),b'NORMAL');بھیجیں(b'xu',b'NORMAL')
+            بھیجیں('vi دوسرا.txt\n'.encode(),b'NORMAL');بھیجیں(b'xu',b'NORMAL')
             بھیجیں(b'iX',b'INSERT');حکم_موڈ();بھیجیں(b':q\r',b'Unsaved')
-            بھیجیں(b':q!\r');assert '두 번째 ونڈو'.encode() in شیل('cat 둘째.txt')
+            بھیجیں(b':q!\r');assert '두 번째 ونڈو'.encode() in شیل('cat دوسرا.txt')
             بھیجیں(تیز_راہ_قدر(1),b'TERMINAL FOCUS 1');ہینڈل_ایونٹ(.2)
             بھیجیں(تیز_راہ_قدر(1),b'TERMINAL FOCUS 3');ہینڈل_ایونٹ(.2)
             بھیجیں(تیز_راہ_قدر(1),b'TERMINAL FOCUS 4');ہینڈل_ایونٹ(.2)

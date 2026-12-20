@@ -35,7 +35,7 @@ def Palaist():
     fonts_dati = (Project_sakne / 'vendor/terminal-font.bin').read_bytes()
     if len(fonts_dati) != 65616 * 32 or hashlib.sha256(fonts_dati).hexdigest() != fonts_informācija['sha256']:
         raise SystemExit('Terminālis fonts_VALUE Izmērs/SHA256 불일치')
-    eksportēt_tabula = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.Izvade', 'jshell_input': '셸입출력.입력', 'java_task': 'kodols.작업', 'jfs_path_start': 'atmiņa_Faili.ceļš_Sākt',
+    eksportēt_tabula = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.Izvade', 'jshell_input': '셸입출력.Ievade', 'java_task': 'kodols.작업', 'jfs_path_start': 'atmiņa_Faili.ceļš_Sākt',
                'jfs_path_byte': 'atmiņa_Faili.ceļš_byte', 'jfs_open': 'atmiņa_Faili.Atvērt',
                'jfs_read': 'atmiņa_Faili.Lasīt', 'jfs_write': 'atmiņa_Faili.Rakstīt',
                'jfs_seek': 'atmiņa_Faili.meklēt_amats', 'jfs_close': 'atmiņa_Faili.Aizvērt',
@@ -58,7 +58,7 @@ def Palaist():
         if simbols_VALUE.startswith('jstream_') or simbols_VALUE.startswith('jnet_') and simbols_VALUE not in ('jnet_put', 'jnet_get'):
             eksportēt_tabula[simbols_VALUE.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = eksportēt_tabula.pop(simbols_VALUE)
     예제들 = ['public final class saistīt { public static void Sagatavot() {']
-    for CEĻŠ in sorted((Project_sakne / '예제').iterdir()):
+    for CEĻŠ in sorted((Project_sakne / 'piemērs').iterdir()):
         if CEĻŠ.is_file():
             예제들.append('명령해석기.정적파일(%s, %s);' %
                 (json.dumps(CEĻŠ.name), json.dumps(CEĻŠ.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def Palaist():
         klase_ceļš = Path(작업경로)
         Izpildīt_komanda(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', klase_ceļš, '-sourcepath', klase_ceļš, '-d', klase_ceļš] + sorted((Project_sakne / 'AVOTS').glob('*.java')) + [būvējums_ceļš / 'saistīt.java', būvējums_ceļš / '예제꾸러미.java'])
-        # Fails·čaula·Logs 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # Fails·čaula·Logs 세션·통신과 Java ekrāns 합성 배열을 모두 수용한다.
         arg_ARRAY = ['sh', repozitorijs_sakne / 'compiler/미리번역.sh', '--entry', 'kodols.Palaist', '--heap-words', '1048576', '-o', būvējums_ceļš / 'kernel-java.c']
         for simbols_VALUE, metode_ievade in sorted(eksportēt_tabula.items()):
             arg_ARRAY += ['--export', simbols_VALUE + '=' + metode_ievade]

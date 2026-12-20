@@ -11,7 +11,7 @@ public final class қосылым {
         } catch (java.io.IOException Қате) { throw Түрлендіру_ерекшелік.енгізу_шығару(Қате); }
         catch (RuntimeException Қате) { throw Түрлендіру_ерекшелік.орындау_пәрмен(Қате); }
     }
-    public кіріс_ағыны 입력() throws енгізу_шығару_ерекшелік {
+    public кіріс_ағыны Кіріс() throws енгізу_шығару_ерекшелік {
         try { return new кіріс_ағыны(표준연결.getInputStream());
         } catch (java.io.IOException Қате) { throw Түрлендіру_ерекшелік.енгізу_шығару(Қате); }
         catch (RuntimeException Қате) { throw Түрлендіру_ерекшелік.орындау_пәрмен(Қате); }
@@ -21,15 +21,15 @@ public final class қосылым {
         } catch (java.io.IOException Қате) { throw Түрлендіру_ерекшелік.енгізу_шығару(Қате); }
         catch (RuntimeException Қате) { throw Түрлендіру_ерекшелік.орындау_пәрмен(Қате); }
     }
-    public void ТАЙМ_АУТ(int 밀리초) throws енгізу_шығару_ерекшелік {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void ТАЙМ_АУТ(int миллисекунд) throws енгізу_шығару_ерекшелік {
+        try { 표준연결.setSoTimeout(миллисекунд);
         } catch (java.io.IOException Қате) { throw Түрлендіру_ерекшелік.енгізу_шығару(Қате); }
         catch (RuntimeException Қате) { throw Түрлендіру_ерекшелік.орындау_пәрмен(Қате); }
     }
     public int порт_нөмірі() { return 표준연결.getPort(); }
     public int жергілікті_порт_нөмірі() { return 표준연결.getLocalPort(); }
     public boolean 닫힘() { return 표준연결.isClosed(); }
-    public boolean 연결됨() { return 표준연결.isConnected(); }
+    public boolean Байланысқан() { return 표준연결.isConnected(); }
     public void Жабу() throws енгізу_шығару_ерекшелік {
         try { 표준연결.close();
         } catch (java.io.IOException Қате) { throw Түрлендіру_ерекшелік.енгізу_шығару(Қате); }

@@ -4,6 +4,6 @@ package 한국어.자체;
 /** 한국어로 мәлімдеме·던지기·잡기를 할 수 있는 ерекшелік. */
 public class ерекшелік extends java.lang.Exception {
     public ерекшелік() { super(); }
-    public ерекшелік(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public ерекшелік(String Сипаттамасы) { super(Сипаттамасы); }
+    public String Сипаттамасы() { return getMessage(); }
 }

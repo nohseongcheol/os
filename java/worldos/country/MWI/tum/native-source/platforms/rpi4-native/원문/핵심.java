@@ -36,7 +36,7 @@ public final class 핵심 {
         단말.쓰기("JAVA AOT PASS int32/ref64/array/string/switch EL1\n");
     }
     public static void 작업(int 번호) {
-        // 양보 전후 지역 변수가 보존되는지 검사: 각 작업은 독립된 기계 스택을 쓴다.
+        // 양보 전후 지역 변수가 보존되는지 검사: 각 작업은 독립된 makina 스택을 쓴다.
         int 지역값 = 번호 * 100;
         for (int 반복자리 = 0; 반복자리 < 10; 반복자리++) {
             if (작업순서 % 2 + 1 != 번호) 작업오류++;

@@ -82,7 +82,7 @@ static struct {
     unsigned char saņemt[Loop_COUNT][bufera_lielums];
     unsigned char sūtīt[Loop_COUNT][bufera_lielums];
     uint16_t patērēt_VALUE, 생산;
-    int 물리주소, Sagatavot, 속도;
+    int 물리주소, Sagatavot, temps;
     uint32_t 집계[5];
     uintptr_t verificēt_Tālāk_krājums;
 } vadu_VALUE __attribute__((aligned(64)));
@@ -92,15 +92,15 @@ static void sinhronizēt(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 #endif
 }
-static void CLEAN_kešatmiņa(void *dati, unsigned 길이, int saņemt) {
+static void CLEAN_kešatmiņa(void *dati, unsigned garums, int saņemt) {
 #ifndef JKOROS_GENET_TEST
-    uintptr_t 끝 = (uintptr_t)dati + 길이;
+    uintptr_t 끝 = (uintptr_t)dati + garums;
     for (uintptr_t adrese = (uintptr_t)dati & ~(uintptr_t)63; adrese < 끝; adrese += 64) {
         if (saņemt) __asm__ volatile("dc ivac, %0" :: "r"(adrese) : "memory");
         else __asm__ volatile("dc cvac, %0" :: "r"(adrese) : "memory");
     }
 #else
-    (void)dati; (void)길이; (void)saņemt;
+    (void)dati; (void)garums; (void)saņemt;
 #endif
     sinhronizēt();
 }
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *ierīce_VALUE) {
         물리읽기(BRGPHY_MII_BMSR);
         int Statuss_VALUE = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned metode_MODE = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = metode_MODE == 7 ? 1000 : metode_MODE == 5 ? 100 : metode_MODE == 2 ? 10 : 0;
-        vadu_VALUE.속도 = Statuss_VALUE >= 0 && (Statuss_VALUE & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (vadu_VALUE.속도) {
+        int temps = metode_MODE == 7 ? 1000 : metode_MODE == 5 ? 100 : metode_MODE == 2 ? 10 : 0;
+        vadu_VALUE.temps = Statuss_VALUE >= 0 && (Statuss_VALUE & BRGPHY_BMSR_LINK) ? temps : 0;
+        if (vadu_VALUE.temps) {
             uint32_t Uzstādījumi = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Uzstādījumi &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Uzstādījumi | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Uzstādījumi = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Uzstādījumi | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Uzstādījumi | (temps == 1000 ? GENET_UMAC_CMD_SPEED_1000 : temps == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(ierīce_VALUE)) netif_set_link_up(ierīce_VALUE);
         } else if (netif_is_link_up(ierīce_VALUE)) netif_set_link_down(ierīce_VALUE);
     }
@@ -252,21 +252,21 @@ void 유선망살피기(struct netif *ierīce_VALUE) {
         unsigned pozīcijas_indekss = vadu_VALUE.patērēt_VALUE % Loop_COUNT;
         sinhronizēt();
         uint32_t Statuss_VALUE = 유선저장기(GENET_RX_DESC_STATUS(pozīcijas_indekss));
-        unsigned 길이 = (Statuss_VALUE & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((Statuss_VALUE & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || 길이 < 16 || 길이 > 1538) vadu_VALUE.집계[4]++;
+        unsigned garums = (Statuss_VALUE & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
+        uint32_t robeža = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((Statuss_VALUE & (robeža | GENET_RX_DESC_STATUS_RX_ERROR)) != robeža || garums < 16 || garums > 1538) vadu_VALUE.집계[4]++;
         else {
-            CLEAN_kešatmiņa(vadu_VALUE.saņemt[pozīcijas_indekss], 길이, 1);
-            struct pbuf *dati = pbuf_alloc(PBUF_RAW, 길이 - 2, PBUF_POOL);
+            CLEAN_kešatmiņa(vadu_VALUE.saņemt[pozīcijas_indekss], garums, 1);
+            struct pbuf *dati = pbuf_alloc(PBUF_RAW, garums - 2, PBUF_POOL);
             if (!dati) vadu_VALUE.집계[4]++;
-            else if (pbuf_take(dati, vadu_VALUE.saņemt[pozīcijas_indekss] + 2, 길이 - 2) != ERR_OK || ierīce_VALUE->input(dati, ierīce_VALUE) != ERR_OK) {
+            else if (pbuf_take(dati, vadu_VALUE.saņemt[pozīcijas_indekss] + 2, garums - 2) != ERR_OK || ierīce_VALUE->input(dati, ierīce_VALUE) != ERR_OK) {
                 pbuf_free(dati); vadu_VALUE.집계[4]++;
-            } else { vadu_VALUE.집계[0]++; vadu_VALUE.집계[1] += 길이 - 2; }
+            } else { vadu_VALUE.집계[0]++; vadu_VALUE.집계[1] += garums - 2; }
         }
         받는주소(pozīcijas_indekss); sinhronizēt(); vadu_VALUE.patērēt_VALUE++;
         유선저장기(GENET_RX_DMA_CONS_INDEX(Loop_numurs)) = vadu_VALUE.patērēt_VALUE;
     }
 }
 uint32_t 유선망집계(unsigned ievade_VALUE) {
-    return ievade_VALUE < 5 ? vadu_VALUE.집계[ievade_VALUE] : ievade_VALUE == 5 ? vadu_VALUE.속도 : ievade_VALUE == 6 ? vadu_VALUE.Sagatavot : 0;
+    return ievade_VALUE < 5 ? vadu_VALUE.집계[ievade_VALUE] : ievade_VALUE == 5 ? vadu_VALUE.temps : ievade_VALUE == 6 ? vadu_VALUE.Sagatavot : 0;
 }

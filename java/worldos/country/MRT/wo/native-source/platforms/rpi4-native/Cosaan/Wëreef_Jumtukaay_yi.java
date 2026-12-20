@@ -67,8 +67,8 @@ public final class Wëreef_Jumtukaay_yi {
         int 바이트수 = 0, 줄수 = 0, 낱말수 = 0, okte_mbir; boolean 낱말 = false;
         while ((okte_mbir = 읽기()) >= 0 && okte_mbir != 256) { 바이트수++; if (okte_mbir == 10) 줄수++; boolean Espace = okte_mbir == 32 || okte_mbir >= 9 && okte_mbir <= 13; if (!Espace && !낱말) 낱말수++; 낱말 = !Espace; }
         Tej(); if (okte_mbir < 0) { 명령해석기.njumte(okte_mbir); return; }
-        if (선택번호 != 0) 단말.수(선택번호 == 1 ? 바이트수 : 선택번호 == 2 ? 줄수 : 낱말수);
-        else { 단말.수(줄수); 단말.문자(' '); 단말.수(낱말수); 단말.문자(' '); 단말.수(바이트수); } 단말.문자(10);
+        if (선택번호 != 0) 단말.lim(선택번호 == 1 ? 바이트수 : 선택번호 == 2 ? 줄수 : 낱말수);
+        else { 단말.lim(줄수); 단말.문자(' '); 단말.lim(낱말수); 단말.문자(' '); 단말.lim(바이트수); } 단말.문자(10);
     }
     static void seet_dugal_xabaar() {
         if (명령해석기.토큰수 < 2 || 명령해석기.토큰수 > 3) { 명령해석기.결과 = 2; 단말.biir("사용법: grep 찾을문구 [bara_denc]\n"); return; }

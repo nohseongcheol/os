@@ -29,12 +29,12 @@ def Creu_defnyddiwr_lle(gwraidd_llwybr, 저장소경로, 시언어번역기, 시
         Gweithredu_gorchymyn([연결편집기, '-T', 원본자료 / 'Dolen_Llywio.ld', '-z', 'max-page-size=4096', '-o', 출력결과 / (Enw + '.elf'),
              출력결과 / 'start.o', 출력결과 / 'runtime.o', 출력결과 / (Enw + '.o'), llunio_llwybr / 'libposix-kor-user.a'])
     자바라이브러리만들기(gwraidd_llwybr, Gweithredu_gorchymyn)
-    # 기존 자체 Java 컴파일러/JVM을 별도의 EL0 ELF로 재사용한다.
+    # 기존 자체 Java crynhoydd/JVM을 별도의 EL0 ELF로 재사용한다.
     with tempfile.TemporaryDirectory(prefix='java-tools-', dir=str(llunio_llwybr)) as 작업경로:
         Dosbarth_llwybr = Path(작업경로)
         Gweithredu_gorchymyn(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', Dosbarth_llwybr, '-sourcepath', Dosbarth_llwybr, '-d', Dosbarth_llwybr] +
-            [data_safle for data_safle in sorted((저장소경로 / 'os/defnyddiwr/자바').glob('*.java')) if data_safle.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [data_safle for data_safle in sorted((저장소경로 / 'os/defnyddiwr/Java').glob('*.java')) if data_safle.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         Gweithredu_gorchymyn(['sh', 저장소경로 / 'compiler/미리번역.sh', '--entry', 'offeryn_cofnod.Gweithredu_2',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(Dosbarth_llwybr.glob('*.class')))
     압축해제경로 = gwraidd_llwybr / 'vendor/uzlib'

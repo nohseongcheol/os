@@ -36,17 +36,17 @@ class 가짜상자:
             self.가상기계들[INDEX] = {'UUID': INDEX, 'name': Nomi, 'VMState': 'poweroff',
                 'CfgFile': str(self.ildiz_VALUE / '.vbox/machines' / Nomi / (Nomi + '.vbox')), 'owner': None}
             return ''
-        기계 = self.가상기계들[인수[2]]
+        mashina = self.가상기계들[인수[2]]
         if Amal == 'showvminfo':
-            return '\n'.join('{}={}'.format(json.dumps(Nomi), json.dumps(VALUE)) for Nomi, VALUE in 기계.items() if Nomi != 'owner')
-        if Amal == 'getextradata': return 'Value: ' + 기계['owner'] if 기계['owner'] else 'No value set!'
-        if Amal == 'setextradata': 기계['owner'] = 인수[4]
-        elif Amal == 'storagectl': 기계['storagecontrollername0'] = 'JKOROS IDE'
-        elif Amal == 'storageattach': 기계['JKOROS IDE-0-0'] = 인수[인수.index('--medium') + 1]
-        elif Amal == 'startvm': 기계['VMState'] = 'running'
+            return '\n'.join('{}={}'.format(json.dumps(Nomi), json.dumps(VALUE)) for Nomi, VALUE in mashina.items() if Nomi != 'owner')
+        if Amal == 'getextradata': return 'Value: ' + mashina['owner'] if mashina['owner'] else 'No value set!'
+        if Amal == 'setextradata': mashina['owner'] = 인수[4]
+        elif Amal == 'storagectl': mashina['storagecontrollername0'] = 'JKOROS IDE'
+        elif Amal == 'storageattach': mashina['JKOROS IDE-0-0'] = 인수[인수.index('--medium') + 1]
+        elif Amal == 'startvm': mashina['VMState'] = 'running'
         elif Amal == 'controlvm':
             assert 인수[3] == 'resume'
-            기계['VMState'] = 'running'
+            mashina['VMState'] = 'running'
         elif Amal != 'modifyvm': raise AssertionError(인수)
         return ''
 
@@ -81,8 +81,8 @@ class 실행시험(unittest.TestCase):
         self.변경없음()
 
     def test_저장상태재개와로그보존(self):
-        기계 = self.Yaratish_kiritish()
-        기계['VMState'] = 'saved'
+        mashina = self.Yaratish_kiritish()
+        mashina['VMState'] = 'saved'
         LOG_VALUE = self.bajarmoq_buyruq.yo_l(self.bajarmoq_buyruq.Oʻqish()['serial_log'])
         LOG_VALUE.write_text('saved log')
         self.bajarmoq_buyruq.bajarmoq_buyruq()
@@ -111,9 +111,9 @@ class 실행시험(unittest.TestCase):
         self.변경없음()
 
     def test_사용자추가디스크보존(self):
-        기계 = self.Yaratish_kiritish()
-        기계['VMState'] = 'poweroff'
-        기계['JKOROS IDE-0-1'] = '/external/user.vdi'
+        mashina = self.Yaratish_kiritish()
+        mashina['VMState'] = 'poweroff'
+        mashina['JKOROS IDE-0-1'] = '/external/user.vdi'
         with self.assertRaises(modul_VALUE.실행오류): self.bajarmoq_buyruq.bajarmoq_buyruq()
         self.변경없음()
 
@@ -129,12 +129,12 @@ class 실행시험(unittest.TestCase):
         self.변경없음()
 
     def test_빌드실패시VM유지(self):
-        기계 = self.Yaratish_kiritish()
-        기계['VMState'] = 'poweroff'
-        이전 = dict(기계)
+        mashina = self.Yaratish_kiritish()
+        mashina['VMState'] = 'poweroff'
+        이전 = dict(mashina)
         self.상자.to_xtab_qolish_VALUE = 'make'
         with self.assertRaises(modul_VALUE.실행오류): self.bajarmoq_buyruq.bajarmoq_buyruq()
-        self.assertEqual(기계, 이전)
+        self.assertEqual(mashina, 이전)
 
     def test_중단된소유표식설정복구(self):
         self.상자.to_xtab_qolish_VALUE = 'setextradata'
@@ -144,9 +144,9 @@ class 실행시험(unittest.TestCase):
         self.assertFalse(any(Buyruq[1] == 'createvm' for Buyruq in self.상자.명령들))
 
     def test_보존ISO변조거부(self):
-        기계 = self.Yaratish_kiritish()
-        기계['VMState'] = 'poweroff'
-        Path(기계['JKOROS IDE-0-0']).write_bytes(b'changed')
+        mashina = self.Yaratish_kiritish()
+        mashina['VMState'] = 'poweroff'
+        Path(mashina['JKOROS IDE-0-0']).write_bytes(b'changed')
         with self.assertRaises(modul_VALUE.실행오류): self.bajarmoq_buyruq.bajarmoq_buyruq()
 
     def test_상태미생성(self):

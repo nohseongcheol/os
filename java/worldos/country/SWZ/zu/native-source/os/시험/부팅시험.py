@@ -8,17 +8,17 @@ import subprocess
 import tempfile
 import time
 
-위치 = Path(__file__).resolve().parents[1]
+Isimo = Path(__file__).resolve().parents[1]
 
 
-def 기다리기(검사, 설명, 제한=15):
+def 기다리기(검사, Ukulanda, 제한=15):
     끝 = time.monotonic() + 제한
     while time.monotonic() < 끝:
         결과 = 검사()
         if 결과:
             return 결과
         time.sleep(0.05)
-    raise AssertionError('시간 초과: ' + 설명)
+    raise AssertionError('inkathi 초과: ' + Ukulanda)
 
 
 def 시험(종류):
@@ -29,8 +29,8 @@ def 시험(종류):
         Umlayelo = ['qemu-system-i386', '-m', '64M', '-display', 'none', '-no-reboot',
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(imonitha_umzila) + ',server,nowait']
-        Umlayelo += ['-kernel', str(위치 / 'build/kernel.elf')] if 종류 == 'elf' else [
-            '-cdrom', str(위치 / 'build/kernel.iso'), '-boot', 'd']
+        Umlayelo += ['-kernel', str(Isimo / 'build/kernel.elf')] if 종류 == 'elf' else [
+            '-cdrom', str(Isimo / 'build/kernel.iso'), '-boot', 'd']
         # 직렬 클라이언트가 연결되기 전에 출력이 유실되지 않도록 CPU를 일시 정지한다.
         Umlayelo += ['-S']
         Inqubo_inani = subprocess.Popen(Umlayelo, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -59,15 +59,15 @@ def 시험(종류):
                     raise AssertionError('QEMU 비정상 phuma_i_app: ' + str(Inqubo_inani.returncode))
                 return uchunge_inani.encode('utf-8') in loga_umugqa[Sebenzisa:]
 
-            def 명령시험(입력, 기대):
+            def 명령시험(Umfakela, 기대):
                 Sebenzisa = len(loga_umugqa)
-                직렬.sendall(입력.encode('ascii'))
+                직렬.sendall(Umfakela.encode('ascii'))
                 기다리기(lambda: 포함(기대, Sebenzisa), 기대)
                 기다리기(lambda: 포함('jkoros> ', Sebenzisa), 'Umlayelo 후 프롬프트')
 
             기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
             assert b'JAVA SELFTEST PASS' in loga_umugqa
-            assert '자바 기계어 ikhenela_inani Sebenzisa'.encode() in loga_umugqa
+            assert 'Java 기계어 ikhenela_inani Sebenzisa'.encode() in loga_umugqa
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')
@@ -89,12 +89,12 @@ def 시험(종류):
             for inkomba_inani in ('i', 'n', 'f', 'o', 'ret'):
                 imonitha_inani.sendall(('sendkey ' + inkomba_inani + ' 30\n').encode())
                 time.sleep(0.09)
-            기다리기(lambda: 포함('embedded subset JVM / polling kernel', Sebenzisa), 'PS/2 info 입력')
+            기다리기(lambda: 포함('embedded subset JVM / polling kernel', Sebenzisa), 'PS/2 info Umfakela')
             명령시험('echo ' + 'a' * 150 + '\n', 'a' * 123)
             직렬.sendall(b'halt\n')
             기다리기(lambda: 포함('HALTED'), '정지 Umlayelo')
             assert b'PANIC' not in loga_umugqa and b'SELFTEST FAIL' not in loga_umugqa
-            print('PASS: {} 부팅, Java 자체 시험, 직렬 Umlayelo, PS/2 입력, abela_Indawo_yokugcina/반환, 정지'.format(종류))
+            print('PASS: {} 부팅, Java 자체 시험, 직렬 Umlayelo, PS/2 Umfakela, abela_Indawo_yokugcina/반환, 정지'.format(종류))
             return loga_umugqa.decode('utf-8', 'replace')
         finally:
             직렬.close()
@@ -109,4 +109,4 @@ def 시험(종류):
 
 if __name__ == '__main__':
     결과 = {종류: 시험(종류) for 종류 in ('elf', 'iso')}
-    (위치 / 'build/부팅시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    (Isimo / 'build/부팅시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

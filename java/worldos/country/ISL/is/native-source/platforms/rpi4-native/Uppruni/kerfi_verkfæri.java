@@ -74,42 +74,42 @@ public final class kerfi_verkfæri {
         }
         단말.Skrift("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
-    static boolean Bíddu_staða(int 밀리초) {
-        int Keyra_2=bretti.밀리초();
-        while(bretti.밀리초()-Keyra_2<밀리초) {
+    static boolean Bíddu_staða(int millisekúnda) {
+        int Keyra_2=bretti.millisekúnda();
+        while(bretti.millisekúnda()-Keyra_2<millisekúnda) {
             if(셸입출력.upplýsingatækni_gagnvirkur()!=0){int stafur_VALUE=bretti.직렬읽기();if(stafur_VALUE==3 || stafur_VALUE=='q' || stafur_VALUE=='Q' || stafur_VALUE==27 || stafur_VALUE==-4096)return false;}
             bretti.YIELD_örgjörvi();
         }
         return true;
     }
     static void 응답시험() {
-        int 횟수=4, 제한=1000, markmið=-1;
+        int 횟수=4, Takmörk=1000, markmið=-1;
         for(int staða_INDEX=1;staða_INDEX<vara_COUNT();staða_INDEX++) {
             if(같음(staða_INDEX,"-c")){횟수=tölustafur_VALUE(++staða_INDEX,100);if(횟수<1){bilun_VALUE("ping: -c 1..100");return;}}
-            else if(같음(staða_INDEX,"-W")){제한=tölustafur_VALUE(++staða_INDEX,10);if(제한<1){bilun_VALUE("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(markmið<0)markmið=staða_INDEX;else{bilun_VALUE("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(같음(staða_INDEX,"-W")){Takmörk=tölustafur_VALUE(++staða_INDEX,10);if(Takmörk<1){bilun_VALUE("ping: -W 1..10 seconds");return;}Takmörk*=1000;}
+            else if(markmið<0)markmið=staða_INDEX;else{bilun_VALUE("사용법: ping [-c 횟수] [-W sekúnda] IPv4");return;}
         }
         if(markmið<0 || !주소읽기(markmið)){bilun_VALUE("ping: an IPv4 address is required (DNS is not configured)");return;}
         int slóð=slóð_VALUE, 보낸수=0, RECEIVED_COUNT=0, 누적=0, 최솟값=100000, 최댓값=0;
         단말.Skrift("PING ");skrifa_slóð(slóð);단말.Skrift(" 32 ICMP bytes\n");
-        boolean 계속=true;
-        for(int röð_VALUE=1;röð_VALUE<=횟수 && 계속;röð_VALUE++) {
+        boolean Halda_áfram=true;
+        for(int röð_VALUE=1;röð_VALUE<=횟수 && Halda_áfram;röð_VALUE++) {
             int 처리값=bretti.응답보내기(slóð,röð_VALUE);
             if(처리값<0){Villa(처리값);break;}보낸수++;
-            int Keyra_2=bretti.밀리초();
-            while(bretti.응답읽기(0)==-11 && bretti.밀리초()-Keyra_2<제한)if(!Bíddu_staða(1)){계속=false;break;}
-            if(!계속)break;
+            int Keyra_2=bretti.millisekúnda();
+            while(bretti.응답읽기(0)==-11 && bretti.millisekúnda()-Keyra_2<Takmörk)if(!Bíddu_staða(1)){Halda_áfram=false;break;}
+            if(!Halda_áfram)break;
             if(bretti.응답읽기(0)==0){
                 int TIME_VALUE=bretti.응답읽기(1);RECEIVED_COUNT++;누적+=TIME_VALUE;if(TIME_VALUE<최솟값)최솟값=TIME_VALUE;if(TIME_VALUE>최댓값)최댓값=TIME_VALUE;
                 단말.Skrift("32 bytes from ");skrifa_slóð(slóð);단말.Skrift(" seq=");단말.númer(röð_VALUE);단말.Skrift(" ttl=");단말.númer(bretti.응답읽기(2));단말.Skrift(" time=");단말.númer(TIME_VALUE);단말.Skrift(" ms\n");
             }else{단말.Skrift("Request timeout seq=");단말.númer(röð_VALUE);단말.문자(10);}
-            if(röð_VALUE<횟수)계속=Bíddu_staða(200);
+            if(röð_VALUE<횟수)Halda_áfram=Bíddu_staða(200);
         }
         단말.númer(보낸수);단말.Skrift(" transmitted, ");단말.númer(RECEIVED_COUNT);단말.Skrift(" received, ");단말.númer(보낸수==0?100:(보낸수-RECEIVED_COUNT)*100/보낸수);단말.Skrift("% packet loss\n");
         if(RECEIVED_COUNT>0){단말.Skrift("rtt min/avg/max = ");단말.númer(최솟값);단말.문자('/');단말.númer(누적/RECEIVED_COUNT);단말.문자('/');단말.númer(최댓값);단말.Skrift(" ms\n");}
-        명령해석기.NIÐURSTAÐA=계속?(RECEIVED_COUNT==0?1:0):130;
+        명령해석기.NIÐURSTAÐA=Halda_áfram?(RECEIVED_COUNT==0?1:0):130;
     }
-    static void sýna_Virkni() { 단말.Skrift("up ");단말.númer(bretti.밀리초()/1000);단말.Skrift(" seconds\n"); }
+    static void sýna_Virkni() { 단말.Skrift("up ");단말.númer(bretti.millisekúnda()/1000);단말.Skrift(" seconds\n"); }
     static void sýna_Minni() {
         númer_færsla("ARM RAM KiB (firmware): ",bretti.fyrirspurn_kerfi(0,0));
         númer_færsla("Kernel image+BSS+stack KiB: ",bretti.fyrirspurn_kerfi(1,0));
@@ -123,7 +123,7 @@ public final class kerfi_verkfæri {
     }
     static void sýna_Tasks() {
         단말.Skrift("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.Skrift("1 - RUN - - ");단말.númer(bretti.밀리초());단말.Skrift(" kernel/shell\n");
+        단말.Skrift("1 - RUN - - ");단말.númer(bretti.millisekúnda());단말.Skrift(" kernel/shell\n");
         for(int INDEX=1;INDEX<3;INDEX++)if(bretti.verk_staða(INDEX)>0){단말.númer(INDEX+1);단말.Skrift(" - READY 64 - - kernel-task\n");}
         for(int INDEX=0;INDEX<4;INDEX++){
             int staða_VALUE_e10195a1=bretti.fyrirspurn_kerfi(20,INDEX);if(staða_VALUE_e10195a1==0)continue;
@@ -153,7 +153,7 @@ public final class kerfi_verkfæri {
     }
     static void sýna_hjálp() {
         단말.Skrift("--- Network / system commands ---\n");
-        for(int INDEX=0;INDEX<12;INDEX++){단말.Skrift(표준말(INDEX));단말.Skrift(" / ");단말.Skrift(관리명령.Word_SMS(INDEX));단말.Skrift(" : ");단말.Skrift(관리명령.설명(INDEX));단말.문자(10);}
+        for(int INDEX=0;INDEX<12;INDEX++){단말.Skrift(표준말(INDEX));단말.Skrift(" / ");단말.Skrift(관리명령.Word_SMS(INDEX));단말.Skrift(" : ");단말.Skrift(관리명령.Lýsing(INDEX));단말.문자(10);}
         단말.Skrift("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.Skrift("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.Skrift("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

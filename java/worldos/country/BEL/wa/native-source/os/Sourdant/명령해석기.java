@@ -24,22 +24,22 @@ public final class 명령해석기 {
         if (길이 == 0) return;
         if (Comande("help")) 도움말();
         else if (Comande("sync")) {
-            int 결과 = 파일보존.동기화();
-            문자단말.Sicrire("Sync: "); 문자단말.수쓰기(결과); 문자단말.문자(10);
+            int rizultat = 파일보존.동기화();
+            문자단말.Sicrire("Sync: "); 문자단말.수쓰기(rizultat); 문자단말.문자(10);
         }
-        else if (Comande("ls")) 주기억파일체계.목록();
+        else if (Comande("ls")) 주기억파일체계.lisse();
         else if (Comande("edit")) 주기억파일체계.Comande(입력, 4, 길이, 0);
         else if (Comande("cat")) 주기억파일체계.Comande(입력, 3, 길이, 1);
         else if (Comande("rm")) 주기억파일체계.Comande(입력, 2, 길이, 2);
         else if (Comande("java") || Comande("javac")) {
-            int 결과 = 실행관리.실행(입력, 0, 길이);
-            문자단말.Sicrire("Exit: "); 문자단말.수쓰기(결과); 문자단말.문자(10);
+            int rizultat = 실행관리.실행(입력, 0, 길이);
+            문자단말.Sicrire("Exit: "); 문자단말.수쓰기(rizultat); 문자단말.문자(10);
         }
-        else if (Comande("apps")) 실행관리.목록();
+        else if (Comande("apps")) 실행관리.lisse();
         else if (Comande("net")) 통신망.상태();
         else if (Comande("run")) {
-            int 결과 = 실행관리.실행(입력, 3, 길이);
-            문자단말.Sicrire("Exit: "); 문자단말.수쓰기(결과); 문자단말.Sicrire("\n");
+            int rizultat = 실행관리.실행(입력, 3, 길이);
+            문자단말.Sicrire("Exit: "); 문자단말.수쓰기(rizultat); 문자단말.Sicrire("\n");
         } else if (Comande("info")) {
             문자단말.Sicrire("JKOROS: Java AOT / x86 32-bit / embedded subset JVM / polling kernel\n");
         } else if (Comande("mem")) {
@@ -62,38 +62,38 @@ public final class 명령해석기 {
         else if (Comande("halt")) {
             문자단말.Sicrire("HALTED\n");
             장치.정지();
-        } else 문자단말.Sicrire("알 수 없는 명령입니다. help를 입력하세요.\n");
+        } else 문자단말.Sicrire("알 limero 없는 명령입니다. help를 입력하세요.\n");
     }
 
-    static void 받아쓰기(int 값) {
-        if (값 == 10 && 앞줄복귀) { 앞줄복귀 = false; return; }
-        앞줄복귀 = 값 == 13;
-        if (값 == 10 || 값 == 13) {
+    static void 받아쓰기(int Valixhance) {
+        if (Valixhance == 10 && 앞줄복귀) { 앞줄복귀 = false; return; }
+        앞줄복귀 = Valixhance == 13;
+        if (Valixhance == 10 || Valixhance == 13) {
             문자단말.문자(10);
             if (주기억파일체계.편집중) 주기억파일체계.편집줄(입력, 길이, 줄넘침);
             else 처리();
             길이 = 0;
             줄넘침 = false;
             문자단말.Sicrire(주기억파일체계.편집중 ? "...> " : "jkoros> ");
-        } else if (값 == 8 || 값 == 127) {
+        } else if (Valixhance == 8 || Valixhance == 127) {
             if (길이 > 0) {
                 길이--;
                 문자단말.직렬바이트(8); 문자단말.직렬바이트(32); 문자단말.직렬바이트(8);
                 문자단말.화면문자(8);
             }
-        } else if (값 >= 32 && 값 < 127 && 길이 < 입력.length) {
-            입력[길이++] = 값;
-            문자단말.문자(값);
-        } else if (값 >= 32 && 값 < 127) 줄넘침 = true;
+        } else if (Valixhance >= 32 && Valixhance < 127 && 길이 < 입력.length) {
+            입력[길이++] = Valixhance;
+            문자단말.문자(Valixhance);
+        } else if (Valixhance >= 32 && Valixhance < 127) 줄넘침 = true;
     }
 
     static void Enonder_2() {
         도움말();
         문자단말.Sicrire("READY\njkoros> ");
         while (true) {
-            int 값 = 문자단말.직렬읽기();
-            if (값 < 0) 값 = 글쇠판.Lére();
-            if (값 >= 0) 받아쓰기(값);
+            int Valixhance = 문자단말.직렬읽기();
+            if (Valixhance < 0) Valixhance = taprece.Lére();
+            if (Valixhance >= 0) 받아쓰기(Valixhance);
             else { 통신망.확인(); 장치.잠시양보(); }
         }
     }

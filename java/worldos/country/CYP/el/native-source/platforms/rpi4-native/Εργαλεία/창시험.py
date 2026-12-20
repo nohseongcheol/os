@@ -34,7 +34,7 @@ def Εκτέλεση_2():
             기다리기(b'jkoros-native> ',0)
             κέλυφος('terminal');δείκτης_χειρισμού_συμβάν(.3)
             κέλυφος('mkdir first; cd first; export NAME=one')
-            στέλνω('vi 첫째.py\n'.encode(),b'NORMAL')
+            στέλνω('vi πρώτος.py\n'.encode(),b'NORMAL')
             στέλνω('i값 = 21\nprint(τιμή * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             Τελική_οντότητα_Υπέρθεση=time.monotonic()+3
@@ -42,22 +42,22 @@ def Εκτέλεση_2():
             στέλνω(συντόμευση_τιμή(1),b'TERMINAL FOCUS 2');δείκτης_χειρισμού_συμβάν(.2)
             assert b'/\r\n' in κέλυφος('pwd')
             κέλυφος('export NAME=two')
-            στέλνω('vi 둘째.txt\n'.encode(),b'NORMAL')
+            στέλνω('vi δεύτερος.txt\n'.encode(),b'NORMAL')
             στέλνω('i두 번째 Παράθυρο\n'.encode(),b'INSERT')
             στέλνω(κλικ_κουμπί(180,12),b'TERMINAL FOCUS 1');δείκτης_χειρισμού_συμβάν(.2)
             εντολή_λειτουργία();στέλνω(b':wq\r')
             assert b'one:/first' in κέλυφος('echo "$NAME:$PWD"')
-            assert 'τιμή = 21\r\nprint(τιμή * 2)'.encode() in κέλυφος('cat 첫째.py')
-            μέτρηση=κέλυφος('python 첫째.py');assert b'42\r\n' in μέτρηση,μέτρηση
+            assert 'τιμή = 21\r\nprint(τιμή * 2)'.encode() in κέλυφος('cat πρώτος.py')
+            μέτρηση=κέλυφος('python πρώτος.py');assert b'42\r\n' in μέτρηση,μέτρηση
             # Close the first shell with its actual title-bar X; second editor resumes.
             στέλνω(κλικ_κουμπί(560,63),b'TERMINAL FOCUS 2');δείκτης_χειρισμού_συμβάν(.2)
             εντολή_λειτουργία();στέλνω(b':wq\r')
             assert b'two:/' in κέλυφος('echo "$NAME:$PWD"')
-            assert '두 번째 Παράθυρο'.encode() in κέλυφος('cat 둘째.txt')
+            assert '두 번째 Παράθυρο'.encode() in κέλυφος('cat δεύτερος.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            στέλνω('vi 둘째.txt\n'.encode(),b'NORMAL');στέλνω(b'xu',b'NORMAL')
+            στέλνω('vi δεύτερος.txt\n'.encode(),b'NORMAL');στέλνω(b'xu',b'NORMAL')
             στέλνω(b'iX',b'INSERT');εντολή_λειτουργία();στέλνω(b':q\r',b'Unsaved')
-            στέλνω(b':q!\r');assert '두 번째 Παράθυρο'.encode() in κέλυφος('cat 둘째.txt')
+            στέλνω(b':q!\r');assert '두 번째 Παράθυρο'.encode() in κέλυφος('cat δεύτερος.txt')
             στέλνω(συντόμευση_τιμή(1),b'TERMINAL FOCUS 1');δείκτης_χειρισμού_συμβάν(.2)
             στέλνω(συντόμευση_τιμή(1),b'TERMINAL FOCUS 3');δείκτης_χειρισμού_συμβάν(.2)
             στέλνω(συντόμευση_τιμή(1),b'TERMINAL FOCUS 4');δείκτης_χειρισμού_συμβάν(.2)

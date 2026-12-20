@@ -36,7 +36,7 @@ extern int cleachdaiche_cuir_a_steach(uintptr_t cur_a_steach_puing, uintptr_t st
 extern void cleachdaiche_return(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t freumh_ADDRESS[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t meadhan[4][512] __attribute__((aligned(4096)));
 static uint64_t duilleag_Liosta[cleachdaiche_duilleag_COUNT] __attribute__((aligned(4096)));
 static uint8_t ceadan_Liosta[cleachdaiche_duilleag_COUNT];
 static int gnìomhach, faidhle_Liosta[16], 리눅스규약;
@@ -48,7 +48,7 @@ extern int32_t 자바흐름만들기(void),자바흐름묶기(int32_t,int32_t,in
 static int 통신끝점닫기(unsigned faidhle_làmhrachan){return faidhle_làmhrachan<40?자바전문닫기(faidhle_làmhrachan):자바흐름닫기(faidhle_làmhrachan);}
 static uint64_t FREQUENCY, 마감시각;
 static uintptr_t 동적기억끝;
-// eitean_VALUE 셸이 준비한 UTF-8 인수. EL0에는 ionstans_VALUE 호출만 제공한다.
+// eitean_VALUE 셸이 준비한 UTF-8 Argamaidean. EL0에는 ionstans_VALUE 호출만 제공한다.
 static unsigned 전달인수개수, 전달인수길이[8];
 static unsigned char 전달인수[8][256];
 typedef struct {
@@ -101,22 +101,22 @@ static void Stad_TIMEOUT(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void Start_TIMEOUT(void) {
-    uint64_t 간격 = FREQUENCY * 2, cuir_an_comas = 1;
-    마감시각 = cleoc_VALUE() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(cuir_an_comas) : "memory");
+    uint64_t Beàrnadh = FREQUENCY * 2, cuir_an_comas = 1;
+    마감시각 = cleoc_VALUE() + Beàrnadh;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(Beàrnadh), "r"(cuir_an_comas) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned dàta_bac = 0; dàta_bac < 4; dàta_bac++) {
-        freumh_ADDRESS[dàta_bac] = (uintptr_t)가운데[dàta_bac] | 3;
+        freumh_ADDRESS[dàta_bac] = (uintptr_t)meadhan[dàta_bac] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t ADDRESS = ((uintptr_t)dàta_bac << 30) | ((uintptr_t)순번 << 21);
-            가운데[dàta_bac][순번] = ADDRESS | 1 | 접근표시 | cleachdaiche_chan_eil_gnìomhaich;
-            if (ADDRESS >= 0xfc000000ul) 가운데[dàta_bac][순번] |= chan_eil_gnìomhaich_cead; // Device-nGnRnE
-            else 가운데[dàta_bac][순번] |= àbhaisteach_cuimhne; // Normal, non-cacheable
+            meadhan[dàta_bac][순번] = ADDRESS | 1 | 접근표시 | cleachdaiche_chan_eil_gnìomhaich;
+            if (ADDRESS >= 0xfc000000ul) meadhan[dàta_bac][순번] |= chan_eil_gnìomhaich_cead; // Device-nGnRnE
+            else meadhan[dàta_bac][순번] |= àbhaisteach_cuimhne; // Normal, non-cacheable
         }
     }
     for (unsigned SECOND_VALUE = 0; SECOND_VALUE < cleachdaiche_duilleag_COUNT / 512; SECOND_VALUE++)
-        가운데[0][(cleachdaiche_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(duilleag_Liosta + SECOND_VALUE * 512) | 3;
+        meadhan[0][(cleachdaiche_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(duilleag_Liosta + SECOND_VALUE * 512) | 3;
     for (unsigned 순번 = 0; 순번 < cleachdaiche_duilleag_COUNT; 순번++) duilleag_Liosta[순번] = (cleachdaiche_BASE + 순번 * meud_na_duilleige) | eitean_duilleag;
     uint64_t cuimhne_buadh_clàraich = 0x4400, ADDRESS_eadar_theangachadh_smachd = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -147,7 +147,7 @@ void 사용자체계준비(void) {
 }
 
 typedef struct {
-    unsigned char 형식식별[16]; uint16_t TYPE_roinn_seòrsa, inneal_TYPE; uint32_t 판번호;
+    unsigned char 형식식별[16]; uint16_t TYPE_roinn_seòrsa, inneal_TYPE; uint32_t Tionndadh;
     uint64_t cur_a_steach_puing, ap_bann_cinn_OFFSET, earrann_bann_cinn_OFFSET; uint32_t 설정비트;
     uint16_t 실행머리크기, ap_bann_cinn_cur_a_steach_atharraich_am_meud, ap_bann_cinn_COUNT, earrann_bann_cinn_cur_a_steach_atharraich_am_meud, earrann_bann_cinn_COUNT, earrann_ainm_clàr_INDEX;
 } 실행파일머리;
@@ -167,9 +167,9 @@ static int 부가정보검사(const unsigned char *dàta_suidhich, size_t atharr
         const unsigned char Ainm[] = {'J','K','O','R','O','S',0};
         int 일치 = 낱말들[0] == sizeof(Ainm) && 낱말들[1] == 4 && 낱말들[2] == 1;
         if (일치) for (unsigned 순번 = 0; 순번 < sizeof(Ainm); 순번++) if (dàta_suidhich[현재위치 + 순번] != Ainm[순번]) 일치 = 0;
-        uint32_t 판번호 = 0;
-        if (일치) memcpy(&판번호, dàta_suidhich + 현재위치 + 이름영역크기, 4);
-        if (일치 && 판번호 == 1) return 1;
+        uint32_t Tionndadh = 0;
+        if (일치) memcpy(&Tionndadh, dàta_suidhich + 현재위치 + 이름영역크기, 4);
+        if (일치 && Tionndadh == 1) return 1;
         현재위치 += 이름영역크기 + 설명크기;
     }
     return 0;
@@ -179,7 +179,7 @@ static int 실행파일검사(const unsigned char *dàta, size_t atharraich_am_m
     실행파일머리 실행머리; memcpy(&실행머리, dàta, sizeof(실행머리));
     if (실행머리.형식식별[0] != 127 || 실행머리.형식식별[1] != 'E' || 실행머리.형식식별[2] != 'L' || 실행머리.형식식별[3] != 'F' ||
         실행머리.형식식별[4] != 2 || 실행머리.형식식별[5] != 1 || 실행머리.형식식별[6] != 1 || (실행머리.형식식별[7] != 0 && (!리눅스방식 || 실행머리.형식식별[7] != 3)) ||
-        실행머리.TYPE_roinn_seòrsa != 2 || 실행머리.inneal_TYPE != 183 || 실행머리.판번호 != 1 || 실행머리.설정비트 || 실행머리.실행머리크기 != sizeof(실행머리) ||
+        실행머리.TYPE_roinn_seòrsa != 2 || 실행머리.inneal_TYPE != 183 || 실행머리.Tionndadh != 1 || 실행머리.설정비트 || 실행머리.실행머리크기 != sizeof(실행머리) ||
         실행머리.ap_bann_cinn_cur_a_steach_atharraich_am_meud != sizeof(실행파일구획) || !실행머리.ap_bann_cinn_COUNT || 실행머리.ap_bann_cinn_COUNT > 16 ||
         실행머리.ap_bann_cinn_OFFSET < sizeof(실행머리) || !포함된범위(실행머리.ap_bann_cinn_OFFSET, (uint64_t)실행머리.ap_bann_cinn_COUNT * sizeof(실행파일구획), atharraich_am_meud)) return 사용자실행파일오류;
     uint8_t 사용량[(cleachdaiche_IMAGE_crìochnaich - cleachdaiche_BASE) / meud_na_duilleige] = {0};
@@ -248,9 +248,9 @@ static int 주소출력검사(uintptr_t 가리킴값, uintptr_t faid_tomhaire, p
     if (*수용량 && !사용자범위(가리킴값, *수용량, 1)) return -14;
     return 0;
 }
-static void 주소출력(uintptr_t 가리킴값, uintptr_t faid_tomhaire, pk_socklen_t 수용량, int ADDRESS, int 접속번호) {
+static void 주소출력(uintptr_t 가리킴값, uintptr_t faid_tomhaire, pk_socklen_t 수용량, int ADDRESS, int Àireamh_a_phuirt) {
     struct pk_sockaddr_in VALUE; memset(&VALUE, 0, sizeof(VALUE));
-    VALUE.sin_family = AF_INET; VALUE.sin_port = pk_htons(접속번호); VALUE.sin_addr.s_addr = pk_htonl(ADDRESS);
+    VALUE.sin_family = AF_INET; VALUE.sin_port = pk_htons(Àireamh_a_phuirt); VALUE.sin_addr.s_addr = pk_htonl(ADDRESS);
     if (수용량) memcpy((void *)가리킴값, &VALUE, 수용량);
     pk_socklen_t faid_VALUE = sizeof(VALUE); memcpy((void *)faid_tomhaire, &faid_VALUE, sizeof(faid_VALUE));
 }
@@ -261,7 +261,7 @@ static intptr_t 자체체계호출(cleachdaiche_frèam *faidhle_cur_a_steach) {
     int faidhle_làmhrachan, tomhas;
     switch (faidhle_cur_a_steach->clàraich_dàta[8]) {
     case 0: return 1; // 자체 ABI 버전
-    case 1: // write: tomhaire 전체를 검사한 Air_ais_VALUE 출력/faidhle atharraich_VALUE
+    case 1: // write: tomhaire 전체를 검사한 Air_ais_VALUE às_chur/faidhle atharraich_VALUE
         if (còd_a_charactair > 65536) return -22;
         if (!사용자범위(SECOND_VALUE, còd_a_charactair, 0)) return -14;
         if (첫째값 == 1 || 첫째값 == 2) {
@@ -363,7 +363,7 @@ static intptr_t 자체체계호출(cleachdaiche_frèam *faidhle_cur_a_steach) {
         tomhas=(int32_t)보드글자읽기();
         if(tomhas==-4096)return tomhas;
         Start_TIMEOUT();return tomhas<0?-11:tomhas;
-    case 17: { // 유한한 협력 fuirich_VALUE: 통신 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
+    case 17: { // 유한한 협력 fuirich_VALUE: Conaltradh 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
         if (첫째값 > 100) return -22;
         uint64_t crìochnaich_TIME = cleoc_VALUE() + FREQUENCY * 첫째값 / 1000;
         do { 통신망살피기(); 파일전송살피기(); __asm__ volatile("yield"); } while (cleoc_VALUE() < crìochnaich_TIME);
@@ -384,7 +384,7 @@ static intptr_t 자체체계호출(cleachdaiche_frèam *faidhle_cur_a_steach) {
     case 21:
         if(còd_a_charactair>127)return -22;if(!사용자범위(SECOND_VALUE,còd_a_charactair*sizeof(uint32_t),0))return -14;
         return 화면글(sealbhadair_nì,첫째값,(const uint32_t *)SECOND_VALUE,còd_a_charactair);
-    case 22: // 화면 atharraich_am_meud ceist_VALUE: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // sgàilean atharraich_am_meud ceist_VALUE: 0=leud, 1=àirde. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(cleachdaiche_frèam *faidhle_cur_a_steach) {
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(cleachdaiche_frèam *faidhle_cur_a_steach) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(faidhle_cur_a_steach) : 자체체계호출(faidhle_cur_a_steach);
 }
 static void return_eitean(cleachdaiche_frèam *faidhle_cur_a_steach, int tomhas) {
@@ -581,3 +581,14 @@ uintptr_t bòrd_cleachdaiche_dearbh(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].dàta, 잘못된실행항목들[순번].atharraich_am_meud) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(bòrd_cleachdaiche_dearbh) board_user_validate __attribute__((alias("bòrd_cleachdaiche_dearbh")));
+extern __typeof__(bòrd_cleachdaiche_faidhle) board_user_file __attribute__((alias("bòrd_cleachdaiche_faidhle")));
+extern __typeof__(bòrd_cleachdaiche_ruith) board_user_run __attribute__((alias("bòrd_cleachdaiche_ruith")));
+extern __typeof__(bòrd_uidheam_smachd_cleachdaiche) board_user_control __attribute__((alias("bòrd_uidheam_smachd_cleachdaiche")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자예외) user_exception __attribute__((alias("사용자예외")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

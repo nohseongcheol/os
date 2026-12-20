@@ -17,17 +17,17 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 OpenJDK는 Java berkas 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI Sambung,
 Kelas_VALUE 라이브러리의 C/C++ implementasi, apl_peluncur, modul_VALUE build_foto 및 buat 도구를 함께 빌드한다.
 따라서 Asli AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
-공식 절차는 [OpenJDK bangun 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
+공식 절차는 [OpenJDK bangun Dokumentasi](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
 
 ## sumber_pohon bangun perintah
 
-호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ 컴파일러·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux pustaka 빌드에는 X11·font_VALUE 등의
-개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
+호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ kompilator·Autoconf·Make와
+perkembangan 헤더를 준비한다. Swing/AWT의 Linux pustaka 빌드에는 X11·font_VALUE 등의
+perkembangan 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
 cd /home/user/jkoros
-python3 compiler/컴파일러.py --target openjdk-build \
+python3 compiler/kompilator.py --target openjdk-build \
   --java-home /jalur/부트JDK --jobs 2 \
   -o compiler/build/openjdk-linux /jalur/OpenJDK소스
 ```
@@ -40,7 +40,7 @@ sumber_pohon·bangun·부트 JDK 경로에 공백을 허용하지 않는다. 다
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI pustaka
-- `jkoros-openjdk-build.json`: tahap_VALUE·perintah·sumber_pohon 식별 hash_file·성공/kegagalan_VALUE·ABI 검사
+- `jkoros-openjdk-build.json`: tahap_VALUE·perintah·sumber_pohon 식별 hash_file·keberhasilan/kegagalan_VALUE·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 LOG_VALUE
 
 실패하면 Keluar_apl 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -51,7 +51,7 @@ sumber_pohon 빌드만으로 Asli kernel_VALUE Jalankan_perintah 시험을 통�
 다음은 그러한 도구를 준비한 환경에서 사용하는 형식이다.
 
 ```sh
-python3 compiler/컴파일러.py --target openjdk-build \
+python3 compiler/kompilator.py --target openjdk-build \
   --java-home /jalur/호스트용부트JDK \
   --openjdk-target aarch64-linux-gnu \
   --cc /교차도구/bin/aarch64-linux-gnu-gcc \
@@ -73,8 +73,8 @@ bangun 도구는 `build/openjdk-port/host`의 별도 Alpine x86_64 환경에 준
 이 환경은 bangun 호스트용이며 Asli kernel_VALUE 이미지에 들어가지 않는다.
 
 이 소스로 `make images`를 완료하고, 생성한 **OpenJDK 25.0.4-internal / Linux x86_64 musl**의
-java·javac Jalankan_perintah 시험을 통과했다. 기존 컴파일러 회귀 시험과 새 bangun jalur 시험도
-총 **25개 teruskan_VALUE**했다. 공식 배포 바이너리나 Java SE 호환 인증을 받은 배포판은 아니다.
+java·javac Jalankan_perintah 시험을 통과했다. 기존 kompilator 회귀 시험과 새 bangun jalur 시험도
+총 **25개 teruskan_VALUE**했다. 공식 Distribusi 바이너리나 Java SE 호환 인증을 받은 배포판은 아니다.
 [통합 validasi LOG_baris](build/openjdk-port/verification.json)은 bangun 산출물과 Jalankan_perintah 시험의
 java·libjvm 해시가 일치하는지도 확인한 결과다.
 
@@ -82,7 +82,7 @@ java·libjvm 해시가 일치하는지도 확인한 결과다.
 [Jalankan_perintah pengujian](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 Jalankan_perintah 시험은 새로 빌드한 java/javac로 한글 sumber_pohon, long/double, UTF-8 berkas,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 aktual_data JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 aktual_data JFrame layar 시험을 뜻하지 않는다.
 Linux에서 한 시험이 Asli kernel_VALUE 시험으로 바뀌는 것은 아니다.
 
 ```sh
@@ -164,22 +164,22 @@ OpenJDK의 네이티브 VM도 sistem_operasi ABI를 갖춘 ruang_pengguna 프로
    표준 berkas/Jam 인터페이스, galat INDEX·C 런타임·target sysroot를 구현한다.
 2. **aktual_data 네이티브 스레드와 sinkro**: pthread에 대응하는 스케줄링·TLS·뮤텍스·kondisi variabel_VALUE,
    원자 bedah_VALUE·Memori_data urutan_VALUE·중단/깨우기, 신호/pengecualian 문맥과 가드 페이지를 제공한다.
-   saat_ini_item vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
+   saat_ini_item vi/Swing의 Masukan 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 pustaka·TLS 또는 이식에 맞는 statik_VALUE Sambung,
-   JVM 네이티브 simbol 해결, 영속 berkas 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
+   JVM 네이티브 simbol 해결, 영속 berkas 시스템, 일반 프로그램의 2초 Batas 재설계를 수행한다.
 4. **HotSpot OS 포트**: bangun 시스템과 `src/hotspot/os`, `os_cpu`에 Asli OS/AArch64 경계를
    구현한다. 기존 AArch64 perintah 생성기는 재사용할 수 있지만 OS 종속부를 구현해야 한다.
    첫 Jalankan_perintah 목표는 `java -Xint -version`과 작은 HelloWorld다.
 5. **Kelas_VALUE pustaka·javac**: java.base의 JNI/berkas/네트워크/프로세스 연결과 modul_VALUE 적재를
    구현한 BACK_VALUE Asli kernel_VALUE 안에서 `javac Hello.java`, `java Hello`를 확인한다.
-6. **GUI와 eksternal_VALUE 네트워크**: AWT/Java2D의 Jendela·입력·font_VALUE 백엔드와 aktual_data NIC/TCP/IP를
+6. **GUI와 eksternal_VALUE 네트워크**: AWT/Java2D의 Jendela·Masukan·font_VALUE 백엔드와 aktual_data NIC/TCP/IP를
    이식한다. saat_ini_item Asli Swing 부분집합이나 루프백 API가 OpenJDK의 구현을 대신하지 않는다.
 7. **validasi**: 단계별 OS ABI pengujian, OpenJDK jtreg pengujian, GUI/한글/네트워크 부하 pengujian,
    aktual_data Pi4 검증을 수행한다. 일부 pengujian 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.
 
 근거가 되는 OpenJDK CODE_VALUE:
 [POSIX Memori_data·OS implementasi](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/posix/os_posix.cpp),
-[Linux AArch64 OS 경계](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
+[Linux AArch64 OS batas](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
 [Linux 스레드·신호·Memori_data Proses_VALUE_entri](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/linux/os_linux.cpp).
 
 Asli Java AOT 자체를 OpenJDK의 Java CODE_VALUE 전체를 처리하도록 확장하는 경로도 별도 개발이다.

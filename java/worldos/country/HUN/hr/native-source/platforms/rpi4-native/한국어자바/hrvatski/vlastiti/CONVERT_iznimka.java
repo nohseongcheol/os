@@ -6,10 +6,10 @@ final class CONVERT_iznimka {
     private CONVERT_iznimka() {}
     public static U_I_iznimka U_I(java.io.IOException GREŠKA) {
         if (GREŠKA instanceof U_I_iznimka) return (U_I_iznimka)GREŠKA;
-        if (GREŠKA instanceof java.net.SocketTimeoutException) return new čekaj_TIMEOUT_iznimka("통신 대기시간을 넘었습니다.");
-        if (GREŠKA instanceof java.net.UnknownHostException) return new adresa_LOOKUP_iznimka("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
-        if (GREŠKA instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 COLUMN_VALUE 수 없습니다.");
-        if (GREŠKA instanceof java.net.SocketException) return new 통신예외("통신 Spoji_se 작업 kvar_VALUE: " + GREŠKA.getMessage());
+        if (GREŠKA instanceof java.net.SocketTimeoutException) return new čekaj_TIMEOUT_iznimka("komuniciranje 대기시간을 넘었습니다.");
+        if (GREŠKA instanceof java.net.UnknownHostException) return new adresa_LOOKUP_iznimka("주소를 확인할 broj 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
+        if (GREŠKA instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 COLUMN_VALUE broj 없습니다.");
+        if (GREŠKA instanceof java.net.SocketException) return new 통신예외("komuniciranje Spoji_se 작업 kvar_VALUE: " + GREŠKA.getMessage());
         return new U_I_iznimka("U_I 작업 kvar_VALUE: " + GREŠKA.getMessage());
     }
     public static RuntimeException Izvrši_naredba(RuntimeException GREŠKA) {

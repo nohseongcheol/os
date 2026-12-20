@@ -16,7 +16,7 @@ public class Mtandao {
             입력흐름 입력 = UNGANISHA.입력();
             출력.수쓰기(입력.읽기());
         } catch (대기시간초과예외 kosa) {
-            출력.andika_laini(kosa.설명());
+            출력.andika_laini(kosa.Maelezo());
         } finally {
             UNGANISHA.funga();
         }
@@ -31,13 +31,13 @@ mtumiaji 예제에서 직접 호출할 필요가 없다. `try/catch/throws` 등 
 
 | tabaka_thamani_55654bf1 | 한국어 호출 |
 |---|---|
-| muunganisho | `unda(anwani, namba_ya_kituo)`, `입력()`, `출력()`, `대기시간(밀리초)`, `namba_ya_kituo()`, `jirani_namba_ya_kituo()`, `연결됨()`, `닫힘()`, `funga()` |
-| 수신창구 | `unda(namba_ya_kituo)`, `받기()`, `namba_ya_kituo()`, `대기시간(밀리초)`, `닫힘()`, `funga()` |
+| muunganisho | `unda(anwani, namba_ya_kituo)`, `입력()`, `출력()`, `대기시간(millisekunde)`, `namba_ya_kituo()`, `jirani_namba_ya_kituo()`, `연결됨()`, `닫힘()`, `funga()` |
+| 수신창구 | `unda(namba_ya_kituo)`, `받기()`, `namba_ya_kituo()`, `대기시간(millisekunde)`, `닫힘()`, `funga()` |
 | 입력흐름 | `읽기()`, `읽기(byte[])`, `읽기(byte[], endesha, urefu_thamani)`, `funga()` |
 | 출력흐름 | `andika(int)`, `andika(byte[])`, `andika(byte[], endesha, urefu_thamani)`, `내보내기()`, `funga()` |
-| 전문통로 | `unda(namba_ya_kituo)`, `tuma(anwani, namba_ya_kituo, SMS)`, `받기()`, `대기시간(밀리초)`, `namba_ya_kituo()`, `닫힘()`, `funga()` |
+| 전문통로 | `unda(namba_ya_kituo)`, `tuma(anwani, namba_ya_kituo, SMS)`, `받기()`, `대기시간(millisekunde)`, `namba_ya_kituo()`, `닫힘()`, `funga()` |
 | 연결통신 | `unda(...)`, `수신열기(...)`는 위 한국어 객체를 반환 |
-| 검사 | `참인지(sharti, 까닭)` |
+| 검사 | `참인지(sharti, sababu)` |
 
 TCP 입력은 한 번에 요청한 모든 바이트가 도착한다고 가정하지 않는다.
 `읽기()`의 faili 끝은 -1, ARRAY_thamani 읽기의 반환값은 halisi_data 읽은 길이다.
@@ -50,8 +50,8 @@ UDP 전문은 현재 자체 커널에서 512바이트까지 받으며, 주소는
 
 ## 한국어 vighairi
 
-모든 아래 클래스는 hali_ya_chaguo_msingi 생성자, `새예외("설명")` 형태의 tungo_thamani 생성자와
-`설명()`을 제공한다. halisi_data 생성 문법은 `new 대기시간초과예외("subiri_hali 끝")`이다.
+모든 아래 클래스는 hali_ya_chaguo_msingi 생성자, `새예외("Maelezo")` 형태의 tungo_thamani 생성자와
+`Maelezo()`을 제공한다. halisi_data 생성 문법은 `new 대기시간초과예외("subiri_hali 끝")`이다.
 
 | 한국어 vighairi | 상위 tabaka_thamani_55654bf1 / 용도 |
 |---|---|
@@ -92,7 +92,7 @@ vighairi 유형은 기존 Java 규약을 따른다.
 cd /home/user/jkoros/platforms/rpi4-native
 make jenga_mfumo
 javac --release 8 -encoding UTF-8 -cp dist/jkoros-native-korean.jar \
-  -d build/한국어사용 시험/자바/한국어통신시험.java
+  -d build/한국어사용 Majaribio/Java/한국어통신시험.java
 python3 Zana/tekeleza_faili.py build/한국어사용/한국어통신시험.class
 make test-jvm
 ```
@@ -101,17 +101,17 @@ make test-jvm
 tabaka_thamani_55654bf1 경로로 사용한다. chanzo_mti 묶음은 `dist/jkoros-native-korean-sources.zip`이다.
 게스트의 제한형 `javac`는 한국어 예외의 `throws` 선언과 그 import를 인식한다.
 자체 JVM의 Thread.interrupt 동작을 새로 구현한 것은 아니다.
-try/catch·kipengee_thamani·소켓 예제 전체의 chanzo_mti 컴파일은 mwenyeji javac를 사용한다.
+try/catch·kipengee_thamani·소켓 mifano 전체의 chanzo_mti 컴파일은 mwenyeji javac를 사용한다.
 `/example/java/파일예제.java`는 게스트 javac로도 컴파일할 수 있다.
 
 halisi_data TCP/UDP 예제는 [네트워크예제.java](../../../example/java/네트워크예제.java),
 tekeleza_amri 절차는 [example NISOME_eb81d7d9](../../../example/README.md),
 chanzo_mti 명명 원칙은 [명명 NISOME_eb81d7d9](../명명/NISOME_eb81d7d9.md)에 있다.
 
-## Swing dirisha 예제
+## Swing dirisha mifano
 
 `/example/java/창예제.java`와 컴파일된 `.class`가 부팅 시 준비된다.
-`cd /example/java` 다음 `java 창예제`로 연다. Jina 입력, 인사하기 버튼,
+`cd /example/java` Mbele `java 창예제`로 연다. Jina 입력, 인사하기 버튼,
 인사말과 bofya_thamani 횟수 onyesha_upya, X 닫기를 지원한다.
 
 | 기능 | 한국어 직접 API |
@@ -119,10 +119,10 @@ chanzo_mti 명명 원칙은 [명명 NISOME_eb81d7d9](../명명/NISOME_eb81d7d9.m
 | Runnable / run | `실행할일.tekeleza_kazi()` |
 | ActionListener / actionPerformed | `동작받이.동작받기(동작알림 알림)` |
 | ActionEvent | `동작알림.amri_SMS()`, `tukio_chanzo()`, `kielezo()` |
-| JFrame | `dirisha(dirisha_Kichwa, 폭, 높이)`, `jumlisha_elementi(화면구성요소)`, `onyesha_dirisha()`, `funga()`, `보이는가()` |
-| JButton | `kitufe(SMS, 가로, 세로, 폭, 높이, 받이)`, `동작맡기기(받이)` |
+| JFrame | `dirisha(dirisha_Kichwa, 폭, Urefu)`, `jumlisha_elementi(화면구성요소)`, `onyesha_dirisha()`, `funga()`, `보이는가()` |
+| JButton | `kitufe(SMS, 가로, 세로, 폭, Urefu, 받이)`, `동작맡기기(받이)` |
 | JLabel / JTextField | `lebo(...)`, `SMS_uga(...)` |
-| 공통 화면 elementi_thamani | `화면구성요소.글읽기()`, `andika_SMS(SMS)`, `자리정하기(가로, 세로, 폭, 높이)` |
+| 공통 화면 elementi_thamani | `화면구성요소.글읽기()`, `andika_SMS(SMS)`, `자리정하기(가로, 세로, 폭, Urefu)` |
 | SwingUtilities.invokeLater | `tukio_foleni.나중에실행(실행할일)`, `사건처리중인가()` |
 | Thread | `작업가닥(실행할일)`, `Anza_kazi()`, `기다리기()`, `살아있는가()`, `ahirisha_kazi()` |
 | 명령행 | `endesha()`, `실행인수.개수()`, `실행인수.SMS(순번)` |
@@ -152,7 +152,7 @@ public class 가닥예제 implements 실행할일 {
 
 `example/java`의 다섯 소스는 예약어·리터럴 외 식별자를 한국어로 작성한다.
 ARRAY_thamani 인수 대신 `실행인수`, 길이는 `문자.바이트수`를 사용한다.
-표준 Java의 `main(String[])`도 계속 지원한다. 둘 다 정의되어 있으면
+표준 Java의 `main(String[])`도 Endelea 지원한다. wili 다 정의되어 있으면
 자체 실행기는 인수 없는 `endesha()`을 우선한다.
 기존 한국어 화면 래퍼의 표준 `Component`/`Runnable`/`ActionListener` 인수와
 `작업.endesha(Runnable)`을 사용하던 코드는 새 한국어 계약으로 수정하고 재컴파일한다.

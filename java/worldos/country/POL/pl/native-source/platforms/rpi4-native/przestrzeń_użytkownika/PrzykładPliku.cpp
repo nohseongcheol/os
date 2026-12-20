@@ -17,13 +17,13 @@ extern "C" int START_użytkownik_program(int) {
     double liczba_zmiennoprzecinkowa_WARTOŚĆ = liczba_zmiennoprzecinkowa_umieścić * 2.0 + 0.5;
     if (사용자호출(0, 0, 0, 0, 0, 0, 0) != 1 || liczba_zmiennoprzecinkowa_WARTOŚĆ != 3.0) return 16;
     static const char treść_WARTOŚĆ_cb0f2404[] = "EL0 C++ → posix-kor → Java nazwa_pliku · 안녕하세요 😀\n";
-    char 읽은값[sizeof(treść_WARTOŚĆ_cb0f2404)] = {};
+    char odczytanaWartość[sizeof(treść_WARTOŚĆ_cb0f2404)] = {};
     {
         Automatyczna_Plik nazwa_pliku("przestrzeń_użytkownika.txt");
         int INDEKS = nazwa_pliku.deskryptor_wpis();
         if (INDEKS < 0 || zapis_Plik_dane(INDEKS, treść_WARTOŚĆ_cb0f2404, sizeof(treść_WARTOŚĆ_cb0f2404)) != sizeof(treść_WARTOŚĆ_cb0f2404)) return 2;
-        if (szukać_Plik(INDEKS, 0, 처음기준) || 파일자료읽기(INDEKS, 읽은값, sizeof(읽은값)) != sizeof(읽은값)) return 3;
-        for (unsigned 순번 = 0; 순번 < sizeof(treść_WARTOŚĆ_cb0f2404); 순번++) if (읽은값[순번] != treść_WARTOŚĆ_cb0f2404[순번]) return 4;
+        if (szukać_Plik(INDEKS, 0, 처음기준) || 파일자료읽기(INDEKS, odczytanaWartość, sizeof(odczytanaWartość)) != sizeof(odczytanaWartość)) return 3;
+        for (unsigned 순번 = 0; 순번 < sizeof(treść_WARTOŚĆ_cb0f2404); 순번++) if (odczytanaWartość[순번] != treść_WARTOŚĆ_cb0f2404[순번]) return 4;
     }
     if (소멸횟수 != 1) return 5;
     if (zapis_Plik_dane(1, treść_WARTOŚĆ_cb0f2404, sizeof(treść_WARTOŚĆ_cb0f2404) - 1) != sizeof(treść_WARTOŚĆ_cb0f2404) - 1) return 6;

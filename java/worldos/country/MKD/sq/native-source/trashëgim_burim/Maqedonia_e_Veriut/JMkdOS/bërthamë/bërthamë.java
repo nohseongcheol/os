@@ -3,7 +3,7 @@ package Maqedonia_e_Veriut.JMkdOS.bërthamë;
 
 import Maqedonia_e_Veriut.JMkdOS.기억공간.Memorie_menaxher;
 import Maqedonia_e_Veriut.JMkdOS.기억공간.faqe_menaxher;
-import Maqedonia_e_Veriut.JMkdOS.입력.입력관리자;
+import Maqedonia_e_Veriut.JMkdOS.Hyrje.입력관리자;
 import Maqedonia_e_Veriut.JMkdOS.작업.Proces_VALUE;
 import Maqedonia_e_Veriut.JMkdOS.작업.Planifikuesi;
 import Maqedonia_e_Veriut.JMkdOS.체계호출.체계호출;

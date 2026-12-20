@@ -2,7 +2,7 @@
 package 한국어.자체;
 /** 자체 화면에서 ᎠᏛᏁᎵᏓ 알림을 보내는 ᎠᏐᏅᏍᏙᏗ. */
 public final class ᎠᏐᏅᏍᏙᏗ extends 화면구성요소 {
-    public ᎠᏐᏅᏍᏙᏗ(String ᎠᎪᎵᏰᏗ, int 가로, int 세로, int 폭, int 높이, 동작받이 받이) {
+    public ᎠᏐᏅᏍᏙᏗ(String ᎠᎪᎵᏰᏗ, int 가로, int 세로, int 폭, int ᎢᎦᏘ, 동작받이 받이) {
         throw new 상태예외("자체 JVM의 한국어 ᎠᏐᏅᏍᏙᏗ 생성 기능이 필요합니다.");
     }
     public native void 동작맡기기(동작받이 받이);

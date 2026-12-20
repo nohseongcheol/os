@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""eyona_yenzekileyo_iingcombolo RFB 클라이언트로 QEMU 창의 한글/iqhosha_ixabiso/클립보드/마우스와 화면 전송을 검사한다."""
+"""eyona_yenzekileyo_iingcombolo RFB 클라이언트로 QEMU 창의 한글/iqhosha_ixabiso/클립보드/마우스와 Iskrini 전송을 검사한다."""
 import hashlib
 import json
 import re
@@ -61,7 +61,7 @@ def Phumeza():
             까지('한글 읽'.encode(),Ukulinganisa_ixabiso); 까지(b'jkoros-native> ',Ukulinganisa_ixabiso)
             Ukulinganisa_ixabiso=len(대화기록); 글자입력('help ko\n')
             까지('한/영 iqhosha_ixabiso, Shift+Space 또는 F9'.encode(),Ukulinganisa_ixabiso); 까지(b'jkoros-native> ',Ukulinganisa_ixabiso)
-            Ukulinganisa_ixabiso=len(대화기록); 글자입력('clear\necho "VNC 한글 입력 😀"\n'); 까지('VNC 한글 입력 😀\r\n'.encode(),Ukulinganisa_ixabiso)
+            Ukulinganisa_ixabiso=len(대화기록); 글자입력('clear\necho "VNC 한글 Igalelo 😀"\n'); 까지('VNC 한글 Igalelo 😀\r\n'.encode(),Ukulinganisa_ixabiso)
             Ukulinganisa_ixabiso=len(대화기록); 누름값(0xffe3); 누름값(ord('u')); 누름값(ord('u'),False); 누름값(0xffe3,False); 글자입력('echo CONTROL_OK\n'); 까지(b'\r\nCONTROL_OK\r\n',Ukulinganisa_ixabiso)
             # A shared clipboard is not a paste command. Require explicit Ctrl+Shift+V.
             indawo_yogcino_ixabiso='echo "beka_ixabiso 완료"\n'.encode(); Ukulinganisa_ixabiso=len(대화기록)

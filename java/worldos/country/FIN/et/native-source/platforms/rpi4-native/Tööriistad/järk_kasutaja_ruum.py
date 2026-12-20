@@ -34,7 +34,7 @@ def avama_kasutaja_ruum(juur_tee, hoidla_tee, _15_kompilaator, 시플플번역�
         tund_tee = Path(작업경로)
         Täida_käsk(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', tund_tee, '-sourcepath', tund_tee, '-d', tund_tee] +
-            [andmed_ametikoht for andmed_ametikoht in sorted((hoidla_tee / 'os/kasutaja/자바').glob('*.java')) if andmed_ametikoht.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [andmed_ametikoht for andmed_ametikoht in sorted((hoidla_tee / 'os/kasutaja/Java').glob('*.java')) if andmed_ametikoht.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         Täida_käsk(['sh', hoidla_tee / 'compiler/미리번역.sh', '--entry', 'tööriist_kirje.Käivita_2',
              '--profile', 'user', '--heap-words', '1048576', '-o', toodang / 'java-tools.c'] + sorted(tund_tee.glob('*.class')))
     압축해제경로 = juur_tee / 'vendor/uzlib'

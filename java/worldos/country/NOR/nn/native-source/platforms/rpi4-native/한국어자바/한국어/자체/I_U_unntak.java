@@ -4,6 +4,6 @@ package 한국어.자체;
 /** 한국어로 erklæring·던지기·잡기를 할 수 있는 I_U_unntak. */
 public class I_U_unntak extends java.io.IOException {
     public I_U_unntak() { super(); }
-    public I_U_unntak(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public I_U_unntak(String Skildring) { super(Skildring); }
+    public String Skildring() { return getMessage(); }
 }

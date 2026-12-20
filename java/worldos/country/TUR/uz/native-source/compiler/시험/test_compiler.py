@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.katalog_VALUE = Path(self.임시.name)
 
-    def yig_moq_manba(self, manba, 추가=None, 성공=True, nishon='linux', 내보냄=None):
+    def yig_moq_manba(self, manba, 추가=None, muvaffaqiyat=True, nishon='linux', 내보냄=None):
         yo_l_Ro_yxat = []
         for Nomi, tarkib_VALUE in dict({'시험': manba}, **(추가 or {})).items():
             yo_l = self.katalog_VALUE / (Nomi + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: Buyruq += ['--export', 내보냄]
         o_lchov = subprocess.run(Buyruq + yo_l_Ro_yxat,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if muvaffaqiyat:
             self.assertEqual(o_lchov.returncode, 0, o_lchov.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(o_lchov.returncode, 0)
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         e_lon_qilish = '\n'.join('int VALUE{} = {};'.format(INDEX, INDEX) for INDEX in range(270))
         덧셈 = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
         self.자바대조('public class 시험 { public static int Bajarish() {' + e_lon_qilish +
-                    'VALUE_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'VALUE269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
-                self.yig_moq_manba('public class 시험 { ' + 몸체 + ' }', 성공=False)
+                self.yig_moq_manba('public class 시험 { ' + 몸체 + ' }', muvaffaqiyat=False)
 
     def test_실패시기존출력보존(self):
         출력 = self.katalog_VALUE / 'native'
         출력.write_bytes(b'original-output')
-        self.yig_moq_manba('public class 시험 { public static int Bajarish() { return missing; } }', 성공=False)
+        self.yig_moq_manba('public class 시험 { public static int Bajarish() { return missing; } }', muvaffaqiyat=False)
         self.assertEqual(출력.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.katalog_VALUE / 'native')]))
         # foydalanuvchi ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.yig_moq_manba('public class 시험 { public static int Bajarish() { return qurilma_VALUE.포트읽기(1); } }',
-                    {'qurilma_VALUE': 'public class qurilma_VALUE { public static native int 포트읽기(int VALUE); }'}, 성공=False, nishon='user')
+                    {'qurilma_VALUE': 'public class qurilma_VALUE { public static native int 포트읽기(int VALUE); }'}, muvaffaqiyat=False, nishon='user')
 
     def test_내보내기검증(self):
         manba = 'public class 시험 { public static int Bajarish() { return 0; } static int 호출(int VALUE) { return VALUE; } }'
         self.yig_moq_manba(manba, nishon='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.katalog_VALUE / 'native')]))
-        self.yig_moq_manba(manba, 성공=False, 내보냄='bad;name=시험.호출')
-        self.yig_moq_manba(manba, 성공=False, 내보냄='missing=시험.없음')
+        self.yig_moq_manba(manba, muvaffaqiyat=False, 내보냄='bad;name=시험.호출')
+        self.yig_moq_manba(manba, muvaffaqiyat=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

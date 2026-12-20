@@ -6,7 +6,7 @@ import re
 
 токен_қимат = re.compile(r'(?P<보존>//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|^[ \t]*#[ \t]*include[ \t]*<[^>]*>)|(?P<идентификатор_қимат>[^\W\d]\w*)', re.S | re.M)
 
-def 변환(манбаъ):
+def Табдил_додан(манбаъ):
     def ҷойгузин_кардан_қимат(일치):
         if 일치.lastgroup == '보존':
             return 일치[0]
@@ -25,7 +25,7 @@ def иҷро_кардан_фармон():
             continue
         출력 = 인수.출력 / Файл.relative_to(인수.원본)
         출력.parent.mkdir(parents=True, exist_ok=True)
-        새원문 = 변환(Файл.read_text())
+        새원문 = Табдил_додан(Файл.read_text())
         if not 출력.exists() or 출력.read_text() != 새원문:
             출력.write_text(새원문)
 

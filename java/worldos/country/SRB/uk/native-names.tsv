@@ -1,5 +1,7 @@
 original	localized	status
 _난수파일들	випадковий_Файли	functional-proposal
+test_낱말	test_Слово	functional-proposal
+test_언어	test_Мова	functional-proposal
 가닥	потік_значення_5b72a632	functional-proposal
 가닥객체	потік_об_єкт	functional-proposal
 가닥대상	потік_мета	functional-proposal
@@ -17,12 +19,19 @@ _난수파일들	випадковий_Файли	functional-proposal
 가림	маска_значення	functional-proposal
 가림값	бітова_маска	functional-proposal
 가상기계	ВМ	functional-proposal
+가상기계들	віртуальніМашини	functional-proposal
+가상상자	ДиспетчерVirtualBox	functional-proposal
+가상상자실행	ЗапускЧерезVirtualBox	functional-proposal
 가상주소	віртуальна_адреса	functional-proposal
+가운데	середина	functional-proposal
 가지	гілка_значення	functional-proposal
+가짜상자	ІмітаторVirtualBox	functional-proposal
+간격	Інтервал	functional-proposal
 감시	монітор_значення	functional-proposal
 감시경로	монітор_шлях	functional-proposal
 값	значення	functional-proposal
 값269	значення_269	functional-proposal
+개발	розвиток	functional-proposal
 개발꾸러미	пакет_розробки	functional-proposal
 개발꾸러미내보내기	експортувати_пакет_інструментів_розробки	functional-proposal
 개발꾸러미번역	пакет_інструментів_розробки_компілювати	functional-proposal
@@ -33,7 +42,9 @@ _난수파일들	випадковий_Файли	functional-proposal
 객체	об_єкт_значення	functional-proposal
 객체참조	об_єкт_довідка	functional-proposal
 갱신	оновлювати	functional-proposal
+거리	дистанція	functional-proposal
 거부	відхилити_значення	functional-proposal
+거짓	Хиба	functional-proposal
 검사식	перевіряти_вираз	functional-proposal
 검사자리	перевіряти_посада_9b8e3629	functional-proposal
 검사합	контрольна_сума	functional-proposal
@@ -52,6 +63,7 @@ _난수파일들	випадковий_Файли	functional-proposal
 결과자료	КР_дані	functional-proposal
 겹	накладання_значення	functional-proposal
 겹찾기	Знайти_дублікат	functional-proposal
+경계	кордон	functional-proposal
 경로	шлях	functional-proposal
 경로검사	перевіряти_шлях	functional-proposal
 경로들	шлях_список	functional-proposal
@@ -63,12 +75,14 @@ _난수파일들	випадковий_Файли	functional-proposal
 경로이름	шлях_ім_я	functional-proposal
 경로인수	шлях_аргумент	functional-proposal
 경로확인	затвердити_шлях	functional-proposal
+계속	Продовжити	functional-proposal
 계승	факторіал	functional-proposal
 계층	шар_значення	functional-proposal
 고객	клієнт_значення	functional-proposal
 고르기	вибирати_елемент	functional-proposal
 고리	цикл_значення_201e2521	functional-proposal
 고리준비	Готувати_цикл	functional-proposal
+고유	Унікальний	functional-proposal
 공간	адреса_область	functional-proposal
 공개목록	експортувати_таблиця	functional-proposal
 공개하기	публікувати_запис	functional-proposal
@@ -188,7 +202,10 @@ _난수파일들	випадковий_Файли	functional-proposal
 기호	символ	functional-proposal
 기호자료	символ_дані	functional-proposal
 길	шлях_значення	functional-proposal
+길이	довжина_або_відстань	functional-proposal
 깃발	позначка_значення	functional-proposal
+깊이	Глибина	functional-proposal
+까닭	причина	functional-proposal
 꺼내기	Поп_значення	functional-proposal
 꼬리표들	теги_список	functional-proposal
 꾸러미	набір	functional-proposal
@@ -211,8 +228,10 @@ _난수파일들	випадковий_Файли	functional-proposal
 끝주소	завершити_виклик_адреса	functional-proposal
 끝표시	завершити_виклик_маркер	functional-proposal
 끼워넣기	Вставлення	functional-proposal
+나누기	ділення	functional-proposal
 나눔	ділення_КР	functional-proposal
 나라	Кантрі_значення	functional-proposal
+나중에	Пізніше	functional-proposal
 난수기	випадковий_генератор	functional-proposal
 난수끝	випадковий_завершити_виклик	functional-proposal
 난수씨	випадковий_додавати	functional-proposal
@@ -225,12 +244,15 @@ _난수파일들	випадковий_Файли	functional-proposal
 내용비우기	скорочувати_Зміст	functional-proposal
 내용시작	Вміст_ПУСК	functional-proposal
 내용자료	вміст_пакета_дані	functional-proposal
+너비	ширина	functional-proposal
 넓은글자	розширений_символ	functional-proposal
 넘침	надлишок_значення	functional-proposal
 넘침여부	надлишок	functional-proposal
 네모그리기	малювати_прямокутник	functional-proposal
 네트워크예제	ПрикладМережі	functional-proposal
+넷째	четвертий	functional-proposal
 논리곱	і	functional-proposal
+높이	висота	functional-proposal
 누르기	клік_кнопка	functional-proposal
 누름	натиснути_значення	functional-proposal
 다른매체	Інше_носії	functional-proposal
@@ -238,6 +260,7 @@ _난수파일들	випадковий_Файли	functional-proposal
 다른항목	Інше_запис	functional-proposal
 다리	міст_значення	functional-proposal
 다리형	міст_Тип	functional-proposal
+다섯째	п_ятий	functional-proposal
 다시	пробувати_знову_значення	functional-proposal
 다음	Далі_елемент	functional-proposal
 다음가닥	Далі_потік	functional-proposal
@@ -253,6 +276,7 @@ _난수파일들	випадковий_Файли	functional-proposal
 다음찾기	Знайти_Далі	functional-proposal
 다음확인	перевіряти_Далі_елемент	functional-proposal
 단계	етап_значення	functional-proposal
+단말	КонсольнийТермінал	functional-proposal
 단말인가	ІТ_відділ_Термінал	functional-proposal
 단어	Ігри_в_слова_значення	functional-proposal
 단어값	Ігри_в_слова_дані	functional-proposal
@@ -268,9 +292,11 @@ _난수파일들	випадковий_Файли	functional-proposal
 대응	зіставлення_значення	functional-proposal
 대입	завдання_значення	functional-proposal
 대화기록	транскрипт	functional-proposal
+더하기	плюс	functional-proposal
 덧붙이기	додавати_значення	functional-proposal
 덧붙임	додавати_режим	functional-proposal
 덧붙임여부	додавати	functional-proposal
+덧셈	додавання	functional-proposal
 덩이	блок_значення	functional-proposal
 도구	інструменти	functional-proposal
 도구글자	інструмент_символ	functional-proposal
@@ -310,17 +336,22 @@ _난수파일들	випадковий_Файли	functional-proposal
 되돌림저장	контрольна_точка	functional-proposal
 되돌림주소	адреса_замикання_на_себе	functional-proposal
 되보내기	відлуння_відповідь	functional-proposal
+둘	два	functional-proposal
+둘째	другий	functional-proposal
 뒤	НАЗАД_значення	functional-proposal
+뒤로	Назад	functional-proposal
 뒤형	НАЗАД_значення_Тип	functional-proposal
 듣기	прослуховувати_учасник	functional-proposal
 듣는곳	Слухаю_учасник	functional-proposal
 들어가기	вводити	functional-proposal
 들어온연결	Вхідний_зв_язок	functional-proposal
 등록	реєстр_запис	functional-proposal
+등록목록	розібратиПерелікЗареєстрованихМашин	functional-proposal
 따옴표	Цитування	functional-proposal
 라이브러리	бібліотека	functional-proposal
 라이선스검토	ліцензія_відгук	functional-proposal
 로그	журнал_значення	functional-proposal
+리눅스시작	ТочкаВходуПроцесуLinux	functional-proposal
 마감	крайнiй_термін_значення	functional-proposal
 마감시각	крайнiй_термін_час	functional-proposal
 마디	вузол_значення	functional-proposal
@@ -414,6 +445,8 @@ _난수파일들	випадковий_Файли	functional-proposal
 묶음수	Група_змінювати_розмір	functional-proposal
 묶인주소	границя_адреса	functional-proposal
 묶임	ІТ_відділ_границя	functional-proposal
+문맥	Контекст	functional-proposal
+문서	Документація	functional-proposal
 문자값	код_символу	functional-proposal
 문자단말	Текст_Термінал	functional-proposal
 문자부호	набір_символів	functional-proposal
@@ -430,7 +463,9 @@ _난수파일들	випадковий_Файли	functional-proposal
 문자자료	символ_буфер	functional-proposal
 문자화면	символ_дисплей	functional-proposal
 문장	оператор_значення	functional-proposal
+밀리초	мілісекунда	functional-proposal
 바깥전문보내기	надсилати_зовнішній_дейтаграма	functional-proposal
+바꾸기	Замінити	functional-proposal
 바꿈요청	змінювати_запит	functional-proposal
 바로가기	ярлик_значення	functional-proposal
 바이트	байт_значення	functional-proposal
@@ -453,6 +488,7 @@ _난수파일들	випадковий_Файли	functional-proposal
 받음	приймати_зв_язок	functional-proposal
 방송	передавати_значення_3df56558	functional-proposal
 방식	метод_режим	functional-proposal
+방향	Напрямок	functional-proposal
 배열	масив_значення	functional-proposal
 배열돌려주기	повернути_масив	functional-proposal
 배열만들기	виділяти_масив	functional-proposal
@@ -467,6 +503,7 @@ _난수파일들	випадковий_Файли	functional-proposal
 배치정책	Макет_політика	functional-proposal
 배치조건	Макет_умова	functional-proposal
 배치참조	Макет_довідка	functional-proposal
+배포	Розподіл	functional-proposal
 배포판	випуск_значення	functional-proposal
 번역	Перекласти_джерело	functional-proposal
 번역기	компілятор_інструмент	functional-proposal
@@ -578,6 +615,7 @@ _난수파일들	випадковий_Файли	functional-proposal
 빌드경로	збірка_шлях	functional-proposal
 빌드표식	збірка_маркер	functional-proposal
 빌드하기	збірка_3bf98865	functional-proposal
+빼기	мінус	functional-proposal
 뿌리	корінь_значення	functional-proposal
 뿌리주소	корінь_адреса	functional-proposal
 사각그림	прямокутник_заливка	functional-proposal
@@ -656,7 +694,10 @@ _난수파일들	випадковий_Файли	functional-proposal
 상태포트	стан_порт	functional-proposal
 상호통신망등록	реєстр_протокол_Інтернету	functional-proposal
 상호통신망받기	отримувати_хмара_пакет	functional-proposal
+새라이브러리	Нова_бібліотека	functional-proposal
 새번호	Додати_номер	functional-proposal
+새이름	Нова_назва	functional-proposal
+색	колір	functional-proposal
 색인	Інформування_індекс	functional-proposal
 생성	генерувати	functional-proposal
 서버	сервер_значення	functional-proposal
@@ -670,6 +711,7 @@ _난수파일들	випадковий_Файли	functional-proposal
 선택	вибране_значення	functional-proposal
 선택기	селектор_a916db4e	functional-proposal
 선택사항	Параметри	functional-proposal
+설명	Опис	functional-proposal
 설정	Налаштування	functional-proposal
 설정값	Настройки_значення	functional-proposal
 설정경로	Настройки_шлях	functional-proposal
@@ -681,9 +723,11 @@ _난수파일들	випадковий_Файли	functional-proposal
 설정확인	перевіряти_Настройки	functional-proposal
 설치	інсталювати_значення	functional-proposal
 설치경로	інсталяція_шлях	functional-proposal
+성공	успіх	functional-proposal
 세로	Вертикаль_посада	functional-proposal
 세로이동	Вертикаль	functional-proposal
 셈통	лічильник_значення	functional-proposal
+셋째	третій	functional-proposal
 셸	оболонка	functional-proposal
 셸과터미널	оболонка_і_Термінал	functional-proposal
 셸대기중	оболонка_Чекаю	functional-proposal
@@ -704,6 +748,7 @@ _난수파일들	випадковий_Файли	functional-proposal
 소켓	сокет_значення	functional-proposal
 소켓연결	сокет_міст	functional-proposal
 소켓준비	Готувати_сокет	functional-proposal
+속도	швидкість	functional-proposal
 속성	атрибут_значення	functional-proposal
 속성값	атрибут_дані	functional-proposal
 속성들	параметри	functional-proposal
@@ -711,6 +756,7 @@ _난수파일들	випадковий_Файли	functional-proposal
 손님	гість_значення	functional-proposal
 손잡이	маркер_значення	functional-proposal
 송신	надсилати_значення	functional-proposal
+수	числівник	functional-proposal
 수16	ціле_число_16	functional-proposal
 수32	ціле_число_32	functional-proposal
 수동배치	вручну_Макет	functional-proposal
@@ -728,6 +774,7 @@ _난수파일들	випадковий_Файли	functional-proposal
 수신하기	отримувати_повідомлення	functional-proposal
 수신흐름	отримувати_потік	functional-proposal
 수용량	буфер_ресурс	functional-proposal
+수정	Змінити	functional-proposal
 순서	порядок_значення	functional-proposal
 순서들	порядок_список	functional-proposal
 순환	цикл_значення	functional-proposal
@@ -804,6 +851,7 @@ _난수파일들	випадковий_Файли	functional-proposal
 쓰기위치	записування_посада	functional-proposal
 씨앗	початкове_значення	functional-proposal
 씨앗상태	додавати_Стан	functional-proposal
+아래	Знизу	functional-proposal
 아이피	IP_адреса	functional-proposal
 안내	файл_Readme_eb81d7d9	functional-proposal
 안내문	просити	functional-proposal
@@ -847,6 +895,7 @@ _난수파일들	випадковий_Файли	functional-proposal
 연결끊기	від_єднати	functional-proposal
 연결다리	міст	functional-proposal
 연결닫기	Закрити_зв_язок	functional-proposal
+연결됨	З_єднано	functional-proposal
 연결요청처리	маркер_зв_язок_запит	functional-proposal
 연결장치	зв_язок_пристрій	functional-proposal
 연결접속번호	протокол_керування_передаванням_порт	functional-proposal
@@ -885,10 +934,12 @@ _난수파일들	випадковий_Файли	functional-proposal
 예외종	виняток_Клас	functional-proposal
 예외참조	виняток_довідка	functional-proposal
 예외처리	маркер_виняток	functional-proposal
+예제	приклад	functional-proposal
 오류	ПОМИЛКА	functional-proposal
 오류값	код_помилки	functional-proposal
 오류번호	номер_помилки	functional-proposal
 오류참조	помилка_довідка	functional-proposal
+오른쪽	правий	functional-proposal
 오프라인	ІТ_відділ_Офлайн	functional-proposal
 올리기	передавати_Файли	functional-proposal
 올릴이름	передавати_ім_я	functional-proposal
@@ -904,6 +955,7 @@ _난수파일들	випадковий_Файли	functional-proposal
 외부원문	початковий	functional-proposal
 외부접속안내	зовнішній_зв_язок_напрямна	functional-proposal
 외부참조	зовнішній_довідка	functional-proposal
+왼쪽	лівий	functional-proposal
 요구	вимога_значення	functional-proposal
 요소	елемент_значення	functional-proposal
 요약	зведення_значення	functional-proposal
@@ -948,6 +1000,8 @@ _난수파일들	випадковий_Файли	functional-proposal
 원소형식	компонент	functional-proposal
 원천	застарілий_джерело	functional-proposal
 원천파일	застарілий_джерело_Файли	functional-proposal
+웹	Інтернет	functional-proposal
+위	Вгорі	functional-proposal
 위치	позиція	functional-proposal
 위치값	посада_значення	functional-proposal
 위치얻기	отримувати_посада_9492ef84	functional-proposal
@@ -962,6 +1016,7 @@ _난수파일들	випадковий_Файли	functional-proposal
 유형	Тип_область	functional-proposal
 유효무리식별자	ефективний_Група_ідентифікатор	functional-proposal
 유효사용자식별자	ефективний_ідентифікатор_користувача	functional-proposal
+음수	Від_ємний	functional-proposal
 응답	відповідь	functional-proposal
 응답끝점	відгук_учасник	functional-proposal
 응답보내기	надсилати_відгук	functional-proposal
@@ -992,6 +1047,7 @@ _난수파일들	випадковий_Файли	functional-proposal
 이미지	збірка_фото	functional-proposal
 이용허락파일	ліцензія	functional-proposal
 이파일대응	зіставлення_вмісту_файлу	functional-proposal
+이후	Після	functional-proposal
 인수	аргументи	functional-proposal
 인수기억	аргумент_Пам_ять	functional-proposal
 인수목록	аргумент_список	functional-proposal
@@ -1020,7 +1076,10 @@ _난수파일들	випадковий_Файли	functional-proposal
 읽기작업	читач	functional-proposal
 읽기전용	лише_для_читання_значення	functional-proposal
 읽기전용값	лише_для_читання_код	functional-proposal
+읽은값	прочитанеЗначення	functional-proposal
 임시파일	тимчасовий_файл	functional-proposal
+입력	вхід	functional-proposal
+입력줄	Рядок_вводу	functional-proposal
 입력칸	текстове_поле	functional-proposal
 입력파일	вихідний_файл	functional-proposal
 입력흐름	вхідний_потік	functional-proposal
@@ -1052,6 +1111,7 @@ _난수파일들	випадковий_Файли	functional-proposal
 자리	індекс_розташування	functional-proposal
 자리값	індекс_значення	functional-proposal
 자릿값	цифра	functional-proposal
+자바	Java	functional-proposal
 자식	дитина_значення	functional-proposal
 자식공간	дитина_ПРОБІЛ	functional-proposal
 자식식별자	дитина_ідентифікатор	functional-proposal
@@ -1141,6 +1201,7 @@ _난수파일들	випадковий_Файли	functional-proposal
 접근값	доступ_значення	functional-proposal
 접근권한	дозволи	functional-proposal
 접근표시	доступ_маркер	functional-proposal
+접두	Префікс	functional-proposal
 접속	зв_язок_e05f319b	functional-proposal
 접속번호	номер_порту	functional-proposal
 접속설정	Профіль	functional-proposal
@@ -1158,6 +1219,7 @@ _난수파일들	випадковий_Файли	functional-proposal
 정수저장	сховище_ціле_число	functional-proposal
 정수형	ціле_число_Тип	functional-proposal
 정의	Визначення_значення	functional-proposal
+정적	Статична	functional-proposal
 제거	вилучати_запис	functional-proposal
 제거여부	вилучати	functional-proposal
 제목	вікно_Назва	functional-proposal
@@ -1169,7 +1231,9 @@ _난수파일들	випадковий_Файли	functional-proposal
 제어문	керування_оператор	functional-proposal
 제어연결	керування	functional-proposal
 제이코로스	JSrbOS	functional-proposal
+제한	Обмеження	functional-proposal
 제한시간	обмеження_часу	functional-proposal
+조각	фрагмент	functional-proposal
 조건	умова	functional-proposal
 조회	запит_значення	functional-proposal
 종	Клас_Визначення	functional-proposal
@@ -1179,6 +1243,7 @@ _난수파일들	випадковий_Файли	functional-proposal
 종료	Вийти_програма	functional-proposal
 종료값	Вийти_код	functional-proposal
 종료정책	політика	functional-proposal
+종류	тип	functional-proposal
 종부모	Клас_Визначення_батьківський	functional-proposal
 종상태	Клас_Визначення_Стан	functional-proposal
 종이름	Клас_Визначення_ім_я	functional-proposal
@@ -1202,6 +1267,7 @@ _난수파일들	випадковий_Файли	functional-proposal
 주소글	адреса_Текст	functional-proposal
 주소문자	адреса_символ	functional-proposal
 주소바이트	адреса_байт	functional-proposal
+주소범위	Діапазон_адрес	functional-proposal
 주소변환제어	адреса_Переклад_керування	functional-proposal
 주소설정	група_адреса	functional-proposal
 주소쓰기	записування_адреса	functional-proposal
@@ -1261,6 +1327,8 @@ _난수파일들	випадковий_Файли	functional-proposal
 쪽찾기	Знайти_сторінка	functional-proposal
 쪽크기	розмір_сторінки	functional-proposal
 쪽표	сторінка_таблиця	functional-proposal
+차이	різниця	functional-proposal
+참	Істина	functional-proposal
 참거짓	логічний_значення	functional-proposal
 참조	довідка	functional-proposal
 참조얻기	отримувати_довідка_10d0a960	functional-proposal
@@ -1293,12 +1361,14 @@ _난수파일들	випадковий_Файли	functional-proposal
 처리차례	обробка_порядок	functional-proposal
 처리한도	бюджет	functional-proposal
 첨자	підрядковий_символ_значення	functional-proposal
+첫째	перший	functional-proposal
 체계	операційна_система_ОС_значення	functional-proposal
 체계도구	Система_інструмент	functional-proposal
 체계이름	Система_ім_я	functional-proposal
 체계정보	Система_Відомості	functional-proposal
 체계조회	запит_Система	functional-proposal
 체계호출	системний_виклик	functional-proposal
+초	секунда	functional-proposal
 초기	початковий_стан	functional-proposal
 초기화	ініціалізувати	functional-proposal
 초점	Фокус	functional-proposal
@@ -1306,6 +1376,8 @@ _난수파일들	випадковий_Файли	functional-proposal
 초점요소	Важливі	functional-proposal
 총량	усього_ресурс	functional-proposal
 최근	останні_значення	functional-proposal
+최대	максимум	functional-proposal
+최소	мінімум	functional-proposal
 추가	додавати_запис	functional-proposal
 추적기록	журнал_трасування	functional-proposal
 출력	Вивід	functional-proposal
@@ -1378,6 +1450,7 @@ _난수파일들	випадковий_Файли	functional-proposal
 통과	передавати_значення	functional-proposal
 통로	Канал_запис	functional-proposal
 통로번호	Канал	functional-proposal
+통신	комунікація	functional-proposal
 통신기억	мережа_Пам_ять	functional-proposal
 통신끝점	сокет_учасник_3db661a2	functional-proposal
 통신끝점닫기	Закрити_сокет_учасник	functional-proposal
@@ -1412,6 +1485,7 @@ _난수파일들	випадковий_Файли	functional-proposal
 통신주소묶기	зв_язувати_адреса	functional-proposal
 통신주소형	сокет_адреса_Тип	functional-proposal
 통신창구	мережа_порт	functional-proposal
+특수	Спеціальний	functional-proposal
 특수문자	спеціальний_символ	functional-proposal
 틀	кадр_індекс	functional-proposal
 틀스택	кадр_Стіс	functional-proposal
@@ -1421,6 +1495,7 @@ _난수파일들	випадковий_Файли	functional-proposal
 틀함수	кадр_метод	functional-proposal
 틱	такт_значення	functional-proposal
 틱수	лічильник_змін	functional-proposal
+파이썬	Python	functional-proposal
 파일	файл	functional-proposal
 파일객체열기	відкрито_Файл_об_єкт	functional-proposal
 파일기술자	Файл_маркер	functional-proposal
@@ -1527,13 +1602,16 @@ _난수파일들	випадковий_Файли	functional-proposal
 프로그램머리크기	програма_Заголовок_змінювати_розмір	functional-proposal
 프로그램머리항목크기	програма_Заголовок_запис_змінювати_розмір	functional-proposal
 프로그램실행	запускати_програма	functional-proposal
+플래그	Прапорці	functional-proposal
 필드	значення_поля	functional-proposal
 필드상수	поле_константа	functional-proposal
 필드이름	ім_я_поля	functional-proposal
+하나	один	functional-proposal
 하드웨어	обладнання_значення	functional-proposal
 한국	Сербія	functional-proposal
 한국어	українська	functional-proposal
 한단계실행	Виконати_крок	functional-proposal
+한쌍	пара	functional-proposal
 할당	виділяти_місце	functional-proposal
 할당마당	виділення_Арена	functional-proposal
 할일	справа_Дія	functional-proposal
@@ -1557,6 +1635,7 @@ _난수파일들	випадковий_Файли	functional-proposal
 함수코드	метод_код	functional-proposal
 함수형	метод_Тип	functional-proposal
 함수호출	виклик_метод	functional-proposal
+합	сума	functional-proposal
 합계	усього_значення	functional-proposal
 항목	запис_значення_962f286b	functional-proposal
 항목시작	запис_ПУСК	functional-proposal
@@ -1604,6 +1683,7 @@ _난수파일들	випадковий_Файли	functional-proposal
 호스트주소	хост_адреса	functional-proposal
 호스트하드웨어	хост_обладнання	functional-proposal
 호출틀	кадр	functional-proposal
+화면	екран	functional-proposal
 화면갈무리	знімок_екрана	functional-proposal
 화면마당	настільний	functional-proposal
 화면요소	елемент_екрана	functional-proposal
@@ -1631,6 +1711,7 @@ _난수파일들	випадковий_Файли	functional-proposal
 활성	Активний	functional-proposal
 활성인가	ІТ_відділ_Активний	functional-proposal
 활성화	вмикати	functional-proposal
+회전	обертання	functional-proposal
 후보	кандидат	functional-proposal
 후보넣기	Додати_кандидат	functional-proposal
 흐름	потік_значення	functional-proposal

@@ -30,3 +30,7 @@ extern "C" uintptr_t thửCácChươngTrìnhCộngCộng(void) {
     if (mởTệp("../giáTrịCấm", đọcGiáTrịChỉ) != -1) return 19;
     return 0;
 }
+
+extern "C" {
+extern __typeof__(thửCácChươngTrìnhCộngCộng) cpp_test __attribute__((alias("thửCácChươngTrìnhCộngCộng")));
+}

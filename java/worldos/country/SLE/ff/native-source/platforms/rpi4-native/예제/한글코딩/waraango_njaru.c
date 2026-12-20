@@ -35,7 +35,7 @@ int huɓɓude_kuutoro_tafirde(int 인수) {
     if (파일자료읽기(seŋaade, 받은것, 1) != 0) return 9;
     if (winndude_fiilde_keɓe(seŋaade, 보낼것, 1) != -1 || 오류번호 != 32) return 10;
     uddude_fiilde(seŋaade); uddude_fiilde(sarworde_njaru);
-    const char 결과[] = "C posix-kor 연결형 통신 PASS\n";
+    const char 결과[] = "C posix-kor 연결형 jokkondiral PASS\n";
     winndude_fiilde_keɓe(1, 결과, sizeof(결과) - 1);
     return 0;
 }

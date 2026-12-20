@@ -74,6 +74,16 @@
     "workspace": "ورشة",
     "write": "كتابة"
   },
+  "posix_identifiers": {
+    "open": "فتح",
+    "read": "قراءة",
+    "write": "كتابة",
+    "close": "إغلاق",
+    "seek": "نقلالموضع",
+    "sync": "مزامنة",
+    "remove": "إزالة",
+    "connect": "اتصال"
+  },
   "untranslated": [],
   "native_review": "pending",
   "independent_sources": true,

@@ -26,8 +26,8 @@ def συνδέω_τελικό_σημείο_bbe6b410(항목들):
         raise ValueError('RAM file limit: 8 files including the default Hello.java')
     μέτρηση = bytearray(struct.pack('<4sI', b'JKJF', len(파일들)))
     μέτρηση.extend(bytes(72 * len(파일들)))
-    for 수, (Όνομα, δεδομένα) in enumerate(파일들):
-        struct.pack_into('<64sII', μέτρηση, 8 + 수 * 72, Όνομα, len(μέτρηση), len(δεδομένα))
+    for αριθμός, (Όνομα, δεδομένα) in enumerate(파일들):
+        struct.pack_into('<64sII', μέτρηση, 8 + αριθμός * 72, Όνομα, len(μέτρηση), len(δεδομένα))
         μέτρηση.extend(δεδομένα)
     return bytes(μέτρηση)
 

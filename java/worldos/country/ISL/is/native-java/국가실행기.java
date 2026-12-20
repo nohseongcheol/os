@@ -52,9 +52,9 @@ public final class 국가실행기 {
         }
     }
     static String tæting_skrá(Path SLÓÐ) throws Exception {
-        MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] gögn = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(SLÓÐ)) { for (int lengd_VALUE; (lengd_VALUE = 입력.read(gögn)) >= 0;) 계산.update(gögn,0,lengd_VALUE); }
-        return tæting_SMS(계산.digest());
+        MessageDigest útreikningur = MessageDigest.getInstance("SHA-256"); byte[] gögn = new byte[1024 * 1024];
+        try (InputStream Inntak = Files.newInputStream(SLÓÐ)) { for (int lengd_VALUE; (lengd_VALUE = Inntak.read(gögn)) >= 0;) útreikningur.update(gögn,0,lengd_VALUE); }
+        return tæting_SMS(útreikningur.digest());
     }
     static String tæting_SMS(byte[] gögn) {
         StringBuilder Texti = new StringBuilder(); for (byte VALUE : gögn) Texti.append(String.format(Locale.ROOT,"%02x",VALUE & 255)); return Texti.toString();
@@ -76,14 +76,14 @@ public final class 국가실행기 {
     static void draga_út(Path Safn_VALUE, Path endastaður_VALUE) throws Exception {
         for (String Heiti : skipun_úttak(Arrays.asList("tar","-tzf",Safn_VALUE.toString())).split("\n")) 내부경로(endastaður_VALUE, Heiti);
         for (String Lína : skipun_úttak(Arrays.asList("tar","-tvzf",Safn_VALUE.toString())).split("\n"))
-            if (!Lína.isEmpty() && Lína.charAt(0) != '-' && Lína.charAt(0) != 'd') throw new IOException("외부 링크 또는 특수 파일을 포함한 의존성");
+            if (!Lína.isEmpty() && Lína.charAt(0) != '-' && Lína.charAt(0) != 'd') throw new IOException("외부 링크 또는 Sérstakt 파일을 포함한 의존성");
         Files.createDirectories(endastaður_VALUE);
         int staða_VALUE_e10195a1 = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",Safn_VALUE.toString(),"-C",endastaður_VALUE.toString()).inheritIO().start().waitFor();
         if (staða_VALUE_e10195a1 != 0) throw new IOException("의존성 Safn_VALUE losa_geymsla bilun_VALUE");
     }
-    static void 호출(Path 작업경로, Path Verkfæri, List<String> Viðföng, Map<String,String> 환경) throws Exception {
+    static void 호출(Path 작업경로, Path Verkfæri, List<String> Viðföng, Map<String,String> Umhverfi) throws Exception {
         List<String> Skipun = new ArrayList<>(Arrays.asList("python3", Verkfæri.toString())); Skipun.addAll(Viðföng);
-        ProcessBuilder keyra_skipun = new ProcessBuilder(Skipun).directory(작업경로.toFile()).inheritIO(); keyra_skipun.environment().putAll(환경);
+        ProcessBuilder keyra_skipun = new ProcessBuilder(Skipun).directory(작업경로.toFile()).inheritIO(); keyra_skipun.environment().putAll(Umhverfi);
         int staða_VALUE_e10195a1 = keyra_skipun.start().waitFor(); if (staða_VALUE_e10195a1 != 0) throw new IOException("Verkfæri bilun_VALUE: " + Verkfæri + " (" + staða_VALUE_e10195a1 + ")");
     }
     @SuppressWarnings("unchecked")
@@ -104,40 +104,40 @@ public final class 국가실행기 {
         if (!tæting_skrá(Safn_VALUE).equals(기대해시)) throw new IOException("의존성 SHA-256 불일치");
         Path 표식 = uppruni_tré.resolve(".vendor-sha256");
         if (!Files.isRegularFile(표식) || !Files.readString(표식).trim().equals(기대해시)) { draga_út(Safn_VALUE, uppruni_tré); Files.writeString(표식,기대해시 + "\n"); }
-        Map<String,String> 환경 = new HashMap<>(System.getenv());
+        Map<String,String> Umhverfi = new HashMap<>(System.getenv());
         Path ipConfig = null;
-        if (환경.containsKey("IP_CONFIG")) ipConfig = Paths.get(환경.get("IP_CONFIG")).toAbsolutePath().normalize();
+        if (Umhverfi.containsKey("IP_CONFIG")) ipConfig = Paths.get(Umhverfi.get("IP_CONFIG")).toAbsolutePath().normalize();
         else for (Path parent = verk_rót; parent != null; parent = parent.getParent()) {
             if (Files.isRegularFile(parent.resolve("ip.conf"))) { ipConfig = parent.resolve("ip.conf"); break; }
         }
         if (ipConfig == null) ipConfig = uppruni_tré.resolve("ip.conf");
         if (!Files.isRegularFile(ipConfig)) throw new IOException("Missing ip.conf: " + ipConfig);
-        환경.put("IP_CONFIG", ipConfig.toString());
-        if (Arrays.asList("run","desktop","test-system").contains(Aðgerð) && !환경.containsKey("QEMU_AARCH64")) {
+        Umhverfi.put("IP_CONFIG", ipConfig.toString());
+        if (Arrays.asList("run","desktop","test-system").contains(Aðgerð) && !Umhverfi.containsKey("QEMU_AARCH64")) {
             Path forrit_ræsir = tilfang_VALUE.resolve("host/qemu"), 실행기표식 = tilfang_VALUE.resolve("host/.qemu-sha256");
             String ræsir_tæting = (String)Stillingar.get("qemu_sha256");
             if (!Files.isRegularFile(forrit_ræsir) || !Files.isRegularFile(실행기표식) || !Files.readString(실행기표식).trim().equals(ræsir_tæting)) {
                 Path ræsir_Safn = tilfang_VALUE.resolve("qemu-host.tar.gz"); if (!tæting_skrá(ræsir_Safn).equals(ræsir_tæting)) throw new IOException("QEMU SHA-256 불일치");
                 draga_út(ræsir_Safn,tilfang_VALUE.resolve("host")); Files.writeString(실행기표식,ræsir_tæting + "\n");
             }
-            환경.put("QEMU_AARCH64",forrit_ræsir.toString());
+            Umhverfi.put("QEMU_AARCH64",forrit_ræsir.toString());
         }
-        MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
-        for (String Heiti : 소유파일들) { 계산.update(Heiti.getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(내부경로(uppruni_tré,Heiti))); }
-        계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
-        String uppruni_tæting = tæting_SMS(계산.digest()); Path 빌드표식 = kjarni_VALUE.resolve("build/worldos-source.sha256");
+        MessageDigest útreikningur = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
+        for (String Heiti : 소유파일들) { útreikningur.update(Heiti.getBytes(StandardCharsets.UTF_8)); útreikningur.update(Files.readAllBytes(내부경로(uppruni_tré,Heiti))); }
+        útreikningur.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); útreikningur.update(Files.readAllBytes(ipConfig));
+        String uppruni_tæting = tæting_SMS(útreikningur.digest()); Path 빌드표식 = kjarni_VALUE.resolve("build/worldos-source.sha256");
         if (Aðgerð.equals("build") || !Files.isRegularFile(빌드표식) || !Files.readString(빌드표식).trim().equals(uppruni_tæting)) {
-            호출(kjarni_VALUE,내부경로(kjarni_VALUE,(String)Stillingar.get("builder")),Collections.emptyList(),환경);
+            호출(kjarni_VALUE,내부경로(kjarni_VALUE,(String)Stillingar.get("builder")),Collections.emptyList(),Umhverfi);
             Files.writeString(빌드표식,uppruni_tæting + "\n");
         }
         List<String> 추가인수 = new ArrayList<>(Arrays.asList(Viðföng).subList(1,Viðföng.length));
         if (Aðgerð.equals("run") || Aðgerð.equals("desktop")) {
             if (Aðgerð.equals("desktop")) 추가인수.add(0,"--desktop");
-            호출(kjarni_VALUE,내부경로(kjarni_VALUE,(String)Stillingar.get("runner")),추가인수,환경);
-        } else if (Aðgerð.equals("image")) 호출(kjarni_VALUE,내부경로(kjarni_VALUE,(String)Stillingar.get("image_builder")),추가인수,환경);
+            호출(kjarni_VALUE,내부경로(kjarni_VALUE,(String)Stillingar.get("runner")),추가인수,Umhverfi);
+        } else if (Aðgerð.equals("image")) 호출(kjarni_VALUE,내부경로(kjarni_VALUE,(String)Stillingar.get("image_builder")),추가인수,Umhverfi);
         else if (Aðgerð.equals("test-system")) {
             추가인수.add(0,verk_rót.toString()); 추가인수.add(0,"--edition");
-            호출(kjarni_VALUE,내부경로(kjarni_VALUE,(String)Stillingar.get("system_tester")),추가인수,환경);
+            호출(kjarni_VALUE,내부경로(kjarni_VALUE,(String)Stillingar.get("system_tester")),추가인수,Umhverfi);
         }
     }
 }

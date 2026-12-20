@@ -31,7 +31,7 @@ def bekrefte_bane(Navn, installasjon_bane=True):
     if '\\' in Navn or any(ord(tegn_VERDI) < 32 or ord(tegn_VERDI) == 127 for tegn_VERDI in Navn):
         raise ValueError('잘못된 bunt Sti 문자')
     if installasjon_bane and (len(('/lib/' + Navn).encode()) > 63 or Navn in ('norsk.py', 'bunt.py')):
-        raise ValueError('bunt Sti 제한 또는 standardverdi bibliotek 충돌: ' + Navn)
+        raise ValueError('bunt Sti Grense 또는 standardverdi bibliotek 충돌: ' + Navn)
     return Navn
 
 
@@ -43,7 +43,7 @@ def 압축풀기(Fil_oppføring_navn, data, Navn, versjon_VERDI):
         if Sti in 파일들:
             raise ValueError('중복 bunt Sti: ' + Sti)
         if len(Innhold_VERDI) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + Sti)
+            raise ValueError('파일당 16 KiB Grense 초과: ' + Sti)
         Innhold_VERDI.decode('utf-8')
         파일들[Sti] = Innhold_VERDI
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def 압축풀기(Fil_oppføring_navn, data, Navn, versjon_VERDI):
         with zipfile.ZipFile(io.BytesIO(data)) as bunt:
             항목들 = bunt.infolist()
             if len(항목들) > 256 or sum(oppføring_VERDI.file_size for oppføring_VERDI in 항목들) > 1048576:
-                raise ValueError('Arkiv_VERDI frigi_lager Størrelse 제한 초과')
+                raise ValueError('Arkiv_VERDI frigi_lager Størrelse Grense 초과')
             sak_Liste = [oppføring_VERDI for oppføring_VERDI in 항목들 if oppføring_VERDI.filename.endswith('.dist-info/WHEEL')]
             if len(sak_Liste) != 1:
                 raise ValueError('wheel kontraktverdi 명세가 필요합니다.')
@@ -83,7 +83,7 @@ def 압축풀기(Fil_oppføring_navn, data, Navn, versjon_VERDI):
                 oppføring_ANTALL += 1
                 total_skalere += oppføring_VERDI.size
                 if oppføring_ANTALL > 256 or total_skalere > 1048576:
-                    raise ValueError('Arkiv_VERDI frigi_lager Størrelse 제한 초과')
+                    raise ValueError('Arkiv_VERDI frigi_lager Størrelse Grense 초과')
                 bekrefte_bane(oppføring_VERDI.name, False)
                 부분들 = oppføring_VERDI.name.split('/')
                 뿌리들.add(부분들[0])
@@ -121,7 +121,7 @@ def 웹읽기(e_post, 한도):
             raise ValueError('예상하지 않은 distribusjon_VERDI e_post flytte_VERDI_83b651b8')
         data = svar.read(한도 + 1)
     if len(data) > 한도:
-        raise ValueError('distribusjon_VERDI Fil Størrelse 제한 초과')
+        raise ValueError('distribusjon_VERDI Fil Størrelse Grense 초과')
     return data
 
 

@@ -13,7 +13,7 @@ def ruith():
     출력결과 = tilg_freumh / 'build/verification/jvm'
     clas_slighe = 출력결과 / 'classes'; clas_slighe.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = tilg_freumh / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((tilg_freumh / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((tilg_freumh / '시험/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(clas_slighe)] + [str(sreang_dàta) for sreang_dàta in 원문목록])
     시험목록 = [('객체시험', ['cùlaibh_VALUE', 'meur_VALUE', '계산가능']), ('예외시험', []), ('모음시험', []),
              ('가닥시험', ['cunntair_VALUE', 'saothair_gnìomh', 'snàithlean_VALUE']), ('한글시험', []), ('통신시험', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('dearbh_5fb2b747.꾸러미시험', []), ('진입호환시험', [])]
@@ -27,7 +27,7 @@ def ruith():
             명령인수 = ['python3', str(tilg_freumh / 'innealan/gnìomhaich_faidhle.py'), str(clas_slighe / (Ainm.replace('.', '/') + '.class'))]
             if '.' in Ainm: 명령인수 += ['--class-name', Ainm]
             for 포함항목 in 포함인수: 명령인수 += ['--include', str(clas_slighe / (포함항목 + '.class'))]
-            if Ainm == '한글소스': 명령인수[2] = str(tilg_freumh / '시험/자바/한글소스.java')
+            if Ainm == '한글소스': 명령인수[2] = str(tilg_freumh / '시험/Java/한글소스.java')
             완료량 = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             dearbh_tomhas = 완료량.stdout.decode('utf-8').replace('\r\n', '\n')
             (출력결과 / (Ainm + '.log')).write_text(dearbh_tomhas, encoding='utf-8')

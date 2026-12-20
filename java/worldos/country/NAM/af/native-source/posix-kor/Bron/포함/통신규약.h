@@ -3,16 +3,24 @@
 #include <sys/socket.h>
 #include <sys/time.h>
 #include <arpa/inet.h>
-#define 통신종단점만들기 socket
-#define BIND_adres bind
-#define 자료전문보내기 sendto
-#define 자료전문받기 recvfrom
-#define 통신주소읽기 getsockname
-#define verander_Netwerk_Instellings setsockopt
-#define ontleed_Netwerk_adres inet_pton
-#define formaat_Netwerk_adres inet_ntop
-#define 망차례짧은수 htons
-#define Netwerk_heelgetal htonl
-#define 장치차례짧은수 ntohs
-#define mobiel_volgorde_heelgetal ntohl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int 통신종단점만들기(int 주소체계, int 통신종류, int 규약번호);
+int BIND_adres(int 파일서술자, const struct sockaddr *adres, socklen_t adres_lengte);
+ssize_t 자료전문보내기(int 파일서술자, const void *data, size_t greep_COUNT, int Instellings,
+               const struct sockaddr *adres, socklen_t adres_lengte);
+ssize_t 자료전문받기(int 파일서술자, void *data, size_t greep_COUNT, int Instellings,
+                 struct sockaddr *adres, socklen_t *adres_lengte);
+int 통신주소읽기(int 파일서술자, struct sockaddr *adres, socklen_t *adres_lengte);
+int verander_Netwerk_Instellings(int 파일서술자, int laag_VALUE, int Instellings_naam, const void *VALUE, socklen_t VALUE_lengte);
+int ontleed_Netwerk_adres(int 주소체계, const char *string_VALUE, void *adres);
+const char *formaat_Netwerk_adres(int 주소체계, const void *adres, char *string_VALUE, socklen_t 용량);
+uint16_t 망차례짧은수(uint16_t VALUE);
+uint32_t Netwerk_heelgetal(uint32_t VALUE);
+uint16_t 장치차례짧은수(uint16_t VALUE);
+uint32_t mobiel_volgorde_heelgetal(uint32_t VALUE);
+#ifdef __cplusplus
+}
+#endif
 #endif

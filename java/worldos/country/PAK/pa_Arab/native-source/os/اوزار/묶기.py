@@ -23,13 +23,13 @@ def 묶기():
         if len(کوائف) > 2 * 1024 * 1024:
             해석.error('نفاذ_کرو_حکم 파일이 너무 큼')
         항목들.append((ناں.encode(), کوائف))
-    결과 = bytearray(8 + 24 * len(항목들))
-    struct.pack_into('<II', 결과, 0, 0x50414b4a, len(항목들))
+    نَتِیجَہ = bytearray(8 + 24 * len(항목들))
+    struct.pack_into('<II', نَتِیجَہ, 0, 0x50414b4a, len(항목들))
     for اشاریہ, (ناں, کوائف) in enumerate(항목들):
-        결과.extend(bytes((-len(결과)) % 16))
-        struct.pack_into('<16sII', 결과, 8 + اشاریہ * 24, ناں, len(결과), len(کوائف))
-        결과.extend(کوائف)
-    Path(인자.o).write_bytes(결과)
+        نَتِیجَہ.extend(bytes((-len(نَتِیجَہ)) % 16))
+        struct.pack_into('<16sII', نَتِیجَہ, 8 + اشاریہ * 24, ناں, len(نَتِیجَہ), len(کوائف))
+        نَتِیجَہ.extend(کوائف)
+    Path(인자.o).write_bytes(نَتِیجَہ)
 
 if __name__ == '__main__':
     묶기()

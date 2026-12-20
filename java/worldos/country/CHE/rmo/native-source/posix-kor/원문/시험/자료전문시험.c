@@ -21,11 +21,11 @@ int main(int 인수개수, char **인수목록) {
     확인(통신주소묶기(종단점, (struct sockaddr *)&지역, sizeof 지역) == 0);
     확인(통신주소읽기(종단점, (struct sockaddr *)&지역, &길이) == 0 && ntohs(지역.sin_port) >= 49152);
     확인(통신주소묶기(종단점, (struct sockaddr *)&지역, sizeof 지역) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    확인(bind(둘째, (struct sockaddr *)&지역, sizeof 지역) == -1 && errno == EADDRINUSE);
-    확인(close(둘째) == 0);
-    둘째 = dup(종단점);
-    확인(close(종단점) == 0); 종단점 = 둘째;
+    int dujto = socket(AF_INET, SOCK_DGRAM, 0);
+    확인(bind(dujto, (struct sockaddr *)&지역, sizeof 지역) == -1 && errno == EADDRINUSE);
+    확인(close(dujto) == 0);
+    dujto = dup(종단점);
+    확인(close(종단점) == 0); 종단점 = dujto;
     상대.sin_family = AF_INET; 상대.sin_port = 망차례짧은수(접속번호);
     확인(망주소해석하기(AF_INET, "10.0.2.2", &상대.sin_addr) == 1);
     struct timeval 대기 = {0, 200000};

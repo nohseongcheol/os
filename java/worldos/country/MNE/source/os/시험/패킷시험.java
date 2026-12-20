@@ -35,7 +35,7 @@ public final class 패킷시험 {
         Mreža_stek.넣기16(kadar_INDEX, 40, SUM_VALUE == 0 ? 65535 : SUM_VALUE);
     }
     static void odbaciti_VALUE_e3ecc00b(int 길이) { Mreža_stek.Proces_kadar(길이); verifikovati(Mreža_stek.받은길이[0] == -1); }
-    public static void main(String[] 인수) {
+    public static void main(String[] Argumenti) {
         for (int 길이 : new int[]{0, 1, 2, 7, 1023, 1024}) {
             Pripremi(길이); Mreža_stek.Proces_kadar(길이 + 42);
             verifikovati(Mreža_stek.받은길이[0] == 길이);

@@ -38,5 +38,255 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "창": "視窗",
+      "파일": "電腦檔案",
+      "값": "值",
+      "글쇠판": "鍵盤",
+      "길이": "長度",
+      "너비": "闊度",
+      "높이": "高度",
+      "도구": "架撐",
+      "밀리초": "毫秒",
+      "바이트": "字節",
+      "비트": "位元",
+      "색": "色",
+      "설명": "描述",
+      "암호": "密碼",
+      "언어": "話",
+      "이름": "名",
+      "접두": "字頭",
+      "정수": "整數",
+      "초": "秒",
+      "파일명": "文件名",
+      "판번호": "版本",
+      "폴더": "檔案目錄",
+      "화소": "像素",
+      "나누기": "粗除號",
+      "더하기": "粗加號",
+      "둘": "二",
+      "빼기": "粗減號",
+      "하나": "一",
+      "test_언어": "test_話",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "值",
+      "mw/redirect-value"
+    ],
+    "글쇠판": [
+      "鍵盤",
+      "cldr/keyboard"
+    ],
+    "길이": [
+      "長度",
+      "wd/P2043"
+    ],
+    "나누기": [
+      "粗除號",
+      "cldr/annotation-➗"
+    ],
+    "너비": [
+      "闊度",
+      "wd/P2049"
+    ],
+    "높이": [
+      "高度",
+      "wd/P2048"
+    ],
+    "더하기": [
+      "粗加號",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "架撐",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "二",
+      "cldr/rbnf-spellout-cardinal-2"
+    ],
+    "밀리초": [
+      "毫秒",
+      "wd/Q723733"
+    ],
+    "바이트": [
+      "字節",
+      "wd/Q8799"
+    ],
+    "비트": [
+      "位元",
+      "wd/Q8805"
+    ],
+    "빼기": [
+      "粗減號",
+      "cldr/annotation-➖"
+    ],
+    "색": [
+      "色",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "描述",
+      "mw/listfiles_description"
+    ],
+    "암호": [
+      "密碼",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "話",
+      "mw/pagelang-language"
+    ],
+    "이름": [
+      "名",
+      "wd/Q82799"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "字頭",
+      "mw/interwiki-prefix-label"
+    ],
+    "정수": [
+      "整數",
+      "wd/Q12503"
+    ],
+    "초": [
+      "秒",
+      "wd/Q11574"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "文件名",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "版本",
+      "mw/version-software-version"
+    ],
+    "폴더": [
+      "檔案目錄",
+      "wd/Q201456"
+    ],
+    "하나": [
+      "一",
+      "cldr/rbnf-spellout-cardinal-1"
+    ],
+    "화소": [
+      "像素",
+      "wd/Q355198"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wd/P2043": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2043.json",
+      "revision": 2581058780
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wd/Q723733": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q723733.json",
+      "revision": 2574973049
+    },
+    "wd/Q8799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q8799.json",
+      "revision": 2578747101
+    },
+    "wd/Q8805": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q8805.json",
+      "revision": 2576960840
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wd/Q201456": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q201456.json",
+      "revision": 2566836789
+    },
+    "wd/Q355198": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q355198.json",
+      "revision": 2576862428
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_話",
+      "subject_role": "언어",
+      "attestation": [
+        "話",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

@@ -29,12 +29,12 @@ def Crear_usuari_espai(rel_camí, dipòsit_camí, 시언어번역기, 시플플�
         Executa_ordre([연결편집기, '-T', 원본자료 / 'enllaç_disseny.ld', '-z', 'max-page-size=4096', '-o', 출력결과 / (Nom + '.elf'),
              출력결과 / 'start.o', 출력결과 / 'runtime.o', 출력결과 / (Nom + '.o'), generar_camí / 'libposix-kor-user.a'])
     자바라이브러리만들기(rel_camí, Executa_ordre)
-    # 기존 propi Java 컴파일러/JVM을 별도의 EL0 ELF로 재사용한다.
+    # 기존 propi Java compilador/JVM을 별도의 EL0 ELF로 재사용한다.
     with tempfile.TemporaryDirectory(prefix='java-tools-', dir=str(generar_camí)) as 작업경로:
         Classe_camí = Path(작업경로)
         Executa_ordre(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', Classe_camí, '-sourcepath', Classe_camí, '-d', Classe_camí] +
-            [dades_càrrec for dades_càrrec in sorted((dipòsit_camí / 'os/usuari/자바').glob('*.java')) if dades_càrrec.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [dades_càrrec for dades_càrrec in sorted((dipòsit_camí / 'os/usuari/Java').glob('*.java')) if dades_càrrec.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         Executa_ordre(['sh', dipòsit_camí / 'compiler/미리번역.sh', '--entry', 'eina_introducció.Executa_2',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(Classe_camí.glob('*.class')))
     압축해제경로 = rel_camí / 'vendor/uzlib'

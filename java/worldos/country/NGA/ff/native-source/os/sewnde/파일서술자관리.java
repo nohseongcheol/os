@@ -22,10 +22,10 @@ public final class 파일서술자관리 {
         for (int joopirdu = 0; joopirdu < 서술자한도; joopirdu++) if (참조수[joopirdu] == 0) return joopirdu;
         return -24;
     }
-    static int seŋaade(int 서술자, int 기술, int 파일종류, int fiilde_faandaare, int 설정) {
-        udditde_jaggoode[서술자] = 기술 + 1; 서술자설정[서술자] = (설정 & 실행시닫기) != 0 ? 1 : 0;
+    static int seŋaade(int 서술자, int 기술, int 파일종류, int fiilde_faandaare, int Dartinde) {
+        udditde_jaggoode[서술자] = 기술 + 1; 서술자설정[서술자] = (Dartinde & 실행시닫기) != 0 ? 1 : 0;
         종류[기술] = 파일종류; faandaare[기술] = fiilde_faandaare; 참조수[기술] = 1;
-        열기설정[기술] = 설정 & (3 | 이어쓰기 | 기다리지않기); 파일위치[기술] = 0;
+        열기설정[기술] = Dartinde & (3 | 이어쓰기 | 기다리지않기); 파일위치[기술] = 0;
         laylaytol_jaggoode[기술] = 0; 수신대기밀리초[기술] = 0;
         return 서술자;
     }
@@ -61,14 +61,14 @@ public final class 파일서술자관리 {
         }
         return -36;
     }
-    static int udditde_fiilde(int innde_ñiiɓirde, int 설정, int 허가) {
+    static int udditde_fiilde(int innde_ñiiɓirde, int Dartinde, int 허가) {
         int njuuteendi_njaru = 경로읽기(innde_ñiiɓirde);
         if (njuuteendi_njaru < 0) return njuuteendi_njaru;
-        if ((설정 & ~(3 | 만들기 | 독점생성 | festude_Haatumeere_loowdi | 이어쓰기 | 기다리지않기 | 실행시닫기)) != 0) return -95;
-        if ((설정 & 3) == 3 || ((설정 & festude_Haatumeere_loowdi) != 0 && (설정 & 3) == 0)) return -22;
+        if ((Dartinde & ~(3 | 만들기 | 독점생성 | festude_Haatumeere_loowdi | 이어쓰기 | 기다리지않기 | 실행시닫기)) != 0) return -95;
+        if ((Dartinde & 3) == 3 || ((Dartinde & festude_Haatumeere_loowdi) != 0 && (Dartinde & 3) == 0)) return -22;
         int fiilde = teskordu_yuɓɓo_piille.yiylaade_naatnugol(laawol_innde, njuuteendi_njaru);
-        if (fiilde >= 0 && (설정 & (만들기 | 독점생성)) == (만들기 | 독점생성)) return -17;
-        if (fiilde == -2 && (설정 & 만들기) == 0) return -2;
+        if (fiilde >= 0 && (Dartinde & (만들기 | 독점생성)) == (만들기 | 독점생성)) return -17;
+        if (fiilde == -2 && (Dartinde & 만들기) == 0) return -2;
         int 서술자 = 빈서술자(0), 기술 = 빈기술();
         if (서술자 < 0 || 기술 < 0) return -24;
         if (fiilde == -2) {
@@ -78,9 +78,9 @@ public final class 파일서술자관리 {
             teskordu_yuɓɓo_piille.허가들[fiilde] = 허가 & 511;
         }
         if (fiilde < 0) return fiilde;
-        if ((설정 & festude_Haatumeere_loowdi) != 0) teskordu_yuɓɓo_piille.waylude_etannde_Doggol[fiilde] = 0;
+        if ((Dartinde & festude_Haatumeere_loowdi) != 0) teskordu_yuɓɓo_piille.waylude_etannde_Doggol[fiilde] = 0;
         teskordu_yuɓɓo_piille.열림수[fiilde]++;
-        return seŋaade(서술자, 기술, 2, fiilde, 설정);
+        return seŋaade(서술자, 기술, 2, fiilde, Dartinde);
     }
     static int 파일읽기(int 서술자, int keɓe_ñiiɓirde, int njuuteendi_njaru) {
         int 기술 = 기술찾기(서술자);
@@ -150,14 +150,14 @@ public final class 파일서술자관리 {
         파일위치[기술] = cakkital_njaru + 변위;
         return 파일위치[기술];
     }
-    static int 서술자복제(int 서술자, int 새서술자, boolean 지정, int 설정) {
+    static int 서술자복제(int 서술자, int 새서술자, boolean 지정, int Dartinde) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
         if (새서술자 < 0 || 새서술자 >= 서술자한도) return 지정 ? -9 : -22;
         if (지정 && 서술자 == 새서술자) return 새서술자;
         if (지정) { if (udditde_jaggoode[새서술자] != 0) uddude_fiilde(새서술자); }
         else { 새서술자 = 빈서술자(새서술자); if (새서술자 < 0) return 새서술자; }
-        udditde_jaggoode[새서술자] = 기술 + 1; 서술자설정[새서술자] = 설정; 참조수[기술]++;
+        udditde_jaggoode[새서술자] = 기술 + 1; 서술자설정[새서술자] = Dartinde; 참조수[기술]++;
         return 새서술자;
     }
     static int ittude_fiilde_naatnugol_innde(int innde_ñiiɓirde) {
@@ -250,10 +250,10 @@ public final class 파일서술자관리 {
         return 0;
     }
     // sendto/recvfrom의 마지막 두 인자는 8바이트 요청 구조체로 전달한다.
-    static int 자료전문보내기(int 서술자, int keɓe_ñiiɓirde, int njuuteendi_njaru, int 설정, int 요청주소) {
+    static int 자료전문보내기(int 서술자, int keɓe_ñiiɓirde, int njuuteendi_njaru, int Dartinde, int 요청주소) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (설정 != 0) return -95;
+        if (Dartinde != 0) return -95;
         if (njuuteendi_njaru < 0 || njuuteendi_njaru > 1024) return -90;
         if (njuuteendi_njaru != 0 && !실행관리.kilip(keɓe_ñiiɓirde, njuuteendi_njaru)) return -14;
         if (!실행관리.kilip(요청주소, 8)) return -14;
@@ -277,10 +277,10 @@ public final class 파일서술자관리 {
             kaɓirgal_njaru.winndude_teskordu(ñiiɓirde + joopirdu, njaru & 255);
         }
     }
-    static int 자료전문받기(int 서술자, int keɓe_ñiiɓirde, int njuuteendi_njaru, int 설정, int 요청주소) {
+    static int 자료전문받기(int 서술자, int keɓe_ñiiɓirde, int njuuteendi_njaru, int Dartinde, int 요청주소) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if ((설정 & ~64) != 0) return -95;
+        if ((Dartinde & ~64) != 0) return -95;
         if (njuuteendi_njaru < 0) return -22;
         if (njuuteendi_njaru != 0 && !실행관리.kilip(keɓe_ñiiɓirde, njuuteendi_njaru)) return -14;
         int ñiiɓirde = 0, ñiiɓirde_njuuteendi_ñiiɓirde = 0, ñiiɓirde_njuuteendi = 0;
@@ -300,7 +300,7 @@ public final class 파일서술자관리 {
         while (true) {
             결과 = 통신망.받기(laylaytol_jaggoode[기술], egginde_keɓe, 1024, 0);
             if (결과 != -11) break;
-            if ((설정 & 64) != 0 || (열기설정[기술] & 기다리지않기) != 0) return -11;
+            if ((Dartinde & 64) != 0 || (열기설정[기술] & 기다리지않기) != 0) return -11;
             if (수신대기밀리초[기술] > 0 && kaɓirgal_njaru.밀리초() - huutoraade >= 수신대기밀리초[기술]) return -11;
             if (kaɓirgal_njaru.사용자남은밀리초() <= 10) return -11;
             kaɓirgal_njaru.잠시양보();

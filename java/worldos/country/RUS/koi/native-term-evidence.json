@@ -38,5 +38,298 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Лӧсьӧтаннэз",
+      "오류": "Сорасьöм",
+      "이름": "Ним",
+      "크기": "Ыжда",
+      "파일": "Файл",
+      "도구": "Инструменттэз",
+      "취소": "Дугдӧтны",
+      "파일명": "Файл_ним",
+      "값": "Вежӧртас",
+      "글쇠판": "лаппӧв",
+      "설명": "Серпасалӧм",
+      "암호": "Гусякыв",
+      "언어": "Кыв",
+      "판번호": "Версия",
+      "하나": "ӧ́тік",
+      "가운데": "шӧр",
+      "까닭": "мог",
+      "나라": "му",
+      "단어": "кыв",
+      "둘": "кык",
+      "량": "лыд",
+      "색": "рӧм",
+      "속도": "перыта",
+      "수": "номер",
+      "시간": "кад",
+      "test_낱말": "test_кыв",
+      "test_언어": "test_Кыв",
+      "넷째": "нёльӧт",
+      "다섯째": "витӧт",
+      "셋째": "куимӧт",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "шӧр",
+      "wikt-native/Komi-Permyak",
+      {
+        "entry_language": "Komi-Permyak",
+        "form": "*šȯr",
+        "language": "urj-prm-pro",
+        "relation": "inherited"
+      }
+    ],
+    "값": [
+      "Вежӧртас",
+      "mw/redirect-value"
+    ],
+    "글쇠판": [
+      "лаппӧв",
+      "wd/Q250"
+    ],
+    "까닭": [
+      "мог",
+      "plm/28592122/koi-000"
+    ],
+    "나라": [
+      "му",
+      "wikt-native/Komi-Permyak",
+      {
+        "entry_language": "Komi-Permyak",
+        "form": "*mu",
+        "language": "urj-prm-pro",
+        "relation": "inherited"
+      }
+    ],
+    "넷째": [
+      "нёльӧт",
+      "number-tables/komi-permyak.htm"
+    ],
+    "다섯째": [
+      "витӧт",
+      "number-tables/komi-permyak.htm"
+    ],
+    "단어": [
+      "кыв",
+      "wikt-native/Komi-Permyak",
+      {
+        "entry_language": "Komi-Permyak",
+        "form": "*ku̇l",
+        "language": "urj-prm-pro",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "Инструменттэз",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "кык",
+      "wikt-native/Komi-Permyak",
+      {
+        "entry_language": "Komi-Permyak",
+        "form": "*ku̇k",
+        "language": "urj-prm-pro",
+        "relation": "inherited"
+      }
+    ],
+    "량": [
+      "лыд",
+      "plm/28558354/koi-000"
+    ],
+    "색": [
+      "рӧм",
+      "wikt-native/Komi-Permyak",
+      {
+        "entry_language": "Komi-Permyak",
+        "form": "*rɔ̇m",
+        "language": "urj-prm-pro",
+        "relation": "inherited"
+      }
+    ],
+    "설명": [
+      "Серпасалӧм",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "куимӧт",
+      "number-tables/komi-permyak.htm"
+    ],
+    "속도": [
+      "перыта",
+      "plm/28602793/koi-000"
+    ],
+    "수": [
+      "номер",
+      "plm/37301377/koi-000"
+    ],
+    "시간": [
+      "кад",
+      "plm/28534963/koi-000"
+    ],
+    "암호": [
+      "Гусякыв",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Кыв",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "koi",
+        "form": "*ku̇l",
+        "language": "urj-prm-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Файл ним",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "Версия",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "ӧ́тік",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Komi-Permyak/шӧр": {
+      "url": "https://en.wiktionary.org/wiki/%D1%88%D3%A7%D1%80#Komi-Permyak",
+      "language": "koi"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt-native/Komi-Permyak/му": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BC%D1%83#Komi-Permyak",
+      "language": "koi"
+    },
+    "number-tables/komi-permyak.htm": {
+      "language": "Komi-Permyak",
+      "sha256": "053ce134dadf2aa4fcc8f9a7ee2950dccc2b31c40b14bec6286513894ae88b7f",
+      "url": "https://www.omniglot.com/language/numbers/komi-permyak.htm"
+    },
+    "wikt-native/Komi-Permyak/кыв": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BA%D1%8B%D0%B2#Komi-Permyak",
+      "language": "koi"
+    },
+    "wikt-native/Komi-Permyak/кык": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BA%D1%8B%D0%BA#Komi-Permyak",
+      "language": "koi"
+    },
+    "wikt-native/Komi-Permyak/рӧм": {
+      "url": "https://en.wiktionary.org/wiki/%D1%80%D3%A7%D0%BC#Komi-Permyak",
+      "language": "koi"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_кыв",
+      "subject_role": "단어",
+      "attestation": [
+        "кыв",
+        "wikt-native/Komi-Permyak",
+        {
+          "entry_language": "Komi-Permyak",
+          "form": "*ku̇l",
+          "language": "urj-prm-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Komi-Permyak/кыв": {
+          "url": "https://en.wiktionary.org/wiki/%D0%BA%D1%8B%D0%B2#Komi-Permyak",
+          "language": "koi"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Кыв",
+      "subject_role": "언어",
+      "attestation": [
+        "Кыв",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "koi",
+          "form": "*ku̇l",
+          "language": "urj-prm-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

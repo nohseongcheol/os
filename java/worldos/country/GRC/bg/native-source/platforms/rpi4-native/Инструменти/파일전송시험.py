@@ -43,8 +43,8 @@ def Стартиране():
                 if time.monotonic() > прекратяване_на_повикването_Изместване or Процес.poll() is not None:
                     raise AssertionError('UART timeout/exit: ' + данни.decode('utf-8', 'replace'))
                 for 누름값, _ in свързан_елемент_за_избор.select(.1):
-                    조각 = 누름값.fileobj.read(4096)
-                    if 조각: данни.extend(조각); препис.extend(조각)
+                    отломък = 누름값.fileobj.read(4096)
+                    if отломък: данни.extend(отломък); препис.extend(отломък)
                 if b'PANIC:' in данни or b'FAIL ' in данни: raise AssertionError(данни)
             return данни.decode('utf-8', 'replace').replace('\r\n', '\n')
         def обвивка(ред):
@@ -84,7 +84,7 @@ def Стартиране():
             Текст = обвивка('./인사.jar 세상')
             assert 'JAR изпълнявам_команда: 세상' in Текст and 'exit 0' in Текст, Текст
             проверка_отчет['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct данни { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct данни стойност = {합(10), 1.25}; if (стойност.수 != 55 || стойност.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = отварям_Файл("cc.txt", 읽고쓰기 | 없으면만들기 | съкращавам_Съдържание, 0600); if (문서 < 0) return 1; записване_Файл_данни(문서, 인사, sizeof(인사)-1); затварям_Файл(문서); записване_Файл_данни(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct данни { int 수; double 비율; };\nint сума(int n) { return n ? n + сума(n-1) : 0; }\nint main(void) { struct данни стойност = {сума(10), 1.25}; if (стойност.수 != 55 || стойност.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int Документация = отварям_Файл("cc.txt", 읽고쓰기 | 없으면만들기 | съкращавам_Съдържание, 0600); if (Документация < 0) return 1; записване_Файл_данни(Документация, 인사, sizeof(인사)-1); затварям_Файл(Документация); записване_Файл_данни(1, 인사, sizeof(인사)-1); return 0; }\n'
             прехвърляне_на_файл_връзка.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             Текст = обвивка('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in Текст and 'exit 0' in Текст, Текст
             Текст = обвивка('run 한글.elf'); assert 'CC NATIVE PASS' in Текст and 'exit 0' in Текст, Текст
@@ -103,8 +103,8 @@ def Стартиране():
             Текст=обвивка('run --linux 리눅스인사 한글인수');assert 예상결과+'exit 0' in Текст,Текст
             assert 'LINUX ELF FILE IO' in обвивка('cat linux.txt')
             прехвърляне_на_файл_връзка.delete('리눅스인사');прехвърляне_на_файл_връзка.delete('linux.txt')
-            прехвърляне_на_файл_връзка.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in обвивка('./거짓.elf');прехвърляне_на_файл_връзка.delete('거짓.elf')
+            прехвърляне_на_файл_връзка.storbinary('STOR Невярно.elf',io.BytesIO(b'plain text'))
+            assert '실행할 수 없습니다:' in обвивка('./Невярно.elf');прехвърляне_на_файл_връзка.delete('Невярно.elf')
             проверка_отчет['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as Ехо_сървър_запис:
                 통신원문 = мярка_данни/'바깥통신.java'
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] ИЗТОЧНИК = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<ИЗТОЧНИК.length;i++) if (Свързване.getInputStream().read() != (ИЗТОЧНИК[i]&255)) throw new RuntimeException("TCP mismatch");
  Свързване.close();
- DatagramSocket участник = Български.자체.통신.Отваряне(0); Български.자체.통신.време_на_изчакване(участник, 500);
- Български.자체.통신.изпращам(участник, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!Български.자체.통신.получавам(участник).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket участник = Български.자체.Връзка.Отваряне(0); Български.자체.Връзка.време_на_изчакване(участник, 500);
+ Български.자체.Връзка.изпращам(участник, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!Български.자체.Връзка.получавам(участник).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  участник.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(проект_корен/'build/java-library/classes'),'-d',str(мярка_данни),str(통신원문)])
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             Текст=получавам_имейл();assert 'INBOUND TCP UDP PASS' in Текст and 'exit 0' in Текст,Текст
             проверка_отчет['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             прехвърляне_на_файл_връзка.delete('서버시험.class')
-            명령열 = 'public class 빛 { public static void main(String[] Параметри) throws Exception { int 합 = 0; int 수 = 1; while (수 <= 10) { 합 = 합 + 수; 수 = 수 + 1; } Български.자체.Изход.수쓰기(합); Български.자체.Файл.Писане("aot.txt", "한글 AOT Файл 😀"); Български.자체.Изход.записване_ред(Български.자체.Файл.Четене("aot.txt")); } }'
+            명령열 = 'public class 빛 { public static void main(String[] Параметри) throws Exception { int сума = 0; int 수 = 1; while (수 <= 10) { сума = сума + 수; 수 = 수 + 1; } Български.자체.Изход.수쓰기(сума); Български.자체.Файл.Писане("aot.txt", "한글 AOT Файл 😀"); Български.자체.Изход.записване_ред(Български.자체.Файл.Четене("aot.txt")); } }'
             прехвърляне_на_файл_връзка.storbinary('STOR 빛.java', io.BytesIO(명령열.encode()))
             Текст = обвивка('javac 빛.java'); assert 'exit 0' in Текст and 'Compiled:' in Текст, Текст
             Текст = обвивка('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in Текст and 'exit 0' in Текст, Текст
@@ -169,9 +169,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             정적원문=мярка_данни/'정적시험.java'
             정적원문.write_text('''public class 정적시험 {
  static int проект_корен = 3;
- static int 합(int n) { return n == 0 ? 0 : n + 합(n-1); }
+ static int сума(int n) { return n == 0 ? 0 : n + сума(n-1); }
  public static void main(String[] Параметри) {
-  int[] стойност = new int[] {проект_корен, 합(10)};
+  int[] стойност = new int[] {проект_корен, сума(10)};
   System.out.println(стойност[0] + стойност[1]); System.out.println(Параметри[0]);
  }
 }''',encoding='utf-8')
@@ -191,8 +191,8 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             print('PASS native ARM64 TCP/FTP upload, download, Unicode, failed overwrite preservation')
         finally:
             for 누름값,_ in свързан_елемент_за_избор.select(0):
-                조각=누름값.fileobj.read(65536)
-                if 조각: препис.extend(조각)
+                отломък=누름값.fileobj.read(65536)
+                if отломък: препис.extend(отломък)
             мост.Пауза_събитие.set()
             Процес.terminate()
             try: Процес.wait(timeout=5)

@@ -49,18 +49,18 @@ def चलोवप():
     if sorted(तपासचें_आवाठ['resolutions']) != [[640,480],[1920,1080]]:
         raise SystemExit('두 해상도의 모서리 आवाठ 조절 시험 필요')
     if not 예제검사.get('swing_example_korean_input_button_label_and_close') or 예제검사['examples_executed'] != 13:
-        raise SystemExit('한국어 Swing 창을 포함한 예제 13개 시험 필요')
+        raise SystemExit('한국어 Swing 창을 포함한 देख 13개 시험 필요')
     if sorted(तपासचें_रिजोल्युशन['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
         raise SystemExit('640×480, 1280×720, 1920×1080 प्रत्यक्ष_डेटा 화면 시험 필요')
     if 자바검사['korean_library_sha256'] != हॅश_फायल(प्रॉजॅक्ट_रूट/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 फाटीं_मोल 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java 시험 फाटीं_मोल 라이브러리가 바뀌었습니다.')
     for नांव in ('한국어통신시험','한국어예외시험'):
         if not any(प्रवेश_मोल['name']==नांव and प्रवेश_मोल.get('openjdk_output_equal') for प्रवेश_मोल in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+नांव)
     예외들 = sorted(पाथ.stem for पाथ in (प्रॉजॅक्ट_रूट/'한국어자바/한국어/자체').glob('*예외.java'))
     예외기록 = (वैधताय_पाथ/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for नांव in 예외들:
-        if '\n'+नांव+'\n' not in 예외기록: raise SystemExit('예외 तयार_करचें·잡기·설명 시험 필요: '+नांव)
+        if '\n'+नांव+'\n' not in 예외기록: raise SystemExit('예외 तयार_करचें·잡기·विवरण 시험 필요: '+नांव)
     명세 = json.loads((प्रॉजॅक्ट_रूट/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != हॅश_फायल(प्रॉजॅक्ट_रूट/'dist/jkoros-native-rpi4.img'):
         raise SystemExit('배포 IMAGE_मोल हॅश_फायल 불일치')

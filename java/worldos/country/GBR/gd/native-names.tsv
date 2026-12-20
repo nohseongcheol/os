@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_facal	functional-proposal
+test_언어	test_Cànan	functional-proposal
 가닥	snàithlean_VALUE	functional-proposal
 가닥객체	snàithlean_nì	functional-proposal
 가닥대상	snàithlean_targaid	functional-proposal
@@ -17,13 +19,16 @@ original	localized	status
 가상주소	mas_fhìor_ADDRESS	functional-proposal
 가상표시장치	mas_fhìor_taisbean	functional-proposal
 가상호출	mas_fhìor_CALL	functional-proposal
+가운데	meadhan	functional-proposal
 가져오기	TAKE_VALUE	functional-proposal
 가지	meur_VALUE	functional-proposal
+간격	Beàrnadh	functional-proposal
 감시	monatair_VALUE	functional-proposal
 감시경로	monatair_slighe	functional-proposal
 값	VALUE	functional-proposal
 값269	VALUE_269	functional-proposal
 값길이	VALUE_faid	functional-proposal
+개발	adhartas	functional-proposal
 개수	nì_COUNT	functional-proposal
 개인설정	roghainnean_pearsanta	functional-proposal
 개인쪽	prìobhaideach_duilleag	functional-proposal
@@ -33,6 +38,8 @@ original	localized	status
 객체	nì_VALUE	functional-proposal
 객체참조	nì_fiosrachadh	functional-proposal
 갱신	ath_nuadhaich	functional-proposal
+거리	eadar_dhealachadh	functional-proposal
+거부	Diùlt	functional-proposal
 거짓	FALSE_VALUE	functional-proposal
 검사수	seic_COUNT	functional-proposal
 검사식	seic_eas_preisean	functional-proposal
@@ -178,6 +185,8 @@ original	localized	status
 길이주소	faid_ADDRESS	functional-proposal
 길이포인터	faid_tomhaire	functional-proposal
 깃발	bratach_VALUE	functional-proposal
+깊이	Doimhne	functional-proposal
+까닭	adhbhar	functional-proposal
 꺼내기	POP_VALUE	functional-proposal
 꼬리	earball_VALUE	functional-proposal
 꼬리표들	tagaichean_Liosta	functional-proposal
@@ -192,7 +201,9 @@ original	localized	status
 끝점	crìochnaich_puing	functional-proposal
 끝주소	crìochnaich_ADDRESS	functional-proposal
 끼워넣기	cuir_a_steach	functional-proposal
+나누기	roinn	functional-proposal
 나눔	roinneadh_tomhas	functional-proposal
+나중에	Às_a_dhèidh_seo	functional-proposal
 내려받기	luchdadh_a_nuas	functional-proposal
 내보낼함수	às_phortaich_dòigh	functional-proposal
 내부값	ionadail	functional-proposal
@@ -200,11 +211,15 @@ original	localized	status
 내용길이	susbaint_faid	functional-proposal
 내용시작	susbaint_Start	functional-proposal
 내용자료	payload_dàta	functional-proposal
+너비	leud	functional-proposal
 넘침	taomadh_VALUE	functional-proposal
 넘침여부	taomadh	functional-proposal
+넷째	an_ceathramh	functional-proposal
+높이	àirde	functional-proposal
 누르기	briog_putan	functional-proposal
 다리	drochaid_VALUE	functional-proposal
 다리형	drochaid_TYPE	functional-proposal
+다섯째	còigeamh	functional-proposal
 다음	air_adhart_nì	functional-proposal
 다음가닥	air_adhart_snàithlean	functional-proposal
 다음과정	air_adhart_Pròiseas	functional-proposal
@@ -233,6 +248,7 @@ original	localized	status
 대화	eadar_ghnìomhach_seisean	functional-proposal
 대화허용	Ceadaich_eadar_ghnìomhach	functional-proposal
 대화형	eadar_ghnìomhach	functional-proposal
+더하기	cuir_ris	functional-proposal
 도구	innealan	functional-proposal
 도구글자	inneal_caractar	functional-proposal
 도구닫기	inneal_dùin	functional-proposal
@@ -262,6 +278,8 @@ original	localized	status
 되돌림변경	neo_dhèan_atharraichean	functional-proposal
 되돌림자료	neo_dhèan_dàta	functional-proposal
 되돌림저장	àite_dearbhaidh	functional-proposal
+둘	dà	functional-proposal
+둘째	an_dara	functional-proposal
 둘째값	SECOND_VALUE	functional-proposal
 둘째글자	SECOND_caractar	functional-proposal
 둘째사건	SECOND_tachartas	functional-proposal
@@ -277,6 +295,7 @@ original	localized	status
 라이브러리	leabhar_lann	functional-proposal
 라이선스검토	ceadachas_lèirmheas	functional-proposal
 로그	LOG_VALUE	functional-proposal
+마감	ceann_ama	functional-proposal
 마디	nòd_VALUE	functional-proposal
 마디이름	nòd_ainm	functional-proposal
 마련	sònraich_VALUE	functional-proposal
@@ -376,6 +395,7 @@ original	localized	status
 문자자료	caractar_bufair	functional-proposal
 문자화면	caractar_taisbean	functional-proposal
 문장	aithris_VALUE	functional-proposal
+밀리초	mhili_diog	functional-proposal
 밀어올리기	sgrolaich	functional-proposal
 밑	BASE_VALUE	functional-proposal
 바꾸기	REPLACE_VALUE	functional-proposal
@@ -410,6 +430,7 @@ original	localized	status
 받음	gabh_ris_ceangal	functional-proposal
 방송	craoladh_VALUE	functional-proposal
 방식	dòigh_MODE	functional-proposal
+방향	Comhair	functional-proposal
 배열	ARRAY_VALUE	functional-proposal
 배열길이	ARRAY_faid	functional-proposal
 배열돌려주기	return_ARRAY	functional-proposal
@@ -426,6 +447,7 @@ original	localized	status
 배치정책	co_dhealbhachd_poileasaidh	functional-proposal
 배치조건	co_dhealbhachd_cumha	functional-proposal
 배치참조	co_dhealbhachd_fiosrachadh	functional-proposal
+배포	Sgaoileadh	functional-proposal
 번역	TRANSLATE_tùs	functional-proposal
 번역단위	eadar_theangachadh_leasan	functional-proposal
 번역오류	eadar_theangachadh_mearachd	functional-proposal
@@ -435,6 +457,7 @@ original	localized	status
 벡터	vector_VALUE	functional-proposal
 변경	atharraich_VALUE	functional-proposal
 변경들	atharraichean_Liosta	functional-proposal
+변수	Caochladair	functional-proposal
 변위	OFFSET_VALUE	functional-proposal
 변화량	DELTA_VALUE	functional-proposal
 변환	CONVERT_VALUE	functional-proposal
@@ -513,6 +536,7 @@ original	localized	status
 빌드하기	tog	functional-proposal
 뿌리	freumh_VALUE	functional-proposal
 뿌리주소	freumh_ADDRESS	functional-proposal
+사각형	dronn_uileannag	functional-proposal
 사건	tachartas	functional-proposal
 사건들	Tachartasan_Liosta	functional-proposal
 사건목록	tachartas_Liosta	functional-proposal
@@ -582,6 +606,9 @@ original	localized	status
 상태열	cor_ciutha	functional-proposal
 상태포트	cor_port	functional-proposal
 상호통신망등록	clàraich_IP	functional-proposal
+새라이브러리	Leabharlann_ùr	functional-proposal
+새이름	Ainm_ùr	functional-proposal
+색	dath	functional-proposal
 색인	LOOKUP_INDEX	functional-proposal
 생성	gin	functional-proposal
 서버	frithealaiche_VALUE	functional-proposal
@@ -591,6 +618,7 @@ original	localized	status
 선택	taghadh_VALUE	functional-proposal
 선택기	roghnaichear_a916db4e	functional-proposal
 선택사항	Roghainnean	functional-proposal
+설명	Tuairisgeul	functional-proposal
 설정	roghainnean	functional-proposal
 설정값	roghainnean_VALUE	functional-proposal
 설정경로	roghainnean_slighe	functional-proposal
@@ -601,9 +629,11 @@ original	localized	status
 설정확인	dearbh_roghainnean	functional-proposal
 설치	stàlaich_VALUE	functional-proposal
 설치경로	stàladh_slighe	functional-proposal
+성공	sonas	functional-proposal
 세로	inghearach_suidhich	functional-proposal
 세로이동	inghearach	functional-proposal
 셈통	cunntair_VALUE	functional-proposal
+셋째	treas	functional-proposal
 셸	slige	functional-proposal
 셸과터미널	slige_AND_tèirmineal	functional-proposal
 셸대기중	slige_A_feitheamh	functional-proposal
@@ -617,6 +647,8 @@ original	localized	status
 소유	sealbhadair_VALUE	functional-proposal
 소유자	sealbhadair_nì	functional-proposal
 소유종	sealbhadair	functional-proposal
+소켓	Socaid	functional-proposal
+속도	astar	functional-proposal
 속성	buadh_VALUE	functional-proposal
 속성값	buadh_dàta	functional-proposal
 속성수	buadh_COUNT	functional-proposal
@@ -632,6 +664,7 @@ original	localized	status
 수동연결준비	Ullaich_de_làimh_ceangal	functional-proposal
 수들	COUNT_Liosta	functional-proposal
 수문자	figear_caractar	functional-proposal
+수정	Atharraich	functional-proposal
 순서	òrdugh_VALUE	functional-proposal
 순서들	òrdugh_Liosta	functional-proposal
 순환	cuairt_VALUE	functional-proposal
@@ -697,6 +730,7 @@ original	localized	status
 쓰기위치	sgrìobh_suidhich	functional-proposal
 씨앗	sìol_VALUE	functional-proposal
 씨앗상태	sìol_cor	functional-proposal
+아래	Bonn	functional-proposal
 아이피	seòladh_IP	functional-proposal
 안내	LEUGHMI_eb81d7d9	functional-proposal
 안내문	brodadh	functional-proposal
@@ -722,6 +756,7 @@ original	localized	status
 연결끊기	dì_cheangail	functional-proposal
 연결다리	drochaid	functional-proposal
 연결닫기	dùin_ceangal	functional-proposal
+연결됨	Ceangailte	functional-proposal
 연결장치	ceangal_uidheam	functional-proposal
 연결접속번호	TCP_port	functional-proposal
 연결제어	ceangal_smachd	functional-proposal
@@ -739,6 +774,7 @@ original	localized	status
 영상	IMAGE_VALUE	functional-proposal
 영상끝	IMAGE_crìochnaich_ADDRESS	functional-proposal
 영상만들기	Create_IMAGE	functional-proposal
+예제	Buill_eisimpleir	functional-proposal
 오류	Mearachd	functional-proposal
 오류값	mearachd_CODE	functional-proposal
 오류수	mearachd_COUNT	functional-proposal
@@ -752,6 +788,7 @@ original	localized	status
 완충공간	bufair_stòras	functional-proposal
 완충크기	bufair_atharraich_am_meud	functional-proposal
 왼	LEFT_VALUE	functional-proposal
+왼쪽	ceàrr	functional-proposal
 요소	eileamaid_VALUE	functional-proposal
 우편자료	bogsa_puist_dàta	functional-proposal
 우편함	bogsa_puist	functional-proposal
@@ -785,6 +822,7 @@ original	localized	status
 원소형식	co_phàirt	functional-proposal
 원천	oighreachd_tùs	functional-proposal
 원천파일	oighreachd_tùs_faidhlichean	functional-proposal
+위	Bàrr	functional-proposal
 위쪽기억크기	UPPER_cuimhne_atharraich_am_meud	functional-proposal
 위치	suidhich	functional-proposal
 위치값	suidhich_VALUE	functional-proposal
@@ -796,6 +834,7 @@ original	localized	status
 유형	TYPE_roinn_seòrsa	functional-proposal
 유효무리식별자	buadhach_buidheann_aithnichear	functional-proposal
 유효사용자식별자	buadhach_cleachdaiche_aithnichear	functional-proposal
+음수	Àicheil	functional-proposal
 응답	freagair	functional-proposal
 응답크기	freagair_atharraich_am_meud	functional-proposal
 이더넷등록	clàraich_Ethernet	functional-proposal
@@ -822,6 +861,9 @@ original	localized	status
 이름형식	ainm_fòrmat	functional-proposal
 이미지	tog_IMAGE	functional-proposal
 이용허락파일	ceadachas	functional-proposal
+이유	Adhbhar	functional-proposal
+이후	Na_dhèidh	functional-proposal
+인수	Argamaidean	functional-proposal
 인수기억	argamaid_cuimhne	functional-proposal
 인수목록	argamaid_Liosta	functional-proposal
 인수바이트	argamaid_baidht	functional-proposal
@@ -844,6 +886,8 @@ original	localized	status
 읽기작업	Leughadair	functional-proposal
 읽기전용	ri_leughadh_a_mhàin_VALUE	functional-proposal
 읽기전용값	ri_leughadh_a_mhàin_CODE	functional-proposal
+입력	Innteart	functional-proposal
+입력줄	Loidhne_a_chuir_a_steach	functional-proposal
 입력칸	raon_teacsa	functional-proposal
 입출력	I_O	functional-proposal
 잇기	ceangal_VALUE	functional-proposal
@@ -868,6 +912,7 @@ original	localized	status
 자리	suidhich_INDEX	functional-proposal
 자리값	INDEX_VALUE	functional-proposal
 자릿값	figear	functional-proposal
+자바	Java	functional-proposal
 자식	duine_cloinne_VALUE	functional-proposal
 자식공간	duine_cloinne_spàs	functional-proposal
 자식식별자	duine_cloinne_aithnichear	functional-proposal
@@ -895,6 +940,7 @@ original	localized	status
 잘못된암호	mì_dhligheach_facal_faire	functional-proposal
 잘못된자료	mì_dhligheach_dàta	functional-proposal
 잘못된주소	mì_dhligheach_ADDRESS	functional-proposal
+잠금	Glais	functional-proposal
 장치	uidheam_VALUE	functional-proposal
 장치들	Uidheaman_Liosta	functional-proposal
 장치식별자	uidheam_aithnichear	functional-proposal
@@ -933,8 +979,10 @@ original	localized	status
 접근	inntrigeadh_cur_a_steach	functional-proposal
 접근값	inntrigeadh_VALUE	functional-proposal
 접근권한	ceadan	functional-proposal
+접두	ro_leasachan	functional-proposal
 접면수	eadar_aghaidh_COUNT	functional-proposal
 접속	ceangal_e05f319b	functional-proposal
+접속번호	Àireamh_a_phuirt	functional-proposal
 접속설정	Pròifil	functional-proposal
 접속시각	ceangal_TIME	functional-proposal
 접속자	cliant	functional-proposal
@@ -963,6 +1011,7 @@ original	localized	status
 제어연결	smachd	functional-proposal
 제어열처리	làmhrachan_smachd_SEQUENCE	functional-proposal
 제이코로스	JGbrOS	functional-proposal
+제한	Crìoch	functional-proposal
 제한시간	crìoch_ùine	functional-proposal
 조건	cumha	functional-proposal
 조회	ceist_VALUE	functional-proposal
@@ -971,6 +1020,7 @@ original	localized	status
 종료	fàg_ap	functional-proposal
 종료값	fàg_CODE	functional-proposal
 종료정책	poileasaidh	functional-proposal
+종류	clò	functional-proposal
 종상태	clas_deifinisean_cor	functional-proposal
 종수	clas_deifinisean_COUNT	functional-proposal
 종이름	clas_deifinisean_ainm	functional-proposal
@@ -981,6 +1031,7 @@ original	localized	status
 종초기화	ro_shuidhich_clas_deifinisean	functional-proposal
 종칸수	clas_slot_COUNT	functional-proposal
 종크기	clas_deifinisean_atharraich_am_meud	functional-proposal
+좌표	co_chomharra	functional-proposal
 좌표쌍	càraid_àireimh	functional-proposal
 주기억파일체계	cuimhne_siostam_fhaidhlichean	functional-proposal
 주변장치	co_inneal	functional-proposal
@@ -1073,15 +1124,20 @@ original	localized	status
 처리	Pròiseas_VALUE_cur_a_steach	functional-proposal
 처리방식	Pròiseas_MODE	functional-proposal
 첨자	fo_sgrìobhte_VALUE	functional-proposal
+첫째	a_chiad	functional-proposal
 체계	siostam_obrachaidh_VALUE	functional-proposal
 체계도구	siostam_inneal	functional-proposal
 체계이름	siostam_ainm	functional-proposal
 체계조회	ceist_siostam	functional-proposal
+초	diog	functional-proposal
 초기화	ro_shuidhich	functional-proposal
 초점	Focus	functional-proposal
 초점요소	fòcasaichte	functional-proposal
 최근	o_chionn_ghoirid_VALUE	functional-proposal
+최대	Meud_as_motha	functional-proposal
+최소	Meud_as_lugha	functional-proposal
 추적기록	treus_LOG	functional-proposal
+출력	às_chur	functional-proposal
 출력파일	faidhle_às_chuir	functional-proposal
 취소	dì_thagh_obrachadh	functional-proposal
 층	breath_INDEX	functional-proposal
@@ -1153,6 +1209,7 @@ original	localized	status
 통과수	sìn_air_adhart_COUNT	functional-proposal
 통로	seanail_cur_a_steach	functional-proposal
 통로번호	seanail	functional-proposal
+통신	Conaltradh	functional-proposal
 통신기억	lìonra_cuimhne	functional-proposal
 통신다리	lìonra_drochaid	functional-proposal
 통신다리항목	lìonra_drochaid_cur_a_steach	functional-proposal
@@ -1177,6 +1234,7 @@ original	localized	status
 통신점검	lìonra_seic	functional-proposal
 통신주소묶기	BIND_ADDRESS	functional-proposal
 통신창구	lìonra_port	functional-proposal
+특수	Sònraichte	functional-proposal
 특수문자	caractar_sònraichte	functional-proposal
 틀	frèam_INDEX	functional-proposal
 틀명령	frèam_treòrachadh	functional-proposal
@@ -1235,6 +1293,7 @@ original	localized	status
 파일호출	faidhle_gairmean	functional-proposal
 파일흐름호출	faidhle_sruth_CALL	functional-proposal
 판	tionndadh_VALUE	functional-proposal
+판번호	Tionndadh	functional-proposal
 판이름	tionndadh_ainm	functional-proposal
 패턴	pàtran_VALUE	functional-proposal
 편집	deasaich_VALUE	functional-proposal
@@ -1262,6 +1321,7 @@ original	localized	status
 폴더찾기	FIND_eòlaire	functional-proposal
 표	LOOKUP_clàr	functional-proposal
 표검사	seic_clàr	functional-proposal
+표기	comharrachadh	functional-proposal
 표시	show_VALUE	functional-proposal
 표시수	taisbean_COUNT	functional-proposal
 표시장치	uidheam_taisbeanaidh	functional-proposal
@@ -1280,11 +1340,15 @@ original	localized	status
 프로그램머리크기	ap_bann_cinn_atharraich_am_meud	functional-proposal
 프로그램머리항목크기	ap_bann_cinn_cur_a_steach_atharraich_am_meud	functional-proposal
 프로그램실행	ruith_ap	functional-proposal
+플래그	Brataichean	functional-proposal
 필드	raon_VALUE	functional-proposal
 필드상수	raon_cunbhalachan	functional-proposal
 필드수	raon_COUNT	functional-proposal
 필드이름	ainm_raoin	functional-proposal
+하나	aon	functional-proposal
+하드웨어	bathar_cruaidh	functional-proposal
 한국	An_Rìoghachd_Aonaichte	functional-proposal
+한쌍	càraid	functional-proposal
 할당	sònraich_stòras	functional-proposal
 할일	saothair_gnìomh	functional-proposal
 함수	FUNCTION_VALUE	functional-proposal
@@ -1340,6 +1404,7 @@ original	localized	status
 호스트시작	òstair_tòiseachadh	functional-proposal
 호스트주소	òstair_ADDRESS	functional-proposal
 호출틀	frèam	functional-proposal
+화면	sgàilean	functional-proposal
 화면갈무리	bearradh_sgrìn	functional-proposal
 화면마당	deasg	functional-proposal
 화면요소	widget	functional-proposal
@@ -1354,10 +1419,12 @@ original	localized	status
 확인	dearbh	functional-proposal
 확장	leudachan_VALUE	functional-proposal
 확장오류	leudachan_mearachd	functional-proposal
+환경	àrainneachd	functional-proposal
 활동시각	gnìomhachd	functional-proposal
 활성	gnìomhach	functional-proposal
 활성화	cuir_an_comas	functional-proposal
 회전	cuairteachadh_COUNT	functional-proposal
+후보	tagraiche	functional-proposal
 흐름	sruth_VALUE	functional-proposal
 흐름쓰기	sgrìobh_sruth	functional-proposal
 흐름쓰기객체	sruth_Sgrìobhadair_nì	functional-proposal

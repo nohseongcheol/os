@@ -18,7 +18,7 @@ struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_add
 enum ağ_sabit {
     bulut_Aile = 2, akış_ağ = 1, veri_birimi_yuvası = 2,
     akış_aktarım_protokolü = 6, veri_birimi_protokol = 17,
-    geri_döngü_adresi = 0x7f000001u, 모든접속주소 = 0, 다시시도오류 = 11
+    geri_döngü_adresi = 0x7f000001u, tümBağlantıAdresleri = 0, YenidenDeneHatası = 11
 };
 typedef uint32_t yuva_ADRES_süre_TÜR;
 struct yuva_ADRES { uint16_t ADRES_Aile; unsigned char ADRES_veri[14]; };
@@ -41,26 +41,26 @@ int açmak_uç_nokta(int ADRES_Aile, int iletişim_mod, int devir_protokol);
 int BIND_ADRES(int uç_nokta, const struct yuva_ADRES *ADRES, yuva_ADRES_süre_TÜR süre_değer);
 intptr_t göndermek_veri_birimi_veri(int uç_nokta, const void *veri, size_t öğe_BAĞ_DEĞ_SAY, int seçim_değer, const struct yuva_ADRES *ADRES, yuva_ADRES_süre_TÜR süre_değer);
 intptr_t almak_veri_birimi_veri(int uç_nokta, void *veri, size_t öğe_BAĞ_DEĞ_SAY, int seçim_değer, struct yuva_ADRES *ADRES, yuva_ADRES_süre_TÜR *süre_değer);
-int 통신주소읽기(int uç_nokta, struct yuva_ADRES *ADRES, yuva_ADRES_süre_TÜR *süre_değer);
+int soketAdresiniOku(int uç_nokta, struct yuva_ADRES *ADRES, yuva_ADRES_süre_TÜR *süre_değer);
 int bağla_ağ(int uç_nokta, const struct yuva_ADRES *ADRES, yuva_ADRES_süre_TÜR süre_değer);
-int 통신연결기다리기(int uç_nokta, int Bekliyor_BAĞ_DEĞ_SAY);
+int ağBağlantısınıBekle(int uç_nokta, int Bekliyor_BAĞ_DEĞ_SAY);
 int kabul_etmek_ağ_bağlantısı(int uç_nokta, struct yuva_ADRES *ADRES, yuva_ADRES_süre_TÜR *süre_değer);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_connect(int Dosya_tanımlayıcı, const struct pk_sockaddr *ADRES, pk_socklen_t süre_değer);
+int pk_listen(int Dosya_tanımlayıcı, int Bekliyor_BAĞ_DEĞ_SAY);
+int pk_accept(int Dosya_tanımlayıcı, struct pk_sockaddr *ADRES, pk_socklen_t *süre_değer);
+int pk_socket(int ADRES_Aile, int iletişim_mod, int devir_protokol);
+int pk_bind(int Dosya_tanımlayıcı, const struct pk_sockaddr *ADRES, pk_socklen_t süre_değer);
+intptr_t pk_sendto(int Dosya_tanımlayıcı, const void *veri, size_t bayt_BAĞ_DEĞ_SAY, int Ayarlar, const struct pk_sockaddr *ADRES, pk_socklen_t süre_değer);
+intptr_t pk_recvfrom(int Dosya_tanımlayıcı, void *veri, size_t bayt_BAĞ_DEĞ_SAY, int Ayarlar, struct pk_sockaddr *ADRES, pk_socklen_t *süre_değer);
+int pk_getsockname(int Dosya_tanımlayıcı, struct pk_sockaddr *ADRES, pk_socklen_t *süre_değer);
 #ifdef __cplusplus
 }
 #endif
-static inline uint16_t 망차례짧은수(uint16_t değer) { return (uint16_t)((değer >> 8) | (değer << 8)); }
+static inline uint16_t ağSıralıKısaTamsayı(uint16_t değer) { return (uint16_t)((değer >> 8) | (değer << 8)); }
 static inline uint32_t ağ_bilgi(uint32_t değer) { return ((değer & 255u) << 24) | ((değer & 0xff00u) << 8) | ((değer >> 8) & 0xff00u) | (değer >> 24); }
-static inline uint16_t 장치차례짧은수(uint16_t değer) { return 망차례짧은수(değer); }
+static inline uint16_t aygıtBaytSıralıKısaTamsayı(uint16_t değer) { return ağSıralıKısaTamsayı(değer); }
 static inline uint32_t cihaz_düzen_bilgi(uint32_t değer) { return ağ_bilgi(değer); }
-static inline uint16_t pk_htons(uint16_t x) { return 망차례짧은수(x); }
+static inline uint16_t pk_htons(uint16_t x) { return ağSıralıKısaTamsayı(x); }
 static inline uint32_t pk_htonl(uint32_t x) { return ağ_bilgi(x); }
 #endif

@@ -7,7 +7,7 @@ public final class pentafsir_perintah {
     static boolean 앞줄;
     static void 원바이트(int VALUE) { Papan.직렬쓰기(VALUE); }
     static int baca_baris_masukan() { return editor_baris.Baca(); }
-    static boolean 나누기(int Saiz) {
+    static boolean bahagi(int Saiz) {
         int Kedudukan = 0, 끝 = 0; token_COUNT = 0;
         while (Kedudukan < Saiz) {
             while (Kedudukan < Saiz && (baris[Kedudukan] == 32 || baris[Kedudukan] == 9)) Kedudukan++;
@@ -137,7 +137,7 @@ public final class pentafsir_perintah {
         if (token_COUNT > 8) return -22;
         Papan.인수준비(token_COUNT);
         String LALUAN = "/lib/pakej.py";
-        // Java 문자열을 셸의 UTF-8 인수 버퍼에 기록한다.
+        // Java 문자열을 셸의 UTF-8 Argumen 버퍼에 기록한다.
         int jawatan_INDEX = 0;
         for (int 순번 = 0; 순번 < LALUAN.length(); 순번++) {
             int aksara_VALUE = LALUAN.charAt(순번);
@@ -159,9 +159,9 @@ public final class pentafsir_perintah {
         if (첫값 == 'P' && bait_data == 'K' && titik_kod == 3 && 뒷값 == 4) return 2;
         return 0;
     }
-    static int 예제실행(int INDEX, String 인수) {
+    static int 예제실행(int INDEX, String Argumen) {
         Papan.인수준비(1);
-        for (int Loop_INDEX = 0; Loop_INDEX < 인수.length(); Loop_INDEX++) Papan.argumen_bait(0, Loop_INDEX, 인수.charAt(Loop_INDEX));
+        for (int Loop_INDEX = 0; Loop_INDEX < Argumen.length(); Loop_INDEX++) Papan.argumen_bait(0, Loop_INDEX, Argumen.charAt(Loop_INDEX));
         return Papan.jalankan_pengguna_aplikasi(INDEX);
     }
     static void SMS_bait(int Fail, int VALUE) { Memori_Fail.Tulis(Fail, VALUE); }
@@ -225,7 +225,7 @@ public final class pentafsir_perintah {
         단말.Tulis("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.Tulis("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.Tulis("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.Tulis("모서리 + 왼쪽 버튼 seret_VALUE: Terminal Saiz ubah_VALUE; terminal size: lajur_VALUE/ROW_VALUE\n");
+        단말.Tulis("모서리 + kiri 버튼 seret_VALUE: Terminal Saiz ubah_VALUE; terminal size: lajur_VALUE/ROW_VALUE\n");
         단말.Tulis("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.Tulis("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.Tulis("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -252,10 +252,10 @@ public final class pentafsir_perintah {
         if (token_COUNT == 0) return;
         if (sistem_alat.laksanakan_perintah()) return;
         if (같음(0,"sshd") || 같음(0,"selamat_cangkerang") || 같음(0,"vncd") || 같음(0,"jauh_papar")) {
-            int 종류=같음(0,"vncd")||같음(0,"jauh_papar")?1:0;
+            int jenis=같음(0,"vncd")||같음(0,"jauh_papar")?1:0;
             int Aksi=같음(1,"start")||같음(1,"Jalan")?1:같음(1,"stop")||같음(1,"Henti")?0:2;
-            int status_VALUE=Papan.pembayangan(종류,Aksi);
-            if(status_VALUE<0)RALAT(status_VALUE);else 단말.Tulis(Papan.pembayangan(종류,2)>0?"RUNNING\n":"STOPPED\n");return;
+            int status_VALUE=Papan.pembayangan(jenis,Aksi);
+            if(status_VALUE<0)RALAT(status_VALUE);else 단말.Tulis(Papan.pembayangan(jenis,2)>0?"RUNNING\n":"STOPPED\n");return;
         }
         if (같음(0, "help") || 같음(0, "h")) { if (같음(1, "ko") || 같음(1, "input")) 한글도움말(); else paparkan_bantuan(); }
         else if (같음(0, "info") || 같음(0, "i")) kernel.msinfo32_exe();
@@ -317,7 +317,7 @@ public final class pentafsir_perintah {
         else if (같음(0, "gui") || 같음(0, "v")) { Papan.Terminal(9); meja.laksanakan_perintah(); }
         else if (같음(0, "c")) kernel.ujian_C();
         else if (같음(0, "tasks") || 같음(0, "t")) kernel.ujian_Tasks();
-        else if (같음(0, "g")) kernel.화면();
+        else if (같음(0, "g")) kernel.skrin();
         else if (같음(0, "selftest") || 같음(0, "u")) kernel.사용자시험();
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = Papan.jalankan_pengguna_aplikasi(0); if (처리값 == 0) 단말.Tulis("ELF DEMO PASS\n"); else RALAT(처리값);
@@ -332,7 +332,7 @@ public final class pentafsir_perintah {
         else if (같음(0, "samples")) { pakej.Sediakan(); 단말.Tulis("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
             int Bahasa = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (token_COUNT != 2 || Bahasa < 0) 단말.Tulis("example java|c|python: 출력, Fail, 네트워크, 그래픽, Java Swing Tetingkap 예제\n");
+            if (token_COUNT != 2 || Bahasa < 0) 단말.Tulis("example java|c|python: output, Fail, 네트워크, 그래픽, Java Swing Tetingkap contoh\n");
             else { int 처리값 = 예제꾸러미.pasang_VALUE(Bahasa); if (처리값 < 0) { RALAT(처리값); if (처리값 == -28) 단말.Tulis("RAM full: remove unused files, then retry example\n"); } else 단말.Tulis("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {

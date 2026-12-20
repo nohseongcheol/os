@@ -36,13 +36,13 @@ def 파일주소():
     raise AssertionError('ram_files symbol missing')
 
 
-def 게스트파일(기계, 슬롯, 크기, 경로):
+def 게스트파일(기계, 슬롯, ꓪꓴꓺ, 경로):
     # 시험 VM의 메모리에서 실제 생성한 파일을 읽어 독립 OpenJDK로 검증한다.
     주소 = 파일주소() + 슬롯 * 16384
-    기계.감시.sendall(('pmemsave 0x{:x} {} "{}"\n'.format(주소, 크기, 경로)).encode())
+    기계.감시.sendall(('pmemsave 0x{:x} {} "{}"\n'.format(주소, ꓪꓴꓺ, 경로)).encode())
     끝 = time.monotonic() + 5
     while time.monotonic() < 끝:
-        if 경로.exists() and 경로.stat().st_size == 크기:
+        if 경로.exists() and 경로.stat().st_size == ꓪꓴꓺ:
             return 경로.read_bytes()
         time.sleep(0.03)
     raise AssertionError('guest file export failed')
@@ -101,10 +101,10 @@ def 실행시험(종류):
         출력 = 기계.명령('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
         결과['guest_output'] = 출력
         목록 = 기계.명령('ls', ['Calc.class'])
-        크기 = int(re.search(r'Calc\.class\s+(\d+) bytes', 목록).group(1))
+        ꓪꓴꓺ = int(re.search(r'Calc\.class\s+(\d+) bytes', 목록).group(1))
         with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as 폴더:
             경로 = Path(폴더) / 'Calc.class'
-            자료 = 게스트파일(기계, 3, 크기, 경로)
+            자료 = 게스트파일(기계, 3, ꓪꓴꓺ, 경로)
             실제 = subprocess.check_output(['java', '-Xverify:all', '-cp', 폴더, 'Calc', '6', 'guest'], universal_newlines=True)
             assert 실제.splitlines() == 기대, 실제
             결과['class_sha256'] = hashlib.sha256(자료).hexdigest()
@@ -197,10 +197,10 @@ def 주코드(자료):
         짧()
         for 수 in range(짧()):
             속성 = 짧()
-            크기 = 정()
+            ꓪꓴꓺ = 정()
             if 문자들[이름] == b'main' and 문자들[속성] == b'Code':
                 return 위치값 + 8, struct.unpack_from('>I', 자료, 위치값 + 4)[0]
-            위치값 += 크기
+            위치값 += ꓪꓴꓺ
     raise AssertionError('main Code missing')
 
 

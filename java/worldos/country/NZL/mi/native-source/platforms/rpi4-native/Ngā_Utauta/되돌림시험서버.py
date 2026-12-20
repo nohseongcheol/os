@@ -16,9 +16,9 @@ class 되돌림시험서버:
                 with hononga_e05f319b:
                     hononga_e05f319b.settimeout(5); raraunga = bytearray()
                     while b'\n' not in raraunga:
-                        조각 = hononga_e05f319b.recv(512)
-                        if not 조각: raise RuntimeError('TCP EOF before request')
-                        raraunga.extend(조각)
+                        kongakonga = hononga_e05f319b.recv(512)
+                        if not kongakonga: raise RuntimeError('TCP EOF before request')
+                        raraunga.extend(kongakonga)
                     자신.수신됨['tcp'] = bytes(raraunga); hononga_e05f319b.sendall(raraunga)
             except Exception as 보조항목: 자신.오류들.append(str(보조항목))
         def 전문제어():

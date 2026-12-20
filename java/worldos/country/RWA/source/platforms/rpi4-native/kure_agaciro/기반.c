@@ -62,20 +62,20 @@ unsigned long strtoul(const char *Ijambo_SMS, char **끝, int 밑) {
  * SHA256 key evolution supplies independent DRBG seeds; never a clock seed. */
 static unsigned char 모의씨앗[32];
 static int amakuru_imimerere;
-void 원격요약(const void *amakurushingiro, size_t uburebure_agaciro, unsigned char 결과[32]) {
+void 원격요약(const void *amakurushingiro, size_t uburebure_agaciro, unsigned char Igisubizo[32]) {
     br_sha256_context Imikoreshereze_agaciro;
-    br_sha256_init(&Imikoreshereze_agaciro); br_sha256_update(&Imikoreshereze_agaciro, amakurushingiro, uburebure_agaciro); br_sha256_out(&Imikoreshereze_agaciro, 결과);
+    br_sha256_init(&Imikoreshereze_agaciro); br_sha256_update(&Imikoreshereze_agaciro, amakurushingiro, uburebure_agaciro); br_sha256_out(&Imikoreshereze_agaciro, Igisubizo);
     memset(&Imikoreshereze_agaciro, 0, sizeof(Imikoreshereze_agaciro));
 }
-#define 난수저장기(위치) (*(volatile uint32_t*)(uintptr_t)(0xfe104000ul+(위치)))
+#define 난수저장기(umwanya) (*(volatile uint32_t*)(uintptr_t)(0xfe104000ul+(umwanya)))
 int 원격난수(unsigned char *aho_ijya_agaciro,unsigned uburebure_agaciro){
     if(!amakuru_imimerere){volatile unsigned char *amakurushingiro=(void*)0x01ff0000ul;const char *표식="JKRENRG1";unsigned 차이=0;
         for(unsigned 순번=0;순번<8;순번++)차이|=amakurushingiro[순번]^(unsigned char)표식[순번];
         if(!차이){for(unsigned 순번=0;순번<32;순번++)모의씨앗[순번]=amakurushingiro[8+순번];for(unsigned 순번=0;순번<40;순번++)amakurushingiro[순번]=0;amakuru_imimerere=2;}
         else {amakuru_imimerere=1;난수저장기(0)=(난수저장기(0)&~0x1fffu)|1;}
     }
-    if(amakuru_imimerere==2){while(uburebure_agaciro){unsigned char 다음[32],입력[33];memcpy(입력,모의씨앗,32);입력[32]=0;원격요약(입력,33,다음);
-        입력[32]=1;원격요약(입력,33,모의씨앗);memset(입력,0,33);
+    if(amakuru_imimerere==2){while(uburebure_agaciro){unsigned char 다음[32],Iyinjiza[33];memcpy(Iyinjiza,모의씨앗,32);Iyinjiza[32]=0;원격요약(Iyinjiza,33,다음);
+        Iyinjiza[32]=1;원격요약(Iyinjiza,33,모의씨앗);memset(Iyinjiza,0,33);
         unsigned 수=uburebure_agaciro<32?uburebure_agaciro:32;memcpy(aho_ijya_agaciro,다음,수);memset(다음,0,32);aho_ijya_agaciro+=수;uburebure_agaciro-=수;}return 0;}
     uintptr_t 제한=보드밀리초()+1000;
     while(uburebure_agaciro){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>제한)return -1;

@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java Klass_VALUE 파일에서 독립 ARM64 커널용 C 원문을 만든다. Host JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Iwwersetzung_Feeler extends RuntimeException {
-        Iwwersetzung_Feeler(String 설명) { super(설명); }
+        Iwwersetzung_Feeler(String Beschreiwung) { super(Beschreiwung); }
     }
     static final class Daten_Lieser {
         final byte[] Daten;
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (Befeel_Daten.positionéieren % 4 != 0) Befeel_Daten.한바이트();
                 int Standardwäert = Befeel_Daten.네바이트(); 출력.add("a = POP();");
                 if (Befeel == 170) {
-                    int 아래 = Befeel_Daten.네바이트(), 위 = Befeel_Daten.네바이트(); long Element_COUNT = (long)위 - 아래 + 1;
+                    int Ënnen = Befeel_Daten.네바이트(), Uewen = Befeel_Daten.네바이트(); long Element_COUNT = (long)Uewen - Ënnen + 1;
                     if (Element_COUNT < 1 || Element_COUNT > (Befeel_Daten.Daten.length - Befeel_Daten.positionéieren) / 4) throw new Iwwersetzung_Feeler("switch Clip Feeler");
-                    for (long VALUE = 아래; VALUE <= 위; VALUE++) 분기넣기(출력, Branche_Lëscht, positionéieren, Befeel_Daten.네바이트(), "(int32_t)a == (" + VALUE + ")");
+                    for (long VALUE = Ënnen; VALUE <= Uewen; VALUE++) 분기넣기(출력, Branche_Lëscht, positionéieren, Befeel_Daten.네바이트(), "(int32_t)a == (" + VALUE + ")");
                 } else {
                     int Element_COUNT = Befeel_Daten.네바이트(), 앞값 = 0;
                     if (Element_COUNT < 0 || Element_COUNT > (Befeel_Daten.Daten.length - Befeel_Daten.positionéieren) / 8) throw new Iwwersetzung_Feeler("switch d_Gréisst_veränneren Feeler");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = 토막식.matcher(Quell); StringBuffer Mooss = new StringBuffer();
         while (찾개.find()) {
-            String Numm = 찾개.group(), 새이름 = Numm;
+            String Numm = 찾개.group(), Neien_Numm = Numm;
             if (!Numm.startsWith("//") && !Numm.startsWith("/*") && !Numm.startsWith("\"") && !Numm.startsWith("'") && !공개이름.contains(Numm)) {
-                새이름 = Numm_Tabell.getOrDefault(Numm, Numm);
-                if (Numm.matches("a[0-9]+")) 새이름 = "인수" + Numm.substring(1);
-                if (Numm.matches("b[0-9]+")) 새이름 = "Branche" + Numm.substring(1);
+                Neien_Numm = Numm_Tabell.getOrDefault(Numm, Numm);
+                if (Numm.matches("a[0-9]+")) Neien_Numm = "인수" + Numm.substring(1);
+                if (Numm.matches("b[0-9]+")) Neien_Numm = "Branche" + Numm.substring(1);
                 if (범용표기) {
                     StringBuilder 표기 = new StringBuilder();
-                    for (char Zeechen_VALUE : 새이름.toCharArray()) 표기.append(Zeechen_VALUE < 128 ? Character.toString(Zeechen_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)Zeechen_VALUE));
-                    새이름 = 표기.toString();
+                    for (char Zeechen_VALUE : Neien_Numm.toCharArray()) 표기.append(Zeechen_VALUE < 128 ? Character.toString(Zeechen_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)Zeechen_VALUE));
+                    Neien_Numm = 표기.toString();
                 }
             }
-            찾개.appendReplacement(Mooss, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(Mooss, Matcher.quoteReplacement(Neien_Numm));
         }
         찾개.appendTail(Mooss); return Mooss.toString();
     }
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (Befeel == 170 || Befeel == 171) {
                 while (Befeel_Daten.positionéieren % 4 != 0) Befeel_Daten.한바이트();
                 int Standardwäert = positionéieren + Befeel_Daten.네바이트(); Branche_Lëscht.add(Standardwäert); Zeil.add("popl %eax");
-                int Element_COUNT, 아래 = 0;
-                if (Befeel == 170) { 아래 = Befeel_Daten.네바이트(); int 위 = Befeel_Daten.네바이트(); long Längt_VALUE = (long)위 - 아래 + 1; if (Längt_VALUE < 1 || Längt_VALUE > (Befeel_Daten.Daten.length - Befeel_Daten.positionéieren) / 4) throw new Iwwersetzung_Feeler("switch Clip Feeler"); Element_COUNT = (int)Längt_VALUE; }
+                int Element_COUNT, Ënnen = 0;
+                if (Befeel == 170) { Ënnen = Befeel_Daten.네바이트(); int Uewen = Befeel_Daten.네바이트(); long Längt_VALUE = (long)Uewen - Ënnen + 1; if (Längt_VALUE < 1 || Längt_VALUE > (Befeel_Daten.Daten.length - Befeel_Daten.positionéieren) / 4) throw new Iwwersetzung_Feeler("switch Clip Feeler"); Element_COUNT = (int)Längt_VALUE; }
                 else { Element_COUNT = Befeel_Daten.네바이트(); if (Element_COUNT < 0 || Element_COUNT > (Befeel_Daten.Daten.length - Befeel_Daten.positionéieren) / 8) throw new Iwwersetzung_Feeler("switch d_Gréisst_veränneren Feeler"); }
                 for (int 순번 = 0; 순번 < Element_COUNT; 순번++) {
-                    int VALUE = Befeel == 170 ? 아래 + 순번 : Befeel_Daten.네바이트(), Zil_VALUE = positionéieren + Befeel_Daten.네바이트(); Branche_Lëscht.add(Zil_VALUE);
+                    int VALUE = Befeel == 170 ? Ënnen + 순번 : Befeel_Daten.네바이트(), Zil_VALUE = positionéieren + Befeel_Daten.네바이트(); Branche_Lëscht.add(Zil_VALUE);
                     Collections.addAll(Zeil,"cmpl $" + VALUE + ", %eax","je " + Markéierung_VALUE + "_b" + Zil_VALUE);
                 }
                 Zeil.add("jmp " + Markéierung_VALUE + "_b" + Standardwäert);

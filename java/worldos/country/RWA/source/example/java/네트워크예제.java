@@ -16,9 +16,9 @@ public class 네트워크예제 {
             Guhuza.대기시간(700);
             byte[] ubutumwa = 문자.부호화("JAVA TCP Ikinyarwanda\n");
             Guhuza.출력().kwandika(ubutumwa);
-            입력흐름 입력 = Guhuza.입력();
+            입력흐름 Iyinjiza = Guhuza.Iyinjiza();
             for (int 수 = 0; 수 < 문자.바이트수(ubutumwa); 수++) {
-                검사.참인지(입력.읽기() == (ubutumwa[수] & 255), "TCP gusubiza 불일치");
+                검사.참인지(Iyinjiza.읽기() == (ubutumwa[수] & 255), "TCP gusubiza 불일치");
             }
         } finally { Guhuza.Gufunga(); }
         전문통로 종단 = 전문통로.Gufungura(0);

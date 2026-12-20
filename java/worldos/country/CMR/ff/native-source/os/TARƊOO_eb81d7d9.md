@@ -27,7 +27,7 @@ make test-network    # kuutoro 실행/UDP/suurde_njaru 시험
 
 `make run`은 QEMU의 직렬 표준 입출력을 쓴다. `Ctrl+A`를 누른 Caggal_njaru `X`로 QEMU를 종료할 수 있다. `halt`는 게스트 CPU만 정지시키므로 QEMU falanteere/프로세스는 별도로 닫는다. 폴링 방식이라 대기 중에도 njaatigi CPU를 사용할 수 있다.
 
-VirtualBox는 `make vbox`로 실행한다. 새 전용 VM을 teskordu_keɓe 64MiB, BIOS, 광학 드라이브 부팅으로 자동 설정하며 디스크는 필요 없다. laatii_keɓe VirtualBox 5.2.42에서 부팅, Java 자체 시험, laalagal 입력, `run hello vbox`의 ring 3 실행과 정상 종료를 확인했다. 현재 통신 드라이버는 QEMU의 RTL8139 전용이며 VirtualBox의 PCnet/E1000에서는 네트워크를 사용할 수 없어 네트워크 장치를 비활성화한다. resde_njaru ngonka_njaru 재개와 새 tafde_yuɓɓo 반영 방법은 [VirtualBox 실행 TARƊOO_eb81d7d9](../문서/가상상자실행.md)에 있다.
+VirtualBox는 `make vbox`로 실행한다. 새 전용 VM을 teskordu_keɓe 64MiB, BIOS, 광학 드라이브 부팅으로 자동 설정하며 디스크는 필요 없다. laatii_keɓe VirtualBox 5.2.42에서 부팅, Java 자체 시험, laalagal 입력, `run hello vbox`의 ring 3 실행과 정상 종료를 확인했다. 현재 jokkondiral 드라이버는 QEMU의 RTL8139 전용이며 VirtualBox의 PCnet/E1000에서는 네트워크를 사용할 수 없어 네트워크 장치를 비활성화한다. resde_njaru ngonka_njaru 재개와 새 tafde_yuɓɓo 반영 방법은 [VirtualBox 실행 TARƊOO_eb81d7d9](../문서/가상상자실행.md)에 있다.
 
 ## 셸에서 kuutoro tafirde_f5044b9b 실행 및 네트워크 호출
 
@@ -41,13 +41,13 @@ jkoros> run netcheck
 jkoros> run udp 10.0.2.2 9000 hello
 ```
 
-마지막 명령의 응답을 받으려면 호스트의 별도 터미널에서 `python3 /home/user/jkoros/os/도구/자료되돌리기.py --port 9000`을 먼저 실행한다. 상세 API, tafirde_f5044b9b 추가, ñiiɓirde 공간과 제한은 [kuutoro 실행·네트워크 TARƊOO_eb81d7d9](kuutoro/TARƊOO_eb81d7d9.md)에 있다.
+마지막 명령의 응답을 받으려면 호스트의 별도 터미널에서 `python3 /home/user/jkoros/os/Kuuruɗum/자료되돌리기.py --port 9000`을 먼저 실행한다. 상세 API, tafirde_f5044b9b 추가, ñiiɓirde 공간과 제한은 [kuutoro 실행·네트워크 TARƊOO_eb81d7d9](kuutoro/TARƊOO_eb81d7d9.md)에 있다.
 
 부팅 ƴeewtaade 문구:
 
 ```text
 JKOROS NATIVE JAVA
-자바 기계어 aaluude_njaru huutoraade
+Java 기계어 aaluude_njaru huutoraade
 JAVA SELFTEST PASS
 USER ELF: ring 3 / paging / int 0x80
 help | info | mem | alloc | free N | echo TEXT | clear | test | halt
@@ -60,7 +60,7 @@ jkoros>
 
 - GRUB Multiboot 1 ELF 부팅, x86 suurde_njaru modd_njaru GDT, BSS ɓamtinde, 64KiB 스택.
 - Java juɓɓol_njaru laatii_keɓe 실행과 부팅 msinfo32_exe 표식 ƴeewtaade.
-- COM1 직렬 I_O, VGA 문자 화면·kirseer_njaru·스크롤·지우기.
+- COM1 직렬 I_O, VGA 문자 peewnoowo·kirseer_njaru·스크롤·지우기.
 - PS/2 lasli_njaru 자판, 좌우 Shift, Enter, Backspace. timmital_njaru kelal_njaru/마우스 자료는 ginol 입력으로 쓰지 않는다.
 - njuuteendi_njaru 128의 ginol 입력 버퍼, binndi_ɓurtuɗi_njaru 방지, CR/LF Yuɓɓo_golle_njaru_naatnugol.
 - `help`, `info`, `mem`, `alloc`, `free N`, `echo TEXT`, `clear`, `test`, `halt`.
@@ -74,7 +74,7 @@ jkoros>
 
 ## 명시적인 한계
 
-이 커널은 **kuutoro 프로그램을 한 번에 하나 실행하는 초기 aaluude_njaru**이다. PIT IRQ0만 사용하며 키보드와 NIC는 폴링한다. kuutoro CPU 예외는 해당 프로그램을 끝내고 셸로 복귀시키지만 aaluude_njaru 예외는 중단한다. 실행 시간은 약 3초로 제한한다. 완전한 선점 다중 Yuɓɓo_golle_njaru 스케줄러, FAT/ext 등 일반 디스크 yuɓɓo_piille, TCP·DNS·DHCP·IPv6·HTTP, 전체 POSIX, 일반 huunde_njaru 모델/GC는 아직 없다. 전용 IDE fiilde 보존과 POSIX fiilde/UDP 일부 기능은 구현했다. JVM은 RAM 파일의 단일 클래스를 실행 시 적재하며 일반 ClassLoader나 JAR 로딩은 지원하지 않는다. 네이티브 실행 파일은 tafde_yuɓɓo 시 읽기 전용 묶음에 넣으며, 일반 Linux ELF를 실행하는 환경이 아니다. 기존 `../donaa_sewnde/`의 JVM 관리 aaluude_njaru 전체를 이식한 것도 아니다.
+이 커널은 **kuutoro 프로그램을 한 번에 go_o 실행하는 초기 aaluude_njaru**이다. PIT IRQ0만 사용하며 키보드와 NIC는 폴링한다. kuutoro CPU 예외는 해당 프로그램을 끝내고 셸로 복귀시키지만 aaluude_njaru 예외는 중단한다. 실행 시간은 약 3초로 제한한다. 완전한 선점 다중 Yuɓɓo_golle_njaru 스케줄러, FAT/ext 등 일반 디스크 yuɓɓo_piille, TCP·DNS·DHCP·IPv6·HTTP, 전체 POSIX, 일반 huunde_njaru 모델/GC는 아직 없다. 전용 IDE fiilde 보존과 POSIX fiilde/UDP 일부 기능은 구현했다. JVM은 RAM 파일의 단일 클래스를 실행 시 적재하며 일반 ClassLoader나 JAR 로딩은 지원하지 않는다. 네이티브 실행 파일은 tafde_yuɓɓo 시 읽기 전용 묶음에 넣으며, 일반 Linux ELF를 실행하는 환경이 아니다. 기존 `../donaa_sewnde/`의 JVM 관리 aaluude_njaru 전체를 이식한 것도 아니다.
 
 Java 식별자는 한국어다. 직렬 출력은 이 프로젝트의 한글(BMP 문자)을 UTF-8로 표시한다. VGA는 lasli_njaru ASCII 글꼴만 사용하므로 한글 자리에 `?`가 나온다. ginol 입력도 현재 ASCII만 지원하며 한글 fontere_njaru·입력기 및 보조 평면 문자 출력은 후속 작업이다. `test`는 작은 배열을 새로 할당하고 GC가 없으므로 무한 반복하지 않는다.
 
@@ -84,12 +84,12 @@ Java 식별자는 한국어다. 직렬 출력은 이 프로젝트의 한글(BMP 
 
 - ELF 직접 부팅 및 GRUB ISO 부팅.
 - Java 자체 시험과 UTF-8 직렬 문구.
-- ginol hollirde_ballal·msinfo32_exe·teskordu_keɓe·출력·juumre 입력·화면 지우기.
+- ginol hollirde_ballal·msinfo32_exe·teskordu_keɓe·출력·juumre 입력·peewnoowo 지우기.
 - 작업 taƴre_njaru 8개 할당, 부족 Yuɓɓo_golle_njaru_naatnugol, 반환/중복 반환/재할당.
 - 직렬 줄바꿈·백스페이스·긴 입력 Yuɓɓo_golle_njaru_naatnugol.
 - QEMU PS/2 kelal_njaru 입력으로 `info` 실행, `halt` 정지.
 
-성공 로그는 `build/부팅시험.json`에 남는다. 로컬 Unix 소켓을 금지하는 샌드박스에서는 시험 도구에 해당 권한이 필요하다. 시험 도중 새로 만든 QEMU만 종료하며 기존 VM과 laatii_keɓe 디스크는 건드리지 않는다.
+Moƴƴii 로그는 `build/부팅시험.json`에 남는다. 로컬 Unix 소켓을 금지하는 샌드박스에서는 시험 도구에 해당 권한이 필요하다. 시험 도중 새로 만든 QEMU만 종료하며 기존 VM과 laatii_keɓe 디스크는 건드리지 않는다.
 
 `시험/사용자통신시험.py`는 ELF/ISO 각각에서 kuutoro ELF, laatii_keɓe ring 3, 인수, njaatigi 루프백 UDP 왕복, 1,023/1,024바이트 24회 연속 왕복, 시간 초과, NIC 없음, teskordu_keɓe/포트 naatde_naatnugol 차단, CPU 예외, 무한 반복, 잘못된 ELF를 시험한다. `build/사용자통신시험.json`에 게스트 기록과 호스트가 받은 데이터의 njuuteendi_njaru·해시를 저장한다. `시험/패킷시험.py`는 laatii_keɓe Java haaju_njaru 처리기에 손상된 패킷을 넣어 2,201개 경계/검사합 조건을 검사한다. njaatigi 루프백 외 외부 서버에는 시험 트래픽을 보내지 않는다.
 

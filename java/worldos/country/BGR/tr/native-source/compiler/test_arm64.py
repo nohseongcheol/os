@@ -113,14 +113,14 @@ class BackendTest(unittest.TestCase):
                     ARM64(self.compile_java('public final class Sample {' + methods + '}')).generate('Sample.entry', [])
 
     def test_native_profiles_are_separate(self):
-        classes = self.compile_java('final class Pano { static native int 직렬읽기(); } '
-            'public final class Sample { public static int entry() { return Pano.직렬읽기(); } }')
+        classes = self.compile_java('final class Pano { static native int seriOku(); } '
+            'public final class Sample { public static int entry() { return Pano.seriOku(); } }')
         ARM64(classes, 'kernel').generate('Sample.entry', [])
         with self.assertRaises(derleme_hatası):
             ARM64(classes, 'user').generate('Sample.entry', [])
         self.path = self.path / 'user'; self.path.mkdir()
-        classes = self.compile_java('final class kullanıcı_alanı { static native int 도구번호(); } '
-            'public final class Sample { public static int entry() { return kullanıcı_alanı.도구번호(); } }')
+        classes = self.compile_java('final class kullanıcı_alanı { static native int araçNumarası(); } '
+            'public final class Sample { public static int entry() { return kullanıcı_alanı.araçNumarası(); } }')
         ARM64(classes, 'user').generate('Sample.entry', [])
         with self.assertRaises(derleme_hatası):
             ARM64(classes, 'kernel').generate('Sample.entry', [])

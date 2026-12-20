@@ -1,19 +1,19 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** ARM64 mașină 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
+/** ARM64 mașină frontieră. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class Avizier {
     public static native int 표시화소읽기(int 가로, int Verticală_poziție);
-    public static native void scriere_afișa_element_imagine(int 가로, int Verticală_poziție, int 색);
-    public static native int control_la_distanță(int 종류, int Acțiuni);
+    public static native void scriere_afișa_element_imagine(int 가로, int Verticală_poziție, int culoare);
+    public static native int control_la_distanță(int tipar, int Acțiuni);
     public static native void termina_un_apel_la_distanță_comandă(int Stare_VALUE);
     public static native void 원격대기(int Stare_VALUE);
     public static native void 직렬쓰기(int VALUE);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int milisecundă();
     public static native int CPU_permisiune_nivel();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int Verticală_poziție, int 색);
+    public static native void 화면점(int 가로, int Verticală_poziție, int culoare);
     public static native void YIELD_CPU();
     public static native int crea_sarcină(int INDEX);
     public static native int sarcină_Stare(int INDEX);

@@ -34,7 +34,7 @@ def serje():
             기다리기(b'jkoros-native> ',0)
             shell('terminal');handle_avveniment(.3)
             shell('mkdir first; cd first; export NAME=one')
-            bagħat('vi 첫째.py\n'.encode(),b'NORMAL')
+            bagħat('vi l_ewwel.py\n'.encode(),b'NORMAL')
             bagħat('i값 = 21\nprint(VALUE * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             ttermina_OFFSET=time.monotonic()+3
@@ -42,22 +42,22 @@ def serje():
             bagħat(shortcut_VALUE(1),b'TERMINAL FOCUS 2');handle_avveniment(.2)
             assert b'/\r\n' in shell('pwd')
             shell('export NAME=two')
-            bagħat('vi 둘째.txt\n'.encode(),b'NORMAL')
+            bagħat('vi it_tieni.txt\n'.encode(),b'NORMAL')
             bagħat('i두 번째 tieqa\n'.encode(),b'INSERT')
             bagħat(klikkja_buttuna(180,12),b'TERMINAL FOCUS 1');handle_avveniment(.2)
             kmand_MODE();bagħat(b':wq\r')
             assert b'one:/first' in shell('echo "$NAME:$PWD"')
-            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in shell('cat 첫째.py')
-            miżura=shell('python 첫째.py');assert b'42\r\n' in miżura,miżura
+            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in shell('cat l_ewwel.py')
+            miżura=shell('python l_ewwel.py');assert b'42\r\n' in miżura,miżura
             # Close the first shell with its actual title-bar X; second editor resumes.
             bagħat(klikkja_buttuna(560,63),b'TERMINAL FOCUS 2');handle_avveniment(.2)
             kmand_MODE();bagħat(b':wq\r')
             assert b'two:/' in shell('echo "$NAME:$PWD"')
-            assert '두 번째 tieqa'.encode() in shell('cat 둘째.txt')
+            assert '두 번째 tieqa'.encode() in shell('cat it_tieni.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            bagħat('vi 둘째.txt\n'.encode(),b'NORMAL');bagħat(b'xu',b'NORMAL')
+            bagħat('vi it_tieni.txt\n'.encode(),b'NORMAL');bagħat(b'xu',b'NORMAL')
             bagħat(b'iX',b'INSERT');kmand_MODE();bagħat(b':q\r',b'Unsaved')
-            bagħat(b':q!\r');assert '두 번째 tieqa'.encode() in shell('cat 둘째.txt')
+            bagħat(b':q!\r');assert '두 번째 tieqa'.encode() in shell('cat it_tieni.txt')
             bagħat(shortcut_VALUE(1),b'TERMINAL FOCUS 1');handle_avveniment(.2)
             bagħat(shortcut_VALUE(1),b'TERMINAL FOCUS 3');handle_avveniment(.2)
             bagħat(shortcut_VALUE(1),b'TERMINAL FOCUS 4');handle_avveniment(.2)

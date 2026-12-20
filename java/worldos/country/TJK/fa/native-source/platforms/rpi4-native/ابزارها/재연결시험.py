@@ -71,10 +71,10 @@ def اجرا_2():
                 return منتظر_ماندن_وضعیت(نمایش_مقدار, 처음)
             try:
                 منتظر_ماندن_وضعیت()
-                시험 = '#include <파일규약.h>\n#if JKOROS_RELINK_TEST != 2026\n#error Modified_TinyCC_required\n#endif\nint main(void){const char s[]="LGPL_RELINKED_TINYCC_2026\\n";return نوشتن_فایل_داده_ها(1,s,sizeof(s)-1)==sizeof(s)-1?0:1;}\n'.encode()
+                آزمونها = '#include <파일규약.h>\n#if JKOROS_RELINK_TEST != 2026\n#error Modified_TinyCC_required\n#endif\nint main(void){const char s[]="LGPL_RELINKED_TINYCC_2026\\n";return نوشتن_فایل_داده_ها(1,s,sizeof(s)-1)==sizeof(s)-1?0:1;}\n'.encode()
                 ارسال('load /relink.c', b'hex> ')
-                for مرتب_کردن_فهرست in range(0, len(시험), 64):
-                    ارسال(시험[مرتب_کردن_فهرست:مرتب_کردن_فهرست+64].hex(), b'hex> ')
+                for مرتب_کردن_فهرست in range(0, len(آزمونها), 64):
+                    ارسال(آزمونها[مرتب_کردن_فهرست:مرتب_کردن_فهرست+64].hex(), b'hex> ')
                 assert b'LOADED' in ارسال('.')
                 سنجش = ارسال('cc /relink.c -o /relink')
                 assert b'Compiled native ARM64 ELF' in سنجش, سنجش

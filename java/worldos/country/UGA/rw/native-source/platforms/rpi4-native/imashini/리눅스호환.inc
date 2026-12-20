@@ -32,7 +32,7 @@ static intptr_t 리눅스체계호출(ukoresha_ikadiri *dosiye_icyinjizwa) {
     case 113: {                           /* clock_gettime, MONOTONIC only */
         if (dosiye_icyinjizwa->저장기값[0] != 1) return -22;
         if (!사용자범위(dosiye_icyinjizwa->저장기값[1], 16, 1)) return -14;
-        uint64_t 밀리초 = 보드밀리초(), agaciro[2] = {밀리초 / 1000, (밀리초 % 1000) * 1000000};
+        uint64_t milisegonda = 보드밀리초(), agaciro[2] = {milisegonda / 1000, (milisegonda % 1000) * 1000000};
         memcpy((void *)dosiye_icyinjizwa->저장기값[1], agaciro, sizeof(agaciro)); return 0;
     }
     case 172:                             /* getpid */

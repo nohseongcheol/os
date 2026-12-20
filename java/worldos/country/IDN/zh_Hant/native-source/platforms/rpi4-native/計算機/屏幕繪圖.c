@@ -28,3 +28,7 @@ void 板結束操作繪圖(void){Java繪圖結束();}
 uintptr_t 板像素(uintptr_t 水平位置,uintptr_t 垂直位置,uintptr_t 顏色值){return (unsigned)Java繪圖像素((int)水平位置,(int)垂直位置,(int)顏色值);}
 void 板矩形填充(int 水平位置,int 垂直位置,int 寬度跨度,int 長度,uint32_t 顏色值){Java繪圖矩形(水平位置,垂直位置,寬度跨度,長度,(int)顏色值);}
 void 板指針(int 水平位置,int 垂直位置,unsigned 形狀值){Java繪圖指針(水平位置,垂直位置,(int)形狀值);}
+
+extern __typeof__(板像素) board_pixel __attribute__((alias("板像素")));
+extern __typeof__(板幀緩衝寫入) board_framebuffer_write __attribute__((alias("板幀緩衝寫入")));
+extern __typeof__(板幀緩衝讀取) board_framebuffer_read __attribute__((alias("板幀緩衝讀取")));

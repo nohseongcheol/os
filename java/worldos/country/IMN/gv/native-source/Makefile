@@ -59,13 +59,13 @@ run-gui:
 	$(MAKE) -C os run-gui
 
 vbox:
-	$(PYTHON) 도구/가상상자.py run
+	$(PYTHON) Kishtey_greie/가상상자.py run
 
 vbox-status:
-	$(PYTHON) 도구/가상상자.py status
+	$(PYTHON) Kishtey_greie/가상상자.py status
 
 test-vbox:
-	$(PYTHON) -m unittest discover -s 도구/시험 -p 'test_*.py' -v
+	$(PYTHON) -m unittest discover -s Kishtey_greie/시험 -p 'test_*.py' -v
 
 test:
 	$(MAKE) -C compiler test

@@ -19,15 +19,15 @@ int pk_unlink(const char *path);
 int pk_ftruncate(int fd, 파일위치형 size);
 int pk_fsync(int fd);
 int pk_size(int fd);
-int 파일열기(const char *경로, int 방식, ...);
-입출력결과형 파일자료읽기(int 파일, void *자료, size_t 개수);
-입출력결과형 파일자료쓰기(int 파일, const void *자료, size_t 개수);
-int 파일닫기(int 파일);
-파일위치형 파일위치옮기기(int 파일, 파일위치형 거리, int 기준);
+int Ôtwōrz_zbiōr(const char *경로, int 방식, ...);
+입출력결과형 파일자료읽기(int Zbiōr, void *자료, size_t 개수);
+입출력결과형 파일자료쓰기(int Zbiōr, const void *자료, size_t 개수);
+int 파일닫기(int Zbiōr);
+파일위치형 파일위치옮기기(int Zbiōr, 파일위치형 Ôdległość, int 기준);
 int 파일이름지우기(const char *경로);
-int 파일길이정하기(int 파일, 파일위치형 크기);
-int 파일저장확정(int 파일);
-int 파일크기(int 파일);
+int 파일길이정하기(int Zbiōr, 파일위치형 Rozmior_bajty);
+int 파일저장확정(int Zbiōr);
+int 파일크기(int Zbiōr);
 #ifdef __cplusplus
 }
 #endif

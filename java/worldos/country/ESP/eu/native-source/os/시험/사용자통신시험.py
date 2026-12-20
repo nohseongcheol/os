@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""benetako_datuak ring 3 ELF/Ostalari UDP 왕복/babestu_balio errorea/ordua_balio 제한/잘못된 ELF를 검증한다."""
+"""benetako_datuak ring 3 ELF/Ostalari UDP 왕복/babestu_balio errorea/ordua_balio Muga/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -47,8 +47,8 @@ class makina_birtual:
             self.Itxi()
             raise
 
-    def itxaron_Egoera(self, 문구, Exekutatu_2=0, 제한=15):
-        끝 = time.monotonic() + 제한
+    def itxaron_Egoera(self, 문구, Exekutatu_2=0, Muga=15):
+        끝 = time.monotonic() + Muga
         while time.monotonic() < 끝:
             if 문구.encode() in self.LOG_marka[Exekutatu_2:]:
                 return self.LOG_marka[Exekutatu_2:].decode('utf-8', 'replace')
@@ -220,7 +220,7 @@ def exekutatu_komando():
                     gailu.Komandoa('run ' + Izena, ['Exit: ' + str(Egoera_balio)])
                     gailu.Komandoa('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 EMAITZA['protection'] = gailu.LOG_marka.decode()
-                print('PASS: erabiltzaile Memoria_datuak/포트 격리, 잘못된 erakusle/ELF, CPU salbuespen, 무한 iterazio_balio 제한', flush=True)
+                print('PASS: erabiltzaile Memoria_datuak/포트 격리, 잘못된 erakusle/ELF, CPU salbuespen, 무한 iterazio_balio Muga', flush=True)
             finally:
                 (Posizioa / 'build/보호시험-last.log').write_bytes(gailu.LOG_marka)
                 gailu.Itxi()

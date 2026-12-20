@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.ڈائریکٹری_قدر = Path(self.임시.name)
 
-    def مرتب_کریں_ماخذ(self, ماخذ_فائل, 추가=None, 성공=True, ہدف='linux', 내보냄=None):
+    def مرتب_کریں_ماخذ(self, ماخذ_فائل, 추가=None, کامْیابی=True, ہدف='linux', 내보냄=None):
         راہ_فہرست = []
         for نام, مشمول_قدر in dict({'시험': ماخذ_فائل}, **(추가 or {})).items():
             راستہ_2 = self.ڈائریکٹری_قدر / (نام + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: حکم += ['--export', 내보냄]
         پیمائش = subprocess.run(حکم + راہ_فہرست,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if کامْیابی:
             self.assertEqual(پیمائش.returncode, 0, پیمائش.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(پیمائش.returncode, 0)
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         선언 = '\n'.join('int قدر{} = {};'.format(اشاریہ, اشاریہ) for اشاریہ in range(270))
         덧셈 = '+'.join('قدر{}'.format(اشاریہ) for اشاریہ in range(270))
         self.자바대조('public class 시험 { public static int چلائیں() {' + 선언 +
-                    'قدر_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'قدر269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for جسم_قدر in 경우들:
             with self.subTest(جسم_قدر=جسم_قدر):
-                self.مرتب_کریں_ماخذ('public class 시험 { ' + جسم_قدر + ' }', 성공=False)
+                self.مرتب_کریں_ماخذ('public class 시험 { ' + جسم_قدر + ' }', کامْیابی=False)
 
     def test_실패시기존출력보존(self):
         اخراج_کا_مقام = self.ڈائریکٹری_قدر / 'native'
         اخراج_کا_مقام.write_bytes(b'original-output')
-        self.مرتب_کریں_ماخذ('public class 시험 { public static int چلائیں() { return missing; } }', 성공=False)
+        self.مرتب_کریں_ماخذ('public class 시험 { public static int چلائیں() { return missing; } }', کامْیابی=False)
         self.assertEqual(اخراج_کا_مقام.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.ڈائریکٹری_قدر / 'native')]))
         # صارف ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.مرتب_کریں_ماخذ('public class 시험 { public static int چلائیں() { return آلہ_قدر.포트읽기(1); } }',
-                    {'آلہ_قدر': 'public class آلہ_قدر { public static native int 포트읽기(int قدر); }'}, 성공=False, ہدف='user')
+                    {'آلہ_قدر': 'public class آلہ_قدر { public static native int 포트읽기(int قدر); }'}, کامْیابی=False, ہدف='user')
 
     def test_내보내기검증(self):
         ماخذ_فائل = 'public class 시험 { public static int چلائیں() { return 0; } static int 호출(int قدر) { return قدر; } }'
         self.مرتب_کریں_ماخذ(ماخذ_فائل, ہدف='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.ڈائریکٹری_قدر / 'native')]))
-        self.مرتب_کریں_ماخذ(ماخذ_فائل, 성공=False, 내보냄='bad;name=시험.호출')
-        self.مرتب_کریں_ماخذ(ماخذ_فائل, 성공=False, 내보냄='missing=시험.없음')
+        self.مرتب_کریں_ماخذ(ماخذ_فائل, کامْیابی=False, 내보냄='bad;name=시험.호출')
+        self.مرتب_کریں_ماخذ(ماخذ_فائل, کامْیابی=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

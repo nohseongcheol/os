@@ -15,18 +15,18 @@ public class 그래픽입력시험 {
                 Class.forName("인사").getMethod("main", String[].class)
                         .invoke(null, (Object) new String[0]);
                 SwingUtilities.invokeLater(() -> {
-                    for (Window 대상 : Window.getWindows()) {
-                        if (대상 instanceof JFrame && 대상.isVisible()
-                                && ((JFrame) 대상).getTitle().equals("다국어 인사")) {
-                            대상.toFront();
+                    for (Window Tshipikwa : Window.getWindows()) {
+                        if (Tshipikwa instanceof JFrame && Tshipikwa.isVisible()
+                                && ((JFrame) Tshipikwa).getTitle().equals("다국어 인사")) {
+                            Tshipikwa.toFront();
                             new Thread(() -> {
                                 try {
                                     Robot 동기화 = new Robot();
                                     동기화.waitForIdle();
                                     Thread.sleep(500);
                                     System.out.println("JKOROS_GREETING_VISIBLE");
-                                } catch (Exception 오류) {
-                                    throw new RuntimeException(오류);
+                                } catch (Exception Vhukhakhi) {
+                                    throw new RuntimeException(Vhukhakhi);
                                 }
                             }).start();
                             return;
@@ -34,8 +34,8 @@ public class 그래픽입력시험 {
                     }
                     throw new AssertionError("인사 창이 표시되지 않았습니다");
                 });
-            } catch (Exception 오류) {
-                throw new RuntimeException(오류);
+            } catch (Exception Vhukhakhi) {
+                throw new RuntimeException(Vhukhakhi);
             }
         }
     }
@@ -44,7 +44,7 @@ public class 그래픽입력시험 {
         if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 화면 없음");
         SwingUtilities.invokeAndWait(() -> {
             창 = new JFrame("QEMU 키보드·마우스 시험");
-            JButton 단추 = new JButton("한글 화면 · 이 단추를 누르고 K를 입력");
+            JButton 단추 = new JButton("한글 화면 · 이 단추를 누르고 K를 Ndingedzo");
             단추.addActionListener(사건 -> { 누름 = true; 확인(); });
             창.getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
                     .put(KeyStroke.getKeyStroke('k'), "키시험");
@@ -59,9 +59,9 @@ public class 그래픽입력시험 {
             창.setVisible(true);
             창.toFront();
             Timer 준비 = new Timer(750, 사건 -> {
-                Point 위치 = 단추.getLocationOnScreen();
-                System.out.println("JKOROS_GUI_READY " + (위치.x + 단추.getWidth() / 2)
-                        + " " + (위치.y + 단추.getHeight() / 2));
+                Point Vhuimo = 단추.getLocationOnScreen();
+                System.out.println("JKOROS_GUI_READY " + (Vhuimo.x + 단추.getWidth() / 2)
+                        + " " + (Vhuimo.y + 단추.getHeight() / 2));
             });
             준비.setRepeats(false);
             준비.start();

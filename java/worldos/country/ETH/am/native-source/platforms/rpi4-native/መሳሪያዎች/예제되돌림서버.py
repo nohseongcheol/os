@@ -20,7 +20,7 @@ class 되돌림서버:
                 수신됨.append(('tcp',bytes(ውሂብ)));자신.request.sendall(ውሂብ)
         class 전문요청처리(socketserver.BaseRequestHandler):
             def handle(자신):
-                ውሂብ,소켓=자신.request;수신됨.append(('udp',ውሂብ));소켓.sendto(ውሂብ,자신.client_address)
+                ውሂብ,ተሰኪ=자신.request;수신됨.append(('udp',ውሂብ));ተሰኪ.sendto(ውሂብ,자신.client_address)
         자신.ግንኙነት_ቁጥጥር=socketserver.ThreadingTCPServer(('127.0.0.1',የትልልፍ_ቁጥጥር_ፕሮቶኮል_ወደብ),연결요청처리)
         try:자신.전문제어=socketserver.ThreadingUDPServer(('127.0.0.1',전문접속번호),전문요청처리)
         except Exception:자신.ግንኙነት_ቁጥጥር.server_close();raise

@@ -3,7 +3,7 @@ package i_Mozambique.JMozOS.ikhenela;
 
 import i_Mozambique.JMozOS.기억공간.inkumbulo_imeneja;
 import i_Mozambique.JMozOS.기억공간.ikhasi_imeneja;
-import i_Mozambique.JMozOS.입력.입력관리자;
+import i_Mozambique.JMozOS.Umfakela.입력관리자;
 import i_Mozambique.JMozOS.작업.Inqubo_inani;
 import i_Mozambique.JMozOS.작업.배정기;
 import i_Mozambique.JMozOS.체계호출.체계호출;

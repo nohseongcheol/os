@@ -11,7 +11,7 @@
 static int 오류;
 int *__errno_location(void){return &오류;}
 void exit(int 상태){사용자호출(6,상태,0,0,0,0,0);for(;;){}}
-void __assert_fail(const char *검사식,const char *파일,unsigned 줄,const char *함수이름){fprintf(stderr,"cc assertion: %s %s:%u %s\n",검사식,파일,줄,함수이름);exit(1);}
+void __assert_fail(const char *검사식,const char *Fayl,unsigned 줄,const char *함수이름){fprintf(stderr,"cc assertion: %s %s:%u %s\n",검사식,Fayl,줄,함수이름);exit(1);}
 size_t strlen(const char*문자열값){const char*자료위치=문자열값;while(*자료위치)자료위치++;return 자료위치-문자열값;}
 int strcmp(const char*첫째값,const char*둘째값){while(*첫째값&&*첫째값==*둘째값){첫째값++;둘째값++;}return (unsigned char)*첫째값-(unsigned char)*둘째값;}
 int strncmp(const char*첫째값,const char*둘째값,size_t 개수){while(개수--){unsigned char 가로좌표=*첫째값++,세로좌표=*둘째값++;if(가로좌표!=세로좌표)return 가로좌표-세로좌표;if(!가로좌표)return 0;}return 0;}
@@ -127,3 +127,5 @@ int sprintf(char*결과자료,const char*파일항목,...){va_list 첫째값;va_
 int vfprintf(FILE*흐름,const char*파일항목,va_list 첫째값){char 둘째값[2048];int 개수=vsnprintf(둘째값,sizeof(둘째값),파일항목,첫째값);if(개수>2047)개수=2047;return fwrite(둘째값,1,개수,흐름)==(size_t)개수?개수:-1;}
 int fprintf(FILE*흐름,const char*파일항목,...){va_list 첫째값;va_start(첫째값,파일항목);int 반환값=vfprintf(흐름,파일항목,첫째값);va_end(첫째값);return 반환값;}
 int printf(const char*파일항목,...){va_list 첫째값;va_start(첫째값,파일항목);int 반환값=vfprintf(stdout,파일항목,첫째값);va_end(첫째값);return 반환값;}
+
+extern __typeof__(시언어출력) cc_output __attribute__((alias("시언어출력")));

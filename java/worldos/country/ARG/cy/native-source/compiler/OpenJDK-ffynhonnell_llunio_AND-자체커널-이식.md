@@ -17,17 +17,17 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 OpenJDK는 Java Ffeil 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI Cysylltu,
 Dosbarth_VALUE 라이브러리의 C/C++ 구현, Rhaglen_lansiwr, modiwl_VALUE llunio_llun 및 cynhyrchu 도구를 함께 빌드한다.
 따라서 자체 AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
-공식 절차는 [OpenJDK llunio_system 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
+공식 절차는 [OpenJDK llunio_system dogfennaeth](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
 
 ## ffynhonnell_coeden llunio_system Gorchymyn
 
-호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ 컴파일러·Autoconf·Make와
+호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ crynhoydd·Autoconf·Make와
 개발 헤더를 준비한다. Swing/AWT의 Linux llyfrgell 빌드에는 X11·ffont_VALUE 등의
 개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
 cd /home/user/jkoros
-python3 compiler/컴파일러.py --target openjdk-build \
+python3 compiler/crynhoydd.py --target openjdk-build \
   --java-home /LLWYBR/부트JDK --jobs 2 \
   -o compiler/build/openjdk-linux /LLWYBR/OpenJDK소스
 ```
@@ -40,7 +40,7 @@ ffynhonnell_coeden·llunio_system·부트 JDK 경로에 공백을 허용하지 �
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI llyfrgell
-- `jkoros-openjdk-build.json`: cam_VALUE·Gorchymyn·ffynhonnell_coeden 식별 hash_ffeil·성공/methiant_VALUE·ABI 검사
+- `jkoros-openjdk-build.json`: cam_VALUE·Gorchymyn·ffynhonnell_coeden 식별 hash_ffeil·llwyddiant/methiant_VALUE·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 LOG_VALUE
 
 실패하면 gadael_Rhaglen 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -51,7 +51,7 @@ ffynhonnell_coeden 빌드만으로 자체 cnewyllyn_VALUE Gweithredu_gorchymyn �
 다음은 그러한 도구를 준비한 환경에서 사용하는 형식이다.
 
 ```sh
-python3 compiler/컴파일러.py --target openjdk-build \
+python3 compiler/crynhoydd.py --target openjdk-build \
   --java-home /LLWYBR/호스트용부트JDK \
   --openjdk-target aarch64-linux-gnu \
   --cc /교차도구/bin/aarch64-linux-gnu-gcc \
@@ -73,8 +73,8 @@ llunio_system 도구는 `build/openjdk-port/host`의 별도 Alpine x86_64 환경
 이 환경은 llunio_system 호스트용이며 자체 cnewyllyn_VALUE 이미지에 들어가지 않는다.
 
 이 소스로 `make images`를 완료하고, 생성한 **OpenJDK 25.0.4-internal / Linux x86_64 musl**의
-java·javac Gweithredu_gorchymyn 시험을 통과했다. 기존 컴파일러 회귀 시험과 새 llunio_system LLWYBR 시험도
-총 **25개 tocyn_VALUE**했다. 공식 배포 바이너리나 Java SE 호환 인증을 받은 배포판은 아니다.
+java·javac Gweithredu_gorchymyn 시험을 통과했다. 기존 crynhoydd 회귀 시험과 새 llunio_system LLWYBR 시험도
+총 **25개 tocyn_VALUE**했다. 공식 Dosbarthiad 바이너리나 Java SE 호환 인증을 받은 배포판은 아니다.
 [통합 dilysu_5fb2b747 LOG_rhes](build/openjdk-port/verification.json)은 llunio_system 산출물과 Gweithredu_gorchymyn 시험의
 java·libjvm 해시가 일치하는지도 확인한 결과다.
 
@@ -82,7 +82,7 @@ java·libjvm 해시가 일치하는지도 확인한 결과다.
 [Gweithredu_gorchymyn 시험](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 Gweithredu_gorchymyn 시험은 새로 빌드한 java/javac로 한글 ffynhonnell_coeden, long/double, UTF-8 Ffeil,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 go_iawn_data JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 go_iawn_data JFrame Sgrin 시험을 뜻하지 않는다.
 Linux에서 한 시험이 자체 cnewyllyn_VALUE 시험으로 바뀌는 것은 아니다.
 
 ```sh
@@ -91,7 +91,7 @@ python3 compiler/test_openjdk_image.py \
 ```
 
 현재 별도 환경에서 만든 JDK는 **Linux x86_64 musl용**이다. 일반 glibc 호스트에서
-경로만 지정해 실행할 수 없으며, 준비한 musl 환경 또는 일치하는 Linux 환경이 필요하다.
+경로만 지정해 실행할 수 없으며, 준비한 musl amgylchedd 또는 일치하는 Linux 환경이 필요하다.
 Raspberry Pi용 ARM64 산출물이라고 표시하지 않는다.
 
 준비된 이 작업 공간에서는 Nesaf_eitem 단축 명령으로 같은 musl 환경을 사용한다.
@@ -162,24 +162,24 @@ OpenJDK의 네이티브 VM도 system_weithredu ABI를 갖춘 defnyddiwr 프로�
 
 1. **system_weithredu ABI와 libc 기반**: 큰 Ffeil·ADDRESS 공간, 페이지 예약/확정/해제와 diogelu_VALUE newid_VALUE,
    표준 Ffeil/Cloc 인터페이스, Gwall INDEX·C 런타임·targed sysroot를 구현한다.
-2. **go_iawn_data 네이티브 스레드와 cysoni**: pthread에 대응하는 스케줄링·TLS·뮤텍스·cyflwr 변수,
+2. **go_iawn_data 네이티브 스레드와 cysoni**: pthread에 대응하는 스케줄링·TLS·뮤텍스·cyflwr Newidyn,
    원자 gweithrediad_VALUE·Cof_data trefn_VALUE·중단/깨우기, 신호/eithriad 문맥과 가드 페이지를 제공한다.
-   현재 vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
+   현재 vi/Swing의 mewnbwn 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 llyfrgell·TLS 또는 이식에 맞는 statig_VALUE Cysylltu,
-   JVM 네이티브 symbol 해결, 영속 Ffeil 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
+   JVM 네이티브 symbol 해결, 영속 Ffeil 시스템, 일반 프로그램의 2초 Terfyn 재설계를 수행한다.
 4. **HotSpot OS 포트**: llunio_system 시스템과 `src/hotspot/os`, `os_cpu`에 자체 OS/AArch64 경계를
    구현한다. 기존 AArch64 Gorchymyn 생성기는 재사용할 수 있지만 OS 종속부를 구현해야 한다.
    첫 Gweithredu_gorchymyn 목표는 `java -Xint -version`과 작은 HelloWorld다.
 5. **Dosbarth_VALUE llyfrgell·javac**: java.base의 JNI/Ffeil/네트워크/프로세스 연결과 modiwl_VALUE 적재를
    구현한 BACK_VALUE 자체 cnewyllyn_VALUE 안에서 `javac Hello.java`, `java Hello`를 확인한다.
-6. **GUI와 외부 네트워크**: AWT/Java2D의 ffenestr·입력·ffont_VALUE 백엔드와 go_iawn_data NIC/TCP/IP를
+6. **GUI와 외부 네트워크**: AWT/Java2D의 ffenestr·mewnbwn·ffont_VALUE 백엔드와 go_iawn_data NIC/TCP/IP를
    이식한다. 현재 자체 Swing 부분집합이나 루프백 API가 OpenJDK의 구현을 대신하지 않는다.
 7. **dilysu_5fb2b747**: 단계별 OS ABI 시험, OpenJDK jtreg 시험, GUI/한글/네트워크 부하 시험,
    go_iawn_data Pi4 검증을 수행한다. 일부 시험 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.
 
 근거가 되는 OpenJDK cod_VALUE:
 [POSIX Cof_data·OS 구현](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/posix/os_posix.cpp),
-[Linux AArch64 OS 경계](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
+[Linux AArch64 OS ffin](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
 [Linux 스레드·신호·Cof_data Proses_VALUE_cofnod](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/linux/os_linux.cpp).
 
 자체 Java AOT 자체를 OpenJDK의 Java cod_VALUE 전체를 처리하도록 확장하는 경로도 별도 개발이다.

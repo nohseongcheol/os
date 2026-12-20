@@ -19,11 +19,11 @@ def 시작():
             비트들 = 0
             for 가로좌표 in range(16): 비트들 = 비트들 * 2 + (그림.getpixel((가로좌표, 세로좌표)) >= 96)
             자료 += 비트들.to_bytes(2, 'big')
-    대상 = 기준 / 'vendor/terminal-font.bin'; 대상.write_bytes(자료)
+    maali = 기준 / 'vendor/terminal-font.bin'; maali.write_bytes(자료)
     이용허락목록 = [Path('/usr/share/doc/fonts-noto-cjk/copyright'), Path('/usr/share/doc/fonts-dejavu-core/copyright')]
     for 원본주소 in 이용허락목록: (기준 / 'vendor' / ('LICENSE.' + 원본주소.parent.name)).write_bytes(원본주소.read_bytes())
     (기준 / 'vendor/terminal-font.json').write_text(json.dumps({'name': 'JKOROS terminal bitmap', 'format': '16 rows, big-endian uint16 mask; BMP then U+1F600..1F64F', 'glyphs': 65536+80, 'sha256': hashlib.sha256(자료).hexdigest(), 'sources': {자료위치: hashlib.sha256(Path(자료위치).read_bytes()).hexdigest() for 자료위치 in 경로들}}, indent=2) + '\n')
-    print(대상)
+    print(maali)
 
 
 if __name__ == '__main__': 시작()

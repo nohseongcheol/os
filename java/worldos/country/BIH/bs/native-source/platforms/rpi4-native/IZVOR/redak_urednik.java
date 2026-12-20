@@ -110,8 +110,8 @@ public final class redak_urednik {
         kursor_VALUE = Veličina; 다시();
     }
     static int 탈출읽기() {
-        int 시작점 = ploča.밀리초();
-        while (ploča.밀리초() - 시작점 < 80) { int bajt_podaci = ploča.직렬읽기(); if (bajt_podaci >= 0) return bajt_podaci; ploča.YIELD_CPU(); }
+        int 시작점 = ploča.milisekunda();
+        while (ploča.milisekunda() - 시작점 < 80) { int bajt_podaci = ploča.직렬읽기(); if (bajt_podaci >= 0) return bajt_podaci; ploča.YIELD_CPU(); }
         return -1;
     }
     static void 탈출() {

@@ -9,8 +9,8 @@ extern int 자바그림범위(int,int,int,int),자바그림범위값(int),자바
 uintptr_t 보드표시화소읽기(uintptr_t 가로,uintptr_t 세로){
     return 화소들&&가로<화면너비&&세로<화면높이?화소들[세로*화면줄낱말수+가로]:0;
 }
-void 보드표시화소쓰기(uintptr_t 가로,uintptr_t 세로,uintptr_t 색){
-    if(화소들&&가로<화면너비&&세로<화면높이)화소들[세로*화면줄낱말수+가로]=(uint32_t)색;
+void 보드표시화소쓰기(uintptr_t 가로,uintptr_t 세로,uintptr_t ní_àwọ̀){
+    if(화소들&&가로<화면너비&&세로<화면높이)화소들[세로*화면줄낱말수+가로]=(uint32_t)ní_àwọ̀;
 }
 void 보드그림준비(volatile uint32_t *détà,unsigned 폭,unsigned gígùn_iye,unsigned ìṣáájú_iye){
     화소들=détà;화면너비=폭;화면높이=gígùn_iye;화면줄낱말수=ìṣáájú_iye/4;자바그림준비((int)폭,(int)gígùn_iye);
@@ -25,6 +25,10 @@ int 보드그림범위(int *가로,int *세로,int *폭,int *gígùn_iye){
 }
 int 보드그림시작(int 가로,int 세로,int 폭,int gígùn_iye){return 자바그림시작(가로,세로,폭,gígùn_iye);}
 void 보드그림마침(void){자바그림마침();}
-uintptr_t 보드화소(uintptr_t 가로,uintptr_t 세로,uintptr_t 색){return (unsigned)자바그림화소((int)가로,(int)세로,(int)색);}
-void 보드사각그림(int 가로,int 세로,int 폭,int gígùn_iye,uint32_t 색){자바사각그림(가로,세로,폭,gígùn_iye,(int)색);}
+uintptr_t 보드화소(uintptr_t 가로,uintptr_t 세로,uintptr_t ní_àwọ̀){return (unsigned)자바그림화소((int)가로,(int)세로,(int)ní_àwọ̀);}
+void 보드사각그림(int 가로,int 세로,int 폭,int gígùn_iye,uint32_t ní_àwọ̀){자바사각그림(가로,세로,폭,gígùn_iye,(int)ní_àwọ̀);}
 void 보드포인터(int 가로,int 세로,unsigned ìrísí_iye){자바포인터(가로,세로,(int)ìrísí_iye);}
+
+extern __typeof__(보드표시화소쓰기) board_framebuffer_write __attribute__((alias("보드표시화소쓰기")));
+extern __typeof__(보드표시화소읽기) board_framebuffer_read __attribute__((alias("보드표시화소읽기")));
+extern __typeof__(보드화소) board_pixel __attribute__((alias("보드화소")));

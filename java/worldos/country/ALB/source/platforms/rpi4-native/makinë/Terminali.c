@@ -11,7 +11,7 @@ extern const unsigned char Terminali_font[];
 #define histori_linjë_COUNT 160
 typedef struct {
     uint32_t 글자칸들[histori_linjë_COUNT][최대열수]; uint8_t 모양들[histori_linjë_COUNT][최대열수];
-    unsigned 너비,높이,COLUMNS,ROW_COUNT,크기바뀜;
+    unsigned gjerësia,lartësia,COLUMNS,ROW_COUNT,크기바뀜;
     unsigned 살아있음,koordinata_x,Y_koordinatë,ROW_pozicioni,COLUMN_pozicioni,맨위,lëviz,전경색,배경색,탈출상태,parametër_VALUE[4],parametër_INDEX,저장행,저장열;
     unsigned 부호없는결과,긴부호없는값,SMALL_VALUE,대체화면,가리개보임;
 } Terminali_d413d4bc;
@@ -27,13 +27,13 @@ static void 사각영역(unsigned koordinata_x,unsigned Y_koordinatë,unsigned �
     보드사각그림(koordinata_x,Y_koordinatë,너비값,높이값,색상);
 }
 void Terminali_glif(unsigned koordinata_x,unsigned Y_koordinatë,unsigned kodi_i_karakterit,unsigned 전경색,unsigned 배경색){
-    unsigned 너비=넓은글자(kodi_i_karakterit)*8;if(kodi_i_karakterit==0xffffffffu)return;
-    int 왼쪽=koordinata_x,위쪽=Y_koordinatë,폭=너비,gjatësi_VALUE=16;
-    if(!보드그림범위(&왼쪽,&위쪽,&폭,&gjatësi_VALUE))return;
-    if(kodi_i_karakterit==' '){보드사각그림(왼쪽,위쪽,폭,gjatësi_VALUE,배경색);return;}
+    unsigned gjerësia=넓은글자(kodi_i_karakterit)*8;if(kodi_i_karakterit==0xffffffffu)return;
+    int majtë=koordinata_x,위쪽=Y_koordinatë,폭=gjerësia,gjatësi_VALUE=16;
+    if(!보드그림범위(&majtë,&위쪽,&폭,&gjatësi_VALUE))return;
+    if(kodi_i_karakterit==' '){보드사각그림(majtë,위쪽,폭,gjatësi_VALUE,배경색);return;}
     unsigned LOOKUP_INDEX=kodi_i_karakterit<65536?kodi_i_karakterit:kodi_i_karakterit>=0x1f600&&kodi_i_karakterit<0x1f650?65536+kodi_i_karakterit-0x1f600:0xfffd;
     const unsigned char *font_VALUE=Terminali_font+LOOKUP_INDEX*32;
-    for(int linjë=위쪽;linjë<위쪽+gjatësi_VALUE;linjë++){unsigned Shërbimi_i_transferimit_inteligjent_në_sfond_Listë=font_VALUE[(linjë-Y_koordinatë)*2]*256+font_VALUE[(linjë-Y_koordinatë)*2+1];for(int hapësirë_për_tekst_futje=왼쪽;hapësirë_për_tekst_futje<왼쪽+폭;hapësirë_për_tekst_futje++)panel_pikëz(hapësirë_për_tekst_futje,linjë,(Shërbimi_i_transferimit_inteligjent_në_sfond_Listë&(0x8000>>(hapësirë_për_tekst_futje-koordinata_x)))?전경색:배경색);}
+    for(int linjë=위쪽;linjë<위쪽+gjatësi_VALUE;linjë++){unsigned Shërbimi_i_transferimit_inteligjent_në_sfond_Listë=font_VALUE[(linjë-Y_koordinatë)*2]*256+font_VALUE[(linjë-Y_koordinatë)*2+1];for(int hapësirë_për_tekst_futje=majtë;hapësirë_për_tekst_futje<majtë+폭;hapësirë_për_tekst_futje++)panel_pikëz(hapësirë_për_tekst_futje,linjë,(Shërbimi_i_transferimit_inteligjent_në_sfond_Listë&(0x8000>>(hapësirë_për_tekst_futje-koordinata_x)))?전경색:배경색);}
 }
 static void emër_tabelë(unsigned koordinata_x,unsigned Y_koordinatë,const char *varg_të_dhëna,unsigned 전경색,unsigned 배경색){while(*varg_të_dhëna){unsigned kodi_i_karakterit=(unsigned char)*varg_të_dhëna++, 남은수=0;if(kodi_i_karakterit>=0xc0){남은수=kodi_i_karakterit<0xe0?1:kodi_i_karakterit<0xf0?2:3;kodi_i_karakterit&=(1u<<(6-남은수))-1;while(남은수--&&*varg_të_dhëna)kodi_i_karakterit=(kodi_i_karakterit<<6)|((unsigned char)*varg_të_dhëna++&63);}Terminali_glif(koordinata_x,Y_koordinatë,kodi_i_karakterit,전경색,배경색);koordinata_x+=넓은글자(kodi_i_karakterit)*8;}}
 static unsigned 첫항목(void){return Terminali_futje->맨위;}
@@ -59,18 +59,18 @@ static void Përmbajtje_VALUE(void){
         if((karakter_VALUE==0||karakter_VALUE==' ')&&(varg_të_dhëna>>4)==0)continue;
         Terminali_glif(Terminali_futje->koordinata_x+12+kodi_i_karakterit*8,Terminali_futje->Y_koordinatë+36+반환값*16,karakter_VALUE?karakter_VALUE:' ',색상들[varg_të_dhëna&15],색상들[varg_të_dhëna>>4]);
     }}
-    emër_tabelë(Terminali_futje->koordinata_x+12,Terminali_futje->Y_koordinatë+Terminali_futje->높이-18,Terminali_futje->lëviz?"PgDn: recent output":Terminali_futje->너비>=500?"F6: next | Corner + left drag: resize":"Corner + left drag: resize",0xece8e2,0x403127);karet_VALUE(1);
+    emër_tabelë(Terminali_futje->koordinata_x+12,Terminali_futje->Y_koordinatë+Terminali_futje->lartësia-18,Terminali_futje->lëviz?"PgDn: recent output":Terminali_futje->gjerësia>=500?"F6: next | Corner + left drag: resize":"Corner + left drag: resize",0xece8e2,0x403127);karet_VALUE(1);
 }
 static void 실행틀(int identifikues_VALUE){
     Terminali_futje=&Windows_Listë[identifikues_VALUE];
-    int 가로=Terminali_futje->koordinata_x,Vertikal_pozicioni=Terminali_futje->Y_koordinatë,폭=Terminali_futje->너비,gjatësi_VALUE=Terminali_futje->높이;
+    int 가로=Terminali_futje->koordinata_x,Vertikal_pozicioni=Terminali_futje->Y_koordinatë,폭=Terminali_futje->gjerësia,gjatësi_VALUE=Terminali_futje->lartësia;
     if(!보드그림범위(&가로,&Vertikal_pozicioni,&폭,&gjatësi_VALUE))return;
-    사각영역(Terminali_futje->koordinata_x,Terminali_futje->Y_koordinatë,Terminali_futje->너비,Terminali_futje->높이,0x403127);
-    unsigned 색상=identifikues_VALUE==Fokus?0x905020:0x604438;사각영역(Terminali_futje->koordinata_x,Terminali_futje->Y_koordinatë,Terminali_futje->너비,30,색상);
+    사각영역(Terminali_futje->koordinata_x,Terminali_futje->Y_koordinatë,Terminali_futje->gjerësia,Terminali_futje->lartësia,0x403127);
+    unsigned 색상=identifikues_VALUE==Fokus?0x905020:0x604438;사각영역(Terminali_futje->koordinata_x,Terminali_futje->Y_koordinatë,Terminali_futje->gjerësia,30,색상);
     emër_tabelë(Terminali_futje->koordinata_x+12,Terminali_futje->Y_koordinatë+7,"JKOROS Terminal",0xffffff,색상);
     char 수치[2]={(char)('1'+identifikues_VALUE),0};emër_tabelë(Terminali_futje->koordinata_x+148,Terminali_futje->Y_koordinatë+7,수치,0xffffff,색상);
-    emër_tabelë(Terminali_futje->koordinata_x+240,Terminali_futje->Y_koordinatë+7,Terminali_futje->너비>=500?(한글입력?"[SQ] F9 / Shift+Space":"[EN] F9 / Shift+Space"):(한글입력?"[SQ]":"[EN]"),0xffffff,색상);
-    사각영역(Terminali_futje->koordinata_x+Terminali_futje->너비-32,Terminali_futje->Y_koordinatë+4,26,22,0x5555b8);emër_tabelë(Terminali_futje->koordinata_x+Terminali_futje->너비-24,Terminali_futje->Y_koordinatë+7,"X",0xffffff,0x5555b8);
+    emër_tabelë(Terminali_futje->koordinata_x+240,Terminali_futje->Y_koordinatë+7,Terminali_futje->gjerësia>=500?(한글입력?"[SQ] F9 / Shift+Space":"[EN] F9 / Shift+Space"):(한글입력?"[SQ]":"[EN]"),0xffffff,색상);
+    사각영역(Terminali_futje->koordinata_x+Terminali_futje->gjerësia-32,Terminali_futje->Y_koordinatë+4,26,22,0x5555b8);emër_tabelë(Terminali_futje->koordinata_x+Terminali_futje->gjerësia-24,Terminali_futje->Y_koordinatë+7,"X",0xffffff,0x5555b8);
     Përmbajtje_VALUE();
 }
 static void 장면그리기(void){
@@ -90,15 +90,15 @@ static void 영역그리기(int 가로,int Vertikal_pozicioni,int 폭,int gjatë
 static void 다시그리기(void){영역그리기(0,0,보드화면너비(),보드화면높이());}
 /* 서로 겹치지 않는 새 Dritare 영역과 이전 자리의 네 띠를 복구한다. */
 static void 창자리그리기(int 가로,int Vertikal_pozicioni,int 폭,int gjatësi_VALUE,Terminali_d413d4bc *Dritare){
-    int 왼쪽=가로>(int)Dritare->koordinata_x?가로:(int)Dritare->koordinata_x;
+    int majtë=가로>(int)Dritare->koordinata_x?가로:(int)Dritare->koordinata_x;
     int 위쪽=Vertikal_pozicioni>(int)Dritare->Y_koordinatë?Vertikal_pozicioni:(int)Dritare->Y_koordinatë;
-    int RIGHT=가로+폭<(int)(Dritare->koordinata_x+Dritare->너비)?가로+폭:(int)(Dritare->koordinata_x+Dritare->너비);
-    int 아래쪽=Vertikal_pozicioni+gjatësi_VALUE<(int)(Dritare->Y_koordinatë+Dritare->높이)?Vertikal_pozicioni+gjatësi_VALUE:(int)(Dritare->Y_koordinatë+Dritare->높이);
-    영역그리기(Dritare->koordinata_x,Dritare->Y_koordinatë,Dritare->너비,Dritare->높이);
-    if(왼쪽>=RIGHT||위쪽>=아래쪽){영역그리기(가로,Vertikal_pozicioni,폭,gjatësi_VALUE);return;}
+    int RIGHT=가로+폭<(int)(Dritare->koordinata_x+Dritare->gjerësia)?가로+폭:(int)(Dritare->koordinata_x+Dritare->gjerësia);
+    int 아래쪽=Vertikal_pozicioni+gjatësi_VALUE<(int)(Dritare->Y_koordinatë+Dritare->lartësia)?Vertikal_pozicioni+gjatësi_VALUE:(int)(Dritare->Y_koordinatë+Dritare->lartësia);
+    영역그리기(Dritare->koordinata_x,Dritare->Y_koordinatë,Dritare->gjerësia,Dritare->lartësia);
+    if(majtë>=RIGHT||위쪽>=아래쪽){영역그리기(가로,Vertikal_pozicioni,폭,gjatësi_VALUE);return;}
     영역그리기(가로,Vertikal_pozicioni,폭,위쪽-Vertikal_pozicioni);
     영역그리기(가로,아래쪽,폭,Vertikal_pozicioni+gjatësi_VALUE-아래쪽);
-    영역그리기(가로,위쪽,왼쪽-가로,아래쪽-위쪽);
+    영역그리기(가로,위쪽,majtë-가로,아래쪽-위쪽);
     영역그리기(RIGHT,위쪽,가로+폭-RIGHT,아래쪽-위쪽);
 }
 static void 초점알리기(void){teknologjia_e_informacionit_në_pritje=(teknologjia_e_informacionit_në_pritje&~15u)|(unsigned)(Fokus+1)|0x10000;}
@@ -107,7 +107,7 @@ void 터미널입력방식(unsigned 한글여부){
     /* Update title bars only: a mode switch must not erase an EL0 drawing. */
     if(Fokus>=0){
         Terminali_d413d4bc *dritare_futje=&Windows_Listë[Fokus];
-        emër_tabelë(dritare_futje->koordinata_x+240,dritare_futje->Y_koordinatë+7,dritare_futje->너비>=500?(한글입력?"[SQ] F9 / Shift+Space":"[EN] F9 / Shift+Space"):(한글입력?"[SQ]":"[EN]"),0xffffff,0x905020);
+        emër_tabelë(dritare_futje->koordinata_x+240,dritare_futje->Y_koordinatë+7,dritare_futje->gjerësia>=500?(한글입력?"[SQ] F9 / Shift+Space":"[EN] F9 / Shift+Space"):(한글입력?"[SQ]":"[EN]"),0xffffff,0x905020);
     }
 }
 static void 앞으로올리기(int identifikues_VALUE){if(identifikues_VALUE<0||identifikues_VALUE>=4||!Windows_Listë[identifikues_VALUE].살아있음)return;int 현재위치=0;while(현재위치<futje_COUNT&&renditja_VALUE[현재위치]!=identifikues_VALUE)현재위치++;for(;현재위치+1<futje_COUNT;현재위치++)renditja_VALUE[현재위치]=renditja_VALUE[현재위치+1];renditja_VALUE[futje_COUNT-1]=identifikues_VALUE;Fokus=identifikues_VALUE;초점알리기();다시그리기();}
@@ -115,7 +115,7 @@ static void 빈칸채우기(unsigned ROW_pozicioni){for(unsigned kodi_i_karakter
 static void pastroj_TOC(void){Terminali_futje->ROW_pozicioni=Terminali_futje->COLUMN_pozicioni=Terminali_futje->맨위=Terminali_futje->lëviz=0;for(unsigned 반환값=0;반환값<histori_linjë_COUNT;반환값++)빈칸채우기(반환값);if(보이는지())Përmbajtje_VALUE();}
 static int Krijo_futje(void){
     if(!보드화면기억공간())return -19;int identifikues_VALUE=0;while(identifikues_VALUE<4&&Windows_Listë[identifikues_VALUE].살아있음)identifikues_VALUE++;if(identifikues_VALUE==4)return -28;
-    desktop_Pamja=1;Terminali_futje=&Windows_Listë[identifikues_VALUE];memset(Terminali_futje,0,sizeof(*Terminali_futje));Terminali_futje->살아있음=1;Terminali_futje->너비=568;Terminali_futje->높이=360;Terminali_futje->COLUMNS=68;Terminali_futje->ROW_COUNT=19;Terminali_futje->koordinata_x=12+identifikues_VALUE*16;Terminali_futje->Y_koordinatë=48+identifikues_VALUE*18;Terminali_futje->전경색=7;Terminali_futje->가리개보임=1;
+    desktop_Pamja=1;Terminali_futje=&Windows_Listë[identifikues_VALUE];memset(Terminali_futje,0,sizeof(*Terminali_futje));Terminali_futje->살아있음=1;Terminali_futje->gjerësia=568;Terminali_futje->lartësia=360;Terminali_futje->COLUMNS=68;Terminali_futje->ROW_COUNT=19;Terminali_futje->koordinata_x=12+identifikues_VALUE*16;Terminali_futje->Y_koordinatë=48+identifikues_VALUE*18;Terminali_futje->전경색=7;Terminali_futje->가리개보임=1;
     for(unsigned 반환값=0;반환값<histori_linjë_COUNT;반환값++)빈칸채우기(반환값);renditja_VALUE[futje_COUNT++]=identifikues_VALUE;Fokus=identifikues_VALUE;teknologjia_e_informacionit_në_pritje|=1u<<(4+identifikues_VALUE);초점알리기();다시그리기();return identifikues_VALUE+1;
 }
 static void mbyll_dritare(int identifikues_VALUE){
@@ -169,23 +169,23 @@ static int 가리킨창(int 가로,int Vertikal_pozicioni) {
     for(int SEQUENCE_VALUE=futje_COUNT-1;SEQUENCE_VALUE>=0;SEQUENCE_VALUE--){
         int identifikues_VALUE=renditja_VALUE[SEQUENCE_VALUE];Terminali_d413d4bc *Dritare=&Windows_Listë[identifikues_VALUE];
         if(가로>=(int)Dritare->koordinata_x&&Vertikal_pozicioni>=(int)Dritare->Y_koordinatë&&
-           가로<(int)(Dritare->koordinata_x+Dritare->너비)&&Vertikal_pozicioni<(int)(Dritare->Y_koordinatë+Dritare->높이))return identifikues_VALUE;
+           가로<(int)(Dritare->koordinata_x+Dritare->gjerësia)&&Vertikal_pozicioni<(int)(Dritare->Y_koordinatë+Dritare->lartësia))return identifikues_VALUE;
     }return -1;
 }
 static int 모서리찾기(int identifikues_VALUE,int 가로,int Vertikal_pozicioni) {
     if(identifikues_VALUE<0)return 0;Terminali_d413d4bc *Dritare=&Windows_Listë[identifikues_VALUE];
-    int 왼쪽=가로<(int)Dritare->koordinata_x+8,RIGHT=가로>=(int)(Dritare->koordinata_x+Dritare->너비)-8;
-    int 위쪽=Vertikal_pozicioni<(int)Dritare->Y_koordinatë+8,아래쪽=Vertikal_pozicioni>=(int)(Dritare->Y_koordinatë+Dritare->높이)-8;
-    return (왼쪽||RIGHT)&&(위쪽||아래쪽)?1+RIGHT+아래쪽*2:0;
+    int majtë=가로<(int)Dritare->koordinata_x+8,RIGHT=가로>=(int)(Dritare->koordinata_x+Dritare->gjerësia)-8;
+    int 위쪽=Vertikal_pozicioni<(int)Dritare->Y_koordinatë+8,아래쪽=Vertikal_pozicioni>=(int)(Dritare->Y_koordinatë+Dritare->lartësia)-8;
+    return (majtë||RIGHT)&&(위쪽||아래쪽)?1+RIGHT+아래쪽*2:0;
 }
-static int ndarësi_VALUE(int VALUE,int 최소,int 최대){return VALUE<최소?최소:VALUE>최대?최대:VALUE;}
+static int ndarësi_VALUE(int VALUE,int Minimum,int Maksimum){return VALUE<Minimum?Minimum:VALUE>Maksimum?Maksimum:VALUE;}
 static void lëviz_ndrysho_madhësinë(int 가로,int Vertikal_pozicioni) {
-    Terminali_d413d4bc *Dritare=&Windows_Listë[ndrysho_madhësinë_zvarrit];int 왼쪽=처음가로,위쪽=처음세로,RIGHT=처음가로+처음너비,아래쪽=처음세로+처음높이;
-    if(잡은모서리==1||잡은모서리==3)왼쪽=ndarësi_VALUE(처음가로+가로-잡은가로,0,RIGHT-360);
-    else RIGHT=ndarësi_VALUE(처음가로+처음너비+가로-잡은가로,왼쪽+360,보드화면너비());
+    Terminali_d413d4bc *Dritare=&Windows_Listë[ndrysho_madhësinë_zvarrit];int majtë=처음가로,위쪽=처음세로,RIGHT=처음가로+처음너비,아래쪽=처음세로+처음높이;
+    if(잡은모서리==1||잡은모서리==3)majtë=ndarësi_VALUE(처음가로+가로-잡은가로,0,RIGHT-360);
+    else RIGHT=ndarësi_VALUE(처음가로+처음너비+가로-잡은가로,majtë+360,보드화면너비());
     if(잡은모서리<=2)위쪽=ndarësi_VALUE(처음세로+Vertikal_pozicioni-잡은세로,34,아래쪽-216);
     else 아래쪽=ndarësi_VALUE(처음세로+처음높이+Vertikal_pozicioni-잡은세로,위쪽+216,보드화면높이());
-    unsigned COLUMNS=(RIGHT-왼쪽-24)/8,ROW_COUNT=(아래쪽-위쪽-56)/16;
+    unsigned COLUMNS=(RIGHT-majtë-24)/8,ROW_COUNT=(아래쪽-위쪽-56)/16;
     if(Dritare->COLUMNS!=COLUMNS||Dritare->ROW_COUNT!=ROW_COUNT){
         Dritare->크기바뀜=1;Dritare->COLUMNS=COLUMNS;Dritare->ROW_COUNT=ROW_COUNT;
         if(Dritare->COLUMN_pozicioni>=COLUMNS)Dritare->COLUMN_pozicioni=COLUMNS-1;
@@ -193,9 +193,9 @@ static void lëviz_ndrysho_madhësinë(int 가로,int Vertikal_pozicioni) {
         unsigned 한도=Dritare->맨위;if(한도>histori_linjë_COUNT-ROW_COUNT)한도=histori_linjë_COUNT-ROW_COUNT;
         if(Dritare->lëviz>한도)Dritare->lëviz=한도;
     }
-    int 옛가로=Dritare->koordinata_x,옛세로=Dritare->Y_koordinatë,옛폭=Dritare->너비,옛길이=Dritare->높이;
-    if(옛가로==왼쪽&&옛세로==위쪽&&옛폭==RIGHT-왼쪽&&옛길이==아래쪽-위쪽)return;
-    Dritare->koordinata_x=왼쪽;Dritare->Y_koordinatë=위쪽;Dritare->너비=RIGHT-왼쪽;Dritare->높이=아래쪽-위쪽;
+    int 옛가로=Dritare->koordinata_x,옛세로=Dritare->Y_koordinatë,옛폭=Dritare->gjerësia,옛길이=Dritare->lartësia;
+    if(옛가로==majtë&&옛세로==위쪽&&옛폭==RIGHT-majtë&&옛길이==아래쪽-위쪽)return;
+    Dritare->koordinata_x=majtë;Dritare->Y_koordinatë=위쪽;Dritare->gjerësia=RIGHT-majtë;Dritare->lartësia=아래쪽-위쪽;
     창자리그리기(옛가로,옛세로,옛폭,옛길이,Dritare);
 }
 void Terminali_tregues(unsigned Tjetër_njësi,int koordinata_x,int Y_koordinatë){
@@ -211,9 +211,9 @@ void Terminali_tregues(unsigned Tjetër_njësi,int koordinata_x,int Y_koordinat�
     if(zvarrit_VALUE>=0){
         Terminali_d413d4bc *Dritare=&Windows_Listë[zvarrit_VALUE];
         int 옛가로=Dritare->koordinata_x,옛세로=Dritare->Y_koordinatë;
-        Dritare->koordinata_x=ndarësi_VALUE(koordinata_x-zvarrit_X,0,보드화면너비()-Dritare->너비);
-        Dritare->Y_koordinatë=ndarësi_VALUE(Y_koordinatë-zvarrit_Y,34,보드화면높이()-Dritare->높이);
-        if(옛가로!=(int)Dritare->koordinata_x||옛세로!=(int)Dritare->Y_koordinatë)창자리그리기(옛가로,옛세로,Dritare->너비,Dritare->높이,Dritare);
+        Dritare->koordinata_x=ndarësi_VALUE(koordinata_x-zvarrit_X,0,보드화면너비()-Dritare->gjerësia);
+        Dritare->Y_koordinatë=ndarësi_VALUE(Y_koordinatë-zvarrit_Y,34,보드화면높이()-Dritare->lartësia);
+        if(옛가로!=(int)Dritare->koordinata_x||옛세로!=(int)Dritare->Y_koordinatë)창자리그리기(옛가로,옛세로,Dritare->gjerësia,Dritare->lartësia,Dritare);
         return;
     }
     extern int 화면덮음(int,int,int);
@@ -223,14 +223,14 @@ void Terminali_tregues(unsigned Tjetër_njësi,int koordinata_x,int Y_koordinat�
     if(눌림&1){
         if(모서리){
             Terminali_d413d4bc *Dritare=&Windows_Listë[identifikues_VALUE];ndrysho_madhësinë_zvarrit=identifikues_VALUE;잡은모서리=모서리;잡은가로=koordinata_x;잡은세로=Y_koordinatë;
-            처음가로=Dritare->koordinata_x;처음세로=Dritare->Y_koordinatë;처음너비=Dritare->너비;처음높이=Dritare->높이;
+            처음가로=Dritare->koordinata_x;처음세로=Dritare->Y_koordinatë;처음너비=Dritare->gjerësia;처음높이=Dritare->lartësia;
             if(identifikues_VALUE!=Fokus)앞으로올리기(identifikues_VALUE);return;
         }
         if(Y_koordinatë<32&&koordinata_x>=6&&koordinata_x<142){Krijo_futje();return;}
         if(Y_koordinatë<32&&koordinata_x>=154&&koordinata_x<602){앞으로올리기((koordinata_x-154)/112);return;}
         if(identifikues_VALUE>=0){
             Terminali_d413d4bc *Dritare=&Windows_Listë[identifikues_VALUE];
-            if(Y_koordinatë<(int)Dritare->Y_koordinatë+30&&koordinata_x>=(int)(Dritare->koordinata_x+Dritare->너비)-32){mbyll_dritare(identifikues_VALUE);return;}
+            if(Y_koordinatë<(int)Dritare->Y_koordinatë+30&&koordinata_x>=(int)(Dritare->koordinata_x+Dritare->gjerësia)-32){mbyll_dritare(identifikues_VALUE);return;}
             if(identifikues_VALUE!=Fokus)앞으로올리기(identifikues_VALUE);
             if(Y_koordinatë<(int)Dritare->Y_koordinatë+30){zvarrit_VALUE=identifikues_VALUE;zvarrit_X=koordinata_x-Dritare->koordinata_x;zvarrit_Y=Y_koordinatë-Dritare->Y_koordinatë;}return;
         }
@@ -251,3 +251,11 @@ makinë_Word panel_Terminali(makinë_Word Veprim){
     if(Veprim==3){다시그리기();return 0;}Terminali_futje=&Windows_Listë[출력결과];if(!Terminali_futje->살아있음)return 0;
     if(Veprim==4)pastroj_TOC();if(Veprim==5||Veprim==6){unsigned 이전=단추들;Terminali_tregues(Veprim==5?8:16,0,0);단추들=이전;}return 1;
 }
+
+extern __typeof__(Terminali_bajt) terminal_byte __attribute__((alias("Terminali_bajt")));
+extern __typeof__(Terminali_glif) terminal_glyph __attribute__((alias("Terminali_glif")));
+extern __typeof__(Terminali_në_pritje) terminal_pending __attribute__((alias("Terminali_në_pritje")));
+extern __typeof__(Terminali_tregues) terminal_pointer __attribute__((alias("Terminali_tregues")));
+extern __typeof__(panel_Terminali) board_terminal __attribute__((alias("panel_Terminali")));
+extern __typeof__(터미널바로가기키) terminal_hotkey __attribute__((alias("터미널바로가기키")));
+extern __typeof__(터미널입력방식) terminal_input_mode __attribute__((alias("터미널입력방식")));

@@ -49,8 +49,8 @@ def Spustit_2():
                     LOGZ_ZÁZNAM.extend(data)
             vlákno_HODNOTA = threading.Thread(target=수집, daemon=True)
             vlákno_HODNOTA.start()
-            def čekací_stav(Word_SMS, 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def čekací_stav(Word_SMS, 처음=0, Limit=60):
+                끝 = time.monotonic() + Limit
                 while Word_SMS not in LOGZ_ZÁZNAM[처음:]:
                     if time.monotonic()>끝 or Proces_HODNOTA.poll() is not None:
                         raise AssertionError('Missing '+repr(Word_SMS)+'\n'+LOGZ_ZÁZNAM[처음:].decode('utf-8','replace'))
@@ -60,11 +60,11 @@ def Spustit_2():
             pomocná_rutina_HODNOTA.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             pomocná_rutina_HODNOTA.chmod(0o700)
             prostředí_5d36e09c = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(pomocná_rutina_HODNOTA), SSH_ASKPASS_REQUIRE='force')
-            def SSH(heslo_HODNOTA, 명령어, Připojit_položka=()):
+            def SSH(heslo_HODNOTA, instrukce, Připojit_položka=()):
                 prostředí_5d36e09c['JKOROS_TEST_PASSWORD']=heslo_HODNOTA
                 argumenty=['ssh','-v']+list(Připojit_položka)+['-p',str(prostředí_port),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
-                    '-o','ConnectTimeout=20','user@127.0.0.5',명령어]
+                    '-o','ConnectTimeout=20','user@127.0.0.5',instrukce]
                 VÝSLEDEK=subprocess.run(argumenty,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                                     env=prostředí_5d36e09c,start_new_session=True,timeout=50)
                 return VÝSLEDEK
@@ -139,22 +139,22 @@ def Spustit_2():
             Zpráva_HODNOTA['checks'].append('VNC incorrect password rejected')
             Připojit,Stav_HODNOTA=화면인증(Nastavení['vnc_password']);assert Stav_HODNOTA==0
             with Připojit:
-                Připojit.sendall(b'\x01');počáteční_stav=정확히(Připojit,24);너비,výška_HODNOTA=struct.unpack('!HH',počáteční_stav[:4]);Název=정확히(Připojit,struct.unpack('!I',počáteční_stav[20:24])[0])
-                assert (너비,výška_HODNOTA)==(640,480) and b'jkoros native'==Název
-                def 화면(증분=0):
-                    Připojit.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,výška_HODNOTA));머리=정확히(Připojit,4);číslo=struct.unpack('!H',머리[2:])[0];celkem_HODNOTA=0
-                    kreslení_HODNOTA=bytearray(너비*výška_HODNOTA*4)
+                Připojit.sendall(b'\x01');počáteční_stav=정확히(Připojit,24);šířka,výška_HODNOTA=struct.unpack('!HH',počáteční_stav[:4]);Název=정확히(Připojit,struct.unpack('!I',počáteční_stav[20:24])[0])
+                assert (šířka,výška_HODNOTA)==(640,480) and b'jkoros native'==Název
+                def obrazovka(증분=0):
+                    Připojit.sendall(struct.pack('!BBHHHH',3,증분,0,0,šířka,výška_HODNOTA));머리=정확히(Připojit,4);číslo=struct.unpack('!H',머리[2:])[0];celkem_HODNOTA=0
+                    kreslení_HODNOTA=bytearray(šířka*výška_HODNOTA*4)
                     for _ in range(číslo):
-                        souřadnice_x,Y_souřadnice,영역너비,oblast_výška,metoda_MODE=struct.unpack('!HHHHi',정확히(Připojit,12));assert metoda_MODE==0 and souřadnice_x+영역너비<=너비 and Y_souřadnice+oblast_výška<=výška_HODNOTA
+                        souřadnice_x,Y_souřadnice,영역너비,oblast_výška,metoda_MODE=struct.unpack('!HHHHi',정확히(Připojit,12));assert metoda_MODE==0 and souřadnice_x+영역너비<=šířka and Y_souřadnice+oblast_výška<=výška_HODNOTA
                         pixel=정확히(Připojit,영역너비*oblast_výška*4);celkem_HODNOTA+=len(pixel)
-                        for vstupní_řádek in range(oblast_výška):kreslení_HODNOTA[((Y_souřadnice+vstupní_řádek)*너비+souřadnice_x)*4:((Y_souřadnice+vstupní_řádek)*너비+souřadnice_x+영역너비)*4]=pixel[vstupní_řádek*영역너비*4:(vstupní_řádek+1)*영역너비*4]
+                        for vstupní_řádek in range(oblast_výška):kreslení_HODNOTA[((Y_souřadnice+vstupní_řádek)*šířka+souřadnice_x)*4:((Y_souřadnice+vstupní_řádek)*šířka+souřadnice_x+영역너비)*4]=pixel[vstupní_řádek*영역너비*4:(vstupní_řádek+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,výška_HODNOTA),bytes(kreslení_HODNOTA),'raw','BGRX').save(str(výstupní_pozice/'native-vnc.png'))
+                        Image.frombytes('RGB',(šířka,výška_HODNOTA),bytes(kreslení_HODNOTA),'raw','BGRX').save(str(výstupní_pozice/'native-vnc.png'))
                     return číslo,celkem_HODNOTA
-                číslo,celkem_HODNOTA=화면();assert číslo>0 and celkem_HODNOTA==너비*výška_HODNOTA*4
+                číslo,celkem_HODNOTA=obrazovka();assert číslo>0 and celkem_HODNOTA==šířka*výška_HODNOTA*4
                 Zpráva_HODNOTA['checks'].append('Native framebuffer RFB full update {} bytes'.format(celkem_HODNOTA))
-                číslo,celkem_HODNOTA=화면(1);assert celkem_HODNOTA<너비*výška_HODNOTA*4
+                číslo,celkem_HODNOTA=obrazovka(1);assert celkem_HODNOTA<šířka*výška_HODNOTA*4
                 Zpráva_HODNOTA['checks'].append('RFB incremental update')
                 처음=len(LOGZ_ZÁZNAM)
                 for znak_HODNOTA in 'echo VNC_NATIVE_PASS\r':

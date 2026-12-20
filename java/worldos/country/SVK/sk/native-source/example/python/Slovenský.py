@@ -1,4 +1,4 @@
-"""vlastné 커널의 Súbor·통신·화면 호출과 Slovenský výnimka. 표준 이름은 이 연결부에서만 쓴다."""
+"""vlastné 커널의 Súbor·Komunikácia·obrazovka 호출과 Slovenský výnimka. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as operačný_systém
 import sys as CLR
 
@@ -13,10 +13,10 @@ celé_číslo = int
 다시시도오류 = 11
 
 class systém_Chyba(OSError):
-    def __init__(자신, INDEX, 설명="operačný_systém 작업에 실패했습니다."):
-        super().__init__(INDEX, 설명)
+    def __init__(자신, INDEX, Popis="operačný_systém 작업에 실패했습니다."):
+        super().__init__(INDEX, Popis)
         자신.INDEX = INDEX
-        자신.설명 = 설명
+        자신.Popis = Popis
 
 def 운영호출(funkcia_VALUE, *Argumenty):
     try:
@@ -64,4 +64,4 @@ def 화면크기():
 def 그림기다리기():
     return 운영호출(operačný_systém.wait_key)
 
-밀리초 = operačný_systém.ticks_ms
+milisekunda = operačný_systém.ticks_ms

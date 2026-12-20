@@ -61,11 +61,11 @@ public final class kernel {
         tentu_sahkan(tugas_SUM[1] == 155 && tugas_SUM[2] == 265, 23);
         단말.Tulis("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void segi_empat_tepat(int 가로, int Menegak_jawatan, int 너비, int 높이, int 색) {
-        for (int Y_koordinat = Menegak_jawatan; Y_koordinat < Menegak_jawatan + 높이; Y_koordinat++)
-            for (int koordinat_x = 가로; koordinat_x < 가로 + 너비; koordinat_x++) Papan.화면점(koordinat_x, Y_koordinat, 색);
+    static void segi_empat_tepat(int 가로, int Menegak_jawatan, int lebar, int tinggi, int warna) {
+        for (int Y_koordinat = Menegak_jawatan; Y_koordinat < Menegak_jawatan + tinggi; Y_koordinat++)
+            for (int koordinat_x = 가로; koordinat_x < 가로 + lebar; koordinat_x++) Papan.화면점(koordinat_x, Y_koordinat, warna);
     }
-    static void 화면() {
+    static void skrin() {
         if (Papan.화면준비() == 0) { 단말.Tulis("FRAMEBUFFER unavailable\n"); return; }
         segi_empat_tepat(0, 0, Papan.화면너비(), Papan.화면높이(), 0x302018);
         segi_empat_tepat(40, 40, 560, 400, 0xefe8e2);
@@ -115,7 +115,7 @@ public final class kernel {
         계산시험();
         ujian_C();
         ujian_Tasks();
-        화면();
+        skrin();
         사용자시험();
         ujian_Rangkaian();
         단말.Tulis("NATIVE READY\n");

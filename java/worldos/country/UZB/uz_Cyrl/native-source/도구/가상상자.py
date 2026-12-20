@@ -20,11 +20,11 @@ class 실행오류(RuntimeError):
 
 def 명령실행(인수):
     환경 = dict(os.environ, LC_ALL='C')
-    결과 = subprocess.run([str(값) for 값 in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    결과 = subprocess.run([str(Қиймат) for Қиймат in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                          env=환경, timeout=180)
     내용 = 결과.stdout.decode('utf-8', 'replace')
     if 결과.returncode:
-        raise 실행오류('명령 실패: ' + ' '.join(str(값) for 값 in 인수) + '\n' + 내용[-10000:])
+        raise 실행오류('명령 실패: ' + ' '.join(str(Қиймат) for Қиймат in 인수) + '\n' + 내용[-10000:])
     return 내용
 
 
@@ -33,17 +33,17 @@ def 속성(내용):
     for 줄 in 내용.splitlines():
         if '=' not in 줄:
             continue
-        이름, 값 = 줄.split('=', 1)
-        if 이름.startswith('"'):
-            이름 = json.loads(이름)
-        if 값.startswith('"'):
+        Номи, Қиймат = 줄.split('=', 1)
+        if Номи.startswith('"'):
+            Номи = json.loads(Номи)
+        if Қиймат.startswith('"'):
             try:
-                읽은값, 끝 = json.JSONDecoder().raw_decode(값)
+                읽은값, 끝 = json.JSONDecoder().raw_decode(Қиймат)
                 # VirtualBox 5.2의 VideoMode="..."@0,0 같은 복합 값은 그대로 둔다.
-                if 끝 == len(값): 값 = 읽은값
+                if 끝 == len(Қиймат): Қиймат = 읽은값
             except ValueError:
-                raise 실행오류('VirtualBox 속성 형식 오류: ' + 줄)
-        결과[이름] = 값
+                raise 실행오류('VirtualBox 속성 형식 Хатолик: ' + 줄)
+        결과[Номи] = Қиймат
     return 결과
 
 
@@ -56,18 +56,18 @@ def 등록목록(내용):
 
 
 def 검사합(경로):
-    값 = hashlib.sha256()
-    with 경로.open('rb') as 파일:
-        for 자료 in iter(lambda: 파일.read(1024 * 1024), b''): 값.update(자료)
-    return 값.hexdigest()
+    Қиймат = hashlib.sha256()
+    with 경로.open('rb') as Файл:
+        for 자료 in iter(lambda: Файл.read(1024 * 1024), b''): Қиймат.update(자료)
+    return Қиймат.hexdigest()
 
 
 class 실행기:
-    def __init__(self, 뿌리, 이름, 방식='gui', 명령=명령실행):
+    def __init__(self, 뿌리, Номи, 방식='gui', 명령=명령실행):
         self.뿌리 = Path(뿌리).resolve()
-        self.이름, self.방식, self.명령 = 이름, 방식, 명령
+        self.Номи, self.방식, self.명령 = Номи, 방식, 명령
         self.보관 = self.뿌리 / '.vbox'
-        if not re.fullmatch(r'[\w .()-]{1,80}', 이름) or 이름 in ('.', '..'):
+        if not re.fullmatch(r'[\w .()-]{1,80}', Номи) or Номи in ('.', '..'):
             raise 실행오류('VM 이름은 문자·숫자·공백·밑줄·괄호·마침표·하이픈만 사용할 수 있습니다.')
         if 방식 not in ('gui', 'headless'): raise 실행오류('VBOX_TYPE은 gui 또는 headless여야 합니다.')
 
@@ -85,26 +85,26 @@ class 실행기:
         경로 = self.경로('state.json')
         if not 경로.exists(): return None
         상태 = json.loads(경로.read_text(encoding='utf-8'))
-        if 상태.get('version') != 1 or 상태.get('name') != self.이름:
-            raise 실행오류('관리 상태의 VM 이름/버전이 다릅니다. 기존 .vbox 자료를 보존하고 원래 VBOX_NAME을 사용하세요.')
-        for 이름 in ('uuid', 'owner'):
-            if str(uuid.UUID(상태[이름])) != 상태[이름]: raise 실행오류('잘못된 VM 식별자')
+        if 상태.get('version') != 1 or 상태.get('name') != self.Номи:
+            raise 실행오류('관리 상태의 VM Номи/버전이 다릅니다. 기존 .vbox 자료를 보존하고 원래 VBOX_NAME을 사용하세요.')
+        for Номи in ('uuid', 'owner'):
+            if str(uuid.UUID(상태[Номи])) != 상태[Номи]: raise 실행오류('잘못된 VM 식별자')
         return 상태
 
     def 저장(self, 상태):
         목적 = self.경로('state.json')
-        with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=str(self.보관), delete=False) as 파일:
-            json.dump(상태, 파일, ensure_ascii=False, indent=2)
-            파일.write('\n')
-            임시 = 파일.name
+        with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=str(self.보관), delete=False) as Файл:
+            json.dump(상태, Файл, ensure_ascii=False, indent=2)
+            Файл.write('\n')
+            임시 = Файл.name
         os.replace(임시, str(목적))
 
     def 정보(self, 상태, 등록됨, 복구=False):
         if 상태['uuid'] not in 등록됨:
             raise 실행오류('관리 VM이 등록되어 있지 않습니다. 기존 .vbox/machines 안의 VM 등록을 복구하세요. 새 VM으로 덮어쓰지 않습니다.')
         정보 = 속성(self.명령(['VBoxManage', 'showvminfo', 상태['uuid'], '--machinereadable']))
-        위치 = Path(정보.get('CfgFile', '')).resolve()
-        if self.경로('machines').resolve() not in 위치.parents or 정보.get('UUID') != 상태['uuid']:
+        Ўрни = Path(정보.get('CfgFile', '')).resolve()
+        if self.경로('machines').resolve() not in Ўрни.parents or 정보.get('UUID') != 상태['uuid']:
             raise 실행오류('이 프로젝트의 VM Созламалар 경로/UUID와 일치하지 않아 변경하지 않습니다.')
         표식 = self.명령(['VBoxManage', 'getextradata', 상태['uuid'], 'JKOROS/Owner']).strip()
         if 표식 != 'Value: ' + 상태['owner']:
@@ -115,16 +115,16 @@ class 실행기:
         return 정보
 
     def 매체검사(self, 상태, 정보):
-        제어기들 = [값 for 이름, 값 in 정보.items() if re.fullmatch(r'storagecontrollername\d+', 이름)]
-        허용 = [str(self.경로(값)) for 값 in 상태.get('media', [])]
-        for 이름, 값 in 정보.items():
-            if any(re.fullmatch(re.escape(제어기) + r'-\d+-\d+', 이름) for 제어기 in 제어기들):
-                if 값 not in ('none', 'emptydrive') and 값 not in 허용:
-                    raise 실행오류('사용자가 연결한 다른 매체를 보존합니다. 자동 교체하지 않습니다: ' + 값)
+        제어기들 = [Қиймат for Номи, Қиймат in 정보.items() if re.fullmatch(r'storagecontrollername\d+', Номи)]
+        허용 = [str(self.경로(Қиймат)) for Қиймат in 상태.get('media', [])]
+        for Номи, Қиймат in 정보.items():
+            if any(re.fullmatch(re.escape(제어기) + r'-\d+-\d+', Номи) for 제어기 in 제어기들):
+                if Қиймат not in ('none', 'emptydrive') and Қиймат not in 허용:
+                    raise 실행오류('사용자가 연결한 다른 매체를 보존합니다. 자동 교체하지 않습니다: ' + Қиймат)
 
     def 상태보기(self):
         상태 = self.읽기()
-        if 상태 is None: return {'name': self.이름, 'state': 'not-created'}
+        if 상태 is None: return {'name': self.Номи, 'state': 'not-created'}
         정보 = self.정보(상태, 등록목록(self.명령(['VBoxManage', 'list', 'vms'])))
         return {'name': 정보.get('name', 상태['name']), 'uuid': 상태['uuid'], 'state': 정보.get('VMState'),
                 'iso': str(self.경로(상태['iso'])) if 상태.get('iso') else None,
@@ -147,7 +147,7 @@ class 실행기:
                 if 현재 == 'paused':
                     self.명령(['VBoxManage', 'controlvm', 상태['uuid'], 'resume'])
                 else:
-                    # VirtualBox가 원래 UART 파일을 다시 열기 전에 기존 기록도 보관한다.
+                    # VirtualBox가 원래 UART 파일을 다시 Очиш 전에 기존 기록도 보관한다.
                     if 상태.get('serial_log'):
                         원본 = self.경로(상태['serial_log'])
                         if 원본.is_file():
@@ -158,7 +158,7 @@ class 실행기:
                 raise 실행오류('VM이 전환 중입니다 ({}). 작업이 끝난 뒤 다시 실행하세요.'.format(현재))
         elif 상태 is not None and not 상태.get('pending'):
             raise 실행오류('등록이 해제된 관리 VM을 자동 대체하지 않습니다. .vbox/machines의 VM을 다시 등록하세요.')
-        elif self.이름 in 등록됨.values():
+        elif self.Номи in 등록됨.values():
             raise 실행오류('같은 이름의 다른 VM이 있습니다. 변경하지 않습니다. 다른 VBOX_NAME을 지정하세요.')
 
         # 저장/실행 중인 VM에 대해 make iso를 선행하지 않는다.
@@ -171,12 +171,12 @@ class 실행기:
         if 목적.exists():
             if 검사합(목적) != 검사합(원본): raise 실행오류('보존된 ISO가 변경되어 사용하지 않습니다: ' + str(목적))
         else:
-            with tempfile.NamedTemporaryFile(dir=str(목적.parent)) as 파일:
-                shutil.copyfile(str(원본), 파일.name)
-                os.link(파일.name, str(목적))
+            with tempfile.NamedTemporaryFile(dir=str(목적.parent)) as Файл:
+                shutil.copyfile(str(원본), Файл.name)
+                os.link(Файл.name, str(목적))
 
         if 상태 is None:
-            상태 = {'version': 1, 'name': self.이름, 'uuid': str(uuid.uuid4()), 'owner': str(uuid.uuid4()), 'pending': True, 'media': []}
+            상태 = {'version': 1, 'name': self.Номи, 'uuid': str(uuid.uuid4()), 'owner': str(uuid.uuid4()), 'pending': True, 'media': []}
             self.저장(상태)
         if 정보 is None:
             self.명령(['VBoxManage', 'createvm', '--name', 상태['name'], '--uuid', 상태['uuid'],
@@ -197,7 +197,7 @@ class 실행기:
                   '--firmware', 'bios', '--chipset', 'piix3', '--ioapic', 'off',
                   '--boot1', 'dvd', '--boot2', 'none', '--boot3', 'none', '--boot4', 'none', '--nic1', 'none',
                   '--uart1', '0x3F8', '4', '--uartmode1', 'file', str(로그)])
-        제어기들 = [값 for 이름, 값 in 정보.items() if re.fullmatch(r'storagecontrollername\d+', 이름)]
+        제어기들 = [Қиймат for Номи, Қиймат in 정보.items() if re.fullmatch(r'storagecontrollername\d+', Номи)]
         if 'JKOROS IDE' not in 제어기들:
             self.명령(['VBoxManage', 'storagectl', 상태['uuid'], '--name', 'JKOROS IDE', '--add', 'ide', '--controller', 'PIIX4'])
         self.명령(['VBoxManage', 'storageattach', 상태['uuid'], '--storagectl', 'JKOROS IDE', '--port', '0',
@@ -231,6 +231,6 @@ def 시작():
 
 if __name__ == '__main__':
     try: 시작()
-    except (실행오류, OSError, ValueError, KeyError, subprocess.TimeoutExpired) as 오류:
-        print('VBOX 오류: ' + str(오류), file=sys.stderr)
+    except (실행오류, OSError, ValueError, KeyError, subprocess.TimeoutExpired) as Хатолик:
+        print('VBOX Хатолик: ' + str(Хатолик), file=sys.stderr)
         sys.exit(1)

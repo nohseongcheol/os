@@ -39,7 +39,7 @@ def Bido():
                'jfs_path_byte': 'memọrị_Ndi_ọbọakwụkwọ.ụzọ_ozi_baịtị', 'jfs_open': 'memọrị_Ndi_ọbọakwụkwọ.Mepee',
                'jfs_read': 'memọrị_Ndi_ọbọakwụkwọ.Wepụta_ọzi', 'jfs_write': 'memọrị_Ndi_ọbọakwụkwọ.Chekwaa_ozi',
                'jfs_seek': 'memọrị_Ndi_ọbọakwụkwọ.옮기기', 'jfs_close': 'memọrị_Ndi_ọbọakwụkwọ.Mechie',
-               'jfs_size': 'memọrị_Ndi_ọbọakwụkwọ.Ụhara', 'jfs_unlink': 'memọrị_Ndi_ọbọakwụkwọ.지우기',
+               'jfs_size': 'memọrị_Ndi_ọbọakwụkwọ.Ụhara', 'jfs_unlink': 'memọrị_Ndi_ọbọakwụkwọ.Hichapụ',
                'jfs_truncate': 'memọrị_Ndi_ọbọakwụkwọ.Seti_ogologo'}
     zifè_tebùl.update({'jfs_entry_count': 'memọrị_Ndi_ọbọakwụkwọ.파일한도', 'jfs_entry_length': 'memọrị_Ndi_ọbọakwụkwọ.공개이름길이', 'jfs_entry_byte': 'memọrị_Ndi_ọbọakwụkwọ.공개이름바이트', 'jfs_entry_size': 'memọrị_Ndi_ọbọakwụkwọ.공개파일크기'})
     zifè_tebùl.update({'jdraw_prepare': '화면합성.Kwado', 'jdraw_width': '화면합성.너비얻기',

@@ -14,8 +14,8 @@ from COSL배포 import गन्तव्य_नाम, पुस्तकाल
 
 
 def चलाउनुहोस्():
-    출력 = परियोजना_रूट / 'build/verification/password-length'
-    출력.mkdir(parents=True, exist_ok=True)
+    आगत = परियोजना_रूट / 'build/verification/password-length'
+    आगत.mkdir(parents=True, exist_ok=True)
     व्यक्तिगत_सेटिङ = परियोजना_रूट / 'build/remote/access.json'
     원래설정 = व्यक्तिगत_सेटिङ.read_bytes()
     रिपोर्ट_मान = {'passed': False, 'checks': [], 'physical_board_tested': False}
@@ -28,8 +28,8 @@ def चलाउनुहोस्():
             def लेख्नुहोस्_सेटिङहरू(लगत):
                 सेटिङहरू_फाइल.write_text(json.dumps(लगत, ensure_ascii=False) + '\n')
                 सेटिङहरू_फाइल.chmod(0o600)
-            def रुजू_गर्नुहोस्_सेटिङहरू(शेल, 화면):
-                लेख्नुहोस्_सेटिङहरू({'user': 'user', 'ssh_password': शेल, 'vnc_password': 화면})
+            def रुजू_गर्नुहोस्_सेटिङहरू(शेल, पर्दा):
+                लेख्नुहोस्_सेटिङहरू({'user': 'user', 'ssh_password': शेल, 'vnc_password': पर्दा})
                 원본 = सेटिङहरू_फाइल.read_bytes()
                 तयार_गर्नुहोस्(시험터)
                 assert सेटिङहरू_फाइल.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def चलाउनुहोस्():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (सेटिङहरू_बाटो / 'प्रोफाइल.h').stat().st_mode & 0o777 == 0o600
-            for शेल, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for शेल, पर्दा in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                रुजू_गर्नुहोस्_सेटिङहरू(शेल, 화면)
+                रुजू_गर्नुहोस्_सेटिङहरू(शेल, पर्दा)
             रिपोर्ट_मान['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for परिवर्तन_मान, प्रविष्टि_मान in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,10 +61,10 @@ def चलाउनुहोस्():
             def कार्यान्वयन_गर्नुहोस्_आदेश(तर्क, लग_रेकर्ड):
                 subprocess.run(list(map(str, तर्क)), cwd=str(परियोजना_रूट), stdout=लग_रेकर्ड,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for नाम, शेल, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for नाम, शेल, पर्दा in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + नाम, flush=True)
-                रुजू_गर्नुहोस्_सेटिङहरू(शेल, 화면)
-                मापन = 출력 / नाम
+                रुजू_गर्नुहोस्_सेटिङहरू(शेल, पर्दा)
+                मापन = आगत / नाम
                 मापन.mkdir(exist_ok=True)
                 with (मापन / 'build.log').open('wb') as लग_रेकर्ड:
                     목적들 = []
@@ -94,7 +94,7 @@ def चलाउनुहोस्():
         if not रिपोर्ट_मान['personal_settings_unchanged']:
             रिपोर्ट_मान['passed'] = False
         रिपोर्ट_मान['kernel_sha256'] = hashlib.sha256((परियोजना_रूट / 'build/kernel8.img').read_bytes()).hexdigest()
-        (출력 / 'report.json').write_text(json.dumps(रिपोर्ट_मान, ensure_ascii=False, indent=2) + '\n')
+        (आगत / 'report.json').write_text(json.dumps(रिपोर्ट_मान, ensure_ascii=False, indent=2) + '\n')
     assert रिपोर्ट_मान['personal_settings_unchanged'], 'Personal settings unexpectedly changed'
     print(json.dumps(रिपोर्ट_मान, ensure_ascii=False, indent=2))
 

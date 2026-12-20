@@ -3,7 +3,7 @@ package ہِندوستان.JIndOS.핵심;
 
 import ہِندوستان.JIndOS.기억공간.기억공간관리자;
 import ہِندوستان.JIndOS.기억공간.쪽관리자;
-import ہِندوستان.JIndOS.입력.입력관리자;
+import ہِندوستان.JIndOS.ان_پٹ.입력관리자;
 import ہِندوستان.JIndOS.작업.과정;
 import ہِندوستان.JIndOS.작업.배정기;
 import ہِندوستان.JIndOS.체계호출.체계호출;

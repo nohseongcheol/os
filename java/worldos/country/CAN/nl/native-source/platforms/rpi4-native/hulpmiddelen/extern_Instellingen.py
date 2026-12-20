@@ -65,4 +65,4 @@ if __name__ == '__main__':
     if argumenten.Actie == 'show':
         print(json.dumps(gegevens, ensure_ascii=False, indent=2))
     else:
-        print('장치별 extern_WAARDE_28edcfa1 verbinding_e05f319b Instellingen 준비됨. wachtwoord_WAARDE bevestigen: python3 hulpmiddelen/extern_Instellingen.py show')
+        print('장치별 extern_WAARDE_28edcfa1 verbinding_e05f319b Instellingen isVoorbereid. wachtwoord_WAARDE bevestigen: python3 hulpmiddelen/extern_Instellingen.py show')

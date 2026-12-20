@@ -11,3 +11,5 @@ int ഉപയോക്താവ്_ആരംഭം(int 전달값) {
 }
 void *memset(void *ഡാറ്റാ_പദവി, int മൂല്യം, size_t 항목수) { unsigned char *ഉദ്ദിഷ്ടസ്ഥാനം_ഡാറ്റാ = ഡാറ്റാ_പദവി; while (항목수--) *ഉദ്ദിഷ്ടസ്ഥാനം_ഡാറ്റാ++ = മൂല്യം; return ഡാറ്റാ_പദവി; }
 void *memcpy(void *ഉദ്ദിഷ്ടസ്ഥാനം_ഡാറ്റാ, const void *സ്ട്രിംഗ്_ഡാറ്റാ, size_t 항목수) { unsigned char *첫째값 = ഉദ്ദിഷ്ടസ്ഥാനം_ഡാറ്റാ; const unsigned char *둘째값 = സ്ട്രിംഗ്_ഡാറ്റാ; while (항목수--) *첫째값++ = *둘째값++; return ഉദ്ദിഷ്ടസ്ഥാനം_ഡാറ്റാ; }
+
+extern __typeof__(ഉപയോക്താവ്_ആരംഭം) user_start __attribute__((alias("ഉപയോക്താവ്_ആരംഭം")));

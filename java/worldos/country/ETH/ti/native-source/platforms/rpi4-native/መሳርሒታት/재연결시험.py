@@ -38,9 +38,9 @@ def ኣኺድ():
             # Only the extracted test copy is modified. The actual vendored source stays unchanged.
             번역기 = ምንጪ / 'vendor/tinycc/libtcc.c'
             ዋና_ጽሑፍ = 번역기.read_text()
-            위치 = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
-            assert ዋና_ጽሑፍ.count(위치) == 1
-            번역기.write_text(ዋና_ጽሑፍ.replace(위치, 위치 + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
+            ኣቀማምጣ = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
+            assert ዋና_ጽሑፍ.count(ኣቀማምጣ) == 1
+            번역기.write_text(ዋና_ጽሑፍ.replace(ኣቀማምጣ, ኣቀማምጣ + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
             재연결('modified-tinycc.log', ['--tinycc', '--sdk', str(인수.sdk.resolve()),
                                          '--libassh-archive', 'build/relinked/libassh.a'])
             ምስሊ_ዋጋ = ምንጪ / 'build/relinked/kernel8.img'

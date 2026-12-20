@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (ດັດຊະນີ==10) return "ປິດເຄື່ອງ";
         return "ຊ່ວຍເຫຼືອ";
     }
-    static String 설명(int ດັດຊະນີ) {
+    static String ລາຍລະອຽດ(int ດັດຊະນີ) {
         if (ດັດຊະນີ==0) return "IPv4 settings: address, netmask, gateway";
         if (ດັດຊະນີ==1) return "IPv4 interface and route tools";
         if (ດັດຊະນີ==2) return "ICMP echo and round-trip time";

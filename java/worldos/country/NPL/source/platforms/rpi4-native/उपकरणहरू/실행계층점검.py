@@ -18,8 +18,8 @@ from 되돌림시험서버 import 되돌림시험서버
 
 
 def चलाउनुहोस्():
-    출력 = परियोजना_रूट / 'build/verification/execution-network-review'
-    출력.mkdir(parents=True, exist_ok=True)
+    आगत = परियोजना_रूट / 'build/verification/execution-network-review'
+    आगत.mkdir(parents=True, exist_ok=True)
     रिपोर्ट_मान = {'passed': False, 'linux_loaded': False, 'checks': [],
           'kernel_sha256': hashlib.sha256((परियोजना_रूट / 'build/kernel8.img').read_bytes()).hexdigest(),
           'network_scope': 'QEMU guest <-> independent host TCP/UDP peers; not a public Internet or remote LAN test'}
@@ -67,9 +67,9 @@ public class 수신점검 {
 }''',
     }
     for नाम, स्रोत in स्रोत_फाइलहरू.items():
-        (출력 / (नाम + '.java')).write_text(स्रोत, encoding='utf-8')
-    subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(출력)] +
-                          [str(출력 / (नाम + '.java')) for नाम in स्रोत_फाइलहरू])
+        (आगत / (नाम + '.java')).write_text(स्रोत, encoding='utf-8')
+    subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(आगत)] +
+                          [str(आगत / (नाम + '.java')) for नाम in स्रोत_फाइलहरू])
     लग_रेकर्ड = bytearray()
     def 빈접속번호(प्रकार_कोटि=socket.SOCK_STREAM):
         with socket.socket(socket.AF_INET, प्रकार_कोटि) as खोज_मान:
@@ -144,7 +144,7 @@ public class 수신점검 {
                     ट्रान्सफर_मान.connect('127.0.0.4', 파일접속번호, timeout=20)
                     ट्रान्सफर_मान.login()
                     for नाम in स्रोत_फाइलहरू:
-                        ट्रान्सफर_मान.storbinary('STOR ' + नाम + '.class', io.BytesIO((출력 / (नाम + '.class')).read_bytes()))
+                        ट्रान्सफर_मान.storbinary('STOR ' + नाम + '.class', io.BytesIO((आगत / (नाम + '.class')).read_bytes()))
                 처음 = len(लग_रेकर्ड)
                 पठाउनुहोस्('java अनुमति_चेक\n'.encode())
                 받기(b'EL0_PROBE_READY\r\n', 처음)
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(लग_रेकर्ड)
                 पठाउनुहोस्('java झ्यालउदाहरण\n'.encode())
-                받기('GUI 예제 तयार_गर्नुहोस्: झ्यालउदाहरण\r\n'.encode(), 처음)
+                받기('GUI उदाहरणहरू तयार_गर्नुहोस्: झ्यालउदाहरण\r\n'.encode(), 처음)
                 처음 = len(लग_रेकर्ड)
                 पठाउनुहोस्(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)
@@ -210,8 +210,8 @@ public class 수신점검 {
             except subprocess.TimeoutExpired:
                 प्रक्रिया_मान.kill()
                 प्रक्रिया_मान.wait()
-        (출력 / 'serial.log').write_bytes(लग_रेकर्ड)
-        (출력 / 'report.json').write_text(json.dumps(रिपोर्ट_मान, ensure_ascii=False, indent=2) + '\n')
+        (आगत / 'serial.log').write_bytes(लग_रेकर्ड)
+        (आगत / 'report.json').write_text(json.dumps(रिपोर्ट_मान, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps({कुञ्जी_मान: रिपोर्ट_मान[कुञ्जी_मान] for कुञ्जी_मान in ('passed', 'checks', 'network_scope')}, ensure_ascii=False, indent=2))
 
 

@@ -7,8 +7,8 @@ public final class tallennuslaite_yhteys {
         for (int INDEKSI = 0; INDEKSI < 4; INDEKSI++) laite_ARVO.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int Suorita_2 = laite_ARVO.밀리초();
-        while (laite_ARVO.밀리초() - Suorita_2 < 500) {
+        int Suorita_2 = laite_ARVO.millisekunti();
+        while (laite_ARVO.millisekunti() - Suorita_2 < 500) {
             int Tila_ARVO = laite_ARVO.입출력바이트읽기(0x1f7);
             if (Tila_ARVO == 0 || Tila_ARVO == 255) return -19;
             if ((Tila_ARVO & 128) == 0) {

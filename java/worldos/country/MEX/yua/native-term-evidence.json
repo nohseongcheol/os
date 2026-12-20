@@ -38,5 +38,203 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "U_kúuchíil_útskinaj_ba_alo_ob",
+      "오류": "Eerror",
+      "파일": "Aarchiboj",
+      "도구": "Nu_ukulo_ob",
+      "취소": "P_ate",
+      "길이": "chowakil",
+      "둘": "kaʼa",
+      "암호": "Koontrasenia",
+      "언어": "T_aanil",
+      "이름": "kʼaabaʼ",
+      "첫째": "yáax",
+      "하나": "hun",
+      "가운데": "chumuk",
+      "거리": "naachil",
+      "단어": "tʼaan",
+      "방향": "jel",
+      "색": "bon",
+      "수": "xook",
+      "시간": "k_iin",
+      "test_낱말": "test_tʼaan",
+      "test_언어": "test_T_aanil",
+      "오른쪽": "nooh",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "chumuk",
+      "plm/56139/yua-000"
+    ],
+    "거리": [
+      "naachil",
+      "plm/28595845/yua-000"
+    ],
+    "길이": [
+      "chowakil",
+      "wikt/length"
+    ],
+    "단어": [
+      "tʼaan",
+      "wikt-native/Yucatec Maya"
+    ],
+    "도구": [
+      "Nu'ukulo'ob",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "kaʼa",
+      "wikt/two"
+    ],
+    "방향": [
+      "jel",
+      "wikt-native/Yucatec Maya"
+    ],
+    "색": [
+      "bon",
+      "plm/28131923/yua-000"
+    ],
+    "수": [
+      "xook",
+      "plm/37301377/yua-000"
+    ],
+    "시간": [
+      "k’iin",
+      "plm/28534963/yua-000"
+    ],
+    "암호": [
+      "Koontrasenia",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "T'aanil",
+      "mw/pagelang-language"
+    ],
+    "오른쪽": [
+      "nooh",
+      "wikt-fr/39873729/0"
+    ],
+    "이름": [
+      "kʼaabaʼ",
+      "wikt/name"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "yáax",
+      "wikt/first"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "hun",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt/length": {
+      "url": "https://en.wiktionary.org/wiki/length#English"
+    },
+    "wikt-native/Yucatec Maya/tʼaan": {
+      "url": "https://en.wiktionary.org/wiki/t%CA%BCaan#Yucatec_Maya",
+      "language": "yua"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Yucatec Maya/jel": {
+      "url": "https://en.wiktionary.org/wiki/jel#Yucatec_Maya",
+      "language": "yua"
+    },
+    "wikt-fr/39873729/0": {
+      "entry": "droite",
+      "role": "오른쪽",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39873729"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_tʼaan",
+      "subject_role": "단어",
+      "attestation": [
+        "tʼaan",
+        "wikt-native/Yucatec Maya"
+      ],
+      "sources": {
+        "wikt-native/Yucatec Maya/tʼaan": {
+          "url": "https://en.wiktionary.org/wiki/t%CA%BCaan#Yucatec_Maya",
+          "language": "yua"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_T_aanil",
+      "subject_role": "언어",
+      "attestation": [
+        "T'aanil",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

@@ -2,18 +2,18 @@
 /** ARM64 kompjuter 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class bord {
     public static native int 표시화소읽기(int 가로, int Vertikali_pożizzjoni);
-    public static native void kiteb_wera_pel(int 가로, int Vertikali_pożizzjoni, int 색);
+    public static native void kiteb_wera_pel(int 가로, int Vertikali_pożizzjoni, int kulur);
     public static native int insegwiment(int 종류, int azzjoni);
     public static native void ttermina_mill_bogħod_kmand(int stat_VALUE);
     public static native void 원격대기(int stat_VALUE);
     public static native void 직렬쓰기(int VALUE);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int millisekonda();
     public static native int CPU_permess_livell();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int Vertikali_pożizzjoni, int 색);
+    public static native void 화면점(int 가로, int Vertikali_pożizzjoni, int kulur);
     public static native void YIELD_CPU();
     public static native int ħalaq_attività(int INDEX);
     public static native int attività_stat(int INDEX);

@@ -3,9 +3,9 @@
 #include <string.h>
 #include <stdio.h>
 
-static int 검사항목수;
-static void 검사(int koşul, int girdi_satırı) {
-    검사항목수++;
+static int denetlenenÖgeSayısı;
+static void Denetimler(int koşul, int girdi_satırı) {
+    denetlenenÖgeSayısı++;
     if (!koşul) {
         puts("POSIX CHECK FAILED");
         char rakam_değer[12]; int süre_değer = 0;
@@ -14,25 +14,25 @@ static void 검사(int koşul, int girdi_satırı) {
         putchar('\n'); _exit(1);
     }
 }
-#define doğrulamak(koşul) 검사((koşul), __LINE__)
+#define doğrulamak(koşul) Denetimler((koşul), __LINE__)
 
-int main(int 인수개수, char **bağımsız_değişken_Liste) {
+int main(int argümanAdedi, char **bağımsız_değişken_Liste) {
     char veri[32]; struct stat Durum_değer;
-    doğrulamak(인수개수 == 2 && strcmp(bağımsız_değişken_Liste[1], "check") == 0 && bağımsız_değişken_Liste[2] == 0);
+    doğrulamak(argümanAdedi == 2 && strcmp(bağımsız_değişken_Liste[1], "check") == 0 && bağımsız_değişken_Liste[2] == 0);
     doğrulamak(sizeof(struct stat) == 48 && sizeof(struct sockaddr_in) == 16);
     doğrulamak(açık_Dosya("absent", salt_okunur_değer) == -1 && hata_numarası == ENOENT);
-    int dosya = açık_Dosya("/posix.txt", R_W | 새파일만들기, 0640);
+    int dosya = açık_Dosya("/posix.txt", R_W | yeniDosyaOluştur, 0640);
     doğrulamak(dosya == 3);
     doğrulamak(yazma_Dosya_veri(dosya, "abcd", 4) == 4);
     doğrulamak(açık_Dosya("posix.txt", O_RDWR | O_CREAT | O_EXCL, 0600) == -1 && errno == EEXIST);
-    doğrulamak(파일상태읽기(dosya, &Durum_değer) == 0 && Durum_değer.st_size == 4 && S_ISREG(Durum_değer.st_mode));
+    doğrulamak(dosyaDurumunuOku(dosya, &Durum_değer) == 0 && Durum_değer.st_size == 4 && S_ISREG(Durum_değer.st_mode));
     doğrulamak((Durum_değer.st_mode & 0777) == 0640 && Durum_değer.st_nlink == 1);
-    doğrulamak(arama_Dosya(dosya, 0, 처음기준) == 0);
+    doğrulamak(arama_Dosya(dosya, 0, Baştan) == 0);
     int kopya_değer = kopya_Dosya_tanımlayıcı(dosya);
     doğrulamak(kopya_değer == 4);
-    doğrulamak(파일자료읽기(kopya_değer, veri, 2) == 2 && memcmp(veri, "ab", 2) == 0);
-    doğrulamak(파일자료읽기(dosya, veri, 2) == 2 && memcmp(veri, "cd", 2) == 0);
-    doğrulamak(파일자료읽기(dosya, veri, 1) == 0);
+    doğrulamak(dosyaVerisiniOku(kopya_değer, veri, 2) == 2 && memcmp(veri, "ab", 2) == 0);
+    doğrulamak(dosyaVerisiniOku(dosya, veri, 2) == 2 && memcmp(veri, "cd", 2) == 0);
+    doğrulamak(dosyaVerisiniOku(dosya, veri, 1) == 0);
     doğrulamak(fcntl(dosya, F_SETFD, FD_CLOEXEC) == 0 && fcntl(dosya, F_GETFD) == 1);
     doğrulamak(fcntl(kopya_değer, F_GETFD) == 0);
     doğrulamak(dup2(dosya, dosya) == dosya && fcntl(dosya, F_GETFD) == 1);
@@ -61,11 +61,11 @@ int main(int 인수개수, char **bağımsız_değişken_Liste) {
     doğrulamak(read(dosya, NULL, 0) == 0 && write(dosya, NULL, 0) == 0);
     doğrulamak(kaldırmak_Dosya_girdi_ad("posix.txt") == 0);
     doğrulamak(fstat(dosya, &Durum_değer) == 0 && Durum_değer.st_nlink == 0 && Durum_değer.st_size == 6);
-    int 새파일 = open("posix.txt", O_RDWR | O_CREAT | O_EXCL, 0600);
-    doğrulamak(새파일 == 5 && fstat(새파일, &Durum_değer) == 0 && Durum_değer.st_size == 0);
+    int yeniDosya = open("posix.txt", O_RDWR | O_CREAT | O_EXCL, 0600);
+    doğrulamak(yeniDosya == 5 && fstat(yeniDosya, &Durum_değer) == 0 && Durum_değer.st_size == 0);
     doğrulamak(read(dosya, veri, 2) == 2 && memcmp(veri, "ab", 2) == 0);
-    doğrulamak(close(dosya) == 0 && close(kopya_değer) == 0 && close(새파일) == 0);
-    doğrulamak(close(새파일) == -1 && errno == EBADF);
+    doğrulamak(close(dosya) == 0 && close(kopya_değer) == 0 && close(yeniDosya) == 0);
+    doğrulamak(close(yeniDosya) == -1 && errno == EBADF);
     doğrulamak(unlink("posix.txt") == 0);
     dosya = open("posix.txt", O_WRONLY | O_CREAT | O_CLOEXEC, 0600);
     doğrulamak(dosya == 3 && fcntl(dosya, F_GETFD) == 1);
@@ -92,22 +92,22 @@ int main(int 인수개수, char **bağımsız_değişken_Liste) {
     doğrulamak(inet_pton(AF_INET, "01.0.0.1", &ADRES) == 0);
     doğrulamak(inet_ntop(AF_INET, &ADRES, ADRES_SMS, 3) == NULL && errno == ENOSPC);
     doğrulamak(ntohs(htons(12345)) == 12345 && ntohl(htonl(0x89abcdef)) == 0x89abcdef);
-    int 보관[8], öğe_BAĞ_DEĞ_SAY = 0; char İsim[] = "slot0";
+    int değeriKoru[8], öğe_BAĞ_DEĞ_SAY = 0; char İsim[] = "slot0";
     for (int Dizin = 0; Dizin < 8; Dizin++) {
         İsim[4] = '0' + Dizin;
-        int 열린파일 = open(İsim, O_RDWR | O_CREAT | O_EXCL, 0600);
-        if (열린파일 < 0) { doğrulamak(errno == ENOSPC); break; }
-        보관[öğe_BAĞ_DEĞ_SAY++] = 열린파일;
+        int açılanDosya = open(İsim, O_RDWR | O_CREAT | O_EXCL, 0600);
+        if (açılanDosya < 0) { doğrulamak(errno == ENOSPC); break; }
+        değeriKoru[öğe_BAĞ_DEĞ_SAY++] = açılanDosya;
     }
     doğrulamak(öğe_BAĞ_DEĞ_SAY > 0 && öğe_BAĞ_DEĞ_SAY < 8);
     doğrulamak(unlink("slot0") == 0);
     doğrulamak(open("held-slot", O_RDWR | O_CREAT, 0600) == -1 && errno == ENOSPC);
-    doğrulamak(close(보관[0]) == 0);
+    doğrulamak(close(değeriKoru[0]) == 0);
     dosya = open("held-slot", O_RDWR | O_CREAT | O_EXCL, 0600);
     doğrulamak(dosya >= 0 && close(dosya) == 0 && unlink("held-slot") == 0);
     for (int Dizin = 1; Dizin < öğe_BAĞ_DEĞ_SAY; Dizin++) {
         İsim[4] = '0' + Dizin;
-        doğrulamak(close(보관[Dizin]) == 0 && unlink(İsim) == 0);
+        doğrulamak(close(değeriKoru[Dizin]) == 0 && unlink(İsim) == 0);
     }
     doğrulamak(fsync(-1) == -1 && errno == EBADF);
     doğrulamak(fsync(1) == -1 && errno == EINVAL);

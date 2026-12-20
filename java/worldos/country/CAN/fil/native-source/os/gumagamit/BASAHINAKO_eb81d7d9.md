@@ -81,7 +81,7 @@ python3 compiler/컴파일러.py --target user --entry 인사.run \
 
 ## gumagamit 네트워크 API
 
-선언은 `declaration/gumagamit.java`에 있다. `i_email_data`/`자료받기`의 `int[]` item_elemento 한 개는 byte_VALUE 하나(0~255)를 나타낸다. 한 데이터그램의 최대 data 길이는 1,024바이트다.
+선언은 `declaration/gumagamit.java`에 있다. `i_email_data`/`자료받기`의 `int[]` item_elemento 한 개는 byte_VALUE isá(0~255)를 나타낸다. 한 데이터그램의 최대 data 길이는 1,024바이트다.
 
 ```java
 int hawakán_VALUE = gumagamit.buksan_Network(0); // 0: 임시 lokal_lawak UDP port_VALUE 자동 seleksyon_VALUE
@@ -131,7 +131,7 @@ shell run → JKAP에서 ELF patunayan·적재 → ring 3 gumagamit app_f5044b9b
 | 2 / 3 | 인수 item_COUNT / 인수 string_VALUE email |
 | 10 | UDP buksan |
 | 11 | UDP i_email(hawakán_VALUE, IP, patutunguhan_VALUE port_VALUE, ARRAY_VALUE email, haba_VALUE) |
-| 12 | UDP 받기(hawakán_VALUE, ARRAY_VALUE email, 제한 밀리초) |
+| 12 | UDP 받기(hawakán_VALUE, ARRAY_VALUE email, 제한 milisegundo) |
 | 13 | UDP isara |
 | 14 | lokal_lawak IP email |
 | 15 / 16 | 마지막 peer_VALUE IP / UDP port_VALUE |

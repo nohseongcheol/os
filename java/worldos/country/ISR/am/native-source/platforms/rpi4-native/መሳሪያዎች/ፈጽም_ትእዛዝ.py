@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(ጽሁፍ):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', ጽሁፍ):
         raise argparse.ArgumentTypeError('ጥራት_እሴት ቅርጸት_እሴት: 1920x1080')
-    너비, 높이 = map(int, ጽሁፍ.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('ድገፍ_እሴት ቅንጥብ: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    ስፋት, ቁመት = map(int, ጽሁፍ.split('x'))
+    if not (640 <= ስፋት <= 1920 and 480 <= ቁመት <= 1080):
+        raise argparse.ArgumentTypeError('ድገፍ_እሴት ቅንጥብ: ስፋት 640~1920, ቁመት 480~1080')
+    return ስፋት, ቁመት
 
 
 def ትእዛዝ(ጥራት_እሴት=(640, 480)):
@@ -61,17 +61,17 @@ def ትእዛዝ(ጥራት_እሴት=(640, 480)):
     지원목록 = subprocess.check_output(ልጣፍ_እሴት + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = 해상도읽기('{}x{}'.format(*ጥራት_እሴት))
+    ስፋት, ቁመት = 해상도읽기('{}x{}'.format(*ጥራት_እሴት))
     return ልጣፍ_እሴት + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
-                   '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
+                   '-global', 'bcm2835-fb.xres=' + str(ስፋት),
+                   '-global', 'bcm2835-fb.yres=' + str(ቁመት), '-kernel',
                    str(አሳይ_ስር / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
 
 def ማስኬጃ():
     አግልሎ_ማስቀመጥ = argparse.ArgumentParser(description='자체 Java Pi4 ዓንኳር_እሴት. 직렬 셸은 Ctrl+A X, --desktop은 Ctrl+C로 ውጣ_ፕሮግራም.')
     አግልሎ_ማስቀመጥ.add_argument('--display', default='none', help='none 또는 gtk/sdl (አዘጋጅ_b78e430d ድገፍ_እሴት 필요)')
-    አግልሎ_ማስቀመጥ.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 화면 መጠን. 예: 1920x1080; ነባሪ_እሴት 640x480')
+    አግልሎ_ማስቀመጥ.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 እስክሪን መጠን. 예: 1920x1080; ነባሪ_እሴት 640x480')
     አግልሎ_ማስቀመጥ.add_argument('--vnc', help='예: 127.0.0.1:2 → VNC 포트 5902. ቁልፍ_እሴት 입력은 UART 터미널에서 합니다.')
     አግልሎ_ማስቀመጥ.add_argument('--desktop', action='store_true', help='VNC 키보드/한글 입력을 UART로 연결하고 GUI 터미널을 엽니다.')
     አግልሎ_ማስቀመጥ.add_argument('--port', type=int, default=5902, help='--desktop의 localhost VNC 포트')
@@ -84,7 +84,7 @@ def ማስኬጃ():
     አግልሎ_ማስቀመጥ.add_argument('--pip', action='store_true', help='PyPI ምንጭ_ዛፍ ቀርቅብ 중계 ማስኬጃ (--network 필요, MicroPython 호환 소스만)')
     አግልሎ_ማስቀመጥ.add_argument('--pip-port', type=int, default=8027, help='ቀርቅብ 중계의 localhost TCP 포트')
     አግልሎ_ማስቀመጥ.add_argument('--pip-cache', type=Path, default=አሳይ_ስር/'build/pip-cache')
-    አግልሎ_ማስቀመጥ.add_argument('--pip-offline', action='store_true', help='이미 받은 배포 파일만 제공')
+    አግልሎ_ማስቀመጥ.add_argument('--pip-offline', action='store_true', help='이미 받은 ስርጭት 파일만 제공')
     ነጋሪ_እሴት_ድርድር = አግልሎ_ማስቀመጥ.parse_args()
     if ነጋሪ_እሴት_ድርድር.remote:
         ነጋሪ_እሴት_ድርድር.network=True

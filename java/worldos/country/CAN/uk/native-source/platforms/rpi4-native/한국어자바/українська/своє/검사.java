@@ -4,7 +4,7 @@ package українська.своє;
 /** 검사(檢査): Виконати_команда 예제와 시험에서 기대한 조건을 확인한다. */
 public final class 검사 {
     private 검사() {}
-    public static void 참인지(boolean умова, String 까닭) {
-        if (!умова) throw new недійсний_аргумент_виняток(까닭);
+    public static void 참인지(boolean умова, String причина) {
+        if (!умова) throw new недійсний_аргумент_виняток(причина);
     }
 }

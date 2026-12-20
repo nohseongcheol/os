@@ -14,13 +14,13 @@ class Ехо_Сървъри:
             def handle(자신):
                 자신.request.settimeout(5);данни=bytearray()
                 while b'\n' not in данни and len(данни)<=512:
-                    조각=자신.request.recv(512)
-                    if not 조각:return
-                    данни.extend(조각)
+                    отломък=자신.request.recv(512)
+                    if not отломък:return
+                    данни.extend(отломък)
                 수신됨.append(('tcp',bytes(данни)));자신.request.sendall(данни)
         class дейтаграма_манипулатор_искане(socketserver.BaseRequestHandler):
             def handle(자신):
-                данни,소켓=자신.request;수신됨.append(('udp',данни));소켓.sendto(данни,자신.client_address)
+                данни,сокет=자신.request;수신됨.append(('udp',данни));сокет.sendto(данни,자신.client_address)
         자신.връзка_контрол=socketserver.ThreadingTCPServer(('127.0.0.1',연결접속번호),манипулатор_връзка_искане)
         try:자신.дейтаграма_контрол=socketserver.ThreadingUDPServer(('127.0.0.1',전문접속번호),дейтаграма_манипулатор_искане)
         except Exception:자신.връзка_контрол.server_close();raise

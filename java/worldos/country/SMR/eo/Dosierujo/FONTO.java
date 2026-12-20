@@ -9,15 +9,15 @@ public class FONTO {
         Files.writeString(Dosiero, "Hello from WorldOS!\n");
         System.out.print(Files.readString(Dosiero));
         SwingUtilities.invokeLater(() -> {
-            JFrame window = new JFrame("WorldOS · OpenJDK · Swing");
-            JButton button = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
-            button.setFont(new Font("Dialog", Font.PLAIN, 24));
-            button.addActionListener(event -> JOptionPane.showMessageDialog(window, "Swing is running inside Linux."));
-            window.add(button);
-            window.setSize(720, 200);
-            window.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-            window.setLocationRelativeTo(null);
-            window.setVisible(true);
+            JFrame fenestro = new JFrame("WorldOS · OpenJDK · Swing");
+            JButton butono = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
+            butono.setFont(new Font("Dialog", Font.PLAIN, 24));
+            butono.addActionListener(evento -> JOptionPane.showMessageDialog(fenestro, "Swing is running inside Linux."));
+            fenestro.add(butono);
+            fenestro.setSize(720, 200);
+            fenestro.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+            fenestro.setLocationRelativeTo(null);
+            fenestro.setVisible(true);
         });
     }
 }

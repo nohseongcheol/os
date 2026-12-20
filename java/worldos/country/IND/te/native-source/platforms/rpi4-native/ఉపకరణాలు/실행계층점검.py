@@ -25,15 +25,15 @@ def నడుపుము():
           'network_scope': 'QEMU guest <-> independent host TCP/UDP peers; not a public Internet or remote LAN test'}
     మూలం_ఫైల్_లు = {
         'అనుమతి_తనిఖీ': '''public class అనుమతి_తనిఖీ {
- public static void main(String[] 인수) {
+ public static void main(String[] వాదనలు) {
   System.out.println("EL0_PROBE_READY");
   int 수 = 0; while (true) { 수++; }
  }
 }''',
         'నెట్_వర్క్_తనిఖీ': '''import java.net.*;
 public class నెట్_వర్క్_తనిఖీ {
- public static void main(String[] 인수) throws Exception {
-  Socket కనెక్టుచేయి = new Socket("10.0.2.2", Integer.parseInt(인수[0]));
+ public static void main(String[] వాదనలు) throws Exception {
+  Socket కనెక్టుచేయి = new Socket("10.0.2.2", Integer.parseInt(వాదనలు[0]));
   కనెక్టుచేయి.setSoTimeout(3000);
   byte[] పాఠ్యము = "TCP 한글\\n".getBytes("UTF-8");
   కనెక్టుచేయి.getOutputStream().write(పాఠ్యము);
@@ -42,7 +42,7 @@ public class నెట్_వర్క్_తనిఖీ {
   కనెక్టుచేయి.close();
   DatagramSocket 종단 = new DatagramSocket(); 종단.setSoTimeout(3000);
   పాఠ్యము = "UDP 한글".getBytes("UTF-8");
-  종단.send(new DatagramPacket(పాఠ్యము, పాఠ్యము.length, InetAddress.getByName("10.0.2.2"), Integer.parseInt(인수[1])));
+  종단.send(new DatagramPacket(పాఠ్యము, పాఠ్యము.length, InetAddress.getByName("10.0.2.2"), Integer.parseInt(వాదనలు[1])));
   byte[] ప్రత్యుత్తరం_ఇవ్వు = new byte[64]; DatagramPacket 전문 = new DatagramPacket(ప్రత్యుత్తరం_ఇవ్వు, ప్రత్యుత్తరం_ఇవ్వు.length);
   종단.receive(전문);
   if (전문.getLength() != పాఠ్యము.length) throw new RuntimeException("UDP length");
@@ -53,7 +53,7 @@ public class నెట్_వర్క్_తనిఖీ {
 }''',
         '수신점검': '''import java.net.*;
 public class 수신점검 {
- public static void main(String[] 인수) throws Exception {
+ public static void main(String[] వాదనలు) throws Exception {
   ServerSocket సర్వర్_మూల్యం = new ServerSocket(9300); సర్వర్_మూల్యం.setSoTimeout(5000);
   DatagramSocket 종단 = new DatagramSocket(9301); 종단.setSoTimeout(5000);
   System.out.println("INBOUND_READY");
@@ -111,10 +111,10 @@ public class 수신점검 {
                 నియంత్రణ_మూల్యం.connect(str(నియంత్రణ_పథం))
                 ధార_మూల్యం = నియంత్రణ_మూల్యం.makefile('rwb')
                 json.loads(ధార_మూల్యం.readline())
-                def 요청(సూచన_మూల్యం, 인수=None):
+                def 요청(సూచన_మూల్యం, వాదనలు=None):
                     డేటా = {'execute': సూచన_మూల్యం}
-                    if 인수 is not None:
-                        డేటా['arguments'] = 인수
+                    if వాదనలు is not None:
+                        డేటా['arguments'] = వాదనలు
                     ధార_మూల్యం.write((json.dumps(డేటా) + '\n').encode())
                     ధార_మూల్యం.flush()
                     while True:
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(లాగ్_వరుస)
                 పంపు('java 창예제\n'.encode())
-                받기('GUI 예제 సిద్ధం_చేయు: 창예제\r\n'.encode(), 처음)
+                받기('GUI ఉదాహరణము సిద్ధం_చేయు: 창예제\r\n'.encode(), 처음)
                 처음 = len(లాగ్_వరుస)
                 పంపు(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

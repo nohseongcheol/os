@@ -34,7 +34,7 @@ static int 서술자(unsigned መለያ_እሴት_5b7b8b77,int*ልኬት){
 }
 static void 속성들(void){unsigned 개수=절반값();for(unsigned 순번=0;순번<개수&&!የመረጃ_ቴክኖሎጂ_ልክ_ያልኾነ;순번++){절반값();unsigned መጠን=가득참();가져오기(መጠን);}}
 static int 해석하기(void){
-    if(가득참()!=0xcafebabe)return -1;unsigned ለአካለ_መጠን_ያልደረሰ_ስሪት=절반값(),판번호=절반값();if(ለአካለ_መጠን_ያልደረሰ_ስሪት||판번호<45||판번호>52)return -1;
+    if(가득참()!=0xcafebabe)return -1;unsigned ለአካለ_መጠን_ያልደረሰ_ስሪት=절반값(),ዝርያ=절반값();if(ለአካለ_መጠን_ያልደረሰ_ስሪት||ዝርያ<45||ዝርያ>52)return -1;
     상수모음=절반값();if(상수모음<1||상수모음>512)return -1;
     for(unsigned 순번=1;순번<상수모음&&!የመረጃ_ቴክኖሎጂ_ልክ_ያልኾነ;순번++){
         መደቦች_ዝርዝር[순번]=ባይት_ውሂብ();switch(መደቦች_ዝርዝር[순번]){
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*ስም){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",ምዝግብ_ቦታ);
     return የመረጃ_ቴክኖሎጂ_ልክ_ያልኾነ?0:ጽሁፍ;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

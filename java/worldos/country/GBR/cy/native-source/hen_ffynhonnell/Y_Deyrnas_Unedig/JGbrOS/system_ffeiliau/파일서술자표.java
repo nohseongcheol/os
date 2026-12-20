@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int symud_safle(int INDEX, int 거리, int prosiect_gwraidd) {
+    public int symud_safle(int INDEX, int ffordd, int prosiect_gwraidd) {
         서술자 cofnod_VALUE = 서술자들.get(Integer.valueOf(INDEX));
         if (cofnod_VALUE == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = Cefndir_VALUE + 거리;
+        int 새위치 = Cefndir_VALUE + ffordd;
         if (새위치 < 0) {
             return -22;
         }

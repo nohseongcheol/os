@@ -2,7 +2,7 @@
 
 대상은 `platforms/rpi4-native`의 자체 Java kernel_VALUE, utent JVM, C kompjuter AQBAD,
 TCP/UDP·FTP, C 번역기 이식부, MicroPython 이식부, bena_sistema·eżegwixxa_kmand·시험 도구다.
-`golang/worldos/나라/KOR/sors`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
+`golang/worldos/pajjiż/KOR/sors`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
 x86 Java 커널과 공용 x86·ARM64 미리 번역기의 자체 선언도 명명 검사에 포함한다.
 Linux 실행판의 host Għodod, OpenJDK 보조 Għodod 및 외부 배포 sors_siġra 전체를
 한국어로 다시 작성했다는 뜻은 아니다.
@@ -16,12 +16,12 @@ Linux 실행판의 host Għodod, OpenJDK 보조 Għodod 및 외부 배포 sors_s
   순번·임시 산술값처럼 여러 역할에 재사용되는 변수는 `순번`, `첫째값`, `SECOND_VALUE`으로 구별한다.
 - 이름이 같아도 외부 구조체의 필드와 자체 변수는 별도로 분석한다.
 
-`Kanal_entrata(通路)`는 이동이나 교류가 이루어지는 길이라는 기존 의미를 통신 연결에
+`Kanal_entrata(通路)`는 이동이나 교류가 이루어지는 길이라는 기존 의미를 komunikazzjoni 연결에
 적용했다. `port_VALUE(窓口)`의 주고받는 접점이라는 의미를 연결을 받는 곳에 적용했다.
 이는 국립국어원 한국어기초사전의 [Kanal_entrata](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=49310),
 [port_VALUE](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=24898)의 뜻에 근거한다.
 
-`전문(電文)`은 전보에 담는 글이라는 기존 통신 어휘에서 가져와, UDP 자료의
+`전문(電文)`은 전보에 담는 글이라는 기존 komunikazzjoni 어휘에서 가져와, UDP 자료의
 경계가 보존된다는 특징을 드러내는 데 쓴다. 근거는
 [한국어기초사전 전문](https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=74335)이다.
 `Stream_VALUE`, `fil_VALUE`, `쌓임`은 우리말의 움직임·이어짐·쌓이는 모양을 빌린 표현이다.
@@ -33,7 +33,7 @@ Linux 실행판의 host Għodod, OpenJDK 보조 Għodod 및 외부 배포 sors_s
 |---|---|---|
 | TCP Socket | konnessjoni | 상대와 연결되어 ordni_VALUE 있는 바이트를 주고받음 |
 | ServerSocket | 수신창구 | 새 연결이 들어오는 접점 |
-| DatagramSocket | 전문통로 | 각 자료의 경계를 보존하는 통신 |
+| DatagramSocket | 전문통로 | 각 자료의 경계를 보존하는 komunikazzjoni |
 | InputStream / OutputStream | 입력흐름 / 출력흐름 | 들어오고 나가는 바이트의 ordni_VALUE |
 | heap / stack | 동적기억공간 / Munzell_Ħażna | alloka_Ħażna 방식과 쌓고 꺼내는 구조 |
 | thread / keyboard | 작업가닥 / tastiera | 이어지는 실행과 글쇠의 ARRAY_VALUE |
@@ -44,7 +44,7 @@ Linux 실행판의 host Għodod, OpenJDK 보조 Għodod 및 외부 배포 sors_s
 | 구현 | Malti mogħdija |
 |---|---|
 | kernel_VALUE·shell·fajl saff_VALUE | `sors/*.java` |
-| utent JVM | `utent/자바/자바가상기계.java` |
+| utent JVM | `utent/Java/자바가상기계.java` |
 | ARM64 kompjuter AQBAD | `kompjuter/*.c`, `부팅/` |
 | TCP·UDP·FTP | `netwerk_Munzell/netwerk_Munzell.c`, `netwerk_Munzell/fajl_trasferiment.c` |
 | C 번역기 이식 | `시언어번역기/` |
@@ -68,7 +68,7 @@ mogħdija 이동은 fajl 대응표를 함께 본다. 기존 `tools/*.py`는 Malt
 표준 javac는 string_VALUE 리터럴에 `java.lang.String`, string_VALUE 결합에 `StringBuilder`
 같은 이름을 생성한다. 이들은 Malti 소스에서도 바이트코드에 남을 수 있다.
 기존 표준 class를 실행하는 JVM의 대응 string_VALUE, 아직 표준 라이브러리를 쓰는
-통신·fajl 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
+komunikazzjoni·fajl 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
 서술자·재정의·native 연결이 달라져 호환성이 깨진다.
 
 C 표준 FUNCTION_VALUE·numru_sħiħ_TYPE·POSIX ABI, CPU i_rreġistra_VALUE isem, 어셈블리 kmand, 링커 절 isem,
@@ -95,7 +95,7 @@ python3 Għodod/eżegwixxa_kmand.py --desktop --network
 `Għodod/*이름반영.py`는 bidel_VALUE 전 sors_siġra·분석표를 필요로 하는 일회성 이행 도구다.
 이미 변경된 소스에 다시 적용하여 대응표를 덮어쓰지 않는다.
 
-## C 통신 구조체와 Python żball
+## C komunikazzjoni 구조체와 Python żball
 
 C 통신에서 `갈래`는 ADDRESS 체계를 구분하고 `접속번호`는 port, `ADDRESS_VALUE`은
 IPv4 주소의 32비트 값을 나타낸다. `전문전송규약`은 앞서 설명한 전문(電文)과
@@ -113,7 +113,7 @@ Malti 구조체는 `#define` 치환이나 qasam_VALUE 별칭이 아닌 별개 �
 표준 구조체와 같은 16바이트 배치를 선언하며 kernel_VALUE SVC에서 byte_VALUE 복사로
 검사한다. `통신종단점만들기`·`자료전문보내기`와 fajl 함수는 statiku_VALUE 라이브러리에
 attwali_data Malti 이름의 FUNCTION_VALUE 심볼을 갖는다. 기존 pk_* 심볼도 유지한다.
-이전 코드에서 Malti 통신 함수에 pk_sockaddr*를 전달했다면 Malti 구조체로
+이전 코드에서 Malti komunikazzjoni 함수에 pk_sockaddr*를 전달했다면 Malti 구조체로
 옮기거나, 표준 구조체와 pk_* 함수의 짝을 유지한다.
 
 Python의 `sistema_żball`는 OSError의 Malti 하위 클래스이며 연결부에서
@@ -138,7 +138,7 @@ ASCII 파일명과 Python의 영어 선언 위치를 기록한다.
 기존 호환 진입점에는 영어 이름이 남아 있다. 따라서 전체 저장소가
 예약어 외 100% 한국어라고 판정하지 않는다.
 `Għodod/명명검사.py --시언어`는 attiv ARM64 소스의 선언, C 의미 분석,
-x86 Java 커널과 공용 번역기의 자체 선언, Java 예제 전체 identifikatur_VALUE,
+x86 Java 커널과 공용 번역기의 자체 선언, Java eżempju 전체 identifikatur_VALUE,
 ARM64 Python 예제와 직접 GUI/가닥에 표준 래퍼가 없는지를 별도로 검사한다.
 
 ## 현재 기능을 기준으로 보완한 isem
@@ -164,7 +164,7 @@ fajl 이름은 주된 기능을 나타내고, FUNCTION_VALUE 이름은 행동을
 추가로 보존한 C·POSIX/lwIP/libassh 이름의 이유는
 [규격이름근거.json](규격이름근거.json)에 기록한다.
 `시언어번역기/번역기.c`는 TinyCC 외부 원문을 포함하는 AQBAD 파일로 자체 선언이 없어서
-C 자체 선언 분석에서는 제외한다. attwali_data kernel_VALUE 빌드에서는 계속 컴파일한다.
+C 자체 선언 분석에서는 제외한다. attwali_data kernel_VALUE 빌드에서는 Kompli 컴파일한다.
 
 ### 말의 뿌리와 새로운 복합 isem
 

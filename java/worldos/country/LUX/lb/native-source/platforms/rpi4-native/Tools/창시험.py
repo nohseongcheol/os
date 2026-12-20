@@ -34,7 +34,7 @@ def Laf():
             기다리기(b'jkoros-native> ',0)
             Shell('terminal');Handle_Evenement(.3)
             Shell('mkdir first; cd first; export NAME=one')
-            mailen('vi 첫째.py\n'.encode(),b'NORMAL')
+            mailen('vi éischt.py\n'.encode(),b'NORMAL')
             mailen('i값 = 21\nprint(VALUE * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             bëennegen_OFFSET=time.monotonic()+3
@@ -42,22 +42,22 @@ def Laf():
             mailen(Ofkierzung_VALUE(1),b'TERMINAL FOCUS 2');Handle_Evenement(.2)
             assert b'/\r\n' in Shell('pwd')
             Shell('export NAME=two')
-            mailen('vi 둘째.txt\n'.encode(),b'NORMAL')
+            mailen('vi zweet.txt\n'.encode(),b'NORMAL')
             mailen('i두 번째 Fënster\n'.encode(),b'INSERT')
             mailen(klicken_Tast(180,12),b'TERMINAL FOCUS 1');Handle_Evenement(.2)
             Befeel_MODE();mailen(b':wq\r')
             assert b'one:/first' in Shell('echo "$NAME:$PWD"')
-            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in Shell('cat 첫째.py')
-            Mooss=Shell('python 첫째.py');assert b'42\r\n' in Mooss,Mooss
+            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in Shell('cat éischt.py')
+            Mooss=Shell('python éischt.py');assert b'42\r\n' in Mooss,Mooss
             # Close the first shell with its actual title-bar X; second editor resumes.
             mailen(klicken_Tast(560,63),b'TERMINAL FOCUS 2');Handle_Evenement(.2)
             Befeel_MODE();mailen(b':wq\r')
             assert b'two:/' in Shell('echo "$NAME:$PWD"')
-            assert '두 번째 Fënster'.encode() in Shell('cat 둘째.txt')
+            assert '두 번째 Fënster'.encode() in Shell('cat zweet.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            mailen('vi 둘째.txt\n'.encode(),b'NORMAL');mailen(b'xu',b'NORMAL')
+            mailen('vi zweet.txt\n'.encode(),b'NORMAL');mailen(b'xu',b'NORMAL')
             mailen(b'iX',b'INSERT');Befeel_MODE();mailen(b':q\r',b'Unsaved')
-            mailen(b':q!\r');assert '두 번째 Fënster'.encode() in Shell('cat 둘째.txt')
+            mailen(b':q!\r');assert '두 번째 Fënster'.encode() in Shell('cat zweet.txt')
             mailen(Ofkierzung_VALUE(1),b'TERMINAL FOCUS 1');Handle_Evenement(.2)
             mailen(Ofkierzung_VALUE(1),b'TERMINAL FOCUS 3');Handle_Evenement(.2)
             mailen(Ofkierzung_VALUE(1),b'TERMINAL FOCUS 4');Handle_Evenement(.2)

@@ -14,7 +14,7 @@ class test_natywny(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.Katalog_WARTOŚĆ = Path(self.임시.name)
 
-    def kompilować_źródło(self, plik_źródłowy, dołączać_wpis=None, 성공=True, wartość_docelowa='linux', 내보냄=None):
+    def kompilować_źródło(self, plik_źródłowy, dołączać_wpis=None, powodzenie=True, wartość_docelowa='linux', 내보냄=None):
         ścieżka_Lista = []
         for Nazwa, treść_WARTOŚĆ_cb0f2404 in dict({'testy': plik_źródłowy}, **(dołączać_wpis or {})).items():
             ścieżka_2 = self.Katalog_WARTOŚĆ / (Nazwa + '.java')
@@ -24,7 +24,7 @@ class test_natywny(unittest.TestCase):
         if 내보냄 is not None: polecenie += ['--export', 내보냄]
         WYNIK = subprocess.run(polecenie + ścieżka_Lista,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if powodzenie:
             self.assertEqual(WYNIK.returncode, 0, WYNIK.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(WYNIK.returncode, 0)
@@ -42,7 +42,7 @@ class test_natywny(unittest.TestCase):
                        [str(ścieżka_2) for ścieżka_2 in self.Katalog_WARTOŚĆ.glob('*.java')], check=True, timeout=30)
         기대 = subprocess.run(['java', '-cp', str(self.Katalog_WARTOŚĆ), 'host'], timeout=5).returncode
         rzeczywisty_dane = self.wykonanie_KR()
-        self.assertGreaterEqual(rzeczywisty_dane, 0, '신호로 종료됨 (샌드박스의 32비트 syscall 제한 여부 확인)')
+        self.assertGreaterEqual(rzeczywisty_dane, 0, '신호로 종료됨 (샌드박스의 32비트 syscall Ograniczenie 여부 확인)')
         self.assertEqual(rzeczywisty_dane, 기대)
 
     def test_정수연산과이동(self):
@@ -131,9 +131,9 @@ class test_natywny(unittest.TestCase):
 
     def test_wide지역변수(self):
         deklaracja = '\n'.join('int WARTOŚĆ{} = {};'.format(INDEKS, INDEKS) for INDEKS in range(270))
-        덧셈 = '+'.join('WARTOŚĆ{}'.format(INDEKS) for INDEKS in range(270))
+        dodawanie = '+'.join('WARTOŚĆ{}'.format(INDEKS) for INDEKS in range(270))
         self.자바대조('public class testy { public static int Uruchom_2() {' + deklaracja +
-                    'WARTOŚĆ_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'WARTOŚĆ269 += 300; return (' + dodawanie + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class test_natywny(unittest.TestCase):
         ]
         for treść_WARTOŚĆ in 경우들:
             with self.subTest(treść_WARTOŚĆ=treść_WARTOŚĆ):
-                self.kompilować_źródło('public class testy { ' + treść_WARTOŚĆ + ' }', 성공=False)
+                self.kompilować_źródło('public class testy { ' + treść_WARTOŚĆ + ' }', powodzenie=False)
 
     def test_실패시기존출력보존(self):
         pozycja_wyjścia = self.Katalog_WARTOŚĆ / 'native'
         pozycja_wyjścia.write_bytes(b'original-output')
-        self.kompilować_źródło('public class testy { public static int Uruchom_2() { return missing; } }', 성공=False)
+        self.kompilować_źródło('public class testy { public static int Uruchom_2() { return missing; } }', powodzenie=False)
         self.assertEqual(pozycja_wyjścia.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class test_natywny(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.Katalog_WARTOŚĆ / 'native')]))
         # przestrzeń_użytkownika ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.kompilować_źródło('public class testy { public static int Uruchom_2() { return urządzenie_WARTOŚĆ.포트읽기(1); } }',
-                    {'urządzenie_WARTOŚĆ': 'public class urządzenie_WARTOŚĆ { public static native int 포트읽기(int WARTOŚĆ); }'}, 성공=False, wartość_docelowa='user')
+                    {'urządzenie_WARTOŚĆ': 'public class urządzenie_WARTOŚĆ { public static native int 포트읽기(int WARTOŚĆ); }'}, powodzenie=False, wartość_docelowa='user')
 
     def test_eksportować_walidacja(self):
         plik_źródłowy = 'public class testy { public static int Uruchom_2() { return 0; } static int 호출(int WARTOŚĆ) { return WARTOŚĆ; } }'
         self.kompilować_źródło(plik_źródłowy, wartość_docelowa='kernel', 내보냄='kernel_dispatch=testy.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.Katalog_WARTOŚĆ / 'native')]))
-        self.kompilować_źródło(plik_źródłowy, 성공=False, 내보냄='bad;name=testy.호출')
-        self.kompilować_źródło(plik_źródłowy, 성공=False, 내보냄='missing=testy.없음')
+        self.kompilować_źródło(plik_źródłowy, powodzenie=False, 내보냄='bad;name=testy.호출')
+        self.kompilować_źródło(plik_źródłowy, powodzenie=False, 내보냄='missing=testy.없음')
 
 
 if __name__ == '__main__':

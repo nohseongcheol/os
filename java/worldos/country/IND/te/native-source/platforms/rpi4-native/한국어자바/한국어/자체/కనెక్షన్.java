@@ -11,7 +11,7 @@ public final class కనెక్షన్ {
         } catch (java.io.IOException దోషం) { throw 예외변환.మూ_ఫ(దోషం); }
         catch (RuntimeException దోషం) { throw 예외변환.అమలు_చేయి_ఆదేశం(దోషం); }
     }
-    public 입력흐름 입력() throws మూ_ఫ_మినహాయింపు {
+    public 입력흐름 ఎగుబడి() throws మూ_ఫ_మినహాయింపు {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException దోషం) { throw 예외변환.మూ_ఫ(దోషం); }
         catch (RuntimeException దోషం) { throw 예외변환.అమలు_చేయి_ఆదేశం(దోషం); }
@@ -21,15 +21,15 @@ public final class కనెక్షన్ {
         } catch (java.io.IOException దోషం) { throw 예외변환.మూ_ఫ(దోషం); }
         catch (RuntimeException దోషం) { throw 예외변환.అమలు_చేయి_ఆదేశం(దోషం); }
     }
-    public void 대기시간(int 밀리초) throws మూ_ఫ_మినహాయింపు {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void 대기시간(int మిల్లీసెకను) throws మూ_ఫ_మినహాయింపు {
+        try { 표준연결.setSoTimeout(మిల్లీసెకను);
         } catch (java.io.IOException దోషం) { throw 예외변환.మూ_ఫ(దోషం); }
         catch (RuntimeException దోషం) { throw 예외변환.అమలు_చేయి_ఆదేశం(దోషం); }
     }
     public int పోర్ట్_సంఖ్య() { return 표준연결.getPort(); }
     public int స్థానిక_పోర్ట్_సంఖ్య() { return 표준연결.getLocalPort(); }
     public boolean 닫힘() { return 표준연결.isClosed(); }
-    public boolean 연결됨() { return 표준연결.isConnected(); }
+    public boolean అనుసంధానమైంది() { return 표준연결.isConnected(); }
     public void మూసివేయి() throws మూ_ఫ_మినహాయింపు {
         try { 표준연결.close();
         } catch (java.io.IOException దోషం) { throw 예외변환.మూ_ఫ(దోషం); }

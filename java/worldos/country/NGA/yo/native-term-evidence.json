@@ -51,5 +51,354 @@
     "etymology_review": "pending",
     "whole_roles": 1131,
     "pending_roles": 2514
+  },
+  "residual_names": {
+    "global_roles": {
+      "둘": "èjì",
+      "둘째": "kéjì",
+      "색": "ní_àwọ̀",
+      "설명": "Ìjúwe",
+      "셋째": "ẹkẹta",
+      "오른쪽": "ɔ̀tṹ",
+      "왼쪽": "òsì",
+      "첫째": "àkọ́kọ́",
+      "초": "ìṣ_àáy",
+      "판번호": "Àtẹ̀jáde",
+      "하나": "ọ̀kan",
+      "까닭": "okunfa",
+      "나누기": "aami_gige_nla",
+      "나라": "ilu",
+      "넷째": "ẹkẹrin",
+      "다섯째": "èkarùn",
+      "더하기": "aami_àròpọ̀_nla",
+      "방향": "ọna",
+      "빼기": "aami_ayọkuro_nla",
+      "시간": "ìgbà",
+      "접두": "afomọ_ibẹrẹ",
+      "종류": "ẹka",
+      "test_낱말": "test_ó̩ró̩gbólóhùn_kan",
+      "test_언어": "test_èdè",
+      "계속": "Tẹ̀_síwájú",
+      "뒤로": "Ẹ̀yìn",
+      "성공": "Àṣeyọrí",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "계속": [
+      "Tẹ̀ síwájú",
+      "commonvoice/yo/pages/contribute/common.ftl#continue"
+    ],
+    "까닭": [
+      "okunfa",
+      "wikt-native/Yoruba"
+    ],
+    "나누기": [
+      "aami gige nla",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "ilu",
+      "wikt-native/Yoruba"
+    ],
+    "넷째": [
+      "ẹkẹrin",
+      "number-tables/yoruba.htm"
+    ],
+    "다섯째": [
+      "èkarùn",
+      "number-tables/yoruba.htm"
+    ],
+    "더하기": [
+      "aami àròpọ̀ nla",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "Àwọn irinṣẹ́",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "èjì",
+      "wikt/two"
+    ],
+    "둘째": [
+      "kéjì",
+      "wikt/second"
+    ],
+    "뒤로": [
+      "Ẹ̀yìn",
+      "commonvoice/yo/pages/demo.ftl#card-button-back"
+    ],
+    "방향": [
+      "ọna",
+      "wikt-native/Yoruba"
+    ],
+    "빼기": [
+      "aami ayọkuro nla",
+      "cldr/annotation-➖"
+    ],
+    "색": [
+      "ní àwọ̀",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Ìjúwe",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "Àṣeyọrí",
+      "commonvoice/yo/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "ẹkẹta",
+      "wikt/third"
+    ],
+    "시간": [
+      "ìgbà",
+      "plm/28502418/yor-000"
+    ],
+    "연결": [
+      "Darapọ̀",
+      "ui/nautilus/bfdc4be015b68425"
+    ],
+    "열기": [
+      "Ṣi",
+      "ui/nautilus/762bb841546f6657"
+    ],
+    "오른쪽": [
+      "ɔ̀tṹ",
+      "panlex/207/yor-000/199"
+    ],
+    "왼쪽": [
+      "òsì",
+      "panlex/207/yor-000/200"
+    ],
+    "이름": [
+      "Orúkọ",
+      "wd/Q82799"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "afomọ ibẹrẹ",
+      "wikt-native/Yoruba"
+    ],
+    "종류": [
+      "ẹka",
+      "wikt-native/Yoruba"
+    ],
+    "중지": [
+      "Dúró",
+      "ui/nautilus/4efdc7308a32ade8"
+    ],
+    "첫째": [
+      "àkọ́kọ́",
+      "wikt/first"
+    ],
+    "초": [
+      "ìṣ àáy",
+      "cldr/duration-second"
+    ],
+    "크기": [
+      "Ìwọ̀n",
+      "ui/nautilus/00d9ea57eea249ec"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Àtẹ̀jáde",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "ọ̀kan",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "commonvoice/yo/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/yo/pages/contribute/common.ftl"
+    },
+    "wikt-native/Yoruba/okunfa": {
+      "url": "https://en.wiktionary.org/wiki/okunfa#Yoruba",
+      "language": "yo"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/Yoruba/ilu": {
+      "url": "https://en.wiktionary.org/wiki/ilu#Yoruba",
+      "language": "yo"
+    },
+    "number-tables/yoruba.htm": {
+      "language": "Yoruba",
+      "sha256": "cd54c9a15b452503b3e3cb2c8a52688aa9e5566c827b107135147992718e836e",
+      "url": "https://www.omniglot.com/language/numbers/yoruba.htm"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/yo/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/yo/pages/demo.ftl"
+    },
+    "wikt-native/Yoruba/ọna": {
+      "url": "https://en.wiktionary.org/wiki/%E1%BB%8Dna#Yoruba",
+      "language": "yo"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "commonvoice/yo/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/yo/pages/contribute/common.ftl"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/bfdc4be015b68425": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_C)",
+      "msgid": "_Connect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/nautilus/762bb841546f6657": {
+      "component": "po",
+      "context": "",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Yoruba/afomọ ibẹrẹ": {
+      "url": "https://en.wiktionary.org/wiki/afom%E1%BB%8D_ib%E1%BA%B9r%E1%BA%B9#Yoruba",
+      "language": "yo"
+    },
+    "wikt-native/Yoruba/ẹka": {
+      "url": "https://en.wiktionary.org/wiki/%E1%BA%B9ka#Yoruba",
+      "language": "yo"
+    },
+    "ui/nautilus/4efdc7308a32ade8": {
+      "component": "po",
+      "context": "",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "ui/nautilus/00d9ea57eea249ec": {
+      "component": "po",
+      "context": "",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ó̩ró̩gbólóhùn_kan",
+      "subject_role": "단어",
+      "attestation": [
+        "ó̩ró̩gbólóhùn kan",
+        "plm/27961480/yor-000"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_èdè",
+      "subject_role": "언어",
+      "attestation": [
+        "èdè",
+        "wd/Q34770"
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        }
+      }
+    }
   }
 }

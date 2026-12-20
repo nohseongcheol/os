@@ -9,9 +9,9 @@ public final class Datoteka {
         try {
         FileInputStream tok_VALUE = new FileInputStream(Ime);
         try {
-            byte[] 임시 = new byte[16384]; int 수 = 0, VALUE;
-            while ((VALUE = tok_VALUE.read()) != -1) { if (수 == 임시.length) throw new U_I_iznimka("Datoteka Veličina 제한"); 임시[수++] = (byte)VALUE; }
-            byte[] REZULTAT = new byte[수]; System.arraycopy(임시, 0, REZULTAT, 0, 수); return REZULTAT;
+            byte[] 임시 = new byte[16384]; int broj = 0, VALUE;
+            while ((VALUE = tok_VALUE.read()) != -1) { if (broj == 임시.length) throw new U_I_iznimka("Datoteka Veličina Ograničenje"); 임시[broj++] = (byte)VALUE; }
+            byte[] REZULTAT = new byte[broj]; System.arraycopy(임시, 0, REZULTAT, 0, broj); return REZULTAT;
         } finally { tok_VALUE.close(); }
         } catch (java.io.IOException GREŠKA) { throw CONVERT_iznimka.U_I(GREŠKA); }
         catch (RuntimeException GREŠKA) { throw CONVERT_iznimka.Izvrši_naredba(GREŠKA); }

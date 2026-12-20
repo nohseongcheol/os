@@ -8,7 +8,7 @@ import Yuganda.JUgaOS.기억공간.쪽관리자;
 import Yuganda.JUgaOS.입력.입력사건;
 import Yuganda.JUgaOS.작업.과정;
 import Yuganda.JUgaOS.체계호출.체계호출;
-import Yuganda.JUgaOS.파일체계.실행파일적재기;
+import Yuganda.JUgaOS.Sisitemu_ya_fayiro.실행파일적재기;
 import Yuganda.JUgaOS.핵심.핵심;
 import Yuganda.JUgaOS.호스트.호스트하드웨어;
 import Yuganda.JUgaOS.개입중단.개입중단관리자;
@@ -20,7 +20,7 @@ import Yuganda.JUgaOS.통신망.통신망계층;
 import Yuganda.JUgaOS.장치.시계;
 import Yuganda.JUgaOS.서술자.작업상태구역;
 import Yuganda.JUgaOS.화면.문자화면;
-import Yuganda.JUgaOS.파일체계.기본분할영역표;
+import Yuganda.JUgaOS.Sisitemu_ya_fayiro.기본분할영역표;
 
 public final class 전체시험 {
     private static int 통과수;
@@ -64,13 +64,13 @@ public final class 전체시험 {
         관리자.바이트쓰기(부모공간, 0x1010, (byte) 7);
         쪽관리자.주소공간 자식공간 = 관리자.쓰기시복사복제(부모공간);
         관리자.바이트쓰기(자식공간, 0x1010, (byte) 9);
-        확인(관리자.바이트읽기(부모공간, 0x1010) == 7, "쓰기 시 복사 부모 격리");
-        확인(관리자.바이트읽기(자식공간, 0x1010) == 9, "쓰기 시 복사 자식 쓰기");
+        확인(관리자.바이트읽기(부모공간, 0x1010) == 7, "쓰기 시 Koppa 부모 격리");
+        확인(관리자.바이트읽기(자식공간, 0x1010) == 9, "쓰기 시 Koppa 자식 쓰기");
     }
 
     private static void 파일과과정시험(핵심 커널) {
         byte[] 내용 = "안녕하세요".getBytes(StandardCharsets.UTF_8);
-        커널.파일체계().파일추가("시험", 내용);
+        커널.Sisitemu_ya_fayiro().파일추가("시험", 내용);
         과정 부모 = 커널.첫과정();
         체계호출 호출 = 커널.체계호출();
         int 서술자 = 호출.Bikkula(부모, "/시험", 체계호출.읽기만);
@@ -124,7 +124,7 @@ public final class 전체시험 {
         확인(영상.구역들().size() == 1 && 영상.구역들().get(0).종류() == 8, "ELF 빈 자료 구역");
         int 서술자 = 커널.체계호출().Bikkula(커널.첫과정(), "시험", 체계호출.읽기만);
         확인(커널.체계호출().파일제어(커널.첫과정(), 서술자, 2, 1) == 0, "실행 시 Bikka Enteekateeka");
-        확인(커널.체계호출().실행(커널.첫과정(), 자료, new String[] {"시험", "값"}, new String[] {"언어=한국어"}) == 0, "ELF 실행 영상 적재");
+        확인(커널.체계호출().실행(커널.첫과정(), 자료, new String[] {"시험", "값"}, new String[] {"olurimi=한국어"}) == 0, "ELF 실행 영상 적재");
         확인(커널.첫과정().실행시작주소() == 0x04001000, "실행 Tandika 주소 반영");
         확인(커널.첫과정().실행인자().length == 2 && 커널.첫과정().환경값().length == 1, "실행 인자와 환경");
         확인(!커널.첫과정().파일서술자().열려있음(서술자), "실행 시 서술자 Bikka");
@@ -214,7 +214,7 @@ public final class 전체시험 {
         for (int 번호 = 0; 번호 < 10; 번호++) {
             시계.틱();
         }
-        확인(시계.지난밀리초() == 100, "시계 틱 변환");
+        확인(시계.지난밀리초() == 100, "시계 틱 Fuula");
     }
 
     private static void 정수쓰기(byte[] 자료, int 위치, int 값) {

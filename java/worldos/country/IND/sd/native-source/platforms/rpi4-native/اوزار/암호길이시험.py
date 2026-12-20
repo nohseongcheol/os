@@ -14,8 +14,8 @@ from COSL배포 import منزل_مقصود_نالو, لائبريري
 
 
 def هلائڻ():
-    출력 = 기준 / 'build/verification/password-length'
-    출력.mkdir(parents=True, exist_ok=True)
+    آئوٽ_پٽ = 기준 / 'build/verification/password-length'
+    آئوٽ_پٽ.mkdir(parents=True, exist_ok=True)
     ذاتي_سيٽنگس = 기준 / 'build/remote/access.json'
     원래설정 = ذاتي_سيٽنگس.read_bytes()
     رپورٽ_قدر = {'passed': False, 'checks': [], 'physical_board_tested': False}
@@ -64,9 +64,9 @@ def هلائڻ():
             for نالو, شيل, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + نالو, flush=True)
                 تصديق_ڪريو_سيٽنگون(شيل, 화면)
-                결과 = 출력 / نالو
-                결과.mkdir(exist_ok=True)
-                with (결과 / 'build.log').open('wb') as لاگ_صف:
+                نتيجو = آئوٽ_پٽ / نالو
+                نتيجو.mkdir(exist_ok=True)
+                with (نتيجو / 'build.log').open('wb') as لاگ_صف:
                     목적들 = []
                     for 원본 in sorted((기준 / 'بعيد_قدر').glob('*.c')):
                         منزل_مقصود_قدر = 시험터 / (원본.stem + '.o')
@@ -82,10 +82,10 @@ def هلائڻ():
                          [بعيد_بنڊل if راههه == 'remote/libremote.a' else 기준 / 'build' / راههه for راههه in لائبريري] + ['--end-group'], لاگ_صف)
                     تعميل_ڪرڻ_حڪم([os.environ.get('ARM64_OBJCOPY', 'aarch64-linux-gnu-objcopy'), '-O', 'binary',
                          시험터 / 'kernel.elf', 시험터 / 'kernel8.img'], لاگ_صف)
-                with (결과 / 'remote-test.log').open('wb') as لاگ_صف:
+                with (نتيجو / 'remote-test.log').open('wb') as لاگ_صف:
                     تعميل_ڪرڻ_حڪم(['python3', 기준 / 'اوزار/원격접속시험.py', '--kernel', 시험터 / 'kernel8.img',
-                         '--access', سيٽنگون_فائل, '--output', 결과], لاگ_صف)
-                ڪارگر_ڪريو = json.loads((결과 / 'report.json').read_text())
+                         '--access', سيٽنگون_فائل, '--output', نتيجو], لاگ_صف)
+                ڪارگر_ڪريو = json.loads((نتيجو / 'report.json').read_text())
                 assert ڪارگر_ڪريو['passed']
                 رپورٽ_قدر['checks'].append(نالو + ': actual OpenSSH authentication/exec and VNC authentication/framebuffer/input passed; wrong passwords rejected')
         رپورٽ_قدر['passed'] = True
@@ -94,7 +94,7 @@ def هلائڻ():
         if not رپورٽ_قدر['personal_settings_unchanged']:
             رپورٽ_قدر['passed'] = False
         رپورٽ_قدر['kernel_sha256'] = hashlib.sha256((기준 / 'build/kernel8.img').read_bytes()).hexdigest()
-        (출력 / 'report.json').write_text(json.dumps(رپورٽ_قدر, ensure_ascii=False, indent=2) + '\n')
+        (آئوٽ_پٽ / 'report.json').write_text(json.dumps(رپورٽ_قدر, ensure_ascii=False, indent=2) + '\n')
     assert رپورٽ_قدر['personal_settings_unchanged'], 'Personal settings unexpectedly changed'
     print(json.dumps(رپورٽ_قدر, ensure_ascii=False, indent=2))
 

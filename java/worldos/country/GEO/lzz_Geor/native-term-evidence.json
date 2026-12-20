@@ -38,5 +38,238 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "언어": "ნენა",
+      "초": "სანიჲე",
+      "기계": "მანგანა",
+      "단어": "ლაკირდე",
+      "둘": "ჟურ",
+      "셋째": "მასუმანი",
+      "수": "კორეცხალა",
+      "시간": "ორა",
+      "이름": "ჯოხო",
+      "첫째": "არონი",
+      "하나": "არ",
+      "test_낱말": "test_ლაკირდე",
+      "test_언어": "test_ნენა",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "기계": [
+      "მანგანა",
+      "wikt-native/Laz",
+      {
+        "entry_language": "Laz",
+        "form": "μᾱχᾰνᾱ́",
+        "language": "grc",
+        "relation": "borrowed"
+      }
+    ],
+    "단어": [
+      "ლაკირდე",
+      "wikt-native/Laz",
+      {
+        "entry_language": "Laz",
+        "form": "لقردی",
+        "language": "ota",
+        "relation": "borrowed"
+      }
+    ],
+    "둘": [
+      "ჟურ",
+      "wikt-native/Laz",
+      {
+        "entry_language": "Laz",
+        "form": "*jor-",
+        "language": "ccs-pro",
+        "relation": "inherited"
+      }
+    ],
+    "셋째": [
+      "მასუმანი",
+      "plm/28612062/lzz-000"
+    ],
+    "수": [
+      "კორეცხალა",
+      "plm/37301377/lzz-001"
+    ],
+    "시간": [
+      "ორა",
+      "plm/37301444/lzz-001",
+      {
+        "entry_language_code": "lzz",
+        "form": "ώρα",
+        "language": "pnt",
+        "relation": "borrowed"
+      }
+    ],
+    "언어": [
+      "ნენა",
+      "wikt/language",
+      {
+        "entry_language_code": "lzz",
+        "form": "*nen-",
+        "language": "ccs-pro",
+        "relation": "inherited"
+      }
+    ],
+    "이름": [
+      "ჯოხო",
+      "plm/37301370/lzz-001",
+      {
+        "entry_language_code": "lzz",
+        "form": "*ʒ₁ax-e-",
+        "language": "ccs-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "არონი",
+      "wikt-native/Laz"
+    ],
+    "초": [
+      "სანიჲე",
+      "wikt/second",
+      {
+        "entry_language_code": "lzz",
+        "form": "saniye",
+        "language": "tr",
+        "relation": "borrowed"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "არ",
+      "wikt-native/Laz",
+      {
+        "entry_language": "Laz",
+        "form": "*ert-",
+        "language": "ccs-gzn-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Laz/მანგანა": {
+      "url": "https://en.wiktionary.org/wiki/%E1%83%9B%E1%83%90%E1%83%9C%E1%83%92%E1%83%90%E1%83%9C%E1%83%90#Laz",
+      "language": "lzz_Geor"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Laz/ლაკირდე": {
+      "url": "https://en.wiktionary.org/wiki/%E1%83%9A%E1%83%90%E1%83%99%E1%83%98%E1%83%A0%E1%83%93%E1%83%94#Laz",
+      "language": "lzz_Geor"
+    },
+    "wikt-native/Laz/ჟურ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%83%9F%E1%83%A3%E1%83%A0#Laz",
+      "language": "lzz_Geor"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Laz/არონი": {
+      "url": "https://en.wiktionary.org/wiki/%E1%83%90%E1%83%A0%E1%83%9D%E1%83%9C%E1%83%98#Laz",
+      "language": "lzz_Geor"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt-native/Laz/არ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%83%90%E1%83%A0#Laz",
+      "language": "lzz_Geor"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ლაკირდე",
+      "subject_role": "단어",
+      "attestation": [
+        "ლაკირდე",
+        "wikt-native/Laz",
+        {
+          "entry_language": "Laz",
+          "form": "لقردی",
+          "language": "ota",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "wikt-native/Laz/ლაკირდე": {
+          "url": "https://en.wiktionary.org/wiki/%E1%83%9A%E1%83%90%E1%83%99%E1%83%98%E1%83%A0%E1%83%93%E1%83%94#Laz",
+          "language": "lzz_Geor"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_ნენა",
+      "subject_role": "언어",
+      "attestation": [
+        "ნენა",
+        "wikt/language",
+        {
+          "entry_language_code": "lzz",
+          "form": "*nen-",
+          "language": "ccs-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

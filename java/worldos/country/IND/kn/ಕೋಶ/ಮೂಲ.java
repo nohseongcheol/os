@@ -4,20 +4,20 @@ import javax.swing.*;
 import java.nio.file.*;
 
 public class ಮೂಲ {
-    public static void main(String[] arguments) throws Exception {
+    public static void main(String[] ಆದೇಶದ_ಆರ್ಗ್ಯುಮೆಂಟುಗಳು) throws Exception {
         Path ಕಡತ = Path.of("ಪಠ್ಯ.txt");
         Files.writeString(ಕಡತ, "Hello from WorldOS!\n");
         System.out.print(Files.readString(ಕಡತ));
         SwingUtilities.invokeLater(() -> {
-            JFrame window = new JFrame("WorldOS · OpenJDK · Swing");
-            JButton button = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
-            button.setFont(new Font("Dialog", Font.PLAIN, 24));
-            button.addActionListener(event -> JOptionPane.showMessageDialog(window, "Swing is running inside Linux."));
-            window.add(button);
-            window.setSize(720, 200);
-            window.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-            window.setLocationRelativeTo(null);
-            window.setVisible(true);
+            JFrame ವಿಂಡೋ = new JFrame("WorldOS · OpenJDK · Swing");
+            JButton ಗುಂಡಿ = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
+            ಗುಂಡಿ.setFont(new Font("Dialog", Font.PLAIN, 24));
+            ಗುಂಡಿ.addActionListener(ಘಟನೆ -> JOptionPane.showMessageDialog(ವಿಂಡೋ, "Swing is running inside Linux."));
+            ವಿಂಡೋ.add(ಗುಂಡಿ);
+            ವಿಂಡೋ.setSize(720, 200);
+            ವಿಂಡೋ.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+            ವಿಂಡೋ.setLocationRelativeTo(null);
+            ವಿಂಡೋ.setVisible(true);
         });
     }
 }

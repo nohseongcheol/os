@@ -7,8 +7,8 @@ final class 예외변환 {
     public static 입출력예외 D_G(java.io.IOException njumte) {
         if (njumte instanceof 입출력예외) return (입출력예외)njumte;
         if (njumte instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("통신 대기시간을 넘었습니다.");
-        if (njumte instanceof java.net.UnknownHostException) return new 주소확인예외("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
-        if (njumte instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 Jen_xëyma 수 없습니다.");
+        if (njumte instanceof java.net.UnknownHostException) return new 주소확인예외("주소를 확인할 lim 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
+        if (njumte instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 Jen_xëyma lim 없습니다.");
         if (njumte instanceof java.net.SocketException) return new 통신예외("통신 JOKKOO 작업 foo_xëyma: " + njumte.getMessage());
         return new 입출력예외("D_G 작업 foo_xëyma: " + njumte.getMessage());
     }

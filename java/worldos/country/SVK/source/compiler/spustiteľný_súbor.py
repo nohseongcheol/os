@@ -14,17 +14,17 @@ def lekcia_položka_názov(path):
     """Read this_class, accepting all current constant-pool tags."""
     from kompilátor import 자료읽기, 수정유티에프해독, chyba_pri_kompilácii
     r = 자료읽기(Path(path).read_bytes())
-    if r.수('I') != 0xcafebabe:
+    if r.číslo('I') != 0xcafebabe:
         raise chyba_pri_kompilácii('Java lekcia_VALUE 표식이 아님: ' + str(path))
     r.Čítanie(4)
-    pool = [None] * r.수('H')
+    pool = [None] * r.číslo('H')
     i = 1
     while i < len(pool):
-        tag = r.수('B')
+        tag = r.číslo('B')
         if tag == 1:
-            pool[i] = 수정유티에프해독(r.Čítanie(r.수('H')))
+            pool[i] = 수정유티에프해독(r.Čítanie(r.číslo('H')))
         elif tag in (7, 8, 16, 19, 20):
-            pool[i] = r.수('H')
+            pool[i] = r.číslo('H')
         elif tag in (3, 4, 9, 10, 11, 12, 17, 18):
             r.Čítanie(4)
         elif tag in (5, 6):
@@ -33,11 +33,11 @@ def lekcia_položka_názov(path):
         elif tag == 15:
             r.Čítanie(3)
         else:
-            raise chyba_pri_kompilácii('알 수 없는 konštanta_VALUE 종류: ' + str(tag))
+            raise chyba_pri_kompilácii('알 číslo 없는 konštanta_VALUE 종류: ' + str(tag))
         i += 1
     r.Čítanie(2)
     try:
-        name = pool[pool[r.수('H')]]
+        name = pool[pool[r.číslo('H')]]
     except (IndexError, TypeError):
         raise chyba_pri_kompilácii('잘못된 lekcia_VALUE Názov zdroj')
     if not isinstance(name, str) or any(p in ('', '.', '..') for p in name.split('/')) or '\\' in name:
@@ -55,9 +55,9 @@ def Create_položka(args):
     from kompilátor import chyba_pri_kompilácii
     output = Path(args.output).absolute()
     if ':' in str(output):
-        raise chyba_pri_kompilácii('Vykonať_príkaz Súbor 경로에는 Java lekcia_VALUE Cesta 구분자인 콜론(:)을 사용할 수 없음')
+        raise chyba_pri_kompilácii('Vykonať_príkaz Súbor 경로에는 Java lekcia_VALUE Cesta 구분자인 콜론(:)을 사용할 číslo 없음')
     if output.is_symlink():
-        raise chyba_pri_kompilácii('출력은 심볼릭 링크일 수 없음')
+        raise chyba_pri_kompilácii('출력은 심볼릭 링크일 číslo 없음')
     inputs = [Path(p).resolve() for p in args.sources]
     dependencies = [Path(p).resolve() for p in args.classpath]
     if output.resolve() in inputs + dependencies:
@@ -86,7 +86,7 @@ def Create_položka(args):
         for i, p in enumerate(inputs + dependencies):
             if p.is_dir():
                 if p == output.parent or p in output.parents:
-                    raise chyba_pri_kompilácii('Výstup 디렉터리를 포함한 vstup_VALUE 디렉터리는 사용할 수 없음')
+                    raise chyba_pri_kompilácii('Výstup 디렉터리를 포함한 vstup_VALUE 디렉터리는 사용할 číslo 없음')
                 dest = lib / ('dependency-' + str(i))
                 shutil.copytree(str(p), str(dest), symlinks=False)
                 paths.append(str(dest.relative_to(app)))
@@ -120,7 +120,7 @@ def Create_položka(args):
                 with zipfile.ZipFile(str(app / p)) as z:
                     found = found or entry_file in z.namelist()
         if not found:
-            raise chyba_pri_kompilácii('položka_bod_VALUE 클래스를 찾을 수 없음: ' + args.entry)
+            raise chyba_pri_kompilácii('položka_bod_VALUE 클래스를 찾을 číslo 없음: ' + args.entry)
         if args.bundle_runtime:
             runtime = Path(args.bundle_runtime).resolve()
             if not (runtime / 'bin/java').is_file():

@@ -4,6 +4,6 @@ package 한국어.자체;
 /** 한국어로 абвяшчэнне·던지기·잡기를 할 수 있는 масіў_сховішча_няўдача. */
 public class масіў_сховішча_няўдача extends java.lang.ArrayStoreException {
     public масіў_сховішча_няўдача() { super(); }
-    public масіў_сховішча_няўдача(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public масіў_сховішча_няўдача(String Апісанне) { super(Апісанне); }
+    public String Апісанне() { return getMessage(); }
 }

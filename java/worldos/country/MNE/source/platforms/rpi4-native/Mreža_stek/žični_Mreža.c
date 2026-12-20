@@ -82,7 +82,7 @@ static struct {
     unsigned char primiti[Loop_COUNT][veličina_bafera];
     unsigned char poslati[Loop_COUNT][veličina_bafera];
     uint16_t iskoristiti_VALUE, 생산;
-    int 물리주소, Pripremi, 속도;
+    int 물리주소, Pripremi, brzina;
     uint32_t 집계[5];
     uintptr_t verifikovati_Dalje_stavka;
 } žični_VALUE __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *uređaj_VALUE) {
         물리읽기(BRGPHY_MII_BMSR);
         int Status_VALUE = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned metod_MODE = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = metod_MODE == 7 ? 1000 : metod_MODE == 5 ? 100 : metod_MODE == 2 ? 10 : 0;
-        žični_VALUE.속도 = Status_VALUE >= 0 && (Status_VALUE & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (žični_VALUE.속도) {
+        int brzina = metod_MODE == 7 ? 1000 : metod_MODE == 5 ? 100 : metod_MODE == 2 ? 10 : 0;
+        žični_VALUE.brzina = Status_VALUE >= 0 && (Status_VALUE & BRGPHY_BMSR_LINK) ? brzina : 0;
+        if (žični_VALUE.brzina) {
             uint32_t Postavke = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Postavke &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Postavke | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Postavke = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Postavke | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Postavke | (brzina == 1000 ? GENET_UMAC_CMD_SPEED_1000 : brzina == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(uređaj_VALUE)) netif_set_link_up(uređaj_VALUE);
         } else if (netif_is_link_up(uređaj_VALUE)) netif_set_link_down(uređaj_VALUE);
     }
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *uređaj_VALUE) {
     }
 }
 uint32_t 유선망집계(unsigned stavka_VALUE) {
-    return stavka_VALUE < 5 ? žični_VALUE.집계[stavka_VALUE] : stavka_VALUE == 5 ? žični_VALUE.속도 : stavka_VALUE == 6 ? žični_VALUE.Pripremi : 0;
+    return stavka_VALUE < 5 ? žični_VALUE.집계[stavka_VALUE] : stavka_VALUE == 5 ? žični_VALUE.brzina : stavka_VALUE == 6 ? žični_VALUE.Pripremi : 0;
 }

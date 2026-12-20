@@ -28,5 +28,430 @@
       "historical_etymology": "Middle High German vaden/vadem; Old High German fadum",
       "compound_status": "project functional proposal"
     }
+  ],
+  "el": [
+    {
+      "lexeme": "εντολή",
+      "role": "external command and command output",
+      "reference": "https://www.greek-language.gr/greekLang/modern_greek/tools/lexica/search.html?lq=εντολή",
+      "verified": "dictionary etymology",
+      "historical_etymology": "The modern noun continues ancient Greek ἐντολή, an order or instruction.",
+      "compound_status": "modern function-based project proposal"
+    }
+  ],
+  "fa": [
+    {
+      "lexeme": "فرمان",
+      "role": "external command and command output",
+      "reference": "https://vajehyab.com/dehkhoda/فرمان",
+      "verified": "dictionary etymology",
+      "historical_etymology": "Dehkhoda records related Pahlavi and Old Persian forms of the word for an order.",
+      "compound_status": "modern function-based project proposal"
+    }
+  ],
+  "pt": [
+    {
+      "lexeme": "comando",
+      "role": "execute a command and read its output",
+      "reference": "https://dicionario.priberam.org/comando",
+      "verified": "dictionary etymology",
+      "historical_etymology": "The noun is a back-formation from comandar.",
+      "compound_status": "modern function-based project proposal"
+    },
+    {
+      "lexeme": "pilha",
+      "role": "Operand stack and stack pointer",
+      "reference": "https://dicionario.priberam.org/pilha",
+      "verified": "dictionary word history",
+      "historical_etymology": "From Latin pila, a heap or column.",
+      "compound_status": "modern function-based project proposal"
+    },
+    {
+      "lexeme": "ponteiro",
+      "role": "Pointer identifying an address in memory",
+      "reference": "https://dicionario.priberam.org/ponteiro",
+      "verified": "dictionary word history",
+      "historical_etymology": "The indicating-instrument sense is formed from ponto and -eiro.",
+      "compound_status": "modern function-based project proposal"
+    },
+    {
+      "lexeme": "memória",
+      "role": "Areas allocated for working storage",
+      "reference": "https://dicionario.priberam.org/memória",
+      "verified": "dictionary word history",
+      "historical_etymology": "From Latin memoria.",
+      "compound_status": "modern function-based project proposal"
+    }
+  ],
+  "ru": [
+    {
+      "lexeme": "имя",
+      "role": "names of source symbols and linker symbols",
+      "reference": "https://terminy.info/russian-language/etymological-dictionary-fasmer/imya",
+      "verified": "dictionary etymology",
+      "historical_etymology": "Vasmer records the Old Russian and Old Church Slavonic predecessors of the noun.",
+      "compound_status": "modern function-based project proposal"
+    },
+    {
+      "lexeme": "память",
+      "role": "Memory barrier and physical memory accesses",
+      "reference": "https://en.wiktionary.org/wiki/память#Russian",
+      "verified": "historical dictionary reconstruction",
+      "historical_etymology": "Inherited from Proto-Slavic *pamętь.",
+      "compound_status": "current kernel implementation"
+    },
+    {
+      "lexeme": "указатель стека",
+      "role": "Stack position held in a processor register",
+      "reference": "https://learn.microsoft.com/ru-ru/windows-hardware/drivers/debugger/x64-architecture",
+      "verified": "technical usage",
+      "historical_etymology": "not separately asserted",
+      "compound_status": "current kernel implementation"
+    }
+  ],
+  "ga": [
+    {
+      "lexeme": "ordú",
+      "role": "execute a command and read its output",
+      "reference": "https://www.teanglann.ie/en/fgb/ord%C3%BA",
+      "verified": "dated dictionary usage",
+      "historical_etymology": "Attested as an order in Ó Dónaill (1977). Earlier origin is unverified here.",
+      "compound_status": "modern function-based project proposal"
+    }
+  ],
+  "it": [
+    {
+      "lexeme": "elenco",
+      "role": "list of registered virtual machines",
+      "reference": "https://www.treccani.it/vocabolario/elenco/",
+      "verified": "dictionary etymology",
+      "historical_etymology": "Treccani traces the noun to Late Latin elenchus and Greek ἔλεγχος. The modern noun denotes an ordered list.",
+      "compound_status": "modern function-based project proposal"
+    },
+    {
+      "lexeme": "registro",
+      "role": "Register operands and the processor system control register",
+      "reference": "https://www.treccani.it/enciclopedia/registro_%28Dizionario-delle-Scienze-Fisiche%29/",
+      "verified": "technical usage and word history",
+      "historical_etymology": "From Latin regesta, connected with regerere, to record.",
+      "compound_status": "modern function-based project proposal"
+    }
+  ],
+  "my": [
+    {
+      "lexeme": "စက်",
+      "role": "machine-level routines",
+      "reference": "https://www.burmalibrary.org/docs21/Language/Jenny-2015-Foreign_influence_in_the_Burmese_language-en.pdf#page=7",
+      "verified": "historical linguistic study",
+      "historical_etymology": "Mathias Jenny connects Burmese cak, used for an engine or machine, with Pali cakka meaning wheel or circle.",
+      "compound_status": "modern function-based project proposal"
+    }
+  ],
+  "nl": [
+    {
+      "lexeme": "opdracht",
+      "role": "run an external command",
+      "reference": "https://anw.ivdnt.org/article/opdracht",
+      "verified": "dictionary word formation",
+      "historical_etymology": "The ANW identifies the verb opdragen as the derivational base.",
+      "compound_status": "modern function-based project proposal"
+    },
+    {
+      "lexeme": "geheugen",
+      "role": "Memory reads, segment size and memory barriers",
+      "reference": "https://www.ensie.nl/etymologisch-woordenboek/geheugen",
+      "verified": "Instituut voor de Nederlandse Taal, Etymologisch Woordenboek; historical word formation",
+      "historical_etymology": "The noun developed from the infinitive geheugen, to remember, derived from heugen.",
+      "compound_status": "Modern kernel names are functional compounds."
+    },
+    {
+      "lexeme": "register en stapelgeheugen",
+      "role": "Processor registers and last-in-first-out stack memory",
+      "reference": "https://pure.tue.nl/ws/portalfiles/portal/73062921/313014_Deel_1.pdf#page=12",
+      "verified": "Dutch technical usage, TU Eindhoven",
+      "compound_status": "Modern technical usage."
+    }
+  ],
+  "hu": [
+    {
+      "lexeme": "parancs",
+      "role": "run an external command",
+      "reference": "https://uesz.nytud.hu/index.html?uuid=c6c245c1-7c44-1014-a8d2-ae24c20aeb7e",
+      "verified": "dictionary etymology",
+      "historical_etymology": "ÚESz identifies the noun as a back-formation from parancsol, a verb borrowed from Slavic.",
+      "compound_status": "modern function-based project proposal"
+    }
+  ],
+  "tr": [
+    {
+      "lexeme": "komut",
+      "role": "run an external command",
+      "reference": "https://www.nisanyansozluk.com/kelime/komut",
+      "verified": "dated dictionary usage and word history",
+      "historical_etymology": "Nişanyan records komut in a 1935 glossary and describes the noun as a back-formation in the komutan family.",
+      "compound_status": "modern function-based project proposal"
+    },
+    {
+      "lexeme": "yığın",
+      "role": "yığınİşaretçisi holds the saved processor stack pointer",
+      "reference": "https://www.nisanyansozluk.com/kelime/y%C4%B1%C4%9F%C4%B1n",
+      "technical_usage": "https://sercankulcu.github.io/files/microprocessors/sozluk.html",
+      "verified": "technical meaning and historical word formation",
+      "historical_etymology": "Nişanyan derives yığın from Old Turkic yıġ- (gather, heap) with the suffix +In.",
+      "compound_status": "modern technical term in Turkish microprocessor teaching; identifier adapted for code"
+    }
+  ],
+  "sw": [
+    {
+      "lexeme": "amri",
+      "role": "run an external command",
+      "reference": "https://somabiblia.com/wp-content/uploads/2014/03/kamusi-swahili-english.pdf#page=24",
+      "verified": "dictionary etymology",
+      "historical_etymology": "The Kamusi Project records an Arabic origin and usages for commands and directives.",
+      "compound_status": "modern function-based project proposal"
+    }
+  ],
+  "pl": [
+    {
+      "lexeme": "lista",
+      "role": "list of registered virtual machines",
+      "reference": "https://wsjp.pl/haslo/podglad/4491/lista",
+      "verified": "dictionary etymology",
+      "historical_etymology": "WSJP PAN relates the older sense to a list or register on a narrow strip and traces the Italian form through Medieval Latin.",
+      "compound_status": "modern function-based project proposal"
+    }
+  ],
+  "ro": [
+    {
+      "lexeme": "comandă",
+      "role": "run an external command",
+      "reference": "https://dexonline.ro/definitie/comand%C4%83",
+      "verified": "dictionary etymology",
+      "historical_etymology": "DEX gives French commande as the source of the Romanian noun.",
+      "compound_status": "modern function-based project proposal"
+    }
+  ],
+  "he": [
+    {
+      "lexeme": "פקודה",
+      "role": "execute a software command",
+      "reference": "https://terms.hebrew-academy.org.il/munnah?kodErekhIvrit=17828",
+      "verified": "computing terminology",
+      "historical_etymology": "The Academy of the Hebrew Language records this word in computing compounds for command lines and command buttons. Earlier etymology has not been established here.",
+      "compound_status": "modern function-based project proposal"
+    }
+  ],
+  "pap": [
+    {
+      "lexeme": "herment",
+      "role": "directory of system tools in the Aruba edition",
+      "reference": "https://ojs.ual.es/ojs/index.php/KASP/article/download/10341/8454/39452#page=9",
+      "verified": "historical linguistic study",
+      "historical_etymology": "A study of Papiamento sound changes traces herment to Spanish herramienta following De Almeida. The Aruba edition uses the plural Hermentnan.",
+      "compound_status": "modern function-based project proposal"
+    }
+  ],
+  "fi": [
+    {
+      "lexeme": "kone",
+      "role": "registered virtual machines",
+      "reference": "https://kotus.fi/sana/kone/",
+      "verified": "historical dictionary usage",
+      "historical_etymology": "Kotus documents instrument or device as a meaning in eighteenth-century Finnish writing.",
+      "compound_status": "modern function-based project proposal"
+    }
+  ],
+  "hr": [
+    {
+      "lexeme": "stroj",
+      "role": "registered virtual machines",
+      "reference": "https://hjp.znanje.hr/index.php?id=d1pnWhI%3D&show=search_by_id",
+      "verified": "dictionary etymology",
+      "historical_etymology": "Hrvatski jezični portal links the machine noun with Proto-Slavic and Old Church Slavonic strojь.",
+      "compound_status": "modern function-based project proposal"
+    }
+  ],
+  "hi": [
+    {
+      "lexeme": "आदेश",
+      "role": "run an external command",
+      "reference": "https://www.hindwi.org/hindi-dictionary/meaning-of-aadesh",
+      "verified": "dictionary etymology",
+      "historical_etymology": "Hindwi identifies Sanskrit as the source of the Hindi noun for an order or instruction.",
+      "compound_status": "modern function-based project proposal"
+    }
+  ],
+  "sv": [
+    {
+      "lexeme": "kommando",
+      "role": "run an external command",
+      "reference": "https://www.saob.se/artikel/?pz=5&unik=S_02999-0049.0VB4",
+      "verified": "dated dictionary usage",
+      "historical_etymology": "SAOB cites a 1689 example of sjökommando denoting an order for a ship’s crew.",
+      "compound_status": "modern function-based project proposal"
+    }
+  ],
+  "ar": [
+    {
+      "lexeme": "أمر",
+      "role": "run an external command",
+      "reference": "https://islamweb.net/ar/library/content/122/221/أمر",
+      "verified": "historical dictionary usage",
+      "historical_etymology": "Lisān al-ʿArab records the noun and its verbal family in the sense of giving someone an order.",
+      "compound_status": "modern function-based project proposal"
+    },
+    {
+      "lexeme": "مكدس",
+      "role": "Operand stack and its top",
+      "reference": "https://www.arabicacademy.gov.eg/ar/محرك-البحث/تَكَدَّسَ?exact_search=true",
+      "verified": "Arabic derivational root; modern computing application",
+      "historical_etymology": "The Cairo Academy records the root ك د س for piling up.",
+      "compound_status": "modern kernel role"
+    },
+    {
+      "lexeme": "مسجل",
+      "role": "CPU register and the system control register",
+      "reference": "https://www.arabicacademy.gov.eg/storage/options/pdfs/Iy6d4wQvddf23zN_1683460599.pdf#page=313",
+      "verified": "technical dictionary computing usage",
+      "historical_etymology": "not separately asserted",
+      "compound_status": "modern kernel role"
+    },
+    {
+      "lexeme": "واحد، اثنان",
+      "role": "cardinal numerals one and two; ordinal variables identify elements in order",
+      "reference": "https://faculty.ksu.edu.sa/sites/default/files/lmhrt_lktby_140_rb.pdf#page=160",
+      "ordinal_usage": "https://learning.aljazeera.net/tr/node/707",
+      "verified": "published cardinal spelling and ordinal agreement",
+      "compound_status": "project identifiers"
+    }
+  ],
+  "uk": [
+    {
+      "lexeme": "машина",
+      "role": "registered virtual machines",
+      "reference": "https://goroh.pp.ua/Етимологія/МАШИНА",
+      "verified": "dictionary etymology",
+      "historical_etymology": "The etymological dictionary of Ukrainian identifies French as the source and traces the earlier word through Latin to Greek.",
+      "compound_status": "modern function-based project proposal"
+    }
+  ],
+  "bg": [
+    {
+      "lexeme": "команда",
+      "role": "run an external command",
+      "reference": "https://ibl.bas.bg/dictionary_portal/lang/bg/команда/",
+      "verified": "dictionary usage",
+      "historical_etymology": "The Bulgarian Academy of Sciences dictionary portal gives the word the sense of an order. Its borrowing route is unverified here.",
+      "compound_status": "modern function-based project proposal"
+    }
+  ],
+  "cs": [
+    {
+      "lexeme": "příkaz",
+      "role": "run an external command",
+      "reference": "https://ssjc.ujc.cas.cz/search.php?heslo=p%C5%99ik%C3%A1zati&hsubstr=no",
+      "verified": "dictionary usage",
+      "historical_etymology": "The Czech Language Institute dictionary uses the noun to define issuing an order. Its earlier history is unverified here.",
+      "compound_status": "modern function-based project proposal"
+    }
+  ],
+  "id": [
+    {
+      "lexeme": "daftar",
+      "role": "list of registered virtual machines",
+      "reference": "https://kbbi.co.id/arti-kata/daftar",
+      "verified": "dictionary usage",
+      "historical_etymology": "KBBI records lists of names, figures and other entries. Its borrowing route is unverified here.",
+      "compound_status": "modern function-based project proposal"
+    }
+  ],
+  "haw": [
+    {
+      "lexeme": "inoa",
+      "role": "Name of a file or a named object",
+      "reference": "https://pollex.eva.mpg.de/entry/higoa/",
+      "verified": "comparative dictionary attestation and historical reconstruction",
+      "historical_etymology": "POLLEX lists this reflex under Proto-Polynesian *higoa.",
+      "compound_status": "lexeme attestation"
+    }
+  ],
+  "mi": [
+    {
+      "lexeme": "ingoa",
+      "role": "Name of a file or a named object",
+      "reference": "https://pollex.eva.mpg.de/entry/higoa/",
+      "verified": "comparative dictionary attestation and historical reconstruction",
+      "historical_etymology": "POLLEX lists this reflex under Proto-Polynesian *higoa.",
+      "compound_status": "lexeme attestation"
+    }
+  ],
+  "sm": [
+    {
+      "lexeme": "igoa",
+      "role": "Name of a file or a named object",
+      "reference": "https://pollex.eva.mpg.de/entry/higoa/",
+      "verified": "comparative dictionary attestation and historical reconstruction",
+      "historical_etymology": "POLLEX lists this reflex under Proto-Polynesian *higoa.",
+      "compound_status": "lexeme attestation"
+    }
+  ],
+  "to": [
+    {
+      "lexeme": "hingoa",
+      "role": "Name of a file or a named object",
+      "reference": "https://pollex.eva.mpg.de/entry/higoa/",
+      "verified": "comparative dictionary attestation and historical reconstruction",
+      "historical_etymology": "POLLEX lists this reflex under Proto-Polynesian *higoa.",
+      "compound_status": "lexeme attestation"
+    }
+  ],
+  "niu": [
+    {
+      "lexeme": "higoa",
+      "role": "Name of a file or a named object",
+      "reference": "https://pollex.eva.mpg.de/entry/higoa/",
+      "verified": "comparative dictionary attestation and historical reconstruction",
+      "historical_etymology": "POLLEX lists this reflex under Proto-Polynesian *higoa.",
+      "compound_status": "lexeme attestation"
+    }
+  ],
+  "tvl": [
+    {
+      "lexeme": "igoa",
+      "role": "Name of a file or a named object",
+      "reference": "https://pollex.eva.mpg.de/entry/higoa/",
+      "verified": "comparative dictionary attestation and historical reconstruction",
+      "historical_etymology": "POLLEX lists this reflex under Proto-Polynesian *higoa.",
+      "compound_status": "lexeme attestation"
+    }
+  ],
+  "tkl": [
+    {
+      "lexeme": "igoa",
+      "role": "Name of a file or a named object",
+      "reference": "https://pollex.eva.mpg.de/entry/higoa/",
+      "verified": "comparative dictionary attestation and historical reconstruction",
+      "historical_etymology": "POLLEX lists this reflex under Proto-Polynesian *higoa.",
+      "compound_status": "lexeme attestation"
+    }
+  ],
+  "rar": [
+    {
+      "lexeme": "ingoa",
+      "role": "Name of a file or a named object",
+      "reference": "https://pollex.eva.mpg.de/entry/higoa/",
+      "verified": "comparative dictionary attestation and historical reconstruction",
+      "historical_etymology": "POLLEX lists this reflex under Proto-Polynesian *higoa.",
+      "compound_status": "lexeme attestation"
+    }
+  ],
+  "ach": [
+    {
+      "lexeme": "aryo; me aryo",
+      "role": "Cardinal two and ordinal second",
+      "reference": "https://www.yojik.eu/languages/PeaceCorps/Acholi/Acholi%20Language%20Manual%20June%202009.pdf#page=83",
+      "verified": "Peace Corps Acholi Language Manual, ordinal formation; cardinal forms on page 61",
+      "compound_status": "The ordinal uses me before the cardinal stem."
+    }
   ]
 }

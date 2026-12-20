@@ -5,21 +5,21 @@ import tempfile
 import unittest
 import uuid
 
-Tanım_değer = importlib.util.spec_from_file_location('jkoros_vbox', str(Path(__file__).resolve().parents[1] / '가상상자.py'))
+Tanım_değer = importlib.util.spec_from_file_location('jkoros_vbox', str(Path(__file__).resolve().parents[1] / 'VirtualBoxYöneticisi.py'))
 modül_değer = importlib.util.module_from_spec(Tanım_değer)
 Tanım_değer.loader.exec_module(modül_değer)
 
 
-class 가짜상자:
+class VirtualBoxTaklidi:
     def __init__(self, kök_değer):
         self.kök_değer = kök_değer
-        self.명령들 = []
+        self.komutListesi = []
         self.Sanal_Makineler = {}
         self.hata_değer = None
 
     def __call__(self, bağımsız_değişkenler):
         bağımsız_değişkenler = list(map(str, bağımsız_değişkenler))
-        self.명령들.append(bağımsız_değişkenler)
+        self.komutListesi.append(bağımsız_değişkenler)
         if self.hata_değer == bağımsız_değişkenler[1] or (bağımsız_değişkenler[0] == 'make' and self.hata_değer == 'make'):
             self.hata_değer = None
             raise modül_değer.yürütme_hata('시험용 hata_değer')
@@ -53,113 +53,113 @@ class 가짜상자:
 
 class test_çalıştırması(unittest.TestCase):
     def setUp(self):
-        self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-vbox-test-')
-        self.addCleanup(self.임시.cleanup)
-        self.kök_değer = Path(self.임시.name)
+        self.geçiciDeğer = tempfile.TemporaryDirectory(prefix='jkoros-vbox-test-')
+        self.addCleanup(self.geçiciDeğer.cleanup)
+        self.kök_değer = Path(self.geçiciDeğer.name)
         (self.kök_değer / '.vbox').mkdir()
-        self.상자 = 가짜상자(self.kök_değer)
-        self.yürütmek_komut = modül_değer.program_Launcher(self.kök_değer, 'jkoros operating system', komut=self.상자)
+        self.kutuDeğeri = VirtualBoxTaklidi(self.kök_değer)
+        self.yürütmek_komut = modül_değer.program_Launcher(self.kök_değer, 'jkoros operating system', komut=self.kutuDeğeri)
 
     def açmak_girdi(self):
         sonuç = self.yürütmek_komut.yürütmek_komut()
-        self.상자.명령들.clear()
-        return self.상자.Sanal_Makineler[sonuç['uuid']]
+        self.kutuDeğeri.komutListesi.clear()
+        return self.kutuDeğeri.Sanal_Makineler[sonuç['uuid']]
 
-    def 변경없음(self):
-        self.assertTrue(all(komut[0] == 'VBoxManage' and komut[1] in ('list', 'showvminfo', 'getextradata') for komut in self.상자.명령들))
+    def değişmedenKaldıMı(self):
+        self.assertTrue(all(komut[0] == 'VBoxManage' and komut[1] in ('list', 'showvminfo', 'getextradata') for komut in self.kutuDeğeri.komutListesi))
 
-    def test_첫생성과광학부팅(self):
+    def test_ilk_oluşturma_ve_optik_diskten_önyükleme(self):
         sonuç = self.yürütmek_komut.yürütmek_komut()
         self.assertEqual(sonuç['state'], 'running')
         self.assertTrue(Path(sonuç['iso']).is_file())
-        self.assertTrue(any('--nic1' in komut and 'none' in komut for komut in self.상자.명령들))
-        self.assertFalse(any('hdd' in komut or 'discardstate' in komut or 'createmedium' in komut for komut in self.상자.명령들))
+        self.assertTrue(any('--nic1' in komut and 'none' in komut for komut in self.kutuDeğeri.komutListesi))
+        self.assertFalse(any('hdd' in komut or 'discardstate' in komut or 'createmedium' in komut for komut in self.kutuDeğeri.komutListesi))
 
-    def test_실행중유지(self):
+    def test_çalışan_sanal_makineyi_koru(self):
         self.açmak_girdi()
         self.assertEqual(self.yürütmek_komut.yürütmek_komut()['state'], 'running')
-        self.변경없음()
+        self.değişmedenKaldıMı()
 
-    def test_저장상태재개와로그보존(self):
+    def test_kayıtlı_durumu_sürdür_ve_günlüğü_koru(self):
         makine = self.açmak_girdi()
         makine['VMState'] = 'saved'
         LOG_değer = self.yürütmek_komut.yol(self.yürütmek_komut.Okuma()['serial_log'])
         LOG_değer.write_text('saved log')
         self.yürütmek_komut.yürütmek_komut()
-        self.assertFalse(any(komut[0] == 'make' or komut[1] == 'modifyvm' for komut in self.상자.명령들))
+        self.assertFalse(any(komut[0] == 'make' or komut[1] == 'modifyvm' for komut in self.kutuDeğeri.komutListesi))
         self.assertEqual([yol.read_text() for yol in LOG_değer.parent.glob('before-resume-*.log')], ['saved log'])
 
     def test_Duraklat_VE_özgeçmiş(self):
         self.açmak_girdi()['VMState'] = 'paused'
         self.yürütmek_komut.yürütmek_komut()
-        self.assertTrue(any(komut[1] == 'controlvm' and komut[3] == 'resume' for komut in self.상자.명령들))
-        self.assertFalse(any(komut[0] == 'make' for komut in self.상자.명령들))
+        self.assertTrue(any(komut[1] == 'controlvm' and komut[3] == 'resume' for komut in self.kutuDeğeri.komutListesi))
+        self.assertFalse(any(komut[0] == 'make' for komut in self.kutuDeğeri.komutListesi))
 
     def test_Diğer_VM_ad_çarpışma(self):
-        self.상자.Sanal_Makineler[str(uuid.uuid4())] = {'name': 'jkoros operating system'}
+        self.kutuDeğeri.Sanal_Makineler[str(uuid.uuid4())] = {'name': 'jkoros operating system'}
         with self.assertRaises(modül_değer.yürütme_hata): self.yürütmek_komut.yürütmek_komut()
-        self.변경없음()
+        self.değişmedenKaldıMı()
 
-    def test_소유표식거부(self):
+    def test_sahiplik_işaretini_reddet(self):
         self.açmak_girdi()['owner'] = 'someone-else'
         with self.assertRaises(modül_değer.yürütme_hata): self.yürütmek_komut.yürütmek_komut()
-        self.변경없음()
+        self.değişmedenKaldıMı()
 
-    def test_다른설정경로거부(self):
+    def test_farklı_ayar_yolunu_reddet(self):
         self.açmak_girdi()['CfgFile'] = '/tmp/someone-else.vbox'
         with self.assertRaises(modül_değer.yürütme_hata): self.yürütmek_komut.yürütmek_komut()
-        self.변경없음()
+        self.değişmedenKaldıMı()
 
-    def test_사용자추가디스크보존(self):
+    def test_ek_kullanıcı_diskini_koru(self):
         makine = self.açmak_girdi()
         makine['VMState'] = 'poweroff'
         makine['JKOROS IDE-0-1'] = '/external/user.vdi'
         with self.assertRaises(modül_değer.yürütme_hata): self.yürütmek_komut.yürütmek_komut()
-        self.변경없음()
+        self.değişmedenKaldıMı()
 
-    def test_전환중거부(self):
+    def test_geçiş_sırasında_reddet(self):
         self.açmak_girdi()['VMState'] = 'saving'
         with self.assertRaises(modül_değer.yürütme_hata): self.yürütmek_komut.yürütmek_komut()
-        self.변경없음()
+        self.değişmedenKaldıMı()
 
-    def test_등록해제거부(self):
+    def test_kayıt_silmeyi_reddet(self):
         self.açmak_girdi()
-        self.상자.Sanal_Makineler.clear()
+        self.kutuDeğeri.Sanal_Makineler.clear()
         with self.assertRaises(modül_değer.yürütme_hata): self.yürütmek_komut.yürütmek_komut()
-        self.변경없음()
+        self.değişmedenKaldıMı()
 
-    def test_빌드실패시VM유지(self):
+    def test_derleme_başarısızsa_sanal_makineyi_koru(self):
         makine = self.açmak_girdi()
         makine['VMState'] = 'poweroff'
         Önceki_öğe = dict(makine)
-        self.상자.hata_değer = 'make'
+        self.kutuDeğeri.hata_değer = 'make'
         with self.assertRaises(modül_değer.yürütme_hata): self.yürütmek_komut.yürütmek_komut()
         self.assertEqual(makine, Önceki_öğe)
 
-    def test_중단된소유표식설정복구(self):
-        self.상자.hata_değer = 'setextradata'
+    def test_yarıda_kalan_sahiplik_işaretini_kurtar(self):
+        self.kutuDeğeri.hata_değer = 'setextradata'
         with self.assertRaises(modül_değer.yürütme_hata): self.yürütmek_komut.yürütmek_komut()
-        self.상자.명령들.clear()
+        self.kutuDeğeri.komutListesi.clear()
         self.assertEqual(self.yürütmek_komut.yürütmek_komut()['state'], 'running')
-        self.assertFalse(any(komut[1] == 'createvm' for komut in self.상자.명령들))
+        self.assertFalse(any(komut[1] == 'createvm' for komut in self.kutuDeğeri.komutListesi))
 
-    def test_보존ISO변조거부(self):
+    def test_korunan_iso_değişikliğini_reddet(self):
         makine = self.açmak_girdi()
         makine['VMState'] = 'poweroff'
         Path(makine['JKOROS IDE-0-0']).write_bytes(b'changed')
         with self.assertRaises(modül_değer.yürütme_hata): self.yürütmek_komut.yürütmek_komut()
 
-    def test_상태미생성(self):
+    def test_durum_oluşturulmaz(self):
         self.assertEqual(self.yürütmek_komut.şov_Durum()['state'], 'not-created')
-        self.assertFalse(self.상자.명령들)
+        self.assertFalse(self.kutuDeğeri.komutListesi)
 
-    def test_경로탈출거부(self):
+    def test_dizin_dışına_çıkan_yolu_reddet(self):
         for yol in ('../outside', '/tmp/outside'):
             with self.assertRaises(modül_değer.yürütme_hata): self.yürütmek_komut.yol(yol)
         (self.kök_değer / '.vbox/media').symlink_to('/tmp')
         with self.assertRaises(modül_değer.yürütme_hata): self.yürütmek_komut.yol('media/kernel.iso')
 
-    def test_VirtualBox52복합속성(self):
+    def test_virtualbox52_bileşik_özellikleri(self):
         sonuç = modül_değer.öznitelik_değer('VMState="running"\nVideoMode="720,400,0"@0,0 1\n"IDE-0-0"="/a b.iso"')
         self.assertEqual(sonuç['VMState'], 'running')
         self.assertEqual(sonuç['IDE-0-0'], '/a b.iso')

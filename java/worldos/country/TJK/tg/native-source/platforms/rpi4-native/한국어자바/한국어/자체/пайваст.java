@@ -11,7 +11,7 @@ public final class пайваст {
         } catch (java.io.IOException Хато) { throw 예외변환.вуруд_хуруҷ(Хато); }
         catch (RuntimeException Хато) { throw 예외변환.иҷро_кардан_фармон(Хато); }
     }
-    public 입력흐름 입력() throws 입출력예외 {
+    public 입력흐름 Дохилкунӣ() throws 입출력예외 {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException Хато) { throw 예외변환.вуруд_хуруҷ(Хато); }
         catch (RuntimeException Хато) { throw 예외변환.иҷро_кардан_фармон(Хато); }

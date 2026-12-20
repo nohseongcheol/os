@@ -37,9 +37,9 @@ int strncasecmp(const char *가,const char *나,size_t lengte_VALUE){while(lengt
 int strcasecmp(const char *가,const char *나){return strncasecmp(가,나,(size_t)-1);}
 char *strtok_r(char *Word_SMS,const char *skeier_VALUE,char **Volgende_item){if(!Word_SMS)Word_SMS=*Volgende_item;while(*Word_SMS&&strchr(skeier_VALUE,*Word_SMS))Word_SMS++;if(!*Word_SMS){*Volgende_item=Word_SMS;return 0;}char *처음=Word_SMS;while(*Word_SMS&&!strchr(skeier_VALUE,*Word_SMS))Word_SMS++;if(*Word_SMS)*Word_SMS++=0;*Volgende_item=Word_SMS;return 처음;}
 unsigned long strtoul(const char *Word_SMS, char **끝, int BASE_VALUE) {
-    const char *Bron=Word_SMS;unsigned long VALUE=0;int 음수=0,oorloop_VALUE=0;
+    const char *Bron=Word_SMS;unsigned long VALUE=0;int Negatief=0,oorloop_VALUE=0;
     while(*Word_SMS==' '||(*Word_SMS>=9&&*Word_SMS<=13))Word_SMS++;
-    if(*Word_SMS=='-'||*Word_SMS=='+')음수=*Word_SMS++=='-';
+    if(*Word_SMS=='-'||*Word_SMS=='+')Negatief=*Word_SMS++=='-';
     if((BASE_VALUE==0||BASE_VALUE==16)&&Word_SMS[0]=='0'&&(Word_SMS[1]=='x'||Word_SMS[1]=='X')&&
        ((Word_SMS[2]>='0'&&Word_SMS[2]<='9')||(Word_SMS[2]>='a'&&Word_SMS[2]<='f')||(Word_SMS[2]>='A'&&Word_SMS[2]<='F'))) {BASE_VALUE=16;Word_SMS+=2;}
     if(!BASE_VALUE)BASE_VALUE=*Word_SMS=='0'?8:10;
@@ -47,13 +47,13 @@ unsigned long strtoul(const char *Word_SMS, char **끝, int BASE_VALUE) {
     const char *처음=Word_SMS;
     for(;;Word_SMS++) {
         unsigned karakter_VALUE=(unsigned char)*Word_SMS;
-        unsigned 수=karakter_VALUE>='0'&&karakter_VALUE<='9'?karakter_VALUE-'0':karakter_VALUE>='a'&&karakter_VALUE<='z'?karakter_VALUE-'a'+10:karakter_VALUE>='A'&&karakter_VALUE<='Z'?karakter_VALUE-'A'+10:36;
-        if(수>=(unsigned)BASE_VALUE)break;
-        if(VALUE>(~0ul-수)/(unsigned)BASE_VALUE)oorloop_VALUE=1;
-        if(!oorloop_VALUE)VALUE=VALUE*(unsigned)BASE_VALUE+수;
+        unsigned aantal=karakter_VALUE>='0'&&karakter_VALUE<='9'?karakter_VALUE-'0':karakter_VALUE>='a'&&karakter_VALUE<='z'?karakter_VALUE-'a'+10:karakter_VALUE>='A'&&karakter_VALUE<='Z'?karakter_VALUE-'A'+10:36;
+        if(aantal>=(unsigned)BASE_VALUE)break;
+        if(VALUE>(~0ul-aantal)/(unsigned)BASE_VALUE)oorloop_VALUE=1;
+        if(!oorloop_VALUE)VALUE=VALUE*(unsigned)BASE_VALUE+aantal;
     }
     if(끝)*끝=(char*)(Word_SMS==처음?Bron:Word_SMS);
-    return oorloop_VALUE?~0ul:음수?0ul-VALUE:VALUE;
+    return oorloop_VALUE?~0ul:Negatief?0ul-VALUE:VALUE;
 }
 
 /* RNG200: BCM2711 peripheral map, health errors cause fail-closed.
@@ -74,11 +74,11 @@ int 원격난수(unsigned char *bestemming_VALUE,unsigned lengte_VALUE){
         if(!차이){for(unsigned 순번=0;순번<32;순번++)모의씨앗[순번]=data[8+순번];for(unsigned 순번=0;순번<40;순번++)data[순번]=0;voorsien_stand=2;}
         else {voorsien_stand=1;난수저장기(0)=(난수저장기(0)&~0x1fffu)|1;}
     }
-    if(voorsien_stand==2){while(lengte_VALUE){unsigned char Volgende_item[32],입력[33];memcpy(입력,모의씨앗,32);입력[32]=0;원격요약(입력,33,Volgende_item);
-        입력[32]=1;원격요약(입력,33,모의씨앗);memset(입력,0,33);
-        unsigned 수=lengte_VALUE<32?lengte_VALUE:32;memcpy(bestemming_VALUE,Volgende_item,수);memset(Volgende_item,0,32);bestemming_VALUE+=수;lengte_VALUE-=수;}return 0;}
-    uintptr_t 제한=보드밀리초()+1000;
-    while(lengte_VALUE){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>제한)return -1;
+    if(voorsien_stand==2){while(lengte_VALUE){unsigned char Volgende_item[32],toevoer[33];memcpy(toevoer,모의씨앗,32);toevoer[32]=0;원격요약(toevoer,33,Volgende_item);
+        toevoer[32]=1;원격요약(toevoer,33,모의씨앗);memset(toevoer,0,33);
+        unsigned aantal=lengte_VALUE<32?lengte_VALUE:32;memcpy(bestemming_VALUE,Volgende_item,aantal);memset(Volgende_item,0,32);bestemming_VALUE+=aantal;lengte_VALUE-=aantal;}return 0;}
+    uintptr_t Limiet=보드밀리초()+1000;
+    while(lengte_VALUE){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>Limiet)return -1;
         if(!(난수저장기(0x24)&255))continue;uint32_t VALUE=난수저장기(0x20);
         for(unsigned 순번=0;순번<4&&lengte_VALUE;순번++,lengte_VALUE--){*bestemming_VALUE++=VALUE&255;VALUE>>=8;}}
     return 0;

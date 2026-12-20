@@ -27,8 +27,8 @@ def executar_comando():
     일꾼 = threading.Thread(target=eco_resposta, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            máquina = máquina_virtual(Posición / ('build/kernel.' + 종류), 종류)
+        for tipo in ('elf', 'iso'):
+            máquina = máquina_virtual(Posición / ('build/kernel.' + tipo), tipo)
             try:
                 for sprint_VALOR in range(2):
                     máquina.Orde('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
@@ -42,8 +42,8 @@ def executar_comando():
                 máquina.Orde('javac Hello.java', ['Exit: 0'])
                 máquina.Orde('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 máquina.Orde('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                RESULTANTE[종류] = máquina.LOG_fila.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX Ficheiro/공유 Posición/삭제 수명/ENDEREZO protexer_VALOR/UDP/표준 입력/기존 Java', flush=True)
+                RESULTANTE[tipo] = máquina.LOG_fila.decode('utf-8', 'replace')
+                print('PASS:', tipo, 'POSIX Ficheiro/공유 Posición/삭제 수명/ENDEREZO protexer_VALOR/UDP/표준 Entrada/기존 Java', flush=True)
             finally:
                 máquina.Pechar()
         assert b'posix-udp' in RECIBIDO_datos and b'truncate' in RECIBIDO_datos and b'' in RECIBIDO_datos

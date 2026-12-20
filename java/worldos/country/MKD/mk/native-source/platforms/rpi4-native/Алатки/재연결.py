@@ -19,7 +19,7 @@ def Изврши_наредба(Word_СМС):
 def Изврши_2():
     анализатор_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     анализатор_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 провери')
-    анализатор_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
+    анализатор_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 Измени·컴파일한 libassh.a 사용')
     анализатор_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     анализатор_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     Аргументи = анализатор_48ee4b1b.parse_args()
@@ -50,15 +50,15 @@ def Изврши_2():
     if Аргументи.tinycc:
         if not Аргументи.sdk:
             анализатор_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = Аргументи.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        развој = Аргументи.sdk.resolve()
+        산술 = sorted((развој / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (развој / 'usr/include/stdio.h').is_file():
             анализатор_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [селекција_VALUE for селекција_VALUE in Подесувања if селекција_VALUE != '-mgeneral-regs-only']
         одредиште_VALUE = 새묶음 / '번역기.o'
         Изврши_наредба([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', Project_корен / '시언어번역기', '-I', Project_корен / 'vendor/tinycc', '-I', Project_корен / 'корисник',
-             '-I', верзија_систем / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', Project_корен / '시언어번역기/번역기.c', '-o', одредиште_VALUE])
+             '-I', верзија_систем / 'ccompiler', '-isystem', развој / 'usr/include', '-c', Project_корен / '시언어번역기/번역기.c', '-o', одредиште_VALUE])
         Изврши_наредба([приклучок, '--gc-sections', '-T', Project_корен / 'корисник/Врска_Распоред.ld', '-z', 'max-page-size=4096',
              '-o', верзија_систем / 'user/cc.elf', верзија_систем / 'user/start.o', верзија_систем / 'user/runtime.o', одредиште_VALUE] +
              [верзија_систем / 'ccompiler' / (Име + '.o') for Име in ('заеднички_јазик_за_време_на_извршување_Поддршка', 'Изврши_2', '미리번역', '되돌림')] +

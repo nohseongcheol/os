@@ -165,10 +165,10 @@ public final class 명령해석기 {
         return 보드.사용자실행(번호);
     }
     static void 글바이트(int 파일, int 값) { 기억파일.쓰기(파일, 값); }
-    static void 정적파일(String 이름, String 내용) {
+    static void 정적파일(String enkarna, String 내용) {
         // 꾸러미 파일명은 ASCII. 파일 내용은 UTF-8로 저장한다.
-        기억파일.경로시작(이름.length());
-        for (int 반복자리 = 0; 반복자리 < 이름.length(); 반복자리++) 기억파일.경로바이트(반복자리, 이름.charAt(반복자리));
+        기억파일.경로시작(enkarna.length());
+        for (int 반복자리 = 0; 반복자리 < enkarna.length(); 반복자리++) 기억파일.경로바이트(반복자리, enkarna.charAt(반복자리));
         int 파일 = 기억파일.열기(193); if (파일 < 0) return;
         for (int 반복자리 = 0; 반복자리 < 내용.length(); 반복자리++) {
             int 문자값 = 내용.charAt(반복자리);
@@ -190,25 +190,25 @@ public final class 명령해석기 {
         단말.쓰기("  Ctrl+Shift+U: Unicode hex → Enter | Right Alt: AltGr\n");
         단말.쓰기("  help input | vi: i ... Esc :wq | Ctrl+Shift+T: + terminal\n");
     }
-    static int 예제경로(String 이름) {
+    static int 예제경로(String enkarna) {
         int 바이트수 = 0;
-        for (int 반복자리 = 0; 반복자리 < 이름.length(); 반복자리++) { int 문자값 = 이름.charAt(반복자리); if (문자값 >= 0xd800 && 문자값 <= 0xdfff) return -22; 바이트수 += 문자값 < 128 ? 1 : 문자값 < 2048 ? 2 : 3; }
+        for (int 반복자리 = 0; 반복자리 < enkarna.length(); 반복자리++) { int 문자값 = enkarna.charAt(반복자리); if (문자값 >= 0xd800 && 문자값 <= 0xdfff) return -22; 바이트수 += 문자값 < 128 ? 1 : 문자값 < 2048 ? 2 : 3; }
         int 처리값 = 기억파일.경로시작(바이트수); if (처리값 < 0) return 처리값;
         int 자리 = 0;
-        for (int 반복자리 = 0; 반복자리 < 이름.length(); 반복자리++) {
-            int 문자값 = 이름.charAt(반복자리);
+        for (int 반복자리 = 0; 반복자리 < enkarna.length(); 반복자리++) {
+            int 문자값 = enkarna.charAt(반복자리);
             if (문자값 < 128) 기억파일.경로바이트(자리++, 문자값);
             else if (문자값 < 2048) { 기억파일.경로바이트(자리++, 0xc0 | (문자값 >> 6)); 기억파일.경로바이트(자리++, 0x80 | (문자값 & 63)); }
             else { 기억파일.경로바이트(자리++, 0xe0 | (문자값 >> 12)); 기억파일.경로바이트(자리++, 0x80 | ((문자값 >> 6) & 63)); 기억파일.경로바이트(자리++, 0x80 | (문자값 & 63)); }
         }
         return 0;
     }
-    static int 예제폴더(String 이름) {
-        int 처리값 = 예제경로(이름); if (처리값 < 0) return 처리값;
+    static int 예제폴더(String enkarna) {
+        int 처리값 = 예제경로(enkarna); if (처리값 < 0) return 처리값;
         처리값 = 기억파일.폴더만들기(); return 처리값 == -17 ? 0 : 처리값;
     }
-    static int 예제파일(String 이름, String 자료) {
-        int 처리값 = 예제경로(이름); if (처리값 < 0) return 처리값;
+    static int 예제파일(String enkarna, String 자료) {
+        int 처리값 = 예제경로(enkarna); if (처리값 < 0) return 처리값;
         int 파일 = 기억파일.열기(193); if (파일 == -17) return 0; if (파일 < 0) return 파일;
         for (int 반복자리 = 0; 반복자리 < 자료.length(); 반복자리 += 2) {
             처리값 = 기억파일.쓰기(파일, 십육(자료.charAt(반복자리)) * 16 + 십육(자료.charAt(반복자리 + 1)));
@@ -331,9 +331,9 @@ public final class 명령해석기 {
         }
         else if (같음(0, "samples")) { 꾸러미.준비(); 단말.쓰기("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
-            int 언어 = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (토큰수 != 2 || 언어 < 0) 단말.쓰기("example java|c|python: 출력, 파일, 네트워크, 그래픽, Java Swing 창 예제\n");
-            else { int 처리값 = 예제꾸러미.설치(언어); if (처리값 < 0) { 오류(처리값); if (처리값 == -28) 단말.쓰기("RAM full: remove unused files, then retry example\n"); } else 단말.쓰기("EXAMPLES READY /example (existing files kept)\n"); }
+            int ɔl = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
+            if (토큰수 != 2 || ɔl < 0) 단말.쓰기("example java|c|python: 출력, 파일, 네트워크, 그래픽, Java Swing 창 예제\n");
+            else { int 처리값 = 예제꾸러미.설치(ɔl); if (처리값 < 0) { 오류(처리값); if (처리값 == -28) 단말.쓰기("RAM full: remove unused files, then retry example\n"); } else 단말.쓰기("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {
             int 형식 = 실행형식();
@@ -346,7 +346,7 @@ public final class 명령해석기 {
     }
     public static void 실행() {
         꾸러미.준비();
-        for (int 언어 = 0; 언어 < 3; 언어++) { int 처리값 = 예제꾸러미.설치(언어); if (처리값 < 0) 오류(처리값); }
+        for (int ɔl = 0; ɔl < 3; ɔl++) { int 처리값 = 예제꾸러미.설치(ɔl); if (처리값 < 0) 오류(처리값); }
         도움말();
         while (true) {
             창세션.처리(); if (창세션.재개()) continue;

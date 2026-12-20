@@ -10,14 +10,14 @@ ELF Klasa_WARTOŚĆ, CPU Rodzaj_WARTOŚĆ, program_f5044b9b 헤더와 punkt_wej�
 기존에는 `JKOROS` ABI note를 가진 własny Wykonaj_polecenie 파일만 허용했고, Linux 바이너리는
 호환되지 않았다. ARM64 Linux는 SVC의 x8에 Linux 시스템 호출 번호를 넣는다.
 같은 번호를 własny ABI로 해석하면 다른 동작이 되므로 두 경로를 구분한다.
-[Linux syscall ABI 설명](https://man7.org/linux/man-pages/man2/syscall.2.html)
+[Linux syscall ABI Opis](https://man7.org/linux/man-pages/man2/syscall.2.html)
 
 ## 이번 반영
 
 | wejście_WARTOŚĆ | Wykonaj_polecenie 방법 | wsparcie_WARTOŚĆ obcinać |
 |---|---|---|
 | własny ABI의 ARM64 ELF | `./인사`, `/작업/인사`, `run 인사` | 확장자 없이 Wykonaj_polecenie; 내용이 ELF이면 `.txt`라는 이름도 동일 |
-| Linux ARM64 statyczny_WARTOŚĆ ELF | `run --linux 리눅스인사 한글인수` | 아래 시스템 호출·Adres·Rozmiar 제한을 만족하는 program_f5044b9b |
+| Linux ARM64 statyczny_WARTOŚĆ ELF | `run --linux 리눅스인사 한글인수` | Do_dołu 시스템 호출·Adres·Rozmiar 제한을 만족하는 program_f5044b9b |
 | 텍스트를 `.elf`로 이름만 zmienić_WARTOŚĆ | Wykonaj_polecenie odrzucić_WARTOŚĆ | 확장자로 Wykonaj_polecenie 파일을 인정하지 않음 |
 | x86/x86-64, ARM32 Wykonaj_polecenie nazwa_pliku | Wykonaj_polecenie odrzucić_WARTOŚĆ | AArch64 전용이며 CPU instrukcja_WARTOŚĆ kompilator_narzędzie 없음 |
 | 일반 glibc/musl program_f5044b9b, PIE, 공유 biblioteka | 아직 미지원 | 동적 로더·재배치·TLS·mmap·시그널 등 dołączać_wpis 이식 필요 |
@@ -45,11 +45,11 @@ polski FUNKCJA_WARTOŚĆ 이름을 붙이는 것만으로 własny ABI 호환이 
 | Linux 호출 | INDEKS | bieżący_towar 제약 |
 |---|---:|---|
 | read / write / close / lseek | 63 / 64 / 57 / 62 | RAM 파일과 표준 We_Wy; wejście_WARTOŚĆ 대기는 EAGAIN 가능 |
-| openat / unlinkat | 56 / 35 | AT_FDCWD 또는 절대 ścieżka_2; 파일만, 제한된 플래그 |
+| openat / unlinkat | 56 / 35 | AT_FDCWD 또는 절대 ścieżka_2; 파일만, 제한된 Flagi |
 | ftruncate / fsync | 46 / 82 | RAM nazwa_pliku; fsync가 영속 저장을 의미하지 않음 |
 | exit / exit_group | 93 / 94 | bieżący_towar program_f5044b9b wyjść_program |
 | brk | 214 | własny przestrzeń_użytkownika sterta_WARTOŚĆ obcinać; awaria_WARTOŚĆ 시 Wstecz_towar break Zwrot_KR |
-| clock_gettime | 113 | CLOCK_MONOTONIC만, 밀리초 rozdzielczość_WARTOŚĆ |
+| clock_gettime | 113 | CLOCK_MONOTONIC만, milisekunda rozdzielczość_WARTOŚĆ |
 | getpid / gettid | 172 / 178 | 한 przestrzeń_użytkownika Wykonaj_polecenie 흐름의 identyfikator_WARTOŚĆ |
 
 미지원 번호는 `-ENOSYS`를 반환한다. Linux ABI의 socket, fork/clone/execve,
@@ -76,7 +76,7 @@ cd /home/user/jkoros/platforms/rpi4-native
 make test-elf
 ```
 
-시험은 `예제/리눅스ABI/Uruchom_2.S`와 `인사.c`를 Linux AArch64 대상으로 컴파일해,
+시험은 `przykład/리눅스ABI/Uruchom_2.S`와 `인사.c`를 Linux AArch64 대상으로 컴파일해,
 **JKOROS note가 없는 확장자 없는 Wykonaj_polecenie nazwa_pliku** `build/verification/elf/리눅스인사`를
 만든다. 같은 바이트를 Dalej_towar 두 경로로 실행한다.
 

@@ -2,16 +2,16 @@
 
 대상은 `platforms/rpi4-native`의 Asli Java kernel_VALUE, ruang_pengguna JVM, C mesin Sambung,
 TCP/UDP·FTP, C 번역기 이식부, MicroPython 이식부, bangun·Jalankan_perintah·pengujian 도구다.
-`golang/worldos/나라/KOR/kodeSumber`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
+`golang/worldos/desa/KOR/kodeSumber`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
 x86 Java 커널과 공용 x86·ARM64 미리 번역기의 Asli 선언도 명명 검사에 포함한다.
-Linux 실행판의 host alat, OpenJDK 보조 alat 및 eksternal_VALUE 배포 sumber_pohon 전체를
+Linux 실행판의 host alat, OpenJDK 보조 alat 및 eksternal_VALUE Distribusi sumber_pohon 전체를
 한국어로 coba_lagi_VALUE 작성했다는 뜻은 아니다.
 
 ## 명명 원칙과 말의 근거
 
 - 명사는 자료의 역할을 나타낸다: `file_handel`, `serekan_nomor_port`, `memori_dinamis`, `keyboard`.
 - 함수는 행위를 나타낸다: `Baca`, `Tulis`, `Buka`, `Tutup`, `망주소묶기`, `eksekusi_apl`.
-- TCP의 이어진 byte_VALUE 흐름과 UDP의 경계 있는 자료를 `koneksi`와 `전문통로`로 구별한다.
+- TCP의 이어진 byte_VALUE 흐름과 UDP의 batas 있는 자료를 `koneksi`와 `전문통로`로 구별한다.
 - 짧은 영어 변수도 쓰임에 따라 `panjang_VALUE`, `data_posisi`, `LOOKUP_INDEX`, `반환값`으로 풀어 쓴다.
   순번·임시 산술값처럼 여러 역할에 재사용되는 변수는 `순번`, `첫째값`, `SECOND_VALUE`으로 구별한다.
 - 이름이 같아도 eksternal_VALUE 구조체의 필드와 Asli 변수는 별도로 분석한다.
@@ -29,7 +29,7 @@ Linux 실행판의 host alat, OpenJDK 보조 alat 및 eksternal_VALUE 배포 sum
 이 kamus 근거를 특정 중세 문헌의 최초 출현이나 공인 전산 번역으로 확대하지 않는다.
 공인 표준 TRANSLATE_sumber·국어사 전문 감수를 마쳤다는 뜻도 아니다.
 
-| 기능 | 채택한 Nama_2 | 이유 |
+| 기능 | 채택한 Nama_2 | alasan |
 |---|---|---|
 | TCP Socket | koneksi | 상대와 연결되어 urutan_VALUE 있는 바이트를 주고받음 |
 | ServerSocket | terima_port | 새 연결이 들어오는 접점 |
@@ -37,14 +37,14 @@ Linux 실행판의 host alat, OpenJDK 보조 alat 및 eksternal_VALUE 배포 sum
 | InputStream / OutputStream | aliran_input / aliran_output | 들어오고 나가는 바이트의 urutan_VALUE |
 | heap / stack | memori_dinamis / memori_tumpukan | alokasi_Storage 방식과 쌓고 꺼내는 arsitektur |
 | thread / keyboard | tugasLatar / keyboard | 이어지는 실행과 글쇠의 ARRAY_VALUE |
-| exception / timeout | pengecualian / tunggu_TIMEOUT_pengecualian | 정상 처리에서 벗어남과 그 구체적 이유 |
+| exception / timeout | pengecualian / tunggu_TIMEOUT_pengecualian | 정상 처리에서 벗어남과 그 구체적 alasan |
 
 ## 경로와 대응표
 
 | implementasi | Indonesia jalur |
 |---|---|
 | kernel_VALUE·shell·berkas lapisan_VALUE | `kodeSumber/*.java` |
-| ruang_pengguna JVM | `ruang_pengguna/자바/자바가상기계.java` |
+| ruang_pengguna JVM | `ruang_pengguna/Java/자바가상기계.java` |
 | ARM64 mesin Sambung | `mesin/*.c`, `awal_mesin/` |
 | TCP·UDP·FTP | `jaringan_tumpuk/jaringan_tumpuk.c`, `jaringan_tumpuk/transfer_file.c` |
 | C 번역기 이식 | `시언어번역기/` |
@@ -61,8 +61,8 @@ jalur 이동은 berkas 대응표를 함께 본다. 기존 `tools/*.py`는 Indone
 ## 보존하는 SD Nama_2
 
 `public`, `class`, `int`는 예약어다. `String`, `main`, 배열의 `length`는 예약어가 아니다.
-saat_ini_item 다섯 Java 예제는 `jalankan()`·`실행인수`·Indonesia 화면/alur_VALUE API를 사용해
-예약어·리터럴 외의 식별자를 한국어로 작성한다. 화면/가닥은 표준 객체를
+saat_ini_item 다섯 Java 예제는 `jalankan()`·`실행인수`·Indonesia layar/alur_VALUE API를 사용해
+예약어·리터럴 외의 식별자를 한국어로 작성한다. layar/가닥은 표준 객체를
 감싸지 않고 Asli JVM에 직접 구현했다. 자세한 계약은 [Indonesia Java API](../한국어자바/baca_saya_eb81d7d9.md)를 본다.
 
 표준 javac는 string_VALUE 리터럴에 `java.lang.String`, string_VALUE 결합에 `StringBuilder`
@@ -77,7 +77,7 @@ TinyCC·lwIP·MicroPython이 요구하는 Konfigurasi 매크로와 헤더 이름
 Asli C 함수의 sumber_pohon 이름은 한국어이며, [기계연결이름.h](기계연결이름.h)가
 기존 AOT·어셈블리·SDK에 공개한 mesin 심볼과 연결한다.
 Python의 `__init__`, `setUp`, `handle`, 표준 modul_VALUE nilai_atribut, 명령행 옵션과 JSON 키도
-eksternal_VALUE 계약이다. `build/`, 배포 바이너리 이름과 `/sdk`는 기존 Jalankan_perintah 경로를 유지한다.
+eksternal_VALUE 계약이다. `build/`, Distribusi 바이너리 이름과 `/sdk`는 기존 Jalankan_perintah 경로를 유지한다.
 eksternal_VALUE 원본은 `vendor/`에서 이용허락·해시와 함께 관리한다.
 
 ## 검사와 재실행
@@ -138,7 +138,7 @@ ASCII 파일명과 Python의 영어 deklarasi_4f4f026b 위치를 기록한다.
 기존 호환 진입점에는 영어 이름이 남아 있다. 따라서 전체 저장소가
 예약어 외 100% 한국어라고 판정하지 않는다.
 `alat/명명검사.py --시언어`는 Aktif ARM64 소스의 deklarasi_4f4f026b, C 의미 Analisis_VALUE,
-x86 Java 커널과 공용 번역기의 Asli deklarasi_4f4f026b, Java 예제 전체 pengidentifikasi_VALUE,
+x86 Java 커널과 공용 번역기의 Asli deklarasi_4f4f026b, Java misal 전체 pengidentifikasi_VALUE,
 ARM64 Python 예제와 직접 GUI/가닥에 표준 래퍼가 없는지를 별도로 검사한다.
 
 ## saat_ini_item 기능을 기준으로 보완한 Nama_2
@@ -156,7 +156,7 @@ berkas 이름은 주된 기능을 나타내고, fungsi_VALUE 이름은 행동을
 | `profile`, `heap_words` | `실행대상`, `동적기억낱말수` | kernel_VALUE·ruang_pengguna 구분과 alokasi_Storage Memori_VALUE 공간의 mesin 낱말 수 |
 | `pc`, `op` | `perintah_posisi`, `명령번호` | 바이트코드에서의 위치와 수행할 명령의 INDEX |
 | `x`, `y`, `w`, `h` | `koordinat_x`, `Y_koordinat`, `영역너비`, `영역높이` | jarak_jauh_VALUE 화면의 위치와 직사각형 Ukuran |
-| `p`, `n`, `i`, `j` | `data_posisi`, `VALUE`, `순번`, `안쪽순번` | jarak_jauh_VALUE 화면 data·angka_VALUE·sprint_VALUE posisi_INDEX; 파일별 기능을 확인해 적용 |
+| `p`, `n`, `i`, `j` | `data_posisi`, `VALUE`, `순번`, `안쪽순번` | jarak_jauh_VALUE layar data·angka_VALUE·sprint_VALUE posisi_INDEX; 파일별 기능을 확인해 적용 |
 | `aot_heap_info`, `__stack_top` | `미리번역기억조회`, `커널쌓임공간끝` | mesin Sambung 규약을 유지하면서 Asli 소스에서 사용하는 Nama_2 |
 | `앞캐리지` | `앞줄복귀` | 앞서 받은 문자가 줄복귀였는지 기억하여 중복 줄바꿈을 막음 |
 
@@ -164,7 +164,7 @@ berkas 이름은 주된 기능을 나타내고, fungsi_VALUE 이름은 행동을
 추가로 보존한 C·POSIX/lwIP/libassh 이름의 이유는
 [standar_nama_Bukti.json](standar_nama_Bukti.json)에 기록한다.
 `시언어번역기/번역기.c`는 TinyCC eksternal_VALUE 원문을 포함하는 Sambung 파일로 Asli 선언이 없어서
-C Asli deklarasi_4f4f026b 분석에서는 제외한다. aktual_data kernel_VALUE 빌드에서는 계속 컴파일한다.
+C Asli deklarasi_4f4f026b 분석에서는 제외한다. aktual_data kernel_VALUE 빌드에서는 Lanjut 컴파일한다.
 
 ### 말의 뿌리와 새로운 복합 Nama_2
 

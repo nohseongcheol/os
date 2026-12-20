@@ -4,16 +4,16 @@
 #include <string.h>
 #include <bearssl_hash.h>
 extern uintptr_t 보드밀리초(void);
-typedef struct 기억조각 { size_t 길이; struct 기억조각 *다음; int 사용; } 기억조각;
+typedef struct 기억조각 { size_t 길이; struct 기억조각 *Кейинги; int 사용; } 기억조각;
 static unsigned char 기억터[2*1024*1024] __attribute__((aligned(16)));
 static 기억조각 *첫조각;
 void *원격할당(size_t 길이) {
     if (!길이 || 길이>sizeof(기억터)-64) return 0;
     길이=(길이+15)&~(size_t)15;
     if(!첫조각){첫조각=(void*)기억터;첫조각->길이=sizeof(기억터)-32;}
-    for(기억조각 *조각=첫조각;조각;조각=조각->다음)if(!조각->사용&&조각->길이>=길이){
+    for(기억조각 *조각=첫조각;조각;조각=조각->Кейинги)if(!조각->사용&&조각->길이>=길이){
         if(조각->길이>=길이+64){기억조각 *새조각=(void*)((char*)조각+32+길이);
-            새조각->길이=조각->길이-길이-32;새조각->다음=조각->다음;새조각->사용=0;조각->다음=새조각;조각->길이=길이;}
+            새조각->길이=조각->길이-길이-32;새조각->Кейинги=조각->Кейинги;새조각->사용=0;조각->Кейинги=새조각;조각->길이=길이;}
         조각->사용=1;return(char*)조각+32;
     }return 0;
 }
@@ -21,7 +21,7 @@ void 원격해제(void *주소) {
     if(!주소)return;기억조각 *조각=(void*)((char*)주소-32);
     volatile unsigned char *지움=주소;for(size_t 순번=0;순번<조각->길이;순번++)지움[순번]=0;
     조각->사용=0;
-    for(조각=첫조각;조각&&조각->다음;){if(!조각->사용&&!조각->다음->사용){조각->길이+=32+조각->다음->길이;조각->다음=조각->다음->다음;}else 조각=조각->다음;}
+    for(조각=첫조각;조각&&조각->Кейинги;){if(!조각->사용&&!조각->Кейинги->사용){조각->길이+=32+조각->Кейинги->길이;조각->Кейинги=조각->Кейинги->Кейинги;}else 조각=조각->Кейинги;}
 }
 void *원격재할당(void *주소,size_t 길이){
     if(!주소)return 원격할당(길이);if(!길이){원격해제(주소);return 0;}
@@ -35,7 +35,7 @@ char *strncpy(char *목적,const char *원본,size_t 길이){size_t 순번=0;for
 char *strncat(char *목적,const char *원본,size_t 길이){char *끝=목적+strlen(목적);while(길이--&&*원본)*끝++=*원본++;*끝=0;return 목적;}
 int strncasecmp(const char *가,const char *나,size_t 길이){while(길이--){unsigned 첫글자=*가++,둘째글자=*나++;if(첫글자>='A'&&첫글자<='Z')첫글자+=32;if(둘째글자>='A'&&둘째글자<='Z')둘째글자+=32;if(첫글자!=둘째글자)return(int)첫글자-(int)둘째글자;if(!첫글자)break;}return 0;}
 int strcasecmp(const char *가,const char *나){return strncasecmp(가,나,(size_t)-1);}
-char *strtok_r(char *말,const char *구분,char **다음){if(!말)말=*다음;while(*말&&strchr(구분,*말))말++;if(!*말){*다음=말;return 0;}char *처음=말;while(*말&&!strchr(구분,*말))말++;if(*말)*말++=0;*다음=말;return 처음;}
+char *strtok_r(char *말,const char *구분,char **Кейинги){if(!말)말=*Кейинги;while(*말&&strchr(구분,*말))말++;if(!*말){*Кейинги=말;return 0;}char *처음=말;while(*말&&!strchr(구분,*말))말++;if(*말)*말++=0;*Кейинги=말;return 처음;}
 unsigned long strtoul(const char *말, char **끝, int 밑) {
     const char *원문=말;unsigned long 값=0;int 음수=0,넘침=0;
     while(*말==' '||(*말>=9&&*말<=13))말++;
@@ -74,9 +74,9 @@ int 원격난수(unsigned char *목적,unsigned 길이){
         if(!차이){for(unsigned 순번=0;순번<32;순번++)모의씨앗[순번]=자료[8+순번];for(unsigned 순번=0;순번<40;순번++)자료[순번]=0;씨앗상태=2;}
         else {씨앗상태=1;난수저장기(0)=(난수저장기(0)&~0x1fffu)|1;}
     }
-    if(씨앗상태==2){while(길이){unsigned char 다음[32],입력[33];memcpy(입력,모의씨앗,32);입력[32]=0;원격요약(입력,33,다음);
+    if(씨앗상태==2){while(길이){unsigned char Кейинги[32],입력[33];memcpy(입력,모의씨앗,32);입력[32]=0;원격요약(입력,33,Кейинги);
         입력[32]=1;원격요약(입력,33,모의씨앗);memset(입력,0,33);
-        unsigned 수=길이<32?길이:32;memcpy(목적,다음,수);memset(다음,0,32);목적+=수;길이-=수;}return 0;}
+        unsigned 수=길이<32?길이:32;memcpy(목적,Кейинги,수);memset(Кейинги,0,32);목적+=수;길이-=수;}return 0;}
     uintptr_t 제한=보드밀리초()+1000;
     while(길이){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>제한)return -1;
         if(!(난수저장기(0x24)&255))continue;uint32_t 값=난수저장기(0x20);

@@ -5,7 +5,7 @@ package Dansk.eget;
 public final class datagram_Kanal {
     private final java.net.DatagramSocket Standard_slutpunkt;
     private datagram_Kanal(int portnummer) throws I_O_undtagelse {
-        try { Standard_slutpunkt = 통신.Åbn(portnummer);
+        try { Standard_slutpunkt = kommunikation.Åbn(portnummer);
         } catch (java.io.IOException fejl) { throw KONVERTER_undtagelse.I_O(fejl); }
         catch (RuntimeException fejl) { throw KONVERTER_undtagelse.Udfør_kommando(fejl); }
     }
@@ -15,21 +15,21 @@ public final class datagram_Kanal {
         catch (RuntimeException fejl) { throw KONVERTER_undtagelse.Udfør_kommando(fejl); }
     }
     public void maile(String mail, int portnummer, String data) throws I_O_undtagelse {
-        try { 통신.maile(Standard_slutpunkt, mail, portnummer, data);
+        try { kommunikation.maile(Standard_slutpunkt, mail, portnummer, data);
         } catch (java.io.IOException fejl) { throw KONVERTER_undtagelse.I_O(fejl); }
         catch (RuntimeException fejl) { throw KONVERTER_undtagelse.Udfør_kommando(fejl); }
     }
     public String modtage() throws I_O_undtagelse {
-        try { return 통신.modtage(Standard_slutpunkt);
+        try { return kommunikation.modtage(Standard_slutpunkt);
         } catch (java.io.IOException fejl) { throw KONVERTER_undtagelse.I_O(fejl); }
         catch (RuntimeException fejl) { throw KONVERTER_undtagelse.Udfør_kommando(fejl); }
     }
-    public void TIMEOUT(int 밀리초) throws I_O_undtagelse {
-        try { 통신.TIMEOUT(Standard_slutpunkt, 밀리초);
+    public void TIMEOUT(int millisekund) throws I_O_undtagelse {
+        try { kommunikation.TIMEOUT(Standard_slutpunkt, millisekund);
         } catch (java.io.IOException fejl) { throw KONVERTER_undtagelse.I_O(fejl); }
         catch (RuntimeException fejl) { throw KONVERTER_undtagelse.Udfør_kommando(fejl); }
     }
     public int portnummer() { return Standard_slutpunkt.getLocalPort(); }
     public boolean it_lukket() { return Standard_slutpunkt.isClosed(); }
-    public void Luk() { 통신.Luk(Standard_slutpunkt); }
+    public void Luk() { kommunikation.Luk(Standard_slutpunkt); }
 }

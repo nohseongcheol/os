@@ -8,13 +8,13 @@ public final class kasutaja {
     public static native int kinnitamine_failisalvestusruum(int 파일서술자);
     public static native int 파일읽기(int[] Nimi_2, int[] andmed);
     public static native int kirjutamine_märk_VALUE(int 문자);
-    public static native int kirjutamine_Fail(int[] Nimi_2, int[] andmed, int 길이);
+    public static native int kirjutamine_Fail(int[] Nimi_2, int[] andmed, int pikkus);
     public static native int Kirjutamine(String Sisu_VALUE);
     public static native int 인수개수();
     public static native String Argumendid(int INDEX);
     public static native int 실행권한();
     public static native int avama_võrk(int kohalik_port);
-    public static native int saatma_andmed(int pide_VALUE, int ADDRESS, int sihtkoht_port, int[] andmed, int 길이);
+    public static native int saatma_andmed(int pide_VALUE, int ADDRESS, int sihtkoht_port, int[] andmed, int pikkus);
     public static native int saama_andmed(int pide_VALUE, int[] andmed, int 제한밀리초);
     public static native int Sule_võrk(int pide_VALUE);
     public static native int 내주소();

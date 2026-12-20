@@ -70,7 +70,7 @@ public final class piqujijjutiliriji_syntax {
             if (일치여부) { for (int 안쪽자리 = 0; 안쪽자리 < atuutilik_takininga[piliqqittaajuq_nalunaiqsimavik]; 안쪽자리++) 넣기(변수값[piliqqittaajuq_nalunaiqsimavik * 256 + 안쪽자리]); return; }
         }
     }
-    static boolean 단어(int 낱말번호, int 중첩깊이) {
+    static boolean ᐅᖃᐅᓯᖅ(int 낱말번호, int 중첩깊이) {
         int 읽는자리 = 시작[중첩깊이 * 128 + 낱말번호], 끝자리 = 끝[중첩깊이 * 128 + 낱말번호], 기준자리 = 중첩깊이 * 4096, 따옴표 = 0;
         if (읽는자리 < 끝자리 && pivviujuq[기준자리 + 읽는자리] == '~' && (읽는자리 + 1 == 끝자리 || pivviujuq[기준자리 + 읽는자리 + 1] == '/')) { 넣기('/'); 읽는자리++; }
         while (읽는자리 < 끝자리) {
@@ -139,15 +139,15 @@ public final class piqujijjutiliriji_syntax {
                         if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { tammarniq("입력 전환이 겹쳤습니다"); return; } 입력쪽 = ++piliqqittaajuq_nalunaiqsimavik; } else { if (출력쪽 >= 0) { tammarniq("출력 전환이 겹쳤습니다"); return; } 출력쪽 = ++piliqqittaajuq_nalunaiqsimavik; 출력방식 = 자료종류; } continue; }
                         if (명령해석기.토큰수 == 32) { tammarniq("인수가 너무 많습니다"); return; }
                         int aturniqarnirainiq_nalunaiqsimavik = 명령해석기.토큰수++; 명령해석기.시작점[aturniqarnirainiq_nalunaiqsimavik] = 쓴수;
-                        if (!단어(piliqqittaajuq_nalunaiqsimavik, 중첩깊이)) return;
+                        if (!ᐅᖃᐅᓯᖅ(piliqqittaajuq_nalunaiqsimavik, 중첩깊이)) return;
                         명령해석기.takininga_atuutilik[aturniqarnirainiq_nalunaiqsimavik] = 쓴수 - 명령해석기.시작점[aturniqarnirainiq_nalunaiqsimavik];
                     }
                     연결중 = 이전자리 || kasurli_ingirrania_aulataup || 입력쪽 >= 0 || 출력쪽 >= 0;
-                    if (연결중 && (명령해석기.같음(0, "vi") || 명령해석기.같음(0, "edit") || 명령해석기.같음(0, "load") || 명령해석기.같음(0, "gui") || 명령해석기.같음(0, "terminal") || 명령해석기.같음(0, "sh") || 명령해석기.같음(0, "source"))) { tammarniq("ilaliujjarvilik 명령과 piqujijjut 파일은 I_O 전환이나 ingirrania_aulataup_atuutilik 연결에 쓸 수 없습니다"); return; }
+                    if (연결중 && (명령해석기.같음(0, "vi") || 명령해석기.같음(0, "edit") || 명령해석기.같음(0, "load") || 명령해석기.같음(0, "gui") || 명령해석기.같음(0, "terminal") || 명령해석기.같음(0, "sh") || 명령해석기.같음(0, "source"))) { tammarniq("ilaliujjarvilik 명령과 piqujijjut 파일은 I_O 전환이나 ingirrania_aulataup_atuutilik 연결에 쓸 ᓈᓴᐅᑦ 없습니다"); return; }
                     셸입출력.시작(이전자리, kasurli_ingirrania_aulataup);
                     for (int 입출력바꿈 = 0; 입출력바꿈 < 2; 입출력바꿈++) {
                         int 항목자리 = 입출력바꿈 == 0 ? 입력쪽 : 출력쪽; if (항목자리 < 0) continue;
-                        int 시작자리 = 쓴수; if (!단어(항목자리, 중첩깊이)) { 셸입출력.끝(); return; }
+                        int 시작자리 = 쓴수; if (!ᐅᖃᐅᓯᖅ(항목자리, 중첩깊이)) { 셸입출력.끝(); return; }
                         int 처리값 = 기억파일.aqqut_pigiarli(쓴수 - 시작자리);
                         for (int 안쪽자리 = 시작자리; 처리값 >= 0 && 안쪽자리 < 쓴수; 안쪽자리++) 처리값 = 기억파일.aqqut_byte(안쪽자리 - 시작자리, 명령해석기.토큰[안쪽자리]);
                         if (처리값 >= 0) 처리값 = 기억파일.matuirli(입출력바꿈 == 0 ? 0 : 출력방식 == 6 ? 1089 : 577);

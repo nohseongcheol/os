@@ -14,15 +14,15 @@ static void 글내보내기(const char *ùsòròokwū_datà){while(*ùsòròokw�
 static void 수치(unsigned 개수){char 둘째값[12];int 순번=0;do{둘째값[순번++]='0'+개수%10;개수/=10;}while(개수);while(순번)baịtị_datà(둘째값[--순번]);}
 static void gàa_valuu(int 행위치,int 열위치){글내보내기("\033[");수치(행위치);baịtị_datà(';');수치(열위치);baịtị_datà('H');}
 static int 이전항목(int 자료위치){if(자료위치){자료위치--;while(자료위치>0&&(SMS[자료위치]&192)==128)자료위치--;}return 자료위치;}
-static int 다음(int 자료위치){if(자료위치<ogologo_valuu){자료위치++;while(자료위치<ogologo_valuu&&(SMS[자료위치]&192)==128)자료위치++;}return 자료위치;}
+static int Òsòtè(int 자료위치){if(자료위치<ogologo_valuu){자료위치++;while(자료위치<ogologo_valuu&&(SMS[자료위치]&192)==128)자료위치++;}return 자료위치;}
 static int Bido(int 자료위치){while(자료위치>0&&SMS[자료위치-1]!='\n')자료위치--;return 자료위치;}
 static int mèdebe_Nnokwata(int 자료위치){while(자료위치<ogologo_valuu&&SMS[자료위치]!='\n')자료위치++;return 자료위치;}
-static int 너비(unsigned koòdù_nkeakàrà){return koòdù_nkeakàrà>=196?2:1;}
-static int ọgbàràogō(int 자료위치){int koòdù_nkeakàrà=0;for(int 순번=Bido(자료위치);순번<자료위치;순번=다음(순번))koòdù_nkeakàrà+=SMS[순번]=='\t'?4-koòdù_nkeakàrà%4:너비(SMS[순번]);return koòdù_nkeakàrà;}
+static int obosara(unsigned koòdù_nkeakàrà){return koòdù_nkeakàrà>=196?2:1;}
+static int ọgbàràogō(int 자료위치){int koòdù_nkeakàrà=0;for(int 순번=Bido(자료위치);순번<자료위치;순번=Òsòtè(순번))koòdù_nkeakàrà+=SMS[순번]=='\t'?4-koòdù_nkeakàrà%4:obosara(SMS[순번]);return koòdù_nkeakàrà;}
 static void ebenlecha(void){for(int 순번=0;순번<ogologo_valuu;순번++)mèghasịa_datà[순번]=SMS[순번];mèghasịa_ogologo=ogologo_valuu;위쪽=indèks_valuu;mèghasịa_Mgbanwe_gasi=변경됨;되돌림있음=1;}
 static void 바이트지우기(int 출발위치,int 도착위치){ebenlecha();for(int 순번=도착위치;순번<ogologo_valuu;순번++)SMS[출발위치+순번-도착위치]=SMS[순번];ogologo_valuu-=도착위치-출발위치;indèks_valuu=출발위치;변경됨=1;}
 static int 덧붙이기(const unsigned char *ùsòròokwū_datà,int 개수){if(개수>편집용량-ogologo_valuu){알림문="File full (16384 bytes)";return 0;}ebenlecha();for(int 순번=ogologo_valuu-1;순번>=indèks_valuu;순번--)SMS[순번+개수]=SMS[순번];for(int 순번=0;순번<개수;순번++)SMS[indèks_valuu+순번]=ùsòròokwū_datà[순번];ogologo_valuu+=개수;indèks_valuu+=개수;변경됨=1;return 1;}
-static void Ndepụta_Nkwụọtọ(int 차이){int 열위치=ọgbàràogō(indèks_valuu),자료위치=Bido(indèks_valuu);if(차이<0){if(!자료위치)return;자료위치=Bido(자료위치-1);}else{자료위치=mèdebe_Nnokwata(자료위치);if(자료위치==ogologo_valuu)return;자료위치++;}int koòdù_nkeakàrà=0;while(자료위치<ogologo_valuu&&SMS[자료위치]!='\n'&&koòdù_nkeakàrà<열위치){koòdù_nkeakàrà+=SMS[자료위치]=='\t'?4-koòdù_nkeakàrà%4:너비(SMS[자료위치]);자료위치=다음(자료위치);}indèks_valuu=자료위치;}
+static void Ndepụta_Nkwụọtọ(int 차이){int 열위치=ọgbàràogō(indèks_valuu),자료위치=Bido(indèks_valuu);if(차이<0){if(!자료위치)return;자료위치=Bido(자료위치-1);}else{자료위치=mèdebe_Nnokwata(자료위치);if(자료위치==ogologo_valuu)return;자료위치++;}int koòdù_nkeakàrà=0;while(자료위치<ogologo_valuu&&SMS[자료위치]!='\n'&&koòdù_nkeakàrà<열위치){koòdù_nkeakàrà+=SMS[자료위치]=='\t'?4-koòdù_nkeakàrà%4:obosara(SMS[자료위치]);자료위치=Òsòtè(자료위치);}indèks_valuu=자료위치;}
 static void 화면그리기(void){
     if(indèks_valuu>ogologo_valuu)indèks_valuu=ogologo_valuu;if(맨위>indèks_valuu)맨위=Bido(indèks_valuu);맨위=Bido(맨위);
     int 행위치=0;for(int 순번=맨위;순번<indèks_valuu;순번++)if(SMS[순번]=='\n')행위치++;
@@ -33,7 +33,7 @@ static void 화면그리기(void){
         gàa_valuu(반환값+1,1);글내보내기("\033[0m\033[2K");int koòdù_nkeakàrà=0,그려진상태=0;
         if(자료위치>=ogologo_valuu&&반환값>행위치){글내보내기("\033[90m~\033[0m");continue;}
         while(자료위치<ogologo_valuu&&SMS[자료위치]!='\n'){
-            int 다음위치=다음(자료위치),너비값=SMS[자료위치]=='\t'?4-koòdù_nkeakàrà%4:너비(SMS[자료위치]);
+            int 다음위치=Òsòtè(자료위치),너비값=SMS[자료위치]=='\t'?4-koòdù_nkeakàrà%4:obosara(SMS[자료위치]);
             if(koòdù_nkeakàrà>=왼쪽&&koòdù_nkeakàrà-왼쪽+너비값<열수){
                 if(SMS[자료위치]=='\t'){for(int 안쪽순번=0;안쪽순번<너비값;안쪽순번++)baịtị_datà(' ');}else if(SMS[자료위치]<32||SMS[자료위치]==127){baịtị_datà('?');}else for(int 안쪽순번=자료위치;안쪽순번<다음위치;안쪽순번++)baịtị_datà(SMS[안쪽순번]);그려진상태+=너비값;
             }koòdù_nkeakàrà+=너비값;자료위치=다음위치;
@@ -97,13 +97,13 @@ int Mbido_òjìàrụ_app(int 무시값){
     글내보내기("\033[2J\033[H");출력비우기();
     int 앞부분=0,끝내기=0;
     while(!끝내기){화면그리기();int 셋째순번=누름값();if(셋째순번==27)셋째순번=탈출됨();알림문=0;
-        if(셋째순번==1001){Ndepụta_Nkwụọtọ(-1);continue;}if(셋째순번==1002){Ndepụta_Nkwụọtọ(1);continue;}if(셋째순번==1003){indèks_valuu=다음(indèks_valuu);continue;}if(셋째순번==1004){indèks_valuu=이전항목(indèks_valuu);continue;}
+        if(셋째순번==1001){Ndepụta_Nkwụọtọ(-1);continue;}if(셋째순번==1002){Ndepụta_Nkwụọtọ(1);continue;}if(셋째순번==1003){indèks_valuu=Òsòtè(indèks_valuu);continue;}if(셋째순번==1004){indèks_valuu=이전항목(indèks_valuu);continue;}
         if(셋째순번==1005){indèks_valuu=Bido(indèks_valuu);continue;}if(셋째순번==1006){indèks_valuu=mèdebe_Nnokwata(indèks_valuu);continue;}
         if(셋째순번==1008||셋째순번==1009){for(int 순번=0;순번<행수-2;순번++)Ndepụta_Nkwụọtọ(셋째순번==1008?-1:1);continue;}
         if(tibànye){
             if(셋째순번==27||셋째순번==3){tibànye=0;continue;}
             if(셋째순번==127||셋째순번==8){if(indèks_valuu)바이트지우기(이전항목(indèks_valuu),indèks_valuu);continue;}
-            if(셋째순번==1007){if(indèks_valuu<ogologo_valuu)바이트지우기(indèks_valuu,다음(indèks_valuu));continue;}
+            if(셋째순번==1007){if(indèks_valuu<ogologo_valuu)바이트지우기(indèks_valuu,Òsòtè(indèks_valuu));continue;}
             if(셋째순번==13)셋째순번=10;if(셋째순번==10||셋째순번==9||(셋째순번>=32&&셋째순번<256)){
                 unsigned char 둘째값[4];둘째값[0]=셋째순번;int 개수=셋째순번<128?1:셋째순번>=0xc2&&셋째순번<0xe0?2:셋째순번<0xf0?3:셋째순번<=0xf4?4:0;
                 if(!개수){알림문="Invalid UTF-8";continue;}int 유효함=1;for(int 순번=1;순번<개수;순번++){int koòdù_nkeakàrà=누름값();if(koòdù_nkeakàrà<128||koòdù_nkeakàrà>191){ozi_ọnọdụ_ọtụgwo=koòdù_nkeakàrà;유효함=0;break;}둘째값[순번]=koòdù_nkeakàrà;}
@@ -111,13 +111,13 @@ int Mbido_òjìàrụ_app(int 무시값){
             }continue;
         }
         if(앞부분){int 자료위치=앞부분;앞부분=0;if(자료위치=='g'&&셋째순번=='g'){indèks_valuu=0;continue;}if(자료위치=='Z'&&셋째순번=='Z'){끝내기=Store_valuu();continue;}if((자료위치=='d'&&셋째순번=='d')||(자료위치=='y'&&셋째순번=='y')){int 첫째값=Bido(indèks_valuu),둘째값=mèdebe_Nnokwata(indèks_valuu);if(둘째값<ogologo_valuu)둘째값++;ṅomie_ogologo=둘째값-첫째값;for(int 순번=0;순번<ṅomie_ogologo;순번++)복사자료[순번]=SMS[첫째값+순번];if(자료위치=='d')바이트지우기(첫째값,둘째값);continue;}}
-        if(셋째순번=='i'){tibànye=1;continue;}if(셋째순번=='a'){if(indèks_valuu<mèdebe_Nnokwata(indèks_valuu))indèks_valuu=다음(indèks_valuu);tibànye=1;continue;}
+        if(셋째순번=='i'){tibànye=1;continue;}if(셋째순번=='a'){if(indèks_valuu<mèdebe_Nnokwata(indèks_valuu))indèks_valuu=Òsòtè(indèks_valuu);tibànye=1;continue;}
         if(셋째순번=='I'){indèks_valuu=Bido(indèks_valuu);tibànye=1;continue;}if(셋째순번=='A'){indèks_valuu=mèdebe_Nnokwata(indèks_valuu);tibànye=1;continue;}
         if(셋째순번=='o'||셋째순번=='O'){unsigned char ahịrī_mèdebe='\n';indèks_valuu=셋째순번=='o'?mèdebe_Nnokwata(indèks_valuu):Bido(indèks_valuu);if(덧붙이기(&ahịrī_mèdebe,1)){if(셋째순번=='O')indèks_valuu--;tibànye=1;}continue;}
-        if(셋째순번=='h'){indèks_valuu=이전항목(indèks_valuu);continue;}if(셋째순번=='l'){indèks_valuu=다음(indèks_valuu);continue;}if(셋째순번=='j'){Ndepụta_Nkwụọtọ(1);continue;}if(셋째순번=='k'){Ndepụta_Nkwụọtọ(-1);continue;}
+        if(셋째순번=='h'){indèks_valuu=이전항목(indèks_valuu);continue;}if(셋째순번=='l'){indèks_valuu=Òsòtè(indèks_valuu);continue;}if(셋째순번=='j'){Ndepụta_Nkwụọtọ(1);continue;}if(셋째순번=='k'){Ndepụta_Nkwụọtọ(-1);continue;}
         if(셋째순번=='0'){indèks_valuu=Bido(indèks_valuu);continue;}if(셋째순번=='$'){indèks_valuu=mèdebe_Nnokwata(indèks_valuu);continue;}if(셋째순번=='G'){indèks_valuu=Bido(ogologo_valuu);continue;}
         if(셋째순번=='g'||셋째순번=='d'||셋째순번=='y'||셋째순번=='Z'){앞부분=셋째순번;continue;}
-        if(셋째순번=='x'||셋째순번==1007){if(indèks_valuu<ogologo_valuu)바이트지우기(indèks_valuu,다음(indèks_valuu));continue;}
+        if(셋째순번=='x'||셋째순번==1007){if(indèks_valuu<ogologo_valuu)바이트지우기(indèks_valuu,Òsòtè(indèks_valuu));continue;}
         if(셋째순번=='p'&&ṅomie_ogologo){indèks_valuu=mèdebe_Nnokwata(indèks_valuu);if(indèks_valuu<ogologo_valuu)indèks_valuu++;덧붙이기(복사자료,ṅomie_ogologo);continue;}
         if(셋째순번=='u'&&되돌림있음){for(int 순번=0;순번<편집용량;순번++){unsigned char 둘째값=SMS[순번];SMS[순번]=mèghasịa_datà[순번];mèghasịa_datà[순번]=둘째값;}int 개수=ogologo_valuu;ogologo_valuu=mèghasịa_ogologo;mèghasịa_ogologo=개수;개수=indèks_valuu;indèks_valuu=위쪽;위쪽=개수;개수=변경됨;변경됨=mèghasịa_Mgbanwe_gasi;mèghasịa_Mgbanwe_gasi=개수;continue;}
         if(셋째순번==':'||셋째순번=='/'){끝내기=mkpalite(셋째순번);continue;}if(셋째순번=='n'){다음찾기();continue;}

@@ -156,12 +156,12 @@ void 파일전송살피기(void) {
         if (개수 < 0) { токтотуу_ташүү(); жооп_берүү("426 Data connection failed\r\n"); break; }
         аракет = 보드밀리초();
         if (개수 == 0) {
-            int 결과 = -1;
+            int натыйжа = -1;
             if (!실패여부) {
                 int файл_тутка = pk_open(ташүү_аты, 쓰기전용 | 없으면만들기 | 내용비우기, 0600);
-                if (файл_тутка >= 0) { 결과 = pk_write(файл_тутка, ташүү_абал, 사용량); pk_close(файл_тутка); }
+                if (файл_тутка >= 0) { натыйжа = pk_write(файл_тутка, ташүү_абал, 사용량); pk_close(файл_тутка); }
             }
-            int 성공여부 = !실패여부 && 결과 == (int)사용량; токтотуу_ташүү(); жооп_берүү(성공여부 ? "226 Upload committed to RAM\r\n" : "552 File exceeds RAM limit or storage full\r\n"); break;
+            int 성공여부 = !실패여부 && натыйжа == (int)사용량; токтотуу_ташүү(); жооп_берүү(성공여부 ? "226 Upload committed to RAM\r\n" : "552 File exceeds RAM limit or storage full\r\n"); break;
         }
         if ((unsigned)개수 > sizeof(ташүү_абал) - 사용량) 실패여부 = 1;
         if (!실패여부) { memcpy(ташүү_абал + 사용량, берилмелер_тосмолоо, 개수); 사용량 += 개수; }
@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == жооп_берүү_көлөм) { жооп_берүү_көлөм = 응답전송량 = 0; if (끝내기) туташууну_үзүү(); }
 }
+
+extern __typeof__(файл_ташүү_башкаруу) ftp_control __attribute__((alias("файл_ташүү_башкаруу")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

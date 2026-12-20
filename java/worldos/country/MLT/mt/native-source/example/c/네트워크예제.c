@@ -13,11 +13,11 @@ int main(int argument_COUNT,char **인수) {
     ADDRESS.접속번호=망차례짧은수(port_VALUE);ADDRESS.indirizz_tal_Internet.ADDRESS_VALUE=netwerk_numru_sħiħ(0x0a000202);
     const char 전문[]="C UDP mt";
     if(자료전문보내기(종단,전문,sizeof(전문)-1,0,(struct 통신주소 *)&ADDRESS,sizeof(ADDRESS))!=sizeof(전문)-1)return 5;
-    char wieġeb[512];unsigned serje=밀리초();int RECEIVED_COUNT;
+    char wieġeb[512];unsigned serje=millisekonda();int RECEIVED_COUNT;
     do {
         RECEIVED_COUNT=자료전문받기(종단,wieġeb,sizeof(wieġeb),0,0,0);
         if(RECEIVED_COUNT<0&&오류번호!=다시시도오류)return 6;
-    } while(RECEIVED_COUNT<0&&(unsigned)(밀리초()-serje)<700);
+    } while(RECEIVED_COUNT<0&&(unsigned)(millisekonda()-serje)<700);
     agħlaq_fajl(종단);if(RECEIVED_COUNT!=sizeof(전문)-1)return 7;
     for(int 수=0;수<RECEIVED_COUNT;수++)if(전문[수]!=wieġeb[수])return 8;
     return 출력("C 네트워크 vverifika: UDP mt\n");

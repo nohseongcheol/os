@@ -6,7 +6,16 @@
     "WorldOS native/terms.py (current implementation roles)"
   ],
   "review": "Native-speaker review pending; proposals are not official standard terminology.",
-  "lexical_evidence": [],
+  "lexical_evidence": [
+    {
+      "lexeme": "příkaz",
+      "role": "run an external command",
+      "reference": "https://ssjc.ujc.cas.cz/search.php?heslo=p%C5%99ik%C3%A1zati&hsubstr=no",
+      "verified": "dictionary usage",
+      "historical_etymology": "The Czech Language Institute dictionary uses the noun to define issuing an order. Its earlier history is unverified here.",
+      "compound_status": "modern function-based project proposal"
+    }
+  ],
   "thread_example": {
     "name": "작업가닥",
     "meaning": "An independently scheduled execution sequence; current kernel schedules cooperatively.",
@@ -55,5 +64,963 @@
     "verified_lexeme_history": null,
     "whole_roles": 2127,
     "pending_roles": 1470
+  },
+  "residual_names": {
+    "global_roles": {
+      "가상상자": "SprávceVirtualBoxu",
+      "가상상자실행": "SpuštěníVeVirtualBoxu",
+      "가짜상자": "NáhradaVirtualBoxu",
+      "등록목록": "načtiSeznamRegistrovanýchStrojů",
+      "리눅스시작": "VstupníBodProcesuLinux",
+      "문서": "Dokumentace",
+      "읽은값": "přečtenáHodnota",
+      "가운데": "střed",
+      "개발": "vývoj",
+      "거리": "vzdálenost",
+      "까닭": "příčina",
+      "너비": "šířka",
+      "넷째": "čtvrtý",
+      "다섯째": "pátý",
+      "단말": "terminál",
+      "덧셈": "sčítání",
+      "둘": "dva",
+      "둘째": "druhý",
+      "명령어": "instrukce",
+      "밀리초": "milisekunda",
+      "색": "barva",
+      "설명": "Popis",
+      "성공": "úspěch",
+      "셋째": "třetí",
+      "속도": "rychlost",
+      "예제": "příklad",
+      "왼쪽": "levý",
+      "접두": "Prefix",
+      "차이": "rozdíl",
+      "첫째": "první",
+      "초": "sekunda",
+      "최대": "maximum",
+      "최소": "minimum",
+      "하나": "jeden",
+      "한쌍": "pár",
+      "화면": "obrazovka",
+      "간격": "Rozestup",
+      "계산": "kalkulace",
+      "나누기": "znak_dělení",
+      "더하기": "znak_plus",
+      "방향": "Směr",
+      "빼기": "znak_minus",
+      "수량": "veličina",
+      "연결됨": "Připojeno",
+      "웹": "Web",
+      "주소범위": "Rozsah_adres",
+      "플래그": "Příznaky",
+      "후보": "kandidát",
+      "깊이": "Hloubka",
+      "나눗셈": "dělení",
+      "나중에": "Později",
+      "새라이브러리": "Nová_knihovna",
+      "새이름": "Nový_název",
+      "수정": "Změnit",
+      "아래": "Dole",
+      "위": "Nahoře",
+      "음수": "Záporné",
+      "이후": "Vpravo",
+      "자바": "Java",
+      "제한": "Limit",
+      "특수": "Speciální",
+      "test_낱말": "test_slovo",
+      "계속": "Pokračovat",
+      "뒤로": "Zpět"
+    },
+    "launcher_local_roles": {
+      "기대해시": "očekávanýOtisk",
+      "부분": "částCesty",
+      "빈칸": "přeskočBíléZnaky",
+      "소유파일들": "souboryVydání",
+      "작업경로": "pracovníAdresář",
+      "추가인수": "dalšíArgumenty",
+      "호출": "spusťNástroj"
+    },
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "střed",
+      "wikt/middle",
+      {
+        "entry_language_code": "cs",
+        "form": "*serda",
+        "language": "sla-pro",
+        "relation": "inherited"
+      }
+    ],
+    "간격": [
+      "Rozestup",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "개발": [
+      "vývoj",
+      "wikt/development"
+    ],
+    "거리": [
+      "vzdálenost",
+      "wikt/distance"
+    ],
+    "검사합": [
+      "kontrolní součet",
+      "wikt/checksum"
+    ],
+    "계산": [
+      "kalkulace",
+      "wikt-native/Czech"
+    ],
+    "계속": [
+      "Pokračovat",
+      "commonvoice/cs/pages/contribute/common.ftl#continue"
+    ],
+    "구현": [
+      "implementace",
+      "wikt/implementation"
+    ],
+    "글쇠판": [
+      "klávesnice",
+      "cldr/keyboard"
+    ],
+    "기호": [
+      "symbol",
+      "wikt/symbol",
+      {
+        "entry_language": "Czech",
+        "form": "symbolum",
+        "language": "la",
+        "relation": "borrowed"
+      }
+    ],
+    "깊이": [
+      "Hloubka",
+      "ui/libreoffice/dbef70447901f730"
+    ],
+    "까닭": [
+      "příčina",
+      "wikt/cause",
+      {
+        "entry_language_code": "cs",
+        "form": "příčina",
+        "language": "zlw-ocs",
+        "relation": "inherited"
+      }
+    ],
+    "나누기": [
+      "znak dělení",
+      "cldr/annotation-➗"
+    ],
+    "나눗셈": [
+      "dělení",
+      "wikt-fr/40102092/2"
+    ],
+    "나중에": [
+      "Později",
+      "ui/libreoffice/fd798b6e034b7a70"
+    ],
+    "너비": [
+      "šířka",
+      "wd/P2049"
+    ],
+    "넷째": [
+      "čtvrtý",
+      "wikt/fourth",
+      {
+        "entry_language": "Czech",
+        "form": "čtvrtý",
+        "language": "zlw-ocs",
+        "relation": "inherited"
+      }
+    ],
+    "다섯째": [
+      "pátý",
+      "wikt/fifth",
+      {
+        "entry_language": "Czech",
+        "form": "pátý",
+        "language": "zlw-ocs",
+        "relation": "inherited"
+      }
+    ],
+    "단말": [
+      "terminál",
+      "wikt/terminal"
+    ],
+    "단추": [
+      "tlačítko",
+      "wikt/button"
+    ],
+    "더하기": [
+      "znak plus",
+      "cldr/annotation-➕"
+    ],
+    "덧셈": [
+      "sčítání",
+      "wikt/addition"
+    ],
+    "둘": [
+      "dva",
+      "wikt/two",
+      {
+        "entry_language": "Czech",
+        "form": "dva",
+        "language": "zlw-ocs",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "druhý",
+      "wikt/second",
+      {
+        "entry_language": "Czech",
+        "form": "druhý",
+        "language": "zlw-ocs",
+        "relation": "inherited"
+      }
+    ],
+    "뒤로": [
+      "Zpět",
+      "commonvoice/cs/pages/demo.ftl#card-button-back"
+    ],
+    "마침": [
+      "Dokončit",
+      "ui/libreoffice/7fd4c35f8df13346"
+    ],
+    "명령어": [
+      "instrukce",
+      "wikt/instruction"
+    ],
+    "밀리초": [
+      "milisekunda",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "Směr",
+      "ui/gtk/60041dd87409b06f"
+    ],
+    "빼기": [
+      "znak minus",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "obdélník",
+      "wikt/rectangle"
+    ],
+    "새라이브러리": [
+      "Nová knihovna",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "Nový název",
+      "ui/libreoffice/4db13c920910af6d"
+    ],
+    "색": [
+      "barva",
+      "wd/Q1075",
+      {
+        "entry_language": "Czech",
+        "form": "varwe",
+        "language": "gmh",
+        "relation": "borrowed"
+      }
+    ],
+    "선택사항": [
+      "Možnosti",
+      "ui/libreoffice/29c4cb07d8bf5f46"
+    ],
+    "설명": [
+      "Popis",
+      "mw/listfiles_description"
+    ],
+    "설정": [
+      "Nastavení",
+      "ui/gtk/2762d4edf524f1a9"
+    ],
+    "성공": [
+      "úspěch",
+      "wikt/success",
+      {
+        "entry_language": "Czech",
+        "form": "*uspěxъ",
+        "language": "sla-pro",
+        "relation": "inherited"
+      }
+    ],
+    "셋째": [
+      "třetí",
+      "wikt/third",
+      {
+        "entry_language": "Czech",
+        "form": "třetí",
+        "language": "zlw-ocs",
+        "relation": "inherited"
+      }
+    ],
+    "속도": [
+      "rychlost",
+      "wikt/speed"
+    ],
+    "수": [
+      "číslo",
+      "wikt-fr/39864643/0"
+    ],
+    "수량": [
+      "veličina",
+      "wikt-native/Czech",
+      {
+        "entry_language": "Czech",
+        "form": "*veličina",
+        "language": "sla-pro",
+        "relation": "inherited"
+      }
+    ],
+    "수정": [
+      "Změnit",
+      "ui/libreoffice/c9c4ca6370b242f4"
+    ],
+    "아래": [
+      "Dole",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "언어": [
+      "Jazyk",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "cs",
+        "form": "jazyk",
+        "language": "zlw-ocs",
+        "relation": "inherited"
+      }
+    ],
+    "연결": [
+      "Připojit",
+      "ui/gtk/4785f10a2c018e65"
+    ],
+    "연결됨": [
+      "Připojeno",
+      "ui/gtk/f357a636d8d50424"
+    ],
+    "열기": [
+      "Otevřít",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "예외": [
+      "výjimka",
+      "wikt/exception"
+    ],
+    "예제": [
+      "příklad",
+      "wikt/example"
+    ],
+    "왼쪽": [
+      "levý",
+      "wikt/left",
+      {
+        "entry_language_code": "cs",
+        "form": "levý",
+        "language": "zlw-ocs",
+        "relation": "inherited"
+      }
+    ],
+    "웹": [
+      "Web",
+      "ui/gnome-builder/fc37207c12ba0519",
+      {
+        "entry_language_code": "cs",
+        "form": "web",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "위": [
+      "Nahoře",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "위치": [
+      "pozice",
+      "wikt/position"
+    ],
+    "음수": [
+      "Záporné",
+      "ui/libreoffice/c2742fbd8c63866e"
+    ],
+    "이후": [
+      "Vpravo",
+      "ui/libreoffice/b47c51753ad55bac"
+    ],
+    "자료": [
+      "data",
+      "wikt/data"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장기": [
+      "registr",
+      "wikt/register"
+    ],
+    "접두": [
+      "Prefix",
+      "mw/interwiki-prefix-label"
+    ],
+    "제한": [
+      "Limit",
+      "ui/libreoffice/407d857343cd6c8e"
+    ],
+    "조건": [
+      "podmínka",
+      "wikt-native/Czech"
+    ],
+    "주소": [
+      "Adresa",
+      "ui/gtk/aa70ae276ed11a54",
+      {
+        "entry_language_code": "cs",
+        "form": "adresse",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "주소범위": [
+      "Rozsah adres",
+      "ui/gnome-builder/4b263fde009f481f"
+    ],
+    "중지": [
+      "Zastavit",
+      "ui/gtk/6ffda5fd75fe43e2"
+    ],
+    "차이": [
+      "rozdíl",
+      "wikt/difference"
+    ],
+    "첫째": [
+      "první",
+      "wikt/first"
+    ],
+    "초": [
+      "sekunda",
+      "cldr/duration-second"
+    ],
+    "최대": [
+      "maximum",
+      "wikt/maximum"
+    ],
+    "최소": [
+      "minimum",
+      "wikt/minimum"
+    ],
+    "특수": [
+      "Speciální",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "포인터": [
+      "ukazatel",
+      "wikt-fr/39923565/1"
+    ],
+    "플래그": [
+      "Příznaky",
+      "ui/gtk/c2bab480a2dd1121"
+    ],
+    "하나": [
+      "jeden",
+      "wikt/one",
+      {
+        "entry_language": "Czech",
+        "form": "jeden",
+        "language": "zlw-ocs",
+        "relation": "inherited"
+      }
+    ],
+    "한쌍": [
+      "pár",
+      "wikt/pair",
+      {
+        "entry_language_code": "cs",
+        "form": "par",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "화면": [
+      "obrazovka",
+      "wikt/screen"
+    ],
+    "화소": [
+      "pixel",
+      "cldr/graphics-pixel"
+    ],
+    "활성": [
+      "Aktivní",
+      "ui/gtk/bf46653e269a7507"
+    ],
+    "후보": [
+      "kandidát",
+      "wikt-native/Czech"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "wikt/checksum": {
+      "url": "https://en.wiktionary.org/wiki/checksum#English"
+    },
+    "wikt-native/Czech/kalkulace": {
+      "url": "https://en.wiktionary.org/wiki/kalkulace#Czech",
+      "language": "cs"
+    },
+    "commonvoice/cs/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/cs/pages/contribute/common.ftl"
+    },
+    "wikt/implementation": {
+      "url": "https://en.wiktionary.org/wiki/implementation#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/symbol": {
+      "url": "https://en.wiktionary.org/wiki/symbol#English"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/dbef70447901f730": {
+      "component": "svx",
+      "context": "docking3deffects|depthft",
+      "korean": "깊이(_D)",
+      "msgid": "_Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "wikt-fr/40102092/2": {
+      "entry": "division",
+      "role": "나눗셈",
+      "translation_section": 2,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40102092"
+    },
+    "ui/libreoffice/fd798b6e034b7a70": {
+      "component": "dbaccess",
+      "context": "migrationwarndialog|later",
+      "korean": "나중에(_L)",
+      "msgid": "_Later",
+      "roles": [
+        "나중에"
+      ]
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt/terminal": {
+      "url": "https://en.wiktionary.org/wiki/terminal#English"
+    },
+    "wikt/button": {
+      "url": "https://en.wiktionary.org/wiki/button#English"
+    },
+    "wikt/addition": {
+      "url": "https://en.wiktionary.org/wiki/addition#English"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/cs/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/cs/pages/demo.ftl"
+    },
+    "ui/libreoffice/7fd4c35f8df13346": {
+      "component": "svx",
+      "context": "RID_SVXSTR_RECOVERYONLY_FINISH",
+      "korean": "마침(~F)",
+      "msgid": "~Finish",
+      "roles": [
+        "마침"
+      ]
+    },
+    "wikt/instruction": {
+      "url": "https://en.wiktionary.org/wiki/instruction#English"
+    },
+    "ui/gtk/60041dd87409b06f": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/4db13c920910af6d": {
+      "component": "sc",
+      "context": "movecopysheet|newNameLabel",
+      "korean": "새 이름(_N)",
+      "msgid": "New _name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/libreoffice/29c4cb07d8bf5f46": {
+      "component": "sfx2",
+      "context": "STR_GID_OPTIONS",
+      "korean": "선택사항",
+      "msgid": "Options",
+      "roles": [
+        "선택사항"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "ui/gtk/2762d4edf524f1a9": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "설정",
+      "msgid": "Settings",
+      "roles": [
+        "설정"
+      ]
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt/speed": {
+      "url": "https://en.wiktionary.org/wiki/speed#English"
+    },
+    "wikt-fr/39864643/0": {
+      "entry": "nombre",
+      "role": "수",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39864643"
+    },
+    "wikt-native/Czech/veličina": {
+      "url": "https://en.wiktionary.org/wiki/veli%C4%8Dina#Czech",
+      "language": "cs"
+    },
+    "ui/libreoffice/c9c4ca6370b242f4": {
+      "component": "svx",
+      "context": "chinesedictionary|modify",
+      "korean": "수정(_M)",
+      "msgid": "_Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/gtk/4785f10a2c018e65": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_N)",
+      "msgid": "Co_nnect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/gtk/f357a636d8d50424": {
+      "component": "po",
+      "context": "",
+      "korean": "연결됨",
+      "msgid": "Connected",
+      "roles": [
+        "연결됨"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt/exception": {
+      "url": "https://en.wiktionary.org/wiki/exception#English"
+    },
+    "wikt/example": {
+      "url": "https://en.wiktionary.org/wiki/example#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "ui/gnome-builder": {
+      "sha256": "4687b93c47cd1e33665a2dc503790b6213ee827872fc004d978d14bcbfa9b495",
+      "url": "https://download.gnome.org/sources/gnome-builder/47/gnome-builder-47.2.tar.xz"
+    },
+    "ui/gnome-builder/fc37207c12ba0519": {
+      "component": "po",
+      "context": "",
+      "korean": "웹",
+      "msgid": "Web",
+      "roles": [
+        "웹"
+      ]
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "wikt/position": {
+      "url": "https://en.wiktionary.org/wiki/position#English"
+    },
+    "ui/libreoffice/c2742fbd8c63866e": {
+      "component": "sfx2",
+      "context": "editdurationdialog|negative",
+      "korean": "음수(_N)",
+      "msgid": "_Negative",
+      "roles": [
+        "음수"
+      ]
+    },
+    "ui/libreoffice/b47c51753ad55bac": {
+      "component": "cui",
+      "context": "numberingoptionspage|suffixft",
+      "korean": "이후:",
+      "msgid": "After:",
+      "roles": [
+        "이후"
+      ]
+    },
+    "wikt/data": {
+      "url": "https://en.wiktionary.org/wiki/data#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt/register": {
+      "url": "https://en.wiktionary.org/wiki/register#English"
+    },
+    "ui/libreoffice/407d857343cd6c8e": {
+      "component": "dbaccess",
+      "context": "querypropertiesdialog|limit-label",
+      "korean": "제한:",
+      "msgid": "Limit:",
+      "roles": [
+        "제한"
+      ]
+    },
+    "wikt-native/Czech/podmínka": {
+      "url": "https://en.wiktionary.org/wiki/podm%C3%ADnka#Czech",
+      "language": "cs"
+    },
+    "ui/gtk/aa70ae276ed11a54": {
+      "component": "po",
+      "context": "",
+      "korean": "주소",
+      "msgid": "Address",
+      "roles": [
+        "주소"
+      ]
+    },
+    "ui/gnome-builder/4b263fde009f481f": {
+      "component": "po",
+      "context": "",
+      "korean": "주소 범위",
+      "msgid": "Address Range",
+      "roles": [
+        "주소범위"
+      ]
+    },
+    "ui/gtk/6ffda5fd75fe43e2": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "wikt/difference": {
+      "url": "https://en.wiktionary.org/wiki/difference#English"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wikt/maximum": {
+      "url": "https://en.wiktionary.org/wiki/maximum#English"
+    },
+    "wikt/minimum": {
+      "url": "https://en.wiktionary.org/wiki/minimum#English"
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "wikt-fr/39923565/1": {
+      "entry": "pointeur",
+      "role": "포인터",
+      "translation_section": 1,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39923565"
+    },
+    "ui/gtk/c2bab480a2dd1121": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "wikt/screen": {
+      "url": "https://en.wiktionary.org/wiki/screen#English"
+    },
+    "ui/gtk/bf46653e269a7507": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "활성",
+      "msgid": "Active",
+      "roles": [
+        "활성"
+      ]
+    },
+    "wikt-native/Czech/kandidát": {
+      "url": "https://en.wiktionary.org/wiki/kandid%C3%A1t#Czech",
+      "language": "cs"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_slovo",
+      "subject_role": "단어",
+      "attestation": [
+        "slovo",
+        "comparative/ids/202-18-260-1"
+      ],
+      "sources": {
+        "comparative/ids": {
+          "url": "https://github.com/intercontinental-dictionary-series/ids/tree/bf6c9f8c7d25c15e61e338f3ed29ae46b844c0f8/cldf"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Jazyk",
+      "subject_role": "언어",
+      "attestation": [
+        "Jazyk",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "cs",
+          "form": "jazyk",
+          "language": "zlw-ocs",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

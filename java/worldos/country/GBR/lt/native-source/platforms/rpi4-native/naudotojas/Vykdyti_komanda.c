@@ -11,3 +11,5 @@ int naudotojas_Start(int 전달값) {
 }
 void *memset(void *duomenys_padėtis, int VALUE, size_t įrašas_COUNT) { unsigned char *vieta_duomenys = duomenys_padėtis; while (įrašas_COUNT--) *vieta_duomenys++ = VALUE; return duomenys_padėtis; }
 void *memcpy(void *vieta_duomenys, const void *eilutė_duomenys, size_t įrašas_COUNT) { unsigned char *첫째값 = vieta_duomenys; const unsigned char *SECOND_VALUE = eilutė_duomenys; while (įrašas_COUNT--) *첫째값++ = *SECOND_VALUE++; return vieta_duomenys; }
+
+extern __typeof__(naudotojas_Start) user_start __attribute__((alias("naudotojas_Start")));

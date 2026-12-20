@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 executar_comando, erro_VALOR/Recurso_VALOR 경계 시험."""
+"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 executar_comando, erro_VALOR/Recurso_VALOR fronteira 시험."""
 import argparse
 import hashlib
 import json
@@ -48,8 +48,8 @@ def convidado_Ficheiro(máquina, 슬롯, Tamaño, CAMIÑO):
     raise AssertionError('guest file export failed')
 
 
-def 실행시험(종류):
-    máquina = máquina_virtual(Posición / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, Rede_VALOR=False)
+def 실행시험(tipo):
+    máquina = máquina_virtual(Posición / ('build/kernel.elf' if tipo == 'elf' else 'build/kernel.iso'), tipo, Rede_VALOR=False)
     RESULTANTE = {}
     try:
         máquina.Orde('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
@@ -157,7 +157,7 @@ def 실행시험(종류):
         máquina.Orde('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in máquina.LOG_fila.decode('utf-8', 'replace')
         RESULTANTE['serial'] = máquina.LOG_fila.decode('utf-8', 'replace')
-        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
+        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(tipo))
         return RESULTANTE
     finally:
         máquina.Pechar()
@@ -178,15 +178,15 @@ def 주코드(datos):
         return VALOR
     문자들 = {}
     for 수 in range(1, 짧()):
-        종류 = datos[cargo_VALOR]
+        tipo = datos[cargo_VALOR]
         cargo_VALOR += 1
-        if 종류 == 1:
+        if tipo == 1:
             duración_VALOR = 짧()
             문자들[수] = datos[cargo_VALOR:cargo_VALOR + duración_VALOR]
             cargo_VALOR += duración_VALOR
-        elif 종류 in (7, 8): cargo_VALOR += 2
-        elif 종류 in (3, 9, 10, 12): cargo_VALOR += 4
-        else: raise AssertionError(종류)
+        elif tipo in (7, 8): cargo_VALOR += 2
+        elif tipo in (3, 9, 10, 12): cargo_VALOR += 4
+        else: raise AssertionError(tipo)
     cargo_VALOR += 6
     elemento_CONTAR = 짧()
     cargo_VALOR += elemento_CONTAR * 2
@@ -259,6 +259,6 @@ if __name__ == '__main__':
     analizar_VALOR = argparse.ArgumentParser()
     analizar_VALOR.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
     Argumentos = analizar_VALOR.parse_args()
-    RESULTANTE = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if Argumentos.boot == 'both' else (Argumentos.boot,))}
+    RESULTANTE = {tipo: 실행시험(tipo) for tipo in (('elf', 'iso') if Argumentos.boot == 'both' else (Argumentos.boot,))}
     RESULTANTE['import'] = 적재시험()
     (Posición / 'build/자바시험.json').write_text(json.dumps(RESULTANTE, ensure_ascii=False, indent=2) + '\n')

@@ -20,7 +20,7 @@ wue_sistèm usu: Linux, Python 3.6 이상, JDK 11 이상(`javac --release 8`), G
 cd /home/user/jkoros/compiler
 make
 ./build/계산
-echo $?                  # 0이면 예제 시험 성공
+echo $?                  # 0이면 예제 시험 Ọ́_gàrà_ǹkè_ọ́má
 
 python3 컴파일러.py --target linux --entry 계산.Bido \
     -o build/계산 예제/계산.java
@@ -57,7 +57,7 @@ Java 파일은 필요한 클래스들을 한꺼번에 전달한다. 출력 옆�
 
 `new Object`, 인스턴스 fild_valuu/ọrụ_valuu, 상속/인터페이스, `long/float/double` mee_nnyemiwu àrụmọrụ_valuu, `int[]` 이외 MKPOKỌTA_valuu, ùsòròokwū_valuu 동적 결합, Java 표준 ọbaakwụkwọ, 예외 ùsòrò_valuu_ndebà, 스레드·hàkọọ·GC는 미지원이다. 실행에 필요한 미지원 바이트코드나 외부 호출을 발견하면 실패한다. 사용되지 않는 Ngwa_ihe_dịadị 생성자는 mee_nnyemiwu 코드로 만들지 않는다. Java 8 문법이어도 모든 프로그램을 컴파일할 수 있다는 뜻은 아니다.
 
-예외 ihe_valuu 대신 런타임 mmejọ 번호로 중단한다. Linux와 jkoros òjìàrụ 대상에서는 `100 + indèks`로 종료하고 mkpụrụobī_kọmpùta_valuu 대상에서는 `JKOROS PANIC indèks`를 출력하고 정지한다. òjìàrụ 프로그램만 종료한 경우 셸은 계속 실행된다.
+예외 ihe_valuu 대신 런타임 mmejọ 번호로 중단한다. Linux와 jkoros òjìàrụ 대상에서는 `100 + indèks`로 종료하고 mkpụrụobī_kọmpùta_valuu 대상에서는 `JKOROS PANIC indèks`를 출력하고 정지한다. òjìàrụ 프로그램만 종료한 경우 셸은 Gàá_n_íhú 실행된다.
 
 | indèks | 원인 |
 | --- | --- |

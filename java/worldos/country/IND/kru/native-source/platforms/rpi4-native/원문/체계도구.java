@@ -4,9 +4,9 @@ public final class 체계도구 {
     static int 주소값;
     static boolean 같음(int 번호, String 말) { return 명령해석기.같음(번호, 말); }
     static int 개수() { return 명령해석기.토큰수; }
-    static void 실패(String 안내) { 명령해석기.결과=2; 단말.쓰기(안내); 단말.문자(10); }
+    static void 실패(String 안내) { 명령해석기.ख़ंजपा=2; 단말.쓰기(안내); 단말.문자(10); }
     static void 오류(int 값) { 명령해석기.오류(값); }
-    static void 수항목(String 이름, int 값) { 단말.쓰기(이름); 단말.수(값); 단말.문자(10); }
+    static void 수항목(String नामे, int 값) { 단말.쓰기(नामे); 단말.수(값); 단말.문자(10); }
     static int 숫자(int 번호, int 한도) {
         if (번호>=개수() || 명령해석기.길이[번호]==0) return -1;
         int 값=0;
@@ -46,8 +46,8 @@ public final class 체계도구 {
         int 주소=주소값;
         if(!주소읽기(시작+1)){실패("Invalid IPv4 netmask");return;} int 가림=주소값;
         if(!주소읽기(시작+2)){실패("Invalid IPv4 gateway");return;}
-        int 결과=보드.망설정(0,주소,가림,주소값);
-        if(결과<0) { 오류(결과); if(결과==-16)단말.쓰기("Close sockets and stop ftpd before changing address.\n"); }
+        int ख़ंजपा=보드.망설정(0,주소,가림,주소값);
+        if(ख़ंजपा<0) { 오류(ख़ंजपा); if(ख़ंजपा==-16)단말.쓰기("Close sockets and stop ftpd before changing address.\n"); }
         else { 단말.쓰기("IPv4 configuration applied (until reboot)\n"); 망보기(); }
     }
     static void 망명령(boolean 아이피) {
@@ -107,7 +107,7 @@ public final class 체계도구 {
         }
         단말.수(보낸수);단말.쓰기(" transmitted, ");단말.수(받은수);단말.쓰기(" received, ");단말.수(보낸수==0?100:(보낸수-받은수)*100/보낸수);단말.쓰기("% packet loss\n");
         if(받은수>0){단말.쓰기("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/받은수);단말.문자('/');단말.수(최댓값);단말.쓰기(" ms\n");}
-        명령해석기.결과=계속?(받은수==0?1:0):130;
+        명령해석기.ख़ंजपा=계속?(받은수==0?1:0):130;
     }
     static void 가동보기() { 단말.쓰기("up ");단말.수(보드.밀리초()/1000);단말.쓰기(" seconds\n"); }
     static void 기억보기() {

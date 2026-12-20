@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 from BLD_kullanıcı_yer import açmak_kullanıcı_yer
 from BLD_ağ import açmak_ağ
-from 예제빌드 import 예제만들기
+from örnekleriDerle import örnekleriOluştur
 from BLD_uzak import açmak_uzak
 
 işlem_kök = Path(__file__).resolve().parents[1]
@@ -18,58 +18,58 @@ BLD_yol = işlem_kök / 'build'
 
 
 def yürütmek_komut(bağımsız_değişken_DİZİ):
-    subprocess.check_call([str(첫째값) for 첫째값 in bağımsız_değişken_DİZİ], cwd=str(işlem_kök))
+    subprocess.check_call([str(ilkDeğer) for ilkDeğer in bağımsız_değişken_DİZİ], cwd=str(işlem_kök))
 
 
 def çalıştır():
     BLD_yol.mkdir(exist_ok=True)
     C_derleyici = os.environ.get('ARM64_CC', 'clang')
-    시플플번역기 = os.environ.get('ARM64_CXX', 'clang++')
+    cppDerleyicisi = os.environ.get('ARM64_CXX', 'clang++')
     bağlayıcı_araç = os.environ.get('ARM64_LD', 'aarch64-linux-gnu-ld')
     nesne_dosyası_dönüştürücü = os.environ.get('ARM64_OBJCOPY', 'aarch64-linux-gnu-objcopy')
     Arşiv_araç = os.environ.get('ARM64_AR', 'aarch64-linux-gnu-ar')
-    for araçlar in ('javac', C_derleyici, 시플플번역기, bağlayıcı_araç, nesne_dosyası_dönüştürücü, Arşiv_araç):
+    for araçlar in ('javac', C_derleyici, cppDerleyicisi, bağlayıcı_araç, nesne_dosyası_dönüştürücü, Arşiv_araç):
         if not shutil.which(araçlar):
             raise SystemExit('필요한 oluştur araçlar 없음: ' + araçlar)
     yazı_tipi_bilgi = json.loads((işlem_kök / 'vendor/terminal-font.json').read_text())
     yazı_tipi_veri = (işlem_kök / 'vendor/terminal-font.bin').read_bytes()
     if len(yazı_tipi_veri) != 65616 * 32 or hashlib.sha256(yazı_tipi_veri).hexdigest() != yazı_tipi_bilgi['sha256']:
         raise SystemExit('uçbirim yazı_tipi_değer Boyut/SHA256 불일치')
-    dışarı_aktarmak_tablo = {'jshell_interactive': '셸입출력.bilgi_teknolojisi_devralmak', 'jshell_output': '셸입출력.metinÇıktısı', 'jshell_input': '셸입출력.artış_değer', 'java_task': 'Çekirdek.작업', 'jfs_path_start': 'BellekDosyaları.yol_Start',
+    dışarı_aktarmak_tablo = {'jshell_interactive': 'KabukGirdiÇıktısı.bilgi_teknolojisi_devralmak', 'jshell_output': 'KabukGirdiÇıktısı.metinÇıktısı', 'jshell_input': 'KabukGirdiÇıktısı.artış_değer', 'java_task': 'Çekirdek.göreviYap', 'jfs_path_start': 'BellekDosyaları.yol_Start',
                'jfs_path_byte': 'BellekDosyaları.yol_bayt', 'jfs_open': 'BellekDosyaları.Aç',
                'jfs_read': 'BellekDosyaları.Okuma', 'jfs_write': 'BellekDosyaları.Yazma',
                'jfs_seek': 'BellekDosyaları.arama_konum', 'jfs_close': 'BellekDosyaları.Kapat',
                'jfs_size': 'BellekDosyaları.Boyut', 'jfs_unlink': 'BellekDosyaları.silmek_girdi',
                'jfs_truncate': 'BellekDosyaları.küme_süre'}
-    dışarı_aktarmak_tablo.update({'jfs_entry_count': 'BellekDosyaları.파일한도', 'jfs_entry_length': 'BellekDosyaları.공개이름길이', 'jfs_entry_byte': 'BellekDosyaları.공개이름바이트', 'jfs_entry_size': 'BellekDosyaları.공개파일크기'})
-    dışarı_aktarmak_tablo.update({'jdraw_prepare': '화면합성.Hazırlan', 'jdraw_width': '화면합성.너비얻기',
-        'jdraw_height': '화면합성.높이얻기', 'jdraw_count_low': '화면합성.기록아래얻기',
-        'jdraw_count_high': '화면합성.기록위얻기', 'jdraw_clip': '화면합성.klip',
-        'jdraw_clip_value': '화면합성.klip_değer', 'jdraw_begin': '화면합성.çalıştır',
-        'jdraw_end': '화면합성.Son', 'jdraw_pixel': '화면합성.piksel',
-        'jdraw_rectangle': '화면합성.dikdörtgen_dolgu', 'jdraw_pointer': '화면합성.işaretçi'})
+    dışarı_aktarmak_tablo.update({'jfs_entry_count': 'BellekDosyaları.dosyaSınırı', 'jfs_entry_length': 'BellekDosyaları.dışaAktarılanAdUzunluğu', 'jfs_entry_byte': 'BellekDosyaları.dışaAktarılanAdBaytı', 'jfs_entry_size': 'BellekDosyaları.dışaAktarılanDosyaBoyutu'})
+    dışarı_aktarmak_tablo.update({'jdraw_prepare': 'EkranArabelleğiBirleştiricisi.Hazırlan', 'jdraw_width': 'EkranArabelleğiBirleştiricisi.genişliğiAl',
+        'jdraw_height': 'EkranArabelleğiBirleştiricisi.yüksekliğiAl', 'jdraw_count_low': 'EkranArabelleğiBirleştiricisi.sayacınAltYarısınıAl',
+        'jdraw_count_high': 'EkranArabelleğiBirleştiricisi.sayacınÜstYarısınıAl', 'jdraw_clip': 'EkranArabelleğiBirleştiricisi.klip',
+        'jdraw_clip_value': 'EkranArabelleğiBirleştiricisi.klip_değer', 'jdraw_begin': 'EkranArabelleğiBirleştiricisi.çalıştır',
+        'jdraw_end': 'EkranArabelleğiBirleştiricisi.Son', 'jdraw_pixel': 'EkranArabelleğiBirleştiricisi.piksel',
+        'jdraw_rectangle': 'EkranArabelleğiBirleştiricisi.dikdörtgen_dolgu', 'jdraw_pointer': 'EkranArabelleğiBirleştiricisi.işaretçi'})
     dışarı_aktarmak_tablo.update({'jfs_mkdir': 'BellekDosyaları.açmak_dizin', 'jfs_rmdir': 'BellekDosyaları.kaldırmak_dizin', 'jfs_kind': 'BellekDosyaları.girdi_Tip'})
     dışarı_aktarmak_tablo.update({'jnet_socket': 'geri_döngü_ağ.açmak_girdi', 'jnet_bind': 'geri_döngü_ağ.BIND_uç_nokta',
-        'jnet_put': 'geri_döngü_ağ.자료넣기', 'jnet_get': 'geri_döngü_ağ.자료읽기', 'jnet_send': 'geri_döngü_ağ.göndermek',
-        'jnet_recv': 'geri_döngü_ağ.almak', 'jnet_port': 'geri_döngü_ağ.창구읽기', 'jnet_address': 'geri_döngü_ağ.주소읽기',
+        'jnet_put': 'geri_döngü_ağ.veriyiYaz', 'jnet_get': 'geri_döngü_ağ.veriyiOku', 'jnet_send': 'geri_döngü_ağ.göndermek',
+        'jnet_recv': 'geri_döngü_ağ.almak', 'jnet_port': 'geri_döngü_ağ.uçNoktaPortunuOku', 'jnet_address': 'geri_döngü_ağ.adresiOku',
         'jnet_peer': 'geri_döngü_ağ.gönderen_uç_nokta', 'jnet_close': 'geri_döngü_ağ.Kapat'})
-    dışarı_aktarmak_tablo.update({'jstream_create': 'akış_ağ.açmak_girdi', 'jstream_bind': 'akış_ağ.BIND_uç_nokta', 'jstream_listen': 'akış_ağ.dinlemek_uç_nokta', 'jstream_connect': 'akış_ağ.Bağlan', 'jstream_accept': 'akış_ağ.kabul_etmek_cxn', 'jstream_read': 'akış_ağ.Okuma', 'jstream_write': 'akış_ağ.Yazma', 'jstream_port': 'akış_ağ.창구읽기', 'jstream_peer': 'akış_ağ.상대창구읽기', 'jstream_close': 'akış_ağ.Kapat'})
+    dışarı_aktarmak_tablo.update({'jstream_create': 'akış_ağ.açmak_girdi', 'jstream_bind': 'akış_ağ.BIND_uç_nokta', 'jstream_listen': 'akış_ağ.dinlemek_uç_nokta', 'jstream_connect': 'akış_ağ.Bağlan', 'jstream_accept': 'akış_ağ.kabul_etmek_cxn', 'jstream_read': 'akış_ağ.Okuma', 'jstream_write': 'akış_ağ.Yazma', 'jstream_port': 'akış_ağ.uçNoktaPortunuOku', 'jstream_peer': 'akış_ağ.eşPortunuOku', 'jstream_close': 'akış_ağ.Kapat'})
     for simge_değer in list(dışarı_aktarmak_tablo):
         if simge_değer.startswith('jstream_') or simge_değer.startswith('jnet_') and simge_değer not in ('jnet_put', 'jnet_get'):
             dışarı_aktarmak_tablo[simge_değer.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = dışarı_aktarmak_tablo.pop(simge_değer)
-    예제들 = ['public final class paket_iş { public static void Hazırlan() {']
-    for yol in sorted((işlem_kök / '예제').iterdir()):
+    örnekGirdileri = ['public final class paket_iş { public static void Hazırlan() {']
+    for yol in sorted((işlem_kök / 'örnek').iterdir()):
         if yol.is_file():
-            예제들.append('KomutYorumlayıcı.statik_Dosya(%s, %s);' %
+            örnekGirdileri.append('KomutYorumlayıcı.statik_Dosya(%s, %s);' %
                 (json.dumps(yol.name), json.dumps(yol.read_text(encoding='utf-8'), ensure_ascii=True)))
-    (BLD_yol / 'paket_iş.java').write_text('\n'.join(예제들 + ['}}']), encoding='utf-8')
-    예제만들기(işlem_kök, depo_kök, yürütmek_komut)
-    with tempfile.TemporaryDirectory(prefix='classes-', dir=str(BLD_yol)) as 작업경로:
-        Sınıf_yol = Path(작업경로)
+    (BLD_yol / 'paket_iş.java').write_text('\n'.join(örnekGirdileri + ['}}']), encoding='utf-8')
+    örnekleriOluştur(işlem_kök, depo_kök, yürütmek_komut)
+    with tempfile.TemporaryDirectory(prefix='classes-', dir=str(BLD_yol)) as çalışmaYolu:
+        Sınıf_yol = Path(çalışmaYolu)
         yürütmek_komut(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
-             '-classpath', Sınıf_yol, '-sourcepath', Sınıf_yol, '-d', Sınıf_yol] + sorted((işlem_kök / 'kaynakKod').glob('*.java')) + [BLD_yol / 'paket_iş.java', BLD_yol / '예제꾸러미.java'])
-        # dosya·kabuk·Pencere 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
-        bağımsız_değişken_DİZİ = ['sh', depo_kök / 'compiler/미리번역.sh', '--entry', 'Çekirdek.çalıştır', '--heap-words', '1048576', '-o', BLD_yol / 'kernel-java.c']
+             '-classpath', Sınıf_yol, '-sourcepath', Sınıf_yol, '-d', Sınıf_yol] + sorted((işlem_kök / 'kaynakKod').glob('*.java')) + [BLD_yol / 'paket_iş.java', BLD_yol / 'ÖrnekPaketi.java'])
+        # dosya·kabuk·Pencere 세션·통신과 Java ekran 합성 배열을 tümünüDerle 수용한다.
+        bağımsız_değişken_DİZİ = ['sh', depo_kök / 'compiler/öncedenDerleme.sh', '--entry', 'Çekirdek.çalıştır', '--heap-words', '1048576', '-o', BLD_yol / 'kernel-java.c']
         for simge_değer, metot_girdi in sorted(dışarı_aktarmak_tablo.items()):
             bağımsız_değişken_DİZİ += ['--export', simge_değer + '=' + metot_girdi]
         yürütmek_komut(bağımsız_değişken_DİZİ + sorted(Sınıf_yol.glob('*.class')))
@@ -77,24 +77,24 @@ def çalıştır():
     Yapılandırma_BITS = ['--target=aarch64-none-elf', '-mcpu=cortex-a72', '-mgeneral-regs-only',
              '-ffreestanding', '-fno-builtin', '-fno-stack-protector', '-fno-pic',
              '-fno-unwind-tables', '-fno-asynchronous-unwind-tables', '-O2']
-    포직스경로 = depo_kök / 'posix-kor/arm64-native'
-    açmak_kullanıcı_yer(işlem_kök, depo_kök, C_derleyici, 시플플번역기, bağlayıcı_araç, Arşiv_araç, Yapılandırma_BITS, yürütmek_komut)
+    posixKaynakYolu = depo_kök / 'posix-kor/arm64-native'
+    açmak_kullanıcı_yer(işlem_kök, depo_kök, C_derleyici, cppDerleyicisi, bağlayıcı_araç, Arşiv_araç, Yapılandırma_BITS, yürütmek_komut)
     ağ = açmak_ağ(işlem_kök, C_derleyici, Arşiv_araç, Yapılandırma_BITS, yürütmek_komut)
     uzak_kullanmak = açmak_uzak(işlem_kök, C_derleyici, Arşiv_araç, Yapılandırma_BITS, yürütmek_komut)
-    포함인수 = ['-I', 포직스경로 / 'bildirimler', '-I', BLD_yol]
-    빌드작업 = [(C_derleyici, [], BLD_yol / 'terminal-font.S', 'font.o'),
+    içerirMi = ['-I', posixKaynakYolu / 'bildirimler', '-I', BLD_yol]
+    derlemeGörevleri = [(C_derleyici, [], BLD_yol / 'terminal-font.S', 'font.o'),
             (C_derleyici, ['-std=c11', '-Wall', '-Wextra', '-Werror'], işlem_kök / 'makine/uçbirim.c', 'terminal.o'),
             (C_derleyici, ['-std=c11', '-Wall', '-Wextra', '-Werror'], işlem_kök / 'makine/ekran_öğesi.c', 'widgets.o'),
             (C_derleyici, ['-std=c11'], BLD_yol / 'kernel-java.c', 'java.o'),
             (C_derleyici, ['-std=c11', '-Wall', '-Wextra', '-Werror'], işlem_kök / 'makine/Pano.c', 'board.o'),
-            (C_derleyici, ['-std=c11', '-Wall', '-Wextra', '-Werror'], işlem_kök / 'makine/화면그림.c', 'drawing.o'),
+            (C_derleyici, ['-std=c11', '-Wall', '-Wextra', '-Werror'], işlem_kök / 'makine/ekranÇizimi.c', 'drawing.o'),
             (C_derleyici, ['-std=c11', '-Wall', '-Wextra', '-Werror'], işlem_kök / 'makine/kullanıcı_alanı.c', 'user.o'),
             (C_derleyici, [], işlem_kök / 'makine_başlatma/giriş_noktası_değer.S', 'entry.o'),
-            (C_derleyici, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 포직스경로 / 'Bağlan.c', 'posix.o'),
-            (시플플번역기, ['-std=c++11', '-fno-exceptions', '-fno-rtti', '-Wall', '-Wextra', '-Werror'], işlem_kök / 'sınamalar/Dosya_Çağrılar.cpp', 'cpp.o')]
-    for derleyici_araç, 추가영역, 원본자료, çıktı in 빌드작업:
-        원본설정 = [Dosya_girdi for Dosya_girdi in Yapılandırma_BITS if Dosya_girdi != '-mgeneral-regs-only'] if 원본자료.suffix == '.S' else Yapılandırma_BITS
-        yürütmek_komut([derleyici_araç] + 원본설정 + 추가영역 + 포함인수 + ['-c', 원본자료, '-o', BLD_yol / çıktı])
+            (C_derleyici, ['-std=c11', '-Wall', '-Wextra', '-Werror'], posixKaynakYolu / 'Bağlan.c', 'posix.o'),
+            (cppDerleyicisi, ['-std=c++11', '-fno-exceptions', '-fno-rtti', '-Wall', '-Wextra', '-Werror'], işlem_kök / 'sınamalar/Dosya_Çağrılar.cpp', 'cpp.o')]
+    for derleyici_araç, ekBölge, özgünVeri, çıktı in derlemeGörevleri:
+        özgünYapılandırma = [Dosya_girdi for Dosya_girdi in Yapılandırma_BITS if Dosya_girdi != '-mgeneral-regs-only'] if özgünVeri.suffix == '.S' else Yapılandırma_BITS
+        yürütmek_komut([derleyici_araç] + özgünYapılandırma + ekBölge + içerirMi + ['-c', özgünVeri, '-o', BLD_yol / çıktı])
     yürütmek_komut([Arşiv_araç, 'rcs', BLD_yol / 'libposix-kor-arm64.a', BLD_yol / 'posix.o'])
     yürütmek_komut([bağlayıcı_araç, '--gc-sections', '-T', işlem_kök / 'makine_başlatma/bağlama_düzeni.ld', '-Map', BLD_yol / 'kernel.map', '-o', BLD_yol / 'kernel.elf'] +
         [BLD_yol / İsim for İsim in ('entry.o', 'java.o', 'board.o', 'drawing.o', 'terminal.o', 'widgets.o', 'font.o', 'user.o', 'programs.o', 'cpp.o')] + ['--start-group', BLD_yol / 'libposix-kor-arm64.a', ağ, uzak_kullanmak, BLD_yol / 'remote/libassh.a', BLD_yol / 'remote/libbearssl.a', '--end-group'])
@@ -137,7 +137,7 @@ def çalıştır():
     for İsim in ('kernel8.img', 'kernel.elf', 'libposix-kor-arm64.a', 'libposix-kor-user.a', 'user/demo.elf', 'user/fault.elf', 'user/network.elf', 'user/java-tools.elf', 'user/python.elf', 'user/vi.elf', 'user/cc.elf'):
         paket_iş_bildirim['sha256'][İsim] = hashlib.sha256((BLD_yol / İsim).read_bytes()).hexdigest()
     (BLD_yol / 'build.json').write_text(json.dumps(paket_iş_bildirim, indent=2) + '\n')
-    print('완료:', BLD_yol / 'kernel8.img')
+    print('tamamMı:', BLD_yol / 'kernel8.img')
 
 
 if __name__ == '__main__':

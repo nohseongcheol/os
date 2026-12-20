@@ -5,31 +5,31 @@
 static int mãLỗi;
 int *pk_errno_location(void) { return &mãLỗi; }
 static intptr_t đãKiểmTra(intptr_t kếtQuả) { if (kếtQuả < 0) { mãLỗi = -kếtQuả; return -1; } return kếtQuả; }
-int pk_open(const char *path, int flags, ...) { return đãKiểmTra(gọiThựcHiệnNgườiDùng(3, (uintptr_t)path, flags, 0, 0, 0, 0)); }
-kiểuKếtQuảVàoRa pk_read(int fd, void *p, size_t n) { return đãKiểmTra(gọiThựcHiệnNgườiDùng(2, fd, (uintptr_t)p, n, 0, 0, 0)); }
-kiểuKếtQuảVàoRa pk_write(int fd, const void *p, size_t n) { return đãKiểmTra(gọiThựcHiệnNgườiDùng(1, fd, (uintptr_t)p, n, 0, 0, 0)); }
-int pk_close(int fd) { return đãKiểmTra(gọiThựcHiệnNgườiDùng(4, fd, 0, 0, 0, 0, 0)); }
-kiểuĐộLệchTệp pk_lseek(int fd, kiểuĐộLệchTệp offset, int origin) { return đãKiểmTra(gọiThựcHiệnNgườiDùng(5, fd, offset, origin, 0, 0, 0)); }
-int pk_unlink(const char *path) { return đãKiểmTra(gọiThựcHiệnNgườiDùng(11, (uintptr_t)path, 0, 0, 0, 0, 0)); }
-int pk_ftruncate(int fd, kiểuĐộLệchTệp size) { return đãKiểmTra(gọiThựcHiệnNgườiDùng(10, fd, size, 0, 0, 0, 0)); }
-int pk_fsync(int fd) { return đãKiểmTra(gọiThựcHiệnNgườiDùng(12, fd, 0, 0, 0, 0, 0)); }
-int pk_size(int fd) { return đãKiểmTra(gọiThựcHiệnNgườiDùng(9, fd, 0, 0, 0, 0, 0)); }
-int pk_socket(int domain, int type, int protocol) { return đãKiểmTra(gọiThựcHiệnNgườiDùng(32, domain, type, protocol, 0, 0, 0)); }
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return đãKiểmTra(gọiThựcHiệnNgườiDùng(33, fd, (uintptr_t)address, length, 0, 0, 0));
+int pk_open(const char *đườngDẫn, int mởCácThiếtLập, ...) { return đãKiểmTra(gọiThựcHiệnNgườiDùng(3, (uintptr_t)đườngDẫn, mởCácThiếtLập, 0, 0, 0, 0)); }
+kiểuKếtQuảVàoRa pk_read(int bộMôTảTệp, void *vịTríDữLiệu, size_t n) { return đãKiểmTra(gọiThựcHiệnNgườiDùng(2, bộMôTảTệp, (uintptr_t)vịTríDữLiệu, n, 0, 0, 0)); }
+kiểuKếtQuảVàoRa pk_write(int bộMôTảTệp, const void *vịTríDữLiệu, size_t n) { return đãKiểmTra(gọiThựcHiệnNgườiDùng(1, bộMôTảTệp, (uintptr_t)vịTríDữLiệu, n, 0, 0, 0)); }
+int pk_close(int bộMôTảTệp) { return đãKiểmTra(gọiThựcHiệnNgườiDùng(4, bộMôTảTệp, 0, 0, 0, 0, 0)); }
+kiểuĐộLệchTệp pk_lseek(int bộMôTảTệp, kiểuĐộLệchTệp giáTrịĐộLệch, int dịchVịGốc) { return đãKiểmTra(gọiThựcHiệnNgườiDùng(5, bộMôTảTệp, giáTrịĐộLệch, dịchVịGốc, 0, 0, 0)); }
+int pk_unlink(const char *đườngDẫn) { return đãKiểmTra(gọiThựcHiệnNgườiDùng(11, (uintptr_t)đườngDẫn, 0, 0, 0, 0, 0)); }
+int pk_ftruncate(int bộMôTảTệp, kiểuĐộLệchTệp cỡ) { return đãKiểmTra(gọiThựcHiệnNgườiDùng(10, bộMôTảTệp, cỡ, 0, 0, 0, 0)); }
+int pk_fsync(int bộMôTảTệp) { return đãKiểmTra(gọiThựcHiệnNgườiDùng(12, bộMôTảTệp, 0, 0, 0, 0, 0)); }
+int pk_size(int bộMôTảTệp) { return đãKiểmTra(gọiThựcHiệnNgườiDùng(9, bộMôTảTệp, 0, 0, 0, 0, 0)); }
+int pk_socket(int họĐịaChỉ, int chếĐộTruyềnThông, int giaoThứcChuyểnGiao) { return đãKiểmTra(gọiThựcHiệnNgườiDùng(32, họĐịaChỉ, chếĐộTruyềnThông, giaoThứcChuyểnGiao, 0, 0, 0)); }
+int pk_bind(int bộMôTảTệp, const struct pk_sockaddr *địaChỉ, pk_socklen_t độDài) {
+    return đãKiểmTra(gọiThựcHiệnNgườiDùng(33, bộMôTảTệp, (uintptr_t)địaChỉ, độDài, 0, 0, 0));
 }
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return đãKiểmTra(gọiThựcHiệnNgườiDùng(34, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, length));
+intptr_t pk_sendto(int bộMôTảTệp, const void *DữLiệu, size_t sốLượngByte, int cácThiếtLập, const struct pk_sockaddr *địaChỉ, pk_socklen_t độDài) {
+    return đãKiểmTra(gọiThựcHiệnNgườiDùng(34, bộMôTảTệp, (uintptr_t)DữLiệu, sốLượngByte, cácThiếtLập, (uintptr_t)địaChỉ, độDài));
 }
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return đãKiểmTra(gọiThựcHiệnNgườiDùng(35, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, (uintptr_t)length));
+intptr_t pk_recvfrom(int bộMôTảTệp, void *DữLiệu, size_t sốLượngByte, int cácThiếtLập, struct pk_sockaddr *địaChỉ, pk_socklen_t *độDài) {
+    return đãKiểmTra(gọiThựcHiệnNgườiDùng(35, bộMôTảTệp, (uintptr_t)DữLiệu, sốLượngByte, cácThiếtLập, (uintptr_t)địaChỉ, (uintptr_t)độDài));
 }
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return đãKiểmTra(gọiThựcHiệnNgườiDùng(36, fd, (uintptr_t)address, (uintptr_t)length, 0, 0, 0));
+int pk_getsockname(int bộMôTảTệp, struct pk_sockaddr *địaChỉ, pk_socklen_t *độDài) {
+    return đãKiểmTra(gọiThựcHiệnNgườiDùng(36, bộMôTảTệp, (uintptr_t)địaChỉ, (uintptr_t)độDài, 0, 0, 0));
 }
-int pk_connect(int fd,const struct pk_sockaddr *address,pk_socklen_t length){return đãKiểmTra(gọiThựcHiệnNgườiDùng(37,fd,(uintptr_t)address,length,0,0,0));}
-int pk_listen(int fd,int backlog){return đãKiểmTra(gọiThựcHiệnNgườiDùng(38,fd,backlog,0,0,0,0));}
-int pk_accept(int fd,struct pk_sockaddr *address,pk_socklen_t *length){return đãKiểmTra(gọiThựcHiệnNgườiDùng(39,fd,(uintptr_t)address,(uintptr_t)length,0,0,0));}
+int pk_connect(int bộMôTảTệp,const struct pk_sockaddr *địaChỉ,pk_socklen_t độDài){return đãKiểmTra(gọiThựcHiệnNgườiDùng(37,bộMôTảTệp,(uintptr_t)địaChỉ,độDài,0,0,0));}
+int pk_listen(int bộMôTảTệp,int sốLượngĐangĐợi){return đãKiểmTra(gọiThựcHiệnNgườiDùng(38,bộMôTảTệp,sốLượngĐangĐợi,0,0,0,0));}
+int pk_accept(int bộMôTảTệp,struct pk_sockaddr *địaChỉ,pk_socklen_t *độDài){return đãKiểmTra(gọiThựcHiệnNgườiDùng(39,bộMôTảTệp,(uintptr_t)địaChỉ,(uintptr_t)độDài,0,0,0));}
 
 /* tiếngViệt 공개 함수의 dữLiệuThựcTế EL0 phầnCàiĐặt. 구조체는 SVC에서 saoChépGiáTrị·검증한다. */
 int tạoĐiểmCuối(int họĐịaChỉ,int chếĐộTruyềnThông,int giaoThứcChuyểnGiao) {

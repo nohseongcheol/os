@@ -4,8 +4,8 @@
 int pk_rectangle(unsigned x,unsigned y,unsigned width,unsigned height,unsigned color);
 unsigned pk_ticks_ms(void);
 int pk_graphics_wait(void);
-int kreslit_obdélník(unsigned 가로,unsigned Svislá_pozice,unsigned 너비,unsigned výška_HODNOTA,unsigned 색상);
-unsigned 밀리초(void);
+int kreslit_obdélník(unsigned 가로,unsigned Svislá_pozice,unsigned šířka,unsigned výška_HODNOTA,unsigned 색상);
+unsigned milisekunda(void);
 int 그림기다리기(void);
 int 화면너비(void);
 int 화면높이(void);

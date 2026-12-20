@@ -35,7 +35,7 @@ def Ekzekuto():
     font_të_dhëna = (Project_rrënjë / 'vendor/terminal-font.bin').read_bytes()
     if len(font_të_dhëna) != 65616 * 32 or hashlib.sha256(font_të_dhëna).hexdigest() != font_informacion['sha256']:
         raise SystemExit('Terminali font_VALUE Madhësi/SHA256 불일치')
-    eksportoj_tabelë = {'jshell_interactive': '셸입출력.teknologjia_e_informacionit_ndërvepruese', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.입력', 'java_task': 'bërthamë.작업', 'jfs_path_start': 'Memorie_Skedarët.shteg_nis',
+    eksportoj_tabelë = {'jshell_interactive': '셸입출력.teknologjia_e_informacionit_ndërvepruese', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.Hyrje', 'java_task': 'bërthamë.작업', 'jfs_path_start': 'Memorie_Skedarët.shteg_nis',
                'jfs_path_byte': 'Memorie_Skedarët.shteg_bajt', 'jfs_open': 'Memorie_Skedarët.Hap',
                'jfs_read': 'Memorie_Skedarët.Leximi', 'jfs_write': 'Memorie_Skedarët.Shkrimi',
                'jfs_seek': 'Memorie_Skedarët.kërko_pozicioni', 'jfs_close': 'Memorie_Skedarët.Mbyll',
@@ -58,7 +58,7 @@ def Ekzekuto():
         if simbol_VALUE.startswith('jstream_') or simbol_VALUE.startswith('jnet_') and simbol_VALUE not in ('jnet_put', 'jnet_get'):
             eksportoj_tabelë[simbol_VALUE.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = eksportoj_tabelë.pop(simbol_VALUE)
     예제들 = ['public final class grupoj { public static void Përgatit() {']
-    for POZICIONI in sorted((Project_rrënjë / '예제').iterdir()):
+    for POZICIONI in sorted((Project_rrënjë / 'ibret').iterdir()):
         if POZICIONI.is_file():
             예제들.append('명령해석기.statik_skedar(%s, %s);' %
                 (json.dumps(POZICIONI.name), json.dumps(POZICIONI.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def Ekzekuto():
         klasë_shteg = Path(작업경로)
         zbatoj_komandë(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', klasë_shteg, '-sourcepath', klasë_shteg, '-d', klasë_shteg] + sorted((Project_rrënjë / 'BURIMI').glob('*.java')) + [ndërtoj_shteg / 'grupoj.java', ndërtoj_shteg / '예제꾸러미.java'])
-        # Kartelë·pasues·Dritare 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # Kartelë·pasues·Dritare 세션·통신과 Java ekran 합성 배열을 모두 수용한다.
         argument_ARRAY = ['sh', depo_rrënjë / 'compiler/미리번역.sh', '--entry', 'bërthamë.Ekzekuto', '--heap-words', '1048576', '-o', ndërtoj_shteg / 'kernel-java.c']
         for simbol_VALUE, metoda_futje in sorted(eksportoj_tabelë.items()):
             argument_ARRAY += ['--export', simbol_VALUE + '=' + metoda_futje]

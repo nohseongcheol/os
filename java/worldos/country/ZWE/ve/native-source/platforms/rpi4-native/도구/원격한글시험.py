@@ -25,21 +25,21 @@ def 시작():
         기록들=[]
         try:
             가상표시장치=shutil.which('Xvfb')
-            if 가상표시장치: 서버=[가상표시장치]
+            if 가상표시장치: siva=[가상표시장치]
             else:
                 뿌리파일계층=기준.parent/'rpi4/build/rootfs'
-                서버=['qemu-aarch64','-L',str(뿌리파일계층),str(뿌리파일계층/'usr/bin/Xvfb')]
+                siva=['qemu-aarch64','-L',str(뿌리파일계층),str(뿌리파일계층/'usr/bin/Xvfb')]
             def 시작(인수배열,환경=None,**이름붙인인수):
                 기록=(결과자료/('process-%d.log'%len(기록들))).open('wb');기록들.append(기록)
                 자료위치=subprocess.Popen(인수배열,env=환경,stdout=기록,stderr=subprocess.STDOUT,**이름붙인인수)
                 실행과정들.append(자료위치);return 자료위치
             환경=dict(os.environ)
-            for 이름 in ('DISPLAY','WAYLAND_DISPLAY','DBUS_SESSION_BUS_ADDRESS','XAUTHORITY'):환경.pop(이름,None)
+            for dzina in ('DISPLAY','WAYLAND_DISPLAY','DBUS_SESSION_BUS_ADDRESS','XAUTHORITY'):환경.pop(dzina,None)
             환경.update(GTK_IM_MODULE='gtk-im-context-simple',NO_AT_BRIDGE='1',
                 XDG_CONFIG_HOME=str(작업경로/'config'),XDG_DATA_HOME=str(작업경로/'data'),XDG_CACHE_HOME=str(작업경로/'cache'))
             수치=next(개수 for 개수 in range(80,200) if not Path('/tmp/.X11-unix/X'+str(개수)).exists() and not Path('/tmp/.X%d-lock'%개수).exists())
             환경['DISPLAY']=':'+str(수치)
-            표시장치=시작(서버+[환경['DISPLAY'],'-screen','0','1024x768x24','-nolisten','tcp','-ac','-noreset','-extension','GLX'],환경=환경)
+            표시장치=시작(siva+[환경['DISPLAY'],'-screen','0','1024x768x24','-nolisten','tcp','-ac','-noreset','-extension','GLX'],환경=환경)
             마감시각=time.monotonic()+30
             while True:
                 assert 표시장치.poll() is None and time.monotonic()<마감시각,'Xvfb failed; see process-0.log'
@@ -90,21 +90,21 @@ def 시작():
             기다리기(b'jkoros-native> ',변위)
             # 실제 Remmina의 화면 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
             from PIL import Image
-            그림=Image.open(str(결과자료/'remmina-korean.png')).convert('RGB')
+            Nyolo=Image.open(str(결과자료/'remmina-korean.png')).convert('RGB')
             제목줄=None
-            for 세로 in range(그림.height):
-                가로들=[가로 for 가로 in range(그림.width) if 그림.getpixel((가로,세로))==(32,80,144)]
+            for 세로 in range(Nyolo.height):
+                가로들=[가로 for 가로 in range(Nyolo.width) if Nyolo.getpixel((가로,세로))==(32,80,144)]
                 if len(가로들)>=500:제목줄=(min(가로들),세로);break
             assert 제목줄,'native terminal title bar not found'
             가로,세로=제목줄[0]+564,제목줄[1]+356
             가상입력도구('mousemove','--window',창,str(가로),str(세로))
-            def 화상기다리기(이름,점들):
+            def 화상기다리기(dzina,점들):
                 마감=time.monotonic()+15
                 while True:
-                    subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',창,str(결과자료/이름)])
-                    화상=Image.open(str(결과자료/이름)).convert('RGB')
-                    if all(화상.getpixel(위치)==빛 for 위치,빛 in 점들):return
-                    assert time.monotonic()<마감,'Remmina framebuffer did not settle: '+이름
+                    subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',창,str(결과자료/dzina)])
+                    화상=Image.open(str(결과자료/dzina)).convert('RGB')
+                    if all(화상.getpixel(Vhuimo)==빛 for Vhuimo,빛 in 점들):return
+                    assert time.monotonic()<마감,'Remmina framebuffer did not settle: '+dzina
                     time.sleep(.1)
             화상기다리기('remmina-resize-cursor.png',[
                 ((가로-7,세로-7),(255,255,255)),((가로+7,세로+7),(255,255,255))])
@@ -116,10 +116,10 @@ def 시작():
             화상기다리기('remmina-resized.png',[
                 ((제목줄[0]+447,제목줄[1]+279),(39,49,64)),((가로,세로),(24,32,48))])
             if shutil.which('dpkg-query'):
-                판번호=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
+                Vershini=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
             else:
-                판번호=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
-            검증기록.update(passed=True,display=환경['DISPLAY'],remmina_version=판번호,
+                Vershini=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
+            검증기록.update(passed=True,display=환경['DISPLAY'],remmina_version=Vershini,
                 checks=['actual Remmina VNC client, isolated X display and D-Bus',
                         'English ASCII keys -> F9 -> Korean composition -> English',
                         'Shift+Space toggles with compound vowels/final splitting',

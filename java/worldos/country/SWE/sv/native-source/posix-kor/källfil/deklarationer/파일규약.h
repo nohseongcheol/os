@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define skapa_fil open
-#define Skapa_fil creat
-#define läsa_fil_data read
-#define skriva_fil_data write
-#define Stäng_fil close
-#define söka_fil lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define ta_bort_fil_post_namn unlink
-#define uppsättning_fil_längd ftruncate
-#define incheckning_Files fsync
-#define läsa_fil_status fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int skapa_fil(const char *fil_post_namn, int skapa_Inställningar, ...);
+int Skapa_fil(const char *fil_post_namn, mode_t beviljande_behörighet);
+ssize_t läsa_fil_data(int 파일서술자, void *data, size_t byte_ANTAL);
+ssize_t skriva_fil_data(int 파일서술자, const void *data, size_t byte_ANTAL);
+int Stäng_fil(int 파일서술자);
+off_t söka_fil(int 파일서술자, off_t FÖRSKJUTNING_värde, int åtgärd_rot);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int ta_bort_fil_post_namn(const char *fil_post_namn);
+int uppsättning_fil_längd(int 파일서술자, off_t byte_ANTAL);
+int incheckning_Files(int 파일서술자);
+int läsa_fil_status(int 파일서술자, struct stat *status_värde);
+int 파일서술자제어(int 파일서술자, int kommando, ...);
+#ifdef __cplusplus
+}
+#endif
 #define skrivskyddad_värde O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define läsa_skriva O_RDWR

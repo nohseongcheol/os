@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Validate packaging independence and compile every localized native header."""
+from posix_interface import OPERATIONS
 import hashlib
 import json
 from pathlib import Path
@@ -29,18 +30,19 @@ def main():
         command=[str(filesystem/'lib/ld-musl-x86_64.so.1'),'--library-path',str(filesystem/'lib')+':'+str(filesystem/'usr/lib'),str(cc1),
                  '-std=c11','-quiet','-nostdinc','-isystem',str(compiler_include),'-isystem',str(filesystem/'usr/include'),
                  '-Werror=implicit-function-declaration','-fsyntax-only']
-        for start in range(0,len(editions),100):
-            lines=[]
-            for index,edition in enumerate(editions[start:start+100]):
-                root=ROOT/edition['path'];names=edition['identifiers']
-                # Inline separate headers for this aggregate syntax check:
-                # GCC can coalesce byte-identical #pragma once headers.
-                lines.append((root/edition['posix']).read_text().replace('#pragma once',''))
-                lines.append('int native_check_'+str(index)+'(void) { return '+names['open']+'("/tmp/worldos", O_RDONLY); }')
-                for line in (root/edition['posix']).read_text().splitlines():
-                    if line.startswith('#define '):lines.append('#undef '+line.split()[1])
-            source=Path(temporary)/'headers.c';source.write_text('\n'.join(lines)+'\n',encoding='utf-8')
+        seen = set()
+        source = Path(temporary)/'header.c'
+        for edition in editions:
+            root = ROOT/edition['path']
+            names = edition.get('posix_identifiers', edition['identifiers'])
+            header = (root/edition['posix']).read_bytes()
+            if header in seen: continue
+            lines = ['#include "'+str(root/edition['posix'])+'"', 'void verify(void) {']
+            for role,_ in OPERATIONS:
+                lines.append('    (void)&'+names[role]+';')
+            source.write_text('\n'.join(lines+['}'])+'\n', encoding='utf-8')
             subprocess.run(command+[str(source)],check=True)
-    report={'countries':len({e['country'] for e in editions}),'editions':len(editions),'isolated_jars':len(editions),'native_headers_compiled':len(editions),'generated_files_verified':len(generated)}
+            seen.add(header)
+    report={'countries':len({e['country'] for e in editions}),'editions':len(editions),'isolated_jars':len(editions),'native_headers_compiled':len(editions),'distinct_headers_compiled':len(seen),'generated_files_verified':len(generated)}
     (ROOT/'build/edition-verification.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report,indent=2))
 if __name__=='__main__':main()

@@ -54,8 +54,8 @@ def запустити():
         with міст_Тип(номер_порту,записувати=True,гість_адреса=ipTestText('10.0.2.20'),хост_адреса='127.0.0.2') as міст_значення:
             процес_значення=subprocess.Popen(команда()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(керування_шлях)]+міст_значення.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             вибирати_елемент=selectors.DefaultSelector();вибирати_елемент.register(процес_значення.stdout,selectors.EVENT_READ)
-            def отримувати(показувати_значення,запустити=0,제한=45):
-                끝=time.monotonic()+제한
+            def отримувати(показувати_значення,запустити=0,Обмеження=45):
+                끝=time.monotonic()+Обмеження
                 while показувати_значення not in журнал_запис[запустити:]:
                     if time.monotonic()>끝 or процес_значення.poll() is not None:raise AssertionError('Missing '+repr(показувати_значення)+'\n'+журнал_запис[запустити:].decode('utf-8','replace'))
                     for Ключ_значення,_ in вибирати_елемент.select(.1):

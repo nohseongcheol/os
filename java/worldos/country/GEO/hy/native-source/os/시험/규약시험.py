@@ -13,7 +13,7 @@ def կատարել_հրաման():
     սպասարկիչ_արժեք = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     սպասարկիչ_արժեք.bind(('127.0.0.1', 0))
     սպասարկիչ_արժեք.settimeout(0.1)
-    접속번호 = սպասարկիչ_արժեք.getsockname()[1]
+    Հանգույցի_թիվը = սպասարկիչ_արժեք.getsockname()[1]
     받은자료 = []
     끝냄 = threading.Event()
     def 되보내기():
@@ -27,12 +27,12 @@ def կատարել_հրաման():
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            մեքենա = վիրտուալ_մեքենա(Դիրք / ('build/kernel.' + 종류), 종류)
+        for տեսակ in ('elf', 'iso'):
+            մեքենա = վիրտուալ_մեքենա(Դիրք / ('build/kernel.' + տեսակ), տեսակ)
             try:
                 for բազմակրկնություն_արժեք in range(2):
                     մեքենա.Հրահանգ('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
-                    մեքենա.Հրահանգ('run posixudp ' + str(접속번호), ['POSIX UDP CHECK PASS', 'Exit: 0'])
+                    մեքենա.Հրահանգ('run posixudp ' + str(Հանգույցի_թիվը), ['POSIX UDP CHECK PASS', 'Exit: 0'])
                 Գործարկել = len(մեքենա.մատյան_տող)
                 մեքենա.직렬.sendall(b'run posixinput\n')
                 մեքենա.기다림('POSIX INPUT READY', Գործարկել)
@@ -42,8 +42,8 @@ def կատարել_հրաման():
                 մեքենա.Հրահանգ('javac Hello.java', ['Exit: 0'])
                 մեքենա.Հրահանգ('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 մեքենա.Հրահանգ('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                չափ[종류] = մեքենա.մատյան_տող.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX Ֆայլ/공유 Դիրք/삭제 수명/հասցե պաշտպանել_արժեք/UDP/표준 입력/기존 Java', flush=True)
+                չափ[տեսակ] = մեքենա.մատյան_տող.decode('utf-8', 'replace')
+                print('PASS:', տեսակ, 'POSIX Ֆայլ/공유 Դիրք/삭제 수명/հասցե պաշտպանել_արժեք/UDP/표준 Մուտք/기존 Java', flush=True)
             finally:
                 մեքենա.Փակ()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료

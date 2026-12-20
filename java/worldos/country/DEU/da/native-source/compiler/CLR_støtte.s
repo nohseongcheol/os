@@ -6,7 +6,7 @@ heap_end:
 heap_cursor: .long 0
 
 .text
-# 내부 ABI: eax=MATRIX_VÆRDI, ecx=sænket_skrift_VÆRDI. 성공 시 eax/ecx/edx를 보존한다.
+# 내부 ABI: eax=MATRIX_VÆRDI, ecx=sænket_skrift_VÆRDI. succes 시 eax/ecx/edx를 보존한다.
 .globl rt_array_check
 rt_array_check:
     testl %eax, %eax

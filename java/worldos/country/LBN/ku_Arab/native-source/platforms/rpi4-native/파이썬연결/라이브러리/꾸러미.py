@@ -149,13 +149,13 @@ def 설치(요청, 접속번호):
         for 경로, 자료 in 파일들.items():
             부분들 = 경로.split("/")
             for 수 in range(2, len(부분들)):
-                폴더 = "/".join(부분들[:수])
-                종류 = 운영체제.path_kind(폴더)
+                پەلدانک = "/".join(부분들[:수])
+                종류 = 운영체제.path_kind(پەلدانک)
                 if 종류 == 0:
-                    운영체제.mkdir(폴더)
-                    만든폴더.append(폴더)
+                    운영체제.mkdir(پەلدانک)
+                    만든폴더.append(پەلدانک)
                 elif 종류 != 2:
-                    raise ValueError("폴더 경로에 파일이 있습니다: " + 폴더)
+                    raise ValueError("پەلدانک 경로에 파일이 있습니다: " + پەلدانک)
             만든파일.append(경로)
             기록쓰기(경로, 자료)
         기록쓰기(목록경로, 새목록)
@@ -163,8 +163,8 @@ def 설치(요청, 접속번호):
         for 경로 in 만든파일:
             if 운영체제.path_kind(경로):
                 운영체제.remove(경로)
-        for 폴더 in reversed(만든폴더):
-            운영체제.rmdir(폴더)
+        for پەلدانک in reversed(만든폴더):
+            운영체제.rmdir(پەلدانک)
         if 이전목록 is not None:
             기록쓰기(목록경로, 이전목록)
         elif 운영체제.path_kind(목록경로):

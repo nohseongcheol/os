@@ -11,7 +11,7 @@ public final class карыстальнік {
     public static native int напісаць_файл(int[] Назва, int[] дадзеныя, int даўжыня_значэнне);
     public static native int Запіс(String кантэнт_значэнне);
     public static native int 인수개수();
-    public static native String 인수(int індэкс);
+    public static native String Аргументы(int індэкс);
     public static native int 실행권한();
     public static native int адкрыць_Сетка(int мясцовы_порт);
     public static native int адправіць_дадзеныя(int маркер_значэнне, int адрас, int прызначэнне_порт, int[] дадзеныя, int даўжыня_значэнне);

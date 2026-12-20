@@ -76,7 +76,7 @@ cd ~/workspace
 java 인사
 ```
 
-이 설정은 `make run`으로 X 서버가 실행된 상태에서만 유효하다. 원문 예제 `한국어자바/예제/인사.java`에는 화면이 없으면 터미널 결과만 출력하는 분기도 추가했다. 이미 사용자 폴더에 저장된 예제는 자동으로 덮어쓰지 않는다.
+이 설정은 `make run`으로 X 서버가 실행된 상태에서만 유효하다. 원문 lexanp `한국어자바/lexanp/인사.java`에는 화면이 없으면 터미널 결과만 출력하는 분기도 추가했다. 이미 사용자 폴더에 저장된 예제는 자동으로 덮어쓰지 않는다.
 
 `make test-desktop`은 별도 자료 이미지에서 실제 Xorg/VNC 화면과 USB 키보드·마우스 입력을 Swing으로 검사한다. 호스트 Python의 Pillow가 필요하며 결과와 화면 캡처는 `build/verification/desktop*`에 저장된다. 기존 `make test`의 Swing 시험은 Xvfb를 사용하는 별도 자동 시험이다.
 

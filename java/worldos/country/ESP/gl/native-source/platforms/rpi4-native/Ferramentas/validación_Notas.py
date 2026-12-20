@@ -24,7 +24,7 @@ def Executar_2():
         상대경로 = 'report.json' if Nome == 'boot' else Nome+'/report.json'
         datos = json.loads((validación_camiño/상대경로).read_text())
         if not datos.get('passed') or datos.get('kernel_sha256') != kernel_hash:
-            raise SystemExit('ao_corrente_elemento 커널에 대한 성공 기록이 필요합니다: '+상대경로)
+            raise SystemExit('ao_corrente_elemento 커널에 대한 éxito 기록이 필요합니다: '+상대경로)
         기록들[Nome] = {'passed': True, 'report': 상대경로}
     cheque_nome = json.loads((validación_camiño/'naming/report.json').read_text())
     if not cheque_nome['passed'] or not cheque_nome['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -49,21 +49,21 @@ def Executar_2():
     if sorted(크기검사['resolutions']) != [[640,480],[1920,1080]]:
         raise SystemExit('두 해상도의 모서리 Tamaño 조절 시험 필요')
     if not 예제검사.get('swing_example_korean_input_button_label_and_close') or 예제검사['examples_executed'] != 13:
-        raise SystemExit('Galego Swing 창을 포함한 예제 13개 시험 필요')
+        raise SystemExit('Galego Swing 창을 포함한 exemplo 13개 시험 필요')
     if sorted(cheque_resolución['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
         raise SystemExit('640×480, 1280×720, 1920×1080 real_datos 화면 시험 필요')
     if 자바검사['korean_library_sha256'] != hash_Ficheiro(Project_raíz/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 ATRÁS_VALOR 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java 시험 ATRÁS_VALOR 라이브러리가 바뀌었습니다.')
     for Nome in ('한국어통신시험','한국어예외시험'):
         if not any(introdución_VALOR['name']==Nome and introdución_VALOR.get('openjdk_output_equal') for introdución_VALOR in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+Nome)
     excepción_Lista = sorted(CAMIÑO.stem for CAMIÑO in (Project_raíz/'한국어자바/Galego/자체').glob('*excepción.java'))
     excepción_LOG = (validación_camiño/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for Nome in excepción_Lista:
-        if '\n'+Nome+'\n' not in excepción_LOG: raise SystemExit('excepción xerar·잡기·설명 시험 필요: '+Nome)
+        if '\n'+Nome+'\n' not in excepción_LOG: raise SystemExit('excepción xerar·잡기·Descrición 시험 필요: '+Nome)
     명세 = json.loads((Project_raíz/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != hash_Ficheiro(Project_raíz/'dist/jkoros-native-rpi4.img'):
-        raise SystemExit('배포 IMAXE_VALOR hash_Ficheiro 불일치')
+        raise SystemExit('Distribución IMAXE_VALOR hash_Ficheiro 불일치')
     with zipfile.ZipFile(str(Project_raíz/'dist/jkoros-native-rpi4-boot.zip')) as paquete:
         if hashlib.sha256(paquete.read('kernel8.img')).hexdigest() != kernel_hash:
             raise SystemExit('부팅 ZIP kernel_VALOR 불일치')

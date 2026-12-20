@@ -8,7 +8,7 @@ import java.util.Map;
 public final class tīkla_slānis {
     @FunctionalInterface
     public interface 자료처리기 {
-        void Process_VALUE_ievade(byte[] dati, int Palaist, int 길이);
+        void Process_VALUE_ievade(byte[] dati, int Palaist, int garums);
     }
 
     private final Map<Integer, 자료처리기> 이더넷처리기 = new HashMap<Integer, 자료처리기>();

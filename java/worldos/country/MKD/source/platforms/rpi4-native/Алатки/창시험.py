@@ -34,7 +34,7 @@ def Изврши_2():
             기다리기(b'jkoros-native> ',0)
             обвивка('terminal');рачка_настан(.3)
             обвивка('mkdir first; cd first; export NAME=one')
-            испрати('vi 첫째.py\n'.encode(),b'NORMAL')
+            испрати('vi прв.py\n'.encode(),b'NORMAL')
             испрати('i값 = 21\nprint(VALUE * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             крај_OFFSET=time.monotonic()+3
@@ -42,22 +42,22 @@ def Изврши_2():
             испрати(брз_пристап_VALUE(1),b'TERMINAL FOCUS 2');рачка_настан(.2)
             assert b'/\r\n' in обвивка('pwd')
             обвивка('export NAME=two')
-            испрати('vi 둘째.txt\n'.encode(),b'NORMAL')
+            испрати('vi втор.txt\n'.encode(),b'NORMAL')
             испрати('i두 번째 прозорец\n'.encode(),b'INSERT')
             испрати(кликни_копче(180,12),b'TERMINAL FOCUS 1');рачка_настан(.2)
             наредба_MODE();испрати(b':wq\r')
             assert b'one:/first' in обвивка('echo "$NAME:$PWD"')
-            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in обвивка('cat 첫째.py')
-            мерка=обвивка('python 첫째.py');assert b'42\r\n' in мерка,мерка
+            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in обвивка('cat прв.py')
+            мерка=обвивка('python прв.py');assert b'42\r\n' in мерка,мерка
             # Close the first shell with its actual title-bar X; second editor resumes.
             испрати(кликни_копче(560,63),b'TERMINAL FOCUS 2');рачка_настан(.2)
             наредба_MODE();испрати(b':wq\r')
             assert b'two:/' in обвивка('echo "$NAME:$PWD"')
-            assert '두 번째 прозорец'.encode() in обвивка('cat 둘째.txt')
+            assert '두 번째 прозорец'.encode() in обвивка('cat втор.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            испрати('vi 둘째.txt\n'.encode(),b'NORMAL');испрати(b'xu',b'NORMAL')
+            испрати('vi втор.txt\n'.encode(),b'NORMAL');испрати(b'xu',b'NORMAL')
             испрати(b'iX',b'INSERT');наредба_MODE();испрати(b':q\r',b'Unsaved')
-            испрати(b':q!\r');assert '두 번째 прозорец'.encode() in обвивка('cat 둘째.txt')
+            испрати(b':q!\r');assert '두 번째 прозорец'.encode() in обвивка('cat втор.txt')
             испрати(брз_пристап_VALUE(1),b'TERMINAL FOCUS 1');рачка_настан(.2)
             испрати(брз_пристап_VALUE(1),b'TERMINAL FOCUS 3');рачка_настан(.2)
             испрати(брз_пристап_VALUE(1),b'TERMINAL FOCUS 4');рачка_настан(.2)

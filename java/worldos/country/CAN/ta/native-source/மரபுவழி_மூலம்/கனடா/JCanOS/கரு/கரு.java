@@ -3,7 +3,7 @@ package கனடா.JCanOS.கரு;
 
 import கனடா.JCanOS.기억공간.நினைவகம்_மேலாளர்;
 import கனடா.JCanOS.기억공간.பக்கம்_மேலாளர்;
-import கனடா.JCanOS.입력.입력관리자;
+import கனடா.JCanOS.உள்ளீடு.입력관리자;
 import கனடா.JCanOS.작업.செயலகம்_மதிப்பு;
 import கனடா.JCanOS.작업.திட்டமிடுநர்;
 import கனடா.JCanOS.체계호출.체계호출;

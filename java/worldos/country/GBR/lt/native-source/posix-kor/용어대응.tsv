@@ -27,7 +27,7 @@ ntohl	įrenginys_tvarka_sveikasis_skaičius	FUNCTION_VALUE	32비트 값을 Vykdy
 errno	klaidos_numeris	kintamasis_VALUE	실패한 C 호출의 양수 KLAIDA INDEX	errno.h
 fd	파일서술자	kintamasis_VALUE	Procesas_VALUE 안의 열린 대상을 식별하는 sveikasis_skaičius	Failas_Į_I.c
 count	baitas_COUNT	kintamasis_VALUE	duomenys 전송량의 단위가 바이트임을 드러낸다	Failas_Į_I.c
-offset	OFFSET_VALUE	kintamasis_VALUE	Project_šaknis 위치에 더할 kodavimas_VALUE 있는 거리	Failas_Į_I.c
+offset	OFFSET_VALUE	kintamasis_VALUE	Project_šaknis 위치에 더할 kodavimas_VALUE 있는 distancija	Failas_Į_I.c
 flags	kurti_Parametrai	kintamasis_VALUE	Failas prieiga_įrašas 방식과 Atverti Veiksmas	Failas_Į_I.c
 mode	허가	kintamasis_VALUE	generuoti 파일에 기록할 허가 bitas_VALUE	Failas_Į_I.c
 timeout	수신대기밀리초	kintamasis_VALUE	gauti_VALUE_cef4d8ab Palauk_VALUE 시간의 단위를 명시한다	파일서술자관리.java
@@ -41,7 +41,7 @@ generation	세대번호	kintamasis_VALUE	성공한 Store_VALUE 시점의 tvarka_
 포트짧은쓰기	입출력짧은수쓰기	FUNCTION_VALUE	CPU Į_I 주소에 16비트를 쓴다	įrenginys_VALUE.java
 메모리파일.java	atmintis_failų_sistema.java	Failas·formatas_VALUE	주기억 내 Failas 자료와 이름을 관리한다	os/ŠALTINIS
 통신장치.java	tinklas_tvarkyklė.java	Failas·formatas_VALUE	PCI 망장치를 찾아 초기화하고 송수신한다	os/ŠALTINIS
-file I/O	Failas_Į_I.c	Failas	C 호출과 branduolys_VALUE 파일서술자 호출의 경계	posix-kor/ŠALTINIS/구현
-socket interface	통신종단점.c	Failas	C 소켓과 branduolys_VALUE 자료전문 기능의 경계	posix-kor/ŠALTINIS/구현
-syscall bridge	operacinė_sistema_Skambučiai.s	Failas	C 호출 규약과 branduolys_VALUE 레지스터 규약의 경계	posix-kor/mašina
+file I/O	Failas_Į_I.c	Failas	C 호출과 branduolys_VALUE 파일서술자 호출의 riba	posix-kor/ŠALTINIS/įgyvendinimas
+socket interface	통신종단점.c	Failas	C 소켓과 branduolys_VALUE 자료전문 기능의 riba	posix-kor/ŠALTINIS/įgyvendinimas
+syscall bridge	operacinė_sistema_Skambučiai.s	Failas	C 호출 규약과 branduolys_VALUE 레지스터 규약의 riba	posix-kor/mašina
 startup	Start_naudotojas_programa.s	Failas	naudotojas 진입점에서 C main을 시작한다	posix-kor/mašina

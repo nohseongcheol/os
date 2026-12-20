@@ -46,7 +46,7 @@ def 시작():
         'jdraw_height': '화면합성.높이얻기', 'jdraw_count_low': '화면합성.기록아래얻기',
         'jdraw_count_high': '화면합성.기록위얻기', 'jdraw_clip': '화면합성.범위',
         'jdraw_clip_value': '화면합성.범위값', 'jdraw_begin': '화면합성.시작',
-        'jdraw_end': '화면합성.마침', 'jdraw_pixel': '화면합성.화소',
+        'jdraw_end': '화면합성.마침', 'jdraw_pixel': '화면합성.𞤨𞤭𞤳𞤷𞤮𞤤',
         'jdraw_rectangle': '화면합성.사각그림', 'jdraw_pointer': '화면합성.포인터'})
     공개목록.update({'jfs_mkdir': '기억파일.폴더만들기', 'jfs_rmdir': '기억파일.폴더지우기', 'jfs_kind': '기억파일.항목종류'})
     공개목록.update({'jnet_socket': '되돌림망.만들기', 'jnet_bind': '되돌림망.묶기',
@@ -68,7 +68,7 @@ def 시작():
         클래스경로 = Path(작업경로)
         실행(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', 클래스경로, '-sourcepath', 클래스경로, '-d', 클래스경로] + sorted((기준 / '원문').glob('*.java')) + [빌드경로 / '꾸러미.java', 빌드경로 / '예제꾸러미.java'])
-        # 파일·셸·창 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # 파일·셸·창 세션·통신과 Java 𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮 합성 배열을 모두 수용한다.
         인수배열 = ['sh', 저장소 / 'compiler/미리번역.sh', '--entry', '핵심.시작', '--heap-words', '1048576', '-o', 빌드경로 / 'kernel-java.c']
         for 심볼, 메소드 in sorted(공개목록.items()):
             인수배열 += ['--export', 심볼 + '=' + 메소드]

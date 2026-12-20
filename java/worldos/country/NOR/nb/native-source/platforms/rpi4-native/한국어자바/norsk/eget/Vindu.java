@@ -2,7 +2,7 @@
 package norsk.eget;
 /** eget JVM과 커널의 Vindu 관리 기능에 직접 연결되는 Vindu. */
 public final class Vindu extends skjermbilde_element {
-    public Vindu(String vindu_Tittel, int 폭, int 높이) {
+    public Vindu(String vindu_Tittel, int 폭, int høyde) {
         throw new status_unntak("eget JVM의 norsk Vindu generere 기능이 필요합니다.");
     }
     public native void Legg_til_element(skjermbilde_element element_VERDI);

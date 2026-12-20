@@ -13,11 +13,11 @@
 #define usuário_execução_erro (-1002)
 #define usuário_inválido_instrução (-1003)
 #define usuário_TEMPOLIMITE (-1004)
-#define 사용자중단됨 (-1005)
-typedef struct { uint64_t registro_dados[31], comando_cargo, código_de_estado, pilha_email; } usuário_quadro;
-void 사용자체계준비(void);
+#define interrupçãoDoUtilizador (-1005)
+typedef struct { uint64_t registro_dados[31], comando_cargo, código_de_estado, ponteiroDaPilha; } usuário_quadro;
+void inicializarSistemaDoUtilizador(void);
 int exceção_de_usuário(usuário_quadro *, unsigned);
-int 사용자실행파일검사(const unsigned char *, size_t);
+int validarELFDoUtilizador(const unsigned char *, size_t);
 uintptr_t Quadro_usuário_executar(uintptr_t);
 uintptr_t Quadro_usuário_validar(void);
 uintptr_t Quadro_controle_de_usuário(uintptr_t);

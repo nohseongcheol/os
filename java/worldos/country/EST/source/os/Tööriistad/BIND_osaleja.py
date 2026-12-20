@@ -11,7 +11,7 @@ def BIND_osaleja():
     sõeluma_VALUE.add_argument('files', nargs='+', help='Nimi_2=ELF경로')
     parameeter_argument = sõeluma_VALUE.parse_args()
     if len(parameeter_argument.files) > 32:
-        sõeluma_VALUE.error('programm_f5044b9b 최대 32개')
+        sõeluma_VALUE.error('programm_f5044b9b Maksimum 32개')
     항목들 = []
     이름들 = set()
     for kirje_VALUE in parameeter_argument.files:

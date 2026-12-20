@@ -16,7 +16,7 @@ build/변환완료: $(원문목록) Værktøjer/identifikator_konvertering.py
 	$(PYTHON) Værktøjer/identifikator_konvertering.py KILDE build/KILDE
 	touch $@
 build/%.o: build/변환완료
-	$(CC) $(CFLAGS) -c build/KILDE/구현/$*.c -o $@
+	$(CC) $(CFLAGS) -c build/KILDE/implementering/$*.c -o $@
 build/operativsystem_Opkald.o: maskine/operativsystem_Opkald.s
 	mkdir -p build
 	$(AS) --32 -o $@ $<

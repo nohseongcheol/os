@@ -34,21 +34,21 @@ public final class RuangKerja {
         });
     }
 
-    private void galat(Exception exception) {
-        tambah_di_akhir_daftar(Nama("error") + ": " + exception.toString() + "\n");
+    private void galat(Exception pengecualian) {
+        tambah_di_akhir_daftar(Nama("error") + ": " + pengecualian.toString() + "\n");
     }
 
-    private void tombol(JPanel panel, String Kunci, Runnable Aksi) {
+    private void tombol(JPanel panelPenyunting, String Kunci, Runnable Aksi) {
         JButton tombol = new JButton(Nama(Kunci));
         tombol.addActionListener(Even -> Aksi.run());
-        panel.add(tombol);
+        panelPenyunting.add(tombol);
     }
 
     private void muatSumber() {
         try {
             kodeSumber.setText(Files.readString(direktori.resolve(jalur.getText()), StandardCharsets.UTF_8));
             kodeSumber.setCaretPosition(0);
-        } catch (Exception exception) { galat(exception); }
+        } catch (Exception pengecualian) { galat(pengecualian); }
     }
 
     private boolean Simpan() {
@@ -58,7 +58,7 @@ public final class RuangKerja {
             Files.writeString(berkas, kodeSumber.getText(), StandardCharsets.UTF_8);
             tambah_di_akhir_daftar(Nama("save") + ": " + berkas + "\n");
             return true;
-        } catch (Exception exception) { galat(exception); return false; }
+        } catch (Exception pengecualian) { galat(pengecualian); return false; }
     }
 
     private int Eksekusi(List<String> perintah) throws Exception {
@@ -92,7 +92,7 @@ public final class RuangKerja {
                     while (penguraiArgumen.nextToken() != StreamTokenizer.TT_EOF) perintah.add(penguraiArgumen.sval);
                     Eksekusi(perintah);
                 }
-            } catch (Exception exception) { galat(exception); }
+            } catch (Exception pengecualian) { galat(pengecualian); }
         });
     }
 
@@ -107,13 +107,13 @@ public final class RuangKerja {
     private void terminal() {
         try { new ProcessBuilder("xterm", "-fa", "monospace", "-fs", "12", "-e", "/bin/sh")
                 .directory(direktori.toFile()).start(); }
-        catch (Exception exception) { galat(exception); }
+        catch (Exception pengecualian) { galat(pengecualian); }
     }
 
     private void pilih() {
-        JFileChooser chooser = new JFileChooser(direktori.toFile());
-        if (chooser.showOpenDialog(Jendela) == JFileChooser.APPROVE_OPTION) {
-            jalur.setText(chooser.getSelectedFile().getAbsolutePath());
+        JFileChooser pemilihBerkas = new JFileChooser(direktori.toFile());
+        if (pemilihBerkas.showOpenDialog(Jendela) == JFileChooser.APPROVE_OPTION) {
+            jalur.setText(pemilihBerkas.getSelectedFile().getAbsolutePath());
             muatSumber();
         }
     }
@@ -122,7 +122,7 @@ public final class RuangKerja {
         try (Reader pembacaTeks = new InputStreamReader(RuangKerja.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
             pesan.load(pembacaTeks);
             Files.createDirectories(direktori);
-        } catch (Exception exception) { throw new IllegalStateException(exception); }
+        } catch (Exception pengecualian) { throw new IllegalStateException(pengecualian); }
         Jendela.setTitle(Nama("workspace") + " · WorldOS " + Nama("identity"));
         Jendela.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
         Jendela.addWindowListener(new WindowAdapter() {
@@ -134,10 +134,10 @@ public final class RuangKerja {
         kodeSumber.setTabSize(4);
         keluaranTeks.setFont(new Font("Monospaced", Font.PLAIN, 14));
         keluaranTeks.setEditable(false);
-        JPanel panel = new JPanel(new GridLayout(0, 1));
+        JPanel panelPenyunting = new JPanel(new GridLayout(0, 1));
         JPanel berkas = new JPanel(new FlowLayout(FlowLayout.LEADING));
         berkas.add(new JLabel(Nama("file"))); berkas.add(jalur);
-        panel.add(berkas);
+        panelPenyunting.add(berkas);
         JPanel Bilah_Alat = new JPanel(new FlowLayout(FlowLayout.LEADING));
         tombol(Bilah_Alat, "open", () -> pilih());
         tombol(Bilah_Alat, "save", () -> Simpan());
@@ -145,17 +145,17 @@ public final class RuangKerja {
         tombol(Bilah_Alat, "run", () -> kompilasi(true));
         tombol(Bilah_Alat, "stop", () -> Hentikan());
         tombol(Bilah_Alat, "terminal", () -> terminal());
-        panel.add(Bilah_Alat);
+        panelPenyunting.add(Bilah_Alat);
         JPanel Konfigurasi = new JPanel(new FlowLayout(FlowLayout.LEADING));
         Konfigurasi.add(new JLabel(Nama("class"))); Konfigurasi.add(Nama_2);
         Konfigurasi.add(new JLabel(Nama("arguments"))); Konfigurasi.add(argumen);
-        panel.add(Konfigurasi);
-        JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(kodeSumber), new JScrollPane(keluaranTeks));
-        split.setResizeWeight(0.72);
-        Jendela.add(panel, BorderLayout.NORTH);
-        Jendela.add(split, BorderLayout.CENTER);
-        panel.applyComponentOrientation(ComponentOrientation.getOrientation(Locale.forLanguageTag(Nama("locale"))));
-        split.applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
+        panelPenyunting.add(Konfigurasi);
+        JSplitPane panelTerbagi = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(kodeSumber), new JScrollPane(keluaranTeks));
+        panelTerbagi.setResizeWeight(0.72);
+        Jendela.add(panelPenyunting, BorderLayout.NORTH);
+        Jendela.add(panelTerbagi, BorderLayout.CENTER);
+        panelPenyunting.applyComponentOrientation(ComponentOrientation.getOrientation(Locale.forLanguageTag(Nama("locale"))));
+        panelTerbagi.applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         kodeSumber.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         keluaranTeks.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
@@ -164,7 +164,7 @@ public final class RuangKerja {
         Jendela.setLocationRelativeTo(null);
         Jendela.setVisible(true);
         muatSumber();
-        split.setDividerLocation(0.72);
+        panelTerbagi.setDividerLocation(0.72);
         tambah_di_akhir_daftar("OpenJDK " + System.getProperty("java.version") + " · " + System.getProperty("os.name") + "\n");
         tambah_di_akhir_daftar(Nama("help") + "\n");
     }

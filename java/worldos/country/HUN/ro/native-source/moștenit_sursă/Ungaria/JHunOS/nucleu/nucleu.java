@@ -3,7 +3,7 @@ package Ungaria.JHunOS.nucleu;
 
 import Ungaria.JHunOS.Memorie_regiune.기억공간관리자;
 import Ungaria.JHunOS.Memorie_regiune.쪽관리자;
-import Ungaria.JHunOS.입력.입력관리자;
+import Ungaria.JHunOS.intrare.입력관리자;
 import Ungaria.JHunOS.작업.Proces_VALUE;
 import Ungaria.JHunOS.작업.Planificator;
 import Ungaria.JHunOS.체계호출.체계호출;
@@ -12,7 +12,7 @@ import Ungaria.JHunOS.sistem_de_fișiere.sistem_de_fișiere;
 
 /** Java 관리 커널의 조립과 시작을 담당한다. */
 public final class nucleu {
-    private final 하드웨어 mobil_VALUE;
+    private final hardware mobil_VALUE;
     private final 기억공간관리자 Memorie_regiune = new 기억공간관리자(32 * 1024 * 1024);
     private final 쪽관리자 쪽관리 = new 쪽관리자();
     private final sistem_de_fișiere sistem_de_fișiere = new sistem_de_fișiere();
@@ -21,7 +21,7 @@ public final class nucleu {
     private final Proces_VALUE 첫과정;
     private final 체계호출 체계호출;
 
-    public nucleu(하드웨어 mobil_VALUE) {
+    public nucleu(hardware mobil_VALUE) {
         this.mobil_VALUE = mobil_VALUE;
         첫과정 = Planificator.첫과정(new 파일서술자표(sistem_de_fișiere));
         체계호출 = new 체계호출(sistem_de_fișiere, 쪽관리, Planificator, mobil_VALUE, 입력관리);

@@ -20,10 +20,10 @@ public final class systeemaanroep {
     public static void Schrijven(RandomAccessFile bestand, byte[] gegevens) throws IOException {
         bestand.write(gegevens);
     }
-    public static void seek(RandomAccessFile bestand, long positie) throws IOException {
+    public static void bestandspositieInstellen(RandomAccessFile bestand, long positie) throws IOException {
         bestand.seek(positie);
     }
-    public static void sync(RandomAccessFile bestand) throws IOException {
+    public static void bestandSynchroniseren(RandomAccessFile bestand) throws IOException {
         bestand.getFD().sync();
     }
     public static void Sluiten(RandomAccessFile bestand) throws IOException {
@@ -35,10 +35,10 @@ public final class systeemaanroep {
     public static long Grootte(String pad) throws IOException {
         return Files.size(Paths.get(pad));
     }
-    public static Socket Verbinden(String address, int poortnummer) throws IOException {
-        return new Socket(address, poortnummer);
+    public static Socket Verbinden(String netwerkadres, int poortnummer) throws IOException {
+        return new Socket(netwerkadres, poortnummer);
     }
-    public static DatagramSocket datagram(int poortnummer) throws SocketException {
+    public static DatagramSocket openDatagramsocket(int poortnummer) throws SocketException {
         return new DatagramSocket(poortnummer);
     }
     public static Thread uitvoeringsdraad(Runnable Actie) {

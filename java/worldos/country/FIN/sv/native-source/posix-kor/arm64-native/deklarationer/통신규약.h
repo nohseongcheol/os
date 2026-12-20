@@ -46,14 +46,14 @@ int ANSLUT_nätverk(int deltagare, const struct socket_ADRESS *Adress, socket_AD
 int 통신연결기다리기(int deltagare, int 대기수);
 int acceptera_nätverksanslutning(int deltagare, struct socket_ADRESS *Adress, socket_ADRESS_längd_Typ *längd_värde);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
+int pk_connect(int fd, const struct pk_sockaddr *Adress, pk_socklen_t längd_värde);
 int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_accept(int fd, struct pk_sockaddr *Adress, pk_socklen_t *längd_värde);
+int pk_socket(int ADRESS_serie, int kommunikation_läge, int Överför_protokoll);
+int pk_bind(int fd, const struct pk_sockaddr *Adress, pk_socklen_t längd_värde);
+intptr_t pk_sendto(int fd, const void *data, size_t byte_ANTAL, int Inställningar, const struct pk_sockaddr *Adress, pk_socklen_t längd_värde);
+intptr_t pk_recvfrom(int fd, void *data, size_t byte_ANTAL, int Inställningar, struct pk_sockaddr *Adress, pk_socklen_t *längd_värde);
+int pk_getsockname(int fd, struct pk_sockaddr *Adress, pk_socklen_t *längd_värde);
 #ifdef __cplusplus
 }
 #endif

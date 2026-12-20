@@ -14,34 +14,34 @@ import java.io.*;
 import javax.swing.*;
 public class yerel_BLD_test {
     public static void main(String[] bağımsız_değişkenler) throws Exception {
-        Path 문서 = Files.createTempFile("한글-", ".txt");
-        Files.writeString(문서, "안녕하세요 😀", StandardCharsets.UTF_8);
-        if (!Files.readString(문서).equals("안녕하세요 😀")) throw new AssertionError("file");
-        Files.delete(문서);
-        long 수 = 0x123456789abcdef0L;
-        if (Long.reverseBytes(Long.reverseBytes(수)) != 수 || Math.sqrt(81.0) != 9.0)
+        Path Belgeler = Files.createTempFile("한글-", ".txt");
+        Files.writeString(Belgeler, "안녕하세요 😀", StandardCharsets.UTF_8);
+        if (!Files.readString(Belgeler).equals("안녕하세요 😀")) throw new AssertionError("file");
+        Files.delete(Belgeler);
+        long sayı = 0x123456789abcdef0L;
+        if (Long.reverseBytes(Long.reverseBytes(sayı)) != sayı || Math.sqrt(81.0) != 9.0)
             throw new AssertionError("numeric");
         try (ServerSocket sunucu_değer = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Throwable[] hata = new Throwable[1];
-            Thread 작업 = new Thread(() -> {
+            Thread göreviYap = new Thread(() -> {
                 try (Socket Bağlan = new Socket(InetAddress.getLoopbackAddress(), sunucu_değer.getLocalPort())) {
                     new DataOutputStream(Bağlan.getOutputStream()).writeUTF("한글 yuva_değer");
                 } catch (Throwable e) { hata[0] = e; }
             });
-            sunucu_değer.setSoTimeout(10000); 작업.start();
+            sunucu_değer.setSoTimeout(10000); göreviYap.start();
             try (Socket 받은연결 = sunucu_değer.accept()) {
                 받은연결.setSoTimeout(10000);
                 if (!new DataInputStream(받은연결.getInputStream()).readUTF().equals("한글 yuva_değer"))
                     throw new AssertionError("socket");
             }
-            작업.join(10000);
-            if (작업.isAlive() || hata[0] != null) throw new AssertionError("thread", hata[0]);
+            göreviYap.join(10000);
+            if (göreviYap.isAlive() || hata[0] != null) throw new AssertionError("thread", hata[0]);
         }
         SwingUtilities.invokeAndWait(() -> {
-            boolean[] 눌림 = {false};
+            boolean[] basılıMı = {false};
             JButton düğme = new JButton("한글 düğme");
-            düğme.addActionListener(e -> 눌림[0] = true); düğme.doClick();
-            if (!눌림[0] || !SwingUtilities.isEventDispatchThread()) throw new AssertionError("Swing");
+            düğme.addActionListener(e -> basılıMı[0] = true); düğme.doClick();
+            if (!basılıMı[0] || !SwingUtilities.isEventDispatchThread()) throw new AssertionError("Swing");
             if (bağımsız_değişkenler.length != 0) {
                 JFrame Pencere = new JFrame("OpenJDK Öz oluştur sınamalar");
                 Pencere.add(düğme); Pencere.pack(); Pencere.setVisible(true); Pencere.dispose();

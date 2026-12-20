@@ -51,5 +51,950 @@
     "etymology_review": "pending",
     "whole_roles": 1340,
     "pending_roles": 2290
+  },
+  "residual_names": {
+    "global_roles": {
+      "둘": "ಎರಡು",
+      "문서": "ದಸ್ತಾವೇಜು",
+      "밀리초": "ಮಿಲಿಸೆಕೆಂಡ್",
+      "사각형": "ಆಯತ",
+      "색": "ಬಣ್ಣ",
+      "설명": "ವಿವರ",
+      "성공": "ಯಶಸ್ಸು",
+      "첫째": "ಒಂದನೆಯ",
+      "초": "ಸೆಕೆಂಡ್",
+      "판번호": "ಆವೃತ್ತಿ",
+      "하나": "ಒಂದು",
+      "나누기": "ವಿಭಜನೆ_ಚಿಹ್ನೆ",
+      "나라": "ದೇಶ",
+      "너비": "ಅಗಲ",
+      "높이": "ಎತ್ತರ",
+      "더하기": "ಸಂಕಲನ_ಚಿಹ್ನೆ",
+      "방향": "ದಿಕ್ಕು",
+      "변환": "ಮಾರ್ಪಡಿಸು",
+      "빼기": "ವ್ಯವಕಲನ_ಚಿಹ್ನೆ",
+      "셋째": "ಮೂರನೆಯ",
+      "속도": "ವೇಗ",
+      "수": "ಅಂಕಿ",
+      "수량": "ಪ್ರಮಾಣ",
+      "연결됨": "ಸಂಪರ್ಕಿತಗೊಂಡಿದೆ",
+      "예제": "ಉದಾಹರಣೆಗಳು",
+      "이유": "ಕಾರಣ",
+      "인수": "ಆರ್ಗ್ಯುಮೆಂಟುಗಳು",
+      "test_낱말": "test_ನುಡಿ",
+      "test_언어": "test_ಭಾಷೆ",
+      "가운데": "ಮಧ್ಯ",
+      "간격": "ಅಂತರ",
+      "거짓": "ಅಸತ್ಯ",
+      "깊이": "ಆಳ",
+      "나눗셈": "ಭಾಗಾಕಾರ",
+      "넷째": "ನಾಲ್ಕನೆಯದು",
+      "다섯째": "ಐದನೆಯದು",
+      "둘째": "ಎರಡನೆಯದು",
+      "새라이브러리": "ಹೊಸ_ಲೈಬ್ರರಿ",
+      "새이름": "ಹೊಸ_ಹೆಸರು",
+      "아래": "ಕೆಳಗೆ",
+      "오른쪽": "ಬಲ",
+      "왼쪽": "ಎಡ",
+      "위": "ಮೇಲೆ",
+      "음수": "ಋಣ",
+      "자바": "ಜಾವಾ",
+      "참": "ಸತ್ಯ",
+      "최대": "ಗರಿಷ್ಟ",
+      "최소": "ಕನಿಷ್ಟ",
+      "특수": "ವಿಶೇಷ",
+      "파이썬": "ಪೈಥಾನ್_ಪ್ರೋಗ್ರಾಮಿಂಗ್_ಭಾಷೆ",
+      "플래그": "ಬಾವುಟಗಳು",
+      "합": "ಮೊತ್ತ",
+      "환경": "ಪರಿಸರ"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "ಮಧ್ಯ",
+      "ui/libreoffice/afed4dae060b4504"
+    ],
+    "간격": [
+      "ಅಂತರ",
+      "ui/libreoffice/e94cca7ab8b39a8e"
+    ],
+    "값": [
+      "ಮೌಲ್ಯ",
+      "mw/redirect-value"
+    ],
+    "거짓": [
+      "ಅಸತ್ಯ",
+      "ui/libreoffice/6b1ce6e34b2305b9"
+    ],
+    "경로": [
+      "ಮಾರ್ಗ",
+      "ui/gtk/696dcda53f7e14ba",
+      {
+        "entry_language_code": "kn",
+        "form": "मार्ग",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "기계": [
+      "ಯಂತ್ರ",
+      "wikt/machine",
+      {
+        "entry_language_code": "kn",
+        "form": "यन्त्र",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "깊이": [
+      "ಆಳ",
+      "ui/libreoffice/81f12a100b2e348a"
+    ],
+    "나누기": [
+      "ವಿಭಜನೆ ಚಿಹ್ನೆ",
+      "cldr/annotation-➗"
+    ],
+    "나눗셈": [
+      "ಭಾಗಾಕಾರ",
+      "wikt-fr/40102092/2"
+    ],
+    "나라": [
+      "ದೇಶ",
+      "wikt-native/Kannada",
+      {
+        "entry_language": "Kannada",
+        "form": "देश",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "너비": [
+      "ಅಗಲ",
+      "ui/nautilus/d8431b59d8094cdf"
+    ],
+    "넷째": [
+      "ನಾಲ್ಕನೆಯದು",
+      "number-tables/kannada.htm"
+    ],
+    "높이": [
+      "ಎತ್ತರ",
+      "ui/nautilus/e447a846792def37"
+    ],
+    "다섯째": [
+      "ಐದನೆಯದು",
+      "number-tables/kannada.htm"
+    ],
+    "닫기": [
+      "ಮುಚ್ಚು",
+      "ui/gtk/5aed754f0aa692e2"
+    ],
+    "더하기": [
+      "ಸಂಕಲನ ಚಿಹ್ನೆ",
+      "cldr/annotation-➕"
+    ],
+    "둘": [
+      "ಎರಡು",
+      "wikt/two",
+      {
+        "entry_language_code": "kn",
+        "form": "*ir-",
+        "language": "dra-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "ಎರಡನೆಯದು",
+      "number-tables/kannada.htm"
+    ],
+    "라이브러리": [
+      "ಲೈಬ್ರರಿ",
+      "ui/libreoffice/cb76cac3151e6a0b"
+    ],
+    "문서": [
+      "ದಸ್ತಾವೇಜು",
+      "wikt/documentation"
+    ],
+    "밀리초": [
+      "ಮಿಲಿಸೆಕೆಂಡ್",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "ದಿಕ್ಕು",
+      "wikt-native/Kannada",
+      {
+        "entry_language": "Kannada",
+        "form": "दिक्",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "변환": [
+      "ಮಾರ್ಪಡಿಸು",
+      "ui/gtk/c3d9f540b5890330"
+    ],
+    "빼기": [
+      "ವ್ಯವಕಲನ ಚಿಹ್ನೆ",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "ಆಯತ",
+      "wikt/rectangle"
+    ],
+    "사용자": [
+      "ಬಳಕೆದಾರ",
+      "ui/libreoffice/a0b3afde7196f5e5"
+    ],
+    "새라이브러리": [
+      "ಹೊಸ ಲೈಬ್ರರಿ",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "ಹೊಸ ಹೆಸರು",
+      "ui/libreoffice/4db13c920910af6d"
+    ],
+    "색": [
+      "ಬಣ್ಣ",
+      "wd/Q1075",
+      {
+        "entry_language": "Kannada",
+        "form": "ವಣ್ಣ",
+        "language": "dra-okn",
+        "relation": "inherited"
+      }
+    ],
+    "선택사항": [
+      "ಆಯ್ಕೆಗಳು",
+      "ui/libreoffice/29c4cb07d8bf5f46"
+    ],
+    "설명": [
+      "ವಿವರ",
+      "mw/listfiles_description"
+    ],
+    "설정": [
+      "ಸಿದ್ಧತೆಗಳು",
+      "ui/libreoffice/71c3cc03e54a78d6"
+    ],
+    "성공": [
+      "ಯಶಸ್ಸು",
+      "wikt/success",
+      {
+        "entry_language": "Kannada",
+        "form": "यशस्",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "셋째": [
+      "ಮೂರನೆಯ",
+      "plm/28612062/kan-000"
+    ],
+    "속도": [
+      "ವೇಗ",
+      "wikt-native/Kannada",
+      {
+        "entry_language": "Kannada",
+        "form": "वेग",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "수": [
+      "ಅಂಕಿ",
+      "plm/37301377/kan-000"
+    ],
+    "수량": [
+      "ಪ್ರಮಾಣ",
+      "wikt-native/Kannada",
+      {
+        "entry_language": "Kannada",
+        "form": "प्रमाण",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "아래": [
+      "ಕೆಳಗೆ",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "언어": [
+      "ಭಾಷೆ",
+      "mw/pagelang-language",
+      {
+        "entry_language": "Kannada",
+        "form": "भाषा",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "연결": [
+      "ಸಂಪರ್ಕ ಕಲ್ಪಿಸು",
+      "ui/gtk/4785f10a2c018e65"
+    ],
+    "연결됨": [
+      "ಸಂಪರ್ಕಿತಗೊಂಡಿದೆ",
+      "ui/gtk/f357a636d8d50424"
+    ],
+    "열기": [
+      "ತೆರೆ",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "예제": [
+      "ಉದಾಹರಣೆಗಳು",
+      "ui/nautilus/9538a137951cd508"
+    ],
+    "오류": [
+      "ದೋಷ",
+      "ui/gtk/dc45e90c35588b8b"
+    ],
+    "오른쪽": [
+      "ಬಲ",
+      "ui/libreoffice/b7d81ff3022e008d"
+    ],
+    "왼쪽": [
+      "ಎಡ",
+      "ui/libreoffice/66987b005f92fa4e"
+    ],
+    "위": [
+      "ಮೇಲೆ",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "위치": [
+      "ಸ್ಥಾನ",
+      "wikt-native/Kannada",
+      {
+        "entry_language": "Kannada",
+        "form": "स्थान",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "음수": [
+      "ಋಣ",
+      "ui/libreoffice/c2742fbd8c63866e"
+    ],
+    "이름": [
+      "ಹೆಸರು",
+      "wd/Q82799",
+      {
+        "entry_language": "Kannada",
+        "form": "ಪೆಸರ್",
+        "language": "dra-okn",
+        "relation": "inherited"
+      }
+    ],
+    "이유": [
+      "ಕಾರಣ",
+      "wikt-native/Kannada",
+      {
+        "entry_language": "Kannada",
+        "form": "कारण",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "인수": [
+      "ಆರ್ಗ್ಯುಮೆಂಟುಗಳು",
+      "ui/glib/ba23e6e8b44596bf"
+    ],
+    "자바": [
+      "ಜಾವಾ",
+      "wd/Q251"
+    ],
+    "조건": [
+      "ಸ್ಥಿತಿ",
+      "ui/libreoffice/63e3e04968c904ad",
+      {
+        "entry_language_code": "kn",
+        "form": "स्थिति",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "중지": [
+      "ನಿಲ್ಲು",
+      "ui/gtk/6ffda5fd75fe43e2"
+    ],
+    "참": [
+      "ಸತ್ಯ",
+      "ui/libreoffice/9f9fa95c9ef33971"
+    ],
+    "참조": [
+      "ಉಲ್ಲೇಖ",
+      "ui/libreoffice/f1ed8142e63429c0"
+    ],
+    "첫째": [
+      "ಒಂದನೆಯ",
+      "wikt/first"
+    ],
+    "초": [
+      "ಸೆಕೆಂಡ್",
+      "cldr/duration-second"
+    ],
+    "최대": [
+      "ಗರಿಷ್ಟ",
+      "ui/libreoffice/545df275cad7b585"
+    ],
+    "최소": [
+      "ಕನಿಷ್ಟ",
+      "ui/libreoffice/dbb6d68c23ac2c60"
+    ],
+    "크기": [
+      "ಗಾತ್ರ",
+      "ui/gtk/00d9ea57eea249ec"
+    ],
+    "특수": [
+      "ವಿಶೇಷ",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "파이썬": [
+      "ಪೈಥಾನ್ ಪ್ರೋಗ್ರಾಮಿಂಗ್ ಭಾಷೆ",
+      "wd/Q28865"
+    ],
+    "파일": [
+      "ಕಡತ",
+      "ui/gtk/ba8235817b8cc2e5"
+    ],
+    "판번호": [
+      "ಆವೃತ್ತಿ",
+      "mw/version-software-version"
+    ],
+    "플래그": [
+      "ಬಾವುಟಗಳು",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "하나": [
+      "ಒಂದು",
+      "wikt/one",
+      {
+        "entry_language_code": "kn",
+        "form": "*onṯu",
+        "language": "dra-pro",
+        "relation": "inherited"
+      }
+    ],
+    "합": [
+      "ಮೊತ್ತ",
+      "ui/libreoffice/31cc81ab3ef514dc"
+    ],
+    "환경": [
+      "ಪರಿಸರ",
+      "ui/libreoffice/d397b7025ae62fa7"
+    ]
+  },
+  "dictionary_sources": {
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/afed4dae060b4504": {
+      "component": "sc",
+      "context": "databaroptions|axis_pos",
+      "korean": "가운데",
+      "msgid": "Middle",
+      "roles": [
+        "가운데"
+      ]
+    },
+    "ui/libreoffice/e94cca7ab8b39a8e": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "ui/libreoffice/6b1ce6e34b2305b9": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_FALSE",
+      "korean": "거짓",
+      "msgid": "False",
+      "roles": [
+        "거짓"
+      ]
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/696dcda53f7e14ba": {
+      "component": "po",
+      "context": "",
+      "korean": "경로",
+      "msgid": "Path",
+      "roles": [
+        "경로"
+      ]
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "ui/libreoffice/81f12a100b2e348a": {
+      "component": "svx",
+      "context": "extrustiondepthdialog|label2",
+      "korean": "깊이",
+      "msgid": "Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-fr/40102092/2": {
+      "entry": "division",
+      "role": "나눗셈",
+      "translation_section": 2,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40102092"
+    },
+    "wikt-native/Kannada/ದೇಶ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%B2%A6%E0%B3%87%E0%B2%B6#Kannada",
+      "language": "kn"
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/d8431b59d8094cdf": {
+      "component": "po",
+      "context": "",
+      "korean": "너비",
+      "msgid": "Width",
+      "roles": [
+        "너비"
+      ]
+    },
+    "number-tables/kannada.htm": {
+      "language": "Kannada",
+      "sha256": "801f77aa9849cd4f95144f5c37f1bfd90f6f3d26b43ff361559b1d8994afbfaf",
+      "url": "https://www.omniglot.com/language/numbers/kannada.htm"
+    },
+    "ui/nautilus/e447a846792def37": {
+      "component": "po",
+      "context": "",
+      "korean": "높이",
+      "msgid": "Height",
+      "roles": [
+        "높이"
+      ]
+    },
+    "ui/gtk/5aed754f0aa692e2": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기",
+      "msgid": "Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "ui/libreoffice/cb76cac3151e6a0b": {
+      "component": "cui",
+      "context": "STR_LIBRARY",
+      "korean": "라이브러리",
+      "msgid": "Library",
+      "roles": [
+        "라이브러리"
+      ]
+    },
+    "wikt/documentation": {
+      "url": "https://en.wiktionary.org/wiki/documentation#English"
+    },
+    "wikt-native/Kannada/ದಿಕ್ಕು": {
+      "url": "https://en.wiktionary.org/wiki/%E0%B2%A6%E0%B2%BF%E0%B2%95%E0%B3%8D%E0%B2%95%E0%B3%81#Kannada",
+      "language": "kn"
+    },
+    "ui/gtk/c3d9f540b5890330": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "변환(_C)",
+      "msgid": "_Convert",
+      "roles": [
+        "변환"
+      ]
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "ui/libreoffice/a0b3afde7196f5e5": {
+      "component": "svtools",
+      "context": "placeedit|loginLabel",
+      "korean": "사용자:",
+      "msgid": "User:",
+      "roles": [
+        "사용자"
+      ]
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/4db13c920910af6d": {
+      "component": "sc",
+      "context": "movecopysheet|newNameLabel",
+      "korean": "새 이름(_N)",
+      "msgid": "New _name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/libreoffice/29c4cb07d8bf5f46": {
+      "component": "sfx2",
+      "context": "STR_GID_OPTIONS",
+      "korean": "선택사항",
+      "msgid": "Options",
+      "roles": [
+        "선택사항"
+      ]
+    },
+    "ui/libreoffice/71c3cc03e54a78d6": {
+      "component": "svx",
+      "context": "adddataitemdialog|label4",
+      "korean": "설정",
+      "msgid": "Settings",
+      "roles": [
+        "설정"
+      ]
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt-native/Kannada/ವೇಗ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%B2%B5%E0%B3%87%E0%B2%97#Kannada",
+      "language": "kn"
+    },
+    "wikt-native/Kannada/ಪ್ರಮಾಣ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%B2%AA%E0%B3%8D%E0%B2%B0%E0%B2%AE%E0%B2%BE%E0%B2%A3#Kannada",
+      "language": "kn"
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/gtk/4785f10a2c018e65": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_N)",
+      "msgid": "Co_nnect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/gtk/f357a636d8d50424": {
+      "component": "po",
+      "context": "",
+      "korean": "연결됨",
+      "msgid": "Connected",
+      "roles": [
+        "연결됨"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "ui/nautilus/9538a137951cd508": {
+      "component": "po",
+      "context": "",
+      "korean": "예제: ",
+      "msgid": "Examples: ",
+      "roles": [
+        "예제"
+      ]
+    },
+    "ui/gtk/dc45e90c35588b8b": {
+      "component": "po",
+      "context": "",
+      "korean": "오류",
+      "msgid": "Error",
+      "roles": [
+        "오류"
+      ]
+    },
+    "ui/libreoffice/b7d81ff3022e008d": {
+      "component": "svx",
+      "context": "RID_SVXITEMS_PAGE_USAGE_RIGHT",
+      "korean": "오른쪽",
+      "msgid": "Right",
+      "roles": [
+        "오른쪽"
+      ]
+    },
+    "ui/libreoffice/66987b005f92fa4e": {
+      "component": "svx",
+      "context": "RID_SVXITEMS_PAGE_USAGE_LEFT",
+      "korean": "왼쪽",
+      "msgid": "Left",
+      "roles": [
+        "왼쪽"
+      ]
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "wikt-native/Kannada/ಸ್ಥಾನ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8#Kannada",
+      "language": "kn"
+    },
+    "ui/libreoffice/c2742fbd8c63866e": {
+      "component": "sfx2",
+      "context": "editdurationdialog|negative",
+      "korean": "음수(_N)",
+      "msgid": "_Negative",
+      "roles": [
+        "음수"
+      ]
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "wikt-native/Kannada/ಕಾರಣ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%B2%95%E0%B2%BE%E0%B2%B0%E0%B2%A3#Kannada",
+      "language": "kn"
+    },
+    "ui/glib": {
+      "sha256": "05c2031f9bdf6b5aba7a06ca84f0b4aced28b19bf1b50c6ab25cc675277cbc3f",
+      "url": "https://download.gnome.org/sources/glib/2.82/glib-2.82.5.tar.xz"
+    },
+    "ui/glib/ba23e6e8b44596bf": {
+      "component": "po",
+      "context": "",
+      "korean": "인수:\n",
+      "msgid": "Arguments:\n",
+      "roles": [
+        "인수"
+      ]
+    },
+    "wd/Q251": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q251.json",
+      "revision": 2582093256
+    },
+    "ui/libreoffice/63e3e04968c904ad": {
+      "component": "svx",
+      "context": "adddataitemdialog|calculatecond",
+      "korean": "조건",
+      "msgid": "Condition",
+      "roles": [
+        "조건"
+      ]
+    },
+    "ui/gtk/6ffda5fd75fe43e2": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "ui/libreoffice/9f9fa95c9ef33971": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_TRUE",
+      "korean": "참",
+      "msgid": "True",
+      "roles": [
+        "참"
+      ]
+    },
+    "ui/libreoffice/f1ed8142e63429c0": {
+      "component": "svx",
+      "context": "RID_STR_DATANAV_SUBM_REF",
+      "korean": "참조: ",
+      "msgid": "Reference: ",
+      "roles": [
+        "참조"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "ui/libreoffice/545df275cad7b585": {
+      "component": "sc",
+      "context": "SCSTR_VALID_MAXIMUM",
+      "korean": "최대(~M)",
+      "msgid": "~Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "ui/libreoffice/dbb6d68c23ac2c60": {
+      "component": "sc",
+      "context": "SCSTR_VALID_MINIMUM",
+      "korean": "최소(~M)",
+      "msgid": "~Minimum",
+      "roles": [
+        "최소"
+      ]
+    },
+    "ui/gtk/00d9ea57eea249ec": {
+      "component": "po",
+      "context": "",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "wd/Q28865": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q28865.json",
+      "revision": 2579905709
+    },
+    "ui/gtk/ba8235817b8cc2e5": {
+      "component": "po",
+      "context": "",
+      "korean": "파일",
+      "msgid": "File",
+      "roles": [
+        "파일"
+      ]
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "ui/libreoffice/31cc81ab3ef514dc": {
+      "component": "svx",
+      "context": "functionmenu|sum",
+      "korean": "합",
+      "msgid": "Sum",
+      "roles": [
+        "합"
+      ]
+    },
+    "ui/libreoffice/d397b7025ae62fa7": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_ENVIRONMENT",
+      "korean": "환경",
+      "msgid": "Environment",
+      "roles": [
+        "환경"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ನುಡಿ",
+      "subject_role": "단어",
+      "attestation": [
+        "ನುಡಿ",
+        "wikt-native/Kannada",
+        {
+          "entry_language": "Kannada",
+          "form": "*noṭV",
+          "language": "dra-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Kannada/ನುಡಿ": {
+          "url": "https://en.wiktionary.org/wiki/%E0%B2%A8%E0%B3%81%E0%B2%A1%E0%B2%BF#Kannada",
+          "language": "kn"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_ಭಾಷೆ",
+      "subject_role": "언어",
+      "attestation": [
+        "ಭಾಷೆ",
+        "mw/pagelang-language",
+        {
+          "entry_language": "Kannada",
+          "form": "भाषा",
+          "language": "sa",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

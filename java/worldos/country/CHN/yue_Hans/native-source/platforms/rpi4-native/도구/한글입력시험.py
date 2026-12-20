@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Composition/shortcut tests independent of a host input method."""
 import unittest
-from 바탕화면 import 글쇠판
+from 바탕화면 import 键盘
 
 
 class 한글입력시험(unittest.TestCase):
@@ -11,7 +11,7 @@ class 한글입력시험(unittest.TestCase):
             for 글자값 in 자료.decode('utf-8'):
                 if 글자값 == '\x7f': 자신.글완충 = 자신.글완충[:-1]
                 else: 자신.글완충 += 글자값
-        자신.글쇠판항목 = 글쇠판(보내기)
+        자신.글쇠판항목 = 键盘(보내기)
 
     def 글쇠누르기(자신, 심볼):
         자신.글쇠판항목.누름값(True, 심볼)
@@ -34,7 +34,7 @@ class 한글입력시험(unittest.TestCase):
         자신.assertEqual(자신.글완충,'읽')
         for 예상결과 in ('일','이','ㅇ',''):
             자신.글쇠누르기(0xff08); 자신.assertEqual(자신.글완충,예상결과)
-        자신.유형('gksk'); 자신.assertEqual(자신.글완충,'하나')
+        자신.유형('gksk'); 자신.assertEqual(자신.글완충,'一')
         자신.글쇠누르기(0xff08); 자신.assertEqual(자신.글완충,'하ㄴ')
 
     def test_전환반복확정(자신):

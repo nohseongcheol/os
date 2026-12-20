@@ -34,7 +34,7 @@ def Futtatás():
             기다리기(b'jkoros-native> ',0)
             felület('terminal');leíró_esemény(.3)
             felület('mkdir first; cd first; export NAME=one')
-            küld('vi 첫째.py\n'.encode(),b'NORMAL')
+            küld('vi első.py\n'.encode(),b'NORMAL')
             küld('i값 = 21\nprint(ÉRTÉK * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             megszüntet_Ofszet=time.monotonic()+3
@@ -42,22 +42,22 @@ def Futtatás():
             küld(hivatkozás_ÉRTÉK(1),b'TERMINAL FOCUS 2');leíró_esemény(.2)
             assert b'/\r\n' in felület('pwd')
             felület('export NAME=two')
-            küld('vi 둘째.txt\n'.encode(),b'NORMAL')
+            küld('vi második.txt\n'.encode(),b'NORMAL')
             küld('i두 번째 Ablak\n'.encode(),b'INSERT')
             küld(kattint_gomb(180,12),b'TERMINAL FOCUS 1');leíró_esemény(.2)
             parancs_mód();küld(b':wq\r')
             assert b'one:/first' in felület('echo "$NAME:$PWD"')
-            assert 'ÉRTÉK = 21\r\nprint(ÉRTÉK * 2)'.encode() in felület('cat 첫째.py')
-            KR=felület('python 첫째.py');assert b'42\r\n' in KR,KR
+            assert 'ÉRTÉK = 21\r\nprint(ÉRTÉK * 2)'.encode() in felület('cat első.py')
+            KR=felület('python első.py');assert b'42\r\n' in KR,KR
             # Close the first shell with its actual title-bar X; second editor resumes.
             küld(kattint_gomb(560,63),b'TERMINAL FOCUS 2');leíró_esemény(.2)
             parancs_mód();küld(b':wq\r')
             assert b'two:/' in felület('echo "$NAME:$PWD"')
-            assert '두 번째 Ablak'.encode() in felület('cat 둘째.txt')
+            assert '두 번째 Ablak'.encode() in felület('cat második.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            küld('vi 둘째.txt\n'.encode(),b'NORMAL');küld(b'xu',b'NORMAL')
+            küld('vi második.txt\n'.encode(),b'NORMAL');küld(b'xu',b'NORMAL')
             küld(b'iX',b'INSERT');parancs_mód();küld(b':q\r',b'Unsaved')
-            küld(b':q!\r');assert '두 번째 Ablak'.encode() in felület('cat 둘째.txt')
+            küld(b':q!\r');assert '두 번째 Ablak'.encode() in felület('cat második.txt')
             küld(hivatkozás_ÉRTÉK(1),b'TERMINAL FOCUS 1');leíró_esemény(.2)
             küld(hivatkozás_ÉRTÉK(1),b'TERMINAL FOCUS 3');leíró_esemény(.2)
             küld(hivatkozás_ÉRTÉK(1),b'TERMINAL FOCUS 4');leíró_esemény(.2)

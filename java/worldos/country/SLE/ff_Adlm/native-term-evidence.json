@@ -38,5 +38,127 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "글쇠": "𞤼𞤢𞤨𞥆𞤭𞤪𞤣𞤫",
+      "글쇠판": "𞤼𞤢𞤨𞥆𞤭𞤪𞤺𞤢𞤤",
+      "밀리초": "𞤥𞤭𞤤𞤭𞤳𞤭𞤲𞤰𞤫𞤪𞤫",
+      "바이트": "𞤶𞤫𞥅𞤼𞥆𞤵",
+      "비트": "𞤦𞤭𞥅𞤼𞥆𞤵",
+      "언어": "𞤯𞤫𞤥𞤽𞤺𞤢𞤤",
+      "초": "𞤳𞤭𞤲𞤰𞤮",
+      "화면": "𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮",
+      "화소": "𞤨𞤭𞤳𞤷𞤮𞤤",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_𞤯𞤫𞤥𞤽𞤺𞤢𞤤"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "글쇠": [
+      "𞤼𞤢𞤨𞥆𞤭𞤪𞤣𞤫",
+      "wikt/key"
+    ],
+    "글쇠판": [
+      "𞤼𞤢𞤨𞥆𞤭𞤪𞤺𞤢𞤤",
+      "wikt/keyboard"
+    ],
+    "밀리초": [
+      "𞤥𞤭𞤤𞤭𞤳𞤭𞤲𞤰𞤫𞤪𞤫",
+      "cldr/duration-millisecond"
+    ],
+    "바이트": [
+      "𞤶𞤫𞥅𞤼𞥆𞤵",
+      "cldr/digital-byte"
+    ],
+    "비트": [
+      "𞤦𞤭𞥅𞤼𞥆𞤵",
+      "cldr/digital-bit"
+    ],
+    "언어": [
+      "𞤯𞤫𞤥𞤽𞤺𞤢𞤤",
+      "wikt/language"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "초": [
+      "𞤳𞤭𞤲𞤰𞤮",
+      "cldr/duration-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "화면": [
+      "𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮",
+      "wikt/screen"
+    ],
+    "화소": [
+      "𞤨𞤭𞤳𞤷𞤮𞤤",
+      "cldr/graphics-pixel"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/key": {
+      "url": "https://en.wiktionary.org/wiki/key#English"
+    },
+    "wikt/keyboard": {
+      "url": "https://en.wiktionary.org/wiki/keyboard#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/screen": {
+      "url": "https://en.wiktionary.org/wiki/screen#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_𞤯𞤫𞤥𞤽𞤺𞤢𞤤",
+      "subject_role": "언어",
+      "attestation": [
+        "𞤯𞤫𞤥𞤽𞤺𞤢𞤤",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

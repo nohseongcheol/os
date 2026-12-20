@@ -4,5 +4,5 @@ package 한국어.자체;
 public final class 실행인수 {
     private 실행인수() {}
     public static native int 개수();
-    public static native String 글(int 순번) throws 범위예외;
+    public static native String teks(int 순번) throws 범위예외;
 }

@@ -27,8 +27,8 @@ static uint32_t 읽기32(const unsigned char *자료위치){return(uint32_t)자�
 static void titiraq_16(unsigned char *자료위치,unsigned atuutilik){자료위치[0]=atuutilik>>8;자료위치[1]=atuutilik;}
 static void titiraq_32(unsigned char *자료위치,uint32_t atuutilik){자료위치[0]=atuutilik>>24;자료위치[1]=atuutilik>>16;자료위치[2]=atuutilik>>8;자료위치[3]=atuutilik;}
 static void matuli(void){if(ilagijaujuq_atuutilik>=0)matuli_Kasuqatigiitsimajut(ilagijaujuq_atuutilik);ilagijaujuq_atuutilik=-1;단계=0;입력수=출력수=보낸수=0;타일수=타일자리=0;닫을예정=0;원격글쇠초기화();다시받을때=보드밀리초()+500;}
-static void 내보내기(const void *titiqqat,unsigned 수){memcpy(출력,titiqqat,수);출력수=수;보낸수=0;}
-static void 소비(unsigned 수){입력수-=수;memmove(입력,입력+수,입력수);}
+static void 내보내기(const void *titiqqat,unsigned ᓈᓴᐅᑦ){memcpy(출력,titiqqat,ᓈᓴᐅᑦ);출력수=ᓈᓴᐅᑦ;보낸수=0;}
+static void 소비(unsigned ᓈᓴᐅᑦ){입력수-=ᓈᓴᐅᑦ;memmove(입력,입력+ᓈᓴᐅᑦ,입력수);}
 int aulattivik_ungasittuq_saqqijaarli(unsigned sugiarut){
     if(sugiarut==0){matuli();if(듣는곳>=0)matuli_Kasuqatigiitsimajut(듣는곳);듣는곳=-1;return 0;}
     if(sugiarut!=1)return 듣는곳>=0;
@@ -65,8 +65,8 @@ static void nassiutili_sanililik(void){
     titiraq_16(출력,가로);titiraq_16(출력+2,세로);titiraq_16(출력+4,끝가로-가로);titiraq_16(출력+6,끝세로-세로);titiraq_32(출력+8,0);
     출력수=12;보낸수=0;
     for(unsigned 세로좌표=세로;세로좌표<끝세로;세로좌표++)for(unsigned 가로좌표=가로;가로좌표<끝가로;가로좌표++){
-        uint32_t 색=보드화면읽기(가로좌표,세로좌표),atuutilik=(((색>>16)&255)*빨강최대/255)<<빨강이동|
-            (((색>>8)&255)*초록최대/255)<<초록이동|((색&255)*파랑최대/255)<<파랑이동;
+        uint32_t ᐊᒥᐊᑦ=보드화면읽기(가로좌표,세로좌표),atuutilik=(((ᐊᒥᐊᑦ>>16)&255)*빨강최대/255)<<빨강이동|
+            (((ᐊᒥᐊᑦ>>8)&255)*초록최대/255)<<초록이동|((ᐊᒥᐊᑦ&255)*파랑최대/255)<<파랑이동;
         for(unsigned 순번=0;순번<pel_anininga;순번++)출력[출력수++]=atuutilik>>(8*(큰끝?pel_anininga-1-순번:순번));
     }
 }
@@ -76,7 +76,7 @@ void 원격화면살피기(void){
         접속시각=보드밀리초();단계=1;내보내기("RFB 003.008\n",12);memset(지난요약,0,sizeof(지난요약));
         pel_anininga=4;큰끝=0;빨강최대=초록최대=파랑최대=255;빨강이동=16;초록이동=8;파랑이동=0;}
     if(단계<5&&보드밀리초()-접속시각>15000){matuli();return;}
-    if(출력수){int 수=통신쓰기(ilagijaujuq_atuutilik,출력+보낸수,출력수-보낸수);if(수>0){보낸수+=수;if(보낸수==출력수)출력수=보낸수=0;}else if(수!=-11){matuli();return;}}
+    if(출력수){int ᓈᓴᐅᑦ=통신쓰기(ilagijaujuq_atuutilik,출력+보낸수,출력수-보낸수);if(ᓈᓴᐅᑦ>0){보낸수+=ᓈᓴᐅᑦ;if(보낸수==출력수)출력수=보낸수=0;}else if(ᓈᓴᐅᑦ!=-11){matuli();return;}}
     if(!출력수&&닫을예정){matuli();return;}
     if(!출력수&&타일자리<타일수)nassiutili_sanililik();
     if(입력수==sizeof(입력)){matuli();return;}
@@ -100,8 +100,8 @@ void 원격화면살피기(void){
     if(단계!=5||!입력수)return;
     unsigned qanuittuuninga_Ataqatigiivvik=입력[0],필요=qanuittuuninga_Ataqatigiivvik==0?20:qanuittuuninga_Ataqatigiivvik==2?4:qanuittuuninga_Ataqatigiivvik==3?10:qanuittuuninga_Ataqatigiivvik==4?8:qanuittuuninga_Ataqatigiivvik==5?6:qanuittuuninga_Ataqatigiivvik==6?8:0;
     if(!필요){matuli();return;}if(입력수<필요)return;
-    if(qanuittuuninga_Ataqatigiivvik==2){unsigned 수=읽기16(입력+2);if(수>128){matuli();return;}필요+=수*4;}
-    if(qanuittuuninga_Ataqatigiivvik==6){unsigned 수=읽기32(입력+4);if(수>4096){matuli();return;}필요+=수;}
+    if(qanuittuuninga_Ataqatigiivvik==2){unsigned ᓈᓴᐅᑦ=읽기16(입력+2);if(ᓈᓴᐅᑦ>128){matuli();return;}필요+=ᓈᓴᐅᑦ*4;}
+    if(qanuittuuninga_Ataqatigiivvik==6){unsigned ᓈᓴᐅᑦ=읽기32(입력+4);if(ᓈᓴᐅᑦ>4096){matuli();return;}필요+=ᓈᓴᐅᑦ;}
     if(입력수<필요)return;
     if(qanuittuuninga_Ataqatigiivvik==0){unsigned bit_atuutilik=입력[4],빨=읽기16(입력+8),초=읽기16(입력+10),파=읽기16(입력+12),빨이=입력[14],초이=입력[15],파이=입력[16];
         if((bit_atuutilik!=16&&bit_atuutilik!=32)||!입력[7]||입력[6]>1||!빨||!초||!파||빨>255||초>255||파>255||빨이>24||초이>24||파이>24||

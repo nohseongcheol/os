@@ -78,8 +78,8 @@ public final class 문자단말 {
         화면문자(값);
     }
 
-    static void 쓰기(String 내용) {
-        for (int 번호 = 0; 번호 < 내용.length(); 번호++) 문자(내용.charAt(번호));
+    static void 쓰기(String sëlëd) {
+        for (int 번호 = 0; 번호 < sëlëd.length(); 번호++) 문자(sëlëd.charAt(번호));
     }
 
     static void 수쓰기(int 값) {

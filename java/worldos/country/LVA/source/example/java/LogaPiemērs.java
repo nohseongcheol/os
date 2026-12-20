@@ -9,7 +9,7 @@ import Latviešu.savs.실행할일;
 import Latviešu.savs.동작받이;
 import Latviešu.savs.darbība_informēšana;
 
-/** savs 커널의 Swing Logs: Latviešu 입력 → Pogas → fails_Lasi_mani_eb81d7d9 Teksts atsvaidzināt. */
+/** savs 커널의 Swing Logs: Latviešu Ievade → Pogas → fails_Lasi_mani_eb81d7d9 Teksts atsvaidzināt. */
 public class LogaPiemērs implements 실행할일, 동작받이 {
     private Logs 인사창;
     private teksta_lauks nosaukums_lauks;
@@ -26,7 +26,7 @@ public class LogaPiemērs implements 실행할일, 동작받이 {
         인사창.Pievienot_elements(인사말);
         인사창.Pievienot_elements(new Etiķete("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.rādīt_logs();
-        Izvade.rakstīšana_līnija("GUI 예제 Sagatavot: LogaPiemērs");
+        Izvade.rakstīšana_līnija("GUI piemērs Sagatavot: LogaPiemērs");
     }
 
     public void 인사하기() {

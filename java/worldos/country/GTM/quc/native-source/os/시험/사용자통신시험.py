@@ -16,18 +16,18 @@ import time
 
 
 class 가상기계:
-    def __init__(self, 경로, 종류='elf', 망=True, 저장매체=None):
+    def __init__(self, 경로, achʼ='elf', 망=True, 저장매체=None):
         self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
-        폴더 = Path(self.임시.name)
+        K_olkemchak_rech_Kemk_olib_al = Path(self.임시.name)
         self.기록 = bytearray()
         self.직렬 = socket.socket(socket.AF_UNIX)
         self.감시 = socket.socket(socket.AF_UNIX)
-        직렬경로, 감시경로 = 폴더 / 'serial.sock', 폴더 / 'monitor.sock'
+        직렬경로, 감시경로 = K_olkemchak_rech_Kemk_olib_al / 'serial.sock', K_olkemchak_rech_Kemk_olib_al / 'monitor.sock'
         명령 = ['qemu-system-i386', '-m', '64M', '-display', 'none', '-no-reboot', '-S',
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(감시경로) + ',server,nowait']
         명령 += ['-netdev', 'user,id=net0', '-device', 'rtl8139,netdev=net0'] if 망 else ['-net', 'none']
-        명령 += ['-kernel', str(경로)] if 종류 == 'elf' else ['-cdrom', str(경로), '-boot', 'd']
+        명령 += ['-kernel', str(경로)] if achʼ == 'elf' else ['-cdrom', str(경로), '-boot', 'd']
         if 저장매체 is not None:
             명령 += ['-drive', 'file=' + str(저장매체) + ',format=raw,if=ide,index=0']
         self.과정 = subprocess.Popen(명령, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -82,7 +82,7 @@ class 가상기계:
         self.임시.cleanup()
 
 
-def 보호커널(폴더):
+def 보호커널(K_olkemchak_rech_Kemk_olib_al):
     사례들 = {
         'badmem': 'movl $7, 0x00100000',
         'badport': 'movw $0x3f8, %dx\noutb %al, %dx',
@@ -138,14 +138,14 @@ def 보호커널(폴더):
         ''',
     }
     항목들 = ['hello=' + str(위치 / 'build/apps/hello.elf')]
-    for 이름, 내용 in 사례들.items():
-        원문 = 폴더 / (이름 + '.s')
+    for biʼ, 내용 in 사례들.items():
+        원문 = K_olkemchak_rech_Kemk_olib_al / (biʼ + '.s')
         원문.write_text('.code32\n.text\n.globl _start\n_start:\n' + 내용 +
                        '\nmovl $99,%ebx\nxorl %eax,%eax\nint $0x80\n.section .note.GNU-stack,"",@progbits\n')
-        subprocess.run(['as', '--32', '-o', str(폴더 / (이름 + '.o')), str(원문)], check=True)
+        subprocess.run(['as', '--32', '-o', str(K_olkemchak_rech_Kemk_olib_al / (biʼ + '.o')), str(원문)], check=True)
         subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치.parent / 'compiler/사용자배치.ld'),
-                        '-o', str(폴더 / (이름 + '.elf')), str(폴더 / (이름 + '.o'))], check=True)
-        항목들.append(이름 + '=' + str(폴더 / (이름 + '.elf')))
+                        '-o', str(K_olkemchak_rech_Kemk_olib_al / (biʼ + '.elf')), str(K_olkemchak_rech_Kemk_olib_al / (biʼ + '.o'))], check=True)
+        항목들.append(biʼ + '=' + str(K_olkemchak_rech_Kemk_olib_al / (biʼ + '.elf')))
     정상 = bytearray((위치 / 'build/apps/hello.elf').read_bytes())
     변형들 = {}
     잘못 = bytearray(정상); 잘못[0] = 0; 변형들['badelf'] = 잘못
@@ -153,17 +153,17 @@ def 보호커널(폴더):
     잘못 = bytearray(정상); struct.pack_into('<I', 잘못, 28, 0x7fffffff); 변형들['badtable'] = 잘못
     잘못 = bytearray(정상); 표 = struct.unpack_from('<I', 잘못, 28)[0]
     struct.pack_into('<I', 잘못, 표 + 20, 0x7fffffff); 변형들['badsize'] = 잘못
-    for 이름, 자료 in 변형들.items():
-        파일 = 폴더 / (이름 + '.elf'); 파일.write_bytes(자료)
-        항목들.append(이름 + '=' + str(파일))
-    subprocess.run([sys.executable, str(위치 / '도구/묶기.py'), '-o', str(폴더 / 'apps.bin')] + 항목들, check=True)
-    원문 = 폴더 / 'apps.s'
+    for biʼ, 자료 in 변형들.items():
+        파일 = K_olkemchak_rech_Kemk_olib_al / (biʼ + '.elf'); 파일.write_bytes(자료)
+        항목들.append(biʼ + '=' + str(파일))
+    subprocess.run([sys.executable, str(위치 / '도구/묶기.py'), '-o', str(K_olkemchak_rech_Kemk_olib_al / 'apps.bin')] + 항목들, check=True)
+    원문 = K_olkemchak_rech_Kemk_olib_al / 'apps.s'
     원문.write_text('.section .rodata.apps,"a"\n.globl app_blob_start,app_blob_end\napp_blob_start:\n.incbin "' +
-                   str(폴더 / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')
-    subprocess.run(['as', '--32', '-o', str(폴더 / 'apps.o'), str(원문)], check=True)
-    커널 = 폴더 / 'kernel.elf'
+                   str(K_olkemchak_rech_Kemk_olib_al / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')
+    subprocess.run(['as', '--32', '-o', str(K_olkemchak_rech_Kemk_olib_al / 'apps.o'), str(원문)], check=True)
+    커널 = K_olkemchak_rech_Kemk_olib_al / 'kernel.elf'
     subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/배치.ld'), '-o', str(커널),
-                    str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(위치 / 'build/user.o'), str(폴더 / 'apps.o')], check=True)
+                    str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(위치 / 'build/user.o'), str(K_olkemchak_rech_Kemk_olib_al / 'apps.o')], check=True)
     return 커널
 
 
@@ -184,8 +184,8 @@ def 실행():
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            기계 = 가상기계(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+        for achʼ in ('elf', 'iso'):
+            기계 = 가상기계(위치 / ('build/kernel.elf' if achʼ == 'elf' else 'build/kernel.iso'), achʼ)
             try:
                 기계.명령('apps', ['hello', 'udp', 'netcheck', 'stress'])
                 기계.명령('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
@@ -198,8 +198,8 @@ def 실행():
                 기계.명령('run stress {}'.format(창구), ['UDP STRESS PASS', 'Exit: 0'])
                 기계.명령('run udp 10.0.2.2 {} drop-me'.format(창구), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 기계.명령('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                결과[종류] = 기계.기록.decode('utf-8', 'replace')
-                print('PASS: {} 사용자 ELF/ring 3/인수/UDP 호스트 왕복/시간 초과/셸 복귀'.format(종류), flush=True)
+                결과[achʼ] = 기계.기록.decode('utf-8', 'replace')
+                print('PASS: {} 사용자 ELF/ring 3/인수/UDP 호스트 왕복/시간 초과/셸 복귀'.format(achʼ), flush=True)
             finally:
                 try: 기계.명령('net', [])
                 except Exception: pass
@@ -215,9 +215,9 @@ def 실행():
         with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as 임시:
             기계 = 가상기계(보호커널(Path(임시)), 망=False)
             try:
-                for 이름, 상태 in [('badmem', 142), ('badport', 141), ('badptr', 0), ('badfile', 0), ('fault', 134),
+                for biʼ, 상태 in [('badmem', 142), ('badport', 141), ('badptr', 0), ('badfile', 0), ('fault', 134),
                                    ('spin', 124), ('badelf', -8), ('badentry', -8), ('badtable', -8), ('badsize', -8)]:
-                    기계.명령('run ' + 이름, ['Exit: ' + str(상태)])
+                    기계.명령('run ' + biʼ, ['Exit: ' + str(상태)])
                     기계.명령('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 결과['protection'] = 기계.기록.decode()
                 print('PASS: 사용자 메모리/포트 격리, 잘못된 포인터/ELF, CPU 예외, 무한 반복 제한', flush=True)

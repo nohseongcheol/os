@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == tontu_tolluwaay) { tontu_tolluwaay = 응답전송량 = 0; if (끝내기) dakkal_jokkoo(); }
 }
+
+extern __typeof__(bara_denc_toxal_Saytu_doxinu_ordinateur) ftp_control __attribute__((alias("bara_denc_toxal_Saytu_doxinu_ordinateur")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

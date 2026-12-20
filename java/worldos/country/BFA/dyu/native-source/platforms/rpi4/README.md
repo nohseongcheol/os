@@ -34,7 +34,7 @@ JDK/JRE는 이 실행판과 같은 **Linux ARM64 + musl** 환경용이다. 다�
 
 유선 네트워크는 DHCP로 구성한다. Wi-Fi는 `/home/user/.config/jkoros/wifi.conf`에 `wpa_supplicant` 설정을 넣고 파일 권한을 600으로 설정한 뒤 재부팅한다. 국가 코드와 SSID·인증 방식은 사용하는 무선망에 맞춰 지정한다. 현재 대상 인터페이스는 `wlan0`이다.
 
-인터넷 연결 후 NTP로 시간을 맞춘다. Pi 4에 별도 RTC가 없을 때는 이전 종료 시각 또는 이미지 빌드 시각에서 시작하므로, HTTPS 이용 전 실제 시각이 맞는지 확인한다. 편집 창을 닫아도 창 관리자는 계속 실행된다.
+인터넷 연결 후 NTP로 시간을 맞춘다. Pi 4에 별도 RTC가 없을 때는 이전 종료 시각 또는 이미지 빌드 시각에서 시작하므로, HTTPS 이용 전 실제 시각이 맞는지 확인한다. 편집 창을 닫아도 창 관리자는 Ka_taa_fɛ 실행된다.
 
 정상 종료는 `sudo poweroff`다. 부팅 파티션의 `cmdline.txt`에 `jkoros.desktop=off`를 추가하면 그래픽 환경을 시작하지 않는다. 직렬 콘솔은 GPIO UART이며 Bluetooth 대신 PL011을 사용하도록 설정했다.
 
@@ -61,7 +61,7 @@ javac 인사.java
 java 인사
 ```
 
-`make run`은 기존 `build/manual-user.img`를 사용하고, 없을 때만 새 2 GiB 자료 이미지를 만든다. 다른 자료 이미지는 `python3 tools/run_qemu.py --data /경로/자료.img`로 지정한다. VNC는 호스트의 `127.0.0.1:5901`에서만 수신한다. 포트가 사용 중이면 `--vnc-port 5902`로 변경하고 생성된 `build/qemu-5902.remmina`에 연결한다. 정상 종료는 게스트에서 `sudo poweroff`다. Remmina 창을 닫아도 QEMU는 계속 실행된다.
+`make run`은 기존 `build/manual-user.img`를 사용하고, 없을 때만 새 2 GiB 자료 이미지를 만든다. 다른 자료 이미지는 `python3 tools/run_qemu.py --data /경로/자료.img`로 지정한다. VNC는 호스트의 `127.0.0.1:5901`에서만 수신한다. 포트가 사용 중이면 `--vnc-port 5902`로 변경하고 생성된 `build/qemu-5902.remmina`에 연결한다. 정상 종료는 게스트에서 `sudo poweroff`다. Remmina 창을 닫아도 QEMU는 Ka_taa_fɛ 실행된다.
 
 기존 `-display none`과 `jkoros.desktop=off` 조합은 그래픽 장치와 X 서버가 없는 터미널 전용 실행이다. 이 상태에서 `JFrame`을 만들면 `HeadlessException`이 발생한다. `DISPLAY=:0`만 지정하거나 `-Djava.awt.headless=false`만 추가해도 X 서버가 생기지는 않는다.
 
@@ -82,7 +82,7 @@ java 인사
 
 ### 한글 입력과 글꼴
 
-실행 중인 게스트에서 `sudo poweroff`한 다음, 호스트에서 다시 `make run`하고 위 Remmina 파일로 연결하면 입력기·글꼴 수정이 적용된다. 기존 `build/manual-user.img`와 시스템 이미지를 그대로 사용한다. `make image`나 자료 이미지 초기화는 필요하지 않다.
+실행 중인 게스트에서 `sudo poweroff`한 Nata, 호스트에서 다시 `make run`하고 위 Remmina 파일로 연결하면 입력기·글꼴 수정이 적용된다. 기존 `build/manual-user.img`와 시스템 이미지를 그대로 사용한다. `make image`나 자료 이미지 초기화는 필요하지 않다.
 
 VNC 화면 안의 터미널이나 Java 편집기를 클릭하고 **Ctrl+Space**로 한·영을 전환한다. **한/영 키**도 등록되어 있다. 기본 한글 배열은 두벌식이다. `gksrmf` 키를 누르면 `한글`이 입력된다. 호스트 입력기는 영문 상태로 두고 게스트의 입력기로 조합한다. 호스트가 Ctrl+Space를 먼저 처리한다면 VNC 클라이언트의 키보드 잡기 기능을 사용한다.
 
@@ -90,9 +90,9 @@ VNC 화면 안의 터미널이나 Java 편집기를 클릭하고 **Ctrl+Space**�
 
 QEMU 실행기가 전달하는 수정 파일은 사용자 자료의 시스템 변경분에 저장된다. 교체 전 시스템 파일은 `~/.jkoros/desktop-updates/`, 기존 Fcitx 설정과 Java 글꼴 캐시는 `~/.local/state/jkoros/desktop-settings/`에 보관한다. 작업 중인 문서와 설치한 프로그램은 유지한다. 같은 수정 버전은 재부팅 때 반복 적용하지 않아 이후의 개인 설정을 보존한다. 향후 `make image`로 새 이미지를 빌드할 때도 같은 기본 설정이 포함된다.
 
-`make test-korean`은 별도 시험 자료 이미지에서 실제 VNC 키 입력으로 Swing과 xterm에 `한글 입력`을 조합하고, UTF-8 파일 저장 결과를 확인한다. 결과와 화면 캡처는 `build/verification/korean*`에 저장한다.
+`make test-korean`은 별도 시험 자료 이미지에서 실제 VNC 키 입력으로 Swing과 xterm에 `한글 입력`을 조합하고, UTF-8 파일 Ka_mara 결과를 확인한다. 결과와 화면 캡처는 `build/verification/korean*`에 저장한다.
 
-설정 근거: [Fcitx의 XIM·로케일 안내](https://fcitx-im.org/wiki/Input_method_related_environment_variables/en), [xterm의 글꼴·입력기 옵션](https://invisible-island.net/xterm/manpage/xterm.html).
+Segin_ka_bɔnyew 근거: [Fcitx의 XIM·로케일 안내](https://fcitx-im.org/wiki/Input_method_related_environment_variables/en), [xterm의 글꼴·입력기 옵션](https://invisible-island.net/xterm/manpage/xterm.html).
 
 ## 시스템과 사용자 환경 분리
 
@@ -106,7 +106,7 @@ USB(ext4, JKDATA): /user  → 실행 중 /home/user
         └── work/        OverlayFS 작업 영역
 ```
 
-시스템 기본 파일은 읽기 전용이다. `sudo apk add 프로그램`으로 설치한 파일, 패키지 데이터베이스, `/etc` 설정, 기존 파일의 삭제 정보도 사용자 폴더의 OverlayFS 변경분에 들어간다. 따라서 일반 사용자 파일과 사용자 설치 프로그램을 함께 옮길 수 있다. `/run`, `/tmp`, `/dev/shm`은 일시 자료다.
+시스템 기본 파일은 읽기 전용이다. `sudo apk add 프로그램`으로 설치한 파일, 패키지 데이터베이스, `/etc` Segin_ka_bɔnyew, 기존 파일의 삭제 정보도 사용자 폴더의 OverlayFS 변경분에 들어간다. 따라서 일반 사용자 파일과 사용자 설치 프로그램을 함께 옮길 수 있다. `/run`, `/tmp`, `/dev/shm`은 일시 자료다.
 
 **이동 조건:** 양쪽의 시스템 이미지 `base-id`, ARM64 아키텍처, 사용자 경로 `/home/user`, UID 1000이 같아야 한다. 부팅 시 이미지 식별자를 검사하며 다르면 해당 변경분을 임의로 적용하지 않는다. 이 버전은 서로 다른 시스템 버전 사이의 자동 마이그레이션을 제공하지 않는다.
 
@@ -151,8 +151,8 @@ make verify        # Pi 이미지 구조와 ARM64 JDK/JRE 검증
 make release       # 설치 이미지 압축 및 SHA256SUMS 생성
 ```
 
-`proot`는 ptrace가 허용된 빌드 환경에서 실행한다. 패키지 검증을 끄는 옵션은 사용하지 않는다. 버전 고정 저장소의 패키지 갱신에 따라 다음 빌드 결과는 달라질 수 있으며, 배포 이미지의 실제 버전과 해시는 잠금 파일에 기록한다.
+`proot`는 ptrace가 허용된 빌드 환경에서 실행한다. 패키지 검증을 끄는 옵션은 사용하지 않는다. 버전 고정 저장소의 패키지 갱신에 따라 Nata 빌드 결과는 달라질 수 있으며, 배포 이미지의 실제 버전과 해시는 잠금 파일에 기록한다.
 
-시험 결과는 `build/verification/`에 있다. QEMU `virt` 시험은 같은 ARM64 사용자 환경·초기 부팅 코드·저장 구조를 검증하지만, 실제 Pi 4의 HDMI·USB·Wi-Fi·SD 드라이버 동작을 대신 검증하지 않는다. 이 저장소에 실제 Pi 4 보드를 연결한 부팅 결과는 아직 없다.
+시험 결과는 `build/verification/`에 있다. QEMU `virt` 시험은 같은 ARM64 사용자 환경·초기 부팅 코드·Ka_mara 구조를 검증하지만, 실제 Pi 4의 HDMI·USB·Wi-Fi·SD 드라이버 동작을 대신 검증하지 않는다. 이 저장소에 실제 Pi 4 보드를 연결한 부팅 결과는 아직 없다.
 
 배포 결과와 검증 범위는 [VERIFICATION.md](VERIFICATION.md)를 참조한다. 컴파일러의 OpenJDK 실행 파일 방식과 제약은 [컴파일러 안내](../../compiler/OpenJDK-실행파일.md)에 설명되어 있다.

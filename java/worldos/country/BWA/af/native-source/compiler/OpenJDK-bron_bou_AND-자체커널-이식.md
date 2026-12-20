@@ -22,8 +22,8 @@ Klas_VALUE 라이브러리의 C/C++ 구현, program_oopmaker, module_VALUE bou_f
 ## bron_boom bou_stelsel Opdrag
 
 호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ 컴파일러·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux biblioteek 빌드에는 X11·font_VALUE 등의
-개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
+outwikkeling 헤더를 준비한다. Swing/AWT의 Linux biblioteek 빌드에는 X11·font_VALUE 등의
+outwikkeling 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
 cd /home/user/jkoros
@@ -34,13 +34,13 @@ python3 compiler/컴파일러.py --target openjdk-build \
 
 `--entry`는 지정하지 않는다. `-o`는 bron_boom 트리 밖의 전용 bou_stelsel 디렉터리다.
 bron_boom·bou_stelsel·부트 JDK 경로에 공백을 허용하지 않는다. 다른 프로젝트의 비어 있지 않은
-디렉터리를 덮어쓰지 않으며, 같은 소스의 관리된 bou_stelsel 디렉터리는 재실행할 수 있다.
+디렉터리를 덮어쓰지 않으며, 같은 소스의 관리된 bou_stelsel 디렉터리는 재실행할 aantal 있다.
 
 주요 산출물:
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI biblioteek
-- `jkoros-openjdk-build.json`: toneel_VALUE·Opdrag·bron_boom 식별 huts_lêer·성공/faling_VALUE·ABI 검사
+- `jkoros-openjdk-build.json`: toneel_VALUE·Opdrag·bron_boom 식별 huts_lêer·sukses/faling_VALUE·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 LOG_VALUE
 
 실패하면 Verlaat_program 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -74,7 +74,7 @@ bou_stelsel 도구는 `build/openjdk-port/host`의 별도 Alpine x86_64 환경�
 
 이 소스로 `make images`를 완료하고, 생성한 **OpenJDK 25.0.4-internal / Linux x86_64 musl**의
 java·javac uitvoer_bevel 시험을 통과했다. 기존 컴파일러 회귀 시험과 새 bou_stelsel Pad 시험도
-총 **25개 aanstuur_VALUE**했다. 공식 배포 바이너리나 Java SE 호환 인증을 받은 배포판은 아니다.
+총 **25개 aanstuur_VALUE**했다. 공식 Verdeling 바이너리나 Java SE 호환 인증을 받은 배포판은 아니다.
 [통합 valideer LOG_ry](build/openjdk-port/verification.json)은 bou_stelsel 산출물과 uitvoer_bevel 시험의
 java·libjvm 해시가 일치하는지도 확인한 결과다.
 
@@ -91,11 +91,11 @@ python3 compiler/test_openjdk_image.py \
 ```
 
 현재 별도 환경에서 만든 JDK는 **Linux x86_64 musl용**이다. 일반 glibc 호스트에서
-경로만 지정해 실행할 수 없으며, 준비한 musl 환경 또는 일치하는 Linux 환경이 필요하다.
+경로만 지정해 실행할 aantal 없으며, 준비한 musl Omgewing 또는 일치하는 Linux 환경이 필요하다.
 Raspberry Pi용 ARM64 산출물이라고 표시하지 않는다.
 
 준비된 이 작업 공간에서는 Volgende_item 단축 명령으로 같은 musl 환경을 사용한다.
-gebruiker·마운트·PID 네임스페이스를 허용하는 호스트에서 실행하며, `build`는 앞의 고정 bron_boom/전용 환경을 재사용한다. 마운트는 새 네임스페이스 안에서만 생성되고 종료하면 사라진다. 네임스페이스를 사용할 수 없으면 `openjdk_local.py --proot build` 형식의 느린 대체 경로가 있다.
+gebruiker·마운트·PID 네임스페이스를 허용하는 호스트에서 실행하며, `build`는 앞의 고정 bron_boom/전용 환경을 재사용한다. 마운트는 새 네임스페이스 안에서만 생성되고 종료하면 사라진다. 네임스페이스를 사용할 aantal 없으면 `openjdk_local.py --proot build` 형식의 느린 대체 경로가 있다.
 
 ```sh
 python3 compiler/openjdk_local.py build
@@ -105,7 +105,7 @@ python3 compiler/openjdk_local.py javac -version
 ```
 
 `/home/user` 아래에서 호출하면 현재 디렉터리를 유지하므로, 한글 소스도 portuur_VALUE 경로로
-컴파일하고 실행할 수 있다. 예를 들어 앞의 시험에서 생성한 소스를 다시 실행하려면:
+컴파일하고 실행할 aantal 있다. 예를 들어 앞의 시험에서 생성한 소스를 다시 실행하려면:
 
 ```sh
 python3 compiler/openjdk_local.py javac -encoding UTF-8 \
@@ -114,9 +114,9 @@ python3 compiler/openjdk_local.py java -Djava.awt.headless=true \
   -cp compiler/build/openjdk-port/smoke 자체빌드시험
 ```
 
-## 기존 ARM64 OpenJDK를 자체 커널에 복사할 수 있는가
+## 기존 ARM64 OpenJDK를 자체 커널에 복사할 aantal 있는가
 
-현재는 실행할 수 없다. 저장되어 있는 ARM64 OpenJDK 25의 staties_VALUE 검사 결과는
+현재는 실행할 aantal 없다. 저장되어 있는 ARM64 OpenJDK 25의 staties_VALUE 검사 결과는
 [arm64-runtime.json](build/openjdk-port/arm64-runtime.json)에 있다.
 검사 도구는 uitvoer_bevel 파일을 **실행하지 않고** ELF와 동적 simbool·모듈을 읽는다.
 
@@ -126,13 +126,13 @@ python3 compiler/openjdk_probe.py \
   -o compiler/build/openjdk-port/arm64-runtime.json --require-native
 ```
 
-자체 커널에 직접 적재할 수 없으면 검사 결과를 저장한 TERUG_VALUE **Verlaat_program CODE_VALUE 3**을 반환한다.
+자체 커널에 직접 적재할 aantal 없으면 검사 결과를 저장한 TERUG_VALUE **Verlaat_program CODE_VALUE 3**을 반환한다.
 ELF 호환성 검사는 werklik_data kern_VALUE 로더의 모든 검증을 대체하지 않는다.
 
 | 확인한 toestand | ARM64 OpenJDK | 현재 자체 kern_VALUE |
 |---|---|---|
 | ELF | PIE/공유 biblioteek, 동적 재배치 | 고정 adres ET_EXEC, 자체 ABI note |
-| program_oopmaker | `/lib/ld-musl-aarch64.so.1` 필요 | PT_INTERP/PT_DYNAMIC/PT_TLS 거부 |
+| program_oopmaker | `/lib/ld-musl-aarch64.so.1` 필요 | PT_INTERP/PT_DYNAMIC/PT_TLS Verwerp |
 | 네이티브 VM | pthread, mmap/mprotect, signal, dlopen 등 호출 | 일부 Lêer·루프백·GUI SVC와 협력식 세션 |
 | Geheue_data | VM·GC·Klas_VALUE·CODE_VALUE 캐시의 동적 adres 공간 | gebruiker 영역 16 MiB, bou_foto 영역 12 MiB |
 | Lêer | 큰 `lib/modules`, 공유 biblioteek 및 data | RAM Lêer 하나당 16 KiB, 영속 bêre_VALUE 없음 |
@@ -144,7 +144,7 @@ werklik_data ARM64 이미지의 `libjvm.so`는 19,708,720바이트, `lib/modules
 [ELF 로더](../platforms/rpi4-native/masjien/gebruiker.c),
 [adres 공간 Definisie_VALUE](../platforms/rpi4-native/masjien/gebruiker.h),
 [RAM Lêer 구현](../platforms/rpi4-native/Bron/Geheue_Lêers.java),
-[gebruiker ABI](../platforms/rpi4-native/USER-ABI.md)에서 확인할 수 있다.
+[gebruiker ABI](../platforms/rpi4-native/USER-ABI.md)에서 확인할 aantal 있다.
 큰 내장 프로그램을 커널에 묶는 기존 경로는 RAM Lêer 업로드 제한을 피하지만,
 OpenJDK에 필요한 adres 공간·스레드·동적 Koppel 기능까지 제공하지는 않는다.
 
@@ -154,7 +154,7 @@ Lêer Grootte 제한이나 ELF formaat_VALUE 검사만 풀어도 해결되는 �
 ## 자체 커널을 유지하면서 이식하는 toneel_VALUE
 
 커널을 Java로 작성했다는 사실은 이식의 장애가 아니다. 이미 제공하는 EL0 C/C++ 실행처럼
-OpenJDK의 네이티브 VM도 bedryfstelsel ABI를 갖춘 gebruiker 프로그램으로 실행할 수 있다.
+OpenJDK의 네이티브 VM도 bedryfstelsel ABI를 갖춘 gebruiker 프로그램으로 실행할 aantal 있다.
 
 기술적으로는 새 운영체제용 OpenJDK hardeware_ombou 또는 충분한 Linux gebruiker ABI 호환 계층을
 구현하는 방식으로 가능하다. 아래는 현재 코드와 werklik_data 의존성에 근거한 설계 방향이며,
@@ -162,17 +162,17 @@ OpenJDK의 네이티브 VM도 bedryfstelsel ABI를 갖춘 gebruiker 프로그램
 
 1. **bedryfstelsel ABI와 libc 기반**: 큰 Lêer·adres 공간, 페이지 예약/확정/해제와 beskerm_VALUE verander_VALUE,
    표준 Lêer/Klok 인터페이스, Fout INDEX·C 런타임·teiken sysroot를 구현한다.
-2. **werklik_data 네이티브 스레드와 sinc**: pthread에 대응하는 스케줄링·TLS·뮤텍스·toestand 변수,
+2. **werklik_data 네이티브 스레드와 sinc**: pthread에 대응하는 스케줄링·TLS·뮤텍스·toestand Veranderlike,
    원자 werking_VALUE·Geheue_data volgorde_VALUE·중단/깨우기, 신호/uitsondering 문맥과 가드 페이지를 제공한다.
-   현재 vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
+   현재 vi/Swing의 toevoer 대기에서 문맥을 보관하는 기능만으로 대체할 aantal 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 biblioteek·TLS 또는 이식에 맞는 staties_VALUE Koppel,
-   JVM 네이티브 simbool 해결, 영속 Lêer 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
+   JVM 네이티브 simbool 해결, 영속 Lêer 시스템, 일반 프로그램의 2초 Limiet 재설계를 수행한다.
 4. **HotSpot OS hardeware_ombou**: bou_stelsel 시스템과 `src/hotspot/os`, `os_cpu`에 자체 OS/AArch64 경계를
-   구현한다. 기존 AArch64 Opdrag 생성기는 재사용할 수 있지만 OS 종속부를 구현해야 한다.
+   구현한다. 기존 AArch64 Opdrag 생성기는 재사용할 aantal 있지만 OS 종속부를 구현해야 한다.
    첫 uitvoer_bevel 목표는 `java -Xint -version`과 작은 HelloWorld다.
 5. **Klas_VALUE biblioteek·javac**: java.base의 JNI/Lêer/네트워크/프로세스 연결과 module_VALUE 적재를
    구현한 TERUG_VALUE 자체 kern_VALUE 안에서 `javac Hello.java`, `java Hello`를 확인한다.
-6. **GUI와 외부 네트워크**: AWT/Java2D의 venster·입력·font_VALUE 백엔드와 werklik_data NIC/TCP/IP를
+6. **GUI와 외부 네트워크**: AWT/Java2D의 venster·toevoer·font_VALUE 백엔드와 werklik_data NIC/TCP/IP를
    이식한다. 현재 자체 Swing 부분집합이나 루프백 API가 OpenJDK의 구현을 대신하지 않는다.
 7. **valideer**: 단계별 OS ABI 시험, OpenJDK jtreg 시험, GUI/한글/네트워크 부하 시험,
    werklik_data Pi4 검증을 수행한다. 일부 시험 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.

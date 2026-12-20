@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_ពាក្យ	functional-proposal
+test_언어	test_ភាសា	functional-proposal
 가닥	ស្រេត_តំលៃ	functional-proposal
 가닥객체	ស្រេត_វត្ថុ	functional-proposal
 가닥대상	ស្រេត_គោលដៅ	functional-proposal
@@ -18,12 +20,15 @@ original	localized	status
 가상주소	អាសយដ្ឋាននិមិ្មត	functional-proposal
 가상표시장치	និម្មិត_បង្ហាញ	functional-proposal
 가상호출	និម្មិត_ហៅ	functional-proposal
+가운데	កណ្ដាល	functional-proposal
 가지	មែក_តំលៃ	functional-proposal
+간격	គម្លាត	functional-proposal
 감시	ម៉ូនីទ័រ_តំលៃ	functional-proposal
 감시경로	ម៉ូនីទ័រ_ផ្លូវ	functional-proposal
 값	តំលៃ	functional-proposal
 값269	តំលៃ_269	functional-proposal
 값길이	តំលៃ_ប្រវែង	functional-proposal
+개발	អភិវឌ្ឍន៍	functional-proposal
 개인설정	ការកំណត់ផ្ទាល់ខ្លួន	functional-proposal
 개인쪽	ផ្ទាល់ខ្លួន_ទំព័រ	functional-proposal
 개인쪽만들기	បង្កើត_ផ្ទាល់ខ្លួន_ទំព័រ	functional-proposal
@@ -32,6 +37,7 @@ original	localized	status
 객체	វត្ថុ_តំលៃ	functional-proposal
 객체참조	វត្ថុ_យោង	functional-proposal
 갱신	ផ្ទុក_ឡើង_វិញ	functional-proposal
+거리	ចម្ងាយ	functional-proposal
 거부	បដិសេធ_តំលៃ	functional-proposal
 검사식	ត្រួតពិនិត្យ_កន្សោមពាក្យ	functional-proposal
 검사자리	ត្រួតពិនិត្យ_កំណត់ទីតាំង	functional-proposal
@@ -61,6 +67,8 @@ original	localized	status
 경로이름	ផ្លូវ_ឈ្មោះ	functional-proposal
 경로인수	ផ្លូវ_អាគុយម៉ង់	functional-proposal
 경로확인	ធ្វើអោយមានសុពលភាព_ផ្លូវ	functional-proposal
+계산	គណនា	functional-proposal
+계속	បន្ត	functional-proposal
 계승	ហ្វាក់តូរីយែ្យល	functional-proposal
 계층	ស្រទាប់_តំលៃ	functional-proposal
 고객	អតិថិជន_តំលៃ	functional-proposal
@@ -175,6 +183,8 @@ original	localized	status
 길이주소	ប្រវែង_អ៊ីម៉ែល	functional-proposal
 길이포인터	ប្រវែង_អង្គ_ចង្អុល_កណ្ដុរ	functional-proposal
 깃발	ទង់_តំលៃ	functional-proposal
+깊이	ជម្រៅ	functional-proposal
+까닭	ហេតុ	functional-proposal
 꼬리	កន្ទុយ_តំលៃ	functional-proposal
 꼬리표들	ប្រភេទនានា_បញ្ជី	functional-proposal
 꾸러미	បាច់	functional-proposal
@@ -194,7 +204,9 @@ original	localized	status
 끝점	បញ្ចប់_ចំនុច	functional-proposal
 끝주소	បញ្ចប់_អ៊ីម៉ែល	functional-proposal
 끼워넣기	បញ្ចូល	functional-proposal
+나누기	សញ្ញាចែក	functional-proposal
 나눔	ការចែក_ការវាស់វែង	functional-proposal
+나라	បុរី	functional-proposal
 내려받기	ទាញយក	functional-proposal
 내보낼함수	នាំចេញ_វិធីសាស្រ្ត	functional-proposal
 내부값	ក្នុងតំបន់	functional-proposal
@@ -202,9 +214,13 @@ original	localized	status
 내용길이	មាតិកា_ប្រវែង	functional-proposal
 내용시작	មាតិកា_ផ្តើម	functional-proposal
 내용자료	ទិន្នន័យដែលផ្ទុក_ទិន្នន័យ	functional-proposal
+너비	ទទីង	functional-proposal
 넘침	ការហៀរ_តំលៃ	functional-proposal
 넘침여부	ការហៀរ	functional-proposal
+넷째	ទីបួន	functional-proposal
+높이	កំពស់	functional-proposal
 누르기	ចុច_ប៊ូតុង	functional-proposal
+다섯째	ទីប្រាំ	functional-proposal
 다음	បន្ទាប់_ធាតុ	functional-proposal
 다음가닥	បន្ទាប់_ស្រេត	functional-proposal
 다음과정	បន្ទាប់_ដំណើរការ	functional-proposal
@@ -236,6 +252,8 @@ original	localized	status
 대화가능	បច្ចេកវិទ្យាព័ត៌មាន_អន្តរកម្ម	functional-proposal
 대화허용	អនុញ្ញាត_អន្តរកម្ម	functional-proposal
 대화형	អន្តរកម្ម	functional-proposal
+더하기	សញ្ញាបូក	functional-proposal
+덧셈	វិធីបូក	functional-proposal
 도구	ឧបករណ៍	functional-proposal
 도구글자	ឧបករណ៏_តួអក្សរ	functional-proposal
 도구닫기	ឧបករណ៏_បិទ	functional-proposal
@@ -260,8 +278,11 @@ original	localized	status
 되돌림변경	មិនធ្វើវិញ_ការផ្លាស់ប្ដូរ	functional-proposal
 되돌림자료	មិនធ្វើវិញ_ទិន្នន័យ	functional-proposal
 되돌림저장	ចំនុចត្រួតពិនិត្យ	functional-proposal
+둘	ពីរ	functional-proposal
+둘째	ទីពីរ	functional-proposal
 뒤	ការថយ_តំលៃ	functional-proposal
 뒤길이	ការថយ_តំលៃ_ប្រវែង	functional-proposal
+뒤로	ថយក្រោយ	functional-proposal
 뒤형	ការថយ_តំលៃ_វាយបញ្ចូល	functional-proposal
 들어가기	បញ្ចូល_851ea840	functional-proposal
 들어온연결	ចូល_ការភ្ជាប់	functional-proposal
@@ -270,6 +291,7 @@ original	localized	status
 라이브러리	បណ្ណាល័យ	functional-proposal
 라이선스검토	ផ្ដល់_អាជ្ញាបណ្ណ_មើល_ឡើង_វិញ	functional-proposal
 로그	កំណត់_ហេតុ_តំលៃ	functional-proposal
+마감	ផុតកំណត់	functional-proposal
 마디	ណូត_តំលៃ	functional-proposal
 마디이름	ណូត_ឈ្មោះ	functional-proposal
 마련	លៃទុក_តំលៃ	functional-proposal
@@ -353,6 +375,7 @@ original	localized	status
 묶음도구	ប័ណ្ណសារ_ឧបករណ៏	functional-proposal
 묶음수	ក្រុម_ដាក់ទំហំ	functional-proposal
 문맥	បរិបទ_តំលៃ	functional-proposal
+문서	ឯកសារកម្ម	functional-proposal
 문서관리	ឯកសារ_អ្នកគ្រប់គ្រង	functional-proposal
 문자값	កូដនៃតួអក្សរ	functional-proposal
 문자단말	អត្ថបទ_ធើមីណល	functional-proposal
@@ -388,6 +411,7 @@ original	localized	status
 받음	ទទួល_យក_ការភ្ជាប់	functional-proposal
 방송	ការផ្សាយ_តំលៃ	functional-proposal
 방식	វិធីសាស្រ្ត_ម៉ូដ	functional-proposal
+방향	ទិស	functional-proposal
 배열	អារេ_តំលៃ	functional-proposal
 배열길이	អារេ_ប្រវែង	functional-proposal
 배열만들기	លៃទុក_អារេ	functional-proposal
@@ -414,6 +438,7 @@ original	localized	status
 변경	កែប្រែ_តំលៃ	functional-proposal
 변경들	ការផ្លាស់ប្ដូរ_បញ្ជី	functional-proposal
 변위	ការបែង_ភាគ_តំលៃ	functional-proposal
+변환	បម្លែង	functional-proposal
 별명	ផ្លូវកាត់_តំលៃ_0a38607b	functional-proposal
 보고	រាយការណ៍_តំលៃ	functional-proposal
 보기	ការមើល_តំលៃ	functional-proposal
@@ -496,8 +521,10 @@ original	localized	status
 빌드	ចងក្រង_ប្រព័ន្ធ	functional-proposal
 빌드경로	ចងក្រង_ផ្លូវ	functional-proposal
 빌드하기	ចងក្រង	functional-proposal
+빼기	សញ្ញាដក	functional-proposal
 뿌리	ឬស_តំលៃ	functional-proposal
 뿌리주소	ឬស_អ៊ីម៉ែល	functional-proposal
+사각형	ចតុកោណកែង	functional-proposal
 사건	ព្រឹត្តិការណ៍	functional-proposal
 사건들	ព្រឹត្តិការណ៍_បញ្ជី	functional-proposal
 사건목록	ព្រឹត្តិការណ៍_បញ្ជី_f7742b28	functional-proposal
@@ -564,6 +591,7 @@ original	localized	status
 상태예외	ភាព_ការលើកលែង	functional-proposal
 상태포트	ភាព_ច្រក	functional-proposal
 상호통신망등록	ចុះឈ្មោះ_អ៊ីនធឺណិតប្រូតូកូល	functional-proposal
+색	ពណ៌	functional-proposal
 색인	រុករក_សន្ទស្សន៏	functional-proposal
 생성	បង្កើត	functional-proposal
 서버	ម៉ាស៊ីនមេ_តំលៃ	functional-proposal
@@ -576,6 +604,7 @@ original	localized	status
 선택	ការជ្រើស_តំលៃ	functional-proposal
 선택기	អ្នកជ្រើសរើស_a916db4e	functional-proposal
 선택사항	ជំរើស	functional-proposal
+설명	ការពិពណ៌នា	functional-proposal
 설정	ការកំណត់	functional-proposal
 설정값	ការកំណត់_តំលៃ	functional-proposal
 설정경로	ការកំណត់_ផ្លូវ	functional-proposal
@@ -587,10 +616,12 @@ original	localized	status
 설정확인	ផ្ទៀងផ្ទាត់_ការកំណត់	functional-proposal
 설치	ដំឡើង_តំលៃ	functional-proposal
 설치경로	ការដំឡើង_ផ្លូវ	functional-proposal
+성공	ជោគជ័យ	functional-proposal
 세로	បញ្ឈរ_កំណត់ទីតាំង	functional-proposal
 세로이동	បញ្ឈរ	functional-proposal
 세로좌표	ប៊ូតុង_Y_កូអរដោនេ	functional-proposal
 셈통	ឧបករណ៍វាស់_តំលៃ	functional-proposal
+셋째	ទីបី	functional-proposal
 소스	ប្រភព_មែកធាង	functional-proposal
 소스해시	ប្រភព_ហាស	functional-proposal
 소유	ម្ចាស់_តំលៃ	functional-proposal
@@ -607,6 +638,7 @@ original	localized	status
 수동배치	ដោយដៃ_ប្លង់	functional-proposal
 수동연결	ដោយដៃ_ការភ្ជាប់	functional-proposal
 수동연결준비	រៀបចំ_ដោយដៃ_ការភ្ជាប់	functional-proposal
+수정	កែប្រែ	functional-proposal
 순서	លំដាប់_តំលៃ	functional-proposal
 순서들	លំដាប់_បញ្ជី	functional-proposal
 순환	វដ្ដ_តំលៃ	functional-proposal
@@ -670,6 +702,7 @@ original	localized	status
 쓰기위치	សរសេរ_កំណត់ទីតាំង	functional-proposal
 씨앗	តម្លៃដើម_តំលៃ	functional-proposal
 씨앗상태	តម្លៃដើម_ភាព	functional-proposal
+아래	បាត	functional-proposal
 아이피	អាសយដ្ឋាន_IP	functional-proposal
 안내	អានខ្ញុំ_eb81d7d9	functional-proposal
 안내문	រហ័ស	functional-proposal
@@ -732,9 +765,11 @@ original	localized	status
 예외종	ការលើកលែង_ថ្នាក់	functional-proposal
 예외참조	ការលើកលែង_យោង	functional-proposal
 예외처리	ការកាន់កាប់_ការលើកលែង	functional-proposal
+예제	ឧទាហរណ៍	functional-proposal
 오류	កំហុស	functional-proposal
 오류값	កំហុសកូដ	functional-proposal
 오류참조	កំហុស_យោង	functional-proposal
+오른쪽	ស្ដាំ	functional-proposal
 오프라인	បច្ចេកវិទ្យាព័ត៌មាន_ក្រៅបណ្ដាញ	functional-proposal
 올리기	បង្ហោះ_ឯកសារ	functional-proposal
 올릴이름	បង្ហោះ_ឈ្មោះ	functional-proposal
@@ -743,6 +778,7 @@ original	localized	status
 완충공간	អង្គចងចាំបណ្តោះអាសន្ន_ការផ្ទុក	functional-proposal
 완충크기	អង្គចងចាំបណ្តោះអាសន្ន_ដាក់ទំហំ	functional-proposal
 외부원문	ប្រច្រាស់ទិស	functional-proposal
+왼쪽	ឆ្វេង	functional-proposal
 요소	ធាតុ_តំលៃ	functional-proposal
 요약	ការសង្ខេប_តំលៃ	functional-proposal
 우편자료	ប្រអប់សំបុត្រ_ទិន្នន័យ	functional-proposal
@@ -777,6 +813,7 @@ original	localized	status
 원소형식	សមាសភាគ	functional-proposal
 원천	តាមច្បាប់_ប្រភព	functional-proposal
 원천파일	តាមច្បាប់_ប្រភព_ឯកសារ	functional-proposal
+위	កំពូល	functional-proposal
 위치	កំណត់ទីតាំង	functional-proposal
 위치값	កំណត់ទីតាំង_តំលៃ	functional-proposal
 위치얻기	ទាញ_កំណត់ទីតាំង	functional-proposal
@@ -791,6 +828,7 @@ original	localized	status
 유형	វាយបញ្ចូល_ប្រភេទ	functional-proposal
 유효무리식별자	ដែលមានប្រសិទ្ធភាព_ក្រុម_អង្គសម្គាល់	functional-proposal
 유효사용자식별자	ដែលមានប្រសិទ្ធភាព_អ្នកប្រើ_អង្គសម្គាល់	functional-proposal
+음수	អវិជ្ជមាន	functional-proposal
 응답	ឆ្លើយតប	functional-proposal
 응답크기	ឆ្លើយតប_ដាក់ទំហំ	functional-proposal
 이동	ផ្លាស់ទី_តំលៃ	functional-proposal
@@ -812,6 +850,7 @@ original	localized	status
 이름형식	ឈ្មោះ_ទំរង់	functional-proposal
 이미지	ចងក្រង_រូបថត	functional-proposal
 이용허락파일	ផ្ដល់_អាជ្ញាបណ្ណ	functional-proposal
+이유	ករណី	functional-proposal
 인수	អាគុយម៉ង់	functional-proposal
 인수기억	អាគុយម៉ង់_សតិ	functional-proposal
 인수목록	អាគុយម៉ង់_បញ្ជី	functional-proposal
@@ -862,6 +901,7 @@ original	localized	status
 자르기	កាត់_តំលៃ	functional-proposal
 자리	កំណត់ទីតាំង_សន្ទស្សន៏	functional-proposal
 자리값	សន្ទស្សន៏_តំលៃ	functional-proposal
+자바	Java	functional-proposal
 자식	កូន_តំលៃ	functional-proposal
 자식공간	កូន_លំហ	functional-proposal
 자식식별자	កូន_អង្គសម្គាល់	functional-proposal
@@ -923,6 +963,7 @@ original	localized	status
 접근	ការចូលប្រើ_ការបញ្ចូល	functional-proposal
 접근값	ការចូលប្រើ_តំលៃ	functional-proposal
 접근권한	ការអនុញ្ញាត	functional-proposal
+접두	បុព្វបទ	functional-proposal
 접속	ការភ្ជាប់_e05f319b	functional-proposal
 접속번호	លេខរន្ធ	functional-proposal
 접속설정	ទម្រង់	functional-proposal
@@ -1038,6 +1079,8 @@ original	localized	status
 쪽찾기	រក_ទំព័រ	functional-proposal
 쪽크기	ទំហំទំព័រ	functional-proposal
 쪽표	ទំព័រ_តារាង	functional-proposal
+차이	នានត្ត	functional-proposal
+참	ពិត	functional-proposal
 참조	យោង	functional-proposal
 참조얻기	ទាញ_យោង	functional-proposal
 참조이름	យោង_ឈ្មោះ	functional-proposal
@@ -1062,14 +1105,18 @@ original	localized	status
 처리	ដំណើរការ_តំលៃ_ការបញ្ចូល	functional-proposal
 처리방식	ដំណើរការ_ម៉ូដ	functional-proposal
 첨자	អក្សរតូចក្រោម_តំលៃ	functional-proposal
+첫째	ទីមួយ	functional-proposal
 체계	ប្រព័ន្ធប្រតិបត្តិការណ៏_តំលៃ	functional-proposal
 체계도구	ប្រព័ន្ធ_ឧបករណ៏	functional-proposal
 체계이름	ប្រព័ន្ធ_ឈ្មោះ	functional-proposal
 체계조회	សំណើ_ប្រព័ន្ធ	functional-proposal
+초	វិនាទី	functional-proposal
 초기화	ចាប់ផ្តើម	functional-proposal
 초점	ផ្ដោត	functional-proposal
 초점요소	ដែលផ្តោត	functional-proposal
 최근	រីសិន_តំលៃ	functional-proposal
+최대	អតិបរមា	functional-proposal
+최소	ភាពតូចបំផុត	functional-proposal
 추적기록	ត្រេស_កំណត់_ហេតុ	functional-proposal
 출력	លទ្ធផល	functional-proposal
 출력파일	ឯកសារលទ្ធផល	functional-proposal
@@ -1138,6 +1185,7 @@ original	localized	status
 통과	បញ្ជូន_បន្ត_តំលៃ	functional-proposal
 통로	កាណាល់_ការបញ្ចូល	functional-proposal
 통로번호	កាណាល់	functional-proposal
+통신	គមនាគមន៍	functional-proposal
 통신기억	ណិតវឺក_សតិ	functional-proposal
 통신닫기	បិទ_ណិតវឺក	functional-proposal
 통신망	ណិតវឺក_គរ	functional-proposal
@@ -1162,6 +1210,7 @@ original	localized	status
 통신제어블록	ការបញ្ជូន_អង្គបញ្ជា_ប្លុក	functional-proposal
 통신주소묶기	ចង_អ៊ីម៉ែល	functional-proposal
 통신창구	ណិតវឺក_ច្រក	functional-proposal
+특수	ពិសេស	functional-proposal
 특수문자	តួអក្សរពិសេស	functional-proposal
 틀	រូប_សន្ទស្សន៏	functional-proposal
 틀명령	រូប_ការណែនាំ	functional-proposal
@@ -1170,6 +1219,7 @@ original	localized	status
 틀처리	ដំណើរការ_រូប	functional-proposal
 틀초기화	ចាប់ផ្តើម_រូប	functional-proposal
 틀함수	រូប_វិធីសាស្រ្ត	functional-proposal
+파이썬	ផាយថុន	functional-proposal
 파일	ឯកសារ	functional-proposal
 파일객체열기	បើក_ឯកសារ_វត្ថុ	functional-proposal
 파일기술자	ឯកសារ_ការកាន់កាប់	functional-proposal
@@ -1216,6 +1266,7 @@ original	localized	status
 파일흐름호출	ឯកសារ_ស្ទ្រីម_ហៅ	functional-proposal
 판	កំណែ_តំលៃ	functional-proposal
 판매자식별자	ក្រុមហ៊ុន_ផ្គត់ផ្គង់_ដ្រាយវឺ_អង្គសម្គាល់	functional-proposal
+판번호	កំណែ	functional-proposal
 판이름	កំណែ_ឈ្មោះ	functional-proposal
 패턴	គំរូ_តំលៃ	functional-proposal
 편집	កែសម្រួល_តំលៃ	functional-proposal
@@ -1262,10 +1313,13 @@ original	localized	status
 프로그램머리크기	កម្មវិធី_បឋមកថា_ដាក់ទំហំ	functional-proposal
 프로그램머리항목크기	កម្មវិធី_បឋមកថា_ការបញ្ចូល_ដាក់ទំហំ	functional-proposal
 프로그램실행	ដំណើរការ_កម្មវិធី	functional-proposal
+플래그	ទង់	functional-proposal
 필드	កន្លែង_បញ្ចូល_តំលៃ	functional-proposal
 필드상수	កន្លែង_បញ្ចូល_តំលៃថេរ	functional-proposal
 필드이름	ឈ្មោះវាល	functional-proposal
+하나	មួយ	functional-proposal
 한국	កម្ពុជា	functional-proposal
+한쌍	គូ	functional-proposal
 할당	លៃទុក_ការផ្ទុក	functional-proposal
 할당마당	ការបំរុងទុកសតិ_លាន	functional-proposal
 할일	ធូឌូ_ការណែនាំ	functional-proposal
@@ -1288,6 +1342,7 @@ original	localized	status
 함수코드	វិធីសាស្រ្ត_កូដ	functional-proposal
 함수형	វិធីសាស្រ្ត_វាយបញ្ចូល	functional-proposal
 함수호출	ហៅ_វិធីសាស្រ្ត	functional-proposal
+합	ផលបូក	functional-proposal
 항목	ការបញ្ចូល_តំលៃ	functional-proposal
 항목시작	ការបញ្ចូល_ផ្តើម	functional-proposal
 항목자리	ការបញ្ចូល_កំណត់ទីតាំង	functional-proposal
@@ -1319,6 +1374,7 @@ original	localized	status
 호스트시작	ហូស_ការចាប់ផ្តើម	functional-proposal
 호스트주소	ហូស_អ៊ីម៉ែល	functional-proposal
 호출틀	រូប	functional-proposal
+화면	អេក្រង់	functional-proposal
 화면갈무리	រូបថតអេក្រង់	functional-proposal
 화면마당	ដែសថប	functional-proposal
 화면요소	វីដហ្គេត	functional-proposal
@@ -1334,10 +1390,12 @@ original	localized	status
 확인합	ការបញ្ជាក់អោយត្រឹមត្រូវ_លេខសរុបដើម្បីពិនិត្យមើលទិន្នន័យត្រឹមត្រូវ	functional-proposal
 확장	ម៉ូឌុល_តំលៃ	functional-proposal
 확장오류	ម៉ូឌុល_កំហុស	functional-proposal
+환경	បរិស្ថាន	functional-proposal
 활동시각	សកម្មភាព	functional-proposal
 활성	ទំនេរ	functional-proposal
 활성인가	បច្ចេកវិទ្យាព័ត៌មាន_ទំនេរ	functional-proposal
 활성화	បើក_0b9ce0d7	functional-proposal
+후보	បេក្ខជន	functional-proposal
 흐름	ស្ទ្រីម_តំលៃ	functional-proposal
 흐름쓰기	សរសេរ_ស្ទ្រីម	functional-proposal
 흐름쓰기객체	ស្ទ្រីម_អ្នកនិពន្ធ_វត្ថុ	functional-proposal

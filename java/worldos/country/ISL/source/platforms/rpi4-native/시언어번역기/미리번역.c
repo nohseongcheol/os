@@ -124,7 +124,7 @@ static void þýða_aðferð(unsigned LOOKUP_INDEX){
         else if(aðgerð_VALUE==108||aðgerð_VALUE==112)내보내기("q=Q();r=Q();P((unsigned)jdivide((int)r,(int)q,%d));",aðgerð_VALUE==112);
         else if(aðgerð_VALUE==116)내보내기("P(0U-(unsigned)Q());");
         else if(aðgerð_VALUE==122)내보내기("q=Q();r=Q();P((unsigned)((int)r>>((unsigned)q&31)));");
-        else if(aðgerð_VALUE==132){unsigned 순번=bæti_gögn();int 차이=(int8_t)bæti_gögn();if(순번>=Hópur_breyta_stærð->지역변수들)upplýsingatækni_ógilt=1;내보내기("v[%u]=(unsigned)v[%u]+%uU;",순번,순번,(unsigned)차이);}
+        else if(aðgerð_VALUE==132){unsigned 순번=bæti_gögn();int mismunur=(int8_t)bæti_gögn();if(순번>=Hópur_breyta_stærð->지역변수들)upplýsingatækni_ógilt=1;내보내기("v[%u]=(unsigned)v[%u]+%uU;",순번,순번,(unsigned)mismunur);}
         else if(aðgerð_VALUE>=145&&aðgerð_VALUE<=147)내보내기("P((unsigned)(%s)Q());",aðgerð_VALUE==145?"signed char":aðgerð_VALUE==146?"unsigned short":"short");
         else if(aðgerð_VALUE>=153&&aðgerð_VALUE<=166){int markmið=(int)skipun_staða+(int16_t)절반값();const char*Samanburður_VALUE[]={"==","!=","<",">=",">","<="};if(markmið<0||markmið>=(int)Hópur_breyta_stærð->Stærð){upplýsingatækni_ógilt=1;break;}if(aðgerð_VALUE<159)내보내기("if((int)Q()%s0)goto L%d;",Samanburður_VALUE[aðgerð_VALUE-153],markmið);else if(aðgerð_VALUE<165)내보내기("q=Q();r=Q();if((int)r%s(int)q)goto L%d;",Samanburður_VALUE[aðgerð_VALUE-159],markmið);else 내보내기("q=Q();r=Q();if(r%sq)goto L%d;",aðgerð_VALUE==165?"==":"!=",markmið);}
         else if(aðgerð_VALUE==167){int markmið=(int)skipun_staða+(int16_t)절반값();if(markmið<0||markmið>=(int)Hópur_breyta_stærð->Stærð)upplýsingatækni_ógilt=1;내보내기("goto L%d;",markmið);}
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Heiti){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",færsla_P);
     return upplýsingatækni_ógilt?0:Texti;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

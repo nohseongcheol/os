@@ -164,7 +164,7 @@ public class 수신점검 {
                     assert 'OUTBOUND_TCP_UDP_PASS' in പദാവലി and 'exit 0' in പദാവലി, പദാവലി
                     assert പീര്_മൂല്യം.수신됨 == {'tcp': 'TCP 한글\n'.encode(), 'udp': 'UDP 한글'.encode()}, പീര്_മൂല്യം.수신됨
                     assert not പീര്_മൂല്യം.오류들, പീര്_മൂല്യം.오류들
-                    నివేదిక_മൂല്യം['outbound_peers'] = {종류: ഡാറ്റാ.decode() for 종류, ഡാറ്റാ in പീര്_മൂല്യം.수신됨.items()}
+                    నివేదిక_മൂല്യം['outbound_peers'] = {ഗണം: ഡാറ്റാ.decode() for ഗണം, ഡാറ്റാ in പീര്_മൂല്യം.수신됨.items()}
                 처음 = len(ലോഗ്_രേഖ)
                 അയയ്ക്കുക('java 수신점검\n'.encode())
                 받기(b'INBOUND_READY\r\n', 처음)
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(ലോഗ്_രേഖ)
                 അയയ്ക്കുക('java 창예제\n'.encode())
-                받기('GUI 예제 തയ്യാറാക്കുക: 창예제\r\n'.encode(), 처음)
+                받기('GUI ഉദാഹരണം തയ്യാറാക്കുക: 창예제\r\n'.encode(), 처음)
                 처음 = len(ലോഗ്_രേഖ)
                 അയയ്ക്കുക(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

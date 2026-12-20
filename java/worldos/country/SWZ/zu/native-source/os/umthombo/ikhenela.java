@@ -2,21 +2,21 @@
 /** ulwazi_ngokwenzekile_imininingwane 부팅 후 호출되는 Java okufakwayo_iphoyinti. JVM과 singatha 운영체제에 의존하지 않는다. */
 public final class ikhenela {
     static int 합계(int 끝) {
-        int 합 = 0;
-        for (int thola_inkomba = 1; thola_inkomba <= 끝; thola_inkomba++) 합 += thola_inkomba;
-        return 합;
+        int Inani = 0;
+        for (int thola_inkomba = 1; thola_inkomba <= 끝; thola_inkomba++) Inani += thola_inkomba;
+        return Inani;
     }
 
     static boolean 시험() {
         int[] 값들 = new int[4];
         값들[2] = 합계(10);
         int 음수 = -7;
-        int 최소 = 0x80000000;
+        int Okuncane = 0x80000000;
         int 나눔 = -1;
         int thola_inkomba = 기억공간.abela_Indawo_yokugcina();
         boolean dlulisa_inani = 값들[0] == 0 && 값들[2] == 55 && 값들.length == 4
-            && 음수 / 3 == -2 && 음수 % 3 == -1 && 최소 / 나눔 == 최소
-            && 최소 % 나눔 == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
+            && 음수 / 3 == -2 && 음수 % 3 == -1 && Okuncane / 나눔 == Okuncane
+            && Okuncane % 나눔 == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
             && thola_inkomba >= 0 && 기억공간.반환(thola_inkomba) && !기억공간.반환(thola_inkomba);
         문자단말.Bhala(dlulisa_inani ? "JAVA SELFTEST PASS\n" : "JAVA SELFTEST FAIL\n");
         return dlulisa_inani;
@@ -25,7 +25,7 @@ public final class ikhenela {
     public static void Sebenzisa() {
         문자단말.Hlela();
         문자단말.Bhala("JKOROS NATIVE JAVA\n");
-        문자단말.Bhala("자바 기계어 ikhenela_inani Sebenzisa\n");
+        문자단말.Bhala("Java 기계어 ikhenela_inani Sebenzisa\n");
         if (idivayisi_inani.부팅표식() != 0x2badb002) {
             문자단말.Bhala("BAD MULTIBOOT MAGIC\n");
             idivayisi_inani.정지();

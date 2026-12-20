@@ -5,8 +5,8 @@
 typedef unsigned long motšhene_Thalokontšu;
 static motšhene_Thalokontšu 동적기억공간[8192];static unsigned 사용량;
 void 자바실패(void){const char Sengwalwa[]="AOT runtime error\n";ngwala_faele_data(2,Sengwalwa,sizeof(Sengwalwa)-1);사용자호출(6,1,0,0,0,0,0);for(;;){}}
-void 자바쌓기(motšhene_Thalokontšu *kgoboko_Bobolokelo,int *깊이,motšhene_Thalokontšu boleng){if(*깊이<0||*깊이>=128)자바실패();kgoboko_Bobolokelo[(*깊이)++]=boleng;}
-motšhene_Thalokontšu 자바꺼내기(motšhene_Thalokontšu *kgoboko_Bobolokelo,int *깊이){if(*깊이<=0||*깊이>128)자바실패();return kgoboko_Bobolokelo[--*깊이];}
+void 자바쌓기(motšhene_Thalokontšu *kgoboko_Bobolokelo,int *Botebo,motšhene_Thalokontšu boleng){if(*Botebo<0||*Botebo>=128)자바실패();kgoboko_Bobolokelo[(*Botebo)++]=boleng;}
+motšhene_Thalokontšu 자바꺼내기(motšhene_Thalokontšu *kgoboko_Bobolokelo,int *Botebo){if(*Botebo<=0||*Botebo>128)자바실패();return kgoboko_Bobolokelo[--*Botebo];}
 motšhene_Thalokontšu 자바배열(int 개수){if(개수<0||(unsigned)개수+1>8192-사용량)자바실패();motšhene_Thalokontšu*자료위치=동적기억공간+사용량;사용량+=개수+1;자료위치[0]=개수;return (motšhene_Thalokontšu)자료위치;}
 motšhene_Thalokontšu *자바색인(motšhene_Thalokontšu selo_Dipadišo,int 개수){motšhene_Thalokontšu*자료위치=(motšhene_Thalokontšu*)selo_Dipadišo;if(!자료위치||개수<0||(motšhene_Thalokontšu)개수>=자료위치[0])자바실패();return 자료위치+개수+1;}
 int 자바길이(motšhene_Thalokontšu selo_Dipadišo){if(!selo_Dipadišo)자바실패();return *(motšhene_Thalokontšu*)selo_Dipadišo;}
@@ -18,3 +18,14 @@ void 자바출력(motšhene_Thalokontšu 자료위치,int 수치,int 줄바꿈){
 }
 motšhene_Thalokontšu 자바파일쓰기(motšhene_Thalokontšu Tsejana,motšhene_Thalokontšu boleng){const char*molokoloko_data=(const char*)boleng;unsigned 개수=botelele_boleng(molokoloko_data);int faele_tshwaro=bula_faele((const char*)Tsejana,쓰기전용|없으면만들기|내용비우기,0600);if(faele_tshwaro<0)자바실패();int 반환값=ngwala_faele_data(faele_tshwaro,molokoloko_data,개수);tswalela_faele(faele_tshwaro);if(반환값!=(int)개수)자바실패();return 0;}
 motšhene_Thalokontšu 자바파일읽기(motšhene_Thalokontšu Tsejana){int faele_tshwaro=bula_faele((const char*)Tsejana,balwago_fela_boleng,0);if(faele_tshwaro<0)자바실패();int 개수=faele_bogolo(faele_tshwaro);if(개수<0||개수>16384||(unsigned)(개수+8)/8>8192-사용량)자바실패();char*자료위치=(char*)(동적기억공간+사용량);사용량+=(개수+8)/8;int 반환값=파일자료읽기(faele_tshwaro,자료위치,개수);tswalela_faele(faele_tshwaro);if(반환값!=개수)자바실패();자료위치[개수]=0;return (motšhene_Thalokontšu)자료위치;}
+
+extern __typeof__(자바길이) jlength __attribute__((alias("자바길이")));
+extern __typeof__(자바꺼내기) jpop __attribute__((alias("자바꺼내기")));
+extern __typeof__(자바나누기) jdivide __attribute__((alias("자바나누기")));
+extern __typeof__(자바배열) jarray __attribute__((alias("자바배열")));
+extern __typeof__(자바색인) jindex __attribute__((alias("자바색인")));
+extern __typeof__(자바실패) jfail __attribute__((alias("자바실패")));
+extern __typeof__(자바쌓기) jpush __attribute__((alias("자바쌓기")));
+extern __typeof__(자바출력) jprint __attribute__((alias("자바출력")));
+extern __typeof__(자바파일쓰기) jfwrite __attribute__((alias("자바파일쓰기")));
+extern __typeof__(자바파일읽기) jfread __attribute__((alias("자바파일읽기")));

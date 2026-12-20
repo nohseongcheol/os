@@ -7,7 +7,7 @@ public final class 명령해석기 {
     static boolean 앞줄;
     static void 원바이트(int VALUE) { bretti.직렬쓰기(VALUE); }
     static int 줄읽기() { return lína_ritill.Lestur(); }
-    static boolean 나누기(int Stærð) {
+    static boolean deiling(int Stærð) {
         int Staðsetning = 0, 끝 = 0; tákn_COUNT = 0;
         while (Staðsetning < Stærð) {
             while (Staðsetning < Stærð && (Lína[Staðsetning] == 32 || Lína[Staðsetning] == 9)) Staðsetning++;
@@ -61,14 +61,14 @@ public final class 명령해석기 {
         int NIÐURSTAÐA = SLÓÐ(1); if (NIÐURSTAÐA < 0) { Villa(NIÐURSTAÐA); return; }
         breyta_heiti_lengd = lengd_VALUE[1];
         for (int Loop_INDEX = 0; Loop_INDEX < breyta_heiti_lengd; Loop_INDEX++) breyta_heiti[Loop_INDEX] = tákn_VALUE_eb540501[시작점[1] + Loop_INDEX];
-        단말.Skrift("EDIT: Skrá 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
+        단말.Skrift("EDIT: Skrá 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(Hámark 16384바이트)\n");
         int Stærð = 0;
         while (true) {
-            단말.Skrift("edit> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Skrift("EDIT CANCELLED\n"); return; }
-            if (입력 == 1 && Lína[0] == '.') break;
-            if (입력 + 1 > 편집내용.length - Stærð) { 단말.Skrift("EDIT CANCELLED: file too large\n"); return; }
-            for (int Loop_INDEX = 0; Loop_INDEX < 입력; Loop_INDEX++) 편집내용[Stærð++] = Lína[Loop_INDEX];
+            단말.Skrift("edit> "); int Inntak = 줄읽기();
+            if (Inntak < 0) { 단말.Skrift("EDIT CANCELLED\n"); return; }
+            if (Inntak == 1 && Lína[0] == '.') break;
+            if (Inntak + 1 > 편집내용.length - Stærð) { 단말.Skrift("EDIT CANCELLED: file too large\n"); return; }
+            for (int Loop_INDEX = 0; Loop_INDEX < Inntak; Loop_INDEX++) 편집내용[Stærð++] = Lína[Loop_INDEX];
             편집내용[Stærð++] = 10;
         }
         Minni_Skrár.slóð_Opna(breyta_heiti_lengd);
@@ -103,11 +103,11 @@ public final class 명령해석기 {
         단말.Skrift("LOAD: 두 자리씩 십육진수를 입력하세요. .은 보존, Ctrl-C는 취소합니다\n");
         int Stærð = 0;
         while (true) {
-            단말.Skrift("hex> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Skrift("LOAD CANCELLED\n"); return; }
-            if (입력 == 1 && Lína[0] == '.') break;
+            단말.Skrift("hex> "); int Inntak = 줄읽기();
+            if (Inntak < 0) { 단말.Skrift("LOAD CANCELLED\n"); return; }
+            if (Inntak == 1 && Lína[0] == '.') break;
             int myndavél_að_framan_VALUE = -1;
-            for (int Loop_INDEX = 0; Loop_INDEX < 입력; Loop_INDEX++) {
+            for (int Loop_INDEX = 0; Loop_INDEX < Inntak; Loop_INDEX++) {
                 if (Lína[Loop_INDEX] == 32 || Lína[Loop_INDEX] == 9) continue;
                 int VALUE = sextándakerfi_VALUE(Lína[Loop_INDEX]);
                 if (VALUE < 0 || Stærð >= 편집내용.length) { 단말.Skrift("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.Skrift("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.Skrift("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.Skrift("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.Skrift("모서리 + 왼쪽 버튼 draga_VALUE: Skjáhermir Stærð breyta_VALUE_16f64fe4; terminal size: COLUMN_VALUE/ROW_VALUE\n");
+        단말.Skrift("모서리 + vinstri 버튼 draga_VALUE: Skjáhermir Stærð breyta_VALUE_16f64fe4; terminal size: COLUMN_VALUE/ROW_VALUE\n");
         단말.Skrift("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.Skrift("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.Skrift("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -252,10 +252,10 @@ public final class 명령해석기 {
         if (tákn_COUNT == 0) return;
         if (kerfi_verkfæri.keyra_skipun()) return;
         if (같음(0,"sshd") || 같음(0,"öruggt_skel") || 같음(0,"vncd") || 같음(0,"fjartengdur_birta")) {
-            int 종류=같음(0,"vncd")||같음(0,"fjartengdur_birta")?1:0;
+            int stíll=같음(0,"vncd")||같음(0,"fjartengdur_birta")?1:0;
             int Aðgerð=같음(1,"start")||같음(1,"Keyra_2")?1:같음(1,"stop")||같음(1,"Stopp")?0:2;
-            int staða_VALUE_e10195a1=bretti.fjarvöktun(종류,Aðgerð);
-            if(staða_VALUE_e10195a1<0)Villa(staða_VALUE_e10195a1);else 단말.Skrift(bretti.fjarvöktun(종류,2)>0?"RUNNING\n":"STOPPED\n");return;
+            int staða_VALUE_e10195a1=bretti.fjarvöktun(stíll,Aðgerð);
+            if(staða_VALUE_e10195a1<0)Villa(staða_VALUE_e10195a1);else 단말.Skrift(bretti.fjarvöktun(stíll,2)>0?"RUNNING\n":"STOPPED\n");return;
         }
         if (같음(0, "help") || 같음(0, "h")) { if (같음(1, "ko") || 같음(1, "input")) 한글도움말(); else sýna_hjálp(); }
         else if (같음(0, "info") || 같음(0, "i")) kjarni.msinfo32_exe();
@@ -280,14 +280,14 @@ public final class 명령해석기 {
         else if (같음(0, "env")) skel_málskipan.환경보기();
         else if (같음(0, "export") || 같음(0, "unset")) {
             if (tákn_COUNT == 1) skel_málskipan.환경보기();
-            for (int Loop_INDEX = 1; Loop_INDEX < tákn_COUNT; Loop_INDEX++) { int 처리값 = skel_málskipan.환경설정(Loop_INDEX, 같음(0, "unset")); if (처리값 != 0) { NIÐURSTAÐA = 처리값; 단말.Skrift("Skipun þátta_VALUE: 변수 이름이 잘못되었거나 예약된 이름이거나 환경 공간이 가득 찼습니다\n"); } }
+            for (int Loop_INDEX = 1; Loop_INDEX < tákn_COUNT; Loop_INDEX++) { int 처리값 = skel_málskipan.환경설정(Loop_INDEX, 같음(0, "unset")); if (처리값 != 0) { NIÐURSTAÐA = 처리값; 단말.Skrift("Skipun þátta_VALUE: Breyta 이름이 잘못되었거나 예약된 이름이거나 Umhverfi 공간이 가득 찼습니다\n"); } }
         }
         else if (같음(0, "sh") || 같음(0, "source")) skel_málskipan.keyra_skrá();
         else if (같음(0, "true")) NIÐURSTAÐA = 0;
         else if (같음(0, "false")) NIÐURSTAÐA = 1;
         else if (같음(0, "history")) lína_ritill.sýna_LOG();
         else if (같음(0, "exit")) {
-            if (skel_málskipan.깊이 > 0) { NIÐURSTAÐA = tákn_COUNT == 1 ? skel_málskipan.staða_VALUE_e10195a1 : skel_Verkfæri.tölustafur_VALUE(1); if (NIÐURSTAÐA < 0 || NIÐURSTAÐA > 255) NIÐURSTAÐA = 2; skel_málskipan.forskrift_ljúka = true; }
+            if (skel_málskipan.Dýpt > 0) { NIÐURSTAÐA = tákn_COUNT == 1 ? skel_málskipan.staða_VALUE_e10195a1 : skel_Verkfæri.tölustafur_VALUE(1); if (NIÐURSTAÐA < 0 || NIÐURSTAÐA > 255) NIÐURSTAÐA = 2; skel_málskipan.forskrift_ljúka = true; }
             else if (bretti.Skjáhermir(2) != 0) Skjáhermir(true);
             else 단말.Skrift("Use Ctrl+A then X to stop QEMU.\n");
         }
@@ -332,7 +332,7 @@ public final class 명령해석기 {
         else if (같음(0, "samples")) { búnt.Undirbúa(); 단말.Skrift("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
             int Tungumál = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (tákn_COUNT != 2 || Tungumál < 0) 단말.Skrift("example java|c|python: úttak, Skrá, 네트워크, 그래픽, Java Swing Gluggi 예제\n");
+            if (tákn_COUNT != 2 || Tungumál < 0) 단말.Skrift("example java|c|python: úttak, Skrá, 네트워크, 그래픽, Java Swing Gluggi Dæmi\n");
             else { int 처리값 = 예제꾸러미.setja_upp_VALUE(Tungumál); if (처리값 < 0) { Villa(처리값); if (처리값 == -28) 단말.Skrift("RAM full: remove unused files, then retry example\n"); } else 단말.Skrift("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {

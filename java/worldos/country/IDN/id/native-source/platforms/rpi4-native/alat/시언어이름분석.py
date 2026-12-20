@@ -43,7 +43,7 @@ def posisi_INDEX(entri_VALUE):
 def Jalankan_perintah():
     LOOKUP_INDEX = buat(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # 번역기.c는 Asli deklarasi_4f4f026b 없이 TinyCC eksternal_VALUE 단일 TRANSLATE_sumber 단위만 포함한다.
-    # eksternal_VALUE 선언을 Asli 이름으로 세지 않으며, aktual_data 빌드에서는 계속 컴파일한다.
+    # eksternal_VALUE 선언을 Asli 이름으로 세지 않으며, aktual_data 빌드에서는 Lanjut 컴파일한다.
     소유파일 = {str(jalur.resolve()) for jalur in Tugas_akar.rglob('*') if jalur.suffix in ('.c','.h','.cpp','.inc')
               and not set(jalur.relative_to(Tugas_akar).parts)&{'build','dist','vendor','__pycache__'}
               and jalur.relative_to(Tugas_akar).as_posix() != '시언어번역기/번역기.c'}
@@ -63,7 +63,7 @@ def Jalankan_perintah():
             argumen += ['-I'+str(Tugas_akar/'PYTHON_bridge'),'-I'+str(Tugas_akar/'build/micropython-1.24.1'),'-I'+str(Tugas_akar/'build/python'),'-isystem','/usr/include/newlib']
         if 'jarak_jauh_VALUE' in jalur.parts:
             argumen += ['-isystem', '/usr/include/newlib']
-        if '배포' in jalur.parts: argumen += ['-D__JKOROS__=1']
+        if 'Distribusi' in jalur.parts: argumen += ['-D__JKOROS__=1']
         if jalur.name=='paket.c': argumen += ['-I'+str(Tugas_akar/'vendor/uzlib'),'-DUZLIB_CONF_PARANOID_CHECKS=1']
         grup_VALUE = (씨.c_char_p*len(argumen))(*[entri_VALUE.encode() for entri_VALUE in argumen])
         Terjemahan_unit = Analisis_VALUE(LOOKUP_INDEX,str(jalur).encode(),grup_VALUE,len(argumen),None,0,1)

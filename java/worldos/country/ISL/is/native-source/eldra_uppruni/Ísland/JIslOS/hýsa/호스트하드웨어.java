@@ -3,10 +3,10 @@ package Ísland.JIslOS.hýsa;
 
 import java.util.HashMap;
 import java.util.Map;
-import Ísland.JIslOS.kjarni.하드웨어;
+import Ísland.JIslOS.kjarni.vélbúnaður;
 
-/** 일반 JVM에서 관리 커널을 결정적으로 시험하는 하드웨어 대역이다. */
-public final class 호스트하드웨어 implements 하드웨어 {
+/** 일반 JVM에서 관리 커널을 결정적으로 시험하는 vélbúnaður 대역이다. */
+public final class 호스트하드웨어 implements vélbúnaður {
     private final Map<Integer, Integer> 포트값 = new HashMap<Integer, Integer>();
     private final StringBuilder 직렬기록 = new StringBuilder();
 

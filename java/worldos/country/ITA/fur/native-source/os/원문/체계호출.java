@@ -5,13 +5,13 @@ public final class 체계호출 {
 
     static int 배열길이(int 주소) {
         if (!실행관리.범위(주소, 4)) return -14;
-        int 길이 = 실행관리.수(주소);
+        int 길이 = 실행관리.numar(주소);
         if (길이 < 0 || 길이 > (실행관리.사용자끝 - 주소 - 4) / 4) return -14;
         return 길이;
     }
 
     public static int 처리(int 번호, int 가, int 나, int 다, int 라, int 마) {
-        if (번호 == 30) return 파일서술자관리.파일열기(가, 나, 다);
+        if (번호 == 30) return 파일서술자관리.Vierç_file(가, 나, 다);
         if (번호 == 31) return 파일서술자관리.파일읽기(가, 나, 다);
         if (번호 == 32) return 파일서술자관리.파일쓰기(가, 나, 다);
         if (번호 == 33) return 파일서술자관리.파일닫기(가);
@@ -32,13 +32,13 @@ public final class 체계호출 {
             int 기술 = 파일서술자관리.기술찾기(가);
             if (기술 < 0) return -9;
             if (파일서술자관리.종류[기술] != 2) return -22;
-            return 파일보존.동기화();
+            return 파일보존.Sincronize();
         }
         if (번호 == 1) {
             int 길이 = 배열길이(가);
             if (길이 < 0) return 길이;
             if (길이 > 4096) return -90;
-            for (int 글자 = 0; 글자 < 길이; 글자++) 문자단말.문자(실행관리.수(가 + 4 + 글자 * 4) & 65535);
+            for (int 글자 = 0; 글자 < 길이; 글자++) 문자단말.문자(실행관리.numar(가 + 4 + 글자 * 4) & 65535);
             return 길이;
         }
         if (번호 == 2) return 실행관리.인수수;
@@ -48,16 +48,16 @@ public final class 체계호출 {
             int 길이 = 배열길이(라);
             if (길이 < 0) return 길이;
             if (마 < 0 || 마 > 길이 || 마 > 1024) return -90;
-            for (int Posizion = 0; Posizion < 마; Posizion++) 임시자료[Posizion] = 실행관리.수(라 + 4 + Posizion * 4) & 255;
+            for (int Posizion = 0; Posizion < 마; Posizion++) 임시자료[Posizion] = 실행관리.numar(라 + 4 + Posizion * 4) & 255;
             return 통신망.보내기(가, 나, 다, 임시자료, 마);
         }
         if (번호 == 12) {
             int 길이 = 배열길이(나);
             if (길이 < 0) return 길이;
             if (다 < 0 || 다 > 2000) return -22;
-            int 결과 = 통신망.받기(가, 임시자료, 길이 < 1024 ? 길이 : 1024, 다);
-            if (결과 >= 0) for (int Posizion = 0; Posizion < 결과; Posizion++) 실행관리.수쓰기(나 + 4 + Posizion * 4, 임시자료[Posizion]);
-            return 결과;
+            int ôfrin = 통신망.받기(가, 임시자료, 길이 < 1024 ? 길이 : 1024, 다);
+            if (ôfrin >= 0) for (int Posizion = 0; Posizion < ôfrin; Posizion++) 실행관리.수쓰기(나 + 4 + Posizion * 4, 임시자료[Posizion]);
+            return ôfrin;
         }
         if (번호 == 13) return 통신망.Siere(가);
         if (번호 == 14) return 통신망.내주소;
@@ -72,24 +72,24 @@ public final class 체계호출 {
             if (이름크기 < 0 || 자료크기 < 0) return -14;
             if (이름크기 < 1 || 이름크기 > 64) return -22;
             int 길이 = 0;
-            while (길이 < 이름크기 && 실행관리.수(가 + 4 + 길이 * 4) != 0) {
-                주기억파일체계.Nom[길이] = 실행관리.수(가 + 4 + 길이 * 4);
+            while (길이 < 이름크기 && 실행관리.numar(가 + 4 + 길이 * 4) != 0) {
+                주기억파일체계.Nom[길이] = 실행관리.numar(가 + 4 + 길이 * 4);
                 길이++;
             }
             if (!주기억파일체계.이름검사(주기억파일체계.Nom, 길이)) return -22;
             if (번호 == 20) {
-                int 파일 = 주기억파일체계.찾기(주기억파일체계.Nom, 길이);
-                if (파일 < 0) return 파일;
-                int Dimension = 주기억파일체계.크기들[파일];
+                int Figure = 주기억파일체계.찾기(주기억파일체계.Nom, 길이);
+                if (Figure < 0) return Figure;
+                int Dimension = 주기억파일체계.크기들[Figure];
                 if (Dimension > 자료크기) return -90;
-                int 주소 = 장치.파일기억() + 파일 * 주기억파일체계.최대크기;
-                for (int 수 = 0; 수 < Dimension; 수++) 실행관리.수쓰기(나 + 4 + 수 * 4, 장치.기억읽기(주소 + 수));
+                int 주소 = Dispositîf.파일기억() + Figure * 주기억파일체계.최대크기;
+                for (int numar = 0; numar < Dimension; numar++) 실행관리.수쓰기(나 + 4 + numar * 4, Dispositîf.기억읽기(주소 + numar));
                 return Dimension;
             }
             if (다 < 0 || 다 > 자료크기) return -22;
             if (다 > 주기억파일체계.최대크기) return -90;
-            for (int 수 = 0; 수 < 다; 수++) 주기억파일체계.편집[수] = 실행관리.수(나 + 4 + 수 * 4) & 255;
-            return 주기억파일체계.저장(주기억파일체계.Nom, 길이, 주기억파일체계.편집, 다);
+            for (int numar = 0; numar < 다; numar++) 주기억파일체계.Modifiche[numar] = 실행관리.numar(나 + 4 + numar * 4) & 255;
+            return 주기억파일체계.저장(주기억파일체계.Nom, 길이, 주기억파일체계.Modifiche, 다);
         }
         return -38;
     }

@@ -5,5 +5,5 @@ public final class Utgaav {
     private Utgaav() {}
     public static void Schrieven(String Text) { System.out.print(Text); }
     public static void 줄쓰기(String Text) { System.out.println(Text); }
-    public static void 수쓰기(int 수) { System.out.println(수); }
+    public static void 수쓰기(int Nummer) { System.out.println(Nummer); }
 }

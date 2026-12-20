@@ -15,7 +15,7 @@ from নিষ্পাদন_আদেশ import 기준, কমান্ড
 def সঞ্চালন():
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('--sdk', type=Path, default=기준.parent / 'rpi4/build/rootfs')
-    인수 = 해석기.parse_args()
+    তৰ্কসমূহ = 해석기.parse_args()
     নিৰ্গম = 기준 / 'build/verification/cosl-relink'
     নিৰ্গম.mkdir(parents=True, exist_ok=True)
     ৰিপ_ৰ্ট_মান = {'passed': False, 'physical_board_tested': False, 'checks': [],
@@ -41,7 +41,7 @@ def সঞ্চালন():
             অৱস্থান = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
             assert মূল_পাঠ.count(অৱস্থান) == 1
             번역기.write_text(মূল_পাঠ.replace(অৱস্থান, অৱস্থান + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
-            재연결('modified-tinycc.log', ['--tinycc', '--sdk', str(인수.sdk.resolve()),
+            재연결('modified-tinycc.log', ['--tinycc', '--sdk', str(তৰ্কসমূহ.sdk.resolve()),
                                          '--libassh-archive', 'build/relinked/libassh.a'])
             ছবি_মান = উৎস / 'build/relinked/kernel8.img'
             ৰিপ_ৰ্ট_মান['modified_kernel_sha256'] = hashlib.sha256(ছবি_মান.read_bytes()).hexdigest()

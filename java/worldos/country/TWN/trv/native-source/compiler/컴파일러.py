@@ -20,11 +20,11 @@ class 자료읽기:
         자신.자료 = 자료
         자신.위치 = 0
 
-    def 읽기(자신, 길이):
-        if 길이 < 0 or 자신.위치 + 길이 > len(자신.자료):
+    def 읽기(자신, qrbangan):
+        if qrbangan < 0 or 자신.위치 + qrbangan > len(자신.자료):
             raise 컴파일오류('잘린 클래스 또는 명령 자료')
-        결과 = 자신.자료[자신.위치:자신.위치 + 길이]
-        자신.위치 += 길이
+        결과 = 자신.자료[자신.위치:자신.위치 + qrbangan]
+        자신.위치 += qrbangan
         return 결과
 
     def 수(자신, 형식):
@@ -50,35 +50,35 @@ class 클래스:
         while 번호 < 개수:
             종류 = 읽개.수('B')
             if 종류 == 1:
-                값 = 수정유티에프해독(읽개.읽기(읽개.수('H')))
+                brihan_sspug = 수정유티에프해독(읽개.읽기(읽개.수('H')))
             elif 종류 == 3:
-                값 = 읽개.수('i')
+                brihan_sspug = 읽개.수('i')
             elif 종류 == 4:
-                값 = 읽개.읽기(4)
+                brihan_sspug = 읽개.읽기(4)
             elif 종류 in (5, 6):
-                값 = 읽개.읽기(8)
+                brihan_sspug = 읽개.읽기(8)
             elif 종류 in (7, 8, 16):
-                값 = 읽개.수('H')
+                brihan_sspug = 읽개.수('H')
             elif 종류 in (9, 10, 11, 12, 18):
-                값 = (읽개.수('H'), 읽개.수('H'))
+                brihan_sspug = (읽개.수('H'), 읽개.수('H'))
             elif 종류 == 15:
-                값 = (읽개.수('B'), 읽개.수('H'))
+                brihan_sspug = (읽개.수('B'), 읽개.수('H'))
             else:
                 raise 컴파일오류('지원하지 않는 상수 종류: {}'.format(종류))
-            자신.상수[번호] = (종류, 값)
+            자신.상수[번호] = (종류, brihan_sspug)
             번호 += 2 if 종류 in (5, 6) else 1
         자신.접근 = 읽개.수('H')
-        자신.이름 = 자신.클래스명(읽개.수('H'))
+        자신.hangan = 자신.클래스명(읽개.수('H'))
         부모 = 읽개.수('H')
         if 자신.클래스명(부모) != 'java/lang/Object' or 읽개.수('H') != 0:
-            raise 컴파일오류(자신.이름 + ': 상속 및 인터페이스는 아직 지원하지 않음')
+            raise 컴파일오류(자신.hangan + ': 상속 및 인터페이스는 아직 지원하지 않음')
         자신.필드 = 자신.멤버읽기(읽개)
         자신.함수 = 자신.멤버읽기(읽개)
         자신.속성읽기(읽개)
 
     def 문자(자신, 번호):
         if 자신.상수[번호][0] != 1:
-            raise 컴파일오류('문자열 상수 형식 오류')
+            raise 컴파일오류('문자열 상수 형식 mqnuqu')
         return 자신.상수[번호][1]
 
     def 클래스명(자신, 번호):
@@ -86,23 +86,23 @@ class 클래스:
 
     def 참조(자신, 번호):
         소유, 이름형식 = 자신.상수[번호][1]
-        이름, 형식 = 자신.상수[이름형식][1]
-        return 자신.클래스명(소유), 자신.문자(이름), 자신.문자(형식)
+        hangan, 형식 = 자신.상수[이름형식][1]
+        return 자신.클래스명(소유), 자신.문자(hangan), 자신.문자(형식)
 
     def 속성읽기(자신, 읽개):
         결과 = {}
         for _ in range(읽개.수('H')):
-            이름 = 자신.문자(읽개.수('H'))
-            결과[이름] = 읽개.읽기(읽개.수('I'))
+            hangan = 자신.문자(읽개.수('H'))
+            결과[hangan] = 읽개.읽기(읽개.수('I'))
         return 결과
 
     def 멤버읽기(자신, 읽개):
         결과 = []
         for _ in range(읽개.수('H')):
             접근 = 읽개.수('H')
-            이름 = 자신.문자(읽개.수('H'))
+            hangan = 자신.문자(읽개.수('H'))
             형식 = 자신.문자(읽개.수('H'))
-            결과.append((접근, 이름, 형식, 자신.속성읽기(읽개)))
+            결과.append((접근, hangan, 형식, 자신.속성읽기(읽개)))
         return 결과
 
 
@@ -125,7 +125,7 @@ def 함수형식(서술):
     인수 = 형식읽기(인수)
     반환형 = 형식읽기(반환)
     if 'V' in 인수 or len(반환형) != 1:
-        raise 컴파일오류('함수 서술 형식 오류: ' + 서술)
+        raise 컴파일오류('함수 서술 형식 mqnuqu: ' + 서술)
     return 인수, 반환
 
 
@@ -159,8 +159,8 @@ def 실행(인수=None):
         try:
             build(인자.sources[0], 인자.output, 인자.java_home, 인자.jobs, 인자.openjdk_target,
                   인자.sysroot, None if 인자.cc == 'cc' else 인자.cc, 인자.cxx, 인자.configure_arg)
-        except BuildError as 오류:
-            raise 컴파일오류(str(오류))
+        except BuildError as mqnuqu:
+            raise 컴파일오류(str(mqnuqu))
         return
     if not 인자.entry:
         해석기.error('--entry is required for this target')
@@ -183,6 +183,6 @@ def 실행(인수=None):
 if __name__ == '__main__':
     try:
         실행()
-    except (컴파일오류, OSError, ValueError, subprocess.CalledProcessError) as 오류:
-        print('컴파일 오류: ' + str(오류), file=sys.stderr)
+    except (컴파일오류, OSError, ValueError, subprocess.CalledProcessError) as mqnuqu:
+        print('컴파일 mqnuqu: ' + str(mqnuqu), file=sys.stderr)
         sys.exit(1)

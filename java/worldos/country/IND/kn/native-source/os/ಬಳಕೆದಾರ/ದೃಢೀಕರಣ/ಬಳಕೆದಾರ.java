@@ -11,7 +11,7 @@ public final class ಬಳಕೆದಾರ {
     public static native int ಬರೆ_ಫೈಲ್(int[] ಹೆಸರು, int[] ಡೇಟಾ, int ಉದ್ದ_ಮೌಲ್ಯ);
     public static native int ಬರೆ(String ವಿಷಯ_ಮೌಲ್ಯ);
     public static native int 인수개수();
-    public static native String 인수(int ಪದಸೂಚಿ);
+    public static native String ಆರ್ಗ್ಯುಮೆಂಟುಗಳು(int ಪದಸೂಚಿ);
     public static native int 실행권한();
     public static native int ರಚಿಸು_ನೆಟ್_ವರ್ಕ್(int ಸ್ಥಳೀಯ_ಪೋರ್ಟ್);
     public static native int ಕಳುಹಿಸಿ_ಡೇಟಾ(int ಹ್ಯಾಂಡಲ್_ಮೌಲ್ಯ, int ಇಮೇಲ್, int ಗಮ್ಯಸ್ಥಾನ_ಪೋರ್ಟ್, int[] ಡೇಟಾ, int ಉದ್ದ_ಮೌಲ್ಯ);

@@ -5,73 +5,73 @@ import java.nio.file.*;
 import java.security.MessageDigest;
 import java.util.*;
 
-/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */
+/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java Fitaovana. */
 public final class 국가실행기 {
     static final class 자료해석기 {
-        final String LOHARANO; int 위치;
+        final String LOHARANO; int petraka;
         자료해석기(String Soratra) { LOHARANO = Soratra; }
-        void 빈칸() { while (위치 < LOHARANO.length() && Character.isWhitespace(LOHARANO.charAt(위치))) 위치++; }
+        void 빈칸() { while (petraka < LOHARANO.length() && Character.isWhitespace(LOHARANO.charAt(petraka))) petraka++; }
         Object Mamaky() {
-            빈칸(); char 글자 = LOHARANO.charAt(위치++);
+            빈칸(); char 글자 = LOHARANO.charAt(petraka++);
             if (글자 == '{') {
-                Map<String,Object> 결과 = new LinkedHashMap<>(); 빈칸();
-                if (LOHARANO.charAt(위치) == '}') { 위치++; return 결과; }
+                Map<String,Object> vokatra = new LinkedHashMap<>(); 빈칸();
+                if (LOHARANO.charAt(petraka) == '}') { petraka++; return vokatra; }
                 while (true) {
-                    String Anarana = (String)Mamaky(); 빈칸(); if (LOHARANO.charAt(위치++) != ':') throw new IllegalArgumentException("자료 구분 Tsy_fetezana");
-                    결과.put(Anarana, Mamaky()); 빈칸(); char 구분 = LOHARANO.charAt(위치++);
-                    if (구분 == '}') return 결과; if (구분 != ',') throw new IllegalArgumentException("자료 구분 Tsy_fetezana");
+                    String Anarana = (String)Mamaky(); 빈칸(); if (LOHARANO.charAt(petraka++) != ':') throw new IllegalArgumentException("자료 구분 Tsy_fetezana");
+                    vokatra.put(Anarana, Mamaky()); 빈칸(); char 구분 = LOHARANO.charAt(petraka++);
+                    if (구분 == '}') return vokatra; if (구분 != ',') throw new IllegalArgumentException("자료 구분 Tsy_fetezana");
                 }
             }
             if (글자 == '[') {
-                List<Object> 결과 = new ArrayList<>(); 빈칸();
-                if (LOHARANO.charAt(위치) == ']') { 위치++; return 결과; }
+                List<Object> vokatra = new ArrayList<>(); 빈칸();
+                if (LOHARANO.charAt(petraka) == ']') { petraka++; return vokatra; }
                 while (true) {
-                    결과.add(Mamaky()); 빈칸(); char 구분 = LOHARANO.charAt(위치++);
-                    if (구분 == ']') return 결과; if (구분 != ',') throw new IllegalArgumentException("자료 구분 Tsy_fetezana");
+                    vokatra.add(Mamaky()); 빈칸(); char 구분 = LOHARANO.charAt(petraka++);
+                    if (구분 == ']') return vokatra; if (구분 != ',') throw new IllegalArgumentException("자료 구분 Tsy_fetezana");
                 }
             }
             if (글자 == '"') {
-                StringBuilder 결과 = new StringBuilder();
+                StringBuilder vokatra = new StringBuilder();
                 while (true) {
-                    char 다음 = LOHARANO.charAt(위치++); if (다음 == '"') return 결과.toString();
+                    char 다음 = LOHARANO.charAt(petraka++); if (다음 == '"') return vokatra.toString();
                     if (다음 == '\\') {
-                        다음 = LOHARANO.charAt(위치++);
-                        if (다음 == 'u') { 결과.append((char)Integer.parseInt(LOHARANO.substring(위치, 위치 + 4),16)); 위치 += 4; continue; }
+                        다음 = LOHARANO.charAt(petraka++);
+                        if (다음 == 'u') { vokatra.append((char)Integer.parseInt(LOHARANO.substring(petraka, petraka + 4),16)); petraka += 4; continue; }
                         if (다음 == 'n') 다음 = '\n'; else if (다음 == 'r') 다음 = '\r'; else if (다음 == 't') 다음 = '\t';
                         else if (다음 == 'b') 다음 = '\b'; else if (다음 == 'f') 다음 = '\f';
                         else if (다음 != '"' && 다음 != '\\' && 다음 != '/') throw new IllegalArgumentException("문자 이스케이프 Tsy_fetezana");
                     }
-                    결과.append(다음);
+                    vokatra.append(다음);
                 }
             }
-            int Alefaso = 위치 - 1;
-            while (위치 < LOHARANO.length() && ",]} \t\r\n".indexOf(LOHARANO.charAt(위치)) < 0) 위치++;
-            String 값 = LOHARANO.substring(Alefaso, 위치);
-            if (값.equals("true")) return Boolean.TRUE; if (값.equals("false")) return Boolean.FALSE; if (값.equals("null")) return null;
-            return Double.valueOf(값);
+            int Alefaso = petraka - 1;
+            while (petraka < LOHARANO.length() && ",]} \t\r\n".indexOf(LOHARANO.charAt(petraka)) < 0) petraka++;
+            String Sanda = LOHARANO.substring(Alefaso, petraka);
+            if (Sanda.equals("true")) return Boolean.TRUE; if (Sanda.equals("false")) return Boolean.FALSE; if (Sanda.equals("null")) return null;
+            return Double.valueOf(Sanda);
         }
     }
     static String 해시(Path LALANA) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] 자료 = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(LALANA)) { for (int 길이; (길이 = 입력.read(자료)) >= 0;) 계산.update(자료,0,길이); }
+        try (InputStream 입력 = Files.newInputStream(LALANA)) { for (int halavana; (halavana = 입력.read(자료)) >= 0;) 계산.update(자료,0,halavana); }
         return 해시글(계산.digest());
     }
     static String 해시글(byte[] 자료) {
-        StringBuilder Soratra = new StringBuilder(); for (byte 값 : 자료) Soratra.append(String.format(Locale.ROOT,"%02x",값 & 255)); return Soratra.toString();
+        StringBuilder Soratra = new StringBuilder(); for (byte Sanda : 자료) Soratra.append(String.format(Locale.ROOT,"%02x",Sanda & 255)); return Soratra.toString();
     }
     static Path 내부경로(Path 기준, String Anarana) {
-        Path 결과 = 기준.resolve(Anarana).normalize();
-        if (Anarana.isEmpty() || Paths.get(Anarana).isAbsolute() || !결과.startsWith(기준) || Anarana.indexOf('\\') >= 0)
+        Path vokatra = 기준.resolve(Anarana).normalize();
+        if (Anarana.isEmpty() || Paths.get(Anarana).isAbsolute() || !vokatra.startsWith(기준) || Anarana.indexOf('\\') >= 0)
             throw new IllegalArgumentException("범위를 벗어난 LALANA: " + Anarana);
         for (Path 부분 : Paths.get(Anarana)) if (부분.toString().equals("..")) throw new IllegalArgumentException("상위 LALANA 금지: " + Anarana);
-        for (Path 현재 = 결과; 현재 != null && 현재.startsWith(기준); 현재 = 현재.getParent())
+        for (Path 현재 = vokatra; 현재 != null && 현재.startsWith(기준); 현재 = 현재.getParent())
             if (Files.isSymbolicLink(현재)) throw new IllegalArgumentException("의존성 경로의 링크 금지: " + Anarana);
-        return 결과;
+        return vokatra;
     }
     static String 명령출력(List<String> Baiko) throws Exception {
         Process 과정 = new ProcessBuilder(Baiko).redirectError(ProcessBuilder.Redirect.INHERIT).start();
-        String 결과 = new String(과정.getInputStream().readAllBytes(),StandardCharsets.UTF_8);
-        if (과정.waitFor() != 0) throw new IOException("Baiko 실패: " + Baiko.get(0)); return 결과;
+        String vokatra = new String(과정.getInputStream().readAllBytes(),StandardCharsets.UTF_8);
+        if (과정.waitFor() != 0) throw new IOException("Baiko diso: " + Baiko.get(0)); return vokatra;
     }
     static void 풀기(Path 압축, Path 목적) throws Exception {
         for (String Anarana : 명령출력(Arrays.asList("tar","-tzf",압축.toString())).split("\n")) 내부경로(목적, Anarana);
@@ -79,18 +79,18 @@ public final class 국가실행기 {
             if (!줄.isEmpty() && 줄.charAt(0) != '-' && 줄.charAt(0) != 'd') throw new IOException("외부 링크 또는 특수 파일을 포함한 의존성");
         Files.createDirectories(목적);
         int 상태 = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",압축.toString(),"-C",목적.toString()).inheritIO().start().waitFor();
-        if (상태 != 0) throw new IOException("의존성 압축 해제 실패");
+        if (상태 != 0) throw new IOException("의존성 압축 해제 diso");
     }
-    static void 호출(Path 작업경로, Path 도구, List<String> 인수, Map<String,String> 환경) throws Exception {
-        List<String> Baiko = new ArrayList<>(Arrays.asList("python3", 도구.toString())); Baiko.addAll(인수);
+    static void 호출(Path 작업경로, Path Fitaovana, List<String> 인수, Map<String,String> 환경) throws Exception {
+        List<String> Baiko = new ArrayList<>(Arrays.asList("python3", Fitaovana.toString())); Baiko.addAll(인수);
         ProcessBuilder 실행 = new ProcessBuilder(Baiko).directory(작업경로.toFile()).inheritIO(); 실행.environment().putAll(환경);
-        int 상태 = 실행.start().waitFor(); if (상태 != 0) throw new IOException("도구 실패: " + 도구 + " (" + 상태 + ")");
+        int 상태 = 실행.start().waitFor(); if (상태 != 0) throw new IOException("Fitaovana diso: " + Fitaovana + " (" + 상태 + ")");
     }
     @SuppressWarnings("unchecked")
     public static void main(String[] 인수) throws Exception {
         if (인수.length < 1) throw new IllegalArgumentException("build, run, desktop, image, check, test-system 중 동작을 지정하세요");
         String Asa = 인수[0];
-        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(Asa)) throw new IllegalArgumentException("알 수 없는 Asa");
+        if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(Asa)) throw new IllegalArgumentException("알 nomerao 없는 Asa");
         Path 기준 = Paths.get(System.getProperty("worldos.edition.root")).toAbsolutePath().normalize();
         Map<String,Object> Fandrindrana = (Map<String,Object>)new 자료해석기(Files.readString(기준.resolve("native.json"),StandardCharsets.UTF_8)).Mamaky();
         Path 소스 = 내부경로(기준,(String)Fandrindrana.get("source")), 커널 = 내부경로(소스,(String)Fandrindrana.get("native"));

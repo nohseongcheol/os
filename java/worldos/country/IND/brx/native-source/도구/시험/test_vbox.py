@@ -30,7 +30,7 @@ class 가짜상자:
             return 'build complete\n'
         동작 = 인수[1]
         if 동작 == 'list':
-            return '\n'.join('"{}" {{{}}}'.format(값['name'], 번호) for 번호, 값 in self.가상기계들.items())
+            return '\n'.join('"{}" {{{}}}'.format(बेसेन['name'], 번호) for 번호, बेसेन in self.가상기계들.items())
         if 동작 == 'createvm':
             번호, मुं = 인수[인수.index('--uuid') + 1], 인수[인수.index('--name') + 1]
             self.가상기계들[번호] = {'UUID': 번호, 'name': मुं, 'VMState': 'poweroff',
@@ -38,7 +38,7 @@ class 가짜상자:
             return ''
         기계 = self.가상기계들[인수[2]]
         if 동작 == 'showvminfo':
-            return '\n'.join('{}={}'.format(json.dumps(मुं), json.dumps(값)) for मुं, 값 in 기계.items() if मुं != 'owner')
+            return '\n'.join('{}={}'.format(json.dumps(मुं), json.dumps(बेसेन)) for मुं, बेसेन in 기계.items() if मुं != 'owner')
         if 동작 == 'getextradata': return 'Value: ' + 기계['owner'] if 기계['owner'] else 'No value set!'
         if 동작 == 'setextradata': 기계['owner'] = 인수[4]
         elif 동작 == 'storagectl': 기계['storagecontrollername0'] = 'JKOROS IDE'
@@ -61,17 +61,17 @@ class 실행시험(unittest.TestCase):
         self.실행 = 모듈.실행기(self.뿌리, 'jkoros operating system', 명령=self.상자)
 
     def 만들기(self):
-        결과 = self.실행.실행()
+        फिथाय = self.실행.실행()
         self.상자.명령들.clear()
-        return self.상자.가상기계들[결과['uuid']]
+        return self.상자.가상기계들[फिथाय['uuid']]
 
     def 변경없음(self):
         self.assertTrue(all(명령[0] == 'VBoxManage' and 명령[1] in ('list', 'showvminfo', 'getextradata') for 명령 in self.상자.명령들))
 
     def test_첫생성과광학부팅(self):
-        결과 = self.실행.실행()
-        self.assertEqual(결과['state'], 'running')
-        self.assertTrue(Path(결과['iso']).is_file())
+        फिथाय = self.실행.실행()
+        self.assertEqual(फिथाय['state'], 'running')
+        self.assertTrue(Path(फिथाय['iso']).is_file())
         self.assertTrue(any('--nic1' in 명령 and 'none' in 명령 for 명령 in self.상자.명령들))
         self.assertFalse(any('hdd' in 명령 or 'discardstate' in 명령 or 'createmedium' in 명령 for 명령 in self.상자.명령들))
 
@@ -160,9 +160,9 @@ class 실행시험(unittest.TestCase):
         with self.assertRaises(모듈.실행오류): self.실행.경로('media/kernel.iso')
 
     def test_VirtualBox52복합속성(self):
-        결과 = 모듈.속성('VMState="running"\nVideoMode="720,400,0"@0,0 1\n"IDE-0-0"="/a b.iso"')
-        self.assertEqual(결과['VMState'], 'running')
-        self.assertEqual(결과['IDE-0-0'], '/a b.iso')
+        फिथाय = 모듈.속성('VMState="running"\nVideoMode="720,400,0"@0,0 1\n"IDE-0-0"="/a b.iso"')
+        self.assertEqual(फिथाय['VMState'], 'running')
+        self.assertEqual(फिथाय['IDE-0-0'], '/a b.iso')
 
 
 if __name__ == '__main__': unittest.main()

@@ -46,7 +46,7 @@ class 수신흐름:
         imininingwane = bytearray()
         while len(imininingwane) < ubude_inani:
             if isistimu_yokusebenza.ticks_ms() - 자신.Sebenzisa > 90000:
-                raise ValueError("isigaxa 중계 phendula 시간 초과")
+                raise ValueError("isigaxa 중계 phendula inkathi 초과")
             if not 자신.남은자료:
                 try:
                     자신.남은자료 = isistimu_yokusebenza.tcp_read(자신.종단, 512)
@@ -90,7 +90,7 @@ def ehlisa(요청, 접속번호):
                     raise
                 isistimu_yokusebenza.sleep_ms(10)
                 if isistimu_yokusebenza.ticks_ms() - Sebenzisa > 10000:
-                    raise ValueError("isigaxa 요청 dlulisa_inani_630ba093 시간 초과")
+                    raise ValueError("isigaxa 요청 dlulisa_inani_630ba093 inkathi 초과")
         Stream_inani = 수신흐름(종단)
         머리 = Stream_inani.정확히읽기(8)
         if 머리[:4] != b"JKP1":

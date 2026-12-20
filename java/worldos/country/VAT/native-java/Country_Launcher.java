@@ -5,28 +5,28 @@ import java.nio.file.*;
 import java.security.MessageDigest;
 import java.util.*;
 
-/** 독립 국가판의 의존성 검사·복원·costruire·실행을 맡는 host Java strumenti. */
+/** 독립 국가판의 dipendenze Verifiche·복원·costruire·실행을 맡는 host Java strumenti. */
 public final class Country_Launcher {
     static final class dati_parser {
         final String codiceSorgente; int posizione;
         dati_parser(String testo) { codiceSorgente = testo; }
-        void 빈칸() { while (posizione < codiceSorgente.length() && Character.isWhitespace(codiceSorgente.charAt(posizione))) posizione++; }
+        void saltaSpaziBianchi() { while (posizione < codiceSorgente.length() && Character.isWhitespace(codiceSorgente.charAt(posizione))) posizione++; }
         Object Lettura() {
-            빈칸(); char carattere_VALORE = codiceSorgente.charAt(posizione++);
+            saltaSpaziBianchi(); char carattere_VALORE = codiceSorgente.charAt(posizione++);
             if (carattere_VALORE == '{') {
-                Map<String,Object> risultato = new LinkedHashMap<>(); 빈칸();
+                Map<String,Object> risultato = new LinkedHashMap<>(); saltaSpaziBianchi();
                 if (codiceSorgente.charAt(posizione) == '}') { posizione++; return risultato; }
                 while (true) {
-                    String Nome = (String)Lettura(); 빈칸(); if (codiceSorgente.charAt(posizione++) != ':') throw new IllegalArgumentException("dati delimitatore_VALORE errore");
-                    risultato.put(Nome, Lettura()); 빈칸(); char delimitatore_VALORE = codiceSorgente.charAt(posizione++);
+                    String Nome = (String)Lettura(); saltaSpaziBianchi(); if (codiceSorgente.charAt(posizione++) != ':') throw new IllegalArgumentException("dati delimitatore_VALORE errore");
+                    risultato.put(Nome, Lettura()); saltaSpaziBianchi(); char delimitatore_VALORE = codiceSorgente.charAt(posizione++);
                     if (delimitatore_VALORE == '}') return risultato; if (delimitatore_VALORE != ',') throw new IllegalArgumentException("dati delimitatore_VALORE errore");
                 }
             }
             if (carattere_VALORE == '[') {
-                List<Object> risultato = new ArrayList<>(); 빈칸();
+                List<Object> risultato = new ArrayList<>(); saltaSpaziBianchi();
                 if (codiceSorgente.charAt(posizione) == ']') { posizione++; return risultato; }
                 while (true) {
-                    risultato.add(Lettura()); 빈칸(); char delimitatore_VALORE = codiceSorgente.charAt(posizione++);
+                    risultato.add(Lettura()); saltaSpaziBianchi(); char delimitatore_VALORE = codiceSorgente.charAt(posizione++);
                     if (delimitatore_VALORE == ']') return risultato; if (delimitatore_VALORE != ',') throw new IllegalArgumentException("dati delimitatore_VALORE errore");
                 }
             }
@@ -39,7 +39,7 @@ public final class Country_Launcher {
                         if (Avanti_articolo == 'u') { risultato.append((char)Integer.parseInt(codiceSorgente.substring(posizione, posizione + 4),16)); posizione += 4; continue; }
                         if (Avanti_articolo == 'n') Avanti_articolo = '\n'; else if (Avanti_articolo == 'r') Avanti_articolo = '\r'; else if (Avanti_articolo == 't') Avanti_articolo = '\t';
                         else if (Avanti_articolo == 'b') Avanti_articolo = '\b'; else if (Avanti_articolo == 'f') Avanti_articolo = '\f';
-                        else if (Avanti_articolo != '"' && Avanti_articolo != '\\' && Avanti_articolo != '/') throw new IllegalArgumentException("문자 이스케이프 errore");
+                        else if (Avanti_articolo != '"' && Avanti_articolo != '\\' && Avanti_articolo != '/') throw new IllegalArgumentException("Caratteri 이스케이프 errore");
                     }
                     risultato.append(Avanti_articolo);
                 }
@@ -52,9 +52,9 @@ public final class Country_Launcher {
         }
     }
     static String hash_File(Path percorso) throws Exception {
-        MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] dati = new byte[1024 * 1024];
-        try (InputStream input_VALORE = Files.newInputStream(percorso)) { for (int durata_VALORE; (durata_VALORE = input_VALORE.read(dati)) >= 0;) 계산.update(dati,0,durata_VALORE); }
-        return hash_SMS(계산.digest());
+        MessageDigest calcolatoreDiImpronta = MessageDigest.getInstance("SHA-256"); byte[] dati = new byte[1024 * 1024];
+        try (InputStream input_VALORE = Files.newInputStream(percorso)) { for (int durata_VALORE; (durata_VALORE = input_VALORE.read(dati)) >= 0;) calcolatoreDiImpronta.update(dati,0,durata_VALORE); }
+        return hash_SMS(calcolatoreDiImpronta.digest());
     }
     static String hash_SMS(byte[] dati) {
         StringBuilder testo = new StringBuilder(); for (byte VALORE : dati) testo.append(String.format(Locale.ROOT,"%02x",VALORE & 255)); return testo.toString();
@@ -63,9 +63,9 @@ public final class Country_Launcher {
         Path risultato = azione_radice.resolve(Nome).normalize();
         if (Nome.isEmpty() || Paths.get(Nome).isAbsolute() || !risultato.startsWith(azione_radice) || Nome.indexOf('\\') >= 0)
             throw new IllegalArgumentException("범위를 벗어난 percorso: " + Nome);
-        for (Path 부분 : Paths.get(Nome)) if (부분.toString().equals("..")) throw new IllegalArgumentException("상위 percorso 금지: " + Nome);
+        for (Path componenteDelPercorso : Paths.get(Nome)) if (componenteDelPercorso.toString().equals("..")) throw new IllegalArgumentException("상위 percorso valoreVietato: " + Nome);
         for (Path Regolari_articolo = risultato; Regolari_articolo != null && Regolari_articolo.startsWith(azione_radice); Regolari_articolo = Regolari_articolo.getParent())
-            if (Files.isSymbolicLink(Regolari_articolo)) throw new IllegalArgumentException("의존성 경로의 링크 금지: " + Nome);
+            if (Files.isSymbolicLink(Regolari_articolo)) throw new IllegalArgumentException("dipendenze 경로의 링크 valoreVietato: " + Nome);
         return risultato;
     }
     static String comando_output(List<String> comando) throws Exception {
@@ -76,14 +76,14 @@ public final class Country_Launcher {
     static void estrarre(Path Archivio_VALORE, Path meta_VALORE) throws Exception {
         for (String Nome : comando_output(Arrays.asList("tar","-tzf",Archivio_VALORE.toString())).split("\n")) interno_percorso(meta_VALORE, Nome);
         for (String riga_di_ingresso : comando_output(Arrays.asList("tar","-tvzf",Archivio_VALORE.toString())).split("\n"))
-            if (!riga_di_ingresso.isEmpty() && riga_di_ingresso.charAt(0) != '-' && riga_di_ingresso.charAt(0) != 'd') throw new IOException("esterno_VALORE 링크 또는 특수 파일을 포함한 의존성");
+            if (!riga_di_ingresso.isEmpty() && riga_di_ingresso.charAt(0) != '-' && riga_di_ingresso.charAt(0) != 'd') throw new IOException("esterno_VALORE 링크 또는 valoreSpeciale 파일을 포함한 dipendenze");
         Files.createDirectories(meta_VALORE);
         int Stato_VALORE = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",Archivio_VALORE.toString(),"-C",meta_VALORE.toString()).inheritIO().start().waitFor();
-        if (Stato_VALORE != 0) throw new IOException("의존성 Archivio_VALORE release_Memoria errore_VALORE");
+        if (Stato_VALORE != 0) throw new IOException("dipendenze Archivio_VALORE release_Memoria errore_VALORE");
     }
-    static void 호출(Path 작업경로, Path strumenti, List<String> argomenti, Map<String,String> ambiente) throws Exception {
+    static void eseguiStrumento(Path directoryDiLavoro, Path strumenti, List<String> argomenti, Map<String,String> ambiente) throws Exception {
         List<String> comando = new ArrayList<>(Arrays.asList("python3", strumenti.toString())); comando.addAll(argomenti);
-        ProcessBuilder Esegui_comando = new ProcessBuilder(comando).directory(작업경로.toFile()).inheritIO(); Esegui_comando.environment().putAll(ambiente);
+        ProcessBuilder Esegui_comando = new ProcessBuilder(comando).directory(directoryDiLavoro.toFile()).inheritIO(); Esegui_comando.environment().putAll(ambiente);
         int Stato_VALORE = Esegui_comando.start().waitFor(); if (Stato_VALORE != 0) throw new IOException("strumenti errore_VALORE: " + strumenti + " (" + Stato_VALORE + ")");
     }
     @SuppressWarnings("unchecked")
@@ -94,16 +94,16 @@ public final class Country_Launcher {
         Path azione_radice = Paths.get(System.getProperty("worldos.edition.root")).toAbsolutePath().normalize();
         Map<String,Object> Impostazioni = (Map<String,Object>)new dati_parser(Files.readString(azione_radice.resolve("native.json"),StandardCharsets.UTF_8)).Lettura();
         Path fonte_albero = interno_percorso(azione_radice,(String)Impostazioni.get("source")), kernel_VALORE = interno_percorso(fonte_albero,(String)Impostazioni.get("native"));
-        List<String> 소유파일들 = (List<String>)(List<?>)Impostazioni.get("owned_files");
-        for (String Nome : 소유파일들) if (!Files.isRegularFile(interno_percorso(fonte_albero,Nome))) throw new IOException("fonte_albero 없음: " + Nome);
-        if (Azione.equals("check")) { System.out.println(Impostazioni.get("country") + " " + Impostazioni.get("language") + " 독립 fonte_albero verificare 완료"); return; }
+        List<String> fileDellEdizione = (List<String>)(List<?>)Impostazioni.get("owned_files");
+        for (String Nome : fileDellEdizione) if (!Files.isRegularFile(interno_percorso(fonte_albero,Nome))) throw new IOException("fonte_albero 없음: " + Nome);
+        if (Azione.equals("check")) { System.out.println(Impostazioni.get("country") + " " + Impostazioni.get("language") + " 독립 fonte_albero verificare èCompletato"); return; }
         String risorsa_percorso_relativo = (String)Impostazioni.getOrDefault("resource_root", ".");
-        if (!risorsa_percorso_relativo.equals(".") && !risorsa_percorso_relativo.equals("..")) throw new IllegalArgumentException("의존성 azione_radice percorso errore");
+        if (!risorsa_percorso_relativo.equals(".") && !risorsa_percorso_relativo.equals("..")) throw new IllegalArgumentException("dipendenze azione_radice percorso errore");
         Path risorsa_VALORE = azione_radice.resolve(risorsa_percorso_relativo).normalize(); Path Archivio_VALORE = risorsa_VALORE.resolve("native-vendor.tar.gz");
-        String 기대해시 = (String)Impostazioni.get("vendor_sha256");
-        if (!hash_File(Archivio_VALORE).equals(기대해시)) throw new IOException("의존성 SHA-256 불일치");
+        String improntaAttesa = (String)Impostazioni.get("vendor_sha256");
+        if (!hash_File(Archivio_VALORE).equals(improntaAttesa)) throw new IOException("dipendenze SHA-256 불일치");
         Path marcatore_VALORE = fonte_albero.resolve(".vendor-sha256");
-        if (!Files.isRegularFile(marcatore_VALORE) || !Files.readString(marcatore_VALORE).trim().equals(기대해시)) { estrarre(Archivio_VALORE, fonte_albero); Files.writeString(marcatore_VALORE,기대해시 + "\n"); }
+        if (!Files.isRegularFile(marcatore_VALORE) || !Files.readString(marcatore_VALORE).trim().equals(improntaAttesa)) { estrarre(Archivio_VALORE, fonte_albero); Files.writeString(marcatore_VALORE,improntaAttesa + "\n"); }
         Map<String,String> ambiente = new HashMap<>(System.getenv());
         Path ipConfig = null;
         if (ambiente.containsKey("IP_CONFIG")) ipConfig = Paths.get(ambiente.get("IP_CONFIG")).toAbsolutePath().normalize();
@@ -122,22 +122,22 @@ public final class Country_Launcher {
             }
             ambiente.put("QEMU_AARCH64",app_Launcher.toString());
         }
-        MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
-        for (String Nome : 소유파일들) { 계산.update(Nome.getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(interno_percorso(fonte_albero,Nome))); }
-        계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
-        String fonte_hash = hash_SMS(계산.digest()); Path BLD_marcatore = kernel_VALORE.resolve("build/worldos-source.sha256");
+        MessageDigest calcolatoreDiImpronta = MessageDigest.getInstance("SHA-256"); Collections.sort(fileDellEdizione);
+        for (String Nome : fileDellEdizione) { calcolatoreDiImpronta.update(Nome.getBytes(StandardCharsets.UTF_8)); calcolatoreDiImpronta.update(Files.readAllBytes(interno_percorso(fonte_albero,Nome))); }
+        calcolatoreDiImpronta.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); calcolatoreDiImpronta.update(Files.readAllBytes(ipConfig));
+        String fonte_hash = hash_SMS(calcolatoreDiImpronta.digest()); Path BLD_marcatore = kernel_VALORE.resolve("build/worldos-source.sha256");
         if (Azione.equals("build") || !Files.isRegularFile(BLD_marcatore) || !Files.readString(BLD_marcatore).trim().equals(fonte_hash)) {
-            호출(kernel_VALORE,interno_percorso(kernel_VALORE,(String)Impostazioni.get("builder")),Collections.emptyList(),ambiente);
+            eseguiStrumento(kernel_VALORE,interno_percorso(kernel_VALORE,(String)Impostazioni.get("builder")),Collections.emptyList(),ambiente);
             Files.writeString(BLD_marcatore,fonte_hash + "\n");
         }
-        List<String> 추가인수 = new ArrayList<>(Arrays.asList(argomenti).subList(1,argomenti.length));
+        List<String> argomentiAggiuntivi = new ArrayList<>(Arrays.asList(argomenti).subList(1,argomenti.length));
         if (Azione.equals("run") || Azione.equals("desktop")) {
-            if (Azione.equals("desktop")) 추가인수.add(0,"--desktop");
-            호출(kernel_VALORE,interno_percorso(kernel_VALORE,(String)Impostazioni.get("runner")),추가인수,ambiente);
-        } else if (Azione.equals("image")) 호출(kernel_VALORE,interno_percorso(kernel_VALORE,(String)Impostazioni.get("image_builder")),추가인수,ambiente);
+            if (Azione.equals("desktop")) argomentiAggiuntivi.add(0,"--desktop");
+            eseguiStrumento(kernel_VALORE,interno_percorso(kernel_VALORE,(String)Impostazioni.get("runner")),argomentiAggiuntivi,ambiente);
+        } else if (Azione.equals("image")) eseguiStrumento(kernel_VALORE,interno_percorso(kernel_VALORE,(String)Impostazioni.get("image_builder")),argomentiAggiuntivi,ambiente);
         else if (Azione.equals("test-system")) {
-            추가인수.add(0,azione_radice.toString()); 추가인수.add(0,"--edition");
-            호출(kernel_VALORE,interno_percorso(kernel_VALORE,(String)Impostazioni.get("system_tester")),추가인수,ambiente);
+            argomentiAggiuntivi.add(0,azione_radice.toString()); argomentiAggiuntivi.add(0,"--edition");
+            eseguiStrumento(kernel_VALORE,interno_percorso(kernel_VALORE,(String)Impostazioni.get("system_tester")),argomentiAggiuntivi,ambiente);
         }
     }
 }

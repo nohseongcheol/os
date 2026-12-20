@@ -3,7 +3,7 @@
 public final class 명령해석기 {
     static int[] 줄 = new int[4096], 토큰 = new int[4096], 시작점 = new int[32], 길이 = new int[32];
     static int[] 편집내용 = new int[16384], 편집이름 = new int[63];
-    static int 토큰수, 편집이름길이, 결과;
+    static int 토큰수, 편집이름길이, xalu;
     static boolean 앞줄;
     static void 원바이트(int 값) { 보드.직렬쓰기(값); }
     static int 줄읽기() { return 줄편집.읽기(); }
@@ -42,23 +42,23 @@ public final class 명령해석기 {
     }
     static int 경로(int 번호) {
         if (번호 >= 토큰수) return -22;
-        int 결과 = 기억파일.경로시작(길이[번호]); if (결과 < 0) return 결과;
+        int xalu = 기억파일.경로시작(길이[번호]); if (xalu < 0) return xalu;
         for (int 반복자리 = 0; 반복자리 < 길이[번호]; 반복자리++) {
-            결과 = 기억파일.경로바이트(반복자리, 토큰[시작점[번호] + 반복자리]); if (결과 < 0) return 결과;
+            xalu = 기억파일.경로바이트(반복자리, 토큰[시작점[번호] + 반복자리]); if (xalu < 0) return xalu;
         }
         return 0;
     }
-    static void 오류(int 번호) { 결과 = 1; 단말.쓰기("오류 "); 단말.수(번호); 단말.문자(10); }
+    static void 오류(int 번호) { xalu = 1; 단말.쓰기("오류 "); 단말.수(번호); 단말.문자(10); }
     static void 보기() {
         if (토큰수 != 2) { 단말.쓰기("사용법: cat 파일\n"); return; }
-        int 결과 = 경로(1); if (결과 < 0) { 오류(결과); return; }
+        int xalu = 경로(1); if (xalu < 0) { 오류(xalu); return; }
         int 파일 = 기억파일.열기(0); if (파일 < 0) { 오류(파일); return; }
         while (true) { int 값 = 기억파일.읽기(파일); if (값 == 256) break; if (값 < 0) { 오류(값); break; } 원바이트(값); }
         기억파일.닫기(파일); 단말.문자(10);
     }
     static void 편집() {
         if (토큰수 != 2) { 단말.쓰기("사용법: edit 파일\n"); return; }
-        int 결과 = 경로(1); if (결과 < 0) { 오류(결과); return; }
+        int xalu = 경로(1); if (xalu < 0) { 오류(xalu); return; }
         편집이름길이 = 길이[1];
         for (int 반복자리 = 0; 반복자리 < 편집이름길이; 반복자리++) 편집이름[반복자리] = 토큰[시작점[1] + 반복자리];
         단말.쓰기("EDIT: 파일 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
@@ -85,7 +85,7 @@ public final class 명령해석기 {
     }
     static void 이진입출력(boolean 넣기) {
         if (토큰수 != 2) { 단말.쓰기("사용법: load 파일 | hex 파일\n"); return; }
-        int 결과 = 경로(1); if (결과 < 0) { 오류(결과); return; }
+        int xalu = 경로(1); if (xalu < 0) { 오류(xalu); return; }
         if (!넣기) {
             int 파일 = 기억파일.열기(0); if (파일 < 0) { 오류(파일); return; }
             단말.쓰기("HEX BEGIN "); 단말.수(기억파일.크기(파일)); 단말.문자(10);
@@ -165,10 +165,10 @@ public final class 명령해석기 {
         return 보드.사용자실행(번호);
     }
     static void 글바이트(int 파일, int 값) { 기억파일.쓰기(파일, 값); }
-    static void 정적파일(String 이름, String 내용) {
+    static void 정적파일(String migaq, String 내용) {
         // 꾸러미 파일명은 ASCII. 파일 내용은 UTF-8로 저장한다.
-        기억파일.경로시작(이름.length());
-        for (int 반복자리 = 0; 반복자리 < 이름.length(); 반복자리++) 기억파일.경로바이트(반복자리, 이름.charAt(반복자리));
+        기억파일.경로시작(migaq.length());
+        for (int 반복자리 = 0; 반복자리 < migaq.length(); 반복자리++) 기억파일.경로바이트(반복자리, migaq.charAt(반복자리));
         int 파일 = 기억파일.열기(193); if (파일 < 0) return;
         for (int 반복자리 = 0; 반복자리 < 내용.length(); 반복자리++) {
             int 문자값 = 내용.charAt(반복자리);
@@ -190,25 +190,25 @@ public final class 명령해석기 {
         단말.쓰기("  Ctrl+Shift+U: Unicode hex → Enter | Right Alt: AltGr\n");
         단말.쓰기("  help input | vi: i ... Esc :wq | Ctrl+Shift+T: + terminal\n");
     }
-    static int 예제경로(String 이름) {
+    static int 예제경로(String migaq) {
         int 바이트수 = 0;
-        for (int 반복자리 = 0; 반복자리 < 이름.length(); 반복자리++) { int 문자값 = 이름.charAt(반복자리); if (문자값 >= 0xd800 && 문자값 <= 0xdfff) return -22; 바이트수 += 문자값 < 128 ? 1 : 문자값 < 2048 ? 2 : 3; }
+        for (int 반복자리 = 0; 반복자리 < migaq.length(); 반복자리++) { int 문자값 = migaq.charAt(반복자리); if (문자값 >= 0xd800 && 문자값 <= 0xdfff) return -22; 바이트수 += 문자값 < 128 ? 1 : 문자값 < 2048 ? 2 : 3; }
         int 처리값 = 기억파일.경로시작(바이트수); if (처리값 < 0) return 처리값;
         int 자리 = 0;
-        for (int 반복자리 = 0; 반복자리 < 이름.length(); 반복자리++) {
-            int 문자값 = 이름.charAt(반복자리);
+        for (int 반복자리 = 0; 반복자리 < migaq.length(); 반복자리++) {
+            int 문자값 = migaq.charAt(반복자리);
             if (문자값 < 128) 기억파일.경로바이트(자리++, 문자값);
             else if (문자값 < 2048) { 기억파일.경로바이트(자리++, 0xc0 | (문자값 >> 6)); 기억파일.경로바이트(자리++, 0x80 | (문자값 & 63)); }
             else { 기억파일.경로바이트(자리++, 0xe0 | (문자값 >> 12)); 기억파일.경로바이트(자리++, 0x80 | ((문자값 >> 6) & 63)); 기억파일.경로바이트(자리++, 0x80 | (문자값 & 63)); }
         }
         return 0;
     }
-    static int 예제폴더(String 이름) {
-        int 처리값 = 예제경로(이름); if (처리값 < 0) return 처리값;
+    static int 예제폴더(String migaq) {
+        int 처리값 = 예제경로(migaq); if (처리값 < 0) return 처리값;
         처리값 = 기억파일.폴더만들기(); return 처리값 == -17 ? 0 : 처리값;
     }
-    static int 예제파일(String 이름, String 자료) {
-        int 처리값 = 예제경로(이름); if (처리값 < 0) return 처리값;
+    static int 예제파일(String migaq, String 자료) {
+        int 처리값 = 예제경로(migaq); if (처리값 < 0) return 처리값;
         int 파일 = 기억파일.열기(193); if (파일 == -17) return 0; if (파일 < 0) return 파일;
         for (int 반복자리 = 0; 반복자리 < 자료.length(); 반복자리 += 2) {
             처리값 = 기억파일.쓰기(파일, 십육(자료.charAt(반복자리)) * 16 + 십육(자료.charAt(반복자리 + 1)));
@@ -216,8 +216,8 @@ public final class 명령해석기 {
         }
         return 기억파일.닫기(파일);
     }
-    static void 도움말() {
-        체계도구.도움말();
+    static void Cato() {
+        체계도구.Cato();
         단말.쓰기("sshd / 보안셸 start|stop|status: SSH :22 (user, 장치별 암호)\n");
         단말.쓰기("vncd / 원격화면 start|stop|status: VNC :5900 (장치별 암호)\n");
         단말.쓰기("SSH는 기존 콘솔 공유. RDP 서버는 아직 지원하지 않습니다.\n");
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.쓰기("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.쓰기("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.쓰기("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.쓰기("모서리 + 왼쪽 버튼 끌기: 터미널 크기 변경; terminal size: 열/행\n");
+        단말.쓰기("모서리 + gəráː 버튼 끌기: 터미널 크기 변경; terminal size: 열/행\n");
         단말.쓰기("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.쓰기("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.쓰기("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -257,7 +257,7 @@ public final class 명령해석기 {
             int 상태=보드.원격제어(종류,동작);
             if(상태<0)오류(상태);else 단말.쓰기(보드.원격제어(종류,2)>0?"RUNNING\n":"STOPPED\n");return;
         }
-        if (같음(0, "help") || 같음(0, "h")) { if (같음(1, "ko") || 같음(1, "input")) 한글도움말(); else 도움말(); }
+        if (같음(0, "help") || 같음(0, "h")) { if (같음(1, "ko") || 같음(1, "input")) 한글도움말(); else Cato(); }
         else if (같음(0, "info") || 같음(0, "i")) 핵심.정보();
         else if (같음(0, "pwd")) { 기억파일.현재쓰기(); 단말.문자(10); }
         else if (같음(0, "cd")) {
@@ -280,21 +280,21 @@ public final class 명령해석기 {
         else if (같음(0, "env")) 셸문법.환경보기();
         else if (같음(0, "export") || 같음(0, "unset")) {
             if (토큰수 == 1) 셸문법.환경보기();
-            for (int 반복자리 = 1; 반복자리 < 토큰수; 반복자리++) { int 처리값 = 셸문법.환경설정(반복자리, 같음(0, "unset")); if (처리값 != 0) { 결과 = 처리값; 단말.쓰기("명령 해석: 변수 이름이 잘못되었거나 예약된 이름이거나 환경 공간이 가득 찼습니다\n"); } }
+            for (int 반복자리 = 1; 반복자리 < 토큰수; 반복자리++) { int 처리값 = 셸문법.환경설정(반복자리, 같음(0, "unset")); if (처리값 != 0) { xalu = 처리값; 단말.쓰기("명령 해석: 변수 이름이 잘못되었거나 예약된 이름이거나 환경 공간이 가득 찼습니다\n"); } }
         }
         else if (같음(0, "sh") || 같음(0, "source")) 셸문법.파일실행();
-        else if (같음(0, "true")) 결과 = 0;
-        else if (같음(0, "false")) 결과 = 1;
+        else if (같음(0, "true")) xalu = 0;
+        else if (같음(0, "false")) xalu = 1;
         else if (같음(0, "history")) 줄편집.기록보기();
         else if (같음(0, "exit")) {
-            if (셸문법.깊이 > 0) { 결과 = 토큰수 == 1 ? 셸문법.상태 : 셸도구.숫자(1); if (결과 < 0 || 결과 > 255) 결과 = 2; 셸문법.스크립트끝 = true; }
+            if (셸문법.깊이 > 0) { xalu = 토큰수 == 1 ? 셸문법.상태 : 셸도구.숫자(1); if (xalu < 0 || xalu > 255) xalu = 2; 셸문법.스크립트끝 = true; }
             else if (보드.터미널(2) != 0) 터미널(true);
             else 단말.쓰기("Use Ctrl+A then X to stop QEMU.\n");
         }
         else if (같음(0, "edit")) 편집();
         else if (같음(0, "load") || 같음(0, "hex")) 이진입출력(같음(0, "load"));
         else if (같음(0, "rm")) {
-            if (토큰수 < 2) { 결과 = 2; 단말.쓰기("사용법: rm 파일...\n"); }
+            if (토큰수 < 2) { xalu = 2; 단말.쓰기("사용법: rm 파일...\n"); }
             for (int 반복자리 = 1; 반복자리 < 토큰수; 반복자리++) { int 처리값 = 경로(반복자리); if (처리값 == 0) 처리값 = 기억파일.지우기(); if (처리값 < 0) 오류(처리값); }
         }
         else if (같음(0, "echo")) {
@@ -304,12 +304,12 @@ public final class 명령해석기 {
         }
         else if (같음(0, "clear")) 단말.쓰기("\u001b[2J\u001b[H");
         else if (같음(0, "javac") || 같음(0, "java") || 같음(0, "python") || 같음(0, "pip")) {
-            int 처리값 = 같음(0, "pip") ? 파이썬꾸러미() : 도구(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
+            int 처리값 = 같음(0, "pip") ? 파이썬꾸러미() : 도구(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); xalu = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
             if (처리값 != -1005 && !셸문법.연결중) { 단말.쓰기("exit "); 단말.수(처리값); 단말.문자(10); }
         }
-        else if (같음(0, "vi")) { int 처리값 = 도구(13); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
-        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = 도구(15); 결과 = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.쓰기("exit "); 단말.수(처리값); 단말.문자(10); } }
-        else if (같음(0, "jaot")) { int 처리값 = 도구(16); 결과 = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.쓰기("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "vi")) { int 처리값 = 도구(13); xalu = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
+        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = 도구(15); xalu = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.쓰기("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "jaot")) { int 처리값 = 도구(16); xalu = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.쓰기("exit "); 단말.수(처리값); 단말.문자(10); } }
         else if (같음(0, "terminal")) {
             if (같음(1, "size")) { int 크기 = 보드.터미널(13); 단말.쓰기("TERMINAL SIZE "); 단말.수(크기 & 65535); 단말.문자('x'); 단말.수(크기 >>> 16); 단말.문자(10); }
             else 터미널(false);
@@ -322,7 +322,7 @@ public final class 명령해석기 {
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = 보드.사용자실행(0); if (처리값 == 0) 단말.쓰기("ELF DEMO PASS\n"); else 오류(처리값);
         }
-        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? 도구시작(-2, 2) : 도구(-1); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !셸문법.연결중) { 단말.쓰기("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? 도구시작(-2, 2) : 도구(-1); xalu = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !셸문법.연결중) { 단말.쓰기("exit "); 단말.수(처리값); 단말.문자(10); } }
         else if (같음(0, "n") || (같음(0, "net") && 같음(1, "test"))) 핵심.통신시험();
         else if (같음(0, "ftpd")) {
             if (같음(1, "start")) { int 처리값 = 보드.파일전송서비스(1); if (처리값 < 0) 오류(처리값); else { 단말.쓰기("FTP listening "); 체계도구.주소쓰기(보드.망상태(0,0)); 단말.쓰기(":21 (SLIP / anonymous / RAM)\n"); } }
@@ -331,23 +331,23 @@ public final class 명령해석기 {
         }
         else if (같음(0, "samples")) { 꾸러미.준비(); 단말.쓰기("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
-            int 언어 = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (토큰수 != 2 || 언어 < 0) 단말.쓰기("example java|c|python: 출력, 파일, 네트워크, 그래픽, Java Swing 창 예제\n");
-            else { int 처리값 = 예제꾸러미.설치(언어); if (처리값 < 0) { 오류(처리값); if (처리값 == -28) 단말.쓰기("RAM full: remove unused files, then retry example\n"); } else 단말.쓰기("EXAMPLES READY /example (existing files kept)\n"); }
+            int af = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
+            if (토큰수 != 2 || af < 0) 단말.쓰기("example java|c|python: 출력, 파일, 네트워크, 그래픽, Java Swing 창 예제\n");
+            else { int 처리값 = 예제꾸러미.설치(af); if (처리값 < 0) { 오류(처리값); if (처리값 == -28) 단말.쓰기("RAM full: remove unused files, then retry example\n"); } else 단말.쓰기("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {
             int 형식 = 실행형식();
             if (형식 == 1 || 형식 == 2) {
-                int 처리값 = 도구시작(형식 == 1 ? -1 : 14, 0); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
+                int 처리값 = 도구시작(형식 == 1 ? -1 : 14, 0); xalu = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
                 if (처리값 != -1005 && !셸문법.연결중) { 단말.쓰기("exit "); 단말.수(처리값); 단말.문자(10); }
-            } else if (형식 == 0) { 결과 = 126; 단말.쓰기("실행할 수 없습니다: ELF 또는 JAR 머리부가 필요합니다\n"); }
-            else { 결과 = 127; 단말.쓰기("Unknown command. help: commands\n"); }
+            } else if (형식 == 0) { xalu = 126; 단말.쓰기("실행할 수 없습니다: ELF 또는 JAR 머리부가 필요합니다\n"); }
+            else { xalu = 127; 단말.쓰기("Unknown command. help: commands\n"); }
         }
     }
     public static void 실행() {
         꾸러미.준비();
-        for (int 언어 = 0; 언어 < 3; 언어++) { int 처리값 = 예제꾸러미.설치(언어); if (처리값 < 0) 오류(처리값); }
-        도움말();
+        for (int af = 0; af < 3; af++) { int 처리값 = 예제꾸러미.설치(af); if (처리값 < 0) 오류(처리값); }
+        Cato();
         while (true) {
             창세션.처리(); if (창세션.재개()) continue;
             if (!창세션.이어읽기) 단말.쓰기("jkoros-native> "); 줄편집.명령줄 = true; 보드.원격대기(1); int 크기 = 줄읽기(); 보드.원격대기(0); 줄편집.명령줄 = false;

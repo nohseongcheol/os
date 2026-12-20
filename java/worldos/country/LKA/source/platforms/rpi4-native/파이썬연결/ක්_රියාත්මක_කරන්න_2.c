@@ -92,3 +92,5 @@ int පරිශීලක_ඇරඹුම(int 미사용값) {
     }
     mp_deinit(); return තත්වය_අගය;
 }
+
+extern __typeof__(පරිශීලක_ඇරඹුම) user_start __attribute__((alias("පරිශීලක_ඇරඹුම")));

@@ -52,7 +52,7 @@ long double strtold(const char*fọ́nrán_détà,char**parí_Ìtayọ){
     for(;;){int kóòdù_ẹyọ_ọ̀rọ̀=*fọ́nrán_détà,èbúté_détà=kóòdù_ẹyọ_ọ̀rọ̀>='0'&&kóòdù_ẹyọ_ọ̀rọ̀<='9'?kóòdù_ẹyọ_ọ̀rọ̀-'0':kóòdù_ẹyọ_ọ̀rọ̀>='a'&&kóòdù_ẹyọ_ọ̀rọ̀<='f'?kóòdù_ẹyọ_ọ̀rọ̀-'a'+10:kóòdù_ẹyọ_ọ̀rọ̀>='A'&&kóòdù_ẹyọ_ọ̀rọ̀<='F'?kóòdù_ẹyọ_ọ̀rọ̀-'A'+10:99;
         if(kóòdù_ẹyọ_ọ̀rọ̀=='.'&&!소수부){소수부=1;fọ́nrán_détà++;continue;}if(èbúté_détà>=Àgbétẹ́lẹ̀_iye)break;하나라도=1;fọ́nrán_détà++;임시값=임시값*Àgbétẹ́lẹ̀_iye+èbúté_détà;if(소수부)ṣe_nírégí*=Àgbétẹ́lẹ̀_iye;
     }임시값/=ṣe_nírégí;
-    if((Àgbétẹ́lẹ̀_iye==10&&(*fọ́nrán_détà=='e'||*fọ́nrán_détà=='E'))||(Àgbétẹ́lẹ̀_iye==16&&(*fọ́nrán_détà=='p'||*fọ́nrán_détà=='P'))){const char*ṣàfihàn_iye=fọ́nrán_détà++;int 빼기=0;if(*fọ́nrán_détà=='-'||*fọ́nrán_détà=='+')빼기=*fọ́nrán_détà++=='-';int 개수=0,항목수=0;while(*fọ́nrán_détà>='0'&&*fọ́nrán_détà<='9'){항목수++;if(개수<20000)개수=개수*10+*fọ́nrán_détà-'0';fọ́nrán_détà++;}if(!항목수)fọ́nrán_détà=ṣàfihàn_iye;else{long double àsọmọ́gbè_nọ́ńbà=Àgbétẹ́lẹ̀_iye==16?2:10;while(개수-->0&&개수<200000)임시값=빼기?임시값/àsọmọ́gbè_nọ́ńbà:임시값*àsọmọ́gbè_nọ́ńbà;}}
+    if((Àgbétẹ́lẹ̀_iye==10&&(*fọ́nrán_détà=='e'||*fọ́nrán_détà=='E'))||(Àgbétẹ́lẹ̀_iye==16&&(*fọ́nrán_détà=='p'||*fọ́nrán_détà=='P'))){const char*ṣàfihàn_iye=fọ́nrán_détà++;int aami_ayọkuro_nla=0;if(*fọ́nrán_détà=='-'||*fọ́nrán_détà=='+')aami_ayọkuro_nla=*fọ́nrán_détà++=='-';int 개수=0,항목수=0;while(*fọ́nrán_détà>='0'&&*fọ́nrán_détà<='9'){항목수++;if(개수<20000)개수=개수*10+*fọ́nrán_détà-'0';fọ́nrán_détà++;}if(!항목수)fọ́nrán_détà=ṣàfihàn_iye;else{long double àsọmọ́gbè_nọ́ńbà=Àgbétẹ́lẹ̀_iye==16?2:10;while(개수-->0&&개수<200000)임시값=aami_ayọkuro_nla?임시값/àsọmọ́gbè_nọ́ńbà:임시값*àsọmọ́gbè_nọ́ńbà;}}
     if(parí_Ìtayọ)*parí_Ìtayọ=(char*)(하나라도?fọ́nrán_détà:bẹ̀rẹ̀_Ìtayọ);return 음수여부?-임시값:임시값;
 }
 double strtod(const char*fọ́nrán_détà,char**보조항목){return (double)strtold(fọ́nrán_détà,보조항목);}float strtof(const char*fọ́nrán_détà,char**보조항목){return (float)strtold(fọ́nrán_détà,보조항목);}
@@ -71,7 +71,7 @@ int open(const char*Orúkọ,int 설정비트,...){
 }
 int close(int fáìlì_èkù){if(fáìlì_èkù==100){출력열림=0;return 0;}if(fáìlì_èkù>=128&&fáìlì_èkù<152){열림[fáìlì_èkù-128].사용량=0;return 0;}intptr_t 반환값=사용자호출(4,fáìlì_èkù,0,0,0,0,0);if(반환값<0){àṣìṣe=-반환값;return -1;}return 0;}
 long read(int fáìlì_èkù,void*détà,size_t 개수){
-    if(fáìlì_èkù>=128&&fáìlì_èkù<152&&열림[fáìlì_èkù-128].사용량){int 순번=fáìlì_èkù-128;const 번역기자원*반환값=&번역기자원들[열림[순번].색인];size_t 왼쪽=반환값->Ìwọ̀n-열림[순번].위치;if(개수>왼쪽)개수=왼쪽;memcpy(détà,반환값->détà+열림[순번].위치,개수);열림[순번].위치+=개수;return 개수;}
+    if(fáìlì_èkù>=128&&fáìlì_èkù<152&&열림[fáìlì_èkù-128].사용량){int 순번=fáìlì_èkù-128;const 번역기자원*반환값=&번역기자원들[열림[순번].색인];size_t òsì=반환값->Ìwọ̀n-열림[순번].위치;if(개수>òsì)개수=òsì;memcpy(détà,반환값->détà+열림[순번].위치,개수);열림[순번].위치+=개수;return 개수;}
     intptr_t 반환값=사용자호출(2,fáìlì_èkù,(uintptr_t)détà,개수,0,0,0);if(반환값<0){àṣìṣe=-반환값;return -1;}return 반환값;
 }
 long write(int fáìlì_èkù,const void*détà,size_t 개수){
@@ -99,7 +99,7 @@ int fputs(const char*fọ́nrán_détà,FILE*fáìlì_ìgbéwọlé){return fwri
 static void 넣기(char*결과자료,size_t 용량한도,size_t*현재위치,char kóòdù_ẹyọ_ọ̀rọ̀){if(*현재위치+1<용량한도)결과자료[*현재위치]=kóòdù_ẹyọ_ọ̀rọ̀;(*현재위치)++;}
 int vsnprintf(char*결과자료,size_t 용량한도,const char*ìgúnrégé,va_list 가변인수){
     size_t 현재위치=0;while(*ìgúnrégé){if(*ìgúnrégé!='%'){넣기(결과자료,용량한도,&현재위치,*ìgúnrégé++);continue;}ìgúnrégé++;
-        int 왼쪽=0,영값=0,대체값=0;while(*ìgúnrégé=='-'||*ìgúnrégé=='0'||*ìgúnrégé=='#'||*ìgúnrégé=='+'||*ìgúnrégé==' '){if(*ìgúnrégé=='-')왼쪽=1;if(*ìgúnrégé=='0')영값=1;if(*ìgúnrégé=='#')대체값=1;ìgúnrégé++;}
+        int òsì=0,영값=0,대체값=0;while(*ìgúnrégé=='-'||*ìgúnrégé=='0'||*ìgúnrégé=='#'||*ìgúnrégé=='+'||*ìgúnrégé==' '){if(*ìgúnrégé=='-')òsì=1;if(*ìgúnrégé=='0')영값=1;if(*ìgúnrégé=='#')대체값=1;ìgúnrégé++;}
         int 너비=0,정밀도=-1;if(*ìgúnrégé=='*'){너비=va_arg(가변인수,int);ìgúnrégé++;}else while(*ìgúnrégé>='0'&&*ìgúnrégé<='9')너비=너비*10+*ìgúnrégé++-'0';
         if(*ìgúnrégé=='.'){ìgúnrégé++;정밀도=0;if(*ìgúnrégé=='*'){정밀도=va_arg(가변인수,int);ìgúnrégé++;}else while(*ìgúnrégé>='0'&&*ìgúnrégé<='9')정밀도=정밀도*10+*ìgúnrégé++-'0';}
         int 넓은글자=0;while(*ìgúnrégé=='l'||*ìgúnrégé=='z'||*ìgúnrégé=='t'||*ìgúnrégé=='j'||*ìgúnrégé=='h'){if(*ìgúnrégé!='h')넓은글자=1;ìgúnrégé++;}
@@ -115,11 +115,11 @@ int vsnprintf(char*결과자료,size_t 용량한도,const char*ìgúnrégé,va_l
             do{숫자수[사용량++]="0123456789abcdef"[iye%Àgbétẹ́lẹ̀_iye];iye/=Àgbétẹ́lẹ̀_iye;}while(iye);
             if(음수표시)àká_Ibi_ìpamọ́[개수++]='-';if(irú_ìsọ̀rí=='p'||(대체값&&Àgbétẹ́lẹ̀_iye==16)){àká_Ibi_ìpamọ́[개수++]='0';àká_Ibi_ìpamọ́[개수++]='x';}
             for(int 채움=(int)사용량;정밀도>채움&&개수<sizeof(àká_Ibi_ìpamọ́)-사용량;채움++)àká_Ibi_ìpamọ́[개수++]='0';
-            if(영값&&!왼쪽&&정밀도<0)while(너비>(int)(개수+사용량)&&개수<sizeof(àká_Ibi_ìpamọ́)-사용량)àká_Ibi_ìpamọ́[개수++]='0';
+            if(영값&&!òsì&&정밀도<0)while(너비>(int)(개수+사용량)&&개수<sizeof(àká_Ibi_ìpamọ́)-사용량)àká_Ibi_ìpamọ́[개수++]='0';
             while(사용량)àká_Ibi_ìpamọ́[개수++]=숫자수[--사용량];
         }else{àká_Ibi_ìpamọ́[0]='?';개수=1;}
-        if(너비>4096)너비=4096;while(!왼쪽&&너비>(int)개수){넣기(결과자료,용량한도,&현재위치,' ');너비--;}
-        for(size_t 순번=0;순번<개수;순번++)넣기(결과자료,용량한도,&현재위치,fọ́nrán_détà[순번]);while(왼쪽&&너비>(int)개수){넣기(결과자료,용량한도,&현재위치,' ');너비--;}
+        if(너비>4096)너비=4096;while(!òsì&&너비>(int)개수){넣기(결과자료,용량한도,&현재위치,' ');너비--;}
+        for(size_t 순번=0;순번<개수;순번++)넣기(결과자료,용량한도,&현재위치,fọ́nrán_détà[순번]);while(òsì&&너비>(int)개수){넣기(결과자료,용량한도,&현재위치,' ');너비--;}
     }if(용량한도)결과자료[현재위치<용량한도?현재위치:용량한도-1]=0;return 현재위치;
 }
 int snprintf(char*결과자료,size_t 용량한도,const char*fáìlì_ìgbéwọlé,...){va_list 첫째값;va_start(첫째값,fáìlì_ìgbéwọlé);int 반환값=vsnprintf(결과자료,용량한도,fáìlì_ìgbéwọlé,첫째값);va_end(첫째값);return 반환값;}
@@ -127,3 +127,5 @@ int sprintf(char*결과자료,const char*fáìlì_ìgbéwọlé,...){va_list 첫
 int vfprintf(FILE*Stream_iye,const char*fáìlì_ìgbéwọlé,va_list 첫째값){char 둘째값[2048];int 개수=vsnprintf(둘째값,sizeof(둘째값),fáìlì_ìgbéwọlé,첫째값);if(개수>2047)개수=2047;return fwrite(둘째값,1,개수,Stream_iye)==(size_t)개수?개수:-1;}
 int fprintf(FILE*Stream_iye,const char*fáìlì_ìgbéwọlé,...){va_list 첫째값;va_start(첫째값,fáìlì_ìgbéwọlé);int 반환값=vfprintf(Stream_iye,fáìlì_ìgbéwọlé,첫째값);va_end(첫째값);return 반환값;}
 int printf(const char*fáìlì_ìgbéwọlé,...){va_list 첫째값;va_start(첫째값,fáìlì_ìgbéwọlé);int 반환값=vfprintf(stdout,fáìlì_ìgbéwọlé,첫째값);va_end(첫째값);return 반환값;}
+
+extern __typeof__(시언어출력) cc_output __attribute__((alias("시언어출력")));

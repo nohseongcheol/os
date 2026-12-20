@@ -34,7 +34,7 @@ def ƙirƙíra_Mai_anfani_da_kwamfuta_wuri(기준경로, matattara_Hanyar_shiga,
         Aji_Hanyar_shiga = Path(작업경로)
         gudanar_Umarni(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', Aji_Hanyar_shiga, '-sourcepath', Aji_Hanyar_shiga, '-d', Aji_Hanyar_shiga] +
-            [자료위치 for 자료위치 in sorted((matattara_Hanyar_shiga / 'os/Mai_anfani_da_kwamfuta/자바').glob('*.java')) if 자료위치.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [자료위치 for 자료위치 in sorted((matattara_Hanyar_shiga / 'os/Mai_anfani_da_kwamfuta/Java_programming_language').glob('*.java')) if 자료위치.name != '자바가상기계.java'] + sorted((원본자료 / 'Java_programming_language').glob('*.java')))
         gudanar_Umarni(['sh', matattara_Hanyar_shiga / 'compiler/미리번역.sh', '--entry', 'kayan_aiki_Mashigar_bayanai.Tafiyar_da',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(Aji_Hanyar_shiga.glob('*.class')))
     압축해제경로 = 기준경로 / 'vendor/uzlib'

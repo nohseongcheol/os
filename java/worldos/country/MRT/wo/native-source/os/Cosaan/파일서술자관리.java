@@ -257,8 +257,8 @@ public final class 파일서술자관리 {
         if (diir_xëyma < 0 || diir_xëyma > 1024) return -90;
         if (diir_xëyma != 0 && !실행관리.kilip(mbir_dëkkuwaay, diir_xëyma)) return -14;
         if (!실행관리.kilip(요청주소, 8)) return -14;
-        int dëkkuwaay = 실행관리.수(요청주소);
-        int 결과 = sek_dëkkuwaay(dëkkuwaay, 실행관리.수(요청주소 + 4));
+        int dëkkuwaay = 실행관리.lim(요청주소);
+        int 결과 = sek_dëkkuwaay(dëkkuwaay, 실행관리.lim(요청주소 + 4));
         if (결과 < 0) return 결과;
         int 접속번호 = toftal_xëyma.기억읽기(dëkkuwaay + 2) << 8 | toftal_xëyma.기억읽기(dëkkuwaay + 3);
         if (접속번호 == 0) return -22;
@@ -286,10 +286,10 @@ public final class 파일서술자관리 {
         int dëkkuwaay = 0, dëkkuwaay_diir_dëkkuwaay = 0, dëkkuwaay_diir = 0;
         if (요청주소 != 0) {
             if (!실행관리.kilip(요청주소, 8)) return -14;
-            dëkkuwaay = 실행관리.수(요청주소); dëkkuwaay_diir_dëkkuwaay = 실행관리.수(요청주소 + 4);
+            dëkkuwaay = 실행관리.lim(요청주소); dëkkuwaay_diir_dëkkuwaay = 실행관리.lim(요청주소 + 4);
             if (dëkkuwaay != 0) {
                 if (!실행관리.kilip(dëkkuwaay_diir_dëkkuwaay, 4)) return -14;
-                dëkkuwaay_diir = 실행관리.수(dëkkuwaay_diir_dëkkuwaay);
+                dëkkuwaay_diir = 실행관리.lim(dëkkuwaay_diir_dëkkuwaay);
                 if (dëkkuwaay_diir < 0) return -22;
                 if (!실행관리.kilip(dëkkuwaay, dëkkuwaay_diir < 16 ? dëkkuwaay_diir : 16)) return -14;
             }
@@ -318,7 +318,7 @@ public final class 파일서술자관리 {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
         if (!실행관리.kilip(diir_dëkkuwaay, 4)) return -14;
-        int diir_xëyma = 실행관리.수(diir_dëkkuwaay);
+        int diir_xëyma = 실행관리.lim(diir_dëkkuwaay);
         if (diir_xëyma < 0) return -22;
         if (!실행관리.kilip(dëkkuwaay, diir_xëyma < 16 ? diir_xëyma : 16)) return -14;
         int xar_xar_dugal_xabaar = mbaal_Tegalo.àlluwa_tur(mbaal_yombal[기술]);

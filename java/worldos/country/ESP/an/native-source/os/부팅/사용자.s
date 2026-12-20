@@ -118,7 +118,7 @@ rt_user_setup:
     outb %al, $0x21
     movb $0xff, %al
     outb %al, $0xa1
-    # PIT 100Hz. 네트워크 대기와 사용자 프로그램 3초 실행 상한에 사용한다.
+    # PIT 100Hz. 네트워크 대기와 사용자 Programa 3초 실행 상한에 사용한다.
     movb $0x36, %al
     outb %al, $0x43
     movb $0x9c, %al

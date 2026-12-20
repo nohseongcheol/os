@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -47,7 +47,7 @@ public class 통합시험 {
                     소켓.getOutputStream().write(tijelo_teksta);
                 } catch (IOException GRESKA) { throw new UncheckedIOException(GRESKA); }
             });
-            potvrditi(통신.TAKE_VALUE(URI.create("http://127.0.0.1:" + server_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(Tekst), "HTTP_TCP");
+            potvrditi(Komunikacija.TAKE_VALUE(URI.create("http://127.0.0.1:" + server_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(Tekst), "HTTP_TCP");
             odgovoriti.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         potvrditi(new ProcessBuilder("/bin/echo", "proces_VALUE").start().waitFor() == 0, "PROCESS");
@@ -58,7 +58,7 @@ public class 통합시험 {
                 potvrditi(font_VALUE.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea okvir_teksta = new JTextArea(Tekst);
                 okvir_teksta.setFont(font_VALUE);
-                JFrame prozor = 화면.prozor("그래픽 ovjeriti", okvir_teksta, 800, 240);
+                JFrame prozor = Ekran.prozor("그래픽 ovjeriti", okvir_teksta, 800, 240);
                 BufferedImage ucrtavanje_VALUE = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = ucrtavanje_VALUE.createGraphics();
                 prozor.paint(붓); 붓.dispose();

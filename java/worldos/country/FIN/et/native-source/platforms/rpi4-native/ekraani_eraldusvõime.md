@@ -9,7 +9,7 @@ python3 Tööriistad/Täida_käsk.py --desktop --network --resolution 1920x1080
 
 Remmina의 **VNC** Ühendu 주소는 `127.0.0.1:5902`다. 이미 Täida_käsk 중인 VM은 종료하고 새 옵션으로 uuesti_proovima_VALUE 시작한다. 화면 전체가 보이지 않으면 Remmina에서 화면 맞춤 또는 전체 화면을 선택한다. 이 옵션은 게스트의 tegelik_andmed piksel 수를 바꾼다.
 
-`--resolution`은 일반 UART Täida_käsk, `--desktop`, `--vnc`, `--display`에서 동일하게 적용된다. `--network`와 함께 사용할 number 있다. 너비 640~1920, 높이 480~1080을 허용하며 기본값은 640×480이다. 1280×720과 1920×1080도 선택할 number 있다.
+`--resolution`은 일반 UART Täida_käsk, `--desktop`, `--vnc`, `--display`에서 동일하게 적용된다. `--network`와 함께 사용할 number 있다. laius 640~1920, kõrgus 480~1080을 허용하며 기본값은 640×480이다. 1280×720과 1920×1080도 선택할 number 있다.
 
 ```bash
 make desktop RESOLUTION=1920x1080
@@ -28,19 +28,19 @@ terminal 바탕과 위쪽 막대는 화면 전체를 채운다. 터미널은 RIG
 
 | Keeled | Eesti 호출 |
 |---|---|
-| Java | `Eesti.oma.화면.너비()`, `화면.높이()`, `화면.kustutama_kirje(색)` |
+| Java | `Eesti.oma.화면.laius()`, `화면.kõrgus()`, `화면.kustutama_kirje(värvus)` |
 | C | `<화면규약.h>`의 `화면너비()`, `화면높이()`, `Joonista_ristkülik(...)` |
 | C++ SDK | `호출.h`의 `화면너비읽기()`, `화면높이읽기()`, `화면사각형(...)` |
-| Python | `from Eesti import 화면크기, Joonista_ristkülik`; `너비, 높이 = 화면크기()` |
+| Python | `from Eesti import 화면크기, Joonista_ristkülik`; `laius, kõrgus = 화면크기()` |
 
 C 함수는 makro_VALUE 별칭이 아닌 tegelik_andmed 함수다. kasutaja 호출 22로 크기를 조회하며, 그리기 호출 13과 GUI 호출 20은 tegelik_andmed 화면 경계를 검사한다. 프레임버퍼 주소는 kasutaja 프로그램에 노출하지 않는다. 화면 밖의 요청은 오류를 반환한다.
 
-게스트 `javac`에서는 `Eesti.oma.화면.너비()`처럼 전체 이름으로 호출한다. 지원하는 lähe_puu 문법에 맞춰 색상 상수는 십진수로 쓴다. 아래 호출은 부팅 해상도와 관계없이 마지막 화소를 그린다.
+게스트 `javac`에서는 `Eesti.oma.화면.laius()`처럼 전체 이름으로 호출한다. 지원하는 lähe_puu 문법에 맞춰 색상 상수는 십진수로 쓴다. Alaservaga_tasa 호출은 부팅 해상도와 관계없이 마지막 화소를 그린다.
 
 ```java
-int 너비 = Eesti.oma.화면.너비();
-int 높이 = Eesti.oma.화면.높이();
-Eesti.oma.화면.ristkülik(너비 - 1, 높이 - 1, 1, 1, 255);
+int laius = Eesti.oma.화면.laius();
+int kõrgus = Eesti.oma.화면.kõrgus();
+Eesti.oma.화면.ristkülik(laius - 1, kõrgus - 1, 1, 1, 255);
 ```
 
 `화면` 클래스의 프레임버퍼 호출은 oma JVM 전용이다. 이 API의 erand Joonis_VALUE_kirje 시험은 host `javac --release 8`로 컴파일한 class를 oma JVM에서 실행한다. 게스트 컴파일러의 일반적인 `try/catch` 문법 지원을 추가한 것은 아니다.
@@ -51,7 +51,7 @@ Eesti.oma.화면.ristkülik(너비 - 1, 높이 - 1, 1, 1, 255);
 make image RESOLUTION=1920x1080
 ```
 
-생성되는 `dist/jkoros-native-rpi4.img`와 `dist/jkoros-native-rpi4-boot.zip`에 1080p 설정이 들어간다. SD pilt_VALUE 생성은 640×480, 1280×720, 1920×1080을 지원한다. 이미 펼친 부팅 파일을 수정할 경우 `config.txt`의 `[pi4]`에 아래 값을 사용한다.
+생성되는 `dist/jkoros-native-rpi4.img`와 `dist/jkoros-native-rpi4-boot.zip`에 1080p 설정이 들어간다. SD pilt_VALUE 생성은 640×480, 1280×720, 1920×1080을 지원한다. 이미 펼친 부팅 파일을 수정할 경우 `config.txt`의 `[pi4]`에 Alaservaga_tasa 값을 사용한다.
 
 ```ini
 max_framebuffer_width=1920
@@ -70,4 +70,4 @@ hdmi_mode=16
 make test-resolution
 ```
 
-시험은 각 해상도에서 tegelik_andmed VNC 화면 크기와 픽셀, terminal lohistama_VALUE·Suletud, C/Java 게스트 kompileerima_lähe, Python Täida_käsk, RIGHT 아래 픽셀과 화면 경계 VIGA, Swing 가운데 Link_küljend·nupp·Suletud, GUI와 FTP 동시 사용을 확인한다. 결과와 화면 캡처는 `build/verification/resolution/`에 저장한다.
+시험은 각 해상도에서 tegelik_andmed VNC 화면 크기와 픽셀, terminal lohistama_VALUE·Suletud, C/Java 게스트 kompileerima_lähe, Python Täida_käsk, RIGHT Alaservaga_tasa 픽셀과 화면 piir VIGA, Swing keskkoht Link_küljend·nupp·Suletud, GUI와 FTP 동시 사용을 확인한다. 결과와 화면 캡처는 `build/verification/resolution/`에 저장한다.

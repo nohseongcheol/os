@@ -73,10 +73,10 @@ class Neteweke_leborogo:
     def 실행틀(자신, sephuthelwana_tshedimosetso):
         자신.대기중[1] += struct.pack('!I', len(sephuthelwana_tshedimosetso)) + sephuthelwana_tshedimosetso
 
-    def palo_tlhakanyo_sephuthelwana(자신, 방향, sephuthelwana_tshedimosetso):
+    def palo_tlhakanyo_sephuthelwana(자신, Tshupetso, sephuthelwana_tshedimosetso):
         if not 자신.tshwara or len(sephuthelwana_tshedimosetso)<20: return
         Baya_ka_Tekatekanyo_Boleng=(sephuthelwana_tshedimosetso[0]&15)*4
-        tsenyo_Boleng={'time':time.monotonic(),'direction':방향,'bytes':len(sephuthelwana_tshedimosetso),'protocol':sephuthelwana_tshedimosetso[9]}
+        tsenyo_Boleng={'time':time.monotonic(),'direction':Tshupetso,'bytes':len(sephuthelwana_tshedimosetso),'protocol':sephuthelwana_tshedimosetso[9]}
         if sephuthelwana_tshedimosetso[9]==6 and len(sephuthelwana_tshedimosetso)>=Baya_ka_Tekatekanyo_Boleng+20:
             원본자료,bogorogelo_tshedimosetso_aterese,순서번호,확인번호,설정비트,fensetere=struct.unpack_from('!HHIIHH',sephuthelwana_tshedimosetso,Baya_ka_Tekatekanyo_Boleng)
             tsenyo_Boleng.update(source=원본자료,destination=bogorogelo_tshedimosetso_aterese,seq=순서번호,ack=확인번호,flags=설정비트&255,window=fensetere,

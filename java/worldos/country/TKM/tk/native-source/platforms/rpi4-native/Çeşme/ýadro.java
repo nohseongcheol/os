@@ -61,24 +61,24 @@ public final class ýadro {
         barla(작업합[1] == 155 && 작업합[2] == 265, 23);
         단말.Ýaz("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int 세로, int 너비, int 높이, int 색) {
-        for (int 세로좌표 = 세로; 세로좌표 < 세로 + 높이; 세로좌표++)
-            for (int x_koordinatasy = 가로; x_koordinatasy < 가로 + 너비; x_koordinatasy++) 보드.화면점(x_koordinatasy, 세로좌표, 색);
+    static void gönüburçluk(int 가로, int 세로, int 너비, int beýiklik, int reňk) {
+        for (int 세로좌표 = 세로; 세로좌표 < 세로 + beýiklik; 세로좌표++)
+            for (int x_koordinatasy = 가로; x_koordinatasy < 가로 + 너비; x_koordinatasy++) 보드.화면점(x_koordinatasy, 세로좌표, reňk);
     }
     static void 화면() {
         if (보드.화면준비() == 0) { 단말.Ýaz("FRAMEBUFFER unavailable\n"); return; }
-        사각형(0, 0, 보드.화면너비(), 보드.화면높이(), 0x302018);
-        사각형(40, 40, 560, 400, 0xefe8e2);
-        사각형(40, 40, 560, 40, 0x905020);
-        사각형(60, 110, 240, 140, 0x90b050);
-        사각형(320, 110, 260, 140, 0xd0a040);
-        사각형(60, 290, 520, 120, 0xd8d0c8);
+        gönüburçluk(0, 0, 보드.화면너비(), 보드.화면높이(), 0x302018);
+        gönüburçluk(40, 40, 560, 400, 0xefe8e2);
+        gönüburçluk(40, 40, 560, 40, 0x905020);
+        gönüburçluk(60, 110, 240, 140, 0x90b050);
+        gönüburçluk(320, 110, 260, 140, 0xd0a040);
+        gönüburçluk(60, 290, 520, 120, 0xd8d0c8);
         단말.Ýaz("FRAMEBUFFER PASS "); 단말.수(보드.화면너비()); 단말.문자('x');
         단말.수(보드.화면높이()); 단말.Ýaz(" RGB32 (drawing only)\n");
     }
     static void 씨시험() {
-        int 결과 = 보드.씨플러스시험();
-        barla(결과 == 0, 100 + 결과);
+        int netije = 보드.씨플러스시험();
+        barla(netije == 0, 100 + netije);
         단말.Ýaz("C++ POSIX-KOR PASS direct Java RAM file API\n");
     }
     static void 사용자시험() {
@@ -91,17 +91,17 @@ public final class ýadro {
         int[] 예상 = new int[]{-1001, -1001, -1002, -1001, -1003, -1004, -1001, -1002};
         for (int indeks = 0; indeks < 예상.length; indeks++) {
             단말.Ýaz("USER CHECK "); 단말.수(indeks); 단말.문자(10);
-            int 결과 = 보드.işe_goýber_ulanyjy_programma(indeks + 1);
-            if (결과 != 예상[indeks]) { 단말.Ýaz("USER RESULT "); 단말.수(결과); 단말.문자(10); }
-            barla(결과 == 예상[indeks], 210 + indeks);
+            int netije = 보드.işe_goýber_ulanyjy_programma(indeks + 1);
+            if (netije != 예상[indeks]) { 단말.Ýaz("USER RESULT "); 단말.수(netije); 단말.문자(10); }
+            barla(netije == 예상[indeks], 210 + indeks);
         }
         barla(보드.işe_goýber_ulanyjy_programma(0) == 0, 220);
         단말.Ýaz("USER PROTECTION PASS kernel/text/MMIO/stack/NX/privilege/timer; kernel recovered\n");
     }
     static void 통신시험() {
-        int 결과 = 보드.işe_goýber_ulanyjy_programma(9);
-        if (결과 != 0) { 단말.Ýaz("UDP RESULT "); 단말.수(결과); 단말.문자(10); }
-        barla(결과 == 0, 230);
+        int netije = 보드.işe_goýber_ulanyjy_programma(9);
+        if (netije != 0) { 단말.Ýaz("UDP RESULT "); 단말.수(netije); 단말.문자(10); }
+        barla(netije == 0, 230);
     }
     static void msinfo32_exe() {
         단말.Ýaz("Own Java AOT kernel / AArch64 EL1 / Raspberry Pi 4\n");

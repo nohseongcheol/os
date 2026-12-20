@@ -9,6 +9,6 @@ if __name__ == '__main__':
     forrit_ræsir.run_module('한글입력시험', run_name='__main__', alter_sys=True)
 else:
     구현 = TAKE_VALUE.import_module('한글입력시험')
-    vörpun_VALUE = {'expected': '예상결과', 'Keyboard': 'lyklaborð', 'press': 'ýta_Lykill', 'self': '자신', 'test_modes_repeat_and_commit': 'test_전환반복확정', 'keys': '누름열', 'test_paste_and_unicode': 'test_붙이기유니코드', 'data': 'gögn', 'key': '누름값', 'send': 'senda', 'test_words': 'test_낱말', 'InputTests': '한글입력시험', 'test_backspace': 'test_앞글자지우기', 'symbol': 'tákn_VALUE', 'char': 'stafur_gögn', 'type': 'TYPE_tegund'}
+    vörpun_VALUE = {'expected': '예상결과', 'Keyboard': 'lyklaborð', 'press': 'ýta_Lykill', 'self': '자신', 'test_modes_repeat_and_commit': 'test_전환반복확정', 'keys': '누름열', 'test_paste_and_unicode': 'test_붙이기유니코드', 'data': 'gögn', 'key': '누름값', 'send': 'senda', 'test_words': 'test_orð', 'InputTests': '한글입력시험', 'test_backspace': 'test_앞글자지우기', 'symbol': 'tákn_VALUE', 'char': 'stafur_gögn', 'type': 'TYPE_tegund'}
     for 이전, 현재 in vörpun_VALUE.items():
         if hasattr(구현, 현재): globals()[이전] = getattr(구현, 현재)

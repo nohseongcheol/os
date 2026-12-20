@@ -22,10 +22,10 @@ def jalankan():
     parser_48ee4b1b=argparse.ArgumentParser();parser_48ee4b1b.add_argument('--edition',type=Path);parser_48ee4b1b.add_argument('--output',type=Path);parser_48ee4b1b.add_argument('--poweroff-only',action='store_true');argumen=parser_48ee4b1b.parse_args()
     Tugas_akar=Path(__file__).resolve().parents[1];Konfigurasi={};nama_tabel={}
     if argumen.edition:
-        나라=argumen.edition.resolve();Konfigurasi=json.loads((나라/'native.json').read_text());nama_tabel=Konfigurasi['identifiers'];Tugas_akar=나라/Konfigurasi['source']/Konfigurasi['native']
+        desa=argumen.edition.resolve();Konfigurasi=json.loads((desa/'native.json').read_text());nama_tabel=Konfigurasi['identifiers'];Tugas_akar=desa/Konfigurasi['source']/Konfigurasi['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        host=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(desa/'native-edition.py'),'check'])
+        host=desa/'host/qemu'
         if host.is_file():os.environ['QEMU_AARCH64']=str(host)
     alat=Tugas_akar/Path(Konfigurasi.get('runner','alat/Jalankan_perintah.py')).parent
     sys.path.insert(0,str(alat))
@@ -54,8 +54,8 @@ def jalankan():
         with bridge_TYPE(nomor_port,ambil=True,tamu_surel=ipTestText('10.0.2.20'),host_surel='127.0.0.2') as bridge_VALUE:
             Proses_VALUE=subprocess.Popen(perintah()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(kontrol_jalur)]+bridge_VALUE.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             pilih_item=selectors.DefaultSelector();pilih_item.register(Proses_VALUE.stdout,selectors.EVENT_READ)
-            def terima(show_VALUE,jalankan=0,제한=45):
-                끝=time.monotonic()+제한
+            def terima(show_VALUE,jalankan=0,Batas=45):
+                끝=time.monotonic()+Batas
                 while show_VALUE not in LOG_baris[jalankan:]:
                     if time.monotonic()>끝 or Proses_VALUE.poll() is not None:raise AssertionError('Missing '+repr(show_VALUE)+'\n'+LOG_baris[jalankan:].decode('utf-8','replace'))
                     for Kunci_VALUE,_ in pilih_item.select(.1):

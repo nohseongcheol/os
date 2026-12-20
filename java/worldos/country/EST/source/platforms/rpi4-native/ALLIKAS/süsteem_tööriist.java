@@ -8,9 +8,9 @@ public final class süsteem_tööriist {
     static void VIGA(int VALUE) { 명령해석기.VIGA(VALUE); }
     static void number_kirje(String Nimi_2, int VALUE) { 단말.Kirjutamine(Nimi_2); 단말.number(VALUE); 단말.문자(10); }
     static int number_VALUE(int INDEX, int 한도) {
-        if (INDEX>=kaup_COUNT() || 명령해석기.길이[INDEX]==0) return -1;
+        if (INDEX>=kaup_COUNT() || 명령해석기.pikkus[INDEX]==0) return -1;
         int VALUE=0;
-        for (int 순번=0; 순번<명령해석기.길이[INDEX]; 순번++) {
+        for (int 순번=0; 순번<명령해석기.pikkus[INDEX]; 순번++) {
             int märk_VALUE=명령해석기.luba_VALUE_eb540501[명령해석기.시작점[INDEX]+순번]-'0';
             if (märk_VALUE<0 || märk_VALUE>9 || VALUE>(한도-märk_VALUE)/10) return -1;
             VALUE=VALUE*10+märk_VALUE;
@@ -20,7 +20,7 @@ public final class süsteem_tööriist {
     static boolean 주소읽기(int INDEX) {
         if (INDEX>=kaup_COUNT()) return false;
         int VALUE=0, kogum_VALUE=0, number_COUNT=0, p_COUNT=0;
-        for (int 순번=0; 순번<명령해석기.길이[INDEX]; 순번++) {
+        for (int 순번=0; 순번<명령해석기.pikkus[INDEX]; 순번++) {
             int märk_VALUE=명령해석기.luba_VALUE_eb540501[명령해석기.시작점[INDEX]+순번];
             if (märk_VALUE=='.') { if (number_COUNT==0 || ++p_COUNT>3) return false; VALUE=(VALUE<<8)|kogum_VALUE; kogum_VALUE=number_COUNT=0; }
             else { if (märk_VALUE<'0' || märk_VALUE>'9' || ++number_COUNT>3) return false; kogum_VALUE=kogum_VALUE*10+märk_VALUE-'0'; if(kogum_VALUE>255)return false; }
@@ -74,20 +74,20 @@ public final class süsteem_tööriist {
         }
         단말.Kirjutamine("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
-    static boolean ooteolek(int 밀리초) {
-        int Käivita_2=Tahvel.밀리초();
-        while(Tahvel.밀리초()-Käivita_2<밀리초) {
+    static boolean ooteolek(int millisekund) {
+        int Käivita_2=Tahvel.millisekund();
+        while(Tahvel.millisekund()-Käivita_2<millisekund) {
             if(셸입출력.대화가능()!=0){int märk_VALUE=Tahvel.직렬읽기();if(märk_VALUE==3 || märk_VALUE=='q' || märk_VALUE=='Q' || märk_VALUE==27 || märk_VALUE==-4096)return false;}
             Tahvel.YIELD_CPU();
         }
         return true;
     }
     static void 응답시험() {
-        int 횟수=4, 제한=1000, siht=-1;
+        int 횟수=4, Piirväärtus=1000, siht=-1;
         for(int asukohaindeks=1;asukohaindeks<kaup_COUNT();asukohaindeks++) {
             if(같음(asukohaindeks,"-c")){횟수=number_VALUE(++asukohaindeks,100);if(횟수<1){tõrge_VALUE("ping: -c 1..100");return;}}
-            else if(같음(asukohaindeks,"-W")){제한=number_VALUE(++asukohaindeks,10);if(제한<1){tõrge_VALUE("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(siht<0)siht=asukohaindeks;else{tõrge_VALUE("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(같음(asukohaindeks,"-W")){Piirväärtus=number_VALUE(++asukohaindeks,10);if(Piirväärtus<1){tõrge_VALUE("ping: -W 1..10 seconds");return;}Piirväärtus*=1000;}
+            else if(siht<0)siht=asukohaindeks;else{tõrge_VALUE("사용법: ping [-c 횟수] [-W sekund] IPv4");return;}
         }
         if(siht<0 || !주소읽기(siht)){tõrge_VALUE("ping: an IPv4 address is required (DNS is not configured)");return;}
         int ADDRESS=ADDRESS_VALUE, 보낸수=0, RECEIVED_COUNT=0, 누적=0, 최솟값=100000, 최댓값=0;
@@ -96,8 +96,8 @@ public final class süsteem_tööriist {
         for(int tellimus_VALUE=1;tellimus_VALUE<=횟수 && 계속;tellimus_VALUE++) {
             int 처리값=Tahvel.saatma_vastus(ADDRESS,tellimus_VALUE);
             if(처리값<0){VIGA(처리값);break;}보낸수++;
-            int Käivita_2=Tahvel.밀리초();
-            while(Tahvel.응답읽기(0)==-11 && Tahvel.밀리초()-Käivita_2<제한)if(!ooteolek(1)){계속=false;break;}
+            int Käivita_2=Tahvel.millisekund();
+            while(Tahvel.응답읽기(0)==-11 && Tahvel.millisekund()-Käivita_2<Piirväärtus)if(!ooteolek(1)){계속=false;break;}
             if(!계속)break;
             if(Tahvel.응답읽기(0)==0){
                 int Aeg_VALUE=Tahvel.응답읽기(1);RECEIVED_COUNT++;누적+=Aeg_VALUE;if(Aeg_VALUE<최솟값)최솟값=Aeg_VALUE;if(Aeg_VALUE>최댓값)최댓값=Aeg_VALUE;
@@ -109,7 +109,7 @@ public final class süsteem_tööriist {
         if(RECEIVED_COUNT>0){단말.Kirjutamine("rtt min/avg/max = ");단말.number(최솟값);단말.문자('/');단말.number(누적/RECEIVED_COUNT);단말.문자('/');단말.number(최댓값);단말.Kirjutamine(" ms\n");}
         명령해석기.TULEMUS=계속?(RECEIVED_COUNT==0?1:0):130;
     }
-    static void saade_Tegevus() { 단말.Kirjutamine("up ");단말.number(Tahvel.밀리초()/1000);단말.Kirjutamine(" seconds\n"); }
+    static void saade_Tegevus() { 단말.Kirjutamine("up ");단말.number(Tahvel.millisekund()/1000);단말.Kirjutamine(" seconds\n"); }
     static void saade_Mälu() {
         number_kirje("ARM RAM KiB (firmware): ",Tahvel.päring_süsteem(0,0));
         number_kirje("Kernel image+BSS+stack KiB: ",Tahvel.päring_süsteem(1,0));
@@ -123,7 +123,7 @@ public final class süsteem_tööriist {
     }
     static void saade_Tasks() {
         단말.Kirjutamine("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.Kirjutamine("1 - RUN - - ");단말.number(Tahvel.밀리초());단말.Kirjutamine(" kernel/shell\n");
+        단말.Kirjutamine("1 - RUN - - ");단말.number(Tahvel.millisekund());단말.Kirjutamine(" kernel/shell\n");
         for(int INDEX=1;INDEX<3;INDEX++)if(Tahvel.tööüksus_Olek(INDEX)>0){단말.number(INDEX+1);단말.Kirjutamine(" - READY 64 - - kernel-task\n");}
         for(int INDEX=0;INDEX<4;INDEX++){
             int Olek_VALUE=Tahvel.päring_süsteem(20,INDEX);if(Olek_VALUE==0)continue;
@@ -134,7 +134,7 @@ public final class süsteem_tööriist {
     }
     static void saade_salvesti() {
         int 칸수=0, andmed_COUNT=0;
-        for(int INDEX=0;INDEX<Mälu_Failid.Fail_COUNT;INDEX++)if(Mälu_Failid.이름길이[INDEX]>0 || Mälu_Failid.viide_COUNT[INDEX]>0){칸수++;andmed_COUNT+=Mälu_Failid.길이[INDEX];}
+        for(int INDEX=0;INDEX<Mälu_Failid.Fail_COUNT;INDEX++)if(Mälu_Failid.이름길이[INDEX]>0 || Mälu_Failid.viide_COUNT[INDEX]>0){칸수++;andmed_COUNT+=Mälu_Failid.pikkus[INDEX];}
         단말.Kirjutamine("Filesystem Total Reserved Available Data Files Mount\nramfs ");단말.number(Mälu_Failid.Fail_COUNT*16384);단말.문자(' ');단말.number(칸수*16384);단말.문자(' ');단말.number((Mälu_Failid.Fail_COUNT-칸수)*16384);단말.문자(' ');단말.number(andmed_COUNT);단말.문자(' ');단말.number(칸수);단말.문자('/');단말.number(Mälu_Failid.Fail_COUNT);단말.Kirjutamine(" /\nBytes; each occupied slot reserves 16384 bytes. RAM only, not persistent disk.\n");
     }
     static void saade_olek() {
@@ -153,7 +153,7 @@ public final class süsteem_tööriist {
     }
     static void saade_spikker() {
         단말.Kirjutamine("--- Network / system commands ---\n");
-        for(int INDEX=0;INDEX<12;INDEX++){단말.Kirjutamine(표준말(INDEX));단말.Kirjutamine(" / ");단말.Kirjutamine(관리명령.Word_SMS(INDEX));단말.Kirjutamine(" : ");단말.Kirjutamine(관리명령.설명(INDEX));단말.문자(10);}
+        for(int INDEX=0;INDEX<12;INDEX++){단말.Kirjutamine(표준말(INDEX));단말.Kirjutamine(" / ");단말.Kirjutamine(관리명령.Word_SMS(INDEX));단말.Kirjutamine(" : ");단말.Kirjutamine(관리명령.Kirjeldus(INDEX));단말.문자(10);}
         단말.Kirjutamine("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.Kirjutamine("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.Kirjutamine("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

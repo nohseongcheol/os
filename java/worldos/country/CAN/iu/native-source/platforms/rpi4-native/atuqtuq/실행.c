@@ -11,3 +11,5 @@ int atuqtuq_pigiarli(int 전달값) {
 }
 void *memset(void *자료위치, int atuutilik, size_t 항목수) { unsigned char *namunngarvik_titiqqat = 자료위치; while (항목수--) *namunngarvik_titiqqat++ = atuutilik; return 자료위치; }
 void *memcpy(void *namunngarvik_titiqqat, const void *qimiaq_titiqqat, size_t 항목수) { unsigned char *첫째값 = namunngarvik_titiqqat; const unsigned char *둘째값 = qimiaq_titiqqat; while (항목수--) *첫째값++ = *둘째값++; return namunngarvik_titiqqat; }
+
+extern __typeof__(atuqtuq_pigiarli) user_start __attribute__((alias("atuqtuq_pigiarli")));

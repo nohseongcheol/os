@@ -53,7 +53,7 @@ def 시작():
     if sorted(чек_резолуција['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
         raise SystemExit('640×480, 1280×720, 1920×1080 стваран_подаци 화면 시험 필요')
     if 자바검사['korean_library_sha256'] != 해시(기준/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 Назад_вриједност 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java 시험 Назад_вриједност 라이브러리가 바뀌었습니다.')
     for назив in ('한국어통신시험','한국어예외시험'):
         if not any(унос_вриједност['name']==назив and унос_вриједност.get('openjdk_output_equal') for унос_вриједност in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+назив)

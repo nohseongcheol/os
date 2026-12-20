@@ -38,5 +38,168 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Manga_seting",
+      "오류": "Sayup",
+      "파일": "Inayap",
+      "도구": "Pambulig",
+      "취소": "Kanselar",
+      "둘": "darwa",
+      "암호": "Kontrasenya",
+      "언어": "pulong",
+      "이름": "ngaran",
+      "하나": "sara",
+      "내용": "sëlëd",
+      "넷째": "ikap_at",
+      "다섯째": "ikalima",
+      "둘째": "ikadarwa",
+      "셋째": "ikatlo",
+      "첫째": "una",
+      "test_언어": "test_pulong",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "내용": [
+      "sëlëd",
+      "wikt-native/Kinaray-a"
+    ],
+    "넷째": [
+      "ikap-at",
+      "number-tables/kinaraya.htm"
+    ],
+    "다섯째": [
+      "ikalima",
+      "number-tables/kinaraya.htm"
+    ],
+    "도구": [
+      "Pambulig",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "darwa",
+      "wikt/two",
+      {
+        "entry_language": "Kinaray-a",
+        "form": "*da-duha",
+        "language": "phi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "ikadarwa",
+      "number-tables/kinaraya.htm"
+    ],
+    "셋째": [
+      "ikatlo",
+      "number-tables/kinaraya.htm"
+    ],
+    "암호": [
+      "Kontrasenya",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "pulong",
+      "wd/Q34770"
+    ],
+    "이름": [
+      "ngaran",
+      "wd/Q82799"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "una",
+      "number-tables/kinaraya.htm"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "sara",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Kinaray-a/sëlëd": {
+      "url": "https://en.wiktionary.org/wiki/s%C3%ABl%C3%ABd#Kinaray-a",
+      "language": "krj"
+    },
+    "number-tables/kinaraya.htm": {
+      "language": "Kinaray-a",
+      "sha256": "6c4aa7e2937c91ae7fa47dfec4dfd013454930ad250249228b1b5aaada561ce2",
+      "url": "https://www.omniglot.com/language/numbers/kinaraya.htm"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_pulong",
+      "subject_role": "언어",
+      "attestation": [
+        "pulong",
+        "wd/Q34770"
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        }
+      }
+    }
   }
 }

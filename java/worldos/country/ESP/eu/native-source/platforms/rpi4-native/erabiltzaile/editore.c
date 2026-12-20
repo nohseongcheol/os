@@ -3,7 +3,7 @@
 #include "파일규약.h"
 #define editore_ahalmen 16384
 static unsigned char Testua[editore_ahalmen],desegin_datuak[editore_ahalmen],복사자료[editore_ahalmen],neurria_datuak[1024];
-static int luzera_balio,INDIZE_balio,맨위,왼쪽,변경됨,Txertatu,desegin_luzera,위쪽,desegin_Aldaketak,되돌림있음,kopiatu_luzera,사용량,ZUTABEAK=68,ERRENKADA_ZENBATU=19;
+static int luzera_balio,INDIZE_balio,맨위,ezker,변경됨,Txertatu,desegin_luzera,위쪽,desegin_Aldaketak,되돌림있음,kopiatu_luzera,사용량,ZUTABEAK=68,ERRENKADA_ZENBATU=19;
 static char fitxategi_sarrera_izen[64],Komandoa[128],Bilatu_sarrera[128];
 static const char *알림문="NORMAL  i:insert  :w:save  :q:quit";
 static unsigned zain_gako;
@@ -17,24 +17,24 @@ static int 이전항목(int datuak_kargu){if(datuak_kargu){datuak_kargu--;while(
 static int Hurrengoa_elementu(int datuak_kargu){if(datuak_kargu<luzera_balio){datuak_kargu++;while(datuak_kargu<luzera_balio&&(Testua[datuak_kargu]&192)==128)datuak_kargu++;}return datuak_kargu;}
 static int Exekutatu_2(int datuak_kargu){while(datuak_kargu>0&&Testua[datuak_kargu-1]!='\n')datuak_kargu--;return datuak_kargu;}
 static int amaitu_Geruzak(int datuak_kargu){while(datuak_kargu<luzera_balio&&Testua[datuak_kargu]!='\n')datuak_kargu++;return datuak_kargu;}
-static int 너비(unsigned karaktere_kode){return karaktere_kode>=196?2:1;}
-static int zutabe(int datuak_kargu){int karaktere_kode=0;for(int 순번=Exekutatu_2(datuak_kargu);순번<datuak_kargu;순번=Hurrengoa_elementu(순번))karaktere_kode+=Testua[순번]=='\t'?4-karaktere_kode%4:너비(Testua[순번]);return karaktere_kode;}
+static int zabalera(unsigned karaktere_kode){return karaktere_kode>=196?2:1;}
+static int zutabe(int datuak_kargu){int karaktere_kode=0;for(int 순번=Exekutatu_2(datuak_kargu);순번<datuak_kargu;순번=Hurrengoa_elementu(순번))karaktere_kode+=Testua[순번]=='\t'?4-karaktere_kode%4:zabalera(Testua[순번]);return karaktere_kode;}
 static void kontrol_puntu(void){for(int 순번=0;순번<luzera_balio;순번++)desegin_datuak[순번]=Testua[순번];desegin_luzera=luzera_balio;위쪽=INDIZE_balio;desegin_Aldaketak=변경됨;되돌림있음=1;}
 static void 바이트지우기(int 출발위치,int 도착위치){kontrol_puntu();for(int 순번=도착위치;순번<luzera_balio;순번++)Testua[출발위치+순번-도착위치]=Testua[순번];luzera_balio-=도착위치-출발위치;INDIZE_balio=출발위치;변경됨=1;}
 static int Erantsi_balio(const unsigned char *kate_datuak,int elementu_ZENBATU){if(elementu_ZENBATU>editore_ahalmen-luzera_balio){알림문="File full (16384 bytes)";return 0;}kontrol_puntu();for(int 순번=luzera_balio-1;순번>=INDIZE_balio;순번--)Testua[순번+elementu_ZENBATU]=Testua[순번];for(int 순번=0;순번<elementu_ZENBATU;순번++)Testua[INDIZE_balio+순번]=kate_datuak[순번];luzera_balio+=elementu_ZENBATU;INDIZE_balio+=elementu_ZENBATU;변경됨=1;return 1;}
-static void Bertikala(int 차이){int zutabe_kargu=zutabe(INDIZE_balio),datuak_kargu=Exekutatu_2(INDIZE_balio);if(차이<0){if(!datuak_kargu)return;datuak_kargu=Exekutatu_2(datuak_kargu-1);}else{datuak_kargu=amaitu_Geruzak(datuak_kargu);if(datuak_kargu==luzera_balio)return;datuak_kargu++;}int karaktere_kode=0;while(datuak_kargu<luzera_balio&&Testua[datuak_kargu]!='\n'&&karaktere_kode<zutabe_kargu){karaktere_kode+=Testua[datuak_kargu]=='\t'?4-karaktere_kode%4:너비(Testua[datuak_kargu]);datuak_kargu=Hurrengoa_elementu(datuak_kargu);}INDIZE_balio=datuak_kargu;}
+static void Bertikala(int 차이){int zutabe_kargu=zutabe(INDIZE_balio),datuak_kargu=Exekutatu_2(INDIZE_balio);if(차이<0){if(!datuak_kargu)return;datuak_kargu=Exekutatu_2(datuak_kargu-1);}else{datuak_kargu=amaitu_Geruzak(datuak_kargu);if(datuak_kargu==luzera_balio)return;datuak_kargu++;}int karaktere_kode=0;while(datuak_kargu<luzera_balio&&Testua[datuak_kargu]!='\n'&&karaktere_kode<zutabe_kargu){karaktere_kode+=Testua[datuak_kargu]=='\t'?4-karaktere_kode%4:zabalera(Testua[datuak_kargu]);datuak_kargu=Hurrengoa_elementu(datuak_kargu);}INDIZE_balio=datuak_kargu;}
 static void 화면그리기(void){
     if(INDIZE_balio>luzera_balio)INDIZE_balio=luzera_balio;if(맨위>INDIZE_balio)맨위=Exekutatu_2(INDIZE_balio);맨위=Exekutatu_2(맨위);
     int ERRENKADA_kargu=0;for(int 순번=맨위;순번<INDIZE_balio;순번++)if(Testua[순번]=='\n')ERRENKADA_kargu++;
     while(ERRENKADA_kargu>=ERRENKADA_ZENBATU-1){맨위=amaitu_Geruzak(맨위);if(맨위<luzera_balio)맨위++;ERRENKADA_kargu--;}
-    int zutabe_kargu=zutabe(INDIZE_balio);if(zutabe_kargu<왼쪽)왼쪽=zutabe_kargu;if(zutabe_kargu-왼쪽>=ZUTABEAK-1)왼쪽=zutabe_kargu-ZUTABEAK+2;
+    int zutabe_kargu=zutabe(INDIZE_balio);if(zutabe_kargu<ezker)ezker=zutabe_kargu;if(zutabe_kargu-ezker>=ZUTABEAK-1)ezker=zutabe_kargu-ZUTABEAK+2;
     글내보내기("\033[?25l");int datuak_kargu=맨위;
     for(int 반환값=0;반환값<ERRENKADA_ZENBATU-1;반환값++){
         eraman_balio(반환값+1,1);글내보내기("\033[0m\033[2K");int karaktere_kode=0,그려진상태=0;
         if(datuak_kargu>=luzera_balio&&반환값>ERRENKADA_kargu){글내보내기("\033[90m~\033[0m");continue;}
         while(datuak_kargu<luzera_balio&&Testua[datuak_kargu]!='\n'){
-            int Hurrengoa_Geruzak=Hurrengoa_elementu(datuak_kargu),너비값=Testua[datuak_kargu]=='\t'?4-karaktere_kode%4:너비(Testua[datuak_kargu]);
-            if(karaktere_kode>=왼쪽&&karaktere_kode-왼쪽+너비값<ZUTABEAK){
+            int Hurrengoa_Geruzak=Hurrengoa_elementu(datuak_kargu),너비값=Testua[datuak_kargu]=='\t'?4-karaktere_kode%4:zabalera(Testua[datuak_kargu]);
+            if(karaktere_kode>=ezker&&karaktere_kode-ezker+너비값<ZUTABEAK){
                 if(Testua[datuak_kargu]=='\t'){for(int 안쪽순번=0;안쪽순번<너비값;안쪽순번++)byte_datuak(' ');}else if(Testua[datuak_kargu]<32||Testua[datuak_kargu]==127){byte_datuak('?');}else for(int 안쪽순번=datuak_kargu;안쪽순번<Hurrengoa_Geruzak;안쪽순번++)byte_datuak(Testua[안쪽순번]);그려진상태+=너비값;
             }karaktere_kode+=너비값;datuak_kargu=Hurrengoa_Geruzak;
         }
@@ -45,7 +45,7 @@ static void 화면그리기(void){
     글내보내기("L");int Marra=1;for(int 순번=0;순번<INDIZE_balio;순번++)if(Testua[순번]=='\n')Marra++;수치(Marra);글내보내기(" ");
     // A second status is printed only when it fits; command/message is ASCII.
     if(알림문){int elementu_ZENBATU=0;글내보내기(" | ");while(알림문[elementu_ZENBATU]&&elementu_ZENBATU<20)byte_datuak(알림문[elementu_ZENBATU++]);}
-    Egoera_irudi=0;글내보내기("\033[0m");eraman_balio(ERRENKADA_kargu+1,zutabe_kargu-왼쪽+1);글내보내기("\033[?25h");출력비우기();
+    Egoera_irudi=0;글내보내기("\033[0m");eraman_balio(ERRENKADA_kargu+1,zutabe_kargu-ezker+1);글내보내기("\033[?25h");출력비우기();
 }
 static int 누름값(void){
     if(zain_gako){int 셋째순번=zain_gako;zain_gako=0;return 셋째순번;}

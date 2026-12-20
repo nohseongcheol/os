@@ -5,7 +5,7 @@ package Slovenský.vlastné;
 public final class datagram_Kanál {
     private final java.net.DatagramSocket 표준종단;
     private datagram_Kanál(int číslo_portu) throws vstup_a_výstup_výnimka {
-        try { 표준종단 = 통신.Otvoriť(číslo_portu);
+        try { 표준종단 = Komunikácia.Otvoriť(číslo_portu);
         } catch (java.io.IOException chyba) { throw CONVERT_výnimka.vstup_a_výstup(chyba); }
         catch (RuntimeException chyba) { throw CONVERT_výnimka.Vykonať_príkaz(chyba); }
     }
@@ -15,21 +15,21 @@ public final class datagram_Kanál {
         catch (RuntimeException chyba) { throw CONVERT_výnimka.Vykonať_príkaz(chyba); }
     }
     public void odoslať(String adresa, int číslo_portu, String údaje) throws vstup_a_výstup_výnimka {
-        try { 통신.odoslať(표준종단, adresa, číslo_portu, údaje);
+        try { Komunikácia.odoslať(표준종단, adresa, číslo_portu, údaje);
         } catch (java.io.IOException chyba) { throw CONVERT_výnimka.vstup_a_výstup(chyba); }
         catch (RuntimeException chyba) { throw CONVERT_výnimka.Vykonať_príkaz(chyba); }
     }
     public String dostať() throws vstup_a_výstup_výnimka {
-        try { return 통신.dostať(표준종단);
+        try { return Komunikácia.dostať(표준종단);
         } catch (java.io.IOException chyba) { throw CONVERT_výnimka.vstup_a_výstup(chyba); }
         catch (RuntimeException chyba) { throw CONVERT_výnimka.Vykonať_príkaz(chyba); }
     }
-    public void TIMEOUT(int 밀리초) throws vstup_a_výstup_výnimka {
-        try { 통신.TIMEOUT(표준종단, 밀리초);
+    public void TIMEOUT(int milisekunda) throws vstup_a_výstup_výnimka {
+        try { Komunikácia.TIMEOUT(표준종단, milisekunda);
         } catch (java.io.IOException chyba) { throw CONVERT_výnimka.vstup_a_výstup(chyba); }
         catch (RuntimeException chyba) { throw CONVERT_výnimka.Vykonať_príkaz(chyba); }
     }
     public int číslo_portu() { return 표준종단.getLocalPort(); }
     public boolean 닫힘() { return 표준종단.isClosed(); }
-    public void Zatvoriť() { 통신.Zatvoriť(표준종단); }
+    public void Zatvoriť() { Komunikácia.Zatvoriť(표준종단); }
 }

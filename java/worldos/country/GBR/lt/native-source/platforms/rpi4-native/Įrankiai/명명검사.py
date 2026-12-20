@@ -22,7 +22,7 @@ def Paleisti():
     가변매개함수 = set()
     나무들 = {}
     공용번역기들 = [saugykla_šaknis/'compiler/kompiliatorius.py', saugykla_šaknis/'compiler/기계어미리번역.py']
-    for KELIAS in list((Project_šaknis/'Įrankiai').glob('*.py')) + list((Project_šaknis/'예제').rglob('*.py')) + 공용번역기들:
+    for KELIAS in list((Project_šaknis/'Įrankiai').glob('*.py')) + list((Project_šaknis/'Pavyzdžiai').rglob('*.py')) + 공용번역기들:
         if KELIAS.name.endswith(('이름반영.py', '이름분석.py')): continue
         Failas_COUNT += 1
         나무 = ast.parse(KELIAS.read_text()); 나무들[KELIAS] = 나무
@@ -52,9 +52,9 @@ def Paleisti():
         이전, dabartinis_prekė, Procesas_VALUE_įrašas = Eilutė.split('\t')
         if not (Project_šaknis/dabartinis_prekė).is_file(): 실패들.append('judėti_VALUE Failas 없음: '+dabartinis_prekė)
         if Procesas_VALUE_įrašas == '호환진입점유지' and not (Project_šaknis/이전).is_file(): 실패들.append('호환 įrašas_p 없음: '+이전)
-    예제 = (Project_šaknis.parents[1]/'example/java/TinkloPavyzdys.java').read_text()
+    Pavyzdžiai = (Project_šaknis.parents[1]/'example/java/TinkloPavyzdys.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in Pavyzdžiai: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for KELIAS in sorted((Project_šaknis.parents[1]/'example/java').glob('*.java')):
@@ -69,14 +69,14 @@ def Paleisti():
             실패들.append(Pavadinimas_2+': Lietuvių 직접 구현에 표준 objektas_VALUE 래퍼가 남았습니다.')
     시언어예제 = (Project_šaknis.parents[1]/'example/c/TinkloPavyzdys.c').read_text()
     for Pavadinimas_2 in ('AF_INET', 'SOCK_DGRAM', 'IPPROTO_UDP', 'pk_sockaddr', 'sin_family', 'sin_port', 'sin_addr', 's_addr'):
-        if Pavadinimas_2 in 시언어예제: 실패들.append('C 통신 예제에 남은 표준 Pavadinimas_2: '+Pavadinimas_2)
+        if Pavadinimas_2 in 시언어예제: 실패들.append('C Ryšiai 예제에 남은 표준 Pavadinimas_2: '+Pavadinimas_2)
     파이썬예제 = (Project_šaknis.parents[1]/'example/python/TinkloPavyzdys.py').read_text()
-    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python 통신 예제에 남은 표준 išimtis 직접 naudoti_VALUE')
+    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python Ryšiai 예제에 남은 표준 išimtis 직접 naudoti_VALUE')
     머리 = (Project_šaknis.parents[1]/'posix-kor/arm64-native/포함/통신규약.h').read_text()
     for Pavadinimas_2 in ('debesis_Šeima', 'paketų_maršruto_schemos_jungtis', 'paketų_kelio_schema_protokolas', '통신주소', '인터넷통신주소', 'kurti_dalyvis', 'siųsti_paketų_kelio_schema_duomenys'):
-        if re.search(r'^#define\s+'+Pavadinimas_2+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 makrokomanda_VALUE naudoti_VALUE: '+Pavadinimas_2)
+        if re.search(r'^#define\s+'+Pavadinimas_2+r'\b', 머리, re.M): 실패들.append('C 직접 įgyvendinimas 대신 makrokomanda_VALUE naudoti_VALUE: '+Pavadinimas_2)
     자바파일수 = 0
-    for šaknis_VALUE in ('ŠALTINIS', 'naudotojas/자바', '한국어자바'):
+    for šaknis_VALUE in ('ŠALTINIS', 'naudotojas/Java', '한국어자바'):
         for KELIAS in (Project_šaknis/šaknis_VALUE).rglob('*.java'):
             자바파일수 += 1
             ŠALTINIS = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', KELIAS.read_text())
@@ -112,6 +112,6 @@ def Paleisti():
     vieta_VALUE = Project_šaknis/'build/verification/naming'; vieta_VALUE.mkdir(parents=True, exist_ok=True)
     (vieta_VALUE/'report.json').write_text(json.dumps(LOG_RECORD, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: Lietuvių deklaracija·Failas KELIAS·호환 įrašas_p·통신 예제')
+    print('PASS: Lietuvių deklaracija·Failas KELIAS·호환 įrašas_p·Ryšiai Pavyzdžiai')
 
 if __name__ == '__main__': Paleisti()

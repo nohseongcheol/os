@@ -21,11 +21,11 @@ int main(int 인수개수, char **Argument_Lëscht) {
     verifizéieren(BANNEN_Adress(종단점, (struct sockaddr *)&lokal_Beräich, sizeof lokal_Beräich) == 0);
     verifizéieren(통신주소읽기(종단점, (struct sockaddr *)&lokal_Beräich, &Längt_VALUE) == 0 && ntohs(lokal_Beräich.sin_port) >= 49152);
     verifizéieren(BANNEN_Adress(종단점, (struct sockaddr *)&lokal_Beräich, sizeof lokal_Beräich) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    verifizéieren(bind(둘째, (struct sockaddr *)&lokal_Beräich, sizeof lokal_Beräich) == -1 && errno == EADDRINUSE);
-    verifizéieren(close(둘째) == 0);
-    둘째 = dup(종단점);
-    verifizéieren(close(종단점) == 0); 종단점 = 둘째;
+    int zweet = socket(AF_INET, SOCK_DGRAM, 0);
+    verifizéieren(bind(zweet, (struct sockaddr *)&lokal_Beräich, sizeof lokal_Beräich) == -1 && errno == EADDRINUSE);
+    verifizéieren(close(zweet) == 0);
+    zweet = dup(종단점);
+    verifizéieren(close(종단점) == 0); 종단점 = zweet;
     Peer_VALUE.sin_family = AF_INET; Peer_VALUE.sin_port = 망차례짧은수(접속번호);
     verifizéieren(analyséieren_Reseau_Adress(AF_INET, "10.0.2.2", &Peer_VALUE.sin_addr) == 1);
     struct timeval Waart_VALUE = {0, 200000};

@@ -8,17 +8,17 @@ import java.util.List;
 /** DOS MBR의 네 기본 분할 영역을 읽는다. */
 public final class 기본분할영역표 {
     public static final class 분할영역 {
-        private final int 종류;
+        private final int lohavy;
         private final long 시작구역;
         private final long 구역수;
 
-        분할영역(int 종류, long 시작구역, long 구역수) {
-            this.종류 = 종류;
+        분할영역(int lohavy, long 시작구역, long 구역수) {
+            this.lohavy = lohavy;
             this.시작구역 = 시작구역;
             this.구역수 = 구역수;
         }
 
-        public int 종류() { return 종류; }
+        public int lohavy() { return lohavy; }
         public long 시작구역() { return 시작구역; }
         public long 구역수() { return 구역수; }
     }
@@ -28,24 +28,24 @@ public final class 기본분할영역표 {
                 || (첫구역[510] & 0xff) != 0x55 || (첫구역[511] & 0xff) != 0xaa) {
             throw new IllegalArgumentException("올바른 MBR이 아닙니다.");
         }
-        List<분할영역> 결과 = new ArrayList<분할영역>();
+        List<분할영역> vokatra = new ArrayList<분할영역>();
         for (int 번호 = 0; 번호 < 4; 번호++) {
-            int 위치 = 446 + 번호 * 16;
-            int 종류 = 첫구역[위치 + 4] & 0xff;
-            long Alefaso = 작은순서정수(첫구역, 위치 + 8);
-            long Habe = 작은순서정수(첫구역, 위치 + 12);
-            if (종류 != 0 && Habe != 0) {
-                결과.add(new 분할영역(종류, Alefaso, Habe));
+            int petraka = 446 + 번호 * 16;
+            int lohavy = 첫구역[petraka + 4] & 0xff;
+            long Alefaso = 작은순서정수(첫구역, petraka + 8);
+            long Habe = 작은순서정수(첫구역, petraka + 12);
+            if (lohavy != 0 && Habe != 0) {
+                vokatra.add(new 분할영역(lohavy, Alefaso, Habe));
             }
         }
-        return Collections.unmodifiableList(결과);
+        return Collections.unmodifiableList(vokatra);
     }
 
-    private long 작은순서정수(byte[] 자료, int 위치) {
-        return (자료[위치] & 0xffL)
-                | ((자료[위치 + 1] & 0xffL) << 8)
-                | ((자료[위치 + 2] & 0xffL) << 16)
-                | ((자료[위치 + 3] & 0xffL) << 24);
+    private long 작은순서정수(byte[] 자료, int petraka) {
+        return (자료[petraka] & 0xffL)
+                | ((자료[petraka + 1] & 0xffL) << 8)
+                | ((자료[petraka + 2] & 0xffL) << 16)
+                | ((자료[petraka + 3] & 0xffL) << 24);
     }
 }
 

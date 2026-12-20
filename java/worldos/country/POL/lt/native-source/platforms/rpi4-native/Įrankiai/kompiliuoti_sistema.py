@@ -35,7 +35,7 @@ def Paleisti():
     šriftas_duomenys = (Project_šaknis / 'vendor/terminal-font.bin').read_bytes()
     if len(šriftas_duomenys) != 65616 * 32 or hashlib.sha256(šriftas_duomenys).hexdigest() != šriftas_informacija['sha256']:
         raise SystemExit('Terminalas šriftas_VALUE Dydis/SHA256 불일치')
-    eksportuoti_lentelė = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.Išvestis', 'jshell_input': '셸입출력.입력', 'java_task': 'branduolys.작업', 'jfs_path_start': 'atmintis_Failai.kelias_Start',
+    eksportuoti_lentelė = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.Išvestis', 'jshell_input': '셸입출력.Įvesti', 'java_task': 'branduolys.작업', 'jfs_path_start': 'atmintis_Failai.kelias_Start',
                'jfs_path_byte': 'atmintis_Failai.kelias_baitas', 'jfs_open': 'atmintis_Failai.Atverti',
                'jfs_read': 'atmintis_Failai.Skaitymas', 'jfs_write': 'atmintis_Failai.Rašymas',
                'jfs_seek': 'atmintis_Failai.ieškoti_padėtis', 'jfs_close': 'atmintis_Failai.Užverti',
@@ -58,7 +58,7 @@ def Paleisti():
         if simbolis_VALUE.startswith('jstream_') or simbolis_VALUE.startswith('jnet_') and simbolis_VALUE not in ('jnet_put', 'jnet_get'):
             eksportuoti_lentelė[simbolis_VALUE.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = eksportuoti_lentelė.pop(simbolis_VALUE)
     예제들 = ['public final class paketas { public static void Parengti() {']
-    for KELIAS in sorted((Project_šaknis / '예제').iterdir()):
+    for KELIAS in sorted((Project_šaknis / 'Pavyzdžiai').iterdir()):
         if KELIAS.is_file():
             예제들.append('명령해석기.정적파일(%s, %s);' %
                 (json.dumps(KELIAS.name), json.dumps(KELIAS.read_text(encoding='utf-8'), ensure_ascii=True)))

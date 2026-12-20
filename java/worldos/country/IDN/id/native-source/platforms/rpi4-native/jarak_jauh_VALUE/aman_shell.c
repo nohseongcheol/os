@@ -26,12 +26,12 @@
 #include <string.h>
 extern uintptr_t 보드밀리초(void);
 extern uintptr_t 보드글자쓰기(uintptr_t);
-static struct assh_context_s *문맥;
+static struct assh_context_s *Konteks;
 static struct assh_session_s *koneksi_e05f319b;
 static struct assh_channel_s *Saluran_entri;
 static int Mendengarkan_peserta=-1,serekan_VALUE=-1,인증됨,셸시작됨,perintah_TYPE,mengakhiri_Status=-1,닫을예정,mulai_kesalahan,shell_Menunggu;
 static uintptr_t koneksi_TIME,재접속시각,닫는시각;
-static unsigned char 입력줄[8192],출력줄[65536];
+static unsigned char Baris_masukan[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *Kata_SMS,unsigned VALUE) {
     while(*Kata_SMS)보드글자쓰기(*Kata_SMS++);
@@ -61,11 +61,11 @@ static void Tutup_koneksi(void) {
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
 int 원격입력넣기(const unsigned char *data,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=data[순번];return 수;
+    if(수>sizeof(Baris_masukan)-입력수)return -11;
+    for(unsigned 순번=0;순번<수;순번++)Baris_masukan[(입력앞+입력수++)%sizeof(Baris_masukan)]=data[순번];return 수;
 }
 int 원격입력(void) {
-    if(!입력수)return -1;int karakter_VALUE=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return karakter_VALUE;
+    if(!입력수)return -1;int karakter_VALUE=Baris_masukan[입력앞];입력앞=(입력앞+1)%sizeof(Baris_masukan);입력수--;return karakter_VALUE;
 }
 void 원격출력(unsigned char karakter_VALUE) {
     if(!셸시작됨||닫을예정)return;
@@ -78,8 +78,8 @@ uintptr_t Papan_mengakhiri_jarak_jauh_perintah(uintptr_t Status_VALUE){if(셸시
 uintptr_t Papan_jarak_jauh_tunggu(uintptr_t Status_VALUE){shell_Menunggu=Status_VALUE!=0;return 0;}
 static int Siapkan_shell(void) {
     if(Mendengarkan_peserta>=0)return 0;
-    if(!문맥){
-        assh_status_t galat=assh_context_create(&문맥,ASSH_SERVER,Siapkan_Memori,0,&acak_generator,0);
+    if(!Konteks){
+        assh_status_t galat=assh_context_create(&Konteks,ASSH_SERVER,Siapkan_Memori,0,&acak_generator,0);
         if(galat)return -5;
         /* Explicit allowlist: no CBC, chacha20-poly1305, SHA1 MAC or compression.
          * Classic AES-CTR + HMAC-SHA256 avoids the affected Terrapin modes.
@@ -89,12 +89,12 @@ static int Siapkan_shell(void) {
             &assh_sign_builtin_nistp256.algo_wk.algo,
             &assh_cipher_builtin_aes128_ctr.algo,
             &assh_mac_builtin_sha256.algo,&assh_compress_none.algo,0};
-        galat=assh_algo_register(문맥,ASSH_SAFETY_WEAK,metode_MODE);
-        if(!galat)galat=assh_service_register_va(문맥,&assh_service_userauth_server,&assh_service_connection,NULL);
+        galat=assh_algo_register(Konteks,ASSH_SAFETY_WEAK,metode_MODE);
+        if(!galat)galat=assh_service_register_va(Konteks,&assh_service_userauth_server,&assh_service_connection,NULL);
         const uint8_t *열쇠=Ponsel_Kunci;
-        if(!galat)galat=assh_key_load(문맥,assh_context_keys(문맥),&assh_key_builtin_ecdsa_nist,
+        if(!galat)galat=assh_key_load(Konteks,assh_context_keys(Konteks),&assh_key_builtin_ecdsa_nist,
             ASSH_ALGO_SIGN,ASSH_KEY_FMT_PV_PEM_ASN1,&열쇠,sizeof(Ponsel_Kunci));
-        if(galat){진단("SSH init error ",galat);assh_context_release(문맥);문맥=0;return -5;}
+        if(galat){진단("SSH init error ",galat);assh_context_release(Konteks);Konteks=0;return -5;}
     }
     int port_VALUE=통신끝점만들기(1);if(port_VALUE<0)return port_VALUE;통신주소재사용(port_VALUE);
     int hasil=망주소묶기(port_VALUE,0,22);if(!hasil)hasil=연결기다리기(port_VALUE);
@@ -137,7 +137,7 @@ static void handel_permintaan(struct assh_event_request_s *Even) {
         for(unsigned 순번=0;순번<panjang_VALUE;순번++)if(!perintah[순번])return;
         perintah_TYPE=1;
     }else if(!같은말(&Even->type,"shell")||Even->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<panjang_VALUE+2)return;
+    if(sizeof(Baris_masukan)-입력수<panjang_VALUE+2)return;
     const unsigned char 지움=21,끝=13;
     원격입력넣기(&지움,1);if(panjang_VALUE)원격입력넣기(perintah,panjang_VALUE);원격입력넣기(&끝,1);
     셸시작됨=1;Even->reply=ASSH_CONNECTION_REPLY_SUCCESS;
@@ -148,7 +148,7 @@ void 원격살피기(void) {
     if(Mendengarkan_peserta<0)return;
     uintptr_t NOW_VALUE=보드밀리초();
     if(serekan_VALUE<0){if(NOW_VALUE<재접속시각)return;serekan_VALUE=망연결받기(Mendengarkan_peserta);if(serekan_VALUE<0)return;
-        koneksi_TIME=NOW_VALUE;assh_status_t galat=assh_session_create(문맥,&koneksi_e05f319b);
+        koneksi_TIME=NOW_VALUE;assh_status_t galat=assh_session_create(Konteks,&koneksi_e05f319b);
         if(galat){koneksi_e05f319b=0;진단("SSH session error ",galat);Tutup_koneksi();return;}}
     if((!인증됨&&NOW_VALUE-koneksi_TIME>30000)||닫을예정==2||(닫을예정&&NOW_VALUE>=닫는시각)){Tutup_koneksi();return;}
     if(Saluran_entri&&셸시작됨&&!닫을예정) {
@@ -187,8 +187,8 @@ void 원격살피기(void) {
             struct assh_event_userauth_server_password_s *data=&Even.userauth_server.password;
             if(같은말(&data->username,"user")&&data->password.size<=256&&!data->new_password.size) {
                 unsigned char ringkasan_VALUE[32];jarak_jauh_ringkasan(data->password.data,data->password.size,ringkasan_VALUE);
-                unsigned 차이=0;for(unsigned 순번=0;순번<32;순번++)차이|=ringkasan_VALUE[순번]^shell_sandi_ringkasan[순번];memset(ringkasan_VALUE,0,32);
-                if(!차이)data->result=ASSH_SERVER_PWSTATUS_SUCCESS;
+                unsigned selisih=0;for(unsigned 순번=0;순번<32;순번++)selisih|=ringkasan_VALUE[순번]^shell_sandi_ringkasan[순번];memset(ringkasan_VALUE,0,32);
+                if(!selisih)data->result=ASSH_SERVER_PWSTATUS_SUCCESS;
             }break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_SUCCESS: 인증됨=1;break;
@@ -203,7 +203,7 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *data=&Even.connection.channel_data;
             if(!셸시작됨||data->ch!=Saluran_entri||data->ext){putuskan_sambungan_peserta=1;break;}
-            unsigned 수=data->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
+            unsigned 수=data->data.size;if(수>sizeof(Baris_masukan)-입력수)수=sizeof(Baris_masukan)-입력수;
             for(unsigned 순번=0;순번<수;순번++)if(data->data.data[순번]==4){mengakhiri_Status=0;수=순번;data->transferred=data->data.size;break;}
             원격입력넣기(data->data.data,수);if(!data->transferred)data->transferred=수;
             if(!수&&mengakhiri_Status<0)쉬기=1;

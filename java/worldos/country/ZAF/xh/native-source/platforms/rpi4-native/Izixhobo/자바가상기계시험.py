@@ -13,7 +13,7 @@ def Phumeza():
     출력결과 = 기준 / 'build/verification/jvm'
     iklasi_indlela = 출력결과 / 'classes'; iklasi_indlela.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = 기준 / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((기준 / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((기준 / '시험/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(iklasi_indlela)] + [str(uluhlu_lweekharektha_iingcombolo) for uluhlu_lweekharektha_iingcombolo in 원문목록])
     시험목록 = [('객체시험', ['Ngasemva_ixabiso', 'isebe_ixabiso', '계산가능']), ('예외시험', []), ('모음시험', []),
              ('가닥시험', ['ikhawunta_ixabiso', 'umsebenzi_Isenzo', 'ithredi_ixabiso']), ('한글시험', []), ('통신시험', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('qinisekisa.꾸러미시험', []), ('진입호환시험', [])]
@@ -27,7 +27,7 @@ def Phumeza():
             명령인수 = ['python3', str(기준 / 'Izixhobo/ukwenza_ifayile.py'), str(iklasi_indlela / (Igama.replace('.', '/') + '.class'))]
             if '.' in Igama: 명령인수 += ['--class-name', Igama]
             for 포함항목 in 포함인수: 명령인수 += ['--include', str(iklasi_indlela / (포함항목 + '.class'))]
-            if Igama == '한글소스': 명령인수[2] = str(기준 / '시험/자바/한글소스.java')
+            if Igama == '한글소스': 명령인수[2] = str(기준 / '시험/Java/한글소스.java')
             완료량 = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             실제결과 = 완료량.stdout.decode('utf-8').replace('\r\n', '\n')
             (출력결과 / (Igama + '.log')).write_text(실제결과, encoding='utf-8')

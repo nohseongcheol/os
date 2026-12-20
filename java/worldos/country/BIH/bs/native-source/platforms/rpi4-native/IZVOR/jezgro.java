@@ -61,18 +61,18 @@ public final class jezgro {
         potvrditi(zadatak_SUM[1] == 155 && zadatak_SUM[2] == 265, 23);
         단말.Piši("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int Vertikalno_položaj, int 너비, int 높이, int 색) {
-        for (int Y_koordinata = Vertikalno_položaj; Y_koordinata < Vertikalno_položaj + 높이; Y_koordinata++)
-            for (int koordinata_x = 가로; koordinata_x < 가로 + 너비; koordinata_x++) ploča.화면점(koordinata_x, Y_koordinata, 색);
+    static void pravougaonik(int 가로, int Vertikalno_položaj, int širina, int visina, int boja) {
+        for (int Y_koordinata = Vertikalno_položaj; Y_koordinata < Vertikalno_položaj + visina; Y_koordinata++)
+            for (int koordinata_x = 가로; koordinata_x < 가로 + širina; koordinata_x++) ploča.화면점(koordinata_x, Y_koordinata, boja);
     }
-    static void 화면() {
+    static void Ekran() {
         if (ploča.화면준비() == 0) { 단말.Piši("FRAMEBUFFER unavailable\n"); return; }
-        사각형(0, 0, ploča.화면너비(), ploča.화면높이(), 0x302018);
-        사각형(40, 40, 560, 400, 0xefe8e2);
-        사각형(40, 40, 560, 40, 0x905020);
-        사각형(60, 110, 240, 140, 0x90b050);
-        사각형(320, 110, 260, 140, 0xd0a040);
-        사각형(60, 290, 520, 120, 0xd8d0c8);
+        pravougaonik(0, 0, ploča.화면너비(), ploča.화면높이(), 0x302018);
+        pravougaonik(40, 40, 560, 400, 0xefe8e2);
+        pravougaonik(40, 40, 560, 40, 0x905020);
+        pravougaonik(60, 110, 240, 140, 0x90b050);
+        pravougaonik(320, 110, 260, 140, 0xd0a040);
+        pravougaonik(60, 290, 520, 120, 0xd8d0c8);
         단말.Piši("FRAMEBUFFER PASS "); 단말.수(ploča.화면너비()); 단말.문자('x');
         단말.수(ploča.화면높이()); 단말.Piši(" RGB32 (drawing only)\n");
     }
@@ -115,7 +115,7 @@ public final class jezgro {
         계산시험();
         씨시험();
         작업시험();
-        화면();
+        Ekran();
         사용자시험();
         통신시험();
         단말.Piši("NATIVE READY\n");

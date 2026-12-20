@@ -2,11 +2,11 @@
 import jkoros as 운영체제
 import sys as 실행환경
 
-def 출력(*값, 사이=" ", 끝="\n", **기존인수):
+def 출력(*Halaga, 사이=" ", 끝="\n", **기존인수):
     # 기존 print의 sep/end 인수도 연결부에서 호환한다.
     if "sep" not in 기존인수: 기존인수["sep"] = 사이
     if "end" not in 기존인수: 기존인수["end"] = 끝
-    print(*값, **기존인수)
+    print(*Halaga, **기존인수)
 
 정수 = int
 명령인수 = 실행환경.argv
@@ -21,8 +21,8 @@ class 운영체제오류(OSError):
 def 운영호출(함수, *인수):
     try:
         return 함수(*인수)
-    except OSError as 오류:
-        번호 = 오류.args[0] if 오류.args else 0
+    except OSError as Sala:
+        번호 = Sala.args[0] if Sala.args else 0
         raise 운영체제오류(번호)
 
 def 글부호화(글):

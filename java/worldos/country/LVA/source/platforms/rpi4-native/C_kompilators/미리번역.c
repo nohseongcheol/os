@@ -8,13 +8,13 @@
 #include <stdarg.h>
 #include <string.h>
 #include <stdint.h>
-static unsigned char dati[16384];static unsigned 길이,pašreizējais_amats;static int informācijas_tehnoloģija_nederīgs;
+static unsigned char dati[16384];static unsigned garums,pašreizējais_amats;static int informācijas_tehnoloģija_nederīgs;
 static unsigned atzīmes_Saraksts[512],첫째값[512],SECOND_VALUE[512],konstante_kopa,pašreizējais_klase;
 static char Teksts[65536];static unsigned teksta_lielums;
 typedef struct {unsigned konfigurācija_Background_Intelligent_Transfer_Service,Nosaukums,서술값,명령열,Izmērs,지역변수들,kopa_Krātuve;} metode_ievade;
 static metode_ievade 메소드목록[64];static unsigned 메소드개수;
 static unsigned lauka_nosaukums[64],필드서술[64],lauks_konstante[64],필드개수;
-static unsigned TAKE_VALUE(unsigned krājums_COUNT){if(pašreizējais_amats>길이||krājums_COUNT>길이-pašreizējais_amats){informācijas_tehnoloģija_nederīgs=1;return 0;}unsigned dati_amats=pašreizējais_amats;pašreizējais_amats+=krājums_COUNT;return dati_amats;}
+static unsigned TAKE_VALUE(unsigned krājums_COUNT){if(pašreizējais_amats>garums||krājums_COUNT>garums-pašreizējais_amats){informācijas_tehnoloģija_nederīgs=1;return 0;}unsigned dati_amats=pašreizējais_amats;pašreizējais_amats+=krājums_COUNT;return dati_amats;}
 static unsigned byte_dati(void){unsigned dati_amats=TAKE_VALUE(1);return informācijas_tehnoloģija_nederīgs?0:dati[dati_amats];}
 static unsigned 절반값(void){unsigned x_koordināta=byte_dati();return x_koordināta<<8|byte_dati();}
 static uint32_t 가득참(void){uint32_t x_koordināta=절반값();return x_koordināta<<16|절반값();}
@@ -61,7 +61,7 @@ static int 해석하기(void){
         metode_ievade*Grupa_mainīt_izmērus=메소드목록+순번;Grupa_mainīt_izmērus->konfigurācija_Background_Intelligent_Transfer_Service=절반값();Grupa_mainīt_izmērus->Nosaukums=절반값();Grupa_mainīt_izmērus->서술값=절반값();unsigned ievade_COUNT=절반값();
         for(unsigned 안쪽순번=0;안쪽순번<ievade_COUNT&&!informācijas_tehnoloģija_nederīgs;안쪽순번++){
             unsigned Nosaukums=절반값(),Izmērs=가득참(),Palaist=pašreizējais_amats;
-            if(Izmērs>길이-pašreizējais_amats)return -1;
+            if(Izmērs>garums-pašreizējais_amats)return -1;
             if(UNICODE_VALUE(Nosaukums,"Code")){
                 Grupa_mainīt_izmērus->kopa_Krātuve=절반값();Grupa_mainīt_izmērus->지역변수들=절반값();Grupa_mainīt_izmērus->Izmērs=가득참();Grupa_mainīt_izmērus->명령열=TAKE_VALUE(Grupa_mainīt_izmērus->Izmērs);
                 if(Grupa_mainīt_izmērus->kopa_Krātuve>128||Grupa_mainīt_izmērus->지역변수들>128||Grupa_mainīt_izmērus->Izmērs>8192||절반값())return -1;atribūti();
@@ -70,7 +70,7 @@ static int 해석하기(void){
         }
         if(!UNICODE_VALUE(Grupa_mainīt_izmērus->Nosaukums,"<init>")&&(!(Grupa_mainīt_izmērus->konfigurācija_Background_Intelligent_Transfer_Service&8)||(Grupa_mainīt_izmērus->konfigurācija_Background_Intelligent_Transfer_Service&(0x100|0x20))||!Grupa_mainīt_izmērus->Izmērs))return -1;
     }
-    atribūti();return informācijas_tehnoloģija_nederīgs||pašreizējais_amats!=길이?-1:0;
+    atribūti();return informācijas_tehnoloģija_nederīgs||pašreizējais_amats!=garums?-1:0;
 }
 static void konstante_VALUE(unsigned identifikators_VALUE){
     if(!identifikators_VALUE||identifikators_VALUE>=konstante_kopa){informācijas_tehnoloģija_nederīgs=1;return;}
@@ -102,8 +102,8 @@ static void kompilēt_metode(unsigned LOOKUP_INDEX){
     내보내기("static W m%u(",LOOKUP_INDEX);for(int 순번=0;순번<krājums_COUNT;순번++)내보내기(순번?",W a%d":"W a%d",순번);if(!krājums_COUNT)내보내기("void");
     if((unsigned)krājums_COUNT>Grupa_mainīt_izmērus->지역변수들){informācijas_tehnoloģija_nederīgs=1;return;}
     내보내기("){W v[%u]={0},s[128],x[16];int sp=0;W q,r;\n",Grupa_mainīt_izmērus->지역변수들?Grupa_mainīt_izmērus->지역변수들:1);for(int 순번=0;순번<krājums_COUNT;순번++)내보내기("v[%d]=a%d;",순번,순번);
-    unsigned 저장값=길이;길이=Grupa_mainīt_izmērus->명령열+Grupa_mainīt_izmērus->Izmērs;pašreizējais_amats=Grupa_mainīt_izmērus->명령열;
-    while(pašreizējais_amats<길이&&!informācijas_tehnoloģija_nederīgs){unsigned komanda_amats=pašreizējais_amats-Grupa_mainīt_izmērus->명령열,operācija_VALUE=byte_dati();내보내기("L%u:;",komanda_amats);
+    unsigned 저장값=garums;garums=Grupa_mainīt_izmērus->명령열+Grupa_mainīt_izmērus->Izmērs;pašreizējais_amats=Grupa_mainīt_izmērus->명령열;
+    while(pašreizējais_amats<garums&&!informācijas_tehnoloģija_nederīgs){unsigned komanda_amats=pašreizējais_amats-Grupa_mainīt_izmērus->명령열,operācija_VALUE=byte_dati();내보내기("L%u:;",komanda_amats);
         if(operācija_VALUE==0){}
         else if(operācija_VALUE==1)내보내기("P(0);");
         else if(operācija_VALUE>=2&&operācija_VALUE<=8)내보내기("P(%uU);",operācija_VALUE-3);
@@ -140,7 +140,7 @@ static void kompilēt_metode(unsigned LOOKUP_INDEX){
         if(informācijas_tehnoloģija_nederīgs)printf("jaot: method %u bytecode %u at %u unsupported or malformed\n",LOOKUP_INDEX,operācija_VALUE,komanda_amats);
         내보내기("\n");
     }
-    길이=저장값;내보내기("jfail();return 0;}\n");
+    garums=저장값;내보내기("jfail();return 0;}\n");
 }
 static unsigned virkne_vienība(unsigned *dati_amats,unsigned beigt_zvanu_Nobīde){
     if(*dati_amats>=beigt_zvanu_Nobīde){informācijas_tehnoloģija_nederīgs=1;return 0;}unsigned koda_punkts=dati[(*dati_amats)++];
@@ -165,8 +165,8 @@ const char *자바미리번역원문(const char*Nosaukums){
     size_t krājums_COUNT=strlen(Nosaukums);
     if(krājums_COUNT>4&&!strcmp(Nosaukums+krājums_COUNT-4,".jar")){
         if(꾸러미열기(Nosaukums)<0){printf("jaot: invalid JAR/Main-Class\n");return 0;}char CEĻŠ[256];const char*ievade_metode=꾸러미진입클래스();krājums_COUNT=strlen(ievade_metode);if(krājums_COUNT+6>=sizeof(CEĻŠ))return 0;
-        for(unsigned 순번=0;순번<krājums_COUNT;순번++)CEĻŠ[순번]=ievade_metode[순번]=='.'?'/':ievade_metode[순번];strcpy(CEĻŠ+krājums_COUNT,".class");int ievade_COUNT=꾸러미읽기(CEĻŠ,dati,sizeof(dati));if(ievade_COUNT<0)return 0;길이=ievade_COUNT;
-    }else{intptr_t Fails_turis=사용자호출(3,(uintptr_t)Nosaukums,0,0,0,0,0);if(Fails_turis<0)return 0;intptr_t ievade_COUNT=사용자호출(9,Fails_turis,0,0,0,0,0);if(ievade_COUNT<0||ievade_COUNT>sizeof(dati)){사용자호출(4,Fails_turis,0,0,0,0,0);return 0;}intptr_t RECEIVED_COUNT=사용자호출(2,Fails_turis,(uintptr_t)dati,ievade_COUNT,0,0,0);사용자호출(4,Fails_turis,0,0,0,0,0);if(RECEIVED_COUNT!=ievade_COUNT)return 0;길이=ievade_COUNT;}
+        for(unsigned 순번=0;순번<krājums_COUNT;순번++)CEĻŠ[순번]=ievade_metode[순번]=='.'?'/':ievade_metode[순번];strcpy(CEĻŠ+krājums_COUNT,".class");int ievade_COUNT=꾸러미읽기(CEĻŠ,dati,sizeof(dati));if(ievade_COUNT<0)return 0;garums=ievade_COUNT;
+    }else{intptr_t Fails_turis=사용자호출(3,(uintptr_t)Nosaukums,0,0,0,0,0);if(Fails_turis<0)return 0;intptr_t ievade_COUNT=사용자호출(9,Fails_turis,0,0,0,0,0);if(ievade_COUNT<0||ievade_COUNT>sizeof(dati)){사용자호출(4,Fails_turis,0,0,0,0,0);return 0;}intptr_t RECEIVED_COUNT=사용자호출(2,Fails_turis,(uintptr_t)dati,ievade_COUNT,0,0,0);사용자호출(4,Fails_turis,0,0,0,0,0);if(RECEIVED_COUNT!=ievade_COUNT)return 0;garums=ievade_COUNT;}
     if(해석하기()<0){printf("jaot: requires static Java 8 int/reference subset without exceptions\n");return 0;}
     내보내기("typedef unsigned long W; extern void jfail(void);extern void jpush(W*,int*,W);extern W jpop(W*,int*);extern W jarray(int);extern W*jindex(W,int);extern int jlength(W),jdivide(int,int,int);extern void jprint(W,int,int);extern W jfread(W),jfwrite(W,W);static W fields[64];\n#define P(x) jpush(s,&sp,(W)(x))\n#define Q() jpop(s,&sp)\n");
     for(unsigned 순번=1;순번<konstante_kopa&&!informācijas_tehnoloģija_nederīgs;순번++)if(atzīmes_Saraksts[순번]==8)virkne_konstante(순번);
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Nosaukums){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",ieejas_punkts);
     return informācijas_tehnoloģija_nederīgs?0:Teksts;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

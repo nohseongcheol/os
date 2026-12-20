@@ -21,5 +21,5 @@ if __name__ == '__main__':
     인수해석.add_argument('--classes', type=Path, default=Path(__file__).resolve().parent / 'classes')
     인수해석.add_argument('--text', default='한글 😀')
     인수 = 인수해석.parse_args()
-    print('Python → Reo_Māori.자바.문자.waehere_pūāhua_COUNT:',
+    print('Python → Reo_Māori.Java.문자.waehere_pūāhua_COUNT:',
           waehere_pūāhua_COUNT(인수.text, 인수.jar, 인수.classes))

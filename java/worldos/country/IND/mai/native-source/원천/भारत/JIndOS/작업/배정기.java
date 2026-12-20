@@ -6,7 +6,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Queue;
 import भारत.JIndOS.기억공간.쪽관리자;
-import भारत.JIndOS.파일체계.파일서술자표;
+import भारत.JIndOS.फाइल_सिस्टम.파일서술자표;
 
 /** 과정 식별자와 라운드로빈 준비 대기열을 관리한다. */
 public final class 배정기 {
@@ -60,9 +60,9 @@ public final class 배정기 {
                 continue;
             }
             if (후보.상태() == 과정상태.종료) {
-                int 결과 = (후보.종료값() & 0xff) << 8;
+                int नतीजा = (후보.종료값() & 0xff) << 8;
                 과정들.remove(Integer.valueOf(후보.식별자()));
-                return 결과;
+                return नतीजा;
             }
             return 기다리지않음 ? 0 : -11;
         }

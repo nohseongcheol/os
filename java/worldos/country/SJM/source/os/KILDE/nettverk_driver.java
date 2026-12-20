@@ -31,9 +31,9 @@ public final class nettverk_driver {
 
     static boolean tilbakestill_VERDI() {
         enhet_VERDI.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int Kjør_2 = enhet_VERDI.밀리초();
+        int Kjør_2 = enhet_VERDI.millisekund();
         while ((enhet_VERDI.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (enhet_VERDI.밀리초() - Kjør_2 > 100) return false;
+            if (enhet_VERDI.millisekund() - Kjør_2 > 100) return false;
         motta_plassere = 0; 송신칸 = 0;
         enhet_VERDI.입출력정수쓰기(입출력기준주소 + 0x30, enhet_VERDI.nettverk_Minne());
         for (int INDEKS = 0; INDEKS < 4; INDEKS++) enhet_VERDI.입출력정수쓰기(입출력기준주소 + 0x20 + INDEKS * 4, enhet_VERDI.nettverk_Minne() + 12288);
@@ -49,16 +49,16 @@ public final class nettverk_driver {
         if (입출력기준주소 == 0) return -19;
         if (lengde_VERDI < 14 || lengde_VERDI > 1514) return -90;
         int status_port = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int Kjør_2 = enhet_VERDI.밀리초();
+        int Kjør_2 = enhet_VERDI.millisekund();
         while ((enhet_VERDI.입출력정수읽기(status_port) & 0x2000) == 0)
-            if (enhet_VERDI.밀리초() - Kjør_2 > 100) return -110;
+            if (enhet_VERDI.millisekund() - Kjør_2 > 100) return -110;
         int Størrelse = lengde_VERDI < 60 ? 60 : lengde_VERDI;
         for (int INDEKS = 0; INDEKS < Størrelse; INDEKS++)
             enhet_VERDI.skrive_Minne(enhet_VERDI.nettverk_Minne() + 12288 + INDEKS, INDEKS < lengde_VERDI ? data[INDEKS] : 0);
         enhet_VERDI.입출력정수쓰기(status_port, Størrelse | 0x00080000);
-        Kjør_2 = enhet_VERDI.밀리초();
+        Kjør_2 = enhet_VERDI.millisekund();
         while ((enhet_VERDI.입출력정수읽기(status_port) & 0xe0008000) == 0)
-            if (enhet_VERDI.밀리초() - Kjør_2 > 100) return -110;
+            if (enhet_VERDI.millisekund() - Kjør_2 > 100) return -110;
         if ((enhet_VERDI.입출력정수읽기(status_port) & 0x8000) == 0) { feil_ANTALL++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;

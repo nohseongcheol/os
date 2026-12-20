@@ -37,10 +37,10 @@ public final class 문자 {
         for (int Loop_INDEX = 0; Loop_INDEX < bajt_VALUE.length;) {
             int kodi_i_karakterit = bajt_VALUE[Loop_INDEX++] & 255, 수 = kodi_i_karakterit < 128 ? 0 : kodi_i_karakterit >= 194 && kodi_i_karakterit < 224 ? 1 : kodi_i_karakterit >= 224 && kodi_i_karakterit < 240 ? 2 : kodi_i_karakterit >= 240 && kodi_i_karakterit <= 244 ? 3 : -1;
             if (수 < 0 || bajt_VALUE.length - Loop_INDEX < 수) throw new i_pavlefshëm_argument_përjashtim("잘못된 UTF-8");
-            int 최소 = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
+            int Minimum = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
             if (수 > 0) kodi_i_karakterit &= (1 << (6 - 수)) - 1;
             for (int bashkim_i_brendshëm_pozicioni = 0; bashkim_i_brendshëm_pozicioni < 수; bashkim_i_brendshëm_pozicioni++) { int PAS_VALUE = bajt_VALUE[Loop_INDEX++] & 255; if ((PAS_VALUE & 192) != 128) throw new i_pavlefshëm_argument_përjashtim("잘못된 UTF-8"); kodi_i_karakterit = kodi_i_karakterit << 6 | PAS_VALUE & 63; }
-            if (kodi_i_karakterit < 최소 || kodi_i_karakterit > 0x10ffff || kodi_i_karakterit >= 0xd800 && kodi_i_karakterit <= 0xdfff) throw new i_pavlefshëm_argument_përjashtim("잘못된 UTF-8");
+            if (kodi_i_karakterit < Minimum || kodi_i_karakterit > 0x10ffff || kodi_i_karakterit >= 0xd800 && kodi_i_karakterit <= 0xdfff) throw new i_pavlefshëm_argument_përjashtim("잘못된 UTF-8");
             if (kodi_i_karakterit < 65536) llogaritje.append((char)kodi_i_karakterit);
             else { kodi_i_karakterit -= 65536; llogaritje.append((char)(0xd800 | kodi_i_karakterit >> 10)); llogaritje.append((char)(0xdc00 | kodi_i_karakterit & 1023)); }
         }

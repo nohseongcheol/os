@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.Именик_VALUE = Path(self.임시.name)
 
-    def изгради_извор(self, ИЗВОР, 추가=None, 성공=True, цел='linux', 내보냄=None):
+    def изгради_извор(self, ИЗВОР, 추가=None, успех=True, цел='linux', 내보냄=None):
         патека_Список = []
         for Име, Содржина_VALUE in dict({'시험': ИЗВОР}, **(추가 or {})).items():
             ПАТЕКА = self.Именик_VALUE / (Име + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: Команда += ['--export', 내보냄]
         мерка = subprocess.run(Команда + патека_Список,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if успех:
             self.assertEqual(мерка.returncode, 0, мерка.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(мерка.returncode, 0)
@@ -89,10 +89,10 @@ class 네이티브시험(unittest.TestCase):
     def test_정적필드와인수순서(self):
         self.자바대조('''public class 시험 {
             static int VALUE = 보조.초기값();
-            static int 계산(int 가, int 나, int 다, int 라, int 마) {
+            static int калкулација(int 가, int 나, int 다, int 라, int 마) {
                 return 가 + 나 * 2 + 다 * 3 + 라 * 4 + 마 * 5;
             }
-            public static int Изврши_2() { return 계산(1, 2, 3, 4, VALUE) + 보조.Читај(); }
+            public static int Изврши_2() { return калкулација(1, 2, 3, 4, VALUE) + 보조.Читај(); }
         }''', {'보조': '''public class 보조 {
             static int VALUE = 3;
             static int 초기값() { return ++VALUE; }
@@ -131,9 +131,9 @@ class 네이티브시험(unittest.TestCase):
 
     def test_wide지역변수(self):
         декларација = '\n'.join('int VALUE{} = {};'.format(INDEX, INDEX) for INDEX in range(270))
-        덧셈 = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
+        собирање = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
         self.자바대조('public class 시험 { public static int Изврши_2() {' + декларација +
-                    'VALUE_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'VALUE269 += 300; return (' + собирање + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,13 +163,13 @@ class 네이티브시험(unittest.TestCase):
         ]
         for тело_VALUE in 경우들:
             with self.subTest(тело_VALUE=тело_VALUE):
-                self.изгради_извор('public class 시험 { ' + тело_VALUE + ' }', 성공=False)
+                self.изгради_извор('public class 시험 { ' + тело_VALUE + ' }', успех=False)
 
     def test_실패시기존출력보존(self):
-        출력 = self.Именик_VALUE / 'native'
-        출력.write_bytes(b'original-output')
-        self.изгради_извор('public class 시험 { public static int Изврши_2() { return missing; } }', 성공=False)
-        self.assertEqual(출력.read_bytes(), b'original-output')
+        излезен_податок = self.Именик_VALUE / 'native'
+        излезен_податок.write_bytes(b'original-output')
+        self.изгради_извор('public class 시험 { public static int Изврши_2() { return missing; } }', успех=False)
+        self.assertEqual(излезен_податок.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
         self.изгради_извор('public class 시험 { public static int Изврши_2() { return 37; } }')
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.Именик_VALUE / 'native')]))
         # корисник ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.изгради_извор('public class 시험 { public static int Изврши_2() { return уред_VALUE.포트읽기(1); } }',
-                    {'уред_VALUE': 'public class уред_VALUE { public static native int 포트읽기(int VALUE); }'}, 성공=False, цел='user')
+                    {'уред_VALUE': 'public class уред_VALUE { public static native int 포트읽기(int VALUE); }'}, успех=False, цел='user')
 
     def test_내보내기검증(self):
         ИЗВОР = 'public class 시험 { public static int Изврши_2() { return 0; } static int 호출(int VALUE) { return VALUE; } }'
         self.изгради_извор(ИЗВОР, цел='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.Именик_VALUE / 'native')]))
-        self.изгради_извор(ИЗВОР, 성공=False, 내보냄='bad;name=시험.호출')
-        self.изгради_извор(ИЗВОР, 성공=False, 내보냄='missing=시험.없음')
+        self.изгради_извор(ИЗВОР, успех=False, 내보냄='bad;name=시험.호출')
+        self.изгради_извор(ИЗВОР, успех=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

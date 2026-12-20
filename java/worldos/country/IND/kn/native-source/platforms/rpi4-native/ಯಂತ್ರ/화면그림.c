@@ -9,8 +9,8 @@ extern int 자바그림범위(int,int,int,int),자바그림범위값(int),자바
 uintptr_t 보드표시화소읽기(uintptr_t 가로,uintptr_t ಲಂಬ_ಹುದ್ದೆ){
     return 화소들&&가로<화면너비&&ಲಂಬ_ಹುದ್ದೆ<화면높이?화소들[ಲಂಬ_ಹುದ್ದೆ*화면줄낱말수+가로]:0;
 }
-void 보드표시화소쓰기(uintptr_t 가로,uintptr_t ಲಂಬ_ಹುದ್ದೆ,uintptr_t 색){
-    if(화소들&&가로<화면너비&&ಲಂಬ_ಹುದ್ದೆ<화면높이)화소들[ಲಂಬ_ಹುದ್ದೆ*화면줄낱말수+가로]=(uint32_t)색;
+void 보드표시화소쓰기(uintptr_t 가로,uintptr_t ಲಂಬ_ಹುದ್ದೆ,uintptr_t ಬಣ್ಣ){
+    if(화소들&&가로<화면너비&&ಲಂಬ_ಹುದ್ದೆ<화면높이)화소들[ಲಂಬ_ಹುದ್ದೆ*화면줄낱말수+가로]=(uint32_t)ಬಣ್ಣ;
 }
 void ಬೋರ್ಡ್_ಸಿದ್ಧಪಡಿಸು_ಚಿತ್ರರಚನೆ(volatile uint32_t *ಡೇಟಾ,unsigned 폭,unsigned ಉದ್ದ_ಮೌಲ್ಯ,unsigned ಲೀಡಿಂಗ್_ಮೌಲ್ಯ){
     화소들=ಡೇಟಾ;화면너비=폭;화면높이=ಉದ್ದ_ಮೌಲ್ಯ;화면줄낱말수=ಲೀಡಿಂಗ್_ಮೌಲ್ಯ/4;자바그림준비((int)폭,(int)ಉದ್ದ_ಮೌಲ್ಯ);
@@ -25,6 +25,10 @@ int 보드그림범위(int *가로,int *ಲಂಬ_ಹುದ್ದೆ,int *폭,in
 }
 int ಬೋರ್ಡ್_ಆರಂಭಿಸು_ಚಿತ್ರರಚನೆ(int 가로,int ಲಂಬ_ಹುದ್ದೆ,int 폭,int ಉದ್ದ_ಮೌಲ್ಯ){return 자바그림시작(가로,ಲಂಬ_ಹುದ್ದೆ,폭,ಉದ್ದ_ಮೌಲ್ಯ);}
 void ಬೋರ್ಡ್_ಮುಗಿಸು_ಚಿತ್ರರಚನೆ(void){자바그림마침();}
-uintptr_t ಬೋರ್ಡ್_ಪೆಲ್(uintptr_t 가로,uintptr_t ಲಂಬ_ಹುದ್ದೆ,uintptr_t 색){return (unsigned)자바그림화소((int)가로,(int)ಲಂಬ_ಹುದ್ದೆ,(int)색);}
-void 보드사각그림(int 가로,int ಲಂಬ_ಹುದ್ದೆ,int 폭,int ಉದ್ದ_ಮೌಲ್ಯ,uint32_t 색){자바사각그림(가로,ಲಂಬ_ಹುದ್ದೆ,폭,ಉದ್ದ_ಮೌಲ್ಯ,(int)색);}
+uintptr_t ಬೋರ್ಡ್_ಪೆಲ್(uintptr_t 가로,uintptr_t ಲಂಬ_ಹುದ್ದೆ,uintptr_t ಬಣ್ಣ){return (unsigned)자바그림화소((int)가로,(int)ಲಂಬ_ಹುದ್ದೆ,(int)ಬಣ್ಣ);}
+void 보드사각그림(int 가로,int ಲಂಬ_ಹುದ್ದೆ,int 폭,int ಉದ್ದ_ಮೌಲ್ಯ,uint32_t ಬಣ್ಣ){자바사각그림(가로,ಲಂಬ_ಹುದ್ದೆ,폭,ಉದ್ದ_ಮೌಲ್ಯ,(int)ಬಣ್ಣ);}
 void ಬೋರ್ಡ್_ಸೂಚಕ(int 가로,int ಲಂಬ_ಹುದ್ದೆ,unsigned ಆಕಾರ_ಮೌಲ್ಯ){자바포인터(가로,ಲಂಬ_ಹುದ್ದೆ,(int)ಆಕಾರ_ಮೌಲ್ಯ);}
+
+extern __typeof__(ಬೋರ್ಡ್_ಪೆಲ್) board_pixel __attribute__((alias("ಬೋರ್ಡ್_ಪೆಲ್")));
+extern __typeof__(보드표시화소쓰기) board_framebuffer_write __attribute__((alias("보드표시화소쓰기")));
+extern __typeof__(보드표시화소읽기) board_framebuffer_read __attribute__((alias("보드표시화소읽기")));

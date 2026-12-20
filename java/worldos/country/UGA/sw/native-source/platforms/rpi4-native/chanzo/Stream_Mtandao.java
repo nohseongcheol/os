@@ -3,7 +3,7 @@
 public final class Stream_Mtandao {
     static int[] hali_thamani = new int[16], kituo_thamani = new int[16], 짝 = new int[16], kompyuta_rika_kituo = new int[16], subiri_thamani = new int[16], 묶임 = new int[16];
     static int[] mbele_thamani = new int[16], 수 = new int[16], data = new int[16 * 1024];
-    static int 다음 = 50000;
+    static int Mbele = 50000;
     static int thibitisha(int 열린파일번호) { return 열린파일번호 >= 40 && 열린파일번호 < 56 && hali_thamani[열린파일번호 - 40] != 0 ? 열린파일번호 - 40 : -1; }
     static boolean 사용중(int namba_ya_kituo) { for (int kitanzi_kielezo = 0; kitanzi_kielezo < 16; kitanzi_kielezo++) if (hali_thamani[kitanzi_kielezo] != 0 && 묶임[kitanzi_kielezo] != 0 && kituo_thamani[kitanzi_kielezo] == namba_ya_kituo) return true; return false; }
     public static int unda_ingizo() {
@@ -14,7 +14,7 @@ public final class Stream_Mtandao {
         int kitanzi_kielezo = thibitisha(열린파일번호); if (kitanzi_kielezo < 0) return -9;
         if (통신주소 != 0 && 통신주소 != 0x7f000001) return -99;
         if (hali_thamani[kitanzi_kielezo] != 1 || namba_ya_kituo < 0 || namba_ya_kituo > 65535) return -22;
-        if (namba_ya_kituo == 0) { do { namba_ya_kituo = 다음++; if (다음 > 65535) 다음 = 50000; } while (사용중(namba_ya_kituo)); }
+        if (namba_ya_kituo == 0) { do { namba_ya_kituo = Mbele++; if (Mbele > 65535) Mbele = 50000; } while (사용중(namba_ya_kituo)); }
         if (사용중(namba_ya_kituo)) return -98; kituo_thamani[kitanzi_kielezo] = namba_ya_kituo; 묶임[kitanzi_kielezo] = 1; hali_thamani[kitanzi_kielezo] = 2; return 0;
     }
     public static int 듣기(int 열린파일번호, int 연결대기한도) { int kitanzi_kielezo = thibitisha(열린파일번호); if (kitanzi_kielezo < 0) return -9; if (hali_thamani[kitanzi_kielezo] != 2 || 연결대기한도 < 1) return -22; hali_thamani[kitanzi_kielezo] = 3; return 0; }

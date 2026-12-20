@@ -27,28 +27,28 @@ public final class 기계어미리번역 {
     }
     static final class 멤버자료 {
         final int 접근;
-        final String 이름, 서술;
+        final String Naame, 서술;
         final Map<String, byte[]> 속성;
         멤버자료(int 접근값, String 이름값, String 서술값, Map<String, byte[]> 속성값) {
-            접근 = 접근값; 이름 = 이름값; 서술 = 서술값; 속성 = 속성값;
+            접근 = 접근값; Naame = 이름값; 서술 = 서술값; 속성 = 속성값;
         }
     }
     static final class 함수참조 implements Comparable<함수참조> {
-        final String 소유, 이름, 서술;
-        함수참조(String 소유값, String 이름값, String 서술값) { 소유 = 소유값; 이름 = 이름값; 서술 = 서술값; }
-        String[] 부분들() { return new String[]{소유, 이름, 서술}; }
+        final String 소유, Naame, 서술;
+        함수참조(String 소유값, String 이름값, String 서술값) { 소유 = 소유값; Naame = 이름값; 서술 = 서술값; }
+        String[] 부분들() { return new String[]{소유, Naame, 서술}; }
         public int compareTo(함수참조 상대) {
             int 비교값 = 소유.compareTo(상대.소유);
-            if (비교값 == 0) 비교값 = 이름.compareTo(상대.이름);
+            if (비교값 == 0) 비교값 = Naame.compareTo(상대.Naame);
             return 비교값 == 0 ? 서술.compareTo(상대.서술) : 비교값;
         }
         public boolean equals(Object 상대) { return 상대 instanceof 함수참조 && compareTo((함수참조) 상대) == 0; }
-        public int hashCode() { return Objects.hash(소유, 이름, 서술); }
+        public int hashCode() { return Objects.hash(소유, Naame, 서술); }
     }
     static final class 클래스자료 {
         final int[] 상수종류;
         final Object[] 상수값;
-        final String 이름;
+        final String Naame;
         final List<멤버자료> 필드, 함수;
         클래스자료(Path 경로) throws IOException {
             자료읽개 읽개 = new 자료읽개(Files.readAllBytes(경로));
@@ -74,22 +74,22 @@ public final class 기계어미리번역 {
                     default: throw new 번역오류("지원하지 않는 상수 종류: " + 종류);
                 }
             }
-            읽개.두바이트(); 이름 = 클래스명(읽개.두바이트());
+            읽개.두바이트(); Naame = 클래스명(읽개.두바이트());
             if (!클래스명(읽개.두바이트()).equals("java/lang/Object") || 읽개.두바이트() != 0)
-                throw new 번역오류(이름 + ": 상속 및 인터페이스 미지원");
+                throw new 번역오류(Naame + ": 상속 및 인터페이스 미지원");
             필드 = 멤버읽기(읽개); 함수 = 멤버읽기(읽개); 속성읽기(읽개);
             if (읽개.위치 != 읽개.자료.length) throw new 번역오류("클래스 뒤에 남은 자료");
         }
         String 문자(int 번호) {
-            if (번호 < 1 || 번호 >= 상수종류.length || 상수종류[번호] != 1) throw new 번역오류("문자 상수 번호 오류");
+            if (번호 < 1 || 번호 >= 상수종류.length || 상수종류[번호] != 1) throw new 번역오류("문자 상수 번호 Mischteek");
             return (String) 상수값[번호];
         }
         String 클래스명(int 번호) {
-            if (번호 < 1 || 번호 >= 상수종류.length || 상수종류[번호] != 7) throw new 번역오류("클래스 참조 오류");
+            if (번호 < 1 || 번호 >= 상수종류.length || 상수종류[번호] != 7) throw new 번역오류("클래스 참조 Mischteek");
             return 문자((Integer)상수값[번호]);
         }
         함수참조 참조(int 번호) {
-            if (번호 < 1 || 번호 >= 상수종류.length || 상수종류[번호] < 9 || 상수종류[번호] > 11) throw new 번역오류("멤버 참조 오류");
+            if (번호 < 1 || 번호 >= 상수종류.length || 상수종류[번호] < 9 || 상수종류[번호] > 11) throw new 번역오류("멤버 참조 Mischteek");
             int[] 쌍 = (int[])상수값[번호], 이름쌍 = (int[])상수값[쌍[1]];
             return new 함수참조(클래스명(쌍[0]), 문자(이름쌍[0]), 문자(이름쌍[1]));
         }
@@ -115,11 +115,11 @@ public final class 기계어미리번역 {
         final List<String> 인수 = new ArrayList<>();
         final String 반환;
         함수형식(String 서술) {
-            if (!서술.startsWith("(")) throw new 번역오류("함수 서술 오류: " + 서술);
-            int 끝 = 서술.indexOf(')'); if (끝 < 0) throw new 번역오류("함수 서술 오류: " + 서술);
+            if (!서술.startsWith("(")) throw new 번역오류("함수 서술 Mischteek: " + 서술);
+            int 끝 = 서술.indexOf(')'); if (끝 < 0) throw new 번역오류("함수 서술 Mischteek: " + 서술);
             인수.addAll(형식읽기(서술.substring(1, 끝)));
             List<String> 반환들 = 형식읽기(서술.substring(끝 + 1));
-            if (인수.contains("V") || 반환들.size() != 1) throw new 번역오류("함수 서술 오류: " + 서술);
+            if (인수.contains("V") || 반환들.size() != 1) throw new 번역오류("함수 서술 Mischteek: " + 서술);
             반환 = 반환들.get(0);
         }
     }
@@ -140,7 +140,7 @@ public final class 기계어미리번역 {
             StringBuilder 글 = new StringBuilder("j_" + 종류 + "_");
             for (int 순번 = 0; 순번 < 12; 순번++) 글.append(String.format(Locale.ROOT, "%02x", 해시[순번] & 255));
             return 글.toString();
-        } catch (Exception 오류) { throw new 번역오류(오류.toString()); }
+        } catch (Exception Mischteek) { throw new 번역오류(Mischteek.toString()); }
     }
     final Map<String, 클래스자료> 클래스들 = new TreeMap<>();
     final Map<함수참조, 멤버자료> 함수들 = new TreeMap<>(), 필드들 = new TreeMap<>();
@@ -148,34 +148,34 @@ public final class 기계어미리번역 {
     final String 실행대상, 기계클래스;
     final int 동적기억낱말수;
     final Path 자원경로;
-    기계어미리번역(List<Path> 경로들, String 대상, int 낱말수, Path 자원) throws IOException {
-        if ((!대상.equals("kernel") && !대상.equals("user")) || 낱말수 < 1024 || 낱말수 > 1048576) throw new 번역오류("실행 대상 또는 기억 공간 크기 오류");
-        실행대상 = 대상; 동적기억낱말수 = 낱말수; 자원경로 = 자원;
+    기계어미리번역(List<Path> 경로들, String Scheib, int 낱말수, Path 자원) throws IOException {
+        if ((!Scheib.equals("kernel") && !Scheib.equals("user")) || 낱말수 < 1024 || 낱말수 > 1048576) throw new 번역오류("실행 Scheib 또는 기억 공간 Grees Mischteek");
+        실행대상 = Scheib; 동적기억낱말수 = 낱말수; 자원경로 = 자원;
         // 이 이름도 국가별 소스 생성 시 해당 언어로 옮긴다.
-        기계클래스 = 대상.equals("kernel") ? "보드" : "사용자";
+        기계클래스 = Scheib.equals("kernel") ? "보드" : "사용자";
         for (String 줄 : Files.readAllLines(자원.resolve("기계함수.tsv"), StandardCharsets.UTF_8)) {
             String[] 부분들 = 줄.split("\t", -1);
-            if (부분들.length != 4) throw new 번역오류("기계 함수 자료 오류");
-            if (부분들[0].equals(대상)) 기계함수들.put(부분들[1] + 부분들[2], 부분들[3]);
+            if (부분들.length != 4) throw new 번역오류("기계 함수 자료 Mischteek");
+            if (부분들[0].equals(Scheib)) 기계함수들.put(부분들[1] + 부분들[2], 부분들[3]);
         }
         for (Path 경로 : 경로들) {
             클래스자료 자료 = new 클래스자료(경로);
-            if (클래스들.put(자료.이름, 자료) != null) throw new 번역오류("중복 클래스: " + 자료.이름);
+            if (클래스들.put(자료.Naame, 자료) != null) throw new 번역오류("중복 클래스: " + 자료.Naame);
             for (멤버자료 필드 : 자료.필드) {
                 if ((필드.접근 & 8) == 0 || 형식읽기(필드.서술).equals(Collections.singletonList("V"))) throw new 번역오류("정적 필드만 지원");
-                if (필드들.put(new 함수참조(자료.이름, 필드.이름, 필드.서술), 필드) != null) throw new 번역오류("중복 필드");
+                if (필드들.put(new 함수참조(자료.Naame, 필드.Naame, 필드.서술), 필드) != null) throw new 번역오류("중복 필드");
             }
             for (멤버자료 함수 : 자료.함수) {
-                if (함수.이름.equals("<init>")) continue;
+                if (함수.Naame.equals("<init>")) continue;
                 if ((함수.접근 & 8) == 0 || (함수.접근 & (0x20 | 0x400)) != 0) throw new 번역오류("정적 비동기화 함수만 지원");
                 new 함수형식(함수.서술);
-                if (함수들.put(new 함수참조(자료.이름, 함수.이름, 함수.서술), 함수) != null) throw new 번역오류("중복 함수");
+                if (함수들.put(new 함수참조(자료.Naame, 함수.Naame, 함수.서술), 함수) != null) throw new 번역오류("중복 함수");
             }
         }
     }
     String 문자열기호(String 글) { return 문자열들.computeIfAbsent(글, 값 -> "j_text_" + 문자열들.size()); }
     String 상수표현(클래스자료 자료, int 번호) {
-        if (번호 < 1 || 번호 >= 자료.상수종류.length) throw new 번역오류("상수 번호 범위 오류");
+        if (번호 < 1 || 번호 >= 자료.상수종류.length) throw new 번역오류("상수 번호 범위 Mischteek");
         if (자료.상수종류[번호] == 3) return "(word)(uint32_t)(" + 자료.상수값[번호] + ")";
         if (자료.상수종류[번호] == 8) return "(word)" + 문자열기호(자료.문자((Integer)자료.상수값[번호]));
         throw new 번역오류("정수와 문자열 상수만 지원");
@@ -185,13 +185,13 @@ public final class 기계어미리번역 {
         for (int 순번 = 0; 순번 < 개수; 순번++) 인수들.add("word a" + 순번);
         return "static word " + 기호("method", 참조.부분들()) + "(" + (개수 == 0 ? "void" : String.join(", ", 인수들)) + ")";
     }
-    void 지역검사(int 번호, int 지역변수수) { if (번호 < 0 || 번호 >= 지역변수수) throw new 번역오류("지역 변수 번호 범위 오류"); }
+    void 지역검사(int 번호, int 지역변수수) { if (번호 < 0 || 번호 >= 지역변수수) throw new 번역오류("지역 변수 번호 범위 Mischteek"); }
     void 분기넣기(List<String> 출력, Set<Integer> 분기들, int 위치, int 이동량, String 조건) {
         int 목적 = 위치 + 이동량; 분기들.add(목적);
         출력.add((조건 == null ? "" : "if (" + 조건 + ") ") + "goto b" + 목적 + ";");
     }
     String 함수본문(함수참조 함수, 멤버자료 자료) {
-        byte[] 본문자료 = 자료.속성.get("Code"); if (본문자료 == null) throw new 번역오류("함수 몸체가 없음: " + 함수.이름);
+        byte[] 본문자료 = 자료.속성.get("Code"); if (본문자료 == null) throw new 번역오류("함수 몸체가 없음: " + 함수.Naame);
         자료읽개 읽개 = new 자료읽개(본문자료); int 쌓임깊이 = 읽개.두바이트(), 지역변수수 = 읽개.두바이트();
         자료읽개 명령자료 = new 자료읽개(읽개.읽기(읽개.네바이트()));
         if (읽개.두바이트() != 0) throw new 번역오류("try/catch/finally 미지원");
@@ -243,13 +243,13 @@ public final class 기계어미리번역 {
                 int 기본 = 명령자료.네바이트(); 출력.add("a = POP();");
                 if (명령 == 170) {
                     int 아래 = 명령자료.네바이트(), 위 = 명령자료.네바이트(); long 개수 = (long)위 - 아래 + 1;
-                    if (개수 < 1 || 개수 > (명령자료.자료.length - 명령자료.위치) / 4) throw new 번역오류("switch 범위 오류");
+                    if (개수 < 1 || 개수 > (명령자료.자료.length - 명령자료.위치) / 4) throw new 번역오류("switch 범위 Mischteek");
                     for (long 값 = 아래; 값 <= 위; 값++) 분기넣기(출력, 분기들, 위치, 명령자료.네바이트(), "(int32_t)a == (" + 값 + ")");
                 } else {
                     int 개수 = 명령자료.네바이트(), 앞값 = 0;
-                    if (개수 < 0 || 개수 > (명령자료.자료.length - 명령자료.위치) / 8) throw new 번역오류("switch 크기 오류");
+                    if (개수 < 0 || 개수 > (명령자료.자료.length - 명령자료.위치) / 8) throw new 번역오류("switch Grees Mischteek");
                     for (int 순번 = 0; 순번 < 개수; 순번++) {
-                        int 값 = 명령자료.네바이트(); if (순번 > 0 && 값 <= 앞값) throw new 번역오류("switch 순서 오류"); 앞값 = 값;
+                        int 값 = 명령자료.네바이트(); if (순번 > 0 && 값 <= 앞값) throw new 번역오류("switch 순서 Mischteek"); 앞값 = 값;
                         분기넣기(출력, 분기들, 위치, 명령자료.네바이트(), "(int32_t)a == (" + 값 + ")");
                     }
                 }
@@ -282,20 +282,20 @@ public final class 기계어미리번역 {
                 else throw new 번역오류("미지원 wide 명령");
             } else if (명령 == 198 || 명령 == 199) {
                 출력.add("a = POP();"); 분기넣기(출력, 분기들, 위치, 명령자료.부호두바이트(), "a " + (명령 == 198 ? "==" : "!=") + " 0");
-            } else throw new 번역오류(함수.소유 + "." + 함수.이름 + ", 바이트 " + 위치 + ": 미지원 명령 " + 명령);
+            } else throw new 번역오류(함수.소유 + "." + 함수.Naame + ", 바이트 " + 위치 + ": 미지원 명령 " + 명령);
         }
         if (!경계들.containsAll(분기들)) throw new 번역오류("명령 경계가 아닌 곳으로 분기");
         출력.add("kernel_panic(\"method fell through\"); }"); return String.join("\n", 출력);
     }
-    String 내보낼함수(String 연결기호, String 대상, boolean 진입점여부) {
-        int 자리 = 대상.lastIndexOf('.'); if (자리 < 0 || !연결기호.matches("[A-Za-z_][A-Za-z0-9_]*")) throw new 번역오류("내보내기 지정 오류");
-        String 소유 = 대상.substring(0, 자리).replace('.', '/'), 이름 = 대상.substring(자리 + 1); 함수참조 선택 = null;
-        for (함수참조 참조 : 함수들.keySet()) if (참조.소유.equals(소유) && 참조.이름.equals(이름)) {
-            if (선택 != null) throw new 번역오류("겹친 내보내기 대상"); 선택 = 참조;
+    String 내보낼함수(String 연결기호, String Scheib, boolean 진입점여부) {
+        int 자리 = Scheib.lastIndexOf('.'); if (자리 < 0 || !연결기호.matches("[A-Za-z_][A-Za-z0-9_]*")) throw new 번역오류("내보내기 지정 Mischteek");
+        String 소유 = Scheib.substring(0, 자리).replace('.', '/'), Naame = Scheib.substring(자리 + 1); 함수참조 선택 = null;
+        for (함수참조 참조 : 함수들.keySet()) if (참조.소유.equals(소유) && 참조.Naame.equals(Naame)) {
+            if (선택 != null) throw new 번역오류("겹친 내보내기 Scheib"); 선택 = 참조;
         }
         if (선택 == null || (함수들.get(선택).접근 & 0x100) != 0) throw new 번역오류("내보낼 함수가 없음 또는 native 함수");
         함수형식 형식 = new 함수형식(선택.서술);
-        if ((진입점여부 && !형식.인수.isEmpty()) || !Arrays.asList("V", "I").contains(형식.반환)) throw new 번역오류("진입 또는 C 경계 형식 오류");
+        if ((진입점여부 && !형식.인수.isEmpty()) || !Arrays.asList("V", "I").contains(형식.반환)) throw new 번역오류("진입 또는 C 경계 형식 Mischteek");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
         for (int 순번 = 0; 순번 < 형식.인수.size(); 순번++) {
             if (!형식.인수.get(순번).equals("I")) throw new 번역오류("C 경계는 int 인수만 지원");
@@ -308,8 +308,8 @@ public final class 기계어미리번역 {
         for (Map.Entry<함수참조, 멤버자료> 항목 : 함수들.entrySet()) {
             함수참조 참조 = 항목.getKey(); 멤버자료 자료 = 항목.getValue(); 선언들.add(함수원형(참조) + ";");
             if ((자료.접근 & 0x100) != 0) {
-                String 연결 = 기계함수들.get(참조.이름 + 참조.서술);
-                if (!참조.소유.equals(기계클래스) || 연결 == null) throw new 번역오류("허용되지 않은 native 함수: " + 참조.이름);
+                String 연결 = 기계함수들.get(참조.Naame + 참조.서술);
+                if (!참조.소유.equals(기계클래스) || 연결 == null) throw new 번역오류("허용되지 않은 native 함수: " + 참조.Naame);
                 int 개수 = new 함수형식(참조.서술).인수.size(); List<String> 인수들 = new ArrayList<>();
                 for (int 순번 = 0; 순번 < 개수; 순번++) 인수들.add("a" + 순번);
                 선언들.add("extern word " + 연결 + "(" + (개수 == 0 ? "void" : String.join(",", Collections.nCopies(개수, "word"))) + ");");
@@ -321,16 +321,16 @@ public final class 기계어미리번역 {
             String 값 = 상수 == null ? "0" : 상수표현(클래스들.get(참조.소유), new 자료읽개(상수).두바이트());
             필드선언들.add("static word " + 기호("field", 참조.부분들()) + " = " + 값 + ";");
         }
-        for (String 이름 : 클래스들.keySet()) {
-            String 초기화 = 기호("init", 이름), 상태 = 기호("state", 이름);
+        for (String Naame : 클래스들.keySet()) {
+            String 초기화 = 기호("init", Naame), 상태 = 기호("state", Naame);
             선언들.add("static void " + 초기화 + "(void);"); 필드선언들.add("static unsigned " + 상태 + ";");
-            함수참조 참조 = new 함수참조(이름, "<clinit>", "()V");
+            함수참조 참조 = new 함수참조(Naame, "<clinit>", "()V");
             몸체들.add("static void " + 초기화 + "(void) { if(" + 상태 + ") return; " + 상태 + " = 1; " + (함수들.containsKey(참조) ? 기호("method", 참조.부분들()) + "(); " : "") + 상태 + " = 2; }");
         }
         몸체들.add(내보낼함수("java_entry", 진입점, true)); Set<String> 공개이름 = new HashSet<>();
         for (String 지정 : 내보내기목록) {
-            int 자리 = 지정.indexOf('='); if (자리 < 1) throw new 번역오류("내보내기 지정 오류");
-            String 이름 = 지정.substring(0, 자리); 공개이름.add(이름); 몸체들.add(내보낼함수(이름, 지정.substring(자리 + 1), false));
+            int 자리 = 지정.indexOf('='); if (자리 < 1) throw new 번역오류("내보내기 지정 Mischteek");
+            String Naame = 지정.substring(0, 자리); 공개이름.add(Naame); 몸체들.add(내보낼함수(Naame, 지정.substring(자리 + 1), false));
         }
         List<String> 문자열선언들 = new ArrayList<>();
         for (Map.Entry<String, String> 항목 : 문자열들.entrySet()) {
@@ -349,11 +349,11 @@ public final class 기계어미리번역 {
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = 토막식.matcher(원문); StringBuffer 결과 = new StringBuffer();
         while (찾개.find()) {
-            String 이름 = 찾개.group(), 새이름 = 이름;
-            if (!이름.startsWith("//") && !이름.startsWith("/*") && !이름.startsWith("\"") && !이름.startsWith("'") && !공개이름.contains(이름)) {
-                새이름 = 이름표.getOrDefault(이름, 이름);
-                if (이름.matches("a[0-9]+")) 새이름 = "인수" + 이름.substring(1);
-                if (이름.matches("b[0-9]+")) 새이름 = "분기" + 이름.substring(1);
+            String Naame = 찾개.group(), 새이름 = Naame;
+            if (!Naame.startsWith("//") && !Naame.startsWith("/*") && !Naame.startsWith("\"") && !Naame.startsWith("'") && !공개이름.contains(Naame)) {
+                새이름 = 이름표.getOrDefault(Naame, Naame);
+                if (Naame.matches("a[0-9]+")) 새이름 = "인수" + Naame.substring(1);
+                if (Naame.matches("b[0-9]+")) 새이름 = "분기" + Naame.substring(1);
                 if (범용표기) {
                     StringBuilder 표기 = new StringBuilder();
                     for (char 글자 : 새이름.toCharArray()) 표기.append(글자 < 128 ? Character.toString(글자) : String.format(Locale.ROOT, "\\u%04x", (int)글자));
@@ -364,12 +364,12 @@ public final class 기계어미리번역 {
         }
         찾개.appendTail(결과); return 결과.toString();
     }
-    String 엑스함수본문(함수참조 함수, 멤버자료 자료, Map<String,String> 기계표, String 대상) {
+    String 엑스함수본문(함수참조 함수, 멤버자료 자료, Map<String,String> 기계표, String Scheib) {
         String 표식 = 기호("method", 함수.부분들());
         List<String> 줄 = new ArrayList<>();
         if ((자료.접근 & 0x100) != 0) {
-            String 연결 = 기계표.get(함수.이름 + 함수.서술);
-            if (!함수.소유.equals(대상.equals("kernel") ? "장치" : "사용자") || 연결 == null) throw new 번역오류("허용되지 않은 native 함수");
+            String 연결 = 기계표.get(함수.Naame + 함수.서술);
+            if (!함수.소유.equals(Scheib.equals("kernel") ? "장치" : "사용자") || 연결 == null) throw new 번역오류("허용되지 않은 native 함수");
             return ".text\n" + 표식 + ":\njmp " + 연결;
         }
         byte[] 본문 = 자료.속성.get("Code"); if (본문 == null) throw new 번역오류("함수 몸체가 없음");
@@ -420,8 +420,8 @@ public final class 기계어미리번역 {
                 while (명령자료.위치 % 4 != 0) 명령자료.한바이트();
                 int 기본 = 위치 + 명령자료.네바이트(); 분기들.add(기본); 줄.add("popl %eax");
                 int 개수, 아래 = 0;
-                if (명령 == 170) { 아래 = 명령자료.네바이트(); int 위 = 명령자료.네바이트(); long 길이 = (long)위 - 아래 + 1; if (길이 < 1 || 길이 > (명령자료.자료.length - 명령자료.위치) / 4) throw new 번역오류("switch 범위 오류"); 개수 = (int)길이; }
-                else { 개수 = 명령자료.네바이트(); if (개수 < 0 || 개수 > (명령자료.자료.length - 명령자료.위치) / 8) throw new 번역오류("switch 크기 오류"); }
+                if (명령 == 170) { 아래 = 명령자료.네바이트(); int 위 = 명령자료.네바이트(); long 길이 = (long)위 - 아래 + 1; if (길이 < 1 || 길이 > (명령자료.자료.length - 명령자료.위치) / 4) throw new 번역오류("switch 범위 Mischteek"); 개수 = (int)길이; }
+                else { 개수 = 명령자료.네바이트(); if (개수 < 0 || 개수 > (명령자료.자료.length - 명령자료.위치) / 8) throw new 번역오류("switch Grees Mischteek"); }
                 for (int 순번 = 0; 순번 < 개수; 순번++) {
                     int 값 = 명령 == 170 ? 아래 + 순번 : 명령자료.네바이트(), 목적 = 위치 + 명령자료.네바이트(); 분기들.add(목적);
                     Collections.addAll(줄,"cmpl $" + 값 + ", %eax","je " + 표식 + "_b" + 목적);
@@ -462,33 +462,33 @@ public final class 기계어미리번역 {
         if (자료.상수종류[번호] == 8) return 문자열기호(자료.문자((Integer)자료.상수값[번호]));
         throw new 번역오류("정수와 문자열 상수만 지원");
     }
-    String 엑스조립본(String 진입점, List<String> 내보냄, String 대상) throws IOException {
+    String 엑스조립본(String 진입점, List<String> 내보냄, String Scheib) throws IOException {
         Map<String,String> 기계표 = new HashMap<>();
-        for (String 줄 : Files.readAllLines(자원경로.resolve("엑스기계함수.tsv"))) { String[] 쌍 = 줄.split("\t"); if (쌍[0].equals(대상)) 기계표.put(쌍[1] + 쌍[2],쌍[3]); }
-        int 자리 = 진입점.lastIndexOf('.'); if (자리 < 0) throw new 번역오류("진입점 지정 오류");
+        for (String 줄 : Files.readAllLines(자원경로.resolve("엑스기계함수.tsv"))) { String[] 쌍 = 줄.split("\t"); if (쌍[0].equals(Scheib)) 기계표.put(쌍[1] + 쌍[2],쌍[3]); }
+        int 자리 = 진입점.lastIndexOf('.'); if (자리 < 0) throw new 번역오류("진입점 지정 Mischteek");
         String 소유 = 진입점.substring(0,자리).replace('.','/'), 함수이름 = 진입점.substring(자리 + 1); 함수참조 진입 = null;
         for (String 서술 : Arrays.asList("()I","()V")) { 함수참조 참조 = new 함수참조(소유,함수이름,서술); if (함수들.containsKey(참조)) { if (진입 != null) throw new 번역오류("겹친 진입점"); 진입 = 참조; } }
-        if (진입 == null || (함수들.get(진입).접근 & 0x100) != 0) throw new 번역오류("진입 함수 형식 오류");
+        if (진입 == null || (함수들.get(진입).접근 & 0x100) != 0) throw new 번역오류("진입 함수 형식 Mischteek");
         List<String> 줄 = new ArrayList<>(); 줄.add(".code32");
         for (클래스자료 자료 : 클래스들.values()) {
-            String 상태 = 기호("state",자료.이름), 초기화 = 기호("init",자료.이름);
+            String 상태 = 기호("state",자료.Naame), 초기화 = 기호("init",자료.Naame);
             Collections.addAll(줄,".bss",".balign 4",상태 + ": .long 0",".text",초기화 + ":","cmpl $0, " + 상태,"jne " + 초기화 + "_done","movl $1, " + 상태);
-            함수참조 초기화참조 = new 함수참조(자료.이름,"<clinit>","()V"); if (함수들.containsKey(초기화참조)) 줄.add("call " + 기호("method",초기화참조.부분들()));
+            함수참조 초기화참조 = new 함수참조(자료.Naame,"<clinit>","()V"); if (함수들.containsKey(초기화참조)) 줄.add("call " + 기호("method",초기화참조.부분들()));
             Collections.addAll(줄,"movl $2, " + 상태,초기화 + "_done:","ret");
             for (멤버자료 필드 : 자료.필드) {
                 byte[] 상수 = 필드.속성.get("ConstantValue"); String 값 = 상수 == null ? "0" : 엑스상수(자료,new 자료읽개(상수).두바이트());
-                Collections.addAll(줄,".data",".balign 4",기호("field",자료.이름,필드.이름,필드.서술) + ": .long " + 값);
+                Collections.addAll(줄,".data",".balign 4",기호("field",자료.Naame,필드.Naame,필드.서술) + ": .long " + 값);
             }
-            for (멤버자료 함수 : 자료.함수) if (!함수.이름.equals("<init>")) 줄.add(엑스함수본문(new 함수참조(자료.이름,함수.이름,함수.서술),함수,기계표,대상));
+            for (멤버자료 함수 : 자료.함수) if (!함수.Naame.equals("<init>")) 줄.add(엑스함수본문(new 함수참조(자료.Naame,함수.Naame,함수.서술),함수,기계표,Scheib));
         }
         Collections.addAll(줄,".text",".globl java_entry","java_entry:","call " + 기호("init",진입.소유),"call " + 기호("method",진입.부분들()));
         if (진입.서술.equals("()V")) 줄.add("xorl %eax, %eax"); 줄.add("ret");
         for (String 지정 : 내보냄) {
-            int 구분 = 지정.indexOf('='); if (구분 < 1) throw new 번역오류("내보내기 지정 오류");
+            int 구분 = 지정.indexOf('='); if (구분 < 1) throw new 번역오류("내보내기 지정 Mischteek");
             String 외부 = 지정.substring(0,구분), 함수 = 지정.substring(구분 + 1); int 나눔 = 함수.lastIndexOf('.');
-            if (나눔 < 0 || !외부.matches("[A-Za-z_][A-Za-z0-9_]*")) throw new 번역오류("내보내기 기호 오류");
-            String 클래스 = 함수.substring(0,나눔).replace('.','/'), 이름 = 함수.substring(나눔 + 1); 함수참조 선택 = null;
-            for (함수참조 참조 : 함수들.keySet()) if (참조.소유.equals(클래스) && 참조.이름.equals(이름)) { if (선택 != null) throw new 번역오류("겹친 내보내기 대상"); 선택 = 참조; }
+            if (나눔 < 0 || !외부.matches("[A-Za-z_][A-Za-z0-9_]*")) throw new 번역오류("내보내기 기호 Mischteek");
+            String 클래스 = 함수.substring(0,나눔).replace('.','/'), Naame = 함수.substring(나눔 + 1); 함수참조 선택 = null;
+            for (함수참조 참조 : 함수들.keySet()) if (참조.소유.equals(클래스) && 참조.Naame.equals(Naame)) { if (선택 != null) throw new 번역오류("겹친 내보내기 Scheib"); 선택 = 참조; }
             if (선택 == null) throw new 번역오류("내보낼 함수가 없음");
             Collections.addAll(줄,".text",".globl " + 외부,외부 + ":","call " + 기호("init",선택.소유),"jmp " + 기호("method",선택.부분들()));
         }
@@ -500,10 +500,10 @@ public final class 기계어미리번역 {
         줄.add(".section .note.GNU-stack,\"\",@progbits"); return String.join("\n",줄) + "\n";
     }
     static void 도구실행(List<String> 명령) throws Exception {
-        if (new ProcessBuilder(명령).inheritIO().start().waitFor() != 0) throw new 번역오류("컴파일 오류: " + 명령.get(0));
+        if (new ProcessBuilder(명령).inheritIO().start().waitFor() != 0) throw new 번역오류("컴파일 Mischteek: " + 명령.get(0));
     }
     static String 자료문자열(String 글) { return "\"" + 글.replace("\\","\\\\").replace("\"","\\\"").replace("\n","\\n").replace("\r","\\r").replace("\t","\\t") + "\""; }
-    static void 엑스번역(List<Path> 입력들, String 대상, String 진입점, List<String> 내보냄, Path 출력, Path 자원) throws Exception {
+    static void 엑스번역(List<Path> 입력들, String Scheib, String 진입점, List<String> 내보냄, Path 출력, Path 자원) throws Exception {
         Path 임시 = Files.createTempDirectory("jkoros-java-x86-"), 클래스경로 = 임시.resolve("classes"); Files.createDirectory(클래스경로);
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",클래스경로.toString(),"-sourcepath",클래스경로.toString(),"-d",클래스경로.toString()));
@@ -516,37 +516,37 @@ public final class 기계어미리번역 {
             }
             if (원문수 > 0) 도구실행(자바명령);
             try (java.util.stream.Stream<Path> 경로들 = Files.walk(클래스경로)) { 경로들.filter(경로 -> 경로.toString().endsWith(".class")).sorted().forEach(바이트코드::add); }
-            기계어미리번역 변환 = new 기계어미리번역(바이트코드,대상.equals("user") ? "user" : "kernel",262144,자원);
-            String 조립 = 변환.엑스조립본(진입점,내보냄,대상); Files.writeString(임시.resolve("program.s"),조립,StandardCharsets.UTF_8);
+            기계어미리번역 변환 = new 기계어미리번역(바이트코드,Scheib.equals("user") ? "user" : "kernel",262144,자원);
+            String 조립 = 변환.엑스조립본(진입점,내보냄,Scheib); Files.writeString(임시.resolve("program.s"),조립,StandardCharsets.UTF_8);
             Path 도구위치 = 자원.getParent();
             도구실행(Arrays.asList("as","--32","-o",임시.resolve("program.o").toString(),임시.resolve("program.s").toString()));
             도구실행(Arrays.asList("as","--32","-o",임시.resolve("runtime.o").toString(),도구위치.resolve("실행지원.s").toString()));
             List<String> 연결 = new ArrayList<>(Arrays.asList("ld","-m","elf_i386"));
-            if (대상.equals("kernel")) 연결.add("-r");
+            if (Scheib.equals("kernel")) 연결.add("-r");
             else {
-                도구실행(Arrays.asList("as","--32","-o",임시.resolve("start.o").toString(),도구위치.resolve(대상.equals("user") ? "사용자시작.s" : "리눅스시작.s").toString()));
+                도구실행(Arrays.asList("as","--32","-o",임시.resolve("start.o").toString(),도구위치.resolve(Scheib.equals("user") ? "사용자시작.s" : "리눅스시작.s").toString()));
                 Collections.addAll(연결,"-e","_start",임시.resolve("start.o").toString());
-                if (대상.equals("user")) Collections.addAll(연결,"-T",도구위치.resolve("사용자배치.ld").toString());
+                if (Scheib.equals("user")) Collections.addAll(연결,"-T",도구위치.resolve("사용자배치.ld").toString());
             }
             Collections.addAll(연결,"-o",임시.resolve("result").toString(),임시.resolve("program.o").toString(),임시.resolve("runtime.o").toString()); 도구실행(연결);
             출력 = 출력.toAbsolutePath(); Files.createDirectories(출력.getParent()); Path 게시 = Files.createTempFile(출력.getParent(),".elf-",".tmp");
             try { Files.copy(임시.resolve("result"),게시,StandardCopyOption.REPLACE_EXISTING); Files.move(게시,출력,StandardCopyOption.REPLACE_EXISTING); } finally { Files.deleteIfExists(게시); }
-            Files.setPosixFilePermissions(출력,java.nio.file.attribute.PosixFilePermissions.fromString(대상.equals("linux") ? "rwxr-xr-x" : "rw-r--r--"));
+            Files.setPosixFilePermissions(출력,java.nio.file.attribute.PosixFilePermissions.fromString(Scheib.equals("linux") ? "rwxr-xr-x" : "rw-r--r--"));
             Files.writeString(Paths.get(출력 + ".s"),조립,StandardCharsets.UTF_8);
             List<String> 기호자료 = new ArrayList<>(), 원문자료 = new ArrayList<>();
-            for (함수참조 참조 : 변환.함수들.keySet()) 기호자료.add(자료문자열(기호("method",참조.부분들())) + ":" + 자료문자열(참조.소유 + "." + 참조.이름 + 참조.서술));
+            for (함수참조 참조 : 변환.함수들.keySet()) 기호자료.add(자료문자열(기호("method",참조.부분들())) + ":" + 자료문자열(참조.소유 + "." + 참조.Naame + 참조.서술));
             for (Path 입력 : 입력들) {
                 byte[] 해시 = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder 글 = new StringBuilder(); for (byte 값 : 해시) 글.append(String.format(Locale.ROOT,"%02x",값 & 255));
                 원문자료.add(자료문자열(입력.toAbsolutePath().toString()) + ":" + 자료문자열(글.toString()));
             }
-            Files.writeString(Paths.get(출력 + ".json"),"{\"target\":" + 자료문자열(대상) + ",\"entry\":" + 자료문자열(진입점) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",기호자료) + "},\"sources\":{" + String.join(",",원문자료) + "}}\n",StandardCharsets.UTF_8);
+            Files.writeString(Paths.get(출력 + ".json"),"{\"target\":" + 자료문자열(Scheib) + ",\"entry\":" + 자료문자열(진입점) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",기호자료) + "},\"sources\":{" + String.join(",",원문자료) + "}}\n",StandardCharsets.UTF_8);
         } finally {
             try (java.util.stream.Stream<Path> 경로들 = Files.walk(임시)) { for (Path 경로 : (Iterable<Path>)경로들.sorted(Comparator.reverseOrder())::iterator) Files.deleteIfExists(경로); }
         }
     }
     public static void main(String[] 인수) {
         try {
-            String 진입점 = null, 대상 = "kernel", 엑스대상 = null; Path 출력경로 = null; int 낱말수 = 262144; boolean 범용표기 = false;
+            String 진입점 = null, Scheib = "kernel", 엑스대상 = null; Path 출력경로 = null; int 낱말수 = 262144; boolean 범용표기 = false;
             List<String> 내보냄 = new ArrayList<>(); List<Path> 경로들 = new ArrayList<>();
             for (int 순번 = 0; 순번 < 인수.length; 순번++) {
                 String 값 = 인수[순번];
@@ -554,7 +554,7 @@ public final class 기계어미리번역 {
                     case "--target": 엑스대상 = 인수[++순번]; break;
                     case "--help": case "-h": System.out.println("사용법: --entry 클래스.함수 -o 출력 [--target linux|kernel|user] [--profile kernel|user] [--export 기호=클래스.함수] 클래스파일 또는 Java원문"); return;
                     case "--entry": 진입점 = 인수[++순번]; break;
-                    case "--profile": 대상 = 인수[++순번]; break;
+                    case "--profile": Scheib = 인수[++순번]; break;
                     case "--heap-words": 낱말수 = Integer.parseInt(인수[++순번]); break;
                     case "--export": 내보냄.add(인수[++순번]); break;
                     case "-o": 출력경로 = Paths.get(인수[++순번]); break;
@@ -565,14 +565,14 @@ public final class 기계어미리번역 {
             if (진입점 == null || 출력경로 == null || 경로들.isEmpty()) throw new 번역오류("--entry, -o, 클래스 파일이 필요합니다");
             Path 자원 = Paths.get(System.getProperty("jkoros.compiler.resources"));
             if (엑스대상 != null) {
-                if (!Arrays.asList("linux","kernel","user").contains(엑스대상)) throw new 번역오류("알 수 없는 실행 대상");
+                if (!Arrays.asList("linux","kernel","user").contains(엑스대상)) throw new 번역오류("알 수 없는 실행 Scheib");
                 엑스번역(경로들,엑스대상,진입점,내보냄,출력경로,자원); return;
             }
-            String 원문 = new 기계어미리번역(경로들, 대상, 낱말수, 자원).생성(진입점, 내보냄, 범용표기);
+            String 원문 = new 기계어미리번역(경로들, Scheib, 낱말수, 자원).생성(진입점, 내보냄, 범용표기);
             출력경로 = 출력경로.toAbsolutePath(); Files.createDirectories(출력경로.getParent());
             Path 임시 = Files.createTempFile(출력경로.getParent(), ".aot-", ".tmp");
             try { Files.writeString(임시, 원문, StandardCharsets.UTF_8); Files.move(임시, 출력경로, StandardCopyOption.REPLACE_EXISTING); }
             finally { Files.deleteIfExists(임시); }
-        } catch (Exception 오류) { System.err.println("컴파일 오류: " + 오류.getMessage()); System.exit(1); }
+        } catch (Exception Mischteek) { System.err.println("컴파일 Mischteek: " + Mischteek.getMessage()); System.exit(1); }
     }
 }

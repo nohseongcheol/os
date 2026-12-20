@@ -38,5 +38,203 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Ayares",
+      "오류": "Yerro",
+      "크기": "Boy",
+      "파일": "Dosya",
+      "도구": "Aparates",
+      "취소": "Anular",
+      "파일명": "Nombre_de_archivo",
+      "언어": "לינגוה",
+      "하나": "אונו",
+      "단어": "פאלאברה",
+      "둘": "דוס",
+      "둘째": "סיגונדו",
+      "셋째": "טריסיר",
+      "수": "נומירו",
+      "시간": "טיימפו",
+      "이름": "נומברי",
+      "test_낱말": "test_פאלאברה",
+      "test_언어": "test_לינגוה",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "단어": [
+      "פאלאברה",
+      "wikt-native/Ladino",
+      {
+        "entry_language": "Ladino",
+        "form": "parabla",
+        "language": "osp",
+        "relation": "derived"
+      }
+    ],
+    "둘": [
+      "דוס",
+      "wikt-native/Ladino",
+      {
+        "entry_language": "Ladino",
+        "form": "duōs",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "둘째": [
+      "סיגונדו",
+      "wikt-native/Ladino"
+    ],
+    "셋째": [
+      "טריסיר",
+      "plm/28612062/lad-000"
+    ],
+    "수": [
+      "נומירו",
+      "plm/37301377/lad-000"
+    ],
+    "시간": [
+      "טיימפו",
+      "plm/28534963/lad-000"
+    ],
+    "언어": [
+      "לינגוה",
+      "wikt/language",
+      {
+        "entry_language": "Ladino",
+        "form": "lingua",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "이름": [
+      "נומברי",
+      "plm/37301370/lad-000"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "אונו",
+      "wikt/one",
+      {
+        "entry_language": "Ladino",
+        "form": "uno",
+        "language": "osp",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Ladino/פאלאברה": {
+      "url": "https://en.wiktionary.org/wiki/%D7%A4%D7%90%D7%9C%D7%90%D7%91%D7%A8%D7%94#Ladino",
+      "language": "lad"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Ladino/דוס": {
+      "url": "https://en.wiktionary.org/wiki/%D7%93%D7%95%D7%A1#Ladino",
+      "language": "lad"
+    },
+    "wikt-native/Ladino/סיגונדו": {
+      "url": "https://en.wiktionary.org/wiki/%D7%A1%D7%99%D7%92%D7%95%D7%A0%D7%93%D7%95#Ladino",
+      "language": "lad"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_פאלאברה",
+      "subject_role": "단어",
+      "attestation": [
+        "פאלאברה",
+        "wikt-native/Ladino",
+        {
+          "entry_language": "Ladino",
+          "form": "parabla",
+          "language": "osp",
+          "relation": "derived"
+        }
+      ],
+      "sources": {
+        "wikt-native/Ladino/פאלאברה": {
+          "url": "https://en.wiktionary.org/wiki/%D7%A4%D7%90%D7%9C%D7%90%D7%91%D7%A8%D7%94#Ladino",
+          "language": "lad"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_לינגוה",
+      "subject_role": "언어",
+      "attestation": [
+        "לינגוה",
+        "wikt/language",
+        {
+          "entry_language": "Ladino",
+          "form": "lingua",
+          "language": "la",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

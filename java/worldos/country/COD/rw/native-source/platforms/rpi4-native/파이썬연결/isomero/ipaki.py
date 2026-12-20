@@ -30,10 +30,10 @@ def sheki_inzira(Inzira):
         raise ValueError("허용하지 않는 ipaki Inzira")
     if "\\" in Inzira or any(ord(inyuguti_agaciro) < 32 or ord(inyuguti_agaciro) == 127 for inyuguti_agaciro in Inzira):
         raise ValueError("잘못된 Inzira 문자")
-    결과 = "/lib/" + Inzira
-    if len(결과.encode("utf-8")) > 63 or Inzira in ("Ikinyarwanda.py", "ipaki.py"):
+    Igisubizo = "/lib/" + Inzira
+    if len(Igisubizo.encode("utf-8")) > 63 or Inzira in ("Ikinyarwanda.py", "ipaki.py"):
         raise ValueError("ipaki 경로가 너무 길거나 agaciro_gasanzweho 라이브러리와 겹칩니다.")
-    return 결과
+    return Igisubizo
 
 
 class 수신흐름:
@@ -46,7 +46,7 @@ class 수신흐름:
         amakurushingiro = bytearray()
         while len(amakurushingiro) < uburebure_agaciro:
             if sisitemu_ngengamikorere.ticks_ms() - 자신.ihuriro > 90000:
-                raise ValueError("ipaki 중계 gusubiza 시간 초과")
+                raise ValueError("ipaki 중계 gusubiza igihe 초과")
             if not 자신.남은자료:
                 try:
                     자신.남은자료 = sisitemu_ngengamikorere.tcp_read(자신.종단, 512)
@@ -90,7 +90,7 @@ def gukurura(요청, 접속번호):
                     raise
                 sisitemu_ngengamikorere.sleep_ms(10)
                 if sisitemu_ngengamikorere.ticks_ms() - ihuriro > 10000:
-                    raise ValueError("ipaki 요청 iyimura_agaciro 시간 초과")
+                    raise ValueError("ipaki 요청 iyimura_agaciro igihe 초과")
         Stream_agaciro = 수신흐름(종단)
         머리 = Stream_agaciro.정확히읽기(8)
         if 머리[:4] != b"JKP1":

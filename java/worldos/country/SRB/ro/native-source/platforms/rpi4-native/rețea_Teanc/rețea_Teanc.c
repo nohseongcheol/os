@@ -26,7 +26,7 @@ static unsigned char 송신자료[32768];
 static unsigned 송신앞자리, 송신개수;
 static uint32_t RECEIVED_diagramă_informații_COUNT, 보낸전문수, RECEIVED_byte_COUNT, 보낸바이트수, 버린전문수;
 typedef struct {
-    int Tip_zonă, primi_muta, sisteme_de_informații_în_așteptare, 연결됨, Fișier_termina_un_apel, eroare;
+    int Tip_zonă, primi_muta, sisteme_de_informații_în_așteptare, Conectat, Fișier_termina_un_apel, eroare;
     struct tcp_pcb *conexiune_control;
     struct udp_pcb *diagramă_informații_control;
     unsigned frontală_intrare, intrare_COUNT;
@@ -86,13 +86,13 @@ static err_t 수신됨(void *부가인수, struct tcp_pcb *통신제어블록, s
 }
 static void 실패여부(void *부가인수, err_t eroare) { 통신끝점 *șir_date = 부가인수; șir_date->conexiune_control = 0; șir_date->eroare = număr_de_eroare(eroare); }
 static void 되부름목록(통신끝점 *șir_date) { tcp_arg(șir_date->conexiune_control, șir_date); tcp_recv(șir_date->conexiune_control, 수신됨); tcp_err(șir_date->conexiune_control, 실패여부); }
-static err_t 연결됨(void *부가인수, struct tcp_pcb *통신제어블록, err_t eroare) {
-    통신끝점 *șir_date = 부가인수; (void)통신제어블록; if (eroare) șir_date->eroare = număr_de_eroare(eroare); else șir_date->연결됨 = 1; return ERR_OK;
+static err_t Conectat(void *부가인수, struct tcp_pcb *통신제어블록, err_t eroare) {
+    통신끝점 *șir_date = 부가인수; (void)통신제어블록; if (eroare) șir_date->eroare = număr_de_eroare(eroare); else șir_date->Conectat = 1; return ERR_OK;
 }
 static err_t 연결받음(void *부가인수, struct tcp_pcb *통신제어블록, err_t eroare) {
     통신끝점 *părinte = 부가인수; if (eroare) return eroare;
     int Fișier_handle = 예약하기(1); if (Fișier_handle < 0) return ERR_MEM;
-    통신끝점 *șir_date = &통신끝점들[Fișier_handle]; șir_date->conexiune_control = 통신제어블록; șir_date->연결됨 = 1; șir_date->sisteme_de_informații_în_așteptare = (int)(părinte - 통신끝점들);
+    통신끝점 *șir_date = &통신끝점들[Fișier_handle]; șir_date->conexiune_control = 통신제어블록; șir_date->Conectat = 1; șir_date->sisteme_de_informații_în_așteptare = (int)(părinte - 통신끝점들);
     șir_date->pereche_adresa = lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(&통신제어블록->remote_ip))); șir_date->상대창구번호 = 통신제어블록->remote_port;
     되부름목록(șir_date); return ERR_OK;
 }
@@ -131,12 +131,12 @@ int NET_asculta(int Fișier_handle) {
 int NET_conecta(int Fișier_handle, uint32_t adresa, unsigned număr_port) {
     통신끝점 *șir_date = prelua_VALUE(Fișier_handle); if (!șir_date || șir_date->Tip_zonă != 1) return -9;
     if (șir_date->eroare) return șir_date->eroare;
-    if (șir_date->연결됨) return 0;
+    if (șir_date->Conectat) return 0;
     if (șir_date->상대창구번호) return -115;
     if (!număr_port || număr_port > 65535 || !adresa) return -22;
     ip_addr_t adresă_internet; ip_addr_set_ip4_u32(&adresă_internet, lwip_htonl(adresa));
     șir_date->pereche_adresa = adresa; șir_date->상대창구번호 = număr_port;
-    err_t 보조항목 = tcp_connect(șir_date->conexiune_control, &adresă_internet, număr_port, 연결됨); return 보조항목 ? număr_de_eroare(보조항목) : -115;
+    err_t 보조항목 = tcp_connect(șir_date->conexiune_control, &adresă_internet, număr_port, Conectat); return 보조항목 ? număr_de_eroare(보조항목) : -115;
 }
 int NET_accepta(int Fișier_handle) {
     통신끝점 *șir_date = prelua_VALUE(Fișier_handle); if (!șir_date || !șir_date->primi_muta) return -22;
@@ -152,7 +152,7 @@ int 통신읽기(int Fișier_handle, void *date, unsigned element_COUNT) {
 }
 int NET_scriere(int Fișier_handle, const void *date, unsigned element_COUNT) {
     통신끝점 *șir_date = prelua_VALUE(Fișier_handle); if (!șir_date || șir_date->Tip_zonă != 1) return -9;
-    if (șir_date->eroare) return șir_date->eroare; if (!șir_date->conexiune_control || !șir_date->연결됨) return -107;
+    if (șir_date->eroare) return șir_date->eroare; if (!șir_date->conexiune_control || !șir_date->Conectat) return -107;
     if (!element_COUNT) return 0; if (element_COUNT > tcp_sndbuf(șir_date->conexiune_control)) element_COUNT = tcp_sndbuf(șir_date->conexiune_control);
     if (!element_COUNT) return -11; if (element_COUNT > 1024) element_COUNT = 1024;
     err_t 보조항목 = tcp_write(șir_date->conexiune_control, date, element_COUNT, TCP_WRITE_FLAG_COPY); if (보조항목) return număr_de_eroare(보조항목);
@@ -233,7 +233,7 @@ uint32_t 망상태읽기(unsigned intrare_VALUE, unsigned INDEX) {
     if (intrare_VALUE == 11) return rețea_număr_port(INDEX);
     if (intrare_VALUE == 12) return termina_un_apel_p->pereche_adresa;
     if (intrare_VALUE == 13) return termina_un_apel_p->상대창구번호;
-    if (intrare_VALUE == 14) return termina_un_apel_p->primi_muta ? 1 : termina_un_apel_p->Fișier_termina_un_apel ? 3 : termina_un_apel_p->eroare ? 4 : termina_un_apel_p->연결됨 ? 2 : 0;
+    if (intrare_VALUE == 14) return termina_un_apel_p->primi_muta ? 1 : termina_un_apel_p->Fișier_termina_un_apel ? 3 : termina_un_apel_p->eroare ? 4 : termina_un_apel_p->Conectat ? 2 : 0;
     if (intrare_VALUE == 15) return termina_un_apel_p->intrare_COUNT;
     if (intrare_VALUE == 16) {
         const ip_addr_t *adresa = termina_un_apel_p->Tip_zonă == 1 && termina_un_apel_p->conexiune_control ? &termina_un_apel_p->conexiune_control->local_ip :
@@ -309,3 +309,20 @@ int 응답시험읽기(unsigned intrare_VALUE) {
     통신망살피기();
     return intrare_VALUE == 0 ? răspuns_Stare : intrare_VALUE == 1 ? (int)timp_de_răspuns : intrare_VALUE == 2 ? (int)răspuns_SEQUENCE : -22;
 }
+
+extern __typeof__(NET_BIND) net_bind __attribute__((alias("NET_BIND")));
+extern __typeof__(NET_accepta) net_accept __attribute__((alias("NET_accepta")));
+extern __typeof__(NET_asculta) net_listen __attribute__((alias("NET_asculta")));
+extern __typeof__(NET_conecta) net_connect __attribute__((alias("NET_conecta")));
+extern __typeof__(NET_pereche_adresa) net_peer_address __attribute__((alias("NET_pereche_adresa")));
+extern __typeof__(NET_scriere) net_write __attribute__((alias("NET_scriere")));
+extern __typeof__(Pregătiți_rețea) network_init __attribute__((alias("Pregătiți_rețea")));
+extern __typeof__(pereche_număr_port) net_peer_port __attribute__((alias("pereche_număr_port")));
+extern __typeof__(primi_diagramă_informații) net_recvfrom __attribute__((alias("primi_diagramă_informații")));
+extern __typeof__(rețea_număr_port) net_port __attribute__((alias("rețea_număr_port")));
+extern __typeof__(trimite_diagramă_informații) net_sendto __attribute__((alias("trimite_diagramă_informații")));
+extern __typeof__(închide_rețea) net_close __attribute__((alias("închide_rețea")));
+extern __typeof__(통신끝점만들기) net_socket __attribute__((alias("통신끝점만들기")));
+extern __typeof__(통신망살피기) network_poll __attribute__((alias("통신망살피기")));
+extern __typeof__(통신읽기) net_read __attribute__((alias("통신읽기")));
+extern __typeof__(통신주소재사용) net_reuse __attribute__((alias("통신주소재사용")));

@@ -16,8 +16,18 @@ static volatile uint32_t peti_mel_data[64] __attribute__((aligned(16)));
 static unsigned 화면준비됨;
 static uint32_t 팔기억킬로바이트;
 
-void *memset(void *data_jawatan, int titik_kod, size_t item_COUNT) { unsigned char *Seterusnya_Ofset = data_jawatan; while (item_COUNT--) *Seterusnya_Ofset++ = titik_kod; return data_jawatan; }
-void *memcpy(void *destinasi_data, const void *rentetan_data, size_t item_COUNT) { unsigned char *첫째값 = destinasi_data; const unsigned char *SECOND_VALUE = rentetan_data; while (item_COUNT--) *첫째값++ = *SECOND_VALUE++; return destinasi_data; }
+void *isiBaitIngatan(void *alamatDestinasi, int nilaiPengisi, size_t bilanganBait) {
+    for (size_t indeksBait = 0; indeksBait < bilanganBait; ++indeksBait) {
+        ((unsigned char *)alamatDestinasi)[indeksBait] = (unsigned char)nilaiPengisi;
+    }
+    return alamatDestinasi;
+}
+void *salinBaitIngatan(void *alamatDestinasi, const void *alamatSumber, size_t bilanganBait) {
+    for (size_t indeksBait = 0; indeksBait < bilanganBait; ++indeksBait) {
+        ((unsigned char *)alamatDestinasi)[indeksBait] = ((const unsigned char *)alamatSumber)[indeksBait];
+    }
+    return alamatDestinasi;
+}
 
 static int peti_mel(void) {
     uint32_t permintaan = (uint32_t)(uintptr_t)peti_mel_data | 8;
@@ -66,7 +76,7 @@ mesin_Word 보드원시글자읽기(void) {
     return VALUE & 255;
 }
 mesin_Word 보드글자읽기(void) {
-    network_poll();
+    통신망살피기();
     static unsigned 꾸러미안쪽,사용량; static unsigned char paket_data[6];
     if(Terminal_belum_selesai())return (uint32_t)-4096;
     if(Strim){int32_t titik_kod=자바셸입력();if(titik_kod!=-3)return (uint32_t)titik_kod;}
@@ -88,8 +98,8 @@ mesin_Word Papan_Henti(mesin_Word status_VALUE) {
     직렬글출력("\r\nHALTED "); 직렬열여섯진출력(status_VALUE); 직렬글출력("\r\n");
     for (;;) __asm__ volatile("wfe");
 }
-void 커널중단(const char *까닭) __attribute__((noreturn));
-void 커널중단(const char *까닭) { 직렬글출력("\r\nPANIC: "); 직렬글출력(까닭); Papan_Henti(1); __builtin_unreachable(); }
+void 커널중단(const char *sebab) __attribute__((noreturn));
+void 커널중단(const char *sebab) { 직렬글출력("\r\nPANIC: "); 직렬글출력(sebab); Papan_Henti(1); __builtin_unreachable(); }
 void Papan_pengecualian(mesin_Word pengecualian_status, mesin_Word perintah_jawatan, mesin_Word tak_sah_e_mel) {
     직렬글출력("\r\nEXCEPTION ESR="); 직렬열여섯진출력(pengecualian_status);
     직렬글출력(" PC="); 직렬열여섯진출력(perintah_jawatan); 직렬글출력(" FAR="); 직렬열여섯진출력(tak_sah_e_mel);
@@ -118,11 +128,11 @@ void 보드준비(void) {
     peti_mel_data[0] = 36; peti_mel_data[1] = 0; peti_mel_data[2] = 0x38002; peti_mel_data[3] = 12;
     peti_mel_data[4] = 0; peti_mel_data[5] = 2; peti_mel_data[6] = 48000000; peti_mel_data[7] = 0; peti_mel_data[8] = 0;
     int 시계정상 = peti_mel();
-    uint32_t 속도 = 시계정상 && peti_mel_data[6] >= 1843200 ? peti_mel_data[6] : 48000000;
+    uint32_t lari = 시계정상 && peti_mel_data[6] >= 1843200 ? peti_mel_data[6] : 48000000;
     peti_mel_data[0]=32; peti_mel_data[1]=0; peti_mel_data[2]=0x10005; peti_mel_data[3]=8; peti_mel_data[4]=0;
     peti_mel_data[5]=peti_mel_data[6]=peti_mel_data[7]=0;
     if (peti_mel() && peti_mel_data[4]==0x80000008u) 팔기억킬로바이트=peti_mel_data[6]/1024;
-    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)속도 * 4 + 57600) / 115200);
+    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)lari * 4 + 57600) / 115200);
     mesin_daftar(직렬장치 + 0x44) = 0x7ff;
     mesin_daftar(직렬장치 + 0x24) = 육십사배나눔수 / 64;
     mesin_daftar(직렬장치 + 0x28) = 육십사배나눔수 % 64;
@@ -132,15 +142,15 @@ void 보드준비(void) {
     기억장벽();
     직렬글출력("JKOROS AARCH64 BARE METAL\r\n");
     사용자체계준비();
-    network_init();
+    Sediakan_rangkaian();
 }
-mesin_Word Papan_FTP(mesin_Word Aksi) { return (uint32_t)ftp_control((int)Aksi); }
+mesin_Word Papan_FTP(mesin_Word Aksi) { return (uint32_t)pemindahan_fail_kawalan((int)Aksi); }
 mesin_Word Papan_rangkaian_status(mesin_Word pemasukan_VALUE, mesin_Word INDEX) { return 망상태읽기(pemasukan_VALUE, INDEX); }
 mesin_Word Papan_rangkaian_Seting(mesin_Word Aksi, mesin_Word e_mel, mesin_Word topeng_VALUE, mesin_Word get_laluan_VALUE) { return (uint32_t)konfigurasi_rangkaian(Aksi, e_mel, topeng_VALUE, get_laluan_VALUE); }
 mesin_Word Papan_e_mel_respons(mesin_Word e_mel, mesin_Word tertib_VALUE) { return (uint32_t)Mula_respons_ujian(e_mel, tertib_VALUE); }
 mesin_Word 보드응답읽기(mesin_Word pemasukan_VALUE) { return (uint32_t)응답시험읽기(pemasukan_VALUE); }
 mesin_Word 보드전원끄기(void) {
-    ftp_control(0);
+    pemindahan_fail_kawalan(0);
     for (unsigned INDEX=0; INDEX<32; INDEX++) Tutup_rangkaian(INDEX);
     for (unsigned INDEX=0; INDEX<4; INDEX++) Papan_kawalan_pengguna(32+INDEX);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -207,7 +217,7 @@ static int 현재작업;
 extern void pertukaran_konteks(konteks *, konteks *);
 extern void 자바작업(int32_t);
 mesin_Word Papan_YIELD(void) {
-    network_poll();
+    통신망살피기();
     int 이전 = 현재작업, Seterusnya_item = (이전 + 1) % 3;
     while (Seterusnya_item != 이전 && !teknologi_maklumat_Larian[Seterusnya_item]) Seterusnya_item = (Seterusnya_item + 1) % 3;
     if (Seterusnya_item != 이전) {
@@ -227,7 +237,7 @@ static void tugas_butstrap(void) {
 }
 mesin_Word Papan_tugas_cipta(mesin_Word 식별자) {
     if (식별자 < 1 || 식별자 > 2 || teknologi_maklumat_Larian[식별자]) return (uint32_t)-1;
-    memset(&작업문맥들[식별자], 0, sizeof(konteks));
+    isiBaitIngatan(&작업문맥들[식별자], 0, sizeof(konteks));
     *(uint64_t *)쌓임공간들[식별자 - 1] = 0x6b6f726f7373746bull;
     작업문맥들[식별자].저장값[11] = (uintptr_t)tugas_butstrap;
     작업문맥들[식별자].저장값[12] = (uintptr_t)(쌓임공간들[식별자 - 1] + sizeof(쌓임공간들[0]));
@@ -248,3 +258,22 @@ mesin_Word Papan_pertanyaan_sistem(mesin_Word pemasukan_VALUE, mesin_Word INDEX)
     return 0;
 }
 int *pk_errno_location(void) { static int 오류들[3]; return &오류들[현재작업]; }
+
+extern __typeof__(Papan_FTP) board_ftp __attribute__((alias("Papan_FTP")));
+extern __typeof__(Papan_Henti) board_stop __attribute__((alias("Papan_Henti")));
+extern __typeof__(Papan_Saluran) board_channel __attribute__((alias("Papan_Saluran")));
+extern __typeof__(Papan_Strim) board_streams __attribute__((alias("Papan_Strim")));
+extern __typeof__(Papan_YIELD) board_yield __attribute__((alias("Papan_YIELD")));
+extern __typeof__(Papan_pengecualian) board_exception __attribute__((alias("Papan_pengecualian")));
+extern __typeof__(Papan_tugas_cipta) board_task_create __attribute__((alias("Papan_tugas_cipta")));
+extern __typeof__(Papan_tugas_status) board_task_state __attribute__((alias("Papan_tugas_status")));
+extern __typeof__(보드글자쓰기) board_putc __attribute__((alias("보드글자쓰기")));
+extern __typeof__(보드글자읽기) board_getc __attribute__((alias("보드글자읽기")));
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));
+extern __typeof__(보드예외수준) board_el __attribute__((alias("보드예외수준")));
+extern __typeof__(보드원시글자읽기) board_raw_getc __attribute__((alias("보드원시글자읽기")));
+extern __typeof__(보드준비) board_init __attribute__((alias("보드준비")));
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));
+extern __typeof__(isiBaitIngatan) memset __attribute__((alias("isiBaitIngatan")));
+extern __typeof__(salinBaitIngatan) memcpy __attribute__((alias("salinBaitIngatan")));

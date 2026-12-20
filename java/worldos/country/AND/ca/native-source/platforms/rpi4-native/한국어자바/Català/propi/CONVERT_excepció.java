@@ -6,10 +6,10 @@ final class CONVERT_excepció {
     private CONVERT_excepció() {}
     public static E_S_excepció E_S(java.io.IOException s_ha_produït_un_error) {
         if (s_ha_produït_un_error instanceof E_S_excepció) return (E_S_excepció)s_ha_produït_un_error;
-        if (s_ha_produït_un_error instanceof java.net.SocketTimeoutException) return new Espera_TIMEOUT_excepció("통신 대기시간을 넘었습니다.");
+        if (s_ha_produït_un_error instanceof java.net.SocketTimeoutException) return new Espera_TIMEOUT_excepció("comunicació 대기시간을 넘었습니다.");
         if (s_ha_produït_un_error instanceof java.net.UnknownHostException) return new ADREÇA_Cerca_excepció("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (s_ha_produït_un_error instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 COLUMNA_VALOR 수 없습니다.");
-        if (s_ha_produït_un_error instanceof java.net.SocketException) return new 통신예외("통신 Connecta 작업 error_VALOR: " + s_ha_produït_un_error.getMessage());
+        if (s_ha_produït_un_error instanceof java.net.SocketException) return new 통신예외("comunicació Connecta 작업 error_VALOR: " + s_ha_produït_un_error.getMessage());
         return new E_S_excepció("E_S 작업 error_VALOR: " + s_ha_produït_un_error.getMessage());
     }
     public static RuntimeException Executa_ordre(RuntimeException s_ha_produït_un_error) {

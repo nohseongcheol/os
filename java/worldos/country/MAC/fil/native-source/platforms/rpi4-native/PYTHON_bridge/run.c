@@ -92,3 +92,5 @@ int gumagamit_Start(int 미사용값) {
     }
     mp_deinit(); return katayuan_VALUE;
 }
+
+extern __typeof__(gumagamit_Start) user_start __attribute__((alias("gumagamit_Start")));

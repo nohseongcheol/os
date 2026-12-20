@@ -4,6 +4,6 @@ package Eesti.oma;
 /** 한국어로 deklaratsioon·던지기·잡기를 할 number 있는 NULL_viide_erand. */
 public class NULL_viide_erand extends java.lang.NullPointerException {
     public NULL_viide_erand() { super(); }
-    public NULL_viide_erand(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public NULL_viide_erand(String Kirjeldus) { super(Kirjeldus); }
+    public String Kirjeldus() { return getMessage(); }
 }

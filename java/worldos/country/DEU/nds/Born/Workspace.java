@@ -12,19 +12,19 @@ import javax.swing.*;
 
 /** WorldOS project-owned source. Standard Java API names are preserved. */
 public final class Workspace {
-    private final JFrame window = new JFrame();
+    private final JFrame Finster = new JFrame();
     private final JTextArea Born = new JTextArea();
     private final JTextArea Utgaav = new JTextArea();
     private final JTextField PADD = new JTextField("Born.java", 26);
     private final JTextField Naam = new JTextField("Born", 15);
     private final JTextField Argumenten = new JTextField(25);
-    private final Properties messages = new Properties();
+    private final Properties Alle_Systemnarichten = new Properties();
     private final Path Orner = Paths.get(System.getProperty("user.home"), "workspace");
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private volatile Process Prozess;
 
-    private String label(String key) {
-        return messages.getProperty(key, key);
+    private String Beschriften(String key) {
+        return Alle_Systemnarichten.getProperty(key, key);
     }
 
     private void append(String Text) {
@@ -35,11 +35,11 @@ public final class Workspace {
     }
 
     private void Fehler(Exception exception) {
-        append(label("error") + ": " + exception.toString() + "\n");
+        append(Beschriften("error") + ": " + exception.toString() + "\n");
     }
 
     private void button(JPanel Balken, String key, Runnable Akschoon) {
-        JButton button = new JButton(label(key));
+        JButton button = new JButton(Beschriften(key));
         button.addActionListener(event -> Akschoon.run());
         Balken.add(button);
     }
@@ -56,7 +56,7 @@ public final class Workspace {
             Path Datei = Orner.resolve(PADD.getText()).normalize();
             Files.createDirectories(Datei.getParent());
             Files.writeString(Datei, Born.getText(), StandardCharsets.UTF_8);
-            append(label("save") + ": " + Datei + "\n");
+            append(Beschriften("save") + ": " + Datei + "\n");
             return true;
         } catch (Exception exception) { Fehler(exception); return false; }
     }
@@ -69,7 +69,7 @@ public final class Workspace {
         }
         int result = Prozess.waitFor();
         Prozess = null;
-        append(label("result") + ": " + result + "\n");
+        append(Beschriften("result") + ": " + result + "\n");
         return result;
     }
 
@@ -110,9 +110,9 @@ public final class Workspace {
         catch (Exception exception) { Fehler(exception); }
     }
 
-    private void choose() {
+    private void En_Datei_utwählen() {
         JFileChooser chooser = new JFileChooser(Orner.toFile());
-        if (chooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION) {
+        if (chooser.showOpenDialog(Finster) == JFileChooser.APPROVE_OPTION) {
             PADD.setText(chooser.getSelectedFile().getAbsolutePath());
             load();
         }
@@ -120,12 +120,12 @@ public final class Workspace {
 
     private void initialize() {
         try (Reader reader = new InputStreamReader(Workspace.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
-            messages.load(reader);
+            Alle_Systemnarichten.load(reader);
             Files.createDirectories(Orner);
         } catch (Exception exception) { throw new IllegalStateException(exception); }
-        window.setTitle(label("workspace") + " · WorldOS " + label("identity"));
-        window.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-        window.addWindowListener(new WindowAdapter() {
+        Finster.setTitle(Beschriften("workspace") + " · WorldOS " + Beschriften("identity"));
+        Finster.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        Finster.addWindowListener(new WindowAdapter() {
             @Override public void windowClosed(WindowEvent event) {
                 Anhollen(); worker.shutdownNow(); System.exit(0);
             }
@@ -136,10 +136,10 @@ public final class Workspace {
         Utgaav.setEditable(false);
         JPanel Balken = new JPanel(new GridLayout(0, 1));
         JPanel Datei = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        Datei.add(new JLabel(label("file"))); Datei.add(PADD);
+        Datei.add(new JLabel(Beschriften("file"))); Datei.add(PADD);
         Balken.add(Datei);
         JPanel Warktüügbalken = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        button(Warktüügbalken, "open", () -> choose());
+        button(Warktüügbalken, "open", () -> En_Datei_utwählen());
         button(Warktüügbalken, "save", () -> Spiekern());
         button(Warktüügbalken, "compile", () -> compile(false));
         button(Warktüügbalken, "run", () -> compile(true));
@@ -147,26 +147,26 @@ public final class Workspace {
         button(Warktüügbalken, "terminal", () -> Konsool());
         Balken.add(Warktüügbalken);
         JPanel Instellens = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        Instellens.add(new JLabel(label("class"))); Instellens.add(Naam);
-        Instellens.add(new JLabel(label("arguments"))); Instellens.add(Argumenten);
+        Instellens.add(new JLabel(Beschriften("class"))); Instellens.add(Naam);
+        Instellens.add(new JLabel(Beschriften("arguments"))); Instellens.add(Argumenten);
         Balken.add(Instellens);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(Born), new JScrollPane(Utgaav));
         split.setResizeWeight(0.72);
-        window.add(Balken, BorderLayout.NORTH);
-        window.add(split, BorderLayout.CENTER);
-        Balken.applyComponentOrientation(ComponentOrientation.getOrientation(Locale.forLanguageTag(label("locale"))));
+        Finster.add(Balken, BorderLayout.NORTH);
+        Finster.add(split, BorderLayout.CENTER);
+        Balken.applyComponentOrientation(ComponentOrientation.getOrientation(Locale.forLanguageTag(Beschriften("locale"))));
         split.applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         Born.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         Utgaav.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         Dimension Gröte = Toolkit.getDefaultToolkit().getScreenSize();
-        window.setSize(Math.min(1240, Gröte.width - 40), Math.min(760, Gröte.height - 60));
-        window.setLocationRelativeTo(null);
-        window.setVisible(true);
+        Finster.setSize(Math.min(1240, Gröte.width - 40), Math.min(760, Gröte.height - 60));
+        Finster.setLocationRelativeTo(null);
+        Finster.setVisible(true);
         load();
         split.setDividerLocation(0.72);
         append("OpenJDK " + System.getProperty("java.version") + " · " + System.getProperty("os.name") + "\n");
-        append(label("help") + "\n");
+        append(Beschriften("help") + "\n");
     }
 
     public static void main(String[] Argumenten) {

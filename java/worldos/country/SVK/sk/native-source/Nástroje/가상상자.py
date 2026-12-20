@@ -19,9 +19,9 @@ class 실행오류(RuntimeError):
 
 
 def 명령실행(Argumenty):
-    환경 = dict(os.environ, LC_ALL='C')
+    Prostredie = dict(os.environ, LC_ALL='C')
     KR = subprocess.run([str(VALUE) for VALUE in Argumenty], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+                         env=Prostredie, timeout=180)
     obsah_VALUE = KR.stdout.decode('utf-8', 'replace')
     if KR.returncode:
         raise 실행오류('Príkaz zlyhanie_VALUE: ' + ' '.join(str(VALUE) for VALUE in Argumenty) + '\n' + obsah_VALUE[-10000:])
@@ -68,7 +68,7 @@ class program_spúšťač:
         self.Názov, self.metóda_MODE, self.Príkaz = Názov, metóda_MODE, Príkaz
         self.보관 = self.koreň_VALUE / '.vbox'
         if not re.fullmatch(r'[\w .()-]{1,80}', Názov) or Názov in ('.', '..'):
-            raise 실행오류('VM 이름은 문자·číslica_VALUE·공백·밑줄·괄호·마침표·하이픈만 사용할 수 있습니다.')
+            raise 실행오류('VM 이름은 문자·číslica_VALUE·공백·밑줄·괄호·마침표·하이픈만 사용할 číslo 있습니다.')
         if metóda_MODE not in ('gui', 'headless'): raise 실행오류('VBOX_TYPE은 gui 또는 headless여야 합니다.')
 
     def Cesta(self, partnerský_uzol_VALUE):
@@ -220,7 +220,7 @@ def Spustiť_2():
         return
     if shutil.which('VBoxManage') is None: raise 실행오류('VBoxManage가 없습니다. VirtualBox 설치를 확인하세요.')
     if sys.platform.startswith('linux') and not Path('/dev/vboxdrv').exists():
-        raise 실행오류('/dev/vboxdrv에 접근할 수 없습니다. hostiteľ 드라이버 또는 샌드박스 권한을 확인하세요. 자동 재설치/povolenie_VALUE 변경은 하지 않습니다.')
+        raise 실행오류('/dev/vboxdrv에 접근할 číslo 없습니다. hostiteľ 드라이버 또는 샌드박스 권한을 확인하세요. 자동 재설치/povolenie_VALUE 변경은 하지 않습니다.')
     os.umask(0o077)
     Vykonať_príkaz.Cesta('lock').parent.mkdir(parents=True, exist_ok=True)
     with Vykonať_príkaz.Cesta('lock').open('a') as zámok_VALUE:

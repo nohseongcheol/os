@@ -48,8 +48,8 @@ def gost_Datoteka(računalnik, 슬롯, Velikost, POT):
     raise AssertionError('guest file export failed')
 
 
-def preskusiti_izvajati(종류):
-    računalnik = navidezni_računalnik(Položaj / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, mreža_VALUE=False)
+def preskusiti_izvajati(vrsta):
+    računalnik = navidezni_računalnik(Položaj / ('build/kernel.elf' if vrsta == 'elf' else 'build/kernel.iso'), vrsta, mreža_VALUE=False)
     REZULTAT = {}
     try:
         računalnik.Ukaz('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
@@ -157,7 +157,7 @@ def preskusiti_izvajati(종류):
         računalnik.Ukaz('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in računalnik.LOG_zapis.decode('utf-8', 'replace')
         REZULTAT['serial'] = računalnik.LOG_zapis.decode('utf-8', 'replace')
-        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
+        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(vrsta))
         return REZULTAT
     finally:
         računalnik.Zapri()
@@ -178,15 +178,15 @@ def 주코드(podatki):
         return VALUE
     문자들 = {}
     for 수 in range(1, 짧()):
-        종류 = podatki[položaj_VALUE]
+        vrsta = podatki[položaj_VALUE]
         položaj_VALUE += 1
-        if 종류 == 1:
-            길이 = 짧()
-            문자들[수] = podatki[položaj_VALUE:položaj_VALUE + 길이]
-            položaj_VALUE += 길이
-        elif 종류 in (7, 8): položaj_VALUE += 2
-        elif 종류 in (3, 9, 10, 12): položaj_VALUE += 4
-        else: raise AssertionError(종류)
+        if vrsta == 1:
+            dolžina = 짧()
+            문자들[수] = podatki[položaj_VALUE:položaj_VALUE + dolžina]
+            položaj_VALUE += dolžina
+        elif vrsta in (7, 8): položaj_VALUE += 2
+        elif vrsta in (3, 9, 10, 12): položaj_VALUE += 4
+        else: raise AssertionError(vrsta)
     položaj_VALUE += 6
     element_COUNT = 짧()
     položaj_VALUE += element_COUNT * 2
@@ -220,15 +220,15 @@ def 적재시험():
 }''')
         subprocess.run(['javac', '--release', '8', '-encoding', 'UTF-8', str(VIR)], check=True)
         원본 = (Imenik_VALUE / 'Imported.class').read_bytes()
-        CODE_VALUE, 길이 = 주코드(원본)
+        CODE_VALUE, dolžina = 주코드(원본)
         변형 = {}
         podatki = bytearray(원본); podatki[0] = 0; 변형['BadMagic'] = podatki
         podatki = bytearray(원본); podatki[7] = 61; 변형['BadVer'] = podatki
         podatki = bytearray(원본); podatki[8:10] = b'\xff\xff'; 변형['BadPool'] = podatki
-        podatki = bytearray(원본); podatki[CODE_VALUE:CODE_VALUE + 길이] = bytes(길이)
-        podatki[CODE_VALUE:CODE_VALUE + 3] = b'\xa7\x00\x01'; podatki[CODE_VALUE + 길이 - 1] = 177; 변형['BadJump'] = podatki
-        podatki = bytearray(원본); podatki[CODE_VALUE:CODE_VALUE + 길이] = bytes(길이)
-        podatki[CODE_VALUE] = 87; podatki[CODE_VALUE + 길이 - 1] = 177; 변형['BadStack'] = podatki
+        podatki = bytearray(원본); podatki[CODE_VALUE:CODE_VALUE + dolžina] = bytes(dolžina)
+        podatki[CODE_VALUE:CODE_VALUE + 3] = b'\xa7\x00\x01'; podatki[CODE_VALUE + dolžina - 1] = 177; 변형['BadJump'] = podatki
+        podatki = bytearray(원본); podatki[CODE_VALUE:CODE_VALUE + dolžina] = bytes(dolžina)
+        podatki[CODE_VALUE] = 87; podatki[CODE_VALUE + dolžina - 1] = 177; 변형['BadStack'] = podatki
         # Ime 검사를 통과시켜 dejanski_podatki Izvedi_ukaz 중의 operand_Sklad 오류까지 검사한다.
         변형['BadStack'] = 변형['BadStack'].replace(b'Imported', b'BadStack')
         vnos_VALUE = ['Imported.class=' + str(Imenik_VALUE / 'Imported.class'), 'Imported.java=' + str(VIR)]
@@ -259,6 +259,6 @@ if __name__ == '__main__':
     razčlenjevati_VALUE = argparse.ArgumentParser()
     razčlenjevati_VALUE.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
     Argumenti = razčlenjevati_VALUE.parse_args()
-    REZULTAT = {종류: preskusiti_izvajati(종류) for 종류 in (('elf', 'iso') if Argumenti.boot == 'both' else (Argumenti.boot,))}
+    REZULTAT = {vrsta: preskusiti_izvajati(vrsta) for vrsta in (('elf', 'iso') if Argumenti.boot == 'both' else (Argumenti.boot,))}
     REZULTAT['import'] = 적재시험()
     (Položaj / 'build/자바시험.json').write_text(json.dumps(REZULTAT, ensure_ascii=False, indent=2) + '\n')

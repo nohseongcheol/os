@@ -68,10 +68,10 @@ class akotchijuushi_ajutuu_55654bf1:
             자신.waneepiajutu_ajutuu[ee_iyatialujuna] = (종류, ajutuu)
             ee_iyatialujuna += 2 if 종류 in (5, 6) else 1
         자신.a_ttaaya_ekeroliaa = aashaje_erülü_ajutuu.수('H')
-        자신.이름 = 자신.클래스명(aashaje_erülü_ajutuu.수('H'))
+        자신.anülia = 자신.클래스명(aashaje_erülü_ajutuu.수('H'))
         부모 = aashaje_erülü_ajutuu.수('H')
         if 자신.클래스명(부모) != 'java/lang/Object' or aashaje_erülü_ajutuu.수('H') != 0:
-            raise 컴파일오류(자신.이름 + ': 상속 및 인터페이스는 아직 지원하지 않음')
+            raise 컴파일오류(자신.anülia + ': 상속 및 인터페이스는 아직 지원하지 않음')
         자신.apülajanaa_ajutuu = 자신.멤버읽기(aashaje_erülü_ajutuu)
         자신.함수 = 자신.멤버읽기(aashaje_erülü_ajutuu)
         자신.속성읽기(aashaje_erülü_ajutuu)
@@ -86,23 +86,23 @@ class akotchijuushi_ajutuu_55654bf1:
 
     def 참조(자신, ee_iyatialujuna):
         소유, 이름형식 = 자신.waneepiajutu_ajutuu[ee_iyatialujuna][1]
-        이름, akua_ipaa_ajutuu = 자신.waneepiajutu_ajutuu[이름형식][1]
-        return 자신.클래스명(소유), 자신.문자(이름), 자신.문자(akua_ipaa_ajutuu)
+        anülia, akua_ipaa_ajutuu = 자신.waneepiajutu_ajutuu[이름형식][1]
+        return 자신.클래스명(소유), 자신.문자(anülia), 자신.문자(akua_ipaa_ajutuu)
 
     def 속성읽기(자신, aashaje_erülü_ajutuu):
         결과 = {}
         for _ in range(aashaje_erülü_ajutuu.수('H')):
-            이름 = 자신.문자(aashaje_erülü_ajutuu.수('H'))
-            결과[이름] = aashaje_erülü_ajutuu.읽기(aashaje_erülü_ajutuu.수('I'))
+            anülia = 자신.문자(aashaje_erülü_ajutuu.수('H'))
+            결과[anülia] = aashaje_erülü_ajutuu.읽기(aashaje_erülü_ajutuu.수('I'))
         return 결과
 
     def 멤버읽기(자신, aashaje_erülü_ajutuu):
         결과 = []
         for _ in range(aashaje_erülü_ajutuu.수('H')):
             a_ttaaya_ekeroliaa = aashaje_erülü_ajutuu.수('H')
-            이름 = 자신.문자(aashaje_erülü_ajutuu.수('H'))
+            anülia = 자신.문자(aashaje_erülü_ajutuu.수('H'))
             akua_ipaa_ajutuu = 자신.문자(aashaje_erülü_ajutuu.수('H'))
-            결과.append((a_ttaaya_ekeroliaa, 이름, akua_ipaa_ajutuu, 자신.속성읽기(aashaje_erülü_ajutuu)))
+            결과.append((a_ttaaya_ekeroliaa, anülia, akua_ipaa_ajutuu, 자신.속성읽기(aashaje_erülü_ajutuu)))
         return 결과
 
 

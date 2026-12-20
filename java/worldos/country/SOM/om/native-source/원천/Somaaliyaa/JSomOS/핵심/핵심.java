@@ -3,7 +3,7 @@ package Somaaliyaa.JSomOS.핵심;
 
 import Somaaliyaa.JSomOS.기억공간.기억공간관리자;
 import Somaaliyaa.JSomOS.기억공간.쪽관리자;
-import Somaaliyaa.JSomOS.입력.입력관리자;
+import Somaaliyaa.JSomOS.Naqa.입력관리자;
 import Somaaliyaa.JSomOS.작업.과정;
 import Somaaliyaa.JSomOS.작업.배정기;
 import Somaaliyaa.JSomOS.체계호출.체계호출;

@@ -9,7 +9,7 @@ with tempfile.TemporaryDirectory(prefix='jkoros-packet-test-') as 임시:
     경계 = 폴더 / '시험장치.java'
     경계.write_text('''
 class 장치 { static int 시각; static int 밀리초() { return 시각++; } static void 잠시양보() {} }
-class 문자단말 { static void 쓰기(String 값) {} static void 수쓰기(int 값) {} }
+class 문자단말 { static void 쓰기(String Ma_uhiga) {} static void 수쓰기(int Ma_uhiga) {} }
 class 망장치구동기 {
     static int 입출력기준주소 = 1, 송신수, 수신수;
     static int[] 장치주소 = {0x52,0x54,0,0x12,0x34,0x56}, 최근;

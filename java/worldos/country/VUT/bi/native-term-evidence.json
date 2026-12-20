@@ -38,5 +38,126 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "둘": "tu",
+      "언어": "langwis",
+      "하나": "wan",
+      "넷째": "nambafo",
+      "다섯째": "nambafaef",
+      "셋째": "nambatri",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_langwis"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "넷째": [
+      "nambafo",
+      "number-tables/bislama.htm"
+    ],
+    "다섯째": [
+      "nambafaef",
+      "number-tables/bislama.htm"
+    ],
+    "둘": [
+      "tu",
+      "wikt/two",
+      {
+        "entry_language": "Bislama",
+        "form": "two",
+        "language": "en",
+        "relation": "inherited"
+      }
+    ],
+    "셋째": [
+      "nambatri",
+      "number-tables/bislama.htm"
+    ],
+    "언어": [
+      "langwis",
+      "wikt/language"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "wan",
+      "wikt/one",
+      {
+        "entry_language": "Bislama",
+        "form": "one",
+        "language": "en",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "number-tables/bislama.htm": {
+      "language": "Bislama",
+      "sha256": "a0506996c5a80dbe846b2c559faa1b5e025be15cf35aa6f33d46f4f6502ce821",
+      "url": "https://www.omniglot.com/language/numbers/bislama.htm"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_langwis",
+      "subject_role": "언어",
+      "attestation": [
+        "langwis",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

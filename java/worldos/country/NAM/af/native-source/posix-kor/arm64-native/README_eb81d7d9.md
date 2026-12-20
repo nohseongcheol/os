@@ -16,13 +16,13 @@ Bystand_VALUE: `skep_lêer`, `파일자료읽기`, `skryf_lêer_data`, `sluit_l�
 사용자용 `포함/통신규약.h`는 werklik_data 한국어 함수와 독립 구조체를 선언한다.
 `통신종단점만들기`, `BIND_adres`, `자료전문보내기/받기`, `KOPPEL_Netwerk/기다리기/받기`는
 `gebruiker_brug.c`에서 SVC를 호출하며 makro_VALUE 별칭이 아니다. `struct 인터넷통신주소`의
-`adres_Gesin`, `접속번호`, `internetadres.adres_VALUE`을 사용한다. 상수는 enum의
+`adres_Gesin`, `Poortnommer`, `internetadres.adres_VALUE`을 사용한다. 상수는 enum의
 `wolk_Gesin`, `전문통신`, `전문전송규약`, `Stream_Netwerk`, `흐름전송규약`이다.
 한국어·표준 구조체는 16바이트 ABI 배치를 공유하지만 서로 다른 C 자료형이다.
 기존 pk_* 함수와 표준 구조체는 호환용으로 유지한다. 외부 통신은 자체 커널의
 lwIP TCP/UDP와 QEMU UART SLIP 연결을 사용한다. werklik_data Pi 4 GENET 드라이버는 미지원이다.
 소켓도 werklik_data funksie_VALUE `sluit_lêer`로 닫는다.
 
-[사용법·구조·한계](../../platforms/rpi4-native/README.md), [gebruiker ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ Lêer 예제](../../platforms/rpi4-native/gebruiker/파일예제.cpp), [UDP 루프백 예제](../../platforms/rpi4-native/gebruiker/통신예제.cpp), [기존 kern_VALUE 내부 호출 시험](../../platforms/rpi4-native/시험/lêer_Oproepe.cpp)을 참고한다.
+[사용법·구조·한계](../../platforms/rpi4-native/README.md), [gebruiker ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ Lêer Voorbeelde](../../platforms/rpi4-native/gebruiker/파일예제.cpp), [UDP 루프백 Voorbeelde](../../platforms/rpi4-native/gebruiker/통신예제.cpp), [기존 kern_VALUE 내부 호출 시험](../../platforms/rpi4-native/시험/lêer_Oproepe.cpp)을 참고한다.
 
-C11/C++11의 한글 waarde_VALUE·헤더 사용, SDK bou_stelsel, ELF 업로드·uitvoer_bevel, Fout/부분 I_O 처리는 [한글 개발 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 통신 예제](../../platforms/rpi4-native/예제/한글코딩/Stream_VALUE.c)도 제공한다.
+C11/C++11의 한글 waarde_VALUE·헤더 사용, SDK bou_stelsel, ELF 업로드·uitvoer_bevel, Fout/부분 I_O 처리는 [한글 outwikkeling 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 Kommunikasie Voorbeelde](../../platforms/rpi4-native/Voorbeelde/한글코딩/Stream_VALUE.c)도 제공한다.

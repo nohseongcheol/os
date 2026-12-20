@@ -127,7 +127,7 @@ def 실행시험(종류):
             masjien.Opdrag('javac Calc.java', ['javac error:', 'Exit: 1'])
             masjien.Opdrag('java Calc 6 guest', ['\r\n720\r\n', 'Exit: 0'])
         # sprint_VALUE 실행은 gebruiker 힙/프레임을 매번 초기화한다.
-        for 수 in range(12):
+        for aantal in range(12):
             masjien.Opdrag('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         masjien.Opdrag('java Calc nope guest', ['NumberFormatException', 'Exit: 1'])
         masjien.Opdrag('java Calc 6', ['ArrayIndexOutOfBoundsException', 'Exit: 1'])
@@ -151,8 +151,8 @@ def 실행시험(종류):
         masjien.Opdrag('.save', ['Too much input; original preserved'])
         masjien.Opdrag('javac Hello.java', ['Compiled:', 'Exit: 0'])
         redigeer_VALUE(masjien, 'Full.java', 'public class Full { public static void main(String[] args) {} }')
-        for 수 in range(3):
-            redigeer_VALUE(masjien, 'f' + str(수), 'occupied')
+        for aantal in range(3):
+            redigeer_VALUE(masjien, 'f' + str(aantal), 'occupied')
         masjien.Opdrag('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
         masjien.Opdrag('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in masjien.LOG_ry.decode('utf-8', 'replace')
@@ -177,12 +177,12 @@ def 주코드(data):
         plaas_VALUE += 4
         return VALUE
     문자들 = {}
-    for 수 in range(1, 짧()):
+    for aantal in range(1, 짧()):
         종류 = data[plaas_VALUE]
         plaas_VALUE += 1
         if 종류 == 1:
             lengte_VALUE = 짧()
-            문자들[수] = data[plaas_VALUE:plaas_VALUE + lengte_VALUE]
+            문자들[aantal] = data[plaas_VALUE:plaas_VALUE + lengte_VALUE]
             plaas_VALUE += lengte_VALUE
         elif 종류 in (7, 8): plaas_VALUE += 2
         elif 종류 in (3, 9, 10, 12): plaas_VALUE += 4
@@ -191,11 +191,11 @@ def 주코드(data):
     item_COUNT = 짧()
     plaas_VALUE += item_COUNT * 2
     assert 짧() == 0
-    for 수 in range(짧()):
+    for aantal in range(짧()):
         짧()
         Naam = 짧()
         짧()
-        for 수 in range(짧()):
+        for aantal in range(짧()):
             kenmerk_VALUE = 짧()
             Grootte = 정()
             if 문자들[Naam] == b'main' and 문자들[kenmerk_VALUE] == b'Code':

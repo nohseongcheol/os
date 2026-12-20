@@ -4,13 +4,13 @@ package 한국어.자체;
 public final class 화면요소 {
     private 화면요소() {}
     public static void 나중에실행(실행할일 할일) { 화면일정.나중에실행(할일); }
-    public static 글표지 표지(String 글, int 가로, int 세로, int 폭, int 높이) {
-        return new 글표지(글, 가로, 세로, 폭, 높이);
+    public static 글표지 표지(String 글, int 가로, int 세로, int 폭, int rang_ay) {
+        return new 글표지(글, 가로, 세로, 폭, rang_ay);
     }
-    public static 단추 단추(String 글, int 가로, int 세로, int 폭, int 높이, 동작받이 받이) {
-        return new 단추(글, 가로, 세로, 폭, 높이, 받이);
+    public static 단추 단추(String 글, int 가로, int 세로, int 폭, int rang_ay, 동작받이 받이) {
+        return new 단추(글, 가로, 세로, 폭, rang_ay, 받이);
     }
-    public static 입력칸 입력칸(String 글, int 가로, int 세로, int 폭, int 높이) {
-        return new 입력칸(글, 가로, 세로, 폭, 높이);
+    public static 입력칸 입력칸(String 글, int 가로, int 세로, int 폭, int rang_ay) {
+        return new 입력칸(글, 가로, 세로, 폭, rang_ay);
     }
 }

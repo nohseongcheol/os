@@ -9,15 +9,15 @@ import java.util.regex.*;
 /** Java คลาส_ค่า 파일에서 독립 ARM64 커널용 C 원문을 만든다. โฮสต์ JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class การแปล_ข้อผิดพลาด extends RuntimeException {
-        การแปล_ข้อผิดพลาด(String 설명) { super(설명); }
+        การแปล_ข้อผิดพลาด(String คําอธิบาย) { super(คําอธิบาย); }
     }
     static final class ข้อมูล_ผู้อ่าน {
         final byte[] ข้อมูล;
         int ตําแหน่ง;
         ข้อมูล_ผู้อ่าน(byte[] 입력자료) { ข้อมูล = 입력자료; }
-        byte[] อ่าน(int 길이) {
-            if (길이 < 0 || 길이 > ข้อมูล.length - ตําแหน่ง) throw new การแปล_ข้อผิดพลาด("잘린 คลาส_ค่า 또는 คําสั่ง ข้อมูล");
-            byte[] ผลลัพธ์ = Arrays.copyOfRange(ข้อมูล, ตําแหน่ง, ตําแหน่ง + 길이); ตําแหน่ง += 길이; return ผลลัพธ์;
+        byte[] อ่าน(int ความยาว) {
+            if (ความยาว < 0 || ความยาว > ข้อมูล.length - ตําแหน่ง) throw new การแปล_ข้อผิดพลาด("잘린 คลาส_ค่า 또는 คําสั่ง ข้อมูล");
+            byte[] ผลลัพธ์ = Arrays.copyOfRange(ข้อมูล, ตําแหน่ง, ตําแหน่ง + ความยาว); ตําแหน่ง += ความยาว; return ผลลัพธ์;
         }
         int 한바이트() { if (ตําแหน่ง >= ข้อมูล.length) throw new การแปล_ข้อผิดพลาด("잘린 คําสั่ง ข้อมูล"); return ข้อมูล[ตําแหน่ง++] & 255; }
         int 두바이트() { return (한바이트() << 8) | 한바이트(); }
@@ -59,10 +59,10 @@ public final class 기계어미리번역 {
                 int 종류 = ผู้อ่าน_ค่า.한바이트(); 상수종류[순번] = 종류;
                 switch (종류) {
                     case 1:
-                        int 길이 = ผู้อ่าน_ค่า.두바이트();
-                        byte[] อักขระ_บัฟเฟอร์ = ผู้อ่าน_ค่า.อ่าน(길이), 길이붙인자료 = new byte[길이 + 2];
-                        길이붙인자료[0] = (byte)(길이 >> 8); 길이붙인자료[1] = (byte)길이;
-                        System.arraycopy(อักขระ_บัฟเฟอร์, 0, 길이붙인자료, 2, 길이);
+                        int ความยาว = ผู้อ่าน_ค่า.두바이트();
+                        byte[] อักขระ_บัฟเฟอร์ = ผู้อ่าน_ค่า.อ่าน(ความยาว), 길이붙인자료 = new byte[ความยาว + 2];
+                        길이붙인자료[0] = (byte)(ความยาว >> 8); 길이붙인자료[1] = (byte)ความยาว;
+                        System.arraycopy(อักขระ_บัฟเฟอร์, 0, 길이붙인자료, 2, ความยาว);
                         ค่าคงที่_ข้อมูล[순번] = new DataInputStream(new ByteArrayInputStream(길이붙인자료)).readUTF(); break;
                     case 3: ค่าคงที่_ข้อมูล[순번] = ผู้อ่าน_ค่า.네바이트(); break;
                     case 4: ผู้อ่าน_ค่า.อ่าน(4); break;
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (คําสั่ง_ข้อมูล.ตําแหน่ง % 4 != 0) คําสั่ง_ข้อมูล.한바이트();
                 int ค่าเริ่มต้น = คําสั่ง_ข้อมูล.네바이트(); ข้อความออก.add("a = POP();");
                 if (คําสั่ง == 170) {
-                    int 아래 = คําสั่ง_ข้อมูล.네바이트(), 위 = คําสั่ง_ข้อมูล.네바이트(); long 개수 = (long)위 - 아래 + 1;
+                    int ขอบล่าง = คําสั่ง_ข้อมูล.네바이트(), ขอบบน = คําสั่ง_ข้อมูล.네바이트(); long 개수 = (long)ขอบบน - ขอบล่าง + 1;
                     if (개수 < 1 || 개수 > (คําสั่ง_ข้อมูล.ข้อมูล.length - คําสั่ง_ข้อมูล.ตําแหน่ง) / 4) throw new การแปล_ข้อผิดพลาด("switch คลิป ข้อผิดพลาด");
-                    for (long ค่า = 아래; ค่า <= 위; ค่า++) 분기넣기(ข้อความออก, สาขา_รายการ, ตําแหน่ง, คําสั่ง_ข้อมูล.네바이트(), "(int32_t)a == (" + ค่า + ")");
+                    for (long ค่า = ขอบล่าง; ค่า <= ขอบบน; ค่า++) 분기넣기(ข้อความออก, สาขา_รายการ, ตําแหน่ง, คําสั่ง_ข้อมูล.네바이트(), "(int32_t)a == (" + ค่า + ")");
                 } else {
                     int 개수 = คําสั่ง_ข้อมูล.네바이트(), กล้องหน้า_ข้อมูล = 0;
                     if (개수 < 0 || 개수 > (คําสั่ง_ข้อมูล.ข้อมูล.length - คําสั่ง_ข้อมูล.ตําแหน่ง) / 8) throw new การแปล_ข้อผิดพลาด("switch ขนาด ข้อผิดพลาด");
@@ -295,7 +295,7 @@ public final class 기계어미리번역 {
         }
         if (การเลือก_ค่า == null || (함수들.get(การเลือก_ค่า).เข้าถึง_รายการ & 0x100) != 0) throw new การแปล_ข้อผิดพลาด("내보낼 함수가 없음 또는 native ฟังก์ชัน_ค่า");
         함수형식 รูปแบบ_ค่า_d1a42ea5 = new 함수형식(การเลือก_ค่า.서술);
-        if ((진입점여부 && !รูปแบบ_ค่า_d1a42ea5.อาร์กิวเมนต์.isEmpty()) || !Arrays.asList("V", "I").contains(รูปแบบ_ค่า_d1a42ea5.ส่งคืน_เมตริก)) throw new การแปล_ข้อผิดพลาด("จุดเข้าใช้งาน_ค่า 또는 C 경계 รูปแบบ_ค่า_d1a42ea5 ข้อผิดพลาด");
+        if ((진입점여부 && !รูปแบบ_ค่า_d1a42ea5.อาร์กิวเมนต์.isEmpty()) || !Arrays.asList("V", "I").contains(รูปแบบ_ค่า_d1a42ea5.ส่งคืน_เมตริก)) throw new การแปล_ข้อผิดพลาด("จุดเข้าใช้งาน_ค่า 또는 C เขต รูปแบบ_ค่า_d1a42ea5 ข้อผิดพลาด");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
         for (int 순번 = 0; 순번 < รูปแบบ_ค่า_d1a42ea5.อาร์กิวเมนต์.size(); 순번++) {
             if (!รูปแบบ_ค่า_d1a42ea5.อาร์กิวเมนต์.get(순번).equals("I")) throw new การแปล_ข้อผิดพลาด("C 경계는 int 인수만 สนับสนุน_ค่า");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = 토막식.matcher(รหัสต้นฉบับ); StringBuffer ผลลัพธ์ = new StringBuffer();
         while (찾개.find()) {
-            String ชื่อ = 찾개.group(), 새이름 = ชื่อ;
+            String ชื่อ = 찾개.group(), ชื่อใหม่ = ชื่อ;
             if (!ชื่อ.startsWith("//") && !ชื่อ.startsWith("/*") && !ชื่อ.startsWith("\"") && !ชื่อ.startsWith("'") && !공개이름.contains(ชื่อ)) {
-                새이름 = ชื่อ_ตาราง.getOrDefault(ชื่อ, ชื่อ);
-                if (ชื่อ.matches("a[0-9]+")) 새이름 = "อาร์กิวเมนต์" + ชื่อ.substring(1);
-                if (ชื่อ.matches("b[0-9]+")) 새이름 = "สาขา" + ชื่อ.substring(1);
+                ชื่อใหม่ = ชื่อ_ตาราง.getOrDefault(ชื่อ, ชื่อ);
+                if (ชื่อ.matches("a[0-9]+")) ชื่อใหม่ = "อาร์กิวเมนต์" + ชื่อ.substring(1);
+                if (ชื่อ.matches("b[0-9]+")) ชื่อใหม่ = "สาขา" + ชื่อ.substring(1);
                 if (범용표기) {
                     StringBuilder สัญกรณ์_ค่า = new StringBuilder();
-                    for (char อักขระ_ค่า : 새이름.toCharArray()) สัญกรณ์_ค่า.append(อักขระ_ค่า < 128 ? Character.toString(อักขระ_ค่า) : String.format(Locale.ROOT, "\\u%04x", (int)อักขระ_ค่า));
-                    새이름 = สัญกรณ์_ค่า.toString();
+                    for (char อักขระ_ค่า : ชื่อใหม่.toCharArray()) สัญกรณ์_ค่า.append(อักขระ_ค่า < 128 ? Character.toString(อักขระ_ค่า) : String.format(Locale.ROOT, "\\u%04x", (int)อักขระ_ค่า));
+                    ชื่อใหม่ = สัญกรณ์_ค่า.toString();
                 }
             }
-            찾개.appendReplacement(ผลลัพธ์, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(ผลลัพธ์, Matcher.quoteReplacement(ชื่อใหม่));
         }
         찾개.appendTail(ผลลัพธ์); return ผลลัพธ์.toString();
     }
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (คําสั่ง == 170 || คําสั่ง == 171) {
                 while (คําสั่ง_ข้อมูล.ตําแหน่ง % 4 != 0) คําสั่ง_ข้อมูล.한바이트();
                 int ค่าเริ่มต้น = ตําแหน่ง + คําสั่ง_ข้อมูล.네바이트(); สาขา_รายการ.add(ค่าเริ่มต้น); บรรทัด.add("popl %eax");
-                int 개수, 아래 = 0;
-                if (คําสั่ง == 170) { 아래 = คําสั่ง_ข้อมูล.네바이트(); int 위 = คําสั่ง_ข้อมูล.네바이트(); long 길이 = (long)위 - 아래 + 1; if (길이 < 1 || 길이 > (คําสั่ง_ข้อมูล.ข้อมูล.length - คําสั่ง_ข้อมูล.ตําแหน่ง) / 4) throw new การแปล_ข้อผิดพลาด("switch คลิป ข้อผิดพลาด"); 개수 = (int)길이; }
+                int 개수, ขอบล่าง = 0;
+                if (คําสั่ง == 170) { ขอบล่าง = คําสั่ง_ข้อมูล.네바이트(); int ขอบบน = คําสั่ง_ข้อมูล.네바이트(); long ความยาว = (long)ขอบบน - ขอบล่าง + 1; if (ความยาว < 1 || ความยาว > (คําสั่ง_ข้อมูล.ข้อมูล.length - คําสั่ง_ข้อมูล.ตําแหน่ง) / 4) throw new การแปล_ข้อผิดพลาด("switch คลิป ข้อผิดพลาด"); 개수 = (int)ความยาว; }
                 else { 개수 = คําสั่ง_ข้อมูล.네바이트(); if (개수 < 0 || 개수 > (คําสั่ง_ข้อมูล.ข้อมูล.length - คําสั่ง_ข้อมูล.ตําแหน่ง) / 8) throw new การแปล_ข้อผิดพลาด("switch ขนาด ข้อผิดพลาด"); }
                 for (int 순번 = 0; 순번 < 개수; 순번++) {
-                    int ค่า = คําสั่ง == 170 ? 아래 + 순번 : คําสั่ง_ข้อมูล.네바이트(), ปลายทาง_ค่า_a0fbc067 = ตําแหน่ง + คําสั่ง_ข้อมูล.네바이트(); สาขา_รายการ.add(ปลายทาง_ค่า_a0fbc067);
+                    int ค่า = คําสั่ง == 170 ? ขอบล่าง + 순번 : คําสั่ง_ข้อมูล.네바이트(), ปลายทาง_ค่า_a0fbc067 = ตําแหน่ง + คําสั่ง_ข้อมูล.네바이트(); สาขา_รายการ.add(ปลายทาง_ค่า_a0fbc067);
                     Collections.addAll(บรรทัด,"cmpl $" + ค่า + ", %eax","je " + มาร์กเกอร์_ค่า + "_b" + ปลายทาง_ค่า_a0fbc067);
                 }
                 บรรทัด.add("jmp " + มาร์กเกอร์_ค่า + "_b" + ค่าเริ่มต้น);
@@ -508,10 +508,10 @@ public final class 기계어미리번역 {
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",คลาส_พาธ.toString(),"-sourcepath",คลาส_พาธ.toString(),"-d",คลาส_พาธ.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int 원문수 = 0;
-            for (Path 입력 : 입력들) {
-                if (ข้อความออก.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new การแปล_ข้อผิดพลาด("ข้อความออก 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); 원문수++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path ป้อนค่า : 입력들) {
+                if (ข้อความออก.toAbsolutePath().normalize().equals(ป้อนค่า.toAbsolutePath().normalize())) throw new การแปล_ข้อผิดพลาด("ข้อความออก 파일과 입력이 같음");
+                if (ป้อนค่า.toString().endsWith(".java")) { 자바명령.add(ป้อนค่า.toString()); 원문수++; }
+                else if (ป้อนค่า.toString().endsWith(".class")) 바이트코드.add(ป้อนค่า);
                 else throw new การแปล_ข้อผิดพลาด(".java 또는 .class만 สนับสนุน_ค่า");
             }
             if (원문수 > 0) ดําเนินการ_เครื่องมือ(자바명령);
@@ -535,9 +535,9 @@ public final class 기계어미리번역 {
             Files.writeString(Paths.get(ข้อความออก + ".s"),조립,StandardCharsets.UTF_8);
             List<String> สัญลักษณ์_ข้อมูล = new ArrayList<>(), แหล่ง_ข้อมูล = new ArrayList<>();
             for (เมธอด_อ้างอิง อ้างอิง : แปลง_ค่า_4633b7f3.함수들.keySet()) สัญลักษณ์_ข้อมูล.add(ข้อมูล_สตริง(สัญลักษณ์("method",อ้างอิง.부분들())) + ":" + ข้อมูล_สตริง(อ้างอิง.เจ้าของ_ค่า + "." + อ้างอิง.ชื่อ + อ้างอิง.서술));
-            for (Path 입력 : 입력들) {
-                byte[] แฮช_แฟ้ม = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder ข้อความ = new StringBuilder(); for (byte ค่า : แฮช_แฟ้ม) ข้อความ.append(String.format(Locale.ROOT,"%02x",ค่า & 255));
-                แหล่ง_ข้อมูล.add(ข้อมูล_สตริง(입력.toAbsolutePath().toString()) + ":" + ข้อมูล_สตริง(ข้อความ.toString()));
+            for (Path ป้อนค่า : 입력들) {
+                byte[] แฮช_แฟ้ม = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(ป้อนค่า)); StringBuilder ข้อความ = new StringBuilder(); for (byte ค่า : แฮช_แฟ้ม) ข้อความ.append(String.format(Locale.ROOT,"%02x",ค่า & 255));
+                แหล่ง_ข้อมูล.add(ข้อมูล_สตริง(ป้อนค่า.toAbsolutePath().toString()) + ":" + ข้อมูล_สตริง(ข้อความ.toString()));
             }
             Files.writeString(Paths.get(ข้อความออก + ".json"),"{\"target\":" + ข้อมูล_สตริง(เป้าหมาย) + ",\"entry\":" + ข้อมูล_สตริง(จุดเข้าใช้งาน) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",สัญลักษณ์_ข้อมูล) + "},\"sources\":{" + String.join(",",แหล่ง_ข้อมูล) + "}}\n",StandardCharsets.UTF_8);
         } finally {

@@ -66,10 +66,10 @@ public class 수신점검 {
  }
 }''',
     }
-    for 이름, 원문 in 원문들.items():
-        (출력 / (이름 + '.java')).write_text(원문, encoding='utf-8')
+    for ซื่อ, 원문 in 원문들.items():
+        (출력 / (ซื่อ + '.java')).write_text(원문, encoding='utf-8')
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(출력)] +
-                          [str(출력 / (이름 + '.java')) for 이름 in 원문들])
+                          [str(출력 / (ซื่อ + '.java')) for ซื่อ in 원문들])
     기록 = bytearray()
     def 빈접속번호(유형=socket.SOCK_STREAM):
         with socket.socket(socket.AF_INET, 유형) as 탐색:
@@ -143,8 +143,8 @@ public class 수신점검 {
                     전송.encoding = 'utf-8'
                     전송.connect('127.0.0.4', 파일접속번호, timeout=20)
                     전송.login()
-                    for 이름 in 원문들:
-                        전송.storbinary('STOR ' + 이름 + '.class', io.BytesIO((출력 / (이름 + '.class')).read_bytes()))
+                    for ซื่อ in 원문들:
+                        전송.storbinary('STOR ' + ซื่อ + '.class', io.BytesIO((출력 / (ซื่อ + '.class')).read_bytes()))
                 처음 = len(기록)
                 보내기('java 권한점검\n'.encode())
                 받기(b'EL0_PROBE_READY\r\n', 처음)
@@ -164,7 +164,7 @@ public class 수신점검 {
                     assert 'OUTBOUND_TCP_UDP_PASS' in 글 and 'exit 0' in 글, 글
                     assert 상대.수신됨 == {'tcp': 'TCP 한글\n'.encode(), 'udp': 'UDP 한글'.encode()}, 상대.수신됨
                     assert not 상대.오류들, 상대.오류들
-                    보고['outbound_peers'] = {종류: 자료.decode() for 종류, 자료 in 상대.수신됨.items()}
+                    보고['outbound_peers'] = {จัง: 자료.decode() for จัง, 자료 in 상대.수신됨.items()}
                 처음 = len(기록)
                 보내기('java 수신점검\n'.encode())
                 받기(b'INBOUND_READY\r\n', 처음)

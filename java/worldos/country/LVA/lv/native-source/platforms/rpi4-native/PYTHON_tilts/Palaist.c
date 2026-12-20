@@ -19,8 +19,8 @@ static mp_obj_t atvērt_Fails_objekts(size_t krājums_COUNT, const mp_obj_t *Par
 }
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, atvērt_Fails_objekts);
 
-mp_uint_t mp_hal_stdout_tx_strn(const char *Teksts, size_t 길이) {
-    intptr_t mērs = 사용자호출(1, 1, (uintptr_t)Teksts, 길이, 0, 0, 0);
+mp_uint_t mp_hal_stdout_tx_strn(const char *Teksts, size_t garums) {
+    intptr_t mērs = 사용자호출(1, 1, (uintptr_t)Teksts, garums, 0, 0, 0);
     return mērs < 0 ? 0 : mērs;
 }
 void mp_hal_stdout_tx_str(const char *virkne_dati) { mp_hal_stdout_tx_strn(virkne_dati, strlen(virkne_dati)); }
@@ -92,3 +92,5 @@ int lietotājs_Sākt(int 미사용값) {
     }
     mp_deinit(); return Statuss_VALUE;
 }
+
+extern __typeof__(lietotājs_Sākt) user_start __attribute__((alias("lietotājs_Sākt")));

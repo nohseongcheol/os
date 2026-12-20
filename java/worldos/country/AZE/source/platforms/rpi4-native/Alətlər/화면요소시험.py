@@ -7,7 +7,7 @@ from icra_etmək_əmr import Project_kök,Əmr
 def İcra_Et():
     təyinat_VALUE_yerinə_qoymaq=Project_kök/'build/verification/swing';təyinat_VALUE_yerinə_qoymaq.mkdir(parents=True,exist_ok=True)
     Sinif_yol=Project_kök/'build/verification/new-java';Sinif_yol.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(Project_kök/'dist/jkoros-native-korean.jar'),'-d',str(Sinif_yol),str(Project_kök/'시험/자바/스윙시험.java'),str(Project_kök/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(Project_kök/'dist/jkoros-native-korean.jar'),'-d',str(Sinif_yol),str(Project_kök/'시험/Java/스윙시험.java'),str(Project_kök/'시험/Java/한글창시험.java')])
     yoxlama_hesabat={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((Project_kök/'build/kernel8.img').read_bytes()).hexdigest()};LOG_yaz=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

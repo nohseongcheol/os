@@ -69,7 +69,7 @@ def Kjør_2():
     maskinvare_LOG = json.loads((lager_bane/'micropython-bisect==3.3.3.json').read_text())
     assert maskinvare_LOG['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Navn, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,SEKUND_operand):\n return 가+SEKUND_operand\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .regning import 더하기\n', '검증꾸러미/regning.py': 'def 더하기(가,SEKUND_operand):\n return 가+SEKUND_operand\n'}),
             ('jkoros-space', {'space%d.py' % nummer: 'VERDI=1\n' for nummer in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         data = test_hjul(Navn, 파일들)

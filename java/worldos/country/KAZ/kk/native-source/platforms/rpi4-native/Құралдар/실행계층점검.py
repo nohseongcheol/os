@@ -87,8 +87,8 @@ public class 수신점검 {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             таңдау_элемент = selectors.DefaultSelector()
             таңдау_элемент.register(Процесс_мән.stdout, selectors.EVENT_READ)
-            def 받기(көрсету_мән=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def 받기(көрсету_мән=b'jkoros-native> ', 처음=0, Шегі=60):
+                끝 = time.monotonic() + Шегі
                 while көрсету_мән not in журнал_жол[처음:]:
                     if time.monotonic() > 끝 or Процесс_мән.poll() is not None:
                         raise AssertionError('Missing ' + repr(көрсету_мән) + '\n' + журнал_жол[처음:].decode('utf-8', 'replace'))
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(журнал_жол)
                 жіберу('java 창예제\n'.encode())
-                받기('GUI 예제 Дайындау: 창예제\r\n'.encode(), 처음)
+                받기('GUI мысал Дайындау: 창예제\r\n'.encode(), 처음)
                 처음 = len(журнал_жол)
                 жіберу(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

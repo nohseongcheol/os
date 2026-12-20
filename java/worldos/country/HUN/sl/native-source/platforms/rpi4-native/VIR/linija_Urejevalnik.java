@@ -110,8 +110,8 @@ public final class linija_Urejevalnik {
         kazalec_VALUE = Velikost; znova_poskusiti_VALUE();
     }
     static int 탈출읽기() {
-        int 시작점 = Tabla.밀리초();
-        while (Tabla.밀리초() - 시작점 < 80) { int bajt_podatki = Tabla.직렬읽기(); if (bajt_podatki >= 0) return bajt_podatki; Tabla.YIELD_CPE(); }
+        int 시작점 = Tabla.milisekunda();
+        while (Tabla.milisekunda() - 시작점 < 80) { int bajt_podatki = Tabla.직렬읽기(); if (bajt_podatki >= 0) return bajt_podatki; Tabla.YIELD_CPE(); }
         return -1;
     }
     static void 탈출() {

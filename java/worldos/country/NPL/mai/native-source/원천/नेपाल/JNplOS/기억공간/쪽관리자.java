@@ -46,20 +46,20 @@ public final class 쪽관리자 {
     }
 
     public byte 바이트읽기(주소공간 공간, int 가상주소) {
-        쪽 대상 = 쪽찾기(공간, 가상주소);
-        return 대상.자료[Math.floorMod(가상주소, 쪽크기)];
+        쪽 लक्ष्य = 쪽찾기(공간, 가상주소);
+        return लक्ष्य.자료[Math.floorMod(가상주소, 쪽크기)];
     }
 
-    public void 바이트쓰기(주소공간 공간, int 가상주소, byte 값) {
+    public void 바이트쓰기(주소공간 공간, int 가상주소, byte मूल्य) {
         int 번호 = 쪽번호(가상주소);
-        쪽 대상 = 쪽찾기(공간, 가상주소);
-        if (!대상.쓰기가능) {
-            if (!대상.쓰기시복사) {
+        쪽 लक्ष्य = 쪽찾기(공간, 가상주소);
+        if (!लक्ष्य.쓰기가능) {
+            if (!लक्ष्य.쓰기시복사) {
                 throw new IllegalStateException("पढ़ू 전용 쪽입니다.");
             }
-            대상 = 개인쪽만들기(공간, 번호, 대상);
+            लक्ष्य = 개인쪽만들기(공간, 번호, लक्ष्य);
         }
-        대상.자료[Math.floorMod(가상주소, 쪽크기)] = 값;
+        लक्ष्य.자료[Math.floorMod(가상주소, 쪽크기)] = मूल्य;
     }
 
     public void 범위개인쓰기(주소공간 공간, int 시작주소, int आकार) {
@@ -67,13 +67,13 @@ public final class 쪽관리자 {
             throw new IllegalArgumentException("크기가 음수입니다.");
         }
         int 끝주소 = Math.addExact(시작주소, आकार);
-        for (int 주소 = 시작주소; 주소 < 끝주소; 주소 = (쪽번호(주소) + 1) * 쪽크기) {
-            int 번호 = 쪽번호(주소);
-            쪽 대상 = 쪽찾기(공간, 주소);
-            if (대상.쓰기시복사) {
-                개인쪽만들기(공간, 번호, 대상);
+        for (int पता = 시작주소; पता < 끝주소; पता = (쪽번호(पता) + 1) * 쪽크기) {
+            int 번호 = 쪽번호(पता);
+            쪽 लक्ष्य = 쪽찾기(공간, पता);
+            if (लक्ष्य.쓰기시복사) {
+                개인쪽만들기(공간, 번호, लक्ष्य);
             } else {
-                대상.쓰기가능 = true;
+                लक्ष्य.쓰기가능 = true;
             }
         }
     }
@@ -94,19 +94,19 @@ public final class 쪽관리자 {
         return 개인쪽;
     }
 
-    private 쪽 쪽찾기(주소공간 공간, int 주소) {
-        쪽 대상 = 공간.쪽표.get(Integer.valueOf(쪽번호(주소)));
-        if (대상 == null) {
+    private 쪽 쪽찾기(주소공간 공간, int पता) {
+        쪽 लक्ष्य = 공간.쪽표.get(Integer.valueOf(쪽번호(पता)));
+        if (लक्ष्य == null) {
             throw new IllegalStateException("연결되지 않은 가상 주소입니다.");
         }
-        return 대상;
+        return लक्ष्य;
     }
 
-    private int 쪽번호(int 주소) {
-        if (주소 < 0) {
+    private int 쪽번호(int पता) {
+        if (पता < 0) {
             throw new IllegalArgumentException("주소가 음수입니다.");
         }
-        return 주소 / 쪽크기;
+        return पता / 쪽크기;
     }
 }
 

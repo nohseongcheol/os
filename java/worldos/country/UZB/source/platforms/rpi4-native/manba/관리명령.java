@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (INDEX==10) return "o‘chirish";
         return "yordam";
     }
-    static String 설명(int INDEX) {
+    static String Taʼrif(int INDEX) {
         if (INDEX==0) return "IPv4 settings: address, netmask, gateway";
         if (INDEX==1) return "IPv4 interface and route tools";
         if (INDEX==2) return "ICMP echo and round-trip time";

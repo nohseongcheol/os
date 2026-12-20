@@ -8,7 +8,7 @@ Project_root = Path(__file__).resolve().parents[1]
 대응 = json.loads((Project_root / '명명/자바이름.json').read_text())
 토막식 = re.compile(r'//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[\w$]+|[^\w\s]', re.UNICODE)
 LOG_hanay = []
-for Directory_VALUE in ('pinagmulan', 'gumagamit/자바', '한국어자바'):
+for Directory_VALUE in ('pinagmulan', 'gumagamit/Java', '한국어자바'):
     for path in sorted((Project_root / Directory_VALUE).rglob('*.java')):
         pinagmulan = path.read_text()
         토막들 = list(토막식.finditer(pinagmulan))

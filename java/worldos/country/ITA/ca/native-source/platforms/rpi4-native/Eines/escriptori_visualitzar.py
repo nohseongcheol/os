@@ -17,10 +17,10 @@ from Executa_ordre import Ordre
 from local_input import create
 
 
-def IGUAL_VALOR(소켓, Mida):
+def IGUAL_VALOR(Sòcol, Mida):
     dades = bytearray()
     while len(dades) < Mida:
-        조각 = 소켓.recv(Mida - len(dades))
+        조각 = Sòcol.recv(Mida - len(dades))
         if not 조각: raise EOFError()
         dades.extend(조각)
     return bytes(dades)
@@ -129,14 +129,14 @@ class CONNECTA_escriptori:
             servidor_VALOR.connect(str(Camí))
             # 초기 협상은 순서대로 끝낸다. 이후 Sortida 가닥만 클라이언트에 쓴다.
             client.sendall(IGUAL_VALOR(servidor_VALOR,12))
-            판번호=IGUAL_VALOR(client,12)
-            if 판번호 not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
-            servidor_VALOR.sendall(판번호)
+            Versió=IGUAL_VALOR(client,12)
+            if Versió not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
+            servidor_VALOR.sendall(Versió)
             element_COMPT=IGUAL_VALOR(servidor_VALOR,1);client.sendall(element_COMPT+IGUAL_VALOR(servidor_VALOR,element_COMPT[0]))
             Seguretat=IGUAL_VALOR(client,1)
             if Seguretat!=b'\x01': raise ValueError('unexpected security type')
             servidor_VALOR.sendall(Seguretat)
-            if 판번호==b'RFB 003.008\n':client.sendall(IGUAL_VALOR(servidor_VALOR,4))
+            if Versió==b'RFB 003.008\n':client.sendall(IGUAL_VALOR(servidor_VALOR,4))
             servidor_VALOR.sendall(IGUAL_VALOR(client,1))
             초기값=IGUAL_VALOR(servidor_VALOR,24)
             client.sendall(초기값+IGUAL_VALOR(servidor_VALOR,struct.unpack('>I',초기값[20:])[0]))
@@ -153,10 +153,10 @@ class CONNECTA_escriptori:
                             if Amagat_VALOR:client.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             client.sendall(bytes([Categoria_VALOR])+머리)
                             for _ in range(introducció_COMPT):
-                                사각형=IGUAL_VALOR(servidor_VALOR,12);가로,Vertical_càrrec,폭,높이,codificació_VALOR=struct.unpack('>HHHHi',사각형)
+                                rectangle=IGUAL_VALOR(servidor_VALOR,12);가로,Vertical_càrrec,폭,alçària,codificació_VALOR=struct.unpack('>HHHHi',rectangle)
                                 if codificació_VALOR!=0:raise ValueError('unexpected framebuffer encoding: '+str(codificació_VALOR))
-                                client.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                client.sendall(rectangle)
+                                남음=폭*alçària*화소바이트
                                 while 남음:
                                     dades=IGUAL_VALOR(servidor_VALOR,min(남음,65536));client.sendall(dades);남음-=len(dades)
                         elif Categoria_VALOR==1:
@@ -225,10 +225,10 @@ class CONNECTA_escriptori:
         except (OSError,EOFError,ValueError) as s_ha_produït_un_error:
             if str(s_ha_produït_un_error): print('VNC client:',s_ha_produït_un_error,file=sys.stderr,flush=True)
         finally:
-            for 소켓 in (client,servidor_VALOR):
-                try: 소켓.shutdown(socket.SHUT_RDWR)
+            for Sòcol in (client,servidor_VALOR):
+                try: Sòcol.shutdown(socket.SHUT_RDWR)
                 except OSError: pass
-                소켓.close()
+                Sòcol.close()
 
 
 def execució_escriptori(número_de_port=5902, xarxa=False, transferència_de_fitxers_número_de_port=2121, 전달규칙들=(), resolució_VALOR=(640, 480), convidat_ADREÇA=None, allotjar_ADREÇA='127.0.0.1'):

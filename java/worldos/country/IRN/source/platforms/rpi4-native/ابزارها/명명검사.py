@@ -21,8 +21,8 @@ def اجرا_2():
     پارامتر_جدول = {}
     가변매개함수 = set()
     나무들 = {}
-    공용번역기들 = [مخزن_جذر/'compiler/컴파일러.py', مخزن_جذر/'compiler/기계어미리번역.py']
-    for مسیر in list((نمایش_دادن_جذر/'ابزارها').glob('*.py')) + list((نمایش_دادن_جذر/'예제').rglob('*.py')) + 공용번역기들:
+    공용번역기들 = [مخزن_جذر/'compiler/ترجمیسال.py', مخزن_جذر/'compiler/기계어미리번역.py']
+    for مسیر in list((نمایش_دادن_جذر/'ابزارها').glob('*.py')) + list((نمایش_دادن_جذر/'مثال').rglob('*.py')) + 공용번역기들:
         if مسیر.name.endswith(('이름반영.py', '이름분석.py')): continue
         파일수 += 1
         나무 = ast.parse(مسیر.read_text()); 나무들[مسیر] = 나무
@@ -52,9 +52,9 @@ def اجرا_2():
         이전, 현재, فرآیند_مقدار_ورودی = خط.split('\t')
         if not (نمایش_دادن_جذر/현재).is_file(): 실패들.append('انتقال_مقدار پرونده 없음: '+현재)
         if فرآیند_مقدار_ورودی == '호환진입점유지' and not (نمایش_دادن_جذر/이전).is_file(): 실패들.append('호환 ورودی_نقطه 없음: '+이전)
-    예제 = (نمایش_دادن_جذر.parents[1]/'example/java/نمونهشبکه.java').read_text()
+    مثال = (نمایش_دادن_جذر.parents[1]/'example/java/نمونهشبکه.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in مثال: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for مسیر in sorted((نمایش_دادن_جذر.parents[1]/'example/java').glob('*.java')):
@@ -69,14 +69,14 @@ def اجرا_2():
             실패들.append(نام+': فارسی 직접 구현에 표준 شئ_مقدار 래퍼가 남았습니다.')
     시언어예제 = (نمایش_دادن_جذر.parents[1]/'example/c/نمونهشبکه.c').read_text()
     for نام in ('AF_INET', 'SOCK_DGRAM', 'IPPROTO_UDP', 'pk_sockaddr', 'sin_family', 'sin_port', 'sin_addr', 's_addr'):
-        if نام in 시언어예제: 실패들.append('C 통신 예제에 남은 표준 نام: '+نام)
+        if نام in 시언어예제: 실패들.append('C ارتباط 예제에 남은 표준 نام: '+نام)
     파이썬예제 = (نمایش_دادن_جذر.parents[1]/'example/python/نمونهشبکه.py').read_text()
-    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python 통신 예제에 남은 표준 استثنا 직접 사용')
+    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python ارتباط 예제에 남은 표준 استثنا 직접 사용')
     머리 = (نمایش_دادن_جذر.parents[1]/'posix-kor/arm64-native/포함/통신규약.h').read_text()
     for نام in ('ابری_خانواده', '전문통신', '전문전송규약', '통신주소', '인터넷통신주소', '통신종단점만들기', '자료전문보내기'):
-        if re.search(r'^#define\s+'+نام+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 ماکرو_مقدار 사용: '+نام)
+        if re.search(r'^#define\s+'+نام+r'\b', 머리, re.M): 실패들.append('C 직접 پیادهسازی 대신 ماکرو_مقدار 사용: '+نام)
     자바파일수 = 0
-    for جذر_مقدار in ('مبداء', 'کاربر/자바', '한국어자바'):
+    for جذر_مقدار in ('مبداء', 'کاربر/جاوا', '한국어자바'):
         for مسیر in (نمایش_دادن_جذر/جذر_مقدار).rglob('*.java'):
             자바파일수 += 1
             مبداء = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', مسیر.read_text())
@@ -112,6 +112,6 @@ def اجرا_2():
     مقصد_مقدار = نمایش_دادن_جذر/'build/verification/naming'; مقصد_مقدار.mkdir(parents=True, exist_ok=True)
     (مقصد_مقدار/'report.json').write_text(json.dumps(واقعه_نگار_ردیف, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: فارسی اعلامیه·پرونده مسیر·호환 ورودی_نقطه·통신 예제')
+    print('PASS: فارسی اعلامیه·پرونده مسیر·호환 ورودی_نقطه·ارتباط مثال')
 
 if __name__ == '__main__': اجرا_2()

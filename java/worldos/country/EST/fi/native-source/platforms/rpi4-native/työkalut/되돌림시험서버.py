@@ -16,9 +16,9 @@ class 되돌림시험서버:
                 with yhteys_e05f319b:
                     yhteys_e05f319b.settimeout(5); data = bytearray()
                     while b'\n' not in data:
-                        조각 = yhteys_e05f319b.recv(512)
-                        if not 조각: raise RuntimeError('TCP EOF before request')
-                        data.extend(조각)
+                        fragmentti = yhteys_e05f319b.recv(512)
+                        if not fragmentti: raise RuntimeError('TCP EOF before request')
+                        data.extend(fragmentti)
                     자신.수신됨['tcp'] = bytes(data); yhteys_e05f319b.sendall(data)
             except Exception as 보조항목: 자신.오류들.append(str(보조항목))
         def datagrammi_ohjain():

@@ -176,20 +176,20 @@ mašīna_Word rīks_UDP_atvērt(mašīna_Word porta_numurs) {
     if (Statuss_VALUE < 0) { rīks_Aizvērt(Fails_turis); return (uint32_t)Statuss_VALUE; }
     return Fails_turis;
 }
-mašīna_Word rīks_UDP_sūtīt(mašīna_Word Fails_turis, mašīna_Word porta_numurs, mašīna_Word ARRAY_VALUE, mašīna_Word 길이) {
+mašīna_Word rīks_UDP_sūtīt(mašīna_Word Fails_turis, mašīna_Word porta_numurs, mašīna_Word ARRAY_VALUE, mašīna_Word garums) {
     const mašīna_Word *원본주소 = (const mašīna_Word *)ARRAY_VALUE; unsigned char dati[512];
-    if (길이 > 512 || 길이 > 원본주소[0]) return (uint32_t)-90;
-    for (mašīna_Word 순번 = 0; 순번 < 길이; 순번++) dati[순번] = 원본주소[순번 + 1];
+    if (garums > 512 || garums > 원본주소[0]) return (uint32_t)-90;
+    for (mašīna_Word 순번 = 0; 순번 < garums; 순번++) dati[순번] = 원본주소[순번 + 1];
     struct 자바주소 첫째값 = UDP_adrese(porta_numurs);
-    return (uint32_t)사용자호출(34, Fails_turis, (mašīna_Word)dati, 길이, 0, (mašīna_Word)&첫째값, sizeof(첫째값));
+    return (uint32_t)사용자호출(34, Fails_turis, (mašīna_Word)dati, garums, 0, (mašīna_Word)&첫째값, sizeof(첫째값));
 }
 static uint32_t 바이트순서뒤집기(uint32_t krājums_COUNT) { return (krājums_COUNT>>24)|((krājums_COUNT>>8)&0xff00)|((krājums_COUNT<<8)&0xff0000)|(krājums_COUNT<<24); }
-mašīna_Word rīks_UDP_sūtīt_adrese(mašīna_Word Fails_turis, mašīna_Word adrese, mašīna_Word porta_numurs, mašīna_Word ARRAY_VALUE, mašīna_Word 길이) {
+mašīna_Word rīks_UDP_sūtīt_adrese(mašīna_Word Fails_turis, mašīna_Word adrese, mašīna_Word porta_numurs, mašīna_Word ARRAY_VALUE, mašīna_Word garums) {
     const mašīna_Word *원본주소 = (const mašīna_Word *)ARRAY_VALUE; unsigned char dati[512];
-    if (길이 > 512 || 길이 > 원본주소[0]) return (uint32_t)-90;
-    for (mašīna_Word 순번 = 0; 순번 < 길이; 순번++) dati[순번] = 원본주소[순번 + 1];
+    if (garums > 512 || garums > 원본주소[0]) return (uint32_t)-90;
+    for (mašīna_Word 순번 = 0; 순번 < garums; 순번++) dati[순번] = 원본주소[순번 + 1];
     struct 자바주소 첫째값 = UDP_adrese(porta_numurs); 첫째값.adrese = 바이트순서뒤집기(adrese);
-    return (uint32_t)사용자호출(34, Fails_turis, (mašīna_Word)dati, 길이, 0, (mašīna_Word)&첫째값, sizeof(첫째값));
+    return (uint32_t)사용자호출(34, Fails_turis, (mašīna_Word)dati, garums, 0, (mašīna_Word)&첫째값, sizeof(첫째값));
 }
 mašīna_Word rīks_saziņa(mašīna_Word Fails_turis, mašīna_Word adrese, mašīna_Word porta_numurs) {
     struct 자바주소 첫째값 = UDP_adrese(porta_numurs); 첫째값.adrese = 바이트순서뒤집기(adrese);
@@ -238,3 +238,28 @@ mašīna_Word rīks_GUI_SMS(mašīna_Word identifikators_VALUE,mašīna_Word ARR
     for(mašīna_Word 순번=0;순번<krājums_COUNT;순번++){unsigned rakstzīmju_kodēšana=원본주소[순번+1];if(rakstzīmju_kodēšana>=0xd800&&rakstzīmju_kodēšana<=0xdbff&&순번+1<krājums_COUNT){unsigned 낮은값=원본주소[++순번+1];if(낮은값<0xdc00||낮은값>0xdfff)return (uint32_t)-22;rakstzīmju_kodēšana=0x10000+((rakstzīmju_kodēšana-0xd800)<<10)+낮은값-0xdc00;}if(ievade_COUNT==127)return (uint32_t)-22;dati[ievade_COUNT++]=rakstzīmju_kodēšana;}
     return (uint32_t)사용자호출(21,identifikators_VALUE,(mašīna_Word)dati,ievade_COUNT,0,0,0);
 }
+
+extern __typeof__(rīks_Aizvērt) tool_close __attribute__((alias("rīks_Aizvērt")));
+extern __typeof__(rīks_GUI) tool_gui __attribute__((alias("rīks_GUI")));
+extern __typeof__(rīks_GUI_SMS) tool_gui_text __attribute__((alias("rīks_GUI_SMS")));
+extern __typeof__(rīks_Stream) tool_stream __attribute__((alias("rīks_Stream")));
+extern __typeof__(rīks_UDP_atvērt) tool_udp_open __attribute__((alias("rīks_UDP_atvērt")));
+extern __typeof__(rīks_UDP_ports) tool_udp_port __attribute__((alias("rīks_UDP_ports")));
+extern __typeof__(rīks_UDP_sūtīt) tool_udp_send __attribute__((alias("rīks_UDP_sūtīt")));
+extern __typeof__(rīks_UDP_sūtīt_adrese) tool_udp_send_address __attribute__((alias("rīks_UDP_sūtīt_adrese")));
+extern __typeof__(rīks_arg) tool_argument __attribute__((alias("rīks_arg")));
+extern __typeof__(rīks_atvērt) tool_open __attribute__((alias("rīks_atvērt")));
+extern __typeof__(rīks_grafika_pagaidi) tool_graphics_wait __attribute__((alias("rīks_grafika_pagaidi")));
+extern __typeof__(rīks_rakstzīme) tool_character __attribute__((alias("rīks_rakstzīme")));
+extern __typeof__(rīks_rakstīšana) tool_write __attribute__((alias("rīks_rakstīšana")));
+extern __typeof__(rīks_rakstīšana_byte) tool_write_byte __attribute__((alias("rīks_rakstīšana_byte")));
+extern __typeof__(rīks_saziņa) tool_connect __attribute__((alias("rīks_saziņa")));
+extern __typeof__(rīks_taisnstūris) tool_rectangle __attribute__((alias("rīks_taisnstūris")));
+extern __typeof__(도구밀리초) tool_millis __attribute__((alias("도구밀리초")));
+extern __typeof__(도구바이트읽기) tool_read_byte __attribute__((alias("도구바이트읽기")));
+extern __typeof__(도구분류) tool_kind __attribute__((alias("도구분류")));
+extern __typeof__(도구인수개수) tool_argc __attribute__((alias("도구인수개수")));
+extern __typeof__(도구읽기) tool_read __attribute__((alias("도구읽기")));
+extern __typeof__(도구전문받기) tool_udp_recv __attribute__((alias("도구전문받기")));
+extern __typeof__(도구출력) tool_print __attribute__((alias("도구출력")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

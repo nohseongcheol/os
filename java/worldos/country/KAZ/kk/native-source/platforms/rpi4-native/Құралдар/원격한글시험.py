@@ -29,21 +29,21 @@ def Орындау_2():
             else:
                 뿌리파일계층=жоба_түбір.parent/'rpi4/build/rootfs'
                 сервер_мән=['qemu-aarch64','-L',str(뿌리파일계층),str(뿌리파일계층/'usr/bin/Xvfb')]
-            def Орындау_2(аргумент_массив,환경=None,**деректі_аргумент):
+            def Орындау_2(аргумент_массив,Қоршам=None,**деректі_аргумент):
                 журнал_жол=(өлшем_деректер/('process-%d.log'%len(기록들))).open('wb');기록들.append(журнал_жол)
-                деректер_лауазым=subprocess.Popen(аргумент_массив,env=환경,stdout=журнал_жол,stderr=subprocess.STDOUT,**деректі_аргумент)
+                деректер_лауазым=subprocess.Popen(аргумент_массив,env=Қоршам,stdout=журнал_жол,stderr=subprocess.STDOUT,**деректі_аргумент)
                 실행과정들.append(деректер_лауазым);return деректер_лауазым
-            환경=dict(os.environ)
-            for Аты in ('DISPLAY','WAYLAND_DISPLAY','DBUS_SESSION_BUS_ADDRESS','XAUTHORITY'):환경.pop(Аты,None)
-            환경.update(GTK_IM_MODULE='gtk-im-context-simple',NO_AT_BRIDGE='1',
+            Қоршам=dict(os.environ)
+            for Аты in ('DISPLAY','WAYLAND_DISPLAY','DBUS_SESSION_BUS_ADDRESS','XAUTHORITY'):Қоршам.pop(Аты,None)
+            Қоршам.update(GTK_IM_MODULE='gtk-im-context-simple',NO_AT_BRIDGE='1',
                 XDG_CONFIG_HOME=str(작업경로/'config'),XDG_DATA_HOME=str(작업경로/'data'),XDG_CACHE_HOME=str(작업경로/'cache'))
             수치=next(개수 for 개수 in range(80,200) if not Path('/tmp/.X11-unix/X'+str(개수)).exists() and not Path('/tmp/.X%d-lock'%개수).exists())
-            환경['DISPLAY']=':'+str(수치)
-            дисплей=Орындау_2(сервер_мән+[환경['DISPLAY'],'-screen','0','1024x768x24','-nolisten','tcp','-ac','-noreset','-extension','GLX'],환경=환경)
+            Қоршам['DISPLAY']=':'+str(수치)
+            дисплей=Орындау_2(сервер_мән+[Қоршам['DISPLAY'],'-screen','0','1024x768x24','-nolisten','tcp','-ac','-noreset','-extension','GLX'],Қоршам=Қоршам)
             ең_соңғы_мерзім_уақыт=time.monotonic()+30
             while True:
                 assert дисплей.poll() is None and time.monotonic()<ең_соңғы_мерзім_уақыт,'Xvfb failed; see process-0.log'
-                준비완료=subprocess.run(['xdotool','getdisplaygeometry'],env=환경,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                준비완료=subprocess.run(['xdotool','getdisplaygeometry'],env=Қоршам,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
                 if 준비완료.returncode==0:break
                 time.sleep(.1)
             қонақ=subprocess.Popen(['python3',str(жоба_түбір/'Құралдар/орындау_пәрмен.py'),'--desktop','--port','0'],
@@ -60,15 +60,15 @@ def Орындау_2():
             порт_нөмірі=int(re.search(rb'DESKTOP VNC 127.0.0.1:(\d+)',직렬입출력).group(1))
             Профиль=작업경로/'test.remmina'
             Профиль.write_text('[remmina]\nname=JKOROS_KOREAN_TEST\nprotocol=VNC\nserver=127.0.0.1:%d\nviewmode=1\nquality=9\ncolordepth=32\nscale=0\nviewonly=0\n'%порт_нөмірі)
-            Орындау_2(['dbus-run-session','--','remmina','-c',str(Профиль)],환경=환경,start_new_session=True)
-            def 가상입력도구(*аргумент_массив):return subprocess.check_output(['xdotool']+list(аргумент_массив),env=환경,stderr=subprocess.STDOUT)
+            Орындау_2(['dbus-run-session','--','remmina','-c',str(Профиль)],Қоршам=Қоршам,start_new_session=True)
+            def 가상입력도구(*аргумент_массив):return subprocess.check_output(['xdotool']+list(аргумент_массив),env=Қоршам,stderr=subprocess.STDOUT)
             ең_соңғы_мерзім_уақыт=time.monotonic()+60;Терезе=None
             while time.monotonic()<ең_соңғы_мерзім_уақыт:
-                Іздеу_өлшем=subprocess.run(['xdotool','search','--onlyvisible','--name','JKOROS_KOREAN_TEST'],env=환경,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
+                Іздеу_өлшем=subprocess.run(['xdotool','search','--onlyvisible','--name','JKOROS_KOREAN_TEST'],env=Қоршам,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
                 if Іздеу_өлшем.returncode==0:
                     후보=Іздеу_өлшем.stdout.splitlines()[-1].decode()
                     time.sleep(.5)
-                    Cұрыпталған=subprocess.run(['xdotool','windowfocus','--sync',후보],env=환경,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+                    Cұрыпталған=subprocess.run(['xdotool','windowfocus','--sync',후보],env=Қоршам,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
                     if Cұрыпталған.returncode==0:Терезе=후보;break
                 time.sleep(.1)
             assert Терезе,'Remmina window not found'
@@ -85,10 +85,10 @@ def Орындау_2():
             기다리기('한/영 Кілт_мән, Shift+Space 또는 F9'.encode(),жылжыту_мән_450fc799);기다리기(b'jkoros-native> ',жылжыту_мән_450fc799)
             жылжыту_мән_450fc799=len(직렬입출력);글자입력('echo ');누름값('F9');글자입력('gksrmf dlfr')
             기다리기('읽'.encode(),жылжыту_мән_450fc799)
-            subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',Терезе,str(өлшем_деректер/'remmina-korean.png')])
+            subprocess.check_call(['import','-display',Қоршам['DISPLAY'],'-window',Терезе,str(өлшем_деректер/'remmina-korean.png')])
             누름값('F9','Return')
             기다리기(b'jkoros-native> ',жылжыту_мән_450fc799)
-            # нақты_деректер Remmina의 화면 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
+            # нақты_деректер Remmina의 бейнебет 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
             from PIL import Image
             сызба_мән=Image.open(str(өлшем_деректер/'remmina-korean.png')).convert('RGB')
             терезе_тақырыбы=None
@@ -101,7 +101,7 @@ def Орындау_2():
             def 화상기다리기(Аты,점들):
                 ең_соңғы_мерзім_мән=time.monotonic()+15
                 while True:
-                    subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',Терезе,str(өлшем_деректер/Аты)])
+                    subprocess.check_call(['import','-display',Қоршам['DISPLAY'],'-window',Терезе,str(өлшем_деректер/Аты)])
                     нүктелік_кескін_сурет=Image.open(str(өлшем_деректер/Аты)).convert('RGB')
                     if all(нүктелік_кескін_сурет.getpixel(Орны)==빛 for Орны,빛 in 점들):return
                     assert time.monotonic()<ең_соңғы_мерзім_мән,'Remmina framebuffer did not settle: '+Аты
@@ -118,8 +118,8 @@ def Орындау_2():
             if shutil.which('dpkg-query'):
                 Нұсқа_нөмірі=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
             else:
-                Нұсқа_нөмірі=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
-            тексерім_есеп.update(passed=True,display=환경['DISPLAY'],remmina_version=Нұсқа_нөмірі,
+                Нұсқа_нөмірі=subprocess.check_output(['remmina','--version'],env=Қоршам,stderr=subprocess.STDOUT).decode('utf-8','replace')
+            тексерім_есеп.update(passed=True,display=Қоршам['DISPLAY'],remmina_version=Нұсқа_нөмірі,
                 checks=['actual Remmina VNC client, isolated X display and D-Bus',
                         'English ASCII keys -> F9 -> Korean composition -> English',
                         'Shift+Space toggles with compound vowels/final splitting',
@@ -127,9 +127,9 @@ def Орындау_2():
                         'actual Remmina left-button corner resize changes grid to 53x14'])
             print('PASS: actual Remmina F9/Shift+Space Korean input and help',flush=True)
         finally:
-            if not тексерім_есеп['passed'] and '환경' in locals() and 환경.get('DISPLAY','').startswith(':'):
+            if not тексерім_есеп['passed'] and 'Қоршам' in locals() and Қоршам.get('DISPLAY','').startswith(':'):
                 try:
-                    subprocess.run(['import','-display',환경['DISPLAY'],'-window','root',str(өлшем_деректер/'failure.png')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10)
+                    subprocess.run(['import','-display',Қоршам['DISPLAY'],'-window','root',str(өлшем_деректер/'failure.png')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10)
                 except (OSError,subprocess.TimeoutExpired):pass
             for деректер_лауазым in reversed(실행과정들):
                 if деректер_лауазым.poll() is None:

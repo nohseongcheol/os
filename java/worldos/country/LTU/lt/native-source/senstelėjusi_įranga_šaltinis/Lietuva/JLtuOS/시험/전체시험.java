@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import Lietuva.JLtuOS.atmintis_sritis.기억공간관리자;
 import Lietuva.JLtuOS.atmintis_sritis.쪽관리자;
-import Lietuva.JLtuOS.입력.입력사건;
+import Lietuva.JLtuOS.Įvesti.입력사건;
 import Lietuva.JLtuOS.작업.Procesas_VALUE;
 import Lietuva.JLtuOS.체계호출.체계호출;
 import Lietuva.JLtuOS.failų_sistema.실행파일적재기;
@@ -126,7 +126,7 @@ public final class 전체시험 {
         patvirtinti(branduolys_VALUE.체계호출().Failas_valdymas(branduolys_VALUE.첫과정(), 서술자, 2, 1) == 0, "Vykdyti_komanda 시 Užverti Nustatymai");
         patvirtinti(branduolys_VALUE.체계호출().Vykdyti_komanda(branduolys_VALUE.첫과정(), duomenys, new String[] {"시험", "값"}, new String[] {"Kalba=Lietuvių"}) == 0, "ELF Vykdyti_komanda IMAGE_VALUE 적재");
         patvirtinti(branduolys_VALUE.첫과정().실행시작주소() == 0x04001000, "Vykdyti_komanda Paleisti ADDRESS 반영");
-        patvirtinti(branduolys_VALUE.첫과정().실행인자().length == 2 && branduolys_VALUE.첫과정().환경값().length == 1, "Vykdyti_komanda 인자와 환경");
+        patvirtinti(branduolys_VALUE.첫과정().실행인자().length == 2 && branduolys_VALUE.첫과정().환경값().length == 1, "Vykdyti_komanda 인자와 Aplinka");
         patvirtinti(!branduolys_VALUE.첫과정().파일서술자().informacinės_technologijos_kurti(서술자), "Vykdyti_komanda 시 서술자 Užverti");
         patvirtinti(branduolys_VALUE.쪽관리().바이트읽기(branduolys_VALUE.첫과정().ADDRESS_erdvė(), 0x04002000) == 0, "빈 duomenys sekcija_VALUE nulis_operandas 초기화");
     }
@@ -142,7 +142,7 @@ public final class 전체시험 {
 
     private static void 하드웨어시험(organizuoti_aparatūra įrenginys_VALUE) {
         įrenginys_VALUE.rašymas_jungtis_baitas(0x3f8, 0xab);
-        patvirtinti(įrenginys_VALUE.포트바이트읽기(0x3f8) == 0xab, "aparatūra_jungtis Į_I 경계");
+        patvirtinti(įrenginys_VALUE.포트바이트읽기(0x3f8) == 0xab, "aparatūra_jungtis Į_I riba");
         patvirtinti(įrenginys_VALUE.직렬기록().contains("JLtuOS"), "직렬 LOG_RECORD");
     }
 
@@ -193,7 +193,7 @@ public final class 전체시험 {
 
         tinklo_funkcionavimo_lygmuo sluoksnis_VALUE = new tinklo_funkcionavimo_lygmuo();
         int[] RECEIVED_COUNT = new int[1];
-        sluoksnis_VALUE.registras_naudotojas_duomenys_pamoka(7, (duomenys, Paleisti, 길이) -> RECEIVED_COUNT[0]++);
+        sluoksnis_VALUE.registras_naudotojas_duomenys_pamoka(7, (duomenys, Paleisti, ilgis) -> RECEIVED_COUNT[0]++);
         byte[] kadras_INDEX = new byte[14 + 20 + 8];
         kadras_INDEX[12] = 0x08;
         kadras_INDEX[13] = 0x00;

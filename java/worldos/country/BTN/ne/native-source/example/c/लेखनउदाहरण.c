@@ -1,2 +1,2 @@
 #include "예제규약.h"
-int main(void) { return 출력("C 출력: नमस्ते 😀\n"); }
+int main(void) { return आगत("C आगत: नमस्ते 😀\n"); }

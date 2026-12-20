@@ -61,11 +61,11 @@ public final class intima {
         gusuzuma(작업합[1] == 155 && 작업합[2] == 265, 23);
         단말.kwandika("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int 세로, int 너비, int 높이, int 색) {
-        for (int 세로좌표 = 세로; 세로좌표 < 세로 + 높이; 세로좌표++)
-            for (int Ihuza_rya_x = 가로; Ihuza_rya_x < 가로 + 너비; Ihuza_rya_x++) 보드.화면점(Ihuza_rya_x, 세로좌표, 색);
+    static void 사각형(int 가로, int 세로, int Akarambararo, int uburebure, int ibara) {
+        for (int 세로좌표 = 세로; 세로좌표 < 세로 + uburebure; 세로좌표++)
+            for (int Ihuza_rya_x = 가로; Ihuza_rya_x < 가로 + Akarambararo; Ihuza_rya_x++) 보드.화면점(Ihuza_rya_x, 세로좌표, ibara);
     }
-    static void 화면() {
+    static void Ikirahuri() {
         if (보드.화면준비() == 0) { 단말.kwandika("FRAMEBUFFER unavailable\n"); return; }
         사각형(0, 0, 보드.화면너비(), 보드.화면높이(), 0x302018);
         사각형(40, 40, 560, 400, 0xefe8e2);
@@ -77,8 +77,8 @@ public final class intima {
         단말.수(보드.화면높이()); 단말.kwandika(" RGB32 (drawing only)\n");
     }
     static void 씨시험() {
-        int 결과 = 보드.씨플러스시험();
-        gusuzuma(결과 == 0, 100 + 결과);
+        int Igisubizo = 보드.씨플러스시험();
+        gusuzuma(Igisubizo == 0, 100 + Igisubizo);
         단말.kwandika("C++ POSIX-KOR PASS direct Java RAM file API\n");
     }
     static void 사용자시험() {
@@ -91,17 +91,17 @@ public final class intima {
         int[] 예상 = new int[]{-1001, -1001, -1002, -1001, -1003, -1004, -1001, -1002};
         for (int umugerekashakiro = 0; umugerekashakiro < 예상.length; umugerekashakiro++) {
             단말.kwandika("USER CHECK "); 단말.수(umugerekashakiro); 단말.문자(10);
-            int 결과 = 보드.ihuriro_ukoresha_porogaramu(umugerekashakiro + 1);
-            if (결과 != 예상[umugerekashakiro]) { 단말.kwandika("USER RESULT "); 단말.수(결과); 단말.문자(10); }
-            gusuzuma(결과 == 예상[umugerekashakiro], 210 + umugerekashakiro);
+            int Igisubizo = 보드.ihuriro_ukoresha_porogaramu(umugerekashakiro + 1);
+            if (Igisubizo != 예상[umugerekashakiro]) { 단말.kwandika("USER RESULT "); 단말.수(Igisubizo); 단말.문자(10); }
+            gusuzuma(Igisubizo == 예상[umugerekashakiro], 210 + umugerekashakiro);
         }
         gusuzuma(보드.ihuriro_ukoresha_porogaramu(0) == 0, 220);
         단말.kwandika("USER PROTECTION PASS kernel/text/MMIO/stack/NX/privilege/timer; kernel recovered\n");
     }
     static void 통신시험() {
-        int 결과 = 보드.ihuriro_ukoresha_porogaramu(9);
-        if (결과 != 0) { 단말.kwandika("UDP RESULT "); 단말.수(결과); 단말.문자(10); }
-        gusuzuma(결과 == 0, 230);
+        int Igisubizo = 보드.ihuriro_ukoresha_porogaramu(9);
+        if (Igisubizo != 0) { 단말.kwandika("UDP RESULT "); 단말.수(Igisubizo); 단말.문자(10); }
+        gusuzuma(Igisubizo == 0, 230);
     }
     static void msinfo32_exe() {
         단말.kwandika("Own Java AOT kernel / AArch64 EL1 / Raspberry Pi 4\n");
@@ -115,7 +115,7 @@ public final class intima {
         계산시험();
         씨시험();
         작업시험();
-        화면();
+        Ikirahuri();
         사용자시험();
         통신시험();
         단말.kwandika("NATIVE READY\n");

@@ -19,13 +19,13 @@ import time
 
 
 def ଚଳାନ୍ତୁ():
-    해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');인수=해석기.parse_args()
+    해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ=해석기.parse_args()
     ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍=Path(__file__).resolve().parents[1];ବିନ୍ଯାସ={};ନାମ_ସାରଣୀ={}
-    if 인수.edition:
-        나라=인수.edition.resolve();ବିନ୍ଯାସ=json.loads((나라/'native.json').read_text());ନାମ_ସାରଣୀ=ବିନ୍ଯାସ['identifiers'];ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍=나라/ବିନ୍ଯାସ['source']/ବିନ୍ଯାସ['native']
+    if ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.edition:
+        ମୁଲକ=ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.edition.resolve();ବିନ୍ଯାସ=json.loads((ମୁଲକ/'native.json').read_text());ନାମ_ସାରଣୀ=ବିନ୍ଯାସ['identifiers'];ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍=ମୁଲକ/ବିନ୍ଯାସ['source']/ବିନ୍ଯାସ['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        ଆୟୋଜକ=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(ମୁଲକ/'native-edition.py'),'check'])
+        ଆୟୋଜକ=ମୁଲକ/'host/qemu'
         if ଆୟୋଜକ.is_file():os.environ['QEMU_AARCH64']=str(ଆୟୋଜକ)
     ଉପକରଣସମୂହ=ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/Path(ବିନ୍ଯାସ.get('runner','ଉପକରଣସମୂହ/ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ.py')).parent
     sys.path.insert(0,str(ଉପକରଣସମୂହ))
@@ -43,7 +43,7 @@ def ଚଳାନ୍ତୁ():
                '10.0.2.2':ipSettings['GATEWAY'],'255.255.255.0':ipSettings['NETMASK']}
     def ipTestText(text):
         return re.sub(r'10\.0\.2\.(?:254|15|20|21|0|2)(?![0-9])|255\.255\.255\.0',lambda match:ipTestMap[match.group()],text)
-    ନିର୍ଗମ=인수.output or ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/'build/verification/system-tools';ନିର୍ଗମ.mkdir(parents=True,exist_ok=True)
+    ନିର୍ଗମ=ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.output or ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/'build/verification/system-tools';ନିର୍ଗମ.mkdir(parents=True,exist_ok=True)
     ରିପୋର୍ଟ_ମୂଲ୍ୟ={'passed':False,'country':ବିନ୍ଯାସ.get('country','jkoros'),'linux_loaded':False,'kernel_sha256':hashlib.sha256((ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍/'build/kernel8.img').read_bytes()).hexdigest(),'checks':[]}
     ଲଗ୍_ଧାଡ଼ି=bytearray();차례=[0]
     with tempfile.TemporaryDirectory(prefix='native-system-') as 임시:
@@ -77,7 +77,7 @@ def ଚଳାନ୍ତୁ():
                 return ପ୍ରତ୍ୟୁତ୍ତର_କରନ୍ତୁ
             try:
                 받기(b'jkoros-native> ')
-                if not 인수.poweroff_only:
+                if not ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.poweroff_only:
                     ସହାୟତା_ମୂଲ୍ୟ=ଯାଞ୍ଚ୍_କରିବା('help system','ipconfig','ping','ps','top','df','poweroff')
                     for 별칭 in ଛଦ୍ମନାମ_ମୂଲ୍ୟ.values():assert 별칭 in ସହାୟତା_ମୂଲ୍ୟ,(별칭,ସହାୟତା_ମୂଲ୍ୟ)
                     ଯାଞ୍ଚ୍_କରିବା(ଛଦ୍ମନାମ_ମୂଲ୍ୟ['help']+' system','Network / system')
@@ -123,7 +123,7 @@ def ଚଳାନ୍ତୁ():
                 with socket.socket(socket.AF_UNIX) as ନିୟନ୍ତ୍ରଣ_ମୂଲ୍ୟ:
                     ନିୟନ୍ତ୍ରଣ_ମୂଲ୍ୟ.settimeout(15);ନିୟନ୍ତ୍ରଣ_ମୂଲ୍ୟ.connect(str(ନିୟନ୍ତ୍ରଣ_ପଥ));ଷ୍ଟ୍ରିମ୍_ମୂଲ୍ୟ=ନିୟନ୍ତ୍ରଣ_ମୂଲ୍ୟ.makefile('rwb');json.loads(ଷ୍ଟ୍ରିମ୍_ମୂଲ୍ୟ.readline());ଷ୍ଟ୍ରିମ୍_ମୂଲ୍ୟ.write(b'{"execute":"qmp_capabilities"}\n');ଷ୍ଟ୍ରିମ୍_ମୂଲ୍ୟ.flush()
                     while 'return' not in json.loads(ଷ୍ଟ୍ରିମ୍_ମୂଲ୍ୟ.readline()):pass
-                    ପଠାନ୍ତୁ((('poweroff' if 인수.poweroff_only else ଛଦ୍ମନାମ_ମୂଲ୍ୟ['poweroff'])+'\n').encode())
+                    ପଠାନ୍ତୁ((('poweroff' if ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.poweroff_only else ଛଦ୍ମନାମ_ମୂଲ୍ୟ['poweroff'])+'\n').encode())
                     while True:
                         ଘଟଣା=json.loads(ଷ୍ଟ୍ରିମ୍_ମୂଲ୍ୟ.readline())
                         if ଘଟଣା.get('event')=='SHUTDOWN':break
@@ -131,7 +131,7 @@ def ଚଳାନ୍ତୁ():
                     assert ପ୍ରୋସେସ୍_ମୂଲ୍ୟ.wait(timeout=15)==0
                     ରିପୋର୍ଟ_ମୂଲ୍ୟ['shutdown']=ଘଟଣା;ରିପୋର୍ଟ_ମୂଲ୍ୟ['checks'].append('guest poweroff causes QEMU SHUTDOWN and clean process exit')
                 ରିପୋର୍ଟ_ମୂଲ୍ୟ['network_trace']=ବ୍ରିଜ୍_ମୂଲ୍ୟ.ଚିହ୍ନଟ_ଲଗ୍
-                assert 인수.poweroff_only or any(ଏଣ୍ଟ୍ରି_ମୂଲ୍ୟ['protocol']==1 and ଏଣ୍ଟ୍ରି_ମୂଲ୍ୟ['direction']=='from_guest' for ଏଣ୍ଟ୍ରି_ମୂଲ୍ୟ in ବ୍ରିଜ୍_ମୂଲ୍ୟ.ଚିହ୍ନଟ_ଲଗ୍)
+                assert ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.poweroff_only or any(ଏଣ୍ଟ୍ରି_ମୂଲ୍ୟ['protocol']==1 and ଏଣ୍ଟ୍ରି_ମୂଲ୍ୟ['direction']=='from_guest' for ଏଣ୍ଟ୍ରି_ମୂଲ୍ୟ in ବ୍ରିଜ୍_ମୂଲ୍ୟ.ଚିହ୍ନଟ_ଲଗ୍)
                 ରିପୋର୍ଟ_ମୂଲ୍ୟ['passed']=True
             finally:
                 if ପ୍ରୋସେସ୍_ମୂଲ୍ୟ.poll() is None:os.killpg(ପ୍ରୋସେସ୍_ମୂଲ୍ୟ.pid,signal.SIGTERM)

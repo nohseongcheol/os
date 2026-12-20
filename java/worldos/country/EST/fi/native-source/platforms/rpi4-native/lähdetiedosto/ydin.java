@@ -8,7 +8,7 @@ public final class ydin {
     static int 난수씨 = 17;
 
     static void tarkistaa(boolean ehto, int INDEKSI) {
-        if (!ehto) { 단말.Kirjoitus("FAIL "); 단말.numero(INDEKSI); Taulu.Pysäytä(INDEKSI); }
+        if (!ehto) { pääte.Kirjoitus("FAIL "); pääte.numero(INDEKSI); Taulu.Pysäytä(INDEKSI); }
     }
     static int haara(int ARVO) {
         switch (ARVO) { case -100: return 7; case 2: return 9; case 1000: return 11; default: return 3; }
@@ -33,7 +33,7 @@ public final class ydin {
         String teksti = "한글 😀";
         tarkistaa(teksti.length() == 5 && teksti.charAt(0) == '한' && teksti.charAt(3) == 0xd83d, 8);
         tarkistaa(Taulu.suoritin_oikeus_taso() == 1, 9);
-        단말.Kirjoitus("JAVA AOT PASS int32/ref64/array/string/switch EL1\n");
+        pääte.Kirjoitus("JAVA AOT PASS int32/ref64/array/string/switch EL1\n");
     }
     public static void 작업(int INDEKSI) {
         // TUOTTO_suoritin 전후 paikallinen_laajuus 변수가 보존되는지 검사: 각 작업은 독립된 kone 스택을 쓴다.
@@ -59,66 +59,66 @@ public final class ydin {
         }
         tarkistaa(작업횟수[1] == 10 && 작업횟수[2] == 10 && tehtävä_tilata == 20 && tehtävä_virhe == 0, 22);
         tarkistaa(tehtävä_SUM[1] == 155 && tehtävä_SUM[2] == 265, 23);
-        단말.Kirjoitus("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
+        pääte.Kirjoitus("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void suorakulmio(int 가로, int toimiala_toimi, int 너비, int 높이, int 색) {
-        for (int Y_koordinaatti = toimiala_toimi; Y_koordinaatti < toimiala_toimi + 높이; Y_koordinaatti++)
-            for (int x_koordinaatti = 가로; x_koordinaatti < 가로 + 너비; x_koordinaatti++) Taulu.화면점(x_koordinaatti, Y_koordinaatti, 색);
+    static void suorakulmio(int 가로, int toimiala_toimi, int leveys, int korkeus, int väri) {
+        for (int Y_koordinaatti = toimiala_toimi; Y_koordinaatti < toimiala_toimi + korkeus; Y_koordinaatti++)
+            for (int x_koordinaatti = 가로; x_koordinaatti < 가로 + leveys; x_koordinaatti++) Taulu.화면점(x_koordinaatti, Y_koordinaatti, väri);
     }
-    static void 화면() {
-        if (Taulu.화면준비() == 0) { 단말.Kirjoitus("FRAMEBUFFER unavailable\n"); return; }
+    static void kuvaruutu() {
+        if (Taulu.화면준비() == 0) { pääte.Kirjoitus("FRAMEBUFFER unavailable\n"); return; }
         suorakulmio(0, 0, Taulu.화면너비(), Taulu.화면높이(), 0x302018);
         suorakulmio(40, 40, 560, 400, 0xefe8e2);
         suorakulmio(40, 40, 560, 40, 0x905020);
         suorakulmio(60, 110, 240, 140, 0x90b050);
         suorakulmio(320, 110, 260, 140, 0xd0a040);
         suorakulmio(60, 290, 520, 120, 0xd8d0c8);
-        단말.Kirjoitus("FRAMEBUFFER PASS "); 단말.numero(Taulu.화면너비()); 단말.문자('x');
-        단말.numero(Taulu.화면높이()); 단말.Kirjoitus(" RGB32 (drawing only)\n");
+        pääte.Kirjoitus("FRAMEBUFFER PASS "); pääte.numero(Taulu.화면너비()); pääte.문자('x');
+        pääte.numero(Taulu.화면높이()); pääte.Kirjoitus(" RGB32 (drawing only)\n");
     }
     static void testi_C() {
         int TULOS = Taulu.씨플러스시험();
         tarkistaa(TULOS == 0, 100 + TULOS);
-        단말.Kirjoitus("C++ POSIX-KOR PASS direct Java RAM file API\n");
+        pääte.Kirjoitus("C++ POSIX-KOR PASS direct Java RAM file API\n");
     }
     static void 사용자시험() {
         tarkistaa(Taulu.sekki_käyttäjä_ohjelma() == 0, 200);
-        단말.Kirjoitus("ELF64 REJECT PASS malformed / ABI / bounds / W^X\n");
+        pääte.Kirjoitus("ELF64 REJECT PASS malformed / ABI / bounds / W^X\n");
         int 처음결과 = Taulu.suorittaa_käyttäjä_ohjelma(0);
-        if (처음결과 != 0) { 단말.Kirjoitus("USER DEMO RESULT "); 단말.numero(처음결과); 단말.문자(10); }
+        if (처음결과 != 0) { pääte.Kirjoitus("USER DEMO RESULT "); pääte.numero(처음결과); pääte.문자(10); }
         tarkistaa(처음결과 == 0, 201);
-        단말.Kirjoitus("EL0 C++ PASS constructors / RAII / file / heap / syscall pointers\n");
+        pääte.Kirjoitus("EL0 C++ PASS constructors / RAII / file / heap / syscall pointers\n");
         int[] 예상 = new int[]{-1001, -1001, -1002, -1001, -1003, -1004, -1001, -1002};
         for (int INDEKSI = 0; INDEKSI < 예상.length; INDEKSI++) {
-            단말.Kirjoitus("USER CHECK "); 단말.numero(INDEKSI); 단말.문자(10);
+            pääte.Kirjoitus("USER CHECK "); pääte.numero(INDEKSI); pääte.문자(10);
             int TULOS = Taulu.suorittaa_käyttäjä_ohjelma(INDEKSI + 1);
-            if (TULOS != 예상[INDEKSI]) { 단말.Kirjoitus("USER RESULT "); 단말.numero(TULOS); 단말.문자(10); }
+            if (TULOS != 예상[INDEKSI]) { pääte.Kirjoitus("USER RESULT "); pääte.numero(TULOS); pääte.문자(10); }
             tarkistaa(TULOS == 예상[INDEKSI], 210 + INDEKSI);
         }
         tarkistaa(Taulu.suorittaa_käyttäjä_ohjelma(0) == 0, 220);
-        단말.Kirjoitus("USER PROTECTION PASS kernel/text/MMIO/stack/NX/privilege/timer; kernel recovered\n");
+        pääte.Kirjoitus("USER PROTECTION PASS kernel/text/MMIO/stack/NX/privilege/timer; kernel recovered\n");
     }
     static void testi_Verkot() {
         int TULOS = Taulu.suorittaa_käyttäjä_ohjelma(9);
-        if (TULOS != 0) { 단말.Kirjoitus("UDP RESULT "); 단말.numero(TULOS); 단말.문자(10); }
+        if (TULOS != 0) { pääte.Kirjoitus("UDP RESULT "); pääte.numero(TULOS); pääte.문자(10); }
         tarkistaa(TULOS == 0, 230);
     }
     static void msinfo32_exe() {
-        단말.Kirjoitus("Own Java AOT kernel / AArch64 EL1 / Raspberry Pi 4\n");
-        단말.Kirjoitus("No Linux kernel. Java subset + MicroPython; no full OpenJDK/CPython/Swing.\n");
-        단말.Kirjoitus("EL0 ELF64 / MMU / W^X / SVC ABI v1 / 2-second user deadline\n");
-        단말.Kirjoitus("IPv4 TCP/UDP: lwIP over auxiliary UART SLIP; guest FTP. No GENET/Wi-Fi/DNS/TLS yet.\n");
-        단말.Kirjoitus("Guest TinyCC and static-subset jaot. No SD filesystem or full OpenJDK/pthread.\n");
+        pääte.Kirjoitus("Own Java AOT kernel / AArch64 EL1 / Raspberry Pi 4\n");
+        pääte.Kirjoitus("No Linux kernel. Java subset + MicroPython; no full OpenJDK/CPython/Swing.\n");
+        pääte.Kirjoitus("EL0 ELF64 / MMU / W^X / SVC ABI v1 / 2-second user deadline\n");
+        pääte.Kirjoitus("IPv4 TCP/UDP: lwIP over auxiliary UART SLIP; guest FTP. No GENET/Wi-Fi/DNS/TLS yet.\n");
+        pääte.Kirjoitus("Guest TinyCC and static-subset jaot. No SD filesystem or full OpenJDK/pthread.\n");
     }
     public static void Suorita_2() {
-        단말.Kirjoitus("WorldOS fi · Hei · 😀\n");
+        pääte.Kirjoitus("WorldOS fi · Hei · 😀\n");
         계산시험();
         testi_C();
         testi_Tasks();
-        화면();
+        kuvaruutu();
         사용자시험();
         testi_Verkot();
-        단말.Kirjoitus("NATIVE READY\n");
+        pääte.Kirjoitus("NATIVE READY\n");
         명령해석기.Suorita_komento();
     }
 }

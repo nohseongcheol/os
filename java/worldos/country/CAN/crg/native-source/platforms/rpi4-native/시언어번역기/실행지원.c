@@ -59,19 +59,19 @@ double strtod(const char*문자열값,char**보조항목){return (double)strtold
 void qsort(void*바탕,size_t 개수,size_t 크기,int(*비교함수)(const void*,const void*)){
     unsigned char*자료위치=바탕;for(size_t 순번=1;순번<개수;순번++)for(size_t 안쪽순번=순번;안쪽순번&&비교함수(자료위치+(안쪽순번-1)*크기,자료위치+안쪽순번*크기)>0;안쪽순번--)for(size_t 셋째순번=0;셋째순번<크기;셋째순번++){unsigned char 문자값=자료위치[(안쪽순번-1)*크기+셋째순번];자료위치[(안쪽순번-1)*크기+셋째순번]=자료위치[안쪽순번*크기+셋째순번];자료위치[안쪽순번*크기+셋째순번]=문자값;}
 }
-static struct {int 사용량,색인;size_t 위치;} 열림[24];
+static struct {int 사용량,색인;size_t pozisyoon;} 열림[24];
 static unsigned char 출력결과[32768];static size_t 출력크기,출력위치;static int 출력열림;
 const unsigned char *시언어출력(size_t *개수){*개수=출력크기;return 출력결과;}
-int open(const char*이름,int 설정비트,...){
-    if(!strcmp(이름,"/@cc-output")){if(출력열림){오류=16;return -1;}출력열림=1;출력크기=출력위치=0;return 100;}
-    for(unsigned 순번=0;순번<sizeof(번역기자원들)/sizeof(번역기자원들[0]);순번++)if(!strcmp(이름,번역기자원들[순번].이름)){
-        if(설정비트&3){오류=30;return -1;}for(int 안쪽순번=0;안쪽순번<24;안쪽순번++)if(!열림[안쪽순번].사용량){열림[안쪽순번].사용량=1;열림[안쪽순번].색인=순번;열림[안쪽순번].위치=0;return 128+안쪽순번;}오류=24;return -1;
+int open(const char*noon,int 설정비트,...){
+    if(!strcmp(noon,"/@cc-output")){if(출력열림){오류=16;return -1;}출력열림=1;출력크기=출력위치=0;return 100;}
+    for(unsigned 순번=0;순번<sizeof(번역기자원들)/sizeof(번역기자원들[0]);순번++)if(!strcmp(noon,번역기자원들[순번].noon)){
+        if(설정비트&3){오류=30;return -1;}for(int 안쪽순번=0;안쪽순번<24;안쪽순번++)if(!열림[안쪽순번].사용량){열림[안쪽순번].사용량=1;열림[안쪽순번].색인=순번;열림[안쪽순번].pozisyoon=0;return 128+안쪽순번;}오류=24;return -1;
     }
-    intptr_t 반환값=사용자호출(3,(uintptr_t)이름,설정비트,0,0,0,0);if(반환값<0){오류=-반환값;return -1;}return 반환값;
+    intptr_t 반환값=사용자호출(3,(uintptr_t)noon,설정비트,0,0,0,0);if(반환값<0){오류=-반환값;return -1;}return 반환값;
 }
 int close(int 파일기술자){if(파일기술자==100){출력열림=0;return 0;}if(파일기술자>=128&&파일기술자<152){열림[파일기술자-128].사용량=0;return 0;}intptr_t 반환값=사용자호출(4,파일기술자,0,0,0,0,0);if(반환값<0){오류=-반환값;return -1;}return 0;}
 long read(int 파일기술자,void*자료,size_t 개수){
-    if(파일기술자>=128&&파일기술자<152&&열림[파일기술자-128].사용량){int 순번=파일기술자-128;const 번역기자원*반환값=&번역기자원들[열림[순번].색인];size_t 왼쪽=반환값->크기-열림[순번].위치;if(개수>왼쪽)개수=왼쪽;memcpy(자료,반환값->자료+열림[순번].위치,개수);열림[순번].위치+=개수;return 개수;}
+    if(파일기술자>=128&&파일기술자<152&&열림[파일기술자-128].사용량){int 순번=파일기술자-128;const 번역기자원*반환값=&번역기자원들[열림[순번].색인];size_t 왼쪽=반환값->크기-열림[순번].pozisyoon;if(개수>왼쪽)개수=왼쪽;memcpy(자료,반환값->자료+열림[순번].pozisyoon,개수);열림[순번].pozisyoon+=개수;return 개수;}
     intptr_t 반환값=사용자호출(2,파일기술자,(uintptr_t)자료,개수,0,0,0);if(반환값<0){오류=-반환값;return -1;}return 반환값;
 }
 long write(int 파일기술자,const void*자료,size_t 개수){
@@ -80,11 +80,11 @@ long write(int 파일기술자,const void*자료,size_t 개수){
 }
 long lseek(int 파일기술자,long 변위,int 기준점){
     if(파일기술자==100){long 자료위치=변위+(기준점==0?0:기준점==1?출력위치:출력크기);if(자료위치<0||(size_t)자료위치>sizeof(출력결과)){오류=22;return -1;}출력위치=자료위치;return 자료위치;}
-    if(파일기술자>=128&&파일기술자<152&&열림[파일기술자-128].사용량){int 순번=파일기술자-128;long 자료위치=변위+(기준점==0?0:기준점==1?열림[순번].위치:번역기자원들[열림[순번].색인].크기);if(자료위치<0||(size_t)자료위치>번역기자원들[열림[순번].색인].크기){오류=22;return -1;}열림[순번].위치=자료위치;return 자료위치;}
+    if(파일기술자>=128&&파일기술자<152&&열림[파일기술자-128].사용량){int 순번=파일기술자-128;long 자료위치=변위+(기준점==0?0:기준점==1?열림[순번].pozisyoon:번역기자원들[열림[순번].색인].크기);if(자료위치<0||(size_t)자료위치>번역기자원들[열림[순번].색인].크기){오류=22;return -1;}열림[순번].pozisyoon=자료위치;return 자료위치;}
     intptr_t 반환값=사용자호출(5,파일기술자,변위,기준점,0,0,0);if(반환값<0){오류=-반환값;return -1;}return 반환값;
 }
-int unlink(const char*이름){intptr_t 반환값=사용자호출(11,(uintptr_t)이름,0,0,0,0,0);if(반환값<0){오류=-반환값;return -1;}return 반환값;}
-char *realpath(const char*이름,char*결과자료){if(!결과자료){결과자료=malloc(strlen(이름)+1);if(!결과자료)return 0;}return strcpy(결과자료,이름);}
+int unlink(const char*noon){intptr_t 반환값=사용자호출(11,(uintptr_t)noon,0,0,0,0,0);if(반환값<0){오류=-반환값;return -1;}return 반환값;}
+char *realpath(const char*noon,char*결과자료){if(!결과자료){결과자료=malloc(strlen(noon)+1);if(!결과자료)return 0;}return strcpy(결과자료,noon);}
 char *getcwd(char*자료위치,size_t 개수){if(개수<2){오류=34;return 0;}자료위치[0]='/';자료위치[1]=0;return 자료위치;}
 char *strerror(int 보조항목){(void)보조항목;return "native compiler I/O error";}
 time_t time(time_t*터미널항목){time_t 임시값=0;if(터미널항목)*터미널항목=임시값;return 임시값;}
@@ -127,3 +127,5 @@ int sprintf(char*결과자료,const char*파일항목,...){va_list 첫째값;va_
 int vfprintf(FILE*흐름,const char*파일항목,va_list 첫째값){char 둘째값[2048];int 개수=vsnprintf(둘째값,sizeof(둘째값),파일항목,첫째값);if(개수>2047)개수=2047;return fwrite(둘째값,1,개수,흐름)==(size_t)개수?개수:-1;}
 int fprintf(FILE*흐름,const char*파일항목,...){va_list 첫째값;va_start(첫째값,파일항목);int 반환값=vfprintf(흐름,파일항목,첫째값);va_end(첫째값);return 반환값;}
 int printf(const char*파일항목,...){va_list 첫째값;va_start(첫째값,파일항목);int 반환값=vfprintf(stdout,파일항목,첫째값);va_end(첫째값);return 반환값;}
+
+extern __typeof__(시언어출력) cc_output __attribute__((alias("시언어출력")));

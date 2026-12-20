@@ -28,8 +28,8 @@ def ක්_රියාත්මක_කරන්න_2():
             def ලියන්න_පසුතල(දත්ත):
                 පසුතල_ගොනුව.write_text(json.dumps(දත්ත, ensure_ascii=False) + '\n')
                 පසුතල_ගොනුව.chmod(0o600)
-            def තහවුරු_කරන්න_පසුතල(කවචය, 화면):
-                ලියන්න_පසුතල({'user': 'user', 'ssh_password': කවචය, 'vnc_password': 화면})
+            def තහවුරු_කරන්න_පසුතල(කවචය, තිරය):
+                ලියන්න_පසුතල({'user': 'user', 'ssh_password': කවචය, 'vnc_password': තිරය})
                 원본 = පසුතල_ගොනුව.read_bytes()
                 පිළියෙල_කරන්න(시험터)
                 assert පසුතල_ගොනුව.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def ක්_රියාත්මක_කරන්න_2():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (පසුතල_පෙත / 'පැතිකඩ.h').stat().st_mode & 0o777 == 0o600
-            for කවචය, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for කවචය, තිරය in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                තහවුරු_කරන්න_පසුතල(කවචය, 화면)
+                තහවුරු_කරන්න_පසුතල(කවචය, තිරය)
             වාර්තාව_අගය['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for වෙනස්_කරන්න_අගය, පිවිසුම_අගය in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,9 +61,9 @@ def ක්_රියාත්මක_කරන්න_2():
             def ක්_රියාත්මක_කරන්න_විධානය(විස්තාරක, ලොගය_පේළිය):
                 subprocess.run(list(map(str, විස්තාරක)), cwd=str(기준), stdout=ලොගය_පේළිය,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for නම, කවචය, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for නම, කවචය, තිරය in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + නම, flush=True)
-                තහවුරු_කරන්න_පසුතල(කවචය, 화면)
+                තහවුරු_කරන්න_පසුතල(කවචය, තිරය)
                 결과 = 출력 / නම
                 결과.mkdir(exist_ok=True)
                 with (결과 / 'build.log').open('wb') as ලොගය_පේළිය:

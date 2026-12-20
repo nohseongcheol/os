@@ -3,7 +3,7 @@
 #include "파일규약.h"
 #define editori_kapasiteetti 16384
 static unsigned char teksti[editori_kapasiteetti],kumota_data[editori_kapasiteetti],복사자료[editori_kapasiteetti],KR_data[1024];
-static int kesto_ARVO,INDEKSI_ARVO,맨위,왼쪽,변경됨,Lisää,kumota_kesto,위쪽,kumota_Muutokset,되돌림있음,kopioida_kesto,사용량,SARAKKEET=68,RIVI_LASKE=19;
+static int kesto_ARVO,INDEKSI_ARVO,맨위,vasen,변경됨,Lisää,kumota_kesto,위쪽,kumota_Muutokset,되돌림있음,kopioida_kesto,사용량,SARAKKEET=68,RIVI_LASKE=19;
 static char Tiedosto_merkintä_nimi[64],komento[128],ETSI_merkintä[128];
 static const char *알림문="NORMAL  i:insert  :w:save  :q:quit";
 static unsigned Odottaa_Avain;
@@ -17,24 +17,24 @@ static int Edellinen(int data_toimi){if(data_toimi){data_toimi--;while(data_toim
 static int Seuraava_kohde(int data_toimi){if(data_toimi<kesto_ARVO){data_toimi++;while(data_toimi<kesto_ARVO&&(teksti[data_toimi]&192)==128)data_toimi++;}return data_toimi;}
 static int Suorita_2(int data_toimi){while(data_toimi>0&&teksti[data_toimi-1]!='\n')data_toimi--;return data_toimi;}
 static int lopettaa_puhelu_SIIRTYMÄ(int data_toimi){while(data_toimi<kesto_ARVO&&teksti[data_toimi]!='\n')data_toimi++;return data_toimi;}
-static int 너비(unsigned merkkikoodi){return merkkikoodi>=196?2:1;}
-static int SARAKE(int data_toimi){int merkkikoodi=0;for(int 순번=Suorita_2(data_toimi);순번<data_toimi;순번=Seuraava_kohde(순번))merkkikoodi+=teksti[순번]=='\t'?4-merkkikoodi%4:너비(teksti[순번]);return merkkikoodi;}
+static int leveys(unsigned merkkikoodi){return merkkikoodi>=196?2:1;}
+static int SARAKE(int data_toimi){int merkkikoodi=0;for(int 순번=Suorita_2(data_toimi);순번<data_toimi;순번=Seuraava_kohde(순번))merkkikoodi+=teksti[순번]=='\t'?4-merkkikoodi%4:leveys(teksti[순번]);return merkkikoodi;}
 static void tarkistuspiste(void){for(int 순번=0;순번<kesto_ARVO;순번++)kumota_data[순번]=teksti[순번];kumota_kesto=kesto_ARVO;위쪽=INDEKSI_ARVO;kumota_Muutokset=변경됨;되돌림있음=1;}
 static void 바이트지우기(int 출발위치,int 도착위치){tarkistuspiste();for(int 순번=도착위치;순번<kesto_ARVO;순번++)teksti[출발위치+순번-도착위치]=teksti[순번];kesto_ARVO-=도착위치-출발위치;INDEKSI_ARVO=출발위치;변경됨=1;}
 static int liitä_ARVO(const unsigned char *merkkijono_data,int kohde_LASKE){if(kohde_LASKE>editori_kapasiteetti-kesto_ARVO){알림문="File full (16384 bytes)";return 0;}tarkistuspiste();for(int 순번=kesto_ARVO-1;순번>=INDEKSI_ARVO;순번--)teksti[순번+kohde_LASKE]=teksti[순번];for(int 순번=0;순번<kohde_LASKE;순번++)teksti[INDEKSI_ARVO+순번]=merkkijono_data[순번];kesto_ARVO+=kohde_LASKE;INDEKSI_ARVO+=kohde_LASKE;변경됨=1;return 1;}
-static void toimiala(int 차이){int SARAKE_toimi=SARAKE(INDEKSI_ARVO),data_toimi=Suorita_2(INDEKSI_ARVO);if(차이<0){if(!data_toimi)return;data_toimi=Suorita_2(data_toimi-1);}else{data_toimi=lopettaa_puhelu_SIIRTYMÄ(data_toimi);if(data_toimi==kesto_ARVO)return;data_toimi++;}int merkkikoodi=0;while(data_toimi<kesto_ARVO&&teksti[data_toimi]!='\n'&&merkkikoodi<SARAKE_toimi){merkkikoodi+=teksti[data_toimi]=='\t'?4-merkkikoodi%4:너비(teksti[data_toimi]);data_toimi=Seuraava_kohde(data_toimi);}INDEKSI_ARVO=data_toimi;}
+static void toimiala(int erotus){int SARAKE_toimi=SARAKE(INDEKSI_ARVO),data_toimi=Suorita_2(INDEKSI_ARVO);if(erotus<0){if(!data_toimi)return;data_toimi=Suorita_2(data_toimi-1);}else{data_toimi=lopettaa_puhelu_SIIRTYMÄ(data_toimi);if(data_toimi==kesto_ARVO)return;data_toimi++;}int merkkikoodi=0;while(data_toimi<kesto_ARVO&&teksti[data_toimi]!='\n'&&merkkikoodi<SARAKE_toimi){merkkikoodi+=teksti[data_toimi]=='\t'?4-merkkikoodi%4:leveys(teksti[data_toimi]);data_toimi=Seuraava_kohde(data_toimi);}INDEKSI_ARVO=data_toimi;}
 static void 화면그리기(void){
     if(INDEKSI_ARVO>kesto_ARVO)INDEKSI_ARVO=kesto_ARVO;if(맨위>INDEKSI_ARVO)맨위=Suorita_2(INDEKSI_ARVO);맨위=Suorita_2(맨위);
     int RIVI_toimi=0;for(int 순번=맨위;순번<INDEKSI_ARVO;순번++)if(teksti[순번]=='\n')RIVI_toimi++;
     while(RIVI_toimi>=RIVI_LASKE-1){맨위=lopettaa_puhelu_SIIRTYMÄ(맨위);if(맨위<kesto_ARVO)맨위++;RIVI_toimi--;}
-    int SARAKE_toimi=SARAKE(INDEKSI_ARVO);if(SARAKE_toimi<왼쪽)왼쪽=SARAKE_toimi;if(SARAKE_toimi-왼쪽>=SARAKKEET-1)왼쪽=SARAKE_toimi-SARAKKEET+2;
+    int SARAKE_toimi=SARAKE(INDEKSI_ARVO);if(SARAKE_toimi<vasen)vasen=SARAKE_toimi;if(SARAKE_toimi-vasen>=SARAKKEET-1)vasen=SARAKE_toimi-SARAKKEET+2;
     글내보내기("\033[?25l");int data_toimi=맨위;
     for(int 반환값=0;반환값<RIVI_LASKE-1;반환값++){
         siirrä_ARVO_83b651b8(반환값+1,1);글내보내기("\033[0m\033[2K");int merkkikoodi=0,그려진상태=0;
         if(data_toimi>=kesto_ARVO&&반환값>RIVI_toimi){글내보내기("\033[90m~\033[0m");continue;}
         while(data_toimi<kesto_ARVO&&teksti[data_toimi]!='\n'){
-            int Seuraava_SIIRTYMÄ=Seuraava_kohde(data_toimi),너비값=teksti[data_toimi]=='\t'?4-merkkikoodi%4:너비(teksti[data_toimi]);
-            if(merkkikoodi>=왼쪽&&merkkikoodi-왼쪽+너비값<SARAKKEET){
+            int Seuraava_SIIRTYMÄ=Seuraava_kohde(data_toimi),너비값=teksti[data_toimi]=='\t'?4-merkkikoodi%4:leveys(teksti[data_toimi]);
+            if(merkkikoodi>=vasen&&merkkikoodi-vasen+너비값<SARAKKEET){
                 if(teksti[data_toimi]=='\t'){for(int 안쪽순번=0;안쪽순번<너비값;안쪽순번++)tavu_data(' ');}else if(teksti[data_toimi]<32||teksti[data_toimi]==127){tavu_data('?');}else for(int 안쪽순번=data_toimi;안쪽순번<Seuraava_SIIRTYMÄ;안쪽순번++)tavu_data(teksti[안쪽순번]);그려진상태+=너비값;
             }merkkikoodi+=너비값;data_toimi=Seuraava_SIIRTYMÄ;
         }
@@ -45,7 +45,7 @@ static void 화면그리기(void){
     글내보내기("L");int syöterivi=1;for(int 순번=0;순번<INDEKSI_ARVO;순번++)if(teksti[순번]=='\n')syöterivi++;수치(syöterivi);글내보내기(" ");
     // A second status is printed only when it fits; command/message is ASCII.
     if(알림문){int kohde_LASKE=0;글내보내기(" | ");while(알림문[kohde_LASKE]&&kohde_LASKE<20)tavu_data(알림문[kohde_LASKE++]);}
-    Tila_KUVA=0;글내보내기("\033[0m");siirrä_ARVO_83b651b8(RIVI_toimi+1,SARAKE_toimi-왼쪽+1);글내보내기("\033[?25h");출력비우기();
+    Tila_KUVA=0;글내보내기("\033[0m");siirrä_ARVO_83b651b8(RIVI_toimi+1,SARAKE_toimi-vasen+1);글내보내기("\033[?25h");출력비우기();
 }
 static int 누름값(void){
     if(Odottaa_Avain){int 셋째순번=Odottaa_Avain;Odottaa_Avain=0;return 셋째순번;}

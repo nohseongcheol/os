@@ -14,9 +14,9 @@ public final class 주기억파일체계 {
     static boolean 이름검사(int[] 글자, int 길이) {
         if (길이 < 1 || 길이 > 63) return false;
         for (int 수 = 0; 수 < 길이; 수++) {
-            int 값 = 글자[수];
-            if (!(값 >= 'a' && 값 <= 'z') && !(값 >= 'A' && 값 <= 'Z')
-                && !(값 >= '0' && 값 <= '9') && 값 != '_' && 값 != '-' && 값 != '.') return false;
+            int Halaga = 글자[수];
+            if (!(Halaga >= 'a' && Halaga <= 'z') && !(Halaga >= 'A' && Halaga <= 'Z')
+                && !(Halaga >= '0' && Halaga <= '9') && Halaga != '_' && Halaga != '-' && Halaga != '.') return false;
         }
         return 글자[0] != '.';
     }

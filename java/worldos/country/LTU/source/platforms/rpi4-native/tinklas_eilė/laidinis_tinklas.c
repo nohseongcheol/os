@@ -82,7 +82,7 @@ static struct {
     unsigned char gauti[Loop_COUNT][buferio_dydis];
     unsigned char siųsti[Loop_COUNT][buferio_dydis];
     uint16_t vartoti_VALUE, 생산;
-    int 물리주소, Parengti, 속도;
+    int 물리주소, Parengti, greitis;
     uint32_t 집계[5];
     uintptr_t patvirtinti_toliau_prekė;
 } laidinis_VALUE __attribute__((aligned(64)));
@@ -92,15 +92,15 @@ static void sinchronizuoti(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 #endif
 }
-static void CLEAN_podėlis(void *duomenys, unsigned 길이, int gauti) {
+static void CLEAN_podėlis(void *duomenys, unsigned ilgis, int gauti) {
 #ifndef JKOROS_GENET_TEST
-    uintptr_t 끝 = (uintptr_t)duomenys + 길이;
+    uintptr_t 끝 = (uintptr_t)duomenys + ilgis;
     for (uintptr_t ADDRESS = (uintptr_t)duomenys & ~(uintptr_t)63; ADDRESS < 끝; ADDRESS += 64) {
         if (gauti) __asm__ volatile("dc ivac, %0" :: "r"(ADDRESS) : "memory");
         else __asm__ volatile("dc cvac, %0" :: "r"(ADDRESS) : "memory");
     }
 #else
-    (void)duomenys; (void)길이; (void)gauti;
+    (void)duomenys; (void)ilgis; (void)gauti;
 #endif
     sinchronizuoti();
 }
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *įrenginys_VALUE) {
         물리읽기(BRGPHY_MII_BMSR);
         int Būsena_VALUE = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned metodas_MODE = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = metodas_MODE == 7 ? 1000 : metodas_MODE == 5 ? 100 : metodas_MODE == 2 ? 10 : 0;
-        laidinis_VALUE.속도 = Būsena_VALUE >= 0 && (Būsena_VALUE & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (laidinis_VALUE.속도) {
+        int greitis = metodas_MODE == 7 ? 1000 : metodas_MODE == 5 ? 100 : metodas_MODE == 2 ? 10 : 0;
+        laidinis_VALUE.greitis = Būsena_VALUE >= 0 && (Būsena_VALUE & BRGPHY_BMSR_LINK) ? greitis : 0;
+        if (laidinis_VALUE.greitis) {
             uint32_t Nustatymai = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Nustatymai &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Nustatymai | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Nustatymai = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Nustatymai | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Nustatymai | (greitis == 1000 ? GENET_UMAC_CMD_SPEED_1000 : greitis == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(įrenginys_VALUE)) netif_set_link_up(įrenginys_VALUE);
         } else if (netif_is_link_up(įrenginys_VALUE)) netif_set_link_down(įrenginys_VALUE);
     }
@@ -252,21 +252,21 @@ void 유선망살피기(struct netif *įrenginys_VALUE) {
         unsigned vietos_rodyklė = laidinis_VALUE.vartoti_VALUE % Loop_COUNT;
         sinchronizuoti();
         uint32_t Būsena_VALUE = 유선저장기(GENET_RX_DESC_STATUS(vietos_rodyklė));
-        unsigned 길이 = (Būsena_VALUE & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((Būsena_VALUE & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || 길이 < 16 || 길이 > 1538) laidinis_VALUE.집계[4]++;
+        unsigned ilgis = (Būsena_VALUE & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
+        uint32_t riba = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((Būsena_VALUE & (riba | GENET_RX_DESC_STATUS_RX_ERROR)) != riba || ilgis < 16 || ilgis > 1538) laidinis_VALUE.집계[4]++;
         else {
-            CLEAN_podėlis(laidinis_VALUE.gauti[vietos_rodyklė], 길이, 1);
-            struct pbuf *duomenys = pbuf_alloc(PBUF_RAW, 길이 - 2, PBUF_POOL);
+            CLEAN_podėlis(laidinis_VALUE.gauti[vietos_rodyklė], ilgis, 1);
+            struct pbuf *duomenys = pbuf_alloc(PBUF_RAW, ilgis - 2, PBUF_POOL);
             if (!duomenys) laidinis_VALUE.집계[4]++;
-            else if (pbuf_take(duomenys, laidinis_VALUE.gauti[vietos_rodyklė] + 2, 길이 - 2) != ERR_OK || įrenginys_VALUE->input(duomenys, įrenginys_VALUE) != ERR_OK) {
+            else if (pbuf_take(duomenys, laidinis_VALUE.gauti[vietos_rodyklė] + 2, ilgis - 2) != ERR_OK || įrenginys_VALUE->input(duomenys, įrenginys_VALUE) != ERR_OK) {
                 pbuf_free(duomenys); laidinis_VALUE.집계[4]++;
-            } else { laidinis_VALUE.집계[0]++; laidinis_VALUE.집계[1] += 길이 - 2; }
+            } else { laidinis_VALUE.집계[0]++; laidinis_VALUE.집계[1] += ilgis - 2; }
         }
         받는주소(vietos_rodyklė); sinchronizuoti(); laidinis_VALUE.vartoti_VALUE++;
         유선저장기(GENET_RX_DMA_CONS_INDEX(Loop_numeris)) = laidinis_VALUE.vartoti_VALUE;
     }
 }
 uint32_t 유선망집계(unsigned įrašas_VALUE) {
-    return įrašas_VALUE < 5 ? laidinis_VALUE.집계[įrašas_VALUE] : įrašas_VALUE == 5 ? laidinis_VALUE.속도 : įrašas_VALUE == 6 ? laidinis_VALUE.Parengti : 0;
+    return įrašas_VALUE < 5 ? laidinis_VALUE.집계[įrašas_VALUE] : įrašas_VALUE == 5 ? laidinis_VALUE.greitis : įrašas_VALUE == 6 ? laidinis_VALUE.Parengti : 0;
 }

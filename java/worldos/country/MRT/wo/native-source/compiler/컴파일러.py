@@ -27,7 +27,7 @@ class 자료읽기:
         자신.위치 += diir_xëyma
         return 결과
 
-    def 수(자신, dayo_xëyma):
+    def lim(자신, dayo_xëyma):
         return struct.unpack('>' + dayo_xëyma, 자신.읽기(struct.calcsize('>' + dayo_xëyma)))[0]
 
 
@@ -41,36 +41,36 @@ class maas_xëyma:
     def __init__(자신, Yoonu_jëmale):
         자신.Yoonu_jëmale = Yoonu_jëmale
         jangkat_xëyma = 자료읽기(Yoonu_jëmale.read_bytes())
-        if jangkat_xëyma.수('I') != 0xcafebabe:
+        if jangkat_xëyma.lim('I') != 0xcafebabe:
             raise 컴파일오류('Java maas_xëyma 표식이 아님')
         jangkat_xëyma.읽기(4)
-        개수 = jangkat_xëyma.수('H')
+        개수 = jangkat_xëyma.lim('H')
         자신.Lees_dul_soppi_xëyma = [None] * 개수
         àlluwa_tur = 1
         while àlluwa_tur < 개수:
-            종류 = jangkat_xëyma.수('B')
+            종류 = jangkat_xëyma.lim('B')
             if 종류 == 1:
-                xëyma = 수정유티에프해독(jangkat_xëyma.읽기(jangkat_xëyma.수('H')))
+                xëyma = 수정유티에프해독(jangkat_xëyma.읽기(jangkat_xëyma.lim('H')))
             elif 종류 == 3:
-                xëyma = jangkat_xëyma.수('i')
+                xëyma = jangkat_xëyma.lim('i')
             elif 종류 == 4:
                 xëyma = jangkat_xëyma.읽기(4)
             elif 종류 in (5, 6):
                 xëyma = jangkat_xëyma.읽기(8)
             elif 종류 in (7, 8, 16):
-                xëyma = jangkat_xëyma.수('H')
+                xëyma = jangkat_xëyma.lim('H')
             elif 종류 in (9, 10, 11, 12, 18):
-                xëyma = (jangkat_xëyma.수('H'), jangkat_xëyma.수('H'))
+                xëyma = (jangkat_xëyma.lim('H'), jangkat_xëyma.lim('H'))
             elif 종류 == 15:
-                xëyma = (jangkat_xëyma.수('B'), jangkat_xëyma.수('H'))
+                xëyma = (jangkat_xëyma.lim('B'), jangkat_xëyma.lim('H'))
             else:
                 raise 컴파일오류('지원하지 않는 Lees_dul_soppi_xëyma 종류: {}'.format(종류))
             자신.Lees_dul_soppi_xëyma[àlluwa_tur] = (종류, xëyma)
             àlluwa_tur += 2 if 종류 in (5, 6) else 1
-        자신.jot_dugal_xabaar = jangkat_xëyma.수('H')
-        자신.tur_253d1510 = 자신.maas_tur(jangkat_xëyma.수('H'))
-        부모 = jangkat_xëyma.수('H')
-        if 자신.maas_tur(부모) != 'java/lang/Object' or jangkat_xëyma.수('H') != 0:
+        자신.jot_dugal_xabaar = jangkat_xëyma.lim('H')
+        자신.tur_253d1510 = 자신.maas_tur(jangkat_xëyma.lim('H'))
+        부모 = jangkat_xëyma.lim('H')
+        if 자신.maas_tur(부모) != 'java/lang/Object' or jangkat_xëyma.lim('H') != 0:
             raise 컴파일오류(자신.tur_253d1510 + ': 상속 및 인터페이스는 아직 지원하지 않음')
         자신.barabu_denc_ab_joxe_xëyma = 자신.멤버읽기(jangkat_xëyma)
         자신.liëey_xëyma = 자신.멤버읽기(jangkat_xëyma)
@@ -91,17 +91,17 @@ class maas_xëyma:
 
     def 속성읽기(자신, jangkat_xëyma):
         결과 = {}
-        for _ in range(jangkat_xëyma.수('H')):
-            tur_253d1510 = 자신.문자(jangkat_xëyma.수('H'))
-            결과[tur_253d1510] = jangkat_xëyma.읽기(jangkat_xëyma.수('I'))
+        for _ in range(jangkat_xëyma.lim('H')):
+            tur_253d1510 = 자신.문자(jangkat_xëyma.lim('H'))
+            결과[tur_253d1510] = jangkat_xëyma.읽기(jangkat_xëyma.lim('I'))
         return 결과
 
     def 멤버읽기(자신, jangkat_xëyma):
         결과 = []
-        for _ in range(jangkat_xëyma.수('H')):
-            jot_dugal_xabaar = jangkat_xëyma.수('H')
-            tur_253d1510 = 자신.문자(jangkat_xëyma.수('H'))
-            dayo_xëyma = 자신.문자(jangkat_xëyma.수('H'))
+        for _ in range(jangkat_xëyma.lim('H')):
+            jot_dugal_xabaar = jangkat_xëyma.lim('H')
+            tur_253d1510 = 자신.문자(jangkat_xëyma.lim('H'))
+            dayo_xëyma = 자신.문자(jangkat_xëyma.lim('H'))
             결과.append((jot_dugal_xabaar, tur_253d1510, dayo_xëyma, 자신.속성읽기(jangkat_xëyma)))
         return 결과
 
@@ -143,7 +143,7 @@ def def_ndigel(인수=None):
     해석기.add_argument('--bundle-runtime', help='def_ndigel 파일과 함께 제공할 같은 CPU/OS용 JDK/JRE 디렉터리')
     해석기.add_argument('--cc', default='cc', help='OpenJDK jëfekaay_armuwaaru_jëfekaay/Cosaan_tëralinuy_pàcc 빌드의 C 컴파일러')
     해석기.add_argument('--cxx', help='openjdk-build의 C++ 컴파일러')
-    해석기.add_argument('--jobs', type=int, default=2, help='openjdk-build의 tabax_kureel 작업 수')
+    해석기.add_argument('--jobs', type=int, default=2, help='openjdk-build의 tabax_kureel 작업 lim')
     해석기.add_argument('--openjdk-target', help='공식 OpenJDK 교차 tabax_kureel luñu_name (예: aarch64-linux-gnu)')
     해석기.add_argument('--sysroot', help='교차 tabax_kureel 대상의 libc/헤더/daaray_téere 루트')
     해석기.add_argument('--configure-arg', action='append', default=[], help='공식 configure에 전달할 옵션; --configure-arg=--옵션 dayo_xëyma')

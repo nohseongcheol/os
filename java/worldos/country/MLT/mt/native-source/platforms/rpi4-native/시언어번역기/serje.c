@@ -6,7 +6,7 @@
 #include <stdint.h>
 extern const unsigned char *시언어출력(size_t *);
 extern const char *자바미리번역원문(const char *);
-typedef struct { unsigned char identifikatur_VALUE[16];uint16_t TYPE_kategorija,kompjuter_TYPE;uint32_t 판번호;uint64_t entrata_punt,programm_Intestazzjoni_OFFSET,taqsima_Intestazzjoni_OFFSET;uint32_t 설정비트;uint16_t daqqas,programm_Intestazzjoni_daqqas,programm_Intestazzjoni_COUNT,taqsima_Intestazzjoni_daqqas,taqsima_Intestazzjoni_COUNT,taqsima_isem_tabella; } Intestazzjoni_VALUE;
+typedef struct { unsigned char identifikatur_VALUE[16];uint16_t TYPE_kategorija,kompjuter_TYPE;uint32_t Verżjoni;uint64_t entrata_punt,programm_Intestazzjoni_OFFSET,taqsima_Intestazzjoni_OFFSET;uint32_t 설정비트;uint16_t daqqas,programm_Intestazzjoni_daqqas,programm_Intestazzjoni_COUNT,taqsima_Intestazzjoni_daqqas,taqsima_Intestazzjoni_COUNT,taqsima_isem_tabella; } Intestazzjoni_VALUE;
 typedef struct {uint32_t TYPE_kategorija,설정비트;uint64_t OFFSET_VALUE,ADDRESS,물리주소,파일영역크기,기억영역크기,맞춤;} segment_VALUE;
 static unsigned char IMAGE[16384];
 static int ppubblika_entrata(const char *isem){

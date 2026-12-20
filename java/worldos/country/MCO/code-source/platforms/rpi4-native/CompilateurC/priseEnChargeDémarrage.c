@@ -19,3 +19,5 @@ unsigned millisecondes(void){return pk_ticks_ms();}
 int attendreDessinPour(void){return pk_graphics_wait();}
 int largeurÉcran(void){return lireLargeurÉcran();}
 int hauteurÉcran(void){return lireHauteurÉcran();}
+
+extern __typeof__(démarrerUtilisateur) user_start __attribute__((alias("démarrerUtilisateur")));

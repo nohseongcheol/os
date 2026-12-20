@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int judėti_padėtis(int INDEX, int 거리, int Project_šaknis) {
+    public int judėti_padėtis(int INDEX, int distancija, int Project_šaknis) {
         서술자 įrašas_VALUE = 서술자들.get(Integer.valueOf(INDEX));
         if (įrašas_VALUE == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = Fonas_VALUE + 거리;
+        int 새위치 = Fonas_VALUE + distancija;
         if (새위치 < 0) {
             return -22;
         }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""óstach 루프백 주소에만 바인딩하는 UDP 시험 freastalaí_VALUE. Ctrl+C로 종료한다."""
+"""óstach 루프백 주소에만 바인딩하는 UDP Tástálacha freastalaí_VALUE. Ctrl+C로 종료한다."""
 import argparse
 import socket
 

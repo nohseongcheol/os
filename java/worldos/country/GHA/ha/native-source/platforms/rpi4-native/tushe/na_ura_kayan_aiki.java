@@ -74,9 +74,9 @@ public final class na_ura_kayan_aiki {
         }
         단말.Yi_Rubutu("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
-    static boolean jira_Matsayi(int 밀리초) {
-        int Tafiyar_da=보드.밀리초();
-        while(보드.밀리초()-Tafiyar_da<밀리초) {
+    static boolean jira_Matsayi(int millisakan) {
+        int Tafiyar_da=보드.millisakan();
+        while(보드.millisakan()-Tafiyar_da<millisakan) {
             if(셸입출력.kimiyar_bayanai_Shigar_da_umarni_na_kwamfuta()!=0){int Harafi_Daraja=보드.직렬읽기();if(Harafi_Daraja==3 || Harafi_Daraja=='q' || Harafi_Daraja=='Q' || Harafi_Daraja==27 || Harafi_Daraja==-4096)return false;}
             보드.ɗan_tsai_da_CPU();
         }
@@ -87,29 +87,29 @@ public final class na_ura_kayan_aiki {
         for(int 자리=1;자리<개수();자리++) {
             if(같음(자리,"-c")){횟수=lamba_Daraja(++자리,100);if(횟수<1){Kasa_aiki_Daraja("ping: -c 1..100");return;}}
             else if(같음(자리,"-W")){제한=lamba_Daraja(++자리,10);if(제한<1){Kasa_aiki_Daraja("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(tageti<0)tageti=자리;else{Kasa_aiki_Daraja("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(tageti<0)tageti=자리;else{Kasa_aiki_Daraja("사용법: ping [-c 횟수] [-W daƙiƙa] IPv4");return;}
         }
         if(tageti<0 || !주소읽기(tageti)){Kasa_aiki_Daraja("ping: an IPv4 address is required (DNS is not configured)");return;}
         int imel=imel_Daraja, 보낸수=0, 받은수=0, 누적=0, 최솟값=100000, 최댓값=0;
         단말.Yi_Rubutu("PING ");Rubuta_imel(imel);단말.Yi_Rubutu(" 32 ICMP bytes\n");
-        boolean 계속=true;
-        for(int Hanyar_jejjerawa_Daraja=1;Hanyar_jejjerawa_Daraja<=횟수 && 계속;Hanyar_jejjerawa_Daraja++) {
+        boolean Ci_gaba=true;
+        for(int Hanyar_jejjerawa_Daraja=1;Hanyar_jejjerawa_Daraja<=횟수 && Ci_gaba;Hanyar_jejjerawa_Daraja++) {
             int 처리값=보드.응답보내기(imel,Hanyar_jejjerawa_Daraja);
             if(처리값<0){Kuskure(처리값);break;}보낸수++;
-            int Tafiyar_da=보드.밀리초();
-            while(보드.응답읽기(0)==-11 && 보드.밀리초()-Tafiyar_da<제한)if(!jira_Matsayi(1)){계속=false;break;}
-            if(!계속)break;
+            int Tafiyar_da=보드.millisakan();
+            while(보드.응답읽기(0)==-11 && 보드.millisakan()-Tafiyar_da<제한)if(!jira_Matsayi(1)){Ci_gaba=false;break;}
+            if(!Ci_gaba)break;
             if(보드.응답읽기(0)==0){
                 int lokaci_Daraja=보드.응답읽기(1);받은수++;누적+=lokaci_Daraja;if(lokaci_Daraja<최솟값)최솟값=lokaci_Daraja;if(lokaci_Daraja>최댓값)최댓값=lokaci_Daraja;
                 단말.Yi_Rubutu("32 bytes from ");Rubuta_imel(imel);단말.Yi_Rubutu(" seq=");단말.수(Hanyar_jejjerawa_Daraja);단말.Yi_Rubutu(" ttl=");단말.수(보드.응답읽기(2));단말.Yi_Rubutu(" time=");단말.수(lokaci_Daraja);단말.Yi_Rubutu(" ms\n");
             }else{단말.Yi_Rubutu("Request timeout seq=");단말.수(Hanyar_jejjerawa_Daraja);단말.문자(10);}
-            if(Hanyar_jejjerawa_Daraja<횟수)계속=jira_Matsayi(200);
+            if(Hanyar_jejjerawa_Daraja<횟수)Ci_gaba=jira_Matsayi(200);
         }
         단말.수(보낸수);단말.Yi_Rubutu(" transmitted, ");단말.수(받은수);단말.Yi_Rubutu(" received, ");단말.수(보낸수==0?100:(보낸수-받은수)*100/보낸수);단말.Yi_Rubutu("% packet loss\n");
         if(받은수>0){단말.Yi_Rubutu("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/받은수);단말.문자('/');단말.수(최댓값);단말.Yi_Rubutu(" ms\n");}
-        명령해석기.결과=계속?(받은수==0?1:0):130;
+        명령해석기.결과=Ci_gaba?(받은수==0?1:0):130;
     }
-    static void Nuna_Aiki() { 단말.Yi_Rubutu("up ");단말.수(보드.밀리초()/1000);단말.Yi_Rubutu(" seconds\n"); }
+    static void Nuna_Aiki() { 단말.Yi_Rubutu("up ");단말.수(보드.millisakan()/1000);단말.Yi_Rubutu(" seconds\n"); }
     static void Nuna_Mahardatar_kwamfuta() {
         수항목("ARM RAM KiB (firmware): ",보드.Matantanci_na_ura(0,0));
         수항목("Kernel image+BSS+stack KiB: ",보드.Matantanci_na_ura(1,0));
@@ -123,7 +123,7 @@ public final class na_ura_kayan_aiki {
     }
     static void Nuna_Aiyuka() {
         단말.Yi_Rubutu("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.Yi_Rubutu("1 - RUN - - ");단말.수(보드.밀리초());단말.Yi_Rubutu(" kernel/shell\n");
+        단말.Yi_Rubutu("1 - RUN - - ");단말.수(보드.millisakan());단말.Yi_Rubutu(" kernel/shell\n");
         for(int Indes=1;Indes<3;Indes++)if(보드.aiki_Matsayi(Indes)>0){단말.수(Indes+1);단말.Yi_Rubutu(" - READY 64 - - kernel-task\n");}
         for(int Indes=0;Indes<4;Indes++){
             int Matsayi_Daraja=보드.Matantanci_na_ura(20,Indes);if(Matsayi_Daraja==0)continue;
@@ -153,7 +153,7 @@ public final class na_ura_kayan_aiki {
     }
     static void Nuna_Taimako() {
         단말.Yi_Rubutu("--- Network / system commands ---\n");
-        for(int Indes=0;Indes<12;Indes++){단말.Yi_Rubutu(표준말(Indes));단말.Yi_Rubutu(" / ");단말.Yi_Rubutu(관리명령.Microsoft_Word_SMS(Indes));단말.Yi_Rubutu(" : ");단말.Yi_Rubutu(관리명령.설명(Indes));단말.문자(10);}
+        for(int Indes=0;Indes<12;Indes++){단말.Yi_Rubutu(표준말(Indes));단말.Yi_Rubutu(" / ");단말.Yi_Rubutu(관리명령.Microsoft_Word_SMS(Indes));단말.Yi_Rubutu(" : ");단말.Yi_Rubutu(관리명령.Kwatanci(Indes));단말.문자(10);}
         단말.Yi_Rubutu("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.Yi_Rubutu("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.Yi_Rubutu("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

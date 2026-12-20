@@ -1,11 +1,11 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** UART UTF-8 명령줄. 따옴표, Backspace, Ctrl-U, Ctrl-C와 RAM 편집기를 제공한다. */
+/** UART UTF-8 Llinia_de_Comandu. 따옴표, Backspace, Ctrl-U, Ctrl-C와 RAM 편집기를 제공한다. */
 public final class 명령해석기 {
-    static int[] Llinia = new int[4096], 토큰 = new int[4096], 시작점 = new int[32], 길이 = new int[32];
+    static int[] Llinia = new int[4096], 토큰 = new int[4096], 시작점 = new int[32], llonxitú = new int[32];
     static int[] 편집내용 = new int[16384], 편집이름 = new int[63];
-    static int 토큰수, 편집이름길이, 결과;
+    static int 토큰수, 편집이름길이, resultáu;
     static boolean 앞줄;
-    static void 원바이트(int 값) { 보드.직렬쓰기(값); }
+    static void 원바이트(int Valor) { 보드.직렬쓰기(Valor); }
     static int 줄읽기() { return 줄편집.Llectura(); }
     static boolean 나누기(int Tamañu) {
         int Posición = 0, 끝 = 0; 토큰수 = 0;
@@ -15,14 +15,14 @@ public final class 명령해석기 {
             if (토큰수 == 16) { 단말.Escritura("Comandu 해석: 인수가 너무 많습니다\n"); return false; }
             시작점[토큰수] = 끝; int 인용 = 0;
             while (Posición < Tamañu) {
-                int 값 = Llinia[Posición++];
-                if (인용 == 0 && (값 == 32 || 값 == 9)) break;
-                if (값 == 인용) { 인용 = 0; continue; }
-                if (인용 == 0 && (값 == 39 || 값 == 34)) { 인용 = 값; continue; }
-                토큰[끝++] = 값;
+                int Valor = Llinia[Posición++];
+                if (인용 == 0 && (Valor == 32 || Valor == 9)) break;
+                if (Valor == 인용) { 인용 = 0; continue; }
+                if (인용 == 0 && (Valor == 39 || Valor == 34)) { 인용 = Valor; continue; }
+                토큰[끝++] = Valor;
             }
             if (인용 != 0) { 단말.Escritura("Comandu 해석: 따옴표가 닫히지 않았습니다\n"); return false; }
-            길이[토큰수] = 끝 - 시작점[토큰수]; 토큰수++;
+            llonxitú[토큰수] = 끝 - 시작점[토큰수]; 토큰수++;
         }
         return true;
     }
@@ -34,41 +34,41 @@ public final class 명령해석기 {
             if (문자값>=0xd800 && 문자값<=0xdbff && 순번+1<말.length()) 문자값=0x10000+((문자값-0xd800)<<10)+말.charAt(++순번)-0xdc00;
             int 바이트수=문자값<128?1:문자값<2048?2:문자값<65536?3:4;
             for (int 차례=바이트수-1; 차례>=0; 차례--) {
-                int 값=바이트수==1?문자값:차례==바이트수-1?(바이트수==2?0xc0:바이트수==3?0xe0:0xf0)|(문자값>>(6*차례)):0x80|((문자값>>(6*차례))&63);
-                if (자리>=길이[번호] || 토큰[시작점[번호]+자리++]!=값) return false;
+                int Valor=바이트수==1?문자값:차례==바이트수-1?(바이트수==2?0xc0:바이트수==3?0xe0:0xf0)|(문자값>>(6*차례)):0x80|((문자값>>(6*차례))&63);
+                if (자리>=llonxitú[번호] || 토큰[시작점[번호]+자리++]!=Valor) return false;
             }
         }
-        return 자리==길이[번호];
+        return 자리==llonxitú[번호];
     }
     static int Camín(int 번호) {
         if (번호 >= 토큰수) return -22;
-        int 결과 = 기억파일.경로시작(길이[번호]); if (결과 < 0) return 결과;
-        for (int 반복자리 = 0; 반복자리 < 길이[번호]; 반복자리++) {
-            결과 = 기억파일.경로바이트(반복자리, 토큰[시작점[번호] + 반복자리]); if (결과 < 0) return 결과;
+        int resultáu = 기억파일.경로시작(llonxitú[번호]); if (resultáu < 0) return resultáu;
+        for (int 반복자리 = 0; 반복자리 < llonxitú[번호]; 반복자리++) {
+            resultáu = 기억파일.경로바이트(반복자리, 토큰[시작점[번호] + 반복자리]); if (resultáu < 0) return resultáu;
         }
         return 0;
     }
-    static void Fallu(int 번호) { 결과 = 1; 단말.Escritura("Fallu "); 단말.수(번호); 단말.문자(10); }
-    static void 보기() {
+    static void Fallu(int 번호) { resultáu = 1; 단말.Escritura("Fallu "); 단말.수(번호); 단말.문자(10); }
+    static void Ver() {
         if (토큰수 != 2) { 단말.Escritura("사용법: cat Ficheru\n"); return; }
-        int 결과 = Camín(1); if (결과 < 0) { Fallu(결과); return; }
+        int resultáu = Camín(1); if (resultáu < 0) { Fallu(resultáu); return; }
         int Ficheru = 기억파일.Abrir(0); if (Ficheru < 0) { Fallu(Ficheru); return; }
-        while (true) { int 값 = 기억파일.Llectura(Ficheru); if (값 == 256) break; if (값 < 0) { Fallu(값); break; } 원바이트(값); }
+        while (true) { int Valor = 기억파일.Llectura(Ficheru); if (Valor == 256) break; if (Valor < 0) { Fallu(Valor); break; } 원바이트(Valor); }
         기억파일.Zarrar(Ficheru); 단말.문자(10);
     }
-    static void 편집() {
+    static void Editar() {
         if (토큰수 != 2) { 단말.Escritura("사용법: edit Ficheru\n"); return; }
-        int 결과 = Camín(1); if (결과 < 0) { Fallu(결과); return; }
-        편집이름길이 = 길이[1];
+        int resultáu = Camín(1); if (resultáu < 0) { Fallu(resultáu); return; }
+        편집이름길이 = llonxitú[1];
         for (int 반복자리 = 0; 반복자리 < 편집이름길이; 반복자리++) 편집이름[반복자리] = 토큰[시작점[1] + 반복자리];
-        단말.Escritura("EDIT: Ficheru 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
+        단말.Escritura("EDIT: Ficheru 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(máximu 16384바이트)\n");
         int Tamañu = 0;
         while (true) {
-            단말.Escritura("edit> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Escritura("EDIT CANCELLED\n"); return; }
-            if (입력 == 1 && Llinia[0] == '.') break;
-            if (입력 + 1 > 편집내용.length - Tamañu) { 단말.Escritura("EDIT CANCELLED: file too large\n"); return; }
-            for (int 반복자리 = 0; 반복자리 < 입력; 반복자리++) 편집내용[Tamañu++] = Llinia[반복자리];
+            단말.Escritura("edit> "); int Entrada = 줄읽기();
+            if (Entrada < 0) { 단말.Escritura("EDIT CANCELLED\n"); return; }
+            if (Entrada == 1 && Llinia[0] == '.') break;
+            if (Entrada + 1 > 편집내용.length - Tamañu) { 단말.Escritura("EDIT CANCELLED: file too large\n"); return; }
+            for (int 반복자리 = 0; 반복자리 < Entrada; 반복자리++) 편집내용[Tamañu++] = Llinia[반복자리];
             편집내용[Tamañu++] = 10;
         }
         기억파일.경로시작(편집이름길이);
@@ -77,41 +77,41 @@ public final class 명령해석기 {
         for (int 반복자리 = 0; 반복자리 < Tamañu; 반복자리++) 기억파일.Escritura(Ficheru, 편집내용[반복자리]);
         기억파일.Zarrar(Ficheru); 단말.Escritura("SAVED "); 단말.수(Tamañu); 단말.Escritura("바이트(주기억 Ficheru)\n");
     }
-    static int 십육(int 값) {
-        if (값 >= '0' && 값 <= '9') return 값 - '0';
-        if (값 >= 'a' && 값 <= 'f') return 값 - 'a' + 10;
-        if (값 >= 'A' && 값 <= 'F') return 값 - 'A' + 10;
+    static int 십육(int Valor) {
+        if (Valor >= '0' && Valor <= '9') return Valor - '0';
+        if (Valor >= 'a' && Valor <= 'f') return Valor - 'a' + 10;
+        if (Valor >= 'A' && Valor <= 'F') return Valor - 'A' + 10;
         return -1;
     }
     static void 이진입출력(boolean 넣기) {
         if (토큰수 != 2) { 단말.Escritura("사용법: load Ficheru | hex Ficheru\n"); return; }
-        int 결과 = Camín(1); if (결과 < 0) { Fallu(결과); return; }
+        int resultáu = Camín(1); if (resultáu < 0) { Fallu(resultáu); return; }
         if (!넣기) {
             int Ficheru = 기억파일.Abrir(0); if (Ficheru < 0) { Fallu(Ficheru); return; }
             단말.Escritura("HEX BEGIN "); 단말.수(기억파일.Tamañu(Ficheru)); 단말.문자(10);
             int 항목수 = 0;
             while (true) {
-                int 값 = 기억파일.Llectura(Ficheru); if (값 < 0 || 값 == 256) break;
-                단말.문자("0123456789abcdef".charAt(값 >> 4)); 단말.문자("0123456789abcdef".charAt(값 & 15));
+                int Valor = 기억파일.Llectura(Ficheru); if (Valor < 0 || Valor == 256) break;
+                단말.문자("0123456789abcdef".charAt(Valor >> 4)); 단말.문자("0123456789abcdef".charAt(Valor & 15));
                 if (++항목수 % 32 == 0) 단말.문자(10);
             }
             if (항목수 % 32 != 0) 단말.문자(10);
             기억파일.Zarrar(Ficheru); 단말.Escritura("HEX END\n"); return;
         }
-        편집이름길이 = 길이[1];
+        편집이름길이 = llonxitú[1];
         for (int 반복자리 = 0; 반복자리 < 편집이름길이; 반복자리++) 편집이름[반복자리] = 토큰[시작점[1] + 반복자리];
         단말.Escritura("LOAD: 두 자리씩 십육진수를 입력하세요. .은 보존, Ctrl-C는 취소합니다\n");
         int Tamañu = 0;
         while (true) {
-            단말.Escritura("hex> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Escritura("LOAD CANCELLED\n"); return; }
-            if (입력 == 1 && Llinia[0] == '.') break;
+            단말.Escritura("hex> "); int Entrada = 줄읽기();
+            if (Entrada < 0) { 단말.Escritura("LOAD CANCELLED\n"); return; }
+            if (Entrada == 1 && Llinia[0] == '.') break;
             int 앞 = -1;
-            for (int 반복자리 = 0; 반복자리 < 입력; 반복자리++) {
+            for (int 반복자리 = 0; 반복자리 < Entrada; 반복자리++) {
                 if (Llinia[반복자리] == 32 || Llinia[반복자리] == 9) continue;
-                int 값 = 십육(Llinia[반복자리]);
-                if (값 < 0 || Tamañu >= 편집내용.length) { 단말.Escritura("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
-                if (앞 < 0) 앞 = 값; else { 편집내용[Tamañu++] = 앞 * 16 + 값; 앞 = -1; }
+                int Valor = 십육(Llinia[반복자리]);
+                if (Valor < 0 || Tamañu >= 편집내용.length) { 단말.Escritura("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
+                if (앞 < 0) 앞 = Valor; else { 편집내용[Tamañu++] = 앞 * 16 + Valor; 앞 = -1; }
             }
             if (앞 >= 0) { 단말.Escritura("LOAD CANCELLED: 한 바이트를 이루는 두 자리가 필요합니다\n"); return; }
         }
@@ -121,15 +121,15 @@ public final class 명령해석기 {
         for (int 반복자리 = 0; 반복자리 < Tamañu; 반복자리++) 기억파일.Escritura(Ficheru, 편집내용[반복자리]);
         기억파일.Zarrar(Ficheru); 단말.Escritura("LOADED "); 단말.수(Tamañu); 단말.Escritura("바이트(주기억 Ficheru)\n");
     }
-    static int 도구(int 번호) {
+    static int Ferramientes(int 번호) {
         return 도구시작(번호, 1);
     }
     static int 도구시작(int 번호, int Executar_2) {
         if (토큰수 - Executar_2 > 8) return -22;
         보드.인수준비(토큰수 - Executar_2);
         for (int 첫값 = Executar_2; 첫값 < 토큰수; 첫값++) {
-            if (길이[첫값] > 255) return -36;
-            for (int 반복자리 = 0; 반복자리 < 길이[첫값]; 반복자리++) 보드.인수바이트(첫값 - Executar_2, 반복자리, 토큰[시작점[첫값] + 반복자리]);
+            if (llonxitú[첫값] > 255) return -36;
+            for (int 반복자리 = 0; 반복자리 < llonxitú[첫값]; 반복자리++) 보드.인수바이트(첫값 - Executar_2, 반복자리, 토큰[시작점[첫값] + 반복자리]);
         }
         return 번호 == -2 ? 보드.리눅스파일실행() : 번호 < 0 ? 보드.사용자파일실행() : 보드.사용자실행(번호);
     }
@@ -145,8 +145,8 @@ public final class 명령해석기 {
             else { 보드.인수바이트(0, 자리++, 0xe0 | (글자 >> 12)); 보드.인수바이트(0, 자리++, 0x80 | ((글자 >> 6) & 63)); 보드.인수바이트(0, 자리++, 0x80 | (글자 & 63)); }
         }
         for (int 순번 = 1; 순번 < 토큰수; 순번++) {
-            if (길이[순번] > 255) return -36;
-            for (int 글자 = 0; 글자 < 길이[순번]; 글자++) 보드.인수바이트(순번, 글자, 토큰[시작점[순번] + 글자]);
+            if (llonxitú[순번] > 255) return -36;
+            for (int 글자 = 0; 글자 < llonxitú[순번]; 글자++) 보드.인수바이트(순번, 글자, 토큰[시작점[순번] + 글자]);
         }
         return 보드.사용자실행(12);
     }
@@ -164,15 +164,15 @@ public final class 명령해석기 {
         for (int 반복자리 = 0; 반복자리 < Argumentu.length(); 반복자리++) 보드.인수바이트(0, 반복자리, Argumentu.charAt(반복자리));
         return 보드.사용자실행(번호);
     }
-    static void 글바이트(int Ficheru, int 값) { 기억파일.Escritura(Ficheru, 값); }
-    static void 정적파일(String Nome, String 내용) {
+    static void 글바이트(int Ficheru, int Valor) { 기억파일.Escritura(Ficheru, Valor); }
+    static void 정적파일(String Nome, String Conteníu) {
         // 꾸러미 파일명은 ASCII. Ficheru 내용은 UTF-8로 저장한다.
         기억파일.경로시작(Nome.length());
         for (int 반복자리 = 0; 반복자리 < Nome.length(); 반복자리++) 기억파일.경로바이트(반복자리, Nome.charAt(반복자리));
         int Ficheru = 기억파일.Abrir(193); if (Ficheru < 0) return;
-        for (int 반복자리 = 0; 반복자리 < 내용.length(); 반복자리++) {
-            int 문자값 = 내용.charAt(반복자리);
-            if (문자값 >= 0xd800 && 문자값 <= 0xdbff && 반복자리 + 1 < 내용.length()) 문자값 = 0x10000 + ((문자값 - 0xd800) << 10) + 내용.charAt(++반복자리) - 0xdc00;
+        for (int 반복자리 = 0; 반복자리 < Conteníu.length(); 반복자리++) {
+            int 문자값 = Conteníu.charAt(반복자리);
+            if (문자값 >= 0xd800 && 문자값 <= 0xdbff && 반복자리 + 1 < Conteníu.length()) 문자값 = 0x10000 + ((문자값 - 0xd800) << 10) + Conteníu.charAt(++반복자리) - 0xdc00;
             if (문자값 < 128) 글바이트(Ficheru, 문자값);
             else {
                 int 수 = 문자값 < 2048 ? 2 : 문자값 < 65536 ? 3 : 4;
@@ -216,16 +216,16 @@ public final class 명령해석기 {
         }
         return 기억파일.Zarrar(Ficheru);
     }
-    static void 도움말() {
-        체계도구.도움말();
-        단말.Escritura("sshd / 보안셸 start|stop|status: SSH :22 (user, 장치별 암호)\n");
-        단말.Escritura("vncd / 원격화면 start|stop|status: VNC :5900 (장치별 암호)\n");
+    static void Ayuda() {
+        체계도구.Ayuda();
+        단말.Escritura("sshd / 보안셸 start|stop|status: SSH :22 (user, 장치별 Contraseña)\n");
+        단말.Escritura("vncd / 원격화면 start|stop|status: VNC :5900 (장치별 Contraseña)\n");
         단말.Escritura("SSH는 기존 콘솔 공유. RDP 서버는 아직 지원하지 않습니다.\n");
         단말.Escritura("help info pwd cd ls mkdir rmdir touch cp mv rm cat edit vi echo clear\n");
         단말.Escritura("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.Escritura("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.Escritura("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.Escritura("모서리 + 왼쪽 버튼 끌기: 터미널 Tamañu 변경; terminal size: 열/행\n");
+        단말.Escritura("모서리 + izquierdu 버튼 끌기: 터미널 Tamañu 변경; terminal size: Columna/Filera\n");
         단말.Escritura("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.Escritura("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.Escritura("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -236,7 +236,7 @@ public final class 명령해석기 {
         단말.Escritura("cc FILE.c -o FILE.elf | ftpd start|stop|status (TCP/SLIP)\n");
         단말.Escritura("python FILE.py | python -c 'CODE' (MicroPython)\n");
         단말.Escritura("pip install NAME[==VERSION] | pip list | pip uninstall NAME\n");
-        단말.Escritura("pip: MicroPython 소스 설치; 호스트 --network --pip 필요; /lib는 RAM\n");
+        단말.Escritura("pip: MicroPython 소스 Instalar; agospiu --network --pip 필요; /lib는 RAM\n");
         단말.Escritura("gui | run cpp | net test | tasks | selftest | samples\n");
         단말.Escritura("C: guest TinyCC; C++: host SDK. RAM files disappear on reboot.\n");
         단말.Escritura("/example/java /example/c /example/python: examples ready at boot\n");
@@ -252,13 +252,13 @@ public final class 명령해석기 {
         if (토큰수 == 0) return;
         if (체계도구.실행()) return;
         if (같음(0,"sshd") || 같음(0,"보안셸") || 같음(0,"vncd") || 같음(0,"원격화면")) {
-            int 종류=같음(0,"vncd")||같음(0,"원격화면")?1:0;
+            int clas=같음(0,"vncd")||같음(0,"원격화면")?1:0;
             int Aición=같음(1,"start")||같음(1,"Executar_2")?1:같음(1,"stop")||같음(1,"Parar")?0:2;
-            int 상태=보드.원격제어(종류,Aición);
-            if(상태<0)Fallu(상태);else 단말.Escritura(보드.원격제어(종류,2)>0?"RUNNING\n":"STOPPED\n");return;
+            int 상태=보드.원격제어(clas,Aición);
+            if(상태<0)Fallu(상태);else 단말.Escritura(보드.원격제어(clas,2)>0?"RUNNING\n":"STOPPED\n");return;
         }
-        if (같음(0, "help") || 같음(0, "h")) { if (같음(1, "ko") || 같음(1, "input")) 한글도움말(); else 도움말(); }
-        else if (같음(0, "info") || 같음(0, "i")) 핵심.정보();
+        if (같음(0, "help") || 같음(0, "h")) { if (같음(1, "ko") || 같음(1, "input")) 한글도움말(); else Ayuda(); }
+        else if (같음(0, "info") || 같음(0, "i")) 핵심.información();
         else if (같음(0, "pwd")) { 기억파일.현재쓰기(); 단말.문자(10); }
         else if (같음(0, "cd")) {
             int 처리값;
@@ -271,8 +271,8 @@ public final class 명령해석기 {
             if (처리값 >= 0) 처리값 = 기억파일.경로목록(); if (처리값 < 0) Fallu(처리값);
         }
         else if (같음(0, "mkdir") || 같음(0, "rmdir") || 같음(0, "touch")) 셸도구.파일일(같음(0, "mkdir") ? "mkdir" : 같음(0, "rmdir") ? "rmdir" : "touch");
-        else if (같음(0, "cp") || 같음(0, "mv")) 셸도구.복사(같음(0, "mv"));
-        else if (같음(0, "cat")) 셸도구.보기();
+        else if (같음(0, "cp") || 같음(0, "mv")) 셸도구.Copiar(같음(0, "mv"));
+        else if (같음(0, "cat")) 셸도구.Ver();
         else if (같음(0, "wc")) 셸도구.세기();
         else if (같음(0, "grep")) 셸도구.찾기();
         else if (같음(0, "head") || 같음(0, "tail")) 셸도구.머리(같음(0, "tail"));
@@ -280,36 +280,36 @@ public final class 명령해석기 {
         else if (같음(0, "env")) 셸문법.환경보기();
         else if (같음(0, "export") || 같음(0, "unset")) {
             if (토큰수 == 1) 셸문법.환경보기();
-            for (int 반복자리 = 1; 반복자리 < 토큰수; 반복자리++) { int 처리값 = 셸문법.환경설정(반복자리, 같음(0, "unset")); if (처리값 != 0) { 결과 = 처리값; 단말.Escritura("Comandu 해석: 변수 이름이 잘못되었거나 예약된 이름이거나 환경 공간이 가득 찼습니다\n"); } }
+            for (int 반복자리 = 1; 반복자리 < 토큰수; 반복자리++) { int 처리값 = 셸문법.환경설정(반복자리, 같음(0, "unset")); if (처리값 != 0) { resultáu = 처리값; 단말.Escritura("Comandu 해석: Variable 이름이 잘못되었거나 예약된 이름이거나 Entornu 공간이 가득 찼습니다\n"); } }
         }
         else if (같음(0, "sh") || 같음(0, "source")) 셸문법.파일실행();
-        else if (같음(0, "true")) 결과 = 0;
-        else if (같음(0, "false")) 결과 = 1;
+        else if (같음(0, "true")) resultáu = 0;
+        else if (같음(0, "false")) resultáu = 1;
         else if (같음(0, "history")) 줄편집.기록보기();
         else if (같음(0, "exit")) {
-            if (셸문법.깊이 > 0) { 결과 = 토큰수 == 1 ? 셸문법.상태 : 셸도구.숫자(1); if (결과 < 0 || 결과 > 255) 결과 = 2; 셸문법.스크립트끝 = true; }
+            if (셸문법.Fondura > 0) { resultáu = 토큰수 == 1 ? 셸문법.상태 : 셸도구.숫자(1); if (resultáu < 0 || resultáu > 255) resultáu = 2; 셸문법.스크립트끝 = true; }
             else if (보드.터미널(2) != 0) 터미널(true);
             else 단말.Escritura("Use Ctrl+A then X to stop QEMU.\n");
         }
-        else if (같음(0, "edit")) 편집();
+        else if (같음(0, "edit")) Editar();
         else if (같음(0, "load") || 같음(0, "hex")) 이진입출력(같음(0, "load"));
         else if (같음(0, "rm")) {
-            if (토큰수 < 2) { 결과 = 2; 단말.Escritura("사용법: rm Ficheru...\n"); }
+            if (토큰수 < 2) { resultáu = 2; 단말.Escritura("사용법: rm Ficheru...\n"); }
             for (int 반복자리 = 1; 반복자리 < 토큰수; 반복자리++) { int 처리값 = Camín(반복자리); if (처리값 == 0) 처리값 = 기억파일.지우기(); if (처리값 < 0) Fallu(처리값); }
         }
         else if (같음(0, "echo")) {
             int 시작자리 = 같음(1, "-n") ? 2 : 1;
-            for (int 첫값 = 시작자리; 첫값 < 토큰수; 첫값++) { if (첫값 > 시작자리) 단말.문자(32); for (int 반복자리 = 0; 반복자리 < 길이[첫값]; 반복자리++) 보드.직렬쓰기(토큰[시작점[첫값] + 반복자리]); }
+            for (int 첫값 = 시작자리; 첫값 < 토큰수; 첫값++) { if (첫값 > 시작자리) 단말.문자(32); for (int 반복자리 = 0; 반복자리 < llonxitú[첫값]; 반복자리++) 보드.직렬쓰기(토큰[시작점[첫값] + 반복자리]); }
             if (시작자리 == 1) 단말.문자(10);
         }
         else if (같음(0, "clear")) 단말.Escritura("\u001b[2J\u001b[H");
         else if (같음(0, "javac") || 같음(0, "java") || 같음(0, "python") || 같음(0, "pip")) {
-            int 처리값 = 같음(0, "pip") ? 파이썬꾸러미() : 도구(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
+            int 처리값 = 같음(0, "pip") ? 파이썬꾸러미() : Ferramientes(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); resultáu = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
             if (처리값 != -1005 && !셸문법.연결중) { 단말.Escritura("exit "); 단말.수(처리값); 단말.문자(10); }
         }
-        else if (같음(0, "vi")) { int 처리값 = 도구(13); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
-        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = 도구(15); 결과 = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.Escritura("exit "); 단말.수(처리값); 단말.문자(10); } }
-        else if (같음(0, "jaot")) { int 처리값 = 도구(16); 결과 = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.Escritura("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "vi")) { int 처리값 = Ferramientes(13); resultáu = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
+        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = Ferramientes(15); resultáu = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.Escritura("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "jaot")) { int 처리값 = Ferramientes(16); resultáu = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.Escritura("exit "); 단말.수(처리값); 단말.문자(10); } }
         else if (같음(0, "terminal")) {
             if (같음(1, "size")) { int Tamañu = 보드.터미널(13); 단말.Escritura("TERMINAL SIZE "); 단말.수(Tamañu & 65535); 단말.문자('x'); 단말.수(Tamañu >>> 16); 단말.문자(10); }
             else 터미널(false);
@@ -317,12 +317,12 @@ public final class 명령해석기 {
         else if (같음(0, "gui") || 같음(0, "v")) { 보드.터미널(9); 화면마당.실행(); }
         else if (같음(0, "c")) 핵심.씨시험();
         else if (같음(0, "tasks") || 같음(0, "t")) 핵심.작업시험();
-        else if (같음(0, "g")) 핵심.화면();
+        else if (같음(0, "g")) 핵심.Pantalla();
         else if (같음(0, "selftest") || 같음(0, "u")) 핵심.사용자시험();
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = 보드.사용자실행(0); if (처리값 == 0) 단말.Escritura("ELF DEMO PASS\n"); else Fallu(처리값);
         }
-        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? 도구시작(-2, 2) : 도구(-1); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !셸문법.연결중) { 단말.Escritura("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? 도구시작(-2, 2) : Ferramientes(-1); resultáu = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !셸문법.연결중) { 단말.Escritura("exit "); 단말.수(처리값); 단말.문자(10); } }
         else if (같음(0, "n") || (같음(0, "net") && 같음(1, "test"))) 핵심.통신시험();
         else if (같음(0, "ftpd")) {
             if (같음(1, "start")) { int 처리값 = 보드.파일전송서비스(1); if (처리값 < 0) Fallu(처리값); else { 단말.Escritura("FTP listening "); 체계도구.주소쓰기(보드.망상태(0,0)); 단말.Escritura(":21 (SLIP / anonymous / RAM)\n"); } }
@@ -331,31 +331,31 @@ public final class 명령해석기 {
         }
         else if (같음(0, "samples")) { 꾸러미.준비(); 단말.Escritura("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
-            int 언어 = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (토큰수 != 2 || 언어 < 0) 단말.Escritura("example java|c|python: Salida, Ficheru, 네트워크, 그래픽, Java Swing Ventana 예제\n");
-            else { int 처리값 = 예제꾸러미.설치(언어); if (처리값 < 0) { Fallu(처리값); if (처리값 == -28) 단말.Escritura("RAM full: remove unused files, then retry example\n"); } else 단말.Escritura("EXAMPLES READY /example (existing files kept)\n"); }
+            int Llingua = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
+            if (토큰수 != 2 || Llingua < 0) 단말.Escritura("example java|c|python: Salida, Ficheru, 네트워크, 그래픽, Java Swing Ventana exemplu\n");
+            else { int 처리값 = 예제꾸러미.Instalar(Llingua); if (처리값 < 0) { Fallu(처리값); if (처리값 == -28) 단말.Escritura("RAM full: remove unused files, then retry example\n"); } else 단말.Escritura("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {
             int 형식 = 실행형식();
             if (형식 == 1 || 형식 == 2) {
-                int 처리값 = 도구시작(형식 == 1 ? -1 : 14, 0); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
+                int 처리값 = 도구시작(형식 == 1 ? -1 : 14, 0); resultáu = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
                 if (처리값 != -1005 && !셸문법.연결중) { 단말.Escritura("exit "); 단말.수(처리값); 단말.문자(10); }
-            } else if (형식 == 0) { 결과 = 126; 단말.Escritura("실행할 수 없습니다: ELF 또는 JAR 머리부가 필요합니다\n"); }
-            else { 결과 = 127; 단말.Escritura("Unknown command. help: commands\n"); }
+            } else if (형식 == 0) { resultáu = 126; 단말.Escritura("실행할 수 없습니다: ELF 또는 JAR 머리부가 필요합니다\n"); }
+            else { resultáu = 127; 단말.Escritura("Unknown command. help: commands\n"); }
         }
     }
     public static void 실행() {
         꾸러미.준비();
-        for (int 언어 = 0; 언어 < 3; 언어++) { int 처리값 = 예제꾸러미.설치(언어); if (처리값 < 0) Fallu(처리값); }
-        도움말();
+        for (int Llingua = 0; Llingua < 3; Llingua++) { int 처리값 = 예제꾸러미.Instalar(Llingua); if (처리값 < 0) Fallu(처리값); }
+        Ayuda();
         while (true) {
             창세션.처리(); if (창세션.재개()) continue;
-            if (!창세션.이어읽기) 단말.Escritura("jkoros-native> "); 줄편집.명령줄 = true; 보드.원격대기(1); int Tamañu = 줄읽기(); 보드.원격대기(0); 줄편집.명령줄 = false;
+            if (!창세션.이어읽기) 단말.Escritura("jkoros-native> "); 줄편집.Llinia_de_Comandu = true; 보드.원격대기(1); int Tamañu = 줄읽기(); 보드.원격대기(0); 줄편집.Llinia_de_Comandu = false;
             if (Tamañu == -3) continue;
             if (Tamañu == -2) 단말.Escritura("Comandu 해석: 명령줄이 너무 깁니다\n");
             if (Tamañu >= 0) { 셸문법.스크립트끝 = false; 셸문법.실행(Llinia, 0, Tamañu, 0); } else 셸문법.상태 = 130;
             보드.원격명령끝(셸문법.상태);
-            줄편집.Tamañu = 줄편집.커서 = 줄편집.창시작 = 0;
+            줄편집.Tamañu = 줄편집.Cursor = 줄편집.창시작 = 0;
         }
     }
 }

@@ -15,7 +15,7 @@ kernel	입출력짧은수읽기	(I)I	rt_in16
 kernel	Valmistele_käyttäjä_ohjelma	()V	rt_user_setup
 kernel	käyttäjä_selvittää_Sisällys	()V	rt_user_clear
 kernel	suorittaa_käyttäjä_ohjelma	(II)I	rt_enter_user
-kernel	밀리초	()I	rt_millis
+kernel	millisekunti	()I	rt_millis
 kernel	사용자남은밀리초	()I	rt_user_remaining
 kernel	suoritettava_tiedosto_nippu	()I	rt_app_blob
 kernel	suoritettava_tiedosto_nippu_muuttaa_kokoa	()I	rt_app_blob_size

@@ -29,12 +29,12 @@ def Направи_корисник_простор(корен_пут, депо_�
         Изврши_команда([연결편집기, '-T', 원본자료 / 'Веза_изглед.ld', '-z', 'max-page-size=4096', '-o', 출력결과 / (Назив + '.elf'),
              출력결과 / 'start.o', 출력결과 / 'runtime.o', 출력결과 / (Назив + '.o'), градити_пут / 'libposix-kor-user.a'])
     자바라이브러리만들기(корен_пут, Изврши_команда)
-    # 기존 자체 Java 컴파일러/JVM을 별도의 EL0 ELF로 재사용한다.
+    # 기존 자체 Java Компајлер/JVM을 별도의 EL0 ELF로 재사용한다.
     with tempfile.TemporaryDirectory(prefix='java-tools-', dir=str(градити_пут)) as 작업경로:
         класа_пут = Path(작업경로)
         Изврши_команда(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', класа_пут, '-sourcepath', класа_пут, '-d', класа_пут] +
-            [подаци_позиција for подаци_позиција in sorted((депо_пут / 'os/корисник/자바').glob('*.java')) if подаци_позиција.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [подаци_позиција for подаци_позиција in sorted((депо_пут / 'os/корисник/Јава').glob('*.java')) if подаци_позиција.name != '자바가상기계.java'] + sorted((원본자료 / 'Јава').glob('*.java')))
         Изврши_команда(['sh', депо_пут / 'compiler/미리번역.sh', '--entry', 'алат_унос.Покрени',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(класа_пут.glob('*.class')))
     압축해제경로 = корен_пут / 'vendor/uzlib'

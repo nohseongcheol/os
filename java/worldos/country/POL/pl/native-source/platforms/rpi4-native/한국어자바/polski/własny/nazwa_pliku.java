@@ -10,7 +10,7 @@ public final class nazwa_pliku {
         FileInputStream Stream_WARTOŚĆ = new FileInputStream(Nazwa);
         try {
             byte[] 임시 = new byte[16384]; int identyfikator = 0, WARTOŚĆ;
-            while ((WARTOŚĆ = Stream_WARTOŚĆ.read()) != -1) { if (identyfikator == 임시.length) throw new We_Wy_wyjątek("nazwa_pliku Rozmiar 제한"); 임시[identyfikator++] = (byte)WARTOŚĆ; }
+            while ((WARTOŚĆ = Stream_WARTOŚĆ.read()) != -1) { if (identyfikator == 임시.length) throw new We_Wy_wyjątek("nazwa_pliku Rozmiar Ograniczenie"); 임시[identyfikator++] = (byte)WARTOŚĆ; }
             byte[] WYNIK = new byte[identyfikator]; System.arraycopy(임시, 0, WYNIK, 0, identyfikator); return WYNIK;
         } finally { Stream_WARTOŚĆ.close(); }
         } catch (java.io.IOException błąd) { throw KONWERTUJ_wyjątek.We_Wy(błąd); }

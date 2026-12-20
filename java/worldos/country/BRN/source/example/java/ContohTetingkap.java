@@ -4,7 +4,7 @@ import Melayu.Asli.label;
 import Melayu.Asli.medan_teks;
 import Melayu.Asli.Butang;
 import Melayu.Asli.acara_baris;
-import Melayu.Asli.출력;
+import Melayu.Asli.output;
 import Melayu.Asli.실행할일;
 import Melayu.Asli.동작받이;
 import Melayu.Asli.동작알림;
@@ -26,18 +26,18 @@ public class ContohTetingkap implements 실행할일, 동작받이 {
         인사창.tambah_unsur(인사말);
         인사창.tambah_unsur(new label("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.tayang_tetingkap();
-        출력.tulis_baris("GUI 예제 Sediakan: ContohTetingkap");
+        output.tulis_baris("GUI contoh Sediakan: ContohTetingkap");
     }
 
     public void 인사하기() {
         인사횟수++;
         인사말.tulis_SMS("Selamat datang, " + nama_medan.글읽기() + "님! (" + 인사횟수 + ")");
-        출력.tulis_baris("GUI 인사: " + 인사말.글읽기());
+        output.tulis_baris("GUI 인사: " + 인사말.글읽기());
     }
 
     public void Lakukan() { buka_tetingkap(); }
     public void 동작받기(동작알림 알림) {
-        출력.tulis_baris("Aksi 알림: " + 알림.perintah_SMS());
+        output.tulis_baris("Aksi 알림: " + 알림.perintah_SMS());
         인사하기();
     }
     public static void Jalan() {

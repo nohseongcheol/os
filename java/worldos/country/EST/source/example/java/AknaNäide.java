@@ -9,7 +9,7 @@ import Eesti.oma.실행할일;
 import Eesti.oma.동작받이;
 import Eesti.oma.Toiming_teatamine;
 
-/** oma 커널의 Swing aken: Eesti 입력 → nupp → 안내 Tekst värskendama. */
+/** oma 커널의 Swing aken: Eesti Sisend → nupp → 안내 Tekst värskendama. */
 public class AknaNäide implements 실행할일, 동작받이 {
     private aken 인사창;
     private tekstiväli nimetus_väli;
@@ -26,7 +26,7 @@ public class AknaNäide implements 실행할일, 동작받이 {
         인사창.Lisa_element(인사말);
         인사창.Lisa_element(new Silt("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.saade_aken();
-        Väljund.kirjutamine_liin("GUI 예제 Ettevalmistamine: AknaNäide");
+        Väljund.kirjutamine_liin("GUI Näited Ettevalmistamine: AknaNäide");
     }
 
     public void 인사하기() {

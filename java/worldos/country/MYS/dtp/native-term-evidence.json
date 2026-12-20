@@ -38,5 +38,231 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Katatapan",
+      "오류": "Nosilopan",
+      "이름": "Ngaran",
+      "크기": "Tipong",
+      "파일": "Fail",
+      "도구": "Kakamot",
+      "취소": "Kinsilo",
+      "파일명": "Ngaran_fail",
+      "둘": "duo",
+      "색": "warana",
+      "설명": "pongowowoyoon",
+      "암호": "Boros_palapus",
+      "언어": "boros",
+      "오른쪽": "wanan",
+      "왼쪽": "gibang",
+      "하나": "iso",
+      "규칙": "kooturan",
+      "나라": "pogun",
+      "넷째": "kaapat",
+      "다섯째": "kolimo",
+      "단어": "hogot",
+      "둘째": "koduo",
+      "셋째": "kotolu",
+      "첫째": "koiso",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_hogot",
+      "test_언어": "test_boros"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "규칙": [
+      "kooturan",
+      "wikt-native/Central Dusun"
+    ],
+    "나라": [
+      "pogun",
+      "wikt-native/Central Dusun"
+    ],
+    "넷째": [
+      "kaapat",
+      "number-tables/centraldusun.htm"
+    ],
+    "다섯째": [
+      "kolimo",
+      "number-tables/centraldusun.htm"
+    ],
+    "단어": [
+      "hogot",
+      "wikt-native/Central Dusun"
+    ],
+    "도구": [
+      "Kakamot",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "duo",
+      "wikt/two",
+      {
+        "entry_language": "Central Dusun",
+        "form": "*duha",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "koduo",
+      "number-tables/centraldusun.htm"
+    ],
+    "색": [
+      "warana",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "pongowowoyoon",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "kotolu",
+      "number-tables/centraldusun.htm"
+    ],
+    "암호": [
+      "Boros palapus",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "boros",
+      "wd/Q34770"
+    ],
+    "오른쪽": [
+      "wanan",
+      "wikt/right"
+    ],
+    "왼쪽": [
+      "gibang",
+      "wikt/left"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "koiso",
+      "number-tables/centraldusun.htm"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "iso",
+      "wikt/one",
+      {
+        "entry_language": "Central Dusun",
+        "form": "*isa",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Central Dusun/kooturan": {
+      "url": "https://en.wiktionary.org/wiki/kooturan#Central_Dusun",
+      "language": "dtp"
+    },
+    "wikt-native/Central Dusun/pogun": {
+      "url": "https://en.wiktionary.org/wiki/pogun#Central_Dusun",
+      "language": "dtp"
+    },
+    "number-tables/centraldusun.htm": {
+      "language": "Central Dusun",
+      "sha256": "20020949e3b8481f5fb248b75c0a25738d3ef1f92d017e91e66967cc67f7f2f9",
+      "url": "https://www.omniglot.com/language/numbers/centraldusun.htm"
+    },
+    "wikt-native/Central Dusun/hogot": {
+      "url": "https://en.wiktionary.org/wiki/hogot#Central_Dusun",
+      "language": "dtp"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_hogot",
+      "subject_role": "단어",
+      "attestation": [
+        "hogot",
+        "wikt-native/Central Dusun"
+      ],
+      "sources": {
+        "wikt-native/Central Dusun/hogot": {
+          "url": "https://en.wiktionary.org/wiki/hogot#Central_Dusun",
+          "language": "dtp"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_boros",
+      "subject_role": "언어",
+      "attestation": [
+        "boros",
+        "wd/Q34770"
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        }
+      }
+    }
   }
 }

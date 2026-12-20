@@ -2,18 +2,18 @@
 /** ARM64 imashini 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class 보드 {
     public static native int 표시화소읽기(int 가로, int 세로);
-    public static native void kwandika_kwerekana_pel(int 가로, int 세로, int 색);
+    public static native void kwandika_kwerekana_pel(int 가로, int 세로, int ibara);
     public static native int icengera(int 종류, int Igikorwa);
     public static native void kurangiza_kure_ibwiriza(int imimerere_agaciro);
     public static native void 원격대기(int imimerere_agaciro);
     public static native void 직렬쓰기(int agaciro);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int milisegonda();
     public static native int 시피유권한();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int 세로, int 색);
+    public static native void 화면점(int 가로, int 세로, int ibara);
     public static native void gusubika_CPU();
     public static native int kurema_umukoro(int umugerekashakiro);
     public static native int umukoro_imimerere(int umugerekashakiro);
@@ -24,7 +24,7 @@ public final class 보드 {
     public static native int 인수준비(int 개수);
     public static native int gukora_ukoresha_dosiye();
     public static native int 리눅스파일실행();
-    public static native int ingingo_bayiti(int umugerekashakiro, int 위치, int agaciro);
+    public static native int ingingo_bayiti(int umugerekashakiro, int umwanya, int agaciro);
     public static native int 터미널(int Igikorwa);
     public static native int icunga_ukoresha_porogaramu(int Igikorwa);
     public static native void 입출력전환(int Igikorwa);

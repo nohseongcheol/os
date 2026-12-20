@@ -1,9 +1,9 @@
-#include "../명명/စက်ချိတ်အမည်များ.h"
+#include "../အမည်ပေးခြင်း/စက်ချိတ်အမည်များ.h"
 #include "မျက်နှာပြင်အချက်အလက်.h"
 // EL0 စက်မောင်း စက် အလွှာတန်ဖိုး. ဖိုင် ဒေတာ/정책은 기존 AOT Java 커널에 위임한다.
 #include "သုံးစွဲသူ.h"
-#include "파일규약.h"
-#include "통신규약.h"
+#include "ဖိုင်ဒွိစုံကြားခံစံ.h"
+#include "ကွန်ရက်ဒွိစုံကြားခံစံ.h"
 #include "../ကွန်ရက်အလွှာစု/ကွန်ရက်အလွှာစု.h"
 extern int32_t 자바전문원격주소(int32_t), 자바흐름주소(int32_t);
 #define စက်အမြန်မှတ်ကွက်(ပထမတန်ဖိုး) (*(volatile uint32_t *)(uintptr_t)(ပထမတန်ဖိုး))
@@ -32,7 +32,7 @@ extern int မျက်နှာပြင်ခေါ်လုပ်(int,unsigne
 extern void မျက်နှာပြင်အစပြင်ဆင်(int),화면누름(int,unsigned);
 extern int 사용자재개(သုံးစွဲသူဘောင် *,void *);
 extern void 사용자실수보관(void *);
-extern int 사용자진입(uintptr_t အချက်အမှတ်တစ်ခု, uintptr_t ထပ်ဆင့်သိုလှောင်ရာ, uintptr_t 전달값);
+extern int အသုံးပြုသူအဆင့်ဝင်ပေါက်(uintptr_t အချက်အမှတ်တစ်ခု, uintptr_t ထပ်ဆင့်သိုလှောင်ရာ, uintptr_t 전달값);
 extern void သုံးစွဲသူပြန်ပေး(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t အမြစ်လိပ်စာ[512] __attribute__((aligned(4096)));
@@ -101,9 +101,9 @@ static void အချိန်လွန်ရပ်(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void အချိန်လွန်စတင်(void) {
-    uint64_t 간격 = 진동수 * 2, ဖွင့်သုံး = 1;
-    마감시각 = နာရီတန်ဖိုး() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(ဖွင့်သုံး) : "memory");
+    uint64_t နေရာလပ် = 진동수 * 2, ဖွင့်သုံး = 1;
+    마감시각 = နာရီတန်ဖိုး() + နေရာလပ်;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(နေရာလပ်), "r"(ဖွင့်သုံး) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned ဒေတာအတုံး = 0; ဒေတာအတုံး < 4; ဒေတာအတုံး++) {
@@ -444,9 +444,9 @@ static intptr_t ကိုယ်ပိုင်စနစ်ခေါ်(သုံ
     default: return -38; // 미지원 기능을 성공으로 가장하지 않음
     }
 }
-#include "리눅스호환.inc"
+#include "Linuxနှင့်လိုက်ဖက်မှု.inc"
 static intptr_t စနစ်ခေါ်ဆိုမှု(သုံးစွဲသူဘောင် *ဖိုင်အချက်) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(ဖိုင်အချက်) : ကိုယ်ပိုင်စနစ်ခေါ်(ဖိုင်အချက်);
 }
 static void ပြန်ပေးအူတိုင်(သုံးစွဲသူဘောင် *ဖိုင်အချက်, int ရလဒ်) {
@@ -555,7 +555,7 @@ static int ပရိုဂရမ်စက်မောင်း(const unsigned ch
     ပုံတင်မှတ်ဉာဏ်အဆုံး = သုံးစွဲသူစက်ပုံရိပ်အဆုံး;
     အလုပ်လုပ်နေ = 1; အချိန်လွန်စတင်();
     သုံးစွဲသူလုပ်ဆောင်မှုအချိန်[ပိုင်ရှင်အရာဝတ္ထု]=보드밀리초();
-    int ရလဒ် = 사용자진입(စက်ဖိုင်ခေါင်းစီး.အချက်အမှတ်တစ်ခု, အစဦးထပ်ဆင့်အစု, 전달값);
+    int ရလဒ် = အသုံးပြုသူအဆင့်ဝင်ပေါက်(စက်ဖိုင်ခေါင်းစီး.အချက်အမှတ်တစ်ခု, အစဦးထပ်ဆင့်အစု, 전달값);
     return ပရိုဂရမ်ပြီးဆုံး(ရလဒ်);
 }
 uintptr_t ဆားကစ်ပြားသုံးစွဲသူစက်မောင်း(uintptr_t ရှာကြည့်အညွှန်းကိန်း) {
@@ -581,3 +581,14 @@ uintptr_t ဆားကစ်ပြားသုံးစွဲသူမှန်�
         if (သုံးစွဲသူမှန်ကန်ကြောင်းစစ်ELF(잘못된실행항목들[အစဉ်အမှတ်].ဒေတာ, 잘못된실행항목들[အစဉ်အမှတ်].အရွယ်) != သုံးစွဲသူစက်ဖိုင်အမှား) return အစဉ်အမှတ် + 1;
     return 0;
 }
+
+extern __typeof__(ဆားကစ်ပြားသုံးစွဲသူစက်မောင်း) board_user_run __attribute__((alias("ဆားကစ်ပြားသုံးစွဲသူစက်မောင်း")));
+extern __typeof__(ဆားကစ်ပြားသုံးစွဲသူထိန်းချုပ်) board_user_control __attribute__((alias("ဆားကစ်ပြားသုံးစွဲသူထိန်းချုပ်")));
+extern __typeof__(ဆားကစ်ပြားသုံးစွဲသူဖိုင်) board_user_file __attribute__((alias("ဆားကစ်ပြားသုံးစွဲသူဖိုင်")));
+extern __typeof__(ဆားကစ်ပြားသုံးစွဲသူမှန်ကန်ကြောင်းစစ်) board_user_validate __attribute__((alias("ဆားကစ်ပြားသုံးစွဲသူမှန်ကန်ကြောင်းစစ်")));
+extern __typeof__(သုံးစွဲသူခြွင်းချက်) user_exception __attribute__((alias("သုံးစွဲသူခြွင်းချက်")));
+extern __typeof__(သုံးစွဲသူမှန်ကန်ကြောင်းစစ်ELF) user_validate_elf __attribute__((alias("သုံးစွဲသူမှန်ကန်ကြောင်းစစ်ELF")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

@@ -11,3 +11,5 @@ int démarrerUtilisateur(int valeurTransféré) {
 }
 void *memset(void *positionDonnées, int valeur, size_t nombreÉlémentsEntréeÉlément) { unsigned char *donnéesDestination = positionDonnées; while (nombreÉlémentsEntréeÉlément--) *donnéesDestination++ = valeur; return positionDonnées; }
 void *memcpy(void *donnéesDestination, const void *donnéesChaîne, size_t nombreÉlémentsEntréeÉlément) { unsigned char *valeurPremier = donnéesDestination; const unsigned char *valeurDeuxième = donnéesChaîne; while (nombreÉlémentsEntréeÉlément--) *valeurPremier++ = *valeurDeuxième++; return donnéesDestination; }
+
+extern __typeof__(démarrerUtilisateur) user_start __attribute__((alias("démarrerUtilisateur")));

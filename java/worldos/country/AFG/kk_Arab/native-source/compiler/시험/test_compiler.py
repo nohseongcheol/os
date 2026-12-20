@@ -12,15 +12,15 @@ class 네이티브시험(unittest.TestCase):
     def setUp(self):
         self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-compiler-test-')
         self.addCleanup(self.임시.cleanup)
-        self.폴더 = Path(self.임시.name)
+        self.فايل_قالتاسى = Path(self.임시.name)
 
     def 컴파일(self, 원문, 추가=None, 성공=True, 대상='linux', 내보냄=None):
         경로들 = []
-        for 이름, 내용 in dict({'시험': 원문}, **(추가 or {})).items():
-            경로 = self.폴더 / (이름 + '.java')
+        for ات, 내용 in dict({'시험': 원문}, **(추가 or {})).items():
+            경로 = self.فايل_قالتاسى / (ات + '.java')
             경로.write_text(내용, encoding='utf-8')
             경로들.append(str(경로))
-        명령 = [sys.executable, str(컴파일러), '--target', 대상, '--entry', '시험.시작', '-o', str(self.폴더 / 'native')]
+        명령 = [sys.executable, str(컴파일러), '--target', 대상, '--entry', '시험.시작', '-o', str(self.فايل_قالتاسى / 'native')]
         if 내보냄 is not None: 명령 += ['--export', 내보냄]
         결과 = subprocess.run(명령 + 경로들,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
@@ -28,19 +28,19 @@ class 네이티브시험(unittest.TestCase):
             self.assertEqual(결과.returncode, 0, 결과.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(결과.returncode, 0)
-            self.assertIn('컴파일 오류'.encode(), 결과.stderr)
+            self.assertIn('컴파일 قاتە'.encode(), 결과.stderr)
         return 결과
 
     def 실행결과(self):
-        return subprocess.run([str(self.폴더 / 'native')], timeout=5).returncode
+        return subprocess.run([str(self.فايل_قالتاسى / 'native')], timeout=5).returncode
 
     def 자바대조(self, 원문, 추가=None):
         self.컴파일(원문, 추가)
-        (self.폴더 / '호스트.java').write_text(
+        (self.فايل_قالتاسى / '호스트.java').write_text(
             'public class 호스트 { public static void main(String[] 인수) { System.exit(시험.시작()); } }', encoding='utf-8')
-        subprocess.run(['javac', '-encoding', 'UTF-8', '-d', str(self.폴더)] +
-                       [str(경로) for 경로 in self.폴더.glob('*.java')], check=True, timeout=30)
-        기대 = subprocess.run(['java', '-cp', str(self.폴더), '호스트'], timeout=5).returncode
+        subprocess.run(['javac', '-encoding', 'UTF-8', '-d', str(self.فايل_قالتاسى)] +
+                       [str(경로) for 경로 in self.فايل_قالتاسى.glob('*.java')], check=True, timeout=30)
+        기대 = subprocess.run(['java', '-cp', str(self.فايل_قالتاسى), '호스트'], timeout=5).returncode
         실제 = self.실행결과()
         self.assertGreaterEqual(실제, 0, '신호로 종료됨 (샌드박스의 32비트 syscall 제한 여부 확인)')
         self.assertEqual(실제, 기대)
@@ -77,7 +77,7 @@ class 네이티브시험(unittest.TestCase):
 
     def test_배열과참조(self):
         self.자바대조('''public class 시험 {
-            static int[] 만들기(int 크기) { return new int[크기]; }
+            static int[] 만들기(int مولشەرى) { return new int[مولشەرى]; }
             public static int 시작() {
                 int[] 가 = 만들기(8); int[] 나 = 가; int[] 빈것 = new int[0];
                 if (가 != 나 || 가 == null || 빈것.length != 0 || 가[7] != 0) return 99;
@@ -155,7 +155,7 @@ class 네이티브시험(unittest.TestCase):
             'static long 값; public static int 시작() { return 0; }',
             'public static int 시작() { Object 값 = new Object(); return 0; }',
             'public static int 시작() { System.out.println("hello"); return 0; }',
-            'public static int 시작() { try { return 1; } catch (Exception 오류) { return 2; } }',
+            'public static int 시작() { try { return 1; } catch (Exception قاتە) { return 2; } }',
             'public static synchronized int 시작() { return 0; }',
             'public static int 시작() { return new byte[3].length; }',
             'static native int 외부(); public static int 시작() { return 외부(); }',
@@ -166,26 +166,26 @@ class 네이티브시험(unittest.TestCase):
                 self.컴파일('public class 시험 { ' + 몸체 + ' }', 성공=False)
 
     def test_실패시기존출력보존(self):
-        출력 = self.폴더 / 'native'
+        출력 = self.فايل_قالتاسى / 'native'
         출력.write_bytes(b'original-output')
         self.컴파일('public class 시험 { public static int 시작() { return missing; } }', 성공=False)
         self.assertEqual(출력.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
         self.컴파일('public class 시험 { public static int 시작() { return 37; } }')
-        self.assertEqual((self.폴더 / 'native').read_bytes()[:5], b'\x7fELF\x01')
-        표 = subprocess.check_output(['readelf', '-l', str(self.폴더 / 'native')])
+        self.assertEqual((self.فايل_قالتاسى / 'native').read_bytes()[:5], b'\x7fELF\x01')
+        표 = subprocess.check_output(['readelf', '-l', str(self.فايل_قالتاسى / 'native')])
         self.assertNotIn(b'INTERP', 표)
         self.assertEqual(self.실행결과(), 37)
 
     def test_사용자ELF와ABI분리(self):
         self.컴파일('public class 시험 { public static int 시작() { return 사용자.실행권한(); } }',
                     {'사용자': 'public class 사용자 { public static native int 실행권한(); }'}, 대상='user')
-        자료 = (self.폴더 / 'native').read_bytes()
+        자료 = (self.فايل_قالتاسى / 'native').read_bytes()
         self.assertEqual(자료[:5], b'\x7fELF\x01')
         import struct
         self.assertGreaterEqual(struct.unpack_from('<I', 자료, 24)[0], 0x04000000)
-        self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.폴더 / 'native')]))
+        self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.فايل_قالتاسى / 'native')]))
         # 사용자 ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.컴파일('public class 시험 { public static int 시작() { return 장치.포트읽기(1); } }',
                     {'장치': 'public class 장치 { public static native int 포트읽기(int 값); }'}, 성공=False, 대상='user')
@@ -193,7 +193,7 @@ class 네이티브시험(unittest.TestCase):
     def test_내보내기검증(self):
         원문 = 'public class 시험 { public static int 시작() { return 0; } static int 호출(int 값) { return 값; } }'
         self.컴파일(원문, 대상='kernel', 내보냄='kernel_dispatch=시험.호출')
-        self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.폴더 / 'native')]))
+        self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.فايل_قالتاسى / 'native')]))
         self.컴파일(원문, 성공=False, 내보냄='bad;name=시험.호출')
         self.컴파일(원문, 성공=False, 내보냄='missing=시험.없음')
 

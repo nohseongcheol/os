@@ -11,7 +11,7 @@ public final class uqhagamshelo {
         } catch (java.io.IOException Impazamo) { throw 예외변환.i_I_O(Impazamo); }
         catch (RuntimeException Impazamo) { throw 예외변환.ukwenza_umyalelo(Impazamo); }
     }
-    public 입력흐름 입력() throws 입출력예외 {
+    public 입력흐름 Igalelo() throws 입출력예외 {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException Impazamo) { throw 예외변환.i_I_O(Impazamo); }
         catch (RuntimeException Impazamo) { throw 예외변환.ukwenza_umyalelo(Impazamo); }

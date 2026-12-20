@@ -24,7 +24,7 @@ def Төзү_Челтәр(тамыр_юл, 시언어번역기, Архив_чар
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        үтәргә_команда([Архив_чара, 'rcs', 새라이브러리] + күчерү_урыны_Файллар)
-        새라이브러리.replace(библиотека)
+        Яңа_китапханә=Path(임시경로)/'libnetwork.a'
+        үтәргә_команда([Архив_чара, 'rcs', Яңа_китапханә] + күчерү_урыны_Файллар)
+        Яңа_китапханә.replace(библиотека)
     return библиотека

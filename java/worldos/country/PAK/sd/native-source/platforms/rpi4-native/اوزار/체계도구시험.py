@@ -22,10 +22,10 @@ def هلائڻ():
     해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');인수=해석기.parse_args()
     기준=Path(__file__).resolve().parents[1];سيٽنگون={};نالو_جدول={}
     if 인수.edition:
-        나라=인수.edition.resolve();سيٽنگون=json.loads((나라/'native.json').read_text());نالو_جدول=سيٽنگون['identifiers'];기준=나라/سيٽنگون['source']/سيٽنگون['native']
+        ملڪ=인수.edition.resolve();سيٽنگون=json.loads((ملڪ/'native.json').read_text());نالو_جدول=سيٽنگون['identifiers'];기준=ملڪ/سيٽنگون['source']/سيٽنگون['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        مهمان=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(ملڪ/'native-edition.py'),'check'])
+        مهمان=ملڪ/'host/qemu'
         if مهمان.is_file():os.environ['QEMU_AARCH64']=str(مهمان)
     اوزار=기준/Path(سيٽنگون.get('runner','اوزار/تعميل_ڪرڻ_حڪم.py')).parent
     sys.path.insert(0,str(اوزار))
@@ -43,7 +43,7 @@ def هلائڻ():
                '10.0.2.2':ipSettings['GATEWAY'],'255.255.255.0':ipSettings['NETMASK']}
     def ipTestText(text):
         return re.sub(r'10\.0\.2\.(?:254|15|20|21|0|2)(?![0-9])|255\.255\.255\.0',lambda match:ipTestMap[match.group()],text)
-    출력=인수.output or 기준/'build/verification/system-tools';출력.mkdir(parents=True,exist_ok=True)
+    آئوٽ_پٽ=인수.output or 기준/'build/verification/system-tools';آئوٽ_پٽ.mkdir(parents=True,exist_ok=True)
     رپورٽ_قدر={'passed':False,'country':سيٽنگون.get('country','jkoros'),'linux_loaded':False,'kernel_sha256':hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest(),'checks':[]}
     لاگ_صف=bytearray();ترتيب_قدر_e9fa7815=[0]
     with tempfile.TemporaryDirectory(prefix='native-system-') as 임시:
@@ -137,7 +137,7 @@ def هلائڻ():
                 if عمل_قدر.poll() is None:os.killpg(عمل_قدر.pid,signal.SIGTERM)
                 try:عمل_قدر.wait(timeout=10)
                 except subprocess.TimeoutExpired:عمل_قدر.kill();عمل_قدر.wait()
-                چونڊ_ڪريو_شي.close();(출력/'serial.log').write_bytes(لاگ_صف);(출력/'report.json').write_text(json.dumps(رپورٽ_قدر,ensure_ascii=False,indent=2)+'\n')
+                چونڊ_ڪريو_شي.close();(آئوٽ_پٽ/'serial.log').write_bytes(لاگ_صف);(آئوٽ_پٽ/'report.json').write_text(json.dumps(رپورٽ_قدر,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({ڪليد_قدر:قدر for ڪليد_قدر,قدر in رپورٽ_قدر.items() if ڪليد_قدر!='network_trace'},ensure_ascii=False),flush=True)
 
 

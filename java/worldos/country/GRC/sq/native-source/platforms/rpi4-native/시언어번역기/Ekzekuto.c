@@ -6,7 +6,7 @@
 #include <stdint.h>
 extern const unsigned char *시언어출력(size_t *);
 extern const char *자바미리번역원문(const char *);
-typedef struct { unsigned char identifikues_VALUE[16];uint16_t TYPE_kategori,makinë_TYPE;uint32_t 판번호;uint64_t futje_p,program_Kreu_OFFSET,seksion_Kreu_OFFSET;uint32_t konfigurim_Shërbimi_i_transferimit_inteligjent_në_sfond;uint16_t Madhësi,program_Kreu_ndryshoj_përmasat,program_Kreu_COUNT,seksion_Kreu_ndryshoj_përmasat,seksion_Kreu_COUNT,seksion_emër_tabelë; } Kreu_VALUE;
+typedef struct { unsigned char identifikues_VALUE[16];uint16_t TYPE_kategori,makinë_TYPE;uint32_t Versioni;uint64_t futje_p,program_Kreu_OFFSET,seksion_Kreu_OFFSET;uint32_t konfigurim_Shërbimi_i_transferimit_inteligjent_në_sfond;uint16_t Madhësi,program_Kreu_ndryshoj_përmasat,program_Kreu_COUNT,seksion_Kreu_ndryshoj_përmasat,seksion_Kreu_COUNT,seksion_emër_tabelë; } Kreu_VALUE;
 typedef struct {uint32_t TYPE_kategori,konfigurim_Shërbimi_i_transferimit_inteligjent_në_sfond;uint64_t OFFSET_VALUE,email,물리주소,파일영역크기,기억영역크기,맞춤;} segment_VALUE;
 static unsigned char IMAGE[16384];
 static int publikoj_futje(const char *Emër){

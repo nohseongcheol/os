@@ -61,9 +61,9 @@ public final class Khenele {
         netefatsa(작업합[1] == 155 && 작업합[2] == 265, 23);
         단말.kwala("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int 세로, int 너비, int 높이, int 색) {
-        for (int 세로좌표 = 세로; 세로좌표 < 세로 + 높이; 세로좌표++)
-            for (int kgokagano_ya_x = 가로; kgokagano_ya_x < 가로 + 너비; kgokagano_ya_x++) 보드.화면점(kgokagano_ya_x, 세로좌표, 색);
+    static void 사각형(int 가로, int 세로, int Bophara, int Bogodimo, int mmala) {
+        for (int 세로좌표 = 세로; 세로좌표 < 세로 + Bogodimo; 세로좌표++)
+            for (int kgokagano_ya_x = 가로; kgokagano_ya_x < 가로 + Bophara; kgokagano_ya_x++) 보드.화면점(kgokagano_ya_x, 세로좌표, mmala);
     }
     static void 화면() {
         if (보드.화면준비() == 0) { 단말.kwala("FRAMEBUFFER unavailable\n"); return; }
@@ -77,8 +77,8 @@ public final class Khenele {
         단말.수(보드.화면높이()); 단말.kwala(" RGB32 (drawing only)\n");
     }
     static void 씨시험() {
-        int 결과 = 보드.씨플러스시험();
-        netefatsa(결과 == 0, 100 + 결과);
+        int botso = 보드.씨플러스시험();
+        netefatsa(botso == 0, 100 + botso);
         단말.kwala("C++ POSIX-KOR PASS direct Java RAM file API\n");
     }
     static void 사용자시험() {
@@ -91,17 +91,17 @@ public final class Khenele {
         int[] 예상 = new int[]{-1001, -1001, -1002, -1001, -1003, -1004, -1001, -1002};
         for (int tshupane = 0; tshupane < 예상.length; tshupane++) {
             단말.kwala("USER CHECK "); 단말.수(tshupane); 단말.문자(10);
-            int 결과 = 보드.dirisa_modirisi_Tiriso(tshupane + 1);
-            if (결과 != 예상[tshupane]) { 단말.kwala("USER RESULT "); 단말.수(결과); 단말.문자(10); }
-            netefatsa(결과 == 예상[tshupane], 210 + tshupane);
+            int botso = 보드.dirisa_modirisi_Tiriso(tshupane + 1);
+            if (botso != 예상[tshupane]) { 단말.kwala("USER RESULT "); 단말.수(botso); 단말.문자(10); }
+            netefatsa(botso == 예상[tshupane], 210 + tshupane);
         }
         netefatsa(보드.dirisa_modirisi_Tiriso(0) == 0, 220);
         단말.kwala("USER PROTECTION PASS kernel/text/MMIO/stack/NX/privilege/timer; kernel recovered\n");
     }
     static void 통신시험() {
-        int 결과 = 보드.dirisa_modirisi_Tiriso(9);
-        if (결과 != 0) { 단말.kwala("UDP RESULT "); 단말.수(결과); 단말.문자(10); }
-        netefatsa(결과 == 0, 230);
+        int botso = 보드.dirisa_modirisi_Tiriso(9);
+        if (botso != 0) { 단말.kwala("UDP RESULT "); 단말.수(botso); 단말.문자(10); }
+        netefatsa(botso == 0, 230);
     }
     static void msinfo32_exe() {
         단말.kwala("Own Java AOT kernel / AArch64 EL1 / Raspberry Pi 4\n");

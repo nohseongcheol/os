@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(Teksti):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', Teksti):
         raise argparse.ArgumentTypeError('rezolucion_VALUE format_VALUE: 1920x1080')
-    너비, 높이 = map(int, Teksti.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('Mbështetje_VALUE fragment: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    gjerësia, lartësia = map(int, Teksti.split('x'))
+    if not (640 <= gjerësia <= 1920 and 480 <= lartësia <= 1080):
+        raise argparse.ArgumentTypeError('Mbështetje_VALUE fragment: gjerësia 640~1920, lartësia 480~1080')
+    return gjerësia, lartësia
 
 
 def Komanda(rezolucion_VALUE=(640, 480)):
@@ -61,17 +61,17 @@ def Komanda(rezolucion_VALUE=(640, 480)):
     지원목록 = subprocess.check_output(Sfond_VALUE + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = 해상도읽기('{}x{}'.format(*rezolucion_VALUE))
+    gjerësia, lartësia = 해상도읽기('{}x{}'.format(*rezolucion_VALUE))
     return Sfond_VALUE + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
-                   '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
+                   '-global', 'bcm2835-fb.xres=' + str(gjerësia),
+                   '-global', 'bcm2835-fb.yres=' + str(lartësia), '-kernel',
                    str(Project_rrënjë / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
 
 def Ekzekuto():
     analizues = argparse.ArgumentParser(description='자체 Java Pi4 bërthamë_VALUE. 직렬 셸은 Ctrl+A X, --desktop은 Ctrl+C로 dal_program.')
     analizues.add_argument('--display', default='none', help='none 또는 gtk/sdl (pritës Mbështetje_VALUE 필요)')
-    analizues.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 화면 Madhësi. 예: 1920x1080; vlerë_e_parazgjedhur 640x480')
+    analizues.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 ekran Madhësi. 예: 1920x1080; vlerë_e_parazgjedhur 640x480')
     analizues.add_argument('--vnc', help='예: 127.0.0.1:2 → VNC 포트 5902. tast_VALUE 입력은 UART 터미널에서 합니다.')
     analizues.add_argument('--desktop', action='store_true', help='VNC 키보드/한글 입력을 UART로 연결하고 GUI 터미널을 엽니다.')
     analizues.add_argument('--port', type=int, default=5902, help='--desktop의 localhost VNC 포트')

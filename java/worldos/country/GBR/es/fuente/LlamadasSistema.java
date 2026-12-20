@@ -14,10 +14,10 @@ public final class LlamadasSistema {
     public static RandomAccessFile abrir(String ruta, String modo) throws IOException {
         return new RandomAccessFile(ruta, modo);
     }
-    public static int leer(RandomAccessFile archivo, byte[] datos) throws IOException {
+    public static int leerBytes(RandomAccessFile archivo, byte[] datos) throws IOException {
         return archivo.read(datos);
     }
-    public static void escribir(RandomAccessFile archivo, byte[] datos) throws IOException {
+    public static void escribirOctetos(RandomAccessFile archivo, byte[] datos) throws IOException {
         archivo.write(datos);
     }
     public static void posicionar(RandomAccessFile archivo, long posición) throws IOException {

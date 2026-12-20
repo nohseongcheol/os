@@ -94,3 +94,7 @@ int 꾸러미열기(const char *ፋይል_ምዝግብ_ስም) {
     int ልኬት=ዓይነታ_ውሂብ(논리크기,사용량,&진입점있음);if(ልኬት)return ልኬት;
     return 진입점있음?0:-8;
 }
+
+extern __typeof__(꾸러미열기) jar_open __attribute__((alias("꾸러미열기")));
+extern __typeof__(꾸러미읽기) jar_read __attribute__((alias("꾸러미읽기")));
+extern __typeof__(꾸러미진입클래스) jar_main __attribute__((alias("꾸러미진입클래스")));

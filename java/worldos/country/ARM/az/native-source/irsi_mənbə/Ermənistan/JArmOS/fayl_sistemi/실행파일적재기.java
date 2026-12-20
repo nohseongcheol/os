@@ -8,22 +8,22 @@ import java.util.List;
 /** ELF32 little-endian icra_etmək_əmr 파일의 머리부와 적재 구역을 검증한다. */
 public final class 실행파일적재기 {
     public static final class bölmə_VALUE_366e0bfa {
-        private final int 종류;
+        private final int tip;
         private final int bayraq_VALUE;
         private final int ünvan;
         private final int fayl_yerinə_qoymaq;
         private final int Böyüklük;
 
-        bölmə_VALUE_366e0bfa(int 종류, int bayraq_VALUE, int ünvan, int fayl_yerinə_qoymaq, int Böyüklük) {
-            this.종류 = 종류;
+        bölmə_VALUE_366e0bfa(int tip, int bayraq_VALUE, int ünvan, int fayl_yerinə_qoymaq, int Böyüklük) {
+            this.tip = tip;
             this.bayraq_VALUE = bayraq_VALUE;
             this.ünvan = ünvan;
             this.fayl_yerinə_qoymaq = fayl_yerinə_qoymaq;
             this.Böyüklük = Böyüklük;
         }
 
-        public int 종류() {
-            return 종류;
+        public int tip() {
+            return tip;
         }
 
         public int bayraq_VALUE() {
@@ -80,15 +80,15 @@ public final class 실행파일적재기 {
         List<bölmə_VALUE_366e0bfa> 구역들 = new ArrayList<bölmə_VALUE_366e0bfa>();
         for (int INDEX = 0; INDEX < bölmə_COUNT; INDEX++) {
             int yerinə_qoymaq = bölmə_cədvəl_yerinə_qoymaq + INDEX * bölmə_daxiletmə_ölçünü_dəyişmək;
-            int 종류 = parselləmək_tam_ədəd(verilənlər, yerinə_qoymaq + 4);
+            int tip = parselləmək_tam_ədəd(verilənlər, yerinə_qoymaq + 4);
             int bayraq_VALUE = parselləmək_tam_ədəd(verilənlər, yerinə_qoymaq + 8);
             int ünvan = parselləmək_tam_ədəd(verilənlər, yerinə_qoymaq + 12);
             int fayl_yerinə_qoymaq = parselləmək_tam_ədəd(verilənlər, yerinə_qoymaq + 16);
             int Böyüklük = parselləmək_tam_ədəd(verilənlər, yerinə_qoymaq + 20);
-            if (Böyüklük < 0 || (종류 != 8 && ((long) fayl_yerinə_qoymaq + Böyüklük > verilənlər.length || fayl_yerinə_qoymaq < 0))) {
+            if (Böyüklük < 0 || (tip != 8 && ((long) fayl_yerinə_qoymaq + Böyüklük > verilənlər.length || fayl_yerinə_qoymaq < 0))) {
                 throw new IllegalArgumentException("ELF bölmə_VALUE_366e0bfa verilənlər 범위가 올바르지 않습니다.");
             }
-            구역들.add(new bölmə_VALUE_366e0bfa(종류, bayraq_VALUE, ünvan, fayl_yerinə_qoymaq, Böyüklük));
+            구역들.add(new bölmə_VALUE_366e0bfa(tip, bayraq_VALUE, ünvan, fayl_yerinə_qoymaq, Böyüklük));
         }
         return new IMAGE(başlama_ünvanı, 구역들);
     }

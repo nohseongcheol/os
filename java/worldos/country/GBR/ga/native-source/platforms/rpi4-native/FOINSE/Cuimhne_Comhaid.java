@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** RAM Comhad 64개, 파일당 16384바이트, 서술자 16개. 모든 sonraí/정책은 Java에 있다.
  * 호출 도중 양보하지 않으므로 현재의 단일 코어 협력식 작업 사이에서 원자적이다.
- * 디스크 저장이나 POSIX 전체 구현을 뜻하지 않는다. 음수 반환은 ERREÁID 번호다.
+ * 디스크 저장이나 POSIX 전체 구현을 뜻하지 않는다. Diúltach 반환은 ERREÁID 번호다.
  */
 public final class Cuimhne_Comhaid {
     static final int comhad_COUNT = 64;
@@ -37,19 +37,19 @@ public final class Cuimhne_Comhaid {
         CONAIR[INDEX] = VALUE; return 0;
     }
     static int FIND_iontráil() {
-        for (int comhad_INDEX = 0; comhad_INDEX < comhad_COUNT; comhad_INDEX++) if (이름길이[comhad_INDEX] > 0 && 이름길이[comhad_INDEX] == 정규길이 && 접두(Ainm, comhad_INDEX * 64, 이름길이[comhad_INDEX], 정규, 정규길이)) return comhad_INDEX;
+        for (int comhad_INDEX = 0; comhad_INDEX < comhad_COUNT; comhad_INDEX++) if (이름길이[comhad_INDEX] > 0 && 이름길이[comhad_INDEX] == 정규길이 && réimír(Ainm, comhad_INDEX * 64, 이름길이[comhad_INDEX], 정규, 정규길이)) return comhad_INDEX;
         return -1;
     }
-    public static int Oscail(int 플래그) {
-        if (cosán_fad == 0 || (플래그 & ~0x6c3) != 0 || (플래그 & 3) == 3) return -22;
+    public static int Oscail(int Bratacha) {
+        if (cosán_fad == 0 || (Bratacha & ~0x6c3) != 0 || (Bratacha & 3) == 3) return -22;
         for (int lúb_INDEX = 0; lúb_INDEX < cosán_fad; lúb_INDEX++) if (CONAIR[lúb_INDEX] == 0) return -22;
-        if ((플래그 & 0x200) != 0 && (플래그 & 3) == 0) return -22;
+        if ((Bratacha & 0x200) != 0 && (Bratacha & 3) == 0) return -22;
         int tomhas = normalaigh_VALUE(); if (tomhas < 0) return tomhas;
         if (FIND_eolaire(정규길이) >= 0) return -21;
         tomhas = 부모확인(); if (tomhas < 0) return tomhas;
         int Comhad = FIND_iontráil();
-        if (Comhad >= 0 && (플래그 & 0xc0) == 0xc0) return -17;
-        if (Comhad < 0 && (플래그 & 0x40) == 0) return -2;
+        if (Comhad >= 0 && (Bratacha & 0xc0) == 0xc0) return -17;
+        if (Comhad < 0 && (Bratacha & 0x40) == 0) return -2;
         int 서술자 = -1;
         for (int lúb_INDEX = 0; lúb_INDEX < 16; lúb_INDEX++) if (사용[lúb_INDEX] == 0) { 서술자 = lúb_INDEX; break; }
         if (서술자 < 0) return -24;
@@ -60,8 +60,8 @@ public final class Cuimhne_Comhaid {
             for (int lúb_INDEX = 0; lúb_INDEX < 정규길이; lúb_INDEX++) Ainm[Comhad * 64 + lúb_INDEX] = 정규[lúb_INDEX];
             fad_VALUE[Comhad] = 0;
         }
-        if ((플래그 & 0x200) != 0) fad_VALUE[Comhad] = 0;
-        사용[서술자] = 1; sprioc[서술자] = Comhad; suíomh[서술자] = 0; modh_mód[서술자] = 플래그;
+        if ((Bratacha & 0x200) != 0) fad_VALUE[Comhad] = 0;
+        사용[서술자] = 1; sprioc[서술자] = Comhad; suíomh[서술자] = 0; modh_mód[서술자] = Bratacha;
         Leabhair_thagartha_COUNT[Comhad]++;
         return 서술자 + 3;
     }
@@ -86,11 +86,11 @@ public final class Cuimhne_Comhaid {
         if (fad_VALUE[Comhad] < suíomh[spás_iontráil]) fad_VALUE[Comhad] = suíomh[spás_iontráil];
         return 1;
     }
-    public static int lorg_suíomh(int 서술자, int 거리, int teilgean_fréamh) {
+    public static int lorg_suíomh(int 서술자, int achar, int teilgean_fréamh) {
         int spás_iontráil = fíoraigh(서술자);
         if (spás_iontráil < 0) return -9;
-        if (teilgean_fréamh < 0 || teilgean_fréamh > 2 || 거리 < -16384 || 거리 > 16384) return -22;
-        int 새위치 = 거리 + (teilgean_fréamh == 0 ? 0 : teilgean_fréamh == 1 ? suíomh[spás_iontráil] : fad_VALUE[sprioc[spás_iontráil]]);
+        if (teilgean_fréamh < 0 || teilgean_fréamh > 2 || achar < -16384 || achar > 16384) return -22;
+        int 새위치 = achar + (teilgean_fréamh == 0 ? 0 : teilgean_fréamh == 1 ? suíomh[spás_iontráil] : fad_VALUE[sprioc[spás_iontráil]]);
         if (새위치 < 0 || 새위치 > 16384) return -22;
         suíomh[spás_iontráil] = 새위치; return 새위치;
     }
@@ -133,7 +133,7 @@ public final class Cuimhne_Comhaid {
     public static int 공개파일크기(int INDEX) { return INDEX >= 0 && INDEX < comhad_COUNT ? fad_VALUE[INDEX] : -22; }
     static int[] 정규 = new int[64], 현재 = new int[64], eolaire_ainm = new int[16 * 64], eolaire_fad = new int[16];
     static int 정규길이, 현재길이;
-    static boolean 접두(int[] 이름들, int Rith_2, int cosán_VALUE, int[] 앞, int spásáil_línte_cosán) {
+    static boolean réimír(int[] 이름들, int Rith_2, int cosán_VALUE, int[] 앞, int spásáil_línte_cosán) {
         if (cosán_VALUE < spásáil_línte_cosán) return false;
         for (int lúb_INDEX = 0; lúb_INDEX < spásáil_línte_cosán; lúb_INDEX++) if (이름들[Rith_2 + lúb_INDEX] != 앞[lúb_INDEX]) return false;
         return true;
@@ -160,7 +160,7 @@ public final class Cuimhne_Comhaid {
     }
     static int FIND_eolaire(int iontráil_COUNT) {
         if (iontráil_COUNT == 0) return 0;
-        for (int lúb_INDEX = 1; lúb_INDEX < 16; lúb_INDEX++) if (eolaire_fad[lúb_INDEX] == iontráil_COUNT && 접두(eolaire_ainm, lúb_INDEX * 64, iontráil_COUNT, 정규, iontráil_COUNT)) return lúb_INDEX;
+        for (int lúb_INDEX = 1; lúb_INDEX < 16; lúb_INDEX++) if (eolaire_fad[lúb_INDEX] == iontráil_COUNT && réimír(eolaire_ainm, lúb_INDEX * 64, iontráil_COUNT, 정규, iontráil_COUNT)) return lúb_INDEX;
         return -1;
     }
     static int 부모확인() {
@@ -189,12 +189,12 @@ public final class Cuimhne_Comhaid {
     public static int bain_eolaire() {
         int 처리값 = normalaigh_VALUE(); if (처리값 < 0) return 처리값;
         int 폴더번호 = FIND_eolaire(정규길이); if (폴더번호 < 0) return -2; if (폴더번호 == 0) return -16;
-        if (현재길이 == 정규길이 && 접두(현재, 0, 현재길이, 정규, 정규길이)) return -16;
+        if (현재길이 == 정규길이 && réimír(현재, 0, 현재길이, 정규, 정규길이)) return -16;
         for (int lúb_INDEX = 0; lúb_INDEX < comhad_COUNT; lúb_INDEX++) {
-            if (이름길이[lúb_INDEX] > 정규길이 && 접두(Ainm, lúb_INDEX * 64, 이름길이[lúb_INDEX], 정규, 정규길이) && Ainm[lúb_INDEX * 64 + 정규길이] == '/') return -39;
+            if (이름길이[lúb_INDEX] > 정규길이 && réimír(Ainm, lúb_INDEX * 64, 이름길이[lúb_INDEX], 정규, 정규길이) && Ainm[lúb_INDEX * 64 + 정규길이] == '/') return -39;
         }
         for (int lúb_INDEX = 0; lúb_INDEX < 16; lúb_INDEX++) {
-            if (eolaire_fad[lúb_INDEX] > 정규길이 && 접두(eolaire_ainm, lúb_INDEX * 64, eolaire_fad[lúb_INDEX], 정규, 정규길이) && eolaire_ainm[lúb_INDEX * 64 + 정규길이] == '/') return -39;
+            if (eolaire_fad[lúb_INDEX] > 정규길이 && réimír(eolaire_ainm, lúb_INDEX * 64, eolaire_fad[lúb_INDEX], 정규, 정규길이) && eolaire_ainm[lúb_INDEX * 64 + 정규길이] == '/') return -39;
         }
         eolaire_fad[폴더번호] = 0; return 0;
     }
@@ -208,7 +208,7 @@ public final class Cuimhne_Comhaid {
         이름길이[원본번호] = 정규길이; for (int lúb_INDEX = 0; lúb_INDEX < 정규길이; lúb_INDEX++) Ainm[원본번호 * 64 + lúb_INDEX] = 정규[lúb_INDEX]; return 0;
     }
     static int iontráil_Start(int[] sonraí_ARRAY, int 시작점, int iontráil_COUNT) {
-        if (!접두(sonraí_ARRAY, 시작점, iontráil_COUNT, 정규, 정규길이)) return -1;
+        if (!réimír(sonraí_ARRAY, 시작점, iontráil_COUNT, 정규, 정규길이)) return -1;
         int Start_suíomh = 정규길이;
         if (Start_suíomh > 0) { if (iontráil_COUNT <= Start_suíomh || sonraí_ARRAY[시작점 + Start_suíomh] != '/') return -1; Start_suíomh++; }
         if (iontráil_COUNT <= Start_suíomh) return -1;

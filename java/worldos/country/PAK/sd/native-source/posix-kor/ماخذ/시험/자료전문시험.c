@@ -21,11 +21,11 @@ int main(int 인수개수, char **دليل_فهرست) {
     تصديق_ڪريو(ٻڌو_پتو(종단점, (struct sockaddr *)&مقامي_اسڪوپ, sizeof مقامي_اسڪوپ) == 0);
     تصديق_ڪريو(통신주소읽기(종단점, (struct sockaddr *)&مقامي_اسڪوپ, &لمبائي_قدر) == 0 && ntohs(مقامي_اسڪوپ.sin_port) >= 49152);
     تصديق_ڪريو(ٻڌو_پتو(종단점, (struct sockaddr *)&مقامي_اسڪوپ, sizeof مقامي_اسڪوپ) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    تصديق_ڪريو(bind(둘째, (struct sockaddr *)&مقامي_اسڪوپ, sizeof مقامي_اسڪوپ) == -1 && errno == EADDRINUSE);
-    تصديق_ڪريو(close(둘째) == 0);
-    둘째 = dup(종단점);
-    تصديق_ڪريو(close(종단점) == 0); 종단점 = 둘째;
+    int ٻيو = socket(AF_INET, SOCK_DGRAM, 0);
+    تصديق_ڪريو(bind(ٻيو, (struct sockaddr *)&مقامي_اسڪوپ, sizeof مقامي_اسڪوپ) == -1 && errno == EADDRINUSE);
+    تصديق_ڪريو(close(ٻيو) == 0);
+    ٻيو = dup(종단점);
+    تصديق_ڪريو(close(종단점) == 0); 종단점 = ٻيو;
     همعصر_قدر.sin_family = AF_INET; همعصر_قدر.sin_port = 망차례짧은수(접속번호);
     تصديق_ڪريو(망주소해석하기(AF_INET, "10.0.2.2", &همعصر_قدر.sin_addr) == 1);
     struct timeval 대기 = {0, 200000};

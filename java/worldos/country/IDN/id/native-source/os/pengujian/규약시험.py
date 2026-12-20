@@ -43,7 +43,7 @@ def Jalankan_perintah():
                 mesin.perintah('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 mesin.perintah('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 hasil[종류] = mesin.LOG_baris.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX berkas/공유 posisi/삭제 수명/surel amankan_VALUE/UDP/표준 입력/기존 Java', flush=True)
+                print('PASS:', 종류, 'POSIX berkas/공유 posisi/삭제 수명/surel amankan_VALUE/UDP/표준 Masukan/기존 Java', flush=True)
             finally:
                 mesin.Tutup()
         assert b'posix-udp' in RECEIVED_data and b'truncate' in RECEIVED_data and b'' in RECEIVED_data

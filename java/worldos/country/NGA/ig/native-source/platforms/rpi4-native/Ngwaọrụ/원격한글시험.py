@@ -116,10 +116,10 @@ def Bido():
             화상기다리기('remmina-resized.png',[
                 ((ogwè_isìokwū[0]+447,ogwè_isìokwū[1]+279),(39,49,64)),((가로,세로),(24,32,48))])
             if shutil.which('dpkg-query'):
-                판번호=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
+                Ùdị=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
             else:
-                판번호=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
-            nkwèputaonòdù_akụkọ.update(passed=True,display=환경['DISPLAY'],remmina_version=판번호,
+                Ùdị=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
+            nkwèputaonòdù_akụkọ.update(passed=True,display=환경['DISPLAY'],remmina_version=Ùdị,
                 checks=['actual Remmina VNC client, isolated X display and D-Bus',
                         'English ASCII keys -> F9 -> Korean composition -> English',
                         'Shift+Space toggles with compound vowels/final splitting',

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""real_dades raspi4b 부팅, UART 입력, 재실행, framebuffer 픽셀을 검사한다."""
+"""real_dades raspi4b 부팅, UART Entrada, 재실행, framebuffer 픽셀을 검사한다."""
 import hashlib
 import json
 from pathlib import Path
@@ -110,14 +110,14 @@ def Executa_2():
             shell('javac -version', ['subset compiler; not OpenJDK', 'exit 0'])
             shell('java -version', ['not OpenJDK', 'exit 0'])
             shell('javac Hello.java', ['Compiled: Hello.class', 'exit 0'])
-            shell('java Hello "한글 인수 😀"', ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 인수 😀', 'exit 0'])
+            shell('java Hello "한글 argument 😀"', ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 argument 😀', 'exit 0'])
             shell('python --version', ['MicroPython 1.24.1', 'exit 0'])
             shell('python hello.py', ['squares: [0, 1, 4, 9, 16, 25]', '한글 Fitxer', 'exit 0'])
             shell('cat python.txt', ['한글 Fitxer'])
             # The guest-produced .class must also pass the independent OpenJDK verifier.
             자바클래스 = 출력결과 / 'Hello.class'; 자바클래스.write_bytes(baixar('Hello.class'))
-            예상결과 = subprocess.check_output(['java', '-Xverify:all', '-cp', str(출력결과), 'Hello', '한글 인수 😀']).decode('utf-8')
-            assert 예상결과.splitlines() == ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 인수 😀'], 예상결과
+            예상결과 = subprocess.check_output(['java', '-Xverify:all', '-cp', str(출력결과), 'Hello', '한글 argument 😀']).decode('utf-8')
+            assert 예상결과.splitlines() == ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 argument 😀'], 예상결과
             Editar_VALOR('인사.java', 'public class 인사 { public static void main(String[] args) { int VALOR = 7; System.out.println("한글=" + VALOR); } }')
             shell('javac 인사.java', ['Compiled: 인사.class', 'exit 0'])
             shell('java 인사', ['한글=7', 'exit 0'])
@@ -192,7 +192,7 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             shell('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             dibuix_camí = 출력결과 / 'java-framebuffer'; dibuix_camí.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(Project_rel / 'dist/jkoros-native-korean.jar'), '-d', str(dibuix_camí), str(Project_rel / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(Project_rel / 'dist/jkoros-native-korean.jar'), '-d', str(dibuix_camí), str(Project_rel / '시험/Java/화면시험.java')])
             pujar_Fitxers('화면시험.class', (dibuix_camí / '화면시험.class').read_bytes())
             shell('java 화면시험', ['화면 clip rebutjar_VALOR', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             shell('rm 화면시험.class', [])

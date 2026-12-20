@@ -2,18 +2,18 @@
 /** ARM64 मेशिन 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class बोर्ड {
     public static native int 표시화소읽기(int 가로, int ठाडो_राख्नुहोस्);
-    public static native void लेख्नुहोस्_प्रदर्शन_पेल(int 가로, int ठाडो_राख्नुहोस्, int 색);
+    public static native void लेख्नुहोस्_प्रदर्शन_पेल(int 가로, int ठाडो_राख्नुहोस्, int रंग);
     public static native int स्याडोइङ(int 종류, int कार्य);
     public static native void समाप्त_गर्नुहोस्_दूर_आदेश(int स्थिति_मान);
     public static native void 원격대기(int स्थिति_मान);
     public static native void 직렬쓰기(int मान);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int मिली_सेकेन्ड();
     public static native int प्रोसेसर_अनुमति_स्तर();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int ठाडो_राख्नुहोस्, int 색);
+    public static native void 화면점(int 가로, int ठाडो_राख्नुहोस्, int रंग);
     public static native void स्थगन_गर्नुहोस्_प्रोसेसर();
     public static native int सिर्जना_कार्य(int अनुक्रमणिका);
     public static native int कार्य_स्थिति(int अनुक्रमणिका);

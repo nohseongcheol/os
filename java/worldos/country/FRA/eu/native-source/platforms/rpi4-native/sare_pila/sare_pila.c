@@ -26,7 +26,7 @@ static unsigned char 송신자료[32768];
 static unsigned 송신앞자리, 송신개수;
 static uint32_t 받은전문수, 보낸전문수, RECEIVED_byte_ZENBATU, 보낸바이트수, 버린전문수;
 typedef struct {
-    int MOTA_Kategoria, 수신창구, informatika_zain, 연결됨, fitxategi_amaitu, errorea;
+    int MOTA_Kategoria, 수신창구, informatika_zain, Konektatuta, fitxategi_amaitu, errorea;
     struct tcp_pcb *konexio_kontrol;
     struct udp_pcb *전문제어;
     unsigned aurrekoa_sarrera, sarrera_ZENBATU;
@@ -86,13 +86,13 @@ static err_t 수신됨(void *부가인수, struct tcp_pcb *transmisio_kontrol_bl
 }
 static void 실패여부(void *부가인수, err_t errorea) { 통신끝점 *kate_datuak = 부가인수; kate_datuak->konexio_kontrol = 0; kate_datuak->errorea = errorearen_zenbaki(errorea); }
 static void 되부름목록(통신끝점 *kate_datuak) { tcp_arg(kate_datuak->konexio_kontrol, kate_datuak); tcp_recv(kate_datuak->konexio_kontrol, 수신됨); tcp_err(kate_datuak->konexio_kontrol, 실패여부); }
-static err_t 연결됨(void *부가인수, struct tcp_pcb *transmisio_kontrol_blokeatu, err_t errorea) {
-    통신끝점 *kate_datuak = 부가인수; (void)transmisio_kontrol_blokeatu; if (errorea) kate_datuak->errorea = errorearen_zenbaki(errorea); else kate_datuak->연결됨 = 1; return ERR_OK;
+static err_t Konektatuta(void *부가인수, struct tcp_pcb *transmisio_kontrol_blokeatu, err_t errorea) {
+    통신끝점 *kate_datuak = 부가인수; (void)transmisio_kontrol_blokeatu; if (errorea) kate_datuak->errorea = errorearen_zenbaki(errorea); else kate_datuak->Konektatuta = 1; return ERR_OK;
 }
 static err_t 연결받음(void *부가인수, struct tcp_pcb *transmisio_kontrol_blokeatu, err_t errorea) {
     통신끝점 *부모항목 = 부가인수; if (errorea) return errorea;
     int fitxategi_helduleku = 예약하기(1); if (fitxategi_helduleku < 0) return ERR_MEM;
-    통신끝점 *kate_datuak = &통신끝점들[fitxategi_helduleku]; kate_datuak->konexio_kontrol = transmisio_kontrol_blokeatu; kate_datuak->연결됨 = 1; kate_datuak->informatika_zain = (int)(부모항목 - 통신끝점들);
+    통신끝점 *kate_datuak = &통신끝점들[fitxategi_helduleku]; kate_datuak->konexio_kontrol = transmisio_kontrol_blokeatu; kate_datuak->Konektatuta = 1; kate_datuak->informatika_zain = (int)(부모항목 - 통신끝점들);
     kate_datuak->pareko_helbide = lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(&transmisio_kontrol_blokeatu->remote_ip))); kate_datuak->상대창구번호 = transmisio_kontrol_blokeatu->remote_port;
     되부름목록(kate_datuak); return ERR_OK;
 }
@@ -131,12 +131,12 @@ int 연결기다리기(int fitxategi_helduleku) {
 int 망연결하기(int fitxategi_helduleku, uint32_t helbide, unsigned ataka_zenbaki) {
     통신끝점 *kate_datuak = eskuratu_balio(fitxategi_helduleku); if (!kate_datuak || kate_datuak->MOTA_Kategoria != 1) return -9;
     if (kate_datuak->errorea) return kate_datuak->errorea;
-    if (kate_datuak->연결됨) return 0;
+    if (kate_datuak->Konektatuta) return 0;
     if (kate_datuak->상대창구번호) return -115;
     if (!ataka_zenbaki || ataka_zenbaki > 65535 || !helbide) return -22;
     ip_addr_t Internet_helbide; ip_addr_set_ip4_u32(&Internet_helbide, lwip_htonl(helbide));
     kate_datuak->pareko_helbide = helbide; kate_datuak->상대창구번호 = ataka_zenbaki;
-    err_t 보조항목 = tcp_connect(kate_datuak->konexio_kontrol, &Internet_helbide, ataka_zenbaki, 연결됨); return 보조항목 ? errorearen_zenbaki(보조항목) : -115;
+    err_t 보조항목 = tcp_connect(kate_datuak->konexio_kontrol, &Internet_helbide, ataka_zenbaki, Konektatuta); return 보조항목 ? errorearen_zenbaki(보조항목) : -115;
 }
 int 망연결받기(int fitxategi_helduleku) {
     통신끝점 *kate_datuak = eskuratu_balio(fitxategi_helduleku); if (!kate_datuak || !kate_datuak->수신창구) return -22;
@@ -152,7 +152,7 @@ int 통신읽기(int fitxategi_helduleku, void *datuak, unsigned elementu_ZENBAT
 }
 int 통신쓰기(int fitxategi_helduleku, const void *datuak, unsigned elementu_ZENBATU) {
     통신끝점 *kate_datuak = eskuratu_balio(fitxategi_helduleku); if (!kate_datuak || kate_datuak->MOTA_Kategoria != 1) return -9;
-    if (kate_datuak->errorea) return kate_datuak->errorea; if (!kate_datuak->konexio_kontrol || !kate_datuak->연결됨) return -107;
+    if (kate_datuak->errorea) return kate_datuak->errorea; if (!kate_datuak->konexio_kontrol || !kate_datuak->Konektatuta) return -107;
     if (!elementu_ZENBATU) return 0; if (elementu_ZENBATU > tcp_sndbuf(kate_datuak->konexio_kontrol)) elementu_ZENBATU = tcp_sndbuf(kate_datuak->konexio_kontrol);
     if (!elementu_ZENBATU) return -11; if (elementu_ZENBATU > 1024) elementu_ZENBATU = 1024;
     err_t 보조항목 = tcp_write(kate_datuak->konexio_kontrol, datuak, elementu_ZENBATU, TCP_WRITE_FLAG_COPY); if (보조항목) return errorearen_zenbaki(보조항목);
@@ -233,7 +233,7 @@ uint32_t 망상태읽기(unsigned sarrera_balio, unsigned INDIZE) {
     if (sarrera_balio == 11) return sare_ataka_zenbaki(INDIZE);
     if (sarrera_balio == 12) return amaitu_p->pareko_helbide;
     if (sarrera_balio == 13) return amaitu_p->상대창구번호;
-    if (sarrera_balio == 14) return amaitu_p->수신창구 ? 1 : amaitu_p->fitxategi_amaitu ? 3 : amaitu_p->errorea ? 4 : amaitu_p->연결됨 ? 2 : 0;
+    if (sarrera_balio == 14) return amaitu_p->수신창구 ? 1 : amaitu_p->fitxategi_amaitu ? 3 : amaitu_p->errorea ? 4 : amaitu_p->Konektatuta ? 2 : 0;
     if (sarrera_balio == 15) return amaitu_p->sarrera_ZENBATU;
     if (sarrera_balio == 16) {
         const ip_addr_t *helbide = amaitu_p->MOTA_Kategoria == 1 && amaitu_p->konexio_kontrol ? &amaitu_p->konexio_kontrol->local_ip :
@@ -309,3 +309,20 @@ int 응답시험읽기(unsigned sarrera_balio) {
     통신망살피기();
     return sarrera_balio == 0 ? erantzun_Egoera : sarrera_balio == 1 ? (int)erantzun_ordua : sarrera_balio == 2 ? (int)erantzun_SEKUENTZIA : -22;
 }
+
+extern __typeof__(itxi_sare) net_close __attribute__((alias("itxi_sare")));
+extern __typeof__(pareko_ataka_zenbaki) net_peer_port __attribute__((alias("pareko_ataka_zenbaki")));
+extern __typeof__(sare_ataka_zenbaki) net_port __attribute__((alias("sare_ataka_zenbaki")));
+extern __typeof__(망연결받기) net_accept __attribute__((alias("망연결받기")));
+extern __typeof__(망연결하기) net_connect __attribute__((alias("망연결하기")));
+extern __typeof__(망주소묶기) net_bind __attribute__((alias("망주소묶기")));
+extern __typeof__(상대통신주소) net_peer_address __attribute__((alias("상대통신주소")));
+extern __typeof__(연결기다리기) net_listen __attribute__((alias("연결기다리기")));
+extern __typeof__(전문받기) net_recvfrom __attribute__((alias("전문받기")));
+extern __typeof__(전문보내기) net_sendto __attribute__((alias("전문보내기")));
+extern __typeof__(통신끝점만들기) net_socket __attribute__((alias("통신끝점만들기")));
+extern __typeof__(통신망살피기) network_poll __attribute__((alias("통신망살피기")));
+extern __typeof__(통신망준비) network_init __attribute__((alias("통신망준비")));
+extern __typeof__(통신쓰기) net_write __attribute__((alias("통신쓰기")));
+extern __typeof__(통신읽기) net_read __attribute__((alias("통신읽기")));
+extern __typeof__(통신주소재사용) net_reuse __attribute__((alias("통신주소재사용")));

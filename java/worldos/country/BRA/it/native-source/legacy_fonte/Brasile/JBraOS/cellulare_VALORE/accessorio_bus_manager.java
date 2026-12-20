@@ -10,25 +10,25 @@ public final class accessorio_bus_manager {
     public static final class cellulare_VALORE {
         private final int fornitore_identificatore;
         private final int cellulare_identificatore;
-        private final int 입출력바탕;
+        private final int baseDiIO;
         private final int IRQ_numero;
 
-        public cellulare_VALORE(int fornitore_identificatore, int cellulare_identificatore, int 입출력바탕, int IRQ_numero) {
+        public cellulare_VALORE(int fornitore_identificatore, int cellulare_identificatore, int baseDiIO, int IRQ_numero) {
             this.fornitore_identificatore = fornitore_identificatore;
             this.cellulare_identificatore = cellulare_identificatore;
-            this.입출력바탕 = 입출력바탕;
+            this.baseDiIO = baseDiIO;
             this.IRQ_numero = IRQ_numero;
         }
 
         public int fornitore_identificatore() { return fornitore_identificatore; }
         public int cellulare_identificatore() { return cellulare_identificatore; }
-        public int 입출력바탕() { return 입출력바탕; }
+        public int baseDiIO() { return baseDiIO; }
         public int IRQ_numero() { return IRQ_numero; }
     }
 
     private final List<cellulare_VALORE> Dispositivi_elenco = new ArrayList<cellulare_VALORE>();
 
-    public void 발견(cellulare_VALORE cellulare_VALORE) {
+    public void valoreIndividuato(cellulare_VALORE cellulare_VALORE) {
         Dispositivi_elenco.add(cellulare_VALORE);
     }
 

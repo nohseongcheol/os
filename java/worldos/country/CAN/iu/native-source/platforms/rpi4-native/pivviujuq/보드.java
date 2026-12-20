@@ -2,7 +2,7 @@
 /** ARM64 기계 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class 보드 {
     public static native int 표시화소읽기(int 가로, int 세로);
-    public static native void titiraq_saqqijaarli_pel(int 가로, int 세로, int 색);
+    public static native void titiraq_saqqijaarli_pel(int 가로, int 세로, int ᐊᒥᐊᑦ);
     public static native int ungasittuq_aulattivik(int 종류, int sugiarut);
     public static native void isulittuq_ungasittuq_piqujijjut(int qanuilinganiq_atuutilik);
     public static native void 원격대기(int qanuilinganiq_atuutilik);
@@ -13,7 +13,7 @@ public final class 보드 {
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int 세로, int 색);
+    public static native void 화면점(int 가로, int 세로, int ᐊᒥᐊᑦ);
     public static native void 양보();
     public static native int 작업만들기(int nalunaiqsimavik);
     public static native int sujassaq_qanuilinganiq(int nalunaiqsimavik);

@@ -14,7 +14,7 @@ class testi_alkuperäinen(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.Directory_ARVO = Path(self.임시.name)
 
-    def kääntää_lähde(self, lähdetiedosto, liitä_merkintä=None, 성공=True, tavoite='linux', 내보냄=None):
+    def kääntää_lähde(self, lähdetiedosto, liitä_merkintä=None, menestys=True, tavoite='linux', 내보냄=None):
         polku_luettelo = []
         for Nimi, Sisältö_ARVO in dict({'testit': lähdetiedosto}, **(liitä_merkintä or {})).items():
             polku_2 = self.Directory_ARVO / (Nimi + '.java')
@@ -24,7 +24,7 @@ class testi_alkuperäinen(unittest.TestCase):
         if 내보냄 is not None: komento += ['--export', 내보냄]
         TULOS = subprocess.run(komento + polku_luettelo,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if menestys:
             self.assertEqual(TULOS.returncode, 0, TULOS.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(TULOS.returncode, 0)
@@ -42,7 +42,7 @@ class testi_alkuperäinen(unittest.TestCase):
                        [str(polku_2) for polku_2 in self.Directory_ARVO.glob('*.java')], check=True, timeout=30)
         기대 = subprocess.run(['java', '-cp', str(self.Directory_ARVO), 'isäntä'], timeout=5).returncode
         todellinen_data = self.suoritus_KR()
-        self.assertGreaterEqual(todellinen_data, 0, '신호로 종료됨 (샌드박스의 32비트 syscall 제한 여부 tarkistaa)')
+        self.assertGreaterEqual(todellinen_data, 0, '신호로 종료됨 (샌드박스의 32비트 syscall Rajattu_määrä 여부 tarkistaa)')
         self.assertEqual(todellinen_data, 기대)
 
     def test_정수연산과이동(self):
@@ -131,9 +131,9 @@ class testi_alkuperäinen(unittest.TestCase):
 
     def test_wide지역변수(self):
         esittely = '\n'.join('int ARVO{} = {};'.format(INDEKSI, INDEKSI) for INDEKSI in range(270))
-        덧셈 = '+'.join('ARVO{}'.format(INDEKSI) for INDEKSI in range(270))
+        yhteenlasku = '+'.join('ARVO{}'.format(INDEKSI) for INDEKSI in range(270))
         self.자바대조('public class testit { public static int Suorita_2() {' + esittely +
-                    'ARVO_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'ARVO269 += 300; return (' + yhteenlasku + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class testi_alkuperäinen(unittest.TestCase):
         ]
         for teksti_ARVO in 경우들:
             with self.subTest(teksti_ARVO=teksti_ARVO):
-                self.kääntää_lähde('public class testit { ' + teksti_ARVO + ' }', 성공=False)
+                self.kääntää_lähde('public class testit { ' + teksti_ARVO + ' }', menestys=False)
 
     def test_실패시기존출력보존(self):
         tulostuspaikka = self.Directory_ARVO / 'native'
         tulostuspaikka.write_bytes(b'original-output')
-        self.kääntää_lähde('public class testit { public static int Suorita_2() { return missing; } }', 성공=False)
+        self.kääntää_lähde('public class testit { public static int Suorita_2() { return missing; } }', menestys=False)
         self.assertEqual(tulostuspaikka.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class testi_alkuperäinen(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.Directory_ARVO / 'native')]))
         # käyttäjätila ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.kääntää_lähde('public class testit { public static int Suorita_2() { return laite_ARVO.lukea_laitteisto_portti(1); } }',
-                    {'laite_ARVO': 'public class laite_ARVO { public static native int lukea_laitteisto_portti(int ARVO); }'}, 성공=False, tavoite='user')
+                    {'laite_ARVO': 'public class laite_ARVO { public static native int lukea_laitteisto_portti(int ARVO); }'}, menestys=False, tavoite='user')
 
     def testi_viedä_vahvistus(self):
         lähdetiedosto = 'public class testit { public static int Suorita_2() { return 0; } static int 호출(int ARVO) { return ARVO; } }'
         self.kääntää_lähde(lähdetiedosto, tavoite='kernel', 내보냄='kernel_dispatch=testit.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.Directory_ARVO / 'native')]))
-        self.kääntää_lähde(lähdetiedosto, 성공=False, 내보냄='bad;name=testit.호출')
-        self.kääntää_lähde(lähdetiedosto, 성공=False, 내보냄='missing=testit.없음')
+        self.kääntää_lähde(lähdetiedosto, menestys=False, 내보냄='bad;name=testit.호출')
+        self.kääntää_lähde(lähdetiedosto, menestys=False, 내보냄='missing=testit.없음')
 
 
 if __name__ == '__main__':

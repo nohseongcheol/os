@@ -9,15 +9,15 @@ public class mãNguồn {
         Files.writeString(tậpTin, "Hello from WorldOS!\n");
         System.out.print(Files.readString(tậpTin));
         SwingUtilities.invokeLater(() -> {
-            JFrame window = new JFrame("WorldOS · OpenJDK · Swing");
+            JFrame cửaSổChính = new JFrame("WorldOS · OpenJDK · Swing");
             JButton nút = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
             nút.setFont(new Font("Dialog", Font.PLAIN, 24));
-            nút.addActionListener(Sự_kiện -> JOptionPane.showMessageDialog(window, "Swing is running inside Linux."));
-            window.add(nút);
-            window.setSize(720, 200);
-            window.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-            window.setLocationRelativeTo(null);
-            window.setVisible(true);
+            nút.addActionListener(Sự_kiện -> JOptionPane.showMessageDialog(cửaSổChính, "Swing is running inside Linux."));
+            cửaSổChính.add(nút);
+            cửaSổChính.setSize(720, 200);
+            cửaSổChính.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+            cửaSổChính.setLocationRelativeTo(null);
+            cửaSổChính.setVisible(true);
         });
     }
 }

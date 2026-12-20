@@ -10,13 +10,13 @@ public final class tuum {
     static boolean 시험() {
         int[] 값들 = new int[4];
         값들[2] = kokku_VALUE(10);
-        int 음수 = -7;
-        int 최소 = 0x80000000;
+        int Negatiivne = -7;
+        int Miinimum = 0x80000000;
         int allüksus_näitaja = -1;
         int INDEX = Mälu_regioon.lisama_salvesti();
         boolean edastama_VALUE = 값들[0] == 0 && 값들[2] == 55 && 값들.length == 4
-            && 음수 / 3 == -2 && 음수 % 3 == -1 && 최소 / allüksus_näitaja == 최소
-            && 최소 % allüksus_näitaja == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
+            && Negatiivne / 3 == -2 && Negatiivne % 3 == -1 && Miinimum / allüksus_näitaja == Miinimum
+            && Miinimum % allüksus_näitaja == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
             && INDEX >= 0 && Mälu_regioon.tagasi_saatma_näitaja(INDEX) && !Mälu_regioon.tagasi_saatma_näitaja(INDEX);
         SMS_terminal.Kirjutamine(edastama_VALUE ? "JAVA SELFTEST PASS\n" : "JAVA SELFTEST FAIL\n");
         return edastama_VALUE;
@@ -25,7 +25,7 @@ public final class tuum {
     public static void Käivita_2() {
         SMS_terminal.Ettevalmistamine();
         SMS_terminal.Kirjutamine("JKOROS NATIVE JAVA\n");
-        SMS_terminal.Kirjutamine("자바 기계어 tuum_VALUE Käivita_2\n");
+        SMS_terminal.Kirjutamine("Java 기계어 tuum_VALUE Käivita_2\n");
         if (seade_VALUE.부팅표식() != 0x2badb002) {
             SMS_terminal.Kirjutamine("BAD MULTIBOOT MAGIC\n");
             seade_VALUE.정지();

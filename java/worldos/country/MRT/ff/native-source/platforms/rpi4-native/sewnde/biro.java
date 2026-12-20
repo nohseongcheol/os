@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 프레임버퍼 위의 작은 실행 화면. 입력은 UART의 TAB/ENTER/Q를 사용한다.
+/** 프레임버퍼 위의 작은 실행 peewnoowo. 입력은 UART의 TAB/ENTER/Q를 사용한다.
  * 자체 5x7 영문 글꼴의 제한된 UI이며 Swing, USB HID, 한글 입력기는 아니다.
  */
 public final class biro {
@@ -17,7 +17,7 @@ public final class biro {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int 숫자(int alkulal_njaru) { return alkulal_njaru <= '9' ? alkulal_njaru - '0' : alkulal_njaru - 'A' + 10; }
-    static void binndi(int 가로, int 세로, String loowdi_njaru, int 색) {
+    static void binndi(int 가로, int 세로, String loowdi_njaru, int bagol) {
         for (int alkulal_njaru = 0; alkulal_njaru < loowdi_njaru.length(); alkulal_njaru++) {
             int 찾음 = -1;
             for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == loowdi_njaru.charAt(alkulal_njaru)) 찾음 = 후보;
@@ -26,7 +26,7 @@ public final class biro {
                 int 위치 = 찾음 * 14 + winndande_njaru * 2;
                 int bitere_njaru = 숫자(모양들.charAt(위치)) * 16 + 숫자(모양들.charAt(위치 + 1));
                 for (int darol_njaru = 0; darol_njaru < 5; darol_njaru++) if ((bitere_njaru & (16 >> darol_njaru)) != 0)
-                    aaluude.사각형(가로 + alkulal_njaru * 12 + darol_njaru * 2, 세로 + winndande_njaru * 2, 2, 2, 색);
+                    aaluude.사각형(가로 + alkulal_njaru * 12 + darol_njaru * 2, 세로 + winndande_njaru * 2, 2, 2, bagol);
             }
         }
     }
@@ -72,7 +72,7 @@ public final class biro {
                 단말.winndude("GUI ACTION "); 단말.수(cuɓal_njaru); 단말.winndude(" RESULT "); 단말.수(결과); 단말.문자(10);
             }
         }
-        aaluude.화면();
+        aaluude.peewnoowo();
         단말.winndude("GUI EXIT\n");
     }
 }

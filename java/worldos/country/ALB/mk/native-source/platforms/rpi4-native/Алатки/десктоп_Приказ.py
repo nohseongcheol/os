@@ -20,9 +20,9 @@ from local_input import create
 def EXACT_VALUE(소켓, Големина):
     податоци = bytearray()
     while len(податоци) < Големина:
-        조각 = 소켓.recv(Големина - len(податоци))
-        if not 조각: raise EOFError()
-        податоци.extend(조각)
+        одломка = 소켓.recv(Големина - len(податоци))
+        if not одломка: raise EOFError()
+        податоци.extend(одломка)
     return bytes(податоци)
 
 
@@ -127,7 +127,7 @@ class ПОВРЗИ_десктоп:
         이전단추=0
         try:
             сервер_VALUE.connect(str(ПАТЕКА))
-            # 초기 협상은 순서대로 끝낸다. 이후 출력 가닥만 클라이언트에 쓴다.
+            # 초기 협상은 순서대로 끝낸다. 이후 излезен_податок 가닥만 클라이언트에 쓴다.
             клиент.sendall(EXACT_VALUE(сервер_VALUE,12))
             број_на_верзија=EXACT_VALUE(клиент,12)
             if број_на_верзија not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
@@ -153,10 +153,10 @@ class ПОВРЗИ_десктоп:
                             if скриен_VALUE:клиент.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             клиент.sendall(bytes([област_VALUE])+머리)
                             for _ in range(внес_COUNT):
-                                사각형=EXACT_VALUE(сервер_VALUE,12);가로,вертикала_позиционирање,폭,높이,кодирање_VALUE=struct.unpack('>HHHHi',사각형)
+                                правоа́голник=EXACT_VALUE(сервер_VALUE,12);가로,вертикала_позиционирање,폭,висина,кодирање_VALUE=struct.unpack('>HHHHi',правоа́голник)
                                 if кодирање_VALUE!=0:raise ValueError('unexpected framebuffer encoding: '+str(кодирање_VALUE))
-                                клиент.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                клиент.sendall(правоа́голник)
+                                남음=폭*висина*화소바이트
                                 while 남음:
                                     податоци=EXACT_VALUE(сервер_VALUE,min(남음,65536));клиент.sendall(податоци);남음-=len(податоци)
                         elif област_VALUE==1:
@@ -208,7 +208,7 @@ class ПОВРЗИ_десктоп:
                     if внес_COUNT>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(внес_COUNT)+'i',EXACT_VALUE(клиент,внес_COUNT*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 стандардна_вредност Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 екра́н 중계는 стандардна_вредност Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     основен_текст=struct.pack('>BHi',0,1,0)
                 elif област_VALUE in (3,150): основен_текст=EXACT_VALUE(клиент,9)
                 elif област_VALUE==248:

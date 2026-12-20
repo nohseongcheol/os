@@ -47,9 +47,9 @@ public final class 되돌림망 {
         if (겹침(창구번호)) return -98;
         창구[칸] = 창구번호; 주소[칸] = 망주소; return 0;
     }
-    public static int 자료넣기(int 번호, int 값) {
+    public static int 자료넣기(int 번호, int Valixhance) {
         if (번호 < 0 || 번호 >= 512) return -22;
-        전달[번호] = 값 & 255; return 0;
+        전달[번호] = Valixhance & 255; return 0;
     }
     public static int 자료읽기(int 번호) { return 번호 >= 0 && 번호 < 512 ? 전달[번호] : -22; }
     public static int 보내기(int 번호, int 망주소, int 창구번호, int Grandeu) {
@@ -59,8 +59,8 @@ public final class 되돌림망 {
         if (창구번호 < 1 || 창구번호 > 65535) return -22;
         if (Grandeu < 0 || Grandeu > 512) return -90;
         if (창구[칸] == 0) {
-            int 결과 = 묶기(번호, 0x7f000001, 0);
-            if (결과 < 0) return 결과;
+            int rizultat = 묶기(번호, 0x7f000001, 0);
+            if (rizultat < 0) return rizultat;
         }
         int 목적 = -1;
         for (int 후보 = 0; 후보 < 8; 후보++) if (사용[후보] != 0 && 창구[후보] == 창구번호) 목적 = 후보;

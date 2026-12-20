@@ -9,15 +9,15 @@ public class مبداء {
         Files.writeString(پرونده, "Hello from WorldOS!\n");
         System.out.print(Files.readString(پرونده));
         SwingUtilities.invokeLater(() -> {
-            JFrame window = new JFrame("WorldOS · OpenJDK · Swing");
+            JFrame پنجره = new JFrame("WorldOS · OpenJDK · Swing");
             JButton دکمه = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
             دکمه.setFont(new Font("Dialog", Font.PLAIN, 24));
-            دکمه.addActionListener(event -> JOptionPane.showMessageDialog(window, "Swing is running inside Linux."));
-            window.add(دکمه);
-            window.setSize(720, 200);
-            window.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-            window.setLocationRelativeTo(null);
-            window.setVisible(true);
+            دکمه.addActionListener(رویداد_رابط -> JOptionPane.showMessageDialog(پنجره, "Swing is running inside Linux."));
+            پنجره.add(دکمه);
+            پنجره.setSize(720, 200);
+            پنجره.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+            پنجره.setLocationRelativeTo(null);
+            پنجره.setVisible(true);
         });
     }
 }

@@ -23,7 +23,7 @@ int 파일열기(const char *경로, int 방식, ...);
 입출력결과형 파일자료읽기(int 파일, void *자료, size_t 개수);
 입출력결과형 파일자료쓰기(int 파일, const void *자료, size_t 개수);
 int 파일닫기(int 파일);
-파일위치형 파일위치옮기기(int 파일, 파일위치형 거리, int 기준);
+파일위치형 파일위치옮기기(int 파일, 파일위치형 लंब, int 기준);
 int 파일이름지우기(const char *경로);
 int 파일길이정하기(int 파일, 파일위치형 크기);
 int 파일저장확정(int 파일);

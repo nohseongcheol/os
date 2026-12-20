@@ -90,7 +90,7 @@ def 시작():
             (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 기준 / '기계/화면그림.c', 'drawing.o'),
             (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 기준 / '기계/사용자.c', 'user.o'),
             (시언어번역기, [], 기준 / '부팅/진입.S', 'entry.o'),
-            (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 포직스경로 / '연결.c', 'posix.o'),
+            (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 포직스경로 / '커널파일연결.c', 'posix.o'),
             (시플플번역기, ['-std=c++11', '-fno-exceptions', '-fno-rtti', '-Wall', '-Wextra', '-Werror'], 기준 / '시험/파일호출.cpp', 'cpp.o')]
     for 번역기, 추가영역, 원본자료, 출력결과 in 빌드작업:
         원본설정 = [파일항목 for 파일항목 in 설정비트 if 파일항목 != '-mgeneral-regs-only'] if 원본자료.suffix == '.S' else 설정비트

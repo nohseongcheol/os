@@ -11,7 +11,7 @@ def 묶기():
     tahlil_qilmoq_VALUE.add_argument('files', nargs='+', help='Nomi=ELF경로')
     인자 = tahlil_qilmoq_VALUE.parse_args()
     if len(인자.files) > 32:
-        tahlil_qilmoq_VALUE.error('ilova_f5044b9b 최대 32개')
+        tahlil_qilmoq_VALUE.error('ilova_f5044b9b Maksimum 32개')
     항목들 = []
     이름들 = set()
     for kiritish_VALUE in 인자.files:

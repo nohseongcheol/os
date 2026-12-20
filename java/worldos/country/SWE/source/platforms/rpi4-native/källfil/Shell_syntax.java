@@ -4,11 +4,11 @@ public final class Shell_syntax {
     static int[] källfil = new int[4 * 4096], variant_värde = new int[4 * 128], Kör = new int[4 * 128], 끝 = new int[4 * 128];
     static int[] variabel_namn = new int[16 * 32], variabel_data = new int[16 * 256], 이름길이 = new int[16], värde_längd = new int[16];
     static int[] skript_värde = new int[4 * 16384];
-    static int status_värde, 깊이, 쓴수;
+    static int status_värde, Djup, 쓴수;
     static boolean 연결중, skript_avsluta, tillägg_fel;
     static boolean namn_tecken(int kodpunkt) { return kodpunkt >= 'a' && kodpunkt <= 'z' || kodpunkt >= 'A' && kodpunkt <= 'Z' || kodpunkt == '_' || kodpunkt >= 128; }
     static boolean 이름뒤(int kodpunkt) { return namn_tecken(kodpunkt) || kodpunkt >= '0' && kodpunkt <= '9'; }
-    static void fel(String text) { Tavla.입출력전환(0); 단말.Skriv("kommando parsa_värde: "); 단말.Skriv(text); 단말.문자(10); status_värde = 2; }
+    static void fel(String text) { Tavla.입출력전환(0); terminal.Skriv("kommando parsa_värde: "); terminal.Skriv(text); terminal.문자(10); status_värde = 2; }
     static int Läs(int post_ANTAL, int 중첩깊이) {
         int aktuellt_INDEX = 0, summa_ANTAL = 0, BAS_placera = 중첩깊이 * 4096, specialtecken = 중첩깊이 * 128;
         while (aktuellt_INDEX < post_ANTAL) {
@@ -55,8 +55,8 @@ public final class Shell_syntax {
         if (post_ANTAL != tecken_placera.length()) return false; for (int Loop_INDEX = 0; Loop_INDEX < post_ANTAL; Loop_INDEX++) if (data_MATRIS[lokal_START + Loop_INDEX] != tecken_placera.charAt(Loop_INDEX)) return false; return true;
     }
     static void 넣기(int byte_data) {
-        if (쓴수 >= 명령해석기.kod_värde.length) { if (!tillägg_fel) fel("변수를 펼친 명령이 너무 깁니다"); tillägg_fel = true; return; }
-        명령해석기.kod_värde[쓴수++] = byte_data;
+        if (쓴수 >= skal.kod_värde.length) { if (!tillägg_fel) fel("변수를 펼친 명령이 너무 깁니다"); tillägg_fel = true; return; }
+        skal.kod_värde[쓴수++] = byte_data;
     }
     static void variabel_värde(int[] data_MATRIS, int START_placera, int post_ANTAL) {
         if (område_SMS(data_MATRIS, START_placera, post_ANTAL, "PWD")) { 넣기('/'); for (int Loop_INDEX = 0; Loop_INDEX < Minne_Filer.aktuellt_längd; Loop_INDEX++) 넣기(Minne_Filer.aktuellt_objekt[Loop_INDEX]); return; }
@@ -92,31 +92,31 @@ public final class Shell_syntax {
         return !tillägg_fel;
     }
     static int miljö_Inställningar(int argument_INDEX, boolean ta_bort) {
-        int lokal_START = 명령해석기.시작점[argument_INDEX], avsluta_placera = lokal_START + 명령해석기.längd_värde[argument_INDEX], 같음자리 = lokal_START;
-        while (같음자리 < avsluta_placera && 명령해석기.kod_värde[같음자리] != '=') 같음자리++;
+        int lokal_START = skal.시작점[argument_INDEX], avsluta_placera = lokal_START + skal.längd_värde[argument_INDEX], 같음자리 = lokal_START;
+        while (같음자리 < avsluta_placera && skal.kod_värde[같음자리] != '=') 같음자리++;
         int post_ANTAL = 같음자리 - lokal_START;
-        if (post_ANTAL < 1 || post_ANTAL > 31 || !namn_tecken(명령해석기.kod_värde[lokal_START]) || !ta_bort && 같음자리 == avsluta_placera || avsluta_placera - 같음자리 - 1 > 255) return 2;
-        for (int Loop_INDEX = lokal_START; Loop_INDEX < 같음자리; Loop_INDEX++) if (!이름뒤(명령해석기.kod_värde[Loop_INDEX])) return 2;
-        if (område_SMS(명령해석기.kod_värde, lokal_START, post_ANTAL, "PWD") || område_SMS(명령해석기.kod_värde, lokal_START, post_ANTAL, "HOME")) return 2;
+        if (post_ANTAL < 1 || post_ANTAL > 31 || !namn_tecken(skal.kod_värde[lokal_START]) || !ta_bort && 같음자리 == avsluta_placera || avsluta_placera - 같음자리 - 1 > 255) return 2;
+        for (int Loop_INDEX = lokal_START; Loop_INDEX < 같음자리; Loop_INDEX++) if (!이름뒤(skal.kod_värde[Loop_INDEX])) return 2;
+        if (område_SMS(skal.kod_värde, lokal_START, post_ANTAL, "PWD") || område_SMS(skal.kod_värde, lokal_START, post_ANTAL, "HOME")) return 2;
         int 찾은여부 = -1, 빈여부 = -1;
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) {
             if (이름길이[Loop_INDEX] == 0) 빈여부 = Loop_INDEX;
             if (이름길이[Loop_INDEX] != post_ANTAL) continue;
-            boolean PASSA = true; for (int inre_koppling_placera = 0; inre_koppling_placera < post_ANTAL; inre_koppling_placera++) if (variabel_namn[Loop_INDEX * 32 + inre_koppling_placera] != 명령해석기.kod_värde[lokal_START + inre_koppling_placera]) PASSA = false;
+            boolean PASSA = true; for (int inre_koppling_placera = 0; inre_koppling_placera < post_ANTAL; inre_koppling_placera++) if (variabel_namn[Loop_INDEX * 32 + inre_koppling_placera] != skal.kod_värde[lokal_START + inre_koppling_placera]) PASSA = false;
             if (PASSA) 찾은여부 = Loop_INDEX;
         }
         if (ta_bort) { if (찾은여부 >= 0) 이름길이[찾은여부] = 0; return 0; }
         if (찾은여부 < 0) 찾은여부 = 빈여부; if (찾은여부 < 0) return 1;
         이름길이[찾은여부] = post_ANTAL; värde_längd[찾은여부] = avsluta_placera - 같음자리 - 1;
-        for (int Loop_INDEX = 0; Loop_INDEX < post_ANTAL; Loop_INDEX++) variabel_namn[찾은여부 * 32 + Loop_INDEX] = 명령해석기.kod_värde[lokal_START + Loop_INDEX];
-        for (int Loop_INDEX = 같음자리 + 1; Loop_INDEX < avsluta_placera; Loop_INDEX++) variabel_data[찾은여부 * 256 + Loop_INDEX - 같음자리 - 1] = 명령해석기.kod_värde[Loop_INDEX];
+        for (int Loop_INDEX = 0; Loop_INDEX < post_ANTAL; Loop_INDEX++) variabel_namn[찾은여부 * 32 + Loop_INDEX] = skal.kod_värde[lokal_START + Loop_INDEX];
+        for (int Loop_INDEX = 같음자리 + 1; Loop_INDEX < avsluta_placera; Loop_INDEX++) variabel_data[찾은여부 * 256 + Loop_INDEX - 같음자리 - 1] = skal.kod_värde[Loop_INDEX];
         return 0;
     }
     static void visa_miljö() {
-        단말.Skriv("HOME=/\nPWD="); Minne_Filer.aktuellt_skriva(); 단말.문자(10);
+        terminal.Skriv("HOME=/\nPWD="); Minne_Filer.aktuellt_skriva(); terminal.문자(10);
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) if (이름길이[Loop_INDEX] > 0) {
-            for (int inre_koppling_placera = 0; inre_koppling_placera < 이름길이[Loop_INDEX]; inre_koppling_placera++) Tavla.직렬쓰기(variabel_namn[Loop_INDEX * 32 + inre_koppling_placera]); 단말.문자('=');
-            for (int inre_koppling_placera = 0; inre_koppling_placera < värde_längd[Loop_INDEX]; inre_koppling_placera++) Tavla.직렬쓰기(variabel_data[Loop_INDEX * 256 + inre_koppling_placera]); 단말.문자(10);
+            for (int inre_koppling_placera = 0; inre_koppling_placera < 이름길이[Loop_INDEX]; inre_koppling_placera++) Tavla.직렬쓰기(variabel_namn[Loop_INDEX * 32 + inre_koppling_placera]); terminal.문자('=');
+            for (int inre_koppling_placera = 0; inre_koppling_placera < värde_längd[Loop_INDEX]; inre_koppling_placera++) Tavla.직렬쓰기(variabel_data[Loop_INDEX * 256 + inre_koppling_placera]); terminal.문자(10);
         }
     }
     static void köra_kommando(int[] data_MATRIS, int 시작변위, int post_ANTAL, int 중첩깊이) {
@@ -133,35 +133,35 @@ public final class Shell_syntax {
                 while (läsa_markör < grupp_avsluta) {
                     int Nästa_placera = läsa_markör; while (Nästa_placera < grupp_avsluta && variant_värde[중첩깊이 * 128 + Nästa_placera] != 4) Nästa_placera++;
                     boolean ANSLUT_flöde = Nästa_placera < grupp_avsluta; int indata_page = -1, utleverans_page = -1, 출력방식 = 0;
-                    명령해석기.kod_ANTAL = 0; 쓴수 = 0; tillägg_fel = false;
+                    skal.kod_ANTAL = 0; 쓴수 = 0; tillägg_fel = false;
                     for (int Loop_INDEX = läsa_markör; Loop_INDEX < Nästa_placera; Loop_INDEX++) {
                         int data_variant = variant_värde[중첩깊이 * 128 + Loop_INDEX];
                         if (data_variant >= 5) { if (data_variant == 7) { if (indata_page >= 0) { fel("indata_värde 전환이 겹쳤습니다"); return; } indata_page = ++Loop_INDEX; } else { if (utleverans_page >= 0) { fel("utmatningsposition 전환이 겹쳤습니다"); return; } utleverans_page = ++Loop_INDEX; 출력방식 = data_variant; } continue; }
-                        if (명령해석기.kod_ANTAL == 32) { fel("인수가 너무 많습니다"); return; }
-                        int argument_INDEX = 명령해석기.kod_ANTAL++; 명령해석기.시작점[argument_INDEX] = 쓴수;
+                        if (skal.kod_ANTAL == 32) { fel("인수가 너무 많습니다"); return; }
+                        int argument_INDEX = skal.kod_ANTAL++; skal.시작점[argument_INDEX] = 쓴수;
                         if (!Ord_värde(Loop_INDEX, 중첩깊이)) return;
-                        명령해석기.längd_värde[argument_INDEX] = 쓴수 - 명령해석기.시작점[argument_INDEX];
+                        skal.längd_värde[argument_INDEX] = 쓴수 - skal.시작점[argument_INDEX];
                     }
                     연결중 = Föregående_objekt_INDEX || ANSLUT_flöde || indata_page >= 0 || utleverans_page >= 0;
-                    if (연결중 && (명령해석기.같음(0, "vi") || 명령해석기.같음(0, "edit") || 명령해석기.같음(0, "load") || 명령해석기.같음(0, "gui") || 명령해석기.같음(0, "terminal") || 명령해석기.같음(0, "sh") || 명령해석기.같음(0, "source"))) { fel("interaktiv 명령과 kommando 파일은 indata_utleverans 전환이나 flöde_värde 연결에 쓸 nummer 없습니다"); return; }
+                    if (연결중 && (skal.같음(0, "vi") || skal.같음(0, "edit") || skal.같음(0, "load") || skal.같음(0, "gui") || skal.같음(0, "terminal") || skal.같음(0, "sh") || skal.같음(0, "source"))) { fel("interaktiv 명령과 kommando 파일은 indata_utleverans 전환이나 flöde_värde 연결에 쓸 nummer 없습니다"); return; }
                     셸입출력.Kör(Föregående_objekt_INDEX, ANSLUT_flöde);
                     for (int 입출력바꿈 = 0; 입출력바꿈 < 2; 입출력바꿈++) {
                         int post_placera = 입출력바꿈 == 0 ? indata_page : utleverans_page; if (post_placera < 0) continue;
                         int START_placera = 쓴수; if (!Ord_värde(post_placera, 중첩깊이)) { 셸입출력.끝(); return; }
                         int 처리값 = Minne_Filer.väg_START(쓴수 - START_placera);
-                        for (int inre_koppling_placera = START_placera; 처리값 >= 0 && inre_koppling_placera < 쓴수; inre_koppling_placera++) 처리값 = Minne_Filer.väg_byte(inre_koppling_placera - START_placera, 명령해석기.kod_värde[inre_koppling_placera]);
+                        for (int inre_koppling_placera = START_placera; 처리값 >= 0 && inre_koppling_placera < 쓴수; inre_koppling_placera++) 처리값 = Minne_Filer.väg_byte(inre_koppling_placera - START_placera, skal.kod_värde[inre_koppling_placera]);
                         if (처리값 >= 0) 처리값 = Minne_Filer.Öppna(입출력바꿈 == 0 ? 0 : 출력방식 == 6 ? 1089 : 577);
-                        if (처리값 < 0) { 셸입출력.끝(); 명령해석기.fel(처리값); status_värde = 1; return; }
+                        if (처리값 < 0) { 셸입출력.끝(); skal.fel(처리값); status_värde = 1; return; }
                         if (입출력바꿈 == 0) 셸입출력.indatafil = 처리값; else 셸입출력.utdatafil = 처리값;
                     }
                     셸입출력.Tillåt_interaktiv = 중첩깊이 == 0 && läsa_markör == 0 && Nästa_placera == summa_ANTAL;
-                    깊이 = 중첩깊이; 명령해석기.RESULTAT = 0; Tavla.입출력전환(1);
-                    명령해석기.kommando();
+                    Djup = 중첩깊이; skal.RESULTAT = 0; Tavla.입출력전환(1);
+                    skal.kommando();
                     Tavla.kommandotolk(3);
-                    int 반환값 = 명령해석기.RESULTAT, flöde_fel = 셸입출력.fel_värde;
+                    int 반환값 = skal.RESULTAT, flöde_fel = 셸입출력.fel_värde;
                     셸입출력.끝(); 연결중 = false;
                     status_värde = flöde_fel < 0 ? 1 : 반환값;
-                    if (flöde_fel < 0) { 명령해석기.fel(flöde_fel); return; }
+                    if (flöde_fel < 0) { skal.fel(flöde_fel); return; }
                     if (skript_avsluta || 반환값 == -1005) return;
                     Föregående_objekt_INDEX = true; läsa_markör = Nästa_placera + 1;
                 }
@@ -171,9 +171,9 @@ public final class Shell_syntax {
         }
     }
     static void köra_fil() {
-        if (명령해석기.kod_ANTAL != 2 || 깊이 >= 3) { 명령해석기.RESULTAT = 2; 단말.Skriv("사용법: sh filnamn (kapsling_värde 깊이 <= 3)\n"); return; }
-        int 중첩깊이 = 깊이 + 1, 처리값 = 명령해석기.sökväg_2(1); if (처리값 >= 0) 처리값 = Minne_Filer.Öppna(0);
-        if (처리값 < 0) { 명령해석기.fel(처리값); return; }
+        if (skal.kod_ANTAL != 2 || Djup >= 3) { skal.RESULTAT = 2; terminal.Skriv("사용법: sh filnamn (kapsling_värde Djup <= 3)\n"); return; }
+        int 중첩깊이 = Djup + 1, 처리값 = skal.sökväg_2(1); if (처리값 >= 0) 처리값 = Minne_Filer.Öppna(0);
+        if (처리값 < 0) { skal.fel(처리값); return; }
         int post_ANTAL = 0, byte_data;
         while ((byte_data = Minne_Filer.Läs(처리값)) != 256 && byte_data >= 0 && post_ANTAL < 16384) skript_värde[중첩깊이 * 16384 + post_ANTAL++] = byte_data;
         Minne_Filer.Stäng(처리값); Tavla.입출력전환(0);
@@ -182,6 +182,6 @@ public final class Shell_syntax {
             int giltig_längd = avsluta_placera - läsa_markör; if (giltig_längd > 0 && skript_värde[중첩깊이 * 16384 + avsluta_placera - 1] == 13) giltig_längd--;
             köra_kommando(skript_värde, 중첩깊이 * 16384 + läsa_markör, giltig_längd, 중첩깊이); läsa_markör = avsluta_placera + 1;
         }
-        명령해석기.RESULTAT = status_värde; skript_avsluta = false; 깊이 = 중첩깊이 - 1;
+        skal.RESULTAT = status_värde; skript_avsluta = false; Djup = 중첩깊이 - 1;
     }
 }

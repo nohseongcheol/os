@@ -11,7 +11,7 @@ public final class lidhje {
         } catch (java.io.IOException GABIM) { throw CONVERT_përjashtim.I_O(GABIM); }
         catch (RuntimeException GABIM) { throw CONVERT_përjashtim.zbatoj_komandë(GABIM); }
     }
-    public 입력흐름 입력() throws I_O_përjashtim {
+    public 입력흐름 Hyrje() throws I_O_përjashtim {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException GABIM) { throw CONVERT_përjashtim.I_O(GABIM); }
         catch (RuntimeException GABIM) { throw CONVERT_përjashtim.zbatoj_komandë(GABIM); }
@@ -21,8 +21,8 @@ public final class lidhje {
         } catch (java.io.IOException GABIM) { throw CONVERT_përjashtim.I_O(GABIM); }
         catch (RuntimeException GABIM) { throw CONVERT_përjashtim.zbatoj_komandë(GABIM); }
     }
-    public void TIMEOUT(int 밀리초) throws I_O_përjashtim {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void TIMEOUT(int milisekondë) throws I_O_përjashtim {
+        try { 표준연결.setSoTimeout(milisekondë);
         } catch (java.io.IOException GABIM) { throw CONVERT_përjashtim.I_O(GABIM); }
         catch (RuntimeException GABIM) { throw CONVERT_përjashtim.zbatoj_komandë(GABIM); }
     }

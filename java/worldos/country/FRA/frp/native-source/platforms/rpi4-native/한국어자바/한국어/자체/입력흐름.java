@@ -15,8 +15,8 @@ public final class 입력흐름 {
         } catch (java.io.IOException Erròr) { throw 예외변환.입출력(Erròr); }
         catch (RuntimeException Erròr) { throw 예외변환.실행(Erròr); }
     }
-    public int 읽기(byte[] 자료, int Emprendre, int 길이) throws 입출력예외 {
-        try { return 표준흐름.read(자료, Emprendre, 길이);
+    public int 읽기(byte[] 자료, int Emprendre, int longior) throws 입출력예외 {
+        try { return 표준흐름.read(자료, Emprendre, longior);
         } catch (java.io.IOException Erròr) { throw 예외변환.입출력(Erròr); }
         catch (RuntimeException Erròr) { throw 예외변환.실행(Erròr); }
     }

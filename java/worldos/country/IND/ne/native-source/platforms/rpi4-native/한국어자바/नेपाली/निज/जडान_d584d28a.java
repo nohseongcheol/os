@@ -16,20 +16,20 @@ public final class जडान_d584d28a {
         } catch (java.io.IOException त्रुटि) { throw 예외변환.आगत_लगत(त्रुटि); }
         catch (RuntimeException त्रुटि) { throw 예외변환.कार्यान्वयन_गर्नुहोस्_आदेश(त्रुटि); }
     }
-    public 출력흐름 출력() throws 입출력예외 {
+    public 출력흐름 आगत() throws 입출력예외 {
         try { return new 출력흐름(표준연결.getOutputStream());
         } catch (java.io.IOException त्रुटि) { throw 예외변환.आगत_लगत(त्रुटि); }
         catch (RuntimeException त्रुटि) { throw 예외변환.कार्यान्वयन_गर्नुहोस्_आदेश(त्रुटि); }
     }
-    public void समय_सकियो(int 밀리초) throws 입출력예외 {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void समय_सकियो(int मिली_सेकेन्ड) throws 입출력예외 {
+        try { 표준연결.setSoTimeout(मिली_सेकेन्ड);
         } catch (java.io.IOException त्रुटि) { throw 예외변환.आगत_लगत(त्रुटि); }
         catch (RuntimeException त्रुटि) { throw 예외변환.कार्यान्वयन_गर्नुहोस्_आदेश(त्रुटि); }
     }
     public int 접속번호() { return 표준연결.getPort(); }
     public int 지역접속번호() { return 표준연결.getLocalPort(); }
     public boolean 닫힘() { return 표준연결.isClosed(); }
-    public boolean 연결됨() { return 표준연결.isConnected(); }
+    public boolean जडान_गरियो() { return 표준연결.isConnected(); }
     public void बन्दगर्नुहोस्() throws 입출력예외 {
         try { 표준연결.close();
         } catch (java.io.IOException त्रुटि) { throw 예외변환.आगत_लगत(त्रुटि); }

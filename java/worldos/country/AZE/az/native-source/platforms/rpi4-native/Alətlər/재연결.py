@@ -50,15 +50,15 @@ def İcra_Et():
     if 인수.tinycc:
         if not 인수.sdk:
             parser_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = 인수.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        inkişaf = 인수.sdk.resolve()
+        산술 = sorted((inkişaf / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (inkişaf / 'usr/include/stdio.h').is_file():
             parser_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [seçilmiş_sahə_VALUE for seçilmiş_sahə_VALUE in Sazlama if seçilmiş_sahə_VALUE != '-mgeneral-regs-only']
         təyinat_VALUE_a0fbc067 = 새묶음 / '번역기.o'
         icra_etmək_əmr([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', Project_kök / '시언어번역기', '-I', Project_kök / 'vendor/tinycc', '-I', Project_kök / 'istifadəçi',
-             '-I', qurmaq_sistem / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', Project_kök / '시언어번역기/번역기.c', '-o', təyinat_VALUE_a0fbc067])
+             '-I', qurmaq_sistem / 'ccompiler', '-isystem', inkişaf / 'usr/include', '-c', Project_kök / '시언어번역기/번역기.c', '-o', təyinat_VALUE_a0fbc067])
         icra_etmək_əmr([Birləşdirici, '--gc-sections', '-T', Project_kök / 'istifadəçi/keçid_Düzüm.ld', '-z', 'max-page-size=4096',
              '-o', qurmaq_sistem / 'user/cc.elf', qurmaq_sistem / 'user/start.o', qurmaq_sistem / 'user/runtime.o', təyinat_VALUE_a0fbc067] +
              [qurmaq_sistem / 'ccompiler' / (Ad + '.o') for Ad in ('ümumi_dil_icrası_Dəstək', 'İcra_Et', '미리번역', 'geri_qaytarmaq_körpü')] +

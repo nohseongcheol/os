@@ -2,7 +2,7 @@
 /** UTF-8 byte_VALOR 경계를 지키는 삽입/삭제, 방향키, Orde LOG_fila, Tab Completadas_VALOR. */
 public final class liña_Editor {
     static boolean liña_de_comandos;
-    static int[] LOG_fila = new int[16 * 1024], LOG_duración = new int[16], Store_VALOR = new int[4096], 후보 = new int[64];
+    static int[] LOG_fila = new int[16 * 1024], LOG_duración = new int[16], Store_VALOR = new int[4096], candidato = new int[64];
     static int LOG_CONTAR, LOG_fila_finalizar, ACHAR_VALOR, 저장길이, Tamaño, cursor_VALOR, 후보수, 후보길이, START_ventá;
     static boolean 가로보기;
     static String 명령들 = "help info pwd cd ls mkdir rmdir touch cp mv rm cat edit load hex echo clear wc grep head tail tee env export unset history sh source true false exit terminal gui vi javac java python pip jaot cc tcc ftpd sshd vncd seguro_shell remoto_mostrar run samples example tasks selftest ipconfig ip ifconfig ping route netstat ss ps top free df uptime poweroff";
@@ -19,7 +19,7 @@ public final class liña_Editor {
         if(byte_CONTAR<입력길이)return;
         for(int cargo_ÍNDICE=0;cargo_ÍNDICE<입력길이;cargo_ÍNDICE++)if(명령후보[cargo_ÍNDICE]!=명령해석기.Liña[cargo_ÍNDICE])return;
         후보수++;후보길이=byte_CONTAR+1;
-        for(int cargo_ÍNDICE=0;cargo_ÍNDICE<byte_CONTAR;cargo_ÍNDICE++)후보[cargo_ÍNDICE]=명령후보[cargo_ÍNDICE];후보[byte_CONTAR]=' ';
+        for(int cargo_ÍNDICE=0;cargo_ÍNDICE<byte_CONTAR;cargo_ÍNDICE++)candidato[cargo_ÍNDICE]=명령후보[cargo_ÍNDICE];candidato[byte_CONTAR]=' ';
     }
     static int frontal_VALOR(int 읽는자리) { if (읽는자리 > 0) { 읽는자리--; while (읽는자리 > 0 && (명령해석기.Liña[읽는자리] & 192) == 128) 읽는자리--; } return 읽는자리; }
     static int ATRÁS_VALOR(int 읽는자리) { if (읽는자리 < Tamaño) { 읽는자리++; while (읽는자리 < Tamaño && (명령해석기.Liña[읽는자리] & 192) == 128) 읽는자리++; } return 읽는자리; }
@@ -75,7 +75,7 @@ public final class liña_Editor {
         if (introdución_CONTAR < 총수 || introdución_CONTAR > 62) return;
         for (int Loop_ÍNDICE = 0; Loop_ÍNDICE < 총수; Loop_ÍNDICE++) if (datos_MATRIZ[START_cargo + Loop_ÍNDICE] != 명령해석기.Liña[접두말 + Loop_ÍNDICE]) return;
         후보수++; 후보길이 = introdución_CONTAR + 1;
-        for (int Loop_ÍNDICE = 0; Loop_ÍNDICE < introdución_CONTAR; Loop_ÍNDICE++) 후보[Loop_ÍNDICE] = datos_MATRIZ[START_cargo + Loop_ÍNDICE]; 후보[introdución_CONTAR] = 폴더번호 ? '/' : ' ';
+        for (int Loop_ÍNDICE = 0; Loop_ÍNDICE < introdución_CONTAR; Loop_ÍNDICE++) candidato[Loop_ÍNDICE] = datos_MATRIZ[START_cargo + Loop_ÍNDICE]; candidato[introdución_CONTAR] = 폴더번호 ? '/' : ' ';
     }
     static void Completadas_VALOR() {
         if (!liña_de_comandos || cursor_VALOR != Tamaño) return;
@@ -104,14 +104,14 @@ public final class liña_Editor {
         }
         if (후보수 != 1) { Panel.직렬쓰기(7); return; }
         for (int Loop_ÍNDICE = introdución_CONTAR; Loop_ÍNDICE < 후보길이 && Tamaño < 명령해석기.Liña.length - 1; Loop_ÍNDICE++) {
-            if (후보[Loop_ÍNDICE] == ' ' && Loop_ÍNDICE != 후보길이 - 1) 명령해석기.Liña[Tamaño++] = '\\';
-            명령해석기.Liña[Tamaño++] = 후보[Loop_ÍNDICE];
+            if (candidato[Loop_ÍNDICE] == ' ' && Loop_ÍNDICE != 후보길이 - 1) 명령해석기.Liña[Tamaño++] = '\\';
+            명령해석기.Liña[Tamaño++] = candidato[Loop_ÍNDICE];
         }
         cursor_VALOR = Tamaño; 다시();
     }
     static int 탈출읽기() {
-        int 시작점 = Panel.밀리초();
-        while (Panel.밀리초() - 시작점 < 80) { int byte_datos = Panel.직렬읽기(); if (byte_datos >= 0) return byte_datos; Panel.suspender_CPU(); }
+        int 시작점 = Panel.milisegundo();
+        while (Panel.milisegundo() - 시작점 < 80) { int byte_datos = Panel.직렬읽기(); if (byte_datos >= 0) return byte_datos; Panel.suspender_CPU(); }
         return -1;
     }
     static void 탈출() {

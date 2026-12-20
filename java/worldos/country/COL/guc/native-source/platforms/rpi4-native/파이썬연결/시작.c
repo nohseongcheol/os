@@ -78,9 +78,9 @@ int ka_yataayakalü_achuwalaa(int 미사용값) {
         mp_lexer_t *낱말해석기 = !strcmp(전달인수[0], "-c")
             ? mp_lexer_new_from_str_len(MP_QSTR__lt_stdin_gt_, 전달인수[1], strlen(전달인수[1]), 0)
             : mp_lexer_new_from_file(qstr_from_str(전달인수[0]));
-        qstr 이름 = 낱말해석기->source_name;
+        qstr anülia = 낱말해석기->source_name;
         mp_parse_tree_t anaatashajia_wunu_ulia = mp_parse(낱말해석기, MP_PARSE_FILE_INPUT);
-        mp_obj_t 명령열 = mp_compile(&anaatashajia_wunu_ulia, 이름, false);
+        mp_obj_t 명령열 = mp_compile(&anaatashajia_wunu_ulia, anülia, false);
         mp_call_function_0(명령열);
         nlr_pop();
     } else {
@@ -92,3 +92,5 @@ int ka_yataayakalü_achuwalaa(int 미사용값) {
     }
     mp_deinit(); return jamakua_iparülein_ajutuu;
 }
+
+extern __typeof__(ka_yataayakalü_achuwalaa) user_start __attribute__((alias("ka_yataayakalü_achuwalaa")));

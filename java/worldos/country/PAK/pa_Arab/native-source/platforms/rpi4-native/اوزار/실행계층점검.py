@@ -164,7 +164,7 @@ public class 수신점검 {
                     assert 'OUTBOUND_TCP_UDP_PASS' in متن and 'exit 0' in متن, متن
                     assert ہم_سر_قدر.수신됨 == {'tcp': 'TCP 한글\n'.encode(), 'udp': 'UDP 한글'.encode()}, ہم_سر_قدر.수신됨
                     assert not ہم_سر_قدر.오류들, ہم_سر_قدر.오류들
-                    رپورٹ_قدر['outbound_peers'] = {종류: کوائف.decode() for 종류, کوائف in ہم_سر_قدر.수신됨.items()}
+                    رپورٹ_قدر['outbound_peers'] = {قسم: کوائف.decode() for قسم, کوائف in ہم_سر_قدر.수신됨.items()}
                 처음 = len(لاگ_صف)
                 بھیجو('java 수신점검\n'.encode())
                 받기(b'INBOUND_READY\r\n', 처음)

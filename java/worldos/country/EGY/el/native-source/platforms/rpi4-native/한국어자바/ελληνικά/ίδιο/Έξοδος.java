@@ -5,5 +5,5 @@ public final class Έξοδος {
     private Έξοδος() {}
     public static void Εγγραφή(String Κείμενο) { System.out.print(Κείμενο); }
     public static void εγγράφω_γραμμή(String Κείμενο) { System.out.println(Κείμενο); }
-    public static void 수쓰기(int 수) { System.out.println(수); }
+    public static void 수쓰기(int αριθμός) { System.out.println(αριθμός); }
 }

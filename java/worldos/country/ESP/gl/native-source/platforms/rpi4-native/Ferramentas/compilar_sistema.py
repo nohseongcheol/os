@@ -35,7 +35,7 @@ def Executar_2():
     tipo_de_letra_datos = (Project_raíz / 'vendor/terminal-font.bin').read_bytes()
     if len(tipo_de_letra_datos) != 65616 * 32 or hashlib.sha256(tipo_de_letra_datos).hexdigest() != tipo_de_letra_información['sha256']:
         raise SystemExit('Terminal tipo_de_letra_VALOR Tamaño/SHA256 불일치')
-    exportar_táboa = {'jshell_interactive': '셸입출력.Tecnoloxía_da_información_TI_interactivo', 'jshell_output': '셸입출력.Saída', 'jshell_input': '셸입출력.입력', 'java_task': 'kernel.작업', 'jfs_path_start': 'Memoria_Ficheiros.camiño_START',
+    exportar_táboa = {'jshell_interactive': '셸입출력.Tecnoloxía_da_información_TI_interactivo', 'jshell_output': '셸입출력.Saída', 'jshell_input': '셸입출력.Entrada', 'java_task': 'kernel.작업', 'jfs_path_start': 'Memoria_Ficheiros.camiño_START',
                'jfs_path_byte': 'Memoria_Ficheiros.camiño_byte', 'jfs_open': 'Memoria_Ficheiros.Abrir',
                'jfs_read': 'Memoria_Ficheiros.Lectura', 'jfs_write': 'Memoria_Ficheiros.Escritura',
                'jfs_seek': 'Memoria_Ficheiros.buscar_cargo', 'jfs_close': 'Memoria_Ficheiros.Pechar',
@@ -58,7 +58,7 @@ def Executar_2():
         if símbolo_VALOR.startswith('jstream_') or símbolo_VALOR.startswith('jnet_') and símbolo_VALOR not in ('jnet_put', 'jnet_get'):
             exportar_táboa[símbolo_VALOR.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = exportar_táboa.pop(símbolo_VALOR)
     예제들 = ['public final class paquete { public static void 준비() {']
-    for CAMIÑO in sorted((Project_raíz / '예제').iterdir()):
+    for CAMIÑO in sorted((Project_raíz / 'exemplo').iterdir()):
         if CAMIÑO.is_file():
             예제들.append('명령해석기.estático_Ficheiro(%s, %s);' %
                 (json.dumps(CAMIÑO.name), json.dumps(CAMIÑO.read_text(encoding='utf-8'), ensure_ascii=True)))

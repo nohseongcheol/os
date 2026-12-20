@@ -156,12 +156,12 @@ void 파일전송살피기(void) {
         if (개수 < 0) { emisa_fudusa(); araba("426 Data connection failed\r\n"); break; }
         Tiro = 보드밀리초();
         if (개수 == 0) {
-            int 결과 = -1;
+            int botso = -1;
             if (!실패여부) {
                 int faele_mokgwakamogelo = pk_open(fudusa_leina, 쓰기전용 | 없으면만들기 | 내용비우기, 0600);
-                if (faele_mokgwakamogelo >= 0) { 결과 = pk_write(faele_mokgwakamogelo, fudusa_kemo, 사용량); pk_close(faele_mokgwakamogelo); }
+                if (faele_mokgwakamogelo >= 0) { botso = pk_write(faele_mokgwakamogelo, fudusa_kemo, 사용량); pk_close(faele_mokgwakamogelo); }
             }
-            int 성공여부 = !실패여부 && 결과 == (int)사용량; emisa_fudusa(); araba(성공여부 ? "226 Upload committed to RAM\r\n" : "552 File exceeds RAM limit or storage full\r\n"); break;
+            int 성공여부 = !실패여부 && botso == (int)사용량; emisa_fudusa(); araba(성공여부 ? "226 Upload committed to RAM\r\n" : "552 File exceeds RAM limit or storage full\r\n"); break;
         }
         if ((unsigned)개수 > sizeof(fudusa_kemo) - 사용량) 실패여부 = 1;
         if (!실패여부) { memcpy(fudusa_kemo + 사용량, tshedimosetso_thibela, 개수); 사용량 += 개수; }
@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == araba_lekanya) { araba_lekanya = 응답전송량 = 0; if (끝내기) gokaganyolola(); }
 }
+
+extern __typeof__(faele_fudusa_taolo) ftp_control __attribute__((alias("faele_fudusa_taolo")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

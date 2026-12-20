@@ -82,7 +82,7 @@ static struct {
     unsigned char לקבל[고리개수][מאגר_גודל];
     unsigned char שלח[고리개수][מאגר_גודל];
     uint16_t לצרוך_ערך, 생산;
-    int 물리주소, להכין, 속도;
+    int 물리주소, להכין, מְהִירוּת;
     uint32_t 집계[5];
     uintptr_t ודא_אמת_הבא_פריט;
 } קווי_ערך __attribute__((aligned(64)));
@@ -92,15 +92,15 @@ static void סנכרן(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 #endif
 }
-static void נקי_מטמון(void *נתונים, unsigned 길이, int לקבל) {
+static void נקי_מטמון(void *נתונים, unsigned אורך, int לקבל) {
 #ifndef JKOROS_GENET_TEST
-    uintptr_t 끝 = (uintptr_t)נתונים + 길이;
+    uintptr_t 끝 = (uintptr_t)נתונים + אורך;
     for (uintptr_t למען = (uintptr_t)נתונים & ~(uintptr_t)63; למען < 끝; למען += 64) {
         if (לקבל) __asm__ volatile("dc ivac, %0" :: "r"(למען) : "memory");
         else __asm__ volatile("dc cvac, %0" :: "r"(למען) : "memory");
     }
 #else
-    (void)נתונים; (void)길이; (void)לקבל;
+    (void)נתונים; (void)אורך; (void)לקבל;
 #endif
     סנכרן();
 }
@@ -191,8 +191,8 @@ int 유선장치있음(void) {
 err_t להכין_קווי_רשת(struct netif *התקן_ערך_e13f0cd9) {
     unsigned char למען[6];
     if (!유선장치있음() || !לוח_כתובת_ממשית(למען) || (למען[0] & 1)) return ERR_IF;
-    unsigned 합 = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) 합 |= למען[순번];
-    if (!합) return ERR_IF;
+    unsigned סְכוּם = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) סְכוּם |= למען[순번];
+    if (!סְכוּם) return ERR_IF;
     memset(&קווי_ערך, 0, sizeof(קווי_ערך));
     유선저장기(GENET_INTRL2_CPU_SET_MASK) = UINT32_MAX;
     유선저장기(GENET_RX_DMA_CTRL) = 유선저장기(GENET_TX_DMA_CTRL) = 0;
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *התקן_ערך_e13f0cd9) {
         물리읽기(BRGPHY_MII_BMSR);
         int מצב_ערך = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned פעולת_שירות_מצב = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = פעולת_שירות_מצב == 7 ? 1000 : פעולת_שירות_מצב == 5 ? 100 : פעולת_שירות_מצב == 2 ? 10 : 0;
-        קווי_ערך.속도 = מצב_ערך >= 0 && (מצב_ערך & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (קווי_ערך.속도) {
+        int מְהִירוּת = פעולת_שירות_מצב == 7 ? 1000 : פעולת_שירות_מצב == 5 ? 100 : פעולת_שירות_מצב == 2 ? 10 : 0;
+        קווי_ערך.מְהִירוּת = מצב_ערך >= 0 && (מצב_ערך & BRGPHY_BMSR_LINK) ? מְהִירוּת : 0;
+        if (קווי_ערך.מְהִירוּת) {
             uint32_t הגדרות = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             הגדרות &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = הגדרות | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             הגדרות = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = הגדרות | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = הגדרות | (מְהִירוּת == 1000 ? GENET_UMAC_CMD_SPEED_1000 : מְהִירוּת == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(התקן_ערך_e13f0cd9)) netif_set_link_up(התקן_ערך_e13f0cd9);
         } else if (netif_is_link_up(התקן_ערך_e13f0cd9)) netif_set_link_down(התקן_ערך_e13f0cd9);
     }
@@ -252,21 +252,21 @@ void 유선망살피기(struct netif *התקן_ערך_e13f0cd9) {
         unsigned עמדה_מדד = קווי_ערך.לצרוך_ערך % 고리개수;
         סנכרן();
         uint32_t מצב_ערך = 유선저장기(GENET_RX_DESC_STATUS(עמדה_מדד));
-        unsigned 길이 = (מצב_ערך & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((מצב_ערך & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || 길이 < 16 || 길이 > 1538) קווי_ערך.집계[4]++;
+        unsigned אורך = (מצב_ערך & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
+        uint32_t גְּבוּל = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((מצב_ערך & (גְּבוּל | GENET_RX_DESC_STATUS_RX_ERROR)) != גְּבוּל || אורך < 16 || אורך > 1538) קווי_ערך.집계[4]++;
         else {
-            נקי_מטמון(קווי_ערך.לקבל[עמדה_מדד], 길이, 1);
-            struct pbuf *נתונים = pbuf_alloc(PBUF_RAW, 길이 - 2, PBUF_POOL);
+            נקי_מטמון(קווי_ערך.לקבל[עמדה_מדד], אורך, 1);
+            struct pbuf *נתונים = pbuf_alloc(PBUF_RAW, אורך - 2, PBUF_POOL);
             if (!נתונים) קווי_ערך.집계[4]++;
-            else if (pbuf_take(נתונים, קווי_ערך.לקבל[עמדה_מדד] + 2, 길이 - 2) != ERR_OK || התקן_ערך_e13f0cd9->input(נתונים, התקן_ערך_e13f0cd9) != ERR_OK) {
+            else if (pbuf_take(נתונים, קווי_ערך.לקבל[עמדה_מדד] + 2, אורך - 2) != ERR_OK || התקן_ערך_e13f0cd9->input(נתונים, התקן_ערך_e13f0cd9) != ERR_OK) {
                 pbuf_free(נתונים); קווי_ערך.집계[4]++;
-            } else { קווי_ערך.집계[0]++; קווי_ערך.집계[1] += 길이 - 2; }
+            } else { קווי_ערך.집계[0]++; קווי_ערך.집계[1] += אורך - 2; }
         }
         받는주소(עמדה_מדד); סנכרן(); קווי_ערך.לצרוך_ערך++;
         유선저장기(GENET_RX_DMA_CONS_INDEX(고리번호)) = קווי_ערך.לצרוך_ערך;
     }
 }
 uint32_t 유선망집계(unsigned ערך_ערך) {
-    return ערך_ערך < 5 ? קווי_ערך.집계[ערך_ערך] : ערך_ערך == 5 ? קווי_ערך.속도 : ערך_ערך == 6 ? קווי_ערך.להכין : 0;
+    return ערך_ערך < 5 ? קווי_ערך.집계[ערך_ערך] : ערך_ערך == 5 ? קווי_ערך.מְהִירוּת : ערך_ערך == 6 ? קווי_ערך.להכין : 0;
 }

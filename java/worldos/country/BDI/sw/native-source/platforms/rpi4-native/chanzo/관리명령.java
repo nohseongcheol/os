@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (kielezo==10) return "zima";
         return "msaada";
     }
-    static String 설명(int kielezo) {
+    static String Maelezo(int kielezo) {
         if (kielezo==0) return "IPv4 settings: address, netmask, gateway";
         if (kielezo==1) return "IPv4 interface and route tools";
         if (kielezo==2) return "ICMP echo and round-trip time";

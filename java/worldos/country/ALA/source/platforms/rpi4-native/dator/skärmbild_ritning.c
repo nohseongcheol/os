@@ -9,8 +9,8 @@ extern int 자바그림범위(int,int,int,int),자바그림범위값(int),자바
 uintptr_t 보드표시화소읽기(uintptr_t 가로,uintptr_t bransch_placera){
     return 화소들&&가로<화면너비&&bransch_placera<화면높이?화소들[bransch_placera*skärmbild_RAD_Ord_ANTAL+가로]:0;
 }
-void 보드표시화소쓰기(uintptr_t 가로,uintptr_t bransch_placera,uintptr_t 색){
-    if(화소들&&가로<화면너비&&bransch_placera<화면높이)화소들[bransch_placera*skärmbild_RAD_Ord_ANTAL+가로]=(uint32_t)색;
+void 보드표시화소쓰기(uintptr_t 가로,uintptr_t bransch_placera,uintptr_t färg){
+    if(화소들&&가로<화면너비&&bransch_placera<화면높이)화소들[bransch_placera*skärmbild_RAD_Ord_ANTAL+가로]=(uint32_t)färg;
 }
 void Tavla_Förbereda_ritning(volatile uint32_t *data,unsigned 폭,unsigned längd_värde,unsigned avstånd_värde){
     화소들=data;화면너비=폭;화면높이=längd_värde;skärmbild_RAD_Ord_ANTAL=avstånd_värde/4;자바그림준비((int)폭,(int)längd_värde);
@@ -25,6 +25,10 @@ int 보드그림범위(int *가로,int *bransch_placera,int *폭,int *längd_vä
 }
 int Tavla_START_ritning(int 가로,int bransch_placera,int 폭,int längd_värde){return 자바그림시작(가로,bransch_placera,폭,längd_värde);}
 void Tavla_slut_ritning(void){자바그림마침();}
-uintptr_t Tavla_bildpunkt(uintptr_t 가로,uintptr_t bransch_placera,uintptr_t 색){return (unsigned)자바그림화소((int)가로,(int)bransch_placera,(int)색);}
-void Tavla_rektangel_Fyll(int 가로,int bransch_placera,int 폭,int längd_värde,uint32_t 색){자바사각그림(가로,bransch_placera,폭,längd_värde,(int)색);}
+uintptr_t Tavla_bildpunkt(uintptr_t 가로,uintptr_t bransch_placera,uintptr_t färg){return (unsigned)자바그림화소((int)가로,(int)bransch_placera,(int)färg);}
+void Tavla_rektangel_Fyll(int 가로,int bransch_placera,int 폭,int längd_värde,uint32_t färg){자바사각그림(가로,bransch_placera,폭,längd_värde,(int)färg);}
 void Tavla_markör(int 가로,int bransch_placera,unsigned form_värde){자바포인터(가로,bransch_placera,(int)form_värde);}
+
+extern __typeof__(Tavla_bildpunkt) board_pixel __attribute__((alias("Tavla_bildpunkt")));
+extern __typeof__(보드표시화소쓰기) board_framebuffer_write __attribute__((alias("보드표시화소쓰기")));
+extern __typeof__(보드표시화소읽기) board_framebuffer_read __attribute__((alias("보드표시화소읽기")));

@@ -3,7 +3,7 @@
 #include "파일규약.h"
 #define 편집용량 16384
 static unsigned char Testun[편집용량],dad_wneud_data[편집용량],복사자료[편집용량],mesur_data[1024];
-static int hyd_VALUE,INDEX_VALUE,맨위,왼쪽,변경됨,mewnosod,dad_wneud_hyd,위쪽,dad_wneud_Newidiadau,되돌림있음,copïo_hyd,사용량,COLUMNS=68,ROW_COUNT=19;
+static int hyd_VALUE,INDEX_VALUE,맨위,chwith,변경됨,mewnosod,dad_wneud_hyd,위쪽,dad_wneud_Newidiadau,되돌림있음,copïo_hyd,사용량,COLUMNS=68,ROW_COUNT=19;
 static char ffeil_cofnod_enw[64],Gorchymyn[128],FIND_cofnod[128];
 static const char *알림문="NORMAL  i:insert  :w:save  :q:quit";
 static unsigned yn_disgwyl_bysell;
@@ -17,24 +17,24 @@ static int 이전항목(int data_safle){if(data_safle){data_safle--;while(data_s
 static int Nesaf_eitem(int data_safle){if(data_safle<hyd_VALUE){data_safle++;while(data_safle<hyd_VALUE&&(Testun[data_safle]&192)==128)data_safle++;}return data_safle;}
 static int Gweithredu_2(int data_safle){while(data_safle>0&&Testun[data_safle-1]!='\n')data_safle--;return data_safle;}
 static int gorffen_OFFSET(int data_safle){while(data_safle<hyd_VALUE&&Testun[data_safle]!='\n')data_safle++;return data_safle;}
-static int 너비(unsigned cod_nod){return cod_nod>=196?2:1;}
-static int COLUMN(int data_safle){int cod_nod=0;for(int 순번=Gweithredu_2(data_safle);순번<data_safle;순번=Nesaf_eitem(순번))cod_nod+=Testun[순번]=='\t'?4-cod_nod%4:너비(Testun[순번]);return cod_nod;}
+static int lled(unsigned cod_nod){return cod_nod>=196?2:1;}
+static int COLUMN(int data_safle){int cod_nod=0;for(int 순번=Gweithredu_2(data_safle);순번<data_safle;순번=Nesaf_eitem(순번))cod_nod+=Testun[순번]=='\t'?4-cod_nod%4:lled(Testun[순번]);return cod_nod;}
 static void pwynt_gwirio(void){for(int 순번=0;순번<hyd_VALUE;순번++)dad_wneud_data[순번]=Testun[순번];dad_wneud_hyd=hyd_VALUE;위쪽=INDEX_VALUE;dad_wneud_Newidiadau=변경됨;되돌림있음=1;}
 static void 바이트지우기(int 출발위치,int 도착위치){pwynt_gwirio();for(int 순번=도착위치;순번<hyd_VALUE;순번++)Testun[출발위치+순번-도착위치]=Testun[순번];hyd_VALUE-=도착위치-출발위치;INDEX_VALUE=출발위치;변경됨=1;}
 static int 덧붙이기(const unsigned char *testun_data,int eitem_COUNT){if(eitem_COUNT>편집용량-hyd_VALUE){알림문="File full (16384 bytes)";return 0;}pwynt_gwirio();for(int 순번=hyd_VALUE-1;순번>=INDEX_VALUE;순번--)Testun[순번+eitem_COUNT]=Testun[순번];for(int 순번=0;순번<eitem_COUNT;순번++)Testun[INDEX_VALUE+순번]=testun_data[순번];hyd_VALUE+=eitem_COUNT;INDEX_VALUE+=eitem_COUNT;변경됨=1;return 1;}
-static void Ar_i_fyny(int 차이){int COLUMN_safle=COLUMN(INDEX_VALUE),data_safle=Gweithredu_2(INDEX_VALUE);if(차이<0){if(!data_safle)return;data_safle=Gweithredu_2(data_safle-1);}else{data_safle=gorffen_OFFSET(data_safle);if(data_safle==hyd_VALUE)return;data_safle++;}int cod_nod=0;while(data_safle<hyd_VALUE&&Testun[data_safle]!='\n'&&cod_nod<COLUMN_safle){cod_nod+=Testun[data_safle]=='\t'?4-cod_nod%4:너비(Testun[data_safle]);data_safle=Nesaf_eitem(data_safle);}INDEX_VALUE=data_safle;}
+static void Ar_i_fyny(int 차이){int COLUMN_safle=COLUMN(INDEX_VALUE),data_safle=Gweithredu_2(INDEX_VALUE);if(차이<0){if(!data_safle)return;data_safle=Gweithredu_2(data_safle-1);}else{data_safle=gorffen_OFFSET(data_safle);if(data_safle==hyd_VALUE)return;data_safle++;}int cod_nod=0;while(data_safle<hyd_VALUE&&Testun[data_safle]!='\n'&&cod_nod<COLUMN_safle){cod_nod+=Testun[data_safle]=='\t'?4-cod_nod%4:lled(Testun[data_safle]);data_safle=Nesaf_eitem(data_safle);}INDEX_VALUE=data_safle;}
 static void 화면그리기(void){
     if(INDEX_VALUE>hyd_VALUE)INDEX_VALUE=hyd_VALUE;if(맨위>INDEX_VALUE)맨위=Gweithredu_2(INDEX_VALUE);맨위=Gweithredu_2(맨위);
     int ROW_safle=0;for(int 순번=맨위;순번<INDEX_VALUE;순번++)if(Testun[순번]=='\n')ROW_safle++;
     while(ROW_safle>=ROW_COUNT-1){맨위=gorffen_OFFSET(맨위);if(맨위<hyd_VALUE)맨위++;ROW_safle--;}
-    int COLUMN_safle=COLUMN(INDEX_VALUE);if(COLUMN_safle<왼쪽)왼쪽=COLUMN_safle;if(COLUMN_safle-왼쪽>=COLUMNS-1)왼쪽=COLUMN_safle-COLUMNS+2;
+    int COLUMN_safle=COLUMN(INDEX_VALUE);if(COLUMN_safle<chwith)chwith=COLUMN_safle;if(COLUMN_safle-chwith>=COLUMNS-1)chwith=COLUMN_safle-COLUMNS+2;
     글내보내기("\033[?25l");int data_safle=맨위;
     for(int 반환값=0;반환값<ROW_COUNT-1;반환값++){
         symud_VALUE(반환값+1,1);글내보내기("\033[0m\033[2K");int cod_nod=0,그려진상태=0;
         if(data_safle>=hyd_VALUE&&반환값>ROW_safle){글내보내기("\033[90m~\033[0m");continue;}
         while(data_safle<hyd_VALUE&&Testun[data_safle]!='\n'){
-            int Nesaf_OFFSET=Nesaf_eitem(data_safle),너비값=Testun[data_safle]=='\t'?4-cod_nod%4:너비(Testun[data_safle]);
-            if(cod_nod>=왼쪽&&cod_nod-왼쪽+너비값<COLUMNS){
+            int Nesaf_OFFSET=Nesaf_eitem(data_safle),너비값=Testun[data_safle]=='\t'?4-cod_nod%4:lled(Testun[data_safle]);
+            if(cod_nod>=chwith&&cod_nod-chwith+너비값<COLUMNS){
                 if(Testun[data_safle]=='\t'){for(int 안쪽순번=0;안쪽순번<너비값;안쪽순번++)beit_data(' ');}else if(Testun[data_safle]<32||Testun[data_safle]==127){beit_data('?');}else for(int 안쪽순번=data_safle;안쪽순번<Nesaf_OFFSET;안쪽순번++)beit_data(Testun[안쪽순번]);그려진상태+=너비값;
             }cod_nod+=너비값;data_safle=Nesaf_OFFSET;
         }
@@ -45,7 +45,7 @@ static void 화면그리기(void){
     글내보내기("L");int llinell=1;for(int 순번=0;순번<INDEX_VALUE;순번++)if(Testun[순번]=='\n')llinell++;수치(llinell);글내보내기(" ");
     // A second status is printed only when it fits; command/message is ASCII.
     if(알림문){int eitem_COUNT=0;글내보내기(" | ");while(알림문[eitem_COUNT]&&eitem_COUNT<20)beit_data(알림문[eitem_COUNT++]);}
-    cyflwr_llun=0;글내보내기("\033[0m");symud_VALUE(ROW_safle+1,COLUMN_safle-왼쪽+1);글내보내기("\033[?25h");출력비우기();
+    cyflwr_llun=0;글내보내기("\033[0m");symud_VALUE(ROW_safle+1,COLUMN_safle-chwith+1);글내보내기("\033[?25h");출력비우기();
 }
 static int 누름값(void){
     if(yn_disgwyl_bysell){int 셋째순번=yn_disgwyl_bysell;yn_disgwyl_bysell=0;return 셋째순번;}

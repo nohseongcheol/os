@@ -69,7 +69,7 @@ def Rọ́ọ̀nù():
     ohun_èlò_alárídìmú_àkọsílẹ̀_ìṣe = json.loads((Ibi_ìpamọ́_ọ̀nà/'micropython-bisect==3.3.3.json').read_text())
     assert ohun_èlò_alárídìmú_àkọsílẹ̀_ìṣe['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Orúkọ, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import aami_àròpọ̀_nla\n', '검증꾸러미/계산.py': 'def aami_àròpọ̀_nla(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'iye=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         détà = 시험휠(Orúkọ, 파일들)
@@ -113,17 +113,17 @@ def Rọ́ọ̀nù():
     try:
         기다리기()
         ṣiṣẹ́_àṣẹ('pip --help', 'MicroPython orísun_ètò_afigijúwe 설치기')
-        fífi_ẹ̀dà_fáìlì_ṣọwọ́_Àwọn_fáìlì('오류시험.py', (기준/'시험/파이썬/한국어오류시험.py').read_bytes())
+        fífi_ẹ̀dà_fáìlì_ṣọwọ́_Àwọn_fáìlì('오류시험.py', (기준/'시험/Python/한국어오류시험.py').read_bytes())
         ṣiṣẹ́_àṣẹ('python 오류시험.py', '한국어 Fáìlì 예외 ridájú')
         ṣiṣẹ́_àṣẹ('pip install micropython-bisect==3.3.3 --port '+str(접속번호), 'ṣàgbékalẹ̀_iye 완료: micropython-bisect 3.3.3')
         ṣiṣẹ́_àṣẹ('python -c \'from bisect import insort as 순서대로넣기; iye=[1,5]; 순서대로넣기(iye,3); print(iye)\'', '[1, 3, 5]')
         ṣiṣẹ́_àṣẹ('python -m pip list', 'micropython-bisect 3.3.3')
         ṣiṣẹ́_àṣẹ('pip install micropython-bisect==3.3.3 --port '+str(접속번호), '이미 설치됨:')
         ṣiṣẹ́_àṣẹ('pip install jkoros-fixture==1.0 --port '+str(접속번호), 'ṣàgbékalẹ̀_iye 완료: jkoros-fixture')
-        ṣiṣẹ́_àṣẹ('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        ṣiṣẹ́_àṣẹ('python -c \'from 검증꾸러미 import aami_àròpọ̀_nla; print(aami_àròpọ̀_nla(20,22))\'', '\n42\n')
         ṣiṣẹ́_àṣẹ('pip install jkoros-syntax==1.0 --port '+str(접속번호), 'àkópọ̀ àṣìṣe:', 1)
         ṣiṣẹ́_àṣẹ('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 àṣìṣe 보존")\'', '구문 àṣìṣe 보존')
-        fífi_ẹ̀dà_fáìlì_ṣọwọ́_Àwọn_fáìlì('공간시험.py', (기준/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        fífi_ẹ̀dà_fáìlì_ṣọwọ́_Àwọn_fáìlì('공간시험.py', (기준/'시험/Python/꾸러미공간시험.py').read_bytes())
         ṣiṣẹ́_àṣẹ('python 공간시험.py '+str(접속번호), 'àkópọ̀ 공간 부족 되돌림 ridájú')
         ṣiṣẹ́_àṣẹ('pip uninstall jkoros-fixture', 'ṣèmúkúro_ìgbéwọlé 완료: jkoros-fixture')
         ṣiṣẹ́_àṣẹ('pip uninstall micropython-bisect', 'ṣèmúkúro_ìgbéwọlé 완료: micropython-bisect')

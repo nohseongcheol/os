@@ -9,7 +9,7 @@ import Català.propi.실행할일;
 import Català.propi.동작받이;
 import Català.propi.동작알림;
 
-/** propi 커널의 Swing Finestra: ca 입력 → Botó → LLEGIU_ME_eb81d7d9 SMS actualitzar. */
+/** propi 커널의 Swing Finestra: ca Entrada → Botó → LLEGIU_ME_eb81d7d9 SMS actualitzar. */
 public class ExempleFinestra implements 실행할일, 동작받이 {
     private Finestra 인사창;
     private SMS_camp nom_camp;
@@ -26,7 +26,7 @@ public class ExempleFinestra implements 실행할일, 동작받이 {
         인사창.afegir_element(인사말);
         인사창.afegir_element(new Etiqueta("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.mostrar_finestra();
-        Sortida.escriure_línia("GUI 예제 Prepara: ExempleFinestra");
+        Sortida.escriure_línia("GUI exemple Prepara: ExempleFinestra");
     }
 
     public void 인사하기() {

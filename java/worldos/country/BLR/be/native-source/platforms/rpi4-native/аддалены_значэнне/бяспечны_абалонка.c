@@ -31,7 +31,7 @@ static struct assh_session_s *кантакт_e05f319b;
 static struct assh_channel_s *канал_увядзенне;
 static int 듣는곳=-1,аднарангавы_значэнне=-1,인증됨,셸시작됨,каманда_друкаваць,скончыць_стан=-1,닫을예정,запуск_памылка,셸대기중;
 static uintptr_t кантакт_час,재접속시각,닫는시각;
-static unsigned char 입력줄[8192],출력줄[65536];
+static unsigned char Радок_уводу[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *Гульні_са_словамі_Тэкст,unsigned значэнне) {
     while(*Гульні_са_словамі_Тэкст)보드글자쓰기(*Гульні_са_словамі_Тэкст++);
@@ -45,12 +45,12 @@ static assh_status_t Падрыхтаваць_памяць(void *дадзены�
     if(!새주소)return ASSH_ERR_MEM;*адрас=새주소;return ASSH_OK;
 }
 static assh_status_t 난수준비(struct assh_context_s *дадзеныя,const struct assh_buffer_s *пачатковае_значэнне_значэнне) {
-    (void)дадзеныя;(void)пачатковае_значэнне_значэнне;unsigned char 시험[32];int 결과=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
-    return 결과?ASSH_ERR_CRYPTO:ASSH_OK;
+    (void)дадзеныя;(void)пачатковае_значэнне_значэнне;unsigned char 시험[32];int рэзультат=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
+    return рэзультат?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *дадзеныя,uint8_t *결과,size_t даўжыня_значэнне,uint_fast8_t 종류) {
+static assh_status_t 난수받기(struct assh_context_s *дадзеныя,uint8_t *рэзультат,size_t даўжыня_значэнне,uint_fast8_t 종류) {
     (void)дадзеныя;(void)종류;if(даўжыня_значэнне>65536)return ASSH_ERR_CRYPTO;
-    return 원격난수(결과,даўжыня_значэнне)?ASSH_ERR_CRYPTO:ASSH_OK;
+    return 원격난수(рэзультат,даўжыня_значэнне)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *дадзеныя){(void)дадзеныя;}
 static const struct assh_prng_s 난수기={난수준비,난수받기,난수끝};
@@ -61,11 +61,11 @@ static void закрыць_кантакт(void) {
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
 int 원격입력넣기(const unsigned char *дадзеныя,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=дадзеныя[순번];return 수;
+    if(수>sizeof(Радок_уводу)-입력수)return -11;
+    for(unsigned 순번=0;순번<수;순번++)Радок_уводу[(입력앞+입력수++)%sizeof(Радок_уводу)]=дадзеныя[순번];return 수;
 }
 int 원격입력(void) {
-    if(!입력수)return -1;int сімвал_значэнне_068c2631=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return сімвал_значэнне_068c2631;
+    if(!입력수)return -1;int сімвал_значэнне_068c2631=Радок_уводу[입력앞];입력앞=(입력앞+1)%sizeof(Радок_уводу);입력수--;return сімвал_значэнне_068c2631;
 }
 void 원격출력(unsigned char сімвал_значэнне_068c2631) {
     if(!셸시작됨||닫을예정)return;
@@ -97,8 +97,8 @@ static int Падрыхтаваць_абалонка(void) {
         if(ПАМЫЛКА){진단("SSH init error ",ПАМЫЛКА);assh_context_release(Кантэкст_значэнне);Кантэкст_значэнне=0;return -5;}
     }
     int порт_значэнне=통신끝점만들기(1);if(порт_значэнне<0)return порт_значэнне;통신주소재사용(порт_значэнне);
-    int 결과=망주소묶기(порт_значэнне,0,22);if(!결과)결과=연결기다리기(порт_значэнне);
-    if(결과<0){закрыць_Сетка(порт_значэнне);return 결과;}듣는곳=порт_значэнне;return 0;
+    int рэзультат=망주소묶기(порт_значэнне,0,22);if(!рэзультат)рэзультат=연결기다리기(порт_значэнне);
+    if(рэзультат<0){закрыць_Сетка(порт_значэнне);return рэзультат;}듣는곳=порт_значэнне;return 0;
 }
 uintptr_t 보드원격제어(uintptr_t 종류,uintptr_t Дзеянне) {
     if(종류==1)return(uint32_t)кіраванне_аддалены_дысплэй(Дзеянне);
@@ -137,7 +137,7 @@ static void 요청처리(struct assh_event_request_s *Падзея) {
         for(unsigned 순번=0;순번<даўжыня_значэнне;순번++)if(!Загад[순번])return;
         каманда_друкаваць=1;
     }else if(!같은말(&Падзея->type,"shell")||Падзея->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<даўжыня_значэнне+2)return;
+    if(sizeof(Радок_уводу)-입력수<даўжыня_значэнне+2)return;
     const unsigned char 지움=21,끝=13;
     원격입력넣기(&지움,1);if(даўжыня_значэнне)원격입력넣기(Загад,даўжыня_значэнне);원격입력넣기(&끝,1);
     셸시작됨=1;Падзея->reply=ASSH_CONNECTION_REPLY_SUCCESS;
@@ -186,9 +186,9 @@ void 원격살피기(void) {
         case ASSH_EVENT_USERAUTH_SERVER_PASSWORD: {
             struct assh_event_userauth_server_password_s *дадзеныя=&Падзея.userauth_server.password;
             if(같은말(&дадзеныя->username,"user")&&дадзеныя->password.size<=256&&!дадзеныя->new_password.size) {
-                unsigned char 요약[32];원격요약(дадзеныя->password.data,дадзеныя->password.size,요약);
-                unsigned 차이=0;for(unsigned 순번=0;순번<32;순번++)차이|=요약[순번]^셸암호요약[순번];memset(요약,0,32);
-                if(!차이)дадзеныя->result=ASSH_SERVER_PWSTATUS_SUCCESS;
+                unsigned char Зводка[32];원격요약(дадзеныя->password.data,дадзеныя->password.size,Зводка);
+                unsigned розніца=0;for(unsigned 순번=0;순번<32;순번++)розніца|=Зводка[순번]^셸암호요약[순번];memset(Зводка,0,32);
+                if(!розніца)дадзеныя->result=ASSH_SERVER_PWSTATUS_SUCCESS;
             }break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_SUCCESS: 인증됨=1;break;
@@ -203,7 +203,7 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *дадзеныя=&Падзея.connection.channel_data;
             if(!셸시작됨||дадзеныя->ch!=канал_увядзенне||дадзеныя->ext){끊기=1;break;}
-            unsigned 수=дадзеныя->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
+            unsigned 수=дадзеныя->data.size;if(수>sizeof(Радок_уводу)-입력수)수=sizeof(Радок_уводу)-입력수;
             for(unsigned 순번=0;순번<수;순번++)if(дадзеныя->data.data[순번]==4){скончыць_стан=0;수=순번;дадзеныя->transferred=дадзеныя->data.size;break;}
             원격입력넣기(дадзеныя->data.data,수);if(!дадзеныя->transferred)дадзеныя->transferred=수;
             if(!수&&скончыць_стан<0)쉬기=1;

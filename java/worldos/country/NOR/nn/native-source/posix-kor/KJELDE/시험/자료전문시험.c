@@ -21,11 +21,11 @@ int main(int 인수개수, char **argument_Liste) {
     stadfeste(BIND_ADDRESS(endepunkt_VALUE, (struct sockaddr *)&lokal_område, sizeof lokal_område) == 0);
     stadfeste(통신주소읽기(endepunkt_VALUE, (struct sockaddr *)&lokal_område, &lengd_VALUE) == 0 && ntohs(lokal_område.sin_port) >= 49152);
     stadfeste(BIND_ADDRESS(endepunkt_VALUE, (struct sockaddr *)&lokal_område, sizeof lokal_område) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    stadfeste(bind(둘째, (struct sockaddr *)&lokal_område, sizeof lokal_område) == -1 && errno == EADDRINUSE);
-    stadfeste(close(둘째) == 0);
-    둘째 = dup(endepunkt_VALUE);
-    stadfeste(close(endepunkt_VALUE) == 0); endepunkt_VALUE = 둘째;
+    int andre = socket(AF_INET, SOCK_DGRAM, 0);
+    stadfeste(bind(andre, (struct sockaddr *)&lokal_område, sizeof lokal_område) == -1 && errno == EADDRINUSE);
+    stadfeste(close(andre) == 0);
+    andre = dup(endepunkt_VALUE);
+    stadfeste(close(endepunkt_VALUE) == 0); endepunkt_VALUE = andre;
     node_VALUE_6a3b6fa7.sin_family = AF_INET; node_VALUE_6a3b6fa7.sin_port = 망차례짧은수(portnummer);
     stadfeste(dele_opp_Nettverk_ADDRESS(AF_INET, "10.0.2.2", &node_VALUE_6a3b6fa7.sin_addr) == 1);
     struct timeval vent_VALUE = {0, 200000};

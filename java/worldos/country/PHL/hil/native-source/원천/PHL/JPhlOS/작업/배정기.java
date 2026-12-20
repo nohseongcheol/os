@@ -52,17 +52,17 @@ public final class 배정기 {
     }
 
     public int 자식기다리기(과정 부모, int 자식식별자, boolean 기다리지않음) {
-        for (과정 후보 : 과정들.values()) {
-            if (후보.부모식별자() != 부모.식별자()) {
+        for (과정 pililion : 과정들.values()) {
+            if (pililion.부모식별자() != 부모.식별자()) {
                 continue;
             }
-            if (자식식별자 > 0 && 후보.식별자() != 자식식별자) {
+            if (자식식별자 > 0 && pililion.식별자() != 자식식별자) {
                 continue;
             }
-            if (후보.상태() == 과정상태.종료) {
-                int 결과 = (후보.종료값() & 0xff) << 8;
-                과정들.remove(Integer.valueOf(후보.식별자()));
-                return 결과;
+            if (pililion.상태() == 과정상태.종료) {
+                int hinimulatan = (pililion.종료값() & 0xff) << 8;
+                과정들.remove(Integer.valueOf(pililion.식별자()));
+                return hinimulatan;
             }
             return 기다리지않음 ? 0 : -11;
         }

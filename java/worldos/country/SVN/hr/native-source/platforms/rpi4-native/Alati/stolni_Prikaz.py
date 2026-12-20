@@ -17,10 +17,10 @@ from Izvrši_naredba import Naredba
 from local_input import create
 
 
-def EXACT_VALUE(소켓, Veličina):
+def EXACT_VALUE(Priključak, Veličina):
     podaci = bytearray()
     while len(podaci) < Veličina:
-        fragment_VALUE = 소켓.recv(Veličina - len(podaci))
+        fragment_VALUE = Priključak.recv(Veličina - len(podaci))
         if not fragment_VALUE: raise EOFError()
         podaci.extend(fragment_VALUE)
     return bytes(podaci)
@@ -127,7 +127,7 @@ class CONNECT_stolni:
         이전단추=0
         try:
             server_VALUE.connect(str(PUTANJA))
-            # početno_stanje 협상은 순서대로 끝낸다. 이후 Izlaz 가닥만 클라이언트에 쓴다.
+            # početno_stanje 협상은 순서대로 끝낸다. Nakon Izlaz 가닥만 클라이언트에 쓴다.
             klijent.sendall(EXACT_VALUE(server_VALUE,12))
             broj_verzije=EXACT_VALUE(klijent,12)
             if broj_verzije not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
@@ -153,10 +153,10 @@ class CONNECT_stolni:
                             if sakriven_VALUE:klijent.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             klijent.sendall(bytes([područje_VALUE])+머리)
                             for _ in range(unos_COUNT):
-                                pravokutnik=EXACT_VALUE(server_VALUE,12);가로,Okomito_položaj,폭,높이,šifriranje_VALUE=struct.unpack('>HHHHi',pravokutnik)
+                                pravokutnik=EXACT_VALUE(server_VALUE,12);가로,Okomito_položaj,폭,visina,šifriranje_VALUE=struct.unpack('>HHHHi',pravokutnik)
                                 if šifriranje_VALUE!=0:raise ValueError('unexpected framebuffer encoding: '+str(šifriranje_VALUE))
                                 klijent.sendall(pravokutnik)
-                                남음=폭*높이*화소바이트
+                                남음=폭*visina*화소바이트
                                 while 남음:
                                     podaci=EXACT_VALUE(server_VALUE,min(남음,65536));klijent.sendall(podaci);남음-=len(podaci)
                         elif područje_VALUE==1:
@@ -191,10 +191,10 @@ class CONNECT_stolni:
                     else: 자신.slati(bytes([30,1,단추들,koordinata_x&255,koordinata_x>>8,세로좌표&255,세로좌표>>8]))
                     continue
                 if područje_VALUE==6:
-                    tijelo_teksta=EXACT_VALUE(klijent,7); 길이=struct.unpack('>i',tijelo_teksta[3:])[0]
-                    if abs(길이)>65536: raise ValueError('clipboard too large')
-                    Tekst=EXACT_VALUE(klijent,abs(길이))
-                    if 길이>=0:
+                    tijelo_teksta=EXACT_VALUE(klijent,7); duljina=struct.unpack('>i',tijelo_teksta[3:])[0]
+                    if abs(duljina)>65536: raise ValueError('clipboard too large')
+                    Tekst=EXACT_VALUE(klijent,abs(duljina))
+                    if duljina>=0:
                         try: tipkovnica_unos.međuspremnik_VALUE=Tekst.decode('utf-8').encode('utf-8')
                         except UnicodeDecodeError: tipkovnica_unos.međuspremnik_VALUE=Tekst.decode('latin-1').encode('utf-8')
                         tipkovnica_unos.međuspremnik_VALUE=tipkovnica_unos.međuspremnik_VALUE[:65536].decode('utf-8','ignore').encode('utf-8')
@@ -208,7 +208,7 @@ class CONNECT_stolni:
                     if unos_COUNT>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(unos_COUNT)+'i',EXACT_VALUE(klijent,unos_COUNT*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 zadana_vrijednost Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 Zaslon 중계는 zadana_vrijednost Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     tijelo_teksta=struct.pack('>BHi',0,1,0)
                 elif područje_VALUE in (3,150): tijelo_teksta=EXACT_VALUE(klijent,9)
                 elif područje_VALUE==248:
@@ -225,10 +225,10 @@ class CONNECT_stolni:
         except (OSError,EOFError,ValueError) as GREŠKA:
             if str(GREŠKA): print('VNC client:',GREŠKA,file=sys.stderr,flush=True)
         finally:
-            for 소켓 in (klijent,server_VALUE):
-                try: 소켓.shutdown(socket.SHUT_RDWR)
+            for Priključak in (klijent,server_VALUE):
+                try: Priključak.shutdown(socket.SHUT_RDWR)
                 except OSError: pass
-                소켓.close()
+                Priključak.close()
 
 
 def izvršiti_stolni(broj_priključka=5902, mreža=False, prijenos_datoteka_broj_priključka=2121, 전달규칙들=(), razlučivost_VALUE=(640, 480), gost_adresa=None, domaćin_adresa='127.0.0.1'):

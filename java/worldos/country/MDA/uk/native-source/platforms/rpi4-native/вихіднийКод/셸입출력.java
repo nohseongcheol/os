@@ -15,7 +15,7 @@ public final class 셸입출력 {
         else 출력자료[출력길이++] = значення;
         return 1;
     }
-    public static int 입력() {
+    public static int вхід() {
         if (вихідний_файл >= 3) { int 처리값 = ФайлиПамʼяті.Читання(вихідний_файл); return 처리값 == 256 ? -2 : 처리값; }
         if (파이프입력) return 입력위치 < 입력길이 ? 입력자료[입력위치++] : -2;
         return -3; // UART로 Уперед_значення

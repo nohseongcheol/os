@@ -26,7 +26,7 @@ static unsigned char 송신자료[32768];
 static unsigned 송신앞자리, 송신개수;
 static uint32_t 받은전문수, 보낸전문수, 받은바이트수, 보낸바이트수, 버린전문수;
 typedef struct {
-    int 유형, 수신창구, 대기중, 연결됨, 파일끝, 오류;
+    int 유형, 수신창구, 대기중, 연결됨, 파일끝, قاتە;
     struct tcp_pcb *연결제어;
     struct udp_pcb *전문제어;
     unsigned 맨앞, 항목수;
@@ -74,8 +74,8 @@ void 통신망준비(void) {
     netif_set_default(&연결장치); netif_set_up(&연결장치);if(!유선사용)netif_set_link_up(&연결장치); 준비됨 = 1;
     원격준비();
 }
-static err_t 수신됨(void *부가인수, struct tcp_pcb *통신제어블록, struct pbuf *자료위치, err_t 오류) {
-    통신끝점 *문자열값 = 부가인수; (void)통신제어블록; (void)오류;
+static err_t 수신됨(void *부가인수, struct tcp_pcb *통신제어블록, struct pbuf *자료위치, err_t قاتە) {
+    통신끝점 *문자열값 = 부가인수; (void)통신제어블록; (void)قاتە;
     if (!자료위치) { 문자열값->파일끝 = 1; return ERR_OK; }
     if (자료위치->tot_len > sizeof(문자열값->자료) - 문자열값->항목수) return ERR_MEM;
     unsigned 현재위치 = (문자열값->맨앞 + 문자열값->항목수) % sizeof(문자열값->자료);
@@ -84,13 +84,13 @@ static err_t 수신됨(void *부가인수, struct tcp_pcb *통신제어블록, s
     }
     문자열값->항목수 += 자료위치->tot_len; pbuf_free(자료위치); return ERR_OK;
 }
-static void 실패여부(void *부가인수, err_t 오류) { 통신끝점 *문자열값 = 부가인수; 문자열값->연결제어 = 0; 문자열값->오류 = 오류번호(오류); }
+static void 실패여부(void *부가인수, err_t قاتە) { 통신끝점 *문자열값 = 부가인수; 문자열값->연결제어 = 0; 문자열값->قاتە = 오류번호(قاتە); }
 static void 되부름목록(통신끝점 *문자열값) { tcp_arg(문자열값->연결제어, 문자열값); tcp_recv(문자열값->연결제어, 수신됨); tcp_err(문자열값->연결제어, 실패여부); }
-static err_t 연결됨(void *부가인수, struct tcp_pcb *통신제어블록, err_t 오류) {
-    통신끝점 *문자열값 = 부가인수; (void)통신제어블록; if (오류) 문자열값->오류 = 오류번호(오류); else 문자열값->연결됨 = 1; return ERR_OK;
+static err_t 연결됨(void *부가인수, struct tcp_pcb *통신제어블록, err_t قاتە) {
+    통신끝점 *문자열값 = 부가인수; (void)통신제어블록; if (قاتە) 문자열값->قاتە = 오류번호(قاتە); else 문자열값->연결됨 = 1; return ERR_OK;
 }
-static err_t 연결받음(void *부가인수, struct tcp_pcb *통신제어블록, err_t 오류) {
-    통신끝점 *부모항목 = 부가인수; if (오류) return 오류;
+static err_t 연결받음(void *부가인수, struct tcp_pcb *통신제어블록, err_t قاتە) {
+    통신끝점 *부모항목 = 부가인수; if (قاتە) return قاتە;
     int 파일기술자 = 예약하기(1); if (파일기술자 < 0) return ERR_MEM;
     통신끝점 *문자열값 = &통신끝점들[파일기술자]; 문자열값->연결제어 = 통신제어블록; 문자열값->연결됨 = 1; 문자열값->대기중 = (int)(부모항목 - 통신끝점들);
     문자열값->상대주소 = lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(&통신제어블록->remote_ip))); 문자열값->상대창구번호 = 통신제어블록->remote_port;
@@ -130,7 +130,7 @@ int 연결기다리기(int 파일기술자) {
 }
 int 망연결하기(int 파일기술자, uint32_t 주소, unsigned 접속번호) {
     통신끝점 *문자열값 = 얻기(파일기술자); if (!문자열값 || 문자열값->유형 != 1) return -9;
-    if (문자열값->오류) return 문자열값->오류;
+    if (문자열값->قاتە) return 문자열값->قاتە;
     if (문자열값->연결됨) return 0;
     if (문자열값->상대창구번호) return -115;
     if (!접속번호 || 접속번호 > 65535 || !주소) return -22;
@@ -145,14 +145,14 @@ int 망연결받기(int 파일기술자) {
 }
 int 통신읽기(int 파일기술자, void *자료, unsigned 개수) {
     통신끝점 *문자열값 = 얻기(파일기술자); if (!문자열값 || 문자열값->유형 != 1) return -9;
-    if (!개수) return 0; if (!문자열값->항목수) return 문자열값->오류 ? 문자열값->오류 : 문자열값->파일끝 ? 0 : -11;
+    if (!개수) return 0; if (!문자열값->항목수) return 문자열값->قاتە ? 문자열값->قاتە : 문자열값->파일끝 ? 0 : -11;
     if (개수 > 문자열값->항목수) 개수 = 문자열값->항목수;
     for (unsigned 순번 = 0; 순번 < 개수; 순번++) { ((unsigned char *)자료)[순번] = 문자열값->자료[문자열값->맨앞]; 문자열값->맨앞 = (문자열값->맨앞 + 1) % sizeof(문자열값->자료); }
     문자열값->항목수 -= 개수; if (문자열값->연결제어) tcp_recved(문자열값->연결제어, 개수); return 개수;
 }
 int 통신쓰기(int 파일기술자, const void *자료, unsigned 개수) {
     통신끝점 *문자열값 = 얻기(파일기술자); if (!문자열값 || 문자열값->유형 != 1) return -9;
-    if (문자열값->오류) return 문자열값->오류; if (!문자열값->연결제어 || !문자열값->연결됨) return -107;
+    if (문자열값->قاتە) return 문자열값->قاتە; if (!문자열값->연결제어 || !문자열값->연결됨) return -107;
     if (!개수) return 0; if (개수 > tcp_sndbuf(문자열값->연결제어)) 개수 = tcp_sndbuf(문자열값->연결제어);
     if (!개수) return -11; if (개수 > 1024) 개수 = 1024;
     err_t 보조항목 = tcp_write(문자열값->연결제어, 자료, 개수, TCP_WRITE_FLAG_COPY); if (보조항목) return 오류번호(보조항목);
@@ -233,7 +233,7 @@ uint32_t 망상태읽기(unsigned 항목, unsigned 번호) {
     if (항목 == 11) return 통신접속번호(번호);
     if (항목 == 12) return 끝점->상대주소;
     if (항목 == 13) return 끝점->상대창구번호;
-    if (항목 == 14) return 끝점->수신창구 ? 1 : 끝점->파일끝 ? 3 : 끝점->오류 ? 4 : 끝점->연결됨 ? 2 : 0;
+    if (항목 == 14) return 끝점->수신창구 ? 1 : 끝점->파일끝 ? 3 : 끝점->قاتە ? 4 : 끝점->연결됨 ? 2 : 0;
     if (항목 == 15) return 끝점->항목수;
     if (항목 == 16) {
         const ip_addr_t *주소 = 끝점->유형 == 1 && 끝점->연결제어 ? &끝점->연결제어->local_ip :
@@ -309,3 +309,20 @@ int 응답시험읽기(unsigned 항목) {
     통신망살피기();
     return 항목 == 0 ? 응답상태 : 항목 == 1 ? (int)응답시간 : 항목 == 2 ? (int)응답차례 : -22;
 }
+
+extern __typeof__(망연결받기) net_accept __attribute__((alias("망연결받기")));
+extern __typeof__(망연결하기) net_connect __attribute__((alias("망연결하기")));
+extern __typeof__(망주소묶기) net_bind __attribute__((alias("망주소묶기")));
+extern __typeof__(상대접속번호) net_peer_port __attribute__((alias("상대접속번호")));
+extern __typeof__(상대통신주소) net_peer_address __attribute__((alias("상대통신주소")));
+extern __typeof__(연결기다리기) net_listen __attribute__((alias("연결기다리기")));
+extern __typeof__(전문받기) net_recvfrom __attribute__((alias("전문받기")));
+extern __typeof__(전문보내기) net_sendto __attribute__((alias("전문보내기")));
+extern __typeof__(통신끝점만들기) net_socket __attribute__((alias("통신끝점만들기")));
+extern __typeof__(통신닫기) net_close __attribute__((alias("통신닫기")));
+extern __typeof__(통신망살피기) network_poll __attribute__((alias("통신망살피기")));
+extern __typeof__(통신망준비) network_init __attribute__((alias("통신망준비")));
+extern __typeof__(통신쓰기) net_write __attribute__((alias("통신쓰기")));
+extern __typeof__(통신읽기) net_read __attribute__((alias("통신읽기")));
+extern __typeof__(통신접속번호) net_port __attribute__((alias("통신접속번호")));
+extern __typeof__(통신주소재사용) net_reuse __attribute__((alias("통신주소재사용")));

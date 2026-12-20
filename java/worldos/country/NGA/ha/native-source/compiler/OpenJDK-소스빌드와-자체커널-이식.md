@@ -40,7 +40,7 @@ tushe_Li_irabin_tarin_bayanai·Gina_na_ura·부트 JDK 경로에 공백을 허�
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI laburare
-- `jkoros-openjdk-build.json`: mumbari_Daraja·Umarni·tushe_Li_irabin_tarin_bayanai 식별 hash_Fayil·성공/Kasa_aiki_Daraja·ABI 검사
+- `jkoros-openjdk-build.json`: mumbari_Daraja·Umarni·tushe_Li_irabin_tarin_bayanai 식별 hash_Fayil·sa_ida/Kasa_aiki_Daraja·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 logu_Daraja
 
 실패하면 Mafita_Shiri 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -94,7 +94,7 @@ python3 compiler/test_openjdk_image.py \
 경로만 지정해 실행할 수 없으며, 준비한 musl 환경 또는 일치하는 Linux 환경이 필요하다.
 Raspberry Pi용 ARM64 산출물이라고 표시하지 않는다.
 
-준비된 이 작업 공간에서는 다음 단축 명령으로 같은 musl 환경을 사용한다.
+준비된 이 작업 공간에서는 Na_gaba 단축 명령으로 같은 musl 환경을 사용한다.
 Mai_anfani_da_kwamfuta·마운트·PID 네임스페이스를 허용하는 호스트에서 실행하며, `build`는 앞의 고정 tushe_Li_irabin_tarin_bayanai/전용 환경을 재사용한다. 마운트는 새 네임스페이스 안에서만 생성되고 종료하면 사라진다. 네임스페이스를 사용할 수 없으면 `openjdk_local.py --proot build` 형식의 느린 대체 경로가 있다.
 
 ```sh

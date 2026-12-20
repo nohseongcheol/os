@@ -66,7 +66,7 @@ makinë_Word 보드원시글자읽기(void) {
     return VALUE & 255;
 }
 makinë_Word 보드글자읽기(void) {
-    network_poll();
+    통신망살피기();
     static unsigned 꾸러미안쪽,사용량; static unsigned char paketë_të_dhëna[6];
     if(Terminali_në_pritje())return (uint32_t)-4096;
     if(흐름목록){int32_t kodi_i_karakterit=자바셸입력();if(kodi_i_karakterit!=-3)return (uint32_t)kodi_i_karakterit;}
@@ -88,8 +88,8 @@ makinë_Word panel_Ndal(makinë_Word status_VALUE) {
     직렬글출력("\r\nHALTED "); 직렬열여섯진출력(status_VALUE); 직렬글출력("\r\n");
     for (;;) __asm__ volatile("wfe");
 }
-void 커널중단(const char *까닭) __attribute__((noreturn));
-void 커널중단(const char *까닭) { 직렬글출력("\r\nPANIC: "); 직렬글출력(까닭); panel_Ndal(1); __builtin_unreachable(); }
+void 커널중단(const char *arsye) __attribute__((noreturn));
+void 커널중단(const char *arsye) { 직렬글출력("\r\nPANIC: "); 직렬글출력(arsye); panel_Ndal(1); __builtin_unreachable(); }
 void panel_përjashtim(makinë_Word përjashtim_status, makinë_Word komandë_pozicioni, makinë_Word i_pavlefshëm_email) {
     직렬글출력("\r\nEXCEPTION ESR="); 직렬열여섯진출력(përjashtim_status);
     직렬글출력(" PC="); 직렬열여섯진출력(komandë_pozicioni); 직렬글출력(" FAR="); 직렬열여섯진출력(i_pavlefshëm_email);
@@ -118,11 +118,11 @@ void 보드준비(void) {
     kuti_postare_të_dhëna[0] = 36; kuti_postare_të_dhëna[1] = 0; kuti_postare_të_dhëna[2] = 0x38002; kuti_postare_të_dhëna[3] = 12;
     kuti_postare_të_dhëna[4] = 0; kuti_postare_të_dhëna[5] = 2; kuti_postare_të_dhëna[6] = 48000000; kuti_postare_të_dhëna[7] = 0; kuti_postare_të_dhëna[8] = 0;
     int 시계정상 = kuti_postare();
-    uint32_t 속도 = 시계정상 && kuti_postare_të_dhëna[6] >= 1843200 ? kuti_postare_të_dhëna[6] : 48000000;
+    uint32_t shpejtësi = 시계정상 && kuti_postare_të_dhëna[6] >= 1843200 ? kuti_postare_të_dhëna[6] : 48000000;
     kuti_postare_të_dhëna[0]=32; kuti_postare_të_dhëna[1]=0; kuti_postare_të_dhëna[2]=0x10005; kuti_postare_të_dhëna[3]=8; kuti_postare_të_dhëna[4]=0;
     kuti_postare_të_dhëna[5]=kuti_postare_të_dhëna[6]=kuti_postare_të_dhëna[7]=0;
     if (kuti_postare() && kuti_postare_të_dhëna[4]==0x80000008u) 팔기억킬로바이트=kuti_postare_të_dhëna[6]/1024;
-    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)속도 * 4 + 57600) / 115200);
+    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)shpejtësi * 4 + 57600) / 115200);
     makinë_regjistroj(직렬장치 + 0x44) = 0x7ff;
     makinë_regjistroj(직렬장치 + 0x24) = 육십사배나눔수 / 64;
     makinë_regjistroj(직렬장치 + 0x28) = 육십사배나눔수 % 64;
@@ -132,15 +132,15 @@ void 보드준비(void) {
     기억장벽();
     직렬글출력("JKOROS AARCH64 BARE METAL\r\n");
     사용자체계준비();
-    network_init();
+    Përgatit_rrjet();
 }
-makinë_Word panel_FTP(makinë_Word Veprim) { return (uint32_t)ftp_control((int)Veprim); }
+makinë_Word panel_FTP(makinë_Word Veprim) { return (uint32_t)skedar_transferim_kontroll((int)Veprim); }
 makinë_Word panel_rrjet_status(makinë_Word futje_VALUE, makinë_Word INDEX) { return 망상태읽기(futje_VALUE, INDEX); }
 makinë_Word panel_rrjet_cilësimet(makinë_Word Veprim, makinë_Word email, makinë_Word maskë_VALUE, makinë_Word portëkalimi_VALUE) { return (uint32_t)konfiguroj_rrjet(Veprim, email, maskë_VALUE, portëkalimi_VALUE); }
 makinë_Word panel_dërgoj_përgjigje(makinë_Word email, makinë_Word renditja_VALUE) { return (uint32_t)응답시험시작(email, renditja_VALUE); }
 makinë_Word 보드응답읽기(makinë_Word futje_VALUE) { return (uint32_t)응답시험읽기(futje_VALUE); }
 makinë_Word 보드전원끄기(void) {
-    ftp_control(0);
+    skedar_transferim_kontroll(0);
     for (unsigned INDEX=0; INDEX<32; INDEX++) mbyll_rrjet(INDEX);
     for (unsigned INDEX=0; INDEX<4; INDEX++) panel_kontroll_përdoruesi(32+INDEX);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -177,7 +177,7 @@ makinë_Word 보드화면기억공간(void) {
         0
     };
     for (size_t 순번 = 0; 순번 < sizeof(요청)/4; 순번++) kuti_postare_të_dhëna[순번] = 요청[순번];
-    // 위 메시지의 aktual_të_dhëna 길이를 사용: 태그 추가 시 gjatësi_VALUE 불일치를 방지한다.
+    // Lartë 메시지의 aktual_të_dhëna 길이를 사용: 태그 추가 시 gjatësi_VALUE 불일치를 방지한다.
     kuti_postare_të_dhëna[0] = sizeof(요청);
     if (!kuti_postare()) return 0;
     const unsigned 응답들[] = {4, 9, 14, 18, 22, 27, 32};
@@ -207,7 +207,7 @@ static int 현재작업;
 extern void Konteksti_SWITCH(Konteksti *, Konteksti *);
 extern void 자바작업(int32_t);
 makinë_Word panel_YIELD(void) {
-    network_poll();
+    통신망살피기();
     int 이전 = 현재작업, Tjetër_njësi = (이전 + 1) % 3;
     while (Tjetër_njësi != 이전 && !teknologjia_e_informacionit_Vrap[Tjetër_njësi]) Tjetër_njësi = (Tjetër_njësi + 1) % 3;
     if (Tjetër_njësi != 이전) {
@@ -248,3 +248,20 @@ makinë_Word panel_pyetja_sistem(makinë_Word futje_VALUE, makinë_Word INDEX) {
     return 0;
 }
 int *pk_errno_location(void) { static int 오류들[3]; return &오류들[현재작업]; }
+
+extern __typeof__(panel_FTP) board_ftp __attribute__((alias("panel_FTP")));
+extern __typeof__(panel_Ndal) board_stop __attribute__((alias("panel_Ndal")));
+extern __typeof__(panel_YIELD) board_yield __attribute__((alias("panel_YIELD")));
+extern __typeof__(panel_detyrë_Krijo) board_task_create __attribute__((alias("panel_detyrë_Krijo")));
+extern __typeof__(panel_detyrë_status) board_task_state __attribute__((alias("panel_detyrë_status")));
+extern __typeof__(panel_kanal) board_channel __attribute__((alias("panel_kanal")));
+extern __typeof__(panel_përjashtim) board_exception __attribute__((alias("panel_përjashtim")));
+extern __typeof__(보드글자쓰기) board_putc __attribute__((alias("보드글자쓰기")));
+extern __typeof__(보드글자읽기) board_getc __attribute__((alias("보드글자읽기")));
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));
+extern __typeof__(보드예외수준) board_el __attribute__((alias("보드예외수준")));
+extern __typeof__(보드원시글자읽기) board_raw_getc __attribute__((alias("보드원시글자읽기")));
+extern __typeof__(보드준비) board_init __attribute__((alias("보드준비")));
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(보드흐름설정) board_streams __attribute__((alias("보드흐름설정")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

@@ -19,10 +19,10 @@ def 실행():
             for a_lakaa_ajutuu in range(2):
                 출력 = 기계.aluwataaya('java FileDemo', ['65\r\n255\r\n66\r\n-1\r\n', 'JAVA FILE IO PASS', 'Exit: 0'])
             목록 = 기계.aluwataaya('ls', ['java.txt  3 bytes'])
-            크기 = int(re.search(r'FileDemo.class\s+(\d+) bytes', 목록)[1])
+            Ajaꞌapüin = int(re.search(r'FileDemo.class\s+(\d+) bytes', 목록)[1])
             with tempfile.TemporaryDirectory(prefix='jkoros-stream-class-') as 임시:
                 anaajaalee_ajutuu = Path(임시)
-                게스트파일(기계, 2, 크기, anaajaalee_ajutuu / 'FileDemo.class')
+                게스트파일(기계, 2, Ajaꞌapüin, anaajaalee_ajutuu / 'FileDemo.class')
                 epiajatü = subprocess.check_output(['java', '-Xverify:all', '-cp', str(anaajaalee_ajutuu), 'FileDemo'], cwd=str(anaajaalee_ajutuu), universal_newlines=True)
                 assert epiajatü == '65\n255\n66\n-1\nJAVA FILE IO PASS\n', epiajatü
                 assert (anaajaalee_ajutuu / 'java.txt').read_bytes() == b'A\xffB'

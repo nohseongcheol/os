@@ -63,7 +63,7 @@ def 압축풀기(фајл_унос_име, подаци, Назив, верзи�
                 ПУТАЊА = унос_вриједност.filename.rstrip('/')
                 потврдити_пут(ПУТАЊА, False)
                 if (унос_вриједност.external_attr >> 16) & 0o170000 == 0o120000:
-                    raise ValueError('심볼릭 링크는 설치할 수 없습니다.')
+                    raise ValueError('심볼릭 링크는 설치할 број 없습니다.')
                 if унос_вриједност.filename.endswith('/'):
                     continue
                 if '.dist-info/' in ПУТАЊА:

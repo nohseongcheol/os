@@ -1,19 +1,19 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** ARM64 இயந்திரம் 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
+/** ARM64 இயந்திரம் எல்லை. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class போர்டு {
     public static native int 표시화소읽기(int 가로, int வெர்டிகல்_நிலை);
-    public static native void எழுது_காட்சி_படக்_கூறு(int 가로, int வெர்டிகல்_நிலை, int 색);
+    public static native void எழுது_காட்சி_படக்_கூறு(int 가로, int வெர்டிகல்_நிலை, int நிறம்);
     public static native int நிழலிடல்(int 종류, int செயல்);
     public static native void முடி_தொலைநிலை_கட்டளை(int நிலை_மதிப்பு_e10195a1);
     public static native void தொலைநிலை_காத்திரு(int நிலை_மதிப்பு_e10195a1);
     public static native void 직렬쓰기(int மதிப்பு);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int மில்லிவிநாடி();
     public static native int செயலி_அனுமதி_நிலை();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int வெர்டிகல்_நிலை, int 색);
+    public static native void 화면점(int 가로, int வெர்டிகல்_நிலை, int நிறம்);
     public static native void இடைநீக்கம்_செய்யப்பட்டது_செயலி();
     public static native int உருவாக்கு_பணி(int அடைவு);
     public static native int பணி_நிலை(int அடைவு);

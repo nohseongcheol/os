@@ -6,40 +6,40 @@ public final class 명령해석기 {
     static boolean 앞줄복귀 = false;
     static boolean 줄넘침 = false;
 
-    static boolean 명령(String 이름) {
-        if (길이 < 이름.length()) return false;
-        for (int 번호 = 0; 번호 < 이름.length(); 번호++)
-            if (입력[번호] != 이름.charAt(번호)) return false;
-        return 길이 == 이름.length() || 입력[이름.length()] == ' ';
+    static boolean 명령(String Назва) {
+        if (길이 < Назва.length()) return false;
+        for (int 번호 = 0; 번호 < Назва.length(); 번호++)
+            if (입력[번호] != Назва.charAt(번호)) return false;
+        return 길이 == Назва.length() || 입력[Назва.length()] == ' ';
     }
 
     static void 도움말() {
         문자단말.쓰기("help | info | mem | alloc | free N | echo TEXT | clear | test | halt\n");
         문자단말.쓰기("apps | run NAME [ARGS] | net\n");
         문자단말.쓰기("ls | cat FILE | edit FILE | rm FILE | javac FILE.java | java CLASS [ARGS]\n");
-        문자단말.쓰기("sync (연결된 JKSTORE1 저장 장치에 파일 보존)\n");
+        문자단말.쓰기("sync (연결된 JKSTORE1 저장 장치에 Файл 보존)\n");
     }
 
     static void 처리() {
         if (길이 == 0) return;
         if (명령("help")) 도움말();
         else if (명령("sync")) {
-            int 결과 = 파일보존.동기화();
-            문자단말.쓰기("Sync: "); 문자단말.수쓰기(결과); 문자단말.문자(10);
+            int выслідок = 파일보존.동기화();
+            문자단말.쓰기("Sync: "); 문자단말.수쓰기(выслідок); 문자단말.문자(10);
         }
         else if (명령("ls")) 주기억파일체계.목록();
         else if (명령("edit")) 주기억파일체계.명령(입력, 4, 길이, 0);
         else if (명령("cat")) 주기억파일체계.명령(입력, 3, 길이, 1);
         else if (명령("rm")) 주기억파일체계.명령(입력, 2, 길이, 2);
         else if (명령("java") || 명령("javac")) {
-            int 결과 = 실행관리.실행(입력, 0, 길이);
-            문자단말.쓰기("Exit: "); 문자단말.수쓰기(결과); 문자단말.문자(10);
+            int выслідок = 실행관리.실행(입력, 0, 길이);
+            문자단말.쓰기("Exit: "); 문자단말.수쓰기(выслідок); 문자단말.문자(10);
         }
         else if (명령("apps")) 실행관리.목록();
         else if (명령("net")) 통신망.상태();
         else if (명령("run")) {
-            int 결과 = 실행관리.실행(입력, 3, 길이);
-            문자단말.쓰기("Exit: "); 문자단말.수쓰기(결과); 문자단말.쓰기("\n");
+            int выслідок = 실행관리.실행(입력, 3, 길이);
+            문자단말.쓰기("Exit: "); 문자단말.수쓰기(выслідок); 문자단말.쓰기("\n");
         } else if (명령("info")) {
             문자단말.쓰기("JKOROS: Java AOT / x86 32-bit / embedded subset JVM / polling kernel\n");
         } else if (명령("mem")) {
@@ -62,38 +62,38 @@ public final class 명령해석기 {
         else if (명령("halt")) {
             문자단말.쓰기("HALTED\n");
             장치.정지();
-        } else 문자단말.쓰기("알 수 없는 명령입니다. help를 입력하세요.\n");
+        } else 문자단말.쓰기("알 чісло 없는 명령입니다. help를 입력하세요.\n");
     }
 
-    static void 받아쓰기(int 값) {
-        if (값 == 10 && 앞줄복귀) { 앞줄복귀 = false; return; }
-        앞줄복귀 = 값 == 13;
-        if (값 == 10 || 값 == 13) {
+    static void 받아쓰기(int Значіня) {
+        if (Значіня == 10 && 앞줄복귀) { 앞줄복귀 = false; return; }
+        앞줄복귀 = Значіня == 13;
+        if (Значіня == 10 || Значіня == 13) {
             문자단말.문자(10);
             if (주기억파일체계.편집중) 주기억파일체계.편집줄(입력, 길이, 줄넘침);
             else 처리();
             길이 = 0;
             줄넘침 = false;
             문자단말.쓰기(주기억파일체계.편집중 ? "...> " : "jkoros> ");
-        } else if (값 == 8 || 값 == 127) {
+        } else if (Значіня == 8 || Значіня == 127) {
             if (길이 > 0) {
                 길이--;
                 문자단말.직렬바이트(8); 문자단말.직렬바이트(32); 문자단말.직렬바이트(8);
                 문자단말.화면문자(8);
             }
-        } else if (값 >= 32 && 값 < 127 && 길이 < 입력.length) {
-            입력[길이++] = 값;
-            문자단말.문자(값);
-        } else if (값 >= 32 && 값 < 127) 줄넘침 = true;
+        } else if (Значіня >= 32 && Значіня < 127 && 길이 < 입력.length) {
+            입력[길이++] = Значіня;
+            문자단말.문자(Значіня);
+        } else if (Значіня >= 32 && Значіня < 127) 줄넘침 = true;
     }
 
     static void 시작() {
         도움말();
         문자단말.쓰기("READY\njkoros> ");
         while (true) {
-            int 값 = 문자단말.직렬읽기();
-            if (값 < 0) 값 = 글쇠판.읽기();
-            if (값 >= 0) 받아쓰기(값);
+            int Значіня = 문자단말.직렬읽기();
+            if (Значіня < 0) Значіня = 글쇠판.읽기();
+            if (Значіня >= 0) 받아쓰기(Значіня);
             else { 통신망.확인(); 장치.잠시양보(); }
         }
     }

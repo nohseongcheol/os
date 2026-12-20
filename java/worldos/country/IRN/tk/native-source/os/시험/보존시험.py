@@ -19,7 +19,7 @@ def redaktirle_baha(kompýuter, Mazmun_baha):
     return kompýuter.기다림('jkoros> ', Bitir)
 
 def ýerine_ýetir_buýruk():
-    결과 = {}
+    netije = {}
     with tempfile.TemporaryDirectory(prefix='jkoros-store-') as 임시:
         매체 = Path(임시) / 'files.img'
         매체도구.döretmek_girizmeklik(매체)
@@ -31,7 +31,7 @@ def ýerine_ýetir_buýruk():
             redaktirle_baha(kompýuter, 'generation-two')
             kompýuter.buýruk('sync', ['Sync: 0'])
             redaktirle_baha(kompýuter, 'unsynced-three')
-            결과['save'] = kompýuter.hasaba_alyş_setir.decode('utf-8', 'replace')
+            netije['save'] = kompýuter.hasaba_alyş_setir.decode('utf-8', 'replace')
         finally:
             kompýuter.Ýap()
         kompýuter = hyýaly_kompýuter(위치 / 'build/kernel.iso', 'iso', 저장매체=매체)
@@ -39,7 +39,7 @@ def ýerine_ýetir_buýruk():
             출력 = kompýuter.buýruk('cat note.txt', ['generation-two'])
             assert 'unsynced-three' not in 출력
             kompýuter.buýruk('cat stored.txt', ['saved-from-C'])
-            결과['restore'] = kompýuter.hasaba_alyş_setir.decode('utf-8', 'replace')
+            netije['restore'] = kompýuter.hasaba_alyş_setir.decode('utf-8', 'replace')
         finally:
             kompýuter.Ýap()
         maglumat = bytearray(매체.read_bytes())
@@ -51,7 +51,7 @@ def ýerine_ýetir_buýruk():
         try:
             kompýuter.buýruk('cat note.txt', ['generation-one'])
             kompýuter.buýruk('cat stored.txt', ['saved-from-C'])
-            결과['checksum_fallback'] = kompýuter.hasaba_alyş_setir.decode('utf-8', 'replace')
+            netije['checksum_fallback'] = kompýuter.hasaba_alyş_setir.decode('utf-8', 'replace')
         finally:
             kompýuter.Ýap()
         다른매체 = Path(임시) / 'foreign.img'
@@ -63,8 +63,8 @@ def ýerine_ýetir_buýruk():
         finally:
             kompýuter.Ýap()
         assert hashlib.sha256(다른매체.read_bytes()).hexdigest() == 이전
-        결과['foreign_disk_unchanged'] = True
-    (위치 / 'build/보존시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+        netije['foreign_disk_unchanged'] = True
+    (위치 / 'build/보존시험.json').write_text(json.dumps(netije, ensure_ascii=False, indent=2))
     print('PASS: POSIX fsync/IDE Store_baha/ISO 재부팅/검사합 dikelt_ýagdaý/다른 매체 비변경', flush=True)
 
 if __name__ == '__main__':

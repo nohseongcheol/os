@@ -64,9 +64,9 @@ def endesha():
             for Jina, sheli, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + Jina, flush=True)
                 thibitisha_Mipangilio(sheli, 화면)
-                결과 = 출력 / Jina
-                결과.mkdir(exist_ok=True)
-                with (결과 / 'build.log').open('wb') as batli_REKODI:
+                tokeo = 출력 / Jina
+                tokeo.mkdir(exist_ok=True)
+                with (tokeo / 'build.log').open('wb') as batli_REKODI:
                     목적들 = []
                     for 원본 in sorted((기준 / 'kwa_mbali_thamani').glob('*.c')):
                         fikio_thamani = 시험터 / (원본.stem + '.o')
@@ -82,10 +82,10 @@ def endesha():
                          [kwa_mbali_fungasha if njia == 'remote/libremote.a' else 기준 / 'build' / njia for njia in maktaba] + ['--end-group'], batli_REKODI)
                     tekeleza_amri([os.environ.get('ARM64_OBJCOPY', 'aarch64-linux-gnu-objcopy'), '-O', 'binary',
                          시험터 / 'kernel.elf', 시험터 / 'kernel8.img'], batli_REKODI)
-                with (결과 / 'remote-test.log').open('wb') as batli_REKODI:
+                with (tokeo / 'remote-test.log').open('wb') as batli_REKODI:
                     tekeleza_amri(['python3', 기준 / 'Zana/원격접속시험.py', '--kernel', 시험터 / 'kernel8.img',
-                         '--access', Mipangilio_faili, '--output', 결과], batli_REKODI)
-                hakikisha = json.loads((결과 / 'report.json').read_text())
+                         '--access', Mipangilio_faili, '--output', tokeo], batli_REKODI)
+                hakikisha = json.loads((tokeo / 'report.json').read_text())
                 assert hakikisha['passed']
                 ripoti_thamani['checks'].append(Jina + ': actual OpenSSH authentication/exec and VNC authentication/framebuffer/input passed; wrong passwords rejected')
         ripoti_thamani['passed'] = True

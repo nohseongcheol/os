@@ -15,7 +15,7 @@ int Door_kiy_jariñoo_internet_jëfekaay(int 인수) {
     int JOKKOO = nangu_Lonkug_Mbaal(dëggu_xëyma, 0, 0);
     if (JOKKOO < 0) return 4;
     unsigned char 보낼것[1500], 받은것[1500];
-    for (int 수 = 0; 수 < 1500; 수++) 보낼것[수] = (unsigned char)수;
+    for (int lim = 0; lim < 1500; lim++) 보낼것[lim] = (unsigned char)lim;
     int 보낸수 = 0;
     while (보낸수 < 1024) {
         int diir_xëyma = biir_bara_denc_mbir(gan_xëyma, 보낼것 + 보낸수, sizeof(보낼것) - 보낸수);
@@ -31,7 +31,7 @@ int Door_kiy_jariñoo_internet_jëfekaay(int 인수) {
         if (diir_xëyma <= 0) return 7;
         받은수 += diir_xëyma;
     }
-    for (int 수 = 0; 수 < 받은수; 수++) if (받은것[수] != 보낼것[수]) return 8;
+    for (int lim = 0; lim < 받은수; lim++) if (받은것[lim] != 보낼것[lim]) return 8;
     if (파일자료읽기(JOKKOO, 받은것, 1) != 0) return 9;
     if (biir_bara_denc_mbir(JOKKOO, 보낼것, 1) != -1 || 오류번호 != 32) return 10;
     Tej_bara_denc(JOKKOO); Tej_bara_denc(dëggu_xëyma);

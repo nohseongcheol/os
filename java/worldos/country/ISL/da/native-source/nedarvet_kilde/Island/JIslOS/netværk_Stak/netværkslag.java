@@ -16,8 +16,8 @@ public final class netværkslag {
     private final Map<Integer, 자료처리기> 사용자자료단위처리기 = new HashMap<Integer, 자료처리기>();
     private final Map<Integer, 자료처리기> 전송제어처리기 = new HashMap<Integer, 자료처리기>();
 
-    public void register_Ethernet(int 종류, 자료처리기 처리기) {
-        이더넷처리기.put(Integer.valueOf(종류 & 0xffff), 처리기);
+    public void register_Ethernet(int art, 자료처리기 처리기) {
+        이더넷처리기.put(Integer.valueOf(art & 0xffff), 처리기);
     }
 
     public void register_IP(int kontraktværdi, 자료처리기 처리기) {
@@ -36,13 +36,13 @@ public final class netværkslag {
         if (!netværk_Værktøjer.it_Ethernet_ramme(ramme_INDEKS)) {
             return false;
         }
-        int 종류 = netværk_Værktøjer.Ethernet_STORE_BOGSTAVER_protokol(ramme_INDEKS);
-        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(종류));
+        int art = netværk_Værktøjer.Ethernet_STORE_BOGSTAVER_protokol(ramme_INDEKS);
+        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(art));
         if (직접처리기 != null) {
             직접처리기.Proces_VÆRDI_post(ramme_INDEKS, 14, ramme_INDEKS.length - 14);
             return true;
         }
-        return 종류 == 0x0800 && modtage_net_pakke(ramme_INDEKS, 14);
+        return art == 0x0800 && modtage_net_pakke(ramme_INDEKS, 14);
     }
 
     private boolean modtage_net_pakke(byte[] data, int Kør_2) {

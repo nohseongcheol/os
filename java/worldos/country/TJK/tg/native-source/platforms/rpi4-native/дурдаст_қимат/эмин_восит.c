@@ -31,7 +31,7 @@ static struct assh_session_s *пайваст_e05f319b;
 static struct assh_channel_s *канал_ворида;
 static int 듣는곳=-1,ҳамсон_қимат=-1,인증됨,셸시작됨,фармон_навъ,анҷом_додан_вазъият=-1,닫을예정,оғози_кор_хато,셸대기중;
 static uintptr_t 접속시각,재접속시각,닫는시각;
-static unsigned char 입력줄[8192],출력줄[65536];
+static unsigned char Сатри_дохилкунӣ[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *Калимабозӣ_Матн,unsigned қимат) {
     while(*Калимабозӣ_Матн)보드글자쓰기(*Калимабозӣ_Матн++);
@@ -45,12 +45,12 @@ static assh_status_t Омода_кардан_ҳофиза(void *иттилоот
     if(!새주소)return ASSH_ERR_MEM;*суроға=새주소;return ASSH_OK;
 }
 static assh_status_t 난수준비(struct assh_context_s *иттилоот,const struct assh_buffer_s *тухм_қимат) {
-    (void)иттилоот;(void)тухм_қимат;unsigned char 시험[32];int 결과=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
-    return 결과?ASSH_ERR_CRYPTO:ASSH_OK;
+    (void)иттилоот;(void)тухм_қимат;unsigned char 시험[32];int натиҷа=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
+    return натиҷа?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *иттилоот,uint8_t *결과,size_t дарозӣ_қимат,uint_fast8_t 종류) {
+static assh_status_t 난수받기(struct assh_context_s *иттилоот,uint8_t *натиҷа,size_t дарозӣ_қимат,uint_fast8_t 종류) {
     (void)иттилоот;(void)종류;if(дарозӣ_қимат>65536)return ASSH_ERR_CRYPTO;
-    return 원격난수(결과,дарозӣ_қимат)?ASSH_ERR_CRYPTO:ASSH_OK;
+    return 원격난수(натиҷа,дарозӣ_қимат)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *иттилоот){(void)иттилоот;}
 static const struct assh_prng_s 난수기={난수준비,난수받기,난수끝};
@@ -61,11 +61,11 @@ static void пӯшидан_пайваст(void) {
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
 int 원격입력넣기(const unsigned char *иттилоот,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=иттилоот[순번];return 수;
+    if(수>sizeof(Сатри_дохилкунӣ)-입력수)return -11;
+    for(unsigned 순번=0;순번<수;순번++)Сатри_дохилкунӣ[(입력앞+입력수++)%sizeof(Сатри_дохилкунӣ)]=иттилоот[순번];return 수;
 }
 int 원격입력(void) {
-    if(!입력수)return -1;int аломат_қимат_068c2631=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return аломат_қимат_068c2631;
+    if(!입력수)return -1;int аломат_қимат_068c2631=Сатри_дохилкунӣ[입력앞];입력앞=(입력앞+1)%sizeof(Сатри_дохилкунӣ);입력수--;return аломат_қимат_068c2631;
 }
 void 원격출력(unsigned char аломат_қимат_068c2631) {
     if(!셸시작됨||닫을예정)return;
@@ -97,8 +97,8 @@ static int Омода_кардан_восит(void) {
         if(Хато){진단("SSH init error ",Хато);assh_context_release(Контекст_қимат);Контекст_қимат=0;return -5;}
     }
     int порт_қимат=통신끝점만들기(1);if(порт_қимат<0)return порт_қимат;통신주소재사용(порт_қимат);
-    int 결과=망주소묶기(порт_қимат,0,22);if(!결과)결과=연결기다리기(порт_қимат);
-    if(결과<0){пӯшидан_Шабака(порт_қимат);return 결과;}듣는곳=порт_қимат;return 0;
+    int натиҷа=망주소묶기(порт_қимат,0,22);if(!натиҷа)натиҷа=연결기다리기(порт_қимат);
+    if(натиҷа<0){пӯшидан_Шабака(порт_қимат);return натиҷа;}듣는곳=порт_қимат;return 0;
 }
 uintptr_t 보드원격제어(uintptr_t 종류,uintptr_t Амал) {
     if(종류==1)return(uint32_t)идоракунӣ_дурдаст_дисплей(Амал);
@@ -137,7 +137,7 @@ static void 요청처리(struct assh_event_request_s *рӯйдод) {
         for(unsigned 순번=0;순번<дарозӣ_қимат;순번++)if(!фармон[순번])return;
         фармон_навъ=1;
     }else if(!같은말(&рӯйдод->type,"shell")||рӯйдод->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<дарозӣ_қимат+2)return;
+    if(sizeof(Сатри_дохилкунӣ)-입력수<дарозӣ_қимат+2)return;
     const unsigned char 지움=21,끝=13;
     원격입력넣기(&지움,1);if(дарозӣ_қимат)원격입력넣기(фармон,дарозӣ_қимат);원격입력넣기(&끝,1);
     셸시작됨=1;рӯйдод->reply=ASSH_CONNECTION_REPLY_SUCCESS;
@@ -146,11 +146,11 @@ static void 요청처리(struct assh_event_request_s *рӯйдод) {
 void 원격살피기(void) {
     원격화면살피기();
     if(듣는곳<0)return;
-    uintptr_t 지금=보드밀리초();
-    if(ҳамсон_қимат<0){if(지금<재접속시각)return;ҳамсон_қимат=망연결받기(듣는곳);if(ҳамсон_қимат<0)return;
-        접속시각=지금;assh_status_t Хато=assh_session_create(Контекст_қимат,&пайваст_e05f319b);
+    uintptr_t Ҳозир=보드밀리초();
+    if(ҳамсон_қимат<0){if(Ҳозир<재접속시각)return;ҳамсон_қимат=망연결받기(듣는곳);if(ҳамсон_қимат<0)return;
+        접속시각=Ҳозир;assh_status_t Хато=assh_session_create(Контекст_қимат,&пайваст_e05f319b);
         if(Хато){пайваст_e05f319b=0;진단("SSH session error ",Хато);пӯшидан_пайваст();return;}}
-    if((!인증됨&&지금-접속시각>30000)||닫을예정==2||(닫을예정&&지금>=닫는시각)){пӯшидан_пайваст();return;}
+    if((!인증됨&&Ҳозир-접속시각>30000)||닫을예정==2||(닫을예정&&Ҳозир>=닫는시각)){пӯшидан_пайваст();return;}
     if(канал_ворида&&셸시작됨&&!닫을예정) {
         if(출력수){size_t 수=sizeof(출력줄)-출력앞;if(수>출력수)수=출력수;if(수>2048)수=2048;
             assh_status_t Хато=assh_channel_data(канал_ворида,출력줄+출력앞,&수);
@@ -159,12 +159,12 @@ void 원격살피기(void) {
         }
         if(анҷом_додан_вазъият>=0&&!출력수){unsigned char вазъият_қимат[4];assh_store_u32(вазъият_қимат,(uint32_t)анҷом_додан_вазъият);
             if(assh_request(пайваст_e05f319b,канал_ворида,"exit-status",11,вазъият_қимат,4,0)||assh_channel_eof(канал_ворида)||assh_channel_close(канал_ворида)) {пӯшидан_пайваст();return;}
-            닫을예정=1;닫는시각=지금+3000;
+            닫을예정=1;닫는시각=Ҳозир+3000;
         }
     }
     for(unsigned 차례=0;차례<16;차례++) {
         struct assh_event_s рӯйдод;
-        if(!assh_event_get(пайваст_e05f319b,&рӯйдод,지금/1000)){пӯшидан_пайваст();return;}
+        if(!assh_event_get(пайваст_e05f319b,&рӯйдод,Ҳозир/1000)){пӯшидан_пайваст();return;}
         assh_status_t Хато=ASSH_OK;int 쉬기=0,끊기=0;
         switch(рӯйдод.id) {
         case ASSH_EVENT_READ: {
@@ -203,7 +203,7 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *иттилоот=&рӯйдод.connection.channel_data;
             if(!셸시작됨||иттилоот->ch!=канал_ворида||иттилоот->ext){끊기=1;break;}
-            unsigned 수=иттилоот->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
+            unsigned 수=иттилоот->data.size;if(수>sizeof(Сатри_дохилкунӣ)-입력수)수=sizeof(Сатри_дохилкунӣ)-입력수;
             for(unsigned 순번=0;순번<수;순번++)if(иттилоот->data.data[순번]==4){анҷом_додан_вазъият=0;수=순번;иттилоот->transferred=иттилоот->data.size;break;}
             원격입력넣기(иттилоот->data.data,수);if(!иттилоот->transferred)иттилоот->transferred=수;
             if(!수&&анҷом_додан_вазъият<0)쉬기=1;
@@ -211,7 +211,7 @@ void 원격살피기(void) {
         }
         case ASSH_EVENT_CHANNEL_EOF: break; /* stdin EOF does not close stdout. */
         case ASSH_EVENT_CHANNEL_CLOSE:
-        case ASSH_EVENT_CHANNEL_ABORT: канал_ворида=0;셸시작됨=0;닫을예정=1;닫는시각=지금+1000;break;
+        case ASSH_EVENT_CHANNEL_ABORT: канал_ворида=0;셸시작됨=0;닫을예정=1;닫는시각=Ҳозир+1000;break;
         case ASSH_EVENT_SESSION_ERROR: 인증됨=셸시작됨=0;진단("SSH error ",рӯйдод.session.error.code);끊기=1;break;
         case ASSH_EVENT_DISCONNECT: 끊기=1;break;
         default: break;

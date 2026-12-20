@@ -19,8 +19,8 @@ static mp_obj_t जारी_फ़ाइल_ऑब्जेक्ट(size_t 개
 }
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, जारी_फ़ाइल_ऑब्जेक्ट);
 
-mp_uint_t mp_hal_stdout_tx_strn(const char *पाठ, size_t 길이) {
-    intptr_t परिणाम = 사용자호출(1, 1, (uintptr_t)पाठ, 길이, 0, 0, 0);
+mp_uint_t mp_hal_stdout_tx_strn(const char *पाठ, size_t लंबाई) {
+    intptr_t परिणाम = 사용자호출(1, 1, (uintptr_t)पाठ, लंबाई, 0, 0, 0);
     return परिणाम < 0 ? 0 : परिणाम;
 }
 void mp_hal_stdout_tx_str(const char *स्ट्रिंग_डेटा) { mp_hal_stdout_tx_strn(स्ट्रिंग_डेटा, strlen(स्ट्रिंग_डेटा)); }
@@ -92,3 +92,5 @@ int उपयोगकर्ता_प्रारंभ(int 미사용값) {
     }
     mp_deinit(); return अवस्था_मान;
 }
+
+extern __typeof__(उपयोगकर्ता_प्रारंभ) user_start __attribute__((alias("उपयोगकर्ता_प्रारंभ")));

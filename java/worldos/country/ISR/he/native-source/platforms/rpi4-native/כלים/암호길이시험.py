@@ -28,8 +28,8 @@ def הפעלה():
             def כתיבה_הגדרות(נתונים):
                 הגדרות_קובץ.write_text(json.dumps(נתונים, ensure_ascii=False) + '\n')
                 הגדרות_קובץ.chmod(0o600)
-            def ודא_אמת_הגדרות(מעטפת, 화면):
-                כתיבה_הגדרות({'user': 'user', 'ssh_password': מעטפת, 'vnc_password': 화면})
+            def ודא_אמת_הגדרות(מעטפת, מָסָךְ):
+                כתיבה_הגדרות({'user': 'user', 'ssh_password': מעטפת, 'vnc_password': מָסָךְ})
                 원본 = הגדרות_קובץ.read_bytes()
                 להכין(נסה_סביבת_עבודה)
                 assert הגדרות_קובץ.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def הפעלה():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', ראש_ערך)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (הגדרות_נתיב / 'פרופיל.h').stat().st_mode & 0o777 == 0o600
-            for מעטפת, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for מעטפת, מָסָךְ in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                ודא_אמת_הגדרות(מעטפת, 화면)
+                ודא_אמת_הגדרות(מעטפת, מָסָךְ)
             דוח_ערך_ddf2aaf3['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for שנה_ערך, ערך_ערך in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,9 +61,9 @@ def הפעלה():
             def לבצע_פקודה(ארגומנטים, לרשום_שיא):
                 subprocess.run(list(map(str, ארגומנטים)), cwd=str(לשקף_בסיס), stdout=לרשום_שיא,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for שם, מעטפת, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for שם, מעטפת, מָסָךְ in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + שם, flush=True)
-                ודא_אמת_הגדרות(מעטפת, 화면)
+                ודא_אמת_הגדרות(מעטפת, מָסָךְ)
                 תוצאה = פלטטקסט / שם
                 תוצאה.mkdir(exist_ok=True)
                 with (תוצאה / 'build.log').open('wb') as לרשום_שיא:

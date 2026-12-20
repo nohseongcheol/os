@@ -8,9 +8,9 @@ public final class sistēma_rīks {
     static void Kļūda(int VALUE) { 명령해석기.Kļūda(VALUE); }
     static void numurs_ievade(String Nosaukums, int VALUE) { 단말.Rakstīt(Nosaukums); 단말.numurs(VALUE); 단말.문자(10); }
     static int cipars_VALUE(int INDEX, int 한도) {
-        if (INDEX>=krājums_COUNT() || 명령해석기.길이[INDEX]==0) return -1;
+        if (INDEX>=krājums_COUNT() || 명령해석기.garums[INDEX]==0) return -1;
         int VALUE=0;
-        for (int 순번=0; 순번<명령해석기.길이[INDEX]; 순번++) {
+        for (int 순번=0; 순번<명령해석기.garums[INDEX]; 순번++) {
             int rakstzīme_VALUE=명령해석기.daļiņa_VALUE[명령해석기.시작점[INDEX]+순번]-'0';
             if (rakstzīme_VALUE<0 || rakstzīme_VALUE>9 || VALUE>(한도-rakstzīme_VALUE)/10) return -1;
             VALUE=VALUE*10+rakstzīme_VALUE;
@@ -20,7 +20,7 @@ public final class sistēma_rīks {
     static boolean 주소읽기(int INDEX) {
         if (INDEX>=krājums_COUNT()) return false;
         int VALUE=0, porcija_VALUE=0, cipars_COUNT=0, p_COUNT=0;
-        for (int 순번=0; 순번<명령해석기.길이[INDEX]; 순번++) {
+        for (int 순번=0; 순번<명령해석기.garums[INDEX]; 순번++) {
             int rakstzīme_VALUE=명령해석기.daļiņa_VALUE[명령해석기.시작점[INDEX]+순번];
             if (rakstzīme_VALUE=='.') { if (cipars_COUNT==0 || ++p_COUNT>3) return false; VALUE=(VALUE<<8)|porcija_VALUE; porcija_VALUE=cipars_COUNT=0; }
             else { if (rakstzīme_VALUE<'0' || rakstzīme_VALUE>'9' || ++cipars_COUNT>3) return false; porcija_VALUE=porcija_VALUE*10+rakstzīme_VALUE-'0'; if(porcija_VALUE>255)return false; }
@@ -74,42 +74,42 @@ public final class sistēma_rīks {
         }
         단말.Rakstīt("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
-    static boolean nogaides_stāvoklis(int 밀리초) {
-        int Palaist=Panelis.밀리초();
-        while(Panelis.밀리초()-Palaist<밀리초) {
+    static boolean nogaides_stāvoklis(int milisekunde) {
+        int Palaist=Panelis.milisekunde();
+        while(Panelis.milisekunde()-Palaist<milisekunde) {
             if(셸입출력.대화가능()!=0){int rakstzīme_VALUE=Panelis.직렬읽기();if(rakstzīme_VALUE==3 || rakstzīme_VALUE=='q' || rakstzīme_VALUE=='Q' || rakstzīme_VALUE==27 || rakstzīme_VALUE==-4096)return false;}
             Panelis.YIELD_apstrādātājs();
         }
         return true;
     }
     static void 응답시험() {
-        int 횟수=4, 제한=1000, mērķis=-1;
+        int 횟수=4, Robeža=1000, mērķis=-1;
         for(int pozīcijas_indekss=1;pozīcijas_indekss<krājums_COUNT();pozīcijas_indekss++) {
             if(같음(pozīcijas_indekss,"-c")){횟수=cipars_VALUE(++pozīcijas_indekss,100);if(횟수<1){kļūme_VALUE("ping: -c 1..100");return;}}
-            else if(같음(pozīcijas_indekss,"-W")){제한=cipars_VALUE(++pozīcijas_indekss,10);if(제한<1){kļūme_VALUE("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(mērķis<0)mērķis=pozīcijas_indekss;else{kļūme_VALUE("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(같음(pozīcijas_indekss,"-W")){Robeža=cipars_VALUE(++pozīcijas_indekss,10);if(Robeža<1){kļūme_VALUE("ping: -W 1..10 seconds");return;}Robeža*=1000;}
+            else if(mērķis<0)mērķis=pozīcijas_indekss;else{kļūme_VALUE("사용법: ping [-c 횟수] [-W sekunde] IPv4");return;}
         }
         if(mērķis<0 || !주소읽기(mērķis)){kļūme_VALUE("ping: an IPv4 address is required (DNS is not configured)");return;}
         int adrese=adrese_VALUE, 보낸수=0, RECEIVED_COUNT=0, 누적=0, 최솟값=100000, 최댓값=0;
         단말.Rakstīt("PING ");rakstīšana_adrese(adrese);단말.Rakstīt(" 32 ICMP bytes\n");
-        boolean 계속=true;
-        for(int secība_VALUE=1;secība_VALUE<=횟수 && 계속;secība_VALUE++) {
+        boolean Turpināt=true;
+        for(int secība_VALUE=1;secība_VALUE<=횟수 && Turpināt;secība_VALUE++) {
             int 처리값=Panelis.sūtīt_atbilde(adrese,secība_VALUE);
             if(처리값<0){Kļūda(처리값);break;}보낸수++;
-            int Palaist=Panelis.밀리초();
-            while(Panelis.응답읽기(0)==-11 && Panelis.밀리초()-Palaist<제한)if(!nogaides_stāvoklis(1)){계속=false;break;}
-            if(!계속)break;
+            int Palaist=Panelis.milisekunde();
+            while(Panelis.응답읽기(0)==-11 && Panelis.milisekunde()-Palaist<Robeža)if(!nogaides_stāvoklis(1)){Turpināt=false;break;}
+            if(!Turpināt)break;
             if(Panelis.응답읽기(0)==0){
                 int TIME_VALUE=Panelis.응답읽기(1);RECEIVED_COUNT++;누적+=TIME_VALUE;if(TIME_VALUE<최솟값)최솟값=TIME_VALUE;if(TIME_VALUE>최댓값)최댓값=TIME_VALUE;
                 단말.Rakstīt("32 bytes from ");rakstīšana_adrese(adrese);단말.Rakstīt(" seq=");단말.numurs(secība_VALUE);단말.Rakstīt(" ttl=");단말.numurs(Panelis.응답읽기(2));단말.Rakstīt(" time=");단말.numurs(TIME_VALUE);단말.Rakstīt(" ms\n");
             }else{단말.Rakstīt("Request timeout seq=");단말.numurs(secība_VALUE);단말.문자(10);}
-            if(secība_VALUE<횟수)계속=nogaides_stāvoklis(200);
+            if(secība_VALUE<횟수)Turpināt=nogaides_stāvoklis(200);
         }
         단말.numurs(보낸수);단말.Rakstīt(" transmitted, ");단말.numurs(RECEIVED_COUNT);단말.Rakstīt(" received, ");단말.numurs(보낸수==0?100:(보낸수-RECEIVED_COUNT)*100/보낸수);단말.Rakstīt("% packet loss\n");
         if(RECEIVED_COUNT>0){단말.Rakstīt("rtt min/avg/max = ");단말.numurs(최솟값);단말.문자('/');단말.numurs(누적/RECEIVED_COUNT);단말.문자('/');단말.numurs(최댓값);단말.Rakstīt(" ms\n");}
-        명령해석기.mērs=계속?(RECEIVED_COUNT==0?1:0):130;
+        명령해석기.mērs=Turpināt?(RECEIVED_COUNT==0?1:0):130;
     }
-    static void rādīt_darbība() { 단말.Rakstīt("up ");단말.numurs(Panelis.밀리초()/1000);단말.Rakstīt(" seconds\n"); }
+    static void rādīt_darbība() { 단말.Rakstīt("up ");단말.numurs(Panelis.milisekunde()/1000);단말.Rakstīt(" seconds\n"); }
     static void rādīt_atmiņa() {
         numurs_ievade("ARM RAM KiB (firmware): ",Panelis.vaicāt_sistēma(0,0));
         numurs_ievade("Kernel image+BSS+stack KiB: ",Panelis.vaicāt_sistēma(1,0));
@@ -123,7 +123,7 @@ public final class sistēma_rīks {
     }
     static void rādīt_Tasks() {
         단말.Rakstīt("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.Rakstīt("1 - RUN - - ");단말.numurs(Panelis.밀리초());단말.Rakstīt(" kernel/shell\n");
+        단말.Rakstīt("1 - RUN - - ");단말.numurs(Panelis.milisekunde());단말.Rakstīt(" kernel/shell\n");
         for(int INDEX=1;INDEX<3;INDEX++)if(Panelis.uzdevums_Statuss(INDEX)>0){단말.numurs(INDEX+1);단말.Rakstīt(" - READY 64 - - kernel-task\n");}
         for(int INDEX=0;INDEX<4;INDEX++){
             int Statuss_VALUE=Panelis.vaicāt_sistēma(20,INDEX);if(Statuss_VALUE==0)continue;
@@ -134,7 +134,7 @@ public final class sistēma_rīks {
     }
     static void rādīt_Krātuve() {
         int 칸수=0, dati_COUNT=0;
-        for(int INDEX=0;INDEX<atmiņa_Faili.Fails_COUNT;INDEX++)if(atmiņa_Faili.이름길이[INDEX]>0 || atmiņa_Faili.Uzziņas_COUNT[INDEX]>0){칸수++;dati_COUNT+=atmiņa_Faili.길이[INDEX];}
+        for(int INDEX=0;INDEX<atmiņa_Faili.Fails_COUNT;INDEX++)if(atmiņa_Faili.이름길이[INDEX]>0 || atmiņa_Faili.Uzziņas_COUNT[INDEX]>0){칸수++;dati_COUNT+=atmiņa_Faili.garums[INDEX];}
         단말.Rakstīt("Filesystem Total Reserved Available Data Files Mount\nramfs ");단말.numurs(atmiņa_Faili.Fails_COUNT*16384);단말.문자(' ');단말.numurs(칸수*16384);단말.문자(' ');단말.numurs((atmiņa_Faili.Fails_COUNT-칸수)*16384);단말.문자(' ');단말.numurs(dati_COUNT);단말.문자(' ');단말.numurs(칸수);단말.문자('/');단말.numurs(atmiņa_Faili.Fails_COUNT);단말.Rakstīt(" /\nBytes; each occupied slot reserves 16384 bytes. RAM only, not persistent disk.\n");
     }
     static void rādīt_statuss() {
@@ -153,7 +153,7 @@ public final class sistēma_rīks {
     }
     static void rādīt_palīdzība() {
         단말.Rakstīt("--- Network / system commands ---\n");
-        for(int INDEX=0;INDEX<12;INDEX++){단말.Rakstīt(표준말(INDEX));단말.Rakstīt(" / ");단말.Rakstīt(관리명령.Word_SMS(INDEX));단말.Rakstīt(" : ");단말.Rakstīt(관리명령.설명(INDEX));단말.문자(10);}
+        for(int INDEX=0;INDEX<12;INDEX++){단말.Rakstīt(표준말(INDEX));단말.Rakstīt(" / ");단말.Rakstīt(관리명령.Word_SMS(INDEX));단말.Rakstīt(" : ");단말.Rakstīt(관리명령.Apraksts(INDEX));단말.문자(10);}
         단말.Rakstīt("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.Rakstīt("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.Rakstīt("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

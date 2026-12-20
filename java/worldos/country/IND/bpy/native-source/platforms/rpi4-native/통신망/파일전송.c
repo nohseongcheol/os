@@ -19,9 +19,9 @@ static void 응답(const char *문자열값) {
     if (개수 > sizeof(응답모음) - 응답크기) { 끝내기 = 1; return; }
     memcpy(응답모음 + 응답크기, 문자열값, 개수); 응답크기 += 개수;
 }
-static void 수치(unsigned 값, char *결과자료, unsigned *개수) {
+static void 수치(unsigned মান, char *결과자료, unsigned *개수) {
     char 숫자수[10]; unsigned 항목수 = 0;
-    do { 숫자수[항목수++] = '0' + 값 % 10; 값 /= 10; } while (값);
+    do { 숫자수[항목수++] = '0' + মান % 10; মান /= 10; } while (মান);
     while (항목수) 결과자료[(*개수)++] = 숫자수[--항목수];
 }
 static void 전송멈추기(void) {
@@ -111,8 +111,8 @@ static void 명령(void) {
     else if (같은지(줄, "SIZE")) {
         if (!경로(부가인수)) { 응답("550 Invalid filename\r\n"); return; }
         int 파일기술자 = pk_open(파일이름, 읽기전용, 0); if (파일기술자 < 0) { 응답("550 File unavailable\r\n"); return; }
-        int 크기 = pk_size(파일기술자); pk_close(파일기술자); char 응답자료[32] = "213 "; unsigned 개수 = 4;
-        수치(크기, 응답자료, &개수); 응답자료[개수++] = '\r'; 응답자료[개수++] = '\n'; 응답자료[개수] = 0; 응답(응답자료);
+        int সাইজ = pk_size(파일기술자); pk_close(파일기술자); char 응답자료[32] = "213 "; unsigned 개수 = 4;
+        수치(সাইজ, 응답자료, &개수); 응답자료[개수++] = '\r'; 응답자료[개수++] = '\n'; 응답자료[개수] = 0; 응답(응답자료);
     } else if (같은지(줄, "STOR") || 같은지(줄, "RETR")) {
         if (수행작업) { 응답("450 Transfer in progress\r\n"); return; }
         if (수동연결 < 0 && 자료 < 0) { 응답("425 Use PASV or EPSV\r\n"); return; }
@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == 응답크기) { 응답크기 = 응답전송량 = 0; if (끝내기) 연결끊기(); }
 }
+
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));
+extern __typeof__(파일전송제어) ftp_control __attribute__((alias("파일전송제어")));

@@ -9,14 +9,14 @@ public final class 문자 {
     public static String plak_SMS(String voor_VALUE, String TERUG_VALUE) { return voor_VALUE.concat(TERUG_VALUE); }
     public static String sny_VALUE(String Teks, int Loop, int 끝) { return Teks.substring(Loop, 끝); }
     public static int ontleed_heelgetal(String Teks) { try { return Integer.parseInt(Teks); } catch (NumberFormatException Fout) { throw new 숫자형식예외("숫자의 형식이나 범위를 확인하십시오."); } }
-    public static String skryf_heelgetal_VALUE(int 수) { return Integer.toString(수); }
+    public static String skryf_heelgetal_VALUE(int aantal) { return Integer.toString(aantal); }
     public static int karakterkode_COUNT(String Teks) {
-        int 수 = 0;
-        for (int lus_INDEX = 0; lus_INDEX < Teks.length(); lus_INDEX++, 수++) {
+        int aantal = 0;
+        for (int lus_INDEX = 0; lus_INDEX < Teks.length(); lus_INDEX++, aantal++) {
             int karakterkode = Teks.charAt(lus_INDEX);
             if (karakterkode >= 0xd800 && karakterkode <= 0xdbff && lus_INDEX + 1 < Teks.length() && Teks.charAt(lus_INDEX + 1) >= 0xdc00 && Teks.charAt(lus_INDEX + 1) <= 0xdfff) lus_INDEX++;
         }
-        return 수;
+        return aantal;
     }
     public static byte[] 부호화(String Teks) {
         byte[] 임시 = new byte[Teks.length() * 3]; int 쓴수 = 0;
@@ -35,12 +35,12 @@ public final class 문자 {
     public static String dekripteer_data(byte[] greep_VALUE) {
         StringBuilder maatreël = new StringBuilder();
         for (int lus_INDEX = 0; lus_INDEX < greep_VALUE.length;) {
-            int karakterkode = greep_VALUE[lus_INDEX++] & 255, 수 = karakterkode < 128 ? 0 : karakterkode >= 194 && karakterkode < 224 ? 1 : karakterkode >= 224 && karakterkode < 240 ? 2 : karakterkode >= 240 && karakterkode <= 244 ? 3 : -1;
-            if (수 < 0 || greep_VALUE.length - lus_INDEX < 수) throw new ongeldig_argument_uitsondering("잘못된 UTF-8");
-            int 최소 = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
-            if (수 > 0) karakterkode &= (1 << (6 - 수)) - 1;
-            for (int binnebind_plaas = 0; binnebind_plaas < 수; binnebind_plaas++) { int TERUG_VALUE = greep_VALUE[lus_INDEX++] & 255; if ((TERUG_VALUE & 192) != 128) throw new ongeldig_argument_uitsondering("잘못된 UTF-8"); karakterkode = karakterkode << 6 | TERUG_VALUE & 63; }
-            if (karakterkode < 최소 || karakterkode > 0x10ffff || karakterkode >= 0xd800 && karakterkode <= 0xdfff) throw new ongeldig_argument_uitsondering("잘못된 UTF-8");
+            int karakterkode = greep_VALUE[lus_INDEX++] & 255, aantal = karakterkode < 128 ? 0 : karakterkode >= 194 && karakterkode < 224 ? 1 : karakterkode >= 224 && karakterkode < 240 ? 2 : karakterkode >= 240 && karakterkode <= 244 ? 3 : -1;
+            if (aantal < 0 || greep_VALUE.length - lus_INDEX < aantal) throw new ongeldig_argument_uitsondering("잘못된 UTF-8");
+            int Minimum = aantal == 1 ? 128 : aantal == 2 ? 2048 : aantal == 3 ? 65536 : 0;
+            if (aantal > 0) karakterkode &= (1 << (6 - aantal)) - 1;
+            for (int binnebind_plaas = 0; binnebind_plaas < aantal; binnebind_plaas++) { int TERUG_VALUE = greep_VALUE[lus_INDEX++] & 255; if ((TERUG_VALUE & 192) != 128) throw new ongeldig_argument_uitsondering("잘못된 UTF-8"); karakterkode = karakterkode << 6 | TERUG_VALUE & 63; }
+            if (karakterkode < Minimum || karakterkode > 0x10ffff || karakterkode >= 0xd800 && karakterkode <= 0xdfff) throw new ongeldig_argument_uitsondering("잘못된 UTF-8");
             if (karakterkode < 65536) maatreël.append((char)karakterkode);
             else { karakterkode -= 65536; maatreël.append((char)(0xd800 | karakterkode >> 10)); maatreël.append((char)(0xdc00 | karakterkode & 1023)); }
         }

@@ -9,7 +9,7 @@ import 한국어.자체.실행할일;
 import 한국어.자체.동작받이;
 import 한국어.자체.동작알림;
 
-/** 자체 커널의 Swing Ventana: ast 입력 → Botón → 안내 Testu 갱신. */
+/** 자체 커널의 Swing Ventana: ast Entrada → Botón → 안내 Testu 갱신. */
 public class 창예제 implements 실행할일, 동작받이 {
     private Ventana 인사창;
     private 입력칸 이름입력;
@@ -26,7 +26,7 @@ public class 창예제 implements 실행할일, 동작받이 {
         인사창.담기(인사말);
         인사창.담기(new Etiqueta("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.보이기();
-        Salida.줄쓰기("GUI 예제 준비: 창예제");
+        Salida.줄쓰기("GUI exemplu 준비: 창예제");
     }
 
     public void 인사하기() {

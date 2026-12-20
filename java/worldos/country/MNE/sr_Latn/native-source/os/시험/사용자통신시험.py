@@ -199,7 +199,7 @@ def Izvrši_komanda():
                 računar.komanda('run udp 10.0.2.2 {} drop-me'.format(port_VALUE), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 računar.komanda('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 KR[종류] = računar.LOG_snimi.decode('utf-8', 'replace')
-                print('PASS: {} korisnik ELF/ring 3/인수/UDP host 왕복/TIME_VALUE 초과/ljuska 복귀'.format(종류), flush=True)
+                print('PASS: {} korisnik ELF/ring 3/Argumenti/UDP host 왕복/TIME_VALUE 초과/ljuska 복귀'.format(종류), flush=True)
             finally:
                 try: računar.komanda('net', [])
                 except Exception: pass

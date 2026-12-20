@@ -23,19 +23,19 @@ def hash_arxiu(Camí):
 def 점검():
     for Nom in ('vendor/wolfssh', 'vendor/wolfssl', 'remot_VALOR/user_settings.h'):
         if (Project_rel / Nom).exists():
-            raise SystemExit('COSL 배포 Atura: 이전 GPL remot_VALOR 구현이 font_arbre 트리에 남아 있습니다: ' + Nom)
+            raise SystemExit('COSL Distribució Atura: 이전 GPL remot_VALOR 구현이 font_arbre 트리에 남아 있습니다: ' + Nom)
     per_cable_VALOR = (Project_rel / 'xarxa_Pila/per_cable_xarxa.c').read_text()
     if 'BSD-2-Clause AND BSD-4-Clause' not in per_cable_VALOR or 'SPDX-License-Identifier: GPL' in per_cable_VALOR:
-        raise SystemExit('COSL 배포 Atura: BSD GENET 구현·고지 verificar 필요')
+        raise SystemExit('COSL Distribució Atura: BSD GENET implementació·고지 verificar 필요')
     for Nom in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
         if not (dipòsit_rel / Nom).is_file():
-            raise SystemExit('COSL 배포 고지 없음: ' + Nom)
+            raise SystemExit('COSL Distribució 고지 없음: ' + Nom)
     símbol_VALOR = subprocess.check_output(['aarch64-linux-gnu-nm', str(Project_rel / 'build/kernel.elf')]).decode()
     if re.search(r'\b(?:wolfSSH_|wolfSSL_|wc_[A-Z])\w*', símbol_VALOR):
-        raise SystemExit('COSL 배포 Atura: 커널에 이전 GPL contrasenya_VALOR/SSH 심볼이 남아 있습니다. tornar_ho_a_provar_VALOR 빌드하세요.')
+        raise SystemExit('COSL Distribució Atura: 커널에 이전 GPL contrasenya_VALOR/SSH 심볼이 남아 있습니다. tornar_ho_a_provar_VALOR 빌드하세요.')
     for Nom in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
         if not re.search(r'\b' + Nom + r'$', símbol_VALOR, re.M):
-            raise SystemExit('COSL 대체 구현 누락: ' + Nom)
+            raise SystemExit('COSL 대체 implementació 누락: ' + Nom)
     with tempfile.TemporaryDirectory(dir=str(Project_rel / 'build')) as 임시:
         IMATGE_VALOR = Path(임시) / 'kernel.img'
         subprocess.check_call(['aarch64-linux-gnu-objcopy', '-O', 'binary', str(Project_rel / 'build/kernel.elf'), str(IMATGE_VALOR)])
@@ -53,8 +53,8 @@ def 점검():
 
 def enllaçar_extrem():
     informe_VALOR = 점검()
-    배포 = Project_rel / 'dist'
-    배포.mkdir(exist_ok=True)
+    Distribució = Project_rel / 'dist'
+    Distribució.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='cosl-', dir=str(Project_rel / 'build')) as 임시:
         Grup_VALOR = Path(임시) / 'jkoros-native-relink'
         Grup_VALOR.mkdir()
@@ -129,13 +129,13 @@ This is a relink kit for one device image. Objects contain the same embedded dev
 key as that image. Keep personal development images and build/remote credentials
 out of public source uploads; provision appropriate images for recipients.
 ''')
-        objectiu = 배포 / 'jkoros-native-relink.tar.gz'
+        objectiu = Distribució / 'jkoros-native-relink.tar.gz'
         임시압축 = Path(임시) / objectiu.name
         with tarfile.open(str(임시압축), 'w:gz') as Arxiu_VALOR:
             Arxiu_VALOR.add(str(Grup_VALOR), arcname=Grup_VALOR.name)
         임시압축.replace(objectiu)
     informe_VALOR['relink_archive_sha256'] = hash_arxiu(objectiu)
-    (배포 / 'cosl-distribution.json').write_text(json.dumps(informe_VALOR, ensure_ascii=False, indent=2) + '\n')
+    (Distribució / 'cosl-distribution.json').write_text(json.dumps(informe_VALOR, ensure_ascii=False, indent=2) + '\n')
     return objectiu
 
 

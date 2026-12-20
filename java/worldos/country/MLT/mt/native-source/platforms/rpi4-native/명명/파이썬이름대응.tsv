@@ -1109,12 +1109,12 @@ Għodod/desktop_wera.py	122	client	klijent
 Għodod/desktop_wera.py	124	thread	작업가닥
 Għodod/desktop_wera.py	124	output	출력결과
 Għodod/desktop_wera.py	124	thread	작업가닥
-Għodod/desktop_wera.py	125	version	판번호
+Għodod/desktop_wera.py	125	version	Verżjoni
 Għodod/desktop_wera.py	125	exact	EXACT_VALUE
 Għodod/desktop_wera.py	125	client	klijent
-Għodod/desktop_wera.py	126	version	판번호
+Għodod/desktop_wera.py	126	version	Verżjoni
 Għodod/desktop_wera.py	127	server	server_VALUE
-Għodod/desktop_wera.py	127	version	판번호
+Għodod/desktop_wera.py	127	version	Verżjoni
 Għodod/desktop_wera.py	128	security	Sigurtà
 Għodod/desktop_wera.py	128	exact	EXACT_VALUE
 Għodod/desktop_wera.py	128	client	klijent
@@ -1751,7 +1751,7 @@ Għodod/한글입력.py	59	final	끝소리
 Għodod/한글입력.py	59	char	karattru_data
 Għodod/한글입력.py	60	history	Kronoloġija
 Għodod/한글입력.py	61	final	끝소리
-Għodod/한글입력.py	62	left	왼쪽
+Għodod/한글입력.py	62	left	xellug
 Għodod/한글입력.py	62	right	RIGHT
 Għodod/한글입력.py	62	SPLIT	끝소리가르기
 Għodod/한글입력.py	62	final	끝소리
@@ -1760,7 +1760,7 @@ Għodod/한글입력.py	63	self	자신
 Għodod/한글입력.py	63	state	stat_CODE
 Għodod/한글입력.py	63	initial	첫소리
 Għodod/한글입력.py	63	vowel	가운뎃소리
-Għodod/한글입력.py	63	left	왼쪽
+Għodod/한글입력.py	63	left	xellug
 Għodod/한글입력.py	64	committed	확정글
 Għodod/한글입력.py	64	self	자신
 Għodod/한글입력.py	64	text	SMS
@@ -2073,7 +2073,7 @@ Għodod/netwerk_pont.py	60	packet	pakkett_data
 Għodod/netwerk_pont.py	60	packet	pakkett_data
 Għodod/netwerk_pont.py	62	trace_packet	traċċar_pakkett
 Għodod/netwerk_pont.py	62	self	자신
-Għodod/netwerk_pont.py	62	direction	방향
+Għodod/netwerk_pont.py	62	direction	direzzjoni
 Għodod/netwerk_pont.py	62	packet	pakkett_data
 Għodod/netwerk_pont.py	63	self	자신
 Għodod/netwerk_pont.py	63	capture	iġbed
@@ -2081,7 +2081,7 @@ Għodod/netwerk_pont.py	63	packet	pakkett_data
 Għodod/netwerk_pont.py	64	offset	OFFSET_VALUE
 Għodod/netwerk_pont.py	64	packet	pakkett_data
 Għodod/netwerk_pont.py	65	item	entrata_VALUE
-Għodod/netwerk_pont.py	65	direction	방향
+Għodod/netwerk_pont.py	65	direction	direzzjoni
 Għodod/netwerk_pont.py	65	packet	pakkett_data
 Għodod/netwerk_pont.py	65	packet	pakkett_data
 Għodod/netwerk_pont.py	66	packet	pakkett_data
@@ -3467,7 +3467,7 @@ Għodod/예제시험.py	15	example_echo	예제되돌림서버
 Għodod/예제시험.py	15	EchoServers	되돌림서버
 Għodod/예제시험.py	16	run	eżegwixxa_kmand
 Għodod/예제시험.py	16	ROOT	pprojetta_għerq
-Għodod/예제시험.py	19	test_language	test_언어
+Għodod/예제시험.py	19	test_language	test_Lingwa
 Għodod/예제시험.py	19	language	Lingwa
 Għodod/예제시험.py	19	echo	되돌림서버항목
 Għodod/예제시험.py	19	out	miżura_data
@@ -3813,7 +3813,7 @@ Għodod/예제시험.py	156	ROOT	pprojetta_għerq
 Għodod/예제시험.py	158	EchoServers	되돌림서버
 Għodod/예제시험.py	158	echo	되돌림서버항목
 Għodod/예제시험.py	159	language	Lingwa
-Għodod/예제시험.py	160	test_language	test_언어
+Għodod/예제시험.py	160	test_language	test_Lingwa
 Għodod/예제시험.py	160	language	Lingwa
 Għodod/예제시험.py	160	echo	되돌림서버항목
 Għodod/예제시험.py	160	out	miżura_data
@@ -4276,7 +4276,7 @@ Għodod/한글입력시험.py	21	keys	누름열
 Għodod/한글입력시험.py	21	self	자신
 Għodod/한글입력시험.py	21	press	글쇠누르기
 Għodod/한글입력시험.py	21	key	누름값
-Għodod/한글입력시험.py	23	test_words	test_낱말
+Għodod/한글입력시험.py	23	test_words	test_kelma
 Għodod/한글입력시험.py	23	self	자신
 Għodod/한글입력시험.py	24	keys	누름열
 Għodod/한글입력시험.py	24	expected	예상결과
@@ -4673,12 +4673,12 @@ Għodod/원격한글시험.py	88	env	환경
 Għodod/원격한글시험.py	88	window	tieqa
 Għodod/원격한글시험.py	88	out	miżura_data
 Għodod/원격한글시험.py	89	key	누름값
-Għodod/원격한글시험.py	91	version	판번호
-Għodod/원격한글시험.py	93	version	판번호
+Għodod/원격한글시험.py	91	version	Verżjoni
+Għodod/원격한글시험.py	93	version	Verżjoni
 Għodod/원격한글시험.py	93	env	환경
 Għodod/원격한글시험.py	94	report	validazzjoni_rapport
 Għodod/원격한글시험.py	94	env	환경
-Għodod/원격한글시험.py	94	version	판번호
+Għodod/원격한글시험.py	94	version	Verżjoni
 Għodod/원격한글시험.py	101	report	validazzjoni_rapport
 Għodod/원격한글시험.py	101	env	환경
 Għodod/원격한글시험.py	103	env	환경

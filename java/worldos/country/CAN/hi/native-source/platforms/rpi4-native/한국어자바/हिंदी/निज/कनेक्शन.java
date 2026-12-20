@@ -11,7 +11,7 @@ public final class कनेक्शन {
         } catch (java.io.IOException त्रुटि) { throw रूपांतरित_करें_अपवाद.इनपुट_आउटपुट(त्रुटि); }
         catch (RuntimeException त्रुटि) { throw रूपांतरित_करें_अपवाद.निष्पादित_करें_आदेश(त्रुटि); }
     }
-    public इनपुट_प्रवाह 입력() throws इनपुट_आउटपुट_अपवाद {
+    public इनपुट_प्रवाह इनपुट() throws इनपुट_आउटपुट_अपवाद {
         try { return new इनपुट_प्रवाह(표준연결.getInputStream());
         } catch (java.io.IOException त्रुटि) { throw रूपांतरित_करें_अपवाद.इनपुट_आउटपुट(त्रुटि); }
         catch (RuntimeException त्रुटि) { throw रूपांतरित_करें_अपवाद.निष्पादित_करें_आदेश(त्रुटि); }
@@ -21,15 +21,15 @@ public final class कनेक्शन {
         } catch (java.io.IOException त्रुटि) { throw रूपांतरित_करें_अपवाद.इनपुट_आउटपुट(त्रुटि); }
         catch (RuntimeException त्रुटि) { throw रूपांतरित_करें_अपवाद.निष्पादित_करें_आदेश(त्रुटि); }
     }
-    public void 대기시간(int 밀리초) throws इनपुट_आउटपुट_अपवाद {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void 대기시간(int मिलीसेकंड) throws इनपुट_आउटपुट_अपवाद {
+        try { 표준연결.setSoTimeout(मिलीसेकंड);
         } catch (java.io.IOException त्रुटि) { throw रूपांतरित_करें_अपवाद.इनपुट_आउटपुट(त्रुटि); }
         catch (RuntimeException त्रुटि) { throw रूपांतरित_करें_अपवाद.निष्पादित_करें_आदेश(त्रुटि); }
     }
     public int पोर्ट_संख्या() { return 표준연결.getPort(); }
     public int स्थानीय_पोर्ट_संख्या() { return 표준연결.getLocalPort(); }
     public boolean 닫힘() { return 표준연결.isClosed(); }
-    public boolean 연결됨() { return 표준연결.isConnected(); }
+    public boolean कनेक्टेड() { return 표준연결.isConnected(); }
     public void बंदकरें() throws इनपुट_आउटपुट_अपवाद {
         try { 표준연결.close();
         } catch (java.io.IOException त्रुटि) { throw रूपांतरित_करें_अपवाद.इनपुट_आउटपुट(त्रुटि); }

@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[고리개수][ബഫറിന്_റെ_വലുപ്പം];
     unsigned char അയയ്ക്കുക[고리개수][ബഫറിന്_റെ_വലുപ്പം];
     uint16_t 소비, 생산;
-    int 물리주소, തയ്യാറാക്കുക, 속도;
+    int 물리주소, തയ്യാറാക്കുക, വേഗത;
     uint32_t 집계[5];
     uintptr_t പരിശോധിക്കുക_അടുത്തത്_ഇനം;
 } പരസ്പരബന്ധിതമായ_മൂല്യം __attribute__((aligned(64)));
@@ -191,8 +191,8 @@ int 유선장치있음(void) {
 err_t തയ്യാറാക്കുക_പരസ്പരബന്ധിതമായ_നെറ്റ്_വർക്ക്(struct netif *മൊബൈൽ_മൂല്യം) {
     unsigned char ഇമെയിൽ[6];
     if (!유선장치있음() || !ബോർഡ്_മെഷീൻ_ഇമെയിൽ(ഇമെയിൽ) || (ഇമെയിൽ[0] & 1)) return ERR_IF;
-    unsigned 합 = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) 합 |= ഇമെയിൽ[순번];
-    if (!합) return ERR_IF;
+    unsigned തുക = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) തുക |= ഇമെയിൽ[순번];
+    if (!തുക) return ERR_IF;
     memset(&പരസ്പരബന്ധിതമായ_മൂല്യം, 0, sizeof(പരസ്പരബന്ധിതമായ_മൂല്യം));
     유선저장기(GENET_INTRL2_CPU_SET_MASK) = UINT32_MAX;
     유선저장기(GENET_RX_DMA_CTRL) = 유선저장기(GENET_TX_DMA_CTRL) = 0;
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *മൊബൈൽ_മൂല്യം) {
         물리읽기(BRGPHY_MII_BMSR);
         int അവസ്ഥ_മൂല്യം = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned విధానం_മോഡ് = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = విధానం_മോഡ് == 7 ? 1000 : విధానం_മോഡ് == 5 ? 100 : విధానం_മോഡ് == 2 ? 10 : 0;
-        പരസ്പരബന്ധിതമായ_മൂല്യം.속도 = അവസ്ഥ_മൂല്യം >= 0 && (അവസ്ഥ_മൂല്യം & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (പരസ്പരബന്ധിതമായ_മൂല്യം.속도) {
+        int വേഗത = విధానం_മോഡ് == 7 ? 1000 : విధానం_മോഡ് == 5 ? 100 : విధానం_മോഡ് == 2 ? 10 : 0;
+        പരസ്പരബന്ധിതമായ_മൂല്യം.വേഗത = അവസ്ഥ_മൂല്യം >= 0 && (അവസ്ഥ_മൂല്യം & BRGPHY_BMSR_LINK) ? വേഗത : 0;
+        if (പരസ്പരബന്ധിതമായ_മൂല്യം.വേഗത) {
             uint32_t സജ്ജീകരണം = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             സജ്ജീകരണം &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = സജ്ജീകരണം | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             സജ്ജീകരണം = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = സജ്ജീകരണം | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = സജ്ജീകരണം | (വേഗത == 1000 ? GENET_UMAC_CMD_SPEED_1000 : വേഗത == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(മൊബൈൽ_മൂല്യം)) netif_set_link_up(മൊബൈൽ_മൂല്യം);
         } else if (netif_is_link_up(മൊബൈൽ_മൂല്യം)) netif_set_link_down(മൊബൈൽ_മൂല്യം);
     }
@@ -253,8 +253,8 @@ void 유선망살피기(struct netif *മൊബൈൽ_മൂല്യം) {
         സമന്വയിപ്പിക്കുക();
         uint32_t അവസ്ഥ_മൂല്യം = 유선저장기(GENET_RX_DESC_STATUS(പദവി_സൂചിക));
         unsigned ദൈര്_ഘ്യം_മൂല്യം = (അവസ്ഥ_മൂല്യം & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((അവസ്ഥ_മൂല്യം & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || ദൈര്_ഘ്യം_മൂല്യം < 16 || ദൈര്_ഘ്യം_മൂല്യം > 1538) പരസ്പരബന്ധിതമായ_മൂല്യം.집계[4]++;
+        uint32_t അതിർത്തി = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((അവസ്ഥ_മൂല്യം & (അതിർത്തി | GENET_RX_DESC_STATUS_RX_ERROR)) != അതിർത്തി || ദൈര്_ഘ്യം_മൂല്യം < 16 || ദൈര്_ഘ്യം_മൂല്യം > 1538) പരസ്പരബന്ധിതമായ_മൂല്യം.집계[4]++;
         else {
             ക്ലീൻ_കാഷെ(പരസ്പരബന്ധിതമായ_മൂല്യം.받기[പദവി_സൂചിക], ദൈര്_ഘ്യം_മൂല്യം, 1);
             struct pbuf *ഡാറ്റാ = pbuf_alloc(PBUF_RAW, ദൈര്_ഘ്യം_മൂല്യം - 2, PBUF_POOL);
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *മൊബൈൽ_മൂല്യം) {
     }
 }
 uint32_t 유선망집계(unsigned എന്_ട്രി_മൂല്യം) {
-    return എന്_ട്രി_മൂല്യം < 5 ? പരസ്പരബന്ധിതമായ_മൂല്യം.집계[എന്_ട്രി_മൂല്യം] : എന്_ട്രി_മൂല്യം == 5 ? പരസ്പരബന്ധിതമായ_മൂല്യം.속도 : എന്_ട്രി_മൂല്യം == 6 ? പരസ്പരബന്ധിതമായ_മൂല്യം.തയ്യാറാക്കുക : 0;
+    return എന്_ട്രി_മൂല്യം < 5 ? പരസ്പരബന്ധിതമായ_മൂല്യം.집계[എന്_ട്രി_മൂല്യം] : എന്_ട്രി_മൂല്യം == 5 ? പരസ്പരബന്ധിതമായ_മൂല്യം.വേഗത : എന്_ട്രി_മൂല്യം == 6 ? പരസ്പരബന്ധിതമായ_മൂല്യം.തയ്യാറാക്കുക : 0;
 }

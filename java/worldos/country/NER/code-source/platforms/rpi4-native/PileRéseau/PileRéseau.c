@@ -309,3 +309,20 @@ int lireTestRéponseRetour(unsigned valeurEntréeÉlément) {
     inspecterRéseau();
     return valeurEntréeÉlément == 0 ? étatValeurRéponseRetour : valeurEntréeÉlément == 1 ? (int)tempsRéponseRetour : valeurEntréeÉlément == 2 ? (int)séquenceRéponseRetour : -22;
 }
+
+extern __typeof__(accepterRéseauCourt) net_accept __attribute__((alias("accepterRéseauCourt")));
+extern __typeof__(adressePairRéseauRéseauCourt) net_peer_address __attribute__((alias("adressePairRéseauRéseauCourt")));
+extern __typeof__(adressePriseRéseauRéutiliser) net_reuse __attribute__((alias("adressePriseRéseauRéutiliser")));
+extern __typeof__(associerRéseauCourt) net_bind __attribute__((alias("associerRéseauCourt")));
+extern __typeof__(connecterRéseauCourt) net_connect __attribute__((alias("connecterRéseauCourt")));
+extern __typeof__(créerExtrémitéPriseRéseau) net_socket __attribute__((alias("créerExtrémitéPriseRéseau")));
+extern __typeof__(envoyerDatagramme) net_sendto __attribute__((alias("envoyerDatagramme")));
+extern __typeof__(fermerRéseau) net_close __attribute__((alias("fermerRéseau")));
+extern __typeof__(inspecterRéseau) network_poll __attribute__((alias("inspecterRéseau")));
+extern __typeof__(lireRéseauCourt) net_read __attribute__((alias("lireRéseauCourt")));
+extern __typeof__(numéroPortPairRéseau) net_peer_port __attribute__((alias("numéroPortPairRéseau")));
+extern __typeof__(numéroPortRéseau) net_port __attribute__((alias("numéroPortRéseau")));
+extern __typeof__(préparerRéseau) network_init __attribute__((alias("préparerRéseau")));
+extern __typeof__(recevoirDatagramme) net_recvfrom __attribute__((alias("recevoirDatagramme")));
+extern __typeof__(écouterRéseauCourt) net_listen __attribute__((alias("écouterRéseauCourt")));
+extern __typeof__(écrireRéseauCourt) net_write __attribute__((alias("écrireRéseauCourt")));

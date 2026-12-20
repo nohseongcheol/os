@@ -1,29 +1,29 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 검사합과 두 보존본을 사용하는 작은 전용 저장 형식. fsync/sync에서만 영구 반영한다. */
+/** 검사합과 두 보존본을 사용하는 작은 전용 Sarba 형식. fsync/sync에서만 영구 반영한다. */
 public final class 파일보존 {
     static int 현재보존본 = -1, 세대번호 = 0;
     static int[] 파일표 = new int[1024];
-    static int 바이트해시(int 값, int 자료) { return (값 ^ 자료) * 16777619; }
+    static int 바이트해시(int Cu_valuri, int 자료) { return (Cu_valuri ^ 자료) * 16777619; }
     static void 자료비우기() {
         for (int 번호 = 0; 번호 < 512; 번호++) 저장장치접속.구역자료[번호] = 0;
     }
     static int 표정수(int 위치) {
         return 파일표[위치] | 파일표[위치 + 1] << 8 | 파일표[위치 + 2] << 16 | 파일표[위치 + 3] << 24;
     }
-    static void 표정수쓰기(int 위치, int 값) {
-        for (int 번호 = 0; 번호 < 4; 번호++) 파일표[위치 + 번호] = (값 >>> (번호 * 8)) & 255;
+    static void 표정수쓰기(int 위치, int Cu_valuri) {
+        for (int 번호 = 0; 번호 < 4; 번호++) 파일표[위치 + 번호] = (Cu_valuri >>> (번호 * 8)) & 255;
     }
     static boolean 표검사() {
         for (int 파일 = 0; 파일 < 8; 파일++) {
-            int 길이 = 0;
-            for (int 칸 = 0; 칸 < 64; 칸++) 주기억파일체계.이름[칸] = 파일표[파일 * 72 + 칸];
-            while (길이 < 64 && 주기억파일체계.이름[길이] != 0) 길이++;
-            if (길이 == 0) continue;
-            if (!주기억파일체계.이름검사(주기억파일체계.이름, 길이)
+            int lunghizza = 0;
+            for (int 칸 = 0; 칸 < 64; 칸++) 주기억파일체계.Nomu[칸] = 파일표[파일 * 72 + 칸];
+            while (lunghizza < 64 && 주기억파일체계.Nomu[lunghizza] != 0) lunghizza++;
+            if (lunghizza == 0) continue;
+            if (!주기억파일체계.이름검사(주기억파일체계.Nomu, lunghizza)
                 || 표정수(파일 * 72 + 64) < 0 || 표정수(파일 * 72 + 64) > 16384) return false;
             for (int 앞 = 0; 앞 < 파일; 앞++) {
-                boolean 같음 = 파일표[앞 * 72 + 길이] == 0;
-                for (int 칸 = 0; 칸 < 길이; 칸++) if (파일표[앞 * 72 + 칸] != 주기억파일체계.이름[칸]) 같음 = false;
+                boolean 같음 = 파일표[앞 * 72 + lunghizza] == 0;
+                for (int 칸 = 0; 칸 < lunghizza; 칸++) if (파일표[앞 * 72 + 칸] != 주기억파일체계.Nomu[칸]) 같음 = false;
                 if (같음) return false;
             }
         }
@@ -38,9 +38,9 @@ public final class 파일보존 {
         for (int 구역 = 0; 구역 < 258; 구역++) {
             if (저장장치접속.읽기(시작구역 + 1 + 구역) < 0) return -1;
             for (int 칸 = 0; 칸 < 512; 칸++) {
-                int 값 = 저장장치접속.구역자료[칸];
-                해시 = 바이트해시(해시, 값);
-                if (구역 < 2) 파일표[구역 * 512 + 칸] = 값;
+                int Cu_valuri = 저장장치접속.구역자료[칸];
+                해시 = 바이트해시(해시, Cu_valuri);
+                if (구역 < 2) 파일표[구역 * 512 + 칸] = Cu_valuri;
             }
         }
         return 해시 == 검사합 && 표검사() ? 세대 : -1;
@@ -70,9 +70,9 @@ public final class 파일보존 {
             문자단말.쓰기("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         저장장치접속.사용가능 = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { 문자단말.쓰기("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int primu = 보존본검사(0), sicunnu = 보존본검사(1);
+        if (primu < 0 && sicunnu < 0) { 문자단말.쓰기("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = primu >= sicunnu ? 0 : 1; 세대번호 = primu >= sicunnu ? primu : sicunnu;
         if (불러오기(현재보존본) < 0) {
             문자단말.쓰기("STORE read failed; halted to preserve files\n"); 장치.정지();
         }
@@ -81,7 +81,7 @@ public final class 파일보존 {
     static int 동기화() {
         if (!저장장치접속.사용가능) return -19;
         if (세대번호 == 2147483647) return -75;
-        int 다음 = 현재보존본 == 0 ? 1 : 0, 시작구역 = 1 + 다음 * 259;
+        int Avanti = 현재보존본 == 0 ? 1 : 0, 시작구역 = 1 + Avanti * 259;
         // 새 본문보다 먼저 이전 commit을 무효화하고 장치 캐시를 비운다.
         자료비우기();
         if (저장장치접속.쓰기(시작구역) < 0 || 저장장치접속.밀어쓰기() < 0) return -5;
@@ -94,14 +94,14 @@ public final class 파일보존 {
         int 해시 = 0x811c9dc5;
         for (int 구역 = 0; 구역 < 258; 구역++) {
             for (int 칸 = 0; 칸 < 512; 칸++) {
-                int 값 = 0;
-                if (구역 < 2) 값 = 파일표[구역 * 512 + 칸];
+                int Cu_valuri = 0;
+                if (구역 < 2) Cu_valuri = 파일표[구역 * 512 + 칸];
                 else {
                     int 파일 = (구역 - 2) / 32, 위치 = (구역 - 2) % 32 * 512 + 칸;
                     if (파일표[파일 * 72] != 0 && 위치 < 주기억파일체계.크기들[파일])
-                        값 = 장치.기억읽기(장치.파일기억() + 파일 * 16384 + 위치);
+                        Cu_valuri = 장치.기억읽기(장치.파일기억() + 파일 * 16384 + 위치);
                 }
-                저장장치접속.구역자료[칸] = 값; 해시 = 바이트해시(해시, 값);
+                저장장치접속.구역자료[칸] = Cu_valuri; 해시 = 바이트해시(해시, Cu_valuri);
             }
             if (저장장치접속.쓰기(시작구역 + 1 + 구역) < 0) return -5;
         }
@@ -110,7 +110,7 @@ public final class 파일보존 {
         저장장치접속.정수쓰기(4, 세대번호 + 1); 저장장치접속.정수쓰기(8, 해시);
         저장장치접속.정수쓰기(12, (세대번호 + 1) ^ 해시 ^ 0x4a4b534e);
         if (저장장치접속.쓰기(시작구역) < 0 || 저장장치접속.밀어쓰기() < 0) return -5;
-        현재보존본 = 다음; 세대번호++;
+        현재보존본 = Avanti; 세대번호++;
         return 0;
     }
 }

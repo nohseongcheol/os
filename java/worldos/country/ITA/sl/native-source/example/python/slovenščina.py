@@ -1,4 +1,4 @@
-"""lastno 커널의 Datoteka·통신·화면 호출과 slovenščina izjema. 표준 이름은 이 연결부에서만 쓴다."""
+"""lastno 커널의 Datoteka·Komunikacija·ekran 호출과 slovenščina izjema. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as operacijski_sistem
 import sys as skupni_jezikovni_izvajalnik
 
@@ -13,10 +13,10 @@ celo_število = int
 다시시도오류 = 11
 
 class sistemska_napaka(OSError):
-    def __init__(자신, INDEX, 설명="operacijski_sistem 작업에 실패했습니다."):
-        super().__init__(INDEX, 설명)
+    def __init__(자신, INDEX, Opis="operacijski_sistem 작업에 실패했습니다."):
+        super().__init__(INDEX, Opis)
         자신.INDEX = INDEX
-        자신.설명 = 설명
+        자신.Opis = Opis
 
 def 운영호출(FUNCTION_VALUE, *Argumenti):
     try:
@@ -64,4 +64,4 @@ def 화면크기():
 def 그림기다리기():
     return 운영호출(operacijski_sistem.wait_key)
 
-밀리초 = operacijski_sistem.ticks_ms
+milisekunda = operacijski_sistem.ticks_ms

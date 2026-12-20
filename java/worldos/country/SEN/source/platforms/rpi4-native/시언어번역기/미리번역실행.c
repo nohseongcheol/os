@@ -18,3 +18,14 @@ void 자바출력(masin_Word 자료위치,int 수치,int 줄바꿈){
 }
 masin_Word 자바파일쓰기(masin_Word Yoonu_jëmale,masin_Word xëyma){const char*araf_yu_bennoo_mbir=(const char*)xëyma;unsigned 개수=diir_xëyma(araf_yu_bennoo_mbir);int bara_denc_yombal=sos_bara_denc((const char*)Yoonu_jëmale,쓰기전용|없으면만들기|내용비우기,0600);if(bara_denc_yombal<0)자바실패();int 반환값=biir_bara_denc_mbir(bara_denc_yombal,araf_yu_bennoo_mbir,개수);Tej_bara_denc(bara_denc_yombal);if(반환값!=(int)개수)자바실패();return 0;}
 masin_Word 자바파일읽기(masin_Word Yoonu_jëmale){int bara_denc_yombal=sos_bara_denc((const char*)Yoonu_jëmale,ngir_jaŋarek_la_xëyma,0);if(bara_denc_yombal<0)자바실패();int 개수=bara_denc_tolluwaay(bara_denc_yombal);if(개수<0||개수>16384||(unsigned)(개수+8)/8>8192-사용량)자바실패();char*자료위치=(char*)(동적기억공간+사용량);사용량+=(개수+8)/8;int 반환값=파일자료읽기(bara_denc_yombal,자료위치,개수);Tej_bara_denc(bara_denc_yombal);if(반환값!=개수)자바실패();자료위치[개수]=0;return (masin_Word)자료위치;}
+
+extern __typeof__(자바길이) jlength __attribute__((alias("자바길이")));
+extern __typeof__(자바꺼내기) jpop __attribute__((alias("자바꺼내기")));
+extern __typeof__(자바나누기) jdivide __attribute__((alias("자바나누기")));
+extern __typeof__(자바배열) jarray __attribute__((alias("자바배열")));
+extern __typeof__(자바색인) jindex __attribute__((alias("자바색인")));
+extern __typeof__(자바실패) jfail __attribute__((alias("자바실패")));
+extern __typeof__(자바쌓기) jpush __attribute__((alias("자바쌓기")));
+extern __typeof__(자바출력) jprint __attribute__((alias("자바출력")));
+extern __typeof__(자바파일쓰기) jfwrite __attribute__((alias("자바파일쓰기")));
+extern __typeof__(자바파일읽기) jfread __attribute__((alias("자바파일읽기")));

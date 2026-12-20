@@ -18,16 +18,16 @@ def 변환(ماخذ):
 def تعميل_ڪرڻ_حڪم():
     해석기 = argparse.ArgumentParser()
     해석기.add_argument('원본', type=Path)
-    해석기.add_argument('출력', type=Path)
+    해석기.add_argument('آئوٽ_پٽ', type=Path)
     인수 = 해석기.parse_args()
     for فائل in sorted(인수.원본.rglob('*')):
         if فائل.suffix not in ('.c', '.h'):
             continue
-        출력 = 인수.출력 / فائل.relative_to(인수.원본)
-        출력.parent.mkdir(parents=True, exist_ok=True)
+        آئوٽ_پٽ = 인수.آئوٽ_پٽ / فائل.relative_to(인수.원본)
+        آئوٽ_پٽ.parent.mkdir(parents=True, exist_ok=True)
         새원문 = 변환(فائل.read_text())
-        if not 출력.exists() or 출력.read_text() != 새원문:
-            출력.write_text(새원문)
+        if not آئوٽ_پٽ.exists() or آئوٽ_پٽ.read_text() != 새원문:
+            آئوٽ_پٽ.write_text(새원문)
 
 if __name__ == '__main__':
     تعميل_ڪرڻ_حڪم()

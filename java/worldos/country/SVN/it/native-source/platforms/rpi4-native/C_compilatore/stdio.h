@@ -2,7 +2,7 @@
 #define nativo_C_I_O_Standard_Intestazione
 #include <stddef.h>
 #include <stdarg.h>
-typedef struct { int handle_di_file, errore, 사용량; } FILE;
+typedef struct { int handle_di_file, errore, capacitàUtilizzata; } FILE;
 extern FILE *stdout, *stderr;
 #define EOF (-1)
 #define SEEK_SET 0

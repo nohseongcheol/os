@@ -100,8 +100,8 @@ def 실행시험(종류):
                 'sum=21', '12xfalse', 'logic=true', 'b', 'letter=b', '20']
         출력 = 기계.명령('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
         결과['guest_output'] = 출력
-        목록 = 기계.명령('ls', ['Calc.class'])
-        크기 = int(re.search(r'Calc\.class\s+(\d+) bytes', 목록).group(1))
+        سیاهه = 기계.명령('ls', ['Calc.class'])
+        크기 = int(re.search(r'Calc\.class\s+(\d+) bytes', سیاهه).group(1))
         with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as 폴더:
             경로 = Path(폴더) / 'Calc.class'
             자료 = 게스트파일(기계, 3, 크기, 경로)

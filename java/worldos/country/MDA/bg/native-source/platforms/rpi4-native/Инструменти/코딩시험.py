@@ -25,9 +25,9 @@ def Стартиране():
             изпълнявам_команда('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=мярка_данни/'поток_стойност.elf'
         subprocess.check_call(['python3',str(развоен_пакет/'compile.py'),str(развоен_пакет/'examples/поток_стойност.c'),'-o',str(실행파일)])
-        изпълнявам_команда('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        изпълнявам_команда('korean-python',проект_корен/'예제/한글코딩/인사.py',['--include',str(проект_корен/'예제/한글코딩/Български.py')],'안녕하세요 누리')
-        изпълнявам_команда('guest-korean-javac',проект_корен/'예제/한글코딩/인사.java',[],'안녕하세요 · общо_стойност=42')
+        изпълнявам_команда('c-stream-queues',실행파일,[],'C posix-kor 연결형 Връзка PASS')
+        изпълнявам_команда('korean-python',проект_корен/'пример/한글코딩/인사.py',['--include',str(проект_корен/'пример/한글코딩/Български.py')],'안녕하세요 누리')
+        изпълнявам_команда('guest-korean-javac',проект_корен/'пример/한글코딩/인사.java',[],'안녕하세요 · общо_стойност=42')
         проверка_отчет['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(мярка_данни/'report.json').write_text(json.dumps(проверка_отчет,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':Стартиране()

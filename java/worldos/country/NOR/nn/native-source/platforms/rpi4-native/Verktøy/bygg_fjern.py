@@ -22,10 +22,10 @@ def Opprett_fjern(spegle_rot, 번역기, Arkiv_verktøy, Innstillingar, Utfør_k
     Argument = Innstillingar + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', spegle_rot / 'fjern_VALUE', '-I', Utdata, '-I', sikker_grensesnitt,
                     '-I', passord_VALUE / 'inc', '-I', passord_VALUE / 'src', '-isystem', '/usr/include/newlib']
-    def BIND_endepunkt(Namn, bane_Liste, 접두):
+    def BIND_endepunkt(Namn, bane_Liste, Førefeste):
         목적들 = []
         for STIGE in bane_Liste:
-            mål_VALUE = Utdata / (접두 + STIGE.stem + '.o')
+            mål_VALUE = Utdata / (Førefeste + STIGE.stem + '.o')
             Utfør_kommando([번역기] + Argument + ['-c', STIGE, '-o', mål_VALUE])
             목적들.append(mål_VALUE)
         with tempfile.TemporaryDirectory(dir=str(Utdata)) as 임시:

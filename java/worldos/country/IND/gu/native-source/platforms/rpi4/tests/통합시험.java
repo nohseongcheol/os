@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import ગુજરાતી.자바.*;
+import ગુજરાતી.જાવા.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -31,10 +31,10 @@ public class 통합시험 {
         ચકાસવું(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("માન્ય_કરો"); }
         catch (IOException 예외) { ચકાસવું(예외.getMessage().equals("માન્ય_કરો"), "EXCEPTION"); }
-        AtomicInteger 합 = new AtomicInteger();
-        Thread થ્રેડ_મૂલ્ય = 작업.ચલાવો_2("한글 થ્રેડ_મૂલ્ય", () -> 합.set(123));
+        AtomicInteger સરવાળો = new AtomicInteger();
+        Thread થ્રેડ_મૂલ્ય = 작업.ચલાવો_2("한글 થ્રેડ_મૂલ્ય", () -> સરવાળો.set(123));
         작업.기다리기(થ્રેડ_મૂલ્ય);
-        ચકાસવું(합.get() == 123, "THREAD");
+        ચકાસવું(સરવાળો.get() == 123, "THREAD");
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
         try (ServerSocket સર્વર_મૂલ્ય = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> જવાબ = 일꾼.submit(() -> {
@@ -47,7 +47,7 @@ public class 통합시험 {
                     소켓.getOutputStream().write(મુખ્ય_પાઠ);
                 } catch (IOException ભૂલ) { throw new UncheckedIOException(ભૂલ); }
             });
-            ચકાસવું(통신.가져오기(URI.create("http://127.0.0.1:" + સર્વર_મૂલ્ય.getLocalPort()), Duration.ofSeconds(30)).body().equals(લખાણ), "HTTP_TCP");
+            ચકાસવું(સંદેશાવ્યવહાર.가져오기(URI.create("http://127.0.0.1:" + સર્વર_મૂલ્ય.getLocalPort()), Duration.ofSeconds(30)).body().equals(લખાણ), "HTTP_TCP");
             જવાબ.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         ચકાસવું(new ProcessBuilder("/bin/echo", "પ્રક્રિયા_મૂલ્ય").start().waitFor() == 0, "PROCESS");
@@ -58,7 +58,7 @@ public class 통합시험 {
                 ચકાસવું(ફૉન્ટ_મૂલ્ય.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea પાઠ_બૉક્સ = new JTextArea(લખાણ);
                 પાઠ_બૉક્સ.setFont(ફૉન્ટ_મૂલ્ય);
-                JFrame વિંડો = 화면.વિંડો("그래픽 માન્ય_કરો", પાઠ_બૉક્સ, 800, 240);
+                JFrame વિંડો = સ્ક્રીન.વિંડો("그래픽 માન્ય_કરો", પાઠ_બૉક્સ, 800, 240);
                 BufferedImage રેખાંકન_મૂલ્ય = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = રેખાંકન_મૂલ્ય.createGraphics();
                 વિંડો.paint(붓); 붓.dispose();

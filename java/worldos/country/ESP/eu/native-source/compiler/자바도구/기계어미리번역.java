@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java Gela_balio 파일에서 독립 ARM64 커널용 C 원문을 만든다. Ostalari JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Itzulpena_errore extends RuntimeException {
-        Itzulpena_errore(String 설명) { super(설명); }
+        Itzulpena_errore(String Deskribapena) { super(Deskribapena); }
     }
     static final class datuak_irakurle {
         final byte[] datuak;
@@ -185,7 +185,7 @@ public final class 기계어미리번역 {
         for (int 순번 = 0; 순번 < elementu_ZENBATU; 순번++) 인수들.add("word a" + 순번);
         return "static word " + ikur("method", Erreferentzia_materiala.부분들()) + "(" + (elementu_ZENBATU == 0 ? "void" : String.join(", ", 인수들)) + ")";
     }
-    void txeke_lokal(int INDIZE, int 지역변수수) { if (INDIZE < 0 || INDIZE >= 지역변수수) throw new Itzulpena_errore("lokal_esparru 변수 INDIZE klip errorea"); }
+    void txeke_lokal(int INDIZE, int 지역변수수) { if (INDIZE < 0 || INDIZE >= 지역변수수) throw new Itzulpena_errore("lokal_esparru Aldakorra INDIZE klip errorea"); }
     void 분기넣기(List<String> Irteera, Set<Integer> adar_Zerrenda, int Posizioa, int 이동량, String baldintza) {
         int helburu_balio_a0fbc067 = Posizioa + 이동량; adar_Zerrenda.add(helburu_balio_a0fbc067);
         Irteera.add((baldintza == null ? "" : "if (" + baldintza + ") ") + "goto b" + helburu_balio_a0fbc067 + ";");
@@ -195,7 +195,7 @@ public final class 기계어미리번역 {
         datuak_irakurle irakurle_balio = new datuak_irakurle(gorputz_datuak); int 쌓임깊이 = irakurle_balio.두바이트(), 지역변수수 = irakurle_balio.두바이트();
         datuak_irakurle komando_datuak = new datuak_irakurle(irakurle_balio.Irakurri(irakurle_balio.네바이트()));
         if (irakurle_balio.두바이트() != 0) throw new Itzulpena_errore("try/catch/finally 미지원");
-        함수형식 formatu_balio = new 함수형식(FUNTZIOA_balio.서술); if (지역변수수 < formatu_balio.Argumentuak.size()) throw new Itzulpena_errore("매개변수보다 적은 lokal_esparru 변수");
+        함수형식 formatu_balio = new 함수형식(FUNTZIOA_balio.서술); if (지역변수수 < formatu_balio.Argumentuak.size()) throw new Itzulpena_errore("매개변수보다 적은 lokal_esparru Aldakorra");
         Gela_datuak Gela_balio = 클래스들.get(FUNTZIOA_balio.jabe_balio);
         List<String> Irteera = new ArrayList<>(); Irteera.add(함수원형(FUNTZIOA_balio) + " {");
         Irteera.add("word s[" + Math.max(쌓임깊이, 1) + "], l[" + Math.max(지역변수수, 1) + "] = {0}, a,b,c,d; size_t sp = 0;");
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (komando_datuak.Posizioa % 4 != 0) komando_datuak.한바이트();
                 int balio_lehenetsi = komando_datuak.네바이트(); Irteera.add("a = POP();");
                 if (Komandoa == 170) {
-                    int 아래 = komando_datuak.네바이트(), 위 = komando_datuak.네바이트(); long elementu_ZENBATU = (long)위 - 아래 + 1;
+                    int Behean = komando_datuak.네바이트(), Goian = komando_datuak.네바이트(); long elementu_ZENBATU = (long)Goian - Behean + 1;
                     if (elementu_ZENBATU < 1 || elementu_ZENBATU > (komando_datuak.datuak.length - komando_datuak.Posizioa) / 4) throw new Itzulpena_errore("switch klip errorea");
-                    for (long balio = 아래; balio <= 위; balio++) 분기넣기(Irteera, adar_Zerrenda, Posizioa, komando_datuak.네바이트(), "(int32_t)a == (" + balio + ")");
+                    for (long balio = Behean; balio <= Goian; balio++) 분기넣기(Irteera, adar_Zerrenda, Posizioa, komando_datuak.네바이트(), "(int32_t)a == (" + balio + ")");
                 } else {
                     int elementu_ZENBATU = komando_datuak.네바이트(), aurrekoa_datuak = 0;
                     if (elementu_ZENBATU < 0 || elementu_ZENBATU > (komando_datuak.datuak.length - komando_datuak.Posizioa) / 8) throw new Itzulpena_errore("switch Tamaina errorea");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = 토막식.matcher(ITURBURUA); StringBuffer EMAITZA = new StringBuffer();
         while (찾개.find()) {
-            String Izena = 찾개.group(), 새이름 = Izena;
+            String Izena = 찾개.group(), Izen_berria = Izena;
             if (!Izena.startsWith("//") && !Izena.startsWith("/*") && !Izena.startsWith("\"") && !Izena.startsWith("'") && !공개이름.contains(Izena)) {
-                새이름 = izen_taula.getOrDefault(Izena, Izena);
-                if (Izena.matches("a[0-9]+")) 새이름 = "Argumentuak" + Izena.substring(1);
-                if (Izena.matches("b[0-9]+")) 새이름 = "adar" + Izena.substring(1);
+                Izen_berria = izen_taula.getOrDefault(Izena, Izena);
+                if (Izena.matches("a[0-9]+")) Izen_berria = "Argumentuak" + Izena.substring(1);
+                if (Izena.matches("b[0-9]+")) Izen_berria = "adar" + Izena.substring(1);
                 if (범용표기) {
                     StringBuilder notazio_balio = new StringBuilder();
-                    for (char karaktere_balio : 새이름.toCharArray()) notazio_balio.append(karaktere_balio < 128 ? Character.toString(karaktere_balio) : String.format(Locale.ROOT, "\\u%04x", (int)karaktere_balio));
-                    새이름 = notazio_balio.toString();
+                    for (char karaktere_balio : Izen_berria.toCharArray()) notazio_balio.append(karaktere_balio < 128 ? Character.toString(karaktere_balio) : String.format(Locale.ROOT, "\\u%04x", (int)karaktere_balio));
+                    Izen_berria = notazio_balio.toString();
                 }
             }
-            찾개.appendReplacement(EMAITZA, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(EMAITZA, Matcher.quoteReplacement(Izen_berria));
         }
         찾개.appendTail(EMAITZA); return EMAITZA.toString();
     }
@@ -376,7 +376,7 @@ public final class 기계어미리번역 {
         datuak_irakurle irakurle_balio = new datuak_irakurle(testu_nagusi); irakurle_balio.두바이트(); int lokal_ZENBATU = irakurle_balio.두바이트();
         datuak_irakurle komando_datuak = new datuak_irakurle(irakurle_balio.Irakurri(irakurle_balio.네바이트()));
         if (irakurle_balio.두바이트() != 0) throw new Itzulpena_errore("try/catch/finally 미지원");
-        함수형식 formatu_balio = new 함수형식(FUNTZIOA_balio.서술); if (lokal_ZENBATU < formatu_balio.Argumentuak.size()) throw new Itzulpena_errore("매개변수보다 적은 lokal_esparru 변수");
+        함수형식 formatu_balio = new 함수형식(FUNTZIOA_balio.서술); if (lokal_ZENBATU < formatu_balio.Argumentuak.size()) throw new Itzulpena_errore("매개변수보다 적은 lokal_esparru Aldakorra");
         Collections.addAll(Marra,".text",".globl " + 표식,".type " + 표식 + ", @function",표식 + ":","pushl %ebp","movl %esp, %ebp","subl $" + lokal_ZENBATU * 4 + ", %esp");
         for (int 순번 = 0; 순번 < formatu_balio.Argumentuak.size(); 순번++) Collections.addAll(Marra,"movl " + (8 + 4 * (formatu_balio.Argumentuak.size() - 순번 - 1)) + "(%ebp), %eax","movl %eax, -" + (4 * (순번 + 1)) + "(%ebp)");
         Gela_datuak Gela_balio = 클래스들.get(FUNTZIOA_balio.jabe_balio); Set<Integer> 경계들 = new HashSet<>(), adar_Zerrenda = new HashSet<>();
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (Komandoa == 170 || Komandoa == 171) {
                 while (komando_datuak.Posizioa % 4 != 0) komando_datuak.한바이트();
                 int balio_lehenetsi = Posizioa + komando_datuak.네바이트(); adar_Zerrenda.add(balio_lehenetsi); Marra.add("popl %eax");
-                int elementu_ZENBATU, 아래 = 0;
-                if (Komandoa == 170) { 아래 = komando_datuak.네바이트(); int 위 = komando_datuak.네바이트(); long luzera_balio = (long)위 - 아래 + 1; if (luzera_balio < 1 || luzera_balio > (komando_datuak.datuak.length - komando_datuak.Posizioa) / 4) throw new Itzulpena_errore("switch klip errorea"); elementu_ZENBATU = (int)luzera_balio; }
+                int elementu_ZENBATU, Behean = 0;
+                if (Komandoa == 170) { Behean = komando_datuak.네바이트(); int Goian = komando_datuak.네바이트(); long luzera_balio = (long)Goian - Behean + 1; if (luzera_balio < 1 || luzera_balio > (komando_datuak.datuak.length - komando_datuak.Posizioa) / 4) throw new Itzulpena_errore("switch klip errorea"); elementu_ZENBATU = (int)luzera_balio; }
                 else { elementu_ZENBATU = komando_datuak.네바이트(); if (elementu_ZENBATU < 0 || elementu_ZENBATU > (komando_datuak.datuak.length - komando_datuak.Posizioa) / 8) throw new Itzulpena_errore("switch Tamaina errorea"); }
                 for (int 순번 = 0; 순번 < elementu_ZENBATU; 순번++) {
-                    int balio = Komandoa == 170 ? 아래 + 순번 : komando_datuak.네바이트(), helburu_balio_a0fbc067 = Posizioa + komando_datuak.네바이트(); adar_Zerrenda.add(helburu_balio_a0fbc067);
+                    int balio = Komandoa == 170 ? Behean + 순번 : komando_datuak.네바이트(), helburu_balio_a0fbc067 = Posizioa + komando_datuak.네바이트(); adar_Zerrenda.add(helburu_balio_a0fbc067);
                     Collections.addAll(Marra,"cmpl $" + balio + ", %eax","je " + 표식 + "_b" + helburu_balio_a0fbc067);
                 }
                 Marra.add("jmp " + 표식 + "_b" + balio_lehenetsi);
@@ -508,10 +508,10 @@ public final class 기계어미리번역 {
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",Gela_bide_izen.toString(),"-sourcepath",Gela_bide_izen.toString(),"-d",Gela_bide_izen.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int iturburu_ZENBATU = 0;
-            for (Path 입력 : 입력들) {
-                if (Irteera.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new Itzulpena_errore("Irteera 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); iturburu_ZENBATU++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path Sarrera : 입력들) {
+                if (Irteera.toAbsolutePath().normalize().equals(Sarrera.toAbsolutePath().normalize())) throw new Itzulpena_errore("Irteera 파일과 입력이 같음");
+                if (Sarrera.toString().endsWith(".java")) { 자바명령.add(Sarrera.toString()); iturburu_ZENBATU++; }
+                else if (Sarrera.toString().endsWith(".class")) 바이트코드.add(Sarrera);
                 else throw new Itzulpena_errore(".java 또는 .class만 Laguntza_balio");
             }
             if (iturburu_ZENBATU > 0) exekutatu_tresna(자바명령);
@@ -535,9 +535,9 @@ public final class 기계어미리번역 {
             Files.writeString(Paths.get(Irteera + ".s"),조립,StandardCharsets.UTF_8);
             List<String> ikur_datuak = new ArrayList<>(), iturburu_datu = new ArrayList<>();
             for (함수참조 Erreferentzia_materiala : BIHURTU_balio.함수들.keySet()) ikur_datuak.add(datuak_kate(ikur("method",Erreferentzia_materiala.부분들())) + ":" + datuak_kate(Erreferentzia_materiala.jabe_balio + "." + Erreferentzia_materiala.Izena + Erreferentzia_materiala.서술));
-            for (Path 입력 : 입력들) {
-                byte[] hash_fitxategi = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder Testua = new StringBuilder(); for (byte balio : hash_fitxategi) Testua.append(String.format(Locale.ROOT,"%02x",balio & 255));
-                iturburu_datu.add(datuak_kate(입력.toAbsolutePath().toString()) + ":" + datuak_kate(Testua.toString()));
+            for (Path Sarrera : 입력들) {
+                byte[] hash_fitxategi = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(Sarrera)); StringBuilder Testua = new StringBuilder(); for (byte balio : hash_fitxategi) Testua.append(String.format(Locale.ROOT,"%02x",balio & 255));
+                iturburu_datu.add(datuak_kate(Sarrera.toAbsolutePath().toString()) + ":" + datuak_kate(Testua.toString()));
             }
             Files.writeString(Paths.get(Irteera + ".json"),"{\"target\":" + datuak_kate(helburu_balio) + ",\"entry\":" + datuak_kate(sarrera_p) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",ikur_datuak) + "},\"sources\":{" + String.join(",",iturburu_datu) + "}}\n",StandardCharsets.UTF_8);
         } finally {

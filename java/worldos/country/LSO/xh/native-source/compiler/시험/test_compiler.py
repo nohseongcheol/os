@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.isalathisi_ixabiso_e5561a2b = Path(self.임시.name)
 
-    def yakha_umthombo(self, UMTHOMBO, 추가=None, 성공=True, ithagethi='linux', 내보냄=None):
+    def yakha_umthombo(self, UMTHOMBO, 추가=None, impumelelo=True, ithagethi='linux', 내보냄=None):
         indlela_uludwe = []
         for Igama, Isiqulatho_ixabiso in dict({'시험': UMTHOMBO}, **(추가 or {})).items():
             INDLELA = self.isalathisi_ixabiso_e5561a2b / (Igama + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: Umyalelo += ['--export', 내보냄]
         결과 = subprocess.run(Umyalelo + indlela_uludwe,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if impumelelo:
             self.assertEqual(결과.returncode, 0, 결과.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(결과.returncode, 0)
@@ -52,14 +52,14 @@ class 네이티브시험(unittest.TestCase):
                     + (가 << 나) + (가 >> 나) + (가 >>> 나);
             }
             public static int Phumeza() {
-                int 합 = 7;
+                int Isixa_esipheleleyo = 7;
                 int ixabiso = 12345;
                 for (int indeksa = -65; indeksa <= 65; indeksa++) {
                     ixabiso = ixabiso * 1664525 + 1013904223;
-                    합 = 합 * 31 + 섞기(ixabiso, indeksa);
-                    합 += (byte)ixabiso + (short)ixabiso + (char)ixabiso;
+                    Isixa_esipheleleyo = Isixa_esipheleleyo * 31 + 섞기(ixabiso, indeksa);
+                    Isixa_esipheleleyo += (byte)ixabiso + (short)ixabiso + (char)ixabiso;
                 }
-                return (합 & 0x7fffffff) % 251;
+                return (Isixa_esipheleleyo & 0x7fffffff) % 251;
             }
         }''')
 
@@ -67,11 +67,11 @@ class 네이티브시험(unittest.TestCase):
         self.자바대조('''public class 시험 {
             static int[] ixabiso = {0, 1, -1, 7, -7, 2147483647, -2147483648};
             public static int Phumeza() {
-                int 합 = 13;
+                int Isixa_esipheleleyo = 13;
                 for (int 가 = 0; 가 < ixabiso.length; 가++)
                     for (int 나 = 1; 나 < ixabiso.length; 나++)
-                        합 = 합 * 31 + ixabiso[가] / ixabiso[나] + ixabiso[가] % ixabiso[나];
-                return (합 & 0x7fffffff) % 251;
+                        Isixa_esipheleleyo = Isixa_esipheleleyo * 31 + ixabiso[가] / ixabiso[나] + ixabiso[가] % ixabiso[나];
+                return (Isixa_esipheleleyo & 0x7fffffff) % 251;
             }
         }''')
 
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         선언 = '\n'.join('int ixabiso{} = {};'.format(indeksa, indeksa) for indeksa in range(270))
         덧셈 = '+'.join('ixabiso{}'.format(indeksa) for indeksa in range(270))
         self.자바대조('public class 시험 { public static int Phumeza() {' + 선언 +
-                    'ixabiso_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'ixabiso269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,19 +163,19 @@ class 네이티브시험(unittest.TestCase):
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
-                self.yakha_umthombo('public class 시험 { ' + 몸체 + ' }', 성공=False)
+                self.yakha_umthombo('public class 시험 { ' + 몸체 + ' }', impumelelo=False)
 
     def test_실패시기존출력보존(self):
         출력 = self.isalathisi_ixabiso_e5561a2b / 'native'
         출력.write_bytes(b'original-output')
-        self.yakha_umthombo('public class 시험 { public static int Phumeza() { return missing; } }', 성공=False)
+        self.yakha_umthombo('public class 시험 { public static int Phumeza() { return missing; } }', impumelelo=False)
         self.assertEqual(출력.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
         self.yakha_umthombo('public class 시험 { public static int Phumeza() { return 37; } }')
         self.assertEqual((self.isalathisi_ixabiso_e5561a2b / 'native').read_bytes()[:5], b'\x7fELF\x01')
-        표 = subprocess.check_output(['readelf', '-l', str(self.isalathisi_ixabiso_e5561a2b / 'native')])
-        self.assertNotIn(b'INTERP', 표)
+        Itheyibhile = subprocess.check_output(['readelf', '-l', str(self.isalathisi_ixabiso_e5561a2b / 'native')])
+        self.assertNotIn(b'INTERP', Itheyibhile)
         self.assertEqual(self.실행결과(), 37)
 
     def test_사용자ELF와ABI분리(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.isalathisi_ixabiso_e5561a2b / 'native')]))
         # umsebenzisi ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.yakha_umthombo('public class 시험 { public static int Phumeza() { return isixhobo_ixabiso.포트읽기(1); } }',
-                    {'isixhobo_ixabiso': 'public class isixhobo_ixabiso { public static native int 포트읽기(int ixabiso); }'}, 성공=False, ithagethi='user')
+                    {'isixhobo_ixabiso': 'public class isixhobo_ixabiso { public static native int 포트읽기(int ixabiso); }'}, impumelelo=False, ithagethi='user')
 
     def test_내보내기검증(self):
         UMTHOMBO = 'public class 시험 { public static int Phumeza() { return 0; } static int 호출(int ixabiso) { return ixabiso; } }'
         self.yakha_umthombo(UMTHOMBO, ithagethi='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.isalathisi_ixabiso_e5561a2b / 'native')]))
-        self.yakha_umthombo(UMTHOMBO, 성공=False, 내보냄='bad;name=시험.호출')
-        self.yakha_umthombo(UMTHOMBO, 성공=False, 내보냄='missing=시험.없음')
+        self.yakha_umthombo(UMTHOMBO, impumelelo=False, 내보냄='bad;name=시험.호출')
+        self.yakha_umthombo(UMTHOMBO, impumelelo=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

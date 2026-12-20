@@ -13,18 +13,18 @@ import time
 from ᎠᏓᎪᎵᏰᏍᎩ_ᎬᏗᏍᎩ_ᏧᎾᏚᏓᎵ import 가상기계, 위치
 
 
-def ᎦᏁᏟᏴᏓ_ᎪᏪᎸ_ᏧᎬᏩᎶᏗᏯ(기계, ᏚᏙᎥᎢ, ᎦᎸᏛᎢ_ᏧᎬᏩᎶᏗᏯ, Store_ᏧᎬᏩᎶᏗᏯ=True):
-    ᎠᎢᏎᏍᏗ = len(기계.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ)
-    기계.직렬.sendall(('edit ' + ᏚᏙᎥᎢ + '\n').encode())
-    기계.기다림('...> ', ᎠᎢᏎᏍᏗ)
+def ᎦᏁᏟᏴᏓ_ᎪᏪᎸ_ᏧᎬᏩᎶᏗᏯ(ᎪᏢᏅᏙᏗ, ᏚᏙᎥᎢ, ᎦᎸᏛᎢ_ᏧᎬᏩᎶᏗᏯ, Store_ᏧᎬᏩᎶᏗᏯ=True):
+    ᎠᎢᏎᏍᏗ = len(ᎪᏢᏅᏙᏗ.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ)
+    ᎪᏢᏅᏙᏗ.직렬.sendall(('edit ' + ᏚᏙᎥᎢ + '\n').encode())
+    ᎪᏢᏅᏙᏗ.기다림('...> ', ᎠᎢᏎᏍᏗ)
     for ᏚᏓᏅᏅᎢ in ᎦᎸᏛᎢ_ᏧᎬᏩᎶᏗᏯ.splitlines():
         assert len(ᏚᏓᏅᏅᎢ) <= 128
-        ᎠᎢᏎᏍᏗ = len(기계.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ)
-        기계.직렬.sendall((ᏚᏓᏅᏅᎢ + '\n').encode())
-        기계.기다림('...> ', ᎠᎢᏎᏍᏗ)
-    ᎠᎢᏎᏍᏗ = len(기계.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ)
-    기계.직렬.sendall(b'.save\n' if Store_ᏧᎬᏩᎶᏗᏯ else b'.cancel\n')
-    결과 = 기계.기다림('jkoros> ', ᎠᎢᏎᏍᏗ)
+        ᎠᎢᏎᏍᏗ = len(ᎪᏢᏅᏙᏗ.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ)
+        ᎪᏢᏅᏙᏗ.직렬.sendall((ᏚᏓᏅᏅᎢ + '\n').encode())
+        ᎪᏢᏅᏙᏗ.기다림('...> ', ᎠᎢᏎᏍᏗ)
+    ᎠᎢᏎᏍᏗ = len(ᎪᏢᏅᏙᏗ.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ)
+    ᎪᏢᏅᏙᏗ.직렬.sendall(b'.save\n' if Store_ᏧᎬᏩᎶᏗᏯ else b'.cancel\n')
+    결과 = ᎪᏢᏅᏙᏗ.기다림('jkoros> ', ᎠᎢᏎᏍᏗ)
     assert ('Saved:' if Store_ᏧᎬᏩᎶᏗᏯ else 'Cancelled; original preserved') in 결과, 결과
 
 
@@ -36,10 +36,10 @@ def ᎠᏍᏆᏂᎪᏙᏗ_ᎪᏪᎵ_ᏫᏗᎦᏅᏗ():
     raise AssertionError('ram_files symbol missing')
 
 
-def ᎠᏓᏩᏛᎯᏙᎯ_ᎠᏍᏆᏂᎪᏙᏗ(기계, 슬롯, ᎢᎩᏓ, ᎠᏍᏓᏩᏛᏍᏗ):
+def ᎠᏓᏩᏛᎯᏙᎯ_ᎠᏍᏆᏂᎪᏙᏗ(ᎪᏢᏅᏙᏗ, 슬롯, ᎢᎩᏓ, ᎠᏍᏓᏩᏛᏍᏗ):
     # 시험 VM의 메모리에서 ᎤᏙᎯᏳ_ᎾᏍᎩ_ᎨᏒ_ᎦᏟᏌᏅᎯ 생성한 파일을 읽어 독립 OpenJDK로 검증한다.
     ᎪᏪᎵ_ᏫᏗᎦᏅᏗ = ᎠᏍᏆᏂᎪᏙᏗ_ᎪᏪᎵ_ᏫᏗᎦᏅᏗ() + 슬롯 * 16384
-    기계.ᎠᏓᏴᎵᏛᏍᎩ_ᏧᎬᏩᎶᏗᏯ.sendall(('pmemsave 0x{:x} {} "{}"\n'.format(ᎪᏪᎵ_ᏫᏗᎦᏅᏗ, ᎢᎩᏓ, ᎠᏍᏓᏩᏛᏍᏗ)).encode())
+    ᎪᏢᏅᏙᏗ.ᎠᏓᏴᎵᏛᏍᎩ_ᏧᎬᏩᎶᏗᏯ.sendall(('pmemsave 0x{:x} {} "{}"\n'.format(ᎪᏪᎵ_ᏫᏗᎦᏅᏗ, ᎢᎩᏓ, ᎠᏍᏓᏩᏛᏍᏗ)).encode())
     끝 = time.monotonic() + 5
     while time.monotonic() < 끝:
         if ᎠᏍᏓᏩᏛᏍᏗ.exists() and ᎠᏍᏓᏩᏛᏍᏗ.stat().st_size == ᎢᎩᏓ:
@@ -48,17 +48,17 @@ def ᎠᏓᏩᏛᎯᏙᎯ_ᎠᏍᏆᏂᎪᏙᏗ(기계, 슬롯, ᎢᎩᏓ, Ꭰ�
     raise AssertionError('guest file export failed')
 
 
-def ᎠᏓᎪᎵᏰᏍᎩ_ᎠᎢᏎᏍᏗ(종류):
-    기계 = 가상기계(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, ᏧᎾᏚᏓᎵ_ᏧᎬᏩᎶᏗᏯ=False)
+def ᎠᏓᎪᎵᏰᏍᎩ_ᎠᎢᏎᏍᏗ(ᎢᏳᏍᏗ):
+    ᎪᏢᏅᏙᏗ = 가상기계(위치 / ('build/kernel.elf' if ᎢᏳᏍᏗ == 'elf' else 'build/kernel.iso'), ᎢᏳᏍᏗ, ᏧᎾᏚᏓᎵ_ᏧᎬᏩᎶᏗᏯ=False)
     결과 = {}
     try:
-        기계.ᎤᏁᏤᎸᎩ('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
-        기계.ᎤᏁᏤᎸᎩ('java -version', ['class 45..52 subset; not OpenJDK', 'Exit: 0'])
-        기계.ᎤᏁᏤᎸᎩ('javac Hello.java', ['Compiled: Hello.class', 'Exit: 0'])
-        기계.ᎤᏁᏤᎸᎩ('java Hello', ['Hello from jkoros JVM!', '\r\n55\r\n', 'Exit: 0'])
-        기계.ᎤᏁᏤᎸᎩ('java Missing', ['cannot read class: -2', 'Exit: 1'])
-        기계.ᎤᏁᏤᎸᎩ('javac Missing.java', ['cannot read source: -2', 'Exit: 1'])
-        기계.ᎤᏁᏤᎸᎩ('javac Hello.class', ['expected FILE.java', 'Exit: 2'])
+        ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
+        ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('java -version', ['class 45..52 subset; not OpenJDK', 'Exit: 0'])
+        ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('javac Hello.java', ['Compiled: Hello.class', 'Exit: 0'])
+        ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('java Hello', ['Hello from jkoros JVM!', '\r\n55\r\n', 'Exit: 0'])
+        ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('java Missing', ['cannot read class: -2', 'Exit: 1'])
+        ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('javac Missing.java', ['cannot read source: -2', 'Exit: 1'])
+        ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('javac Hello.class', ['expected FILE.java', 'Exit: 2'])
         ᎦᎸᏛᎢ_ᏧᎬᏩᎶᏗᏯ = '''public class Calc {
  public static int fact(int n) {
   if (n <= 1) { return 1; } else { return n * fact(n - 1); }
@@ -94,24 +94,24 @@ def ᎠᏓᎪᎵᏰᏍᎩ_ᎠᎢᏎᏍᏗ(종류):
   System.out.println(extra);
  }
 }'''
-        ᎦᏁᏟᏴᏓ_ᎪᏪᎸ_ᏧᎬᏩᎶᏗᏯ(기계, 'Calc.java', ᎦᎸᏛᎢ_ᏧᎬᏩᎶᏗᏯ)
-        기계.ᎤᏁᏤᎸᎩ('javac Calc.java', ['Compiled: Calc.class', 'Exit: 0'])
+        ᎦᏁᏟᏴᏓ_ᎪᏪᎸ_ᏧᎬᏩᎶᏗᏯ(ᎪᏢᏅᏙᏗ, 'Calc.java', ᎦᎸᏛᎢ_ᏧᎬᏩᎶᏗᏯ)
+        ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('javac Calc.java', ['Compiled: Calc.class', 'Exit: 0'])
         기대 = ['720', '21', '0', 'true', 'false', 'true', '-2147483648', 'guest', '5', '2',
                 'sum=21', '12xfalse', 'logic=true', 'b', 'letter=b', '20']
-        출력 = 기계.ᎤᏁᏤᎸᎩ('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
+        출력 = ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
         결과['guest_output'] = 출력
-        Ꭵ_ᎧᏁᏉᎢᏍᏙᏗ_ᏕᎦᏅᏅᏛ = 기계.ᎤᏁᏤᎸᎩ('ls', ['Calc.class'])
+        Ꭵ_ᎧᏁᏉᎢᏍᏙᏗ_ᏕᎦᏅᏅᏛ = ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('ls', ['Calc.class'])
         ᎢᎩᏓ = int(re.search(r'Calc\.class\s+(\d+) bytes', Ꭵ_ᎧᏁᏉᎢᏍᏙᏗ_ᏕᎦᏅᏅᏛ).group(1))
         with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as ᎠᏓᏎᎮᎯ_ᏫᎦᎷᎯᏍᏗ_ᏧᎬᏩᎶᏗᏯ:
             ᎠᏍᏓᏩᏛᏍᏗ = Path(ᎠᏓᏎᎮᎯ_ᏫᎦᎷᎯᏍᏗ_ᏧᎬᏩᎶᏗᏯ) / 'Calc.class'
-            ᎦᏟᏌᏅᎯ = ᎠᏓᏩᏛᎯᏙᎯ_ᎠᏍᏆᏂᎪᏙᏗ(기계, 3, ᎢᎩᏓ, ᎠᏍᏓᏩᏛᏍᏗ)
+            ᎦᏟᏌᏅᎯ = ᎠᏓᏩᏛᎯᏙᎯ_ᎠᏍᏆᏂᎪᏙᏗ(ᎪᏢᏅᏙᏗ, 3, ᎢᎩᏓ, ᎠᏍᏓᏩᏛᏍᏗ)
             ᎤᏙᎯᏳ_ᎾᏍᎩ_ᎨᏒ_ᎦᏟᏌᏅᎯ = subprocess.check_output(['java', '-Xverify:all', '-cp', ᎠᏓᏎᎮᎯ_ᏫᎦᎷᎯᏍᏗ_ᏧᎬᏩᎶᏗᏯ, 'Calc', '6', 'guest'], universal_newlines=True)
             assert ᎤᏙᎯᏳ_ᎾᏍᎩ_ᎨᏒ_ᎦᏟᏌᏅᎯ.splitlines() == 기대, ᎤᏙᎯᏳ_ᎾᏍᎩ_ᎨᏒ_ᎦᏟᏌᏅᎯ
             결과['class_sha256'] = hashlib.sha256(ᎦᏟᏌᏅᎯ).hexdigest()
             결과['openjdk_output'] = ᎤᏙᎯᏳ_ᎾᏍᎩ_ᎨᏒ_ᎦᏟᏌᏅᎯ
         # 실패한 ᎦᏁᏟᏴᏓ_ᎪᏪᎸ_ᏧᎬᏩᎶᏗᏯ/컴파일은 기존 class를 보존한다.
-        ᎦᏁᏟᏴᏓ_ᎪᏪᎸ_ᏧᎬᏩᎶᏗᏯ(기계, 'Calc.java', 'not Java at all', Store_ᏧᎬᏩᎶᏗᏯ=False)
-        기계.ᎤᏁᏤᎸᎩ('javac Calc.java', ['Compiled:', 'Exit: 0'])
+        ᎦᏁᏟᏴᏓ_ᎪᏪᎸ_ᏧᎬᏩᎶᏗᏯ(ᎪᏢᏅᏙᏗ, 'Calc.java', 'not Java at all', Store_ᏧᎬᏩᎶᏗᏯ=False)
+        ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('javac Calc.java', ['Compiled:', 'Exit: 0'])
         for 잘못 in [
             'public class Calc { public static void main(String[] args) { int x = ; } }',
             'public class Calc { public static void main(String[] args) { int x = true; } }',
@@ -123,44 +123,44 @@ def ᎠᏓᎪᎵᏰᏍᎩ_ᎠᎢᏎᏍᏗ(종류):
             'public class Calc { public static void main(String[] args) { if (true) int x = 3; } }',
             'public class Calc { public static void main(String[] args) { int x = 010; } }',
         ]:
-            ᎦᏁᏟᏴᏓ_ᎪᏪᎸ_ᏧᎬᏩᎶᏗᏯ(기계, 'Calc.java', 잘못)
-            기계.ᎤᏁᏤᎸᎩ('javac Calc.java', ['javac error:', 'Exit: 1'])
-            기계.ᎤᏁᏤᎸᎩ('java Calc 6 guest', ['\r\n720\r\n', 'Exit: 0'])
+            ᎦᏁᏟᏴᏓ_ᎪᏪᎸ_ᏧᎬᏩᎶᏗᏯ(ᎪᏢᏅᏙᏗ, 'Calc.java', 잘못)
+            ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('javac Calc.java', ['javac error:', 'Exit: 1'])
+            ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('java Calc 6 guest', ['\r\n720\r\n', 'Exit: 0'])
         # 반복 실행은 ᎬᏗᏍᎩ 힙/프레임을 매번 초기화한다.
-        for 수 in range(12):
-            기계.ᎤᏁᏤᎸᎩ('java Hello', ['\r\n55\r\n', 'Exit: 0'])
-        기계.ᎤᏁᏤᎸᎩ('java Calc nope guest', ['NumberFormatException', 'Exit: 1'])
-        기계.ᎤᏁᏤᎸᎩ('java Calc 6', ['ArrayIndexOutOfBoundsException', 'Exit: 1'])
-        ᎦᏁᏟᏴᏓ_ᎪᏪᎸ_ᏧᎬᏩᎶᏗᏯ(기계, 'Calc.java', '''public class Calc {
+        for ᏎᏍᏗ in range(12):
+            ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('java Hello', ['\r\n55\r\n', 'Exit: 0'])
+        ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('java Calc nope guest', ['NumberFormatException', 'Exit: 1'])
+        ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('java Calc 6', ['ArrayIndexOutOfBoundsException', 'Exit: 1'])
+        ᎦᏁᏟᏴᏓ_ᎪᏪᎸ_ᏧᎬᏩᎶᏗᏯ(ᎪᏢᏅᏙᏗ, 'Calc.java', '''public class Calc {
  public static void main(String[] args) { while (true) { } }
 }''')
-        기계.ᎤᏁᏤᎸᎩ('javac Calc.java', ['Compiled:', 'Exit: 0'])
-        기계.ᎤᏁᏤᎸᎩ('java Calc', ['instruction limit', 'Exit: 1'])
-        기계.ᎤᏁᏤᎸᎩ('run hello after-java', ['USER MODE ring 3', 'after-java', 'Exit: 0'])
-        ᎦᏁᏟᏴᏓ_ᎪᏪᎸ_ᏧᎬᏩᎶᏗᏯ(기계, 'Bad.class', 'garbage')
-        기계.ᎤᏁᏤᎸᎩ('java Bad', ['JVM error:', 'Exit: 1'])
-        기계.ᎤᏁᏤᎸᎩ('rm Bad.class', ['Removed'])
-        기계.ᎤᏁᏤᎸᎩ('java Bad', ['cannot read class: -2'])
+        ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('javac Calc.java', ['Compiled:', 'Exit: 0'])
+        ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('java Calc', ['instruction limit', 'Exit: 1'])
+        ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('run hello after-java', ['USER MODE ring 3', 'after-java', 'Exit: 0'])
+        ᎦᏁᏟᏴᏓ_ᎪᏪᎸ_ᏧᎬᏩᎶᏗᏯ(ᎪᏢᏅᏙᏗ, 'Bad.class', 'garbage')
+        ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('java Bad', ['JVM error:', 'Exit: 1'])
+        ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('rm Bad.class', ['Removed'])
+        ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('java Bad', ['cannot read class: -2'])
         # ᎦᏁᏟᏴᏓ_ᎪᏪᎸ_ᏧᎬᏩᎶᏗᏯ 입력의 넘친 부분을 잘라서 저장하지 않는다.
-        ᎠᎢᏎᏍᏗ = len(기계.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ)
-        기계.직렬.sendall(b'edit Hello.java\n')
-        기계.기다림('...> ', ᎠᎢᏎᏍᏗ)
-        ᎠᎢᏎᏍᏗ = len(기계.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ)
-        기계.직렬.sendall(b'x' * 129 + b'\n')
-        기계.기다림('...> ', ᎠᎢᏎᏍᏗ)
-        기계.ᎤᏁᏤᎸᎩ('.save', ['Too much input; original preserved'])
-        기계.ᎤᏁᏤᎸᎩ('javac Hello.java', ['Compiled:', 'Exit: 0'])
-        ᎦᏁᏟᏴᏓ_ᎪᏪᎸ_ᏧᎬᏩᎶᏗᏯ(기계, 'Full.java', 'public class Full { public static void main(String[] args) {} }')
-        for 수 in range(3):
-            ᎦᏁᏟᏴᏓ_ᎪᏪᎸ_ᏧᎬᏩᎶᏗᏯ(기계, 'f' + str(수), 'occupied')
-        기계.ᎤᏁᏤᎸᎩ('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
-        기계.ᎤᏁᏤᎸᎩ('java Hello', ['\r\n55\r\n', 'Exit: 0'])
-        assert 'PANIC' not in 기계.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ.decode('utf-8', 'replace')
-        결과['serial'] = 기계.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ.decode('utf-8', 'replace')
-        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
+        ᎠᎢᏎᏍᏗ = len(ᎪᏢᏅᏙᏗ.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ)
+        ᎪᏢᏅᏙᏗ.직렬.sendall(b'edit Hello.java\n')
+        ᎪᏢᏅᏙᏗ.기다림('...> ', ᎠᎢᏎᏍᏗ)
+        ᎠᎢᏎᏍᏗ = len(ᎪᏢᏅᏙᏗ.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ)
+        ᎪᏢᏅᏙᏗ.직렬.sendall(b'x' * 129 + b'\n')
+        ᎪᏢᏅᏙᏗ.기다림('...> ', ᎠᎢᏎᏍᏗ)
+        ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('.save', ['Too much input; original preserved'])
+        ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('javac Hello.java', ['Compiled:', 'Exit: 0'])
+        ᎦᏁᏟᏴᏓ_ᎪᏪᎸ_ᏧᎬᏩᎶᏗᏯ(ᎪᏢᏅᏙᏗ, 'Full.java', 'public class Full { public static void main(String[] args) {} }')
+        for ᏎᏍᏗ in range(3):
+            ᎦᏁᏟᏴᏓ_ᎪᏪᎸ_ᏧᎬᏩᎶᏗᏯ(ᎪᏢᏅᏙᏗ, 'f' + str(ᏎᏍᏗ), 'occupied')
+        ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
+        ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('java Hello', ['\r\n55\r\n', 'Exit: 0'])
+        assert 'PANIC' not in ᎪᏢᏅᏙᏗ.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ.decode('utf-8', 'replace')
+        결과['serial'] = ᎪᏢᏅᏙᏗ.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ.decode('utf-8', 'replace')
+        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(ᎢᏳᏍᏗ))
         return 결과
     finally:
-        기계.ᎯᏍᏚᎲᎦ()
+        ᎪᏢᏅᏙᏗ.ᎯᏍᏚᎲᎦ()
 
 
 def 주코드(ᎦᏟᏌᏅᎯ):
@@ -177,25 +177,25 @@ def 주코드(ᎦᏟᏌᏅᎯ):
         위치값 += 4
         return ᏧᎬᏩᎶᏗᏯ
     문자들 = {}
-    for 수 in range(1, 짧()):
-        종류 = ᎦᏟᏌᏅᎯ[위치값]
+    for ᏎᏍᏗ in range(1, 짧()):
+        ᎢᏳᏍᏗ = ᎦᏟᏌᏅᎯ[위치값]
         위치값 += 1
-        if 종류 == 1:
+        if ᎢᏳᏍᏗ == 1:
             ᏱᎦᏅᎯᏓ_ᏧᎬᏩᎶᏗᏯ = 짧()
-            문자들[수] = ᎦᏟᏌᏅᎯ[위치값:위치값 + ᏱᎦᏅᎯᏓ_ᏧᎬᏩᎶᏗᏯ]
+            문자들[ᏎᏍᏗ] = ᎦᏟᏌᏅᎯ[위치값:위치값 + ᏱᎦᏅᎯᏓ_ᏧᎬᏩᎶᏗᏯ]
             위치값 += ᏱᎦᏅᎯᏓ_ᏧᎬᏩᎶᏗᏯ
-        elif 종류 in (7, 8): 위치값 += 2
-        elif 종류 in (3, 9, 10, 12): 위치값 += 4
-        else: raise AssertionError(종류)
+        elif ᎢᏳᏍᏗ in (7, 8): 위치값 += 2
+        elif ᎢᏳᏍᏗ in (3, 9, 10, 12): 위치값 += 4
+        else: raise AssertionError(ᎢᏳᏍᏗ)
     위치값 += 6
     개수 = 짧()
     위치값 += 개수 * 2
     assert 짧() == 0
-    for 수 in range(짧()):
+    for ᏎᏍᏗ in range(짧()):
         짧()
         ᏚᏙᎥᎢ = 짧()
         짧()
-        for 수 in range(짧()):
+        for ᏎᏍᏗ in range(짧()):
             ᏄᏍᏛ_ᎠᎦᏅᏛᎢ_ᏧᎬᏩᎶᏗᏯ = 짧()
             ᎢᎩᏓ = 정()
             if 문자들[ᏚᏙᎥᎢ] == b'main' and 문자들[ᏄᏍᏛ_ᎠᎦᏅᏛᎢ_ᏧᎬᏩᎶᏗᏯ] == b'Code':
@@ -236,29 +236,29 @@ def 적재시험():
             ᎠᏍᏓᏩᏛᏍᏗ = ᎠᏓᏎᎮᎯ_ᏫᎦᎷᎯᏍᏗ_ᏧᎬᏩᎶᏗᏯ / (ᏚᏙᎥᎢ + '.class'); ᎠᏍᏓᏩᏛᏍᏗ.write_bytes(ᎦᏟᏌᏅᎯ)
             Ꭵ_ᎧᏁᏉᎢᏍᏙᏗ_ᏧᎬᏩᎶᏗᏯ.append(ᏚᏙᎥᎢ + '.class=' + str(ᎠᏍᏓᏩᏛᏍᏗ))
         ᎤᎾᏓᏡᎬᎢ_ᏧᎬᏩᎶᏗᏯ = ᎠᏓᏎᎮᎯ_ᏫᎦᎷᎯᏍᏗ_ᏧᎬᏩᎶᏗᏯ / 'build/java-files.bin'
-        subprocess.run([sys.executable, str(위치 / '도구/자바파일묶기.py'), '-o', str(ᎤᎾᏓᏡᎬᎢ_ᏧᎬᏩᎶᏗᏯ)] + Ꭵ_ᎧᏁᏉᎢᏍᏙᏗ_ᏧᎬᏩᎶᏗᏯ, check=True)
+        subprocess.run([sys.executable, str(위치 / 'ᎪᎱᏍᏗ_ᎬᏔᏂᏓᏍᏗ_ᎧᏁᏌᎢ/자바파일묶기.py'), '-o', str(ᎤᎾᏓᏡᎬᎢ_ᏧᎬᏩᎶᏗᏯ)] + Ꭵ_ᎧᏁᏉᎢᏍᏙᏗ_ᏧᎬᏩᎶᏗᏯ, check=True)
         subprocess.run(['as', '--32', '-o', str(ᎠᏓᏎᎮᎯ_ᏫᎦᎷᎯᏍᏗ_ᏧᎬᏩᎶᏗᏯ / 'user.o'), str(위치 / '부팅/ᎬᏗᏍᎩ.s')], cwd=str(ᎠᏓᏎᎮᎯ_ᏫᎦᎷᎯᏍᏗ_ᏧᎬᏩᎶᏗᏯ), check=True)
         kernel_ᏧᎬᏩᎶᏗᏯ = ᎠᏓᏎᎮᎯ_ᏫᎦᎷᎯᏍᏗ_ᏧᎬᏩᎶᏗᏯ / 'kernel.elf'
         subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/ᎫᏓᎸᎢ_ᏱᎬᏂ.ld'), '-o', str(kernel_ᏧᎬᏩᎶᏗᏯ),
                         str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(ᎠᏓᏎᎮᎯ_ᏫᎦᎷᎯᏍᏗ_ᏧᎬᏩᎶᏗᏯ / 'user.o'), str(위치 / 'build/apps.o')], check=True)
-        기계 = 가상기계(kernel_ᏧᎬᏩᎶᏗᏯ, ᏧᎾᏚᏓᎵ_ᏧᎬᏩᎶᏗᏯ=False)
+        ᎪᏢᏅᏙᏗ = 가상기계(kernel_ᏧᎬᏩᎶᏗᏯ, ᏧᎾᏚᏓᎵ_ᏧᎬᏩᎶᏗᏯ=False)
         try:
-            기계.ᎤᏁᏤᎸᎩ('java Imported guest', ['from OpenJDK: 12', '\r\nu\r\n', '한글', 'Exit: 0'])
-            기계.ᎤᏁᏤᎸᎩ('cat Imported.java', ['int[] values = new int[3]'])
+            ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('java Imported guest', ['from OpenJDK: 12', '\r\nu\r\n', '한글', 'Exit: 0'])
+            ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('cat Imported.java', ['int[] values = new int[3]'])
             for ᏚᏙᎥᎢ, 문구 in [('BadMagic', 'not a class file'), ('BadVer', 'supported class versions'),
                                  ('BadPool', 'constant pool limit'), ('BadJump', 'invalid branch target'), ('BadStack', 'operand stack underflow')]:
-                기계.ᎤᏁᏤᎸᎩ('java ' + ᏚᏙᎥᎢ, [문구, 'Exit: 1'])
-                기계.ᎤᏁᏤᎸᎩ('java Imported again', ['from OpenJDK: 12', 'Exit: 0'])
+                ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('java ' + ᏚᏙᎥᎢ, [문구, 'Exit: 1'])
+                ᎪᏢᏅᏙᏗ.ᎤᏁᏤᎸᎩ('java Imported again', ['from OpenJDK: 12', 'Exit: 0'])
             print('PASS: OpenJDK -> guest class loading, int arrays, UTF-8, malformed classes')
-            return 기계.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ.decode('utf-8', 'replace')
+            return ᎪᏢᏅᏙᏗ.ᎸᏛᏁᎸ_ᎪᏪᎳᏅᎢ_ᎤᏓᏅᏅ.decode('utf-8', 'replace')
         finally:
-            기계.ᎯᏍᏚᎲᎦ()
+            ᎪᏢᏅᏙᏗ.ᎯᏍᏚᎲᎦ()
 
 
 if __name__ == '__main__':
     해석 = argparse.ArgumentParser()
     해석.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
     인수 = 해석.parse_args()
-    결과 = {종류: ᎠᏓᎪᎵᏰᏍᎩ_ᎠᎢᏎᏍᏗ(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
+    결과 = {ᎢᏳᏍᏗ: ᎠᏓᎪᎵᏰᏍᎩ_ᎠᎢᏎᏍᏗ(ᎢᏳᏍᏗ) for ᎢᏳᏍᏗ in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
     결과['import'] = 적재시험()
     (위치 / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')

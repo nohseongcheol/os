@@ -12,7 +12,7 @@ import socket
 import subprocess
 import time
 import zipfile
-from 꾸러미중계 import 꾸러미저장소, 압축풀기
+from အထုပ်လက်ဆင့်ကမ်း import 꾸러미저장소, 압축풀기
 from စက်မောင်း import စီမံကိန်းအမြစ်
 
 
@@ -113,7 +113,7 @@ def လုပ်ဆောင်():
     try:
         စောင့်()
         စက်မောင်း('pip --help', 'MicroPython မူရင်းကုဒ်အပင်ဖွဲ့စည်းပုံ 설치기')
-        ဖိုင်တင်('오류시험.py', (စီမံကိန်းအမြစ်/'စမ်းသပ်မှု/Python/한국어오류시험.py').read_bytes())
+        ဖိုင်တင်('오류시험.py', (စီမံကိန်းအမြစ်/'စမ်းသပ်မှု/Python/ကိုရီးယားစာအမှားစမ်းသပ်.py').read_bytes())
         စက်မောင်း('python 오류시험.py', 'မြန်မာ ဖိုင် ခြွင်းချက် အတည်ပြု')
         စက်မောင်း('pip install micropython-bisect==3.3.3 --port '+str(ဆက်သွယ်ပေါက်ကိန်း), 'တန်ဖိုးတပ်ဆင် ဖြစ်သောအပြည့်အစုံ: micropython-bisect 3.3.3')
         စက်မောင်း('python -c \'from bisect import insort as 순서대로넣기; တန်ဖိုး=[1,5]; 순서대로넣기(တန်ဖိုး,3); print(တန်ဖိုး)\'', '[1, 3, 5]')

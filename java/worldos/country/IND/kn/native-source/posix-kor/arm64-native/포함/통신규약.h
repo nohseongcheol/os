@@ -46,14 +46,14 @@ int ಕನೆಕ್ಟ್_ನೆಟ್_ವರ್ಕ್(int 종단, const struct 
 int 통신연결기다리기(int 종단, int 대기수);
 int ಸಮ್ಮತಿಸು_ನೆಟ್_ವರ್ಕ್_ಸಂಪರ್ಕ(int 종단, struct 통신주소 *ಇಮೇಲ್, 통신주소길이형 *ಉದ್ದ_ಮೌಲ್ಯ);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
+int pk_connect(int fd, const struct pk_sockaddr *ಇಮೇಲ್, pk_socklen_t ಉದ್ದ_ಮೌಲ್ಯ);
 int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_accept(int fd, struct pk_sockaddr *ಇಮೇಲ್, pk_socklen_t *ಉದ್ದ_ಮೌಲ್ಯ);
+int pk_socket(int ಇಮೇಲ್_ಕುಟುಂಬ, int type, int ವರ್ಗಾವಣೆ_ಪ್ರೊಟೋಕಾಲ್);
+int pk_bind(int fd, const struct pk_sockaddr *ಇಮೇಲ್, pk_socklen_t ಉದ್ದ_ಮೌಲ್ಯ);
+intptr_t pk_sendto(int fd, const void *ಡೇಟಾ, size_t count, int ಸಿದ್ಧತೆಗಳು, const struct pk_sockaddr *ಇಮೇಲ್, pk_socklen_t ಉದ್ದ_ಮೌಲ್ಯ);
+intptr_t pk_recvfrom(int fd, void *ಡೇಟಾ, size_t count, int ಸಿದ್ಧತೆಗಳು, struct pk_sockaddr *ಇಮೇಲ್, pk_socklen_t *ಉದ್ದ_ಮೌಲ್ಯ);
+int pk_getsockname(int fd, struct pk_sockaddr *ಇಮೇಲ್, pk_socklen_t *ಉದ್ದ_ಮೌಲ್ಯ);
 #ifdef __cplusplus
 }
 #endif

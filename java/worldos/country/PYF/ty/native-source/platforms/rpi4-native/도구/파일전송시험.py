@@ -21,7 +21,7 @@ def 시작():
               'kernel_sha256': hashlib.sha256((기준 / 'build/kernel8.img').read_bytes()).hexdigest()}
     대화기록 = bytearray()
     자바원문 = 결과자료 / '꾸러미시험.java'
-    자바원문.write_text('public class 꾸러미시험 { public static void main(String[] 인수) throws Exception { 한국어.자체.출력.줄쓰기("JAR 실행: " + 인수[0]); 한국어.자체.파일.쓰기("jar.txt", "자체 커널 파일"); 한국어.자체.출력.줄쓰기(한국어.자체.파일.읽기("jar.txt")); } }', encoding='utf-8')
+    자바원문.write_text('public class 꾸러미시험 { public static void main(String[] 인수) throws Exception { 한국어.자체.출력.줄쓰기("JAR 실행: " + 인수[0]); 한국어.자체.Hōho_a.쓰기("jar.txt", "자체 커널 Hōho_a"); 한국어.자체.출력.줄쓰기(한국어.자체.Hōho_a.읽기("jar.txt")); } }', encoding='utf-8')
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준/'build/java-library/classes'), '-d', str(결과자료), str(자바원문)])
     압축꾸러미 = io.BytesIO()
     with zipfile.ZipFile(압축꾸러미, 'w', zipfile.ZIP_DEFLATED) as 자바꾸러미:
@@ -80,11 +80,11 @@ def 시작():
             검증기록['checks'].append('interleaved SIZE cannot change the active STOR destination')
             파일전송접속.storbinary('STOR 인사.jar', io.BytesIO(압축꾸러미.getvalue()))
             글 = 셸('java -jar 인사.jar 누리')
-            assert 'JAR 실행: 누리' in 글 and '자체 커널 파일' in 글 and 'exit 0' in 글, 글
+            assert 'JAR 실행: 누리' in 글 and '자체 커널 Hōho_a' in 글 and 'exit 0' in 글, 글
             글 = 셸('./인사.jar 세상')
             assert 'JAR 실행: 세상' in 글 and 'exit 0' in 글, 글
             검증기록['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct 자료 { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct 자료 값 = {합(10), 1.25}; if (값.수 != 55 || 값.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = 파일열기("cc.txt", 읽고쓰기 | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; 파일자료쓰기(문서, 인사, sizeof(인사)-1); 파일닫기(문서); 파일자료쓰기(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct 자료 { int nūmera; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct 자료 값 = {합(10), 1.25}; if (값.nūmera != 55 || 값.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = 파일열기("cc.txt", 읽고쓰기 | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; 파일자료쓰기(문서, 인사, sizeof(인사)-1); 파일닫기(문서); 파일자료쓰기(1, 인사, sizeof(인사)-1); return 0; }\n'
             파일전송접속.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             글 = 셸('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in 글 and 'exit 0' in 글, 글
             글 = 셸('run 한글.elf'); assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글, 글
@@ -93,8 +93,8 @@ def 시작():
             assert 실행파일[:4] == b'\x7fELF' and 실행파일[18:20] == b'\xb7\x00'
             파일전송접속.storbinary('STOR 복사.elf', io.BytesIO(실행파일)); 글 = 셸('run 복사.elf'); assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글, 글
             파일전송접속.storbinary('STOR 실행', io.BytesIO(실행파일)); 글=셸('./실행');assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글,글
-            파일전송접속.storbinary('STOR 이름.txt', io.BytesIO(실행파일)); 글=셸('./이름.txt');assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글,글
-            셸('rm 실행 이름.txt')
+            파일전송접속.storbinary('STOR iʻoa.txt', io.BytesIO(실행파일)); 글=셸('./iʻoa.txt');assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글,글
+            셸('rm 실행 iʻoa.txt')
             검증기록['checks'].append('guest TinyCC compiles UTF-8 C with recursion/struct/double and Korean POSIX; ELF64 download, re-upload and EL0 execution')
             셸('rm binary.dat 한글.txt 한글.c 한글.elf 복사.elf cc.txt jar.txt')
             리눅스파일,예상결과=리눅스예제(결과자료/'linux-reference')
@@ -104,7 +104,7 @@ def 시작():
             assert 'LINUX ELF FILE IO' in 셸('cat linux.txt')
             파일전송접속.delete('리눅스인사');파일전송접속.delete('linux.txt')
             파일전송접속.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in 셸('./거짓.elf');파일전송접속.delete('거짓.elf')
+            assert '실행할 nūmera 없습니다:' in 셸('./거짓.elf');파일전송접속.delete('거짓.elf')
             검증기록['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as 되돌림서버항목:
                 통신원문 = 결과자료/'바깥통신.java'
@@ -148,11 +148,11 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             글=수신하기();assert 'INBOUND TCP UDP PASS' in 글 and 'exit 0' in 글,글
             검증기록['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             파일전송접속.delete('서버시험.class')
-            명령열 = 'public class 빛 { public static void main(String[] 인수) throws Exception { int 합 = 0; int 수 = 1; while (수 <= 10) { 합 = 합 + 수; 수 = 수 + 1; } 한국어.자체.출력.수쓰기(합); 한국어.자체.파일.쓰기("aot.txt", "한글 AOT 파일 😀"); 한국어.자체.출력.줄쓰기(한국어.자체.파일.읽기("aot.txt")); } }'
+            명령열 = 'public class 빛 { public static void main(String[] 인수) throws Exception { int 합 = 0; int nūmera = 1; while (nūmera <= 10) { 합 = 합 + nūmera; nūmera = nūmera + 1; } 한국어.자체.출력.수쓰기(합); 한국어.자체.Hōho_a.쓰기("aot.txt", "한글 AOT Hōho_a 😀"); 한국어.자체.출력.줄쓰기(한국어.자체.Hōho_a.읽기("aot.txt")); } }'
             파일전송접속.storbinary('STOR 빛.java', io.BytesIO(명령열.encode()))
             글 = 셸('javac 빛.java'); assert 'exit 0' in 글 and 'Compiled:' in 글, 글
             글 = 셸('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in 글 and 'exit 0' in 글, 글
-            글 = 셸('run 빛.elf'); assert '\n55\n' in 글 and '한글 AOT 파일 😀' in 글 and 'exit 0' in 글, 글
+            글 = 셸('run 빛.elf'); assert '\n55\n' in 글 and '한글 AOT Hōho_a 😀' in 글 and 'exit 0' in 글, 글
             자체실행파일 = bytearray(); 파일전송접속.retrbinary('RETR 빛.elf', 자체실행파일.extend)
             글 = 셸('jaot 인사.jar -o 빛.elf'); assert 'exit 1' in 글 and 'unsupported' in 글, 글
             보존자료 = bytearray(); 파일전송접속.retrbinary('RETR 빛.elf', 보존자료.extend); assert 자체실행파일 == 보존자료
@@ -163,7 +163,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
                 자바꾸러미.writestr('빛.class', 바이트코드)
             파일전송접속.storbinary('STOR 빛.jar', io.BytesIO(묶인자료.getvalue()))
             글 = 셸('jaot 빛.jar -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in 글 and 'exit 0' in 글, 글
-            글 = 셸('run 빛.elf'); assert '\n55\n' in 글 and '한글 AOT 파일 😀' in 글 and 'exit 0' in 글, 글
+            글 = 셸('run 빛.elf'); assert '\n55\n' in 글 and '한글 AOT Hōho_a 😀' in 글 and 'exit 0' in 글, 글
             검증기록['checks'].append('guest javac -> guest jaot -> native ARM64 ELF executes arithmetic and Korean file/print intrinsics')
             검증기록['checks'].append('guest JAR -> native AOT ELF; unsupported bytecode rejected without overwriting previous ELF; MUTF-8 emoji')
             정적원문=결과자료/'정적시험.java'

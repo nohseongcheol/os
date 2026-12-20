@@ -60,9 +60,9 @@ def Prepara(Project_rel=Project_rel):
 if __name__ == '__main__':
     analitzador_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     analitzador_48ee4b1b.add_argument('Acció', choices=['show', 'prepare'], nargs='?', default='prepare')
-    인수 = analitzador_48ee4b1b.parse_args()
+    argument = analitzador_48ee4b1b.parse_args()
     dades = Prepara()
-    if 인수.Acció == 'show':
+    if argument.Acció == 'show':
         print(json.dumps(dades, ensure_ascii=False, indent=2))
     else:
         print('장치별 remot_VALOR connexió_e05f319b Ajusts 준비됨. contrasenya_VALOR verificar: python3 Eines/remot_Configuració.py show')

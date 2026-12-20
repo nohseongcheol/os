@@ -45,14 +45,14 @@ public final class 파일서술자표 {
         if (Ubungako < 0 || Ubungako > 받을곳.length) {
             return -22;
         }
-        int 남음 = okufakwayo_inani.열린파일.imininingwane.length - okufakwayo_inani.열린파일.위치;
+        int 남음 = okufakwayo_inani.열린파일.imininingwane.length - okufakwayo_inani.열린파일.Isimo;
         int 읽을크기 = Math.min(Ubungako, Math.max(남음, 0));
-        System.arraycopy(okufakwayo_inani.열린파일.imininingwane, okufakwayo_inani.열린파일.위치, 받을곳, 0, 읽을크기);
-        okufakwayo_inani.열린파일.위치 += 읽을크기;
+        System.arraycopy(okufakwayo_inani.열린파일.imininingwane, okufakwayo_inani.열린파일.Isimo, 받을곳, 0, 읽을크기);
+        okufakwayo_inani.열린파일.Isimo += 읽을크기;
         return 읽을크기;
     }
 
-    public int 위치옮기기(int thola_inkomba, int 거리, int 기준) {
+    public int 위치옮기기(int thola_inkomba, int ibanga, int 기준) {
         서술자 okufakwayo_inani = 서술자들.get(Integer.valueOf(thola_inkomba));
         if (okufakwayo_inani == null) {
             return -9;
@@ -61,17 +61,17 @@ public final class 파일서술자표 {
         if (기준 == 0) {
             ngemuva_inani = 0;
         } else if (기준 == 1) {
-            ngemuva_inani = okufakwayo_inani.열린파일.위치;
+            ngemuva_inani = okufakwayo_inani.열린파일.Isimo;
         } else if (기준 == 2) {
             ngemuva_inani = okufakwayo_inani.열린파일.imininingwane.length;
         } else {
             return -22;
         }
-        int 새위치 = ngemuva_inani + 거리;
+        int 새위치 = ngemuva_inani + ibanga;
         if (새위치 < 0) {
             return -22;
         }
-        okufakwayo_inani.열린파일.위치 = 새위치;
+        okufakwayo_inani.열린파일.Isimo = 새위치;
         return 새위치;
     }
 

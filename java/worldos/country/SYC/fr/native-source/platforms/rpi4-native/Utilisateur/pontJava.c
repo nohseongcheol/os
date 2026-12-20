@@ -238,3 +238,28 @@ motMachine texteGUIOutil(motMachine valeurIdentificateur,motMachine valeurTablea
     for(motMachine indiceOrdinal=0;indiceOrdinal<nombreÉlémentsÉlémentListe;indiceOrdinal++){unsigned encodageCaractère=adresseOriginal[indiceOrdinal+1];if(encodageCaractère>=0xd800&&encodageCaractère<=0xdbff&&indiceOrdinal+1<nombreÉlémentsÉlémentListe){unsigned valeurBas=adresseOriginal[++indiceOrdinal+1];if(valeurBas<0xdc00||valeurBas>0xdfff)return (uint32_t)-22;encodageCaractère=0x10000+((encodageCaractère-0xd800)<<10)+valeurBas-0xdc00;}if(nombreÉlémentsEntréeÉlément==127)return (uint32_t)-22;Données[nombreÉlémentsEntréeÉlément++]=encodageCaractère;}
     return (uint32_t)invoquerUtilisateur(21,valeurIdentificateur,(motMachine)Données,nombreÉlémentsEntréeÉlément,0,0,0);
 }
+
+extern __typeof__(adresseEnvoyerUDPOutil) tool_udp_send_address __attribute__((alias("adresseEnvoyerUDPOutil")));
+extern __typeof__(argumentOutil) tool_argument __attribute__((alias("argumentOutil")));
+extern __typeof__(arrêtFatalNoyau) kernel_panic __attribute__((alias("arrêtFatalNoyau")));
+extern __typeof__(attendreGraphismeOutil) tool_graphics_wait __attribute__((alias("attendreGraphismeOutil")));
+extern __typeof__(caractèreOutil) tool_character __attribute__((alias("caractèreOutil")));
+extern __typeof__(connecterOutil) tool_connect __attribute__((alias("connecterOutil")));
+extern __typeof__(envoyerUDPOutil) tool_udp_send __attribute__((alias("envoyerUDPOutil")));
+extern __typeof__(fermerOutil) tool_close __attribute__((alias("fermerOutil")));
+extern __typeof__(fluxOutil) tool_stream __attribute__((alias("fluxOutil")));
+extern __typeof__(gUIOutil) tool_gui __attribute__((alias("gUIOutil")));
+extern __typeof__(genreOutil) tool_kind __attribute__((alias("genreOutil")));
+extern __typeof__(imprimerOutil) tool_print __attribute__((alias("imprimerOutil")));
+extern __typeof__(lireOutil) tool_read __attribute__((alias("lireOutil")));
+extern __typeof__(millisecondesÉcouléesOutil) tool_millis __attribute__((alias("millisecondesÉcouléesOutil")));
+extern __typeof__(nombreArgumentsOutil) tool_argc __attribute__((alias("nombreArgumentsOutil")));
+extern __typeof__(octetLireOutil) tool_read_byte __attribute__((alias("octetLireOutil")));
+extern __typeof__(octetÉcrireOutil) tool_write_byte __attribute__((alias("octetÉcrireOutil")));
+extern __typeof__(opérationRéceptionUDPOutil) tool_udp_recv __attribute__((alias("opérationRéceptionUDPOutil")));
+extern __typeof__(ouvrirOutil) tool_open __attribute__((alias("ouvrirOutil")));
+extern __typeof__(ouvrirUDPOutil) tool_udp_open __attribute__((alias("ouvrirUDPOutil")));
+extern __typeof__(portUDPOutil) tool_udp_port __attribute__((alias("portUDPOutil")));
+extern __typeof__(rectangleOutil) tool_rectangle __attribute__((alias("rectangleOutil")));
+extern __typeof__(texteGUIOutil) tool_gui_text __attribute__((alias("texteGUIOutil")));
+extern __typeof__(écrireOutil) tool_write __attribute__((alias("écrireOutil")));

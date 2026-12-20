@@ -34,7 +34,7 @@ def Suorita_2():
             기다리기(b'jkoros-native> ',0)
             liittymä('terminal');kahva_tapahtuma(.3)
             liittymä('mkdir first; cd first; export NAME=one')
-            lähettää('vi 첫째.py\n'.encode(),b'NORMAL')
+            lähettää('vi ensimmäinen.py\n'.encode(),b'NORMAL')
             lähettää('i값 = 21\nprint(ARVO * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             lopettaa_puhelu_SIIRTYMÄ=time.monotonic()+3
@@ -42,22 +42,22 @@ def Suorita_2():
             lähettää(pikakuvake_ARVO(1),b'TERMINAL FOCUS 2');kahva_tapahtuma(.2)
             assert b'/\r\n' in liittymä('pwd')
             liittymä('export NAME=two')
-            lähettää('vi 둘째.txt\n'.encode(),b'NORMAL')
+            lähettää('vi toinen.txt\n'.encode(),b'NORMAL')
             lähettää('i두 번째 Ikkuna\n'.encode(),b'INSERT')
             lähettää(osoittaa_painike(180,12),b'TERMINAL FOCUS 1');kahva_tapahtuma(.2)
             komento_tila();lähettää(b':wq\r')
             assert b'one:/first' in liittymä('echo "$NAME:$PWD"')
-            assert 'ARVO = 21\r\nprint(ARVO * 2)'.encode() in liittymä('cat 첫째.py')
-            TULOS=liittymä('python 첫째.py');assert b'42\r\n' in TULOS,TULOS
+            assert 'ARVO = 21\r\nprint(ARVO * 2)'.encode() in liittymä('cat ensimmäinen.py')
+            TULOS=liittymä('python ensimmäinen.py');assert b'42\r\n' in TULOS,TULOS
             # Close the first shell with its actual title-bar X; second editor resumes.
             lähettää(osoittaa_painike(560,63),b'TERMINAL FOCUS 2');kahva_tapahtuma(.2)
             komento_tila();lähettää(b':wq\r')
             assert b'two:/' in liittymä('echo "$NAME:$PWD"')
-            assert '두 번째 Ikkuna'.encode() in liittymä('cat 둘째.txt')
+            assert '두 번째 Ikkuna'.encode() in liittymä('cat toinen.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            lähettää('vi 둘째.txt\n'.encode(),b'NORMAL');lähettää(b'xu',b'NORMAL')
+            lähettää('vi toinen.txt\n'.encode(),b'NORMAL');lähettää(b'xu',b'NORMAL')
             lähettää(b'iX',b'INSERT');komento_tila();lähettää(b':q\r',b'Unsaved')
-            lähettää(b':q!\r');assert '두 번째 Ikkuna'.encode() in liittymä('cat 둘째.txt')
+            lähettää(b':q!\r');assert '두 번째 Ikkuna'.encode() in liittymä('cat toinen.txt')
             lähettää(pikakuvake_ARVO(1),b'TERMINAL FOCUS 1');kahva_tapahtuma(.2)
             lähettää(pikakuvake_ARVO(1),b'TERMINAL FOCUS 3');kahva_tapahtuma(.2)
             lähettää(pikakuvake_ARVO(1),b'TERMINAL FOCUS 4');kahva_tapahtuma(.2)

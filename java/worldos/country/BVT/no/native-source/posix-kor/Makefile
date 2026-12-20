@@ -16,7 +16,7 @@ build/변환완료: $(원문목록) 도구/식별자변환.py
 	$(PYTHON) 도구/식별자변환.py 원문 build/원문
 	touch $@
 build/%.o: build/변환완료
-	$(CC) $(CFLAGS) -c build/원문/구현/$*.c -o $@
+	$(CC) $(CFLAGS) -c build/원문/iverksetting/$*.c -o $@
 build/운영체제호출.o: 기계/운영체제호출.s
 	mkdir -p build
 	$(AS) --32 -o $@ $<

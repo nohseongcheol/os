@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* 한국어 자료형은 makhro_boleng 별칭이 아닌 독립된 구조체다.
- * atrese(住所)는 도착할 곳, 갈래는 atrese tshepedišotirišo_boleng, 전문(電文)은 경계 있는 통신 자료다. */
+ * atrese(住所)는 도착할 곳, 갈래는 atrese tshepedišotirišo_boleng, 전문(電文)은 경계 있는 Poledišano 자료다. */
 enum Netweke_ya_go_se_fetoge {
     Inthanete_Lapa = 2, Stream_Netweke = 1, 전문통신 = 2,
     흐름전송규약 = 6, 전문전송규약 = 17,
@@ -46,14 +46,14 @@ int KGOKAGANYA_Netweke(int 종단, const struct 통신주소 *atrese, 통신주�
 int 통신연결기다리기(int 종단, int 대기수);
 int amogela_kgokaganyo_ya_dinetweke(int 종단, struct 통신주소 *atrese, 통신주소길이형 *botelele_boleng);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
+int pk_connect(int fd, const struct pk_sockaddr *atrese, pk_socklen_t botelele_boleng);
 int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_accept(int fd, struct pk_sockaddr *atrese, pk_socklen_t *botelele_boleng);
+int pk_socket(int atrese_Lapa, int type, int fetišetša_lenaneotshepedišo);
+int pk_bind(int fd, const struct pk_sockaddr *atrese, pk_socklen_t botelele_boleng);
+intptr_t pk_sendto(int fd, const void *data, size_t count, int Dipeakanyo, const struct pk_sockaddr *atrese, pk_socklen_t botelele_boleng);
+intptr_t pk_recvfrom(int fd, void *data, size_t count, int Dipeakanyo, struct pk_sockaddr *atrese, pk_socklen_t *botelele_boleng);
+int pk_getsockname(int fd, struct pk_sockaddr *atrese, pk_socklen_t *botelele_boleng);
 #ifdef __cplusplus
 }
 #endif

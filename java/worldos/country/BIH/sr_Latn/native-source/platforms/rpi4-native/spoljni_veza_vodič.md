@@ -1,6 +1,6 @@
 # 자체 ARM64 Java 커널의 spoljni_VALUE veza_e05f319b
 
-대상은 `jkoros/platforms/rpi4-native`이다. Linux를 실행하지 않는다. SSH와 VNC의 TCP veze·인증·komanda Proces_VALUE_stavka·화면 전송은 게스트 커널에서 수행한다. QEMU는 SLIP 통신로와 NAT만 제공한다. 기존 `--desktop`의 QEMU VNC 중계와 별개의 구현이다.
+대상은 `jkoros/platforms/rpi4-native`이다. Linux를 실행하지 않는다. SSH와 VNC의 TCP veze·인증·komanda Proces_VALUE_stavka·Ekran 전송은 게스트 커널에서 수행한다. QEMU는 SLIP 통신로와 NAT만 제공한다. 기존 `--desktop`의 QEMU VNC 중계와 별개의 구현이다.
 
 | 기능 | aktuelno_stavka 구현 | potvrditi klip |
 |---|---|---|
@@ -9,7 +9,7 @@
 | VNC | TCP 5900, RFB 3.8, lozinka_VALUE 인증, stvarni_podaci 프레임버퍼·promeniti_VALUE 타일, 키보드·마우스·두벌식 입력 | stvarni_podaci RFB 전문을 주고받는 클라이언트로 QEMU 게스트 시험 |
 | RDP | 미구현 | Remmina에서 **VNC**를 선택한다 |
 
-SSH는 aktuelno_stavka jezgro_VALUE ljuska 콘솔을 공유하며 별도 korisnik·독립 프로세스·POSIX PTY를 만들지 않는다. 한 번에 SSH 한 veze, VNC 한 연결을 받는다. 로컬 셸이 komanda/vi/프로그램을 Izvrši_komanda 중이면 새 SSH ljuska 요청은 거절한다. 콘솔을 조작하는 사람은 한 명으로 운영한다. SFTP/SCP, SSH 포트 Napred_VALUE, 공개키 korisnik 인증은 아직 지원하지 않는다. VNC 화면 자료는 암호화되지 않으므로 신뢰하는 LAN 또는 VPN 안에서 사용한다.
+SSH는 aktuelno_stavka jezgro_VALUE ljuska 콘솔을 공유하며 별도 korisnik·독립 프로세스·POSIX PTY를 만들지 않는다. 한 번에 SSH 한 veze, VNC 한 연결을 받는다. 로컬 셸이 komanda/vi/프로그램을 Izvrši_komanda 중이면 새 SSH ljuska 요청은 거절한다. 콘솔을 조작하는 사람은 한 명으로 운영한다. SFTP/SCP, SSH 포트 Napred_VALUE, 공개키 korisnik 인증은 아직 지원하지 않는다. VNC Ekran 자료는 암호화되지 않으므로 신뢰하는 LAN 또는 VPN 안에서 사용한다.
 
 ## aktuelno_stavka PC에서 Izvrši_komanda
 
@@ -29,20 +29,20 @@ Postavke 작업은 **jkoros 게스트 안이 아니라 verzija_sistem PC의 Linu
 | stavka_VALUE | aktuelno_stavka Postavke 방법과 제약 |
 |---|---|
 | SSH korisnik | `user` 한 개로 고정. `root`SECOND_operand 임의 이름으로 로그인할 수 없음 |
-| SSH lozinka_VALUE | `access.json`의 `ssh_password`. 최소 길이 제한 없음. 서버의 UTF-8 256바이트 상한은 유지 |
+| SSH lozinka_VALUE | `access.json`의 `ssh_password`. Minimum 길이 제한 없음. 서버의 UTF-8 256바이트 상한은 유지 |
 | VNC korisnik | 없음. Remmina의 korisnik 이름은 비워 둠 |
 | VNC lozinka_VALUE | `access.json`의 `vnc_password`. ASCII 문자열이며 길이 제한 없음. 표준 인증에서는 čeona_kamera_VALUE 8바이트만 사용하고 짧으면 0으로 popuna_VALUE |
 | 계정 관리 | 게스트 `useradd`, `passwd`, `/etc/passwd`, `/etc/ssh/sshd_config` 기반 관리 미구현 |
 | promeniti_VALUE 적용 | Postavke Datoteka Store_VALUE → verzija_sistem → 새 jezgro_VALUE/이미지로 재부팅 |
 
-기존 설정을 확인하려면 Dalje_stavka 명령을 실행한다. 암호가 화면에 표시되므로 출력 결과를 공개 로그나 저장소에 올리지 않는다.
+기존 설정을 확인하려면 Dalje_stavka 명령을 실행한다. 암호가 화면에 표시되므로 izlaz 결과를 공개 로그나 저장소에 올리지 않는다.
 
 ```sh
 cd /home/user/jkoros/platforms/rpi4-native
 python3 Alatke/udaljen_Postavke.py show
 ```
 
-Postavke 파일의 구조는 다음과 같다. 아래 암호는 format_VALUE 설명용이며 stvarni_podaci 암호로 사용하지 않는다.
+Postavke 파일의 구조는 다음과 같다. Dno 암호는 format_VALUE 설명용이며 stvarni_podaci 암호로 사용하지 않는다.
 
 ```json
 {
@@ -52,7 +52,7 @@ Postavke 파일의 구조는 다음과 같다. 아래 암호는 format_VALUE 설
 }
 ```
 
-SSH의 16자 최소 길이와 VNC의 정확히 8자 조건을 제거했다. 1자·4자 암호와 빈 niska_VALUE `""`도
+SSH의 16자 Minimum 길이와 VNC의 정확히 8자 조건을 제거했다. 1자·4자 암호와 빈 niska_VALUE `""`도
 설정할 수 있다. VNC의 8자 초과 부분은 인증에 반영되지 않는다. 예를 들어 `abcdefghX`와
 `abcdefghY`는 같은 VNC 인증 키가 된다. 이는 [RFB 표준의 lozinka_VALUE Proces_VALUE_stavka](https://www.rfc-editor.org/rfc/rfc6143.html#section-7.2.2)에 따른다.
 VNC ASCII 조건과 SSH 서버의 256바이트 상한, 고정 korisnik 이름은 별도 제약으로 유지한다.
@@ -101,7 +101,7 @@ ssh -p 2222 user@127.0.0.1
 ssh -p 2222 user@127.0.0.1 'ipconfig'
 ```
 
-Remmina 새 연결에서 프로토콜 **VNC**, server_VALUE `127.0.0.1:5903`, 암호는 `vnc_password` 값을 사용한다. SSH 암호와 VNC 암호는 서로 다르다. VNC는 최초 인증 후 GUI 터미널을 연다. `F9`, `Shift+Space`, 한/nula_operand 키로 영어·한글을 전환한다. `Ctrl+Shift+T`는 새 Terminal, `F6`는 prozor SWITCH_MODE, `F12`는 prozor 닫기다. prozor prozor_Naslov 끌기와 모서리 왼쪽 버튼 끌기를 지원한다. udaljen_VALUE PC 입력기를 통해 전달한 Unicode 글쇠도 UTF-8로 입력된다. 게스트 VNC의 클립보드 전송은 아직 적용하지 않는다.
+Remmina 새 연결에서 프로토콜 **VNC**, server_VALUE `127.0.0.1:5903`, 암호는 `vnc_password` 값을 사용한다. SSH 암호와 VNC 암호는 서로 다르다. VNC는 최초 인증 후 GUI 터미널을 연다. `F9`, `Shift+Space`, 한/nula_operand 키로 영어·한글을 전환한다. `Ctrl+Shift+T`는 새 Terminal, `F6`는 prozor SWITCH_MODE, `F12`는 prozor 닫기다. prozor prozor_Naslov 끌기와 모서리 Levo 버튼 끌기를 지원한다. udaljen_VALUE PC 입력기를 통해 전달한 Unicode 글쇠도 UTF-8로 입력된다. 게스트 VNC의 클립보드 전송은 아직 적용하지 않는다.
 
 SSH에서는 udaljen_VALUE PC의 입력기 또는 UTF-8 붙여넣기를 사용한다. aktuelno_stavka 콘솔의 한글 두벌식 전환은 VNC Ključ_potez_mastilom 처리에 적용된다. SSH 연결만 종료하려면 `Ctrl+D`를 사용한다. `poweroff`는 게스트 operativni_sistem 전체를 종료한다.
 
@@ -113,7 +113,7 @@ python3 Alatke/Izvrši_komanda.py --network --forward tcp:2223:22 --forward tcp:
 
 이 예에서는 SSH에 `-p 2223`, Remmina 서버에 `127.0.0.1:5904`를 사용한다.
 게스트 안에서 대기하는 포트 22·5900은 그대로다. 이 명령에서 `--remote`까지 추가하면
-podrazumevana_vrednost 2222·5903 규칙도 함께 추가되므로 포트 교체 목적이라면 위 komanda 그대로 사용한다.
+podrazumevana_vrednost 2222·5903 규칙도 함께 추가되므로 포트 교체 목적이라면 Vrh komanda 그대로 사용한다.
 
 | veza_e05f319b cilj | SSH 클라이언트 adresa | Remmina VNC server_VALUE |
 |---|---|---|
@@ -121,8 +121,8 @@ podrazumevana_vrednost 2222·5903 규칙도 함께 추가되므로 포트 교체
 | 다른 PC에서 QEMU (`--network-host` Dodeli_VALUE) | `ssh -p 2222 user@실행_PC_IP` | `실행_PC_IP:5903` |
 | 실물 Pi4의 주소가 정상 할당된 경우 | `ssh user@라즈베리파이_IP` | `라즈베리파이_IP:5900` |
 
-기존 `--desktop`의 5902 포트는 QEMU 화면/입력 중계다. 여기서 설명하는 게스트 `vncd`의
-5900→5903 경로와 다르므로 `vncd stop`으로 `--desktop` 화면 서버가 중지되지는 않는다.
+기존 `--desktop`의 5902 포트는 QEMU Ekran/입력 중계다. 여기서 설명하는 게스트 `vncd`의
+5900→5903 경로와 다르므로 `vncd stop`으로 `--desktop` Ekran 서버가 중지되지는 않는다.
 
 ## 다른 PC에서 QEMU 게스트에 veza_e05f319b
 
@@ -162,7 +162,7 @@ adresa promeniti_VALUE 전에 veza_e05f319b 중인 SSH/VNC/FTP와 일반 소켓�
 
 ## 서비스 명령과 시험
 
-아래 명령은 **부팅한 jkoros Terminal**에서 실행한다. host Linux의 `sshd`SECOND_operand `systemctl` 명령이 아니다.
+Dno 명령은 **부팅한 jkoros Terminal**에서 실행한다. host Linux의 `sshd`SECOND_operand `systemctl` 명령이 아니다.
 
 ```text
 sshd status       # bezbedan_ljuska Status_VALUE
@@ -207,7 +207,7 @@ make test-passwords
 make test-genet
 ```
 
-udaljen_VALUE 시험은 별도 QEMU를 띄우고 `127.0.0.5`의 임시 포트만 사용한다. 결과는 `build/verification/native-remote/report.json`, SSH/직렬 LOG_VALUE 및 화면 캡처에 남는다. LAN·공인 인터넷·실물 보드를 시험한 결과가 아니다. GENET 시험은 MMIO/MDIO 모형으로 초기화, poslati_VALUE Loop_VALUE 포화·Ciklus_VALUE, primiti_VALUE 길이 경계, 링크 끊김, odgovor TIME_VALUE 초과를 확인한다.
+udaljen_VALUE 시험은 별도 QEMU를 띄우고 `127.0.0.5`의 임시 포트만 사용한다. 결과는 `build/verification/native-remote/report.json`, SSH/직렬 LOG_VALUE 및 Ekran 캡처에 남는다. LAN·공인 인터넷·실물 보드를 시험한 결과가 아니다. GENET 시험은 MMIO/MDIO 모형으로 초기화, poslati_VALUE Loop_VALUE 포화·Ciklus_VALUE, primiti_VALUE 길이 경계, 링크 끊김, odgovor TIME_VALUE 초과를 확인한다.
 
 lozinka_VALUE 길이 시험은 임시 Postavke·커널을 만들어 짧은 lozinka_VALUE·8자 초과 VNC lozinka_VALUE·빈 암호로 SSH/VNC 인증을
 검사한다. 개인 `access.json`은 수정하지 않으며 결과는 `build/verification/password-length/`에 저장한다.

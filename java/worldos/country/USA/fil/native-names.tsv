@@ -214,6 +214,7 @@ original	localized	status
 끝점	tapusin_point	functional-proposal
 끝주소	tapusin_email	functional-proposal
 끼워넣기	magsingit_isingit	functional-proposal
+나누기	divide	functional-proposal
 나눔	division_sukat	functional-proposal
 내려받기	download	functional-proposal
 내보낼함수	export_pamamaraan	functional-proposal
@@ -260,6 +261,7 @@ original	localized	status
 대화가능	information_technology_tumutugon_interactive	functional-proposal
 대화허용	payagan_tumutugon_interactive	functional-proposal
 대화형	tumutugon_interactive	functional-proposal
+더하기	plus	functional-proposal
 도구	Mga_Tool	functional-proposal
 도구글자	tool_karakter	functional-proposal
 도구닫기	tool_isara	functional-proposal
@@ -288,6 +290,7 @@ original	localized	status
 되돌림변경	i_undo_Mga_Pagbabago	functional-proposal
 되돌림자료	i_undo_data	functional-proposal
 되돌림저장	checkpoint	functional-proposal
+둘	dalawá	functional-proposal
 둘째값	SECOND_VALUE	functional-proposal
 둘째글자	SECOND_karakter	functional-proposal
 둘째사건	SECOND_kaganapan	functional-proposal
@@ -410,6 +413,7 @@ original	localized	status
 문자자료	karakter_buffer	functional-proposal
 문자화면	karakter_display	functional-proposal
 문장	pahayag_VALUE	functional-proposal
+밀리초	milisegundo	functional-proposal
 밀어올리기	iskrol	functional-proposal
 밑	BASE_VALUE	functional-proposal
 바꾸기	REPLACE_VALUE	functional-proposal
@@ -556,6 +560,7 @@ original	localized	status
 빌드	build_system	functional-proposal
 빌드경로	build_path	functional-proposal
 빌드하기	build	functional-proposal
+빼기	minus	functional-proposal
 뿌리	root_VALUE	functional-proposal
 뿌리주소	root_email	functional-proposal
 사건	kaganapan	functional-proposal
@@ -968,6 +973,7 @@ original	localized	status
 자리	posisyon_INDEX	functional-proposal
 자리값	INDEX_VALUE	functional-proposal
 자릿값	digit	functional-proposal
+자바	Java	functional-proposal
 자식	anak_VALUE	functional-proposal
 자식공간	anak_SPACE	functional-proposal
 자식식별자	anak_tagakilala	functional-proposal
@@ -1198,6 +1204,7 @@ original	localized	status
 체계도구	system_tool	functional-proposal
 체계이름	system_pangalan	functional-proposal
 체계조회	query_system	functional-proposal
+초	segundo	functional-proposal
 초기화	magsimula	functional-proposal
 초점	Focus	functional-proposal
 초점요소	Focused	functional-proposal
@@ -1416,6 +1423,7 @@ original	localized	status
 필드상수	field_constant	functional-proposal
 필드수	field_COUNT	functional-proposal
 필드이름	pangalan_ng_field	functional-proposal
+하나	isá	functional-proposal
 한국	Estados_Unidos	functional-proposal
 할당	maglaan_Storage	functional-proposal
 할당마당	paglaan_Arena	functional-proposal

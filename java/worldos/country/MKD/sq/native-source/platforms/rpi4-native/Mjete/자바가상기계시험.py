@@ -13,7 +13,7 @@ def Ekzekuto():
     출력결과 = Project_rrënjë / 'build/verification/jvm'
     klasë_shteg = 출력결과 / 'classes'; klasë_shteg.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = Project_rrënjë / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((Project_rrënjë / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((Project_rrënjë / '시험/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(klasë_shteg)] + [str(varg_të_dhëna) for varg_të_dhëna in 원문목록])
     시험목록 = [('객체시험', ['Sfond_VALUE', 'degë_VALUE', '계산가능']), ('예외시험', []), ('모음시험', []),
              ('가닥시험', ['numërues_VALUE', 'detyrë_veprim', 'thread_VALUE']), ('한글시험', []), ('통신시험', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('vlerësoj.꾸러미시험', []), ('진입호환시험', [])]
@@ -27,7 +27,7 @@ def Ekzekuto():
             명령인수 = ['python3', str(Project_rrënjë / 'Mjete/zbatoj_skedar.py'), str(klasë_shteg / (Emër.replace('.', '/') + '.class'))]
             if '.' in Emër: 명령인수 += ['--class-name', Emër]
             for 포함항목 in 포함인수: 명령인수 += ['--include', str(klasë_shteg / (포함항목 + '.class'))]
-            if Emër == '한글소스': 명령인수[2] = str(Project_rrënjë / '시험/자바/한글소스.java')
+            if Emër == '한글소스': 명령인수[2] = str(Project_rrënjë / '시험/Java/한글소스.java')
             완료량 = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             aktual_llogaritje = 완료량.stdout.decode('utf-8').replace('\r\n', '\n')
             (출력결과 / (Emër + '.log')).write_text(aktual_llogaritje, encoding='utf-8')

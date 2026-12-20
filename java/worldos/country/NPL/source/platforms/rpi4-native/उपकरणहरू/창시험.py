@@ -34,7 +34,7 @@ def चलाउनुहोस्():
             기다리기(b'jkoros-native> ',0)
             शेल('terminal');ह्यान्डल_घटना(.3)
             शेल('mkdir first; cd first; export NAME=one')
-            पठाउनुहोस्('vi 첫째.py\n'.encode(),b'NORMAL')
+            पठाउनुहोस्('vi पहिलो.py\n'.encode(),b'NORMAL')
             पठाउनुहोस्('i값 = 21\nprint(मान * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             समाप्त_गर्नुहोस्_अफसेट=time.monotonic()+3
@@ -47,8 +47,8 @@ def चलाउनुहोस्():
             पठाउनुहोस्(क्लिक_गर्नुहोस्_बटन(180,12),b'TERMINAL FOCUS 1');ह्यान्डल_घटना(.2)
             आदेश_मोड();पठाउनुहोस्(b':wq\r')
             assert b'one:/first' in शेल('echo "$NAME:$PWD"')
-            assert 'मान = 21\r\nprint(मान * 2)'.encode() in शेल('cat 첫째.py')
-            मापन=शेल('python 첫째.py');assert b'42\r\n' in मापन,मापन
+            assert 'मान = 21\r\nprint(मान * 2)'.encode() in शेल('cat पहिलो.py')
+            मापन=शेल('python पहिलो.py');assert b'42\r\n' in मापन,मापन
             # Close the first shell with its actual title-bar X; second editor resumes.
             पठाउनुहोस्(क्लिक_गर्नुहोस्_बटन(560,63),b'TERMINAL FOCUS 2');ह्यान्डल_घटना(.2)
             आदेश_मोड();पठाउनुहोस्(b':wq\r')

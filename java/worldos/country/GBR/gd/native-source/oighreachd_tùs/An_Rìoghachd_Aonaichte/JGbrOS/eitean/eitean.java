@@ -3,7 +3,7 @@ package An_Rìoghachd_Aonaichte.JGbrOS.eitean;
 
 import An_Rìoghachd_Aonaichte.JGbrOS.기억공간.cuimhne_manaidsear;
 import An_Rìoghachd_Aonaichte.JGbrOS.기억공간.duilleag_manaidsear;
-import An_Rìoghachd_Aonaichte.JGbrOS.입력.입력관리자;
+import An_Rìoghachd_Aonaichte.JGbrOS.Innteart.입력관리자;
 import An_Rìoghachd_Aonaichte.JGbrOS.작업.Pròiseas_VALUE;
 import An_Rìoghachd_Aonaichte.JGbrOS.작업.sgeidealaiche;
 import An_Rìoghachd_Aonaichte.JGbrOS.체계호출.체계호출;
@@ -12,7 +12,7 @@ import An_Rìoghachd_Aonaichte.JGbrOS.siostam_fhaidhlichean.siostam_fhaidhlichea
 
 /** Java 관리 커널의 조립과 시작을 담당한다. */
 public final class eitean {
-    private final 하드웨어 uidheam_VALUE;
+    private final bathar_cruaidh uidheam_VALUE;
     private final cuimhne_manaidsear 기억공간 = new cuimhne_manaidsear(32 * 1024 * 1024);
     private final duilleag_manaidsear 쪽관리 = new duilleag_manaidsear();
     private final siostam_fhaidhlichean siostam_fhaidhlichean = new siostam_fhaidhlichean();
@@ -21,7 +21,7 @@ public final class eitean {
     private final Pròiseas_VALUE 첫과정;
     private final 체계호출 체계호출;
 
-    public eitean(하드웨어 uidheam_VALUE) {
+    public eitean(bathar_cruaidh uidheam_VALUE) {
         this.uidheam_VALUE = uidheam_VALUE;
         첫과정 = sgeidealaiche.첫과정(new 파일서술자표(siostam_fhaidhlichean));
         체계호출 = new 체계호출(siostam_fhaidhlichean, 쪽관리, sgeidealaiche, uidheam_VALUE, 입력관리);

@@ -29,21 +29,21 @@ def Käivita_2():
             else:
                 뿌리파일계층=Project_juur.parent/'rpi4/build/rootfs'
                 server_VALUE=['qemu-aarch64','-L',str(뿌리파일계층),str(뿌리파일계층/'usr/bin/Xvfb')]
-            def Käivita_2(argument_ARRAY,환경=None,**nimeline_argument):
+            def Käivita_2(argument_ARRAY,keskkond=None,**nimeline_argument):
                 LOG_kirje=(näitaja_andmed/('process-%d.log'%len(기록들))).open('wb');기록들.append(LOG_kirje)
-                andmed_ametikoht=subprocess.Popen(argument_ARRAY,env=환경,stdout=LOG_kirje,stderr=subprocess.STDOUT,**nimeline_argument)
+                andmed_ametikoht=subprocess.Popen(argument_ARRAY,env=keskkond,stdout=LOG_kirje,stderr=subprocess.STDOUT,**nimeline_argument)
                 실행과정들.append(andmed_ametikoht);return andmed_ametikoht
-            환경=dict(os.environ)
-            for Nimi_2 in ('DISPLAY','WAYLAND_DISPLAY','DBUS_SESSION_BUS_ADDRESS','XAUTHORITY'):환경.pop(Nimi_2,None)
-            환경.update(GTK_IM_MODULE='gtk-im-context-simple',NO_AT_BRIDGE='1',
+            keskkond=dict(os.environ)
+            for Nimi_2 in ('DISPLAY','WAYLAND_DISPLAY','DBUS_SESSION_BUS_ADDRESS','XAUTHORITY'):keskkond.pop(Nimi_2,None)
+            keskkond.update(GTK_IM_MODULE='gtk-im-context-simple',NO_AT_BRIDGE='1',
                 XDG_CONFIG_HOME=str(작업경로/'config'),XDG_DATA_HOME=str(작업경로/'data'),XDG_CACHE_HOME=str(작업경로/'cache'))
             수치=next(kaup_COUNT for kaup_COUNT in range(80,200) if not Path('/tmp/.X11-unix/X'+str(kaup_COUNT)).exists() and not Path('/tmp/.X%d-lock'%kaup_COUNT).exists())
-            환경['DISPLAY']=':'+str(수치)
-            ekraan=Käivita_2(server_VALUE+[환경['DISPLAY'],'-screen','0','1024x768x24','-nolisten','tcp','-ac','-noreset','-extension','GLX'],환경=환경)
+            keskkond['DISPLAY']=':'+str(수치)
+            ekraan=Käivita_2(server_VALUE+[keskkond['DISPLAY'],'-screen','0','1024x768x24','-nolisten','tcp','-ac','-noreset','-extension','GLX'],keskkond=keskkond)
             tähtaeg_Aeg=time.monotonic()+30
             while True:
                 assert ekraan.poll() is None and time.monotonic()<tähtaeg_Aeg,'Xvfb failed; see process-0.log'
-                준비완료=subprocess.run(['xdotool','getdisplaygeometry'],env=환경,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                준비완료=subprocess.run(['xdotool','getdisplaygeometry'],env=keskkond,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
                 if 준비완료.returncode==0:break
                 time.sleep(.1)
             külaline=subprocess.Popen(['python3',str(Project_juur/'Tööriistad/Täida_käsk.py'),'--desktop','--port','0'],
@@ -60,16 +60,16 @@ def Käivita_2():
             pordinumber=int(re.search(rb'DESKTOP VNC 127.0.0.1:(\d+)',직렬입출력).group(1))
             Profiil=작업경로/'test.remmina'
             Profiil.write_text('[remmina]\nname=JKOROS_KOREAN_TEST\nprotocol=VNC\nserver=127.0.0.1:%d\nviewmode=1\nquality=9\ncolordepth=32\nscale=0\nviewonly=0\n'%pordinumber)
-            Käivita_2(['dbus-run-session','--','remmina','-c',str(Profiil)],환경=환경,start_new_session=True)
-            def 가상입력도구(*argument_ARRAY):return subprocess.check_output(['xdotool']+list(argument_ARRAY),env=환경,stderr=subprocess.STDOUT)
+            Käivita_2(['dbus-run-session','--','remmina','-c',str(Profiil)],keskkond=keskkond,start_new_session=True)
+            def 가상입력도구(*argument_ARRAY):return subprocess.check_output(['xdotool']+list(argument_ARRAY),env=keskkond,stderr=subprocess.STDOUT)
             tähtaeg_Aeg=time.monotonic()+60;aken=None
             while time.monotonic()<tähtaeg_Aeg:
-                Otsi_näitaja=subprocess.run(['xdotool','search','--onlyvisible','--name','JKOROS_KOREAN_TEST'],env=환경,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
+                Otsi_näitaja=subprocess.run(['xdotool','search','--onlyvisible','--name','JKOROS_KOREAN_TEST'],env=keskkond,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
                 if Otsi_näitaja.returncode==0:
-                    후보=Otsi_näitaja.stdout.splitlines()[-1].decode()
+                    kandidaat=Otsi_näitaja.stdout.splitlines()[-1].decode()
                     time.sleep(.5)
-                    Fookuses=subprocess.run(['xdotool','windowfocus','--sync',후보],env=환경,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
-                    if Fookuses.returncode==0:aken=후보;break
+                    Fookuses=subprocess.run(['xdotool','windowfocus','--sync',kandidaat],env=keskkond,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+                    if Fookuses.returncode==0:aken=kandidaat;break
                 time.sleep(.1)
             assert aken,'Remmina window not found'
             # Click the VNC surface, away from its toolbar and title bar.
@@ -85,7 +85,7 @@ def Käivita_2():
             기다리기('한/null_operand Võti_VALUE, Shift+Space 또는 F9'.encode(),nihe_VALUE);기다리기(b'jkoros-native> ',nihe_VALUE)
             nihe_VALUE=len(직렬입출력);글자입력('echo ');누름값('F9');글자입력('gksrmf dlfr')
             기다리기('읽'.encode(),nihe_VALUE)
-            subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',aken,str(näitaja_andmed/'remmina-korean.png')])
+            subprocess.check_call(['import','-display',keskkond['DISPLAY'],'-window',aken,str(näitaja_andmed/'remmina-korean.png')])
             누름값('F9','Return')
             기다리기(b'jkoros-native> ',nihe_VALUE)
             # tegelik_andmed Remmina의 화면 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
@@ -101,7 +101,7 @@ def Käivita_2():
             def 화상기다리기(Nimi_2,점들):
                 tähtaeg_VALUE=time.monotonic()+15
                 while True:
-                    subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',aken,str(näitaja_andmed/Nimi_2)])
+                    subprocess.check_call(['import','-display',keskkond['DISPLAY'],'-window',aken,str(näitaja_andmed/Nimi_2)])
                     bittraster_pilt=Image.open(str(näitaja_andmed/Nimi_2)).convert('RGB')
                     if all(bittraster_pilt.getpixel(Asukoht)==빛 for Asukoht,빛 in 점들):return
                     assert time.monotonic()<tähtaeg_VALUE,'Remmina framebuffer did not settle: '+Nimi_2
@@ -118,8 +118,8 @@ def Käivita_2():
             if shutil.which('dpkg-query'):
                 versiooninumber=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
             else:
-                versiooninumber=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
-            kinnitamine_aruanne.update(passed=True,display=환경['DISPLAY'],remmina_version=versiooninumber,
+                versiooninumber=subprocess.check_output(['remmina','--version'],env=keskkond,stderr=subprocess.STDOUT).decode('utf-8','replace')
+            kinnitamine_aruanne.update(passed=True,display=keskkond['DISPLAY'],remmina_version=versiooninumber,
                 checks=['actual Remmina VNC client, isolated X display and D-Bus',
                         'English ASCII keys -> F9 -> Korean composition -> English',
                         'Shift+Space toggles with compound vowels/final splitting',
@@ -127,9 +127,9 @@ def Käivita_2():
                         'actual Remmina left-button corner resize changes grid to 53x14'])
             print('PASS: actual Remmina F9/Shift+Space Korean input and help',flush=True)
         finally:
-            if not kinnitamine_aruanne['passed'] and '환경' in locals() and 환경.get('DISPLAY','').startswith(':'):
+            if not kinnitamine_aruanne['passed'] and 'keskkond' in locals() and keskkond.get('DISPLAY','').startswith(':'):
                 try:
-                    subprocess.run(['import','-display',환경['DISPLAY'],'-window','root',str(näitaja_andmed/'failure.png')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10)
+                    subprocess.run(['import','-display',keskkond['DISPLAY'],'-window','root',str(näitaja_andmed/'failure.png')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10)
                 except (OSError,subprocess.TimeoutExpired):pass
             for andmed_ametikoht in reversed(실행과정들):
                 if andmed_ametikoht.poll() is None:

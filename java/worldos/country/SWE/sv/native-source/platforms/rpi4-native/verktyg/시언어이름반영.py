@@ -25,7 +25,7 @@ def köra_kommando():
     # generera AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Anslut 이름만 유지한다.
     머리 = ['/* Svenska källa_träd 이름과 기존 dator Anslut kontraktsvärde. 자동 generera: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
-    머리 += ['#define '+새이름+' '+옛이름 for 옛이름,새이름 in sorted(kontakt_tabell.items())]
+    머리 += ['#define '+Nytt_namn+' '+옛이름 for 옛이름,Nytt_namn in sorted(kontakt_tabell.items())]
     머리 += ['#endif','']
     (åtgärd_rot/'명명/기계연결이름.h').write_text('\n'.join(머리))
     Ändringar_ange = defaultdict(dict)
@@ -36,12 +36,12 @@ def köra_kommando():
     ignorera_värde = []
     for filnamn,ändra_värde in Ändringar_ange.items():
         sökväg_2 = Path(filnamn); 원본 = sökväg_2.read_bytes(); data = 원본
-        for FÖRSKJUTNING_värde,(옛이름,새이름) in sorted(ändra_värde.items(),reverse=True):
+        for FÖRSKJUTNING_värde,(옛이름,Nytt_namn) in sorted(ändra_värde.items(),reverse=True):
             끝 = FÖRSKJUTNING_värde+len(옛이름.encode())
             if 원본[FÖRSKJUTNING_värde:끝] != 옛이름.encode():
                 ignorera_värde.append((str(sökväg_2.relative_to(åtgärd_rot)),FÖRSKJUTNING_värde,옛이름));continue
-            data = data[:FÖRSKJUTNING_värde]+새이름.encode()+data[끝:]
-            LOG_POST.append('{}\t{}\t{}\t{}'.format(sökväg_2.relative_to(åtgärd_rot),FÖRSKJUTNING_värde,옛이름,새이름))
+            data = data[:FÖRSKJUTNING_värde]+Nytt_namn.encode()+data[끝:]
+            LOG_POST.append('{}\t{}\t{}\t{}'.format(sökväg_2.relative_to(åtgärd_rot),FÖRSKJUTNING_värde,옛이름,Nytt_namn))
         sökväg_2.write_bytes(data)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')

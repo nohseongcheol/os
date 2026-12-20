@@ -9,6 +9,6 @@ if __name__ == '__main__':
     app_Launcher.run_module('BLD_PYTHON', run_name='__main__', alter_sys=True)
 else:
     implementazione = INCLUDI_VALORE.import_module('BLD_PYTHON')
-    mapping_VALORE = {'ld': 'linker_strumento', 'archive': 'Archivio', 'SHA256': 'convalida_hash', 'build_python': 'Crea_PYTHON', 'root': 'radice_e_mail', 'source': '원본자료', 'name': 'Nome', 'path': 'percorso', 'VERSION': 'edizione_VALORE', 'cc': 'C_compilatore', 'tar': 'tar_aggregare', 'newlib': '뉴리브포함경로', 'member': 'membro'}
+    mapping_VALORE = {'ld': 'linker_strumento', 'archive': 'Archivio', 'SHA256': 'convalida_hash', 'build_python': 'Crea_PYTHON', 'root': 'radice_e_mail', 'source': 'datiDiOrigine', 'name': 'Nome', 'path': 'percorso', 'VERSION': 'edizione_VALORE', 'cc': 'C_compilatore', 'tar': 'tar_aggregare', 'newlib': 'percorsoDelleIntestazioniNewlib', 'member': 'membro'}
     for Indietro_articolo, Regolari_articolo in mapping_VALORE.items():
         if hasattr(implementazione, Regolari_articolo): globals()[Indietro_articolo] = getattr(implementazione, Regolari_articolo)

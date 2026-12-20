@@ -6,7 +6,7 @@
 #include <stdint.h>
 extern const unsigned char *시언어출력(size_t *);
 extern const char *자바미리번역원문(const char *);
-typedef struct { unsigned char identifikatzaile_balio[16];uint16_t MOTA_Kategoria,gailu_MOTA;uint32_t 판번호;uint64_t sarrera_p,aplik_goiburu_Geruzak,atalaren_goiburu_Geruzak;uint32_t konfigurazio_Atzeko_planoko_transferentzia_zerbitzu_adimenduna;uint16_t Tamaina,프로그램머리크기,aplik_goiburu_ZENBATU,구역머리크기,atalaren_goiburu_ZENBATU,sekzio_izen_taula; } goiburu_balio;
+typedef struct { unsigned char identifikatzaile_balio[16];uint16_t MOTA_Kategoria,gailu_MOTA;uint32_t Bertsioa;uint64_t sarrera_p,aplik_goiburu_Geruzak,atalaren_goiburu_Geruzak;uint32_t konfigurazio_Atzeko_planoko_transferentzia_zerbitzu_adimenduna;uint16_t Tamaina,프로그램머리크기,aplik_goiburu_ZENBATU,구역머리크기,atalaren_goiburu_ZENBATU,sekzio_izen_taula; } goiburu_balio;
 typedef struct {uint32_t MOTA_Kategoria,konfigurazio_Atzeko_planoko_transferentzia_zerbitzu_adimenduna;uint64_t Geruzak_balio,helbide,물리주소,파일영역크기,기억영역크기,맞춤;} segmentu_balio;
 static unsigned char irudi[16384];
 static int argitaratu_sarrera(const char *Izena){

@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             셸('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             그림경로 = 출력결과 / 'java-framebuffer'; 그림경로.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(그림경로), str(기준 / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(그림경로), str(기준 / '시험/Java/화면시험.java')])
             올리기('화면시험.class', (그림경로 / '화면시험.class').read_bytes())
-            셸('java 화면시험', ['화면 범위 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            셸('java 화면시험', ['𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮 범위 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             셸('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as 접속자:
                 접속자.settimeout(10)
@@ -256,8 +256,8 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
                 assert 파일항목.readline().strip() == b'255'
                 화소들 = 파일항목.read()
             assert len(화소들) == 640 * 480 * 3
-            def 화소(가로좌표, 세로좌표): return list(화소들[(세로좌표 * 640 + 가로좌표) * 3:(세로좌표 * 640 + 가로좌표) * 3 + 3])
-            예제들 = {'background': 화소(5, 5), 'panel': 화소(45, 85), 'tile': 화소(65, 115)}
+            def 𞤨𞤭𞤳𞤷𞤮𞤤(가로좌표, 세로좌표): return list(화소들[(세로좌표 * 640 + 가로좌표) * 3:(세로좌표 * 640 + 가로좌표) * 3 + 3])
+            예제들 = {'background': 𞤨𞤭𞤳𞤷𞤮𞤤(5, 5), 'panel': 𞤨𞤭𞤳𞤷𞤮𞤤(45, 85), 'tile': 𞤨𞤭𞤳𞤷𞤮𞤤(65, 115)}
             assert 예제들 == {'background': [24, 32, 48], 'panel': [226, 232, 239], 'tile': [80, 176, 144]}, 예제들
             검증기록.update(passed=True, checks=['Java arithmetic/arrays/UTF-16/64-bit references/EL1',
                 'UTF-8 Korean/Japanese/Arabic/emoji UART', 'C++ direct RAM file API (21 runs)',

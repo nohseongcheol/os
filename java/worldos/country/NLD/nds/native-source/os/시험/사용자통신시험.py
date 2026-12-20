@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""실제 ring 3 ELF/호스트 UDP 왕복/보호 Fehler/시간 제한/잘못된 ELF를 검증한다."""
+"""실제 ring 3 ELF/호스트 UDP 왕복/보호 Fehler/Tied 제한/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -36,7 +36,7 @@ class 가상기계:
             while not (직렬경로.exists() and 감시경로.exists()):
                 if self.과정.poll() is not None:
                     raise AssertionError(self.과정.stderr.read().decode())
-                if time.monotonic() > 끝: raise AssertionError('QEMU Starte 시간 초과')
+                if time.monotonic() > 끝: raise AssertionError('QEMU Starte Tied 초과')
                 time.sleep(0.03)
             self.직렬.connect(str(직렬경로))
             self.감시.connect(str(감시경로))
@@ -156,7 +156,7 @@ def 보호커널(폴더):
     for Naam, 자료 in 변형들.items():
         Datei = 폴더 / (Naam + '.elf'); Datei.write_bytes(자료)
         항목들.append(Naam + '=' + str(Datei))
-    subprocess.run([sys.executable, str(Positschoon / '도구/묶기.py'), '-o', str(폴더 / 'apps.bin')] + 항목들, check=True)
+    subprocess.run([sys.executable, str(Positschoon / 'Warktüüch/묶기.py'), '-o', str(폴더 / 'apps.bin')] + 항목들, check=True)
     Born = 폴더 / 'apps.s'
     Born.write_text('.section .rodata.apps,"a"\n.globl app_blob_start,app_blob_end\napp_blob_start:\n.incbin "' +
                    str(폴더 / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')
@@ -185,45 +185,45 @@ def 실행():
     일꾼.start()
     try:
         for 종류 in ('elf', 'iso'):
-            기계 = 가상기계(Positschoon / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+            Maschien = 가상기계(Positschoon / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
             try:
-                기계.Order('apps', ['hello', 'udp', 'netcheck', 'stress'])
-                기계.Order('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
-                기계.Order('run missing', ['Exit: -2'])
-                기계.Order('net', ['NET RTL8139'])
-                기계.Order('run netcheck', ['UDP API CHECK PASS', 'Exit: 0'])
+                Maschien.Order('apps', ['hello', 'udp', 'netcheck', 'stress'])
+                Maschien.Order('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
+                Maschien.Order('run missing', ['Exit: -2'])
+                Maschien.Order('net', ['NET RTL8139'])
+                Maschien.Order('run netcheck', ['UDP API CHECK PASS', 'Exit: 0'])
                 for 내용 in ('hello-network', 'odd', 'even', 'repeat-123'):
-                    기계.Order('run udp 10.0.2.2 {} {}'.format(창구, 내용), ['UDP SENT', 'UDP ECHO PASS', 'Exit: 0'])
+                    Maschien.Order('run udp 10.0.2.2 {} {}'.format(창구, 내용), ['UDP SENT', 'UDP ECHO PASS', 'Exit: 0'])
                     assert 내용.encode() in 받은것, '호스트 서버에서 자료를 받지 못함'
-                기계.Order('run stress {}'.format(창구), ['UDP STRESS PASS', 'Exit: 0'])
-                기계.Order('run udp 10.0.2.2 {} drop-me'.format(창구), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
-                기계.Order('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                결과[종류] = 기계.기록.decode('utf-8', 'replace')
-                print('PASS: {} 사용자 ELF/ring 3/Argumenten/UDP 호스트 왕복/시간 초과/셸 복귀'.format(종류), flush=True)
+                Maschien.Order('run stress {}'.format(창구), ['UDP STRESS PASS', 'Exit: 0'])
+                Maschien.Order('run udp 10.0.2.2 {} drop-me'.format(창구), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
+                Maschien.Order('run hello recovered', ['arg: recovered', 'Exit: 0'])
+                결과[종류] = Maschien.기록.decode('utf-8', 'replace')
+                print('PASS: {} 사용자 ELF/ring 3/Argumenten/UDP 호스트 왕복/Tied 초과/셸 복귀'.format(종류), flush=True)
             finally:
-                try: 기계.Order('net', [])
+                try: Maschien.Order('net', [])
                 except Exception: pass
-                (Positschoon / 'build/사용자통신-last.log').write_bytes(기계.기록)
-                기계.Sluten()
-        기계 = 가상기계(Positschoon / 'build/kernel.elf', 망=False)
+                (Positschoon / 'build/사용자통신-last.log').write_bytes(Maschien.기록)
+                Maschien.Sluten()
+        Maschien = 가상기계(Positschoon / 'build/kernel.elf', 망=False)
         try:
-            기계.Order('net', ['NET unavailable'])
-            기계.Order('run udp 10.0.2.2 9 hello', ['UDP OPEN FAILED', 'Exit: 3'])
-            기계.Order('run hello', ['USER MODE ring 3', 'Exit: 0'])
-            결과['no_nic'] = 기계.기록.decode()
-        finally: 기계.Sluten()
+            Maschien.Order('net', ['NET unavailable'])
+            Maschien.Order('run udp 10.0.2.2 9 hello', ['UDP OPEN FAILED', 'Exit: 3'])
+            Maschien.Order('run hello', ['USER MODE ring 3', 'Exit: 0'])
+            결과['no_nic'] = Maschien.기록.decode()
+        finally: Maschien.Sluten()
         with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as 임시:
-            기계 = 가상기계(보호커널(Path(임시)), 망=False)
+            Maschien = 가상기계(보호커널(Path(임시)), 망=False)
             try:
                 for Naam, 상태 in [('badmem', 142), ('badport', 141), ('badptr', 0), ('badfile', 0), ('fault', 134),
                                    ('spin', 124), ('badelf', -8), ('badentry', -8), ('badtable', -8), ('badsize', -8)]:
-                    기계.Order('run ' + Naam, ['Exit: ' + str(상태)])
-                    기계.Order('run hello', ['USER MODE ring 3', 'Exit: 0'])
-                결과['protection'] = 기계.기록.decode()
+                    Maschien.Order('run ' + Naam, ['Exit: ' + str(상태)])
+                    Maschien.Order('run hello', ['USER MODE ring 3', 'Exit: 0'])
+                결과['protection'] = Maschien.기록.decode()
                 print('PASS: 사용자 메모리/포트 격리, 잘못된 포인터/ELF, CPU 예외, 무한 반복 제한', flush=True)
             finally:
-                (Positschoon / 'build/보호시험-last.log').write_bytes(기계.기록)
-                기계.Sluten()
+                (Positschoon / 'build/보호시험-last.log').write_bytes(Maschien.기록)
+                Maschien.Sluten()
     finally:
         종료.set()
         일꾼.join(timeout=2)

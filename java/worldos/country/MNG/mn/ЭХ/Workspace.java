@@ -12,19 +12,19 @@ import javax.swing.*;
 
 /** WorldOS project-owned source. Standard Java API names are preserved. */
 public final class Workspace {
-    private final JFrame window = new JFrame();
+    private final JFrame цонх = new JFrame();
     private final JTextArea ЭХ = new JTextArea();
     private final JTextArea output = new JTextArea();
     private final JTextField ЗАМ = new JTextField("ЭХ.java", 26);
     private final JTextField Нэр = new JTextField("ЭХ", 15);
     private final JTextField arguments = new JTextField(25);
-    private final Properties messages = new Properties();
+    private final Properties Системийн_мэдэгдлүүд = new Properties();
     private final Path Лавлах = Paths.get(System.getProperty("user.home"), "workspace");
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
-    private volatile Process process;
+    private volatile Process үйл_явц;
 
     private String Тэмдэг(String key) {
-        return messages.getProperty(key, key);
+        return Системийн_мэдэгдлүүд.getProperty(key, key);
     }
 
     private void append(String Бичвэр) {
@@ -40,7 +40,7 @@ public final class Workspace {
 
     private void button(JPanel panel, String key, Runnable Үйлдэл) {
         JButton button = new JButton(Тэмдэг(key));
-        button.addActionListener(event -> Үйлдэл.run());
+        button.addActionListener(үйлдэл -> Үйлдэл.run());
         panel.add(button);
     }
 
@@ -62,13 +62,13 @@ public final class Workspace {
     }
 
     private int execute(List<String> Тушаал) throws Exception {
-        process = new ProcessBuilder(Тушаал).directory(Лавлах.toFile()).redirectErrorStream(true).start();
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8))) {
+        үйл_явц = new ProcessBuilder(Тушаал).directory(Лавлах.toFile()).redirectErrorStream(true).start();
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(үйл_явц.getInputStream(), StandardCharsets.UTF_8))) {
             String Шугам;
             while ((Шугам = reader.readLine()) != null) append(Шугам + "\n");
         }
-        int result = process.waitFor();
-        process = null;
+        int result = үйл_явц.waitFor();
+        үйл_явц = null;
         append(Тэмдэг("result") + ": " + result + "\n");
         return result;
     }
@@ -97,7 +97,7 @@ public final class Workspace {
     }
 
     private void Зогс() {
-        Process current = process;
+        Process current = үйл_явц;
         if (current != null) {
             current.descendants().forEach(ProcessHandle::destroyForcibly);
             current.destroyForcibly();
@@ -110,9 +110,9 @@ public final class Workspace {
         catch (Exception exception) { Алдаа(exception); }
     }
 
-    private void choose() {
+    private void Файлаа_сонгох() {
         JFileChooser chooser = new JFileChooser(Лавлах.toFile());
-        if (chooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION) {
+        if (chooser.showOpenDialog(цонх) == JFileChooser.APPROVE_OPTION) {
             ЗАМ.setText(chooser.getSelectedFile().getAbsolutePath());
             Процессор_ачаалж_байна();
         }
@@ -120,13 +120,13 @@ public final class Workspace {
 
     private void initialize() {
         try (Reader reader = new InputStreamReader(Workspace.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
-            messages.load(reader);
+            Системийн_мэдэгдлүүд.load(reader);
             Files.createDirectories(Лавлах);
         } catch (Exception exception) { throw new IllegalStateException(exception); }
-        window.setTitle(Тэмдэг("workspace") + " · WorldOS " + Тэмдэг("identity"));
-        window.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-        window.addWindowListener(new WindowAdapter() {
-            @Override public void windowClosed(WindowEvent event) {
+        цонх.setTitle(Тэмдэг("workspace") + " · WorldOS " + Тэмдэг("identity"));
+        цонх.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        цонх.addWindowListener(new WindowAdapter() {
+            @Override public void windowClosed(WindowEvent үйлдэл) {
                 Зогс(); worker.shutdownNow(); System.exit(0);
             }
         });
@@ -139,7 +139,7 @@ public final class Workspace {
         Файл.add(new JLabel(Тэмдэг("file"))); Файл.add(ЗАМ);
         panel.add(Файл);
         JPanel Хэрэгслийн_мөр = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        button(Хэрэгслийн_мөр, "open", () -> choose());
+        button(Хэрэгслийн_мөр, "open", () -> Файлаа_сонгох());
         button(Хэрэгслийн_мөр, "save", () -> Хадгалах());
         button(Хэрэгслийн_мөр, "compile", () -> compile(false));
         button(Хэрэгслийн_мөр, "run", () -> compile(true));
@@ -152,17 +152,17 @@ public final class Workspace {
         panel.add(Тохиргоо);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(ЭХ), new JScrollPane(output));
         split.setResizeWeight(0.72);
-        window.add(panel, BorderLayout.NORTH);
-        window.add(split, BorderLayout.CENTER);
+        цонх.add(panel, BorderLayout.NORTH);
+        цонх.add(split, BorderLayout.CENTER);
         panel.applyComponentOrientation(ComponentOrientation.getOrientation(Locale.forLanguageTag(Тэмдэг("locale"))));
         split.applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         ЭХ.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         output.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         Dimension Хэмжээ = Toolkit.getDefaultToolkit().getScreenSize();
-        window.setSize(Math.min(1240, Хэмжээ.width - 40), Math.min(760, Хэмжээ.height - 60));
-        window.setLocationRelativeTo(null);
-        window.setVisible(true);
+        цонх.setSize(Math.min(1240, Хэмжээ.width - 40), Math.min(760, Хэмжээ.height - 60));
+        цонх.setLocationRelativeTo(null);
+        цонх.setVisible(true);
         Процессор_ачаалж_байна();
         split.setDividerLocation(0.72);
         append("OpenJDK " + System.getProperty("java.version") + " · " + System.getProperty("os.name") + "\n");

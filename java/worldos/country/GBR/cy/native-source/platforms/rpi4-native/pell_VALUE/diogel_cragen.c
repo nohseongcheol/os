@@ -31,7 +31,7 @@ static struct assh_session_s *cyswllt_e05f319b;
 static struct assh_channel_s *sianel_cofnod;
 static int 듣는곳=-1,cymar_VALUE=-1,인증됨,셸시작됨,gorchymyn_TYPE,gorffen_cyflwr=-1,닫을예정,bwtio_gwall,cragen_Wrthi_n_aros;
 static uintptr_t cyswllt_TIME,재접속시각,닫는시각;
-static unsigned char 입력줄[8192],출력줄[65536];
+static unsigned char Llinell_mewnbwn[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *Word_SMS,unsigned VALUE) {
     while(*Word_SMS)보드글자쓰기(*Word_SMS++);
@@ -61,11 +61,11 @@ static void cau_cyswllt(void) {
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
 int 원격입력넣기(const unsigned char *data,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=data[순번];return 수;
+    if(수>sizeof(Llinell_mewnbwn)-입력수)return -11;
+    for(unsigned 순번=0;순번<수;순번++)Llinell_mewnbwn[(입력앞+입력수++)%sizeof(Llinell_mewnbwn)]=data[순번];return 수;
 }
 int 원격입력(void) {
-    if(!입력수)return -1;int nod_VALUE=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return nod_VALUE;
+    if(!입력수)return -1;int nod_VALUE=Llinell_mewnbwn[입력앞];입력앞=(입력앞+1)%sizeof(Llinell_mewnbwn);입력수--;return nod_VALUE;
 }
 void 원격출력(unsigned char nod_VALUE) {
     if(!셸시작됨||닫을예정)return;
@@ -137,7 +137,7 @@ static void dolen_cais_HTTP(struct assh_event_request_s *digwyddiad) {
         for(unsigned 순번=0;순번<hyd_VALUE;순번++)if(!Gorchymyn[순번])return;
         gorchymyn_TYPE=1;
     }else if(!같은말(&digwyddiad->type,"shell")||digwyddiad->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<hyd_VALUE+2)return;
+    if(sizeof(Llinell_mewnbwn)-입력수<hyd_VALUE+2)return;
     const unsigned char 지움=21,끝=13;
     원격입력넣기(&지움,1);if(hyd_VALUE)원격입력넣기(Gorchymyn,hyd_VALUE);원격입력넣기(&끝,1);
     셸시작됨=1;digwyddiad->reply=ASSH_CONNECTION_REPLY_SUCCESS;
@@ -203,7 +203,7 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *data=&digwyddiad.connection.channel_data;
             if(!셸시작됨||data->ch!=sianel_cofnod||data->ext){끊기=1;break;}
-            unsigned 수=data->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
+            unsigned 수=data->data.size;if(수>sizeof(Llinell_mewnbwn)-입력수)수=sizeof(Llinell_mewnbwn)-입력수;
             for(unsigned 순번=0;순번<수;순번++)if(data->data.data[순번]==4){gorffen_cyflwr=0;수=순번;data->transferred=data->data.size;break;}
             원격입력넣기(data->data.data,수);if(!data->transferred)data->transferred=수;
             if(!수&&gorffen_cyflwr<0)쉬기=1;

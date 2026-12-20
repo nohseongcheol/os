@@ -46,14 +46,14 @@ int conectarRed(int extremo, const struct DirecciónConectorRed *dirección, tip
 int esperarConexiónRedPara(int extremo, int númeroElementosEsperaEnCurso);
 int aceptarConexiónRed(int extremo, struct DirecciónConectorRed *dirección, tipoLongitudDirecciónConectorRed *longitud);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_connect(int descriptorArchivo, const struct pk_sockaddr *dirección, pk_socklen_t longitud);
+int pk_listen(int descriptorArchivo, int númeroElementosEsperaEnCurso);
+int pk_accept(int descriptorArchivo, struct pk_sockaddr *dirección, pk_socklen_t *longitud);
+int pk_socket(int familiaDirección, int modoComunicación, int protocoloTransferencia);
+int pk_bind(int descriptorArchivo, const struct pk_sockaddr *dirección, pk_socklen_t longitud);
+intptr_t pk_sendto(int descriptorArchivo, const void *Datos, size_t númeroElementosByte, int ajustes, const struct pk_sockaddr *dirección, pk_socklen_t longitud);
+intptr_t pk_recvfrom(int descriptorArchivo, void *Datos, size_t númeroElementosByte, int ajustes, struct pk_sockaddr *dirección, pk_socklen_t *longitud);
+int pk_getsockname(int descriptorArchivo, struct pk_sockaddr *dirección, pk_socklen_t *longitud);
 #ifdef __cplusplus
 }
 #endif

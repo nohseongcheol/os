@@ -15,8 +15,8 @@ def çalıştır():
     geliştirme_seti = Path(__file__).resolve().parent
     çıktı = bağımsız_değişken_DİZİ.output.resolve()
     çıktı.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix='jkoros-sdk-', dir=str(çıktı.parent)) as 작업경로:
-        hedef_dosya, çalıştırılabilir = Path(작업경로) / 'program.o', Path(작업경로) / 'program.elf'
+    with tempfile.TemporaryDirectory(prefix='jkoros-sdk-', dir=str(çıktı.parent)) as çalışmaYolu:
+        hedef_dosya, çalıştırılabilir = Path(çalışmaYolu) / 'program.o', Path(çalışmaYolu) / 'program.elf'
         bilgi_teknolojisi_C_Dil = bağımsız_değişken_DİZİ.source.suffix == '.c'
         derleyici_araç = os.environ.get('ARM64_CC', 'clang') if bilgi_teknolojisi_C_Dil else os.environ.get('ARM64_CXX', 'clang++')
         Dil = ['-std=c11'] if bilgi_teknolojisi_C_Dil else ['-std=c++11', '-fno-exceptions', '-fno-rtti']

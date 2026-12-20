@@ -6,35 +6,35 @@ public final class iNethiwekhi_Amathuluzi {
     private iNethiwekhi_Amathuluzi() {
     }
 
-    public static int 큰순서짧은정수(byte[] imininingwane, int 위치) {
-        범위확인(imininingwane, 위치, 2);
-        return ((imininingwane[위치] & 0xff) << 8) | (imininingwane[위치 + 1] & 0xff);
+    public static int 큰순서짧은정수(byte[] imininingwane, int Isimo) {
+        범위확인(imininingwane, Isimo, 2);
+        return ((imininingwane[Isimo] & 0xff) << 8) | (imininingwane[Isimo + 1] & 0xff);
     }
 
-    public static long 큰순서정수(byte[] imininingwane, int 위치) {
-        범위확인(imininingwane, 위치, 4);
-        return ((long) (imininingwane[위치] & 0xff) << 24)
-                | ((long) (imininingwane[위치 + 1] & 0xff) << 16)
-                | ((long) (imininingwane[위치 + 2] & 0xff) << 8)
-                | (imininingwane[위치 + 3] & 0xffL);
+    public static long 큰순서정수(byte[] imininingwane, int Isimo) {
+        범위확인(imininingwane, Isimo, 4);
+        return ((long) (imininingwane[Isimo] & 0xff) << 24)
+                | ((long) (imininingwane[Isimo + 1] & 0xff) << 16)
+                | ((long) (imininingwane[Isimo + 2] & 0xff) << 8)
+                | (imininingwane[Isimo + 3] & 0xffL);
     }
 
     public static int 인터넷검사합(byte[] imininingwane, int Sebenzisa, int ubude_inani) {
         범위확인(imininingwane, Sebenzisa, ubude_inani);
-        long 합 = 0;
+        long Inani = 0;
         int 끝 = Sebenzisa + ubude_inani;
-        int 위치 = Sebenzisa;
-        while (위치 + 1 < 끝) {
-            합 += 큰순서짧은정수(imininingwane, 위치);
-            위치 += 2;
+        int Isimo = Sebenzisa;
+        while (Isimo + 1 < 끝) {
+            Inani += 큰순서짧은정수(imininingwane, Isimo);
+            Isimo += 2;
         }
-        if (위치 < 끝) {
-            합 += (imininingwane[위치] & 0xff) << 8;
+        if (Isimo < 끝) {
+            Inani += (imininingwane[Isimo] & 0xff) << 8;
         }
-        while ((합 >>> 16) != 0) {
-            합 = (합 & 0xffff) + (합 >>> 16);
+        while ((Inani >>> 16) != 0) {
+            Inani = (Inani & 0xffff) + (Inani >>> 16);
         }
-        return (int) (~합) & 0xffff;
+        return (int) (~Inani) & 0xffff;
     }
 
     public static boolean 이더넷틀인가(byte[] imininingwane) {
@@ -48,13 +48,13 @@ public final class iNethiwekhi_Amathuluzi {
         return 큰순서짧은정수(imininingwane, 12);
     }
 
-    public static boolean 상호통신망규약사판인가(byte[] imininingwane, int 위치) {
-        if (imininingwane == null || 위치 < 0 || imininingwane.length - 위치 < 20) {
+    public static boolean 상호통신망규약사판인가(byte[] imininingwane, int Isimo) {
+        if (imininingwane == null || Isimo < 0 || imininingwane.length - Isimo < 20) {
             return false;
         }
-        int isibuyekezo_inani = (imininingwane[위치] >>> 4) & 0xf;
-        int Unhlokweni_ubude = (imininingwane[위치] & 0xf) * 4;
-        return isibuyekezo_inani == 4 && Unhlokweni_ubude >= 20 && imininingwane.length - 위치 >= Unhlokweni_ubude;
+        int isibuyekezo_inani = (imininingwane[Isimo] >>> 4) & 0xf;
+        int Unhlokweni_ubude = (imininingwane[Isimo] & 0xf) * 4;
+        return isibuyekezo_inani == 4 && Unhlokweni_ubude >= 20 && imininingwane.length - Isimo >= Unhlokweni_ubude;
     }
 
     private static void 범위확인(byte[] imininingwane, int Sebenzisa, int ubude_inani) {

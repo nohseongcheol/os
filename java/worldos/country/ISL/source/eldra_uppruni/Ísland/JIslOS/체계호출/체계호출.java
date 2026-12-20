@@ -7,9 +7,9 @@ import Ísland.JIslOS.작업.Verkraðari;
 import Ísland.JIslOS.skrárkerfi.실행파일적재기;
 import Ísland.JIslOS.skrárkerfi.skrárkerfi;
 import Ísland.JIslOS.skrárkerfi.skrá_uppl;
-import Ísland.JIslOS.kjarni.하드웨어;
-import Ísland.JIslOS.입력.입력관리자;
-import Ísland.JIslOS.입력.입력사건;
+import Ísland.JIslOS.kjarni.vélbúnaður;
+import Ísland.JIslOS.Inntak.입력관리자;
+import Ísland.JIslOS.Inntak.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {
@@ -22,10 +22,10 @@ public final class 체계호출 {
     private final síða_stjórnandi 쪽관리;
     private final Verkraðari Verkraðari;
     private final 실행파일적재기 적재기 = new 실행파일적재기();
-    private final 하드웨어 tæki_VALUE;
+    private final vélbúnaður tæki_VALUE;
     private final 입력관리자 입력관리;
 
-    public 체계호출(skrárkerfi skrárkerfi, síða_stjórnandi 쪽관리, Verkraðari Verkraðari, 하드웨어 tæki_VALUE, 입력관리자 입력관리) {
+    public 체계호출(skrárkerfi skrárkerfi, síða_stjórnandi 쪽관리, Verkraðari Verkraðari, vélbúnaður tæki_VALUE, 입력관리자 입력관리) {
         this.skrárkerfi = skrárkerfi;
         this.쪽관리 = 쪽관리;
         this.Verkraðari = Verkraðari;
@@ -54,7 +54,7 @@ public final class 체계호출 {
                 return 0;
             }
             입력사건 atvik = 입력관리.Áfram_atvik();
-            if (atvik == null || atvik.사건종류() != 입력사건.종류.키누름) {
+            if (atvik == null || atvik.사건종류() != 입력사건.stíll.키누름) {
                 return -11;
             }
             받을곳[0] = (byte) atvik.첫째값();
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().Loka(서술자);
     }
 
-    public int færa_staða(Ferli_VALUE 현재과정, int 서술자, int 거리, int verk_rót) {
-        return 현재과정.파일서술자().færa_staða(서술자, 거리, verk_rót);
+    public int færa_staða(Ferli_VALUE 현재과정, int 서술자, int fjarlægð, int verk_rót) {
+        return 현재과정.파일서술자().færa_staða(서술자, fjarlægð, verk_rót);
     }
 
     public int 서술자복제(Ferli_VALUE 현재과정, int 서술자) {
@@ -207,14 +207,14 @@ public final class 체계호출 {
         return keyra_skipun(현재과정, 실행파일, new String[0], new String[0]);
     }
 
-    public int keyra_skipun(Ferli_VALUE 현재과정, byte[] 실행파일, String[] færibreyta_frumbreyta, String[] 환경) {
+    public int keyra_skipun(Ferli_VALUE 현재과정, byte[] 실행파일, String[] færibreyta_frumbreyta, String[] Umhverfi) {
         실행파일적재기.mynd mynd_VALUE;
         try {
             mynd_VALUE = 적재기.검사(실행파일);
         } catch (IllegalArgumentException Villa) {
             return -8;
         }
-        if (færibreyta_frumbreyta == null || 환경 == null || færibreyta_frumbreyta.length > 16 || 환경.length > 16) {
+        if (færibreyta_frumbreyta == null || Umhverfi == null || færibreyta_frumbreyta.length > 16 || Umhverfi.length > 16) {
             return -7;
         }
         for (실행파일적재기.hluti_VALUE hluti_VALUE : mynd_VALUE.구역들()) {
@@ -233,11 +233,11 @@ public final class 체계호출 {
                 }
             }
             for (int INDEX = 0; INDEX < hluti_VALUE.Stærð(); INDEX++) {
-                byte VALUE = hluti_VALUE.종류() == 8 ? 0 : 실행파일[hluti_VALUE.skrá_staða_2aa21a9a() + INDEX];
+                byte VALUE = hluti_VALUE.stíll() == 8 ? 0 : 실행파일[hluti_VALUE.skrá_staða_2aa21a9a() + INDEX];
                 쪽관리.skrifa_bæti_VALUE(현재과정.slóð_svæði(), hluti_VALUE.slóð() + INDEX, VALUE);
             }
         }
-        현재과정.실행문맥설정(mynd_VALUE.Opna_slóð(), færibreyta_frumbreyta, 환경);
+        현재과정.실행문맥설정(mynd_VALUE.Opna_slóð(), færibreyta_frumbreyta, Umhverfi);
         현재과정.파일서술자().실행시닫기();
         return 0;
     }

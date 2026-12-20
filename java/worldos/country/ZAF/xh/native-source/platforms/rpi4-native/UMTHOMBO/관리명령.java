@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (indeksa==10) return "poweroff";
         return "help";
     }
-    static String 설명(int indeksa) {
+    static String Inkcazo(int indeksa) {
         if (indeksa==0) return "IPv4 settings: address, netmask, gateway";
         if (indeksa==1) return "IPv4 interface and route tools";
         if (indeksa==2) return "ICMP echo and round-trip time";

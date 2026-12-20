@@ -4,16 +4,16 @@
 
 ## 1. 현재 제공하는 kutubxona
 
-패키지는 `한국어.자바`, operatsion_tizim 안의 JAR 경로는 `/opt/jkoros/lib/한국어자바.jar`다. **도우미 Sinf_VALUE 5개, 공개 statik_VALUE uslub_VALUE 22개, 별도 GUI 프로그램인 ish_sohasi 1개**가 있다. JAR는 Java 11 이상을 대상으로 빌드하며 현재 ARM64 배포판에는 OpenJDK 25가 포함돼 있다.
+패키지는 `한국어.Java`, operatsion_tizim 안의 JAR 경로는 `/opt/jkoros/lib/한국어자바.jar`다. **도우미 Sinf_VALUE 5개, 공개 statik_VALUE uslub_VALUE 22개, 별도 GUI 프로그램인 ish_sohasi 1개**가 있다. JAR는 Java 11 이상을 대상으로 빌드하며 현재 ARM64 배포판에는 OpenJDK 25가 포함돼 있다.
 
 | Sinf_VALUE | uslub_VALUE 수 | 기능 | manba |
 |---|---:|---|---|
-| `Fayl` | 9 | UTF-8 텍스트·bayt_VALUE Fayl, katalog_VALUE, kiritish_Ro_yxat | [Fayl.java](manba/한국어/자바/Fayl.java) |
-| `문자` | 5 | UTF-8 CONVERT_VALUE, NFC normallashtirmoq_VALUE, kod_VALUE 포인트, satr_VALUE 경계 | [문자.java](manba/한국어/자바/문자.java) |
-| `통신` | 2 | HTTP(S) GET, TCP Ulanish | [통신.java](manba/한국어/자바/통신.java) |
-| `작업` | 4 | 스레드 bajarmoq_buyruq·bir_daqiqa_VALUE, 고정 Hajmi 작업 ilova_ilovalar_paneli | [작업.java](manba/한국어/자바/작업.java) |
-| `화면` | 2 | Swing 이벤트 Jarayon_VALUE_kiritish 가닥에 작업 예약, oyna generatsiiyalash | [화면.java](manba/한국어/자바/화면.java) |
-| `ish_sohasi` | kiritish_nuqta `main` | Java manba tahrirlamoq_VALUE·Store_VALUE·yig_moq_manba·bajarmoq_buyruq | [ish_sohasi.java](manba/한국어/자바/ish_sohasi.java) |
+| `Fayl` | 9 | UTF-8 텍스트·bayt_VALUE Fayl, katalog_VALUE, kiritish_Ro_yxat | [Fayl.java](manba/한국어/Java/Fayl.java) |
+| `문자` | 5 | UTF-8 CONVERT_VALUE, NFC normallashtirmoq_VALUE, kod_VALUE 포인트, satr_VALUE 경계 | [문자.java](manba/한국어/Java/문자.java) |
+| `Aloqa` | 2 | HTTP(S) GET, TCP Ulanish | [Aloqa.java](manba/한국어/Java/Aloqa.java) |
+| `작업` | 4 | 스레드 bajarmoq_buyruq·bir_daqiqa_VALUE, 고정 Hajmi 작업 ilova_ilovalar_paneli | [작업.java](manba/한국어/Java/작업.java) |
+| `화면` | 2 | Swing 이벤트 Jarayon_VALUE_kiritish 가닥에 작업 예약, oyna generatsiiyalash | [화면.java](manba/한국어/Java/화면.java) |
+| `ish_sohasi` | kiritish_nuqta `main` | Java manba tahrirlamoq_VALUE·Store_VALUE·yig_moq_manba·bajarmoq_buyruq | [ish_sohasi.java](manba/한국어/Java/ish_sohasi.java) |
 
 표준 JDK 전체를 한국어로 번역한 라이브러리는 아니다. Java 키워드와 `String`, `Path`, `Socket`, `JFrame`, `IOException` 같은 표준 ma_lumotlar_turi·예외를 함께 사용한다. 이 도우미에 없는 기능은 OpenJDK의 표준 API 또는 별도 라이브러리로 구현한다. 예를 들어 HTTP POST, UDP, Swing tugma·메뉴에는 각각 표준 Java API를 사용한다.
 
@@ -22,7 +22,7 @@
 게스트 운영체제의 작업 폴더에서 `사용예.java`를 작성한다.
 
 ```java
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.nio.file.Path;
 
 public class 사용예 {
@@ -51,15 +51,15 @@ tashkilotchi 저장소에서는 다음처럼 nashr_tizim·실행한다. tashkilo
 ```sh
 cd /home/user/jkoros/한국어자바
 make
-javac -encoding UTF-8 -cp build/한국어자바.jar 예제/인사.java
-java -cp build/한국어자바.jar:예제 인사
+javac -encoding UTF-8 -cp build/한국어자바.jar misol/인사.java
+java -cp build/한국어자바.jar:misol 인사
 ```
 
 ## 3. 전체 도우미 API
 
-아래 메서드는 모두 `public static`이며, 객체를 만들지 않고 `Fayl.Oʻqish(...)`처럼 호출한다. 표의 이름은 real_ma_lumotlar manba_daraxt 및 JAR의 `javap -public` 결과와 대조했다. 선언된 검사 istisno 외에도 잘못된 인수 등에 대한 표준 Java bajarmoq_buyruq 시 예외가 발생할 수 있다.
+Pastda 메서드는 모두 `public static`이며, 객체를 만들지 않고 `Fayl.Oʻqish(...)`처럼 호출한다. 표의 이름은 real_ma_lumotlar manba_daraxt 및 JAR의 `javap -public` 결과와 대조했다. 선언된 검사 istisno 외에도 잘못된 인수 등에 대한 표준 Java bajarmoq_buyruq 시 예외가 발생할 수 있다.
 
-### Fayl: `한국어.자바.Fayl`
+### Fayl: `한국어.Java.Fayl`
 
 `Path`는 `java.nio.file.Path`, `List`는 `java.util.List`다.
 
@@ -73,11 +73,11 @@ java -cp build/한국어자바.jar:예제 인사
 | `Yaratish_katalog(Path yo_l)` | `Path` | 필요한 상위 폴더까지 generatsiiyalash |
 | `있는가(Path yo_l)` | `boolean` | 존재 여부 tasdiqlamoq. 확인할 수 없는 경우도 `false`일 수 있음 |
 | `tozalash_kiritish(Path yo_l)` | `boolean` | 삭제했으면 `true`, 없으면 `false`. 폴더의 재귀 삭제는 아님 |
-| `kiritish_Ro_yxat(Path yo_l)` | `List<Path>` | 바로 아래 항목을 yo_l tenglashtirmoq_VALUE 순서로 qaytarish_o_lchov. 재귀 탐색은 아님 |
+| `kiritish_Ro_yxat(Path yo_l)` | `List<Path>` | 바로 Pastda 항목을 yo_l tenglashtirmoq_VALUE 순서로 qaytarish_o_lchov. 재귀 탐색은 아님 |
 
-`yo_l`, `있는가`를 제외한 위 메서드는 `IOException`을 선언한다. `Yozish`와 `yozmoq_bayt_VALUE`는 상위 폴더를 자동으로 만들거나 내용을 이어 쓰지 않는다. 필요한 폴더는 먼저 생성한다. 큰 파일은 전체 내용을 메모리에 담는 대신 표준 Java 스트림·kanal_VALUE API를 사용하는 방식으로 작성할 수 있다.
+`yo_l`, `있는가`를 제외한 Yuqorida 메서드는 `IOException`을 선언한다. `Yozish`와 `yozmoq_bayt_VALUE`는 상위 폴더를 자동으로 만들거나 내용을 이어 쓰지 않는다. 필요한 폴더는 먼저 생성한다. 큰 파일은 전체 내용을 메모리에 담는 대신 표준 Java 스트림·kanal_VALUE API를 사용하는 방식으로 작성할 수 있다.
 
-### 문자: `한국어.자바.문자`
+### 문자: `한국어.Java.문자`
 
 | uslub_VALUE | qaytarish_TYPE | Amal·holat |
 |---|---|---|
@@ -89,7 +89,7 @@ java -cp build/한국어자바.jar:예제 인사
 
 `낱말`은 공백·문장부호 구간도 반환한다. 자연어 형태소 분석기나 공백을 제거한 Word_VALUE kiritish_Ro_yxat API는 아니다. `normallashtirmoq_VALUE`는 입력기나 Tarjima_manba 기능이 아니다. kod_VALUE 포인트 수 역시 사람이 보는 belgi_VALUE 수와 항상 같지는 않다. 여러 kod_VALUE 포인트로 이루어진 결합 문자·가족 이모지 등을 구분해야 한다.
 
-### 통신: `한국어.자바.통신`
+### Aloqa: `한국어.Java.Aloqa`
 
 | uslub_VALUE | qaytarish_TYPE | Amal·holat |
 |---|---|---|
@@ -101,32 +101,32 @@ java -cp build/한국어자바.jar:예제 인사
 `연결하기`는 `IOException`을 선언한다. 연결된 소켓은 호출자가 `close()` 또는 try-with-resources로 닫아야 한다. 제한밀리초의 0은 제한 없음이며, Yozish 전체의 마감 시간을 보장하는 옵션은 아니다.
 
 ```java
-var javob_berish = 통신.TAKE_VALUE(
+var javob_berish = Aloqa.TAKE_VALUE(
     java.net.URI.create("http://127.0.0.1:8000/"),
     java.time.Duration.ofSeconds(5));
 System.out.println(javob_berish.statusCode());
 System.out.println(javob_berish.body());
 ```
 
-위 조각은 uslub_VALUE 안에서 실행하며 별도로 해당 주소의 서버를 실행해야 한다. Java istisno 처리가 필요하다.
+Yuqorida 조각은 uslub_VALUE 안에서 실행하며 별도로 해당 주소의 서버를 실행해야 한다. Java istisno 처리가 필요하다.
 
-### 작업: `한국어.자바.작업`
+### 작업: `한국어.Java.작업`
 
 | uslub_VALUE | qaytarish_TYPE | Amal·holat |
 |---|---|---|
 | `Bajarish(String Nomi, Runnable Amal)` | `Thread` | 이름을 지정한 스레드를 만들고 즉시 Bajarish |
 | `기다리기(Thread oqim_VALUE_5b72a632)` | `void` | 해당 스레드가 종료할 때까지 `join()` |
-| `쉬기(long 밀리초)` | `void` | 호출한 스레드를 tayinlash_VALUE TIME_VALUE 동안 `sleep()` |
+| `쉬기(long millisoniya)` | `void` | 호출한 스레드를 tayinlash_VALUE TIME_VALUE 동안 `sleep()` |
 | `작업대(int oqim_COUNT)` | `ExecutorService` | 고정 Hajmi 작업 ilova_ilovalar_paneli generatsiiyalash. 가닥수는 양수 |
 
 `기다리기`, `쉬기`는 `InterruptedException`을 선언한다. 작업 실행기는 사용 후 `shutdown()`으로 종료하고 필요하면 `awaitTermination(...)`으로 완료를 기다린다. Swing 이벤트 Jarayon_VALUE_kiritish 가닥에서 긴 작업이나 `기다리기`를 실행하면 화면이 멈출 수 있다.
 
-### 화면: `한국어.자바.화면`
+### 화면: `한국어.Java.화면`
 
 | uslub_VALUE | qaytarish_TYPE | Amal·holat |
 |---|---|---|
 | `나중에(Runnable Amal)` | `void` | Swing 이벤트 Jarayon_VALUE_kiritish 가닥에 실행을 예약하고 qaytarish_o_lchov |
-| `oyna(String oyna_Nom, JComponent tarkib_VALUE, int 너비, int 높이)` | `JFrame` | tarkib_VALUE·크기를 지정한 창을 생성해 ko_rsatmoq_VALUE |
+| `oyna(String oyna_Nom, JComponent tarkib_VALUE, int kenglik, int balandlik)` | `JFrame` | tarkib_VALUE·크기를 지정한 창을 생성해 ko_rsatmoq_VALUE |
 
 `oyna`을 Swing 이벤트 Jarayon_VALUE_kiritish oqim_VALUE_5b72a632 밖에서 부르면 `IllegalStateException`이 발생한다. 그래픽 세션도 필요하다. QEMU에서는 VNC 데스크톱의 터미널에서 실행한다.
 
@@ -140,29 +140,29 @@ System.out.println(javob_berish.body());
 ### ish_sohasi: tahrirlamoq_VALUE·yig_moq_manba GUI
 
 ```sh
-java -cp /opt/jkoros/lib/한국어자바.jar 한국어.자바.ish_sohasi
+java -cp /opt/jkoros/lib/한국어자바.jar 한국어.Java.ish_sohasi
 ```
 
-`~/workspace`의 원문을 Ochish·저장하고, `javac`로 컴파일해 `java`로 실행한다. bajarmoq_buyruq Fayl 만들기는 `jclassc --target openjdk` 경로를 사용한다. 작업마당은 개발용 프로그램이며 별도의 Fayl·문자 API 클래스가 아니다. 생성하는 bajarmoq_buyruq Fayl 방식은 [컴파일러 설명](../compiler/OpenJDK-실행파일.md)을 따른다.
+`~/workspace`의 원문을 Ochish·저장하고, `javac`로 컴파일해 `java`로 실행한다. bajarmoq_buyruq Fayl 만들기는 `jclassc --target openjdk` 경로를 사용한다. 작업마당은 개발용 프로그램이며 별도의 Fayl·문자 API 클래스가 아니다. 생성하는 bajarmoq_buyruq Fayl 방식은 [컴파일러 Taʼrif](../compiler/OpenJDK-실행파일.md)을 따른다.
 
 ## 4. Python과 C++에서 사용할 수 있는가?
 
 | uslub_MODE | 현재 포함 holat_VALUE_e10195a1 | 호출 가능 klip |
 |---|---|---|
-| Java → 한국어 JAR | sukut_bo_yicha_qiymat 포함 | 위 22개 메서드와 ish_sohasi |
+| Java → 한국어 JAR | sukut_bo_yicha_qiymat 포함 | Yuqorida 22개 메서드와 ish_sohasi |
 | Python → `java` farzand_VALUE 프로세스 | Python·Java sukut_bo_yicha_qiymat 포함 | 작은 Java 진입점을 통해 호출하고 표준 출력·Fayl 등으로 o_lchov Oldinga_VALUE |
 | Python → JPype → JVM | JPype는 sukut_bo_yicha_qiymat 배포에 없음 | 별도 o_rnatish_VALUE 후 Java Sinf_VALUE·uslub_VALUE 호출 가능. 이 배포판의 ARM64/musl/Python 3.14 조합은 추가 tasdiqlash 필요 |
 | C++ → JNI → JVM | `g++`, JNI 헤더, `libjvm.so` 포함 | JVM을 생성하고 한국어 Sinf_VALUE·메서드를 직접 호출할 수 있음 |
 | Python용 독립 한국어 kutubxona | 현재 sukut_bo_yicha_qiymat 제공 없음 | 필요하면 Python 표준 라이브러리를 감싸는 한국어 모듈을 별도로 작성 |
-| C/C++용 독립 한국어 kutubxona | 자체 x86 `posix-kor`와 자체 ARM64 커널용 초기 RAM Fayl 연결이 별도로 존재 | 둘 다 이 Linux/OpenJDK 실행판의 libc 라이브러리는 아님 |
+| C/C++용 독립 한국어 kutubxona | 자체 x86 `posix-kor`와 자체 ARM64 커널용 초기 RAM Fayl 연결이 별도로 존재 | ikki 다 이 Linux/OpenJDK 실행판의 libc 라이브러리는 아님 |
 
 Python의 일반 `import`나 `ctypes.CDLL`로 JAR를 바로 읽을 수는 없다. C++의 `#include`나 일반 네이티브 링커만으로 Java 메서드를 연결할 수도 없다. JVM 프로세스 또는 JVM Ulanish 계층을 거쳐야 한다.
 
 ### Python: 추가 패키지 없이 호출
 
-bajarmoq_buyruq 가능한 예제 원문은 [문자명령.java](예제/다른언어/문자명령.java), [PYTHON_Qo_ng_iroqlar.py](예제/다른언어/PYTHON_Qo_ng_iroqlar.py)다. Python이 Java 진입점을 실행하고 `문자.belgi_kodi_COUNT`의 butun_son 결과를 받는다. 인수 목록을 사용하며 qobiq Buyruq 문자열을 조립하지 않는다. `subprocess.run`의 프로세스 bajarmoq_buyruq·Chiqish_ilova kod_VALUE·출력 Jarayon_VALUE_kiritish 방식은 [Python 공식 문서](https://docs.python.org/3/library/subprocess.html)를 따른다.
+bajarmoq_buyruq 가능한 misol 원문은 [문자명령.java](misol/다른언어/문자명령.java), [PYTHON_Qo_ng_iroqlar.py](misol/다른언어/PYTHON_Qo_ng_iroqlar.py)다. Python이 Java 진입점을 실행하고 `문자.belgi_kodi_COUNT`의 butun_son 결과를 받는다. 인수 목록을 사용하며 qobiq Buyruq 문자열을 조립하지 않는다. `subprocess.run`의 프로세스 bajarmoq_buyruq·Chiqish_ilova kod_VALUE·출력 Jarayon_VALUE_kiritish 방식은 [Python 공식 문서](https://docs.python.org/3/library/subprocess.html)를 따른다.
 
-두 예제 파일을 게스트의 같은 폴더에 복사한 Orqaga_VALUE 그 폴더에서 실행한다. 예제 Fayl 자체는 sukut_bo_yicha_qiymat 시스템 이미지에 자동 설치돼 있지 않다.
+두 misol 파일을 게스트의 같은 폴더에 복사한 Orqaga_VALUE 그 폴더에서 실행한다. misol Fayl 자체는 sukut_bo_yicha_qiymat 시스템 이미지에 자동 설치돼 있지 않다.
 
 ```sh
 mkdir -p classes
@@ -170,13 +170,13 @@ javac -encoding UTF-8 -cp /opt/jkoros/lib/한국어자바.jar -d classes 문자�
 python3 PYTHON_Qo_ng_iroqlar.py --text '한글 😀'
 ```
 
-출력: `Python → 한국어.자바.문자.belgi_kodi_COUNT: 4`
+출력: `Python → 한국어.Java.문자.belgi_kodi_COUNT: 4`
 
 이 예제의 Python FUNCTION_VALUE `belgi_kodi_COUNT`는 이번 문서의 Ulanish 예제이며 기존에 설치된 Python 라이브러리는 아니다. 현재 예제는 호출할 때마다 JVM 프로세스를 시작한다. Java obyekt_VALUE 자체를 Python으로 가져오는 방식은 아니며, 다른 메서드를 사용하려면 진입점의 인수·o_lchov 형식을 확장한다.
 
 ### Python: JPype로 같은 프로세스에서 호출
 
-JPype를 별도 설치한 환경에서는 Keyingi_element 형태로 연결할 수 있다. **아래는 tanlanma_VALUE 가능한 Ulanish 방법이며, 현재 배포판에 JPype가 설치돼 있거나 bajarmoq_buyruq 검증됐다는 뜻은 아니다.** JVM 시작과 `JClass`를 통한 Sinf_VALUE 접근은 [JPype 공식 설명](https://jpype.readthedocs.io/en/latest/userguide.html)을 참고한다.
+JPype를 별도 설치한 환경에서는 Keyingi_element 형태로 연결할 수 있다. **아래는 tanlanma_VALUE 가능한 Ulanish 방법이며, 현재 배포판에 JPype가 설치돼 있거나 bajarmoq_buyruq 검증됐다는 뜻은 아니다.** JVM 시작과 `JClass`를 통한 Sinf_VALUE 접근은 [JPype 공식 Taʼrif](https://jpype.readthedocs.io/en/latest/userguide.html)을 참고한다.
 
 ```python
 import jpype
@@ -185,7 +185,7 @@ jpype.startJVM(
     "/usr/lib/jvm/java-25-openjdk/lib/server/libjvm.so",
     classpath=["/opt/jkoros/lib/한국어자바.jar"])
 try:
-    문자 = jpype.JClass("한국어.자바.문자")
+    문자 = jpype.JClass("한국어.Java.문자")
     print(문자.belgi_kodi_COUNT(jpype.JString("한글 😀")))
 finally:
     jpype.shutdownJVM()
@@ -195,10 +195,10 @@ Python·JVM·Ulanish 모듈의 CPU 아키텍처가 맞아야 한다. 이 실행�
 
 ### C++: JNI로 직접 호출
 
-[자바호출.cpp](예제/다른언어/자바호출.cpp)는 real_ma_lumotlar bajarmoq_buyruq 가능한 예제다. JVM을 작업 스레드에서 생성하고 Keyingi_element 메서드를 찾는다.
+[자바호출.cpp](misol/다른언어/자바호출.cpp)는 real_ma_lumotlar bajarmoq_buyruq 가능한 예제다. JVM을 작업 스레드에서 생성하고 Keyingi_element 메서드를 찾는다.
 
 ```cpp
-jclass type = env->FindClass("한국어/자바/문자");
+jclass type = env->FindClass("한국어/Java/문자");
 jmethodID method = env->GetStaticMethodID(
     type, "belgi_kodi_COUNT", "(Ljava/lang/String;)I");
 ```
@@ -215,15 +215,15 @@ g++ -std=c++11 -Wall -Wextra -pthread \
 ./자바호출 /opt/jkoros/lib/한국어자바.jar
 ```
 
-출력: `C++ → 한국어.자바.문자.belgi_kodi_COUNT: 4`
+출력: `C++ → 한국어.Java.문자.belgi_kodi_COUNT: 4`
 
 예제는 `한글 😀`을 UTF-16으로 만들어 `NewString`에 전달한다. `NewStringUTF`가 받는 modified UTF-8은 일반 UTF-8과 차이가 있으므로, 일반 UTF-8 이모지 바이트를 그대로 넘기는 예제로 작성하지 않았다. [JNI satr_VALUE format_VALUE](https://docs.oracle.com/en/java/javase/25/docs/specs/jni/types.html#modified-utf-8-strings)
 
-다른 한국어 메서드도 JNI 서명과 인수 자료형을 맞춰 호출할 수 있다. 예를 들어 `Path`를 받는 Fayl API는 먼저 `Fayl.yo_l`로 Java yo_l 객체를 얻어 전달한다. Swing 호출에는 그래픽 세션과 이벤트 Jarayon_VALUE_kiritish oqim_VALUE_5b72a632 규칙도 그대로 적용된다. JNI는 Java 실행을 기계어로 대체하는 기능이 아니며 JVM이 계속 필요하다.
+다른 한국어 메서드도 JNI 서명과 인수 자료형을 맞춰 호출할 수 있다. 예를 들어 `Path`를 받는 Fayl API는 먼저 `Fayl.yo_l`로 Java yo_l 객체를 얻어 전달한다. Swing 호출에는 그래픽 세션과 이벤트 Jarayon_VALUE_kiritish oqim_VALUE_5b72a632 규칙도 그대로 적용된다. JNI는 Java 실행을 기계어로 대체하는 기능이 아니며 JVM이 Davom_etish 필요하다.
 
 ### 기존 posix-kor와의 관계
 
-추가된 [자체 ARM64 Ulanish](../posix-kor/arm64-native/ma_lumot_fayli_eb81d7d9.md)은 C++에서 AOT Java 커널의 RAM Fayl API를 직접 호출하며, 별도 EL0 foydalanuvchi 라이브러리로 Fayl/UDP 루프백 SVC 호출도 제공한다. JNI를 사용하지 않는다. 이 문서의 ARM64 **Linux** 및 한국어 Java JAR와는 다른 bajarmoq_buyruq 기반이며 자체 커널은 별도 제한형 Java 컴파일러/JVM과 MicroPython 1.24.1을 실행한다. MicroPython의 `import jkoros`로 Java o_zak_VALUE Fayl·UDP 루프백·사각형 호출이 가능하지만 이 문서의 JAR를 가져오는 기능은 아니다. 자체 커널의 전체 OpenJDK/JRE/CPython 이식은 아직 미완성이다.
+추가된 [자체 ARM64 Ulanish](../posix-kor/arm64-native/ma_lumot_fayli_eb81d7d9.md)은 C++에서 AOT Java 커널의 RAM Fayl API를 직접 호출하며, 별도 EL0 foydalanuvchi 라이브러리로 Fayl/UDP 루프백 SVC 호출도 제공한다. JNI를 사용하지 않는다. 이 문서의 ARM64 **Linux** 및 한국어 Java JAR와는 다른 bajarmoq_buyruq 기반이며 자체 커널은 별도 제한형 Java 컴파일러/JVM과 MicroPython 1.24.1을 실행한다. MicroPython의 `import jkoros`로 Java o_zak_VALUE Fayl·UDP 루프백·toʻgʻriburchak 호출이 가능하지만 이 문서의 JAR를 가져오는 기능은 아니다. 자체 커널의 전체 OpenJDK/JRE/CPython 이식은 아직 미완성이다.
 
 [posix-kor](../posix-kor/ma_lumot_fayli_eb81d7d9.md)에는 `ochmoq_fayl`, `파일자료읽기`, `yozmoq_fayl_ma_lumotlar`, `yopmoq_fayl`, `통신종단점만들기`, `자료전문보내기` 등의 한국어 C 별칭이 있다. 그러나 구현은 **자체 jkoros i386 커널의 `int 0x80` 호출 규약용**이다.
 
@@ -235,7 +235,7 @@ g++ -std=c++11 -Wall -Wextra -pthread \
 
 이번에 **tashkilotchi x86_64/OpenJDK 11에서** Python farzand_VALUE 프로세스 호출과 C++ JNI 직접 호출을 yig_moq_manba·실행해 각각 o_lchov 4를 확인했다. JAR 공개 메서드도 소스와 대조했다. Python Ulanish 예제는 추가 패키지를 설치하지 않는다.
 
-문서의 Java 사용 예제도 yig_moq_manba·실행했고, 22개 메서드의 문서 포함 여부와 로컬 문서 링크를 확인했다. [예제 tasdiqlash LOG_satr](build/다른언어/tasdiq_hisobot.json)
+문서의 Java 사용 예제도 yig_moq_manba·실행했고, 22개 메서드의 문서 포함 여부와 로컬 문서 링크를 확인했다. [misol tasdiqlash LOG_satr](build/다른언어/tasdiq_hisobot.json)
 
 기존 ARM64 QEMU에서는 Java의 Fayl·UNICODE_VALUE·스레드·HTTP 및 Swing 시험 결과가 있다. 이번 Python/C++ Ulanish 예제의 **ARM64 게스트 실행과 JPype 설치는 별도 검증하지 않았다.** 이미지와 bajarmoq_buyruq 중인 foydalanuvchi 환경은 이 문서 작업에서 변경하지 않았다. [기존 operatsion_tizim tasdiqlash LOG_satr](../platforms/rpi4/VERIFICATION.md)
 
@@ -246,9 +246,9 @@ cd /home/user/jkoros/한국어자바
 make
 mkdir -p build/다른언어
 javac -encoding UTF-8 --release 11 -cp build/한국어자바.jar \
-  -d build/다른언어 예제/다른언어/문자명령.java
-python3 예제/다른언어/PYTHON_Qo_ng_iroqlar.py \
+  -d build/다른언어 misol/다른언어/문자명령.java
+python3 misol/다른언어/PYTHON_Qo_ng_iroqlar.py \
   --jar build/한국어자바.jar --classes build/다른언어
 ```
 
-tashkilotchi C++ 예제는 위 JNI yig_moq_manba 명령의 JDK 경로를 **tashkilotchi JDK yo_l**로 바꾸고, manba `예제/다른언어/자바호출.cpp`와 JAR `build/한국어자바.jar`를 지정한다. ARM64 게스트 JDK의 헤더·kutubxona 경로를 tashkilotchi x86_64 링크 명령에 섞지 않는다.
+tashkilotchi C++ 예제는 Yuqorida JNI yig_moq_manba 명령의 JDK 경로를 **tashkilotchi JDK yo_l**로 바꾸고, manba `misol/다른언어/자바호출.cpp`와 JAR `build/한국어자바.jar`를 지정한다. ARM64 게스트 JDK의 헤더·kutubxona 경로를 tashkilotchi x86_64 링크 명령에 섞지 않는다.

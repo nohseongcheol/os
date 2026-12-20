@@ -1,0 +1,131 @@
+original	lemma	pos	sense prefix
+이름	name	noun	word or phrase indicating a particular
+길이	length	noun	distance along the longest dimension
+너비	width	noun	measurement of something from side to side
+높이	height	noun	distance from bottom to top
+색	color	noun	particular set of the visible spectrum
+언어	language	noun	body of words used as a form of communication
+폴더	directory	noun	simulated folder
+초	second	noun	one-sixtieth of a minute
+밀리초	millisecond	noun	one one-thousandth of a second
+바이트	byte	noun	8-bit unit
+비트	bit	noun	computing: smallest unit of storage
+화소	pixel	noun	one of the tiny dots
+정수	integer	noun	a number that is not a fraction
+글쇠판	keyboard	noun	set of keys used to operate a typewriter
+글꼴	font	noun	typesetting: a grouping
+암호	password	noun	computing: string of characters
+파일명	filename	noun	name assigned to a file
+값	value	noun	numerical quantity measured or assigned
+위치	position	noun	place, location
+주소	address	noun	computing: location in computer memory
+가운데	middle	noun	centre, midpoint
+오른쪽	right	adj	of direction, opposite of left
+왼쪽	left	adj	west side of the body when one is facing north
+이유	reason	noun	that which causes
+까닭	cause	noun	source or reason of an event
+거리	distance	noun	(countable, uncountable) amount of space between points
+속도	speed	noun	rate of motion
+시간	time	noun	measurement of a quantity of time
+첫째	first	adj	numeral first
+둘째	second	adj	second (numeral)
+셋째	third	adj	the ordinal form of the cardinal number three
+넷째	fourth	adj	ordinal form of the number four
+다섯째	fifth	adj	Ordinal form of the number 5
+하나	one	num	cardinal number 1
+둘	two	num	cardinal number 2
+덧셈	addition	noun	arithmetic: process of adding
+차이	difference	noun	arithmetic: result of a subtraction
+최대	maximum	noun	math: greatest value
+최소	minimum	noun	lowest limit
+용량	capacity	noun	the ability to hold
+크기	size	noun	dimensions or magnitude of a thing
+함수	function	noun	computing: routine that returns a result
+변수	variable	noun	computing: a named mutable piece of storage
+상수	constant	noun	identifier that is bound to an invariant value
+문자열	string	noun	programming: sequence of characters
+목록	list	noun	enumeration or compilation of items
+배열	array	noun	any of various data structures
+객체	object	noun	5. object-oriented programming
+예외	exception	noun	computing: an interruption in normal processing
+파일	file	noun	computing: aggregation of data
+단추	button	noun	in computer software, an on-screen control
+창	window	noun	area on a computer screen
+입력	input	noun	data fed into a process
+출력	output	noun	data sent out of the computer
+자료	data	noun	information
+오류	error	noun	computing: failure to complete task
+성공	success	noun	achievement of one's aim or goal
+실패	failure	noun	state or condition opposite of success
+경로	path	noun	computing: a specification for a location
+글자	character	noun	(computing) basic element in a text string
+사각형	rectangle	noun	quadrilateral
+면적	area	noun	maths: measure of extent of a surface
+기호	symbol	noun	character or glyph
+열	column	noun	vertical line of entries in a table
+행	row	noun	in a table
+하드웨어	hardware	noun	material part of a computer
+컴파일러	compiler	noun	computer program
+결과	result	noun	that which results
+도구	tool	noun	software for developers
+예제	example	noun	something serving to explain or illustrate
+문서	documentation	noun	documents that explain the operation of a particular machine
+구현	implementation	noun	process of moving an idea from concept to reality
+명령어	instruction	noun	single operation of a processor
+명령	command	noun	computing: directive to a computer program
+명령해석기	shell	noun	computing: general-purpose environment
+저장기	register	noun	computing: part of the central processing unit
+쌓임공간	stack	noun	computing: data structure
+힙	heap	noun	memory that is dynamically allocated
+기억	memory	noun	RAM or ROM
+인수	argument	noun	8.1. variable that is being passed to a function
+커널	kernel	noun	(computing) central part of many computer operating systems
+소켓	socket	noun	2. computing interprocess communication channel
+완충공간	buffer	noun	portion of memory in computing
+가닥	thread	noun	(computing) a unit of execution
+과정	process	noun	(computing) an executable task or program
+모듈	module	noun	section of a program
+망	network	noun	multiple computers and other devices connected together
+관문	gateway	noun	computer network access point
+권한	permission	noun	in computing
+기계	machine	noun	mechanical or electrical device
+기본	default	noun	electronics, computing: original settings
+내용	content	noun	that which is contained
+넘침	overflow	noun	computing: situation where a value exceeds the available range
+대입	assignment	noun	operation(s) that assign a value to a variable
+덩이	chunk	noun	a part of something
+도움	help	noun	textual support of a software application
+동작	action	noun	something done so as to accomplish a purpose
+마감	deadline	noun	date on or before which something must be completed
+고객	client	noun	computing: the role of a computer application
+반복	iteration	noun	repetition in a computer program
+메서드	method	noun	programming: subroutine or function
+모양	shape	noun	appearance or outline
+바탕	background	noun	computing: computer background
+단말	terminal	noun	device for entering data into a computer
+판	version	noun	computing: particular revision
+표기	notation	noun	system of characters, symbols or abbreviated expressions
+현황	status	noun	situation or state of affairs
+경계	boundary	noun	dividing line or location between two areas
+장치	device	noun	piece of equipment
+참조	reference	noun	computing: object containing information
+흐름	stream	noun	computing: source or repository of data
+번호	index	noun	programming: key indicating location of data
+채널	channel	noun	communication: part that connects a data source to a data sink
+쪽	page	noun	computing: contiguous block of memory
+화면	screen	noun	viewing area of electronic output device
+표	table	noun	computing: a lookup table
+접두	prefix	noun	computing: initial segment of a string of characters
+모드	mode	noun	computing: one of various related sets of rules for processing data
+검사합	checksum	noun	number serving to detect error
+개발	development	noun	process of developing
+합	sum	noun	quantity obtained by addition or aggregation
+소유자	owner	noun	one who owns
+한쌍	pair	noun	two similar or identical things
+가지	branch	noun	computer architecture: conditional sequence of code
+글쇠	key	noun	button on a typewriter or computer keyboard
+코드	code	noun	instructions for a computer
+원문	source code	noun	human-readable instructions in a programming language
+체계	operating system	noun	software which controls the computer
+가상기계	virtual machine	noun	Translations
+파일체계	file system	noun	computing: method of organizing blocks

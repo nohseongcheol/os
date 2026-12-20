@@ -10,25 +10,25 @@ public final class accessoire_bus_Manager {
     public static final class mobiel_WAARDE {
         private final int leverancier_id;
         private final int mobiel_id;
-        private final int 입출력바탕;
+        private final int IOBasis;
         private final int IRQ_nummer;
 
-        public mobiel_WAARDE(int leverancier_id, int mobiel_id, int 입출력바탕, int IRQ_nummer) {
+        public mobiel_WAARDE(int leverancier_id, int mobiel_id, int IOBasis, int IRQ_nummer) {
             this.leverancier_id = leverancier_id;
             this.mobiel_id = mobiel_id;
-            this.입출력바탕 = 입출력바탕;
+            this.IOBasis = IOBasis;
             this.IRQ_nummer = IRQ_nummer;
         }
 
         public int leverancier_id() { return leverancier_id; }
         public int mobiel_id() { return mobiel_id; }
-        public int 입출력바탕() { return 입출력바탕; }
+        public int IOBasis() { return IOBasis; }
         public int IRQ_nummer() { return IRQ_nummer; }
     }
 
     private final List<mobiel_WAARDE> Apparaten_Lijst = new ArrayList<mobiel_WAARDE>();
 
-    public void 발견(mobiel_WAARDE mobiel_WAARDE) {
+    public void gevondenWaarde(mobiel_WAARDE mobiel_WAARDE) {
         Apparaten_Lijst.add(mobiel_WAARDE);
     }
 

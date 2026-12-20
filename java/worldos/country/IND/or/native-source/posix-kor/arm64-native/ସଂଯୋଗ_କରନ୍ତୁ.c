@@ -11,74 +11,74 @@ extern int32_t jfs_unlink(void);
 extern int32_t jfs_truncate(int32_t, int32_t);
 extern int32_t jfs_size(int32_t);
 
-static int result(int value) {
-    if (value < 0) { 오류번호 = -value; return -1; }
-    return value;
+static int result(int ମୂଲ୍ୟ) {
+    if (ମୂଲ୍ୟ < 0) { 오류번호 = -ମୂଲ୍ୟ; return -1; }
+    return ମୂଲ୍ୟ;
 }
-static int path_set(const char *path) {
-    if (!path) return result(-14);
-    size_t length = 0;
-    while (length < 64 && path[length]) length++;
-    if (result(jfs_path_start((int32_t)length)) < 0) return -1;
-    for (size_t i = 0; i < length; i++)
-        if (result(jfs_path_byte(i, (unsigned char)path[i])) < 0) return -1;
+static int path_set(const char *ପଥ) {
+    if (!ପଥ) return result(-14);
+    size_t ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ = 0;
+    while (ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ < 64 && ପଥ[ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ]) ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ++;
+    if (result(jfs_path_start((int32_t)ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ)) < 0) return -1;
+    for (size_t ପାଦାଙ୍କ_ମୂଲ୍ୟ = 0; ପାଦାଙ୍କ_ମୂଲ୍ୟ < ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ; ପାଦାଙ୍କ_ମୂଲ୍ୟ++)
+        if (result(jfs_path_byte(ପାଦାଙ୍କ_ମୂଲ୍ୟ, (unsigned char)ପଥ[ପାଦାଙ୍କ_ମୂଲ୍ୟ])) < 0) return -1;
     return 0;
 }
-int pk_open(const char *path, int flags, ...) {
+int ଖୋଲିବା_ଫାଇଲ୍(const char *ପଥ, int ଖୋଲିବା_ସେଟିଂସ୍, ...) {
     // 현재 파일에는 ଅନୁମତି_ସମୂହ 메타데이터가 없다. 가변 mode 인수는 저장하지 않는다.
-    if (path_set(path) < 0) return -1;
-    return result(jfs_open(flags));
+    if (path_set(ପଥ) < 0) return -1;
+    return result(jfs_open(ଖୋଲିବା_ସେଟିଂସ୍));
 }
-입출력결과형 pk_read(int fd, void *buffer, size_t count) {
+입출력결과형 파일자료읽기(int fd, void *ଡାଟା, size_t count) {
     if (count > INTPTR_MAX) return result(-22);
-    if (!buffer && count) return result(-14);
+    if (!ଡାଟା && count) return result(-14);
     if (!count) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
-    unsigned char *p = buffer;
+    unsigned char *ଡାଟା_ସ୍ଥିତି = ଡାଟା;
     size_t done = 0;
     while (done < count) {
-        int value = jfs_read(fd);
-        if (value < 0) return done ? (입출력결과형)done : result(value);
-        if (value == 256) break;
-        p[done++] = value;
+        int ମୂଲ୍ୟ = jfs_read(fd);
+        if (ମୂଲ୍ୟ < 0) return done ? (입출력결과형)done : result(ମୂଲ୍ୟ);
+        if (ମୂଲ୍ୟ == 256) break;
+        ଡାଟା_ସ୍ଥିତି[done++] = ମୂଲ୍ୟ;
     }
     return done;
 }
-입출력결과형 pk_write(int fd, const void *buffer, size_t count) {
+입출력결과형 ଲିଖନ_ଫାଇଲ୍_ଡାଟା(int fd, const void *ଡାଟା, size_t count) {
     if (count > INTPTR_MAX) return result(-22);
-    if (!buffer && count) return result(-14);
+    if (!ଡାଟା && count) return result(-14);
     if (!count) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
-    const unsigned char *p = buffer;
+    const unsigned char *ଡାଟା_ସ୍ଥିତି = ଡାଟା;
     size_t done = 0;
     while (done < count) {
-        int value = jfs_write(fd, p[done]);
-        if (value < 0) return done ? (입출력결과형)done : result(value);
+        int ମୂଲ୍ୟ = jfs_write(fd, ଡାଟା_ସ୍ଥିତି[done]);
+        if (ମୂଲ୍ୟ < 0) return done ? (입출력결과형)done : result(ମୂଲ୍ୟ);
         done++;
     }
     return done;
 }
-int pk_close(int fd) { return result(jfs_close(fd)); }
-ଫାଇଲ୍_ଅଫ୍_ସେଟ୍_ଟାଇପ୍_କରିବା pk_lseek(int fd, ଫାଇଲ୍_ଅଫ୍_ସେଟ୍_ଟାଇପ୍_କରିବା offset, int origin) {
-    if (offset < -16384 || offset > 16384) return result(-22);
-    return result(jfs_seek(fd, (int32_t)offset, origin));
+int ବନ୍ଦ_ଫାଇଲ୍(int fd) { return result(jfs_close(fd)); }
+ଫାଇଲ୍_ଅଫ୍_ସେଟ୍_ଟାଇପ୍_କରିବା ସୀକ୍_ଫାଇଲ୍(int fd, ଫାଇଲ୍_ଅଫ୍_ସେଟ୍_ଟାଇପ୍_କରିବା ଅଫ୍_ସେଟ୍_ମୂଲ୍ୟ, int origin) {
+    if (ଅଫ୍_ସେଟ୍_ମୂଲ୍ୟ < -16384 || ଅଫ୍_ସେଟ୍_ମୂଲ୍ୟ > 16384) return result(-22);
+    return result(jfs_seek(fd, (int32_t)ଅଫ୍_ସେଟ୍_ମୂଲ୍ୟ, origin));
 }
-int pk_unlink(const char *path) { return path_set(path) < 0 ? -1 : result(jfs_unlink()); }
-int pk_ftruncate(int fd, ଫାଇଲ୍_ଅଫ୍_ସେଟ୍_ଟାଇପ୍_କରିବା size) {
-    if (size < 0 || size > 16384) return result(-22);
-    return result(jfs_truncate(fd, (int32_t)size));
+int ଅପସାରଣ_କରିବା_ଫାଇଲ୍_ଏଣ୍ଟ୍ରି_ନାମ(const char *ପଥ) { return path_set(ପଥ) < 0 ? -1 : result(jfs_unlink()); }
+int ସେଟ୍_ଫାଇଲ୍_ଦୈର୍ଘ୍ୟ(int fd, ଫାଇଲ୍_ଅଫ୍_ସେଟ୍_ଟାଇପ୍_କରିବା ଆକାର) {
+    if (ଆକାର < 0 || ଆକାର > 16384) return result(-22);
+    return result(jfs_truncate(fd, (int32_t)ଆକାର));
 }
-int pk_fsync(int fd) {
+int 파일저장확정(int fd) {
     if (result(jfs_size(fd)) < 0) return -1;
-    return result(-38); // ENOSYS: RAM 내용이 디스크에 저장되었다고 거짓 응답하지 않는다.
+    return result(-38); // ENOSYS: RAM 내용이 디스크에 저장되었다고 ମିଥ୍ଯା 응답하지 않는다.
 }
-int pk_size(int fd) { return result(jfs_size(fd)); }
+int ଫାଇଲ୍_ଅକାର(int fd) { return result(jfs_size(fd)); }
 
 /* ଫାଇଲ 함수도 독립된 한국어 Excel_ଟେବଲ୍_ମୂଲ୍ୟ 심볼로 제공한다. */
-int ଖୋଲିବା_ଫାଇଲ୍(const char *ପଥ,int ପଦ୍ଧତି_ମୋଡ୍,...) { return pk_open(ପଥ,ପଦ୍ଧତି_ମୋଡ୍); }
-입출력결과형 파일자료읽기(int ଫାଇଲ,void *ଡାଟା,size_t 개수) { return pk_read(ଫାଇଲ,ଡାଟା,개수); }
-입출력결과형 ଲିଖନ_ଫାଇଲ୍_ଡାଟା(int ଫାଇଲ,const void *ଡାଟା,size_t 개수) { return pk_write(ଫାଇଲ,ଡାଟା,개수); }
-int ବନ୍ଦ_ଫାଇଲ୍(int ଫାଇଲ) { return pk_close(ଫାଇଲ); }
-ଫାଇଲ୍_ଅଫ୍_ସେଟ୍_ଟାଇପ୍_କରିବା ସୀକ୍_ଫାଇଲ୍(int ଫାଇଲ,ଫାଇଲ୍_ଅଫ୍_ସେଟ୍_ଟାଇପ୍_କରିବା 거리,int ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍) { return pk_lseek(ଫାଇଲ,거리,ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍); }
-int ଅପସାରଣ_କରିବା_ଫାଇଲ୍_ଏଣ୍ଟ୍ରି_ନାମ(const char *ପଥ) { return pk_unlink(ପଥ); }
-int ସେଟ୍_ଫାଇଲ୍_ଦୈର୍ଘ୍ୟ(int ଫାଇଲ,ଫାଇଲ୍_ଅଫ୍_ସେଟ୍_ଟାଇପ୍_କରିବା ଆକାର) { return pk_ftruncate(ଫାଇଲ,ଆକାର); }
-int 파일저장확정(int ଫାଇଲ) { return pk_fsync(ଫାଇଲ); }
-int ଫାଇଲ୍_ଅକାର(int ଫାଇଲ) { return pk_size(ଫାଇଲ); }
+int pk_open(const char *ପଥ,int ପଦ୍ଧତି_ମୋଡ୍,...) { return ଖୋଲିବା_ଫାଇଲ୍(ପଥ,ପଦ୍ଧତି_ମୋଡ୍); }
+입출력결과형 pk_read(int ଫାଇଲ,void *ଡାଟା,size_t 개수) { return 파일자료읽기(ଫାଇଲ,ଡାଟା,개수); }
+입출력결과형 pk_write(int ଫାଇଲ,const void *ଡାଟା,size_t 개수) { return ଲିଖନ_ଫାଇଲ୍_ଡାଟା(ଫାଇଲ,ଡାଟା,개수); }
+int pk_close(int ଫାଇଲ) { return ବନ୍ଦ_ଫାଇଲ୍(ଫାଇଲ); }
+ଫାଇଲ୍_ଅଫ୍_ସେଟ୍_ଟାଇପ୍_କରିବା pk_lseek(int ଫାଇଲ,ଫାଇଲ୍_ଅଫ୍_ସେଟ୍_ଟାଇପ୍_କରିବା ବାଟ,int ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍) { return ସୀକ୍_ଫାଇଲ୍(ଫାଇଲ,ବାଟ,ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍); }
+int pk_unlink(const char *ପଥ) { return ଅପସାରଣ_କରିବା_ଫାଇଲ୍_ଏଣ୍ଟ୍ରି_ନାମ(ପଥ); }
+int pk_ftruncate(int ଫାଇଲ,ଫାଇଲ୍_ଅଫ୍_ସେଟ୍_ଟାଇପ୍_କରିବା ଆକାର) { return ସେଟ୍_ଫାଇଲ୍_ଦୈର୍ଘ୍ୟ(ଫାଇଲ,ଆକାର); }
+int pk_fsync(int ଫାଇଲ) { return 파일저장확정(ଫାଇଲ); }
+int pk_size(int ଫାଇଲ) { return ଫାଇଲ୍_ଅକାର(ଫାଇଲ); }

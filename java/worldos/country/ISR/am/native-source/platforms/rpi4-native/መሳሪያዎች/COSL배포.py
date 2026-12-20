@@ -23,16 +23,16 @@ def ሃሽ_ፋይል(መተላለፊያ):
 def 점검():
     for ስም in ('vendor/wolfssh', 'vendor/wolfssl', 'የሩቅ_እሴት/user_settings.h'):
         if (አሳይ_ስር / ስም).exists():
-            raise SystemExit('COSL 배포 ማስቆሚያ: 이전 GPL የሩቅ_እሴት 구현이 ምንጭ_ዛፍ 트리에 남아 있습니다: ' + ስም)
+            raise SystemExit('COSL ስርጭት ማስቆሚያ: 이전 GPL የሩቅ_እሴት 구현이 ምንጭ_ዛፍ 트리에 남아 있습니다: ' + ስም)
     ባለሽቦ_እሴት = (አሳይ_ስር / 'መረብ_ክምር/ባለሽቦ_መረብ.c').read_text()
     if 'BSD-2-Clause AND BSD-4-Clause' not in ባለሽቦ_እሴት or 'SPDX-License-Identifier: GPL' in ባለሽቦ_እሴት:
-        raise SystemExit('COSL 배포 ማስቆሚያ: BSD GENET 구현·고지 አረጋግጥ 필요')
+        raise SystemExit('COSL ስርጭት ማስቆሚያ: BSD GENET 구현·고지 አረጋግጥ 필요')
     for ስም in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
         if not (ማከማቻ_ስር / ስም).is_file():
-            raise SystemExit('COSL 배포 고지 없음: ' + ስም)
+            raise SystemExit('COSL ስርጭት 고지 없음: ' + ስም)
     ምልክት_እሴት = subprocess.check_output(['aarch64-linux-gnu-nm', str(አሳይ_ስር / 'build/kernel.elf')]).decode()
     if re.search(r'\b(?:wolfSSH_|wolfSSL_|wc_[A-Z])\w*', ምልክት_እሴት):
-        raise SystemExit('COSL 배포 ማስቆሚያ: 커널에 이전 GPL የይለፍ_ቃል_እሴት/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
+        raise SystemExit('COSL ስርጭት ማስቆሚያ: 커널에 이전 GPL የይለፍ_ቃል_እሴት/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
     for ስም in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
         if not re.search(r'\b' + ስም + r'$', ምልክት_እሴት, re.M):
             raise SystemExit('COSL 대체 구현 누락: ' + ስም)
@@ -53,8 +53,8 @@ def 점검():
 
 def 묶기():
     ዘገባ_እሴት = 점검()
-    배포 = አሳይ_ስር / 'dist'
-    배포.mkdir(exist_ok=True)
+    ስርጭት = አሳይ_ስር / 'dist'
+    ስርጭት.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='cosl-', dir=str(አሳይ_ስር / 'build')) as 임시:
         ቡድን_እሴት = Path(임시) / 'jkoros-native-relink'
         ቡድን_እሴት.mkdir()
@@ -129,13 +129,13 @@ This is a relink kit for one device image. Objects contain the same embedded dev
 key as that image. Keep personal development images and build/remote credentials
 out of public source uploads; provision appropriate images for recipients.
 ''')
-        ዓላማ = 배포 / 'jkoros-native-relink.tar.gz'
+        ዓላማ = ስርጭት / 'jkoros-native-relink.tar.gz'
         임시압축 = Path(임시) / ዓላማ.name
         with tarfile.open(str(임시압축), 'w:gz') as ከዝን_እሴት:
             ከዝን_እሴት.add(str(ቡድን_እሴት), arcname=ቡድን_እሴት.name)
         임시압축.replace(ዓላማ)
     ዘገባ_እሴት['relink_archive_sha256'] = ሃሽ_ፋይል(ዓላማ)
-    (배포 / 'cosl-distribution.json').write_text(json.dumps(ዘገባ_እሴት, ensure_ascii=False, indent=2) + '\n')
+    (ስርጭት / 'cosl-distribution.json').write_text(json.dumps(ዘገባ_እሴት, ensure_ascii=False, indent=2) + '\n')
     return ዓላማ
 
 

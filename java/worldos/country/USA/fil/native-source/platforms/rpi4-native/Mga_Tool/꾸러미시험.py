@@ -69,7 +69,7 @@ def run():
     실물기록 = json.loads((Storage_path/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for pangalan, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import plus\n', '검증꾸러미/계산.py': 'def plus(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'VALUE=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         data = 시험휠(pangalan, 파일들)
@@ -120,7 +120,7 @@ def run():
         Mag_execute_utos('python -m pip list', 'micropython-bisect 3.3.3')
         Mag_execute_utos('pip install micropython-bisect==3.3.3 --port '+str(numero_ng_port), '이미 설치됨:')
         Mag_execute_utos('pip install jkoros-fixture==1.0 --port '+str(numero_ng_port), 'i_install_VALUE 완료: jkoros-fixture')
-        Mag_execute_utos('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        Mag_execute_utos('python -c \'from 검증꾸러미 import plus; print(plus(20,22))\'', '\n42\n')
         Mag_execute_utos('pip install jkoros-syntax==1.0 --port '+str(numero_ng_port), 'bundle error:', 1)
         Mag_execute_utos('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 error 보존")\'', '구문 error 보존')
         upload_Mga_File('공간시험.py', (Project_root/'시험/PYTHON/꾸러미공간시험.py').read_bytes())

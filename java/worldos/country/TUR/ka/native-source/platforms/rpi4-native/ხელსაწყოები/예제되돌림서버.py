@@ -14,13 +14,13 @@ class 되돌림서버:
             def handle(자신):
                 자신.request.settimeout(5);მონაცემები=bytearray()
                 while b'\n' not in მონაცემები and len(მონაცემები)<=512:
-                    조각=자신.request.recv(512)
-                    if not 조각:return
-                    მონაცემები.extend(조각)
+                    ფარჩა=자신.request.recv(512)
+                    if not ფარჩა:return
+                    მონაცემები.extend(ფარჩა)
                 수신됨.append(('tcp',bytes(მონაცემები)));자신.request.sendall(მონაცემები)
         class 전문요청처리(socketserver.BaseRequestHandler):
             def handle(자신):
-                მონაცემები,소켓=자신.request;수신됨.append(('udp',მონაცემები));소켓.sendto(მონაცემები,자신.client_address)
+                მონაცემები,სოკეტი=자신.request;수신됨.append(('udp',მონაცემები));სოკეტი.sendto(მონაცემები,자신.client_address)
         자신.კავშირი_მართვა=socketserver.ThreadingTCPServer(('127.0.0.1',გადაცემის_მართვის_პროტოკოლი_პორტი),연결요청처리)
         try:자신.전문제어=socketserver.ThreadingUDPServer(('127.0.0.1',전문접속번호),전문요청처리)
         except Exception:자신.კავშირი_მართვა.server_close();raise

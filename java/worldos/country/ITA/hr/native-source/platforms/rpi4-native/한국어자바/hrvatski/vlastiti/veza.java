@@ -11,7 +11,7 @@ public final class veza {
         } catch (java.io.IOException GREŠKA) { throw CONVERT_iznimka.U_I(GREŠKA); }
         catch (RuntimeException GREŠKA) { throw CONVERT_iznimka.Izvrši_naredba(GREŠKA); }
     }
-    public ulazni_tok 입력() throws U_I_iznimka {
+    public ulazni_tok Unos() throws U_I_iznimka {
         try { return new ulazni_tok(표준연결.getInputStream());
         } catch (java.io.IOException GREŠKA) { throw CONVERT_iznimka.U_I(GREŠKA); }
         catch (RuntimeException GREŠKA) { throw CONVERT_iznimka.Izvrši_naredba(GREŠKA); }
@@ -21,15 +21,15 @@ public final class veza {
         } catch (java.io.IOException GREŠKA) { throw CONVERT_iznimka.U_I(GREŠKA); }
         catch (RuntimeException GREŠKA) { throw CONVERT_iznimka.Izvrši_naredba(GREŠKA); }
     }
-    public void TIMEOUT(int 밀리초) throws U_I_iznimka {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void TIMEOUT(int milisekunda) throws U_I_iznimka {
+        try { 표준연결.setSoTimeout(milisekunda);
         } catch (java.io.IOException GREŠKA) { throw CONVERT_iznimka.U_I(GREŠKA); }
         catch (RuntimeException GREŠKA) { throw CONVERT_iznimka.Izvrši_naredba(GREŠKA); }
     }
     public int broj_priključka() { return 표준연결.getPort(); }
     public int lokalno_broj_priključka() { return 표준연결.getLocalPort(); }
     public boolean 닫힘() { return 표준연결.isClosed(); }
-    public boolean 연결됨() { return 표준연결.isConnected(); }
+    public boolean Povezano() { return 표준연결.isConnected(); }
     public void Zatvori() throws U_I_iznimka {
         try { 표준연결.close();
         } catch (java.io.IOException GREŠKA) { throw CONVERT_iznimka.U_I(GREŠKA); }

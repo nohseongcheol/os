@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""faktisk_data ring 3 ELF/vert UDP 왕복/beskytte_VERDI feil/TID_VERDI 제한/잘못된 ELF를 검증한다."""
+"""faktisk_data ring 3 ELF/vert UDP 왕복/beskytte_VERDI feil/TID_VERDI Grense/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -47,8 +47,8 @@ class VM:
             self.Lukk()
             raise
 
-    def ventende_tilstand(self, 문구, Kjør_2=0, 제한=15):
-        끝 = time.monotonic() + 제한
+    def ventende_tilstand(self, 문구, Kjør_2=0, Grense=15):
+        끝 = time.monotonic() + Grense
         while time.monotonic() < 끝:
             if 문구.encode() in self.LOG_POST[Kjør_2:]:
                 return self.LOG_POST[Kjør_2:].decode('utf-8', 'replace')
@@ -220,7 +220,7 @@ def Utfør_kommando():
                     maskin.Kommando('run ' + Navn, ['Exit: ' + str(status_VERDI)])
                     maskin.Kommando('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 KR['protection'] = maskin.LOG_POST.decode()
-                print('PASS: bruker Minne_data/maskinvare_port 격리, 잘못된 peker/ELF, CPU unntak, 무한 sprint_VERDI 제한', flush=True)
+                print('PASS: bruker Minne_data/maskinvare_port 격리, 잘못된 peker/ELF, CPU unntak, 무한 sprint_VERDI Grense', flush=True)
             finally:
                 (Posisjon / 'build/Beskyttelse_test-last.log').write_bytes(maskin.LOG_POST)
                 maskin.Lukk()

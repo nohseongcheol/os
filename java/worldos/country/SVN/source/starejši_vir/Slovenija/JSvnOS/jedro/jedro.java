@@ -3,7 +3,7 @@ package Slovenija.JSvnOS.jedro;
 
 import Slovenija.JSvnOS.pomnilnik_območje.pomnilnik_Upravitelj;
 import Slovenija.JSvnOS.pomnilnik_območje.stran_Upravitelj;
-import Slovenija.JSvnOS.입력.입력관리자;
+import Slovenija.JSvnOS.Vnos.입력관리자;
 import Slovenija.JSvnOS.작업.Proces_VALUE;
 import Slovenija.JSvnOS.작업.Načrtovalec;
 import Slovenija.JSvnOS.체계호출.체계호출;

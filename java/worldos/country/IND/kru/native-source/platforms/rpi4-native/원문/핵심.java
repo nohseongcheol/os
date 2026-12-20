@@ -61,9 +61,9 @@ public final class 핵심 {
         확인(작업합[1] == 155 && 작업합[2] == 265, 23);
         단말.쓰기("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int 세로, int 너비, int 높이, int 색) {
+    static void 사각형(int 가로, int 세로, int चकड़, int 높이, int 색) {
         for (int 세로좌표 = 세로; 세로좌표 < 세로 + 높이; 세로좌표++)
-            for (int 가로좌표 = 가로; 가로좌표 < 가로 + 너비; 가로좌표++) 보드.화면점(가로좌표, 세로좌표, 색);
+            for (int 가로좌표 = 가로; 가로좌표 < 가로 + चकड़; 가로좌표++) 보드.화면점(가로좌표, 세로좌표, 색);
     }
     static void 화면() {
         if (보드.화면준비() == 0) { 단말.쓰기("FRAMEBUFFER unavailable\n"); return; }
@@ -77,8 +77,8 @@ public final class 핵심 {
         단말.수(보드.화면높이()); 단말.쓰기(" RGB32 (drawing only)\n");
     }
     static void 씨시험() {
-        int 결과 = 보드.씨플러스시험();
-        확인(결과 == 0, 100 + 결과);
+        int ख़ंजपा = 보드.씨플러스시험();
+        확인(ख़ंजपा == 0, 100 + ख़ंजपा);
         단말.쓰기("C++ POSIX-KOR PASS direct Java RAM file API\n");
     }
     static void 사용자시험() {
@@ -91,17 +91,17 @@ public final class 핵심 {
         int[] 예상 = new int[]{-1001, -1001, -1002, -1001, -1003, -1004, -1001, -1002};
         for (int 번호 = 0; 번호 < 예상.length; 번호++) {
             단말.쓰기("USER CHECK "); 단말.수(번호); 단말.문자(10);
-            int 결과 = 보드.사용자실행(번호 + 1);
-            if (결과 != 예상[번호]) { 단말.쓰기("USER RESULT "); 단말.수(결과); 단말.문자(10); }
-            확인(결과 == 예상[번호], 210 + 번호);
+            int ख़ंजपा = 보드.사용자실행(번호 + 1);
+            if (ख़ंजपा != 예상[번호]) { 단말.쓰기("USER RESULT "); 단말.수(ख़ंजपा); 단말.문자(10); }
+            확인(ख़ंजपा == 예상[번호], 210 + 번호);
         }
         확인(보드.사용자실행(0) == 0, 220);
         단말.쓰기("USER PROTECTION PASS kernel/text/MMIO/stack/NX/privilege/timer; kernel recovered\n");
     }
     static void 통신시험() {
-        int 결과 = 보드.사용자실행(9);
-        if (결과 != 0) { 단말.쓰기("UDP RESULT "); 단말.수(결과); 단말.문자(10); }
-        확인(결과 == 0, 230);
+        int ख़ंजपा = 보드.사용자실행(9);
+        if (ख़ंजपा != 0) { 단말.쓰기("UDP RESULT "); 단말.수(ख़ंजपा); 단말.문자(10); }
+        확인(ख़ंजपा == 0, 230);
     }
     static void 정보() {
         단말.쓰기("Own Java AOT kernel / AArch64 EL1 / Raspberry Pi 4\n");

@@ -84,7 +84,7 @@ def daw():
             Tekst = Wëreef('./인사.jar 세상')
             assert 'JAR def_ndigel: 세상' in Tekst and 'exit 0' in Tekst, Tekst
             wéral_tënk['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct mbir { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct mbir xëyma = {합(10), 1.25}; if (xëyma.수 != 55 || xëyma.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = sos_bara_denc("cc.txt", jàng_bind | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; biir_bara_denc_mbir(문서, 인사, sizeof(인사)-1); Tej_bara_denc(문서); biir_bara_denc_mbir(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct mbir { int lim; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct mbir xëyma = {합(10), 1.25}; if (xëyma.lim != 55 || xëyma.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = sos_bara_denc("cc.txt", jàng_bind | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; biir_bara_denc_mbir(문서, 인사, sizeof(인사)-1); Tej_bara_denc(문서); biir_bara_denc_mbir(1, 인사, sizeof(인사)-1); return 0; }\n'
             bara_denc_toxal_jokkalóo.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             Tekst = Wëreef('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in Tekst and 'exit 0' in Tekst, Tekst
             Tekst = Wëreef('run 한글.elf'); assert 'CC NATIVE PASS' in Tekst and 'exit 0' in Tekst, Tekst
@@ -104,7 +104,7 @@ def daw():
             assert 'LINUX ELF FILE IO' in Wëreef('cat linux.txt')
             bara_denc_toxal_jokkalóo.delete('리눅스인사');bara_denc_toxal_jokkalóo.delete('linux.txt')
             bara_denc_toxal_jokkalóo.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in Wëreef('./거짓.elf');bara_denc_toxal_jokkalóo.delete('거짓.elf')
+            assert '실행할 lim 없습니다:' in Wëreef('./거짓.elf');bara_denc_toxal_jokkalóo.delete('거짓.elf')
             wéral_tënk['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as 되돌림서버항목:
                 통신원문 = 결과자료/'바깥통신.java'
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             Tekst=수신하기();assert 'INBOUND TCP UDP PASS' in Tekst and 'exit 0' in Tekst,Tekst
             wéral_tënk['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             bara_denc_toxal_jokkalóo.delete('서버시험.class')
-            ndigal_SEQUENCE = 'public class 빛 { public static void main(String[] 인수) throws Exception { int 합 = 0; int 수 = 1; while (수 <= 10) { 합 = 합 + 수; 수 = 수 + 1; } 한국어.자체.출력.수쓰기(합); 한국어.자체.bara_denc.biir("aot.txt", "한글 AOT bara_denc 😀"); 한국어.자체.출력.biir_buum(한국어.자체.bara_denc.읽기("aot.txt")); } }'
+            ndigal_SEQUENCE = 'public class 빛 { public static void main(String[] 인수) throws Exception { int 합 = 0; int lim = 1; while (lim <= 10) { 합 = 합 + lim; lim = lim + 1; } 한국어.자체.출력.수쓰기(합); 한국어.자체.bara_denc.biir("aot.txt", "한글 AOT bara_denc 😀"); 한국어.자체.출력.biir_buum(한국어.자체.bara_denc.읽기("aot.txt")); } }'
             bara_denc_toxal_jokkalóo.storbinary('STOR 빛.java', io.BytesIO(ndigal_SEQUENCE.encode()))
             Tekst = Wëreef('javac 빛.java'); assert 'exit 0' in Tekst and 'Compiled:' in Tekst, Tekst
             Tekst = Wëreef('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in Tekst and 'exit 0' in Tekst, Tekst

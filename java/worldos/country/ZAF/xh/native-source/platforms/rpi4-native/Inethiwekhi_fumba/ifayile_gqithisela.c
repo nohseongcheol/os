@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == phendula_isayizi) { phendula_isayizi = 응답전송량 = 0; if (끝내기) qhawula_uqhagamshelwano(); }
 }
+
+extern __typeof__(ifayile_gqithisela_isilawuli) ftp_control __attribute__((alias("ifayile_gqithisela_isilawuli")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

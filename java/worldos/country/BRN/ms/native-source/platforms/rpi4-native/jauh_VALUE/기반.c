@@ -11,22 +11,22 @@ void *peruntuk_jauh(size_t kepanjangan_VALUE) {
     if (!kepanjangan_VALUE || kepanjangan_VALUE>sizeof(Memori_Arena)-64) return 0;
     kepanjangan_VALUE=(kepanjangan_VALUE+15)&~(size_t)15;
     if(!첫조각){첫조각=(void*)Memori_Arena;첫조각->kepanjangan_VALUE=sizeof(Memori_Arena)-32;}
-    for(Memori_blok *조각=첫조각;조각;조각=조각->Seterusnya_item)if(!조각->사용&&조각->kepanjangan_VALUE>=kepanjangan_VALUE){
-        if(조각->kepanjangan_VALUE>=kepanjangan_VALUE+64){Memori_blok *새조각=(void*)((char*)조각+32+kepanjangan_VALUE);
-            새조각->kepanjangan_VALUE=조각->kepanjangan_VALUE-kepanjangan_VALUE-32;새조각->Seterusnya_item=조각->Seterusnya_item;새조각->사용=0;조각->Seterusnya_item=새조각;조각->kepanjangan_VALUE=kepanjangan_VALUE;}
-        조각->사용=1;return(char*)조각+32;
+    for(Memori_blok *serpih=첫조각;serpih;serpih=serpih->Seterusnya_item)if(!serpih->사용&&serpih->kepanjangan_VALUE>=kepanjangan_VALUE){
+        if(serpih->kepanjangan_VALUE>=kepanjangan_VALUE+64){Memori_blok *새조각=(void*)((char*)serpih+32+kepanjangan_VALUE);
+            새조각->kepanjangan_VALUE=serpih->kepanjangan_VALUE-kepanjangan_VALUE-32;새조각->Seterusnya_item=serpih->Seterusnya_item;새조각->사용=0;serpih->Seterusnya_item=새조각;serpih->kepanjangan_VALUE=kepanjangan_VALUE;}
+        serpih->사용=1;return(char*)serpih+32;
     }return 0;
 }
 void keluaran_jauh(void *e_mel) {
-    if(!e_mel)return;Memori_blok *조각=(void*)((char*)e_mel-32);
-    volatile unsigned char *지움=e_mel;for(size_t 순번=0;순번<조각->kepanjangan_VALUE;순번++)지움[순번]=0;
-    조각->사용=0;
-    for(조각=첫조각;조각&&조각->Seterusnya_item;){if(!조각->사용&&!조각->Seterusnya_item->사용){조각->kepanjangan_VALUE+=32+조각->Seterusnya_item->kepanjangan_VALUE;조각->Seterusnya_item=조각->Seterusnya_item->Seterusnya_item;}else 조각=조각->Seterusnya_item;}
+    if(!e_mel)return;Memori_blok *serpih=(void*)((char*)e_mel-32);
+    volatile unsigned char *지움=e_mel;for(size_t 순번=0;순번<serpih->kepanjangan_VALUE;순번++)지움[순번]=0;
+    serpih->사용=0;
+    for(serpih=첫조각;serpih&&serpih->Seterusnya_item;){if(!serpih->사용&&!serpih->Seterusnya_item->사용){serpih->kepanjangan_VALUE+=32+serpih->Seterusnya_item->kepanjangan_VALUE;serpih->Seterusnya_item=serpih->Seterusnya_item->Seterusnya_item;}else serpih=serpih->Seterusnya_item;}
 }
 void *원격재할당(void *e_mel,size_t kepanjangan_VALUE){
     if(!e_mel)return peruntuk_jauh(kepanjangan_VALUE);if(!kepanjangan_VALUE){keluaran_jauh(e_mel);return 0;}
-    Memori_blok *조각=(void*)((char*)e_mel-32);void *새주소=peruntuk_jauh(kepanjangan_VALUE);
-    if(새주소){memcpy(새주소,e_mel,kepanjangan_VALUE<조각->kepanjangan_VALUE?kepanjangan_VALUE:조각->kepanjangan_VALUE);keluaran_jauh(e_mel);}return 새주소;
+    Memori_blok *serpih=(void*)((char*)e_mel-32);void *새주소=peruntuk_jauh(kepanjangan_VALUE);
+    if(새주소){memcpy(새주소,e_mel,kepanjangan_VALUE<serpih->kepanjangan_VALUE?kepanjangan_VALUE:serpih->kepanjangan_VALUE);keluaran_jauh(e_mel);}return 새주소;
 }
 int strcmp(const char *가,const char *나){while(*가&&*가==*나){가++;나++;}return(unsigned char)*가-(unsigned char)*나;}
 char *strchr(const char *Word_SMS,int aksara_VALUE){for(;;Word_SMS++){if(*Word_SMS==(char)aksara_VALUE)return(char*)Word_SMS;if(!*Word_SMS)return 0;}}

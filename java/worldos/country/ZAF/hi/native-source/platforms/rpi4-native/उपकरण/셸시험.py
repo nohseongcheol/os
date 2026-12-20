@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""निज 커널의 शेल, 프로세스 इनपुट_आउटपुट, Unicode GUI 터미널을 वास्तविक_डेटा raspi4b에서 시험."""
+"""निज 커널의 शेल, 프로세스 इनपुट_आउटपुट, Unicode GUI 터미널을 वास्तविक_डेटा raspi4b에서 परीक्षण."""
 import hashlib
 import json
 from pathlib import Path
@@ -25,8 +25,8 @@ def चलाएँ():
             while मार्कर not in आँकड़े:
                 if time.monotonic()>समाप्त_करें_ऑफ़सेट or प्रक्रिया.poll() is not None: raise AssertionError('UART timeout/exit: '+आँकड़े.decode('utf-8','replace'))
                 for 누름값,_ in तैयारी_मॉनीटर.select(.1):
-                    조각=누름값.fileobj.read(4096)
-                    if 조각: आँकड़े.extend(조각); बोला_गया_पाठ.extend(조각)
+                    खंडा=누름값.fileobj.read(4096)
+                    if खंडा: आँकड़े.extend(खंडा); बोला_गया_पाठ.extend(खंडा)
                 if b'PANIC:' in आँकड़े or b'FAIL ' in आँकड़े: raise AssertionError(आँकड़े)
             return आँकड़े.decode('utf-8','replace').replace('\r\n','\n')
         def भेजें(आँकड़े, मार्कर=b'jkoros-native> '):
@@ -72,11 +72,11 @@ def चलाएँ():
             शेल('echo recovered | wc -c','10\n')
             शेल("python -c 'import jkoros; print(jkoros.read("+'"/작업/ऐप_f5044b9b.txt"'+"))'",'456','exit 0')
             शेल('cd /; javac Hello.java','Compiled:','exit 0')
-            शेल('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in संचिका('/작업/자바.txt')
+            शेल('java Hello > /작업/जावा.txt'); assert '안녕하세요'.encode() in संचिका('/작업/जावा.txt')
             शेल('cd 작업; echo "echo script > 실행결과" > आदेश.sh; echo "false || echo recovered >> 실행결과" >> आदेश.sh; sh आदेश.sh')
             assert संचिका('실행결과')==b'script\nrecovered\n'
             शेल('rm 실행결과; echo "exit 7" > निर्गमन_ऐप.sh; sh निर्गमन_ऐप.sh; echo $?','7\n')
-            शेल('rm निर्गमन_ऐप.sh आदेश.sh ऐप_f5044b9b.txt 자바.txt अभिनन्दन_ae353e94.txt; cd /; rmdir 작업')
+            शेल('rm निर्गमन_ऐप.sh आदेश.sh ऐप_f5044b9b.txt जावा.txt अभिनन्दन_ae353e94.txt; cd /; rmdir 작업')
             प्रमाणीकरण_रिपोर्ट['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             शेल('echo history-proof','history-proof')
             परिणाम=भेजें(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert परिणाम.count('history-proof')>=2, परिणाम

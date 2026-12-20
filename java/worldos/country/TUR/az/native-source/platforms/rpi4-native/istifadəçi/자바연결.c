@@ -1,5 +1,5 @@
 #include "../명명/기계연결이름.h"
-// AOT 슬롯은 uintptr_t. Java 도구의 FAYL/출력/인수는 모두 EL0 SVC를 거친다.
+// AOT 슬롯은 uintptr_t. Java 도구의 FAYL/çıxış/인수는 모두 EL0 SVC를 거친다.
 #include "호출.h"
 #include "java-resources.h"
 #include "paket.h"
@@ -238,3 +238,28 @@ maşın_Söz alət_GUI_SMS(maşın_Söz identifikator_VALUE,maşın_Söz ARRAY_V
     for(maşın_Söz 순번=0;순번<element_COUNT;순번++){unsigned simvol_kodlaşdırma=원본주소[순번+1];if(simvol_kodlaşdırma>=0xd800&&simvol_kodlaşdırma<=0xdbff&&순번+1<element_COUNT){unsigned 낮은값=원본주소[++순번+1];if(낮은값<0xdc00||낮은값>0xdfff)return (uint32_t)-22;simvol_kodlaşdırma=0x10000+((simvol_kodlaşdırma-0xd800)<<10)+낮은값-0xdc00;}if(daxiletmə_COUNT==127)return (uint32_t)-22;verilənlər[daxiletmə_COUNT++]=simvol_kodlaşdırma;}
     return (uint32_t)사용자호출(21,identifikator_VALUE,(maşın_Söz)verilənlər,daxiletmə_COUNT,0,0,0);
 }
+
+extern __typeof__(alət_GUI) tool_gui __attribute__((alias("alət_GUI")));
+extern __typeof__(alət_GUI_SMS) tool_gui_text __attribute__((alias("alət_GUI_SMS")));
+extern __typeof__(alət_QOŞUN) tool_connect __attribute__((alias("alət_QOŞUN")));
+extern __typeof__(alət_UDP_açmaq) tool_udp_open __attribute__((alias("alət_UDP_açmaq")));
+extern __typeof__(alət_UDP_göndərmək) tool_udp_send __attribute__((alias("alət_UDP_göndərmək")));
+extern __typeof__(alət_UDP_göndərmək_ünvan) tool_udp_send_address __attribute__((alias("alət_UDP_göndərmək_ünvan")));
+extern __typeof__(alət_UDP_port) tool_udp_port __attribute__((alias("alət_UDP_port")));
+extern __typeof__(alət_arqument) tool_argument __attribute__((alias("alət_arqument")));
+extern __typeof__(alət_axın) tool_stream __attribute__((alias("alət_axın")));
+extern __typeof__(alət_açmaq) tool_open __attribute__((alias("alət_açmaq")));
+extern __typeof__(alət_bağlamaq) tool_close __attribute__((alias("alət_bağlamaq")));
+extern __typeof__(alət_qrafik_elementlər_gözlə) tool_graphics_wait __attribute__((alias("alət_qrafik_elementlər_gözlə")));
+extern __typeof__(alət_simvol) tool_character __attribute__((alias("alət_simvol")));
+extern __typeof__(alət_yazmaq) tool_write __attribute__((alias("alət_yazmaq")));
+extern __typeof__(alət_yazmaq_bayt) tool_write_byte __attribute__((alias("alət_yazmaq_bayt")));
+extern __typeof__(도구밀리초) tool_millis __attribute__((alias("도구밀리초")));
+extern __typeof__(도구바이트읽기) tool_read_byte __attribute__((alias("도구바이트읽기")));
+extern __typeof__(도구분류) tool_kind __attribute__((alias("도구분류")));
+extern __typeof__(도구사각형) tool_rectangle __attribute__((alias("도구사각형")));
+extern __typeof__(도구인수개수) tool_argc __attribute__((alias("도구인수개수")));
+extern __typeof__(도구읽기) tool_read __attribute__((alias("도구읽기")));
+extern __typeof__(도구전문받기) tool_udp_recv __attribute__((alias("도구전문받기")));
+extern __typeof__(도구출력) tool_print __attribute__((alias("도구출력")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

@@ -16,7 +16,7 @@ int 화면보임(int eigar_objekt){if(eigar_objekt<0||eigar_objekt>=4)return 0;f
 void 화면초기화(int eigar_objekt){memset(요소들[eigar_objekt],0,sizeof(요소들[eigar_objekt]));oppføring_COUNT[eigar_objekt]=첫항목[eigar_objekt]=Fokus_f7e69dab[eigar_objekt]=긴부호없는값[eigar_objekt]=0;}
 static void Posisjon(int eigar_objekt,miniprogram_status *너비값,int *x_koordinat,int *Y_koordinat){*x_koordinat=너비값->x_koordinat;*Y_koordinat=너비값->Y_koordinat;int data_plassere=너비값->forelder;for(int vare_COUNT=0;data_plassere&&vare_COUNT<32;vare_COUNT++){miniprogram_status *위쪽=element_VALUE(eigar_objekt,data_plassere);if(!위쪽)break;*x_koordinat+=위쪽->x_koordinat;*Y_koordinat+=위쪽->Y_koordinat+(위쪽->kategori_VALUE==1?30:0);data_plassere=위쪽->forelder;}}
 static int 표시됨(int eigar_objekt,miniprogram_status *너비값){for(int vare_COUNT=0;vare_COUNT<32;vare_COUNT++){if(!너비값->보이는지)return 0;if(너비값->kategori_VALUE==1)return 1;너비값=element_VALUE(eigar_objekt,너비값->forelder);if(!너비값)return 0;}return 0;}
-static void Tekst(int x_koordinat,int Y_koordinat,miniprogram_status *너비값,int 최대값,unsigned 색상,unsigned 배경색){int betalt_plassere=0;for(unsigned 순번=0;순번<너비값->lengd_VALUE;순번++){unsigned teikn_koding=너비값->Tekst[순번],너비=teikn_koding>=256?16:8;if(betalt_plassere+(int)너비>최대값)break;Terminal_figur(x_koordinat+betalt_plassere,Y_koordinat,teikn_koding,색상,배경색);betalt_plassere+=너비;}}
+static void Tekst(int x_koordinat,int Y_koordinat,miniprogram_status *너비값,int 최대값,unsigned 색상,unsigned 배경색){int betalt_plassere=0;for(unsigned 순번=0;순번<너비값->lengd_VALUE;순번++){unsigned teikn_koding=너비값->Tekst[순번],breidd=teikn_koding>=256?16:8;if(betalt_plassere+(int)breidd>최대값)break;Terminal_figur(x_koordinat+betalt_plassere,Y_koordinat,teikn_koding,색상,배경색);betalt_plassere+=breidd;}}
 void 화면다시그림(int eigar_objekt){
     if(!화면보임(eigar_objekt))return;
     for(int 처리차례=1;처리차례<=5;처리차례++)for(int 순번=0;순번<32;순번++){
@@ -64,7 +64,7 @@ int 화면호출(int eigar_objekt,unsigned Handling,int identifikator_VALUE,int 
     if(!너비값)return -9;
     int 이전표시=표시됨(eigar_objekt,너비값);
     if(Handling==1){int 바탕너비=보드화면너비(),바탕높이=보드화면높이();if(첫째값<0||SECOND_VALUE<0||teiknkode<1||mål_data<1||첫째값>바탕너비||SECOND_VALUE>바탕높이||teiknkode>바탕너비-첫째값||mål_data>바탕높이-SECOND_VALUE)return -22;너비값->x_koordinat=첫째값;너비값->Y_koordinat=SECOND_VALUE;너비값->너비값=teiknkode;너비값->높이값=mål_data;너비값->manuell_Oppsett=1;}
-    else if(Handling==2){miniprogram_status *underordna_element=element_VALUE(eigar_objekt,첫째값);if(!underordna_element||underordna_element==너비값||underordna_element->kategori_VALUE==1)return -22;int data_plassere=identifikator_VALUE;for(int 깊이=0;data_plassere&&깊이<32;깊이++){if(data_plassere==첫째값)return -22;miniprogram_status *위쪽=element_VALUE(eigar_objekt,data_plassere);data_plassere=위쪽?위쪽->forelder:0;}underordna_element->forelder=identifikator_VALUE;if(!underordna_element->manuell_Oppsett){int 형제요소=0;for(int 순번=0;순번<32;순번++)if(&요소들[eigar_objekt][순번]!=underordna_element&&요소들[eigar_objekt][순번].forelder==identifikator_VALUE)형제요소++;underordna_element->Y_koordinat=16+형제요소*36;}}
+    else if(Handling==2){miniprogram_status *underordna_element=element_VALUE(eigar_objekt,첫째값);if(!underordna_element||underordna_element==너비값||underordna_element->kategori_VALUE==1)return -22;int data_plassere=identifikator_VALUE;for(int Djupn=0;data_plassere&&Djupn<32;Djupn++){if(data_plassere==첫째값)return -22;miniprogram_status *위쪽=element_VALUE(eigar_objekt,data_plassere);data_plassere=위쪽?위쪽->forelder:0;}underordna_element->forelder=identifikator_VALUE;if(!underordna_element->manuell_Oppsett){int 형제요소=0;for(int 순번=0;순번<32;순번++)if(&요소들[eigar_objekt][순번]!=underordna_element&&요소들[eigar_objekt][순번].forelder==identifikator_VALUE)형제요소++;underordna_element->Y_koordinat=16+형제요소*36;}}
     else if(Handling==3)너비값->보이는지=첫째값!=0;
     else if(Handling==4)너비값->보이는지=0;
     else if(Handling==7)너비값->Oppsett_policy=첫째값;
@@ -74,3 +74,11 @@ int 화면호출(int eigar_objekt,unsigned Handling,int identifikator_VALUE,int 
     if(이전표시||표시됨(eigar_objekt,너비값))Tavle_Terminal(3);return 0;
 }
 int 화면글(int eigar_objekt,int identifikator_VALUE,const uint32_t *data,unsigned vare_COUNT){miniprogram_status *너비값=element_VALUE(eigar_objekt,identifikator_VALUE);if(!너비값)return -9;if(vare_COUNT>127)return -22;for(unsigned 순번=0;순번<vare_COUNT;순번++){unsigned teikn_koding=data[순번];if(teikn_koding>0x10ffff||(teikn_koding>=0xd800&&teikn_koding<=0xdfff))return -22;}for(unsigned 순번=0;순번<vare_COUNT;순번++)너비값->Tekst[순번]=data[순번];너비값->lengd_VALUE=vare_COUNT;if(표시됨(eigar_objekt,너비값))Tavle_Terminal(3);return 0;}
+
+extern __typeof__(화면가리킴) gui_pointer __attribute__((alias("화면가리킴")));
+extern __typeof__(화면글) gui_text __attribute__((alias("화면글")));
+extern __typeof__(화면누름) gui_key __attribute__((alias("화면누름")));
+extern __typeof__(화면다시그림) gui_redraw __attribute__((alias("화면다시그림")));
+extern __typeof__(화면보임) gui_visible __attribute__((alias("화면보임")));
+extern __typeof__(화면초기화) gui_reset __attribute__((alias("화면초기화")));
+extern __typeof__(화면호출) gui_call __attribute__((alias("화면호출")));

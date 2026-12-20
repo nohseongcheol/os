@@ -59,7 +59,7 @@ int main(int 인수개수, char **argumen_Senarai) {
 | klip | pelaksanaan | 현재 제한 |
 |---|---|---|
 | Fail | open/creat/read/write/close/lseek/unlink/ftruncate/fstat/fsync | 루트의 단일 Nama, ASCII 63바이트, 8개 Fail, 파일당 16KiB |
-| 서술자 | dup/dup2, F_DUPFD/F_DUPFD_CLOEXEC/F_GETFD/F_SETFD/F_GETFL/F_SETFL | Proses_VALUE 하나, 최대 32개; kunci_VALUE·exec 미구현 |
+| 서술자 | dup/dup2, F_DUPFD/F_DUPFD_CLOEXEC/F_GETFD/F_SETFD/F_GETFL/F_SETFL | Proses_VALUE satu, 최대 32개; kunci_VALUE·exec 미구현 |
 | I_O Tetapan | O_RDONLY/O_WRONLY/O_RDWR/O_CREAT/O_EXCL/O_TRUNC/O_APPEND/O_NONBLOCK/O_CLOEXEC | 그 밖의 비트는 ENOTSUP; sebenar_data ruang_pengguna·그룹 capai_pemasukan keizinan_VALUE 검사는 없음 |
 | 표준 단말 | 0 Baca, 1·2 Tulis, bait_VALUE unit_VALUE 입력 | Terminal edit_VALUE·termios·시그널 없음, 한글 fon_VALUE/입력기 없음 |
 | UDP | socket/bind/sendto/recvfrom/getsockname, SO_RCVTIMEO | IPv4 UDP만, 묶인 peserta_VALUE 4개, 전문당 1,024바이트, 수신 tunggu_VALUE Tetapan 최대 2초 |
@@ -70,11 +70,11 @@ int main(int 인수개수, char **argumen_Senarai) {
 
 `dup`으로 복제한 서술자는 Fail 위치와 이어쓰기 설정을 공유한다. `FD_CLOEXEC`는 서술자마다 저장한다. `unlink`는 이름만 제거하며, 열린 파일의 내용은 마지막 참조가 닫힐 때까지 접근할 수 있다. 빈 위치를 건너뛰어 쓰거나 길이를 늘린 영역은 0으로 읽힌다. 파일서술자 부족으로 실패한 `open`은 파일을 생성하거나 비우지 않는다. C 호출 실패는 `-1`과 `errno`, 내부 kernel_VALUE 호출은 음수 RALAT 번호를 반환한다.
 
-`fstat`는 이 프로젝트 전용 48바이트 구조체에 종류·Saiz·링크 수·허가 bit_VALUE 등을 반환한다. POSIX의 전체 nilai_masa 속성은 아직 제공하지 않는다. 다른 운영체제의 `struct stat` 또는 Linux 바이너리 ABI와 호환되지 않는다. `O_CLOEXEC`는 기록할 수 있지만 현재 exec 기능은 없다. 성공하는 fungsi_VALUE 이름만으로 전체 POSIX 의미가 구현되었다고 간주하면 안 된다.
+`fstat`는 이 프로젝트 전용 48바이트 구조체에 jenis·Saiz·링크 수·허가 bit_VALUE 등을 반환한다. POSIX의 전체 nilai_masa 속성은 아직 제공하지 않는다. 다른 운영체제의 `struct stat` 또는 Linux 바이너리 ABI와 호환되지 않는다. `O_CLOEXEC`는 기록할 수 있지만 현재 exec 기능은 없다. 성공하는 fungsi_VALUE 이름만으로 전체 POSIX 의미가 구현되었다고 간주하면 안 된다.
 
 UDP는 QEMU RTL8139의 sebenar_data hos 왕복을 지원한다. 짧은 수신 버퍼에는 앞부분을 복사하고 나머지 전문을 버린다. 빈 전문도 송수신한다. `SO_RCVTIMEO` 또는 비차단 수신의 data 없음은 `EAGAIN`이다. TCP를 요청하면 `EPROTONOSUPPORT`를 반환한다. 루프백·브로드캐스트·멀티캐스트·연결형 소켓·listen/accept는 아직 없다. 기존 AOT Java UDP 손잡이는 이 POSIX 서술자와 별개이므로 서로 섞어 닫지 않는다.
 
-모든 ruang_pengguna 프로그램에는 기존 약 3초 laksanakan_perintah 상한이 적용된다. `errno`는 현재 단일 Proses_VALUE·단일 스레드 변수다. JDK 전체, Swing/AWT/JavaFX, TCP/DNS/HTTP/TLS, 스레드·GC·JIT·동적 연결은 아직 구현하지 않았다. 전체 Java SE laksanakan_perintah 환경을 만들려면 해당 kernel_VALUE 기반과 런타임 이식을 계속 진행하거나 별도 Linux 기반 laksanakan_perintah 방식을 결정해야 한다.
+모든 ruang_pengguna 프로그램에는 기존 약 3초 laksanakan_perintah 상한이 적용된다. `errno`는 현재 단일 Proses_VALUE·단일 스레드 변수다. JDK 전체, Swing/AWT/JavaFX, TCP/DNS/HTTP/TLS, 스레드·GC·JIT·동적 연결은 아직 구현하지 않았다. 전체 Java SE laksanakan_perintah 환경을 만들려면 해당 kernel_VALUE 기반과 런타임 이식을 Teruskan 진행하거나 별도 Linux 기반 laksanakan_perintah 방식을 결정해야 한다.
 
 ## stor_VALUE 형식과 sahkan
 
@@ -82,6 +82,6 @@ UDP는 QEMU RTL8139의 sebenar_data hos 왕복을 지원한다. 짧은 수신 �
 
 `fsync`와 `sync`는 이름이 남아 있는 모든 파일의 현재 상태를 저장한다. 반대편 보존본을 무효화한 BACK_VALUE Fail 표와 자료를 쓰고 ATA 캐시 비우기를 실행한다. 마지막에 세대 번호와 FNV-1a 검사합을 가진 완료 머리를 기록하고 다시 캐시를 비운다. permulaan_mesin 시 검사합과 표가 유효한 가장 terbaru_VALUE 세대를 선택한다. 검사합은 우발적인 손상을 Cari_pemasukan 위한 것이며 암호학적 무결성 검증은 아니다. sebenar_data peranti_VALUE 전원 차단 시험은 하지 않았다.
 
-복원된 Fail 목록은 permulaan_mesin 이미지의 nilai_lalai 예제/`JAVA_FILES` 목록을 대체한다. 새 예제를 이미지에 추가해도 기존 stor_VALUE 매체를 연결하면 저장된 목록이 우선한다. 동기화하지 않은 변경은 재부팅 후 사라진다.
+복원된 Fail 목록은 permulaan_mesin 이미지의 nilai_lalai contoh/`JAVA_FILES` 목록을 대체한다. 새 예제를 이미지에 추가해도 기존 stor_VALUE 매체를 연결하면 저장된 목록이 우선한다. 동기화하지 않은 변경은 재부팅 후 사라진다.
 
 `make test-posix`는 Melayu 식별자 tukar_VALUE, ELF/ISO의 sebenar_data C ABI 호출, 공유 Kedudukan, 삭제된 파일의 수명, Fail/서술자 고갈, penuding RALAT, 표준 입력, UDP, `fsync`, 재부팅, 손상된 최신 보존본의 회피, 다른 형식의 매체 비변경, 게스트 Java Fail 처리와 OpenJDK 교차 실행을 확인한다. 기록은 `os/build/kes_ujian_7b38e7e1.json`, `보존시험.json`, `자바파일시험.json`이다.

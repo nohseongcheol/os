@@ -24,8 +24,8 @@ public final class 파일서술자표 {
         this.파일체계 = 파일체계;
     }
 
-    public int 열기(String 이름) {
-        파일체계.열린파일 열린파일 = 파일체계.열기(이름);
+    public int کھولنا(String ناو) {
+        파일체계.열린파일 열린파일 = 파일체계.کھولنا(ناو);
         if (열린파일 == null) {
             return -2;
         }
@@ -117,12 +117,12 @@ public final class 파일서술자표 {
         return 새번호;
     }
 
-    public int 실행시닫기설정(int 번호, boolean 값) {
+    public int 실행시닫기설정(int 번호, boolean قئمتھ) {
         서술자 항목 = 서술자들.get(Integer.valueOf(번호));
         if (항목 == null) {
             return -9;
         }
-        항목.실행시닫기 = 값;
+        항목.실행시닫기 = قئمتھ;
         return 0;
     }
 
@@ -160,14 +160,14 @@ public final class 파일서술자표 {
     }
 
     public 파일서술자표 복제() {
-        파일서술자표 결과 = new 파일서술자표(파일체계);
+        파일서술자표 نتیجئ = new 파일서술자표(파일체계);
         for (Map.Entry<Integer, 서술자> 항목 : 서술자들.entrySet()) {
             항목.getValue().열린파일.참조수++;
             서술자 새서술자 = new 서술자(항목.getValue().열린파일);
             새서술자.실행시닫기 = 항목.getValue().실행시닫기;
-            결과.서술자들.put(항목.getKey(), 새서술자);
+            نتیجئ.서술자들.put(항목.getKey(), 새서술자);
         }
-        return 결과;
+        return نتیجئ;
     }
 
     private int 빈번호(int 최소번호) {

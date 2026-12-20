@@ -26,7 +26,7 @@ static unsigned char 송신자료[32768];
 static unsigned 송신앞자리, 송신개수;
 static uint32_t RECEIVED_datagram_COUNT, 보낸전문수, RECEIVED_bajt_COUNT, 보낸바이트수, 버린전문수;
 typedef struct {
-    int tip_oblast, primiti_port, informatičko_odeljenje_na_čekanju, 연결됨, Datoteka_završiti_razgovor, greška;
+    int tip_oblast, primiti_port, informatičko_odeljenje_na_čekanju, Povezan, Datoteka_završiti_razgovor, greška;
     struct tcp_pcb *veza_kontrola;
     struct udp_pcb *datagram_kontrola;
     unsigned čeona_kamera_stavka, stavka_COUNT_8f7753a1;
@@ -86,13 +86,13 @@ static err_t 수신됨(void *부가인수, struct tcp_pcb *통신제어블록, s
 }
 static void 실패여부(void *부가인수, err_t greška) { 통신끝점 *niska_podaci = 부가인수; niska_podaci->veza_kontrola = 0; niska_podaci->greška = broj_greške(greška); }
 static void 되부름목록(통신끝점 *niska_podaci) { tcp_arg(niska_podaci->veza_kontrola, niska_podaci); tcp_recv(niska_podaci->veza_kontrola, 수신됨); tcp_err(niska_podaci->veza_kontrola, 실패여부); }
-static err_t 연결됨(void *부가인수, struct tcp_pcb *통신제어블록, err_t greška) {
-    통신끝점 *niska_podaci = 부가인수; (void)통신제어블록; if (greška) niska_podaci->greška = broj_greške(greška); else niska_podaci->연결됨 = 1; return ERR_OK;
+static err_t Povezan(void *부가인수, struct tcp_pcb *통신제어블록, err_t greška) {
+    통신끝점 *niska_podaci = 부가인수; (void)통신제어블록; if (greška) niska_podaci->greška = broj_greške(greška); else niska_podaci->Povezan = 1; return ERR_OK;
 }
 static err_t 연결받음(void *부가인수, struct tcp_pcb *통신제어블록, err_t greška) {
     통신끝점 *nadređen = 부가인수; if (greška) return greška;
     int Datoteka_pokazivač = 예약하기(1); if (Datoteka_pokazivač < 0) return ERR_MEM;
-    통신끝점 *niska_podaci = &통신끝점들[Datoteka_pokazivač]; niska_podaci->veza_kontrola = 통신제어블록; niska_podaci->연결됨 = 1; niska_podaci->informatičko_odeljenje_na_čekanju = (int)(nadređen - 통신끝점들);
+    통신끝점 *niska_podaci = &통신끝점들[Datoteka_pokazivač]; niska_podaci->veza_kontrola = 통신제어블록; niska_podaci->Povezan = 1; niska_podaci->informatičko_odeljenje_na_čekanju = (int)(nadređen - 통신끝점들);
     niska_podaci->ravnopravni_uređaj_adresa = lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(&통신제어블록->remote_ip))); niska_podaci->상대창구번호 = 통신제어블록->remote_port;
     되부름목록(niska_podaci); return ERR_OK;
 }
@@ -131,12 +131,12 @@ int NET_slušati(int Datoteka_pokazivač) {
 int NET_veze(int Datoteka_pokazivač, uint32_t adresa, unsigned broj_porta) {
     통신끝점 *niska_podaci = preuzeti_VALUE(Datoteka_pokazivač); if (!niska_podaci || niska_podaci->tip_oblast != 1) return -9;
     if (niska_podaci->greška) return niska_podaci->greška;
-    if (niska_podaci->연결됨) return 0;
+    if (niska_podaci->Povezan) return 0;
     if (niska_podaci->상대창구번호) return -115;
     if (!broj_porta || broj_porta > 65535 || !adresa) return -22;
     ip_addr_t Internet_adresa; ip_addr_set_ip4_u32(&Internet_adresa, lwip_htonl(adresa));
     niska_podaci->ravnopravni_uređaj_adresa = adresa; niska_podaci->상대창구번호 = broj_porta;
-    err_t 보조항목 = tcp_connect(niska_podaci->veza_kontrola, &Internet_adresa, broj_porta, 연결됨); return 보조항목 ? broj_greške(보조항목) : -115;
+    err_t 보조항목 = tcp_connect(niska_podaci->veza_kontrola, &Internet_adresa, broj_porta, Povezan); return 보조항목 ? broj_greške(보조항목) : -115;
 }
 int NET_prihvatiti(int Datoteka_pokazivač) {
     통신끝점 *niska_podaci = preuzeti_VALUE(Datoteka_pokazivač); if (!niska_podaci || !niska_podaci->primiti_port) return -22;
@@ -152,7 +152,7 @@ int 통신읽기(int Datoteka_pokazivač, void *podaci, unsigned stavka_COUNT) {
 }
 int 통신쓰기(int Datoteka_pokazivač, const void *podaci, unsigned stavka_COUNT) {
     통신끝점 *niska_podaci = preuzeti_VALUE(Datoteka_pokazivač); if (!niska_podaci || niska_podaci->tip_oblast != 1) return -9;
-    if (niska_podaci->greška) return niska_podaci->greška; if (!niska_podaci->veza_kontrola || !niska_podaci->연결됨) return -107;
+    if (niska_podaci->greška) return niska_podaci->greška; if (!niska_podaci->veza_kontrola || !niska_podaci->Povezan) return -107;
     if (!stavka_COUNT) return 0; if (stavka_COUNT > tcp_sndbuf(niska_podaci->veza_kontrola)) stavka_COUNT = tcp_sndbuf(niska_podaci->veza_kontrola);
     if (!stavka_COUNT) return -11; if (stavka_COUNT > 1024) stavka_COUNT = 1024;
     err_t 보조항목 = tcp_write(niska_podaci->veza_kontrola, podaci, stavka_COUNT, TCP_WRITE_FLAG_COPY); if (보조항목) return broj_greške(보조항목);
@@ -233,7 +233,7 @@ uint32_t 망상태읽기(unsigned stavka_VALUE, unsigned INDEX) {
     if (stavka_VALUE == 11) return Mreža_broj_porta(INDEX);
     if (stavka_VALUE == 12) return završiti_razgovor_p->ravnopravni_uređaj_adresa;
     if (stavka_VALUE == 13) return završiti_razgovor_p->상대창구번호;
-    if (stavka_VALUE == 14) return završiti_razgovor_p->primiti_port ? 1 : završiti_razgovor_p->Datoteka_završiti_razgovor ? 3 : završiti_razgovor_p->greška ? 4 : završiti_razgovor_p->연결됨 ? 2 : 0;
+    if (stavka_VALUE == 14) return završiti_razgovor_p->primiti_port ? 1 : završiti_razgovor_p->Datoteka_završiti_razgovor ? 3 : završiti_razgovor_p->greška ? 4 : završiti_razgovor_p->Povezan ? 2 : 0;
     if (stavka_VALUE == 15) return završiti_razgovor_p->stavka_COUNT_8f7753a1;
     if (stavka_VALUE == 16) {
         const ip_addr_t *adresa = završiti_razgovor_p->tip_oblast == 1 && završiti_razgovor_p->veza_kontrola ? &završiti_razgovor_p->veza_kontrola->local_ip :
@@ -269,8 +269,8 @@ static struct raw_pcb *odgovor_učesnik;
 static uint32_t 시험주소, 시험시각, vreme_odziva;
 static unsigned 시험순서, 시험식별자, odgovor_SEQUENCE;
 static int odgovor_Status;
-static u8_t 응답받음(void *인수, struct raw_pcb *završiti_razgovor_p, struct pbuf *podaci, const ip_addr_t *adresa) {
-    (void)인수; (void)završiti_razgovor_p;
+static u8_t 응답받음(void *Argumenti, struct raw_pcb *završiti_razgovor_p, struct pbuf *podaci, const ip_addr_t *adresa) {
+    (void)Argumenti; (void)završiti_razgovor_p;
     unsigned char 머리[20], odgovor[16];
     if (odgovor_Status != -11 || podaci->tot_len < 36 ||
         lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(adresa))) != 시험주소 || pbuf_copy_partial(podaci, 머리, 20, 0) != 20) return 0;
@@ -309,3 +309,20 @@ int 응답시험읽기(unsigned stavka_VALUE) {
     통신망살피기();
     return stavka_VALUE == 0 ? odgovor_Status : stavka_VALUE == 1 ? (int)vreme_odziva : stavka_VALUE == 2 ? (int)odgovor_SEQUENCE : -22;
 }
+
+extern __typeof__(Mreža_broj_porta) net_port __attribute__((alias("Mreža_broj_porta")));
+extern __typeof__(NET_povezati) net_bind __attribute__((alias("NET_povezati")));
+extern __typeof__(NET_prihvatiti) net_accept __attribute__((alias("NET_prihvatiti")));
+extern __typeof__(NET_ravnopravni_uređaj_adresa) net_peer_address __attribute__((alias("NET_ravnopravni_uređaj_adresa")));
+extern __typeof__(NET_slušati) net_listen __attribute__((alias("NET_slušati")));
+extern __typeof__(NET_veze) net_connect __attribute__((alias("NET_veze")));
+extern __typeof__(Pripremi_Mreža) network_init __attribute__((alias("Pripremi_Mreža")));
+extern __typeof__(Zatvori_Mreža) net_close __attribute__((alias("Zatvori_Mreža")));
+extern __typeof__(poslati_datagram) net_sendto __attribute__((alias("poslati_datagram")));
+extern __typeof__(primiti_datagram) net_recvfrom __attribute__((alias("primiti_datagram")));
+extern __typeof__(ravnopravni_uređaj_broj_porta) net_peer_port __attribute__((alias("ravnopravni_uređaj_broj_porta")));
+extern __typeof__(통신끝점만들기) net_socket __attribute__((alias("통신끝점만들기")));
+extern __typeof__(통신망살피기) network_poll __attribute__((alias("통신망살피기")));
+extern __typeof__(통신쓰기) net_write __attribute__((alias("통신쓰기")));
+extern __typeof__(통신읽기) net_read __attribute__((alias("통신읽기")));
+extern __typeof__(통신주소재사용) net_reuse __attribute__((alias("통신주소재사용")));

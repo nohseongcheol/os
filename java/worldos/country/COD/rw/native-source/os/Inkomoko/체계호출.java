@@ -48,16 +48,16 @@ public final class 체계호출 {
             int uburebure_agaciro = ARRAY_uburebure(라);
             if (uburebure_agaciro < 0) return uburebure_agaciro;
             if (마 < 0 || 마 > uburebure_agaciro || 마 > 1024) return -90;
-            for (int 위치 = 0; 위치 < 마; 위치++) 임시자료[위치] = 실행관리.수(라 + 4 + 위치 * 4) & 255;
+            for (int umwanya = 0; umwanya < 마; umwanya++) 임시자료[umwanya] = 실행관리.수(라 + 4 + umwanya * 4) & 255;
             return Urusobemiyoboro_Ikirundo.kohereza(가, 나, 다, 임시자료, 마);
         }
         if (umugerekashakiro == 12) {
             int uburebure_agaciro = ARRAY_uburebure(나);
             if (uburebure_agaciro < 0) return uburebure_agaciro;
             if (다 < 0 || 다 > 2000) return -22;
-            int 결과 = Urusobemiyoboro_Ikirundo.받기(가, 임시자료, uburebure_agaciro < 1024 ? uburebure_agaciro : 1024, 다);
-            if (결과 >= 0) for (int 위치 = 0; 위치 < 결과; 위치++) 실행관리.수쓰기(나 + 4 + 위치 * 4, 임시자료[위치]);
-            return 결과;
+            int Igisubizo = Urusobemiyoboro_Ikirundo.받기(가, 임시자료, uburebure_agaciro < 1024 ? uburebure_agaciro : 1024, 다);
+            if (Igisubizo >= 0) for (int umwanya = 0; umwanya < Igisubizo; umwanya++) 실행관리.수쓰기(나 + 4 + umwanya * 4, 임시자료[umwanya]);
+            return Igisubizo;
         }
         if (umugerekashakiro == 13) return Urusobemiyoboro_Ikirundo.Gufunga(가);
         if (umugerekashakiro == 14) return Urusobemiyoboro_Ikirundo.내주소;

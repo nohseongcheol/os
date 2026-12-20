@@ -9,22 +9,26 @@ extern int 자바그림범위(int,int,int,int),자바그림범위값(int),자바
 uintptr_t 보드표시화소읽기(uintptr_t 가로,uintptr_t segmentas_padėtis){
     return 화소들&&가로<화면너비&&segmentas_padėtis<화면높이?화소들[segmentas_padėtis*화면줄낱말수+가로]:0;
 }
-void 보드표시화소쓰기(uintptr_t 가로,uintptr_t segmentas_padėtis,uintptr_t 색){
-    if(화소들&&가로<화면너비&&segmentas_padėtis<화면높이)화소들[segmentas_padėtis*화면줄낱말수+가로]=(uint32_t)색;
+void 보드표시화소쓰기(uintptr_t 가로,uintptr_t segmentas_padėtis,uintptr_t spalva){
+    if(화소들&&가로<화면너비&&segmentas_padėtis<화면높이)화소들[segmentas_padėtis*화면줄낱말수+가로]=(uint32_t)spalva;
 }
-void Lenta_Parengti_piešinys(volatile uint32_t *duomenys,unsigned 폭,unsigned 길이,unsigned eilučių_intervalas_VALUE){
-    화소들=duomenys;화면너비=폭;화면높이=길이;화면줄낱말수=eilučių_intervalas_VALUE/4;자바그림준비((int)폭,(int)길이);
+void Lenta_Parengti_piešinys(volatile uint32_t *duomenys,unsigned 폭,unsigned ilgis,unsigned eilučių_intervalas_VALUE){
+    화소들=duomenys;화면너비=폭;화면높이=ilgis;화면줄낱말수=eilučių_intervalas_VALUE/4;자바그림준비((int)폭,(int)ilgis);
 }
 uintptr_t 보드화면너비(void){return (unsigned)자바그림너비();}
 uintptr_t 보드화면높이(void){return (unsigned)자바그림높이();}
 uint64_t Lenta_piešinys_COUNT(void){return ((uint64_t)(uint32_t)자바그림기록위()<<32)|(uint32_t)자바그림기록아래();}
 uint32_t 보드화면읽기(unsigned 가로,unsigned segmentas_padėtis){return (uint32_t)보드표시화소읽기(가로,segmentas_padėtis);}
-int 보드그림범위(int *가로,int *segmentas_padėtis,int *폭,int *길이){
-    if(!자바그림범위(*가로,*segmentas_padėtis,*폭,*길이))return 0;
-    *가로=자바그림범위값(0);*segmentas_padėtis=자바그림범위값(1);*폭=자바그림범위값(2);*길이=자바그림범위값(3);return 1;
+int 보드그림범위(int *가로,int *segmentas_padėtis,int *폭,int *ilgis){
+    if(!자바그림범위(*가로,*segmentas_padėtis,*폭,*ilgis))return 0;
+    *가로=자바그림범위값(0);*segmentas_padėtis=자바그림범위값(1);*폭=자바그림범위값(2);*ilgis=자바그림범위값(3);return 1;
 }
-int Lenta_Start_piešinys(int 가로,int segmentas_padėtis,int 폭,int 길이){return 자바그림시작(가로,segmentas_padėtis,폭,길이);}
+int Lenta_Start_piešinys(int 가로,int segmentas_padėtis,int 폭,int ilgis){return 자바그림시작(가로,segmentas_padėtis,폭,ilgis);}
 void Lenta_Baigti_piešinys(void){자바그림마침();}
-uintptr_t Lenta_pikselis(uintptr_t 가로,uintptr_t segmentas_padėtis,uintptr_t 색){return (unsigned)자바그림화소((int)가로,(int)segmentas_padėtis,(int)색);}
-void Lenta_stačiakampis_užpildas(int 가로,int segmentas_padėtis,int 폭,int 길이,uint32_t 색){자바사각그림(가로,segmentas_padėtis,폭,길이,(int)색);}
+uintptr_t Lenta_pikselis(uintptr_t 가로,uintptr_t segmentas_padėtis,uintptr_t spalva){return (unsigned)자바그림화소((int)가로,(int)segmentas_padėtis,(int)spalva);}
+void Lenta_stačiakampis_užpildas(int 가로,int segmentas_padėtis,int 폭,int ilgis,uint32_t spalva){자바사각그림(가로,segmentas_padėtis,폭,ilgis,(int)spalva);}
 void Lenta_rodyklė(int 가로,int segmentas_padėtis,unsigned figūra_VALUE){자바포인터(가로,segmentas_padėtis,(int)figūra_VALUE);}
+
+extern __typeof__(Lenta_pikselis) board_pixel __attribute__((alias("Lenta_pikselis")));
+extern __typeof__(보드표시화소쓰기) board_framebuffer_write __attribute__((alias("보드표시화소쓰기")));
+extern __typeof__(보드표시화소읽기) board_framebuffer_read __attribute__((alias("보드표시화소읽기")));

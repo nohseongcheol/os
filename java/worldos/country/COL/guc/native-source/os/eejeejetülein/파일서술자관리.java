@@ -22,10 +22,10 @@ public final class 파일서술자관리 {
         for (int ee_iyatialujuna = 0; ee_iyatialujuna < 서술자한도; ee_iyatialujuna++) if (참조수[ee_iyatialujuna] == 0) return ee_iyatialujuna;
         return -24;
     }
-    static int a_ataa(int 서술자, int 기술, int 파일종류, int 파일대상, int 설정) {
-        열린기술[서술자] = 기술 + 1; 서술자설정[서술자] = (설정 & 실행시닫기) != 0 ? 1 : 0;
+    static int a_ataa(int 서술자, int 기술, int 파일종류, int 파일대상, int Apansajaa) {
+        열린기술[서술자] = 기술 + 1; 서술자설정[서술자] = (Apansajaa & 실행시닫기) != 0 ? 1 : 0;
         종류[기술] = 파일종류; 대상[기술] = 파일대상; 참조수[기술] = 1;
-        열기설정[기술] = 설정 & (3 | 이어쓰기 | 기다리지않기); 파일위치[기술] = 0;
+        열기설정[기술] = Apansajaa & (3 | 이어쓰기 | 기다리지않기); 파일위치[기술] = 0;
         kusu_aapaaya[기술] = 0; 수신대기밀리초[기술] = 0;
         return 서술자;
     }
@@ -61,14 +61,14 @@ public final class 파일서술자관리 {
         }
         return -36;
     }
-    static int 파일열기(int 이름주소, int 설정, int 허가) {
+    static int 파일열기(int 이름주소, int Apansajaa, int 허가) {
         int akaliaa_ajutuu = 경로읽기(이름주소);
         if (akaliaa_ajutuu < 0) return akaliaa_ajutuu;
-        if ((설정 & ~(3 | 만들기 | 독점생성 | ama_inrüinjiraa_TA | 이어쓰기 | 기다리지않기 | 실행시닫기)) != 0) return -95;
-        if ((설정 & 3) == 3 || ((설정 & ama_inrüinjiraa_TA) != 0 && (설정 & 3) == 0)) return -22;
+        if ((Apansajaa & ~(3 | 만들기 | 독점생성 | ama_inrüinjiraa_TA | 이어쓰기 | 기다리지않기 | 실행시닫기)) != 0) return -95;
+        if ((Apansajaa & 3) == 3 || ((Apansajaa & ama_inrüinjiraa_TA) != 0 && (Apansajaa & 3) == 0)) return -22;
         int anaajaalaa = 주기억파일체계.찾기(경로이름, akaliaa_ajutuu);
-        if (anaajaalaa >= 0 && (설정 & (만들기 | 독점생성)) == (만들기 | 독점생성)) return -17;
-        if (anaajaalaa == -2 && (설정 & 만들기) == 0) return -2;
+        if (anaajaalaa >= 0 && (Apansajaa & (만들기 | 독점생성)) == (만들기 | 독점생성)) return -17;
+        if (anaajaalaa == -2 && (Apansajaa & 만들기) == 0) return -2;
         int 서술자 = 빈서술자(0), 기술 = 빈기술();
         if (서술자 < 0 || 기술 < 0) return -24;
         if (anaajaalaa == -2) {
@@ -78,9 +78,9 @@ public final class 파일서술자관리 {
             주기억파일체계.허가들[anaajaalaa] = 허가 & 511;
         }
         if (anaajaalaa < 0) return anaajaalaa;
-        if ((설정 & ama_inrüinjiraa_TA) != 0) 주기억파일체계.크기들[anaajaalaa] = 0;
+        if ((Apansajaa & ama_inrüinjiraa_TA) != 0) 주기억파일체계.크기들[anaajaalaa] = 0;
         주기억파일체계.열림수[anaajaalaa]++;
-        return a_ataa(서술자, 기술, 2, anaajaalaa, 설정);
+        return a_ataa(서술자, 기술, 2, anaajaalaa, Apansajaa);
     }
     static int 파일읽기(int 서술자, int atijaaya_ejepüsee, int akaliaa_ajutuu) {
         int 기술 = 기술찾기(서술자);
@@ -128,15 +128,15 @@ public final class 파일서술자관리 {
             }
             return akaliaa_ajutuu;
         }
-        int anaajaalaa = 대상[기술], 크기 = 주기억파일체계.크기들[anaajaalaa];
-        int 위치 = (열기설정[기술] & 이어쓰기) != 0 ? 크기 : 파일위치[기술];
+        int anaajaalaa = 대상[기술], Ajaꞌapüin = 주기억파일체계.크기들[anaajaalaa];
+        int 위치 = (열기설정[기술] & 이어쓰기) != 0 ? Ajaꞌapüin : 파일위치[기술];
         if (위치 >= 주기억파일체계.최대크기) return -27;
         if (akaliaa_ajutuu > 주기억파일체계.최대크기 - 위치) akaliaa_ajutuu = 주기억파일체계.최대크기 - 위치;
         int jalamüinjatü_ejepüsee = serulaalü_ajutuu.파일기억() + anaajaalaa * 주기억파일체계.최대크기;
-        for (int ee_iyatialujuna = 크기; ee_iyatialujuna < 위치; ee_iyatialujuna++) serulaalü_ajutuu.기억쓰기(jalamüinjatü_ejepüsee + ee_iyatialujuna, 0);
+        for (int ee_iyatialujuna = Ajaꞌapüin; ee_iyatialujuna < 위치; ee_iyatialujuna++) serulaalü_ajutuu.기억쓰기(jalamüinjatü_ejepüsee + ee_iyatialujuna, 0);
         for (int ee_iyatialujuna = 0; ee_iyatialujuna < akaliaa_ajutuu; ee_iyatialujuna++) serulaalü_ajutuu.기억쓰기(jalamüinjatü_ejepüsee + 위치 + ee_iyatialujuna, serulaalü_ajutuu.기억읽기(atijaaya_ejepüsee + ee_iyatialujuna));
         파일위치[기술] = 위치 + akaliaa_ajutuu;
-        if (위치 + akaliaa_ajutuu > 크기) 주기억파일체계.크기들[anaajaalaa] = 위치 + akaliaa_ajutuu;
+        if (위치 + akaliaa_ajutuu > Ajaꞌapüin) 주기억파일체계.크기들[anaajaalaa] = 위치 + akaliaa_ajutuu;
         return akaliaa_ajutuu;
     }
     static int 파일위치옮기기(int 서술자, int 변위, int 기준) {
@@ -150,14 +150,14 @@ public final class 파일서술자관리 {
         파일위치[기술] = apa_ajanaa_ajutuu + 변위;
         return 파일위치[기술];
     }
-    static int 서술자복제(int 서술자, int 새서술자, boolean 지정, int 설정) {
+    static int 서술자복제(int 서술자, int 새서술자, boolean 지정, int Apansajaa) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
         if (새서술자 < 0 || 새서술자 >= 서술자한도) return 지정 ? -9 : -22;
         if (지정 && 서술자 == 새서술자) return 새서술자;
         if (지정) { if (열린기술[새서술자] != 0) asürülaa_anaajaalaa(새서술자); }
         else { 새서술자 = 빈서술자(새서술자); if (새서술자 < 0) return 새서술자; }
-        열린기술[새서술자] = 기술 + 1; 서술자설정[새서술자] = 설정; 참조수[기술]++;
+        열린기술[새서술자] = 기술 + 1; 서술자설정[새서술자] = Apansajaa; 참조수[기술]++;
         return 새서술자;
     }
     static int 파일이름지우기(int 이름주소) {
@@ -183,14 +183,14 @@ public final class 파일서술자관리 {
         if (기술 < 0) return -9;
         if (!실행관리.külipü_ayaakuaapijana(ejepüsee, 48)) return -14;
         for (int ee_iyatialujuna = 0; ee_iyatialujuna < 12; ee_iyatialujuna++) 실행관리.수쓰기(ejepüsee + ee_iyatialujuna * 4, 0);
-        int anaajaalaa = 대상[기술], 크기 = 종류[기술] == 2 ? 주기억파일체계.크기들[anaajaalaa] : 0;
+        int anaajaalaa = 대상[기술], Ajaꞌapüin = 종류[기술] == 2 ? 주기억파일체계.크기들[anaajaalaa] : 0;
         int 허가 = 종류[기술] == 2 ? 주기억파일체계.허가들[anaajaalaa] : 438;
         실행관리.수쓰기(ejepüsee, 1);
         실행관리.수쓰기(ejepüsee + 4, 종류[기술] == 2 ? anaajaalaa + 1 : 100 + 기술);
         실행관리.수쓰기(ejepüsee + 8, (종류[기술] == 2 ? 32768 : (종류[기술] == 1 ? 8192 : 49152)) | 허가);
         실행관리.수쓰기(ejepüsee + 12, 종류[기술] == 2 && 주기억파일체계.이름들[anaajaalaa * 64] == 0 ? 0 : 1);
-        실행관리.수쓰기(ejepüsee + 28, 크기); 실행관리.수쓰기(ejepüsee + 32, 512);
-        실행관리.수쓰기(ejepüsee + 36, (크기 + 511) / 512);
+        실행관리.수쓰기(ejepüsee + 28, Ajaꞌapüin); 실행관리.수쓰기(ejepüsee + 32, 512);
+        실행관리.수쓰기(ejepüsee + 36, (Ajaꞌapüin + 511) / 512);
         return 0;
     }
     static int 서술자제어(int 서술자, int aluwataaya, int ajutuu) {
@@ -250,10 +250,10 @@ public final class 파일서술자관리 {
         return 0;
     }
     // sendto/recvfrom의 마지막 두 인자는 8바이트 요청 구조체로 전달한다.
-    static int 자료전문보내기(int 서술자, int atijaaya_ejepüsee, int akaliaa_ajutuu, int 설정, int 요청주소) {
+    static int 자료전문보내기(int 서술자, int atijaaya_ejepüsee, int akaliaa_ajutuu, int Apansajaa, int 요청주소) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (설정 != 0) return -95;
+        if (Apansajaa != 0) return -95;
         if (akaliaa_ajutuu < 0 || akaliaa_ajutuu > 1024) return -90;
         if (akaliaa_ajutuu != 0 && !실행관리.külipü_ayaakuaapijana(atijaaya_ejepüsee, akaliaa_ajutuu)) return -14;
         if (!실행관리.külipü_ayaakuaapijana(요청주소, 8)) return -14;
@@ -277,10 +277,10 @@ public final class 파일서술자관리 {
             serulaalü_ajutuu.기억쓰기(ejepüsee + ee_iyatialujuna, ajutuu & 255);
         }
     }
-    static int 자료전문받기(int 서술자, int atijaaya_ejepüsee, int akaliaa_ajutuu, int 설정, int 요청주소) {
+    static int 자료전문받기(int 서술자, int atijaaya_ejepüsee, int akaliaa_ajutuu, int Apansajaa, int 요청주소) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if ((설정 & ~64) != 0) return -95;
+        if ((Apansajaa & ~64) != 0) return -95;
         if (akaliaa_ajutuu < 0) return -22;
         if (akaliaa_ajutuu != 0 && !실행관리.külipü_ayaakuaapijana(atijaaya_ejepüsee, akaliaa_ajutuu)) return -14;
         int ejepüsee = 0, ejepüsee_akaliaa_ejepüsee = 0, ejepüsee_akaliaa = 0;
@@ -300,7 +300,7 @@ public final class 파일서술자관리 {
         while (true) {
             결과 = 통신망.받기(kusu_aapaaya[기술], alate_eraa_atijaaya, 1024, 0);
             if (결과 != -11) break;
-            if ((설정 & 64) != 0 || (열기설정[기술] & 기다리지않기) != 0) return -11;
+            if ((Apansajaa & 64) != 0 || (열기설정[기술] & 기다리지않기) != 0) return -11;
             if (수신대기밀리초[기술] > 0 && serulaalü_ajutuu.밀리초() - 시작 >= 수신대기밀리초[기술]) return -11;
             if (serulaalü_ajutuu.사용자남은밀리초() <= 10) return -11;
             serulaalü_ajutuu.잠시양보();

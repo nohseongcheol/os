@@ -14,34 +14,34 @@ public final class 국가실행기 {
         Object Окуу() {
             빈칸(); char символ_маани_068c2631 = Булак.charAt(Турган_жери++);
             if (символ_маани_068c2631 == '{') {
-                Map<String,Object> 결과 = new LinkedHashMap<>(); 빈칸();
-                if (Булак.charAt(Турган_жери) == '}') { Турган_жери++; return 결과; }
+                Map<String,Object> натыйжа = new LinkedHashMap<>(); 빈칸();
+                if (Булак.charAt(Турган_жери) == '}') { Турган_жери++; return натыйжа; }
                 while (true) {
                     String Аты = (String)Окуу(); 빈칸(); if (Булак.charAt(Турган_жери++) != ':') throw new IllegalArgumentException("берилмелер бөлгүч_маани Ката");
-                    결과.put(Аты, Окуу()); 빈칸(); char бөлгүч_маани = Булак.charAt(Турган_жери++);
-                    if (бөлгүч_маани == '}') return 결과; if (бөлгүч_маани != ',') throw new IllegalArgumentException("берилмелер бөлгүч_маани Ката");
+                    натыйжа.put(Аты, Окуу()); 빈칸(); char бөлгүч_маани = Булак.charAt(Турган_жери++);
+                    if (бөлгүч_маани == '}') return натыйжа; if (бөлгүч_маани != ',') throw new IllegalArgumentException("берилмелер бөлгүч_маани Ката");
                 }
             }
             if (символ_маани_068c2631 == '[') {
-                List<Object> 결과 = new ArrayList<>(); 빈칸();
-                if (Булак.charAt(Турган_жери) == ']') { Турган_жери++; return 결과; }
+                List<Object> натыйжа = new ArrayList<>(); 빈칸();
+                if (Булак.charAt(Турган_жери) == ']') { Турган_жери++; return натыйжа; }
                 while (true) {
-                    결과.add(Окуу()); 빈칸(); char бөлгүч_маани = Булак.charAt(Турган_жери++);
-                    if (бөлгүч_маани == ']') return 결과; if (бөлгүч_маани != ',') throw new IllegalArgumentException("берилмелер бөлгүч_маани Ката");
+                    натыйжа.add(Окуу()); 빈칸(); char бөлгүч_маани = Булак.charAt(Турган_жери++);
+                    if (бөлгүч_маани == ']') return натыйжа; if (бөлгүч_маани != ',') throw new IllegalArgumentException("берилмелер бөлгүч_маани Ката");
                 }
             }
             if (символ_маани_068c2631 == '"') {
-                StringBuilder 결과 = new StringBuilder();
+                StringBuilder натыйжа = new StringBuilder();
                 while (true) {
-                    char 다음 = Булак.charAt(Турган_жери++); if (다음 == '"') return 결과.toString();
+                    char 다음 = Булак.charAt(Турган_жери++); if (다음 == '"') return натыйжа.toString();
                     if (다음 == '\\') {
                         다음 = Булак.charAt(Турган_жери++);
-                        if (다음 == 'u') { 결과.append((char)Integer.parseInt(Булак.substring(Турган_жери, Турган_жери + 4),16)); Турган_жери += 4; continue; }
+                        if (다음 == 'u') { натыйжа.append((char)Integer.parseInt(Булак.substring(Турган_жери, Турган_жери + 4),16)); Турган_жери += 4; continue; }
                         if (다음 == 'n') 다음 = '\n'; else if (다음 == 'r') 다음 = '\r'; else if (다음 == 't') 다음 = '\t';
                         else if (다음 == 'b') 다음 = '\b'; else if (다음 == 'f') 다음 = '\f';
                         else if (다음 != '"' && 다음 != '\\' && 다음 != '/') throw new IllegalArgumentException("문자 이스케이프 Ката");
                     }
-                    결과.append(다음);
+                    натыйжа.append(다음);
                 }
             }
             int Жүргүзүү = Турган_жери - 1;
@@ -60,18 +60,18 @@ public final class 국가실행기 {
         StringBuilder Текст = new StringBuilder(); for (byte маани : берилмелер) Текст.append(String.format(Locale.ROOT,"%02x",маани & 255)); return Текст.toString();
     }
     static Path 내부경로(Path 기준, String Аты) {
-        Path 결과 = 기준.resolve(Аты).normalize();
-        if (Аты.isEmpty() || Paths.get(Аты).isAbsolute() || !결과.startsWith(기준) || Аты.indexOf('\\') >= 0)
+        Path натыйжа = 기준.resolve(Аты).normalize();
+        if (Аты.isEmpty() || Paths.get(Аты).isAbsolute() || !натыйжа.startsWith(기준) || Аты.indexOf('\\') >= 0)
             throw new IllegalArgumentException("범위를 벗어난 ЖОЛ: " + Аты);
         for (Path 부분 : Paths.get(Аты)) if (부분.toString().equals("..")) throw new IllegalArgumentException("상위 ЖОЛ 금지: " + Аты);
-        for (Path 현재 = 결과; 현재 != null && 현재.startsWith(기준); 현재 = 현재.getParent())
+        for (Path 현재 = натыйжа; 현재 != null && 현재.startsWith(기준); 현재 = 현재.getParent())
             if (Files.isSymbolicLink(현재)) throw new IllegalArgumentException("의존성 경로의 링크 금지: " + Аты);
-        return 결과;
+        return натыйжа;
     }
     static String 명령출력(List<String> Команда) throws Exception {
         Process Процесс_маани = new ProcessBuilder(Команда).redirectError(ProcessBuilder.Redirect.INHERIT).start();
-        String 결과 = new String(Процесс_маани.getInputStream().readAllBytes(),StandardCharsets.UTF_8);
-        if (Процесс_маани.waitFor() != 0) throw new IOException("Команда натыйжасыз_маани: " + Команда.get(0)); return 결과;
+        String натыйжа = new String(Процесс_маани.getInputStream().readAllBytes(),StandardCharsets.UTF_8);
+        if (Процесс_маани.waitFor() != 0) throw new IOException("Команда натыйжасыз_маани: " + Команда.get(0)); return натыйжа;
     }
     static void чыгарып_алуу(Path Архив_маани, Path көздөө_жайы_маани) throws Exception {
         for (String Аты : 명령출력(Arrays.asList("tar","-tzf",Архив_маани.toString())).split("\n")) 내부경로(көздөө_жайы_маани, Аты);

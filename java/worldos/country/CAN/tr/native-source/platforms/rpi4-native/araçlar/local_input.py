@@ -24,11 +24,11 @@ class LocalInput:
         self.send(b'\x7f' * len(self.visible) + value.encode('utf-8'))
         self.visible = value
 
-    def 조합확정(self):
+    def bileşimiOnayla(self):
         self.pending = self.visible = self.accent = ''
         self.candidate = 0
 
-    def 앞글자지우기(self):
+    def öncekiKarakteriSil(self):
         if self.accent:
             self.accent = ''
             return True
@@ -68,13 +68,13 @@ class LocalInput:
             self.replace(self.value())
             # Kana commit only at a leaf; Chinese candidates remain selectable.
             if mode != 'candidates' and not any(k.startswith(attempt) and len(k) > len(attempt) for k in self.table):
-                self.조합확정()
+                self.bileşimiOnayla()
             return True
         if mode == 'kana' and len(attempt) == 2 and attempt[0] == attempt[1] and key in 'bcdfghjkmprstvwxyz':
             self.replace('っ')
-            self.조합확정()
+            self.bileşimiOnayla()
             return self.akış_tuş(key)
-        self.조합확정()
+        self.bileşimiOnayla()
         if key in self.prefixes:
             return self.akış_tuş(key)
         return False
@@ -85,6 +85,6 @@ def create(send, directory):
     profile = json.loads(path.read_text(encoding='utf-8'))
     if profile['kind'] == 'hangul':
         # This import is adapted when the edition's source names are generated.
-        from 한글입력 import 한글조합
-        return 한글조합(send)
+        from hangılGirdisi import hangılBirleştir
+        return hangılBirleştir(send)
     return LocalInput(send, profile)

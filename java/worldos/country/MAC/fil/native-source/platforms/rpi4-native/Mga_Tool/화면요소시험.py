@@ -7,7 +7,7 @@ from Mag_execute_utos import Project_root,utos
 def run():
     patutunguhan_VALUE_posisyon=Project_root/'build/verification/swing';patutunguhan_VALUE_posisyon.mkdir(parents=True,exist_ok=True)
     kategorya_path=Project_root/'build/verification/new-java';kategorya_path.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(Project_root/'dist/jkoros-native-korean.jar'),'-d',str(kategorya_path),str(Project_root/'시험/자바/스윙시험.java'),str(Project_root/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(Project_root/'dist/jkoros-native-korean.jar'),'-d',str(kategorya_path),str(Project_root/'시험/Java/스윙시험.java'),str(Project_root/'시험/Java/한글창시험.java')])
     pagpapatibay_ulat={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((Project_root/'build/kernel8.img').read_bytes()).hexdigest()};LOG_hanay=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

@@ -4,7 +4,7 @@ import java.util.ArrayList;
 /** Ꭵ_ᎧᏁᏉᎢᏍᏙᏗ_ᏕᎦᏅᏅᏛ(目錄): 순서가 있는 항목의 모음. 이 판은 ᎠᏍᏘ_ᏧᎬᏩᎶᏗᏯ 목록을 제공한다. */
 public final class Ꭵ_ᎧᏁᏉᎢᏍᏙᏗ_ᏕᎦᏅᏅᏛ {
     private final ArrayList<String> Ꭵ_ᎧᏁᏉᎢᏍᏙᏗ_ᏧᎬᏩᎶᏗᏯ = new ArrayList<String>();
-    public void 더하기(String ᏧᎬᏩᎶᏗᏯ) { Ꭵ_ᎧᏁᏉᎢᏍᏙᏗ_ᏧᎬᏩᎶᏗᏯ.add(ᏧᎬᏩᎶᏗᏯ); }
+    public void ᎤᏓᎨᏓ_ᎧᏁᏉᎩ_ᎤᏙᏪᎸ(String ᏧᎬᏩᎶᏗᏯ) { Ꭵ_ᎧᏁᏉᎢᏍᏙᏗ_ᏧᎬᏩᎶᏗᏯ.add(ᏧᎬᏩᎶᏗᏯ); }
     public String 읽기(int ᏗᎦᏅᏃᏙᏗ_ᏕᎦᏅᏃᏛᎢ_ᏧᎬᏩᎶᏗᏯ) { return Ꭵ_ᎧᏁᏉᎢᏍᏙᏗ_ᏧᎬᏩᎶᏗᏯ.get(ᏗᎦᏅᏃᏙᏗ_ᏕᎦᏅᏃᏛᎢ_ᏧᎬᏩᎶᏗᏯ); }
     public String ᎯᏁᏟᏴᏍᏓ_ᏧᎬᏩᎶᏗᏯ(int ᏗᎦᏅᏃᏙᏗ_ᏕᎦᏅᏃᏛᎢ_ᏧᎬᏩᎶᏗᏯ, String ᏧᎬᏩᎶᏗᏯ) { return Ꭵ_ᎧᏁᏉᎢᏍᏙᏗ_ᏧᎬᏩᎶᏗᏯ.set(ᏗᎦᏅᏃᏙᏗ_ᏕᎦᏅᏃᏛᎢ_ᏧᎬᏩᎶᏗᏯ, ᏧᎬᏩᎶᏗᏯ); }
     public String 지우기(int ᏗᎦᏅᏃᏙᏗ_ᏕᎦᏅᏃᏛᎢ_ᏧᎬᏩᎶᏗᏯ) { return Ꭵ_ᎧᏁᏉᎢᏍᏙᏗ_ᏧᎬᏩᎶᏗᏯ.remove(ᏗᎦᏅᏃᏙᏗ_ᏕᎦᏅᏃᏛᎢ_ᏧᎬᏩᎶᏗᏯ); }

@@ -7,7 +7,7 @@ from изпълнявам_команда import проект_корен,Кома
 def Стартиране():
     местоназначение_стойност_позиция=проект_корен/'build/verification/swing';местоназначение_стойност_позиция.mkdir(parents=True,exist_ok=True)
     Клас_път=проект_корен/'build/verification/new-java';Клас_път.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(проект_корен/'dist/jkoros-native-korean.jar'),'-d',str(Клас_път),str(проект_корен/'시험/자바/스윙시험.java'),str(проект_корен/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(проект_корен/'dist/jkoros-native-korean.jar'),'-d',str(Клас_път),str(проект_корен/'Тестове/Java/스윙시험.java'),str(проект_корен/'Тестове/Java/한글창시험.java')])
     проверка_отчет={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((проект_корен/'build/kernel8.img').read_bytes()).hexdigest()};регистрирам_запис=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

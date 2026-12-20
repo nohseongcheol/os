@@ -59,14 +59,14 @@ def Sebenzisa():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            inhlalo = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def ivikelekile_isihumushi_miyalelo(iphasiwedi_inani, umyalelo_inani, 추가=()):
-                환경['JKOROS_TEST_PASSWORD']=iphasiwedi_inani
+                inhlalo['JKOROS_TEST_PASSWORD']=iphasiwedi_inani
                 인수=['ssh','-v']+list(추가)+['-p',str(isihumushi_miyalelo_intuba),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',umyalelo_inani]
                 결과=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                                    env=inhlalo,start_new_session=True,timeout=50)
                 return 결과
             결과=ivikelekile_isihumushi_miyalelo('!' + Izinhlelo['ssh_password'], 'echo SHOULD_NOT_RUN')
             (출력/'ssh-rejected.log').write_bytes(결과.stderr)
@@ -98,7 +98,7 @@ def Sebenzisa():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(isihumushi_miyalelo_intuba),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            ingxoxo_nekhompiyutha_isikhathi_sokwenza=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            ingxoxo_nekhompiyutha_isikhathi_sokwenza=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=inhlalo,start_new_session=True,bufsize=0)
             대화기록=bytearray();okukhethiwe_inani=selectors.DefaultSelector();okukhethiwe_inani.register(ingxoxo_nekhompiyutha_isikhathi_sokwenza.stdout,selectors.EVENT_READ)
             def 대화읽기(khombisa_inani):
                 마감=time.monotonic()+30
@@ -139,22 +139,22 @@ def Sebenzisa():
             umbiko_inani['checks'].append('VNC incorrect password rejected')
             Xhumanisa,isimo_inani=화면인증(Izinhlelo['vnc_password']);assert isimo_inani==0
             with Xhumanisa:
-                Xhumanisa.sendall(b'\x01');초기=정확히(Xhumanisa,24);너비,높이=struct.unpack('!HH',초기[:4]);Igama=정확히(Xhumanisa,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Igama
+                Xhumanisa.sendall(b'\x01');초기=정확히(Xhumanisa,24);Ububanzi,ukuphakama=struct.unpack('!HH',초기[:4]);Igama=정확히(Xhumanisa,struct.unpack('!I',초기[20:24])[0])
+                assert (Ububanzi,ukuphakama)==(640,480) and b'jkoros native'==Igama
                 def 화면(증분=0):
-                    Xhumanisa.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(Xhumanisa,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    umdwebo_inani=bytearray(너비*높이*4)
+                    Xhumanisa.sendall(struct.pack('!BBHHHH',3,증분,0,0,Ububanzi,ukuphakama));머리=정확히(Xhumanisa,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    umdwebo_inani=bytearray(Ububanzi*ukuphakama*4)
                     for _ in range(수):
-                        okuxhumanisa_u_x,세로좌표,영역너비,영역높이,indlela_inqubo=struct.unpack('!HHHHi',정확히(Xhumanisa,12));assert indlela_inqubo==0 and okuxhumanisa_u_x+영역너비<=너비 and 세로좌표+영역높이<=높이
+                        okuxhumanisa_u_x,세로좌표,영역너비,영역높이,indlela_inqubo=struct.unpack('!HHHHi',정확히(Xhumanisa,12));assert indlela_inqubo==0 and okuxhumanisa_u_x+영역너비<=Ububanzi and 세로좌표+영역높이<=ukuphakama
                         i_pel=정확히(Xhumanisa,영역너비*영역높이*4);합계+=len(i_pel)
-                        for umugqa in range(영역높이):umdwebo_inani[((세로좌표+umugqa)*너비+okuxhumanisa_u_x)*4:((세로좌표+umugqa)*너비+okuxhumanisa_u_x+영역너비)*4]=i_pel[umugqa*영역너비*4:(umugqa+1)*영역너비*4]
+                        for umugqa in range(영역높이):umdwebo_inani[((세로좌표+umugqa)*Ububanzi+okuxhumanisa_u_x)*4:((세로좌표+umugqa)*Ububanzi+okuxhumanisa_u_x+영역너비)*4]=i_pel[umugqa*영역너비*4:(umugqa+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(umdwebo_inani),'raw','BGRX').save(str(출력/'native-vnc.png'))
+                        Image.frombytes('RGB',(Ububanzi,ukuphakama),bytes(umdwebo_inani),'raw','BGRX').save(str(출력/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=화면();assert 수>0 and 합계==Ububanzi*ukuphakama*4
                 umbiko_inani['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=화면(1);assert 합계<Ububanzi*ukuphakama*4
                 umbiko_inani['checks'].append('RFB incremental update')
                 처음=len(loga_umugqa)
                 for uhlamvusimo_inani in 'echo VNC_NATIVE_PASS\r':

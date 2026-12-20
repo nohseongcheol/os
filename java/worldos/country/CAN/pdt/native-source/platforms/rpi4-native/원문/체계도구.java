@@ -5,8 +5,8 @@ public final class 체계도구 {
     static boolean 같음(int 번호, String 말) { return 명령해석기.같음(번호, 말); }
     static int 개수() { return 명령해석기.토큰수; }
     static void 실패(String 안내) { 명령해석기.결과=2; 단말.쓰기(안내); 단말.문자(10); }
-    static void 오류(int 값) { 명령해석기.오류(값); }
-    static void 수항목(String 이름, int 값) { 단말.쓰기(이름); 단말.수(값); 단말.문자(10); }
+    static void Fehla(int 값) { 명령해석기.Fehla(값); }
+    static void 수항목(String Nomen, int 값) { 단말.쓰기(Nomen); 단말.수(값); 단말.문자(10); }
     static int 숫자(int 번호, int 한도) {
         if (번호>=개수() || 명령해석기.길이[번호]==0) return -1;
         int 값=0;
@@ -47,7 +47,7 @@ public final class 체계도구 {
         if(!주소읽기(시작+1)){실패("Invalid IPv4 netmask");return;} int 가림=주소값;
         if(!주소읽기(시작+2)){실패("Invalid IPv4 gateway");return;}
         int 결과=보드.망설정(0,주소,가림,주소값);
-        if(결과<0) { 오류(결과); if(결과==-16)단말.쓰기("Close sockets and stop ftpd before changing address.\n"); }
+        if(결과<0) { Fehla(결과); if(결과==-16)단말.쓰기("Close sockets and stop ftpd before changing address.\n"); }
         else { 단말.쓰기("IPv4 configuration applied (until reboot)\n"); 망보기(); }
     }
     static void 망명령(boolean 아이피) {
@@ -87,7 +87,7 @@ public final class 체계도구 {
         for(int 자리=1;자리<개수();자리++) {
             if(같음(자리,"-c")){횟수=숫자(++자리,100);if(횟수<1){실패("ping: -c 1..100");return;}}
             else if(같음(자리,"-W")){제한=숫자(++자리,10);if(제한<1){실패("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(대상<0)대상=자리;else{실패("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(대상<0)대상=자리;else{실패("사용법: ping [-c 횟수] [-W Zekund] IPv4");return;}
         }
         if(대상<0 || !주소읽기(대상)){실패("ping: an IPv4 address is required (DNS is not configured)");return;}
         int 주소=주소값, 보낸수=0, 받은수=0, 누적=0, 최솟값=100000, 최댓값=0;
@@ -95,7 +95,7 @@ public final class 체계도구 {
         boolean 계속=true;
         for(int 순서=1;순서<=횟수 && 계속;순서++) {
             int 처리값=보드.응답보내기(주소,순서);
-            if(처리값<0){오류(처리값);break;}보낸수++;
+            if(처리값<0){Fehla(처리값);break;}보낸수++;
             int 시작=보드.밀리초();
             while(보드.응답읽기(0)==-11 && 보드.밀리초()-시작<제한)if(!기다림(1)){계속=false;break;}
             if(!계속)break;

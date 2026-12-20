@@ -31,14 +31,14 @@ def 글부호화(글):
 def 글해독(자료):
     return 자료.decode("utf-8")
 
-def 파일읽기(이름):
-    return 운영호출(운영체제.read, 이름)
+def 파일읽기(ateq):
+    return 운영호출(운영체제.read, ateq)
 
-def 파일쓰기(이름, 자료):
-    return 운영호출(운영체제.write, 이름, 자료)
+def 파일쓰기(ateq, 자료):
+    return 운영호출(운영체제.write, ateq, 자료)
 
-def 파일지우기(이름):
-    return 운영호출(운영체제.remove, 이름)
+def 파일지우기(ateq):
+    return 운영호출(운영체제.remove, ateq)
 
 def 전문통신열기(접속번호):
     return 운영호출(운영체제.udp_open, 접속번호)

@@ -20,16 +20,16 @@ class 실행오류(RuntimeError):
 
 def ýerine_ýetir_gabyjak_buýruk(인수):
     환경 = dict(os.environ, LC_ALL='C')
-    결과 = subprocess.run([str(baha) for baha in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    netije = subprocess.run([str(baha) for baha in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                          env=환경, timeout=180)
-    Mazmun_baha = 결과.stdout.decode('utf-8', 'replace')
-    if 결과.returncode:
+    Mazmun_baha = netije.stdout.decode('utf-8', 'replace')
+    if netije.returncode:
         raise 실행오류('buýruk näsazlyk_baha: ' + ' '.join(str(baha) for baha in 인수) + '\n' + Mazmun_baha[-10000:])
     return Mazmun_baha
 
 
 def alamat_baha(Mazmun_baha):
-    결과 = {}
+    netije = {}
     for setir in Mazmun_baha.splitlines():
         if '=' not in setir:
             continue
@@ -43,16 +43,16 @@ def alamat_baha(Mazmun_baha):
                 if 끝 == len(baha): baha = 읽은값
             except ValueError:
                 raise 실행오류('VirtualBox alamat_baha format_baha Hata: ' + setir)
-        결과[Ad] = baha
-    return 결과
+        netije[Ad] = baha
+    return netije
 
 
 def 등록목록(Mazmun_baha):
-    결과 = {}
+    netije = {}
     for setir in Mazmun_baha.splitlines():
         일치 = re.fullmatch(r'"(.*)" \{([0-9a-fA-F-]{36})\}', setir)
-        if 일치: 결과[일치.group(2).lower()] = 일치.group(1)
-    return 결과
+        if 일치: netije[일치.group(2).lower()] = 일치.group(1)
+    return netije
 
 
 def 검사합(Ýol):
@@ -74,12 +74,12 @@ class programma_programma_paneli:
     def Ýol(self, deň_derejeli_düwün_baha):
         if Path(deň_derejeli_düwün_baha).is_absolute() or '..' in Path(deň_derejeli_düwün_baha).parts:
             raise 실행오류('잘못된 관리 Ýol: ' + str(deň_derejeli_düwün_baha))
-        결과 = self.보관
+        netije = self.보관
         for 부분 in ['.vbox'] + list(Path(deň_derejeli_düwün_baha).parts):
-            if 부분 == '.vbox': 결과 = self.보관
-            else: 결과 = 결과 / 부분
-            if 결과.is_symlink(): raise 실행오류('Birikme 경로는 사용하지 않습니다: ' + str(결과))
-        return 결과
+            if 부분 == '.vbox': netije = self.보관
+            else: netije = netije / 부분
+            if netije.is_symlink(): raise 실행오류('Birikme 경로는 사용하지 않습니다: ' + str(netije))
+        return netije
 
     def Oka(self):
         Ýol = self.Ýol('state.json')

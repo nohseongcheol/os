@@ -13,11 +13,11 @@ int main(int 인수수,char **인수) {
     imel.lambar_kafa=망차례짧은수(fot_Daraja);imel.Adireshin_yanar_gizo.imel_Daraja=Hanyar_sadarwa_Lamba_mara(0x0a000202);
     const char 전문[]="C UDP ha";
     if(자료전문보내기(종단,전문,sizeof(전문)-1,0,(struct 통신주소 *)&imel,sizeof(imel))!=sizeof(전문)-1)return 5;
-    char mayar_da_martani[512];unsigned Tafiyar_da=밀리초();int 받은수;
+    char mayar_da_martani[512];unsigned Tafiyar_da=millisakan();int 받은수;
     do {
         받은수=자료전문받기(종단,mayar_da_martani,sizeof(mayar_da_martani),0,0,0);
         if(받은수<0&&오류번호!=다시시도오류)return 6;
-    } while(받은수<0&&(unsigned)(밀리초()-Tafiyar_da)<700);
+    } while(받은수<0&&(unsigned)(millisakan()-Tafiyar_da)<700);
     Rufe_Fayil(종단);if(받은수!=sizeof(전문)-1)return 7;
     for(int 수=0;수<받은수;수++)if(전문[수]!=mayar_da_martani[수])return 8;
     return 출력("C 네트워크 Tabbatar_da: UDP ha\n");

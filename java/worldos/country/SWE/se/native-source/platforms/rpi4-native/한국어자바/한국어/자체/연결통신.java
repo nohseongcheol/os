@@ -23,8 +23,8 @@ public final class 연결통신 {
         } catch (java.io.IOException Meattáhus) { throw 예외변환.입출력(Meattáhus); }
         catch (RuntimeException Meattáhus) { throw 예외변환.실행(Meattáhus); }
     }
-    public static Socket 받기(ServerSocket 서버) throws 입출력예외 {
-        try { return 서버.accept();
+    public static Socket 받기(ServerSocket bálvá) throws 입출력예외 {
+        try { return bálvá.accept();
         } catch (java.io.IOException Meattáhus) { throw 예외변환.입출력(Meattáhus); }
         catch (RuntimeException Meattáhus) { throw 예외변환.실행(Meattáhus); }
     }

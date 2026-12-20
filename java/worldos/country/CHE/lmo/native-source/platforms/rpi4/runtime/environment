@@ -26,6 +26,6 @@ else:
         p.error('실행 중인 환경은 내보낼 수 없습니다. 종료 후 다른 Linux에서 실행하세요')
     output = Path(a.output).resolve()
     if output == home or home in output.parents:
-        p.error('출력은 사용자 폴더 밖에 지정하세요')
+        p.error('출력은 사용자 Directory 밖에 지정하세요')
     subprocess.run(['tar', '--xattrs', '--acls', '--numeric-owner', '--sparse',
                     '-cpf', str(output), '-C', str(home.parent), home.name], check=True)

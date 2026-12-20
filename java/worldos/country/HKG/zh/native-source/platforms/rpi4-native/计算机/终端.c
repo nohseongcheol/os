@@ -251,3 +251,11 @@ void 终端热键(unsigned 已按下值){if(已按下值==1)创建条目();if(�
     if(动作==3){重绘();return 0;}终端条目=&窗口列列表[输出结果];if(!终端条目->是否存活中)return 0;
     if(动作==4)清空内容();if(动作==5||动作==6){unsigned 上一个项目=按钮列;终端指针(动作==5?8:16,0,0);按钮列=上一个项目;}return 1;
 }
+
+extern __typeof__(板终端) board_terminal __attribute__((alias("板终端")));
+extern __typeof__(终端字形) terminal_glyph __attribute__((alias("终端字形")));
+extern __typeof__(终端字节) terminal_byte __attribute__((alias("终端字节")));
+extern __typeof__(终端待处理) terminal_pending __attribute__((alias("终端待处理")));
+extern __typeof__(终端指针) terminal_pointer __attribute__((alias("终端指针")));
+extern __typeof__(终端热键) terminal_hotkey __attribute__((alias("终端热键")));
+extern __typeof__(终端输入模式) terminal_input_mode __attribute__((alias("终端输入模式")));

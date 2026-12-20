@@ -73,10 +73,10 @@ class tilts_3de4fe3a:
     def 실행틀(자신, pakete_dati):
         자신.informācijas_tehnoloģija_gaida[1] += struct.pack('!I', len(pakete_dati)) + pakete_dati
 
-    def pēda_pakete(자신, 방향, pakete_dati):
+    def pēda_pakete(자신, Virziens, pakete_dati):
         if not 자신.tvert or len(pakete_dati)<20: return
         Nobīde_VALUE=(pakete_dati[0]&15)*4
-        ievade_VALUE={'time':time.monotonic(),'direction':방향,'bytes':len(pakete_dati),'protocol':pakete_dati[9]}
+        ievade_VALUE={'time':time.monotonic(),'direction':Virziens,'bytes':len(pakete_dati),'protocol':pakete_dati[9]}
         if pakete_dati[9]==6 and len(pakete_dati)>=Nobīde_VALUE+20:
             원본자료,mērķis_dati_adrese,secība_numurs,확인번호,konfigurācija_Background_Intelligent_Transfer_Service,Logs=struct.unpack_from('!HHIIHH',pakete_dati,Nobīde_VALUE)
             ievade_VALUE.update(source=원본자료,destination=mērķis_dati_adrese,seq=secība_numurs,ack=확인번호,flags=konfigurācija_Background_Intelligent_Transfer_Service&255,window=Logs,

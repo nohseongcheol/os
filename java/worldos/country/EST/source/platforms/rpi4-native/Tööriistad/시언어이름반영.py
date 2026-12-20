@@ -20,12 +20,12 @@ def Täida_käsk():
     바꿀선언 = {UNIQUE_VALUE:nimetus_tabel[kirje_VALUE['Nimi_2']] for UNIQUE_VALUE,kirje_VALUE in deklaratsioon_tabel.items()
                 if kirje_VALUE['Nimi_2'] in nimetus_tabel and kirje_VALUE['Nimi_2'] not in SD}
     ühendus_tabel = {kirje_VALUE['Nimi_2']:nimetus_tabel[kirje_VALUE['Nimi_2']] for kirje_VALUE in deklaratsioon_tabel.values()
-              if kirje_VALUE.get('Ühendu')==4 and kirje_VALUE['종류'] in (8,9)
+              if kirje_VALUE.get('Ühendu')==4 and kirje_VALUE['tüüp'] in (8,9)
               and kirje_VALUE['Nimi_2'] in nimetus_tabel and kirje_VALUE['Nimi_2'] not in SD}
     # genereerima AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Ühendu 이름만 유지한다.
     머리 = ['/* Eesti lähe_puu 이름과 기존 arvuti Ühendu lepingu_väärtus. 자동 genereerima: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
-    머리 += ['#define '+새이름+' '+옛이름 for 옛이름,새이름 in sorted(ühendus_tabel.items())]
+    머리 += ['#define '+Uus_nimi+' '+옛이름 for 옛이름,Uus_nimi in sorted(ühendus_tabel.items())]
     머리 += ['#endif','']
     (Project_juur/'명명/기계연결이름.h').write_text('\n'.join(머리))
     Muudatused_Loend = defaultdict(dict)
@@ -36,17 +36,17 @@ def Täida_käsk():
     eirama_VALUE = []
     for Fail,muutma_VALUE in Muudatused_Loend.items():
         RADA = Path(Fail); 원본 = RADA.read_bytes(); andmed = 원본
-        for nihe_VALUE,(옛이름,새이름) in sorted(muutma_VALUE.items(),reverse=True):
+        for nihe_VALUE,(옛이름,Uus_nimi) in sorted(muutma_VALUE.items(),reverse=True):
             끝 = nihe_VALUE+len(옛이름.encode())
             if 원본[nihe_VALUE:끝] != 옛이름.encode():
                 eirama_VALUE.append((str(RADA.relative_to(Project_juur)),nihe_VALUE,옛이름));continue
-            andmed = andmed[:nihe_VALUE]+새이름.encode()+andmed[끝:]
-            LOG_kirje.append('{}\t{}\t{}\t{}'.format(RADA.relative_to(Project_juur),nihe_VALUE,옛이름,새이름))
+            andmed = andmed[:nihe_VALUE]+Uus_nimi.encode()+andmed[끝:]
+            LOG_kirje.append('{}\t{}\t{}\t{}'.format(RADA.relative_to(Project_juur),nihe_VALUE,옛이름,Uus_nimi))
         RADA.write_bytes(andmed)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')
     makro_VALUE = {kirje_VALUE['Nimi_2']:nimetus_tabel[kirje_VALUE['Nimi_2']] for kirje_VALUE in deklaratsioon_tabel.values()
-              if kirje_VALUE['종류']==501 and kirje_VALUE['Nimi_2'] in nimetus_tabel and kirje_VALUE['Nimi_2'] not in SD}
+              if kirje_VALUE['tüüp']==501 and kirje_VALUE['Nimi_2'] in nimetus_tabel and kirje_VALUE['Nimi_2'] not in SD}
     for RADA in sorted({Path(kirje_VALUE['Fail']) for kirje_VALUE in deklaratsioon_tabel.values()}):
         liin_Loend = RADA.read_text().splitlines(True); 이어짐 = False
         for INDEX,Joon in enumerate(liin_Loend):

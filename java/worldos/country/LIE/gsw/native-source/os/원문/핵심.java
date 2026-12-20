@@ -25,17 +25,17 @@ public final class 핵심 {
     public static void 시작() {
         문자단말.준비();
         문자단말.쓰기("JKOROS NATIVE JAVA\n");
-        문자단말.쓰기("자바 기계어 커널 시작\n");
-        if (장치.부팅표식() != 0x2badb002) {
+        문자단말.쓰기("Java 기계어 커널 시작\n");
+        if (Gräät.부팅표식() != 0x2badb002) {
             문자단말.쓰기("BAD MULTIBOOT MAGIC\n");
-            장치.정지();
+            Gräät.정지();
         }
-        if (!시험()) 장치.정지();
+        if (!시험()) Gräät.정지();
         if (기억공간.위쪽기억크기() < 15360) {
             문자단말.쓰기("At least 16 MiB RAM required\n");
-            장치.정지();
+            Gräät.정지();
         }
-        장치.사용자준비();
+        Gräät.사용자준비();
         문자단말.쓰기("USER ELF: ring 3 / paging / int 0x80\n");
         망장치구동기.준비();
         통신망.과정정리();

@@ -18,14 +18,14 @@ class 컴파일오류(Exception):
 class 자료읽기:
     def __init__(자신, tshedimosetso):
         자신.tshedimosetso = tshedimosetso
-        자신.위치 = 0
+        자신.felo = 0
 
     def 읽기(자신, boleele_Boleng):
-        if boleele_Boleng < 0 or 자신.위치 + boleele_Boleng > len(자신.tshedimosetso):
+        if boleele_Boleng < 0 or 자신.felo + boleele_Boleng > len(자신.tshedimosetso):
             raise 컴파일오류('잘린 mofuta_Boleng 또는 Taelo tshedimosetso')
-        결과 = 자신.tshedimosetso[자신.위치:자신.위치 + boleele_Boleng]
-        자신.위치 += boleele_Boleng
-        return 결과
+        botso = 자신.tshedimosetso[자신.felo:자신.felo + boleele_Boleng]
+        자신.felo += boleele_Boleng
+        return botso
 
     def 수(자신, fometa_Boleng):
         return struct.unpack('>' + fometa_Boleng, 자신.읽기(struct.calcsize('>' + fometa_Boleng)))[0]
@@ -90,34 +90,34 @@ class mofuta_Boleng:
         return 자신.mofuta_leina(mong_Boleng), 자신.문자(leina), 자신.문자(fometa_Boleng)
 
     def 속성읽기(자신, mmuisi_Boleng):
-        결과 = {}
+        botso = {}
         for _ in range(mmuisi_Boleng.수('H')):
             leina = 자신.문자(mmuisi_Boleng.수('H'))
-            결과[leina] = mmuisi_Boleng.읽기(mmuisi_Boleng.수('I'))
-        return 결과
+            botso[leina] = mmuisi_Boleng.읽기(mmuisi_Boleng.수('I'))
+        return botso
 
     def 멤버읽기(자신, mmuisi_Boleng):
-        결과 = []
+        botso = []
         for _ in range(mmuisi_Boleng.수('H')):
             letlelesega_tsenyo = mmuisi_Boleng.수('H')
             leina = 자신.문자(mmuisi_Boleng.수('H'))
             fometa_Boleng = 자신.문자(mmuisi_Boleng.수('H'))
-            결과.append((letlelesega_tsenyo, leina, fometa_Boleng, 자신.속성읽기(mmuisi_Boleng)))
-        return 결과
+            botso.append((letlelesega_tsenyo, leina, fometa_Boleng, 자신.속성읽기(mmuisi_Boleng)))
+        return botso
 
 
 def 형식읽기(dikwalwa_Boleng):
-    결과 = []
-    위치 = 0
-    while 위치 < len(dikwalwa_Boleng):
+    botso = []
+    felo = 0
+    while felo < len(dikwalwa_Boleng):
         for fometa_Boleng in ('Ljava/lang/String;', '[I', 'I', 'Z', 'B', 'C', 'S', 'V'):
-            if dikwalwa_Boleng.startswith(fometa_Boleng, 위치):
-                결과.append(fometa_Boleng)
-                위치 += len(fometa_Boleng)
+            if dikwalwa_Boleng.startswith(fometa_Boleng, felo):
+                botso.append(fometa_Boleng)
+                felo += len(fometa_Boleng)
                 break
         else:
             raise 컴파일오류('지원하지 않는 mofutatshedimosetso: ' + dikwalwa_Boleng)
-    return 결과
+    return botso
 
 
 def 함수형식(서술):

@@ -5,14 +5,14 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
-from 사용자통신시험 import 가상기계, 위치
+from 사용자통신시험 import 가상기계, logu
 from 자바시험 import 편집, 게스트파일
 
 def 실행():
-    결과 = {}
-    원문 = (위치.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
+    efetu = {}
+    원문 = (logu.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
     for 종류 in ('elf', 'iso'):
-        기계 = 가상기계(위치 / ('build/kernel.' + 종류), 종류, 망=False)
+        기계 = 가상기계(logu / ('build/kernel.' + 종류), 종류, 망=False)
         try:
             편집(기계, 'FileDemo.java', 원문)
             기계.명령('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
@@ -21,11 +21,11 @@ def 실행():
             목록 = 기계.명령('ls', ['java.txt  3 bytes'])
             Mannària = int(re.search(r'FileDemo.class\s+(\d+) bytes', 목록)[1])
             with tempfile.TemporaryDirectory(prefix='jkoros-stream-class-') as 임시:
-                폴더 = Path(임시)
-                게스트파일(기계, 2, Mannària, 폴더 / 'FileDemo.class')
-                호스트 = subprocess.check_output(['java', '-Xverify:all', '-cp', str(폴더), 'FileDemo'], cwd=str(폴더), universal_newlines=True)
+                cartella_de_documentos = Path(임시)
+                게스트파일(기계, 2, Mannària, cartella_de_documentos / 'FileDemo.class')
+                호스트 = subprocess.check_output(['java', '-Xverify:all', '-cp', str(cartella_de_documentos), 'FileDemo'], cwd=str(cartella_de_documentos), universal_newlines=True)
                 assert 호스트 == '65\n255\n66\n-1\nJAVA FILE IO PASS\n', 호스트
-                assert (폴더 / 'java.txt').read_bytes() == b'A\xffB'
+                assert (cartella_de_documentos / 'java.txt').read_bytes() == b'A\xffB'
             편집(기계, 'FileDemo.java', 원문.replace('output.write(65);', 'output.close(); output.write(65);'))
             기계.명령('javac FileDemo.java', ['Exit: 0'])
             기계.명령('java FileDemo', ['IOException: stream closed', 'Exit: 1'])
@@ -38,11 +38,11 @@ public class FileDemo {
             기계.명령('javac FileDemo.java', ['Exit: 0'])
             기계.명령('java FileDemo', ['FileNotFoundException', 'Exit: 1'])
             기계.명령('run hello recovered', ['Exit: 0'])
-            결과[종류] = 기계.기록.decode('utf-8', 'replace')
+            efetu[종류] = 기계.기록.decode('utf-8', 'replace')
         finally:
-            기계.닫기()
-        print('PASS:', 종류, '게스트 Java 파일 생성/이어쓰기/바이트/EOF/닫힘/실패/OpenJDK 교차 실행', flush=True)
-    (위치 / 'build/자바파일시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+            기계.Serra()
+        print('PASS:', 종류, '게스트 Java archìviu 생성/이어쓰기/바이트/EOF/닫힘/실패/OpenJDK 교차 실행', flush=True)
+    (logu / 'build/자바파일시험.json').write_text(json.dumps(efetu, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':
     실행()

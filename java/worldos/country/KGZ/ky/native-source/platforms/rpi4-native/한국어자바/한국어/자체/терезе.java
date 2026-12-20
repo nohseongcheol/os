@@ -2,7 +2,7 @@
 package 한국어.자체;
 /** 자체 JVM과 커널의 терезе 관리 기능에 직접 연결되는 терезе. */
 public final class терезе extends 화면구성요소 {
-    public терезе(String терезе_Наам, int 폭, int 높이) {
+    public терезе(String терезе_Наам, int 폭, int бийиктик) {
         throw new 상태예외("자체 JVM의 한국어 терезе 생성 기능이 필요합니다.");
     }
     public native void кошуу_элемент(화면구성요소 элемент_маани);

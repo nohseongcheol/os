@@ -22,10 +22,10 @@ def åbne_fjern(To_do_rod, compiler_værktøj, Arkiv_værktøj, Indstillinger, U
     Argumenter = Indstillinger + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', To_do_rod / 'fjern_VÆRDI', '-I', Udgang, '-I', sikker_Shell,
                     '-I', adgangskode_VÆRDI / 'inc', '-I', adgangskode_VÆRDI / 'src', '-isystem', '/usr/include/newlib']
-    def BIND_slutpunkt(Navn, sti_Liste, 접두):
+    def BIND_slutpunkt(Navn, sti_Liste, Præfiks):
         목적들 = []
         for Sti in sti_Liste:
-            destination_VÆRDI = Udgang / (접두 + Sti.stem + '.o')
+            destination_VÆRDI = Udgang / (Præfiks + Sti.stem + '.o')
             Udfør_kommando([compiler_værktøj] + Argumenter + ['-c', Sti, '-o', destination_VÆRDI])
             목적들.append(destination_VÆRDI)
         with tempfile.TemporaryDirectory(dir=str(Udgang)) as 임시:

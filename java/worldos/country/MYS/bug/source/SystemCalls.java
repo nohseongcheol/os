@@ -14,22 +14,22 @@ public final class SystemCalls {
     public static RandomAccessFile open(String path, String mode) throws IOException {
         return new RandomAccessFile(path, mode);
     }
-    public static int read(RandomAccessFile file, byte[] data) throws IOException {
-        return file.read(data);
+    public static int read(RandomAccessFile Attarong, byte[] data) throws IOException {
+        return Attarong.read(data);
     }
-    public static void write(RandomAccessFile file, byte[] data) throws IOException {
-        file.write(data);
+    public static void write(RandomAccessFile Attarong, byte[] data) throws IOException {
+        Attarong.write(data);
     }
-    public static void seek(RandomAccessFile file, long position) throws IOException {
-        file.seek(position);
+    public static void seek(RandomAccessFile Attarong, long position) throws IOException {
+        Attarong.seek(position);
     }
-    public static void sync(RandomAccessFile file) throws IOException {
-        file.getFD().sync();
+    public static void sync(RandomAccessFile Attarong) throws IOException {
+        Attarong.getFD().sync();
     }
-    public static void close(RandomAccessFile file) throws IOException {
-        file.close();
+    public static void close(RandomAccessFile Attarong) throws IOException {
+        Attarong.close();
     }
-    public static void remove(String path) throws IOException {
+    public static void Abbiyang_attarong(String path) throws IOException {
         Files.delete(Paths.get(path));
     }
     public static long size(String path) throws IOException {

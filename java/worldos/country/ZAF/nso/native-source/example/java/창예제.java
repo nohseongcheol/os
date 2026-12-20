@@ -9,7 +9,7 @@ import 한국어.자체.실행할일;
 import 한국어.자체.동작받이;
 import 한국어.자체.동작알림;
 
-/** 자체 커널의 Swing lefastere: nso 입력 → konope → faele_ya_MPALE_eb81d7d9 Sengwalwa mpshafatša. */
+/** 자체 커널의 Swing lefastere: nso Tlaleletšo → konope → faele_ya_MPALE_eb81d7d9 Sengwalwa mpshafatša. */
 public class 창예제 implements 실행할일, 동작받이 {
     private lefastere 인사창;
     private SMS_lefelwana leina_lefelwana;
@@ -26,7 +26,7 @@ public class 창예제 implements 실행할일, 동작받이 {
         인사창.oketša_elemente(인사말);
         인사창.oketša_elemente(new leibole("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.bontšha_lefastere();
-        출력.ngwala_mothaladi("GUI 예제 Lokišetša: 창예제");
+        출력.ngwala_mothaladi("GUI Mohlala Lokišetša: 창예제");
     }
 
     public void 인사하기() {

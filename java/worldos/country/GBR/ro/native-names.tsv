@@ -1,6 +1,8 @@
 original	localized	status
 _난수파일들	aleator_Fișiere	functional-proposal
 c문자열	C_șir	functional-proposal
+test_낱말	test_cuvânt	functional-proposal
+test_언어	test_Limbă	functional-proposal
 가닥	fir_VALUE	functional-proposal
 가닥객체	fir_obiect	functional-proposal
 가닥대상	fir_țintă	functional-proposal
@@ -20,14 +22,20 @@ c문자열	C_șir	functional-proposal
 가림값	mască_binară	functional-proposal
 가상기계	VM	functional-proposal
 가상기계들	Mașini_virtuale	functional-proposal
+가상상자	AdministratorVirtualBox	functional-proposal
+가상상자실행	PornireCuVirtualBox	functional-proposal
 가상주소	adresă_virtuală	functional-proposal
+가운데	mijloc	functional-proposal
 가져오기	TAKE_VALUE	functional-proposal
 가지	ramură_VALUE	functional-proposal
+가짜상자	SimulatorVirtualBox	functional-proposal
+간격	Spațiere	functional-proposal
 감시	monitor_VALUE	functional-proposal
 감시경로	monitor_cale	functional-proposal
 값	VALUE	functional-proposal
 값269	VALUE_269	functional-proposal
 값길이	VALUE_lungime	functional-proposal
+개발	dezvoltare	functional-proposal
 개발꾸러미	kit_de_dezvoltare	functional-proposal
 개발꾸러미내보내기	exporta_SDK	functional-proposal
 개발꾸러미번역	SDK_compilare	functional-proposal
@@ -39,6 +47,7 @@ c문자열	C_șir	functional-proposal
 객체	obiect_VALUE	functional-proposal
 객체참조	obiect_referință	functional-proposal
 갱신	reîmprospăta	functional-proposal
+거리	distanță	functional-proposal
 거부	respinge_VALUE	functional-proposal
 거짓	FALSE_VALUE	functional-proposal
 검사수	verifica_COUNT	functional-proposal
@@ -60,6 +69,7 @@ c문자열	C_șir	functional-proposal
 결과자료	KR_date	functional-proposal
 겹	suprapunere_VALUE	functional-proposal
 겹찾기	FIND_Dublare	functional-proposal
+경계	frontieră	functional-proposal
 경로	Cale	functional-proposal
 경로검사	verifica_cale	functional-proposal
 경로길이	cale_lungime	functional-proposal
@@ -72,6 +82,8 @@ c문자열	C_șir	functional-proposal
 경로이름	cale_nume	functional-proposal
 경로인수	cale_argument	functional-proposal
 경로확인	valida_cale	functional-proposal
+계산	sămădaș	functional-proposal
+계속	Continuă	functional-proposal
 계승	factorial	functional-proposal
 계층	strat_VALUE	functional-proposal
 고객	client_VALUE	functional-proposal
@@ -212,6 +224,8 @@ c문자열	C_șir	functional-proposal
 길이주소	lungime_adresa	functional-proposal
 길이포인터	lungime_cursor	functional-proposal
 깃발	fanion_VALUE	functional-proposal
+깊이	Adâncime	functional-proposal
+까닭	cauză	functional-proposal
 꺼내기	POP_VALUE	functional-proposal
 꼬리표들	Etichete_Listă	functional-proposal
 꾸러미	set	functional-proposal
@@ -235,6 +249,7 @@ c문자열	C_șir	functional-proposal
 끝표시	termina_un_apel_marcaj	functional-proposal
 끼워넣기	Inserare	functional-proposal
 나	SECOND_operand	functional-proposal
+나누기	împărțire	functional-proposal
 나눔	divizie_KR	functional-proposal
 나라	Country_VALUE	functional-proposal
 나형	SECOND_operand_Tip	functional-proposal
@@ -251,12 +266,15 @@ c문자열	C_șir	functional-proposal
 내용비우기	trunchia_TOC	functional-proposal
 내용시작	Conținut_buta	functional-proposal
 내용자료	sarcină_date	functional-proposal
+너비	lățime	functional-proposal
 넓은글자	caracter_larg	functional-proposal
 넘침	depășire_VALUE	functional-proposal
 넘침여부	depășire	functional-proposal
 네모그리기	Desen_dreptunghi	functional-proposal
 네트워크예제	ExempluRețea	functional-proposal
+넷째	patrulea	functional-proposal
 논리곱	AND	functional-proposal
+높이	înălțime	functional-proposal
 누르기	clic_buton	functional-proposal
 누름	apăsa_VALUE	functional-proposal
 다른매체	Altele_suport_fizic	functional-proposal
@@ -264,6 +282,7 @@ c문자열	C_șir	functional-proposal
 다른항목	Altele_intrare	functional-proposal
 다리	punte_VALUE	functional-proposal
 다리형	punte_Tip	functional-proposal
+다섯째	cincilea	functional-proposal
 다시	reîncerca_VALUE	functional-proposal
 다음	Următorul_element	functional-proposal
 다음가닥	Următorul_fir	functional-proposal
@@ -280,6 +299,7 @@ c문자열	C_șir	functional-proposal
 다음확인	verifica_Următorul_element	functional-proposal
 단계	fază_VALUE	functional-proposal
 단계수	fază_COUNT	functional-proposal
+단말	terminal	functional-proposal
 단말인가	sisteme_de_informații_Terminal	functional-proposal
 단어	Word_VALUE	functional-proposal
 단어값	Word_date	functional-proposal
@@ -296,9 +316,11 @@ c문자열	C_șir	functional-proposal
 대응	mapare_VALUE	functional-proposal
 대입	atribuire_VALUE	functional-proposal
 대화기록	transcriere	functional-proposal
+더하기	plus	functional-proposal
 덧붙이기	adăuga_VALUE	functional-proposal
 덧붙임	adăuga_mod	functional-proposal
 덧붙임여부	adăuga	functional-proposal
+덧셈	adunare	functional-proposal
 덩이	bloc_VALUE	functional-proposal
 도구	Instrumente	functional-proposal
 도구글자	instrument_caracter	functional-proposal
@@ -336,6 +358,8 @@ c문자열	C_șir	functional-proposal
 되돌림저장	punct_de_control	functional-proposal
 되돌림주소	adresă_de_întoarcere_în_buclă	functional-proposal
 되보내기	ecou_replică	functional-proposal
+둘	doi	functional-proposal
+둘째	secund	functional-proposal
 둘째값	SECOND_VALUE	functional-proposal
 둘째글자	SECOND_caracter	functional-proposal
 둘째사건	SECOND_eveniment	functional-proposal
@@ -344,6 +368,7 @@ c문자열	C_șir	functional-proposal
 둘째화면	SECOND_GUI	functional-proposal
 뒤	ÎNAPOI_VALUE	functional-proposal
 뒤길이	ÎNAPOI_VALUE_lungime	functional-proposal
+뒤로	Înapoi	functional-proposal
 뒤형	ÎNAPOI_VALUE_Tip	functional-proposal
 듣기	asculta_participant	functional-proposal
 듣는곳	Ascult_participant	functional-proposal
@@ -351,10 +376,13 @@ c문자열	C_șir	functional-proposal
 들어온수	Primit_COUNT	functional-proposal
 들어온연결	Primit_conexiune	functional-proposal
 등록	registru_intrare	functional-proposal
+등록목록	citeșteListaMașinilorÎnregistrate	functional-proposal
 따옴표	Citat	functional-proposal
+뜻	semnificație	functional-proposal
 라이브러리	bibliotecă	functional-proposal
 라이선스검토	licență_recenzie	functional-proposal
 로그	LOG_VALUE	functional-proposal
+리눅스시작	IntrareProcesLinux	functional-proposal
 마감	dată_limită_VALUE	functional-proposal
 마감시각	dată_limită_oră	functional-proposal
 마디	nod_VALUE	functional-proposal
@@ -410,6 +438,7 @@ c문자열	C_șir	functional-proposal
 명령방식	comandă_mod	functional-proposal
 명령시작	comandă_buta	functional-proposal
 명령실행	executa_shell_comandă	functional-proposal
+명령어	instrucțiune	functional-proposal
 명령위치	comandă_poziție	functional-proposal
 명령자료	comandă_date	functional-proposal
 명령주소	comandă_adresa	functional-proposal
@@ -454,6 +483,7 @@ c문자열	C_șir	functional-proposal
 묶인주소	limită_adresa	functional-proposal
 묶임	sisteme_de_informații_limită	functional-proposal
 문맥	context_VALUE	functional-proposal
+문서	Documentație	functional-proposal
 문서관리	manager_documente	functional-proposal
 문자값	cod_caracter	functional-proposal
 문자단말	SMS_Terminal	functional-proposal
@@ -472,6 +502,7 @@ c문자열	C_șir	functional-proposal
 문자자료	caracter_tampon	functional-proposal
 문자화면	caracter_afișa	functional-proposal
 문장	declarație_VALUE	functional-proposal
+밀리초	milisecundă	functional-proposal
 밑	BASE_VALUE	functional-proposal
 바깥전문보내기	trimite_extern_diagramă_informații	functional-proposal
 바꾸기	REPLACE_VALUE	functional-proposal
@@ -512,6 +543,7 @@ c문자열	C_șir	functional-proposal
 받음	accepta_conexiune	functional-proposal
 방송	difuza_VALUE	functional-proposal
 방식	metodă_mod	functional-proposal
+방향	Direcție	functional-proposal
 배열	ARRAY_VALUE	functional-proposal
 배열길이	ARRAY_lungime	functional-proposal
 배열돌려주기	restitui_ARRAY	functional-proposal
@@ -528,6 +560,7 @@ c문자열	C_șir	functional-proposal
 배치정책	Aspect_Policy	functional-proposal
 배치조건	Aspect_condiție	functional-proposal
 배치참조	Aspect_referință	functional-proposal
+배포	Distribuție	functional-proposal
 배포판	ediție_VALUE	functional-proposal
 번역	TRANSLATE_sursă	functional-proposal
 번역기	compilator_instrument	functional-proposal
@@ -641,6 +674,7 @@ c문자열	C_șir	functional-proposal
 빌드경로	generare_cale	functional-proposal
 빌드표식	generare_marcaj	functional-proposal
 빌드하기	generare	functional-proposal
+빼기	minus	functional-proposal
 뿌리	rădăcină_VALUE	functional-proposal
 뿌리주소	rădăcină_adresa	functional-proposal
 사각그림	dreptunghi_umple	functional-proposal
@@ -729,7 +763,10 @@ c문자열	C_șir	functional-proposal
 상호통신망규약사판인가	sisteme_de_informații_IPV_4_protocol	functional-proposal
 상호통신망등록	registru_IP	functional-proposal
 상호통신망받기	primi_cloud_pachet	functional-proposal
+새라이브러리	Bibliotecă_nouă	functional-proposal
 새번호	Număr_nou	functional-proposal
+새이름	Nume_nou	functional-proposal
+색	culoare	functional-proposal
 색인	LOOKUP_INDEX	functional-proposal
 생성	genera	functional-proposal
 서버	server_VALUE	functional-proposal
@@ -743,6 +780,7 @@ c문자열	C_șir	functional-proposal
 선택	selecție_VALUE	functional-proposal
 선택기	selector_a916db4e	functional-proposal
 선택사항	Opțiuni	functional-proposal
+설명	Descriere	functional-proposal
 설정	Setări	functional-proposal
 설정값	Setări_VALUE	functional-proposal
 설정경로	Setări_cale	functional-proposal
@@ -754,9 +792,11 @@ c문자열	C_șir	functional-proposal
 설정확인	verifica_Setări	functional-proposal
 설치	instala_VALUE	functional-proposal
 설치경로	instalare_cale	functional-proposal
+성공	succes	functional-proposal
 세로	Verticală_poziție	functional-proposal
 세로이동	Verticală	functional-proposal
 셈통	contor_VALUE	functional-proposal
+셋째	terț	functional-proposal
 셸	shell	functional-proposal
 셸과터미널	shell_AND_Terminal	functional-proposal
 셸대기중	shell_Aștept	functional-proposal
@@ -774,6 +814,8 @@ c문자열	C_șir	functional-proposal
 소유자	proprietar_obiect	functional-proposal
 소유종	proprietar	functional-proposal
 소유표식	Proprietate_marcaj	functional-proposal
+소켓	Socket	functional-proposal
+속도	viteză	functional-proposal
 속성	atribut_VALUE	functional-proposal
 속성값	atribut_date	functional-proposal
 속성들	atribute	functional-proposal
@@ -782,6 +824,7 @@ c문자열	C_șir	functional-proposal
 손님	invitat_VALUE	functional-proposal
 손잡이	handle_VALUE	functional-proposal
 송신	trimite_VALUE	functional-proposal
+수	număr	functional-proposal
 수16	întreg_16	functional-proposal
 수32	întreg_32	functional-proposal
 수거횟수	Colecție_COUNT	functional-proposal
@@ -789,6 +832,7 @@ c문자열	C_șir	functional-proposal
 수동연결	manual_conexiune	functional-proposal
 수동연결준비	Pregătiți_manual_conexiune	functional-proposal
 수들	COUNT_Listă	functional-proposal
+수량	cuantum	functional-proposal
 수문자	cifră_caracter	functional-proposal
 수신	primi_VALUE	functional-proposal
 수신대기정하기	set_primi_TIMEOUT	functional-proposal
@@ -804,6 +848,7 @@ c문자열	C_șir	functional-proposal
 수신하기	primi_mesaj	functional-proposal
 수신흐름	primi_flux	functional-proposal
 수용량	tampon_capacitate	functional-proposal
+수정	Modifică	functional-proposal
 순서	ordine_VALUE	functional-proposal
 순서들	ordine_Listă	functional-proposal
 순환	Ciclu_VALUE	functional-proposal
@@ -846,6 +891,7 @@ c문자열	C_șir	functional-proposal
 시작클래스	intrare_Clasă	functional-proposal
 시작하기	buta_sarcină	functional-proposal
 시피유권한	CPU_permisiune_nivel	functional-proposal
+시험	Teste	functional-proposal
 식	expresie_VALUE	functional-proposal
 식별값	cont_VALUE	functional-proposal
 식별자	identificator_VALUE	functional-proposal
@@ -901,6 +947,7 @@ c문자열	C_șir	functional-proposal
 씨	C_sursă	functional-proposal
 씨앗	valoare_inițială	functional-proposal
 씨앗상태	adăugare_sursă_Stare	functional-proposal
+아래	Jos	functional-proposal
 아이피	adresă_IP	functional-proposal
 안내문	solicita	functional-proposal
 안내분류	ajutor_zonă	functional-proposal
@@ -945,6 +992,7 @@ c문자열	C_șir	functional-proposal
 연결끊기	deconecta	functional-proposal
 연결다리	punte	functional-proposal
 연결닫기	închide_conexiune	functional-proposal
+연결됨	Conectat	functional-proposal
 연결요청처리	handle_conexiune_cerere	functional-proposal
 연결장치	conexiune_mobil	functional-proposal
 연결접속번호	TCP_muta	functional-proposal
@@ -985,6 +1033,7 @@ c문자열	C_șir	functional-proposal
 예외종	excepție_Clasă	functional-proposal
 예외참조	excepție_referință	functional-proposal
 예외처리	handle_excepție	functional-proposal
+예제	exemplu	functional-proposal
 오류	eroare	functional-proposal
 오류값	cod_de_eroare	functional-proposal
 오류번호	număr_de_eroare	functional-proposal
@@ -1008,6 +1057,7 @@ c문자열	C_șir	functional-proposal
 외부접속안내	extern_conexiune_ghid	functional-proposal
 외부참조	extern_referință	functional-proposal
 왼	LEFT_VALUE	functional-proposal
+왼쪽	stâng	functional-proposal
 요구	cerință_VALUE	functional-proposal
 요소	element_VALUE	functional-proposal
 요약	rezumat_VALUE	functional-proposal
@@ -1053,6 +1103,8 @@ c문자열	C_șir	functional-proposal
 원소형식	componentă	functional-proposal
 원천	moștenit_sursă	functional-proposal
 원천파일	moștenit_sursă_Fișiere	functional-proposal
+웹	Web	functional-proposal
+위	Sus	functional-proposal
 위쪽기억크기	UPPER_Memorie_dimensiona	functional-proposal
 위치	Poziție	functional-proposal
 위치값	poziție_VALUE	functional-proposal
@@ -1069,6 +1121,7 @@ c문자열	C_șir	functional-proposal
 유형	Tip_zonă	functional-proposal
 유효무리식별자	eficient_grup_identificator	functional-proposal
 유효사용자식별자	eficient_UID	functional-proposal
+음수	Negativ	functional-proposal
 응답	replică	functional-proposal
 응답길이	răspuns_lungime	functional-proposal
 응답끝점	răspuns_participant	functional-proposal
@@ -1116,6 +1169,7 @@ c문자열	C_șir	functional-proposal
 이전토막	Anteriorul_bloc	functional-proposal
 이전항목	Anteriorul	functional-proposal
 이파일대응	mapare_fișier	functional-proposal
+이후	După	functional-proposal
 인수	Argumente	functional-proposal
 인수기억	argument_Memorie	functional-proposal
 인수목록	argument_Listă	functional-proposal
@@ -1144,7 +1198,10 @@ c문자열	C_șir	functional-proposal
 읽기작업	Reader	functional-proposal
 읽기전용	doar_în_citire_VALUE	functional-proposal
 읽기전용값	doar_în_citire_cod	functional-proposal
+읽은값	valoareCitită	functional-proposal
 임시파일	fișier_temporar	functional-proposal
+입력	intrare	functional-proposal
+입력줄	Rând_de_intrare	functional-proposal
 입력칸	câmp_text	functional-proposal
 입력파일	fișier_de_intrare	functional-proposal
 입력흐름	flux_de_intrare	functional-proposal
@@ -1178,6 +1235,7 @@ c문자열	C_șir	functional-proposal
 자리	index_de_poziție	functional-proposal
 자리값	INDEX_VALUE	functional-proposal
 자릿값	cifră	functional-proposal
+자바	Java	functional-proposal
 자바개발환경	IDE_Java	functional-proposal
 자식	copil_VALUE	functional-proposal
 자식공간	copil_SPAȚIU	functional-proposal
@@ -1276,6 +1334,7 @@ c문자열	C_șir	functional-proposal
 접근값	acces_VALUE	functional-proposal
 접근권한	permisiuni	functional-proposal
 접근표시	acces_marcaj	functional-proposal
+접두	Prefix	functional-proposal
 접면수	interfață_COUNT	functional-proposal
 접속	conexiune_e05f319b	functional-proposal
 접속번호	număr_port	functional-proposal
@@ -1296,6 +1355,7 @@ c문자열	C_șir	functional-proposal
 정수저장	Store_întreg	functional-proposal
 정수형	întreg_Tip	functional-proposal
 정의	Definiție_VALUE	functional-proposal
+정적	Static	functional-proposal
 정확	sisteme_de_informații_EXACT	functional-proposal
 정확한값	EXACT_VALUE	functional-proposal
 제거	elimina_intrare	functional-proposal
@@ -1309,7 +1369,9 @@ c문자열	C_șir	functional-proposal
 제어연결	control	functional-proposal
 제어열처리	handle_control_SEQUENCE	functional-proposal
 제이코로스	JGbrOS	functional-proposal
+제한	Limită	functional-proposal
 제한시간	limită_de_timp	functional-proposal
+조각	crâmpei	functional-proposal
 조건	condiție	functional-proposal
 조회	interoga_VALUE	functional-proposal
 종	Clasă_Definiție	functional-proposal
@@ -1319,6 +1381,7 @@ c문자열	C_șir	functional-proposal
 종료	ieși_program	functional-proposal
 종료값	ieși_cod	functional-proposal
 종료정책	Policy	functional-proposal
+종류	tipar	functional-proposal
 종부모	Clasă_Definiție_părinte	functional-proposal
 종상태	Clasă_Definiție_Stare	functional-proposal
 종수	Clasă_Definiție_COUNT	functional-proposal
@@ -1329,6 +1392,7 @@ c문자열	C_șir	functional-proposal
 종접면수	Clasă_interfață_COUNT	functional-proposal
 종찾기	FIND_Clasă_Definiție	functional-proposal
 종크기	Clasă_Definiție_dimensiona	functional-proposal
+좌표	coordonată	functional-proposal
 좌표쌍	pereche_de_coordonate	functional-proposal
 주기억파일체계	Memorie_sistem_de_fișiere	functional-proposal
 주변장치	accesoriu	functional-proposal
@@ -1346,6 +1410,7 @@ c문자열	C_șir	functional-proposal
 주소길이주소	adresa_lungime_adresa	functional-proposal
 주소문자	adresa_caracter	functional-proposal
 주소바이트	adresa_byte	functional-proposal
+주소범위	Interval_de_adresă	functional-proposal
 주소변환제어	adresa_Traducere_control	functional-proposal
 주소설정	set_adresa	functional-proposal
 주소쓰기	scriere_adresa	functional-proposal
@@ -1410,6 +1475,7 @@ c문자열	C_șir	functional-proposal
 쪽크기	dimensiune_pagină	functional-proposal
 쪽표	pagina_tabel	functional-proposal
 차례	SEQUENCE_VALUE	functional-proposal
+차이	diferență	functional-proposal
 참	TRUE_VALUE	functional-proposal
 참거짓	Boolean_VALUE	functional-proposal
 참조	referință	functional-proposal
@@ -1445,11 +1511,13 @@ c문자열	C_șir	functional-proposal
 처리차례	procesare_ordine	functional-proposal
 처리한도	buget	functional-proposal
 첨자	indice_VALUE	functional-proposal
+첫째	prim	functional-proposal
 체계	sistem_de_operare_VALUE	functional-proposal
 체계도구	sistem_instrument	functional-proposal
 체계이름	sistem_nume	functional-proposal
 체계정보	sistem_Detalii	functional-proposal
 체계조회	interoga_sistem	functional-proposal
+초	secundă	functional-proposal
 초기	stare_inițială	functional-proposal
 초점	Focalizat	functional-proposal
 초점알리기	semnal_Focalizat	functional-proposal
@@ -1457,6 +1525,8 @@ c문자열	C_șir	functional-proposal
 총량	total_capacitate	functional-proposal
 총수	total_COUNT	functional-proposal
 최근	recent_VALUE	functional-proposal
+최대	maxim	functional-proposal
+최소	minimum	functional-proposal
 추가	adăuga_intrare	functional-proposal
 추적기록	jurnal_de_urmărire	functional-proposal
 출력	Rezultat	functional-proposal
@@ -1535,6 +1605,7 @@ c문자열	C_șir	functional-proposal
 통과수	transfera_COUNT	functional-proposal
 통로	Canal_intrare	functional-proposal
 통로번호	Canal	functional-proposal
+통신	chinologhie	functional-proposal
 통신기억	rețea_Memorie	functional-proposal
 통신다리	punte_3de4fe3a	functional-proposal
 통신다리항목	punte_intrare	functional-proposal
@@ -1564,6 +1635,7 @@ c문자열	C_șir	functional-proposal
 통신종단점만들기	crea_participant	functional-proposal
 통신주소묶기	BIND_adresa	functional-proposal
 통신창구	rețea_muta	functional-proposal
+특수	Special	functional-proposal
 특수문자	caracter_special	functional-proposal
 틀	cadru_INDEX	functional-proposal
 틀스택	cadru_Teanc	functional-proposal
@@ -1695,13 +1767,17 @@ c문자열	C_șir	functional-proposal
 프로그램머리크기	program_Antet_dimensiona	functional-proposal
 프로그램머리항목크기	program_Antet_intrare_dimensiona	functional-proposal
 프로그램실행	rula_program	functional-proposal
+플래그	Fanioane	functional-proposal
 필드	valoare_câmp	functional-proposal
 필드상수	câmp_constantă	functional-proposal
 필드수	câmp_COUNT	functional-proposal
 필드이름	nume_de_câmp	functional-proposal
+하나	unu	functional-proposal
+하드웨어	hardware	functional-proposal
 한국	Regatul_Unit	functional-proposal
 한국어	Română	functional-proposal
 한단계실행	executa_pas	functional-proposal
+한쌍	pereche	functional-proposal
 할당	aloca_Stocare	functional-proposal
 할당마당	alocare_Arenă	functional-proposal
 할일	sarcină_Acțiune	functional-proposal
@@ -1779,6 +1855,7 @@ c문자열	C_șir	functional-proposal
 호스트시작	gazdă_boot	functional-proposal
 호스트주소	gazdă_adresa	functional-proposal
 호출틀	cadru	functional-proposal
+화면	ecran	functional-proposal
 화면갈무리	captură_de_ecran	functional-proposal
 화면마당	desktop	functional-proposal
 화면요소	widget	functional-proposal
@@ -1798,11 +1875,13 @@ c문자열	C_șir	functional-proposal
 확장	extensie_VALUE	functional-proposal
 확장오류	extensie_eroare	functional-proposal
 확정	comitere_VALUE	functional-proposal
+환경	Mediu	functional-proposal
 활동시각	Activitate	functional-proposal
 활성	Activ	functional-proposal
 활성인가	sisteme_de_informații_Activ	functional-proposal
 활성화	activa	functional-proposal
 회전	rotație_COUNT	functional-proposal
+후보	candidat	functional-proposal
 흐름	flux_VALUE	functional-proposal
 흐름목록	Fluxuri	functional-proposal
 흐름쓰기	scriere_flux	functional-proposal

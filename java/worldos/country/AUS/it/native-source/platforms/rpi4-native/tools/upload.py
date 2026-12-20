@@ -9,6 +9,6 @@ if __name__ == '__main__':
     app_Launcher.run_module('Upload_File', run_name='__main__', alter_sys=True)
 else:
     implementazione = INCLUDI_VALORE.import_module('Upload_File')
-    mapping_VALORE = {'data': 'dati', 'i': '순번', 'name': 'Nome', 'c': 'punto_di_codice', 'p': 'dati_funzione', 'args': 'argomento_array'}
+    mapping_VALORE = {'data': 'dati', 'i': 'indiceOrdinale', 'name': 'Nome', 'c': 'punto_di_codice', 'p': 'dati_funzione', 'args': 'argomento_array'}
     for Indietro_articolo, Regolari_articolo in mapping_VALORE.items():
         if hasattr(implementazione, Regolari_articolo): globals()[Indietro_articolo] = getattr(implementazione, Regolari_articolo)

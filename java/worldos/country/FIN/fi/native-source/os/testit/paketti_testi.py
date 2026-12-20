@@ -8,7 +8,7 @@ with tempfile.TemporaryDirectory(prefix='jkoros-packet-test-') as 임시:
     Directory_ARVO = Path(임시)
     rajattu_alue_ARVO = Directory_ARVO / '시험장치.java'
     rajattu_alue_ARVO.write_text('''
-class laite_ARVO { static int aikaleima_ARVO; static int 밀리초() { return aikaleima_ARVO++; } static void 잠시양보() {} }
+class laite_ARVO { static int aikaleima_ARVO; static int millisekunti() { return aikaleima_ARVO++; } static void 잠시양보() {} }
 class SMS_Pääte { static void Kirjoitus(String ARVO) {} static void kirjoitus_numero(int ARVO) {} }
 class verkko_ohjain {
     static int 입출력기준주소 = 1, lähettää_LASKE, saada_LASKE;

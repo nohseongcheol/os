@@ -74,6 +74,16 @@
     "workspace": "作業場",
     "write": "書く"
   },
+  "posix_identifiers": {
+    "open": "開く",
+    "read": "読む",
+    "write": "書く",
+    "close": "閉じる",
+    "seek": "位置を移す",
+    "sync": "記録を同期する",
+    "remove": "削除する",
+    "connect": "接続する"
+  },
   "untranslated": [],
   "native_review": "pending",
   "independent_sources": true,

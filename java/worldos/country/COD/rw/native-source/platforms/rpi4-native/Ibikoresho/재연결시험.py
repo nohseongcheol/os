@@ -38,9 +38,9 @@ def ihuriro():
             # Only the extracted test copy is modified. The actual vendored source stays unchanged.
             번역기 = Inkomoko / 'vendor/tinycc/libtcc.c'
             igihimba_cy_umwandiko = 번역기.read_text()
-            위치 = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
-            assert igihimba_cy_umwandiko.count(위치) == 1
-            번역기.write_text(igihimba_cy_umwandiko.replace(위치, 위치 + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
+            umwanya = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
+            assert igihimba_cy_umwandiko.count(umwanya) == 1
+            번역기.write_text(igihimba_cy_umwandiko.replace(umwanya, umwanya + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
             재연결('modified-tinycc.log', ['--tinycc', '--sdk', str(인수.sdk.resolve()),
                                          '--libassh-archive', 'build/relinked/libassh.a'])
             ishusho_agaciro = Inkomoko / 'build/relinked/kernel8.img'
@@ -76,10 +76,10 @@ def ihuriro():
                 for 자리 in range(0, len(시험), 64):
                     kohereza(시험[자리:자리+64].hex(), b'hex> ')
                 assert b'LOADED' in kohereza('.')
-                결과 = kohereza('cc /relink.c -o /relink')
-                assert b'Compiled native ARM64 ELF' in 결과, 결과
-                결과 = kohereza('run /relink')
-                assert b'LGPL_RELINKED_TINYCC_2026' in 결과 and b'exit 0' in 결과, 결과
+                Igisubizo = kohereza('cc /relink.c -o /relink')
+                assert b'Compiled native ARM64 ELF' in Igisubizo, Igisubizo
+                Igisubizo = kohereza('run /relink')
+                assert b'LGPL_RELINKED_TINYCC_2026' in Igisubizo and b'exit 0' in Igisubizo, Igisubizo
                 raporo_agaciro['checks'].append('Booted modified kernel; guest cc compiled source requiring new macro; resulting ELF executed')
             finally:
                 ihitamo_agaciro.close()

@@ -7,7 +7,7 @@ from bajarmoq_buyruq import Project_ildiz,Buyruq
 def Bajarish():
     ko_chirish_joyi_VALUE_holat=Project_ildiz/'build/verification/swing';ko_chirish_joyi_VALUE_holat.mkdir(parents=True,exist_ok=True)
     Sinf_yo_l=Project_ildiz/'build/verification/new-java';Sinf_yo_l.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(Project_ildiz/'dist/jkoros-native-korean.jar'),'-d',str(Sinf_yo_l),str(Project_ildiz/'시험/자바/스윙시험.java'),str(Project_ildiz/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(Project_ildiz/'dist/jkoros-native-korean.jar'),'-d',str(Sinf_yo_l),str(Project_ildiz/'시험/Java/스윙시험.java'),str(Project_ildiz/'시험/Java/한글창시험.java')])
     tasdiq_hisobot={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((Project_ildiz/'build/kernel8.img').read_bytes()).hexdigest()};LOG_satr=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

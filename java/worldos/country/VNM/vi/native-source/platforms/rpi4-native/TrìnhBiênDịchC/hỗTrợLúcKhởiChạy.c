@@ -19,3 +19,5 @@ unsigned miliGiây(void){return pk_ticks_ms();}
 int chờBảnVẽCho(void){return pk_graphics_wait();}
 int rộngMànHình(void){return đọcRộngMànHình();}
 int caoMànHình(void){return đọcCaoMànHình();}
+
+extern __typeof__(bắtChạyNgườiDùng) user_start __attribute__((alias("bắtChạyNgườiDùng")));

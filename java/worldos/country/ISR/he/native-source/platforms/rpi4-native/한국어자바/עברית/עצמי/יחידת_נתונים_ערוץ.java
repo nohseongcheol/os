@@ -5,7 +5,7 @@ package עברית.עצמי;
 public final class יחידת_נתונים_ערוץ {
     private final java.net.DatagramSocket תקן_משתתף;
     private יחידת_נתונים_ערוץ(int מספר_יציאה) throws קלט_פלט_חריגה {
-        try { תקן_משתתף = 통신.פתח(מספר_יציאה);
+        try { תקן_משתתף = תקשורת.פתח(מספר_יציאה);
         } catch (java.io.IOException שגיאה) { throw המר_חריגה.קלט_פלט(שגיאה); }
         catch (RuntimeException שגיאה) { throw המר_חריגה.לבצע_פקודה(שגיאה); }
     }
@@ -15,21 +15,21 @@ public final class יחידת_נתונים_ערוץ {
         catch (RuntimeException שגיאה) { throw המר_חריגה.לבצע_פקודה(שגיאה); }
     }
     public void שלח(String למען, int מספר_יציאה, String נתונים) throws קלט_פלט_חריגה {
-        try { 통신.שלח(תקן_משתתף, למען, מספר_יציאה, נתונים);
+        try { תקשורת.שלח(תקן_משתתף, למען, מספר_יציאה, נתונים);
         } catch (java.io.IOException שגיאה) { throw המר_חריגה.קלט_פלט(שגיאה); }
         catch (RuntimeException שגיאה) { throw המר_חריגה.לבצע_פקודה(שגיאה); }
     }
     public String לקבל() throws קלט_פלט_חריגה {
-        try { return 통신.לקבל(תקן_משתתף);
+        try { return תקשורת.לקבל(תקן_משתתף);
         } catch (java.io.IOException שגיאה) { throw המר_חריגה.קלט_פלט(שגיאה); }
         catch (RuntimeException שגיאה) { throw המר_חריגה.לבצע_פקודה(שגיאה); }
     }
-    public void פסק_זמן(int 밀리초) throws קלט_פלט_חריגה {
-        try { 통신.פסק_זמן(תקן_משתתף, 밀리초);
+    public void פסק_זמן(int אלפית_שנייה) throws קלט_פלט_חריגה {
+        try { תקשורת.פסק_זמן(תקן_משתתף, אלפית_שנייה);
         } catch (java.io.IOException שגיאה) { throw המר_חריגה.קלט_פלט(שגיאה); }
         catch (RuntimeException שגיאה) { throw המר_חריגה.לבצע_פקודה(שגיאה); }
     }
     public int מספר_יציאה() { return תקן_משתתף.getLocalPort(); }
     public boolean מערכות_מידע_נסגר() { return תקן_משתתף.isClosed(); }
-    public void סגירה() { 통신.סגירה(תקן_משתתף); }
+    public void סגירה() { תקשורת.סגירה(תקן_משתתף); }
 }

@@ -8,7 +8,7 @@ import java.util.Map;
 public final class mrežni_sloj {
     @FunctionalInterface
     public interface 자료처리기 {
-        void Proces_VALUE_unos(byte[] podaci, int Pokreni, int 길이);
+        void Proces_VALUE_unos(byte[] podaci, int Pokreni, int duljina);
     }
 
     private final Map<Integer, 자료처리기> 이더넷처리기 = new HashMap<Integer, 자료처리기>();

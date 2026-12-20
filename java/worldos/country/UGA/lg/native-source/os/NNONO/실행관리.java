@@ -60,7 +60,7 @@ public final class 실행관리 {
         for (int 번호 = 0; 번호 < 개수; 번호++) {
             int 표 = Fayiro + 표위치 + 번호 * 32;
             int 종류 = 수(표);
-            if (종류 == 2 || 종류 == 3) return -8; // 동적 연결/해석기 미지원
+            if (종류 == 2 || 종류 == 3) return -8; // 동적 Weyungeko/해석기 미지원
             if (종류 != 1) continue;
             int 위치 = 수(표 + 4), 주소 = 수(표 + 8), 파일크기 = 수(표 + 16), 기억크기 = 수(표 + 20);
             int 정렬 = 수(표 + 28);
@@ -98,17 +98,17 @@ public final class 실행관리 {
             for (int 바이트 = 0; 바이트 < 파일크기; 바이트++) 장치.기억쓰기(목적 + 바이트, 장치.기억읽기(원본 + 바이트));
         }
         인수수 = 0;
-        int 저장 = 인수시작;
+        int Seevinga = 인수시작;
         while (끝 < 길이) {
             while (끝 < 길이 && 입력[끝] == ' ') 끝++;
             if (끝 == 길이) break;
             if (인수수 == 인수주소.length) return -22;
             Tandika = 끝;
             while (끝 < 길이 && 입력[끝] != ' ') 끝++;
-            인수주소[인수수++] = 저장;
-            수쓰기(저장, 끝 - Tandika);
-            for (int 글자 = Tandika; 글자 < 끝; 글자++) 수쓰기(저장 + 4 + (글자 - Tandika) * 4, 입력[글자]);
-            저장 += 4 + (끝 - Tandika) * 4;
+            인수주소[인수수++] = Seevinga;
+            수쓰기(Seevinga, 끝 - Tandika);
+            for (int 글자 = Tandika; 글자 < 끝; 글자++) 수쓰기(Seevinga + 4 + (글자 - Tandika) * 4, 입력[글자]);
+            Seevinga += 4 + (끝 - Tandika) * 4;
         }
         통신망.과정정리();
         파일서술자관리.과정시작();

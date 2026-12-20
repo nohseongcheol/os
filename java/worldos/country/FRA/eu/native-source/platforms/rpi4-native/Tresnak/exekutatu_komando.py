@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(Testua):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', Testua):
         raise argparse.ArgumentTypeError('bereizmen_balio formatu_balio: 1920x1080')
-    너비, 높이 = map(int, Testua.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('Laguntza_balio klip: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    zabalera, altuera = map(int, Testua.split('x'))
+    if not (640 <= zabalera <= 1920 and 480 <= altuera <= 1080):
+        raise argparse.ArgumentTypeError('Laguntza_balio klip: zabalera 640~1920, altuera 480~1080')
+    return zabalera, altuera
 
 
 def Komandoa(bereizmen_balio=(640, 480)):
@@ -61,10 +61,10 @@ def Komandoa(bereizmen_balio=(640, 480)):
     지원목록 = subprocess.check_output(horma_paper_balio + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = 해상도읽기('{}x{}'.format(*bereizmen_balio))
+    zabalera, altuera = 해상도읽기('{}x{}'.format(*bereizmen_balio))
     return horma_paper_balio + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
-                   '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
+                   '-global', 'bcm2835-fb.xres=' + str(zabalera),
+                   '-global', 'bcm2835-fb.yres=' + str(altuera), '-kernel',
                    str(Project_erro / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
 
@@ -84,7 +84,7 @@ def Exekutatu_2():
     analizatzaile.add_argument('--pip', action='store_true', help='PyPI iturburu_zuhaitz multzo 중계 Exekutatu_2 (--network 필요, MicroPython 호환 소스만)')
     analizatzaile.add_argument('--pip-port', type=int, default=8027, help='multzo 중계의 localhost TCP 포트')
     analizatzaile.add_argument('--pip-cache', type=Path, default=Project_erro/'build/pip-cache')
-    analizatzaile.add_argument('--pip-offline', action='store_true', help='이미 받은 배포 파일만 제공')
+    analizatzaile.add_argument('--pip-offline', action='store_true', help='이미 받은 Banaketa 파일만 제공')
     arg_matrize = analizatzaile.parse_args()
     if arg_matrize.remote:
         arg_matrize.network=True

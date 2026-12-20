@@ -21,7 +21,7 @@ public final class laite_ARVO {
     public static native void Valmistele_käyttäjä_ohjelma();
     public static native void käyttäjä_selvittää_Sisällys();
     public static native int suorittaa_käyttäjä_ohjelma(int merkintä_OSOITE, int operandi_Pino_OSOITE);
-    public static native int 밀리초();
+    public static native int millisekunti();
     public static native int 사용자남은밀리초();
     public static native int suoritettava_tiedosto_nippu();
     public static native int suoritettava_tiedosto_nippu_muuttaa_kokoa();

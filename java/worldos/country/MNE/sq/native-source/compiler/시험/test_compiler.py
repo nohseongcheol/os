@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.direktori_VALUE = Path(self.임시.name)
 
-    def ndërtoj_burim(self, BURIMI, 추가=None, 성공=True, objektiv='linux', 내보냄=None):
+    def ndërtoj_burim(self, BURIMI, 추가=None, sukses=True, objektiv='linux', 내보냄=None):
         shteg_Listë = []
         for Emër, Përmbajtje_VALUE in dict({'시험': BURIMI}, **(추가 or {})).items():
             POZICIONI = self.direktori_VALUE / (Emër + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: Komanda += ['--export', 내보냄]
         llogaritje = subprocess.run(Komanda + shteg_Listë,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if sukses:
             self.assertEqual(llogaritje.returncode, 0, llogaritje.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(llogaritje.returncode, 0)
@@ -42,7 +42,7 @@ class 네이티브시험(unittest.TestCase):
                        [str(POZICIONI) for POZICIONI in self.direktori_VALUE.glob('*.java')], check=True, timeout=30)
         기대 = subprocess.run(['java', '-cp', str(self.direktori_VALUE), 'pritës'], timeout=5).returncode
         aktual_të_dhëna = self.실행결과()
-        self.assertGreaterEqual(aktual_të_dhëna, 0, '신호로 종료됨 (샌드박스의 32비트 syscall 제한 여부 verifikoj)')
+        self.assertGreaterEqual(aktual_të_dhëna, 0, '신호로 종료됨 (샌드박스의 32비트 syscall Limiti 여부 verifikoj)')
         self.assertEqual(aktual_të_dhëna, 기대)
 
     def test_정수연산과이동(self):
@@ -131,9 +131,9 @@ class 네이티브시험(unittest.TestCase):
 
     def test_wide지역변수(self):
         deklarata = '\n'.join('int VALUE{} = {};'.format(INDEX, INDEX) for INDEX in range(270))
-        덧셈 = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
+        shto = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
         self.자바대조('public class 시험 { public static int Ekzekuto() {' + deklarata +
-                    'VALUE_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'VALUE269 += 300; return (' + shto + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for trupi_VALUE in 경우들:
             with self.subTest(trupi_VALUE=trupi_VALUE):
-                self.ndërtoj_burim('public class 시험 { ' + trupi_VALUE + ' }', 성공=False)
+                self.ndërtoj_burim('public class 시험 { ' + trupi_VALUE + ' }', sukses=False)
 
     def test_실패시기존출력보존(self):
         출력 = self.direktori_VALUE / 'native'
         출력.write_bytes(b'original-output')
-        self.ndërtoj_burim('public class 시험 { public static int Ekzekuto() { return missing; } }', 성공=False)
+        self.ndërtoj_burim('public class 시험 { public static int Ekzekuto() { return missing; } }', sukses=False)
         self.assertEqual(출력.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.direktori_VALUE / 'native')]))
         # përdorues ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.ndërtoj_burim('public class 시험 { public static int Ekzekuto() { return pajisje_VALUE.포트읽기(1); } }',
-                    {'pajisje_VALUE': 'public class pajisje_VALUE { public static native int 포트읽기(int VALUE); }'}, 성공=False, objektiv='user')
+                    {'pajisje_VALUE': 'public class pajisje_VALUE { public static native int 포트읽기(int VALUE); }'}, sukses=False, objektiv='user')
 
     def test_내보내기검증(self):
         BURIMI = 'public class 시험 { public static int Ekzekuto() { return 0; } static int 호출(int VALUE) { return VALUE; } }'
         self.ndërtoj_burim(BURIMI, objektiv='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.direktori_VALUE / 'native')]))
-        self.ndërtoj_burim(BURIMI, 성공=False, 내보냄='bad;name=시험.호출')
-        self.ndërtoj_burim(BURIMI, 성공=False, 내보냄='missing=시험.없음')
+        self.ndërtoj_burim(BURIMI, sukses=False, 내보냄='bad;name=시험.호출')
+        self.ndërtoj_burim(BURIMI, sukses=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

@@ -38,5 +38,350 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Eihstellungan",
+      "오류": "Feeler",
+      "크기": "Greess",
+      "파일": "Datei",
+      "도구": "Werkzeig",
+      "취소": "Obbrecha",
+      "파일명": "Daateinåm",
+      "글쇠판": "tastatua",
+      "기호": "Sümbol",
+      "길이": "Leng",
+      "너비": "Breitn",
+      "높이": "Hechn",
+      "설명": "Bschreiwung",
+      "암호": "Posswort",
+      "언어": "Oanzlsproch",
+      "이름": "Nam",
+      "초": "Sekund",
+      "가운데": "Mittn",
+      "결과": "Eagebnis",
+      "계층": "Låg",
+      "기계": "Maschin",
+      "나라": "Lånd",
+      "넷째": "fiarte",
+      "다섯째": "fimfte",
+      "단어": "boart",
+      "둘": "zwaa",
+      "둘째": "zwoate",
+      "셋째": "dritte",
+      "아이피": "IP_Adress",
+      "예제": "Boaspui",
+      "첫째": "eàste",
+      "하나": "aans",
+      "색": "Foab",
+      "자바": "Java",
+      "파이썬": "Pythons",
+      "test_낱말": "test_boart",
+      "test_언어": "test_Oanzlsproch"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "Mittn",
+      "wikt-native/Bavarian",
+      {
+        "entry_language": "Bavarian",
+        "form": "mitte",
+        "language": "gmh",
+        "relation": "inherited"
+      }
+    ],
+    "결과": [
+      "Eagebnis",
+      "plm/30770191/bar-000"
+    ],
+    "계층": [
+      "Låg",
+      "wikt-native/Bavarian",
+      {
+        "entry_language": "Bavarian",
+        "form": "lāge",
+        "language": "gmh",
+        "relation": "inherited"
+      }
+    ],
+    "글쇠판": [
+      "tastatua",
+      "wd/Q250"
+    ],
+    "기계": [
+      "Maschin",
+      "wikt-native/Bavarian",
+      {
+        "entry_language": "Bavarian",
+        "form": "machine",
+        "language": "fr",
+        "relation": "derived"
+      }
+    ],
+    "기호": [
+      "Sümbol",
+      "wikt/symbol"
+    ],
+    "길이": [
+      "Leng",
+      "wd/P2043"
+    ],
+    "나라": [
+      "Lånd",
+      "plm/30768581/bar-000",
+      {
+        "entry_language_code": "bar",
+        "form": "lant",
+        "language": "gmh",
+        "relation": "inherited"
+      }
+    ],
+    "너비": [
+      "Breitn",
+      "wd/P2049"
+    ],
+    "넷째": [
+      "fiarte",
+      "number-tables/bavarian.htm"
+    ],
+    "높이": [
+      "Hechn",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "fimfte",
+      "number-tables/bavarian.htm"
+    ],
+    "단어": [
+      "boart",
+      "wikt-native/Bavarian",
+      {
+        "entry_language": "Bavarian",
+        "form": "wort",
+        "language": "gmh",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "Werkzeig",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "zwaa",
+      "wikt-native/Bavarian",
+      {
+        "entry_language": "Bavarian",
+        "form": "zwei",
+        "language": "gmh",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "zwoate",
+      "number-tables/bavarian.htm"
+    ],
+    "색": [
+      "Foab",
+      "wikt-fr/40002451/0"
+    ],
+    "설명": [
+      "Bschreiwung",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "dritte",
+      "number-tables/bavarian.htm"
+    ],
+    "아이피": [
+      "IP-Adress",
+      "plm/28077299/bar-000"
+    ],
+    "암호": [
+      "Posswort",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Oanzlsproch",
+      "wd/Q34770"
+    ],
+    "예제": [
+      "Boaspui",
+      "wikt-native/Bavarian"
+    ],
+    "이름": [
+      "Nam",
+      "wd/Q82799"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "eàste",
+      "number-tables/bavarian.htm"
+    ],
+    "초": [
+      "Sekund",
+      "wd/Q11574"
+    ],
+    "파이썬": [
+      "Pythons",
+      "wd/Q28865"
+    ],
+    "하나": [
+      "aans",
+      "wikt-native/Bavarian"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Bavarian/Mittn": {
+      "url": "https://en.wiktionary.org/wiki/Mittn#Bavarian",
+      "language": "bar"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt-native/Bavarian/Låg": {
+      "url": "https://en.wiktionary.org/wiki/L%C3%A5g#Bavarian",
+      "language": "bar"
+    },
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "wikt-native/Bavarian/Maschin": {
+      "url": "https://en.wiktionary.org/wiki/Maschin#Bavarian",
+      "language": "bar"
+    },
+    "wikt/symbol": {
+      "url": "https://en.wiktionary.org/wiki/symbol#English"
+    },
+    "wd/P2043": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2043.json",
+      "revision": 2581058780
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "number-tables/bavarian.htm": {
+      "language": "Bavarian",
+      "sha256": "8a5816ebc287e5f0b6aaec0600f2045d12ada261e9d2335cb956edff3b66bde9",
+      "url": "https://www.omniglot.com/language/numbers/bavarian.htm"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt-native/Bavarian/boart": {
+      "url": "https://en.wiktionary.org/wiki/boart#Bavarian",
+      "language": "bar"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Bavarian/zwaa": {
+      "url": "https://en.wiktionary.org/wiki/zwaa#Bavarian",
+      "language": "bar"
+    },
+    "wikt-fr/40002451/0": {
+      "entry": "couleur",
+      "role": "색",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40002451"
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "wikt-native/Bavarian/Boaspui": {
+      "url": "https://en.wiktionary.org/wiki/Boaspui#Bavarian",
+      "language": "bar"
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "wd/Q28865": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q28865.json",
+      "revision": 2579905709
+    },
+    "wikt-native/Bavarian/aans": {
+      "url": "https://en.wiktionary.org/wiki/aans#Bavarian",
+      "language": "bar"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_boart",
+      "subject_role": "단어",
+      "attestation": [
+        "boart",
+        "wikt-native/Bavarian",
+        {
+          "entry_language": "Bavarian",
+          "form": "wort",
+          "language": "gmh",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Bavarian/boart": {
+          "url": "https://en.wiktionary.org/wiki/boart#Bavarian",
+          "language": "bar"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Oanzlsproch",
+      "subject_role": "언어",
+      "attestation": [
+        "Oanzlsproch",
+        "wd/Q34770"
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        }
+      }
+    }
   }
 }

@@ -10,16 +10,16 @@ public final class 실행파일적재기 {
     public static final class 구역 {
         private final int 종류;
         private final int 깃발;
-        private final int 주소;
+        private final int адрес;
         private final int 파일위치;
-        private final int 크기;
+        private final int Күләм;
 
-        구역(int 종류, int 깃발, int 주소, int 파일위치, int 크기) {
+        구역(int 종류, int 깃발, int адрес, int 파일위치, int Күләм) {
             this.종류 = 종류;
             this.깃발 = 깃발;
-            this.주소 = 주소;
+            this.адрес = адрес;
             this.파일위치 = 파일위치;
-            this.크기 = 크기;
+            this.Күләм = Күләм;
         }
 
         public int 종류() {
@@ -30,16 +30,16 @@ public final class 실행파일적재기 {
             return 깃발;
         }
 
-        public int 주소() {
-            return 주소;
+        public int адрес() {
+            return адрес;
         }
 
         public int 파일위치() {
             return 파일위치;
         }
 
-        public int 크기() {
-            return 크기;
+        public int Күләм() {
+            return Күләм;
         }
     }
 
@@ -61,52 +61,52 @@ public final class 실행파일적재기 {
         }
     }
 
-    public 실행영상 검사(byte[] 자료) {
-        if (자료 == null || 자료.length < 52
-                || 자료[0] != 0x7f || 자료[1] != 'E' || 자료[2] != 'L' || 자료[3] != 'F') {
+    public 실행영상 검사(byte[] мәғлүмәт) {
+        if (мәғлүмәт == null || мәғлүмәт.length < 52
+                || мәғлүмәт[0] != 0x7f || мәғлүмәт[1] != 'E' || мәғлүмәт[2] != 'L' || мәғлүмәт[3] != 'F') {
             throw new IllegalArgumentException("ELF 마법값이 올바르지 않습니다.");
         }
-        if (자료[4] != 1 || 자료[5] != 1) {
+        if (мәғлүмәт[4] != 1 || мәғлүмәт[5] != 1) {
             throw new IllegalArgumentException("ELF32 little-endian 형식이 아닙니다.");
         }
-        int 시작주소 = 정수읽기(자료, 24);
-        int 구역표위치 = 정수읽기(자료, 32);
-        int 구역항목크기 = 짧은정수읽기(자료, 46);
-        int 구역수 = 짧은정수읽기(자료, 48);
+        int 시작주소 = 정수읽기(мәғлүмәт, 24);
+        int 구역표위치 = 정수읽기(мәғлүмәт, 32);
+        int 구역항목크기 = 짧은정수읽기(мәғлүмәт, 46);
+        int 구역수 = 짧은정수읽기(мәғлүмәт, 48);
         if (구역항목크기 < 40 || 구역표위치 < 0
-                || (long) 구역표위치 + (long) 구역항목크기 * 구역수 > 자료.length) {
+                || (long) 구역표위치 + (long) 구역항목크기 * 구역수 > мәғлүмәт.length) {
             throw new IllegalArgumentException("ELF 구역표 범위가 올바르지 않습니다.");
         }
         List<구역> 구역들 = new ArrayList<구역>();
         for (int 번호 = 0; 번호 < 구역수; 번호++) {
-            int 위치 = 구역표위치 + 번호 * 구역항목크기;
-            int 종류 = 정수읽기(자료, 위치 + 4);
-            int 깃발 = 정수읽기(자료, 위치 + 8);
-            int 주소 = 정수읽기(자료, 위치 + 12);
-            int 파일위치 = 정수읽기(자료, 위치 + 16);
-            int 크기 = 정수읽기(자료, 위치 + 20);
-            if (크기 < 0 || (종류 != 8 && ((long) 파일위치 + 크기 > 자료.length || 파일위치 < 0))) {
-                throw new IllegalArgumentException("ELF 구역 자료 범위가 올바르지 않습니다.");
+            int вазифа = 구역표위치 + 번호 * 구역항목크기;
+            int 종류 = 정수읽기(мәғлүмәт, вазифа + 4);
+            int 깃발 = 정수읽기(мәғлүмәт, вазифа + 8);
+            int адрес = 정수읽기(мәғлүмәт, вазифа + 12);
+            int 파일위치 = 정수읽기(мәғлүмәт, вазифа + 16);
+            int Күләм = 정수읽기(мәғлүмәт, вазифа + 20);
+            if (Күләм < 0 || (종류 != 8 && ((long) 파일위치 + Күләм > мәғлүмәт.length || 파일위치 < 0))) {
+                throw new IllegalArgumentException("ELF 구역 мәғлүмәт 범위가 올바르지 않습니다.");
             }
-            구역들.add(new 구역(종류, 깃발, 주소, 파일위치, 크기));
+            구역들.add(new 구역(종류, 깃발, адрес, 파일위치, Күләм));
         }
         return new 실행영상(시작주소, 구역들);
     }
 
-    private int 정수읽기(byte[] 자료, int 위치) {
-        if (위치 < 0 || 위치 > 자료.length - 4) {
-            throw new IllegalArgumentException("ELF 정수 범위를 벗어났습니다.");
+    private int 정수읽기(byte[] мәғлүмәт, int вазифа) {
+        if (вазифа < 0 || вазифа > мәғлүмәт.length - 4) {
+            throw new IllegalArgumentException("ELF тулы_һан 범위를 벗어났습니다.");
         }
-        return (자료[위치] & 0xff)
-                | ((자료[위치 + 1] & 0xff) << 8)
-                | ((자료[위치 + 2] & 0xff) << 16)
-                | ((자료[위치 + 3] & 0xff) << 24);
+        return (мәғлүмәт[вазифа] & 0xff)
+                | ((мәғлүмәт[вазифа + 1] & 0xff) << 8)
+                | ((мәғлүмәт[вазифа + 2] & 0xff) << 16)
+                | ((мәғлүмәт[вазифа + 3] & 0xff) << 24);
     }
 
-    private int 짧은정수읽기(byte[] 자료, int 위치) {
-        if (위치 < 0 || 위치 > 자료.length - 2) {
-            throw new IllegalArgumentException("ELF 짧은 정수 범위를 벗어났습니다.");
+    private int 짧은정수읽기(byte[] мәғлүмәт, int вазифа) {
+        if (вазифа < 0 || вазифа > мәғлүмәт.length - 2) {
+            throw new IllegalArgumentException("ELF 짧은 тулы_һан 범위를 벗어났습니다.");
         }
-        return (자료[위치] & 0xff) | ((자료[위치 + 1] & 0xff) << 8);
+        return (мәғлүмәт[вазифа] & 0xff) | ((мәғлүмәт[вазифа + 1] & 0xff) << 8);
     }
 }

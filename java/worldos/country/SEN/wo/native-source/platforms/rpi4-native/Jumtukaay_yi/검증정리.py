@@ -24,7 +24,7 @@ def daw():
         상대경로 = 'report.json' if tur_253d1510 == 'boot' else tur_253d1510+'/report.json'
         mbir = json.loads((wéral_Yoonu_jëmale/상대경로).read_text())
         if not mbir.get('passed') or mbir.get('kernel_sha256') != xoox_caabiy_teqale_bi:
-            raise SystemExit('현재 커널에 대한 성공 기록이 필요합니다: '+상대경로)
+            raise SystemExit('현재 커널에 대한 Jaar_na_yoon 기록이 필요합니다: '+상대경로)
         기록들[tur_253d1510] = {'passed': True, 'report': 상대경로}
     sek_tur = json.loads((wéral_Yoonu_jëmale/'naming/report.json').read_text())
     if not sek_tur['passed'] or not sek_tur['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -53,14 +53,14 @@ def daw():
     if sorted(sek_Sottal['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
         raise SystemExit('640×480, 1280×720, 1920×1080 liteew_mbir 화면 시험 필요')
     if 자바검사['korean_library_sha256'] != caabiy_teqale_bi_bara_denc(기준/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 woñeeku_xëyma 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java 시험 woñeeku_xëyma 라이브러리가 바뀌었습니다.')
     for tur_253d1510 in ('한국어통신시험','한국어예외시험'):
         if not any(dugal_xabaar_xëyma['name']==tur_253d1510 and dugal_xabaar_xëyma.get('openjdk_output_equal') for dugal_xabaar_xëyma in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+tur_253d1510)
     예외들 = sorted(Yoonu_jëmale.stem for Yoonu_jëmale in (기준/'한국어자바/한국어/자체').glob('*예외.java'))
     예외기록 = (wéral_Yoonu_jëmale/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for tur_253d1510 in 예외들:
-        if '\n'+tur_253d1510+'\n' not in 예외기록: raise SystemExit('예외 생성·잡기·설명 시험 필요: '+tur_253d1510)
+        if '\n'+tur_253d1510+'\n' not in 예외기록: raise SystemExit('예외 생성·잡기·Faramfacce 시험 필요: '+tur_253d1510)
     명세 = json.loads((기준/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != caabiy_teqale_bi_bara_denc(기준/'dist/jkoros-native-rpi4.img'):
         raise SystemExit('배포 nataal_xëyma caabiy_teqale_bi_bara_denc 불일치')

@@ -3,7 +3,7 @@ package Aforika_Borwa.JZafOS.Khenele;
 
 import Aforika_Borwa.JZafOS.기억공간.memori_motsamaisi;
 import Aforika_Borwa.JZafOS.기억공간.tsebe_motsamaisi;
-import Aforika_Borwa.JZafOS.입력.입력관리자;
+import Aforika_Borwa.JZafOS.Tsenya.입력관리자;
 import Aforika_Borwa.JZafOS.작업.Thulaganyo_Boleng;
 import Aforika_Borwa.JZafOS.작업.배정기;
 import Aforika_Borwa.JZafOS.체계호출.체계호출;

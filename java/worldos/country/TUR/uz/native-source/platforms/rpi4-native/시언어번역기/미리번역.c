@@ -34,7 +34,7 @@ static int 서술자(unsigned identifikator_VALUE,int*o_lchov){
 }
 static void 속성들(void){unsigned element_COUNT=절반값();for(unsigned 순번=0;순번<element_COUNT&&!잘못됨;순번++){절반값();unsigned Hajmi=가득참();TAKE_VALUE(Hajmi);}}
 static int 해석하기(void){
-    if(가득참()!=0xcafebabe)return -1;unsigned voyaga_yetmagan_versiya=절반값(),판번호=절반값();if(voyaga_yetmagan_versiya||판번호<45||판번호>52)return -1;
+    if(가득참()!=0xcafebabe)return -1;unsigned voyaga_yetmagan_versiya=절반값(),Versiyasi=절반값();if(voyaga_yetmagan_versiya||Versiyasi<45||Versiyasi>52)return -1;
     konstanta_pul=절반값();if(konstanta_pul<1||konstanta_pul>512)return -1;
     for(unsigned 순번=1;순번<konstanta_pul&&!잘못됨;순번++){
         Teglar_Ro_yxat[순번]=bayt_ma_lumotlar();switch(Teglar_Ro_yxat[순번]){
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Nomi){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",kiritish_nuqta);
     return 잘못됨?0:Matn;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

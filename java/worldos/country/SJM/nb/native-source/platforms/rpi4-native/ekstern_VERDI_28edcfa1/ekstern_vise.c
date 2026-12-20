@@ -18,7 +18,7 @@ static int Lytter_deltaker=-1,node_VERDI_6a3b6fa7=-1,fase_VERDI,닫을예정;
 static uintptr_t kontakt_TID,다시받을때;
 static unsigned char inndata_VERDI[8192],Utgang[4096],utfordring_VERDI[16];
 static unsigned inndata_ANTALL,produksjon_ANTALL,보낸수;
-static unsigned 너비,높이,piksel_skalere=4,big_endian_VERDI,빨강최대=255,초록최대=255,파랑최대=255,rød_flytte=16,grønn_flytte=8,blå_flytte;
+static unsigned bredde,høyde,piksel_skalere=4,big_endian_VERDI,빨강최대=255,초록최대=255,파랑최대=255,rød_flytte=16,grønn_flytte=8,blå_flytte;
 static uint32_t Forrige_sammendrag[60*68];
 static unsigned short 바뀐타일[60*68];
 static unsigned flis_ANTALL,flis_plassere,ønsket_X,ønsket_Y,요청폭,요청높이;
@@ -39,14 +39,14 @@ int kontroll_ekstern_vise(unsigned Handling){
 }
 static uint32_t flis_sammendrag(unsigned 가로,unsigned vertikal_plassere){
     uint32_t VERDI=2166136261u;
-    for(unsigned Y_koordinat=vertikal_plassere;Y_koordinat<vertikal_plassere+16&&Y_koordinat<높이;Y_koordinat++)for(unsigned x_koordinat=가로;x_koordinat<가로+32&&x_koordinat<너비;x_koordinat++)VERDI=(VERDI^보드화면읽기(x_koordinat,Y_koordinat))*16777619u;
+    for(unsigned Y_koordinat=vertikal_plassere;Y_koordinat<vertikal_plassere+16&&Y_koordinat<høyde;Y_koordinat++)for(unsigned x_koordinat=가로;x_koordinat<가로+32&&x_koordinat<bredde;x_koordinat++)VERDI=(VERDI^보드화면읽기(x_koordinat,Y_koordinat))*16777619u;
     return VERDI;
 }
 static void skjermbilde_forespørsel(const unsigned char *data_plassere){
     ønsket_X=읽기16(data_plassere+2);ønsket_Y=읽기16(data_plassere+4);요청폭=읽기16(data_plassere+6);요청높이=읽기16(data_plassere+8);
-    if(ønsket_X>=너비||ønsket_Y>=높이)요청폭=요청높이=0;
-    if(요청폭>너비-ønsket_X&&ønsket_X<너비)요청폭=너비-ønsket_X;
-    if(요청높이>높이-ønsket_Y&&ønsket_Y<높이)요청높이=높이-ønsket_Y;
+    if(ønsket_X>=bredde||ønsket_Y>=høyde)요청폭=요청높이=0;
+    if(요청폭>bredde-ønsket_X&&ønsket_X<bredde)요청폭=bredde-ønsket_X;
+    if(요청높이>høyde-ønsket_Y&&ønsket_Y<høyde)요청높이=høyde-ønsket_Y;
     flis_ANTALL=flis_plassere=0;
     if(요청폭&&요청높이)for(unsigned Y_koordinat=ønsket_Y/16;Y_koordinat<=(ønsket_Y+요청높이-1)/16;Y_koordinat++)for(unsigned x_koordinat=ønsket_X/32;x_koordinat<=(ønsket_X+요청폭-1)/32;x_koordinat++){
         unsigned posisjonsindeks=Y_koordinat*60+x_koordinat;uint32_t sammendrag_VERDI=flis_sammendrag(x_koordinat*32,Y_koordinat*16);
@@ -56,7 +56,7 @@ static void skjermbilde_forespørsel(const unsigned char *data_plassere){
 }
 static void sende_flis(void){
     unsigned posisjonsindeks=바뀐타일[flis_plassere++],가로=(posisjonsindeks%60)*32,vertikal_plassere=(posisjonsindeks/60)*16;
-    unsigned avslutte_en_samtale_X=가로+32,avslutte_en_samtale_Y=vertikal_plassere+16;if(avslutte_en_samtale_X>너비)avslutte_en_samtale_X=너비;if(avslutte_en_samtale_Y>높이)avslutte_en_samtale_Y=높이;
+    unsigned avslutte_en_samtale_X=가로+32,avslutte_en_samtale_Y=vertikal_plassere+16;if(avslutte_en_samtale_X>bredde)avslutte_en_samtale_X=bredde;if(avslutte_en_samtale_Y>høyde)avslutte_en_samtale_Y=høyde;
     /* 부분 타일 forespørsel 뒤에도 나머지 화소를 보낸 것으로 처리하지 않는다. */
     int 전부=가로>=ønsket_X&&vertikal_plassere>=ønsket_Y&&avslutte_en_samtale_X<=ønsket_X+요청폭&&avslutte_en_samtale_Y<=ønsket_Y+요청높이;
     if(전부)Forrige_sammendrag[posisjonsindeks]=flis_sammendrag(가로,vertikal_plassere);
@@ -65,8 +65,8 @@ static void sende_flis(void){
     skrive_16(Utgang,가로);skrive_16(Utgang+2,vertikal_plassere);skrive_16(Utgang+4,avslutte_en_samtale_X-가로);skrive_16(Utgang+6,avslutte_en_samtale_Y-vertikal_plassere);skrive_32(Utgang+8,0);
     produksjon_ANTALL=12;보낸수=0;
     for(unsigned Y_koordinat=vertikal_plassere;Y_koordinat<avslutte_en_samtale_Y;Y_koordinat++)for(unsigned x_koordinat=가로;x_koordinat<avslutte_en_samtale_X;x_koordinat++){
-        uint32_t 색=보드화면읽기(x_koordinat,Y_koordinat),VERDI=(((색>>16)&255)*빨강최대/255)<<rød_flytte|
-            (((색>>8)&255)*초록최대/255)<<grønn_flytte|((색&255)*파랑최대/255)<<blå_flytte;
+        uint32_t farge=보드화면읽기(x_koordinat,Y_koordinat),VERDI=(((farge>>16)&255)*빨강최대/255)<<rød_flytte|
+            (((farge>>8)&255)*초록최대/255)<<grønn_flytte|((farge&255)*파랑최대/255)<<blå_flytte;
         for(unsigned 순번=0;순번<piksel_skalere;순번++)Utgang[produksjon_ANTALL++]=VERDI>>(8*(big_endian_VERDI?piksel_skalere-1-순번:순번));
     }
 }
@@ -92,9 +92,9 @@ void 원격화면살피기(void){
         unsigned 차이=0;for(unsigned 순번=0;순번<16;순번++)차이|=정답[순번]^inndata_VERDI[순번];bruke_VERDI(16);memset(&passord_VERDI,0,sizeof(passord_VERDI));memset(열쇠,0,8);memset(정답,0,16);memset(utfordring_VERDI,0,16);
         skrive_32(Utgang,차이?1:0);produksjon_ANTALL=4;보낸수=0;
         if(차이){skrive_32(Utgang+4,19);memcpy(Utgang+8,"Authentication fail",19);produksjon_ANTALL=27;닫을예정=1;}else fase_VERDI=4;return;}
-    if(fase_VERDI==4&&inndata_ANTALL){bruke_VERDI(1);너비=보드화면너비();높이=보드화면높이();if(!너비||!높이||너비>1920||높이>1080){Lukk();return;}
+    if(fase_VERDI==4&&inndata_ANTALL){bruke_VERDI(1);bredde=보드화면너비();høyde=보드화면높이();if(!bredde||!høyde||bredde>1920||høyde>1080){Lukk();return;}
         if(!Tavle_Terminal(7)){const unsigned char Hendelse[]={30,2,1,0,0,0,0};feed_ekstern_inndata(Hendelse,7);}
-        memset(Utgang,0,40);skrive_16(Utgang,너비);skrive_16(Utgang+2,높이);Utgang[4]=32;Utgang[5]=24;Utgang[7]=1;
+        memset(Utgang,0,40);skrive_16(Utgang,bredde);skrive_16(Utgang+2,høyde);Utgang[4]=32;Utgang[5]=24;Utgang[7]=1;
         skrive_16(Utgang+8,255);skrive_16(Utgang+10,255);skrive_16(Utgang+12,255);Utgang[14]=16;Utgang[15]=8;
         const char *Navn="jkoros native";skrive_32(Utgang+20,strlen(Navn));memcpy(Utgang+24,Navn,strlen(Navn));produksjon_ANTALL=24+strlen(Navn);보낸수=0;fase_VERDI=5;return;}
     if(fase_VERDI!=5||!inndata_ANTALL)return;
@@ -103,13 +103,13 @@ void 원격화면살피기(void){
     if(Type_område==2){unsigned nummer=읽기16(inndata_VERDI+2);if(nummer>128){Lukk();return;}필요+=nummer*4;}
     if(Type_område==6){unsigned nummer=읽기32(inndata_VERDI+4);if(nummer>4096){Lukk();return;}필요+=nummer;}
     if(inndata_ANTALL<필요)return;
-    if(Type_område==0){unsigned bit_VERDI=inndata_VERDI[4],빨=읽기16(inndata_VERDI+8),초=읽기16(inndata_VERDI+10),파=읽기16(inndata_VERDI+12),rød_Kanal_flytte=inndata_VERDI[14],grønn_Kanal_flytte=inndata_VERDI[15],blå_Kanal_flytte=inndata_VERDI[16];
-        if((bit_VERDI!=16&&bit_VERDI!=32)||!inndata_VERDI[7]||inndata_VERDI[6]>1||!빨||!초||!파||빨>255||초>255||파>255||rød_Kanal_flytte>24||grønn_Kanal_flytte>24||blå_Kanal_flytte>24||
-           ((uint64_t)빨<<rød_Kanal_flytte)>((1ull<<bit_VERDI)-1)||((uint64_t)초<<grønn_Kanal_flytte)>((1ull<<bit_VERDI)-1)||((uint64_t)파<<blå_Kanal_flytte)>((1ull<<bit_VERDI)-1)){Lukk();return;}
-        piksel_skalere=bit_VERDI/8;big_endian_VERDI=inndata_VERDI[6];빨강최대=빨;초록최대=초;파랑최대=파;rød_flytte=rød_Kanal_flytte;grønn_flytte=grønn_Kanal_flytte;blå_flytte=blå_Kanal_flytte;memset(Forrige_sammendrag,0,sizeof(Forrige_sammendrag));
+    if(Type_område==0){unsigned bit_VERDI=inndata_VERDI[4],빨=읽기16(inndata_VERDI+8),sekund=읽기16(inndata_VERDI+10),파=읽기16(inndata_VERDI+12),rød_Kanal_flytte=inndata_VERDI[14],grønn_Kanal_flytte=inndata_VERDI[15],blå_Kanal_flytte=inndata_VERDI[16];
+        if((bit_VERDI!=16&&bit_VERDI!=32)||!inndata_VERDI[7]||inndata_VERDI[6]>1||!빨||!sekund||!파||빨>255||sekund>255||파>255||rød_Kanal_flytte>24||grønn_Kanal_flytte>24||blå_Kanal_flytte>24||
+           ((uint64_t)빨<<rød_Kanal_flytte)>((1ull<<bit_VERDI)-1)||((uint64_t)sekund<<grønn_Kanal_flytte)>((1ull<<bit_VERDI)-1)||((uint64_t)파<<blå_Kanal_flytte)>((1ull<<bit_VERDI)-1)){Lukk();return;}
+        piksel_skalere=bit_VERDI/8;big_endian_VERDI=inndata_VERDI[6];빨강최대=빨;초록최대=sekund;파랑최대=파;rød_flytte=rød_Kanal_flytte;grønn_flytte=grønn_Kanal_flytte;blå_flytte=blå_Kanal_flytte;memset(Forrige_sammendrag,0,sizeof(Forrige_sammendrag));
     }else if(Type_område==3)skjermbilde_forespørsel(inndata_VERDI);
     else if(Type_område==4)ekstern_tast_pennestrøk(읽기32(inndata_VERDI+4),inndata_VERDI[1]!=0);
-    else if(Type_område==5){unsigned x_koordinat=읽기16(inndata_VERDI+2),Y_koordinat=읽기16(inndata_VERDI+4);if(x_koordinat>=너비)x_koordinat=너비-1;if(Y_koordinat>=높이)Y_koordinat=높이-1;
+    else if(Type_område==5){unsigned x_koordinat=읽기16(inndata_VERDI+2),Y_koordinat=읽기16(inndata_VERDI+4);if(x_koordinat>=bredde)x_koordinat=bredde-1;if(Y_koordinat>=høyde)Y_koordinat=høyde-1;
         if(inndata_VERDI[1])원격글쇠확정();
         unsigned char Hendelse[]={30,1,inndata_VERDI[1],x_koordinat&255,x_koordinat>>8,Y_koordinat&255,Y_koordinat>>8};feed_ekstern_inndata(Hendelse,sizeof(Hendelse));}
     bruke_VERDI(필요);

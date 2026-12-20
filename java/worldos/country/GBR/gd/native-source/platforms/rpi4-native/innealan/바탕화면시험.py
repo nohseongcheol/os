@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""dearbh_dàta RFB 클라이언트로 QEMU 창의 한글/Iuchair_VALUE/클립보드/마우스와 화면 전송을 검사한다."""
+"""dearbh_dàta RFB 클라이언트로 QEMU 창의 한글/Iuchair_VALUE/클립보드/마우스와 sgàilean 전송을 검사한다."""
 import hashlib
 import json
 import re
@@ -28,8 +28,8 @@ def ruith():
         return bytes(대화기록[ruith:])
     try:
         까지(b'TERMINAL READY')
-        접속번호=int(re.search(rb'DESKTOP VNC 127.0.0.1:(\d+)',대화기록).group(1))
-        with socket.create_connection(('127.0.0.1',접속번호),timeout=10) as cliant:
+        Àireamh_a_phuirt=int(re.search(rb'DESKTOP VNC 127.0.0.1:(\d+)',대화기록).group(1))
+        with socket.create_connection(('127.0.0.1',Àireamh_a_phuirt),timeout=10) as cliant:
             assert EXACT_VALUE(cliant,12)==b'RFB 003.008\n'; cliant.sendall(b'RFB 003.008\n')
             assert 1 in EXACT_VALUE(cliant,EXACT_VALUE(cliant,1)[0]); cliant.sendall(b'\x01'); assert EXACT_VALUE(cliant,4)==b'\0'*4
             cliant.sendall(b'\x01'); 초기값=EXACT_VALUE(cliant,24); assert struct.unpack('>HH',초기값[:4])==(640,480); EXACT_VALUE(cliant,struct.unpack('>I',초기값[20:])[0])
@@ -61,7 +61,7 @@ def ruith():
             까지('한글 읽'.encode(),OFFSET_VALUE); 까지(b'jkoros-native> ',OFFSET_VALUE)
             OFFSET_VALUE=len(대화기록); 글자입력('help ko\n')
             까지('한/영 Iuchair_VALUE, Shift+Space 또는 F9'.encode(),OFFSET_VALUE); 까지(b'jkoros-native> ',OFFSET_VALUE)
-            OFFSET_VALUE=len(대화기록); 글자입력('clear\necho "VNC 한글 입력 😀"\n'); 까지('VNC 한글 입력 😀\r\n'.encode(),OFFSET_VALUE)
+            OFFSET_VALUE=len(대화기록); 글자입력('clear\necho "VNC 한글 Innteart 😀"\n'); 까지('VNC 한글 Innteart 😀\r\n'.encode(),OFFSET_VALUE)
             OFFSET_VALUE=len(대화기록); 누름값(0xffe3); 누름값(ord('u')); 누름값(ord('u'),False); 누름값(0xffe3,False); 글자입력('echo CONTROL_OK\n'); 까지(b'\r\nCONTROL_OK\r\n',OFFSET_VALUE)
             # A shared clipboard is not a paste command. Require explicit Ctrl+Shift+V.
             bòrd_stòraidh_VALUE='echo "cuir_ann_VALUE 완료"\n'.encode(); OFFSET_VALUE=len(대화기록)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 своє 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 вхід·RAM 되돌림을 своє 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -62,15 +62,15 @@ def запустити():
     КР_шлях.mkdir(parents=True, exist_ok=True)
     місце_шлях_02e62bb7 = КР_шлях/'cache'
     місце_шлях_02e62bb7.mkdir(exist_ok=True)
-    # фактично_дані PyPI 배포 файл. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
+    # фактично_дані PyPI Розподіл файл. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
     набір_репозиторій(Дії_корінь/'build/pip-cache').Готувати('micropython-bisect==3.3.3')
     for 꼬리 in ('.archive', '.json'):
         shutil.copyfile(str(Дії_корінь/'build/pip-cache'/('micropython-bisect==3.3.3'+꼬리)), str(місце_шлях_02e62bb7/('micropython-bisect==3.3.3'+꼬리)))
     обладнання_журнал = json.loads((місце_шлях_02e62bb7/'micropython-bisect==3.3.3.json').read_text())
     assert обладнання_журнал['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Назва, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
-            ('jkoros-space', {'space%d.py' % 수: 'значення=1\n' for 수 in range(4)}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import плюс\n', '검증꾸러미/계산.py': 'def плюс(가,나):\n return 가+나\n'}),
+            ('jkoros-space', {'space%d.py' % числівник: 'значення=1\n' for числівник in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         дані = 시험휠(Назва, 파일들)
         (місце_шлях_02e62bb7/(Назва+'==1.0.archive')).write_bytes(дані)
@@ -92,9 +92,9 @@ def запустити():
             if time.monotonic() > 끝 or Процеси.poll() is not None:
                 raise AssertionError('게스트 відповідь 없음: '+Вміст_значення.decode('utf-8','replace'))
             for запис_значення_962f286b, _ in селектор_a916db4e.select(.1):
-                조각 = запис_значення_962f286b.fileobj.read(4096)
-                Вміст_значення.extend(조각)
-                транскрипт.extend(조각)
+                фрагмент = запис_значення_962f286b.fileobj.read(4096)
+                Вміст_значення.extend(фрагмент)
+                транскрипт.extend(фрагмент)
         return Вміст_значення.decode('utf-8', 'replace').replace('\r\n','\n')
     def оболонка(команда, показувати_значення=b'jkoros-native> '):
         Процеси.stdin.write(команда.encode()+b'\n')
@@ -113,17 +113,17 @@ def запустити():
     try:
         기다리기()
         Виконати_команда('pip --help', 'MicroPython джерело_дерево 설치기')
-        передавати_Файли('오류시험.py', (Дії_корінь/'випробування/파이썬/한국어오류시험.py').read_bytes())
+        передавати_Файли('오류시험.py', (Дії_корінь/'випробування/Python/한국어오류시험.py').read_bytes())
         Виконати_команда('python 오류시험.py', 'українська файл виняток перевіряти')
         Виконати_команда('pip install micropython-bisect==3.3.3 --port '+str(номер_порту), 'інсталювати_значення 완료: micropython-bisect 3.3.3')
         Виконати_команда('python -c \'from bisect import insort as 순서대로넣기; значення=[1,5]; 순서대로넣기(значення,3); print(значення)\'', '[1, 3, 5]')
         Виконати_команда('python -m pip list', 'micropython-bisect 3.3.3')
         Виконати_команда('pip install micropython-bisect==3.3.3 --port '+str(номер_порту), '이미 설치됨:')
         Виконати_команда('pip install jkoros-fixture==1.0 --port '+str(номер_порту), 'інсталювати_значення 완료: jkoros-fixture')
-        Виконати_команда('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        Виконати_команда('python -c \'from 검증꾸러미 import плюс; print(плюс(20,22))\'', '\n42\n')
         Виконати_команда('pip install jkoros-syntax==1.0 --port '+str(номер_порту), 'набір ПОМИЛКА:', 1)
         Виконати_команда('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 ПОМИЛКА 보존")\'', '구문 ПОМИЛКА 보존')
-        передавати_Файли('공간시험.py', (Дії_корінь/'випробування/파이썬/꾸러미공간시험.py').read_bytes())
+        передавати_Файли('공간시험.py', (Дії_корінь/'випробування/Python/꾸러미공간시험.py').read_bytes())
         Виконати_команда('python 공간시험.py '+str(номер_порту), 'набір адреса_область 부족 повернути_міст перевіряти')
         Виконати_команда('pip uninstall jkoros-fixture', 'вилучати_запис 완료: jkoros-fixture')
         Виконати_команда('pip uninstall micropython-bisect', 'вилучати_запис 완료: micropython-bisect')

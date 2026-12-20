@@ -70,9 +70,9 @@ public final class 파일보존 {
             문자단말.Ýaz("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         Ammar_enjam_birikme.사용가능 = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { 문자단말.Ýaz("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int birinji = 보존본검사(0), ikinji = 보존본검사(1);
+        if (birinji < 0 && ikinji < 0) { 문자단말.Ýaz("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = birinji >= ikinji ? 0 : 1; 세대번호 = birinji >= ikinji ? birinji : ikinji;
         if (ýük(현재보존본) < 0) {
             문자단말.Ýaz("STORE read failed; halted to preserve files\n"); enjam_baha.정지();
         }
@@ -81,7 +81,7 @@ public final class 파일보존 {
     static int sinhronlaşdyr() {
         if (!Ammar_enjam_birikme.사용가능) return -19;
         if (세대번호 == 2147483647) return -75;
-        int 다음 = 현재보존본 == 0 ? 1 : 0, başlat_bölüm = 1 + 다음 * 259;
+        int Indiki = 현재보존본 == 0 ? 1 : 0, başlat_bölüm = 1 + Indiki * 259;
         // 새 본문보다 먼저 이전 commit을 무효화하고 enjam_baha 캐시를 비운다.
         arassala_maglumat();
         if (Ammar_enjam_birikme.Ýaz(başlat_bölüm) < 0 || Ammar_enjam_birikme.밀어쓰기() < 0) return -5;
@@ -110,7 +110,7 @@ public final class 파일보존 {
         Ammar_enjam_birikme.ýaz_bitin_baha(4, 세대번호 + 1); Ammar_enjam_birikme.ýaz_bitin_baha(8, heş_kody_faýl);
         Ammar_enjam_birikme.ýaz_bitin_baha(12, (세대번호 + 1) ^ heş_kody_faýl ^ 0x4a4b534e);
         if (Ammar_enjam_birikme.Ýaz(başlat_bölüm) < 0 || Ammar_enjam_birikme.밀어쓰기() < 0) return -5;
-        현재보존본 = 다음; 세대번호++;
+        현재보존본 = Indiki; 세대번호++;
         return 0;
     }
 }

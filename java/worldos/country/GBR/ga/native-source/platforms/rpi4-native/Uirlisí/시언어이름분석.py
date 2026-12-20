@@ -63,7 +63,7 @@ def Rith_ordú():
             Argóintí += ['-I'+str(teilgean_fréamh/'PYTHON_traschóiritheoir'),'-I'+str(teilgean_fréamh/'build/micropython-1.24.1'),'-I'+str(teilgean_fréamh/'build/python'),'-isystem','/usr/include/newlib']
         if 'cianda_VALUE' in CONAIR.parts:
             Argóintí += ['-isystem', '/usr/include/newlib']
-        if '배포' in CONAIR.parts: Argóintí += ['-D__JKOROS__=1']
+        if 'Dáileadh' in CONAIR.parts: Argóintí += ['-D__JKOROS__=1']
         if CONAIR.name=='beart.c': Argóintí += ['-I'+str(teilgean_fréamh/'vendor/uzlib'),'-DUZLIB_CONF_PARANOID_CHECKS=1']
         Grúpa_VALUE = (씨.c_char_p*len(Argóintí))(*[iontráil_VALUE.encode() for iontráil_VALUE in Argóintí])
         Aistriúchán_aonaid = 분석(LOOKUP_INDEX,str(CONAIR).encode(),Grúpa_VALUE,len(Argóintí),None,0,1)

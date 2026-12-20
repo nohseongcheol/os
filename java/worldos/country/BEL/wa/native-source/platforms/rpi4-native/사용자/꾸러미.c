@@ -15,9 +15,9 @@ static int 파일끝(void *미사용값) { (void)미사용값; return -1; }
 static int 속성값(const char *줄,unsigned 사용량,int *진입점있음) {
     if(사용량>=12 && 같음((const unsigned char*)줄,(const unsigned char*)"Class-Path: ",12))return -95;
     if(사용량>=12 && 같음((const unsigned char*)줄,(const unsigned char*)"Main-Class: ",12)) {
-        unsigned 값=사용량-12;if(*진입점있음||!값||값>=sizeof(시작클래스))return -8;
-        for(unsigned 순번=0;순번<값;순번++){unsigned char 문자값=줄[12+순번];if(문자값<=32||문자값=='/'||문자값=='\\')return -8;시작클래스[순번]=문자값;}
-        시작클래스[값]=0;*진입점있음=1;
+        unsigned Valixhance=사용량-12;if(*진입점있음||!Valixhance||Valixhance>=sizeof(시작클래스))return -8;
+        for(unsigned 순번=0;순번<Valixhance;순번++){unsigned char 문자값=줄[12+순번];if(문자값<=32||문자값=='/'||문자값=='\\')return -8;시작클래스[순번]=문자값;}
+        시작클래스[Valixhance]=0;*진입점있음=1;
     }
     return 0;
 }
@@ -84,13 +84,17 @@ int 꾸러미열기(const char *파일이름) {
         unsigned 길이값=자리값-Enonder_2;if(자리값<(unsigned)묶음수)자리값++;if(길이값 && 꾸러미명세[Enonder_2+길이값-1]=='\r')길이값--;
         if(사용량 && 길이값 && 꾸러미명세[Enonder_2]==' ') {Enonder_2++;길이값--;}
         else {
-            int 결과=속성값(논리크기,사용량,&진입점있음);if(결과)return 결과;
+            int rizultat=속성값(논리크기,사용량,&진입점있음);if(rizultat)return rizultat;
             사용량=0;if(!길이값)break;
         }
         if(길이값>sizeof(논리크기)-사용량)return -8;
         for(unsigned 순번=0;순번<길이값;순번++)논리크기[사용량++]=꾸러미명세[Enonder_2+순번];
     }
     /* The last attribute may be followed by only one newline. */
-    int 결과=속성값(논리크기,사용량,&진입점있음);if(결과)return 결과;
+    int rizultat=속성값(논리크기,사용량,&진입점있음);if(rizultat)return rizultat;
     return 진입점있음?0:-8;
 }
+
+extern __typeof__(꾸러미열기) jar_open __attribute__((alias("꾸러미열기")));
+extern __typeof__(꾸러미읽기) jar_read __attribute__((alias("꾸러미읽기")));
+extern __typeof__(꾸러미진입클래스) jar_main __attribute__((alias("꾸러미진입클래스")));

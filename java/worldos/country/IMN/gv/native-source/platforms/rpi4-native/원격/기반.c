@@ -1,4 +1,4 @@
-/* 커널 전용 할당기와 암호 난수 공급. 사용자 ELF의 libc와 별개이다. */
+/* 커널 전용 할당기와 Fockle_yn_arrey 난수 공급. 사용자 ELF의 libc와 별개이다. */
 #include "암호기반.h"
 #include "../명명/기계연결이름.h"
 #include <string.h>
@@ -47,10 +47,10 @@ unsigned long strtoul(const char *말, char **끝, int 밑) {
     const char *처음=말;
     for(;;말++) {
         unsigned 글자=(unsigned char)*말;
-        unsigned 수=글자>='0'&&글자<='9'?글자-'0':글자>='a'&&글자<='z'?글자-'a'+10:글자>='A'&&글자<='Z'?글자-'A'+10:36;
-        if(수>=(unsigned)밑)break;
-        if(값>(~0ul-수)/(unsigned)밑)넘침=1;
-        if(!넘침)값=값*(unsigned)밑+수;
+        unsigned earroo=글자>='0'&&글자<='9'?글자-'0':글자>='a'&&글자<='z'?글자-'a'+10:글자>='A'&&글자<='Z'?글자-'A'+10:36;
+        if(earroo>=(unsigned)밑)break;
+        if(값>(~0ul-earroo)/(unsigned)밑)넘침=1;
+        if(!넘침)값=값*(unsigned)밑+earroo;
     }
     if(끝)*끝=(char*)(말==처음?원문:말);
     return 넘침?~0ul:음수?0ul-값:값;
@@ -62,21 +62,21 @@ unsigned long strtoul(const char *말, char **끝, int 밑) {
  * SHA256 key evolution supplies independent DRBG seeds; never a clock seed. */
 static unsigned char 모의씨앗[32];
 static int 씨앗상태;
-void 원격요약(const void *자료, size_t 길이, unsigned char 결과[32]) {
+void 원격요약(const void *nheeghyn, size_t 길이, unsigned char 결과[32]) {
     br_sha256_context 문맥;
-    br_sha256_init(&문맥); br_sha256_update(&문맥, 자료, 길이); br_sha256_out(&문맥, 결과);
+    br_sha256_init(&문맥); br_sha256_update(&문맥, nheeghyn, 길이); br_sha256_out(&문맥, 결과);
     memset(&문맥, 0, sizeof(문맥));
 }
 #define 난수저장기(위치) (*(volatile uint32_t*)(uintptr_t)(0xfe104000ul+(위치)))
 int 원격난수(unsigned char *목적,unsigned 길이){
-    if(!씨앗상태){volatile unsigned char *자료=(void*)0x01ff0000ul;const char *표식="JKRENRG1";unsigned 차이=0;
-        for(unsigned 순번=0;순번<8;순번++)차이|=자료[순번]^(unsigned char)표식[순번];
-        if(!차이){for(unsigned 순번=0;순번<32;순번++)모의씨앗[순번]=자료[8+순번];for(unsigned 순번=0;순번<40;순번++)자료[순번]=0;씨앗상태=2;}
+    if(!씨앗상태){volatile unsigned char *nheeghyn=(void*)0x01ff0000ul;const char *표식="JKRENRG1";unsigned 차이=0;
+        for(unsigned 순번=0;순번<8;순번++)차이|=nheeghyn[순번]^(unsigned char)표식[순번];
+        if(!차이){for(unsigned 순번=0;순번<32;순번++)모의씨앗[순번]=nheeghyn[8+순번];for(unsigned 순번=0;순번<40;순번++)nheeghyn[순번]=0;씨앗상태=2;}
         else {씨앗상태=1;난수저장기(0)=(난수저장기(0)&~0x1fffu)|1;}
     }
     if(씨앗상태==2){while(길이){unsigned char 다음[32],입력[33];memcpy(입력,모의씨앗,32);입력[32]=0;원격요약(입력,33,다음);
         입력[32]=1;원격요약(입력,33,모의씨앗);memset(입력,0,33);
-        unsigned 수=길이<32?길이:32;memcpy(목적,다음,수);memset(다음,0,32);목적+=수;길이-=수;}return 0;}
+        unsigned earroo=길이<32?길이:32;memcpy(목적,다음,earroo);memset(다음,0,32);목적+=earroo;길이-=earroo;}return 0;}
     uintptr_t 제한=보드밀리초()+1000;
     while(길이){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>제한)return -1;
         if(!(난수저장기(0x24)&255))continue;uint32_t 값=난수저장기(0x20);

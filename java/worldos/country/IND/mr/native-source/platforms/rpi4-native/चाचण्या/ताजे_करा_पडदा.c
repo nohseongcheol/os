@@ -57,3 +57,6 @@ int main(void){
     printf("PASS: 80 moves, 40 resizes, 4 overlapping windows; %.3f ms/move; %llu framebuffer writes/move\n",हालचाल_वेळ*1000/80,(unsigned long long)(हलवा_लॉग/80));
     return 0;
 }
+
+extern __typeof__(गाभा_संकटथांबा) kernel_panic __attribute__((alias("गाभा_संकटथांबा")));
+extern __typeof__(बोर्ड_प्रतिमास्मृती) board_framebuffer __attribute__((alias("बोर्ड_प्रतिमास्मृती")));

@@ -22,10 +22,10 @@ def ແລ່ນ():
     ຕົວແຍກວິເຄາະ_48ee4b1b=argparse.ArgumentParser();ຕົວແຍກວິເຄາະ_48ee4b1b.add_argument('--edition',type=Path);ຕົວແຍກວິເຄາະ_48ee4b1b.add_argument('--output',type=Path);ຕົວແຍກວິເຄາະ_48ee4b1b.add_argument('--poweroff-only',action='store_true');인수=ຕົວແຍກວິເຄາະ_48ee4b1b.parse_args()
     ໂຄງ_ການ_ເລກຮາກ=Path(__file__).resolve().parents[1];ການຕັ້ງຄ່າ={};ຊື່_ຕາຕະລາງ={}
     if 인수.edition:
-        나라=인수.edition.resolve();ການຕັ້ງຄ່າ=json.loads((나라/'native.json').read_text());ຊື່_ຕາຕະລາງ=ການຕັ້ງຄ່າ['identifiers'];ໂຄງ_ການ_ເລກຮາກ=나라/ການຕັ້ງຄ່າ['source']/ການຕັ້ງຄ່າ['native']
+        ເມືອງ=인수.edition.resolve();ການຕັ້ງຄ່າ=json.loads((ເມືອງ/'native.json').read_text());ຊື່_ຕາຕະລາງ=ການຕັ້ງຄ່າ['identifiers'];ໂຄງ_ການ_ເລກຮາກ=ເມືອງ/ການຕັ້ງຄ່າ['source']/ການຕັ້ງຄ່າ['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        ໂຮສ=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(ເມືອງ/'native-edition.py'),'check'])
+        ໂຮສ=ເມືອງ/'host/qemu'
         if ໂຮສ.is_file():os.environ['QEMU_AARCH64']=str(ໂຮສ)
     ເຄື່ອງມື=ໂຄງ_ການ_ເລກຮາກ/Path(ການຕັ້ງຄ່າ.get('runner','ເຄື່ອງມື/ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ.py')).parent
     sys.path.insert(0,str(ເຄື່ອງມື))

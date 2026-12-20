@@ -47,7 +47,7 @@ def Maak_gereed(Project_wortel=Project_wortel):
     # The native DES code must always receive exactly eight bytes, even for "".
     화면열쇠 = 화면암호[:8].ljust(8, b'\0')
     def ARRAY_VALUE(Naam, VALUE):
-        return 'static const unsigned char '+Naam+'[] = {'+','.join(str(수) for 수 in VALUE)+'};\n'
+        return 'static const unsigned char '+Naam+'[] = {'+','.join(str(aantal) for aantal in VALUE)+'};\n'
     머리 = ARRAY_VALUE('mobiel_Sleutel', Sleutel_VALUE.read_bytes())
     머리 += ARRAY_VALUE('셸암호요약', hashlib.sha256(dop_wagwoord).digest())
     머리 += ARRAY_VALUE('화면암호', 화면열쇠)

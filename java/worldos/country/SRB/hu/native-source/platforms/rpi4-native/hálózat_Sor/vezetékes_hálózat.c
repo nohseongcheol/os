@@ -82,7 +82,7 @@ static struct {
     unsigned char fogad[Loop_DARAB][pufferméret];
     unsigned char küld[Loop_DARAB][pufferméret];
     uint16_t felhasznál_ÉRTÉK, 생산;
-    int 물리주소, Előkészítés, 속도;
+    int 물리주소, Előkészítés, sebesség;
     uint32_t statisztika_ÉRTÉK[5];
     uintptr_t igazol_Tovább_cikk;
 } vezetékes_ÉRTÉK __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *mobil_ÉRTÉK) {
         물리읽기(BRGPHY_MII_BMSR);
         int Állapot_ÉRTÉK = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned metódus_mód = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = metódus_mód == 7 ? 1000 : metódus_mód == 5 ? 100 : metódus_mód == 2 ? 10 : 0;
-        vezetékes_ÉRTÉK.속도 = Állapot_ÉRTÉK >= 0 && (Állapot_ÉRTÉK & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (vezetékes_ÉRTÉK.속도) {
+        int sebesség = metódus_mód == 7 ? 1000 : metódus_mód == 5 ? 100 : metódus_mód == 2 ? 10 : 0;
+        vezetékes_ÉRTÉK.sebesség = Állapot_ÉRTÉK >= 0 && (Állapot_ÉRTÉK & BRGPHY_BMSR_LINK) ? sebesség : 0;
+        if (vezetékes_ÉRTÉK.sebesség) {
             uint32_t Beállítások = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Beállítások &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Beállítások | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Beállítások = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Beállítások | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Beállítások | (sebesség == 1000 ? GENET_UMAC_CMD_SPEED_1000 : sebesség == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(mobil_ÉRTÉK)) netif_set_link_up(mobil_ÉRTÉK);
         } else if (netif_is_link_up(mobil_ÉRTÉK)) netif_set_link_down(mobil_ÉRTÉK);
     }
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *mobil_ÉRTÉK) {
     }
 }
 uint32_t vezetékes_hálózat_statisztika(unsigned bejegyzés_ÉRTÉK) {
-    return bejegyzés_ÉRTÉK < 5 ? vezetékes_ÉRTÉK.statisztika_ÉRTÉK[bejegyzés_ÉRTÉK] : bejegyzés_ÉRTÉK == 5 ? vezetékes_ÉRTÉK.속도 : bejegyzés_ÉRTÉK == 6 ? vezetékes_ÉRTÉK.Előkészítés : 0;
+    return bejegyzés_ÉRTÉK < 5 ? vezetékes_ÉRTÉK.statisztika_ÉRTÉK[bejegyzés_ÉRTÉK] : bejegyzés_ÉRTÉK == 5 ? vezetékes_ÉRTÉK.sebesség : bejegyzés_ÉRTÉK == 6 ? vezetékes_ÉRTÉK.Előkészítés : 0;
 }

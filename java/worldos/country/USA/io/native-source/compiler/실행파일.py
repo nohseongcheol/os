@@ -12,7 +12,7 @@ import zipfile
 
 def 클래스이름(path):
     """Read this_class, accepting all current constant-pool tags."""
-    from 컴파일러 import 자료읽기, 수정유티에프해독, 컴파일오류
+    from kompilanto import 자료읽기, 수정유티에프해독, 컴파일오류
     r = 자료읽기(Path(path).read_bytes())
     if r.수('I') != 0xcafebabe:
         raise 컴파일오류('Java 클래스 표식이 아님: ' + str(path))
@@ -33,7 +33,7 @@ def 클래스이름(path):
         elif tag == 15:
             r.읽기(3)
         else:
-            raise 컴파일오류('알 수 없는 상수 종류: ' + str(tag))
+            raise 컴파일오류('알 수 없는 상수 speco: ' + str(tag))
         i += 1
     r.읽기(2)
     try:
@@ -52,10 +52,10 @@ def c문자열(text):
 
 
 def 만들기(args):
-    from 컴파일러 import 컴파일오류
+    from kompilanto import 컴파일오류
     output = Path(args.output).absolute()
     if ':' in str(output):
-        raise 컴파일오류('실행 파일 경로에는 Java 클래스 경로 구분자인 콜론(:)을 사용할 수 없음')
+        raise 컴파일오류('실행 Dokumento 경로에는 Java 클래스 경로 구분자인 콜론(:)을 사용할 수 없음')
     if output.is_symlink():
         raise 컴파일오류('출력은 심볼릭 링크일 수 없음')
     inputs = [Path(p).resolve() for p in args.sources]
@@ -149,4 +149,4 @@ def 만들기(args):
             if old.exists():
                 old.rename(bundle)
             raise
-    print('OpenJDK 실행 파일 생성: {} (함께 이동: {})'.format(output, bundle))
+    print('OpenJDK 실행 Dokumento 생성: {} (함께 이동: {})'.format(output, bundle))

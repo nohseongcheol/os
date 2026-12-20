@@ -15,7 +15,7 @@ int 사용자시작(int 인수) {
     int 연결 = 통신연결받기(서버, 0, 0);
     if (연결 < 0) return 4;
     unsigned char 보낼것[1500], 받은것[1500];
-    for (int 수 = 0; 수 < 1500; 수++) 보낼것[수] = (unsigned char)수;
+    for (int numer = 0; numer < 1500; numer++) 보낼것[numer] = (unsigned char)numer;
     int 보낸수 = 0;
     while (보낸수 < 1024) {
         int 길이 = 파일자료쓰기(손님, 보낼것 + 보낸수, sizeof(보낼것) - 보낸수);
@@ -31,11 +31,11 @@ int 사용자시작(int 인수) {
         if (길이 <= 0) return 7;
         받은수 += 길이;
     }
-    for (int 수 = 0; 수 < 받은수; 수++) if (받은것[수] != 보낼것[수]) return 8;
+    for (int numer = 0; numer < 받은수; numer++) if (받은것[numer] != 보낼것[numer]) return 8;
     if (파일자료읽기(연결, 받은것, 1) != 0) return 9;
     if (파일자료쓰기(연결, 보낼것, 1) != -1 || 오류번호 != 32) return 10;
     파일닫기(연결); 파일닫기(서버);
-    const char 결과[] = "C posix-kor 연결형 통신 PASS\n";
+    const char 결과[] = "C posix-kor 연결형 comunicazion PASS\n";
     파일자료쓰기(1, 결과, sizeof(결과) - 1);
     return 0;
 }

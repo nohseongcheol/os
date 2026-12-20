@@ -4,20 +4,20 @@ import javax.swing.*;
 import java.nio.file.*;
 
 public class წყარო {
-    public static void main(String[] arguments) throws Exception {
+    public static void main(String[] ბრძანებისარგუმენტები) throws Exception {
         Path ფაილი = Path.of("ტექსტი.txt");
         Files.writeString(ფაილი, "Hello from WorldOS!\n");
         System.out.print(Files.readString(ფაილი));
         SwingUtilities.invokeLater(() -> {
-            JFrame window = new JFrame("WorldOS · OpenJDK · Swing");
-            JButton button = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
-            button.setFont(new Font("Dialog", Font.PLAIN, 24));
-            button.addActionListener(event -> JOptionPane.showMessageDialog(window, "Swing is running inside Linux."));
-            window.add(button);
-            window.setSize(720, 200);
-            window.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-            window.setLocationRelativeTo(null);
-            window.setVisible(true);
+            JFrame ფანჯარა = new JFrame("WorldOS · OpenJDK · Swing");
+            JButton ღილაკი = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
+            ღილაკი.setFont(new Font("Dialog", Font.PLAIN, 24));
+            ღილაკი.addActionListener(მოვლენა -> JOptionPane.showMessageDialog(ფანჯარა, "Swing is running inside Linux."));
+            ფანჯარა.add(ღილაკი);
+            ფანჯარა.setSize(720, 200);
+            ფანჯარა.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+            ფანჯარა.setLocationRelativeTo(null);
+            ფანჯარა.setVisible(true);
         });
     }
 }

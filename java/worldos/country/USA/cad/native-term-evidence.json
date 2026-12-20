@@ -38,5 +38,95 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "둘": "bít",
+      "하나": "wís_ts_i",
+      "단어": "bakʼaʔnuh",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_bakʼaʔnuh"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "단어": [
+      "bakʼaʔnuh",
+      "wikt-fr/40087846/0"
+    ],
+    "둘": [
+      "bít",
+      "number-tables/caddo.htm"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "wís-ts'i'",
+      "number-tables/caddo.htm"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-fr/40087846/0": {
+      "entry": "mot",
+      "role": "단어",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40087846"
+    },
+    "number-tables/caddo.htm": {
+      "language": "Caddo",
+      "sha256": "a5eaf68605e061e3c4fbe67cf535d604e9273daac7064ee0ac388bea1a69ad44",
+      "url": "https://www.omniglot.com/language/numbers/caddo.htm"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_bakʼaʔnuh",
+      "subject_role": "단어",
+      "attestation": [
+        "bakʼaʔnuh",
+        "wikt-fr/40087846/0"
+      ],
+      "sources": {
+        "wikt-fr/40087846/0": {
+          "entry": "mot",
+          "role": "단어",
+          "translation_section": 0,
+          "url": "https://fr.wiktionary.org/w/index.php?oldid=40087846"
+        }
+      }
+    }
   }
 }

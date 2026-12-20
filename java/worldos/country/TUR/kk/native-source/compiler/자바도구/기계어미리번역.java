@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java оқу_мән 파일에서 독립 ARM64 커널용 C 원문을 만든다. орналастыру JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Аударма_қате extends RuntimeException {
-        Аударма_қате(String 설명) { super(설명); }
+        Аударма_қате(String Сипаттамасы) { super(Сипаттамасы); }
     }
     static final class деректер_оқушы {
         final byte[] деректер;
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (пәрмен_деректер.Орны % 4 != 0) пәрмен_деректер.한바이트();
                 int әдепкі_мән = пәрмен_деректер.네바이트(); Шығысы.add("a = POP();");
                 if (Команда == 170) {
-                    int 아래 = пәрмен_деректер.네바이트(), 위 = пәрмен_деректер.네바이트(); long 개수 = (long)위 - 아래 + 1;
+                    int Төменнен = пәрмен_деректер.네바이트(), Жоғарыдан = пәрмен_деректер.네바이트(); long 개수 = (long)Жоғарыдан - Төменнен + 1;
                     if (개수 < 1 || 개수 > (пәрмен_деректер.деректер.length - пәрмен_деректер.Орны) / 4) throw new Аударма_қате("switch клип Қате");
-                    for (long мән = 아래; мән <= 위; мән++) 분기넣기(Шығысы, тармақ_Тізім, Орны, пәрмен_деректер.네바이트(), "(int32_t)a == (" + мән + ")");
+                    for (long мән = Төменнен; мән <= Жоғарыдан; мән++) 분기넣기(Шығысы, тармақ_Тізім, Орны, пәрмен_деректер.네바이트(), "(int32_t)a == (" + мән + ")");
                 } else {
                     int 개수 = пәрмен_деректер.네바이트(), алдыңғы_камера_деректер = 0;
                     if (개수 < 0 || 개수 > (пәрмен_деректер.деректер.length - пәрмен_деректер.Орны) / 8) throw new Аударма_қате("switch Өлшемі Қате");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern блок_өрнек = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = блок_өрнек.matcher(Неден); StringBuffer НӘТИЖЕ = new StringBuffer();
         while (찾개.find()) {
-            String Аты = 찾개.group(), 새이름 = Аты;
+            String Аты = 찾개.group(), Жаңа_аты = Аты;
             if (!Аты.startsWith("//") && !Аты.startsWith("/*") && !Аты.startsWith("\"") && !Аты.startsWith("'") && !공개이름.contains(Аты)) {
-                새이름 = аты_кесте.getOrDefault(Аты, Аты);
-                if (Аты.matches("a[0-9]+")) 새이름 = "Аргументтер" + Аты.substring(1);
-                if (Аты.matches("b[0-9]+")) 새이름 = "тармақ" + Аты.substring(1);
+                Жаңа_аты = аты_кесте.getOrDefault(Аты, Аты);
+                if (Аты.matches("a[0-9]+")) Жаңа_аты = "Аргументтер" + Аты.substring(1);
+                if (Аты.matches("b[0-9]+")) Жаңа_аты = "тармақ" + Аты.substring(1);
                 if (범용표기) {
                     StringBuilder нотация_мән = new StringBuilder();
-                    for (char таңба_мән : 새이름.toCharArray()) нотация_мән.append(таңба_мән < 128 ? Character.toString(таңба_мән) : String.format(Locale.ROOT, "\\u%04x", (int)таңба_мән));
-                    새이름 = нотация_мән.toString();
+                    for (char таңба_мән : Жаңа_аты.toCharArray()) нотация_мән.append(таңба_мән < 128 ? Character.toString(таңба_мән) : String.format(Locale.ROOT, "\\u%04x", (int)таңба_мән));
+                    Жаңа_аты = нотация_мән.toString();
                 }
             }
-            찾개.appendReplacement(НӘТИЖЕ, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(НӘТИЖЕ, Matcher.quoteReplacement(Жаңа_аты));
         }
         찾개.appendTail(НӘТИЖЕ); return НӘТИЖЕ.toString();
     }
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (Команда == 170 || Команда == 171) {
                 while (пәрмен_деректер.Орны % 4 != 0) пәрмен_деректер.한바이트();
                 int әдепкі_мән = Орны + пәрмен_деректер.네바이트(); тармақ_Тізім.add(әдепкі_мән); Жол.add("popl %eax");
-                int 개수, 아래 = 0;
-                if (Команда == 170) { 아래 = пәрмен_деректер.네바이트(); int 위 = пәрмен_деректер.네바이트(); long ұзындық_мән = (long)위 - 아래 + 1; if (ұзындық_мән < 1 || ұзындық_мән > (пәрмен_деректер.деректер.length - пәрмен_деректер.Орны) / 4) throw new Аударма_қате("switch клип Қате"); 개수 = (int)ұзындық_мән; }
+                int 개수, Төменнен = 0;
+                if (Команда == 170) { Төменнен = пәрмен_деректер.네바이트(); int Жоғарыдан = пәрмен_деректер.네바이트(); long ұзындық_мән = (long)Жоғарыдан - Төменнен + 1; if (ұзындық_мән < 1 || ұзындық_мән > (пәрмен_деректер.деректер.length - пәрмен_деректер.Орны) / 4) throw new Аударма_қате("switch клип Қате"); 개수 = (int)ұзындық_мән; }
                 else { 개수 = пәрмен_деректер.네바이트(); if (개수 < 0 || 개수 > (пәрмен_деректер.деректер.length - пәрмен_деректер.Орны) / 8) throw new Аударма_қате("switch Өлшемі Қате"); }
                 for (int 순번 = 0; 순번 < 개수; 순번++) {
-                    int мән = Команда == 170 ? 아래 + 순번 : пәрмен_деректер.네바이트(), тағайындау_мән = Орны + пәрмен_деректер.네바이트(); тармақ_Тізім.add(тағайындау_мән);
+                    int мән = Команда == 170 ? Төменнен + 순번 : пәрмен_деректер.네바이트(), тағайындау_мән = Орны + пәрмен_деректер.네바이트(); тармақ_Тізім.add(тағайындау_мән);
                     Collections.addAll(Жол,"cmpl $" + мән + ", %eax","je " + 표식 + "_b" + тағайындау_мән);
                 }
                 Жол.add("jmp " + 표식 + "_b" + әдепкі_мән);
@@ -508,10 +508,10 @@ public final class 기계어미리번역 {
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",оқу_жол.toString(),"-sourcepath",оқу_жол.toString(),"-d",оқу_жол.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int 원문수 = 0;
-            for (Path 입력 : 입력들) {
-                if (Шығысы.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new Аударма_қате("Шығысы 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); 원문수++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path Кіріс : 입력들) {
+                if (Шығысы.toAbsolutePath().normalize().equals(Кіріс.toAbsolutePath().normalize())) throw new Аударма_қате("Шығысы 파일과 입력이 같음");
+                if (Кіріс.toString().endsWith(".java")) { 자바명령.add(Кіріс.toString()); 원문수++; }
+                else if (Кіріс.toString().endsWith(".class")) 바이트코드.add(Кіріс);
                 else throw new Аударма_қате(".java 또는 .class만 тіреу_мән");
             }
             if (원문수 > 0) орындау_құрал(자바명령);
@@ -535,9 +535,9 @@ public final class 기계어미리번역 {
             Files.writeString(Paths.get(Шығысы + ".s"),조립,StandardCharsets.UTF_8);
             List<String> символ_деректер = new ArrayList<>(), бастапқы_деректер = new ArrayList<>();
             for (әдіс_Анықтамалық Анықтамалық : Түрлендіру_мән.함수들.keySet()) символ_деректер.add(деректер_жол(символ("method",Анықтамалық.부분들())) + ":" + деректер_жол(Анықтамалық.ие_мән + "." + Анықтамалық.Аты + Анықтамалық.서술));
-            for (Path 입력 : 입력들) {
-                byte[] хэш_файл = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder Мәтін = new StringBuilder(); for (byte мән : хэш_файл) Мәтін.append(String.format(Locale.ROOT,"%02x",мән & 255));
-                бастапқы_деректер.add(деректер_жол(입력.toAbsolutePath().toString()) + ":" + деректер_жол(Мәтін.toString()));
+            for (Path Кіріс : 입력들) {
+                byte[] хэш_файл = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(Кіріс)); StringBuilder Мәтін = new StringBuilder(); for (byte мән : хэш_файл) Мәтін.append(String.format(Locale.ROOT,"%02x",мән & 255));
+                бастапқы_деректер.add(деректер_жол(Кіріс.toAbsolutePath().toString()) + ":" + деректер_жол(Мәтін.toString()));
             }
             Files.writeString(Paths.get(Шығысы + ".json"),"{\"target\":" + деректер_жол(мақсатты_мән) + ",\"entry\":" + деректер_жол(енгізу_ұпай) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",символ_деректер) + "},\"sources\":{" + String.join(",",бастапқы_деректер) + "}}\n",StandardCharsets.UTF_8);
         } finally {

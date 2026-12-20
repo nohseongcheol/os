@@ -9,7 +9,7 @@ import tempfile
 from 사용자통신시험 import 가상기계
 
 위치 = Path(__file__).resolve().parents[1]
-명세 = importlib.util.spec_from_file_location('anaajaaleeirua_a_yataaya', 위치 / '도구/저장매체만들기.py')
+명세 = importlib.util.spec_from_file_location('anaajaaleeirua_a_yataaya', 위치 / 'A_yataayaapala/저장매체만들기.py')
 anaajaaleeirua_a_yataaya = importlib.util.module_from_spec(명세)
 명세.loader.exec_module(anaajaaleeirua_a_yataaya)
 

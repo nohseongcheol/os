@@ -34,27 +34,27 @@ public final class 패킷시험 {
         int SUM_VALUE = 검사합(frèam_INDEX, 34, faid_VALUE + 8, 초기);
         lìonra_stac.넣기16(frèam_INDEX, 40, SUM_VALUE == 0 ? 65535 : SUM_VALUE);
     }
-    static void 거부(int faid_VALUE) { lìonra_stac.Pròiseas_frèam(faid_VALUE); dearbh(lìonra_stac.RECEIVED_faid[0] == -1); }
-    public static void main(String[] 인수) {
+    static void Diùlt(int faid_VALUE) { lìonra_stac.Pròiseas_frèam(faid_VALUE); dearbh(lìonra_stac.RECEIVED_faid[0] == -1); }
+    public static void main(String[] Argamaidean) {
         for (int faid_VALUE : new int[]{0, 1, 2, 7, 1023, 1024}) {
             Ullaich(faid_VALUE); lìonra_stac.Pròiseas_frèam(faid_VALUE + 42);
             dearbh(lìonra_stac.RECEIVED_faid[0] == faid_VALUE);
             dearbh(lìonra_stac.RECEIVED_ADDRESS[0] == 0x0a000202 && lìonra_stac.받은접속번호[0] == 4321);
             for (int INDEX = 0; INDEX < faid_VALUE; INDEX++) dearbh(lìonra_stac.RECEIVED_dàta[INDEX] == (INDEX & 255));
         }
-        for (int faid_VALUE = 0; faid_VALUE < 42; faid_VALUE++) { Ullaich(0); 거부(faid_VALUE); }
-        Ullaich(1025); 거부(1067);
-        Ullaich(2); lìonra_stac.입력틀[24] ^= 1; 거부(44);
-        Ullaich(2); lìonra_stac.입력틀[42] ^= 1; 거부(44);
-        Ullaich(2); lìonra_stac.넣기16(lìonra_stac.입력틀, 38, 7); 거부(44);
-        Ullaich(2); lìonra_stac.넣기16(lìonra_stac.입력틀, 38, 65535); 거부(44);
-        Ullaich(2); lìonra_stac.입력틀[14] = 0x4f; 거부(44);
-        Ullaich(2); lìonra_stac.입력틀[14] = 0x44; 거부(44);
-        Ullaich(2); lìonra_stac.입력틀[20] = 0x20; 검사합넣기(2); 거부(44);
-        Ullaich(2); lìonra_stac.입력틀[21] = 1; 검사합넣기(2); 거부(44);
-        Ullaich(2); lìonra_stac.입력틀[33] = 99; 검사합넣기(2); 거부(44);
-        Ullaich(2); lìonra_stac.입력틀[0] ^= 1; 거부(44);
-        Ullaich(2); lìonra_stac.입력틀[23] = 6; 검사합넣기(2); 거부(44);
+        for (int faid_VALUE = 0; faid_VALUE < 42; faid_VALUE++) { Ullaich(0); Diùlt(faid_VALUE); }
+        Ullaich(1025); Diùlt(1067);
+        Ullaich(2); lìonra_stac.입력틀[24] ^= 1; Diùlt(44);
+        Ullaich(2); lìonra_stac.입력틀[42] ^= 1; Diùlt(44);
+        Ullaich(2); lìonra_stac.넣기16(lìonra_stac.입력틀, 38, 7); Diùlt(44);
+        Ullaich(2); lìonra_stac.넣기16(lìonra_stac.입력틀, 38, 65535); Diùlt(44);
+        Ullaich(2); lìonra_stac.입력틀[14] = 0x4f; Diùlt(44);
+        Ullaich(2); lìonra_stac.입력틀[14] = 0x44; Diùlt(44);
+        Ullaich(2); lìonra_stac.입력틀[20] = 0x20; 검사합넣기(2); Diùlt(44);
+        Ullaich(2); lìonra_stac.입력틀[21] = 1; 검사합넣기(2); Diùlt(44);
+        Ullaich(2); lìonra_stac.입력틀[33] = 99; 검사합넣기(2); Diùlt(44);
+        Ullaich(2); lìonra_stac.입력틀[0] ^= 1; Diùlt(44);
+        Ullaich(2); lìonra_stac.입력틀[23] = 6; 검사합넣기(2); Diùlt(44);
         Ullaich(2); lìonra_stac.넣기16(lìonra_stac.입력틀, 40, 0); lìonra_stac.Pròiseas_frèam(44); dearbh(lìonra_stac.RECEIVED_faid[0] == 2);
         int[] tomhas = new int[4];
         dearbh(lìonra_stac.받기(3, tomhas, 1, 0) == -90);

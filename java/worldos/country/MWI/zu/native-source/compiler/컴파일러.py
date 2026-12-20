@@ -18,13 +18,13 @@ class 컴파일오류(Exception):
 class 자료읽기:
     def __init__(자신, imininingwane):
         자신.imininingwane = imininingwane
-        자신.위치 = 0
+        자신.Isimo = 0
 
     def Funda(자신, ubude_inani):
-        if ubude_inani < 0 or 자신.위치 + ubude_inani > len(자신.imininingwane):
+        if ubude_inani < 0 or 자신.Isimo + ubude_inani > len(자신.imininingwane):
             raise 컴파일오류('잘린 uhlobo_inani 또는 Umlayelo imininingwane')
-        결과 = 자신.imininingwane[자신.위치:자신.위치 + ubude_inani]
-        자신.위치 += ubude_inani
+        결과 = 자신.imininingwane[자신.Isimo:자신.Isimo + ubude_inani]
+        자신.Isimo += ubude_inani
         return 결과
 
     def 수(자신, misa_inani):
@@ -108,12 +108,12 @@ class uhlobo_inani:
 
 def 형식읽기(uchunge_inani):
     결과 = []
-    위치 = 0
-    while 위치 < len(uchunge_inani):
+    Isimo = 0
+    while Isimo < len(uchunge_inani):
         for misa_inani in ('Ljava/lang/String;', '[I', 'I', 'Z', 'B', 'C', 'S', 'V'):
-            if uchunge_inani.startswith(misa_inani, 위치):
+            if uchunge_inani.startswith(misa_inani, Isimo):
                 결과.append(misa_inani)
-                위치 += len(misa_inani)
+                Isimo += len(misa_inani)
                 break
         else:
             raise 컴파일오류('지원하지 않는 uhlobo_lwemininingwane: ' + uchunge_inani)

@@ -15,21 +15,21 @@ static int result(int value) {
     if (value < 0) { 오류번호 = -value; return -1; }
     return value;
 }
-static int path_set(const char *path) {
-    if (!path) return result(-14);
+static int path_set(const char *Camín) {
+    if (!Camín) return result(-14);
     size_t length = 0;
-    while (length < 64 && path[length]) length++;
+    while (length < 64 && Camín[length]) length++;
     if (result(jfs_path_start((int32_t)length)) < 0) return -1;
     for (size_t i = 0; i < length; i++)
-        if (result(jfs_path_byte(i, (unsigned char)path[i])) < 0) return -1;
+        if (result(jfs_path_byte(i, (unsigned char)Camín[i])) < 0) return -1;
     return 0;
 }
-int pk_open(const char *path, int flags, ...) {
+int Abrir_un_ficheru(const char *Camín, int flags, ...) {
     // 현재 파일에는 접근권한 메타데이터가 없다. 가변 mode 인수는 저장하지 않는다.
-    if (path_set(path) < 0) return -1;
+    if (path_set(Camín) < 0) return -1;
     return result(jfs_open(flags));
 }
-입출력결과형 pk_read(int fd, void *buffer, size_t count) {
+입출력결과형 파일자료읽기(int fd, void *buffer, size_t count) {
     if (count > INTPTR_MAX) return result(-22);
     if (!buffer && count) return result(-14);
     if (!count) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
@@ -43,7 +43,7 @@ int pk_open(const char *path, int flags, ...) {
     }
     return done;
 }
-입출력결과형 pk_write(int fd, const void *buffer, size_t count) {
+입출력결과형 파일자료쓰기(int fd, const void *buffer, size_t count) {
     if (count > INTPTR_MAX) return result(-22);
     if (!buffer && count) return result(-14);
     if (!count) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
@@ -56,29 +56,29 @@ int pk_open(const char *path, int flags, ...) {
     }
     return done;
 }
-int pk_close(int fd) { return result(jfs_close(fd)); }
-파일위치형 pk_lseek(int fd, 파일위치형 offset, int origin) {
+int 파일닫기(int fd) { return result(jfs_close(fd)); }
+파일위치형 파일위치옮기기(int fd, 파일위치형 offset, int origin) {
     if (offset < -16384 || offset > 16384) return result(-22);
     return result(jfs_seek(fd, (int32_t)offset, origin));
 }
-int pk_unlink(const char *path) { return path_set(path) < 0 ? -1 : result(jfs_unlink()); }
-int pk_ftruncate(int fd, 파일위치형 size) {
-    if (size < 0 || size > 16384) return result(-22);
-    return result(jfs_truncate(fd, (int32_t)size));
+int 파일이름지우기(const char *Camín) { return path_set(Camín) < 0 ? -1 : result(jfs_unlink()); }
+int 파일길이정하기(int fd, 파일위치형 Tamañu) {
+    if (Tamañu < 0 || Tamañu > 16384) return result(-22);
+    return result(jfs_truncate(fd, (int32_t)Tamañu));
 }
-int pk_fsync(int fd) {
+int 파일저장확정(int fd) {
     if (result(jfs_size(fd)) < 0) return -1;
-    return result(-38); // ENOSYS: RAM 내용이 디스크에 저장되었다고 거짓 응답하지 않는다.
+    return result(-38); // ENOSYS: RAM 내용이 디스크에 저장되었다고 Falsu 응답하지 않는다.
 }
-int pk_size(int fd) { return result(jfs_size(fd)); }
+int 파일크기(int fd) { return result(jfs_size(fd)); }
 
-/* Ficheru 함수도 독립된 한국어 함수 심볼로 제공한다. */
-int 파일열기(const char *Camín,int 방식,...) { return pk_open(Camín,방식); }
-입출력결과형 파일자료읽기(int Ficheru,void *자료,size_t 개수) { return pk_read(Ficheru,자료,개수); }
-입출력결과형 파일자료쓰기(int Ficheru,const void *자료,size_t 개수) { return pk_write(Ficheru,자료,개수); }
-int 파일닫기(int Ficheru) { return pk_close(Ficheru); }
-파일위치형 파일위치옮기기(int Ficheru,파일위치형 거리,int 기준) { return pk_lseek(Ficheru,거리,기준); }
-int 파일이름지우기(const char *Camín) { return pk_unlink(Camín); }
-int 파일길이정하기(int Ficheru,파일위치형 Tamañu) { return pk_ftruncate(Ficheru,Tamañu); }
-int 파일저장확정(int Ficheru) { return pk_fsync(Ficheru); }
-int 파일크기(int Ficheru) { return pk_size(Ficheru); }
+/* Ficheru 함수도 독립된 한국어 Función 심볼로 제공한다. */
+int pk_open(const char *Camín,int 방식,...) { return Abrir_un_ficheru(Camín,방식); }
+입출력결과형 pk_read(int Ficheru,void *자료,size_t 개수) { return 파일자료읽기(Ficheru,자료,개수); }
+입출력결과형 pk_write(int Ficheru,const void *자료,size_t 개수) { return 파일자료쓰기(Ficheru,자료,개수); }
+int pk_close(int Ficheru) { return 파일닫기(Ficheru); }
+파일위치형 pk_lseek(int Ficheru,파일위치형 Distancia,int 기준) { return 파일위치옮기기(Ficheru,Distancia,기준); }
+int pk_unlink(const char *Camín) { return 파일이름지우기(Camín); }
+int pk_ftruncate(int Ficheru,파일위치형 Tamañu) { return 파일길이정하기(Ficheru,Tamañu); }
+int pk_fsync(int Ficheru) { return 파일저장확정(Ficheru); }
+int pk_size(int Ficheru) { return 파일크기(Ficheru); }

@@ -16,7 +16,7 @@ from 예제되돌림서버 import 되돌림서버
 from Rith_ordú import teilgean_fréamh
 
 
-def test_언어(Teanga,되돌림서버항목,tomhas_sonraí):
+def test_teanga(Teanga,되돌림서버항목,tomhas_sonraí):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));comhad_traschur_uimhir_phoirt=임시자원.getsockname()[1]
     Próiseas=subprocess.Popen(['python3',str(teilgean_fréamh/'Uirlisí/Rith_ordú.py'),'--desktop','--network','--port','0','--ftp-port',str(comhad_traschur_uimhir_phoirt)],
@@ -107,13 +107,13 @@ def test_언어(Teanga,되돌림서버항목,tomhas_sonraí):
         elif Teanga=='c':
             for Ainm,전달값,예상결과 in [('Aschur','', 'C Aschur: 안녕하세요 😀'),('Comhad','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.UDP_port),'C 네트워크 fíoraigh: UDP 한글')]:
-                Rith_ordú('cc '+Ainm+'예제.c -o Rith_ordú','Compiled native ARM64 ELF:')
+                Rith_ordú('cc '+Ainm+'sampla.c -o Rith_ordú','Compiled native ARM64 ELF:')
                 Rith_ordú('./Rith_ordú'+전달값,예상결과)
             Rith_ordú('cc 그래픽예제.c -o Rith_ordú','Compiled native ARM64 ELF:');grafaic_ordú='./Rith_ordú'
         else:
             for Ainm,전달값,예상결과 in [('Aschur','','PYTHON Aschur: 안녕하세요 😀'),('Comhad','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.UDP_port),'PYTHON 네트워크 fíoraigh: UDP 한글')]:
-                Rith_ordú('python '+Ainm+'예제.py'+전달값,예상결과)
+                Rith_ordú('python '+Ainm+'sampla.py'+전달값,예상결과)
             grafaic_ordú='python 그래픽예제.py'
         Start_líníocht=Start_OFFSET(grafaic_ordú)
         Téacs=수신하기('그림을 확인한 Siar_VALUE Enter를 누르세요.\r\n'.encode(),Start_líníocht)
@@ -130,7 +130,7 @@ def test_언어(Teanga,되돌림서버항목,tomhas_sonraí):
         assert 'exit 0' in 수신하기(b'jkoros-native> ',Start_líníocht)
         if Teanga=='java':
             Start_fuinneog=Start_OFFSET('java 창예제')
-            수신하기('GUI 예제 Ullmhaigh: 창예제'.encode(),Start_fuinneog)
+            수신하기('GUI sampla Ullmhaigh: 창예제'.encode(),Start_fuinneog)
             def cliceáil_VALUE(가로,Ingearach_suíomh):
                 for cnaipe in (1,0):cliant.sendall(struct.pack('>BBHH',5,cnaipe,가로,Ingearach_suíomh))
             time.sleep(.3)
@@ -176,7 +176,7 @@ def Rith_2():
     try:
         with 되돌림서버() as 되돌림서버항목:
             for Teanga in ('java','c','python'):
-                test_언어(Teanga,되돌림서버항목,tomhas_sonraí);bailíochtú_tuairisc['languages'].append(Teanga)
+                test_teanga(Teanga,되돌림서버항목,tomhas_sonraí);bailíochtú_tuairisc['languages'].append(Teanga)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert 되돌림서버항목.수신됨==[(catagóir_VALUE,sonraí.encode()) for catagóir_VALUE,sonraí in 예상결과],되돌림서버항목.수신됨
             bailíochtú_tuairisc['host_network_payloads']=[{'protocol':catagóir_VALUE,'text':sonraí.decode()} for catagóir_VALUE,sonraí in 되돌림서버항목.수신됨]

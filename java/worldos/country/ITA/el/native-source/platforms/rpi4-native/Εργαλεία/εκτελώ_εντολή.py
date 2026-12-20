@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(Κείμενο):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', Κείμενο):
         raise argparse.ArgumentTypeError('ανάλυση_τιμή μορφή_τιμή: 1920x1080')
-    너비, ύψος_τιμή = map(int, Κείμενο.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= ύψος_τιμή <= 1080):
-        raise argparse.ArgumentTypeError('στήριγμα_τιμή απόσπασμα: 너비 640~1920, ύψος_τιμή 480~1080')
-    return 너비, ύψος_τιμή
+    πλάτος, ύψος_τιμή = map(int, Κείμενο.split('x'))
+    if not (640 <= πλάτος <= 1920 and 480 <= ύψος_τιμή <= 1080):
+        raise argparse.ArgumentTypeError('στήριγμα_τιμή απόσπασμα: πλάτος 640~1920, ύψος_τιμή 480~1080')
+    return πλάτος, ύψος_τιμή
 
 
 def Εντολή(ανάλυση_τιμή=(640, 480)):
@@ -61,9 +61,9 @@ def Εντολή(ανάλυση_τιμή=(640, 480)):
     지원목록 = subprocess.check_output(φόντο_τιμή + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, ύψος_τιμή = 해상도읽기('{}x{}'.format(*ανάλυση_τιμή))
+    πλάτος, ύψος_τιμή = 해상도읽기('{}x{}'.format(*ανάλυση_τιμή))
     return φόντο_τιμή + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
+                   '-global', 'bcm2835-fb.xres=' + str(πλάτος),
                    '-global', 'bcm2835-fb.yres=' + str(ύψος_τιμή), '-kernel',
                    str(έργο_ρίζα / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
@@ -84,7 +84,7 @@ def Εκτέλεση_2():
     ανάλυση.add_argument('--pip', action='store_true', help='PyPI προέλευση_δέντρο πακέτο 중계 Εκτέλεση_2 (--network 필요, MicroPython 호환 소스만)')
     ανάλυση.add_argument('--pip-port', type=int, default=8027, help='πακέτο 중계의 localhost TCP υλικό_θύρα')
     ανάλυση.add_argument('--pip-cache', type=Path, default=έργο_ρίζα/'build/pip-cache')
-    ανάλυση.add_argument('--pip-offline', action='store_true', help='이미 받은 배포 파일만 제공')
+    ανάλυση.add_argument('--pip-offline', action='store_true', help='이미 받은 Κατανομή 파일만 제공')
     όρισμα_πίνακας = ανάλυση.parse_args()
     if όρισμα_πίνακας.remote:
         όρισμα_πίνακας.network=True

@@ -148,7 +148,7 @@ static int 물리준비(void) {
 static void Lokišetša_ditaelopoeletšwa(unsigned Bokamorago_boleng) {
     /* Default queue layout from FreeBSD gen_init_{rx,tx}ring. */
     unsigned ditaelopoeletšwa_boleng = Bokamorago_boleng + 0xc00 + GENET_DMA_RING_SIZE * 고리번호;
-    for (unsigned 위치 = 0; 위치 <= 0x30; 위치 += 4) 유선저장기(ditaelopoeletšwa_boleng + 위치) = 0;
+    for (unsigned Boemo = 0; Boemo <= 0x30; Boemo += 4) 유선저장기(ditaelopoeletšwa_boleng + Boemo) = 0;
     유선저장기(ditaelopoeletšwa_boleng + 0x10) = (고리개수 << 16) | pafara_bogolo;
     유선저장기(ditaelopoeletšwa_boleng + 0x1c) = 고리개수 * GENET_DMA_DESC_SIZE / 4 - 1;
     if (Bokamorago_boleng == GENET_RX_BASE) 유선저장기(ditaelopoeletšwa_boleng + 0x28) = (5 << 16) | (고리개수 >> 4);
@@ -191,8 +191,8 @@ int 유선장치있음(void) {
 err_t Lokišetša_ya_mathale_Netweke(struct netif *sedirišwa_boleng) {
     unsigned char atrese[6];
     if (!유선장치있음() || !보드기계주소(atrese) || (atrese[0] & 1)) return ERR_IF;
-    unsigned 합 = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) 합 |= atrese[순번];
-    if (!합) return ERR_IF;
+    unsigned Palomoka = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) Palomoka |= atrese[순번];
+    if (!Palomoka) return ERR_IF;
     memset(&ya_mathale_boleng, 0, sizeof(ya_mathale_boleng));
     유선저장기(GENET_INTRL2_CPU_SET_MASK) = UINT32_MAX;
     유선저장기(GENET_RX_DMA_CTRL) = 유선저장기(GENET_TX_DMA_CTRL) = 0;

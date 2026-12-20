@@ -10,13 +10,13 @@ public final class nucli {
     static boolean 시험() {
         int[] 값들 = new int[4];
         값들[2] = total_VALOR(10);
-        int 음수 = -7;
-        int 최소 = 0x80000000;
+        int Negativa = -7;
+        int mínim = 0x80000000;
         int divisió_mesura = -1;
         int INDEX = 기억공간.assignar_Emmagatzematge();
         boolean transmetre_VALOR = 값들[0] == 0 && 값들[2] == 55 && 값들.length == 4
-            && 음수 / 3 == -2 && 음수 % 3 == -1 && 최소 / divisió_mesura == 최소
-            && 최소 % divisió_mesura == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
+            && Negativa / 3 == -2 && Negativa % 3 == -1 && mínim / divisió_mesura == mínim
+            && mínim % divisió_mesura == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
             && INDEX >= 0 && 기억공간.tornar_les_tasques_mesura(INDEX) && !기억공간.tornar_les_tasques_mesura(INDEX);
         SMS_Terminal.Escriptura(transmetre_VALOR ? "JAVA SELFTEST PASS\n" : "JAVA SELFTEST FAIL\n");
         return transmetre_VALOR;
@@ -25,7 +25,7 @@ public final class nucli {
     public static void Executa_2() {
         SMS_Terminal.Prepara();
         SMS_Terminal.Escriptura("JKOROS NATIVE JAVA\n");
-        SMS_Terminal.Escriptura("자바 기계어 nucli_VALOR Executa_2\n");
+        SMS_Terminal.Escriptura("Java 기계어 nucli_VALOR Executa_2\n");
         if (dispositiu_VALOR.부팅표식() != 0x2badb002) {
             SMS_Terminal.Escriptura("BAD MULTIBOOT MAGIC\n");
             dispositiu_VALOR.정지();
@@ -41,6 +41,6 @@ public final class nucli {
         xarxa_Pila.NETEJA_Procés();
         Memòria_sistema_d_arxius.Prepara();
         파일보존.Prepara();
-        명령해석기.Executa_2();
+        consola.Executa_2();
     }
 }

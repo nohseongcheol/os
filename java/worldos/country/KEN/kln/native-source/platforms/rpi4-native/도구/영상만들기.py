@@ -23,7 +23,7 @@ def 해시계산(경로):
 
 def 시작():
     해석기 = argparse.ArgumentParser(description=__doc__)
-    해석기.add_argument('--resolution', choices=('640x480', '1280x720', '1920x1080'), default='640x480', help='SD 부팅 HDMI/프레임버퍼 크기')
+    해석기.add_argument('--resolution', choices=('640x480', '1280x720', '1920x1080'), default='640x480', help='SD 부팅 HDMI/프레임버퍼 Ootindo')
     해상도 = 해석기.parse_args().resolution
     너비, 높이 = map(int, 해상도.split('x'))
     화면무리, 화면방식 = {'640x480': (2, 4), '1280x720': (1, 4), '1920x1080': (1, 16)}[해상도]
@@ -53,10 +53,10 @@ def 시작():
                 with 압축꾸러미.extractfile(구성원) as 원본주소, (부팅경로 / 이름).open('wb') as 목적위치:
                     shutil.copyfileobj(원본주소, 목적위치)
         shutil.copyfile(str(기준 / 'build/kernel8.img'), str(부팅경로 / 'kernel8.img'))
-        설정 = (기준 / '부팅/config.txt').read_text()
-        설정 = 설정.replace('hdmi_group=2', 'hdmi_group=' + str(화면무리)).replace('hdmi_mode=4', 'hdmi_mode=' + str(화면방식))
-        설정 = 설정.replace('framebuffer_width=640', 'framebuffer_width=' + str(너비)).replace('framebuffer_height=480', 'framebuffer_height=' + str(높이))
-        (부팅경로 / 'config.txt').write_text(설정)
+        olemuch_ichop = (기준 / '부팅/config.txt').read_text()
+        olemuch_ichop = olemuch_ichop.replace('hdmi_group=2', 'hdmi_group=' + str(화면무리)).replace('hdmi_mode=4', 'hdmi_mode=' + str(화면방식))
+        olemuch_ichop = olemuch_ichop.replace('framebuffer_width=640', 'framebuffer_width=' + str(너비)).replace('framebuffer_height=480', 'framebuffer_height=' + str(높이))
+        (부팅경로 / 'config.txt').write_text(olemuch_ichop)
         shutil.copyfile(str(이용허락파일), str(부팅경로 / 'LICENCE.broadcom'))
         shutil.copyfile(str(기준 / 'vendor/LICENSE.micropython'), str(부팅경로 / 'LICENSE.micropython'))
         for 이름 in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):

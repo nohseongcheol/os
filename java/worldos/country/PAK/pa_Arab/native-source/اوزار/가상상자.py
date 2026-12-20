@@ -20,16 +20,16 @@ class 실행오류(RuntimeError):
 
 def نفاذ_کرو_شیل_حکم(인수):
     환경 = dict(os.environ, LC_ALL='C')
-    결과 = subprocess.run([str(قدر) for قدر in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    نَتِیجَہ = subprocess.run([str(قدر) for قدر in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                          env=환경, timeout=180)
-    اجزاء_قدر = 결과.stdout.decode('utf-8', 'replace')
-    if 결과.returncode:
+    اجزاء_قدر = نَتِیجَہ.stdout.decode('utf-8', 'replace')
+    if نَتِیجَہ.returncode:
         raise 실행오류('حکم ناکامی_قدر: ' + ' '.join(str(قدر) for قدر in 인수) + '\n' + اجزاء_قدر[-10000:])
     return اجزاء_قدر
 
 
 def وصف_قدر(اجزاء_قدر):
-    결과 = {}
+    نَتِیجَہ = {}
     for لائن in اجزاء_قدر.splitlines():
         if '=' not in لائن:
             continue
@@ -43,16 +43,16 @@ def وصف_قدر(اجزاء_قدر):
                 if 끝 == len(قدر): قدر = 읽은값
             except ValueError:
                 raise 실행오류('VirtualBox وصف_قدر وضع_قدر نقص: ' + لائن)
-        결과[ناں] = قدر
-    return 결과
+        نَتِیجَہ[ناں] = قدر
+    return نَتِیجَہ
 
 
 def 등록목록(اجزاء_قدر):
-    결과 = {}
+    نَتِیجَہ = {}
     for لائن in اجزاء_قدر.splitlines():
         일치 = re.fullmatch(r'"(.*)" \{([0-9a-fA-F-]{36})\}', لائن)
-        if 일치: 결과[일치.group(2).lower()] = 일치.group(1)
-    return 결과
+        if 일치: نَتِیجَہ[일치.group(2).lower()] = 일치.group(1)
+    return نَتِیجَہ
 
 
 def 검사합(راہ):
@@ -74,12 +74,12 @@ class ایپ_عملے_دا_رکن:
     def راہ(self, ہم_سر_قدر):
         if Path(ہم_سر_قدر).is_absolute() or '..' in Path(ہم_سر_قدر).parts:
             raise 실행오류('잘못된 관리 راہ: ' + str(ہم_سر_قدر))
-        결과 = self.보관
+        نَتِیجَہ = self.보관
         for 부분 in ['.vbox'] + list(Path(ہم_سر_قدر).parts):
-            if 부분 == '.vbox': 결과 = self.보관
-            else: 결과 = 결과 / 부분
-            if 결과.is_symlink(): raise 실행오류('جڑو 경로는 사용하지 않습니다: ' + str(결과))
-        return 결과
+            if 부분 == '.vbox': نَتِیجَہ = self.보관
+            else: نَتِیجَہ = نَتِیجَہ / 부분
+            if نَتِیجَہ.is_symlink(): raise 실행오류('جڑو 경로는 사용하지 않습니다: ' + str(نَتِیجَہ))
+        return نَتِیجَہ
 
     def 읽기(self):
         راہ = self.راہ('state.json')

@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == 응답크기) { 응답크기 = 응답전송량 = 0; if (saír_apl_55b3a1cd) desconectar(); }
 }
+
+extern __typeof__(transferencia_de_ficheiros_control) ftp_control __attribute__((alias("transferencia_de_ficheiros_control")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

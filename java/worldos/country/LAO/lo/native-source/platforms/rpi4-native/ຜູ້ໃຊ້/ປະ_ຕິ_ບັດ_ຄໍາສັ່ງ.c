@@ -11,3 +11,5 @@ int ຜູ້ໃຊ້_ເລີ່ມ(int 전달값) {
 }
 void *memset(void *ຂໍ້ມູນ_ຈັດຕໍາແຫນ່ງ, int ຄ່າ, size_t 항목수) { unsigned char *ປາຍທາງ_ຂໍ້ມູນ = ຂໍ້ມູນ_ຈັດຕໍາແຫນ່ງ; while (항목수--) *ປາຍທາງ_ຂໍ້ມູນ++ = ຄ່າ; return ຂໍ້ມູນ_ຈັດຕໍາແຫນ່ງ; }
 void *memcpy(void *ປາຍທາງ_ຂໍ້ມູນ, const void *ສະຕຣິງ_ຂໍ້ມູນ, size_t 항목수) { unsigned char *첫째값 = ປາຍທາງ_ຂໍ້ມູນ; const unsigned char *둘째값 = ສະຕຣິງ_ຂໍ້ມູນ; while (항목수--) *첫째값++ = *둘째값++; return ປາຍທາງ_ຂໍ້ມູນ; }
+
+extern __typeof__(ຜູ້ໃຊ້_ເລີ່ມ) user_start __attribute__((alias("ຜູ້ໃຊ້_ເລີ່ມ")));

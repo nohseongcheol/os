@@ -38,5 +38,509 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Baparametre",
+      "오류": "Fôti",
+      "창": "nela",
+      "크기": "deezolo",
+      "파일": "kilala",
+      "도구": "Bisadilu",
+      "취소": "Katula",
+      "가운데": "kati",
+      "기계": "masini",
+      "둘": "zole",
+      "색": "langi",
+      "암호": "Mpôva_ya_nkota",
+      "언어": "ndînga",
+      "하나": "mosi",
+      "글꼴": "masono",
+      "넷째": "ya_iya",
+      "높이": "nda",
+      "다섯째": "ya_tanu",
+      "닫기": "kanga",
+      "둘째": "ya_zole",
+      "명령줄": "nlongA_nsiku",
+      "바꾸기": "yiingasa",
+      "변환": "kaalula",
+      "복사": "tanginina",
+      "붙여넣기": "kotesa",
+      "선택": "disoluele",
+      "셋째": "ya_tatu",
+      "연결": "vukana",
+      "연결끊기": "bundumuna",
+      "열기": "ziezula",
+      "오른쪽": "ku_lumene",
+      "왼쪽": "ku_lumonso",
+      "중지": "yambula",
+      "지금": "bubu",
+      "첫째": "ya_ntete",
+      "파일체계": "nti",
+      "편집": "sobulula",
+      "화면": "mboninu",
+      "test_언어": "test_ndînga",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "kati",
+      "wikt/middle",
+      {
+        "entry_language_code": "kg",
+        "form": "*kàtɪ́",
+        "language": "bnt-pro",
+        "relation": "inherited"
+      }
+    ],
+    "글꼴": [
+      "masono",
+      "ui/gtk/ad2dbca791c67614"
+    ],
+    "기계": [
+      "masini",
+      "wikt/machine",
+      {
+        "entry_language": "Kongo",
+        "form": "machine",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "넷째": [
+      "ya iya",
+      "number-tables/kongo.htm"
+    ],
+    "높이": [
+      "nda",
+      "wikt-native/Kongo",
+      {
+        "entry_language": "Kongo",
+        "form": "*-dàì",
+        "language": "bnt-pro",
+        "relation": "inherited"
+      }
+    ],
+    "다섯째": [
+      "ya tanu",
+      "number-tables/kongo.htm"
+    ],
+    "닫기": [
+      "kanga",
+      "ui/gtk/524b0a14d4e89900"
+    ],
+    "도구": [
+      "Bisadilu",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "zole",
+      "wikt/two",
+      {
+        "entry_language": "Kongo",
+        "form": "*jòdè",
+        "language": "bnt-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "ya zole",
+      "number-tables/kongo.htm"
+    ],
+    "명령줄": [
+      "nlongA nsiku",
+      "ui/gtk/0e4d38536d49d9ad"
+    ],
+    "바꾸기": [
+      "yiingasa",
+      "ui/gtk/51c7679061863427"
+    ],
+    "변환": [
+      "kaalula",
+      "ui/gtk/c3d9f540b5890330"
+    ],
+    "복사": [
+      "tanginina",
+      "ui/gtk/447becc64715f496"
+    ],
+    "붙여넣기": [
+      "kotesa",
+      "ui/gtk/7fd9d6b85bbfe40b"
+    ],
+    "색": [
+      "langi",
+      "wd/Q1075"
+    ],
+    "선택": [
+      "disoluele",
+      "ui/gtk/c89a6cb738c2139e"
+    ],
+    "셋째": [
+      "ya tatu",
+      "number-tables/kongo.htm"
+    ],
+    "암호": [
+      "Mpôva ya nkota",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "ndînga",
+      "wikt/language"
+    ],
+    "연결": [
+      "vukana",
+      "ui/gtk/4785f10a2c018e65"
+    ],
+    "연결끊기": [
+      "bundumuna",
+      "ui/gtk/a7622d32a2a68192"
+    ],
+    "열기": [
+      "ziezula",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "오른쪽": [
+      "ku lumene",
+      "ui/gtk/4a89e5ce60013949"
+    ],
+    "왼쪽": [
+      "ku lumonso",
+      "ui/gtk/ee2d65d716bcff19"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "중지": [
+      "yambula",
+      "ui/gtk/6ffda5fd75fe43e2"
+    ],
+    "지금": [
+      "bubu",
+      "ui/gtk/14b30289393fb03b"
+    ],
+    "창": [
+      "nela",
+      "ui/gtk/528cf8107333e52d"
+    ],
+    "첫째": [
+      "ya ntete",
+      "number-tables/kongo.htm"
+    ],
+    "크기": [
+      "deezolo",
+      "ui/gtk/00d9ea57eea249ec"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일": [
+      "kilala",
+      "ui/gtk/ba8235817b8cc2e5"
+    ],
+    "파일체계": [
+      "nti",
+      "ui/gtk/beed4b8dd9c53e3d",
+      {
+        "entry_language_code": "kg",
+        "form": "*mʊ̀tɪ́",
+        "language": "bnt-pro",
+        "relation": "inherited"
+      }
+    ],
+    "편집": [
+      "sobulula",
+      "ui/gtk/f8fcd75ed5904024"
+    ],
+    "하나": [
+      "mosi",
+      "wikt/one",
+      {
+        "entry_language": "Kongo",
+        "form": "*-mòì",
+        "language": "bnt-pro",
+        "relation": "inherited"
+      }
+    ],
+    "화면": [
+      "mboninu",
+      "ui/gtk/ae7e01f36b8da1ac"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/ad2dbca791c67614": {
+      "component": "po",
+      "context": "",
+      "korean": "글꼴",
+      "msgid": "Font",
+      "roles": [
+        "글꼴"
+      ]
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "number-tables/kongo.htm": {
+      "language": "Kongo",
+      "sha256": "0955732ac52c7c352aede6a2f04004377cee20d2f9bfea10806b0362b2ce4d71",
+      "url": "https://www.omniglot.com/language/numbers/kongo.htm"
+    },
+    "wikt-native/Kongo/nda": {
+      "url": "https://en.wiktionary.org/wiki/nda#Kongo",
+      "language": "kg"
+    },
+    "ui/gtk/524b0a14d4e89900": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "닫기(_C)",
+      "msgid": "_Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "ui/gtk/0e4d38536d49d9ad": {
+      "component": "po",
+      "context": "",
+      "korean": "명령행",
+      "msgid": "Command Line",
+      "roles": [
+        "명령줄"
+      ]
+    },
+    "ui/gtk/51c7679061863427": {
+      "component": "po",
+      "context": "",
+      "korean": "바꾸기(_R)",
+      "msgid": "_Replace",
+      "roles": [
+        "바꾸기"
+      ]
+    },
+    "ui/gtk/c3d9f540b5890330": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "변환(_C)",
+      "msgid": "_Convert",
+      "roles": [
+        "변환"
+      ]
+    },
+    "ui/gtk/447becc64715f496": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "복사(_C)",
+      "msgid": "_Copy",
+      "roles": [
+        "복사"
+      ]
+    },
+    "ui/gtk/7fd9d6b85bbfe40b": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "붙여넣기(_P)",
+      "msgid": "_Paste",
+      "roles": [
+        "붙여넣기"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/gtk/c89a6cb738c2139e": {
+      "component": "po",
+      "context": "",
+      "korean": "선택(_L)",
+      "msgid": "Se_lection",
+      "roles": [
+        "선택"
+      ]
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "ui/gtk/4785f10a2c018e65": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_N)",
+      "msgid": "Co_nnect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/gtk/a7622d32a2a68192": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "연결 끊기(_D)",
+      "msgid": "_Disconnect",
+      "roles": [
+        "연결끊기"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "ui/gtk/4a89e5ce60013949": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "오른쪽(_R)",
+      "msgid": "_Right",
+      "roles": [
+        "오른쪽"
+      ]
+    },
+    "ui/gtk/ee2d65d716bcff19": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "왼쪽(_L)",
+      "msgid": "_Left",
+      "roles": [
+        "왼쪽"
+      ]
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "ui/gtk/6ffda5fd75fe43e2": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "ui/gtk/14b30289393fb03b": {
+      "component": "po",
+      "context": "",
+      "korean": "지금(_N)",
+      "msgid": "_Now",
+      "roles": [
+        "지금"
+      ]
+    },
+    "ui/gtk/528cf8107333e52d": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "창",
+      "msgid": "Window",
+      "roles": [
+        "창"
+      ]
+    },
+    "ui/gtk/00d9ea57eea249ec": {
+      "component": "po",
+      "context": "",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "ui/gtk/ba8235817b8cc2e5": {
+      "component": "po",
+      "context": "",
+      "korean": "파일",
+      "msgid": "File",
+      "roles": [
+        "파일"
+      ]
+    },
+    "ui/gtk/beed4b8dd9c53e3d": {
+      "component": "po",
+      "context": "",
+      "korean": "파일시스템",
+      "msgid": "File System",
+      "roles": [
+        "파일체계"
+      ]
+    },
+    "ui/gtk/f8fcd75ed5904024": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "편집(_E)",
+      "msgid": "_Edit",
+      "roles": [
+        "편집"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "ui/gtk/ae7e01f36b8da1ac": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "화면",
+      "msgid": "Screen",
+      "roles": [
+        "화면"
+      ]
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_ndînga",
+      "subject_role": "언어",
+      "attestation": [
+        "ndînga",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

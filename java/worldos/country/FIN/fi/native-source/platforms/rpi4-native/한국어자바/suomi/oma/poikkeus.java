@@ -4,6 +4,6 @@ package suomi.oma;
 /** 한국어로 esittely·던지기·잡기를 할 numero 있는 poikkeus. */
 public class poikkeus extends java.lang.Exception {
     public poikkeus() { super(); }
-    public poikkeus(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public poikkeus(String Kuvaus) { super(Kuvaus); }
+    public String Kuvaus() { return getMessage(); }
 }

@@ -35,7 +35,7 @@ def Loop():
     font_data = (Project_wortel / 'vendor/terminal-font.bin').read_bytes()
     if len(font_data) != 65616 * 32 or hashlib.sha256(font_data).hexdigest() != font_inligting['sha256']:
         raise SystemExit('Terminaal font_VALUE Grootte/SHA256 불일치')
-    uitvoer_tabel = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.Afvoer', 'jshell_input': '셸입출력.입력', 'java_task': 'kern.작업', 'jfs_path_start': 'Geheue_Lêers.pad_BEGIN',
+    uitvoer_tabel = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.Afvoer', 'jshell_input': '셸입출력.toevoer', 'java_task': 'kern.작업', 'jfs_path_start': 'Geheue_Lêers.pad_BEGIN',
                'jfs_path_byte': 'Geheue_Lêers.pad_greep', 'jfs_open': 'Geheue_Lêers.skep',
                'jfs_read': 'Geheue_Lêers.Lees', 'jfs_write': 'Geheue_Lêers.Skryf',
                'jfs_seek': 'Geheue_Lêers.soek_plaas', 'jfs_close': 'Geheue_Lêers.Sluit',
@@ -58,7 +58,7 @@ def Loop():
         if simbool_VALUE.startswith('jstream_') or simbool_VALUE.startswith('jnet_') and simbool_VALUE not in ('jnet_put', 'jnet_get'):
             uitvoer_tabel[simbool_VALUE.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = uitvoer_tabel.pop(simbool_VALUE)
     예제들 = ['public final class bondel { public static void Maak_gereed() {']
-    for Pad in sorted((Project_wortel / '예제').iterdir()):
+    for Pad in sorted((Project_wortel / 'Voorbeelde').iterdir()):
         if Pad.is_file():
             예제들.append('명령해석기.staties_lêer(%s, %s);' %
                 (json.dumps(Pad.name), json.dumps(Pad.read_text(encoding='utf-8'), ensure_ascii=True)))

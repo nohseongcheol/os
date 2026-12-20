@@ -31,9 +31,9 @@ public final class tinklas_tvarkyklė {
 
     static boolean atkurti_VALUE() {
         įrenginys_VALUE.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int Paleisti = įrenginys_VALUE.밀리초();
+        int Paleisti = įrenginys_VALUE.milisekundė();
         while ((įrenginys_VALUE.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (įrenginys_VALUE.밀리초() - Paleisti > 100) return false;
+            if (įrenginys_VALUE.milisekundė() - Paleisti > 100) return false;
         gauti_padėtis = 0; 송신칸 = 0;
         įrenginys_VALUE.입출력정수쓰기(입출력기준주소 + 0x30, įrenginys_VALUE.tinklas_atmintis());
         for (int INDEX = 0; INDEX < 4; INDEX++) įrenginys_VALUE.입출력정수쓰기(입출력기준주소 + 0x20 + INDEX * 4, įrenginys_VALUE.tinklas_atmintis() + 12288);
@@ -45,24 +45,24 @@ public final class tinklas_tvarkyklė {
         return true;
     }
 
-    static int siųsti(int[] duomenys, int 길이) {
+    static int siųsti(int[] duomenys, int ilgis) {
         if (입출력기준주소 == 0) return -19;
-        if (길이 < 14 || 길이 > 1514) return -90;
+        if (ilgis < 14 || ilgis > 1514) return -90;
         int būsena_jungtis = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int Paleisti = įrenginys_VALUE.밀리초();
+        int Paleisti = įrenginys_VALUE.milisekundė();
         while ((įrenginys_VALUE.입출력정수읽기(būsena_jungtis) & 0x2000) == 0)
-            if (įrenginys_VALUE.밀리초() - Paleisti > 100) return -110;
-        int Dydis = 길이 < 60 ? 60 : 길이;
+            if (įrenginys_VALUE.milisekundė() - Paleisti > 100) return -110;
+        int Dydis = ilgis < 60 ? 60 : ilgis;
         for (int INDEX = 0; INDEX < Dydis; INDEX++)
-            įrenginys_VALUE.rašymas_atmintis(įrenginys_VALUE.tinklas_atmintis() + 12288 + INDEX, INDEX < 길이 ? duomenys[INDEX] : 0);
+            įrenginys_VALUE.rašymas_atmintis(įrenginys_VALUE.tinklas_atmintis() + 12288 + INDEX, INDEX < ilgis ? duomenys[INDEX] : 0);
         įrenginys_VALUE.입출력정수쓰기(būsena_jungtis, Dydis | 0x00080000);
-        Paleisti = įrenginys_VALUE.밀리초();
+        Paleisti = įrenginys_VALUE.milisekundė();
         while ((įrenginys_VALUE.입출력정수읽기(būsena_jungtis) & 0xe0008000) == 0)
-            if (įrenginys_VALUE.밀리초() - Paleisti > 100) return -110;
+            if (įrenginys_VALUE.milisekundė() - Paleisti > 100) return -110;
         if ((įrenginys_VALUE.입출력정수읽기(būsena_jungtis) & 0x8000) == 0) { 오류수++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;
-        return 길이;
+        return ilgis;
     }
 
     static int gauti(int[] duomenys) {
@@ -81,15 +81,15 @@ public final class tinklas_tvarkyklė {
             if (!atkurti_VALUE()) 입출력기준주소 = 0;
             return 0;
         }
-        int 길이 = Dydis - 4;
+        int ilgis = Dydis - 4;
         if ((Būsena_VALUE & 1) != 0) {
-            for (int INDEX = 0; INDEX < 길이; INDEX++) duomenys[INDEX] = įrenginys_VALUE.기억읽기(머리 + 4 + INDEX);
+            for (int INDEX = 0; INDEX < ilgis; INDEX++) duomenys[INDEX] = įrenginys_VALUE.기억읽기(머리 + 4 + INDEX);
             gauti_COUNT++;
-        } else { 길이 = 0; 오류수++; }
+        } else { ilgis = 0; 오류수++; }
         gauti_padėtis = (gauti_padėtis + Dydis + 4 + 3) & ~3;
         gauti_padėtis &= 8191;
         įrenginys_VALUE.입출력짧은수쓰기(입출력기준주소 + 0x38, (gauti_padėtis - 16) & 65535);
         įrenginys_VALUE.입출력짧은수쓰기(입출력기준주소 + 0x3e, 0x000f);
-        return 길이;
+        return ilgis;
     }
 }

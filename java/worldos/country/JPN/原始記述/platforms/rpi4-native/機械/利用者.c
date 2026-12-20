@@ -446,7 +446,7 @@ static intptr_t 自前システム呼出し(利用者枠組 *ファイル入口)
 }
 #include "Linux互換性.inc"
 static intptr_t システム呼出(利用者枠組 *ファイル入口) {
-    network_poll();
+    通信網調査();
     return Linux呼出規約 ? Linuxシステム呼出し(ファイル入口) : 自前システム呼出し(ファイル入口);
 }
 static void 復帰中核(利用者枠組 *ファイル入口, int 結果) {
@@ -581,3 +581,14 @@ uintptr_t 基板利用者妥当性検査(void) {
         if (利用者妥当性検査ELF(無効実行形式一覧[序数添字].データ, 無効実行形式一覧[序数添字].容量) != 利用者実行形式エラー) return 序数添字 + 1;
     return 0;
 }
+
+extern __typeof__(利用者システム初期化処理) user_system_init __attribute__((alias("利用者システム初期化処理")));
+extern __typeof__(利用者例外) user_exception __attribute__((alias("利用者例外")));
+extern __typeof__(利用者妥当性検査ELF) user_validate_elf __attribute__((alias("利用者妥当性検査ELF")));
+extern __typeof__(基板利用者Linuxファイル) board_user_linux_file __attribute__((alias("基板利用者Linuxファイル")));
+extern __typeof__(基板利用者ファイル) board_user_file __attribute__((alias("基板利用者ファイル")));
+extern __typeof__(基板利用者制御) board_user_control __attribute__((alias("基板利用者制御")));
+extern __typeof__(基板利用者妥当性検査) board_user_validate __attribute__((alias("基板利用者妥当性検査")));
+extern __typeof__(基板利用者起動処理) board_user_run __attribute__((alias("基板利用者起動処理")));
+extern __typeof__(基板呼出引数バイト) board_args_byte __attribute__((alias("基板呼出引数バイト")));
+extern __typeof__(基板呼出引数開始点) board_args_begin __attribute__((alias("基板呼出引数開始点")));

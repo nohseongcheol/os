@@ -61,9 +61,9 @@ public final class kánẹ́ẹ̀lì {
         ridájú(작업합[1] == 155 && 작업합[2] == 265, 23);
         단말.Kọ("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int 세로, int 너비, int 높이, int 색) {
+    static void 사각형(int 가로, int 세로, int 너비, int 높이, int ní_àwọ̀) {
         for (int 세로좌표 = 세로; 세로좌표 < 세로 + 높이; 세로좌표++)
-            for (int ibi_ìtọ́kasí_x = 가로; ibi_ìtọ́kasí_x < 가로 + 너비; ibi_ìtọ́kasí_x++) 보드.화면점(ibi_ìtọ́kasí_x, 세로좌표, 색);
+            for (int ibi_ìtọ́kasí_x = 가로; ibi_ìtọ́kasí_x < 가로 + 너비; ibi_ìtọ́kasí_x++) 보드.화면점(ibi_ìtọ́kasí_x, 세로좌표, ní_àwọ̀);
     }
     static void 화면() {
         if (보드.화면준비() == 0) { 단말.Kọ("FRAMEBUFFER unavailable\n"); return; }

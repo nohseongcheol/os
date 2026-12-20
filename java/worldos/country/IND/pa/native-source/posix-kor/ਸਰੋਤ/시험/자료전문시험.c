@@ -21,11 +21,11 @@ int main(int 인수개수, char **ਦਲੀਲ_ਸੂਚੀ) {
     ਤਸਦੀਕ(ਜ਼ਿਲਦਬੰਦੀ_ਪਤਾ(종단점, (struct sockaddr *)&ਲੋਕਲ_ਗੁੰਜਾਇਸ਼, sizeof ਲੋਕਲ_ਗੁੰਜਾਇਸ਼) == 0);
     ਤਸਦੀਕ(통신주소읽기(종단점, (struct sockaddr *)&ਲੋਕਲ_ਗੁੰਜਾਇਸ਼, &ਲੰਬਾਈ_ਕੀਮਤ) == 0 && ntohs(ਲੋਕਲ_ਗੁੰਜਾਇਸ਼.sin_port) >= 49152);
     ਤਸਦੀਕ(ਜ਼ਿਲਦਬੰਦੀ_ਪਤਾ(종단점, (struct sockaddr *)&ਲੋਕਲ_ਗੁੰਜਾਇਸ਼, sizeof ਲੋਕਲ_ਗੁੰਜਾਇਸ਼) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    ਤਸਦੀਕ(bind(둘째, (struct sockaddr *)&ਲੋਕਲ_ਗੁੰਜਾਇਸ਼, sizeof ਲੋਕਲ_ਗੁੰਜਾਇਸ਼) == -1 && errno == EADDRINUSE);
-    ਤਸਦੀਕ(close(둘째) == 0);
-    둘째 = dup(종단점);
-    ਤਸਦੀਕ(close(종단점) == 0); 종단점 = 둘째;
+    int ਦੂਜਾ = socket(AF_INET, SOCK_DGRAM, 0);
+    ਤਸਦੀਕ(bind(ਦੂਜਾ, (struct sockaddr *)&ਲੋਕਲ_ਗੁੰਜਾਇਸ਼, sizeof ਲੋਕਲ_ਗੁੰਜਾਇਸ਼) == -1 && errno == EADDRINUSE);
+    ਤਸਦੀਕ(close(ਦੂਜਾ) == 0);
+    ਦੂਜਾ = dup(종단점);
+    ਤਸਦੀਕ(close(종단점) == 0); 종단점 = ਦੂਜਾ;
     ਪਿਅਰ_ਕੀਮਤ.sin_family = AF_INET; ਪਿਅਰ_ਕੀਮਤ.sin_port = 망차례짧은수(접속번호);
     ਤਸਦੀਕ(ਪਦ_ਵਿਆਖਿਆ_ਕਰੋ_ਨੈਟਵਰਕ_ਪਤਾ(AF_INET, "10.0.2.2", &ਪਿਅਰ_ਕੀਮਤ.sin_addr) == 1);
     struct timeval 대기 = {0, 200000};

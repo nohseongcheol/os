@@ -13,7 +13,7 @@ def 리눅스예제(அளவிடக்கூடியது_தரவு):
         subprocess.check_call(['clang', '--target=aarch64-linux-gnu', '-mcpu=cortex-a72',
             '-ffreestanding', '-fno-builtin', '-fno-stack-protector', '-fno-pic',
             '-fno-unwind-tables', '-fno-asynchronous-unwind-tables', '-O2',
-            '-c', str(திட்டப்பணி_மூலம்/'예제/리눅스ABI'/원본자료), '-o', str(அளவிடக்கூடியது_தரவு/பெயர்)])
+            '-c', str(திட்டப்பணி_மூலம்/'எடுத்துக்காட்டு/리눅스ABI'/원본자료), '-o', str(அளவிடக்கூடியது_தரவு/பெயர்)])
     செயல்படுத்தக்கூடிய_கோப்பு_படம் = அளவிடக்கூடியது_தரவு/'리눅스인사'
     subprocess.check_call(['aarch64-linux-gnu-ld', '-static', '-z', 'max-page-size=4096',
         '-Ttext-segment=0x02000000', '-s', '-o', str(செயல்படுத்தக்கூடிய_கோப்பு_படம்), str(அளவிடக்கூடியது_தரவு/'start.o'), str(அளவிடக்கூடியது_தரவு/'hello.o')])

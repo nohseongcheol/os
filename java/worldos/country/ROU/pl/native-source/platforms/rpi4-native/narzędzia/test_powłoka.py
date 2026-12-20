@@ -72,11 +72,11 @@ def Uruchom_2():
             powłoka('echo recovered | wc -c','10\n')
             powłoka("python -c 'import jkoros; print(jkoros.read("+'"/작업/program_f5044b9b.txt"'+"))'",'456','exit 0')
             powłoka('cd /; javac Hello.java','Compiled:','exit 0')
-            powłoka('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in nazwa_pliku('/작업/자바.txt')
+            powłoka('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in nazwa_pliku('/작업/Java.txt')
             powłoka('cd 작업; echo "echo script > wykonanie_KR" > polecenie.sh; echo "false || echo recovered >> wykonanie_KR" >> polecenie.sh; sh polecenie.sh')
             assert nazwa_pliku('wykonanie_KR')==b'script\nrecovered\n'
             powłoka('rm wykonanie_KR; echo "exit 7" > wyjść_program.sh; sh wyjść_program.sh; echo $?','7\n')
-            powłoka('rm wyjść_program.sh polecenie.sh program_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            powłoka('rm wyjść_program.sh polecenie.sh program_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             walidacja_Raport['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             powłoka('echo history-proof','history-proof')
             WYNIK=wysłać(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert WYNIK.count('history-proof')>=2, WYNIK

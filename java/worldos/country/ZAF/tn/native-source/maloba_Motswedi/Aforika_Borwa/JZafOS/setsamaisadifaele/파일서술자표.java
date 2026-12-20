@@ -45,14 +45,14 @@ public final class 파일서술자표 {
         if (lekanya < 0 || lekanya > 받을곳.length) {
             return -22;
         }
-        int 남음 = tsenyo_Boleng.열린파일.tshedimosetso.length - tsenyo_Boleng.열린파일.위치;
+        int 남음 = tsenyo_Boleng.열린파일.tshedimosetso.length - tsenyo_Boleng.열린파일.felo;
         int 읽을크기 = Math.min(lekanya, Math.max(남음, 0));
-        System.arraycopy(tsenyo_Boleng.열린파일.tshedimosetso, tsenyo_Boleng.열린파일.위치, 받을곳, 0, 읽을크기);
-        tsenyo_Boleng.열린파일.위치 += 읽을크기;
+        System.arraycopy(tsenyo_Boleng.열린파일.tshedimosetso, tsenyo_Boleng.열린파일.felo, 받을곳, 0, 읽을크기);
+        tsenyo_Boleng.열린파일.felo += 읽을크기;
         return 읽을크기;
     }
 
-    public int 위치옮기기(int tshupane, int 거리, int 기준) {
+    public int 위치옮기기(int tshupane, int kgala, int 기준) {
         서술자 tsenyo_Boleng = 서술자들.get(Integer.valueOf(tshupane));
         if (tsenyo_Boleng == null) {
             return -9;
@@ -61,17 +61,17 @@ public final class 파일서술자표 {
         if (기준 == 0) {
             Lemorago_Boleng = 0;
         } else if (기준 == 1) {
-            Lemorago_Boleng = tsenyo_Boleng.열린파일.위치;
+            Lemorago_Boleng = tsenyo_Boleng.열린파일.felo;
         } else if (기준 == 2) {
             Lemorago_Boleng = tsenyo_Boleng.열린파일.tshedimosetso.length;
         } else {
             return -22;
         }
-        int 새위치 = Lemorago_Boleng + 거리;
+        int 새위치 = Lemorago_Boleng + kgala;
         if (새위치 < 0) {
             return -22;
         }
-        tsenyo_Boleng.열린파일.위치 = 새위치;
+        tsenyo_Boleng.열린파일.felo = 새위치;
         return 새위치;
     }
 
@@ -160,14 +160,14 @@ public final class 파일서술자표 {
     }
 
     public 파일서술자표 복제() {
-        파일서술자표 결과 = new 파일서술자표(setsamaisadifaele);
+        파일서술자표 botso = new 파일서술자표(setsamaisadifaele);
         for (Map.Entry<Integer, 서술자> tsenyo_Boleng : 서술자들.entrySet()) {
             tsenyo_Boleng.getValue().열린파일.참조수++;
             서술자 새서술자 = new 서술자(tsenyo_Boleng.getValue().열린파일);
             새서술자.실행시닫기 = tsenyo_Boleng.getValue().실행시닫기;
-            결과.서술자들.put(tsenyo_Boleng.getKey(), 새서술자);
+            botso.서술자들.put(tsenyo_Boleng.getKey(), 새서술자);
         }
-        return 결과;
+        return botso;
     }
 
     private int lolea_tshupane(int 최소번호) {

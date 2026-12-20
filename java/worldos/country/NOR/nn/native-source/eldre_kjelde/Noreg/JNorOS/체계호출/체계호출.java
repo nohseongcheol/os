@@ -7,9 +7,9 @@ import Noreg.JNorOS.작업.Planleggjar;
 import Noreg.JNorOS.filsystem.실행파일적재기;
 import Noreg.JNorOS.filsystem.filsystem;
 import Noreg.JNorOS.filsystem.fil_informasjon;
-import Noreg.JNorOS.kjerne.하드웨어;
-import Noreg.JNorOS.입력.입력관리자;
-import Noreg.JNorOS.입력.입력사건;
+import Noreg.JNorOS.kjerne.maskinvare;
+import Noreg.JNorOS.Inndata.입력관리자;
+import Noreg.JNorOS.Inndata.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {
@@ -22,10 +22,10 @@ public final class 체계호출 {
     private final side_leiar 쪽관리;
     private final Planleggjar Planleggjar;
     private final 실행파일적재기 적재기 = new 실행파일적재기();
-    private final 하드웨어 mobil_VALUE;
+    private final maskinvare mobil_VALUE;
     private final 입력관리자 입력관리;
 
-    public 체계호출(filsystem filsystem, side_leiar 쪽관리, Planleggjar Planleggjar, 하드웨어 mobil_VALUE, 입력관리자 입력관리) {
+    public 체계호출(filsystem filsystem, side_leiar 쪽관리, Planleggjar Planleggjar, maskinvare mobil_VALUE, 입력관리자 입력관리) {
         this.filsystem = filsystem;
         this.쪽관리 = 쪽관리;
         this.Planleggjar = Planleggjar;
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return betalt_Prosess.파일서술자().Lukk(서술자);
     }
 
-    public int flytte_plassere(Prosess_VALUE betalt_Prosess, int 서술자, int 거리, int spegle_rot) {
-        return betalt_Prosess.파일서술자().flytte_plassere(서술자, 거리, spegle_rot);
+    public int flytte_plassere(Prosess_VALUE betalt_Prosess, int 서술자, int avstand, int spegle_rot) {
+        return betalt_Prosess.파일서술자().flytte_plassere(서술자, avstand, spegle_rot);
     }
 
     public int 서술자복제(Prosess_VALUE betalt_Prosess, int 서술자) {
@@ -207,14 +207,14 @@ public final class 체계호출 {
         return Utfør_kommando(betalt_Prosess, 실행파일, new String[0], new String[0]);
     }
 
-    public int Utfør_kommando(Prosess_VALUE betalt_Prosess, byte[] 실행파일, String[] parameter_argument, String[] 환경) {
+    public int Utfør_kommando(Prosess_VALUE betalt_Prosess, byte[] 실행파일, String[] parameter_argument, String[] Omgivnadar) {
         실행파일적재기.IMAGE IMAGE_VALUE;
         try {
             IMAGE_VALUE = 적재기.검사(실행파일);
         } catch (IllegalArgumentException FEIL) {
             return -8;
         }
-        if (parameter_argument == null || 환경 == null || parameter_argument.length > 16 || 환경.length > 16) {
+        if (parameter_argument == null || Omgivnadar == null || parameter_argument.length > 16 || Omgivnadar.length > 16) {
             return -7;
         }
         for (실행파일적재기.del_VALUE del_VALUE : IMAGE_VALUE.구역들()) {
@@ -237,7 +237,7 @@ public final class 체계호출 {
                 쪽관리.skrive_byte_VALUE(betalt_Prosess.ADDRESS_område(), del_VALUE.ADDRESS() + INDEX, VALUE);
             }
         }
-        betalt_Prosess.실행문맥설정(IMAGE_VALUE.START_ADDRESS(), parameter_argument, 환경);
+        betalt_Prosess.실행문맥설정(IMAGE_VALUE.START_ADDRESS(), parameter_argument, Omgivnadar);
         betalt_Prosess.파일서술자().실행시닫기();
         return 0;
     }

@@ -27,8 +27,8 @@ def icra_etmək_əmr():
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            maşın = virtual_maşın(yerinə_qoymaq / ('build/kernel.' + 종류), 종류)
+        for tip in ('elf', 'iso'):
+            maşın = virtual_maşın(yerinə_qoymaq / ('build/kernel.' + tip), tip)
             try:
                 for iterasiya_VALUE in range(2):
                     maşın.Əmr('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
@@ -37,13 +37,13 @@ def icra_etmək_əmr():
                 maşın.직렬.sendall(b'run posixinput\n')
                 maşın.gözlə_vəziyyət('POSIX INPUT READY', İcra_Et)
                 maşın.직렬.sendall(b'abcdef')
-                출력 = maşın.gözlə_vəziyyət('jkoros> ', İcra_Et)
-                assert 'POSIX INPUT PASS' in 출력 and 'Exit: 0' in 출력, 출력
+                çıxış = maşın.gözlə_vəziyyət('jkoros> ', İcra_Et)
+                assert 'POSIX INPUT PASS' in çıxış and 'Exit: 0' in çıxış, çıxış
                 maşın.Əmr('javac Hello.java', ['Exit: 0'])
                 maşın.Əmr('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 maşın.Əmr('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                ölçü[종류] = maşın.LOG_yaz.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX FAYL/공유 yerinə_qoymaq/삭제 수명/ünvan qorumaq_VALUE/UDP/표준 입력/기존 Java', flush=True)
+                ölçü[tip] = maşın.LOG_yaz.decode('utf-8', 'replace')
+                print('PASS:', tip, 'POSIX FAYL/공유 yerinə_qoymaq/삭제 수명/ünvan qorumaq_VALUE/UDP/표준 giriş/기존 Java', flush=True)
             finally:
                 maşın.Bağla()
         assert b'posix-udp' in RECEIVED_verilənlər and b'truncate' in RECEIVED_verilənlər and b'' in RECEIVED_verilənlər

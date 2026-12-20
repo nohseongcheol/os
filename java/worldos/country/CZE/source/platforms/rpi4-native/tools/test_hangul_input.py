@@ -9,6 +9,6 @@ if __name__ == '__main__':
     program_Launcher.run_module('한글입력시험', run_name='__main__', alter_sys=True)
 else:
     implementace = VZÍT_HODNOTA.import_module('한글입력시험')
-    대응 = {'expected': '예상결과', 'Keyboard': 'klávesnice', 'press': '글쇠누르기', 'self': '자신', 'test_modes_repeat_and_commit': 'test_전환반복확정', 'keys': '누름열', 'test_paste_and_unicode': 'test_vložit_A_UNICODE', 'data': 'data', 'key': '누름값', 'send': 'poslat', 'test_words': 'test_낱말', 'InputTests': '한글입력시험', 'test_backspace': 'test_앞글자지우기', 'symbol': 'symbol_HODNOTA', 'char': 'textová_data', 'type': 'TYP_oblast'}
+    대응 = {'expected': '예상결과', 'Keyboard': 'klávesnice', 'press': '글쇠누르기', 'self': '자신', 'test_modes_repeat_and_commit': 'test_전환반복확정', 'keys': '누름열', 'test_paste_and_unicode': 'test_vložit_A_UNICODE', 'data': 'data', 'key': '누름값', 'send': 'poslat', 'test_words': 'test_slovo', 'InputTests': '한글입력시험', 'test_backspace': 'test_앞글자지우기', 'symbol': 'symbol_HODNOTA', 'char': 'textová_data', 'type': 'TYP_oblast'}
     for Předchozí_zboží, dobrá_zboží in 대응.items():
         if hasattr(implementace, dobrá_zboží): globals()[Předchozí_zboží] = getattr(implementace, dobrá_zboží)

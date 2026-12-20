@@ -9,9 +9,9 @@ public final class Fișier {
         try {
         FileInputStream flux_VALUE = new FileInputStream(Nume);
         try {
-            byte[] 임시 = new byte[16384]; int 수 = 0, VALUE;
-            while ((VALUE = flux_VALUE.read()) != -1) { if (수 == 임시.length) throw new I_O_excepție("Fișier Mărime 제한"); 임시[수++] = (byte)VALUE; }
-            byte[] KR = new byte[수]; System.arraycopy(임시, 0, KR, 0, 수); return KR;
+            byte[] 임시 = new byte[16384]; int număr = 0, VALUE;
+            while ((VALUE = flux_VALUE.read()) != -1) { if (număr == 임시.length) throw new I_O_excepție("Fișier Mărime Limită"); 임시[număr++] = (byte)VALUE; }
+            byte[] KR = new byte[număr]; System.arraycopy(임시, 0, KR, 0, număr); return KR;
         } finally { flux_VALUE.close(); }
         } catch (java.io.IOException eroare) { throw CONVERT_excepție.I_O(eroare); }
         catch (RuntimeException eroare) { throw CONVERT_excepție.executa_comandă(eroare); }

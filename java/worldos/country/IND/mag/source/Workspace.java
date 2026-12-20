@@ -16,7 +16,7 @@ public final class Workspace {
     private final JTextArea source = new JTextArea();
     private final JTextArea output = new JTextArea();
     private final JTextField path = new JTextField("source.java", 26);
-    private final JTextField name = new JTextField("source", 15);
+    private final JTextField नाम = new JTextField("source", 15);
     private final JTextField arguments = new JTextField(25);
     private final Properties messages = new Properties();
     private final Path directory = Paths.get(System.getProperty("user.home"), "workspace");
@@ -27,14 +27,14 @@ public final class Workspace {
         return messages.getProperty(key, key);
     }
 
-    private void append(String text) {
+    private void append(String पाठ) {
         SwingUtilities.invokeLater(() -> {
-            output.append(text);
+            output.append(पाठ);
             output.setCaretPosition(output.getDocument().getLength());
         });
     }
 
-    private void error(Exception exception) {
+    private void त्रुटि(Exception exception) {
         append(label("error") + ": " + exception.toString() + "\n");
     }
 
@@ -48,17 +48,17 @@ public final class Workspace {
         try {
             source.setText(Files.readString(directory.resolve(path.getText()), StandardCharsets.UTF_8));
             source.setCaretPosition(0);
-        } catch (Exception exception) { error(exception); }
+        } catch (Exception exception) { त्रुटि(exception); }
     }
 
-    private boolean save() {
+    private boolean परिवर्तन_सहेज() {
         try {
-            Path file = directory.resolve(path.getText()).normalize();
-            Files.createDirectories(file.getParent());
-            Files.writeString(file, source.getText(), StandardCharsets.UTF_8);
-            append(label("save") + ": " + file + "\n");
+            Path सञ्चिका = directory.resolve(path.getText()).normalize();
+            Files.createDirectories(सञ्चिका.getParent());
+            Files.writeString(सञ्चिका, source.getText(), StandardCharsets.UTF_8);
+            append(label("save") + ": " + सञ्चिका + "\n");
             return true;
-        } catch (Exception exception) { error(exception); return false; }
+        } catch (Exception exception) { त्रुटि(exception); return false; }
     }
 
     private int execute(List<String> command) throws Exception {
@@ -74,25 +74,25 @@ public final class Workspace {
     }
 
     private void compile(boolean run) {
-        if (!save()) return;
-        String file = directory.resolve(path.getText()).toString();
-        String className = name.getText().trim();
-        String text = arguments.getText();
+        if (!परिवर्तन_सहेज()) return;
+        String सञ्चिका = directory.resolve(path.getText()).toString();
+        String className = नाम.getText().trim();
+        String पाठ = arguments.getText();
         worker.submit(() -> {
             try {
                 Files.createDirectories(directory.resolve("classes"));
                 int result = execute(Arrays.asList("javac", "-encoding", "UTF-8", "-cp", "/opt/worldos/edition.jar",
-                        "-d", directory.resolve("classes").toString(), file));
+                        "-d", directory.resolve("classes").toString(), सञ्चिका));
                 if (run && result == 0) {
                     List<String> command = new ArrayList<>(Arrays.asList("java", "-cp", directory.resolve("classes")
                             + File.pathSeparator + "/opt/worldos/edition.jar", className));
-                    StreamTokenizer parser = new StreamTokenizer(new StringReader(text));
+                    StreamTokenizer parser = new StreamTokenizer(new StringReader(पाठ));
                     parser.resetSyntax(); parser.wordChars(33, 65535); parser.whitespaceChars(0, 32);
                     parser.quoteChar('"'); parser.quoteChar('\'');
                     while (parser.nextToken() != StreamTokenizer.TT_EOF) command.add(parser.sval);
                     execute(command);
                 }
-            } catch (Exception exception) { error(exception); }
+            } catch (Exception exception) { त्रुटि(exception); }
         });
     }
 
@@ -107,10 +107,10 @@ public final class Workspace {
     private void terminal() {
         try { new ProcessBuilder("xterm", "-fa", "monospace", "-fs", "12", "-e", "/bin/sh")
                 .directory(directory.toFile()).start(); }
-        catch (Exception exception) { error(exception); }
+        catch (Exception exception) { त्रुटि(exception); }
     }
 
-    private void choose() {
+    private void सञ्चिका_चुनी() {
         JFileChooser chooser = new JFileChooser(directory.toFile());
         if (chooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION) {
             path.setText(chooser.getSelectedFile().getAbsolutePath());
@@ -135,21 +135,21 @@ public final class Workspace {
         output.setFont(new Font("Monospaced", Font.PLAIN, 14));
         output.setEditable(false);
         JPanel panel = new JPanel(new GridLayout(0, 1));
-        JPanel file = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        file.add(new JLabel(label("file"))); file.add(path);
-        panel.add(file);
-        JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        button(toolbar, "open", () -> choose());
-        button(toolbar, "save", () -> save());
-        button(toolbar, "compile", () -> compile(false));
-        button(toolbar, "run", () -> compile(true));
-        button(toolbar, "stop", () -> stop());
-        button(toolbar, "terminal", () -> terminal());
-        panel.add(toolbar);
-        JPanel settings = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        settings.add(new JLabel(label("class"))); settings.add(name);
-        settings.add(new JLabel(label("arguments"))); settings.add(arguments);
-        panel.add(settings);
+        JPanel सञ्चिका = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        सञ्चिका.add(new JLabel(label("file"))); सञ्चिका.add(path);
+        panel.add(सञ्चिका);
+        JPanel सम्पादन_उपकरणपेटी = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        button(सम्पादन_उपकरणपेटी, "open", () -> सञ्चिका_चुनी());
+        button(सम्पादन_उपकरणपेटी, "save", () -> परिवर्तन_सहेज());
+        button(सम्पादन_उपकरणपेटी, "compile", () -> compile(false));
+        button(सम्पादन_उपकरणपेटी, "run", () -> compile(true));
+        button(सम्पादन_उपकरणपेटी, "stop", () -> stop());
+        button(सम्पादन_उपकरणपेटी, "terminal", () -> terminal());
+        panel.add(सम्पादन_उपकरणपेटी);
+        JPanel सेटिङ्ग्स् = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        सेटिङ्ग्स्.add(new JLabel(label("class"))); सेटिङ्ग्स्.add(नाम);
+        सेटिङ्ग्स्.add(new JLabel(label("arguments"))); सेटिङ्ग्स्.add(arguments);
+        panel.add(सेटिङ्ग्स्);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(source), new JScrollPane(output));
         split.setResizeWeight(0.72);
         window.add(panel, BorderLayout.NORTH);
@@ -159,8 +159,8 @@ public final class Workspace {
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         source.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         output.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
-        Dimension size = Toolkit.getDefaultToolkit().getScreenSize();
-        window.setSize(Math.min(1240, size.width - 40), Math.min(760, size.height - 60));
+        Dimension आकार = Toolkit.getDefaultToolkit().getScreenSize();
+        window.setSize(Math.min(1240, आकार.width - 40), Math.min(760, आकार.height - 60));
         window.setLocationRelativeTo(null);
         window.setVisible(true);
         load();

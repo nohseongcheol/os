@@ -5,7 +5,7 @@ public final class 파일서술자관리 {
     static final int so_leughte_so_sgrìobhte_bratach = 2, Create_cur_a_steach = 64, 독점생성 = 128, glan_susbaint = 512;
     static final int 이어쓰기 = 1024, 기다리지않기 = 2048, 실행시닫기 = 524288;
     static int[] fosgail_làmhrachan = new int[서술자한도], 서술자설정 = new int[서술자한도];
-    static int[] 종류 = new int[서술자한도], targaid = new int[서술자한도];
+    static int[] clò = new int[서술자한도], targaid = new int[서술자한도];
     static int[] faidhle_suidhich = new int[서술자한도], fosgail_roghainnean = new int[서술자한도], fiosrachadh_COUNT = new int[서술자한도];
     static int[] lìonra_làmhrachan = new int[서술자한도], 수신대기밀리초 = new int[서술자한도];
     static int[] slighe_ainm = new int[64], tar_chur_dàta = new int[1024];
@@ -24,7 +24,7 @@ public final class 파일서술자관리 {
     }
     static int CONNECT(int 서술자, int 기술, int 파일종류, int faidhle_targaid, int roghainnean) {
         fosgail_làmhrachan[서술자] = 기술 + 1; 서술자설정[서술자] = (roghainnean & 실행시닫기) != 0 ? 1 : 0;
-        종류[기술] = 파일종류; targaid[기술] = faidhle_targaid; fiosrachadh_COUNT[기술] = 1;
+        clò[기술] = 파일종류; targaid[기술] = faidhle_targaid; fiosrachadh_COUNT[기술] = 1;
         fosgail_roghainnean[기술] = roghainnean & (3 | 이어쓰기 | 기다리지않기); faidhle_suidhich[기술] = 0;
         lìonra_làmhrachan[기술] = 0; 수신대기밀리초[기술] = 0;
         return 서술자;
@@ -42,9 +42,9 @@ public final class 파일서술자관리 {
         fosgail_làmhrachan[서술자] = 0; 서술자설정[서술자] = 0;
         fiosrachadh_COUNT[기술]--;
         if (fiosrachadh_COUNT[기술] == 0) {
-            if (종류[기술] == 2) cuimhne_siostam_fhaidhlichean.fosgail_COUNT[targaid[기술]]--;
-            if (종류[기술] == 3 && lìonra_làmhrachan[기술] != 0) lìonra_stac.dùin(lìonra_làmhrachan[기술]);
-            종류[기술] = 0;
+            if (clò[기술] == 2) cuimhne_siostam_fhaidhlichean.fosgail_COUNT[targaid[기술]]--;
+            if (clò[기술] == 3 && lìonra_làmhrachan[기술] != 0) lìonra_stac.dùin(lìonra_làmhrachan[기술]);
+            clò[기술] = 0;
         }
         return 0;
     }
@@ -88,8 +88,8 @@ public final class 파일서술자관리 {
         if (faid_VALUE < 0) return -22;
         if (faid_VALUE == 0) return 0;
         if (!실행관리.cliop(dàta_ADDRESS, faid_VALUE)) return -14;
-        if (종류[기술] == 3) return 자료전문받기(서술자, dàta_ADDRESS, faid_VALUE, 0, 0);
-        if (종류[기술] == 1) {
+        if (clò[기술] == 3) return 자료전문받기(서술자, dàta_ADDRESS, faid_VALUE, 0, 0);
+        if (clò[기술] == 1) {
             int RECEIVED_COUNT = 0;
             while (RECEIVED_COUNT < faid_VALUE) {
                 int VALUE = SMS_tèirmineal.직렬읽기();
@@ -119,8 +119,8 @@ public final class 파일서술자관리 {
         if (faid_VALUE < 0) return -22;
         if (faid_VALUE == 0) return 0;
         if (!실행관리.cliop(dàta_ADDRESS, faid_VALUE)) return -14;
-        if (종류[기술] == 3) return -89; // 연결하지 않은 자료전문 종단점에는 ceann_uidhe_VALUE 주소가 필요하다.
-        if (종류[기술] == 1) {
+        if (clò[기술] == 3) return -89; // 연결하지 않은 자료전문 종단점에는 ceann_uidhe_VALUE 주소가 필요하다.
+        if (clò[기술] == 1) {
             if (faid_VALUE > 16384) faid_VALUE = 16384;
             for (int INDEX = 0; INDEX < faid_VALUE; INDEX++) {
                 int VALUE = uidheam_VALUE.기억읽기(dàta_ADDRESS + INDEX);
@@ -142,7 +142,7 @@ public final class 파일서술자관리 {
     static int sir_faidhle(int 서술자, int OFFSET_VALUE, int tilg_freumh) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        if (종류[기술] != 2) return -29;
+        if (clò[기술] != 2) return -29;
         if (tilg_freumh < 0 || tilg_freumh > 2) return -22;
         int cùlaibh_VALUE = tilg_freumh == 0 ? 0 : (tilg_freumh == 1 ? faidhle_suidhich[기술] : cuimhne_siostam_fhaidhlichean.atharraich_am_meud_Liosta[targaid[기술]]);
         if (OFFSET_VALUE > 0 && cùlaibh_VALUE > 2147483647 - OFFSET_VALUE) return -75;
@@ -171,7 +171,7 @@ public final class 파일서술자관리 {
     static int seata_faidhle_faid(int 서술자, int faid_VALUE) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        if (종류[기술] != 2 || (fosgail_roghainnean[기술] & 3) == 0 || faid_VALUE < 0) return -22;
+        if (clò[기술] != 2 || (fosgail_roghainnean[기술] & 3) == 0 || faid_VALUE < 0) return -22;
         if (faid_VALUE > cuimhne_siostam_fhaidhlichean.최대크기) return -27;
         int faidhle = targaid[기술], ADDRESS = uidheam_VALUE.faidhle_cuimhne() + faidhle * cuimhne_siostam_fhaidhlichean.최대크기;
         for (int INDEX = cuimhne_siostam_fhaidhlichean.atharraich_am_meud_Liosta[faidhle]; INDEX < faid_VALUE; INDEX++) uidheam_VALUE.sgrìobh_cuimhne(ADDRESS + INDEX, 0);
@@ -183,12 +183,12 @@ public final class 파일서술자관리 {
         if (기술 < 0) return -9;
         if (!실행관리.cliop(ADDRESS, 48)) return -14;
         for (int INDEX = 0; INDEX < 12; INDEX++) 실행관리.수쓰기(ADDRESS + INDEX * 4, 0);
-        int faidhle = targaid[기술], atharraich_am_meud = 종류[기술] == 2 ? cuimhne_siostam_fhaidhlichean.atharraich_am_meud_Liosta[faidhle] : 0;
-        int 허가 = 종류[기술] == 2 ? cuimhne_siostam_fhaidhlichean.허가들[faidhle] : 438;
+        int faidhle = targaid[기술], atharraich_am_meud = clò[기술] == 2 ? cuimhne_siostam_fhaidhlichean.atharraich_am_meud_Liosta[faidhle] : 0;
+        int 허가 = clò[기술] == 2 ? cuimhne_siostam_fhaidhlichean.허가들[faidhle] : 438;
         실행관리.수쓰기(ADDRESS, 1);
-        실행관리.수쓰기(ADDRESS + 4, 종류[기술] == 2 ? faidhle + 1 : 100 + 기술);
-        실행관리.수쓰기(ADDRESS + 8, (종류[기술] == 2 ? 32768 : (종류[기술] == 1 ? 8192 : 49152)) | 허가);
-        실행관리.수쓰기(ADDRESS + 12, 종류[기술] == 2 && cuimhne_siostam_fhaidhlichean.이름들[faidhle * 64] == 0 ? 0 : 1);
+        실행관리.수쓰기(ADDRESS + 4, clò[기술] == 2 ? faidhle + 1 : 100 + 기술);
+        실행관리.수쓰기(ADDRESS + 8, (clò[기술] == 2 ? 32768 : (clò[기술] == 1 ? 8192 : 49152)) | 허가);
+        실행관리.수쓰기(ADDRESS + 12, clò[기술] == 2 && cuimhne_siostam_fhaidhlichean.이름들[faidhle * 64] == 0 ? 0 : 1);
         실행관리.수쓰기(ADDRESS + 28, atharraich_am_meud); 실행관리.수쓰기(ADDRESS + 32, 512);
         실행관리.수쓰기(ADDRESS + 36, (atharraich_am_meud + 511) / 512);
         return 0;
@@ -217,7 +217,7 @@ public final class 파일서술자관리 {
     static int 종단점기술(int 서술자) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        return 종류[기술] == 3 ? 기술 : -88;
+        return clò[기술] == 3 ? 기술 : -88;
     }
     static int ADDRESS_32(int ADDRESS) {
         return uidheam_VALUE.기억읽기(ADDRESS) << 24 | uidheam_VALUE.기억읽기(ADDRESS + 1) << 16
@@ -236,8 +236,8 @@ public final class 파일서술자관리 {
         if (lìonra_làmhrachan[기술] != 0) return -22;
         int lìonra_ADDRESS = ADDRESS_32(ADDRESS + 4);
         if (lìonra_ADDRESS != 0 && lìonra_ADDRESS != lìonra_stac.내주소) return -99;
-        int 접속번호 = uidheam_VALUE.기억읽기(ADDRESS + 2) << 8 | uidheam_VALUE.기억읽기(ADDRESS + 3);
-        tomhas = lìonra_stac.fosgail(접속번호);
+        int Àireamh_a_phuirt = uidheam_VALUE.기억읽기(ADDRESS + 2) << 8 | uidheam_VALUE.기억읽기(ADDRESS + 3);
+        tomhas = lìonra_stac.fosgail(Àireamh_a_phuirt);
         if (tomhas < 0) return tomhas;
         lìonra_làmhrachan[기술] = tomhas; targaid[기술] = lìonra_ADDRESS;
         return 0;
@@ -260,19 +260,19 @@ public final class 파일서술자관리 {
         int ADDRESS = 실행관리.수(요청주소);
         int tomhas = seic_ADDRESS(ADDRESS, 실행관리.수(요청주소 + 4));
         if (tomhas < 0) return tomhas;
-        int 접속번호 = uidheam_VALUE.기억읽기(ADDRESS + 2) << 8 | uidheam_VALUE.기억읽기(ADDRESS + 3);
-        if (접속번호 == 0) return -22;
+        int Àireamh_a_phuirt = uidheam_VALUE.기억읽기(ADDRESS + 2) << 8 | uidheam_VALUE.기억읽기(ADDRESS + 3);
+        if (Àireamh_a_phuirt == 0) return -22;
         tomhas = 자동묶기(기술);
         if (tomhas < 0) return tomhas;
         for (int INDEX = 0; INDEX < faid_VALUE; INDEX++) tar_chur_dàta[INDEX] = uidheam_VALUE.기억읽기(dàta_ADDRESS + INDEX);
-        return lìonra_stac.cuir(lìonra_làmhrachan[기술], ADDRESS_32(ADDRESS + 4), 접속번호, tar_chur_dàta, faid_VALUE);
+        return lìonra_stac.cuir(lìonra_làmhrachan[기술], ADDRESS_32(ADDRESS + 4), Àireamh_a_phuirt, tar_chur_dàta, faid_VALUE);
     }
-    static void sgrìobh_ADDRESS(int ADDRESS, int faid_VALUE, int lìonra_ADDRESS, int 접속번호) {
+    static void sgrìobh_ADDRESS(int ADDRESS, int faid_VALUE, int lìonra_ADDRESS, int Àireamh_a_phuirt) {
         for (int INDEX = 0; INDEX < faid_VALUE && INDEX < 16; INDEX++) {
             int VALUE = 0;
             if (INDEX == 0) VALUE = 2;
-            if (INDEX == 2) VALUE = 접속번호 >>> 8;
-            if (INDEX == 3) VALUE = 접속번호;
+            if (INDEX == 2) VALUE = Àireamh_a_phuirt >>> 8;
+            if (INDEX == 3) VALUE = Àireamh_a_phuirt;
             if (INDEX >= 4 && INDEX < 8) VALUE = lìonra_ADDRESS >>> (56 - INDEX * 8);
             uidheam_VALUE.sgrìobh_cuimhne(ADDRESS + INDEX, VALUE & 255);
         }
@@ -296,12 +296,12 @@ public final class 파일서술자관리 {
         }
         int tomhas = 자동묶기(기술);
         if (tomhas < 0) return tomhas;
-        int ruith = uidheam_VALUE.밀리초();
+        int ruith = uidheam_VALUE.mhili_diog();
         while (true) {
             tomhas = lìonra_stac.받기(lìonra_làmhrachan[기술], tar_chur_dàta, 1024, 0);
             if (tomhas != -11) break;
             if ((roghainnean & 64) != 0 || (fosgail_roghainnean[기술] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[기술] > 0 && uidheam_VALUE.밀리초() - ruith >= 수신대기밀리초[기술]) return -11;
+            if (수신대기밀리초[기술] > 0 && uidheam_VALUE.mhili_diog() - ruith >= 수신대기밀리초[기술]) return -11;
             if (uidheam_VALUE.사용자남은밀리초() <= 10) return -11;
             uidheam_VALUE.잠시양보();
         }
@@ -326,11 +326,11 @@ public final class 파일서술자관리 {
         실행관리.수쓰기(faid_ADDRESS, 16);
         return 0;
     }
-    static int 수신대기정하기(int 서술자, int 밀리초) {
+    static int 수신대기정하기(int 서술자, int mhili_diog) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[기술] = 밀리초;
+        if (mhili_diog < 0 || mhili_diog > 2000) return -22;
+        수신대기밀리초[기술] = mhili_diog;
         return 0;
     }
 }

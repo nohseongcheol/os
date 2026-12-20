@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int ଘୁଞ୍ଚାଇବା_ସ୍ଥିତି(int ଅନୁକ୍ରମଣିକା, int 거리, int ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍) {
+    public int ଘୁଞ୍ଚାଇବା_ସ୍ଥିତି(int ଅନୁକ୍ରମଣିକା, int ବାଟ, int ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍) {
         서술자 ଏଣ୍ଟ୍ରି_ମୂଲ୍ୟ = 서술자들.get(Integer.valueOf(ଅନୁକ୍ରମଣିକା));
         if (ଏଣ୍ଟ୍ରି_ମୂଲ୍ୟ == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = ପୃଷ୍ଠପଟ_ମୂଲ୍ୟ + 거리;
+        int 새위치 = ପୃଷ୍ଠପଟ_ମୂଲ୍ୟ + ବାଟ;
         if (새위치 < 0) {
             return -22;
         }

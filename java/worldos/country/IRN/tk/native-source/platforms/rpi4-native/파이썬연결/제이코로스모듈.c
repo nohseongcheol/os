@@ -4,7 +4,7 @@
 #include "py/mperrno.h"
 #include "호출.h"
 #include "통신규약.h"
-static intptr_t 결과검사(intptr_t 결과) { if (결과 < 0) mp_raise_OSError(-결과); return 결과; }
+static intptr_t 결과검사(intptr_t netije) { if (netije < 0) mp_raise_OSError(-netije); return netije; }
 static const char *ýol_argument(mp_obj_t baha) {
     size_t 개수; const char *Ýol = mp_obj_str_get_data(baha, &개수);
     if (!개수 || 개수 > 63) mp_raise_OSError(36 /* ENAMETOOLONG */);
@@ -18,8 +18,8 @@ static mp_obj_t 파일읽기(mp_obj_t Ad) {
     if (nlr_push(&비지역복귀) == 0) {
         size_t Ululyk = 결과검사(사용자호출(9, faýl_ryçag, 0, 0, 0, 0, 0));
         vstr_t maglumat; vstr_init_len(&maglumat, Ululyk);
-        intptr_t 결과 = 사용자호출(2, faýl_ryçag, (uintptr_t)maglumat.buf, Ululyk, 0, 0, 0);
-        결과검사(결과); maglumat.len = 결과;
+        intptr_t netije = 사용자호출(2, faýl_ryçag, (uintptr_t)maglumat.buf, Ululyk, 0, 0, 0);
+        결과검사(netije); maglumat.len = netije;
         mp_obj_t baha = mp_obj_new_bytes_from_vstr(&maglumat);
         nlr_pop(); 사용자호출(4, faýl_ryçag, 0, 0, 0, 0, 0); return baha;
     }
@@ -64,8 +64,8 @@ static mp_obj_t 전문열기(mp_obj_t 접속번호) {
     int 자료위치 = mp_obj_get_int(접속번호); if (자료위치 < 0 || 자료위치 > 65535) mp_raise_OSError(MP_EINVAL);
     intptr_t faýl_ryçag = 결과검사(사용자호출(32, AF_INET, SOCK_DGRAM, 0, 0, 0, 0));
     struct pk_sockaddr_in 첫째값 = {0}; 첫째값.sin_family = AF_INET; 첫째값.sin_port = pk_htons(자료위치); 첫째값.sin_addr.s_addr = 0;
-    intptr_t 결과 = 사용자호출(33, faýl_ryçag, (uintptr_t)&첫째값, sizeof(첫째값), 0, 0, 0);
-    if (결과 < 0) { 사용자호출(4, faýl_ryçag, 0, 0, 0, 0, 0); 결과검사(결과); }
+    intptr_t netije = 사용자호출(33, faýl_ryçag, (uintptr_t)&첫째값, sizeof(첫째값), 0, 0, 0);
+    if (netije < 0) { 사용자호출(4, faýl_ryçag, 0, 0, 0, 0, 0); 결과검사(netije); }
     return mp_obj_new_int(faýl_ryçag);
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(전문열기객체, 전문열기);

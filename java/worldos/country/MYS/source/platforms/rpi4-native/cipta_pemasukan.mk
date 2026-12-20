@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) alat/Eksport_SDK.py
 
-.PHONY: 모두 bina_sistem laksanakan_perintah ujian 통신 meja_lihat imej_VALUE 개발꾸러미
+.PHONY: 모두 bina_sistem laksanakan_perintah ujian komunikasi meja_lihat imej_VALUE 개발꾸러미
 모두: all
 bina_sistem: build
 laksanakan_perintah: run
 ujian: test
-통신: network
+komunikasi: network
 meja_lihat: desktop
 imej_VALUE: image
 개발꾸러미: sdk

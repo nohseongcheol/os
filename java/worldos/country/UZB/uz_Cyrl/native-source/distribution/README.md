@@ -1,7 +1,7 @@
 # 외부 배포용 압축과 복원
 
 Ubuntu x86_64에서 프로젝트 루트의 `./pack.sh`를 실행한다.
-`dist/jkoros-source.tar.xz`, 체크섬 파일, 독립 실행 가능한 `dist/unpack.sh`가 생성된다.
+`dist/jkoros-source.tar.xz`, 체크섬 Файл, 독립 실행 가능한 `dist/unpack.sh`가 생성된다.
 원본 캐시, 소스, 사용자 디스크는 삭제하거나 변경하지 않는다. 압축파일은 2 GB를
 넘으면 생성에 실패한다. 출력 경로는 `./pack.sh /경로/jkoros-source.tar.xz`로 지정한다.
 
@@ -31,7 +31,7 @@ SHA-256을 확인하고 ARM64 SDK/Linux 실행 환경, 호스트 도구와 JRE�
 접속 키를 제외한다. Alpine 패키지 캐시는 외부에서 필요한 패키지만 다시 받는다.
 libassh, BearSSL, lwIP, uzlib, MicroPython 중 고정 URL/해시로 복구할 수 있는 원본은
 제외하지만 로컬 수정 파일은 포함한다. 정확한 재다운로드 주소를 고정하지 못한
-TinyCC 스냅샷, 자체 글꼴, 프로젝트 소스와 라이선스 고지는 포함한다.
+TinyCC 스냅샷, 자체 Шрифт, 프로젝트 소스와 라이선스 고지는 포함한다.
 
 인터넷과 Ubuntu 패키지 저장소 및 Alpine 3.24 저장소 접근이 필요하다.
 Alpine 저장소의 사용 가능한 패키지 버전을 받아 실제 버전을 잠금 파일에 기록한다.

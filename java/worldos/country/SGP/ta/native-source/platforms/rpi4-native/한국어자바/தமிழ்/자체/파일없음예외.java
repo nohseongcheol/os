@@ -4,6 +4,6 @@ package தமிழ்.자체;
 /** 한국어로 அறிவிப்பு·던지기·잡기를 할 수 있는 파일없음예외. */
 public class 파일없음예외 extends உள்ளீடு_வெளியீடு_விதிவிலக்கு {
     public 파일없음예외() { super(); }
-    public 파일없음예외(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public 파일없음예외(String விளக்கம்) { super(விளக்கம்); }
+    public String விளக்கம்() { return getMessage(); }
 }

@@ -92,3 +92,5 @@ int úsáideoir_Start(int 미사용값) {
     }
     mp_deinit(); return staid_VALUE;
 }
+
+extern __typeof__(úsáideoir_Start) user_start __attribute__((alias("úsáideoir_Start")));

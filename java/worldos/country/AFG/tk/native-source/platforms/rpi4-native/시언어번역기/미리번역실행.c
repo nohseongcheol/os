@@ -18,3 +18,14 @@ void 자바출력(kompýuter_Söz 자료위치,int 수치,int 줄바꿈){
 }
 kompýuter_Söz 자바파일쓰기(kompýuter_Söz Ýol,kompýuter_Söz baha){const char*setir_maglumat=(const char*)baha;unsigned 개수=dowamlylyk_baha(setir_maglumat);int faýl_ryçag=aç_faýl((const char*)Ýol,쓰기전용|없으면만들기|내용비우기,0600);if(faýl_ryçag<0)자바실패();int 반환값=ýaz_faýl_maglumat(faýl_ryçag,setir_maglumat,개수);ýap_faýl(faýl_ryçag);if(반환값!=(int)개수)자바실패();return 0;}
 kompýuter_Söz 자바파일읽기(kompýuter_Söz Ýol){int faýl_ryçag=aç_faýl((const char*)Ýol,diňe_okalýan_baha,0);if(faýl_ryçag<0)자바실패();int 개수=faýl_ölçegi_üýtget(faýl_ryçag);if(개수<0||개수>16384||(unsigned)(개수+8)/8>8192-사용량)자바실패();char*자료위치=(char*)(동적기억공간+사용량);사용량+=(개수+8)/8;int 반환값=파일자료읽기(faýl_ryçag,자료위치,개수);ýap_faýl(faýl_ryçag);if(반환값!=개수)자바실패();자료위치[개수]=0;return (kompýuter_Söz)자료위치;}
+
+extern __typeof__(자바길이) jlength __attribute__((alias("자바길이")));
+extern __typeof__(자바꺼내기) jpop __attribute__((alias("자바꺼내기")));
+extern __typeof__(자바나누기) jdivide __attribute__((alias("자바나누기")));
+extern __typeof__(자바배열) jarray __attribute__((alias("자바배열")));
+extern __typeof__(자바색인) jindex __attribute__((alias("자바색인")));
+extern __typeof__(자바실패) jfail __attribute__((alias("자바실패")));
+extern __typeof__(자바쌓기) jpush __attribute__((alias("자바쌓기")));
+extern __typeof__(자바출력) jprint __attribute__((alias("자바출력")));
+extern __typeof__(자바파일쓰기) jfwrite __attribute__((alias("자바파일쓰기")));
+extern __typeof__(자바파일읽기) jfread __attribute__((alias("자바파일읽기")));

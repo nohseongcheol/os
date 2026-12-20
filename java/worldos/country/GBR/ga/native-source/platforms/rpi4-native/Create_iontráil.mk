@@ -14,7 +14,7 @@ test-passwords: build
 .PHONY: test-genet
 test-genet:
 	mkdir -p build
-	clang -std=c11 -Wall -Wextra -Werror -idirafter Líonra_Cruach -I vendor/lwip/src/include 시험/유선망시험.c -o build/genet-mock-test
+	clang -std=c11 -Wall -Wextra -Werror -idirafter Líonra_Cruach -I vendor/lwip/src/include Tástálacha/유선망시험.c -o build/genet-mock-test
 	build/genet-mock-test
 build:
 	$(PYTHON) Uirlisí/tóg_córas.py
@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) Uirlisí/easportáil_SDK.py
 
-.PHONY: 모두 tóg_córas Rith_ordú 시험 통신 deasc_Amharc IMAGE_VALUE 개발꾸러미
+.PHONY: 모두 tóg_córas Rith_ordú Tástálacha cumarsáid deasc_Amharc IMAGE_VALUE 개발꾸러미
 모두: all
 tóg_córas: build
 Rith_ordú: run
-시험: test
-통신: network
+Tástálacha: test
+cumarsáid: network
 deasc_Amharc: desktop
 IMAGE_VALUE: image
 개발꾸러미: sdk

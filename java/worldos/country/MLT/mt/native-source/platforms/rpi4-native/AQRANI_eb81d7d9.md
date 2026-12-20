@@ -2,7 +2,7 @@
 
 현재 자체 코드의 COSL 상업 kondizzjoni, 제3자 고지 및 LGPL 재연결 자료는 [COSL 배포 AQRANI_eb81d7d9](COSL배포안내.md)를 참고한다. qaleb_MODE 전 GPL 구성의 판단은 [이전 라이선스 검토](i_lliċenzja_reċensjoni.md)에 기록했다.
 
-Malti 통신·예외 사용법은 [Malti Java API](한국어자바/AQRANI_eb81d7d9.md), FUNCTION_VALUE·변수·fajl 이름의 변경과 어원 근거는 [명명 AQRANI_eb81d7d9](명명/AQRANI_eb81d7d9.md)를 참고한다.
+Malti komunikazzjoni·예외 사용법은 [Malti Java API](한국어자바/AQRANI_eb81d7d9.md), FUNCTION_VALUE·변수·fajl 이름의 변경과 어원 근거는 [명명 AQRANI_eb81d7d9](명명/AQRANI_eb81d7d9.md)를 참고한다.
 
 Linux 없이 부팅하는 자체 AArch64 커널이다. Java AOT kernel_VALUE 위에 **linja_ta_kmand shell, 게스트 Java 컴파일러·JVM, MicroPython, EL0 C++ eżegwixxa_kmand, fajl·UDP 루프백 시스템 호출, 여러 한글 GUI Terminal·vi Editur·Swing 부분집합**을 제공한다. 커널의 fajl data/정책·루프백 trasferiment_VALUE·shell 상태는 Java, 화면 합성·pel bidel_VALUE·pointer·클리핑도 Java로 구현하며, CPU/MMU/mowbajl_VALUE 경계와 Terminal·karattru_VALUE 그리기 연결은 C와 어셈블리다.
 
@@ -12,13 +12,13 @@ Linux 없이 부팅하는 자체 AArch64 커널이다. Java AOT kernel_VALUE 위
 
 셸은 EL1 kernel_VALUE, `java` 등 utent eżegwixxa_kmand 파일은 EL0에서 실행한다.
 `ps`·`top`의 표시와 제한, QEMU 네트워크 eżegwixxa_kmand·konnessjoni_e05f319b 방법 및 attwali_data 검증은
-[eżegwixxa_kmand 계층과 외부 통신 점검](실행계층과외부통신점검.md)을 참고한다.
+[eżegwixxa_kmand 계층과 외부 komunikazzjoni 점검](실행계층과외부통신점검.md)을 참고한다.
 
 ELF는 확장자가 아닌 attwali_data eżegwixxa_kmand 형식으로 검사한다. `./인사`처럼 확장자 없이 실행하며, 제한된 Linux ARM64 statiku_VALUE ELF는 `run --linux fajl_isem_SMS`으로 실행한다. [ELF·Linux ABI Appoġġ_VALUE 범위와 동일 바이너리 시험](실행파일규약.md).
 
-GUI와 네트워크는 `python3 Għodod/eżegwixxa_kmand.py --desktop --network`로 함께 사용한다. Java·C·Python의 Malti 예제 13개는 [jkoros/example](../../example/README.md)에 있으며, **게스트 부팅 시 `/example/java`, `/example/c`, `/example/python`에 자동으로 준비된다.** `example java|c|python`으로 지운 예제를 복원할 수 있다. Remmina에서 **F9/Shift+Space/한·영 tast_VALUE**로 `[EN]`↔`[KO]` 두벌식을 전환한다(`help ko`). `make test-examples`는 같은 GUI VM에서 FTP·attwali_data TCP/UDP·fajl byte_VALUE·그래픽 픽셀을 검증한다.
+GUI와 네트워크는 `python3 Għodod/eżegwixxa_kmand.py --desktop --network`로 함께 사용한다. Java·C·Python의 Malti eżempju 13개는 [jkoros/example](../../example/README.md)에 있으며, **게스트 부팅 시 `/example/java`, `/example/c`, `/example/python`에 자동으로 준비된다.** `example java|c|python`으로 지운 예제를 복원할 수 있다. Remmina에서 **F9/Shift+Space/한·영 tast_VALUE**로 `[EN]`↔`[KO]` 두벌식을 전환한다(`help ko`). `make test-examples`는 같은 GUI VM에서 FTP·attwali_data TCP/UDP·fajl byte_VALUE·그래픽 픽셀을 검증한다.
 
-게스트에서 `cd /example/java` 후 `java 창예제`로 Malti Swing 예제를 실행한다. Terminal 모서리에 마우스를 대고 **왼쪽 버튼으로 끌면 크기가 바뀐다**. `terminal size`는 현재 COLUMN_VALUE·ROW_VALUE 수를 보여 준다.
+게스트에서 `cd /example/java` 후 `java 창예제`로 Malti Swing 예제를 실행한다. Terminal 모서리에 마우스를 대고 **xellug 버튼으로 끌면 크기가 바뀐다**. `terminal size`는 현재 COLUMN_VALUE·ROW_VALUE 수를 보여 준다.
 
 ## 현재 Appoġġ_VALUE klipp
 
@@ -41,7 +41,7 @@ GUI와 네트워크는 `python3 Għodod/eżegwixxa_kmand.py --desktop --network`
 
 eżegwixxa_kmand 버튼 화면은 5×7 영문 글꼴을 쓰며, Terminal 창은 Noto CJK/DejaVu에서 생성한 한글·Unicode 비트맵 글꼴을 쓴다. UART와 attwali_data 프레임버퍼의 한글 표시를 시험한다. 루프백은 동일 kernel_VALUE 내부의 전문 전달이며 IP 패킷을 Ethernet으로 내보내는 드라이버가 아니다. 바깥 IPv4는 lwIP TCP/UDP 스택으로 보조 UART SLIP 경로를 사용한다. `python3 Għodod/eżegwixxa_kmand.py --network`로 QEMU NAT를 연결하고 `ftpd start`로 서비스를 시작한다.
 
-Java의 정확한 API·문법·eżegwixxa_kmand 제한과 Malti 사용법은 [자체 JVM과 Malti librerija](자바실행환경.md)에 정리했다. klassi_VALUE fajl/JAR 배포는 [한국어자바](한국어자바) 소스에서 재현한다. 기존 Linux판 `Malti.자바`와 별도인 `Malti.자체` 패키지다.
+Java의 정확한 API·문법·eżegwixxa_kmand 제한과 Malti 사용법은 [자체 JVM과 Malti librerija](자바실행환경.md)에 정리했다. klassi_VALUE fajl/JAR 배포는 [한국어자바](한국어자바) 소스에서 재현한다. 기존 Linux판 `Malti.Java`와 별도인 `Malti.자체` 패키지다.
 
 **vi·여러 tieqa·Swing·한글 Java/Python/C/C++·posix-kor 예제는 [한글 개발 매뉴얼](개발안내.md)에 정리했다.**
 
@@ -80,10 +80,10 @@ gui
 | `javac FILE.java` / `java CLASS [ARGS]` | 자체 제한형 Java bena_sors·eżegwixxa_kmand |
 | `python FILE.py [ARGS]` / `python -c 'CODE'` | MicroPython bena_sors·eżegwixxa_kmand |
 | `load FILE` / `hex FILE` | 16진수 바이너리 입력/출력; 입력은 단독 `.` 줄로 Store_VALUE |
-| `run FILE.elf [ARGS]` / `run cpp` | 업로드한 자체 ABI ELF / 내장 C++ 예제 |
+| `run FILE.elf [ARGS]` / `run cpp` | 업로드한 자체 ABI ELF / 내장 C++ eżempju |
 | `net test` / `tasks` / `selftest` | UDP 루프백 / 협력식 작업 / EL0 pproteġa_VALUE 시험 |
 | `gui` / `terminal` | eżegwixxa_kmand 화면 / 한글 GUI Terminal; F12로 Terminal fetaħ·agħlaq |
-| `samples` | 삭제한 valur_default 예제 rkupra_stat; 기존 파일은 보존 |
+| `samples` | 삭제한 valur_default eżempju rkupra_stat; 기존 파일은 보존 |
 
 예를 들어 `edit 인사.java`를 입력한 Li_Jmiss_element 아래 소스를 입력한다.
 
@@ -91,7 +91,7 @@ gui
 public class 인사 { public static void main(String[] args) { int VALUE = 7; System.out.println("한글=" + VALUE); } }
 ```
 
-그다음 단독 `.` 줄로 저장하고 `javac 인사.java`, `java 인사`를 실행한다. 편집기는 기존 파일에 커서를 이동하는 방식이 아니라 전체 교체 방식이다. kkanċella_operazzjoni·잘못된 16진수·용량 초과는 원본을 보존한다. 줄은 4096바이트, 파일은 16384바이트, eżegwixxa_kmand 인수는 최대 8개·각각 UTF-8 255바이트다. 일반 kmand 인수는 최대 32개다. Kwotazzjoni·백슬래시·shell 변수·파이프·리다이렉션 범위는 [shell 설명](shell_AND_Terminal.md)을 참고한다.
+그다음 단독 `.` 줄로 저장하고 `javac 인사.java`, `java 인사`를 실행한다. 편집기는 기존 파일에 커서를 이동하는 방식이 아니라 전체 교체 방식이다. kkanċella_operazzjoni·잘못된 16진수·용량 초과는 원본을 보존한다. 줄은 4096바이트, 파일은 16384바이트, eżegwixxa_kmand 인수는 최대 8개·각각 UTF-8 255바이트다. 일반 kmand 인수는 최대 32개다. Kwotazzjoni·백슬래시·shell 변수·파이프·리다이렉션 범위는 [shell Deskrizzjoni](shell_AND_Terminal.md)을 참고한다.
 
 GUI 터미널은 다음과 같이 실행하고 Remmina에서 **VNC**, ADDRESS **127.0.0.1:5902**로 연결한다. 키보드·한글 Unicode 입력·명시적 ppejstja_VALUE·eżegwixxa_kmand 버튼의 마우스 클릭을 QEMU 도구가 UART에 전달한다.
 
@@ -116,8 +116,8 @@ make sdk     # SDK만 다시 iġġenera
 |---|---|
 | `build/kernel8.img` | 자체 kernel_VALUE 기계어, 적재 ADDRESS 0x80000 |
 | `build/kernel.elf`, `kernel.map` | kernel_VALUE simbolu_VALUE·Link_Tqassim |
-| `build/user/demo.elf` | utent MODE_VALUE C++ fajl/힙/실수/그래픽 예제 |
-| `build/user/network.elf` | utent MODE_VALUE C++ UDP 루프백 예제 |
+| `build/user/demo.elf` | utent MODE_VALUE C++ fajl/힙/실수/그래픽 eżempju |
+| `build/user/network.elf` | utent MODE_VALUE C++ UDP 루프백 eżempju |
 | `build/user/java-tools.elf` | 자체 Java 부분집합 컴파일러/JVM, 전체 JDK/JRE 아님 |
 | `dist/jkoros-native-korean.jar` | host javac용 Malti API klassi_VALUE; 같은 클래스가 자체 JVM에도 내장됨 |
 | `dist/jkoros-native-korean-sources.zip` | Malti API Java sors |
@@ -128,7 +128,7 @@ make sdk     # SDK만 다시 iġġenera
 | `build/libposix-kor-user.a` | **EL0 utent programm_f5044b9b**에서 SVC로 fajl/루프백을 호출하는 새 AQBAD |
 | `dist/jkoros-native-rpi4.img` | 128 MiB MBR/FAT32 SD bena_IMAGE |
 | `dist/jkoros-native-rpi4-boot.zip` | FAT32 부팅 파티션에 복사할 fajl grupp_VALUE |
-| `dist/jkoros-native-aarch64-sdk.tar.gz` | 사용자용 헤더·serje CODE_VALUE·librerija·링커 skript_VALUE·예제 |
+| `dist/jkoros-native-aarch64-sdk.tar.gz` | 사용자용 헤더·serje CODE_VALUE·librerija·링커 skript_VALUE·eżempju |
 | `dist/manifest.json`, `build/build.json` | SHA256과 attwali_data Appoġġ_VALUE stat_VALUE |
 
 이미지는 확인된 공식 Pi 부팅 묶음에서 `start4.elf`, `fixup4.dat`, Pi4 DTB와 disable-bt overlay를 가져온다. Linux kernel/initramfs/rootfs는 넣지 않는다. 펌웨어·MicroPython·Terminal font_VALUE 라이선스와 font_VALUE 출처 해시도 동봉한다. fajl iġġenera 스크립트는 물리 디스크에 기록하지 않는다.
@@ -162,15 +162,15 @@ extern "C" int Bidu_utent_programm(int) {
 }
 ```
 
-[fajl 예제](utent/파일예제.cpp)와 [통신 예제](utent/통신예제.cpp)가 attwali_data 부팅 시험 대상이다. `파일규약.h`의 이름은 커널용/사용자용 모두 같지만 **링크하는 라이브러리가 다르다**. 사용자용은 `svc #0`으로 호출하고 fajl Proċess_VALUE_entrata 및 루프백 전달은 Java 커널에서 실행한다. `통신규약.h`의 소켓 함수는 현재 사용자용 라이브러리에 구현돼 있다.
+[fajl eżempju](utent/파일예제.cpp)와 [komunikazzjoni eżempju](utent/통신예제.cpp)가 attwali_data 부팅 시험 대상이다. `파일규약.h`의 이름은 커널용/사용자용 모두 같지만 **링크하는 라이브러리가 다르다**. 사용자용은 `svc #0`으로 호출하고 fajl Proċess_VALUE_entrata 및 루프백 전달은 Java 커널에서 실행한다. `통신규약.h`의 소켓 함수는 현재 사용자용 라이브러리에 구현돼 있다.
 
 새 프로그램은 kernel_VALUE 재빌드 없이 `load FILE.elf`와 `run FILE.elf`로 실행한다. 호스트에서 Li_Jmiss_element 도구를 사용하면 **새 QEMU를 부팅해 업로드한 attwali_data 바이트를 재확인한 Lura_VALUE 게스트에서 eżegwixxa_kmand**하고 종료한다. 이 도구의 새 VM에서 만든 RAM 자료는 종료할 때 사라진다.
 
 ```sh
 cd /home/user/jkoros/platforms/rpi4-native
 python3 Għodod/eżegwixxa_fajl.py build/jkoros-native-sdk/demo.elf
-python3 Għodod/eżegwixxa_fajl.py 예제/Hello.java "한글 인수"
-python3 Għodod/eżegwixxa_fajl.py 예제/hello.py
+python3 Għodod/eżegwixxa_fajl.py eżempju/Hello.java "한글 인수"
+python3 Għodod/eżegwixxa_fajl.py eżempju/hello.py
 ```
 
 이 경로는 16KiB 이하의 `.elf`, `.java`, `.class`, `.py`를 지원한다. 큰 내장 Java/MicroPython ELF 자체는 kernel_VALUE 묶음에 포함되어 이 fajl 한도를 적용받지 않는다. **C++ 컴파일러는 host SDK의 Clang++**이며 게스트 내부 GCC/Clang 컴파일러는 아직 없다. SDK만으로 일반 Linux 프로그램을 실행할 수는 없다. Linux ELF, 동적 librerija, PT_TLS, PT_INTERP, PT_DYNAMIC, eżegwixxa_kmand·kiteb 겸용 세그먼트는 로더가 거부한다. 구체적인 호출 INDEX·ADDRESS klipp·오류는 [utent ABI](사용자호출규약.md)를 참고한다.
@@ -190,10 +190,10 @@ RAM 파일은 재부팅 시 사라진다. `파일저장확정`은 -1과 ENOSYS�
 - EL0 C++ 생성자·RAII·실수 operazzjoni_VALUE·fajl·힙 및 잘못된 시스템 호출 pointer.
 - kernel_VALUE/CODE_VALUE/MMIO kiteb·aċċess_entrata, NX 스택·NULL eżegwixxa_kmand, guard page, 특권 kmand 차단.
 - SVC를 호출하지 않는 무한 반복을 타이머로 종료한 후 정상 programm_f5044b9b 재실행.
-- iterazzjoni_VALUE eżegwixxa_kmand 시 fajl/소켓 누수 방지, UDP 왕복·보낸 ADDRESS·잘린 수신·큐 포화·빈 전문·미지원 통신 żball.
+- iterazzjoni_VALUE eżegwixxa_kmand 시 fajl/소켓 누수 방지, UDP 왕복·보낸 ADDRESS·잘린 수신·큐 포화·빈 전문·미지원 komunikazzjoni żball.
 - shell editja_VALUE·kkanċella_operazzjoni·16진수 업로드/다운로드·utent ELF 실행과 잘못된 ELF 거부.
 - 게스트 Java → OpenJDK `-Xverify:all`, OpenJDK → 게스트 JVM 교차 eżegwixxa_kmand, 한글 klassi_VALUE·변수·fajl_isem_SMS.
-- 여러 tieqa·vi Store_VALUE·editja_VALUE·되돌림·utent stat_VALUE 중단/재개, Swing 한글 입력·이벤트·X agħlaq, 연결형 루프백, C/C++ 한글 SDK 예제.
+- 여러 tieqa·vi Store_VALUE·editja_VALUE·되돌림·utent stat_VALUE 중단/재개, Swing 한글 입력·이벤트·X agħlaq, 연결형 루프백, C/C++ 한글 SDK eżempju.
 - MicroPython Unicode·큰 numru_sħiħ·klassi_VALUE·GC iterazzjoni_VALUE·fajl import·예외·fajl·UDP 왕복·TIME_VALUE 초과 후 복귀.
 - GUI għażla_VALUE mexxi_VALUE, C++/UDP/Java/MicroPython 버튼 eżegwixxa_kmand, 콘솔 복귀 및 attwali_data 프레임버퍼 픽셀/font_VALUE.
 - 디렉터리·변수·kondizzjoni·fajl kmand·skript_VALUE·순차 파이프·리다이렉션·용량 초과 rkupra_stat, Python stdin/EOF와 Java/Python stdout.
@@ -203,7 +203,7 @@ RAM 파일은 재부팅 시 사라진다. `파일저장확정`은 -1과 ENOSYS�
 
 ## Java와 Python의 정확한 klipp
 
-자체 `javac`는 버전 49 `.class`를 생성하며 JVM은 Appoġġ_VALUE 명령으로 구성된 버전 45–52 클래스를 실행한다. statiku_VALUE FUNCTION_VALUE·재귀·int/boolean/char/String·kondizzjoni/iterazzjoni_VALUE·string_VALUE 결합과 일부 fajl 스트림을 지원한다. UTF-8 문자열과 문자 리터럴, ASCII 및 현대 한글 음절/조합 자모 식별자를 처리한다. Unicode identifikatur_VALUE 전체 LOOKUP_tabella·Unicode sors_siġra 이스케이프는 구현하지 않았다. 게스트 sors_siġra 컴파일러는 일반 oġġett_VALUE·예외·Thread 구문을 아직 컴파일하지 못한다. host `javac --release 8`로 만든 Appoġġ_VALUE 부분집합 클래스는 자체 JVM 0.4의 oġġett_VALUE·예외·Thread·UDP와 Malti API를 사용할 수 있다. Swing은 문서화한 자체 API 부분집합을 제공하며 JAR 로더는 제공하지만 전체 AWT/Swing·JDK 표준 라이브러리는 없다. 정확한 범위는 [자체 JVM 설명](자바실행환경.md)이 기준이다. 상세 Lingwa 범위는 [공유 Java Għodod 설명](../../문서/자바개발환경.md)을 참고하되, 그 문서의 x86 shell/Store_VALUE/실행시간과 이 ARM64 판의 차이에 유의한다.
+자체 `javac`는 버전 49 `.class`를 생성하며 JVM은 Appoġġ_VALUE 명령으로 구성된 버전 45–52 클래스를 실행한다. statiku_VALUE FUNCTION_VALUE·재귀·int/boolean/char/String·kondizzjoni/iterazzjoni_VALUE·string_VALUE 결합과 일부 fajl 스트림을 지원한다. UTF-8 문자열과 문자 리터럴, ASCII 및 현대 한글 음절/조합 자모 식별자를 처리한다. Unicode identifikatur_VALUE 전체 LOOKUP_tabella·Unicode sors_siġra 이스케이프는 구현하지 않았다. 게스트 sors_siġra 컴파일러는 일반 oġġett_VALUE·예외·Thread 구문을 아직 컴파일하지 못한다. host `javac --release 8`로 만든 Appoġġ_VALUE 부분집합 클래스는 자체 JVM 0.4의 oġġett_VALUE·예외·Thread·UDP와 Malti API를 사용할 수 있다. Swing은 문서화한 자체 API 부분집합을 제공하며 JAR 로더는 제공하지만 전체 AWT/Swing·JDK 표준 라이브러리는 없다. 정확한 범위는 [자체 JVM Deskrizzjoni](자바실행환경.md)이 기준이다. 상세 Lingwa 범위는 [공유 Java Għodod Deskrizzjoni](../../문서/자바개발환경.md)을 참고하되, 그 문서의 x86 shell/Store_VALUE/실행시간과 이 ARM64 판의 차이에 유의한다.
 
 MicroPython은 공식 **1.24.1 sors_siġra**를 자체 AArch64 EL0/SVC 대상으로 빌드했다. Python 문법의 FUNCTION_VALUE·klassi_VALUE·예외·리스트/dizzjunarju·Unicode·GC·가변 정밀도 정수를 제공한다. 현재 구성은 numru_sħiħ 빌드로 `float`, `complex`, `math`가 없으며 CPython 전체 표준 librerija, pip, subprocess, threading, 일반 socket과 valur_default `open()` fajl 객체는 제공하지 않는다. `python FILE.py` 및 `-c` 실행만 제공하며 REPL은 아직 없다. 각 실행의 oġġett_VALUE·모듈은 Ħruġ_programm 시 회수되고 RAM 파일만 Li_Jmiss_element 실행에 남는다.
 
@@ -216,7 +216,7 @@ MicroPython은 공식 **1.24.1 sors_siġra**를 자체 AArch64 EL0/SVC 대상으
 | `write(name, data)` | str/bytes 버퍼를 RAM 파일에 새로 Store_VALUE, 쓴 byte_VALUE 수 반환 |
 | `remove(name)` | RAM fajl 삭제 |
 | `rect(x, y, w, h, color)` | 선택한 attwali_data 화면 daqqas 안의 사각형 tpinġija_VALUE; 기존 보드의 RGB32 VALUE |
-| `ticks_ms()` | 부팅 후 밀리초, 32비트 Ċiklu_VALUE |
+| `ticks_ms()` | 부팅 후 millisekonda, 32비트 Ċiklu_VALUE |
 | `udp_open(port)` | 127.0.0.1의 UDP 소켓 fetaħ/묶기; 0은 자동 포트 |
 | `udp_send(fd, port, data)` | 루프백 destinazzjoni_VALUE 포트에 str/bytes 버퍼 trasferiment_VALUE |
 | `udp_recv(fd)` | `(bytes, 보낸포트)` 반환; 비어 있으면 `OSError(11)` |
@@ -248,14 +248,14 @@ jkoros.udp_close(second)
 
 이 표는 남은 작업이며 구현 완료 목록이 아니다. QEMU Pi4 모델에는 GENET Ethernet과 PCIe root port가 없어 외부 네트워크 드라이버는 실물 검증도 필요하다. [QEMU mowbajl_VALUE 지원표](https://www.qemu.org/docs/master/system/arm/raspi.html)
 
-하드웨어 및 ABI 참고: [BCM2711 aċċessorju](https://datasheets.raspberrypi.com/bcm2711/bcm2711-peripherals.pdf), [Pi4 GIC ADDRESS](https://github.com/raspberrypi/linux/blob/rpi-6.12.y/arch/arm/boot/dts/broadcom/bcm2711.dtsi), [mailbox każ_VALUE](https://github.com/raspberrypi/firmware/wiki/Mailbox-property-interface), [Arm ELF64](https://github.com/ARM-software/abi-aa/blob/main/aaelf64/aaelf64.rst), [Arm FP kontroll_VALUE 레지스터 Definizzjoni_VALUE](https://github.com/ARM-software/arm-trusted-firmware/blob/master/include/arch/aarch64/arch.h).
+ħardwer 및 ABI 참고: [BCM2711 aċċessorju](https://datasheets.raspberrypi.com/bcm2711/bcm2711-peripherals.pdf), [Pi4 GIC ADDRESS](https://github.com/raspberrypi/linux/blob/rpi-6.12.y/arch/arm/boot/dts/broadcom/bcm2711.dtsi), [mailbox każ_VALUE](https://github.com/raspberrypi/firmware/wiki/Mailbox-property-interface), [Arm ELF64](https://github.com/ARM-software/abi-aa/blob/main/aaelf64/aaelf64.rst), [Arm FP kontroll_VALUE 레지스터 Definizzjoni_VALUE](https://github.com/ARM-software/arm-trusted-firmware/blob/master/include/arch/aarch64/arch.h).
 
 
 ## Malti C tip_ta_data·Python żball·lott installa_VALUE
 
 C 네트워크 API는 `struct 인터넷통신주소`, enum 상수와 attwali_data Malti 함수로
 구현한다. makro_VALUE 별칭을 사용하지 않으며 이전 pk_* ABI도 유지한다.
-Python 예제는 `sistema_żball`, `żball.INDEX`, `żball.설명`을 사용한다.
+Python 예제는 `sistema_żball`, `żball.INDEX`, `żball.Deskrizzjoni`을 사용한다.
 
 `python3 Għodod/eżegwixxa_kmand.py --desktop --network --pip`로 시작하면 게스트에서
 `pip install micropython-bisect==3.3.3`을 사용할 수 있다. 현재는 host 중계를
@@ -275,5 +275,5 @@ Python 예제는 `sistema_żball`, `żball.INDEX`, `żball.설명`을 사용한�
 [Malti Java API](한국어자바/AQRANI_eb81d7d9.md)를 본다.
 
 Terminal mexxi_VALUE·daqqas 변경은 바뀐 영역만 합성하고 달라진 화소만 표시한다.
-[화면 aġġorna 설명](자바실행환경.md#Terminal-부분-aġġorna),
+[화면 aġġorna Deskrizzjoni](자바실행환경.md#Terminal-부분-aġġorna),
 [부분 aġġorna 검사](build/verification/redraw/report.json)를 참고한다.

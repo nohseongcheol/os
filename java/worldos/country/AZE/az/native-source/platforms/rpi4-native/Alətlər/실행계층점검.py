@@ -18,8 +18,8 @@ from 되돌림시험서버 import 되돌림시험서버
 
 
 def İcra_Et():
-    출력 = Project_kök / 'build/verification/execution-network-review'
-    출력.mkdir(parents=True, exist_ok=True)
+    çıxış = Project_kök / 'build/verification/execution-network-review'
+    çıxış.mkdir(parents=True, exist_ok=True)
     hesabat_VALUE = {'passed': False, 'linux_loaded': False, 'checks': [],
           'kernel_sha256': hashlib.sha256((Project_kök / 'build/kernel8.img').read_bytes()).hexdigest(),
           'network_scope': 'QEMU guest <-> independent host TCP/UDP peers; not a public Internet or remote LAN test'}
@@ -67,9 +67,9 @@ public class 수신점검 {
 }''',
     }
     for Ad, QAYNAQ in mənbə_Fayllar.items():
-        (출력 / (Ad + '.java')).write_text(QAYNAQ, encoding='utf-8')
-    subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(출력)] +
-                          [str(출력 / (Ad + '.java')) for Ad in mənbə_Fayllar])
+        (çıxış / (Ad + '.java')).write_text(QAYNAQ, encoding='utf-8')
+    subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(çıxış)] +
+                          [str(çıxış / (Ad + '.java')) for Ad in mənbə_Fayllar])
     LOG_yaz = bytearray()
     def 빈접속번호(TYPE_sahə=socket.SOCK_STREAM):
         with socket.socket(socket.AF_INET, TYPE_sahə) as SEARCH_VALUE:
@@ -144,7 +144,7 @@ public class 수신점검 {
                     ötürmə_VALUE.connect('127.0.0.4', 파일접속번호, timeout=20)
                     ötürmə_VALUE.login()
                     for Ad in mənbə_Fayllar:
-                        ötürmə_VALUE.storbinary('STOR ' + Ad + '.class', io.BytesIO((출력 / (Ad + '.class')).read_bytes()))
+                        ötürmə_VALUE.storbinary('STOR ' + Ad + '.class', io.BytesIO((çıxış / (Ad + '.class')).read_bytes()))
                 처음 = len(LOG_yaz)
                 göndərmək('java icazə_çek\n'.encode())
                 받기(b'EL0_PROBE_READY\r\n', 처음)
@@ -164,7 +164,7 @@ public class 수신점검 {
                     assert 'OUTBOUND_TCP_UDP_PASS' in Mətn and 'exit 0' in Mətn, Mətn
                     assert eynisəviyyəli_VALUE.수신됨 == {'tcp': 'TCP 한글\n'.encode(), 'udp': 'UDP 한글'.encode()}, eynisəviyyəli_VALUE.수신됨
                     assert not eynisəviyyəli_VALUE.오류들, eynisəviyyəli_VALUE.오류들
-                    hesabat_VALUE['outbound_peers'] = {종류: verilənlər.decode() for 종류, verilənlər in eynisəviyyəli_VALUE.수신됨.items()}
+                    hesabat_VALUE['outbound_peers'] = {tip: verilənlər.decode() for tip, verilənlər in eynisəviyyəli_VALUE.수신됨.items()}
                 처음 = len(LOG_yaz)
                 göndərmək('java 수신점검\n'.encode())
                 받기(b'INBOUND_READY\r\n', 처음)
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOG_yaz)
                 göndərmək('java 창예제\n'.encode())
-                받기('GUI 예제 Hazırla: 창예제\r\n'.encode(), 처음)
+                받기('GUI illüstrasiya Hazırla: 창예제\r\n'.encode(), 처음)
                 처음 = len(LOG_yaz)
                 göndərmək(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)
@@ -210,8 +210,8 @@ public class 수신점검 {
             except subprocess.TimeoutExpired:
                 Proses_VALUE.kill()
                 Proses_VALUE.wait()
-        (출력 / 'serial.log').write_bytes(LOG_yaz)
-        (출력 / 'report.json').write_text(json.dumps(hesabat_VALUE, ensure_ascii=False, indent=2) + '\n')
+        (çıxış / 'serial.log').write_bytes(LOG_yaz)
+        (çıxış / 'report.json').write_text(json.dumps(hesabat_VALUE, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps({Açar_VALUE: hesabat_VALUE[Açar_VALUE] for Açar_VALUE in ('passed', 'checks', 'network_scope')}, ensure_ascii=False, indent=2))
 
 

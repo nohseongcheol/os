@@ -2,8 +2,8 @@
 package Canada.JCanOS.systeemaanroep;
 
 import Canada.JCanOS.Geheugen_regio.Paginabeheer;
-import Canada.JCanOS.작업.Proces_WAARDE;
-import Canada.JCanOS.작업.Planner;
+import Canada.JCanOS.voerTaakUit.Proces_WAARDE;
+import Canada.JCanOS.voerTaakUit.Planner;
 import Canada.JCanOS.bestandssysteem.uitvoerbaar_laadprogramma;
 import Canada.JCanOS.bestandssysteem.bestandssysteem;
 import Canada.JCanOS.bestandssysteem.Bestand_info;
@@ -19,18 +19,18 @@ public final class systeemaanroep {
     public static final int Zoeken_invoer_beëindigen = 2;
 
     private final bestandssysteem bestandssysteem;
-    private final Paginabeheer 쪽관리;
+    private final Paginabeheer paginabeheer;
     private final Planner Planner;
     private final uitvoerbaar_laadprogramma laadprogramma = new uitvoerbaar_laadprogramma();
     private final hardware_WAARDE mobiel_WAARDE;
-    private final invoer_Manager 입력관리;
+    private final invoer_Manager Invoerbeheer;
 
-    public systeemaanroep(bestandssysteem bestandssysteem, Paginabeheer 쪽관리, Planner Planner, hardware_WAARDE mobiel_WAARDE, invoer_Manager 입력관리) {
+    public systeemaanroep(bestandssysteem bestandssysteem, Paginabeheer paginabeheer, Planner Planner, hardware_WAARDE mobiel_WAARDE, invoer_Manager Invoerbeheer) {
         this.bestandssysteem = bestandssysteem;
-        this.쪽관리 = 쪽관리;
+        this.paginabeheer = paginabeheer;
         this.Planner = Planner;
         this.mobiel_WAARDE = mobiel_WAARDE;
-        this.입력관리 = 입력관리;
+        this.Invoerbeheer = Invoerbeheer;
     }
 
     public int Proces_id(Proces_WAARDE actueel_Proces) {
@@ -45,52 +45,52 @@ public final class systeemaanroep {
         if (vlag_WAARDE != alleen_lezen_vlag) {
             return -30;
         }
-        return actueel_Proces.파일서술자().Openen(Naam);
+        return actueel_Proces.bestandsdescriptor().Openen(Naam);
     }
 
-    public int Lezen(Proces_WAARDE actueel_Proces, int 서술자, byte[] ontvangen_doel, int Grootte) {
-        if (서술자 == 0) {
+    public int Lezen(Proces_WAARDE actueel_Proces, int descriptorvermelding, byte[] ontvangen_doel, int Grootte) {
+        if (descriptorvermelding == 0) {
             if (Grootte <= 0 || ontvangen_doel.length == 0) {
                 return 0;
             }
-            invoergebeurtenis Gebeurtenis = 입력관리.Volgende_gebeurtenis();
+            invoergebeurtenis Gebeurtenis = Invoerbeheer.Volgende_gebeurtenis();
             if (Gebeurtenis == null || Gebeurtenis.soort_gebeurtenis() != invoergebeurtenis.soort_WAARDE.toets_offline) {
                 return -11;
             }
-            ontvangen_doel[0] = (byte) Gebeurtenis.첫째값();
+            ontvangen_doel[0] = (byte) Gebeurtenis.eersteWaarde();
             return 1;
         }
-        return actueel_Proces.파일서술자().Lezen(서술자, ontvangen_doel, Grootte);
+        return actueel_Proces.bestandsdescriptor().Lezen(descriptorvermelding, ontvangen_doel, Grootte);
     }
 
-    public int Schrijven(Proces_WAARDE actueel_Proces, int 서술자, byte[] gegevens, int Grootte) {
-        if (서술자 != 1 && 서술자 != 2) {
-            return actueel_Proces.파일서술자().informatie_open(서술자) ? -30 : -9;
+    public int Schrijven(Proces_WAARDE actueel_Proces, int descriptorvermelding, byte[] gegevens, int Grootte) {
+        if (descriptorvermelding != 1 && descriptorvermelding != 2) {
+            return actueel_Proces.bestandsdescriptor().informatie_open(descriptorvermelding) ? -30 : -9;
         }
         if (Grootte < 0 || Grootte > gegevens.length) {
             return -22;
         }
-        mobiel_WAARDE.직렬출력(new String(gegevens, 0, Grootte, java.nio.charset.StandardCharsets.UTF_8));
+        mobiel_WAARDE.seriëleUitvoer(new String(gegevens, 0, Grootte, java.nio.charset.StandardCharsets.UTF_8));
         return Grootte;
     }
 
-    public int Sluiten(Proces_WAARDE actueel_Proces, int 서술자) {
-        return actueel_Proces.파일서술자().Sluiten(서술자);
+    public int Sluiten(Proces_WAARDE actueel_Proces, int descriptorvermelding) {
+        return actueel_Proces.bestandsdescriptor().Sluiten(descriptorvermelding);
     }
 
-    public int verplaatsen_functie(Proces_WAARDE actueel_Proces, int 서술자, int 거리, int Taken_wortel) {
-        return actueel_Proces.파일서술자().verplaatsen_functie(서술자, 거리, Taken_wortel);
+    public int verplaatsen_functie(Proces_WAARDE actueel_Proces, int descriptorvermelding, int afstand, int Taken_wortel) {
+        return actueel_Proces.bestandsdescriptor().verplaatsen_functie(descriptorvermelding, afstand, Taken_wortel);
     }
 
-    public int 서술자복제(Proces_WAARDE actueel_Proces, int 서술자) {
-        return actueel_Proces.파일서술자().복제서술자(서술자, 0);
+    public int dupliceerDescriptor(Proces_WAARDE actueel_Proces, int descriptorvermelding) {
+        return actueel_Proces.bestandsdescriptor().gekloondeDescriptor(descriptorvermelding, 0);
     }
 
-    public int 지정서술자복제(Proces_WAARDE actueel_Proces, int 서술자, int 새서술자) {
-        return actueel_Proces.파일서술자().지정복제(서술자, 새서술자);
+    public int dupliceerDescriptorOpPositie(Proces_WAARDE actueel_Proces, int descriptorvermelding, int nieuweDescriptor) {
+        return actueel_Proces.bestandsdescriptor().dupliceerOpPositie(descriptorvermelding, nieuweDescriptor);
     }
 
-    public int 접근가능(String Naam, int methode_MODUS) {
+    public int isToegankelijk(String Naam, int methode_MODUS) {
         Bestand_info msinfo32_exe = bestandssysteem.msinfo32_exe(Naam);
         if (msinfo32_exe == null) {
             return -2;
@@ -117,31 +117,31 @@ public final class systeemaanroep {
     public int GID() { return 0; }
     public int effectief_GID() { return 0; }
 
-    public int synchroniseren_Bestand(Proces_WAARDE actueel_Proces, int 서술자) {
-        return actueel_Proces.파일서술자().msinfo32_exe(서술자) == null ? -9 : 0;
+    public int synchroniseren_Bestand(Proces_WAARDE actueel_Proces, int descriptorvermelding) {
+        return actueel_Proces.bestandsdescriptor().msinfo32_exe(descriptorvermelding) == null ? -9 : 0;
     }
 
-    public void 모두동기화() {
+    public void synchroniseerAlles() {
         // actueel_item 파일체계는 Lezen 전용이어서 밀어낼 자료가 없다.
     }
 
-    public boolean informatie_Terminal(Proces_WAARDE actueel_Proces, int 서술자) {
-        Bestand_info msinfo32_exe = actueel_Proces.파일서술자().msinfo32_exe(서술자);
+    public boolean informatie_Terminal(Proces_WAARDE actueel_Proces, int descriptorvermelding) {
+        Bestand_info msinfo32_exe = actueel_Proces.bestandsdescriptor().msinfo32_exe(descriptorvermelding);
         return msinfo32_exe != null && (msinfo32_exe.vorm_soort() & 0170000) == 0020000;
     }
 
-    public int bestandsbesturing(Proces_WAARDE actueel_Proces, int 서술자, int opdracht, int parameter_argument) {
+    public int bestandsbesturing(Proces_WAARDE actueel_Proces, int descriptorvermelding, int opdracht, int parameter_argument) {
         if (opdracht == 0) {
-            return actueel_Proces.파일서술자().복제서술자(서술자, parameter_argument);
+            return actueel_Proces.bestandsdescriptor().gekloondeDescriptor(descriptorvermelding, parameter_argument);
         }
         if (opdracht == 1) {
-            return actueel_Proces.파일서술자().실행시닫기값(서술자);
+            return actueel_Proces.bestandsdescriptor().waardeVoorSluitenBijProgrammastart(descriptorvermelding);
         }
         if (opdracht == 2) {
-            return actueel_Proces.파일서술자().실행시닫기설정(서술자, (parameter_argument & 1) != 0);
+            return actueel_Proces.bestandsdescriptor().stelSluitenBijProgrammastartIn(descriptorvermelding, (parameter_argument & 1) != 0);
         }
         if (opdracht == 3) {
-            return actueel_Proces.파일서술자().msinfo32_exe(서술자) == null ? -9 : alleen_lezen_vlag;
+            return actueel_Proces.bestandsdescriptor().msinfo32_exe(descriptorvermelding) == null ? -9 : alleen_lezen_vlag;
         }
         if (opdracht == 4) {
             return parameter_argument == alleen_lezen_vlag ? 0 : -30;
@@ -153,8 +153,8 @@ public final class systeemaanroep {
         return -30;
     }
 
-    public Bestand_info 서술자정보(Proces_WAARDE actueel_Proces, int 서술자) {
-        return actueel_Proces.파일서술자().msinfo32_exe(서술자);
+    public Bestand_info descriptorinformatie(Proces_WAARDE actueel_Proces, int descriptorvermelding) {
+        return actueel_Proces.bestandsdescriptor().msinfo32_exe(descriptorvermelding);
     }
 
     public Systeem_Details Systeem_Details() {
@@ -169,32 +169,32 @@ public final class systeemaanroep {
         return Planner.kloon_WAARDE(bovenliggend_WAARDE);
     }
 
-    public int 자식기다리기(Proces_WAARDE bovenliggend_WAARDE, int kind_id, boolean 기다리지않음) {
-        return Planner.자식기다리기(bovenliggend_WAARDE, kind_id, 기다리지않음);
+    public int wachtOpKindproces(Proces_WAARDE bovenliggend_WAARDE, int kind_id, boolean nietBlokkerend) {
+        return Planner.wachtOpKindproces(bovenliggend_WAARDE, kind_id, nietBlokkerend);
     }
 
-    public int app_pauze(Proces_WAARDE actueel_Proces, int 새끝) {
+    public int app_pauze(Proces_WAARDE actueel_Proces, int nieuwEinde) {
         int Vorige_beëindigen = actueel_Proces.app_pauze();
-        if (새끝 == 0) {
+        if (nieuwEinde == 0) {
             return Vorige_beëindigen;
         }
-        if (새끝 < 0x06000000 || 새끝 > 0x07000000) {
+        if (nieuwEinde < 0x06000000 || nieuwEinde > 0x07000000) {
             return -12;
         }
-        int 첫쪽 = Vorige_beëindigen / Paginabeheer.paginaformaat;
-        int 끝쪽 = (새끝 + Paginabeheer.paginaformaat - 1) / Paginabeheer.paginaformaat;
-        if (새끝 > Vorige_beëindigen) {
-            for (int INDEX = 첫쪽; INDEX < 끝쪽; INDEX++) {
+        int eerstePagina = Vorige_beëindigen / Paginabeheer.paginaformaat;
+        int laatstePagina = (nieuwEinde + Paginabeheer.paginaformaat - 1) / Paginabeheer.paginaformaat;
+        if (nieuwEinde > Vorige_beëindigen) {
+            for (int INDEX = eerstePagina; INDEX < laatstePagina; INDEX++) {
                 int ADRES = INDEX * Paginabeheer.paginaformaat;
                 try {
-                    쪽관리.바이트읽기(actueel_Proces.adresruimte(), ADRES);
+                    paginabeheer.leesByteWaarde(actueel_Proces.adresruimte(), ADRES);
                 } catch (IllegalStateException fout) {
-                    쪽관리.MAP_page(actueel_Proces.adresruimte(), ADRES, true);
+                    paginabeheer.MAP_page(actueel_Proces.adresruimte(), ADRES, true);
                 }
             }
         }
-        actueel_Proces.set_app_pauze(새끝);
-        return 새끝;
+        actueel_Proces.set_app_pauze(nieuwEinde);
+        return nieuwEinde;
     }
 
     public int toename_app_pauze(Proces_WAARDE actueel_Proces, int toename_aantal) {
@@ -210,35 +210,35 @@ public final class systeemaanroep {
     public int Uitvoeren_opdracht(Proces_WAARDE actueel_Proces, byte[] uitvoerbaar_bestand, String[] parameter_argument, String[] omgeving) {
         uitvoerbaar_laadprogramma.kopie kopie_WAARDE;
         try {
-            kopie_WAARDE = laadprogramma.검사(uitvoerbaar_bestand);
+            kopie_WAARDE = laadprogramma.Controles(uitvoerbaar_bestand);
         } catch (IllegalArgumentException fout) {
             return -8;
         }
         if (parameter_argument == null || omgeving == null || parameter_argument.length > 16 || omgeving.length > 16) {
             return -7;
         }
-        for (uitvoerbaar_laadprogramma.sectie_WAARDE sectie_WAARDE : kopie_WAARDE.구역들()) {
+        for (uitvoerbaar_laadprogramma.sectie_WAARDE sectie_WAARDE : kopie_WAARDE.sectielijst()) {
             if ((sectie_WAARDE.vlag_WAARDE() & 2) == 0 || sectie_WAARDE.Grootte() == 0) {
                 continue;
             }
-            int 첫쪽 = sectie_WAARDE.ADRES() / Paginabeheer.paginaformaat;
-            int 끝쪽 = (sectie_WAARDE.ADRES() + sectie_WAARDE.Grootte() + Paginabeheer.paginaformaat - 1) / Paginabeheer.paginaformaat;
-            for (int INDEX = 첫쪽; INDEX < 끝쪽; INDEX++) {
+            int eerstePagina = sectie_WAARDE.ADRES() / Paginabeheer.paginaformaat;
+            int laatstePagina = (sectie_WAARDE.ADRES() + sectie_WAARDE.Grootte() + Paginabeheer.paginaformaat - 1) / Paginabeheer.paginaformaat;
+            for (int INDEX = eerstePagina; INDEX < laatstePagina; INDEX++) {
                 int ADRES = INDEX * Paginabeheer.paginaformaat;
                 try {
-                    쪽관리.바이트읽기(actueel_Proces.adresruimte(), ADRES);
-                    쪽관리.Privé_bereik_schrijven(actueel_Proces.adresruimte(), ADRES, Paginabeheer.paginaformaat);
+                    paginabeheer.leesByteWaarde(actueel_Proces.adresruimte(), ADRES);
+                    paginabeheer.Privé_bereik_schrijven(actueel_Proces.adresruimte(), ADRES, Paginabeheer.paginaformaat);
                 } catch (IllegalStateException fout) {
-                    쪽관리.MAP_page(actueel_Proces.adresruimte(), ADRES, true);
+                    paginabeheer.MAP_page(actueel_Proces.adresruimte(), ADRES, true);
                 }
             }
             for (int INDEX = 0; INDEX < sectie_WAARDE.Grootte(); INDEX++) {
                 byte WAARDE = sectie_WAARDE.soort_WAARDE() == 8 ? 0 : uitvoerbaar_bestand[sectie_WAARDE.Bestand_functie() + INDEX];
-                쪽관리.schrijven_byte_WAARDE(actueel_Proces.adresruimte(), sectie_WAARDE.ADRES() + INDEX, WAARDE);
+                paginabeheer.schrijven_byte_WAARDE(actueel_Proces.adresruimte(), sectie_WAARDE.ADRES() + INDEX, WAARDE);
             }
         }
         actueel_Proces.set_uitvoerbewerking_context(kopie_WAARDE.START_ADRES(), parameter_argument, omgeving);
-        actueel_Proces.파일서술자().실행시닫기();
+        actueel_Proces.bestandsdescriptor().sluitenBijProgrammastart();
         return 0;
     }
 

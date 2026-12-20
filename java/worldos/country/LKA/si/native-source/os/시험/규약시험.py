@@ -43,7 +43,7 @@ def ක්_රියාත්මක_කරන්න_විධානය():
                 යන්ත්_රය.විධානය('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 යන්ත්_රය.විධානය('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 결과[종류] = යන්ත්_රය.ලොගය_පේළිය.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX ගොනු/공유 පිහිටීම/삭제 수명/යොමුව ආරක්ෂා_කරන්න_අගය/UDP/표준 입력/기존 Java', flush=True)
+                print('PASS:', 종류, 'POSIX ගොනු/공유 පිහිටීම/삭제 수명/යොමුව ආරක්ෂා_කරන්න_අගය/UDP/표준 ආදානය/기존 Java', flush=True)
             finally:
                 යන්ත්_රය.වසන්න()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료

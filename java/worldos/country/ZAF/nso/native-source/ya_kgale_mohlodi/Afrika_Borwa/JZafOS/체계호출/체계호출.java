@@ -8,8 +8,8 @@ import Afrika_Borwa.JZafOS.tshepedišo_ya_difaele.실행파일적재기;
 import Afrika_Borwa.JZafOS.tshepedišo_ya_difaele.tshepedišo_ya_difaele;
 import Afrika_Borwa.JZafOS.tshepedišo_ya_difaele.faele_tshedimošo;
 import Afrika_Borwa.JZafOS.khenele.하드웨어;
-import Afrika_Borwa.JZafOS.입력.입력관리자;
-import Afrika_Borwa.JZafOS.입력.입력사건;
+import Afrika_Borwa.JZafOS.Tlaleletšo.입력관리자;
+import Afrika_Borwa.JZafOS.Tlaleletšo.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {

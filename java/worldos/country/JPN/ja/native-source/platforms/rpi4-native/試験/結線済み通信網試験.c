@@ -52,3 +52,5 @@ int main(void){
     物理操作=0;assert(物理転送(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(基板経過ミリ秒) board_millis __attribute__((alias("基板経過ミリ秒")));

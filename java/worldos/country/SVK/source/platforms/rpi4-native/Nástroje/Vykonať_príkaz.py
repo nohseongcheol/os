@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(Spracovanie_textu):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', Spracovanie_textu):
         raise argparse.ArgumentTypeError('rozlíšenie_VALUE formát_VALUE: 1920x1080')
-    너비, výška_VALUE = map(int, Spracovanie_textu.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= výška_VALUE <= 1080):
-        raise argparse.ArgumentTypeError('Podpora_VALUE klip: 너비 640~1920, výška_VALUE 480~1080')
-    return 너비, výška_VALUE
+    šírka, výška_VALUE = map(int, Spracovanie_textu.split('x'))
+    if not (640 <= šírka <= 1920 and 480 <= výška_VALUE <= 1080):
+        raise argparse.ArgumentTypeError('Podpora_VALUE klip: šírka 640~1920, výška_VALUE 480~1080')
+    return šírka, výška_VALUE
 
 
 def Príkaz(rozlíšenie_VALUE=(640, 480)):
@@ -61,9 +61,9 @@ def Príkaz(rozlíšenie_VALUE=(640, 480)):
     지원목록 = subprocess.check_output(tapeta_VALUE + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, výška_VALUE = 해상도읽기('{}x{}'.format(*rozlíšenie_VALUE))
+    šírka, výška_VALUE = 해상도읽기('{}x{}'.format(*rozlíšenie_VALUE))
     return tapeta_VALUE + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
+                   '-global', 'bcm2835-fb.xres=' + str(šírka),
                    '-global', 'bcm2835-fb.yres=' + str(výška_VALUE), '-kernel',
                    str(akcia_koreň / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
@@ -71,7 +71,7 @@ def Príkaz(rozlíšenie_VALUE=(640, 480)):
 def Spustiť_2():
     analyzátor = argparse.ArgumentParser(description='vlastné Java Pi4 jadro_VALUE. 직렬 셸은 Ctrl+A X, --desktop은 Ctrl+C로 Skončiť_program.')
     analyzátor.add_argument('--display', default='none', help='none 또는 gtk/sdl (hostiteľ Podpora_VALUE 필요)')
-    analyzátor.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 화면 Veľkosť. 예: 1920x1080; predvolená_hodnota 640x480')
+    analyzátor.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 obrazovka Veľkosť. 예: 1920x1080; predvolená_hodnota 640x480')
     analyzátor.add_argument('--vnc', help='예: 127.0.0.1:2 → VNC hardvér_port 5902. Kľúč_VALUE 입력은 UART 터미널에서 합니다.')
     analyzátor.add_argument('--desktop', action='store_true', help='VNC 키보드/한글 입력을 UART로 연결하고 GUI 터미널을 엽니다.')
     analyzátor.add_argument('--port', type=int, default=5902, help='--desktop의 localhost VNC hardvér_port')
@@ -84,7 +84,7 @@ def Spustiť_2():
     analyzátor.add_argument('--pip', action='store_true', help='PyPI zdroj_strom zväzok 중계 Spustiť_2 (--network 필요, MicroPython 호환 소스만)')
     analyzátor.add_argument('--pip-port', type=int, default=8027, help='zväzok 중계의 localhost TCP hardvér_port')
     analyzátor.add_argument('--pip-cache', type=Path, default=akcia_koreň/'build/pip-cache')
-    analyzátor.add_argument('--pip-offline', action='store_true', help='이미 받은 배포 파일만 제공')
+    analyzátor.add_argument('--pip-offline', action='store_true', help='이미 받은 Rozloženie 파일만 제공')
     argument_pole = analyzátor.parse_args()
     if argument_pole.remote:
         argument_pole.network=True

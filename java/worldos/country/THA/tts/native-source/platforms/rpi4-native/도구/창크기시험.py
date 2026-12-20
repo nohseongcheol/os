@@ -54,11 +54,11 @@ def 창크기시험(너비, 높이, 결과경로):
         원격.sendall(struct.pack('>BBHHHH', 3, 0, 0, 0, 너비, 높이))
         그림 = Image.new('RGB', (너비, 높이)); 면적 = 0
         while True:
-            종류 = 정확한값(원격, 1)[0]
-            if 종류 == 2: continue
-            if 종류 == 3:
+            จัง = 정확한값(원격, 1)[0]
+            if จัง == 2: continue
+            if จัง == 3:
                 길이 = struct.unpack('>I', 정확한값(원격, 7)[3:])[0]; 정확한값(원격, 길이); continue
-            assert 종류 == 0, 종류
+            assert จัง == 0, จัง
             개수 = struct.unpack('>H', 정확한값(원격, 3)[1:])[0]
             for _ in range(개수):
                 가로, 세로, 폭, 길이, 부호 = struct.unpack('>HHHHi', 정확한값(원격, 12))
@@ -80,7 +80,7 @@ def 창크기시험(너비, 높이, 결과경로):
             if 그림.getpixel(좌표) == 색: return 그림
             if time.monotonic() > 마감: raise AssertionError((좌표, 그림.getpixel(좌표), 색))
 
-    def 올리기(이름, 자료): 전송.storbinary('STOR '+이름, io.BytesIO(자료))
+    def 올리기(ซื่อ, 자료): 전송.storbinary('STOR '+ซื่อ, io.BytesIO(자료))
 
     try:
         기다리기(b'TERMINAL READY')

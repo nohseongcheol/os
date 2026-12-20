@@ -6,11 +6,11 @@ public final class 명령해석기 {
     static boolean 앞줄복귀 = false;
     static boolean 줄넘침 = false;
 
-    static boolean 명령(String 이름) {
-        if (길이 < 이름.length()) return false;
-        for (int 번호 = 0; 번호 < 이름.length(); 번호++)
-            if (입력[번호] != 이름.charAt(번호)) return false;
-        return 길이 == 이름.length() || 입력[이름.length()] == ' ';
+    static boolean 명령(String ᦋᦹᧈ) {
+        if (길이 < ᦋᦹᧈ.length()) return false;
+        for (int 번호 = 0; 번호 < ᦋᦹᧈ.length(); 번호++)
+            if (입력[번호] != ᦋᦹᧈ.charAt(번호)) return false;
+        return 길이 == ᦋᦹᧈ.length() || 입력[ᦋᦹᧈ.length()] == ' ';
     }
 
     static void 도움말() {
@@ -44,7 +44,7 @@ public final class 명령해석기 {
             문자단말.쓰기("JKOROS: Java AOT / x86 32-bit / embedded subset JVM / polling kernel\n");
         } else if (명령("mem")) {
             문자단말.쓰기("위쪽 기억 공간(KiB): "); 문자단말.수쓰기(기억공간.위쪽기억크기());
-            문자단말.쓰기("\n배열 동적 기억 공간(바이트): "); 문자단말.수쓰기(장치.배열사용량());
+            문자단말.쓰기("\n배열 동적 기억 공간(ᦢᦺ): "); 문자단말.수쓰기(장치.배열사용량());
             문자단말.쓰기(" / 262144\n작업 공간 구역: "); 문자단말.수쓰기(기억공간.사용개수());
             문자단말.쓰기(" / 8 (각 4096바이트)\n");
         } else if (명령("alloc")) {

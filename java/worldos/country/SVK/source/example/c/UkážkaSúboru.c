@@ -8,6 +8,6 @@ int main(void) {
     char 읽은글[128]={0};int dĺžka_VALUE=파일자료읽기(Súbor,읽은글,sizeof(읽은글)-1);
     Zavrieť_Súbor(Súbor);
     if(dĺžka_VALUE!=sizeof(údaje)-1)return 4;
-    for(int 수=0;수<dĺžka_VALUE;수++)if(údaje[수]!=읽은글[수])return 5;
+    for(int číslo=0;číslo<dĺžka_VALUE;číslo++)if(údaje[číslo]!=읽은글[číslo])return 5;
     return Výstup(읽은글);
 }

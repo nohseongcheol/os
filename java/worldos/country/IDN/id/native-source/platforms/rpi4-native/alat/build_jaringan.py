@@ -24,7 +24,7 @@ def Buat_jaringan(akar_jalur, 시언어번역기, Arsip_alat, konfigurasi_Backgr
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        Jalankan_perintah([Arsip_alat, 'rcs', 새라이브러리] + tujuan_File)
-        새라이브러리.replace(pustaka)
+        Pustaka_Baru=Path(임시경로)/'libnetwork.a'
+        Jalankan_perintah([Arsip_alat, 'rcs', Pustaka_Baru] + tujuan_File)
+        Pustaka_Baru.replace(pustaka)
     return pustaka

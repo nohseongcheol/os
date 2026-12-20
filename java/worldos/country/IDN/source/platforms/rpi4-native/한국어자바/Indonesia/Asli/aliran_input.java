@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package Indonesia.Asli;
 
-/** 입력(入力)과 Stream_VALUE: 순서대로 들어오는 바이트를 읽는 Saluran_entri. */
+/** Masukan(入力)과 Stream_VALUE: 순서대로 들어오는 바이트를 읽는 Saluran_entri. */
 public final class aliran_input {
     private final java.io.InputStream standar_Stream;
     aliran_input(java.io.InputStream standar_Stream) { this.standar_Stream = standar_Stream; }

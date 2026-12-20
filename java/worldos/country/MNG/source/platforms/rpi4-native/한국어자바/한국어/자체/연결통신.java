@@ -3,13 +3,13 @@ package 한국어.자체;
 import java.net.*;
 public final class 연결통신 {
     private 연결통신() {}
-    public static холболт Нээх(String хаяг, int 접속번호) throws 입출력예외 {
-        try { return холболт.Нээх(хаяг, 접속번호);
+    public static холболт Нээх(String хаяг, int Портын_дугаар) throws 입출력예외 {
+        try { return холболт.Нээх(хаяг, Портын_дугаар);
         } catch (java.io.IOException Алдаа) { throw 예외변환.оролт_гаралт(Алдаа); }
         catch (RuntimeException Алдаа) { throw 예외변환.Гүйцэтгэх_команд(Алдаа); }
     }
-    public static 수신창구 수신열기(int 접속번호) throws 입출력예외 {
-        try { return 수신창구.Нээх(접속번호);
+    public static 수신창구 수신열기(int Портын_дугаар) throws 입출력예외 {
+        try { return 수신창구.Нээх(Портын_дугаар);
         } catch (java.io.IOException Алдаа) { throw 예외변환.оролт_гаралт(Алдаа); }
         catch (RuntimeException Алдаа) { throw 예외변환.Гүйцэтгэх_команд(Алдаа); }
     }

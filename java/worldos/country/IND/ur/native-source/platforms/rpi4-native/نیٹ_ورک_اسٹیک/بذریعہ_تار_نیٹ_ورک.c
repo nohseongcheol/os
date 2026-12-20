@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[고리개수][بفر_سائز_دیں];
     unsigned char بھیجیں[고리개수][بفر_سائز_دیں];
     uint16_t 소비, 생산;
-    int 물리주소, تیار_کریں, 속도;
+    int 물리주소, تیار_کریں, رفتار;
     uint32_t 집계[5];
     uintptr_t تصدیق_کریں_اگلا_شے;
 } بذریعہ_تار_قدر __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *آلہ_قدر) {
         물리읽기(BRGPHY_MII_BMSR);
         int حالت_قدر = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned طریقہ_موڈ = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = طریقہ_موڈ == 7 ? 1000 : طریقہ_موڈ == 5 ? 100 : طریقہ_موڈ == 2 ? 10 : 0;
-        بذریعہ_تار_قدر.속도 = حالت_قدر >= 0 && (حالت_قدر & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (بذریعہ_تار_قدر.속도) {
+        int رفتار = طریقہ_موڈ == 7 ? 1000 : طریقہ_موڈ == 5 ? 100 : طریقہ_موڈ == 2 ? 10 : 0;
+        بذریعہ_تار_قدر.رفتار = حالت_قدر >= 0 && (حالت_قدر & BRGPHY_BMSR_LINK) ? رفتار : 0;
+        if (بذریعہ_تار_قدر.رفتار) {
             uint32_t ترتیبات = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             ترتیبات &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = ترتیبات | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             ترتیبات = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = ترتیبات | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = ترتیبات | (رفتار == 1000 ? GENET_UMAC_CMD_SPEED_1000 : رفتار == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(آلہ_قدر)) netif_set_link_up(آلہ_قدر);
         } else if (netif_is_link_up(آلہ_قدر)) netif_set_link_down(آلہ_قدر);
     }
@@ -253,8 +253,8 @@ void 유선망살피기(struct netif *آلہ_قدر) {
         ہم_وقت_ساز();
         uint32_t حالت_قدر = 유선저장기(GENET_RX_DESC_STATUS(پوزیشن_ٹھیک_کریں_اشاریہ));
         unsigned لمبا_ئی_قدر = (حالت_قدر & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((حالت_قدر & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || لمبا_ئی_قدر < 16 || لمبا_ئی_قدر > 1538) بذریعہ_تار_قدر.집계[4]++;
+        uint32_t حلقہ = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((حالت_قدر & (حلقہ | GENET_RX_DESC_STATUS_RX_ERROR)) != حلقہ || لمبا_ئی_قدر < 16 || لمبا_ئی_قدر > 1538) بذریعہ_تار_قدر.집계[4]++;
         else {
             صاف_کیش(بذریعہ_تار_قدر.받기[پوزیشن_ٹھیک_کریں_اشاریہ], لمبا_ئی_قدر, 1);
             struct pbuf *کوائف = pbuf_alloc(PBUF_RAW, لمبا_ئی_قدر - 2, PBUF_POOL);
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *آلہ_قدر) {
     }
 }
 uint32_t 유선망집계(unsigned اندراج_قدر) {
-    return اندراج_قدر < 5 ? بذریعہ_تار_قدر.집계[اندراج_قدر] : اندراج_قدر == 5 ? بذریعہ_تار_قدر.속도 : اندراج_قدر == 6 ? بذریعہ_تار_قدر.تیار_کریں : 0;
+    return اندراج_قدر < 5 ? بذریعہ_تار_قدر.집계[اندراج_قدر] : اندراج_قدر == 5 ? بذریعہ_تار_قدر.رفتار : اندراج_قدر == 6 ? بذریعہ_تار_قدر.تیار_کریں : 0;
 }

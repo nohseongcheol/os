@@ -1,18 +1,18 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** 화면 kes_baha·띠 합성·görkeziji 밑그림을 관리한다. hakyky_maglumat 화면 ýat_maglumat 접근은 보드가 담당한다. */
 public final class 화면합성 {
-    static int 너비, 높이, 합성중, 왼경계, 위경계, 오른경계, 아래경계;
+    static int 너비, beýiklik, 합성중, 왼경계, 위경계, 오른경계, 아래경계;
     static int 포인터가로, 포인터세로, görkeziji_şekil;
     static int 기록아래낱말, 기록위낱말;
     static int[] 완성그림 = new int[32 * 1920];
     static int[] görkeziji_Fon = new int[21 * 21];
     static int[] 잘린범위 = new int[4];
     public static void Taýýarla(int 폭, int dowamlylyk_baha) {
-        너비 = 폭; 높이 = dowamlylyk_baha; 합성중 = 0; görkeziji_şekil = 0;
+        너비 = 폭; beýiklik = dowamlylyk_baha; 합성중 = 0; görkeziji_şekil = 0;
         기록아래낱말 = 0; 기록위낱말 = 0;
     }
     public static int 너비얻기() { return 너비; }
-    public static int 높이얻기() { return 높이; }
+    public static int 높이얻기() { return beýiklik; }
     public static int 기록아래얻기() { return 기록아래낱말; }
     public static int 기록위얻기() { return 기록위낱말; }
     public static int klip_baha(int 순번) { return 잘린범위[순번]; }
@@ -22,16 +22,16 @@ public final class 화면합성 {
     }
     public static int klip(int 가로, int 세로, int 폭, int dowamlylyk_baha) {
         if (너비 == 0 || 폭 <= 0 || dowamlylyk_baha <= 0) return 0;
-        int 오른쪽 = 양의길이더하기(가로, 폭), 아래쪽 = 양의길이더하기(세로, dowamlylyk_baha);
-        int 왼쪽 = 합성중 != 0 ? 왼경계 : 0, 위쪽 = 합성중 != 0 ? 위경계 : 0;
-        int 최대가로 = 합성중 != 0 ? 오른경계 : 너비, 최대세로 = 합성중 != 0 ? 아래경계 : 높이;
-        if (가로 < 왼쪽) 가로 = 왼쪽;
+        int sag = 양의길이더하기(가로, 폭), 아래쪽 = 양의길이더하기(세로, dowamlylyk_baha);
+        int çep = 합성중 != 0 ? 왼경계 : 0, 위쪽 = 합성중 != 0 ? 위경계 : 0;
+        int 최대가로 = 합성중 != 0 ? 오른경계 : 너비, 최대세로 = 합성중 != 0 ? 아래경계 : beýiklik;
+        if (가로 < çep) 가로 = çep;
         if (세로 < 위쪽) 세로 = 위쪽;
-        if (오른쪽 > 최대가로) 오른쪽 = 최대가로;
+        if (sag > 최대가로) sag = 최대가로;
         if (아래쪽 > 최대세로) 아래쪽 = 최대세로;
-        if (오른쪽 <= 가로 || 아래쪽 <= 세로) return 0;
+        if (sag <= 가로 || 아래쪽 <= 세로) return 0;
         잘린범위[0] = 가로; 잘린범위[1] = 세로;
-        잘린범위[2] = 오른쪽 - 가로; 잘린범위[3] = 아래쪽 - 세로;
+        잘린범위[2] = sag - 가로; 잘린범위[3] = 아래쪽 - 세로;
         return 1;
     }
     public static int Bitir(int 가로, int 세로, int 폭, int dowamlylyk_baha) {
@@ -54,14 +54,14 @@ public final class 화면합성 {
             if (görkeziji_bit(가로 + ýer_girizmeklik, 세로 + setir, görkeziji_şekil)) return 1;
         return 0;
     }
-    static void ekran_pel(int 가로, int 세로, int 색) {
+    static void ekran_pel(int 가로, int 세로, int reňk) {
         int ýer_girizmeklik = 가로 - 포인터가로, setir = 세로 - 포인터세로;
         if (görkeziji_şekil != 0 && ýer_girizmeklik >= 0 && setir >= 0 && ýer_girizmeklik < 21 && setir < 21) {
-            görkeziji_Fon[setir * 21 + ýer_girizmeklik] = 색;
-            int utuk_baha = görkeziji_pel(ýer_girizmeklik, setir); if (utuk_baha != 0) 색 = utuk_baha == 2 ? 0xffffff : 0x101010;
+            görkeziji_Fon[setir * 21 + ýer_girizmeklik] = reňk;
+            int utuk_baha = görkeziji_pel(ýer_girizmeklik, setir); if (utuk_baha != 0) reňk = utuk_baha == 2 ? 0xffffff : 0x101010;
         }
-        if (보드.표시화소읽기(가로, 세로) != 색) {
-            보드.ýaz_ekran_pel(가로, 세로, 색);
+        if (보드.표시화소읽기(가로, 세로) != reňk) {
+            보드.ýaz_ekran_pel(가로, 세로, reňk);
             기록아래낱말++; if (기록아래낱말 == 0) 기록위낱말++;
         }
     }
@@ -71,20 +71,20 @@ public final class 화면합성 {
             ekran_pel(ýer_girizmeklik, setir, 완성그림[(setir - 위경계) * 1920 + ýer_girizmeklik]);
         합성중 = 0;
     }
-    public static int pel(int 가로, int 세로, int 색) {
-        if (가로 < 0 || 세로 < 0 || 가로 >= 너비 || 세로 >= 높이) return 0;
+    public static int pel(int 가로, int 세로, int reňk) {
+        if (가로 < 0 || 세로 < 0 || 가로 >= 너비 || 세로 >= beýiklik) return 0;
         if (합성중 != 0) {
             if (가로 >= 왼경계 && 가로 < 오른경계 && 세로 >= 위경계 && 세로 < 아래경계)
-                완성그림[(세로 - 위경계) * 1920 + 가로] = 색;
-        } else ekran_pel(가로, 세로, 색);
+                완성그림[(세로 - 위경계) * 1920 + 가로] = reňk;
+        } else ekran_pel(가로, 세로, reňk);
         return 0;
     }
-    public static void 사각그림(int 가로, int 세로, int 폭, int dowamlylyk_baha, int 색) {
+    public static void 사각그림(int 가로, int 세로, int 폭, int dowamlylyk_baha, int reňk) {
         if (klip(가로, 세로, 폭, dowamlylyk_baha) == 0) return;
         가로 = 잘린범위[0]; 세로 = 잘린범위[1]; 폭 = 잘린범위[2]; dowamlylyk_baha = 잘린범위[3];
         for (int setir = 세로; setir < 세로 + dowamlylyk_baha; setir++) for (int ýer_girizmeklik = 가로; ýer_girizmeklik < 가로 + 폭; ýer_girizmeklik++) {
-            if (합성중 != 0) 완성그림[(setir - 위경계) * 1920 + ýer_girizmeklik] = 색;
-            else ekran_pel(ýer_girizmeklik, setir, 색);
+            if (합성중 != 0) 완성그림[(setir - 위경계) * 1920 + ýer_girizmeklik] = reňk;
+            else ekran_pel(ýer_girizmeklik, setir, reňk);
         }
     }
     public static void görkeziji(int 가로, int 세로, int şekil_baha) {
@@ -93,12 +93,12 @@ public final class 화면합성 {
         if (görkeziji_şekil == şekil_baha && 포인터가로 == 새가로 && 포인터세로 == 새세로) return;
         if (görkeziji_şekil != 0) for (int setir = 0; setir < 21; setir++) for (int ýer_girizmeklik = 0; ýer_girizmeklik < 21; ýer_girizmeklik++) {
             int 가 = 포인터가로 + ýer_girizmeklik, 세 = 포인터세로 + setir;
-            if (가 >= 0 && 세 >= 0 && 가 < 너비 && 세 < 높이) 보드.ýaz_ekran_pel(가, 세, görkeziji_Fon[setir * 21 + ýer_girizmeklik]);
+            if (가 >= 0 && 세 >= 0 && 가 < 너비 && 세 < beýiklik) 보드.ýaz_ekran_pel(가, 세, görkeziji_Fon[setir * 21 + ýer_girizmeklik]);
         }
         görkeziji_şekil = şekil_baha; 포인터가로 = 새가로; 포인터세로 = 새세로;
         if (şekil_baha != 0) for (int setir = 0; setir < 21; setir++) for (int ýer_girizmeklik = 0; ýer_girizmeklik < 21; ýer_girizmeklik++) {
             int 가 = 포인터가로 + ýer_girizmeklik, 세 = 포인터세로 + setir;
-            if (가 >= 0 && 세 >= 0 && 가 < 너비 && 세 < 높이) {
+            if (가 >= 0 && 세 >= 0 && 가 < 너비 && 세 < beýiklik) {
                 görkeziji_Fon[setir * 21 + ýer_girizmeklik] = 보드.표시화소읽기(가, 세);
                 int utuk_baha = görkeziji_pel(ýer_girizmeklik, setir); if (utuk_baha != 0) 보드.ýaz_ekran_pel(가, 세, utuk_baha == 2 ? 0xffffff : 0x101010);
             }

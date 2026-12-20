@@ -54,8 +54,8 @@ def Жүргүзүү():
             файл_ташүү_туташуу = ftplib.FTP(); файл_ташүү_туташуу.encoding = 'utf-8'; файл_ташүү_туташуу.connect('127.0.0.1', 접속번호, timeout=20); файл_ташүү_туташуу.login()
             керектүү_жүктөө_ченеми_берилмелер = bytes(range(256)) * 32
             файл_ташүү_туташуу.storbinary('STOR binary.dat', io.BytesIO(керектүү_жүктөө_ченеми_берилмелер))
-            결과 = bytearray(); файл_ташүү_туташуу.retrbinary('RETR binary.dat', 결과.extend)
-            assert 결과 == керектүү_жүктөө_ченеми_берилмелер; assert файл_ташүү_туташуу.size('binary.dat') == len(керектүү_жүктөө_ченеми_берилмелер)
+            натыйжа = bytearray(); файл_ташүү_туташуу.retrbinary('RETR binary.dat', натыйжа.extend)
+            assert натыйжа == керектүү_жүктөө_ченеми_берилмелер; assert файл_ташүү_туташуу.size('binary.dat') == len(керектүү_жүктөө_ченеми_берилмелер)
             ырастоо_отчет['checks'].append('real TCP PASV binary STOR/RETR and SIZE, 8192 bytes including SLIP escapes')
             файл_ташүү_туташуу.storbinary('STOR 한글.txt', io.BytesIO('안녕하세요 😀\n'.encode()))
             assert '안녕하세요 😀' in сырты('cat 한글.txt')
@@ -65,17 +65,17 @@ def Жүргүзүү():
             try: файл_ташүү_туташуу.storbinary('STOR binary.dat', io.BytesIO(b'x' * 16385))
             except ftplib.error_perm as 보조항목: assert str(보조항목).startswith('552'), str(보조항목)
             else: raise AssertionError('oversized upload accepted')
-            결과 = bytearray(); файл_ташүү_туташуу.retrbinary('RETR binary.dat', 결과.extend); assert 결과 == керектүү_жүктөө_ченеми_берилмелер
+            натыйжа = bytearray(); файл_ташүү_туташуу.retrbinary('RETR binary.dat', натыйжа.extend); assert натыйжа == керектүү_жүктөө_ченеми_берилмелер
             ырастоо_отчет['checks'].append('oversized replacement rejected; previous file preserved')
             with файл_ташүү_туташуу.transfercmd('STOR pending.txt') as жүктөп_жөнөтүү_Файлдар:
                 # A control command must not change the active upload's destination.
                 assert файл_ташүү_туташуу.size('binary.dat') == len(керектүү_жүктөө_ченеми_берилмелер)
                 жүктөп_жөнөтүү_Файлдар.sendall(b'UPLOAD TARGET PRESERVED')
             assert файл_ташүү_туташуу.voidresp().startswith('226')
-            결과 = bytearray(); файл_ташүү_туташуу.retrbinary('RETR pending.txt', 결과.extend)
-            assert 결과 == b'UPLOAD TARGET PRESERVED'
-            결과 = bytearray(); файл_ташүү_туташуу.retrbinary('RETR binary.dat', 결과.extend)
-            assert 결과 == керектүү_жүктөө_ченеми_берилмелер
+            натыйжа = bytearray(); файл_ташүү_туташуу.retrbinary('RETR pending.txt', натыйжа.extend)
+            assert натыйжа == b'UPLOAD TARGET PRESERVED'
+            натыйжа = bytearray(); файл_ташүү_туташуу.retrbinary('RETR binary.dat', натыйжа.extend)
+            assert натыйжа == керектүү_жүктөө_ченеми_берилмелер
             файл_ташүү_туташуу.delete('pending.txt')
             ырастоо_отчет['checks'].append('interleaved SIZE cannot change the active STOR destination')
             файл_ташүү_туташуу.storbinary('STOR 인사.jar', io.BytesIO(Архив.getvalue()))
@@ -103,8 +103,8 @@ def Жүргүзүү():
             Текст=сырты('run --linux 리눅스인사 한글인수');assert 예상결과+'exit 0' in Текст,Текст
             assert 'LINUX ELF FILE IO' in сырты('cat linux.txt')
             файл_ташүү_туташуу.delete('리눅스인사');файл_ташүү_туташуу.delete('linux.txt')
-            файл_ташүү_туташуу.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in сырты('./거짓.elf');файл_ташүү_туташуу.delete('거짓.elf')
+            файл_ташүү_туташуу.storbinary('STOR Калп.elf',io.BytesIO(b'plain text'))
+            assert '실행할 수 없습니다:' in сырты('./Калп.elf');файл_ташүү_туташуу.delete('Калп.elf')
             ырастоо_отчет['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as 되돌림서버항목:
                 통신원문 = 결과자료/'바깥통신.java'

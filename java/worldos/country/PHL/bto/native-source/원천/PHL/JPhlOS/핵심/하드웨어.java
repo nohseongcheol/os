@@ -7,7 +7,7 @@ public interface 하드웨어 {
 
     int 포트바이트읽기(int 포트번호);
 
-    void 포트바이트쓰기(int 포트번호, int 값);
+    void 포트바이트쓰기(int 포트번호, int Halaga);
 
     void 중앙처리장치멈춤();
 }

@@ -21,11 +21,11 @@ int main(int 인수개수, char **argument_ange) {
     verifiera(BIND_ADRESS(deltagare_värde, (struct sockaddr *)&lokal_scope, sizeof lokal_scope) == 0);
     verifiera(läsa_socket_ADRESS(deltagare_värde, (struct sockaddr *)&lokal_scope, &längd_värde) == 0 && ntohs(lokal_scope.sin_port) >= 49152);
     verifiera(BIND_ADRESS(deltagare_värde, (struct sockaddr *)&lokal_scope, sizeof lokal_scope) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    verifiera(bind(둘째, (struct sockaddr *)&lokal_scope, sizeof lokal_scope) == -1 && errno == EADDRINUSE);
-    verifiera(close(둘째) == 0);
-    둘째 = dup(deltagare_värde);
-    verifiera(close(deltagare_värde) == 0); deltagare_värde = 둘째;
+    int andra = socket(AF_INET, SOCK_DGRAM, 0);
+    verifiera(bind(andra, (struct sockaddr *)&lokal_scope, sizeof lokal_scope) == -1 && errno == EADDRINUSE);
+    verifiera(close(andra) == 0);
+    andra = dup(deltagare_värde);
+    verifiera(close(deltagare_värde) == 0); deltagare_värde = andra;
     peer_värde.sin_family = AF_INET; peer_värde.sin_port = 망차례짧은수(portnummer);
     verifiera(parsa_Nätverks_ID(AF_INET, "10.0.2.2", &peer_värde.sin_addr) == 1);
     struct timeval vänta_värde = {0, 200000};

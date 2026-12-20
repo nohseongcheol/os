@@ -34,7 +34,7 @@ def Jalan():
             기다리기(b'jkoros-native> ',0)
             cangkerang('terminal');pemegang_acara(.3)
             cangkerang('mkdir first; cd first; export NAME=one')
-            e_mel_9aee63bd('vi 첫째.py\n'.encode(),b'NORMAL')
+            e_mel_9aee63bd('vi pertama.py\n'.encode(),b'NORMAL')
             e_mel_9aee63bd('i값 = 21\nprint(VALUE * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             tamat_Ofset=time.monotonic()+3
@@ -42,22 +42,22 @@ def Jalan():
             e_mel_9aee63bd(pintasan_VALUE(1),b'TERMINAL FOCUS 2');pemegang_acara(.2)
             assert b'/\r\n' in cangkerang('pwd')
             cangkerang('export NAME=two')
-            e_mel_9aee63bd('vi 둘째.txt\n'.encode(),b'NORMAL')
+            e_mel_9aee63bd('vi kedua.txt\n'.encode(),b'NORMAL')
             e_mel_9aee63bd('i두 번째 Tetingkap\n'.encode(),b'INSERT')
             e_mel_9aee63bd(klik_butang(180,12),b'TERMINAL FOCUS 1');pemegang_acara(.2)
             perintah_mod();e_mel_9aee63bd(b':wq\r')
             assert b'one:/first' in cangkerang('echo "$NAME:$PWD"')
-            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in cangkerang('cat 첫째.py')
-            ukuran=cangkerang('python 첫째.py');assert b'42\r\n' in ukuran,ukuran
+            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in cangkerang('cat pertama.py')
+            ukuran=cangkerang('python pertama.py');assert b'42\r\n' in ukuran,ukuran
             # Close the first shell with its actual title-bar X; second editor resumes.
             e_mel_9aee63bd(klik_butang(560,63),b'TERMINAL FOCUS 2');pemegang_acara(.2)
             perintah_mod();e_mel_9aee63bd(b':wq\r')
             assert b'two:/' in cangkerang('echo "$NAME:$PWD"')
-            assert '두 번째 Tetingkap'.encode() in cangkerang('cat 둘째.txt')
+            assert '두 번째 Tetingkap'.encode() in cangkerang('cat kedua.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            e_mel_9aee63bd('vi 둘째.txt\n'.encode(),b'NORMAL');e_mel_9aee63bd(b'xu',b'NORMAL')
+            e_mel_9aee63bd('vi kedua.txt\n'.encode(),b'NORMAL');e_mel_9aee63bd(b'xu',b'NORMAL')
             e_mel_9aee63bd(b'iX',b'INSERT');perintah_mod();e_mel_9aee63bd(b':q\r',b'Unsaved')
-            e_mel_9aee63bd(b':q!\r');assert '두 번째 Tetingkap'.encode() in cangkerang('cat 둘째.txt')
+            e_mel_9aee63bd(b':q!\r');assert '두 번째 Tetingkap'.encode() in cangkerang('cat kedua.txt')
             e_mel_9aee63bd(pintasan_VALUE(1),b'TERMINAL FOCUS 1');pemegang_acara(.2)
             e_mel_9aee63bd(pintasan_VALUE(1),b'TERMINAL FOCUS 3');pemegang_acara(.2)
             e_mel_9aee63bd(pintasan_VALUE(1),b'TERMINAL FOCUS 4');pemegang_acara(.2)

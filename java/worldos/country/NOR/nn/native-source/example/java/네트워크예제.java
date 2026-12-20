@@ -16,9 +16,9 @@ public class 네트워크예제 {
             Kopla_til.TIMEOUT(700);
             byte[] melding = 문자.부호화("JAVA TCP nn\n");
             Kopla_til.Utdata().Skriv(melding);
-            입력흐름 입력 = Kopla_til.입력();
+            입력흐름 Inndata = Kopla_til.Inndata();
             for (int 수 = 0; 수 < 문자.byte_COUNT(melding); 수++) {
-                검사.참인지(입력.Les() == (melding[수] & 255), "TCP svare 불일치");
+                검사.참인지(Inndata.Les() == (melding[수] & 255), "TCP svare 불일치");
             }
         } finally { Kopla_til.Lukk(); }
         전문통로 endepunkt = 전문통로.Opna(0);

@@ -10,7 +10,7 @@ import java.util.Map;
 public final class setsamaisadifaele {
     static final class 열린파일 {
         final byte[] tshedimosetso;
-        int 위치;
+        int felo;
         int 참조수 = 1;
 
         열린파일(byte[] tshedimosetso) {
@@ -48,7 +48,7 @@ public final class setsamaisadifaele {
         if (leina == null) {
             throw new NullPointerException("faele 이름이 없습니다.");
         }
-        String 결과 = leina.startsWith("/") ? leina.substring(1) : leina;
-        return 결과.toUpperCase(Locale.ROOT);
+        String botso = leina.startsWith("/") ? leina.substring(1) : leina;
+        return botso.toUpperCase(Locale.ROOT);
     }
 }

@@ -11,7 +11,7 @@ def 묶기():
     해석.add_argument('files', nargs='+', help='मुं=ELF경로')
     인자 = 해석.parse_args()
     if len(인자.files) > 32:
-        해석.error('프로그램 최대 32개')
+        해석.error('프로그램 बांसिन_बिबां 32개')
     항목들 = []
     이름들 = set()
     for 항목 in 인자.files:
@@ -23,13 +23,13 @@ def 묶기():
         if len(자료) > 2 * 1024 * 1024:
             해석.error('실행 파일이 너무 큼')
         항목들.append((मुं.encode(), 자료))
-    결과 = bytearray(8 + 24 * len(항목들))
-    struct.pack_into('<II', 결과, 0, 0x50414b4a, len(항목들))
+    फिथाय = bytearray(8 + 24 * len(항목들))
+    struct.pack_into('<II', फिथाय, 0, 0x50414b4a, len(항목들))
     for 번호, (मुं, 자료) in enumerate(항목들):
-        결과.extend(bytes((-len(결과)) % 16))
-        struct.pack_into('<16sII', 결과, 8 + 번호 * 24, मुं, len(결과), len(자료))
-        결과.extend(자료)
-    Path(인자.o).write_bytes(결과)
+        फिथाय.extend(bytes((-len(फिथाय)) % 16))
+        struct.pack_into('<16sII', फिथाय, 8 + 번호 * 24, मुं, len(फिथाय), len(자료))
+        फिथाय.extend(자료)
+    Path(인자.o).write_bytes(फिथाय)
 
 if __name__ == '__main__':
     묶기()

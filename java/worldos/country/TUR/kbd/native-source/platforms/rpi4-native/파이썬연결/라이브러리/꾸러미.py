@@ -25,7 +25,7 @@ def 기록쓰기(경로, 자료):
 
 def 경로검사(경로):
     if not isinstance(경로, str) or not 경로.endswith(".py"):
-        raise ValueError("Python 소스만 설치할 수 있습니다.")
+        raise ValueError("Python 소스만 설치할 номыр 있습니다.")
     if any(부분 in ("", ".", "..") or 부분.startswith(".") for 부분 in 경로.split("/")):
         raise ValueError("허용하지 않는 꾸러미 경로")
     if "\\" in 경로 or any(ord(글자) < 32 or ord(글자) == 127 for 글자 in 경로):
@@ -42,11 +42,11 @@ class 수신흐름:
         자신.남은자료 = b""
         자신.시작 = 운영체제.ticks_ms()
 
-    def 정확히읽기(자신, 길이):
+    def 정확히읽기(자신, Кӏыхьагъ):
         자료 = bytearray()
-        while len(자료) < 길이:
+        while len(자료) < Кӏыхьагъ:
             if 운영체제.ticks_ms() - 자신.시작 > 90000:
-                raise ValueError("꾸러미 중계 응답 시간 초과")
+                raise ValueError("꾸러미 중계 응답 зэман 초과")
             if not 자신.남은자료:
                 try:
                     자신.남은자료 = 운영체제.tcp_read(자신.종단, 512)
@@ -57,7 +57,7 @@ class 수신흐름:
                     continue
                 if not 자신.남은자료:
                     raise ValueError("꾸러미 전송이 중간에 끝났습니다.")
-            개수 = min(길이 - len(자료), len(자신.남은자료))
+            개수 = min(Кӏыхьагъ - len(자료), len(자신.남은자료))
             자료.extend(자신.남은자료[:개수])
             자신.남은자료 = 자신.남은자료[개수:]
             운영체제.sleep_ms(0)
@@ -66,7 +66,7 @@ class 수신흐름:
 
 def 내려받기(요청, 접속번호):
     if len(요청) > 96 or any(글자 not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-=" for 글자 in 요청):
-        raise ValueError("사용법: pip install 이름 또는 이름==버전")
+        raise ValueError("사용법: pip install цӏэ 또는 цӏэ==버전")
     종단 = 운영체제.tcp_open()
     try:
         시작 = 운영체제.ticks_ms()
@@ -90,15 +90,15 @@ def 내려받기(요청, 접속번호):
                     raise
                 운영체제.sleep_ms(10)
                 if 운영체제.ticks_ms() - 시작 > 10000:
-                    raise ValueError("꾸러미 요청 전송 시간 초과")
+                    raise ValueError("꾸러미 요청 전송 зэман 초과")
         흐름 = 수신흐름(종단)
         머리 = 흐름.정확히읽기(8)
         if 머리[:4] != b"JKP1":
             raise ValueError("꾸러미 전송 규약 불일치")
-        길이 = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
-        if 길이 > 8192:
+        Кӏыхьагъ = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
+        if Кӏыхьагъ > 8192:
             raise ValueError("꾸러미 명세가 너무 큽니다.")
-        명세 = json.loads(흐름.정확히읽기(길이).decode())
+        명세 = json.loads(흐름.정확히읽기(Кӏыхьагъ).decode())
         if "error" in 명세:
             raise ValueError(명세["error"])
         if not 1 <= len(명세["files"]) <= 16:
@@ -109,7 +109,7 @@ def 내려받기(요청, 접속번호):
         for 항목 in 명세["files"]:
             경로 = 경로검사(항목["path"])
             if 경로 in 파일들 or not 0 <= 항목["size"] <= 16384:
-                raise ValueError("중복 경로 또는 파일 크기 초과")
+                raise ValueError("중복 경로 또는 파일 Инагъ 초과")
             자료 = 흐름.정확히읽기(항목["size"])
             if 지문(자료) != 항목["sha256"]:
                 raise ValueError("꾸러미 파일 SHA-256 불일치")
@@ -126,30 +126,30 @@ def 설치(요청, 접속번호):
     print("꾸러미 내려받기:", 요청)
     명세, 파일들 = 내려받기(요청, 접속번호)
     목록 = 목록읽기()
-    이름 = 명세["name"]
-    if 이름 in 목록:
-        if 목록[이름]["version"] == 명세["version"]:
-            for 경로, 지문값 in 목록[이름]["files"].items():
+    цӏэ = 명세["name"]
+    if цӏэ in 목록:
+        if 목록[цӏэ]["version"] == 명세["version"]:
+            for 경로, 지문값 in 목록[цӏэ]["files"].items():
                 if 운영체제.path_kind(경로) != 1 or 지문(운영체제.read(경로)) != 지문값:
                     raise ValueError("설치된 꾸러미 파일이 달라졌습니다: " + 경로)
-            print("이미 설치됨:", 이름, 명세["version"])
+            print("이미 설치됨:", цӏэ, 명세["version"])
             return
         raise ValueError("다른 버전이 있습니다. pip uninstall로 제거한 뒤 설치하십시오.")
     for 경로 in 파일들:
         if 운영체제.path_kind(경로):
             raise ValueError("기존 파일을 덮어쓰지 않습니다: " + 경로)
-    목록[이름] = {"version": 명세["version"], "files": {경로: 지문(자료) for 경로, 자료 in 파일들.items()}}
+    목록[цӏэ] = {"version": 명세["version"], "files": {경로: 지문(자료) for 경로, 자료 in 파일들.items()}}
     새목록 = json.dumps(목록).encode()
     if len(새목록) > 16384:
-        raise ValueError("꾸러미 목록 크기 초과")
+        raise ValueError("꾸러미 목록 Инагъ 초과")
     이전목록 = 운영체제.read(목록경로) if 운영체제.path_kind(목록경로) else None
     만든파일 = []
     만든폴더 = []
     try:
         for 경로, 자료 in 파일들.items():
             부분들 = 경로.split("/")
-            for 수 in range(2, len(부분들)):
-                폴더 = "/".join(부분들[:수])
+            for номыр in range(2, len(부분들)):
+                폴더 = "/".join(부분들[:номыр])
                 종류 = 운영체제.path_kind(폴더)
                 if 종류 == 0:
                     운영체제.mkdir(폴더)
@@ -170,21 +170,21 @@ def 설치(요청, 접속번호):
         elif 운영체제.path_kind(목록경로):
             운영체제.remove(목록경로)
         raise
-    print("설치 완료:", 이름, 명세["version"], "→ /lib (RAM)")
+    print("설치 완료:", цӏэ, 명세["version"], "→ /lib (RAM)")
 
 
-def 제거(이름):
+def 제거(цӏэ):
     목록 = 목록읽기()
-    if 이름 not in 목록:
-        raise ValueError("설치되지 않은 꾸러미입니다: " + 이름)
-    for 경로, 지문값 in 목록[이름]["files"].items():
+    if цӏэ not in 목록:
+        raise ValueError("설치되지 않은 꾸러미입니다: " + цӏэ)
+    for 경로, 지문값 in 목록[цӏэ]["files"].items():
         if 운영체제.path_kind(경로) != 1 or 지문(운영체제.read(경로)) != 지문값:
             raise ValueError("사용자가 바꾼 파일을 보존합니다: " + 경로)
-    for 경로 in 목록[이름]["files"]:
+    for 경로 in 목록[цӏэ]["files"]:
         운영체제.remove(경로)
-    del 목록[이름]
+    del 목록[цӏэ]
     기록쓰기(목록경로, json.dumps(목록).encode())
-    print("제거 완료:", 이름)
+    print("제거 완료:", цӏэ)
 
 
 def 시작(인수):
@@ -193,15 +193,15 @@ def 시작(인수):
         접속번호 = int(인수[-1])
         인수 = 인수[:-2]
     if 인수 == ["list"]:
-        for 이름, 정보 in 목록읽기().items():
-            print(이름, 정보["version"])
+        for цӏэ, 정보 in 목록읽기().items():
+            print(цӏэ, 정보["version"])
     elif len(인수) == 2 and 인수[0] == "install":
         설치(인수[1], 접속번호)
     elif len(인수) == 2 and 인수[0] == "uninstall":
         제거(인수[1])
     elif not 인수 or 인수 in (["--help"], ["--version"]):
         print("jkoros pip 1 / MicroPython 소스 설치기 (PyPA pip 전체가 아님)")
-        print("pip install 이름[==버전] [--port 8027] | pip list | pip uninstall 이름")
+        print("pip install цӏэ[==버전] [--port 8027] | pip list | pip uninstall цӏэ")
         print("호스트: 도구/실행.py --network --pip; /lib는 재부팅 때 사라지는 RAM입니다.")
     else:
         raise ValueError("pip --help로 사용법을 확인하십시오.")

@@ -4,6 +4,6 @@ package polski.własny;
 /** 한국어로 deklaracja·던지기·잡기를 할 identyfikator 있는 wykonanie_wyjątek. */
 public class wykonanie_wyjątek extends java.lang.RuntimeException {
     public wykonanie_wyjątek() { super(); }
-    public wykonanie_wyjątek(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public wykonanie_wyjątek(String Opis) { super(Opis); }
+    public String Opis() { return getMessage(); }
 }

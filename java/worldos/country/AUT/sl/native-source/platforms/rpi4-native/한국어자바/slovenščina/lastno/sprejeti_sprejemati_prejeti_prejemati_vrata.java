@@ -20,8 +20,8 @@ public final class sprejeti_sprejemati_prejeti_prejemati_vrata {
         catch (RuntimeException NAPAKA) { throw CONVERT_izjema.Izvedi_ukaz(NAPAKA); }
     }
     public int številka_vrat() { return 표준창구.getLocalPort(); }
-    public void TIMEOUT(int 밀리초) throws V_I_izjema {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void TIMEOUT(int milisekunda) throws V_I_izjema {
+        try { 표준창구.setSoTimeout(milisekunda);
         } catch (java.io.IOException NAPAKA) { throw CONVERT_izjema.V_I(NAPAKA); }
         catch (RuntimeException NAPAKA) { throw CONVERT_izjema.Izvedi_ukaz(NAPAKA); }
     }

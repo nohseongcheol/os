@@ -4,7 +4,7 @@ import javax.swing.*;
 import java.nio.file.*;
 
 public class SUMBER {
-    public static void main(String[] arguments) throws Exception {
+    public static void main(String[] argumenPerintah) throws Exception {
         Path Fail = Path.of("Teks.txt");
         Files.writeString(Fail, "Hello from WorldOS!\n");
         System.out.print(Files.readString(Fail));

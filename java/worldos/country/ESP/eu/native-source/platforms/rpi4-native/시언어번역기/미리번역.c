@@ -34,7 +34,7 @@ static int 서술자(unsigned identifikatzaile_balio,int*EMAITZA){
 }
 static void atributuak(void){unsigned elementu_ZENBATU=절반값();for(unsigned 순번=0;순번<elementu_ZENBATU&&!informatika_baliogabe;순번++){절반값();unsigned Tamaina=가득참();HARTU_balio(Tamaina);}}
 static int 해석하기(void){
-    if(가득참()!=0xcafebabe)return -1;unsigned adingabe_bertsio=절반값(),판번호=절반값();if(adingabe_bertsio||판번호<45||판번호>52)return -1;
+    if(가득참()!=0xcafebabe)return -1;unsigned adingabe_bertsio=절반값(),Bertsioa=절반값();if(adingabe_bertsio||Bertsioa<45||Bertsioa>52)return -1;
     konstante_multzo=절반값();if(konstante_multzo<1||konstante_multzo>512)return -1;
     for(unsigned 순번=1;순번<konstante_multzo&&!informatika_baliogabe;순번++){
         Etiketak_Zerrenda[순번]=byte_datuak();switch(Etiketak_Zerrenda[순번]){
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Izena){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",sarrera_p);
     return informatika_baliogabe?0:Testua;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

@@ -19,9 +19,9 @@ class 실행오류(RuntimeError):
 
 
 def અમલ_કરો_શેલ_આદેશ(દલીલો):
-    환경 = dict(os.environ, LC_ALL='C')
+    પર્યાવરણ = dict(os.environ, LC_ALL='C')
     પરિમાણ = subprocess.run([str(મૂલ્ય) for મૂલ્ય in દલીલો], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+                         env=પર્યાવરણ, timeout=180)
     સામગ્રી_મૂલ્ય = પરિમાણ.stdout.decode('utf-8', 'replace')
     if પરિમાણ.returncode:
         raise 실행오류('આદેશ નિષ્ફળતા_મૂલ્ય: ' + ' '.join(str(મૂલ્ય) for મૂલ્ય in દલીલો) + '\n' + સામગ્રી_મૂલ્ય[-10000:])
@@ -68,7 +68,7 @@ class એપ્લિકેશન_લૉન્ચર:
         self.નામ, self.પદ્ધતિ_મોડ, self.આદેશ = નામ, પદ્ધતિ_મોડ, આદેશ
         self.보관 = self.રૂટ_મૂલ્ય / '.vbox'
         if not re.fullmatch(r'[\w .()-]{1,80}', નામ) or નામ in ('.', '..'):
-            raise 실행오류('VM 이름은 문자·અંક_મૂલ્ય·공백·밑줄·괄호·마침표·하이픈만 사용할 수 있습니다.')
+            raise 실행오류('VM 이름은 문자·અંક_મૂલ્ય·공백·밑줄·괄호·마침표·하이픈만 사용할 નંબર 있습니다.')
         if પદ્ધતિ_મોડ not in ('gui', 'headless'): raise 실행오류('VBOX_TYPE은 gui 또는 headless여야 합니다.')
 
     def પથ(self, પીઅર_મૂલ્ય):
@@ -220,7 +220,7 @@ def ચલાવો_2():
         return
     if shutil.which('VBoxManage') is None: raise 실행오류('VBoxManage가 없습니다. VirtualBox 설치를 확인하세요.')
     if sys.platform.startswith('linux') and not Path('/dev/vboxdrv').exists():
-        raise 실행오류('/dev/vboxdrv에 접근할 수 없습니다. હોસ્ટ 드라이버 또는 샌드박스 권한을 확인하세요. 자동 재설치/અનુમતિ_મૂલ્ય 변경은 하지 않습니다.')
+        raise 실행오류('/dev/vboxdrv에 접근할 નંબર 없습니다. હોસ્ટ 드라이버 또는 샌드박스 권한을 확인하세요. 자동 재설치/અનુમતિ_મૂલ્ય 변경은 하지 않습니다.')
     os.umask(0o077)
     અમલ_કરો_આદેશ.પથ('lock').parent.mkdir(parents=True, exist_ok=True)
     with અમલ_કરો_આદેશ.પથ('lock').open('a') as 잠금:

@@ -22,12 +22,12 @@ def ଚଳାନ୍ତୁ():
     해석기.add_argument('--kernel', type=Path, default=ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍ / 'build/kernel8.img')
     해석기.add_argument('--access', type=Path, default=ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍ / 'build/remote/access.json')
     해석기.add_argument('--output', type=Path, default=ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍ / 'build/verification/native-remote')
-    인수 = 해석기.parse_args()
-    ନିର୍ଗମ = 인수.output
+    ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ = 해석기.parse_args()
+    ନିର୍ଗମ = ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.output
     ନିର୍ଗମ.mkdir(parents=True, exist_ok=True)
-    ବିନ୍ଯାସ = json.loads(인수.access.read_text())
+    ବିନ୍ଯାସ = json.loads(ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.access.read_text())
     ରିପୋର୍ଟ_ମୂଲ୍ୟ = {'passed': False, 'physical_board_tested': False, 'linux_loaded': False,
-          'kernel_sha256': hashlib.sha256(인수.kernel.read_bytes()).hexdigest(), 'checks': []}
+          'kernel_sha256': hashlib.sha256(ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.kernel.read_bytes()).hexdigest(), 'checks': []}
     def ଖାଲି_ପୋର୍ଟ():
         with socket.socket() as ସଂଯୋଗ_କରନ୍ତୁ:
             ସଂଯୋଗ_କରନ୍ତୁ.bind(('127.0.0.5', 0))
@@ -39,7 +39,7 @@ def ଚଳାନ୍ତୁ():
         with tempfile.TemporaryDirectory(prefix='jkoros-remote-') as 임시, ନେଟ୍_ୱାର୍କ୍_ବ୍ରିଜ୍(ଫାଇଲ୍_ପୋର୍ଟ,
                 ['tcp:{}:22'.format(ଖୋଳ_ପୋର୍ଟ), 'tcp:{}:5900'.format(화면포트)], ଆୟୋଜକ_ଠିକଣା='127.0.0.5') as ବ୍ରିଜ୍_ମୂଲ୍ୟ:
             실행인수 = ନିର୍ଦ୍ଦେଶ()
-            실행인수[실행인수.index('-kernel') + 1] = str(인수.kernel.resolve())
+            실행인수[실행인수.index('-kernel') + 1] = str(ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.kernel.resolve())
             ପ୍ରୋସେସ୍_ମୂଲ୍ୟ = subprocess.Popen(실행인수 + ['-display','none','-monitor','none','-serial','stdio'] + ବ୍ରିଜ୍_ମୂଲ୍ୟ.전달인수(),
                     stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             def 수집():
@@ -59,14 +59,14 @@ def ଚଳାନ୍ତୁ():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            ପରିବେଶ = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def ସୁରକ୍ଷିତ_ଖୋଳ(ପାସ୍_ୱାର୍ଡ୍_ମୂଲ୍ୟ, ପରାମର୍ଶ_ମୂଲ୍ୟ, 추가=()):
-                환경['JKOROS_TEST_PASSWORD']=ପାସ୍_ୱାର୍ଡ୍_ମୂଲ୍ୟ
-                인수=['ssh','-v']+list(추가)+['-p',str(ଖୋଳ_ପୋର୍ଟ),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
+                ପରିବେଶ['JKOROS_TEST_PASSWORD']=ପାସ୍_ୱାର୍ଡ୍_ମୂଲ୍ୟ
+                ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ=['ssh','-v']+list(추가)+['-p',str(ଖୋଳ_ପୋର୍ଟ),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',ପରାମର୍ଶ_ମୂଲ୍ୟ]
-                ମାପ=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                ମାପ=subprocess.run(ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                                    env=ପରିବେଶ,start_new_session=True,timeout=50)
                 return ମାପ
             ମାପ=ସୁରକ୍ଷିତ_ଖୋଳ('!' + ବିନ୍ଯାସ['ssh_password'], 'echo SHOULD_NOT_RUN')
             (ନିର୍ଗମ/'ssh-rejected.log').write_bytes(ମାପ.stderr)
@@ -98,7 +98,7 @@ def ଚଳାନ୍ତୁ():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(ଖୋଳ_ପୋର୍ଟ),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            ଆଦାନ_ପ୍ରଦାନ_ଯୋଗ୍ୟ_ଅଧିବେଶନ=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            ଆଦାନ_ପ୍ରଦାନ_ଯୋଗ୍ୟ_ଅଧିବେଶନ=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=ପରିବେଶ,start_new_session=True,bufsize=0)
             대화기록=bytearray();ଚୟନ_ମୂଲ୍ୟ=selectors.DefaultSelector();ଚୟନ_ମୂଲ୍ୟ.register(ଆଦାନ_ପ୍ରଦାନ_ଯୋଗ୍ୟ_ଅଧିବେଶନ.stdout,selectors.EVENT_READ)
             def 대화읽기(ପ୍ରଦର୍ଶନ_କରିବା_ମୂଲ୍ୟ):
                 마감=time.monotonic()+30
@@ -139,22 +139,22 @@ def ଚଳାନ୍ତୁ():
             ରିପୋର୍ଟ_ମୂଲ୍ୟ['checks'].append('VNC incorrect password rejected')
             ସଂଯୋଗ_କରନ୍ତୁ,ସ୍ଥିତି_ମୂଲ୍ୟ_e10195a1=화면인증(ବିନ୍ଯାସ['vnc_password']);assert ସ୍ଥିତି_ମୂଲ୍ୟ_e10195a1==0
             with ସଂଯୋଗ_କରନ୍ତୁ:
-                ସଂଯୋଗ_କରନ୍ତୁ.sendall(b'\x01');초기=정확히(ସଂଯୋଗ_କରନ୍ତୁ,24);너비,높이=struct.unpack('!HH',초기[:4]);ନାମ=정확히(ସଂଯୋଗ_କରନ୍ତୁ,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==ନାମ
-                def 화면(증분=0):
-                    ସଂଯୋଗ_କରନ୍ତୁ.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(ସଂଯୋଗ_କରନ୍ତୁ,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    ଅଙ୍କନ_ମୂଲ୍ୟ=bytearray(너비*높이*4)
+                ସଂଯୋଗ_କରନ୍ତୁ.sendall(b'\x01');초기=정확히(ସଂଯୋଗ_କରନ୍ତୁ,24);ପ୍ରସ୍ଥ,ଉଚ୍ଚତା=struct.unpack('!HH',초기[:4]);ନାମ=정확히(ସଂଯୋଗ_କରନ୍ତୁ,struct.unpack('!I',초기[20:24])[0])
+                assert (ପ୍ରସ୍ଥ,ଉଚ୍ଚତା)==(640,480) and b'jkoros native'==ନାମ
+                def ପରଦା(증분=0):
+                    ସଂଯୋଗ_କରନ୍ତୁ.sendall(struct.pack('!BBHHHH',3,증분,0,0,ପ୍ରସ୍ଥ,ଉଚ୍ଚତା));머리=정확히(ସଂଯୋଗ_କରନ୍ତୁ,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    ଅଙ୍କନ_ମୂଲ୍ୟ=bytearray(ପ୍ରସ୍ଥ*ଉଚ୍ଚତା*4)
                     for _ in range(수):
-                        x_ସଂଯୋଜନ,세로좌표,영역너비,영역높이,ପଦ୍ଧତି_ମୋଡ୍=struct.unpack('!HHHHi',정확히(ସଂଯୋଗ_କରନ୍ତୁ,12));assert ପଦ୍ଧତି_ମୋଡ୍==0 and x_ସଂଯୋଜନ+영역너비<=너비 and 세로좌표+영역높이<=높이
+                        x_ସଂଯୋଜନ,세로좌표,영역너비,영역높이,ପଦ୍ଧତି_ମୋଡ୍=struct.unpack('!HHHHi',정확히(ସଂଯୋଗ_କରନ୍ତୁ,12));assert ପଦ୍ଧତି_ମୋଡ୍==0 and x_ସଂଯୋଜନ+영역너비<=ପ୍ରସ୍ଥ and 세로좌표+영역높이<=ଉଚ୍ଚତା
                         ପିକ୍ସେଲ୍=정확히(ସଂଯୋଗ_କରନ୍ତୁ,영역너비*영역높이*4);합계+=len(ପିକ୍ସେଲ୍)
-                        for ରେଖା in range(영역높이):ଅଙ୍କନ_ମୂଲ୍ୟ[((세로좌표+ରେଖା)*너비+x_ସଂଯୋଜନ)*4:((세로좌표+ରେଖା)*너비+x_ସଂଯୋଜନ+영역너비)*4]=ପିକ୍ସେଲ୍[ରେଖା*영역너비*4:(ରେଖା+1)*영역너비*4]
+                        for ରେଖା in range(영역높이):ଅଙ୍କନ_ମୂଲ୍ୟ[((세로좌표+ରେଖା)*ପ୍ରସ୍ଥ+x_ସଂଯୋଜନ)*4:((세로좌표+ରେଖା)*ପ୍ରସ୍ଥ+x_ସଂଯୋଜନ+영역너비)*4]=ପିକ୍ସେଲ୍[ରେଖା*영역너비*4:(ରେଖା+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(ଅଙ୍କନ_ମୂଲ୍ୟ),'raw','BGRX').save(str(ନିର୍ଗମ/'native-vnc.png'))
+                        Image.frombytes('RGB',(ପ୍ରସ୍ଥ,ଉଚ୍ଚତା),bytes(ଅଙ୍କନ_ମୂଲ୍ୟ),'raw','BGRX').save(str(ନିର୍ଗମ/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=ପରଦା();assert 수>0 and 합계==ପ୍ରସ୍ଥ*ଉଚ୍ଚତା*4
                 ରିପୋର୍ଟ_ମୂଲ୍ୟ['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=ପରଦା(1);assert 합계<ପ୍ରସ୍ଥ*ଉଚ୍ଚତା*4
                 ରିପୋର୍ଟ_ମୂଲ୍ୟ['checks'].append('RFB incremental update')
                 처음=len(ଲଗ୍_ଧାଡ଼ି)
                 for ବର୍ଣ୍ଣ_ମୂଲ୍ୟ in 'echo VNC_NATIVE_PASS\r':

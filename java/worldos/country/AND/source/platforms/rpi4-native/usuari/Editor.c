@@ -3,7 +3,7 @@
 #include "파일규약.h"
 #define Editor_capacitat 16384
 static unsigned char SMS[Editor_capacitat],desfer_dades[Editor_capacitat],복사자료[Editor_capacitat],mesura_dades[1024];
-static int durada_VALOR,INDEX_VALOR,맨위,왼쪽,변경됨,inserir,desfer_durada,위쪽,desfer_Canvis,되돌림있음,copiar_durada,사용량,COLUMNES=68,FILA_COMPT=19;
+static int durada_VALOR,INDEX_VALOR,맨위,esquerre,변경됨,inserir,desfer_durada,위쪽,desfer_Canvis,되돌림있음,copiar_durada,사용량,COLUMNES=68,FILA_COMPT=19;
 static char arxiu_introducció_nom[64],Ordre[128],BUSCA_introducció[128];
 static const char *알림문="NORMAL  i:insert  :w:save  :q:quit";
 static unsigned pendent_Clau;
@@ -17,24 +17,24 @@ static int 이전항목(int dades_càrrec){if(dades_càrrec){dades_càrrec--;whi
 static int Següent_element(int dades_càrrec){if(dades_càrrec<durada_VALOR){dades_càrrec++;while(dades_càrrec<durada_VALOR&&(SMS[dades_càrrec]&192)==128)dades_càrrec++;}return dades_càrrec;}
 static int Executa_2(int dades_càrrec){while(dades_càrrec>0&&SMS[dades_càrrec-1]!='\n')dades_càrrec--;return dades_càrrec;}
 static int finalitzar_DESPLAÇAMENT(int dades_càrrec){while(dades_càrrec<durada_VALOR&&SMS[dades_càrrec]!='\n')dades_càrrec++;return dades_càrrec;}
-static int 너비(unsigned codi_de_caràcter){return codi_de_caràcter>=196?2:1;}
-static int COLUMNA(int dades_càrrec){int codi_de_caràcter=0;for(int 순번=Executa_2(dades_càrrec);순번<dades_càrrec;순번=Següent_element(순번))codi_de_caràcter+=SMS[순번]=='\t'?4-codi_de_caràcter%4:너비(SMS[순번]);return codi_de_caràcter;}
+static int amplada(unsigned codi_de_caràcter){return codi_de_caràcter>=196?2:1;}
+static int COLUMNA(int dades_càrrec){int codi_de_caràcter=0;for(int 순번=Executa_2(dades_càrrec);순번<dades_càrrec;순번=Següent_element(순번))codi_de_caràcter+=SMS[순번]=='\t'?4-codi_de_caràcter%4:amplada(SMS[순번]);return codi_de_caràcter;}
 static void punt_de_control(void){for(int 순번=0;순번<durada_VALOR;순번++)desfer_dades[순번]=SMS[순번];desfer_durada=durada_VALOR;위쪽=INDEX_VALOR;desfer_Canvis=변경됨;되돌림있음=1;}
 static void 바이트지우기(int 출발위치,int 도착위치){punt_de_control();for(int 순번=도착위치;순번<durada_VALOR;순번++)SMS[출발위치+순번-도착위치]=SMS[순번];durada_VALOR-=도착위치-출발위치;INDEX_VALOR=출발위치;변경됨=1;}
 static int Annexa_VALOR(const unsigned char *cadena_dades,int element_COMPT){if(element_COMPT>Editor_capacitat-durada_VALOR){알림문="File full (16384 bytes)";return 0;}punt_de_control();for(int 순번=durada_VALOR-1;순번>=INDEX_VALOR;순번--)SMS[순번+element_COMPT]=SMS[순번];for(int 순번=0;순번<element_COMPT;순번++)SMS[INDEX_VALOR+순번]=cadena_dades[순번];durada_VALOR+=element_COMPT;INDEX_VALOR+=element_COMPT;변경됨=1;return 1;}
-static void Vertical(int 차이){int COLUMNA_càrrec=COLUMNA(INDEX_VALOR),dades_càrrec=Executa_2(INDEX_VALOR);if(차이<0){if(!dades_càrrec)return;dades_càrrec=Executa_2(dades_càrrec-1);}else{dades_càrrec=finalitzar_DESPLAÇAMENT(dades_càrrec);if(dades_càrrec==durada_VALOR)return;dades_càrrec++;}int codi_de_caràcter=0;while(dades_càrrec<durada_VALOR&&SMS[dades_càrrec]!='\n'&&codi_de_caràcter<COLUMNA_càrrec){codi_de_caràcter+=SMS[dades_càrrec]=='\t'?4-codi_de_caràcter%4:너비(SMS[dades_càrrec]);dades_càrrec=Següent_element(dades_càrrec);}INDEX_VALOR=dades_càrrec;}
+static void Vertical(int diferència){int COLUMNA_càrrec=COLUMNA(INDEX_VALOR),dades_càrrec=Executa_2(INDEX_VALOR);if(diferència<0){if(!dades_càrrec)return;dades_càrrec=Executa_2(dades_càrrec-1);}else{dades_càrrec=finalitzar_DESPLAÇAMENT(dades_càrrec);if(dades_càrrec==durada_VALOR)return;dades_càrrec++;}int codi_de_caràcter=0;while(dades_càrrec<durada_VALOR&&SMS[dades_càrrec]!='\n'&&codi_de_caràcter<COLUMNA_càrrec){codi_de_caràcter+=SMS[dades_càrrec]=='\t'?4-codi_de_caràcter%4:amplada(SMS[dades_càrrec]);dades_càrrec=Següent_element(dades_càrrec);}INDEX_VALOR=dades_càrrec;}
 static void 화면그리기(void){
     if(INDEX_VALOR>durada_VALOR)INDEX_VALOR=durada_VALOR;if(맨위>INDEX_VALOR)맨위=Executa_2(INDEX_VALOR);맨위=Executa_2(맨위);
     int FILA_càrrec=0;for(int 순번=맨위;순번<INDEX_VALOR;순번++)if(SMS[순번]=='\n')FILA_càrrec++;
     while(FILA_càrrec>=FILA_COMPT-1){맨위=finalitzar_DESPLAÇAMENT(맨위);if(맨위<durada_VALOR)맨위++;FILA_càrrec--;}
-    int COLUMNA_càrrec=COLUMNA(INDEX_VALOR);if(COLUMNA_càrrec<왼쪽)왼쪽=COLUMNA_càrrec;if(COLUMNA_càrrec-왼쪽>=COLUMNES-1)왼쪽=COLUMNA_càrrec-COLUMNES+2;
+    int COLUMNA_càrrec=COLUMNA(INDEX_VALOR);if(COLUMNA_càrrec<esquerre)esquerre=COLUMNA_càrrec;if(COLUMNA_càrrec-esquerre>=COLUMNES-1)esquerre=COLUMNA_càrrec-COLUMNES+2;
     글내보내기("\033[?25l");int dades_càrrec=맨위;
     for(int 반환값=0;반환값<FILA_COMPT-1;반환값++){
         moure_VALOR(반환값+1,1);글내보내기("\033[0m\033[2K");int codi_de_caràcter=0,그려진상태=0;
         if(dades_càrrec>=durada_VALOR&&반환값>FILA_càrrec){글내보내기("\033[90m~\033[0m");continue;}
         while(dades_càrrec<durada_VALOR&&SMS[dades_càrrec]!='\n'){
-            int Següent_DESPLAÇAMENT=Següent_element(dades_càrrec),너비값=SMS[dades_càrrec]=='\t'?4-codi_de_caràcter%4:너비(SMS[dades_càrrec]);
-            if(codi_de_caràcter>=왼쪽&&codi_de_caràcter-왼쪽+너비값<COLUMNES){
+            int Següent_DESPLAÇAMENT=Següent_element(dades_càrrec),너비값=SMS[dades_càrrec]=='\t'?4-codi_de_caràcter%4:amplada(SMS[dades_càrrec]);
+            if(codi_de_caràcter>=esquerre&&codi_de_caràcter-esquerre+너비값<COLUMNES){
                 if(SMS[dades_càrrec]=='\t'){for(int 안쪽순번=0;안쪽순번<너비값;안쪽순번++)byte_dades(' ');}else if(SMS[dades_càrrec]<32||SMS[dades_càrrec]==127){byte_dades('?');}else for(int 안쪽순번=dades_càrrec;안쪽순번<Següent_DESPLAÇAMENT;안쪽순번++)byte_dades(SMS[안쪽순번]);그려진상태+=너비값;
             }codi_de_caràcter+=너비값;dades_càrrec=Següent_DESPLAÇAMENT;
         }
@@ -45,7 +45,7 @@ static void 화면그리기(void){
     글내보내기("L");int línia=1;for(int 순번=0;순번<INDEX_VALOR;순번++)if(SMS[순번]=='\n')línia++;수치(línia);글내보내기(" ");
     // A second status is printed only when it fits; command/message is ASCII.
     if(알림문){int element_COMPT=0;글내보내기(" | ");while(알림문[element_COMPT]&&element_COMPT<20)byte_dades(알림문[element_COMPT++]);}
-    Estat_IMATGE=0;글내보내기("\033[0m");moure_VALOR(FILA_càrrec+1,COLUMNA_càrrec-왼쪽+1);글내보내기("\033[?25h");출력비우기();
+    Estat_IMATGE=0;글내보내기("\033[0m");moure_VALOR(FILA_càrrec+1,COLUMNA_càrrec-esquerre+1);글내보내기("\033[?25h");출력비우기();
 }
 static int 누름값(void){
     if(pendent_Clau){int 셋째순번=pendent_Clau;pendent_Clau=0;return 셋째순번;}

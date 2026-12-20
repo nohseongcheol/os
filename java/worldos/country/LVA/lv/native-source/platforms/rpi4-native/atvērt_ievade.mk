@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) Rīki/eksportēt_SDK.py
 
-.PHONY: 모두 būvējums_sistēma Izpildīt_komanda 시험 통신 dators_Skats IMAGE_VALUE programmizstrādes_komplekts
+.PHONY: 모두 būvējums_sistēma Izpildīt_komanda 시험 sakars dators_Skats IMAGE_VALUE programmizstrādes_komplekts
 모두: all
 būvējums_sistēma: build
 Izpildīt_komanda: run
 시험: test
-통신: network
+sakars: network
 dators_Skats: desktop
 IMAGE_VALUE: image
 programmizstrādes_komplekts: sdk

@@ -16,9 +16,9 @@ public class PrimjerMreže {
             Spoji_se.TIMEOUT(700);
             byte[] poruka = 문자.kodirati("JAVA TCP hr\n");
             Spoji_se.Izlaz().Zapisuj(poruka);
-            ulazni_tok 입력 = Spoji_se.입력();
-            for (int 수 = 0; 수 < 문자.bajt_COUNT(poruka); 수++) {
-                검사.참인지(입력.Čitaj() == (poruka[수] & 255), "TCP odgovor 불일치");
+            ulazni_tok Unos = Spoji_se.Unos();
+            for (int broj = 0; broj < 문자.bajt_COUNT(poruka); broj++) {
+                검사.참인지(Unos.Čitaj() == (poruka[broj] & 255), "TCP odgovor 불일치");
             }
         } finally { Spoji_se.Zatvori(); }
         datogram_kanal sudionik = datogram_kanal.Otvori(0);
@@ -27,6 +27,6 @@ public class PrimjerMreže {
             sudionik.slati("10.0.2.2", 문자.rastavljati_cijeli_broj(실행인수.Tekst(1)), "JAVA UDP hr");
             검사.참인지(문자.같음(sudionik.primiti(), "JAVA UDP hr"), "UDP odgovor 불일치");
         } finally { sudionik.Zatvori(); }
-        Izlaz.zapisivanje_red("JAVA 네트워크 provjeriti: TCP UDP hr");
+        Izlaz.zapisivanje_red("JAVA sustav provjeriti: TCP UDP hr");
     }
 }

@@ -31,7 +31,7 @@ def potvrditi_put(Ime, instalacija_put=True):
     if '\\' in Ime or any(ord(znak_VALUE) < 32 or ord(znak_VALUE) == 127 for znak_VALUE in Ime):
         raise ValueError('잘못된 komplet PUTANJA 문자')
     if instalacija_put and (len(('/lib/' + Ime).encode()) > 63 or Ime in ('hrvatski.py', 'komplet.py')):
-        raise ValueError('komplet PUTANJA 제한 또는 zadana_vrijednost biblioteka 충돌: ' + Ime)
+        raise ValueError('komplet PUTANJA Ograničenje 또는 zadana_vrijednost biblioteka 충돌: ' + Ime)
     return Ime
 
 
@@ -43,7 +43,7 @@ def dekomprimirati(Datoteka_unos_naziv, podaci, Ime, verzija_VALUE):
         if PUTANJA in 파일들:
             raise ValueError('중복 komplet PUTANJA: ' + PUTANJA)
         if len(Sadržaj_VALUE) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + PUTANJA)
+            raise ValueError('파일당 16 KiB Ograničenje 초과: ' + PUTANJA)
         Sadržaj_VALUE.decode('utf-8')
         파일들[PUTANJA] = Sadržaj_VALUE
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def dekomprimirati(Datoteka_unos_naziv, podaci, Ime, verzija_VALUE):
         with zipfile.ZipFile(io.BytesIO(podaci)) as komplet:
             항목들 = komplet.infolist()
             if len(항목들) > 256 or sum(unos_VALUE.file_size for unos_VALUE in 항목들) > 1048576:
-                raise ValueError('Arhiva_VALUE izdati_Pohrana Veličina 제한 초과')
+                raise ValueError('Arhiva_VALUE izdati_Pohrana Veličina Ograničenje 초과')
             slučaj_Popis = [unos_VALUE for unos_VALUE in 항목들 if unos_VALUE.filename.endswith('.dist-info/WHEEL')]
             if len(slučaj_Popis) != 1:
                 raise ValueError('wheel slučaj_VALUE 명세가 필요합니다.')
@@ -63,7 +63,7 @@ def dekomprimirati(Datoteka_unos_naziv, podaci, Ime, verzija_VALUE):
                 PUTANJA = unos_VALUE.filename.rstrip('/')
                 potvrditi_put(PUTANJA, False)
                 if (unos_VALUE.external_attr >> 16) & 0o170000 == 0o120000:
-                    raise ValueError('심볼릭 링크는 설치할 수 없습니다.')
+                    raise ValueError('심볼릭 링크는 설치할 broj 없습니다.')
                 if unos_VALUE.filename.endswith('/'):
                     continue
                 if '.dist-info/' in PUTANJA:
@@ -83,7 +83,7 @@ def dekomprimirati(Datoteka_unos_naziv, podaci, Ime, verzija_VALUE):
                 unos_COUNT += 1
                 ukupni_zbroj_promijeniti_veličinu += unos_VALUE.size
                 if unos_COUNT > 256 or ukupni_zbroj_promijeniti_veličinu > 1048576:
-                    raise ValueError('Arhiva_VALUE izdati_Pohrana Veličina 제한 초과')
+                    raise ValueError('Arhiva_VALUE izdati_Pohrana Veličina Ograničenje 초과')
                 potvrditi_put(unos_VALUE.name, False)
                 부분들 = unos_VALUE.name.split('/')
                 뿌리들.add(부분들[0])
@@ -104,10 +104,10 @@ def dekomprimirati(Datoteka_unos_naziv, podaci, Ime, verzija_VALUE):
     else:
         raise ValueError('순수 Python wheel 또는 micropython-* izvor_stablo 배포형이 필요합니다.')
     if not 파일들 or len(명세들) != 1:
-        raise ValueError('소스와 배포 메타데이터가 필요합니다.')
+        raise ValueError('소스와 Raspodjela 메타데이터가 필요합니다.')
     명세 = email.parser.Parser().parsestr(명세들[0])
     if rastavljati_zahtjev(명세.get('Name', ''))[0] != Ime or 명세.get('Version') != verzija_VALUE:
-        raise ValueError('배포 메타데이터의 Ime·버전 불일치')
+        raise ValueError('Raspodjela 메타데이터의 Ime·버전 불일치')
     if 명세.get_all('Requires-Dist') or 명세.get_all('Requires'):
         raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다. 의존성 없는 호환 꾸러미를 사용하십시오.')
     return 파일들
@@ -115,13 +115,13 @@ def dekomprimirati(Datoteka_unos_naziv, podaci, Ime, verzija_VALUE):
 
 def 웹읽기(adresa, 한도):
     if not adresa.startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-        raise ValueError('PyPI HTTPS 배포 주소만 허용합니다.')
+        raise ValueError('PyPI HTTPS Raspodjela 주소만 허용합니다.')
     with urllib.request.urlopen(adresa, timeout=30) as odgovor:
         if not odgovor.geturl().startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-            raise ValueError('예상하지 않은 배포 adresa pomicati_se_VALUE')
+            raise ValueError('예상하지 않은 Raspodjela adresa pomicati_se_VALUE')
         podaci = odgovor.read(한도 + 1)
     if len(podaci) > 한도:
-        raise ValueError('배포 Datoteka Veličina 제한 초과')
+        raise ValueError('Raspodjela Datoteka Veličina Ograničenje 초과')
     return podaci
 
 
@@ -150,7 +150,7 @@ class komplet_spremište:
             LOG_zapis = json.loads(LOG_put.read_text())
             podaci = 배포경로.read_bytes()
             if hashlib.sha256(podaci).hexdigest() != LOG_zapis['sha256']:
-                raise ValueError('저장된 배포 파일의 SHA-256 불일치')
+                raise ValueError('저장된 Raspodjela 파일의 SHA-256 불일치')
         else:
             if 자신.odjel_informacijske_tehnologije_Izvan_mreže:
                 raise ValueError('odjel_informacijske_tehnologije_Izvan_mreže 저장소에 없는 komplet: ' + zahtjev)
@@ -162,11 +162,11 @@ class komplet_spremište:
             if not 후보 and Ime.startswith('micropython-'):
                 후보 = [unos_VALUE for unos_VALUE in Podaci_o_sustavu['urls'] if not unos_VALUE.get('yanked') and unos_VALUE['filename'].endswith('.tar.gz')]
             if not 후보:
-                raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
+                raise ValueError('지원되는 순수 Python Raspodjela 파일이 없습니다.')
             odabir_VALUE = 후보[0]
             podaci = 웹읽기(odabir_VALUE['url'], 4194304)
             if hashlib.sha256(podaci).hexdigest() != odabir_VALUE['digests']['sha256']:
-                raise ValueError('PyPI 배포 Datoteka SHA-256 불일치')
+                raise ValueError('PyPI Raspodjela Datoteka SHA-256 불일치')
             LOG_zapis = {'name': Ime, 'version': Podaci_o_sustavu['info']['version'], 'filename': odabir_VALUE['filename'],
                     'url': odabir_VALUE['url'], 'sha256': odabir_VALUE['digests']['sha256']}
             # 검사가 끝나기 전에는 저장하지 않는다.
@@ -226,7 +226,7 @@ def Pokreni():
     analizator_48ee4b1b.add_argument('--port', type=int, default=8027)
     analizator_48ee4b1b.add_argument('--cache', type=Path, default=akcija_korijen/'build/pip-cache')
     analizator_48ee4b1b.add_argument('--offline', action='store_true')
-    analizator_48ee4b1b.add_argument('--fetch', help='Izvrši_naredba 없이 호환 배포 파일을 내려받아 검사·Store_VALUE')
+    analizator_48ee4b1b.add_argument('--fetch', help='Izvrši_naredba 없이 호환 Raspodjela 파일을 내려받아 검사·Store_VALUE')
     Argumenti = analizator_48ee4b1b.parse_args()
     if Argumenti.fetch:
         podaci = komplet_spremište(Argumenti.cache, Argumenti.offline).Pripremi(Argumenti.fetch)

@@ -14,10 +14,10 @@ import java.io.*;
 import javax.swing.*;
 public class ดั้งเดิม_รุ่น_การทดสอบ {
     public static void main(String[] อาร์กิวเมนต์) throws Exception {
-        Path 문서 = Files.createTempFile("한글-", ".txt");
-        Files.writeString(문서, "안녕하세요 😀", StandardCharsets.UTF_8);
-        if (!Files.readString(문서).equals("안녕하세요 😀")) throw new AssertionError("file");
-        Files.delete(문서);
+        Path เอกสาร = Files.createTempFile("한글-", ".txt");
+        Files.writeString(เอกสาร, "안녕하세요 😀", StandardCharsets.UTF_8);
+        if (!Files.readString(เอกสาร).equals("안녕하세요 😀")) throw new AssertionError("file");
+        Files.delete(เอกสาร);
         long หมายเลข = 0x123456789abcdef0L;
         if (Long.reverseBytes(Long.reverseBytes(หมายเลข)) != หมายเลข || Math.sqrt(81.0) != 9.0)
             throw new AssertionError("numeric");
@@ -25,13 +25,13 @@ public class ดั้งเดิม_รุ่น_การทดสอบ {
             Throwable[] ข้อผิดพลาด = new Throwable[1];
             Thread 작업 = new Thread(() -> {
                 try (Socket เชื่อมต่อ = new Socket(InetAddress.getLoopbackAddress(), เซิร์ฟเวอร์_ค่า.getLocalPort())) {
-                    new DataOutputStream(เชื่อมต่อ.getOutputStream()).writeUTF("한글 소켓");
+                    new DataOutputStream(เชื่อมต่อ.getOutputStream()).writeUTF("한글 ซ็อกเก็ต");
                 } catch (Throwable e) { ข้อผิดพลาด[0] = e; }
             });
             เซิร์ฟเวอร์_ค่า.setSoTimeout(10000); 작업.start();
             try (Socket 받은연결 = เซิร์ฟเวอร์_ค่า.accept()) {
                 받은연결.setSoTimeout(10000);
-                if (!new DataInputStream(받은연결.getInputStream()).readUTF().equals("한글 소켓"))
+                if (!new DataInputStream(받은연결.getInputStream()).readUTF().equals("한글 ซ็อกเก็ต"))
                     throw new AssertionError("socket");
             }
             작업.join(10000);

@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_शब्दहरू	functional-proposal
+test_언어	test_भाषा	functional-proposal
 가닥	धागो_मान	functional-proposal
 가닥객체	धागो_वस्तु	functional-proposal
 가닥대상	धागो_लक्ष्य	functional-proposal
@@ -18,12 +20,15 @@ original	localized	status
 가상주소	अवास्तविक_ठेगाना	functional-proposal
 가상표시장치	अवास्तविक_प्रदर्शन	functional-proposal
 가상호출	अवास्तविक_कल	functional-proposal
+가운데	बीच	functional-proposal
 가지	शाखा_मान	functional-proposal
+간격	स्पेसिङ्ग	functional-proposal
 감시	मनिटर_मान	functional-proposal
 감시경로	मनिटर_बाटो	functional-proposal
 값	मान	functional-proposal
 값269	मान_269	functional-proposal
 값길이	मान_लम्बाइ	functional-proposal
+개발	विकास	functional-proposal
 개인설정	व्यक्तिगत_सेटिङ	functional-proposal
 개인쪽	निजी_पृष्ठ	functional-proposal
 개인쪽만들기	सिर्जना_निजी_पृष्ठ	functional-proposal
@@ -32,6 +37,8 @@ original	localized	status
 객체	वस्तु_मान	functional-proposal
 객체참조	वस्तु_निर्देश	functional-proposal
 갱신	ताजा_गर्नुहोस्	functional-proposal
+거부	अस्वीकार_गर्नुहोस्	functional-proposal
+거짓	गलत	functional-proposal
 검사식	चेक_अभिव्यक्ति	functional-proposal
 검사자리	चेक_राख्नुहोस्	functional-proposal
 검증	वैध_गर्नुहोस्	functional-proposal
@@ -170,6 +177,7 @@ original	localized	status
 길이주소	लम्बाइ_ठेगाना	functional-proposal
 길이포인터	लम्बाइ_पोइन्टर	functional-proposal
 깃발	झन्डा_मान	functional-proposal
+깊이	गहिराई	functional-proposal
 꺼내기	हुलाक_प्रोटोकल_मान	functional-proposal
 꼬리	पुच्छर_मान	functional-proposal
 꼬리표들	कोटिहरु_सूची	functional-proposal
@@ -184,7 +192,9 @@ original	localized	status
 끝점	समाप्त_गर्नुहोस्_अंक	functional-proposal
 끝주소	समाप्त_गर्नुहोस्_ठेगाना	functional-proposal
 끼워넣기	घुसाउनुहोस्	functional-proposal
+나누기	भाग	functional-proposal
 나눔	विभाग_मापन	functional-proposal
+나라	मुलुक	functional-proposal
 내려받기	डाउनलोड	functional-proposal
 내보낼함수	निर्यात_गर्नुहोस्_तरिका	functional-proposal
 내부값	स्थानीय	functional-proposal
@@ -192,9 +202,11 @@ original	localized	status
 내용길이	सामग्री_लम्बाइ	functional-proposal
 내용시작	सामग्री_सुरु	functional-proposal
 내용자료	पेलोड_लगत	functional-proposal
+너비	चौडाई	functional-proposal
 넘침	ओभरफ्लो_मान	functional-proposal
 넘침여부	ओभरफ्लो	functional-proposal
 네트워크예제	सञ्जालउदाहरण	functional-proposal
+높이	उचाई	functional-proposal
 누르기	क्लिक_गर्नुहोस्_बटन	functional-proposal
 다리	ब्रिज_मान	functional-proposal
 다리형	ब्रिज_प्रकार	functional-proposal
@@ -223,6 +235,7 @@ original	localized	status
 대화	अन्तरक्रियाशील_सत्र	functional-proposal
 대화허용	अनुमति_दिनुहोस्_अन्तरक्रियाशील	functional-proposal
 대화형	अन्तरक्रियाशील	functional-proposal
+더하기	जोड	functional-proposal
 도구	उपकरणहरू	functional-proposal
 도구글자	उपकरण_वर्ण	functional-proposal
 도구닫기	उपकरण_बन्द_गर्नुहोस्	functional-proposal
@@ -250,6 +263,7 @@ original	localized	status
 되돌림변경	पूर्वस्थितिमा_फर्काउनुहोस्_परिवर्तनहरू	functional-proposal
 되돌림자료	पूर्वस्थितिमा_फर्काउनुहोस्_लगत	functional-proposal
 되돌림저장	चेकप्वाइन्ट	functional-proposal
+둘	दुई	functional-proposal
 뒤	पछाडि_मान	functional-proposal
 뒤길이	पछाडि_मान_लम्बाइ	functional-proposal
 뒤형	पछाडि_मान_प्रकार	functional-proposal
@@ -354,6 +368,7 @@ original	localized	status
 문자자료	वर्ण_बफर	functional-proposal
 문자화면	वर्ण_प्रदर्शन	functional-proposal
 문장	कथन_मान	functional-proposal
+밀리초	मिली_सेकेन्ड	functional-proposal
 밀어올리기	स्क्रोल_गर्नुहोस्	functional-proposal
 바꾸기	बदल्नुहोस्_मान	functional-proposal
 바로가기	सर्टकट_मान	functional-proposal
@@ -371,6 +386,7 @@ original	localized	status
 받음	स्वीकार्नुहोस्_जडान	functional-proposal
 방송	ब्रोडकास्ट_मान	functional-proposal
 방식	तरिका_मोड	functional-proposal
+방향	दिशा	functional-proposal
 배열	विन्यास_मान	functional-proposal
 배열길이	विन्यास_लम्बाइ	functional-proposal
 배열만들기	निर्धारण_गर्नुहोस्_विन्यास	functional-proposal
@@ -396,7 +412,9 @@ original	localized	status
 벡터	भेक्टर_मान	functional-proposal
 변경	परिवर्तन_मान	functional-proposal
 변경들	परिवर्तनहरू_सूची	functional-proposal
+변수	चल	functional-proposal
 변위	अफसेट_मान	functional-proposal
+변환	रूपान्तरण	functional-proposal
 별명	उपनाम_मान	functional-proposal
 보고	रिपोर्ट_मान	functional-proposal
 보기	दृश्य_मान	functional-proposal
@@ -471,6 +489,7 @@ original	localized	status
 빌드	बनाउनुहोस्_प्रणाली	functional-proposal
 빌드경로	बनाउनुहोस्_बाटो	functional-proposal
 빌드하기	बनाउनुहोस्	functional-proposal
+빼기	घटाउ	functional-proposal
 뿌리	रूट_मान	functional-proposal
 뿌리주소	रूट_ठेगाना	functional-proposal
 사건	घटना	functional-proposal
@@ -533,15 +552,20 @@ original	localized	status
 상태열	स्थिति_लाइन	functional-proposal
 상태포트	स्थिति_पोर्ट	functional-proposal
 상호통신망등록	दर्ता_आइपी	functional-proposal
+새라이브러리	नयाँ_लाइब्रेरी	functional-proposal
+새이름	नयाँ_नाम	functional-proposal
+색	रंग	functional-proposal
 색인	विवरण_हेर्ने_सुविधा_अनुक्रमणिका	functional-proposal
 생성	सिर्जना_गर्नुहोस्	functional-proposal
 서버	सर्भर_मान	functional-proposal
 서버연결접속번호	सर्भर_प्रवाह_पोर्ट	functional-proposal
 서버원문	सर्भर_स्रोत	functional-proposal
 서식	ढाँचा	functional-proposal
+선언	घोषणा	functional-proposal
 선택	चयन_मान	functional-proposal
 선택기	चयनकर्ता_a916db4e	functional-proposal
 선택사항	विकल्पहरु	functional-proposal
+설명	वर्णन	functional-proposal
 설정	सेटिङ	functional-proposal
 설정값	सेटिङहरू_मान	functional-proposal
 설정경로	सेटिङहरू_बाटो	functional-proposal
@@ -552,9 +576,11 @@ original	localized	status
 설정확인	रुजू_गर्नुहोस्_सेटिङहरू	functional-proposal
 설치	स्थापना_गर्नुहोस्_मान	functional-proposal
 설치경로	स्थापना_बाटो	functional-proposal
+성공	सफलता	functional-proposal
 세로	ठाडो_राख्नुहोस्	functional-proposal
 세로이동	ठाडो	functional-proposal
 셈통	बाह्य_आकृति_मान	functional-proposal
+셋째	तेस्रो	functional-proposal
 셸	शेल	functional-proposal
 셸도구	शेल_उपकरणहरू	functional-proposal
 셸문법	शेल_वाक्यसंरचना	functional-proposal
@@ -579,6 +605,7 @@ original	localized	status
 수동연결	मानवचालित_जडान	functional-proposal
 수동연결준비	तयार_गर्नुहोस्_मानवचालित_जडान	functional-proposal
 수문자	अङ्क_वर्ण	functional-proposal
+수정	परिमार्जन_गर्नुहोस्	functional-proposal
 순서	अर्डर_मान	functional-proposal
 순서들	अर्डर_सूची	functional-proposal
 순환	चक्र_मान	functional-proposal
@@ -589,6 +616,7 @@ original	localized	status
 스크립트끝	स्क्रिप्ट_समाप्त_गर्नुहोस्	functional-proposal
 스택명령	चाङ_निर्देशन	functional-proposal
 슬롯	स्लट_मान	functional-proposal
+시간	समय	functional-proposal
 시간제한멈춤	रोक्नुहोस्_समय_सकियो	functional-proposal
 시간제한시작	सुरु_समय_सकियो	functional-proposal
 시계	घडी	functional-proposal
@@ -643,6 +671,7 @@ original	localized	status
 쓰기위치	लेख्नुहोस्_राख्नुहोस्	functional-proposal
 씨앗	सिड_मान	functional-proposal
 씨앗상태	सिड_स्थिति	functional-proposal
+아래	तल	functional-proposal
 아이피	आइपी_ठेगाना	functional-proposal
 안내	readme_फाइल_eb81d7d9	functional-proposal
 안내문	प्रम्प्ट	functional-proposal
@@ -668,6 +697,7 @@ original	localized	status
 연결끊기	जडान_विच्छेद_गर्नुहोस्	functional-proposal
 연결다리	ब्रिज	functional-proposal
 연결닫기	बन्द_गर्नुहोस्_जडान	functional-proposal
+연결됨	जडान_गरियो	functional-proposal
 연결장치	जडान_मोबाइल	functional-proposal
 연결접속번호	टिसिपी_पोर्ट	functional-proposal
 연결제어	जडान_नियन्त्रण	functional-proposal
@@ -683,15 +713,18 @@ original	localized	status
 영상	छवि_मान	functional-proposal
 영상끝	छवि_समाप्त_गर्नुहोस्_ठेगाना	functional-proposal
 영상만들기	सिर्जना_छवि	functional-proposal
+예제	उदाहरणहरू	functional-proposal
 오류	त्रुटि	functional-proposal
 오류값	त्रुटिकोड	functional-proposal
 오류참조	त्रुटि_निर्देश	functional-proposal
+오른쪽	दायाँ	functional-proposal
 올리기	अपलोड_गर्नुहोस्_फाइलहरू	functional-proposal
 올릴이름	अपलोड_गर्नुहोस्_नाम	functional-proposal
 올릴자료	अपलोड_गर्नुहोस्_लगत	functional-proposal
 옮기기	खोज्नुहोस्_राख्नुहोस्	functional-proposal
 완충공간	बफर_भण्डारण	functional-proposal
 완충크기	बफर_साइज	functional-proposal
+왼쪽	बायाँ	functional-proposal
 요소	तत्त्व_मान	functional-proposal
 요약	सारांश_मान	functional-proposal
 우편자료	पत्रमञ्जूषा_लगत	functional-proposal
@@ -725,6 +758,8 @@ original	localized	status
 원소형식	घटक	functional-proposal
 원천	बिरासत_स्रोत	functional-proposal
 원천파일	बिरासत_स्रोत_फाइलहरू	functional-proposal
+웹	वेभ	functional-proposal
+위	माथि	functional-proposal
 위치	स्थिति	functional-proposal
 위치값	राख्नुहोस्_मान	functional-proposal
 위치옮기기	लैजानुहोस्_राख्नुहोस्	functional-proposal
@@ -783,6 +818,7 @@ original	localized	status
 읽기쓰기	पढ्न_लेख्_न_झन्डा	functional-proposal
 읽기작업	पाठक	functional-proposal
 읽기전용	पढ्न_मात्र_मान	functional-proposal
+입력줄	आगत_लाइन	functional-proposal
 입력칸	पाठ_क्षेत्र	functional-proposal
 입출력	आगत_लगत	functional-proposal
 잇기	लिङ्क_मान	functional-proposal
@@ -806,6 +842,7 @@ original	localized	status
 자리	राख्नुहोस्_अनुक्रमणिका	functional-proposal
 자리값	अनुक्रमणिका_मान	functional-proposal
 자릿값	अङ्क	functional-proposal
+자바	जावा	functional-proposal
 자식	बच्चा_मान	functional-proposal
 자식공간	बच्चा_स्थान	functional-proposal
 자식식별자	बच्चा_परिचायक	functional-proposal
@@ -948,6 +985,7 @@ original	localized	status
 줄쓰기	लेख्नुहोस्_रेखा	functional-proposal
 줄편집	रेखा_सम्पादक	functional-proposal
 중지	रोक्नुहोस्	functional-proposal
+지금	अहिले	functional-proposal
 지난기록	इतिहास	functional-proposal
 지역	स्थानीय_क्षेत्र	functional-proposal
 지역값	स्थानीय_मान	functional-proposal
@@ -974,6 +1012,7 @@ original	localized	status
 쪽찾기	खोज_गर्नुहोस्_पृष्ठ	functional-proposal
 쪽크기	पृष्ठ_साइज	functional-proposal
 쪽표	पृष्ठ_तालिका	functional-proposal
+참	सहि	functional-proposal
 참조	निर्देश	functional-proposal
 참조이름	निर्देश_नाम	functional-proposal
 참조파일	निर्देश_फाइल	functional-proposal
@@ -996,14 +1035,19 @@ original	localized	status
 처리	प्रक्रिया_मान_प्रविष्टि	functional-proposal
 처리방식	प्रक्रिया_मोड	functional-proposal
 첨자	सबस्क्रिप्ट_मान	functional-proposal
+첫째	पहिलो	functional-proposal
 체계	सञ्चालनप्रणाली_मान	functional-proposal
 체계도구	प्रणाली_उपकरण	functional-proposal
 체계이름	प्रणाली_नाम	functional-proposal
 체계조회	क्वेरी_प्रणाली	functional-proposal
+초	सेकेण्ड	functional-proposal
 초기화	आरम्भिक	functional-proposal
 초점	फोकस	functional-proposal
 초점요소	केन्द्रित	functional-proposal
 최근	हालको_मान	functional-proposal
+최대	अधिकतम	functional-proposal
+최소	न्यूनतम	functional-proposal
+출력	आगत	functional-proposal
 출력예제	लेखनउदाहरण	functional-proposal
 출력파일	निर्गत_फाइल	functional-proposal
 취소	रद्द_गर्नुहोस्_सञ्चालन	functional-proposal
@@ -1068,6 +1112,7 @@ original	localized	status
 통과	पास_मान	functional-proposal
 통로	च्यानल_प्रविष्टि	functional-proposal
 통로번호	च्यानल	functional-proposal
+통신	सञ्चार	functional-proposal
 통신기억	सञ्जाल_मेमोरी	functional-proposal
 통신다리	सञ्जाल_ब्रिज	functional-proposal
 통신다리항목	सञ्जाल_ब्रिज_प्रविष्टि	functional-proposal
@@ -1093,6 +1138,7 @@ original	localized	status
 통신제어블록	प्रसारण_नियन्त्रण_छेक्नुहोस्	functional-proposal
 통신주소묶기	बाँध्नु_ठेगाना	functional-proposal
 통신창구	सञ्जाल_पोर्ट	functional-proposal
+특수	विशेष	functional-proposal
 특수문자	विशेष_क्यारेक्टर	functional-proposal
 틀	फ्रेम_अनुक्रमणिका	functional-proposal
 틀명령	फ्रेम_निर्देशन	functional-proposal
@@ -1101,6 +1147,7 @@ original	localized	status
 틀처리	प्रक्रिया_फ्रेम	functional-proposal
 틀초기화	आरम्भिक_फ्रेम	functional-proposal
 틀함수	फ्रेम_तरिका	functional-proposal
+파이썬	पाइथन_प्रोग्रामिङ्ग_भाषा	functional-proposal
 파일	फाइल	functional-proposal
 파일객체열기	सिर्जना_फाइल_वस्तु	functional-proposal
 파일기술자	फाइल_ह्यान्डल	functional-proposal
@@ -1145,6 +1192,7 @@ original	localized	status
 파일호출	फाइल_कलहरू	functional-proposal
 파일흐름호출	फाइल_प्रवाह_कल	functional-proposal
 판	संस्करण_मान	functional-proposal
+판번호	संस्करण	functional-proposal
 판이름	संस्करण_नाम	functional-proposal
 패턴	बान्की_मान	functional-proposal
 편집	सम्पादन_गर्नुहोस्_मान	functional-proposal
@@ -1190,9 +1238,11 @@ original	localized	status
 프로그램머리크기	अनुप्रयोग_हेडर_साइज	functional-proposal
 프로그램머리항목크기	अनुप्रयोग_हेडर_प्रविष्टि_साइज	functional-proposal
 프로그램실행	चलाउनुहोस्_अनुप्रयोग	functional-proposal
+플래그	झण्डा	functional-proposal
 필드	फाँट_मान	functional-proposal
 필드상수	फाँट_अचल	functional-proposal
 필드이름	फाँट_नाम	functional-proposal
+하나	एक	functional-proposal
 하드웨어	हार्डवेयर_मान	functional-proposal
 한국	भुटान	functional-proposal
 한국어	नेपाली	functional-proposal
@@ -1215,6 +1265,7 @@ original	localized	status
 함수찾기	खोज_गर्नुहोस्_तरिका	functional-proposal
 함수형	तरिका_प्रकार	functional-proposal
 함수호출	कल_तरिका	functional-proposal
+합	योगफल	functional-proposal
 항목	प्रविष्टि_मान	functional-proposal
 항목시작	प्रविष्टि_सुरु	functional-proposal
 항목자리	प्रविष्टि_राख्नुहोस्	functional-proposal
@@ -1245,6 +1296,7 @@ original	localized	status
 호스트주소	होस्ट_ठेगाना	functional-proposal
 호스트하드웨어	होस्ट_हार्डवेयर	functional-proposal
 호출틀	फ्रेम	functional-proposal
+화면	पर्दा	functional-proposal
 화면갈무리	स्क्रिन_क्लिपिङ्	functional-proposal
 화면마당	डेस्कटप	functional-proposal
 화면요소	विजेट	functional-proposal
@@ -1259,6 +1311,7 @@ original	localized	status
 확인	रुजू_गर्नुहोस्	functional-proposal
 확장	विस्तार_मान	functional-proposal
 확장오류	विस्तार_त्रुटि	functional-proposal
+환경	परिवेश	functional-proposal
 활동시각	कृयाकलाप	functional-proposal
 활성	सक्रिय	functional-proposal
 활성화	खोल्नुहोस्_0b9ce0d7	functional-proposal

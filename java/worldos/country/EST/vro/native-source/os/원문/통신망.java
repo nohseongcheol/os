@@ -9,15 +9,15 @@ public final class 통신망 {
     static int[] 받은자료 = new int[4096], 찾은장치 = new int[6];
     static int 찾을주소 = 0, 찾은주소 = 0, 식별자 = 0, 폐기수 = 0;
 
-    static int 수16(int[] 틀, int 위치) { return (틀[위치] << 8) | 틀[위치 + 1]; }
-    static int 수32(int[] 틀, int 위치) { return (수16(틀, 위치) << 16) | 수16(틀, 위치 + 2); }
-    static void 넣기16(int[] 틀, int 위치, int 값) { 틀[위치] = (값 >>> 8) & 255; 틀[위치 + 1] = 값 & 255; }
-    static void 넣기32(int[] 틀, int 위치, int 값) { 넣기16(틀, 위치, 값 >>> 16); 넣기16(틀, 위치 + 2, 값); }
-    static int 합(int[] 틀, int 시작, int 길이, int 값) {
+    static int 수16(int[] 틀, int kotus) { return (틀[kotus] << 8) | 틀[kotus + 1]; }
+    static int 수32(int[] 틀, int kotus) { return (수16(틀, kotus) << 16) | 수16(틀, kotus + 2); }
+    static void 넣기16(int[] 틀, int kotus, int Väärtüs) { 틀[kotus] = (Väärtüs >>> 8) & 255; 틀[kotus + 1] = Väärtüs & 255; }
+    static void 넣기32(int[] 틀, int kotus, int Väärtüs) { 넣기16(틀, kotus, Väärtüs >>> 16); 넣기16(틀, kotus + 2, Väärtüs); }
+    static int 합(int[] 틀, int 시작, int 길이, int Väärtüs) {
         for (int 번호 = 0; 번호 < 길이; 번호 += 2)
-            값 += (틀[시작 + 번호] << 8) | (번호 + 1 < 길이 ? 틀[시작 + 번호 + 1] : 0);
-        while ((값 >>> 16) != 0) 값 = (값 & 65535) + (값 >>> 16);
-        return 값;
+            Väärtüs += (틀[시작 + 번호] << 8) | (번호 + 1 < 길이 ? 틀[시작 + 번호 + 1] : 0);
+        while ((Väärtüs >>> 16) != 0) Väärtüs = (Väärtüs & 65535) + (Väärtüs >>> 16);
+        return Väärtüs;
     }
     static int 가상머리합(int 출발, int 도착, int 길이) {
         return (출발 >>> 16) + (출발 & 65535) + (도착 >>> 16) + (도착 & 65535) + 17 + 길이;

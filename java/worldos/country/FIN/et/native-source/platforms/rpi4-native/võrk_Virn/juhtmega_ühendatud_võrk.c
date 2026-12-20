@@ -82,7 +82,7 @@ static struct {
     unsigned char saama[Loop_COUNT][puhvri_suurus];
     unsigned char saatma[Loop_COUNT][puhvri_suurus];
     uint16_t tarbima_VALUE, 생산;
-    int 물리주소, Ettevalmistamine, 속도;
+    int 물리주소, Ettevalmistamine, kiirus;
     uint32_t 집계[5];
     uintptr_t kinnitama_Edasi_kaup;
 } juhtmega_ühendatud_VALUE __attribute__((aligned(64)));
@@ -92,15 +92,15 @@ static void sünkroonima(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 #endif
 }
-static void CLEAN_vahemälu(void *andmed, unsigned 길이, int saama) {
+static void CLEAN_vahemälu(void *andmed, unsigned pikkus, int saama) {
 #ifndef JKOROS_GENET_TEST
-    uintptr_t 끝 = (uintptr_t)andmed + 길이;
+    uintptr_t 끝 = (uintptr_t)andmed + pikkus;
     for (uintptr_t ADDRESS = (uintptr_t)andmed & ~(uintptr_t)63; ADDRESS < 끝; ADDRESS += 64) {
         if (saama) __asm__ volatile("dc ivac, %0" :: "r"(ADDRESS) : "memory");
         else __asm__ volatile("dc cvac, %0" :: "r"(ADDRESS) : "memory");
     }
 #else
-    (void)andmed; (void)길이; (void)saama;
+    (void)andmed; (void)pikkus; (void)saama;
 #endif
     sünkroonima();
 }
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *seade_VALUE) {
         물리읽기(BRGPHY_MII_BMSR);
         int Olek_VALUE = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned meetod_MODE = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = meetod_MODE == 7 ? 1000 : meetod_MODE == 5 ? 100 : meetod_MODE == 2 ? 10 : 0;
-        juhtmega_ühendatud_VALUE.속도 = Olek_VALUE >= 0 && (Olek_VALUE & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (juhtmega_ühendatud_VALUE.속도) {
+        int kiirus = meetod_MODE == 7 ? 1000 : meetod_MODE == 5 ? 100 : meetod_MODE == 2 ? 10 : 0;
+        juhtmega_ühendatud_VALUE.kiirus = Olek_VALUE >= 0 && (Olek_VALUE & BRGPHY_BMSR_LINK) ? kiirus : 0;
+        if (juhtmega_ühendatud_VALUE.kiirus) {
             uint32_t Seaded = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Seaded &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Seaded | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Seaded = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Seaded | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Seaded | (kiirus == 1000 ? GENET_UMAC_CMD_SPEED_1000 : kiirus == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(seade_VALUE)) netif_set_link_up(seade_VALUE);
         } else if (netif_is_link_up(seade_VALUE)) netif_set_link_down(seade_VALUE);
     }
@@ -252,21 +252,21 @@ void 유선망살피기(struct netif *seade_VALUE) {
         unsigned asukohaindeks = juhtmega_ühendatud_VALUE.tarbima_VALUE % Loop_COUNT;
         sünkroonima();
         uint32_t Olek_VALUE = 유선저장기(GENET_RX_DESC_STATUS(asukohaindeks));
-        unsigned 길이 = (Olek_VALUE & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((Olek_VALUE & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || 길이 < 16 || 길이 > 1538) juhtmega_ühendatud_VALUE.집계[4]++;
+        unsigned pikkus = (Olek_VALUE & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
+        uint32_t piir = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((Olek_VALUE & (piir | GENET_RX_DESC_STATUS_RX_ERROR)) != piir || pikkus < 16 || pikkus > 1538) juhtmega_ühendatud_VALUE.집계[4]++;
         else {
-            CLEAN_vahemälu(juhtmega_ühendatud_VALUE.saama[asukohaindeks], 길이, 1);
-            struct pbuf *andmed = pbuf_alloc(PBUF_RAW, 길이 - 2, PBUF_POOL);
+            CLEAN_vahemälu(juhtmega_ühendatud_VALUE.saama[asukohaindeks], pikkus, 1);
+            struct pbuf *andmed = pbuf_alloc(PBUF_RAW, pikkus - 2, PBUF_POOL);
             if (!andmed) juhtmega_ühendatud_VALUE.집계[4]++;
-            else if (pbuf_take(andmed, juhtmega_ühendatud_VALUE.saama[asukohaindeks] + 2, 길이 - 2) != ERR_OK || seade_VALUE->input(andmed, seade_VALUE) != ERR_OK) {
+            else if (pbuf_take(andmed, juhtmega_ühendatud_VALUE.saama[asukohaindeks] + 2, pikkus - 2) != ERR_OK || seade_VALUE->input(andmed, seade_VALUE) != ERR_OK) {
                 pbuf_free(andmed); juhtmega_ühendatud_VALUE.집계[4]++;
-            } else { juhtmega_ühendatud_VALUE.집계[0]++; juhtmega_ühendatud_VALUE.집계[1] += 길이 - 2; }
+            } else { juhtmega_ühendatud_VALUE.집계[0]++; juhtmega_ühendatud_VALUE.집계[1] += pikkus - 2; }
         }
         받는주소(asukohaindeks); sünkroonima(); juhtmega_ühendatud_VALUE.tarbima_VALUE++;
         유선저장기(GENET_RX_DMA_CONS_INDEX(Loop_number)) = juhtmega_ühendatud_VALUE.tarbima_VALUE;
     }
 }
 uint32_t 유선망집계(unsigned kirje_VALUE) {
-    return kirje_VALUE < 5 ? juhtmega_ühendatud_VALUE.집계[kirje_VALUE] : kirje_VALUE == 5 ? juhtmega_ühendatud_VALUE.속도 : kirje_VALUE == 6 ? juhtmega_ühendatud_VALUE.Ettevalmistamine : 0;
+    return kirje_VALUE < 5 ? juhtmega_ühendatud_VALUE.집계[kirje_VALUE] : kirje_VALUE == 5 ? juhtmega_ühendatud_VALUE.kiirus : kirje_VALUE == 6 ? juhtmega_ühendatud_VALUE.Ettevalmistamine : 0;
 }

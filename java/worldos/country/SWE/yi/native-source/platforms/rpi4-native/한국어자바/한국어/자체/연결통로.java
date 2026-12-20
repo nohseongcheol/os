@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package 한국어.자체;
 
-/** 연결(連結)·통로(通路): 상대와 이어진 TCP 바이트 흐름의 종단. */
+/** 연결(連結)·통로(通路): 상대와 이어진 TCP בײַט 흐름의 종단. */
 public final class 연결통로 {
     private final java.net.Socket 표준연결;
     연결통로(java.net.Socket 표준연결) { this.표준연결 = 표준연결; }

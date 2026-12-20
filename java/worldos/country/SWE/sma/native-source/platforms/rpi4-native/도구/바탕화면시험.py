@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""실제 RFB 클라이언트로 QEMU 창의 한글/키/클립보드/마우스와 화면 전송을 검사한다."""
+"""실제 RFB 클라이언트로 QEMU 창의 한글/키/클립보드/마우스와 monitovre 전송을 검사한다."""
 import hashlib
 import json
 import re
@@ -79,7 +79,7 @@ def 시작():
                 알림문=정확한값(접속자,1)[0]
                 if 알림문==2: continue
                 if 알림문==3:
-                    크기=struct.unpack('>I',정확한값(접속자,7)[3:])[0]; 정확한값(접속자,크기); continue
+                    Stoerre=struct.unpack('>I',정확한값(접속자,7)[3:])[0]; 정확한값(접속자,Stoerre); continue
                 assert 알림문==0,알림문
                 사각형들=struct.unpack('>H',정확한값(접속자,3)[1:])[0]
                 for _ in range(사각형들):

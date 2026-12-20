@@ -70,9 +70,9 @@ public final class 파일보존 {
             СМС_Терминал.Запиши("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         Склад_уред_врска.информатичка_технологија_Активен_9e72441a = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { СМС_Терминал.Запиши("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int прв = 보존본검사(0), втор = 보존본검사(1);
+        if (прв < 0 && втор < 0) { СМС_Терминал.Запиши("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = прв >= втор ? 0 : 1; 세대번호 = прв >= втор ? прв : втор;
         if (Искористување(현재보존본) < 0) {
             СМС_Терминал.Запиши("STORE read failed; halted to preserve files\n"); уред_VALUE.정지();
         }

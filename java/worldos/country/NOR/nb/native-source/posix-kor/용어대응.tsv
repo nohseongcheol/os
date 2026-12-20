@@ -27,7 +27,7 @@ ntohl	enhet_ordre_heltall	FUNKSJON_VERDI	32비트 값을 Utfør_kommando 장치�
 errno	feilnummer	variabel_VERDI	실패한 C 호출의 양수 feil INDEKS	errno.h
 fd	파일서술자	variabel_VERDI	Prosess_VERDI 안의 열린 대상을 식별하는 heltall	Fil_I_U.c
 count	byte_ANTALL	variabel_VERDI	data 전송량의 단위가 바이트임을 드러낸다	Fil_I_U.c
-offset	FORSKYVNING_VERDI	variabel_VERDI	speile_rot 위치에 더할 koding_VERDI 있는 거리	Fil_I_U.c
+offset	FORSKYVNING_VERDI	variabel_VERDI	speile_rot 위치에 더할 koding_VERDI 있는 avstand	Fil_I_U.c
 flags	åpen_Innstillinger	variabel_VERDI	Fil tilgang_oppføring 방식과 Åpne Handling	Fil_I_U.c
 mode	허가	variabel_VERDI	generere 파일에 기록할 허가 bit_VERDI	Fil_I_U.c
 timeout	수신대기밀리초	variabel_VERDI	motta_VERDI vent_VERDI 시간의 단위를 명시한다	파일서술자관리.java
@@ -41,7 +41,7 @@ generation	세대번호	variabel_VERDI	성공한 Store_VERDI 시점의 ordre_VER
 포트짧은쓰기	입출력짧은수쓰기	FUNKSJON_VERDI	CPU I_U 주소에 16비트를 쓴다	enhet_VERDI.java
 메모리파일.java	Minne_filsystem.java	Fil·format_VERDI	주기억 내 Fil 자료와 이름을 관리한다	os/KILDE
 통신장치.java	nettverk_driver.java	Fil·format_VERDI	PCI 망장치를 찾아 초기화하고 송수신한다	os/KILDE
-file I/O	Fil_I_U.c	Fil	C 호출과 kjerne_VERDI 파일서술자 호출의 grense_VERDI	posix-kor/KILDE/구현
-socket interface	socket_deltaker.c	Fil	C 소켓과 kjerne_VERDI 자료전문 기능의 grense_VERDI	posix-kor/KILDE/구현
+file I/O	Fil_I_U.c	Fil	C 호출과 kjerne_VERDI 파일서술자 호출의 grense_VERDI	posix-kor/KILDE/gjennomføring
+socket interface	socket_deltaker.c	Fil	C 소켓과 kjerne_VERDI 자료전문 기능의 grense_VERDI	posix-kor/KILDE/gjennomføring
 syscall bridge	operativsystem_Anrop.s	Fil	C 호출 규약과 kjerne_VERDI 레지스터 규약의 grense_VERDI	posix-kor/maskin
 startup	START_bruker_app.s	Fil	bruker 진입점에서 C main을 시작한다	posix-kor/maskin

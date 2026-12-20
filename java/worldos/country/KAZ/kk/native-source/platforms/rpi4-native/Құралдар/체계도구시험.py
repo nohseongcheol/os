@@ -22,10 +22,10 @@ def Орындау_2():
     талдау_құралы_48ee4b1b=argparse.ArgumentParser();талдау_құралы_48ee4b1b.add_argument('--edition',type=Path);талдау_құралы_48ee4b1b.add_argument('--output',type=Path);талдау_құралы_48ee4b1b.add_argument('--poweroff-only',action='store_true');Аргументтер=талдау_құралы_48ee4b1b.parse_args()
     жоба_түбір=Path(__file__).resolve().parents[1];Баптаулар={};аты_кесте={}
     if Аргументтер.edition:
-        나라=Аргументтер.edition.resolve();Баптаулар=json.loads((나라/'native.json').read_text());аты_кесте=Баптаулар['identifiers'];жоба_түбір=나라/Баптаулар['source']/Баптаулар['native']
+        жер=Аргументтер.edition.resolve();Баптаулар=json.loads((жер/'native.json').read_text());аты_кесте=Баптаулар['identifiers'];жоба_түбір=жер/Баптаулар['source']/Баптаулар['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        орналастыру=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(жер/'native-edition.py'),'check'])
+        орналастыру=жер/'host/qemu'
         if орналастыру.is_file():os.environ['QEMU_AARCH64']=str(орналастыру)
     Құралдар=жоба_түбір/Path(Баптаулар.get('runner','Құралдар/орындау_пәрмен.py')).parent
     sys.path.insert(0,str(Құралдар))
@@ -54,8 +54,8 @@ def Орындау_2():
         with көпір_Түрі(порт_нөмірі,түсіру=True,қонақ_мекенжай=ipTestText('10.0.2.20'),орналастыру_мекенжай='127.0.0.2') as көпір_мән:
             Процесс_мән=subprocess.Popen(Команда()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(Басқару_жол)]+көпір_мән.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             таңдау_элемент=selectors.DefaultSelector();таңдау_элемент.register(Процесс_мән.stdout,selectors.EVENT_READ)
-            def 받기(көрсету_мән,Орындау_2=0,제한=45):
-                끝=time.monotonic()+제한
+            def 받기(көрсету_мән,Орындау_2=0,Шегі=45):
+                끝=time.monotonic()+Шегі
                 while көрсету_мән not in журнал_жол[Орындау_2:]:
                     if time.monotonic()>끝 or Процесс_мән.poll() is not None:raise AssertionError('Missing '+repr(көрсету_мән)+'\n'+журнал_жол[Орындау_2:].decode('utf-8','replace'))
                     for Кілт_мән,_ in таңдау_элемент.select(.1):

@@ -39,8 +39,8 @@ def 예제만들기(기준경로, 저장소경로, 실행):
         파일목록=[(자료위치.name,자료위치) for 자료위치 in sorted((원본자료/언어).iterdir()) if 자료위치.is_file()]
         if 언어=='java':파일목록 += [(자료위치.stem+'.class',클래스경로/(자료위치.stem+'.class')) for 자료위치 in 자바실행]
         명령열 += ['if(언어==%d){'%색인,'처리값=명령해석기.예제폴더("/example/%s"); if(처리값<0)return 처리값;'%언어]
-        for 이름,경로 in 파일목록:
-            내용=guest_bytes(경로);대상='/example/'+언어+'/'+이름
+        for čhažé,경로 in 파일목록:
+            내용=guest_bytes(경로);대상='/example/'+언어+'/'+čhažé
             if len(내용)>16384 or len(대상.encode('utf-8'))>63:raise ValueError('example exceeds native VFS limit: '+대상)
             명령열.append('처리값=명령해석기.예제파일(%s,"%s"); if(처리값<0)return 처리값;'%(json.dumps(대상,ensure_ascii=True),내용.hex()))
             꾸러미명세[대상]={'bytes':len(내용),'sha256':hashlib.sha256(내용).hexdigest()}

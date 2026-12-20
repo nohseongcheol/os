@@ -30,7 +30,7 @@ def Käivita_2():
     if ala_VALUE not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         parser.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(argument_ARRAY.arguments) > 7 or any(len(string_andmed.encode('utf-8')) > 255 or '\n' in string_andmed or '\r' in string_andmed for string_andmed in argument_ARRAY.arguments):
-        parser.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        parser.error('인수는 Maksimum 7개, 각각 UTF-8 255바이트 이하입니다.')
     Suvandid = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if argument_ARRAY.vnc: Suvandid += ['-vnc', argument_ARRAY.vnc]
     Protsess = subprocess.Popen(Käsk() + Suvandid, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -64,7 +64,7 @@ def Käivita_2():
         Fail_Loend = [(kaup_COUNT, sihtkoht_andmed) for kaup_COUNT, sihtkoht_andmed in Fail_Loend if kaup_COUNT != Nimi_2] + [(Nimi_2, andmed)]
         for Upload_nimetus, Upload_andmed in Fail_Loend:
             if len(Upload_andmed) > 16384 or len(Upload_nimetus.encode('utf-8')) > 63 or '\n' in Upload_nimetus or '\r' in Upload_nimetus:
-                raise ValueError('Lisa_kirje 파일의 Nimi_2/Suurus 제한 초과: ' + Upload_nimetus)
+                raise ValueError('Lisa_kirje 파일의 Nimi_2/Suurus Piirväärtus 초과: ' + Upload_nimetus)
             saatma('load ' + shlex.quote(Upload_nimetus), b'hex> ')
             for 순번 in range(0, len(Upload_andmed), 64): saatma(Upload_andmed[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in saatma('.'): raise RuntimeError('upload failed: ' + Upload_nimetus)

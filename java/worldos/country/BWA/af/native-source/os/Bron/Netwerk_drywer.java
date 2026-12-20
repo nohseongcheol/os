@@ -31,9 +31,9 @@ public final class Netwerk_drywer {
 
     static boolean stel_weer_VALUE() {
         mobiel_VALUE.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int Loop = mobiel_VALUE.밀리초();
+        int Loop = mobiel_VALUE.millisekonde();
         while ((mobiel_VALUE.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (mobiel_VALUE.밀리초() - Loop > 100) return false;
+            if (mobiel_VALUE.millisekonde() - Loop > 100) return false;
         수신위치 = 0; 송신칸 = 0;
         mobiel_VALUE.입출력정수쓰기(입출력기준주소 + 0x30, mobiel_VALUE.Netwerk_Geheue());
         for (int INDEX = 0; INDEX < 4; INDEX++) mobiel_VALUE.입출력정수쓰기(입출력기준주소 + 0x20 + INDEX * 4, mobiel_VALUE.Netwerk_Geheue() + 12288);
@@ -49,16 +49,16 @@ public final class Netwerk_drywer {
         if (입출력기준주소 == 0) return -19;
         if (lengte_VALUE < 14 || lengte_VALUE > 1514) return -90;
         int stand_ombou = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int Loop = mobiel_VALUE.밀리초();
+        int Loop = mobiel_VALUE.millisekonde();
         while ((mobiel_VALUE.입출력정수읽기(stand_ombou) & 0x2000) == 0)
-            if (mobiel_VALUE.밀리초() - Loop > 100) return -110;
+            if (mobiel_VALUE.millisekonde() - Loop > 100) return -110;
         int Grootte = lengte_VALUE < 60 ? 60 : lengte_VALUE;
         for (int INDEX = 0; INDEX < Grootte; INDEX++)
             mobiel_VALUE.skryf_Geheue(mobiel_VALUE.Netwerk_Geheue() + 12288 + INDEX, INDEX < lengte_VALUE ? data[INDEX] : 0);
         mobiel_VALUE.입출력정수쓰기(stand_ombou, Grootte | 0x00080000);
-        Loop = mobiel_VALUE.밀리초();
+        Loop = mobiel_VALUE.millisekonde();
         while ((mobiel_VALUE.입출력정수읽기(stand_ombou) & 0xe0008000) == 0)
-            if (mobiel_VALUE.밀리초() - Loop > 100) return -110;
+            if (mobiel_VALUE.millisekonde() - Loop > 100) return -110;
         if ((mobiel_VALUE.입출력정수읽기(stand_ombou) & 0x8000) == 0) { fout_COUNT++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;

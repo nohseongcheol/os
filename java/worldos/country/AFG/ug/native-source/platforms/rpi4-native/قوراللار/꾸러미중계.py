@@ -63,7 +63,7 @@ def 압축풀기(ھۆججەت_كىرگۈزۈش_نامى, مەلۇمات, ئات�
                 يول = كىرگۈزۈش_قىممىتى.filename.rstrip('/')
                 دەلىللەش_يول_f98b46e1(يول, False)
                 if (كىرگۈزۈش_قىممىتى.external_attr >> 16) & 0o170000 == 0o120000:
-                    raise ValueError('심볼릭 링크는 설치할 수 없습니다.')
+                    raise ValueError('심볼릭 링크는 설치할 سان 없습니다.')
                 if كىرگۈزۈش_قىممىتى.filename.endswith('/'):
                     continue
                 if '.dist-info/' in يول:
@@ -158,12 +158,12 @@ class 꾸러미저장소:
             سىستېما_ئۇچۇرى = json.loads(웹읽기(ئادرېس, 4194304).decode())
             if سىستېما_ئۇچۇرى['info'].get('requires_dist'):
                 raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다.')
-            후보 = [كىرگۈزۈش_قىممىتى for كىرگۈزۈش_قىممىتى in سىستېما_ئۇچۇرى['urls'] if not كىرگۈزۈش_قىممىتى.get('yanked') and كىرگۈزۈش_قىممىتى['filename'].endswith('-none-any.whl')]
-            if not 후보 and ئاتى.startswith('micropython-'):
-                후보 = [كىرگۈزۈش_قىممىتى for كىرگۈزۈش_قىممىتى in سىستېما_ئۇچۇرى['urls'] if not كىرگۈزۈش_قىممىتى.get('yanked') and كىرگۈزۈش_قىممىتى['filename'].endswith('.tar.gz')]
-            if not 후보:
+            نامزات = [كىرگۈزۈش_قىممىتى for كىرگۈزۈش_قىممىتى in سىستېما_ئۇچۇرى['urls'] if not كىرگۈزۈش_قىممىتى.get('yanked') and كىرگۈزۈش_قىممىتى['filename'].endswith('-none-any.whl')]
+            if not نامزات and ئاتى.startswith('micropython-'):
+                نامزات = [كىرگۈزۈش_قىممىتى for كىرگۈزۈش_قىممىتى in سىستېما_ئۇچۇرى['urls'] if not كىرگۈزۈش_قىممىتى.get('yanked') and كىرگۈزۈش_قىممىتى['filename'].endswith('.tar.gz')]
+            if not نامزات:
                 raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
-            تاللاش_قىممىتى = 후보[0]
+            تاللاش_قىممىتى = نامزات[0]
             مەلۇمات = 웹읽기(تاللاش_قىممىتى['url'], 4194304)
             if hashlib.sha256(مەلۇمات).hexdigest() != تاللاش_قىممىتى['digests']['sha256']:
                 raise ValueError('PyPI 배포 ھۆججەت SHA-256 불일치')

@@ -11,3 +11,5 @@ int cleachdaiche_Start(int 전달값) {
 }
 void *memset(void *dàta_suidhich, int VALUE, size_t cur_a_steach_COUNT) { unsigned char *ceann_uidhe_dàta = dàta_suidhich; while (cur_a_steach_COUNT--) *ceann_uidhe_dàta++ = VALUE; return dàta_suidhich; }
 void *memcpy(void *ceann_uidhe_dàta, const void *sreang_dàta, size_t cur_a_steach_COUNT) { unsigned char *첫째값 = ceann_uidhe_dàta; const unsigned char *SECOND_VALUE = sreang_dàta; while (cur_a_steach_COUNT--) *첫째값++ = *SECOND_VALUE++; return ceann_uidhe_dàta; }
+
+extern __typeof__(cleachdaiche_Start) user_start __attribute__((alias("cleachdaiche_Start")));

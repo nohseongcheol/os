@@ -18,16 +18,16 @@ def CONVERT_uara(pūtake):
 def kawe_tono():
     해석기 = argparse.ArgumentParser()
     해석기.add_argument('원본', type=Path)
-    해석기.add_argument('출력', type=Path)
+    해석기.add_argument('huaputa', type=Path)
     인수 = 해석기.parse_args()
     for Kōnae in sorted(인수.원본.rglob('*')):
         if Kōnae.suffix not in ('.c', '.h'):
             continue
-        출력 = 인수.출력 / Kōnae.relative_to(인수.원본)
-        출력.parent.mkdir(parents=True, exist_ok=True)
+        huaputa = 인수.huaputa / Kōnae.relative_to(인수.원본)
+        huaputa.parent.mkdir(parents=True, exist_ok=True)
         새원문 = CONVERT_uara(Kōnae.read_text())
-        if not 출력.exists() or 출력.read_text() != 새원문:
-            출력.write_text(새원문)
+        if not huaputa.exists() or huaputa.read_text() != 새원문:
+            huaputa.write_text(새원문)
 
 if __name__ == '__main__':
     kawe_tono()

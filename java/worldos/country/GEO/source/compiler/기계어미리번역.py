@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
-from 컴파일러 import 컴파일오류
+from კომპილატორი import 컴파일오류
 
 პროეცირება_ფესვი = Path(__file__).resolve().parent
 

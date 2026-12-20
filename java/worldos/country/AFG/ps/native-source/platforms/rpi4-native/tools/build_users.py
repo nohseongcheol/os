@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""기존 يونلور 호환 ننوت_ټکى. 실제 구현: ../도구/جوړول_کارن_تشې_پټۍ.py"""
+"""기존 يونلور 호환 ننوت_ټکى. 실제 구현: ../توکي/جوړول_کارن_تشې_پټۍ.py"""
 import importlib as 가져오기
 import sys as چليز_غونډال_ارزښت
 from pathlib import Path as يونلور
-چليز_غونډال_ارزښت.path.insert(0, str(يونلور(__file__).resolve().parents[1] / '도구'))
+چليز_غونډال_ارزښت.path.insert(0, str(يونلور(__file__).resolve().parents[1] / 'توکي'))
 if __name__ == '__main__':
     import runpy as 실행기
     실행기.run_module('جوړول_کارن_تشې_پټۍ', run_name='__main__', alter_sys=True)

@@ -69,16 +69,16 @@ void zdalny_podsumowanie(const void *dane, size_t długość_WARTOŚĆ, unsigned
 }
 #define 난수저장기(pozycja) (*(volatile uint32_t*)(uintptr_t)(0xfe104000ul+(pozycja)))
 int zdalny_losowy(unsigned char *cel_WARTOŚĆ,unsigned długość_WARTOŚĆ){
-    if(!umieścić_Stan){volatile unsigned char *dane=(void*)0x01ff0000ul;const char *pisak_WARTOŚĆ="JKRENRG1";unsigned 차이=0;
-        for(unsigned 순번=0;순번<8;순번++)차이|=dane[순번]^(unsigned char)pisak_WARTOŚĆ[순번];
-        if(!차이){for(unsigned 순번=0;순번<32;순번++)모의씨앗[순번]=dane[8+순번];for(unsigned 순번=0;순번<40;순번++)dane[순번]=0;umieścić_Stan=2;}
+    if(!umieścić_Stan){volatile unsigned char *dane=(void*)0x01ff0000ul;const char *pisak_WARTOŚĆ="JKRENRG1";unsigned różnica=0;
+        for(unsigned 순번=0;순번<8;순번++)różnica|=dane[순번]^(unsigned char)pisak_WARTOŚĆ[순번];
+        if(!różnica){for(unsigned 순번=0;순번<32;순번++)모의씨앗[순번]=dane[8+순번];for(unsigned 순번=0;순번<40;순번++)dane[순번]=0;umieścić_Stan=2;}
         else {umieścić_Stan=1;난수저장기(0)=(난수저장기(0)&~0x1fffu)|1;}
     }
     if(umieścić_Stan==2){while(długość_WARTOŚĆ){unsigned char Dalej_towar[32],wejście_WARTOŚĆ[33];memcpy(wejście_WARTOŚĆ,모의씨앗,32);wejście_WARTOŚĆ[32]=0;zdalny_podsumowanie(wejście_WARTOŚĆ,33,Dalej_towar);
         wejście_WARTOŚĆ[32]=1;zdalny_podsumowanie(wejście_WARTOŚĆ,33,모의씨앗);memset(wejście_WARTOŚĆ,0,33);
         unsigned identyfikator=długość_WARTOŚĆ<32?długość_WARTOŚĆ:32;memcpy(cel_WARTOŚĆ,Dalej_towar,identyfikator);memset(Dalej_towar,0,32);cel_WARTOŚĆ+=identyfikator;długość_WARTOŚĆ-=identyfikator;}return 0;}
-    uintptr_t 제한=보드밀리초()+1000;
-    while(długość_WARTOŚĆ){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>제한)return -1;
+    uintptr_t Ograniczenie=보드밀리초()+1000;
+    while(długość_WARTOŚĆ){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>Ograniczenie)return -1;
         if(!(난수저장기(0x24)&255))continue;uint32_t WARTOŚĆ=난수저장기(0x20);
         for(unsigned 순번=0;순번<4&&długość_WARTOŚĆ;순번++,długość_WARTOŚĆ--){*cel_WARTOŚĆ++=WARTOŚĆ&255;WARTOŚĆ>>=8;}}
     return 0;

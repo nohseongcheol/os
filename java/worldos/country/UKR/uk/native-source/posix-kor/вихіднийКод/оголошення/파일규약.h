@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define відкрито_Файл open
-#define Створення_Файл creat
-#define 파일자료읽기 read
-#define записування_Файл_дані write
-#define Закрити_Файл close
-#define шукати_Файл lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define вилучати_Файл_запис_ім_я unlink
-#define 파일길이정하기 ftruncate
-#define затвердження_файлове_сховище fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int відкрито_Файл(const char *Файл_запис_ім_я, int відкрито_Настройки, ...);
+int Створення_Файл(const char *Файл_запис_ім_я, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *дані, size_t 바이트수);
+ssize_t записування_Файл_дані(int 파일서술자, const void *дані, size_t 바이트수);
+int Закрити_Файл(int 파일서술자);
+off_t шукати_Файл(int 파일서술자, off_t Зміщена_копія_значення, int Дії_корінь);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int вилучати_Файл_запис_ім_я(const char *Файл_запис_ім_я);
+int 파일길이정하기(int 파일서술자, off_t 바이트수);
+int затвердження_файлове_сховище(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *Стан_значення);
+int 파일서술자제어(int 파일서술자, int команда, ...);
+#ifdef __cplusplus
+}
+#endif
 #define лише_для_читання_значення O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define 읽고쓰기 O_RDWR

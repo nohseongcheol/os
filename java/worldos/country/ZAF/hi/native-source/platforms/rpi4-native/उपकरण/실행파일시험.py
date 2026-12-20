@@ -13,7 +13,7 @@ def 리눅스예제(परिणाम_डेटा):
         subprocess.check_call(['clang', '--target=aarch64-linux-gnu', '-mcpu=cortex-a72',
             '-ffreestanding', '-fno-builtin', '-fno-stack-protector', '-fno-pic',
             '-fno-unwind-tables', '-fno-asynchronous-unwind-tables', '-O2',
-            '-c', str(प्रोजेक्ट_करें_मूल/'예제/리눅스ABI'/원본자료), '-o', str(परिणाम_डेटा/नाम)])
+            '-c', str(प्रोजेक्ट_करें_मूल/'उदाहरण/리눅스ABI'/원본자료), '-o', str(परिणाम_डेटा/नाम)])
     निष्पादन_योग्य_फ़ाइल_छवि = परिणाम_डेटा/'리눅스인사'
     subprocess.check_call(['aarch64-linux-gnu-ld', '-static', '-z', 'max-page-size=4096',
         '-Ttext-segment=0x02000000', '-s', '-o', str(निष्पादन_योग्य_फ़ाइल_छवि), str(परिणाम_डेटा/'start.o'), str(परिणाम_डेटा/'hello.o')])

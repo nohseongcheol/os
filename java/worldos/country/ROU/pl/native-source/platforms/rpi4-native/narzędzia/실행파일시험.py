@@ -13,7 +13,7 @@ def 리눅스예제(KR_dane):
         subprocess.check_call(['clang', '--target=aarch64-linux-gnu', '-mcpu=cortex-a72',
             '-ffreestanding', '-fno-builtin', '-fno-stack-protector', '-fno-pic',
             '-fno-unwind-tables', '-fno-asynchronous-unwind-tables', '-O2',
-            '-c', str(Project_korzeń/'예제/리눅스ABI'/원본자료), '-o', str(KR_dane/Nazwa)])
+            '-c', str(Project_korzeń/'przykład/리눅스ABI'/원본자료), '-o', str(KR_dane/Nazwa)])
     wykonywalny_OBRAZ = KR_dane/'리눅스인사'
     subprocess.check_call(['aarch64-linux-gnu-ld', '-static', '-z', 'max-page-size=4096',
         '-Ttext-segment=0x02000000', '-s', '-o', str(wykonywalny_OBRAZ), str(KR_dane/'start.o'), str(KR_dane/'hello.o')])

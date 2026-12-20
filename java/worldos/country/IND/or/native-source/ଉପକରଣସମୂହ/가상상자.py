@@ -18,13 +18,13 @@ class 실행오류(RuntimeError):
     pass
 
 
-def ନିର୍ବାହ_କରିବା_ଖୋଳ_ନିର୍ଦ୍ଦେଶ(인수):
-    환경 = dict(os.environ, LC_ALL='C')
-    ମାପ = subprocess.run([str(ମୂଲ୍ୟ) for ମୂଲ୍ୟ in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+def ନିର୍ବାହ_କରିବା_ଖୋଳ_ନିର୍ଦ୍ଦେଶ(ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ):
+    ପରିବେଶ = dict(os.environ, LC_ALL='C')
+    ମାପ = subprocess.run([str(ମୂଲ୍ୟ) for ମୂଲ୍ୟ in ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                         env=ପରିବେଶ, timeout=180)
     ବିଷୟ_ମୂଲ୍ୟ = ମାପ.stdout.decode('utf-8', 'replace')
     if ମାପ.returncode:
-        raise 실행오류('ନିର୍ଦ୍ଦେଶ ବିଫଳତା_ମୂଲ୍ୟ: ' + ' '.join(str(ମୂଲ୍ୟ) for ମୂଲ୍ୟ in 인수) + '\n' + ବିଷୟ_ମୂଲ୍ୟ[-10000:])
+        raise 실행오류('ନିର୍ଦ୍ଦେଶ ବିଫଳତା_ମୂଲ୍ୟ: ' + ' '.join(str(ମୂଲ୍ୟ) for ମୂଲ୍ୟ in ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ) + '\n' + ବିଷୟ_ମୂଲ୍ୟ[-10000:])
     return ବିଷୟ_ମୂଲ୍ୟ
 
 

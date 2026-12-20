@@ -22,7 +22,7 @@ def چلائیں():
     가변매개함수 = set()
     나무들 = {}
     공용번역기들 = [저장소/'compiler/컴파일러.py', 저장소/'compiler/기계어미리번역.py']
-    for راستہ_2 in list((عکس_ڈالنا_روٹ/'ٹولز').glob('*.py')) + list((عکس_ڈالنا_روٹ/'예제').rglob('*.py')) + 공용번역기들:
+    for راستہ_2 in list((عکس_ڈالنا_روٹ/'ٹولز').glob('*.py')) + list((عکس_ڈالنا_روٹ/'ندرشن').rglob('*.py')) + 공용번역기들:
         if راستہ_2.name.endswith(('이름반영.py', '이름분석.py')): continue
         파일수 += 1
         나무 = ast.parse(راستہ_2.read_text()); 나무들[راستہ_2] = 나무
@@ -52,9 +52,9 @@ def چلائیں():
         이전, 현재, عمل_قدر_اندراج = اندراج_کی_سطر.split('\t')
         if not (عکس_ڈالنا_روٹ/현재).is_file(): 실패들.append('منتقل_کریں_قدر فائل_کا_نام 없음: '+현재)
         if عمل_قدر_اندراج == '호환진입점유지' and not (عکس_ڈالنا_روٹ/이전).is_file(): 실패들.append('호환 اندراج_نقطہ 없음: '+이전)
-    예제 = (عکس_ڈالنا_روٹ.parents[1]/'example/java/نیٹورکمثال.java').read_text()
+    ندرشن = (عکس_ڈالنا_روٹ.parents[1]/'example/java/نیٹورکمثال.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in ندرشن: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for راستہ_2 in sorted((عکس_ڈالنا_روٹ.parents[1]/'example/java').glob('*.java')):
@@ -76,7 +76,7 @@ def چلائیں():
     for نام in ('بادل_خاندان', '전문통신', '전문전송규약', '통신주소', '인터넷통신주소', '통신종단점만들기', '자료전문보내기'):
         if re.search(r'^#define\s+'+نام+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 میکرو_قدر 사용: '+نام)
     자바파일수 = 0
-    for روٹ_قدر in ('ماخذ_فائل', 'صارف/자바', '한국어자바'):
+    for روٹ_قدر in ('ماخذ_فائل', 'صارف/جاوا', '한국어자바'):
         for راستہ_2 in (عکس_ڈالنا_روٹ/روٹ_قدر).rglob('*.java'):
             자바파일수 += 1
             ماخذ_فائل = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', راستہ_2.read_text())
@@ -112,6 +112,6 @@ def چلائیں():
     منزل_مقصود_قدر = عکس_ڈالنا_روٹ/'build/verification/naming'; منزل_مقصود_قدر.mkdir(parents=True, exist_ok=True)
     (منزل_مقصود_قدر/'report.json').write_text(json.dumps(لاگ_صف, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: اردو 선언·فائل_کا_نام راستہ_2·호환 اندراج_نقطہ·통신 예제')
+    print('PASS: اردو 선언·فائل_کا_نام راستہ_2·호환 اندراج_نقطہ·통신 ندرشن')
 
 if __name__ == '__main__': چلائیں()

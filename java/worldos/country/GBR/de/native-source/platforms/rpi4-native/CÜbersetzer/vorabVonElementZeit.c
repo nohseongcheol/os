@@ -186,3 +186,5 @@ const char *javaVorabübersetzungQuelltext(const char*Name){
     if(anfänglichWert>=0)wertAusgeben("m%d();",anfänglichWert);wertAusgeben("m%d((W)a);return 0;}\n",eintragPunkt);
     return istUngültig?0:Text;
 }
+
+extern __typeof__(javaVorabübersetzungQuelltext) jaot_source __attribute__((alias("javaVorabübersetzungQuelltext")));

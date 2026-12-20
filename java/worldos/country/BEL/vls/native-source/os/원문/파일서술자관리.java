@@ -72,8 +72,8 @@ public final class 파일서술자관리 {
         int 서술자 = 빈서술자(0), 기술 = 빈기술();
         if (서술자 < 0 || 기술 < 0) return -24;
         if (파일 == -2) {
-            int 결과 = 주기억파일체계.저장(경로이름, 길이, 경로이름, 0);
-            if (결과 < 0) return 결과;
+            int resultaat = 주기억파일체계.저장(경로이름, 길이, 경로이름, 0);
+            if (resultaat < 0) return resultaat;
             파일 = 주기억파일체계.찾기(경로이름, 길이);
             주기억파일체계.허가들[파일] = 허가 & 511;
         }
@@ -231,22 +231,22 @@ public final class 파일서술자관리 {
     static int 통신주소묶기(int 서술자, int 주소, int 길이) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        int 결과 = 주소검사(주소, 길이);
-        if (결과 < 0) return 결과;
+        int resultaat = 주소검사(주소, 길이);
+        if (resultaat < 0) return resultaat;
         if (통신손잡이[기술] != 0) return -22;
         int 망주소 = 주소32(주소 + 4);
         if (망주소 != 0 && 망주소 != 통신망.내주소) return -99;
         int 접속번호 = 장치.기억읽기(주소 + 2) << 8 | 장치.기억읽기(주소 + 3);
-        결과 = 통신망.열기(접속번호);
-        if (결과 < 0) return 결과;
-        통신손잡이[기술] = 결과; 대상[기술] = 망주소;
+        resultaat = 통신망.열기(접속번호);
+        if (resultaat < 0) return resultaat;
+        통신손잡이[기술] = resultaat; 대상[기술] = 망주소;
         return 0;
     }
     static int 자동묶기(int 기술) {
         if (통신손잡이[기술] != 0) return 0;
-        int 결과 = 통신망.열기(0);
-        if (결과 < 0) return 결과;
-        통신손잡이[기술] = 결과;
+        int resultaat = 통신망.열기(0);
+        if (resultaat < 0) return resultaat;
+        통신손잡이[기술] = resultaat;
         return 0;
     }
     // sendto/recvfrom의 마지막 두 인자는 8바이트 요청 구조체로 전달한다.
@@ -258,12 +258,12 @@ public final class 파일서술자관리 {
         if (길이 != 0 && !실행관리.범위(자료주소, 길이)) return -14;
         if (!실행관리.범위(요청주소, 8)) return -14;
         int 주소 = 실행관리.수(요청주소);
-        int 결과 = 주소검사(주소, 실행관리.수(요청주소 + 4));
-        if (결과 < 0) return 결과;
+        int resultaat = 주소검사(주소, 실행관리.수(요청주소 + 4));
+        if (resultaat < 0) return resultaat;
         int 접속번호 = 장치.기억읽기(주소 + 2) << 8 | 장치.기억읽기(주소 + 3);
         if (접속번호 == 0) return -22;
-        결과 = 자동묶기(기술);
-        if (결과 < 0) return 결과;
+        resultaat = 자동묶기(기술);
+        if (resultaat < 0) return resultaat;
         for (int 번호 = 0; 번호 < 길이; 번호++) 전송자료[번호] = 장치.기억읽기(자료주소 + 번호);
         return 통신망.보내기(통신손잡이[기술], 주소32(주소 + 4), 접속번호, 전송자료, 길이);
     }
@@ -294,25 +294,25 @@ public final class 파일서술자관리 {
                 if (!실행관리.범위(주소, 주소길이 < 16 ? 주소길이 : 16)) return -14;
             }
         }
-        int 결과 = 자동묶기(기술);
-        if (결과 < 0) return 결과;
+        int resultaat = 자동묶기(기술);
+        if (resultaat < 0) return resultaat;
         int 시작 = 장치.밀리초();
         while (true) {
-            결과 = 통신망.받기(통신손잡이[기술], 전송자료, 1024, 0);
-            if (결과 != -11) break;
+            resultaat = 통신망.받기(통신손잡이[기술], 전송자료, 1024, 0);
+            if (resultaat != -11) break;
             if ((설정 & 64) != 0 || (열기설정[기술] & 기다리지않기) != 0) return -11;
             if (수신대기밀리초[기술] > 0 && 장치.밀리초() - 시작 >= 수신대기밀리초[기술]) return -11;
             if (장치.사용자남은밀리초() <= 10) return -11;
             장치.잠시양보();
         }
-        if (결과 < 0) return 결과;
-        if (결과 > 길이) 결과 = 길이;
-        for (int 번호 = 0; 번호 < 결과; 번호++) 장치.기억쓰기(자료주소 + 번호, 전송자료[번호]);
+        if (resultaat < 0) return resultaat;
+        if (resultaat > 길이) resultaat = 길이;
+        for (int 번호 = 0; 번호 < resultaat; 번호++) 장치.기억쓰기(자료주소 + 번호, 전송자료[번호]);
         if (주소 != 0) {
             주소쓰기(주소, 주소길이, 통신망.상대주소(통신손잡이[기술]), 통신망.상대접속번호(통신손잡이[기술]));
             실행관리.수쓰기(주소길이주소, 16);
         }
-        return 결과;
+        return resultaat;
     }
     static int 통신주소읽기(int 서술자, int 주소, int 길이주소) {
         int 기술 = 종단점기술(서술자);

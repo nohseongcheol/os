@@ -7,7 +7,7 @@ public final class 명령해석기 {
     static boolean 앞줄;
     static void 원바이트(int Daraja) { 보드.직렬쓰기(Daraja); }
     static int 줄읽기() { return Layi_Edita.Yi_Karatu(); }
-    static boolean 나누기(int Girma) {
+    static boolean rabawa(int Girma) {
         int 위치 = 0, 끝 = 0; 토큰수 = 0;
         while (위치 < Girma) {
             while (위치 < Girma && (Layi[위치] == 32 || Layi[위치] == 9)) 위치++;

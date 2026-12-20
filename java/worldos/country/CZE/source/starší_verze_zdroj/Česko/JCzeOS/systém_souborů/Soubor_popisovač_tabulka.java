@@ -52,7 +52,7 @@ public final class Soubor_popisovač_tabulka {
         return 읽을크기;
     }
 
-    public int přesunout_pozice(int INDEX, int 거리, int akce_kořen) {
+    public int přesunout_pozice(int INDEX, int vzdálenost, int akce_kořen) {
         popisovač_položka položka_HODNOTA = 서술자들.get(Integer.valueOf(INDEX));
         if (položka_HODNOTA == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class Soubor_popisovač_tabulka {
         } else {
             return -22;
         }
-        int 새위치 = Pozadí_HODNOTA + 거리;
+        int 새위치 = Pozadí_HODNOTA + vzdálenost;
         if (새위치 < 0) {
             return -22;
         }

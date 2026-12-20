@@ -140,9 +140,9 @@ public final class Network_Stack {
         int Susunod_item = (email & Network_mask) == (내주소 & Network_mask) ? email : entrada_VALUE;
         if (Susunod_item == 찾은주소) return 0;
         찾을주소 = Susunod_item;
-        int run = device_VALUE.밀리초(), 다음요청 = run;
-        while (device_VALUE.밀리초() - run < 1000) {
-            if (device_VALUE.밀리초() - 다음요청 >= 0) { 주소요청(Susunod_item); 다음요청 += 300; }
+        int run = device_VALUE.milisegundo(), 다음요청 = run;
+        while (device_VALUE.milisegundo() - run < 1000) {
+            if (device_VALUE.milisegundo() - 다음요청 >= 0) { 주소요청(Susunod_item); 다음요청 += 300; }
             tiyakin_kumpirmahin();
             if (찾은주소 == Susunod_item) return 0;
             device_VALUE.잠시양보();
@@ -173,7 +173,7 @@ public final class Network_Stack {
     static int 받기(int hawakán_VALUE, int[] data, int 용량, int 제한) {
         int espasyo_pagpasok = INDEX(hawakán_VALUE);
         if (espasyo_pagpasok < 0) return -9;
-        int run = device_VALUE.밀리초();
+        int run = device_VALUE.milisegundo();
         while (true) {
             tiyakin_kumpirmahin();
             int haba_VALUE = RECEIVED_haba[espasyo_pagpasok];
@@ -184,7 +184,7 @@ public final class Network_Stack {
                 return haba_VALUE;
             }
             if (제한 == 0) return -11;
-            if (device_VALUE.밀리초() - run >= 제한) return -110;
+            if (device_VALUE.milisegundo() - run >= 제한) return -110;
             device_VALUE.잠시양보();
         }
     }

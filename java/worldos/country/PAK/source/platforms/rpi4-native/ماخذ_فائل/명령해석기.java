@@ -7,7 +7,7 @@ public final class 명령해석기 {
     static boolean 앞줄;
     static void 원바이트(int قدر) { بورڈ.직렬쓰기(قدر); }
     static int اندراج_کی_سطر_پڑھنا() { return لائن_تدوین_کار.پڑھیں(); }
-    static boolean 나누기(int حجم) {
+    static boolean تقسیم(int حجم) {
         int مقام = 0, 끝 = 0; 토큰수 = 0;
         while (مقام < حجم) {
             while (مقام < حجم && (اندراج_کی_سطر[مقام] == 32 || اندراج_کی_سطر[مقام] == 9)) مقام++;
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.لکھیں("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.لکھیں("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.لکھیں("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.لکھیں("모서리 + 왼쪽 버튼 گھسیٹیں_قدر: حکم_کی_تشریح_کرنے_والا حجم تبدیل_کریں_قدر; terminal size: کالم_قدر/صف_قدر\n");
+        단말.لکھیں("모서리 + بایاں 버튼 گھسیٹیں_قدر: حکم_کی_تشریح_کرنے_والا حجم تبدیل_کریں_قدر; terminal size: کالم_قدر/صف_قدر\n");
         단말.لکھیں("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.لکھیں("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.لکھیں("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -280,7 +280,7 @@ public final class 명령해석기 {
         else if (같음(0, "env")) شیل_نحو.환경보기();
         else if (같음(0, "export") || 같음(0, "unset")) {
             if (토큰수 == 1) شیل_نحو.환경보기();
-            for (int لوپ_اشاریہ = 1; لوپ_اشاریہ < 토큰수; لوپ_اشاریہ++) { int 처리값 = شیل_نحو.환경설정(لوپ_اشاریہ, 같음(0, "unset")); if (처리값 != 0) { پیمائش = 처리값; 단말.لکھیں("حکم پارس_قدر: 변수 이름이 잘못되었거나 예약된 이름이거나 환경 공간이 가득 찼습니다\n"); } }
+            for (int لوپ_اشاریہ = 1; لوپ_اشاریہ < 토큰수; لوپ_اشاریہ++) { int 처리값 = شیل_نحو.환경설정(لوپ_اشاریہ, 같음(0, "unset")); if (처리값 != 0) { پیمائش = 처리값; 단말.لکھیں("حکم پارس_قدر: ویری_ایبل 이름이 잘못되었거나 예약된 이름이거나 ماحول 공간이 가득 찼습니다\n"); } }
         }
         else if (같음(0, "sh") || 같음(0, "source")) شیل_نحو.نفاذ_کریں_فائل();
         else if (같음(0, "true")) پیمائش = 0;
@@ -317,7 +317,7 @@ public final class 명령해석기 {
         else if (같음(0, "gui") || 같음(0, "v")) { بورڈ.حکم_کی_تشریح_کرنے_والا(9); ڈیسک_ٹاپ.نفاذ_کریں_حکم(); }
         else if (같음(0, "c")) کرنیل.씨시험();
         else if (같음(0, "tasks") || 같음(0, "t")) کرنیل.작업시험();
-        else if (같음(0, "g")) کرنیل.화면();
+        else if (같음(0, "g")) کرنیل.سْکْرِین();
         else if (같음(0, "selftest") || 같음(0, "u")) کرنیل.사용자시험();
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = بورڈ.چلائیں_صارف_ایپ(0); if (처리값 == 0) 단말.لکھیں("ELF DEMO PASS\n"); else غلطی(처리값);
@@ -332,7 +332,7 @@ public final class 명령해석기 {
         else if (같음(0, "samples")) { بنڈل.تیار_کریں(); 단말.لکھیں("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
             int زبان = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (토큰수 != 2 || زبان < 0) 단말.لکھیں("example java|c|python: اخراج_کا_مقام, فائل_کا_نام, 네트워크, 그래픽, Java Swing ونڈو 예제\n");
+            if (토큰수 != 2 || زبان < 0) 단말.لکھیں("example java|c|python: اخراج_کا_مقام, فائل_کا_نام, 네트워크, 그래픽, Java Swing ونڈو ندرشن\n");
             else { int 처리값 = 예제꾸러미.نصب_کریں_قدر(زبان); if (처리값 < 0) { غلطی(처리값); if (처리값 == -28) 단말.لکھیں("RAM full: remove unused files, then retry example\n"); } else 단말.لکھیں("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {

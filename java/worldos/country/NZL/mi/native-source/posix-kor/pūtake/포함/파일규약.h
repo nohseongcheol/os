@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define tiwhikete_kōnae open
-#define Waihanga_kōnae creat
-#define 파일자료읽기 read
-#define tuhi_kōnae_raraunga write
-#define kati_kōnae close
-#define kimi_kōnae lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define tango_kōnae_tāurunga_ingoa unlink
-#define huinga_kōnae_roa ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int tiwhikete_kōnae(const char *kōnae_tāurunga_ingoa, int tiwhikete_Ngā_Tautuhinga, ...);
+int Waihanga_kōnae(const char *kōnae_tāurunga_ingoa, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *raraunga, size_t paita_COUNT);
+ssize_t tuhi_kōnae_raraunga(int 파일서술자, const void *raraunga, size_t paita_COUNT);
+int kati_kōnae(int 파일서술자);
+off_t kimi_kōnae(int 파일서술자, off_t OFFSET_uara, int whakaatu_pūtake);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int tango_kōnae_tāurunga_ingoa(const char *kōnae_tāurunga_ingoa);
+int huinga_kōnae_roa(int 파일서술자, off_t paita_COUNT);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *tūnga_uara);
+int 파일서술자제어(int 파일서술자, int tono, ...);
+#ifdef __cplusplus
+}
+#endif
 #define pānui_anake_uara O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define 읽고쓰기 O_RDWR

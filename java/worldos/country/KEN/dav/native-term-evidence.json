@@ -38,5 +38,250 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "넷째": "wa_kana",
+      "다섯째": "wa_kasanu",
+      "둘": "iwi",
+      "둘째": "wa_kawi",
+      "셋째": "wa_kadadu",
+      "첫째": "wa_imbiri",
+      "초": "Sekunde",
+      "하나": "imweri",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_Kiteto",
+      "계속": "Endelia",
+      "내려받기": "Pakua",
+      "다음": "Chenugha",
+      "닫기": "Funga",
+      "도움말": "W_utesia",
+      "뒤로": "W_uya_nanyuma",
+      "설정": "Mipango",
+      "성공": "Kwafanikilwa",
+      "언어": "Kiteto",
+      "저장": "Kira",
+      "크기": "Mapimo",
+      "판번호": "Ifunyo"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "계속": [
+      "Endelia",
+      "commonvoice/dav/pages/contribute/common.ftl#continue"
+    ],
+    "내려받기": [
+      "Pakua",
+      "commonvoice/dav/pages/datasets.ftl#download"
+    ],
+    "넷째": [
+      "-wa kana",
+      "number-tables/taita.htm"
+    ],
+    "다섯째": [
+      "-wa kasanu",
+      "number-tables/taita.htm"
+    ],
+    "다음": [
+      "Chenugha",
+      "commonvoice/dav/pages/demo.ftl#card-button-next"
+    ],
+    "닫기": [
+      "Funga",
+      "commonvoice/dav/pages/profile/info.ftl#profile-close"
+    ],
+    "도움말": [
+      "W'utesia",
+      "commonvoice/dav/pages/common.ftl#help"
+    ],
+    "둘": [
+      "iwi",
+      "number-tables/taita.htm"
+    ],
+    "둘째": [
+      "-wa kawi",
+      "number-tables/taita.htm"
+    ],
+    "뒤로": [
+      "W'uya nanyuma",
+      "commonvoice/dav/pages/demo.ftl#card-button-back"
+    ],
+    "설정": [
+      "Mipango",
+      "commonvoice/dav/pages/profile/info.ftl#settings"
+    ],
+    "성공": [
+      "Kwafanikilwa",
+      "commonvoice/dav/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "-wa kadadu",
+      "number-tables/taita.htm"
+    ],
+    "언어": [
+      "Kiteto",
+      "commonvoice/dav/pages/datasets.ftl#language"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Kira",
+      "commonvoice/dav/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "첫째": [
+      "-wa imbiri",
+      "number-tables/taita.htm"
+    ],
+    "초": [
+      "Sekunde",
+      "cldr/date-field-second"
+    ],
+    "크기": [
+      "Mapimo",
+      "commonvoice/dav/pages/datasets.ftl#size"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Ifunyo",
+      "commonvoice/dav/pages/datasets.ftl#dataset-version"
+    ],
+    "하나": [
+      "imweri",
+      "number-tables/taita.htm"
+    ]
+  },
+  "dictionary_sources": {
+    "commonvoice/dav/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/dav/pages/contribute/common.ftl"
+    },
+    "commonvoice/dav/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/dav/pages/datasets.ftl"
+    },
+    "number-tables/taita.htm": {
+      "language": "Taita",
+      "sha256": "355aaf83ce2277d70be1a58e4d4e0765689236a151eba00e00998808838a6066",
+      "url": "https://www.omniglot.com/language/numbers/taita.htm"
+    },
+    "commonvoice/dav/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/dav/pages/demo.ftl"
+    },
+    "commonvoice/dav/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/dav/pages/profile/info.ftl"
+    },
+    "commonvoice/dav/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/dav/pages/common.ftl"
+    },
+    "commonvoice/dav/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/dav/pages/demo.ftl"
+    },
+    "commonvoice/dav/pages/profile/info.ftl#settings": {
+      "key": "settings",
+      "english": "Settings",
+      "korean": "설정",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/dav/pages/profile/info.ftl"
+    },
+    "commonvoice/dav/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/dav/pages/contribute/common.ftl"
+    },
+    "commonvoice/dav/pages/datasets.ftl#language": {
+      "key": "language",
+      "english": "Language",
+      "korean": "언어",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/dav/pages/datasets.ftl"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/dav/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/dav/pages/profile/info.ftl"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "commonvoice/dav/pages/datasets.ftl#size": {
+      "key": "size",
+      "english": "Size",
+      "korean": "크기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/dav/pages/datasets.ftl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "commonvoice/dav/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/dav/pages/datasets.ftl"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_Kiteto",
+      "subject_role": "언어",
+      "attestation": [
+        "Kiteto",
+        "commonvoice/dav/pages/datasets.ftl#language"
+      ],
+      "sources": {
+        "commonvoice/dav/pages/datasets.ftl#language": {
+          "key": "language",
+          "english": "Language",
+          "korean": "언어",
+          "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/dav/pages/datasets.ftl"
+        }
+      }
+    }
   }
 }

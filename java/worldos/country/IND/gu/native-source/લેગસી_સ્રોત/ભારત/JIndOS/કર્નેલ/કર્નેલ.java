@@ -3,7 +3,7 @@ package ભારત.JIndOS.કર્નેલ;
 
 import ભારત.JIndOS.기억공간.મેમરી_પ્રબંધક;
 import ભારત.JIndOS.기억공간.પેજ_પ્રબંધક;
-import ભારત.JIndOS.입력.입력관리자;
+import ભારત.JIndOS.ઈનપુટ.입력관리자;
 import ભારત.JIndOS.작업.પ્રક્રિયા_મૂલ્ય;
 import ભારત.JIndOS.작업.શેડ્યૂલર;
 import ભારત.JIndOS.체계호출.체계호출;

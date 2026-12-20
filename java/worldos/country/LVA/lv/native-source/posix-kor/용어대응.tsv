@@ -27,7 +27,7 @@ ntohl	ierīce_secība_vesels_skaitlis	FUNCTION_VALUE	32비트 값을 Izpildīt_k
 errno	kļūdas_numurs	mainīgais_VALUE	실패한 C 호출의 양수 Kļūda INDEX	errno.h
 fd	파일서술자	mainīgais_VALUE	Process_VALUE 안의 열린 대상을 식별하는 vesels_skaitlis	Fails_ievadizvade.c
 count	byte_COUNT	mainīgais_VALUE	dati 전송량의 단위가 바이트임을 드러낸다	Fails_ievadizvade.c
-offset	Nobīde_VALUE	mainīgais_VALUE	Project_sakne 위치에 더할 kodēšana_VALUE 있는 거리	Fails_ievadizvade.c
+offset	Nobīde_VALUE	mainīgais_VALUE	Project_sakne 위치에 더할 kodēšana_VALUE 있는 atstatums	Fails_ievadizvade.c
 flags	atvērt_Iestatījumi	mainīgais_VALUE	Fails piekļūt_ievade 방식과 Atvērt Darbība	Fails_ievadizvade.c
 mode	허가	mainīgais_VALUE	ģenerēt 파일에 기록할 허가 bit_VALUE	Fails_ievadizvade.c
 timeout	수신대기밀리초	mainīgais_VALUE	saņemt_VALUE pagaidi_VALUE 시간의 단위를 명시한다	파일서술자관리.java
@@ -41,7 +41,7 @@ generation	세대번호	mainīgais_VALUE	성공한 Store_VALUE 시점의 secība
 포트짧은쓰기	입출력짧은수쓰기	FUNCTION_VALUE	CPU ievadizvade 주소에 16비트를 쓴다	ierīce_VALUE.java
 메모리파일.java	atmiņa_failu_sistēma.java	Fails·formāts_VALUE	주기억 내 Fails 자료와 이름을 관리한다	os/AVOTS
 통신장치.java	tīkls_draiveris.java	Fails·formāts_VALUE	PCI 망장치를 찾아 초기화하고 송수신한다	os/AVOTS
-file I/O	Fails_ievadizvade.c	Fails	C 호출과 kodols_VALUE 파일서술자 호출의 경계	posix-kor/AVOTS/구현
-socket interface	통신종단점.c	Fails	C 소켓과 kodols_VALUE 자료전문 기능의 경계	posix-kor/AVOTS/구현
-syscall bridge	operētājsistēma_Zvani.s	Fails	C 호출 규약과 kodols_VALUE 레지스터 규약의 경계	posix-kor/mašīna
+file I/O	Fails_ievadizvade.c	Fails	C 호출과 kodols_VALUE 파일서술자 호출의 robeža	posix-kor/AVOTS/구현
+socket interface	통신종단점.c	Fails	C 소켓과 kodols_VALUE 자료전문 기능의 robeža	posix-kor/AVOTS/구현
+syscall bridge	operētājsistēma_Zvani.s	Fails	C 호출 규약과 kodols_VALUE 레지스터 규약의 robeža	posix-kor/mašīna
 startup	Sākt_lietotājs_programma.s	Fails	lietotājs 진입점에서 C main을 시작한다	posix-kor/mašīna

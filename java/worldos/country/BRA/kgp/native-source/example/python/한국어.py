@@ -64,4 +64,4 @@ def 화면크기():
 def 그림기다리기():
     return 운영호출(운영체제.wait_key)
 
-밀리초 = 운영체제.ticks_ms
+mĩrisigũnu = 운영체제.ticks_ms

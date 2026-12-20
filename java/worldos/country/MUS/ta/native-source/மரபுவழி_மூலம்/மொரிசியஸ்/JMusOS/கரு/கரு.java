@@ -3,7 +3,7 @@ package மொரிசியஸ்.JMusOS.கரு;
 
 import மொரிசியஸ்.JMusOS.기억공간.நினைவகம்_மேலாளர்;
 import மொரிசியஸ்.JMusOS.기억공간.பக்கம்_மேலாளர்;
-import மொரிசியஸ்.JMusOS.입력.입력관리자;
+import மொரிசியஸ்.JMusOS.உள்ளீடு.입력관리자;
 import மொரிசியஸ்.JMusOS.작업.செயலகம்_மதிப்பு;
 import மொரிசியஸ்.JMusOS.작업.திட்டமிடுநர்;
 import மொரிசியஸ்.JMusOS.체계호출.체계호출;

@@ -127,3 +127,5 @@ int sprintf(char*结果数据,const char*文件条目,...){va_list 首位值;va_
 int vfprintf(FILE*流值,const char*文件条目,va_list 首位值){char 第二值[2048];int 项目个数=vsnprintf(第二值,sizeof(第二值),文件条目,首位值);if(项目个数>2047)项目个数=2047;return fwrite(第二值,1,项目个数,流值)==(size_t)项目个数?项目个数:-1;}
 int fprintf(FILE*流值,const char*文件条目,...){va_list 首位值;va_start(首位值,文件条目);int 已返回值=vfprintf(流值,文件条目,首位值);va_end(首位值);return 已返回值;}
 int printf(const char*文件条目,...){va_list 首位值;va_start(首位值,文件条目);int 已返回值=vfprintf(stdout,文件条目,首位值);va_end(首位值);return 已返回值;}
+
+extern __typeof__(C输出) cc_output __attribute__((alias("C输出")));

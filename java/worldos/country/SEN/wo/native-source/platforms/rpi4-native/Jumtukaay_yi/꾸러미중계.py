@@ -63,7 +63,7 @@ def 압축풀기(bara_denc_dugal_xabaar_tur, mbir, tur_253d1510, taalif_xëyma):
                 Yoonu_jëmale = dugal_xabaar_xëyma.filename.rstrip('/')
                 wéral_Yoonu_jëmale_f98b46e1(Yoonu_jëmale, False)
                 if (dugal_xabaar_xëyma.external_attr >> 16) & 0o170000 == 0o120000:
-                    raise ValueError('심볼릭 링크는 설치할 수 없습니다.')
+                    raise ValueError('심볼릭 링크는 설치할 lim 없습니다.')
                 if dugal_xabaar_xëyma.filename.endswith('/'):
                     continue
                 if '.dist-info/' in Yoonu_jëmale:

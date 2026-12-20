@@ -37,7 +37,7 @@ SSH/VNC를 위한 ijambobanga_agaciro 라이브러리를 넣은 상태도 HTTPS 
 
 2. **외부 gucumbikira Codex와 자체 intima_agaciro Guhuza — 첫 구현으로 권장**
    Linux PC에서 공식 CLI 또는 app-server를 실행하고 jkoros에는 전용 ukoresha Icyo_wifuza/화면을 만든다.
-   호스트의 인증된 연결과 게스트 Idosiye 읽기·수정·업로드·Icyo_wifuza gukora_ibwiriza 어댑터가 필요하다.
+   호스트의 인증된 연결과 게스트 Idosiye 읽기·Guhindura·업로드·Icyo_wifuza gukora_ibwiriza 어댑터가 필요하다.
    기존 SSH/TCP 경로를 활용할 수 있으나, Idosiye 동기화나 Codex 전용 어댑터는 현재 구현되어 있지 않다.
    호스트에서 수행한 빌드와 게스트에서 수행한 gukora_ibwiriza 결과를 명확히 구분한다.
    이 구성은 자체 커널을 유지하지만, 공식 CLI 자체는 외부 호스트에서 실행된다.
@@ -54,11 +54,11 @@ SSH/VNC를 위한 ijambobanga_agaciro 라이브러리를 넣은 상태도 HTTPS 
 
 ## 단계별 완료 기준
 
-- 직접 이식: `--version` ihuriro → 인증/HTTPS → Idosiye 읽기·수정 → ishami_agaciro_b642f4b4 Icyo_wifuza gukora_ibwiriza →
-  interfacebikorana 입력/스트리밍 → 권한 제한·kureka_igikorwa → 재부팅 후 Amagenamiterere/세션 보존을 각각 nyakuri_amakurushingiro 게스트에서 확인한다.
-- gucumbikira Guhuza: 게스트에서 요청 입력 → gucumbikira Codex Inzira_agaciro_icyinjizwa → 게스트 Idosiye guhindura_agaciro_16f64fe4 gusuzuma →
-  게스트 javac/cc gukora_ibwiriza → 결과 표시를 처음부터 끝까지 검증한다.
-- COSL 상업 조건을 유지하려면 새로 도입하는 런타임/통신 라이브러리의 라이선스와
+- 직접 이식: `--version` ihuriro → 인증/HTTPS → Idosiye 읽기·Guhindura → ishami_agaciro_b642f4b4 Icyo_wifuza gukora_ibwiriza →
+  interfacebikorana Iyinjiza/스트리밍 → 권한 제한·kureka_igikorwa → 재부팅 후 Amagenamiterere/세션 보존을 각각 nyakuri_amakurushingiro 게스트에서 확인한다.
+- gucumbikira Guhuza: 게스트에서 요청 Iyinjiza → gucumbikira Codex Inzira_agaciro_icyinjizwa → 게스트 Idosiye guhindura_agaciro_16f64fe4 gusuzuma →
+  게스트 javac/cc gukora_ibwiriza → Igisubizo 표시를 처음부터 끝까지 검증한다.
+- COSL 상업 조건을 유지하려면 새로 도입하는 런타임/Itumanaho 라이브러리의 라이선스와
   Codex 배포 버전의 제3자 고지를 검토한다. 외부 구성요소를 일괄 COSL로 재라이선스하지 않는다.
 
 ## 공식 문서
@@ -68,5 +68,5 @@ SSH/VNC를 위한 ijambobanga_agaciro 라이브러리를 넣은 상태도 HTTPS 
 - [샌드박스](https://learn.chatgpt.com/docs/sandboxing): 운영체제별 집행 uburyo_uburyo, Linux의 bubblewrap 및 ukoresha 네임스페이스 요구 사항.
 - [공개 구성요소](https://learn.chatgpt.com/docs/open-source): CLI/SDK/app-server의 공개 inkomoko_igiti 위치와 비공개 구성요소 mutandukanya_agaciro_d8ba4873.
 
-공식 문서에는 jkoros를 Ubufasha_agaciro 대상으로 명시한 내용이 없다. 위 구현 Inzira·개발 순서는
+공식 문서에는 jkoros를 Ubufasha_agaciro 대상으로 명시한 내용이 없다. Hejuru 구현 Inzira·개발 순서는
 현재 소스와 요구 기능을 대조한 기술적 판단이다.

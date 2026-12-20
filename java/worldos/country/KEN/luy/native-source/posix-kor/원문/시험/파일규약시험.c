@@ -92,10 +92,10 @@ int main(int 인수개수, char **인수목록) {
     확인(inet_pton(AF_INET, "01.0.0.1", &주소) == 0);
     확인(inet_ntop(AF_INET, &주소, 주소글, 3) == NULL && errno == ENOSPC);
     확인(ntohs(htons(12345)) == 12345 && ntohl(htonl(0x89abcdef)) == 0x89abcdef);
-    int 보관[8], 개수 = 0; char 이름[] = "slot0";
+    int 보관[8], 개수 = 0; char lisina[] = "slot0";
     for (int 번호 = 0; 번호 < 8; 번호++) {
-        이름[4] = '0' + 번호;
-        int 열린파일 = open(이름, O_RDWR | O_CREAT | O_EXCL, 0600);
+        lisina[4] = '0' + 번호;
+        int 열린파일 = open(lisina, O_RDWR | O_CREAT | O_EXCL, 0600);
         if (열린파일 < 0) { 확인(errno == ENOSPC); break; }
         보관[개수++] = 열린파일;
     }
@@ -106,8 +106,8 @@ int main(int 인수개수, char **인수목록) {
     파일 = open("held-slot", O_RDWR | O_CREAT | O_EXCL, 0600);
     확인(파일 >= 0 && close(파일) == 0 && unlink("held-slot") == 0);
     for (int 번호 = 1; 번호 < 개수; 번호++) {
-        이름[4] = '0' + 번호;
-        확인(close(보관[번호]) == 0 && unlink(이름) == 0);
+        lisina[4] = '0' + 번호;
+        확인(close(보관[번호]) == 0 && unlink(lisina) == 0);
     }
     확인(fsync(-1) == -1 && errno == EBADF);
     확인(fsync(1) == -1 && errno == EINVAL);

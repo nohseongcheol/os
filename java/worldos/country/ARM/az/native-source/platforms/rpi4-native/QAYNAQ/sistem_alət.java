@@ -74,9 +74,9 @@ public final class sistem_alət {
         }
         단말.Yazma("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
-    static boolean gözlə_vəziyyət(int 밀리초) {
-        int İcra_Et=lövhə.밀리초();
-        while(lövhə.밀리초()-İcra_Et<밀리초) {
+    static boolean gözlə_vəziyyət(int millisaniyə) {
+        int İcra_Et=lövhə.millisaniyə();
+        while(lövhə.millisaniyə()-İcra_Et<millisaniyə) {
             if(셸입출력.대화가능()!=0){int simvol_VALUE_068c2631=lövhə.직렬읽기();if(simvol_VALUE_068c2631==3 || simvol_VALUE_068c2631=='q' || simvol_VALUE_068c2631=='Q' || simvol_VALUE_068c2631==27 || simvol_VALUE_068c2631==-4096)return false;}
             lövhə.YIELD_CPU();
         }
@@ -87,7 +87,7 @@ public final class sistem_alət {
         for(int yerinə_qoymaq_INDEX=1;yerinə_qoymaq_INDEX<element_COUNT();yerinə_qoymaq_INDEX++) {
             if(같음(yerinə_qoymaq_INDEX,"-c")){횟수=rəqəm_VALUE(++yerinə_qoymaq_INDEX,100);if(횟수<1){xəta_VALUE("ping: -c 1..100");return;}}
             else if(같음(yerinə_qoymaq_INDEX,"-W")){제한=rəqəm_VALUE(++yerinə_qoymaq_INDEX,10);if(제한<1){xəta_VALUE("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(hədəf<0)hədəf=yerinə_qoymaq_INDEX;else{xəta_VALUE("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(hədəf<0)hədəf=yerinə_qoymaq_INDEX;else{xəta_VALUE("사용법: ping [-c 횟수] [-W saniyə] IPv4");return;}
         }
         if(hədəf<0 || !주소읽기(hədəf)){xəta_VALUE("ping: an IPv4 address is required (DNS is not configured)");return;}
         int ünvan=ünvan_VALUE, 보낸수=0, RECEIVED_COUNT=0, 누적=0, 최솟값=100000, 최댓값=0;
@@ -96,8 +96,8 @@ public final class sistem_alət {
         for(int ardıcıllıq_VALUE=1;ardıcıllıq_VALUE<=횟수 && 계속;ardıcıllıq_VALUE++) {
             int 처리값=lövhə.göndərmək_video_münasibət(ünvan,ardıcıllıq_VALUE);
             if(처리값<0){XƏTA(처리값);break;}보낸수++;
-            int İcra_Et=lövhə.밀리초();
-            while(lövhə.응답읽기(0)==-11 && lövhə.밀리초()-İcra_Et<제한)if(!gözlə_vəziyyət(1)){계속=false;break;}
+            int İcra_Et=lövhə.millisaniyə();
+            while(lövhə.응답읽기(0)==-11 && lövhə.millisaniyə()-İcra_Et<제한)if(!gözlə_vəziyyət(1)){계속=false;break;}
             if(!계속)break;
             if(lövhə.응답읽기(0)==0){
                 int TIME_VALUE=lövhə.응답읽기(1);RECEIVED_COUNT++;누적+=TIME_VALUE;if(TIME_VALUE<최솟값)최솟값=TIME_VALUE;if(TIME_VALUE>최댓값)최댓값=TIME_VALUE;
@@ -109,7 +109,7 @@ public final class sistem_alət {
         if(RECEIVED_COUNT>0){단말.Yazma("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/RECEIVED_COUNT);단말.문자('/');단말.수(최댓값);단말.Yazma(" ms\n");}
         명령해석기.ölçü=계속?(RECEIVED_COUNT==0?1:0):130;
     }
-    static void göstərmək_Fəaliyyət() { 단말.Yazma("up ");단말.수(lövhə.밀리초()/1000);단말.Yazma(" seconds\n"); }
+    static void göstərmək_Fəaliyyət() { 단말.Yazma("up ");단말.수(lövhə.millisaniyə()/1000);단말.Yazma(" seconds\n"); }
     static void göstərmək_Yaddaş() {
         수항목("ARM RAM KiB (firmware): ",lövhə.sorğu_sistem(0,0));
         수항목("Kernel image+BSS+stack KiB: ",lövhə.sorğu_sistem(1,0));
@@ -123,7 +123,7 @@ public final class sistem_alət {
     }
     static void göstərmək_Tasks() {
         단말.Yazma("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.Yazma("1 - RUN - - ");단말.수(lövhə.밀리초());단말.Yazma(" kernel/shell\n");
+        단말.Yazma("1 - RUN - - ");단말.수(lövhə.millisaniyə());단말.Yazma(" kernel/shell\n");
         for(int INDEX=1;INDEX<3;INDEX++)if(lövhə.tapşırıq_vəziyyət(INDEX)>0){단말.수(INDEX+1);단말.Yazma(" - READY 64 - - kernel-task\n");}
         for(int INDEX=0;INDEX<4;INDEX++){
             int vəziyyət_VALUE=lövhə.sorğu_sistem(20,INDEX);if(vəziyyət_VALUE==0)continue;
@@ -153,7 +153,7 @@ public final class sistem_alət {
     }
     static void göstərmək_kömək() {
         단말.Yazma("--- Network / system commands ---\n");
-        for(int INDEX=0;INDEX<12;INDEX++){단말.Yazma(표준말(INDEX));단말.Yazma(" / ");단말.Yazma(관리명령.Söz_SMS(INDEX));단말.Yazma(" : ");단말.Yazma(관리명령.설명(INDEX));단말.문자(10);}
+        for(int INDEX=0;INDEX<12;INDEX++){단말.Yazma(표준말(INDEX));단말.Yazma(" / ");단말.Yazma(관리명령.Söz_SMS(INDEX));단말.Yazma(" : ");단말.Yazma(관리명령.İzah(INDEX));단말.문자(10);}
         단말.Yazma("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.Yazma("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.Yazma("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

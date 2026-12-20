@@ -27,8 +27,8 @@ def keyra_skipun():
     starfskraftur_VALUE = threading.Thread(target=되보내기, daemon=True)
     starfskraftur_VALUE.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            vél = sýndar_vél(Staðsetning / ('build/kernel.' + 종류), 종류)
+        for stíll in ('elf', 'iso'):
+            vél = sýndar_vél(Staðsetning / ('build/kernel.' + stíll), stíll)
             try:
                 for ítrekun_VALUE in range(2):
                     vél.Skipun('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
@@ -42,8 +42,8 @@ def keyra_skipun():
                 vél.Skipun('javac Hello.java', ['Exit: 0'])
                 vél.Skipun('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 vél.Skipun('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                NIÐURSTAÐA[종류] = vél.LOG_lína.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX Skrá/공유 Staðsetning/삭제 수명/slóð verja_VALUE/UDP/표준 입력/기존 Java', flush=True)
+                NIÐURSTAÐA[stíll] = vél.LOG_lína.decode('utf-8', 'replace')
+                print('PASS:', stíll, 'POSIX Skrá/공유 Staðsetning/삭제 수명/slóð verja_VALUE/UDP/표준 Inntak/기존 Java', flush=True)
             finally:
                 vél.Loka()
         assert b'posix-udp' in RECEIVED_gögn and b'truncate' in RECEIVED_gögn and b'' in RECEIVED_gögn

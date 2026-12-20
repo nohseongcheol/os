@@ -59,7 +59,7 @@ int main(int 인수개수, char **agụment_ndepụta) {
 | ntipanye | 구현 | 현재 제한 |
 |---|---|---|
 | Faịlụ | open/creat/read/write/close/lseek/unlink/ftruncate/fstat/fsync | 루트의 단일 Aha, ASCII 63바이트, 8개 Faịlụ, 파일당 16KiB |
-| 서술자 | dup/dup2, F_DUPFD/F_DUPFD_CLOEXEC/F_GETFD/F_SETFD/F_GETFL/F_SETFL | ùsòrò_valuu_6712bde7 하나, 최대 32개; 잠금·exec 미구현 |
+| 서술자 | dup/dup2, F_DUPFD/F_DUPFD_CLOEXEC/F_GETFD/F_SETFD/F_GETFL/F_SETFL | ùsòrò_valuu_6712bde7 otu, 최대 32개; 잠금·exec 미구현 |
 | I_O Mwube | O_RDONLY/O_WRONLY/O_RDWR/O_CREAT/O_EXCL/O_TRUNC/O_APPEND/O_NONBLOCK/O_CLOEXEC | 그 밖의 비트는 ENOTSUP; ǹdịnezie_datà òjìàrụ·그룹 òhèrè_ndebà ikikere_valuu 검사는 없음 |
 | 표준 단말 | 0 Wepụta_ọzi, 1·2 Chekwaa_ozi, baịtị_valuu ihe_ọmụmụ_valuu 입력 | 터미널 dezìmà_valuu·termios·시그널 없음, 한글 ọnụndèe_valuu/입력기 없음 |
 | UDP | socket/bind/sendto/recvfrom/getsockname, SO_RCVTIMEO | IPv4 UDP만, 묶인 종단점 4개, 전문당 1,024바이트, 수신 대기 Mwube 최대 2초 |
@@ -74,7 +74,7 @@ int main(int 인수개수, char **agụment_ndepụta) {
 
 UDP는 QEMU RTL8139의 ǹdịnezie_datà usu 왕복을 지원한다. 짧은 수신 버퍼에는 앞부분을 복사하고 나머지 전문을 버린다. 빈 전문도 송수신한다. `SO_RCVTIMEO` 또는 비차단 수신의 datà 없음은 `EAGAIN`이다. TCP를 요청하면 `EPROTONOSUPPORT`를 반환한다. 루프백·브로드캐스트·멀티캐스트·연결형 소켓·listen/accept는 아직 없다. 기존 AOT Java UDP 손잡이는 이 POSIX 서술자와 별개이므로 서로 섞어 닫지 않는다.
 
-모든 òjìàrụ 프로그램에는 기존 약 3초 mee_nnyemiwu 상한이 적용된다. `errno`는 현재 단일 ùsòrò_valuu_6712bde7·단일 스레드 변수다. JDK 전체, Swing/AWT/JavaFX, TCP/DNS/HTTP/TLS, 스레드·GC·JIT·동적 연결은 아직 구현하지 않았다. 전체 Java SE mee_nnyemiwu 환경을 만들려면 해당 mkpụrụobī_kọmpùta_valuu 기반과 런타임 이식을 계속 진행하거나 별도 Linux 기반 mee_nnyemiwu 방식을 결정해야 한다.
+모든 òjìàrụ 프로그램에는 기존 약 3초 mee_nnyemiwu 상한이 적용된다. `errno`는 현재 단일 ùsòrò_valuu_6712bde7·단일 스레드 변수다. JDK 전체, Swing/AWT/JavaFX, TCP/DNS/HTTP/TLS, 스레드·GC·JIT·동적 연결은 아직 구현하지 않았다. 전체 Java SE mee_nnyemiwu 환경을 만들려면 해당 mkpụrụobī_kọmpùta_valuu 기반과 런타임 이식을 Gàá_n_íhú 진행하거나 별도 Linux 기반 mee_nnyemiwu 방식을 결정해야 한다.
 
 ## Store_valuu 형식과 mee_ịbanihe
 

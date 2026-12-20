@@ -23,9 +23,9 @@ public final class 화면합성 {
     public static int klipp(int 가로, int Vertikali_pożizzjoni, int 폭, int tul_VALUE) {
         if (너비 == 0 || 폭 <= 0 || tul_VALUE <= 0) return 0;
         int RIGHT = 양의길이더하기(가로, 폭), 아래쪽 = 양의길이더하기(Vertikali_pożizzjoni, tul_VALUE);
-        int 왼쪽 = 합성중 != 0 ? 왼경계 : 0, 위쪽 = 합성중 != 0 ? 위경계 : 0;
+        int xellug = 합성중 != 0 ? 왼경계 : 0, 위쪽 = 합성중 != 0 ? 위경계 : 0;
         int 최대가로 = 합성중 != 0 ? 오른경계 : 너비, 최대세로 = 합성중 != 0 ? 아래경계 : 높이;
-        if (가로 < 왼쪽) 가로 = 왼쪽;
+        if (가로 < xellug) 가로 = xellug;
         if (Vertikali_pożizzjoni < 위쪽) Vertikali_pożizzjoni = 위쪽;
         if (RIGHT > 최대가로) RIGHT = 최대가로;
         if (아래쪽 > 최대세로) 아래쪽 = 최대세로;
@@ -54,14 +54,14 @@ public final class 화면합성 {
             if (pointer_bit(가로 + slott_entrata, Vertikali_pożizzjoni + linja, pointer_forma)) return 1;
         return 0;
     }
-    static void wera_pel(int 가로, int Vertikali_pożizzjoni, int 색) {
+    static void wera_pel(int 가로, int Vertikali_pożizzjoni, int kulur) {
         int slott_entrata = 가로 - 포인터가로, linja = Vertikali_pożizzjoni - 포인터세로;
         if (pointer_forma != 0 && slott_entrata >= 0 && linja >= 0 && slott_entrata < 21 && linja < 21) {
-            pointer_Sfond[linja * 21 + slott_entrata] = 색;
-            int punt_VALUE = pointer_pel(slott_entrata, linja); if (punt_VALUE != 0) 색 = punt_VALUE == 2 ? 0xffffff : 0x101010;
+            pointer_Sfond[linja * 21 + slott_entrata] = kulur;
+            int punt_VALUE = pointer_pel(slott_entrata, linja); if (punt_VALUE != 0) kulur = punt_VALUE == 2 ? 0xffffff : 0x101010;
         }
-        if (bord.표시화소읽기(가로, Vertikali_pożizzjoni) != 색) {
-            bord.kiteb_wera_pel(가로, Vertikali_pożizzjoni, 색);
+        if (bord.표시화소읽기(가로, Vertikali_pożizzjoni) != kulur) {
+            bord.kiteb_wera_pel(가로, Vertikali_pożizzjoni, kulur);
             기록아래낱말++; if (기록아래낱말 == 0) 기록위낱말++;
         }
     }
@@ -71,20 +71,20 @@ public final class 화면합성 {
             wera_pel(slott_entrata, linja, 완성그림[(linja - 위경계) * 1920 + slott_entrata]);
         합성중 = 0;
     }
-    public static int pel(int 가로, int Vertikali_pożizzjoni, int 색) {
+    public static int pel(int 가로, int Vertikali_pożizzjoni, int kulur) {
         if (가로 < 0 || Vertikali_pożizzjoni < 0 || 가로 >= 너비 || Vertikali_pożizzjoni >= 높이) return 0;
         if (합성중 != 0) {
             if (가로 >= 왼경계 && 가로 < 오른경계 && Vertikali_pożizzjoni >= 위경계 && Vertikali_pożizzjoni < 아래경계)
-                완성그림[(Vertikali_pożizzjoni - 위경계) * 1920 + 가로] = 색;
-        } else wera_pel(가로, Vertikali_pożizzjoni, 색);
+                완성그림[(Vertikali_pożizzjoni - 위경계) * 1920 + 가로] = kulur;
+        } else wera_pel(가로, Vertikali_pożizzjoni, kulur);
         return 0;
     }
-    public static void 사각그림(int 가로, int Vertikali_pożizzjoni, int 폭, int tul_VALUE, int 색) {
+    public static void 사각그림(int 가로, int Vertikali_pożizzjoni, int 폭, int tul_VALUE, int kulur) {
         if (klipp(가로, Vertikali_pożizzjoni, 폭, tul_VALUE) == 0) return;
         가로 = 잘린범위[0]; Vertikali_pożizzjoni = 잘린범위[1]; 폭 = 잘린범위[2]; tul_VALUE = 잘린범위[3];
         for (int linja = Vertikali_pożizzjoni; linja < Vertikali_pożizzjoni + tul_VALUE; linja++) for (int slott_entrata = 가로; slott_entrata < 가로 + 폭; slott_entrata++) {
-            if (합성중 != 0) 완성그림[(linja - 위경계) * 1920 + slott_entrata] = 색;
-            else wera_pel(slott_entrata, linja, 색);
+            if (합성중 != 0) 완성그림[(linja - 위경계) * 1920 + slott_entrata] = kulur;
+            else wera_pel(slott_entrata, linja, kulur);
         }
     }
     public static void pointer(int 가로, int Vertikali_pożizzjoni, int forma_VALUE) {

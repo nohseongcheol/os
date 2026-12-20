@@ -32,7 +32,7 @@ static intptr_t 리눅스체계호출(gumagamit_frame *file_pagpasok) {
     case 113: {                           /* clock_gettime, MONOTONIC only */
         if (file_pagpasok->magrehistro_data[0] != 1) return -22;
         if (!사용자범위(file_pagpasok->magrehistro_data[1], 16, 1)) return -14;
-        uint64_t 밀리초 = 보드밀리초(), VALUE[2] = {밀리초 / 1000, (밀리초 % 1000) * 1000000};
+        uint64_t milisegundo = 보드밀리초(), VALUE[2] = {milisegundo / 1000, (milisegundo % 1000) * 1000000};
         memcpy((void *)file_pagpasok->magrehistro_data[1], VALUE, sizeof(VALUE)); return 0;
     }
     case 172:                             /* getpid */

@@ -35,13 +35,13 @@ public final class 실행관리 {
         }
     }
 
-    static int FIND_futje(int[] 입력, int Ekzekuto, int gjatësi_VALUE) {
+    static int FIND_futje(int[] Hyrje, int Ekzekuto, int gjatësi_VALUE) {
         if (gjatësi_VALUE <= 0 || gjatësi_VALUE >= 16) return 0;
         for (int INDEX = 0; INDEX < grup_COUNT(); INDEX++) {
             int futje_VALUE = pajisje_VALUE.실행묶음() + 8 + INDEX * 24;
             boolean 같음 = pajisje_VALUE.기억읽기(futje_VALUE + gjatësi_VALUE) == 0;
             for (int karakter_VALUE = 0; karakter_VALUE < gjatësi_VALUE; karakter_VALUE++)
-                if (입력[Ekzekuto + karakter_VALUE] != pajisje_VALUE.기억읽기(futje_VALUE + karakter_VALUE)) 같음 = false;
+                if (Hyrje[Ekzekuto + karakter_VALUE] != pajisje_VALUE.기억읽기(futje_VALUE + karakter_VALUE)) 같음 = false;
             if (같음) return futje_VALUE;
         }
         return 0;
@@ -78,11 +78,11 @@ public final class 실행관리 {
         return 실행가능 ? futje_p_VALUE : -8;
     }
 
-    static int zbatoj_komandë(int[] 입력, int Ekzekuto, int gjatësi_VALUE) {
-        while (Ekzekuto < gjatësi_VALUE && 입력[Ekzekuto] == ' ') Ekzekuto++;
+    static int zbatoj_komandë(int[] Hyrje, int Ekzekuto, int gjatësi_VALUE) {
+        while (Ekzekuto < gjatësi_VALUE && Hyrje[Ekzekuto] == ' ') Ekzekuto++;
         int 끝 = Ekzekuto;
-        while (끝 < gjatësi_VALUE && 입력[끝] != ' ') 끝++;
-        int futje_VALUE = FIND_futje(입력, Ekzekuto, 끝 - Ekzekuto);
+        while (끝 < gjatësi_VALUE && Hyrje[끝] != ' ') 끝++;
+        int futje_VALUE = FIND_futje(Hyrje, Ekzekuto, 끝 - Ekzekuto);
         if (futje_VALUE == 0) return -2;
         int Pozicioni = 수(futje_VALUE + 16), Madhësi = 수(futje_VALUE + 20);
         if (Pozicioni < 8 + grup_COUNT() * 24 || Madhësi < 52 || Pozicioni > pajisje_VALUE.실행묶음크기() - Madhësi) return -8;
@@ -100,14 +100,14 @@ public final class 실행관리 {
         argument_COUNT = 0;
         int Store_VALUE = argument_nis;
         while (끝 < gjatësi_VALUE) {
-            while (끝 < gjatësi_VALUE && 입력[끝] == ' ') 끝++;
+            while (끝 < gjatësi_VALUE && Hyrje[끝] == ' ') 끝++;
             if (끝 == gjatësi_VALUE) break;
             if (argument_COUNT == argument_email.length) return -22;
             Ekzekuto = 끝;
-            while (끝 < gjatësi_VALUE && 입력[끝] != ' ') 끝++;
+            while (끝 < gjatësi_VALUE && Hyrje[끝] != ' ') 끝++;
             argument_email[argument_COUNT++] = Store_VALUE;
             수쓰기(Store_VALUE, 끝 - Ekzekuto);
-            for (int karakter_VALUE = Ekzekuto; karakter_VALUE < 끝; karakter_VALUE++) 수쓰기(Store_VALUE + 4 + (karakter_VALUE - Ekzekuto) * 4, 입력[karakter_VALUE]);
+            for (int karakter_VALUE = Ekzekuto; karakter_VALUE < 끝; karakter_VALUE++) 수쓰기(Store_VALUE + 4 + (karakter_VALUE - Ekzekuto) * 4, Hyrje[karakter_VALUE]);
             Store_VALUE += 4 + (끝 - Ekzekuto) * 4;
         }
         rrjet_Stivë.CLEAN_Proces();

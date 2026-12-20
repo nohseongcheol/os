@@ -296,12 +296,12 @@ public final class 파일서술자관리 {
         }
         int mjera = 자동묶기(기술);
         if (mjera < 0) return mjera;
-        int Pokreni = uređaj_VALUE.밀리초();
+        int Pokreni = uređaj_VALUE.milisekunda();
         while (true) {
             mjera = Mreža_snop.받기(Mreža_hvatište[기술], prijenos_podaci, 1024, 0);
             if (mjera != -11) break;
             if ((Postavke & 64) != 0 || (kreirati_Postavke[기술] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[기술] > 0 && uređaj_VALUE.밀리초() - Pokreni >= 수신대기밀리초[기술]) return -11;
+            if (수신대기밀리초[기술] > 0 && uređaj_VALUE.milisekunda() - Pokreni >= 수신대기밀리초[기술]) return -11;
             if (uređaj_VALUE.사용자남은밀리초() <= 10) return -11;
             uređaj_VALUE.잠시양보();
         }
@@ -326,11 +326,11 @@ public final class 파일서술자관리 {
         실행관리.수쓰기(dužina_adresa, 16);
         return 0;
     }
-    static int 수신대기정하기(int 서술자, int 밀리초) {
+    static int 수신대기정하기(int 서술자, int milisekunda) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[기술] = 밀리초;
+        if (milisekunda < 0 || milisekunda > 2000) return -22;
+        수신대기밀리초[기술] = milisekunda;
         return 0;
     }
 }

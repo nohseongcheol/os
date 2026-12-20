@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) Nástroje/exportovať_SDK.py
 
-.PHONY: 모두 zostava_systém Vykonať_príkaz 시험 통신 počítač_zobraziť IMAGE_VALUE Development_Kit
+.PHONY: 모두 zostava_systém Vykonať_príkaz 시험 Komunikácia počítač_zobraziť IMAGE_VALUE Development_Kit
 모두: all
 zostava_systém: build
 Vykonať_príkaz: run
 시험: test
-통신: network
+Komunikácia: network
 počítač_zobraziť: desktop
 IMAGE_VALUE: image
 Development_Kit: sdk

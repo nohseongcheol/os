@@ -14,13 +14,13 @@ class eco_Servidores:
             def handle(자신):
                 자신.request.settimeout(5);datos=bytearray()
                 while b'\n' not in datos and len(datos)<=512:
-                    조각=자신.request.recv(512)
-                    if not 조각:return
-                    datos.extend(조각)
+                    fragmento=자신.request.recv(512)
+                    if not fragmento:return
+                    datos.extend(fragmento)
                 수신됨.append(('tcp',bytes(datos)));자신.request.sendall(datos)
         class 전문요청처리(socketserver.BaseRequestHandler):
             def handle(자신):
-                datos,소켓=자신.request;수신됨.append(('udp',datos));소켓.sendto(datos,자신.client_address)
+                datos,Socket=자신.request;수신됨.append(('udp',datos));Socket.sendto(datos,자신.client_address)
         자신.conexión_control=socketserver.ThreadingTCPServer(('127.0.0.1',TCP_porto),agarradoira_conexión_solicitude)
         try:자신.전문제어=socketserver.ThreadingUDPServer(('127.0.0.1',UDP_porto),전문요청처리)
         except Exception:자신.conexión_control.server_close();raise

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""faktinis_duomenys ring 3 ELF/organizuoti UDP 왕복/apsaugoti_VALUE KLAIDA/TIME_VALUE 제한/잘못된 ELF를 검증한다."""
+"""faktinis_duomenys ring 3 ELF/organizuoti UDP 왕복/apsaugoti_VALUE KLAIDA/TIME_VALUE Riba/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -47,8 +47,8 @@ class VM:
             self.Užverti()
             raise
 
-    def laukimo_būsena(self, 문구, Paleisti=0, 제한=15):
-        끝 = time.monotonic() + 제한
+    def laukimo_būsena(self, 문구, Paleisti=0, Riba=15):
+        끝 = time.monotonic() + Riba
         while time.monotonic() < 끝:
             if 문구.encode() in self.LOG_RECORD[Paleisti:]:
                 return self.LOG_RECORD[Paleisti:].decode('utf-8', 'replace')
@@ -220,7 +220,7 @@ def Vykdyti_komanda():
                     mašina.Komanda('run ' + Pavadinimas_2, ['Exit: ' + str(Būsena_VALUE)])
                     mašina.Komanda('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 REZULTATAS['protection'] = mašina.LOG_RECORD.decode()
-                print('PASS: naudotojas atmintis_duomenys/aparatūra_jungtis 격리, 잘못된 rodyklė/ELF, CPU išimtis, 무한 sprintas_VALUE 제한', flush=True)
+                print('PASS: naudotojas atmintis_duomenys/aparatūra_jungtis 격리, 잘못된 rodyklė/ELF, CPU išimtis, 무한 sprintas_VALUE Riba', flush=True)
             finally:
                 (Pozicija / 'build/보호시험-last.log').write_bytes(mašina.LOG_RECORD)
                 mašina.Užverti()

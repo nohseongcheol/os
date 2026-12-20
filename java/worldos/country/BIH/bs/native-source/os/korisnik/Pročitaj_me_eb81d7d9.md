@@ -1,6 +1,6 @@
 # 셸에서 실행하는 korisnik 프로그램과 UDP
 
-게스트에서 일반적인 `main(String[] args)` 형식의 소스를 직접 작성하고 컴파일하려면 [제한형 Java 개발 operativno_okruženje Pročitaj_me_eb81d7d9](../../문서/자바개발환경.md)를 참고한다. 아래의 네이티브 ELF 개발과 별도로 `javac FILE.java`, `java CLASS`를 제공한다.
+게스트에서 일반적인 `main(String[] args)` 형식의 소스를 직접 작성하고 컴파일하려면 [제한형 Java 개발 operativno_okruženje Pročitaj_me_eb81d7d9](../../Dokumentacija/자바개발환경.md)를 참고한다. 아래의 네이티브 ELF 개발과 별도로 `javac FILE.java`, `java CLASS`를 제공한다.
 
 ## 바로 Izvrši_komanda
 
@@ -20,7 +20,7 @@ cd /home/user/jkoros
 make run
 ```
 
-게스트의 `jkoros>` 프롬프트에 입력:
+게스트의 `jkoros>` 프롬프트에 Ulaz:
 
 ```text
 apps
@@ -40,7 +40,7 @@ run stress 9000
 
 ## 새 Java program_f5044b9b 추가
 
-`예제/내프로그램.java`를 Dalje_stavka 형식으로 만든다. 진입점은 Argumenti 없는 `static int` 또는 `static void` 함수다. 인수는 korisnik API로 조회한다.
+`Primjeri/내프로그램.java`를 Dalje_stavka 형식으로 만든다. 진입점은 Argumenti 없는 `static int` 또는 `static void` 함수다. 인수는 korisnik API로 조회한다.
 
 ```java
 public final class 내프로그램 {
@@ -55,7 +55,7 @@ public final class 내프로그램 {
 
 ```make
 APP_NAMES += mine
-APP_SOURCE_mine := korisnik/예제/내프로그램.java
+APP_SOURCE_mine := korisnik/Primjeri/내프로그램.java
 APP_ENTRY_mine := 내프로그램.Pokreni
 ```
 
@@ -67,21 +67,21 @@ make iso
 make run
 ```
 
-새로 부팅한 셸에서 `run mine`을 실행한다. 이미 Izvrši_komanda 중인 VM에는 verzija_sistem 결과가 자동 반영되지 않는다. program_f5044b9b 이름은 trenutno_stavka 셸의 ASCII 입력 제한에 맞춘 1~15자의 소문자 이름이며 Java klasa_VALUE·FUNCTION_VALUE·변수에는 한국어를 쓴다. 최대 32개 program_f5044b9b, 한 Izvrši_komanda 파일은 최대 2MiB다.
+새로 부팅한 셸에서 `run mine`을 실행한다. 이미 Izvrši_komanda 중인 VM에는 verzija_sistem 결과가 자동 반영되지 않는다. program_f5044b9b 이름은 trenutno_stavka 셸의 ASCII Ulaz 제한에 맞춘 1~15자의 소문자 이름이며 Java klasa_VALUE·FUNCTION_VALUE·변수에는 한국어를 쓴다. Maksimum 32개 program_f5044b9b, 한 Izvrši_komanda 파일은 Maksimum 2MiB다.
 
 독립 ELF만 컴파일할 수도 있다.
 
 ```sh
 cd /home/user/jkoros
 python3 compiler/컴파일러.py --target user --entry 인사.Pokreni \
-    -o os/build/apps/hello.elf os/korisnik/선언/korisnik.java os/korisnik/예제/인사.java
+    -o os/build/apps/hello.elf os/korisnik/선언/korisnik.java os/korisnik/Primjeri/인사.java
 ```
 
 `--target user`는 **jkoros 전용 ABI**다. Linux 대상과 시스템 호출 번호가 다르므로 organizator 터미널에서 직접 실행하면 안 된다. `.class`는 별도 `java CLASS` 명령의 Podrška_VALUE isječak 안에서 실행한다. `.jar`와 일반 Linux Izvrši_komanda 파일은 지원하지 않는다.
 
 ## korisnik 네트워크 API
 
-선언은 `선언/korisnik.java`에 있다. `poslati_podaci`/`자료받기`의 `int[]` stavka_element 한 개는 bajt_VALUE 하나(0~255)를 나타낸다. 한 데이터그램의 최대 podaci 길이는 1,024바이트다.
+선언은 `선언/korisnik.java`에 있다. `poslati_podaci`/`자료받기`의 `int[]` stavka_element 한 개는 bajt_VALUE jedan(0~255)를 나타낸다. 한 데이터그램의 Maksimum podaci 길이는 1,024바이트다.
 
 ```java
 int hvatište_VALUE = korisnik.kreirati_Mreža(0); // 0: 임시 lokalni_opseg UDP port_VALUE 자동 izbor_VALUE
@@ -92,13 +92,13 @@ int RECEIVED_dužina = korisnik.자료받기(hvatište_VALUE, podaci, 1500);
 korisnik.zatvoriti_Mreža(hvatište_VALUE);
 ```
 
-stvaran_podaci 프로그램에서는 Otvori·poslati·받기의 음수 반환값을 각각 검사한다. 완성된 예제는 `예제/자료통신.java`에 있다. `자료받기`의 čekaj_VALUE 시간은 0~2,000밀리초이며 0은 즉시 반환이다. 받은 데이터그램이 배열보다 크면 해당 데이터그램을 버리고 `-90`을 반환한다. 창구당 수신 대기열은 한 개뿐이므로 추가 도착분은 버린다. `보낸주소`와 `보낸창구`로 마지막으로 받은 상대를 조회한다.
+stvaran_podaci 프로그램에서는 Otvori·poslati·받기의 음수 반환값을 각각 검사한다. 완성된 예제는 `Primjeri/자료통신.java`에 있다. `자료받기`의 čekaj_VALUE 시간은 0~2,000밀리초이며 0은 즉시 반환이다. 받은 데이터그램이 배열보다 크면 해당 데이터그램을 버리고 `-90`을 반환한다. 창구당 수신 대기열은 한 개뿐이므로 추가 도착분은 버린다. `보낸주소`와 `보낸창구`로 마지막으로 받은 상대를 조회한다.
 
 | 반환값 | 의미 |
 | --- | --- |
 | 0 이상 | hvatište_VALUE·proces_VALUE_unos dužina_VALUE·성공 등 해당 함수의 mjera |
 | -5 | uređaj_VALUE poslati_VALUE neuspjeh_VALUE |
-| -9 | 잘못되었거나 닫힌 통신 hvatište_VALUE |
+| -9 | 잘못되었거나 닫힌 Komunikacija hvatište_VALUE |
 | -11 | 비차단 받기에서 도착한 podaci 없음 |
 | -14 | korisnik pokazivač/niz_VALUE isječak GRESKA |
 | -19 | Podrška_VALUE NIC 없음 |
@@ -131,15 +131,15 @@ ljuska run → JKAP에서 ELF ovjeriti·적재 → ring 3 korisnik program_f5044
 | 2 / 3 | Argumenti stavka_COUNT / Argumenti string_VALUE adresa |
 | 10 | UDP Otvori |
 | 11 | UDP poslati(hvatište_VALUE, IP, odredište_VALUE port_VALUE, niz_VALUE adresa, dužina_VALUE) |
-| 12 | UDP 받기(hvatište_VALUE, niz_VALUE adresa, 제한 밀리초) |
+| 12 | UDP 받기(hvatište_VALUE, niz_VALUE adresa, 제한 milisekunda) |
 | 13 | UDP Zatvori |
 | 14 | lokalni_opseg IP adresa |
 | 15 / 16 | 마지막 peer_VALUE IP / UDP port_VALUE |
 | 20 | RAM Fajl Čitaj(Naziv int[] adresa, Ispis int[] adresa) |
-| 21 | RAM Fajl Piši(Naziv int[] adresa, 입력 int[] adresa, bajt_VALUE dužina_VALUE) |
+| 21 | RAM Fajl Piši(Naziv int[] adresa, Ulaz int[] adresa, bajt_VALUE dužina_VALUE) |
 | 22 | UTF-16 kod_VALUE lekcija_VALUE 문자 Ispis(0~65535) |
 
-Fajl API는 `korisnik.파일읽기(int[] Naziv, int[] podaci)`와 `korisnik.pisati_fajl(int[] Naziv, int[] podaci, int dužina_VALUE)`다. 이름은 ASCII kod_VALUE niz_VALUE(최대 64칸, 0 izaći_program 또는 niz_VALUE 끝), podaci stavka_element 하나는 한 바이트다. 반환값은 읽거나 쓴 길이이며 Fajl 없음 `-2`, pokazivač GRESKA `-14`, Naziv/dužina_VALUE GRESKA `-22`, Fajl prostor_za_unos_VALUE 부족 `-28`, Veličina 초과 `-90`을 반환한다. 쓰기는 ovjeriti 후 Fajl 전체를 대체한다. `korisnik.pisati_znak_VALUE(int)`는 문자를 단말에 출력한다. Java 프로그램의 일반 `java.io` 구현은 아니다.
+Fajl API는 `korisnik.파일읽기(int[] Naziv, int[] podaci)`와 `korisnik.pisati_fajl(int[] Naziv, int[] podaci, int dužina_VALUE)`다. 이름은 ASCII kod_VALUE niz_VALUE(Maksimum 64칸, 0 izaći_program 또는 niz_VALUE 끝), podaci stavka_element 하나는 한 바이트다. 반환값은 읽거나 쓴 길이이며 Fajl 없음 `-2`, pokazivač GRESKA `-14`, Naziv/dužina_VALUE GRESKA `-22`, Fajl prostor_za_unos_VALUE 부족 `-28`, Veličina 초과 `-90`을 반환한다. 쓰기는 ovjeriti 후 Fajl 전체를 대체한다. `korisnik.pisati_znak_VALUE(int)`는 문자를 단말에 출력한다. Java 프로그램의 일반 `java.io` 구현은 아니다.
 
 `실행권한()`은 시스템 호출이 아니라 korisnik 모드에서 CS의 하위 비트를 직접 읽으므로 stvaran_podaci Izvrši_komanda 권한을 확인한다. jezgro_VALUE hardver_port 접근용 `uređaj_VALUE` native 함수는 korisnik cilj 컴파일에서 거부한다. ELF에 직접 특권 명령을 넣더라도 CPU가 차단한다.
 
@@ -147,7 +147,7 @@ Fajl API는 `korisnik.파일읽기(int[] Naziv, int[] podaci)`와 `korisnik.pisa
 
 - 한 번에 한 프로그램만 실행하며 완료 후 셸로 돌아온다. 백그라운드 Izvrši_komanda, 파이프, 프로세스 간 통신은 없다. Izvrši_komanda 파일은 커널의 Čitaj 전용 JKAP 묶음에서 적재한다. podaci 파일에는 주기억 파일체계와 전용 IDE 보존 형식이 있다.
 - korisnik 가상 adresa `0x04000000..0x043fffff`를 물리 8~12MiB에 연결한다. Izvrši_komanda 영상은 앞 2MiB, 인수는 `0x04300000`부터, 스택은 영역 끝에서 시작한다. jezgro_VALUE identity 페이지는 supervisor 전용이다.
-- 실행마다 4MiB korisnik 영역을 비우고 Fajl 구역을 복사해 BSS·niz_VALUE 영역을 초기화한다. korisnik GC는 없지만 izaći_program 후 Dalje_stavka Izvrši_komanda 때 영역을 재사용한다. 인수는 공백으로 분리한 최대 16개이며 Citat/이스케이프 파싱은 없다.
+- 실행마다 4MiB korisnik 영역을 비우고 Fajl 구역을 복사해 BSS·niz_VALUE 영역을 초기화한다. korisnik GC는 없지만 izaći_program 후 Dalje_stavka Izvrši_komanda 때 영역을 재사용한다. 인수는 공백으로 분리한 Maksimum 16개이며 Citat/이스케이프 파싱은 없다.
 - korisnik 페이지의 kod_VALUE/podaci 분리 Čitaj 전용 Postavke, NX, operand_snop guard, ASLR은 아직 없다. 커널과 korisnik Memorija_podaci·hardver_port dozvola_VALUE 경계를 구현한 초기판이지 보안 인증된 샌드박스는 아니다.
 - PIT 100Hz로 약 3초 Izvrši_komanda 상한을 두며 TIME_VALUE 초과는 `Exit: 124`다. korisnik CPU 예외는 `128 + izuzetak INDEX`(페이지 GRESKA 142, 특권 위반 141), Java niz_VALUE/계산 오류는 101~105다. jezgro_VALUE 오류까지 복구하는 구조는 아니다.
 - 네트워크는 PCI bus 0/function 0의 RTL8139, statični_VALUE IPv4, ARP, UDP만 지원한다. NIC는 폴링하고 송신은 동기식이다. IPv4 단편 재조립·TCP·DNS·DHCP·IPv6·HTTP·TLS·일반 `java.net`은 미지원이다. IPv4 UDP kontrolni_zbir 0은 규약에 따라 허용하고, 그 외 UDP/IP 검사합과 길이는 검증한다.

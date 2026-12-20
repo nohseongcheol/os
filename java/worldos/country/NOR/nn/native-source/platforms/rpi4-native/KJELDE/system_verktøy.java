@@ -74,20 +74,20 @@ public final class system_verktøy {
         }
         단말.Skriv("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
-    static boolean vent_status(int 밀리초) {
-        int Køyr_2=Tavle.밀리초();
-        while(Tavle.밀리초()-Køyr_2<밀리초) {
+    static boolean vent_status(int millisekund) {
+        int Køyr_2=Tavle.millisekund();
+        while(Tavle.millisekund()-Køyr_2<millisekund) {
             if(셸입출력.informasjonsteknologi_interaktiv()!=0){int teikn_VALUE=Tavle.직렬읽기();if(teikn_VALUE==3 || teikn_VALUE=='q' || teikn_VALUE=='Q' || teikn_VALUE==27 || teikn_VALUE==-4096)return false;}
             Tavle.YIELD_CPU();
         }
         return true;
     }
     static void 응답시험() {
-        int 횟수=4, 제한=1000, mål=-1;
+        int 횟수=4, Avgrensing=1000, mål=-1;
         for(int plassere_INDEX=1;plassere_INDEX<vare_COUNT();plassere_INDEX++) {
             if(같음(plassere_INDEX,"-c")){횟수=siffer_VALUE(++plassere_INDEX,100);if(횟수<1){feil_VALUE("ping: -c 1..100");return;}}
-            else if(같음(plassere_INDEX,"-W")){제한=siffer_VALUE(++plassere_INDEX,10);if(제한<1){feil_VALUE("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(mål<0)mål=plassere_INDEX;else{feil_VALUE("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(같음(plassere_INDEX,"-W")){Avgrensing=siffer_VALUE(++plassere_INDEX,10);if(Avgrensing<1){feil_VALUE("ping: -W 1..10 seconds");return;}Avgrensing*=1000;}
+            else if(mål<0)mål=plassere_INDEX;else{feil_VALUE("사용법: ping [-c 횟수] [-W sekund] IPv4");return;}
         }
         if(mål<0 || !주소읽기(mål)){feil_VALUE("ping: an IPv4 address is required (DNS is not configured)");return;}
         int ADDRESS=ADDRESS_VALUE, 보낸수=0, RECEIVED_COUNT=0, 누적=0, 최솟값=100000, 최댓값=0;
@@ -96,8 +96,8 @@ public final class system_verktøy {
         for(int rekkjefølgje_VALUE=1;rekkjefølgje_VALUE<=횟수 && 계속;rekkjefølgje_VALUE++) {
             int 처리값=Tavle.응답보내기(ADDRESS,rekkjefølgje_VALUE);
             if(처리값<0){FEIL(처리값);break;}보낸수++;
-            int Køyr_2=Tavle.밀리초();
-            while(Tavle.응답읽기(0)==-11 && Tavle.밀리초()-Køyr_2<제한)if(!vent_status(1)){계속=false;break;}
+            int Køyr_2=Tavle.millisekund();
+            while(Tavle.응답읽기(0)==-11 && Tavle.millisekund()-Køyr_2<Avgrensing)if(!vent_status(1)){계속=false;break;}
             if(!계속)break;
             if(Tavle.응답읽기(0)==0){
                 int TIME_VALUE=Tavle.응답읽기(1);RECEIVED_COUNT++;누적+=TIME_VALUE;if(TIME_VALUE<최솟값)최솟값=TIME_VALUE;if(TIME_VALUE>최댓값)최댓값=TIME_VALUE;
@@ -109,7 +109,7 @@ public final class system_verktøy {
         if(RECEIVED_COUNT>0){단말.Skriv("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/RECEIVED_COUNT);단말.문자('/');단말.수(최댓값);단말.Skriv(" ms\n");}
         명령해석기.forretningsmål=계속?(RECEIVED_COUNT==0?1:0):130;
     }
-    static void vise_Aktivitet() { 단말.Skriv("up ");단말.수(Tavle.밀리초()/1000);단말.Skriv(" seconds\n"); }
+    static void vise_Aktivitet() { 단말.Skriv("up ");단말.수(Tavle.millisekund()/1000);단말.Skriv(" seconds\n"); }
     static void vise_Minne() {
         수항목("ARM RAM KiB (firmware): ",Tavle.spørjing_system(0,0));
         수항목("Kernel image+BSS+stack KiB: ",Tavle.spørjing_system(1,0));
@@ -123,7 +123,7 @@ public final class system_verktøy {
     }
     static void vise_Tasks() {
         단말.Skriv("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.Skriv("1 - RUN - - ");단말.수(Tavle.밀리초());단말.Skriv(" kernel/shell\n");
+        단말.Skriv("1 - RUN - - ");단말.수(Tavle.millisekund());단말.Skriv(" kernel/shell\n");
         for(int INDEX=1;INDEX<3;INDEX++)if(Tavle.oppgåve_status(INDEX)>0){단말.수(INDEX+1);단말.Skriv(" - READY 64 - - kernel-task\n");}
         for(int INDEX=0;INDEX<4;INDEX++){
             int status_VALUE=Tavle.spørjing_system(20,INDEX);if(status_VALUE==0)continue;
@@ -153,7 +153,7 @@ public final class system_verktøy {
     }
     static void vise_hjelp() {
         단말.Skriv("--- Network / system commands ---\n");
-        for(int INDEX=0;INDEX<12;INDEX++){단말.Skriv(표준말(INDEX));단말.Skriv(" / ");단말.Skriv(관리명령.Word_SMS(INDEX));단말.Skriv(" : ");단말.Skriv(관리명령.설명(INDEX));단말.문자(10);}
+        for(int INDEX=0;INDEX<12;INDEX++){단말.Skriv(표준말(INDEX));단말.Skriv(" / ");단말.Skriv(관리명령.Word_SMS(INDEX));단말.Skriv(" : ");단말.Skriv(관리명령.Skildring(INDEX));단말.문자(10);}
         단말.Skriv("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.Skriv("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.Skriv("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

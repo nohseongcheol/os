@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.ജാവ.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -31,10 +31,10 @@ public class 통합시험 {
         പരിശോധിക്കുക(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("സാധൂകരിക്കുക"); }
         catch (IOException ഒഴിവാക്കൽ) { പരിശോധിക്കുക(ഒഴിവാക്കൽ.getMessage().equals("സാധൂകരിക്കുക"), "EXCEPTION"); }
-        AtomicInteger 합 = new AtomicInteger();
-        Thread ത്രെഡ്_മൂല്യം = 작업.നടപ്പിലാക്കുക("한글 ത്രെഡ്_മൂല്യം", () -> 합.set(123));
+        AtomicInteger തുക = new AtomicInteger();
+        Thread ത്രെഡ്_മൂല്യം = 작업.നടപ്പിലാക്കുക("한글 ത്രെഡ്_മൂല്യം", () -> തുക.set(123));
         작업.기다리기(ത്രെഡ്_മൂല്യം);
-        പരിശോധിക്കുക(합.get() == 123, "THREAD");
+        പരിശോധിക്കുക(തുക.get() == 123, "THREAD");
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
         try (ServerSocket സെര്_വര്_മൂല്യം = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> മറുപടി_നൽകുക = 일꾼.submit(() -> {
@@ -47,7 +47,7 @@ public class 통합시험 {
                     소켓.getOutputStream().write(മുഖ്യ_പാഠം);
                 } catch (IOException പിശക്) { throw new UncheckedIOException(പിശക്); }
             });
-            പരിശോധിക്കുക(통신.가져오기(URI.create("http://127.0.0.1:" + സെര്_വര്_മൂല്യം.getLocalPort()), Duration.ofSeconds(30)).body().equals(പദാവലി), "HTTP_TCP");
+            പരിശോധിക്കുക(ആശയവിനിമയം.가져오기(URI.create("http://127.0.0.1:" + സെര്_വര്_മൂല്യം.getLocalPort()), Duration.ofSeconds(30)).body().equals(പദാവലി), "HTTP_TCP");
             മറുപടി_നൽകുക.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         പരിശോധിക്കുക(new ProcessBuilder("/bin/echo", "പ്രോസസ്_മൂല്യം").start().waitFor() == 0, "PROCESS");

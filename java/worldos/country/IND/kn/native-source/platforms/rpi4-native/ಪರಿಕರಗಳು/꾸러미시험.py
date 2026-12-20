@@ -54,9 +54,9 @@ def ಖಾಲಿ_ಪೋರ್ಟ್_ಸಂಖ್ಯೆ():
 def ಚಲಾಯಿಸು_2():
     ಪಾರ್ಸರ್_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     ಪಾರ್ಸರ್_48ee4b1b.add_argument('--host-only', action='store_true')
-    인수 = ಪಾರ್ಸರ್_48ee4b1b.parse_args()
+    ಆರ್ಗ್ಯುಮೆಂಟುಗಳು = ಪಾರ್ಸರ್_48ee4b1b.parse_args()
     ಚೆಕ್_ಹೋಸ್ಟ್()
-    if 인수.host_only:
+    if ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.host_only:
         return
     ಮಾಪನ_ಹಾದಿ = ಬಿಂಬಿಸು_ಮೂಲ/'build/verification/pip'
     ಮಾಪನ_ಹಾದಿ.mkdir(parents=True, exist_ok=True)
@@ -69,8 +69,8 @@ def ಚಲಾಯಿಸು_2():
     실물기록 = json.loads((ಸಂಗ್ರಹ_ಹಾದಿ/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for ಹೆಸರು, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
-            ('jkoros-space', {'space%d.py' % 수: 'ಮೌಲ್ಯ=1\n' for 수 in range(4)}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import ಸಂಕಲನ_ಚಿಹ್ನೆ\n', '검증꾸러미/계산.py': 'def ಸಂಕಲನ_ಚಿಹ್ನೆ(가,나):\n return 가+나\n'}),
+            ('jkoros-space', {'space%d.py' % ಅಂಕಿ: 'ಮೌಲ್ಯ=1\n' for ಅಂಕಿ in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         ಡೇಟಾ = 시험휠(ಹೆಸರು, 파일들)
         (ಸಂಗ್ರಹ_ಹಾದಿ/(ಹೆಸರು+'==1.0.archive')).write_bytes(ಡೇಟಾ)
@@ -113,17 +113,17 @@ def ಚಲಾಯಿಸು_2():
     try:
         기다리기()
         ಪೂರೈಸು_ಆದೇಶ('pip --help', 'MicroPython ಮೂಲ_ವೃಕ್ಷ 설치기')
-        ಅಪ್_ಲೋಡ್_ಫೈಲ್_ಗಳು('오류시험.py', (ಬಿಂಬಿಸು_ಮೂಲ/'시험/파이썬/한국어오류시험.py').read_bytes())
+        ಅಪ್_ಲೋಡ್_ಫೈಲ್_ಗಳು('오류시험.py', (ಬಿಂಬಿಸು_ಮೂಲ/'시험/ಪೈಥಾನ್_ಪ್ರೋಗ್ರಾಮಿಂಗ್_ಭಾಷೆ/한국어오류시험.py').read_bytes())
         ಪೂರೈಸು_ಆದೇಶ('python 오류시험.py', 'ಕನ್ನಡ ಕಡತ ವಿನಾಯಿತಿ ಖಚಿತಪಡಿಸಿಕೊಳ್ಳು')
         ಪೂರೈಸು_ಆದೇಶ('pip install micropython-bisect==3.3.3 --port '+str(ಪೋರ್ಟ್_ಸಂಖ್ಯೆ), 'ಸ್ಥಾಪಿಸು_ಮೌಲ್ಯ 완료: micropython-bisect 3.3.3')
         ಪೂರೈಸು_ಆದೇಶ('python -c \'from bisect import insort as 순서대로넣기; ಮೌಲ್ಯ=[1,5]; 순서대로넣기(ಮೌಲ್ಯ,3); print(ಮೌಲ್ಯ)\'', '[1, 3, 5]')
         ಪೂರೈಸು_ಆದೇಶ('python -m pip list', 'micropython-bisect 3.3.3')
         ಪೂರೈಸು_ಆದೇಶ('pip install micropython-bisect==3.3.3 --port '+str(ಪೋರ್ಟ್_ಸಂಖ್ಯೆ), '이미 설치됨:')
         ಪೂರೈಸು_ಆದೇಶ('pip install jkoros-fixture==1.0 --port '+str(ಪೋರ್ಟ್_ಸಂಖ್ಯೆ), 'ಸ್ಥಾಪಿಸು_ಮೌಲ್ಯ 완료: jkoros-fixture')
-        ಪೂರೈಸು_ಆದೇಶ('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        ಪೂರೈಸು_ಆದೇಶ('python -c \'from 검증꾸러미 import ಸಂಕಲನ_ಚಿಹ್ನೆ; print(ಸಂಕಲನ_ಚಿಹ್ನೆ(20,22))\'', '\n42\n')
         ಪೂರೈಸು_ಆದೇಶ('pip install jkoros-syntax==1.0 --port '+str(ಪೋರ್ಟ್_ಸಂಖ್ಯೆ), 'ಬಂಡಲ್ ದೋಷ:', 1)
         ಪೂರೈಸು_ಆದೇಶ('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 ದೋಷ 보존")\'', '구문 ದೋಷ 보존')
-        ಅಪ್_ಲೋಡ್_ಫೈಲ್_ಗಳು('공간시험.py', (ಬಿಂಬಿಸು_ಮೂಲ/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        ಅಪ್_ಲೋಡ್_ಫೈಲ್_ಗಳು('공간시험.py', (ಬಿಂಬಿಸು_ಮೂಲ/'시험/ಪೈಥಾನ್_ಪ್ರೋಗ್ರಾಮಿಂಗ್_ಭಾಷೆ/꾸러미공간시험.py').read_bytes())
         ಪೂರೈಸು_ಆದೇಶ('python 공간시험.py '+str(ಪೋರ್ಟ್_ಸಂಖ್ಯೆ), 'ಬಂಡಲ್ 공간 부족 되돌림 ಖಚಿತಪಡಿಸಿಕೊಳ್ಳು')
         ಪೂರೈಸು_ಆದೇಶ('pip uninstall jkoros-fixture', 'ತೆಗೆ_ನಮೂದು 완료: jkoros-fixture')
         ಪೂರೈಸು_ಆದೇಶ('pip uninstall micropython-bisect', 'ತೆಗೆ_ನಮೂದು 완료: micropython-bisect')

@@ -446,7 +446,7 @@ static intptr_t gọiHệThốngBảnĐịa(khungNgườiDùng *mụcTệp) {
 }
 #include "tươngThíchLinux.inc"
 static intptr_t LờiGọiHệThống(khungNgườiDùng *mụcTệp) {
-    network_poll();
+    xemXétMạng();
     return aBILinux ? gọiHệThốngLinux(mụcTệp) : gọiHệThốngBảnĐịa(mụcTệp);
 }
 static void nhânTrảVề(khungNgườiDùng *mụcTệp, int kếtQuả) {
@@ -581,3 +581,14 @@ uintptr_t thẩmĐịnhNgườiDùngBoMạch(void) {
         if (eLFThẩmĐịnhNgườiDùng(cácTệpThựcThiKhôngHợpLệ[chỉSốThứBậc].DữLiệu, cácTệpThựcThiKhôngHợpLệ[chỉSốThứBậc].cỡ) != lỗiTệpThựcThiNgườiDùng) return chỉSốThứBậc + 1;
     return 0;
 }
+
+extern __typeof__(byteDãyĐốiSốBoMạch) board_args_byte __attribute__((alias("byteDãyĐốiSốBoMạch")));
+extern __typeof__(bắtĐầuDãyĐốiSốBoMạch) board_args_begin __attribute__((alias("bắtĐầuDãyĐốiSốBoMạch")));
+extern __typeof__(chạyNgườiDùngBoMạch) board_user_run __attribute__((alias("chạyNgườiDùngBoMạch")));
+extern __typeof__(eLFThẩmĐịnhNgườiDùng) user_validate_elf __attribute__((alias("eLFThẩmĐịnhNgườiDùng")));
+extern __typeof__(khởiTạoGọnHệThốngNgườiDùng) user_system_init __attribute__((alias("khởiTạoGọnHệThốngNgườiDùng")));
+extern __typeof__(ngoạiLệNgườiDùng) user_exception __attribute__((alias("ngoạiLệNgườiDùng")));
+extern __typeof__(thẩmĐịnhNgườiDùngBoMạch) board_user_validate __attribute__((alias("thẩmĐịnhNgườiDùngBoMạch")));
+extern __typeof__(tệpLinuxNgườiDùngBoMạch) board_user_linux_file __attribute__((alias("tệpLinuxNgườiDùngBoMạch")));
+extern __typeof__(tệpNgườiDùngBoMạch) board_user_file __attribute__((alias("tệpNgườiDùngBoMạch")));
+extern __typeof__(điềuKhiểnNgườiDùngBoMạch) board_user_control __attribute__((alias("điềuKhiểnNgườiDùngBoMạch")));

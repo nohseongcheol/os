@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 자체 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 Մուտք·RAM 되돌림을 자체 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -42,34 +42,34 @@ def կտրոն_հոստ():
             pass
         else:
             raise AssertionError('지원하지 않는 wheel을 받아들였습니다.')
-    print('PASS: wheel Ճանապարհ·Չափս·C ընդլայնում_արժեք·의존성 거부')
+    print('PASS: wheel Ճանապարհ·Չափս·C ընդլայնում_արժեք·의존성 Մերժիր')
 
 
 def 빈접속번호():
-    with socket.socket() as 소켓:
-        소켓.bind(('127.0.0.1', 0))
-        return 소켓.getsockname()[1]
+    with socket.socket() as Կոթառ:
+        Կոթառ.bind(('127.0.0.1', 0))
+        return Կոթառ.getsockname()[1]
 
 
 def Գործարկել():
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('--host-only', action='store_true')
-    인수 = 해석기.parse_args()
+    արգումենտ = 해석기.parse_args()
     կտրոն_հոստ()
-    if 인수.host_only:
+    if արգումենտ.host_only:
         return
     չափ_ուղի = արձակել_արմատ/'build/verification/pip'
     չափ_ուղի.mkdir(parents=True, exist_ok=True)
     Պահեստ_ուղի = չափ_ուղի/'cache'
     Պահեստ_ուղի.mkdir(exist_ok=True)
-    # իրական_տվյալ PyPI 배포 Ֆայլ. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
+    # իրական_տվյալ PyPI Բաշխում Ֆայլ. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
     꾸러미저장소(արձակել_արմատ/'build/pip-cache').Պատրաստել('micropython-bisect==3.3.3')
     for պոչ_արժեք in ('.archive', '.json'):
         shutil.copyfile(str(արձակել_արմատ/'build/pip-cache'/('micropython-bisect==3.3.3'+պոչ_արժեք)), str(Պահեստ_ուղի/('micropython-bisect==3.3.3'+պոչ_արժեք)))
     실물기록 = json.loads((Պահեստ_ուղի/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Անուն, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import գումարման_նշան\n', '검증꾸러미/계산.py': 'def գումարման_նշան(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'արժեք=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         տվյալ = 시험휠(Անուն, 파일들)
@@ -78,9 +78,9 @@ def Գործարկել():
             'filename': Անուն.replace('-', '_')+'-1.0-py3-none-any.whl', 'url': 'test-fixture-only', 'sha256': hashlib.sha256(տվյալ).hexdigest()}))
     վավերացնել = {'passed': False, 'kernel_sha256': hashlib.sha256((արձակել_արմատ/'build/kernel8.img').read_bytes()).hexdigest(),
             'external_package': 실물기록, 'checks': []}
-    접속번호 = 빈접속번호()
+    Հանգույցի_թիվը = 빈접속번호()
     Գործընթաց = subprocess.Popen(['python3', str(արձակել_արմատ/'Գործիքներ/կատարել_հրաման.py'), '--network', '--pip', '--pip-offline',
-                '--pip-port', str(접속번호), '--pip-cache', str(Պահեստ_ուղի), '--ftp-port', str(빈접속번호())],
+                '--pip-port', str(Հանգույցի_թիվը), '--pip-cache', str(Պահեստ_ուղի), '--ftp-port', str(빈접속번호())],
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
     ընտրիչ_a916db4e = selectors.DefaultSelector()
     ընտրիչ_a916db4e.register(Գործընթաց.stdout, selectors.EVENT_READ)
@@ -113,18 +113,18 @@ def Գործարկել():
     try:
         기다리기()
         կատարել_հրաման('pip --help', 'MicroPython աղբյուր_ծառ 설치기')
-        վերբեռնել_Նիշքեր('오류시험.py', (արձակել_արմատ/'시험/파이썬/한국어오류시험.py').read_bytes())
+        վերբեռնել_Նիշքեր('오류시험.py', (արձակել_արմատ/'시험/Python/한국어오류시험.py').read_bytes())
         կատարել_հրաման('python 오류시험.py', '한국어 Ֆայլ 예외 հաստատել')
-        կատարել_հրաման('pip install micropython-bisect==3.3.3 --port '+str(접속번호), 'տեղադրել_արժեք 완료: micropython-bisect 3.3.3')
+        կատարել_հրաման('pip install micropython-bisect==3.3.3 --port '+str(Հանգույցի_թիվը), 'տեղադրել_արժեք 완료: micropython-bisect 3.3.3')
         կատարել_հրաման('python -c \'from bisect import insort as 순서대로넣기; արժեք=[1,5]; 순서대로넣기(արժեք,3); print(արժեք)\'', '[1, 3, 5]')
         կատարել_հրաման('python -m pip list', 'micropython-bisect 3.3.3')
-        կատարել_հրաման('pip install micropython-bisect==3.3.3 --port '+str(접속번호), '이미 설치됨:')
-        կատարել_հրաման('pip install jkoros-fixture==1.0 --port '+str(접속번호), 'տեղադրել_արժեք 완료: jkoros-fixture')
-        կատարել_հրաման('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
-        կատարել_հրաման('pip install jkoros-syntax==1.0 --port '+str(접속번호), 'փաթեթ Սխալ:', 1)
+        կատարել_հրաման('pip install micropython-bisect==3.3.3 --port '+str(Հանգույցի_թիվը), '이미 설치됨:')
+        կատարել_հրաման('pip install jkoros-fixture==1.0 --port '+str(Հանգույցի_թիվը), 'տեղադրել_արժեք 완료: jkoros-fixture')
+        կատարել_հրաման('python -c \'from 검증꾸러미 import գումարման_նշան; print(գումարման_նշան(20,22))\'', '\n42\n')
+        կատարել_հրաման('pip install jkoros-syntax==1.0 --port '+str(Հանգույցի_թիվը), 'փաթեթ Սխալ:', 1)
         կատարել_հրաման('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 Սխալ 보존")\'', '구문 Սխալ 보존')
-        վերբեռնել_Նիշքեր('공간시험.py', (արձակել_արմատ/'시험/파이썬/꾸러미공간시험.py').read_bytes())
-        կատարել_հրաման('python 공간시험.py '+str(접속번호), 'փաթեթ 공간 부족 վերադարձնել_կամուրջ հաստատել')
+        վերբեռնել_Նիշքեր('공간시험.py', (արձակել_արմատ/'시험/Python/꾸러미공간시험.py').read_bytes())
+        կատարել_հրաման('python 공간시험.py '+str(Հանգույցի_թիվը), 'փաթեթ 공간 부족 վերադարձնել_կամուրջ հաստատել')
         կատարել_հրաման('pip uninstall jkoros-fixture', 'հեռացնել_մուտքագրում 완료: jkoros-fixture')
         կատարել_հրաման('pip uninstall micropython-bisect', 'հեռացնել_մուտքագրում 완료: micropython-bisect')
         կատարել_հրաման('python -c \'import jkoros; assert jkoros.path_kind("/lib/bisect.py")==0; print("հեռացնել_մուտքագրում հաստատել")\'', 'հեռացնել_մուտքագրում հաստատել')

@@ -7,7 +7,7 @@ public final class kiini {
         return 합;
     }
 
-    static boolean 시험() {
+    static boolean Majaribio() {
         int[] 값들 = new int[4];
         값들[2] = 합계(10);
         int 음수 = -7;
@@ -25,12 +25,12 @@ public final class kiini {
     public static void endesha() {
         문자단말.Andaa();
         문자단말.andika("JKOROS NATIVE JAVA\n");
-        문자단말.andika("자바 기계어 kiini_thamani_0611a8a8 endesha\n");
+        문자단말.andika("Java 기계어 kiini_thamani_0611a8a8 endesha\n");
         if (kifaa_thamani.부팅표식() != 0x2badb002) {
             문자단말.andika("BAD MULTIBOOT MAGIC\n");
             kifaa_thamani.정지();
         }
-        if (!시험()) kifaa_thamani.정지();
+        if (!Majaribio()) kifaa_thamani.정지();
         if (기억공간.위쪽기억크기() < 15360) {
             문자단말.andika("At least 16 MiB RAM required\n");
             kifaa_thamani.정지();

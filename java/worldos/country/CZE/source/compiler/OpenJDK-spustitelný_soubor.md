@@ -1,11 +1,11 @@
 # 일반 Java 클래스의 Provést_příkaz název_souboru Create_položka
 
-OpenJDK 자체를 소스에서 만드는 기능은 [OpenJDK zdroj_strom 빌드와 vlastní jádro_HODNOTA 이식](OpenJDK-zdroj_BLD_A-nativní_jádro-이식.md)의 `openjdk-build` 대상이다. 아래 `openjdk` 대상은 Java 응용프로그램 포장 기능이다.
+OpenJDK 자체를 소스에서 만드는 기능은 [OpenJDK zdroj_strom 빌드와 vlastní jádro_HODNOTA 이식](OpenJDK-zdroj_BLD_A-nativní_jádro-이식.md)의 `openjdk-build` 대상이다. Dole `openjdk` 대상은 Java 응용프로그램 포장 기능이다.
 
 `--target openjdk`는 OpenJDK로 실행하는 네이티브 ELF 실행기와 `.app` data 폴더를 만든다. Java 바이트코드를 모두 기계어로 미리 변환하는 AOT는 아니다. objekt_HODNOTA·상속·인터페이스·výjimka·스레드·리플렉션·람다·표준 라이브러리는 설치된 OpenJDK가 실행하며, 필요한 코드는 JVM의 JIT가 기계어로 컴파일한다.
 
 ```sh
-python3 compiler/kompilátor.py --target openjdk --entry 예제.Main \
+python3 compiler/kompilátor.py --target openjdk --entry příklad.Main \
   -o build/program_f5044b9b build/classes
 ./build/program_f5044b9b "Vpřed_HODNOTA argumenty"
 ```

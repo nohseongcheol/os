@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         선언 = '\n'.join('int ᏧᎬᏩᎶᏗᏯ{} = {};'.format(ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ, ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ) for ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ in range(270))
         덧셈 = '+'.join('ᏧᎬᏩᎶᏗᏯ{}'.format(ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ) for ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ in range(270))
         self.자바대조('public class 시험 { public static int ᎠᎢᏎᏍᏗ() {' + 선언 +
-                    'ᏧᎬᏩᎶᏗᏯ_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'ᏧᎬᏩᎶᏗᏯ269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -197,6 +197,9 @@ class 네이티브시험(unittest.TestCase):
         self.ᎪᏢᏍᎩ_ᎦᏟᏌᏅᎯ(ᎦᏟᏌᏅᎯ_0201f362, 성공=False, 내보냄='bad;name=시험.호출')
         self.ᎪᏢᏍᎩ_ᎦᏟᏌᏅᎯ(ᎦᏟᏌᏅᎯ_0201f362, 성공=False, 내보냄='missing=시험.없음')
 
+
+
+네이티브시험.test_ᎠᏓᎪᎵᏰᏍᎩ_ᏫᎦᏌᏙᎣᏍᏗ_ᎤᏙᎯᏳᏒᎢ = 네이티브시험.ᎠᏓᎪᎵᏰᏍᎩ_ᏫᎦᏌᏙᎣᏍᏗ_ᎤᏙᎯᏳᏒᎢ
 
 if __name__ == '__main__':
     unittest.main()

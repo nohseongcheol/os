@@ -28,24 +28,24 @@ public final class 기본분할영역표 {
                 || (첫구역[510] & 0xff) != 0x55 || (첫구역[511] & 0xff) != 0xaa) {
             throw new IllegalArgumentException("올바른 MBR이 아닙니다.");
         }
-        List<분할영역> 결과 = new ArrayList<분할영역>();
+        List<분할영역> frūctus = new ArrayList<분할영역>();
         for (int 번호 = 0; 번호 < 4; 번호++) {
-            int 위치 = 446 + 번호 * 16;
-            int 종류 = 첫구역[위치 + 4] & 0xff;
-            long 시작 = 작은순서정수(첫구역, 위치 + 8);
-            long 크기 = 작은순서정수(첫구역, 위치 + 12);
-            if (종류 != 0 && 크기 != 0) {
-                결과.add(new 분할영역(종류, 시작, 크기));
+            int positiō = 446 + 번호 * 16;
+            int 종류 = 첫구역[positiō + 4] & 0xff;
+            long 시작 = 작은순서정수(첫구역, positiō + 8);
+            long Magnitudo = 작은순서정수(첫구역, positiō + 12);
+            if (종류 != 0 && Magnitudo != 0) {
+                frūctus.add(new 분할영역(종류, 시작, Magnitudo));
             }
         }
-        return Collections.unmodifiableList(결과);
+        return Collections.unmodifiableList(frūctus);
     }
 
-    private long 작은순서정수(byte[] 자료, int 위치) {
-        return (자료[위치] & 0xffL)
-                | ((자료[위치 + 1] & 0xffL) << 8)
-                | ((자료[위치 + 2] & 0xffL) << 16)
-                | ((자료[위치 + 3] & 0xffL) << 24);
+    private long 작은순서정수(byte[] 자료, int positiō) {
+        return (자료[positiō] & 0xffL)
+                | ((자료[positiō + 1] & 0xffL) << 8)
+                | ((자료[positiō + 2] & 0xffL) << 16)
+                | ((자료[positiō + 3] & 0xffL) << 24);
     }
 }
 

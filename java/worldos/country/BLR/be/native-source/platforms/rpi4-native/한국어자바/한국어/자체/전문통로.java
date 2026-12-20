@@ -5,7 +5,7 @@ package 한국어.자체;
 public final class 전문통로 {
     private final java.net.DatagramSocket 표준종단;
     private 전문통로(int нумар_порта) throws увод_вывад_выключэнне {
-        try { 표준종단 = 통신.Адкрыць(нумар_порта);
+        try { 표준종단 = Камунікацыі.Адкрыць(нумар_порта);
         } catch (java.io.IOException ПАМЫЛКА) { throw 예외변환.увод_вывад(ПАМЫЛКА); }
         catch (RuntimeException ПАМЫЛКА) { throw 예외변환.выканаць_каманда(ПАМЫЛКА); }
     }
@@ -15,21 +15,21 @@ public final class 전문통로 {
         catch (RuntimeException ПАМЫЛКА) { throw 예외변환.выканаць_каманда(ПАМЫЛКА); }
     }
     public void адправіць(String адрас, int нумар_порта, String дадзеныя) throws увод_вывад_выключэнне {
-        try { 통신.адправіць(표준종단, адрас, нумар_порта, дадзеныя);
+        try { Камунікацыі.адправіць(표준종단, адрас, нумар_порта, дадзеныя);
         } catch (java.io.IOException ПАМЫЛКА) { throw 예외변환.увод_вывад(ПАМЫЛКА); }
         catch (RuntimeException ПАМЫЛКА) { throw 예외변환.выканаць_каманда(ПАМЫЛКА); }
     }
     public String 받기() throws увод_вывад_выключэнне {
-        try { return 통신.받기(표준종단);
+        try { return Камунікацыі.받기(표준종단);
         } catch (java.io.IOException ПАМЫЛКА) { throw 예외변환.увод_вывад(ПАМЫЛКА); }
         catch (RuntimeException ПАМЫЛКА) { throw 예외변환.выканаць_каманда(ПАМЫЛКА); }
     }
-    public void 대기시간(int 밀리초) throws увод_вывад_выключэнне {
-        try { 통신.대기시간(표준종단, 밀리초);
+    public void 대기시간(int мілісекунда) throws увод_вывад_выключэнне {
+        try { Камунікацыі.대기시간(표준종단, мілісекунда);
         } catch (java.io.IOException ПАМЫЛКА) { throw 예외변환.увод_вывад(ПАМЫЛКА); }
         catch (RuntimeException ПАМЫЛКА) { throw 예외변환.выканаць_каманда(ПАМЫЛКА); }
     }
     public int нумар_порта() { return 표준종단.getLocalPort(); }
     public boolean 닫힘() { return 표준종단.isClosed(); }
-    public void Закрыць() { 통신.Закрыць(표준종단); }
+    public void Закрыць() { Камунікацыі.Закрыць(표준종단); }
 }

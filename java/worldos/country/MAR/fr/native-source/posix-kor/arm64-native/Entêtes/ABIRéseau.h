@@ -46,14 +46,14 @@ int connecterRéseau(int extrémité, const struct AdressePriseRéseau *adresse,
 int attendreConnexionRéseauPour(int extrémité, int nombreÉlémentsAttenteEnCours);
 int accepterConnexionRéseau(int extrémité, struct AdressePriseRéseau *adresse, typeLongueurAdressePriseRéseau *longueur);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_connect(int descripteurFichier, const struct pk_sockaddr *adresse, pk_socklen_t longueur);
+int pk_listen(int descripteurFichier, int nombreÉlémentsAttenteEnCours);
+int pk_accept(int descripteurFichier, struct pk_sockaddr *adresse, pk_socklen_t *longueur);
+int pk_socket(int familleAdresse, int modeCommunication, int protocoleTransfert);
+int pk_bind(int descripteurFichier, const struct pk_sockaddr *adresse, pk_socklen_t longueur);
+intptr_t pk_sendto(int descripteurFichier, const void *Données, size_t nombreÉlémentsOctet, int réglages, const struct pk_sockaddr *adresse, pk_socklen_t longueur);
+intptr_t pk_recvfrom(int descripteurFichier, void *Données, size_t nombreÉlémentsOctet, int réglages, struct pk_sockaddr *adresse, pk_socklen_t *longueur);
+int pk_getsockname(int descripteurFichier, struct pk_sockaddr *adresse, pk_socklen_t *longueur);
 #ifdef __cplusplus
 }
 #endif

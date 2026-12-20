@@ -15,9 +15,9 @@ public final class 단말 {
         for (int umugerekashakiro = 0; umugerekashakiro < Umwandiko.length(); umugerekashakiro++) {
             int agaciro = Umwandiko.charAt(umugerekashakiro);
             if (agaciro >= 0xd800 && agaciro <= 0xdbff && umugerekashakiro + 1 < Umwandiko.length()) {
-                int 아래 = Umwandiko.charAt(umugerekashakiro + 1);
-                if (아래 >= 0xdc00 && 아래 <= 0xdfff) {
-                    agaciro = 0x10000 + ((agaciro - 0xd800) << 10) + 아래 - 0xdc00; umugerekashakiro++;
+                int Hasi = Umwandiko.charAt(umugerekashakiro + 1);
+                if (Hasi >= 0xdc00 && Hasi <= 0xdfff) {
+                    agaciro = 0x10000 + ((agaciro - 0xd800) << 10) + Hasi - 0xdc00; umugerekashakiro++;
                 }
             }
             if (agaciro >= 0xd800 && agaciro <= 0xdfff) agaciro = 0xfffd;

@@ -8,22 +8,22 @@ import java.util.List;
 /** ELF32 little-endian executa_comandă 파일의 머리부와 적재 구역을 검증한다. */
 public final class 실행파일적재기 {
     public static final class secțiune_VALUE {
-        private final int 종류;
+        private final int tipar;
         private final int fanion_VALUE;
         private final int adresa;
         private final int Fișier_poziție;
         private final int Mărime;
 
-        secțiune_VALUE(int 종류, int fanion_VALUE, int adresa, int Fișier_poziție, int Mărime) {
-            this.종류 = 종류;
+        secțiune_VALUE(int tipar, int fanion_VALUE, int adresa, int Fișier_poziție, int Mărime) {
+            this.tipar = tipar;
             this.fanion_VALUE = fanion_VALUE;
             this.adresa = adresa;
             this.Fișier_poziție = Fișier_poziție;
             this.Mărime = Mărime;
         }
 
-        public int 종류() {
-            return 종류;
+        public int tipar() {
+            return tipar;
         }
 
         public int fanion_VALUE() {
@@ -80,15 +80,15 @@ public final class 실행파일적재기 {
         List<secțiune_VALUE> 구역들 = new ArrayList<secțiune_VALUE>();
         for (int INDEX = 0; INDEX < secțiune_COUNT; INDEX++) {
             int Poziție = secțiune_tabel_poziție + INDEX * secțiune_intrare_dimensiona;
-            int 종류 = analiza_întreg(date, Poziție + 4);
+            int tipar = analiza_întreg(date, Poziție + 4);
             int fanion_VALUE = analiza_întreg(date, Poziție + 8);
             int adresa = analiza_întreg(date, Poziție + 12);
             int Fișier_poziție = analiza_întreg(date, Poziție + 16);
             int Mărime = analiza_întreg(date, Poziție + 20);
-            if (Mărime < 0 || (종류 != 8 && ((long) Fișier_poziție + Mărime > date.length || Fișier_poziție < 0))) {
+            if (Mărime < 0 || (tipar != 8 && ((long) Fișier_poziție + Mărime > date.length || Fișier_poziție < 0))) {
                 throw new IllegalArgumentException("ELF secțiune_VALUE date 범위가 올바르지 않습니다.");
             }
-            구역들.add(new secțiune_VALUE(종류, fanion_VALUE, adresa, Fișier_poziție, Mărime));
+            구역들.add(new secțiune_VALUE(tipar, fanion_VALUE, adresa, Fișier_poziție, Mărime));
         }
         return new IMAGE(buta_adresa, 구역들);
     }

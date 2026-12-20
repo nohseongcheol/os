@@ -5,31 +5,31 @@
 static int កំហុសកូដ;
 int *pk_errno_location(void) { return &កំហុសកូដ; }
 static intptr_t 결과검사(intptr_t ការវាស់វែង) { if (ការវាស់វែង < 0) { កំហុសកូដ = -ការវាស់វែង; return -1; } return ការវាស់វែង; }
-int pk_open(const char *path, int flags, ...) { return 결과검사(사용자호출(3, (uintptr_t)path, flags, 0, 0, 0, 0)); }
-입출력결과형 pk_read(int fd, void *p, size_t n) { return 결과검사(사용자호출(2, fd, (uintptr_t)p, n, 0, 0, 0)); }
-입출력결과형 pk_write(int fd, const void *p, size_t n) { return 결과검사(사용자호출(1, fd, (uintptr_t)p, n, 0, 0, 0)); }
+int pk_open(const char *ផ្លូវ, int បើក_ការកំណត់, ...) { return 결과검사(사용자호출(3, (uintptr_t)ផ្លូវ, បើក_ការកំណត់, 0, 0, 0, 0)); }
+입출력결과형 pk_read(int fd, void *ទិន្នន័យ_កំណត់ទីតាំង, size_t n) { return 결과검사(사용자호출(2, fd, (uintptr_t)ទិន្នន័យ_កំណត់ទីតាំង, n, 0, 0, 0)); }
+입출력결과형 pk_write(int fd, const void *ទិន្នន័យ_កំណត់ទីតាំង, size_t n) { return 결과검사(사용자호출(1, fd, (uintptr_t)ទិន្នន័យ_កំណត់ទីតាំង, n, 0, 0, 0)); }
 int pk_close(int fd) { return 결과검사(사용자호출(4, fd, 0, 0, 0, 0, 0)); }
-ឯកសារ_ការបែង_ភាគ_វាយបញ្ចូល pk_lseek(int fd, ឯកសារ_ការបែង_ភាគ_វាយបញ្ចូល offset, int origin) { return 결과검사(사용자호출(5, fd, offset, origin, 0, 0, 0)); }
-int pk_unlink(const char *path) { return 결과검사(사용자호출(11, (uintptr_t)path, 0, 0, 0, 0, 0)); }
-int pk_ftruncate(int fd, ឯកសារ_ការបែង_ភាគ_វាយបញ្ចូល size) { return 결과검사(사용자호출(10, fd, size, 0, 0, 0, 0)); }
+ឯកសារ_ការបែង_ភាគ_វាយបញ្ចូល pk_lseek(int fd, ឯកសារ_ការបែង_ភាគ_វាយបញ្ចូល ការបែង_ភាគ_តំលៃ, int origin) { return 결과검사(사용자호출(5, fd, ការបែង_ភាគ_តំលៃ, origin, 0, 0, 0)); }
+int pk_unlink(const char *ផ្លូវ) { return 결과검사(사용자호출(11, (uintptr_t)ផ្លូវ, 0, 0, 0, 0, 0)); }
+int pk_ftruncate(int fd, ឯកសារ_ការបែង_ភាគ_វាយបញ្ចូល ដាក់ទំហំ) { return 결과검사(사용자호출(10, fd, ដាក់ទំហំ, 0, 0, 0, 0)); }
 int pk_fsync(int fd) { return 결과검사(사용자호출(12, fd, 0, 0, 0, 0, 0)); }
 int pk_size(int fd) { return 결과검사(사용자호출(9, fd, 0, 0, 0, 0, 0)); }
-int pk_socket(int domain, int type, int protocol) { return 결과검사(사용자호출(32, domain, type, protocol, 0, 0, 0)); }
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return 결과검사(사용자호출(33, fd, (uintptr_t)address, length, 0, 0, 0));
+int pk_socket(int អ៊ីម៉ែល_គ្រួសារ, int type, int ផ្ទេរ_ប្រូតូកូល) { return 결과검사(사용자호출(32, អ៊ីម៉ែល_គ្រួសារ, type, ផ្ទេរ_ប្រូតូកូល, 0, 0, 0)); }
+int pk_bind(int fd, const struct pk_sockaddr *អ៊ីម៉ែល, pk_socklen_t ប្រវែង_តំលៃ) {
+    return 결과검사(사용자호출(33, fd, (uintptr_t)អ៊ីម៉ែល, ប្រវែង_តំលៃ, 0, 0, 0));
 }
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return 결과검사(사용자호출(34, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, length));
+intptr_t pk_sendto(int fd, const void *ទិន្នន័យ, size_t count, int ការកំណត់, const struct pk_sockaddr *អ៊ីម៉ែល, pk_socklen_t ប្រវែង_តំលៃ) {
+    return 결과검사(사용자호출(34, fd, (uintptr_t)ទិន្នន័យ, count, ការកំណត់, (uintptr_t)អ៊ីម៉ែល, ប្រវែង_តំលៃ));
 }
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return 결과검사(사용자호출(35, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, (uintptr_t)length));
+intptr_t pk_recvfrom(int fd, void *ទិន្នន័យ, size_t count, int ការកំណត់, struct pk_sockaddr *អ៊ីម៉ែល, pk_socklen_t *ប្រវែង_តំលៃ) {
+    return 결과검사(사용자호출(35, fd, (uintptr_t)ទិន្នន័យ, count, ការកំណត់, (uintptr_t)អ៊ីម៉ែល, (uintptr_t)ប្រវែង_តំលៃ));
 }
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return 결과검사(사용자호출(36, fd, (uintptr_t)address, (uintptr_t)length, 0, 0, 0));
+int pk_getsockname(int fd, struct pk_sockaddr *អ៊ីម៉ែល, pk_socklen_t *ប្រវែង_តំលៃ) {
+    return 결과검사(사용자호출(36, fd, (uintptr_t)អ៊ីម៉ែល, (uintptr_t)ប្រវែង_តំលៃ, 0, 0, 0));
 }
-int pk_connect(int fd,const struct pk_sockaddr *address,pk_socklen_t length){return 결과검사(사용자호출(37,fd,(uintptr_t)address,length,0,0,0));}
+int pk_connect(int fd,const struct pk_sockaddr *អ៊ីម៉ែល,pk_socklen_t ប្រវែង_តំលៃ){return 결과검사(사용자호출(37,fd,(uintptr_t)អ៊ីម៉ែល,ប្រវែង_តំលៃ,0,0,0));}
 int pk_listen(int fd,int backlog){return 결과검사(사용자호출(38,fd,backlog,0,0,0,0));}
-int pk_accept(int fd,struct pk_sockaddr *address,pk_socklen_t *length){return 결과검사(사용자호출(39,fd,(uintptr_t)address,(uintptr_t)length,0,0,0));}
+int pk_accept(int fd,struct pk_sockaddr *អ៊ីម៉ែល,pk_socklen_t *ប្រវែង_តំលៃ){return 결과검사(사용자호출(39,fd,(uintptr_t)អ៊ីម៉ែល,(uintptr_t)ប្រវែង_តំលៃ,0,0,0));}
 
 /* 한국어 공개 함수의 ដែលពិត_ទិន្នន័យ EL0 구현. 구조체는 SVC에서 ចំលង_តំលៃ·검증한다. */
 int 통신종단점만들기(int អ៊ីម៉ែល_គ្រួសារ,int 통신방식,int ផ្ទេរ_ប្រូតូកូល) {
@@ -62,7 +62,7 @@ int បើក_ឯកសារ(const char *ផ្លូវ,int វិធីសា
 입출력결과형 파일자료읽기(int ឯកសារ,void *ទិន្នន័យ,size_t 개수) { return 결과검사(사용자호출(2,ឯកសារ,(uintptr_t)ទិន្នន័យ,개수,0,0,0)); }
 입출력결과형 សរសេរ_ឯកសារ_ទិន្នន័យ(int ឯកសារ,const void *ទិន្នន័យ,size_t 개수) { return 결과검사(사용자호출(1,ឯកសារ,(uintptr_t)ទិន្នន័យ,개수,0,0,0)); }
 int បិទ_ឯកសារ(int ឯកសារ) { return 결과검사(사용자호출(4,ឯកសារ,0,0,0,0,0)); }
-ឯកសារ_ការបែង_ភាគ_វាយបញ្ចូល ស្វែងរក_ឯកសារ(int ឯកសារ,ឯកសារ_ការបែង_ភាគ_វាយបញ្ចូល 거리,int បញ្ចាំង_ឬស) { return 결과검사(사용자호출(5,ឯកសារ,거리,បញ្ចាំង_ឬស,0,0,0)); }
+ឯកសារ_ការបែង_ភាគ_វាយបញ្ចូល ស្វែងរក_ឯកសារ(int ឯកសារ,ឯកសារ_ការបែង_ភាគ_វាយបញ្ចូល ចម្ងាយ,int បញ្ចាំង_ឬស) { return 결과검사(사용자호출(5,ឯកសារ,ចម្ងាយ,បញ្ចាំង_ឬស,0,0,0)); }
 int យកចេញ_ឯកសារ_ការបញ្ចូល_ឈ្មោះ(const char *ផ្លូវ) { return 결과검사(사용자호출(11,(uintptr_t)ផ្លូវ,0,0,0,0,0)); }
 int កំណត់_ឯកសារ_ប្រវែង(int ឯកសារ,ឯកសារ_ការបែង_ភាគ_វាយបញ្ចូល ដាក់ទំហំ) { return 결과검사(사용자호출(10,ឯកសារ,ដាក់ទំហំ,0,0,0,0)); }
 int 파일저장확정(int ឯកសារ) { return 결과검사(사용자호출(12,ឯកសារ,0,0,0,0,0)); }

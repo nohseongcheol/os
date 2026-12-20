@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             셸('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             ការគូរ_ផ្លូវ = 출력결과 / 'java-framebuffer'; ការគូរ_ផ្លូវ.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(បញ្ចាំង_ឬស / 'dist/jkoros-native-korean.jar'), '-d', str(ការគូរ_ផ្លូវ), str(បញ្ចាំង_ឬស / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(បញ្ចាំង_ឬស / 'dist/jkoros-native-korean.jar'), '-d', str(ការគូរ_ផ្លូវ), str(បញ្ចាំង_ឬស / '시험/Java/화면시험.java')])
             បង្ហោះ_ឯកសារ('화면시험.class', (ការគូរ_ផ្លូវ / '화면시험.class').read_bytes())
-            셸('java 화면시험', ['화면 មេឌៀខ្លីៗ បដិសេធ_តំលៃ', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            셸('java 화면시험', ['អេក្រង់ មេឌៀខ្លីៗ បដិសេធ_តំលៃ', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             셸('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as អតិថិជន:
                 អតិថិជន.settimeout(10)

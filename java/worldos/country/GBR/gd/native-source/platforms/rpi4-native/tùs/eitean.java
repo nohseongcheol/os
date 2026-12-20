@@ -61,18 +61,18 @@ public final class eitean {
         dearbh(saothair_SUM[1] == 155 && saothair_SUM[2] == 265, 23);
         단말.sgrìobh("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int inghearach_suidhich, int 너비, int 높이, int 색) {
-        for (int 세로좌표 = inghearach_suidhich; 세로좌표 < inghearach_suidhich + 높이; 세로좌표++)
-            for (int co_chomharra_x = 가로; co_chomharra_x < 가로 + 너비; co_chomharra_x++) bòrd.화면점(co_chomharra_x, 세로좌표, 색);
+    static void dronn_uileannag(int 가로, int inghearach_suidhich, int leud, int àirde, int dath) {
+        for (int 세로좌표 = inghearach_suidhich; 세로좌표 < inghearach_suidhich + àirde; 세로좌표++)
+            for (int co_chomharra_x = 가로; co_chomharra_x < 가로 + leud; co_chomharra_x++) bòrd.화면점(co_chomharra_x, 세로좌표, dath);
     }
-    static void 화면() {
+    static void sgàilean() {
         if (bòrd.화면준비() == 0) { 단말.sgrìobh("FRAMEBUFFER unavailable\n"); return; }
-        사각형(0, 0, bòrd.화면너비(), bòrd.화면높이(), 0x302018);
-        사각형(40, 40, 560, 400, 0xefe8e2);
-        사각형(40, 40, 560, 40, 0x905020);
-        사각형(60, 110, 240, 140, 0x90b050);
-        사각형(320, 110, 260, 140, 0xd0a040);
-        사각형(60, 290, 520, 120, 0xd8d0c8);
+        dronn_uileannag(0, 0, bòrd.화면너비(), bòrd.화면높이(), 0x302018);
+        dronn_uileannag(40, 40, 560, 400, 0xefe8e2);
+        dronn_uileannag(40, 40, 560, 40, 0x905020);
+        dronn_uileannag(60, 110, 240, 140, 0x90b050);
+        dronn_uileannag(320, 110, 260, 140, 0xd0a040);
+        dronn_uileannag(60, 290, 520, 120, 0xd8d0c8);
         단말.sgrìobh("FRAMEBUFFER PASS "); 단말.수(bòrd.화면너비()); 단말.문자('x');
         단말.수(bòrd.화면높이()); 단말.sgrìobh(" RGB32 (drawing only)\n");
     }
@@ -115,7 +115,7 @@ public final class eitean {
         계산시험();
         씨시험();
         작업시험();
-        화면();
+        sgàilean();
         사용자시험();
         통신시험();
         단말.sgrìobh("NATIVE READY\n");

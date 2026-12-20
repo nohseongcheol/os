@@ -11,9 +11,9 @@ public final class 호스트하드웨어 implements 하드웨어 {
     private final StringBuilder 직렬기록 = new StringBuilder();
 
     @Override
-    public void 직렬출력(String 내용) {
-        직렬기록.append(내용);
-        System.out.print(내용);
+    public void 직렬출력(String unod) {
+        직렬기록.append(unod);
+        System.out.print(unod);
     }
 
     @Override

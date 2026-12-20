@@ -58,7 +58,7 @@ def Kjør_2():
         if symbol_VERDI.startswith('jstream_') or symbol_VERDI.startswith('jnet_') and symbol_VERDI not in ('jnet_put', 'jnet_get'):
             eksportere_tabell[symbol_VERDI.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = eksportere_tabell.pop(symbol_VERDI)
     예제들 = ['public final class bunt { public static void Forbered() {']
-    for Sti in sorted((speile_rot / '예제').iterdir()):
+    for Sti in sorted((speile_rot / 'Eksempler').iterdir()):
         if Sti.is_file():
             예제들.append('명령해석기.statisk_Fil(%s, %s);' %
                 (json.dumps(Sti.name), json.dumps(Sti.read_text(encoding='utf-8'), ensure_ascii=True)))

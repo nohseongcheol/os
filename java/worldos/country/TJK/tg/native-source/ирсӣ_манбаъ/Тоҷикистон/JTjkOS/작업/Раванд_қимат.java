@@ -67,10 +67,10 @@ public final class Раванд_қимат {
         프로그램끝 = 새끝;
     }
 
-    public void 실행문맥설정(int Оғоз_суроға, String[] 인자, String[] 환경) {
+    public void 실행문맥설정(int Оғоз_суроға, String[] 인자, String[] Муҳит) {
         실행시작주소 = Оғоз_суроға;
         실행인자 = 인자.clone();
-        환경값 = 환경.clone();
+        환경값 = Муҳит.clone();
     }
 
     public int 실행시작주소() { return 실행시작주소; }

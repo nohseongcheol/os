@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[고리개수][બફર_આકાર];
     unsigned char મોકલો[고리개수][બફર_આકાર];
     uint16_t 소비, 생산;
-    int 물리주소, તૈયાર_કરો, 속도;
+    int 물리주소, તૈયાર_કરો, ગતિ;
     uint32_t 집계[5];
     uintptr_t ચકાસવું_આગલું_આઇટમ;
 } વાયર્ડ_મૂલ્ય __attribute__((aligned(64)));
@@ -191,8 +191,8 @@ int 유선장치있음(void) {
 err_t તૈયાર_કરો_વાયર્ડ_નેટવર્ક(struct netif *ડિવાઇસ_મૂલ્ય) {
     unsigned char સરનામું[6];
     if (!유선장치있음() || !બોર્ડ_મશીન_સરનામું(સરનામું) || (સરનામું[0] & 1)) return ERR_IF;
-    unsigned 합 = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) 합 |= સરનામું[순번];
-    if (!합) return ERR_IF;
+    unsigned સરવાળો = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) સરવાળો |= સરનામું[순번];
+    if (!સરવાળો) return ERR_IF;
     memset(&વાયર્ડ_મૂલ્ય, 0, sizeof(વાયર્ડ_મૂલ્ય));
     유선저장기(GENET_INTRL2_CPU_SET_MASK) = UINT32_MAX;
     유선저장기(GENET_RX_DMA_CTRL) = 유선저장기(GENET_TX_DMA_CTRL) = 0;
@@ -228,20 +228,20 @@ err_t તૈયાર_કરો_વાયર્ડ_નેટવર્ક(struct 
 }
 void 유선망살피기(struct netif *ડિવાઇસ_મૂલ્ય) {
     if (!વાયર્ડ_મૂલ્ય.તૈયાર_કરો) return;
-    uintptr_t 지금 = 보드밀리초();
-    if (지금 >= વાયર્ડ_મૂલ્ય.ચકાસવું_આગલું_આઇટમ) {
-        વાયર્ડ_મૂલ્ય.ચકાસવું_આગલું_આઇટમ = 지금 + 500;
+    uintptr_t હમણાં = 보드밀리초();
+    if (હમણાં >= વાયર્ડ_મૂલ્ય.ચકાસવું_આગલું_આઇટમ) {
+        વાયર્ડ_મૂલ્ય.ચકાસવું_આગલું_આઇટમ = હમણાં + 500;
         물리읽기(BRGPHY_MII_BMSR);
         int સ્થિતિ_મૂલ્ય_e10195a1 = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned પદ્ધતિ_મોડ = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = પદ્ધતિ_મોડ == 7 ? 1000 : પદ્ધતિ_મોડ == 5 ? 100 : પદ્ધતિ_મોડ == 2 ? 10 : 0;
-        વાયર્ડ_મૂલ્ય.속도 = સ્થિતિ_મૂલ્ય_e10195a1 >= 0 && (સ્થિતિ_મૂલ્ય_e10195a1 & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (વાયર્ડ_મૂલ્ય.속도) {
+        int ગતિ = પદ્ધતિ_મોડ == 7 ? 1000 : પદ્ધતિ_મોડ == 5 ? 100 : પદ્ધતિ_મોડ == 2 ? 10 : 0;
+        વાયર્ડ_મૂલ્ય.ગતિ = સ્થિતિ_મૂલ્ય_e10195a1 >= 0 && (સ્થિતિ_મૂલ્ય_e10195a1 & BRGPHY_BMSR_LINK) ? ગતિ : 0;
+        if (વાયર્ડ_મૂલ્ય.ગતિ) {
             uint32_t સુયોજના = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             સુયોજના &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = સુયોજના | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             સુયોજના = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = સુયોજના | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = સુયોજના | (ગતિ == 1000 ? GENET_UMAC_CMD_SPEED_1000 : ગતિ == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(ડિવાઇસ_મૂલ્ય)) netif_set_link_up(ડિવાઇસ_મૂલ્ય);
         } else if (netif_is_link_up(ડિવાઇસ_મૂલ્ય)) netif_set_link_down(ડિવાઇસ_મૂલ્ય);
     }
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *ડિવાઇસ_મૂલ્ય) {
     }
 }
 uint32_t 유선망집계(unsigned પ્રવેશ_મૂલ્ય) {
-    return પ્રવેશ_મૂલ્ય < 5 ? વાયર્ડ_મૂલ્ય.집계[પ્રવેશ_મૂલ્ય] : પ્રવેશ_મૂલ્ય == 5 ? વાયર્ડ_મૂલ્ય.속도 : પ્રવેશ_મૂલ્ય == 6 ? વાયર્ડ_મૂલ્ય.તૈયાર_કરો : 0;
+    return પ્રવેશ_મૂલ્ય < 5 ? વાયર્ડ_મૂલ્ય.집계[પ્રવેશ_મૂલ્ય] : પ્રવેશ_મૂલ્ય == 5 ? વાયર્ડ_મૂલ્ય.ગતિ : પ્રવેશ_મૂલ્ય == 6 ? વાયર્ડ_મૂલ્ય.તૈયાર_કરો : 0;
 }

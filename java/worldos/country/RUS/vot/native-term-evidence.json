@@ -38,5 +38,421 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "넷째": "nelʹlʹez",
+      "다섯째": "viijjez",
+      "둘": "kahs",
+      "둘째": "tõin",
+      "셋째": "kõlmõz",
+      "언어": "čeeli",
+      "오른쪽": "õikõa",
+      "왼쪽": "kurõaz",
+      "이름": "nimi",
+      "첫째": "esimein",
+      "하나": "ühs",
+      "거리": "väli",
+      "경계": "raja",
+      "계층": "rääto",
+      "기계": "mašina",
+      "길이": "pittuz",
+      "나라": "maa",
+      "높이": "kõrkuz",
+      "단어": "sõna",
+      "색": "karvõ",
+      "초": "sekuntti",
+      "크기": "suuruz",
+      "test_낱말": "test_sõna",
+      "test_언어": "test_čeeli",
+      "닫기": "Kuro",
+      "도움말": "Api",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "거리": [
+      "väli",
+      "wikt-native/Votic",
+      {
+        "entry_language": "Votic",
+        "form": "*välji",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "경계": [
+      "raja",
+      "wikt-native/Votic",
+      {
+        "entry_language": "Votic",
+        "form": "краи",
+        "language": "orv",
+        "relation": "borrowed"
+      }
+    ],
+    "계층": [
+      "rääto",
+      "wikt-native/Votic",
+      {
+        "entry_language": "Votic",
+        "form": "ряд",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "기계": [
+      "mašina",
+      "wikt-native/Votic",
+      {
+        "entry_language": "Votic",
+        "form": "машина",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "길이": [
+      "pittuz",
+      "wikt-native/Votic",
+      {
+        "entry_language": "Votic",
+        "form": "*piduc",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "나라": [
+      "maa",
+      "wikt-native/Votic",
+      {
+        "entry_language": "Votic",
+        "form": "*maa",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "넷째": [
+      "nelʹlʹez",
+      "wikt/fourth",
+      {
+        "entry_language": "Votic",
+        "form": "*neljänci",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "높이": [
+      "kõrkuz",
+      "wikt-native/Votic",
+      {
+        "entry_language": "Votic",
+        "form": "*korkëduc",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "다섯째": [
+      "viijjez",
+      "wikt/fifth"
+    ],
+    "단어": [
+      "sõna",
+      "wikt-native/Votic",
+      {
+        "entry_language": "Votic",
+        "form": "*sana",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "닫기": [
+      "Kuro",
+      "commonvoice/vot/pages/profile/info.ftl#profile-close"
+    ],
+    "도움말": [
+      "Api",
+      "commonvoice/vot/pages/common.ftl#help"
+    ],
+    "둘": [
+      "kahs",
+      "wikt/two",
+      {
+        "entry_language": "Votic",
+        "form": "*kakci",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "tõin",
+      "wikt/second",
+      {
+        "entry_language": "Votic",
+        "form": "*toinën",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "색": [
+      "karvõ",
+      "wikt-native/Votic",
+      {
+        "entry_language": "Votic",
+        "form": "*karva",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "셋째": [
+      "kõlmõz",
+      "wikt/third",
+      {
+        "entry_language": "Votic",
+        "form": "*kolmanci",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "언어": [
+      "čeeli",
+      "wikt/language",
+      {
+        "entry_language": "Votic",
+        "form": "*keeli",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "오른쪽": [
+      "õikõa",
+      "panlex/207/vot-000/199"
+    ],
+    "왼쪽": [
+      "kurõaz",
+      "panlex/207/vot-000/200"
+    ],
+    "이름": [
+      "nimi",
+      "wikt/name",
+      {
+        "entry_language": "Votic",
+        "form": "*nimi",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "esimein",
+      "wikt/first",
+      {
+        "entry_language": "Votic",
+        "form": "*encimeinen",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "sekuntti",
+      "wikt-native/Votic",
+      {
+        "entry_language": "Votic",
+        "form": "sekund",
+        "language": "et",
+        "relation": "borrowed"
+      }
+    ],
+    "크기": [
+      "suuruz",
+      "wikt-native/Votic"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ühs",
+      "wikt/one",
+      {
+        "entry_language": "Votic",
+        "form": "*ükci",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Votic/väli": {
+      "url": "https://en.wiktionary.org/wiki/v%C3%A4li#Votic",
+      "language": "vot"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Votic/raja": {
+      "url": "https://en.wiktionary.org/wiki/raja#Votic",
+      "language": "vot"
+    },
+    "wikt-native/Votic/rääto": {
+      "url": "https://en.wiktionary.org/wiki/r%C3%A4%C3%A4to#Votic",
+      "language": "vot"
+    },
+    "wikt-native/Votic/mašina": {
+      "url": "https://en.wiktionary.org/wiki/ma%C5%A1ina#Votic",
+      "language": "vot"
+    },
+    "wikt-native/Votic/pittuz": {
+      "url": "https://en.wiktionary.org/wiki/pittuz#Votic",
+      "language": "vot"
+    },
+    "wikt-native/Votic/maa": {
+      "url": "https://en.wiktionary.org/wiki/maa#Votic",
+      "language": "vot"
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt-native/Votic/kõrkuz": {
+      "url": "https://en.wiktionary.org/wiki/k%C3%B5rkuz#Votic",
+      "language": "vot"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt-native/Votic/sõna": {
+      "url": "https://en.wiktionary.org/wiki/s%C3%B5na#Votic",
+      "language": "vot"
+    },
+    "commonvoice/vot/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/vot/pages/profile/info.ftl"
+    },
+    "commonvoice/vot/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/vot/pages/common.ftl"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "wikt-native/Votic/karvõ": {
+      "url": "https://en.wiktionary.org/wiki/karv%C3%B5#Votic",
+      "language": "vot"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wikt-native/Votic/sekuntti": {
+      "url": "https://en.wiktionary.org/wiki/sekuntti#Votic",
+      "language": "vot"
+    },
+    "wikt-native/Votic/suuruz": {
+      "url": "https://en.wiktionary.org/wiki/suuruz#Votic",
+      "language": "vot"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_sõna",
+      "subject_role": "단어",
+      "attestation": [
+        "sõna",
+        "wikt-native/Votic",
+        {
+          "entry_language": "Votic",
+          "form": "*sana",
+          "language": "urj-fin-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Votic/sõna": {
+          "url": "https://en.wiktionary.org/wiki/s%C3%B5na#Votic",
+          "language": "vot"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_čeeli",
+      "subject_role": "언어",
+      "attestation": [
+        "čeeli",
+        "wikt/language",
+        {
+          "entry_language": "Votic",
+          "form": "*keeli",
+          "language": "urj-fin-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

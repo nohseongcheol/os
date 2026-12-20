@@ -1,3 +1,3 @@
-from 한국어 import 출력
-출력("PYTHON 출력: ckb 😀")
-출력(6 * 7)
+from 한국어 import دەرخستە
+دەرخستە("PYTHON دەرخستە: ckb 😀")
+دەرخستە(6 * 7)

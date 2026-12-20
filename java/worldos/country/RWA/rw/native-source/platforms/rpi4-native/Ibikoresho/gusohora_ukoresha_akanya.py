@@ -34,7 +34,7 @@ def kurema_ukoresha_akanya(기준경로, 저장소경로, 시언어번역기, �
         icyiciro_inzira = Path(작업경로)
         gukora_ibwiriza(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', icyiciro_inzira, '-sourcepath', icyiciro_inzira, '-d', icyiciro_inzira] +
-            [자료위치 for 자료위치 in sorted((저장소경로 / 'os/ukoresha/자바').glob('*.java')) if 자료위치.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [자료위치 for 자료위치 in sorted((저장소경로 / 'os/ukoresha/Java').glob('*.java')) if 자료위치.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         gukora_ibwiriza(['sh', 저장소경로 / 'compiler/미리번역.sh', '--entry', 'igikoresho_icyinjizwa.ihuriro',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(icyiciro_inzira.glob('*.class')))
     압축해제경로 = 기준경로 / 'vendor/uzlib'

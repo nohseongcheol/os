@@ -2,9 +2,9 @@
 
 대상은 `platforms/rpi4-native`의 자체 Java kern_VALUE, gebruiker JVM, C masjien Koppel,
 TCP/UDP·FTP, C 번역기 이식부, MicroPython 이식부, bou_stelsel·uitvoer_bevel·시험 도구다.
-`golang/worldos/나라/KOR/Bron`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
+`golang/worldos/land/KOR/Bron`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
 x86 Java 커널과 공용 x86·ARM64 미리 번역기의 자체 선언도 명명 검사에 포함한다.
-Linux 실행판의 hou Nutsmiddels, OpenJDK 보조 Nutsmiddels 및 외부 배포 bron_boom 전체를
+Linux 실행판의 hou Nutsmiddels, OpenJDK 보조 Nutsmiddels 및 외부 Verdeling bron_boom 전체를
 한국어로 다시 작성했다는 뜻은 아니다.
 
 ## 명명 원칙과 말의 근거
@@ -16,12 +16,12 @@ Linux 실행판의 hou Nutsmiddels, OpenJDK 보조 Nutsmiddels 및 외부 배포
   순번·임시 산술값처럼 여러 역할에 재사용되는 변수는 `순번`, `첫째값`, `SECOND_VALUE`으로 구별한다.
 - 이름이 같아도 외부 구조체의 필드와 자체 변수는 별도로 분석한다.
 
-`kanaal_inskrywing(通路)`는 이동이나 교류가 이루어지는 길이라는 기존 의미를 통신 연결에
+`kanaal_inskrywing(通路)`는 이동이나 교류가 이루어지는 길이라는 기존 의미를 Kommunikasie 연결에
 적용했다. `ombou_VALUE(窓口)`의 주고받는 접점이라는 의미를 연결을 받는 곳에 적용했다.
 이는 국립국어원 한국어기초사전의 [kanaal_inskrywing](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=49310),
 [ombou_VALUE](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=24898)의 뜻에 근거한다.
 
-`전문(電文)`은 전보에 담는 글이라는 기존 통신 어휘에서 가져와, UDP 자료의
+`전문(電文)`은 전보에 담는 글이라는 기존 Kommunikasie 어휘에서 가져와, UDP 자료의
 경계가 보존된다는 특징을 드러내는 데 쓴다. 근거는
 [한국어기초사전 전문](https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=74335)이다.
 `Stream_VALUE`, `draad_VALUE`, `쌓임`은 우리말의 움직임·이어짐·쌓이는 모양을 빌린 표현이다.
@@ -29,22 +29,22 @@ Linux 실행판의 hou Nutsmiddels, OpenJDK 보조 Nutsmiddels 및 외부 배포
 이 woordeboek 근거를 특정 중세 문헌의 최초 출현이나 공인 전산 번역으로 확대하지 않는다.
 공인 표준 Vertaal_bron·국어사 전문 감수를 마쳤다는 뜻도 아니다.
 
-| 기능 | 채택한 Naam | 이유 |
+| 기능 | 채택한 Naam | Rede |
 |---|---|---|
 | TCP Socket | verbinding | 상대와 연결되어 volgorde_VALUE 있는 바이트를 주고받음 |
 | ServerSocket | 수신창구 | 새 연결이 들어오는 접점 |
-| DatagramSocket | 전문통로 | 각 자료의 경계를 보존하는 통신 |
+| DatagramSocket | 전문통로 | 각 자료의 경계를 보존하는 Kommunikasie |
 | InputStream / OutputStream | 입력흐름 / 출력흐름 | 들어오고 나가는 바이트의 volgorde_VALUE |
 | heap / stack | 동적기억공간 / Stapel_Berging | toewys_Berging 방식과 쌓고 꺼내는 구조 |
 | thread / keyboard | 작업가닥 / sleutelbord | 이어지는 실행과 글쇠의 ARRAY_VALUE |
-| exception / timeout | uitsondering / wag_UITTELLING_uitsondering | 정상 처리에서 벗어남과 그 구체적 이유 |
+| exception / timeout | uitsondering / wag_UITTELLING_uitsondering | 정상 처리에서 벗어남과 그 구체적 Rede |
 
 ## 경로와 대응표
 
 | 구현 | 한국어 Pad |
 |---|---|
 | kern_VALUE·dop·Lêer laag_VALUE | `Bron/*.java` |
-| gebruiker JVM | `gebruiker/자바/자바가상기계.java` |
+| gebruiker JVM | `gebruiker/Java/자바가상기계.java` |
 | ARM64 masjien Koppel | `masjien/*.c`, `부팅/` |
 | TCP·UDP·FTP | `Netwerk_Stapel/Netwerk_Stapel.c`, `Netwerk_Stapel/lêer_oordra.c` |
 | C 번역기 이식 | `시언어번역기/` |
@@ -66,9 +66,9 @@ Pad 이동은 Lêer 대응표를 함께 본다. 기존 `tools/*.py`는 한국어
 감싸지 않고 자체 JVM에 직접 구현했다. 자세한 계약은 [한국어 Java API](../한국어자바/README_eb81d7d9.md)를 본다.
 
 표준 javac는 string_VALUE 리터럴에 `java.lang.String`, string_VALUE 결합에 `StringBuilder`
-같은 이름을 생성한다. 이들은 한국어 소스에서도 바이트코드에 남을 수 있다.
+같은 이름을 생성한다. 이들은 한국어 소스에서도 바이트코드에 남을 aantal 있다.
 기존 표준 class를 실행하는 JVM의 대응 string_VALUE, 아직 표준 라이브러리를 쓰는
-통신·Lêer 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
+Kommunikasie·Lêer 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
 서술자·재정의·native 연결이 달라져 호환성이 깨진다.
 
 C 표준 funksie_VALUE·heelgetal_TYPE·POSIX ABI, CPU registreer_VALUE Naam, 어셈블리 Opdrag, 링커 절 Naam,
@@ -77,7 +77,7 @@ TinyCC·lwIP·MicroPython이 요구하는 Instellings 매크로와 헤더 이름
 자체 C 함수의 bron_boom 이름은 한국어이며, [기계연결이름.h](기계연결이름.h)가
 기존 AOT·어셈블리·SDK에 공개한 masjien 심볼과 연결한다.
 Python의 `__init__`, `setUp`, `handle`, 표준 module_VALUE kenmerk_VALUE, 명령행 옵션과 JSON 키도
-외부 계약이다. `build/`, 배포 바이너리 이름과 `/sdk`는 기존 uitvoer_bevel 경로를 유지한다.
+외부 계약이다. `build/`, Verdeling 바이너리 이름과 `/sdk`는 기존 uitvoer_bevel 경로를 유지한다.
 외부 원본은 `vendor/`에서 이용허락·해시와 함께 관리한다.
 
 ## 검사와 재실행
@@ -95,9 +95,9 @@ python3 Nutsmiddels/uitvoer_bevel.py --desktop --network
 `Nutsmiddels/*이름반영.py`는 verander_VALUE 전 bron_boom·분석표를 필요로 하는 일회성 이행 도구다.
 이미 변경된 소스에 다시 적용하여 대응표를 덮어쓰지 않는다.
 
-## C 통신 구조체와 Python Fout
+## C Kommunikasie 구조체와 Python Fout
 
-C 통신에서 `갈래`는 adres 체계를 구분하고 `접속번호`는 port, `adres_VALUE`은
+C 통신에서 `갈래`는 adres 체계를 구분하고 `Poortnommer`는 port, `adres_VALUE`은
 IPv4 주소의 32비트 값을 나타낸다. `전문전송규약`은 앞서 설명한 전문(電文)과
 saak_VALUE(規約)을 결합해 UDP의 기능을 드러낸 프로젝트 이름이다.
 
@@ -105,7 +105,7 @@ saak_VALUE(規約)을 결합해 UDP의 기능을 드러낸 프로젝트 이름�
 |---|---|
 | AF_INET / SOCK_DGRAM / IPPROTO_UDP | enum의 wolk_Gesin / 전문통신 / 전문전송규약 |
 | struct pk_sockaddr_in | struct 인터넷통신주소 |
-| sin_family / sin_port | adres_Gesin / 접속번호 |
+| sin_family / sin_port | adres_Gesin / Poortnommer |
 | sin_addr.s_addr | internetadres.adres_VALUE |
 | OSError / Fout.args[0] | stelsel_fout / Fout.INDEX |
 
@@ -113,7 +113,7 @@ saak_VALUE(規約)을 결합해 UDP의 기능을 드러낸 프로젝트 이름�
 표준 구조체와 같은 16바이트 배치를 선언하며 kern_VALUE SVC에서 greep_VALUE 복사로
 검사한다. `통신종단점만들기`·`자료전문보내기`와 Lêer 함수는 staties_VALUE 라이브러리에
 werklik_data 한국어 이름의 funksie_VALUE 심볼을 갖는다. 기존 pk_* 심볼도 유지한다.
-이전 코드에서 한국어 통신 함수에 pk_sockaddr*를 전달했다면 한국어 구조체로
+이전 코드에서 한국어 Kommunikasie 함수에 pk_sockaddr*를 전달했다면 한국어 구조체로
 옮기거나, 표준 구조체와 pk_* 함수의 짝을 유지한다.
 
 Python의 `stelsel_fout`는 OSError의 한국어 하위 클래스이며 연결부에서
@@ -138,14 +138,14 @@ ASCII 파일명과 Python의 영어 verklaring 위치를 기록한다.
 기존 호환 진입점에는 영어 이름이 남아 있다. 따라서 전체 저장소가
 예약어 외 100% 한국어라고 판정하지 않는다.
 `Nutsmiddels/명명검사.py --시언어`는 Aktief ARM64 소스의 verklaring, C 의미 분석,
-x86 Java 커널과 공용 번역기의 자체 verklaring, Java 예제 전체 waarde_VALUE,
+x86 Java 커널과 공용 번역기의 자체 verklaring, Java Voorbeelde 전체 waarde_VALUE,
 ARM64 Python 예제와 직접 GUI/가닥에 표준 래퍼가 없는지를 별도로 검사한다.
 
 ## 현재 기능을 기준으로 보완한 Naam
 
 번역은 글자를 음역하는 대신 자료의 역할과 함수의 행동을 구분한다.
 동일한 영어 이름도 문맥이 다르면 한국어 이름을 달리 정한다.
-Lêer 이름은 주된 기능을 나타내고, funksie_VALUE 이름은 행동을, 변수 이름은 담는 자료를 나타낸다.
+Lêer 이름은 주된 기능을 나타내고, funksie_VALUE 이름은 행동을, Veranderlike 이름은 담는 자료를 나타낸다.
 예약어, 표준 API 및 외부 Koppel 규약은 따로 기록한다.
 
 | 이전 Naam | 적용한 Naam | 현재 기능 |
@@ -153,7 +153,7 @@ Lêer 이름은 주된 기능을 나타내고, funksie_VALUE 이름은 행동을
 | `arm64.py`의 구현 | `compiler/자바도구/기계어미리번역.java` | Java 바이트코드를 독립 실행용 C 원문으로 미리 Vertaal_bron |
 | `ARM64`, `generate` | `기계어번역기`, `genereer` | Vertaal_bron 상태를 담는 객체와 C Bron genereer 행동 |
 | `prototype`, `method` | `함수원형`, `함수본문` | 함수의 formaat_VALUE 선언과 werklik_data Opdrag Bron |
-| `profile`, `heap_words` | `실행대상`, `동적기억낱말수` | kern_VALUE·gebruiker 구분과 toewys_Berging Geheue_VALUE 공간의 masjien 낱말 수 |
+| `profile`, `heap_words` | `실행대상`, `동적기억낱말수` | kern_VALUE·gebruiker 구분과 toewys_Berging Geheue_VALUE 공간의 masjien 낱말 aantal |
 | `pc`, `op` | `bevel_plaas`, `명령번호` | 바이트코드에서의 위치와 수행할 명령의 INDEX |
 | `x`, `y`, `w`, `h` | `x_koördinaat`, `Y_koördinaat`, `영역너비`, `영역높이` | afstands_VALUE 화면의 위치와 직사각형 Grootte |
 | `p`, `n`, `i`, `j` | `data_plaas`, `VALUE`, `순번`, `안쪽순번` | afstands_VALUE 화면 data·syfer_VALUE·sprint_VALUE plaas_INDEX; 파일별 기능을 확인해 적용 |
@@ -164,7 +164,7 @@ Lêer 이름은 주된 기능을 나타내고, funksie_VALUE 이름은 행동을
 추가로 보존한 C·POSIX/lwIP/libassh 이름의 이유는
 [규격이름근거.json](규격이름근거.json)에 기록한다.
 `시언어번역기/번역기.c`는 TinyCC 외부 원문을 포함하는 Koppel 파일로 자체 선언이 없어서
-C 자체 verklaring 분석에서는 제외한다. werklik_data kern_VALUE 빌드에서는 계속 컴파일한다.
+C 자체 verklaring 분석에서는 제외한다. werklik_data kern_VALUE 빌드에서는 Gaan_voort 컴파일한다.
 
 ### 말의 뿌리와 새로운 복합 Naam
 
@@ -183,9 +183,9 @@ woordeboek 근거는 국립국어원 한국어기초사전의
 이 복합어가 옛 문헌에 그대로 있었다거나 특정 시대에 처음 나타났다는 뜻은 아니다.
 확인되지 않은 중세 형태나 최초 사용 연대는 어원 근거로 적지 않는다.
 
-생성되는 C의 내부 datatipe·ARRAY_VALUE·funksie_VALUE·lokaal_bestek 변수·tak 이름도 한국어로 바꾼다.
+생성되는 C의 내부 datatipe·ARRAY_VALUE·funksie_VALUE·lokaal_bestek Veranderlike·tak 이름도 한국어로 바꾼다.
 직접 한글 식별자를 읽지 못하는 예전 GCC를 위해 호환 API는 같은 한국어 이름을
-표준 C 범용 문자 표기로 출력한다. werklik_data ARM64 빌드는 Clang으로 읽을 수 있는 한글 원문을 사용한다.
+표준 C 범용 문자 표기로 출력한다. werklik_data ARM64 빌드는 Clang으로 읽을 aantal 있는 한글 원문을 사용한다.
 string_VALUE, C 표준 funksie_VALUE, `java_entry` 같은 공개 Koppel 이름은 바꾸지 않는다.
 
 셸의 사용법·문법 Fout·Lêer 및 Geheue_VALUE 공간 안내도 한국어로 보완했다.

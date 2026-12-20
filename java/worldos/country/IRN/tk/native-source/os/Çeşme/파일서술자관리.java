@@ -72,8 +72,8 @@ public final class 파일서술자관리 {
         int 서술자 = 빈서술자(0), 기술 = boş_ryçag();
         if (서술자 < 0 || 기술 < 0) return -24;
         if (Faýl == -2) {
-            int 결과 = ýat_faýl_ulgamy.Store_baha(ýol_at, dowamlylyk_baha, ýol_at, 0);
-            if (결과 < 0) return 결과;
+            int netije = ýat_faýl_ulgamy.Store_baha(ýol_at, dowamlylyk_baha, ýol_at, 0);
+            if (netije < 0) return netije;
             Faýl = ýat_faýl_ulgamy.tap_girizmeklik(ýol_at, dowamlylyk_baha);
             ýat_faýl_ulgamy.허가들[Faýl] = 허가 & 511;
         }
@@ -231,22 +231,22 @@ public final class 파일서술자관리 {
     static int BIND_salgy(int 서술자, int salgy, int dowamlylyk_baha) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        int 결과 = derňe_salgy(salgy, dowamlylyk_baha);
-        if (결과 < 0) return 결과;
+        int netije = derňe_salgy(salgy, dowamlylyk_baha);
+        if (netije < 0) return netije;
         if (Tor_ryçag[기술] != 0) return -22;
         int Tor_salgy = salgy_32(salgy + 4);
         if (Tor_salgy != 0 && Tor_salgy != Tor_Desse.내주소) return -99;
         int 접속번호 = enjam_baha.기억읽기(salgy + 2) << 8 | enjam_baha.기억읽기(salgy + 3);
-        결과 = Tor_Desse.Aç(접속번호);
-        if (결과 < 0) return 결과;
-        Tor_ryçag[기술] = 결과; niýet[기술] = Tor_salgy;
+        netije = Tor_Desse.Aç(접속번호);
+        if (netije < 0) return netije;
+        Tor_ryçag[기술] = netije; niýet[기술] = Tor_salgy;
         return 0;
     }
     static int 자동묶기(int 기술) {
         if (Tor_ryçag[기술] != 0) return 0;
-        int 결과 = Tor_Desse.Aç(0);
-        if (결과 < 0) return 결과;
-        Tor_ryçag[기술] = 결과;
+        int netije = Tor_Desse.Aç(0);
+        if (netije < 0) return netije;
+        Tor_ryçag[기술] = netije;
         return 0;
     }
     // sendto/recvfrom의 마지막 두 인자는 8바이트 요청 구조체로 전달한다.
@@ -258,12 +258,12 @@ public final class 파일서술자관리 {
         if (dowamlylyk_baha != 0 && !실행관리.klip(maglumat_salgy, dowamlylyk_baha)) return -14;
         if (!실행관리.klip(요청주소, 8)) return -14;
         int salgy = 실행관리.수(요청주소);
-        int 결과 = derňe_salgy(salgy, 실행관리.수(요청주소 + 4));
-        if (결과 < 0) return 결과;
+        int netije = derňe_salgy(salgy, 실행관리.수(요청주소 + 4));
+        if (netije < 0) return netije;
         int 접속번호 = enjam_baha.기억읽기(salgy + 2) << 8 | enjam_baha.기억읽기(salgy + 3);
         if (접속번호 == 0) return -22;
-        결과 = 자동묶기(기술);
-        if (결과 < 0) return 결과;
+        netije = 자동묶기(기술);
+        if (netije < 0) return netije;
         for (int indeks = 0; indeks < dowamlylyk_baha; indeks++) geçir_maglumat[indeks] = enjam_baha.기억읽기(maglumat_salgy + indeks);
         return Tor_Desse.iber(Tor_ryçag[기술], salgy_32(salgy + 4), 접속번호, geçir_maglumat, dowamlylyk_baha);
     }
@@ -294,25 +294,25 @@ public final class 파일서술자관리 {
                 if (!실행관리.klip(salgy, salgy_dowamlylyk < 16 ? salgy_dowamlylyk : 16)) return -14;
             }
         }
-        int 결과 = 자동묶기(기술);
-        if (결과 < 0) return 결과;
-        int Bitir = enjam_baha.밀리초();
+        int netije = 자동묶기(기술);
+        if (netije < 0) return netije;
+        int Bitir = enjam_baha.millisekunt();
         while (true) {
-            결과 = Tor_Desse.받기(Tor_ryçag[기술], geçir_maglumat, 1024, 0);
-            if (결과 != -11) break;
+            netije = Tor_Desse.받기(Tor_ryçag[기술], geçir_maglumat, 1024, 0);
+            if (netije != -11) break;
             if ((Düzümler & 64) != 0 || (aç_Sazlamalar[기술] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[기술] > 0 && enjam_baha.밀리초() - Bitir >= 수신대기밀리초[기술]) return -11;
+            if (수신대기밀리초[기술] > 0 && enjam_baha.millisekunt() - Bitir >= 수신대기밀리초[기술]) return -11;
             if (enjam_baha.사용자남은밀리초() <= 10) return -11;
             enjam_baha.잠시양보();
         }
-        if (결과 < 0) return 결과;
-        if (결과 > dowamlylyk_baha) 결과 = dowamlylyk_baha;
-        for (int indeks = 0; indeks < 결과; indeks++) enjam_baha.ýaz_ýat(maglumat_salgy + indeks, geçir_maglumat[indeks]);
+        if (netije < 0) return netije;
+        if (netije > dowamlylyk_baha) netije = dowamlylyk_baha;
+        for (int indeks = 0; indeks < netije; indeks++) enjam_baha.ýaz_ýat(maglumat_salgy + indeks, geçir_maglumat[indeks]);
         if (salgy != 0) {
             ýaz_salgy(salgy, salgy_dowamlylyk, Tor_Desse.deň_derejeli_düwün_salgy(Tor_ryçag[기술]), Tor_Desse.상대접속번호(Tor_ryçag[기술]));
             실행관리.수쓰기(salgy_dowamlylyk_salgy, 16);
         }
-        return 결과;
+        return netije;
     }
     static int 통신주소읽기(int 서술자, int salgy, int dowamlylyk_salgy) {
         int 기술 = 종단점기술(서술자);
@@ -326,11 +326,11 @@ public final class 파일서술자관리 {
         실행관리.수쓰기(dowamlylyk_salgy, 16);
         return 0;
     }
-    static int 수신대기정하기(int 서술자, int 밀리초) {
+    static int 수신대기정하기(int 서술자, int millisekunt) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[기술] = 밀리초;
+        if (millisekunt < 0 || millisekunt > 2000) return -22;
+        수신대기밀리초[기술] = millisekunt;
         return 0;
     }
 }

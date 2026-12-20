@@ -10,14 +10,14 @@ public final class 글쇠판 {
     static int 읽기() {
         int 상태 = 장치.입출력바이트읽기(0x64);
         if ((상태 & 1) == 0) return -1;
-        int 값 = 장치.입출력바이트읽기(0x60);
+        int Helu = 장치.입출력바이트읽기(0x60);
         if ((상태 & 0x20) != 0) return -1;
-        if (값 == 0xe0 || 값 == 0xe1) { 확장 = true; return -1; }
+        if (Helu == 0xe0 || Helu == 0xe1) { 확장 = true; return -1; }
         if (확장) { 확장 = false; return -1; }
-        if (값 == 42 || 값 == 170) { 왼올림 = 값 == 42; return -1; }
-        if (값 == 54 || 값 == 182) { 오른올림 = 값 == 54; return -1; }
-        if (값 >= 기본.length()) return -1;
-        int 문자 = (왼올림 || 오른올림) ? 올림.charAt(값) : 기본.charAt(값);
+        if (Helu == 42 || Helu == 170) { 왼올림 = Helu == 42; return -1; }
+        if (Helu == 54 || Helu == 182) { 오른올림 = Helu == 54; return -1; }
+        if (Helu >= 기본.length()) return -1;
+        int 문자 = (왼올림 || 오른올림) ? 올림.charAt(Helu) : 기본.charAt(Helu);
         return 문자 == 0 ? -1 : 문자;
     }
 }

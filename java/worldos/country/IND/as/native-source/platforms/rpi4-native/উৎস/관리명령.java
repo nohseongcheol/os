@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (ইনডেক্স==10) return "poweroff";
         return "help";
     }
-    static String 설명(int ইনডেক্স) {
+    static String বিৱৰণ(int ইনডেক্স) {
         if (ইনডেক্স==0) return "IPv4 settings: address, netmask, gateway";
         if (ইনডেক্স==1) return "IPv4 interface and route tools";
         if (ইনডেক্স==2) return "ICMP echo and round-trip time";

@@ -38,5 +38,271 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Mga_setting",
+      "오류": "Sayop",
+      "이름": "Ngaran",
+      "크기": "Kadako",
+      "파일": "paypay",
+      "도구": "Mga_higamit",
+      "취소": "Pasagdi",
+      "파일명": "Ngaran_han_fayl",
+      "글쇠판": "teklado",
+      "둘": "duha",
+      "밀리초": "milisegundo",
+      "비트": "bit",
+      "사각형": "rectanggulo",
+      "색": "kolor",
+      "암호": "Tigaman_pagsakob",
+      "오른쪽": "tuo",
+      "왼쪽": "wala",
+      "정수": "buok",
+      "첫째": "siyahan",
+      "초": "segundo",
+      "판번호": "Bersyon",
+      "하나": "u_sa",
+      "내용": "unod",
+      "단어": "pulong",
+      "속도": "kalaksi",
+      "언어": "yinaknan",
+      "test_낱말": "test_pulong",
+      "test_언어": "test_yinaknan",
+      "나눗셈": "pagtunga_tunga",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "글쇠판": [
+      "teklado",
+      "wd/Q250"
+    ],
+    "나눗셈": [
+      "pagtunga-tunga",
+      "wikt-fr/40102092/2"
+    ],
+    "내용": [
+      "unod",
+      "wikt-native/Waray-Waray"
+    ],
+    "단어": [
+      "pulong",
+      "wikt-native/Waray-Waray"
+    ],
+    "도구": [
+      "Mga higamit",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "duha",
+      "wikt/two",
+      {
+        "entry_language": "Waray-Waray",
+        "form": "*duha",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ],
+    "밀리초": [
+      "milisegundo",
+      "wd/Q723733"
+    ],
+    "비트": [
+      "bit",
+      "wd/Q8805"
+    ],
+    "사각형": [
+      "rectanggulo",
+      "wikt/rectangle"
+    ],
+    "색": [
+      "kolor",
+      "wd/Q1075"
+    ],
+    "속도": [
+      "kalaksi",
+      "plm/28602793/war-000"
+    ],
+    "암호": [
+      "Tigaman pagsakob",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "yinaknan",
+      "plm/10102069/war-000"
+    ],
+    "오른쪽": [
+      "tuo",
+      "wikt/right"
+    ],
+    "왼쪽": [
+      "wala",
+      "wikt/left"
+    ],
+    "이름": [
+      "Ngaran",
+      "wd/Q82799"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정수": [
+      "buok",
+      "wd/Q12503"
+    ],
+    "첫째": [
+      "siyahan",
+      "wikt/first"
+    ],
+    "초": [
+      "segundo",
+      "wd/Q11574"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Bersyon",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "u-sa",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "wikt-fr/40102092/2": {
+      "entry": "division",
+      "role": "나눗셈",
+      "translation_section": 2,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40102092"
+    },
+    "wikt-native/Waray-Waray/unod": {
+      "url": "https://en.wiktionary.org/wiki/unod#Waray-Waray",
+      "language": "war"
+    },
+    "wikt-native/Waray-Waray/pulong": {
+      "url": "https://en.wiktionary.org/wiki/pulong#Waray-Waray",
+      "language": "war"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wd/Q723733": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q723733.json",
+      "revision": 2574973049
+    },
+    "wd/Q8805": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q8805.json",
+      "revision": 2576960840
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_pulong",
+      "subject_role": "단어",
+      "attestation": [
+        "pulong",
+        "wikt-native/Waray-Waray"
+      ],
+      "sources": {
+        "wikt-native/Waray-Waray/pulong": {
+          "url": "https://en.wiktionary.org/wiki/pulong#Waray-Waray",
+          "language": "war"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_yinaknan",
+      "subject_role": "언어",
+      "attestation": [
+        "yinaknan",
+        "plm/10102069/war-000"
+      ],
+      "sources": {
+        "plm": {
+          "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+          "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+        }
+      }
+    }
   }
 }

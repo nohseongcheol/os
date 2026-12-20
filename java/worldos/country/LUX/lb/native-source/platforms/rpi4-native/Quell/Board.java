@@ -2,18 +2,18 @@
 /** ARM64 Computer 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class Board {
     public static native int 표시화소읽기(int 가로, int Vertikal_positionéieren);
-    public static native void schreiwen_Bildschierm_Pel(int 가로, int Vertikal_positionéieren, int 색);
+    public static native void schreiwen_Bildschierm_Pel(int 가로, int Vertikal_positionéieren, int Faarf);
     public static native int Shadowing(int 종류, int Aktioun);
     public static native void bëennegen_extern_Befeel(int Status_VALUE);
     public static native void extern_Waart(int Status_VALUE);
     public static native void 직렬쓰기(int VALUE);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int Millisekonn();
     public static native int CPU_Geneemegung_Niveau();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int Vertikal_positionéieren, int 색);
+    public static native void 화면점(int 가로, int Vertikal_positionéieren, int Faarf);
     public static native void YIELD_CPU();
     public static native int Create_To_do(int INDEX);
     public static native int To_do_Status(int INDEX);

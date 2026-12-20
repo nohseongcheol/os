@@ -258,7 +258,7 @@ def 적재시험():
 if __name__ == '__main__':
     పార్స్_మూల్యం = argparse.ArgumentParser()
     పార్స్_మూల్యం.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
-    인수 = పార్స్_మూల్యం.parse_args()
-    ప్రమాణం = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
+    వాదనలు = పార్స్_మూల్యం.parse_args()
+    ప్రమాణం = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if వాదనలు.boot == 'both' else (వాదనలు.boot,))}
     ప్రమాణం['import'] = 적재시험()
     (స్థానము / 'build/자바시험.json').write_text(json.dumps(ప్రమాణం, ensure_ascii=False, indent=2) + '\n')

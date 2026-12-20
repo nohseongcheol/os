@@ -16,12 +16,12 @@ Linux 실행판의 vert Verktøy, OpenJDK 보조 Verktøy 및 ekstern_VERDI dist
   순번·임시 산술값처럼 여러 역할에 재사용되는 변수는 `순번`, `첫째값`, `SEKUND_VERDI`으로 구별한다.
 - 이름이 같아도 ekstern_VERDI 구조체의 필드와 eget 변수는 별도로 분석한다.
 
-`Kanal_oppføring(通路)`는 이동이나 교류가 이루어지는 길이라는 기존 의미를 통신 연결에
+`Kanal_oppføring(通路)`는 이동이나 교류가 이루어지는 길이라는 기존 의미를 kommunikasjon 연결에
 적용했다. `port_VERDI(窓口)`의 주고받는 접점이라는 의미를 연결을 받는 곳에 적용했다.
 이는 국립국어원 한국어기초사전의 [Kanal_oppføring](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=49310),
 [port_VERDI](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=24898)의 뜻에 근거한다.
 
-`datagram(電文)`은 전보에 담는 글이라는 기존 통신 어휘에서 가져와, UDP 자료의
+`datagram(電文)`은 전보에 담는 글이라는 기존 kommunikasjon 어휘에서 가져와, UDP 자료의
 경계가 보존된다는 특징을 드러내는 데 쓴다. 근거는
 [한국어기초사전 datagram](https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=74335)이다.
 `strøm_VERDI`, `tråd_VERDI`, `쌓임`은 우리말의 움직임·이어짐·쌓이는 모양을 빌린 표현이다.
@@ -29,22 +29,22 @@ Linux 실행판의 vert Verktøy, OpenJDK 보조 Verktøy 및 ekstern_VERDI dist
 이 ordliste 근거를 특정 중세 문헌의 최초 출현이나 공인 전산 번역으로 확대하지 않는다.
 공인 표준 OVERSETT_kilde·국어사 datagram 감수를 마쳤다는 뜻도 아니다.
 
-| 기능 | 채택한 Navn | 이유 |
+| 기능 | 채택한 Navn | årsak |
 |---|---|---|
 | TCP Socket | kontakt | 상대와 연결되어 ordre_VERDI 있는 바이트를 주고받음 |
 | ServerSocket | motta_port | 새 연결이 들어오는 접점 |
-| DatagramSocket | datagram_Kanal | 각 자료의 경계를 보존하는 통신 |
+| DatagramSocket | datagram_Kanal | 각 자료의 경계를 보존하는 kommunikasjon |
 | InputStream / OutputStream | inndataflyt / utdataflyt | 들어오고 나가는 바이트의 ordre_VERDI |
 | heap / stack | heap_lager / stakk_lager | tildele_lager 방식과 쌓고 꺼내는 구조 |
 | thread / keyboard | arbeider / tastatur | 이어지는 실행과 글쇠의 MATRISE_VERDI |
-| exception / timeout | unntak / vent_TIMEOUT_unntak | informasjonssystemer_normal 처리에서 벗어남과 그 구체적 이유 |
+| exception / timeout | unntak / vent_TIMEOUT_unntak | informasjonssystemer_normal 처리에서 벗어남과 그 구체적 årsak |
 
 ## 경로와 대응표
 
-| 구현 | norsk Sti |
+| gjennomføring | norsk Sti |
 |---|---|
 | kjerne_VERDI·Shell·Fil lag_VERDI | `KILDE/*.java` |
-| bruker JVM | `bruker/자바/자바가상기계.java` |
+| bruker JVM | `bruker/Java/자바가상기계.java` |
 | ARM64 maskin Koble_til | `maskin/*.c`, `부팅/` |
 | TCP·UDP·FTP | `nettverk_stakk/nettverk_stakk.c`, `nettverk_stakk/filoverføring.c` |
 | C kompilator_verktøy 이식 | `C_kompilator/` |
@@ -68,7 +68,7 @@ betalt_vare 다섯 Java 예제는 `Kjør_2()`·`실행인수`·norsk skjermbilde
 표준 javac는 streng_VERDI 리터럴에 `java.lang.String`, streng_VERDI 결합에 `StringBuilder`
 같은 이름을 생성한다. 이들은 norsk 소스에서도 바이트코드에 남을 nummer 있다.
 기존 표준 class를 실행하는 JVM의 tildeling_VERDI streng_VERDI, 아직 표준 라이브러리를 쓰는
-통신·Fil 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
+kommunikasjon·Fil 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
 서술자·재정의·native 연결이 달라져 호환성이 깨진다.
 
 C 표준 FUNKSJON_VERDI·heltall_Type·POSIX ABI, CPU register_VERDI Navn, 어셈블리 Kommando, 링커 절 Navn,
@@ -95,13 +95,13 @@ python3 Verktøy/Utfør_kommando.py --desktop --network
 `Verktøy/*이름반영.py`는 endre_VERDI 전 kilde_tre·분석표를 필요로 하는 일회성 이행 도구다.
 이미 변경된 소스에 prøve_på_nytt_VERDI 적용하여 대응표를 덮어쓰지 않는다.
 
-## C 통신 구조체와 Python feil
+## C kommunikasjon 구조체와 Python feil
 
 C 통신에서 `갈래`는 e_post 체계를 구분하고 `portnummer`는 port, `e_post_VERDI`은
 IPv4 주소의 32비트 값을 나타낸다. `datagram_protokoll`은 앞서 설명한 datagram(電文)과
 kontraktverdi(規約)을 결합해 UDP의 기능을 드러낸 프로젝트 이름이다.
 
-| 표준 표현 | norsk 직접 구현 |
+| 표준 표현 | norsk 직접 gjennomføring |
 |---|---|
 | AF_INET / SOCK_DGRAM / IPPROTO_UDP | enum의 sky_serie / datagramsocket / datagram_protokoll |
 | struct pk_sockaddr_in | struct sky_socket_e_post |
@@ -113,7 +113,7 @@ norsk 구조체는 `#define` 치환이나 feltverdi 별칭이 아닌 별개 자�
 표준 구조체와 같은 16바이트 배치를 선언하며 kjerne_VERDI SVC에서 byte_VERDI 복사로
 검사한다. `åpne_deltaker`·`sende_datagram_data`와 Fil 함수는 statisk_VERDI 라이브러리에
 faktisk_data norsk 이름의 FUNKSJON_VERDI 심볼을 갖는다. 기존 pk_* 심볼도 유지한다.
-Forrige_vare 코드에서 norsk 통신 함수에 pk_sockaddr*를 전달했다면 norsk 구조체로
+Forrige_vare 코드에서 norsk kommunikasjon 함수에 pk_sockaddr*를 전달했다면 norsk 구조체로
 옮기거나, 표준 구조체와 pk_* 함수의 짝을 유지한다.
 
 Python의 `systemfeil`는 OSError의 norsk 하위 클래스이며 연결부에서
@@ -138,7 +138,7 @@ ASCII 파일명과 Python의 영어 erklæring 위치를 기록한다.
 기존 호환 진입점에는 영어 이름이 남아 있다. 따라서 전체 저장소가
 예약어 외 100% 한국어라고 판정하지 않는다.
 `Verktøy/명명검사.py --C_Språk`는 Aktiv ARM64 소스의 erklæring, C 의미 Analyser_VERDI,
-x86 Java 커널과 공용 번역기의 eget erklæring, Java 예제 전체 identifikator_VERDI,
+x86 Java 커널과 공용 번역기의 eget erklæring, Java Eksempler 전체 identifikator_VERDI,
 ARM64 Python 예제와 직접 GUI/가닥에 표준 래퍼가 없는지를 별도로 검사한다.
 
 ## betalt_vare 기능을 기준으로 보완한 Navn
@@ -150,7 +150,7 @@ Fil 이름은 주된 기능을 나타내고, FUNKSJON_VERDI 이름은 행동을,
 
 | Forrige_vare Navn | 적용한 Navn | betalt_vare 기능 |
 |---|---|---|
-| `arm64.py`의 구현 | `compiler/자바도구/기계어미리번역.java` | Java 바이트코드를 독립 실행용 C 원문으로 미리 OVERSETT_kilde |
+| `arm64.py`의 gjennomføring | `compiler/자바도구/기계어미리번역.java` | Java 바이트코드를 독립 실행용 C 원문으로 미리 OVERSETT_kilde |
 | `ARM64`, `generate` | `maskin_KODE_kompilator`, `generere` | OVERSETT_kilde 상태를 담는 객체와 C KILDE generere 행동 |
 | `prototype`, `method` | `함수원형`, `metode_brødtekst` | 함수의 format_VERDI 선언과 faktisk_data Kommando KILDE |
 | `profile`, `heap_words` | `kjøring_mål`, `heap_ord_ANTALL` | kjerne_VERDI·bruker 구분과 tildele_lager Minne_VERDI 공간의 maskin 낱말 nummer |

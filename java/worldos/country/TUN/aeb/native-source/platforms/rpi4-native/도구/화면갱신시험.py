@@ -9,12 +9,12 @@ import subprocess
 기준 = Path(__file__).resolve().parents[1]
 
 def 시작():
-    원문들 = ['시험/화면갱신.c', '기계/화면그림.c', '기계/터미널.c', '기계/화면요소.c']
+    원문들 = ['시험/화면갱신.c', 'مَكِينَة/화면그림.c', 'مَكِينَة/터미널.c', 'مَكِينَة/화면요소.c']
     검증원문들 = 원문들 + ['원문/화면합성.java', '원문/보드.java', '../../compiler/자바도구/기계어미리번역.java']
     목적 = 기준/'build/verification/redraw'; 목적.mkdir(parents=True, exist_ok=True)
     기록 = {'passed': False, 'test_environment': 'host CPU, Java AOT framebuffer composition and native terminal/widgets with memory framebuffer',
           'kernel_sha256': hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest(),
-          'source_sha256': {이름: hashlib.sha256((기준/이름).read_bytes()).hexdigest() for 이름 in 검증원문들}}
+          'source_sha256': {اِسْمْ: hashlib.sha256((기준/اِسْمْ).read_bytes()).hexdigest() for اِسْمْ in 검증원문들}}
     try:
         클래스경로 = 목적/'classes'; 클래스경로.mkdir(exist_ok=True)
         subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(클래스경로),

@@ -21,7 +21,7 @@ public final class qurilma_VALUE {
     public static native void Tayyorlamoq_foydalanuvchi_ilova();
     public static native void foydalanuvchi_tozalamoq_TOC();
     public static native int ishlash_foydalanuvchi_ilova(int kiritish_manzil, int 스택주소);
-    public static native int 밀리초();
+    public static native int millisoniya();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

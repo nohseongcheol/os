@@ -127,7 +127,7 @@ class veze_desktop:
         이전단추=0
         try:
             server_VALUE.connect(str(putanja))
-            # početno_stanje 협상은 순서대로 끝낸다. 이후 출력 가닥만 클라이언트에 쓴다.
+            # početno_stanje 협상은 순서대로 끝낸다. 이후 izlaz 가닥만 클라이언트에 쓴다.
             klijent.sendall(EXACT_VALUE(server_VALUE,12))
             broj_verzije=EXACT_VALUE(klijent,12)
             if broj_verzije not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
@@ -153,10 +153,10 @@ class veze_desktop:
                             if Skriveno_VALUE:klijent.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             klijent.sendall(bytes([oblast_VALUE])+머리)
                             for _ in range(stavka_COUNT_8f7753a1):
-                                사각형=EXACT_VALUE(server_VALUE,12);가로,vertikala_pozicija,폭,높이,kodiranje_VALUE=struct.unpack('>HHHHi',사각형)
+                                사각형=EXACT_VALUE(server_VALUE,12);가로,vertikala_pozicija,폭,Visina,kodiranje_VALUE=struct.unpack('>HHHHi',사각형)
                                 if kodiranje_VALUE!=0:raise ValueError('unexpected framebuffer encoding: '+str(kodiranje_VALUE))
                                 klijent.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                남음=폭*Visina*화소바이트
                                 while 남음:
                                     podaci=EXACT_VALUE(server_VALUE,min(남음,65536));klijent.sendall(podaci);남음-=len(podaci)
                         elif oblast_VALUE==1:
@@ -208,7 +208,7 @@ class veze_desktop:
                     if stavka_COUNT_8f7753a1>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(stavka_COUNT_8f7753a1)+'i',EXACT_VALUE(klijent,stavka_COUNT_8f7753a1*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 podrazumevana_vrednost Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 Ekran 중계는 podrazumevana_vrednost Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     telo_teksta=struct.pack('>BHi',0,1,0)
                 elif oblast_VALUE in (3,150): telo_teksta=EXACT_VALUE(klijent,9)
                 elif oblast_VALUE==248:

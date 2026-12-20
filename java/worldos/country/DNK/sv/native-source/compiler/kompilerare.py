@@ -148,7 +148,7 @@ def köra_kommando(argument=None):
     parser_48ee4b1b.add_argument('--sysroot', help='교차 version_System 대상의 libc/헤더/bibliotek 루트')
     parser_48ee4b1b.add_argument('--configure-arg', action='append', default=[], help='공식 configure에 전달할 옵션; --configure-arg=--옵션 format_värde')
     parser_48ee4b1b.add_argument('--export', action='append', default=[], help='외부기호=Kurs_värde.FUNKTION_värde (eget operand_Stack ABI)')
-    parser_48ee4b1b.add_argument('--entry', help='예: 계산.Kör (openjdk-build 이외 대상에서 필수)')
+    parser_48ee4b1b.add_argument('--entry', help='예: kalkylering.Kör (openjdk-build 이외 대상에서 필수)')
     parser_48ee4b1b.add_argument('-o', '--output', required=True, help='köra_kommando ELF/.o utmatningsposition; openjdk-build는 전용 version_System 디렉터리')
     parser_48ee4b1b.add_argument('sources', nargs='+')
     parameter_argument = parser_48ee4b1b.parse_args(argument)

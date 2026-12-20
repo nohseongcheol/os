@@ -107,13 +107,13 @@ def test_Språk(Språk,UppdateraSkärm_server_post,KR_data):
         elif Språk=='c':
             for Namn,전달값,예상결과 in [('utmatningsposition','', 'C utmatningsposition: 안녕하세요 😀'),('filnamn','',예상파일),
                     ('네트워크',' '+str(UppdateraSkärm_server_post.UDP_port),'C 네트워크 verifiera: UDP 한글')]:
-                köra_kommando('cc '+Namn+'예제.c -o köra_kommando','Compiled native ARM64 ELF:')
+                köra_kommando('cc '+Namn+'exempel.c -o köra_kommando','Compiled native ARM64 ELF:')
                 köra_kommando('./köra_kommando'+전달값,예상결과)
             köra_kommando('cc Ritexempel.c -o köra_kommando','Compiled native ARM64 ELF:');grafik_kommando='./köra_kommando'
         else:
             for Namn,전달값,예상결과 in [('utmatningsposition','','PYTHON utmatningsposition: 안녕하세요 😀'),('filnamn','',예상파일),
                     ('네트워크',' '+str(UppdateraSkärm_server_post.UDP_port),'PYTHON 네트워크 verifiera: UDP 한글')]:
-                köra_kommando('python '+Namn+'예제.py'+전달값,예상결과)
+                köra_kommando('python '+Namn+'exempel.py'+전달값,예상결과)
             grafik_kommando='python Ritexempel.py'
         START_ritning=START_FÖRSKJUTNING(grafik_kommando)
         text=få_dokument('그림을 확인한 BACK_värde Enter를 누르세요.\r\n'.encode(),START_ritning)
@@ -130,7 +130,7 @@ def test_Språk(Språk,UppdateraSkärm_server_post,KR_data):
         assert 'exit 0' in få_dokument(b'jkoros-native> ',START_ritning)
         if Språk=='java':
             START_fönster=START_FÖRSKJUTNING('java Fönsterexempel')
-            få_dokument('GUI 예제 Förbereda: Fönsterexempel'.encode(),START_fönster)
+            få_dokument('GUI exempel Förbereda: Fönsterexempel'.encode(),START_fönster)
             def klick_värde(가로,bransch_placera):
                 for knapp in (1,0):klient.sendall(struct.pack('>BBHH',5,knapp,가로,bransch_placera))
             time.sleep(.3)

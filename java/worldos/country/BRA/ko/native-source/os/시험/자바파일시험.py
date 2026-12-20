@@ -18,8 +18,8 @@ def 실행():
             기계.명령('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
             for 반복 in range(2):
                 출력 = 기계.명령('java FileDemo', ['65\r\n255\r\n66\r\n-1\r\n', 'JAVA FILE IO PASS', 'Exit: 0'])
-            목록 = 기계.명령('ls', ['java.txt  3 bytes'])
-            크기 = int(re.search(r'FileDemo.class\s+(\d+) bytes', 목록)[1])
+            목록 = 기계.명령('ls', ['java.txt  3바이트'])
+            크기 = int(re.search(r'FileDemo.class\s+(\d+)바이트', 목록)[1])
             with tempfile.TemporaryDirectory(prefix='jkoros-stream-class-') as 임시:
                 폴더 = Path(임시)
                 게스트파일(기계, 2, 크기, 폴더 / 'FileDemo.class')

@@ -9,46 +9,46 @@ import java.util.Map;
 /** engos FAT 읽기 계층과 같은 읽기 전용 Fíla 저장소의 관리 모델이다. */
 public final class 파일체계 {
     static final class 열린파일 {
-        final byte[] 자료;
-        int 위치;
+        final byte[] dáta;
+        int støða;
         int 참조수 = 1;
 
-        열린파일(byte[] 자료) {
-            this.자료 = 자료;
+        열린파일(byte[] dáta) {
+            this.dáta = dáta;
         }
     }
 
     private final Map<String, byte[]> 파일들 = new LinkedHashMap<String, byte[]>();
 
-    public void 파일추가(String Navn, byte[] 자료) {
-        파일들.put(정규이름(Navn), Arrays.copyOf(자료, 자료.length));
+    public void 파일추가(String Navn, byte[] dáta) {
+        파일들.put(정규이름(Navn), Arrays.copyOf(dáta, dáta.length));
     }
 
-    열린파일 열기(String Navn) {
-        byte[] 자료 = 파일들.get(정규이름(Navn));
-        if (자료 == null) {
+    열린파일 Opna(String Navn) {
+        byte[] dáta = 파일들.get(정규이름(Navn));
+        if (dáta == null) {
             return null;
         }
-        return new 열린파일(자료);
+        return new 열린파일(dáta);
     }
 
     public boolean 존재함(String Navn) {
         return 파일들.containsKey(정규이름(Navn));
     }
 
-    public 파일정보 정보(String Navn) {
-        byte[] 자료 = 파일들.get(정규이름(Navn));
-        if (자료 == null) {
+    public 파일정보 upplýsing(String Navn) {
+        byte[] dáta = 파일들.get(정규이름(Navn));
+        if (dáta == null) {
             return null;
         }
-        return new 파일정보(자료.length, 0100444);
+        return new 파일정보(dáta.length, 0100444);
     }
 
     private String 정규이름(String Navn) {
         if (Navn == null) {
             throw new NullPointerException("Fíla 이름이 없습니다.");
         }
-        String 결과 = Navn.startsWith("/") ? Navn.substring(1) : Navn;
-        return 결과.toUpperCase(Locale.ROOT);
+        String úrslit = Navn.startsWith("/") ? Navn.substring(1) : Navn;
+        return úrslit.toUpperCase(Locale.ROOT);
     }
 }

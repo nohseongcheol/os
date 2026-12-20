@@ -16,7 +16,7 @@ build/변환완료: $(원문목록) उपकरण/पहचानकर्त�
 	$(PYTHON) उपकरण/पहचानकर्ता_रूपांतरण.py स्रोत build/स्रोत
 	touch $@
 build/%.o: build/변환완료
-	$(CC) $(CFLAGS) -c build/स्रोत/구현/$*.c -o $@
+	$(CC) $(CFLAGS) -c build/स्रोत/कार्यान्वयन/$*.c -o $@
 build/ऑपरेटिंग_सिस्टम_कॉल्स.o: यंत्र/ऑपरेटिंग_सिस्टम_कॉल्स.s
 	mkdir -p build
 	$(AS) --32 -o $@ $<
@@ -26,7 +26,7 @@ build/प्रारंभ_उपयोगकर्ता_ऐप.o: यंत�
 build/libposix-kor.a: $(ऑब्जेक्ट_फ़ाइल_सूची)
 	$(AR) rcs $@ $^
 build/%.elf: build/변환완료 build/प्रारंभ_उपयोगकर्ता_ऐप.o build/libposix-kor.a ../compiler/उपयोगकर्ता_लिंक_लेआउट.ld
-	$(CC) $(CFLAGS) -c build/स्रोत/시험/$*.c -o build/$*.o
+	$(CC) $(CFLAGS) -c build/स्रोत/परीक्षण/$*.c -o build/$*.o
 	$(LD) -m elf_i386 -T ../compiler/उपयोगकर्ता_लिंक_लेआउट.ld -o $@ build/प्रारंभ_उपयोगकर्ता_ऐप.o build/$*.o build/libposix-kor.a
 test:
 	$(MAKE) -C ../os test-posix

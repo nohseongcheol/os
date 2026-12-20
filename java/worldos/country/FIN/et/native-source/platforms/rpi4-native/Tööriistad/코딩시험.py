@@ -25,9 +25,9 @@ def Käivita_2():
             Täida_käsk('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=näitaja_andmed/'voog_VALUE.elf'
         subprocess.check_call(['python3',str(arenduskomplekt/'compile.py'),str(arenduskomplekt/'examples/voog_VALUE.c'),'-o',str(실행파일)])
-        Täida_käsk('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        Täida_käsk('korean-python',Project_juur/'예제/한글코딩/인사.py',['--include',str(Project_juur/'예제/한글코딩/Eesti.py')],'안녕하세요 누리')
-        Täida_käsk('guest-korean-javac',Project_juur/'예제/한글코딩/인사.java',[],'안녕하세요 · kokku_VALUE=42')
+        Täida_käsk('c-stream-queues',실행파일,[],'C posix-kor 연결형 Suhtlemine PASS')
+        Täida_käsk('korean-python',Project_juur/'Näited/한글코딩/인사.py',['--include',str(Project_juur/'Näited/한글코딩/Eesti.py')],'안녕하세요 누리')
+        Täida_käsk('guest-korean-javac',Project_juur/'Näited/한글코딩/인사.java',[],'안녕하세요 · kokku_VALUE=42')
         kinnitamine_aruanne['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(näitaja_andmed/'report.json').write_text(json.dumps(kinnitamine_aruanne,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':Käivita_2()

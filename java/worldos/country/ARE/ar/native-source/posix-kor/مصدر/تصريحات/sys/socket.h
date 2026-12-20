@@ -10,12 +10,12 @@ struct sockaddr { sa_family_t sa_family; char sa_data[14]; };
 #define MSG_DONTWAIT 64
 #define SOL_SOCKET 1
 #define SO_RCVTIMEO 20
-int socket(int 주소체계, int 통신종류, int عقد_رقم);
-int bind(int 파일서술자, const struct sockaddr *عنوان, socklen_t 주소길이);
-ssize_t sendto(int 파일서술자, const void *بيانات, size_t 바이트수, int إعدادات,
-               const struct sockaddr *عنوان, socklen_t 주소길이);
-ssize_t recvfrom(int 파일서술자, void *بيانات, size_t 바이트수, int إعدادات,
-                 struct sockaddr *عنوان, socklen_t *주소길이);
-int getsockname(int 파일서술자, struct sockaddr *عنوان, socklen_t *주소길이);
-int setsockopt(int 파일서술자, int طبقة_قيمة, int إعدادات_اسم, const void *قيمة, socklen_t 값길이);
+int socket(int مخطط_العنونة, int نوع_الشبكة, int عقد_رقم);
+int bind(int واصف_الملف, const struct sockaddr *عنوان, socklen_t طول_العنوان);
+ssize_t sendto(int واصف_الملف, const void *بيانات, size_t عدد_البايتات, int إعدادات,
+               const struct sockaddr *عنوان, socklen_t طول_العنوان);
+ssize_t recvfrom(int واصف_الملف, void *بيانات, size_t عدد_البايتات, int إعدادات,
+                 struct sockaddr *عنوان, socklen_t *طول_العنوان);
+int getsockname(int واصف_الملف, struct sockaddr *عنوان, socklen_t *طول_العنوان);
+int setsockopt(int واصف_الملف, int طبقة_قيمة, int إعدادات_اسم, const void *قيمة, socklen_t طول_القيمة);
 #endif

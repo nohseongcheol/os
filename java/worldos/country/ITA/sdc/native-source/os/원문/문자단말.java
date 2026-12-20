@@ -15,10 +15,10 @@ public final class 문자단말 {
         지우기();
     }
 
-    static void 직렬바이트(int 값) {
+    static void 직렬바이트(int Varòri) {
         int 횟수 = 100000;
         while ((장치.입출력바이트읽기(0x3fd) & 0x20) == 0 && 횟수 > 0) 횟수--;
-        if (횟수 > 0) 장치.입출력바이트쓰기(0x3f8, 값);
+        if (횟수 > 0) 장치.입출력바이트쓰기(0x3f8, Varòri);
     }
 
     static void 지우기() {
@@ -37,17 +37,17 @@ public final class 문자단말 {
         장치.입출력바이트쓰기(0x3d5, 칸 & 255);
     }
 
-    static void 화면문자(int 값) {
-        if (값 == 13) return;
-        if (값 == 10) {
+    static void 화면문자(int Varòri) {
+        if (Varòri == 13) return;
+        if (Varòri == 10) {
             칸 = (칸 / 80 + 1) * 80;
-        } else if (값 == 8) {
+        } else if (Varòri == 8) {
             if (칸 > 0) {
                 칸--;
                 장치.기억쓰기(0xb8000 + 칸 * 2, 32);
             }
         } else {
-            장치.기억쓰기(0xb8000 + 칸 * 2, 값 < 128 ? 값 : '?');
+            장치.기억쓰기(0xb8000 + 칸 * 2, Varòri < 128 ? Varòri : '?');
             장치.기억쓰기(0xb8001 + 칸 * 2, 색);
             칸++;
         }
@@ -63,38 +63,38 @@ public final class 문자단말 {
         커서();
     }
 
-    static void 문자(int 값) {
-        if (값 < 128) {
-            if (값 == 10) 직렬바이트(13);
-            직렬바이트(값);
-        } else if (값 < 2048) {
-            직렬바이트(0xc0 | (값 >> 6));
-            직렬바이트(0x80 | (값 & 63));
+    static void 문자(int Varòri) {
+        if (Varòri < 128) {
+            if (Varòri == 10) 직렬바이트(13);
+            직렬바이트(Varòri);
+        } else if (Varòri < 2048) {
+            직렬바이트(0xc0 | (Varòri >> 6));
+            직렬바이트(0x80 | (Varòri & 63));
         } else {
-            직렬바이트(0xe0 | (값 >> 12));
-            직렬바이트(0x80 | ((값 >> 6) & 63));
-            직렬바이트(0x80 | (값 & 63));
+            직렬바이트(0xe0 | (Varòri >> 12));
+            직렬바이트(0x80 | ((Varòri >> 6) & 63));
+            직렬바이트(0x80 | (Varòri & 63));
         }
-        화면문자(값);
+        화면문자(Varòri);
     }
 
     static void 쓰기(String 내용) {
         for (int 번호 = 0; 번호 < 내용.length(); 번호++) 문자(내용.charAt(번호));
     }
 
-    static void 수쓰기(int 값) {
+    static void 수쓰기(int Varòri) {
         // 양수로 바꾸지 않으므로 Integer.MIN_VALUE도 안전하다.
-        if (값 < 0) 문자('-');
-        else 값 = -값;
+        if (Varòri < 0) 문자('-');
+        else Varòri = -Varòri;
         int 자리 = 1000000000;
         boolean 시작 = false;
         while (자리 > 0) {
-            int 숫자 = -(값 / 자리);
+            int 숫자 = -(Varòri / 자리);
             if (숫자 != 0 || 시작 || 자리 == 1) {
                 문자('0' + 숫자);
                 시작 = true;
             }
-            값 %= 자리;
+            Varòri %= 자리;
             자리 /= 10;
         }
     }

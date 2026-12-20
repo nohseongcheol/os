@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""आयोजक 루프백 주소에만 바인딩하는 UDP 시험 서버. Ctrl+C로 종료한다."""
+"""आयोजक 루프백 주소에만 바인딩하는 UDP परीक्षण 서버. Ctrl+C로 종료한다."""
 import argparse
 import socket
 

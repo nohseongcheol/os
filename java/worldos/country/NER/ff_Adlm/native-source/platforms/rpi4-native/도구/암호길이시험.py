@@ -28,8 +28,8 @@ def 시작():
             def 설정쓰기(자료):
                 설정파일.write_text(json.dumps(자료, ensure_ascii=False) + '\n')
                 설정파일.chmod(0o600)
-            def 설정확인(셸, 화면):
-                설정쓰기({'user': 'user', 'ssh_password': 셸, 'vnc_password': 화면})
+            def 설정확인(셸, 𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮):
+                설정쓰기({'user': 'user', 'ssh_password': 셸, 'vnc_password': 𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮})
                 원본 = 설정파일.read_bytes()
                 준비(시험터)
                 assert 설정파일.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def 시작():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (설정경로 / '접속설정.h').stat().st_mode & 0o777 == 0o600
-            for 셸, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for 셸, 𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                설정확인(셸, 화면)
+                설정확인(셸, 𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮)
             보고['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for 변경, 항목 in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,9 +61,9 @@ def 시작():
             def 실행(인수, 기록):
                 subprocess.run(list(map(str, 인수)), cwd=str(기준), stdout=기록,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for 이름, 셸, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for 이름, 셸, 𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + 이름, flush=True)
-                설정확인(셸, 화면)
+                설정확인(셸, 𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮)
                 결과 = 출력 / 이름
                 결과.mkdir(exist_ok=True)
                 with (결과 / 'build.log').open('wb') as 기록:

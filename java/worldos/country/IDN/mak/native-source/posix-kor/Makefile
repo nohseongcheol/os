@@ -17,10 +17,10 @@ build/변환완료: $(원문목록) 도구/식별자변환.py
 	touch $@
 build/%.o: build/변환완료
 	$(CC) $(CFLAGS) -c build/원문/구현/$*.c -o $@
-build/운영체제호출.o: 기계/운영체제호출.s
+build/운영체제호출.o: masina/운영체제호출.s
 	mkdir -p build
 	$(AS) --32 -o $@ $<
-build/사용자시작.o: 기계/사용자시작.s
+build/사용자시작.o: masina/사용자시작.s
 	mkdir -p build
 	$(AS) --32 -o $@ $<
 build/libposix-kor.a: $(목적목록)

@@ -276,11 +276,22 @@
     "native_review": "pending"
   },
   "read": {
-    "text": "读取",
-    "identifier": "读取",
+    "text": "读取字节",
+    "identifier": "读取字节",
     "status": "proposal",
-    "source": "WorldOS functional naming proposal 2026-09-13",
-    "native_review": "pending"
+    "source": "WorldOS function proposal 2026-12-01; naming/system-operations.tsv",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "读取",
+      "status": "proposal"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "historical_stem": "讀",
+    "stem_origin": "The Shuowen Jiezi glosses 讀 as reciting a text; modern simplified form 读.",
+    "references": [
+      "https://dict.variants.moe.edu.tw/dictView.jsp?ID=42381"
+    ]
   },
   "reader": {
     "text": "读取器",

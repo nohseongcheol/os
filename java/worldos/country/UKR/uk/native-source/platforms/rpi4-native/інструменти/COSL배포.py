@@ -23,16 +23,16 @@ def геш_код_Файл(шлях):
 def 점검():
     for Назва in ('vendor/wolfssh', 'vendor/wolfssl', 'віддалений_значення/user_settings.h'):
         if (Дії_корінь / Назва).exists():
-            raise SystemExit('COSL 배포 Зупинити: 이전 GPL віддалений_значення 구현이 джерело_дерево 트리에 남아 있습니다: ' + Назва)
+            raise SystemExit('COSL Розподіл Зупинити: 이전 GPL віддалений_значення 구현이 джерело_дерево 트리에 남아 있습니다: ' + Назва)
     проводовий_значення = (Дії_корінь / 'мережа_Стіс/проводовий_мережа.c').read_text()
     if 'BSD-2-Clause AND BSD-4-Clause' not in проводовий_значення or 'SPDX-License-Identifier: GPL' in проводовий_значення:
-        raise SystemExit('COSL 배포 Зупинити: BSD GENET реалізація·고지 перевіряти 필요')
+        raise SystemExit('COSL Розподіл Зупинити: BSD GENET реалізація·고지 перевіряти 필요')
     for Назва in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
         if not (репозиторій_корінь / Назва).is_file():
-            raise SystemExit('COSL 배포 고지 없음: ' + Назва)
+            raise SystemExit('COSL Розподіл 고지 없음: ' + Назва)
     символ_значення = subprocess.check_output(['aarch64-linux-gnu-nm', str(Дії_корінь / 'build/kernel.elf')]).decode()
     if re.search(r'\b(?:wolfSSH_|wolfSSL_|wc_[A-Z])\w*', символ_значення):
-        raise SystemExit('COSL 배포 Зупинити: 커널에 이전 GPL пароль_значення/SSH 심볼이 남아 있습니다. пробувати_знову_значення 빌드하세요.')
+        raise SystemExit('COSL Розподіл Зупинити: 커널에 이전 GPL пароль_значення/SSH 심볼이 남아 있습니다. пробувати_знову_значення 빌드하세요.')
     for Назва in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
         if not re.search(r'\b' + Назва + r'$', символ_значення, re.M):
             raise SystemExit('COSL 대체 реалізація 누락: ' + Назва)
@@ -53,8 +53,8 @@ def 점검():
 
 def зв_язувати_учасник():
     звіт_значення = 점검()
-    배포 = Дії_корінь / 'dist'
-    배포.mkdir(exist_ok=True)
+    Розподіл = Дії_корінь / 'dist'
+    Розподіл.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='cosl-', dir=str(Дії_корінь / 'build')) as 임시:
         Група_значення = Path(임시) / 'jkoros-native-relink'
         Група_значення.mkdir()
@@ -129,13 +129,13 @@ This is a relink kit for one device image. Objects contain the same embedded dev
 key as that image. Keep personal development images and build/remote credentials
 out of public source uploads; provision appropriate images for recipients.
 ''')
-        мета = 배포 / 'jkoros-native-relink.tar.gz'
+        мета = Розподіл / 'jkoros-native-relink.tar.gz'
         임시압축 = Path(임시) / мета.name
         with tarfile.open(str(임시압축), 'w:gz') as Архів_значення:
             Архів_значення.add(str(Група_значення), arcname=Група_значення.name)
         임시압축.replace(мета)
     звіт_значення['relink_archive_sha256'] = геш_код_Файл(мета)
-    (배포 / 'cosl-distribution.json').write_text(json.dumps(звіт_значення, ensure_ascii=False, indent=2) + '\n')
+    (Розподіл / 'cosl-distribution.json').write_text(json.dumps(звіт_значення, ensure_ascii=False, indent=2) + '\n')
     return мета
 
 

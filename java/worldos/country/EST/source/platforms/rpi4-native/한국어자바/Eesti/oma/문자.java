@@ -4,7 +4,7 @@ package Eesti.oma;
 public final class 문자 {
     public static int bait_COUNT(byte[] andmed) { return andmed.length; }
     private 문자() {}
-    public static int 길이(String Tekst) { return Tekst.length(); }
+    public static int pikkus(String Tekst) { return Tekst.length(); }
     public static boolean 같음(String esikaamera_VALUE, String Tagasi_VALUE) { return esikaamera_VALUE == null ? Tagasi_VALUE == null : esikaamera_VALUE.equals(Tagasi_VALUE); }
     public static String kleepima_SMS(String esikaamera_VALUE, String Tagasi_VALUE) { return esikaamera_VALUE.concat(Tagasi_VALUE); }
     public static String lõikama_VALUE(String Tekst, int Käivita_2, int 끝) { return Tekst.substring(Käivita_2, 끝); }
@@ -37,10 +37,10 @@ public final class 문자 {
         for (int Loop_INDEX = 0; Loop_INDEX < bait_VALUE.length;) {
             int koodipunkt = bait_VALUE[Loop_INDEX++] & 255, number = koodipunkt < 128 ? 0 : koodipunkt >= 194 && koodipunkt < 224 ? 1 : koodipunkt >= 224 && koodipunkt < 240 ? 2 : koodipunkt >= 240 && koodipunkt <= 244 ? 3 : -1;
             if (number < 0 || bait_VALUE.length - Loop_INDEX < number) throw new kehtetu_argument_erand("잘못된 UTF-8");
-            int 최소 = number == 1 ? 128 : number == 2 ? 2048 : number == 3 ? 65536 : 0;
+            int Miinimum = number == 1 ? 128 : number == 2 ? 2048 : number == 3 ? 65536 : 0;
             if (number > 0) koodipunkt &= (1 << (6 - number)) - 1;
             for (int sisemine_ametikoht = 0; sisemine_ametikoht < number; sisemine_ametikoht++) { int Tagasi_VALUE = bait_VALUE[Loop_INDEX++] & 255; if ((Tagasi_VALUE & 192) != 128) throw new kehtetu_argument_erand("잘못된 UTF-8"); koodipunkt = koodipunkt << 6 | Tagasi_VALUE & 63; }
-            if (koodipunkt < 최소 || koodipunkt > 0x10ffff || koodipunkt >= 0xd800 && koodipunkt <= 0xdfff) throw new kehtetu_argument_erand("잘못된 UTF-8");
+            if (koodipunkt < Miinimum || koodipunkt > 0x10ffff || koodipunkt >= 0xd800 && koodipunkt <= 0xdfff) throw new kehtetu_argument_erand("잘못된 UTF-8");
             if (koodipunkt < 65536) TULEMUS.append((char)koodipunkt);
             else { koodipunkt -= 65536; TULEMUS.append((char)(0xd800 | koodipunkt >> 10)); TULEMUS.append((char)(0xdc00 | koodipunkt & 1023)); }
         }

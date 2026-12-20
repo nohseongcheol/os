@@ -107,13 +107,13 @@ def test_Jazyky(Jazyky,ozvena_server_položka,KR_údaje):
         elif Jazyky=='c':
             for Názov,전달값,예상결과 in [('Výstup','', 'C Výstup: 안녕하세요 😀'),('Súbor','',예상파일),
                     ('네트워크',' '+str(ozvena_server_položka.UDP_port),'C 네트워크 overiť: UDP 한글')]:
-                Vykonať_príkaz('cc '+Názov+'예제.c -o Vykonať_príkaz','Compiled native ARM64 ELF:')
+                Vykonať_príkaz('cc '+Názov+'príklad.c -o Vykonať_príkaz','Compiled native ARM64 ELF:')
                 Vykonať_príkaz('./Vykonať_príkaz'+전달값,예상결과)
             Vykonať_príkaz('cc UkážkaKreslenia.c -o Vykonať_príkaz','Compiled native ARM64 ELF:');grafické_prvky_príkaz='./Vykonať_príkaz'
         else:
             for Názov,전달값,예상결과 in [('Výstup','','PYTHON Výstup: 안녕하세요 😀'),('Súbor','',예상파일),
                     ('네트워크',' '+str(ozvena_server_položka.UDP_port),'PYTHON 네트워크 overiť: UDP 한글')]:
-                Vykonať_príkaz('python '+Názov+'예제.py'+전달값,예상결과)
+                Vykonať_príkaz('python '+Názov+'príklad.py'+전달값,예상결과)
             grafické_prvky_príkaz='python UkážkaKreslenia.py'
         START_kresba=START_Posun(grafické_prvky_príkaz)
         Spracovanie_textu=dostať_e_mail('그림을 확인한 BACK_VALUE Enter를 누르세요.\r\n'.encode(),START_kresba)
@@ -130,7 +130,7 @@ def test_Jazyky(Jazyky,ozvena_server_položka,KR_údaje):
         assert 'exit 0' in dostať_e_mail(b'jkoros-native> ',START_kresba)
         if Jazyky=='java':
             START_okno=START_Posun('java UkážkaOkna')
-            dostať_e_mail('GUI 예제 Pripraviť: UkážkaOkna'.encode(),START_okno)
+            dostať_e_mail('GUI príklad Pripraviť: UkážkaOkna'.encode(),START_okno)
             def kliknúť_VALUE(가로,vertikála_pozícia):
                 for Tlačidlo in (1,0):klient.sendall(struct.pack('>BBHH',5,Tlačidlo,가로,vertikála_pozícia))
             time.sleep(.3)

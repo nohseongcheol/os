@@ -1,7 +1,7 @@
 # polski Java komunikacja·We_Wy·wyjątek API
 
 패키지는 `polski.własny`다. host `javac --release 8`로 컴파일한 class를
-własny ARM64 커널의 JVM에서 실행한다. komunikacja·nazwa_pliku·wyjątek API는 OpenJDK와 대조한다. 아래의 직접 구현한 화면·작업 wątek_WARTOŚĆ API는 własny JVM 전용이다.
+własny ARM64 커널의 JVM에서 실행한다. komunikacja·nazwa_pliku·wyjątek API는 OpenJDK와 대조한다. 아래의 직접 구현한 ekran·작업 wątek_WARTOŚĆ API는 własny JVM 전용이다.
 기존 표준 Java biblioteka 전체의 polski 번역판은 아니다.
 
 ```java
@@ -16,7 +16,7 @@ public class sieć {
             strumień_wejściowy wejście_WARTOŚĆ = Połącz.wejście_WARTOŚĆ();
             pozycja_wyjścia.zapis_identyfikator(wejście_WARTOŚĆ.Odczyt());
         } catch (chwileczkę_TIMEOUT_wyjątek błąd) {
-            pozycja_wyjścia.zapis_linia(błąd.설명());
+            pozycja_wyjścia.zapis_linia(błąd.Opis());
         } finally {
             Połącz.Zamknięte();
         }
@@ -31,13 +31,13 @@ przestrzeń_użytkownika 예제에서 직접 호출할 필요가 없다. `try/ca
 
 | Klasa_WARTOŚĆ | polski 호출 |
 |---|---|
-| połączenie | `Otwórz(Adres, numer_portu)`, `wejście_WARTOŚĆ()`, `pozycja_wyjścia()`, `TIMEOUT(밀리초)`, `numer_portu()`, `lokalny_numer_portu()`, `연결됨()`, `systemy_informacyjne_zamknięta()`, `Zamknięte()` |
-| odbierać_port | `Otwórz(numer_portu)`, `odbierać()`, `numer_portu()`, `TIMEOUT(밀리초)`, `systemy_informacyjne_zamknięta()`, `Zamknięte()` |
+| połączenie | `Otwórz(Adres, numer_portu)`, `wejście_WARTOŚĆ()`, `pozycja_wyjścia()`, `TIMEOUT(milisekunda)`, `numer_portu()`, `lokalny_numer_portu()`, `Połączone()`, `systemy_informacyjne_zamknięta()`, `Zamknięte()` |
+| odbierać_port | `Otwórz(numer_portu)`, `odbierać()`, `numer_portu()`, `TIMEOUT(milisekunda)`, `systemy_informacyjne_zamknięta()`, `Zamknięte()` |
 | strumień_wejściowy | `Odczyt()`, `Odczyt(byte[])`, `Odczyt(byte[], Uruchom_2, długość_WARTOŚĆ)`, `Zamknięte()` |
 | strumień_wyjściowy | `Zapis(int)`, `Zapis(byte[])`, `Zapis(byte[], Uruchom_2, długość_WARTOŚĆ)`, `내보내기()`, `Zamknięte()` |
-| datagram_Kanał | `Otwórz(numer_portu)`, `wysłać(Adres, numer_portu, tekst)`, `odbierać()`, `TIMEOUT(밀리초)`, `numer_portu()`, `systemy_informacyjne_zamknięta()`, `Zamknięte()` |
-| połączenie_transport | `Otwórz(...)`, `수신열기(...)`는 위 polski 객체를 Zwrot_KR |
-| 검사 | `참인지(choroba, 까닭)` |
+| datagram_Kanał | `Otwórz(numer_portu)`, `wysłać(Adres, numer_portu, tekst)`, `odbierać()`, `TIMEOUT(milisekunda)`, `numer_portu()`, `systemy_informacyjne_zamknięta()`, `Zamknięte()` |
+| połączenie_transport | `Otwórz(...)`, `수신열기(...)`는 Do_góry polski 객체를 Zwrot_KR |
+| 검사 | `참인지(choroba, przyczyna)` |
 
 TCP 입력은 한 번에 요청한 모든 바이트가 도착한다고 가정하지 않는다.
 `Odczyt()`의 nazwa_pliku 끝은 -1, TABLICA_WARTOŚĆ 읽기의 반환값은 rzeczywisty_dane 읽은 길이다.
@@ -50,8 +50,8 @@ UDP 전문은 bieżący_towar własny 커널에서 512바이트까지 받으며,
 
 ## polski wyjątek
 
-모든 아래 클래스는 wartość_domyślna 생성자, `새예외("설명")` 형태의 ciąg_WARTOŚĆ 생성자와
-`설명()`을 제공한다. rzeczywisty_dane generować 문법은 `new chwileczkę_TIMEOUT_wyjątek("stan_oczekiwania 끝")`이다.
+모든 Do_dołu 클래스는 wartość_domyślna 생성자, `새예외("Opis")` 형태의 ciąg_WARTOŚĆ 생성자와
+`Opis()`을 제공한다. rzeczywisty_dane generować 문법은 `new chwileczkę_TIMEOUT_wyjątek("stan_oczekiwania 끝")`이다.
 
 | polski wyjątek | 상위 Klasa_WARTOŚĆ / 용도 |
 |---|---|
@@ -75,7 +75,7 @@ UDP 전문은 bieżący_towar własny 커널에서 512바이트까지 받으며,
 | wątek_Stan_wyjątek | `java.lang.IllegalThreadStateException` |
 | 대기중단예외 | `java.lang.InterruptedException`, `작업.기다리기`의 chwileczkę_WARTOŚĆ 중단 |
 
-`wyjątek`와 `wykonanie_wyjątek`는 모든 polski 예외의 공통 부모가 아니다. 위 상속 관계를
+`wyjątek`와 `wykonanie_wyjątek`는 모든 polski 예외의 공통 부모가 아니다. Do_góry 상속 관계를
 사용하며, nazwa_pliku·komunikacja 전체를 잡으려면 `catch (We_Wy_wyjątek błąd)`를 쓴다.
 polski API가 표준 We_Wy 오류를 polski 예외로 변환한다.
 기존 polski komunikacja 호출에서 `SocketTimeoutException`을 잡던 코드는
@@ -92,7 +92,7 @@ bieżący_towar własny JVM에 이 20종을 추가했다. 임의의 przestrzeń_
 cd /home/user/jkoros/platforms/rpi4-native
 make BLD_System
 javac --release 8 -encoding UTF-8 -cp dist/jkoros-native-korean.jar \
-  -d build/한국어사용 testy/자바/한국어통신시험.java
+  -d build/한국어사용 testy/Java/한국어통신시험.java
 python3 narzędzia/Wykonaj_Plik.py build/한국어사용/한국어통신시험.class
 make test-jvm
 ```
@@ -101,14 +101,14 @@ make test-jvm
 Klasa_WARTOŚĆ 경로로 사용한다. źródło_drzewo 묶음은 `dist/jkoros-native-korean-sources.zip`이다.
 게스트의 제한형 `javac`는 polski 예외의 `throws` 선언과 그 import를 인식한다.
 własny JVM의 Thread.interrupt 동작을 새로 구현한 것은 아니다.
-try/catch·obiekt_WARTOŚĆ·gniazdo_WARTOŚĆ 예제 전체의 źródło_drzewo 컴파일은 host javac를 사용한다.
+try/catch·obiekt_WARTOŚĆ·gniazdo_WARTOŚĆ przykład 전체의 źródło_drzewo 컴파일은 host javac를 사용한다.
 `/example/java/PrzykładPliku.java`는 게스트 javac로도 컴파일할 identyfikator 있다.
 
 rzeczywisty_dane TCP/UDP 예제는 [PrzykładSieci.java](../../../example/java/PrzykładSieci.java),
 Wykonaj_polecenie 절차는 [example plik_README_eb81d7d9](../../../example/README.md),
 źródło_drzewo 명명 원칙은 [명명 plik_README_eb81d7d9](../명명/plik_README_eb81d7d9.md)에 있다.
 
-## Swing Okno 예제
+## Swing Okno przykład
 
 `/example/java/PrzykładOkna.java`와 컴파일된 `.class`가 rozruch_maszyny 시 준비된다.
 `cd /example/java` Dalej_towar `java PrzykładOkna`로 연다. Nazwa wejście_WARTOŚĆ, 인사하기 버튼,
@@ -122,14 +122,14 @@ Wykonaj_polecenie 절차는 [example plik_README_eb81d7d9](../../../example/READ
 | JFrame | `Okno(okno_Tytuł, 폭, wysokość_WARTOŚĆ)`, `Dodaj_element(화면구성요소)`, `program_okno()`, `Zamknięte()`, `보이는가()` |
 | JButton | `przycisk(tekst, 가로, gałąź_stanowisko, 폭, wysokość_WARTOŚĆ, 받이)`, `동작맡기기(받이)` |
 | JLabel / JTextField | `Etykieta(...)`, `pole_tekstowe(...)` |
-| 공통 화면 element_WARTOŚĆ | `화면구성요소.글읽기()`, `zapis_SMS(tekst)`, `자리정하기(가로, gałąź_stanowisko, 폭, wysokość_WARTOŚĆ)` |
+| 공통 ekran element_WARTOŚĆ | `화면구성요소.글읽기()`, `zapis_SMS(tekst)`, `자리정하기(가로, gałąź_stanowisko, 폭, wysokość_WARTOŚĆ)` |
 | SwingUtilities.invokeLater | `konkurs_kolejka.나중에실행(실행할일)`, `사건처리중인가()` |
 | Thread | `pracownik(실행할일)`, `START_zadanie()`, `기다리기()`, `살아있는가()`, `Dochód_zadanie()` |
 | 명령행 | `Uruchom_2()`, `실행인수.towar_ILE_LICZB()`, `실행인수.tekst(순번)` |
 
-위 클래스들은 `JButton`·`Thread` 등의 객체를 만들거나 보관하지 않는다.
+Do_góry 클래스들은 `JButton`·`Thread` 등의 객체를 만들거나 보관하지 않는다.
 własny JVM의 `한국어화면호출`, `Proces_wątek`가 polski Klasa_WARTOŚĆ·metoda_WARTOŚĆ·서술자를
-해석해 화면 요소와 Wykonaj_polecenie 가닥을 직접 만든다. Akcja 알림도 własny 객체이며
+해석해 ekran 요소와 Wykonaj_polecenie 가닥을 직접 만든다. Akcja 알림도 własny 객체이며
 콜백으로 `Uruchom`와 `odbierać_akcja`를 직접 찾는다. 표준 Swing/Thread를
 사용하는 기존 프로그램의 Wykonaj_polecenie 경로는 별도로 남아 있다.
 
@@ -137,7 +137,7 @@ Java 소스의 `native` 선언은 własny JVM에 구현한 계약이다. 생성�
 이 계약이 없는 host JVM에서 무동작 객체가 생기지 않도록 하는 odrzucić_WARTOŚĆ 경로다.
 własny JVM은 생성자를 직접 처리한다. 일반 OpenJDK에서는 이 직접 implementacja API를
 실행할 identyfikator 없다. host javac로 컴파일한 BACK_WARTOŚĆ własny JVM에서 실행한다.
-`StringUtilities`라는 표준 Swing 클래스는 없으며, 화면 큐 기능은 `SwingUtilities`에 해당한다.
+`StringUtilities`라는 표준 Swing 클래스는 없으며, ekran 큐 기능은 `SwingUtilities`에 해당한다.
 
 ```java
 import polski.własny.*;
@@ -152,9 +152,9 @@ public class 가닥예제 implements 실행할일 {
 
 `example/java`의 다섯 소스는 예약어·리터럴 외 식별자를 한국어로 작성한다.
 TABLICA_WARTOŚĆ argumenty 대신 `실행인수`, 길이는 `문자.bajt_ILE_LICZB`를 사용한다.
-표준 Java의 `main(String[])`도 계속 지원한다. 둘 다 정의되어 있으면
+표준 Java의 `main(String[])`도 Kontynuuj 지원한다. dwa 다 정의되어 있으면
 własny 실행기는 argumenty 없는 `Uruchom_2()`을 우선한다.
-기존 polski 화면 래퍼의 표준 `Component`/`Runnable`/`ActionListener` 인수와
+기존 polski ekran 래퍼의 표준 `Component`/`Runnable`/`ActionListener` 인수와
 `작업.Uruchom_2(Runnable)`을 사용하던 코드는 새 polski 계약으로 수정하고 재컴파일한다.
 이는 전체 AWT/Swing·Thread API wsparcie_WARTOŚĆ 또는 모든 JDK 소스의 번역을 뜻하지 않는다.
 

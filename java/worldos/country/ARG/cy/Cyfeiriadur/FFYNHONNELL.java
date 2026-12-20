@@ -4,20 +4,20 @@ import javax.swing.*;
 import java.nio.file.*;
 
 public class FFYNHONNELL {
-    public static void main(String[] arguments) throws Exception {
+    public static void main(String[] dadleuonGorchymyn) throws Exception {
         Path Ffeil = Path.of("Testun.txt");
         Files.writeString(Ffeil, "Hello from WorldOS!\n");
         System.out.print(Files.readString(Ffeil));
         SwingUtilities.invokeLater(() -> {
-            JFrame window = new JFrame("WorldOS · OpenJDK · Swing");
-            JButton button = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
-            button.setFont(new Font("Dialog", Font.PLAIN, 24));
-            button.addActionListener(event -> JOptionPane.showMessageDialog(window, "Swing is running inside Linux."));
-            window.add(button);
-            window.setSize(720, 200);
-            window.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-            window.setLocationRelativeTo(null);
-            window.setVisible(true);
+            JFrame ffenestr = new JFrame("WorldOS · OpenJDK · Swing");
+            JButton botwm = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
+            botwm.setFont(new Font("Dialog", Font.PLAIN, 24));
+            botwm.addActionListener(digwyddiad -> JOptionPane.showMessageDialog(ffenestr, "Swing is running inside Linux."));
+            ffenestr.add(botwm);
+            ffenestr.setSize(720, 200);
+            ffenestr.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+            ffenestr.setLocationRelativeTo(null);
+            ffenestr.setVisible(true);
         });
     }
 }

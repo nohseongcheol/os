@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** pateko_uara IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** pateko_uara IPv4/ARP/UDP. mōrahi 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class whatunga_Huinga {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int whatunga_hīpoki = 0xffffff00; /* ip.conf:NETMASK */
@@ -140,9 +140,9 @@ public final class whatunga_Huinga {
         int Panuku_tuemi = (ADDRESS & whatunga_hīpoki) == (내주소 & whatunga_hīpoki) ? ADDRESS : waharoa_uara;
         if (Panuku_tuemi == 찾은주소) return 0;
         찾을주소 = Panuku_tuemi;
-        int whakahaere = pūkoro_uara.밀리초(), 다음요청 = whakahaere;
-        while (pūkoro_uara.밀리초() - whakahaere < 1000) {
-            if (pūkoro_uara.밀리초() - 다음요청 >= 0) { 주소요청(Panuku_tuemi); 다음요청 += 300; }
+        int whakahaere = pūkoro_uara.hēkonamano(), 다음요청 = whakahaere;
+        while (pūkoro_uara.hēkonamano() - whakahaere < 1000) {
+            if (pūkoro_uara.hēkonamano() - 다음요청 >= 0) { 주소요청(Panuku_tuemi); 다음요청 += 300; }
             manatoko();
             if (찾은주소 == Panuku_tuemi) return 0;
             pūkoro_uara.잠시양보();
@@ -170,21 +170,21 @@ public final class whatunga_Huinga {
         mēhua = whatunga_atekōkiri.tuku(출력틀, roa_uara + 42);
         return mēhua < 0 ? mēhua : roa_uara;
     }
-    static int 받기(int raweke_uara, int[] raraunga, int 용량, int 제한) {
+    static int 받기(int raweke_uara, int[] raraunga, int kītanga, int 제한) {
         int kāniwha_tāurunga = INDEX(raweke_uara);
         if (kāniwha_tāurunga < 0) return -9;
-        int whakahaere = pūkoro_uara.밀리초();
+        int whakahaere = pūkoro_uara.hēkonamano();
         while (true) {
             manatoko();
             int roa_uara = RECEIVED_roa[kāniwha_tāurunga];
             if (roa_uara >= 0) {
                 RECEIVED_roa[kāniwha_tāurunga] = -1;
-                if (roa_uara > 용량) return -90;
+                if (roa_uara > kītanga) return -90;
                 for (int INDEX = 0; INDEX < roa_uara; INDEX++) raraunga[INDEX] = RECEIVED_raraunga[kāniwha_tāurunga * 1024 + INDEX];
                 return roa_uara;
             }
             if (제한 == 0) return -11;
-            if (pūkoro_uara.밀리초() - whakahaere >= 제한) return -110;
+            if (pūkoro_uara.hēkonamano() - whakahaere >= 제한) return -110;
             pūkoro_uara.잠시양보();
         }
     }

@@ -21,7 +21,7 @@ def koristiti():
               'kernel_sha256': hashlib.sha256((radnja_koren / 'build/kernel8.img').read_bytes()).hexdigest()}
     transkript = bytearray()
     자바원문 = KR_podaci / '꾸러미시험.java'
-    자바원문.write_text('public class 꾸러미시험 { public static void main(String[] 인수) throws Exception { 한국어.자체.출력.줄쓰기("JAR Izvrši_komanda: " + 인수[0]); 한국어.자체.Datoteka.쓰기("jar.txt", "자체 jezgro_VALUE Datoteka"); 한국어.자체.출력.줄쓰기(한국어.자체.Datoteka.읽기("jar.txt")); } }', encoding='utf-8')
+    자바원문.write_text('public class 꾸러미시험 { public static void main(String[] Argumenti) throws Exception { 한국어.자체.izlaz.줄쓰기("JAR Izvrši_komanda: " + Argumenti[0]); 한국어.자체.Datoteka.쓰기("jar.txt", "자체 jezgro_VALUE Datoteka"); 한국어.자체.izlaz.줄쓰기(한국어.자체.Datoteka.읽기("jar.txt")); } }', encoding='utf-8')
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(radnja_koren/'build/java-library/classes'), '-d', str(KR_podaci), str(자바원문)])
     Arhiva = io.BytesIO()
     with zipfile.ZipFile(Arhiva, 'w', zipfile.ZIP_DEFLATED) as 자바꾸러미:
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] izvor = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<izvor.length;i++) if (veze.getInputStream().read() != (izvor[i]&255)) throw new RuntimeException("TCP mismatch");
  veze.close();
- DatagramSocket učesnik = 한국어.자체.통신.otvoren(0); 한국어.자체.통신.TIMEOUT(učesnik, 500);
- 한국어.자체.통신.poslati(učesnik, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!한국어.자체.통신.primiti(učesnik).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket učesnik = 한국어.자체.komunikacija.otvoren(0); 한국어.자체.komunikacija.TIMEOUT(učesnik, 500);
+ 한국어.자체.komunikacija.poslati(učesnik, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!한국어.자체.komunikacija.primiti(učesnik).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  učesnik.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(radnja_koren/'build/java-library/classes'),'-d',str(KR_podaci),str(NET_izvor)])
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             SMS=primiti_poruka();assert 'INBOUND TCP UDP PASS' in SMS and 'exit 0' in SMS,SMS
             provera_valjanosti_izveštaj['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             prenos_datoteka_veza.delete('서버시험.class')
-            명령열 = 'public class 빛 { public static void main(String[] 인수) throws Exception { int SUM_VALUE = 0; int 수 = 1; while (수 <= 10) { SUM_VALUE = SUM_VALUE + 수; 수 = 수 + 1; } 한국어.자체.출력.수쓰기(SUM_VALUE); 한국어.자체.Datoteka.쓰기("aot.txt", "한글 AOT Datoteka 😀"); 한국어.자체.출력.줄쓰기(한국어.자체.Datoteka.읽기("aot.txt")); } }'
+            명령열 = 'public class 빛 { public static void main(String[] Argumenti) throws Exception { int SUM_VALUE = 0; int 수 = 1; while (수 <= 10) { SUM_VALUE = SUM_VALUE + 수; 수 = 수 + 1; } 한국어.자체.izlaz.수쓰기(SUM_VALUE); 한국어.자체.Datoteka.쓰기("aot.txt", "한글 AOT Datoteka 😀"); 한국어.자체.izlaz.줄쓰기(한국어.자체.Datoteka.읽기("aot.txt")); } }'
             prenos_datoteka_veza.storbinary('STOR 빛.java', io.BytesIO(명령열.encode()))
             SMS = ljuska('javac 빛.java'); assert 'exit 0' in SMS and 'Compiled:' in SMS, SMS
             SMS = ljuska('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in SMS and 'exit 0' in SMS, SMS
@@ -170,9 +170,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             정적원문.write_text('''public class 정적시험 {
  static int radnja_koren = 3;
  static int SUM_VALUE(int n) { return n == 0 ? 0 : n + SUM_VALUE(n-1); }
- public static void main(String[] 인수) {
+ public static void main(String[] Argumenti) {
   int[] VALUE = new int[] {radnja_koren, SUM_VALUE(10)};
-  System.out.println(VALUE[0] + VALUE[1]); System.out.println(인수[0]);
+  System.out.println(VALUE[0] + VALUE[1]); System.out.println(Argumenti[0]);
  }
 }''',encoding='utf-8')
             subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-d',str(KR_podaci),str(정적원문)])

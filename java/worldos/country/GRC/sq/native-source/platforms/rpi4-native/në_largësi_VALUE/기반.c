@@ -11,22 +11,22 @@ void *caktoj_në_largësi(size_t gjatësi_VALUE) {
     if (!gjatësi_VALUE || gjatësi_VALUE>sizeof(Memorie_Arena)-64) return 0;
     gjatësi_VALUE=(gjatësi_VALUE+15)&~(size_t)15;
     if(!첫조각){첫조각=(void*)Memorie_Arena;첫조각->gjatësi_VALUE=sizeof(Memorie_Arena)-32;}
-    for(Memorie_bllokoj *조각=첫조각;조각;조각=조각->Tjetër_njësi)if(!조각->사용&&조각->gjatësi_VALUE>=gjatësi_VALUE){
-        if(조각->gjatësi_VALUE>=gjatësi_VALUE+64){Memorie_bllokoj *새조각=(void*)((char*)조각+32+gjatësi_VALUE);
-            새조각->gjatësi_VALUE=조각->gjatësi_VALUE-gjatësi_VALUE-32;새조각->Tjetër_njësi=조각->Tjetër_njësi;새조각->사용=0;조각->Tjetër_njësi=새조각;조각->gjatësi_VALUE=gjatësi_VALUE;}
-        조각->사용=1;return(char*)조각+32;
+    for(Memorie_bllokoj *thyez=첫조각;thyez;thyez=thyez->Tjetër_njësi)if(!thyez->사용&&thyez->gjatësi_VALUE>=gjatësi_VALUE){
+        if(thyez->gjatësi_VALUE>=gjatësi_VALUE+64){Memorie_bllokoj *새조각=(void*)((char*)thyez+32+gjatësi_VALUE);
+            새조각->gjatësi_VALUE=thyez->gjatësi_VALUE-gjatësi_VALUE-32;새조각->Tjetër_njësi=thyez->Tjetër_njësi;새조각->사용=0;thyez->Tjetër_njësi=새조각;thyez->gjatësi_VALUE=gjatësi_VALUE;}
+        thyez->사용=1;return(char*)thyez+32;
     }return 0;
 }
 void liroj_në_largësi(void *email) {
-    if(!email)return;Memorie_bllokoj *조각=(void*)((char*)email-32);
-    volatile unsigned char *지움=email;for(size_t 순번=0;순번<조각->gjatësi_VALUE;순번++)지움[순번]=0;
-    조각->사용=0;
-    for(조각=첫조각;조각&&조각->Tjetër_njësi;){if(!조각->사용&&!조각->Tjetër_njësi->사용){조각->gjatësi_VALUE+=32+조각->Tjetër_njësi->gjatësi_VALUE;조각->Tjetër_njësi=조각->Tjetër_njësi->Tjetër_njësi;}else 조각=조각->Tjetër_njësi;}
+    if(!email)return;Memorie_bllokoj *thyez=(void*)((char*)email-32);
+    volatile unsigned char *지움=email;for(size_t 순번=0;순번<thyez->gjatësi_VALUE;순번++)지움[순번]=0;
+    thyez->사용=0;
+    for(thyez=첫조각;thyez&&thyez->Tjetër_njësi;){if(!thyez->사용&&!thyez->Tjetër_njësi->사용){thyez->gjatësi_VALUE+=32+thyez->Tjetër_njësi->gjatësi_VALUE;thyez->Tjetër_njësi=thyez->Tjetër_njësi->Tjetër_njësi;}else thyez=thyez->Tjetër_njësi;}
 }
 void *원격재할당(void *email,size_t gjatësi_VALUE){
     if(!email)return caktoj_në_largësi(gjatësi_VALUE);if(!gjatësi_VALUE){liroj_në_largësi(email);return 0;}
-    Memorie_bllokoj *조각=(void*)((char*)email-32);void *새주소=caktoj_në_largësi(gjatësi_VALUE);
-    if(새주소){memcpy(새주소,email,gjatësi_VALUE<조각->gjatësi_VALUE?gjatësi_VALUE:조각->gjatësi_VALUE);liroj_në_largësi(email);}return 새주소;
+    Memorie_bllokoj *thyez=(void*)((char*)email-32);void *새주소=caktoj_në_largësi(gjatësi_VALUE);
+    if(새주소){memcpy(새주소,email,gjatësi_VALUE<thyez->gjatësi_VALUE?gjatësi_VALUE:thyez->gjatësi_VALUE);liroj_në_largësi(email);}return 새주소;
 }
 int strcmp(const char *가,const char *나){while(*가&&*가==*나){가++;나++;}return(unsigned char)*가-(unsigned char)*나;}
 char *strchr(const char *Word_SMS,int karakter_VALUE){for(;;Word_SMS++){if(*Word_SMS==(char)karakter_VALUE)return(char*)Word_SMS;if(!*Word_SMS)return 0;}}
@@ -74,11 +74,11 @@ int 원격난수(unsigned char *vendmbërritje_VALUE,unsigned gjatësi_VALUE){
         if(!차이){for(unsigned 순번=0;순번<32;순번++)모의씨앗[순번]=të_dhëna[8+순번];for(unsigned 순번=0;순번<40;순번++)të_dhëna[순번]=0;jap_status=2;}
         else {jap_status=1;난수저장기(0)=(난수저장기(0)&~0x1fffu)|1;}
     }
-    if(jap_status==2){while(gjatësi_VALUE){unsigned char Tjetër_njësi[32],입력[33];memcpy(입력,모의씨앗,32);입력[32]=0;në_largësi_përmbledhje(입력,33,Tjetër_njësi);
-        입력[32]=1;në_largësi_përmbledhje(입력,33,모의씨앗);memset(입력,0,33);
+    if(jap_status==2){while(gjatësi_VALUE){unsigned char Tjetër_njësi[32],Hyrje[33];memcpy(Hyrje,모의씨앗,32);Hyrje[32]=0;në_largësi_përmbledhje(Hyrje,33,Tjetër_njësi);
+        Hyrje[32]=1;në_largësi_përmbledhje(Hyrje,33,모의씨앗);memset(Hyrje,0,33);
         unsigned 수=gjatësi_VALUE<32?gjatësi_VALUE:32;memcpy(vendmbërritje_VALUE,Tjetër_njësi,수);memset(Tjetër_njësi,0,32);vendmbërritje_VALUE+=수;gjatësi_VALUE-=수;}return 0;}
-    uintptr_t 제한=보드밀리초()+1000;
-    while(gjatësi_VALUE){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>제한)return -1;
+    uintptr_t Limiti=보드밀리초()+1000;
+    while(gjatësi_VALUE){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>Limiti)return -1;
         if(!(난수저장기(0x24)&255))continue;uint32_t VALUE=난수저장기(0x20);
         for(unsigned 순번=0;순번<4&&gjatësi_VALUE;순번++,gjatësi_VALUE--){*vendmbërritje_VALUE++=VALUE&255;VALUE>>=8;}}
     return 0;

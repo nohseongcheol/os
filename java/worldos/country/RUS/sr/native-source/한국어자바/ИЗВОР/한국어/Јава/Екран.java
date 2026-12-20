@@ -1,0 +1,21 @@
+// Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
+package 한국어.Јава;
+
+import javax.swing.*;
+
+public final class Екран {
+    private Екран() {}
+    public static void 나중에(Runnable радња) { SwingUtilities.invokeLater(радња); }
+    /** Swing 이벤트 처리 가닥에서 호출한다. */
+    public static JFrame Прозор(String 제목, JComponent Садржај, int ширина, int висина) {
+        if (!SwingUtilities.isEventDispatchThread())
+            throw new IllegalStateException("Екран.나중에 안에서 창을 만드세요");
+        JFrame Прозор = new JFrame(제목);
+        Прозор.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        Прозор.setContentPane(Садржај);
+        Прозор.setSize(ширина, висина);
+        Прозор.setLocationByPlatform(true);
+        Прозор.setVisible(true);
+        return Прозор;
+    }
+}

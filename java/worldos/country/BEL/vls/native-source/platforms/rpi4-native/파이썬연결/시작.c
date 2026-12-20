@@ -20,8 +20,8 @@ static mp_obj_t 파일객체열기(size_t 개수, const mp_obj_t *인수, mp_map
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, 파일객체열기);
 
 mp_uint_t mp_hal_stdout_tx_strn(const char *글, size_t 길이) {
-    intptr_t 결과 = 사용자호출(1, 1, (uintptr_t)글, 길이, 0, 0, 0);
-    return 결과 < 0 ? 0 : 결과;
+    intptr_t resultaat = 사용자호출(1, 1, (uintptr_t)글, 길이, 0, 0, 0);
+    return resultaat < 0 ? 0 : resultaat;
 }
 void mp_hal_stdout_tx_str(const char *문자열값) { mp_hal_stdout_tx_strn(문자열값, strlen(문자열값)); }
 void mp_hal_stdout_tx_strn_cooked(const char *문자열값, size_t 개수) { mp_hal_stdout_tx_strn(문자열값, 개수); }
@@ -92,3 +92,5 @@ int 사용자진입연결(int 미사용값) {
     }
     mp_deinit(); return 상태;
 }
+
+extern __typeof__(사용자진입연결) user_start __attribute__((alias("사용자진입연결")));

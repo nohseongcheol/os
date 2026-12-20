@@ -35,13 +35,13 @@ public final class 실행관리 {
         }
     }
 
-    static int FIND_внес(int[] 입력, int Изврши_2, int должина_VALUE) {
+    static int FIND_внес(int[] внос, int Изврши_2, int должина_VALUE) {
         if (должина_VALUE <= 0 || должина_VALUE >= 16) return 0;
         for (int INDEX = 0; INDEX < Група_COUNT(); INDEX++) {
             int внес_VALUE = уред_VALUE.실행묶음() + 8 + INDEX * 24;
             boolean 같음 = уред_VALUE.기억읽기(внес_VALUE + должина_VALUE) == 0;
             for (int знак_VALUE = 0; знак_VALUE < должина_VALUE; знак_VALUE++)
-                if (입력[Изврши_2 + знак_VALUE] != уред_VALUE.기억읽기(внес_VALUE + знак_VALUE)) 같음 = false;
+                if (внос[Изврши_2 + знак_VALUE] != уред_VALUE.기억읽기(внес_VALUE + знак_VALUE)) 같음 = false;
             if (같음) return внес_VALUE;
         }
         return 0;
@@ -78,11 +78,11 @@ public final class 실행관리 {
         return 실행가능 ? внес_поен_VALUE : -8;
     }
 
-    static int Изврши_наредба(int[] 입력, int Изврши_2, int должина_VALUE) {
-        while (Изврши_2 < должина_VALUE && 입력[Изврши_2] == ' ') Изврши_2++;
+    static int Изврши_наредба(int[] внос, int Изврши_2, int должина_VALUE) {
+        while (Изврши_2 < должина_VALUE && внос[Изврши_2] == ' ') Изврши_2++;
         int 끝 = Изврши_2;
-        while (끝 < должина_VALUE && 입력[끝] != ' ') 끝++;
-        int внес_VALUE = FIND_внес(입력, Изврши_2, 끝 - Изврши_2);
+        while (끝 < должина_VALUE && внос[끝] != ' ') 끝++;
+        int внес_VALUE = FIND_внес(внос, Изврши_2, 끝 - Изврши_2);
         if (внес_VALUE == 0) return -2;
         int Позиција = 수(внес_VALUE + 16), Големина = 수(внес_VALUE + 20);
         if (Позиција < 8 + Група_COUNT() * 24 || Големина < 52 || Позиција > уред_VALUE.실행묶음크기() - Големина) return -8;
@@ -100,14 +100,14 @@ public final class 실행관리 {
         аргумент_COUNT = 0;
         int Store_VALUE = аргумент_Start;
         while (끝 < должина_VALUE) {
-            while (끝 < должина_VALUE && 입력[끝] == ' ') 끝++;
+            while (끝 < должина_VALUE && внос[끝] == ' ') 끝++;
             if (끝 == должина_VALUE) break;
             if (аргумент_COUNT == аргумент_адреса.length) return -22;
             Изврши_2 = 끝;
-            while (끝 < должина_VALUE && 입력[끝] != ' ') 끝++;
+            while (끝 < должина_VALUE && внос[끝] != ' ') 끝++;
             аргумент_адреса[аргумент_COUNT++] = Store_VALUE;
             수쓰기(Store_VALUE, 끝 - Изврши_2);
-            for (int знак_VALUE = Изврши_2; знак_VALUE < 끝; знак_VALUE++) 수쓰기(Store_VALUE + 4 + (знак_VALUE - Изврши_2) * 4, 입력[знак_VALUE]);
+            for (int знак_VALUE = Изврши_2; знак_VALUE < 끝; знак_VALUE++) 수쓰기(Store_VALUE + 4 + (знак_VALUE - Изврши_2) * 4, внос[знак_VALUE]);
             Store_VALUE += 4 + (끝 - Изврши_2) * 4;
         }
         Мрежа_Купче.CLEAN_Процес();

@@ -35,11 +35,11 @@ static unsigned char 입력줄[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *말,unsigned ᏧᎬᏩᎶᏗᏯ) {
     while(*말)보드글자쓰기(*말++);
-    char 숫자[12];unsigned 수=0;do{숫자[수++]='0'+ᏧᎬᏩᎶᏗᏯ%10;ᏧᎬᏩᎶᏗᏯ/=10;}while(ᏧᎬᏩᎶᏗᏯ);
-    while(수)보드글자쓰기(숫자[--수]);보드글자쓰기(10);
+    char 숫자[12];unsigned ᏎᏍᏗ=0;do{숫자[ᏎᏍᏗ++]='0'+ᏧᎬᏩᎶᏗᏯ%10;ᏧᎬᏩᎶᏗᏯ/=10;}while(ᏧᎬᏩᎶᏗᏯ);
+    while(ᏎᏍᏗ)보드글자쓰기(숫자[--ᏎᏍᏗ]);보드글자쓰기(10);
 }
-static assh_status_t ᎭᏛᏅᎢᏍᏓ_ᎠᏅᏓᏗᏍᏙ(void *ᎦᏟᏌᏅᎯ,void **ᎪᏪᎵ_ᏫᏗᎦᏅᏗ,size_t ᎢᎩᏓ,enum assh_alloc_type_e 종류) {
-    (void)ᎦᏟᏌᏅᎯ;(void)종류;
+static assh_status_t ᎭᏛᏅᎢᏍᏓ_ᎠᏅᏓᏗᏍᏙ(void *ᎦᏟᏌᏅᎯ,void **ᎪᏪᎵ_ᏫᏗᎦᏅᏗ,size_t ᎢᎩᏓ,enum assh_alloc_type_e ᎢᏳᏍᏗ) {
+    (void)ᎦᏟᏌᏅᎯ;(void)ᎢᏳᏍᏗ;
     if(!ᎢᎩᏓ){원격해제(*ᎪᏪᎵ_ᏫᏗᎦᏅᏗ);*ᎪᏪᎵ_ᏫᏗᎦᏅᏗ=0;return ASSH_OK;}
     void *새주소=원격재할당(*ᎪᏪᎵ_ᏫᏗᎦᏅᏗ,ᎢᎩᏓ);
     if(!새주소)return ASSH_ERR_MEM;*ᎪᏪᎵ_ᏫᏗᎦᏅᏗ=새주소;return ASSH_OK;
@@ -48,8 +48,8 @@ static assh_status_t 난수준비(struct assh_context_s *ᎦᏟᏌᏅᎯ,const s
     (void)ᎦᏟᏌᏅᎯ;(void)씨앗;unsigned char 시험[32];int 결과=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
     return 결과?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *ᎦᏟᏌᏅᎯ,uint8_t *결과,size_t ᏱᎦᏅᎯᏓ_ᏧᎬᏩᎶᏗᏯ,uint_fast8_t 종류) {
-    (void)ᎦᏟᏌᏅᎯ;(void)종류;if(ᏱᎦᏅᎯᏓ_ᏧᎬᏩᎶᏗᏯ>65536)return ASSH_ERR_CRYPTO;
+static assh_status_t 난수받기(struct assh_context_s *ᎦᏟᏌᏅᎯ,uint8_t *결과,size_t ᏱᎦᏅᎯᏓ_ᏧᎬᏩᎶᏗᏯ,uint_fast8_t ᎢᏳᏍᏗ) {
+    (void)ᎦᏟᏌᏅᎯ;(void)ᎢᏳᏍᏗ;if(ᏱᎦᏅᎯᏓ_ᏧᎬᏩᎶᏗᏯ>65536)return ASSH_ERR_CRYPTO;
     return 원격난수(결과,ᏱᎦᏅᎯᏓ_ᏧᎬᏩᎶᏗᏯ)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *ᎦᏟᏌᏅᎯ){(void)ᎦᏟᏌᏅᎯ;}
@@ -60,9 +60,9 @@ static void ᎯᏍᏚᎲᎦ_ᎫᏓᎸᎢ(void) {
     if(ᏱᎦᏲᎩᎾᏛᏂ_ᏧᎬᏩᎶᏗᏯ>=0)ᎯᏍᏚᎲᎦ_ᏧᎾᏚᏓᎵ(ᏱᎦᏲᎩᎾᏛᏂ_ᏧᎬᏩᎶᏗᏯ);ᏱᎦᏲᎩᎾᏛᏂ_ᏧᎬᏩᎶᏗᏯ=-1;명령형=0;ᎠᏍᏆᏗᏍᏙᏗ_ᏄᏍᏗᏓᏅ=-1;닫을예정=0;
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
-int 원격입력넣기(const unsigned char *ᎦᏟᏌᏅᎯ,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=ᎦᏟᏌᏅᎯ[순번];return 수;
+int 원격입력넣기(const unsigned char *ᎦᏟᏌᏅᎯ,unsigned ᏎᏍᏗ) {
+    if(ᏎᏍᏗ>sizeof(입력줄)-입력수)return -11;
+    for(unsigned 순번=0;순번<ᏎᏍᏗ;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=ᎦᏟᏌᏅᎯ[순번];return ᏎᏍᏗ;
 }
 int 원격입력(void) {
     if(!입력수)return -1;int ᎪᏪᎸ_ᏧᎬᏩᎶᏗᏯ=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return ᎪᏪᎸ_ᏧᎬᏩᎶᏗᏯ;
@@ -100,8 +100,8 @@ static int ᎭᏛᏅᎢᏍᏓ_ᎤᏯᏍᎦ(void) {
     int 결과=망주소묶기(ᎫᏓᎸᏗ_ᏧᎬᏩᎶᏗᏯ,0,22);if(!결과)결과=연결기다리기(ᎫᏓᎸᏗ_ᏧᎬᏩᎶᏗᏯ);
     if(결과<0){ᎯᏍᏚᎲᎦ_ᏧᎾᏚᏓᎵ(ᎫᏓᎸᏗ_ᏧᎬᏩᎶᏗᏯ);return 결과;}듣는곳=ᎫᏓᎸᏗ_ᏧᎬᏩᎶᏗᏯ;return 0;
 }
-uintptr_t 보드원격제어(uintptr_t 종류,uintptr_t ᎠᏛᏁᎵᏓ) {
-    if(종류==1)return(uint32_t)원격화면제어(ᎠᏛᏁᎵᏓ);
+uintptr_t 보드원격제어(uintptr_t ᎢᏳᏍᏗ,uintptr_t ᎠᏛᏁᎵᏓ) {
+    if(ᎢᏳᏍᏗ==1)return(uint32_t)원격화면제어(ᎠᏛᏁᎵᏓ);
     if(ᎠᏛᏁᎵᏓ==0){ᎯᏍᏚᎲᎦ_ᎫᏓᎸᎢ();if(듣는곳>=0)ᎯᏍᏚᎲᎦ_ᏧᎾᏚᏓᎵ(듣는곳);듣는곳=-1;return 0;}
     if(ᎠᏛᏁᎵᏓ==1){ᎠᏂᎩᏍᏙᎢ_ᎦᎵᏓᏍᏔᏅ=ᎭᏛᏅᎢᏍᏓ_ᎤᏯᏍᎦ();return(uint32_t)ᎠᏂᎩᏍᏙᎢ_ᎦᎵᏓᏍᏔᏅ;}
     return(uint32_t)(듣는곳>=0?1:ᎠᏂᎩᏍᏙᎢ_ᎦᎵᏓᏍᏔᏅ);
@@ -152,9 +152,9 @@ void 원격살피기(void) {
         if(ᎦᎵᏓᏍᏔᏅ){ᎫᏓᎸᎢ_e05f319b=0;진단("SSH session error ",ᎦᎵᏓᏍᏔᏅ);ᎯᏍᏚᎲᎦ_ᎫᏓᎸᎢ();return;}}
     if((!인증됨&&지금-접속시각>30000)||닫을예정==2||(닫을예정&&지금>=닫는시각)){ᎯᏍᏚᎲᎦ_ᎫᏓᎸᎢ();return;}
     if(ᎦᎳᏅᏛ_Ꭵ_ᎧᏁᏉᎢᏍᏙᏗ&&셸시작됨&&!닫을예정) {
-        if(출력수){size_t 수=sizeof(출력줄)-출력앞;if(수>출력수)수=출력수;if(수>2048)수=2048;
-            assh_status_t ᎦᎵᏓᏍᏔᏅ=assh_channel_data(ᎦᎳᏅᏛ_Ꭵ_ᎧᏁᏉᎢᏍᏙᏗ,출력줄+출력앞,&수);
-            if(!ᎦᎵᏓᏍᏔᏅ){출력앞=(출력앞+수)%sizeof(출력줄);출력수-=수;}
+        if(출력수){size_t ᏎᏍᏗ=sizeof(출력줄)-출력앞;if(ᏎᏍᏗ>출력수)ᏎᏍᏗ=출력수;if(ᏎᏍᏗ>2048)ᏎᏍᏗ=2048;
+            assh_status_t ᎦᎵᏓᏍᏔᏅ=assh_channel_data(ᎦᎳᏅᏛ_Ꭵ_ᎧᏁᏉᎢᏍᏙᏗ,출력줄+출력앞,&ᏎᏍᏗ);
+            if(!ᎦᎵᏓᏍᏔᏅ){출력앞=(출력앞+ᏎᏍᏗ)%sizeof(출력줄);출력수-=ᏎᏍᏗ;}
             else if(ᎦᎵᏓᏍᏔᏅ!=ASSH_NO_DATA){ᎯᏍᏚᎲᎦ_ᎫᏓᎸᎢ();return;}
         }
         if(ᎠᏍᏆᏗᏍᏙᏗ_ᏄᏍᏗᏓᏅ>=0&&!출력수){unsigned char ᏄᏍᏗᏓᏅ_ᏧᎬᏩᎶᏗᏯ[4];assh_store_u32(ᏄᏍᏗᏓᏅ_ᏧᎬᏩᎶᏗᏯ,(uint32_t)ᎠᏍᏆᏗᏍᏙᏗ_ᏄᏍᏗᏓᏅ);
@@ -168,15 +168,15 @@ void 원격살피기(void) {
         assh_status_t ᎦᎵᏓᏍᏔᏅ=ASSH_OK;int 쉬기=0,끊기=0;
         switch(ᎢᏳᎵᏍᏔᏂᏓᏍᏗᎢ.id) {
         case ASSH_EVENT_READ: {
-            int 수=통신읽기(ᏱᎦᏲᎩᎾᏛᏂ_ᏧᎬᏩᎶᏗᏯ,ᎢᏳᎵᏍᏔᏂᏓᏍᏗᎢ.transport.read.buf.data,ᎢᏳᎵᏍᏔᏂᏓᏍᏗᎢ.transport.read.buf.size);
-            if(수>0)ᎢᏳᎵᏍᏔᏂᏓᏍᏗᎢ.transport.read.transferred=수;
-            else if(수==-11)쉬기=1;else 끊기=1;
+            int ᏎᏍᏗ=통신읽기(ᏱᎦᏲᎩᎾᏛᏂ_ᏧᎬᏩᎶᏗᏯ,ᎢᏳᎵᏍᏔᏂᏓᏍᏗᎢ.transport.read.buf.data,ᎢᏳᎵᏍᏔᏂᏓᏍᏗᎢ.transport.read.buf.size);
+            if(ᏎᏍᏗ>0)ᎢᏳᎵᏍᏔᏂᏓᏍᏗᎢ.transport.read.transferred=ᏎᏍᏗ;
+            else if(ᏎᏍᏗ==-11)쉬기=1;else 끊기=1;
             break;
         }
         case ASSH_EVENT_WRITE: {
-            int 수=통신쓰기(ᏱᎦᏲᎩᎾᏛᏂ_ᏧᎬᏩᎶᏗᏯ,ᎢᏳᎵᏍᏔᏂᏓᏍᏗᎢ.transport.write.buf.data,ᎢᏳᎵᏍᏔᏂᏓᏍᏗᎢ.transport.write.buf.size);
-            if(수>0)ᎢᏳᎵᏍᏔᏂᏓᏍᏗᎢ.transport.write.transferred=수;
-            else if(수==-11)쉬기=1;else 끊기=1;
+            int ᏎᏍᏗ=통신쓰기(ᏱᎦᏲᎩᎾᏛᏂ_ᏧᎬᏩᎶᏗᏯ,ᎢᏳᎵᏍᏔᏂᏓᏍᏗᎢ.transport.write.buf.data,ᎢᏳᎵᏍᏔᏂᏓᏍᏗᎢ.transport.write.buf.size);
+            if(ᏎᏍᏗ>0)ᎢᏳᎵᏍᏔᏂᏓᏍᏗᎢ.transport.write.transferred=ᏎᏍᏗ;
+            else if(ᏎᏍᏗ==-11)쉬기=1;else 끊기=1;
             break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_METHODS:
@@ -203,10 +203,10 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *ᎦᏟᏌᏅᎯ=&ᎢᏳᎵᏍᏔᏂᏓᏍᏗᎢ.connection.channel_data;
             if(!셸시작됨||ᎦᏟᏌᏅᎯ->ch!=ᎦᎳᏅᏛ_Ꭵ_ᎧᏁᏉᎢᏍᏙᏗ||ᎦᏟᏌᏅᎯ->ext){끊기=1;break;}
-            unsigned 수=ᎦᏟᏌᏅᎯ->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
-            for(unsigned 순번=0;순번<수;순번++)if(ᎦᏟᏌᏅᎯ->data.data[순번]==4){ᎠᏍᏆᏗᏍᏙᏗ_ᏄᏍᏗᏓᏅ=0;수=순번;ᎦᏟᏌᏅᎯ->transferred=ᎦᏟᏌᏅᎯ->data.size;break;}
-            원격입력넣기(ᎦᏟᏌᏅᎯ->data.data,수);if(!ᎦᏟᏌᏅᎯ->transferred)ᎦᏟᏌᏅᎯ->transferred=수;
-            if(!수&&ᎠᏍᏆᏗᏍᏙᏗ_ᏄᏍᏗᏓᏅ<0)쉬기=1;
+            unsigned ᏎᏍᏗ=ᎦᏟᏌᏅᎯ->data.size;if(ᏎᏍᏗ>sizeof(입력줄)-입력수)ᏎᏍᏗ=sizeof(입력줄)-입력수;
+            for(unsigned 순번=0;순번<ᏎᏍᏗ;순번++)if(ᎦᏟᏌᏅᎯ->data.data[순번]==4){ᎠᏍᏆᏗᏍᏙᏗ_ᏄᏍᏗᏓᏅ=0;ᏎᏍᏗ=순번;ᎦᏟᏌᏅᎯ->transferred=ᎦᏟᏌᏅᎯ->data.size;break;}
+            원격입력넣기(ᎦᏟᏌᏅᎯ->data.data,ᏎᏍᏗ);if(!ᎦᏟᏌᏅᎯ->transferred)ᎦᏟᏌᏅᎯ->transferred=ᏎᏍᏗ;
+            if(!ᏎᏍᏗ&&ᎠᏍᏆᏗᏍᏙᏗ_ᏄᏍᏗᏓᏅ<0)쉬기=1;
             break;
         }
         case ASSH_EVENT_CHANNEL_EOF: break; /* stdin EOF does not close stdout. */

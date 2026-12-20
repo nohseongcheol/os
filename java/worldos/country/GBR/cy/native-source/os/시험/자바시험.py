@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 Gweithredu_gorchymyn, methiant_VALUE/adnodd_VALUE 경계 시험."""
+"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 Gweithredu_gorchymyn, methiant_VALUE/adnodd_VALUE ffin 시험."""
 import argparse
 import hashlib
 import json

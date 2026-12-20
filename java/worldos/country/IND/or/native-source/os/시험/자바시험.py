@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ, ବିଫଳତା_ମୂଲ୍ୟ/ଉତ୍ସ_ମୂଲ୍ୟ 경계 시험."""
+"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ, ବିଫଳତା_ମୂଲ୍ୟ/ଉତ୍ସ_ମୂଲ୍ୟ ପ୍ରତିଷ୍ଠା 시험."""
 import argparse
 import hashlib
 import json
@@ -48,8 +48,8 @@ def ଅତିଥି_ଫାଇଲ୍(ମେସିନ୍, ସ୍ଲଟ୍_ମୂ�
     raise AssertionError('guest file export failed')
 
 
-def 실행시험(종류):
-    ମେସିନ୍ = ବାସ୍ତବ_ମେସିନ୍(ଅବସ୍ଥାନ / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, ନେଟ୍_ୱାର୍କ୍_ମୂଲ୍ୟ=False)
+def 실행시험(ଲେଖ):
+    ମେସିନ୍ = ବାସ୍ତବ_ମେସିନ୍(ଅବସ୍ଥାନ / ('build/kernel.elf' if ଲେଖ == 'elf' else 'build/kernel.iso'), ଲେଖ, ନେଟ୍_ୱାର୍କ୍_ମୂଲ୍ୟ=False)
     ମାପ = {}
     try:
         ମେସିନ୍.ନିର୍ଦ୍ଦେଶ('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
@@ -157,7 +157,7 @@ def 실행시험(종류):
         ମେସିନ୍.ନିର୍ଦ୍ଦେଶ('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in ମେସିନ୍.ଲଗ୍_ଧାଡ଼ି.decode('utf-8', 'replace')
         ମାପ['serial'] = ମେସିନ୍.ଲଗ୍_ଧାଡ଼ି.decode('utf-8', 'replace')
-        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
+        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(ଲେଖ))
         return ମାପ
     finally:
         ମେସିନ୍.ବନ୍ଦ_କରନ୍ତୁ()
@@ -178,15 +178,15 @@ def 주코드(ଡାଟା):
         return ମୂଲ୍ୟ
     문자들 = {}
     for 수 in range(1, 짧()):
-        종류 = ଡାଟା[ସ୍ଥିତି_ମୂଲ୍ୟ]
+        ଲେଖ = ଡାଟା[ସ୍ଥିତି_ମୂଲ୍ୟ]
         ସ୍ଥିତି_ମୂଲ୍ୟ += 1
-        if 종류 == 1:
+        if ଲେଖ == 1:
             ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ = 짧()
             문자들[수] = ଡାଟା[ସ୍ଥିତି_ମୂଲ୍ୟ:ସ୍ଥିତି_ମୂଲ୍ୟ + ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ]
             ସ୍ଥିତି_ମୂଲ୍ୟ += ଦୈର୍ଘ୍ୟ_ମୂଲ୍ୟ
-        elif 종류 in (7, 8): ସ୍ଥିତି_ମୂଲ୍ୟ += 2
-        elif 종류 in (3, 9, 10, 12): ସ୍ଥିତି_ମୂଲ୍ୟ += 4
-        else: raise AssertionError(종류)
+        elif ଲେଖ in (7, 8): ସ୍ଥିତି_ମୂଲ୍ୟ += 2
+        elif ଲେଖ in (3, 9, 10, 12): ସ୍ଥିତି_ମୂଲ୍ୟ += 4
+        else: raise AssertionError(ଲେଖ)
     ସ୍ଥିତି_ମୂଲ୍ୟ += 6
     개수 = 짧()
     ସ୍ଥିତି_ମୂଲ୍ୟ += 개수 * 2
@@ -258,7 +258,7 @@ def 적재시험():
 if __name__ == '__main__':
     ପାର୍ସ_ମୂଲ୍ୟ = argparse.ArgumentParser()
     ପାର୍ସ_ମୂଲ୍ୟ.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
-    인수 = ପାର୍ସ_ମୂଲ୍ୟ.parse_args()
-    ମାପ = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
+    ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ = ପାର୍ସ_ମୂଲ୍ୟ.parse_args()
+    ମାପ = {ଲେଖ: 실행시험(ଲେଖ) for ଲେଖ in (('elf', 'iso') if ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.boot == 'both' else (ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.boot,))}
     ମାପ['import'] = 적재시험()
     (ଅବସ୍ଥାନ / 'build/자바시험.json').write_text(json.dumps(ମାପ, ensure_ascii=False, indent=2) + '\n')

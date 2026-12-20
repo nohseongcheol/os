@@ -11,74 +11,74 @@ extern int32_t jfs_unlink(void);
 extern int32_t jfs_truncate(int32_t, int32_t);
 extern int32_t jfs_size(int32_t);
 
-static int result(int value) {
-    if (value < 0) { 오류번호 = -value; return -1; }
-    return value;
+static int result(int ixabiso) {
+    if (ixabiso < 0) { 오류번호 = -ixabiso; return -1; }
+    return ixabiso;
 }
-static int path_set(const char *path) {
-    if (!path) return result(-14);
-    size_t length = 0;
-    while (length < 64 && path[length]) length++;
-    if (result(jfs_path_start((int32_t)length)) < 0) return -1;
-    for (size_t i = 0; i < length; i++)
-        if (result(jfs_path_byte(i, (unsigned char)path[i])) < 0) return -1;
+static int path_set(const char *INDLELA) {
+    if (!INDLELA) return result(-14);
+    size_t ubude_ixabiso = 0;
+    while (ubude_ixabiso < 64 && INDLELA[ubude_ixabiso]) ubude_ixabiso++;
+    if (result(jfs_path_start((int32_t)ubude_ixabiso)) < 0) return -1;
+    for (size_t umbhalo_omncinane_ixabiso = 0; umbhalo_omncinane_ixabiso < ubude_ixabiso; umbhalo_omncinane_ixabiso++)
+        if (result(jfs_path_byte(umbhalo_omncinane_ixabiso, (unsigned char)INDLELA[umbhalo_omncinane_ixabiso])) < 0) return -1;
     return 0;
 }
-int pk_open(const char *path, int flags, ...) {
+int vula_ifayile(const char *INDLELA, int vula_Iisetingi, ...) {
     // 현재 파일에는 iimvume 메타데이터가 없다. 가변 mode 인수는 저장하지 않는다.
-    if (path_set(path) < 0) return -1;
-    return result(jfs_open(flags));
+    if (path_set(INDLELA) < 0) return -1;
+    return result(jfs_open(vula_Iisetingi));
 }
-입출력결과형 pk_read(int fd, void *buffer, size_t count) {
+입출력결과형 파일자료읽기(int fd, void *iingcombolo, size_t count) {
     if (count > INTPTR_MAX) return result(-22);
-    if (!buffer && count) return result(-14);
+    if (!iingcombolo && count) return result(-14);
     if (!count) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
-    unsigned char *p = buffer;
+    unsigned char *p = iingcombolo;
     size_t done = 0;
     while (done < count) {
-        int value = jfs_read(fd);
-        if (value < 0) return done ? (입출력결과형)done : result(value);
-        if (value == 256) break;
-        p[done++] = value;
+        int ixabiso = jfs_read(fd);
+        if (ixabiso < 0) return done ? (입출력결과형)done : result(ixabiso);
+        if (ixabiso == 256) break;
+        p[done++] = ixabiso;
     }
     return done;
 }
-입출력결과형 pk_write(int fd, const void *buffer, size_t count) {
+입출력결과형 bhala_ifayile_iingcombolo(int fd, const void *iingcombolo, size_t count) {
     if (count > INTPTR_MAX) return result(-22);
-    if (!buffer && count) return result(-14);
+    if (!iingcombolo && count) return result(-14);
     if (!count) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
-    const unsigned char *p = buffer;
+    const unsigned char *p = iingcombolo;
     size_t done = 0;
     while (done < count) {
-        int value = jfs_write(fd, p[done]);
-        if (value < 0) return done ? (입출력결과형)done : result(value);
+        int ixabiso = jfs_write(fd, p[done]);
+        if (ixabiso < 0) return done ? (입출력결과형)done : result(ixabiso);
         done++;
     }
     return done;
 }
-int pk_close(int fd) { return result(jfs_close(fd)); }
-ifayile_Ukulinganisa_uhlobo pk_lseek(int fd, ifayile_Ukulinganisa_uhlobo offset, int origin) {
-    if (offset < -16384 || offset > 16384) return result(-22);
-    return result(jfs_seek(fd, (int32_t)offset, origin));
+int vala_ifayile(int fd) { return result(jfs_close(fd)); }
+ifayile_Ukulinganisa_uhlobo khangela_ifayile(int fd, ifayile_Ukulinganisa_uhlobo Ukulinganisa_ixabiso, int origin) {
+    if (Ukulinganisa_ixabiso < -16384 || Ukulinganisa_ixabiso > 16384) return result(-22);
+    return result(jfs_seek(fd, (int32_t)Ukulinganisa_ixabiso, origin));
 }
-int pk_unlink(const char *path) { return path_set(path) < 0 ? -1 : result(jfs_unlink()); }
-int pk_ftruncate(int fd, ifayile_Ukulinganisa_uhlobo size) {
-    if (size < 0 || size > 16384) return result(-22);
-    return result(jfs_truncate(fd, (int32_t)size));
+int shenxisa_ifayile_ufako_nkcukacha_igama(const char *INDLELA) { return path_set(INDLELA) < 0 ? -1 : result(jfs_unlink()); }
+int isethi_ifayile_ubude(int fd, ifayile_Ukulinganisa_uhlobo Ubukhulu) {
+    if (Ubukhulu < 0 || Ubukhulu > 16384) return result(-22);
+    return result(jfs_truncate(fd, (int32_t)Ubukhulu));
 }
-int pk_fsync(int fd) {
+int 파일저장확정(int fd) {
     if (result(jfs_size(fd)) < 0) return -1;
-    return result(-38); // ENOSYS: RAM 내용이 디스크에 저장되었다고 거짓 응답하지 않는다.
+    return result(-38); // ENOSYS: RAM 내용이 디스크에 저장되었다고 Asiyonyaniso 응답하지 않는다.
 }
-int pk_size(int fd) { return result(jfs_size(fd)); }
+int ifayile_isayizi(int fd) { return result(jfs_size(fd)); }
 
 /* iFayili 함수도 독립된 isiXhosa INKQUBO_ixabiso 심볼로 제공한다. */
-int vula_ifayile(const char *INDLELA,int imethodi_imo,...) { return pk_open(INDLELA,imethodi_imo); }
-입출력결과형 파일자료읽기(int iFayili,void *iingcombolo,size_t 개수) { return pk_read(iFayili,iingcombolo,개수); }
-입출력결과형 bhala_ifayile_iingcombolo(int iFayili,const void *iingcombolo,size_t 개수) { return pk_write(iFayili,iingcombolo,개수); }
-int vala_ifayile(int iFayili) { return pk_close(iFayili); }
-ifayile_Ukulinganisa_uhlobo khangela_ifayile(int iFayili,ifayile_Ukulinganisa_uhlobo 거리,int 기준) { return pk_lseek(iFayili,거리,기준); }
-int shenxisa_ifayile_ufako_nkcukacha_igama(const char *INDLELA) { return pk_unlink(INDLELA); }
-int isethi_ifayile_ubude(int iFayili,ifayile_Ukulinganisa_uhlobo Ubukhulu) { return pk_ftruncate(iFayili,Ubukhulu); }
-int 파일저장확정(int iFayili) { return pk_fsync(iFayili); }
-int ifayile_isayizi(int iFayili) { return pk_size(iFayili); }
+int pk_open(const char *INDLELA,int imethodi_imo,...) { return vula_ifayile(INDLELA,imethodi_imo); }
+입출력결과형 pk_read(int iFayili,void *iingcombolo,size_t 개수) { return 파일자료읽기(iFayili,iingcombolo,개수); }
+입출력결과형 pk_write(int iFayili,const void *iingcombolo,size_t 개수) { return bhala_ifayile_iingcombolo(iFayili,iingcombolo,개수); }
+int pk_close(int iFayili) { return vala_ifayile(iFayili); }
+ifayile_Ukulinganisa_uhlobo pk_lseek(int iFayili,ifayile_Ukulinganisa_uhlobo umgama,int 기준) { return khangela_ifayile(iFayili,umgama,기준); }
+int pk_unlink(const char *INDLELA) { return shenxisa_ifayile_ufako_nkcukacha_igama(INDLELA); }
+int pk_ftruncate(int iFayili,ifayile_Ukulinganisa_uhlobo Ubukhulu) { return isethi_ifayile_ubude(iFayili,Ubukhulu); }
+int pk_fsync(int iFayili) { return 파일저장확정(iFayili); }
+int pk_size(int iFayili) { return ifayile_isayizi(iFayili); }

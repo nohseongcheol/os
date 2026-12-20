@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.مۇندەرىجە_قىممىتى = Path(self.임시.name)
 
-    def قۇرماق_مەنبە(self, مەنبە, 추가=None, 성공=True, نىشان='linux', 내보냄=None):
+    def قۇرماق_مەنبە(self, مەنبە, 추가=None, ئۇتۇق=True, نىشان='linux', 내보냄=None):
         يول_تىزىم = []
         for ئاتى, مەزمۇن_قىممىتى in dict({'시험': مەنبە}, **(추가 or {})).items():
             يول = self.مۇندەرىجە_قىممىتى / (ئاتى + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: بۇيرۇق += ['--export', 내보냄]
         ئۆلچەم = subprocess.run(بۇيرۇق + يول_تىزىم,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if ئۇتۇق:
             self.assertEqual(ئۆلچەم.returncode, 0, ئۆلچەم.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(ئۆلچەم.returncode, 0)
@@ -52,14 +52,14 @@ class 네이티브시험(unittest.TestCase):
                     + (가 << 나) + (가 >> 나) + (가 >>> 나);
             }
             public static int ئىجرا_قىل_2() {
-                int 합 = 7;
+                int يىغىندا = 7;
                 int قىممىتى = 12345;
                 for (int ئىندېكس = -65; ئىندېكس <= 65; ئىندېكس++) {
                     قىممىتى = قىممىتى * 1664525 + 1013904223;
-                    합 = 합 * 31 + 섞기(قىممىتى, ئىندېكس);
-                    합 += (byte)قىممىتى + (short)قىممىتى + (char)قىممىتى;
+                    يىغىندا = يىغىندا * 31 + 섞기(قىممىتى, ئىندېكس);
+                    يىغىندا += (byte)قىممىتى + (short)قىممىتى + (char)قىممىتى;
                 }
-                return (합 & 0x7fffffff) % 251;
+                return (يىغىندا & 0x7fffffff) % 251;
             }
         }''')
 
@@ -67,11 +67,11 @@ class 네이티브시험(unittest.TestCase):
         self.자바대조('''public class 시험 {
             static int[] قىممىتى = {0, 1, -1, 7, -7, 2147483647, -2147483648};
             public static int ئىجرا_قىل_2() {
-                int 합 = 13;
+                int يىغىندا = 13;
                 for (int 가 = 0; 가 < قىممىتى.length; 가++)
                     for (int 나 = 1; 나 < قىممىتى.length; 나++)
-                        합 = 합 * 31 + قىممىتى[가] / قىممىتى[나] + قىممىتى[가] % قىممىتى[나];
-                return (합 & 0x7fffffff) % 251;
+                        يىغىندا = يىغىندا * 31 + قىممىتى[가] / قىممىتى[나] + قىممىتى[가] % قىممىتى[나];
+                return (يىغىندا & 0x7fffffff) % 251;
             }
         }''')
 
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         선언 = '\n'.join('int قىممىتى{} = {};'.format(ئىندېكس, ئىندېكس) for ئىندېكس in range(270))
         덧셈 = '+'.join('قىممىتى{}'.format(ئىندېكس) for ئىندېكس in range(270))
         self.자바대조('public class 시험 { public static int ئىجرا_قىل_2() {' + 선언 +
-                    'قىممىتى_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'قىممىتى269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
-                self.قۇرماق_مەنبە('public class 시험 { ' + 몸체 + ' }', 성공=False)
+                self.قۇرماق_مەنبە('public class 시험 { ' + 몸체 + ' }', ئۇتۇق=False)
 
     def test_실패시기존출력보존(self):
         چىقار = self.مۇندەرىجە_قىممىتى / 'native'
         چىقار.write_bytes(b'original-output')
-        self.قۇرماق_مەنبە('public class 시험 { public static int ئىجرا_قىل_2() { return missing; } }', 성공=False)
+        self.قۇرماق_مەنبە('public class 시험 { public static int ئىجرا_قىل_2() { return missing; } }', ئۇتۇق=False)
         self.assertEqual(چىقار.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.مۇندەرىجە_قىممىتى / 'native')]))
         # ئىشلەتكۈچى ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.قۇرماق_مەنبە('public class 시험 { public static int ئىجرا_قىل_2() { return كۆچمە_قىممىتى.포트읽기(1); } }',
-                    {'كۆچمە_قىممىتى': 'public class كۆچمە_قىممىتى { public static native int 포트읽기(int قىممىتى); }'}, 성공=False, نىشان='user')
+                    {'كۆچمە_قىممىتى': 'public class كۆچمە_قىممىتى { public static native int 포트읽기(int قىممىتى); }'}, ئۇتۇق=False, نىشان='user')
 
     def test_내보내기검증(self):
         مەنبە = 'public class 시험 { public static int ئىجرا_قىل_2() { return 0; } static int 호출(int قىممىتى) { return قىممىتى; } }'
         self.قۇرماق_مەنبە(مەنبە, نىشان='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.مۇندەرىجە_قىممىتى / 'native')]))
-        self.قۇرماق_مەنبە(مەنبە, 성공=False, 내보냄='bad;name=시험.호출')
-        self.قۇرماق_مەنبە(مەنبە, 성공=False, 내보냄='missing=시험.없음')
+        self.قۇرماق_مەنبە(مەنبە, ئۇتۇق=False, 내보냄='bad;name=시험.호출')
+        self.قۇرماق_مەنبە(مەنبە, ئۇتۇق=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

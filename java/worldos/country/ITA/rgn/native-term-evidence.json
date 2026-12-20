@@ -38,5 +38,171 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "도구": "Strumént",
+      "취소": "Làsa_perdar",
+      "둘": "du",
+      "언어": "lengva",
+      "이름": "nóm",
+      "첫째": "prèm",
+      "하나": "un",
+      "나라": "pajéṣ",
+      "넷째": "cvàtar",
+      "다섯째": "cvént",
+      "성공": "vitöria",
+      "test_언어": "test_lengva",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "나라": [
+      "pajéṣ",
+      "wikt-native/Romagnol"
+    ],
+    "넷째": [
+      "cvàtar",
+      "number-tables/romagnol.htm"
+    ],
+    "다섯째": [
+      "cvént",
+      "number-tables/romagnol.htm"
+    ],
+    "도구": [
+      "Strumént",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "du",
+      "wikt/two",
+      {
+        "entry_language": "Romagnol",
+        "form": "duo",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "성공": [
+      "vitöria",
+      "wikt-native/Romagnol"
+    ],
+    "언어": [
+      "lengva",
+      "wikt/language"
+    ],
+    "이름": [
+      "nóm",
+      "wikt/name",
+      {
+        "entry_language": "Romagnol",
+        "form": "nomen",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "prèm",
+      "wikt/first",
+      {
+        "entry_language": "Romagnol",
+        "form": "primum",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "un",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Romagnol/pajéṣ": {
+      "url": "https://en.wiktionary.org/wiki/paj%C3%A9%E1%B9%A3#Romagnol",
+      "language": "rgn"
+    },
+    "number-tables/romagnol.htm": {
+      "language": "Romagnol",
+      "sha256": "79451086060d63f4db90bcd51f24d2a62356953426a60d83cfcb3042974c18a8",
+      "url": "https://www.omniglot.com/language/numbers/romagnol.htm"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Romagnol/vitöria": {
+      "url": "https://en.wiktionary.org/wiki/vit%C3%B6ria#Romagnol",
+      "language": "rgn"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_lengva",
+      "subject_role": "언어",
+      "attestation": [
+        "lengva",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

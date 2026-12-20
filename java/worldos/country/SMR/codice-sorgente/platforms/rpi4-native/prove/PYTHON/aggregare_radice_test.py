@@ -2,7 +2,7 @@ import jkoros
 import aggregare
 import sys
 
-기존목록 = jkoros.read("/lib/.pip.json")
+elencoEsistente = jkoros.read("/lib/.pip.json")
 articolo_CONTA_NUMERI = 0
 try:
     while True:
@@ -19,7 +19,7 @@ except OSError as errore:
     assert errore.args[0] == 28
 else:
     raise AssertionError("e_mail_area 부족 시 성공하면 안 됩니다.")
-assert jkoros.read("/lib/.pip.json") == 기존목록
+assert jkoros.read("/lib/.pip.json") == elencoEsistente
 for INDICE in range(4):
     assert jkoros.path_kind("/lib/space%d.py" % INDICE) == 0
 for INDICE in range(articolo_CONTA_NUMERI - 2):

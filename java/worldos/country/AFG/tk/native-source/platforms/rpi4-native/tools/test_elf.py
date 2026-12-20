@@ -9,6 +9,6 @@ if __name__ == '__main__':
     programma_programma_paneli.run_module('실행파일시험', run_name='__main__', alter_sys=True)
 else:
     구현 = 가져오기.import_module('실행파일시험')
-    대응 = {'out': '결과자료', 'expected': '예상결과', 'phoff': 'programma_At_Süýşüriş', 'offset': 'Süýşüriş_baha', 'invalid': 'nädogry_maglumat', 'path': 'Ýol', 'executable': '실행가능파일', 'rejected': '거부결과', 'linux_example': '리눅스예제', 'original': '원본', 'result': '결과', 'format_': 'format_b87fd068', 'main': 'Bitir', 'content': 'Mazmun_baha', 'source': '원본자료', 'name': 'Ad', 'reference': '비교기준', 'ROOT': '기준', 'value': 'baha', 'report': 'barlag_hasabat'}
+    대응 = {'out': '결과자료', 'expected': '예상결과', 'phoff': 'programma_At_Süýşüriş', 'offset': 'Süýşüriş_baha', 'invalid': 'nädogry_maglumat', 'path': 'Ýol', 'executable': '실행가능파일', 'rejected': '거부결과', 'linux_example': '리눅스예제', 'original': '원본', 'result': 'netije', 'format_': 'format_b87fd068', 'main': 'Bitir', 'content': 'Mazmun_baha', 'source': '원본자료', 'name': 'Ad', 'reference': '비교기준', 'ROOT': '기준', 'value': 'baha', 'report': 'barlag_hasabat'}
     for 이전, 현재 in 대응.items():
         if hasattr(구현, 현재): globals()[이전] = getattr(구현, 현재)

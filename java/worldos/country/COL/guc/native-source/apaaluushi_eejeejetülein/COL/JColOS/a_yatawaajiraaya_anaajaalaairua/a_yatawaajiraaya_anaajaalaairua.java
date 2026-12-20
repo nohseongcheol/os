@@ -20,35 +20,35 @@ public final class a_yatawaajiraaya_anaajaalaairua {
 
     private final Map<String, byte[]> 파일들 = new LinkedHashMap<String, byte[]>();
 
-    public void 파일추가(String 이름, byte[] atijaaya) {
-        파일들.put(정규이름(이름), Arrays.copyOf(atijaaya, atijaaya.length));
+    public void 파일추가(String anülia, byte[] atijaaya) {
+        파일들.put(정규이름(anülia), Arrays.copyOf(atijaaya, atijaaya.length));
     }
 
-    열린파일 열기(String 이름) {
-        byte[] atijaaya = 파일들.get(정규이름(이름));
+    열린파일 열기(String anülia) {
+        byte[] atijaaya = 파일들.get(정규이름(anülia));
         if (atijaaya == null) {
             return null;
         }
         return new 열린파일(atijaaya);
     }
 
-    public boolean 존재함(String 이름) {
-        return 파일들.containsKey(정규이름(이름));
+    public boolean 존재함(String anülia) {
+        return 파일들.containsKey(정규이름(anülia));
     }
 
-    public 파일정보 정보(String 이름) {
-        byte[] atijaaya = 파일들.get(정규이름(이름));
+    public 파일정보 정보(String anülia) {
+        byte[] atijaaya = 파일들.get(정규이름(anülia));
         if (atijaaya == null) {
             return null;
         }
         return new 파일정보(atijaaya.length, 0100444);
     }
 
-    private String 정규이름(String 이름) {
-        if (이름 == null) {
+    private String 정규이름(String anülia) {
+        if (anülia == null) {
             throw new NullPointerException("anaajaalaa 이름이 없습니다.");
         }
-        String 결과 = 이름.startsWith("/") ? 이름.substring(1) : 이름;
+        String 결과 = anülia.startsWith("/") ? anülia.substring(1) : anülia;
         return 결과.toUpperCase(Locale.ROOT);
     }
 }

@@ -12,7 +12,7 @@ import Eýran.JIrnOS.faýl_ulgamy.faýl_ulgamy;
 
 /** Java 관리 커널의 조립과 시작을 담당한다. */
 public final class ýadro {
-    private final 하드웨어 enjam_baha;
+    private final apparat_üpjünçiligi enjam_baha;
     private final ýat_iş_dolandyryjy 기억공간 = new ýat_iş_dolandyryjy(32 * 1024 * 1024);
     private final sahypa_iş_dolandyryjy 쪽관리 = new sahypa_iş_dolandyryjy();
     private final faýl_ulgamy faýl_ulgamy = new faýl_ulgamy();
@@ -21,7 +21,7 @@ public final class ýadro {
     private final Proses_baha 첫과정;
     private final 체계호출 체계호출;
 
-    public ýadro(하드웨어 enjam_baha) {
+    public ýadro(apparat_üpjünçiligi enjam_baha) {
         this.enjam_baha = enjam_baha;
         첫과정 = 배정기.첫과정(new 파일서술자표(faýl_ulgamy));
         체계호출 = new 체계호출(faýl_ulgamy, 쪽관리, 배정기, enjam_baha, 입력관리);

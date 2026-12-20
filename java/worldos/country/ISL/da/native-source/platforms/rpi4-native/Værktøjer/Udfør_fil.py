@@ -30,7 +30,7 @@ def Kør_2():
     if område_VÆRDI not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         parser.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(argument_MATRIX.arguments) > 7 or any(len(streng_data.encode('utf-8')) > 255 or '\n' in streng_data or '\r' in streng_data for streng_data in argument_MATRIX.arguments):
-        parser.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        parser.error('인수는 maksimum 7개, 각각 UTF-8 255바이트 이하입니다.')
     Indstillinger_7f769d16 = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if argument_MATRIX.vnc: Indstillinger_7f769d16 += ['-vnc', argument_MATRIX.vnc]
     Proces = subprocess.Popen(Kommando() + Indstillinger_7f769d16, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -64,7 +64,7 @@ def Kør_2():
         filliste = [(vare_TÆL, destination_data) for vare_TÆL, destination_data in filliste if vare_TÆL != Navn] + [(Navn, data)]
         for Upload_navn, Upload_data in filliste:
             if len(Upload_data) > 16384 or len(Upload_navn.encode('utf-8')) > 63 or '\n' in Upload_navn or '\r' in Upload_navn:
-                raise ValueError('tilføj_post 파일의 Navn/Størrelse 제한 초과: ' + Upload_navn)
+                raise ValueError('tilføj_post 파일의 Navn/Størrelse Begrænsning 초과: ' + Upload_navn)
             maile('load ' + shlex.quote(Upload_navn), b'hex> ')
             for 순번 in range(0, len(Upload_data), 64): maile(Upload_data[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in maile('.'): raise RuntimeError('upload failed: ' + Upload_navn)

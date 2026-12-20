@@ -13,7 +13,7 @@ def Keyra_2():
     úttak_54cd5e1d = verk_rót / 'build/verification/jvm'
     klasi_slóð = úttak_54cd5e1d / 'classes'; klasi_slóð.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = verk_rót / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((verk_rót / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((verk_rót / '시험/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(klasi_slóð)] + [str(strengur_gögn) for strengur_gögn in 원문목록])
     시험목록 = [('객체시험', ['veggfóður_VALUE', 'grein_VALUE', '계산가능']), ('예외시험', []), ('모음시험', []),
              ('가닥시험', ['teljari_VALUE', 'verk_aðgerð', 'þráður_VALUE']), ('한글시험', []), ('통신시험', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('staðfesta.꾸러미시험', []), ('진입호환시험', [])]
@@ -27,7 +27,7 @@ def Keyra_2():
             명령인수 = ['python3', str(verk_rót / 'Verkfæri/keyra_skrá.py'), str(klasi_slóð / (Heiti.replace('.', '/') + '.class'))]
             if '.' in Heiti: 명령인수 += ['--class-name', Heiti]
             for 포함항목 in 포함인수: 명령인수 += ['--include', str(klasi_slóð / (포함항목 + '.class'))]
-            if Heiti == '한글소스': 명령인수[2] = str(verk_rót / '시험/자바/한글소스.java')
+            if Heiti == '한글소스': 명령인수[2] = str(verk_rót / '시험/Java/한글소스.java')
             lokið_upphæð = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             raun_mæld_stærð = lokið_upphæð.stdout.decode('utf-8').replace('\r\n', '\n')
             (úttak_54cd5e1d / (Heiti + '.log')).write_text(raun_mæld_stærð, encoding='utf-8')

@@ -56,13 +56,13 @@ public final class Minne_filsystem {
             : "임시 Fil 8칸, 파일당 16384바이트; 다시 시작하면 사라짐\n");
     }
 
-    static void Kommando(int[] 입력, int Køyr_2, int lengd_VALUE, int Handling) {
-        while (Køyr_2 < lengd_VALUE && 입력[Køyr_2] == ' ') Køyr_2++;
+    static void Kommando(int[] Inndata, int Køyr_2, int lengd_VALUE, int Handling) {
+        while (Køyr_2 < lengd_VALUE && Inndata[Køyr_2] == ' ') Køyr_2++;
         int 끝 = lengd_VALUE;
-        while (끝 > Køyr_2 && 입력[끝 - 1] == ' ') 끝--;
+        while (끝 > Køyr_2 && Inndata[끝 - 1] == ' ') 끝--;
         int 수 = 끝 - Køyr_2;
         if (수 < 1 || 수 > 63) { SMS_Terminal.Skriv("올바르지 않은 Fil Namn\n"); return; }
-        for (int felt_oppføring = 0; felt_oppføring < 64; felt_oppføring++) Namn[felt_oppføring] = felt_oppføring < 수 ? 입력[Køyr_2 + felt_oppføring] : 0;
+        for (int felt_oppføring = 0; felt_oppføring < 64; felt_oppføring++) Namn[felt_oppføring] = felt_oppføring < 수 ? Inndata[Køyr_2 + felt_oppføring] : 0;
         int INDEX = Søk_oppføring(Namn, 수);
         if (INDEX == -22) { SMS_Terminal.Skriv("올바르지 않은 Fil Namn\n"); return; }
         if (Handling == 0) {
@@ -76,16 +76,16 @@ public final class Minne_filsystem {
         } else { 이름들[INDEX * 64] = 0; endre_storleik_Liste[INDEX] = 0; SMS_Terminal.Skriv("파일을 지웠습니다\n"); }
     }
 
-    static boolean informasjonsteknologi_EXACT(int[] 입력, int lengd_VALUE, String 문구) {
+    static boolean informasjonsteknologi_EXACT(int[] Inndata, int lengd_VALUE, String 문구) {
         if (lengd_VALUE != 문구.length()) return false;
-        for (int felt_oppføring = 0; felt_oppføring < lengd_VALUE; felt_oppføring++) if (입력[felt_oppføring] != 문구.charAt(felt_oppføring)) return false;
+        for (int felt_oppføring = 0; felt_oppføring < lengd_VALUE; felt_oppføring++) if (Inndata[felt_oppføring] != 문구.charAt(felt_oppføring)) return false;
         return true;
     }
 
-    static void Redigert_line(int[] 입력, int lengd_VALUE, boolean line_overflyt) {
-        if (informasjonsteknologi_EXACT(입력, lengd_VALUE, ".cancel")) {
+    static void Redigert_line(int[] Inndata, int lengd_VALUE, boolean line_overflyt) {
+        if (informasjonsteknologi_EXACT(Inndata, lengd_VALUE, ".cancel")) {
             편집중 = false; SMS_Terminal.Skriv("취소했습니다. 원래 파일은 그대로입니다\n");
-        } else if (informasjonsteknologi_EXACT(입력, lengd_VALUE, ".save")) {
+        } else if (informasjonsteknologi_EXACT(Inndata, lengd_VALUE, ".save")) {
             편집중 = false;
             if (overflyt_VALUE) { SMS_Terminal.Skriv("입력이 너무 깁니다. 원래 파일은 그대로입니다\n"); return; }
             int 수 = 0;
@@ -95,19 +95,19 @@ public final class Minne_filsystem {
             SMS_Terminal.수쓰기(forretningsmål); SMS_Terminal.문자(10);
         } else if (line_overflyt || lengd_VALUE + 1 > 최대크기 - redigere_endre_storleik) overflyt_VALUE = true;
         else {
-            for (int 수 = 0; 수 < lengd_VALUE; 수++) redigere_VALUE[redigere_endre_storleik++] = 입력[수];
+            for (int 수 = 0; 수 < lengd_VALUE; 수++) redigere_VALUE[redigere_endre_storleik++] = Inndata[수];
             redigere_VALUE[redigere_endre_storleik++] = 10;
         }
     }
 
-    static void 예제(String Fil, String Innhald_VALUE) {
+    static void Døme(String Fil, String Innhald_VALUE) {
         for (int 수 = 0; 수 < 64; 수++) Namn[수] = 수 < Fil.length() ? Fil.charAt(수) : 0;
         for (int 수 = 0; 수 < Innhald_VALUE.length(); 수++) redigere_VALUE[수] = Innhald_VALUE.charAt(수);
         Store_VALUE(Namn, Fil.length(), redigere_VALUE, Innhald_VALUE.length());
     }
 
     static void Klargjer() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        Døme("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int gruppe_VALUE = mobil_VALUE.자바파일묶음(), Storleik = mobil_VALUE.자바파일묶음크기();
         if (Storleik < 8 || 실행관리.수(gruppe_VALUE) != 0x464a4b4a) { SMS_Terminal.Skriv("올바르지 않은 Java Fil gruppe_VALUE\n"); return; }
         int vare_COUNT = 실행관리.수(gruppe_VALUE + 4);

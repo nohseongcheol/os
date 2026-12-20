@@ -5,7 +5,7 @@ public final class 파일서술자관리 {
     static final int læse_skrive_flag = 2, åbne_post_81b8d99b = 64, 독점생성 = 128, rydde_Indhold = 512;
     static final int 이어쓰기 = 1024, 기다리지않기 = 2048, 실행시닫기 = 524288;
     static int[] åben_handle = new int[서술자한도], 서술자설정 = new int[서술자한도];
-    static int[] 종류 = new int[서술자한도], mål = new int[서술자한도];
+    static int[] art = new int[서술자한도], mål = new int[서술자한도];
     static int[] fil_placere = new int[서술자한도], åben_Indstillinger = new int[서술자한도], referere_TÆL = new int[서술자한도];
     static int[] netværk_handle = new int[서술자한도], 수신대기밀리초 = new int[서술자한도];
     static int[] sti_navn = new int[64], overføre_data = new int[1024];
@@ -24,7 +24,7 @@ public final class 파일서술자관리 {
     }
     static int Tilslut(int 서술자, int 기술, int 파일종류, int fil_mål, int Indstillinger) {
         åben_handle[서술자] = 기술 + 1; 서술자설정[서술자] = (Indstillinger & 실행시닫기) != 0 ? 1 : 0;
-        종류[기술] = 파일종류; mål[기술] = fil_mål; referere_TÆL[기술] = 1;
+        art[기술] = 파일종류; mål[기술] = fil_mål; referere_TÆL[기술] = 1;
         åben_Indstillinger[기술] = Indstillinger & (3 | 이어쓰기 | 기다리지않기); fil_placere[기술] = 0;
         netværk_handle[기술] = 0; 수신대기밀리초[기술] = 0;
         return 서술자;
@@ -42,9 +42,9 @@ public final class 파일서술자관리 {
         åben_handle[서술자] = 0; 서술자설정[서술자] = 0;
         referere_TÆL[기술]--;
         if (referere_TÆL[기술] == 0) {
-            if (종류[기술] == 2) Hukommelse_filsystem.åben_TÆL[mål[기술]]--;
-            if (종류[기술] == 3 && netværk_handle[기술] != 0) netværk_Stak.Luk(netværk_handle[기술]);
-            종류[기술] = 0;
+            if (art[기술] == 2) Hukommelse_filsystem.åben_TÆL[mål[기술]]--;
+            if (art[기술] == 3 && netværk_handle[기술] != 0) netværk_Stak.Luk(netværk_handle[기술]);
+            art[기술] = 0;
         }
         return 0;
     }
@@ -88,8 +88,8 @@ public final class 파일서술자관리 {
         if (varighed_VÆRDI < 0) return -22;
         if (varighed_VÆRDI == 0) return 0;
         if (!udførelse_Leder.klippe(data_mail, varighed_VÆRDI)) return -14;
-        if (종류[기술] == 3) return modtage_datagram_data(서술자, data_mail, varighed_VÆRDI, 0, 0);
-        if (종류[기술] == 1) {
+        if (art[기술] == 3) return modtage_datagram_data(서술자, data_mail, varighed_VÆRDI, 0, 0);
+        if (art[기술] == 1) {
             int MODTAGET_VED_UDLØB_TÆL = 0;
             while (MODTAGET_VED_UDLØB_TÆL < varighed_VÆRDI) {
                 int VÆRDI = sms_Terminal.직렬읽기();
@@ -119,8 +119,8 @@ public final class 파일서술자관리 {
         if (varighed_VÆRDI < 0) return -22;
         if (varighed_VÆRDI == 0) return 0;
         if (!udførelse_Leder.klippe(data_mail, varighed_VÆRDI)) return -14;
-        if (종류[기술] == 3) return -89; // 연결하지 않은 자료전문 종단점에는 destination_VÆRDI 주소가 필요하다.
-        if (종류[기술] == 1) {
+        if (art[기술] == 3) return -89; // 연결하지 않은 자료전문 종단점에는 destination_VÆRDI 주소가 필요하다.
+        if (art[기술] == 1) {
             if (varighed_VÆRDI > 16384) varighed_VÆRDI = 16384;
             for (int INDEKS = 0; INDEKS < varighed_VÆRDI; INDEKS++) {
                 int VÆRDI = enhed_VÆRDI.기억읽기(data_mail + INDEKS);
@@ -142,7 +142,7 @@ public final class 파일서술자관리 {
     static int søge_fil(int 서술자, int FORSKYDNING_VÆRDI, int To_do_rod) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        if (종류[기술] != 2) return -29;
+        if (art[기술] != 2) return -29;
         if (To_do_rod < 0 || To_do_rod > 2) return -22;
         int Baggrund_VÆRDI = To_do_rod == 0 ? 0 : (To_do_rod == 1 ? fil_placere[기술] : Hukommelse_filsystem.tilpasse_størrelse_Liste[mål[기술]]);
         if (FORSKYDNING_VÆRDI > 0 && Baggrund_VÆRDI > 2147483647 - FORSKYDNING_VÆRDI) return -75;
@@ -171,7 +171,7 @@ public final class 파일서술자관리 {
     static int sæt_fil_varighed(int 서술자, int varighed_VÆRDI) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        if (종류[기술] != 2 || (åben_Indstillinger[기술] & 3) == 0 || varighed_VÆRDI < 0) return -22;
+        if (art[기술] != 2 || (åben_Indstillinger[기술] & 3) == 0 || varighed_VÆRDI < 0) return -22;
         if (varighed_VÆRDI > Hukommelse_filsystem.최대크기) return -27;
         int Fil = mål[기술], mail = enhed_VÆRDI.fil_Hukommelse() + Fil * Hukommelse_filsystem.최대크기;
         for (int INDEKS = Hukommelse_filsystem.tilpasse_størrelse_Liste[Fil]; INDEKS < varighed_VÆRDI; INDEKS++) enhed_VÆRDI.skrive_Hukommelse(mail + INDEKS, 0);
@@ -183,12 +183,12 @@ public final class 파일서술자관리 {
         if (기술 < 0) return -9;
         if (!udførelse_Leder.klippe(mail, 48)) return -14;
         for (int INDEKS = 0; INDEKS < 12; INDEKS++) udførelse_Leder.skrive_tal(mail + INDEKS * 4, 0);
-        int Fil = mål[기술], Størrelse = 종류[기술] == 2 ? Hukommelse_filsystem.tilpasse_størrelse_Liste[Fil] : 0;
-        int 허가 = 종류[기술] == 2 ? Hukommelse_filsystem.허가들[Fil] : 438;
+        int Fil = mål[기술], Størrelse = art[기술] == 2 ? Hukommelse_filsystem.tilpasse_størrelse_Liste[Fil] : 0;
+        int 허가 = art[기술] == 2 ? Hukommelse_filsystem.허가들[Fil] : 438;
         udførelse_Leder.skrive_tal(mail, 1);
-        udførelse_Leder.skrive_tal(mail + 4, 종류[기술] == 2 ? Fil + 1 : 100 + 기술);
-        udførelse_Leder.skrive_tal(mail + 8, (종류[기술] == 2 ? 32768 : (종류[기술] == 1 ? 8192 : 49152)) | 허가);
-        udførelse_Leder.skrive_tal(mail + 12, 종류[기술] == 2 && Hukommelse_filsystem.이름들[Fil * 64] == 0 ? 0 : 1);
+        udførelse_Leder.skrive_tal(mail + 4, art[기술] == 2 ? Fil + 1 : 100 + 기술);
+        udførelse_Leder.skrive_tal(mail + 8, (art[기술] == 2 ? 32768 : (art[기술] == 1 ? 8192 : 49152)) | 허가);
+        udførelse_Leder.skrive_tal(mail + 12, art[기술] == 2 && Hukommelse_filsystem.이름들[Fil * 64] == 0 ? 0 : 1);
         udførelse_Leder.skrive_tal(mail + 28, Størrelse); udførelse_Leder.skrive_tal(mail + 32, 512);
         udførelse_Leder.skrive_tal(mail + 36, (Størrelse + 511) / 512);
         return 0;
@@ -217,7 +217,7 @@ public final class 파일서술자관리 {
     static int 종단점기술(int 서술자) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        return 종류[기술] == 3 ? 기술 : -88;
+        return art[기술] == 3 ? 기술 : -88;
     }
     static int mail_32(int mail) {
         return enhed_VÆRDI.기억읽기(mail) << 24 | enhed_VÆRDI.기억읽기(mail + 1) << 16
@@ -296,12 +296,12 @@ public final class 파일서술자관리 {
         }
         int KR = Autofunktion_BIND(기술);
         if (KR < 0) return KR;
-        int Kør_2 = enhed_VÆRDI.밀리초();
+        int Kør_2 = enhed_VÆRDI.millisekund();
         while (true) {
             KR = netværk_Stak.modtage(netværk_handle[기술], overføre_data, 1024, 0);
             if (KR != -11) break;
             if ((Indstillinger & 64) != 0 || (åben_Indstillinger[기술] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[기술] > 0 && enhed_VÆRDI.밀리초() - Kør_2 >= 수신대기밀리초[기술]) return -11;
+            if (수신대기밀리초[기술] > 0 && enhed_VÆRDI.millisekund() - Kør_2 >= 수신대기밀리초[기술]) return -11;
             if (enhed_VÆRDI.사용자남은밀리초() <= 10) return -11;
             enhed_VÆRDI.잠시양보();
         }
@@ -326,11 +326,11 @@ public final class 파일서술자관리 {
         udførelse_Leder.skrive_tal(varighed_mail, 16);
         return 0;
     }
-    static int sæt_modtage_TIMEOUT(int 서술자, int 밀리초) {
+    static int sæt_modtage_TIMEOUT(int 서술자, int millisekund) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[기술] = 밀리초;
+        if (millisekund < 0 || millisekund > 2000) return -22;
+        수신대기밀리초[기술] = millisekund;
         return 0;
     }
 }

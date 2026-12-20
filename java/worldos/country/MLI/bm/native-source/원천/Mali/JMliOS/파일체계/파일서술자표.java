@@ -4,7 +4,7 @@ package Mali.JMliOS.파일체계;
 import java.util.HashMap;
 import java.util.Map;
 
-/** 과정마다 독립적인 서술자와 공유 가능한 열린 파일 설명을 유지한다. */
+/** 과정마다 독립적인 서술자와 공유 가능한 열린 Janin 설명을 유지한다. */
 public final class 파일서술자표 {
     private static final int 최대서술자 = 32;
 
@@ -75,7 +75,7 @@ public final class 파일서술자표 {
         return 새위치;
     }
 
-    public int 닫기(int 번호) {
+    public int Ka_datugu(int 번호) {
         서술자 항목 = 서술자들.remove(Integer.valueOf(번호));
         if (항목 == null) {
             return -9;
@@ -110,7 +110,7 @@ public final class 파일서술자표 {
             return -9;
         }
         if (서술자들.containsKey(Integer.valueOf(새번호))) {
-            닫기(새번호);
+            Ka_datugu(새번호);
         }
         원본.열린파일.참조수++;
         서술자들.put(Integer.valueOf(새번호), new 서술자(원본.열린파일));
@@ -150,7 +150,7 @@ public final class 파일서술자표 {
         for (Integer 번호 : 번호들) {
             서술자 항목 = 서술자들.get(번호);
             if (항목 != null && 항목.실행시닫기) {
-                닫기(번호.intValue());
+                Ka_datugu(번호.intValue());
             }
         }
     }

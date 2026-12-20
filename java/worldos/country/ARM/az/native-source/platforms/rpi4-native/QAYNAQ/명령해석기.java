@@ -7,7 +7,7 @@ public final class 명령해석기 {
     static boolean 앞줄;
     static void 원바이트(int VALUE) { lövhə.직렬쓰기(VALUE); }
     static int 줄읽기() { return xətt_Redaktor.Oxuma(); }
-    static boolean 나누기(int Böyüklük) {
+    static boolean qalın_bölmə_işarəsi(int Böyüklük) {
         int yerinə_qoymaq = 0, 끝 = 0; nişan_COUNT = 0;
         while (yerinə_qoymaq < Böyüklük) {
             while (yerinə_qoymaq < Böyüklük && (Giriş[yerinə_qoymaq] == 32 || Giriş[yerinə_qoymaq] == 9)) yerinə_qoymaq++;
@@ -64,11 +64,11 @@ public final class 명령해석기 {
         단말.Yazma("EDIT: FAYL 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
         int Böyüklük = 0;
         while (true) {
-            단말.Yazma("edit> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Yazma("EDIT CANCELLED\n"); return; }
-            if (입력 == 1 && Giriş[0] == '.') break;
-            if (입력 + 1 > 편집내용.length - Böyüklük) { 단말.Yazma("EDIT CANCELLED: file too large\n"); return; }
-            for (int Loop_INDEX = 0; Loop_INDEX < 입력; Loop_INDEX++) 편집내용[Böyüklük++] = Giriş[Loop_INDEX];
+            단말.Yazma("edit> "); int giriş = 줄읽기();
+            if (giriş < 0) { 단말.Yazma("EDIT CANCELLED\n"); return; }
+            if (giriş == 1 && Giriş[0] == '.') break;
+            if (giriş + 1 > 편집내용.length - Böyüklük) { 단말.Yazma("EDIT CANCELLED: file too large\n"); return; }
+            for (int Loop_INDEX = 0; Loop_INDEX < giriş; Loop_INDEX++) 편집내용[Böyüklük++] = Giriş[Loop_INDEX];
             편집내용[Böyüklük++] = 10;
         }
         Yaddaş_Fayllar.yol_Başla(redaktə_ad_uzunluq);
@@ -103,11 +103,11 @@ public final class 명령해석기 {
         단말.Yazma("LOAD: 두 자리씩 십육진수를 입력하세요. .은 보존, Ctrl-C는 취소합니다\n");
         int Böyüklük = 0;
         while (true) {
-            단말.Yazma("hex> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Yazma("LOAD CANCELLED\n"); return; }
-            if (입력 == 1 && Giriş[0] == '.') break;
+            단말.Yazma("hex> "); int giriş = 줄읽기();
+            if (giriş < 0) { 단말.Yazma("LOAD CANCELLED\n"); return; }
+            if (giriş == 1 && Giriş[0] == '.') break;
             int ön_VALUE = -1;
-            for (int Loop_INDEX = 0; Loop_INDEX < 입력; Loop_INDEX++) {
+            for (int Loop_INDEX = 0; Loop_INDEX < giriş; Loop_INDEX++) {
                 if (Giriş[Loop_INDEX] == 32 || Giriş[Loop_INDEX] == 9) continue;
                 int VALUE = onaltılıq_VALUE(Giriş[Loop_INDEX]);
                 if (VALUE < 0 || Böyüklük >= 편집내용.length) { 단말.Yazma("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.Yazma("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.Yazma("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.Yazma("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.Yazma("모서리 + 왼쪽 버튼 sürükləmək_VALUE: Terminal Böyüklük dəyişdirmək_VALUE; terminal size: sütun_VALUE/ROW_VALUE\n");
+        단말.Yazma("모서리 + sol 버튼 sürükləmək_VALUE: Terminal Böyüklük dəyişdirmək_VALUE; terminal size: sütun_VALUE/ROW_VALUE\n");
         단말.Yazma("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.Yazma("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.Yazma("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -252,10 +252,10 @@ public final class 명령해석기 {
         if (nişan_COUNT == 0) return;
         if (sistem_alət.icra_etmək_əmr()) return;
         if (같음(0,"sshd") || 같음(0,"təhlükəsiz_örtük") || 같음(0,"vncd") || 같음(0,"uzaq_displey")) {
-            int 종류=같음(0,"vncd")||같음(0,"uzaq_displey")?1:0;
+            int tip=같음(0,"vncd")||같음(0,"uzaq_displey")?1:0;
             int Gedişat=같음(1,"start")||같음(1,"İcra_Et")?1:같음(1,"stop")||같음(1,"Dayan")?0:2;
-            int vəziyyət_VALUE=lövhə.kölgələmə(종류,Gedişat);
-            if(vəziyyət_VALUE<0)XƏTA(vəziyyət_VALUE);else 단말.Yazma(lövhə.kölgələmə(종류,2)>0?"RUNNING\n":"STOPPED\n");return;
+            int vəziyyət_VALUE=lövhə.kölgələmə(tip,Gedişat);
+            if(vəziyyət_VALUE<0)XƏTA(vəziyyət_VALUE);else 단말.Yazma(lövhə.kölgələmə(tip,2)>0?"RUNNING\n":"STOPPED\n");return;
         }
         if (같음(0, "help") || 같음(0, "h")) { if (같음(1, "ko") || 같음(1, "input")) 한글도움말(); else göstərmək_kömək(); }
         else if (같음(0, "info") || 같음(0, "i")) nüvə.msinfo32_exe();
@@ -280,7 +280,7 @@ public final class 명령해석기 {
         else if (같음(0, "env")) örtük_sintaksis.환경보기();
         else if (같음(0, "export") || 같음(0, "unset")) {
             if (nişan_COUNT == 1) örtük_sintaksis.환경보기();
-            for (int Loop_INDEX = 1; Loop_INDEX < nişan_COUNT; Loop_INDEX++) { int 처리값 = örtük_sintaksis.환경설정(Loop_INDEX, 같음(0, "unset")); if (처리값 != 0) { ölçü = 처리값; 단말.Yazma("Əmr parselləmək_VALUE: 변수 이름이 잘못되었거나 예약된 이름이거나 환경 공간이 가득 찼습니다\n"); } }
+            for (int Loop_INDEX = 1; Loop_INDEX < nişan_COUNT; Loop_INDEX++) { int 처리값 = örtük_sintaksis.환경설정(Loop_INDEX, 같음(0, "unset")); if (처리값 != 0) { ölçü = 처리값; 단말.Yazma("Əmr parselləmək_VALUE: 변수 이름이 잘못되었거나 예약된 이름이거나 mühit 공간이 가득 찼습니다\n"); } }
         }
         else if (같음(0, "sh") || 같음(0, "source")) örtük_sintaksis.icra_etmək_fayl();
         else if (같음(0, "true")) ölçü = 0;
@@ -317,7 +317,7 @@ public final class 명령해석기 {
         else if (같음(0, "gui") || 같음(0, "v")) { lövhə.Terminal(9); iş_masası.icra_etmək_əmr(); }
         else if (같음(0, "c")) nüvə.씨시험();
         else if (같음(0, "tasks") || 같음(0, "t")) nüvə.작업시험();
-        else if (같음(0, "g")) nüvə.화면();
+        else if (같음(0, "g")) nüvə.ekran();
         else if (같음(0, "selftest") || 같음(0, "u")) nüvə.사용자시험();
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = lövhə.icra_istifadəçi_proqram(0); if (처리값 == 0) 단말.Yazma("ELF DEMO PASS\n"); else XƏTA(처리값);
@@ -332,7 +332,7 @@ public final class 명령해석기 {
         else if (같음(0, "samples")) { paket.Hazırla(); 단말.Yazma("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
             int Dil = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (nişan_COUNT != 2 || Dil < 0) 단말.Yazma("example java|c|python: 출력, FAYL, 네트워크, 그래픽, Java Swing pəncərə 예제\n");
+            if (nişan_COUNT != 2 || Dil < 0) 단말.Yazma("example java|c|python: çıxış, FAYL, 네트워크, 그래픽, Java Swing pəncərə illüstrasiya\n");
             else { int 처리값 = 예제꾸러미.quraşdır_VALUE(Dil); if (처리값 < 0) { XƏTA(처리값); if (처리값 == -28) 단말.Yazma("RAM full: remove unused files, then retry example\n"); } else 단말.Yazma("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {

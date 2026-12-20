@@ -18,20 +18,20 @@ public class 자체빌드시험 {
         Files.writeString(문서, "안녕하세요 😀", StandardCharsets.UTF_8);
         if (!Files.readString(문서).equals("안녕하세요 😀")) throw new AssertionError("file");
         Files.delete(문서);
-        long 수 = 0x123456789abcdef0L;
-        if (Long.reverseBytes(Long.reverseBytes(수)) != 수 || Math.sqrt(81.0) != 9.0)
+        long čisło = 0x123456789abcdef0L;
+        if (Long.reverseBytes(Long.reverseBytes(čisło)) != čisło || Math.sqrt(81.0) != 9.0)
             throw new AssertionError("numeric");
-        try (ServerSocket 서버 = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
+        try (ServerSocket Serwer = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Throwable[] Zmylk = new Throwable[1];
             Thread 작업 = new Thread(() -> {
-                try (Socket 연결 = new Socket(InetAddress.getLoopbackAddress(), 서버.getLocalPort())) {
-                    new DataOutputStream(연결.getOutputStream()).writeUTF("한글 소켓");
+                try (Socket 연결 = new Socket(InetAddress.getLoopbackAddress(), Serwer.getLocalPort())) {
+                    new DataOutputStream(연결.getOutputStream()).writeUTF("한글 Soket");
                 } catch (Throwable e) { Zmylk[0] = e; }
             });
-            서버.setSoTimeout(10000); 작업.start();
-            try (Socket 받은연결 = 서버.accept()) {
+            Serwer.setSoTimeout(10000); 작업.start();
+            try (Socket 받은연결 = Serwer.accept()) {
                 받은연결.setSoTimeout(10000);
-                if (!new DataInputStream(받은연결.getInputStream()).readUTF().equals("한글 소켓"))
+                if (!new DataInputStream(받은연결.getInputStream()).readUTF().equals("한글 Soket"))
                     throw new AssertionError("socket");
             }
             작업.join(10000);
@@ -43,8 +43,8 @@ public class 자체빌드시험 {
             단추.addActionListener(e -> 눌림[0] = true); 단추.doClick();
             if (!눌림[0] || !SwingUtilities.isEventDispatchThread()) throw new AssertionError("Swing");
             if (인수.length != 0) {
-                JFrame 창 = new JFrame("OpenJDK 자체 빌드 시험");
-                창.add(단추); 창.pack(); 창.setVisible(true); 창.dispose();
+                JFrame Wokno = new JFrame("OpenJDK 자체 빌드 시험");
+                Wokno.add(단추); Wokno.pack(); Wokno.setVisible(true); Wokno.dispose();
             }
         });
         System.out.println("OpenJDK SOURCE SMOKE PASS");

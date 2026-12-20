@@ -38,5 +38,194 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "تتڤن",
+      "오류": "رالت",
+      "이름": "نام",
+      "창": "تتيڠکڤ",
+      "크기": "ساءيز",
+      "파일": "فاءيل",
+      "도구": "ڤرالتن",
+      "취소": "بطل",
+      "값": "نيلاي",
+      "글쇠판": "ڤاڤن_ککونچي",
+      "길이": "ڤنجڠ",
+      "높이": "تيڠݢي",
+      "둘": "دوا",
+      "바이트": "باءيت",
+      "색": "ورنا",
+      "설명": "کترڠن",
+      "암호": "کات_لالوان",
+      "언어": "بهاس",
+      "정수": "اينتيݢر",
+      "초": "ساعت",
+      "하나": "ساتو",
+      "test_언어": "test_بهاس",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "نيلاي",
+      "mw/redirect-value"
+    ],
+    "글쇠판": [
+      "ڤاڤن ککونچي",
+      "wd/Q250"
+    ],
+    "길이": [
+      "ڤنجڠ",
+      "wd/P2043"
+    ],
+    "높이": [
+      "تيڠݢي",
+      "wd/P2048"
+    ],
+    "도구": [
+      "ڤرالتن",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "دوا",
+      "wikt/two"
+    ],
+    "바이트": [
+      "باءيت",
+      "wd/Q8799"
+    ],
+    "색": [
+      "ورنا",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "کترڠن",
+      "mw/listfiles_description"
+    ],
+    "암호": [
+      "کات لالوان",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "بهاس",
+      "wd/Q34770"
+    ],
+    "이름": [
+      "نام",
+      "wd/Q82799"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정수": [
+      "اينتيݢر",
+      "wd/Q12503"
+    ],
+    "초": [
+      "ساعت",
+      "wd/Q11574"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ساتو",
+      "wikt/one"
+    ]
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_بهاس",
+      "subject_role": "언어",
+      "attestation": [
+        "بهاس",
+        "wd/Q34770"
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        }
+      }
+    }
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "wd/P2043": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2043.json",
+      "revision": 2581058780
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wd/Q8799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q8799.json",
+      "revision": 2578747101
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
   }
 }

@@ -32,7 +32,7 @@ def çalıştır():
     def Okuma(İsim):
         yol=araçlar/(ad_tablo.get(İsim,İsim)+'.py');sözleşme_değeri=importlib.util.spec_from_file_location('test_'+İsim,str(yol));modül_değer=importlib.util.module_from_spec(sözleşme_değeri);sözleşme_değeri.loader.exec_module(modül_değer);return modül_değer
     yürütme_modül=Okuma('yürütmek_komut');ağ_modül=Okuma('köprü_3de4fe3a');komut=getattr(yürütme_modül,ad_tablo.get('komut','komut'));köprü_TÜR=getattr(ağ_modül,ad_tablo.get('köprü_3de4fe3a','köprü_3de4fe3a'))
-    kısayol_değer_0a38607b=Ayarlar.get('commands',{}).get('aliases',{'ipconfig':'아이피설정','ip':'IP_adresi','ping':'test_cevap','route':'경로표','netstat':'통신현황','ps':'작업목록','top':'작업현황','free':'기억현황','df':'저장현황','uptime':'가동시간','poweroff':'전원끄기','help':'yardım_göster'})
+    kısayol_değer_0a38607b=Ayarlar.get('commands',{}).get('aliases',{'ipconfig':'아이피설정','ip':'IP_adresi','ping':'test_cevap','route':'경로표','netstat':'통신현황','ps':'작업목록','top':'작업현황','free':'기억현황','df':'저장현황','uptime':'가동시간','poweroff':'gücüKapat','help':'yardım_göster'})
     sys.path.insert(0,str(işlem_kök/'tools'))
     from ip_config import read_config
     import ipaddress
@@ -46,18 +46,18 @@ def çalıştır():
     metinÇıktısı=bağımsız_değişkenler.output or işlem_kök/'build/verification/system-tools';metinÇıktısı.mkdir(parents=True,exist_ok=True)
     Rapor_değer={'passed':False,'country':Ayarlar.get('country','jkoros'),'linux_loaded':False,'kernel_sha256':hashlib.sha256((işlem_kök/'build/kernel8.img').read_bytes()).hexdigest(),'checks':[]}
     LOG_KAYIT=bytearray();dizi_değer=[0]
-    with tempfile.TemporaryDirectory(prefix='native-system-') as 임시:
-        denetim_yol=Path(임시)/'qmp.sock'
+    with tempfile.TemporaryDirectory(prefix='native-system-') as geçiciDeğer:
+        denetim_yol=Path(geçiciDeğer)/'qmp.sock'
         while True:
             with socket.socket() as Ara_değer:Ara_değer.bind(('127.0.0.1',0));bağlantı_noktası_numarası=Ara_değer.getsockname()[1]
             if not 50000<=bağlantı_noktası_numarası<=50007:break
         with köprü_TÜR(bağlantı_noktası_numarası,çekmek=True,konuk_ADRES=ipTestText('10.0.2.20'),konak_ADRES='127.0.0.2') as köprü_değer_982037b1:
-            işlem_değer=subprocess.Popen(komut()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(denetim_yol)]+köprü_değer_982037b1.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
+            işlem_değer=subprocess.Popen(komut()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(denetim_yol)]+köprü_değer_982037b1.iletilenArgüman(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             ELEMAN_öğe=selectors.DefaultSelector();ELEMAN_öğe.register(işlem_değer.stdout,selectors.EVENT_READ)
-            def almak(şov_değer,çalıştır=0,제한=45):
-                끝=time.monotonic()+제한
+            def almak(şov_değer,çalıştır=0,sınırDeğeri=45):
+                sonlanış=time.monotonic()+sınırDeğeri
                 while şov_değer not in LOG_KAYIT[çalıştır:]:
-                    if time.monotonic()>끝 or işlem_değer.poll() is not None:raise AssertionError('Missing '+repr(şov_değer)+'\n'+LOG_KAYIT[çalıştır:].decode('utf-8','replace'))
+                    if time.monotonic()>sonlanış or işlem_değer.poll() is not None:raise AssertionError('Missing '+repr(şov_değer)+'\n'+LOG_KAYIT[çalıştır:].decode('utf-8','replace'))
                     for tuş_değer,_ in ELEMAN_öğe.select(.1):
                         veri=tuş_değer.fileobj.read(65536)
                         if veri:LOG_KAYIT.extend(veri)
@@ -71,15 +71,15 @@ def çalıştır():
                 Bitiş_konum=LOG_KAYIT.index(Bitiş_işaret,çalıştır)+len(Bitiş_işaret)
                 almak(b'jkoros-native> ',Bitiş_konum)
                 return LOG_KAYIT[çalıştır:].decode('utf-8','replace').replace('\r\n','\n')
-            def doğrulamak(metin,*값들):
+            def doğrulamak(metin,*değerDizisi):
                 yanıt=kabuk(metin)
-                for değer in 값들:assert ipTestText(değer) in yanıt,(metin,değer,yanıt)
+                for değer in değerDizisi:assert ipTestText(değer) in yanıt,(metin,değer,yanıt)
                 return yanıt
             try:
                 almak(b'jkoros-native> ')
                 if not bağımsız_değişkenler.poweroff_only:
                     yardım_değer=doğrulamak('help system','ipconfig','ping','ps','top','df','poweroff')
-                    for 별칭 in kısayol_değer_0a38607b.values():assert 별칭 in yardım_değer,(별칭,yardım_değer)
+                    for alternatifAd in kısayol_değer_0a38607b.values():assert alternatifAd in yardım_değer,(alternatifAd,yardım_değer)
                     doğrulamak(kısayol_değer_0a38607b['help']+' system','Network / system')
                     doğrulamak('ipconfig','inet 10.0.2.15','netmask 255.255.255.0','gateway 10.0.2.2')
                     doğrulamak(kısayol_değer_0a38607b['ipconfig'],'inet 10.0.2.15');doğrulamak('ip addr show','sl0: UP');doğrulamak('ifconfig','sl0: UP')
@@ -102,19 +102,19 @@ def çalıştır():
                         istemci_değer.storbinary('STOR net-state.txt',io.BytesIO(veri));GETİRİ_veri=bytearray();istemci_değer.retrbinary('RETR net-state.txt',GETİRİ_veri.extend);assert GETİRİ_veri==veri;istemci_değer.delete('net-state.txt')
                     doğrulamak('ftpd stop','FTP stopped');doğrulamak('ipconfig set 10.0.2.15 255.255.255.0 10.0.2.2','inet 10.0.2.15')
                     Rapor_değer['checks'].append('IPv4 validation, real address/link/route changes, ICMP success/timeout, FTP after IP change, socket table')
-                    def 저장값(metin):
-                        찾음=re.search(r'\nramfs (\d+) (\d+) (\d+) (\d+) (\d+)/64 /',metin);assert 찾음,metin;return tuple(map(int,찾음.groups()))
-                    전=저장값(doğrulamak('df','RAM only'));doğrulamak('echo disk-proof > sys-state.txt');후=저장값(doğrulamak(kısayol_değer_0a38607b['df'],'RAM only'))
-                    assert 후[1]-전[1]==16384 and 후[4]-전[4]==1 and 후[3]-전[3]==11,(전,후)
-                    doğrulamak('rm sys-state.txt');assert 저장값(kabuk('df'))==전
-                    Bellek_değer=doğrulamak(kısayol_değer_0a38607b['free'],'AOT heap KiB total/used/free:','EL0 mapped KiB: 0');량=list(map(int,re.search(r'total/used/free: (\d+)/(\d+)/(\d+)',Bellek_değer).groups()));assert 0<량[1]<=량[0] and 량[1]+량[2]==량[0]
+                    def kaydedildi(metin):
+                        aramadaBulunanDeğer=re.search(r'\nramfs (\d+) (\d+) (\d+) (\d+) (\d+)/64 /',metin);assert aramadaBulunanDeğer,metin;return tuple(map(int,aramadaBulunanDeğer.groups()))
+                    öncekiDeğer=kaydedildi(doğrulamak('df','RAM only'));doğrulamak('echo disk-proof > sys-state.txt');sonrakiDurum=kaydedildi(doğrulamak(kısayol_değer_0a38607b['df'],'RAM only'))
+                    assert sonrakiDurum[1]-öncekiDeğer[1]==16384 and sonrakiDurum[4]-öncekiDeğer[4]==1 and sonrakiDurum[3]-öncekiDeğer[3]==11,(öncekiDeğer,sonrakiDurum)
+                    doğrulamak('rm sys-state.txt');assert kaydedildi(kabuk('df'))==öncekiDeğer
+                    Bellek_değer=doğrulamak(kısayol_değer_0a38607b['free'],'AOT heap KiB total/used/free:','EL0 mapped KiB: 0');miktarDeğeri=list(map(int,re.search(r'total/used/free: (\d+)/(\d+)/(\d+)',Bellek_değer).groups()));assert 0<miktarDeğeri[1]<=miktarDeğeri[0] and miktarDeğeri[1]+miktarDeğeri[2]==miktarDeğeri[0]
                     doğrulamak(kısayol_değer_0a38607b['ps'],'kernel/shell');doğrulamak(kısayol_değer_0a38607b['uptime'],'seconds')
                     Durum_bilgi=doğrulamak(kısayol_değer_0a38607b['top']+' -n 2','kernel/shell');assert Durum_bilgi.count('PID SLOT STATE')==2,Durum_bilgi
                     # Park a real EL0 editor in terminal 0, inspect it from terminal 1.
                     doğrulamak('terminal','TERMINAL READY');çalıştır=len(LOG_KAYIT);göndermek(b'vi process.txt\n');almak(b'NORMAL',çalıştır)
                     çalıştır=len(LOG_KAYIT);göndermek(bytes([30,2,1,0,0,0,0]));almak(b'jkoros-native> ',çalıştır)
-                    girdi_Liste=doğrulamak('ps','SUSPENDED','vi process.txt');찾음=re.search(r'\n(\d+) 0 SUSPENDED (\d+) (\d+) (\d+) vi process.txt',girdi_Liste);assert 찾음 and int(찾음.group(2))>0,girdi_Liste
-                    doğrulamak('free','EL0 mapped KiB: '+찾음.group(2))
+                    girdi_Liste=doğrulamak('ps','SUSPENDED','vi process.txt');aramadaBulunanDeğer=re.search(r'\n(\d+) 0 SUSPENDED (\d+) (\d+) (\d+) vi process.txt',girdi_Liste);assert aramadaBulunanDeğer and int(aramadaBulunanDeğer.group(2))>0,girdi_Liste
+                    doğrulamak('free','EL0 mapped KiB: '+aramadaBulunanDeğer.group(2))
                     çalıştır=len(LOG_KAYIT);göndermek(b'top\n');almak(b'PID SLOT STATE',çalıştır);göndermek(b'q');almak(b'jkoros-native> ',çalıştır)
                     # Test a multibyte prefix through the real shell completion path.
                     if kısayol_değer_0a38607b['df']!='df':

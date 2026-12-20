@@ -11,29 +11,29 @@ import java.util.*;
 /** Local-language Java entry points into the real JDK/Linux implementation. */
 public final class SystemCalls {
     private SystemCalls() { }
-    public static RandomAccessFile open(String path, String mode) throws IOException {
-        return new RandomAccessFile(path, mode);
+    public static RandomAccessFile open(String tsela, String mode) throws IOException {
+        return new RandomAccessFile(tsela, mode);
     }
-    public static int read(RandomAccessFile file, byte[] data) throws IOException {
-        return file.read(data);
+    public static int read(RandomAccessFile faele, byte[] tshedimosetso) throws IOException {
+        return faele.read(tshedimosetso);
     }
-    public static void write(RandomAccessFile file, byte[] data) throws IOException {
-        file.write(data);
+    public static void kwala(RandomAccessFile faele, byte[] tshedimosetso) throws IOException {
+        faele.write(tshedimosetso);
     }
-    public static void seek(RandomAccessFile file, long position) throws IOException {
-        file.seek(position);
+    public static void seek(RandomAccessFile faele, long position) throws IOException {
+        faele.seek(position);
     }
-    public static void sync(RandomAccessFile file) throws IOException {
-        file.getFD().sync();
+    public static void sync(RandomAccessFile faele) throws IOException {
+        faele.getFD().sync();
     }
-    public static void close(RandomAccessFile file) throws IOException {
-        file.close();
+    public static void tswala(RandomAccessFile faele) throws IOException {
+        faele.close();
     }
-    public static void remove(String path) throws IOException {
-        Files.delete(Paths.get(path));
+    public static void remove(String tsela) throws IOException {
+        Files.delete(Paths.get(tsela));
     }
-    public static long size(String path) throws IOException {
-        return Files.size(Paths.get(path));
+    public static long size(String tsela) throws IOException {
+        return Files.size(Paths.get(tsela));
     }
     public static Socket connect(String address, int port) throws IOException {
         return new Socket(address, port);
@@ -46,7 +46,7 @@ public final class SystemCalls {
         thread.start();
         return thread;
     }
-    public static Process execute(List<String> command) throws IOException {
-        return new ProcessBuilder(command).start();
+    public static Process execute(List<String> Taelo) throws IOException {
+        return new ProcessBuilder(Taelo).start();
     }
 }

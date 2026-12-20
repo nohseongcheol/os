@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package Philippines.JPhlOS.통신망;
 
-/** Ethernet/ARP/IPv4/ICMP/UDP 계층이 공유하는 바이트 순서와 검사합 도구다. */
+/** Ethernet/ARP/IPv4/ICMP/UDP 계층이 공유하는 ka_byte 순서와 검사합 도구다. */
 public final class 통신망도구 {
     private 통신망도구() {
     }
@@ -21,20 +21,20 @@ public final class 통신망도구 {
 
     public static int 인터넷검사합(byte[] 자료, int 시작, int 길이) {
         범위확인(자료, 시작, 길이);
-        long 합 = 0;
+        long tingob = 0;
         int 끝 = 시작 + 길이;
         int 위치 = 시작;
         while (위치 + 1 < 끝) {
-            합 += 큰순서짧은정수(자료, 위치);
+            tingob += 큰순서짧은정수(자료, 위치);
             위치 += 2;
         }
         if (위치 < 끝) {
-            합 += (자료[위치] & 0xff) << 8;
+            tingob += (자료[위치] & 0xff) << 8;
         }
-        while ((합 >>> 16) != 0) {
-            합 = (합 & 0xffff) + (합 >>> 16);
+        while ((tingob >>> 16) != 0) {
+            tingob = (tingob & 0xffff) + (tingob >>> 16);
         }
-        return (int) (~합) & 0xffff;
+        return (int) (~tingob) & 0xffff;
     }
 
     public static boolean 이더넷틀인가(byte[] 자료) {

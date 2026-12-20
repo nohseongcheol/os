@@ -110,8 +110,8 @@ public final class linja_Editur {
         kerser_VALUE = daqqas; 다시();
     }
     static int 탈출읽기() {
-        int 시작점 = bord.밀리초();
-        while (bord.밀리초() - 시작점 < 80) { int byte_data = bord.직렬읽기(); if (byte_data >= 0) return byte_data; bord.YIELD_CPU(); }
+        int 시작점 = bord.millisekonda();
+        while (bord.millisekonda() - 시작점 < 80) { int byte_data = bord.직렬읽기(); if (byte_data >= 0) return byte_data; bord.YIELD_CPU(); }
         return -1;
     }
     static void 탈출() {

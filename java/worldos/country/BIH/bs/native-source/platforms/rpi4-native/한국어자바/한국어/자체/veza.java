@@ -11,7 +11,7 @@ public final class veza {
         } catch (java.io.IOException GRESKA) { throw CONVERT_izuzetak.U_I(GRESKA); }
         catch (RuntimeException GRESKA) { throw CONVERT_izuzetak.Izvrši_komanda(GRESKA); }
     }
-    public 입력흐름 입력() throws U_I_izuzetak {
+    public 입력흐름 Ulaz() throws U_I_izuzetak {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException GRESKA) { throw CONVERT_izuzetak.U_I(GRESKA); }
         catch (RuntimeException GRESKA) { throw CONVERT_izuzetak.Izvrši_komanda(GRESKA); }
@@ -21,8 +21,8 @@ public final class veza {
         } catch (java.io.IOException GRESKA) { throw CONVERT_izuzetak.U_I(GRESKA); }
         catch (RuntimeException GRESKA) { throw CONVERT_izuzetak.Izvrši_komanda(GRESKA); }
     }
-    public void TIMEOUT(int 밀리초) throws U_I_izuzetak {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void TIMEOUT(int milisekunda) throws U_I_izuzetak {
+        try { 표준연결.setSoTimeout(milisekunda);
         } catch (java.io.IOException GRESKA) { throw CONVERT_izuzetak.U_I(GRESKA); }
         catch (RuntimeException GRESKA) { throw CONVERT_izuzetak.Izvrši_komanda(GRESKA); }
     }

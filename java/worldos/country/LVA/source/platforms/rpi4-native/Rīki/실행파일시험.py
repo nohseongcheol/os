@@ -13,7 +13,7 @@ def 리눅스예제(mērs_dati):
         subprocess.check_call(['clang', '--target=aarch64-linux-gnu', '-mcpu=cortex-a72',
             '-ffreestanding', '-fno-builtin', '-fno-stack-protector', '-fno-pic',
             '-fno-unwind-tables', '-fno-asynchronous-unwind-tables', '-O2',
-            '-c', str(Project_sakne/'예제/리눅스ABI'/원본자료), '-o', str(mērs_dati/Nosaukums)])
+            '-c', str(Project_sakne/'piemērs/리눅스ABI'/원본자료), '-o', str(mērs_dati/Nosaukums)])
     izpildāms_fails_IMAGE = mērs_dati/'리눅스인사'
     subprocess.check_call(['aarch64-linux-gnu-ld', '-static', '-z', 'max-page-size=4096',
         '-Ttext-segment=0x02000000', '-s', '-o', str(izpildāms_fails_IMAGE), str(mērs_dati/'start.o'), str(mērs_dati/'hello.o')])

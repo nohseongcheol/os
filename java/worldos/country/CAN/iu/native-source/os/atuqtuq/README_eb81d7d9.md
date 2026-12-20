@@ -33,7 +33,7 @@ run stress 9000
 
 - `hello`: 독립 Java ELF 실행과 taannallarik_titiqqat CPU pijunnaqtittijjut_atuutilik `ring 3`, 인수 출력.
 - `netcheck`: kapputigaq_atuutilik 중복, 잘못된 nuuttarut_atuutilik/포인터/takininga_atuutilik, 비차단 받기와 시간 초과 nalunairli_1aacb54c.
-- `udp`: IPv4 turaarut·namunngarvik_atuutilik kapputigaq_atuutilik·한 단어 메시지를 받아 UDP로 보내고 같은 응답을 nalunairli_1aacb54c. `UDP ECHO PASS`, `Exit: 0`이면 성공.
+- `udp`: IPv4 turaarut·namunngarvik_atuutilik kapputigaq_atuutilik·한 ᐅᖃᐅᓯᖅ 메시지를 받아 UDP로 보내고 같은 응답을 nalunairli_1aacb54c. `UDP ECHO PASS`, `Exit: 0`이면 성공.
 - `stress`: tuttarvik `10.0.2.2`의 지정 창구와 1,023/1,024바이트 데이터그램을 24회 왕복. 수신 piliqqittaajuq_atuutilik 경계를 여러 번 지난다.
 
 `make run`/`run-gui`는 `-netdev user,id=net0 -device rtl8139,netdev=net0`을 사용한다. 현재 주소는 게스트 `10.0.2.15/24`, aqqusiurut_atuutilik `10.0.2.2`로 고정돼 있다. QEMU atuqtuq 네트워크의 tuttarvik pili_Iliniku 주소를 사용한 예제다. 다른 네트워크 설정에는 맞춰 수정해야 하며 자동 DHCP는 없다. NIC 없이 실행하려면 `make -C os run NET_ARGS='-net none'`을 사용한다. 이때 pilirijjut_f5044b9b 실행은 되지만 UDP 열기는 `-19`로 실패한다.
@@ -81,7 +81,7 @@ python3 compiler/컴파일러.py --target user --entry 인사.시작 \
 
 ## atuqtuq 네트워크 API
 
-선언은 `선언/atuqtuq.java`에 있다. `nassiutili_titiqqat`/`자료받기`의 `int[]` kisu_ilanga 한 개는 byte_atuutilik 하나(0~255)를 나타낸다. 한 데이터그램의 최대 titiqqat 길이는 1,024바이트다.
+선언은 `선언/atuqtuq.java`에 있다. `nassiutili_titiqqat`/`자료받기`의 `int[]` kisu_ilanga 한 개는 byte_atuutilik ᐊᑕᐅᓯᖅ(0~255)를 나타낸다. 한 데이터그램의 최대 titiqqat 길이는 1,024바이트다.
 
 ```java
 int nuuttarut_atuutilik = atuqtuq.matuirli_Kasuqatigiitsimajut(0); // 0: 임시 tamaani_qinirvik UDP kapputigaq_atuutilik 자동 nirulussimaniq_atuutilik
@@ -104,13 +104,13 @@ taannallarik_titiqqat 프로그램에서는 matuirli·nassiutili·받기의 음�
 | -19 | ikajuqsuiniq_atuutilik NIC 없음 |
 | -22 | kapputigaq_atuutilik/대기 시간/인수 atuutilik tammarniq |
 | -24 | 열린 Kasuqatigiitsimajut_kapputigaq 4개 한도 |
-| -38 | 알 수 없는 시스템 호출 |
+| -38 | 알 ᓈᓴᐅᑦ 없는 시스템 호출 |
 | -90 | titiqqat 또는 수신 array_atuutilik anininga 문제 |
 | -98 | tamaani_qinirvik kapputigaq_atuutilik nalunaiqsimavik 중복 |
 | -101 | 지원하지 않는 namunngarvik_atuutilik turaarut |
 | -110 | ARP·sunakkutaaq_atuutilik·수신 시간 초과 |
 
-IP 주소는 상위 바이트부터 표기한 32비트 값이다. `10.0.2.2`는 `0x0a000202`이다. 주소를 반환하는 함수는 tukiniktiri_atuutilik 있는 Java `int`의 bit_atuutilik 패턴을 사용하므로 상위 비트가 1인 정상 IP 주소가 음수로 보일 수 있다. 단순히 모든 API 반환값의 부호를 오류로 판단하면 안 된다.
+IP 주소는 상위 바이트부터 표기한 32비트 값이다. `10.0.2.2`는 `0x0a000202`이다. 주소를 반환하는 함수는 tukiniktiri_atuutilik 있는 Java `int`의 bit_atuutilik 패턴을 사용하므로 상위 비트가 1인 정상 IP 주소가 음수로 보일 ᓈᓴᐅᑦ 있다. 단순히 모든 API 반환값의 부호를 오류로 판단하면 안 된다.
 
 ## 실행 경계와 시스템 호출
 

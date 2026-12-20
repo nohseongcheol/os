@@ -35,7 +35,7 @@ def ማስኬጃ():
     ቅርጸ_ቁምፊ_ውሂብ = (አሳይ_ስር / 'vendor/terminal-font.bin').read_bytes()
     if len(ቅርጸ_ቁምፊ_ውሂብ) != 65616 * 32 or hashlib.sha256(ቅርጸ_ቁምፊ_ውሂብ).hexdigest() != ቅርጸ_ቁምፊ_መረጃ['sha256']:
         raise SystemExit('ተርሚናል ቅርጸ_ቁምፊ_እሴት መጠን/SHA256 불일치')
-    አስወጣ_ሰንጠረዥ = {'jshell_interactive': '셸입출력.የመረጃ_ቴክኖሎጂ_በይነተገናኝ', 'jshell_output': '셸입출력.ውጤት', 'jshell_input': '셸입출력.입력', 'java_task': 'ዓንኳር.작업', 'jfs_path_start': 'ማስቀመጫ_ፋይሎች.ዱካ_ጀምር',
+    አስወጣ_ሰንጠረዥ = {'jshell_interactive': '셸입출력.የመረጃ_ቴክኖሎጂ_በይነተገናኝ', 'jshell_output': '셸입출력.ውጤት', 'jshell_input': '셸입출력.ማስገቢያ', 'java_task': 'ዓንኳር.작업', 'jfs_path_start': 'ማስቀመጫ_ፋይሎች.ዱካ_ጀምር',
                'jfs_path_byte': 'ማስቀመጫ_ፋይሎች.ዱካ_ባይት', 'jfs_open': 'ማስቀመጫ_ፋይሎች.መክፈቻ',
                'jfs_read': 'ማስቀመጫ_ፋይሎች.ማንበቢያ', 'jfs_write': 'ማስቀመጫ_ፋይሎች.መጻፊያ',
                'jfs_seek': 'ማስቀመጫ_ፋይሎች.ፈልግ_በቦታ_አስቀመጠ', 'jfs_close': 'ማስቀመጫ_ፋይሎች.መዝጊያ',
@@ -58,7 +58,7 @@ def ማስኬጃ():
         if ምልክት_እሴት.startswith('jstream_') or ምልክት_እሴት.startswith('jnet_') and ምልክት_እሴት not in ('jnet_put', 'jnet_get'):
             አስወጣ_ሰንጠረዥ[ምልክት_እሴት.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = አስወጣ_ሰንጠረዥ.pop(ምልክት_እሴት)
     예제들 = ['public final class ቀርቅብ { public static void አዘጋጅ_9ce364fc() {']
-    for መተላለፊያ in sorted((አሳይ_ስር / '예제').iterdir()):
+    for መተላለፊያ in sorted((አሳይ_ስር / 'ፈለግ').iterdir()):
         if መተላለፊያ.is_file():
             예제들.append('명령해석기.አይንቀሳቀሴ_ፋይል(%s, %s);' %
                 (json.dumps(መተላለፊያ.name), json.dumps(መተላለፊያ.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def ማስኬጃ():
         መደብ_ዱካ = Path(작업경로)
         ፈጽም_ትእዛዝ(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', መደብ_ዱካ, '-sourcepath', መደብ_ዱካ, '-d', መደብ_ዱካ] + sorted((አሳይ_ስር / 'ምንጭ').glob('*.java')) + [ግንብ_ዱካ / 'ቀርቅብ.java', ግንብ_ዱካ / '예제꾸러미.java'])
-        # ፋይል·ሼል·መስኮት 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # ፋይል·ሼል·መስኮት 세션·통신과 Java እስክሪን 합성 배열을 모두 수용한다.
         ነጋሪ_እሴት_ድርድር = ['sh', ማከማቻ_ስር / 'compiler/미리번역.sh', '--entry', 'ዓንኳር.ማስኬጃ', '--heap-words', '1048576', '-o', ግንብ_ዱካ / 'kernel-java.c']
         for ምልክት_እሴት, ስልት_ምዝግብ in sorted(አስወጣ_ሰንጠረዥ.items()):
             ነጋሪ_እሴት_ድርድር += ['--export', ምልክት_እሴት + '=' + ስልት_ምዝግብ]

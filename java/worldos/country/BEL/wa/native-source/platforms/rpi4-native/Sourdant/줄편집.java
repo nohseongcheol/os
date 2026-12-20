@@ -1,20 +1,20 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** UTF-8 바이트 경계를 지키는 삽입/삭제, 방향키, Comande 기록, Tab 완성. */
 public final class 줄편집 {
-    static boolean 명령줄;
+    static boolean Roye_di_comande;
     static int[] 기록 = new int[16 * 1024], 기록길이 = new int[16], 저장 = new int[4096], 후보 = new int[64];
     static int 기록수, 기록끝, 탐색, 저장길이, Grandeu, 커서, 후보수, 후보길이, 창시작;
     static boolean 가로보기;
     static String 명령들 = "help info pwd cd ls mkdir rmdir touch cp mv rm cat edit load hex echo clear wc grep head tail tee env export unset history sh source true false exit terminal gui vi javac java python pip jaot cc tcc ftpd sshd vncd 보안셸 원격화면 run samples example tasks selftest ipconfig ip ifconfig ping route netstat ss ps top free df uptime poweroff";
     static int[] 명령후보 = new int[128];
-    static void 명령후보넣기(String 목록, int 시작자리, int 끝자리, int 입력길이) {
+    static void 명령후보넣기(String lisse, int 시작자리, int 끝자리, int 입력길이) {
         int 바이트수=0;
         for(int 자리=시작자리;자리<끝자리;자리++) {
-            int 문자값=목록.charAt(자리);
-            if(문자값>=0xd800 && 문자값<=0xdbff && 자리+1<끝자리)문자값=0x10000+((문자값-0xd800)<<10)+목록.charAt(++자리)-0xdc00;
-            int 수=문자값<128?1:문자값<2048?2:문자값<65536?3:4;
-            if(바이트수+수>62)return;
-            for(int 차례=수-1;차례>=0;차례--)명령후보[바이트수++]=수==1?문자값:차례==수-1?(수==2?0xc0:수==3?0xe0:0xf0)|(문자값>>(6*차례)):0x80|((문자값>>(6*차례))&63);
+            int 문자값=lisse.charAt(자리);
+            if(문자값>=0xd800 && 문자값<=0xdbff && 자리+1<끝자리)문자값=0x10000+((문자값-0xd800)<<10)+lisse.charAt(++자리)-0xdc00;
+            int limero=문자값<128?1:문자값<2048?2:문자값<65536?3:4;
+            if(바이트수+limero>62)return;
+            for(int 차례=limero-1;차례>=0;차례--)명령후보[바이트수++]=limero==1?문자값:차례==limero-1?(limero==2?0xc0:limero==3?0xe0:0xf0)|(문자값>>(6*차례)):0x80|((문자값>>(6*차례))&63);
         }
         if(바이트수<입력길이)return;
         for(int 자리=0;자리<입력길이;자리++)if(명령후보[자리]!=명령해석기.줄[자리])return;
@@ -30,25 +30,25 @@ public final class 줄편집 {
     }
     static void 다시() {
         단말.Sicrire("\r\u001b[2K");
-        단말.Sicrire(명령줄 ? "jkoros-native> " : "edit> ");
+        단말.Sicrire(Roye_di_comande ? "jkoros-native> " : "edit> ");
         보이는줄();
     }
     // 한 물리 줄 안에서 좌우로 이동한다. 긴 명령의 재표시가 위쪽 출력을 지우지 않는다.
-    static int 보이는폭() { int 열수 = 보드.Terminå(13) & 65535; return 열수 - (명령줄 ? 18 : 9); }
+    static int 보이는폭() { int 열수 = 보드.Terminå(13) & 65535; return 열수 - (Roye_di_comande ? 18 : 9); }
     static void 보이는줄() {
         if (커서 < 창시작) 창시작 = 커서;
         while (폭(창시작, 커서) > 보이는폭()) 창시작 = 뒤(창시작);
         int 끝자리 = 창시작;
         while (끝자리 < Grandeu && 폭(창시작, 뒤(끝자리)) <= 보이는폭()) 끝자리 = 뒤(끝자리);
-        단말.Sicrire("\r\u001b["); 단말.수(명령줄 ? 16 : 7); 단말.Sicrire("G\u001b[K");
+        단말.Sicrire("\r\u001b["); 단말.limero(Roye_di_comande ? 16 : 7); 단말.Sicrire("G\u001b[K");
         if (창시작 > 0) 단말.문자('<');
         for (int 반복자리 = 창시작; 반복자리 < 끝자리; 반복자리++) 보드.직렬쓰기(명령해석기.줄[반복자리]);
         단말.문자(끝자리 < Grandeu ? '>' : ' ');
-        단말.Sicrire("\u001b["); 단말.수(폭(커서, 끝자리) + 1); 단말.문자('D');
+        단말.Sicrire("\u001b["); 단말.limero(폭(커서, 끝자리) + 1); 단말.문자('D');
         가로보기 = 창시작 > 0 || 끝자리 < Grandeu || 폭(0, Grandeu) > 보이는폭();
     }
     static void 기록넣기() {
-        if (!명령줄 || Grandeu == 0 || Grandeu > 1024) return;
+        if (!Roye_di_comande || Grandeu == 0 || Grandeu > 1024) return;
         if (기록수 > 0) {
             int 마지막자리 = (기록끝 + 15) % 16; boolean 같은여부 = 기록길이[마지막자리] == Grandeu;
             for (int 반복자리 = 0; 같은여부 && 반복자리 < Grandeu; 반복자리++) if (기록[마지막자리 * 1024 + 반복자리] != 명령해석기.줄[반복자리]) 같은여부 = false;
@@ -58,7 +58,7 @@ public final class 줄편집 {
         기록끝 = (기록끝 + 1) % 16; if (기록수 < 16) 기록수++;
     }
     static void 기록이동(int 변화량) {
-        if (!명령줄) return;
+        if (!Roye_di_comande) return;
         if (탐색 == 0 && 변화량 > 0) { 저장길이 = Grandeu; for (int 반복자리 = 0; 반복자리 < Grandeu; 반복자리++) 저장[반복자리] = 명령해석기.줄[반복자리]; }
         int 다음자리 = 탐색 + 변화량; if (다음자리 < 0 || 다음자리 > 기록수) return; 탐색 = 다음자리;
         if (탐색 == 0) { Grandeu = 저장길이; for (int 반복자리 = 0; 반복자리 < Grandeu; 반복자리++) 명령해석기.줄[반복자리] = 저장[반복자리]; }
@@ -67,7 +67,7 @@ public final class 줄편집 {
     }
     static void 기록보기() {
         for (int 항목수 = 0; 항목수 < 기록수; 항목수++) {
-            int 보관칸 = (기록끝 + 16 - 기록수 + 항목수) % 16; 단말.수(항목수 + 1); 단말.Sicrire("  ");
+            int 보관칸 = (기록끝 + 16 - 기록수 + 항목수) % 16; 단말.limero(항목수 + 1); 단말.Sicrire("  ");
             for (int 반복자리 = 0; 반복자리 < 기록길이[보관칸]; 반복자리++) 보드.직렬쓰기(기록[보관칸 * 1024 + 반복자리]); 단말.문자(10);
         }
     }
@@ -78,17 +78,17 @@ public final class 줄편집 {
         for (int 반복자리 = 0; 반복자리 < 항목수; 반복자리++) 후보[반복자리] = 자료배열[시작자리 + 반복자리]; 후보[항목수] = 폴더번호 ? '/' : ' ';
     }
     static void 완성() {
-        if (!명령줄 || 커서 != Grandeu) return;
+        if (!Roye_di_comande || 커서 != Grandeu) return;
         int 시작점 = Grandeu; while (시작점 > 0 && 명령해석기.줄[시작점 - 1] != ' ') 시작점--;
         for (int 반복자리 = 시작점; 반복자리 < Grandeu; 반복자리++) if (명령해석기.줄[반복자리] == '/' || 명령해석기.줄[반복자리] == '"' || 명령해석기.줄[반복자리] == 39 || 명령해석기.줄[반복자리] == '\\') return;
         후보수 = 0; int 항목수 = Grandeu - 시작점;
         if (시작점 == 0) {
             for(int 목록번호=0;목록번호<2;목록번호++) {
-                String 목록=목록번호==0?명령들:관리명령.완성어();
+                String lisse=목록번호==0?명령들:관리명령.완성어();
                 int 읽는자리=0;
-                while(읽는자리<목록.length()) {
-                    int 끝자리=읽는자리;while(끝자리<목록.length() && 목록.charAt(끝자리)!=' ')끝자리++;
-                    명령후보넣기(목록,읽는자리,끝자리,항목수);읽는자리=끝자리+1;
+                while(읽는자리<lisse.length()) {
+                    int 끝자리=읽는자리;while(끝자리<lisse.length() && lisse.charAt(끝자리)!=' ')끝자리++;
+                    명령후보넣기(lisse,읽는자리,끝자리,항목수);읽는자리=끝자리+1;
                 }
             }
         } else {
@@ -128,7 +128,7 @@ public final class 줄편집 {
             int 다음자리 = 뒤(커서); for (int 반복자리 = 다음자리; 반복자리 < Grandeu; 반복자리++) 명령해석기.줄[반복자리 - 다음자리 + 커서] = 명령해석기.줄[반복자리]; Grandeu -= 다음자리 - 커서; 다시();
         }
         else if (끝자리 == '~' && (항목수 == 5 || 항목수 == 6)) 보드.Terminå(항목수 == 5 ? 5 : 6);
-        else if (끝자리 == '~' && 항목수 == 24 && 명령줄) { 명령해석기.Terminå(true); }
+        else if (끝자리 == '~' && 항목수 == 24 && Roye_di_comande) { 명령해석기.Terminå(true); }
     }
     static int Lére() {
         if (!창세션.이어읽기) { Grandeu = 커서 = 탐색 = 창시작 = 0; 가로보기 = false; }
@@ -139,9 +139,9 @@ public final class 줄편집 {
             if (바이트값 == 10 && 명령해석기.앞줄) { 명령해석기.앞줄 = false; continue; } 명령해석기.앞줄 = 바이트값 == 13;
             if (바이트값 == 27) { 탈출(); continue; }
             if (바이트값 == 3) { 단말.Sicrire("^C\n"); return -1; }
-            if (바이트값 == 4 && Grandeu == 0 && 명령줄) { if (보드.Terminå(2) != 0) 명령해석기.Terminå(true); return -1; }
+            if (바이트값 == 4 && Grandeu == 0 && Roye_di_comande) { if (보드.Terminå(2) != 0) 명령해석기.Terminå(true); return -1; }
             if (바이트값 == 13 || 바이트값 == 10) { 단말.문자(10); if (!넘침여부) 기록넣기(); return 넘침여부 ? -2 : Grandeu; }
-            if (바이트값 == 9 && 명령줄) { 완성(); continue; }
+            if (바이트값 == 9 && Roye_di_comande) { 완성(); continue; }
             if (바이트값 == 1 || 바이트값 == 5) { 커서 = 바이트값 == 1 ? 0 : Grandeu; 다시(); continue; }
             if (바이트값 == 8 || 바이트값 == 127 || 바이트값 == 21) {
                 if (바이트값 == 21) { for (int 반복자리 = 커서; 반복자리 < Grandeu; 반복자리++) 명령해석기.줄[반복자리 - 커서] = 명령해석기.줄[반복자리]; Grandeu -= 커서; 커서 = 0; }

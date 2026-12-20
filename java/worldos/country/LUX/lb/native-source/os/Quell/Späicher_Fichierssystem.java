@@ -100,14 +100,14 @@ public final class Späicher_Fichierssystem {
         }
     }
 
-    static void 예제(String Fichier, String Inhalt_VALUE) {
+    static void Beispill(String Fichier, String Inhalt_VALUE) {
         for (int 수 = 0; 수 < 64; 수++) Numm[수] = 수 < Fichier.length() ? Fichier.charAt(수) : 0;
         for (int 수 = 0; 수 < Inhalt_VALUE.length(); 수++) Editéieren_VALUE[수] = Inhalt_VALUE.charAt(수);
         Store_VALUE(Numm, Fichier.length(), Editéieren_VALUE, Inhalt_VALUE.length());
     }
 
     static void Préparéieren() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        Beispill("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int Grupp_VALUE = Mobil_VALUE.자바파일묶음(), d_Gréisst_veränneren = Mobil_VALUE.자바파일묶음크기();
         if (d_Gréisst_veränneren < 8 || 실행관리.수(Grupp_VALUE) != 0x464a4b4a) { SMS_Terminal.schreiwen("올바르지 않은 Java Fichier Grupp_VALUE\n"); return; }
         int Element_COUNT = 실행관리.수(Grupp_VALUE + 4);

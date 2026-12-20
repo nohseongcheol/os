@@ -59,14 +59,14 @@ def چلائیں():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            ماحول = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def محفوظ_شیل(پاس_ورڈ_قدر, ہدایت_قدر, 추가=()):
-                환경['JKOROS_TEST_PASSWORD']=پاس_ورڈ_قدر
+                ماحول['JKOROS_TEST_PASSWORD']=پاس_ورڈ_قدر
                 دلائل=['ssh','-v']+list(추가)+['-p',str(شیل_پورٹ),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',ہدایت_قدر]
                 پیمائش=subprocess.run(دلائل,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                                    env=ماحول,start_new_session=True,timeout=50)
                 return پیمائش
             پیمائش=محفوظ_شیل('!' + ترتیبات['ssh_password'], 'echo SHOULD_NOT_RUN')
             (اخراج_کا_مقام/'ssh-rejected.log').write_bytes(پیمائش.stderr)
@@ -98,15 +98,15 @@ def چلائیں():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(شیل_پورٹ),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            متعامل_سیشن=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            متعامل_سیشن=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=ماحول,start_new_session=True,bufsize=0)
             대화기록=bytearray();انتخاب_قدر=selectors.DefaultSelector();انتخاب_قدر.register(متعامل_سیشن.stdout,selectors.EVENT_READ)
             def 대화읽기(دکھانا_قدر):
                 마감=time.monotonic()+30
                 while دکھانا_قدر not in 대화기록:
                     if time.monotonic()>마감 or متعامل_سیشن.poll() is not None:raise AssertionError('SSH interactive missing '+repr(دکھانا_قدر)+' '+repr(bytes(대화기록)))
                     for اندراج_قدر,_ in انتخاب_قدر.select(.1):
-                        조각=اندراج_قدر.fileobj.read(4096)
-                        if 조각:대화기록.extend(조각)
+                        پارچہ=اندراج_قدر.fileobj.read(4096)
+                        if پارچہ:대화기록.extend(پارچہ)
             try:
                 대화읽기(b'shared native console')
                 متعامل_سیشن.stdin.write(b'echo SSH_INTERACTIVE_PASS\r');متعامل_سیشن.stdin.flush();대화읽기(b'\r\nSSH_INTERACTIVE_PASS\r\n')
@@ -139,22 +139,22 @@ def چلائیں():
             رپورٹ_قدر['checks'].append('VNC incorrect password rejected')
             متصل_ہوں,حالت_قدر=화면인증(ترتیبات['vnc_password']);assert حالت_قدر==0
             with متصل_ہوں:
-                متصل_ہوں.sendall(b'\x01');초기=정확히(متصل_ہوں,24);너비,높이=struct.unpack('!HH',초기[:4]);نام=정확히(متصل_ہوں,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==نام
-                def 화면(증분=0):
-                    متصل_ہوں.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(متصل_ہوں,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    ڈرائنگ_قدر=bytearray(너비*높이*4)
+                متصل_ہوں.sendall(b'\x01');초기=정확히(متصل_ہوں,24);اونچائی,قد=struct.unpack('!HH',초기[:4]);نام=정확히(متصل_ہوں,struct.unpack('!I',초기[20:24])[0])
+                assert (اونچائی,قد)==(640,480) and b'jkoros native'==نام
+                def سْکْرِین(증분=0):
+                    متصل_ہوں.sendall(struct.pack('!BBHHHH',3,증분,0,0,اونچائی,قد));머리=정확히(متصل_ہوں,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    ڈرائنگ_قدر=bytearray(اونچائی*قد*4)
                     for _ in range(수):
-                        ایکس_مربوط,세로좌표,영역너비,영역높이,طریقہ_موڈ=struct.unpack('!HHHHi',정확히(متصل_ہوں,12));assert طریقہ_موڈ==0 and ایکس_مربوط+영역너비<=너비 and 세로좌표+영역높이<=높이
+                        ایکس_مربوط,세로좌표,영역너비,영역높이,طریقہ_موڈ=struct.unpack('!HHHHi',정확히(متصل_ہوں,12));assert طریقہ_موڈ==0 and ایکس_مربوط+영역너비<=اونچائی and 세로좌표+영역높이<=قد
                         پکسل=정확히(متصل_ہوں,영역너비*영역높이*4);합계+=len(پکسل)
-                        for اندراج_کی_سطر in range(영역높이):ڈرائنگ_قدر[((세로좌표+اندراج_کی_سطر)*너비+ایکس_مربوط)*4:((세로좌표+اندراج_کی_سطر)*너비+ایکس_مربوط+영역너비)*4]=پکسل[اندراج_کی_سطر*영역너비*4:(اندراج_کی_سطر+1)*영역너비*4]
+                        for اندراج_کی_سطر in range(영역높이):ڈرائنگ_قدر[((세로좌표+اندراج_کی_سطر)*اونچائی+ایکس_مربوط)*4:((세로좌표+اندراج_کی_سطر)*اونچائی+ایکس_مربوط+영역너비)*4]=پکسل[اندراج_کی_سطر*영역너비*4:(اندراج_کی_سطر+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(ڈرائنگ_قدر),'raw','BGRX').save(str(اخراج_کا_مقام/'native-vnc.png'))
+                        Image.frombytes('RGB',(اونچائی,قد),bytes(ڈرائنگ_قدر),'raw','BGRX').save(str(اخراج_کا_مقام/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=سْکْرِین();assert 수>0 and 합계==اونچائی*قد*4
                 رپورٹ_قدر['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=سْکْرِین(1);assert 합계<اونچائی*قد*4
                 رپورٹ_قدر['checks'].append('RFB incremental update')
                 처음=len(لاگ_صف)
                 for کریکٹر_قدر in 'echo VNC_NATIVE_PASS\r':

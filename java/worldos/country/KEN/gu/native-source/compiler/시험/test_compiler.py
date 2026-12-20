@@ -52,14 +52,14 @@ class 네이티브시험(unittest.TestCase):
                     + (가 << 나) + (가 >> 나) + (가 >>> 나);
             }
             public static int ચલાવો_2() {
-                int 합 = 7;
+                int સરવાળો = 7;
                 int મૂલ્ય = 12345;
                 for (int અનુક્રમણિકા = -65; અનુક્રમણિકા <= 65; અનુક્રમણિકા++) {
                     મૂલ્ય = મૂલ્ય * 1664525 + 1013904223;
-                    합 = 합 * 31 + 섞기(મૂલ્ય, અનુક્રમણિકા);
-                    합 += (byte)મૂલ્ય + (short)મૂલ્ય + (char)મૂલ્ય;
+                    સરવાળો = સરવાળો * 31 + 섞기(મૂલ્ય, અનુક્રમણિકા);
+                    સરવાળો += (byte)મૂલ્ય + (short)મૂલ્ય + (char)મૂલ્ય;
                 }
-                return (합 & 0x7fffffff) % 251;
+                return (સરવાળો & 0x7fffffff) % 251;
             }
         }''')
 
@@ -67,11 +67,11 @@ class 네이티브시험(unittest.TestCase):
         self.자바대조('''public class 시험 {
             static int[] મૂલ્ય = {0, 1, -1, 7, -7, 2147483647, -2147483648};
             public static int ચલાવો_2() {
-                int 합 = 13;
+                int સરવાળો = 13;
                 for (int 가 = 0; 가 < મૂલ્ય.length; 가++)
                     for (int 나 = 1; 나 < મૂલ્ય.length; 나++)
-                        합 = 합 * 31 + મૂલ્ય[가] / મૂલ્ય[나] + મૂલ્ય[가] % મૂલ્ય[나];
-                return (합 & 0x7fffffff) % 251;
+                        સરવાળો = સરવાળો * 31 + મૂલ્ય[가] / મૂલ્ય[나] + મૂલ્ય[가] % મૂલ્ય[나];
+                return (સરવાળો & 0x7fffffff) % 251;
             }
         }''')
 
@@ -89,10 +89,10 @@ class 네이티브시험(unittest.TestCase):
     def test_정적필드와인수순서(self):
         self.자바대조('''public class 시험 {
             static int મૂલ્ય = 보조.초기값();
-            static int 계산(int 가, int 나, int 다, int 라, int 마) {
+            static int ગણના(int 가, int 나, int 다, int 라, int 마) {
                 return 가 + 나 * 2 + 다 * 3 + 라 * 4 + 마 * 5;
             }
-            public static int ચલાવો_2() { return 계산(1, 2, 3, 4, મૂલ્ય) + 보조.વાંચો(); }
+            public static int ચલાવો_2() { return ગણના(1, 2, 3, 4, મૂલ્ય) + 보조.વાંચો(); }
         }''', {'보조': '''public class 보조 {
             static int મૂલ્ય = 3;
             static int 초기값() { return ++મૂલ્ય; }
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         선언 = '\n'.join('int મૂલ્ય{} = {};'.format(અનુક્રમણિકા, અનુક્રમણિકા) for અનુક્રમણિકા in range(270))
         덧셈 = '+'.join('મૂલ્ય{}'.format(અનુક્રમણિકા) for અનુક્રમણિકા in range(270))
         self.자바대조('public class 시험 { public static int ચલાવો_2() {' + 선언 +
-                    'મૂલ્ય_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'મૂલ્ય269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [

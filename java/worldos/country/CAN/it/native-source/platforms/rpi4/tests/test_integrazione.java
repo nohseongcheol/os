@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import Italiano.자바.*;
+import Italiano.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -24,16 +24,16 @@ public class test_integrazione {
         Path Store_VALORE = Path.of(System.getProperty("user.home"), "convalida_dati.txt");
         file.Scrittura(Store_VALORE, testo);
         verificare(file.Lettura(Store_VALORE).equals(testo), "UTF8_FILE");
-        verificare(문자.punto_di_codice_CONTA_NUMERI("한😀") == 2, "UNICODE");
-        verificare(문자.normalizzare_VALORE("\u1100\u1161").equals("가"), "NORMALIZATION");
+        verificare(Caratteri.punto_di_codice_CONTA_NUMERI("한😀") == 2, "UNICODE");
+        verificare(Caratteri.normalizzare_VALORE("\u1100\u1161").equals("가"), "NORMALIZATION");
         VALORE oggetto_VALORE = new figlio_VALORE();
         verificare(oggetto_VALORE.Lettura() == 42 && (long)figlio_VALORE.class.getMethod("Lettura").invoke(oggetto_VALORE) == 42, "OBJECT_INHERITANCE_REFLECTION");
         verificare(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("convalidare"); }
         catch (IOException eccezione) { verificare(eccezione.getMessage().equals("convalidare"), "EXCEPTION"); }
         AtomicInteger SUM_VALORE = new AtomicInteger();
-        Thread thread_VALORE = 작업.avvia("한글 thread_VALORE", () -> SUM_VALORE.set(123));
-        작업.기다리기(thread_VALORE);
+        Thread thread_VALORE = Attività.avvia("한글 thread_VALORE", () -> SUM_VALORE.set(123));
+        Attività.attendiCompletamento(thread_VALORE);
         verificare(SUM_VALORE.get() == 123, "THREAD");
         ExecutorService lavoratore_VALORE = Executors.newSingleThreadExecutor();
         try (ServerSocket server_VALORE = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
@@ -42,7 +42,7 @@ public class test_integrazione {
                     BufferedReader Lettura = new BufferedReader(new InputStreamReader(socket_VALORE.getInputStream()));
                     String riga_di_ingresso;
                     while ((riga_di_ingresso = Lettura.readLine()) != null && !riga_di_ingresso.isEmpty()) {}
-                    byte[] corpo_del_testo = 문자.codificare(testo);
+                    byte[] corpo_del_testo = Caratteri.codificare(testo);
                     socket_VALORE.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + corpo_del_testo.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
                     socket_VALORE.getOutputStream().write(corpo_del_testo);
                 } catch (IOException errore) { throw new UncheckedIOException(errore); }

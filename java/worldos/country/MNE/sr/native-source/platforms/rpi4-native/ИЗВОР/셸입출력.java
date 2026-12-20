@@ -7,15 +7,15 @@ public final class 셸입출력 {
     static int 실패;
     static boolean 대화허용 = true;
     public static int 대화가능() { return 대화허용 && 입력파일 < 3 && 출력파일 < 3 && !파이프입력 && !파이프출력 ? 1 : 0; }
-    public static int Излаз(int 채널, int 값) {
+    public static int Излаз(int 채널, int Вредност) {
         if (채널 != 1) return 0;
-        if (출력파일 >= 3) { int 처리값 = 기억파일.Пише(출력파일, 값); if (처리값 < 0) 실패 = 처리값; return 1; }
+        if (출력파일 >= 3) { int 처리값 = 기억파일.Пише(출력파일, Вредност); if (처리값 < 0) 실패 = 처리값; return 1; }
         if (!파이프출력) return 0;
         if (출력길이 == 출력자료.length) 실패 = -28;
-        else 출력자료[출력길이++] = 값;
+        else 출력자료[출력길이++] = Вредност;
         return 1;
     }
-    public static int 입력() {
+    public static int Унос() {
         if (입력파일 >= 3) { int 처리값 = 기억파일.Чита(입력파일); return 처리값 == 256 ? -2 : 처리값; }
         if (파이프입력) return 입력위치 < 입력길이 ? 입력자료[입력위치++] : -2;
         return -3; // UART로 전달

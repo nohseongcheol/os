@@ -4,7 +4,7 @@ package Lietuvių.savas;
 public final class 문자 {
     public static int baitas_COUNT(byte[] duomenys) { return duomenys.length; }
     private 문자() {}
-    public static int 길이(String Tekstas) { return Tekstas.length(); }
+    public static int ilgis(String Tekstas) { return Tekstas.length(); }
     public static boolean 같음(String priekinis_VALUE, String ATGAL_VALUE) { return priekinis_VALUE == null ? ATGAL_VALUE == null : priekinis_VALUE.equals(ATGAL_VALUE); }
     public static String Įklijuoti_SMS(String priekinis_VALUE, String ATGAL_VALUE) { return priekinis_VALUE.concat(ATGAL_VALUE); }
     public static String kirpti_VALUE(String Tekstas, int Paleisti, int 끝) { return Tekstas.substring(Paleisti, 끝); }
@@ -37,10 +37,10 @@ public final class 문자 {
         for (int Loop_INDEX = 0; Loop_INDEX < baitas_VALUE.length;) {
             int simbolio_kodas = baitas_VALUE[Loop_INDEX++] & 255, numeris = simbolio_kodas < 128 ? 0 : simbolio_kodas >= 194 && simbolio_kodas < 224 ? 1 : simbolio_kodas >= 224 && simbolio_kodas < 240 ? 2 : simbolio_kodas >= 240 && simbolio_kodas <= 244 ? 3 : -1;
             if (numeris < 0 || baitas_VALUE.length - Loop_INDEX < numeris) throw new neleistinas_argumentas_išimtis("잘못된 UTF-8");
-            int 최소 = numeris == 1 ? 128 : numeris == 2 ? 2048 : numeris == 3 ? 65536 : 0;
+            int Minimumas = numeris == 1 ? 128 : numeris == 2 ? 2048 : numeris == 3 ? 65536 : 0;
             if (numeris > 0) simbolio_kodas &= (1 << (6 - numeris)) - 1;
             for (int vidinis_padėtis = 0; vidinis_padėtis < numeris; vidinis_padėtis++) { int ATGAL_VALUE = baitas_VALUE[Loop_INDEX++] & 255; if ((ATGAL_VALUE & 192) != 128) throw new neleistinas_argumentas_išimtis("잘못된 UTF-8"); simbolio_kodas = simbolio_kodas << 6 | ATGAL_VALUE & 63; }
-            if (simbolio_kodas < 최소 || simbolio_kodas > 0x10ffff || simbolio_kodas >= 0xd800 && simbolio_kodas <= 0xdfff) throw new neleistinas_argumentas_išimtis("잘못된 UTF-8");
+            if (simbolio_kodas < Minimumas || simbolio_kodas > 0x10ffff || simbolio_kodas >= 0xd800 && simbolio_kodas <= 0xdfff) throw new neleistinas_argumentas_išimtis("잘못된 UTF-8");
             if (simbolio_kodas < 65536) REZULTATAS.append((char)simbolio_kodas);
             else { simbolio_kodas -= 65536; REZULTATAS.append((char)(0xd800 | simbolio_kodas >> 10)); REZULTATAS.append((char)(0xdc00 | simbolio_kodas & 1023)); }
         }

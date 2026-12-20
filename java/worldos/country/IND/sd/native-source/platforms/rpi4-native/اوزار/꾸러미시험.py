@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 자체 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 اِن_پُٽ·RAM 되돌림을 자체 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -69,8 +69,8 @@ def هلائڻ():
     실물기록 = json.loads((ذخيرو_راههه/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for نالو, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
-            ('jkoros-space', {'space%d.py' % 수: 'قدر=1\n' for 수 in range(4)}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import واڌو_جي_نشاني\n', '검증꾸러미/계산.py': 'def واڌو_جي_نشاني(가,나):\n return 가+나\n'}),
+            ('jkoros-space', {'space%d.py' % عَدَدُ: 'قدر=1\n' for عَدَدُ in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         ڪوائف = 시험휠(نالو, 파일들)
         (ذخيرو_راههه/(نالو+'==1.0.archive')).write_bytes(ڪوائف)
@@ -113,17 +113,17 @@ def هلائڻ():
     try:
         기다리기()
         تعميل_ڪرڻ_حڪم('pip --help', 'MicroPython ماخذ_شجرو 설치기')
-        اپ_لوڊ_ڪريو_فائلون('오류시험.py', (기준/'시험/파이썬/한국어오류시험.py').read_bytes())
+        اپ_لوڊ_ڪريو_فائلون('오류시험.py', (기준/'시험/Python/한국어오류시험.py').read_bytes())
         تعميل_ڪرڻ_حڪم('python 오류시험.py', '한국어 فائل 예외 تصديق_ڪريو')
         تعميل_ڪرڻ_حڪم('pip install micropython-bisect==3.3.3 --port '+str(접속번호), 'نصب_ڪريو_قدر 완료: micropython-bisect 3.3.3')
         تعميل_ڪرڻ_حڪم('python -c \'from bisect import insort as 순서대로넣기; قدر=[1,5]; 순서대로넣기(قدر,3); print(قدر)\'', '[1, 3, 5]')
         تعميل_ڪرڻ_حڪم('python -m pip list', 'micropython-bisect 3.3.3')
         تعميل_ڪرڻ_حڪم('pip install micropython-bisect==3.3.3 --port '+str(접속번호), '이미 설치됨:')
         تعميل_ڪرڻ_حڪم('pip install jkoros-fixture==1.0 --port '+str(접속번호), 'نصب_ڪريو_قدر 완료: jkoros-fixture')
-        تعميل_ڪرڻ_حڪم('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        تعميل_ڪرڻ_حڪم('python -c \'from 검증꾸러미 import واڌو_جي_نشاني; print(واڌو_جي_نشاني(20,22))\'', '\n42\n')
         تعميل_ڪرڻ_حڪم('pip install jkoros-syntax==1.0 --port '+str(접속번호), 'بنڊل نقص:', 1)
         تعميل_ڪرڻ_حڪم('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 نقص 보존")\'', '구문 نقص 보존')
-        اپ_لوڊ_ڪريو_فائلون('공간시험.py', (기준/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        اپ_لوڊ_ڪريو_فائلون('공간시험.py', (기준/'시험/Python/꾸러미공간시험.py').read_bytes())
         تعميل_ڪرڻ_حڪم('python 공간시험.py '+str(접속번호), 'بنڊل 공간 부족 되돌림 تصديق_ڪريو')
         تعميل_ڪرڻ_حڪم('pip uninstall jkoros-fixture', 'هٽايو_داخلا 완료: jkoros-fixture')
         تعميل_ڪرڻ_حڪم('pip uninstall micropython-bisect', 'هٽايو_داخلا 완료: micropython-bisect')

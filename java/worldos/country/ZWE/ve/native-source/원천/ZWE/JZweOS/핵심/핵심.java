@@ -3,7 +3,7 @@ package ZWE.JZweOS.핵심;
 
 import ZWE.JZweOS.기억공간.기억공간관리자;
 import ZWE.JZweOS.기억공간.쪽관리자;
-import ZWE.JZweOS.입력.입력관리자;
+import ZWE.JZweOS.Ndingedzo.입력관리자;
 import ZWE.JZweOS.작업.과정;
 import ZWE.JZweOS.작업.배정기;
 import ZWE.JZweOS.체계호출.체계호출;

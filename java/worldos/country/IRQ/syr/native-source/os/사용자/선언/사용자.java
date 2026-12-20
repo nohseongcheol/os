@@ -3,7 +3,7 @@
 public final class 사용자 {
     public static native int 파일서술자열기(int[] 파일이름, int 열기설정);
     public static native int 파일한바이트읽기(int 파일서술자);
-    public static native int 파일한바이트쓰기(int 파일서술자, int 바이트);
+    public static native int 파일한바이트쓰기(int 파일서술자, int ܒܐܝܬ);
     public static native int 파일서술자닫기(int 파일서술자);
     public static native int 파일저장확정(int 파일서술자);
     public static native int 파일읽기(int[] 이름, int[] 자료);

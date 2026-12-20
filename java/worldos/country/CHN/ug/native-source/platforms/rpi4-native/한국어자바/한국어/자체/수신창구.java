@@ -20,8 +20,8 @@ public final class 수신창구 {
         catch (RuntimeException خاتالىق) { throw 예외변환.ئىجرا_قىلىش_بۇيرۇق(خاتالىق); }
     }
     public int 접속번호() { return 표준창구.getLocalPort(); }
-    public void ۋاقىت_ئاشتى(int 밀리초) throws 입출력예외 {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void ۋاقىت_ئاشتى(int مىللى_سېكۇنت) throws 입출력예외 {
+        try { 표준창구.setSoTimeout(مىللى_سېكۇنت);
         } catch (java.io.IOException خاتالىق) { throw 예외변환.입출력(خاتالىق); }
         catch (RuntimeException خاتالىق) { throw 예외변환.ئىجرا_قىلىش_بۇيرۇق(خاتالىق); }
     }

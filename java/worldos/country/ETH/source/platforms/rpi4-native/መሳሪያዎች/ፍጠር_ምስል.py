@@ -25,7 +25,7 @@ def ማስኬጃ():
     አግልሎ_ማስቀመጥ_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     አግልሎ_ማስቀመጥ_48ee4b1b.add_argument('--resolution', choices=('640x480', '1280x720', '1920x1080'), default='640x480', help='SD 부팅 HDMI/프레임버퍼 መጠን')
     ጥራት_እሴት = አግልሎ_ማስቀመጥ_48ee4b1b.parse_args().resolution
-    너비, 높이 = map(int, ጥራት_እሴት.split('x'))
+    ስፋት, ቁመት = map(int, ጥራት_እሴት.split('x'))
     화면무리, 화면방식 = {'640x480': (2, 4), '1280x720': (1, 4), '1920x1080': (1, 16)}[ጥራት_እሴት]
     기초제어프로그램 = አሳይ_ስር / 'vendor/pi4-firmware.tar.gz'
     예상결과 = 기초제어프로그램.with_name(기초제어프로그램.name + '.sha256')
@@ -55,7 +55,7 @@ def ማስኬጃ():
         shutil.copyfile(str(አሳይ_ስር / 'build/kernel8.img'), str(부팅경로 / 'kernel8.img'))
         ማሰናጃዎች = (አሳይ_ስር / '부팅/config.txt').read_text()
         ማሰናጃዎች = ማሰናጃዎች.replace('hdmi_group=2', 'hdmi_group=' + str(화면무리)).replace('hdmi_mode=4', 'hdmi_mode=' + str(화면방식))
-        ማሰናጃዎች = ማሰናጃዎች.replace('framebuffer_width=640', 'framebuffer_width=' + str(너비)).replace('framebuffer_height=480', 'framebuffer_height=' + str(높이))
+        ማሰናጃዎች = ማሰናጃዎች.replace('framebuffer_width=640', 'framebuffer_width=' + str(ስፋት)).replace('framebuffer_height=480', 'framebuffer_height=' + str(ቁመት))
         (부팅경로 / 'config.txt').write_text(ማሰናጃዎች)
         shutil.copyfile(str(ፈቃድ), str(부팅경로 / 'LICENCE.broadcom'))
         shutil.copyfile(str(አሳይ_ስር / 'vendor/LICENSE.micropython'), str(부팅경로 / 'LICENSE.micropython'))
@@ -120,7 +120,7 @@ def ማስኬጃ():
                     'gui': 'four resizable terminal windows and native Swing subset peers',
                     'terminal_resize': 'hover corner; hold left mouse button and drag; live shell/vi grid',
                     'java_gui_example': '/example/java/창예제.java; run: java 창예제',
-                    'framebuffer_resolution': [너비, 높이], 'framebuffer_format': 'RGB32',
+                    'framebuffer_resolution': [ስፋት, ቁመት], 'framebuffer_format': 'RGB32',
                     'vi': 'EL0 vi command subset', 'cooperative_user_sessions': 4, 'full_swing': False,
                     'shell': 'directories, scripts, variables, sequential 16 KiB pipes, redirects',
                     'qemu_input': 'host VNC-to-UART bridge', 'native_usb_input': False,

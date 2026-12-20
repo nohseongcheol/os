@@ -31,14 +31,14 @@ def 글부호화(글):
 def 글해독(자료):
     return 자료.decode("utf-8")
 
-def 파일읽기(이름):
-    return 운영호출(운영체제.read, 이름)
+def 파일읽기(navn):
+    return 운영호출(운영체제.read, navn)
 
-def 파일쓰기(이름, 자료):
-    return 운영호출(운영체제.write, 이름, 자료)
+def 파일쓰기(navn, 자료):
+    return 운영호출(운영체제.write, navn, 자료)
 
-def 파일지우기(이름):
-    return 운영호출(운영체제.remove, 이름)
+def 파일지우기(navn):
+    return 운영호출(운영체제.remove, navn)
 
 def 전문통신열기(접속번호):
     return 운영호출(운영체제.udp_open, 접속번호)
@@ -64,4 +64,4 @@ def 화면크기():
 def 그림기다리기():
     return 운영호출(운영체제.wait_key)
 
-밀리초 = 운영체제.ticks_ms
+millisekund = 운영체제.ticks_ms

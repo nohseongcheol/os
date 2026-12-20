@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""hrvatski 네트워크 예제용 domaćin TCP/UDP 응답기 (localhost)."""
+"""hrvatski sustav 예제용 domaćin TCP/UDP 응답기 (localhost)."""
 import argparse
 import socketserver
 import threading
@@ -20,7 +20,7 @@ class eho_Poslužitelji:
                 수신됨.append(('tcp',bytes(podaci)));자신.request.sendall(podaci)
         class datogram_ustroj_zahtjev(socketserver.BaseRequestHandler):
             def handle(자신):
-                podaci,소켓=자신.request;수신됨.append(('udp',podaci));소켓.sendto(podaci,자신.client_address)
+                podaci,Priključak=자신.request;수신됨.append(('udp',podaci));Priključak.sendto(podaci,자신.client_address)
         자신.veza_kontrola=socketserver.ThreadingTCPServer(('127.0.0.1',TCP_prebaciti),ustroj_veza_zahtjev)
         try:자신.datogram_kontrola=socketserver.ThreadingUDPServer(('127.0.0.1',UDP_prebaciti),datogram_ustroj_zahtjev)
         except Exception:자신.veza_kontrola.server_close();raise

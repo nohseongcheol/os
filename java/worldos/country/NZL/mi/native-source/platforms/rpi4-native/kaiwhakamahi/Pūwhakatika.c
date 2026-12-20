@@ -3,7 +3,7 @@
 #include "파일규약.h"
 #define 편집용량 16384
 static unsigned char Ngā_kupu[편집용량],wete_raraunga[편집용량],복사자료[편집용량],mēhua_raraunga[1024];
-static int roa_uara,INDEX_uara,맨위,왼쪽,변경됨,kōkuhu,wete_roa,위쪽,wete_Ngā_Huringa,되돌림있음,tārua_roa,사용량,COLUMNS=68,ROW_COUNT=19;
+static int roa_uara,INDEX_uara,맨위,mauī,변경됨,kōkuhu,wete_roa,위쪽,wete_Ngā_Huringa,되돌림있음,tārua_roa,사용량,COLUMNS=68,ROW_COUNT=19;
 static char kōnae_tāurunga_ingoa[64],tono[128],FIND_tāurunga[128];
 static const char *알림문="NORMAL  i:insert  :w:save  :q:quit";
 static unsigned tārewa_kī;
@@ -22,19 +22,19 @@ static int tīwae(int raraunga_tūranga){int waehere_pūāhua=0;for(int 순번=w
 static void wāhitaki(void){for(int 순번=0;순번<roa_uara;순번++)wete_raraunga[순번]=Ngā_kupu[순번];wete_roa=roa_uara;위쪽=INDEX_uara;wete_Ngā_Huringa=변경됨;되돌림있음=1;}
 static void 바이트지우기(int 출발위치,int 도착위치){wāhitaki();for(int 순번=도착위치;순번<roa_uara;순번++)Ngā_kupu[출발위치+순번-도착위치]=Ngā_kupu[순번];roa_uara-=도착위치-출발위치;INDEX_uara=출발위치;변경됨=1;}
 static int 덧붙이기(const unsigned char *aho_raraunga,int tuemi_COUNT){if(tuemi_COUNT>편집용량-roa_uara){알림문="File full (16384 bytes)";return 0;}wāhitaki();for(int 순번=roa_uara-1;순번>=INDEX_uara;순번--)Ngā_kupu[순번+tuemi_COUNT]=Ngā_kupu[순번];for(int 순번=0;순번<tuemi_COUNT;순번++)Ngā_kupu[INDEX_uara+순번]=aho_raraunga[순번];roa_uara+=tuemi_COUNT;INDEX_uara+=tuemi_COUNT;변경됨=1;return 1;}
-static void Poutū(int 차이){int tīwae_tūranga=tīwae(INDEX_uara),raraunga_tūranga=whakahaere(INDEX_uara);if(차이<0){if(!raraunga_tūranga)return;raraunga_tūranga=whakahaere(raraunga_tūranga-1);}else{raraunga_tūranga=mutu_OFFSET(raraunga_tūranga);if(raraunga_tūranga==roa_uara)return;raraunga_tūranga++;}int waehere_pūāhua=0;while(raraunga_tūranga<roa_uara&&Ngā_kupu[raraunga_tūranga]!='\n'&&waehere_pūāhua<tīwae_tūranga){waehere_pūāhua+=Ngā_kupu[raraunga_tūranga]=='\t'?4-waehere_pūāhua%4:너비(Ngā_kupu[raraunga_tūranga]);raraunga_tūranga=Panuku_tuemi(raraunga_tūranga);}INDEX_uara=raraunga_tūranga;}
+static void Poutū(int huatango){int tīwae_tūranga=tīwae(INDEX_uara),raraunga_tūranga=whakahaere(INDEX_uara);if(huatango<0){if(!raraunga_tūranga)return;raraunga_tūranga=whakahaere(raraunga_tūranga-1);}else{raraunga_tūranga=mutu_OFFSET(raraunga_tūranga);if(raraunga_tūranga==roa_uara)return;raraunga_tūranga++;}int waehere_pūāhua=0;while(raraunga_tūranga<roa_uara&&Ngā_kupu[raraunga_tūranga]!='\n'&&waehere_pūāhua<tīwae_tūranga){waehere_pūāhua+=Ngā_kupu[raraunga_tūranga]=='\t'?4-waehere_pūāhua%4:너비(Ngā_kupu[raraunga_tūranga]);raraunga_tūranga=Panuku_tuemi(raraunga_tūranga);}INDEX_uara=raraunga_tūranga;}
 static void 화면그리기(void){
     if(INDEX_uara>roa_uara)INDEX_uara=roa_uara;if(맨위>INDEX_uara)맨위=whakahaere(INDEX_uara);맨위=whakahaere(맨위);
     int ROW_tūranga=0;for(int 순번=맨위;순번<INDEX_uara;순번++)if(Ngā_kupu[순번]=='\n')ROW_tūranga++;
     while(ROW_tūranga>=ROW_COUNT-1){맨위=mutu_OFFSET(맨위);if(맨위<roa_uara)맨위++;ROW_tūranga--;}
-    int tīwae_tūranga=tīwae(INDEX_uara);if(tīwae_tūranga<왼쪽)왼쪽=tīwae_tūranga;if(tīwae_tūranga-왼쪽>=COLUMNS-1)왼쪽=tīwae_tūranga-COLUMNS+2;
+    int tīwae_tūranga=tīwae(INDEX_uara);if(tīwae_tūranga<mauī)mauī=tīwae_tūranga;if(tīwae_tūranga-mauī>=COLUMNS-1)mauī=tīwae_tūranga-COLUMNS+2;
     글내보내기("\033[?25l");int raraunga_tūranga=맨위;
     for(int 반환값=0;반환값<ROW_COUNT-1;반환값++){
         nuku_uara(반환값+1,1);글내보내기("\033[0m\033[2K");int waehere_pūāhua=0,그려진상태=0;
         if(raraunga_tūranga>=roa_uara&&반환값>ROW_tūranga){글내보내기("\033[90m~\033[0m");continue;}
         while(raraunga_tūranga<roa_uara&&Ngā_kupu[raraunga_tūranga]!='\n'){
             int Panuku_OFFSET=Panuku_tuemi(raraunga_tūranga),너비값=Ngā_kupu[raraunga_tūranga]=='\t'?4-waehere_pūāhua%4:너비(Ngā_kupu[raraunga_tūranga]);
-            if(waehere_pūāhua>=왼쪽&&waehere_pūāhua-왼쪽+너비값<COLUMNS){
+            if(waehere_pūāhua>=mauī&&waehere_pūāhua-mauī+너비값<COLUMNS){
                 if(Ngā_kupu[raraunga_tūranga]=='\t'){for(int 안쪽순번=0;안쪽순번<너비값;안쪽순번++)paita_raraunga(' ');}else if(Ngā_kupu[raraunga_tūranga]<32||Ngā_kupu[raraunga_tūranga]==127){paita_raraunga('?');}else for(int 안쪽순번=raraunga_tūranga;안쪽순번<Panuku_OFFSET;안쪽순번++)paita_raraunga(Ngā_kupu[안쪽순번]);그려진상태+=너비값;
             }waehere_pūāhua+=너비값;raraunga_tūranga=Panuku_OFFSET;
         }
@@ -45,7 +45,7 @@ static void 화면그리기(void){
     글내보내기("L");int hononga=1;for(int 순번=0;순번<INDEX_uara;순번++)if(Ngā_kupu[순번]=='\n')hononga++;수치(hononga);글내보내기(" ");
     // A second status is printed only when it fits; command/message is ASCII.
     if(알림문){int tuemi_COUNT=0;글내보내기(" | ");while(알림문[tuemi_COUNT]&&tuemi_COUNT<20)paita_raraunga(알림문[tuemi_COUNT++]);}
-    tūnga_IMAGE=0;글내보내기("\033[0m");nuku_uara(ROW_tūranga+1,tīwae_tūranga-왼쪽+1);글내보내기("\033[?25h");출력비우기();
+    tūnga_IMAGE=0;글내보내기("\033[0m");nuku_uara(ROW_tūranga+1,tīwae_tūranga-mauī+1);글내보내기("\033[?25h");출력비우기();
 }
 static int 누름값(void){
     if(tārewa_kī){int 셋째순번=tārewa_kī;tārewa_kī=0;return 셋째순번;}

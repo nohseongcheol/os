@@ -88,7 +88,7 @@ def Phumeza():
             subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',i_window,str(결과자료/'remmina-korean.png')])
             누름값('F9','Return')
             기다리기(b'jkoros-native> ',Ukulinganisa_ixabiso)
-            # eyona_yenzekileyo_iingcombolo Remmina의 화면 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
+            # eyona_yenzekileyo_iingcombolo Remmina의 Iskrini 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
             from PIL import Image
             umzobo_ixabiso=Image.open(str(결과자료/'remmina-korean.png')).convert('RGB')
             i_bha_yesihloko=None
@@ -103,7 +103,7 @@ def Phumeza():
                 while True:
                     subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',i_window,str(결과자료/Igama)])
                     ibhitmephu_umfanekiso=Image.open(str(결과자료/Igama)).convert('RGB')
-                    if all(ibhitmephu_umfanekiso.getpixel(위치)==빛 for 위치,빛 in 점들):return
+                    if all(ibhitmephu_umfanekiso.getpixel(Indawo)==빛 for Indawo,빛 in 점들):return
                     assert time.monotonic()<마감,'Remmina framebuffer did not settle: '+Igama
                     time.sleep(.1)
             화상기다리기('remmina-resize-cursor.png',[
@@ -116,10 +116,10 @@ def Phumeza():
             화상기다리기('remmina-resized.png',[
                 ((i_bha_yesihloko[0]+447,i_bha_yesihloko[1]+279),(39,49,64)),((가로,세로),(24,32,48))])
             if shutil.which('dpkg-query'):
-                판번호=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
+                Inguqulelo=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
             else:
-                판번호=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
-            uqinisekiso_ingxelo.update(passed=True,display=환경['DISPLAY'],remmina_version=판번호,
+                Inguqulelo=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
+            uqinisekiso_ingxelo.update(passed=True,display=환경['DISPLAY'],remmina_version=Inguqulelo,
                 checks=['actual Remmina VNC client, isolated X display and D-Bus',
                         'English ASCII keys -> F9 -> Korean composition -> English',
                         'Shift+Space toggles with compound vowels/final splitting',

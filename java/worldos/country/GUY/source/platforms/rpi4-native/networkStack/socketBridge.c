@@ -73,3 +73,24 @@ int32_t jstreamPort(int32_t fileHandle){int itemCount=externalNumber(fileHandle)
 int32_t jstreamPeer(int32_t fileHandle){int itemCount=externalNumber(fileHandle);return itemCount<0?jloopstreamPeer(fileHandle):(int32_t)peerPortNumber(itemCount);}
 int32_t jstreamAddress(int32_t fileHandle){return externalNumber(fileHandle)<0?0x7f000001:dualListener[fileHandle-32]?0:readNetworkStatus(0,0);}
 int32_t jstreamClose(int32_t fileHandle){int itemCount=externalNumber(fileHandle);if(itemCount>=0){closeNetwork(itemCount);external[fileHandle-32]=0;}if(fileHandle>=40&&fileHandle<56)anyAddress[fileHandle-32]=dualListener[fileHandle-32]=0;return jloopstreamClose(fileHandle);}
+
+extern __typeof__(jnetAddress) jnet_address __attribute__((alias("jnetAddress")));
+extern __typeof__(jnetBind) jnet_bind __attribute__((alias("jnetBind")));
+extern __typeof__(jnetClose) jnet_close __attribute__((alias("jnetClose")));
+extern __typeof__(jnetPeer) jnet_peer __attribute__((alias("jnetPeer")));
+extern __typeof__(jnetPort) jnet_port __attribute__((alias("jnetPort")));
+extern __typeof__(jnetRecv) jnet_recv __attribute__((alias("jnetRecv")));
+extern __typeof__(jnetRemote) jnet_remote __attribute__((alias("jnetRemote")));
+extern __typeof__(jnetSend) jnet_send __attribute__((alias("jnetSend")));
+extern __typeof__(jnetSocket) jnet_socket __attribute__((alias("jnetSocket")));
+extern __typeof__(jstreamAccept) jstream_accept __attribute__((alias("jstreamAccept")));
+extern __typeof__(jstreamAddress) jstream_address __attribute__((alias("jstreamAddress")));
+extern __typeof__(jstreamBind) jstream_bind __attribute__((alias("jstreamBind")));
+extern __typeof__(jstreamClose) jstream_close __attribute__((alias("jstreamClose")));
+extern __typeof__(jstreamConnect) jstream_connect __attribute__((alias("jstreamConnect")));
+extern __typeof__(jstreamCreate) jstream_create __attribute__((alias("jstreamCreate")));
+extern __typeof__(jstreamListen) jstream_listen __attribute__((alias("jstreamListen")));
+extern __typeof__(jstreamPeer) jstream_peer __attribute__((alias("jstreamPeer")));
+extern __typeof__(jstreamPort) jstream_port __attribute__((alias("jstreamPort")));
+extern __typeof__(jstreamRead) jstream_read __attribute__((alias("jstreamRead")));
+extern __typeof__(jstreamWrite) jstream_write __attribute__((alias("jstreamWrite")));

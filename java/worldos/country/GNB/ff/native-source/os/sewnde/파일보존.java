@@ -70,9 +70,9 @@ public final class 파일보존 {
             문자단말.winndude("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         저장장치접속.사용가능 = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { 문자단말.winndude("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int arande = 보존본검사(0), ɗiɗaɓo = 보존본검사(1);
+        if (arande < 0 && ɗiɗaɓo < 0) { 문자단말.winndude("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = arande >= ɗiɗaɓo ? 0 : 1; 세대번호 = arande >= ɗiɗaɓo ? arande : ɗiɗaɓo;
         if (loowde(현재보존본) < 0) {
             문자단말.winndude("STORE read failed; halted to preserve files\n"); kaɓirgal_njaru.정지();
         }
@@ -81,7 +81,7 @@ public final class 파일보존 {
     static int sanngoɗinde() {
         if (!저장장치접속.사용가능) return -19;
         if (세대번호 == 2147483647) return -75;
-        int 다음 = 현재보존본 == 0 ? 1 : 0, huɓɓude_taƴre = 1 + 다음 * 259;
+        int Yeeso = 현재보존본 == 0 ? 1 : 0, huɓɓude_taƴre = 1 + Yeeso * 259;
         // 새 본문보다 먼저 이전 commit을 무효화하고 kaɓirgal_njaru 캐시를 비운다.
         festude_keɓe();
         if (저장장치접속.winndude(huɓɓude_taƴre) < 0 || 저장장치접속.밀어쓰기() < 0) return -5;
@@ -110,7 +110,7 @@ public final class 파일보존 {
         저장장치접속.정수쓰기(4, 세대번호 + 1); 저장장치접속.정수쓰기(8, 해시);
         저장장치접속.정수쓰기(12, (세대번호 + 1) ^ 해시 ^ 0x4a4b534e);
         if (저장장치접속.winndude(huɓɓude_taƴre) < 0 || 저장장치접속.밀어쓰기() < 0) return -5;
-        현재보존본 = 다음; 세대번호++;
+        현재보존본 = Yeeso; 세대번호++;
         return 0;
     }
 }

@@ -38,5 +38,96 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "하나": "énska",
+      "둘": "tékeni",
+      "색": "ohsóhkwa",
+      "이름": "wènsi",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "둘": [
+      "tékeni",
+      "number-tables/mohawk.htm",
+      {
+        "entry_language": "Mohawk",
+        "form": "*tekniːh",
+        "language": "iro-nor-pro",
+        "relation": "inherited"
+      }
+    ],
+    "색": [
+      "ohsóhkwa",
+      "wikt-native/Mohawk"
+    ],
+    "이름": [
+      "wènsi",
+      "plm/19702153/moh-000"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "énska",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "number-tables/mohawk.htm": {
+      "language": "Mohawk",
+      "sha256": "ba63ba85f9c1716db3121b82a45aa42af29f5387eb1a0ff110b68fc7e39b7c38",
+      "url": "https://www.omniglot.com/language/numbers/mohawk.htm"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Mohawk/ohsóhkwa": {
+      "url": "https://en.wiktionary.org/wiki/ohs%C3%B3hkwa#Mohawk",
+      "language": "moh"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
   }
 }

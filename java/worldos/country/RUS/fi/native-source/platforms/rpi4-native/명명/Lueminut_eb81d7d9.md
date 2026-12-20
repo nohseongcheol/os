@@ -16,12 +16,12 @@ Linux 실행판의 isäntä työkalut, OpenJDK 보조 työkalut 및 ulkoinen_ARV
   순번·임시 산술값처럼 여러 역할에 재사용되는 변수는 `순번`, `첫째값`, `SEKUNNIT_ARVO`으로 구별한다.
 - 이름이 같아도 ulkoinen_ARVO 구조체의 필드와 oma 변수는 별도로 분석한다.
 
-`Media_merkintä(通路)`는 이동이나 교류가 이루어지는 길이라는 기존 의미를 통신 연결에
+`Media_merkintä(通路)`는 이동이나 교류가 이루어지는 길이라는 기존 의미를 kommunikaatio 연결에
 적용했다. `portti_ARVO(窓口)`의 주고받는 접점이라는 의미를 연결을 받는 곳에 적용했다.
 이는 국립국어원 한국어기초사전의 [Media_merkintä](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=49310),
 [portti_ARVO](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=24898)의 뜻에 근거한다.
 
-`datagrammi(電文)`은 전보에 담는 글이라는 기존 통신 어휘에서 가져와, UDP 자료의
+`datagrammi(電文)`은 전보에 담는 글이라는 기존 kommunikaatio 어휘에서 가져와, UDP 자료의
 경계가 보존된다는 특징을 드러내는 데 쓴다. 근거는
 [한국어기초사전 datagrammi](https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=74335)이다.
 `virta_ARVO`, `säie_ARVO`, `쌓임`은 우리말의 움직임·이어짐·쌓이는 모양을 빌린 표현이다.
@@ -33,7 +33,7 @@ Linux 실행판의 isäntä työkalut, OpenJDK 보조 työkalut 및 ulkoinen_ARV
 |---|---|---|
 | TCP Socket | yhteys | 상대와 연결되어 tilata_ARVO 있는 바이트를 주고받음 |
 | ServerSocket | saada_portti | 새 연결이 들어오는 접점 |
-| DatagramSocket | datagrammi_Media | 각 자료의 경계를 보존하는 통신 |
+| DatagramSocket | datagrammi_Media | 각 자료의 경계를 보존하는 kommunikaatio |
 | InputStream / OutputStream | syötevirta / tietovirta | 들어오고 나가는 바이트의 tilata_ARVO |
 | heap / stack | dynaaminen_muisti / pinomuisti | jakaa_Tallennus 방식과 쌓고 꺼내는 구조 |
 | thread / keyboard | työntekijä / näppäimistö | 이어지는 실행과 글쇠의 MATRIISI_ARVO |
@@ -44,7 +44,7 @@ Linux 실행판의 isäntä työkalut, OpenJDK 보조 työkalut 및 ulkoinen_ARV
 | toteutus | suomi polku_2 |
 |---|---|
 | ydin_ARVO·liittymä·tiedoston_nimi kerros_ARVO_e65604ef | `lähdetiedosto/*.java` |
-| käyttäjätila JVM | `käyttäjätila/자바/자바가상기계.java` |
+| käyttäjätila JVM | `käyttäjätila/Java/자바가상기계.java` |
 | ARM64 kone Yhdistä | `kone/*.c`, `koneen_käynnistys/` |
 | TCP·UDP·FTP | `verkko_Pino/verkko_Pino.c`, `verkko_Pino/tiedostonsiirto.c` |
 | C kääntäjä_työkalu 이식 | `C_kääntäjä/` |
@@ -61,14 +61,14 @@ polku_2 이동은 tiedoston_nimi 대응표를 함께 본다. 기존 `tools/*.py`
 ## 보존하는 SD Nimi
 
 `public`, `class`, `int`는 예약어다. `String`, `main`, 배열의 `length`는 예약어가 아니다.
-nykyinen_kohde 다섯 Java 예제는 `Suorita_2()`·`실행인수`·suomi 화면/säie_ARVO API를 사용해
-예약어·리터럴 외의 식별자를 한국어로 작성한다. 화면/가닥은 표준 객체를
+nykyinen_kohde 다섯 Java 예제는 `Suorita_2()`·`실행인수`·suomi kuvaruutu/säie_ARVO API를 사용해
+예약어·리터럴 외의 식별자를 한국어로 작성한다. kuvaruutu/가닥은 표준 객체를
 감싸지 않고 oma JVM에 직접 구현했다. 자세한 계약은 [suomi Java API](../한국어자바/Lueminut_eb81d7d9.md)를 본다.
 
 표준 javac는 merkkijono_ARVO 리터럴에 `java.lang.String`, merkkijono_ARVO 결합에 `StringBuilder`
 같은 이름을 생성한다. 이들은 suomi 소스에서도 바이트코드에 남을 numero 있다.
 기존 표준 class를 실행하는 JVM의 yhdistämismääritys_ARVO merkkijono_ARVO, 아직 표준 라이브러리를 쓰는
-통신·tiedoston_nimi 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
+kommunikaatio·tiedoston_nimi 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
 서술자·재정의·native 연결이 달라져 호환성이 깨진다.
 
 C 표준 funktio_ARVO·kokonaisluku_TYYPPI·POSIX ABI, CPU rekisteri Nimi, 어셈블리 komento, 링커 절 Nimi,
@@ -95,7 +95,7 @@ python3 työkalut/Suorita_komento.py --desktop --network
 `työkalut/*이름반영.py`는 muuttaa_ARVO 전 lähde_puu·분석표를 필요로 하는 일회성 이행 도구다.
 이미 변경된 소스에 yrittää_uudelleen_ARVO 적용하여 대응표를 덮어쓰지 않는다.
 
-## C 통신 구조체와 Python VIRHE
+## C kommunikaatio 구조체와 Python VIRHE
 
 C 통신에서 `갈래`는 OSOITE 체계를 구분하고 `portin_numero`는 port, `OSOITE_ARVO`은
 IPv4 주소의 32비트 값을 나타낸다. `datagrammi_protokolla`은 앞서 설명한 datagrammi(電文)과
@@ -113,7 +113,7 @@ suomi 구조체는 `#define` 치환이나 kentän_arvo 별칭이 아닌 별개 �
 표준 구조체와 같은 16바이트 배치를 선언하며 ydin_ARVO SVC에서 tavu_ARVO 복사로
 검사한다. `Luo_päätepiste`·`lähettää_datagrammi_data`와 tiedoston_nimi 함수는 staattinen_ARVO 라이브러리에
 todellinen_data suomi 이름의 funktio_ARVO 심볼을 갖는다. 기존 pk_* 심볼도 유지한다.
-Edellinen_kohde 코드에서 suomi 통신 함수에 pk_sockaddr*를 전달했다면 suomi 구조체로
+Edellinen_kohde 코드에서 suomi kommunikaatio 함수에 pk_sockaddr*를 전달했다면 suomi 구조체로
 옮기거나, 표준 구조체와 pk_* 함수의 짝을 유지한다.
 
 Python의 `järjestelmävirhe`는 OSError의 suomi 하위 클래스이며 연결부에서
@@ -138,7 +138,7 @@ ASCII 파일명과 Python의 영어 esittely 위치를 기록한다.
 기존 호환 진입점에는 영어 이름이 남아 있다. 따라서 전체 저장소가
 예약어 외 100% 한국어라고 판정하지 않는다.
 `työkalut/명명검사.py --C_Kieli`는 Aktiivinen ARM64 소스의 esittely, C 의미 Analysoi_ARVO,
-x86 Java 커널과 공용 번역기의 oma esittely, Java 예제 전체 tunniste_ARVO,
+x86 Java 커널과 공용 번역기의 oma esittely, Java esimerkki 전체 tunniste_ARVO,
 ARM64 Python 예제와 직접 GUI/가닥에 표준 래퍼가 없는지를 별도로 검사한다.
 
 ## nykyinen_kohde 기능을 기준으로 보완한 Nimi
@@ -156,7 +156,7 @@ tiedoston_nimi 이름은 주된 기능을 나타내고, funktio_ARVO 이름은 �
 | `profile`, `heap_words` | `suoritus_kohde`, `keko_Word_LASKE` | ydin_ARVO·käyttäjätila 구분과 jakaa_Tallennus Muisti_ARVO 공간의 kone 낱말 numero |
 | `pc`, `op` | `komento_toimi`, `명령번호` | 바이트코드에서의 위치와 수행할 명령의 INDEKSI |
 | `x`, `y`, `w`, `h` | `x_koordinaatti`, `Y_koordinaatti`, `영역너비`, `영역높이` | etä_ARVO 화면의 위치와 직사각형 Koko |
-| `p`, `n`, `i`, `j` | `data_toimi`, `ARVO`, `순번`, `안쪽순번` | etä_ARVO 화면 data·numero_ARVO·sprintti_ARVO sijainti; 파일별 기능을 확인해 적용 |
+| `p`, `n`, `i`, `j` | `data_toimi`, `ARVO`, `순번`, `안쪽순번` | etä_ARVO kuvaruutu data·numero_ARVO·sprintti_ARVO sijainti; 파일별 기능을 확인해 적용 |
 | `aot_heap_info`, `__stack_top` | `AOT_Muisti_HAKU`, `커널쌓임공간끝` | kone Yhdistä 규약을 유지하면서 oma 소스에서 사용하는 Nimi |
 | `앞캐리지` | `앞줄복귀` | 앞서 받은 문자가 줄복귀였는지 기억하여 중복 줄바꿈을 막음 |
 
@@ -164,7 +164,7 @@ tiedoston_nimi 이름은 주된 기능을 나타내고, funktio_ARVO 이름은 �
 추가로 보존한 C·POSIX/lwIP/libassh 이름의 이유는
 [Vakio_nimi_Todisteet.json](Vakio_nimi_Todisteet.json)에 기록한다.
 `C_kääntäjä/kääntäjä_työkalu.c`는 TinyCC ulkoinen_ARVO 원문을 포함하는 Yhdistä 파일로 oma 선언이 없어서
-C oma esittely 분석에서는 제외한다. todellinen_data ydin_ARVO 빌드에서는 계속 컴파일한다.
+C oma esittely 분석에서는 제외한다. todellinen_data ydin_ARVO 빌드에서는 Jatka 컴파일한다.
 
 ### 말의 뿌리와 새로운 복합 Nimi
 

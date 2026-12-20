@@ -7,7 +7,7 @@ public final class 명령해석기 {
     static boolean 앞줄;
     static void 원바이트(int VALUE) { ploča.직렬쓰기(VALUE); }
     static int 줄읽기() { return redak_urednik.Čitaj(); }
-    static boolean 나누기(int Veličina) {
+    static boolean znak_dijeljenja(int Veličina) {
         int Pozicija = 0, 끝 = 0; token_COUNT = 0;
         while (Pozicija < Veličina) {
             while (Pozicija < Veličina && (Linija[Pozicija] == 32 || Linija[Pozicija] == 9)) Pozicija++;
@@ -61,14 +61,14 @@ public final class 명령해석기 {
         int mjera = Putanja(1); if (mjera < 0) { GRESKA(mjera); return; }
         uređivati_naziv_dužina = dužina_VALUE[1];
         for (int Loop_INDEX = 0; Loop_INDEX < uređivati_naziv_dužina; Loop_INDEX++) uređivati_naziv[Loop_INDEX] = token_VALUE[시작점[1] + Loop_INDEX];
-        단말.Piši("EDIT: Fajl 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
+        단말.Piši("EDIT: Fajl 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(Maksimum 16384바이트)\n");
         int Veličina = 0;
         while (true) {
-            단말.Piši("edit> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Piši("EDIT CANCELLED\n"); return; }
-            if (입력 == 1 && Linija[0] == '.') break;
-            if (입력 + 1 > Uređivano_TOC.length - Veličina) { 단말.Piši("EDIT CANCELLED: file too large\n"); return; }
-            for (int Loop_INDEX = 0; Loop_INDEX < 입력; Loop_INDEX++) Uređivano_TOC[Veličina++] = Linija[Loop_INDEX];
+            단말.Piši("edit> "); int Ulaz = 줄읽기();
+            if (Ulaz < 0) { 단말.Piši("EDIT CANCELLED\n"); return; }
+            if (Ulaz == 1 && Linija[0] == '.') break;
+            if (Ulaz + 1 > Uređivano_TOC.length - Veličina) { 단말.Piši("EDIT CANCELLED: file too large\n"); return; }
+            for (int Loop_INDEX = 0; Loop_INDEX < Ulaz; Loop_INDEX++) Uređivano_TOC[Veličina++] = Linija[Loop_INDEX];
             Uređivano_TOC[Veličina++] = 10;
         }
         Memorija_Fajlovi.put_START(uređivati_naziv_dužina);
@@ -103,11 +103,11 @@ public final class 명령해석기 {
         단말.Piši("LOAD: 두 자리씩 십육진수를 입력하세요. .은 보존, Ctrl-C는 취소합니다\n");
         int Veličina = 0;
         while (true) {
-            단말.Piši("hex> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.Piši("LOAD CANCELLED\n"); return; }
-            if (입력 == 1 && Linija[0] == '.') break;
+            단말.Piši("hex> "); int Ulaz = 줄읽기();
+            if (Ulaz < 0) { 단말.Piši("LOAD CANCELLED\n"); return; }
+            if (Ulaz == 1 && Linija[0] == '.') break;
             int 앞 = -1;
-            for (int Loop_INDEX = 0; Loop_INDEX < 입력; Loop_INDEX++) {
+            for (int Loop_INDEX = 0; Loop_INDEX < Ulaz; Loop_INDEX++) {
                 if (Linija[Loop_INDEX] == 32 || Linija[Loop_INDEX] == 9) continue;
                 int VALUE = heksadecimalni_VALUE(Linija[Loop_INDEX]);
                 if (VALUE < 0 || Veličina >= Uređivano_TOC.length) { 단말.Piši("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.Piši("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.Piši("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.Piši("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.Piši("모서리 + 왼쪽 버튼 prevući_VALUE: Terminal Veličina promijeniti_VALUE; terminal size: COLUMN_VALUE/ROW_VALUE\n");
+        단말.Piši("모서리 + Lijevo 버튼 prevući_VALUE: Terminal Veličina promijeniti_VALUE; terminal size: COLUMN_VALUE/ROW_VALUE\n");
         단말.Piši("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.Piši("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.Piši("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -287,7 +287,7 @@ public final class 명령해석기 {
         else if (같음(0, "false")) mjera = 1;
         else if (같음(0, "history")) redak_urednik.program_LOG();
         else if (같음(0, "exit")) {
-            if (ljuska_sintaksa.깊이 > 0) { mjera = token_COUNT == 1 ? ljuska_sintaksa.stanje_VALUE : ljuska_Alati.cifra_VALUE(1); if (mjera < 0 || mjera > 255) mjera = 2; ljuska_sintaksa.skripta_završiti = true; }
+            if (ljuska_sintaksa.Dubina > 0) { mjera = token_COUNT == 1 ? ljuska_sintaksa.stanje_VALUE : ljuska_Alati.cifra_VALUE(1); if (mjera < 0 || mjera > 255) mjera = 2; ljuska_sintaksa.skripta_završiti = true; }
             else if (ploča.Terminal(2) != 0) Terminal(true);
             else 단말.Piši("Use Ctrl+A then X to stop QEMU.\n");
         }
@@ -317,7 +317,7 @@ public final class 명령해석기 {
         else if (같음(0, "gui") || 같음(0, "v")) { ploča.Terminal(9); desktop.Izvrši_komanda(); }
         else if (같음(0, "c")) jezgro.씨시험();
         else if (같음(0, "tasks") || 같음(0, "t")) jezgro.작업시험();
-        else if (같음(0, "g")) jezgro.화면();
+        else if (같음(0, "g")) jezgro.Ekran();
         else if (같음(0, "selftest") || 같음(0, "u")) jezgro.사용자시험();
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = ploča.niz_korisnik_program(0); if (처리값 == 0) 단말.Piši("ELF DEMO PASS\n"); else GRESKA(처리값);
@@ -332,7 +332,7 @@ public final class 명령해석기 {
         else if (같음(0, "samples")) { paket.Pripremiti(); 단말.Piši("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
             int Jezik = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (token_COUNT != 2 || Jezik < 0) 단말.Piši("example java|c|python: Ispis, Fajl, 네트워크, 그래픽, Java Swing prozor 예제\n");
+            if (token_COUNT != 2 || Jezik < 0) 단말.Piši("example java|c|python: Ispis, Fajl, 네트워크, 그래픽, Java Swing prozor Primjeri\n");
             else { int 처리값 = 예제꾸러미.instalirati_VALUE(Jezik); if (처리값 < 0) { GRESKA(처리값); if (처리값 == -28) 단말.Piši("RAM full: remove unused files, then retry example\n"); } else 단말.Piši("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {

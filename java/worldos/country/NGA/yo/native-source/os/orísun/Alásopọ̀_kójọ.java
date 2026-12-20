@@ -58,12 +58,12 @@ public final class Alásopọ̀_kójọ {
     static int ọ̀gbà_àdírẹ́ẹ̀sì(int èkù_iye) { int ààyè_ìfàyọkàsí_ìgbéwọlé = wá_atọ̀ka_àkóónú(èkù_iye); return ààyè_ìfàyọkàsí_ìgbéwọlé < 0 ? -9 : 받은주소[ààyè_ìfàyọkàsí_ìgbéwọlé]; }
     static int 상대접속번호(int èkù_iye) { int ààyè_ìfàyọkàsí_ìgbéwọlé = wá_atọ̀ka_àkóónú(èkù_iye); return ààyè_ìfàyọkàsí_ìgbéwọlé < 0 ? -9 : 받은접속번호[ààyè_ìfàyọkàsí_ìgbéwọlé]; }
 
-    static void 바깥머리(int 종류, boolean àtagbà_iye) {
+    static void 바깥머리(int ẹka, boolean àtagbà_iye) {
         for (int wá_atọ̀ka_àkóónú = 0; wá_atọ̀ka_àkóónú < 6; wá_atọ̀ka_àkóónú++) {
             출력틀[wá_atọ̀ka_àkóónú] = àtagbà_iye ? 255 : 찾은장치[wá_atọ̀ka_àkóónú];
             출력틀[6 + wá_atọ̀ka_àkóónú] = Alásopọ̀_adarí_aláìrídìmú.ohun_èlò_àdírẹ́ẹ̀sì[wá_atọ̀ka_àkóónú];
         }
-        넣기16(출력틀, 12, 종류);
+        넣기16(출력틀, 12, ẹka);
     }
     static void 주소요청(int èbúté_iye) {
         바깥머리(0x0806, true);
@@ -78,14 +78,14 @@ public final class Alásopọ̀_kójọ {
     static void Ìlànà_àdírẹ́ẹ̀sì(int gígùn_iye) {
         if (gígùn_iye < 42 || nọ́ńbà_odindi_16(입력틀, 14) != 1 || nọ́ńbà_odindi_16(입력틀, 16) != 0x0800
             || 입력틀[18] != 6 || 입력틀[19] != 4 || nọ́ńbà_odindi_32(입력틀, 38) != 내주소) { 폐기수++; return; }
-        int 종류 = nọ́ńbà_odindi_16(입력틀, 20), ọ̀gbà_iye = nọ́ńbà_odindi_32(입력틀, 28);
-        if (종류 == 2 && ọ̀gbà_iye == 찾을주소) {
+        int ẹka = nọ́ńbà_odindi_16(입력틀, 20), ọ̀gbà_iye = nọ́ńbà_odindi_32(입력틀, 28);
+        if (ẹka == 2 && ọ̀gbà_iye == 찾을주소) {
             for (int wá_atọ̀ka_àkóónú = 0; wá_atọ̀ka_àkóónú < 6; wá_atọ̀ka_àkóónú++) {
                 if (입력틀[6 + wá_atọ̀ka_àkóónú] != 입력틀[22 + wá_atọ̀ka_àkóónú] || 입력틀[32 + wá_atọ̀ka_àkóónú] != Alásopọ̀_adarí_aláìrídìmú.ohun_èlò_àdírẹ́ẹ̀sì[wá_atọ̀ka_àkóónú]) return;
             }
             for (int wá_atọ̀ka_àkóónú = 0; wá_atọ̀ka_àkóónú < 6; wá_atọ̀ka_àkóónú++) 찾은장치[wá_atọ̀ka_àkóónú] = 입력틀[22 + wá_atọ̀ka_àkóónú];
             찾은주소 = ọ̀gbà_iye;
-        } else if (종류 == 1) {
+        } else if (ẹka == 1) {
             바깥머리(0x0806, false);
             넣기16(출력틀, 14, 1); 넣기16(출력틀, 16, 0x0800);
             출력틀[18] = 6; 출력틀[19] = 4; 넣기16(출력틀, 20, 2);

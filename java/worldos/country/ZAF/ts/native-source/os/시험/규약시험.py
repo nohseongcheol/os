@@ -6,7 +6,7 @@ import socket
 import threading
 from 사용자통신시험 import 가상기계
 
-위치 = Path(__file__).resolve().parents[1]
+Xiyimo = Path(__file__).resolve().parents[1]
 
 def 실행():
     결과 = {}
@@ -28,7 +28,7 @@ def 실행():
     일꾼.start()
     try:
         for 종류 in ('elf', 'iso'):
-            기계 = 가상기계(위치 / ('build/kernel.' + 종류), 종류)
+            기계 = 가상기계(Xiyimo / ('build/kernel.' + 종류), 종류)
             try:
                 for 반복 in range(2):
                     기계.명령('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
@@ -43,14 +43,14 @@ def 실행():
                 기계.명령('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 기계.명령('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 결과[종류] = 기계.기록.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX 파일/공유 위치/삭제 수명/주소 보호/UDP/표준 입력/기존 Java', flush=True)
+                print('PASS:', 종류, 'POSIX Fayili/공유 Xiyimo/삭제 수명/주소 보호/UDP/표준 Xinghenisiwa/기존 Java', flush=True)
             finally:
-                기계.닫기()
+                기계.Pfala()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료
     finally:
         끝냄.set(); 일꾼.join(timeout=2); 서버.close()
     결과['host_datagrams'] = [자료.decode() for 자료 in 받은자료]
-    (위치 / 'build/규약시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+    (Xiyimo / 'build/규약시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':
     실행()

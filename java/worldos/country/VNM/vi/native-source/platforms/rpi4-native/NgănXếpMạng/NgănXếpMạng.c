@@ -309,3 +309,20 @@ int đọcThửPhảnHồi(unsigned giáTrịMục) {
     xemXétMạng();
     return giáTrịMục == 0 ? trạngTháiPhảnHồi : giáTrịMục == 1 ? (int)thờiGianPhảnHồi : giáTrịMục == 2 ? (int)dãyPhảnHồi : -22;
 }
+
+extern __typeof__(chuẩnBịMạng) network_init __attribute__((alias("chuẩnBịMạng")));
+extern __typeof__(chấpNhậnMạngGọn) net_accept __attribute__((alias("chấpNhậnMạngGọn")));
+extern __typeof__(ghiMạngGọn) net_write __attribute__((alias("ghiMạngGọn")));
+extern __typeof__(gửiĐiệnDữLiệu) net_sendto __attribute__((alias("gửiĐiệnDữLiệu")));
+extern __typeof__(kếtNốiMạngGọn) net_connect __attribute__((alias("kếtNốiMạngGọn")));
+extern __typeof__(lắngNgheMạngGọn) net_listen __attribute__((alias("lắngNgheMạngGọn")));
+extern __typeof__(nhậnĐiệnDữLiệu) net_recvfrom __attribute__((alias("nhậnĐiệnDữLiệu")));
+extern __typeof__(ràngBuộcMạngGọn) net_bind __attribute__((alias("ràngBuộcMạngGọn")));
+extern __typeof__(sốCổngMạng) net_port __attribute__((alias("sốCổngMạng")));
+extern __typeof__(sốCổngĐốiTác) net_peer_port __attribute__((alias("sốCổngĐốiTác")));
+extern __typeof__(tạoĐiểmCuốiỔCắmMạng) net_socket __attribute__((alias("tạoĐiểmCuốiỔCắmMạng")));
+extern __typeof__(xemXétMạng) network_poll __attribute__((alias("xemXétMạng")));
+extern __typeof__(đóngMạng) net_close __attribute__((alias("đóngMạng")));
+extern __typeof__(địaChỉĐốiTácMạngGọn) net_peer_address __attribute__((alias("địaChỉĐốiTácMạngGọn")));
+extern __typeof__(địaChỉỔCắmMạngDùngLại) net_reuse __attribute__((alias("địaChỉỔCắmMạngDùngLại")));
+extern __typeof__(đọcMạngGọn) net_read __attribute__((alias("đọcMạngGọn")));

@@ -3,7 +3,7 @@ package Ռուսաստան.JRusOS.միջուկ;
 
 import Ռուսաստան.JRusOS.기억공간.Հիշողություն_կառավարիչ;
 import Ռուսաստան.JRusOS.기억공간.էջ_կառավարիչ;
-import Ռուսաստան.JRusOS.입력.입력관리자;
+import Ռուսաստան.JRusOS.Մուտք.입력관리자;
 import Ռուսաստան.JRusOS.작업.Ընթացք_արժեք;
 import Ռուսաստան.JRusOS.작업.Ծրագրող;
 import Ռուսաստան.JRusOS.체계호출.체계호출;

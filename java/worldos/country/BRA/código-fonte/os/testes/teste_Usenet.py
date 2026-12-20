@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""real_dados ring 3 ELF/host UDP 왕복/proteger_VALOR erro/valor_temporal 제한/잘못된 ELF를 검증한다."""
+"""real_dados ring 3 ELF/host UDP 왕복/proteger_VALOR erro/valor_temporal valorLimite/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -17,14 +17,14 @@ posição = Path(__file__).resolve().parents[1]
 
 class VM:
     def __init__(self, caminho, Tipo_VALOR='elf', rede_VALOR=True, Armazenamento_meio=None):
-        self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
-        Diretório_VALOR = Path(self.임시.name)
+        self.valorTemporário = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
+        Diretório_VALOR = Path(self.valorTemporário.name)
         self.LOG_linha = bytearray()
-        self.직렬 = socket.socket(socket.AF_UNIX)
+        self.valorDaPortaSérie = socket.socket(socket.AF_UNIX)
         self.monitor_VALOR = socket.socket(socket.AF_UNIX)
-        직렬경로, monitor_caminho = Diretório_VALOR / 'serial.sock', Diretório_VALOR / 'monitor.sock'
+        caminhoDaPortaSérie, monitor_caminho = Diretório_VALOR / 'serial.sock', Diretório_VALOR / 'monitor.sock'
         comando = ['qemu-system-i386', '-m', '64M', '-display', 'none', '-no-reboot', '-S',
-                '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
+                '-serial', 'unix:' + str(caminhoDaPortaSérie) + ',server,nowait',
                 '-monitor', 'unix:' + str(monitor_caminho) + ',server,nowait']
         comando += ['-netdev', 'user,id=net0', '-device', 'rtl8139,netdev=net0'] if rede_VALOR else ['-net', 'none']
         comando += ['-kernel', str(caminho)] if Tipo_VALOR == 'elf' else ['-cdrom', str(caminho), '-boot', 'd']
@@ -32,45 +32,45 @@ class VM:
             comando += ['-drive', 'file=' + str(Armazenamento_meio) + ',format=raw,if=ide,index=0']
         self.Processo_VALOR = subprocess.Popen(comando, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         try:
-            끝 = time.monotonic() + 10
-            while not (직렬경로.exists() and monitor_caminho.exists()):
+            extremidadeFinal = time.monotonic() + 10
+            while not (caminhoDaPortaSérie.exists() and monitor_caminho.exists()):
                 if self.Processo_VALOR.poll() is not None:
                     raise AssertionError(self.Processo_VALOR.stderr.read().decode())
-                if time.monotonic() > 끝: raise AssertionError('QEMU iniciar valor_temporal 초과')
+                if time.monotonic() > extremidadeFinal: raise AssertionError('QEMU iniciar valor_temporal 초과')
                 time.sleep(0.03)
-            self.직렬.connect(str(직렬경로))
+            self.valorDaPortaSérie.connect(str(caminhoDaPortaSérie))
             self.monitor_VALOR.connect(str(monitor_caminho))
-            self.직렬.setblocking(False)
+            self.valorDaPortaSérie.setblocking(False)
             self.monitor_VALOR.sendall(b'cont\n')
             self.estado_de_espera('jkoros> ')
         except BaseException:
             self.Fechar()
             raise
 
-    def estado_de_espera(self, 문구, iniciar=0, 제한=15):
-        끝 = time.monotonic() + 제한
-        while time.monotonic() < 끝:
-            if 문구.encode() in self.LOG_linha[iniciar:]:
+    def estado_de_espera(self, expressãoTextual, iniciar=0, valorLimite=15):
+        extremidadeFinal = time.monotonic() + valorLimite
+        while time.monotonic() < extremidadeFinal:
+            if expressãoTextual.encode() in self.LOG_linha[iniciar:]:
                 return self.LOG_linha[iniciar:].decode('utf-8', 'replace')
-            Leitura, _, _ = select.select([self.직렬], [], [], 0.1)
+            Leitura, _, _ = select.select([self.valorDaPortaSérie], [], [], 0.1)
             if Leitura:
-                dados = self.직렬.recv(65536)
+                dados = self.valorDaPortaSérie.recv(65536)
                 if not dados: break
                 self.LOG_linha.extend(dados)
             if self.Processo_VALOR.poll() is not None: break
-        raise AssertionError('aguarde_VALOR falha_VALOR: ' + 문구 + '\n' + self.LOG_linha.decode('utf-8', 'replace'))
+        raise AssertionError('aguarde_VALOR falha_VALOR: ' + expressãoTextual + '\n' + self.LOG_linha.decode('utf-8', 'replace'))
 
-    def comando(self, cadeia_VALOR, 기대):
+    def comando(self, cadeia_VALOR, expectativa):
         iniciar = len(self.LOG_linha)
-        self.직렬.sendall((cadeia_VALOR + '\n').encode())
+        self.valorDaPortaSérie.sendall((cadeia_VALOR + '\n').encode())
         resultado = self.estado_de_espera('jkoros> ', iniciar)
-        for 문구 in 기대:
-            assert 문구 in resultado, (cadeia_VALOR, 문구, resultado)
+        for expressãoTextual in expectativa:
+            assert expressãoTextual in resultado, (cadeia_VALOR, expressãoTextual, resultado)
         assert 'PANIC' not in resultado, resultado
         return resultado
 
     def Fechar(self):
-        self.직렬.close()
+        self.valorDaPortaSérie.close()
         self.monitor_VALOR.close()
         if self.Processo_VALOR.poll() is None:
             self.Processo_VALOR.terminate()
@@ -79,11 +79,11 @@ class VM:
                 self.Processo_VALOR.kill()
                 self.Processo_VALOR.wait()
         self.Processo_VALOR.communicate()
-        self.임시.cleanup()
+        self.valorTemporário.cleanup()
 
 
-def 보호커널(Diretório_VALOR):
-    사례들 = {
+def núcleoProtegido(Diretório_VALOR):
+    listaDeCasos = {
         'badmem': 'movl $7, 0x00100000',
         'badport': 'movw $0x3f8, %dx\noutb %al, %dx',
         'spin': '1: jmp 1b',
@@ -137,26 +137,26 @@ def 보호커널(Diretório_VALOR):
         negative: .long -1
         ''',
     }
-    항목들 = ['hello=' + str(posição / 'build/apps/hello.elf')]
-    for Nome, Conteúdo_VALOR in 사례들.items():
+    listaDeEntradas = ['hello=' + str(posição / 'build/apps/hello.elf')]
+    for Nome, Conteúdo_VALOR in listaDeCasos.items():
         códigoFonte = Diretório_VALOR / (Nome + '.s')
         códigoFonte.write_text('.code32\n.text\n.globl _start\n_start:\n' + Conteúdo_VALOR +
                        '\nmovl $99,%ebx\nxorl %eax,%eax\nint $0x80\n.section .note.GNU-stack,"",@progbits\n')
         subprocess.run(['as', '--32', '-o', str(Diretório_VALOR / (Nome + '.o')), str(códigoFonte)], check=True)
         subprocess.run(['ld', '-m', 'elf_i386', '-T', str(posição.parent / 'compiler/usuário_Link_Layout.ld'),
                         '-o', str(Diretório_VALOR / (Nome + '.elf')), str(Diretório_VALOR / (Nome + '.o'))], check=True)
-        항목들.append(Nome + '=' + str(Diretório_VALOR / (Nome + '.elf')))
+        listaDeEntradas.append(Nome + '=' + str(Diretório_VALOR / (Nome + '.elf')))
     TI_normal = bytearray((posição / 'build/apps/hello.elf').read_bytes())
-    변형들 = {}
-    inválido_RC = bytearray(TI_normal); inválido_RC[0] = 0; 변형들['badelf'] = inválido_RC
-    inválido_RC = bytearray(TI_normal); struct.pack_into('<I', inválido_RC, 24, 0x00100000); 변형들['badentry'] = inválido_RC
-    inválido_RC = bytearray(TI_normal); struct.pack_into('<I', inválido_RC, 28, 0x7fffffff); 변형들['badtable'] = inválido_RC
+    listaDeVariantes = {}
+    inválido_RC = bytearray(TI_normal); inválido_RC[0] = 0; listaDeVariantes['badelf'] = inválido_RC
+    inválido_RC = bytearray(TI_normal); struct.pack_into('<I', inválido_RC, 24, 0x00100000); listaDeVariantes['badentry'] = inválido_RC
+    inválido_RC = bytearray(TI_normal); struct.pack_into('<I', inválido_RC, 28, 0x7fffffff); listaDeVariantes['badtable'] = inválido_RC
     inválido_RC = bytearray(TI_normal); tabela_de_pesquisa = struct.unpack_from('<I', inválido_RC, 28)[0]
-    struct.pack_into('<I', inválido_RC, tabela_de_pesquisa + 20, 0x7fffffff); 변형들['badsize'] = inválido_RC
-    for Nome, dados in 변형들.items():
+    struct.pack_into('<I', inválido_RC, tabela_de_pesquisa + 20, 0x7fffffff); listaDeVariantes['badsize'] = inválido_RC
+    for Nome, dados in listaDeVariantes.items():
         ficheiro = Diretório_VALOR / (Nome + '.elf'); ficheiro.write_bytes(dados)
-        항목들.append(Nome + '=' + str(ficheiro))
-    subprocess.run([sys.executable, str(posição / 'ferramentas/BIND_empresa.py'), '-o', str(Diretório_VALOR / 'apps.bin')] + 항목들, check=True)
+        listaDeEntradas.append(Nome + '=' + str(ficheiro))
+    subprocess.run([sys.executable, str(posição / 'ferramentas/BIND_empresa.py'), '-o', str(Diretório_VALOR / 'apps.bin')] + listaDeEntradas, check=True)
     códigoFonte = Diretório_VALOR / 'apps.s'
     códigoFonte.write_text('.section .rodata.apps,"a"\n.globl app_blob_start,app_blob_end\napp_blob_start:\n.incbin "' +
                    str(Diretório_VALOR / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')
@@ -212,15 +212,15 @@ def Executar_comando():
             computador.comando('run hello', ['USER MODE ring 3', 'Exit: 0'])
             resultado['no_nic'] = computador.LOG_linha.decode()
         finally: computador.Fechar()
-        with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as 임시:
-            computador = VM(보호커널(Path(임시)), rede_VALOR=False)
+        with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as valorTemporário:
+            computador = VM(núcleoProtegido(Path(valorTemporário)), rede_VALOR=False)
             try:
                 for Nome, Estado_VALOR in [('badmem', 142), ('badport', 141), ('badptr', 0), ('badfile', 0), ('fault', 134),
                                    ('spin', 124), ('badelf', -8), ('badentry', -8), ('badtable', -8), ('badsize', -8)]:
                     computador.comando('run ' + Nome, ['Exit: ' + str(Estado_VALOR)])
                     computador.comando('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 resultado['protection'] = computador.LOG_linha.decode()
-                print('PASS: espaço_do_utilizador Memória_dados/hardware_porta 격리, 잘못된 ponteiro/ELF, CPU exceção, 무한 sprint_VALOR 제한', flush=True)
+                print('PASS: espaço_do_utilizador Memória_dados/hardware_porta 격리, 잘못된 ponteiro/ELF, CPU exceção, 무한 sprint_VALOR valorLimite', flush=True)
             finally:
                 (posição / 'build/Proteção_teste-last.log').write_bytes(computador.LOG_linha)
                 computador.Fechar()

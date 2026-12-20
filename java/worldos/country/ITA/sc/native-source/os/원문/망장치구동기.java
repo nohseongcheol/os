@@ -6,8 +6,8 @@ public final class 망장치구동기 {
     static int[] 장치주소 = new int[6];
     static int 송신수 = 0, 수신수 = 0, 오류수 = 0;
 
-    static int 설정읽기(int 장치번호, int 위치) {
-        장치.입출력정수쓰기(0xcf8, 0x80000000 | (장치번호 << 11) | 위치);
+    static int 설정읽기(int 장치번호, int logu) {
+        장치.입출력정수쓰기(0xcf8, 0x80000000 | (장치번호 << 11) | logu);
         return 장치.입출력정수읽기(0xcfc);
     }
 
@@ -31,38 +31,38 @@ public final class 망장치구동기 {
 
     static boolean 재설정() {
         장치.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int 시작 = 장치.밀리초();
+        int 시작 = 장치.millisegundu();
         while ((장치.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (장치.밀리초() - 시작 > 100) return false;
+            if (장치.millisegundu() - 시작 > 100) return false;
         수신위치 = 0; 송신칸 = 0;
         장치.입출력정수쓰기(입출력기준주소 + 0x30, 장치.통신기억());
         for (int 번호 = 0; 번호 < 4; 번호++) 장치.입출력정수쓰기(입출력기준주소 + 0x20 + 번호 * 4, 장치.통신기억() + 12288);
         장치.입출력짧은수쓰기(입출력기준주소 + 0x3c, 0);
         장치.입출력짧은수쓰기(입출력기준주소 + 0x3e, 0xffff);
         장치.입출력바이트쓰기(입출력기준주소 + 0x37, 0x0c);
-        장치.입출력정수쓰기(입출력기준주소 + 0x44, 0x0000e78a); // 자기주소/방송, wrap 연속 저장, 8KiB
+        장치.입출력정수쓰기(입출력기준주소 + 0x44, 0x0000e78a); // 자기주소/방송, wrap 연속 Sarva, 8KiB
         장치.입출력정수쓰기(입출력기준주소 + 0x40, 0x03000600);
         return true;
     }
 
-    static int 보내기(int[] 자료, int 길이) {
+    static int 보내기(int[] 자료, int Longària) {
         if (입출력기준주소 == 0) return -19;
-        if (길이 < 14 || 길이 > 1514) return -90;
+        if (Longària < 14 || Longària > 1514) return -90;
         int 상태포트 = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int 시작 = 장치.밀리초();
+        int 시작 = 장치.millisegundu();
         while ((장치.입출력정수읽기(상태포트) & 0x2000) == 0)
-            if (장치.밀리초() - 시작 > 100) return -110;
-        int Mannària = 길이 < 60 ? 60 : 길이;
+            if (장치.millisegundu() - 시작 > 100) return -110;
+        int Mannària = Longària < 60 ? 60 : Longària;
         for (int 번호 = 0; 번호 < Mannària; 번호++)
-            장치.기억쓰기(장치.통신기억() + 12288 + 번호, 번호 < 길이 ? 자료[번호] : 0);
+            장치.기억쓰기(장치.통신기억() + 12288 + 번호, 번호 < Longària ? 자료[번호] : 0);
         장치.입출력정수쓰기(상태포트, Mannària | 0x00080000);
-        시작 = 장치.밀리초();
+        시작 = 장치.millisegundu();
         while ((장치.입출력정수읽기(상태포트) & 0xe0008000) == 0)
-            if (장치.밀리초() - 시작 > 100) return -110;
+            if (장치.millisegundu() - 시작 > 100) return -110;
         if ((장치.입출력정수읽기(상태포트) & 0x8000) == 0) { 오류수++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;
-        return 길이;
+        return Longària;
     }
 
     static int 받기(int[] 자료) {
@@ -81,15 +81,15 @@ public final class 망장치구동기 {
             if (!재설정()) 입출력기준주소 = 0;
             return 0;
         }
-        int 길이 = Mannària - 4;
+        int Longària = Mannària - 4;
         if ((상태 & 1) != 0) {
-            for (int 번호 = 0; 번호 < 길이; 번호++) 자료[번호] = 장치.기억읽기(머리 + 4 + 번호);
+            for (int 번호 = 0; 번호 < Longària; 번호++) 자료[번호] = 장치.기억읽기(머리 + 4 + 번호);
             수신수++;
-        } else { 길이 = 0; 오류수++; }
+        } else { Longària = 0; 오류수++; }
         수신위치 = (수신위치 + Mannària + 4 + 3) & ~3;
         수신위치 &= 8191;
         장치.입출력짧은수쓰기(입출력기준주소 + 0x38, (수신위치 - 16) & 65535);
         장치.입출력짧은수쓰기(입출력기준주소 + 0x3e, 0x000f);
-        return 길이;
+        return Longària;
     }
 }

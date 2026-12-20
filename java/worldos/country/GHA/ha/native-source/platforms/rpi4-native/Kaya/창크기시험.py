@@ -73,12 +73,12 @@ def 창크기시험(너비, 높이, 결과경로):
                 assert Wuri_Daraja == 너비*높이, Wuri_Daraja
                 return zane_Daraja
 
-    def Bincika_pel(Mai_tsarawa_Daraja, 색):
+    def Bincika_pel(Mai_tsarawa_Daraja, launi):
         마감 = time.monotonic()+10
         while True:
             zane_Daraja = Hoton_digo_digo_Hoto()
-            if zane_Daraja.getpixel(Mai_tsarawa_Daraja) == 색: return zane_Daraja
-            if time.monotonic() > 마감: raise AssertionError((Mai_tsarawa_Daraja, zane_Daraja.getpixel(Mai_tsarawa_Daraja), 색))
+            if zane_Daraja.getpixel(Mai_tsarawa_Daraja) == launi: return zane_Daraja
+            if time.monotonic() > 마감: raise AssertionError((Mai_tsarawa_Daraja, zane_Daraja.getpixel(Mai_tsarawa_Daraja), launi))
 
     def lodawa_Fayiloli(Suna, Tarin_bayani): Gusar_da_Daraja.storbinary('STOR '+Suna, io.BytesIO(Tarin_bayani))
 
@@ -96,8 +96,8 @@ def 창크기시험(너비, 높이, 결과경로):
         na_nesa_Daraja.sendall(b'\0\0\0\0'+struct.pack('>BBBBHHHBBB3x', 32, 24, 0, 1, 255, 255, 255, 16, 8, 0))
         na_nesa_Daraja.sendall(struct.pack('>BBHii', 2, 0, 2, 0, -239))
         Bincika_pel((너비-1, 높이-1), (24, 32, 48))
-        def 숨고르기(초=.25):
-            끝=time.monotonic()+초
+        def 숨고르기(daƙiƙa=.25):
+            끝=time.monotonic()+daƙiƙa
             while time.monotonic()<끝:
                 for Faruwa,_ in mai_zabe_a916db4e.select(.02):
                     Tarin_bayani=Faruwa.fileobj.read(65536)
@@ -112,27 +112,27 @@ def 창크기시험(너비, 높이, 결과경로):
             Bincika_pel((taga[0],taga[1]),(32,80,144))
             zane_Daraja=Bincika_pel((taga[0]+taga[2]-1,taga[1]+taga[3]-1),(39,49,64))
             return zane_Daraja
-        def 모서리(방향):
-            return (taga[0]+(3 if 방향 in (1,3) else taga[2]-4),taga[1]+(3 if 방향<=2 else taga[3]-4))
-        def sakegirma_Jawo_abu(방향,차이,maɓali=1):
-            가,세=모서리(방향);가리키기(가,세,0);숨고르기()
+        def 모서리(jiha):
+            return (taga[0]+(3 if jiha in (1,3) else taga[2]-4),taga[1]+(3 if jiha<=2 else taga[3]-4))
+        def sakegirma_Jawo_abu(jiha,차이,maɓali=1):
+            가,세=모서리(jiha);가리키기(가,세,0);숨고르기()
             # 대각선 양방향 화살표의 흰 선과 반대 방향의 빈 점을 확인한다.
-            흰점=(가-7 if 방향 in (1,4) else 가+7,세-7)
+            흰점=(가-7 if jiha in (1,4) else 가+7,세-7)
             Bincika_pel(흰점,(255,255,255))
             가리키기(가,세,maɓali)
             끝가=max(0,min(너비-1,가+차이[0]));Ƙarshe_Tsaye=max(0,min(높이-1,세+차이[1]))
             가리키기(끝가,Ƙarshe_Tsaye,maɓali);가리키기(끝가,Ƙarshe_Tsaye,0);숨고르기()
             if maɓali==1:
                 왼,위,폭,Tsawo_Daraja=taga;오른,아래=왼+폭,위+Tsawo_Daraja
-                if 방향 in (1,3):왼=max(0,min(오른-360,왼+끝가-가))
+                if jiha in (1,3):왼=max(0,min(오른-360,왼+끝가-가))
                 else:오른=max(왼+360,min(너비,오른+끝가-가))
-                if 방향<=2:위=max(34,min(아래-216,위+Ƙarshe_Tsaye-세))
+                if jiha<=2:위=max(34,min(아래-216,위+Ƙarshe_Tsaye-세))
                 else:아래=max(위+216,min(높이,아래+Ƙarshe_Tsaye-세))
                 taga[:]=[왼,위,오른-왼,아래-위]
         Tabbatar_da_girma();assert manuni_ɓoyayye[0]
         sakegirma_Jawo_abu(4,(-100,-60),4);Tabbatar_da_girma() # 오른쪽 버튼은 크기를 바꾸지 않는다.
-        for 방향,차이 in ((4,(-120,-80)),(1,(24,16)),(2,(40,16)),(3,(24,32))):
-            sakegirma_Jawo_abu(방향,차이);Tabbatar_da_girma()
+        for jiha,차이 in ((4,(-120,-80)),(1,(24,16)),(2,(40,16)),(3,(24,32))):
+            sakegirma_Jawo_abu(jiha,차이);Tabbatar_da_girma()
         # 입력 중인 긴 한글 명령은 줄바꿈/가로 스크롤과 무관하게 그대로 실행된다.
         긴글='크기가 바뀌어도 입력한 한글 명령이 그대로 남습니다 '*3
         aika_SMS("echo '"+긴글+"'");숨고르기()

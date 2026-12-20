@@ -14,7 +14,7 @@ import tempfile
 import threading
 import time
 from 실행 import 명령
-from local_input import create
+from 언어입력 import 입력기만들기
 
 
 def 정확한값(소켓, 크기):
@@ -29,7 +29,7 @@ def 정확한값(소켓, 크기):
 class 글쇠판:
     def __init__(자신, 보내기, 입력방식알림=None):
         자신.바이트전송 = 보내기; 자신.보조글쇠 = set(); 자신.붙임판 = b''
-        자신.한글조합기 = create(보내기, Path(__file__).resolve().parents[1]); 자신.한글여부 = False; 자신.전환글쇠 = set()
+        자신.한글조합기 = 입력기만들기(보내기, Path(__file__).resolve().parents[1]); 자신.한글여부 = False; 자신.전환글쇠 = set()
         자신.유니코드입력 = None
         자신.입력방식알림 = 입력방식알림
         if 입력방식알림: 입력방식알림(False)
@@ -85,8 +85,8 @@ class 글쇠판:
         if 글자부호 > 0x10ffff or 0xd800 <= 글자부호 <= 0xdfff or 글쇠기호 >= 0xff00 and 글쇠기호 < 0x1000000: return
         if 제어글쇠 and 0x40 <= 글자부호 <= 0x7f: 자신.보내기(bytes([글자부호 & 31])); return
         if 글자부호 < 32: return
-        if 자신.한글여부 and 자신.보조글쇠 & {0xffea,0xfe03,0xff7e} and not 제어글쇠 and hasattr(자신.한글조합기, 'profile'):
-            if 자신.한글조합기.글쇠넣기(chr(글자부호), altgr=True): return
+        if 자신.한글여부 and 자신.보조글쇠 & {0xffea,0xfe03,0xff7e} and not 제어글쇠 and hasattr(자신.한글조합기, '설정'):
+            if 자신.한글조합기.글쇠넣기(chr(글자부호), 오른쪽보조=True): return
         앞부분 = b'\x1b' if 자신.보조글쇠 & {0xffe9, 0xffea} else b''
         if 자신.한글여부 and not 제어글쇠 and not 앞부분 and 32<=글자부호<127:
             글자값=chr(글자부호).upper() if 윗글쇠 else chr(글자부호)

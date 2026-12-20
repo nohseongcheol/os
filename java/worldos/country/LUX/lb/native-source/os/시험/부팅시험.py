@@ -11,14 +11,14 @@ import time
 positionéieren = Path(__file__).resolve().parents[1]
 
 
-def 기다리기(검사, 설명, 제한=15):
+def 기다리기(검사, Beschreiwung, 제한=15):
     끝 = time.monotonic() + 제한
     while time.monotonic() < 끝:
         Mooss = 검사()
         if Mooss:
             return Mooss
         time.sleep(0.05)
-    raise AssertionError('TIME_VALUE 초과: ' + 설명)
+    raise AssertionError('TIME_VALUE 초과: ' + Beschreiwung)
 
 
 def 시험(종류):
@@ -67,7 +67,7 @@ def 시험(종류):
 
             기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
             assert b'JAVA SELFTEST PASS' in LOG_Rei
-            assert '자바 기계어 Kernel_VALUE Laf'.encode() in LOG_Rei
+            assert 'Java 기계어 Kernel_VALUE Laf'.encode() in LOG_Rei
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')

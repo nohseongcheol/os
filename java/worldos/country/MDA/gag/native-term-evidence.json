@@ -38,5 +38,301 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "Kusurluk",
+      "파일": "Fayl",
+      "도구": "İnstrumentlär",
+      "취소": "Ret",
+      "경계": "graniţa",
+      "넷째": "dördüncü",
+      "다섯째": "beşinci",
+      "둘째": "ikinci",
+      "성공": "başarı",
+      "셋째": "üçüncü",
+      "소유자": "saabi",
+      "언어": "dil",
+      "이름": "Ad",
+      "첫째": "birinci",
+      "하나": "bir",
+      "단어": "söz",
+      "대상": "keez",
+      "둘": "iki",
+      "수": "nomer",
+      "시간": "vakıt",
+      "규칙": "kural",
+      "색": "renk",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_söz",
+      "test_언어": "test_dil"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "경계": [
+      "graniţa",
+      "wikt/boundary"
+    ],
+    "규칙": [
+      "kural",
+      "wikt-fr/40062121/1"
+    ],
+    "넷째": [
+      "dördüncü",
+      "wikt/fourth"
+    ],
+    "다섯째": [
+      "beşinci",
+      "wikt/fifth"
+    ],
+    "단어": [
+      "söz",
+      "wikt-native/Gagauz",
+      {
+        "entry_language": "Gagauz",
+        "form": "سوز",
+        "language": "trk-oat",
+        "relation": "inherited"
+      }
+    ],
+    "대상": [
+      "keez",
+      "wikt-native/Gagauz",
+      {
+        "entry_language": "Gagauz",
+        "form": "*keŕ",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "İnstrumentlär",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "iki",
+      "wikt-native/Gagauz",
+      {
+        "entry_language": "Gagauz",
+        "form": "*ẹk(k)i",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "ikinci",
+      "wikt/second"
+    ],
+    "색": [
+      "renk",
+      "wikt-fr/40002451/0"
+    ],
+    "성공": [
+      "başarı",
+      "wikt/success",
+      {
+        "entry_language": "Gagauz",
+        "form": "başarı",
+        "language": "tr",
+        "relation": "borrowed"
+      }
+    ],
+    "셋째": [
+      "üçüncü",
+      "wikt/third"
+    ],
+    "소유자": [
+      "saabi",
+      "wikt/owner",
+      {
+        "entry_language_code": "gag",
+        "form": "صاحب",
+        "language": "trk-oat",
+        "relation": "inherited"
+      }
+    ],
+    "수": [
+      "nomer",
+      "plm/37301377/gag-000"
+    ],
+    "시간": [
+      "vakıt",
+      "plm/28534963/gag-000"
+    ],
+    "언어": [
+      "dil",
+      "wikt/language"
+    ],
+    "이름": [
+      "Ad",
+      "wd/Q82799"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "birinci",
+      "wikt/first",
+      {
+        "entry_language": "Gagauz",
+        "form": "*bīrinč",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "bir",
+      "wikt/one",
+      {
+        "entry_language": "Gagauz",
+        "form": "بر",
+        "language": "trk-oat",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/boundary": {
+      "url": "https://en.wiktionary.org/wiki/boundary#English"
+    },
+    "wikt-fr/40062121/1": {
+      "entry": "règle",
+      "role": "규칙",
+      "translation_section": 1,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40062121"
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt-native/Gagauz/söz": {
+      "url": "https://en.wiktionary.org/wiki/s%C3%B6z#Gagauz",
+      "language": "gag"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Gagauz/keez": {
+      "url": "https://en.wiktionary.org/wiki/keez#Gagauz",
+      "language": "gag"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Gagauz/iki": {
+      "url": "https://en.wiktionary.org/wiki/iki#Gagauz",
+      "language": "gag"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "wikt-fr/40002451/0": {
+      "entry": "couleur",
+      "role": "색",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40002451"
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt/owner": {
+      "url": "https://en.wiktionary.org/wiki/owner#English"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_söz",
+      "subject_role": "단어",
+      "attestation": [
+        "söz",
+        "wikt-native/Gagauz",
+        {
+          "entry_language": "Gagauz",
+          "form": "سوز",
+          "language": "trk-oat",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Gagauz/söz": {
+          "url": "https://en.wiktionary.org/wiki/s%C3%B6z#Gagauz",
+          "language": "gag"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_dil",
+      "subject_role": "언어",
+      "attestation": [
+        "dil",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

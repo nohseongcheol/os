@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""실제 RFB 클라이언트로 QEMU 창의 한글/키/클립보드/마우스와 화면 전송을 검사한다."""
+"""실제 RFB 클라이언트로 QEMU 창의 한글/키/클립보드/마우스와 Экран 전송을 검사한다."""
 import hashlib
 import json
 import re
@@ -64,12 +64,12 @@ def 시작():
             변위=len(대화기록); 글자입력('clear\necho "VNC 한글 입력 😀"\n'); 까지('VNC 한글 입력 😀\r\n'.encode(),변위)
             변위=len(대화기록); 누름값(0xffe3); 누름값(ord('u')); 누름값(ord('u'),False); 누름값(0xffe3,False); 글자입력('echo CONTROL_OK\n'); 까지(b'\r\nCONTROL_OK\r\n',변위)
             # A shared clipboard is not a paste command. Require explicit Ctrl+Shift+V.
-            붙임판='echo "붙여넣기 완료"\n'.encode(); 변위=len(대화기록)
+            붙임판='echo "Қўйиш 완료"\n'.encode(); 변위=len(대화기록)
             접속자.sendall(struct.pack('>B3xI',6,len(붙임판))+붙임판)
             for 사건,_ in 준비살피미.select(.15):
                 자료덩이=사건.fileobj.read(4096)
                 if 자료덩이: 대화기록.extend(자료덩이)
-            assert '붙여넣기 완료'.encode() not in 대화기록[변위:]
+            assert 'Қўйиш 완료'.encode() not in 대화기록[변위:]
             누름값(0xffe3); 누름값(0xffe1); 누름값(ord('v')); 누름값(ord('v'),False); 누름값(0xffe1,False); 누름값(0xffe3,False)
             # The prompt follows the guest's terminal redraw after command completion.
             까지('\r\n붙여넣기 완료\r\njkoros-native> '.encode(),변위)
@@ -79,7 +79,7 @@ def 시작():
                 알림문=정확한값(접속자,1)[0]
                 if 알림문==2: continue
                 if 알림문==3:
-                    크기=struct.unpack('>I',정확한값(접속자,7)[3:])[0]; 정확한값(접속자,크기); continue
+                    Ўлчами=struct.unpack('>I',정확한값(접속자,7)[3:])[0]; 정확한값(접속자,Ўлчами); continue
                 assert 알림문==0,알림문
                 사각형들=struct.unpack('>H',정확한값(접속자,3)[1:])[0]
                 for _ in range(사각형들):

@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-13",
+  "hosted": {
+    "countries": 249,
+    "editions": 1578,
+    "isolated_jars": 1578,
+    "native_headers_compiled": 1578,
+    "distinct_headers_compiled": 357,
+    "generated_files_verified": 19282
+  },
+  "coverage": {
+    "languages": 777,
+    "editions": 1578,
+    "editions_without_english_fallback": 663,
+    "native_review_complete": 0,
+    "untranslated_concepts_in_edition_languages": 38734,
+    "all_language_etymologies_verified": false
+  },
+  "desktop_operation_names_added": 176,
+  "hosted_editions_without_english_fallback_before": 632,
+  "extension_role_table": {
+    "path": "native/inputs/extension-roles.tsv",
+    "source_identifiers": 359,
+    "entries_per_language": {
+      "en": 359,
+      "ja": 359,
+      "zh_Hans": 359,
+      "zh_Hant": 359,
+      "mr": 359,
+      "vi": 359,
+      "my": 30
+    },
+    "fresh_generation_and_cross_compilation": [
+      "GBR/en",
+      "JPN/ja",
+      "MMR/my",
+      "IND/mr",
+      "TWN/zh_Hant",
+      "VNM/vi",
+      "CHN/zh"
+    ]
+  },
+  "materialized": {
+    "editions_examined": 1827,
+    "editions_changed": 1465,
+    "files_changed": 29300,
+    "changes_on_second_pass": 0
+  },
+  "machine_entries": {
+    "editions": 1827,
+    "compatibility_exports": 231785,
+    "distinct_board_objects": 138,
+    "function_address_pairs": 2335
+  },
+  "native_posix": {
+    "editions": 1827,
+    "translation_units": 7308,
+    "distinct_compilations": 532,
+    "failures": []
+  },
+  "tests": {
+    "tests": 61,
+    "native/tests": 9,
+    "previously_failing_naming_cases": 14,
+    "current_unit_failures": 0
+  },
+  "lexeme_references": {
+    "ouvrir": "https://www.cnrtl.fr/etymologie/ouvrir",
+    "abrir": "https://dle.rae.es/abrir"
+  },
+  "hosted_posix_runtime": {
+    "distinct_interfaces_executed_on_files_and_unix_sockets": 357,
+    "distinct_cpp_headers_compiled": 357,
+    "test": "tests/test_posix_entries.py"
+  },
+  "source_audit": {
+    "passed": true,
+    "countries": 249,
+    "editions": 1578,
+    "languages": 777,
+    "generated_files_verified": 19282,
+    "linux_java_sources_checked": 3156,
+    "linux_java_sources_compiled": 3156,
+    "examples_compiled": 1578,
+    "native_editions_inspected": 1827,
+    "native_languages_inspected": 786,
+    "native_java_files_inspected": 294147,
+    "authorized_copyright_hashes_recorded": 0,
+    "functional_roles_reviewed": 3583,
+    "native_speaker_review_complete": 0,
+    "all_language_etymologies_verified": false,
+    "verified_lexeme_histories": 11,
+    "failures": [],
+    "path": "build/naming-review/audit.json"
+  }
+}

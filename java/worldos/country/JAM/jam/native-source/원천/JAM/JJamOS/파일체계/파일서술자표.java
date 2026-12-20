@@ -24,8 +24,8 @@ public final class 파일서술자표 {
         this.파일체계 = 파일체계;
     }
 
-    public int 열기(String 이름) {
-        파일체계.열린파일 열린파일 = 파일체계.열기(이름);
+    public int 열기(String niem) {
+        파일체계.열린파일 열린파일 = 파일체계.열기(niem);
         if (열린파일 == null) {
             return -2;
         }
@@ -134,7 +134,7 @@ public final class 파일서술자표 {
         return 항목.실행시닫기 ? 1 : 0;
     }
 
-    public 파일정보 정보(int 번호) {
+    public 파일정보 infamieshan(int 번호) {
         if (번호 >= 0 && 번호 <= 2) {
             return new 파일정보(0, 0020666);
         }

@@ -92,3 +92,5 @@ int பயனர்_தொடங்கு(int 미사용값) {
     }
     mp_deinit(); return நிலை_மதிப்பு_e10195a1;
 }
+
+extern __typeof__(பயனர்_தொடங்கு) user_start __attribute__((alias("பயனர்_தொடங்கு")));

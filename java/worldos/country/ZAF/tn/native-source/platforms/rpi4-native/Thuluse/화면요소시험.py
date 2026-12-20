@@ -7,7 +7,7 @@ from diragatsa_Taelo import 기준,Taelo
 def dirisa():
     목적위치=기준/'build/verification/swing';목적위치.mkdir(parents=True,exist_ok=True)
     mofuta_tsela=기준/'build/verification/new-java';mofuta_tsela.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(기준/'dist/jkoros-native-korean.jar'),'-d',str(mofuta_tsela),str(기준/'시험/자바/스윙시험.java'),str(기준/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(기준/'dist/jkoros-native-korean.jar'),'-d',str(mofuta_tsela),str(기준/'시험/Java/스윙시험.java'),str(기준/'시험/Java/한글창시험.java')])
     netefatso_pego={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest()};rekota_mola=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'
@@ -47,10 +47,10 @@ def dirisa():
             자료위치.stdin.write('누리'.encode());자료위치.stdin.flush()
             kgaola_Baya_ka_Tekatekanyo=time.monotonic()+.3
             while time.monotonic()<kgaola_Baya_ka_Tekatekanyo:mokgwakamogelo_tiragalo(.05)
-            결과=romela(tobetsa_konopo(200,255),'SWING CLICK 이름누리'.encode())
-            기다리기(b'true',len(rekota_mola)-len(결과))
+            botso=romela(tobetsa_konopo(200,255),'SWING CLICK 이름누리'.encode())
+            기다리기(b'true',len(rekota_mola)-len(botso))
             romela(tlhabanyetso_Boleng(1),b'TERMINAL FOCUS 2')
-            결과=setlhalosataelo('echo GUI_SUSPENDED_OK');assert b'GUI_SUSPENDED_OK' in 결과
+            botso=setlhalosataelo('echo GUI_SUSPENDED_OK');assert b'GUI_SUSPENDED_OK' in botso
             romela(tobetsa_konopo(180,12),b'TERMINAL FOCUS 1')
             kgaola_Baya_ka_Tekatekanyo=time.monotonic()+.3
             while time.monotonic()<kgaola_Baya_ka_Tekatekanyo:mokgwakamogelo_tiragalo(.05)

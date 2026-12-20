@@ -41,28 +41,28 @@ public final class 배정기 {
     public 과정 다음과정() {
         int 검사수 = 준비대기열.size();
         for (int 번호 = 0; 번호 < 검사수; 번호++) {
-            과정 다음 = 준비대기열.poll();
-            if (다음 != null && (다음.상태() == 과정상태.준비 || 다음.상태() == 과정상태.실행)) {
-                다음.상태설정(과정상태.실행);
-                준비대기열.offer(다음);
-                return 다음;
+            과정 Kan_itti_aanu = 준비대기열.poll();
+            if (Kan_itti_aanu != null && (Kan_itti_aanu.상태() == 과정상태.준비 || Kan_itti_aanu.상태() == 과정상태.실행)) {
+                Kan_itti_aanu.상태설정(과정상태.실행);
+                준비대기열.offer(Kan_itti_aanu);
+                return Kan_itti_aanu;
             }
         }
         return null;
     }
 
     public int 자식기다리기(과정 부모, int 자식식별자, boolean 기다리지않음) {
-        for (과정 후보 : 과정들.values()) {
-            if (후보.부모식별자() != 부모.식별자()) {
+        for (과정 ruuga : 과정들.values()) {
+            if (ruuga.부모식별자() != 부모.식별자()) {
                 continue;
             }
-            if (자식식별자 > 0 && 후보.식별자() != 자식식별자) {
+            if (자식식별자 > 0 && ruuga.식별자() != 자식식별자) {
                 continue;
             }
-            if (후보.상태() == 과정상태.종료) {
-                int 결과 = (후보.종료값() & 0xff) << 8;
-                과정들.remove(Integer.valueOf(후보.식별자()));
-                return 결과;
+            if (ruuga.상태() == 과정상태.종료) {
+                int Bu_aa = (ruuga.종료값() & 0xff) << 8;
+                과정들.remove(Integer.valueOf(ruuga.식별자()));
+                return Bu_aa;
             }
             return 기다리지않음 ? 0 : -11;
         }

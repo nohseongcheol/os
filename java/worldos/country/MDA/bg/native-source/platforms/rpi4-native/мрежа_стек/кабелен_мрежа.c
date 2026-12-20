@@ -82,7 +82,7 @@ static struct {
     unsigned char получавам[고리개수][размер_на_буфера];
     unsigned char изпращам[고리개수][размер_на_буфера];
     uint16_t използвам_стойност_84aa75c8, 생산;
-    int 물리주소, Подготвяне, 속도;
+    int 물리주소, Подготвяне, скорост;
     uint32_t 집계[5];
     uintptr_t проверявам_Следваща_артикул;
 } кабелен_стойност __attribute__((aligned(64)));
@@ -92,15 +92,15 @@ static void синхронизирам(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 #endif
 }
-static void Изостряне_кеш(void *данни, unsigned 길이, int получавам) {
+static void Изостряне_кеш(void *данни, unsigned дължина, int получавам) {
 #ifndef JKOROS_GENET_TEST
-    uintptr_t 끝 = (uintptr_t)данни + 길이;
+    uintptr_t 끝 = (uintptr_t)данни + дължина;
     for (uintptr_t адрес = (uintptr_t)данни & ~(uintptr_t)63; адрес < 끝; адрес += 64) {
         if (получавам) __asm__ volatile("dc ivac, %0" :: "r"(адрес) : "memory");
         else __asm__ volatile("dc cvac, %0" :: "r"(адрес) : "memory");
     }
 #else
-    (void)данни; (void)길이; (void)получавам;
+    (void)данни; (void)дължина; (void)получавам;
 #endif
     синхронизирам();
 }
@@ -191,8 +191,8 @@ int 유선장치있음(void) {
 err_t Подготвяне_кабелен_мрежа(struct netif *устройство_стойност) {
     unsigned char адрес[6];
     if (!유선장치있음() || !Табло_реален_адрес(адрес) || (адрес[0] & 1)) return ERR_IF;
-    unsigned 합 = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) 합 |= адрес[순번];
-    if (!합) return ERR_IF;
+    unsigned сума = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) сума |= адрес[순번];
+    if (!сума) return ERR_IF;
     memset(&кабелен_стойност, 0, sizeof(кабелен_стойност));
     유선저장기(GENET_INTRL2_CPU_SET_MASK) = UINT32_MAX;
     유선저장기(GENET_RX_DMA_CTRL) = 유선저장기(GENET_TX_DMA_CTRL) = 0;
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *устройство_стойност) {
         물리읽기(BRGPHY_MII_BMSR);
         int Състояние_стойност = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned метод_режим = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = метод_режим == 7 ? 1000 : метод_режим == 5 ? 100 : метод_режим == 2 ? 10 : 0;
-        кабелен_стойност.속도 = Състояние_стойност >= 0 && (Състояние_стойност & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (кабелен_стойност.속도) {
+        int скорост = метод_режим == 7 ? 1000 : метод_режим == 5 ? 100 : метод_режим == 2 ? 10 : 0;
+        кабелен_стойност.скорост = Състояние_стойност >= 0 && (Състояние_стойност & BRGPHY_BMSR_LINK) ? скорост : 0;
+        if (кабелен_стойност.скорост) {
             uint32_t Настройки = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Настройки &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Настройки | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Настройки = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Настройки | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Настройки | (скорост == 1000 ? GENET_UMAC_CMD_SPEED_1000 : скорост == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(устройство_стойност)) netif_set_link_up(устройство_стойност);
         } else if (netif_is_link_up(устройство_стойност)) netif_set_link_down(устройство_стойност);
     }
@@ -252,21 +252,21 @@ void 유선망살피기(struct netif *устройство_стойност) {
         unsigned позиционен_указател = кабелен_стойност.използвам_стойност_84aa75c8 % 고리개수;
         синхронизирам();
         uint32_t Състояние_стойност = 유선저장기(GENET_RX_DESC_STATUS(позиционен_указател));
-        unsigned 길이 = (Състояние_стойност & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((Състояние_стойност & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || 길이 < 16 || 길이 > 1538) кабелен_стойност.집계[4]++;
+        unsigned дължина = (Състояние_стойност & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
+        uint32_t граница = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((Състояние_стойност & (граница | GENET_RX_DESC_STATUS_RX_ERROR)) != граница || дължина < 16 || дължина > 1538) кабелен_стойност.집계[4]++;
         else {
-            Изостряне_кеш(кабелен_стойност.получавам[позиционен_указател], 길이, 1);
-            struct pbuf *данни = pbuf_alloc(PBUF_RAW, 길이 - 2, PBUF_POOL);
+            Изостряне_кеш(кабелен_стойност.получавам[позиционен_указател], дължина, 1);
+            struct pbuf *данни = pbuf_alloc(PBUF_RAW, дължина - 2, PBUF_POOL);
             if (!данни) кабелен_стойност.집계[4]++;
-            else if (pbuf_take(данни, кабелен_стойност.получавам[позиционен_указател] + 2, 길이 - 2) != ERR_OK || устройство_стойност->input(данни, устройство_стойност) != ERR_OK) {
+            else if (pbuf_take(данни, кабелен_стойност.получавам[позиционен_указател] + 2, дължина - 2) != ERR_OK || устройство_стойност->input(данни, устройство_стойност) != ERR_OK) {
                 pbuf_free(данни); кабелен_стойност.집계[4]++;
-            } else { кабелен_стойност.집계[0]++; кабелен_стойност.집계[1] += 길이 - 2; }
+            } else { кабелен_стойност.집계[0]++; кабелен_стойност.집계[1] += дължина - 2; }
         }
         받는주소(позиционен_указател); синхронизирам(); кабелен_стойност.използвам_стойност_84aa75c8++;
         유선저장기(GENET_RX_DMA_CONS_INDEX(고리번호)) = кабелен_стойност.използвам_стойност_84aa75c8;
     }
 }
 uint32_t 유선망집계(unsigned запис_стойност) {
-    return запис_стойност < 5 ? кабелен_стойност.집계[запис_стойност] : запис_стойност == 5 ? кабелен_стойност.속도 : запис_стойност == 6 ? кабелен_стойност.Подготвяне : 0;
+    return запис_стойност < 5 ? кабелен_стойност.집계[запис_стойност] : запис_стойност == 5 ? кабелен_стойност.скорост : запис_стойност == 6 ? кабелен_стойност.Подготвяне : 0;
 }

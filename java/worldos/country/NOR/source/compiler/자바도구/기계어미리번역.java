@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java time_VERDI 파일에서 독립 ARM64 커널용 C 원문을 만든다. vert JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Oversettelse_feil extends RuntimeException {
-        Oversettelse_feil(String 설명) { super(설명); }
+        Oversettelse_feil(String Beskrivelse) { super(Beskrivelse); }
     }
     static final class data_Leser {
         final byte[] data;
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (kommando_data.Posisjon % 4 != 0) kommando_data.한바이트();
                 int standardverdi = kommando_data.네바이트(); Utgang.add("a = POP();");
                 if (Kommando == 170) {
-                    int 아래 = kommando_data.네바이트(), 위 = kommando_data.네바이트(); long vare_ANTALL = (long)위 - 아래 + 1;
+                    int Nederst = kommando_data.네바이트(), Øverst = kommando_data.네바이트(); long vare_ANTALL = (long)Øverst - Nederst + 1;
                     if (vare_ANTALL < 1 || vare_ANTALL > (kommando_data.data.length - kommando_data.Posisjon) / 4) throw new Oversettelse_feil("switch klippe feil");
-                    for (long VERDI = 아래; VERDI <= 위; VERDI++) 분기넣기(Utgang, gren_Liste, Posisjon, kommando_data.네바이트(), "(int32_t)a == (" + VERDI + ")");
+                    for (long VERDI = Nederst; VERDI <= Øverst; VERDI++) 분기넣기(Utgang, gren_Liste, Posisjon, kommando_data.네바이트(), "(int32_t)a == (" + VERDI + ")");
                 } else {
                     int vare_ANTALL = kommando_data.네바이트(), frontkamera_data = 0;
                     if (vare_ANTALL < 0 || vare_ANTALL > (kommando_data.data.length - kommando_data.Posisjon) / 8) throw new Oversettelse_feil("switch Størrelse feil");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = 토막식.matcher(KILDE); StringBuffer KR = new StringBuffer();
         while (찾개.find()) {
-            String Navn = 찾개.group(), 새이름 = Navn;
+            String Navn = 찾개.group(), Nytt_navn = Navn;
             if (!Navn.startsWith("//") && !Navn.startsWith("/*") && !Navn.startsWith("\"") && !Navn.startsWith("'") && !공개이름.contains(Navn)) {
-                새이름 = navn_tabell.getOrDefault(Navn, Navn);
-                if (Navn.matches("a[0-9]+")) 새이름 = "Argumenter" + Navn.substring(1);
-                if (Navn.matches("b[0-9]+")) 새이름 = "gren" + Navn.substring(1);
+                Nytt_navn = navn_tabell.getOrDefault(Navn, Navn);
+                if (Navn.matches("a[0-9]+")) Nytt_navn = "Argumenter" + Navn.substring(1);
+                if (Navn.matches("b[0-9]+")) Nytt_navn = "gren" + Navn.substring(1);
                 if (범용표기) {
                     StringBuilder notasjon_VERDI = new StringBuilder();
-                    for (char tegn_VERDI : 새이름.toCharArray()) notasjon_VERDI.append(tegn_VERDI < 128 ? Character.toString(tegn_VERDI) : String.format(Locale.ROOT, "\\u%04x", (int)tegn_VERDI));
-                    새이름 = notasjon_VERDI.toString();
+                    for (char tegn_VERDI : Nytt_navn.toCharArray()) notasjon_VERDI.append(tegn_VERDI < 128 ? Character.toString(tegn_VERDI) : String.format(Locale.ROOT, "\\u%04x", (int)tegn_VERDI));
+                    Nytt_navn = notasjon_VERDI.toString();
                 }
             }
-            찾개.appendReplacement(KR, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(KR, Matcher.quoteReplacement(Nytt_navn));
         }
         찾개.appendTail(KR); return KR.toString();
     }
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (Kommando == 170 || Kommando == 171) {
                 while (kommando_data.Posisjon % 4 != 0) kommando_data.한바이트();
                 int standardverdi = Posisjon + kommando_data.네바이트(); gren_Liste.add(standardverdi); Linje.add("popl %eax");
-                int vare_ANTALL, 아래 = 0;
-                if (Kommando == 170) { 아래 = kommando_data.네바이트(); int 위 = kommando_data.네바이트(); long lengde_VERDI = (long)위 - 아래 + 1; if (lengde_VERDI < 1 || lengde_VERDI > (kommando_data.data.length - kommando_data.Posisjon) / 4) throw new Oversettelse_feil("switch klippe feil"); vare_ANTALL = (int)lengde_VERDI; }
+                int vare_ANTALL, Nederst = 0;
+                if (Kommando == 170) { Nederst = kommando_data.네바이트(); int Øverst = kommando_data.네바이트(); long lengde_VERDI = (long)Øverst - Nederst + 1; if (lengde_VERDI < 1 || lengde_VERDI > (kommando_data.data.length - kommando_data.Posisjon) / 4) throw new Oversettelse_feil("switch klippe feil"); vare_ANTALL = (int)lengde_VERDI; }
                 else { vare_ANTALL = kommando_data.네바이트(); if (vare_ANTALL < 0 || vare_ANTALL > (kommando_data.data.length - kommando_data.Posisjon) / 8) throw new Oversettelse_feil("switch Størrelse feil"); }
                 for (int 순번 = 0; 순번 < vare_ANTALL; 순번++) {
-                    int VERDI = Kommando == 170 ? 아래 + 순번 : kommando_data.네바이트(), mål_VERDI = Posisjon + kommando_data.네바이트(); gren_Liste.add(mål_VERDI);
+                    int VERDI = Kommando == 170 ? Nederst + 순번 : kommando_data.네바이트(), mål_VERDI = Posisjon + kommando_data.네바이트(); gren_Liste.add(mål_VERDI);
                     Collections.addAll(Linje,"cmpl $" + VERDI + ", %eax","je " + tusj_VERDI + "_b" + mål_VERDI);
                 }
                 Linje.add("jmp " + tusj_VERDI + "_b" + standardverdi);

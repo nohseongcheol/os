@@ -6,10 +6,10 @@ final class преобразувам_изключение {
     private преобразувам_изключение() {}
     public static В_И_изключение В_И(java.io.IOException ГРЕШКА) {
         if (ГРЕШКА instanceof В_И_изключение) return (В_И_изключение)ГРЕШКА;
-        if (ГРЕШКА instanceof java.net.SocketTimeoutException) return new почакай_време_на_изчакване_изключение("통신 대기시간을 넘었습니다.");
+        if (ГРЕШКА instanceof java.net.SocketTimeoutException) return new почакай_време_на_изчакване_изключение("Връзка 대기시간을 넘었습니다.");
         if (ГРЕШКА instanceof java.net.UnknownHostException) return new адрес_Търсене_изключение("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (ГРЕШКА instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 колона_стойност 수 없습니다.");
-        if (ГРЕШКА instanceof java.net.SocketException) return new 통신예외("통신 Свързване 작업 отказ_стойност: " + ГРЕШКА.getMessage());
+        if (ГРЕШКА instanceof java.net.SocketException) return new 통신예외("Връзка Свързване 작업 отказ_стойност: " + ГРЕШКА.getMessage());
         return new В_И_изключение("В_И 작업 отказ_стойност: " + ГРЕШКА.getMessage());
     }
     public static RuntimeException изпълнявам_команда(RuntimeException ГРЕШКА) {

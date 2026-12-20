@@ -11,3 +11,5 @@ int օգտվող_Մեկնարկ(int 전달값) {
 }
 void *memset(void *տվյալ_դիրք, int արժեք, size_t 항목수) { unsigned char *նպատակակետ_տվյալ = տվյալ_դիրք; while (항목수--) *նպատակակետ_տվյալ++ = արժեք; return տվյալ_դիրք; }
 void *memcpy(void *նպատակակետ_տվյալ, const void *տող_տվյալ, size_t 항목수) { unsigned char *첫째값 = նպատակակետ_տվյալ; const unsigned char *둘째값 = տող_տվյալ; while (항목수--) *첫째값++ = *둘째값++; return նպատակակետ_տվյալ; }
+
+extern __typeof__(օգտվող_Մեկնարկ) user_start __attribute__((alias("օգտվող_Մեկնարկ")));

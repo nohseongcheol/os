@@ -34,7 +34,7 @@ def Waihanga_kaiwhakamahi_wāhi(pūtake_ara, 저장소경로, 시언어번역기
         tauaha_ara = Path(작업경로)
         kawe_tono(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', tauaha_ara, '-sourcepath', tauaha_ara, '-d', tauaha_ara] +
-            [raraunga_tūranga for raraunga_tūranga in sorted((저장소경로 / 'os/kaiwhakamahi/자바').glob('*.java')) if raraunga_tūranga.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [raraunga_tūranga for raraunga_tūranga in sorted((저장소경로 / 'os/kaiwhakamahi/Java').glob('*.java')) if raraunga_tūranga.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         kawe_tono(['sh', 저장소경로 / 'compiler/미리번역.sh', '--entry', 'utauta_tāurunga.whakahaere',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(tauaha_ara.glob('*.class')))
     압축해제경로 = pūtake_ara / 'vendor/uzlib'

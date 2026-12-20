@@ -3,7 +3,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-위치 = Path(__file__).resolve().parents[1]
+بيهڪ = Path(__file__).resolve().parents[1]
 with tempfile.TemporaryDirectory(prefix='jkoros-packet-test-') as 임시:
     ڊائريڪٽري_قدر = Path(임시)
     경계 = ڊائريڪٽري_قدر / '시험장치.java'
@@ -17,5 +17,5 @@ class نيٽ_ورڪ_ڊرائيور {
     static int اي_ميل(int[] ڪوائف, int لمبائي_قدر) { حالیہ_قدر = ڪوائف.clone(); return لمبائي_قدر; }
 }''', encoding='utf-8')
     subprocess.run(['javac', '-encoding', 'UTF-8', '-d', str(ڊائريڪٽري_قدر), str(경계),
-                    str(위치 / 'ماخذ/نيٽ_ورڪ_اڀرڻ.java'), str(위치 / '시험/패킷시험.java')], check=True)
+                    str(بيهڪ / 'ماخذ/نيٽ_ورڪ_اڀرڻ.java'), str(بيهڪ / '시험/패킷시험.java')], check=True)
     subprocess.run(['java', '-cp', str(ڊائريڪٽري_قدر), '패킷시험'], check=True, timeout=10)

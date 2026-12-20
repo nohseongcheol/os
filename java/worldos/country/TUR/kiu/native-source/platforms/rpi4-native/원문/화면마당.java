@@ -58,7 +58,7 @@ public final class 화면마당 {
             if (입력 == 't' || 입력 == 'T') { 명령해석기.터미널(false); return; }
             if (입력 == 'q' || 입력 == 'Q' || 입력 == 27) break;
             if (입력 == 9 || 입력 == 'j') {
-                선택 = (선택 + 1) % 5; 그리기(선택, 상태); 단말.쓰기("GUI FOCUS "); 단말.수(선택); 단말.문자(10);
+                선택 = (선택 + 1) % 5; 그리기(선택, 상태); 단말.쓰기("GUI FOCUS "); 단말.hûmar(선택); 단말.문자(10);
             } else if (입력 == 13 || 입력 == 10) {
                 if (선택 == 4) { 명령해석기.터미널(false); return; }
                 int 결과;
@@ -69,7 +69,7 @@ public final class 화면마당 {
                 } else 결과 = 명령해석기.예제실행(12, "hello.py");
                 상태 = 결과 != 0 ? "PROGRAM FAILED" : 선택 == 0 ? "C++ FILE OK" : 선택 == 1 ? "UDP LOOPBACK OK" : 선택 == 2 ? "JAVA OK" : "MICROPYTHON OK";
                 그리기(선택, 상태);
-                단말.쓰기("GUI ACTION "); 단말.수(선택); 단말.쓰기(" RESULT "); 단말.수(결과); 단말.문자(10);
+                단말.쓰기("GUI ACTION "); 단말.hûmar(선택); 단말.쓰기(" RESULT "); 단말.hûmar(결과); 단말.문자(10);
             }
         }
         핵심.화면();

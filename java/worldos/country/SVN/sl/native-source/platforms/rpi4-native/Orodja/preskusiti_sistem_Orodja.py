@@ -54,8 +54,8 @@ def Zaženi():
         with most_Tip(številka_vrat,snemati=True,gost_naslov=ipTestText('10.0.2.20'),gostiti_naslov='127.0.0.2') as most_VALUE:
             Proces_VALUE=subprocess.Popen(Ukaz()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(nadzor_pot)]+most_VALUE.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             CHOOSE_element=selectors.DefaultSelector();CHOOSE_element.register(Proces_VALUE.stdout,selectors.EVENT_READ)
-            def sprejeti_sprejemati_prejeti_prejemati(oddaja_VALUE_487749b8,Zaženi=0,제한=45):
-                끝=time.monotonic()+제한
+            def sprejeti_sprejemati_prejeti_prejemati(oddaja_VALUE_487749b8,Zaženi=0,Meja=45):
+                끝=time.monotonic()+Meja
                 while oddaja_VALUE_487749b8 not in LOG_zapis[Zaženi:]:
                     if time.monotonic()>끝 or Proces_VALUE.poll() is not None:raise AssertionError('Missing '+repr(oddaja_VALUE_487749b8)+'\n'+LOG_zapis[Zaženi:].decode('utf-8','replace'))
                     for Ključ_VALUE,_ in CHOOSE_element.select(.1):

@@ -17,10 +17,10 @@ from 실행 import 명령
 from local_input import create
 
 
-def 정확한값(소켓, 크기):
+def 정확한값(소켓, 大細):
     자료 = bytearray()
-    while len(자료) < 크기:
-        조각 = 소켓.recv(크기 - len(자료))
+    while len(자료) < 大細:
+        조각 = 소켓.recv(大細 - len(자료))
         if not 조각: raise EOFError()
         자료.extend(조각)
     return bytes(자료)

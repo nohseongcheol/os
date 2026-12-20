@@ -38,5 +38,265 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Рекъезариял",
+      "오류": "ГъалатӀ",
+      "이름": "ЦӀар",
+      "파일": "Файл",
+      "도구": "ТӀагӀалаби",
+      "취소": "НахъчӀвазе",
+      "가운데": "цӏцӏороб",
+      "둘": "кӏиго",
+      "암호": "Парол",
+      "언어": "мацӏ",
+      "오른쪽": "кваранаб_рахъ",
+      "왼쪽": "квегІаб_рахъ",
+      "이유": "сабаб",
+      "초": "секунда",
+      "하나": "цо",
+      "까닭": "багьана",
+      "나라": "улка",
+      "단어": "рагӏи",
+      "셋째": "лъабабилеб",
+      "수": "номер",
+      "수량": "къадар",
+      "시간": "заман",
+      "예제": "мисал",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_рагӏи",
+      "test_언어": "test_мацӏ"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "цӏцӏороб",
+      "wikt/middle"
+    ],
+    "까닭": [
+      "багьана",
+      "plm/28592122/ava-000"
+    ],
+    "나라": [
+      "улка",
+      "wikt-native/Avar",
+      {
+        "entry_language": "Avar",
+        "form": "-",
+        "language": "trk",
+        "relation": "derived"
+      }
+    ],
+    "단어": [
+      "рагӏи",
+      "wikt-native/Avar"
+    ],
+    "도구": [
+      "ТӀагӀалаби",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "кӏиго",
+      "wikt/two",
+      {
+        "entry_language": "Avar",
+        "form": "*ḳi",
+        "language": "cau-ava-pro",
+        "relation": "derived"
+      }
+    ],
+    "셋째": [
+      "лъабабилеб",
+      "plm/28612062/ava-000"
+    ],
+    "수": [
+      "номер",
+      "plm/37301377/ava-000"
+    ],
+    "수량": [
+      "къадар",
+      "wikt-native/Avar",
+      {
+        "entry_language": "Avar",
+        "form": "قَدْر",
+        "language": "ar",
+        "relation": "derived"
+      }
+    ],
+    "시간": [
+      "заман",
+      "plm/28534963/ava-000",
+      {
+        "entry_language_code": "av",
+        "form": "زمان",
+        "language": "fa",
+        "relation": "derived"
+      }
+    ],
+    "암호": [
+      "Парол",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "мацӏ",
+      "wd/Q34770"
+    ],
+    "예제": [
+      "мисал",
+      "wikt-native/Avar",
+      {
+        "entry_language": "Avar",
+        "form": "مِثَال",
+        "language": "ar",
+        "relation": "derived"
+      }
+    ],
+    "오른쪽": [
+      "кваранаб рахъ",
+      "panlex/207/ava-000/199"
+    ],
+    "왼쪽": [
+      "квегІаб рахъ",
+      "panlex/207/ava-000/200"
+    ],
+    "이유": [
+      "сабаб",
+      "wikt/reason"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "초": [
+      "секунда",
+      "wikt/second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "цо",
+      "wikt/one",
+      {
+        "entry_language": "Avar",
+        "form": "*ci",
+        "language": "cau-ava-pro",
+        "relation": "derived"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt-native/Avar/улка": {
+      "url": "https://en.wiktionary.org/wiki/%D1%83%D0%BB%D0%BA%D0%B0#Avar",
+      "language": "av"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Avar/рагӏи": {
+      "url": "https://en.wiktionary.org/wiki/%D1%80%D0%B0%D0%B3%D3%8F%D0%B8#Avar",
+      "language": "av"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Avar/къадар": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BA%D1%8A%D0%B0%D0%B4%D0%B0%D1%80#Avar",
+      "language": "av"
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "wikt-native/Avar/мисал": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BC%D0%B8%D1%81%D0%B0%D0%BB#Avar",
+      "language": "av"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt/reason": {
+      "url": "https://en.wiktionary.org/wiki/reason#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_рагӏи",
+      "subject_role": "단어",
+      "attestation": [
+        "рагӏи",
+        "wikt-native/Avar"
+      ],
+      "sources": {
+        "wikt-native/Avar/рагӏи": {
+          "url": "https://en.wiktionary.org/wiki/%D1%80%D0%B0%D0%B3%D3%8F%D0%B8#Avar",
+          "language": "av"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_мацӏ",
+      "subject_role": "언어",
+      "attestation": [
+        "мацӏ",
+        "wd/Q34770"
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        }
+      }
+    }
   }
 }

@@ -34,8 +34,8 @@ public final class РобочеСередовище {
         });
     }
 
-    private void ПОМИЛКА(Exception exception) {
-        додати_в_кінець_списку(Мітка("error") + ": " + exception.toString() + "\n");
+    private void ПОМИЛКА(Exception виняток) {
+        додати_в_кінець_списку(Мітка("error") + ": " + виняток.toString() + "\n");
     }
 
     private void кнопка(JPanel Панель, String Ключ, Runnable Дія) {
@@ -48,7 +48,7 @@ public final class РобочеСередовище {
         try {
             вихіднийКод.setText(Files.readString(каталог.resolve(шлях.getText()), StandardCharsets.UTF_8));
             вихіднийКод.setCaretPosition(0);
-        } catch (Exception exception) { ПОМИЛКА(exception); }
+        } catch (Exception виняток) { ПОМИЛКА(виняток); }
     }
 
     private boolean Зберегти() {
@@ -58,7 +58,7 @@ public final class РобочеСередовище {
             Files.writeString(файл, вихіднийКод.getText(), StandardCharsets.UTF_8);
             додати_в_кінець_списку(Мітка("save") + ": " + файл + "\n");
             return true;
-        } catch (Exception exception) { ПОМИЛКА(exception); return false; }
+        } catch (Exception виняток) { ПОМИЛКА(виняток); return false; }
     }
 
     private int Виконати(List<String> команда) throws Exception {
@@ -92,7 +92,7 @@ public final class РобочеСередовище {
                     while (аналізаторАргументів.nextToken() != StreamTokenizer.TT_EOF) команда.add(аналізаторАргументів.sval);
                     Виконати(команда);
                 }
-            } catch (Exception exception) { ПОМИЛКА(exception); }
+            } catch (Exception виняток) { ПОМИЛКА(виняток); }
         });
     }
 
@@ -107,13 +107,13 @@ public final class РобочеСередовище {
     private void термінал() {
         try { new ProcessBuilder("xterm", "-fa", "monospace", "-fs", "12", "-e", "/bin/sh")
                 .directory(каталог.toFile()).start(); }
-        catch (Exception exception) { ПОМИЛКА(exception); }
+        catch (Exception виняток) { ПОМИЛКА(виняток); }
     }
 
     private void вибрати() {
-        JFileChooser chooser = new JFileChooser(каталог.toFile());
-        if (chooser.showOpenDialog(Вікно) == JFileChooser.APPROVE_OPTION) {
-            шлях.setText(chooser.getSelectedFile().getAbsolutePath());
+        JFileChooser діалогВиборуФайлу = new JFileChooser(каталог.toFile());
+        if (діалогВиборуФайлу.showOpenDialog(Вікно) == JFileChooser.APPROVE_OPTION) {
+            шлях.setText(діалогВиборуФайлу.getSelectedFile().getAbsolutePath());
             завантажитиДжерело();
         }
     }
@@ -122,7 +122,7 @@ public final class РобочеСередовище {
         try (Reader зчитувачТексту = new InputStreamReader(РобочеСередовище.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
             повідомлення.load(зчитувачТексту);
             Files.createDirectories(каталог);
-        } catch (Exception exception) { throw new IllegalStateException(exception); }
+        } catch (Exception виняток) { throw new IllegalStateException(виняток); }
         Вікно.setTitle(Мітка("workspace") + " · WorldOS " + Мітка("identity"));
         Вікно.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
         Вікно.addWindowListener(new WindowAdapter() {
@@ -150,12 +150,12 @@ public final class РобочеСередовище {
         Налаштування.add(new JLabel(Мітка("class"))); Налаштування.add(Назва);
         Налаштування.add(new JLabel(Мітка("arguments"))); Налаштування.add(аргументи);
         Панель.add(Налаштування);
-        JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(вихіднийКод), new JScrollPane(текстовеВиведення));
-        split.setResizeWeight(0.72);
+        JSplitPane розділенаПанель = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(вихіднийКод), new JScrollPane(текстовеВиведення));
+        розділенаПанель.setResizeWeight(0.72);
         Вікно.add(Панель, BorderLayout.NORTH);
-        Вікно.add(split, BorderLayout.CENTER);
+        Вікно.add(розділенаПанель, BorderLayout.CENTER);
         Панель.applyComponentOrientation(ComponentOrientation.getOrientation(Locale.forLanguageTag(Мітка("locale"))));
-        split.applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
+        розділенаПанель.applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         вихіднийКод.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         текстовеВиведення.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
@@ -164,7 +164,7 @@ public final class РобочеСередовище {
         Вікно.setLocationRelativeTo(null);
         Вікно.setVisible(true);
         завантажитиДжерело();
-        split.setDividerLocation(0.72);
+        розділенаПанель.setDividerLocation(0.72);
         додати_в_кінець_списку("OpenJDK " + System.getProperty("java.version") + " · " + System.getProperty("os.name") + "\n");
         додати_в_кінець_списку(Мітка("help") + "\n");
     }

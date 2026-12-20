@@ -238,3 +238,28 @@ meaisín_Word uirlis_GUI_SMS(meaisín_Word aitheantóir_VALUE,meaisín_Word ARRA
     for(meaisín_Word 순번=0;순번<mír_COUNT;순번++){unsigned carachtar_ionchódú=원본주소[순번+1];if(carachtar_ionchódú>=0xd800&&carachtar_ionchódú<=0xdbff&&순번+1<mír_COUNT){unsigned 낮은값=원본주소[++순번+1];if(낮은값<0xdc00||낮은값>0xdfff)return (uint32_t)-22;carachtar_ionchódú=0x10000+((carachtar_ionchódú-0xd800)<<10)+낮은값-0xdc00;}if(iontráil_COUNT==127)return (uint32_t)-22;sonraí[iontráil_COUNT++]=carachtar_ionchódú;}
     return (uint32_t)사용자호출(21,aitheantóir_VALUE,(meaisín_Word)sonraí,iontráil_COUNT,0,0,0);
 }
+
+extern __typeof__(uirlis_GUI) tool_gui __attribute__((alias("uirlis_GUI")));
+extern __typeof__(uirlis_GUI_SMS) tool_gui_text __attribute__((alias("uirlis_GUI_SMS")));
+extern __typeof__(uirlis_UDP_oscail) tool_udp_open __attribute__((alias("uirlis_UDP_oscail")));
+extern __typeof__(uirlis_UDP_port) tool_udp_port __attribute__((alias("uirlis_UDP_port")));
+extern __typeof__(uirlis_UDP_seol) tool_udp_send __attribute__((alias("uirlis_UDP_seol")));
+extern __typeof__(uirlis_UDP_seol_ADDRESS) tool_udp_send_address __attribute__((alias("uirlis_UDP_seol_ADDRESS")));
+extern __typeof__(uirlis_argóint) tool_argument __attribute__((alias("uirlis_argóint")));
+extern __typeof__(uirlis_carachtar) tool_character __attribute__((alias("uirlis_carachtar")));
+extern __typeof__(uirlis_dún) tool_close __attribute__((alias("uirlis_dún")));
+extern __typeof__(uirlis_nasc) tool_connect __attribute__((alias("uirlis_nasc")));
+extern __typeof__(uirlis_oscail) tool_open __attribute__((alias("uirlis_oscail")));
+extern __typeof__(uirlis_scríobh) tool_write __attribute__((alias("uirlis_scríobh")));
+extern __typeof__(uirlis_scríobh_beart) tool_write_byte __attribute__((alias("uirlis_scríobh_beart")));
+extern __typeof__(uirlis_sruth) tool_stream __attribute__((alias("uirlis_sruth")));
+extern __typeof__(도구밀리초) tool_millis __attribute__((alias("도구밀리초")));
+extern __typeof__(도구바이트읽기) tool_read_byte __attribute__((alias("도구바이트읽기")));
+extern __typeof__(도구분류) tool_kind __attribute__((alias("도구분류")));
+extern __typeof__(도구사각형) tool_rectangle __attribute__((alias("도구사각형")));
+extern __typeof__(도구인수개수) tool_argc __attribute__((alias("도구인수개수")));
+extern __typeof__(도구읽기) tool_read __attribute__((alias("도구읽기")));
+extern __typeof__(도구전문받기) tool_udp_recv __attribute__((alias("도구전문받기")));
+extern __typeof__(도구출력) tool_print __attribute__((alias("도구출력")));
+extern __typeof__(도구화면기다리기) tool_graphics_wait __attribute__((alias("도구화면기다리기")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

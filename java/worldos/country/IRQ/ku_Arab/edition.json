@@ -11,7 +11,7 @@
     "source/SystemCalls.java"
   ],
   "messages": "messages.properties",
-  "examples": "directory",
+  "examples": "پەلدانک",
   "posix": "posix-IRQ/SystemCalls.h",
   "identifiers": {
     "action": "action",
@@ -30,7 +30,7 @@
     "current": "current",
     "data": "data",
     "datagram": "datagram",
-    "directory": "directory",
+    "directory": "پەلدانک",
     "error": "error",
     "event": "event",
     "exception": "exception",
@@ -74,6 +74,16 @@
     "workspace": "Workspace",
     "write": "write"
   },
+  "posix_identifiers": {
+    "open": "SystemCalls_open",
+    "read": "SystemCalls_read",
+    "write": "SystemCalls_write",
+    "close": "SystemCalls_close",
+    "seek": "seek",
+    "sync": "SystemCalls_sync",
+    "remove": "SystemCalls_remove",
+    "connect": "SystemCalls_connect"
+  },
   "untranslated": [
     "action",
     "address",
@@ -91,7 +101,6 @@
     "current",
     "data",
     "datagram",
-    "directory",
     "error",
     "event",
     "exception",

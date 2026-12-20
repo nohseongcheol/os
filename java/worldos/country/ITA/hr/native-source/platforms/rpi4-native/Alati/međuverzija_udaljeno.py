@@ -1,4 +1,4 @@
-"""LGPL libassh와 MIT BearSSL을 각각 보존하여 재연결 가능한 정적 묶음을 만든다."""
+"""LGPL libassh와 MIT BearSSL을 각각 보존하여 재연결 가능한 Nepromjenjivo 묶음을 만든다."""
 from pathlib import Path
 import json
 import tempfile
@@ -22,10 +22,10 @@ def Create_udaljeno(akcija_korijen, kompilator_alat, Arhiva_alat, Postavke, Izvr
     Argumenti = Postavke + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', akcija_korijen / 'udaljeno_VALUE', '-I', Izlaz, '-I', sigurno_ljuska,
                     '-I', lozinka_VALUE / 'inc', '-I', lozinka_VALUE / 'src', '-isystem', '/usr/include/newlib']
-    def BIND_sudionik(Ime, put_Popis, 접두):
+    def BIND_sudionik(Ime, put_Popis, Prefiks):
         목적들 = []
         for PUTANJA in put_Popis:
-            odredište_VALUE = Izlaz / (접두 + PUTANJA.stem + '.o')
+            odredište_VALUE = Izlaz / (Prefiks + PUTANJA.stem + '.o')
             Izvrši_naredba([kompilator_alat] + Argumenti + ['-c', PUTANJA, '-o', odredište_VALUE])
             목적들.append(odredište_VALUE)
         with tempfile.TemporaryDirectory(dir=str(Izlaz)) as 임시:

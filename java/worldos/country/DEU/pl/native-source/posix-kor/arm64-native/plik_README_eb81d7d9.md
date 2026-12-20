@@ -23,6 +23,6 @@ polski·표준 구조체는 16바이트 ABI 배치를 공유하지만 서로 다
 lwIP TCP/UDP와 QEMU UART SLIP 연결을 사용한다. rzeczywisty_dane Pi 4 GENET 드라이버는 미지원이다.
 소켓도 rzeczywisty_dane FUNKCJA_WARTOŚĆ `Zamknij_Plik`로 닫는다.
 
-[사용법·architektura·한계](../../platforms/rpi4-native/README.md), [przestrzeń_użytkownika ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ nazwa_pliku 예제](../../platforms/rpi4-native/przestrzeń_użytkownika/PrzykładPliku.cpp), [UDP 루프백 예제](../../platforms/rpi4-native/przestrzeń_użytkownika/통신예제.cpp), [기존 jądro_WARTOŚĆ 내부 호출 testy](../../platforms/rpi4-native/testy/Plik_Połączenia.cpp)을 참고한다.
+[사용법·architektura·한계](../../platforms/rpi4-native/README.md), [przestrzeń_użytkownika ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ nazwa_pliku przykład](../../platforms/rpi4-native/przestrzeń_użytkownika/PrzykładPliku.cpp), [UDP 루프백 przykład](../../platforms/rpi4-native/przestrzeń_użytkownika/통신예제.cpp), [기존 jądro_WARTOŚĆ 내부 호출 testy](../../platforms/rpi4-native/testy/Plik_Połączenia.cpp)을 참고한다.
 
-C11/C++11의 한글 identyfikator_WARTOŚĆ·헤더 używać_WARTOŚĆ, SDK BLD_System, ELF 업로드·Wykonaj_polecenie, błąd/부분 We_Wy 처리는 [한글 materiał_pochodny 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 komunikacja 예제](../../platforms/rpi4-native/예제/한글코딩/Stream_WARTOŚĆ.c)도 제공한다.
+C11/C++11의 한글 identyfikator_WARTOŚĆ·헤더 używać_WARTOŚĆ, SDK BLD_System, ELF 업로드·Wykonaj_polecenie, błąd/부분 We_Wy 처리는 [한글 materiał_pochodny 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 komunikacja przykład](../../platforms/rpi4-native/przykład/한글코딩/Stream_WARTOŚĆ.c)도 제공한다.

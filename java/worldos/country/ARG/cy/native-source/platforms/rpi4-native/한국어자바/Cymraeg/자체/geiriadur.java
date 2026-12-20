@@ -7,7 +7,7 @@ public final class geiriadur {
     public String 넣기(String 열쇠, String VALUE) { return cofnod_VALUE.put(열쇠, VALUE); }
     public String FIND_cofnod(String 열쇠) { return cofnod_VALUE.get(열쇠); }
     public boolean 있는가(String 열쇠) { return cofnod_VALUE.containsKey(열쇠); }
-    public String 지우기(String 열쇠) { return cofnod_VALUE.remove(열쇠); }
+    public String Dileu(String 열쇠) { return cofnod_VALUE.remove(열쇠); }
     public int Maint() { return cofnod_VALUE.size(); }
     public void clirio_Cynnwys() { cofnod_VALUE.clear(); }
 }

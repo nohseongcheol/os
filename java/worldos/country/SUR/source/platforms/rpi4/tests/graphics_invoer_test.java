@@ -4,20 +4,20 @@ import java.awt.*;
 import java.awt.event.*;
 
 public class graphics_invoer_test {
-    private static boolean toets_invoer, 누름;
+    private static boolean toets_invoer, indrukwaarde;
     private static JFrame Venster;
 
     private static void bevestigen() {
-        if (toets_invoer && 누름) {
+        if (toets_invoer && indrukwaarde) {
             System.out.println("JKOROS_VNC_INPUT_PASS");
             Venster.dispose();
             try {
-                Class.forName("인사").getMethod("main", String[].class)
+                Class.forName("Begroeting").getMethod("main", String[].class)
                         .invoke(null, (Object) new String[0]);
                 SwingUtilities.invokeLater(() -> {
                     for (Window doel : Window.getWindows()) {
                         if (doel instanceof JFrame && doel.isVisible()
-                                && ((JFrame) doel).getTitle().equals("다국어 인사")) {
+                                && ((JFrame) doel).getTitle().equals("다국어 Begroeting")) {
                             doel.toFront();
                             new Thread(() -> {
                                 try {
@@ -32,7 +32,7 @@ public class graphics_invoer_test {
                             return;
                         }
                     }
-                    throw new AssertionError("인사 창이 표시되지 않았습니다");
+                    throw new AssertionError("Begroeting 창이 표시되지 않았습니다");
                 });
             } catch (Exception fout) {
                 throw new RuntimeException(fout);
@@ -45,7 +45,7 @@ public class graphics_invoer_test {
         SwingUtilities.invokeAndWait(() -> {
             Venster = new JFrame("QEMU 키보드·마우스 tests");
             JButton knop = new JButton("한글 scherm · 이 단추를 누르고 K를 invoer_WAARDE");
-            knop.addActionListener(Gebeurtenis -> { 누름 = true; bevestigen(); });
+            knop.addActionListener(Gebeurtenis -> { indrukwaarde = true; bevestigen(); });
             Venster.getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
                     .put(KeyStroke.getKeyStroke('k'), "키시험");
             Venster.getRootPane().getActionMap().put("키시험", new AbstractAction() {

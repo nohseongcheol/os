@@ -20,7 +20,7 @@ class экранға_шығару_Серверлер:
                 수신됨.append(('tcp',bytes(деректер)));자신.request.sendall(деректер)
         class 전문요청처리(socketserver.BaseRequestHandler):
             def handle(자신):
-                деректер,소켓=자신.request;수신됨.append(('udp',деректер));소켓.sendto(деректер,자신.client_address)
+                деректер,Сокет=자신.request;수신됨.append(('udp',деректер));Сокет.sendto(деректер,자신.client_address)
         자신.қосылым_Басқару=socketserver.ThreadingTCPServer(('127.0.0.1',TCP_протоколы_порт),연결요청처리)
         try:자신.전문제어=socketserver.ThreadingUDPServer(('127.0.0.1',пайдаланушы_датаграммасының_протоколы_порт),전문요청처리)
         except Exception:자신.қосылым_Басқару.server_close();raise

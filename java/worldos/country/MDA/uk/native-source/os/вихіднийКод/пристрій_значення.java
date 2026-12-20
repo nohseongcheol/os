@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** x86 명령과 물리 Адреса 접근만 담당하는 컴파일러의 제한된 native 경계. */
+/** x86 명령과 물리 Адреса 접근만 담당하는 컴파일러의 제한된 native кордон. */
 public final class пристрій_значення {
     public static native int Файл_Пам_ять();
     public static native int 자바파일묶음();
@@ -21,7 +21,7 @@ public final class пристрій_значення {
     public static native void Готувати_користувач_програма();
     public static native void користувач_очищати_Зміст();
     public static native int запускати_користувач_програма(int запис_адреса, int операнд_Стіс_адреса);
-    public static native int 밀리초();
+    public static native int мілісекунда();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

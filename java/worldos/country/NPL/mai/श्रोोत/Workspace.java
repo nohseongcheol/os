@@ -12,19 +12,19 @@ import javax.swing.*;
 
 /** WorldOS project-owned source. Standard Java API names are preserved. */
 public final class Workspace {
-    private final JFrame window = new JFrame();
+    private final JFrame विंडो = new JFrame();
     private final JTextArea श्रोोत = new JTextArea();
     private final JTextArea आउटपुट = new JTextArea();
     private final JTextField पथ = new JTextField("श्रोोत.java", 26);
     private final JTextField नाम = new JTextField("श्रोोत", 15);
     private final JTextField आर्गुमेंट्स = new JTextField(25);
-    private final Properties messages = new Properties();
+    private final Properties प्रणालीक_सन्देश = new Properties();
     private final Path निर्देशिका = Paths.get(System.getProperty("user.home"), "workspace");
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private volatile Process प्रक्रिया;
 
     private String लेबल(String key) {
-        return messages.getProperty(key, key);
+        return प्रणालीक_सन्देश.getProperty(key, key);
     }
 
     private void append(String पाठ) {
@@ -110,9 +110,9 @@ public final class Workspace {
         catch (Exception exception) { त्रुटि(exception); }
     }
 
-    private void choose() {
+    private void फ़ाइल_चुरू() {
         JFileChooser chooser = new JFileChooser(निर्देशिका.toFile());
-        if (chooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION) {
+        if (chooser.showOpenDialog(विंडो) == JFileChooser.APPROVE_OPTION) {
             पथ.setText(chooser.getSelectedFile().getAbsolutePath());
             लोड();
         }
@@ -120,12 +120,12 @@ public final class Workspace {
 
     private void initialize() {
         try (Reader reader = new InputStreamReader(Workspace.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
-            messages.load(reader);
+            प्रणालीक_सन्देश.load(reader);
             Files.createDirectories(निर्देशिका);
         } catch (Exception exception) { throw new IllegalStateException(exception); }
-        window.setTitle(लेबल("workspace") + " · WorldOS " + लेबल("identity"));
-        window.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-        window.addWindowListener(new WindowAdapter() {
+        विंडो.setTitle(लेबल("workspace") + " · WorldOS " + लेबल("identity"));
+        विंडो.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        विंडो.addWindowListener(new WindowAdapter() {
             @Override public void windowClosed(WindowEvent event) {
                 रोकू(); worker.shutdownNow(); System.exit(0);
             }
@@ -139,7 +139,7 @@ public final class Workspace {
         फाइल.add(new JLabel(लेबल("file"))); फाइल.add(पथ);
         पटल.add(फाइल);
         JPanel अओजारपट्टी = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        button(अओजारपट्टी, "open", () -> choose());
+        button(अओजारपट्टी, "open", () -> फ़ाइल_चुरू());
         button(अओजारपट्टी, "save", () -> सहेजू());
         button(अओजारपट्टी, "compile", () -> compile(false));
         button(अओजारपट्टी, "run", () -> compile(true));
@@ -152,17 +152,17 @@ public final class Workspace {
         पटल.add(जमावट);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(श्रोोत), new JScrollPane(आउटपुट));
         split.setResizeWeight(0.72);
-        window.add(पटल, BorderLayout.NORTH);
-        window.add(split, BorderLayout.CENTER);
+        विंडो.add(पटल, BorderLayout.NORTH);
+        विंडो.add(split, BorderLayout.CENTER);
         पटल.applyComponentOrientation(ComponentOrientation.getOrientation(Locale.forLanguageTag(लेबल("locale"))));
         split.applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         श्रोोत.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         आउटपुट.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         Dimension आकार = Toolkit.getDefaultToolkit().getScreenSize();
-        window.setSize(Math.min(1240, आकार.width - 40), Math.min(760, आकार.height - 60));
-        window.setLocationRelativeTo(null);
-        window.setVisible(true);
+        विंडो.setSize(Math.min(1240, आकार.width - 40), Math.min(760, आकार.height - 60));
+        विंडो.setLocationRelativeTo(null);
+        विंडो.setVisible(true);
         लोड();
         split.setDividerLocation(0.72);
         append("OpenJDK " + System.getProperty("java.version") + " · " + System.getProperty("os.name") + "\n");

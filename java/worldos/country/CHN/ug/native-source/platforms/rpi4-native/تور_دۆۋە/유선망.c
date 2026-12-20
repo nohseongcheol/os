@@ -191,8 +191,8 @@ int 유선장치있음(void) {
 err_t 유선망준비(struct netif *كۆچمە_قىممىتى) {
     unsigned char ئادرېس[6];
     if (!유선장치있음() || !سۇپا_ماشىنا_ئادرېس(ئادرېس) || (ئادرېس[0] & 1)) return ERR_IF;
-    unsigned 합 = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) 합 |= ئادرېس[순번];
-    if (!합) return ERR_IF;
+    unsigned يىغىندا = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) يىغىندا |= ئادرېس[순번];
+    if (!يىغىندا) return ERR_IF;
     memset(&유선, 0, sizeof(유선));
     유선저장기(GENET_INTRL2_CPU_SET_MASK) = UINT32_MAX;
     유선저장기(GENET_RX_DMA_CTRL) = 유선저장기(GENET_TX_DMA_CTRL) = 0;
@@ -228,9 +228,9 @@ err_t 유선망준비(struct netif *كۆچمە_قىممىتى) {
 }
 void 유선망살피기(struct netif *كۆچمە_قىممىتى) {
     if (!유선.تەييارلىماق) return;
-    uintptr_t 지금 = 보드밀리초();
-    if (지금 >= 유선.دەلىللىمەك_كېيىنكى_تۈر) {
-        유선.دەلىللىمەك_كېيىنكى_تۈر = 지금 + 500;
+    uintptr_t دەرھال = 보드밀리초();
+    if (دەرھال >= 유선.دەلىللىمەك_كېيىنكى_تۈر) {
+        유선.دەلىللىمەك_كېيىنكى_تۈر = دەرھال + 500;
         물리읽기(BRGPHY_MII_BMSR);
         int ھالەت_قىممىتى = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned ئۇسۇل_ھالەت = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
@@ -253,8 +253,8 @@ void 유선망살피기(struct netif *كۆچمە_قىممىتى) {
         ماسقەدەملەش();
         uint32_t ھالەت_قىممىتى = 유선저장기(GENET_RX_DESC_STATUS(ئورۇنلاشتۇرۇش_ئىندېكس));
         unsigned ئۇزۇنلۇق_قىممىتى = (ھالەت_قىممىتى & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((ھالەت_قىممىتى & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || ئۇزۇنلۇق_قىممىتى < 16 || ئۇزۇنلۇق_قىممىتى > 1538) 유선.집계[4]++;
+        uint32_t چېگرا = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((ھالەت_قىممىتى & (چېگرا | GENET_RX_DESC_STATUS_RX_ERROR)) != چېگرا || ئۇزۇنلۇق_قىممىتى < 16 || ئۇزۇنلۇق_قىممىتى > 1538) 유선.집계[4]++;
         else {
             تازىلاش_پاكىز_غەملەك(유선.받기[ئورۇنلاشتۇرۇش_ئىندېكس], ئۇزۇنلۇق_قىممىتى, 1);
             struct pbuf *مەلۇمات = pbuf_alloc(PBUF_RAW, ئۇزۇنلۇق_قىممىتى - 2, PBUF_POOL);

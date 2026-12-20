@@ -22,7 +22,7 @@ def Bajarish():
     가변매개함수 = set()
     나무들 = {}
     공용번역기들 = [repozitoriy_ildiz/'compiler/컴파일러.py', repozitoriy_ildiz/'compiler/기계어미리번역.py']
-    for yo_l in list((Project_ildiz/'Vositalar').glob('*.py')) + list((Project_ildiz/'예제').rglob('*.py')) + 공용번역기들:
+    for yo_l in list((Project_ildiz/'Vositalar').glob('*.py')) + list((Project_ildiz/'misol').rglob('*.py')) + 공용번역기들:
         if yo_l.name.endswith(('이름반영.py', '이름분석.py')): continue
         fayl_COUNT += 1
         나무 = ast.parse(yo_l.read_text()); 나무들[yo_l] = 나무
@@ -52,9 +52,9 @@ def Bajarish():
         이전, 현재, Jarayon_VALUE_kiritish = satr.split('\t')
         if not (Project_ildiz/현재).is_file(): 실패들.append('ko_chirmoq_VALUE Fayl 없음: '+현재)
         if Jarayon_VALUE_kiritish == '호환진입점유지' and not (Project_ildiz/이전).is_file(): 실패들.append('호환 kiritish_nuqta 없음: '+이전)
-    예제 = (Project_ildiz.parents[1]/'example/java/네트워크예제.java').read_text()
+    misol = (Project_ildiz.parents[1]/'example/java/네트워크예제.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in misol: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for yo_l in sorted((Project_ildiz.parents[1]/'example/java').glob('*.java')):
@@ -69,14 +69,14 @@ def Bajarish():
             실패들.append(Nomi+': 한국어 직접 구현에 표준 obyekt_VALUE 래퍼가 남았습니다.')
     시언어예제 = (Project_ildiz.parents[1]/'example/c/네트워크예제.c').read_text()
     for Nomi in ('AF_INET', 'SOCK_DGRAM', 'IPPROTO_UDP', 'pk_sockaddr', 'sin_family', 'sin_port', 'sin_addr', 's_addr'):
-        if Nomi in 시언어예제: 실패들.append('C 통신 예제에 남은 표준 Nomi: '+Nomi)
+        if Nomi in 시언어예제: 실패들.append('C Aloqa 예제에 남은 표준 Nomi: '+Nomi)
     파이썬예제 = (Project_ildiz.parents[1]/'example/python/네트워크예제.py').read_text()
-    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python 통신 예제에 남은 표준 istisno 직접 사용')
+    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python Aloqa 예제에 남은 표준 istisno 직접 사용')
     머리 = (Project_ildiz.parents[1]/'posix-kor/arm64-native/포함/통신규약.h').read_text()
     for Nomi in ('bulut_Oila', '전문통신', '전문전송규약', '통신주소', '인터넷통신주소', '통신종단점만들기', '자료전문보내기'):
         if re.search(r'^#define\s+'+Nomi+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 makro_VALUE 사용: '+Nomi)
     자바파일수 = 0
-    for ildiz_VALUE in ('manba', 'foydalanuvchi/자바', '한국어자바'):
+    for ildiz_VALUE in ('manba', 'foydalanuvchi/Java', '한국어자바'):
         for yo_l in (Project_ildiz/ildiz_VALUE).rglob('*.java'):
             자바파일수 += 1
             manba = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', yo_l.read_text())
@@ -112,6 +112,6 @@ def Bajarish():
     ko_chirish_joyi_VALUE = Project_ildiz/'build/verification/naming'; ko_chirish_joyi_VALUE.mkdir(parents=True, exist_ok=True)
     (ko_chirish_joyi_VALUE/'report.json').write_text(json.dumps(LOG_satr, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: 한국어 e_lon_qilish·Fayl yo_l·호환 kiritish_nuqta·통신 예제')
+    print('PASS: 한국어 e_lon_qilish·Fayl yo_l·호환 kiritish_nuqta·Aloqa misol')
 
 if __name__ == '__main__': Bajarish()

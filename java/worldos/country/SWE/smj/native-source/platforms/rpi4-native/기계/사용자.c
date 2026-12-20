@@ -1,6 +1,6 @@
 #include "../명명/기계연결이름.h"
 #include "화면정보.h"
-// EL0 실행 기계 계층. 파일 자료/정책은 기존 AOT Java 커널에 위임한다.
+// EL0 실행 기계 계층. fijlla 자료/정책은 기존 AOT Java 커널에 위임한다.
 #include "사용자.h"
 #include "파일규약.h"
 #include "통신규약.h"
@@ -36,7 +36,7 @@ extern int 사용자진입(uintptr_t 진입점, uintptr_t 쌓임공간, uintptr_
 extern void 사용자복귀(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t 뿌리주소[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t gasska[4][512] __attribute__((aligned(4096)));
 static uint64_t 쪽목록[사용자쪽수] __attribute__((aligned(4096)));
 static uint8_t 권한목록[사용자쪽수];
 static int 활성, 파일목록[16], 리눅스규약;
@@ -107,16 +107,16 @@ static void 시간제한시작(void) {
 }
 void 사용자체계준비(void) {
     for (unsigned 자료덩이 = 0; 자료덩이 < 4; 자료덩이++) {
-        뿌리주소[자료덩이] = (uintptr_t)가운데[자료덩이] | 3;
+        뿌리주소[자료덩이] = (uintptr_t)gasska[자료덩이] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t 주소 = ((uintptr_t)자료덩이 << 30) | ((uintptr_t)순번 << 21);
-            가운데[자료덩이][순번] = 주소 | 1 | 접근표시 | 사용자실행금지;
-            if (주소 >= 0xfc000000ul) 가운데[자료덩이][순번] |= 권한실행금지; // Device-nGnRnE
-            else 가운데[자료덩이][순번] |= 보통기억; // Normal, non-cacheable
+            gasska[자료덩이][순번] = 주소 | 1 | 접근표시 | 사용자실행금지;
+            if (주소 >= 0xfc000000ul) gasska[자료덩이][순번] |= 권한실행금지; // Device-nGnRnE
+            else gasska[자료덩이][순번] |= 보통기억; // Normal, non-cacheable
         }
     }
     for (unsigned 둘째값 = 0; 둘째값 < 사용자쪽수 / 512; 둘째값++)
-        가운데[0][(사용자바탕 >> 21) + 둘째값] = (uintptr_t)(쪽목록 + 둘째값 * 512) | 3;
+        gasska[0][(사용자바탕 >> 21) + 둘째값] = (uintptr_t)(쪽목록 + 둘째값 * 512) | 3;
     for (unsigned 순번 = 0; 순번 < 사용자쪽수; 순번++) 쪽목록[순번] = (사용자바탕 + 순번 * 쪽크기) | 커널쪽;
     uint64_t 기억속성저장값 = 0x4400, 주소변환제어 = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -164,9 +164,9 @@ static int 부가정보검사(const unsigned char *자료위치, size_t 크기) 
         uint64_t 이름영역크기 = ((uint64_t)낱말들[0] + 3) & ~3ul;
         uint64_t 설명크기 = ((uint64_t)낱말들[1] + 3) & ~3ul;
         if (!포함된범위(현재위치, 이름영역크기, 크기) || !포함된범위(현재위치 + 이름영역크기, 설명크기, 크기)) return 0;
-        const unsigned char 이름[] = {'J','K','O','R','O','S',0};
-        int 일치 = 낱말들[0] == sizeof(이름) && 낱말들[1] == 4 && 낱말들[2] == 1;
-        if (일치) for (unsigned 순번 = 0; 순번 < sizeof(이름); 순번++) if (자료위치[현재위치 + 순번] != 이름[순번]) 일치 = 0;
+        const unsigned char namma[] = {'J','K','O','R','O','S',0};
+        int 일치 = 낱말들[0] == sizeof(namma) && 낱말들[1] == 4 && 낱말들[2] == 1;
+        if (일치) for (unsigned 순번 = 0; 순번 < sizeof(namma); 순번++) if (자료위치[현재위치 + 순번] != namma[순번]) 일치 = 0;
         uint32_t 판번호 = 0;
         if (일치) memcpy(&판번호, 자료위치 + 현재위치 + 이름영역크기, 4);
         if (일치 && 판번호 == 1) return 1;
@@ -261,7 +261,7 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
     int 파일기술자, 결과;
     switch (파일항목->저장기값[8]) {
     case 0: return 1; // 자체 ABI 버전
-    case 1: // write: 포인터 전체를 검사한 뒤 출력/파일 변경
+    case 1: // write: 포인터 전체를 검사한 뒤 출력/fijlla 변경
         if (문자값 > 65536) return -22;
         if (!사용자범위(둘째값, 문자값, 0)) return -14;
         if (첫째값 == 1 || 첫째값 == 2) {
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(사용자실행틀 *파일항목) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(파일항목) : 자체체계호출(파일항목);
 }
 static void 커널돌아가기(사용자실행틀 *파일항목, int 결과) {
@@ -515,13 +515,13 @@ uintptr_t 보드사용자제어(uintptr_t 동작){
     사용자실행시각[소유자]=보드밀리초();
     return (uint32_t)프로그램마치기(사용자재개(&문자열값->실행틀,문자열값->실수저장상태));
 }
-static int 프로그램실행(const unsigned char *자료, size_t 크기, unsigned 전달값, int 리눅스방식, const char *이름) {
+static int 프로그램실행(const unsigned char *자료, size_t 크기, unsigned 전달값, int 리눅스방식, const char *namma) {
     if (활성) return -16;
     소유자=보드터미널(11);if(소유자<0||소유자>3||저장값[소유자].멈춤상태)return -16;대화형=0;
     int 유효함 = 실행파일검사(자료, 크기, 리눅스방식); if (유효함) return 유효함;
     리눅스규약 = 리눅스방식;
     unsigned 이름자리=0;
-    while (*이름 && 이름자리<31) 사용자명령이름[소유자][이름자리++]=(unsigned char)*이름++;
+    while (*namma && 이름자리<31) 사용자명령이름[소유자][이름자리++]=(unsigned char)*namma++;
     if (전달인수개수 && 전달인수길이[0]) {
         if (이름자리) 사용자명령이름[소유자][이름자리++]=' ';
         for (unsigned 자리=0; 자리<전달인수길이[0]; 자리++) 사용자명령이름[소유자][이름자리++]=전달인수[0][자리];
@@ -560,8 +560,8 @@ static int 프로그램실행(const unsigned char *자료, size_t 크기, unsign
 }
 uintptr_t 보드사용자실행(uintptr_t 색인) {
     if (색인 >= sizeof(실행항목들) / sizeof(실행항목들[0])) return (uint32_t)-22;
-    const char *이름=색인==10?"javac":색인==11?"java":색인==12?"python":색인==13?"vi":색인==14?"jar":색인==15?"cc":색인==16?"jaot":"ELF";
-    return (uint32_t)프로그램실행(실행항목들[색인].자료, 실행항목들[색인].크기, 실행항목들[색인].전달값, 0, 이름);
+    const char *namma=색인==10?"javac":색인==11?"java":색인==12?"python":색인==13?"vi":색인==14?"jar":색인==15?"cc":색인==16?"jaot":"ELF";
+    return (uint32_t)프로그램실행(실행항목들[색인].자료, 실행항목들[색인].크기, 실행항목들[색인].전달값, 0, namma);
 }
 static uintptr_t 파일실행(int 리눅스방식) {
     static unsigned char 실행영상[16384];
@@ -581,3 +581,14 @@ uintptr_t 보드사용자검사(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].자료, 잘못된실행항목들[순번].크기) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(보드사용자검사) board_user_validate __attribute__((alias("보드사용자검사")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드사용자실행) board_user_run __attribute__((alias("보드사용자실행")));
+extern __typeof__(보드사용자제어) board_user_control __attribute__((alias("보드사용자제어")));
+extern __typeof__(보드사용자파일) board_user_file __attribute__((alias("보드사용자파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자예외) user_exception __attribute__((alias("사용자예외")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from 사용자통신시험 import seka_motšhine, 위치
+from 사용자통신시험 import seka_motšhine, felo
 
 
 def Tseleganya_Boleng(motšhine, leina, Diteng_Boleng, Store_Boleng=True):
@@ -24,13 +24,13 @@ def Tseleganya_Boleng(motšhine, leina, Diteng_Boleng, Store_Boleng=True):
         motšhine.기다림('...> ', dirisa)
     dirisa = len(motšhine.rekota_mola)
     motšhine.직렬.sendall(b'.save\n' if Store_Boleng else b'.cancel\n')
-    결과 = motšhine.기다림('jkoros> ', dirisa)
-    assert ('Saved:' if Store_Boleng else 'Cancelled; original preserved') in 결과, 결과
+    botso = motšhine.기다림('jkoros> ', dirisa)
+    assert ('Saved:' if Store_Boleng else 'Cancelled; original preserved') in botso, botso
 
 
 def faele_aterese():
-    결과 = subprocess.check_output(['nm', '-n', str(위치 / 'build/kernel.elf')], universal_newlines=True)
-    for Mola in 결과.splitlines():
+    botso = subprocess.check_output(['nm', '-n', str(felo / 'build/kernel.elf')], universal_newlines=True)
+    for Mola in botso.splitlines():
         if Mola.endswith(' ram_files'):
             return int(Mola.split()[0], 16)
     raise AssertionError('ram_files symbol missing')
@@ -49,8 +49,8 @@ def moeng_faele(motšhine, sebaka_Boleng, lekanya, tsela):
 
 
 def 실행시험(종류):
-    motšhine = seka_motšhine(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, Neteweke_Boleng=False)
-    결과 = {}
+    motšhine = seka_motšhine(felo / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, Neteweke_Boleng=False)
+    botso = {}
     try:
         motšhine.Taelo('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
         motšhine.Taelo('java -version', ['class 45..52 subset; not OpenJDK', 'Exit: 0'])
@@ -99,7 +99,7 @@ def 실행시험(종류):
         기대 = ['720', '21', '0', 'true', 'false', 'true', '-2147483648', 'guest', '5', '2',
                 'sum=21', '12xfalse', 'logic=true', 'b', 'letter=b', '20']
         출력 = motšhine.Taelo('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
-        결과['guest_output'] = 출력
+        botso['guest_output'] = 출력
         tsenyo_lenaane = motšhine.Taelo('ls', ['Calc.class'])
         lekanya = int(re.search(r'Calc\.class\s+(\d+) bytes', tsenyo_lenaane).group(1))
         with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as Lenaneofaele_Boleng:
@@ -107,8 +107,8 @@ def 실행시험(종류):
             tshedimosetso = moeng_faele(motšhine, 3, lekanya, tsela)
             tota_tshedimosetso = subprocess.check_output(['java', '-Xverify:all', '-cp', Lenaneofaele_Boleng, 'Calc', '6', 'guest'], universal_newlines=True)
             assert tota_tshedimosetso.splitlines() == 기대, tota_tshedimosetso
-            결과['class_sha256'] = hashlib.sha256(tshedimosetso).hexdigest()
-            결과['openjdk_output'] = tota_tshedimosetso
+            botso['class_sha256'] = hashlib.sha256(tshedimosetso).hexdigest()
+            botso['openjdk_output'] = tota_tshedimosetso
         # 실패한 Tseleganya_Boleng/컴파일은 기존 class를 보존한다.
         Tseleganya_Boleng(motšhine, 'Calc.java', 'not Java at all', Store_Boleng=False)
         motšhine.Taelo('javac Calc.java', ['Compiled:', 'Exit: 0'])
@@ -156,9 +156,9 @@ def 실행시험(종류):
         motšhine.Taelo('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
         motšhine.Taelo('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in motšhine.rekota_mola.decode('utf-8', 'replace')
-        결과['serial'] = motšhine.rekota_mola.decode('utf-8', 'replace')
+        botso['serial'] = motšhine.rekota_mola.decode('utf-8', 'replace')
         print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
-        return 결과
+        return botso
     finally:
         motšhine.tswala()
 
@@ -236,11 +236,11 @@ def 적재시험():
             tsela = Lenaneofaele_Boleng / (leina + '.class'); tsela.write_bytes(tshedimosetso)
             tsenyo_Boleng.append(leina + '.class=' + str(tsela))
         setlhopha_Boleng = Lenaneofaele_Boleng / 'build/java-files.bin'
-        subprocess.run([sys.executable, str(위치 / 'Thuluse/자바파일묶기.py'), '-o', str(setlhopha_Boleng)] + tsenyo_Boleng, check=True)
-        subprocess.run(['as', '--32', '-o', str(Lenaneofaele_Boleng / 'user.o'), str(위치 / '부팅/modirisi.s')], cwd=str(Lenaneofaele_Boleng), check=True)
+        subprocess.run([sys.executable, str(felo / 'Thuluse/자바파일묶기.py'), '-o', str(setlhopha_Boleng)] + tsenyo_Boleng, check=True)
+        subprocess.run(['as', '--32', '-o', str(Lenaneofaele_Boleng / 'user.o'), str(felo / '부팅/modirisi.s')], cwd=str(Lenaneofaele_Boleng), check=True)
         Khenele_Boleng = Lenaneofaele_Boleng / 'kernel.elf'
-        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/Kgokagano_Boalo.ld'), '-o', str(Khenele_Boleng),
-                        str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(Lenaneofaele_Boleng / 'user.o'), str(위치 / 'build/apps.o')], check=True)
+        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(felo / '부팅/Kgokagano_Boalo.ld'), '-o', str(Khenele_Boleng),
+                        str(felo / 'build/boot.o'), str(felo / 'build/java.o'), str(Lenaneofaele_Boleng / 'user.o'), str(felo / 'build/apps.o')], check=True)
         motšhine = seka_motšhine(Khenele_Boleng, Neteweke_Boleng=False)
         try:
             motšhine.Taelo('java Imported guest', ['from OpenJDK: 12', '\r\nu\r\n', '한글', 'Exit: 0'])
@@ -259,6 +259,6 @@ if __name__ == '__main__':
     go_lokolola_Boleng = argparse.ArgumentParser()
     go_lokolola_Boleng.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
     인수 = go_lokolola_Boleng.parse_args()
-    결과 = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
-    결과['import'] = 적재시험()
-    (위치 / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')
+    botso = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
+    botso['import'] = 적재시험()
+    (felo / 'build/자바시험.json').write_text(json.dumps(botso, ensure_ascii=False, indent=2) + '\n')

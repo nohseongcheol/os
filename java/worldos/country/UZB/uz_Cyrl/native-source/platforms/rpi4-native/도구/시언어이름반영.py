@@ -13,15 +13,15 @@ from pathlib import Path
 
 def 실행():
     분석 = json.loads((기준/'build/한국어화/시언어분석.json').read_text())
-    if 분석['오류']: raise SystemExit('분석 오류를 먼저 해결해야 합니다.')
+    if 분석['Хатолик']: raise SystemExit('분석 오류를 먼저 해결해야 합니다.')
     이름표 = json.loads((기준/'명명/시언어이름.json').read_text())
     SD = set(json.loads((기준/'명명/규격이름.json').read_text()))
     선언표 = 분석['선언']
-    바꿀선언 = {고유:이름표[항목['이름']] for 고유,항목 in 선언표.items()
-                if 항목['이름'] in 이름표 and 항목['이름'] not in SD}
-    연결표 = {항목['이름']:이름표[항목['이름']] for 항목 in 선언표.values()
+    바꿀선언 = {고유:이름표[항목['Номи']] for 고유,항목 in 선언표.items()
+                if 항목['Номи'] in 이름표 and 항목['Номи'] not in SD}
+    연결표 = {항목['Номи']:이름표[항목['Номи']] for 항목 in 선언표.values()
               if 항목.get('Уланиш')==4 and 항목['종류'] in (8,9)
-              and 항목['이름'] in 이름표 and 항목['이름'] not in SD}
+              and 항목['Номи'] in 이름표 and 항목['Номи'] not in SD}
     # 생성 AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Уланиш 이름만 유지한다.
     머리 = ['/* 한국어 소스 이름과 기존 기계 Уланиш 규약. 자동 생성: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
@@ -29,13 +29,13 @@ def 실행():
     머리 += ['#endif','']
     (기준/'명명/기계연결이름.h').write_text('\n'.join(머리))
     변경들 = defaultdict(dict)
-    for 파일,변위,이름,고유 in 분석['Маълумотномалар']:
+    for Файл,변위,Номи,고유 in 분석['Маълумотномалар']:
         if 고유 in 바꿀선언:
-            변경들[파일][변위] = (이름,바꿀선언[고유])
-    기록 = ['파일\t원래바이트위치\t이전이름\t한국어이름']
+            변경들[Файл][변위] = (Номи,바꿀선언[고유])
+    기록 = ['Файл\t원래바이트위치\t이전이름\t한국어이름']
     무시 = []
-    for 파일,변경 in 변경들.items():
-        경로 = Path(파일); 원본 = 경로.read_bytes(); 자료 = 원본
+    for Файл,변경 in 변경들.items():
+        경로 = Path(Файл); 원본 = 경로.read_bytes(); 자료 = 원본
         for 변위,(옛이름,새이름) in sorted(변경.items(),reverse=True):
             끝 = 변위+len(옛이름.encode())
             if 원본[변위:끝] != 옛이름.encode():
@@ -45,9 +45,9 @@ def 실행():
         경로.write_bytes(자료)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')
-    매크로 = {항목['이름']:이름표[항목['이름']] for 항목 in 선언표.values()
-              if 항목['종류']==501 and 항목['이름'] in 이름표 and 항목['이름'] not in SD}
-    for 경로 in sorted({Path(항목['파일']) for 항목 in 선언표.values()}):
+    매크로 = {항목['Номи']:이름표[항목['Номи']] for 항목 in 선언표.values()
+              if 항목['종류']==501 and 항목['Номи'] in 이름표 and 항목['Номи'] not in SD}
+    for 경로 in sorted({Path(항목['Файл']) for 항목 in 선언표.values()}):
         줄들 = 경로.read_text().splitlines(True); 이어짐 = False
         for 번호,줄 in enumerate(줄들):
             전처리 = 이어짐 or bool(re.match(r'\s*#',줄))
@@ -57,7 +57,7 @@ def 실행():
                 줄들[번호] = 낱말.sub(lambda 맞음: 표.get(맞음[0],맞음[0]) if 맞음[0] not in SD else 맞음[0],줄)
         경로.write_text(''.join(줄들))
     # 각 자체 번역 단위에만 연결표를 넣는다. 외부 배포본에는 전파하지 않는다.
-    for 경로 in sorted({Path(항목['파일']) for 항목 in 선언표.values()}):
+    for 경로 in sorted({Path(항목['Файл']) for 항목 in 선언표.values()}):
         if 경로.suffix not in ('.c','.cpp'):continue
         상대 = '../' * len(경로.relative_to(기준).parts[:-1]) + '명명/기계연결이름.h'
         경로.write_text('#include "'+상대+'"\n'+경로.read_text())

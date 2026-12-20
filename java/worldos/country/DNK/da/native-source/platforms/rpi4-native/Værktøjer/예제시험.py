@@ -107,13 +107,13 @@ def test_Sprog(Sprog,ekko_server_post,KR_data):
         elif Sprog=='c':
             for Navn,전달값,예상결과 in [('Udgang','', 'C Udgang: 안녕하세요 😀'),('Fil','',예상파일),
                     ('네트워크',' '+str(ekko_server_post.UDP_port),'C 네트워크 bekræfte: UDP 한글')]:
-                Udfør_kommando('cc '+Navn+'예제.c -o Udfør_kommando','Compiled native ARM64 ELF:')
+                Udfør_kommando('cc '+Navn+'Eksempler.c -o Udfør_kommando','Compiled native ARM64 ELF:')
                 Udfør_kommando('./Udfør_kommando'+전달값,예상결과)
             Udfør_kommando('cc Tegneeksempel.c -o Udfør_kommando','Compiled native ARM64 ELF:');grafik_kommando='./Udfør_kommando'
         else:
             for Navn,전달값,예상결과 in [('Udgang','','PYTHON Udgang: 안녕하세요 😀'),('Fil','',예상파일),
                     ('네트워크',' '+str(ekko_server_post.UDP_port),'PYTHON 네트워크 bekræfte: UDP 한글')]:
-                Udfør_kommando('python '+Navn+'예제.py'+전달값,예상결과)
+                Udfør_kommando('python '+Navn+'Eksempler.py'+전달값,예상결과)
             grafik_kommando='python Tegneeksempel.py'
         START_tegning=START_FORSKYDNING(grafik_kommando)
         Tekst=modtage_mail('그림을 확인한 BACK_VÆRDI Enter를 누르세요.\r\n'.encode(),START_tegning)
@@ -130,7 +130,7 @@ def test_Sprog(Sprog,ekko_server_post,KR_data):
         assert 'exit 0' in modtage_mail(b'jkoros-native> ',START_tegning)
         if Sprog=='java':
             START_vindue=START_FORSKYDNING('java Vindueseksempel')
-            modtage_mail('GUI 예제 Tilrettelæg: Vindueseksempel'.encode(),START_vindue)
+            modtage_mail('GUI Eksempler Tilrettelæg: Vindueseksempel'.encode(),START_vindue)
             def klik_VÆRDI(가로,Lodret_placere):
                 for knap in (1,0):klient.sendall(struct.pack('>BBHH',5,knap,가로,Lodret_placere))
             time.sleep(.3)

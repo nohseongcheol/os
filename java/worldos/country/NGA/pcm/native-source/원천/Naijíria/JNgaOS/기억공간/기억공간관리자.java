@@ -76,9 +76,9 @@ public final class 기억공간관리자 {
         return 기억공간[주소];
     }
 
-    public synchronized void 바이트쓰기(int 주소, byte 값) {
+    public synchronized void 바이트쓰기(int 주소, byte Valu) {
         범위확인(주소, 1);
-        기억공간[주소] = 값;
+        기억공간[주소] = Valu;
     }
 
     public synchronized int 전체크기() {

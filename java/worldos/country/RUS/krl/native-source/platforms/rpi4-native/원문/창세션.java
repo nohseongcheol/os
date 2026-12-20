@@ -1,15 +1,15 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 네 터미널의 셸 상태. 파일 저장소는 공유하고 경로/변수/기록/입력은 분리한다. */
+/** 네 터미널의 셸 상태. Faili 저장소는 공유하고 경로/변수/기록/입력은 분리한다. */
 public final class 창세션 {
     static int[] 보관 = new int[4 * 30000], 준비 = new int[4];
-    static int 현재, 위치;
+    static int 현재, kohtu;
     static boolean 이어읽기;
     static void 배열(int[] 자료, boolean 저장) {
-        for (int 반복자리 = 0; 반복자리 < 자료.length; 반복자리++) { if (저장) 보관[위치++] = 자료[반복자리]; else 자료[반복자리] = 보관[위치++]; }
+        for (int 반복자리 = 0; 반복자리 < 자료.length; 반복자리++) { if (저장) 보관[kohtu++] = 자료[반복자리]; else 자료[반복자리] = 보관[kohtu++]; }
     }
-    static int 값(int 자료값, boolean 저장여부) { if (저장여부) { 보관[위치++] = 자료값; return 자료값; } return 보관[위치++]; }
+    static int 값(int 자료값, boolean 저장여부) { if (저장여부) { 보관[kohtu++] = 자료값; return 자료값; } return 보관[kohtu++]; }
     static void 옮기기(int 보관칸, boolean 저장여부) {
-        위치 = 보관칸 * 30000;
+        kohtu = 보관칸 * 30000;
         배열(기억파일.현재, 저장여부); 기억파일.현재길이 = 값(기억파일.현재길이, 저장여부);
         배열(셸문법.변수이름, 저장여부); 배열(셸문법.변수값, 저장여부); 배열(셸문법.이름길이, 저장여부); 배열(셸문법.값길이, 저장여부);
         셸문법.상태 = 값(셸문법.상태, 저장여부);

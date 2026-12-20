@@ -9,15 +9,15 @@ import java.util.regex.*;
 /** Java כיתה_ערך 파일에서 독립 ARM64 커널용 C 원문을 만든다. ארח JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class תרגום_שגיאה extends RuntimeException {
-        תרגום_שגיאה(String 설명) { super(설명); }
+        תרגום_שגיאה(String תיאור) { super(תיאור); }
     }
     static final class נתונים_קורא {
         final byte[] נתונים;
         int מיקום;
         נתונים_קורא(byte[] קלט_נתונים) { נתונים = קלט_נתונים; }
-        byte[] קרא(int 길이) {
-            if (길이 < 0 || 길이 > נתונים.length - מיקום) throw new תרגום_שגיאה("잘린 כיתה_ערך 또는 פקודה נתונים");
-            byte[] תוצאה = Arrays.copyOfRange(נתונים, מיקום, מיקום + 길이); מיקום += 길이; return תוצאה;
+        byte[] קרא(int אורך) {
+            if (אורך < 0 || אורך > נתונים.length - מיקום) throw new תרגום_שגיאה("잘린 כיתה_ערך 또는 פקודה נתונים");
+            byte[] תוצאה = Arrays.copyOfRange(נתונים, מיקום, מיקום + אורך); מיקום += אורך; return תוצאה;
         }
         int 한바이트() { if (מיקום >= נתונים.length) throw new תרגום_שגיאה("잘린 פקודה נתונים"); return נתונים[מיקום++] & 255; }
         int 두바이트() { return (한바이트() << 8) | 한바이트(); }
@@ -56,13 +56,13 @@ public final class 기계어미리번역 {
             קורא_ערך.קרא(4);
             int 개수 = קורא_ערך.두바이트(); 상수종류 = new int[개수]; קבוע_נתונים = new Object[개수];
             for (int 순번 = 1; 순번 < 개수; 순번++) {
-                int 종류 = קורא_ערך.한바이트(); 상수종류[순번] = 종류;
-                switch (종류) {
+                int מין = קורא_ערך.한바이트(); 상수종류[순번] = מין;
+                switch (מין) {
                     case 1:
-                        int 길이 = קורא_ערך.두바이트();
-                        byte[] תו_מאגר = קורא_ערך.קרא(길이), 길이붙인자료 = new byte[길이 + 2];
-                        길이붙인자료[0] = (byte)(길이 >> 8); 길이붙인자료[1] = (byte)길이;
-                        System.arraycopy(תו_מאגר, 0, 길이붙인자료, 2, 길이);
+                        int אורך = קורא_ערך.두바이트();
+                        byte[] תו_מאגר = קורא_ערך.קרא(אורך), 길이붙인자료 = new byte[אורך + 2];
+                        길이붙인자료[0] = (byte)(אורך >> 8); 길이붙인자료[1] = (byte)אורך;
+                        System.arraycopy(תו_מאגר, 0, 길이붙인자료, 2, אורך);
                         קבוע_נתונים[순번] = new DataInputStream(new ByteArrayInputStream(길이붙인자료)).readUTF(); break;
                     case 3: קבוע_נתונים[순번] = קורא_ערך.네바이트(); break;
                     case 4: קורא_ערך.קרא(4); break;
@@ -71,7 +71,7 @@ public final class 기계어미리번역 {
                     case 9: case 10: case 11: case 12: case 18:
                         קבוע_נתונים[순번] = new int[]{קורא_ערך.두바이트(), קורא_ערך.두바이트()}; break;
                     case 15: קבוע_נתונים[순번] = new int[]{קורא_ערך.한바이트(), קורא_ערך.두바이트()}; break;
-                    default: throw new תרגום_שגיאה("지원하지 않는 קבוע_ערך 종류: " + 종류);
+                    default: throw new תרגום_שגיאה("지원하지 않는 קבוע_ערך מין: " + מין);
                 }
             }
             קורא_ערך.두바이트(); שם = שם_מחלקה(קורא_ערך.두바이트());
@@ -134,10 +134,10 @@ public final class 기계어미리번역 {
         }
         return תוצאה;
     }
-    static String סימן(String 종류, String... 부분들) {
+    static String סימן(String מין, String... 부분들) {
         try {
             byte[] קוד_Hash_קובץ = MessageDigest.getInstance("SHA-256").digest(String.join("\0", 부분들).getBytes(StandardCharsets.UTF_8));
-            StringBuilder טקסט = new StringBuilder("j_" + 종류 + "_");
+            StringBuilder טקסט = new StringBuilder("j_" + מין + "_");
             for (int 순번 = 0; 순번 < 12; 순번++) טקסט.append(String.format(Locale.ROOT, "%02x", קוד_Hash_קובץ[순번] & 255));
             return טקסט.toString();
         } catch (Exception שגיאה) { throw new תרגום_שגיאה(שגיאה.toString()); }
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (פקודה_נתונים.מיקום % 4 != 0) פקודה_נתונים.한바이트();
                 int ערך_ברירת_מחדל = פקודה_נתונים.네바이트(); פלטטקסט.add("a = POP();");
                 if (פקודה == 170) {
-                    int 아래 = פקודה_נתונים.네바이트(), 위 = פקודה_נתונים.네바이트(); long 개수 = (long)위 - 아래 + 1;
+                    int למטה = פקודה_נתונים.네바이트(), למעלה = פקודה_נתונים.네바이트(); long 개수 = (long)למעלה - למטה + 1;
                     if (개수 < 1 || 개수 > (פקודה_נתונים.נתונים.length - פקודה_נתונים.מיקום) / 4) throw new תרגום_שגיאה("switch לגזור שגיאה");
-                    for (long ערך = 아래; ערך <= 위; ערך++) 분기넣기(פלטטקסט, ענף_רשימה, מיקום, פקודה_נתונים.네바이트(), "(int32_t)a == (" + ערך + ")");
+                    for (long ערך = למטה; ערך <= למעלה; ערך++) 분기넣기(פלטטקסט, ענף_רשימה, מיקום, פקודה_נתונים.네바이트(), "(int32_t)a == (" + ערך + ")");
                 } else {
                     int 개수 = פקודה_נתונים.네바이트(), מצלמה_קדמית_נתונים = 0;
                     if (개수 < 0 || 개수 > (פקודה_נתונים.נתונים.length - פקודה_נתונים.מיקום) / 8) throw new תרגום_שגיאה("switch גודל שגיאה");
@@ -295,7 +295,7 @@ public final class 기계어미리번역 {
         }
         if (קטע_נבחר_ערך == null || (함수들.get(קטע_נבחר_ערך).גישה_ערך_68aed533 & 0x100) != 0) throw new תרגום_שגיאה("내보낼 함수가 없음 또는 native פונקציה_ערך");
         함수형식 לעצב_ערך = new 함수형식(קטע_נבחר_ערך.서술);
-        if ((진입점여부 && !לעצב_ערך.ארגומנטים.isEmpty()) || !Arrays.asList("V", "I").contains(לעצב_ערך.החזר_תוצאה)) throw new תרגום_שגיאה("נקודת_כניסה_ערך 또는 C 경계 לעצב_ערך שגיאה");
+        if ((진입점여부 && !לעצב_ערך.ארגומנטים.isEmpty()) || !Arrays.asList("V", "I").contains(לעצב_ערך.החזר_תוצאה)) throw new תרגום_שגיאה("נקודת_כניסה_ערך 또는 C גְּבוּל לעצב_ערך שגיאה");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
         for (int 순번 = 0; 순번 < לעצב_ערך.ארגומנטים.size(); 순번++) {
             if (!לעצב_ערך.ארגומנטים.get(순번).equals("I")) throw new תרגום_שגיאה("C 경계는 int 인수만 תמך_ערך");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = 토막식.matcher(קודמקור); StringBuffer תוצאה = new StringBuffer();
         while (찾개.find()) {
-            String שם = 찾개.group(), 새이름 = שם;
+            String שם = 찾개.group(), שם_חדש = שם;
             if (!שם.startsWith("//") && !שם.startsWith("/*") && !שם.startsWith("\"") && !שם.startsWith("'") && !공개이름.contains(שם)) {
-                새이름 = שם_טבלה.getOrDefault(שם, שם);
-                if (שם.matches("a[0-9]+")) 새이름 = "ארגומנטים" + שם.substring(1);
-                if (שם.matches("b[0-9]+")) 새이름 = "ענף" + שם.substring(1);
+                שם_חדש = שם_טבלה.getOrDefault(שם, שם);
+                if (שם.matches("a[0-9]+")) שם_חדש = "ארגומנטים" + שם.substring(1);
+                if (שם.matches("b[0-9]+")) שם_חדש = "ענף" + שם.substring(1);
                 if (범용표기) {
                     StringBuilder סימון_ערך = new StringBuilder();
-                    for (char תו_ערך : 새이름.toCharArray()) סימון_ערך.append(תו_ערך < 128 ? Character.toString(תו_ערך) : String.format(Locale.ROOT, "\\u%04x", (int)תו_ערך));
-                    새이름 = סימון_ערך.toString();
+                    for (char תו_ערך : שם_חדש.toCharArray()) סימון_ערך.append(תו_ערך < 128 ? Character.toString(תו_ערך) : String.format(Locale.ROOT, "\\u%04x", (int)תו_ערך));
+                    שם_חדש = סימון_ערך.toString();
                 }
             }
-            찾개.appendReplacement(תוצאה, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(תוצאה, Matcher.quoteReplacement(שם_חדש));
         }
         찾개.appendTail(תוצאה); return תוצאה.toString();
     }
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (פקודה == 170 || פקודה == 171) {
                 while (פקודה_נתונים.מיקום % 4 != 0) פקודה_נתונים.한바이트();
                 int ערך_ברירת_מחדל = מיקום + פקודה_נתונים.네바이트(); ענף_רשימה.add(ערך_ברירת_מחדל); שורה.add("popl %eax");
-                int 개수, 아래 = 0;
-                if (פקודה == 170) { 아래 = פקודה_נתונים.네바이트(); int 위 = פקודה_נתונים.네바이트(); long 길이 = (long)위 - 아래 + 1; if (길이 < 1 || 길이 > (פקודה_נתונים.נתונים.length - פקודה_נתונים.מיקום) / 4) throw new תרגום_שגיאה("switch לגזור שגיאה"); 개수 = (int)길이; }
+                int 개수, למטה = 0;
+                if (פקודה == 170) { למטה = פקודה_נתונים.네바이트(); int למעלה = פקודה_נתונים.네바이트(); long אורך = (long)למעלה - למטה + 1; if (אורך < 1 || אורך > (פקודה_נתונים.נתונים.length - פקודה_נתונים.מיקום) / 4) throw new תרגום_שגיאה("switch לגזור שגיאה"); 개수 = (int)אורך; }
                 else { 개수 = פקודה_נתונים.네바이트(); if (개수 < 0 || 개수 > (פקודה_נתונים.נתונים.length - פקודה_נתונים.מיקום) / 8) throw new תרגום_שגיאה("switch גודל שגיאה"); }
                 for (int 순번 = 0; 순번 < 개수; 순번++) {
-                    int ערך = פקודה == 170 ? 아래 + 순번 : פקודה_נתונים.네바이트(), יעד_ערך = מיקום + פקודה_נתונים.네바이트(); ענף_רשימה.add(יעד_ערך);
+                    int ערך = פקודה == 170 ? למטה + 순번 : פקודה_נתונים.네바이트(), יעד_ערך = מיקום + פקודה_נתונים.네바이트(); ענף_רשימה.add(יעד_ערך);
                     Collections.addAll(שורה,"cmpl $" + ערך + ", %eax","je " + סמן_ערך + "_b" + יעד_ערך);
                 }
                 שורה.add("jmp " + סמן_ערך + "_b" + ערך_ברירת_מחדל);
@@ -524,7 +524,7 @@ public final class 기계어미리번역 {
             List<String> חיבור = new ArrayList<>(Arrays.asList("ld","-m","elf_i386"));
             if (יעד.equals("kernel")) חיבור.add("-r");
             else {
-                לבצע_כלי(Arrays.asList("as","--32","-o",임시.resolve("start.o").toString(),כלי_עמדה.resolve(יעד.equals("user") ? "התחל_משתמש_תוכנית.s" : "리눅스시작.s").toString()));
+                לבצע_כלי(Arrays.asList("as","--32","-o",임시.resolve("start.o").toString(),כלי_עמדה.resolve(יעד.equals("user") ? "התחל_משתמש_תוכנית.s" : "נקודת_כניסה_לתהליך_לינוקס.s").toString()));
                 Collections.addAll(חיבור,"-e","_start",임시.resolve("start.o").toString());
                 if (יעד.equals("user")) Collections.addAll(חיבור,"-T",כלי_עמדה.resolve("משתמש_לקשר_ניווט.ld").toString());
             }

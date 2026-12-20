@@ -3,6 +3,6 @@ package Cabo_Verde.JCpvOS.IRQ;
 
 @FunctionalInterface
 public interface IRQ_manipulador {
-    int Processo_VALOR_entrada(int 저장된쌓임주소);
+    int Processo_VALOR_entrada(int endereçoGuardadoDaPilha);
 }
 

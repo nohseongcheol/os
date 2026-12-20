@@ -16,7 +16,7 @@ from 예제되돌림서버 import 되돌림서버
 from def_ndigel import 기준
 
 
-def test_언어(Làkk,되돌림서버항목,결과자료):
+def test_làmmiñ_wi(Làkk,되돌림서버항목,결과자료):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));파일전송접속번호=임시자원.getsockname()[1]
     yokkute=subprocess.Popen(['python3',str(기준/'Jumtukaay_yi/def_ndigel.py'),'--desktop','--network','--port','0','--ftp-port',str(파일전송접속번호)],
@@ -176,7 +176,7 @@ def daw():
     try:
         with 되돌림서버() as 되돌림서버항목:
             for Làkk in ('java','c','python'):
-                test_언어(Làkk,되돌림서버항목,결과자료);wéral_tënk['languages'].append(Làkk)
+                test_làmmiñ_wi(Làkk,되돌림서버항목,결과자료);wéral_tënk['languages'].append(Làkk)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert 되돌림서버항목.수신됨==[(ngiir_xëyma,mbir.encode()) for ngiir_xëyma,mbir in 예상결과],되돌림서버항목.수신됨
             wéral_tënk['host_network_payloads']=[{'protocol':ngiir_xëyma,'text':mbir.decode()} for ngiir_xëyma,mbir in 되돌림서버항목.수신됨]

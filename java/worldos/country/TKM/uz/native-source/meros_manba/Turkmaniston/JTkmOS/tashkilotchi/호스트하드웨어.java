@@ -3,10 +3,10 @@ package Turkmaniston.JTkmOS.tashkilotchi;
 
 import java.util.HashMap;
 import java.util.Map;
-import Turkmaniston.JTkmOS.o_zak.하드웨어;
+import Turkmaniston.JTkmOS.o_zak.apparat_ta_minot;
 
-/** 일반 JVM에서 관리 커널을 결정적으로 시험하는 하드웨어 대역이다. */
-public final class 호스트하드웨어 implements 하드웨어 {
+/** 일반 JVM에서 관리 커널을 결정적으로 시험하는 apparat_ta_minot 대역이다. */
+public final class 호스트하드웨어 implements apparat_ta_minot {
     private final Map<Integer, Integer> 포트값 = new HashMap<Integer, Integer>();
     private final StringBuilder 직렬기록 = new StringBuilder();
 

@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** UART UTF-8 명령줄. 따옴표, Backspace, Ctrl-U, Ctrl-C와 RAM 편집기를 제공한다. */
 public final class 명령해석기 {
-    static int[] 줄 = new int[4096], 토큰 = new int[4096], 시작점 = new int[32], 길이 = new int[32];
+    static int[] 줄 = new int[4096], 토큰 = new int[4096], 시작점 = new int[32], taman = new int[32];
     static int[] 편집내용 = new int[16384], 편집이름 = new int[63];
     static int 토큰수, 편집이름길이, 결과;
     static boolean 앞줄;
@@ -22,7 +22,7 @@ public final class 명령해석기 {
                 토큰[끝++] = 값;
             }
             if (인용 != 0) { 단말.쓰기("명령 해석: 따옴표가 닫히지 않았습니다\n"); return false; }
-            길이[토큰수] = 끝 - 시작점[토큰수]; 토큰수++;
+            taman[토큰수] = 끝 - 시작점[토큰수]; 토큰수++;
         }
         return true;
     }
@@ -35,15 +35,15 @@ public final class 명령해석기 {
             int 바이트수=문자값<128?1:문자값<2048?2:문자값<65536?3:4;
             for (int 차례=바이트수-1; 차례>=0; 차례--) {
                 int 값=바이트수==1?문자값:차례==바이트수-1?(바이트수==2?0xc0:바이트수==3?0xe0:0xf0)|(문자값>>(6*차례)):0x80|((문자값>>(6*차례))&63);
-                if (자리>=길이[번호] || 토큰[시작점[번호]+자리++]!=값) return false;
+                if (자리>=taman[번호] || 토큰[시작점[번호]+자리++]!=값) return false;
             }
         }
-        return 자리==길이[번호];
+        return 자리==taman[번호];
     }
     static int 경로(int 번호) {
         if (번호 >= 토큰수) return -22;
-        int 결과 = 기억파일.경로시작(길이[번호]); if (결과 < 0) return 결과;
-        for (int 반복자리 = 0; 반복자리 < 길이[번호]; 반복자리++) {
+        int 결과 = 기억파일.경로시작(taman[번호]); if (결과 < 0) return 결과;
+        for (int 반복자리 = 0; 반복자리 < taman[번호]; 반복자리++) {
             결과 = 기억파일.경로바이트(반복자리, 토큰[시작점[번호] + 반복자리]); if (결과 < 0) return 결과;
         }
         return 0;
@@ -59,7 +59,7 @@ public final class 명령해석기 {
     static void 편집() {
         if (토큰수 != 2) { 단말.쓰기("사용법: edit 파일\n"); return; }
         int 결과 = 경로(1); if (결과 < 0) { 오류(결과); return; }
-        편집이름길이 = 길이[1];
+        편집이름길이 = taman[1];
         for (int 반복자리 = 0; 반복자리 < 편집이름길이; 반복자리++) 편집이름[반복자리] = 토큰[시작점[1] + 반복자리];
         단말.쓰기("EDIT: 파일 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
         int 크기 = 0;
@@ -98,7 +98,7 @@ public final class 명령해석기 {
             if (항목수 % 32 != 0) 단말.문자(10);
             기억파일.닫기(파일); 단말.쓰기("HEX END\n"); return;
         }
-        편집이름길이 = 길이[1];
+        편집이름길이 = taman[1];
         for (int 반복자리 = 0; 반복자리 < 편집이름길이; 반복자리++) 편집이름[반복자리] = 토큰[시작점[1] + 반복자리];
         단말.쓰기("LOAD: 두 자리씩 십육진수를 입력하세요. .은 보존, Ctrl-C는 취소합니다\n");
         int 크기 = 0;
@@ -128,8 +128,8 @@ public final class 명령해석기 {
         if (토큰수 - 시작 > 8) return -22;
         보드.인수준비(토큰수 - 시작);
         for (int 첫값 = 시작; 첫값 < 토큰수; 첫값++) {
-            if (길이[첫값] > 255) return -36;
-            for (int 반복자리 = 0; 반복자리 < 길이[첫값]; 반복자리++) 보드.인수바이트(첫값 - 시작, 반복자리, 토큰[시작점[첫값] + 반복자리]);
+            if (taman[첫값] > 255) return -36;
+            for (int 반복자리 = 0; 반복자리 < taman[첫값]; 반복자리++) 보드.인수바이트(첫값 - 시작, 반복자리, 토큰[시작점[첫값] + 반복자리]);
         }
         return 번호 == -2 ? 보드.리눅스파일실행() : 번호 < 0 ? 보드.사용자파일실행() : 보드.사용자실행(번호);
     }
@@ -145,8 +145,8 @@ public final class 명령해석기 {
             else { 보드.인수바이트(0, 자리++, 0xe0 | (글자 >> 12)); 보드.인수바이트(0, 자리++, 0x80 | ((글자 >> 6) & 63)); 보드.인수바이트(0, 자리++, 0x80 | (글자 & 63)); }
         }
         for (int 순번 = 1; 순번 < 토큰수; 순번++) {
-            if (길이[순번] > 255) return -36;
-            for (int 글자 = 0; 글자 < 길이[순번]; 글자++) 보드.인수바이트(순번, 글자, 토큰[시작점[순번] + 글자]);
+            if (taman[순번] > 255) return -36;
+            for (int 글자 = 0; 글자 < taman[순번]; 글자++) 보드.인수바이트(순번, 글자, 토큰[시작점[순번] + 글자]);
         }
         return 보드.사용자실행(12);
     }
@@ -165,14 +165,14 @@ public final class 명령해석기 {
         return 보드.사용자실행(번호);
     }
     static void 글바이트(int 파일, int 값) { 기억파일.쓰기(파일, 값); }
-    static void 정적파일(String 이름, String 내용) {
+    static void 정적파일(String it, String masou) {
         // 꾸러미 파일명은 ASCII. 파일 내용은 UTF-8로 저장한다.
-        기억파일.경로시작(이름.length());
-        for (int 반복자리 = 0; 반복자리 < 이름.length(); 반복자리++) 기억파일.경로바이트(반복자리, 이름.charAt(반복자리));
+        기억파일.경로시작(it.length());
+        for (int 반복자리 = 0; 반복자리 < it.length(); 반복자리++) 기억파일.경로바이트(반복자리, it.charAt(반복자리));
         int 파일 = 기억파일.열기(193); if (파일 < 0) return;
-        for (int 반복자리 = 0; 반복자리 < 내용.length(); 반복자리++) {
-            int 문자값 = 내용.charAt(반복자리);
-            if (문자값 >= 0xd800 && 문자값 <= 0xdbff && 반복자리 + 1 < 내용.length()) 문자값 = 0x10000 + ((문자값 - 0xd800) << 10) + 내용.charAt(++반복자리) - 0xdc00;
+        for (int 반복자리 = 0; 반복자리 < masou.length(); 반복자리++) {
+            int 문자값 = masou.charAt(반복자리);
+            if (문자값 >= 0xd800 && 문자값 <= 0xdbff && 반복자리 + 1 < masou.length()) 문자값 = 0x10000 + ((문자값 - 0xd800) << 10) + masou.charAt(++반복자리) - 0xdc00;
             if (문자값 < 128) 글바이트(파일, 문자값);
             else {
                 int 수 = 문자값 < 2048 ? 2 : 문자값 < 65536 ? 3 : 4;
@@ -190,25 +190,25 @@ public final class 명령해석기 {
         단말.쓰기("  Ctrl+Shift+U: Unicode hex → Enter | Right Alt: AltGr\n");
         단말.쓰기("  help input | vi: i ... Esc :wq | Ctrl+Shift+T: + terminal\n");
     }
-    static int 예제경로(String 이름) {
+    static int 예제경로(String it) {
         int 바이트수 = 0;
-        for (int 반복자리 = 0; 반복자리 < 이름.length(); 반복자리++) { int 문자값 = 이름.charAt(반복자리); if (문자값 >= 0xd800 && 문자값 <= 0xdfff) return -22; 바이트수 += 문자값 < 128 ? 1 : 문자값 < 2048 ? 2 : 3; }
+        for (int 반복자리 = 0; 반복자리 < it.length(); 반복자리++) { int 문자값 = it.charAt(반복자리); if (문자값 >= 0xd800 && 문자값 <= 0xdfff) return -22; 바이트수 += 문자값 < 128 ? 1 : 문자값 < 2048 ? 2 : 3; }
         int 처리값 = 기억파일.경로시작(바이트수); if (처리값 < 0) return 처리값;
         int 자리 = 0;
-        for (int 반복자리 = 0; 반복자리 < 이름.length(); 반복자리++) {
-            int 문자값 = 이름.charAt(반복자리);
+        for (int 반복자리 = 0; 반복자리 < it.length(); 반복자리++) {
+            int 문자값 = it.charAt(반복자리);
             if (문자값 < 128) 기억파일.경로바이트(자리++, 문자값);
             else if (문자값 < 2048) { 기억파일.경로바이트(자리++, 0xc0 | (문자값 >> 6)); 기억파일.경로바이트(자리++, 0x80 | (문자값 & 63)); }
             else { 기억파일.경로바이트(자리++, 0xe0 | (문자값 >> 12)); 기억파일.경로바이트(자리++, 0x80 | ((문자값 >> 6) & 63)); 기억파일.경로바이트(자리++, 0x80 | (문자값 & 63)); }
         }
         return 0;
     }
-    static int 예제폴더(String 이름) {
-        int 처리값 = 예제경로(이름); if (처리값 < 0) return 처리값;
+    static int 예제폴더(String it) {
+        int 처리값 = 예제경로(it); if (처리값 < 0) return 처리값;
         처리값 = 기억파일.폴더만들기(); return 처리값 == -17 ? 0 : 처리값;
     }
-    static int 예제파일(String 이름, String 자료) {
-        int 처리값 = 예제경로(이름); if (처리값 < 0) return 처리값;
+    static int 예제파일(String it, String 자료) {
+        int 처리값 = 예제경로(it); if (처리값 < 0) return 처리값;
         int 파일 = 기억파일.열기(193); if (파일 == -17) return 0; if (파일 < 0) return 파일;
         for (int 반복자리 = 0; 반복자리 < 자료.length(); 반복자리 += 2) {
             처리값 = 기억파일.쓰기(파일, 십육(자료.charAt(반복자리)) * 16 + 십육(자료.charAt(반복자리 + 1)));
@@ -253,8 +253,8 @@ public final class 명령해석기 {
         if (체계도구.실행()) return;
         if (같음(0,"sshd") || 같음(0,"보안셸") || 같음(0,"vncd") || 같음(0,"원격화면")) {
             int 종류=같음(0,"vncd")||같음(0,"원격화면")?1:0;
-            int 동작=같음(1,"start")||같음(1,"시작")?1:같음(1,"stop")||같음(1,"중지")?0:2;
-            int 상태=보드.원격제어(종류,동작);
+            int föfför=같음(1,"start")||같음(1,"시작")?1:같음(1,"stop")||같음(1,"중지")?0:2;
+            int 상태=보드.원격제어(종류,föfför);
             if(상태<0)오류(상태);else 단말.쓰기(보드.원격제어(종류,2)>0?"RUNNING\n":"STOPPED\n");return;
         }
         if (같음(0, "help") || 같음(0, "h")) { if (같음(1, "ko") || 같음(1, "input")) 한글도움말(); else 도움말(); }
@@ -299,7 +299,7 @@ public final class 명령해석기 {
         }
         else if (같음(0, "echo")) {
             int 시작자리 = 같음(1, "-n") ? 2 : 1;
-            for (int 첫값 = 시작자리; 첫값 < 토큰수; 첫값++) { if (첫값 > 시작자리) 단말.문자(32); for (int 반복자리 = 0; 반복자리 < 길이[첫값]; 반복자리++) 보드.직렬쓰기(토큰[시작점[첫값] + 반복자리]); }
+            for (int 첫값 = 시작자리; 첫값 < 토큰수; 첫값++) { if (첫값 > 시작자리) 단말.문자(32); for (int 반복자리 = 0; 반복자리 < taman[첫값]; 반복자리++) 보드.직렬쓰기(토큰[시작점[첫값] + 반복자리]); }
             if (시작자리 == 1) 단말.문자(10);
         }
         else if (같음(0, "clear")) 단말.쓰기("\u001b[2J\u001b[H");

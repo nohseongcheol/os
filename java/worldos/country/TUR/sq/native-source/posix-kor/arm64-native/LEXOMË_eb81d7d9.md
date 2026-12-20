@@ -23,6 +23,6 @@ Mbështetje_VALUE: `hap_skedar`, `파일자료읽기`, `shkruaj_skedar_të_dhën
 lwIP TCP/UDP와 QEMU UART SLIP 연결을 사용한다. aktual_të_dhëna Pi 4 GENET 드라이버는 미지원이다.
 소켓도 aktual_të_dhëna FUNCTION_VALUE `mbyll_skedar`로 닫는다.
 
-[사용법·구조·한계](../../platforms/rpi4-native/README.md), [përdorues ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ Kartelë 예제](../../platforms/rpi4-native/përdorues/파일예제.cpp), [UDP 루프백 예제](../../platforms/rpi4-native/përdorues/통신예제.cpp), [기존 bërthamë_VALUE 내부 호출 시험](../../platforms/rpi4-native/시험/skedar_Thirrjet.cpp)을 참고한다.
+[사용법·구조·한계](../../platforms/rpi4-native/README.md), [përdorues ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ Kartelë ibret](../../platforms/rpi4-native/përdorues/파일예제.cpp), [UDP 루프백 ibret](../../platforms/rpi4-native/përdorues/통신예제.cpp), [기존 bërthamë_VALUE 내부 호출 시험](../../platforms/rpi4-native/시험/skedar_Thirrjet.cpp)을 참고한다.
 
-C11/C++11의 한글 identifikues_VALUE·헤더 사용, SDK ndërtoj_sistem, ELF 업로드·zbatoj_komandë, GABIM/부분 I_O 처리는 [한글 개발 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 통신 예제](../../platforms/rpi4-native/예제/한글코딩/Stream_VALUE.c)도 제공한다.
+C11/C++11의 한글 identifikues_VALUE·헤더 사용, SDK ndërtoj_sistem, ELF 업로드·zbatoj_komandë, GABIM/부분 I_O 처리는 [한글 zhvillim 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 Komunikimi ibret](../../platforms/rpi4-native/ibret/한글코딩/Stream_VALUE.c)도 제공한다.

@@ -11,14 +11,14 @@ import time
 स्थिती = Path(__file__).resolve().parents[1]
 
 
-def 기다리기(검사, 설명, 제한=15):
+def 기다리기(검사, विवरण, 제한=15):
     끝 = time.monotonic() + 제한
     while time.monotonic() < 끝:
         मेजप = 검사()
         if मेजप:
             return मेजप
         time.sleep(0.05)
-    raise AssertionError('TIME_मोल 초과: ' + 설명)
+    raise AssertionError('TIME_मोल 초과: ' + विवरण)
 
 
 def 시험(종류):
@@ -59,15 +59,15 @@ def 시험(종류):
                     raise AssertionError('QEMU 비정상 प्रस्थान_करचें_एप्लिकेशन: ' + str(प्रक्रिया_मोल.returncode))
                 return स्ट्रिंग_मोल.encode('utf-8') in LOG_नोंद[चलोवप:]
 
-            def 명령시험(입력, 기대):
+            def 명령시험(आदान, 기대):
                 चलोवप = len(LOG_नोंद)
-                직렬.sendall(입력.encode('ascii'))
+                직렬.sendall(आदान.encode('ascii'))
                 기다리기(lambda: 포함(기대, चलोवप), 기대)
                 기다리기(lambda: 포함('jkoros> ', चलोवप), 'आदेश 후 프롬프트')
 
             기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
             assert b'JAVA SELFTEST PASS' in LOG_नोंद
-            assert '자바 기계어 कर्नेल_मोल चलोवप'.encode() in LOG_नोंद
+            assert 'Java 기계어 कर्नेल_मोल चलोवप'.encode() in LOG_नोंद
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')
@@ -89,12 +89,12 @@ def 시험(종류):
             for की_मोल in ('i', 'n', 'f', 'o', 'ret'):
                 मॉनिटर_मोल.sendall(('sendkey ' + की_मोल + ' 30\n').encode())
                 time.sleep(0.09)
-            기다리기(lambda: 포함('embedded subset JVM / polling kernel', चलोवप), 'PS/2 info 입력')
+            기다리기(lambda: 포함('embedded subset JVM / polling kernel', चलोवप), 'PS/2 info आदान')
             명령시험('echo ' + 'a' * 150 + '\n', 'a' * 123)
             직렬.sendall(b'halt\n')
             기다리기(lambda: 포함('HALTED'), '정지 आदेश')
             assert b'PANIC' not in LOG_नोंद and b'SELFTEST FAIL' not in LOG_नोंद
-            print('PASS: {} 부팅, Java 자체 시험, 직렬 आदेश, PS/2 입력, नेमून_दिवचें_सांठवण/return_मेजप, 정지'.format(종류))
+            print('PASS: {} 부팅, Java 자체 시험, 직렬 आदेश, PS/2 आदान, नेमून_दिवचें_सांठवण/return_मेजप, 정지'.format(종류))
             return LOG_नोंद.decode('utf-8', 'replace')
         finally:
             직렬.close()

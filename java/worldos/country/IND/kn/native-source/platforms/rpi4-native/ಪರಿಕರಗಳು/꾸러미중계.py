@@ -63,7 +63,7 @@ def 압축풀기(ಫೈಲ್_ನಮೂದು_ಹೆಸರು, ಡೇಟಾ, ಹ
                 ಮಾರ್ಗ = ನಮೂದು_ಮೌಲ್ಯ.filename.rstrip('/')
                 ಸಕ್ರಮೀಕರಿಸು_ಹಾದಿ(ಮಾರ್ಗ, False)
                 if (ನಮೂದು_ಮೌಲ್ಯ.external_attr >> 16) & 0o170000 == 0o120000:
-                    raise ValueError('심볼릭 링크는 설치할 수 없습니다.')
+                    raise ValueError('심볼릭 링크는 설치할 ಅಂಕಿ 없습니다.')
                 if ನಮೂದು_ಮೌಲ್ಯ.filename.endswith('/'):
                     continue
                 if '.dist-info/' in ಮಾರ್ಗ:
@@ -215,7 +215,7 @@ class 꾸러미중계:
         자신.ಎಳೆ_ಮೌಲ್ಯ.start()
         return 자신
 
-    def __exit__(자신, *인수):
+    def __exit__(자신, *ಆರ್ಗ್ಯುಮೆಂಟುಗಳು):
         자신.ಸರ್ವರ್_ಮೌಲ್ಯ.shutdown()
         자신.ಸರ್ವರ್_ಮೌಲ್ಯ.server_close()
         자신.ಎಳೆ_ಮೌಲ್ಯ.join(timeout=2)
@@ -227,12 +227,12 @@ def ಚಲಾಯಿಸು_2():
     ಪಾರ್ಸರ್_48ee4b1b.add_argument('--cache', type=Path, default=ಬಿಂಬಿಸು_ಮೂಲ/'build/pip-cache')
     ಪಾರ್ಸರ್_48ee4b1b.add_argument('--offline', action='store_true')
     ಪಾರ್ಸರ್_48ee4b1b.add_argument('--fetch', help='ಪೂರೈಸು_ಆದೇಶ 없이 호환 배포 파일을 내려받아 검사·ಸ್ಟೋರ್_ಮೌಲ್ಯ')
-    인수 = ಪಾರ್ಸರ್_48ee4b1b.parse_args()
-    if 인수.fetch:
-        ಡೇಟಾ = ಬಂಡಲ್_ಸಂಗ್ರಹಣೆ(인수.cache, 인수.offline).ಸಿದ್ಧಪಡಿಸು(인수.fetch)
-        print('ಬಂಡಲ್ ಸಿದ್ಧಪಡಿಸು 완료:', 인수.fetch, len(ಡೇಟಾ), 'ಬೈಟ್_ಮೌಲ್ಯ')
+    ಆರ್ಗ್ಯುಮೆಂಟುಗಳು = ಪಾರ್ಸರ್_48ee4b1b.parse_args()
+    if ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.fetch:
+        ಡೇಟಾ = ಬಂಡಲ್_ಸಂಗ್ರಹಣೆ(ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.cache, ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.offline).ಸಿದ್ಧಪಡಿಸು(ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.fetch)
+        print('ಬಂಡಲ್ ಸಿದ್ಧಪಡಿಸು 완료:', ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.fetch, len(ಡೇಟಾ), 'ಬೈಟ್_ಮೌಲ್ಯ')
         return
-    with 꾸러미중계(인수.port, 인수.cache, 인수.offline) as 중계:
+    with 꾸러미중계(ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.port, ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.cache, ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.offline) as 중계:
         print('ಬಂಡಲ್ 중계: 127.0.0.1:' + str(중계.ಪೋರ್ಟ್_ಸಂಖ್ಯೆ), flush=True)
         try:
             중계.ಎಳೆ_ಮೌಲ್ಯ.join()

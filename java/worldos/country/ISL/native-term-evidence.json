@@ -51,5 +51,1017 @@
     "etymology_review": "pending",
     "whole_roles": 1612,
     "pending_roles": 2008
+  },
+  "residual_names": {
+    "global_roles": {
+      "개발": "þroski",
+      "거리": "fjarlægð",
+      "글쇠": "takki",
+      "까닭": "orsök",
+      "너비": "breidd",
+      "넷째": "fjórði",
+      "높이": "hæð",
+      "다섯째": "fimmti",
+      "덧셈": "samlagning",
+      "둘": "tveir",
+      "둘째": "annar",
+      "문서": "hjálparskjöl",
+      "밀리초": "millisekúnda",
+      "사각형": "rétthyrningur",
+      "색": "litur",
+      "설명": "Lýsing",
+      "성공": "velgengni",
+      "셋째": "þriðji",
+      "속도": "ferð",
+      "왼쪽": "vinstri",
+      "이유": "ástæða",
+      "접두": "Forskeyti",
+      "차이": "mismunur",
+      "첫째": "fyrstur",
+      "초": "sekúnda",
+      "최소": "lágmark",
+      "컴파일러": "þýðandi",
+      "하나": "einn",
+      "하드웨어": "vélbúnaður",
+      "한쌍": "par",
+      "경계": "jaðar",
+      "계산": "útreikningur",
+      "나누기": "deiling",
+      "나라": "land",
+      "더하기": "plús",
+      "뜻": "þýðing",
+      "방향": "átt",
+      "빼기": "mínus",
+      "예제": "Dæmi",
+      "종류": "stíll",
+      "플래그": "Fánar",
+      "후보": "frambjóðandi",
+      "가운데": "Miðja",
+      "간격": "Millibil",
+      "깊이": "Dýpt",
+      "나중에": "Síðar",
+      "변수": "Breyta",
+      "새라이브러리": "Nýtt_aðgerðasafn",
+      "새이름": "Nýtt_heiti",
+      "소켓": "Sökkull",
+      "수정": "Laga",
+      "아래": "Neðst",
+      "위": "Efst",
+      "음수": "Neikvætt",
+      "이후": "Á_eftir",
+      "입력": "Inntak",
+      "입력줄": "Inntakslína",
+      "자바": "Java",
+      "제한": "Takmörk",
+      "최대": "Hámark",
+      "통신": "Samskipti",
+      "특수": "Sérstakt",
+      "환경": "Umhverfi",
+      "test_낱말": "test_orð",
+      "test_언어": "test_Tungumál",
+      "계속": "Halda_áfram",
+      "뒤로": "Til_baka"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "Miðja",
+      "ui/libreoffice/afed4dae060b4504"
+    ],
+    "간격": [
+      "Millibil",
+      "ui/libreoffice/e94cca7ab8b39a8e"
+    ],
+    "개발": [
+      "þroski",
+      "wikt/development"
+    ],
+    "거리": [
+      "fjarlægð",
+      "wikt/distance"
+    ],
+    "검사합": [
+      "prófsumma",
+      "wikt/checksum"
+    ],
+    "경계": [
+      "jaðar",
+      "wikt-native/Icelandic",
+      {
+        "entry_language": "Icelandic",
+        "form": "jaðarr",
+        "language": "non",
+        "relation": "inherited"
+      }
+    ],
+    "계산": [
+      "útreikningur",
+      "wikt-native/Icelandic"
+    ],
+    "계속": [
+      "Halda áfram",
+      "commonvoice/is/pages/contribute/common.ftl#continue"
+    ],
+    "글쇠": [
+      "takki",
+      "wikt/key"
+    ],
+    "글쇠판": [
+      "lyklaborð",
+      "cldr/keyboard"
+    ],
+    "기계": [
+      "vél",
+      "wikt/machine",
+      {
+        "entry_language": "Icelandic",
+        "form": "vél",
+        "language": "non",
+        "relation": "inherited"
+      }
+    ],
+    "기본": [
+      "sjálfgildi",
+      "wikt/default"
+    ],
+    "기호": [
+      "tákn",
+      "wikt/symbol",
+      {
+        "entry_language": "Icelandic",
+        "form": "tákn",
+        "language": "non",
+        "relation": "inherited"
+      }
+    ],
+    "깊이": [
+      "Dýpt",
+      "ui/libreoffice/dbef70447901f730"
+    ],
+    "까닭": [
+      "orsök",
+      "wikt/cause"
+    ],
+    "나누기": [
+      "deiling",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "land",
+      "wikt-native/Icelandic",
+      {
+        "entry_language": "Icelandic",
+        "form": "land",
+        "language": "non",
+        "relation": "inherited"
+      }
+    ],
+    "나중에": [
+      "Síðar",
+      "ui/libreoffice/fd798b6e034b7a70"
+    ],
+    "너비": [
+      "breidd",
+      "wd/P2049",
+      {
+        "entry_language_code": "is",
+        "form": "breidd",
+        "language": "non",
+        "relation": "inherited"
+      }
+    ],
+    "넷째": [
+      "fjórði",
+      "wikt/fourth",
+      {
+        "entry_language": "Icelandic",
+        "form": "fjórði",
+        "language": "non",
+        "relation": "inherited"
+      }
+    ],
+    "높이": [
+      "hæð",
+      "wd/P2048",
+      {
+        "entry_language": "Icelandic",
+        "form": "hæð",
+        "language": "non",
+        "relation": "inherited"
+      }
+    ],
+    "다섯째": [
+      "fimmti",
+      "wikt/fifth",
+      {
+        "entry_language": "Icelandic",
+        "form": "fimmti",
+        "language": "non",
+        "relation": "inherited"
+      }
+    ],
+    "닫기": [
+      "Loka",
+      "ui/nautilus/7034d1f8cb1ea033"
+    ],
+    "더하기": [
+      "plús",
+      "cldr/annotation-➕"
+    ],
+    "덧셈": [
+      "samlagning",
+      "wikt/addition"
+    ],
+    "도구": [
+      "Verkfæri",
+      "mw/toolbox"
+    ],
+    "동작": [
+      "Aðgerð",
+      "ui/gtk/deb5f0947cc1e3f4"
+    ],
+    "둘": [
+      "tveir",
+      "wikt/two",
+      {
+        "entry_language": "Icelandic",
+        "form": "tveir",
+        "language": "non",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "annar",
+      "wikt/second",
+      {
+        "entry_language": "Icelandic",
+        "form": "annarr",
+        "language": "non",
+        "relation": "inherited"
+      }
+    ],
+    "뒤로": [
+      "Til baka",
+      "commonvoice/is/pages/demo.ftl#card-button-back"
+    ],
+    "뜻": [
+      "þýðing",
+      "wikt-native/Icelandic"
+    ],
+    "마침": [
+      "Ljúka",
+      "ui/libreoffice/7fd4c35f8df13346"
+    ],
+    "문서": [
+      "hjálparskjöl",
+      "wikt/documentation"
+    ],
+    "밀리초": [
+      "millisekúnda",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "átt",
+      "wikt-native/Icelandic",
+      {
+        "entry_language": "Icelandic",
+        "form": "átt",
+        "language": "non",
+        "relation": "inherited"
+      }
+    ],
+    "변수": [
+      "Breyta",
+      "ui/libreoffice/f610103f1760dc15"
+    ],
+    "빼기": [
+      "mínus",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "rétthyrningur",
+      "wikt/rectangle"
+    ],
+    "새라이브러리": [
+      "Nýtt aðgerðasafn",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "Nýtt heiti",
+      "ui/libreoffice/4db13c920910af6d"
+    ],
+    "색": [
+      "litur",
+      "wd/Q1075",
+      {
+        "entry_language": "Icelandic",
+        "form": "litr",
+        "language": "non",
+        "relation": "inherited"
+      }
+    ],
+    "설명": [
+      "Lýsing",
+      "mw/listfiles_description"
+    ],
+    "설정": [
+      "Stillingar",
+      "ui/libreoffice/71c3cc03e54a78d6"
+    ],
+    "성공": [
+      "velgengni",
+      "wikt/success"
+    ],
+    "셋째": [
+      "þriðji",
+      "wikt/third",
+      {
+        "entry_language": "Icelandic",
+        "form": "þriði",
+        "language": "non",
+        "relation": "inherited"
+      }
+    ],
+    "소켓": [
+      "Sökkull",
+      "ui/libreoffice/c195335caddc066e"
+    ],
+    "속도": [
+      "ferð",
+      "wikt/speed",
+      {
+        "entry_language": "Icelandic",
+        "form": "ferð",
+        "language": "non",
+        "relation": "inherited"
+      }
+    ],
+    "수정": [
+      "Laga",
+      "ui/libreoffice/c9c4ca6370b242f4"
+    ],
+    "아래": [
+      "Neðst",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "언어": [
+      "Tungumál",
+      "mw/pagelang-language"
+    ],
+    "연결": [
+      "Tengjast",
+      "ui/nautilus/7ad0a10383c08f86"
+    ],
+    "열기": [
+      "Opna",
+      "ui/nautilus/d704d29068fbb8ba",
+      {
+        "entry_language_code": "is",
+        "form": "opna",
+        "language": "non",
+        "relation": "inherited"
+      }
+    ],
+    "예제": [
+      "Dæmi",
+      "ui/nautilus/9538a137951cd508",
+      {
+        "entry_language_code": "is",
+        "form": "dǿmi",
+        "language": "non",
+        "relation": "inherited"
+      }
+    ],
+    "오류": [
+      "Villa",
+      "ui/libreoffice/b50a6e41412bb184"
+    ],
+    "왼쪽": [
+      "vinstri",
+      "wikt/left",
+      {
+        "entry_language_code": "is",
+        "form": "vinstri",
+        "language": "non",
+        "relation": "inherited"
+      }
+    ],
+    "위": [
+      "Efst",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "음수": [
+      "Neikvætt",
+      "ui/libreoffice/c2742fbd8c63866e"
+    ],
+    "이유": [
+      "ástæða",
+      "wikt/reason"
+    ],
+    "이후": [
+      "Á eftir",
+      "ui/libreoffice/b47c51753ad55bac"
+    ],
+    "입력": [
+      "Inntak",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "입력줄": [
+      "Inntakslína",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자료": [
+      "gögn",
+      "wikt/data"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "Forskeyti",
+      "mw/interwiki-prefix-label"
+    ],
+    "제한": [
+      "Takmörk",
+      "ui/libreoffice/407d857343cd6c8e"
+    ],
+    "조건": [
+      "skilyrði",
+      "wikt-native/Icelandic"
+    ],
+    "종류": [
+      "stíll",
+      "wikt-native/Icelandic",
+      {
+        "entry_language": "Icelandic",
+        "form": "stíll",
+        "language": "non",
+        "relation": "inherited"
+      }
+    ],
+    "차이": [
+      "mismunur",
+      "wikt/difference"
+    ],
+    "첫째": [
+      "fyrstur",
+      "wikt/first",
+      {
+        "entry_language": "Icelandic",
+        "form": "fyrstr",
+        "language": "non",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "sekúnda",
+      "cldr/duration-second",
+      {
+        "entry_language_code": "is",
+        "form": "secunda",
+        "language": "la-med",
+        "relation": "borrowed"
+      }
+    ],
+    "최대": [
+      "Hámark",
+      "ui/libreoffice/d9b6bb85e0bebf57"
+    ],
+    "최소": [
+      "lágmark",
+      "wikt/minimum"
+    ],
+    "컴파일러": [
+      "þýðandi",
+      "wikt/compiler"
+    ],
+    "통신": [
+      "Samskipti",
+      "ui/libreoffice/38d789ae55867e43"
+    ],
+    "특수": [
+      "Sérstakt",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "플래그": [
+      "Fánar",
+      "ui/gtk/c2bab480a2dd1121"
+    ],
+    "하나": [
+      "einn",
+      "wikt/one",
+      {
+        "entry_language": "Icelandic",
+        "form": "einn",
+        "language": "non",
+        "relation": "inherited"
+      }
+    ],
+    "하드웨어": [
+      "vélbúnaður",
+      "wikt/hardware"
+    ],
+    "한쌍": [
+      "par",
+      "wikt/pair"
+    ],
+    "환경": [
+      "Umhverfi",
+      "ui/libreoffice/d397b7025ae62fa7"
+    ],
+    "후보": [
+      "frambjóðandi",
+      "wikt-native/Icelandic"
+    ]
+  },
+  "dictionary_sources": {
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/afed4dae060b4504": {
+      "component": "sc",
+      "context": "databaroptions|axis_pos",
+      "korean": "가운데",
+      "msgid": "Middle",
+      "roles": [
+        "가운데"
+      ]
+    },
+    "ui/libreoffice/e94cca7ab8b39a8e": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "wikt/checksum": {
+      "url": "https://en.wiktionary.org/wiki/checksum#English"
+    },
+    "wikt-native/Icelandic/jaðar": {
+      "url": "https://en.wiktionary.org/wiki/ja%C3%B0ar#Icelandic",
+      "language": "is"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Icelandic/útreikningur": {
+      "url": "https://en.wiktionary.org/wiki/%C3%BAtreikningur#Icelandic",
+      "language": "is"
+    },
+    "commonvoice/is/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/is/pages/contribute/common.ftl"
+    },
+    "wikt/key": {
+      "url": "https://en.wiktionary.org/wiki/key#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "wikt/default": {
+      "url": "https://en.wiktionary.org/wiki/default#English"
+    },
+    "wikt/symbol": {
+      "url": "https://en.wiktionary.org/wiki/symbol#English"
+    },
+    "ui/libreoffice/dbef70447901f730": {
+      "component": "svx",
+      "context": "docking3deffects|depthft",
+      "korean": "깊이(_D)",
+      "msgid": "_Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "wikt-native/Icelandic/land": {
+      "url": "https://en.wiktionary.org/wiki/land#Icelandic",
+      "language": "is"
+    },
+    "ui/libreoffice/fd798b6e034b7a70": {
+      "component": "dbaccess",
+      "context": "migrationwarndialog|later",
+      "korean": "나중에(_L)",
+      "msgid": "_Later",
+      "roles": [
+        "나중에"
+      ]
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/7034d1f8cb1ea033": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기(_C)",
+      "msgid": "_Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "wikt/addition": {
+      "url": "https://en.wiktionary.org/wiki/addition#English"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/deb5f0947cc1e3f4": {
+      "component": "po",
+      "context": "",
+      "korean": "동작",
+      "msgid": "Action",
+      "roles": [
+        "동작"
+      ]
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/is/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/is/pages/demo.ftl"
+    },
+    "wikt-native/Icelandic/þýðing": {
+      "url": "https://en.wiktionary.org/wiki/%C3%BE%C3%BD%C3%B0ing#Icelandic",
+      "language": "is"
+    },
+    "ui/libreoffice/7fd4c35f8df13346": {
+      "component": "svx",
+      "context": "RID_SVXSTR_RECOVERYONLY_FINISH",
+      "korean": "마침(~F)",
+      "msgid": "~Finish",
+      "roles": [
+        "마침"
+      ]
+    },
+    "wikt/documentation": {
+      "url": "https://en.wiktionary.org/wiki/documentation#English"
+    },
+    "wikt-native/Icelandic/átt": {
+      "url": "https://en.wiktionary.org/wiki/%C3%A1tt#Icelandic",
+      "language": "is"
+    },
+    "ui/libreoffice/f610103f1760dc15": {
+      "component": "basctl",
+      "context": "dockingwatch|RID_STR_WATCHVARIABLE",
+      "korean": "변수",
+      "msgid": "Variable",
+      "roles": [
+        "변수"
+      ]
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/4db13c920910af6d": {
+      "component": "sc",
+      "context": "movecopysheet|newNameLabel",
+      "korean": "새 이름(_N)",
+      "msgid": "New _name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/libreoffice/71c3cc03e54a78d6": {
+      "component": "svx",
+      "context": "adddataitemdialog|label4",
+      "korean": "설정",
+      "msgid": "Settings",
+      "roles": [
+        "설정"
+      ]
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "ui/libreoffice/c195335caddc066e": {
+      "component": "dbaccess",
+      "context": "generalspecialjdbcdetailspage|socketLabel",
+      "korean": "소켓:",
+      "msgid": "Socket:",
+      "roles": [
+        "소켓"
+      ]
+    },
+    "wikt/speed": {
+      "url": "https://en.wiktionary.org/wiki/speed#English"
+    },
+    "ui/libreoffice/c9c4ca6370b242f4": {
+      "component": "svx",
+      "context": "chinesedictionary|modify",
+      "korean": "수정(_M)",
+      "msgid": "_Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/nautilus/7ad0a10383c08f86": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_N)",
+      "msgid": "Con_nect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/nautilus/d704d29068fbb8ba": {
+      "component": "po",
+      "context": "",
+      "korean": "열기",
+      "msgid": "Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "ui/nautilus/9538a137951cd508": {
+      "component": "po",
+      "context": "",
+      "korean": "예제: ",
+      "msgid": "Examples: ",
+      "roles": [
+        "예제"
+      ]
+    },
+    "ui/libreoffice/b50a6e41412bb184": {
+      "component": "vcl",
+      "context": "SV_MSGBOX_ERROR",
+      "korean": "오류",
+      "msgid": "Error",
+      "roles": [
+        "오류"
+      ]
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/libreoffice/c2742fbd8c63866e": {
+      "component": "sfx2",
+      "context": "editdurationdialog|negative",
+      "korean": "음수(_N)",
+      "msgid": "_Negative",
+      "roles": [
+        "음수"
+      ]
+    },
+    "wikt/reason": {
+      "url": "https://en.wiktionary.org/wiki/reason#English"
+    },
+    "ui/libreoffice/b47c51753ad55bac": {
+      "component": "cui",
+      "context": "numberingoptionspage|suffixft",
+      "korean": "이후:",
+      "msgid": "After:",
+      "roles": [
+        "이후"
+      ]
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "wikt/data": {
+      "url": "https://en.wiktionary.org/wiki/data#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "ui/libreoffice/407d857343cd6c8e": {
+      "component": "dbaccess",
+      "context": "querypropertiesdialog|limit-label",
+      "korean": "제한:",
+      "msgid": "Limit:",
+      "roles": [
+        "제한"
+      ]
+    },
+    "wikt-native/Icelandic/skilyrði": {
+      "url": "https://en.wiktionary.org/wiki/skilyr%C3%B0i#Icelandic",
+      "language": "is"
+    },
+    "wikt-native/Icelandic/stíll": {
+      "url": "https://en.wiktionary.org/wiki/st%C3%ADll#Icelandic",
+      "language": "is"
+    },
+    "wikt/difference": {
+      "url": "https://en.wiktionary.org/wiki/difference#English"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "ui/libreoffice/d9b6bb85e0bebf57": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최대",
+      "msgid": "Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "wikt/minimum": {
+      "url": "https://en.wiktionary.org/wiki/minimum#English"
+    },
+    "wikt/compiler": {
+      "url": "https://en.wiktionary.org/wiki/compiler#English"
+    },
+    "ui/libreoffice/38d789ae55867e43": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_COMMUNICATION",
+      "korean": "통신",
+      "msgid": "Communication",
+      "roles": [
+        "통신"
+      ]
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "ui/gtk/c2bab480a2dd1121": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/hardware": {
+      "url": "https://en.wiktionary.org/wiki/hardware#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "ui/libreoffice/d397b7025ae62fa7": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_ENVIRONMENT",
+      "korean": "환경",
+      "msgid": "Environment",
+      "roles": [
+        "환경"
+      ]
+    },
+    "wikt-native/Icelandic/frambjóðandi": {
+      "url": "https://en.wiktionary.org/wiki/frambj%C3%B3%C3%B0andi#Icelandic",
+      "language": "is"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_orð",
+      "subject_role": "단어",
+      "attestation": [
+        "orð",
+        "wikt-native/Icelandic",
+        {
+          "entry_language": "Icelandic",
+          "form": "orð",
+          "language": "non",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Icelandic/orð": {
+          "url": "https://en.wiktionary.org/wiki/or%C3%B0#Icelandic",
+          "language": "is"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Tungumál",
+      "subject_role": "언어",
+      "attestation": [
+        "Tungumál",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

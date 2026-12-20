@@ -30,7 +30,7 @@ def Bajarish():
     if toifa_VALUE not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         parser.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(dalil_ARRAY.arguments) > 7 or any(len(satr_ma_lumotlar.encode('utf-8')) > 255 or '\n' in satr_ma_lumotlar or '\r' in satr_ma_lumotlar for satr_ma_lumotlar in dalil_ARRAY.arguments):
-        parser.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        parser.error('인수는 Maksimum 7개, 각각 UTF-8 255바이트 이하입니다.')
     Opsiyalar = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if dalil_ARRAY.vnc: Opsiyalar += ['-vnc', dalil_ARRAY.vnc]
     Jarayon = subprocess.Popen(Buyruq() + Opsiyalar, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)

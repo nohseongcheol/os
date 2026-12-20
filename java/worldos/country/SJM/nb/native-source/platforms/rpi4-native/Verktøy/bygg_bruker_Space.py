@@ -34,7 +34,7 @@ def åpne_bruker_Space(rot_bane, repositorium_bane, C_kompilator, 시플플번�
         time_bane = Path(작업경로)
         Utfør_kommando(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', time_bane, '-sourcepath', time_bane, '-d', time_bane] +
-            [data_plassere for data_plassere in sorted((repositorium_bane / 'os/bruker/자바').glob('*.java')) if data_plassere.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [data_plassere for data_plassere in sorted((repositorium_bane / 'os/bruker/Java').glob('*.java')) if data_plassere.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         Utfør_kommando(['sh', repositorium_bane / 'compiler/미리번역.sh', '--entry', 'verktøy_oppføring.Kjør_2',
              '--profile', 'user', '--heap-words', '1048576', '-o', produksjon / 'java-tools.c'] + sorted(time_bane.glob('*.class')))
     압축해제경로 = rot_bane / 'vendor/uzlib'

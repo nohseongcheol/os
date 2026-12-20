@@ -88,7 +88,7 @@ def 시작():
             subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',창,str(결과자료/'remmina-korean.png')])
             누름값('F9','Return')
             기다리기(b'jkoros-native> ',변위)
-            # 실제 Remmina의 화면 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
+            # 실제 Remmina의 𞤨𞤫𞥅𞤱𞤲𞤮𞥅𞤱𞤮 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
             from PIL import Image
             그림=Image.open(str(결과자료/'remmina-korean.png')).convert('RGB')
             제목줄=None

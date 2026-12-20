@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java Sinif_VALUE 파일에서 독립 ARM64 커널용 C 원문을 만든다. host JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Tərcümə_səhv extends RuntimeException {
-        Tərcümə_səhv(String 설명) { super(설명); }
+        Tərcümə_səhv(String İzah) { super(İzah); }
     }
     static final class verilənlər_oxucu {
         final byte[] verilənlər;
@@ -56,8 +56,8 @@ public final class 기계어미리번역 {
             oxucu_VALUE.Oxuma(4);
             int element_COUNT = oxucu_VALUE.두바이트(); 상수종류 = new int[element_COUNT]; sabit_verilənlər = new Object[element_COUNT];
             for (int 순번 = 1; 순번 < element_COUNT; 순번++) {
-                int 종류 = oxucu_VALUE.한바이트(); 상수종류[순번] = 종류;
-                switch (종류) {
+                int tip = oxucu_VALUE.한바이트(); 상수종류[순번] = tip;
+                switch (tip) {
                     case 1:
                         int uzunluq_VALUE = oxucu_VALUE.두바이트();
                         byte[] simvol_bufer = oxucu_VALUE.Oxuma(uzunluq_VALUE), 길이붙인자료 = new byte[uzunluq_VALUE + 2];
@@ -71,7 +71,7 @@ public final class 기계어미리번역 {
                     case 9: case 10: case 11: case 12: case 18:
                         sabit_verilənlər[순번] = new int[]{oxucu_VALUE.두바이트(), oxucu_VALUE.두바이트()}; break;
                     case 15: sabit_verilənlər[순번] = new int[]{oxucu_VALUE.한바이트(), oxucu_VALUE.두바이트()}; break;
-                    default: throw new Tərcümə_səhv("지원하지 않는 sabit_VALUE 종류: " + 종류);
+                    default: throw new Tərcümə_səhv("지원하지 않는 sabit_VALUE tip: " + tip);
                 }
             }
             oxucu_VALUE.두바이트(); Ad = Sinif_ad(oxucu_VALUE.두바이트());
@@ -134,10 +134,10 @@ public final class 기계어미리번역 {
         }
         return ölçü;
     }
-    static String simvol(String 종류, String... 부분들) {
+    static String simvol(String tip, String... 부분들) {
         try {
             byte[] heş_fayl = MessageDigest.getInstance("SHA-256").digest(String.join("\0", 부분들).getBytes(StandardCharsets.UTF_8));
-            StringBuilder Mətn = new StringBuilder("j_" + 종류 + "_");
+            StringBuilder Mətn = new StringBuilder("j_" + tip + "_");
             for (int 순번 = 0; 순번 < 12; 순번++) Mətn.append(String.format(Locale.ROOT, "%02x", heş_fayl[순번] & 255));
             return Mətn.toString();
         } catch (Exception XƏTA) { throw new Tərcümə_səhv(XƏTA.toString()); }
@@ -186,9 +186,9 @@ public final class 기계어미리번역 {
         return "static word " + simvol("method", İstinad.부분들()) + "(" + (element_COUNT == 0 ? "void" : String.join(", ", 인수들)) + ")";
     }
     void çek_lokal(int INDEX, int 지역변수수) { if (INDEX < 0 || INDEX >= 지역변수수) throw new Tərcümə_səhv("lokal_miqyas 변수 INDEX klip XƏTA"); }
-    void 분기넣기(List<String> 출력, Set<Integer> qol_Siyahı, int yerinə_qoymaq, int 이동량, String şərt) {
+    void 분기넣기(List<String> çıxış, Set<Integer> qol_Siyahı, int yerinə_qoymaq, int 이동량, String şərt) {
         int təyinat_VALUE_a0fbc067 = yerinə_qoymaq + 이동량; qol_Siyahı.add(təyinat_VALUE_a0fbc067);
-        출력.add((şərt == null ? "" : "if (" + şərt + ") ") + "goto b" + təyinat_VALUE_a0fbc067 + ";");
+        çıxış.add((şərt == null ? "" : "if (" + şərt + ") ") + "goto b" + təyinat_VALUE_a0fbc067 + ";");
     }
     String 함수본문(metod_İstinad FUNCTION_VALUE, üzv_verilənlər verilənlər) {
         byte[] 본문자료 = verilənlər.atribut_VALUE.get("Code"); if (본문자료 == null) throw new Tərcümə_səhv("FUNCTION_VALUE 몸체가 없음: " + FUNCTION_VALUE.Ad);
@@ -197,95 +197,95 @@ public final class 기계어미리번역 {
         if (oxucu_VALUE.두바이트() != 0) throw new Tərcümə_səhv("try/catch/finally 미지원");
         함수형식 format_VALUE = new 함수형식(FUNCTION_VALUE.서술); if (지역변수수 < format_VALUE.인수.size()) throw new Tərcümə_səhv("매개변수보다 적은 lokal_miqyas 변수");
         Sinif_verilənlər Sinif_VALUE = 클래스들.get(FUNCTION_VALUE.sahib_VALUE);
-        List<String> 출력 = new ArrayList<>(); 출력.add(함수원형(FUNCTION_VALUE) + " {");
-        출력.add("word s[" + Math.max(쌓임깊이, 1) + "], l[" + Math.max(지역변수수, 1) + "] = {0}, a,b,c,d; size_t sp = 0;");
-        for (int 순번 = 0; 순번 < format_VALUE.인수.size(); 순번++) 출력.add("l[" + 순번 + "] = a" + 순번 + ";");
+        List<String> çıxış = new ArrayList<>(); çıxış.add(함수원형(FUNCTION_VALUE) + " {");
+        çıxış.add("word s[" + Math.max(쌓임깊이, 1) + "], l[" + Math.max(지역변수수, 1) + "] = {0}, a,b,c,d; size_t sp = 0;");
+        for (int 순번 = 0; 순번 < format_VALUE.인수.size(); 순번++) çıxış.add("l[" + 순번 + "] = a" + 순번 + ";");
         Set<Integer> 경계들 = new HashSet<>(), qol_Siyahı = new HashSet<>();
         String[] 비교들 = {"==", "!=", "<", ">=", ">", "<=", "==", "!="};
         while (əmr_verilənlər.yerinə_qoymaq < əmr_verilənlər.verilənlər.length) {
-            int yerinə_qoymaq = əmr_verilənlər.yerinə_qoymaq, Əmr = əmr_verilənlər.한바이트(); 경계들.add(yerinə_qoymaq); 출력.add("b" + yerinə_qoymaq + ":;");
+            int yerinə_qoymaq = əmr_verilənlər.yerinə_qoymaq, Əmr = əmr_verilənlər.한바이트(); 경계들.add(yerinə_qoymaq); çıxış.add("b" + yerinə_qoymaq + ":;");
             if (Əmr == 0) continue;
-            if (Əmr == 1) 출력.add("PUSH(0);");
-            else if (Əmr >= 2 && Əmr <= 8) 출력.add("PUSH((uint32_t)(" + (Əmr - 3) + "));");
-            else if (Əmr == 16 || Əmr == 17) 출력.add("PUSH((uint32_t)(" + (Əmr == 16 ? əmr_verilənlər.부호한바이트() : əmr_verilənlər.부호두바이트()) + "));");
-            else if (Əmr == 18 || Əmr == 19) 출력.add("PUSH(" + sabit_ifadə(Sinif_VALUE, Əmr == 18 ? əmr_verilənlər.한바이트() : əmr_verilənlər.두바이트()) + ");");
+            if (Əmr == 1) çıxış.add("PUSH(0);");
+            else if (Əmr >= 2 && Əmr <= 8) çıxış.add("PUSH((uint32_t)(" + (Əmr - 3) + "));");
+            else if (Əmr == 16 || Əmr == 17) çıxış.add("PUSH((uint32_t)(" + (Əmr == 16 ? əmr_verilənlər.부호한바이트() : əmr_verilənlər.부호두바이트()) + "));");
+            else if (Əmr == 18 || Əmr == 19) çıxış.add("PUSH(" + sabit_ifadə(Sinif_VALUE, Əmr == 18 ? əmr_verilənlər.한바이트() : əmr_verilənlər.두바이트()) + ");");
             else if (Əmr == 21 || Əmr == 25 || (Əmr >= 26 && Əmr <= 29) || (Əmr >= 42 && Əmr <= 45)) {
                 int INDEX = Əmr == 21 || Əmr == 25 ? əmr_verilənlər.한바이트() : Əmr - (Əmr <= 29 ? 26 : 42);
-                çek_lokal(INDEX, 지역변수수); 출력.add("PUSH(l[" + INDEX + "]);");
+                çek_lokal(INDEX, 지역변수수); çıxış.add("PUSH(l[" + INDEX + "]);");
             } else if (Əmr == 54 || Əmr == 58 || (Əmr >= 59 && Əmr <= 62) || (Əmr >= 75 && Əmr <= 78)) {
                 int INDEX = Əmr == 54 || Əmr == 58 ? əmr_verilənlər.한바이트() : Əmr - (Əmr <= 62 ? 59 : 75);
-                çek_lokal(INDEX, 지역변수수); 출력.add("l[" + INDEX + "] = POP();");
-            } else if (Əmr == 46) 출력.add("b = POP(); a = POP(); PUSH(*checked(a,(int32_t)b));");
-            else if (Əmr == 79) 출력.add("c = POP(); b = POP(); a = POP(); *checked(a,(int32_t)b) = (uint32_t)c;");
-            else if (Əmr == 87 || Əmr == 88) 출력.add(Əmr == 87 ? "(void)POP();" : "(void)POP(); (void)POP();");
+                çek_lokal(INDEX, 지역변수수); çıxış.add("l[" + INDEX + "] = POP();");
+            } else if (Əmr == 46) çıxış.add("b = POP(); a = POP(); PUSH(*checked(a,(int32_t)b));");
+            else if (Əmr == 79) çıxış.add("c = POP(); b = POP(); a = POP(); *checked(a,(int32_t)b) = (uint32_t)c;");
+            else if (Əmr == 87 || Əmr == 88) çıxış.add(Əmr == 87 ? "(void)POP();" : "(void)POP(); (void)POP();");
             else if (Əmr >= 89 && Əmr <= 95) {
                 int[] 개수들 = {1,2,3,2,3,4,2}; String[] ardıcıllıq_Siyahı = {"aa","aba","acba","baba","bacba","badcba","ab"};
-                for (int 순번 = 0; 순번 < 개수들[Əmr - 89]; 순번++) 출력.add("abcd".charAt(순번) + " = POP();");
-                for (char VALUE : ardıcıllıq_Siyahı[Əmr - 89].toCharArray()) 출력.add("PUSH(" + VALUE + ");");
+                for (int 순번 = 0; 순번 < 개수들[Əmr - 89]; 순번++) çıxış.add("abcd".charAt(순번) + " = POP();");
+                for (char VALUE : ardıcıllıq_Siyahı[Əmr - 89].toCharArray()) çıxış.add("PUSH(" + VALUE + ");");
             } else if (Əmr == 96 || Əmr == 100 || Əmr == 104 || Əmr == 126 || Əmr == 128 || Əmr == 130) {
                 String əməliyyat_VALUE = Əmr == 96 ? "+" : Əmr == 100 ? "-" : Əmr == 104 ? "*" : Əmr == 126 ? "&" : Əmr == 128 ? "|" : "^";
-                출력.add("b = POP(); a = POP(); PUSH((uint32_t)a " + əməliyyat_VALUE + " (uint32_t)b);");
-            } else if (Əmr == 108 || Əmr == 112) 출력.add("b = POP(); a = POP(); PUSH(divide(a,b," + (Əmr == 112 ? 1 : 0) + "));");
-            else if (Əmr == 116) 출력.add("a = POP(); PUSH(0u-(uint32_t)a);");
+                çıxış.add("b = POP(); a = POP(); PUSH((uint32_t)a " + əməliyyat_VALUE + " (uint32_t)b);");
+            } else if (Əmr == 108 || Əmr == 112) çıxış.add("b = POP(); a = POP(); PUSH(divide(a,b," + (Əmr == 112 ? 1 : 0) + "));");
+            else if (Əmr == 116) çıxış.add("a = POP(); PUSH(0u-(uint32_t)a);");
             else if (Əmr == 120 || Əmr == 122 || Əmr == 124) {
-                출력.add("b = POP(); a = POP();"); 출력.add("PUSH(" + (Əmr == 122 ? "arithmetic_shift(a,b)" : "(uint32_t)a " + (Əmr == 120 ? "<<" : ">>") + " ((uint32_t)b & 31)") + ");");
+                çıxış.add("b = POP(); a = POP();"); çıxış.add("PUSH(" + (Əmr == 122 ? "arithmetic_shift(a,b)" : "(uint32_t)a " + (Əmr == 120 ? "<<" : ">>") + " ((uint32_t)b & 31)") + ");");
             } else if (Əmr == 132) {
                 int INDEX = əmr_verilənlər.한바이트(), 증가량 = əmr_verilənlər.부호한바이트(); çek_lokal(INDEX, 지역변수수);
-                출력.add("l[" + INDEX + "] = (uint32_t)l[" + INDEX + "] + (uint32_t)(" + 증가량 + ");");
-            } else if (Əmr >= 145 && Əmr <= 147) 출력.add("a = POP(); PUSH((uint32_t)(" + (Əmr == 145 ? "int8_t" : Əmr == 146 ? "uint16_t" : "int16_t") + ")a);");
+                çıxış.add("l[" + INDEX + "] = (uint32_t)l[" + INDEX + "] + (uint32_t)(" + 증가량 + ");");
+            } else if (Əmr >= 145 && Əmr <= 147) çıxış.add("a = POP(); PUSH((uint32_t)(" + (Əmr == 145 ? "int8_t" : Əmr == 146 ? "uint16_t" : "int16_t") + ")a);");
             else if (Əmr >= 153 && Əmr <= 158) {
-                출력.add("a = POP();"); 분기넣기(출력, qol_Siyahı, yerinə_qoymaq, əmr_verilənlər.부호두바이트(), "(int32_t)a " + 비교들[Əmr - 153] + " 0");
+                çıxış.add("a = POP();"); 분기넣기(çıxış, qol_Siyahı, yerinə_qoymaq, əmr_verilənlər.부호두바이트(), "(int32_t)a " + 비교들[Əmr - 153] + " 0");
             } else if (Əmr >= 159 && Əmr <= 166) {
-                출력.add("b = POP(); a = POP();"); 분기넣기(출력, qol_Siyahı, yerinə_qoymaq, əmr_verilənlər.부호두바이트(), Əmr >= 165 ? "a " + 비교들[Əmr - 159] + " b" : "(int32_t)a " + 비교들[Əmr - 159] + " (int32_t)b");
-            } else if (Əmr == 167 || Əmr == 200) 분기넣기(출력, qol_Siyahı, yerinə_qoymaq, Əmr == 167 ? əmr_verilənlər.부호두바이트() : əmr_verilənlər.네바이트(), null);
+                çıxış.add("b = POP(); a = POP();"); 분기넣기(çıxış, qol_Siyahı, yerinə_qoymaq, əmr_verilənlər.부호두바이트(), Əmr >= 165 ? "a " + 비교들[Əmr - 159] + " b" : "(int32_t)a " + 비교들[Əmr - 159] + " (int32_t)b");
+            } else if (Əmr == 167 || Əmr == 200) 분기넣기(çıxış, qol_Siyahı, yerinə_qoymaq, Əmr == 167 ? əmr_verilənlər.부호두바이트() : əmr_verilənlər.네바이트(), null);
             else if (Əmr == 170 || Əmr == 171) {
                 while (əmr_verilənlər.yerinə_qoymaq % 4 != 0) əmr_verilənlər.한바이트();
-                int standart_qiymət = əmr_verilənlər.네바이트(); 출력.add("a = POP();");
+                int standart_qiymət = əmr_verilənlər.네바이트(); çıxış.add("a = POP();");
                 if (Əmr == 170) {
                     int 아래 = əmr_verilənlər.네바이트(), 위 = əmr_verilənlər.네바이트(); long element_COUNT = (long)위 - 아래 + 1;
                     if (element_COUNT < 1 || element_COUNT > (əmr_verilənlər.verilənlər.length - əmr_verilənlər.yerinə_qoymaq) / 4) throw new Tərcümə_səhv("switch klip XƏTA");
-                    for (long VALUE = 아래; VALUE <= 위; VALUE++) 분기넣기(출력, qol_Siyahı, yerinə_qoymaq, əmr_verilənlər.네바이트(), "(int32_t)a == (" + VALUE + ")");
+                    for (long VALUE = 아래; VALUE <= 위; VALUE++) 분기넣기(çıxış, qol_Siyahı, yerinə_qoymaq, əmr_verilənlər.네바이트(), "(int32_t)a == (" + VALUE + ")");
                 } else {
                     int element_COUNT = əmr_verilənlər.네바이트(), ön_verilənlər = 0;
                     if (element_COUNT < 0 || element_COUNT > (əmr_verilənlər.verilənlər.length - əmr_verilənlər.yerinə_qoymaq) / 8) throw new Tərcümə_səhv("switch Böyüklük XƏTA");
                     for (int 순번 = 0; 순번 < element_COUNT; 순번++) {
                         int VALUE = əmr_verilənlər.네바이트(); if (순번 > 0 && VALUE <= ön_verilənlər) throw new Tərcümə_səhv("switch ardıcıllıq_VALUE XƏTA"); ön_verilənlər = VALUE;
-                        분기넣기(출력, qol_Siyahı, yerinə_qoymaq, əmr_verilənlər.네바이트(), "(int32_t)a == (" + VALUE + ")");
+                        분기넣기(çıxış, qol_Siyahı, yerinə_qoymaq, əmr_verilənlər.네바이트(), "(int32_t)a == (" + VALUE + ")");
                     }
                 }
-                분기넣기(출력, qol_Siyahı, yerinə_qoymaq, standart_qiymət, null);
-            } else if (Əmr == 172 || Əmr == 176 || Əmr == 177) 출력.add("return " + (Əmr == 177 ? "0" : "POP()") + ";");
+                분기넣기(çıxış, qol_Siyahı, yerinə_qoymaq, standart_qiymət, null);
+            } else if (Əmr == 172 || Əmr == 176 || Əmr == 177) çıxış.add("return " + (Əmr == 177 ? "0" : "POP()") + ";");
             else if (Əmr == 178 || Əmr == 179) {
                 metod_İstinad İstinad = Sinif_VALUE.İstinad(əmr_verilənlər.두바이트()); if (!필드들.containsKey(İstinad)) throw new Tərcümə_səhv("알 수 없는 sahə_VALUE_0f39cf1c");
-                출력.add(simvol("init", İstinad.sahib_VALUE) + "();"); String sahə_VALUE_0f39cf1c = simvol("field", İstinad.부분들());
-                출력.add(Əmr == 178 ? "PUSH(" + sahə_VALUE_0f39cf1c + ");" : sahə_VALUE_0f39cf1c + " = POP();");
+                çıxış.add(simvol("init", İstinad.sahib_VALUE) + "();"); String sahə_VALUE_0f39cf1c = simvol("field", İstinad.부분들());
+                çıxış.add(Əmr == 178 ? "PUSH(" + sahə_VALUE_0f39cf1c + ");" : sahə_VALUE_0f39cf1c + " = POP();");
             } else if (Əmr == 184) {
                 metod_İstinad İstinad = Sinif_VALUE.İstinad(əmr_verilənlər.두바이트()); if (!함수들.containsKey(İstinad)) throw new Tərcümə_səhv("알 수 없는 FUNCTION_VALUE");
                 함수형식 호출형식 = new 함수형식(İstinad.서술); int element_COUNT = 호출형식.인수.size();
-                출력.add(simvol("init", İstinad.sahib_VALUE) + "();"); 출력.add("if(sp < " + element_COUNT + ") kernel_panic(\"call stack underflow\"); sp -= " + element_COUNT + ";");
+                çıxış.add(simvol("init", İstinad.sahib_VALUE) + "();"); çıxış.add("if(sp < " + element_COUNT + ") kernel_panic(\"call stack underflow\"); sp -= " + element_COUNT + ";");
                 List<String> 호출인수 = new ArrayList<>(); for (int 순번 = 0; 순번 < element_COUNT; 순번++) 호출인수.add("s[sp + " + 순번 + "]");
-                출력.add("a = " + simvol("method", İstinad.부분들()) + "(" + String.join(",", 호출인수) + ");");
-                if (!호출형식.geri_qaytarmaq_ölçü.equals("V")) 출력.add("PUSH(a);");
+                çıxış.add("a = " + simvol("method", İstinad.부분들()) + "(" + String.join(",", 호출인수) + ");");
+                if (!호출형식.geri_qaytarmaq_ölçü.equals("V")) çıxış.add("PUSH(a);");
             } else if (Əmr == 182) {
                 metod_İstinad İstinad = Sinif_VALUE.İstinad(əmr_verilənlər.두바이트());
-                if (İstinad.equals(new metod_İstinad("java/lang/String", "length", "()I"))) 출력.add("a = POP(); PUSH(length(a));");
-                else if (İstinad.equals(new metod_İstinad("java/lang/String", "charAt", "(I)C"))) 출력.add("b = POP(); a = POP(); PUSH(*checked(a,(int32_t)b));");
+                if (İstinad.equals(new metod_İstinad("java/lang/String", "length", "()I"))) çıxış.add("a = POP(); PUSH(length(a));");
+                else if (İstinad.equals(new metod_İstinad("java/lang/String", "charAt", "(I)C"))) çıxış.add("b = POP(); a = POP(); PUSH(*checked(a,(int32_t)b));");
                 else throw new Tərcümə_səhv("가상 FUNCTION_VALUE 호출 미지원");
             } else if (Əmr == 188) {
-                if (əmr_verilənlər.한바이트() != 10) throw new Tərcümə_səhv("new int[]만 Dəstək_VALUE"); 출력.add("a = POP(); PUSH(new_array((int32_t)a));");
-            } else if (Əmr == 190) 출력.add("a = POP(); PUSH(length(a));");
+                if (əmr_verilənlər.한바이트() != 10) throw new Tərcümə_səhv("new int[]만 Dəstək_VALUE"); çıxış.add("a = POP(); PUSH(new_array((int32_t)a));");
+            } else if (Əmr == 190) çıxış.add("a = POP(); PUSH(length(a));");
             else if (Əmr == 196) {
                 int genişlənmə_VALUE = əmr_verilənlər.한바이트(), INDEX = əmr_verilənlər.두바이트(); çek_lokal(INDEX, 지역변수수);
-                if (genişlənmə_VALUE == 21 || genişlənmə_VALUE == 25) 출력.add("PUSH(l[" + INDEX + "]);");
-                else if (genişlənmə_VALUE == 54 || genişlənmə_VALUE == 58) 출력.add("l[" + INDEX + "] = POP();");
-                else if (genişlənmə_VALUE == 132) 출력.add("l[" + INDEX + "] = (uint32_t)l[" + INDEX + "] + (uint32_t)(" + əmr_verilənlər.부호두바이트() + ");");
+                if (genişlənmə_VALUE == 21 || genişlənmə_VALUE == 25) çıxış.add("PUSH(l[" + INDEX + "]);");
+                else if (genişlənmə_VALUE == 54 || genişlənmə_VALUE == 58) çıxış.add("l[" + INDEX + "] = POP();");
+                else if (genişlənmə_VALUE == 132) çıxış.add("l[" + INDEX + "] = (uint32_t)l[" + INDEX + "] + (uint32_t)(" + əmr_verilənlər.부호두바이트() + ");");
                 else throw new Tərcümə_səhv("미지원 wide Əmr");
             } else if (Əmr == 198 || Əmr == 199) {
-                출력.add("a = POP();"); 분기넣기(출력, qol_Siyahı, yerinə_qoymaq, əmr_verilənlər.부호두바이트(), "a " + (Əmr == 198 ? "==" : "!=") + " 0");
+                çıxış.add("a = POP();"); 분기넣기(çıxış, qol_Siyahı, yerinə_qoymaq, əmr_verilənlər.부호두바이트(), "a " + (Əmr == 198 ? "==" : "!=") + " 0");
             } else throw new Tərcümə_səhv(FUNCTION_VALUE.sahib_VALUE + "." + FUNCTION_VALUE.Ad + ", bayt_VALUE " + yerinə_qoymaq + ": 미지원 Əmr " + Əmr);
         }
         if (!경계들.containsAll(qol_Siyahı)) throw new Tərcümə_səhv("Əmr 경계가 아닌 곳으로 qol");
-        출력.add("kernel_panic(\"method fell through\"); }"); return String.join("\n", 출력);
+        çıxış.add("kernel_panic(\"method fell through\"); }"); return String.join("\n", çıxış);
     }
     String ixrac_etmək_metod(String keçid_simvol, String hədəf, boolean 진입점여부) {
         int yerinə_qoymaq_INDEX = hədəf.lastIndexOf('.'); if (yerinə_qoymaq_INDEX < 0 || !keçid_simvol.matches("[A-Za-z_][A-Za-z0-9_]*")) throw new Tərcümə_səhv("내보내기 təyin_et_VALUE XƏTA");
@@ -503,15 +503,15 @@ public final class 기계어미리번역 {
         if (new ProcessBuilder(Əmr).inheritIO().start().waitFor() != 0) throw new Tərcümə_səhv("qurmaq_mənbə XƏTA: " + Əmr.get(0));
     }
     static String verilənlər_sətir(String Mətn) { return "\"" + Mətn.replace("\\","\\\\").replace("\"","\\\"").replace("\n","\\n").replace("\r","\\r").replace("\t","\\t") + "\""; }
-    static void X_86_Tərcümə(List<Path> 입력들, String hədəf, String daxiletmə_p, List<String> 내보냄, Path 출력, Path resurs_VALUE) throws Exception {
+    static void X_86_Tərcümə(List<Path> 입력들, String hədəf, String daxiletmə_p, List<String> 내보냄, Path çıxış, Path resurs_VALUE) throws Exception {
         Path 임시 = Files.createTempDirectory("jkoros-java-x86-"), Sinif_yol = 임시.resolve("classes"); Files.createDirectory(Sinif_yol);
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",Sinif_yol.toString(),"-sourcepath",Sinif_yol.toString(),"-d",Sinif_yol.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int mənbə_COUNT = 0;
-            for (Path 입력 : 입력들) {
-                if (출력.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new Tərcümə_səhv("출력 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); mənbə_COUNT++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path giriş : 입력들) {
+                if (çıxış.toAbsolutePath().normalize().equals(giriş.toAbsolutePath().normalize())) throw new Tərcümə_səhv("çıxış 파일과 입력이 같음");
+                if (giriş.toString().endsWith(".java")) { 자바명령.add(giriş.toString()); mənbə_COUNT++; }
+                else if (giriş.toString().endsWith(".class")) 바이트코드.add(giriş);
                 else throw new Tərcümə_səhv(".java 또는 .class만 Dəstək_VALUE");
             }
             if (mənbə_COUNT > 0) icra_etmək_alət(자바명령);
@@ -529,17 +529,17 @@ public final class 기계어미리번역 {
                 if (hədəf.equals("user")) Collections.addAll(Bağlan,"-T",alət_yerinə_qoymaq.resolve("istifadəçi_keçid_Düzüm.ld").toString());
             }
             Collections.addAll(Bağlan,"-o",임시.resolve("result").toString(),임시.resolve("program.o").toString(),임시.resolve("runtime.o").toString()); icra_etmək_alət(Bağlan);
-            출력 = 출력.toAbsolutePath(); Files.createDirectories(출력.getParent()); Path dərc_et_VALUE = Files.createTempFile(출력.getParent(),".elf-",".tmp");
-            try { Files.copy(임시.resolve("result"),dərc_et_VALUE,StandardCopyOption.REPLACE_EXISTING); Files.move(dərc_et_VALUE,출력,StandardCopyOption.REPLACE_EXISTING); } finally { Files.deleteIfExists(dərc_et_VALUE); }
-            Files.setPosixFilePermissions(출력,java.nio.file.attribute.PosixFilePermissions.fromString(hədəf.equals("linux") ? "rwxr-xr-x" : "rw-r--r--"));
-            Files.writeString(Paths.get(출력 + ".s"),조립,StandardCharsets.UTF_8);
+            çıxış = çıxış.toAbsolutePath(); Files.createDirectories(çıxış.getParent()); Path dərc_et_VALUE = Files.createTempFile(çıxış.getParent(),".elf-",".tmp");
+            try { Files.copy(임시.resolve("result"),dərc_et_VALUE,StandardCopyOption.REPLACE_EXISTING); Files.move(dərc_et_VALUE,çıxış,StandardCopyOption.REPLACE_EXISTING); } finally { Files.deleteIfExists(dərc_et_VALUE); }
+            Files.setPosixFilePermissions(çıxış,java.nio.file.attribute.PosixFilePermissions.fromString(hədəf.equals("linux") ? "rwxr-xr-x" : "rw-r--r--"));
+            Files.writeString(Paths.get(çıxış + ".s"),조립,StandardCharsets.UTF_8);
             List<String> simvol_verilənlər = new ArrayList<>(), mənbə_məlumatları = new ArrayList<>();
             for (metod_İstinad İstinad : CONVERT_VALUE.함수들.keySet()) simvol_verilənlər.add(verilənlər_sətir(simvol("method",İstinad.부분들())) + ":" + verilənlər_sətir(İstinad.sahib_VALUE + "." + İstinad.Ad + İstinad.서술));
-            for (Path 입력 : 입력들) {
-                byte[] heş_fayl = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder Mətn = new StringBuilder(); for (byte VALUE : heş_fayl) Mətn.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
-                mənbə_məlumatları.add(verilənlər_sətir(입력.toAbsolutePath().toString()) + ":" + verilənlər_sətir(Mətn.toString()));
+            for (Path giriş : 입력들) {
+                byte[] heş_fayl = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(giriş)); StringBuilder Mətn = new StringBuilder(); for (byte VALUE : heş_fayl) Mətn.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
+                mənbə_məlumatları.add(verilənlər_sətir(giriş.toAbsolutePath().toString()) + ":" + verilənlər_sətir(Mətn.toString()));
             }
-            Files.writeString(Paths.get(출력 + ".json"),"{\"target\":" + verilənlər_sətir(hədəf) + ",\"entry\":" + verilənlər_sətir(daxiletmə_p) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",simvol_verilənlər) + "},\"sources\":{" + String.join(",",mənbə_məlumatları) + "}}\n",StandardCharsets.UTF_8);
+            Files.writeString(Paths.get(çıxış + ".json"),"{\"target\":" + verilənlər_sətir(hədəf) + ",\"entry\":" + verilənlər_sətir(daxiletmə_p) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",simvol_verilənlər) + "},\"sources\":{" + String.join(",",mənbə_məlumatları) + "}}\n",StandardCharsets.UTF_8);
         } finally {
             try (java.util.stream.Stream<Path> yol_Siyahı = Files.walk(임시)) { for (Path Cığır : (Iterable<Path>)yol_Siyahı.sorted(Comparator.reverseOrder())::iterator) Files.deleteIfExists(Cığır); }
         }
@@ -552,7 +552,7 @@ public final class 기계어미리번역 {
                 String VALUE = 인수[순번];
                 switch (VALUE) {
                     case "--target": X_86_hədəf = 인수[++순번]; break;
-                    case "--help": case "-h": System.out.println("사용법: --entry Sinif_VALUE.FUNCTION_VALUE -o 출력 [--target linux|kernel|user] [--profile kernel|user] [--export simvol=Sinif_VALUE.FUNCTION_VALUE] 클래스파일 또는 Java원문"); return;
+                    case "--help": case "-h": System.out.println("사용법: --entry Sinif_VALUE.FUNCTION_VALUE -o çıxış [--target linux|kernel|user] [--profile kernel|user] [--export simvol=Sinif_VALUE.FUNCTION_VALUE] 클래스파일 또는 Java원문"); return;
                     case "--entry": daxiletmə_p = 인수[++순번]; break;
                     case "--profile": hədəf = 인수[++순번]; break;
                     case "--heap-words": 낱말수 = Integer.parseInt(인수[++순번]); break;

@@ -4,11 +4,11 @@ public final class liittymä_syntaksi {
     static int[] lähdetiedosto = new int[4 * 4096], 종류 = new int[4 * 128], Suorita_2 = new int[4 * 128], 끝 = new int[4 * 128];
     static int[] muuttuja_nimi = new int[16 * 32], muuttuja_data = new int[16 * 256], 이름길이 = new int[16], ARVO_kesto = new int[16];
     static int[] komentosarja_ARVO = new int[4 * 16384];
-    static int Tila_ARVO, 깊이, 쓴수;
+    static int Tila_ARVO, Syvyys, 쓴수;
     static boolean 연결중, komentosarja_lopettaa_puhelu, tarkenne_virhe;
     static boolean nimi_merkki(int merkkikoodi) { return merkkikoodi >= 'a' && merkkikoodi <= 'z' || merkkikoodi >= 'A' && merkkikoodi <= 'Z' || merkkikoodi == '_' || merkkikoodi >= 128; }
     static boolean 이름뒤(int merkkikoodi) { return nimi_merkki(merkkikoodi) || merkkikoodi >= '0' && merkkikoodi <= '9'; }
-    static void VIRHE(String teksti) { Taulu.입출력전환(0); 단말.Kirjoitus("komento jäsentää_ARVO: "); 단말.Kirjoitus(teksti); 단말.문자(10); Tila_ARVO = 2; }
+    static void VIRHE(String teksti) { Taulu.입출력전환(0); pääte.Kirjoitus("komento jäsentää_ARVO: "); pääte.Kirjoitus(teksti); pääte.문자(10); Tila_ARVO = 2; }
     static int Luku(int merkintä_LASKE, int 중첩깊이) {
         int nykyinen_INDEKSI = 0, summa_LASKE = 0, PERUS_toimi = 중첩깊이 * 4096, erikoismerkki = 중첩깊이 * 128;
         while (nykyinen_INDEKSI < merkintä_LASKE) {
@@ -113,10 +113,10 @@ public final class liittymä_syntaksi {
         return 0;
     }
     static void näyttää_ympäristö() {
-        단말.Kirjoitus("HOME=/\nPWD="); Muisti_Files.nykyinen_kirjoitus(); 단말.문자(10);
+        pääte.Kirjoitus("HOME=/\nPWD="); Muisti_Files.nykyinen_kirjoitus(); pääte.문자(10);
         for (int Loop_INDEKSI = 0; Loop_INDEKSI < 16; Loop_INDEKSI++) if (이름길이[Loop_INDEKSI] > 0) {
-            for (int sisäliitos_toimi = 0; sisäliitos_toimi < 이름길이[Loop_INDEKSI]; sisäliitos_toimi++) Taulu.직렬쓰기(muuttuja_nimi[Loop_INDEKSI * 32 + sisäliitos_toimi]); 단말.문자('=');
-            for (int sisäliitos_toimi = 0; sisäliitos_toimi < ARVO_kesto[Loop_INDEKSI]; sisäliitos_toimi++) Taulu.직렬쓰기(muuttuja_data[Loop_INDEKSI * 256 + sisäliitos_toimi]); 단말.문자(10);
+            for (int sisäliitos_toimi = 0; sisäliitos_toimi < 이름길이[Loop_INDEKSI]; sisäliitos_toimi++) Taulu.직렬쓰기(muuttuja_nimi[Loop_INDEKSI * 32 + sisäliitos_toimi]); pääte.문자('=');
+            for (int sisäliitos_toimi = 0; sisäliitos_toimi < ARVO_kesto[Loop_INDEKSI]; sisäliitos_toimi++) Taulu.직렬쓰기(muuttuja_data[Loop_INDEKSI * 256 + sisäliitos_toimi]); pääte.문자(10);
         }
     }
     static void Suorita_komento(int[] data_MATRIISI, int 시작변위, int merkintä_LASKE, int 중첩깊이) {
@@ -155,7 +155,7 @@ public final class liittymä_syntaksi {
                         if (입출력바꿈 == 0) 셸입출력.syötetiedosto = 처리값; else 셸입출력.kohdetiedosto_9ceb7bd4 = 처리값;
                     }
                     셸입출력.Salli_vuorovaikutteinen = 중첩깊이 == 0 && lukea_kohdistin == 0 && Seuraava_toimi == summa_LASKE;
-                    깊이 = 중첩깊이; 명령해석기.TULOS = 0; Taulu.입출력전환(1);
+                    Syvyys = 중첩깊이; 명령해석기.TULOS = 0; Taulu.입출력전환(1);
                     명령해석기.komento();
                     Taulu.komentotulkki(3);
                     int 반환값 = 명령해석기.TULOS, virta_virhe = 셸입출력.virhe_ARVO;
@@ -171,8 +171,8 @@ public final class liittymä_syntaksi {
         }
     }
     static void Suorita_Tiedosto() {
-        if (명령해석기.tunnus_LASKE != 2 || 깊이 >= 3) { 명령해석기.TULOS = 2; 단말.Kirjoitus("사용법: sh tiedoston_nimi (sisäkkäistäminen_ARVO 깊이 <= 3)\n"); return; }
-        int 중첩깊이 = 깊이 + 1, 처리값 = 명령해석기.polku_2(1); if (처리값 >= 0) 처리값 = Muisti_Files.Avaa(0);
+        if (명령해석기.tunnus_LASKE != 2 || Syvyys >= 3) { 명령해석기.TULOS = 2; pääte.Kirjoitus("사용법: sh tiedoston_nimi (sisäkkäistäminen_ARVO Syvyys <= 3)\n"); return; }
+        int 중첩깊이 = Syvyys + 1, 처리값 = 명령해석기.polku_2(1); if (처리값 >= 0) 처리값 = Muisti_Files.Avaa(0);
         if (처리값 < 0) { 명령해석기.VIRHE(처리값); return; }
         int merkintä_LASKE = 0, tavu_data;
         while ((tavu_data = Muisti_Files.Luku(처리값)) != 256 && tavu_data >= 0 && merkintä_LASKE < 16384) komentosarja_ARVO[중첩깊이 * 16384 + merkintä_LASKE++] = tavu_data;
@@ -182,6 +182,6 @@ public final class liittymä_syntaksi {
             int kelvollinen_kesto = lopettaa_puhelu_toimi - lukea_kohdistin; if (kelvollinen_kesto > 0 && komentosarja_ARVO[중첩깊이 * 16384 + lopettaa_puhelu_toimi - 1] == 13) kelvollinen_kesto--;
             Suorita_komento(komentosarja_ARVO, 중첩깊이 * 16384 + lukea_kohdistin, kelvollinen_kesto, 중첩깊이); lukea_kohdistin = lopettaa_puhelu_toimi + 1;
         }
-        명령해석기.TULOS = Tila_ARVO; komentosarja_lopettaa_puhelu = false; 깊이 = 중첩깊이 - 1;
+        명령해석기.TULOS = Tila_ARVO; komentosarja_lopettaa_puhelu = false; Syvyys = 중첩깊이 - 1;
     }
 }

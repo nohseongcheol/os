@@ -27,6 +27,6 @@ public class Verkkoesimerkki {
             päätepiste.lähettää("10.0.2.2", 문자.jäsentää_kokonaisluku(실행인수.teksti(1)), "JAVA UDP suomi");
             검사.참인지(문자.같음(päätepiste.saada(), "JAVA UDP suomi"), "UDP palaute 불일치");
         } finally { päätepiste.Sulje(); }
-        tulostuspaikka.kirjoitus_rivi("JAVA 네트워크 tarkistaa: TCP UDP suomi");
+        tulostuspaikka.kirjoitus_rivi("JAVA netti tarkistaa: TCP UDP suomi");
     }
 }

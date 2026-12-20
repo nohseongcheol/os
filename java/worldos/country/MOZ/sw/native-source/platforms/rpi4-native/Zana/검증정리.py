@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""현재 커널과 halisi_data 시험·배포물이 일치할 때에만 통합 hakikisha 기록을 만든다."""
+"""현재 커널과 halisi_data Majaribio·배포물이 일치할 때에만 통합 hakikisha 기록을 만든다."""
 import datetime
 import hashlib
 import json
@@ -24,7 +24,7 @@ def endesha():
         상대경로 = 'report.json' if Jina == 'boot' else Jina+'/report.json'
         data = json.loads((uhakikishi_njia/상대경로).read_text())
         if not data.get('passed') or data.get('kernel_sha256') != kiini_kali:
-            raise SystemExit('현재 커널에 대한 성공 기록이 필요합니다: '+상대경로)
+            raise SystemExit('현재 커널에 대한 mafanikio 기록이 필요합니다: '+상대경로)
         기록들[Jina] = {'passed': True, 'report': 상대경로}
     hundi_jina = json.loads((uhakikishi_njia/'naming/report.json').read_text())
     if not hundi_jina['passed'] or not hundi_jina['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -32,7 +32,7 @@ def endesha():
         if kali_faili(기준/njia) != 기대값: raise SystemExit('명명 검사 Nyuma_thamani 바뀐 C chanzo: '+njia)
     자바검사 = json.loads((uhakikishi_njia/'jvm/report.json').read_text())
     직접화면 = json.loads((uhakikishi_njia/'swing/report.json').read_text())
-    if not 직접화면.get('direct_korean_gui'): raise SystemExit('한국어 직접 화면 tekeleza_amri 시험 필요')
+    if not 직접화면.get('direct_korean_gui'): raise SystemExit('한국어 직접 화면 tekeleza_amri Majaribio 필요')
     hundi_baiti_thamani = json.loads((uhakikishi_njia/'naming/direct-bytecode.json').read_text())
     if not hundi_baiti_thamani['passed'] or hundi_baiti_thamani['jar_sha256'] != kali_faili(기준/'dist/jkoros-native-korean.jar'):
         raise SystemExit('현재 한국어 라이브러리의 직접 호출 바이트코드 thibitisha 필요')
@@ -40,27 +40,27 @@ def endesha():
     hundi_panga_ukubwa = json.loads((uhakikishi_njia/'resize/report.json').read_text())
     갱신검사 = json.loads((uhakikishi_njia/'redraw/report.json').read_text())
     if not 갱신검사['passed'] or 갱신검사['kernel_sha256'] != kiini_kali:
-        raise SystemExit('현재 커널의 부분 onyesha_upya 시험 필요')
+        raise SystemExit('현재 커널의 부분 onyesha_upya Majaribio 필요')
     for njia, 기대값 in 갱신검사['source_sha256'].items():
-        if kali_faili(기준/njia) != 기대값: raise SystemExit('부분 onyesha_upya 시험 Nyuma_thamani 바뀐 chanzo: '+njia)
+        if kali_faili(기준/njia) != 기대값: raise SystemExit('부분 onyesha_upya Majaribio Nyuma_thamani 바뀐 chanzo: '+njia)
     if not 자바검사.get('direct_korean_thread_and_entry'):
-        raise SystemExit('한국어 직접 가닥과 endesha ingizo_pointi 시험 필요')
+        raise SystemExit('한국어 직접 가닥과 endesha ingizo_pointi Majaribio 필요')
     예제검사 = json.loads((uhakikishi_njia/'examples/report.json').read_text())
     if sorted(hundi_panga_ukubwa['resolutions']) != [[640,480],[1920,1080]]:
-        raise SystemExit('두 해상도의 모서리 panga_ukubwa 조절 시험 필요')
+        raise SystemExit('두 해상도의 모서리 panga_ukubwa 조절 Majaribio 필요')
     if not 예제검사.get('swing_example_korean_input_button_label_and_close') or 예제검사['examples_executed'] != 13:
-        raise SystemExit('한국어 Swing 창을 포함한 예제 13개 시험 필요')
+        raise SystemExit('한국어 Swing 창을 포함한 mifano 13개 Majaribio 필요')
     if sorted(hundi_mwonekano['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
-        raise SystemExit('640×480, 1280×720, 1920×1080 halisi_data 화면 시험 필요')
+        raise SystemExit('640×480, 1280×720, 1920×1080 halisi_data 화면 Majaribio 필요')
     if 자바검사['korean_library_sha256'] != kali_faili(기준/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 Nyuma_thamani 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java Majaribio Nyuma_thamani 라이브러리가 바뀌었습니다.')
     for Jina in ('한국어통신시험','한국어예외시험'):
         if not any(ingizo_thamani['name']==Jina and ingizo_thamani.get('openjdk_output_equal') for ingizo_thamani in 자바검사['tests']):
-            raise SystemExit('OpenJDK 대조 시험 필요: '+Jina)
+            raise SystemExit('OpenJDK 대조 Majaribio 필요: '+Jina)
     vighairi_Orodha = sorted(njia.stem for njia in (기준/'한국어자바/한국어/자체').glob('*vighairi.java'))
     vighairi_batli = (uhakikishi_njia/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for Jina in vighairi_Orodha:
-        if '\n'+Jina+'\n' not in vighairi_batli: raise SystemExit('vighairi 생성·잡기·설명 시험 필요: '+Jina)
+        if '\n'+Jina+'\n' not in vighairi_batli: raise SystemExit('vighairi 생성·잡기·Maelezo Majaribio 필요: '+Jina)
     명세 = json.loads((기준/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != kali_faili(기준/'dist/jkoros-native-rpi4.img'):
         raise SystemExit('배포 picha_thamani kali_faili 불일치')
@@ -97,6 +97,6 @@ def endesha():
                 'jkoros-native-rpi4.img', 'jkoros-native-rpi4-boot.zip', 'jkoros-native-korean.jar',
                 'jkoros-native-korean-sources.zip', 'jkoros-native-aarch64-sdk.tar.gz', 'jkoros-native-compiler-source.tar.gz')}}
     (uhakikishi_njia/'native-runtime-summary.json').write_text(json.dumps(batli_REKODI,ensure_ascii=False,indent=2)+'\n')
-    print('PASS: 현재 커널의',len(기록들),'개 통합 시험 batli_REKODI, 한국어 vighairi',len(vighairi_Orodha),'tabaka_Ufafanuzi, SD picha_thamani·ZIP 일치')
+    print('PASS: 현재 커널의',len(기록들),'개 통합 Majaribio batli_REKODI, 한국어 vighairi',len(vighairi_Orodha),'tabaka_Ufafanuzi, SD picha_thamani·ZIP 일치')
 
 if __name__ == '__main__': endesha()

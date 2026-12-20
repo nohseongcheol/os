@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_үг	functional-proposal
+test_언어	test_хэл	functional-proposal
 가닥	яриа_утга	functional-proposal
 가닥객체	яриа_объект	functional-proposal
 가닥대상	яриа_зорилго	functional-proposal
@@ -17,12 +19,15 @@ original	localized	status
 가상주소	виртуал_хаяг	functional-proposal
 가상표시장치	виртуал_дэлгэц	functional-proposal
 가상호출	виртуал_Дуудлага	functional-proposal
+가운데	дунд	functional-proposal
 가지	салбар_утга	functional-proposal
+간격	Зайн_хэмжээ	functional-proposal
 감시	хяналтын_төхөөрөмж_утга	functional-proposal
 감시경로	хяналтын_төхөөрөмж_зам	functional-proposal
 값	утга	functional-proposal
 값269	утга_269	functional-proposal
 값길이	утга_урт	functional-proposal
+개발	хөгжил	functional-proposal
 개인설정	хувийн_тохиргоо	functional-proposal
 개인쪽	хувийн_хуудас	functional-proposal
 개인쪽만들기	үүсгэх_хувийн_хуудас	functional-proposal
@@ -31,6 +36,8 @@ original	localized	status
 객체	объект_утга	functional-proposal
 객체참조	объект_Толь_лавлах	functional-proposal
 갱신	сэргээх	functional-proposal
+거리	зай	functional-proposal
+거짓	Худал	functional-proposal
 검사식	чек_илэрхийлэл	functional-proposal
 검증	баталгаажуулах	functional-proposal
 검증경로	баталгаажуулалт_зам	functional-proposal
@@ -38,7 +45,9 @@ original	localized	status
 검증자료	баталгаажуулалт_өгөгдөл	functional-proposal
 검증해시	баталгаажуулалт_Оруулсан_мэдээллийг_өөрчлөх_хэрэгсэл	functional-proposal
 게시	нийтлэх_утга	functional-proposal
+결과	дүн	functional-proposal
 겹	давхарлага_утга	functional-proposal
+경계	хил	functional-proposal
 경로	ЗАМ	functional-proposal
 경로검사	чек_зам	functional-proposal
 경로길이	зам_урт	functional-proposal
@@ -51,6 +60,7 @@ original	localized	status
 경로이름	зам_нэр	functional-proposal
 경로인수	зам_аргумент	functional-proposal
 경로확인	баталгаажуулах_зам	functional-proposal
+계속	Үргэлжлүүлэх	functional-proposal
 계승	хүчин_зүйлийн	functional-proposal
 계층	үе_шат_утга	functional-proposal
 고객	клиент_утга	functional-proposal
@@ -155,6 +165,7 @@ original	localized	status
 길이주소	урт_хаяг	functional-proposal
 길이포인터	урт_заагч	functional-proposal
 깃발	дарцаг_утга	functional-proposal
+깊이	Гүн	functional-proposal
 꼬리	сүүл_утга	functional-proposal
 꼬리표들	Шошгууд_Жагсаалт	functional-proposal
 꾸러미	багц	functional-proposal
@@ -166,6 +177,8 @@ original	localized	status
 끝점	дуусгах_цэг	functional-proposal
 끝주소	дуусгах_хаяг	functional-proposal
 끼워넣기	оруулах	functional-proposal
+나누기	хуваах	functional-proposal
+나중에	Хожим_нь	functional-proposal
 내려받기	татаж_авах	functional-proposal
 내보낼함수	экспортлох_арга	functional-proposal
 내부값	локал	functional-proposal
@@ -173,9 +186,13 @@ original	localized	status
 내용길이	Агуулга_урт	functional-proposal
 내용시작	Агуулга_Эхлэл	functional-proposal
 내용자료	ашигтай_ачаалал_өгөгдөл	functional-proposal
+너비	Өргөн	functional-proposal
 넘침	хэтрэх_утга	functional-proposal
 넘침여부	хэтрэх	functional-proposal
+넷째	дөрөвдүгээр	functional-proposal
+높이	өндөр	functional-proposal
 누르기	товших_товч	functional-proposal
+다섯째	тавдугаар	functional-proposal
 단계	үе_шат_утга_29ee1bb7	functional-proposal
 단어	Үгэн_утга	functional-proposal
 단어값	Үгэн_өгөгдөл	functional-proposal
@@ -190,6 +207,8 @@ original	localized	status
 대화	харилцан_хандах_логик_холболт	functional-proposal
 대화허용	Зөвшөөрөх_харилцан_хандах	functional-proposal
 대화형	харилцан_хандах	functional-proposal
+더하기	нэмэх	functional-proposal
+덧셈	нэмэх_үйлдэл	functional-proposal
 도구	Хэрэгслүүд	functional-proposal
 도구글자	хэрэгсэл_тэмдэгт	functional-proposal
 도구닫기	хэрэгсэл_хаах	functional-proposal
@@ -212,6 +231,8 @@ original	localized	status
 되돌림변경	үйлдэл_буцаах_Өөрчлөлтүүд	functional-proposal
 되돌림자료	үйлдэл_буцаах_өгөгдөл	functional-proposal
 되돌림저장	шалгах_цэг	functional-proposal
+둘	хоёр	functional-proposal
+둘째	хоёрдугаар	functional-proposal
 뒤	Буцах_утга	functional-proposal
 뒤길이	Буцах_утга_урт	functional-proposal
 뒤형	Буцах_утга_бичих	functional-proposal
@@ -308,6 +329,7 @@ original	localized	status
 문자자료	тэмдэгт_буфер	functional-proposal
 문자화면	тэмдэгт_дэлгэц	functional-proposal
 문장	тайлан_утга	functional-proposal
+밀리초	миллисекунд	functional-proposal
 밀어올리기	гүйлгэх	functional-proposal
 바꾸기	байрлуулах_утга	functional-proposal
 바로가기	файлын_холбоос_утга	functional-proposal
@@ -324,6 +346,7 @@ original	localized	status
 반복자리	давтах_индекс	functional-proposal
 받음	зөвшөөрөх_холболт	functional-proposal
 방식	арга_горим	functional-proposal
+방향	зүг	functional-proposal
 배열	олонлог_утга	functional-proposal
 배열길이	олонлог_урт	functional-proposal
 배열만들기	хуваарилах_олонлог	functional-proposal
@@ -348,6 +371,7 @@ original	localized	status
 벡터	вектор_утга	functional-proposal
 변경	өөрчлөх_утга	functional-proposal
 변경들	Өөрчлөлтүүд_Жагсаалт	functional-proposal
+변수	Хувьсагч	functional-proposal
 변위	Оффсет_утга	functional-proposal
 별명	нэр_утга	functional-proposal
 보고	тайлан_утга_ddf2aaf3	functional-proposal
@@ -395,6 +419,8 @@ original	localized	status
 빌드	хувилбар_систем	functional-proposal
 빌드경로	хувилбар_зам	functional-proposal
 빌드하기	хувилбар	functional-proposal
+빼기	хасах	functional-proposal
+사각형	тэгш_өнцөгт	functional-proposal
 사건	үйлдэл	functional-proposal
 사건들	Үйл_явдлууд_Жагсаалт	functional-proposal
 사건목록	үйлдэл_Жагсаалт	functional-proposal
@@ -449,6 +475,9 @@ original	localized	status
 상태설정	багц_төлөв	functional-proposal
 상태열	төлөв_дараалал	functional-proposal
 상태포트	төлөв_порт	functional-proposal
+새라이브러리	Шинэ_сан	functional-proposal
+새이름	Шинэ_нэр	functional-proposal
+색	өнгө	functional-proposal
 서버	сервер_утга	functional-proposal
 서버연결접속번호	сервер_урсгал_порт	functional-proposal
 서버원문	сервер_эх	functional-proposal
@@ -456,6 +485,7 @@ original	localized	status
 선택	сонгосон_хэсэг_утга	functional-proposal
 선택기	сонгогч_a916db4e	functional-proposal
 선택사항	Сонголтууд	functional-proposal
+설명	Тодорхойлолт	functional-proposal
 설정	Тохиргоо	functional-proposal
 설정값	Тохиргоо_утга	functional-proposal
 설정경로	Тохиргоо_зам	functional-proposal
@@ -466,8 +496,10 @@ original	localized	status
 설정확인	шалгах_Тохиргоо	functional-proposal
 설치	суулгах_утга	functional-proposal
 설치경로	суурилуулалт_зам	functional-proposal
+성공	амжилт	functional-proposal
 세로이동	Босоо	functional-proposal
 셈통	Тоологч_утга	functional-proposal
+셋째	гуравдугаар	functional-proposal
 셸	бүрхүүл	functional-proposal
 셸도구	бүрхүүл_Хэрэгслүүд	functional-proposal
 셸문법	бүрхүүл_синтакс	functional-proposal
@@ -480,6 +512,7 @@ original	localized	status
 소유	эзэмшигч_утга	functional-proposal
 소유자	эзэмшигч_объект	functional-proposal
 소유종	эзэмшигч	functional-proposal
+소켓	Залгуур	functional-proposal
 속성	аттрибут_утга	functional-proposal
 속성값	аттрибут_өгөгдөл	functional-proposal
 속성이름	аттрибут_нэр	functional-proposal
@@ -491,6 +524,7 @@ original	localized	status
 수동연결	гар_холболт	functional-proposal
 수동연결준비	Бэлтгэх_гар_холболт	functional-proposal
 수문자	тоо_тэмдэгт	functional-proposal
+수정	Сайжруулах	functional-proposal
 순서	дараалал_утга	functional-proposal
 순서들	дараалал_Жагсаалт	functional-proposal
 순환	цикль_утга	functional-proposal
@@ -501,6 +535,7 @@ original	localized	status
 스크립트끝	багц_команд_дуусгах	functional-proposal
 스택명령	давхцал_заавар	functional-proposal
 슬롯	зай_утга	functional-proposal
+시간	Цаг	functional-proposal
 시계	тактын_дохио	functional-proposal
 시계값	тактын_дохио_утга	functional-proposal
 시계객체	тактын_дохио_объект	functional-proposal
@@ -547,6 +582,7 @@ original	localized	status
 쓰기32	бичих_32	functional-proposal
 씨앗	үр_утга	functional-proposal
 씨앗상태	үр_төлөв	functional-proposal
+아래	Доор	functional-proposal
 아이피	IP_хаяг	functional-proposal
 안내	заавал_унших_eb81d7d9	functional-proposal
 안내문	командын_мөр	functional-proposal
@@ -584,14 +620,17 @@ original	localized	status
 영상	зураг_утга	functional-proposal
 영상끝	зураг_дуусгах_хаяг	functional-proposal
 영상만들기	үүсгэх_зураг	functional-proposal
+예제	жишээ	functional-proposal
 오류	Алдаа	functional-proposal
 오류값	алдааны_код	functional-proposal
 오류참조	алдаа_Толь_лавлах	functional-proposal
+오른쪽	баруун	functional-proposal
 올리기	байршуулах_Файлууд	functional-proposal
 올릴이름	байршуулах_нэр	functional-proposal
 올릴자료	байршуулах_өгөгдөл	functional-proposal
 완충공간	буфер_Санах_ой	functional-proposal
 완충크기	буфер_хэмжээ	functional-proposal
+왼쪽	зүүн	functional-proposal
 요소	элемент_утга	functional-proposal
 요약	хураангуй_утга	functional-proposal
 우편자료	шуудангийн_хайрцаг_өгөгдөл	functional-proposal
@@ -624,6 +663,8 @@ original	localized	status
 원소형식	бүрэлдэхүүн	functional-proposal
 원천	хуучин_эх	functional-proposal
 원천파일	хуучин_эх_Файлууд	functional-proposal
+위	Дээр	functional-proposal
+위치	Байрлал	functional-proposal
 윗글쇠	SHIFT_товчлуур	functional-proposal
 유니코드	юникод_утга	functional-proposal
 유선	утсаар_холбосон_утга	functional-proposal
@@ -632,6 +673,7 @@ original	localized	status
 유형	бичих_ангилал	functional-proposal
 유효무리식별자	үр_дүнтэй_бүлэг_танигч	functional-proposal
 유효사용자식별자	үр_дүнтэй_хэрэглэгч_танигч	functional-proposal
+음수	Сөрөг	functional-proposal
 응답	хариулах	functional-proposal
 응답크기	хариулах_хэмжээ	functional-proposal
 이더넷자료	этернэт	functional-proposal
@@ -655,6 +697,8 @@ original	localized	status
 이름형식	нэр_формат	functional-proposal
 이미지	хувилбар_зураг	functional-proposal
 이용허락파일	лиценз	functional-proposal
+이유	учир	functional-proposal
+이후	Дараа_нь	functional-proposal
 인수기억	аргумент_санах_ой	functional-proposal
 인수목록	аргумент_Жагсаалт	functional-proposal
 인수바이트	аргумент_байт	functional-proposal
@@ -674,6 +718,8 @@ original	localized	status
 읽기쓰기	унших_бичих_дарцаг	functional-proposal
 읽기작업	Уншигч	functional-proposal
 읽기전용	зөвхөн_унших_утга	functional-proposal
+입력	Оролт	functional-proposal
+입력줄	Оруулах_мөр	functional-proposal
 입력칸	бичвэрийн_талбар	functional-proposal
 입출력	оролт_гаралт	functional-proposal
 잇기	Холбох_утга	functional-proposal
@@ -695,6 +741,7 @@ original	localized	status
 자르기	огтлох_утга	functional-proposal
 자리값	индекс_утга	functional-proposal
 자릿값	тоо	functional-proposal
+자바	Java	functional-proposal
 자식	хүүхэд_утга	functional-proposal
 자식공간	хүүхэд_орон_зай	functional-proposal
 자식식별자	хүүхэд_танигч	functional-proposal
@@ -748,6 +795,7 @@ original	localized	status
 접근값	хандах_утга	functional-proposal
 접근권한	зөвшөөрөл	functional-proposal
 접속	холболт_e05f319b	functional-proposal
+접속번호	Портын_дугаар	functional-proposal
 접속설정	Хувийн_тохиргоо	functional-proposal
 접속자	клиент	functional-proposal
 정규화	нормчлох_утга	functional-proposal
@@ -774,6 +822,7 @@ original	localized	status
 제어연결	хяналт	functional-proposal
 제어열처리	барих_хяналт_ДАРААЛАЛ	functional-proposal
 제이코로스	JRusOS	functional-proposal
+제한	Хязгаарлалт	functional-proposal
 조건	нөхцөл	functional-proposal
 조회	асуулга_утга	functional-proposal
 종	класс_Тайлбар	functional-proposal
@@ -852,6 +901,7 @@ original	localized	status
 쪽크기	хуудасны_хэмжээ	functional-proposal
 쪽표	хуудас_хүснэгт	functional-proposal
 차례	ДАРААЛАЛ_утга	functional-proposal
+참	Үнэн	functional-proposal
 참조	Толь_лавлах	functional-proposal
 참조이름	Толь_лавлах_нэр	functional-proposal
 참조파일	Толь_лавлах_файл	functional-proposal
@@ -868,17 +918,23 @@ original	localized	status
 찾기끝	хайх_оролт_дуусгах	functional-proposal
 찾기시작	Хайх_Эхлэл	functional-proposal
 채널	суваг_утга	functional-proposal
+채움	Дүүргэх	functional-proposal
 처리	үйл_явц_утга_оролт	functional-proposal
 처리방식	үйл_явц_горим	functional-proposal
 첨자	мөрний_доод_индекс_утга	functional-proposal
+첫째	анхдугаар	functional-proposal
 체계	үйлдлийн_систем_утга	functional-proposal
 체계도구	систем_хэрэгсэл	functional-proposal
 체계이름	систем_нэр	functional-proposal
 체계조회	асуулга_систем	functional-proposal
+초	секунд	functional-proposal
 초기화	ажилд_бэлдэх	functional-proposal
 초점	Фокус	functional-proposal
 초점요소	Төвлөрсөн	functional-proposal
 최근	саяхны_үйлдлүүд_утга	functional-proposal
+최대	Хамгийн_их	functional-proposal
+최소	Хамгийн_бага	functional-proposal
+출력	Хариу	functional-proposal
 출력파일	үүссэн_файл	functional-proposal
 취소	болих_үйлдэл	functional-proposal
 층	үе_шат_индекс	functional-proposal
@@ -928,6 +984,7 @@ original	localized	status
 통	Тоологч_Толь_лавлах	functional-proposal
 통로	суваг_оролт	functional-proposal
 통로번호	суваг	functional-proposal
+통신	Харилцаа	functional-proposal
 통신기억	Сүлжээ_санах_ой	functional-proposal
 통신닫기	хаах_Сүлжээ	functional-proposal
 통신망	Сүлжээ_давхцал	functional-proposal
@@ -951,6 +1008,7 @@ original	localized	status
 통신제어블록	дамжуулал_хяналт_хаах	functional-proposal
 통신주소묶기	холбох_хаяг	functional-proposal
 통신창구	Сүлжээ_порт	functional-proposal
+특수	Тусгай	functional-proposal
 특수문자	Тусгай_тэмдэгт	functional-proposal
 틀	фрейм_индекс	functional-proposal
 틀명령	фрейм_заавар	functional-proposal
@@ -958,6 +1016,7 @@ original	localized	status
 틀처리	үйл_явц_фрейм	functional-proposal
 틀초기화	ажилд_бэлдэх_фрейм	functional-proposal
 틀함수	фрейм_арга	functional-proposal
+파이썬	Python	functional-proposal
 파일	Файл	functional-proposal
 파일객체열기	нээх_файл_объект	functional-proposal
 파일기술자	файл_барих	functional-proposal
@@ -999,6 +1058,7 @@ original	localized	status
 파일항목	файл_оролт	functional-proposal
 파일흐름호출	файл_урсгал_Дуудлага	functional-proposal
 판	хувилбар_утга	functional-proposal
+판번호	Хувилбар	functional-proposal
 판이름	хувилбар_нэр	functional-proposal
 패턴	хээ_утга	functional-proposal
 편집	засварлах_утга	functional-proposal
@@ -1023,6 +1083,7 @@ original	localized	status
 폴더이름	лавлах_нэр	functional-proposal
 폴더지우기	арилгах_лавлах	functional-proposal
 폴더찾기	хайх_лавлах	functional-proposal
+표	Хүснэгт	functional-proposal
 표검사	чек_хүснэгт	functional-proposal
 표시	үзүүлэх_утга	functional-proposal
 표시장치	дэлгэц_d6881d24	functional-proposal
@@ -1038,11 +1099,14 @@ original	localized	status
 프로그램머리크기	програм_Толгой_хэмжээ	functional-proposal
 프로그램머리항목크기	програм_Толгой_оролт_хэмжээ	functional-proposal
 프로그램실행	ажиллах_програм	functional-proposal
+플래그	Далбаа	functional-proposal
 필드	талбар_утга	functional-proposal
 필드상수	талбар_тогтмол	functional-proposal
 필드이름	талбарын_нэр	functional-proposal
+하나	нэг	functional-proposal
 한국	Орос	functional-proposal
 한국어	Монгол	functional-proposal
+한쌍	хос	functional-proposal
 할당	хуваарилах_Санах_ой	functional-proposal
 할일	даалгавар_үйлдэл	functional-proposal
 함수	ФУНКЦ_утга	functional-proposal
@@ -1062,6 +1126,7 @@ original	localized	status
 함수찾기	хайх_арга	functional-proposal
 함수형	арга_бичих	functional-proposal
 함수호출	Дуудлага_арга	functional-proposal
+합	Нийлбэр	functional-proposal
 항목	оролт_утга	functional-proposal
 항목시작	оролт_Эхлэл	functional-proposal
 항목참조	оролт_Толь_лавлах	functional-proposal
@@ -1106,6 +1171,7 @@ original	localized	status
 활동시각	Үйл_ажиллагаа	functional-proposal
 활성	идэвхитэй	functional-proposal
 활성화	идэвхижүүлэх	functional-proposal
+후보	дэвшигч	functional-proposal
 흐름	урсгал_утга	functional-proposal
 흐름쓰기	бичих_урсгал	functional-proposal
 흐름쓰기객체	урсгал_Зохиолч_объект	functional-proposal

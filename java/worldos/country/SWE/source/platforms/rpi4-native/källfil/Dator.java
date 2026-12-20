@@ -17,7 +17,7 @@ public final class Dator {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int siffra_värde(int tecken_värde) { return tecken_värde <= '9' ? tecken_värde - '0' : tecken_värde - 'A' + 10; }
-    static void text(int 가로, int bransch_placera, String Innehåll_värde, int 색) {
+    static void text(int 가로, int bransch_placera, String Innehåll_värde, int färg) {
         for (int tecken_värde = 0; tecken_värde < Innehåll_värde.length(); tecken_värde++) {
             int 찾음 = -1;
             for (int kandidat = 0; kandidat < 문자들.length(); kandidat++) if (문자들.charAt(kandidat) == Innehåll_värde.charAt(tecken_värde)) 찾음 = kandidat;
@@ -26,7 +26,7 @@ public final class Dator {
                 int position = 찾음 * 14 + RAD_värde * 2;
                 int bit_värde = siffra_värde(모양들.charAt(position)) * 16 + siffra_värde(모양들.charAt(position + 1));
                 for (int spalt_värde = 0; spalt_värde < 5; spalt_värde++) if ((bit_värde & (16 >> spalt_värde)) != 0)
-                    kärna.rektangel(가로 + tecken_värde * 12 + spalt_värde * 2, bransch_placera + RAD_värde * 2, 2, 2, 색);
+                    kärna.rektangel(가로 + tecken_värde * 12 + spalt_värde * 2, bransch_placera + RAD_värde * 2, 2, 2, färg);
             }
         }
     }
@@ -43,36 +43,36 @@ public final class Dator {
         text(52, 420, "TAB SELECT  ENTER RUN  Q EXIT", 0x302018);
     }
     public static void köra_kommando() {
-        if (Tavla.Förbereda_skärmbild() == 0) { 단말.Skriv("GUI unavailable\n"); return; }
+        if (Tavla.Förbereda_skärmbild() == 0) { terminal.Skriv("GUI unavailable\n"); return; }
         int markering_värde = 0;
         String status_värde = "READY";
-        boolean Föregående_rad = 명령해석기.Föregående_rad;
+        boolean Föregående_rad = skal.Föregående_rad;
         Paint_skärmbild(markering_värde, status_värde);
-        단말.Skriv("GUI READY: UART TAB selects, ENTER runs, Q exits\n");
+        terminal.Skriv("GUI READY: UART TAB selects, ENTER runs, Q exits\n");
         while (true) {
             int indata_värde = Tavla.직렬읽기();
             if (indata_värde < 0) { Tavla.NOMAVK_CPU(); continue; }
             if (indata_värde == 10 && Föregående_rad) { Föregående_rad = false; continue; }
             Föregående_rad = indata_värde == 13;
             if (indata_värde >= '1' && indata_värde <= '5') { markering_värde = indata_värde - '1'; indata_värde = 13; }
-            if (indata_värde == 't' || indata_värde == 'T') { 명령해석기.kommandotolk(false); return; }
+            if (indata_värde == 't' || indata_värde == 'T') { skal.kommandotolk(false); return; }
             if (indata_värde == 'q' || indata_värde == 'Q' || indata_värde == 27) break;
             if (indata_värde == 9 || indata_värde == 'j') {
-                markering_värde = (markering_värde + 1) % 5; Paint_skärmbild(markering_värde, status_värde); 단말.Skriv("GUI FOCUS "); 단말.nummer(markering_värde); 단말.문자(10);
+                markering_värde = (markering_värde + 1) % 5; Paint_skärmbild(markering_värde, status_värde); terminal.Skriv("GUI FOCUS "); terminal.nummer(markering_värde); terminal.문자(10);
             } else if (indata_värde == 13 || indata_värde == 10) {
-                if (markering_värde == 4) { 명령해석기.kommandotolk(false); return; }
+                if (markering_värde == 4) { skal.kommandotolk(false); return; }
                 int RESULTAT;
                 if (markering_värde < 2) RESULTAT = Tavla.köra_användare_app(markering_värde == 0 ? 0 : 9);
                 else if (markering_värde == 2) {
-                    RESULTAT = 명령해석기.예제실행(10, "Hello.java");
-                    if (RESULTAT == 0) RESULTAT = 명령해석기.예제실행(11, "Hello");
-                } else RESULTAT = 명령해석기.예제실행(12, "hello.py");
+                    RESULTAT = skal.예제실행(10, "Hello.java");
+                    if (RESULTAT == 0) RESULTAT = skal.예제실행(11, "Hello");
+                } else RESULTAT = skal.예제실행(12, "hello.py");
                 status_värde = RESULTAT != 0 ? "PROGRAM FAILED" : markering_värde == 0 ? "C++ FILE OK" : markering_värde == 1 ? "UDP LOOPBACK OK" : markering_värde == 2 ? "JAVA OK" : "MICROPYTHON OK";
                 Paint_skärmbild(markering_värde, status_värde);
-                단말.Skriv("GUI ACTION "); 단말.nummer(markering_värde); 단말.Skriv(" RESULT "); 단말.nummer(RESULTAT); 단말.문자(10);
+                terminal.Skriv("GUI ACTION "); terminal.nummer(markering_värde); terminal.Skriv(" RESULT "); terminal.nummer(RESULTAT); terminal.문자(10);
             }
         }
         kärna.skärmbild();
-        단말.Skriv("GUI EXIT\n");
+        terminal.Skriv("GUI EXIT\n");
     }
 }

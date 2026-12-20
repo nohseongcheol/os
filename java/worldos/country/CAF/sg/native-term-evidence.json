@@ -38,5 +38,152 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "A_ngbakuru_ti_kussala",
+      "파일": "A_yeke_wara_ni",
+      "도구": "Akungba",
+      "취소": "Woza",
+      "글쇠판": "Clavier",
+      "언어": "sarä",
+      "둘": "ûse",
+      "초": "Nzîna_ngbonga",
+      "하나": "ôko",
+      "test_언어": "test_sarä",
+      "길이": "yöngö",
+      "나라": "ködörö",
+      "색": "nzorôko",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "글쇠판": [
+      "Clavier",
+      "wd/Q250"
+    ],
+    "길이": [
+      "yöngö",
+      "wikt-fr/39008633/0"
+    ],
+    "나라": [
+      "ködörö",
+      "wikt-fr/40057039/0"
+    ],
+    "도구": [
+      "Akungba",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "ûse",
+      "number-tables/sango.htm"
+    ],
+    "색": [
+      "nzorôko",
+      "wikt-fr/40002451/0"
+    ],
+    "언어": [
+      "sarä",
+      "wikt/language"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "초": [
+      "Nzîna ngbonga",
+      "cldr/date-field-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ôko",
+      "number-tables/sango.htm"
+    ]
+  },
+  "dictionary_sources": {
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "wikt-fr/39008633/0": {
+      "entry": "longueur",
+      "role": "길이",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39008633"
+    },
+    "wikt-fr/40057039/0": {
+      "entry": "pays",
+      "role": "나라",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40057039"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "number-tables/sango.htm": {
+      "language": "Sango",
+      "sha256": "08a7ee8d63aa59ba37c52f37beeb66535fed5265d89001c87c59523d343c366e",
+      "url": "https://www.omniglot.com/language/numbers/sango.htm"
+    },
+    "wikt-fr/40002451/0": {
+      "entry": "couleur",
+      "role": "색",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40002451"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_sarä",
+      "subject_role": "언어",
+      "attestation": [
+        "sarä",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

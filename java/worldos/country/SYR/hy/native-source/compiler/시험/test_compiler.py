@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.գրացուցակ_արժեք = Path(self.임시.name)
 
-    def կառուցել_աղբյուր(self, ԱՂԲՅՈՒՐ, 추가=None, 성공=True, թիրախ='linux', 내보냄=None):
+    def կառուցել_աղբյուր(self, ԱՂԲՅՈՒՐ, 추가=None, հաջողություն=True, թիրախ='linux', 내보냄=None):
         ուղի_Ցուցակ = []
         for Անուն, Բովանդակություն_արժեք in dict({'시험': ԱՂԲՅՈՒՐ}, **(추가 or {})).items():
             Ճանապարհ = self.գրացուցակ_արժեք / (Անուն + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: Հրահանգ += ['--export', 내보냄]
         չափ = subprocess.run(Հրահանգ + ուղի_Ցուցակ,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if հաջողություն:
             self.assertEqual(չափ.returncode, 0, չափ.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(չափ.returncode, 0)
@@ -37,12 +37,12 @@ class 네이티브시험(unittest.TestCase):
     def 자바대조(self, ԱՂԲՅՈՒՐ, 추가=None):
         self.կառուցել_աղբյուր(ԱՂԲՅՈՒՐ, 추가)
         (self.գրացուցակ_արժեք / 'հոստ.java').write_text(
-            'public class հոստ { public static void main(String[] 인수) { System.exit(시험.Գործարկել()); } }', encoding='utf-8')
+            'public class հոստ { public static void main(String[] արգումենտ) { System.exit(시험.Գործարկել()); } }', encoding='utf-8')
         subprocess.run(['javac', '-encoding', 'UTF-8', '-d', str(self.գրացուցակ_արժեք)] +
                        [str(Ճանապարհ) for Ճանապարհ in self.գրացուցակ_արժեք.glob('*.java')], check=True, timeout=30)
         기대 = subprocess.run(['java', '-cp', str(self.գրացուցակ_արժեք), 'հոստ'], timeout=5).returncode
         իրական_տվյալ = self.실행결과()
-        self.assertGreaterEqual(իրական_տվյալ, 0, '신호로 종료됨 (샌드박스의 32비트 syscall 제한 여부 հաստատել)')
+        self.assertGreaterEqual(իրական_տվյալ, 0, '신호로 종료됨 (샌드박스의 32비트 syscall Սահմանափակում 여부 հաստատել)')
         self.assertEqual(իրական_տվյալ, 기대)
 
     def test_정수연산과이동(self):
@@ -52,14 +52,14 @@ class 네이티브시험(unittest.TestCase):
                     + (가 << 나) + (가 >> 나) + (가 >>> 나);
             }
             public static int Գործարկել() {
-                int 합 = 7;
+                int գումար = 7;
                 int արժեք = 12345;
                 for (int դասիչ = -65; դասիչ <= 65; դասիչ++) {
                     արժեք = արժեք * 1664525 + 1013904223;
-                    합 = 합 * 31 + 섞기(արժեք, դասիչ);
-                    합 += (byte)արժեք + (short)արժեք + (char)արժեք;
+                    գումար = գումար * 31 + 섞기(արժեք, դասիչ);
+                    գումար += (byte)արժեք + (short)արժեք + (char)արժեք;
                 }
-                return (합 & 0x7fffffff) % 251;
+                return (գումար & 0x7fffffff) % 251;
             }
         }''')
 
@@ -67,11 +67,11 @@ class 네이티브시험(unittest.TestCase):
         self.자바대조('''public class 시험 {
             static int[] արժեք = {0, 1, -1, 7, -7, 2147483647, -2147483648};
             public static int Գործարկել() {
-                int 합 = 13;
+                int գումար = 13;
                 for (int 가 = 0; 가 < արժեք.length; 가++)
                     for (int 나 = 1; 나 < արժեք.length; 나++)
-                        합 = 합 * 31 + արժեք[가] / արժեք[나] + արժեք[가] % արժեք[나];
-                return (합 & 0x7fffffff) % 251;
+                        գումար = գումար * 31 + արժեք[가] / արժեք[나] + արժեք[가] % արժեք[나];
+                return (գումար & 0x7fffffff) % 251;
             }
         }''')
 
@@ -131,9 +131,9 @@ class 네이티브시험(unittest.TestCase):
 
     def test_wide지역변수(self):
         선언 = '\n'.join('int արժեք{} = {};'.format(դասիչ, դասիչ) for դասիչ in range(270))
-        덧셈 = '+'.join('արժեք{}'.format(դասիչ) for դասիչ in range(270))
+        գումարում = '+'.join('արժեք{}'.format(դասիչ) for դասիչ in range(270))
         self.자바대조('public class 시험 { public static int Գործարկել() {' + 선언 +
-                    'արժեք_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'արժեք269 += 300; return (' + գումարում + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
-                self.կառուցել_աղբյուր('public class 시험 { ' + 몸체 + ' }', 성공=False)
+                self.կառուցել_աղբյուր('public class 시험 { ' + 몸체 + ' }', հաջողություն=False)
 
     def test_실패시기존출력보존(self):
         Ելք = self.գրացուցակ_արժեք / 'native'
         Ելք.write_bytes(b'original-output')
-        self.կառուցել_աղբյուր('public class 시험 { public static int Գործարկել() { return missing; } }', 성공=False)
+        self.կառուցել_աղբյուր('public class 시험 { public static int Գործարկել() { return missing; } }', հաջողություն=False)
         self.assertEqual(Ելք.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.գրացուցակ_արժեք / 'native')]))
         # օգտվող ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.կառուցել_աղբյուր('public class 시험 { public static int Գործարկել() { return սարք_արժեք.포트읽기(1); } }',
-                    {'սարք_արժեք': 'public class սարք_արժեք { public static native int 포트읽기(int արժեք); }'}, 성공=False, թիրախ='user')
+                    {'սարք_արժեք': 'public class սարք_արժեք { public static native int 포트읽기(int արժեք); }'}, հաջողություն=False, թիրախ='user')
 
     def test_내보내기검증(self):
         ԱՂԲՅՈՒՐ = 'public class 시험 { public static int Գործարկել() { return 0; } static int 호출(int արժեք) { return արժեք; } }'
         self.կառուցել_աղբյուր(ԱՂԲՅՈՒՐ, թիրախ='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.գրացուցակ_արժեք / 'native')]))
-        self.կառուցել_աղբյուր(ԱՂԲՅՈՒՐ, 성공=False, 내보냄='bad;name=시험.호출')
-        self.կառուցել_աղբյուր(ԱՂԲՅՈՒՐ, 성공=False, 내보냄='missing=시험.없음')
+        self.կառուցել_աղբյուր(ԱՂԲՅՈՒՐ, հաջողություն=False, 내보냄='bad;name=시험.호출')
+        self.կառուցել_աղբյուր(ԱՂԲՅՈՒՐ, հաջողություն=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

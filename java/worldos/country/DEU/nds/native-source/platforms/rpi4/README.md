@@ -19,22 +19,22 @@ Linux 없이 부팅하는 **자체 Java ARM64 커널의 초기 이식판**은 [r
 | `manifest.json`, `java-runtimes.json` | 이미지/런타임 SHA256, 아키텍처와 구성 |
 | `packages.lock.json`, `sources.lock.json` | 실제 설치된 패키지 버전·출처·라이선스 정보 |
 
-JDK/JRE는 이 실행판과 같은 **Linux ARM64 + musl** 환경용이다. 다른 libc/CPU/운영체제에서 단독 실행을 보장하지 않는다. 네이티브 의존 라이브러리는 운영체제 이미지에 함께 들어 있다. JRE는 Java SE와 문자셋·다국어·암호·ZIP 파일체계 등 선택 모듈을 포함하고, 전체 개발 도구는 JDK에 있다.
+JDK/JRE는 이 실행판과 같은 **Linux ARM64 + musl** 환경용이다. 다른 libc/CPU/운영체제에서 단독 실행을 보장하지 않는다. 네이티브 의존 라이브러리는 운영체제 이미지에 함께 들어 있다. JRE는 Java SE와 문자셋·다국어·Passwoort·ZIP Dateisystem 등 Utwahl 모듈을 포함하고, 전체 개발 도구는 JDK에 있다.
 
 ## 설치와 실행
 
 1. Raspberry Pi Imager의 사용자 지정 이미지 기능으로 `jkoros-rpi4-system.img`를 microSD에 기록한다.
 2. **별도 USB 저장장치**에 `jkoros-user.img`를 기록한다. 이미지가 4 GiB이므로 그보다 큰 장치가 필요하다. 장치의 기존 데이터는 이미지 기록 시 지워진다.
-3. microSD와 USB 자료 장치, HDMI 화면, USB 키보드·마우스를 Raspberry Pi 4에 연결하고 부팅한다.
-4. 사용자 이름은 `user`, 홈은 `/home/user`, UID는 1000이다. 로컬 콘솔은 자동 로그인하며, `sudo`로 개발 도구·시스템 패키지를 설치할 수 있다. SSH 서버는 기본 제공하지 않는다.
+3. microSD와 USB 자료 장치, HDMI Billschirm, USB 키보드·마우스를 Raspberry Pi 4에 연결하고 부팅한다.
+4. 사용자 이름은 `user`, 홈은 `/home/user`, UID는 1000이다. 로컬 콘솔은 자동 로그인하며, `sudo`로 개발 Warktüüch·시스템 패키지를 설치할 Nummer 있다. SSH 서버는 기본 제공하지 않는다.
 
-압축 파일을 받은 경우 먼저 `gzip -dk 파일이름.img.gz`로 풀어 기록할 수 있다. 배포 파일이 모두 같은 폴더에 있으면 `sha256sum -c SHA256SUMS`로 무결성을 확인한다.
+압축 파일을 받은 경우 먼저 `gzip -dk 파일이름.img.gz`로 풀어 기록할 Nummer 있다. 배포 파일이 모두 같은 폴더에 있으면 `sha256sum -c SHA256SUMS`로 무결성을 확인한다.
 
 부팅 프로그램은 자료 장치의 ext4 라벨 `JKDATA`를 찾는다. 자료 장치가 없으면 오류와 복구 셸을 표시하며 **자동 포맷하지 않는다**. 처음 부팅하면 `/home/user/workspace/인사.java`가 준비된다. `Ctrl+Space`로 한글 입력을 전환한다. 작업마당의 컴파일·실행 단추나 명령창에서 `javac`, `java`, `python3`, `gcc`, `jclassc`를 사용한다.
 
 유선 네트워크는 DHCP로 구성한다. Wi-Fi는 `/home/user/.config/jkoros/wifi.conf`에 `wpa_supplicant` 설정을 넣고 Datei 권한을 600으로 설정한 뒤 재부팅한다. 국가 코드와 SSID·인증 방식은 사용하는 무선망에 맞춰 지정한다. 현재 대상 인터페이스는 `wlan0`이다.
 
-인터넷 Verbinnen 후 NTP로 시간을 맞춘다. Pi 4에 별도 RTC가 없을 때는 이전 종료 시각 또는 이미지 빌드 시각에서 시작하므로, HTTPS 이용 전 실제 시각이 맞는지 확인한다. 편집 창을 닫아도 창 관리자는 계속 실행된다.
+인터넷 Verbinnen 후 NTP로 시간을 맞춘다. Pi 4에 별도 RTC가 없을 때는 이전 종료 시각 또는 이미지 빌드 시각에서 시작하므로, HTTPS 이용 전 실제 시각이 맞는지 확인한다. Bewarken 창을 닫아도 Finster 관리자는 계속 실행된다.
 
 정상 종료는 `sudo poweroff`다. 부팅 파티션의 `cmdline.txt`에 `jkoros.desktop=off`를 추가하면 그래픽 환경을 시작하지 않는다. 직렬 콘솔은 GPIO UART이며 Bluetooth 대신 PL011을 사용하도록 설정했다.
 
@@ -53,7 +53,7 @@ make run
 remmina -c /home/user/jkoros/platforms/rpi4/build/qemu-5901.remmina
 ```
 
-처음에는 화면이 검을 수 있다. x86 PC에서 ARM64를 소프트웨어로 에뮬레이션하므로 Java와 다국어 글꼴 초기화에 몇 분이 걸릴 수 있다. 부팅과 Java 작업마당 초기화가 끝나면 데스크톱과 터미널이 표시된다. **VNC 화면 안의 Konsool**에서 실행한다.
+처음에는 화면이 검을 Nummer 있다. x86 PC에서 ARM64를 소프트웨어로 에뮬레이션하므로 Java와 다국어 Schriftart 초기화에 몇 분이 걸릴 Nummer 있다. 부팅과 Java 작업마당 초기화가 끝나면 데스크톱과 터미널이 표시된다. **VNC Billschirm 안의 Konsool**에서 실행한다.
 
 ```sh
 cd ~/workspace
@@ -76,23 +76,23 @@ cd ~/workspace
 java 인사
 ```
 
-이 설정은 `make run`으로 X 서버가 실행된 상태에서만 유효하다. Born 예제 `한국어자바/예제/인사.java`에는 화면이 없으면 Konsool 결과만 출력하는 분기도 추가했다. 이미 사용자 폴더에 저장된 예제는 자동으로 덮어쓰지 않는다.
+이 설정은 `make run`으로 X 서버가 실행된 상태에서만 유효하다. Born Bispeel `한국어자바/Bispeel/인사.java`에는 화면이 없으면 Konsool 결과만 출력하는 분기도 추가했다. 이미 사용자 폴더에 저장된 예제는 자동으로 덮어쓰지 않는다.
 
-`make test-desktop`은 별도 자료 이미지에서 실제 Xorg/VNC 화면과 USB 키보드·마우스 입력을 Swing으로 검사한다. 호스트 Python의 Pillow가 필요하며 결과와 화면 캡처는 `build/verification/desktop*`에 저장된다. 기존 `make test`의 Swing 시험은 Xvfb를 사용하는 별도 자동 시험이다.
+`make test-desktop`은 별도 자료 이미지에서 실제 Xorg/VNC 화면과 USB 키보드·마우스 입력을 Swing으로 검사한다. 호스트 Python의 Pillow가 필요하며 결과와 Billschirm 캡처는 `build/verification/desktop*`에 저장된다. 기존 `make test`의 Swing 시험은 Xvfb를 사용하는 별도 자동 시험이다.
 
-### 한글 입력과 글꼴
+### 한글 입력과 Schriftart
 
-실행 중인 게스트에서 `sudo poweroff`한 다음, 호스트에서 다시 `make run`하고 위 Remmina 파일로 연결하면 입력기·글꼴 수정이 적용된다. 기존 `build/manual-user.img`와 시스템 이미지를 그대로 사용한다. `make image`나 자료 이미지 초기화는 필요하지 않다.
+실행 중인 게스트에서 `sudo poweroff`한 다음, 호스트에서 다시 `make run`하고 위 Remmina 파일로 연결하면 입력기·Schriftart 수정이 적용된다. 기존 `build/manual-user.img`와 시스템 이미지를 그대로 사용한다. `make image`나 자료 이미지 초기화는 필요하지 않다.
 
-VNC 화면 안의 터미널이나 Java 편집기를 클릭하고 **Ctrl+Space**로 한·영을 전환한다. **한/영 키**도 등록되어 있다. 기본 한글 배열은 두벌식이다. `gksrmf` 키를 누르면 `한글`이 입력된다. 호스트 입력기는 영문 상태로 두고 게스트의 입력기로 조합한다. 호스트가 Ctrl+Space를 먼저 처리한다면 VNC 클라이언트의 키보드 잡기 기능을 사용한다.
+VNC Billschirm 안의 터미널이나 Java 편집기를 클릭하고 **Ctrl+Space**로 한·영을 전환한다. **한/영 키**도 등록되어 있다. 기본 한글 배열은 두벌식이다. `gksrmf` 키를 누르면 `한글`이 입력된다. 호스트 입력기는 영문 상태로 두고 게스트의 입력기로 조합한다. 호스트가 Ctrl+Space를 먼저 처리한다면 VNC 클라이언트의 키보드 잡기 기능을 사용한다.
 
-문자 로케일은 `ko_KR.UTF-8`, 입력기는 Fcitx5의 Hangul/XIM이다. 입력기 응답을 확인한 후 터미널과 Java를 실행한다. 터미널은 영문에 DejaVu Sans Mono, 한글에 Noto Sans Mono CJK KR을 사용하며, Java 작업마당은 16 크기의 본문 글꼴과 안티앨리어싱을 사용한다. 새 X 터미널은 `jkoros-terminal`로 열 수 있다. Konsool 글꼴 크기는 `jkoros-terminal -fs 14`처럼 지정할 수 있다. 색상 등 개인 X 리소스 설정은 `~/.Xresources`에서 읽는다.
+문자 로케일은 `ko_KR.UTF-8`, 입력기는 Fcitx5의 Hangul/XIM이다. 입력기 응답을 확인한 후 터미널과 Java를 실행한다. 터미널은 영문에 DejaVu Sans Mono, 한글에 Noto Sans Mono CJK KR을 사용하며, Java 작업마당은 16 크기의 본문 글꼴과 안티앨리어싱을 사용한다. 새 X 터미널은 `jkoros-terminal`로 열 Nummer 있다. Konsool Schriftart 크기는 `jkoros-terminal -fs 14`처럼 지정할 Nummer 있다. 색상 등 개인 X 리소스 설정은 `~/.Xresources`에서 읽는다.
 
-QEMU 실행기가 전달하는 수정 파일은 사용자 자료의 시스템 변경분에 저장된다. 교체 전 시스템 파일은 `~/.jkoros/desktop-updates/`, 기존 Fcitx 설정과 Java 글꼴 캐시는 `~/.local/state/jkoros/desktop-settings/`에 보관한다. 작업 중인 문서와 설치한 프로그램은 유지한다. 같은 수정 버전은 재부팅 때 반복 적용하지 않아 이후의 개인 설정을 보존한다. 향후 `make image`로 새 이미지를 빌드할 때도 같은 기본 설정이 포함된다.
+QEMU 실행기가 전달하는 수정 파일은 사용자 자료의 시스템 변경분에 저장된다. 교체 전 시스템 파일은 `~/.jkoros/desktop-updates/`, 기존 Fcitx 설정과 Java Schriftart 캐시는 `~/.local/state/jkoros/desktop-settings/`에 보관한다. 작업 중인 문서와 설치한 프로그램은 유지한다. 같은 수정 버전은 재부팅 때 반복 적용하지 않아 이후의 개인 설정을 보존한다. 향후 `make image`로 새 이미지를 빌드할 때도 같은 기본 설정이 포함된다.
 
-`make test-korean`은 별도 시험 자료 이미지에서 실제 VNC 키 입력으로 Swing과 xterm에 `한글 입력`을 조합하고, UTF-8 Datei 저장 결과를 확인한다. 결과와 화면 캡처는 `build/verification/korean*`에 저장한다.
+`make test-korean`은 별도 시험 자료 이미지에서 실제 VNC 키 입력으로 Swing과 xterm에 `한글 입력`을 조합하고, UTF-8 Datei 저장 결과를 확인한다. 결과와 Billschirm 캡처는 `build/verification/korean*`에 저장한다.
 
-Instellens 근거: [Fcitx의 XIM·로케일 안내](https://fcitx-im.org/wiki/Input_method_related_environment_variables/en), [xterm의 글꼴·입력기 옵션](https://invisible-island.net/xterm/manpage/xterm.html).
+Instellens 근거: [Fcitx의 XIM·로케일 안내](https://fcitx-im.org/wiki/Input_method_related_environment_variables/en), [xterm의 Schriftart·입력기 옵션](https://invisible-island.net/xterm/manpage/xterm.html).
 
 ## 시스템과 사용자 환경 분리
 
@@ -106,7 +106,7 @@ USB(ext4, JKDATA): /user  → 실행 중 /home/user
         └── work/        OverlayFS 작업 영역
 ```
 
-시스템 기본 파일은 Lesen 전용이다. `sudo apk add 프로그램`으로 설치한 Datei, 패키지 데이터베이스, `/etc` Instellens, 기존 파일의 삭제 정보도 사용자 폴더의 OverlayFS 변경분에 들어간다. 따라서 일반 사용자 파일과 사용자 설치 프로그램을 함께 옮길 수 있다. `/run`, `/tmp`, `/dev/shm`은 일시 자료다.
+시스템 기본 파일은 Lesen 전용이다. `sudo apk add 프로그램`으로 설치한 Datei, 패키지 데이터베이스, `/etc` Instellens, 기존 파일의 삭제 정보도 사용자 폴더의 OverlayFS 변경분에 들어간다. 따라서 일반 사용자 파일과 사용자 설치 프로그램을 함께 옮길 Nummer 있다. `/run`, `/tmp`, `/dev/shm`은 일시 자료다.
 
 **이동 조건:** 양쪽의 시스템 이미지 `base-id`, ARM64 아키텍처, 사용자 PADD `/home/user`, UID 1000이 같아야 한다. 부팅 시 이미지 식별자를 검사하며 다르면 해당 변경분을 임의로 적용하지 않는다. 이 버전은 서로 다른 시스템 버전 사이의 자동 마이그레이션을 제공하지 않는다.
 
@@ -151,7 +151,7 @@ make verify        # Pi 이미지 구조와 ARM64 JDK/JRE 검증
 make release       # 설치 이미지 압축 및 SHA256SUMS 생성
 ```
 
-`proot`는 ptrace가 허용된 빌드 환경에서 실행한다. 패키지 검증을 끄는 옵션은 사용하지 않는다. 버전 고정 저장소의 패키지 갱신에 따라 다음 빌드 결과는 달라질 수 있으며, 배포 이미지의 실제 버전과 해시는 잠금 파일에 기록한다.
+`proot`는 ptrace가 허용된 빌드 환경에서 실행한다. 패키지 검증을 끄는 옵션은 사용하지 않는다. 버전 고정 저장소의 패키지 갱신에 따라 다음 빌드 결과는 달라질 Nummer 있으며, 배포 이미지의 실제 버전과 해시는 잠금 파일에 기록한다.
 
 시험 결과는 `build/verification/`에 있다. QEMU `virt` 시험은 같은 ARM64 사용자 환경·초기 부팅 코드·저장 구조를 검증하지만, 실제 Pi 4의 HDMI·USB·Wi-Fi·SD 드라이버 동작을 대신 검증하지 않는다. 이 저장소에 실제 Pi 4 보드를 연결한 부팅 결과는 아직 없다.
 

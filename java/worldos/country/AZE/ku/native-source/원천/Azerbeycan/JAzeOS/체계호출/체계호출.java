@@ -4,10 +4,10 @@ package Azerbeycan.JAzeOS.체계호출;
 import Azerbeycan.JAzeOS.기억공간.쪽관리자;
 import Azerbeycan.JAzeOS.작업.과정;
 import Azerbeycan.JAzeOS.작업.배정기;
-import Azerbeycan.JAzeOS.파일체계.실행파일적재기;
-import Azerbeycan.JAzeOS.파일체계.파일체계;
-import Azerbeycan.JAzeOS.파일체계.파일정보;
-import Azerbeycan.JAzeOS.핵심.하드웨어;
+import Azerbeycan.JAzeOS.Pergala_Pelan.실행파일적재기;
+import Azerbeycan.JAzeOS.Pergala_Pelan.Pergala_Pelan;
+import Azerbeycan.JAzeOS.Pergala_Pelan.파일정보;
+import Azerbeycan.JAzeOS.핵심.hişkalav;
 import Azerbeycan.JAzeOS.입력.입력관리자;
 import Azerbeycan.JAzeOS.입력.입력사건;
 
@@ -18,15 +18,15 @@ public final class 체계호출 {
     public static final int 찾기현재 = 1;
     public static final int 찾기끝 = 2;
 
-    private final 파일체계 파일체계;
+    private final Pergala_Pelan Pergala_Pelan;
     private final 쪽관리자 쪽관리;
     private final 배정기 배정기;
     private final 실행파일적재기 적재기 = new 실행파일적재기();
-    private final 하드웨어 장치;
+    private final hişkalav 장치;
     private final 입력관리자 입력관리;
 
-    public 체계호출(파일체계 파일체계, 쪽관리자 쪽관리, 배정기 배정기, 하드웨어 장치, 입력관리자 입력관리) {
-        this.파일체계 = 파일체계;
+    public 체계호출(Pergala_Pelan Pergala_Pelan, 쪽관리자 쪽관리, 배정기 배정기, hişkalav 장치, 입력관리자 입력관리) {
+        this.Pergala_Pelan = Pergala_Pelan;
         this.쪽관리 = 쪽관리;
         this.배정기 = 배정기;
         this.장치 = 장치;
@@ -91,7 +91,7 @@ public final class 체계호출 {
     }
 
     public int 접근가능(String Nav, int 방식) {
-        파일정보 정보 = 파일체계.정보(Nav);
+        파일정보 정보 = Pergala_Pelan.정보(Nav);
         if (정보 == null) {
             return -2;
         }
@@ -162,7 +162,7 @@ public final class 체계호출 {
     }
 
     public 파일정보 파일정보(String Nav) {
-        return 파일체계.정보(Nav);
+        return Pergala_Pelan.정보(Nav);
     }
 
     public 과정 과정복제(과정 부모) {
@@ -233,8 +233,8 @@ public final class 체계호출 {
                 }
             }
             for (int 번호 = 0; 번호 < 구역.Mezinahî(); 번호++) {
-                byte 값 = 구역.종류() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
-                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.주소() + 번호, 값);
+                byte Nirx = 구역.종류() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
+                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.주소() + 번호, Nirx);
             }
         }
         현재과정.실행문맥설정(영상.시작주소(), 인자, 환경);

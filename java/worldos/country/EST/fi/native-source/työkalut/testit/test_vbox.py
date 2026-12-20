@@ -5,12 +5,12 @@ import tempfile
 import unittest
 import uuid
 
-Määritelmä_ARVO = importlib.util.spec_from_file_location('jkoros_vbox', str(Path(__file__).resolve().parents[1] / '가상상자.py'))
+Määritelmä_ARVO = importlib.util.spec_from_file_location('jkoros_vbox', str(Path(__file__).resolve().parents[1] / 'VirtualBoxHallinta.py'))
 moduuli_ARVO = importlib.util.module_from_spec(Määritelmä_ARVO)
 Määritelmä_ARVO.loader.exec_module(moduuli_ARVO)
 
 
-class 가짜상자:
+class VirtualBoxTestikaksonen:
     def __init__(self, juuri_ARVO):
         self.juuri_ARVO = juuri_ARVO
         self.명령들 = []
@@ -57,7 +57,7 @@ class testi_suorittaa(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.juuri_ARVO = Path(self.임시.name)
         (self.juuri_ARVO / '.vbox').mkdir()
-        self.상자 = 가짜상자(self.juuri_ARVO)
+        self.상자 = VirtualBoxTestikaksonen(self.juuri_ARVO)
         self.Suorita_komento = moduuli_ARVO.ohjelma_sovellusvalikko(self.juuri_ARVO, 'jkoros operating system', komento=self.상자)
 
     def Luo_merkintä(self):

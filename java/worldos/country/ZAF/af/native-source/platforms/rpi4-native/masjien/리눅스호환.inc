@@ -32,7 +32,7 @@ static intptr_t 리눅스체계호출(gebruiker_raam *lêer_inskrywing) {
     case 113: {                           /* clock_gettime, MONOTONIC only */
         if (lêer_inskrywing->registreer_data[0] != 1) return -22;
         if (!사용자범위(lêer_inskrywing->registreer_data[1], 16, 1)) return -14;
-        uint64_t 밀리초 = 보드밀리초(), VALUE[2] = {밀리초 / 1000, (밀리초 % 1000) * 1000000};
+        uint64_t millisekonde = 보드밀리초(), VALUE[2] = {millisekonde / 1000, (millisekonde % 1000) * 1000000};
         memcpy((void *)lêer_inskrywing->registreer_data[1], VALUE, sizeof(VALUE)); return 0;
     }
     case 172:                             /* getpid */

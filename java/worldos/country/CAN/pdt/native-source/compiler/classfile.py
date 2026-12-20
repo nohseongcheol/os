@@ -58,8 +58,8 @@ def width(desc): return 2 if desc in ('J', 'D') else (0 if desc == 'V' else 1)
 
 def instructions(data):
     r, out, branches = 자료읽기(data), [], []
-    while r.위치 < len(data):
-        pc, op = r.위치, r.수('B')
+    while r.Städ < len(data):
+        pc, op = r.Städ, r.수('B')
         if op >= len(NAMES): raise 컴파일오류('Reserved/invalid opcode 0x{:02x} at {}'.format(op, pc))
         args = []
         if op in (16, 17): args = [r.수('b' if op == 16 else 'h')]
@@ -69,17 +69,17 @@ def instructions(data):
         elif 153 <= op <= 168 or op in (198, 199, 200, 201):
             args = [pc + r.수('i' if op >= 200 else 'h')]; branches += args
         elif op in (170, 171):
-            while r.위치 % 4:
+            while r.Städ % 4:
                 if r.수('B'): raise 컴파일오류('Nonzero switch padding')
             default = pc + r.수('i')
             if op == 170:
                 low, high = r.수('i'), r.수('i')
                 count = high - low + 1
-                if count < 1 or count > (len(data) - r.위치) // 4: raise 컴파일오류('Invalid tableswitch size')
+                if count < 1 or count > (len(data) - r.Städ) // 4: raise 컴파일오류('Invalid tableswitch size')
                 pairs = [(v, pc + r.수('i')) for v in range(low, high + 1)]
             else:
                 count = r.수('i')
-                if count < 0 or count > (len(data) - r.위치) // 8: raise 컴파일오류('Invalid lookupswitch size')
+                if count < 0 or count > (len(data) - r.Städ) // 8: raise 컴파일오류('Invalid lookupswitch size')
                 pairs = [(r.수('i'), pc + r.수('i')) for _ in range(count)]
                 if any(pairs[i][0] >= pairs[i + 1][0] for i in range(count - 1)):
                     raise 컴파일오류('Unsorted lookupswitch')
@@ -130,7 +130,7 @@ class ClassFile:
         self.interfaces = [self.classname(r.수('H')) for _ in range(r.수('H'))]
         self.fields, self.methods = self.members(r, False), self.members(r, True)
         self.attrs = self.attributes(r)
-        if r.위치 != len(data): raise 컴파일오류('Trailing bytes: ' + origin)
+        if r.Städ != len(data): raise 컴파일오류('Trailing bytes: ' + origin)
 
     def constant(self, index, tags):
         if index < 1 or index >= len(self.cp) or self.cp[index] is None or self.cp[index][0] not in tags:
@@ -177,7 +177,7 @@ class ClassFile:
                 raise 컴파일오류('Invalid exception table')
             if catch: self.classname(catch)
         self.attributes(r)
-        if r.위치 != len(r.자료): raise 컴파일오류('Trailing Code attribute bytes')
+        if r.Städ != len(r.자료): raise 컴파일오류('Trailing Code attribute bytes')
         return stack, locals_, code, handlers
 
 

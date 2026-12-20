@@ -35,7 +35,7 @@ def Изврши_2():
     фонт_податоци = (Project_корен / 'vendor/terminal-font.bin').read_bytes()
     if len(фонт_податоци) != 65616 * 32 or hashlib.sha256(фонт_податоци).hexdigest() != фонт_информации['sha256']:
         raise SystemExit('Терминал фонт_VALUE Големина/SHA256 불일치')
-    извези_табела = {'jshell_interactive': '셸입출력.информатичка_технологија_интерактивен', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.입력', 'java_task': 'јадро.작업', 'jfs_path_start': 'Меморија_Датотеки.патека_Start',
+    извези_табела = {'jshell_interactive': '셸입출력.информатичка_технологија_интерактивен', 'jshell_output': '셸입출력.излезен_податок', 'jshell_input': '셸입출력.внос', 'java_task': 'јадро.작업', 'jfs_path_start': 'Меморија_Датотеки.патека_Start',
                'jfs_path_byte': 'Меморија_Датотеки.патека_бајт', 'jfs_open': 'Меморија_Датотеки.Отвори',
                'jfs_read': 'Меморија_Датотеки.Читај', 'jfs_write': 'Меморија_Датотеки.Запиши',
                'jfs_seek': 'Меморија_Датотеки.пребарај_позиционирање', 'jfs_close': 'Меморија_Датотеки.Затвори',
@@ -58,7 +58,7 @@ def Изврши_2():
         if симбол_VALUE.startswith('jstream_') or симбол_VALUE.startswith('jnet_') and симбол_VALUE not in ('jnet_put', 'jnet_get'):
             извези_табела[симбол_VALUE.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = извези_табела.pop(симбол_VALUE)
     예제들 = ['public final class пакет { public static void Подготви() {']
-    for ПАТЕКА in sorted((Project_корен / '예제').iterdir()):
+    for ПАТЕКА in sorted((Project_корен / 'пример').iterdir()):
         if ПАТЕКА.is_file():
             예제들.append('명령해석기.статичен_датотека(%s, %s);' %
                 (json.dumps(ПАТЕКА.name), json.dumps(ПАТЕКА.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def Изврши_2():
         класа_патека = Path(작업경로)
         Изврши_наредба(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', класа_патека, '-sourcepath', класа_патека, '-d', класа_патека] + sorted((Project_корен / 'ИЗВОР').glob('*.java')) + [верзија_патека / 'пакет.java', верзија_патека / '예제꾸러미.java'])
-        # Датотека·обвивка·прозорец 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # Датотека·обвивка·прозорец 세션·통신과 Java екра́н 합성 배열을 모두 수용한다.
         аргумент_низа = ['sh', склад_корен / 'compiler/미리번역.sh', '--entry', 'јадро.Изврши_2', '--heap-words', '1048576', '-o', верзија_патека / 'kernel-java.c']
         for симбол_VALUE, метод_внес in sorted(извези_табела.items()):
             аргумент_низа += ['--export', симбол_VALUE + '=' + метод_внес]

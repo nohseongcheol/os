@@ -38,5 +38,150 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "둘": "ꪎꪮꪉ",
+      "언어": "ꪁꪫꪱꪣ",
+      "하나": "ꪙꪳ꪿ꪉ",
+      "경계": "ꪵꪒꪙꪒꪲꪙ",
+      "방향": "ꪩꪺꪉ",
+      "이름": "ꪋꪳ꪿",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_ꪁꪫꪱꪣ"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "경계": [
+      "ꪵꪒꪙꪒꪲꪙ",
+      "wikt-native/Tai Dam"
+    ],
+    "둘": [
+      "ꪎꪮꪉ",
+      "wikt/two",
+      {
+        "entry_language": "Tai Dam",
+        "form": "*soːŋᴬ",
+        "language": "tai-pro",
+        "relation": "inherited"
+      }
+    ],
+    "방향": [
+      "ꪩꪺꪉ",
+      "wikt-native/Tai Dam"
+    ],
+    "언어": [
+      "ꪁꪫꪱꪣ",
+      "wikt/language",
+      {
+        "entry_language": "Tai Dam",
+        "form": "*ɣwaːmᴬ",
+        "language": "tai-pro",
+        "relation": "inherited"
+      }
+    ],
+    "이름": [
+      "ꪋꪳ꪿",
+      "wikt-native/Tai Dam"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "ꪙꪳ꪿ꪉ",
+      "wikt/one",
+      {
+        "entry_language": "Tai Dam",
+        "form": "*nɯːŋᴮ",
+        "language": "tai-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Tai Dam/ꪵꪒꪙꪒꪲꪙ": {
+      "url": "https://en.wiktionary.org/wiki/%EA%AA%B5%EA%AA%92%EA%AA%99%EA%AA%92%EA%AA%B2%EA%AA%99#Tai_Dam",
+      "language": "blt"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Tai Dam/ꪩꪺꪉ": {
+      "url": "https://en.wiktionary.org/wiki/%EA%AA%A9%EA%AA%BA%EA%AA%89#Tai_Dam",
+      "language": "blt"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt-native/Tai Dam/ꪋꪳ꪿": {
+      "url": "https://en.wiktionary.org/wiki/%EA%AA%8B%EA%AA%B3%EA%AA%BF#Tai_Dam",
+      "language": "blt"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ꪁꪫꪱꪣ",
+      "subject_role": "단어",
+      "attestation": [
+        "ꪁꪫꪱꪣ",
+        "wikt-native/Tai Dam",
+        {
+          "entry_language": "Tai Dam",
+          "form": "*ɣwaːmᴬ",
+          "language": "tai-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Tai Dam/ꪁꪫꪱꪣ": {
+          "url": "https://en.wiktionary.org/wiki/%EA%AA%81%EA%AA%AB%EA%AA%B1%EA%AA%A3#Tai_Dam",
+          "language": "blt"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

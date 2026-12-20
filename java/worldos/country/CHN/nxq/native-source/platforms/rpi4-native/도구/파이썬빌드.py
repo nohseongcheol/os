@@ -10,16 +10,16 @@ import tarfile
 
 
 def 파이썬만들기(기준경로, 시언어번역기, 연결편집기):
-    이름 = 'micropython-' + 배포판
-    압축꾸러미 = 기준경로 / 'vendor' / (이름 + '.tar.gz')
+    miq = 'micropython-' + 배포판
+    압축꾸러미 = 기준경로 / 'vendor' / (miq + '.tar.gz')
     if not 압축꾸러미.is_file() or hashlib.sha256(압축꾸러미.read_bytes()).hexdigest() != 검증해시:
         raise SystemExit('MicroPython 소스 없음/해시 불일치: ' + str(압축꾸러미))
-    원본자료 = 기준경로 / 'build' / 이름
+    원본자료 = 기준경로 / 'build' / miq
     if not (원본자료 / '.jkoros-source-sha256').is_file():
         with tarfile.open(str(압축꾸러미)) as 타르꾸러미:
             for 구성원 in 타르꾸러미.getmembers():
                 경로 = Path(구성원.name)
-                if 경로.is_absolute() or '..' in 경로.parts or 경로.parts[0] != 이름:
+                if 경로.is_absolute() or '..' in 경로.parts or 경로.parts[0] != miq:
                     raise SystemExit('안전하지 않은 소스 경로')
                 if 구성원.isfile() or 구성원.isdir():
                     타르꾸러미.extract(구성원, str(기준경로 / 'build'))

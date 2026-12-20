@@ -11,7 +11,7 @@ def 묶기():
     해석.add_argument('files', nargs='+', help='Ainm=ELF경로')
     인자 = 해석.parse_args()
     if len(인자.files) > 32:
-        해석.error('ap_f5044b9b 최대 32개')
+        해석.error('ap_f5044b9b Meud_as_motha 32개')
     항목들 = []
     이름들 = set()
     for cur_a_steach_VALUE in 인자.files:

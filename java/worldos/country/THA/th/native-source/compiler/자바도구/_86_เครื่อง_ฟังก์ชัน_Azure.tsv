@@ -15,7 +15,7 @@ kernel	입출력짧은수읽기	(I)I	rt_in16
 kernel	จัดเตรียม_ผู้ใช้_แอป	()V	rt_user_setup
 kernel	ผู้ใช้_ล้าง_สารบัญ	()V	rt_user_clear
 kernel	ใช้งาน_ผู้ใช้_แอป	(II)I	rt_enter_user
-kernel	밀리초	()I	rt_millis
+kernel	มิลลิวินาที	()I	rt_millis
 kernel	사용자남은밀리초	()I	rt_user_remaining
 kernel	แฟ้มปฏิบัติการ_รวม	()I	rt_app_blob
 kernel	แฟ้มปฏิบัติการ_รวม_ขนาด	()I	rt_app_blob_size

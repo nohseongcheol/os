@@ -10,8 +10,8 @@ radnja_koren = Path(__file__).resolve().parents[1]
 class niska_VALUE(C_izvor.Structure): _fields_ = [('podaci',C_izvor.c_void_p),('emisija_VALUE',C_izvor.c_uint)]
 class kursor_VALUE(C_izvor.Structure): _fields_ = [('종류',C_izvor.c_uint),('보조',C_izvor.c_int),('podaci',C_izvor.c_void_p*3)]
 class pozicija(C_izvor.Structure): _fields_ = [('podaci',C_izvor.c_void_p*2),('Pomak_VALUE',C_izvor.c_uint)]
-def FUNCTION_VALUE(ime, vratiti_KR, *인수):
-    stavka_VALUE = getattr(구현, ime); stavka_VALUE.restype = vratiti_KR; stavka_VALUE.argtypes = list(인수); return stavka_VALUE
+def FUNCTION_VALUE(ime, vratiti_KR, *Argumenti):
+    stavka_VALUE = getattr(구현, ime); stavka_VALUE.restype = vratiti_KR; stavka_VALUE.argtypes = list(Argumenti); return stavka_VALUE
 preuzeti_SMS = FUNCTION_VALUE('clang_getCString',C_izvor.c_char_p,niska_VALUE)
 izdanje_SMS = FUNCTION_VALUE('clang_disposeString',None,niska_VALUE)
 def SMS(VALUE):
@@ -54,19 +54,19 @@ def Izvrši_komanda():
           '-I'+str(radnja_koren/'vendor/lwip/src/include'),'-I'+str(radnja_koren/'Mreža_stek'),
           '-I'+str(radnja_koren/'udaljen_VALUE'),'-I'+str(radnja_koren/'C_kompajler')]
     for putanja in sorted(Path(ime) for ime in 소유파일 if ime.endswith(('.c','.cpp'))):
-        인수 = 공통 + ['-std=c++11' if putanja.suffix=='.cpp' else '-std=c11']
-        if 'Mreža_stek' in putanja.parts: 인수 += ['-I'+str(radnja_koren/'Mreža_stek'),'-I'+str(radnja_koren/'vendor/lwip/src/include')]
+        Argumenti = 공통 + ['-std=c++11' if putanja.suffix=='.cpp' else '-std=c11']
+        if 'Mreža_stek' in putanja.parts: Argumenti += ['-I'+str(radnja_koren/'Mreža_stek'),'-I'+str(radnja_koren/'vendor/lwip/src/include')]
         if 'C_kompajler' in putanja.parts:
-            인수 += ['-I'+str(radnja_koren/'C_kompajler'),'-I'+str(radnja_koren/'vendor/tinycc'),'-I'+str(radnja_koren/'build/ccompiler'),
+            Argumenti += ['-I'+str(radnja_koren/'C_kompajler'),'-I'+str(radnja_koren/'vendor/tinycc'),'-I'+str(radnja_koren/'build/ccompiler'),
                     '-isystem',str(radnja_koren.parent/'rpi4/build/rootfs/usr/include')]
         if 'PYTHON_most' in putanja.parts:
-            인수 += ['-I'+str(radnja_koren/'PYTHON_most'),'-I'+str(radnja_koren/'build/micropython-1.24.1'),'-I'+str(radnja_koren/'build/python'),'-isystem','/usr/include/newlib']
+            Argumenti += ['-I'+str(radnja_koren/'PYTHON_most'),'-I'+str(radnja_koren/'build/micropython-1.24.1'),'-I'+str(radnja_koren/'build/python'),'-isystem','/usr/include/newlib']
         if 'udaljen_VALUE' in putanja.parts:
-            인수 += ['-isystem', '/usr/include/newlib']
-        if '배포' in putanja.parts: 인수 += ['-D__JKOROS__=1']
-        if putanja.name=='komplet.c': 인수 += ['-I'+str(radnja_koren/'vendor/uzlib'),'-DUZLIB_CONF_PARANOID_CHECKS=1']
-        Grupa_VALUE = (C_izvor.c_char_p*len(인수))(*[stavka_VALUE.encode() for stavka_VALUE in 인수])
-        Prevođenje_lekcija = Analiza_VALUE(LOOKUP_INDEX,str(putanja).encode(),Grupa_VALUE,len(인수),None,0,1)
+            Argumenti += ['-isystem', '/usr/include/newlib']
+        if '배포' in putanja.parts: Argumenti += ['-D__JKOROS__=1']
+        if putanja.name=='komplet.c': Argumenti += ['-I'+str(radnja_koren/'vendor/uzlib'),'-DUZLIB_CONF_PARANOID_CHECKS=1']
+        Grupa_VALUE = (C_izvor.c_char_p*len(Argumenti))(*[stavka_VALUE.encode() for stavka_VALUE in Argumenti])
+        Prevođenje_lekcija = Analiza_VALUE(LOOKUP_INDEX,str(putanja).encode(),Grupa_VALUE,len(Argumenti),None,0,1)
         for INDEX in range(진단수(Prevođenje_lekcija)):
             진단 = 진단얻기(Prevođenje_lekcija,INDEX)
             if ozbiljnost_VALUE(진단)>=3: 오류들.append((str(putanja.relative_to(radnja_koren)),SMS(진단문(진단))))

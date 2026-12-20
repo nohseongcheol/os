@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (መሐበሪ==10) return "ኣጥፍእ";
         return "ሓገዝ";
     }
-    static String 설명(int መሐበሪ) {
+    static String መግለጺ(int መሐበሪ) {
         if (መሐበሪ==0) return "IPv4 settings: address, netmask, gateway";
         if (መሐበሪ==1) return "IPv4 interface and route tools";
         if (መሐበሪ==2) return "ICMP echo and round-trip time";

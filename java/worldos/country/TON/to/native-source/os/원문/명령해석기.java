@@ -6,18 +6,18 @@ public final class 명령해석기 {
     static boolean 앞줄복귀 = false;
     static boolean 줄넘침 = false;
 
-    static boolean 명령(String 이름) {
-        if (길이 < 이름.length()) return false;
-        for (int 번호 = 0; 번호 < 이름.length(); 번호++)
-            if (입력[번호] != 이름.charAt(번호)) return false;
-        return 길이 == 이름.length() || 입력[이름.length()] == ' ';
+    static boolean 명령(String hingoa) {
+        if (길이 < hingoa.length()) return false;
+        for (int 번호 = 0; 번호 < hingoa.length(); 번호++)
+            if (입력[번호] != hingoa.charAt(번호)) return false;
+        return 길이 == hingoa.length() || 입력[hingoa.length()] == ' ';
     }
 
     static void 도움말() {
         문자단말.쓰기("help | info | mem | alloc | free N | echo TEXT | clear | test | halt\n");
         문자단말.쓰기("apps | run NAME [ARGS] | net\n");
         문자단말.쓰기("ls | cat FILE | edit FILE | rm FILE | javac FILE.java | java CLASS [ARGS]\n");
-        문자단말.쓰기("sync (연결된 JKSTORE1 저장 장치에 파일 보존)\n");
+        문자단말.쓰기("sync (연결된 JKSTORE1 저장 장치에 Faitā 보존)\n");
     }
 
     static void 처리() {
@@ -92,7 +92,7 @@ public final class 명령해석기 {
         문자단말.쓰기("READY\njkoros> ");
         while (true) {
             int 값 = 문자단말.직렬읽기();
-            if (값 < 0) 값 = 글쇠판.읽기();
+            if (값 < 0) 값 = ngaahi_foʻi_kī.읽기();
             if (값 >= 0) 받아쓰기(값);
             else { 통신망.확인(); 장치.잠시양보(); }
         }

@@ -21,11 +21,11 @@ int main(int 인수개수, char **Tegtal_lim) {
     luñutu(BIND_dëkkuwaay(종단점, (struct sockaddr *)&dënnd_nameef, sizeof dënnd_nameef) == 0);
     luñutu(통신주소읽기(종단점, (struct sockaddr *)&dënnd_nameef, &diir_xëyma) == 0 && ntohs(dënnd_nameef.sin_port) >= 49152);
     luñutu(BIND_dëkkuwaay(종단점, (struct sockaddr *)&dënnd_nameef, sizeof dënnd_nameef) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    luñutu(bind(둘째, (struct sockaddr *)&dënnd_nameef, sizeof dënnd_nameef) == -1 && errno == EADDRINUSE);
-    luñutu(close(둘째) == 0);
-    둘째 = dup(종단점);
-    luñutu(close(종단점) == 0); 종단점 = 둘째;
+    int ňaareel = socket(AF_INET, SOCK_DGRAM, 0);
+    luñutu(bind(ňaareel, (struct sockaddr *)&dënnd_nameef, sizeof dënnd_nameef) == -1 && errno == EADDRINUSE);
+    luñutu(close(ňaareel) == 0);
+    ňaareel = dup(종단점);
+    luñutu(close(종단점) == 0); 종단점 = ňaareel;
     Nàttangoo_xëyma.sin_family = AF_INET; Nàttangoo_xëyma.sin_port = 망차례짧은수(접속번호);
     luñutu(Segg_mbaal_dëkkuwaay(AF_INET, "10.0.2.2", &Nàttangoo_xëyma.sin_addr) == 1);
     struct timeval 대기 = {0, 200000};

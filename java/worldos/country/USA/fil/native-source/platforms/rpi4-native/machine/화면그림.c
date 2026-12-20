@@ -28,3 +28,7 @@ void board_Tapos_Na_iginuhit(void){자바그림마침();}
 uintptr_t board_pel(uintptr_t 가로,uintptr_t archive_posisyon,uintptr_t 색){return (unsigned)자바그림화소((int)가로,(int)archive_posisyon,(int)색);}
 void 보드사각그림(int 가로,int archive_posisyon,int 폭,int haba_VALUE,uint32_t 색){자바사각그림(가로,archive_posisyon,폭,haba_VALUE,(int)색);}
 void board_pointer(int 가로,int archive_posisyon,unsigned hugis_VALUE){자바포인터(가로,archive_posisyon,(int)hugis_VALUE);}
+
+extern __typeof__(board_pel) board_pixel __attribute__((alias("board_pel")));
+extern __typeof__(보드표시화소쓰기) board_framebuffer_write __attribute__((alias("보드표시화소쓰기")));
+extern __typeof__(보드표시화소읽기) board_framebuffer_read __attribute__((alias("보드표시화소읽기")));

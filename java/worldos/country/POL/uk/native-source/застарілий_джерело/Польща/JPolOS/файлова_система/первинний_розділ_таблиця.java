@@ -8,17 +8,17 @@ import java.util.List;
 /** DOS MBR의 네 стандартне_значення 분할 영역을 읽는다. */
 public final class первинний_розділ_таблиця {
     public static final class розділ_значення {
-        private final int 종류;
+        private final int тип;
         private final long ПУСК_розділ;
         private final long 구역수;
 
-        розділ_значення(int 종류, long ПУСК_розділ, long 구역수) {
-            this.종류 = 종류;
+        розділ_значення(int тип, long ПУСК_розділ, long 구역수) {
+            this.тип = тип;
             this.ПУСК_розділ = ПУСК_розділ;
             this.구역수 = 구역수;
         }
 
-        public int 종류() { return 종류; }
+        public int тип() { return тип; }
         public long ПУСК_розділ() { return ПУСК_розділ; }
         public long 구역수() { return 구역수; }
     }
@@ -31,11 +31,11 @@ public final class первинний_розділ_таблиця {
         List<розділ_значення> результат = new ArrayList<розділ_значення>();
         for (int індекс = 0; індекс < 4; індекс++) {
             int позиція = 446 + індекс * 16;
-            int 종류 = 첫구역[позиція + 4] & 0xff;
+            int тип = 첫구역[позиція + 4] & 0xff;
             long запустити = з_прямим_порядком_байтів_ціле_число(첫구역, позиція + 8);
             long Розмір = з_прямим_порядком_байтів_ціле_число(첫구역, позиція + 12);
-            if (종류 != 0 && Розмір != 0) {
-                результат.add(new розділ_значення(종류, запустити, Розмір));
+            if (тип != 0 && Розмір != 0) {
+                результат.add(new розділ_значення(тип, запустити, Розмір));
             }
         }
         return Collections.unmodifiableList(результат);

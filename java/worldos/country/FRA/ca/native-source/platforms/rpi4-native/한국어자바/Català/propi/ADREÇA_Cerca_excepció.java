@@ -4,6 +4,6 @@ package Català.propi;
 /** 한국어로 declaració·던지기·잡기를 할 수 있는 ADREÇA_Cerca_excepció. */
 public class ADREÇA_Cerca_excepció extends E_S_excepció {
     public ADREÇA_Cerca_excepció() { super(); }
-    public ADREÇA_Cerca_excepció(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public ADREÇA_Cerca_excepció(String Descripció) { super(Descripció); }
+    public String Descripció() { return getMessage(); }
 }

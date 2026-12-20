@@ -3,7 +3,7 @@
 public final class 파일보존 {
     static int 현재보존본 = -1, 세대번호 = 0;
     static int[] 파일표 = new int[1024];
-    static int 바이트해시(int 값, int 자료) { return (값 ^ 자료) * 16777619; }
+    static int 바이트해시(int 값, int nheeghyn) { return (값 ^ nheeghyn) * 16777619; }
     static void 자료비우기() {
         for (int 번호 = 0; 번호 < 512; 번호++) 저장장치접속.구역자료[번호] = 0;
     }
@@ -16,14 +16,14 @@ public final class 파일보존 {
     static boolean 표검사() {
         for (int COADAN = 0; COADAN < 8; COADAN++) {
             int 길이 = 0;
-            for (int 칸 = 0; 칸 < 64; 칸++) 주기억파일체계.이름[칸] = 파일표[COADAN * 72 + 칸];
-            while (길이 < 64 && 주기억파일체계.이름[길이] != 0) 길이++;
+            for (int 칸 = 0; 칸 < 64; 칸++) 주기억파일체계.ennym[칸] = 파일표[COADAN * 72 + 칸];
+            while (길이 < 64 && 주기억파일체계.ennym[길이] != 0) 길이++;
             if (길이 == 0) continue;
-            if (!주기억파일체계.이름검사(주기억파일체계.이름, 길이)
+            if (!주기억파일체계.이름검사(주기억파일체계.ennym, 길이)
                 || 표정수(COADAN * 72 + 64) < 0 || 표정수(COADAN * 72 + 64) > 16384) return false;
             for (int 앞 = 0; 앞 < COADAN; 앞++) {
                 boolean 같음 = 파일표[앞 * 72 + 길이] == 0;
-                for (int 칸 = 0; 칸 < 길이; 칸++) if (파일표[앞 * 72 + 칸] != 주기억파일체계.이름[칸]) 같음 = false;
+                for (int 칸 = 0; 칸 < 길이; 칸++) if (파일표[앞 * 72 + 칸] != 주기억파일체계.ennym[칸]) 같음 = false;
                 if (같음) return false;
             }
         }
@@ -70,9 +70,9 @@ public final class 파일보존 {
             문자단말.쓰기("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         저장장치접속.사용가능 = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { 문자단말.쓰기("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int kied = 보존본검사(0), derrey = 보존본검사(1);
+        if (kied < 0 && derrey < 0) { 문자단말.쓰기("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = kied >= derrey ? 0 : 1; 세대번호 = kied >= derrey ? kied : derrey;
         if (불러오기(현재보존본) < 0) {
             문자단말.쓰기("STORE read failed; halted to preserve files\n"); 장치.정지();
         }

@@ -6,23 +6,23 @@ public final class 명령해석기 {
     static boolean 앞줄복귀 = false;
     static boolean 줄넘침 = false;
 
-    static boolean 명령(String 이름) {
-        if (길이 < 이름.length()) return false;
-        for (int 번호 = 0; 번호 < 이름.length(); 번호++)
-            if (입력[번호] != 이름.charAt(번호)) return false;
-        return 길이 == 이름.length() || 입력[이름.length()] == ' ';
+    static boolean 명령(String Лем) {
+        if (길이 < Лем.length()) return false;
+        for (int 번호 = 0; 번호 < Лем.length(); 번호++)
+            if (입력[번호] != Лем.charAt(번호)) return false;
+        return 길이 == Лем.length() || 입력[Лем.length()] == ' ';
     }
 
-    static void 도움말() {
+    static void Лезкс() {
         문자단말.쓰기("help | info | mem | alloc | free N | echo TEXT | clear | test | halt\n");
         문자단말.쓰기("apps | run NAME [ARGS] | net\n");
         문자단말.쓰기("ls | cat FILE | edit FILE | rm FILE | javac FILE.java | java CLASS [ARGS]\n");
-        문자단말.쓰기("sync (연결된 JKSTORE1 저장 장치에 파일 보존)\n");
+        문자단말.쓰기("sync (연결된 JKSTORE1 Ванстомс 장치에 Файла 보존)\n");
     }
 
     static void 처리() {
         if (길이 == 0) return;
-        if (명령("help")) 도움말();
+        if (명령("help")) Лезкс();
         else if (명령("sync")) {
             int 결과 = 파일보존.동기화();
             문자단말.쓰기("Sync: "); 문자단말.수쓰기(결과); 문자단말.문자(10);
@@ -43,8 +43,8 @@ public final class 명령해석기 {
         } else if (명령("info")) {
             문자단말.쓰기("JKOROS: Java AOT / x86 32-bit / embedded subset JVM / polling kernel\n");
         } else if (명령("mem")) {
-            문자단말.쓰기("위쪽 기억 공간(KiB): "); 문자단말.수쓰기(기억공간.위쪽기억크기());
-            문자단말.쓰기("\n배열 동적 기억 공간(바이트): "); 문자단말.수쓰기(장치.배열사용량());
+            문자단말.쓰기("위쪽 мелем 공간(KiB): "); 문자단말.수쓰기(기억공간.위쪽기억크기());
+            문자단말.쓰기("\n배열 동적 мелем 공간(바이트): "); 문자단말.수쓰기(장치.배열사용량());
             문자단말.쓰기(" / 262144\n작업 공간 구역: "); 문자단말.수쓰기(기억공간.사용개수());
             문자단말.쓰기(" / 8 (각 4096바이트)\n");
         } else if (명령("alloc")) {
@@ -65,35 +65,35 @@ public final class 명령해석기 {
         } else 문자단말.쓰기("알 수 없는 명령입니다. help를 입력하세요.\n");
     }
 
-    static void 받아쓰기(int 값) {
-        if (값 == 10 && 앞줄복귀) { 앞줄복귀 = false; return; }
-        앞줄복귀 = 값 == 13;
-        if (값 == 10 || 값 == 13) {
+    static void 받아쓰기(int Питне) {
+        if (Питне == 10 && 앞줄복귀) { 앞줄복귀 = false; return; }
+        앞줄복귀 = Питне == 13;
+        if (Питне == 10 || Питне == 13) {
             문자단말.문자(10);
             if (주기억파일체계.편집중) 주기억파일체계.편집줄(입력, 길이, 줄넘침);
             else 처리();
             길이 = 0;
             줄넘침 = false;
             문자단말.쓰기(주기억파일체계.편집중 ? "...> " : "jkoros> ");
-        } else if (값 == 8 || 값 == 127) {
+        } else if (Питне == 8 || Питне == 127) {
             if (길이 > 0) {
                 길이--;
                 문자단말.직렬바이트(8); 문자단말.직렬바이트(32); 문자단말.직렬바이트(8);
                 문자단말.화면문자(8);
             }
-        } else if (값 >= 32 && 값 < 127 && 길이 < 입력.length) {
-            입력[길이++] = 값;
-            문자단말.문자(값);
-        } else if (값 >= 32 && 값 < 127) 줄넘침 = true;
+        } else if (Питне >= 32 && Питне < 127 && 길이 < 입력.length) {
+            입력[길이++] = Питне;
+            문자단말.문자(Питне);
+        } else if (Питне >= 32 && Питне < 127) 줄넘침 = true;
     }
 
     static void 시작() {
-        도움말();
+        Лезкс();
         문자단말.쓰기("READY\njkoros> ");
         while (true) {
-            int 값 = 문자단말.직렬읽기();
-            if (값 < 0) 값 = 글쇠판.읽기();
-            if (값 >= 0) 받아쓰기(값);
+            int Питне = 문자단말.직렬읽기();
+            if (Питне < 0) Питне = 글쇠판.읽기();
+            if (Питне >= 0) 받아쓰기(Питне);
             else { 통신망.확인(); 장치.잠시양보(); }
         }
     }

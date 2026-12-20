@@ -15,19 +15,19 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 | **`openjdk-build`** | OpenJDK 전체 font_arbre → 공식 configure/make → JDK generar_IMATGE | **generar_sistema objectiu OS/CPU의 Executa_ordre cas_VALOR** |
 
 OpenJDK는 Java Fitxer 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI Connecta,
-Classe_VALOR 라이브러리의 C/C++ 구현, programa_iniciador, mòdul_VALOR generar_IMATGE 및 generar 도구를 함께 빌드한다.
+Classe_VALOR 라이브러리의 C/C++ implementació, programa_iniciador, mòdul_VALOR generar_IMATGE 및 generar 도구를 함께 빌드한다.
 따라서 propi AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
-공식 절차는 [OpenJDK generar_sistema 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
+공식 절차는 [OpenJDK generar_sistema documentació](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
 
 ## font_arbre generar_sistema Ordre
 
-호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ 컴파일러·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux biblioteca 빌드에는 X11·tipus_de_lletra_VALOR 등의
-개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
+호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ compilador·Autoconf·Make와
+desenvolupament 헤더를 준비한다. Swing/AWT의 Linux biblioteca 빌드에는 X11·tipus_de_lletra_VALOR 등의
+desenvolupament 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
 cd /home/user/jkoros
-python3 compiler/컴파일러.py --target openjdk-build \
+python3 compiler/compilador.py --target openjdk-build \
   --java-home /Camí/부트JDK --jobs 2 \
   -o compiler/build/openjdk-linux /Camí/OpenJDK소스
 ```
@@ -40,7 +40,7 @@ font_arbre·generar_sistema·부트 JDK 경로에 공백을 허용하지 않는�
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI biblioteca
-- `jkoros-openjdk-build.json`: fase_VALOR·Ordre·font_arbre 식별 hash_arxiu·성공/error_VALOR·ABI 검사
+- `jkoros-openjdk-build.json`: fase_VALOR·Ordre·font_arbre 식별 hash_arxiu·succés/error_VALOR·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 LOG_VALOR
 
 실패하면 Surt_programa 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -51,7 +51,7 @@ font_arbre 빌드만으로 propi nucli_VALOR Executa_ordre 시험을 통과한 �
 다음은 그러한 도구를 준비한 환경에서 사용하는 형식이다.
 
 ```sh
-python3 compiler/컴파일러.py --target openjdk-build \
+python3 compiler/compilador.py --target openjdk-build \
   --java-home /Camí/호스트용부트JDK \
   --openjdk-target aarch64-linux-gnu \
   --cc /교차도구/bin/aarch64-linux-gnu-gcc \
@@ -73,8 +73,8 @@ generar_sistema 도구는 `build/openjdk-port/host`의 별도 Alpine x86_64 환�
 이 환경은 generar_sistema 호스트용이며 propi nucli_VALOR 이미지에 들어가지 않는다.
 
 이 소스로 `make images`를 완료하고, 생성한 **OpenJDK 25.0.4-internal / Linux x86_64 musl**의
-java·javac Executa_ordre 시험을 통과했다. 기존 컴파일러 회귀 시험과 새 generar_sistema Camí 시험도
-총 **25개 transmetre_VALOR**했다. 공식 배포 바이너리나 Java SE 호환 인증을 받은 배포판은 아니다.
+java·javac Executa_ordre 시험을 통과했다. 기존 compilador 회귀 시험과 새 generar_sistema Camí 시험도
+총 **25개 transmetre_VALOR**했다. 공식 Distribució 바이너리나 Java SE 호환 인증을 받은 배포판은 아니다.
 [통합 validar LOG_fila](build/openjdk-port/verification.json)은 generar_sistema 산출물과 Executa_ordre 시험의
 java·libjvm 해시가 일치하는지도 확인한 결과다.
 
@@ -143,7 +143,7 @@ real_dades ARM64 이미지의 `libjvm.so`는 19,708,720바이트, `lib/modules`�
 146,199,951바이트다. 커널의 현재 제한은
 [ELF 로더](../platforms/rpi4-native/màquina/usuari.c),
 [Adreça 공간 Definició_VALOR](../platforms/rpi4-native/màquina/usuari.h),
-[RAM Fitxer 구현](../platforms/rpi4-native/FONT/Memòria_Fitxers.java),
+[RAM Fitxer implementació](../platforms/rpi4-native/FONT/Memòria_Fitxers.java),
 [usuari ABI](../platforms/rpi4-native/USER-ABI.md)에서 확인할 수 있다.
 큰 내장 프로그램을 커널에 묶는 기존 경로는 RAM Fitxer 업로드 제한을 피하지만,
 OpenJDK에 필요한 Adreça 공간·스레드·동적 Connecta 기능까지 제공하지는 않는다.
@@ -162,24 +162,24 @@ OpenJDK의 네이티브 VM도 sistema_operatiu ABI를 갖춘 usuari 프로그램
 
 1. **sistema_operatiu ABI와 libc 기반**: 큰 Fitxer·Adreça 공간, 페이지 예약/확정/해제와 protegir_VALOR canviar_VALOR,
    표준 Fitxer/Rellotge 인터페이스, s_ha_produït_un_error INDEX·C 런타임·objectiu sysroot를 구현한다.
-2. **real_dades 네이티브 스레드와 sincronitzar**: pthread에 대응하는 스케줄링·TLS·뮤텍스·condició 변수,
+2. **real_dades 네이티브 스레드와 sincronitzar**: pthread에 대응하는 스케줄링·TLS·뮤텍스·condició Variable,
    원자 cirurgia_VALOR·Memòria_dades comanda_VALOR·중단/깨우기, 신호/excepció 문맥과 가드 페이지를 제공한다.
-   현재 vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
+   현재 vi/Swing의 Entrada 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 biblioteca·TLS 또는 이식에 맞는 estàtic_VALOR Connecta,
-   JVM 네이티브 símbol 해결, 영속 Fitxer 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
+   JVM 네이티브 símbol 해결, 영속 Fitxer 시스템, 일반 프로그램의 2초 Límit 재설계를 수행한다.
 4. **HotSpot OS 포트**: generar_sistema 시스템과 `src/hotspot/os`, `os_cpu`에 propi OS/AArch64 경계를
    구현한다. 기존 AArch64 Ordre 생성기는 재사용할 수 있지만 OS 종속부를 구현해야 한다.
    첫 Executa_ordre 목표는 `java -Xint -version`과 작은 HelloWorld다.
 5. **Classe_VALOR biblioteca·javac**: java.base의 JNI/Fitxer/네트워크/프로세스 연결과 mòdul_VALOR 적재를
    구현한 ENRERE_VALOR propi nucli_VALOR 안에서 `javac Hello.java`, `java Hello`를 확인한다.
-6. **GUI와 extern_VALOR 네트워크**: AWT/Java2D의 Finestra·입력·tipus_de_lletra_VALOR 백엔드와 real_dades NIC/TCP/IP를
+6. **GUI와 extern_VALOR 네트워크**: AWT/Java2D의 Finestra·Entrada·tipus_de_lletra_VALOR 백엔드와 real_dades NIC/TCP/IP를
    이식한다. 현재 propi Swing 부분집합이나 루프백 API가 OpenJDK의 구현을 대신하지 않는다.
 7. **validar**: 단계별 OS ABI 시험, OpenJDK jtreg 시험, GUI/한글/네트워크 부하 시험,
    real_dades Pi4 검증을 수행한다. 일부 시험 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.
 
 근거가 되는 OpenJDK CODI_VALOR:
-[POSIX Memòria_dades·OS 구현](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/posix/os_posix.cpp),
-[Linux AArch64 OS 경계](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
+[POSIX Memòria_dades·OS implementació](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/posix/os_posix.cpp),
+[Linux AArch64 OS frontera](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
 [Linux 스레드·신호·Memòria_dades Procés_VALOR_introducció](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/linux/os_linux.cpp).
 
 propi Java AOT 자체를 OpenJDK의 Java CODI_VALOR 전체를 처리하도록 확장하는 경로도 별도 개발이다.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배포 묶음에서 libassh/TinyCC를 교체하고 lastno 커널을 znova_poskusiti_VALUE 연결한다."""
+"""Porazdelitev 묶음에서 libassh/TinyCC를 교체하고 lastno 커널을 znova_poskusiti_VALUE 연결한다."""
 import argparse
 import hashlib
 import json
@@ -19,7 +19,7 @@ def Izvedi_ukaz(Word_SMS):
 def Zaženi():
     razčlenjevalnik_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     razčlenjevalnik_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 확인')
-    razčlenjevalnik_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a uporaba_VALUE')
+    razčlenjevalnik_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 Spremeni·컴파일한 libassh.a uporaba_VALUE')
     razčlenjevalnik_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 znova_poskusiti_VALUE 컴파일하고 커널에 탑재')
     razčlenjevalnik_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     Argumenti = razčlenjevalnik_48ee4b1b.parse_args()
@@ -50,15 +50,15 @@ def Zaženi():
     if Argumenti.tinycc:
         if not Argumenti.sdk:
             razčlenjevalnik_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = Argumenti.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        razvoj = Argumenti.sdk.resolve()
+        산술 = sorted((razvoj / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (razvoj / 'usr/include/stdio.h').is_file():
             razčlenjevalnik_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [izbor_VALUE for izbor_VALUE in Nastavitve if izbor_VALUE != '-mgeneral-regs-only']
         cilj_VALUE = 새묶음 / 'prevajalnik_orodje.o'
         Izvedi_ukaz([prevajalnik_orodje] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', pobuda_koren / 'C_prevajalnik', '-I', pobuda_koren / 'vendor/tinycc', '-I', pobuda_koren / 'uporabnik',
-             '-I', graditev_sistem / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', pobuda_koren / 'C_prevajalnik/prevajalnik_orodje.c', '-o', cilj_VALUE])
+             '-I', graditev_sistem / 'ccompiler', '-isystem', razvoj / 'usr/include', '-c', pobuda_koren / 'C_prevajalnik/prevajalnik_orodje.c', '-o', cilj_VALUE])
         Izvedi_ukaz([priključek, '--gc-sections', '-T', pobuda_koren / 'uporabnik/Povezava_Krmarjenje.ld', '-z', 'max-page-size=4096',
              '-o', graditev_sistem / 'user/cc.elf', graditev_sistem / 'user/start.o', graditev_sistem / 'user/runtime.o', cilj_VALUE] +
              [graditev_sistem / 'ccompiler' / (Ime + '.o') for Ime in ('skupni_jezikovni_izvajalnik_Podpora', 'Zaženi', '미리번역', 'vrni_most')] +

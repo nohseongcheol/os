@@ -5,9 +5,9 @@ import java.util.Arrays;
 
 /** VGA 문자 방식과 같은 80x25 문자 skjermbilde 모형이다. */
 public final class tegn_vise {
-    public static final int 너비 = 80;
-    public static final int 높이 = 25;
-    private final char[] 문자들 = new char[너비 * 높이];
+    public static final int bredde = 80;
+    public static final int høyde = 25;
+    private final char[] 문자들 = new char[bredde * høyde];
     private int 가로;
     private int vertikal_plassere;
 
@@ -24,11 +24,11 @@ public final class tegn_vise {
             } else {
                 문자출력(가로++, vertikal_plassere, 문자);
             }
-            if (가로 >= 너비) {
+            if (가로 >= bredde) {
                 가로 = 0;
                 vertikal_plassere++;
             }
-            if (vertikal_plassere >= 높이) {
+            if (vertikal_plassere >= høyde) {
                 위로밀기();
             }
         }
@@ -36,7 +36,7 @@ public final class tegn_vise {
 
     public char 문자(int 가로, int vertikal_plassere) {
         bekrefte_plassere(가로, vertikal_plassere);
-        return 문자들[vertikal_plassere * 너비 + 가로];
+        return 문자들[vertikal_plassere * bredde + 가로];
     }
 
     public void slette_oppføring() {
@@ -47,17 +47,17 @@ public final class tegn_vise {
 
     private void 문자출력(int 가로, int vertikal_plassere, char 문자) {
         bekrefte_plassere(가로, vertikal_plassere);
-        문자들[vertikal_plassere * 너비 + 가로] = 문자;
+        문자들[vertikal_plassere * bredde + 가로] = 문자;
     }
 
     private void 위로밀기() {
-        System.arraycopy(문자들, 너비, 문자들, 0, 너비 * (높이 - 1));
-        Arrays.fill(문자들, 너비 * (높이 - 1), 문자들.length, ' ');
-        vertikal_plassere = 높이 - 1;
+        System.arraycopy(문자들, bredde, 문자들, 0, bredde * (høyde - 1));
+        Arrays.fill(문자들, bredde * (høyde - 1), 문자들.length, ' ');
+        vertikal_plassere = høyde - 1;
     }
 
     private void bekrefte_plassere(int 가로, int vertikal_plassere) {
-        if (가로 < 0 || 가로 >= 너비 || vertikal_plassere < 0 || vertikal_plassere >= 높이) {
+        if (가로 < 0 || 가로 >= bredde || vertikal_plassere < 0 || vertikal_plassere >= høyde) {
             throw new IllegalArgumentException("skjermbilde 위치가 올바르지 않습니다.");
         }
     }

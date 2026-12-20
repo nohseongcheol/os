@@ -2,7 +2,7 @@
 package ישראל.JIsrOS.קלט_ערך;
 
 public final class קלט_אירוע {
-    public enum 종류 {
+    public enum מין {
         키누름,
         키놓음,
         쥐이동,
@@ -10,17 +10,17 @@ public final class קלט_אירוע {
         쥐단추놓음
     }
 
-    private final 종류 사건종류;
+    private final מין 사건종류;
     private final int 첫째값;
     private final int 둘째값;
 
-    public קלט_אירוע(종류 사건종류, int 첫째값, int 둘째값) {
+    public קלט_אירוע(מין 사건종류, int 첫째값, int 둘째값) {
         this.사건종류 = 사건종류;
         this.첫째값 = 첫째값;
         this.둘째값 = 둘째값;
     }
 
-    public 종류 사건종류() {
+    public מין 사건종류() {
         return 사건종류;
     }
 

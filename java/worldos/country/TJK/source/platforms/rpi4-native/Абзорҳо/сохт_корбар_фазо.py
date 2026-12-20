@@ -34,7 +34,7 @@ def эҷод_кардан_корбар_фазо(기준경로, 저장소경로, �
         синф_масир = Path(작업경로)
         иҷро_кардан_фармон(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', синф_масир, '-sourcepath', синф_масир, '-d', синф_масир] +
-            [자료위치 for 자료위치 in sorted((저장소경로 / 'os/корбар/자바').glob('*.java')) if 자료위치.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [자료위치 for 자료위치 in sorted((저장소경로 / 'os/корбар/Java').glob('*.java')) if 자료위치.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         иҷро_кардан_фармон(['sh', 저장소경로 / 'compiler/미리번역.sh', '--entry', 'абзор_ворида.порча',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(синф_масир.glob('*.class')))
     압축해제경로 = 기준경로 / 'vendor/uzlib'

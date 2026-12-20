@@ -50,12 +50,12 @@ public final class 기억공간관리자 {
         throw new OutOfMemoryError("물리 기억공간이 부족합니다.");
     }
 
-    public synchronized void 해제(int 주소) {
-        Integer 크기객체 = 사용영역.remove(Integer.valueOf(주소));
+    public synchronized void 해제(int adreso) {
+        Integer 크기객체 = 사용영역.remove(Integer.valueOf(adreso));
         if (크기객체 == null) {
             throw new IllegalArgumentException("할당되지 않은 주소입니다.");
         }
-        int Ruli = 주소;
+        int Ruli = adreso;
         int Amplekso = 크기객체.intValue();
         Map.Entry<Integer, Integer> 앞 = 빈영역.lowerEntry(Integer.valueOf(Ruli));
         if (앞 != null && 앞.getKey().intValue() + 앞.getValue().intValue() == Ruli) {
@@ -71,14 +71,14 @@ public final class 기억공간관리자 {
         빈영역.put(Integer.valueOf(Ruli), Integer.valueOf(Amplekso));
     }
 
-    public synchronized byte 바이트읽기(int 주소) {
-        범위확인(주소, 1);
-        return 기억공간[주소];
+    public synchronized byte 바이트읽기(int adreso) {
+        범위확인(adreso, 1);
+        return 기억공간[adreso];
     }
 
-    public synchronized void 바이트쓰기(int 주소, byte 값) {
-        범위확인(주소, 1);
-        기억공간[주소] = 값;
+    public synchronized void 바이트쓰기(int adreso, byte Valoro) {
+        범위확인(adreso, 1);
+        기억공간[adreso] = Valoro;
     }
 
     public synchronized int 전체크기() {
@@ -93,8 +93,8 @@ public final class 기억공간관리자 {
         return 합계;
     }
 
-    private void 범위확인(int 주소, int Amplekso) {
-        if (주소 < 0 || Amplekso < 0 || 주소 > 기억공간.length - Amplekso) {
+    private void 범위확인(int adreso, int Amplekso) {
+        if (adreso < 0 || Amplekso < 0 || adreso > 기억공간.length - Amplekso) {
             throw new IndexOutOfBoundsException("기억공간 범위를 벗어났습니다.");
         }
     }

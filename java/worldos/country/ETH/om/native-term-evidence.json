@@ -38,5 +38,1458 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "Dogoggora",
+      "파일": "Faayila",
+      "도구": "Meeshaalee",
+      "취소": "Dhiisi",
+      "값": "Duudhaa",
+      "경계": "daangaa",
+      "글쇠판": "Kiiboordii",
+      "길이": "dheerina",
+      "높이": "hojjaa",
+      "다섯째": "shanaad",
+      "둘": "lama",
+      "둘째": "lammaffaa",
+      "색": "halluu",
+      "암호": "Jecha_darbii",
+      "언어": "afaan",
+      "오른쪽": "mirga",
+      "이름": "maqaa",
+      "정수": "Lakkoofsa_Intiijarii",
+      "초": "sekondii",
+      "하나": "tokko",
+      "합": "ida_ama",
+      "기계": "maashinii",
+      "나누기": "hiruu",
+      "너비": "dalgeeta",
+      "넷째": "arfaffaa",
+      "단어": "jecha",
+      "더하기": "ida_uu",
+      "빼기": "hir_isuu",
+      "셋째": "sadaffaa",
+      "소유자": "abbaa",
+      "예제": "fakkeenya",
+      "첫째": "tokkoffaa",
+      "크기": "hammamaa",
+      "통신": "quunnamtii",
+      "폴더": "kuusaa_faayilaa",
+      "후보": "ruuga",
+      "test_낱말": "test_jecha",
+      "test_언어": "test_afaan",
+      "간격": "Addaan_fageenya",
+      "거짓": "Soba",
+      "결과": "Bu_aa",
+      "계속": "Itti_fufi",
+      "계승": "Faaktooriyaalii",
+      "그림": "Fakkasa",
+      "글꼴": "Bocquu",
+      "기본": "Durtii",
+      "깊이": "liixxaa",
+      "내려받기": "Buusi",
+      "내용": "Qabeentaa",
+      "다음": "Kan_itti_aanu",
+      "닫기": "Cufi",
+      "대상": "Galtee",
+      "도움말": "Gargaarsa",
+      "동기화": "Walsimsiisi",
+      "뒤로": "Deebi_i",
+      "라이브러리": "KuusaaSirbaa",
+      "마침": "Xumuri",
+      "매크로": "Maakroo",
+      "모듈": "Mojuulii",
+      "모드": "Haalata",
+      "목록": "Tarree",
+      "무시": "Tuffadhu",
+      "바꾸기": "Bakkabuusi",
+      "방향": "Qixa",
+      "배열": "Waraantoo",
+      "보기": "Mul_isi",
+      "보내기": "Ergi",
+      "복사": "Garagalchi",
+      "붙여넣기": "Maxxansi",
+      "사전": "Galmee_jechootaa",
+      "새라이브러리": "Manbarroo_Haaraa",
+      "새이름": "Maqaa_haaraa",
+      "서식": "Dhangi_i",
+      "선택": "Filannoo",
+      "선택사항": "Dirqalaalee",
+      "설명": "Ibsa",
+      "설정": "Qindaa_inoota",
+      "설치": "Ijaari",
+      "성공": "Milkaa_e",
+      "수정": "Haaromsi",
+      "시간": "Yeeroo",
+      "아래": "Jala",
+      "열": "Tarjaa",
+      "열기": "Bani",
+      "왼쪽": "Bitaa",
+      "요소": "Maalimaa",
+      "원문": "Lakkadda_maddaa",
+      "위": "Irra",
+      "위치": "Qubannoo",
+      "유니코드": "Yuniikoodii",
+      "이동": "Siiqsi",
+      "입력": "Naqa",
+      "입력줄": "Sarara_naqaa",
+      "자바": "Java",
+      "저장": "Olkaa_i",
+      "조건": "Haala",
+      "주소": "Teessoo",
+      "줄간격": "Iddina_sararaa",
+      "중지": "Dhaabi",
+      "지우기": "Balleessi",
+      "참": "Dhugaa",
+      "참조": "Wabii",
+      "찾기": "Barbaadi",
+      "최대": "Olaantoo",
+      "최소": "Gadaantoo",
+      "클래스경로": "Ramaddii_Daandii",
+      "특수": "Addayyaa",
+      "파이썬": "Python",
+      "파일명": "Maqaa_faayilii",
+      "판번호": "Fooyyee",
+      "패턴": "Sarxaa",
+      "편집": "Gulaali",
+      "표": "Gabatee",
+      "플래그": "Faajjiiwwan",
+      "필드이름": "Maqaa_dirree",
+      "함수": "Fankishinii",
+      "화상": "Suurxiqqoo",
+      "확장": "Dheertoo",
+      "활성화": "Dandeessisi"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "간격": [
+      "Addaan fageenya",
+      "ui/libreoffice/e94cca7ab8b39a8e"
+    ],
+    "값": [
+      "Duudhaa",
+      "mw/redirect-value"
+    ],
+    "거짓": [
+      "Soba",
+      "ui/libreoffice/6b1ce6e34b2305b9"
+    ],
+    "결과": [
+      "Bu'aa",
+      "ui/libreoffice/6323aada9addc500"
+    ],
+    "경계": [
+      "daangaa",
+      "wikt/boundary"
+    ],
+    "계속": [
+      "Itti fufi",
+      "commonvoice/om/pages/contribute/common.ftl#continue"
+    ],
+    "계승": [
+      "Faaktooriyaalii",
+      "ui/libreoffice/311a447e7f828ad1"
+    ],
+    "그림": [
+      "Fakkasa",
+      "ui/libreoffice/f842b752840728ae"
+    ],
+    "글꼴": [
+      "Bocquu",
+      "ui/libreoffice/ca6a426d56096c7a"
+    ],
+    "글쇠판": [
+      "Kiiboordii",
+      "cldr/keyboard"
+    ],
+    "기계": [
+      "maashinii",
+      "wikt-native/Oromo"
+    ],
+    "기본": [
+      "Durtii",
+      "ui/libreoffice/883bb580bca73f91"
+    ],
+    "길이": [
+      "dheerina",
+      "wikt/length"
+    ],
+    "깊이": [
+      "liixxaa",
+      "ui/libreoffice/81f12a100b2e348a"
+    ],
+    "나누기": [
+      "hiruu",
+      "cldr/annotation-➗"
+    ],
+    "내려받기": [
+      "Buusi",
+      "commonvoice/om/pages/datasets.ftl#download"
+    ],
+    "내용": [
+      "Qabeentaa",
+      "ui/libreoffice/3d4a13fea62a09d9"
+    ],
+    "너비": [
+      "dalgeeta",
+      "wikt-native/Oromo"
+    ],
+    "넷째": [
+      "arfaffaa",
+      "number-tables/oromo.htm"
+    ],
+    "높이": [
+      "hojjaa",
+      "wikt/height"
+    ],
+    "다섯째": [
+      "shanaad",
+      "wikt/fifth"
+    ],
+    "다음": [
+      "Kan itti aanu",
+      "commonvoice/om/pages/demo.ftl#card-button-next"
+    ],
+    "단어": [
+      "jecha",
+      "wikt-native/Oromo"
+    ],
+    "닫기": [
+      "Cufi",
+      "ui/libreoffice/52c63fc7d0d32e1a"
+    ],
+    "대상": [
+      "Galtee",
+      "ui/libreoffice/449782fd8055d2a5"
+    ],
+    "더하기": [
+      "ida’uu",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "Meeshaalee",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "Gargaarsa",
+      "commonvoice/om/pages/common.ftl#help"
+    ],
+    "동기화": [
+      "Walsimsiisi",
+      "ui/libreoffice/0765ddf50e17f654"
+    ],
+    "둘": [
+      "lama",
+      "wikt/two"
+    ],
+    "둘째": [
+      "lammaffaa",
+      "wikt/second"
+    ],
+    "뒤로": [
+      "Deebi’i",
+      "commonvoice/om/pages/demo.ftl#card-button-back"
+    ],
+    "라이브러리": [
+      "KuusaaSirbaa",
+      "ui/libreoffice/cb76cac3151e6a0b"
+    ],
+    "마침": [
+      "Xumuri",
+      "ui/libreoffice/7fd4c35f8df13346"
+    ],
+    "매크로": [
+      "Maakroo",
+      "ui/libreoffice/a823835237b3aa2f"
+    ],
+    "모듈": [
+      "Mojuulii",
+      "ui/libreoffice/b5a5584c934aaa8f"
+    ],
+    "모드": [
+      "Haalata",
+      "ui/libreoffice/03b4c481a1f60bf1"
+    ],
+    "목록": [
+      "Tarree",
+      "ui/libreoffice/26202130f57b1dd5"
+    ],
+    "무시": [
+      "Tuffadhu",
+      "ui/libreoffice/e61d92fa4781193b"
+    ],
+    "바꾸기": [
+      "Bakkabuusi",
+      "ui/libreoffice/e0ece8cfb85858ef"
+    ],
+    "방향": [
+      "Qixa",
+      "ui/libreoffice/10083f0d7768a0dd"
+    ],
+    "배열": [
+      "Waraantoo",
+      "ui/libreoffice/7fd34920e7f83e3b"
+    ],
+    "보기": [
+      "Mul'isi",
+      "ui/libreoffice/65cceef74cf3d153"
+    ],
+    "보내기": [
+      "Ergi",
+      "ui/libreoffice/1bac23feaf43a440"
+    ],
+    "복사": [
+      "Garagalchi",
+      "ui/libreoffice/f27024c5c3dca3ae"
+    ],
+    "붙여넣기": [
+      "Maxxansi",
+      "ui/libreoffice/112540ea1c60ac24"
+    ],
+    "빼기": [
+      "hir’isuu",
+      "cldr/annotation-➖"
+    ],
+    "사전": [
+      "Galmee jechootaa",
+      "ui/libreoffice/6115ee9293292e86"
+    ],
+    "새라이브러리": [
+      "Manbarroo Haaraa",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "Maqaa haaraa",
+      "ui/libreoffice/2fd63ad46ce3f4b2"
+    ],
+    "색": [
+      "halluu",
+      "wd/Q1075"
+    ],
+    "서식": [
+      "Dhangi'i",
+      "ui/libreoffice/74ec0397d624d287"
+    ],
+    "선택": [
+      "Filannoo",
+      "ui/libreoffice/592a4ffe69dc3513"
+    ],
+    "선택사항": [
+      "Dirqalaalee",
+      "ui/libreoffice/eb2e9028091a8052"
+    ],
+    "설명": [
+      "Ibsa",
+      "ui/libreoffice/f1a360969e9b732b"
+    ],
+    "설정": [
+      "Qindaa'inoota",
+      "ui/libreoffice/19af9411bbfe36a2"
+    ],
+    "설치": [
+      "Ijaari",
+      "ui/libreoffice/a7ca6ea83488dcbc"
+    ],
+    "성공": [
+      "Milkaa'e",
+      "commonvoice/om/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "sadaffaa",
+      "number-tables/oromo.htm"
+    ],
+    "소유자": [
+      "abbaa",
+      "wikt-native/Oromo",
+      {
+        "entry_language": "Oromo",
+        "form": "*ʔab-",
+        "language": "afa-pro",
+        "relation": "derived"
+      }
+    ],
+    "수정": [
+      "Haaromsi",
+      "ui/libreoffice/e7f16165711fa81c"
+    ],
+    "시간": [
+      "Yeeroo",
+      "ui/libreoffice/e57a31703aa1b1e8"
+    ],
+    "아래": [
+      "Jala",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "암호": [
+      "Jecha darbii",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "afaan",
+      "wikt/language",
+      {
+        "entry_language": "Oromo",
+        "form": "*ʔaf-",
+        "language": "cus-pro",
+        "relation": "derived"
+      }
+    ],
+    "열": [
+      "Tarjaa",
+      "ui/libreoffice/aa31e302f01fb7cd"
+    ],
+    "열기": [
+      "Bani",
+      "ui/libreoffice/9a1a02a3c88d7952"
+    ],
+    "예제": [
+      "fakkeenya",
+      "wikt-native/Oromo"
+    ],
+    "오류": [
+      "Dogoggora",
+      "ui/libreoffice/b50a6e41412bb184"
+    ],
+    "오른쪽": [
+      "mirga",
+      "wikt/right"
+    ],
+    "왼쪽": [
+      "Bitaa",
+      "ui/libreoffice/66987b005f92fa4e"
+    ],
+    "요소": [
+      "Maalimaa",
+      "ui/libreoffice/8e3ece23ad8ca0ac"
+    ],
+    "원문": [
+      "Lakkadda maddaa",
+      "ui/libreoffice/406d822ed797f31f"
+    ],
+    "위": [
+      "Irra",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "위치": [
+      "Qubannoo",
+      "ui/libreoffice/eeb059cb9a8c43fc"
+    ],
+    "유니코드": [
+      "Yuniikoodii",
+      "ui/libreoffice/680f90bb786e8f2c"
+    ],
+    "이동": [
+      "Siiqsi",
+      "ui/libreoffice/e8848168f6e0cb7d"
+    ],
+    "이름": [
+      "maqaa",
+      "wikt/name"
+    ],
+    "입력": [
+      "Naqa",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "입력줄": [
+      "Sarara naqaa",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Olkaa'i",
+      "commonvoice/om/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "정수": [
+      "Lakkoofsa Intiijarii",
+      "wd/Q12503"
+    ],
+    "조건": [
+      "Haala",
+      "ui/libreoffice/63e3e04968c904ad"
+    ],
+    "주소": [
+      "Teessoo",
+      "ui/libreoffice/8e7536b28d6052c3"
+    ],
+    "줄간격": [
+      "Iddina sararaa",
+      "ui/libreoffice/ad92a177b87bc511"
+    ],
+    "중지": [
+      "Dhaabi",
+      "ui/libreoffice/ce744045a2aecd35"
+    ],
+    "지우기": [
+      "Balleessi",
+      "commonvoice/om/pages/common.ftl#delete"
+    ],
+    "참": [
+      "Dhugaa",
+      "ui/libreoffice/9f9fa95c9ef33971"
+    ],
+    "참조": [
+      "Wabii",
+      "ui/libreoffice/f1ed8142e63429c0"
+    ],
+    "찾기": [
+      "Barbaadi",
+      "commonvoice/om/pages/common.ftl#searchbox-default-aria-label"
+    ],
+    "첫째": [
+      "tokkoffaa",
+      "number-tables/oromo.htm"
+    ],
+    "초": [
+      "sekondii",
+      "wd/Q11574"
+    ],
+    "최대": [
+      "Olaantoo",
+      "ui/libreoffice/d9b6bb85e0bebf57"
+    ],
+    "최소": [
+      "Gadaantoo",
+      "ui/libreoffice/5ff2eba703adde53"
+    ],
+    "크기": [
+      "hammamaa",
+      "wikt-native/Oromo"
+    ],
+    "클래스경로": [
+      "Ramaddii Daandii",
+      "ui/libreoffice/0fff8db88926b4da"
+    ],
+    "통신": [
+      "quunnamtii",
+      "wikt-native/Oromo"
+    ],
+    "특수": [
+      "Addayyaa",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Maqaa faayilii",
+      "ui/libreoffice/4ca1f69322937722"
+    ],
+    "판번호": [
+      "Fooyyee",
+      "commonvoice/om/pages/datasets.ftl#dataset-version"
+    ],
+    "패턴": [
+      "Sarxaa",
+      "ui/libreoffice/0003b802e13f5b90"
+    ],
+    "편집": [
+      "Gulaali",
+      "ui/libreoffice/5af193d074b8dfb4"
+    ],
+    "폴더": [
+      "kuusaa faayilaa",
+      "cldr/annotation-📁"
+    ],
+    "표": [
+      "Gabatee",
+      "ui/libreoffice/976fe587f6e22673"
+    ],
+    "플래그": [
+      "Faajjiiwwan",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "필드이름": [
+      "Maqaa dirree",
+      "ui/libreoffice/776ce4b391d532c3"
+    ],
+    "하나": [
+      "tokko",
+      "wikt/one"
+    ],
+    "함수": [
+      "Fankishinii",
+      "ui/libreoffice/083119b3cf3092d6"
+    ],
+    "합": [
+      "ida'ama",
+      "wikt/sum"
+    ],
+    "화상": [
+      "Suurxiqqoo",
+      "ui/libreoffice/2af532a5d4e475c2"
+    ],
+    "확장": [
+      "Dheertoo",
+      "ui/libreoffice/106c083572856f38"
+    ],
+    "활성화": [
+      "Dandeessisi",
+      "ui/libreoffice/9b8c49f563888432"
+    ],
+    "후보": [
+      "ruuga",
+      "wikt-native/Oromo"
+    ]
+  },
+  "dictionary_sources": {
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/e94cca7ab8b39a8e": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "ui/libreoffice/6b1ce6e34b2305b9": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_FALSE",
+      "korean": "거짓",
+      "msgid": "False",
+      "roles": [
+        "거짓"
+      ]
+    },
+    "ui/libreoffice/6323aada9addc500": {
+      "component": "sc",
+      "context": "SC_OPCODE_IFS_MS",
+      "korean": "결과",
+      "msgid": "Result",
+      "roles": [
+        "결과"
+      ]
+    },
+    "wikt/boundary": {
+      "url": "https://en.wiktionary.org/wiki/boundary#English"
+    },
+    "commonvoice/om/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/om/pages/contribute/common.ftl"
+    },
+    "ui/libreoffice/311a447e7f828ad1": {
+      "component": "starmath",
+      "context": "RID_FACTX_HELP",
+      "korean": "계승",
+      "msgid": "Factorial",
+      "roles": [
+        "계승"
+      ]
+    },
+    "ui/libreoffice/f842b752840728ae": {
+      "component": "svtools",
+      "context": "STR_DESCRIPTION_FACTORY_DRAW",
+      "korean": "그림",
+      "msgid": "Drawing",
+      "roles": [
+        "그림"
+      ]
+    },
+    "ui/libreoffice/ca6a426d56096c7a": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "글꼴",
+      "msgid": "Font",
+      "roles": [
+        "글꼴"
+      ]
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/Oromo/maashinii": {
+      "url": "https://en.wiktionary.org/wiki/maashinii#Oromo",
+      "language": "om"
+    },
+    "ui/libreoffice/883bb580bca73f91": {
+      "component": "sc",
+      "context": "SCSTR_NO_TAB_BG_COLOR",
+      "korean": "기본",
+      "msgid": "Default",
+      "roles": [
+        "기본"
+      ]
+    },
+    "wikt/length": {
+      "url": "https://en.wiktionary.org/wiki/length#English"
+    },
+    "ui/libreoffice/81f12a100b2e348a": {
+      "component": "svx",
+      "context": "extrustiondepthdialog|label2",
+      "korean": "깊이",
+      "msgid": "Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "commonvoice/om/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/om/pages/datasets.ftl"
+    },
+    "ui/libreoffice/3d4a13fea62a09d9": {
+      "component": "svx",
+      "context": "classificationdialog|label-Content",
+      "korean": "내용",
+      "msgid": "Content",
+      "roles": [
+        "내용"
+      ]
+    },
+    "wikt-native/Oromo/dalgeeta": {
+      "url": "https://en.wiktionary.org/wiki/dalgeeta#Oromo",
+      "language": "om"
+    },
+    "number-tables/oromo.htm": {
+      "language": "Oromo",
+      "sha256": "d7c445a19900f0d814a9fffcbb7d9073c1bb2d36699a7ee80b3c5183c5275e89",
+      "url": "https://www.omniglot.com/language/numbers/oromo.htm"
+    },
+    "wikt/height": {
+      "url": "https://en.wiktionary.org/wiki/height#English"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "commonvoice/om/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/om/pages/demo.ftl"
+    },
+    "wikt-native/Oromo/jecha": {
+      "url": "https://en.wiktionary.org/wiki/jecha#Oromo",
+      "language": "om"
+    },
+    "ui/libreoffice/52c63fc7d0d32e1a": {
+      "component": "vcl",
+      "context": "SV_BUTTONTEXT_CLOSE",
+      "korean": "닫기(~C)",
+      "msgid": "~Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "ui/libreoffice/449782fd8055d2a5": {
+      "component": "sc",
+      "context": "SC_OPCODE_FORECAST_ETS_ADD",
+      "korean": "대상",
+      "msgid": "Target",
+      "roles": [
+        "대상"
+      ]
+    },
+    "commonvoice/om/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/om/pages/common.ftl"
+    },
+    "ui/libreoffice/0765ddf50e17f654": {
+      "component": "cui",
+      "context": "borderpage|sync",
+      "korean": "동기화",
+      "msgid": "Synchronize",
+      "roles": [
+        "동기화"
+      ]
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/om/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/om/pages/demo.ftl"
+    },
+    "ui/libreoffice/cb76cac3151e6a0b": {
+      "component": "cui",
+      "context": "STR_LIBRARY",
+      "korean": "라이브러리",
+      "msgid": "Library",
+      "roles": [
+        "라이브러리"
+      ]
+    },
+    "ui/libreoffice/7fd4c35f8df13346": {
+      "component": "svx",
+      "context": "RID_SVXSTR_RECOVERYONLY_FINISH",
+      "korean": "마침(~F)",
+      "msgid": "~Finish",
+      "roles": [
+        "마침"
+      ]
+    },
+    "ui/libreoffice/a823835237b3aa2f": {
+      "component": "sc",
+      "context": "erroralerttabpage|actionCB",
+      "korean": "매크로",
+      "msgid": "Macro",
+      "roles": [
+        "매크로"
+      ]
+    },
+    "ui/libreoffice/b5a5584c934aaa8f": {
+      "component": "cui",
+      "context": "STR_MODULE",
+      "korean": "모듈",
+      "msgid": "Module",
+      "roles": [
+        "모듈"
+      ]
+    },
+    "ui/libreoffice/03b4c481a1f60bf1": {
+      "component": "svtools",
+      "context": "graphicexport|label12",
+      "korean": "모드",
+      "msgid": "Mode",
+      "roles": [
+        "모드"
+      ]
+    },
+    "ui/libreoffice/26202130f57b1dd5": {
+      "component": "svx",
+      "context": "redlinecontrol|view",
+      "korean": "목록",
+      "msgid": "List",
+      "roles": [
+        "목록"
+      ]
+    },
+    "ui/libreoffice/e61d92fa4781193b": {
+      "component": "vcl",
+      "context": "SV_BUTTONTEXT_IGNORE",
+      "korean": "무시(~I)",
+      "msgid": "~Ignore",
+      "roles": [
+        "무시"
+      ]
+    },
+    "ui/libreoffice/e0ece8cfb85858ef": {
+      "component": "svx",
+      "context": "RID_STR_DATANAV_SUBM_REPLACE",
+      "korean": "바꾸기: ",
+      "msgid": "Replace: ",
+      "roles": [
+        "바꾸기"
+      ]
+    },
+    "ui/libreoffice/10083f0d7768a0dd": {
+      "component": "sc",
+      "context": "filldlg|label1",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "ui/libreoffice/7fd34920e7f83e3b": {
+      "component": "sc",
+      "context": "SC_OPCODE_SUM_PRODUCT",
+      "korean": "배열 ",
+      "msgid": "Array ",
+      "roles": [
+        "배열"
+      ]
+    },
+    "ui/libreoffice/65cceef74cf3d153": {
+      "component": "sfx2",
+      "context": "STR_GID_VIEW",
+      "korean": "보기",
+      "msgid": "View",
+      "roles": [
+        "보기"
+      ]
+    },
+    "ui/libreoffice/1bac23feaf43a440": {
+      "component": "sfx2",
+      "context": "STR_PDF_EXPORT_SEND",
+      "korean": "보내기",
+      "msgid": "Send",
+      "roles": [
+        "보내기"
+      ]
+    },
+    "ui/libreoffice/f27024c5c3dca3ae": {
+      "component": "sfx2",
+      "context": "STR_HELP_MENU_TEXT_COPY",
+      "korean": "복사(~C)",
+      "msgid": "~Copy",
+      "roles": [
+        "복사"
+      ]
+    },
+    "ui/libreoffice/112540ea1c60ac24": {
+      "component": "cui",
+      "context": "spellingdialog|paste",
+      "korean": "붙여넣기",
+      "msgid": "Paste",
+      "roles": [
+        "붙여넣기"
+      ]
+    },
+    "ui/libreoffice/6115ee9293292e86": {
+      "component": "svtools",
+      "context": "STR_SVT_COLLATE_DICTIONARY",
+      "korean": "사전",
+      "msgid": "Dictionary",
+      "roles": [
+        "사전"
+      ]
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/2fd63ad46ce3f4b2": {
+      "component": "cui",
+      "context": "RID_SVXSTR_LABEL_NEW_NAME",
+      "korean": "새 이름(~N)",
+      "msgid": "~New name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/libreoffice/74ec0397d624d287": {
+      "component": "sfx2",
+      "context": "STR_GID_FORMAT",
+      "korean": "서식",
+      "msgid": "Format",
+      "roles": [
+        "서식"
+      ]
+    },
+    "ui/libreoffice/592a4ffe69dc3513": {
+      "component": "svx",
+      "context": "RID_SVXSTR_QRY_PRINT_SELECTION",
+      "korean": "선택(~S)",
+      "msgid": "~Selection",
+      "roles": [
+        "선택"
+      ]
+    },
+    "ui/libreoffice/eb2e9028091a8052": {
+      "component": "dbaccess",
+      "context": "copytablepage|label1",
+      "korean": "선택사항",
+      "msgid": "Options",
+      "roles": [
+        "선택사항"
+      ]
+    },
+    "ui/libreoffice/f1a360969e9b732b": {
+      "component": "xmlsecurity",
+      "context": "selectcertificatedialog|label2",
+      "korean": "설명:",
+      "msgid": "Description:",
+      "roles": [
+        "설명"
+      ]
+    },
+    "ui/libreoffice/19af9411bbfe36a2": {
+      "component": "sc",
+      "context": "solveroptionsdialog|label1",
+      "korean": "설정:",
+      "msgid": "Settings:",
+      "roles": [
+        "설정"
+      ]
+    },
+    "ui/libreoffice/a7ca6ea83488dcbc": {
+      "component": "cui",
+      "context": "RID_SVXSTR_ADDITIONS_INSTALLBUTTON",
+      "korean": "설치",
+      "msgid": "Install",
+      "roles": [
+        "설치"
+      ]
+    },
+    "commonvoice/om/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/om/pages/contribute/common.ftl"
+    },
+    "wikt-native/Oromo/abbaa": {
+      "url": "https://en.wiktionary.org/wiki/abbaa#Oromo",
+      "language": "om"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/libreoffice/e7f16165711fa81c": {
+      "component": "sfx2",
+      "context": "STR_GID_MODIFY",
+      "korean": "수정",
+      "msgid": "Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/e57a31703aa1b1e8": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_TIME",
+      "korean": "시간",
+      "msgid": "Time",
+      "roles": [
+        "시간"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "ui/libreoffice/aa31e302f01fb7cd": {
+      "component": "sc",
+      "context": "SC_OPCODE_ADDRESS",
+      "korean": "열",
+      "msgid": "Column",
+      "roles": [
+        "열"
+      ]
+    },
+    "ui/libreoffice/9a1a02a3c88d7952": {
+      "component": "vcl",
+      "context": "SV_BUTTONTEXT_OPEN",
+      "korean": "열기(_O)",
+      "msgid": "~Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt-native/Oromo/fakkeenya": {
+      "url": "https://en.wiktionary.org/wiki/fakkeenya#Oromo",
+      "language": "om"
+    },
+    "ui/libreoffice/b50a6e41412bb184": {
+      "component": "vcl",
+      "context": "SV_MSGBOX_ERROR",
+      "korean": "오류",
+      "msgid": "Error",
+      "roles": [
+        "오류"
+      ]
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "ui/libreoffice/66987b005f92fa4e": {
+      "component": "svx",
+      "context": "RID_SVXITEMS_PAGE_USAGE_LEFT",
+      "korean": "왼쪽",
+      "msgid": "Left",
+      "roles": [
+        "왼쪽"
+      ]
+    },
+    "ui/libreoffice/8e3ece23ad8ca0ac": {
+      "component": "cui",
+      "context": "baselinksdialog|LINKS",
+      "korean": "요소",
+      "msgid": "Element",
+      "roles": [
+        "요소"
+      ]
+    },
+    "ui/libreoffice/406d822ed797f31f": {
+      "component": "svtools",
+      "context": "STR_DESCRIPTION_SOURCEFILE",
+      "korean": "원본 코드",
+      "msgid": "Source code",
+      "roles": [
+        "원문"
+      ]
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/libreoffice/eeb059cb9a8c43fc": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "위치",
+      "msgid": "Position",
+      "roles": [
+        "위치"
+      ]
+    },
+    "ui/libreoffice/680f90bb786e8f2c": {
+      "component": "svtools",
+      "context": "STR_SVT_COLLATE_UNICODE",
+      "korean": "유니코드",
+      "msgid": "Unicode",
+      "roles": [
+        "유니코드"
+      ]
+    },
+    "ui/libreoffice/e8848168f6e0cb7d": {
+      "component": "sc",
+      "context": "STR_UNDO_MOVE",
+      "korean": "이동",
+      "msgid": "Move",
+      "roles": [
+        "이동"
+      ]
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/om/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/om/pages/profile/info.ftl"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "ui/libreoffice/63e3e04968c904ad": {
+      "component": "svx",
+      "context": "adddataitemdialog|calculatecond",
+      "korean": "조건",
+      "msgid": "Condition",
+      "roles": [
+        "조건"
+      ]
+    },
+    "ui/libreoffice/8e7536b28d6052c3": {
+      "component": "cui",
+      "context": "optuserpage|label1",
+      "korean": "주소",
+      "msgid": "Address",
+      "roles": [
+        "주소"
+      ]
+    },
+    "ui/libreoffice/ad92a177b87bc511": {
+      "component": "svx",
+      "context": "RID_ATTR_NAMES",
+      "korean": "줄 간격",
+      "msgid": "Line spacing",
+      "roles": [
+        "줄간격"
+      ]
+    },
+    "ui/libreoffice/ce744045a2aecd35": {
+      "component": "sc",
+      "context": "erroralerttabpage|actionCB",
+      "korean": "중지",
+      "msgid": "Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "commonvoice/om/pages/common.ftl#delete": {
+      "key": "delete",
+      "english": "Delete",
+      "korean": "삭제",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/om/pages/common.ftl"
+    },
+    "ui/libreoffice/9f9fa95c9ef33971": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_TRUE",
+      "korean": "참",
+      "msgid": "True",
+      "roles": [
+        "참"
+      ]
+    },
+    "ui/libreoffice/f1ed8142e63429c0": {
+      "component": "svx",
+      "context": "RID_STR_DATANAV_SUBM_REF",
+      "korean": "참조: ",
+      "msgid": "Reference: ",
+      "roles": [
+        "참조"
+      ]
+    },
+    "commonvoice/om/pages/common.ftl#searchbox-default-aria-label": {
+      "key": "searchbox-default-aria-label",
+      "english": "Search",
+      "korean": "검색",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/om/pages/common.ftl"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "ui/libreoffice/d9b6bb85e0bebf57": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최대",
+      "msgid": "Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "ui/libreoffice/5ff2eba703adde53": {
+      "component": "svx",
+      "context": "RID_RSC_SQL_INTERNATIONAL",
+      "korean": "최소",
+      "msgid": "Minimum",
+      "roles": [
+        "최소"
+      ]
+    },
+    "wikt-native/Oromo/hammamaa": {
+      "url": "https://en.wiktionary.org/wiki/hammamaa#Oromo",
+      "language": "om"
+    },
+    "ui/libreoffice/0fff8db88926b4da": {
+      "component": "cui",
+      "context": "javaclasspathdialog|JavaClassPath",
+      "korean": "클래스 경로",
+      "msgid": "Class Path",
+      "roles": [
+        "클래스경로"
+      ]
+    },
+    "wikt-native/Oromo/quunnamtii": {
+      "url": "https://en.wiktionary.org/wiki/quunnamtii#Oromo",
+      "language": "om"
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "ui/libreoffice/4ca1f69322937722": {
+      "component": "basctl",
+      "context": "RID_STR_FILENAME",
+      "korean": "파일 이름:",
+      "msgid": "File name:",
+      "roles": [
+        "파일명"
+      ]
+    },
+    "commonvoice/om/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/om/pages/datasets.ftl"
+    },
+    "ui/libreoffice/0003b802e13f5b90": {
+      "component": "svx",
+      "context": "RID_SVXSTR_PATTERN",
+      "korean": "패턴",
+      "msgid": "Pattern",
+      "roles": [
+        "패턴"
+      ]
+    },
+    "ui/libreoffice/5af193d074b8dfb4": {
+      "component": "sfx2",
+      "context": "STR_EDIT_TEMPLATE",
+      "korean": "편집(~E)",
+      "msgid": "~Edit",
+      "roles": [
+        "편집"
+      ]
+    },
+    "ui/libreoffice/976fe587f6e22673": {
+      "component": "svx",
+      "context": "RID_RSC_TABWIN_PREFIX",
+      "korean": "표",
+      "msgid": "Table",
+      "roles": [
+        "표"
+      ]
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "ui/libreoffice/776ce4b391d532c3": {
+      "component": "sc",
+      "context": "pivotfilterdialog|label3",
+      "korean": "필드명",
+      "msgid": "Field name",
+      "roles": [
+        "필드이름"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "ui/libreoffice/083119b3cf3092d6": {
+      "component": "sc",
+      "context": "SC_OPCODE_AGGREGATE",
+      "korean": "함수",
+      "msgid": "Function",
+      "roles": [
+        "함수"
+      ]
+    },
+    "wikt/sum": {
+      "url": "https://en.wiktionary.org/wiki/sum#English"
+    },
+    "ui/libreoffice/2af532a5d4e475c2": {
+      "component": "svx",
+      "context": "RID_SVXSTR_BITMAP",
+      "korean": "비트맵",
+      "msgid": "Bitmap",
+      "roles": [
+        "화상"
+      ]
+    },
+    "ui/libreoffice/106c083572856f38": {
+      "component": "desktop",
+      "context": "RID_STR_PACKAGE_BUNDLE",
+      "korean": "확장",
+      "msgid": "Extension",
+      "roles": [
+        "확장"
+      ]
+    },
+    "ui/libreoffice/9b8c49f563888432": {
+      "component": "desktop",
+      "context": "RID_CTX_ITEM_ENABLE",
+      "korean": "활성화(~E)",
+      "msgid": "~Enable",
+      "roles": [
+        "활성화"
+      ]
+    },
+    "wikt-native/Oromo/ruuga": {
+      "url": "https://en.wiktionary.org/wiki/ruuga#Oromo",
+      "language": "om"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_jecha",
+      "subject_role": "단어",
+      "attestation": [
+        "jecha",
+        "wikt-native/Oromo"
+      ],
+      "sources": {
+        "wikt-native/Oromo/jecha": {
+          "url": "https://en.wiktionary.org/wiki/jecha#Oromo",
+          "language": "om"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_afaan",
+      "subject_role": "언어",
+      "attestation": [
+        "afaan",
+        "wikt/language",
+        {
+          "entry_language": "Oromo",
+          "form": "*ʔaf-",
+          "language": "cus-pro",
+          "relation": "derived"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

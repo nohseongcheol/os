@@ -296,12 +296,12 @@ public final class 파일서술자관리 {
         }
         int miżura = 자동묶기(기술);
         if (miżura < 0) return miżura;
-        int serje = mowbajl_VALUE.밀리초();
+        int serje = mowbajl_VALUE.millisekonda();
         while (true) {
             miżura = netwerk_Munzell.받기(netwerk_handle[기술], trasferiment_data, 1024, 0);
             if (miżura != -11) break;
             if ((Settings & 64) != 0 || (fetaħ_Settings[기술] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[기술] > 0 && mowbajl_VALUE.밀리초() - serje >= 수신대기밀리초[기술]) return -11;
+            if (수신대기밀리초[기술] > 0 && mowbajl_VALUE.millisekonda() - serje >= 수신대기밀리초[기술]) return -11;
             if (mowbajl_VALUE.사용자남은밀리초() <= 10) return -11;
             mowbajl_VALUE.잠시양보();
         }
@@ -326,11 +326,11 @@ public final class 파일서술자관리 {
         실행관리.수쓰기(tul_ADDRESS, 16);
         return 0;
     }
-    static int 수신대기정하기(int 서술자, int 밀리초) {
+    static int 수신대기정하기(int 서술자, int millisekonda) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[기술] = 밀리초;
+        if (millisekonda < 0 || millisekonda > 2000) return -22;
+        수신대기밀리초[기술] = millisekonda;
         return 0;
     }
 }

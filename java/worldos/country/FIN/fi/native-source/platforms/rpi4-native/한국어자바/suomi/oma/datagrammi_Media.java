@@ -5,7 +5,7 @@ package suomi.oma;
 public final class datagrammi_Media {
     private final java.net.DatagramSocket Vakio_päätepiste;
     private datagrammi_Media(int portin_numero) throws I_O_poikkeus {
-        try { Vakio_päätepiste = 통신.Avaa(portin_numero);
+        try { Vakio_päätepiste = kommunikaatio.Avaa(portin_numero);
         } catch (java.io.IOException VIRHE) { throw MUUNNA_poikkeus.I_O(VIRHE); }
         catch (RuntimeException VIRHE) { throw MUUNNA_poikkeus.Suorita_komento(VIRHE); }
     }
@@ -15,21 +15,21 @@ public final class datagrammi_Media {
         catch (RuntimeException VIRHE) { throw MUUNNA_poikkeus.Suorita_komento(VIRHE); }
     }
     public void lähettää(String OSOITE, int portin_numero, String data) throws I_O_poikkeus {
-        try { 통신.lähettää(Vakio_päätepiste, OSOITE, portin_numero, data);
+        try { kommunikaatio.lähettää(Vakio_päätepiste, OSOITE, portin_numero, data);
         } catch (java.io.IOException VIRHE) { throw MUUNNA_poikkeus.I_O(VIRHE); }
         catch (RuntimeException VIRHE) { throw MUUNNA_poikkeus.Suorita_komento(VIRHE); }
     }
     public String saada() throws I_O_poikkeus {
-        try { return 통신.saada(Vakio_päätepiste);
+        try { return kommunikaatio.saada(Vakio_päätepiste);
         } catch (java.io.IOException VIRHE) { throw MUUNNA_poikkeus.I_O(VIRHE); }
         catch (RuntimeException VIRHE) { throw MUUNNA_poikkeus.Suorita_komento(VIRHE); }
     }
-    public void AIKAKATKAISU(int 밀리초) throws I_O_poikkeus {
-        try { 통신.AIKAKATKAISU(Vakio_päätepiste, 밀리초);
+    public void AIKAKATKAISU(int millisekunti) throws I_O_poikkeus {
+        try { kommunikaatio.AIKAKATKAISU(Vakio_päätepiste, millisekunti);
         } catch (java.io.IOException VIRHE) { throw MUUNNA_poikkeus.I_O(VIRHE); }
         catch (RuntimeException VIRHE) { throw MUUNNA_poikkeus.Suorita_komento(VIRHE); }
     }
     public int portin_numero() { return Vakio_päätepiste.getLocalPort(); }
     public boolean tietojärjestelmät_suljettu() { return Vakio_päätepiste.isClosed(); }
-    public void Sulje() { 통신.Sulje(Vakio_päätepiste); }
+    public void Sulje() { kommunikaatio.Sulje(Vakio_päätepiste); }
 }

@@ -7,7 +7,7 @@ public final class луғат {
     public String 넣기(String 열쇠, String қимат) { return ворида_қимат.put(열쇠, қимат); }
     public String ёфтан_ворида(String 열쇠) { return ворида_қимат.get(열쇠); }
     public boolean 있는가(String 열쇠) { return ворида_қимат.containsKey(열쇠); }
-    public String 지우기(String 열쇠) { return ворида_қимат.remove(열쇠); }
+    public String Нест_кардан(String 열쇠) { return ворида_қимат.remove(열쇠); }
     public int андоза_кардан() { return ворида_қимат.size(); }
     public void пок_кардан_Мундариҷа() { ворида_қимат.clear(); }
 }

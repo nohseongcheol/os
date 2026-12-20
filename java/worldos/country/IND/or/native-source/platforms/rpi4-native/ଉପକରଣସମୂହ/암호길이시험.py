@@ -28,8 +28,8 @@ def ଚଳାନ୍ତୁ():
             def ଲିଖନ_ସେଟିଂସ୍(ଡାଟା):
                 ସେଟିଂସ୍_ଫାଇଲ୍.write_text(json.dumps(ଡାଟା, ensure_ascii=False) + '\n')
                 ସେଟିଂସ୍_ଫାଇଲ୍.chmod(0o600)
-            def ଯାଞ୍ଚ୍_କରିବା_ସେଟିଂସ୍(ଖୋଳ, 화면):
-                ଲିଖନ_ସେଟିଂସ୍({'user': 'user', 'ssh_password': ଖୋଳ, 'vnc_password': 화면})
+            def ଯାଞ୍ଚ୍_କରିବା_ସେଟିଂସ୍(ଖୋଳ, ପରଦା):
+                ଲିଖନ_ସେଟିଂସ୍({'user': 'user', 'ssh_password': ଖୋଳ, 'vnc_password': ପରଦା})
                 원본 = ସେଟିଂସ୍_ଫାଇଲ୍.read_bytes()
                 ପ୍ରସ୍ତୁତ(시험터)
                 assert ସେଟିଂସ୍_ଫାଇଲ୍.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def ଚଳାନ୍ତୁ():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (ସେଟିଂସ୍_ପଥ / 'ପ୍ରୋଫାଇଲ୍.h').stat().st_mode & 0o777 == 0o600
-            for ଖୋଳ, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for ଖୋଳ, ପରଦା in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                ଯାଞ୍ଚ୍_କରିବା_ସେଟିଂସ୍(ଖୋଳ, 화면)
+                ଯାଞ୍ଚ୍_କରିବା_ସେଟିଂସ୍(ଖୋଳ, ପରଦା)
             ରିପୋର୍ଟ_ମୂଲ୍ୟ['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for ପରିବର୍ତ୍ତନ_ମୂଲ୍ୟ, ଏଣ୍ଟ୍ରି_ମୂଲ୍ୟ in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -58,12 +58,12 @@ def ଚଳାନ୍ତୁ():
             번역기 = os.environ.get('ARM64_CC', 'clang')
             ସଂଲଗ୍ନକ = os.environ.get('ARM64_LD', 'aarch64-linux-gnu-ld')
             ଅଭିଲେଖାଗାର_ଉପକରଣ = os.environ.get('ARM64_AR', 'aarch64-linux-gnu-ar')
-            def ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ(인수, ଲଗ୍_ଧାଡ଼ି):
-                subprocess.run(list(map(str, 인수)), cwd=str(ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍), stdout=ଲଗ୍_ଧାଡ଼ି,
+            def ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ(ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ, ଲଗ୍_ଧାଡ଼ି):
+                subprocess.run(list(map(str, ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ)), cwd=str(ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍), stdout=ଲଗ୍_ଧାଡ଼ି,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for ନାମ, ଖୋଳ, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for ନାମ, ଖୋଳ, ପରଦା in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + ନାମ, flush=True)
-                ଯାଞ୍ଚ୍_କରିବା_ସେଟିଂସ୍(ଖୋଳ, 화면)
+                ଯାଞ୍ଚ୍_କରିବା_ସେଟିଂସ୍(ଖୋଳ, ପରଦା)
                 ମାପ = ନିର୍ଗମ / ନାମ
                 ମାପ.mkdir(exist_ok=True)
                 with (ମାପ / 'build.log').open('wb') as ଲଗ୍_ଧାଡ଼ି:

@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define aç_faýl open
-#define döretmek_faýl creat
-#define 파일자료읽기 read
-#define ýaz_faýl_maglumat write
-#define ýap_faýl close
-#define gözle_faýl lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define aýyr_faýl_girizmeklik_at unlink
-#define köplük_faýl_dowamlylyk ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int aç_faýl(const char *faýl_girizmeklik_at, int aç_Sazlamalar, ...);
+int döretmek_faýl(const char *faýl_girizmeklik_at, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *maglumat, size_t 바이트수);
+ssize_t ýaz_faýl_maglumat(int 파일서술자, const void *maglumat, size_t 바이트수);
+int ýap_faýl(int 파일서술자);
+off_t gözle_faýl(int 파일서술자, off_t Süýşüriş_baha, int 기준);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int aýyr_faýl_girizmeklik_at(const char *faýl_girizmeklik_at);
+int köplük_faýl_dowamlylyk(int 파일서술자, off_t 바이트수);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *ýagdaý_baha);
+int 파일서술자제어(int 파일서술자, int buýruk, ...);
+#ifdef __cplusplus
+}
+#endif
 #define diňe_okalýan_baha O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define okalýan_ýazylýan O_RDWR

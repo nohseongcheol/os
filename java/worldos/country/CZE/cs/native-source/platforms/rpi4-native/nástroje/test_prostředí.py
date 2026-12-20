@@ -72,11 +72,11 @@ def Spustit_2():
             prostředí('echo recovered | wc -c','10\n')
             prostředí("python -c 'import jkoros; print(jkoros.read("+'"/작업/program_f5044b9b.txt"'+"))'",'456','exit 0')
             prostředí('cd /; javac Hello.java','Compiled:','exit 0')
-            prostředí('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in název_souboru('/작업/자바.txt')
+            prostředí('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in název_souboru('/작업/Java.txt')
             prostředí('cd 작업; echo "echo script > spuštění_KV" > příkaz.sh; echo "false || echo recovered >> spuštění_KV" >> příkaz.sh; sh příkaz.sh')
             assert název_souboru('spuštění_KV')==b'script\nrecovered\n'
             prostředí('rm spuštění_KV; echo "exit 7" > Konec_program.sh; sh Konec_program.sh; echo $?','7\n')
-            prostředí('rm Konec_program.sh příkaz.sh program_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            prostředí('rm Konec_program.sh příkaz.sh program_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             ověření_Zpráva['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             prostředí('echo history-proof','history-proof')
             VÝSLEDEK=poslat(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert VÝSLEDEK.count('history-proof')>=2, VÝSLEDEK

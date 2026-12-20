@@ -5,7 +5,7 @@ public final class 파일서술자관리 {
     static final int oxunan_yazılan_bayraq = 2, yarat_daxiletmə = 64, 독점생성 = 128, təmizləmək_TOC = 512;
     static final int 이어쓰기 = 1024, 기다리지않기 = 2048, 실행시닫기 = 524288;
     static int[] açmaq_tutacaq = new int[서술자한도], 서술자설정 = new int[서술자한도];
-    static int[] 종류 = new int[서술자한도], hədəf = new int[서술자한도];
+    static int[] tip = new int[서술자한도], hədəf = new int[서술자한도];
     static int[] fayl_yerinə_qoymaq = new int[서술자한도], açmaq_Parametrlər = new int[서술자한도], İstinad_COUNT = new int[서술자한도];
     static int[] Şəbəkə_tutacaq = new int[서술자한도], 수신대기밀리초 = new int[서술자한도];
     static int[] yol_ad = new int[64], ötürmə_verilənlər = new int[1024];
@@ -24,7 +24,7 @@ public final class 파일서술자관리 {
     }
     static int Bağlan(int 서술자, int 기술, int 파일종류, int fayl_hədəf, int Sazlama) {
         açmaq_tutacaq[서술자] = 기술 + 1; 서술자설정[서술자] = (Sazlama & 실행시닫기) != 0 ? 1 : 0;
-        종류[기술] = 파일종류; hədəf[기술] = fayl_hədəf; İstinad_COUNT[기술] = 1;
+        tip[기술] = 파일종류; hədəf[기술] = fayl_hədəf; İstinad_COUNT[기술] = 1;
         açmaq_Parametrlər[기술] = Sazlama & (3 | 이어쓰기 | 기다리지않기); fayl_yerinə_qoymaq[기술] = 0;
         Şəbəkə_tutacaq[기술] = 0; 수신대기밀리초[기술] = 0;
         return 서술자;
@@ -42,9 +42,9 @@ public final class 파일서술자관리 {
         açmaq_tutacaq[서술자] = 0; 서술자설정[서술자] = 0;
         İstinad_COUNT[기술]--;
         if (İstinad_COUNT[기술] == 0) {
-            if (종류[기술] == 2) Yaddaş_fayl_sistemi.açmaq_COUNT[hədəf[기술]]--;
-            if (종류[기술] == 3 && Şəbəkə_tutacaq[기술] != 0) Şəbəkə_Yığın.Bağla(Şəbəkə_tutacaq[기술]);
-            종류[기술] = 0;
+            if (tip[기술] == 2) Yaddaş_fayl_sistemi.açmaq_COUNT[hədəf[기술]]--;
+            if (tip[기술] == 3 && Şəbəkə_tutacaq[기술] != 0) Şəbəkə_Yığın.Bağla(Şəbəkə_tutacaq[기술]);
+            tip[기술] = 0;
         }
         return 0;
     }
@@ -88,8 +88,8 @@ public final class 파일서술자관리 {
         if (uzunluq_VALUE < 0) return -22;
         if (uzunluq_VALUE == 0) return 0;
         if (!실행관리.klip(verilənlər_ünvan, uzunluq_VALUE)) return -14;
-        if (종류[기술] == 3) return 자료전문받기(서술자, verilənlər_ünvan, uzunluq_VALUE, 0, 0);
-        if (종류[기술] == 1) {
+        if (tip[기술] == 3) return 자료전문받기(서술자, verilənlər_ünvan, uzunluq_VALUE, 0, 0);
+        if (tip[기술] == 1) {
             int RECEIVED_COUNT = 0;
             while (RECEIVED_COUNT < uzunluq_VALUE) {
                 int VALUE = SMS_Terminal.직렬읽기();
@@ -119,8 +119,8 @@ public final class 파일서술자관리 {
         if (uzunluq_VALUE < 0) return -22;
         if (uzunluq_VALUE == 0) return 0;
         if (!실행관리.klip(verilənlər_ünvan, uzunluq_VALUE)) return -14;
-        if (종류[기술] == 3) return -89; // 연결하지 않은 자료전문 종단점에는 təyinat_VALUE_a0fbc067 주소가 필요하다.
-        if (종류[기술] == 1) {
+        if (tip[기술] == 3) return -89; // 연결하지 않은 자료전문 종단점에는 təyinat_VALUE_a0fbc067 주소가 필요하다.
+        if (tip[기술] == 1) {
             if (uzunluq_VALUE > 16384) uzunluq_VALUE = 16384;
             for (int INDEX = 0; INDEX < uzunluq_VALUE; INDEX++) {
                 int VALUE = cihaz_VALUE.기억읽기(verilənlər_ünvan + INDEX);
@@ -142,7 +142,7 @@ public final class 파일서술자관리 {
     static int axtarmaq_fayl(int 서술자, int OFFSET_VALUE, int Project_kök) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        if (종류[기술] != 2) return -29;
+        if (tip[기술] != 2) return -29;
         if (Project_kök < 0 || Project_kök > 2) return -22;
         int Fon_VALUE = Project_kök == 0 ? 0 : (Project_kök == 1 ? fayl_yerinə_qoymaq[기술] : Yaddaş_fayl_sistemi.ölçünü_dəyişmək_Siyahı[hədəf[기술]]);
         if (OFFSET_VALUE > 0 && Fon_VALUE > 2147483647 - OFFSET_VALUE) return -75;
@@ -171,7 +171,7 @@ public final class 파일서술자관리 {
     static int Dəst_fayl_uzunluq(int 서술자, int uzunluq_VALUE) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        if (종류[기술] != 2 || (açmaq_Parametrlər[기술] & 3) == 0 || uzunluq_VALUE < 0) return -22;
+        if (tip[기술] != 2 || (açmaq_Parametrlər[기술] & 3) == 0 || uzunluq_VALUE < 0) return -22;
         if (uzunluq_VALUE > Yaddaş_fayl_sistemi.최대크기) return -27;
         int FAYL = hədəf[기술], ünvan = cihaz_VALUE.fayl_Yaddaş() + FAYL * Yaddaş_fayl_sistemi.최대크기;
         for (int INDEX = Yaddaş_fayl_sistemi.ölçünü_dəyişmək_Siyahı[FAYL]; INDEX < uzunluq_VALUE; INDEX++) cihaz_VALUE.yazmaq_Yaddaş(ünvan + INDEX, 0);
@@ -183,12 +183,12 @@ public final class 파일서술자관리 {
         if (기술 < 0) return -9;
         if (!실행관리.klip(ünvan, 48)) return -14;
         for (int INDEX = 0; INDEX < 12; INDEX++) 실행관리.수쓰기(ünvan + INDEX * 4, 0);
-        int FAYL = hədəf[기술], Böyüklük = 종류[기술] == 2 ? Yaddaş_fayl_sistemi.ölçünü_dəyişmək_Siyahı[FAYL] : 0;
-        int 허가 = 종류[기술] == 2 ? Yaddaş_fayl_sistemi.허가들[FAYL] : 438;
+        int FAYL = hədəf[기술], Böyüklük = tip[기술] == 2 ? Yaddaş_fayl_sistemi.ölçünü_dəyişmək_Siyahı[FAYL] : 0;
+        int 허가 = tip[기술] == 2 ? Yaddaş_fayl_sistemi.허가들[FAYL] : 438;
         실행관리.수쓰기(ünvan, 1);
-        실행관리.수쓰기(ünvan + 4, 종류[기술] == 2 ? FAYL + 1 : 100 + 기술);
-        실행관리.수쓰기(ünvan + 8, (종류[기술] == 2 ? 32768 : (종류[기술] == 1 ? 8192 : 49152)) | 허가);
-        실행관리.수쓰기(ünvan + 12, 종류[기술] == 2 && Yaddaş_fayl_sistemi.이름들[FAYL * 64] == 0 ? 0 : 1);
+        실행관리.수쓰기(ünvan + 4, tip[기술] == 2 ? FAYL + 1 : 100 + 기술);
+        실행관리.수쓰기(ünvan + 8, (tip[기술] == 2 ? 32768 : (tip[기술] == 1 ? 8192 : 49152)) | 허가);
+        실행관리.수쓰기(ünvan + 12, tip[기술] == 2 && Yaddaş_fayl_sistemi.이름들[FAYL * 64] == 0 ? 0 : 1);
         실행관리.수쓰기(ünvan + 28, Böyüklük); 실행관리.수쓰기(ünvan + 32, 512);
         실행관리.수쓰기(ünvan + 36, (Böyüklük + 511) / 512);
         return 0;
@@ -217,7 +217,7 @@ public final class 파일서술자관리 {
     static int 종단점기술(int 서술자) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        return 종류[기술] == 3 ? 기술 : -88;
+        return tip[기술] == 3 ? 기술 : -88;
     }
     static int ünvan_32(int ünvan) {
         return cihaz_VALUE.기억읽기(ünvan) << 24 | cihaz_VALUE.기억읽기(ünvan + 1) << 16
@@ -296,12 +296,12 @@ public final class 파일서술자관리 {
         }
         int ölçü = Avtomatik_BIND(기술);
         if (ölçü < 0) return ölçü;
-        int İcra_Et = cihaz_VALUE.밀리초();
+        int İcra_Et = cihaz_VALUE.millisaniyə();
         while (true) {
             ölçü = Şəbəkə_Yığın.받기(Şəbəkə_tutacaq[기술], ötürmə_verilənlər, 1024, 0);
             if (ölçü != -11) break;
             if ((Sazlama & 64) != 0 || (açmaq_Parametrlər[기술] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[기술] > 0 && cihaz_VALUE.밀리초() - İcra_Et >= 수신대기밀리초[기술]) return -11;
+            if (수신대기밀리초[기술] > 0 && cihaz_VALUE.millisaniyə() - İcra_Et >= 수신대기밀리초[기술]) return -11;
             if (cihaz_VALUE.사용자남은밀리초() <= 10) return -11;
             cihaz_VALUE.잠시양보();
         }
@@ -326,11 +326,11 @@ public final class 파일서술자관리 {
         실행관리.수쓰기(uzunluq_ünvan, 16);
         return 0;
     }
-    static int 수신대기정하기(int 서술자, int 밀리초) {
+    static int 수신대기정하기(int 서술자, int millisaniyə) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[기술] = 밀리초;
+        if (millisaniyə < 0 || millisaniyə > 2000) return -22;
+        수신대기밀리초[기술] = millisaniyə;
         return 0;
     }
 }

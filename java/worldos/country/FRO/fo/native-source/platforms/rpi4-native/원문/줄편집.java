@@ -2,7 +2,7 @@
 /** UTF-8 바이트 경계를 지키는 삽입/삭제, 방향키, Stýriboð 기록, Tab 완성. */
 public final class 줄편집 {
     static boolean 명령줄;
-    static int[] 기록 = new int[16 * 1024], 기록길이 = new int[16], 저장 = new int[4096], 후보 = new int[64];
+    static int[] 기록 = new int[16 * 1024], 기록길이 = new int[16], Goym = new int[4096], evni = new int[64];
     static int 기록수, 기록끝, 탐색, 저장길이, Stødd, 커서, 후보수, 후보길이, 창시작;
     static boolean 가로보기;
     static String 명령들 = "help info pwd cd ls mkdir rmdir touch cp mv rm cat edit load hex echo clear wc grep head tail tee env export unset history sh source true false exit terminal gui vi javac java python pip jaot cc tcc ftpd sshd vncd 보안셸 원격화면 run samples example tasks selftest ipconfig ip ifconfig ping route netstat ss ps top free df uptime poweroff";
@@ -12,14 +12,14 @@ public final class 줄편집 {
         for(int 자리=시작자리;자리<끝자리;자리++) {
             int 문자값=목록.charAt(자리);
             if(문자값>=0xd800 && 문자값<=0xdbff && 자리+1<끝자리)문자값=0x10000+((문자값-0xd800)<<10)+목록.charAt(++자리)-0xdc00;
-            int 수=문자값<128?1:문자값<2048?2:문자값<65536?3:4;
-            if(바이트수+수>62)return;
-            for(int 차례=수-1;차례>=0;차례--)명령후보[바이트수++]=수==1?문자값:차례==수-1?(수==2?0xc0:수==3?0xe0:0xf0)|(문자값>>(6*차례)):0x80|((문자값>>(6*차례))&63);
+            int tal=문자값<128?1:문자값<2048?2:문자값<65536?3:4;
+            if(바이트수+tal>62)return;
+            for(int 차례=tal-1;차례>=0;차례--)명령후보[바이트수++]=tal==1?문자값:차례==tal-1?(tal==2?0xc0:tal==3?0xe0:0xf0)|(문자값>>(6*차례)):0x80|((문자값>>(6*차례))&63);
         }
         if(바이트수<입력길이)return;
         for(int 자리=0;자리<입력길이;자리++)if(명령후보[자리]!=명령해석기.줄[자리])return;
         후보수++;후보길이=바이트수+1;
-        for(int 자리=0;자리<바이트수;자리++)후보[자리]=명령후보[자리];후보[바이트수]=' ';
+        for(int 자리=0;자리<바이트수;자리++)evni[자리]=명령후보[자리];evni[바이트수]=' ';
     }
     static int 앞(int 읽는자리) { if (읽는자리 > 0) { 읽는자리--; while (읽는자리 > 0 && (명령해석기.줄[읽는자리] & 192) == 128) 읽는자리--; } return 읽는자리; }
     static int 뒤(int 읽는자리) { if (읽는자리 < Stødd) { 읽는자리++; while (읽는자리 < Stødd && (명령해석기.줄[읽는자리] & 192) == 128) 읽는자리++; } return 읽는자리; }
@@ -40,11 +40,11 @@ public final class 줄편집 {
         while (폭(창시작, 커서) > 보이는폭()) 창시작 = 뒤(창시작);
         int 끝자리 = 창시작;
         while (끝자리 < Stødd && 폭(창시작, 뒤(끝자리)) <= 보이는폭()) 끝자리 = 뒤(끝자리);
-        단말.쓰기("\r\u001b["); 단말.수(명령줄 ? 16 : 7); 단말.쓰기("G\u001b[K");
+        단말.쓰기("\r\u001b["); 단말.tal(명령줄 ? 16 : 7); 단말.쓰기("G\u001b[K");
         if (창시작 > 0) 단말.문자('<');
         for (int 반복자리 = 창시작; 반복자리 < 끝자리; 반복자리++) 보드.직렬쓰기(명령해석기.줄[반복자리]);
         단말.문자(끝자리 < Stødd ? '>' : ' ');
-        단말.쓰기("\u001b["); 단말.수(폭(커서, 끝자리) + 1); 단말.문자('D');
+        단말.쓰기("\u001b["); 단말.tal(폭(커서, 끝자리) + 1); 단말.문자('D');
         가로보기 = 창시작 > 0 || 끝자리 < Stødd || 폭(0, Stødd) > 보이는폭();
     }
     static void 기록넣기() {
@@ -59,15 +59,15 @@ public final class 줄편집 {
     }
     static void 기록이동(int 변화량) {
         if (!명령줄) return;
-        if (탐색 == 0 && 변화량 > 0) { 저장길이 = Stødd; for (int 반복자리 = 0; 반복자리 < Stødd; 반복자리++) 저장[반복자리] = 명령해석기.줄[반복자리]; }
+        if (탐색 == 0 && 변화량 > 0) { 저장길이 = Stødd; for (int 반복자리 = 0; 반복자리 < Stødd; 반복자리++) Goym[반복자리] = 명령해석기.줄[반복자리]; }
         int 다음자리 = 탐색 + 변화량; if (다음자리 < 0 || 다음자리 > 기록수) return; 탐색 = 다음자리;
-        if (탐색 == 0) { Stødd = 저장길이; for (int 반복자리 = 0; 반복자리 < Stødd; 반복자리++) 명령해석기.줄[반복자리] = 저장[반복자리]; }
+        if (탐색 == 0) { Stødd = 저장길이; for (int 반복자리 = 0; 반복자리 < Stødd; 반복자리++) 명령해석기.줄[반복자리] = Goym[반복자리]; }
         else { int 보관칸 = (기록끝 + 16 - 탐색) % 16; Stødd = 기록길이[보관칸]; for (int 반복자리 = 0; 반복자리 < Stødd; 반복자리++) 명령해석기.줄[반복자리] = 기록[보관칸 * 1024 + 반복자리]; }
         커서 = Stødd; 다시();
     }
     static void 기록보기() {
         for (int 항목수 = 0; 항목수 < 기록수; 항목수++) {
-            int 보관칸 = (기록끝 + 16 - 기록수 + 항목수) % 16; 단말.수(항목수 + 1); 단말.쓰기("  ");
+            int 보관칸 = (기록끝 + 16 - 기록수 + 항목수) % 16; 단말.tal(항목수 + 1); 단말.쓰기("  ");
             for (int 반복자리 = 0; 반복자리 < 기록길이[보관칸]; 반복자리++) 보드.직렬쓰기(기록[보관칸 * 1024 + 반복자리]); 단말.문자(10);
         }
     }
@@ -75,7 +75,7 @@ public final class 줄편집 {
         if (항목수 < 총수 || 항목수 > 62) return;
         for (int 반복자리 = 0; 반복자리 < 총수; 반복자리++) if (자료배열[시작자리 + 반복자리] != 명령해석기.줄[접두말 + 반복자리]) return;
         후보수++; 후보길이 = 항목수 + 1;
-        for (int 반복자리 = 0; 반복자리 < 항목수; 반복자리++) 후보[반복자리] = 자료배열[시작자리 + 반복자리]; 후보[항목수] = 폴더번호 ? '/' : ' ';
+        for (int 반복자리 = 0; 반복자리 < 항목수; 반복자리++) evni[반복자리] = 자료배열[시작자리 + 반복자리]; evni[항목수] = 폴더번호 ? '/' : ' ';
     }
     static void 완성() {
         if (!명령줄 || 커서 != Stødd) return;
@@ -104,14 +104,14 @@ public final class 줄편집 {
         }
         if (후보수 != 1) { 보드.직렬쓰기(7); return; }
         for (int 반복자리 = 항목수; 반복자리 < 후보길이 && Stødd < 명령해석기.줄.length - 1; 반복자리++) {
-            if (후보[반복자리] == ' ' && 반복자리 != 후보길이 - 1) 명령해석기.줄[Stødd++] = '\\';
-            명령해석기.줄[Stødd++] = 후보[반복자리];
+            if (evni[반복자리] == ' ' && 반복자리 != 후보길이 - 1) 명령해석기.줄[Stødd++] = '\\';
+            명령해석기.줄[Stødd++] = evni[반복자리];
         }
         커서 = Stødd; 다시();
     }
     static int 탈출읽기() {
-        int 시작점 = 보드.밀리초();
-        while (보드.밀리초() - 시작점 < 80) { int 바이트값 = 보드.직렬읽기(); if (바이트값 >= 0) return 바이트값; 보드.양보(); }
+        int 시작점 = 보드.millisekund();
+        while (보드.millisekund() - 시작점 < 80) { int 바이트값 = 보드.직렬읽기(); if (바이트값 >= 0) return 바이트값; 보드.양보(); }
         return -1;
     }
     static void 탈출() {

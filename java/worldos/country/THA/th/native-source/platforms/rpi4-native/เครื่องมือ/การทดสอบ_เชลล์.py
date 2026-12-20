@@ -72,11 +72,11 @@ def เรียกใช้งาน():
             เชลล์('echo recovered | wc -c','10\n')
             เชลล์("python -c 'import jkoros; print(jkoros.read("+'"/작업/แอป_f5044b9b.txt"'+"))'",'456','exit 0')
             เชลล์('cd /; javac Hello.java','Compiled:','exit 0')
-            เชลล์('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in แฟ้ม('/작업/자바.txt')
+            เชลล์('java Hello > /작업/ภาษาจาวา.txt'); assert '안녕하세요'.encode() in แฟ้ม('/작업/ภาษาจาวา.txt')
             เชลล์('cd 작업; echo "echo script > 실행결과" > คําสั่ง.sh; echo "false || echo recovered >> 실행결과" >> คําสั่ง.sh; sh คําสั่ง.sh')
             assert แฟ้ม('실행결과')==b'script\nrecovered\n'
             เชลล์('rm 실행결과; echo "exit 7" > ออก_แอป.sh; sh ออก_แอป.sh; echo $?','7\n')
-            เชลล์('rm ออก_แอป.sh คําสั่ง.sh แอป_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            เชลล์('rm ออก_แอป.sh คําสั่ง.sh แอป_f5044b9b.txt ภาษาจาวา.txt 인사.txt; cd /; rmdir 작업')
             การตรวจสอบความถูกต้อง_รายงาน['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             เชลล์('echo history-proof','history-proof')
             ผลลัพธ์=ส่ง(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert ผลลัพธ์.count('history-proof')>=2, ผลลัพธ์

@@ -1109,12 +1109,12 @@ Vositalar/ishchi_stol_ko_rinish.py	122	client	mijoz
 Vositalar/ishchi_stol_ko_rinish.py	124	thread	작업가닥
 Vositalar/ishchi_stol_ko_rinish.py	124	output	출력결과
 Vositalar/ishchi_stol_ko_rinish.py	124	thread	작업가닥
-Vositalar/ishchi_stol_ko_rinish.py	125	version	판번호
+Vositalar/ishchi_stol_ko_rinish.py	125	version	Versiyasi
 Vositalar/ishchi_stol_ko_rinish.py	125	exact	EXACT_VALUE
 Vositalar/ishchi_stol_ko_rinish.py	125	client	mijoz
-Vositalar/ishchi_stol_ko_rinish.py	126	version	판번호
+Vositalar/ishchi_stol_ko_rinish.py	126	version	Versiyasi
 Vositalar/ishchi_stol_ko_rinish.py	127	server	server_VALUE
-Vositalar/ishchi_stol_ko_rinish.py	127	version	판번호
+Vositalar/ishchi_stol_ko_rinish.py	127	version	Versiyasi
 Vositalar/ishchi_stol_ko_rinish.py	128	security	Xavfsizlik
 Vositalar/ishchi_stol_ko_rinish.py	128	exact	EXACT_VALUE
 Vositalar/ishchi_stol_ko_rinish.py	128	client	mijoz
@@ -1655,8 +1655,8 @@ Vositalar/한글입력.py	13	VOWELS	겹가운뎃소리
 Vositalar/한글입력.py	15	FINALS	겹끝소리
 Vositalar/한글입력.py	18	SPLIT	끝소리가르기
 Vositalar/한글입력.py	18	value	VALUE
-Vositalar/한글입력.py	18	pair	한쌍
-Vositalar/한글입력.py	18	pair	한쌍
+Vositalar/한글입력.py	18	pair	juft
+Vositalar/한글입력.py	18	pair	juft
 Vositalar/한글입력.py	18	value	VALUE
 Vositalar/한글입력.py	18	FINALS	겹끝소리
 Vositalar/한글입력.py	21	Hangul	한글조합
@@ -1751,7 +1751,7 @@ Vositalar/한글입력.py	59	final	끝소리
 Vositalar/한글입력.py	59	char	belgi_ma_lumotlar
 Vositalar/한글입력.py	60	history	tarix
 Vositalar/한글입력.py	61	final	끝소리
-Vositalar/한글입력.py	62	left	왼쪽
+Vositalar/한글입력.py	62	left	soʻl
 Vositalar/한글입력.py	62	right	RIGHT
 Vositalar/한글입력.py	62	SPLIT	끝소리가르기
 Vositalar/한글입력.py	62	final	끝소리
@@ -1760,7 +1760,7 @@ Vositalar/한글입력.py	63	self	자신
 Vositalar/한글입력.py	63	state	holat_kod
 Vositalar/한글입력.py	63	initial	첫소리
 Vositalar/한글입력.py	63	vowel	가운뎃소리
-Vositalar/한글입력.py	63	left	왼쪽
+Vositalar/한글입력.py	63	left	soʻl
 Vositalar/한글입력.py	64	committed	확정글
 Vositalar/한글입력.py	64	self	자신
 Vositalar/한글입력.py	64	text	Matn
@@ -2073,7 +2073,7 @@ Vositalar/통신다리.py	60	packet	꾸러미자료
 Vositalar/통신다리.py	60	packet	꾸러미자료
 Vositalar/통신다리.py	62	trace_packet	전문추적
 Vositalar/통신다리.py	62	self	자신
-Vositalar/통신다리.py	62	direction	방향
+Vositalar/통신다리.py	62	direction	Yoʻnalish
 Vositalar/통신다리.py	62	packet	꾸러미자료
 Vositalar/통신다리.py	63	self	자신
 Vositalar/통신다리.py	63	capture	olish
@@ -2081,7 +2081,7 @@ Vositalar/통신다리.py	63	packet	꾸러미자료
 Vositalar/통신다리.py	64	offset	OFFSET_VALUE
 Vositalar/통신다리.py	64	packet	꾸러미자료
 Vositalar/통신다리.py	65	item	kiritish_VALUE
-Vositalar/통신다리.py	65	direction	방향
+Vositalar/통신다리.py	65	direction	Yoʻnalish
 Vositalar/통신다리.py	65	packet	꾸러미자료
 Vositalar/통신다리.py	65	packet	꾸러미자료
 Vositalar/통신다리.py	66	packet	꾸러미자료
@@ -3467,7 +3467,7 @@ Vositalar/예제시험.py	15	example_echo	예제되돌림서버
 Vositalar/예제시험.py	15	EchoServers	되돌림서버
 Vositalar/예제시험.py	16	run	bajarmoq_buyruq
 Vositalar/예제시험.py	16	ROOT	Project_ildiz
-Vositalar/예제시험.py	19	test_language	test_언어
+Vositalar/예제시험.py	19	test_language	test_Til
 Vositalar/예제시험.py	19	language	Til
 Vositalar/예제시험.py	19	echo	되돌림서버항목
 Vositalar/예제시험.py	19	out	o_lchov_ma_lumotlar
@@ -3813,7 +3813,7 @@ Vositalar/예제시험.py	156	ROOT	Project_ildiz
 Vositalar/예제시험.py	158	EchoServers	되돌림서버
 Vositalar/예제시험.py	158	echo	되돌림서버항목
 Vositalar/예제시험.py	159	language	Til
-Vositalar/예제시험.py	160	test_language	test_언어
+Vositalar/예제시험.py	160	test_language	test_Til
 Vositalar/예제시험.py	160	language	Til
 Vositalar/예제시험.py	160	echo	되돌림서버항목
 Vositalar/예제시험.py	160	out	o_lchov_ma_lumotlar
@@ -4276,7 +4276,7 @@ Vositalar/한글입력시험.py	21	keys	누름열
 Vositalar/한글입력시험.py	21	self	자신
 Vositalar/한글입력시험.py	21	press	글쇠누르기
 Vositalar/한글입력시험.py	21	key	누름값
-Vositalar/한글입력시험.py	23	test_words	test_낱말
+Vositalar/한글입력시험.py	23	test_words	test_Soʻz
 Vositalar/한글입력시험.py	23	self	자신
 Vositalar/한글입력시험.py	24	keys	누름열
 Vositalar/한글입력시험.py	24	expected	예상결과
@@ -4673,12 +4673,12 @@ Vositalar/원격한글시험.py	88	env	환경
 Vositalar/원격한글시험.py	88	window	oyna
 Vositalar/원격한글시험.py	88	out	o_lchov_ma_lumotlar
 Vositalar/원격한글시험.py	89	key	누름값
-Vositalar/원격한글시험.py	91	version	판번호
-Vositalar/원격한글시험.py	93	version	판번호
+Vositalar/원격한글시험.py	91	version	Versiyasi
+Vositalar/원격한글시험.py	93	version	Versiyasi
 Vositalar/원격한글시험.py	93	env	환경
 Vositalar/원격한글시험.py	94	report	tasdiq_hisobot
 Vositalar/원격한글시험.py	94	env	환경
-Vositalar/원격한글시험.py	94	version	판번호
+Vositalar/원격한글시험.py	94	version	Versiyasi
 Vositalar/원격한글시험.py	101	report	tasdiq_hisobot
 Vositalar/원격한글시험.py	101	env	환경
 Vositalar/원격한글시험.py	103	env	환경

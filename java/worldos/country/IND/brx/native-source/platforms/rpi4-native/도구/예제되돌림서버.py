@@ -43,7 +43,7 @@ if __name__=='__main__':
     인수해석기.add_argument('--tcp-port',type=int,default=9000);인수해석기.add_argument('--udp-port',type=int,default=9001)
     인수배열=인수해석기.parse_args()
     with 되돌림서버(인수배열.tcp_port,인수배열.udp_port) as 되돌림서버항목:
-        print('호스트 TCP {}, UDP {} 준비. 게스트 주소: 10.0.2.2. 종료: Ctrl+C'.format(되돌림서버항목.연결접속번호,되돌림서버항목.전문접속번호),flush=True)
+        print('호스트 TCP {}, UDP {} 준비. 게스트 थं: 10.0.2.2. 종료: Ctrl+C'.format(되돌림서버항목.연결접속번호,되돌림서버항목.전문접속번호),flush=True)
         try:
             while True:time.sleep(.2)
         except KeyboardInterrupt:pass

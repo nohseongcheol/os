@@ -11,3 +11,5 @@ int Mai_anfani_da_kwamfuta_Fara(int 전달값) {
 }
 void *memset(void *자료위치, int Daraja, size_t 항목수) { unsigned char *Zangon_ƙarshe_Tarin_bayani = 자료위치; while (항목수--) *Zangon_ƙarshe_Tarin_bayani++ = Daraja; return 자료위치; }
 void *memcpy(void *Zangon_ƙarshe_Tarin_bayani, const void *Zare_Tarin_bayani, size_t 항목수) { unsigned char *첫째값 = Zangon_ƙarshe_Tarin_bayani; const unsigned char *둘째값 = Zare_Tarin_bayani; while (항목수--) *첫째값++ = *둘째값++; return Zangon_ƙarshe_Tarin_bayani; }
+
+extern __typeof__(Mai_anfani_da_kwamfuta_Fara) user_start __attribute__((alias("Mai_anfani_da_kwamfuta_Fara")));

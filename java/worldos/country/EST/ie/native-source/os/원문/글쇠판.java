@@ -8,16 +8,16 @@ public final class 글쇠판 {
     static String 올림 = "\0\0" + "!@#$%^&*()_+\b\tQWERTYUIOP{}\n\0ASDFGHJKL:\"~\0|ZXCVBNM<>?\0*\0 ";
 
     static int 읽기() {
-        int 상태 = 장치.입출력바이트읽기(0x64);
-        if ((상태 & 1) == 0) return -1;
-        int 값 = 장치.입출력바이트읽기(0x60);
-        if ((상태 & 0x20) != 0) return -1;
-        if (값 == 0xe0 || 값 == 0xe1) { 확장 = true; return -1; }
+        int Statu = 장치.입출력바이트읽기(0x64);
+        if ((Statu & 1) == 0) return -1;
+        int Valore = 장치.입출력바이트읽기(0x60);
+        if ((Statu & 0x20) != 0) return -1;
+        if (Valore == 0xe0 || Valore == 0xe1) { 확장 = true; return -1; }
         if (확장) { 확장 = false; return -1; }
-        if (값 == 42 || 값 == 170) { 왼올림 = 값 == 42; return -1; }
-        if (값 == 54 || 값 == 182) { 오른올림 = 값 == 54; return -1; }
-        if (값 >= 기본.length()) return -1;
-        int 문자 = (왼올림 || 오른올림) ? 올림.charAt(값) : 기본.charAt(값);
+        if (Valore == 42 || Valore == 170) { 왼올림 = Valore == 42; return -1; }
+        if (Valore == 54 || Valore == 182) { 오른올림 = Valore == 54; return -1; }
+        if (Valore >= 기본.length()) return -1;
+        int 문자 = (왼올림 || 오른올림) ? 올림.charAt(Valore) : 기본.charAt(Valore);
         return 문자 == 0 ? -1 : 문자;
     }
 }

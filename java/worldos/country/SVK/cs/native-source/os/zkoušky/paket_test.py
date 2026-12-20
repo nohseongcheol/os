@@ -8,7 +8,7 @@ with tempfile.TemporaryDirectory(prefix='jkoros-packet-test-') as 임시:
     Adresář_HODNOTA = Path(임시)
     mez_HODNOTA = Adresář_HODNOTA / '시험장치.java'
     mez_HODNOTA.write_text('''
-class mobilní_HODNOTA { static int timestamp_HODNOTA; static int 밀리초() { return timestamp_HODNOTA++; } static void 잠시양보() {} }
+class mobilní_HODNOTA { static int timestamp_HODNOTA; static int milisekunda() { return timestamp_HODNOTA++; } static void 잠시양보() {} }
 class SMS_Terminál { static void Zápis(String HODNOTA) {} static void zápis_číslo(int HODNOTA) {} }
 class síť_ovladač {
     static int 입출력기준주소 = 1, 송신수, dostat_POČET;

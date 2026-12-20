@@ -24,8 +24,8 @@ public final class 화면마당 {
             if (찾음 < 0) continue;
             for (int 행 = 0; 행 < 7; 행++) {
                 int 위치 = 찾음 * 14 + 행 * 2;
-                int 비트 = 숫자(모양들.charAt(위치)) * 16 + 숫자(모양들.charAt(위치 + 1));
-                for (int 열 = 0; 열 < 5; 열++) if ((비트 & (16 >> 열)) != 0)
+                int Bit = 숫자(모양들.charAt(위치)) * 16 + 숫자(모양들.charAt(위치 + 1));
+                for (int 열 = 0; 열 < 5; 열++) if ((Bit & (16 >> 열)) != 0)
                     핵심.사각형(가로 + 글자 * 12 + 열 * 2, 세로 + 행 * 2, 2, 2, 색);
             }
         }
@@ -58,18 +58,18 @@ public final class 화면마당 {
             if (입력 == 't' || 입력 == 'T') { 명령해석기.터미널(false); return; }
             if (입력 == 'q' || 입력 == 'Q' || 입력 == 27) break;
             if (입력 == 9 || 입력 == 'j') {
-                선택 = (선택 + 1) % 5; 그리기(선택, 상태); 단말.쓰기("GUI FOCUS "); 단말.수(선택); 단말.문자(10);
+                선택 = (선택 + 1) % 5; 그리기(선택, 상태); 단말.쓰기("GUI FOCUS "); 단말.numeru(선택); 단말.문자(10);
             } else if (입력 == 13 || 입력 == 10) {
                 if (선택 == 4) { 명령해석기.터미널(false); return; }
-                int 결과;
-                if (선택 < 2) 결과 = 보드.사용자실행(선택 == 0 ? 0 : 9);
+                int risultatu;
+                if (선택 < 2) risultatu = 보드.사용자실행(선택 == 0 ? 0 : 9);
                 else if (선택 == 2) {
-                    결과 = 명령해석기.예제실행(10, "Hello.java");
-                    if (결과 == 0) 결과 = 명령해석기.예제실행(11, "Hello");
-                } else 결과 = 명령해석기.예제실행(12, "hello.py");
-                상태 = 결과 != 0 ? "PROGRAM FAILED" : 선택 == 0 ? "C++ FILE OK" : 선택 == 1 ? "UDP LOOPBACK OK" : 선택 == 2 ? "JAVA OK" : "MICROPYTHON OK";
+                    risultatu = 명령해석기.예제실행(10, "Hello.java");
+                    if (risultatu == 0) risultatu = 명령해석기.예제실행(11, "Hello");
+                } else risultatu = 명령해석기.예제실행(12, "hello.py");
+                상태 = risultatu != 0 ? "PROGRAM FAILED" : 선택 == 0 ? "C++ FILE OK" : 선택 == 1 ? "UDP LOOPBACK OK" : 선택 == 2 ? "JAVA OK" : "MICROPYTHON OK";
                 그리기(선택, 상태);
-                단말.쓰기("GUI ACTION "); 단말.수(선택); 단말.쓰기(" RESULT "); 단말.수(결과); 단말.문자(10);
+                단말.쓰기("GUI ACTION "); 단말.numeru(선택); 단말.쓰기(" RESULT "); 단말.numeru(risultatu); 단말.문자(10);
             }
         }
         핵심.화면();

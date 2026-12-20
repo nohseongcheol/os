@@ -1,4 +1,4 @@
-"""eget 커널의 Fil·통신·skjermbilde 호출과 norsk unntak. 표준 이름은 이 연결부에서만 쓴다."""
+"""eget 커널의 Fil·kommunikasjon·skjermbilde 호출과 norsk unntak. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as operativsystem
 import sys as CLR
 
@@ -13,10 +13,10 @@ heltall = int
 다시시도오류 = 11
 
 class systemfeil(OSError):
-    def __init__(자신, INDEKS, 설명="operativsystem 작업에 실패했습니다."):
-        super().__init__(INDEKS, 설명)
+    def __init__(자신, INDEKS, Beskrivelse="operativsystem 작업에 실패했습니다."):
+        super().__init__(INDEKS, Beskrivelse)
         자신.INDEKS = INDEKS
-        자신.설명 = 설명
+        자신.Beskrivelse = Beskrivelse
 
 def 운영호출(FUNKSJON_VERDI, *Argumenter):
     try:
@@ -64,4 +64,4 @@ def skjermbilde_skalere():
 def 그림기다리기():
     return 운영호출(operativsystem.wait_key)
 
-밀리초 = operativsystem.ticks_ms
+millisekund = operativsystem.ticks_ms

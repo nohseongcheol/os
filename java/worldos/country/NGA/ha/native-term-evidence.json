@@ -51,5 +51,392 @@
     "etymology_review": "pending",
     "whole_roles": 1242,
     "pending_roles": 2402
+  },
+  "residual_names": {
+    "global_roles": {
+      "둘": "biyu",
+      "밀리초": "millisakan",
+      "색": "launi",
+      "초": "daƙiƙa",
+      "하나": "ɗaya",
+      "거리": "nisa",
+      "까닭": "sila",
+      "나누기": "rabawa",
+      "더하기": "tarawa",
+      "뜻": "ma_ana",
+      "방향": "jiha",
+      "빼기": "deɓewa",
+      "설명": "Kwatanci",
+      "성공": "sa_ida",
+      "셋째": "na_uku",
+      "수량": "yawa",
+      "자바": "Java_programming_language",
+      "파이썬": "Python_programming_language",
+      "test_낱말": "test_kalma",
+      "test_언어": "test_harshe",
+      "계속": "Ci_gaba",
+      "다음": "Na_gaba",
+      "뒤로": "Baya",
+      "판번호": "Nau_i"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "거리": [
+      "nisa",
+      "wikt-native/Hausa"
+    ],
+    "계속": [
+      "Ci gaba",
+      "commonvoice/ha/pages/contribute/common.ftl#continue"
+    ],
+    "글쇠판": [
+      "kibod",
+      "cldr/keyboard"
+    ],
+    "까닭": [
+      "sila",
+      "wikt-native/Hausa"
+    ],
+    "나누기": [
+      "rabawa",
+      "cldr/annotation-➗"
+    ],
+    "다음": [
+      "Na gaba",
+      "commonvoice/ha/pages/demo.ftl#card-button-next"
+    ],
+    "닫기": [
+      "Rufe",
+      "ui/nautilus/7034d1f8cb1ea033"
+    ],
+    "더하기": [
+      "tarawa",
+      "cldr/annotation-➕"
+    ],
+    "둘": [
+      "biyu",
+      "wikt/two"
+    ],
+    "뒤로": [
+      "Baya",
+      "commonvoice/ha/pages/demo.ftl#card-button-back"
+    ],
+    "뜻": [
+      "ma'ana",
+      "wikt-native/Hausa",
+      {
+        "entry_language": "Hausa",
+        "form": "مَعْنَى",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "밀리초": [
+      "millisakan",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "jiha",
+      "wikt-native/Hausa",
+      {
+        "entry_language": "Hausa",
+        "form": "جِهَة",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "빼기": [
+      "deɓewa",
+      "cldr/annotation-➖"
+    ],
+    "색": [
+      "launi",
+      "wd/Q1075",
+      {
+        "entry_language": "Hausa",
+        "form": "لَوْن",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "설명": [
+      "Kwatanci",
+      "ui/nautilus/e12d1cce9c3a0ac3"
+    ],
+    "설정": [
+      "Saituna",
+      "commonvoice/ha/pages/profile/info.ftl#settings"
+    ],
+    "성공": [
+      "sa'ida",
+      "wikt-native/Hausa",
+      {
+        "entry_language": "Hausa",
+        "form": "سَعِيدَة",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "셋째": [
+      "na uku",
+      "plm/28612062/hau-000"
+    ],
+    "수량": [
+      "yawa",
+      "wikt-native/Hausa"
+    ],
+    "연결": [
+      "Haɗi",
+      "ui/nautilus/bfdc4be015b68425"
+    ],
+    "열기": [
+      "Buɗe",
+      "ui/nautilus/762bb841546f6657"
+    ],
+    "자바": [
+      "Java programming language",
+      "wd/Q251"
+    ],
+    "중지": [
+      "Tsai da",
+      "ui/nautilus/4efdc7308a32ade8"
+    ],
+    "초": [
+      "daƙiƙa",
+      "cldr/duration-second",
+      {
+        "entry_language": "Hausa",
+        "form": "دَقِيقَة",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "크기": [
+      "Girma",
+      "ui/nautilus/00d9ea57eea249ec"
+    ],
+    "파이썬": [
+      "Python programming language",
+      "wd/Q28865"
+    ],
+    "판번호": [
+      "Nau'i",
+      "commonvoice/ha/pages/datasets.ftl#dataset-version"
+    ],
+    "하나": [
+      "ɗaya",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Hausa/nisa": {
+      "url": "https://en.wiktionary.org/wiki/nisa#Hausa",
+      "language": "ha"
+    },
+    "commonvoice/ha/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ha/pages/contribute/common.ftl"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/Hausa/sila": {
+      "url": "https://en.wiktionary.org/wiki/sila#Hausa",
+      "language": "ha"
+    },
+    "commonvoice/ha/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ha/pages/demo.ftl"
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/7034d1f8cb1ea033": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기(_C)",
+      "msgid": "_Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "commonvoice/ha/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ha/pages/demo.ftl"
+    },
+    "wikt-native/Hausa/ma'ana": {
+      "url": "https://en.wiktionary.org/wiki/ma%27ana#Hausa",
+      "language": "ha"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Hausa/jiha": {
+      "url": "https://en.wiktionary.org/wiki/jiha#Hausa",
+      "language": "ha"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/nautilus/e12d1cce9c3a0ac3": {
+      "component": "po",
+      "context": "",
+      "korean": "설명",
+      "msgid": "Description",
+      "roles": [
+        "설명"
+      ]
+    },
+    "commonvoice/ha/pages/profile/info.ftl#settings": {
+      "key": "settings",
+      "english": "Settings",
+      "korean": "설정",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ha/pages/profile/info.ftl"
+    },
+    "wikt-native/Hausa/sa'ida": {
+      "url": "https://en.wiktionary.org/wiki/sa%27ida#Hausa",
+      "language": "ha"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt-native/Hausa/yawa": {
+      "url": "https://en.wiktionary.org/wiki/yawa#Hausa",
+      "language": "ha"
+    },
+    "ui/nautilus/bfdc4be015b68425": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_C)",
+      "msgid": "_Connect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/nautilus/762bb841546f6657": {
+      "component": "po",
+      "context": "",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wd/Q251": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q251.json",
+      "revision": 2582093256
+    },
+    "ui/nautilus/4efdc7308a32ade8": {
+      "component": "po",
+      "context": "",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "ui/nautilus/00d9ea57eea249ec": {
+      "component": "po",
+      "context": "",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "wd/Q28865": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q28865.json",
+      "revision": 2579905709
+    },
+    "commonvoice/ha/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ha/pages/datasets.ftl"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_kalma",
+      "subject_role": "단어",
+      "attestation": [
+        "kalma",
+        "wikt-native/Hausa",
+        {
+          "entry_language": "Hausa",
+          "form": "كَلِمَة",
+          "language": "ar",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "wikt-native/Hausa/kalma": {
+          "url": "https://en.wiktionary.org/wiki/kalma#Hausa",
+          "language": "ha"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_harshe",
+      "subject_role": "언어",
+      "attestation": [
+        "harshe",
+        "wikt/language",
+        {
+          "entry_language": "Hausa",
+          "form": "*lis-",
+          "language": "afa-pro",
+          "relation": "derived"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

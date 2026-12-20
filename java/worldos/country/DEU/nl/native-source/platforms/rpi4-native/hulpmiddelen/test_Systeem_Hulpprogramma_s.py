@@ -32,7 +32,7 @@ def starten():
     def Lezen(Naam):
         pad=hulpmiddelen/(naam_tabel.get(Naam,Naam)+'.py');contractwaarde=importlib.util.spec_from_file_location('test_'+Naam,str(pad));module_WAARDE=importlib.util.module_from_spec(contractwaarde);contractwaarde.loader.exec_module(module_WAARDE);return module_WAARDE
     uitvoerbewerking_module=Lezen('Uitvoeren_opdracht');net_module=Lezen('brug_3de4fe3a');opdracht=getattr(uitvoerbewerking_module,naam_tabel.get('opdracht','opdracht'));brug_TYPE=getattr(net_module,naam_tabel.get('brug_3de4fe3a','brug_3de4fe3a'))
-    alias_WAARDE_0a38607b=Instellingen.get('commands',{}).get('aliases',{'ipconfig':'아이피설정','ip':'IP_adres','ping':'test_reactie','route':'경로표','netstat':'통신현황','ps':'작업목록','top':'작업현황','free':'기억현황','df':'저장현황','uptime':'가동시간','poweroff':'전원끄기','help':'hulp_tonen'})
+    alias_WAARDE_0a38607b=Instellingen.get('commands',{}).get('aliases',{'ipconfig':'아이피설정','ip':'IP_adres','ping':'test_reactie','route':'경로표','netstat':'통신현황','ps':'작업목록','top':'작업현황','free':'기억현황','df':'저장현황','uptime':'가동시간','poweroff':'schakelUit','help':'hulp_tonen'})
     sys.path.insert(0,str(Taken_wortel/'tools'))
     from ip_config import read_config
     import ipaddress
@@ -46,18 +46,18 @@ def starten():
     tekstuitvoer=argumenten.output or Taken_wortel/'build/verification/system-tools';tekstuitvoer.mkdir(parents=True,exist_ok=True)
     Rapport_WAARDE={'passed':False,'country':Instellingen.get('country','jkoros'),'linux_loaded':False,'kernel_sha256':hashlib.sha256((Taken_wortel/'build/kernel8.img').read_bytes()).hexdigest(),'checks':[]}
     LOG_RECORD=bytearray();REEKS_WAARDE=[0]
-    with tempfile.TemporaryDirectory(prefix='native-system-') as 임시:
-        controle_pad=Path(임시)/'qmp.sock'
+    with tempfile.TemporaryDirectory(prefix='native-system-') as tijdelijkeWaarde:
+        controle_pad=Path(tijdelijkeWaarde)/'qmp.sock'
         while True:
             with socket.socket() as Search_WAARDE:Search_WAARDE.bind(('127.0.0.1',0));poortnummer=Search_WAARDE.getsockname()[1]
             if not 50000<=poortnummer<=50007:break
         with brug_TYPE(poortnummer,Capture=True,gast_ADRES=ipTestText('10.0.2.20'),host_ADRES='127.0.0.2') as brug_WAARDE:
-            Proces_WAARDE=subprocess.Popen(opdracht()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(controle_pad)]+brug_WAARDE.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
+            Proces_WAARDE=subprocess.Popen(opdracht()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(controle_pad)]+brug_WAARDE.doorgestuurdArgument(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             KIEZEN_item=selectors.DefaultSelector();KIEZEN_item.register(Proces_WAARDE.stdout,selectors.EVENT_READ)
-            def ontvangen(weergeven_WAARDE,starten=0,제한=45):
-                끝=time.monotonic()+제한
+            def ontvangen(weergeven_WAARDE,starten=0,limietwaarde=45):
+                einde=time.monotonic()+limietwaarde
                 while weergeven_WAARDE not in LOG_RECORD[starten:]:
-                    if time.monotonic()>끝 or Proces_WAARDE.poll() is not None:raise AssertionError('Missing '+repr(weergeven_WAARDE)+'\n'+LOG_RECORD[starten:].decode('utf-8','replace'))
+                    if time.monotonic()>einde or Proces_WAARDE.poll() is not None:raise AssertionError('Missing '+repr(weergeven_WAARDE)+'\n'+LOG_RECORD[starten:].decode('utf-8','replace'))
                     for toets_WAARDE,_ in KIEZEN_item.select(.1):
                         gegevens=toets_WAARDE.fileobj.read(65536)
                         if gegevens:LOG_RECORD.extend(gegevens)
@@ -71,15 +71,15 @@ def starten():
                 beëindigen_functie=LOG_RECORD.index(beëindigen_markering,starten)+len(beëindigen_markering)
                 ontvangen(b'jkoros-native> ',beëindigen_functie)
                 return LOG_RECORD[starten:].decode('utf-8','replace').replace('\r\n','\n')
-            def bevestigen(tekst,*값들):
+            def bevestigen(tekst,*waardenreeks):
                 reactie=Shell(tekst)
-                for WAARDE in 값들:assert ipTestText(WAARDE) in reactie,(tekst,WAARDE,reactie)
+                for WAARDE in waardenreeks:assert ipTestText(WAARDE) in reactie,(tekst,WAARDE,reactie)
                 return reactie
             try:
                 ontvangen(b'jkoros-native> ')
                 if not argumenten.poweroff_only:
                     help_WAARDE=bevestigen('help system','ipconfig','ping','ps','top','df','poweroff')
-                    for 별칭 in alias_WAARDE_0a38607b.values():assert 별칭 in help_WAARDE,(별칭,help_WAARDE)
+                    for alternatieveNaam in alias_WAARDE_0a38607b.values():assert alternatieveNaam in help_WAARDE,(alternatieveNaam,help_WAARDE)
                     bevestigen(alias_WAARDE_0a38607b['help']+' system','Network / system')
                     bevestigen('ipconfig','inet 10.0.2.15','netmask 255.255.255.0','gateway 10.0.2.2')
                     bevestigen(alias_WAARDE_0a38607b['ipconfig'],'inet 10.0.2.15');bevestigen('ip addr show','sl0: UP');bevestigen('ifconfig','sl0: UP')
@@ -102,19 +102,19 @@ def starten():
                         client_WAARDE.storbinary('STOR net-state.txt',io.BytesIO(gegevens));OPBRENGST_gegevens=bytearray();client_WAARDE.retrbinary('RETR net-state.txt',OPBRENGST_gegevens.extend);assert OPBRENGST_gegevens==gegevens;client_WAARDE.delete('net-state.txt')
                     bevestigen('ftpd stop','FTP stopped');bevestigen('ipconfig set 10.0.2.15 255.255.255.0 10.0.2.2','inet 10.0.2.15')
                     Rapport_WAARDE['checks'].append('IPv4 validation, real address/link/route changes, ICMP success/timeout, FTP after IP change, socket table')
-                    def 저장값(tekst):
-                        찾음=re.search(r'\nramfs (\d+) (\d+) (\d+) (\d+) (\d+)/64 /',tekst);assert 찾음,tekst;return tuple(map(int,찾음.groups()))
-                    전=저장값(bevestigen('df','RAM only'));bevestigen('echo disk-proof > sys-state.txt');후=저장값(bevestigen(alias_WAARDE_0a38607b['df'],'RAM only'))
-                    assert 후[1]-전[1]==16384 and 후[4]-전[4]==1 and 후[3]-전[3]==11,(전,후)
-                    bevestigen('rm sys-state.txt');assert 저장값(Shell('df'))==전
+                    def opgeslagen(tekst):
+                        gevondenResultaat=re.search(r'\nramfs (\d+) (\d+) (\d+) (\d+) (\d+)/64 /',tekst);assert gevondenResultaat,tekst;return tuple(map(int,gevondenResultaat.groups()))
+                    waardeErvoor=opgeslagen(bevestigen('df','RAM only'));bevestigen('echo disk-proof > sys-state.txt');toestandErna=opgeslagen(bevestigen(alias_WAARDE_0a38607b['df'],'RAM only'))
+                    assert toestandErna[1]-waardeErvoor[1]==16384 and toestandErna[4]-waardeErvoor[4]==1 and toestandErna[3]-waardeErvoor[3]==11,(waardeErvoor,toestandErna)
+                    bevestigen('rm sys-state.txt');assert opgeslagen(Shell('df'))==waardeErvoor
                     Geheugen_WAARDE=bevestigen(alias_WAARDE_0a38607b['free'],'AOT heap KiB total/used/free:','EL0 mapped KiB: 0');hoeveelheid_WAARDE=list(map(int,re.search(r'total/used/free: (\d+)/(\d+)/(\d+)',Geheugen_WAARDE).groups()));assert 0<hoeveelheid_WAARDE[1]<=hoeveelheid_WAARDE[0] and hoeveelheid_WAARDE[1]+hoeveelheid_WAARDE[2]==hoeveelheid_WAARDE[0]
                     bevestigen(alias_WAARDE_0a38607b['ps'],'kernel/shell');bevestigen(alias_WAARDE_0a38607b['uptime'],'seconds')
                     status_info=bevestigen(alias_WAARDE_0a38607b['top']+' -n 2','kernel/shell');assert status_info.count('PID SLOT STATE')==2,status_info
                     # Park a real EL0 editor in terminal 0, inspect it from terminal 1.
                     bevestigen('terminal','TERMINAL READY');starten=len(LOG_RECORD);e_mailen(b'vi process.txt\n');ontvangen(b'NORMAL',starten)
                     starten=len(LOG_RECORD);e_mailen(bytes([30,2,1,0,0,0,0]));ontvangen(b'jkoros-native> ',starten)
-                    invoer_Lijst_f07b3200=bevestigen('ps','SUSPENDED','vi process.txt');찾음=re.search(r'\n(\d+) 0 SUSPENDED (\d+) (\d+) (\d+) vi process.txt',invoer_Lijst_f07b3200);assert 찾음 and int(찾음.group(2))>0,invoer_Lijst_f07b3200
-                    bevestigen('free','EL0 mapped KiB: '+찾음.group(2))
+                    invoer_Lijst_f07b3200=bevestigen('ps','SUSPENDED','vi process.txt');gevondenResultaat=re.search(r'\n(\d+) 0 SUSPENDED (\d+) (\d+) (\d+) vi process.txt',invoer_Lijst_f07b3200);assert gevondenResultaat and int(gevondenResultaat.group(2))>0,invoer_Lijst_f07b3200
+                    bevestigen('free','EL0 mapped KiB: '+gevondenResultaat.group(2))
                     starten=len(LOG_RECORD);e_mailen(b'top\n');ontvangen(b'PID SLOT STATE',starten);e_mailen(b'q');ontvangen(b'jkoros-native> ',starten)
                     # Test a multibyte prefix through the real shell completion path.
                     if alias_WAARDE_0a38607b['df']!='df':

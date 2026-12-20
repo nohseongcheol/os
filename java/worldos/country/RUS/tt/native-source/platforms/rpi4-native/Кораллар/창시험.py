@@ -34,7 +34,7 @@ def эшләтү():
             기다리기(b'jkoros-native> ',0)
             тышча('terminal');дескриптор_вакыйга(.3)
             тышча('mkdir first; cd first; export NAME=one')
-            җибәрү('vi 첫째.py\n'.encode(),b'NORMAL')
+            җибәрү('vi беренче.py\n'.encode(),b'NORMAL')
             җибәрү('i값 = 21\nprint(VALUE * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             тәмамлау_OFFSET=time.monotonic()+3
@@ -42,22 +42,22 @@ def эшләтү():
             җибәрү(ярлык_VALUE(1),b'TERMINAL FOCUS 2');дескриптор_вакыйга(.2)
             assert b'/\r\n' in тышча('pwd')
             тышча('export NAME=two')
-            җибәрү('vi 둘째.txt\n'.encode(),b'NORMAL')
+            җибәрү('vi икенче.txt\n'.encode(),b'NORMAL')
             җибәрү('i두 번째 тәрәз\n'.encode(),b'INSERT')
             җибәрү(чирттерү_төймә(180,12),b'TERMINAL FOCUS 1');дескриптор_вакыйга(.2)
             команда_MODE();җибәрү(b':wq\r')
             assert b'one:/first' in тышча('echo "$NAME:$PWD"')
-            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in тышча('cat 첫째.py')
-            үлчәм=тышча('python 첫째.py');assert b'42\r\n' in үлчәм,үлчәм
+            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in тышча('cat беренче.py')
+            үлчәм=тышча('python беренче.py');assert b'42\r\n' in үлчәм,үлчәм
             # Close the first shell with its actual title-bar X; second editor resumes.
             җибәрү(чирттерү_төймә(560,63),b'TERMINAL FOCUS 2');дескриптор_вакыйга(.2)
             команда_MODE();җибәрү(b':wq\r')
             assert b'two:/' in тышча('echo "$NAME:$PWD"')
-            assert '두 번째 тәрәз'.encode() in тышча('cat 둘째.txt')
+            assert '두 번째 тәрәз'.encode() in тышча('cat икенче.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            җибәрү('vi 둘째.txt\n'.encode(),b'NORMAL');җибәрү(b'xu',b'NORMAL')
+            җибәрү('vi икенче.txt\n'.encode(),b'NORMAL');җибәрү(b'xu',b'NORMAL')
             җибәрү(b'iX',b'INSERT');команда_MODE();җибәрү(b':q\r',b'Unsaved')
-            җибәрү(b':q!\r');assert '두 번째 тәрәз'.encode() in тышча('cat 둘째.txt')
+            җибәрү(b':q!\r');assert '두 번째 тәрәз'.encode() in тышча('cat икенче.txt')
             җибәрү(ярлык_VALUE(1),b'TERMINAL FOCUS 1');дескриптор_вакыйга(.2)
             җибәрү(ярлык_VALUE(1),b'TERMINAL FOCUS 3');дескриптор_вакыйга(.2)
             җибәрү(ярлык_VALUE(1),b'TERMINAL FOCUS 4');дескриптор_вакыйга(.2)

@@ -27,14 +27,14 @@ public final class Workspace {
         return messages.getProperty(key, key);
     }
 
-    private void append(String text) {
+    private void append(String Tekst) {
         SwingUtilities.invokeLater(() -> {
-            output.append(text);
+            output.append(Tekst);
             output.setCaretPosition(output.getDocument().getLength());
         });
     }
 
-    private void error(Exception exception) {
+    private void Gwall(Exception exception) {
         append(label("error") + ": " + exception.toString() + "\n");
     }
 
@@ -48,17 +48,17 @@ public final class Workspace {
         try {
             source.setText(Files.readString(directory.resolve(path.getText()), StandardCharsets.UTF_8));
             source.setCaretPosition(0);
-        } catch (Exception exception) { error(exception); }
+        } catch (Exception exception) { Gwall(exception); }
     }
 
-    private boolean save() {
+    private boolean Gwitha_an_chanjyow() {
         try {
-            Path file = directory.resolve(path.getText()).normalize();
-            Files.createDirectories(file.getParent());
-            Files.writeString(file, source.getText(), StandardCharsets.UTF_8);
-            append(label("save") + ": " + file + "\n");
+            Path Restren = directory.resolve(path.getText()).normalize();
+            Files.createDirectories(Restren.getParent());
+            Files.writeString(Restren, source.getText(), StandardCharsets.UTF_8);
+            append(label("save") + ": " + Restren + "\n");
             return true;
-        } catch (Exception exception) { error(exception); return false; }
+        } catch (Exception exception) { Gwall(exception); return false; }
     }
 
     private int execute(List<String> command) throws Exception {
@@ -74,25 +74,25 @@ public final class Workspace {
     }
 
     private void compile(boolean run) {
-        if (!save()) return;
-        String file = directory.resolve(path.getText()).toString();
+        if (!Gwitha_an_chanjyow()) return;
+        String Restren = directory.resolve(path.getText()).toString();
         String className = name.getText().trim();
-        String text = arguments.getText();
+        String Tekst = arguments.getText();
         worker.submit(() -> {
             try {
                 Files.createDirectories(directory.resolve("classes"));
                 int result = execute(Arrays.asList("javac", "-encoding", "UTF-8", "-cp", "/opt/worldos/edition.jar",
-                        "-d", directory.resolve("classes").toString(), file));
+                        "-d", directory.resolve("classes").toString(), Restren));
                 if (run && result == 0) {
                     List<String> command = new ArrayList<>(Arrays.asList("java", "-cp", directory.resolve("classes")
                             + File.pathSeparator + "/opt/worldos/edition.jar", className));
-                    StreamTokenizer parser = new StreamTokenizer(new StringReader(text));
+                    StreamTokenizer parser = new StreamTokenizer(new StringReader(Tekst));
                     parser.resetSyntax(); parser.wordChars(33, 65535); parser.whitespaceChars(0, 32);
                     parser.quoteChar('"'); parser.quoteChar('\'');
                     while (parser.nextToken() != StreamTokenizer.TT_EOF) command.add(parser.sval);
                     execute(command);
                 }
-            } catch (Exception exception) { error(exception); }
+            } catch (Exception exception) { Gwall(exception); }
         });
     }
 
@@ -107,7 +107,7 @@ public final class Workspace {
     private void terminal() {
         try { new ProcessBuilder("xterm", "-fa", "monospace", "-fs", "12", "-e", "/bin/sh")
                 .directory(directory.toFile()).start(); }
-        catch (Exception exception) { error(exception); }
+        catch (Exception exception) { Gwall(exception); }
     }
 
     private void choose() {
@@ -135,21 +135,21 @@ public final class Workspace {
         output.setFont(new Font("Monospaced", Font.PLAIN, 14));
         output.setEditable(false);
         JPanel panel = new JPanel(new GridLayout(0, 1));
-        JPanel file = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        file.add(new JLabel(label("file"))); file.add(path);
-        panel.add(file);
-        JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        button(toolbar, "open", () -> choose());
-        button(toolbar, "save", () -> save());
-        button(toolbar, "compile", () -> compile(false));
-        button(toolbar, "run", () -> compile(true));
-        button(toolbar, "stop", () -> stop());
-        button(toolbar, "terminal", () -> terminal());
-        panel.add(toolbar);
-        JPanel settings = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        settings.add(new JLabel(label("class"))); settings.add(name);
-        settings.add(new JLabel(label("arguments"))); settings.add(arguments);
-        panel.add(settings);
+        JPanel Restren = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        Restren.add(new JLabel(label("file"))); Restren.add(path);
+        panel.add(Restren);
+        JPanel Toulvar_golegi = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        button(Toulvar_golegi, "open", () -> choose());
+        button(Toulvar_golegi, "save", () -> Gwitha_an_chanjyow());
+        button(Toulvar_golegi, "compile", () -> compile(false));
+        button(Toulvar_golegi, "run", () -> compile(true));
+        button(Toulvar_golegi, "stop", () -> stop());
+        button(Toulvar_golegi, "terminal", () -> terminal());
+        panel.add(Toulvar_golegi);
+        JPanel Settyansow = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        Settyansow.add(new JLabel(label("class"))); Settyansow.add(name);
+        Settyansow.add(new JLabel(label("arguments"))); Settyansow.add(arguments);
+        panel.add(Settyansow);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(source), new JScrollPane(output));
         split.setResizeWeight(0.72);
         window.add(panel, BorderLayout.NORTH);
@@ -159,8 +159,8 @@ public final class Workspace {
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         source.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         output.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
-        Dimension size = Toolkit.getDefaultToolkit().getScreenSize();
-        window.setSize(Math.min(1240, size.width - 40), Math.min(760, size.height - 60));
+        Dimension Myns = Toolkit.getDefaultToolkit().getScreenSize();
+        window.setSize(Math.min(1240, Myns.width - 40), Math.min(760, Myns.height - 60));
         window.setLocationRelativeTo(null);
         window.setVisible(true);
         load();

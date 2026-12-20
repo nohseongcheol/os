@@ -16,7 +16,7 @@ from 예제되돌림서버 import aidas_Serveriai
 from Vykdyti_komanda import Project_šaknis
 
 
-def test_언어(Kalba,aidas_serveris_įrašas,KR_duomenys):
+def test_Kalba(Kalba,aidas_serveris_įrašas,KR_duomenys):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));failo_perdavimas_prievado_numeris=임시자원.getsockname()[1]
     Procesas=subprocess.Popen(['python3',str(Project_šaknis/'Įrankiai/Vykdyti_komanda.py'),'--desktop','--network','--port','0','--ftp-port',str(failo_perdavimas_prievado_numeris)],
@@ -107,13 +107,13 @@ def test_언어(Kalba,aidas_serveris_įrašas,KR_duomenys):
         elif Kalba=='c':
             for Pavadinimas_2,전달값,예상결과 in [('Išvestis','', 'C Išvestis: 안녕하세요 😀'),('Failas','',예상파일),
                     ('네트워크',' '+str(aidas_serveris_įrašas.UDP_jungtis),'C 네트워크 patvirtinti: UDP 한글')]:
-                Vykdyti_komanda('cc '+Pavadinimas_2+'예제.c -o Vykdyti_komanda','Compiled native ARM64 ELF:')
+                Vykdyti_komanda('cc '+Pavadinimas_2+'Pavyzdžiai.c -o Vykdyti_komanda','Compiled native ARM64 ELF:')
                 Vykdyti_komanda('./Vykdyti_komanda'+전달값,예상결과)
             Vykdyti_komanda('cc PiešimoPavyzdys.c -o Vykdyti_komanda','Compiled native ARM64 ELF:');grafiniai_elementai_komanda='./Vykdyti_komanda'
         else:
             for Pavadinimas_2,전달값,예상결과 in [('Išvestis','','PYTHON Išvestis: 안녕하세요 😀'),('Failas','',예상파일),
                     ('네트워크',' '+str(aidas_serveris_įrašas.UDP_jungtis),'PYTHON 네트워크 patvirtinti: UDP 한글')]:
-                Vykdyti_komanda('python '+Pavadinimas_2+'예제.py'+전달값,예상결과)
+                Vykdyti_komanda('python '+Pavadinimas_2+'Pavyzdžiai.py'+전달값,예상결과)
             grafiniai_elementai_komanda='python PiešimoPavyzdys.py'
         Start_piešinys=Start_OFFSET(grafiniai_elementai_komanda)
         Tekstas=gauti_žinutė('그림을 확인한 ATGAL_VALUE Enter를 누르세요.\r\n'.encode(),Start_piešinys)
@@ -130,7 +130,7 @@ def test_언어(Kalba,aidas_serveris_įrašas,KR_duomenys):
         assert 'exit 0' in gauti_žinutė(b'jkoros-native> ',Start_piešinys)
         if Kalba=='java':
             Start_langas=Start_OFFSET('java LangoPavyzdys')
-            gauti_žinutė('GUI 예제 Parengti: LangoPavyzdys'.encode(),Start_langas)
+            gauti_žinutė('GUI Pavyzdžiai Parengti: LangoPavyzdys'.encode(),Start_langas)
             def spustelėti_VALUE(가로,segmentas_padėtis):
                 for mygtukas in (1,0):klientas.sendall(struct.pack('>BBHH',5,mygtukas,가로,segmentas_padėtis))
             time.sleep(.3)
@@ -176,7 +176,7 @@ def Paleisti():
     try:
         with aidas_Serveriai() as aidas_serveris_įrašas:
             for Kalba in ('java','c','python'):
-                test_언어(Kalba,aidas_serveris_įrašas,KR_duomenys);tikrinimas_pranešti['languages'].append(Kalba)
+                test_Kalba(Kalba,aidas_serveris_įrašas,KR_duomenys);tikrinimas_pranešti['languages'].append(Kalba)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert aidas_serveris_įrašas.수신됨==[(sritis_VALUE,duomenys.encode()) for sritis_VALUE,duomenys in 예상결과],aidas_serveris_įrašas.수신됨
             tikrinimas_pranešti['host_network_payloads']=[{'protocol':sritis_VALUE,'text':duomenys.decode()} for sritis_VALUE,duomenys in aidas_serveris_įrašas.수신됨]

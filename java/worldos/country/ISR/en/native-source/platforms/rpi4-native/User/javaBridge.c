@@ -238,3 +238,28 @@ machineWord toolGuiText(machineWord identifierValue,machineWord arrayValue,machi
     for(machineWord ordinalIndex=0;ordinalIndex<itemCount;ordinalIndex++){unsigned characterEncoding=originalAddress[ordinalIndex+1];if(characterEncoding>=0xd800&&characterEncoding<=0xdbff&&ordinalIndex+1<itemCount){unsigned lowValue=originalAddress[++ordinalIndex+1];if(lowValue<0xdc00||lowValue>0xdfff)return (uint32_t)-22;characterEncoding=0x10000+((characterEncoding-0xd800)<<10)+lowValue-0xdc00;}if(entryCount==127)return (uint32_t)-22;data[entryCount++]=characterEncoding;}
     return (uint32_t)userInvoke(21,identifierValue,(machineWord)data,entryCount,0,0,0);
 }
+
+extern __typeof__(kernelPanic) kernel_panic __attribute__((alias("kernelPanic")));
+extern __typeof__(toolArgc) tool_argc __attribute__((alias("toolArgc")));
+extern __typeof__(toolArgument) tool_argument __attribute__((alias("toolArgument")));
+extern __typeof__(toolCharacter) tool_character __attribute__((alias("toolCharacter")));
+extern __typeof__(toolClose) tool_close __attribute__((alias("toolClose")));
+extern __typeof__(toolConnect) tool_connect __attribute__((alias("toolConnect")));
+extern __typeof__(toolGraphicsWait) tool_graphics_wait __attribute__((alias("toolGraphicsWait")));
+extern __typeof__(toolGui) tool_gui __attribute__((alias("toolGui")));
+extern __typeof__(toolGuiText) tool_gui_text __attribute__((alias("toolGuiText")));
+extern __typeof__(toolKind) tool_kind __attribute__((alias("toolKind")));
+extern __typeof__(toolMillis) tool_millis __attribute__((alias("toolMillis")));
+extern __typeof__(toolOpen) tool_open __attribute__((alias("toolOpen")));
+extern __typeof__(toolPrint) tool_print __attribute__((alias("toolPrint")));
+extern __typeof__(toolRead) tool_read __attribute__((alias("toolRead")));
+extern __typeof__(toolReadByte) tool_read_byte __attribute__((alias("toolReadByte")));
+extern __typeof__(toolRectangle) tool_rectangle __attribute__((alias("toolRectangle")));
+extern __typeof__(toolStream) tool_stream __attribute__((alias("toolStream")));
+extern __typeof__(toolUdpOpen) tool_udp_open __attribute__((alias("toolUdpOpen")));
+extern __typeof__(toolUdpPort) tool_udp_port __attribute__((alias("toolUdpPort")));
+extern __typeof__(toolUdpRecv) tool_udp_recv __attribute__((alias("toolUdpRecv")));
+extern __typeof__(toolUdpSend) tool_udp_send __attribute__((alias("toolUdpSend")));
+extern __typeof__(toolUdpSendAddress) tool_udp_send_address __attribute__((alias("toolUdpSendAddress")));
+extern __typeof__(toolWrite) tool_write __attribute__((alias("toolWrite")));
+extern __typeof__(toolWriteByte) tool_write_byte __attribute__((alias("toolWriteByte")));

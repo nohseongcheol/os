@@ -11,14 +11,14 @@ import time
 paikka = Path(__file__).resolve().parents[1]
 
 
-def 기다리기(검사, 설명, 제한=15):
-    끝 = time.monotonic() + 제한
+def 기다리기(검사, Kuvaus, Rajattu_määrä=15):
+    끝 = time.monotonic() + Rajattu_määrä
     while time.monotonic() < 끝:
         TULOS = 검사()
         if TULOS:
             return TULOS
         time.sleep(0.05)
-    raise AssertionError('AIKA_ARVO 초과: ' + 설명)
+    raise AssertionError('AIKA_ARVO 초과: ' + Kuvaus)
 
 
 def testit(종류):
@@ -67,7 +67,7 @@ def testit(종류):
 
             기다리기(lambda: esittelyt('READY'), 종류 + ' koneen_käynnistys')
             assert b'JAVA SELFTEST PASS' in LOG_TIETUE
-            assert '자바 기계어 ydin_ARVO Suorita_2'.encode() in LOG_TIETUE
+            assert 'Java 기계어 ydin_ARVO Suorita_2'.encode() in LOG_TIETUE
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')

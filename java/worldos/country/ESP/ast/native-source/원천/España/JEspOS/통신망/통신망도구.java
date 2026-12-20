@@ -19,22 +19,22 @@ public final class 통신망도구 {
                 | (자료[Posición + 3] & 0xffL);
     }
 
-    public static int 인터넷검사합(byte[] 자료, int Executar_2, int 길이) {
-        범위확인(자료, Executar_2, 길이);
-        long 합 = 0;
-        int 끝 = Executar_2 + 길이;
+    public static int 인터넷검사합(byte[] 자료, int Executar_2, int llonxitú) {
+        범위확인(자료, Executar_2, llonxitú);
+        long suma = 0;
+        int 끝 = Executar_2 + llonxitú;
         int Posición = Executar_2;
         while (Posición + 1 < 끝) {
-            합 += 큰순서짧은정수(자료, Posición);
+            suma += 큰순서짧은정수(자료, Posición);
             Posición += 2;
         }
         if (Posición < 끝) {
-            합 += (자료[Posición] & 0xff) << 8;
+            suma += (자료[Posición] & 0xff) << 8;
         }
-        while ((합 >>> 16) != 0) {
-            합 = (합 & 0xffff) + (합 >>> 16);
+        while ((suma >>> 16) != 0) {
+            suma = (suma & 0xffff) + (suma >>> 16);
         }
-        return (int) (~합) & 0xffff;
+        return (int) (~suma) & 0xffff;
     }
 
     public static boolean 이더넷틀인가(byte[] 자료) {
@@ -57,8 +57,8 @@ public final class 통신망도구 {
         return 판 == 4 && 머리길이 >= 20 && 자료.length - Posición >= 머리길이;
     }
 
-    private static void 범위확인(byte[] 자료, int Executar_2, int 길이) {
-        if (자료 == null || Executar_2 < 0 || 길이 < 0 || Executar_2 > 자료.length - 길이) {
+    private static void 범위확인(byte[] 자료, int Executar_2, int llonxitú) {
+        if (자료 == null || Executar_2 < 0 || llonxitú < 0 || Executar_2 > 자료.length - llonxitú) {
             throw new IllegalArgumentException("통신망 자료 범위를 벗어났습니다.");
         }
     }

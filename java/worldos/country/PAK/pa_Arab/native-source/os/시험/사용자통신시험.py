@@ -16,7 +16,7 @@ import time
 
 
 class مجازی_مشین:
-    def __init__(self, راہ, 종류='elf', نیٹ_ورک_قدر=True, 저장매체=None):
+    def __init__(self, راہ, قسم='elf', نیٹ_ورک_قدر=True, 저장매체=None):
         self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
         ڈائریکٹری_قدر = Path(self.임시.name)
         self.لاگ_صف = bytearray()
@@ -27,7 +27,7 @@ class مجازی_مشین:
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(مانیٹر_راہ) + ',server,nowait']
         حکم += ['-netdev', 'user,id=net0', '-device', 'rtl8139,netdev=net0'] if نیٹ_ورک_قدر else ['-net', 'none']
-        حکم += ['-kernel', str(راہ)] if 종류 == 'elf' else ['-cdrom', str(راہ), '-boot', 'd']
+        حکم += ['-kernel', str(راہ)] if قسم == 'elf' else ['-cdrom', str(راہ), '-boot', 'd']
         if 저장매체 is not None:
             حکم += ['-drive', 'file=' + str(저장매체) + ',format=raw,if=ide,index=0']
         self.عمل_قدر = subprocess.Popen(حکم, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -63,11 +63,11 @@ class مجازی_مشین:
     def حکم(self, سٹرنگ_قدر, 기대):
         چلاؤ = len(self.لاگ_صف)
         self.직렬.sendall((سٹرنگ_قدر + '\n').encode())
-        결과 = self.기다림('jkoros> ', چلاؤ)
+        نَتِیجَہ = self.기다림('jkoros> ', چلاؤ)
         for 문구 in 기대:
-            assert 문구 in 결과, (سٹرنگ_قدر, 문구, 결과)
-        assert 'PANIC' not in 결과, 결과
-        return 결과
+            assert 문구 in نَتِیجَہ, (سٹرنگ_قدر, 문구, نَتِیجَہ)
+        assert 'PANIC' not in نَتِیجَہ, نَتِیجَہ
+        return نَتِیجَہ
 
     def بند_کرو(self):
         self.직렬.close()
@@ -168,7 +168,7 @@ def 보호커널(ڈائریکٹری_قدر):
 
 
 def نفاذ_کرو_حکم():
-    결과 = {}
+    نَتِیجَہ = {}
     سرور_قدر = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     سرور_قدر.bind(('127.0.0.1', 0))
     سرور_قدر.settimeout(0.1)
@@ -184,8 +184,8 @@ def نفاذ_کرو_حکم():
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            مشین = مجازی_مشین(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+        for قسم in ('elf', 'iso'):
+            مشین = مجازی_مشین(위치 / ('build/kernel.elf' if قسم == 'elf' else 'build/kernel.iso'), قسم)
             try:
                 مشین.حکم('apps', ['hello', 'udp', 'netcheck', 'stress'])
                 مشین.حکم('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
@@ -198,8 +198,8 @@ def نفاذ_کرو_حکم():
                 مشین.حکم('run stress {}'.format(دہانہ_قدر), ['UDP STRESS PASS', 'Exit: 0'])
                 مشین.حکم('run udp 10.0.2.2 {} drop-me'.format(دہانہ_قدر), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 مشین.حکم('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                결과[종류] = مشین.لاگ_صف.decode('utf-8', 'replace')
-                print('PASS: {} صارف ELF/ring 3/인수/UDP مہمان_b78e430d 왕복/시간 초과/شیل 복귀'.format(종류), flush=True)
+                نَتِیجَہ[قسم] = مشین.لاگ_صف.decode('utf-8', 'replace')
+                print('PASS: {} صارف ELF/ring 3/인수/UDP مہمان_b78e430d 왕복/시간 초과/شیل 복귀'.format(قسم), flush=True)
             finally:
                 try: مشین.حکم('net', [])
                 except Exception: pass
@@ -210,7 +210,7 @@ def نفاذ_کرو_حکم():
             مشین.حکم('net', ['NET unavailable'])
             مشین.حکم('run udp 10.0.2.2 9 hello', ['UDP OPEN FAILED', 'Exit: 3'])
             مشین.حکم('run hello', ['USER MODE ring 3', 'Exit: 0'])
-            결과['no_nic'] = مشین.لاگ_صف.decode()
+            نَتِیجَہ['no_nic'] = مشین.لاگ_صف.decode()
         finally: مشین.بند_کرو()
         with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as 임시:
             مشین = مجازی_مشین(보호커널(Path(임시)), نیٹ_ورک_قدر=False)
@@ -219,7 +219,7 @@ def نفاذ_کرو_حکم():
                                    ('spin', 124), ('badelf', -8), ('badentry', -8), ('badtable', -8), ('badsize', -8)]:
                     مشین.حکم('run ' + ناں, ['Exit: ' + str(حالت_قدر)])
                     مشین.حکم('run hello', ['USER MODE ring 3', 'Exit: 0'])
-                결과['protection'] = مشین.لاگ_صف.decode()
+                نَتِیجَہ['protection'] = مشین.لاگ_صف.decode()
                 print('PASS: صارف میموری_کوائف/포트 격리, 잘못된 پوائنٹر/ELF, CPU 예외, 무한 تکرار_قدر 제한', flush=True)
             finally:
                 (위치 / 'build/보호시험-last.log').write_bytes(مشین.لاگ_صف)
@@ -228,8 +228,8 @@ def نفاذ_کرو_حکم():
         خارج_کرو_ایپ.set()
         일꾼.join(timeout=2)
         سرور_قدر.close()
-    결과['host_udp_received'] = [{'length': len(کوائف), 'sha256': hashlib.sha256(کوائف).hexdigest()} for کوائف in 받은것]
-    (위치 / 'build/사용자통신시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    نَتِیجَہ['host_udp_received'] = [{'length': len(کوائف), 'sha256': hashlib.sha256(کوائف).hexdigest()} for کوائف in 받은것]
+    (위치 / 'build/사용자통신시험.json').write_text(json.dumps(نَتِیجَہ, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

@@ -29,13 +29,13 @@ public final class prozor_sesija {
         int Dalje_položaj = (사건번호 & 15) - 1; if (Dalje_položaj < 0) Dalje_položaj = 0;
         if (Pripremi[Dalje_položaj] == 0) for (int Loop_INDEX = 0; Loop_INDEX < 30000; Loop_INDEX++) 보관[Dalje_položaj * 30000 + Loop_INDEX] = 0;
         redovno_artikl = Dalje_položaj; tražiti_položaj(redovno_artikl, false); pano.Terminal(100 + redovno_artikl); 이어읽기 = true;
-        단말.Zapisuj("\nTERMINAL FOCUS "); 단말.수(redovno_artikl + 1); 단말.문자(10);
+        terminal.Zapisuj("\nTERMINAL FOCUS "); terminal.broj(redovno_artikl + 1); terminal.문자(10);
     }
     static boolean 재개() {
         if (pano.kontrola_korisnik_program(16 + redovno_artikl) == 0) return false;
         셸입출력.대화허용 = true; 셸입출력.Pokreni(false, false); pano.입출력전환(1);
         int 처리값 = pano.kontrola_korisnik_program(redovno_artikl); 셸입출력.끝();
-        if (처리값 != -1005) { 이어읽기 = false; ljuska_sintaksa.Stanje_VALUE = 처리값 < 0 ? 126 : 처리값; 단말.Zapisuj("exit "); 단말.수(처리값); 단말.문자(10); pano.Terminal(3); }
+        if (처리값 != -1005) { 이어읽기 = false; ljuska_sintaksa.Stanje_VALUE = 처리값 < 0 ? 126 : 처리값; terminal.Zapisuj("exit "); terminal.broj(처리값); terminal.문자(10); pano.Terminal(3); }
         return true;
     }
 }

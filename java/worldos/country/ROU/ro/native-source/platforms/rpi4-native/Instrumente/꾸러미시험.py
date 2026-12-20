@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 propriu 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 intrare·RAM 되돌림을 propriu 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -46,9 +46,9 @@ def verifica_gazdă():
 
 
 def 빈접속번호():
-    with socket.socket() as 소켓:
-        소켓.bind(('127.0.0.1', 0))
-        return 소켓.getsockname()[1]
+    with socket.socket() as Socket:
+        Socket.bind(('127.0.0.1', 0))
+        return Socket.getsockname()[1]
 
 
 def Pornește():
@@ -62,15 +62,15 @@ def Pornește():
     KR_cale.mkdir(parents=True, exist_ok=True)
     Stocare_cale = KR_cale/'cache'
     Stocare_cale.mkdir(exist_ok=True)
-    # real_date PyPI 배포 Fișier. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
+    # real_date PyPI Distribuție Fișier. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
     set_depozit(Project_rădăcină/'build/pip-cache').Pregătiți('micropython-bisect==3.3.3')
     for 꼬리 in ('.archive', '.json'):
         shutil.copyfile(str(Project_rădăcină/'build/pip-cache'/('micropython-bisect==3.3.3'+꼬리)), str(Stocare_cale/('micropython-bisect==3.3.3'+꼬리)))
     실물기록 = json.loads((Stocare_cale/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Nume, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,SECOND_operand):\n return 가+SECOND_operand\n'}),
-            ('jkoros-space', {'space%d.py' % 수: 'VALUE=1\n' for 수 in range(4)}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .sămădaș import plus\n', '검증꾸러미/sămădaș.py': 'def plus(가,SECOND_operand):\n return 가+SECOND_operand\n'}),
+            ('jkoros-space', {'space%d.py' % număr: 'VALUE=1\n' for număr in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         date = 시험휠(Nume, 파일들)
         (Stocare_cale/(Nume+'==1.0.archive')).write_bytes(date)
@@ -92,9 +92,9 @@ def Pornește():
             if time.monotonic() > 끝 or Proces.poll() is not None:
                 raise AssertionError('게스트 replică 없음: '+Conținut_VALUE.decode('utf-8','replace'))
             for intrare_VALUE, _ in selector_a916db4e.select(.1):
-                조각 = intrare_VALUE.fileobj.read(4096)
-                Conținut_VALUE.extend(조각)
-                transcriere.extend(조각)
+                crâmpei = intrare_VALUE.fileobj.read(4096)
+                Conținut_VALUE.extend(crâmpei)
+                transcriere.extend(crâmpei)
         return Conținut_VALUE.decode('utf-8', 'replace').replace('\r\n','\n')
     def shell(Comandă, afișa_VALUE=b'jkoros-native> '):
         Proces.stdin.write(Comandă.encode()+b'\n')
@@ -113,17 +113,17 @@ def Pornește():
     try:
         기다리기()
         executa_comandă('pip --help', 'MicroPython sursă_arborescență 설치기')
-        Upload_Fișiere('오류시험.py', (Project_rădăcină/'시험/PYTHON/한국어오류시험.py').read_bytes())
+        Upload_Fișiere('오류시험.py', (Project_rădăcină/'Teste/PYTHON/한국어오류시험.py').read_bytes())
         executa_comandă('python 오류시험.py', 'Română Fișier excepție verifica')
         executa_comandă('pip install micropython-bisect==3.3.3 --port '+str(număr_port), 'instala_VALUE 완료: micropython-bisect 3.3.3')
         executa_comandă('python -c \'from bisect import insort as 순서대로넣기; VALUE=[1,5]; 순서대로넣기(VALUE,3); print(VALUE)\'', '[1, 3, 5]')
         executa_comandă('python -m pip list', 'micropython-bisect 3.3.3')
         executa_comandă('pip install micropython-bisect==3.3.3 --port '+str(număr_port), '이미 설치됨:')
         executa_comandă('pip install jkoros-fixture==1.0 --port '+str(număr_port), 'instala_VALUE 완료: jkoros-fixture')
-        executa_comandă('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        executa_comandă('python -c \'from 검증꾸러미 import plus; print(plus(20,22))\'', '\n42\n')
         executa_comandă('pip install jkoros-syntax==1.0 --port '+str(număr_port), 'set eroare:', 1)
         executa_comandă('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 eroare 보존")\'', '구문 eroare 보존')
-        Upload_Fișiere('공간시험.py', (Project_rădăcină/'시험/PYTHON/꾸러미공간시험.py').read_bytes())
+        Upload_Fișiere('공간시험.py', (Project_rădăcină/'Teste/PYTHON/꾸러미공간시험.py').read_bytes())
         executa_comandă('python 공간시험.py '+str(număr_port), 'set adresa_regiune 부족 restitui_punte verifica')
         executa_comandă('pip uninstall jkoros-fixture', 'elimina_intrare 완료: jkoros-fixture')
         executa_comandă('pip uninstall micropython-bisect', 'elimina_intrare 완료: micropython-bisect')

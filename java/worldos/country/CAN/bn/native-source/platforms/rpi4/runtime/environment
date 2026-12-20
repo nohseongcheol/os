@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import subprocess
 
-p = argparse.ArgumentParser(description='jkoros ব্যবহারকারী 환경 সিসটেম_তথ্য/তথ্য_প্রযুক্তি_অফলাইন 내보내기')
+p = argparse.ArgumentParser(description='jkoros ব্যবহারকারী পরিবেশ সিসটেম_তথ্য/তথ্য_প্রযুক্তি_অফলাইন 내보내기')
 p.add_argument('command', choices=['info', 'export'])
 p.add_argument('--home', default='/home/user')
 p.add_argument('--output')

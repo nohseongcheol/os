@@ -16,9 +16,9 @@ public class 네트워크예제 {
             Ulanish.TANAFFUS(700);
             byte[] xabar = 문자.부호화("JAVA TCP Uzbek\n");
             Ulanish.출력().Yozish(xabar);
-            입력흐름 입력 = Ulanish.입력();
+            입력흐름 Kiritish = Ulanish.Kiritish();
             for (int 수 = 0; 수 < 문자.bayt_COUNT(xabar); 수++) {
-                검사.참인지(입력.Oʻqish() == (xabar[수] & 255), "TCP javob_berish 불일치");
+                검사.참인지(Kiritish.Oʻqish() == (xabar[수] & 255), "TCP javob_berish 불일치");
             }
         } finally { Ulanish.Yopish(); }
         전문통로 종단 = 전문통로.Ochish(0);

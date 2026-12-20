@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Programmeringsspråket_Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -38,16 +38,16 @@ public class 통합시험 {
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
         try (ServerSocket tenar_VALUE = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> svare = 일꾼.submit(() -> {
-                try (Socket 소켓 = tenar_VALUE.accept()) {
-                    BufferedReader Les = new BufferedReader(new InputStreamReader(소켓.getInputStream()));
+                try (Socket Socket = tenar_VALUE.accept()) {
+                    BufferedReader Les = new BufferedReader(new InputStreamReader(Socket.getInputStream()));
                     String linje;
                     while ((linje = Les.readLine()) != null && !linje.isEmpty()) {}
                     byte[] brødtekst = 문자.부호화(Tekst);
-                    소켓.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + brødtekst.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
-                    소켓.getOutputStream().write(brødtekst);
+                    Socket.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + brødtekst.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
+                    Socket.getOutputStream().write(brødtekst);
                 } catch (IOException FEIL) { throw new UncheckedIOException(FEIL); }
             });
-            stadfeste(통신.TAKE_VALUE(URI.create("http://127.0.0.1:" + tenar_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(Tekst), "HTTP_TCP");
+            stadfeste(kommunikasjon.TAKE_VALUE(URI.create("http://127.0.0.1:" + tenar_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(Tekst), "HTTP_TCP");
             svare.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         stadfeste(new ProcessBuilder("/bin/echo", "Prosess_VALUE").start().waitFor() == 0, "PROCESS");

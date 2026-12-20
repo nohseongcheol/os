@@ -3,7 +3,7 @@ package LSO.JLsoOS.핵심;
 
 import LSO.JLsoOS.기억공간.기억공간관리자;
 import LSO.JLsoOS.기억공간.쪽관리자;
-import LSO.JLsoOS.입력.입력관리자;
+import LSO.JLsoOS.Siphakamiso.입력관리자;
 import LSO.JLsoOS.작업.과정;
 import LSO.JLsoOS.작업.배정기;
 import LSO.JLsoOS.체계호출.체계호출;

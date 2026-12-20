@@ -4,5 +4,5 @@ package Svenska.eget;
 public abstract class skärmbild_element {
     public native String läsa_SMS();
     public native void skriva_SMS(String text);
-    public native void 자리정하기(int 가로, int bransch_placera, int 폭, int 높이);
+    public native void 자리정하기(int 가로, int bransch_placera, int 폭, int höjd);
 }

@@ -19,7 +19,7 @@ def Изврши_команда(Укрштенице_Текст):
 def Покрени():
     анализатор_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     анализатор_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 потврдити')
-    анализатор_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
+    анализатор_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 Измени·컴파일한 libassh.a 사용')
     анализатор_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     анализатор_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     Аргументи = анализатор_48ee4b1b.parse_args()

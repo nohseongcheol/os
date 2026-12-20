@@ -3,7 +3,7 @@ package MOZ.JMozOS.핵심;
 
 import MOZ.JMozOS.기억공간.기억공간관리자;
 import MOZ.JMozOS.기억공간.쪽관리자;
-import MOZ.JMozOS.입력.입력관리자;
+import MOZ.JMozOS.Xinghenisiwa.입력관리자;
 import MOZ.JMozOS.작업.과정;
 import MOZ.JMozOS.작업.배정기;
 import MOZ.JMozOS.체계호출.체계호출;

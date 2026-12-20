@@ -23,6 +23,6 @@ Isi_Zulu·표준 구조체는 16바이트 ABI 배치를 공유하지만 서로 �
 lwIP TCP/UDP와 QEMU UART SLIP 연결을 사용한다. ulwazi_ngokwenzekile_imininingwane Pi 4 GENET 드라이버는 미지원이다.
 소켓도 ulwazi_ngokwenzekile_imininingwane umsebenzi_inani `vala_ifayela`로 닫는다.
 
-[사용법·구조·한계](../../platforms/rpi4-native/README.md), [umsebenzisi ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ Ihele 예제](../../platforms/rpi4-native/umsebenzisi/파일예제.cpp), [UDP 루프백 예제](../../platforms/rpi4-native/umsebenzisi/통신예제.cpp), [기존 ikhenela_inani 내부 호출 시험](../../platforms/rpi4-native/시험/파일호출.cpp)을 참고한다.
+[사용법·구조·한계](../../platforms/rpi4-native/README.md), [umsebenzisi ABI](../../platforms/rpi4-native/USER-ABI.md), [EL0 C++ Ihele umzekelo](../../platforms/rpi4-native/umsebenzisi/파일예제.cpp), [UDP 루프백 umzekelo](../../platforms/rpi4-native/umsebenzisi/통신예제.cpp), [기존 ikhenela_inani 내부 호출 시험](../../platforms/rpi4-native/시험/파일호출.cpp)을 참고한다.
 
-C11/C++11의 한글 isivezi_inani·헤더 사용, SDK akha_isistimu, ELF 업로드·yenza_umyalo, Iphutha/부분 i_I_O 처리는 [한글 개발 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 통신 예제](../../platforms/rpi4-native/예제/한글코딩/Stream_inani.c)도 제공한다.
+C11/C++11의 한글 isivezi_inani·헤더 사용, SDK akha_isistimu, ELF 업로드·yenza_umyalo, Iphutha/부분 i_I_O 처리는 [한글 개발 매뉴얼](../../platforms/rpi4-native/DEVELOPMENT-KO.md)에 정리했다. [C 연결형 Ukuxoxisana umzekelo](../../platforms/rpi4-native/umzekelo/한글코딩/Stream_inani.c)도 제공한다.

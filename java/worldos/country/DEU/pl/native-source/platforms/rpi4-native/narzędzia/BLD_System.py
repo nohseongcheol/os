@@ -58,7 +58,7 @@ def Uruchom_2():
         if symbol_WARTOŚĆ.startswith('jstream_') or symbol_WARTOŚĆ.startswith('jnet_') and symbol_WARTOŚĆ not in ('jnet_put', 'jnet_get'):
             eksportować_tabela[symbol_WARTOŚĆ.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = eksportować_tabela.pop(symbol_WARTOŚĆ)
     예제들 = ['public final class pakiet { public static void Przygotuj() {']
-    for ścieżka_2 in sorted((Project_korzeń / '예제').iterdir()):
+    for ścieżka_2 in sorted((Project_korzeń / 'przykład').iterdir()):
         if ścieżka_2.is_file():
             예제들.append('polecenie_interpreter.statyczny_Plik(%s, %s);' %
                 (json.dumps(ścieżka_2.name), json.dumps(ścieżka_2.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def Uruchom_2():
         Klasa_ścieżka = Path(작업경로)
         Wykonaj_polecenie(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', Klasa_ścieżka, '-sourcepath', Klasa_ścieżka, '-d', Klasa_ścieżka] + sorted((Project_korzeń / 'plik_źródłowy').glob('*.java')) + [BLD_ścieżka / 'pakiet.java', BLD_ścieżka / '예제꾸러미.java'])
-        # nazwa_pliku·powłoka·Okno 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # nazwa_pliku·powłoka·Okno 세션·통신과 Java ekran 합성 배열을 모두 수용한다.
         argument_TABLICA = ['sh', repozytorium_korzeń / 'compiler/미리번역.sh', '--entry', 'jądro.Uruchom_2', '--heap-words', '1048576', '-o', BLD_ścieżka / 'kernel-java.c']
         for symbol_WARTOŚĆ, metoda_wpis in sorted(eksportować_tabela.items()):
             argument_TABLICA += ['--export', symbol_WARTOŚĆ + '=' + metoda_wpis]

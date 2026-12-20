@@ -36,7 +36,7 @@ extern int käyttäjä_anna(uintptr_t aloituskohta, uintptr_t pinomuisti, uintpt
 extern void käyttäjä_palauttaa(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t juuri_OSOITE[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t keskipiste[4][512] __attribute__((aligned(4096)));
 static uint64_t page_luettelo[käyttäjä_page_LASKE] __attribute__((aligned(4096)));
 static uint8_t oikeudet_luettelo[käyttäjä_page_LASKE];
 static int Aktiivinen, tiedostoluettelo[16], 리눅스규약;
@@ -101,22 +101,22 @@ static void Seis_AIKAKATKAISU(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void alku_AIKAKATKAISU(void) {
-    uint64_t 간격 = TAAJUUS * 2, ota_käyttöön = 1;
-    määräaika_AIKA = Kello_ARVO() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(ota_käyttöön) : "memory");
+    uint64_t Välit = TAAJUUS * 2, ota_käyttöön = 1;
+    määräaika_AIKA = Kello_ARVO() + Välit;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(Välit), "r"(ota_käyttöön) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned tietolohko = 0; tietolohko < 4; tietolohko++) {
-        juuri_OSOITE[tietolohko] = (uintptr_t)가운데[tietolohko] | 3;
+        juuri_OSOITE[tietolohko] = (uintptr_t)keskipiste[tietolohko] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t OSOITE = ((uintptr_t)tietolohko << 30) | ((uintptr_t)순번 << 21);
-            가운데[tietolohko][순번] = OSOITE | 1 | pääsy_merkintä | käyttäjä_ei_Suorita;
-            if (OSOITE >= 0xfc000000ul) 가운데[tietolohko][순번] |= ei_Suorita_lupa; // Device-nGnRnE
-            else 가운데[tietolohko][순번] |= normaali_Muisti; // Normal, non-cacheable
+            keskipiste[tietolohko][순번] = OSOITE | 1 | pääsy_merkintä | käyttäjä_ei_Suorita;
+            if (OSOITE >= 0xfc000000ul) keskipiste[tietolohko][순번] |= ei_Suorita_lupa; // Device-nGnRnE
+            else keskipiste[tietolohko][순번] |= normaali_Muisti; // Normal, non-cacheable
         }
     }
     for (unsigned SEKUNNIT_ARVO = 0; SEKUNNIT_ARVO < käyttäjä_page_LASKE / 512; SEKUNNIT_ARVO++)
-        가운데[0][(käyttäjä_PERUS >> 21) + SEKUNNIT_ARVO] = (uintptr_t)(page_luettelo + SEKUNNIT_ARVO * 512) | 3;
+        keskipiste[0][(käyttäjä_PERUS >> 21) + SEKUNNIT_ARVO] = (uintptr_t)(page_luettelo + SEKUNNIT_ARVO * 512) | 3;
     for (unsigned 순번 = 0; 순번 < käyttäjä_page_LASKE; 순번++) page_luettelo[순번] = (käyttäjä_PERUS + 순번 * sivukoko) | ydin_page;
     uint64_t Muisti_määrite_rekisteri = 0x4400, OSOITE_Käännös_ohjain = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -363,7 +363,7 @@ static intptr_t alkuperäinen_Järjestelmä_KUTSU(käyttäjä_kuva *Tiedosto_mer
         TULOS=(int32_t)보드글자읽기();
         if(TULOS==-4096)return TULOS;
         alku_AIKAKATKAISU();return TULOS<0?-11:TULOS;
-    case 17: { // 유한한 협력 odottaa_ARVO: 통신 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
+    case 17: { // 유한한 협력 odottaa_ARVO: kommunikaatio 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
         if (첫째값 > 100) return -22;
         uint64_t lopettaa_puhelu_AIKA = Kello_ARVO() + TAAJUUS * 첫째값 / 1000;
         do { 통신망살피기(); 파일전송살피기(); __asm__ volatile("yield"); } while (Kello_ARVO() < lopettaa_puhelu_AIKA);
@@ -384,7 +384,7 @@ static intptr_t alkuperäinen_Järjestelmä_KUTSU(käyttäjä_kuva *Tiedosto_mer
     case 21:
         if(merkkikoodi>127)return -22;if(!käyttäjä_alue(SEKUNNIT_ARVO,merkkikoodi*sizeof(uint32_t),0))return -14;
         return 화면글(omistaja_objekti,첫째값,(const uint32_t *)SEKUNNIT_ARVO,merkkikoodi);
-    case 22: // 화면 Koko kysely_ARVO: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // kuvaruutu Koko kysely_ARVO: 0=leveys, 1=korkeus. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t alkuperäinen_Järjestelmä_KUTSU(käyttäjä_kuva *Tiedosto_mer
 }
 #include "리눅스호환.inc"
 static intptr_t järjestelmäkutsu(käyttäjä_kuva *Tiedosto_merkintä) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(Tiedosto_merkintä) : alkuperäinen_Järjestelmä_KUTSU(Tiedosto_merkintä);
 }
 static void palauttaa_ydin(käyttäjä_kuva *Tiedosto_merkintä, int TULOS) {
@@ -581,3 +581,14 @@ uintptr_t Taulu_käyttäjä_vahvista(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].data, 잘못된실행항목들[순번].Koko) != käyttäjä_suoritettava_tiedosto_virhe) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(Taulu_käyttäjä_Tiedosto) board_user_file __attribute__((alias("Taulu_käyttäjä_Tiedosto")));
+extern __typeof__(Taulu_käyttäjä_suorittaa) board_user_run __attribute__((alias("Taulu_käyttäjä_suorittaa")));
+extern __typeof__(Taulu_käyttäjä_vahvista) board_user_validate __attribute__((alias("Taulu_käyttäjä_vahvista")));
+extern __typeof__(Taulu_käyttäjän_ohjausobjekti) board_user_control __attribute__((alias("Taulu_käyttäjän_ohjausobjekti")));
+extern __typeof__(käyttäjäpoikkeus) user_exception __attribute__((alias("käyttäjäpoikkeus")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

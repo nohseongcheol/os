@@ -34,7 +34,7 @@ static int 서술자(unsigned identifikator_VALUE,int*forretningsmål){
 }
 static void attributt(void){unsigned vare_COUNT=절반값();for(unsigned 순번=0;순번<vare_COUNT&&!informasjonsteknologi_ugyldig;순번++){절반값();unsigned Storleik=가득참();TAKE_VALUE(Storleik);}}
 static int 해석하기(void){
-    if(가득참()!=0xcafebabe)return -1;unsigned mindreårig_versjon=절반값(),판번호=절반값();if(mindreårig_versjon||판번호<45||판번호>52)return -1;
+    if(가득참()!=0xcafebabe)return -1;unsigned mindreårig_versjon=절반값(),Versjon=절반값();if(mindreårig_versjon||Versjon<45||Versjon>52)return -1;
     konstant_pulje=절반값();if(konstant_pulje<1||konstant_pulje>512)return -1;
     for(unsigned 순번=1;순번<konstant_pulje&&!informasjonsteknologi_ugyldig;순번++){
         Merke_Liste[순번]=byte_data();switch(Merke_Liste[순번]){
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Namn){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",oppføring_p);
     return informasjonsteknologi_ugyldig?0:Tekst;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

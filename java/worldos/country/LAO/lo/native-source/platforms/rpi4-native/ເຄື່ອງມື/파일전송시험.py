@@ -84,7 +84,7 @@ def ແລ່ນ():
             ຂໍ້ຄວາມ = ເຊລ('./인사.jar 세상')
             assert 'JAR ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ: 세상' in ຂໍ້ຄວາມ and 'exit 0' in ຂໍ້ຄວາມ, ຂໍ້ຄວາມ
             ໃຊ້ໄດ້_ລາຍງານ['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct ຂໍ້ມູນ { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct ຂໍ້ມູນ ຄ່າ = {합(10), 1.25}; if (ຄ່າ.수 != 55 || ຄ່າ.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = ສ້າງ_ຟາຍ("cc.txt", ອ່ານ_ຂຽນ | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; ຂຽນ_ຟາຍ_ຂໍ້ມູນ(문서, 인사, sizeof(인사)-1); ປິດ_ຟາຍ(문서); ຂຽນ_ຟາຍ_ຂໍ້ມູນ(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct ຂໍ້ມູນ { int 수; double 비율; };\nint ຜົນລວມ(int n) { return n ? n + ຜົນລວມ(n-1) : 0; }\nint main(void) { struct ຂໍ້ມູນ ຄ່າ = {ຜົນລວມ(10), 1.25}; if (ຄ່າ.수 != 55 || ຄ່າ.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = ສ້າງ_ຟາຍ("cc.txt", ອ່ານ_ຂຽນ | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; ຂຽນ_ຟາຍ_ຂໍ້ມູນ(문서, 인사, sizeof(인사)-1); ປິດ_ຟາຍ(문서); ຂຽນ_ຟາຍ_ຂໍ້ມູນ(1, 인사, sizeof(인사)-1); return 0; }\n'
             ຟາຍ_ໂອນ_ການເຊື່ອມຕໍ່.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             ຂໍ້ຄວາມ = ເຊລ('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in ຂໍ້ຄວາມ and 'exit 0' in ຂໍ້ຄວາມ, ຂໍ້ຄວາມ
             ຂໍ້ຄວາມ = ເຊລ('run 한글.elf'); assert 'CC NATIVE PASS' in ຂໍ້ຄວາມ and 'exit 0' in ຂໍ້ຄວາມ, ຂໍ້ຄວາມ
@@ -103,8 +103,8 @@ def ແລ່ນ():
             ຂໍ້ຄວາມ=ເຊລ('run --linux 리눅스인사 한글인수');assert 예상결과+'exit 0' in ຂໍ້ຄວາມ,ຂໍ້ຄວາມ
             assert 'LINUX ELF FILE IO' in ເຊລ('cat linux.txt')
             ຟາຍ_ໂອນ_ການເຊື່ອມຕໍ່.delete('리눅스인사');ຟາຍ_ໂອນ_ການເຊື່ອມຕໍ່.delete('linux.txt')
-            ຟາຍ_ໂອນ_ການເຊື່ອມຕໍ່.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in ເຊລ('./거짓.elf');ຟາຍ_ໂອນ_ການເຊື່ອມຕໍ່.delete('거짓.elf')
+            ຟາຍ_ໂອນ_ການເຊື່ອມຕໍ່.storbinary('STOR ຜິດ.elf',io.BytesIO(b'plain text'))
+            assert '실행할 수 없습니다:' in ເຊລ('./ຜິດ.elf');ຟາຍ_ໂອນ_ການເຊື່ອມຕໍ່.delete('ຜິດ.elf')
             ໃຊ້ໄດ້_ລາຍງານ['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as 되돌림서버항목:
                 통신원문 = ມາດຕະການ_ຂໍ້ມູນ/'바깥통신.java'
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] ແຫຼ່ງທີ່ມາ = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<ແຫຼ່ງທີ່ມາ.length;i++) if (ເຊື່ອມຕໍ່.getInputStream().read() != (ແຫຼ່ງທີ່ມາ[i]&255)) throw new RuntimeException("TCP mismatch");
  ເຊື່ອມຕໍ່.close();
- DatagramSocket 종단 = 한국어.자체.통신.ສ້າງ(0); 한국어.자체.통신.대기시간(종단, 500);
- 한국어.자체.통신.ສົ່ງ(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!한국어.자체.통신.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket 종단 = 한국어.자체.ການຕິດຕໍ່.ສ້າງ(0); 한국어.자체.ການຕິດຕໍ່.대기시간(종단, 500);
+ 한국어.자체.ການຕິດຕໍ່.ສົ່ງ(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!한국어.자체.ການຕິດຕໍ່.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  종단.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(ໂຄງ_ການ_ເລກຮາກ/'build/java-library/classes'),'-d',str(ມາດຕະການ_ຂໍ້ມູນ),str(통신원문)])
@@ -131,9 +131,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             서버원문=ມາດຕະການ_ຂໍ້ມູນ/'서버시험.java'
             서버원문.write_text('''import java.net.*; public class 서버시험 {
  public static void main(String[] args) throws Exception {
-  ServerSocket 서버 = new ServerSocket(9300); DatagramSocket 종단 = new DatagramSocket(9301);
-  System.out.println("SERVER READY"); Socket ແຂກ_ຄ່າ = 서버.accept();
-  ແຂກ_ຄ່າ.getOutputStream().write(ແຂກ_ຄ່າ.getInputStream().read()+1); ແຂກ_ຄ່າ.close(); 서버.close();
+  ServerSocket ເຊີຟເວີ = new ServerSocket(9300); DatagramSocket 종단 = new DatagramSocket(9301);
+  System.out.println("SERVER READY"); Socket ແຂກ_ຄ່າ = ເຊີຟເວີ.accept();
+  ແຂກ_ຄ່າ.getOutputStream().write(ແຂກ_ຄ່າ.getInputStream().read()+1); ແຂກ_ຄ່າ.close(); ເຊີຟເວີ.close();
   byte[] ເນື້ອໃນ_ຄ່າ_cb0f2404 = new byte[8]; DatagramPacket 전문 = new DatagramPacket(ເນື້ອໃນ_ຄ່າ_cb0f2404, ເນື້ອໃນ_ຄ່າ_cb0f2404.length); 종단.receive(전문);
   종단.send(전문); 종단.close(); System.out.println("INBOUND TCP UDP PASS");
  }
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             ຂໍ້ຄວາມ=수신하기();assert 'INBOUND TCP UDP PASS' in ຂໍ້ຄວາມ and 'exit 0' in ຂໍ້ຄວາມ,ຂໍ້ຄວາມ
             ໃຊ້ໄດ້_ລາຍງານ['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             ຟາຍ_ໂອນ_ການເຊື່ອມຕໍ່.delete('서버시험.class')
-            명령열 = 'public class 빛 { public static void main(String[] 인수) throws Exception { int 합 = 0; int 수 = 1; while (수 <= 10) { 합 = 합 + 수; 수 = 수 + 1; } 한국어.자체.출력.수쓰기(합); 한국어.자체.ຟາຍ.ຂຽນ("aot.txt", "한글 AOT ຟາຍ 😀"); 한국어.자체.출력.ຂຽນ_ສາຍ(한국어.자체.ຟາຍ.읽기("aot.txt")); } }'
+            명령열 = 'public class 빛 { public static void main(String[] 인수) throws Exception { int ຜົນລວມ = 0; int 수 = 1; while (수 <= 10) { ຜົນລວມ = ຜົນລວມ + 수; 수 = 수 + 1; } 한국어.자체.출력.수쓰기(ຜົນລວມ); 한국어.자체.ຟາຍ.ຂຽນ("aot.txt", "한글 AOT ຟາຍ 😀"); 한국어.자체.출력.ຂຽນ_ສາຍ(한국어.자체.ຟາຍ.읽기("aot.txt")); } }'
             ຟາຍ_ໂອນ_ການເຊື່ອມຕໍ່.storbinary('STOR 빛.java', io.BytesIO(명령열.encode()))
             ຂໍ້ຄວາມ = ເຊລ('javac 빛.java'); assert 'exit 0' in ຂໍ້ຄວາມ and 'Compiled:' in ຂໍ້ຄວາມ, ຂໍ້ຄວາມ
             ຂໍ້ຄວາມ = ເຊລ('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in ຂໍ້ຄວາມ and 'exit 0' in ຂໍ້ຄວາມ, ຂໍ້ຄວາມ
@@ -169,9 +169,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             ກໍານົດເອງ_ແຫຼ່ງທີ່ມາ=ມາດຕະການ_ຂໍ້ມູນ/'정적시험.java'
             ກໍານົດເອງ_ແຫຼ່ງທີ່ມາ.write_text('''public class 정적시험 {
  static int ໂຄງ_ການ_ເລກຮາກ = 3;
- static int 합(int n) { return n == 0 ? 0 : n + 합(n-1); }
+ static int ຜົນລວມ(int n) { return n == 0 ? 0 : n + ຜົນລວມ(n-1); }
  public static void main(String[] 인수) {
-  int[] ຄ່າ = new int[] {ໂຄງ_ການ_ເລກຮາກ, 합(10)};
+  int[] ຄ່າ = new int[] {ໂຄງ_ການ_ເລກຮາກ, ຜົນລວມ(10)};
   System.out.println(ຄ່າ[0] + ຄ່າ[1]); System.out.println(인수[0]);
  }
 }''',encoding='utf-8')

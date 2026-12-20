@@ -1,0 +1,18 @@
+// Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
+package 한국어.ଜାଭା;
+
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+public final class 작업 {
+    private 작업() {}
+    public static Thread ଚଳାନ୍ତୁ(String ନାମ, Runnable କାମ) {
+        Thread ଧାରା_ମୂଲ୍ୟ = new Thread(କାମ, ନାମ);
+        ଧାରା_ମୂଲ୍ୟ.start();
+        return ଧାରା_ମୂଲ୍ୟ;
+    }
+    public static void 기다리기(Thread ଧାରା_ମୂଲ୍ୟ) throws InterruptedException { ଧାରା_ମୂଲ୍ୟ.join(); }
+    public static void 쉬기(long ମିଲିସେକେଣ୍ଡ) throws InterruptedException { Thread.sleep(ମିଲିସେକେଣ୍ଡ); }
+    /** 호출자가 shutdown()으로 자원을 반환해야 한다. */
+    public static ExecutorService 작업대(int 가닥수) { return Executors.newFixedThreadPool(가닥수); }
+}

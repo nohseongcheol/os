@@ -78,13 +78,13 @@ public final class 체계호출 {
             }
             if (!주기억파일체계.이름검사(주기억파일체계.이름, 길이)) return -22;
             if (번호 == 20) {
-                int 파일 = 주기억파일체계.찾기(주기억파일체계.이름, 길이);
-                if (파일 < 0) return 파일;
-                int 크기 = 주기억파일체계.크기들[파일];
-                if (크기 > 자료크기) return -90;
-                int 주소 = 장치.파일기억() + 파일 * 주기억파일체계.최대크기;
-                for (int 수 = 0; 수 < 크기; 수++) 실행관리.수쓰기(나 + 4 + 수 * 4, 장치.기억읽기(주소 + 수));
-                return 크기;
+                int Abruozdielis = 주기억파일체계.찾기(주기억파일체계.이름, 길이);
+                if (Abruozdielis < 0) return Abruozdielis;
+                int Dėdloms = 주기억파일체계.크기들[Abruozdielis];
+                if (Dėdloms > 자료크기) return -90;
+                int 주소 = 장치.파일기억() + Abruozdielis * 주기억파일체계.최대크기;
+                for (int 수 = 0; 수 < Dėdloms; 수++) 실행관리.수쓰기(나 + 4 + 수 * 4, 장치.기억읽기(주소 + 수));
+                return Dėdloms;
             }
             if (다 < 0 || 다 > 자료크기) return -22;
             if (다 > 주기억파일체계.최대크기) return -90;

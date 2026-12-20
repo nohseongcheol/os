@@ -3,7 +3,7 @@ package Noreg.JNorOS.kjerne;
 
 import Noreg.JNorOS.기억공간.Minne_leiar;
 import Noreg.JNorOS.기억공간.side_leiar;
-import Noreg.JNorOS.입력.입력관리자;
+import Noreg.JNorOS.Inndata.입력관리자;
 import Noreg.JNorOS.작업.Prosess_VALUE;
 import Noreg.JNorOS.작업.Planleggjar;
 import Noreg.JNorOS.체계호출.체계호출;
@@ -12,7 +12,7 @@ import Noreg.JNorOS.filsystem.filsystem;
 
 /** Java 관리 커널의 조립과 시작을 담당한다. */
 public final class kjerne {
-    private final 하드웨어 mobil_VALUE;
+    private final maskinvare mobil_VALUE;
     private final Minne_leiar 기억공간 = new Minne_leiar(32 * 1024 * 1024);
     private final side_leiar 쪽관리 = new side_leiar();
     private final filsystem filsystem = new filsystem();
@@ -21,7 +21,7 @@ public final class kjerne {
     private final Prosess_VALUE 첫과정;
     private final 체계호출 체계호출;
 
-    public kjerne(하드웨어 mobil_VALUE) {
+    public kjerne(maskinvare mobil_VALUE) {
         this.mobil_VALUE = mobil_VALUE;
         첫과정 = Planleggjar.첫과정(new 파일서술자표(filsystem));
         체계호출 = new 체계호출(filsystem, 쪽관리, Planleggjar, mobil_VALUE, 입력관리);

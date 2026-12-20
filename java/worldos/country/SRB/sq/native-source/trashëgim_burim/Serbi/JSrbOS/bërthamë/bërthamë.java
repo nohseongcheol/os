@@ -3,7 +3,7 @@ package Serbi.JSrbOS.bërthamë;
 
 import Serbi.JSrbOS.기억공간.Memorie_menaxher;
 import Serbi.JSrbOS.기억공간.faqe_menaxher;
-import Serbi.JSrbOS.입력.입력관리자;
+import Serbi.JSrbOS.Hyrje.입력관리자;
 import Serbi.JSrbOS.작업.Proces_VALUE;
 import Serbi.JSrbOS.작업.Planifikuesi;
 import Serbi.JSrbOS.체계호출.체계호출;

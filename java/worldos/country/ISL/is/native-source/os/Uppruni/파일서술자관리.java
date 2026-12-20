@@ -5,7 +5,7 @@ public final class 파일서술자관리 {
     static final int les_skrifheimild_flagg = 2, stofna_færsla = 64, 독점생성 = 128, hreinsa_Innihald = 512;
     static final int 이어쓰기 = 1024, 기다리지않기 = 2048, 실행시닫기 = 524288;
     static int[] opið_hald = new int[서술자한도], 서술자설정 = new int[서술자한도];
-    static int[] 종류 = new int[서술자한도], markmið = new int[서술자한도];
+    static int[] stíll = new int[서술자한도], markmið = new int[서술자한도];
     static int[] skrá_staða_2aa21a9a = new int[서술자한도], opið_Stillingar = new int[서술자한도], tilvísun_COUNT = new int[서술자한도];
     static int[] Net_hald = new int[서술자한도], 수신대기밀리초 = new int[서술자한도];
     static int[] slóð_heiti = new int[64], flytja_gögn = new int[1024];
@@ -24,7 +24,7 @@ public final class 파일서술자관리 {
     }
     static int Tengjast(int 서술자, int 기술, int 파일종류, int skrá_markmið, int Stillingar) {
         opið_hald[서술자] = 기술 + 1; 서술자설정[서술자] = (Stillingar & 실행시닫기) != 0 ? 1 : 0;
-        종류[기술] = 파일종류; markmið[기술] = skrá_markmið; tilvísun_COUNT[기술] = 1;
+        stíll[기술] = 파일종류; markmið[기술] = skrá_markmið; tilvísun_COUNT[기술] = 1;
         opið_Stillingar[기술] = Stillingar & (3 | 이어쓰기 | 기다리지않기); skrá_staða_2aa21a9a[기술] = 0;
         Net_hald[기술] = 0; 수신대기밀리초[기술] = 0;
         return 서술자;
@@ -42,9 +42,9 @@ public final class 파일서술자관리 {
         opið_hald[서술자] = 0; 서술자설정[서술자] = 0;
         tilvísun_COUNT[기술]--;
         if (tilvísun_COUNT[기술] == 0) {
-            if (종류[기술] == 2) Minni_skrárkerfi.opið_COUNT[markmið[기술]]--;
-            if (종류[기술] == 3 && Net_hald[기술] != 0) Net_bunki.Loka(Net_hald[기술]);
-            종류[기술] = 0;
+            if (stíll[기술] == 2) Minni_skrárkerfi.opið_COUNT[markmið[기술]]--;
+            if (stíll[기술] == 3 && Net_hald[기술] != 0) Net_bunki.Loka(Net_hald[기술]);
+            stíll[기술] = 0;
         }
         return 0;
     }
@@ -88,8 +88,8 @@ public final class 파일서술자관리 {
         if (lengd_VALUE < 0) return -22;
         if (lengd_VALUE == 0) return 0;
         if (!실행관리.miðlaskrá(gögn_slóð, lengd_VALUE)) return -14;
-        if (종류[기술] == 3) return 자료전문받기(서술자, gögn_slóð, lengd_VALUE, 0, 0);
-        if (종류[기술] == 1) {
+        if (stíll[기술] == 3) return 자료전문받기(서술자, gögn_slóð, lengd_VALUE, 0, 0);
+        if (stíll[기술] == 1) {
             int RECEIVED_COUNT = 0;
             while (RECEIVED_COUNT < lengd_VALUE) {
                 int VALUE = SMS_Endastöð.직렬읽기();
@@ -119,8 +119,8 @@ public final class 파일서술자관리 {
         if (lengd_VALUE < 0) return -22;
         if (lengd_VALUE == 0) return 0;
         if (!실행관리.miðlaskrá(gögn_slóð, lengd_VALUE)) return -14;
-        if (종류[기술] == 3) return -89; // 연결하지 않은 자료전문 종단점에는 endastaður_VALUE 주소가 필요하다.
-        if (종류[기술] == 1) {
+        if (stíll[기술] == 3) return -89; // 연결하지 않은 자료전문 종단점에는 endastaður_VALUE 주소가 필요하다.
+        if (stíll[기술] == 1) {
             if (lengd_VALUE > 16384) lengd_VALUE = 16384;
             for (int INDEX = 0; INDEX < lengd_VALUE; INDEX++) {
                 int VALUE = tæki_VALUE.기억읽기(gögn_slóð + INDEX);
@@ -142,7 +142,7 @@ public final class 파일서술자관리 {
     static int leita_skrá(int 서술자, int OFFSET_VALUE, int verk_rót) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        if (종류[기술] != 2) return -29;
+        if (stíll[기술] != 2) return -29;
         if (verk_rót < 0 || verk_rót > 2) return -22;
         int veggfóður_VALUE = verk_rót == 0 ? 0 : (verk_rót == 1 ? skrá_staða_2aa21a9a[기술] : Minni_skrárkerfi.breyta_stærð_Listi[markmið[기술]]);
         if (OFFSET_VALUE > 0 && veggfóður_VALUE > 2147483647 - OFFSET_VALUE) return -75;
@@ -171,7 +171,7 @@ public final class 파일서술자관리 {
     static int sett_skrá_lengd(int 서술자, int lengd_VALUE) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        if (종류[기술] != 2 || (opið_Stillingar[기술] & 3) == 0 || lengd_VALUE < 0) return -22;
+        if (stíll[기술] != 2 || (opið_Stillingar[기술] & 3) == 0 || lengd_VALUE < 0) return -22;
         if (lengd_VALUE > Minni_skrárkerfi.최대크기) return -27;
         int Skrá = markmið[기술], slóð = tæki_VALUE.skrá_Minni() + Skrá * Minni_skrárkerfi.최대크기;
         for (int INDEX = Minni_skrárkerfi.breyta_stærð_Listi[Skrá]; INDEX < lengd_VALUE; INDEX++) tæki_VALUE.skrifa_Minni(slóð + INDEX, 0);
@@ -183,12 +183,12 @@ public final class 파일서술자관리 {
         if (기술 < 0) return -9;
         if (!실행관리.miðlaskrá(slóð, 48)) return -14;
         for (int INDEX = 0; INDEX < 12; INDEX++) 실행관리.skrifa_númer(slóð + INDEX * 4, 0);
-        int Skrá = markmið[기술], Stærð = 종류[기술] == 2 ? Minni_skrárkerfi.breyta_stærð_Listi[Skrá] : 0;
-        int 허가 = 종류[기술] == 2 ? Minni_skrárkerfi.허가들[Skrá] : 438;
+        int Skrá = markmið[기술], Stærð = stíll[기술] == 2 ? Minni_skrárkerfi.breyta_stærð_Listi[Skrá] : 0;
+        int 허가 = stíll[기술] == 2 ? Minni_skrárkerfi.허가들[Skrá] : 438;
         실행관리.skrifa_númer(slóð, 1);
-        실행관리.skrifa_númer(slóð + 4, 종류[기술] == 2 ? Skrá + 1 : 100 + 기술);
-        실행관리.skrifa_númer(slóð + 8, (종류[기술] == 2 ? 32768 : (종류[기술] == 1 ? 8192 : 49152)) | 허가);
-        실행관리.skrifa_númer(slóð + 12, 종류[기술] == 2 && Minni_skrárkerfi.이름들[Skrá * 64] == 0 ? 0 : 1);
+        실행관리.skrifa_númer(slóð + 4, stíll[기술] == 2 ? Skrá + 1 : 100 + 기술);
+        실행관리.skrifa_númer(slóð + 8, (stíll[기술] == 2 ? 32768 : (stíll[기술] == 1 ? 8192 : 49152)) | 허가);
+        실행관리.skrifa_númer(slóð + 12, stíll[기술] == 2 && Minni_skrárkerfi.이름들[Skrá * 64] == 0 ? 0 : 1);
         실행관리.skrifa_númer(slóð + 28, Stærð); 실행관리.skrifa_númer(slóð + 32, 512);
         실행관리.skrifa_númer(slóð + 36, (Stærð + 511) / 512);
         return 0;
@@ -217,7 +217,7 @@ public final class 파일서술자관리 {
     static int 종단점기술(int 서술자) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        return 종류[기술] == 3 ? 기술 : -88;
+        return stíll[기술] == 3 ? 기술 : -88;
     }
     static int slóð_32(int slóð) {
         return tæki_VALUE.기억읽기(slóð) << 24 | tæki_VALUE.기억읽기(slóð + 1) << 16
@@ -296,12 +296,12 @@ public final class 파일서술자관리 {
         }
         int NIÐURSTAÐA = sjálfvirk_stilling_BIND(기술);
         if (NIÐURSTAÐA < 0) return NIÐURSTAÐA;
-        int Keyra_2 = tæki_VALUE.밀리초();
+        int Keyra_2 = tæki_VALUE.millisekúnda();
         while (true) {
             NIÐURSTAÐA = Net_bunki.받기(Net_hald[기술], flytja_gögn, 1024, 0);
             if (NIÐURSTAÐA != -11) break;
             if ((Stillingar & 64) != 0 || (opið_Stillingar[기술] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[기술] > 0 && tæki_VALUE.밀리초() - Keyra_2 >= 수신대기밀리초[기술]) return -11;
+            if (수신대기밀리초[기술] > 0 && tæki_VALUE.millisekúnda() - Keyra_2 >= 수신대기밀리초[기술]) return -11;
             if (tæki_VALUE.사용자남은밀리초() <= 10) return -11;
             tæki_VALUE.잠시양보();
         }
@@ -326,11 +326,11 @@ public final class 파일서술자관리 {
         실행관리.skrifa_númer(lengd_slóð, 16);
         return 0;
     }
-    static int 수신대기정하기(int 서술자, int 밀리초) {
+    static int 수신대기정하기(int 서술자, int millisekúnda) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[기술] = 밀리초;
+        if (millisekúnda < 0 || millisekúnda > 2000) return -22;
+        수신대기밀리초[기술] = millisekúnda;
         return 0;
     }
 }

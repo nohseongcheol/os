@@ -12,7 +12,7 @@ import javax.swing.*;
 
 /** WorldOS project-owned source. Standard Java API names are preserved. */
 public final class KhôngGianLàmViệc {
-    private final JFrame window = new JFrame();
+    private final JFrame cửaSổChính = new JFrame();
     private final JTextArea mãNguồn = new JTextArea();
     private final JTextArea đầuRaVănBản = new JTextArea();
     private final JTextField đườngDẫn = new JTextField("mãNguồn.java", 26);
@@ -23,8 +23,8 @@ public final class KhôngGianLàmViệc {
     private final ExecutorService tácVụNền = Executors.newSingleThreadExecutor();
     private volatile Process Tiến_trình;
 
-    private String Nhãn(String key) {
-        return thôngBáo.getProperty(key, key);
+    private String Nhãn(String khóaThôngBáo) {
+        return thôngBáo.getProperty(khóaThôngBáo, khóaThôngBáo);
     }
 
     private void thêm_vào_cuối_danh_sách(String văn_bản) {
@@ -34,12 +34,12 @@ public final class KhôngGianLàmViệc {
         });
     }
 
-    private void lỗi(Exception exception) {
-        thêm_vào_cuối_danh_sách(Nhãn("error") + ": " + exception.toString() + "\n");
+    private void lỗi(Exception ngoạiLệ) {
+        thêm_vào_cuối_danh_sách(Nhãn("error") + ": " + ngoạiLệ.toString() + "\n");
     }
 
-    private void nút(JPanel Bảng, String key, Runnable Hành_động) {
-        JButton nút = new JButton(Nhãn(key));
+    private void nút(JPanel Bảng, String khóaThôngBáo, Runnable Hành_động) {
+        JButton nút = new JButton(Nhãn(khóaThôngBáo));
         nút.addActionListener(Sự_kiện -> Hành_động.run());
         Bảng.add(nút);
     }
@@ -48,7 +48,7 @@ public final class KhôngGianLàmViệc {
         try {
             mãNguồn.setText(Files.readString(thưMục.resolve(đườngDẫn.getText()), StandardCharsets.UTF_8));
             mãNguồn.setCaretPosition(0);
-        } catch (Exception exception) { lỗi(exception); }
+        } catch (Exception ngoạiLệ) { lỗi(ngoạiLệ); }
     }
 
     private boolean Lưu() {
@@ -58,7 +58,7 @@ public final class KhôngGianLàmViệc {
             Files.writeString(tậpTin, mãNguồn.getText(), StandardCharsets.UTF_8);
             thêm_vào_cuối_danh_sách(Nhãn("save") + ": " + tậpTin + "\n");
             return true;
-        } catch (Exception exception) { lỗi(exception); return false; }
+        } catch (Exception ngoạiLệ) { lỗi(ngoạiLệ); return false; }
     }
 
     private int Chạy(List<String> lệnh) throws Exception {
@@ -92,7 +92,7 @@ public final class KhôngGianLàmViệc {
                     while (bộPhânTíchĐốiSố.nextToken() != StreamTokenizer.TT_EOF) lệnh.add(bộPhânTíchĐốiSố.sval);
                     Chạy(lệnh);
                 }
-            } catch (Exception exception) { lỗi(exception); }
+            } catch (Exception ngoạiLệ) { lỗi(ngoạiLệ); }
         });
     }
 
@@ -107,13 +107,13 @@ public final class KhôngGianLàmViệc {
     private void thiếtBịĐầuCuối() {
         try { new ProcessBuilder("xterm", "-fa", "monospace", "-fs", "12", "-e", "/bin/sh")
                 .directory(thưMục.toFile()).start(); }
-        catch (Exception exception) { lỗi(exception); }
+        catch (Exception ngoạiLệ) { lỗi(ngoạiLệ); }
     }
 
-    private void choose() {
-        JFileChooser chooser = new JFileChooser(thưMục.toFile());
-        if (chooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION) {
-            đườngDẫn.setText(chooser.getSelectedFile().getAbsolutePath());
+    private void Chọn_tập_tin() {
+        JFileChooser hộpChọnTệp = new JFileChooser(thưMục.toFile());
+        if (hộpChọnTệp.showOpenDialog(cửaSổChính) == JFileChooser.APPROVE_OPTION) {
+            đườngDẫn.setText(hộpChọnTệp.getSelectedFile().getAbsolutePath());
             nạpNguồn();
         }
     }
@@ -122,10 +122,10 @@ public final class KhôngGianLàmViệc {
         try (Reader bộĐọcVănBản = new InputStreamReader(KhôngGianLàmViệc.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
             thôngBáo.load(bộĐọcVănBản);
             Files.createDirectories(thưMục);
-        } catch (Exception exception) { throw new IllegalStateException(exception); }
-        window.setTitle(Nhãn("workspace") + " · WorldOS " + Nhãn("identity"));
-        window.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-        window.addWindowListener(new WindowAdapter() {
+        } catch (Exception ngoạiLệ) { throw new IllegalStateException(ngoạiLệ); }
+        cửaSổChính.setTitle(Nhãn("workspace") + " · WorldOS " + Nhãn("identity"));
+        cửaSổChính.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        cửaSổChính.addWindowListener(new WindowAdapter() {
             @Override public void windowClosed(WindowEvent Sự_kiện) {
                 Dừng(); tácVụNền.shutdownNow(); System.exit(0);
             }
@@ -139,7 +139,7 @@ public final class KhôngGianLàmViệc {
         tậpTin.add(new JLabel(Nhãn("file"))); tậpTin.add(đườngDẫn);
         Bảng.add(tậpTin);
         JPanel Thanh_công_cụ = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        nút(Thanh_công_cụ, "open", () -> choose());
+        nút(Thanh_công_cụ, "open", () -> Chọn_tập_tin());
         nút(Thanh_công_cụ, "save", () -> Lưu());
         nút(Thanh_công_cụ, "compile", () -> biênDịch(false));
         nút(Thanh_công_cụ, "run", () -> biênDịch(true));
@@ -150,21 +150,21 @@ public final class KhôngGianLàmViệc {
         Thiết_lập.add(new JLabel(Nhãn("class"))); Thiết_lập.add(Tên);
         Thiết_lập.add(new JLabel(Nhãn("arguments"))); Thiết_lập.add(đối_số);
         Bảng.add(Thiết_lập);
-        JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(mãNguồn), new JScrollPane(đầuRaVănBản));
-        split.setResizeWeight(0.72);
-        window.add(Bảng, BorderLayout.NORTH);
-        window.add(split, BorderLayout.CENTER);
+        JSplitPane khungChiaĐôi = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(mãNguồn), new JScrollPane(đầuRaVănBản));
+        khungChiaĐôi.setResizeWeight(0.72);
+        cửaSổChính.add(Bảng, BorderLayout.NORTH);
+        cửaSổChính.add(khungChiaĐôi, BorderLayout.CENTER);
         Bảng.applyComponentOrientation(ComponentOrientation.getOrientation(Locale.forLanguageTag(Nhãn("locale"))));
-        split.applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
+        khungChiaĐôi.applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         mãNguồn.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         đầuRaVănBản.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         Dimension Kích_cỡ = Toolkit.getDefaultToolkit().getScreenSize();
-        window.setSize(Math.min(1240, Kích_cỡ.width - 40), Math.min(760, Kích_cỡ.height - 60));
-        window.setLocationRelativeTo(null);
-        window.setVisible(true);
+        cửaSổChính.setSize(Math.min(1240, Kích_cỡ.width - 40), Math.min(760, Kích_cỡ.height - 60));
+        cửaSổChính.setLocationRelativeTo(null);
+        cửaSổChính.setVisible(true);
         nạpNguồn();
-        split.setDividerLocation(0.72);
+        khungChiaĐôi.setDividerLocation(0.72);
         thêm_vào_cuối_danh_sách("OpenJDK " + System.getProperty("java.version") + " · " + System.getProperty("os.name") + "\n");
         thêm_vào_cuối_danh_sách(Nhãn("help") + "\n");
     }

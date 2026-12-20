@@ -15,8 +15,8 @@ public final class आउटपुट_प्रवाह {
         } catch (java.io.IOException त्रुटि) { throw रूपांतरित_करें_अपवाद.इनपुट_आउटपुट(त्रुटि); }
         catch (RuntimeException त्रुटि) { throw रूपांतरित_करें_अपवाद.निष्पादित_करें_आदेश(त्रुटि); }
     }
-    public void लिखें(byte[] आँकड़े, int चलाएँ, int 길이) throws इनपुट_आउटपुट_अपवाद {
-        try { 표준흐름.write(आँकड़े, चलाएँ, 길이);
+    public void लिखें(byte[] आँकड़े, int चलाएँ, int लंबाई) throws इनपुट_आउटपुट_अपवाद {
+        try { 표준흐름.write(आँकड़े, चलाएँ, लंबाई);
         } catch (java.io.IOException त्रुटि) { throw रूपांतरित_करें_अपवाद.इनपुट_आउटपुट(त्रुटि); }
         catch (RuntimeException त्रुटि) { throw रूपांतरित_करें_अपवाद.निष्पादित_करें_आदेश(त्रुटि); }
     }

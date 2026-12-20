@@ -74,3 +74,11 @@ int gọiThựcHiệnMànHình(int đốiTượngChủSởHữu,unsigned hànhĐ
     if(đãHiệnĐãLà||làĐãHiểnThị(đốiTượngChủSởHữu,giáTrịRộngĐãYêuCầu))thiếtBịCuốiBoMạch(3);return 0;
 }
 int vănBảnMànHình(int đốiTượngChủSởHữu,int giáTrịĐịnhDanh,const uint32_t *DữLiệu,unsigned sốLượngPhầnMục){trạngTháiThànhTốGiaoDiện *giáTrịRộngĐãYêuCầu=giáTrịPhầnTử(đốiTượngChủSởHữu,giáTrịĐịnhDanh);if(!giáTrịRộngĐãYêuCầu)return -9;if(sốLượngPhầnMục>127)return -22;for(unsigned chỉSốThứBậc=0;chỉSốThứBậc<sốLượngPhầnMục;chỉSốThứBậc++){unsigned mãHóaKýTự=DữLiệu[chỉSốThứBậc];if(mãHóaKýTự>0x10ffff||(mãHóaKýTự>=0xd800&&mãHóaKýTự<=0xdfff))return -22;}for(unsigned chỉSốThứBậc=0;chỉSốThứBậc<sốLượngPhầnMục;chỉSốThứBậc++)giáTrịRộngĐãYêuCầu->vănBản[chỉSốThứBậc]=DữLiệu[chỉSốThứBậc];giáTrịRộngĐãYêuCầu->độDài=sốLượngPhầnMục;if(làĐãHiểnThị(đốiTượngChủSởHữu,giáTrịRộngĐãYêuCầu))thiếtBịCuốiBoMạch(3);return 0;}
+
+extern __typeof__(conTrỏMànHình) gui_pointer __attribute__((alias("conTrỏMànHình")));
+extern __typeof__(gọiThựcHiệnMànHình) gui_call __attribute__((alias("gọiThựcHiệnMànHình")));
+extern __typeof__(hiệnĐượcMànHình) gui_visible __attribute__((alias("hiệnĐượcMànHình")));
+extern __typeof__(khởiTạoMànHình) gui_reset __attribute__((alias("khởiTạoMànHình")));
+extern __typeof__(mànHìnhVẽLại) gui_redraw __attribute__((alias("mànHìnhVẽLại")));
+extern __typeof__(nhấnMànHình) gui_key __attribute__((alias("nhấnMànHình")));
+extern __typeof__(vănBảnMànHình) gui_text __attribute__((alias("vănBảnMànHình")));

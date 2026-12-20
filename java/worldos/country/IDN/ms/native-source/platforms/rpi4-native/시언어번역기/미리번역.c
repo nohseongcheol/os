@@ -86,7 +86,7 @@ static void 호출(unsigned 식별자,int maya_CALL){
         if(Kumpulan_saiz==메소드개수||!(메소드목록[Kumpulan_saiz].konfigurasi_Background_Intelligent_Transfer_Service&8)){teknologi_maklumat_tak_sah=1;return;}
         if(ukuran)내보내기("P(");내보내기("m%u(",Kumpulan_saiz);for(int 순번=0;순번<item_COUNT;순번++)내보내기(순번?",x[%d]":"x[%d]",순번);내보내기(ukuran?"));":" );");return;
     }
-    if((maya_CALL&&Unikod_VALUE(pemilik_objek,"java/io/PrintStream")&& (Unikod_VALUE(Nama,"print")||Unikod_VALUE(Nama,"println")))||(!maya_CALL&&Unikod_VALUE(pemilik_objek,"Melayu/Asli/출력"))){
+    if((maya_CALL&&Unikod_VALUE(pemilik_objek,"java/io/PrintStream")&& (Unikod_VALUE(Nama,"print")||Unikod_VALUE(Nama,"println")))||(!maya_CALL&&Unikod_VALUE(pemilik_objek,"Melayu/Asli/output"))){
         if(Unikod_VALUE(서술값,"(I)V")&&(Unikod_VALUE(Nama,"print")||Unikod_VALUE(Nama,"println")||Unikod_VALUE(Nama,"수쓰기"))){내보내기("jprint(x[0],1,%d);",Unikod_VALUE(Nama,"print")?0:1);return;}
         if(Unikod_VALUE(서술값,"(Ljava/lang/String;)V")&&(Unikod_VALUE(Nama,"print")||Unikod_VALUE(Nama,"println")||Unikod_VALUE(Nama,"Tulis")||Unikod_VALUE(Nama,"tulis_baris"))){내보내기("jprint(x[0],0,%d);",Unikod_VALUE(Nama,"print")||Unikod_VALUE(Nama,"Tulis")?0:1);return;}
         if(Unikod_VALUE(서술값,"()V")&&Unikod_VALUE(Nama,"println")){내보내기("jprint((W)\"\",0,1);");return;}
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Nama){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",titik_permulaan);
     return teknologi_maklumat_tak_sah?0:Teks;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

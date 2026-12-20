@@ -6,8 +6,8 @@ from uzaq_Parametrlər import Hazırla
 
 
 def yarat_uzaq(Project_kök, 번역기, Arxiv_alət, Sazlama, icra_etmək_əmr):
-    출력 = Project_kök / 'build/remote'
-    출력.mkdir(exist_ok=True)
+    çıxış = Project_kök / 'build/remote'
+    çıxış.mkdir(exist_ok=True)
     Hazırla(Project_kök)
     təhlükəsiz_örtük = Project_kök / 'vendor/libassh/src'
     parol_VALUE = Project_kök / 'vendor/bearssl'
@@ -20,21 +20,21 @@ def yarat_uzaq(Project_kök, 번역기, Arxiv_alət, Sazlama, icra_etmək_əmr):
         'ecc_weierstrass', 'cipher_builtin_aes', 'cipher_builtin_arc4', 'cipher_builtin_chachapoly',
         'mac_builtin', 'compress_none', 'cipher_none', 'mac_none', 'sign_none', 'key_none')]
     인수 = Sazlama + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
-                    '-I', Project_kök / 'uzaq_VALUE', '-I', 출력, '-I', təhlükəsiz_örtük,
+                    '-I', Project_kök / 'uzaq_VALUE', '-I', çıxış, '-I', təhlükəsiz_örtük,
                     '-I', parol_VALUE / 'inc', '-I', parol_VALUE / 'src', '-isystem', '/usr/include/newlib']
-    def 묶기(Ad, yol_Siyahı, 접두):
+    def 묶기(Ad, yol_Siyahı, Prefiks):
         목적들 = []
         for Cığır in yol_Siyahı:
-            təyinat_VALUE_a0fbc067 = 출력 / (접두 + Cığır.stem + '.o')
+            təyinat_VALUE_a0fbc067 = çıxış / (Prefiks + Cığır.stem + '.o')
             icra_etmək_əmr([번역기] + 인수 + ['-c', Cığır, '-o', təyinat_VALUE_a0fbc067])
             목적들.append(təyinat_VALUE_a0fbc067)
-        with tempfile.TemporaryDirectory(dir=str(출력)) as 임시:
+        with tempfile.TemporaryDirectory(dir=str(çıxış)) as 임시:
             Qrup_VALUE = Path(임시) / Ad
             icra_etmək_əmr([Arxiv_alət, 'rcs', Qrup_VALUE] + 목적들)
-            Qrup_VALUE.replace(출력 / Ad)
-        return 출력 / Ad
+            Qrup_VALUE.replace(çıxış / Ad)
+        return çıxış / Ad
     묶기('libassh.a', 원본들, 'assh-')
-    (출력 / 'libassh-build.json').write_text(json.dumps({
+    (çıxış / 'libassh-build.json').write_text(json.dumps({
         'sources': [str(Cığır.relative_to(Project_kök)) for Cığır in 원본들],
         'flags': list(map(str, Sazlama)), 'license': 'LGPL-2.1-or-later',
     }, ensure_ascii=False, indent=2) + '\n')

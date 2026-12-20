@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import i_Swaziland.JSwzOS.기억공간.inkumbulo_imeneja;
 import i_Swaziland.JSwzOS.기억공간.ikhasi_imeneja;
-import i_Swaziland.JSwzOS.입력.입력사건;
+import i_Swaziland.JSwzOS.Umfakela.입력사건;
 import i_Swaziland.JSwzOS.작업.Inqubo_inani;
 import i_Swaziland.JSwzOS.체계호출.체계호출;
 import i_Swaziland.JSwzOS.isistimu_yefayela.실행파일적재기;
@@ -79,7 +79,7 @@ public final class 전체시험 {
         byte[] 받을곳 = new byte[Okuqukethwe_inani.length];
         qiniseka(호출.Funda(부모, 서술자, 받을곳, 받을곳.length) == Okuqukethwe_inani.length, "Ihele Funda");
         qiniseka(Arrays.equals(Okuqukethwe_inani, 받을곳), "Ihele Okuqukethwe_inani");
-        qiniseka(호출.위치옮기기(부모, 서술자, 0, 체계호출.Bheka_qala) == 0, "Ihele 위치 susa_inani");
+        qiniseka(호출.위치옮기기(부모, 서술자, 0, 체계호출.Bheka_qala) == 0, "Ihele Isimo susa_inani");
 
         int 복제서술자 = 호출.서술자복제(부모, 서술자);
         qiniseka(복제서술자 >= 0, "서술자 복제");
@@ -126,7 +126,7 @@ public final class 전체시험 {
         qiniseka(ikhenela_inani.체계호출().ifayela_isilawuli(ikhenela_inani.첫과정(), 서술자, 2, 1) == 0, "yenza_umyalo 시 Vala Izinhlelo");
         qiniseka(ikhenela_inani.체계호출().yenza_umyalo(ikhenela_inani.첫과정(), imininingwane, new String[] {"시험", "값"}, new String[] {"Ulimi=Isi_Zulu"}) == 0, "ELF yenza_umyalo isithombe_inani 적재");
         qiniseka(ikhenela_inani.첫과정().실행시작주소() == 0x04001000, "yenza_umyalo Sebenzisa ikheli 반영");
-        qiniseka(ikhenela_inani.첫과정().실행인자().length == 2 && ikhenela_inani.첫과정().환경값().length == 1, "yenza_umyalo 인자와 환경");
+        qiniseka(ikhenela_inani.첫과정().실행인자().length == 2 && ikhenela_inani.첫과정().환경값().length == 1, "yenza_umyalo 인자와 inhlalo");
         qiniseka(!ikhenela_inani.첫과정().파일서술자().열려있음(서술자), "yenza_umyalo 시 서술자 Vala");
         qiniseka(ikhenela_inani.쪽관리().바이트읽기(ikhenela_inani.첫과정().ikheli_indawo(), 0x04002000) == 0, "빈 imininingwane isigaba_inani 영 qalisa");
     }
@@ -217,16 +217,16 @@ public final class 전체시험 {
         qiniseka(iwashi.지난밀리초() == 100, "iwashi 틱 변환");
     }
 
-    private static void bhala_inamba_inani(byte[] imininingwane, int 위치, int inani) {
-        imininingwane[위치] = (byte) inani;
-        imininingwane[위치 + 1] = (byte) (inani >>> 8);
-        imininingwane[위치 + 2] = (byte) (inani >>> 16);
-        imininingwane[위치 + 3] = (byte) (inani >>> 24);
+    private static void bhala_inamba_inani(byte[] imininingwane, int Isimo, int inani) {
+        imininingwane[Isimo] = (byte) inani;
+        imininingwane[Isimo + 1] = (byte) (inani >>> 8);
+        imininingwane[Isimo + 2] = (byte) (inani >>> 16);
+        imininingwane[Isimo + 3] = (byte) (inani >>> 24);
     }
 
-    private static void 짧은정수쓰기(byte[] imininingwane, int 위치, int inani) {
-        imininingwane[위치] = (byte) inani;
-        imininingwane[위치 + 1] = (byte) (inani >>> 8);
+    private static void 짧은정수쓰기(byte[] imininingwane, int Isimo, int inani) {
+        imininingwane[Isimo] = (byte) inani;
+        imininingwane[Isimo + 1] = (byte) (inani >>> 8);
     }
 
     private static void qiniseka(boolean isimo, String Igama) {

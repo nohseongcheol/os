@@ -2,30 +2,30 @@
 public final class 자료통신 {
     static int 숫자(String 글) {
         if (글 == null || 글.length() == 0) return -1;
-        int 결과 = 0;
+        int Ergebnis = 0;
         for (int 번호 = 0; 번호 < 글.length(); 번호++) {
-            int 값 = 글.charAt(번호) - '0';
-            if (값 < 0 || 값 > 9 || 결과 > 6553) return -1;
-            결과 = 결과 * 10 + 값;
-            if (결과 > 65535) return -1;
+            int Wärt = 글.charAt(번호) - '0';
+            if (Wärt < 0 || Wärt > 9 || Ergebnis > 6553) return -1;
+            Ergebnis = Ergebnis * 10 + Wärt;
+            if (Ergebnis > 65535) return -1;
         }
-        return 결과;
+        return Ergebnis;
     }
     static int 주소(String 글) {
         if (글 == null) return 0;
-        int 값 = 0, 결과 = 0, 부분 = 0, 자릿수 = 0;
+        int Wärt = 0, Ergebnis = 0, 부분 = 0, 자릿수 = 0;
         for (int 번호 = 0; 번호 <= 글.length(); 번호++) {
             int 문자 = 번호 == 글.length() ? '.' : 글.charAt(번호);
             if (문자 == '.') {
                 if (자릿수 == 0 || 부분 == 4) return 0;
-                결과 = (결과 << 8) | 값; 부분++; 값 = 0; 자릿수 = 0;
+                Ergebnis = (Ergebnis << 8) | Wärt; 부분++; Wärt = 0; 자릿수 = 0;
             } else {
                 if (문자 < '0' || 문자 > '9') return 0;
-                값 = 값 * 10 + 문자 - '0';
-                if (++자릿수 > 3 || 값 > 255) return 0;
+                Wärt = Wärt * 10 + 문자 - '0';
+                if (++자릿수 > 3 || Wärt > 255) return 0;
             }
         }
-        return 부분 == 4 ? 결과 : 0;
+        return 부분 == 4 ? Ergebnis : 0;
     }
     public static int 시작() {
         if (사용자.인수개수() != 3) { 사용자.쓰기("Usage: run udp IP PORT TEXT\n"); return 2; }

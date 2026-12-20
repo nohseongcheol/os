@@ -11,7 +11,7 @@ public final class ruang_pengguna {
     public static native int tulis_fail(int[] Nama, int[] data, int kepanjangan_VALUE);
     public static native int Tulis(String Kandungan_VALUE);
     public static native int 인수개수();
-    public static native String 인수(int INDEX);
+    public static native String Argumen(int INDEX);
     public static native int 실행권한();
     public static native int buka_rangkaian(int setempat_port);
     public static native int e_mel_data_5b5410b2(int pemegang_VALUE, int e_mel, int destinasi_port, int[] data, int kepanjangan_VALUE);

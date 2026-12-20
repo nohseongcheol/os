@@ -5,13 +5,13 @@ package 한국어.자체;
 public final class 연결통로 {
     private final java.net.Socket 표준연결;
     연결통로(java.net.Socket 표준연결) { this.표준연결 = 표준연결; }
-    public static 연결통로 Abrir(String 주소, int 접속번호) throws 입출력예외 {
+    public static 연결통로 Abrir(String Señes, int Númberu_de_puertu) throws 입출력예외 {
         try {
-            return new 연결통로(new java.net.Socket(주소, 접속번호));
+            return new 연결통로(new java.net.Socket(Señes, Númberu_de_puertu));
         } catch (java.io.IOException Fallu) { throw 예외변환.입출력(Fallu); }
         catch (RuntimeException Fallu) { throw 예외변환.실행(Fallu); }
     }
-    public 입력흐름 입력() throws 입출력예외 {
+    public 입력흐름 Entrada() throws 입출력예외 {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException Fallu) { throw 예외변환.입출력(Fallu); }
         catch (RuntimeException Fallu) { throw 예외변환.실행(Fallu); }
@@ -21,12 +21,12 @@ public final class 연결통로 {
         } catch (java.io.IOException Fallu) { throw 예외변환.입출력(Fallu); }
         catch (RuntimeException Fallu) { throw 예외변환.실행(Fallu); }
     }
-    public void 대기시간(int 밀리초) throws 입출력예외 {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void 대기시간(int milisegundu) throws 입출력예외 {
+        try { 표준연결.setSoTimeout(milisegundu);
         } catch (java.io.IOException Fallu) { throw 예외변환.입출력(Fallu); }
         catch (RuntimeException Fallu) { throw 예외변환.실행(Fallu); }
     }
-    public int 접속번호() { return 표준연결.getPort(); }
+    public int Númberu_de_puertu() { return 표준연결.getPort(); }
     public int 지역접속번호() { return 표준연결.getLocalPort(); }
     public boolean 닫힘() { return 표준연결.isClosed(); }
     public boolean 연결됨() { return 표준연결.isConnected(); }

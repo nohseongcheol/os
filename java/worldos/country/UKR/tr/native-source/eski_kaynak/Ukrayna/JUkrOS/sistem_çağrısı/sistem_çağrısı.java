@@ -2,8 +2,8 @@
 package Ukrayna.JUkrOS.sistem_çağrısı;
 
 import Ukrayna.JUkrOS.Bellek_bölge.sayfa_yönetici;
-import Ukrayna.JUkrOS.작업.işlem_değer;
-import Ukrayna.JUkrOS.작업.Scheduler;
+import Ukrayna.JUkrOS.göreviYap.işlem_değer;
+import Ukrayna.JUkrOS.göreviYap.Scheduler;
 import Ukrayna.JUkrOS.dosya_sistemi.yürütülebilir_yükleyici;
 import Ukrayna.JUkrOS.dosya_sistemi.dosya_sistemi;
 import Ukrayna.JUkrOS.dosya_sistemi.Dosya_bilgi;
@@ -19,18 +19,18 @@ public final class sistem_çağrısı {
     public static final int BUL_girdi_Bitiş = 2;
 
     private final dosya_sistemi dosya_sistemi;
-    private final sayfa_yönetici 쪽관리;
+    private final sayfa_yönetici sayfaYönetimi;
     private final Scheduler Scheduler;
     private final yürütülebilir_yükleyici yükleyici = new yürütülebilir_yükleyici();
     private final donanım_değer cihaz_değer;
-    private final artış_yönetici 입력관리;
+    private final artış_yönetici GirdiYönetimi;
 
-    public sistem_çağrısı(dosya_sistemi dosya_sistemi, sayfa_yönetici 쪽관리, Scheduler Scheduler, donanım_değer cihaz_değer, artış_yönetici 입력관리) {
+    public sistem_çağrısı(dosya_sistemi dosya_sistemi, sayfa_yönetici sayfaYönetimi, Scheduler Scheduler, donanım_değer cihaz_değer, artış_yönetici GirdiYönetimi) {
         this.dosya_sistemi = dosya_sistemi;
-        this.쪽관리 = 쪽관리;
+        this.sayfaYönetimi = sayfaYönetimi;
         this.Scheduler = Scheduler;
         this.cihaz_değer = cihaz_değer;
-        this.입력관리 = 입력관리;
+        this.GirdiYönetimi = GirdiYönetimi;
     }
 
     public int işlem_tanımlayıcı(işlem_değer geçerli_işlem) {
@@ -53,11 +53,11 @@ public final class sistem_çağrısı {
             if (Boyut <= 0 || almak_hedef.length == 0) {
                 return 0;
             }
-            artış_olay Olay = 입력관리.Sonraki_olay();
+            artış_olay Olay = GirdiYönetimi.Sonraki_olay();
             if (Olay == null || Olay.olay_türü() != artış_olay.Tip_değer.tuş_kapalı) {
                 return -11;
             }
-            almak_hedef[0] = (byte) Olay.첫째값();
+            almak_hedef[0] = (byte) Olay.ilkDeğer();
             return 1;
         }
         return geçerli_işlem.Dosya_tanımlayıcı().Okuma(tanımlayıcı_girdi, almak_hedef, Boyut);
@@ -70,7 +70,7 @@ public final class sistem_çağrısı {
         if (Boyut < 0 || Boyut > veri.length) {
             return -22;
         }
-        cihaz_değer.직렬출력(new String(veri, 0, Boyut, java.nio.charset.StandardCharsets.UTF_8));
+        cihaz_değer.seriÇıkış(new String(veri, 0, Boyut, java.nio.charset.StandardCharsets.UTF_8));
         return Boyut;
     }
 
@@ -78,19 +78,19 @@ public final class sistem_çağrısı {
         return geçerli_işlem.Dosya_tanımlayıcı().Kapat(tanımlayıcı_girdi);
     }
 
-    public int taşımak_konum(işlem_değer geçerli_işlem, int tanımlayıcı_girdi, int 거리, int işlem_kök) {
-        return geçerli_işlem.Dosya_tanımlayıcı().taşımak_konum(tanımlayıcı_girdi, 거리, işlem_kök);
+    public int taşımak_konum(işlem_değer geçerli_işlem, int tanımlayıcı_girdi, int ara, int işlem_kök) {
+        return geçerli_işlem.Dosya_tanımlayıcı().taşımak_konum(tanımlayıcı_girdi, ara, işlem_kök);
     }
 
     public int kopya_tanımlayıcı(işlem_değer geçerli_işlem, int tanımlayıcı_girdi) {
-        return geçerli_işlem.Dosya_tanımlayıcı().복제서술자(tanımlayıcı_girdi, 0);
+        return geçerli_işlem.Dosya_tanımlayıcı().çoğaltılanTanımlayıcı(tanımlayıcı_girdi, 0);
     }
 
-    public int 지정서술자복제(işlem_değer geçerli_işlem, int tanımlayıcı_girdi, int 새서술자) {
-        return geçerli_işlem.Dosya_tanımlayıcı().지정복제(tanımlayıcı_girdi, 새서술자);
+    public int tanımlayıcıyıBelirtilenKonumaÇoğalt(işlem_değer geçerli_işlem, int tanımlayıcı_girdi, int yeniTanımlayıcı) {
+        return geçerli_işlem.Dosya_tanımlayıcı().belirtilenKonumaÇoğalt(tanımlayıcı_girdi, yeniTanımlayıcı);
     }
 
-    public int 접근가능(String İsim, int metot_mod) {
+    public int erişilebilirMi(String İsim, int metot_mod) {
         Dosya_bilgi msinfo32_exe = dosya_sistemi.msinfo32_exe(İsim);
         if (msinfo32_exe == null) {
             return -2;
@@ -121,7 +121,7 @@ public final class sistem_çağrısı {
         return geçerli_işlem.Dosya_tanımlayıcı().msinfo32_exe(tanımlayıcı_girdi) == null ? -9 : 0;
     }
 
-    public void 모두동기화() {
+    public void tümünüEşitle() {
         // geçerli_öğe 파일체계는 Okuma 전용이어서 밀어낼 자료가 없다.
     }
 
@@ -132,13 +132,13 @@ public final class sistem_çağrısı {
 
     public int dosya_denetimi(işlem_değer geçerli_işlem, int tanımlayıcı_girdi, int komut, int parametre_bağımsız_değişken) {
         if (komut == 0) {
-            return geçerli_işlem.Dosya_tanımlayıcı().복제서술자(tanımlayıcı_girdi, parametre_bağımsız_değişken);
+            return geçerli_işlem.Dosya_tanımlayıcı().çoğaltılanTanımlayıcı(tanımlayıcı_girdi, parametre_bağımsız_değişken);
         }
         if (komut == 1) {
-            return geçerli_işlem.Dosya_tanımlayıcı().실행시닫기값(tanımlayıcı_girdi);
+            return geçerli_işlem.Dosya_tanımlayıcı().çalıştırmadaKapatDeğeri(tanımlayıcı_girdi);
         }
         if (komut == 2) {
-            return geçerli_işlem.Dosya_tanımlayıcı().실행시닫기설정(tanımlayıcı_girdi, (parametre_bağımsız_değişken & 1) != 0);
+            return geçerli_işlem.Dosya_tanımlayıcı().çalıştırmadaKapatmayıAyarla(tanımlayıcı_girdi, (parametre_bağımsız_değişken & 1) != 0);
         }
         if (komut == 3) {
             return geçerli_işlem.Dosya_tanımlayıcı().msinfo32_exe(tanımlayıcı_girdi) == null ? -9 : salt_okunur_bayrak;
@@ -169,32 +169,32 @@ public final class sistem_çağrısı {
         return Scheduler.kopya_değer(ana_değer);
     }
 
-    public int 자식기다리기(işlem_değer ana_değer, int alt_tanımlayıcı, boolean 기다리지않음) {
-        return Scheduler.자식기다리기(ana_değer, alt_tanımlayıcı, 기다리지않음);
+    public int altSüreciBekle(işlem_değer ana_değer, int alt_tanımlayıcı, boolean engellemesiz) {
+        return Scheduler.altSüreciBekle(ana_değer, alt_tanımlayıcı, engellemesiz);
     }
 
-    public int program_mola(işlem_değer geçerli_işlem, int 새끝) {
+    public int program_mola(işlem_değer geçerli_işlem, int yeniBitiş) {
         int Önceki_Bitiş = geçerli_işlem.program_mola();
-        if (새끝 == 0) {
+        if (yeniBitiş == 0) {
             return Önceki_Bitiş;
         }
-        if (새끝 < 0x06000000 || 새끝 > 0x07000000) {
+        if (yeniBitiş < 0x06000000 || yeniBitiş > 0x07000000) {
             return -12;
         }
-        int 첫쪽 = Önceki_Bitiş / sayfa_yönetici.sayfa_boyutu;
-        int 끝쪽 = (새끝 + sayfa_yönetici.sayfa_boyutu - 1) / sayfa_yönetici.sayfa_boyutu;
-        if (새끝 > Önceki_Bitiş) {
-            for (int Dizin = 첫쪽; Dizin < 끝쪽; Dizin++) {
+        int ilkSayfa = Önceki_Bitiş / sayfa_yönetici.sayfa_boyutu;
+        int sonSayfa = (yeniBitiş + sayfa_yönetici.sayfa_boyutu - 1) / sayfa_yönetici.sayfa_boyutu;
+        if (yeniBitiş > Önceki_Bitiş) {
+            for (int Dizin = ilkSayfa; Dizin < sonSayfa; Dizin++) {
                 int ADRES = Dizin * sayfa_yönetici.sayfa_boyutu;
                 try {
-                    쪽관리.바이트읽기(geçerli_işlem.adres_alanı(), ADRES);
+                    sayfaYönetimi.baytDeğeriniOku(geçerli_işlem.adres_alanı(), ADRES);
                 } catch (IllegalStateException hata) {
-                    쪽관리.MAP_sayfa(geçerli_işlem.adres_alanı(), ADRES, true);
+                    sayfaYönetimi.MAP_sayfa(geçerli_işlem.adres_alanı(), ADRES, true);
                 }
             }
         }
-        geçerli_işlem.küme_program_mola(새끝);
-        return 새끝;
+        geçerli_işlem.küme_program_mola(yeniBitiş);
+        return yeniBitiş;
     }
 
     public int artış_program_mola(işlem_değer geçerli_işlem, int artış_tutar) {
@@ -210,35 +210,35 @@ public final class sistem_çağrısı {
     public int yürütmek_komut(işlem_değer geçerli_işlem, byte[] çalıştırılabilir, String[] parametre_bağımsız_değişken, String[] ortam) {
         yürütülebilir_yükleyici.RESİM RESİM_değer;
         try {
-            RESİM_değer = yükleyici.검사(çalıştırılabilir);
+            RESİM_değer = yükleyici.Denetimler(çalıştırılabilir);
         } catch (IllegalArgumentException hata) {
             return -8;
         }
         if (parametre_bağımsız_değişken == null || ortam == null || parametre_bağımsız_değişken.length > 16 || ortam.length > 16) {
             return -7;
         }
-        for (yürütülebilir_yükleyici.bölüm_değer_366e0bfa bölüm_değer_366e0bfa : RESİM_değer.구역들()) {
+        for (yürütülebilir_yükleyici.bölüm_değer_366e0bfa bölüm_değer_366e0bfa : RESİM_değer.bölümListesi()) {
             if ((bölüm_değer_366e0bfa.bayrak_değer() & 2) == 0 || bölüm_değer_366e0bfa.Boyut() == 0) {
                 continue;
             }
-            int 첫쪽 = bölüm_değer_366e0bfa.ADRES() / sayfa_yönetici.sayfa_boyutu;
-            int 끝쪽 = (bölüm_değer_366e0bfa.ADRES() + bölüm_değer_366e0bfa.Boyut() + sayfa_yönetici.sayfa_boyutu - 1) / sayfa_yönetici.sayfa_boyutu;
-            for (int Dizin = 첫쪽; Dizin < 끝쪽; Dizin++) {
+            int ilkSayfa = bölüm_değer_366e0bfa.ADRES() / sayfa_yönetici.sayfa_boyutu;
+            int sonSayfa = (bölüm_değer_366e0bfa.ADRES() + bölüm_değer_366e0bfa.Boyut() + sayfa_yönetici.sayfa_boyutu - 1) / sayfa_yönetici.sayfa_boyutu;
+            for (int Dizin = ilkSayfa; Dizin < sonSayfa; Dizin++) {
                 int ADRES = Dizin * sayfa_yönetici.sayfa_boyutu;
                 try {
-                    쪽관리.바이트읽기(geçerli_işlem.adres_alanı(), ADRES);
-                    쪽관리.Özel_aralık_yazma(geçerli_işlem.adres_alanı(), ADRES, sayfa_yönetici.sayfa_boyutu);
+                    sayfaYönetimi.baytDeğeriniOku(geçerli_işlem.adres_alanı(), ADRES);
+                    sayfaYönetimi.Özel_aralık_yazma(geçerli_işlem.adres_alanı(), ADRES, sayfa_yönetici.sayfa_boyutu);
                 } catch (IllegalStateException hata) {
-                    쪽관리.MAP_sayfa(geçerli_işlem.adres_alanı(), ADRES, true);
+                    sayfaYönetimi.MAP_sayfa(geçerli_işlem.adres_alanı(), ADRES, true);
                 }
             }
             for (int Dizin = 0; Dizin < bölüm_değer_366e0bfa.Boyut(); Dizin++) {
                 byte değer = bölüm_değer_366e0bfa.Tip_değer() == 8 ? 0 : çalıştırılabilir[bölüm_değer_366e0bfa.Dosya_konum() + Dizin];
-                쪽관리.yazma_bayt_değer(geçerli_işlem.adres_alanı(), bölüm_değer_366e0bfa.ADRES() + Dizin, değer);
+                sayfaYönetimi.yazma_bayt_değer(geçerli_işlem.adres_alanı(), bölüm_değer_366e0bfa.ADRES() + Dizin, değer);
             }
         }
         geçerli_işlem.küme_bağlam(RESİM_değer.Start_ADRES(), parametre_bağımsız_değişken, ortam);
-        geçerli_işlem.Dosya_tanımlayıcı().실행시닫기();
+        geçerli_işlem.Dosya_tanımlayıcı().çalıştırmadaKapat();
         return 0;
     }
 

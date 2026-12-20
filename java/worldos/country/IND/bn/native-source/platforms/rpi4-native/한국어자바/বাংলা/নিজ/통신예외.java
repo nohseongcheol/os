@@ -4,6 +4,6 @@ package বাংলা.নিজ;
 /** 한국어로 ঘোষণা·던지기·잡기를 할 수 있는 통신예외. */
 public class 통신예외 extends ইনপুট_আউটপুট_ব্যতিক্রম {
     public 통신예외() { super(); }
-    public 통신예외(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public 통신예외(String বিবরণ) { super(বিবরণ); }
+    public String বিবরণ() { return getMessage(); }
 }

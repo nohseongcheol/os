@@ -7,7 +7,7 @@ import Owganystan.JAfgOS.작업.배정기;
 import Owganystan.JAfgOS.faýl_ulgamy.실행파일적재기;
 import Owganystan.JAfgOS.faýl_ulgamy.faýl_ulgamy;
 import Owganystan.JAfgOS.faýl_ulgamy.faýl_maglumat;
-import Owganystan.JAfgOS.ýadro.하드웨어;
+import Owganystan.JAfgOS.ýadro.apparat_üpjünçiligi;
 import Owganystan.JAfgOS.입력.입력관리자;
 import Owganystan.JAfgOS.입력.입력사건;
 
@@ -22,10 +22,10 @@ public final class 체계호출 {
     private final sahypa_iş_dolandyryjy 쪽관리;
     private final 배정기 배정기;
     private final 실행파일적재기 적재기 = new 실행파일적재기();
-    private final 하드웨어 enjam_baha;
+    private final apparat_üpjünçiligi enjam_baha;
     private final 입력관리자 입력관리;
 
-    public 체계호출(faýl_ulgamy faýl_ulgamy, sahypa_iş_dolandyryjy 쪽관리, 배정기 배정기, 하드웨어 enjam_baha, 입력관리자 입력관리) {
+    public 체계호출(faýl_ulgamy faýl_ulgamy, sahypa_iş_dolandyryjy 쪽관리, 배정기 배정기, apparat_üpjünçiligi enjam_baha, 입력관리자 입력관리) {
         this.faýl_ulgamy = faýl_ulgamy;
         this.쪽관리 = 쪽관리;
         this.배정기 = 배정기;
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().Ýap(서술자);
     }
 
-    public int 위치옮기기(Proses_baha 현재과정, int 서술자, int 거리, int 기준) {
-        return 현재과정.파일서술자().위치옮기기(서술자, 거리, 기준);
+    public int 위치옮기기(Proses_baha 현재과정, int 서술자, int aralyk, int 기준) {
+        return 현재과정.파일서술자().위치옮기기(서술자, aralyk, 기준);
     }
 
     public int 서술자복제(Proses_baha 현재과정, int 서술자) {
@@ -199,8 +199,8 @@ public final class 체계호출 {
 
     public int 프로그램끝늘리기(Proses_baha 현재과정, int 증가량) {
         int 이전끝 = 현재과정.프로그램끝();
-        int 결과 = 프로그램끝(현재과정, 이전끝 + 증가량);
-        return 결과 < 0 ? 결과 : 이전끝;
+        int netije = 프로그램끝(현재과정, 이전끝 + 증가량);
+        return netije < 0 ? netije : 이전끝;
     }
 
     public int ýerine_ýetir_buýruk(Proses_baha 현재과정, byte[] 실행파일) {

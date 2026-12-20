@@ -8,7 +8,7 @@ import BEL.JBelOS.기억공간.쪽관리자;
 import BEL.JBelOS.입력.입력사건;
 import BEL.JBelOS.작업.과정;
 import BEL.JBelOS.체계호출.체계호출;
-import BEL.JBelOS.파일체계.실행파일적재기;
+import BEL.JBelOS.Sistinme_di_fitchîs.실행파일적재기;
 import BEL.JBelOS.핵심.핵심;
 import BEL.JBelOS.호스트.호스트하드웨어;
 import BEL.JBelOS.개입중단.개입중단관리자;
@@ -19,8 +19,8 @@ import BEL.JBelOS.통신망.통신망도구;
 import BEL.JBelOS.통신망.통신망계층;
 import BEL.JBelOS.장치.시계;
 import BEL.JBelOS.서술자.작업상태구역;
-import BEL.JBelOS.화면.문자화면;
-import BEL.JBelOS.파일체계.기본분할영역표;
+import BEL.JBelOS.waitroûle.문자화면;
+import BEL.JBelOS.Sistinme_di_fitchîs.기본분할영역표;
 
 public final class 전체시험 {
     private static int 통과수;
@@ -70,7 +70,7 @@ public final class 전체시험 {
 
     private static void 파일과과정시험(핵심 커널) {
         byte[] 내용 = "안녕하세요".getBytes(StandardCharsets.UTF_8);
-        커널.파일체계().파일추가("시험", 내용);
+        커널.Sistinme_di_fitchîs().파일추가("시험", 내용);
         과정 부모 = 커널.첫과정();
         체계호출 호출 = 커널.체계호출();
         int 서술자 = 호출.Drovi(부모, "/시험", 체계호출.읽기만);
@@ -79,7 +79,7 @@ public final class 전체시험 {
         byte[] 받을곳 = new byte[내용.length];
         확인(호출.Lére(부모, 서술자, 받을곳, 받을곳.length) == 내용.length, "Fitchî Lére");
         확인(Arrays.equals(내용, 받을곳), "Fitchî 내용");
-        확인(호출.위치옮기기(부모, 서술자, 0, 체계호출.찾기시작) == 0, "Fitchî 위치 이동");
+        확인(호출.위치옮기기(부모, 서술자, 0, 체계호출.찾기시작) == 0, "Fitchî Eplaeçmint 이동");
 
         int 복제서술자 = 호출.서술자복제(부모, 서술자);
         확인(복제서술자 >= 0, "서술자 복제");
@@ -89,17 +89,17 @@ public final class 전체시험 {
         확인(호출.Clôre(자식, 서술자) == 0 && 부모.파일서술자().열려있음(서술자), "자식 Clôre 격리");
 
         int 이전끝 = 호출.프로그램끝늘리기(부모, 8192);
-        확인(이전끝 == 0x06000000, "프로그램 끝 늘리기");
-        확인(부모.프로그램끝() == 0x06002000, "프로그램 끝 반영");
-        확인(자식.프로그램끝() == 0x06000000, "과정별 프로그램 끝 격리");
+        확인(이전끝 == 0x06000000, "programe_éndjolike 끝 늘리기");
+        확인(부모.프로그램끝() == 0x06002000, "programe_éndjolike 끝 반영");
+        확인(자식.프로그램끝() == 0x06000000, "과정별 programe_éndjolike 끝 격리");
 
         자식.종료(7);
         확인(호출.자식기다리기(부모, 자식.식별자(), false) == (7 << 8), "자식 종료 기다리기");
         확인(호출.접근가능("시험", 1) == -13, "실행 권한 거부");
         확인(호출.사용자식별자() == 0 && 호출.무리식별자() == 0, "사용자와 무리 식별자");
-        확인("/".equals(호출.현재작업목록(2)) && 호출.작업목록바꾸기("/") == 0, "현재 작업 목록");
+        확인("/".equals(호출.현재작업목록(2)) && 호출.작업목록바꾸기("/") == 0, "현재 작업 lisse");
         확인(호출.단말인가(부모, 1), "표준 출력 단말");
-        확인("JBelOS".equals(호출.체계정보().체계이름()), "체계 정보");
+        확인("JBelOS".equals(호출.체계정보().체계이름()), "체계 infôrmåcion");
     }
 
     private static void 실행파일시험(핵심 커널) {
@@ -124,7 +124,7 @@ public final class 전체시험 {
         확인(영상.구역들().size() == 1 && 영상.구역들().get(0).종류() == 8, "ELF 빈 자료 구역");
         int 서술자 = 커널.체계호출().Drovi(커널.첫과정(), "시험", 체계호출.읽기만);
         확인(커널.체계호출().파일제어(커널.첫과정(), 서술자, 2, 1) == 0, "실행 시 Clôre Apontiaedjes");
-        확인(커널.체계호출().실행(커널.첫과정(), 자료, new String[] {"시험", "값"}, new String[] {"언어=한국어"}) == 0, "ELF 실행 영상 적재");
+        확인(커널.체계호출().실행(커널.첫과정(), 자료, new String[] {"시험", "값"}, new String[] {"lingaedje=한국어"}) == 0, "ELF 실행 영상 적재");
         확인(커널.첫과정().실행시작주소() == 0x04001000, "실행 Enonder_2 주소 반영");
         확인(커널.첫과정().실행인자().length == 2 && 커널.첫과정().환경값().length == 1, "실행 인자와 환경");
         확인(!커널.첫과정().파일서술자().열려있음(서술자), "실행 시 서술자 Clôre");
@@ -203,13 +203,13 @@ public final class 전체시험 {
         틀[23] = 17;
         틀[36] = 0;
         틀[37] = 7;
-        확인(계층.이더넷받기(틀) && 받은수[0] == 1, "사용자 자료 단위 분배");
+        확인(계층.이더넷받기(틀) && 받은수[0] == 1, "사용자 자료 Unité 분배");
     }
 
     private static void 화면과시계시험() {
-        문자화면 화면 = new 문자화면();
-        화면.출력("가나\n다");
-        확인(화면.문자(0, 0) == '가' && 화면.문자(0, 1) == '다', "문자 화면 출력");
+        문자화면 waitroûle = new 문자화면();
+        waitroûle.출력("가나\n다");
+        확인(waitroûle.문자(0, 0) == '가' && waitroûle.문자(0, 1) == '다', "문자 waitroûle 출력");
         시계 시계 = new 시계(100);
         for (int 번호 = 0; 번호 < 10; 번호++) {
             시계.틱();
@@ -217,16 +217,16 @@ public final class 전체시험 {
         확인(시계.지난밀리초() == 100, "시계 틱 변환");
     }
 
-    private static void 정수쓰기(byte[] 자료, int 위치, int 값) {
-        자료[위치] = (byte) 값;
-        자료[위치 + 1] = (byte) (값 >>> 8);
-        자료[위치 + 2] = (byte) (값 >>> 16);
-        자료[위치 + 3] = (byte) (값 >>> 24);
+    private static void 정수쓰기(byte[] 자료, int Eplaeçmint, int Valixhance) {
+        자료[Eplaeçmint] = (byte) Valixhance;
+        자료[Eplaeçmint + 1] = (byte) (Valixhance >>> 8);
+        자료[Eplaeçmint + 2] = (byte) (Valixhance >>> 16);
+        자료[Eplaeçmint + 3] = (byte) (Valixhance >>> 24);
     }
 
-    private static void 짧은정수쓰기(byte[] 자료, int 위치, int 값) {
-        자료[위치] = (byte) 값;
-        자료[위치 + 1] = (byte) (값 >>> 8);
+    private static void 짧은정수쓰기(byte[] 자료, int Eplaeçmint, int Valixhance) {
+        자료[Eplaeçmint] = (byte) Valixhance;
+        자료[Eplaeçmint + 1] = (byte) (Valixhance >>> 8);
     }
 
     private static void 확인(boolean 조건, String No) {

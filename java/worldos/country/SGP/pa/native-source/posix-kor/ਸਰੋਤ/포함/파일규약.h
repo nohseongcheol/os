@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define ਖੋਲੋ_ਲਿਖਤ_ਪੱਤਰ open
-#define ਬਣਾਓ_ਲਿਖਤ_ਪੱਤਰ creat
-#define 파일자료읽기 read
-#define ਲਿੱਖੋ_ਲਿਖਤ_ਪੱਤਰ_ਸਮੱਗਰੀ write
-#define ਬੰਦ_ਕਰੋ_ਲਿਖਤ_ਪੱਤਰ close
-#define ਸੀਕ_ਲਿਖਤ_ਪੱਤਰ lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define ਹਟਾਉਣਾ_ਲਿਖਤ_ਪੱਤਰ_ਦਾਖਲਾ_ਨਾਮ unlink
-#define ਸੈਟ_ਲਿਖਤ_ਪੱਤਰ_ਲੰਬਾਈ ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int ਖੋਲੋ_ਲਿਖਤ_ਪੱਤਰ(const char *ਲਿਖਤ_ਪੱਤਰ_ਦਾਖਲਾ_ਨਾਮ, int ਖੋਲੋ_ਸੈਟਿੰਗਾਂ, ...);
+int ਬਣਾਓ_ਲਿਖਤ_ਪੱਤਰ(const char *ਲਿਖਤ_ਪੱਤਰ_ਦਾਖਲਾ_ਨਾਮ, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *ਸਮੱਗਰੀ, size_t 바이트수);
+ssize_t ਲਿੱਖੋ_ਲਿਖਤ_ਪੱਤਰ_ਸਮੱਗਰੀ(int 파일서술자, const void *ਸਮੱਗਰੀ, size_t 바이트수);
+int ਬੰਦ_ਕਰੋ_ਲਿਖਤ_ਪੱਤਰ(int 파일서술자);
+off_t ਸੀਕ_ਲਿਖਤ_ਪੱਤਰ(int 파일서술자, off_t ਔਫਸੈਟ_ਕੀਮਤ, int ਪ੍ਰੋਜੈਕਟ_ਰੂਟ);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int ਹਟਾਉਣਾ_ਲਿਖਤ_ਪੱਤਰ_ਦਾਖਲਾ_ਨਾਮ(const char *ਲਿਖਤ_ਪੱਤਰ_ਦਾਖਲਾ_ਨਾਮ);
+int ਸੈਟ_ਲਿਖਤ_ਪੱਤਰ_ਲੰਬਾਈ(int 파일서술자, off_t 바이트수);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *ਸਥਿਤੀ_ਕੀਮਤ);
+int 파일서술자제어(int 파일서술자, int ਕਮਾਂਡ, ...);
+#ifdef __cplusplus
+}
+#endif
 #define ਸਿਰਫ਼_ਪੜ੍ਹੋ_ਕੀਮਤ O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define ਪੜ੍ਹਨ_ਲਿਖਣ O_RDWR

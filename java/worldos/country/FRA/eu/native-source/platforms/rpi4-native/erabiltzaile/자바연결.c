@@ -238,3 +238,28 @@ gailu_Word tresna_GUI_SMS(gailu_Word identifikatzaile_balio,gailu_Word matrize_b
     for(gailu_Word 순번=0;순번<elementu_ZENBATU;순번++){unsigned karaktere_kodeketa=원본주소[순번+1];if(karaktere_kodeketa>=0xd800&&karaktere_kodeketa<=0xdbff&&순번+1<elementu_ZENBATU){unsigned 낮은값=원본주소[++순번+1];if(낮은값<0xdc00||낮은값>0xdfff)return (uint32_t)-22;karaktere_kodeketa=0x10000+((karaktere_kodeketa-0xd800)<<10)+낮은값-0xdc00;}if(sarrera_ZENBATU==127)return (uint32_t)-22;datuak[sarrera_ZENBATU++]=karaktere_kodeketa;}
     return (uint32_t)사용자호출(21,identifikatzaile_balio,(gailu_Word)datuak,sarrera_ZENBATU,0,0,0);
 }
+
+extern __typeof__(tresna_GUI) tool_gui __attribute__((alias("tresna_GUI")));
+extern __typeof__(tresna_GUI_SMS) tool_gui_text __attribute__((alias("tresna_GUI_SMS")));
+extern __typeof__(tresna_KONEKTATU) tool_connect __attribute__((alias("tresna_KONEKTATU")));
+extern __typeof__(tresna_Stream) tool_stream __attribute__((alias("tresna_Stream")));
+extern __typeof__(tresna_UDP_ataka) tool_udp_port __attribute__((alias("tresna_UDP_ataka")));
+extern __typeof__(tresna_UDP_bidali) tool_udp_send __attribute__((alias("tresna_UDP_bidali")));
+extern __typeof__(tresna_UDP_bidali_helbide) tool_udp_send_address __attribute__((alias("tresna_UDP_bidali_helbide")));
+extern __typeof__(tresna_UDP_ireki) tool_udp_open __attribute__((alias("tresna_UDP_ireki")));
+extern __typeof__(tresna_arg) tool_argument __attribute__((alias("tresna_arg")));
+extern __typeof__(tresna_grafikoak_itxaron) tool_graphics_wait __attribute__((alias("tresna_grafikoak_itxaron")));
+extern __typeof__(tresna_idatzi) tool_write __attribute__((alias("tresna_idatzi")));
+extern __typeof__(tresna_idatzi_byte) tool_write_byte __attribute__((alias("tresna_idatzi_byte")));
+extern __typeof__(tresna_inprimatu) tool_print __attribute__((alias("tresna_inprimatu")));
+extern __typeof__(tresna_ireki) tool_open __attribute__((alias("tresna_ireki")));
+extern __typeof__(tresna_itxi) tool_close __attribute__((alias("tresna_itxi")));
+extern __typeof__(tresna_karaktere) tool_character __attribute__((alias("tresna_karaktere")));
+extern __typeof__(도구밀리초) tool_millis __attribute__((alias("도구밀리초")));
+extern __typeof__(도구바이트읽기) tool_read_byte __attribute__((alias("도구바이트읽기")));
+extern __typeof__(도구분류) tool_kind __attribute__((alias("도구분류")));
+extern __typeof__(도구사각형) tool_rectangle __attribute__((alias("도구사각형")));
+extern __typeof__(도구인수개수) tool_argc __attribute__((alias("도구인수개수")));
+extern __typeof__(도구읽기) tool_read __attribute__((alias("도구읽기")));
+extern __typeof__(도구전문받기) tool_udp_recv __attribute__((alias("도구전문받기")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

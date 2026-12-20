@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* Isi_Zulu 자료형은 imakhro_inani 별칭이 아닌 독립된 구조체다.
- * ikheli(住所)는 도착할 곳, 갈래는 ikheli isistimu_yokusebenza_inani, 전문(電文)은 경계 있는 통신 자료다. */
+ * ikheli(住所)는 도착할 곳, 갈래는 ikheli isistimu_yokusebenza_inani, 전문(電文)은 경계 있는 Ukuxoxisana 자료다. */
 enum iNethiwekhi_okungaguquki {
     I_cloud_Umndeni = 2, Stream_iNethiwekhi = 1, 전문통신 = 2,
     흐름전송규약 = 6, 전문전송규약 = 17,
@@ -46,14 +46,14 @@ int xhuma_iNethiwekhi(int 종단, const struct 통신주소 *ikheli, 통신주�
 int 통신연결기다리기(int 종단, int 대기수);
 int yamukela_uxhumano_lwenethiwekhi(int 종단, struct 통신주소 *ikheli, 통신주소길이형 *ubude_inani);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
+int pk_connect(int fd, const struct pk_sockaddr *ikheli, pk_socklen_t ubude_inani);
 int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_accept(int fd, struct pk_sockaddr *ikheli, pk_socklen_t *ubude_inani);
+int pk_socket(int ikheli_Umndeni, int type, int dlulisa_iphrothokholi);
+int pk_bind(int fd, const struct pk_sockaddr *ikheli, pk_socklen_t ubude_inani);
+intptr_t pk_sendto(int fd, const void *imininingwane, size_t count, int Izinhlelo, const struct pk_sockaddr *ikheli, pk_socklen_t ubude_inani);
+intptr_t pk_recvfrom(int fd, void *imininingwane, size_t count, int Izinhlelo, struct pk_sockaddr *ikheli, pk_socklen_t *ubude_inani);
+int pk_getsockname(int fd, struct pk_sockaddr *ikheli, pk_socklen_t *ubude_inani);
 #ifdef __cplusplus
 }
 #endif

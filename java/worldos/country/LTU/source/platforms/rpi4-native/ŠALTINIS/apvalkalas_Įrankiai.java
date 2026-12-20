@@ -46,7 +46,7 @@ public final class apvalkalas_Įrankiai {
         int 처리값 = 명령해석기.KELIAS(1); if (처리값 >= 0) 처리값 = atmintis_Failai.normalizuoti_VALUE();
         if (처리값 < 0) { 명령해석기.KLAIDA(처리값); return; }
         int 원본번호 = atmintis_Failai.FIND_įrašas(); if (원본번호 < 0) { 명령해석기.KLAIDA(-2); return; }
-        int įrašas_COUNT = atmintis_Failai.길이[원본번호]; for (int Loop_INDEX = 0; Loop_INDEX < įrašas_COUNT; Loop_INDEX++) duomenys[Loop_INDEX] = atmintis_Failai.자료읽기(원본번호, Loop_INDEX);
+        int įrašas_COUNT = atmintis_Failai.ilgis[원본번호]; for (int Loop_INDEX = 0; Loop_INDEX < įrašas_COUNT; Loop_INDEX++) duomenys[Loop_INDEX] = atmintis_Failai.자료읽기(원본번호, Loop_INDEX);
         처리값 = 명령해석기.KELIAS(2); if (처리값 >= 0) 처리값 = atmintis_Failai.normalizuoti_VALUE();
         if (처리값 < 0) { 명령해석기.KLAIDA(처리값); return; }
         if (atmintis_Failai.FIND_įrašas() == 원본번호) { if (!이동여부) 명령해석기.KLAIDA(-22); return; }
@@ -57,7 +57,7 @@ public final class apvalkalas_Įrankiai {
     }
     static int skaitmuo_VALUE(int argumentas_INDEX) {
         if (argumentas_INDEX >= 명령해석기.žetonas_COUNT) return -1;
-        int įrašas_COUNT = 0; for (int Loop_INDEX = 0; Loop_INDEX < 명령해석기.길이[argumentas_INDEX]; Loop_INDEX++) { int simbolio_kodas = 명령해석기.žetonas_VALUE[명령해석기.시작점[argumentas_INDEX] + Loop_INDEX]; if (simbolio_kodas < '0' || simbolio_kodas > '9' || įrašas_COUNT > 10000) return -1; įrašas_COUNT = įrašas_COUNT * 10 + simbolio_kodas - '0'; } return įrašas_COUNT;
+        int įrašas_COUNT = 0; for (int Loop_INDEX = 0; Loop_INDEX < 명령해석기.ilgis[argumentas_INDEX]; Loop_INDEX++) { int simbolio_kodas = 명령해석기.žetonas_VALUE[명령해석기.시작점[argumentas_INDEX] + Loop_INDEX]; if (simbolio_kodas < '0' || simbolio_kodas > '9' || įrašas_COUNT > 10000) return -1; įrašas_COUNT = įrašas_COUNT * 10 + simbolio_kodas - '0'; } return įrašas_COUNT;
     }
     static void 세기() {
         int argumentas_INDEX = 1, parinktis = 0;
@@ -78,8 +78,8 @@ public final class apvalkalas_Įrankiai {
             baitas_duomenys = Skaitymas();
             if (baitas_duomenys == 10 || baitas_duomenys == 256 || baitas_duomenys < 0) {
                 boolean 찾은여부 = false;
-                for (int Loop_INDEX = 0; Loop_INDEX <= įrašas_COUNT - 명령해석기.길이[1]; Loop_INDEX++) {
-                    boolean 같은여부 = true; for (int vidinis_padėtis = 0; vidinis_padėtis < 명령해석기.길이[1]; vidinis_padėtis++) if (duomenys[Loop_INDEX + vidinis_padėtis] != 명령해석기.žetonas_VALUE[명령해석기.시작점[1] + vidinis_padėtis]) 같은여부 = false;
+                for (int Loop_INDEX = 0; Loop_INDEX <= įrašas_COUNT - 명령해석기.ilgis[1]; Loop_INDEX++) {
+                    boolean 같은여부 = true; for (int vidinis_padėtis = 0; vidinis_padėtis < 명령해석기.ilgis[1]; vidinis_padėtis++) if (duomenys[Loop_INDEX + vidinis_padėtis] != 명령해석기.žetonas_VALUE[명령해석기.시작점[1] + vidinis_padėtis]) 같은여부 = false;
                     if (같은여부) 찾은여부 = true;
                 }
                 if (찾은여부 && (įrašas_COUNT > 0 || baitas_duomenys == 10)) { for (int Loop_INDEX = 0; Loop_INDEX < įrašas_COUNT; Loop_INDEX++) Lenta.직렬쓰기(duomenys[Loop_INDEX]); 단말.문자(10); 일치수++; }

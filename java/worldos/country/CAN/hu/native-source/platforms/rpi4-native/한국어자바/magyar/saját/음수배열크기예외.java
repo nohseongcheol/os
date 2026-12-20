@@ -4,6 +4,6 @@ package magyar.saját;
 /** 한국어로 bevallás·던지기·잡기를 할 szám 있는 음수배열크기예외. */
 public class 음수배열크기예외 extends java.lang.NegativeArraySizeException {
     public 음수배열크기예외() { super(); }
-    public 음수배열크기예외(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public 음수배열크기예외(String Leírás) { super(Leírás); }
+    public String Leírás() { return getMessage(); }
 }

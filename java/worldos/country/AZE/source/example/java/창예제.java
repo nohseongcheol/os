@@ -4,12 +4,12 @@ import 한국어.자체.Etiket;
 import 한국어.자체.SMS_sahə;
 import 한국어.자체.düymə;
 import 한국어.자체.hadisə_növbə;
-import 한국어.자체.출력;
+import 한국어.자체.çıxış;
 import 한국어.자체.실행할일;
 import 한국어.자체.동작받이;
 import 한국어.자체.동작알림;
 
-/** 자체 커널의 Swing pəncərə: Azerbaijani 입력 → düymə → OXUMƏNİ_eb81d7d9 Mətn təzələmək. */
+/** 자체 커널의 Swing pəncərə: Azerbaijani giriş → düymə → OXUMƏNİ_eb81d7d9 Mətn təzələmək. */
 public class 창예제 implements 실행할일, 동작받이 {
     private pəncərə 인사창;
     private SMS_sahə ad_sahə;
@@ -26,18 +26,18 @@ public class 창예제 implements 실행할일, 동작받이 {
         인사창.əlavə_etmək_element(인사말);
         인사창.əlavə_etmək_element(new Etiket("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.göstərmək_pəncərə();
-        출력.yazmaq_xətt("GUI 예제 Hazırla: 창예제");
+        çıxış.yazmaq_xətt("GUI illüstrasiya Hazırla: 창예제");
     }
 
     public void 인사하기() {
         인사횟수++;
         인사말.yazmaq_SMS("Azerbaijani, " + ad_sahə.글읽기() + "님! (" + 인사횟수 + ")");
-        출력.yazmaq_xətt("GUI 인사: " + 인사말.글읽기());
+        çıxış.yazmaq_xətt("GUI 인사: " + 인사말.글읽기());
     }
 
     public void icra_etmək_tapşırıq() { açmaq_pəncərə(); }
     public void 동작받기(동작알림 알림) {
-        출력.yazmaq_xətt("Gedişat 알림: " + 알림.əmr_SMS());
+        çıxış.yazmaq_xətt("Gedişat 알림: " + 알림.əmr_SMS());
         인사하기();
     }
     public static void İcra_Et() {

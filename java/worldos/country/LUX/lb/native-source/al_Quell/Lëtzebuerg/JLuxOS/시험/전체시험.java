@@ -19,7 +19,7 @@ import Lëtzebuerg.JLuxOS.Reseau_Stapel.Reseau_Tools;
 import Lëtzebuerg.JLuxOS.Reseau_Stapel.Reseau_Layer;
 import Lëtzebuerg.JLuxOS.Mobil_VALUE.Auer;
 import Lëtzebuerg.JLuxOS.서술자.To_do_Status_Segment;
-import Lëtzebuerg.JLuxOS.화면.Zeechen_Bildschierm;
+import Lëtzebuerg.JLuxOS.Ecran.Zeechen_Bildschierm;
 import Lëtzebuerg.JLuxOS.Fichierssystem.기본분할영역표;
 
 public final class 전체시험 {
@@ -207,9 +207,9 @@ public final class 전체시험 {
     }
 
     private static void 화면과시계시험() {
-        Zeechen_Bildschierm 화면 = new Zeechen_Bildschierm();
-        화면.출력("가나\n다");
-        verifizéieren(화면.문자(0, 0) == '가' && 화면.문자(0, 1) == '다', "문자 화면 출력");
+        Zeechen_Bildschierm Ecran = new Zeechen_Bildschierm();
+        Ecran.출력("가나\n다");
+        verifizéieren(Ecran.문자(0, 0) == '가' && Ecran.문자(0, 1) == '다', "문자 Ecran 출력");
         Auer Auer = new Auer(100);
         for (int INDEX = 0; INDEX < 10; INDEX++) {
             Auer.틱();

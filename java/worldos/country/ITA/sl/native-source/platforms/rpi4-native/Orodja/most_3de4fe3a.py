@@ -73,10 +73,10 @@ class most_3de4fe3a:
     def 실행틀(자신, paket_podatki):
         자신.informacijska_tehnologija_čakajoče[1] += struct.pack('!I', len(paket_podatki)) + paket_podatki
 
-    def sled_paket(자신, 방향, paket_podatki):
+    def sled_paket(자신, Smer, paket_podatki):
         if not 자신.snemati or len(paket_podatki)<20: return
         odmik_VALUE=(paket_podatki[0]&15)*4
-        vnos_VALUE={'time':time.monotonic(),'direction':방향,'bytes':len(paket_podatki),'protocol':paket_podatki[9]}
+        vnos_VALUE={'time':time.monotonic(),'direction':Smer,'bytes':len(paket_podatki),'protocol':paket_podatki[9]}
         if paket_podatki[9]==6 and len(paket_podatki)>=odmik_VALUE+20:
             원본자료,cilj_podatki_naslov,순서번호,확인번호,konfiguracija_storitev_Background_Intelligent_Transfer_Service,okno=struct.unpack_from('!HHIIHH',paket_podatki,odmik_VALUE)
             vnos_VALUE.update(source=원본자료,destination=cilj_podatki_naslov,seq=순서번호,ack=확인번호,flags=konfiguracija_storitev_Background_Intelligent_Transfer_Service&255,window=okno,

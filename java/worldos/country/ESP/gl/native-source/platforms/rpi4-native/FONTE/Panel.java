@@ -1,19 +1,19 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** ARM64 máquina 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
+/** ARM64 máquina fronteira. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class Panel {
     public static native int 표시화소읽기(int 가로, int Vertical_cargo);
-    public static native void escribir_mostrar_píxel(int 가로, int Vertical_cargo, int 색);
-    public static native int vixilancia(int 종류, int Acción);
+    public static native void escribir_mostrar_píxel(int 가로, int Vertical_cargo, int cor);
+    public static native int vixilancia(int tipo, int Acción);
     public static native void finalizar_remoto_comando(int Estado_VALOR);
     public static native void remoto_agarda(int Estado_VALOR);
     public static native void 직렬쓰기(int VALOR);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int milisegundo();
     public static native int CPU_permiso_nivel();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int Vertical_cargo, int 색);
+    public static native void 화면점(int 가로, int Vertical_cargo, int cor);
     public static native void suspender_CPU();
     public static native int crear_tarefa(int ÍNDICE);
     public static native int tarefa_Estado(int ÍNDICE);

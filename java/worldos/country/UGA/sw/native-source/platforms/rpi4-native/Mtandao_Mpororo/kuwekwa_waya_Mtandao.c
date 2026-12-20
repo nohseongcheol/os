@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[고리개수][bafa_panga_ukubwa];
     unsigned char tuma[고리개수][bafa_panga_ukubwa];
     uint16_t 소비, 생산;
-    int 물리주소, Andaa, 속도;
+    int 물리주소, Andaa, haraka;
     uint32_t 집계[5];
     uintptr_t 다음확인;
 } kuwekwa_waya_thamani __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *kifaa_thamani) {
         물리읽기(BRGPHY_MII_BMSR);
         int hali_thamani = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned mbinu_hali_tumizi = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = mbinu_hali_tumizi == 7 ? 1000 : mbinu_hali_tumizi == 5 ? 100 : mbinu_hali_tumizi == 2 ? 10 : 0;
-        kuwekwa_waya_thamani.속도 = hali_thamani >= 0 && (hali_thamani & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (kuwekwa_waya_thamani.속도) {
+        int haraka = mbinu_hali_tumizi == 7 ? 1000 : mbinu_hali_tumizi == 5 ? 100 : mbinu_hali_tumizi == 2 ? 10 : 0;
+        kuwekwa_waya_thamani.haraka = hali_thamani >= 0 && (hali_thamani & BRGPHY_BMSR_LINK) ? haraka : 0;
+        if (kuwekwa_waya_thamani.haraka) {
             uint32_t Mipangilio = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Mipangilio &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Mipangilio | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Mipangilio = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Mipangilio | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Mipangilio | (haraka == 1000 ? GENET_UMAC_CMD_SPEED_1000 : haraka == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(kifaa_thamani)) netif_set_link_up(kifaa_thamani);
         } else if (netif_is_link_up(kifaa_thamani)) netif_set_link_down(kifaa_thamani);
     }
@@ -253,8 +253,8 @@ void 유선망살피기(struct netif *kifaa_thamani) {
         landanisha();
         uint32_t hali_thamani = 유선저장기(GENET_RX_DESC_STATUS(자리));
         unsigned urefu_thamani = (hali_thamani & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((hali_thamani & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || urefu_thamani < 16 || urefu_thamani > 1538) kuwekwa_waya_thamani.집계[4]++;
+        uint32_t mpaka = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((hali_thamani & (mpaka | GENET_RX_DESC_STATUS_RX_ERROR)) != mpaka || urefu_thamani < 16 || urefu_thamani > 1538) kuwekwa_waya_thamani.집계[4]++;
         else {
             Safi_hifadhi_muda(kuwekwa_waya_thamani.받기[자리], urefu_thamani, 1);
             struct pbuf *data = pbuf_alloc(PBUF_RAW, urefu_thamani - 2, PBUF_POOL);
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *kifaa_thamani) {
     }
 }
 uint32_t 유선망집계(unsigned ingizo_thamani) {
-    return ingizo_thamani < 5 ? kuwekwa_waya_thamani.집계[ingizo_thamani] : ingizo_thamani == 5 ? kuwekwa_waya_thamani.속도 : ingizo_thamani == 6 ? kuwekwa_waya_thamani.Andaa : 0;
+    return ingizo_thamani < 5 ? kuwekwa_waya_thamani.집계[ingizo_thamani] : ingizo_thamani == 5 ? kuwekwa_waya_thamani.haraka : ingizo_thamani == 6 ? kuwekwa_waya_thamani.Andaa : 0;
 }

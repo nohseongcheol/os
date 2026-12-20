@@ -11,7 +11,7 @@
 static int 오류;
 int *__errno_location(void){return &오류;}
 void exit(int 상태){사용자호출(6,상태,0,0,0,0,0);for(;;){}}
-void __assert_fail(const char *검사식,const char *파일,unsigned 줄,const char *함수이름){fprintf(stderr,"cc assertion: %s %s:%u %s\n",검사식,파일,줄,함수이름);exit(1);}
+void __assert_fail(const char *검사식,const char *Fayiro,unsigned 줄,const char *함수이름){fprintf(stderr,"cc assertion: %s %s:%u %s\n",검사식,Fayiro,줄,함수이름);exit(1);}
 size_t strlen(const char*문자열값){const char*자료위치=문자열값;while(*자료위치)자료위치++;return 자료위치-문자열값;}
 int strcmp(const char*첫째값,const char*둘째값){while(*첫째값&&*첫째값==*둘째값){첫째값++;둘째값++;}return (unsigned char)*첫째값-(unsigned char)*둘째값;}
 int strncmp(const char*첫째값,const char*둘째값,size_t 개수){while(개수--){unsigned char 가로좌표=*첫째값++,세로좌표=*둘째값++;if(가로좌표!=세로좌표)return 가로좌표-세로좌표;if(!가로좌표)return 0;}return 0;}
@@ -108,11 +108,11 @@ int vsnprintf(char*결과자료,size_t 용량한도,const char*서식,va_list �
         else if(유형=='c'){완충공간[0]=va_arg(가변인수,int);개수=1;}
         else if(유형=='%'){완충공간[0]='%';개수=1;}
         else if(유형=='d'||유형=='i'||유형=='u'||유형=='x'||유형=='X'||유형=='o'||유형=='p'){
-            unsigned long long 값;int 음수표시=0;
-            if(유형=='d'||유형=='i'){long long 임시값=넓은글자?va_arg(가변인수,long long):va_arg(가변인수,int);음수표시=임시값<0;값=음수표시?0-(unsigned long long)임시값:임시값;}
-            else 값=유형=='p'?(uintptr_t)va_arg(가변인수,void*):넓은글자?va_arg(가변인수,unsigned long long):va_arg(가변인수,unsigned);
+            unsigned long long Omuhendo;int 음수표시=0;
+            if(유형=='d'||유형=='i'){long long 임시값=넓은글자?va_arg(가변인수,long long):va_arg(가변인수,int);음수표시=임시값<0;Omuhendo=음수표시?0-(unsigned long long)임시값:임시값;}
+            else Omuhendo=유형=='p'?(uintptr_t)va_arg(가변인수,void*):넓은글자?va_arg(가변인수,unsigned long long):va_arg(가변인수,unsigned);
             unsigned 바탕=유형=='x'||유형=='X'||유형=='p'?16:유형=='o'?8:10;char 숫자수[64];unsigned 사용량=0;
-            do{숫자수[사용량++]="0123456789abcdef"[값%바탕];값/=바탕;}while(값);
+            do{숫자수[사용량++]="0123456789abcdef"[Omuhendo%바탕];Omuhendo/=바탕;}while(Omuhendo);
             if(음수표시)완충공간[개수++]='-';if(유형=='p'||(대체값&&바탕==16)){완충공간[개수++]='0';완충공간[개수++]='x';}
             for(int 채움=(int)사용량;정밀도>채움&&개수<sizeof(완충공간)-사용량;채움++)완충공간[개수++]='0';
             if(영값&&!왼쪽&&정밀도<0)while(너비>(int)(개수+사용량)&&개수<sizeof(완충공간)-사용량)완충공간[개수++]='0';
@@ -127,3 +127,5 @@ int sprintf(char*결과자료,const char*파일항목,...){va_list 첫째값;va_
 int vfprintf(FILE*흐름,const char*파일항목,va_list 첫째값){char 둘째값[2048];int 개수=vsnprintf(둘째값,sizeof(둘째값),파일항목,첫째값);if(개수>2047)개수=2047;return fwrite(둘째값,1,개수,흐름)==(size_t)개수?개수:-1;}
 int fprintf(FILE*흐름,const char*파일항목,...){va_list 첫째값;va_start(첫째값,파일항목);int 반환값=vfprintf(흐름,파일항목,첫째값);va_end(첫째값);return 반환값;}
 int printf(const char*파일항목,...){va_list 첫째값;va_start(첫째값,파일항목);int 반환값=vfprintf(stdout,파일항목,첫째값);va_end(첫째값);return 반환값;}
+
+extern __typeof__(시언어출력) cc_output __attribute__((alias("시언어출력")));

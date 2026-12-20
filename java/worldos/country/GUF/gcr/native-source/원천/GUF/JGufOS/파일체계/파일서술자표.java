@@ -4,7 +4,7 @@ package GUF.JGufOS.파일체계;
 import java.util.HashMap;
 import java.util.Map;
 
-/** 과정마다 독립적인 서술자와 공유 가능한 열린 파일 설명을 유지한다. */
+/** 과정마다 독립적인 서술자와 공유 가능한 열린 Fiché 설명을 유지한다. */
 public final class 파일서술자표 {
     private static final int 최대서술자 = 32;
 
@@ -117,12 +117,12 @@ public final class 파일서술자표 {
         return 새번호;
     }
 
-    public int 실행시닫기설정(int 번호, boolean 값) {
+    public int 실행시닫기설정(int 번호, boolean Valò) {
         서술자 항목 = 서술자들.get(Integer.valueOf(번호));
         if (항목 == null) {
             return -9;
         }
-        항목.실행시닫기 = 값;
+        항목.실행시닫기 = Valò;
         return 0;
     }
 
@@ -160,14 +160,14 @@ public final class 파일서술자표 {
     }
 
     public 파일서술자표 복제() {
-        파일서술자표 결과 = new 파일서술자표(파일체계);
+        파일서술자표 rézilta = new 파일서술자표(파일체계);
         for (Map.Entry<Integer, 서술자> 항목 : 서술자들.entrySet()) {
             항목.getValue().열린파일.참조수++;
             서술자 새서술자 = new 서술자(항목.getValue().열린파일);
             새서술자.실행시닫기 = 항목.getValue().실행시닫기;
-            결과.서술자들.put(항목.getKey(), 새서술자);
+            rézilta.서술자들.put(항목.getKey(), 새서술자);
         }
-        return 결과;
+        return rézilta;
     }
 
     private int 빈번호(int 최소번호) {

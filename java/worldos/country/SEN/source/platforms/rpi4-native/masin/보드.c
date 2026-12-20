@@ -66,7 +66,7 @@ masin_Word 보드원시글자읽기(void) {
     return xëyma & 255;
 }
 masin_Word 보드글자읽기(void) {
-    network_poll();
+    통신망살피기();
     static unsigned 꾸러미안쪽,사용량; static unsigned char 꾸러미자료[6];
     if(터미널대기())return (uint32_t)-4096;
     if(흐름목록){int32_t kotu_araf=자바셸입력();if(kotu_araf!=-3)return (uint32_t)kotu_araf;}
@@ -132,15 +132,15 @@ void 보드준비(void) {
     기억장벽();
     직렬글출력("JKOROS AARCH64 BARE METAL\r\n");
     사용자체계준비();
-    network_init();
+    jël_matuwaay_mbaal();
 }
-masin_Word 보드파일전송(masin_Word jëf) { return (uint32_t)ftp_control((int)jëf); }
+masin_Word 보드파일전송(masin_Word jëf) { return (uint32_t)bara_denc_toxal_Saytu_doxinu_ordinateur((int)jëf); }
 masin_Word 보드망상태(masin_Word dugal_xabaar_xëyma, masin_Word àlluwa_tur) { return 망상태읽기(dugal_xabaar_xëyma, àlluwa_tur); }
 masin_Word 보드망설정(masin_Word jëf, masin_Word dëkkuwaay, masin_Word muuraay_xëyma, masin_Word bunt_xëyma) { return (uint32_t)Jokkale_ak_ab_ordinateur_mbaal(jëf, dëkkuwaay, muuraay_xëyma, bunt_xëyma); }
 masin_Word 보드응답보내기(masin_Word dëkkuwaay, masin_Word toftale_xëyma) { return (uint32_t)응답시험시작(dëkkuwaay, toftale_xëyma); }
 masin_Word 보드응답읽기(masin_Word dugal_xabaar_xëyma) { return (uint32_t)응답시험읽기(dugal_xabaar_xëyma); }
 masin_Word 보드전원끄기(void) {
-    ftp_control(0);
+    bara_denc_toxal_Saytu_doxinu_ordinateur(0);
     for (unsigned àlluwa_tur=0; àlluwa_tur<32; àlluwa_tur++) Tej_mbaal(àlluwa_tur);
     for (unsigned àlluwa_tur=0; àlluwa_tur<4; àlluwa_tur++) 보드사용자제어(32+àlluwa_tur);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -207,15 +207,15 @@ static int 현재작업;
 extern void péete_jalantu(péete *, péete *);
 extern void 자바작업(int32_t);
 masin_Word 보드양보(void) {
-    network_poll();
-    int 이전 = 현재작업, 다음 = (이전 + 1) % 3;
-    while (다음 != 이전 && !실행중[다음]) 다음 = (다음 + 1) % 3;
-    if (다음 != 이전) {
+    통신망살피기();
+    int 이전 = 현재작업, Bi_ci_topp = (이전 + 1) % 3;
+    while (Bi_ci_topp != 이전 && !실행중[Bi_ci_topp]) Bi_ci_topp = (Bi_ci_topp + 1) % 3;
+    if (Bi_ci_topp != 이전) {
         for (unsigned 순번 = 0; 순번 < 2; 순번++)
             if (실행중[순번 + 1] && *(uint64_t *)쌓임공간들[순번] != 0x6b6f726f7373746bull)
                 커널중단("task stack guard");
-        현재작업 = 다음;
-        péete_jalantu(&작업문맥들[이전], &작업문맥들[다음]);
+        현재작업 = Bi_ci_topp;
+        péete_jalantu(&작업문맥들[이전], &작업문맥들[Bi_ci_topp]);
     }
     return 0;
 }
@@ -248,3 +248,20 @@ masin_Word 보드체계조회(masin_Word dugal_xabaar_xëyma, masin_Word àlluwa
     return 0;
 }
 int *pk_errno_location(void) { static int 오류들[3]; return &오류들[현재작업]; }
+
+extern __typeof__(보드글자쓰기) board_putc __attribute__((alias("보드글자쓰기")));
+extern __typeof__(보드글자읽기) board_getc __attribute__((alias("보드글자읽기")));
+extern __typeof__(보드멈추기) board_stop __attribute__((alias("보드멈추기")));
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));
+extern __typeof__(보드양보) board_yield __attribute__((alias("보드양보")));
+extern __typeof__(보드예외) board_exception __attribute__((alias("보드예외")));
+extern __typeof__(보드예외수준) board_el __attribute__((alias("보드예외수준")));
+extern __typeof__(보드원시글자읽기) board_raw_getc __attribute__((alias("보드원시글자읽기")));
+extern __typeof__(보드작업만들기) board_task_create __attribute__((alias("보드작업만들기")));
+extern __typeof__(보드작업상태) board_task_state __attribute__((alias("보드작업상태")));
+extern __typeof__(보드준비) board_init __attribute__((alias("보드준비")));
+extern __typeof__(보드통로) board_channel __attribute__((alias("보드통로")));
+extern __typeof__(보드파일전송) board_ftp __attribute__((alias("보드파일전송")));
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(보드흐름설정) board_streams __attribute__((alias("보드흐름설정")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

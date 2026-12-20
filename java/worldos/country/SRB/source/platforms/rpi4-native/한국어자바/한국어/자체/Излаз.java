@@ -5,5 +5,5 @@ public final class Излаз {
     private Излаз() {}
     public static void Пише(String Текст) { System.out.print(Текст); }
     public static void писати_редак(String Текст) { System.out.println(Текст); }
-    public static void 수쓰기(int 수) { System.out.println(수); }
+    public static void 수쓰기(int број) { System.out.println(број); }
 }

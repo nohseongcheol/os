@@ -11,7 +11,7 @@ extern const unsigned char Terfynell_ffont[];
 #define Hanes_llinell_COUNT 160
 typedef struct {
     uint32_t 글자칸들[Hanes_llinell_COUNT][최대열수]; uint8_t 모양들[Hanes_llinell_COUNT][최대열수];
-    unsigned 너비,높이,COLUMNS,ROW_COUNT,크기바뀜;
+    unsigned lled,uchder,COLUMNS,ROW_COUNT,크기바뀜;
     unsigned 살아있음,cyfesuryn_x,Y_cyfesuryn,ROW_safle,COLUMN_safle,맨위,sgrolio,전경색,배경색,탈출상태,paramedr_VALUE[4],paramedr_INDEX,저장행,저장열;
     unsigned 부호없는결과,긴부호없는값,SMALL_VALUE,대체화면,가리개보임;
 } Terfynell_d413d4bc;
@@ -27,13 +27,13 @@ static void 사각영역(unsigned cyfesuryn_x,unsigned Y_cyfesuryn,unsigned 너�
     보드사각그림(cyfesuryn_x,Y_cyfesuryn,너비값,높이값,색상);
 }
 void Terfynell_glyff(unsigned cyfesuryn_x,unsigned Y_cyfesuryn,unsigned cod_nod,unsigned 전경색,unsigned 배경색){
-    unsigned 너비=넓은글자(cod_nod)*8;if(cod_nod==0xffffffffu)return;
-    int 왼쪽=cyfesuryn_x,위쪽=Y_cyfesuryn,폭=너비,hyd_VALUE=16;
-    if(!보드그림범위(&왼쪽,&위쪽,&폭,&hyd_VALUE))return;
-    if(cod_nod==' '){보드사각그림(왼쪽,위쪽,폭,hyd_VALUE,배경색);return;}
+    unsigned lled=넓은글자(cod_nod)*8;if(cod_nod==0xffffffffu)return;
+    int chwith=cyfesuryn_x,위쪽=Y_cyfesuryn,폭=lled,hyd_VALUE=16;
+    if(!보드그림범위(&chwith,&위쪽,&폭,&hyd_VALUE))return;
+    if(cod_nod==' '){보드사각그림(chwith,위쪽,폭,hyd_VALUE,배경색);return;}
     unsigned LOOKUP_INDEX=cod_nod<65536?cod_nod:cod_nod>=0x1f600&&cod_nod<0x1f650?65536+cod_nod-0x1f600:0xfffd;
     const unsigned char *ffont_VALUE=Terfynell_ffont+LOOKUP_INDEX*32;
-    for(int llinell=위쪽;llinell<위쪽+hyd_VALUE;llinell++){unsigned 비트들=ffont_VALUE[(llinell-Y_cyfesuryn)*2]*256+ffont_VALUE[(llinell-Y_cyfesuryn)*2+1];for(int slot_cofnod=왼쪽;slot_cofnod<왼쪽+폭;slot_cofnod++)bwrdd_pel(slot_cofnod,llinell,(비트들&(0x8000>>(slot_cofnod-cyfesuryn_x)))?전경색:배경색);}
+    for(int llinell=위쪽;llinell<위쪽+hyd_VALUE;llinell++){unsigned 비트들=ffont_VALUE[(llinell-Y_cyfesuryn)*2]*256+ffont_VALUE[(llinell-Y_cyfesuryn)*2+1];for(int slot_cofnod=chwith;slot_cofnod<chwith+폭;slot_cofnod++)bwrdd_pel(slot_cofnod,llinell,(비트들&(0x8000>>(slot_cofnod-cyfesuryn_x)))?전경색:배경색);}
 }
 static void enw_tabl(unsigned cyfesuryn_x,unsigned Y_cyfesuryn,const char *testun_data,unsigned 전경색,unsigned 배경색){while(*testun_data){unsigned cod_nod=(unsigned char)*testun_data++, 남은수=0;if(cod_nod>=0xc0){남은수=cod_nod<0xe0?1:cod_nod<0xf0?2:3;cod_nod&=(1u<<(6-남은수))-1;while(남은수--&&*testun_data)cod_nod=(cod_nod<<6)|((unsigned char)*testun_data++&63);}Terfynell_glyff(cyfesuryn_x,Y_cyfesuryn,cod_nod,전경색,배경색);cyfesuryn_x+=넓은글자(cod_nod)*8;}}
 static unsigned 첫항목(void){return Terfynell_cofnod->맨위;}
@@ -52,25 +52,25 @@ static void Cynnwys_VALUE(void){
     if(보드그림범위(&가로,&Ar_i_fyny_safle,&폭,&hyd_VALUE)){
     unsigned 첫줄=(Ar_i_fyny_safle-Terfynell_cofnod->Y_cyfesuryn-36)/16,끝줄=(Ar_i_fyny_safle+hyd_VALUE-Terfynell_cofnod->Y_cyfesuryn-36+15)/16;
     unsigned 첫칸=(가로-Terfynell_cofnod->cyfesuryn_x-12)/8,끝칸=(가로+폭-Terfynell_cofnod->cyfesuryn_x-12+7)/8;
-    if(첫칸)첫칸--; /* 잘림 경계 왼쪽에서 시작한 두 slot_cofnod 글자도 그린다. */
+    if(첫칸)첫칸--; /* 잘림 ffin 왼쪽에서 시작한 두 slot_cofnod 글자도 그린다. */
     for(unsigned 반환값=첫줄;반환값<끝줄;반환값++)for(unsigned cod_nod=첫칸;cod_nod<끝칸;cod_nod++){
         unsigned ROW_safle=첫항목()-Terfynell_cofnod->sgrolio+반환값,nod_VALUE=Terfynell_cofnod->글자칸들[ROW_safle%Hanes_llinell_COUNT][cod_nod],testun_data=Terfynell_cofnod->모양들[ROW_safle%Hanes_llinell_COUNT][cod_nod];
         if(넓은글자(nod_VALUE)==2&&cod_nod+1>=Terfynell_cofnod->COLUMNS)nod_VALUE=' ';
         if((nod_VALUE==0||nod_VALUE==' ')&&(testun_data>>4)==0)continue;
         Terfynell_glyff(Terfynell_cofnod->cyfesuryn_x+12+cod_nod*8,Terfynell_cofnod->Y_cyfesuryn+36+반환값*16,nod_VALUE?nod_VALUE:' ',색상들[testun_data&15],색상들[testun_data>>4]);
     }}
-    enw_tabl(Terfynell_cofnod->cyfesuryn_x+12,Terfynell_cofnod->Y_cyfesuryn+Terfynell_cofnod->높이-18,Terfynell_cofnod->sgrolio?"PgDn: recent output":Terfynell_cofnod->너비>=500?"F6: next | Corner + left drag: resize":"Corner + left drag: resize",0xece8e2,0x403127);to_bach_VALUE(1);
+    enw_tabl(Terfynell_cofnod->cyfesuryn_x+12,Terfynell_cofnod->Y_cyfesuryn+Terfynell_cofnod->uchder-18,Terfynell_cofnod->sgrolio?"PgDn: recent output":Terfynell_cofnod->lled>=500?"F6: next | Corner + left drag: resize":"Corner + left drag: resize",0xece8e2,0x403127);to_bach_VALUE(1);
 }
 static void 실행틀(int dynodwr_VALUE){
     Terfynell_cofnod=&Windows_Rhestr[dynodwr_VALUE];
-    int 가로=Terfynell_cofnod->cyfesuryn_x,Ar_i_fyny_safle=Terfynell_cofnod->Y_cyfesuryn,폭=Terfynell_cofnod->너비,hyd_VALUE=Terfynell_cofnod->높이;
+    int 가로=Terfynell_cofnod->cyfesuryn_x,Ar_i_fyny_safle=Terfynell_cofnod->Y_cyfesuryn,폭=Terfynell_cofnod->lled,hyd_VALUE=Terfynell_cofnod->uchder;
     if(!보드그림범위(&가로,&Ar_i_fyny_safle,&폭,&hyd_VALUE))return;
-    사각영역(Terfynell_cofnod->cyfesuryn_x,Terfynell_cofnod->Y_cyfesuryn,Terfynell_cofnod->너비,Terfynell_cofnod->높이,0x403127);
-    unsigned 색상=dynodwr_VALUE==Ffocws?0x905020:0x604438;사각영역(Terfynell_cofnod->cyfesuryn_x,Terfynell_cofnod->Y_cyfesuryn,Terfynell_cofnod->너비,30,색상);
+    사각영역(Terfynell_cofnod->cyfesuryn_x,Terfynell_cofnod->Y_cyfesuryn,Terfynell_cofnod->lled,Terfynell_cofnod->uchder,0x403127);
+    unsigned 색상=dynodwr_VALUE==Ffocws?0x905020:0x604438;사각영역(Terfynell_cofnod->cyfesuryn_x,Terfynell_cofnod->Y_cyfesuryn,Terfynell_cofnod->lled,30,색상);
     enw_tabl(Terfynell_cofnod->cyfesuryn_x+12,Terfynell_cofnod->Y_cyfesuryn+7,"JKOROS Terminal",0xffffff,색상);
     char 수치[2]={(char)('1'+dynodwr_VALUE),0};enw_tabl(Terfynell_cofnod->cyfesuryn_x+148,Terfynell_cofnod->Y_cyfesuryn+7,수치,0xffffff,색상);
-    enw_tabl(Terfynell_cofnod->cyfesuryn_x+240,Terfynell_cofnod->Y_cyfesuryn+7,Terfynell_cofnod->너비>=500?(한글입력?"[CY] F9 / Shift+Space":"[EN] F9 / Shift+Space"):(한글입력?"[CY]":"[EN]"),0xffffff,색상);
-    사각영역(Terfynell_cofnod->cyfesuryn_x+Terfynell_cofnod->너비-32,Terfynell_cofnod->Y_cyfesuryn+4,26,22,0x5555b8);enw_tabl(Terfynell_cofnod->cyfesuryn_x+Terfynell_cofnod->너비-24,Terfynell_cofnod->Y_cyfesuryn+7,"X",0xffffff,0x5555b8);
+    enw_tabl(Terfynell_cofnod->cyfesuryn_x+240,Terfynell_cofnod->Y_cyfesuryn+7,Terfynell_cofnod->lled>=500?(한글입력?"[CY] F9 / Shift+Space":"[EN] F9 / Shift+Space"):(한글입력?"[CY]":"[EN]"),0xffffff,색상);
+    사각영역(Terfynell_cofnod->cyfesuryn_x+Terfynell_cofnod->lled-32,Terfynell_cofnod->Y_cyfesuryn+4,26,22,0x5555b8);enw_tabl(Terfynell_cofnod->cyfesuryn_x+Terfynell_cofnod->lled-24,Terfynell_cofnod->Y_cyfesuryn+7,"X",0xffffff,0x5555b8);
     Cynnwys_VALUE();
 }
 static void 장면그리기(void){
@@ -90,15 +90,15 @@ static void 영역그리기(int 가로,int Ar_i_fyny_safle,int 폭,int hyd_VALUE
 static void 다시그리기(void){영역그리기(0,0,보드화면너비(),보드화면높이());}
 /* 서로 겹치지 않는 새 ffenestr 영역과 이전 자리의 네 띠를 복구한다. */
 static void 창자리그리기(int 가로,int Ar_i_fyny_safle,int 폭,int hyd_VALUE,Terfynell_d413d4bc *ffenestr){
-    int 왼쪽=가로>(int)ffenestr->cyfesuryn_x?가로:(int)ffenestr->cyfesuryn_x;
+    int chwith=가로>(int)ffenestr->cyfesuryn_x?가로:(int)ffenestr->cyfesuryn_x;
     int 위쪽=Ar_i_fyny_safle>(int)ffenestr->Y_cyfesuryn?Ar_i_fyny_safle:(int)ffenestr->Y_cyfesuryn;
-    int RIGHT=가로+폭<(int)(ffenestr->cyfesuryn_x+ffenestr->너비)?가로+폭:(int)(ffenestr->cyfesuryn_x+ffenestr->너비);
-    int 아래쪽=Ar_i_fyny_safle+hyd_VALUE<(int)(ffenestr->Y_cyfesuryn+ffenestr->높이)?Ar_i_fyny_safle+hyd_VALUE:(int)(ffenestr->Y_cyfesuryn+ffenestr->높이);
-    영역그리기(ffenestr->cyfesuryn_x,ffenestr->Y_cyfesuryn,ffenestr->너비,ffenestr->높이);
-    if(왼쪽>=RIGHT||위쪽>=아래쪽){영역그리기(가로,Ar_i_fyny_safle,폭,hyd_VALUE);return;}
+    int RIGHT=가로+폭<(int)(ffenestr->cyfesuryn_x+ffenestr->lled)?가로+폭:(int)(ffenestr->cyfesuryn_x+ffenestr->lled);
+    int 아래쪽=Ar_i_fyny_safle+hyd_VALUE<(int)(ffenestr->Y_cyfesuryn+ffenestr->uchder)?Ar_i_fyny_safle+hyd_VALUE:(int)(ffenestr->Y_cyfesuryn+ffenestr->uchder);
+    영역그리기(ffenestr->cyfesuryn_x,ffenestr->Y_cyfesuryn,ffenestr->lled,ffenestr->uchder);
+    if(chwith>=RIGHT||위쪽>=아래쪽){영역그리기(가로,Ar_i_fyny_safle,폭,hyd_VALUE);return;}
     영역그리기(가로,Ar_i_fyny_safle,폭,위쪽-Ar_i_fyny_safle);
     영역그리기(가로,아래쪽,폭,Ar_i_fyny_safle+hyd_VALUE-아래쪽);
-    영역그리기(가로,위쪽,왼쪽-가로,아래쪽-위쪽);
+    영역그리기(가로,위쪽,chwith-가로,아래쪽-위쪽);
     영역그리기(RIGHT,위쪽,가로+폭-RIGHT,아래쪽-위쪽);
 }
 static void 초점알리기(void){technoleg_gwybodaeth_yn_disgwyl=(technoleg_gwybodaeth_yn_disgwyl&~15u)|(unsigned)(Ffocws+1)|0x10000;}
@@ -107,7 +107,7 @@ void 터미널입력방식(unsigned 한글여부){
     /* Update title bars only: a mode switch must not erase an EL0 drawing. */
     if(Ffocws>=0){
         Terfynell_d413d4bc *ffenestr_cofnod=&Windows_Rhestr[Ffocws];
-        enw_tabl(ffenestr_cofnod->cyfesuryn_x+240,ffenestr_cofnod->Y_cyfesuryn+7,ffenestr_cofnod->너비>=500?(한글입력?"[CY] F9 / Shift+Space":"[EN] F9 / Shift+Space"):(한글입력?"[CY]":"[EN]"),0xffffff,0x905020);
+        enw_tabl(ffenestr_cofnod->cyfesuryn_x+240,ffenestr_cofnod->Y_cyfesuryn+7,ffenestr_cofnod->lled>=500?(한글입력?"[CY] F9 / Shift+Space":"[EN] F9 / Shift+Space"):(한글입력?"[CY]":"[EN]"),0xffffff,0x905020);
     }
 }
 static void 앞으로올리기(int dynodwr_VALUE){if(dynodwr_VALUE<0||dynodwr_VALUE>=4||!Windows_Rhestr[dynodwr_VALUE].살아있음)return;int 현재위치=0;while(현재위치<cofnod_COUNT&&trefn_VALUE[현재위치]!=dynodwr_VALUE)현재위치++;for(;현재위치+1<cofnod_COUNT;현재위치++)trefn_VALUE[현재위치]=trefn_VALUE[현재위치+1];trefn_VALUE[cofnod_COUNT-1]=dynodwr_VALUE;Ffocws=dynodwr_VALUE;초점알리기();다시그리기();}
@@ -115,7 +115,7 @@ static void 빈칸채우기(unsigned ROW_safle){for(unsigned cod_nod=0;cod_nod<�
 static void clirio_Cynnwys(void){Terfynell_cofnod->ROW_safle=Terfynell_cofnod->COLUMN_safle=Terfynell_cofnod->맨위=Terfynell_cofnod->sgrolio=0;for(unsigned 반환값=0;반환값<Hanes_llinell_COUNT;반환값++)빈칸채우기(반환값);if(보이는지())Cynnwys_VALUE();}
 static int Creu_cofnod(void){
     if(!보드화면기억공간())return -19;int dynodwr_VALUE=0;while(dynodwr_VALUE<4&&Windows_Rhestr[dynodwr_VALUE].살아있음)dynodwr_VALUE++;if(dynodwr_VALUE==4)return -28;
-    bwrdd_gwaith_Gwedd=1;Terfynell_cofnod=&Windows_Rhestr[dynodwr_VALUE];memset(Terfynell_cofnod,0,sizeof(*Terfynell_cofnod));Terfynell_cofnod->살아있음=1;Terfynell_cofnod->너비=568;Terfynell_cofnod->높이=360;Terfynell_cofnod->COLUMNS=68;Terfynell_cofnod->ROW_COUNT=19;Terfynell_cofnod->cyfesuryn_x=12+dynodwr_VALUE*16;Terfynell_cofnod->Y_cyfesuryn=48+dynodwr_VALUE*18;Terfynell_cofnod->전경색=7;Terfynell_cofnod->가리개보임=1;
+    bwrdd_gwaith_Gwedd=1;Terfynell_cofnod=&Windows_Rhestr[dynodwr_VALUE];memset(Terfynell_cofnod,0,sizeof(*Terfynell_cofnod));Terfynell_cofnod->살아있음=1;Terfynell_cofnod->lled=568;Terfynell_cofnod->uchder=360;Terfynell_cofnod->COLUMNS=68;Terfynell_cofnod->ROW_COUNT=19;Terfynell_cofnod->cyfesuryn_x=12+dynodwr_VALUE*16;Terfynell_cofnod->Y_cyfesuryn=48+dynodwr_VALUE*18;Terfynell_cofnod->전경색=7;Terfynell_cofnod->가리개보임=1;
     for(unsigned 반환값=0;반환값<Hanes_llinell_COUNT;반환값++)빈칸채우기(반환값);trefn_VALUE[cofnod_COUNT++]=dynodwr_VALUE;Ffocws=dynodwr_VALUE;technoleg_gwybodaeth_yn_disgwyl|=1u<<(4+dynodwr_VALUE);초점알리기();다시그리기();return dynodwr_VALUE+1;
 }
 static void cau_ffenestr(int dynodwr_VALUE){
@@ -169,23 +169,23 @@ static int 가리킨창(int 가로,int Ar_i_fyny_safle) {
     for(int SEQUENCE_VALUE=cofnod_COUNT-1;SEQUENCE_VALUE>=0;SEQUENCE_VALUE--){
         int dynodwr_VALUE=trefn_VALUE[SEQUENCE_VALUE];Terfynell_d413d4bc *ffenestr=&Windows_Rhestr[dynodwr_VALUE];
         if(가로>=(int)ffenestr->cyfesuryn_x&&Ar_i_fyny_safle>=(int)ffenestr->Y_cyfesuryn&&
-           가로<(int)(ffenestr->cyfesuryn_x+ffenestr->너비)&&Ar_i_fyny_safle<(int)(ffenestr->Y_cyfesuryn+ffenestr->높이))return dynodwr_VALUE;
+           가로<(int)(ffenestr->cyfesuryn_x+ffenestr->lled)&&Ar_i_fyny_safle<(int)(ffenestr->Y_cyfesuryn+ffenestr->uchder))return dynodwr_VALUE;
     }return -1;
 }
 static int 모서리찾기(int dynodwr_VALUE,int 가로,int Ar_i_fyny_safle) {
     if(dynodwr_VALUE<0)return 0;Terfynell_d413d4bc *ffenestr=&Windows_Rhestr[dynodwr_VALUE];
-    int 왼쪽=가로<(int)ffenestr->cyfesuryn_x+8,RIGHT=가로>=(int)(ffenestr->cyfesuryn_x+ffenestr->너비)-8;
-    int 위쪽=Ar_i_fyny_safle<(int)ffenestr->Y_cyfesuryn+8,아래쪽=Ar_i_fyny_safle>=(int)(ffenestr->Y_cyfesuryn+ffenestr->높이)-8;
-    return (왼쪽||RIGHT)&&(위쪽||아래쪽)?1+RIGHT+아래쪽*2:0;
+    int chwith=가로<(int)ffenestr->cyfesuryn_x+8,RIGHT=가로>=(int)(ffenestr->cyfesuryn_x+ffenestr->lled)-8;
+    int 위쪽=Ar_i_fyny_safle<(int)ffenestr->Y_cyfesuryn+8,아래쪽=Ar_i_fyny_safle>=(int)(ffenestr->Y_cyfesuryn+ffenestr->uchder)-8;
+    return (chwith||RIGHT)&&(위쪽||아래쪽)?1+RIGHT+아래쪽*2:0;
 }
-static int gwahanydd_VALUE(int VALUE,int 최소,int 최대){return VALUE<최소?최소:VALUE>최대?최대:VALUE;}
+static int gwahanydd_VALUE(int VALUE,int isafswm,int uchafswm){return VALUE<isafswm?isafswm:VALUE>uchafswm?uchafswm:VALUE;}
 static void symud_ailfeintio(int 가로,int Ar_i_fyny_safle) {
-    Terfynell_d413d4bc *ffenestr=&Windows_Rhestr[ailfeintio_llusgo];int 왼쪽=처음가로,위쪽=처음세로,RIGHT=처음가로+처음너비,아래쪽=처음세로+처음높이;
-    if(잡은모서리==1||잡은모서리==3)왼쪽=gwahanydd_VALUE(처음가로+가로-잡은가로,0,RIGHT-360);
-    else RIGHT=gwahanydd_VALUE(처음가로+처음너비+가로-잡은가로,왼쪽+360,보드화면너비());
+    Terfynell_d413d4bc *ffenestr=&Windows_Rhestr[ailfeintio_llusgo];int chwith=처음가로,위쪽=처음세로,RIGHT=처음가로+처음너비,아래쪽=처음세로+처음높이;
+    if(잡은모서리==1||잡은모서리==3)chwith=gwahanydd_VALUE(처음가로+가로-잡은가로,0,RIGHT-360);
+    else RIGHT=gwahanydd_VALUE(처음가로+처음너비+가로-잡은가로,chwith+360,보드화면너비());
     if(잡은모서리<=2)위쪽=gwahanydd_VALUE(처음세로+Ar_i_fyny_safle-잡은세로,34,아래쪽-216);
     else 아래쪽=gwahanydd_VALUE(처음세로+처음높이+Ar_i_fyny_safle-잡은세로,위쪽+216,보드화면높이());
-    unsigned COLUMNS=(RIGHT-왼쪽-24)/8,ROW_COUNT=(아래쪽-위쪽-56)/16;
+    unsigned COLUMNS=(RIGHT-chwith-24)/8,ROW_COUNT=(아래쪽-위쪽-56)/16;
     if(ffenestr->COLUMNS!=COLUMNS||ffenestr->ROW_COUNT!=ROW_COUNT){
         ffenestr->크기바뀜=1;ffenestr->COLUMNS=COLUMNS;ffenestr->ROW_COUNT=ROW_COUNT;
         if(ffenestr->COLUMN_safle>=COLUMNS)ffenestr->COLUMN_safle=COLUMNS-1;
@@ -193,9 +193,9 @@ static void symud_ailfeintio(int 가로,int Ar_i_fyny_safle) {
         unsigned 한도=ffenestr->맨위;if(한도>Hanes_llinell_COUNT-ROW_COUNT)한도=Hanes_llinell_COUNT-ROW_COUNT;
         if(ffenestr->sgrolio>한도)ffenestr->sgrolio=한도;
     }
-    int 옛가로=ffenestr->cyfesuryn_x,옛세로=ffenestr->Y_cyfesuryn,옛폭=ffenestr->너비,옛길이=ffenestr->높이;
-    if(옛가로==왼쪽&&옛세로==위쪽&&옛폭==RIGHT-왼쪽&&옛길이==아래쪽-위쪽)return;
-    ffenestr->cyfesuryn_x=왼쪽;ffenestr->Y_cyfesuryn=위쪽;ffenestr->너비=RIGHT-왼쪽;ffenestr->높이=아래쪽-위쪽;
+    int 옛가로=ffenestr->cyfesuryn_x,옛세로=ffenestr->Y_cyfesuryn,옛폭=ffenestr->lled,옛길이=ffenestr->uchder;
+    if(옛가로==chwith&&옛세로==위쪽&&옛폭==RIGHT-chwith&&옛길이==아래쪽-위쪽)return;
+    ffenestr->cyfesuryn_x=chwith;ffenestr->Y_cyfesuryn=위쪽;ffenestr->lled=RIGHT-chwith;ffenestr->uchder=아래쪽-위쪽;
     창자리그리기(옛가로,옛세로,옛폭,옛길이,ffenestr);
 }
 void Terfynell_pwyntydd(unsigned Nesaf_eitem,int cyfesuryn_x,int Y_cyfesuryn){
@@ -211,9 +211,9 @@ void Terfynell_pwyntydd(unsigned Nesaf_eitem,int cyfesuryn_x,int Y_cyfesuryn){
     if(llusgo_VALUE>=0){
         Terfynell_d413d4bc *ffenestr=&Windows_Rhestr[llusgo_VALUE];
         int 옛가로=ffenestr->cyfesuryn_x,옛세로=ffenestr->Y_cyfesuryn;
-        ffenestr->cyfesuryn_x=gwahanydd_VALUE(cyfesuryn_x-llusgo_X,0,보드화면너비()-ffenestr->너비);
-        ffenestr->Y_cyfesuryn=gwahanydd_VALUE(Y_cyfesuryn-llusgo_Y,34,보드화면높이()-ffenestr->높이);
-        if(옛가로!=(int)ffenestr->cyfesuryn_x||옛세로!=(int)ffenestr->Y_cyfesuryn)창자리그리기(옛가로,옛세로,ffenestr->너비,ffenestr->높이,ffenestr);
+        ffenestr->cyfesuryn_x=gwahanydd_VALUE(cyfesuryn_x-llusgo_X,0,보드화면너비()-ffenestr->lled);
+        ffenestr->Y_cyfesuryn=gwahanydd_VALUE(Y_cyfesuryn-llusgo_Y,34,보드화면높이()-ffenestr->uchder);
+        if(옛가로!=(int)ffenestr->cyfesuryn_x||옛세로!=(int)ffenestr->Y_cyfesuryn)창자리그리기(옛가로,옛세로,ffenestr->lled,ffenestr->uchder,ffenestr);
         return;
     }
     extern int 화면덮음(int,int,int);
@@ -223,14 +223,14 @@ void Terfynell_pwyntydd(unsigned Nesaf_eitem,int cyfesuryn_x,int Y_cyfesuryn){
     if(눌림&1){
         if(모서리){
             Terfynell_d413d4bc *ffenestr=&Windows_Rhestr[dynodwr_VALUE];ailfeintio_llusgo=dynodwr_VALUE;잡은모서리=모서리;잡은가로=cyfesuryn_x;잡은세로=Y_cyfesuryn;
-            처음가로=ffenestr->cyfesuryn_x;처음세로=ffenestr->Y_cyfesuryn;처음너비=ffenestr->너비;처음높이=ffenestr->높이;
+            처음가로=ffenestr->cyfesuryn_x;처음세로=ffenestr->Y_cyfesuryn;처음너비=ffenestr->lled;처음높이=ffenestr->uchder;
             if(dynodwr_VALUE!=Ffocws)앞으로올리기(dynodwr_VALUE);return;
         }
         if(Y_cyfesuryn<32&&cyfesuryn_x>=6&&cyfesuryn_x<142){Creu_cofnod();return;}
         if(Y_cyfesuryn<32&&cyfesuryn_x>=154&&cyfesuryn_x<602){앞으로올리기((cyfesuryn_x-154)/112);return;}
         if(dynodwr_VALUE>=0){
             Terfynell_d413d4bc *ffenestr=&Windows_Rhestr[dynodwr_VALUE];
-            if(Y_cyfesuryn<(int)ffenestr->Y_cyfesuryn+30&&cyfesuryn_x>=(int)(ffenestr->cyfesuryn_x+ffenestr->너비)-32){cau_ffenestr(dynodwr_VALUE);return;}
+            if(Y_cyfesuryn<(int)ffenestr->Y_cyfesuryn+30&&cyfesuryn_x>=(int)(ffenestr->cyfesuryn_x+ffenestr->lled)-32){cau_ffenestr(dynodwr_VALUE);return;}
             if(dynodwr_VALUE!=Ffocws)앞으로올리기(dynodwr_VALUE);
             if(Y_cyfesuryn<(int)ffenestr->Y_cyfesuryn+30){llusgo_VALUE=dynodwr_VALUE;llusgo_X=cyfesuryn_x-ffenestr->cyfesuryn_x;llusgo_Y=Y_cyfesuryn-ffenestr->Y_cyfesuryn;}return;
         }
@@ -251,3 +251,11 @@ peiriant_Word bwrdd_Terfynell(peiriant_Word Gweithrediad){
     if(Gweithrediad==3){다시그리기();return 0;}Terfynell_cofnod=&Windows_Rhestr[출력결과];if(!Terfynell_cofnod->살아있음)return 0;
     if(Gweithrediad==4)clirio_Cynnwys();if(Gweithrediad==5||Gweithrediad==6){unsigned 이전=단추들;Terfynell_pwyntydd(Gweithrediad==5?8:16,0,0);단추들=이전;}return 1;
 }
+
+extern __typeof__(Terfynell_beit) terminal_byte __attribute__((alias("Terfynell_beit")));
+extern __typeof__(Terfynell_glyff) terminal_glyph __attribute__((alias("Terfynell_glyff")));
+extern __typeof__(Terfynell_pwyntydd) terminal_pointer __attribute__((alias("Terfynell_pwyntydd")));
+extern __typeof__(Terfynell_yn_disgwyl) terminal_pending __attribute__((alias("Terfynell_yn_disgwyl")));
+extern __typeof__(bwrdd_Terfynell) board_terminal __attribute__((alias("bwrdd_Terfynell")));
+extern __typeof__(터미널바로가기키) terminal_hotkey __attribute__((alias("터미널바로가기키")));
+extern __typeof__(터미널입력방식) terminal_input_mode __attribute__((alias("터미널입력방식")));

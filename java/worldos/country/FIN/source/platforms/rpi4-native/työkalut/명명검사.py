@@ -22,7 +22,7 @@ def Suorita_2():
     가변매개함수 = set()
     나무들 = {}
     공용번역기들 = [säilö_juuri/'compiler/kääntäjä.py', säilö_juuri/'compiler/기계어미리번역.py']
-    for polku_2 in list((aloite_juuri/'työkalut').glob('*.py')) + list((aloite_juuri/'예제').rglob('*.py')) + 공용번역기들:
+    for polku_2 in list((aloite_juuri/'työkalut').glob('*.py')) + list((aloite_juuri/'esimerkki').rglob('*.py')) + 공용번역기들:
         if polku_2.name.endswith(('이름반영.py', '이름분석.py')): continue
         Tiedosto_LASKE += 1
         나무 = ast.parse(polku_2.read_text()); 나무들[polku_2] = 나무
@@ -52,9 +52,9 @@ def Suorita_2():
         Edellinen_kohde, nykyinen_kohde, prosessi_ARVO_merkintä = syöterivi.split('\t')
         if not (aloite_juuri/nykyinen_kohde).is_file(): 실패들.append('siirrä_ARVO_83b651b8 tiedoston_nimi 없음: '+nykyinen_kohde)
         if prosessi_ARVO_merkintä == '호환진입점유지' and not (aloite_juuri/Edellinen_kohde).is_file(): 실패들.append('호환 aloituskohta 없음: '+Edellinen_kohde)
-    예제 = (aloite_juuri.parents[1]/'example/java/Verkkoesimerkki.java').read_text()
+    esimerkki = (aloite_juuri.parents[1]/'example/java/Verkkoesimerkki.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in esimerkki: 실패들.append('netti 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for polku_2 in sorted((aloite_juuri.parents[1]/'example/java').glob('*.java')):
@@ -69,14 +69,14 @@ def Suorita_2():
             실패들.append(Nimi+': suomi 직접 구현에 표준 objekti_ARVO 래퍼가 남았습니다.')
     시언어예제 = (aloite_juuri.parents[1]/'example/c/Verkkoesimerkki.c').read_text()
     for Nimi in ('AF_INET', 'SOCK_DGRAM', 'IPPROTO_UDP', 'pk_sockaddr', 'sin_family', 'sin_port', 'sin_addr', 's_addr'):
-        if Nimi in 시언어예제: 실패들.append('C 통신 예제에 남은 표준 Nimi: '+Nimi)
+        if Nimi in 시언어예제: 실패들.append('C kommunikaatio 예제에 남은 표준 Nimi: '+Nimi)
     파이썬예제 = (aloite_juuri.parents[1]/'example/python/Verkkoesimerkki.py').read_text()
-    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python 통신 예제에 남은 표준 poikkeus 직접 käyttö_ARVO')
+    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python kommunikaatio 예제에 남은 표준 poikkeus 직접 käyttö_ARVO')
     머리 = (aloite_juuri.parents[1]/'posix-kor/arm64-native/esittelyt/통신규약.h').read_text()
     for Nimi in ('pilvi_Perhe', 'datagrammivastake', 'datagrammi_protokolla', 'vastake_OSOITE', 'pilvi_vastake_OSOITE', 'Luo_päätepiste', 'lähettää_datagrammi_data'):
         if re.search(r'^#define\s+'+Nimi+r'\b', 머리, re.M): 실패들.append('C 직접 toteutus 대신 makro_ARVO käyttö_ARVO: '+Nimi)
     자바파일수 = 0
-    for juuri_ARVO in ('lähdetiedosto', 'käyttäjätila/자바', '한국어자바'):
+    for juuri_ARVO in ('lähdetiedosto', 'käyttäjätila/Java', '한국어자바'):
         for polku_2 in (aloite_juuri/juuri_ARVO).rglob('*.java'):
             자바파일수 += 1
             lähdetiedosto = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', polku_2.read_text())
@@ -112,6 +112,6 @@ def Suorita_2():
     kohde_ARVO = aloite_juuri/'build/verification/naming'; kohde_ARVO.mkdir(parents=True, exist_ok=True)
     (kohde_ARVO/'report.json').write_text(json.dumps(LOG_TIETUE, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: suomi esittely·tiedoston_nimi polku_2·호환 aloituskohta·통신 예제')
+    print('PASS: suomi esittely·tiedoston_nimi polku_2·호환 aloituskohta·kommunikaatio esimerkki')
 
 if __name__ == '__main__': Suorita_2()

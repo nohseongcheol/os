@@ -82,7 +82,7 @@ static struct {
     unsigned char motta[Loop_ANTALL][bufre_skalere];
     unsigned char sende[Loop_ANTALL][bufre_skalere];
     uint16_t bruke_VERDI, 생산;
-    int 물리주소, Forbered, 속도;
+    int 물리주소, Forbered, hastighet;
     uint32_t statistikk_VERDI[5];
     uintptr_t bekrefte_Neste_vare;
 } kabelbasert_VERDI __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *enhet_VERDI) {
         물리읽기(BRGPHY_MII_BMSR);
         int status_VERDI = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned metode_MODUS = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = metode_MODUS == 7 ? 1000 : metode_MODUS == 5 ? 100 : metode_MODUS == 2 ? 10 : 0;
-        kabelbasert_VERDI.속도 = status_VERDI >= 0 && (status_VERDI & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (kabelbasert_VERDI.속도) {
+        int hastighet = metode_MODUS == 7 ? 1000 : metode_MODUS == 5 ? 100 : metode_MODUS == 2 ? 10 : 0;
+        kabelbasert_VERDI.hastighet = status_VERDI >= 0 && (status_VERDI & BRGPHY_BMSR_LINK) ? hastighet : 0;
+        if (kabelbasert_VERDI.hastighet) {
             uint32_t Innstillinger = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Innstillinger &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Innstillinger | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Innstillinger = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Innstillinger | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Innstillinger | (hastighet == 1000 ? GENET_UMAC_CMD_SPEED_1000 : hastighet == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(enhet_VERDI)) netif_set_link_up(enhet_VERDI);
         } else if (netif_is_link_up(enhet_VERDI)) netif_set_link_down(enhet_VERDI);
     }
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *enhet_VERDI) {
     }
 }
 uint32_t kabelbasert_nettverk_statistikk(unsigned oppføring_VERDI) {
-    return oppføring_VERDI < 5 ? kabelbasert_VERDI.statistikk_VERDI[oppføring_VERDI] : oppføring_VERDI == 5 ? kabelbasert_VERDI.속도 : oppføring_VERDI == 6 ? kabelbasert_VERDI.Forbered : 0;
+    return oppføring_VERDI < 5 ? kabelbasert_VERDI.statistikk_VERDI[oppføring_VERDI] : oppføring_VERDI == 5 ? kabelbasert_VERDI.hastighet : oppføring_VERDI == 6 ? kabelbasert_VERDI.Forbered : 0;
 }

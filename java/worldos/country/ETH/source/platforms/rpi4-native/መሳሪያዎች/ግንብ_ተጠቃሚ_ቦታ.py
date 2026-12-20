@@ -34,7 +34,7 @@ def ፍጠር_ተጠቃሚ_ቦታ(ስር_ዱካ, ማከማቻ_ዱካ, 시언어�
         መደብ_ዱካ = Path(작업경로)
         ፈጽም_ትእዛዝ(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', መደብ_ዱካ, '-sourcepath', መደብ_ዱካ, '-d', መደብ_ዱካ] +
-            [ውሂብ_በቦታ_አስቀመጠ for ውሂብ_በቦታ_አስቀመጠ in sorted((ማከማቻ_ዱካ / 'os/ተጠቃሚ/자바').glob('*.java')) if ውሂብ_በቦታ_አስቀመጠ.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [ውሂብ_በቦታ_አስቀመጠ for ውሂብ_በቦታ_አስቀመጠ in sorted((ማከማቻ_ዱካ / 'os/ተጠቃሚ/ጃቫ').glob('*.java')) if ውሂብ_በቦታ_አስቀመጠ.name != '자바가상기계.java'] + sorted((원본자료 / 'ጃቫ').glob('*.java')))
         ፈጽም_ትእዛዝ(['sh', ማከማቻ_ዱካ / 'compiler/미리번역.sh', '--entry', 'መሳሪያ_ምዝግብ.ማስኬጃ',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(መደብ_ዱካ.glob('*.class')))
     압축해제경로 = ስር_ዱካ / 'vendor/uzlib'

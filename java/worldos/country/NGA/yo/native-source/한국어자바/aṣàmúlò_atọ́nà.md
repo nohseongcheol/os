@@ -4,16 +4,16 @@
 
 ## 1. 현재 제공하는 ibi_ìpamọ́
 
-패키지는 `한국어.자바`, OS 안의 JAR 경로는 `/opt/jkoros/lib/한국어자바.jar`다. **도우미 ọ̀wọ́_iye 5개, 공개 ìdágún_iye ìlànà_iye 22개, 별도 GUI 프로그램인 ààyèiṣẹ́ 1개**가 있다. JAR는 Java 11 이상을 대상으로 빌드하며 현재 ARM64 배포판에는 OpenJDK 25가 포함돼 있다.
+패키지는 `한국어.Java`, OS 안의 JAR 경로는 `/opt/jkoros/lib/한국어자바.jar`다. **도우미 ọ̀wọ́_iye 5개, 공개 ìdágún_iye ìlànà_iye 22개, 별도 GUI 프로그램인 ààyèiṣẹ́ 1개**가 있다. JAR는 Java 11 이상을 대상으로 빌드하며 현재 ARM64 배포판에는 OpenJDK 25가 포함돼 있다.
 
 | ọ̀wọ́_iye | ìlànà_iye 수 | 기능 | orísun |
 |---|---:|---|---|
-| `Fáìlì` | 9 | UTF-8 텍스트·báìtì_iye Fáìlì, àkójọpọ̀_fáìlì_iye, ìgbéwọlé_Àtòkọ | [Fáìlì.java](orísun/한국어/자바/Fáìlì.java) |
-| `문자` | 5 | UTF-8 변환, NFC ṣe_níwọ̀n_iye, 코드 포인트, fọ́nrán_iye 경계 | [문자.java](orísun/한국어/자바/문자.java) |
-| `통신` | 2 | HTTP(S) GET, TCP Darapọ̀ | [통신.java](orísun/한국어/자바/통신.java) |
-| `작업` | 4 | 스레드 ṣiṣẹ́_àṣẹ·대기, 고정 Ìwọ̀n 작업 àtòjọ_ètò_aṣàfilọ́lẹ̀ | [작업.java](orísun/한국어/자바/작업.java) |
-| `화면` | 2 | Swing 이벤트 Ìlànà_iye_ìgbéwọlé 가닥에 작업 예약, wínńdò 생성 | [화면.java](orísun/한국어/자바/화면.java) |
-| `ààyèiṣẹ́` | ìgbéwọlé_kókó `main` | Java orísun ṣàtúnṣe_iye·Store_iye·ṣàkójọ_ìtumò_èdè_kọ̀ǹpútà_orísun·ṣiṣẹ́_àṣẹ | [ààyèiṣẹ́.java](orísun/한국어/자바/ààyèiṣẹ́.java) |
+| `Fáìlì` | 9 | UTF-8 텍스트·báìtì_iye Fáìlì, àkójọpọ̀_fáìlì_iye, ìgbéwọlé_Àtòkọ | [Fáìlì.java](orísun/한국어/Java/Fáìlì.java) |
+| `문자` | 5 | UTF-8 변환, NFC ṣe_níwọ̀n_iye, 코드 포인트, fọ́nrán_iye 경계 | [문자.java](orísun/한국어/Java/문자.java) |
+| `통신` | 2 | HTTP(S) GET, TCP Darapọ̀ | [통신.java](orísun/한국어/Java/통신.java) |
+| `작업` | 4 | 스레드 ṣiṣẹ́_àṣẹ·대기, 고정 Ìwọ̀n 작업 àtòjọ_ètò_aṣàfilọ́lẹ̀ | [작업.java](orísun/한국어/Java/작업.java) |
+| `화면` | 2 | Swing 이벤트 Ìlànà_iye_ìgbéwọlé 가닥에 작업 예약, wínńdò 생성 | [화면.java](orísun/한국어/Java/화면.java) |
+| `ààyèiṣẹ́` | ìgbéwọlé_kókó `main` | Java orísun ṣàtúnṣe_iye·Store_iye·ṣàkójọ_ìtumò_èdè_kọ̀ǹpútà_orísun·ṣiṣẹ́_àṣẹ | [ààyèiṣẹ́.java](orísun/한국어/Java/ààyèiṣẹ́.java) |
 
 표준 JDK 전체를 한국어로 번역한 라이브러리는 아니다. Java 키워드와 `String`, `Path`, `Socket`, `JFrame`, `IOException` 같은 표준 ẹ̀yà_détà·예외를 함께 사용한다. 이 도우미에 없는 기능은 OpenJDK의 표준 API 또는 별도 라이브러리로 구현한다. 예를 들어 HTTP POST, UDP, Swing bọ́tìnnì·메뉴에는 각각 표준 Java API를 사용한다.
 
@@ -22,7 +22,7 @@
 게스트 운영체제의 작업 폴더에서 `사용예.java`를 작성한다.
 
 ```java
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.nio.file.Path;
 
 public class 사용예 {
@@ -59,7 +59,7 @@ java -cp build/한국어자바.jar:예제 인사
 
 아래 메서드는 모두 `public static`이며, 객체를 만들지 않고 `Fáìlì.Kàá(...)`처럼 호출한다. 표의 이름은 gangan_détà orísun_ètò_afigijúwe 및 JAR의 `javap -public` 결과와 대조했다. 선언된 검사 예외 외에도 잘못된 인수 등에 대한 표준 Java ṣiṣẹ́_àṣẹ 시 예외가 발생할 수 있다.
 
-### Fáìlì: `한국어.자바.Fáìlì`
+### Fáìlì: `한국어.Java.Fáìlì`
 
 `Path`는 `java.nio.file.Path`, `List`는 `java.util.List`다.
 
@@ -77,7 +77,7 @@ java -cp build/한국어자바.jar:예제 인사
 
 `ọ̀nà`, `있는가`를 제외한 위 메서드는 `IOException`을 선언한다. `Kọ`와 `kọ_báìtì_iye`는 상위 폴더를 자동으로 만들거나 내용을 이어 쓰지 않는다. 필요한 폴더는 먼저 생성한다. 큰 파일은 전체 내용을 메모리에 담는 대신 표준 Java 스트림·òpónà_iye API를 사용하는 방식으로 작성할 수 있다.
 
-### 문자: `한국어.자바.문자`
+### 문자: `한국어.Java.문자`
 
 | ìlànà_iye | 반환형 | ìṣe·kání |
 |---|---|---|
@@ -89,7 +89,7 @@ java -cp build/한국어자바.jar:예제 인사
 
 `낱말`은 공백·문장부호 구간도 반환한다. 자연어 형태소 분석기나 공백을 제거한 Ọ̀rọ̀_iye ìgbéwọlé_Àtòkọ API는 아니다. `ṣe_níwọ̀n_iye`는 입력기나 Aṣàtúmọ̀_èdè_orísun 기능이 아니다. 코드 포인트 수 역시 사람이 보는 ẹyọ_ọ̀rọ̀_iye 수와 항상 같지는 않다. 여러 코드 포인트로 이루어진 결합 문자·가족 이모지 등을 구분해야 한다.
 
-### 통신: `한국어.자바.통신`
+### 통신: `한국어.Java.통신`
 
 | ìlànà_iye | 반환형 | ìṣe·kání |
 |---|---|---|
@@ -110,18 +110,18 @@ System.out.println(Fèsì.body());
 
 위 조각은 ìlànà_iye 안에서 실행하며 별도로 해당 주소의 서버를 실행해야 한다. Java 예외 처리가 필요하다.
 
-### 작업: `한국어.자바.작업`
+### 작업: `한국어.Java.작업`
 
 | ìlànà_iye | 반환형 | ìṣe·kání |
 |---|---|---|
 | `Rọ́ọ̀nù(String Orúkọ, Runnable ìṣe)` | `Thread` | 이름을 지정한 스레드를 만들고 즉시 Rọ́ọ̀nù |
 | `기다리기(Thread èròjà_atẹ̀lélànà_iye)` | `void` | 해당 스레드가 종료할 때까지 `join()` |
-| `쉬기(long 밀리초)` | `void` | 호출한 스레드를 지정 시간 동안 `sleep()` |
+| `쉬기(long 밀리초)` | `void` | 호출한 스레드를 지정 ìgbà 동안 `sleep()` |
 | `작업대(int 가닥수)` | `ExecutorService` | 고정 Ìwọ̀n 작업 àtòjọ_ètò_aṣàfilọ́lẹ̀ 생성. 가닥수는 양수 |
 
 `기다리기`, `쉬기`는 `InterruptedException`을 선언한다. 작업 실행기는 사용 후 `shutdown()`으로 종료하고 필요하면 `awaitTermination(...)`으로 완료를 기다린다. Swing 이벤트 Ìlànà_iye_ìgbéwọlé 가닥에서 긴 작업이나 `기다리기`를 실행하면 화면이 멈출 수 있다.
 
-### 화면: `한국어.자바.화면`
+### 화면: `한국어.Java.화면`
 
 | ìlànà_iye | 반환형 | ìṣe·kání |
 |---|---|---|
@@ -140,10 +140,10 @@ System.out.println(Fèsì.body());
 ### ààyèiṣẹ́: ṣàtúnṣe_iye·ṣàkójọ_ìtumò_èdè_kọ̀ǹpútà_orísun GUI
 
 ```sh
-java -cp /opt/jkoros/lib/한국어자바.jar 한국어.자바.ààyèiṣẹ́
+java -cp /opt/jkoros/lib/한국어자바.jar 한국어.Java.ààyèiṣẹ́
 ```
 
-`~/workspace`의 원문을 Ṣi·저장하고, `javac`로 컴파일해 `java`로 실행한다. ṣiṣẹ́_àṣẹ Fáìlì 만들기는 `jclassc --target openjdk` 경로를 사용한다. 작업마당은 개발용 프로그램이며 별도의 Fáìlì·문자 API 클래스가 아니다. 생성하는 ṣiṣẹ́_àṣẹ Fáìlì 방식은 [컴파일러 설명](../compiler/OpenJDK-실행파일.md)을 따른다.
+`~/workspace`의 원문을 Ṣi·저장하고, `javac`로 컴파일해 `java`로 실행한다. ṣiṣẹ́_àṣẹ Fáìlì 만들기는 `jclassc --target openjdk` 경로를 사용한다. 작업마당은 개발용 프로그램이며 별도의 Fáìlì·문자 API 클래스가 아니다. 생성하는 ṣiṣẹ́_àṣẹ Fáìlì 방식은 [컴파일러 Ìjúwe](../compiler/OpenJDK-실행파일.md)을 따른다.
 
 ## 4. Python과 C++에서 사용할 수 있는가?
 
@@ -154,7 +154,7 @@ java -cp /opt/jkoros/lib/한국어자바.jar 한국어.자바.ààyèiṣẹ́
 | Python → JPype → JVM | JPype는 àdáwọ̀ 배포에 없음 | 별도 ṣàgbékalẹ̀_iye 후 Java ọ̀wọ́_iye·ìlànà_iye 호출 가능. 이 배포판의 ARM64/musl/Python 3.14 조합은 추가 ìfọwọ́síìwé 필요 |
 | C++ → JNI → JVM | `g++`, JNI 헤더, `libjvm.so` 포함 | JVM을 생성하고 한국어 ọ̀wọ́_iye·메서드를 직접 호출할 수 있음 |
 | Python용 독립 한국어 ibi_ìpamọ́ | 현재 àdáwọ̀ 제공 없음 | 필요하면 Python 표준 라이브러리를 감싸는 한국어 모듈을 별도로 작성 |
-| C/C++용 독립 한국어 ibi_ìpamọ́ | 자체 x86 `posix-kor`와 자체 ARM64 커널용 초기 RAM Fáìlì 연결이 별도로 존재 | 둘 다 이 Linux/OpenJDK 실행판의 libc 라이브러리는 아님 |
+| C/C++용 독립 한국어 ibi_ìpamọ́ | 자체 x86 `posix-kor`와 자체 ARM64 커널용 초기 RAM Fáìlì 연결이 별도로 존재 | èjì 다 이 Linux/OpenJDK 실행판의 libc 라이브러리는 아님 |
 
 Python의 일반 `import`나 `ctypes.CDLL`로 JAR를 바로 읽을 수는 없다. C++의 `#include`나 일반 네이티브 링커만으로 Java 메서드를 연결할 수도 없다. JVM 프로세스 또는 JVM Darapọ̀ 계층을 거쳐야 한다.
 
@@ -170,13 +170,13 @@ javac -encoding UTF-8 -cp /opt/jkoros/lib/한국어자바.jar -d classes 문자�
 python3 파이썬호출.py --text '한글 😀'
 ```
 
-출력: `Python → 한국어.자바.문자.코드포인트수: 4`
+출력: `Python → 한국어.Java.문자.코드포인트수: 4`
 
 이 예제의 Python ÀKÀNṢEFỌMÚLÀ_iye `코드포인트수`는 이번 문서의 Darapọ̀ 예제이며 기존에 설치된 Python 라이브러리는 아니다. 현재 예제는 호출할 때마다 JVM 프로세스를 시작한다. Java nǹkan_iye 자체를 Python으로 가져오는 방식은 아니며, 다른 메서드를 사용하려면 진입점의 인수·결과 형식을 확장한다.
 
 ### Python: JPype로 같은 프로세스에서 호출
 
-JPype를 별도 설치한 환경에서는 다음 형태로 연결할 수 있다. **아래는 ẹ̀yàn_iye 가능한 Darapọ̀ 방법이며, 현재 배포판에 JPype가 설치돼 있거나 ṣiṣẹ́_àṣẹ 검증됐다는 뜻은 아니다.** JVM 시작과 `JClass`를 통한 ọ̀wọ́_iye 접근은 [JPype 공식 설명](https://jpype.readthedocs.io/en/latest/userguide.html)을 참고한다.
+JPype를 별도 설치한 환경에서는 다음 형태로 연결할 수 있다. **아래는 ẹ̀yàn_iye 가능한 Darapọ̀ 방법이며, 현재 배포판에 JPype가 설치돼 있거나 ṣiṣẹ́_àṣẹ 검증됐다는 뜻은 아니다.** JVM 시작과 `JClass`를 통한 ọ̀wọ́_iye 접근은 [JPype 공식 Ìjúwe](https://jpype.readthedocs.io/en/latest/userguide.html)을 참고한다.
 
 ```python
 import jpype
@@ -185,7 +185,7 @@ jpype.startJVM(
     "/usr/lib/jvm/java-25-openjdk/lib/server/libjvm.so",
     classpath=["/opt/jkoros/lib/한국어자바.jar"])
 try:
-    문자 = jpype.JClass("한국어.자바.문자")
+    문자 = jpype.JClass("한국어.Java.문자")
     print(문자.코드포인트수(jpype.JString("한글 😀")))
 finally:
     jpype.shutdownJVM()
@@ -198,7 +198,7 @@ Python·JVM·Darapọ̀ 모듈의 CPU 아키텍처가 맞아야 한다. 이 실�
 [자바호출.cpp](예제/다른언어/자바호출.cpp)는 gangan_détà ṣiṣẹ́_àṣẹ 가능한 예제다. JVM을 작업 스레드에서 생성하고 다음 메서드를 찾는다.
 
 ```cpp
-jclass type = env->FindClass("한국어/자바/문자");
+jclass type = env->FindClass("한국어/Java/문자");
 jmethodID method = env->GetStaticMethodID(
     type, "코드포인트수", "(Ljava/lang/String;)I");
 ```
@@ -215,11 +215,11 @@ g++ -std=c++11 -Wall -Wextra -pthread \
 ./자바호출 /opt/jkoros/lib/한국어자바.jar
 ```
 
-출력: `C++ → 한국어.자바.문자.코드포인트수: 4`
+출력: `C++ → 한국어.Java.문자.코드포인트수: 4`
 
 예제는 `한글 😀`을 UTF-16으로 만들어 `NewString`에 전달한다. `NewStringUTF`가 받는 modified UTF-8은 일반 UTF-8과 차이가 있으므로, 일반 UTF-8 이모지 바이트를 그대로 넘기는 예제로 작성하지 않았다. [JNI fọ́nrán_iye ìgúnrégé_iye](https://docs.oracle.com/en/java/javase/25/docs/specs/jni/types.html#modified-utf-8-strings)
 
-다른 한국어 메서드도 JNI 서명과 인수 자료형을 맞춰 호출할 수 있다. 예를 들어 `Path`를 받는 Fáìlì API는 먼저 `Fáìlì.ọ̀nà`로 Java ọ̀nà 객체를 얻어 전달한다. Swing 호출에는 그래픽 세션과 이벤트 Ìlànà_iye_ìgbéwọlé èròjà_atẹ̀lélànà_iye 규칙도 그대로 적용된다. JNI는 Java 실행을 기계어로 대체하는 기능이 아니며 JVM이 계속 필요하다.
+다른 한국어 메서드도 JNI 서명과 인수 자료형을 맞춰 호출할 수 있다. 예를 들어 `Path`를 받는 Fáìlì API는 먼저 `Fáìlì.ọ̀nà`로 Java ọ̀nà 객체를 얻어 전달한다. Swing 호출에는 그래픽 세션과 이벤트 Ìlànà_iye_ìgbéwọlé èròjà_atẹ̀lélànà_iye 규칙도 그대로 적용된다. JNI는 Java 실행을 기계어로 대체하는 기능이 아니며 JVM이 Tẹ̀_síwájú 필요하다.
 
 ### 기존 posix-kor와의 관계
 

@@ -70,9 +70,9 @@ public final class 파일보존 {
             SMS_Terminal.kiteb("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         Ħażna_mowbajl_konnessjoni.사용가능 = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { SMS_Terminal.kiteb("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int l_ewwel = 보존본검사(0), it_tieni = 보존본검사(1);
+        if (l_ewwel < 0 && it_tieni < 0) { SMS_Terminal.kiteb("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = l_ewwel >= it_tieni ? 0 : 1; 세대번호 = l_ewwel >= it_tieni ? l_ewwel : it_tieni;
         if (karga(현재보존본) < 0) {
             SMS_Terminal.kiteb("STORE read failed; halted to preserve files\n"); mowbajl_VALUE.정지();
         }

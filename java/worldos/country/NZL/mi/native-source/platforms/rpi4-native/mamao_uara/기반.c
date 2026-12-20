@@ -11,22 +11,22 @@ void *tiritiri_mamao(size_t roa_uara) {
     if (!roa_uara || roa_uara>sizeof(기억터)-64) return 0;
     roa_uara=(roa_uara+15)&~(size_t)15;
     if(!첫조각){첫조각=(void*)기억터;첫조각->roa_uara=sizeof(기억터)-32;}
-    for(Pūmahara_aukati *조각=첫조각;조각;조각=조각->Panuku_tuemi)if(!조각->사용&&조각->roa_uara>=roa_uara){
-        if(조각->roa_uara>=roa_uara+64){Pūmahara_aukati *새조각=(void*)((char*)조각+32+roa_uara);
-            새조각->roa_uara=조각->roa_uara-roa_uara-32;새조각->Panuku_tuemi=조각->Panuku_tuemi;새조각->사용=0;조각->Panuku_tuemi=새조각;조각->roa_uara=roa_uara;}
-        조각->사용=1;return(char*)조각+32;
+    for(Pūmahara_aukati *kongakonga=첫조각;kongakonga;kongakonga=kongakonga->Panuku_tuemi)if(!kongakonga->사용&&kongakonga->roa_uara>=roa_uara){
+        if(kongakonga->roa_uara>=roa_uara+64){Pūmahara_aukati *새조각=(void*)((char*)kongakonga+32+roa_uara);
+            새조각->roa_uara=kongakonga->roa_uara-roa_uara-32;새조각->Panuku_tuemi=kongakonga->Panuku_tuemi;새조각->사용=0;kongakonga->Panuku_tuemi=새조각;kongakonga->roa_uara=roa_uara;}
+        kongakonga->사용=1;return(char*)kongakonga+32;
     }return 0;
 }
 void tuku_mamao(void *ADDRESS) {
-    if(!ADDRESS)return;Pūmahara_aukati *조각=(void*)((char*)ADDRESS-32);
-    volatile unsigned char *지움=ADDRESS;for(size_t 순번=0;순번<조각->roa_uara;순번++)지움[순번]=0;
-    조각->사용=0;
-    for(조각=첫조각;조각&&조각->Panuku_tuemi;){if(!조각->사용&&!조각->Panuku_tuemi->사용){조각->roa_uara+=32+조각->Panuku_tuemi->roa_uara;조각->Panuku_tuemi=조각->Panuku_tuemi->Panuku_tuemi;}else 조각=조각->Panuku_tuemi;}
+    if(!ADDRESS)return;Pūmahara_aukati *kongakonga=(void*)((char*)ADDRESS-32);
+    volatile unsigned char *지움=ADDRESS;for(size_t 순번=0;순번<kongakonga->roa_uara;순번++)지움[순번]=0;
+    kongakonga->사용=0;
+    for(kongakonga=첫조각;kongakonga&&kongakonga->Panuku_tuemi;){if(!kongakonga->사용&&!kongakonga->Panuku_tuemi->사용){kongakonga->roa_uara+=32+kongakonga->Panuku_tuemi->roa_uara;kongakonga->Panuku_tuemi=kongakonga->Panuku_tuemi->Panuku_tuemi;}else kongakonga=kongakonga->Panuku_tuemi;}
 }
 void *원격재할당(void *ADDRESS,size_t roa_uara){
     if(!ADDRESS)return tiritiri_mamao(roa_uara);if(!roa_uara){tuku_mamao(ADDRESS);return 0;}
-    Pūmahara_aukati *조각=(void*)((char*)ADDRESS-32);void *새주소=tiritiri_mamao(roa_uara);
-    if(새주소){memcpy(새주소,ADDRESS,roa_uara<조각->roa_uara?roa_uara:조각->roa_uara);tuku_mamao(ADDRESS);}return 새주소;
+    Pūmahara_aukati *kongakonga=(void*)((char*)ADDRESS-32);void *새주소=tiritiri_mamao(roa_uara);
+    if(새주소){memcpy(새주소,ADDRESS,roa_uara<kongakonga->roa_uara?roa_uara:kongakonga->roa_uara);tuku_mamao(ADDRESS);}return 새주소;
 }
 int strcmp(const char *가,const char *나){while(*가&&*가==*나){가++;나++;}return(unsigned char)*가-(unsigned char)*나;}
 char *strchr(const char *Word_TEXT,int pūāhua_uara){for(;;Word_TEXT++){if(*Word_TEXT==(char)pūāhua_uara)return(char*)Word_TEXT;if(!*Word_TEXT)return 0;}}
@@ -69,13 +69,13 @@ void mamao_whakarāpoto(const void *raraunga, size_t roa_uara, unsigned char mē
 }
 #define 난수저장기(tūranga) (*(volatile uint32_t*)(uintptr_t)(0xfe104000ul+(tūranga)))
 int 원격난수(unsigned char *ūnga_uara,unsigned roa_uara){
-    if(!kākano_tūnga){volatile unsigned char *raraunga=(void*)0x01ff0000ul;const char *표식="JKRENRG1";unsigned 차이=0;
-        for(unsigned 순번=0;순번<8;순번++)차이|=raraunga[순번]^(unsigned char)표식[순번];
-        if(!차이){for(unsigned 순번=0;순번<32;순번++)모의씨앗[순번]=raraunga[8+순번];for(unsigned 순번=0;순번<40;순번++)raraunga[순번]=0;kākano_tūnga=2;}
+    if(!kākano_tūnga){volatile unsigned char *raraunga=(void*)0x01ff0000ul;const char *표식="JKRENRG1";unsigned huatango=0;
+        for(unsigned 순번=0;순번<8;순번++)huatango|=raraunga[순번]^(unsigned char)표식[순번];
+        if(!huatango){for(unsigned 순번=0;순번<32;순번++)모의씨앗[순번]=raraunga[8+순번];for(unsigned 순번=0;순번<40;순번++)raraunga[순번]=0;kākano_tūnga=2;}
         else {kākano_tūnga=1;난수저장기(0)=(난수저장기(0)&~0x1fffu)|1;}
     }
-    if(kākano_tūnga==2){while(roa_uara){unsigned char Panuku_tuemi[32],입력[33];memcpy(입력,모의씨앗,32);입력[32]=0;mamao_whakarāpoto(입력,33,Panuku_tuemi);
-        입력[32]=1;mamao_whakarāpoto(입력,33,모의씨앗);memset(입력,0,33);
+    if(kākano_tūnga==2){while(roa_uara){unsigned char Panuku_tuemi[32],kōkuhunga[33];memcpy(kōkuhunga,모의씨앗,32);kōkuhunga[32]=0;mamao_whakarāpoto(kōkuhunga,33,Panuku_tuemi);
+        kōkuhunga[32]=1;mamao_whakarāpoto(kōkuhunga,33,모의씨앗);memset(kōkuhunga,0,33);
         unsigned 수=roa_uara<32?roa_uara:32;memcpy(ūnga_uara,Panuku_tuemi,수);memset(Panuku_tuemi,0,32);ūnga_uara+=수;roa_uara-=수;}return 0;}
     uintptr_t 제한=보드밀리초()+1000;
     while(roa_uara){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>제한)return -1;

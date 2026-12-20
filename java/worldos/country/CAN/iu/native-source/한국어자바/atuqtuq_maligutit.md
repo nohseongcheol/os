@@ -4,16 +4,16 @@
 
 ## 1. 현재 제공하는 tukisiurvik
 
-패키지는 `한국어.자바`, qarasaujakkut_aulattijjut 안의 JAR 경로는 `/opt/jkoros/lib/한국어자바.jar`다. **도우미 naliannuungavik_atuutilik 5개, 공개 surravviqanngittuq_atuutilik 메서드 22개, 별도 GUI 프로그램인 pilirivvik 1개**가 있다. JAR는 Java 11 이상을 대상으로 빌드하며 현재 ARM64 배포판에는 OpenJDK 25가 포함돼 있다.
+패키지는 `한국어.Java`, qarasaujakkut_aulattijjut 안의 JAR 경로는 `/opt/jkoros/lib/한국어자바.jar`다. **도우미 naliannuungavik_atuutilik 5개, 공개 surravviqanngittuq_atuutilik 메서드 22개, 별도 GUI 프로그램인 pilirivvik 1개**가 있다. JAR는 Java 11 이상을 대상으로 빌드하며 현재 ARM64 배포판에는 OpenJDK 25가 포함돼 있다.
 
-| naliannuungavik_atuutilik | 메서드 수 | 기능 | pivviujuq |
+| naliannuungavik_atuutilik | 메서드 ᓈᓴᐅᑦ | 기능 | pivviujuq |
 |---|---:|---|---|
-| `ini` | 9 | UTF-8 텍스트·byte_atuutilik ini, tukimuagutiit_atuutilik, Iliniku_Titiqpalliagaq | [ini.java](pivviujuq/한국어/자바/ini.java) |
-| `문자` | 5 | UTF-8 변환, NFC naammasitilli_atuutilik, 코드 포인트, qimiaq_atuutilik 경계 | [문자.java](pivviujuq/한국어/자바/문자.java) |
-| `통신` | 2 | HTTP(S) GET, TCP kasurli | [통신.java](pivviujuq/한국어/자바/통신.java) |
-| `작업` | 4 | 스레드 실행·대기, 고정 anininga 작업 실행기 | [작업.java](pivviujuq/한국어/자바/작업.java) |
-| `화면` | 2 | Swing 이벤트 Pivallianiq_atuutilik_Iliniku 가닥에 작업 예약, igalaangujaq 생성 | [화면.java](pivviujuq/한국어/자바/화면.java) |
-| `pilirivvik` | Iliniku_puinti `main` | Java pivviujuq aaqqigiarli_atuutilik·tuqqurli_atuutilik·sanali_pivviujuq·실행 | [pilirivvik.java](pivviujuq/한국어/자바/pilirivvik.java) |
+| `ini` | 9 | UTF-8 텍스트·byte_atuutilik ini, tukimuagutiit_atuutilik, Iliniku_Titiqpalliagaq | [ini.java](pivviujuq/한국어/Java/ini.java) |
+| `문자` | 5 | UTF-8 변환, NFC naammasitilli_atuutilik, 코드 포인트, qimiaq_atuutilik 경계 | [문자.java](pivviujuq/한국어/Java/문자.java) |
+| `통신` | 2 | HTTP(S) GET, TCP kasurli | [통신.java](pivviujuq/한국어/Java/통신.java) |
+| `작업` | 4 | 스레드 실행·대기, 고정 anininga 작업 실행기 | [작업.java](pivviujuq/한국어/Java/작업.java) |
+| `화면` | 2 | Swing 이벤트 Pivallianiq_atuutilik_Iliniku 가닥에 작업 예약, igalaangujaq 생성 | [화면.java](pivviujuq/한국어/Java/화면.java) |
+| `pilirivvik` | Iliniku_puinti `main` | Java pivviujuq aaqqigiarli_atuutilik·tuqqurli_atuutilik·sanali_pivviujuq·실행 | [pilirivvik.java](pivviujuq/한국어/Java/pilirivvik.java) |
 
 표준 JDK 전체를 한국어로 번역한 라이브러리는 아니다. Java 키워드와 `String`, `Path`, `Socket`, `JFrame`, `IOException` 같은 표준 titiqqat_qanuittut·예외를 함께 사용한다. 이 도우미에 없는 기능은 OpenJDK의 표준 API 또는 별도 라이브러리로 구현한다. 예를 들어 HTTP POST, UDP, Swing tikkuagaq·메뉴에는 각각 표준 Java API를 사용한다.
 
@@ -22,7 +22,7 @@
 게스트 운영체제의 작업 폴더에서 `사용예.java`를 작성한다.
 
 ```java
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.nio.file.Path;
 
 public class 사용예 {
@@ -57,9 +57,9 @@ java -cp build/한국어자바.jar:예제 인사
 
 ## 3. 전체 도우미 API
 
-아래 메서드는 모두 `public static`이며, 객체를 만들지 않고 `ini.읽기(...)`처럼 호출한다. 표의 이름은 taannallarik_titiqqat pivviujuq_attavigiit 및 JAR의 `javap -public` 결과와 대조했다. 선언된 검사 예외 외에도 잘못된 인수 등에 대한 표준 Java 실행 시 예외가 발생할 수 있다.
+아래 메서드는 모두 `public static`이며, 객체를 만들지 않고 `ini.읽기(...)`처럼 호출한다. 표의 이름은 taannallarik_titiqqat pivviujuq_attavigiit 및 JAR의 `javap -public` 결과와 대조했다. 선언된 검사 예외 외에도 잘못된 인수 등에 대한 표준 Java 실행 시 예외가 발생할 ᓈᓴᐅᑦ 있다.
 
-### ini: `한국어.자바.ini`
+### ini: `한국어.Java.ini`
 
 `Path`는 `java.nio.file.Path`, `List`는 `java.util.List`다.
 
@@ -71,25 +71,25 @@ java -cp build/한국어자바.jar:예제 인사
 | `바이트읽기(Path aqqut)` | `byte[]` | ini 전체를 byte_atuutilik 배열로 읽음 |
 | `titiraq_byte_atuutilik(Path aqqut, byte[] Ilulingit_atuutilik)` | `Path` | byte_atuutilik tuqqurli_atuutilik. 없으면 생성하고, 있으면 기존 내용을 비움 |
 | `폴더만들기(Path aqqut)` | `Path` | 필요한 상위 폴더까지 생성 |
-| `있는가(Path aqqut)` | `boolean` | 존재 여부 nalunairli_1aacb54c. 확인할 수 없는 경우도 `false`일 수 있음 |
+| `있는가(Path aqqut)` | `boolean` | 존재 여부 nalunairli_1aacb54c. 확인할 ᓈᓴᐅᑦ 없는 경우도 `false`일 ᓈᓴᐅᑦ 있음 |
 | `지우기(Path aqqut)` | `boolean` | 삭제했으면 `true`, 없으면 `false`. 폴더의 재귀 삭제는 아님 |
 | `Iliniku_Titiqpalliagaq(Path aqqut)` | `List<Path>` | 바로 아래 항목을 aqqut nalimutirli_atuutilik 순서로 반환. 재귀 탐색은 아님 |
 
-`aqqut`, `있는가`를 제외한 위 메서드는 `IOException`을 선언한다. `titiraq`와 `titiraq_byte_atuutilik`는 상위 폴더를 자동으로 만들거나 내용을 이어 쓰지 않는다. 필요한 폴더는 먼저 생성한다. 큰 파일은 전체 내용을 메모리에 담는 대신 표준 Java 스트림·saana_atuutilik API를 사용하는 방식으로 작성할 수 있다.
+`aqqut`, `있는가`를 제외한 위 메서드는 `IOException`을 선언한다. `titiraq`와 `titiraq_byte_atuutilik`는 상위 폴더를 자동으로 만들거나 내용을 이어 쓰지 않는다. 필요한 폴더는 먼저 생성한다. 큰 파일은 전체 내용을 메모리에 담는 대신 표준 Java 스트림·saana_atuutilik API를 사용하는 방식으로 작성할 ᓈᓴᐅᑦ 있다.
 
-### 문자: `한국어.자바.문자`
+### 문자: `한국어.Java.문자`
 
 | 메서드 | 반환형 | sugiarut·qanuinniq |
 |---|---|---|
 | `부호화(String Ilulingit_atuutilik)` | `byte[]` | 문자열을 UTF-8 바이트로 변환 |
 | `suqquinarunniirlit_titiqqat(byte[] Ilulingit_atuutilik)` | `String` | UTF-8 바이트를 문자열로 변환. 잘못된 입력은 대체 문자로 Pivallianiq_atuutilik_Iliniku |
 | `naammasitilli_atuutilik(String Ilulingit_atuutilik)` | `String` | Unicode_atuutilik NFC naammasitilli_atuutilik. 예: 조합 자모 `ᄀ` + `ᅡ` → `가` |
-| `코드포인트수(String Ilulingit_atuutilik)` | `int` | UTF-16 코드 단위가 아닌 Unicode_atuutilik 코드 포인트 수 |
+| `코드포인트수(String Ilulingit_atuutilik)` | `int` | UTF-16 코드 단위가 아닌 Unicode_atuutilik 코드 포인트 ᓈᓴᐅᑦ |
 | `낱말(String Ilulingit_atuutilik, Locale pilirijjutinut_uqausiq)` | `List<String>` | 지정 언어의 `BreakIterator` 낱말 경계로 나눈 구간 |
 
-`낱말`은 공백·문장부호 구간도 반환한다. 자연어 형태소 분석기나 공백을 제거한 단어 Iliniku_Titiqpalliagaq API는 아니다. `naammasitilli_atuutilik`는 입력기나 번역 기능이 아니다. 코드 포인트 수 역시 사람이 보는 immikkuuqtuq_atuutilik 수와 항상 같지는 않다. 여러 코드 포인트로 이루어진 결합 문자·가족 이모지 등을 구분해야 한다.
+`낱말`은 공백·문장부호 구간도 반환한다. 자연어 형태소 분석기나 공백을 제거한 ᐅᖃᐅᓯᖅ Iliniku_Titiqpalliagaq API는 아니다. `naammasitilli_atuutilik`는 입력기나 번역 기능이 아니다. 코드 포인트 ᓈᓴᐅᑦ 역시 사람이 보는 immikkuuqtuq_atuutilik 수와 항상 같지는 않다. 여러 코드 포인트로 이루어진 결합 문자·가족 이모지 등을 구분해야 한다.
 
-### 통신: `한국어.자바.통신`
+### 통신: `한국어.Java.통신`
 
 | 메서드 | 반환형 | sugiarut·qanuinniq |
 |---|---|---|
@@ -110,7 +110,7 @@ System.out.println(응답.body());
 
 위 조각은 메서드 안에서 실행하며 별도로 해당 주소의 서버를 실행해야 한다. Java 예외 처리가 필요하다.
 
-### 작업: `한국어.자바.작업`
+### 작업: `한국어.Java.작업`
 
 | 메서드 | 반환형 | sugiarut·qanuinniq |
 |---|---|---|
@@ -119,9 +119,9 @@ System.out.println(응답.body());
 | `쉬기(long 밀리초)` | `void` | 호출한 스레드를 지정 시간 동안 `sleep()` |
 | `작업대(int 가닥수)` | `ExecutorService` | 고정 anininga 작업 실행기 생성. 가닥수는 양수 |
 
-`기다리기`, `쉬기`는 `InterruptedException`을 선언한다. 작업 실행기는 사용 후 `shutdown()`으로 종료하고 필요하면 `awaitTermination(...)`으로 완료를 기다린다. Swing 이벤트 Pivallianiq_atuutilik_Iliniku 가닥에서 긴 작업이나 `기다리기`를 실행하면 화면이 멈출 수 있다.
+`기다리기`, `쉬기`는 `InterruptedException`을 선언한다. 작업 실행기는 사용 후 `shutdown()`으로 종료하고 필요하면 `awaitTermination(...)`으로 완료를 기다린다. Swing 이벤트 Pivallianiq_atuutilik_Iliniku 가닥에서 긴 작업이나 `기다리기`를 실행하면 화면이 멈출 ᓈᓴᐅᑦ 있다.
 
-### 화면: `한국어.자바.화면`
+### 화면: `한국어.Java.화면`
 
 | 메서드 | 반환형 | sugiarut·qanuinniq |
 |---|---|---|
@@ -135,26 +135,26 @@ System.out.println(응답.body());
     "한국어 화면", new javax.swing.JLabel("안녕하세요"), 500, 180));
 ```
 
-반환된 `JFrame`에 표준 Swing API를 추가로 사용할 수 있다. 창의 matuli 동작은 `DISPOSE_ON_CLOSE`다. `화면.나중에`가 반환됐다고 igalaangujaq 생성이 이미 끝난 것은 아니다.
+반환된 `JFrame`에 표준 Swing API를 추가로 사용할 ᓈᓴᐅᑦ 있다. 창의 matuli 동작은 `DISPOSE_ON_CLOSE`다. `화면.나중에`가 반환됐다고 igalaangujaq 생성이 이미 끝난 것은 아니다.
 
 ### pilirivvik: aaqqigiarli_atuutilik·sanali_pivviujuq GUI
 
 ```sh
-java -cp /opt/jkoros/lib/한국어자바.jar 한국어.자바.pilirivvik
+java -cp /opt/jkoros/lib/한국어자바.jar 한국어.Java.pilirivvik
 ```
 
 `~/workspace`의 원문을 matuirli·저장하고, `javac`로 컴파일해 `java`로 실행한다. 실행 ini 만들기는 `jclassc --target openjdk` 경로를 사용한다. 작업마당은 개발용 프로그램이며 별도의 ini·문자 API 클래스가 아니다. 생성하는 실행 ini 방식은 [컴파일러 설명](../compiler/OpenJDK-실행파일.md)을 따른다.
 
-## 4. Python과 C++에서 사용할 수 있는가?
+## 4. Python과 C++에서 사용할 ᓈᓴᐅᑦ 있는가?
 
 | 방식 | 현재 포함 qanuilinganiq_atuutilik | 호출 가능 Nakatigat |
 |---|---|---|
 | Java → 한국어 JAR | Aturniliuvagiiqtut 포함 | 위 22개 메서드와 pilirivvik |
 | Python → `java` surusiq_atuutilik 프로세스 | Python·Java Aturniliuvagiiqtut 포함 | 작은 Java 진입점을 통해 호출하고 표준 출력·ini 등으로 결과 sivummualli_atuutilik |
 | Python → JPype → JVM | JPype는 Aturniliuvagiiqtut 배포에 없음 | 별도 ilili_atuutilik 후 Java naliannuungavik_atuutilik·메서드 호출 가능. 이 배포판의 ARM64/musl/Python 3.14 조합은 추가 naammannirarli 필요 |
-| C++ → JNI → JVM | `g++`, JNI 헤더, `libjvm.so` 포함 | JVM을 생성하고 한국어 naliannuungavik_atuutilik·메서드를 직접 호출할 수 있음 |
+| C++ → JNI → JVM | `g++`, JNI 헤더, `libjvm.so` 포함 | JVM을 생성하고 한국어 naliannuungavik_atuutilik·메서드를 직접 호출할 ᓈᓴᐅᑦ 있음 |
 | Python용 독립 한국어 tukisiurvik | 현재 Aturniliuvagiiqtut 제공 없음 | 필요하면 Python 표준 라이브러리를 감싸는 한국어 모듈을 별도로 작성 |
-| C/C++용 독립 한국어 tukisiurvik | 자체 x86 `posix-kor`와 자체 ARM64 커널용 초기 RAM ini 연결이 별도로 존재 | 둘 다 이 Linux/OpenJDK 실행판의 libc 라이브러리는 아님 |
+| C/C++용 독립 한국어 tukisiurvik | 자체 x86 `posix-kor`와 자체 ARM64 커널용 초기 RAM ini 연결이 별도로 존재 | ᒪᕐᕉᒃ 다 이 Linux/OpenJDK 실행판의 libc 라이브러리는 아님 |
 
 Python의 일반 `import`나 `ctypes.CDLL`로 JAR를 바로 읽을 수는 없다. C++의 `#include`나 일반 네이티브 링커만으로 Java 메서드를 연결할 수도 없다. JVM 프로세스 또는 JVM kasurli 계층을 거쳐야 한다.
 
@@ -170,13 +170,13 @@ javac -encoding UTF-8 -cp /opt/jkoros/lib/한국어자바.jar -d classes 문자�
 python3 파이썬호출.py --text '한글 😀'
 ```
 
-출력: `Python → 한국어.자바.문자.코드포인트수: 4`
+출력: `Python → 한국어.Java.문자.코드포인트수: 4`
 
 이 예제의 Python sugiakkannirut_atuutilik `코드포인트수`는 이번 문서의 kasurli 예제이며 기존에 설치된 Python 라이브러리는 아니다. 현재 예제는 호출할 때마다 JVM 프로세스를 시작한다. Java kisu_atuutilik 자체를 Python으로 가져오는 방식은 아니며, 다른 메서드를 사용하려면 진입점의 인수·결과 형식을 확장한다.
 
 ### Python: JPype로 같은 프로세스에서 호출
 
-JPype를 별도 설치한 환경에서는 다음 형태로 연결할 수 있다. **아래는 nirulussimaniq_atuutilik 가능한 kasurli 방법이며, 현재 배포판에 JPype가 설치돼 있거나 실행 검증됐다는 뜻은 아니다.** JVM 시작과 `JClass`를 통한 naliannuungavik_atuutilik 접근은 [JPype 공식 설명](https://jpype.readthedocs.io/en/latest/userguide.html)을 참고한다.
+JPype를 별도 설치한 환경에서는 다음 형태로 연결할 ᓈᓴᐅᑦ 있다. **아래는 nirulussimaniq_atuutilik 가능한 kasurli 방법이며, 현재 배포판에 JPype가 설치돼 있거나 실행 검증됐다는 뜻은 아니다.** JVM 시작과 `JClass`를 통한 naliannuungavik_atuutilik 접근은 [JPype 공식 설명](https://jpype.readthedocs.io/en/latest/userguide.html)을 참고한다.
 
 ```python
 import jpype
@@ -185,7 +185,7 @@ jpype.startJVM(
     "/usr/lib/jvm/java-25-openjdk/lib/server/libjvm.so",
     classpath=["/opt/jkoros/lib/한국어자바.jar"])
 try:
-    문자 = jpype.JClass("한국어.자바.문자")
+    문자 = jpype.JClass("한국어.Java.문자")
     print(문자.코드포인트수(jpype.JString("한글 😀")))
 finally:
     jpype.shutdownJVM()
@@ -198,7 +198,7 @@ Python·JVM·kasurli 모듈의 CPU 아키텍처가 맞아야 한다. 이 실행�
 [자바호출.cpp](예제/다른언어/자바호출.cpp)는 taannallarik_titiqqat 실행 가능한 예제다. JVM을 작업 스레드에서 생성하고 다음 메서드를 찾는다.
 
 ```cpp
-jclass type = env->FindClass("한국어/자바/문자");
+jclass type = env->FindClass("한국어/Java/문자");
 jmethodID method = env->GetStaticMethodID(
     type, "코드포인트수", "(Ljava/lang/String;)I");
 ```
@@ -215,11 +215,11 @@ g++ -std=c++11 -Wall -Wextra -pthread \
 ./자바호출 /opt/jkoros/lib/한국어자바.jar
 ```
 
-출력: `C++ → 한국어.자바.문자.코드포인트수: 4`
+출력: `C++ → 한국어.Java.문자.코드포인트수: 4`
 
 예제는 `한글 😀`을 UTF-16으로 만들어 `NewString`에 전달한다. `NewStringUTF`가 받는 modified UTF-8은 일반 UTF-8과 차이가 있으므로, 일반 UTF-8 이모지 바이트를 그대로 넘기는 예제로 작성하지 않았다. [JNI qimiaq_atuutilik aaqqisurli_atuutilik](https://docs.oracle.com/en/java/javase/25/docs/specs/jni/types.html#modified-utf-8-strings)
 
-다른 한국어 메서드도 JNI 서명과 인수 자료형을 맞춰 호출할 수 있다. 예를 들어 `Path`를 받는 ini API는 먼저 `ini.aqqut`로 Java aqqut 객체를 얻어 전달한다. Swing 호출에는 그래픽 세션과 이벤트 Pivallianiq_atuutilik_Iliniku aqqusiqtarvik_atuutilik 규칙도 그대로 적용된다. JNI는 Java 실행을 기계어로 대체하는 기능이 아니며 JVM이 계속 필요하다.
+다른 한국어 메서드도 JNI 서명과 인수 자료형을 맞춰 호출할 ᓈᓴᐅᑦ 있다. 예를 들어 `Path`를 받는 ini API는 먼저 `ini.aqqut`로 Java aqqut 객체를 얻어 전달한다. Swing 호출에는 그래픽 세션과 이벤트 Pivallianiq_atuutilik_Iliniku aqqusiqtarvik_atuutilik 규칙도 그대로 적용된다. JNI는 Java 실행을 기계어로 대체하는 기능이 아니며 JVM이 계속 필요하다.
 
 ### 기존 posix-kor와의 관계
 
@@ -231,7 +231,7 @@ g++ -std=c++11 -Wall -Wextra -pthread \
 
 ## 5. nalunairli_1aacb54c 범위와 재현
 
-패키지 포함 여부는 [배포 패키지 Iliniku_Titiqpalliagaq](../platforms/rpi4/dist/packages.lock.json) 및 sanali_qarasaujaq 루트의 taannallarik_titiqqat 파일로 확인했다. JNI 헤더는 JDK의 `include/jni.h`, `include/linux/jni_md.h`, JVM 라이브러리는 `lib/server/libjvm.so`에 있다. 사용자가 이후 별도로 설치한 패키지는 이 Aturniliuvagiiqtut 배포 목록과 다를 수 있다.
+패키지 포함 여부는 [배포 패키지 Iliniku_Titiqpalliagaq](../platforms/rpi4/dist/packages.lock.json) 및 sanali_qarasaujaq 루트의 taannallarik_titiqqat 파일로 확인했다. JNI 헤더는 JDK의 `include/jni.h`, `include/linux/jni_md.h`, JVM 라이브러리는 `lib/server/libjvm.so`에 있다. 사용자가 이후 별도로 설치한 패키지는 이 Aturniliuvagiiqtut 배포 목록과 다를 ᓈᓴᐅᑦ 있다.
 
 이번에 **tuttarvik x86_64/OpenJDK 11에서** Python surusiq_atuutilik 프로세스 호출과 C++ JNI 직접 호출을 sanali_pivviujuq·실행해 각각 결과 4를 확인했다. JAR 공개 메서드도 소스와 대조했다. Python kasurli 예제는 추가 패키지를 설치하지 않는다.
 

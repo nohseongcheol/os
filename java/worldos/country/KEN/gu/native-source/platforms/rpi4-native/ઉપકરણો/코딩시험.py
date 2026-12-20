@@ -25,9 +25,9 @@ def ચલાવો_2():
             અમલ_કરો_આદેશ('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=પરિમાણ_ડેટા/'સ્ટ્રીમ_મૂલ્ય.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/સ્ટ્રીમ_મૂલ્ય.c'),'-o',str(실행파일)])
-        અમલ_કરો_આદેશ('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        અમલ_કરો_આદેશ('korean-python',પ્રોજેક્ટ_રૂટ/'예제/한글코딩/인사.py',['--include',str(પ્રોજેક્ટ_રૂટ/'예제/한글코딩/ગુજરાતી.py')],'안녕하세요 누리')
-        અમલ_કરો_આદેશ('guest-korean-javac',પ્રોજેક્ટ_રૂટ/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        અમલ_કરો_આદેશ('c-stream-queues',실행파일,[],'C posix-kor 연결형 સંદેશાવ્યવહાર PASS')
+        અમલ_કરો_આદેશ('korean-python',પ્રોજેક્ટ_રૂટ/'ઉદાહરણો/한글코딩/인사.py',['--include',str(પ્રોજેક્ટ_રૂટ/'ઉદાહરણો/한글코딩/ગુજરાતી.py')],'안녕하세요 누리')
+        અમલ_કરો_આદેશ('guest-korean-javac',પ્રોજેક્ટ_રૂટ/'ઉદાહરણો/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         માન્યતા_અહેવાલ['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(પરિમાણ_ડેટા/'report.json').write_text(json.dumps(માન્યતા_અહેવાલ,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':ચલાવો_2()

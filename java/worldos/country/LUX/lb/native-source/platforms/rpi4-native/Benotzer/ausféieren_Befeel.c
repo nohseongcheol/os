@@ -11,3 +11,5 @@ int Benotzer_Start(int 전달값) {
 }
 void *memset(void *Daten_positionéieren, int VALUE, size_t Agab_COUNT) { unsigned char *Zil_Daten = Daten_positionéieren; while (Agab_COUNT--) *Zil_Daten++ = VALUE; return Daten_positionéieren; }
 void *memcpy(void *Zil_Daten, const void *Zeechefolleg_Daten, size_t Agab_COUNT) { unsigned char *첫째값 = Zil_Daten; const unsigned char *SECOND_VALUE = Zeechefolleg_Daten; while (Agab_COUNT--) *첫째값++ = *SECOND_VALUE++; return Zil_Daten; }
+
+extern __typeof__(Benotzer_Start) user_start __attribute__((alias("Benotzer_Start")));

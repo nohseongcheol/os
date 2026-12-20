@@ -64,4 +64,4 @@ def 화면크기():
 def 그림기다리기():
     return 운영호출(operating_system.wait_key)
 
-밀리초 = operating_system.ticks_ms
+milisegundo = operating_system.ticks_ms

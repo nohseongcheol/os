@@ -31,7 +31,7 @@ def valida_cale(Nume, instalare_cale=True):
     if '\\' in Nume or any(ord(caracter_VALUE) < 32 or ord(caracter_VALUE) == 127 for caracter_VALUE in Nume):
         raise ValueError('잘못된 set Cale 문자')
     if instalare_cale and (len(('/lib/' + Nume).encode()) > 63 or Nume in ('Română.py', 'set.py')):
-        raise ValueError('set Cale 제한 또는 valoare_implicită bibliotecă 충돌: ' + Nume)
+        raise ValueError('set Cale Limită 또는 valoare_implicită bibliotecă 충돌: ' + Nume)
     return Nume
 
 
@@ -43,7 +43,7 @@ def decomprima(Fișier_intrare_nume, date, Nume, versiune_VALUE):
         if Cale in 파일들:
             raise ValueError('중복 set Cale: ' + Cale)
         if len(Conținut_VALUE) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + Cale)
+            raise ValueError('파일당 16 KiB Limită 초과: ' + Cale)
         Conținut_VALUE.decode('utf-8')
         파일들[Cale] = Conținut_VALUE
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def decomprima(Fișier_intrare_nume, date, Nume, versiune_VALUE):
         with zipfile.ZipFile(io.BytesIO(date)) as set:
             항목들 = set.infolist()
             if len(항목들) > 256 or sum(intrare_VALUE.file_size for intrare_VALUE in 항목들) > 1048576:
-                raise ValueError('Arhivă_VALUE lansa_Stocare Mărime 제한 초과')
+                raise ValueError('Arhivă_VALUE lansa_Stocare Mărime Limită 초과')
             caz_Listă = [intrare_VALUE for intrare_VALUE in 항목들 if intrare_VALUE.filename.endswith('.dist-info/WHEEL')]
             if len(caz_Listă) != 1:
                 raise ValueError('wheel caz_VALUE 명세가 필요합니다.')
@@ -63,7 +63,7 @@ def decomprima(Fișier_intrare_nume, date, Nume, versiune_VALUE):
                 Cale = intrare_VALUE.filename.rstrip('/')
                 valida_cale(Cale, False)
                 if (intrare_VALUE.external_attr >> 16) & 0o170000 == 0o120000:
-                    raise ValueError('심볼릭 링크는 설치할 수 없습니다.')
+                    raise ValueError('심볼릭 링크는 설치할 număr 없습니다.')
                 if intrare_VALUE.filename.endswith('/'):
                     continue
                 if '.dist-info/' in Cale:
@@ -83,7 +83,7 @@ def decomprima(Fișier_intrare_nume, date, Nume, versiune_VALUE):
                 intrare_COUNT += 1
                 total_dimensiona += intrare_VALUE.size
                 if intrare_COUNT > 256 or total_dimensiona > 1048576:
-                    raise ValueError('Arhivă_VALUE lansa_Stocare Mărime 제한 초과')
+                    raise ValueError('Arhivă_VALUE lansa_Stocare Mărime Limită 초과')
                 valida_cale(intrare_VALUE.name, False)
                 부분들 = intrare_VALUE.name.split('/')
                 뿌리들.add(부분들[0])
@@ -104,10 +104,10 @@ def decomprima(Fișier_intrare_nume, date, Nume, versiune_VALUE):
     else:
         raise ValueError('순수 Python wheel 또는 micropython-* sursă_arborescență 배포형이 필요합니다.')
     if not 파일들 or len(명세들) != 1:
-        raise ValueError('소스와 배포 메타데이터가 필요합니다.')
+        raise ValueError('소스와 Distribuție 메타데이터가 필요합니다.')
     명세 = email.parser.Parser().parsestr(명세들[0])
     if analiza_cerere(명세.get('Name', ''))[0] != Nume or 명세.get('Version') != versiune_VALUE:
-        raise ValueError('배포 메타데이터의 Nume·버전 불일치')
+        raise ValueError('Distribuție 메타데이터의 Nume·버전 불일치')
     if 명세.get_all('Requires-Dist') or 명세.get_all('Requires'):
         raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다. 의존성 없는 호환 꾸러미를 사용하십시오.')
     return 파일들
@@ -115,13 +115,13 @@ def decomprima(Fișier_intrare_nume, date, Nume, versiune_VALUE):
 
 def 웹읽기(adresa, 한도):
     if not adresa.startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-        raise ValueError('PyPI HTTPS 배포 주소만 허용합니다.')
+        raise ValueError('PyPI HTTPS Distribuție 주소만 허용합니다.')
     with urllib.request.urlopen(adresa, timeout=30) as replică:
         if not replică.geturl().startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-            raise ValueError('예상하지 않은 배포 adresa muta_VALUE_83b651b8')
+            raise ValueError('예상하지 않은 Distribuție adresa muta_VALUE_83b651b8')
         date = replică.read(한도 + 1)
     if len(date) > 한도:
-        raise ValueError('배포 Fișier Mărime 제한 초과')
+        raise ValueError('Distribuție Fișier Mărime Limită 초과')
     return date
 
 
@@ -150,7 +150,7 @@ class set_depozit:
             LOG_RECORD = json.loads(LOG_cale.read_text())
             date = 배포경로.read_bytes()
             if hashlib.sha256(date).hexdigest() != LOG_RECORD['sha256']:
-                raise ValueError('저장된 배포 파일의 SHA-256 불일치')
+                raise ValueError('저장된 Distribuție 파일의 SHA-256 불일치')
         else:
             if 자신.sisteme_de_informații_offline:
                 raise ValueError('sisteme_de_informații_offline 저장소에 없는 set: ' + cerere)
@@ -158,15 +158,15 @@ class set_depozit:
             msinfo32_exe = json.loads(웹읽기(adresa, 4194304).decode())
             if msinfo32_exe['info'].get('requires_dist'):
                 raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다.')
-            후보 = [intrare_VALUE for intrare_VALUE in msinfo32_exe['urls'] if not intrare_VALUE.get('yanked') and intrare_VALUE['filename'].endswith('-none-any.whl')]
-            if not 후보 and Nume.startswith('micropython-'):
-                후보 = [intrare_VALUE for intrare_VALUE in msinfo32_exe['urls'] if not intrare_VALUE.get('yanked') and intrare_VALUE['filename'].endswith('.tar.gz')]
-            if not 후보:
-                raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
-            selecție_VALUE = 후보[0]
+            candidat = [intrare_VALUE for intrare_VALUE in msinfo32_exe['urls'] if not intrare_VALUE.get('yanked') and intrare_VALUE['filename'].endswith('-none-any.whl')]
+            if not candidat and Nume.startswith('micropython-'):
+                candidat = [intrare_VALUE for intrare_VALUE in msinfo32_exe['urls'] if not intrare_VALUE.get('yanked') and intrare_VALUE['filename'].endswith('.tar.gz')]
+            if not candidat:
+                raise ValueError('지원되는 순수 Python Distribuție 파일이 없습니다.')
+            selecție_VALUE = candidat[0]
             date = 웹읽기(selecție_VALUE['url'], 4194304)
             if hashlib.sha256(date).hexdigest() != selecție_VALUE['digests']['sha256']:
-                raise ValueError('PyPI 배포 Fișier SHA-256 불일치')
+                raise ValueError('PyPI Distribuție Fișier SHA-256 불일치')
             LOG_RECORD = {'name': Nume, 'version': msinfo32_exe['info']['version'], 'filename': selecție_VALUE['filename'],
                     'url': selecție_VALUE['url'], 'sha256': selecție_VALUE['digests']['sha256']}
             # 검사가 끝나기 전에는 저장하지 않는다.
@@ -185,10 +185,10 @@ class set_cerere(socketserver.BaseRequestHandler):
         try:
             cerere = bytearray()
             while b'\n' not in cerere and len(cerere) < 100:
-                조각 = 자신.request.recv(100 - len(cerere))
-                if not 조각:
+                crâmpei = 자신.request.recv(100 - len(cerere))
+                if not crâmpei:
                     return
-                cerere.extend(조각)
+                cerere.extend(crâmpei)
             if not cerere.endswith(b'\n') or cerere.count(b'\n') != 1:
                 raise ValueError('잘못된 set cerere')
             replică = 자신.server.depozit_rădăcină.Pregătiți(cerere[:-1].decode('ascii'))
@@ -226,7 +226,7 @@ def Pornește():
     parser_48ee4b1b.add_argument('--port', type=int, default=8027)
     parser_48ee4b1b.add_argument('--cache', type=Path, default=Project_rădăcină/'build/pip-cache')
     parser_48ee4b1b.add_argument('--offline', action='store_true')
-    parser_48ee4b1b.add_argument('--fetch', help='executa_comandă 없이 호환 배포 파일을 내려받아 검사·Store_VALUE')
+    parser_48ee4b1b.add_argument('--fetch', help='executa_comandă 없이 호환 Distribuție 파일을 내려받아 검사·Store_VALUE')
     Argumente = parser_48ee4b1b.parse_args()
     if Argumente.fetch:
         date = set_depozit(Argumente.cache, Argumente.offline).Pregătiți(Argumente.fetch)

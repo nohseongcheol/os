@@ -21,7 +21,7 @@ public final class device_VALUE {
     public static native void Ihanda_gumagamit_app();
     public static native void gumagamit_i_clear_TOC();
     public static native int run_gumagamit_app(int pagpasok_email, int 스택주소);
-    public static native int 밀리초();
+    public static native int milisegundo();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

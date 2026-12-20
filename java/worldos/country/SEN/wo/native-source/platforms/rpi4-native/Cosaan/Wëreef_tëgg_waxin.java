@@ -143,7 +143,7 @@ public final class Wëreef_tëgg_waxin {
                         명령해석기.diir_xëyma[Tegtal_àlluwa_tur] = 쓴수 - 명령해석기.시작점[Tegtal_àlluwa_tur];
                     }
                     연결중 = 이전자리 || JOKKOO_dawal || 입력쪽 >= 0 || 출력쪽 >= 0;
-                    if (연결중 && (명령해석기.같음(0, "vi") || 명령해석기.같음(0, "edit") || 명령해석기.같음(0, "load") || 명령해석기.같음(0, "gui") || 명령해석기.같음(0, "terminal") || 명령해석기.같음(0, "sh") || 명령해석기.같음(0, "source"))) { njumte("duglante 명령과 ndigel 파일은 D_G 전환이나 dawal_xëyma 연결에 쓸 수 없습니다"); return; }
+                    if (연결중 && (명령해석기.같음(0, "vi") || 명령해석기.같음(0, "edit") || 명령해석기.같음(0, "load") || 명령해석기.같음(0, "gui") || 명령해석기.같음(0, "terminal") || 명령해석기.같음(0, "sh") || 명령해석기.같음(0, "source"))) { njumte("duglante 명령과 ndigel 파일은 D_G 전환이나 dawal_xëyma 연결에 쓸 lim 없습니다"); return; }
                     셸입출력.daw(이전자리, JOKKOO_dawal);
                     for (int 입출력바꿈 = 0; 입출력바꿈 < 2; 입출력바꿈++) {
                         int 항목자리 = 입출력바꿈 == 0 ? 입력쪽 : 출력쪽; if (항목자리 < 0) continue;

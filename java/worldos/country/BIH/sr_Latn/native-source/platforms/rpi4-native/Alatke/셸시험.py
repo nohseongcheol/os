@@ -72,11 +72,11 @@ def koristiti():
             ljuska('echo recovered | wc -c','10\n')
             ljuska("python -c 'import jkoros; print(jkoros.read("+'"/작업/program_f5044b9b.txt"'+"))'",'456','exit 0')
             ljuska('cd /; javac Hello.java','Compiled:','exit 0')
-            ljuska('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Datoteka('/작업/자바.txt')
+            ljuska('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Datoteka('/작업/Java.txt')
             ljuska('cd 작업; echo "echo script > 실행결과" > komanda.sh; echo "false || echo recovered >> 실행결과" >> komanda.sh; sh komanda.sh')
             assert Datoteka('실행결과')==b'script\nrecovered\n'
             ljuska('rm 실행결과; echo "exit 7" > Izađi_program.sh; sh Izađi_program.sh; echo $?','7\n')
-            ljuska('rm Izađi_program.sh komanda.sh program_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            ljuska('rm Izađi_program.sh komanda.sh program_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             provera_valjanosti_izveštaj['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             ljuska('echo history-proof','history-proof')
             KR=poslati(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert KR.count('history-proof')>=2, KR

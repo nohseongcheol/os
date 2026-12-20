@@ -186,3 +186,5 @@ const char *jaotSource(const char*name){
     if(initialValue>=0)emitValue("m%d();",initialValue);emitValue("m%d((W)a);return 0;}\n",entryPoint);
     return isInvalid?0:text;
 }
+
+extern __typeof__(jaotSource) jaot_source __attribute__((alias("jaotSource")));

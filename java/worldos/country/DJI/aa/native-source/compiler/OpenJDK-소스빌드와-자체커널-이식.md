@@ -7,7 +7,7 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 
 ## 컴파일 경로의 구분
 
-| 대상 | 입력과 결과 | 실행 조건 |
+| 대상 | 입력과 xalu | 실행 조건 |
 |---|---|---|
 | `linux`, `kernel`, `user` | 제한된 Java → 자체 x86 AOT → ELF32 | 해당 CPU·자체 ABI |
 | `arm64.py` | 제한된 Java class → freestanding C → AArch64 | 자체 ARM64 커널/사용자 ABI |
@@ -40,7 +40,7 @@ python3 compiler/컴파일러.py --target openjdk-build \
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI 라이브러리
-- `jkoros-openjdk-build.json`: 단계·명령·소스 식별 해시·성공/실패·ABI 검사
+- `jkoros-openjdk-build.json`: 단계·명령·소스 식별 해시·Aslaage/실패·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 로그
 
 실패하면 종료 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -141,8 +141,8 @@ ELF 호환성 검사는 실제 커널 로더의 모든 검증을 대체하지 �
 
 실제 ARM64 이미지의 `libjvm.so`는 19,708,720바이트, `lib/modules`는
 146,199,951바이트다. 커널의 현재 제한은
-[ELF 로더](../platforms/rpi4-native/기계/사용자.c),
-[주소 공간 정의](../platforms/rpi4-native/기계/사용자.h),
+[ELF 로더](../platforms/rpi4-native/makiina/사용자.c),
+[주소 공간 정의](../platforms/rpi4-native/makiina/사용자.h),
 [RAM 파일 구현](../platforms/rpi4-native/원문/기억파일.java),
 [사용자 ABI](../platforms/rpi4-native/USER-ABI.md)에서 확인할 수 있다.
 큰 내장 프로그램을 커널에 묶는 기존 경로는 RAM 파일 업로드 제한을 피하지만,

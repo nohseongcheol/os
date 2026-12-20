@@ -10,7 +10,7 @@ import java.util.Map;
 public final class sisitemu_ya_dosiye {
     static final class 열린파일 {
         final byte[] amakurushingiro;
-        int 위치;
+        int umwanya;
         int 참조수 = 1;
 
         열린파일(byte[] amakurushingiro) {
@@ -48,7 +48,7 @@ public final class sisitemu_ya_dosiye {
         if (Izina == null) {
             throw new NullPointerException("Idosiye 이름이 없습니다.");
         }
-        String 결과 = Izina.startsWith("/") ? Izina.substring(1) : Izina;
-        return 결과.toUpperCase(Locale.ROOT);
+        String Igisubizo = Izina.startsWith("/") ? Izina.substring(1) : Izina;
+        return Igisubizo.toUpperCase(Locale.ROOT);
     }
 }

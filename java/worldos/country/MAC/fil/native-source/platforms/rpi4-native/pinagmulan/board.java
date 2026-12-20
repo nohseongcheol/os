@@ -8,7 +8,7 @@ public final class board {
     public static native void malayuan_maghintay(int katayuan_VALUE);
     public static native void 직렬쓰기(int VALUE);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int milisegundo();
     public static native int CPU_pahintulot_antas();
     public static native int 화면준비();
     public static native int 화면너비();

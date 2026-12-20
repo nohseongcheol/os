@@ -35,7 +35,7 @@ def Exekutatu_2():
     letra_tipo_datuak = (Project_erro / 'vendor/terminal-font.bin').read_bytes()
     if len(letra_tipo_datuak) != 65616 * 32 or hashlib.sha256(letra_tipo_datuak).hexdigest() != letra_tipo_info['sha256']:
         raise SystemExit('Terminala letra_tipo_balio Tamaina/SHA256 불일치')
-    esportatu_taula = {'jshell_interactive': '셸입출력.informatika_interaktibo', 'jshell_output': '셸입출력.Irteera', 'jshell_input': '셸입출력.입력', 'java_task': 'nukleo.작업', 'jfs_path_start': 'Memoria_Fitxategiak.bide_izen_HASI',
+    esportatu_taula = {'jshell_interactive': '셸입출력.informatika_interaktibo', 'jshell_output': '셸입출력.Irteera', 'jshell_input': '셸입출력.Sarrera', 'java_task': 'nukleo.작업', 'jfs_path_start': 'Memoria_Fitxategiak.bide_izen_HASI',
                'jfs_path_byte': 'Memoria_Fitxategiak.bide_izen_byte', 'jfs_open': 'Memoria_Fitxategiak.Ireki',
                'jfs_read': 'Memoria_Fitxategiak.Irakurri', 'jfs_write': 'Memoria_Fitxategiak.Idatzi',
                'jfs_seek': 'Memoria_Fitxategiak.bilatu_kargu', 'jfs_close': 'Memoria_Fitxategiak.Itxi',
@@ -58,7 +58,7 @@ def Exekutatu_2():
         if ikur_balio.startswith('jstream_') or ikur_balio.startswith('jnet_') and ikur_balio not in ('jnet_put', 'jnet_get'):
             esportatu_taula[ikur_balio.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = esportatu_taula.pop(ikur_balio)
     예제들 = ['public final class multzo { public static void 준비() {']
-    for Bide_izena in sorted((Project_erro / '예제').iterdir()):
+    for Bide_izena in sorted((Project_erro / 'adibide').iterdir()):
         if Bide_izena.is_file():
             예제들.append('명령해석기.estatiko_fitxategi(%s, %s);' %
                 (json.dumps(Bide_izena.name), json.dumps(Bide_izena.read_text(encoding='utf-8'), ensure_ascii=True)))

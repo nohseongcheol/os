@@ -33,14 +33,14 @@ run stress 9000
 
 - `hello`: 독립 Java ELF 실행과 attwali_data CPU permess_VALUE `ring 3`, 인수 출력.
 - `netcheck`: port_VALUE 중복, 잘못된 handle_VALUE/pointer/tul_VALUE, 비차단 받기와 TIME_VALUE 초과 vverifika.
-- `udp`: IPv4 ADDRESS·destinazzjoni_VALUE port_VALUE·한 Word_VALUE 메시지를 받아 UDP로 보내고 같은 응답을 vverifika. `UDP ECHO PASS`, `Exit: 0`이면 성공.
+- `udp`: IPv4 ADDRESS·destinazzjoni_VALUE port_VALUE·한 Word_VALUE 메시지를 받아 UDP로 보내고 같은 응답을 vverifika. `UDP ECHO PASS`, `Exit: 0`이면 suċċess.
 - `stress`: host `10.0.2.2`의 assenja_VALUE 창구와 1,023/1,024바이트 데이터그램을 24회 왕복. 수신 Loop_VALUE 경계를 여러 번 지난다.
 
 `make run`/`run-gui`는 `-netdev user,id=net0 -device rtl8139,netdev=net0`을 사용한다. 현재 주소는 게스트 `10.0.2.15/24`, gateway_VALUE `10.0.2.2`로 고정돼 있다. QEMU utent 네트워크의 host aċċess_entrata 주소를 사용한 예제다. 다른 네트워크 설정에는 맞춰 수정해야 하며 자동 DHCP는 없다. NIC 없이 실행하려면 `make -C os run NET_ARGS='-net none'`을 사용한다. 이때 programm_f5044b9b 실행은 되지만 UDP 열기는 `-19`로 실패한다.
 
 ## 새 Java programm_f5044b9b 추가
 
-`예제/내프로그램.java`를 Li_Jmiss_element 형식으로 만든다. 진입점은 인수 없는 `static int` 또는 `static void` 함수다. 인수는 utent API로 조회한다.
+`eżempju/내프로그램.java`를 Li_Jmiss_element 형식으로 만든다. 진입점은 인수 없는 `static int` 또는 `static void` 함수다. 인수는 utent API로 조회한다.
 
 ```java
 public final class 내프로그램 {
@@ -55,7 +55,7 @@ public final class 내프로그램 {
 
 ```make
 APP_NAMES += mine
-APP_SOURCE_mine := utent/예제/내프로그램.java
+APP_SOURCE_mine := utent/eżempju/내프로그램.java
 APP_ENTRY_mine := 내프로그램.serje
 ```
 
@@ -74,14 +74,14 @@ make run
 ```sh
 cd /home/user/jkoros
 python3 compiler/컴파일러.py --target user --entry 인사.serje \
-    -o os/build/apps/hello.elf os/utent/선언/utent.java os/utent/예제/인사.java
+    -o os/build/apps/hello.elf os/utent/선언/utent.java os/utent/eżempju/인사.java
 ```
 
 `--target user`는 **jkoros 전용 ABI**다. Linux 대상과 시스템 호출 번호가 다르므로 host 터미널에서 직접 실행하면 안 된다. `.class`는 별도 `java CLASS` 명령의 Appoġġ_VALUE klipp 안에서 실행한다. `.jar`와 일반 Linux eżegwixxa_kmand 파일은 지원하지 않는다.
 
 ## utent 네트워크 API
 
-선언은 `선언/utent.java`에 있다. `bagħat_data`/`자료받기`의 `int[]` element_element 한 개는 byte_VALUE 하나(0~255)를 나타낸다. 한 데이터그램의 최대 data 길이는 1,024바이트다.
+선언은 `선언/utent.java`에 있다. `bagħat_data`/`자료받기`의 `int[]` element_element 한 개는 byte_VALUE wieħed(0~255)를 나타낸다. 한 데이터그램의 최대 data 길이는 1,024바이트다.
 
 ```java
 int handle_VALUE = utent.fetaħ_netwerk(0); // 0: 임시 lokali_ambitu UDP port_VALUE 자동 għażla_VALUE
@@ -92,13 +92,13 @@ int RECEIVED_tul = utent.자료받기(handle_VALUE, data, 1500);
 utent.agħlaq_netwerk(handle_VALUE);
 ```
 
-attwali_data 프로그램에서는 fetaħ·bagħat·받기의 음수 반환값을 각각 검사한다. 완성된 예제는 `예제/자료통신.java`에 있다. `자료받기`의 대기 시간은 0~2,000밀리초이며 0은 즉시 반환이다. 받은 데이터그램이 배열보다 크면 해당 데이터그램을 버리고 `-90`을 반환한다. 창구당 수신 대기열은 한 개뿐이므로 추가 도착분은 버린다. `보낸주소`와 `보낸창구`로 마지막으로 받은 상대를 조회한다.
+attwali_data 프로그램에서는 fetaħ·bagħat·받기의 음수 반환값을 각각 검사한다. 완성된 예제는 `eżempju/자료통신.java`에 있다. `자료받기`의 대기 시간은 0~2,000밀리초이며 0은 즉시 반환이다. 받은 데이터그램이 배열보다 크면 해당 데이터그램을 버리고 `-90`을 반환한다. 창구당 수신 대기열은 한 개뿐이므로 추가 도착분은 버린다. `보낸주소`와 `보낸창구`로 마지막으로 받은 상대를 조회한다.
 
 | 반환값 | 의미 |
 | --- | --- |
-| 0 이상 | handle_VALUE·Proċess_VALUE_entrata tul_VALUE·성공 등 해당 함수의 miżura |
+| 0 이상 | handle_VALUE·Proċess_VALUE_entrata tul_VALUE·suċċess 등 해당 함수의 miżura |
 | -5 | mowbajl_VALUE bagħat_VALUE żball_VALUE |
-| -9 | 잘못되었거나 닫힌 통신 handle_VALUE |
+| -9 | 잘못되었거나 닫힌 komunikazzjoni handle_VALUE |
 | -11 | 비차단 받기에서 도착한 data 없음 |
 | -14 | utent pointer/ARRAY_VALUE klipp żball |
 | -19 | Appoġġ_VALUE NIC 없음 |
@@ -131,7 +131,7 @@ shell run → JKAP에서 ELF vvalida·적재 → ring 3 utent programm_f5044b9b
 | 2 / 3 | 인수 element_COUNT / 인수 string_VALUE ADDRESS |
 | 10 | UDP fetaħ |
 | 11 | UDP bagħat(handle_VALUE, IP, destinazzjoni_VALUE port_VALUE, ARRAY_VALUE ADDRESS, tul_VALUE) |
-| 12 | UDP 받기(handle_VALUE, ARRAY_VALUE ADDRESS, 제한 밀리초) |
+| 12 | UDP 받기(handle_VALUE, ARRAY_VALUE ADDRESS, 제한 millisekonda) |
 | 13 | UDP agħlaq |
 | 14 | lokali_ambitu IP ADDRESS |
 | 15 / 16 | 마지막 peer_VALUE IP / UDP port_VALUE |

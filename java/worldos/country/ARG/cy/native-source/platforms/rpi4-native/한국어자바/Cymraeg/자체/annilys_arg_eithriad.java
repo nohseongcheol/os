@@ -4,6 +4,6 @@ package Cymraeg.자체;
 /** 한국어로 선언·던지기·잡기를 할 수 있는 annilys_arg_eithriad. */
 public class annilys_arg_eithriad extends java.lang.IllegalArgumentException {
     public annilys_arg_eithriad() { super(); }
-    public annilys_arg_eithriad(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public annilys_arg_eithriad(String Disgrifiad) { super(Disgrifiad); }
+    public String Disgrifiad() { return getMessage(); }
 }

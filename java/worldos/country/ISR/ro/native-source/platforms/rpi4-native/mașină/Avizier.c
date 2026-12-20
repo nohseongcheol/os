@@ -16,8 +16,18 @@ static volatile uint32_t cutie_poștală_date[64] __attribute__((aligned(16)));
 static unsigned 화면준비됨;
 static uint32_t 팔기억킬로바이트;
 
-void *memset(void *date_poziție, int cod_caracter, size_t element_COUNT) { unsigned char *Următorul_OFFSET = date_poziție; while (element_COUNT--) *Următorul_OFFSET++ = cod_caracter; return date_poziție; }
-void *memcpy(void *destinație_date, const void *șir_date, size_t element_COUNT) { unsigned char *첫째값 = destinație_date; const unsigned char *SECOND_VALUE = șir_date; while (element_COUNT--) *첫째값++ = *SECOND_VALUE++; return destinație_date; }
+void *umpleOctețiiDinMemorie(void *adresăDestinație, int valoareDeUmplere, size_t numărDeOcteți) {
+    for (size_t indiceOctet = 0; indiceOctet < numărDeOcteți; ++indiceOctet) {
+        ((unsigned char *)adresăDestinație)[indiceOctet] = (unsigned char)valoareDeUmplere;
+    }
+    return adresăDestinație;
+}
+void *copiazăOctețiiDinMemorie(void *adresăDestinație, const void *adresăSursă, size_t numărDeOcteți) {
+    for (size_t indiceOctet = 0; indiceOctet < numărDeOcteți; ++indiceOctet) {
+        ((unsigned char *)adresăDestinație)[indiceOctet] = ((const unsigned char *)adresăSursă)[indiceOctet];
+    }
+    return adresăDestinație;
+}
 
 static int cutie_poștală(void) {
     uint32_t cerere = (uint32_t)(uintptr_t)cutie_poștală_date | 8;
@@ -66,7 +76,7 @@ mașină_Word 보드원시글자읽기(void) {
     return VALUE & 255;
 }
 mașină_Word 보드글자읽기(void) {
-    network_poll();
+    통신망살피기();
     static unsigned 꾸러미안쪽,사용량; static unsigned char pachet_date[6];
     if(Terminal_în_așteptare())return (uint32_t)-4096;
     if(Fluxuri){int32_t cod_caracter=자바셸입력();if(cod_caracter!=-3)return (uint32_t)cod_caracter;}
@@ -88,8 +98,8 @@ mașină_Word Avizier_Stop(mașină_Word Stare_VALUE) {
     직렬글출력("\r\nHALTED "); 직렬열여섯진출력(Stare_VALUE); 직렬글출력("\r\n");
     for (;;) __asm__ volatile("wfe");
 }
-void 커널중단(const char *까닭) __attribute__((noreturn));
-void 커널중단(const char *까닭) { 직렬글출력("\r\nPANIC: "); 직렬글출력(까닭); Avizier_Stop(1); __builtin_unreachable(); }
+void 커널중단(const char *cauză) __attribute__((noreturn));
+void 커널중단(const char *cauză) { 직렬글출력("\r\nPANIC: "); 직렬글출력(cauză); Avizier_Stop(1); __builtin_unreachable(); }
 void Avizier_excepție(mașină_Word excepție_Stare, mașină_Word comandă_poziție, mașină_Word nul_adresa) {
     직렬글출력("\r\nEXCEPTION ESR="); 직렬열여섯진출력(excepție_Stare);
     직렬글출력(" PC="); 직렬열여섯진출력(comandă_poziție); 직렬글출력(" FAR="); 직렬열여섯진출력(nul_adresa);
@@ -118,11 +128,11 @@ void 보드준비(void) {
     cutie_poștală_date[0] = 36; cutie_poștală_date[1] = 0; cutie_poștală_date[2] = 0x38002; cutie_poștală_date[3] = 12;
     cutie_poștală_date[4] = 0; cutie_poștală_date[5] = 2; cutie_poștală_date[6] = 48000000; cutie_poștală_date[7] = 0; cutie_poștală_date[8] = 0;
     int 시계정상 = cutie_poștală();
-    uint32_t 속도 = 시계정상 && cutie_poștală_date[6] >= 1843200 ? cutie_poștală_date[6] : 48000000;
+    uint32_t viteză = 시계정상 && cutie_poștală_date[6] >= 1843200 ? cutie_poștală_date[6] : 48000000;
     cutie_poștală_date[0]=32; cutie_poștală_date[1]=0; cutie_poștală_date[2]=0x10005; cutie_poștală_date[3]=8; cutie_poștală_date[4]=0;
     cutie_poștală_date[5]=cutie_poștală_date[6]=cutie_poștală_date[7]=0;
     if (cutie_poștală() && cutie_poștală_date[4]==0x80000008u) 팔기억킬로바이트=cutie_poștală_date[6]/1024;
-    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)속도 * 4 + 57600) / 115200);
+    uint32_t 육십사배나눔수 = (uint32_t)(((uint64_t)viteză * 4 + 57600) / 115200);
     mașină_registru(직렬장치 + 0x44) = 0x7ff;
     mașină_registru(직렬장치 + 0x24) = 육십사배나눔수 / 64;
     mașină_registru(직렬장치 + 0x28) = 육십사배나눔수 % 64;
@@ -132,15 +142,15 @@ void 보드준비(void) {
     기억장벽();
     직렬글출력("JKOROS AARCH64 BARE METAL\r\n");
     사용자체계준비();
-    network_init();
+    Pregătiți_rețea();
 }
-mașină_Word Avizier_FTP(mașină_Word Acțiuni) { return (uint32_t)ftp_control((int)Acțiuni); }
+mașină_Word Avizier_FTP(mașină_Word Acțiuni) { return (uint32_t)transfer_de_fișiere_control((int)Acțiuni); }
 mașină_Word Avizier_rețea_stare(mașină_Word intrare_VALUE, mașină_Word INDEX) { return 망상태읽기(intrare_VALUE, INDEX); }
 mașină_Word Avizier_rețea_Setări(mașină_Word Acțiuni, mașină_Word adresa, mașină_Word mască_VALUE, mașină_Word gateway_VALUE) { return (uint32_t)configura_rețea(Acțiuni, adresa, mască_VALUE, gateway_VALUE); }
 mașină_Word Avizier_trimite_răspuns(mașină_Word adresa, mașină_Word ordine_VALUE) { return (uint32_t)응답시험시작(adresa, ordine_VALUE); }
 mașină_Word 보드응답읽기(mașină_Word intrare_VALUE) { return (uint32_t)응답시험읽기(intrare_VALUE); }
 mașină_Word 보드전원끄기(void) {
-    ftp_control(0);
+    transfer_de_fișiere_control(0);
     for (unsigned INDEX=0; INDEX<32; INDEX++) închide_rețea(INDEX);
     for (unsigned INDEX=0; INDEX<4; INDEX++) Avizier_control_utilizator(32+INDEX);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -177,7 +187,7 @@ mașină_Word 보드화면기억공간(void) {
         0
     };
     for (size_t 순번 = 0; 순번 < sizeof(cerere)/4; 순번++) cutie_poștală_date[순번] = cerere[순번];
-    // 위 메시지의 real_date 길이를 utiliza_VALUE: 태그 adăuga_intrare 시 lungime_VALUE 불일치를 방지한다.
+    // Sus 메시지의 real_date 길이를 utiliza_VALUE: 태그 adăuga_intrare 시 lungime_VALUE 불일치를 방지한다.
     cutie_poștală_date[0] = sizeof(cerere);
     if (!cutie_poștală()) return 0;
     const unsigned 응답들[] = {4, 9, 14, 18, 22, 27, 32};
@@ -207,7 +217,7 @@ static int curent_sarcină;
 extern void comutator_de_context(context *, context *);
 extern void 자바작업(int32_t);
 mașină_Word Avizier_YIELD(void) {
-    network_poll();
+    통신망살피기();
     int Anteriorul_element = curent_sarcină, Următorul_element = (Anteriorul_element + 1) % 3;
     while (Următorul_element != Anteriorul_element && !sisteme_de_informații_Alergare[Următorul_element]) Următorul_element = (Următorul_element + 1) % 3;
     if (Următorul_element != Anteriorul_element) {
@@ -227,7 +237,7 @@ static void sarcină_boot(void) {
 }
 mașină_Word Avizier_sarcină_crea(mașină_Word identificator_VALUE) {
     if (identificator_VALUE < 1 || identificator_VALUE > 2 || sisteme_de_informații_Alergare[identificator_VALUE]) return (uint32_t)-1;
-    memset(&작업문맥들[identificator_VALUE], 0, sizeof(context));
+    umpleOctețiiDinMemorie(&작업문맥들[identificator_VALUE], 0, sizeof(context));
     *(uint64_t *)쌓임공간들[identificator_VALUE - 1] = 0x6b6f726f7373746bull;
     작업문맥들[identificator_VALUE].저장값[11] = (uintptr_t)sarcină_boot;
     작업문맥들[identificator_VALUE].저장값[12] = (uintptr_t)(쌓임공간들[identificator_VALUE - 1] + sizeof(쌓임공간들[0]));
@@ -248,3 +258,22 @@ mașină_Word Avizier_interoga_sistem(mașină_Word intrare_VALUE, mașină_Word
     return 0;
 }
 int *pk_errno_location(void) { static int 오류들[3]; return &오류들[curent_sarcină]; }
+
+extern __typeof__(Avizier_Canal) board_channel __attribute__((alias("Avizier_Canal")));
+extern __typeof__(Avizier_FTP) board_ftp __attribute__((alias("Avizier_FTP")));
+extern __typeof__(Avizier_Fluxuri) board_streams __attribute__((alias("Avizier_Fluxuri")));
+extern __typeof__(Avizier_Stop) board_stop __attribute__((alias("Avizier_Stop")));
+extern __typeof__(Avizier_YIELD) board_yield __attribute__((alias("Avizier_YIELD")));
+extern __typeof__(Avizier_excepție) board_exception __attribute__((alias("Avizier_excepție")));
+extern __typeof__(Avizier_sarcină_Stare) board_task_state __attribute__((alias("Avizier_sarcină_Stare")));
+extern __typeof__(Avizier_sarcină_crea) board_task_create __attribute__((alias("Avizier_sarcină_crea")));
+extern __typeof__(보드글자쓰기) board_putc __attribute__((alias("보드글자쓰기")));
+extern __typeof__(보드글자읽기) board_getc __attribute__((alias("보드글자읽기")));
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));
+extern __typeof__(보드예외수준) board_el __attribute__((alias("보드예외수준")));
+extern __typeof__(보드원시글자읽기) board_raw_getc __attribute__((alias("보드원시글자읽기")));
+extern __typeof__(보드준비) board_init __attribute__((alias("보드준비")));
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));
+extern __typeof__(umpleOctețiiDinMemorie) memset __attribute__((alias("umpleOctețiiDinMemorie")));
+extern __typeof__(copiazăOctețiiDinMemorie) memcpy __attribute__((alias("copiazăOctețiiDinMemorie")));

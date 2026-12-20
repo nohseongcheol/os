@@ -7,13 +7,13 @@ int strcmp(const char *voorkant_WAARDE, const char *BACK_WAARDE) {
     return (unsigned char)*voorkant_WAARDE - (unsigned char)*BACK_WAARDE;
 }
 int memcmp(const void *voorkant_WAARDE, const void *BACK_WAARDE, size_t byte_AANTAL) {
-    const unsigned char *가 = voorkant_WAARDE, *SECONDE_operand = BACK_WAARDE;
-    for (size_t sleuf_invoer = 0; sleuf_invoer < byte_AANTAL; sleuf_invoer++) if (가[sleuf_invoer] != SECONDE_operand[sleuf_invoer]) return 가[sleuf_invoer] - SECONDE_operand[sleuf_invoer];
+    const unsigned char *eersteOperand = voorkant_WAARDE, *SECONDE_operand = BACK_WAARDE;
+    for (size_t sleuf_invoer = 0; sleuf_invoer < byte_AANTAL; sleuf_invoer++) if (eersteOperand[sleuf_invoer] != SECONDE_operand[sleuf_invoer]) return eersteOperand[sleuf_invoer] - SECONDE_operand[sleuf_invoer];
     return 0;
 }
-void *memcpy(void *doel_WAARDE, const void *원본, size_t byte_AANTAL) {
-    unsigned char *가 = doel_WAARDE; const unsigned char *SECONDE_operand = 원본;
-    for (size_t sleuf_invoer = 0; sleuf_invoer < byte_AANTAL; sleuf_invoer++) 가[sleuf_invoer] = SECONDE_operand[sleuf_invoer];
+void *memcpy(void *doel_WAARDE, const void *origineel, size_t byte_AANTAL) {
+    unsigned char *eersteOperand = doel_WAARDE; const unsigned char *SECONDE_operand = origineel;
+    for (size_t sleuf_invoer = 0; sleuf_invoer < byte_AANTAL; sleuf_invoer++) eersteOperand[sleuf_invoer] = SECONDE_operand[sleuf_invoer];
     return doel_WAARDE;
 }
 void *memset(void *doel_WAARDE, int WAARDE, size_t byte_AANTAL) {
@@ -21,7 +21,7 @@ void *memset(void *doel_WAARDE, int WAARDE, size_t byte_AANTAL) {
     for (size_t sleuf_invoer = 0; sleuf_invoer < byte_AANTAL; sleuf_invoer++) gegevens[sleuf_invoer] = WAARDE;
     return doel_WAARDE;
 }
-int putchar(int 문자) { unsigned char WAARDE = 문자; return write(1, &WAARDE, 1) == 1 ? WAARDE : EOF; }
+int putchar(int Tekens) { unsigned char WAARDE = Tekens; return write(1, &WAARDE, 1) == 1 ? WAARDE : EOF; }
 int puts(const char *tekenreeks_WAARDE) {
     size_t tijdsduur_WAARDE = strlen(tekenreeks_WAARDE), positie = 0;
     while (positie < tijdsduur_WAARDE) { ssize_t resultaat = write(1, tekenreeks_WAARDE + positie, tijdsduur_WAARDE - positie); if (resultaat <= 0) return EOF; positie += resultaat; }

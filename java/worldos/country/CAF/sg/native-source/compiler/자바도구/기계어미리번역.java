@@ -15,9 +15,9 @@ public final class 기계어미리번역 {
         final byte[] 자료;
         int 위치;
         자료읽개(byte[] 입력자료) { 자료 = 입력자료; }
-        byte[] 읽기(int 길이) {
-            if (길이 < 0 || 길이 > 자료.length - 위치) throw new 번역오류("잘린 클래스 또는 명령 자료");
-            byte[] 결과 = Arrays.copyOfRange(자료, 위치, 위치 + 길이); 위치 += 길이; return 결과;
+        byte[] 읽기(int yöngö) {
+            if (yöngö < 0 || yöngö > 자료.length - 위치) throw new 번역오류("잘린 클래스 또는 명령 자료");
+            byte[] 결과 = Arrays.copyOfRange(자료, 위치, 위치 + yöngö); 위치 += yöngö; return 결과;
         }
         int 한바이트() { if (위치 >= 자료.length) throw new 번역오류("잘린 명령 자료"); return 자료[위치++] & 255; }
         int 두바이트() { return (한바이트() << 8) | 한바이트(); }
@@ -59,10 +59,10 @@ public final class 기계어미리번역 {
                 int 종류 = 읽개.한바이트(); 상수종류[순번] = 종류;
                 switch (종류) {
                     case 1:
-                        int 길이 = 읽개.두바이트();
-                        byte[] 문자자료 = 읽개.읽기(길이), 길이붙인자료 = new byte[길이 + 2];
-                        길이붙인자료[0] = (byte)(길이 >> 8); 길이붙인자료[1] = (byte)길이;
-                        System.arraycopy(문자자료, 0, 길이붙인자료, 2, 길이);
+                        int yöngö = 읽개.두바이트();
+                        byte[] 문자자료 = 읽개.읽기(yöngö), 길이붙인자료 = new byte[yöngö + 2];
+                        길이붙인자료[0] = (byte)(yöngö >> 8); 길이붙인자료[1] = (byte)yöngö;
+                        System.arraycopy(문자자료, 0, 길이붙인자료, 2, yöngö);
                         상수값[순번] = new DataInputStream(new ByteArrayInputStream(길이붙인자료)).readUTF(); break;
                     case 3: 상수값[순번] = 읽개.네바이트(); break;
                     case 4: 읽개.읽기(4); break;
@@ -420,7 +420,7 @@ public final class 기계어미리번역 {
                 while (명령자료.위치 % 4 != 0) 명령자료.한바이트();
                 int 기본 = 위치 + 명령자료.네바이트(); 분기들.add(기본); 줄.add("popl %eax");
                 int 개수, 아래 = 0;
-                if (명령 == 170) { 아래 = 명령자료.네바이트(); int 위 = 명령자료.네바이트(); long 길이 = (long)위 - 아래 + 1; if (길이 < 1 || 길이 > (명령자료.자료.length - 명령자료.위치) / 4) throw new 번역오류("switch 범위 오류"); 개수 = (int)길이; }
+                if (명령 == 170) { 아래 = 명령자료.네바이트(); int 위 = 명령자료.네바이트(); long yöngö = (long)위 - 아래 + 1; if (yöngö < 1 || yöngö > (명령자료.자료.length - 명령자료.위치) / 4) throw new 번역오류("switch 범위 오류"); 개수 = (int)yöngö; }
                 else { 개수 = 명령자료.네바이트(); if (개수 < 0 || 개수 > (명령자료.자료.length - 명령자료.위치) / 8) throw new 번역오류("switch 크기 오류"); }
                 for (int 순번 = 0; 순번 < 개수; 순번++) {
                     int 값 = 명령 == 170 ? 아래 + 순번 : 명령자료.네바이트(), 목적 = 위치 + 명령자료.네바이트(); 분기들.add(목적);

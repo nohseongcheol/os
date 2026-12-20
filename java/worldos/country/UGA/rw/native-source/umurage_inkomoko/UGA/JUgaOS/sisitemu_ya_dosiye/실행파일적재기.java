@@ -79,12 +79,12 @@ public final class 실행파일적재기 {
         }
         List<igice_agaciro> 구역들 = new ArrayList<igice_agaciro>();
         for (int umugerekashakiro = 0; umugerekashakiro < 구역수; umugerekashakiro++) {
-            int 위치 = 구역표위치 + umugerekashakiro * igice_icyinjizwa_ingano;
-            int 종류 = gusesengura_umubare_wuzuye(amakurushingiro, 위치 + 4);
-            int akabendera_agaciro = gusesengura_umubare_wuzuye(amakurushingiro, 위치 + 8);
-            int aderesi = gusesengura_umubare_wuzuye(amakurushingiro, 위치 + 12);
-            int 파일위치 = gusesengura_umubare_wuzuye(amakurushingiro, 위치 + 16);
-            int Ingano = gusesengura_umubare_wuzuye(amakurushingiro, 위치 + 20);
+            int umwanya = 구역표위치 + umugerekashakiro * igice_icyinjizwa_ingano;
+            int 종류 = gusesengura_umubare_wuzuye(amakurushingiro, umwanya + 4);
+            int akabendera_agaciro = gusesengura_umubare_wuzuye(amakurushingiro, umwanya + 8);
+            int aderesi = gusesengura_umubare_wuzuye(amakurushingiro, umwanya + 12);
+            int 파일위치 = gusesengura_umubare_wuzuye(amakurushingiro, umwanya + 16);
+            int Ingano = gusesengura_umubare_wuzuye(amakurushingiro, umwanya + 20);
             if (Ingano < 0 || (종류 != 8 && ((long) 파일위치 + Ingano > amakurushingiro.length || 파일위치 < 0))) {
                 throw new IllegalArgumentException("ELF igice_agaciro amakurushingiro 범위가 올바르지 않습니다.");
             }
@@ -93,20 +93,20 @@ public final class 실행파일적재기 {
         return new ishusho(Itangira_aderesi, 구역들);
     }
 
-    private int gusesengura_umubare_wuzuye(byte[] amakurushingiro, int 위치) {
-        if (위치 < 0 || 위치 > amakurushingiro.length - 4) {
+    private int gusesengura_umubare_wuzuye(byte[] amakurushingiro, int umwanya) {
+        if (umwanya < 0 || umwanya > amakurushingiro.length - 4) {
             throw new IllegalArgumentException("ELF umubare_wuzuye 범위를 벗어났습니다.");
         }
-        return (amakurushingiro[위치] & 0xff)
-                | ((amakurushingiro[위치 + 1] & 0xff) << 8)
-                | ((amakurushingiro[위치 + 2] & 0xff) << 16)
-                | ((amakurushingiro[위치 + 3] & 0xff) << 24);
+        return (amakurushingiro[umwanya] & 0xff)
+                | ((amakurushingiro[umwanya + 1] & 0xff) << 8)
+                | ((amakurushingiro[umwanya + 2] & 0xff) << 16)
+                | ((amakurushingiro[umwanya + 3] & 0xff) << 24);
     }
 
-    private int 짧은정수읽기(byte[] amakurushingiro, int 위치) {
-        if (위치 < 0 || 위치 > amakurushingiro.length - 2) {
+    private int 짧은정수읽기(byte[] amakurushingiro, int umwanya) {
+        if (umwanya < 0 || umwanya > amakurushingiro.length - 2) {
             throw new IllegalArgumentException("ELF 짧은 umubare_wuzuye 범위를 벗어났습니다.");
         }
-        return (amakurushingiro[위치] & 0xff) | ((amakurushingiro[위치 + 1] & 0xff) << 8);
+        return (amakurushingiro[umwanya] & 0xff) | ((amakurushingiro[umwanya + 1] & 0xff) << 8);
     }
 }

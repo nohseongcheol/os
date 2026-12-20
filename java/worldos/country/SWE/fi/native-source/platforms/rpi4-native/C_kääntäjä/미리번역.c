@@ -124,7 +124,7 @@ static void kääntää_menetelmä(unsigned HAKU_INDEKSI){
         else if(leikkaus_ARVO==108||leikkaus_ARVO==112)내보내기("q=Q();r=Q();P((unsigned)jdivide((int)r,(int)q,%d));",leikkaus_ARVO==112);
         else if(leikkaus_ARVO==116)내보내기("P(0U-(unsigned)Q());");
         else if(leikkaus_ARVO==122)내보내기("q=Q();r=Q();P((unsigned)((int)r>>((unsigned)q&31)));");
-        else if(leikkaus_ARVO==132){unsigned 순번=tavu_data();int 차이=(int8_t)tavu_data();if(순번>=Ryhmä_muuttaa_kokoa->지역변수들)tietojärjestelmät_pätemätön=1;내보내기("v[%u]=(unsigned)v[%u]+%uU;",순번,순번,(unsigned)차이);}
+        else if(leikkaus_ARVO==132){unsigned 순번=tavu_data();int erotus=(int8_t)tavu_data();if(순번>=Ryhmä_muuttaa_kokoa->지역변수들)tietojärjestelmät_pätemätön=1;내보내기("v[%u]=(unsigned)v[%u]+%uU;",순번,순번,(unsigned)erotus);}
         else if(leikkaus_ARVO>=145&&leikkaus_ARVO<=147)내보내기("P((unsigned)(%s)Q());",leikkaus_ARVO==145?"signed char":leikkaus_ARVO==146?"unsigned short":"short");
         else if(leikkaus_ARVO>=153&&leikkaus_ARVO<=166){int tavoite=(int)komento_toimi+(int16_t)절반값();const char*Vertailu_ARVO[]={"==","!=","<",">=",">","<="};if(tavoite<0||tavoite>=(int)Ryhmä_muuttaa_kokoa->Koko){tietojärjestelmät_pätemätön=1;break;}if(leikkaus_ARVO<159)내보내기("if((int)Q()%s0)goto L%d;",Vertailu_ARVO[leikkaus_ARVO-153],tavoite);else if(leikkaus_ARVO<165)내보내기("q=Q();r=Q();if((int)r%s(int)q)goto L%d;",Vertailu_ARVO[leikkaus_ARVO-159],tavoite);else 내보내기("q=Q();r=Q();if(r%sq)goto L%d;",leikkaus_ARVO==165?"==":"!=",tavoite);}
         else if(leikkaus_ARVO==167){int tavoite=(int)komento_toimi+(int16_t)절반값();if(tavoite<0||tavoite>=(int)Ryhmä_muuttaa_kokoa->Koko)tietojärjestelmät_pätemätön=1;내보내기("goto L%d;",tavoite);}
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*Nimi){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",aloituskohta);
     return tietojärjestelmät_pätemätön?0:teksti;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

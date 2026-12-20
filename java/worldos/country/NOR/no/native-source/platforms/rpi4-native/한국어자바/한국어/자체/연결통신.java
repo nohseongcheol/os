@@ -23,8 +23,8 @@ public final class 연결통신 {
         } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
         catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
     }
-    public static Socket 받기(ServerSocket 서버) throws 입출력예외 {
-        try { return 서버.accept();
+    public static Socket 받기(ServerSocket tjener) throws 입출력예외 {
+        try { return tjener.accept();
         } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
         catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
     }

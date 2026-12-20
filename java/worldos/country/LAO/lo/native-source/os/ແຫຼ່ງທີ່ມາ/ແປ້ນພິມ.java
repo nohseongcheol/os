@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** PC/AT PS/2 ແປພາສາ_ແຫຼ່ງທີ່ມາ 집합 1 폴링 입력. ຄ່າທີ່ກໍານົດໄວ້ແລ້ວ 미국식 자판, Shift, Backspace, Enter. */
+/** PC/AT PS/2 ແປພາສາ_ແຫຼ່ງທີ່ມາ 집합 1 폴링 ຂາເຂົ້າ. ຄ່າທີ່ກໍານົດໄວ້ແລ້ວ 미국식 자판, Shift, Backspace, Enter. */
 public final class ແປ້ນພິມ {
     static boolean 왼올림 = false;
     static boolean 오른올림 = false;

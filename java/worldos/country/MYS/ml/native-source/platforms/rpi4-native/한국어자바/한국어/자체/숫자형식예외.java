@@ -4,6 +4,6 @@ package 한국어.자체;
 /** 한국어로 പ്രസ്താവം·던지기·잡기를 할 수 있는 숫자형식예외. */
 public class 숫자형식예외 extends അസാധുവായ_ആര്_ഗ്യുമെന്_റ്_ഒഴിവാക്കൽ {
     public 숫자형식예외() { super(); }
-    public 숫자형식예외(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public 숫자형식예외(String വിവരണം) { super(വിവരണം); }
+    public String വിവരണം() { return getMessage(); }
 }

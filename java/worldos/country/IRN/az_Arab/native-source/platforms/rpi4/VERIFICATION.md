@@ -18,7 +18,7 @@
 
 해시는 [SHA256SUMS](dist/SHA256SUMS)에 기록했다. 두 압축 이미지 모두 끝까지 해제하여 원본 이미지의 SHA256과 일치함을 확인했다. [압축 검증 기록](build/verification/compression.json)
 
-ARM64 게스트에서 직접 확인한 버전은 OpenJDK/Javac 25.0.4, Python 3.14.7, GCC 15.2.0이다. Pi 커널은 6.18.52-0-rpi, QEMU 검증 커널은 6.18.53-0-virt다. 서명 검증한 Alpine 패키지 501개로 구성했으며, [패키지 목록](dist/packages.lock.json)과 [원본 출처](dist/sources.lock.json)를 제공한다.
+ARM64 게스트에서 직접 확인한 버전은 OpenJDK/Javac 25.0.4, Python 3.14.7, GCC 15.2.0이다. Pi 커널은 6.18.52-0-rpi, QEMU 검증 커널은 6.18.53-0-virt다. 서명 검증한 Alpine 패키지 501개로 구성했으며, [패키지 سیاهه](dist/packages.lock.json)과 [원본 출처](dist/sources.lock.json)를 제공한다.
 
 ## 통과한 검사
 

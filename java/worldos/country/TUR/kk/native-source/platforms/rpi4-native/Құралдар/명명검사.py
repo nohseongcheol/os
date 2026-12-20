@@ -21,8 +21,8 @@ def Орындау_2():
     параметр_кесте = {}
     가변매개함수 = set()
     나무들 = {}
-    공용번역기들 = [репозиторий_түбір/'compiler/컴파일러.py', репозиторий_түбір/'compiler/기계어미리번역.py']
-    for Жол_2 in list((жоба_түбір/'Құралдар').glob('*.py')) + list((жоба_түбір/'예제').rglob('*.py')) + 공용번역기들:
+    공용번역기들 = [репозиторий_түбір/'compiler/компилятор.py', репозиторий_түбір/'compiler/기계어미리번역.py']
+    for Жол_2 in list((жоба_түбір/'Құралдар').glob('*.py')) + list((жоба_түбір/'мысал').rglob('*.py')) + 공용번역기들:
         if Жол_2.name.endswith(('이름반영.py', '이름분석.py')): continue
         파일수 += 1
         나무 = ast.parse(Жол_2.read_text()); 나무들[Жол_2] = 나무
@@ -52,9 +52,9 @@ def Орындау_2():
         이전, ток_элемент, Процесс_мән_енгізу = Жол.split('\t')
         if not (жоба_түбір/ток_элемент).is_file(): 실패들.append('жылжыту_мән Файл 없음: '+ток_элемент)
         if Процесс_мән_енгізу == '호환진입점유지' and not (жоба_түбір/이전).is_file(): 실패들.append('호환 енгізу_ұпай 없음: '+이전)
-    예제 = (жоба_түбір.parents[1]/'example/java/네트워크예제.java').read_text()
+    мысал = (жоба_түбір.parents[1]/'example/java/네트워크예제.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in мысал: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for Жол_2 in sorted((жоба_түбір.parents[1]/'example/java').glob('*.java')):
@@ -69,14 +69,14 @@ def Орындау_2():
             실패들.append(Аты+': 한국어 직접 구현에 표준 нысан_мән 래퍼가 남았습니다.')
     시언어예제 = (жоба_түбір.parents[1]/'example/c/네트워크예제.c').read_text()
     for Аты in ('AF_INET', 'SOCK_DGRAM', 'IPPROTO_UDP', 'pk_sockaddr', 'sin_family', 'sin_port', 'sin_addr', 's_addr'):
-        if Аты in 시언어예제: 실패들.append('C 통신 예제에 남은 표준 Аты: '+Аты)
+        if Аты in 시언어예제: 실패들.append('C Байланыс 예제에 남은 표준 Аты: '+Аты)
     파이썬예제 = (жоба_түбір.parents[1]/'example/python/네트워크예제.py').read_text()
-    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python 통신 예제에 남은 표준 ерекшелік 직접 사용')
+    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python Байланыс 예제에 남은 표준 ерекшелік 직접 사용')
     머리 = (жоба_түбір.parents[1]/'posix-kor/arm64-native/포함/통신규약.h').read_text()
     for Аты in ('бұлт_топ', '전문통신', '전문전송규약', '통신주소', '인터넷통신주소', 'жасау_қатысушы', '자료전문보내기'):
         if re.search(r'^#define\s+'+Аты+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 макрос_мән 사용: '+Аты)
     자바파일수 = 0
-    for түбір_мән in ('Неден', 'пайдаланушы/자바', '한국어자바'):
+    for түбір_мән in ('Неден', 'пайдаланушы/Java', '한국어자바'):
         for Жол_2 in (жоба_түбір/түбір_мән).rglob('*.java'):
             자바파일수 += 1
             Неден = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', Жол_2.read_text())
@@ -112,6 +112,6 @@ def Орындау_2():
     тағайындау_мән = жоба_түбір/'build/verification/naming'; тағайындау_мән.mkdir(parents=True, exist_ok=True)
     (тағайындау_мән/'report.json').write_text(json.dumps(журнал_жол, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: 한국어 мәлімдеме·Файл Жол_2·호환 енгізу_ұпай·통신 예제')
+    print('PASS: 한국어 мәлімдеме·Файл Жол_2·호환 енгізу_ұпай·Байланыс мысал')
 
 if __name__ == '__main__': Орындау_2()

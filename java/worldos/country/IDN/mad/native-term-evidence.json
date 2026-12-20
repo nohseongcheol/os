@@ -38,5 +38,209 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Pangatoran",
+      "오류": "Alar",
+      "파일": "Bhengkek",
+      "도구": "Pakakas",
+      "취소": "Paburung",
+      "값": "Ajhi",
+      "높이": "tègghi",
+      "색": "bârna",
+      "암호": "Oca_sanḍhi",
+      "언어": "basa",
+      "오른쪽": "kaŋan",
+      "왼쪽": "kacer",
+      "하나": "settoŋ",
+      "단어": "oca",
+      "뜻": "artè",
+      "예제": "conto",
+      "test_낱말": "test_oca",
+      "test_언어": "test_basa",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Ajhi",
+      "mw/redirect-value"
+    ],
+    "높이": [
+      "tègghi",
+      "wd/P2048"
+    ],
+    "단어": [
+      "oca'",
+      "wikt-native/Madurese",
+      {
+        "entry_language": "Madurese",
+        "form": "कथा",
+        "language": "sa",
+        "relation": "derived"
+      }
+    ],
+    "도구": [
+      "Pakakas",
+      "mw/toolbox"
+    ],
+    "뜻": [
+      "artè",
+      "wikt-native/Madurese",
+      {
+        "entry_language": "Madurese",
+        "form": "arthi",
+        "language": "kaw",
+        "relation": "derived"
+      }
+    ],
+    "색": [
+      "bârna",
+      "wd/Q1075"
+    ],
+    "암호": [
+      "Oca' sanḍhi",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "basa",
+      "wikt/language"
+    ],
+    "예제": [
+      "conto",
+      "wikt-native/Madurese"
+    ],
+    "오른쪽": [
+      "kaŋan",
+      "panlex/207/mad-000/199"
+    ],
+    "왼쪽": [
+      "kacer",
+      "wikt/left"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "settoŋ",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt-native/Madurese/oca'": {
+      "url": "https://en.wiktionary.org/wiki/oca%27#Madurese",
+      "language": "mad"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Madurese/artè": {
+      "url": "https://en.wiktionary.org/wiki/art%C3%A8#Madurese",
+      "language": "mad"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt-native/Madurese/conto": {
+      "url": "https://en.wiktionary.org/wiki/conto#Madurese",
+      "language": "mad"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_oca",
+      "subject_role": "단어",
+      "attestation": [
+        "oca'",
+        "wikt-native/Madurese",
+        {
+          "entry_language": "Madurese",
+          "form": "कथा",
+          "language": "sa",
+          "relation": "derived"
+        }
+      ],
+      "sources": {
+        "wikt-native/Madurese/oca'": {
+          "url": "https://en.wiktionary.org/wiki/oca%27#Madurese",
+          "language": "mad"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_basa",
+      "subject_role": "언어",
+      "attestation": [
+        "basa",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

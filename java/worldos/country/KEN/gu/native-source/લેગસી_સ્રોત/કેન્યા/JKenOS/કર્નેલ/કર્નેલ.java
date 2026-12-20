@@ -3,7 +3,7 @@ package કેન્યા.JKenOS.કર્નેલ;
 
 import કેન્યા.JKenOS.기억공간.મેમરી_પ્રબંધક;
 import કેન્યા.JKenOS.기억공간.પેજ_પ્રબંધક;
-import કેન્યા.JKenOS.입력.입력관리자;
+import કેન્યા.JKenOS.ઈનપુટ.입력관리자;
 import કેન્યા.JKenOS.작업.પ્રક્રિયા_મૂલ્ય;
 import કેન્યા.JKenOS.작업.શેડ્યૂલર;
 import કેન્યા.JKenOS.체계호출.체계호출;

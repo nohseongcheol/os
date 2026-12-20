@@ -20,16 +20,16 @@ class 실행오류(RuntimeError):
 
 def аткаруу_сырты_буйрук(인수):
     환경 = dict(os.environ, LC_ALL='C')
-    결과 = subprocess.run([str(маани) for маани in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    натыйжа = subprocess.run([str(маани) for маани in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                          env=환경, timeout=180)
-    Мазмун_маани = 결과.stdout.decode('utf-8', 'replace')
-    if 결과.returncode:
+    Мазмун_маани = натыйжа.stdout.decode('utf-8', 'replace')
+    if натыйжа.returncode:
         raise 실행오류('Команда натыйжасыз_маани: ' + ' '.join(str(маани) for маани in 인수) + '\n' + Мазмун_маани[-10000:])
     return Мазмун_маани
 
 
 def атрибут_маани(Мазмун_маани):
-    결과 = {}
+    натыйжа = {}
     for сап in Мазмун_маани.splitlines():
         if '=' not in сап:
             continue
@@ -43,16 +43,16 @@ def атрибут_маани(Мазмун_маани):
                 if 끝 == len(маани): маани = 읽은값
             except ValueError:
                 raise 실행오류('VirtualBox атрибут_маани формат_маани Ката: ' + сап)
-        결과[Аты] = маани
-    return 결과
+        натыйжа[Аты] = маани
+    return натыйжа
 
 
 def 등록목록(Мазмун_маани):
-    결과 = {}
+    натыйжа = {}
     for сап in Мазмун_маани.splitlines():
         일치 = re.fullmatch(r'"(.*)" \{([0-9a-fA-F-]{36})\}', сап)
-        if 일치: 결과[일치.group(2).lower()] = 일치.group(1)
-    return 결과
+        if 일치: натыйжа[일치.group(2).lower()] = 일치.group(1)
+    return натыйжа
 
 
 def 검사합(ЖОЛ):
@@ -74,12 +74,12 @@ class програм_жаратма_тарткычы:
     def ЖОЛ(self, бирдей_маани):
         if Path(бирдей_маани).is_absolute() or '..' in Path(бирдей_маани).parts:
             raise 실행오류('잘못된 관리 ЖОЛ: ' + str(бирдей_маани))
-        결과 = self.보관
+        натыйжа = self.보관
         for 부분 in ['.vbox'] + list(Path(бирдей_маани).parts):
-            if 부분 == '.vbox': 결과 = self.보관
-            else: 결과 = 결과 / 부분
-            if 결과.is_symlink(): raise 실행오류('Туташуу 경로는 사용하지 않습니다: ' + str(결과))
-        return 결과
+            if 부분 == '.vbox': натыйжа = self.보관
+            else: натыйжа = натыйжа / 부분
+            if натыйжа.is_symlink(): raise 실행오류('Туташуу 경로는 사용하지 않습니다: ' + str(натыйжа))
+        return натыйжа
 
     def Окуу(self):
         ЖОЛ = self.ЖОЛ('state.json')

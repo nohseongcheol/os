@@ -55,5 +55,1027 @@
     "verified_lexeme_history": null,
     "whole_roles": 1469,
     "pending_roles": 2165
+  },
+  "residual_names": {
+    "global_roles": {
+      "가운데": "canol",
+      "경계": "ffin",
+      "글쇠": "allwedd",
+      "까닭": "achos",
+      "너비": "lled",
+      "넷째": "pedwaredd",
+      "높이": "uchder",
+      "다섯째": "pumed",
+      "둘": "dau",
+      "둘째": "ail",
+      "마감": "dyddiad_cau",
+      "문서": "dogfennaeth",
+      "밀리초": "milieiliad",
+      "사각형": "cyfongl",
+      "색": "lliw",
+      "설명": "Disgrifiad",
+      "성공": "llwyddiant",
+      "셋째": "trydydd",
+      "속도": "buanedd",
+      "왼쪽": "chwith",
+      "입력": "mewnbwn",
+      "접두": "Rhagddodiad",
+      "첫째": "cyntaf",
+      "초": "eiliad",
+      "컴파일러": "crynhoydd",
+      "하나": "un",
+      "하드웨어": "caledwedd",
+      "한쌍": "pâr",
+      "간격": "Bylchu",
+      "거리": "ffordd",
+      "나누기": "rhannu",
+      "더하기": "adio",
+      "방향": "cyfor",
+      "수량": "maint",
+      "예제": "enghraifft",
+      "최대": "uchafswm",
+      "최소": "isafswm",
+      "표기": "nodiad",
+      "화면": "Sgrin",
+      "환경": "amgylchedd",
+      "깊이": "Dyfnder",
+      "나라": "gwlad",
+      "나중에": "Hwyrach",
+      "배포": "Dosbarthiad",
+      "변수": "Newidyn",
+      "새라이브러리": "Llyfrgell_Newydd",
+      "새이름": "Enw_newydd",
+      "소켓": "Soced",
+      "수정": "Newid",
+      "아래": "Gwaelod",
+      "위": "Brig",
+      "음수": "Negyddol",
+      "이유": "Rheswm",
+      "이후": "Wedi",
+      "입력줄": "Llinell_mewnbwn",
+      "자바": "Java",
+      "잠금": "Cloi",
+      "제한": "Terfyn",
+      "통신": "Cyfathrebu",
+      "특수": "Arbennig",
+      "플래그": "Baneri",
+      "test_낱말": "test_gair",
+      "test_언어": "test_Iaith",
+      "계속": "Parhau",
+      "뒤로": "Nôl",
+      "지우기": "Dileu"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "canol",
+      "wikt/middle",
+      {
+        "entry_language_code": "cy",
+        "form": "kanawl",
+        "language": "wlm",
+        "relation": "inherited"
+      }
+    ],
+    "간격": [
+      "Bylchu",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "거리": [
+      "ffordd",
+      "wikt-native/Welsh",
+      {
+        "entry_language": "Welsh",
+        "form": "fforð",
+        "language": "wlm",
+        "relation": "inherited"
+      }
+    ],
+    "경계": [
+      "ffin",
+      "wikt/boundary",
+      {
+        "entry_language_code": "cy",
+        "form": "ffin",
+        "language": "wlm",
+        "relation": "inherited"
+      }
+    ],
+    "계속": [
+      "Parhau",
+      "commonvoice/cy/pages/contribute/common.ftl#continue"
+    ],
+    "글쇠": [
+      "allwedd",
+      "wikt/key",
+      {
+        "entry_language_code": "cy",
+        "form": "*alxweð",
+        "language": "cel-bry-pro",
+        "relation": "inherited"
+      }
+    ],
+    "기계": [
+      "peiriant",
+      "wikt/machine"
+    ],
+    "깊이": [
+      "Dyfnder",
+      "ui/libreoffice/dbef70447901f730"
+    ],
+    "까닭": [
+      "achos",
+      "wikt/cause",
+      {
+        "entry_language": "Welsh",
+        "form": "achaws",
+        "language": "wlm",
+        "relation": "inherited"
+      }
+    ],
+    "나누기": [
+      "rhannu",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "gwlad",
+      "wikt-fr/40057039/0"
+    ],
+    "나중에": [
+      "Hwyrach",
+      "ui/libreoffice/fd798b6e034b7a70"
+    ],
+    "너비": [
+      "lled",
+      "wd/P2049",
+      {
+        "entry_language_code": "cy",
+        "form": "lled",
+        "language": "wlm",
+        "relation": "inherited"
+      }
+    ],
+    "넷째": [
+      "pedwaredd",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "uchder",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "pumed",
+      "wikt/fifth",
+      {
+        "entry_language": "Welsh",
+        "form": "*pɨmped",
+        "language": "cel-bry-pro",
+        "relation": "inherited"
+      }
+    ],
+    "닫기": [
+      "Cau",
+      "ui/gtk/524b0a14d4e89900",
+      {
+        "entry_language_code": "cy",
+        "form": "keu",
+        "language": "wlm",
+        "relation": "inherited"
+      }
+    ],
+    "대상": [
+      "targed",
+      "wikt-native/Welsh",
+      {
+        "entry_language": "Welsh",
+        "form": "target",
+        "language": "wlm",
+        "relation": "inherited"
+      }
+    ],
+    "더하기": [
+      "adio",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "Offer",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "dau",
+      "wikt/two",
+      {
+        "entry_language": "Welsh",
+        "form": "*dow",
+        "language": "cel-bry-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "ail",
+      "wikt/second",
+      {
+        "entry_language": "Welsh",
+        "form": "eil",
+        "language": "wlm",
+        "relation": "inherited"
+      }
+    ],
+    "뒤로": [
+      "Nôl",
+      "commonvoice/cy/pages/demo.ftl#card-button-back"
+    ],
+    "마감": [
+      "dyddiad cau",
+      "wikt/deadline"
+    ],
+    "마침": [
+      "Gorffen",
+      "ui/libreoffice/7fd4c35f8df13346"
+    ],
+    "문서": [
+      "dogfennaeth",
+      "wikt/documentation"
+    ],
+    "밀리초": [
+      "milieiliad",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "cyfor",
+      "wikt-native/Welsh"
+    ],
+    "배포": [
+      "Dosbarthiad",
+      "ui/libreoffice/955a34cb783ae2f2"
+    ],
+    "변수": [
+      "Newidyn",
+      "ui/libreoffice/f610103f1760dc15"
+    ],
+    "사각형": [
+      "cyfongl",
+      "wikt/rectangle"
+    ],
+    "새라이브러리": [
+      "Llyfrgell Newydd",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "Enw newydd",
+      "ui/libreoffice/4db13c920910af6d"
+    ],
+    "색": [
+      "lliw",
+      "wd/Q1075",
+      {
+        "entry_language": "Welsh",
+        "form": "*lliw",
+        "language": "cel-bry-pro",
+        "relation": "inherited"
+      }
+    ],
+    "선택사항": [
+      "Dewisiadau",
+      "ui/libreoffice/29c4cb07d8bf5f46"
+    ],
+    "설명": [
+      "Disgrifiad",
+      "mw/listfiles_description"
+    ],
+    "설정": [
+      "Gosodiadau",
+      "ui/gtk/2762d4edf524f1a9"
+    ],
+    "성공": [
+      "llwyddiant",
+      "wikt/success"
+    ],
+    "셋째": [
+      "trydydd",
+      "wikt/third",
+      {
+        "entry_language": "Welsh",
+        "form": "*trɨdɨð",
+        "language": "cel-bry-pro",
+        "relation": "inherited"
+      }
+    ],
+    "소켓": [
+      "Soced",
+      "ui/libreoffice/c195335caddc066e"
+    ],
+    "속도": [
+      "buanedd",
+      "wikt/speed"
+    ],
+    "수량": [
+      "maint",
+      "wikt-native/Welsh",
+      {
+        "entry_language": "Welsh",
+        "form": "maint",
+        "language": "wlm",
+        "relation": "inherited"
+      }
+    ],
+    "수정": [
+      "Newid",
+      "ui/libreoffice/c9c4ca6370b242f4"
+    ],
+    "아래": [
+      "Gwaelod",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "언어": [
+      "Iaith",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "cy",
+        "form": "ieith",
+        "language": "wlm",
+        "relation": "inherited"
+      }
+    ],
+    "연결": [
+      "Cysylltu",
+      "ui/gtk/4785f10a2c018e65"
+    ],
+    "열기": [
+      "Agor",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "예제": [
+      "enghraifft",
+      "wikt-native/Welsh"
+    ],
+    "오류": [
+      "Gwall",
+      "ui/gtk/74a3e7670ad9e74e",
+      {
+        "entry_language_code": "cy",
+        "form": "gwall",
+        "language": "wlm",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "chwith",
+      "wikt/left",
+      {
+        "entry_language_code": "cy",
+        "form": "*(s)kīttos",
+        "language": "cel-pro",
+        "relation": "inherited"
+      }
+    ],
+    "위": [
+      "Brig",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "음수": [
+      "Negyddol",
+      "ui/libreoffice/c2742fbd8c63866e"
+    ],
+    "이유": [
+      "Rheswm",
+      "ui/libreoffice/cb85db0002355232"
+    ],
+    "이후": [
+      "Wedi",
+      "ui/libreoffice/b47c51753ad55bac"
+    ],
+    "입력": [
+      "mewnbwn",
+      "wikt/input"
+    ],
+    "입력줄": [
+      "Llinell mewnbwn",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "잠금": [
+      "Cloi",
+      "ui/libreoffice/976c9c2982d4019a"
+    ],
+    "접두": [
+      "Rhagddodiad",
+      "mw/interwiki-prefix-label"
+    ],
+    "정수": [
+      "cyfanrif",
+      "wd/Q12503"
+    ],
+    "제한": [
+      "Terfyn",
+      "ui/libreoffice/407d857343cd6c8e"
+    ],
+    "지우기": [
+      "Dileu",
+      "commonvoice/cy/pages/common.ftl#delete"
+    ],
+    "첫째": [
+      "cyntaf",
+      "wikt/first",
+      {
+        "entry_language": "Welsh",
+        "form": "kyntaf",
+        "language": "wlm",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "eiliad",
+      "cldr/duration-second"
+    ],
+    "최대": [
+      "uchafswm",
+      "wikt-native/Welsh"
+    ],
+    "최소": [
+      "isafswm",
+      "wikt-native/Welsh"
+    ],
+    "출력": [
+      "Allbwn",
+      "ui/libreoffice/5da14f20831f17a5"
+    ],
+    "컴파일러": [
+      "crynhoydd",
+      "wikt/compiler"
+    ],
+    "크기": [
+      "Maint",
+      "ui/gtk/00d9ea57eea249ec",
+      {
+        "entry_language_code": "cy",
+        "form": "maint",
+        "language": "wlm",
+        "relation": "inherited"
+      }
+    ],
+    "통신": [
+      "Cyfathrebu",
+      "ui/libreoffice/38d789ae55867e43"
+    ],
+    "특수": [
+      "Arbennig",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "표기": [
+      "nodiad",
+      "wikt-native/Welsh"
+    ],
+    "플래그": [
+      "Baneri",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "하나": [
+      "un",
+      "wikt/one",
+      {
+        "entry_language": "Welsh",
+        "form": "un",
+        "language": "wlm",
+        "relation": "inherited"
+      }
+    ],
+    "하드웨어": [
+      "caledwedd",
+      "wikt/hardware"
+    ],
+    "한쌍": [
+      "pâr",
+      "wikt/pair",
+      {
+        "entry_language_code": "cy",
+        "form": "par",
+        "language": "wlm",
+        "relation": "inherited"
+      }
+    ],
+    "화면": [
+      "Sgrin",
+      "ui/gtk/ae7e01f36b8da1ac",
+      {
+        "entry_language_code": "cy",
+        "form": "screen",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "환경": [
+      "amgylchedd",
+      "wikt-native/Welsh"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "wikt-native/Welsh/ffordd": {
+      "url": "https://en.wiktionary.org/wiki/ffordd#Welsh",
+      "language": "cy"
+    },
+    "wikt/boundary": {
+      "url": "https://en.wiktionary.org/wiki/boundary#English"
+    },
+    "commonvoice/cy/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/cy/pages/contribute/common.ftl"
+    },
+    "wikt/key": {
+      "url": "https://en.wiktionary.org/wiki/key#English"
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/dbef70447901f730": {
+      "component": "svx",
+      "context": "docking3deffects|depthft",
+      "korean": "깊이(_D)",
+      "msgid": "_Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-fr/40057039/0": {
+      "entry": "pays",
+      "role": "나라",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40057039"
+    },
+    "ui/libreoffice/fd798b6e034b7a70": {
+      "component": "dbaccess",
+      "context": "migrationwarndialog|later",
+      "korean": "나중에(_L)",
+      "msgid": "_Later",
+      "roles": [
+        "나중에"
+      ]
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "ui/gtk/524b0a14d4e89900": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "닫기(_C)",
+      "msgid": "_Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "wikt-native/Welsh/targed": {
+      "url": "https://en.wiktionary.org/wiki/targed#Welsh",
+      "language": "cy"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/cy/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/cy/pages/demo.ftl"
+    },
+    "wikt/deadline": {
+      "url": "https://en.wiktionary.org/wiki/deadline#English"
+    },
+    "ui/libreoffice/7fd4c35f8df13346": {
+      "component": "svx",
+      "context": "RID_SVXSTR_RECOVERYONLY_FINISH",
+      "korean": "마침(~F)",
+      "msgid": "~Finish",
+      "roles": [
+        "마침"
+      ]
+    },
+    "wikt/documentation": {
+      "url": "https://en.wiktionary.org/wiki/documentation#English"
+    },
+    "wikt-native/Welsh/cyfor": {
+      "url": "https://en.wiktionary.org/wiki/cyfor#Welsh",
+      "language": "cy"
+    },
+    "ui/libreoffice/955a34cb783ae2f2": {
+      "component": "sc",
+      "context": "randomnumbergenerator|distribution-label",
+      "korean": "배포:",
+      "msgid": "Distribution:",
+      "roles": [
+        "배포"
+      ]
+    },
+    "ui/libreoffice/f610103f1760dc15": {
+      "component": "basctl",
+      "context": "dockingwatch|RID_STR_WATCHVARIABLE",
+      "korean": "변수",
+      "msgid": "Variable",
+      "roles": [
+        "변수"
+      ]
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/4db13c920910af6d": {
+      "component": "sc",
+      "context": "movecopysheet|newNameLabel",
+      "korean": "새 이름(_N)",
+      "msgid": "New _name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/libreoffice/29c4cb07d8bf5f46": {
+      "component": "sfx2",
+      "context": "STR_GID_OPTIONS",
+      "korean": "선택사항",
+      "msgid": "Options",
+      "roles": [
+        "선택사항"
+      ]
+    },
+    "ui/gtk/2762d4edf524f1a9": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "설정",
+      "msgid": "Settings",
+      "roles": [
+        "설정"
+      ]
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "ui/libreoffice/c195335caddc066e": {
+      "component": "dbaccess",
+      "context": "generalspecialjdbcdetailspage|socketLabel",
+      "korean": "소켓:",
+      "msgid": "Socket:",
+      "roles": [
+        "소켓"
+      ]
+    },
+    "wikt/speed": {
+      "url": "https://en.wiktionary.org/wiki/speed#English"
+    },
+    "wikt-native/Welsh/maint": {
+      "url": "https://en.wiktionary.org/wiki/maint#Welsh",
+      "language": "cy"
+    },
+    "ui/libreoffice/c9c4ca6370b242f4": {
+      "component": "svx",
+      "context": "chinesedictionary|modify",
+      "korean": "수정(_M)",
+      "msgid": "_Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/gtk/4785f10a2c018e65": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_N)",
+      "msgid": "Co_nnect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt-native/Welsh/enghraifft": {
+      "url": "https://en.wiktionary.org/wiki/enghraifft#Welsh",
+      "language": "cy"
+    },
+    "ui/gtk/74a3e7670ad9e74e": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "오류",
+      "msgid": "Error",
+      "roles": [
+        "오류"
+      ]
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/libreoffice/c2742fbd8c63866e": {
+      "component": "sfx2",
+      "context": "editdurationdialog|negative",
+      "korean": "음수(_N)",
+      "msgid": "_Negative",
+      "roles": [
+        "음수"
+      ]
+    },
+    "ui/libreoffice/cb85db0002355232": {
+      "component": "filter",
+      "context": "pdfsignpage|label14",
+      "korean": "이유:",
+      "msgid": "Reason:",
+      "roles": [
+        "이유"
+      ]
+    },
+    "ui/libreoffice/b47c51753ad55bac": {
+      "component": "cui",
+      "context": "numberingoptionspage|suffixft",
+      "korean": "이후:",
+      "msgid": "After:",
+      "roles": [
+        "이후"
+      ]
+    },
+    "wikt/input": {
+      "url": "https://en.wiktionary.org/wiki/input#English"
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "ui/libreoffice/976c9c2982d4019a": {
+      "component": "sc",
+      "context": "notebookbar_groups|lockb",
+      "korean": "잠금",
+      "msgid": "Lock",
+      "roles": [
+        "잠금"
+      ]
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "ui/libreoffice/407d857343cd6c8e": {
+      "component": "dbaccess",
+      "context": "querypropertiesdialog|limit-label",
+      "korean": "제한:",
+      "msgid": "Limit:",
+      "roles": [
+        "제한"
+      ]
+    },
+    "commonvoice/cy/pages/common.ftl#delete": {
+      "key": "delete",
+      "english": "Delete",
+      "korean": "삭제",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/cy/pages/common.ftl"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wikt-native/Welsh/uchafswm": {
+      "url": "https://en.wiktionary.org/wiki/uchafswm#Welsh",
+      "language": "cy"
+    },
+    "wikt-native/Welsh/isafswm": {
+      "url": "https://en.wiktionary.org/wiki/isafswm#Welsh",
+      "language": "cy"
+    },
+    "ui/libreoffice/5da14f20831f17a5": {
+      "component": "dbaccess",
+      "context": "directsqldialog|label3",
+      "korean": "출력",
+      "msgid": "Output",
+      "roles": [
+        "출력"
+      ]
+    },
+    "wikt/compiler": {
+      "url": "https://en.wiktionary.org/wiki/compiler#English"
+    },
+    "ui/gtk/00d9ea57eea249ec": {
+      "component": "po",
+      "context": "",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "ui/libreoffice/38d789ae55867e43": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_COMMUNICATION",
+      "korean": "통신",
+      "msgid": "Communication",
+      "roles": [
+        "통신"
+      ]
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "wikt-native/Welsh/nodiad": {
+      "url": "https://en.wiktionary.org/wiki/nodiad#Welsh",
+      "language": "cy"
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/hardware": {
+      "url": "https://en.wiktionary.org/wiki/hardware#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "ui/gtk/ae7e01f36b8da1ac": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "화면",
+      "msgid": "Screen",
+      "roles": [
+        "화면"
+      ]
+    },
+    "wikt-native/Welsh/amgylchedd": {
+      "url": "https://en.wiktionary.org/wiki/amgylchedd#Welsh",
+      "language": "cy"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_gair",
+      "subject_role": "단어",
+      "attestation": [
+        "gair",
+        "wikt-native/Welsh",
+        {
+          "entry_language": "Welsh",
+          "form": "geir",
+          "language": "wlm",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Welsh/gair": {
+          "url": "https://en.wiktionary.org/wiki/gair#Welsh",
+          "language": "cy"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Iaith",
+      "subject_role": "언어",
+      "attestation": [
+        "Iaith",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "cy",
+          "form": "ieith",
+          "language": "wlm",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

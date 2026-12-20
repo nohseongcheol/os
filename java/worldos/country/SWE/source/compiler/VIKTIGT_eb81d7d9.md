@@ -19,11 +19,11 @@ version_System värd: Linux, Python 3.6 이상, JDK 11 이상(`javac --release 8
 ```sh
 cd /home/user/jkoros/compiler
 make
-./build/계산
-echo $?                  # 0이면 예제 tester 성공
+./build/kalkylering
+echo $?                  # 0이면 exempel tester framgång
 
-python3 kompilerare.py --target linux --entry 계산.Kör \
-    -o build/계산 예제/계산.java
+python3 kompilerare.py --target linux --entry kalkylering.Kör \
+    -o build/kalkylering exempel/kalkylering.java
 
 make test
 ```
@@ -47,10 +47,10 @@ Java 파일은 필요한 클래스들을 한꺼번에 전달한다. utmatningspo
 
 ## stöd_värde klipp
 
-- `int`, `boolean`, `byte`, `short`, `char`의 32비트 계산 및 Typ_värde KONVERTERA_värde.
+- `int`, `boolean`, `byte`, `short`, `char`의 32비트 kalkylering 및 Typ_värde KONVERTERA_värde.
 - statisk_värde 필드와 statisk_värde FUNKTION_värde, 매개변수·반환값, 재귀, 클래스별 지연 초기화와 starta cykel_värde.
 - 조건문, 반복문, 단락 평가, 삼항식, heltal `switch`, 넓은 lokal_scope variabel_värde 인덱스.
-- 덧셈·뺄셈·곱셈·나눗셈·나머지·bit_värde 연산과 flytta_värde. Java의 오버플로 및 `MIN_VALUE / -1` 동작을 유지한다.
+- addition·뺄셈·곱셈·division·나머지·bit_värde 연산과 flytta_värde. Java의 오버플로 및 `MIN_VALUE / -1` 동작을 유지한다.
 - `int[]` generera·초기값 0·längd_värde·Läs·Skriv·referens 비교. 256KiB 고정 MATRIS_värde område_värde_0e9a97ab, 널/nedsänkt_text_värde/Storlek/ADRESS_område 검사.
 - sträng_värde 리터럴과 `String` referens, `length()` 및 `charAt()`. 문자열은 UTF-16 KOD_värde 단위로 저장하고 같은 리터럴은 공유한다. NUL 및 대리쌍도 시험한다.
 - Svenska Kurs_värde·FUNKTION_värde·variabel_värde·filnamn Namn.
@@ -64,7 +64,7 @@ fel_31f743d2 objekt_värde 대신 런타임 fel 번호로 중단한다. Linux와
 | 1 | 0으로 Division_KR |
 | 2 | 널 referens |
 | 3 | MATRIS_värde/sträng_värde nedsänkt_text_värde klipp 초과 |
-| 4 | 음수 MATRIS_värde Storlek |
+| 4 | Negativ MATRIS_värde Storlek |
 | 5 | MATRIS_värde område_värde_0e9a97ab 부족 |
 
 MATRIS_värde 영역은 증가식 할당이며 회수하지 않는다. 재귀 스택의 gräns_värde 검사도 아직 없으므로 무제한 재귀를 안전하게 처리하는 런타임은 아니다. 특권 kärna_värde 및 신뢰할 nummer 있는 작은 프로그램용 starttillstånd 구현이다.

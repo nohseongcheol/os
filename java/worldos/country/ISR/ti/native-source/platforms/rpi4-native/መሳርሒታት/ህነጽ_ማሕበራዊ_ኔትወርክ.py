@@ -24,7 +24,7 @@ def ፍጠር_ማሕበራዊ_ኔትወርክ(기준경로, 시언어번역기, 
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        ተግብር_ትእዛዝ([ሰንድ_መሳርሒ, 'rcs', 새라이브러리] + መዓልቦ_ፋይላት)
-        새라이브러리.replace(ቤት_ንባብ)
+        ሓዱሽ_ቤተ_መጻሕፍቲ=Path(임시경로)/'libnetwork.a'
+        ተግብር_ትእዛዝ([ሰንድ_መሳርሒ, 'rcs', ሓዱሽ_ቤተ_መጻሕፍቲ] + መዓልቦ_ፋይላት)
+        ሓዱሽ_ቤተ_መጻሕፍቲ.replace(ቤት_ንባብ)
     return ቤት_ንባብ

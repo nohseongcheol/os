@@ -19,7 +19,7 @@ import urllib.request
 ROOT = Path(__file__).resolve().parents[1]
 STATE = '.portable-state.json'
 SKIP_DIRS = {'.git', '.vbox', '__pycache__', '.pytest_cache', '.cache',
-             '.download-cache', 'build', 'dist', '결과'}
+             '.download-cache', 'build', 'dist', 'Ergebnis'}
 APT = ['build-essential', 'clang', 'binutils-aarch64-linux-gnu', 'libnewlib-dev',
        'default-jdk-headless', 'python3', 'python3-pil', 'curl', 'ca-certificates',
        'xz-utils', 'grub-common', 'grub-pc-bin', 'xorriso', 'mtools', 'dosfstools',
@@ -56,7 +56,7 @@ def config(root):
 def vendor_index(root):
     """Map reproducible extracted WorldOS files; retain any local modifications."""
     indexes, mapping = {}, {}
-    for path in sorted((root / '나라').glob('*/native.json')):
+    for path in sorted((root / 'Land').glob('*/native.json')):
         data = json.loads(path.read_text())
         archive = path.parent / 'native-vendor.tar.gz'
         digest = data['vendor_sha256']
@@ -95,7 +95,7 @@ def pack(root, output, level=9):
             p = parent / name
             rel = str(p.relative_to(root))
             special = (cfg['project'] == 'worldos' and len(p.relative_to(root).parts) == 3
-                       and p.relative_to(root).parts[0] == '나라' and name == 'host')
+                       and p.relative_to(root).parts[0] == 'Land' and name == 'host')
             if name in SKIP_DIRS or special or rel in cfg.get('exclude_dirs', []):
                 folders.remove(name); skipped[rel + '/'] = 'cache/output'
             elif p.is_symlink():

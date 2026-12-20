@@ -282,7 +282,7 @@ public final class 기계어미리번역 {
                 else throw new 번역오류("미지원 wide 명령");
             } else if (명령 == 198 || 명령 == 199) {
                 출력.add("a = POP();"); 분기넣기(출력, 분기들, 위치, 명령자료.부호두바이트(), "a " + (명령 == 198 ? "==" : "!=") + " 0");
-            } else throw new 번역오류(함수.소유 + "." + 함수.이름 + ", 바이트 " + 위치 + ": 미지원 명령 " + 명령);
+            } else throw new 번역오류(함수.소유 + "." + 함수.이름 + ", ܒܐܝܬ " + 위치 + ": 미지원 명령 " + 명령);
         }
         if (!경계들.containsAll(분기들)) throw new 번역오류("명령 경계가 아닌 곳으로 분기");
         출력.add("kernel_panic(\"method fell through\"); }"); return String.join("\n", 출력);

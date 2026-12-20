@@ -1,9 +1,9 @@
-# Java 네이티브 컴파일러
+# Java 네이티브 Konpilatzailea
 
 OpenJDK 자체 소스를 빌드하는 **`--target openjdk-build`**와 자체 nukleo_balio ABI 검사 도구를 추가했다.
 이는 공식 javac/C/C++ 도구를 연결하는 별도 경로다. [eraiki_sistema 방법·benetako_datuak baliozkotu·nukleo_balio 이식 klip](OpenJDK-iturburu_eraiki_ETA-자체커널-이식.md)를 참고한다.
 
-x86 직접 변환과 ARM64 C sortu 후단은 모두 [기계어미리번역.java](자바도구/기계어미리번역.java)로 구현한다. `sh 미리번역.sh`로 직접 실행하며, [기계어미리번역.py](기계어미리번역.py)와 `컴파일러.py`는 이전 Komandoa·API 및 OpenJDK 도구를 위한 호환 진입점이다. 자체 Pi4 후단은 freestanding C를 거쳐 AArch64로 만든다. [arm64.py](arm64.py)는 이전 경로와 Python 호출을 위한 호환 진입점이다. FUNTZIOA_balio·변수·sortu C 이름의 뜻과 예외는 [Euskara 명명 IRAKHAU_eb81d7d9](../platforms/rpi4-native/명명/IRAKHAU_eb81d7d9.md)를 참고한다. [ARM64 eraiki_sistema·Laguntza_balio klip](../platforms/rpi4-native/IRAKHAU_eb81d7d9.md)에 exekutatu_komando 조건이 있다. 전체 OpenJDK나 일반 Gela_balio 실행기는 아니다.
+x86 직접 변환과 ARM64 C sortu 후단은 모두 [기계어미리번역.java](자바도구/기계어미리번역.java)로 구현한다. `sh 미리번역.sh`로 직접 실행하며, [기계어미리번역.py](기계어미리번역.py)와 `Konpilatzailea.py`는 이전 Komandoa·API 및 OpenJDK 도구를 위한 호환 진입점이다. 자체 Pi4 후단은 freestanding C를 거쳐 AArch64로 만든다. [arm64.py](arm64.py)는 이전 경로와 Python 호출을 위한 호환 진입점이다. FUNTZIOA_balio·Aldakorra·sortu C 이름의 뜻과 예외는 [Euskara 명명 IRAKHAU_eb81d7d9](../platforms/rpi4-native/명명/IRAKHAU_eb81d7d9.md)를 참고한다. [ARM64 eraiki_sistema·Laguntza_balio klip](../platforms/rpi4-native/IRAKHAU_eb81d7d9.md)에 exekutatu_komando 조건이 있다. 전체 OpenJDK나 일반 Gela_balio 실행기는 아니다.
 
 exekutatu_komando 시 JVM이 필요 없는 x86 32비트 ELF를 만든다. JDK 11 이상으로 실행하는 Java 자체 AOT 후단이며, Java 전체를 새로 구현한 컴파일러는 아니다. Java 문법·atzitu_sarrera kontrol_balio·MOTA_balio 검사는 JDK의 `javac`에 맡기고, Java 8 Gela_balio 파일을 읽어 각 바이트코드를 x86 명령으로 직접 변환한다. C 코드로 우회하거나 바이트코드 해석기를 커널에 넣지 않는다.
 
@@ -20,10 +20,10 @@ eraiki_sistema Ostalari: Linux, Python 3.6 이상, JDK 11 이상(`javac --releas
 cd /home/user/jkoros/compiler
 make
 ./build/계산
-echo $?                  # 0이면 예제 시험 성공
+echo $?                  # 0이면 adibide 시험 arrakasta
 
-python3 컴파일러.py --target linux --entry 계산.Exekutatu_2 \
-    -o build/계산 예제/계산.java
+python3 Konpilatzailea.py --target linux --entry 계산.Exekutatu_2 \
+    -o build/계산 adibide/계산.java
 
 make test
 ```
@@ -36,7 +36,7 @@ make test
 
 ```sh
 cd /home/user/jkoros
-python3 compiler/컴파일러.py --target kernel --entry nukleo.Exekutatu_2 \
+python3 compiler/Konpilatzailea.py --target kernel --entry nukleo.Exekutatu_2 \
     --export kernel_dispatch=체계호출.prozesu_balio_sarrera \
     -o os/build/java.o os/ITURBURUA/*.java
 ```
@@ -49,22 +49,22 @@ Java 파일은 필요한 클래스들을 한꺼번에 전달한다. Irteera 옆�
 
 - `int`, `boolean`, `byte`, `short`, `char`의 32비트 계산 및 MOTA_balio BIHURTU_balio.
 - estatiko_balio 필드와 estatiko_balio FUNTZIOA_balio, 매개변수·반환값, 재귀, 클래스별 지연 초기화와 hasieratu Zikloa_balio.
-- 조건문, 반복문, 단락 평가, 삼항식, osoko_zenbaki `switch`, 넓은 lokal_esparru 변수 인덱스.
-- 덧셈·뺄셈·곱셈·나눗셈·나머지·bit_balio 연산과 eraman_balio. Java의 오버플로 및 `MIN_VALUE / -1` 동작을 유지한다.
+- 조건문, 반복문, 단락 평가, 삼항식, osoko_zenbaki `switch`, 넓은 lokal_esparru Aldakorra 인덱스.
+- batuketa·뺄셈·곱셈·zatiketa·나머지·bit_balio 연산과 eraman_balio. Java의 오버플로 및 `MIN_VALUE / -1` 동작을 유지한다.
 - `int[]` sortu·초기값 0·luzera_balio·Irakurri·Idatzi·Erreferentzia_materiala 비교. 256KiB 고정 matrize_balio 영역, 널/azpiindize_balio/Tamaina/공간 검사.
 - kate_balio 리터럴과 `String` Erreferentzia_materiala, `length()` 및 `charAt()`. 문자열은 UTF-16 KODE_balio 단위로 저장하고 같은 리터럴은 공유한다. NUL 및 대리쌍도 시험한다.
-- Euskara Gela_balio·FUNTZIOA_balio·변수·Fitxategia Izena.
+- Euskara Gela_balio·FUNTZIOA_balio·Aldakorra·Fitxategia Izena.
 
 `new Object`, 인스턴스 eremu_balio/FUNTZIOA_balio, 상속/인터페이스, `long/float/double` exekutatu_komando kirurgia_balio, `int[]` 이외 matrize_balio, kate_balio 동적 결합, Java 표준 liburutegi, salbuespen prozesu_balio_sarrera, 스레드·sinkronizatu·GC는 미지원이다. 실행에 필요한 미지원 바이트코드나 외부 호출을 발견하면 실패한다. 사용되지 않는 balio_lehenetsi 생성자는 exekutatu_komando 코드로 만들지 않는다. Java 8 문법이어도 모든 프로그램을 컴파일할 수 있다는 뜻은 아니다.
 
-salbuespen objektu_balio 대신 런타임 errorea 번호로 중단한다. Linux와 jkoros erabiltzaile 대상에서는 `100 + INDIZE`로 종료하고 nukleo_balio 대상에서는 `JKOROS PANIC INDIZE`를 출력하고 정지한다. erabiltzaile 프로그램만 종료한 경우 셸은 계속 실행된다.
+salbuespen objektu_balio 대신 런타임 errorea 번호로 중단한다. Linux와 jkoros erabiltzaile 대상에서는 `100 + INDIZE`로 종료하고 nukleo_balio 대상에서는 `JKOROS PANIC INDIZE`를 출력하고 정지한다. erabiltzaile 프로그램만 종료한 경우 셸은 Jarraitu 실행된다.
 
 | INDIZE | 원인 |
 | --- | --- |
 | 1 | 0으로 zatiketa_neurria |
 | 2 | 널 Erreferentzia_materiala |
 | 3 | matrize_balio/kate_balio azpiindize_balio klip 초과 |
-| 4 | 음수 matrize_balio Tamaina |
+| 4 | Negatiboa matrize_balio Tamaina |
 | 5 | matrize_balio 영역 부족 |
 
 matrize_balio 영역은 증가식 할당이며 회수하지 않는다. 재귀 스택의 경계 검사도 아직 없으므로 무제한 재귀를 안전하게 처리하는 런타임은 아니다. 특권 nukleo_balio 및 신뢰할 수 있는 작은 프로그램용 초기 구현이다.

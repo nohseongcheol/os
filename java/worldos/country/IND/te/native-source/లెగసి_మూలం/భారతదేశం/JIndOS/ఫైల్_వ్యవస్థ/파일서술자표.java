@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int తరలించు_స్థాయి(int సూచీ, int 거리, int ప్రొజెక్ట్_మూలం) {
+    public int తరలించు_స్థాయి(int సూచీ, int ఎడ, int ప్రొజెక్ట్_మూలం) {
         서술자 ప్రవేశం_మూల్యం = 서술자들.get(Integer.valueOf(సూచీ));
         if (ప్రవేశం_మూల్యం == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = నేపథ్యం_మూల్యం + 거리;
+        int 새위치 = నేపథ్యం_మూల్యం + ఎడ;
         if (새위치 < 0) {
             return -22;
         }

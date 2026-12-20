@@ -21,15 +21,15 @@ public final class forbindelse {
         } catch (java.io.IOException fejl) { throw KONVERTER_undtagelse.I_O(fejl); }
         catch (RuntimeException fejl) { throw KONVERTER_undtagelse.Udfør_kommando(fejl); }
     }
-    public void TIMEOUT(int 밀리초) throws I_O_undtagelse {
-        try { Standard_bibliotek_bro.setSoTimeout(밀리초);
+    public void TIMEOUT(int millisekund) throws I_O_undtagelse {
+        try { Standard_bibliotek_bro.setSoTimeout(millisekund);
         } catch (java.io.IOException fejl) { throw KONVERTER_undtagelse.I_O(fejl); }
         catch (RuntimeException fejl) { throw KONVERTER_undtagelse.Udfør_kommando(fejl); }
     }
     public int portnummer() { return Standard_bibliotek_bro.getPort(); }
     public int lokal_portnummer() { return Standard_bibliotek_bro.getLocalPort(); }
     public boolean it_lukket() { return Standard_bibliotek_bro.isClosed(); }
-    public boolean 연결됨() { return Standard_bibliotek_bro.isConnected(); }
+    public boolean Tilsluttet() { return Standard_bibliotek_bro.isConnected(); }
     public void Luk() throws I_O_undtagelse {
         try { Standard_bibliotek_bro.close();
         } catch (java.io.IOException fejl) { throw KONVERTER_undtagelse.I_O(fejl); }

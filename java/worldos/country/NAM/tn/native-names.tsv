@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_lefoko	functional-proposal
+test_언어	test_loleme	functional-proposal
 가닥	tlhale_Boleng	functional-proposal
 가닥객체	tlhale_selwana	functional-proposal
 가닥대상	tlhale_setotwa	functional-proposal
@@ -18,6 +20,7 @@ original	localized	status
 가상표시장치	seka_bontsha	functional-proposal
 가상호출	seka_letsa	functional-proposal
 가지	lekala_Boleng	functional-proposal
+간격	Pulophatlha	functional-proposal
 감시	monithara_Boleng	functional-proposal
 감시경로	monithara_tsela	functional-proposal
 값	Boleng	functional-proposal
@@ -31,6 +34,8 @@ original	localized	status
 객체	selwana_Boleng	functional-proposal
 객체참조	selwana_Tshupiso	functional-proposal
 갱신	Tsosolosa	functional-proposal
+거리	kgala	functional-proposal
+거짓	Maaka	functional-proposal
 검사식	tlhola_Tlhaloso	functional-proposal
 검증	netefatsa_5fb2b747	functional-proposal
 검증경로	netefatso_tsela	functional-proposal
@@ -40,6 +45,7 @@ original	localized	status
 게스트주소	moeng_aterese	functional-proposal
 게스트파일	moeng_faele	functional-proposal
 게시	phasalatsa_Boleng	functional-proposal
+결과	botso	functional-proposal
 겹	tsenyoditshwantsho_Boleng	functional-proposal
 경로	tsela	functional-proposal
 경로검사	tlhola_tsela	functional-proposal
@@ -53,6 +59,7 @@ original	localized	status
 경로이름	tsela_leina	functional-proposal
 경로인수	tsela_Thulaganyo	functional-proposal
 경로확인	netefatsa_tsela	functional-proposal
+계속	Tswelela	functional-proposal
 계승	dipalo_tsa_feketoriale	functional-proposal
 계층	boalo_Boleng	functional-proposal
 고객	sedirelwa_Boleng	functional-proposal
@@ -171,6 +178,8 @@ original	localized	status
 끝점	kgaola_ntlha	functional-proposal
 끝주소	kgaola_aterese	functional-proposal
 끼워넣기	tsenya_8e07c86f	functional-proposal
+나누기	letshwao_la_arola_le_le_boima	functional-proposal
+나라	fatshe	functional-proposal
 내려받기	laisolola	functional-proposal
 내보낼함수	romelantle_mokgwa	functional-proposal
 내부값	e_e_gaufi	functional-proposal
@@ -178,11 +187,16 @@ original	localized	status
 내용길이	Diteng_boleele	functional-proposal
 내용시작	Diteng_simolola	functional-proposal
 내용자료	selekanyo_sa_tshedimosetso_tshedimosetso	functional-proposal
+너비	Bophara	functional-proposal
 넘침	penologo_Boleng	functional-proposal
 넘침여부	penologo	functional-proposal
+넷째	bonne	functional-proposal
+높이	Bogodimo	functional-proposal
 누르기	tobetsa_konopo	functional-proposal
 다리	leborogo_Boleng	functional-proposal
 다리형	leborogo_tlanya	functional-proposal
+다섯째	botlhano	functional-proposal
+다음	E_e_Latelang	functional-proposal
 단계	logato_Boleng	functional-proposal
 단어	Lefoko_Boleng	functional-proposal
 단어값	Lefoko_tshedimosetso	functional-proposal
@@ -197,6 +211,7 @@ original	localized	status
 대화	Tirisano_nakotiriso	functional-proposal
 대화허용	letla_Tirisano	functional-proposal
 대화형	Tirisano	functional-proposal
+더하기	letswao_la_tlhakanya_le_le_boima	functional-proposal
 도구	Thuluse	functional-proposal
 도구글자	sediriswa_Letshwao	functional-proposal
 도구닫기	sediriswa_tswala	functional-proposal
@@ -219,8 +234,11 @@ original	localized	status
 되돌림변경	dirolola_Diphetogo	functional-proposal
 되돌림자료	dirolola_tshedimosetso	functional-proposal
 되돌림저장	lefelotlholo	functional-proposal
+둘	pedi	functional-proposal
+둘째	bopedi	functional-proposal
 뒤	Morago_Boleng	functional-proposal
 뒤길이	Morago_Boleng_boleele	functional-proposal
+뒤로	Morago	functional-proposal
 뒤형	Morago_Boleng_tlanya	functional-proposal
 들어가기	kwadisa	functional-proposal
 등록	kwadisa_tsenyo	functional-proposal
@@ -334,6 +352,7 @@ original	localized	status
 받음	amogela_Kgolagano	functional-proposal
 방송	kgaso_Boleng	functional-proposal
 방식	mokgwa_mokgwa	functional-proposal
+방향	Tshupetso	functional-proposal
 배열	setlhopha_Boleng_ed437109	functional-proposal
 배열길이	setlhopha_boleele	functional-proposal
 배열만들기	abela_setlhopha	functional-proposal
@@ -405,6 +424,7 @@ original	localized	status
 빌드	aga_tsamaiso	functional-proposal
 빌드경로	aga_tsela	functional-proposal
 빌드하기	aga	functional-proposal
+빼기	letshwao_la_ntsha_le_le_boima	functional-proposal
 사건	tiragalo	functional-proposal
 사건들	Ditiragalo_lenaane	functional-proposal
 사건목록	tiragalo_lenaane	functional-proposal
@@ -463,6 +483,8 @@ original	localized	status
 상태열	kemo_diletakgatiso	functional-proposal
 상태포트	kemo_gorogisetsa	functional-proposal
 상호통신망등록	kwadisa_IP	functional-proposal
+새라이브러리	Ntsha_Library	functional-proposal
+색	mmala	functional-proposal
 서버	sefara_Boleng	functional-proposal
 서버연결접속번호	sefara_moela_gorogisetsa	functional-proposal
 서버원문	sefara_Motswedi	functional-proposal
@@ -470,6 +492,7 @@ original	localized	status
 선택	tlhopho_Boleng	functional-proposal
 선택기	setlhophi_a916db4e	functional-proposal
 선택사항	Diitlhophelwa	functional-proposal
+설명	Tlhaloso	functional-proposal
 설정	Diseting	functional-proposal
 설정값	Diseting_Boleng	functional-proposal
 설정경로	Diseting_tsela	functional-proposal
@@ -480,6 +503,7 @@ original	localized	status
 설정확인	netefatsa_Diseting	functional-proposal
 설치	tsenya_Boleng	functional-proposal
 설치경로	tsenyo_tsela	functional-proposal
+성공	Katlego	functional-proposal
 세로이동	Tsepamo_3b2f88eb	functional-proposal
 셈통	sebaledi_Boleng	functional-proposal
 셸	setlhalosataelo	functional-proposal
@@ -494,6 +518,7 @@ original	localized	status
 소유	mong_Boleng	functional-proposal
 소유자	mong_selwana	functional-proposal
 소유종	mong	functional-proposal
+속도	selekanyo	functional-proposal
 속성	nonofo_Boleng	functional-proposal
 속성값	nonofo_tshedimosetso	functional-proposal
 속성이름	nonofo_leina	functional-proposal
@@ -516,6 +541,7 @@ original	localized	status
 스크립트끝	Sekeripiti_kgaola	functional-proposal
 스택명령	kokoanyodinepe_taelo	functional-proposal
 슬롯	sebaka_Boleng	functional-proposal
+시간	nako	functional-proposal
 시계	tshupanako	functional-proposal
 시계값	tshupanako_Boleng	functional-proposal
 시계객체	tshupanako_selwana	functional-proposal
@@ -562,6 +588,7 @@ original	localized	status
 쓰기32	kwala_32	functional-proposal
 씨앗	peo_Boleng	functional-proposal
 씨앗상태	peo_kemo	functional-proposal
+아래	Botlase	functional-proposal
 아이피	IP_aterese	functional-proposal
 안내	MPUISE_eb81d7d9	functional-proposal
 안내문	kgwetlho	functional-proposal
@@ -600,14 +627,17 @@ original	localized	status
 영상	Setshwantsho_Boleng	functional-proposal
 영상끝	Setshwantsho_kgaola_aterese	functional-proposal
 영상만들기	tlhama_Setshwantsho	functional-proposal
+예제	Sekai	functional-proposal
 오류	phoso	functional-proposal
 오류값	khouto_ya_phoso	functional-proposal
 오류참조	phoso_Tshupiso	functional-proposal
+오른쪽	Moja	functional-proposal
 올리기	laisa_Difaele	functional-proposal
 올릴이름	laisa_leina	functional-proposal
 올릴자료	laisa_tshedimosetso	functional-proposal
 완충공간	kemelwa_Polokelo	functional-proposal
 완충크기	kemelwa_lekanya	functional-proposal
+왼쪽	Molema	functional-proposal
 요소	tlhakakaelo_Boleng	functional-proposal
 요약	tshobokanyo_Boleng	functional-proposal
 우편자료	lebokoso_la_imeile_tshedimosetso	functional-proposal
@@ -640,6 +670,8 @@ original	localized	status
 원소형식	karolwana	functional-proposal
 원천	maloba_Motswedi	functional-proposal
 원천파일	maloba_Motswedi_Difaele	functional-proposal
+위	Godimo	functional-proposal
+위치	felo	functional-proposal
 윗글쇠	taetsi_ya_SHIFT	functional-proposal
 유니코드	Unicode_Boleng	functional-proposal
 유선	golagantsweng_ka_megala_Boleng	functional-proposal
@@ -690,6 +722,7 @@ original	localized	status
 읽기쓰기	buisa_kwala_folaga	functional-proposal
 읽기작업	mmuisi	functional-proposal
 읽기전용	puiso_fela_Boleng	functional-proposal
+입력	Tsenya	functional-proposal
 입력칸	SMS_lefelo	functional-proposal
 입출력	I_O	functional-proposal
 잇기	Kgokagano_Boleng	functional-proposal
@@ -711,6 +744,7 @@ original	localized	status
 자르기	sega_Boleng	functional-proposal
 자리값	tshupane_Boleng	functional-proposal
 자릿값	dijite	functional-proposal
+자바	Java	functional-proposal
 자식	ngwana_Boleng	functional-proposal
 자식공간	ngwana_sebaka	functional-proposal
 자식식별자	ngwana_setlhaodi	functional-proposal
@@ -873,6 +907,7 @@ original	localized	status
 쪽크기	bogolo_jwa_tsebe	functional-proposal
 쪽표	tsebe_lenaneothalo	functional-proposal
 차례	TATELANO_Boleng	functional-proposal
+참	Nnete	functional-proposal
 참조	Tshupiso	functional-proposal
 참조이름	Tshupiso_leina	functional-proposal
 참조파일	Tshupiso_faele	functional-proposal
@@ -893,6 +928,7 @@ original	localized	status
 처리	Thulaganyo_Boleng_tsenyo	functional-proposal
 처리방식	Thulaganyo_mokgwa	functional-proposal
 첨자	sekerepitipotlana_Boleng	functional-proposal
+첫째	ntlha	functional-proposal
 체계	Tsamaisotiriso_Boleng	functional-proposal
 체계도구	tsamaiso_sediriswa	functional-proposal
 체계이름	tsamaiso_leina	functional-proposal
@@ -901,6 +937,8 @@ original	localized	status
 초점	Tsepamo	functional-proposal
 초점요소	Tlhomameng	functional-proposal
 최근	bošhweng_Boleng	functional-proposal
+최대	Bogolo	functional-proposal
+최소	Bonnye	functional-proposal
 추적기록	palo_tlhakanyo_rekota	functional-proposal
 출력파일	Faele_ya_Tiro_e_e_Dirilweng	functional-proposal
 취소	khansela_tiro	functional-proposal
@@ -976,6 +1014,7 @@ original	localized	status
 통신제어블록	phetiso_taolo_thibela	functional-proposal
 통신주소묶기	BIND_aterese	functional-proposal
 통신창구	Neteweke_gorogisetsa	functional-proposal
+특수	E_e_kgethegileng	functional-proposal
 특수문자	letshwao_le_le_kgethegileng	functional-proposal
 틀	Foreimi_tshupane	functional-proposal
 틀명령	Foreimi_taelo	functional-proposal
@@ -983,6 +1022,7 @@ original	localized	status
 틀처리	Thulaganyo_Foreimi	functional-proposal
 틀초기화	go_baakanyetsa_tiriso_Foreimi	functional-proposal
 틀함수	Foreimi_mokgwa	functional-proposal
+파이썬	Python	functional-proposal
 파일	faele	functional-proposal
 파일객체열기	bula_faele_selwana	functional-proposal
 파일기술자	faele_mokgwakamogelo	functional-proposal
@@ -1024,6 +1064,7 @@ original	localized	status
 파일항목	faele_tsenyo	functional-proposal
 파일흐름호출	faele_moela_letsa	functional-proposal
 판	kgaolo_Boleng	functional-proposal
+판번호	Thanolelo	functional-proposal
 판이름	kgaolo_leina	functional-proposal
 패턴	paterone_Boleng	functional-proposal
 편집	Tseleganya_Boleng	functional-proposal
@@ -1048,6 +1089,7 @@ original	localized	status
 폴더이름	Lenaneofaele_leina	functional-proposal
 폴더지우기	tlosa_Lenaneofaele	functional-proposal
 폴더찾기	batla_Lenaneofaele	functional-proposal
+표	Tafole	functional-proposal
 표검사	tlhola_lenaneothalo	functional-proposal
 표시	bontsha_Boleng	functional-proposal
 표시장치	sebontshi	functional-proposal
@@ -1063,9 +1105,11 @@ original	localized	status
 프로그램머리크기	Tiriso_setlhogo_lekanya	functional-proposal
 프로그램머리항목크기	Tiriso_setlhogo_tsenyo_lekanya	functional-proposal
 프로그램실행	dirisa_Tiriso	functional-proposal
+플래그	Difolaga	functional-proposal
 필드	lefelo_Boleng	functional-proposal
 필드상수	lefelo_tlhomameng	functional-proposal
 필드이름	leina_la_lefelo	functional-proposal
+하나	ngwe	functional-proposal
 한국	NAM	functional-proposal
 할당	abela_Polokelo	functional-proposal
 할일	Tiro_tiro	functional-proposal
@@ -1086,6 +1130,7 @@ original	localized	status
 함수찾기	batla_mokgwa	functional-proposal
 함수형	mokgwa_tlanya	functional-proposal
 함수호출	letsa_mokgwa	functional-proposal
+합	Palo	functional-proposal
 항목	tsenyo_Boleng	functional-proposal
 항목시작	tsenyo_simolola	functional-proposal
 항목참조	tsenyo_Tshupiso	functional-proposal

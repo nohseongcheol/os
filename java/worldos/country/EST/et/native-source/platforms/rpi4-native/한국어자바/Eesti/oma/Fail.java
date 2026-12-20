@@ -10,7 +10,7 @@ public final class Fail {
         FileInputStream voog_VALUE = new FileInputStream(Nimi_2);
         try {
             byte[] 임시 = new byte[16384]; int number = 0, VALUE;
-            while ((VALUE = voog_VALUE.read()) != -1) { if (number == 임시.length) throw new I_O_erand("Fail Suurus 제한"); 임시[number++] = (byte)VALUE; }
+            while ((VALUE = voog_VALUE.read()) != -1) { if (number == 임시.length) throw new I_O_erand("Fail Suurus Piirväärtus"); 임시[number++] = (byte)VALUE; }
             byte[] TULEMUS = new byte[number]; System.arraycopy(임시, 0, TULEMUS, 0, number); return TULEMUS;
         } finally { voog_VALUE.close(); }
         } catch (java.io.IOException VIGA) { throw CONVERT_erand.I_O(VIGA); }

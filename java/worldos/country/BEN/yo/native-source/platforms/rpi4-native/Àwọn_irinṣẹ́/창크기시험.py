@@ -54,11 +54,11 @@ def 창크기시험(너비, 높이, 결과경로):
         Ìjìnnà_iye.sendall(struct.pack('>BBHHHH', 3, 0, 0, 0, 너비, 높이))
         íyàwòrán_iye = Image.new('RGB', (너비, 높이)); ìsọ̀rí_iye_9285603e = 0
         while True:
-            종류 = 정확한값(Ìjìnnà_iye, 1)[0]
-            if 종류 == 2: continue
-            if 종류 == 3:
+            ẹka = 정확한값(Ìjìnnà_iye, 1)[0]
+            if ẹka == 2: continue
+            if ẹka == 3:
                 gígùn_iye = struct.unpack('>I', 정확한값(Ìjìnnà_iye, 7)[3:])[0]; 정확한값(Ìjìnnà_iye, gígùn_iye); continue
-            assert 종류 == 0, 종류
+            assert ẹka == 0, ẹka
             개수 = struct.unpack('>H', 정확한값(Ìjìnnà_iye, 3)[1:])[0]
             for _ in range(개수):
                 가로, 세로, 폭, gígùn_iye, pípàrokò_iye = struct.unpack('>HHHHi', 정확한값(Ìjìnnà_iye, 12))
@@ -73,12 +73,12 @@ def 창크기시험(너비, 높이, 결과경로):
                 assert ìsọ̀rí_iye_9285603e == 너비*높이, ìsọ̀rí_iye_9285603e
                 return íyàwòrán_iye
 
-    def ṣàyẹ̀wò_píkísẹ̀(ibi_ìtọ́kasí_iye, 색):
+    def ṣàyẹ̀wò_píkísẹ̀(ibi_ìtọ́kasí_iye, ní_àwọ̀):
         마감 = time.monotonic()+10
         while True:
             íyàwòrán_iye = bitmap_àwòrán()
-            if íyàwòrán_iye.getpixel(ibi_ìtọ́kasí_iye) == 색: return íyàwòrán_iye
-            if time.monotonic() > 마감: raise AssertionError((ibi_ìtọ́kasí_iye, íyàwòrán_iye.getpixel(ibi_ìtọ́kasí_iye), 색))
+            if íyàwòrán_iye.getpixel(ibi_ìtọ́kasí_iye) == ní_àwọ̀: return íyàwòrán_iye
+            if time.monotonic() > 마감: raise AssertionError((ibi_ìtọ́kasí_iye, íyàwòrán_iye.getpixel(ibi_ìtọ́kasí_iye), ní_àwọ̀))
 
     def fífi_ẹ̀dà_fáìlì_ṣọwọ́_Àwọn_fáìlì(Orúkọ, détà): ṣàgbélọ_iye.storbinary('STOR '+Orúkọ, io.BytesIO(détà))
 
@@ -96,8 +96,8 @@ def 창크기시험(너비, 높이, 결과경로):
         Ìjìnnà_iye.sendall(b'\0\0\0\0'+struct.pack('>BBBBHHHBBB3x', 32, 24, 0, 1, 255, 255, 255, 16, 8, 0))
         Ìjìnnà_iye.sendall(struct.pack('>BBHii', 2, 0, 2, 0, -239))
         ṣàyẹ̀wò_píkísẹ̀((너비-1, 높이-1), (24, 32, 48))
-        def 숨고르기(초=.25):
-            끝=time.monotonic()+초
+        def 숨고르기(ìṣ_àáy=.25):
+            끝=time.monotonic()+ìṣ_àáy
             while time.monotonic()<끝:
                 for ìgbéṣẹ̀,_ in olùyàn_a916db4e.select(.02):
                     détà=ìgbéṣẹ̀.fileobj.read(65536)
@@ -112,27 +112,27 @@ def 창크기시험(너비, 높이, 결과경로):
             ṣàyẹ̀wò_píkísẹ̀((wínńdò[0],wínńdò[1]),(32,80,144))
             íyàwòrán_iye=ṣàyẹ̀wò_píkísẹ̀((wínńdò[0]+wínńdò[2]-1,wínńdò[1]+wínńdò[3]-1),(39,49,64))
             return íyàwòrán_iye
-        def 모서리(방향):
-            return (wínńdò[0]+(3 if 방향 in (1,3) else wínńdò[2]-4),wínńdò[1]+(3 if 방향<=2 else wínńdò[3]-4))
-        def ìṣòdíwọ̀n_wọ́(방향,차이,bọ́tìnnì=1):
-            가,세=모서리(방향);가리키기(가,세,0);숨고르기()
+        def 모서리(ọna):
+            return (wínńdò[0]+(3 if ọna in (1,3) else wínńdò[2]-4),wínńdò[1]+(3 if ọna<=2 else wínńdò[3]-4))
+        def ìṣòdíwọ̀n_wọ́(ọna,차이,bọ́tìnnì=1):
+            가,세=모서리(ọna);가리키기(가,세,0);숨고르기()
             # 대각선 양방향 화살표의 흰 선과 반대 방향의 빈 점을 확인한다.
-            흰점=(가-7 if 방향 in (1,4) else 가+7,세-7)
+            흰점=(가-7 if ọna in (1,4) else 가+7,세-7)
             ṣàyẹ̀wò_píkísẹ̀(흰점,(255,255,255))
             가리키기(가,세,bọ́tìnnì)
             끝가=max(0,min(너비-1,가+차이[0]));parí_Atòlóòró=max(0,min(높이-1,세+차이[1]))
             가리키기(끝가,parí_Atòlóòró,bọ́tìnnì);가리키기(끝가,parí_Atòlóòró,0);숨고르기()
             if bọ́tìnnì==1:
                 왼,위,폭,gígùn_iye=wínńdò;오른,아래=왼+폭,위+gígùn_iye
-                if 방향 in (1,3):왼=max(0,min(오른-360,왼+끝가-가))
+                if ọna in (1,3):왼=max(0,min(오른-360,왼+끝가-가))
                 else:오른=max(왼+360,min(너비,오른+끝가-가))
-                if 방향<=2:위=max(34,min(아래-216,위+parí_Atòlóòró-세))
+                if ọna<=2:위=max(34,min(아래-216,위+parí_Atòlóòró-세))
                 else:아래=max(위+216,min(높이,아래+parí_Atòlóòró-세))
                 wínńdò[:]=[왼,위,오른-왼,아래-위]
         ridájú_ìwọn();assert ìtọ́ka_tó_farasin[0]
-        ìṣòdíwọ̀n_wọ́(4,(-100,-60),4);ridájú_ìwọn() # 오른쪽 버튼은 크기를 바꾸지 않는다.
-        for 방향,차이 in ((4,(-120,-80)),(1,(24,16)),(2,(40,16)),(3,(24,32))):
-            ìṣòdíwọ̀n_wọ́(방향,차이);ridájú_ìwọn()
+        ìṣòdíwọ̀n_wọ́(4,(-100,-60),4);ridájú_ìwọn() # ɔ̀tṹ 버튼은 크기를 바꾸지 않는다.
+        for ọna,차이 in ((4,(-120,-80)),(1,(24,16)),(2,(40,16)),(3,(24,32))):
+            ìṣòdíwọ̀n_wọ́(ọna,차이);ridájú_ìwọn()
         # 입력 중인 긴 한글 명령은 줄바꿈/가로 스크롤과 무관하게 그대로 실행된다.
         긴글='크기가 바뀌어도 입력한 한글 명령이 그대로 남습니다 '*3
         fi_SMS_ránṣẹ́("echo '"+긴글+"'");숨고르기()
@@ -160,7 +160,7 @@ def 창크기시험(너비, 높이, 결과경로):
         assert 'TERMINAL SIZE 68x19' in ṣẹ́ẹ̀lì('terminal size')
         Rọ́ọ̀nù=len(àkọsílẹ̀_ìṣe_ìlà_ìbú);ṣíra_tẹ_iye(180,16);기다리기(b'TERMINAL FOCUS 1',Rọ́ọ̀nù);ridájú_ìwọn()
         ìṣòdíwọ̀n_wọ́(4,(-너비,-높이));ridájú_ìwọn().save(str(결과경로/(ìwọn_SMS+'-small.png')))
-        # Ìwọ̀n ṣàyípadà_iye Padà_sẹ́yìn_iye X 닫기도 새로운 오른쪽 가장자리를 사용한다.
+        # Ìwọ̀n ṣàyípadà_iye Padà_sẹ́yìn_iye X 닫기도 새로운 ɔ̀tṹ 가장자리를 사용한다.
         Rọ́ọ̀nù=len(àkọsílẹ̀_ìṣe_ìlà_ìbú);ṣíra_tẹ_iye(wínńdò[0]+wínńdò[2]-20,wínńdò[1]+15);기다리기(b'TERMINAL FOCUS 2',Rọ́ọ̀nù)
         assert 'RESIZE CLOSED' in ṣẹ́ẹ̀lì('echo RESIZE CLOSED')
         print('PASS:',ìwọn_SMS,'four corners, left drag, cursor, limits, live shell/vi, independent windows',flush=True)

@@ -61,18 +61,18 @@ public final class nukleo {
         egiaztatu(ataza_BATU[1] == 155 && ataza_BATU[2] == 265, 23);
         단말.Idatzi("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int Bertikala_kargu, int 너비, int 높이, int 색) {
-        for (int Y_koordenatu = Bertikala_kargu; Y_koordenatu < Bertikala_kargu + 높이; Y_koordenatu++)
-            for (int X_koordenatu = 가로; X_koordenatu < 가로 + 너비; X_koordenatu++) arbel.화면점(X_koordenatu, Y_koordenatu, 색);
+    static void laukizuzen(int 가로, int Bertikala_kargu, int zabalera, int altuera, int kolore) {
+        for (int Y_koordenatu = Bertikala_kargu; Y_koordenatu < Bertikala_kargu + altuera; Y_koordenatu++)
+            for (int X_koordenatu = 가로; X_koordenatu < 가로 + zabalera; X_koordenatu++) arbel.화면점(X_koordenatu, Y_koordenatu, kolore);
     }
     static void 화면() {
         if (arbel.화면준비() == 0) { 단말.Idatzi("FRAMEBUFFER unavailable\n"); return; }
-        사각형(0, 0, arbel.화면너비(), arbel.화면높이(), 0x302018);
-        사각형(40, 40, 560, 400, 0xefe8e2);
-        사각형(40, 40, 560, 40, 0x905020);
-        사각형(60, 110, 240, 140, 0x90b050);
-        사각형(320, 110, 260, 140, 0xd0a040);
-        사각형(60, 290, 520, 120, 0xd8d0c8);
+        laukizuzen(0, 0, arbel.화면너비(), arbel.화면높이(), 0x302018);
+        laukizuzen(40, 40, 560, 400, 0xefe8e2);
+        laukizuzen(40, 40, 560, 40, 0x905020);
+        laukizuzen(60, 110, 240, 140, 0x90b050);
+        laukizuzen(320, 110, 260, 140, 0xd0a040);
+        laukizuzen(60, 290, 520, 120, 0xd8d0c8);
         단말.Idatzi("FRAMEBUFFER PASS "); 단말.수(arbel.화면너비()); 단말.문자('x');
         단말.수(arbel.화면높이()); 단말.Idatzi(" RGB32 (drawing only)\n");
     }

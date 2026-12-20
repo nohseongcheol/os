@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** staties_VALUE IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** staties_VALUE IPv4/ARP/UDP. Maksimum 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class Netwerk_Stapel {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int Netwerk_masker = 0xffffff00; /* ip.conf:NETMASK */
@@ -30,21 +30,21 @@ public final class Netwerk_Stapel {
         for (int INDEX = 0; INDEX < 64; INDEX++) if (Netwerk_drywer.받기(입력틀) == 0) break;
     }
     static int INDEX(int handvatsel_VALUE) { return handvatsel_VALUE >= 3 && handvatsel_VALUE < 7 && 접속번호들[handvatsel_VALUE - 3] != 0 ? handvatsel_VALUE - 3 : -1; }
-    static int skep(int 접속번호) {
+    static int skep(int Poortnommer) {
         if (Netwerk_drywer.입출력기준주소 == 0) return -19;
-        if (접속번호 < 0 || 접속번호 > 65535) return -22;
-        if (접속번호 != 0) for (int INDEX = 0; INDEX < 4; INDEX++) if (접속번호들[INDEX] == 접속번호) return -98;
+        if (Poortnommer < 0 || Poortnommer > 65535) return -22;
+        if (Poortnommer != 0) for (int INDEX = 0; INDEX < 4; INDEX++) if (접속번호들[INDEX] == Poortnommer) return -98;
         for (int INDEX = 0; INDEX < 4; INDEX++) if (접속번호들[INDEX] == 0) {
-            if (접속번호 == 0) {
-                접속번호 = 49152;
+            if (Poortnommer == 0) {
+                Poortnommer = 49152;
                 boolean 겹침 = true;
                 while (겹침) {
                     겹침 = false;
-                    for (int voor_VALUE = 0; voor_VALUE < 4; voor_VALUE++) if (접속번호들[voor_VALUE] == 접속번호) 겹침 = true;
-                    if (겹침) 접속번호++;
+                    for (int voor_VALUE = 0; voor_VALUE < 4; voor_VALUE++) if (접속번호들[voor_VALUE] == Poortnommer) 겹침 = true;
+                    if (겹침) Poortnommer++;
                 }
             }
-            접속번호들[INDEX] = 접속번호; RECEIVED_lengte[INDEX] = -1;
+            접속번호들[INDEX] = Poortnommer; RECEIVED_lengte[INDEX] = -1;
             return INDEX + 3;
         }
         return -24;
@@ -140,20 +140,20 @@ public final class Netwerk_Stapel {
         int Volgende_item = (adres & Netwerk_masker) == (내주소 & Netwerk_masker) ? adres : deurgang_VALUE;
         if (Volgende_item == 찾은주소) return 0;
         찾을주소 = Volgende_item;
-        int Loop = mobiel_VALUE.밀리초(), 다음요청 = Loop;
-        while (mobiel_VALUE.밀리초() - Loop < 1000) {
-            if (mobiel_VALUE.밀리초() - 다음요청 >= 0) { 주소요청(Volgende_item); 다음요청 += 300; }
+        int Loop = mobiel_VALUE.millisekonde(), 다음요청 = Loop;
+        while (mobiel_VALUE.millisekonde() - Loop < 1000) {
+            if (mobiel_VALUE.millisekonde() - 다음요청 >= 0) { 주소요청(Volgende_item); 다음요청 += 300; }
             verifieer();
             if (찾은주소 == Volgende_item) return 0;
             mobiel_VALUE.잠시양보();
         }
         return -110;
     }
-    static int e_pos(int handvatsel_VALUE, int adres, int 접속번호, int[] data, int lengte_VALUE) {
+    static int e_pos(int handvatsel_VALUE, int adres, int Poortnommer, int[] data, int lengte_VALUE) {
         int gleuf_inskrywing = INDEX(handvatsel_VALUE);
         if (gleuf_inskrywing < 0) return -9;
         if (Netwerk_drywer.입출력기준주소 == 0) return -19;
-        if (접속번호 < 1 || 접속번호 > 65535 || lengte_VALUE < 0 || lengte_VALUE > 1024) return -22;
+        if (Poortnommer < 1 || Poortnommer > 65535 || lengte_VALUE < 0 || lengte_VALUE > 1024) return -22;
         int maatreël = FIND_adres(adres);
         if (maatreël < 0) return maatreël;
         바깥머리(0x0800, false);
@@ -162,18 +162,18 @@ public final class Netwerk_Stapel {
         출력틀[22] = 64; 출력틀[23] = 17; 넣기16(출력틀, 24, 0);
         넣기32(출력틀, 26, 내주소); 넣기32(출력틀, 30, adres);
         넣기16(출력틀, 24, ~SUM_VALUE(출력틀, 14, 20, 0));
-        넣기16(출력틀, 34, 접속번호들[gleuf_inskrywing]); 넣기16(출력틀, 36, 접속번호);
+        넣기16(출력틀, 34, 접속번호들[gleuf_inskrywing]); 넣기16(출력틀, 36, Poortnommer);
         넣기16(출력틀, 38, lengte_VALUE + 8); 넣기16(출력틀, 40, 0);
         for (int INDEX = 0; INDEX < lengte_VALUE; INDEX++) 출력틀[42 + INDEX] = data[INDEX] & 255;
-        int 검사합 = (~SUM_VALUE(출력틀, 34, lengte_VALUE + 8, 가상머리합(내주소, adres, lengte_VALUE + 8))) & 65535;
-        넣기16(출력틀, 40, 검사합 == 0 ? 65535 : 검사합);
+        int kontrolesom = (~SUM_VALUE(출력틀, 34, lengte_VALUE + 8, 가상머리합(내주소, adres, lengte_VALUE + 8))) & 65535;
+        넣기16(출력틀, 40, kontrolesom == 0 ? 65535 : kontrolesom);
         maatreël = Netwerk_drywer.e_pos(출력틀, lengte_VALUE + 42);
         return maatreël < 0 ? maatreël : lengte_VALUE;
     }
-    static int 받기(int handvatsel_VALUE, int[] data, int 용량, int 제한) {
+    static int 받기(int handvatsel_VALUE, int[] data, int 용량, int Limiet) {
         int gleuf_inskrywing = INDEX(handvatsel_VALUE);
         if (gleuf_inskrywing < 0) return -9;
-        int Loop = mobiel_VALUE.밀리초();
+        int Loop = mobiel_VALUE.millisekonde();
         while (true) {
             verifieer();
             int lengte_VALUE = RECEIVED_lengte[gleuf_inskrywing];
@@ -183,8 +183,8 @@ public final class Netwerk_Stapel {
                 for (int INDEX = 0; INDEX < lengte_VALUE; INDEX++) data[INDEX] = RECEIVED_data[gleuf_inskrywing * 1024 + INDEX];
                 return lengte_VALUE;
             }
-            if (제한 == 0) return -11;
-            if (mobiel_VALUE.밀리초() - Loop >= 제한) return -110;
+            if (Limiet == 0) return -11;
+            if (mobiel_VALUE.millisekonde() - Loop >= Limiet) return -110;
             mobiel_VALUE.잠시양보();
         }
     }

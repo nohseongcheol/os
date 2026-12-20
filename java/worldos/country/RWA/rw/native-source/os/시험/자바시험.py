@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from 사용자통신시험 import kidafatika_imashini, 위치
+from 사용자통신시험 import kidafatika_imashini, umwanya
 
 
 def guhindura_agaciro(imashini, Izina, Ibirimo_agaciro, Store_agaciro=True):
@@ -24,13 +24,13 @@ def guhindura_agaciro(imashini, Izina, Ibirimo_agaciro, Store_agaciro=True):
         imashini.기다림('...> ', ihuriro)
     ihuriro = len(imashini.kubika_umurongo)
     imashini.직렬.sendall(b'.save\n' if Store_agaciro else b'.cancel\n')
-    결과 = imashini.기다림('jkoros> ', ihuriro)
-    assert ('Saved:' if Store_agaciro else 'Cancelled; original preserved') in 결과, 결과
+    Igisubizo = imashini.기다림('jkoros> ', ihuriro)
+    assert ('Saved:' if Store_agaciro else 'Cancelled; original preserved') in Igisubizo, Igisubizo
 
 
 def dosiye_aderesi():
-    결과 = subprocess.check_output(['nm', '-n', str(위치 / 'build/kernel.elf')], universal_newlines=True)
-    for umurongo in 결과.splitlines():
+    Igisubizo = subprocess.check_output(['nm', '-n', str(umwanya / 'build/kernel.elf')], universal_newlines=True)
+    for umurongo in Igisubizo.splitlines():
         if umurongo.endswith(' ram_files'):
             return int(umurongo.split()[0], 16)
     raise AssertionError('ram_files symbol missing')
@@ -49,8 +49,8 @@ def 게스트파일(imashini, umwanya_agaciro, Ingano, Inzira):
 
 
 def 실행시험(종류):
-    imashini = kidafatika_imashini(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, Urusobemiyoboro_agaciro=False)
-    결과 = {}
+    imashini = kidafatika_imashini(umwanya / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, Urusobemiyoboro_agaciro=False)
+    Igisubizo = {}
     try:
         imashini.Icyo_wifuza('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
         imashini.Icyo_wifuza('java -version', ['class 45..52 subset; not OpenJDK', 'Exit: 0'])
@@ -99,7 +99,7 @@ def 실행시험(종류):
         기대 = ['720', '21', '0', 'true', 'false', 'true', '-2147483648', 'guest', '5', '2',
                 'sum=21', '12xfalse', 'logic=true', 'b', 'letter=b', '20']
         출력 = imashini.Icyo_wifuza('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
-        결과['guest_output'] = 출력
+        Igisubizo['guest_output'] = 출력
         icyinjizwa_Urutonde = imashini.Icyo_wifuza('ls', ['Calc.class'])
         Ingano = int(re.search(r'Calc\.class\s+(\d+) bytes', icyinjizwa_Urutonde).group(1))
         with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as ububiko_agaciro_e5561a2b:
@@ -107,8 +107,8 @@ def 실행시험(종류):
             amakurushingiro = 게스트파일(imashini, 3, Ingano, Inzira)
             nyakuri_amakurushingiro = subprocess.check_output(['java', '-Xverify:all', '-cp', ububiko_agaciro_e5561a2b, 'Calc', '6', 'guest'], universal_newlines=True)
             assert nyakuri_amakurushingiro.splitlines() == 기대, nyakuri_amakurushingiro
-            결과['class_sha256'] = hashlib.sha256(amakurushingiro).hexdigest()
-            결과['openjdk_output'] = nyakuri_amakurushingiro
+            Igisubizo['class_sha256'] = hashlib.sha256(amakurushingiro).hexdigest()
+            Igisubizo['openjdk_output'] = nyakuri_amakurushingiro
         # 실패한 guhindura_agaciro/컴파일은 기존 class를 보존한다.
         guhindura_agaciro(imashini, 'Calc.java', 'not Java at all', Store_agaciro=False)
         imashini.Icyo_wifuza('javac Calc.java', ['Compiled:', 'Exit: 0'])
@@ -156,9 +156,9 @@ def 실행시험(종류):
         imashini.Icyo_wifuza('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
         imashini.Icyo_wifuza('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in imashini.kubika_umurongo.decode('utf-8', 'replace')
-        결과['serial'] = imashini.kubika_umurongo.decode('utf-8', 'replace')
+        Igisubizo['serial'] = imashini.kubika_umurongo.decode('utf-8', 'replace')
         print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
-        return 결과
+        return Igisubizo
     finally:
         imashini.Gufunga()
 
@@ -236,11 +236,11 @@ def 적재시험():
             Inzira = ububiko_agaciro_e5561a2b / (Izina + '.class'); Inzira.write_bytes(amakurushingiro)
             icyinjizwa_agaciro.append(Izina + '.class=' + str(Inzira))
         itsinda_agaciro = ububiko_agaciro_e5561a2b / 'build/java-files.bin'
-        subprocess.run([sys.executable, str(위치 / 'Ibikoresho/자바파일묶기.py'), '-o', str(itsinda_agaciro)] + icyinjizwa_agaciro, check=True)
-        subprocess.run(['as', '--32', '-o', str(ububiko_agaciro_e5561a2b / 'user.o'), str(위치 / '부팅/ukoresha.s')], cwd=str(ububiko_agaciro_e5561a2b), check=True)
+        subprocess.run([sys.executable, str(umwanya / 'Ibikoresho/자바파일묶기.py'), '-o', str(itsinda_agaciro)] + icyinjizwa_agaciro, check=True)
+        subprocess.run(['as', '--32', '-o', str(ububiko_agaciro_e5561a2b / 'user.o'), str(umwanya / '부팅/ukoresha.s')], cwd=str(ububiko_agaciro_e5561a2b), check=True)
         intima_agaciro = ububiko_agaciro_e5561a2b / 'kernel.elf'
-        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/Ihuza_Imimerere.ld'), '-o', str(intima_agaciro),
-                        str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(ububiko_agaciro_e5561a2b / 'user.o'), str(위치 / 'build/apps.o')], check=True)
+        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(umwanya / '부팅/Ihuza_Imimerere.ld'), '-o', str(intima_agaciro),
+                        str(umwanya / 'build/boot.o'), str(umwanya / 'build/java.o'), str(ububiko_agaciro_e5561a2b / 'user.o'), str(umwanya / 'build/apps.o')], check=True)
         imashini = kidafatika_imashini(intima_agaciro, Urusobemiyoboro_agaciro=False)
         try:
             imashini.Icyo_wifuza('java Imported guest', ['from OpenJDK: 12', '\r\nu\r\n', '한글', 'Exit: 0'])
@@ -259,6 +259,6 @@ if __name__ == '__main__':
     gusesengura_agaciro = argparse.ArgumentParser()
     gusesengura_agaciro.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
     인수 = gusesengura_agaciro.parse_args()
-    결과 = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
-    결과['import'] = 적재시험()
-    (위치 / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')
+    Igisubizo = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
+    Igisubizo['import'] = 적재시험()
+    (umwanya / 'build/자바시험.json').write_text(json.dumps(Igisubizo, ensure_ascii=False, indent=2) + '\n')

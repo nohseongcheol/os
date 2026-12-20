@@ -11,7 +11,7 @@ public final class اتصال_d584d28a {
         } catch (java.io.IOException خطا) { throw 예외변환.ورودی_خروجی(خطا); }
         catch (RuntimeException خطا) { throw 예외변환.اجرا_فرمان(خطا); }
     }
-    public 입력흐름 입력() throws ورودی_خروجی_استثنا {
+    public 입력흐름 ورودی() throws ورودی_خروجی_استثنا {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException خطا) { throw 예외변환.ورودی_خروجی(خطا); }
         catch (RuntimeException خطا) { throw 예외변환.اجرا_فرمان(خطا); }
@@ -29,7 +29,7 @@ public final class اتصال_d584d28a {
     public int شماره_درگاه() { return 표준연결.getPort(); }
     public int محلی_شماره_درگاه() { return 표준연결.getLocalPort(); }
     public boolean 닫힘() { return 표준연결.isClosed(); }
-    public boolean 연결됨() { return 표준연결.isConnected(); }
+    public boolean متصل_شده() { return 표준연결.isConnected(); }
     public void بستن() throws ورودی_خروجی_استثنا {
         try { 표준연결.close();
         } catch (java.io.IOException خطا) { throw 예외변환.ورودی_خروجی(خطا); }

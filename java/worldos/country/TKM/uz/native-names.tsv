@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_Soʻz	functional-proposal
+test_언어	test_Til	functional-proposal
 가닥	oqim_VALUE_5b72a632	functional-proposal
 가닥객체	oqim_obyekt	functional-proposal
 가닥대상	oqim_maqsad	functional-proposal
@@ -19,13 +21,16 @@ original	localized	status
 가상주소	virtual_manzil	functional-proposal
 가상표시장치	virtual_ekran	functional-proposal
 가상호출	virtual_CALL	functional-proposal
+가운데	oʻrta	functional-proposal
 가져오기	TAKE_VALUE	functional-proposal
 가지	shox_VALUE	functional-proposal
+간격	Oraliq	functional-proposal
 감시	monitor_VALUE	functional-proposal
 감시경로	monitor_yo_l	functional-proposal
 값	VALUE	functional-proposal
 값269	VALUE_269	functional-proposal
 값길이	VALUE_uzunlik	functional-proposal
+개발	taraqqiyot	functional-proposal
 개수	element_COUNT	functional-proposal
 개인설정	Shaxsiy_parametrlar	functional-proposal
 개인쪽	Shaxsiy_sahifa	functional-proposal
@@ -35,6 +40,7 @@ original	localized	status
 객체	obyekt_VALUE	functional-proposal
 객체참조	obyekt_Ma_lumotnomalar	functional-proposal
 갱신	yangilamoq	functional-proposal
+거리	masofa	functional-proposal
 거짓	FALSE_VALUE	functional-proposal
 검사수	chek_COUNT	functional-proposal
 검사식	chek_ifoda	functional-proposal
@@ -63,6 +69,7 @@ original	localized	status
 경로이름	yo_l_nom	functional-proposal
 경로인수	yo_l_dalil	functional-proposal
 경로확인	tasdiqlash_yo_l	functional-proposal
+계속	Davom_etish	functional-proposal
 계승	faktorial	functional-proposal
 계층	qatlam_VALUE	functional-proposal
 고객	mijoz_VALUE	functional-proposal
@@ -144,6 +151,7 @@ original	localized	status
 글표지	Yorliq	functional-proposal
 글합치기	bog_lanish_SMS	functional-proposal
 글해제	nashr_SMS	functional-proposal
+기계	mashina	functional-proposal
 기다림	bir_daqiqa_holat	functional-proposal
 기다림객체	bir_daqiqa_obyekt	functional-proposal
 기록	LOG_satr	functional-proposal
@@ -179,6 +187,8 @@ original	localized	status
 길이주소	uzunlik_manzil	functional-proposal
 길이포인터	uzunlik_kursor	functional-proposal
 깃발	bayroq_VALUE	functional-proposal
+깊이	Chuqurligi	functional-proposal
+까닭	sabab	functional-proposal
 꺼내기	POP_VALUE	functional-proposal
 꼬리	mil_VALUE	functional-proposal
 꼬리표들	Teglar_Ro_yxat	functional-proposal
@@ -198,7 +208,9 @@ original	localized	status
 끝점	to_xtatmoq_nuqta	functional-proposal
 끝주소	to_xtatmoq_manzil	functional-proposal
 끼워넣기	qo_shib_qo_ymoq	functional-proposal
+나누기	boʻluv	functional-proposal
 나눔	boʻlish_o_lchov	functional-proposal
+나라	mamlakat	functional-proposal
 내려받기	yuklamoq	functional-proposal
 내보낼함수	eksport_qilmoq_uslub	functional-proposal
 내부값	mahalliy	functional-proposal
@@ -206,9 +218,13 @@ original	localized	status
 내용길이	tarkib_uzunlik	functional-proposal
 내용시작	tarkib_Start	functional-proposal
 내용자료	foydali_yuklanma_ma_lumotlar	functional-proposal
+너비	kenglik	functional-proposal
 넘침	to_lib_ketish_VALUE	functional-proposal
 넘침여부	to_lib_ketish	functional-proposal
+넷째	toʻrtinchi	functional-proposal
+높이	balandlik	functional-proposal
 누르기	chertmoq_tugma	functional-proposal
+다섯째	beshinchi	functional-proposal
 다음	Keyingi_element	functional-proposal
 다음가닥	Keyingi_oqim	functional-proposal
 다음과정	Keyingi_Jarayon	functional-proposal
@@ -237,6 +253,7 @@ original	localized	status
 대화	o_zaro_faol_seans	functional-proposal
 대화허용	Ruxsatnoma_o_zaro_faol	functional-proposal
 대화형	o_zaro_faol	functional-proposal
+더하기	qoʻshuv	functional-proposal
 도구	Vositalar	functional-proposal
 도구글자	vosita_belgi	functional-proposal
 도구닫기	vosita_yopmoq	functional-proposal
@@ -262,6 +279,8 @@ original	localized	status
 동기화	sinxronlashtirish	functional-proposal
 동작	Amal	functional-proposal
 되돌림저장	nazorat_nuqtasi	functional-proposal
+둘	ikki	functional-proposal
+둘째	ikkinchi	functional-proposal
 둘째값	SECOND_VALUE	functional-proposal
 둘째글자	SECOND_belgi	functional-proposal
 둘째사건	SECOND_hodisa	functional-proposal
@@ -270,11 +289,13 @@ original	localized	status
 둘째화면	SECOND_GUI	functional-proposal
 뒤	Orqaga_VALUE	functional-proposal
 뒤길이	Orqaga_VALUE_uzunlik	functional-proposal
+뒤로	Ortga	functional-proposal
 뒤형	Orqaga_VALUE_TYPE	functional-proposal
 들어가기	kiritmoq	functional-proposal
 들어온수	Kirish_qo_ng_irog_i_COUNT	functional-proposal
 들어온연결	Kirish_qo_ng_irog_i_aloqa	functional-proposal
 따옴표	Sitata_kiritish	functional-proposal
+뜻	maʼno	functional-proposal
 라이브러리	kutubxona	functional-proposal
 로그	LOG_VALUE	functional-proposal
 마디	bog_lama_VALUE	functional-proposal
@@ -377,6 +398,7 @@ original	localized	status
 문자자료	belgi_bufer	functional-proposal
 문자화면	belgi_ekran	functional-proposal
 문장	bayonot_VALUE	functional-proposal
+밀리초	millisoniya	functional-proposal
 밀어올리기	aylantirmoq	functional-proposal
 밑	BASE_VALUE	functional-proposal
 바꾸기	REPLACE_VALUE	functional-proposal
@@ -411,6 +433,7 @@ original	localized	status
 받음	qabul_qilish_aloqa	functional-proposal
 방송	translyatsiya_qilish_VALUE	functional-proposal
 방식	uslub_MODE	functional-proposal
+방향	Yoʻnalish	functional-proposal
 배열	ARRAY_VALUE	functional-proposal
 배열길이	ARRAY_uzunlik	functional-proposal
 배열돌려주기	qaytarish_ARRAY	functional-proposal
@@ -519,8 +542,10 @@ original	localized	status
 빌드	nashr_tizim	functional-proposal
 빌드경로	nashr_yo_l	functional-proposal
 빌드하기	nashr	functional-proposal
+빼기	ayiruv	functional-proposal
 뿌리	ildiz_VALUE	functional-proposal
 뿌리주소	ildiz_manzil	functional-proposal
+사각형	toʻgʻriburchak	functional-proposal
 사건	hodisa	functional-proposal
 사건들	Hodisalar_Ro_yxat	functional-proposal
 사건목록	hodisa_Ro_yxat	functional-proposal
@@ -589,6 +614,9 @@ original	localized	status
 상태열	holat_navbat	functional-proposal
 상태예외	holat_istisno	functional-proposal
 상태포트	holat_port	functional-proposal
+새라이브러리	Yangi_kutubxona	functional-proposal
+새이름	Yangi_nom	functional-proposal
+색	rang	functional-proposal
 색인	LOOKUP_INDEX	functional-proposal
 생성	generatsiiyalash	functional-proposal
 서버	server_VALUE	functional-proposal
@@ -601,6 +629,7 @@ original	localized	status
 선택	tanlanma_VALUE	functional-proposal
 선택기	tanlagich_a916db4e	functional-proposal
 선택사항	Opsiyalar	functional-proposal
+설명	Taʼrif	functional-proposal
 설정	Moslamalar	functional-proposal
 설정값	Sozlamalar_VALUE	functional-proposal
 설정경로	Sozlamalar_yo_l	functional-proposal
@@ -612,10 +641,12 @@ original	localized	status
 설정확인	tasdiqlamoq_Sozlamalar	functional-proposal
 설치	o_rnatish_VALUE	functional-proposal
 설치경로	o_rnatish_yo_l	functional-proposal
+성공	muvaffaqiyat	functional-proposal
 세로	Vertikal_holat	functional-proposal
 세로이동	Vertikal	functional-proposal
 세로좌표	Y_tugmasi_koordinat	functional-proposal
 셈통	hisoblagich_VALUE	functional-proposal
+셋째	uchinchi	functional-proposal
 셸	qobiq	functional-proposal
 셸과터미널	qobiq_AND_Terminal	functional-proposal
 셸대기중	qobiq_Kutish	functional-proposal
@@ -631,6 +662,7 @@ original	localized	status
 소유	egasi_VALUE	functional-proposal
 소유자	egasi_obyekt	functional-proposal
 소유종	egasi	functional-proposal
+속도	jadal	functional-proposal
 속성	xususiyat_VALUE	functional-proposal
 속성값	xususiyat_ma_lumotlar	functional-proposal
 속성수	xususiyat_COUNT	functional-proposal
@@ -646,6 +678,7 @@ original	localized	status
 수동연결준비	Tayyorlamoq_qo_llanma_aloqa	functional-proposal
 수들	COUNT_Ro_yxat	functional-proposal
 수문자	raqam_belgi	functional-proposal
+수정	Oʻzgartirish	functional-proposal
 순서	tartib_VALUE	functional-proposal
 순서들	tartib_Ro_yxat	functional-proposal
 순환	Davr_VALUE	functional-proposal
@@ -712,6 +745,7 @@ original	localized	status
 쓰기위치	yozmoq_holat	functional-proposal
 씨앗	quvvatlash_VALUE	functional-proposal
 씨앗상태	quvvatlash_holat	functional-proposal
+아래	Pastda	functional-proposal
 아이피	IP_manzil	functional-proposal
 안내	ma_lumot_fayli_eb81d7d9	functional-proposal
 안내문	so_rov	functional-proposal
@@ -776,6 +810,7 @@ original	localized	status
 예외종	istisno_Sinf	functional-proposal
 예외참조	istisno_Ma_lumotnomalar	functional-proposal
 예외처리	deskriptor_istisno	functional-proposal
+예제	misol	functional-proposal
 오류	Xato	functional-proposal
 오류값	xato_kodi	functional-proposal
 오류수	xato_COUNT	functional-proposal
@@ -790,6 +825,7 @@ original	localized	status
 완충크기	bufer_o_lcham	functional-proposal
 외부원문	yuqorida_turuvchi	functional-proposal
 왼	LEFT_VALUE	functional-proposal
+왼쪽	soʻl	functional-proposal
 요소	element_VALUE	functional-proposal
 요약	xulosa_VALUE	functional-proposal
 우편자료	pochta_qutisi_ma_lumotlar	functional-proposal
@@ -825,6 +861,7 @@ original	localized	status
 원소형식	tarkibiy_qism	functional-proposal
 원천	meros_manba	functional-proposal
 원천파일	meros_manba_Fayllar	functional-proposal
+위	Yuqorida	functional-proposal
 위쪽기억크기	UPPER_Xotira_o_lcham	functional-proposal
 위치	Holati	functional-proposal
 위치값	holat_VALUE	functional-proposal
@@ -889,6 +926,8 @@ original	localized	status
 읽기작업	o_quvchi	functional-proposal
 읽기전용	faqat_o_qish_uchun_VALUE	functional-proposal
 읽기전용값	faqat_o_qish_uchun_kod	functional-proposal
+입력	Kiritish	functional-proposal
+입력줄	Kiritish_qatori	functional-proposal
 입력칸	SMS_ma_lumotlar_maydoni	functional-proposal
 입출력	I_O	functional-proposal
 입출력예외	I_O_istisno	functional-proposal
@@ -916,6 +955,7 @@ original	localized	status
 자리	holat_INDEX	functional-proposal
 자리값	INDEX_VALUE	functional-proposal
 자릿값	raqam	functional-proposal
+자바	Java	functional-proposal
 자식	farzand_VALUE	functional-proposal
 자식공간	farzand_joy	functional-proposal
 자식식별자	farzand_identifikator	functional-proposal
@@ -1022,6 +1062,7 @@ original	localized	status
 종료	Chiqish_ilova	functional-proposal
 종료값	Chiqish_kod	functional-proposal
 종료정책	siyosat	functional-proposal
+종류	jins	functional-proposal
 종상태	Sinf_Izoh_holat	functional-proposal
 종수	Sinf_Izoh_COUNT	functional-proposal
 종이름	Sinf_Izoh_nom	functional-proposal
@@ -1132,14 +1173,18 @@ original	localized	status
 처리	Jarayon_VALUE_kiritish	functional-proposal
 처리방식	Jarayon_MODE	functional-proposal
 첨자	satr_osti_VALUE	functional-proposal
+첫째	birinchi	functional-proposal
 체계	operatsion_tizim_VALUE	functional-proposal
 체계도구	tizim_vosita	functional-proposal
 체계이름	tizim_nom	functional-proposal
 체계조회	so_rov_tizim	functional-proposal
+초	soniya	functional-proposal
 초기화	ishga_tushirmoq	functional-proposal
 초점	Fokus	functional-proposal
 초점요소	Muhim	functional-proposal
 최근	so_nggi_VALUE	functional-proposal
+최대	Maksimum	functional-proposal
+최소	Minimum	functional-proposal
 추적기록	iz_LOG	functional-proposal
 출력파일	chiqish_fayli	functional-proposal
 취소	bekor_qilish_jarrohlik	functional-proposal
@@ -1211,6 +1256,7 @@ original	localized	status
 통	hisoblagich_Ma_lumotnomalar	functional-proposal
 통로	kanal_kiritish	functional-proposal
 통로번호	kanal	functional-proposal
+통신	Aloqa	functional-proposal
 통신기억	Tarmoq_Xotira	functional-proposal
 통신닫기	yopmoq_Tarmoq	functional-proposal
 통신망	Tarmoq_Stack	functional-proposal
@@ -1234,6 +1280,7 @@ original	localized	status
 통신제어블록	uzatish_boshqaruv_bloklash	functional-proposal
 통신주소묶기	BOG_LAMOQ_manzil	functional-proposal
 통신창구	Tarmoq_port	functional-proposal
+특수	Maxsus	functional-proposal
 특수문자	maxsus_belgi	functional-proposal
 틀	kadr_INDEX	functional-proposal
 틀명령	kadr_qo_llanma	functional-proposal
@@ -1292,6 +1339,7 @@ original	localized	status
 파일흐름호출	fayl_oqim_CALL	functional-proposal
 판	versiya_VALUE	functional-proposal
 판매자식별자	firma_identifikator	functional-proposal
+판번호	Versiyasi	functional-proposal
 판이름	versiya_nom	functional-proposal
 패턴	andaza_VALUE	functional-proposal
 편집	tahrirlamoq_VALUE	functional-proposal
@@ -1339,11 +1387,15 @@ original	localized	status
 프로그램머리크기	ilova_Sarlavha_o_lcham	functional-proposal
 프로그램머리항목크기	ilova_Sarlavha_kiritish_o_lcham	functional-proposal
 프로그램실행	ishlash_ilova	functional-proposal
+플래그	Bayroqlar	functional-proposal
 필드	ma_lumotlar_maydoni_VALUE	functional-proposal
 필드상수	ma_lumotlar_maydoni_konstanta	functional-proposal
 필드수	ma_lumotlar_maydoni_COUNT	functional-proposal
 필드이름	maydon_nomi	functional-proposal
+하나	bir	functional-proposal
+하드웨어	apparat_ta_minot	functional-proposal
 한국	Turkmaniston	functional-proposal
+한쌍	juft	functional-proposal
 할당	joylashtirmoq_Xotira	functional-proposal
 할당마당	joylashuv_Arena	functional-proposal
 할일	vazifa_harakat	functional-proposal

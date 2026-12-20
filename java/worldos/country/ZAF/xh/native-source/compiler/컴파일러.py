@@ -18,16 +18,16 @@ class 컴파일오류(Exception):
 class 자료읽기:
     def __init__(자신, iingcombolo):
         자신.iingcombolo = iingcombolo
-        자신.위치 = 0
+        자신.Indawo = 0
 
     def Funda(자신, ubude_ixabiso):
-        if ubude_ixabiso < 0 or 자신.위치 + ubude_ixabiso > len(자신.iingcombolo):
+        if ubude_ixabiso < 0 or 자신.Indawo + ubude_ixabiso > len(자신.iingcombolo):
             raise 컴파일오류('잘린 iklasi_ixabiso 또는 Umyalelo iingcombolo')
-        결과 = 자신.iingcombolo[자신.위치:자신.위치 + ubude_ixabiso]
-        자신.위치 += ubude_ixabiso
+        결과 = 자신.iingcombolo[자신.Indawo:자신.Indawo + ubude_ixabiso]
+        자신.Indawo += ubude_ixabiso
         return 결과
 
-    def 수(자신, fomatha_ixabiso):
+    def inamba(자신, fomatha_ixabiso):
         return struct.unpack('>' + fomatha_ixabiso, 자신.Funda(struct.calcsize('>' + fomatha_ixabiso)))[0]
 
 
@@ -41,36 +41,36 @@ class iklasi_ixabiso:
     def __init__(자신, INDLELA):
         자신.INDLELA = INDLELA
         Umfundi_ixabiso = 자료읽기(INDLELA.read_bytes())
-        if Umfundi_ixabiso.수('I') != 0xcafebabe:
+        if Umfundi_ixabiso.inamba('I') != 0xcafebabe:
             raise 컴파일오류('Java iklasi_ixabiso 표식이 아님')
         Umfundi_ixabiso.Funda(4)
-        개수 = Umfundi_ixabiso.수('H')
+        개수 = Umfundi_ixabiso.inamba('H')
         자신.engajikiyo_ixabiso = [None] * 개수
         indeksa = 1
         while indeksa < 개수:
-            종류 = Umfundi_ixabiso.수('B')
-            if 종류 == 1:
-                ixabiso = 수정유티에프해독(Umfundi_ixabiso.Funda(Umfundi_ixabiso.수('H')))
-            elif 종류 == 3:
-                ixabiso = Umfundi_ixabiso.수('i')
-            elif 종류 == 4:
+            udidi = Umfundi_ixabiso.inamba('B')
+            if udidi == 1:
+                ixabiso = 수정유티에프해독(Umfundi_ixabiso.Funda(Umfundi_ixabiso.inamba('H')))
+            elif udidi == 3:
+                ixabiso = Umfundi_ixabiso.inamba('i')
+            elif udidi == 4:
                 ixabiso = Umfundi_ixabiso.Funda(4)
-            elif 종류 in (5, 6):
+            elif udidi in (5, 6):
                 ixabiso = Umfundi_ixabiso.Funda(8)
-            elif 종류 in (7, 8, 16):
-                ixabiso = Umfundi_ixabiso.수('H')
-            elif 종류 in (9, 10, 11, 12, 18):
-                ixabiso = (Umfundi_ixabiso.수('H'), Umfundi_ixabiso.수('H'))
-            elif 종류 == 15:
-                ixabiso = (Umfundi_ixabiso.수('B'), Umfundi_ixabiso.수('H'))
+            elif udidi in (7, 8, 16):
+                ixabiso = Umfundi_ixabiso.inamba('H')
+            elif udidi in (9, 10, 11, 12, 18):
+                ixabiso = (Umfundi_ixabiso.inamba('H'), Umfundi_ixabiso.inamba('H'))
+            elif udidi == 15:
+                ixabiso = (Umfundi_ixabiso.inamba('B'), Umfundi_ixabiso.inamba('H'))
             else:
-                raise 컴파일오류('지원하지 않는 engajikiyo_ixabiso 종류: {}'.format(종류))
-            자신.engajikiyo_ixabiso[indeksa] = (종류, ixabiso)
-            indeksa += 2 if 종류 in (5, 6) else 1
-        자신.fikelela_ufako_nkcukacha = Umfundi_ixabiso.수('H')
-        자신.Igama = 자신.iklasi_igama(Umfundi_ixabiso.수('H'))
-        부모 = Umfundi_ixabiso.수('H')
-        if 자신.iklasi_igama(부모) != 'java/lang/Object' or Umfundi_ixabiso.수('H') != 0:
+                raise 컴파일오류('지원하지 않는 engajikiyo_ixabiso udidi: {}'.format(udidi))
+            자신.engajikiyo_ixabiso[indeksa] = (udidi, ixabiso)
+            indeksa += 2 if udidi in (5, 6) else 1
+        자신.fikelela_ufako_nkcukacha = Umfundi_ixabiso.inamba('H')
+        자신.Igama = 자신.iklasi_igama(Umfundi_ixabiso.inamba('H'))
+        부모 = Umfundi_ixabiso.inamba('H')
+        if 자신.iklasi_igama(부모) != 'java/lang/Object' or Umfundi_ixabiso.inamba('H') != 0:
             raise 컴파일오류(자신.Igama + ': 상속 및 인터페이스는 아직 지원하지 않음')
         자신.ifildi_ixabiso = 자신.멤버읽기(Umfundi_ixabiso)
         자신.INKQUBO_ixabiso = 자신.멤버읽기(Umfundi_ixabiso)
@@ -91,29 +91,29 @@ class iklasi_ixabiso:
 
     def 속성읽기(자신, Umfundi_ixabiso):
         결과 = {}
-        for _ in range(Umfundi_ixabiso.수('H')):
-            Igama = 자신.문자(Umfundi_ixabiso.수('H'))
-            결과[Igama] = Umfundi_ixabiso.Funda(Umfundi_ixabiso.수('I'))
+        for _ in range(Umfundi_ixabiso.inamba('H')):
+            Igama = 자신.문자(Umfundi_ixabiso.inamba('H'))
+            결과[Igama] = Umfundi_ixabiso.Funda(Umfundi_ixabiso.inamba('I'))
         return 결과
 
     def 멤버읽기(자신, Umfundi_ixabiso):
         결과 = []
-        for _ in range(Umfundi_ixabiso.수('H')):
-            fikelela_ufako_nkcukacha = Umfundi_ixabiso.수('H')
-            Igama = 자신.문자(Umfundi_ixabiso.수('H'))
-            fomatha_ixabiso = 자신.문자(Umfundi_ixabiso.수('H'))
+        for _ in range(Umfundi_ixabiso.inamba('H')):
+            fikelela_ufako_nkcukacha = Umfundi_ixabiso.inamba('H')
+            Igama = 자신.문자(Umfundi_ixabiso.inamba('H'))
+            fomatha_ixabiso = 자신.문자(Umfundi_ixabiso.inamba('H'))
             결과.append((fikelela_ufako_nkcukacha, Igama, fomatha_ixabiso, 자신.속성읽기(Umfundi_ixabiso)))
         return 결과
 
 
 def 형식읽기(uluhlu_lweekharektha_ixabiso):
     결과 = []
-    위치 = 0
-    while 위치 < len(uluhlu_lweekharektha_ixabiso):
+    Indawo = 0
+    while Indawo < len(uluhlu_lweekharektha_ixabiso):
         for fomatha_ixabiso in ('Ljava/lang/String;', '[I', 'I', 'Z', 'B', 'C', 'S', 'V'):
-            if uluhlu_lweekharektha_ixabiso.startswith(fomatha_ixabiso, 위치):
+            if uluhlu_lweekharektha_ixabiso.startswith(fomatha_ixabiso, Indawo):
                 결과.append(fomatha_ixabiso)
-                위치 += len(fomatha_ixabiso)
+                Indawo += len(fomatha_ixabiso)
                 break
         else:
             raise 컴파일오류('지원하지 않는 ugcino_lweengcombolo: ' + uluhlu_lweekharektha_ixabiso)
@@ -129,9 +129,9 @@ def 함수형식(서술):
     return 인수, 반환
 
 
-def isimboli(종류, *부분):
+def isimboli(udidi, *부분):
     UMTHOMBO = '\x00'.join(부분).encode('utf-8')
-    return 'j_{}_{}'.format(종류, hashlib.sha256(UMTHOMBO).hexdigest()[:24])
+    return 'j_{}_{}'.format(udidi, hashlib.sha256(UMTHOMBO).hexdigest()[:24])
 
 
 # CPU 경계는 이 클래스와 정확한 INKQUBO_ixabiso 서술에 대해서만 허용한다.
@@ -143,7 +143,7 @@ def ukwenza_umyalelo(인수=None):
     해석기.add_argument('--bundle-runtime', help='ukwenza_umyalelo 파일과 함께 제공할 같은 CPU/OS용 JDK/JRE 디렉터리')
     해석기.add_argument('--cc', default='cc', help='OpenJDK inkqubo_idrowa_yosetyenziso/umthombo_umthi 빌드의 C 컴파일러')
     해석기.add_argument('--cxx', help='openjdk-build의 C++ 컴파일러')
-    해석기.add_argument('--jobs', type=int, default=2, help='openjdk-build의 yakha_inkqubo 작업 수')
+    해석기.add_argument('--jobs', type=int, default=2, help='openjdk-build의 yakha_inkqubo 작업 inamba')
     해석기.add_argument('--openjdk-target', help='공식 OpenJDK 교차 yakha_inkqubo ithagethi (예: aarch64-linux-gnu)')
     해석기.add_argument('--sysroot', help='교차 yakha_inkqubo 대상의 libc/헤더/ilayibhrari 루트')
     해석기.add_argument('--configure-arg', action='append', default=[], help='공식 configure에 전달할 옵션; --configure-arg=--옵션 fomatha_ixabiso')

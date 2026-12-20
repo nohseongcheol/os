@@ -69,12 +69,12 @@ def 해상도시험(너비, 높이, 결과경로):
                 assert Wuri_Daraja == 너비*높이, Wuri_Daraja
                 return zane_Daraja
 
-    def Bincika_pel(Mai_tsarawa_Daraja, 색):
+    def Bincika_pel(Mai_tsarawa_Daraja, launi):
         마감 = time.monotonic()+10
         while True:
             zane_Daraja = Hoton_digo_digo_Hoto()
-            if zane_Daraja.getpixel(Mai_tsarawa_Daraja) == 색: return zane_Daraja
-            if time.monotonic() > 마감: raise AssertionError((Mai_tsarawa_Daraja, zane_Daraja.getpixel(Mai_tsarawa_Daraja), 색))
+            if zane_Daraja.getpixel(Mai_tsarawa_Daraja) == launi: return zane_Daraja
+            if time.monotonic() > 마감: raise AssertionError((Mai_tsarawa_Daraja, zane_Daraja.getpixel(Mai_tsarawa_Daraja), launi))
 
     def lodawa_Fayiloli(Suna, Tarin_bayani): Gusar_da_Daraja.storbinary('STOR '+Suna, io.BytesIO(Tarin_bayani))
 
@@ -205,7 +205,7 @@ def Tafiyar_da():
         for mara_ƙarfi_Daraja in ('0x0', '639x480', '1920x1081', '1921x1080', '1920*1080'):
             결과 = subprocess.run(['python3', str(기준/'Kaya/gudanar_Umarni.py'), '--resolution', mara_ƙarfi_Daraja], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             assert 결과.returncode == 2 and b'--resolution' in 결과.stderr
-        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(결과경로), str(기준/'시험/자바/스윙시험.java')])
+        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(결과경로), str(기준/'시험/Java_programming_language/스윙시험.java')])
         for 너비, 높이 in ((1920,1080), (1280,720), (640,480)):
             해상도시험(너비, 높이, 결과경로); logu_naɗa['resolutions'].append([너비, 높이])
         logu_naɗa.update(passed=True, linux_loaded=False, physical_board_tested=False,

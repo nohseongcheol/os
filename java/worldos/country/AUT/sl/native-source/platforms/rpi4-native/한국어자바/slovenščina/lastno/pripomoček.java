@@ -1,6 +1,6 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package slovenščina.lastno;
-/** slovenščina 화면 구성요소를 만드는 편의 FUNCTION_VALUE. */
+/** slovenščina ekran 구성요소를 만드는 편의 FUNCTION_VALUE. */
 public final class pripomoček {
     private pripomoček() {}
     public static void 나중에실행(실행할일 opravek_akcija) { dogodek_čakalna_vrsta.나중에실행(opravek_akcija); }

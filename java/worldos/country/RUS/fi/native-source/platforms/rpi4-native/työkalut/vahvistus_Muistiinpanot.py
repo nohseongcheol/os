@@ -24,7 +24,7 @@ def Suorita_2():
         suhteellinen_polku = 'report.json' if Nimi == 'boot' else Nimi+'/report.json'
         data = json.loads((vahvistus_polku/suhteellinen_polku).read_text())
         if not data.get('passed') or data.get('kernel_sha256') != ydin_hajautusarvo:
-            raise SystemExit('nykyinen_kohde 커널에 대한 성공 기록이 필요합니다: '+suhteellinen_polku)
+            raise SystemExit('nykyinen_kohde 커널에 대한 menestys 기록이 필요합니다: '+suhteellinen_polku)
         기록들[Nimi] = {'passed': True, 'report': suhteellinen_polku}
     sekki_nimi = json.loads((vahvistus_polku/'naming/report.json').read_text())
     if not sekki_nimi['passed'] or not sekki_nimi['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -32,7 +32,7 @@ def Suorita_2():
         if hajautusarvo_Tiedosto(aloite_juuri/polku_2) != 기대값: raise SystemExit('명명 검사 BACK_ARVO 바뀐 C lähdetiedosto: '+polku_2)
     자바검사 = json.loads((vahvistus_polku/'jvm/report.json').read_text())
     직접화면 = json.loads((vahvistus_polku/'swing/report.json').read_text())
-    if not 직접화면.get('direct_korean_gui'): raise SystemExit('suomi 직접 화면 Suorita_komento testit 필요')
+    if not 직접화면.get('direct_korean_gui'): raise SystemExit('suomi 직접 kuvaruutu Suorita_komento testit 필요')
     sekki_tavu_ARVO = json.loads((vahvistus_polku/'naming/direct-bytecode.json').read_text())
     if not sekki_tavu_ARVO['passed'] or sekki_tavu_ARVO['jar_sha256'] != hajautusarvo_Tiedosto(aloite_juuri/'dist/jkoros-native-korean.jar'):
         raise SystemExit('nykyinen_kohde suomi 라이브러리의 직접 호출 바이트코드 tarkistaa 필요')
@@ -49,18 +49,18 @@ def Suorita_2():
     if sorted(sekki_muuttaa_kokoa['resolutions']) != [[640,480],[1920,1080]]:
         raise SystemExit('두 해상도의 모서리 Koko 조절 testit 필요')
     if not 예제검사.get('swing_example_korean_input_button_label_and_close') or 예제검사['examples_executed'] != 13:
-        raise SystemExit('suomi Swing 창을 포함한 예제 13개 testit 필요')
+        raise SystemExit('suomi Swing 창을 포함한 esimerkki 13개 testit 필요')
     if sorted(sekki_tarkkuus['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
-        raise SystemExit('640×480, 1280×720, 1920×1080 todellinen_data 화면 testit 필요')
+        raise SystemExit('640×480, 1280×720, 1920×1080 todellinen_data kuvaruutu testit 필요')
     if 자바검사['korean_library_sha256'] != hajautusarvo_Tiedosto(aloite_juuri/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 testit BACK_ARVO 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java testit BACK_ARVO 라이브러리가 바뀌었습니다.')
     for Nimi in ('한국어통신시험','한국어예외시험'):
         if not any(merkintä_ARVO_962f286b['name']==Nimi and merkintä_ARVO_962f286b.get('openjdk_output_equal') for merkintä_ARVO_962f286b in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 testit 필요: '+Nimi)
     poikkeus_luettelo = sorted(polku_2.stem for polku_2 in (aloite_juuri/'한국어자바/suomi/oma').glob('*poikkeus.java'))
     poikkeus_LOG = (vahvistus_polku/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for Nimi in poikkeus_luettelo:
-        if '\n'+Nimi+'\n' not in poikkeus_LOG: raise SystemExit('poikkeus generoida·잡기·설명 testit 필요: '+Nimi)
+        if '\n'+Nimi+'\n' not in poikkeus_LOG: raise SystemExit('poikkeus generoida·잡기·Kuvaus testit 필요: '+Nimi)
     määritys = json.loads((aloite_juuri/'dist/manifest.json').read_text())
     if määritys['image_sha256'] != hajautusarvo_Tiedosto(aloite_juuri/'dist/jkoros-native-rpi4.img'):
         raise SystemExit('jakelu_ARVO KUVA_ARVO hajautusarvo_Tiedosto 불일치')
@@ -70,14 +70,14 @@ def Suorita_2():
         부팅설정 = nippu.read('config.txt')
         for Nimi, Koko in zip(('width', 'height'), määritys['framebuffer_resolution']):
             if 'framebuffer_'+Nimi+'='+str(Koko) not in 부팅설정.decode().splitlines():
-                raise SystemExit('koneen_käynnistys ZIP 화면 Asetukset 불일치')
+                raise SystemExit('koneen_käynnistys ZIP kuvaruutu Asetukset 불일치')
     with tempfile.TemporaryDirectory(prefix='release-check-', dir=str(aloite_juuri/'build')) as 임시:
         복사본 = Path(임시)/'kernel8.img'
         subprocess.check_call(['mcopy','-i',str(aloite_juuri/'dist/jkoros-native-rpi4.img')+'@@1048576','::/kernel8.img',str(복사본)])
         if hajautusarvo_Tiedosto(복사본) != ydin_hajautusarvo: raise SystemExit('SD KUVA_ARVO ydin_ARVO 불일치')
         kopioida_Asetukset = Path(임시)/'config.txt'
         subprocess.check_call(['mcopy','-i',str(aloite_juuri/'dist/jkoros-native-rpi4.img')+'@@1048576','::/config.txt',str(kopioida_Asetukset)])
-        if kopioida_Asetukset.read_bytes() != 부팅설정: raise SystemExit('SD 영상과 ZIP 화면 Asetukset 불일치')
+        if kopioida_Asetukset.read_bytes() != 부팅설정: raise SystemExit('SD 영상과 ZIP kuvaruutu Asetukset 불일치')
     LOG_TIETUE = {'passed': True, 'verified_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
             'target': 'own Java AOT kernel, Raspberry Pi 4 ARM64', 'kernel_sha256': ydin_hajautusarvo,
             'linux_kernel_loaded': False, 'physical_board_tested': False,

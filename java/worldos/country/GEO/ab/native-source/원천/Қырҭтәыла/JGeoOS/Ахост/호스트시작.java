@@ -1,0 +1,16 @@
+// Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
+package Қырҭтәыла.JGeoOS.Ахост;
+
+import Қырҭтәыла.JGeoOS.핵심.핵심;
+
+public final class 호스트시작 {
+    private 호스트시작() {
+    }
+
+    public static void main(String[] 인자) {
+        핵심 агәаҭа = new 핵심(new 호스트하드웨어());
+        агәаҭа.시작();
+        агәаҭа.한단계실행();
+    }
+}
+

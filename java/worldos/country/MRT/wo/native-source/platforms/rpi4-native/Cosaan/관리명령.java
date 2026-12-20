@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (àlluwa_tur==10) return "fay";
         return "ndimbal";
     }
-    static String 설명(int àlluwa_tur) {
+    static String Faramfacce(int àlluwa_tur) {
         if (àlluwa_tur==0) return "IPv4 settings: address, netmask, gateway";
         if (àlluwa_tur==1) return "IPv4 interface and route tools";
         if (àlluwa_tur==2) return "ICMP echo and round-trip time";

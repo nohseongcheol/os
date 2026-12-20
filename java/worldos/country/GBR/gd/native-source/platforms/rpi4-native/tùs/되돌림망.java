@@ -22,15 +22,15 @@ public final class 되돌림망 {
     }
     static int 임시창구() {
         for (int 시도 = 0; 시도 < 16; 시도++) {
-            int 후보 = 다음창구++;
+            int tagraiche = 다음창구++;
             if (다음창구 > 65535) 다음창구 = 49152;
-            if (!겹침(후보)) return 후보;
+            if (!겹침(tagraiche)) return tagraiche;
         }
         return -98;
     }
-    public static int Create_cur_a_steach(int 영역, int 종류, int cùis_VALUE) {
+    public static int Create_cur_a_steach(int 영역, int clò, int cùis_VALUE) {
         if (영역 != 2) return -97;
-        if (종류 != 2 || (cùis_VALUE != 0 && cùis_VALUE != 17)) return -93;
+        if (clò != 2 || (cùis_VALUE != 0 && cùis_VALUE != 17)) return -93;
         for (int slot_cur_a_steach = 0; slot_cur_a_steach < 8; slot_cur_a_steach++) if (사용[slot_cur_a_steach] == 0) {
             사용[slot_cur_a_steach] = 1; port_VALUE[slot_cur_a_steach] = 0; ADDRESS[slot_cur_a_steach] = 0; 앞[slot_cur_a_steach] = 0; nì_COUNT[slot_cur_a_steach] = 0; RECEIVED_port[slot_cur_a_steach] = 0;
             return slot_cur_a_steach + 32;
@@ -63,7 +63,7 @@ public final class 되돌림망 {
             if (tomhas < 0) return tomhas;
         }
         int ceann_uidhe_VALUE = -1;
-        for (int 후보 = 0; 후보 < 8; 후보++) if (사용[후보] != 0 && port_VALUE[후보] == 창구번호) ceann_uidhe_VALUE = 후보;
+        for (int tagraiche = 0; tagraiche < 8; tagraiche++) if (사용[tagraiche] != 0 && port_VALUE[tagraiche] == 창구번호) ceann_uidhe_VALUE = tagraiche;
         if (ceann_uidhe_VALUE < 0) return -111;
         if (nì_COUNT[ceann_uidhe_VALUE] == 4) return -11;
         int suidhich_INDEX = ceann_uidhe_VALUE * 4 + (앞[ceann_uidhe_VALUE] + nì_COUNT[ceann_uidhe_VALUE]) % 4;

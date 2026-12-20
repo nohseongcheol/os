@@ -18,13 +18,13 @@ class 실행오류(RuntimeError):
     pass
 
 
-def Izvrši_ljuska_komanda(인수):
-    환경 = dict(os.environ, LC_ALL='C')
-    KR = subprocess.run([str(VALUE) for VALUE in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+def Izvrši_ljuska_komanda(Argumenti):
+    Okruženje = dict(os.environ, LC_ALL='C')
+    KR = subprocess.run([str(VALUE) for VALUE in Argumenti], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                         env=Okruženje, timeout=180)
     Sadržaj_VALUE = KR.stdout.decode('utf-8', 'replace')
     if KR.returncode:
-        raise 실행오류('komanda otkazivanje_VALUE: ' + ' '.join(str(VALUE) for VALUE in 인수) + '\n' + Sadržaj_VALUE[-10000:])
+        raise 실행오류('komanda otkazivanje_VALUE: ' + ' '.join(str(VALUE) for VALUE in Argumenti) + '\n' + Sadržaj_VALUE[-10000:])
     return Sadržaj_VALUE
 
 

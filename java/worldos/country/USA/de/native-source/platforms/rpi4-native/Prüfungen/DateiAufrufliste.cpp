@@ -30,3 +30,7 @@ extern "C" uintptr_t cppProgrammePrüfung(void) {
     if (dateiÖffnen("../unzulässigWert", ausschließlichWertLesen) != -1) return 19;
     return 0;
 }
+
+extern "C" {
+extern __typeof__(cppProgrammePrüfung) cpp_test __attribute__((alias("cppProgrammePrüfung")));
+}

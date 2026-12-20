@@ -9,7 +9,7 @@ dup	파일서술자복제	funkcia_VALUE	같은 열린 Súbor 상태를 가리키
 dup2	파일서술자지정복제	funkcia_VALUE	지정한 서술자 번호에 열린 상태를 연결한다	파일규약.h
 unlink	odobrať_Súbor_položka_názov	funkcia_VALUE	Názov 연결을 없애고 열린 자료의 수명은 유지한다	파일규약.h
 ftruncate	množina_Súbor_dĺžka	funkcia_VALUE	열린 파일의 Byte_VALUE 길이를 정한다	파일규약.h
-fstat	파일상태읽기	funkcia_VALUE	열린 대상의 종류 Veľkosť 링크 수 등을 읽는다	파일규약.h
+fstat	파일상태읽기	funkcia_VALUE	열린 대상의 종류 Veľkosť 링크 číslo 등을 읽는다	파일규약.h
 fsync	potvrdenie_ukladací_priestor_súborov	funkcia_VALUE	Store_VALUE 매체에 v_termíne_splatnosti_položka Súbor 상태를 반영한다	파일규약.h
 fcntl	파일서술자제어	funkcia_VALUE	서술자별 설정과 공유 Otvoriť 설정을 다룬다	파일규약.h
 socket	Create_účastník	funkcia_VALUE	자료전문을 주고받을 논리적 끝점을 만든다	통신규약.h
@@ -24,16 +24,16 @@ htons	망차례짧은수	funkcia_VALUE	16비트 값을 망의 Byte_VALUE 차례�
 htonl	sieť_celé_číslo	funkcia_VALUE	32비트 값을 망의 Byte_VALUE 차례로 바꾼다	통신규약.h
 ntohs	장치차례짧은수	funkcia_VALUE	16비트 값을 Vykonať_príkaz 장치의 Byte_VALUE 차례로 바꾼다	통신규약.h
 ntohl	telefón_poradie_celé_číslo	funkcia_VALUE	32비트 값을 Vykonať_príkaz 장치의 Byte_VALUE 차례로 바꾼다	통신규약.h
-errno	chybové_číslo	변수	실패한 C 호출의 양수 chyba INDEX	errno.h
-fd	파일서술자	변수	Proces_VALUE 안의 열린 대상을 식별하는 celé_číslo	Súbor_vstup_a_výstup.c
-count	Byte_COUNT	변수	údaje 전송량의 단위가 바이트임을 드러낸다	Súbor_vstup_a_výstup.c
-offset	Posun_VALUE	변수	akcia_koreň 위치에 더할 kódovanie_VALUE 있는 거리	Súbor_vstup_a_výstup.c
-flags	otvoriť_Nastavenia	변수	Súbor prístup_položka 방식과 Otvoriť Akcia	Súbor_vstup_a_výstup.c
-mode	허가	변수	generovať 파일에 기록할 허가 Bit_VALUE	Súbor_vstup_a_výstup.c
-timeout	수신대기밀리초	변수	dostať_VALUE počkaj_VALUE 시간의 단위를 명시한다	파일서술자관리.java
-창구들	접속번호들	변수	UDP 종단점에 배정한 번호들	sieť_Vrstvy.java
-통신장치.hardvér_port	sieť_ovládač.입출력기준주소	변수	NIC의 CPU vstup_a_výstup adresa adresa_oblasť akcia_koreň	sieť_ovládač.java
-generation	세대번호	변수	성공한 Store_VALUE 시점의 poradie_VALUE	파일보존.java
+errno	chybové_číslo	Premenné	실패한 C 호출의 양수 chyba INDEX	errno.h
+fd	파일서술자	Premenné	Proces_VALUE 안의 열린 대상을 식별하는 celé_číslo	Súbor_vstup_a_výstup.c
+count	Byte_COUNT	Premenné	údaje 전송량의 단위가 바이트임을 드러낸다	Súbor_vstup_a_výstup.c
+offset	Posun_VALUE	Premenné	akcia_koreň 위치에 더할 kódovanie_VALUE 있는 vzdialenosť	Súbor_vstup_a_výstup.c
+flags	otvoriť_Nastavenia	Premenné	Súbor prístup_položka 방식과 Otvoriť Akcia	Súbor_vstup_a_výstup.c
+mode	허가	Premenné	generovať 파일에 기록할 허가 Bit_VALUE	Súbor_vstup_a_výstup.c
+timeout	수신대기밀리초	Premenné	dostať_VALUE počkaj_VALUE 시간의 단위를 명시한다	파일서술자관리.java
+창구들	접속번호들	Premenné	UDP 종단점에 배정한 번호들	sieť_Vrstvy.java
+통신장치.hardvér_port	sieť_ovládač.입출력기준주소	Premenné	NIC의 CPU vstup_a_výstup adresa adresa_oblasť akcia_koreň	sieť_ovládač.java
+generation	세대번호	Premenné	성공한 Store_VALUE 시점의 poradie_VALUE	파일보존.java
 포트읽기	입출력바이트읽기	funkcia_VALUE	CPU vstup_a_výstup 주소에서 한 바이트를 읽는다	telefón_VALUE.java
 포트쓰기	입출력바이트쓰기	funkcia_VALUE	CPU vstup_a_výstup 주소에 한 바이트를 쓴다	telefón_VALUE.java
 포트정수읽기	입출력정수읽기	funkcia_VALUE	CPU vstup_a_výstup 주소에서 32비트를 읽는다	telefón_VALUE.java
@@ -41,7 +41,7 @@ generation	세대번호	변수	성공한 Store_VALUE 시점의 poradie_VALUE	파
 포트짧은쓰기	입출력짧은수쓰기	funkcia_VALUE	CPU vstup_a_výstup 주소에 16비트를 쓴다	telefón_VALUE.java
 메모리파일.java	Pamäť_systém_súborov.java	Súbor·formát_VALUE	주기억 내 Súbor 자료와 이름을 관리한다	os/ZDROJ
 통신장치.java	sieť_ovládač.java	Súbor·formát_VALUE	PCI 망장치를 찾아 초기화하고 송수신한다	os/ZDROJ
-file I/O	Súbor_vstup_a_výstup.c	Súbor	C 호출과 jadro_VALUE 파일서술자 호출의 경계	posix-kor/ZDROJ/구현
-socket interface	soket_účastník.c	Súbor	C 소켓과 jadro_VALUE 자료전문 기능의 경계	posix-kor/ZDROJ/구현
-syscall bridge	operačný_systém_Hovory.s	Súbor	C 호출 규약과 jadro_VALUE 레지스터 규약의 경계	posix-kor/počítač_5eb260fa
+file I/O	Súbor_vstup_a_výstup.c	Súbor	C 호출과 jadro_VALUE 파일서술자 호출의 hranica	posix-kor/ZDROJ/구현
+socket interface	soket_účastník.c	Súbor	C 소켓과 jadro_VALUE 자료전문 기능의 hranica	posix-kor/ZDROJ/구현
+syscall bridge	operačný_systém_Hovory.s	Súbor	C 호출 규약과 jadro_VALUE 레지스터 규약의 hranica	posix-kor/počítač_5eb260fa
 startup	START_používateľ_program.s	Súbor	používateľ 진입점에서 C main을 시작한다	posix-kor/počítač_5eb260fa

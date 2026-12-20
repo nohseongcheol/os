@@ -35,7 +35,7 @@ def चलाउनुहोस्():
     फन्ट_लगत = (परियोजना_रूट / 'vendor/terminal-font.bin').read_bytes()
     if len(फन्ट_लगत) != 65616 * 32 or hashlib.sha256(फन्ट_लगत).hexdigest() != फन्ट_जानकारी['sha256']:
         raise SystemExit('टर्मिनल फन्ट_मान आकार/SHA256 불일치')
-    निर्यात_गर्नुहोस्_तालिका = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.입력', 'java_task': 'कर्णेल.작업', 'jfs_path_start': 'मेमोरी_फाइलहरू.बाटो_सुरु',
+    निर्यात_गर्नुहोस्_तालिका = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.आगत', 'jshell_input': '셸입출력.입력', 'java_task': 'कर्णेल.작업', 'jfs_path_start': 'मेमोरी_फाइलहरू.बाटो_सुरु',
                'jfs_path_byte': 'मेमोरी_फाइलहरू.बाटो_बाइट', 'jfs_open': 'मेमोरी_फाइलहरू.खोल्नुहोस्',
                'jfs_read': 'मेमोरी_फाइलहरू.पढनुहोस्', 'jfs_write': 'मेमोरी_फाइलहरू.लेख्नुहोस्',
                'jfs_seek': 'मेमोरी_फाइलहरू.खोज्नुहोस्_राख्नुहोस्', 'jfs_close': 'मेमोरी_फाइलहरू.बन्दगर्नुहोस्',
@@ -58,7 +58,7 @@ def चलाउनुहोस्():
         if चिन्ह_मान.startswith('jstream_') or चिन्ह_मान.startswith('jnet_') and चिन्ह_मान not in ('jnet_put', 'jnet_get'):
             निर्यात_गर्नुहोस्_तालिका[चिन्ह_मान.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = निर्यात_गर्नुहोस्_तालिका.pop(चिन्ह_मान)
     예제들 = ['public final class पोको { public static void तयार_गर्नुहोस्() {']
-    for मार्ग in sorted((परियोजना_रूट / '예제').iterdir()):
+    for मार्ग in sorted((परियोजना_रूट / 'उदाहरणहरू').iterdir()):
         if मार्ग.is_file():
             예제들.append('명령해석기.तथ्याङ्कित_फाइल(%s, %s);' %
                 (json.dumps(मार्ग.name), json.dumps(मार्ग.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def चलाउनुहोस्():
         वर्ग_बाटो = Path(작업경로)
         कार्यान्वयन_गर्नुहोस्_आदेश(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', वर्ग_बाटो, '-sourcepath', वर्ग_बाटो, '-d', वर्ग_बाटो] + sorted((परियोजना_रूट / 'स्रोत').glob('*.java')) + [बनाउनुहोस्_बाटो / 'पोको.java', बनाउनुहोस्_बाटो / '예제꾸러미.java'])
-        # फाइल·शेल·सन्झ्याल 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # फाइल·शेल·सन्झ्याल 세션·통신과 Java पर्दा 합성 배열을 모두 수용한다.
         तर्क_विन्यास = ['sh', 저장소 / 'compiler/미리번역.sh', '--entry', 'कर्णेल.चलाउनुहोस्', '--heap-words', '1048576', '-o', बनाउनुहोस्_बाटो / 'kernel-java.c']
         for चिन्ह_मान, तरिका_प्रविष्टि in sorted(निर्यात_गर्नुहोस्_तालिका.items()):
             तर्क_विन्यास += ['--export', चिन्ह_मान + '=' + तरिका_प्रविष्टि]

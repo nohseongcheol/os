@@ -65,35 +65,35 @@ def Жүргүзүү():
                 인수=['ssh','-v']+list(추가)+['-p',str(сырты_порт),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',аткаруу_буйругу_маани]
-                결과=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                натыйжа=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                                     env=환경,start_new_session=True,timeout=50)
-                return 결과
-            결과=коопсуз_сырты('!' + Орнотуулар['ssh_password'], 'echo SHOULD_NOT_RUN')
-            (Чыгыш/'ssh-rejected.log').write_bytes(결과.stderr)
-            assert 결과.returncode!=0 and b'Permission denied' in 결과.stderr and b'SHOULD_NOT_RUN' not in жазуу_катар, 결과.stderr
+                return натыйжа
+            натыйжа=коопсуз_сырты('!' + Орнотуулар['ssh_password'], 'echo SHOULD_NOT_RUN')
+            (Чыгыш/'ssh-rejected.log').write_bytes(натыйжа.stderr)
+            assert натыйжа.returncode!=0 and b'Permission denied' in натыйжа.stderr and b'SHOULD_NOT_RUN' not in жазуу_катар, натыйжа.stderr
             отчет_маани_ddf2aaf3['checks'].append('SSH incorrect password rejected')
             time.sleep(.5)
-            결과=коопсуз_сырты(Орнотуулар['ssh_password'], 'echo SSH_NATIVE_PASS')
-            (Чыгыш/'ssh.log').write_bytes(결과.stderr)
-            (Чыгыш/'ssh-output.txt').write_bytes(결과.stdout)
-            assert 결과.returncode==0 and b'SSH_NATIVE_PASS' in 결과.stdout, (결과.returncode,결과.stdout,결과.stderr)
+            натыйжа=коопсуз_сырты(Орнотуулар['ssh_password'], 'echo SSH_NATIVE_PASS')
+            (Чыгыш/'ssh.log').write_bytes(натыйжа.stderr)
+            (Чыгыш/'ssh-output.txt').write_bytes(натыйжа.stdout)
+            assert натыйжа.returncode==0 and b'SSH_NATIVE_PASS' in натыйжа.stdout, (натыйжа.returncode,натыйжа.stdout,натыйжа.stderr)
             отчет_маани_ddf2aaf3['checks'].append('OpenSSH password authentication and native shell exec')
-            assert b'cipher: aes128-ctr MAC: hmac-sha2-256' in 결과.stderr, 결과.stderr
+            assert b'cipher: aes128-ctr MAC: hmac-sha2-256' in натыйжа.stderr, натыйжа.stderr
             отчет_маани_ddf2aaf3['checks'].append('Negotiated allowlisted AES-CTR / HMAC-SHA256')
             print('SSH authentication / exec PASS',flush=True)
             time.sleep(.3)
-            결과=коопсуз_сырты(Орнотуулар['ssh_password'], 'cd /example/java; java 출력예제; cd /')
-            assert 결과.returncode==0 and 'JAVA Чыгыш: 안녕하세요 😀'.encode() in 결과.stdout,결과.stdout
+            натыйжа=коопсуз_сырты(Орнотуулар['ssh_password'], 'cd /example/java; java 출력예제; cd /')
+            assert натыйжа.returncode==0 and 'JAVA Чыгыш: 안녕하세요 😀'.encode() in натыйжа.stdout,натыйжа.stdout
             отчет_маани_ddf2aaf3['checks'].append('SSH executes EL0 Java example with UTF-8 output')
             time.sleep(.3)
-            결과=коопсуз_сырты(Орнотуулар['ssh_password'], 'missing_remote_command')
-            assert 결과.returncode==127,결과.returncode
+            натыйжа=коопсуз_сырты(Орнотуулар['ssh_password'], 'missing_remote_command')
+            assert натыйжа.returncode==127,натыйжа.returncode
             отчет_маани_ddf2aaf3['checks'].append('SSH nonzero command exit status')
             time.sleep(.3)
-            결과=коопсуз_сырты(Орнотуулар['ssh_password'], 'cat /example/java/창예제.java', ('-o', 'RekeyLimit=1K'))
-            (Чыгыш/'ssh-rekey.log').write_bytes(결과.stderr)
-            assert 결과.returncode==0 and 'class 창예제'.encode() in 결과.stdout, (결과.returncode,결과.stdout,결과.stderr)
-            assert 결과.stderr.count(b'SSH2_MSG_NEWKEYS received')>=2, 결과.stderr
+            натыйжа=коопсуз_сырты(Орнотуулар['ssh_password'], 'cat /example/java/창예제.java', ('-o', 'RekeyLimit=1K'))
+            (Чыгыш/'ssh-rekey.log').write_bytes(натыйжа.stderr)
+            assert натыйжа.returncode==0 and 'class 창예제'.encode() in натыйжа.stdout, (натыйжа.returncode,натыйжа.stdout,натыйжа.stderr)
+            assert натыйжа.stderr.count(b'SSH2_MSG_NEWKEYS received')>=2, натыйжа.stderr
             отчет_маани_ddf2aaf3['checks'].append('OpenSSH rekey during native command output')
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(сырты_порт),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
@@ -139,22 +139,22 @@ def Жүргүзүү():
             отчет_маани_ddf2aaf3['checks'].append('VNC incorrect password rejected')
             Туташуу,абал_маани=화면인증(Орнотуулар['vnc_password']);assert абал_маани==0
             with Туташуу:
-                Туташуу.sendall(b'\x01');초기=정확히(Туташуу,24);너비,높이=struct.unpack('!HH',초기[:4]);Аты=정확히(Туташуу,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Аты
-                def 화면(증분=0):
-                    Туташуу.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(Туташуу,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    чийүү_маани=bytearray(너비*높이*4)
+                Туташуу.sendall(b'\x01');초기=정확히(Туташуу,24);эн,бийиктик=struct.unpack('!HH',초기[:4]);Аты=정확히(Туташуу,struct.unpack('!I',초기[20:24])[0])
+                assert (эн,бийиктик)==(640,480) and b'jkoros native'==Аты
+                def экран(증분=0):
+                    Туташуу.sendall(struct.pack('!BBHHHH',3,증분,0,0,эн,бийиктик));머리=정확히(Туташуу,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    чийүү_маани=bytearray(эн*бийиктик*4)
                     for _ in range(수):
-                        x_координата,세로좌표,영역너비,영역높이,ыкма_режим=struct.unpack('!HHHHi',정확히(Туташуу,12));assert ыкма_режим==0 and x_координата+영역너비<=너비 and 세로좌표+영역높이<=높이
+                        x_координата,세로좌표,영역너비,영역높이,ыкма_режим=struct.unpack('!HHHHi',정확히(Туташуу,12));assert ыкма_режим==0 and x_координата+영역너비<=эн and 세로좌표+영역높이<=бийиктик
                         пиксел=정확히(Туташуу,영역너비*영역높이*4);합계+=len(пиксел)
-                        for сап in range(영역높이):чийүү_маани[((세로좌표+сап)*너비+x_координата)*4:((세로좌표+сап)*너비+x_координата+영역너비)*4]=пиксел[сап*영역너비*4:(сап+1)*영역너비*4]
+                        for сап in range(영역높이):чийүү_маани[((세로좌표+сап)*эн+x_координата)*4:((세로좌표+сап)*эн+x_координата+영역너비)*4]=пиксел[сап*영역너비*4:(сап+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(чийүү_маани),'raw','BGRX').save(str(Чыгыш/'native-vnc.png'))
+                        Image.frombytes('RGB',(эн,бийиктик),bytes(чийүү_маани),'raw','BGRX').save(str(Чыгыш/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=экран();assert 수>0 and 합계==эн*бийиктик*4
                 отчет_маани_ddf2aaf3['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=экран(1);assert 합계<эн*бийиктик*4
                 отчет_маани_ddf2aaf3['checks'].append('RFB incremental update')
                 처음=len(жазуу_катар)
                 for символ_маани_068c2631 in 'echo VNC_NATIVE_PASS\r':

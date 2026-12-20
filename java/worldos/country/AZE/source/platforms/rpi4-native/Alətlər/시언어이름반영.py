@@ -20,7 +20,7 @@ def icra_etmək_əmr():
     바꿀선언 = {UNIQUE_VALUE:ad_cədvəl[daxiletmə_VALUE['Ad']] for UNIQUE_VALUE,daxiletmə_VALUE in bəyannamə_cədvəl.items()
                 if daxiletmə_VALUE['Ad'] in ad_cədvəl and daxiletmə_VALUE['Ad'] not in SD}
     qoşulma_cədvəl = {daxiletmə_VALUE['Ad']:ad_cədvəl[daxiletmə_VALUE['Ad']] for daxiletmə_VALUE in bəyannamə_cədvəl.values()
-              if daxiletmə_VALUE.get('Bağlan')==4 and daxiletmə_VALUE['종류'] in (8,9)
+              if daxiletmə_VALUE.get('Bağlan')==4 and daxiletmə_VALUE['tip'] in (8,9)
               and daxiletmə_VALUE['Ad'] in ad_cədvəl and daxiletmə_VALUE['Ad'] not in SD}
     # yarat AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Bağlan 이름만 유지한다.
     머리 = ['/* 한국어 mənbə_ağac 이름과 기존 maşın Bağlan müqavilə_VALUE. 자동 yarat: 명명/시언어이름.json */',
@@ -46,7 +46,7 @@ def icra_etmək_əmr():
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')
     makros_VALUE = {daxiletmə_VALUE['Ad']:ad_cədvəl[daxiletmə_VALUE['Ad']] for daxiletmə_VALUE in bəyannamə_cədvəl.values()
-              if daxiletmə_VALUE['종류']==501 and daxiletmə_VALUE['Ad'] in ad_cədvəl and daxiletmə_VALUE['Ad'] not in SD}
+              if daxiletmə_VALUE['tip']==501 and daxiletmə_VALUE['Ad'] in ad_cədvəl and daxiletmə_VALUE['Ad'] not in SD}
     for Cığır in sorted({Path(daxiletmə_VALUE['FAYL']) for daxiletmə_VALUE in bəyannamə_cədvəl.values()}):
         xətt_Siyahı = Cığır.read_text().splitlines(True); 이어짐 = False
         for INDEX,Giriş in enumerate(xətt_Siyahı):

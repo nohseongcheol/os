@@ -32,7 +32,7 @@ static intptr_t 리눅스체계호출(bruker_bilde *Fil_oppføring) {
     case 113: {                           /* clock_gettime, MONOTONIC only */
         if (Fil_oppføring->register_data[0] != 1) return -22;
         if (!bruker_område(Fil_oppføring->register_data[1], 16, 1)) return -14;
-        uint64_t 밀리초 = 보드밀리초(), VERDI[2] = {밀리초 / 1000, (밀리초 % 1000) * 1000000};
+        uint64_t millisekund = 보드밀리초(), VERDI[2] = {millisekund / 1000, (millisekund % 1000) * 1000000};
         memcpy((void *)Fil_oppføring->register_data[1], VERDI, sizeof(VERDI)); return 0;
     }
     case 172:                             /* getpid */

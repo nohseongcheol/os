@@ -27,7 +27,7 @@ def Loop():
         'toestemming_tjek': '''public class toestemming_tjek {
  public static void main(String[] 인수) {
   System.out.println("EL0_PROBE_READY");
-  int 수 = 0; while (true) { 수++; }
+  int aantal = 0; while (true) { aantal++; }
  }
 }''',
         'Netwerk_tjek': '''import java.net.*;
@@ -87,8 +87,8 @@ public class 수신점검 {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             kies_item = selectors.DefaultSelector()
             kies_item.register(Proses_VALUE.stdout, selectors.EVENT_READ)
-            def 받기(wys_VALUE=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def 받기(wys_VALUE=b'jkoros-native> ', 처음=0, Limiet=60):
+                끝 = time.monotonic() + Limiet
                 while wys_VALUE not in LOG_ry[처음:]:
                     if time.monotonic() > 끝 or Proses_VALUE.poll() is not None:
                         raise AssertionError('Missing ' + repr(wys_VALUE) + '\n' + LOG_ry[처음:].decode('utf-8', 'replace'))
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOG_ry)
                 e_pos('java 창예제\n'.encode())
-                받기('GUI 예제 Maak_gereed: 창예제\r\n'.encode(), 처음)
+                받기('GUI Voorbeelde Maak_gereed: 창예제\r\n'.encode(), 처음)
                 처음 = len(LOG_ry)
                 e_pos(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

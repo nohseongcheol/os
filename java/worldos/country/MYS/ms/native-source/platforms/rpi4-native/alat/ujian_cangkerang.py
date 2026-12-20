@@ -25,8 +25,8 @@ def Jalan():
             while penanda not in data:
                 if time.monotonic()>tamat_Ofset or Proses.poll() is not None: raise AssertionError('UART timeout/exit: '+data.decode('utf-8','replace'))
                 for 누름값,_ in 준비살피미.select(.1):
-                    조각=누름값.fileobj.read(4096)
-                    if 조각: data.extend(조각); 대화기록.extend(조각)
+                    serpih=누름값.fileobj.read(4096)
+                    if serpih: data.extend(serpih); 대화기록.extend(serpih)
                 if b'PANIC:' in data or b'FAIL ' in data: raise AssertionError(data)
             return data.decode('utf-8','replace').replace('\r\n','\n')
         def e_mel_9aee63bd(data, penanda=b'jkoros-native> '):
@@ -72,11 +72,11 @@ def Jalan():
             cangkerang('echo recovered | wc -c','10\n')
             cangkerang("python -c 'import jkoros; print(jkoros.read("+'"/작업/aplikasi_f5044b9b.txt"'+"))'",'456','exit 0')
             cangkerang('cd /; javac Hello.java','Compiled:','exit 0')
-            cangkerang('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Fail('/작업/자바.txt')
+            cangkerang('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Fail('/작업/Java.txt')
             cangkerang('cd 작업; echo "echo script > 실행결과" > Perintah.sh; echo "false || echo recovered >> 실행결과" >> Perintah.sh; sh Perintah.sh')
             assert Fail('실행결과')==b'script\nrecovered\n'
             cangkerang('rm 실행결과; echo "exit 7" > Keluar_aplikasi.sh; sh Keluar_aplikasi.sh; echo $?','7\n')
-            cangkerang('rm Keluar_aplikasi.sh Perintah.sh aplikasi_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            cangkerang('rm Keluar_aplikasi.sh Perintah.sh aplikasi_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             pensahihan_lapor['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             cangkerang('echo history-proof','history-proof')
             ukuran=e_mel_9aee63bd(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert ukuran.count('history-proof')>=2, ukuran

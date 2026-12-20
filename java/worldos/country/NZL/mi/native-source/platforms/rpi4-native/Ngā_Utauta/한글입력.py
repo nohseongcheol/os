@@ -15,7 +15,7 @@ kī_Tahora = dict(zip('rRseEfaqQtTdwWczxvgkoiOjpuPhynbml',
 겹끝소리 = {('ㄱ','ㅅ'):'ㄳ',('ㄴ','ㅈ'):'ㄵ',('ㄴ','ㅎ'):'ㄶ',
           ('ㄹ','ㄱ'):'ㄺ',('ㄹ','ㅁ'):'ㄻ',('ㄹ','ㅂ'):'ㄼ',('ㄹ','ㅅ'):'ㄽ',
           ('ㄹ','ㅌ'):'ㄾ',('ㄹ','ㅍ'):'ㄿ',('ㄹ','ㅎ'):'ㅀ',('ㅂ','ㅅ'):'ㅄ'}
-끝소리가르기 = {uara: 한쌍 for 한쌍,uara in 겹끝소리.items()}
+끝소리가르기 = {uara: tōpū for tōpū,uara in 겹끝소리.items()}
 
 
 class 한글조합:
@@ -59,8 +59,8 @@ class 한글조합:
                 첫소리,가운뎃소리,끝소리 = pūāhua_raraunga,'',''
                 Hītori = [('','','')]
         elif 끝소리:
-            왼쪽,RIGHT = 끝소리가르기.get(끝소리, ('',끝소리))
-            자신.tūnga_CODE = 첫소리,가운뎃소리,왼쪽
+            mauī,RIGHT = 끝소리가르기.get(끝소리, ('',끝소리))
+            자신.tūnga_CODE = 첫소리,가운뎃소리,mauī
             확정글 = 자신.Ngā_kupu()
             첫소리,가운뎃소리,끝소리 = RIGHT,pūāhua_raraunga,''
             Hītori = [('','',''),(RIGHT,'','')]

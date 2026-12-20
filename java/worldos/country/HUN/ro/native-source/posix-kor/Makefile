@@ -26,7 +26,7 @@ build/buta_utilizator_program.o: mașină/buta_utilizator_program.s
 build/libposix-kor.a: $(obiect_Fișier_Listă)
 	$(AR) rcs $@ $^
 build/%.elf: build/변환완료 build/buta_utilizator_program.o build/libposix-kor.a ../compiler/utilizator_Link_Aspect.ld
-	$(CC) $(CFLAGS) -c build/SURSĂ/시험/$*.c -o build/$*.o
+	$(CC) $(CFLAGS) -c build/SURSĂ/Teste/$*.c -o build/$*.o
 	$(LD) -m elf_i386 -T ../compiler/utilizator_Link_Aspect.ld -o $@ build/buta_utilizator_program.o build/$*.o build/libposix-kor.a
 test:
 	$(MAKE) -C ../os test-posix

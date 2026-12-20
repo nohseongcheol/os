@@ -129,14 +129,14 @@ class ulash_ishchi_stol:
             server_VALUE.connect(str(yo_l))
             # 초기 협상은 순서대로 끝낸다. 이후 출력 가닥만 클라이언트에 쓴다.
             mijoz.sendall(EXACT_VALUE(server_VALUE,12))
-            판번호=EXACT_VALUE(mijoz,12)
-            if 판번호 not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
-            server_VALUE.sendall(판번호)
+            Versiyasi=EXACT_VALUE(mijoz,12)
+            if Versiyasi not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
+            server_VALUE.sendall(Versiyasi)
             element_COUNT=EXACT_VALUE(server_VALUE,1);mijoz.sendall(element_COUNT+EXACT_VALUE(server_VALUE,element_COUNT[0]))
             Xavfsizlik=EXACT_VALUE(mijoz,1)
             if Xavfsizlik!=b'\x01': raise ValueError('unexpected security type')
             server_VALUE.sendall(Xavfsizlik)
-            if 판번호==b'RFB 003.008\n':mijoz.sendall(EXACT_VALUE(server_VALUE,4))
+            if Versiyasi==b'RFB 003.008\n':mijoz.sendall(EXACT_VALUE(server_VALUE,4))
             server_VALUE.sendall(EXACT_VALUE(mijoz,1))
             초기값=EXACT_VALUE(server_VALUE,24)
             mijoz.sendall(초기값+EXACT_VALUE(server_VALUE,struct.unpack('>I',초기값[20:])[0]))
@@ -153,10 +153,10 @@ class ulash_ishchi_stol:
                             if yashirin_VALUE:mijoz.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             mijoz.sendall(bytes([toifa_VALUE])+머리)
                             for _ in range(kiritish_COUNT):
-                                사각형=EXACT_VALUE(server_VALUE,12);가로,Vertikal_holat,폭,높이,kodlash_VALUE=struct.unpack('>HHHHi',사각형)
+                                toʻgʻriburchak=EXACT_VALUE(server_VALUE,12);가로,Vertikal_holat,폭,balandlik,kodlash_VALUE=struct.unpack('>HHHHi',toʻgʻriburchak)
                                 if kodlash_VALUE!=0:raise ValueError('unexpected framebuffer encoding: '+str(kodlash_VALUE))
-                                mijoz.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                mijoz.sendall(toʻgʻriburchak)
+                                남음=폭*balandlik*화소바이트
                                 while 남음:
                                     ma_lumotlar=EXACT_VALUE(server_VALUE,min(남음,65536));mijoz.sendall(ma_lumotlar);남음-=len(ma_lumotlar)
                         elif toifa_VALUE==1:

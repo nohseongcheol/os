@@ -6,7 +6,7 @@
 #include <string.h>
 #include <time.h>
 #include <stdlib.h>
-void 커널중단(const char *설명){fputs(설명,stderr);abort();}
+void 커널중단(const char *Ìjúwe){fputs(Ìjúwe,stderr);abort();}
 extern uintptr_t 보드터미널(uintptr_t),보드화소(uintptr_t,uintptr_t,uintptr_t);
 extern void 터미널가리킴(unsigned,int,int),터미널바이트(unsigned);
 extern int 화면호출(int,unsigned,int,int,int,int,int);
@@ -57,3 +57,6 @@ int main(void){
     printf("PASS: 80 moves, 40 resizes, 4 overlapping windows; %.3f ms/move; %llu framebuffer writes/move\n",이동시간*1000/80,(unsigned long long)(gbé_àkọsílẹ̀_ìṣe/80));
     return 0;
 }
+
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

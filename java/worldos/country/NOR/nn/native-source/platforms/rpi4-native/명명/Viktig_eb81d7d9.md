@@ -2,26 +2,26 @@
 
 대상은 `platforms/rpi4-native`의 자체 Java kjerne_VALUE, brukar JVM, C maskin Kopla_til,
 TCP/UDP·FTP, C 번역기 이식부, MicroPython 이식부, bygg_system·Utfør_kommando·시험 도구다.
-`golang/worldos/나라/KOR/KJELDE`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
+`golang/worldos/land/KOR/KJELDE`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
 x86 Java 커널과 공용 x86·ARM64 미리 번역기의 자체 선언도 명명 검사에 포함한다.
-Linux 실행판의 vert Verktøy, OpenJDK 보조 Verktøy 및 ekstern_VALUE 배포 kjelde_tre 전체를
+Linux 실행판의 vert Verktøy, OpenJDK 보조 Verktøy 및 ekstern_VALUE Fordeling kjelde_tre 전체를
 한국어로 다시 작성했다는 뜻은 아니다.
 
 ## 명명 원칙과 말의 근거
 
 - 명사는 자료의 역할을 나타낸다: `fil_handtak`, `node_portnummer`, `동적기억공간`, `tastatur`.
 - 함수는 행위를 나타낸다: `Les`, `Skriv`, `Opna`, `Lukk`, `망주소묶기`, `køyre_app`.
-- TCP의 이어진 byte_VALUE 흐름과 UDP의 경계 있는 자료를 `kontakt`와 `전문통로`로 구별한다.
+- TCP의 이어진 byte_VALUE 흐름과 UDP의 grense 있는 자료를 `kontakt`와 `전문통로`로 구별한다.
 - 짧은 영어 변수도 쓰임에 따라 `lengd_VALUE`, `data_plassere`, `LOOKUP_INDEX`, `반환값`으로 풀어 쓴다.
   순번·임시 산술값처럼 여러 역할에 재사용되는 변수는 `순번`, `첫째값`, `SECOND_VALUE`으로 구별한다.
 - 이름이 같아도 ekstern_VALUE 구조체의 필드와 자체 변수는 별도로 분석한다.
 
-`kanal_oppføring(通路)`는 이동이나 교류가 이루어지는 길이라는 기존 의미를 통신 연결에
+`kanal_oppføring(通路)`는 이동이나 교류가 이루어지는 길이라는 기존 의미를 kommunikasjon 연결에
 적용했다. `port_VALUE(窓口)`의 주고받는 접점이라는 의미를 연결을 받는 곳에 적용했다.
 이는 국립국어원 한국어기초사전의 [kanal_oppføring](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=49310),
 [port_VALUE](https://krdict.korean.go.kr/kor/dicSearch/SearchView?ParaWordNo=24898)의 뜻에 근거한다.
 
-`전문(電文)`은 전보에 담는 글이라는 기존 통신 어휘에서 가져와, UDP 자료의
+`전문(電文)`은 전보에 담는 글이라는 기존 kommunikasjon 어휘에서 가져와, UDP 자료의
 경계가 보존된다는 특징을 드러내는 데 쓴다. 근거는
 [한국어기초사전 전문](https://krdict.korean.go.kr/eng/dicSearch/SearchView?ParaWordNo=74335)이다.
 `Stream_VALUE`, `tråd_VALUE`, `쌓임`은 우리말의 움직임·이어짐·쌓이는 모양을 빌린 표현이다.
@@ -29,22 +29,22 @@ Linux 실행판의 vert Verktøy, OpenJDK 보조 Verktøy 및 ekstern_VALUE 배�
 이 ordliste 근거를 특정 중세 문헌의 최초 출현이나 공인 전산 번역으로 확대하지 않는다.
 공인 표준 TRANSLATE_kjelde·국어사 전문 감수를 마쳤다는 뜻도 아니다.
 
-| 기능 | 채택한 Namn | 이유 |
+| 기능 | 채택한 Namn | grunn |
 |---|---|---|
 | TCP Socket | kontakt | 상대와 연결되어 rekkjefølgje_VALUE 있는 바이트를 주고받음 |
 | ServerSocket | 수신창구 | 새 연결이 들어오는 접점 |
-| DatagramSocket | 전문통로 | 각 자료의 경계를 보존하는 통신 |
+| DatagramSocket | 전문통로 | 각 자료의 경계를 보존하는 kommunikasjon |
 | InputStream / OutputStream | 입력흐름 / 출력흐름 | 들어오고 나가는 바이트의 rekkjefølgje_VALUE |
 | heap / stack | 동적기억공간 / Stabel_Lagring | tildele_Lagring 방식과 쌓고 꺼내는 구조 |
 | thread / keyboard | 작업가닥 / tastatur | 이어지는 실행과 글쇠의 ARRAY_VALUE |
-| exception / timeout | unntak / vent_TIMEOUT_unntak | informasjonsteknologi_normal 처리에서 벗어남과 그 구체적 이유 |
+| exception / timeout | unntak / vent_TIMEOUT_unntak | informasjonsteknologi_normal 처리에서 벗어남과 그 구체적 grunn |
 
 ## 경로와 대응표
 
-| 구현 | 한국어 STIGE |
+| gjennomføring | 한국어 STIGE |
 |---|---|
 | kjerne_VALUE·grensesnitt·Fil lag_VALUE | `KJELDE/*.java` |
-| brukar JVM | `brukar/자바/자바가상기계.java` |
+| brukar JVM | `brukar/Programmeringsspråket_Java/자바가상기계.java` |
 | ARM64 maskin Kopla_til | `maskin/*.c`, `부팅/` |
 | TCP·UDP·FTP | `Nettverk_Stabel/Nettverk_Stabel.c`, `Nettverk_Stabel/fil_Overfør.c` |
 | C 번역기 이식 | `시언어번역기/` |
@@ -68,7 +68,7 @@ betalt_vare 다섯 Java 예제는 `Køyr_2()`·`실행인수`·한국어 화면/
 표준 javac는 streng_VALUE 리터럴에 `java.lang.String`, streng_VALUE 결합에 `StringBuilder`
 같은 이름을 생성한다. 이들은 한국어 소스에서도 바이트코드에 남을 수 있다.
 기존 표준 class를 실행하는 JVM의 대응 streng_VALUE, 아직 표준 라이브러리를 쓰는
-통신·Fil 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
+kommunikasjon·Fil 연결부까지 모두 한국어로 재구현한 것은 아니다. 이름만 일괄 치환하면
 서술자·재정의·native 연결이 달라져 호환성이 깨진다.
 
 C 표준 FUNCTION_VALUE·heiltal_TYPE·POSIX ABI, CPU registrere_VALUE Namn, 어셈블리 Kommando, 링커 절 Namn,
@@ -77,7 +77,7 @@ TinyCC·lwIP·MicroPython이 요구하는 Innstillingar 매크로와 헤더 이�
 자체 C 함수의 kjelde_tre 이름은 한국어이며, [기계연결이름.h](기계연결이름.h)가
 기존 AOT·어셈블리·SDK에 공개한 maskin 심볼과 연결한다.
 Python의 `__init__`, `setUp`, `handle`, 표준 modul_VALUE attributt_VALUE, 명령행 옵션과 JSON 키도
-ekstern_VALUE 계약이다. `build/`, 배포 바이너리 이름과 `/sdk`는 기존 Utfør_kommando 경로를 유지한다.
+ekstern_VALUE 계약이다. `build/`, Fordeling 바이너리 이름과 `/sdk`는 기존 Utfør_kommando 경로를 유지한다.
 ekstern_VALUE 원본은 `vendor/`에서 이용허락·해시와 함께 관리한다.
 
 ## 검사와 재실행
@@ -95,13 +95,13 @@ python3 Verktøy/Utfør_kommando.py --desktop --network
 `Verktøy/*이름반영.py`는 endre_VALUE 전 kjelde_tre·분석표를 필요로 하는 일회성 이행 도구다.
 이미 변경된 소스에 다시 적용하여 대응표를 덮어쓰지 않는다.
 
-## C 통신 구조체와 Python FEIL
+## C kommunikasjon 구조체와 Python FEIL
 
 C 통신에서 `갈래`는 ADDRESS 체계를 구분하고 `portnummer`는 port, `ADDRESS_VALUE`은
 IPv4 주소의 32비트 값을 나타낸다. `전문전송규약`은 앞서 설명한 전문(電文)과
 sak_VALUE(規約)을 결합해 UDP의 기능을 드러낸 프로젝트 이름이다.
 
-| 표준 표현 | 한국어 직접 구현 |
+| 표준 표현 | 한국어 직접 gjennomføring |
 |---|---|
 | AF_INET / SOCK_DGRAM / IPPROTO_UDP | enum의 sky_Familie / 전문통신 / 전문전송규약 |
 | struct pk_sockaddr_in | struct 인터넷통신주소 |
@@ -113,7 +113,7 @@ sak_VALUE(規約)을 결합해 UDP의 기능을 드러낸 프로젝트 이름이
 표준 구조체와 같은 16바이트 배치를 선언하며 kjerne_VALUE SVC에서 byte_VALUE 복사로
 검사한다. `Opprett_endepunkt`·`자료전문보내기`와 Fil 함수는 statisk_VALUE 라이브러리에
 faktisk_data 한국어 이름의 FUNCTION_VALUE 심볼을 갖는다. 기존 pk_* 심볼도 유지한다.
-이전 코드에서 한국어 통신 함수에 pk_sockaddr*를 전달했다면 한국어 구조체로
+이전 코드에서 한국어 kommunikasjon 함수에 pk_sockaddr*를 전달했다면 한국어 구조체로
 옮기거나, 표준 구조체와 pk_* 함수의 짝을 유지한다.
 
 Python의 `system_feil`는 OSError의 한국어 하위 클래스이며 연결부에서
@@ -138,7 +138,7 @@ ASCII 파일명과 Python의 영어 erklæring 위치를 기록한다.
 기존 호환 진입점에는 영어 이름이 남아 있다. 따라서 전체 저장소가
 예약어 외 100% 한국어라고 판정하지 않는다.
 `Verktøy/명명검사.py --시언어`는 aktiv ARM64 소스의 erklæring, C 의미 분석,
-x86 Java 커널과 공용 번역기의 자체 erklæring, Java 예제 전체 identifikator_VALUE,
+x86 Java 커널과 공용 번역기의 자체 erklæring, Java Døme 전체 identifikator_VALUE,
 ARM64 Python 예제와 직접 GUI/가닥에 표준 래퍼가 없는지를 별도로 검사한다.
 
 ## betalt_vare 기능을 기준으로 보완한 Namn
@@ -150,7 +150,7 @@ Fil 이름은 주된 기능을 나타내고, FUNCTION_VALUE 이름은 행동을,
 
 | 이전 Namn | 적용한 Namn | betalt_vare 기능 |
 |---|---|---|
-| `arm64.py`의 구현 | `compiler/자바도구/기계어미리번역.java` | Java 바이트코드를 독립 실행용 C 원문으로 미리 TRANSLATE_kjelde |
+| `arm64.py`의 gjennomføring | `compiler/자바도구/기계어미리번역.java` | Java 바이트코드를 독립 실행용 C 원문으로 미리 TRANSLATE_kjelde |
 | `ARM64`, `generate` | `기계어번역기`, `generere` | TRANSLATE_kjelde 상태를 담는 객체와 C KJELDE generere 행동 |
 | `prototype`, `method` | `함수원형`, `metode_brødtekst` | 함수의 format_VALUE 선언과 faktisk_data Kommando KJELDE |
 | `profile`, `heap_words` | `실행대상`, `동적기억낱말수` | kjerne_VALUE·brukar 구분과 tildele_Lagring Minne_VALUE 공간의 maskin 낱말 수 |

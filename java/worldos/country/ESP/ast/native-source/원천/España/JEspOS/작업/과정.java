@@ -2,7 +2,7 @@
 package España.JEspOS.작업;
 
 import España.JEspOS.기억공간.쪽관리자;
-import España.JEspOS.파일체계.파일서술자표;
+import España.JEspOS.Sistema_de_Ficheros.파일서술자표;
 
 public final class 과정 {
     private final int 식별자;
@@ -51,8 +51,8 @@ public final class 과정 {
         return 종료값;
     }
 
-    public void 종료(int 값) {
-        종료값 = 값 & 0xff;
+    public void 종료(int Valor) {
+        종료값 = Valor & 0xff;
         상태 = 과정상태.종료;
     }
 
@@ -67,10 +67,10 @@ public final class 과정 {
         프로그램끝 = 새끝;
     }
 
-    public void 실행문맥설정(int 시작주소, String[] 인자, String[] 환경) {
+    public void 실행문맥설정(int 시작주소, String[] 인자, String[] Entornu) {
         실행시작주소 = 시작주소;
         실행인자 = 인자.clone();
-        환경값 = 환경.clone();
+        환경값 = Entornu.clone();
     }
 
     public int 실행시작주소() { return 실행시작주소; }

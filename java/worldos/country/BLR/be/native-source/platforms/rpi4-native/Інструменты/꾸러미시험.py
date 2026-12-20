@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 자체 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 Увод·RAM 되돌림을 자체 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -46,17 +46,17 @@ def чэк_вузел():
 
 
 def нулявая_нумар_порта():
-    with socket.socket() as 소켓:
-        소켓.bind(('127.0.0.1', 0))
-        return 소켓.getsockname()[1]
+    with socket.socket() as Сокет:
+        Сокет.bind(('127.0.0.1', 0))
+        return Сокет.getsockname()[1]
 
 
 def Выканаць():
     аналізатар_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     аналізатар_48ee4b1b.add_argument('--host-only', action='store_true')
-    인수 = аналізатар_48ee4b1b.parse_args()
+    Аргументы = аналізатар_48ee4b1b.parse_args()
     чэк_вузел()
-    if 인수.host_only:
+    if Аргументы.host_only:
         return
     결과경로 = 기준/'build/verification/pip'
     결과경로.mkdir(parents=True, exist_ok=True)
@@ -69,7 +69,7 @@ def Выканаць():
     실물기록 = json.loads((Сховішча_шлях/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Назва, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import знак_складання\n', '검증꾸러미/계산.py': 'def знак_складання(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'значэнне=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         дадзеныя = 시험휠(Назва, 파일들)
@@ -113,17 +113,17 @@ def Выканаць():
     try:
         기다리기()
         выканаць_каманда('pip --help', 'MicroPython крыніца_дрэва 설치기')
-        запампоўка_Файлы('오류시험.py', (기준/'시험/파이썬/한국어오류시험.py').read_bytes())
+        запампоўка_Файлы('오류시험.py', (기준/'시험/Python/한국어오류시험.py').read_bytes())
         выканаць_каманда('python 오류시험.py', '한국어 Файл выключэнне праверыць')
         выканаць_каманда('pip install micropython-bisect==3.3.3 --port '+str(нумар_порта), 'усталяваць_значэнне 완료: micropython-bisect 3.3.3')
         выканаць_каманда('python -c \'from bisect import insort as 순서대로넣기; значэнне=[1,5]; 순서대로넣기(значэнне,3); print(значэнне)\'', '[1, 3, 5]')
         выканаць_каманда('python -m pip list', 'micropython-bisect 3.3.3')
         выканаць_каманда('pip install micropython-bisect==3.3.3 --port '+str(нумар_порта), '이미 설치됨:')
         выканаць_каманда('pip install jkoros-fixture==1.0 --port '+str(нумар_порта), 'усталяваць_значэнне 완료: jkoros-fixture')
-        выканаць_каманда('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        выканаць_каманда('python -c \'from 검증꾸러미 import знак_складання; print(знак_складання(20,22))\'', '\n42\n')
         выканаць_каманда('pip install jkoros-syntax==1.0 --port '+str(нумар_порта), 'пакет ПАМЫЛКА:', 1)
         выканаць_каманда('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 ПАМЫЛКА 보존")\'', '구문 ПАМЫЛКА 보존')
-        запампоўка_Файлы('공간시험.py', (기준/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        запампоўка_Файлы('공간시험.py', (기준/'시험/Python/꾸러미공간시험.py').read_bytes())
         выканаць_каманда('python 공간시험.py '+str(нумар_порта), 'пакет 공간 부족 되돌림 праверыць')
         выканаць_каманда('pip uninstall jkoros-fixture', 'выдаліць_увядзенне 완료: jkoros-fixture')
         выканаць_каманда('pip uninstall micropython-bisect', 'выдаліць_увядзенне 완료: micropython-bisect')

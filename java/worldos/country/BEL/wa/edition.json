@@ -10,7 +10,7 @@
     "Sourdant/Workspace.java",
     "Sourdant/SystemCalls.java"
   ],
-  "messages": "messages.properties",
+  "messages": "Tos_les_messaedjes_ratournåves.properties",
   "examples": "Ridant",
   "posix": "posix-BEL/SystemCalls.h",
   "identifiers": {
@@ -41,7 +41,7 @@
     "label": "Etikete",
     "line": "line",
     "load": "load",
-    "messages": "messages",
+    "messages": "Tos_les_messaedjes_ratournåves",
     "mode": "Môde",
     "name": "No",
     "open": "Drovi",
@@ -69,10 +69,20 @@
     "text": "Tecse",
     "thread": "thread",
     "toolbar": "Bår_ås_usteyes",
-    "window": "window",
+    "window": "Purnea",
     "worker": "worker",
     "workspace": "Workspace",
     "write": "Sicrire"
+  },
+  "posix_identifiers": {
+    "open": "Drovi",
+    "read": "Lére",
+    "write": "Sicrire",
+    "close": "Clôre",
+    "seek": "seek",
+    "sync": "SystemCalls_sync",
+    "remove": "Oister",
+    "connect": "Raloyî"
   },
   "untranslated": [
     "address",
@@ -91,7 +101,6 @@
     "key",
     "line",
     "load",
-    "messages",
     "output",
     "parser",
     "position",
@@ -102,7 +111,6 @@
     "split",
     "sync",
     "thread",
-    "window",
     "worker",
     "workspace"
   ],

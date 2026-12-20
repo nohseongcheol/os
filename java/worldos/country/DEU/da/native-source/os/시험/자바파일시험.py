@@ -11,8 +11,8 @@ from 자바시험 import Rediger_VÆRDI, gæst_fil
 def Udfør_kommando():
     KR = {}
     KILDE = (Placering.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
-    for 종류 in ('elf', 'iso'):
-        maskine = VM(Placering / ('build/kernel.' + 종류), 종류, netværk_VÆRDI=False)
+    for art in ('elf', 'iso'):
+        maskine = VM(Placering / ('build/kernel.' + art), art, netværk_VÆRDI=False)
         try:
             Rediger_VÆRDI(maskine, 'FileDemo.java', KILDE)
             maskine.Kommando('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
@@ -38,10 +38,10 @@ public class FileDemo {
             maskine.Kommando('javac FileDemo.java', ['Exit: 0'])
             maskine.Kommando('java FileDemo', ['FileNotFoundException', 'Exit: 1'])
             maskine.Kommando('run hello recovered', ['Exit: 0'])
-            KR[종류] = maskine.LOG_post.decode('utf-8', 'replace')
+            KR[art] = maskine.LOG_post.decode('utf-8', 'replace')
         finally:
             maskine.Luk()
-        print('PASS:', 종류, '게스트 Java Fil generere/이어쓰기/byte_VÆRDI/EOF/it_lukket/fejl_VÆRDI/OpenJDK 교차 Udfør_kommando', flush=True)
+        print('PASS:', art, '게스트 Java Fil generere/이어쓰기/byte_VÆRDI/EOF/it_lukket/fejl_VÆRDI/OpenJDK 교차 Udfør_kommando', flush=True)
     (Placering / 'build/자바파일시험.json').write_text(json.dumps(KR, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':

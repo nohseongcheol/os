@@ -9,7 +9,7 @@ import subprocess
 akcija_korijen = Path(__file__).resolve().parents[1]
 
 def Pokreni():
-    izvor_Datoteke = ['시험/화면갱신.c', 'stroj/화면그림.c', 'stroj/Terminal.c', 'stroj/widget.c']
+    izvor_Datoteke = ['Testovi/화면갱신.c', 'stroj/화면그림.c', 'stroj/Terminal.c', 'stroj/widget.c']
     검증원문들 = izvor_Datoteke + ['IZVOR/화면합성.java', 'IZVOR/pano.java', '../../compiler/자바도구/기계어미리번역.java']
     odredište_VALUE = akcija_korijen/'build/verification/redraw'; odredište_VALUE.mkdir(parents=True, exist_ok=True)
     LOG_zapis = {'passed': False, 'test_environment': 'host CPU, Java AOT framebuffer composition and native terminal/widgets with memory framebuffer',

@@ -37,19 +37,19 @@ public final class Memorie_Skedarët {
         POZICIONI[INDEX] = VALUE; return 0;
     }
     static int FIND_futje() {
-        for (int skedar_INDEX = 0; skedar_INDEX < skedar_COUNT; skedar_INDEX++) if (이름길이[skedar_INDEX] > 0 && 이름길이[skedar_INDEX] == 정규길이 && 접두(Emër, skedar_INDEX * 64, 이름길이[skedar_INDEX], 정규, 정규길이)) return skedar_INDEX;
+        for (int skedar_INDEX = 0; skedar_INDEX < skedar_COUNT; skedar_INDEX++) if (이름길이[skedar_INDEX] > 0 && 이름길이[skedar_INDEX] == 정규길이 && parashtesë(Emër, skedar_INDEX * 64, 이름길이[skedar_INDEX], 정규, 정규길이)) return skedar_INDEX;
         return -1;
     }
-    public static int Hap(int 플래그) {
-        if (shteg_gjatësi == 0 || (플래그 & ~0x6c3) != 0 || (플래그 & 3) == 3) return -22;
+    public static int Hap(int Flamurët) {
+        if (shteg_gjatësi == 0 || (Flamurët & ~0x6c3) != 0 || (Flamurët & 3) == 3) return -22;
         for (int Loop_INDEX = 0; Loop_INDEX < shteg_gjatësi; Loop_INDEX++) if (POZICIONI[Loop_INDEX] == 0) return -22;
-        if ((플래그 & 0x200) != 0 && (플래그 & 3) == 0) return -22;
+        if ((Flamurët & 0x200) != 0 && (Flamurët & 3) == 0) return -22;
         int llogaritje = normalizoj_VALUE(); if (llogaritje < 0) return llogaritje;
         if (FIND_direktori(정규길이) >= 0) return -21;
         llogaritje = 부모확인(); if (llogaritje < 0) return llogaritje;
         int Kartelë = FIND_futje();
-        if (Kartelë >= 0 && (플래그 & 0xc0) == 0xc0) return -17;
-        if (Kartelë < 0 && (플래그 & 0x40) == 0) return -2;
+        if (Kartelë >= 0 && (Flamurët & 0xc0) == 0xc0) return -17;
+        if (Kartelë < 0 && (Flamurët & 0x40) == 0) return -2;
         int 서술자 = -1;
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) if (사용[Loop_INDEX] == 0) { 서술자 = Loop_INDEX; break; }
         if (서술자 < 0) return -24;
@@ -60,8 +60,8 @@ public final class Memorie_Skedarët {
             for (int Loop_INDEX = 0; Loop_INDEX < 정규길이; Loop_INDEX++) Emër[Kartelë * 64 + Loop_INDEX] = 정규[Loop_INDEX];
             gjatësi_VALUE[Kartelë] = 0;
         }
-        if ((플래그 & 0x200) != 0) gjatësi_VALUE[Kartelë] = 0;
-        사용[서술자] = 1; objektiv[서술자] = Kartelë; Pozicioni[서술자] = 0; metoda_MODE[서술자] = 플래그;
+        if ((Flamurët & 0x200) != 0) gjatësi_VALUE[Kartelë] = 0;
+        사용[서술자] = 1; objektiv[서술자] = Kartelë; Pozicioni[서술자] = 0; metoda_MODE[서술자] = Flamurët;
         Referencë_COUNT[Kartelë]++;
         return 서술자 + 3;
     }
@@ -86,11 +86,11 @@ public final class Memorie_Skedarët {
         if (gjatësi_VALUE[Kartelë] < Pozicioni[hapësirë_për_tekst_futje]) gjatësi_VALUE[Kartelë] = Pozicioni[hapësirë_për_tekst_futje];
         return 1;
     }
-    public static int kërko_pozicioni(int 서술자, int 거리, int Project_rrënjë) {
+    public static int kërko_pozicioni(int 서술자, int distancë, int Project_rrënjë) {
         int hapësirë_për_tekst_futje = verifikoj(서술자);
         if (hapësirë_për_tekst_futje < 0) return -9;
-        if (Project_rrënjë < 0 || Project_rrënjë > 2 || 거리 < -16384 || 거리 > 16384) return -22;
-        int 새위치 = 거리 + (Project_rrënjë == 0 ? 0 : Project_rrënjë == 1 ? Pozicioni[hapësirë_për_tekst_futje] : gjatësi_VALUE[objektiv[hapësirë_për_tekst_futje]]);
+        if (Project_rrënjë < 0 || Project_rrënjë > 2 || distancë < -16384 || distancë > 16384) return -22;
+        int 새위치 = distancë + (Project_rrënjë == 0 ? 0 : Project_rrënjë == 1 ? Pozicioni[hapësirë_për_tekst_futje] : gjatësi_VALUE[objektiv[hapësirë_për_tekst_futje]]);
         if (새위치 < 0 || 새위치 > 16384) return -22;
         Pozicioni[hapësirë_për_tekst_futje] = 새위치; return 새위치;
     }
@@ -133,7 +133,7 @@ public final class Memorie_Skedarët {
     public static int 공개파일크기(int INDEX) { return INDEX >= 0 && INDEX < skedar_COUNT ? gjatësi_VALUE[INDEX] : -22; }
     static int[] 정규 = new int[64], 현재 = new int[64], direktori_emër = new int[16 * 64], direktori_gjatësi = new int[16];
     static int 정규길이, 현재길이;
-    static boolean 접두(int[] 이름들, int Ekzekuto, int shteg_VALUE, int[] e_përparme_VALUE, int hapësira_midis_rreshtave_shteg) {
+    static boolean parashtesë(int[] 이름들, int Ekzekuto, int shteg_VALUE, int[] e_përparme_VALUE, int hapësira_midis_rreshtave_shteg) {
         if (shteg_VALUE < hapësira_midis_rreshtave_shteg) return false;
         for (int Loop_INDEX = 0; Loop_INDEX < hapësira_midis_rreshtave_shteg; Loop_INDEX++) if (이름들[Ekzekuto + Loop_INDEX] != e_përparme_VALUE[Loop_INDEX]) return false;
         return true;
@@ -160,7 +160,7 @@ public final class Memorie_Skedarët {
     }
     static int FIND_direktori(int futje_COUNT) {
         if (futje_COUNT == 0) return 0;
-        for (int Loop_INDEX = 1; Loop_INDEX < 16; Loop_INDEX++) if (direktori_gjatësi[Loop_INDEX] == futje_COUNT && 접두(direktori_emër, Loop_INDEX * 64, futje_COUNT, 정규, futje_COUNT)) return Loop_INDEX;
+        for (int Loop_INDEX = 1; Loop_INDEX < 16; Loop_INDEX++) if (direktori_gjatësi[Loop_INDEX] == futje_COUNT && parashtesë(direktori_emër, Loop_INDEX * 64, futje_COUNT, 정규, futje_COUNT)) return Loop_INDEX;
         return -1;
     }
     static int 부모확인() {
@@ -189,12 +189,12 @@ public final class Memorie_Skedarët {
     public static int heq_direktori() {
         int 처리값 = normalizoj_VALUE(); if (처리값 < 0) return 처리값;
         int 폴더번호 = FIND_direktori(정규길이); if (폴더번호 < 0) return -2; if (폴더번호 == 0) return -16;
-        if (현재길이 == 정규길이 && 접두(현재, 0, 현재길이, 정규, 정규길이)) return -16;
+        if (현재길이 == 정규길이 && parashtesë(현재, 0, 현재길이, 정규, 정규길이)) return -16;
         for (int Loop_INDEX = 0; Loop_INDEX < skedar_COUNT; Loop_INDEX++) {
-            if (이름길이[Loop_INDEX] > 정규길이 && 접두(Emër, Loop_INDEX * 64, 이름길이[Loop_INDEX], 정규, 정규길이) && Emër[Loop_INDEX * 64 + 정규길이] == '/') return -39;
+            if (이름길이[Loop_INDEX] > 정규길이 && parashtesë(Emër, Loop_INDEX * 64, 이름길이[Loop_INDEX], 정규, 정규길이) && Emër[Loop_INDEX * 64 + 정규길이] == '/') return -39;
         }
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) {
-            if (direktori_gjatësi[Loop_INDEX] > 정규길이 && 접두(direktori_emër, Loop_INDEX * 64, direktori_gjatësi[Loop_INDEX], 정규, 정규길이) && direktori_emër[Loop_INDEX * 64 + 정규길이] == '/') return -39;
+            if (direktori_gjatësi[Loop_INDEX] > 정규길이 && parashtesë(direktori_emër, Loop_INDEX * 64, direktori_gjatësi[Loop_INDEX], 정규, 정규길이) && direktori_emër[Loop_INDEX * 64 + 정규길이] == '/') return -39;
         }
         direktori_gjatësi[폴더번호] = 0; return 0;
     }
@@ -208,7 +208,7 @@ public final class Memorie_Skedarët {
         이름길이[원본번호] = 정규길이; for (int Loop_INDEX = 0; Loop_INDEX < 정규길이; Loop_INDEX++) Emër[원본번호 * 64 + Loop_INDEX] = 정규[Loop_INDEX]; return 0;
     }
     static int futje_nis(int[] të_dhëna_ARRAY, int 시작점, int futje_COUNT) {
-        if (!접두(të_dhëna_ARRAY, 시작점, futje_COUNT, 정규, 정규길이)) return -1;
+        if (!parashtesë(të_dhëna_ARRAY, 시작점, futje_COUNT, 정규, 정규길이)) return -1;
         int nis_pozicioni = 정규길이;
         if (nis_pozicioni > 0) { if (futje_COUNT <= nis_pozicioni || të_dhëna_ARRAY[시작점 + nis_pozicioni] != '/') return -1; nis_pozicioni++; }
         if (futje_COUNT <= nis_pozicioni) return -1;

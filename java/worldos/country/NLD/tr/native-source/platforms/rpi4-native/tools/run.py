@@ -9,6 +9,6 @@ if __name__ == '__main__':
     program_Launcher.run_module('yürütmek_komut', run_name='__main__', alter_sys=True)
 else:
     gerçekleme = AL_değer.import_module('yürütmek_komut')
-    eşleme_değer = {'supported': '지원목록', 'parser': 'ayrıştırıcı', 'qemu': '모의기계', 'run_desktop': 'çalıştırma_Masaüstü', 'main': 'çalıştır', 'host': 'konak', 'status': 'Durum_değer', 'NetworkBridge': 'köprü_3de4fe3a', 'ROOT': 'işlem_kök', 'bridge': 'köprü', 'loader': 'yükleyici', 'base': 'Arka_Plan_değer', 'options': 'Seçenekler', 'binary': 'ikili', 'args': 'bağımsız_değişken_DİZİ', 'command': 'komut'}
+    eşleme_değer = {'supported': 'desteklenenÖzellikler', 'parser': 'ayrıştırıcı', 'qemu': 'SahteMakine', 'run_desktop': 'çalıştırma_Masaüstü', 'main': 'çalıştır', 'host': 'konak', 'status': 'Durum_değer', 'NetworkBridge': 'köprü_3de4fe3a', 'ROOT': 'işlem_kök', 'bridge': 'köprü', 'loader': 'yükleyici', 'base': 'Arka_Plan_değer', 'options': 'Seçenekler', 'binary': 'ikili', 'args': 'bağımsız_değişken_DİZİ', 'command': 'komut'}
     for Önceki_öğe, geçerli_öğe in eşleme_değer.items():
         if hasattr(gerçekleme, geçerli_öğe): globals()[Önceki_öğe] = getattr(gerçekleme, geçerli_öğe)

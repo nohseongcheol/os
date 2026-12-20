@@ -21,19 +21,19 @@ def ruith():
               'kernel_sha256': hashlib.sha256((tilg_freumh / 'build/kernel8.img').read_bytes()).hexdigest()}
     대화기록 = bytearray()
     자바원문 = tomhas_dàta / '꾸러미시험.java'
-    자바원문.write_text('public class 꾸러미시험 { public static void main(String[] 인수) throws Exception { 한국어.자체.출력.sgrìobh_loidhne("JAR gnìomhaich_àithne: " + 인수[0]); 한국어.자체.faidhle.sgrìobh("jar.txt", "자체 eitean_VALUE faidhle"); 한국어.자체.출력.sgrìobh_loidhne(한국어.자체.faidhle.읽기("jar.txt")); } }', encoding='utf-8')
+    자바원문.write_text('public class 꾸러미시험 { public static void main(String[] Argamaidean) throws Exception { 한국어.자체.às_chur.sgrìobh_loidhne("JAR gnìomhaich_àithne: " + Argamaidean[0]); 한국어.자체.faidhle.sgrìobh("jar.txt", "자체 eitean_VALUE faidhle"); 한국어.자체.às_chur.sgrìobh_loidhne(한국어.자체.faidhle.읽기("jar.txt")); } }', encoding='utf-8')
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(tilg_freumh/'build/java-library/classes'), '-d', str(tomhas_dàta), str(자바원문)])
     taisg = io.BytesIO()
     with zipfile.ZipFile(taisg, 'w', zipfile.ZIP_DEFLATED) as 자바꾸러미:
         자바꾸러미.writestr('META-INF/MANIFEST.MF', 'Manifest-Version: 1.0\r\nMain-Class: 꾸러미시험\r\n\r\n')
         자바꾸러미.write(str(tomhas_dàta/'꾸러미시험.class'), '꾸러미시험.class')
     with socket.socket() as 임시자원:
-        임시자원.bind(('127.0.0.1', 0)); 접속번호 = 임시자원.getsockname()[1]
+        임시자원.bind(('127.0.0.1', 0)); Àireamh_a_phuirt = 임시자원.getsockname()[1]
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1', 0)); frithealaiche_sruth_port = 임시자원.getsockname()[1]
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as 임시자원:
         임시자원.bind(('127.0.0.1', 0)); 서버전문접속번호 = 임시자원.getsockname()[1]
-    with lìonra_drochaid(접속번호, ['tcp:{}:9300'.format(frithealaiche_sruth_port), 'udp:{}:9301'.format(서버전문접속번호)], glac=True) as drochaid:
+    with lìonra_drochaid(Àireamh_a_phuirt, ['tcp:{}:9300'.format(frithealaiche_sruth_port), 'udp:{}:9301'.format(서버전문접속번호)], glac=True) as drochaid:
         Pròiseas = subprocess.Popen(àithne() + ['-display', 'none', '-monitor', 'none', '-serial', 'stdio'] + drochaid.전달인수(),
                                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
         roghnaichear = selectors.DefaultSelector(); roghnaichear.register(Pròiseas.stdout, selectors.EVENT_READ)
@@ -51,7 +51,7 @@ def ruith():
             Pròiseas.stdin.write(loidhne.encode() + b'\n'); Pròiseas.stdin.flush(); return 수신하기()
         try:
             수신하기(); assert 'FTP listening' in slige('ftpd start')
-            faidhle_tar_chur_ceangal = ftplib.FTP(); faidhle_tar_chur_ceangal.encoding = 'utf-8'; faidhle_tar_chur_ceangal.connect('127.0.0.1', 접속번호, timeout=20); faidhle_tar_chur_ceangal.login()
+            faidhle_tar_chur_ceangal = ftplib.FTP(); faidhle_tar_chur_ceangal.encoding = 'utf-8'; faidhle_tar_chur_ceangal.connect('127.0.0.1', Àireamh_a_phuirt, timeout=20); faidhle_tar_chur_ceangal.login()
             payload_dàta = bytes(range(256)) * 32
             faidhle_tar_chur_ceangal.storbinary('STOR binary.dat', io.BytesIO(payload_dàta))
             tomhas = bytearray(); faidhle_tar_chur_ceangal.retrbinary('RETR binary.dat', tomhas.extend)
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] tùs = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<tùs.length;i++) if (CONNECT.getInputStream().read() != (tùs[i]&255)) throw new RuntimeException("TCP mismatch");
  CONNECT.close();
- DatagramSocket 종단 = 한국어.자체.통신.fosgail(0); 한국어.자체.통신.TIMEOUT(종단, 500);
- 한국어.자체.통신.cuir(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!한국어.자체.통신.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket 종단 = 한국어.자체.Conaltradh.fosgail(0); 한국어.자체.Conaltradh.TIMEOUT(종단, 500);
+ 한국어.자체.Conaltradh.cuir(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!한국어.자체.Conaltradh.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  종단.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(tilg_freumh/'build/java-library/classes'),'-d',str(tomhas_dàta),str(통신원문)])
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             SMS=수신하기();assert 'INBOUND TCP UDP PASS' in SMS and 'exit 0' in SMS,SMS
             dearbhadh_aithisg['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             faidhle_tar_chur_ceangal.delete('서버시험.class')
-            treòrachadh_SEQUENCE = 'public class 빛 { public static void main(String[] 인수) throws Exception { int SUM_VALUE = 0; int 수 = 1; while (수 <= 10) { SUM_VALUE = SUM_VALUE + 수; 수 = 수 + 1; } 한국어.자체.출력.수쓰기(SUM_VALUE); 한국어.자체.faidhle.sgrìobh("aot.txt", "한글 AOT faidhle 😀"); 한국어.자체.출력.sgrìobh_loidhne(한국어.자체.faidhle.읽기("aot.txt")); } }'
+            treòrachadh_SEQUENCE = 'public class 빛 { public static void main(String[] Argamaidean) throws Exception { int SUM_VALUE = 0; int 수 = 1; while (수 <= 10) { SUM_VALUE = SUM_VALUE + 수; 수 = 수 + 1; } 한국어.자체.às_chur.수쓰기(SUM_VALUE); 한국어.자체.faidhle.sgrìobh("aot.txt", "한글 AOT faidhle 😀"); 한국어.자체.às_chur.sgrìobh_loidhne(한국어.자체.faidhle.읽기("aot.txt")); } }'
             faidhle_tar_chur_ceangal.storbinary('STOR 빛.java', io.BytesIO(treòrachadh_SEQUENCE.encode()))
             SMS = slige('javac 빛.java'); assert 'exit 0' in SMS and 'Compiled:' in SMS, SMS
             SMS = slige('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in SMS and 'exit 0' in SMS, SMS
@@ -170,9 +170,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             stadaigeach_tùs.write_text('''public class 정적시험 {
  static int tilg_freumh = 3;
  static int SUM_VALUE(int n) { return n == 0 ? 0 : n + SUM_VALUE(n-1); }
- public static void main(String[] 인수) {
+ public static void main(String[] Argamaidean) {
   int[] VALUE = new int[] {tilg_freumh, SUM_VALUE(10)};
-  System.out.println(VALUE[0] + VALUE[1]); System.out.println(인수[0]);
+  System.out.println(VALUE[0] + VALUE[1]); System.out.println(Argamaidean[0]);
  }
 }''',encoding='utf-8')
             subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-d',str(tomhas_dàta),str(stadaigeach_tùs)])

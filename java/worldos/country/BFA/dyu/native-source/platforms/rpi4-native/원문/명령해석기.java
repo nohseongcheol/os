@@ -7,14 +7,14 @@ public final class 명령해석기 {
     static boolean 앞줄;
     static void 원바이트(int 값) { 보드.직렬쓰기(값); }
     static int 줄읽기() { return 줄편집.읽기(); }
-    static boolean 나누기(int 크기) {
+    static boolean 나누기(int Kundama) {
         int 위치 = 0, 끝 = 0; 토큰수 = 0;
-        while (위치 < 크기) {
-            while (위치 < 크기 && (줄[위치] == 32 || 줄[위치] == 9)) 위치++;
-            if (위치 == 크기) break;
+        while (위치 < Kundama) {
+            while (위치 < Kundama && (줄[위치] == 32 || 줄[위치] == 9)) 위치++;
+            if (위치 == Kundama) break;
             if (토큰수 == 16) { 단말.쓰기("명령 해석: 인수가 너무 많습니다\n"); return false; }
             시작점[토큰수] = 끝; int 인용 = 0;
-            while (위치 < 크기) {
+            while (위치 < Kundama) {
                 int 값 = 줄[위치++];
                 if (인용 == 0 && (값 == 32 || 값 == 9)) break;
                 if (값 == 인용) { 인용 = 0; continue; }
@@ -54,7 +54,7 @@ public final class 명령해석기 {
         int 결과 = 경로(1); if (결과 < 0) { 오류(결과); return; }
         int 파일 = 기억파일.열기(0); if (파일 < 0) { 오류(파일); return; }
         while (true) { int 값 = 기억파일.읽기(파일); if (값 == 256) break; if (값 < 0) { 오류(값); break; } 원바이트(값); }
-        기억파일.닫기(파일); 단말.문자(10);
+        기억파일.Ka_datugu(파일); 단말.문자(10);
     }
     static void 편집() {
         if (토큰수 != 2) { 단말.쓰기("사용법: edit 파일\n"); return; }
@@ -62,20 +62,20 @@ public final class 명령해석기 {
         편집이름길이 = 길이[1];
         for (int 반복자리 = 0; 반복자리 < 편집이름길이; 반복자리++) 편집이름[반복자리] = 토큰[시작점[1] + 반복자리];
         단말.쓰기("EDIT: 파일 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
-        int 크기 = 0;
+        int Kundama = 0;
         while (true) {
             단말.쓰기("edit> "); int 입력 = 줄읽기();
             if (입력 < 0) { 단말.쓰기("EDIT CANCELLED\n"); return; }
             if (입력 == 1 && 줄[0] == '.') break;
-            if (입력 + 1 > 편집내용.length - 크기) { 단말.쓰기("EDIT CANCELLED: file too large\n"); return; }
-            for (int 반복자리 = 0; 반복자리 < 입력; 반복자리++) 편집내용[크기++] = 줄[반복자리];
-            편집내용[크기++] = 10;
+            if (입력 + 1 > 편집내용.length - Kundama) { 단말.쓰기("EDIT CANCELLED: file too large\n"); return; }
+            for (int 반복자리 = 0; 반복자리 < 입력; 반복자리++) 편집내용[Kundama++] = 줄[반복자리];
+            편집내용[Kundama++] = 10;
         }
         기억파일.경로시작(편집이름길이);
         for (int 반복자리 = 0; 반복자리 < 편집이름길이; 반복자리++) 기억파일.경로바이트(반복자리, 편집이름[반복자리]);
         int 파일 = 기억파일.열기(577); if (파일 < 0) { 오류(파일); return; }
-        for (int 반복자리 = 0; 반복자리 < 크기; 반복자리++) 기억파일.쓰기(파일, 편집내용[반복자리]);
-        기억파일.닫기(파일); 단말.쓰기("SAVED "); 단말.수(크기); 단말.쓰기("바이트(주기억 파일)\n");
+        for (int 반복자리 = 0; 반복자리 < Kundama; 반복자리++) 기억파일.쓰기(파일, 편집내용[반복자리]);
+        기억파일.Ka_datugu(파일); 단말.쓰기("SAVED "); 단말.수(Kundama); 단말.쓰기("바이트(주기억 파일)\n");
     }
     static int 십육(int 값) {
         if (값 >= '0' && 값 <= '9') return 값 - '0';
@@ -88,7 +88,7 @@ public final class 명령해석기 {
         int 결과 = 경로(1); if (결과 < 0) { 오류(결과); return; }
         if (!넣기) {
             int 파일 = 기억파일.열기(0); if (파일 < 0) { 오류(파일); return; }
-            단말.쓰기("HEX BEGIN "); 단말.수(기억파일.크기(파일)); 단말.문자(10);
+            단말.쓰기("HEX BEGIN "); 단말.수(기억파일.Kundama(파일)); 단말.문자(10);
             int 항목수 = 0;
             while (true) {
                 int 값 = 기억파일.읽기(파일); if (값 < 0 || 값 == 256) break;
@@ -96,12 +96,12 @@ public final class 명령해석기 {
                 if (++항목수 % 32 == 0) 단말.문자(10);
             }
             if (항목수 % 32 != 0) 단말.문자(10);
-            기억파일.닫기(파일); 단말.쓰기("HEX END\n"); return;
+            기억파일.Ka_datugu(파일); 단말.쓰기("HEX END\n"); return;
         }
         편집이름길이 = 길이[1];
         for (int 반복자리 = 0; 반복자리 < 편집이름길이; 반복자리++) 편집이름[반복자리] = 토큰[시작점[1] + 반복자리];
         단말.쓰기("LOAD: 두 자리씩 십육진수를 입력하세요. .은 보존, Ctrl-C는 취소합니다\n");
-        int 크기 = 0;
+        int Kundama = 0;
         while (true) {
             단말.쓰기("hex> "); int 입력 = 줄읽기();
             if (입력 < 0) { 단말.쓰기("LOAD CANCELLED\n"); return; }
@@ -110,16 +110,16 @@ public final class 명령해석기 {
             for (int 반복자리 = 0; 반복자리 < 입력; 반복자리++) {
                 if (줄[반복자리] == 32 || 줄[반복자리] == 9) continue;
                 int 값 = 십육(줄[반복자리]);
-                if (값 < 0 || 크기 >= 편집내용.length) { 단말.쓰기("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
-                if (앞 < 0) 앞 = 값; else { 편집내용[크기++] = 앞 * 16 + 값; 앞 = -1; }
+                if (값 < 0 || Kundama >= 편집내용.length) { 단말.쓰기("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
+                if (앞 < 0) 앞 = 값; else { 편집내용[Kundama++] = 앞 * 16 + 값; 앞 = -1; }
             }
             if (앞 >= 0) { 단말.쓰기("LOAD CANCELLED: 한 바이트를 이루는 두 자리가 필요합니다\n"); return; }
         }
         기억파일.경로시작(편집이름길이);
         for (int 반복자리 = 0; 반복자리 < 편집이름길이; 반복자리++) 기억파일.경로바이트(반복자리, 편집이름[반복자리]);
         int 파일 = 기억파일.열기(577); if (파일 < 0) { 오류(파일); return; }
-        for (int 반복자리 = 0; 반복자리 < 크기; 반복자리++) 기억파일.쓰기(파일, 편집내용[반복자리]);
-        기억파일.닫기(파일); 단말.쓰기("LOADED "); 단말.수(크기); 단말.쓰기("바이트(주기억 파일)\n");
+        for (int 반복자리 = 0; 반복자리 < Kundama; 반복자리++) 기억파일.쓰기(파일, 편집내용[반복자리]);
+        기억파일.Ka_datugu(파일); 단말.쓰기("LOADED "); 단말.수(Kundama); 단말.쓰기("바이트(주기억 파일)\n");
     }
     static int 도구(int 번호) {
         return 도구시작(번호, 1);
@@ -154,7 +154,7 @@ public final class 명령해석기 {
         int 처리값 = 경로(0); if (처리값 < 0) return 처리값;
         int 파일 = 기억파일.열기(0); if (파일 < 0) return 파일;
         int 첫값 = 기억파일.읽기(파일), 바이트값 = 기억파일.읽기(파일), 문자값 = 기억파일.읽기(파일), 뒷값 = 기억파일.읽기(파일);
-        기억파일.닫기(파일);
+        기억파일.Ka_datugu(파일);
         if (첫값 == 127 && 바이트값 == 'E' && 문자값 == 'L' && 뒷값 == 'F') return 1;
         if (첫값 == 'P' && 바이트값 == 'K' && 문자값 == 3 && 뒷값 == 4) return 2;
         return 0;
@@ -180,7 +180,7 @@ public final class 명령해석기 {
                 for (int 항목수 = 수 - 1; 항목수 > 0; 항목수--) 글바이트(파일, 0x80 | ((문자값 >> (6 * (항목수 - 1))) & 63));
             }
         }
-        기억파일.닫기(파일);
+        기억파일.Ka_datugu(파일);
     }
     static void 한글도움말() {
         단말.쓰기("F9 / Shift+Space: [EN] ↔ [dyu]\n");
@@ -212,12 +212,12 @@ public final class 명령해석기 {
         int 파일 = 기억파일.열기(193); if (파일 == -17) return 0; if (파일 < 0) return 파일;
         for (int 반복자리 = 0; 반복자리 < 자료.length(); 반복자리 += 2) {
             처리값 = 기억파일.쓰기(파일, 십육(자료.charAt(반복자리)) * 16 + 십육(자료.charAt(반복자리 + 1)));
-            if (처리값 < 0) { 기억파일.닫기(파일); return 처리값; }
+            if (처리값 < 0) { 기억파일.Ka_datugu(파일); return 처리값; }
         }
-        return 기억파일.닫기(파일);
+        return 기억파일.Ka_datugu(파일);
     }
-    static void 도움말() {
-        체계도구.도움말();
+    static void Dɛmɛ() {
+        체계도구.Dɛmɛ();
         단말.쓰기("sshd / 보안셸 start|stop|status: SSH :22 (user, 장치별 암호)\n");
         단말.쓰기("vncd / 원격화면 start|stop|status: VNC :5900 (장치별 암호)\n");
         단말.쓰기("SSH는 기존 콘솔 공유. RDP 서버는 아직 지원하지 않습니다.\n");
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.쓰기("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.쓰기("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.쓰기("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.쓰기("모서리 + 왼쪽 버튼 끌기: 터미널 크기 변경; terminal size: 열/행\n");
+        단말.쓰기("모서리 + 왼쪽 버튼 끌기: 터미널 Kundama 변경; terminal size: 열/행\n");
         단말.쓰기("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.쓰기("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.쓰기("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -257,7 +257,7 @@ public final class 명령해석기 {
             int 상태=보드.원격제어(종류,동작);
             if(상태<0)오류(상태);else 단말.쓰기(보드.원격제어(종류,2)>0?"RUNNING\n":"STOPPED\n");return;
         }
-        if (같음(0, "help") || 같음(0, "h")) { if (같음(1, "ko") || 같음(1, "input")) 한글도움말(); else 도움말(); }
+        if (같음(0, "help") || 같음(0, "h")) { if (같음(1, "ko") || 같음(1, "input")) 한글도움말(); else Dɛmɛ(); }
         else if (같음(0, "info") || 같음(0, "i")) 핵심.정보();
         else if (같음(0, "pwd")) { 기억파일.현재쓰기(); 단말.문자(10); }
         else if (같음(0, "cd")) {
@@ -311,7 +311,7 @@ public final class 명령해석기 {
         else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = 도구(15); 결과 = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.쓰기("exit "); 단말.수(처리값); 단말.문자(10); } }
         else if (같음(0, "jaot")) { int 처리값 = 도구(16); 결과 = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.쓰기("exit "); 단말.수(처리값); 단말.문자(10); } }
         else if (같음(0, "terminal")) {
-            if (같음(1, "size")) { int 크기 = 보드.터미널(13); 단말.쓰기("TERMINAL SIZE "); 단말.수(크기 & 65535); 단말.문자('x'); 단말.수(크기 >>> 16); 단말.문자(10); }
+            if (같음(1, "size")) { int Kundama = 보드.터미널(13); 단말.쓰기("TERMINAL SIZE "); 단말.수(Kundama & 65535); 단말.문자('x'); 단말.수(Kundama >>> 16); 단말.문자(10); }
             else 터미널(false);
         }
         else if (같음(0, "gui") || 같음(0, "v")) { 보드.터미널(9); 화면마당.실행(); }
@@ -331,9 +331,9 @@ public final class 명령해석기 {
         }
         else if (같음(0, "samples")) { 꾸러미.준비(); 단말.쓰기("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
-            int 언어 = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (토큰수 != 2 || 언어 < 0) 단말.쓰기("example java|c|python: 출력, 파일, 네트워크, 그래픽, Java Swing 창 예제\n");
-            else { int 처리값 = 예제꾸러미.설치(언어); if (처리값 < 0) { 오류(처리값); if (처리값 == -28) 단말.쓰기("RAM full: remove unused files, then retry example\n"); } else 단말.쓰기("EXAMPLES READY /example (existing files kept)\n"); }
+            int kan = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
+            if (토큰수 != 2 || kan < 0) 단말.쓰기("example java|c|python: 출력, 파일, 네트워크, 그래픽, Java Swing 창 예제\n");
+            else { int 처리값 = 예제꾸러미.설치(kan); if (처리값 < 0) { 오류(처리값); if (처리값 == -28) 단말.쓰기("RAM full: remove unused files, then retry example\n"); } else 단말.쓰기("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {
             int 형식 = 실행형식();
@@ -346,16 +346,16 @@ public final class 명령해석기 {
     }
     public static void 실행() {
         꾸러미.준비();
-        for (int 언어 = 0; 언어 < 3; 언어++) { int 처리값 = 예제꾸러미.설치(언어); if (처리값 < 0) 오류(처리값); }
-        도움말();
+        for (int kan = 0; kan < 3; kan++) { int 처리값 = 예제꾸러미.설치(kan); if (처리값 < 0) 오류(처리값); }
+        Dɛmɛ();
         while (true) {
             창세션.처리(); if (창세션.재개()) continue;
-            if (!창세션.이어읽기) 단말.쓰기("jkoros-native> "); 줄편집.명령줄 = true; 보드.원격대기(1); int 크기 = 줄읽기(); 보드.원격대기(0); 줄편집.명령줄 = false;
-            if (크기 == -3) continue;
-            if (크기 == -2) 단말.쓰기("명령 해석: 명령줄이 너무 깁니다\n");
-            if (크기 >= 0) { 셸문법.스크립트끝 = false; 셸문법.실행(줄, 0, 크기, 0); } else 셸문법.상태 = 130;
+            if (!창세션.이어읽기) 단말.쓰기("jkoros-native> "); 줄편집.명령줄 = true; 보드.원격대기(1); int Kundama = 줄읽기(); 보드.원격대기(0); 줄편집.명령줄 = false;
+            if (Kundama == -3) continue;
+            if (Kundama == -2) 단말.쓰기("명령 해석: 명령줄이 너무 깁니다\n");
+            if (Kundama >= 0) { 셸문법.스크립트끝 = false; 셸문법.실행(줄, 0, Kundama, 0); } else 셸문법.상태 = 130;
             보드.원격명령끝(셸문법.상태);
-            줄편집.크기 = 줄편집.커서 = 줄편집.창시작 = 0;
+            줄편집.Kundama = 줄편집.커서 = 줄편집.창시작 = 0;
         }
     }
 }

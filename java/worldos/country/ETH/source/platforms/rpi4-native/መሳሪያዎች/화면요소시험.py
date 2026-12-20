@@ -7,7 +7,7 @@ from ፈጽም_ትእዛዝ import አሳይ_ስር,ትእዛዝ
 def ማስኬጃ():
     መድረሻ_እሴት_በቦታ_አስቀመጠ=አሳይ_ስር/'build/verification/swing';መድረሻ_እሴት_በቦታ_አስቀመጠ.mkdir(parents=True,exist_ok=True)
     መደብ_ዱካ=አሳይ_ስር/'build/verification/new-java';መደብ_ዱካ.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(አሳይ_ስር/'dist/jkoros-native-korean.jar'),'-d',str(መደብ_ዱካ),str(አሳይ_ስር/'시험/자바/스윙시험.java'),str(አሳይ_ስር/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(አሳይ_ስር/'dist/jkoros-native-korean.jar'),'-d',str(መደብ_ዱካ),str(አሳይ_ስር/'시험/ጃቫ/스윙시험.java'),str(አሳይ_ስር/'시험/ጃቫ/한글창시험.java')])
     ማረጋገጥ_ዘገባ={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((አሳይ_ስር/'build/kernel8.img').read_bytes()).hexdigest()};መዝግብ_ረድፍ=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

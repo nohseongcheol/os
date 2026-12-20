@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ڕاستەکی_دەیتا raspi4b 부팅, UART 입력, 재실행, framebuffer 픽셀을 검사한다."""
+"""ڕاستەکی_دەیتا raspi4b 부팅, UART تێخستە, 재실행, framebuffer 픽셀을 검사한다."""
 import hashlib
 import json
 from pathlib import Path
@@ -47,16 +47,16 @@ def ڕادان():
                        '안녕하세요 · 日本語 · العربية · 😀'.encode('utf-8'), b'NATIVE READY']
             for 확인표시 in 확인표시들:
                 assert 확인표시 in 대화기록, 확인표시
-            # GTK 없는 현재 호스트에서도 VNC로 ڕاستەکی_دەیتا GUI를 볼 수 있어야 한다.
+            # GTK 없는 현재 호스트에서도 VNC로 ڕاستەکی_دەیتا GUI를 볼 زمارە 있어야 한다.
             with socket.socket(socket.AF_UNIX) as 화면접속자:
                 화면접속자.settimeout(5); 화면접속자.connect(str(Path(작업경로) / 'vnc.sock'))
                 def 정확한값(گۆڕینی_ئەندازە):
-                    결과 = b''
-                    while len(결과) < گۆڕینی_ئەندازە:
-                        조각 = 화면접속자.recv(گۆڕینی_ئەندازە - len(결과))
+                    ئەنجام = b''
+                    while len(ئەنجام) < گۆڕینی_ئەندازە:
+                        조각 = 화면접속자.recv(گۆڕینی_ئەندازە - len(ئەنجام))
                         if not 조각: raise AssertionError('VNC disconnected')
-                        결과 += 조각
-                    return 결과
+                        ئەنجام += 조각
+                    return ئەنجام
                 assert 정확한값(12) == b'RFB 003.008\n'
                 화면접속자.sendall(b'RFB 003.008\n')
                 assert 1 in 정확한값(정확한값(1)[0]); 화면접속자.sendall(b'\x01')
@@ -192,7 +192,7 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             توێکڵ('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             نگار_گوزەر = 출력결과 / 'java-framebuffer'; نگار_گوزەر.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(نگار_گوزەر), str(기준 / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(نگار_گوزەر), str(기준 / '시험/جاڤا/화면시험.java')])
             بار_کردن_فایله_کان('화면시험.class', (نگار_گوزەر / '화면시험.class').read_bytes())
             توێکڵ('java 화면시험', ['화면 کلیپ 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             توێکڵ('rm 화면시험.class', [])

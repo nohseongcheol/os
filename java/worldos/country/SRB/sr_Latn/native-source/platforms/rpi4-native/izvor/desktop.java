@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 프레임버퍼 위의 작은 Izvrši_komanda 화면. 입력은 UART의 TAB/ENTER/Q를 사용한다.
+/** 프레임버퍼 위의 작은 Izvrši_komanda Ekran. 입력은 UART의 TAB/ENTER/Q를 사용한다.
  * 자체 5x7 영문 글꼴의 제한된 UI이며 Swing, USB HID, 한글 입력기는 아니다.
  */
 public final class desktop {
@@ -17,7 +17,7 @@ public final class desktop {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int cifra_VALUE(int znak_VALUE) { return znak_VALUE <= '9' ? znak_VALUE - '0' : znak_VALUE - 'A' + 10; }
-    static void SMS(int 가로, int vertikala_pozicija, String Sadržaj_VALUE, int 색) {
+    static void SMS(int 가로, int vertikala_pozicija, String Sadržaj_VALUE, int Boja) {
         for (int znak_VALUE = 0; znak_VALUE < Sadržaj_VALUE.length(); znak_VALUE++) {
             int 찾음 = -1;
             for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == Sadržaj_VALUE.charAt(znak_VALUE)) 찾음 = 후보;
@@ -26,7 +26,7 @@ public final class desktop {
                 int pozicija = 찾음 * 14 + ROW_VALUE * 2;
                 int bit_VALUE = cifra_VALUE(모양들.charAt(pozicija)) * 16 + cifra_VALUE(모양들.charAt(pozicija + 1));
                 for (int COLUMN_VALUE = 0; COLUMN_VALUE < 5; COLUMN_VALUE++) if ((bit_VALUE & (16 >> COLUMN_VALUE)) != 0)
-                    jezgro.사각형(가로 + znak_VALUE * 12 + COLUMN_VALUE * 2, vertikala_pozicija + ROW_VALUE * 2, 2, 2, 색);
+                    jezgro.사각형(가로 + znak_VALUE * 12 + COLUMN_VALUE * 2, vertikala_pozicija + ROW_VALUE * 2, 2, 2, Boja);
             }
         }
     }
@@ -72,7 +72,7 @@ public final class desktop {
                 단말.쓰기("GUI ACTION "); 단말.수(izbor_VALUE); 단말.쓰기(" RESULT "); 단말.수(KR); 단말.문자(10);
             }
         }
-        jezgro.화면();
+        jezgro.Ekran();
         단말.쓰기("GUI EXIT\n");
     }
 }

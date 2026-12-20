@@ -4,6 +4,6 @@ package বাংলা.নিজ;
 /** 한국어로 ঘোষণা·던지기·잡기를 할 수 있는 ব্যতিক্রম. */
 public class ব্যতিক্রম extends java.lang.Exception {
     public ব্যতিক্রম() { super(); }
-    public ব্যতিক্রম(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public ব্যতিক্রম(String বিবরণ) { super(বিবরণ); }
+    public String বিবরণ() { return getMessage(); }
 }

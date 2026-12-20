@@ -16,7 +16,7 @@ public class Hanyar_sadarwa {
             입력흐름 입력 = Haɗi.입력();
             출력.수쓰기(입력.Yi_Karatu());
         } catch (대기시간초과예외 Kuskure) {
-            출력.Rubuta_Layi(Kuskure.설명());
+            출력.Rubuta_Layi(Kuskure.Kwatanci());
         } finally {
             Haɗi.Rufe();
         }
@@ -31,13 +31,13 @@ Mai_anfani_da_kwamfuta 예제에서 직접 호출할 필요가 없다. `try/catc
 
 | Aji_Daraja | 한국어 호출 |
 |---|---|
-| haɗi | `Buɗe(imel, lambar_kafa)`, `입력()`, `출력()`, `대기시간(밀리초)`, `lambar_kafa()`, `na_gida_lambar_kafa()`, `연결됨()`, `닫힘()`, `Rufe()` |
-| 수신창구 | `Buɗe(lambar_kafa)`, `받기()`, `lambar_kafa()`, `대기시간(밀리초)`, `닫힘()`, `Rufe()` |
+| haɗi | `Buɗe(imel, lambar_kafa)`, `입력()`, `출력()`, `대기시간(millisakan)`, `lambar_kafa()`, `na_gida_lambar_kafa()`, `연결됨()`, `닫힘()`, `Rufe()` |
+| 수신창구 | `Buɗe(lambar_kafa)`, `받기()`, `lambar_kafa()`, `대기시간(millisakan)`, `닫힘()`, `Rufe()` |
 | 입력흐름 | `Yi_Karatu()`, `Yi_Karatu(byte[])`, `Yi_Karatu(byte[], Tafiyar_da, Tsawo_Daraja)`, `Rufe()` |
 | 출력흐름 | `Yi_Rubutu(int)`, `Yi_Rubutu(byte[])`, `Yi_Rubutu(byte[], Tafiyar_da, Tsawo_Daraja)`, `내보내기()`, `Rufe()` |
-| 전문통로 | `Buɗe(lambar_kafa)`, `Aika(imel, lambar_kafa, SMS)`, `받기()`, `대기시간(밀리초)`, `lambar_kafa()`, `닫힘()`, `Rufe()` |
+| 전문통로 | `Buɗe(lambar_kafa)`, `Aika(imel, lambar_kafa, SMS)`, `받기()`, `대기시간(millisakan)`, `lambar_kafa()`, `닫힘()`, `Rufe()` |
 | 연결통신 | `Buɗe(...)`, `수신열기(...)`는 위 한국어 객체를 반환 |
-| 검사 | `참인지(Yanayi, 까닭)` |
+| 검사 | `참인지(Yanayi, sila)` |
 
 TCP 입력은 한 번에 요청한 모든 바이트가 도착한다고 가정하지 않는다.
 `Yi_Karatu()`의 Fayil 끝은 -1, TSARI_Daraja 읽기의 반환값은 Na_hakika_Tarin_bayani 읽은 길이다.
@@ -50,8 +50,8 @@ UDP 전문은 현재 자체 커널에서 512바이트까지 받으며, 주소는
 
 ## 한국어 banbanchi
 
-모든 아래 클래스는 Tanadaddiyar_daraja 생성자, `새예외("설명")` 형태의 Zare_Daraja 생성자와
-`설명()`을 제공한다. Na_hakika_Tarin_bayani 생성 문법은 `new 대기시간초과예외("jira_Matsayi 끝")`이다.
+모든 아래 클래스는 Tanadaddiyar_daraja 생성자, `새예외("Kwatanci")` 형태의 Zare_Daraja 생성자와
+`Kwatanci()`을 제공한다. Na_hakika_Tarin_bayani 생성 문법은 `new 대기시간초과예외("jira_Matsayi 끝")`이다.
 
 | 한국어 banbanchi | 상위 Aji_Daraja / 용도 |
 |---|---|
@@ -92,7 +92,7 @@ banbanchi 유형은 기존 Java 규약을 따른다.
 cd /home/user/jkoros/platforms/rpi4-native
 make Gina_na_ura
 javac --release 8 -encoding UTF-8 -cp dist/jkoros-native-korean.jar \
-  -d build/한국어사용 시험/자바/한국어통신시험.java
+  -d build/한국어사용 시험/Java_programming_language/한국어통신시험.java
 python3 Kaya/gudanar_Fayil.py build/한국어사용/한국어통신시험.class
 make test-jvm
 ```
@@ -111,7 +111,7 @@ tushe_Li_irabin_tarin_bayanai 명명 원칙은 [명명 README_eb81d7d9](../명�
 ## Swing taga 예제
 
 `/example/java/창예제.java`와 컴파일된 `.class`가 부팅 시 준비된다.
-`cd /example/java` 다음 `java 창예제`로 연다. Suna 입력, 인사하기 버튼,
+`cd /example/java` Na_gaba `java 창예제`로 연다. Suna 입력, 인사하기 버튼,
 인사말과 Danna_Daraja 횟수 Wartsakewa, X 닫기를 지원한다.
 
 | 기능 | 한국어 직접 API |
@@ -152,7 +152,7 @@ public class 가닥예제 implements 실행할일 {
 
 `example/java`의 다섯 소스는 예약어·리터럴 외 식별자를 한국어로 작성한다.
 TSARI_Daraja 인수 대신 `실행인수`, 길이는 `문자.바이트수`를 사용한다.
-표준 Java의 `main(String[])`도 계속 지원한다. 둘 다 정의되어 있으면
+표준 Java의 `main(String[])`도 Ci_gaba 지원한다. biyu 다 정의되어 있으면
 자체 실행기는 인수 없는 `Tafiyar_da()`을 우선한다.
 기존 한국어 화면 래퍼의 표준 `Component`/`Runnable`/`ActionListener` 인수와
 `작업.Tafiyar_da(Runnable)`을 사용하던 코드는 새 한국어 계약으로 수정하고 재컴파일한다.

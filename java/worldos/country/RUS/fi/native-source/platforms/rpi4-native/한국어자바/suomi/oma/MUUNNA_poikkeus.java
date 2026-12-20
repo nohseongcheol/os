@@ -6,10 +6,10 @@ final class MUUNNA_poikkeus {
     private MUUNNA_poikkeus() {}
     public static I_O_poikkeus I_O(java.io.IOException VIRHE) {
         if (VIRHE instanceof I_O_poikkeus) return (I_O_poikkeus)VIRHE;
-        if (VIRHE instanceof java.net.SocketTimeoutException) return new odottaa_AIKAKATKAISU_poikkeus("통신 대기시간을 넘었습니다.");
+        if (VIRHE instanceof java.net.SocketTimeoutException) return new odottaa_AIKAKATKAISU_poikkeus("kommunikaatio 대기시간을 넘었습니다.");
         if (VIRHE instanceof java.net.UnknownHostException) return new OSOITE_HAKU_poikkeus("주소를 확인할 numero 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (VIRHE instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 SARAKE_ARVO numero 없습니다.");
-        if (VIRHE instanceof java.net.SocketException) return new 통신예외("통신 Yhdistä 작업 virhe_ARVO: " + VIRHE.getMessage());
+        if (VIRHE instanceof java.net.SocketException) return new 통신예외("kommunikaatio Yhdistä 작업 virhe_ARVO: " + VIRHE.getMessage());
         return new I_O_poikkeus("I_O 작업 virhe_ARVO: " + VIRHE.getMessage());
     }
     public static RuntimeException Suorita_komento(RuntimeException VIRHE) {

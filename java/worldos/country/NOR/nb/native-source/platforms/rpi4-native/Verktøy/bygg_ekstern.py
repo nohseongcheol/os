@@ -22,10 +22,10 @@ def åpne_ekstern(speile_rot, kompilator_verktøy, Arkiv_verktøy, Innstillinger
     Argumenter = Innstillinger + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', speile_rot / 'ekstern_VERDI_28edcfa1', '-I', Utgang, '-I', sikker_Shell,
                     '-I', passord_VERDI / 'inc', '-I', passord_VERDI / 'src', '-isystem', '/usr/include/newlib']
-    def BIND_deltaker(Navn, bane_Liste, 접두):
+    def BIND_deltaker(Navn, bane_Liste, Prefiks):
         목적들 = []
         for Sti in bane_Liste:
-            mål_VERDI = Utgang / (접두 + Sti.stem + '.o')
+            mål_VERDI = Utgang / (Prefiks + Sti.stem + '.o')
             Utfør_kommando([kompilator_verktøy] + Argumenter + ['-c', Sti, '-o', mål_VERDI])
             목적들.append(mål_VERDI)
         with tempfile.TemporaryDirectory(dir=str(Utgang)) as 임시:

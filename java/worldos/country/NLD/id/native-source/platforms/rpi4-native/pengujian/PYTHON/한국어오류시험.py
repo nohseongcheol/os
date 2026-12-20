@@ -7,7 +7,7 @@ try:
         raise AssertionError("비어 있는 전문 대기에서 예외가 필요합니다.")
     except sistem_kesalahan as galat:
         assert galat.INDEX == 다시시도오류
-        assert galat.설명 == "sistem_operasi 작업에 실패했습니다."
+        assert galat.Deskripsi == "sistem_operasi 작업에 실패했습니다."
         keluaranTeks("Indonesia 전문 pengecualian periksa")
 finally:
     Tutup_jaringan(peserta)

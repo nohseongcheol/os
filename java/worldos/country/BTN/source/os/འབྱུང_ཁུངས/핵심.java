@@ -25,7 +25,7 @@ public final class 핵심 {
     public static void གཡོག_བཀོལ() {
         문자단말.준비();
         문자단말.བྲིས("JKOROS NATIVE JAVA\n");
-        문자단말.བྲིས("자바 기계어 커널 གཡོག_བཀོལ\n");
+        문자단말.བྲིས("Java 기계어 커널 གཡོག_བཀོལ\n");
         if (장치.부팅표식() != 0x2badb002) {
             문자단말.བྲིས("BAD MULTIBOOT MAGIC\n");
             장치.정지();

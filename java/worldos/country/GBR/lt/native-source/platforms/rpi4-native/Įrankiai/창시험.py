@@ -34,7 +34,7 @@ def Paleisti():
             기다리기(b'jkoros-native> ',0)
             apvalkalas('terminal');rodyklė_įvykis(.3)
             apvalkalas('mkdir first; cd first; export NAME=one')
-            siųsti('vi 첫째.py\n'.encode(),b'NORMAL')
+            siųsti('vi pi̇̀rmas.py\n'.encode(),b'NORMAL')
             siųsti('i값 = 21\nprint(VALUE * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             baigti_pokalbį_OFFSET=time.monotonic()+3
@@ -42,22 +42,22 @@ def Paleisti():
             siųsti(nuoroda_VALUE(1),b'TERMINAL FOCUS 2');rodyklė_įvykis(.2)
             assert b'/\r\n' in apvalkalas('pwd')
             apvalkalas('export NAME=two')
-            siųsti('vi 둘째.txt\n'.encode(),b'NORMAL')
+            siųsti('vi antras.txt\n'.encode(),b'NORMAL')
             siųsti('i두 번째 Langas\n'.encode(),b'INSERT')
             siųsti(spustelėti_mygtukas(180,12),b'TERMINAL FOCUS 1');rodyklė_įvykis(.2)
             komanda_MODE();siųsti(b':wq\r')
             assert b'one:/first' in apvalkalas('echo "$NAME:$PWD"')
-            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in apvalkalas('cat 첫째.py')
-            REZULTATAS=apvalkalas('python 첫째.py');assert b'42\r\n' in REZULTATAS,REZULTATAS
+            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in apvalkalas('cat pi̇̀rmas.py')
+            REZULTATAS=apvalkalas('python pi̇̀rmas.py');assert b'42\r\n' in REZULTATAS,REZULTATAS
             # Close the first shell with its actual title-bar X; second editor resumes.
             siųsti(spustelėti_mygtukas(560,63),b'TERMINAL FOCUS 2');rodyklė_įvykis(.2)
             komanda_MODE();siųsti(b':wq\r')
             assert b'two:/' in apvalkalas('echo "$NAME:$PWD"')
-            assert '두 번째 Langas'.encode() in apvalkalas('cat 둘째.txt')
+            assert '두 번째 Langas'.encode() in apvalkalas('cat antras.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            siųsti('vi 둘째.txt\n'.encode(),b'NORMAL');siųsti(b'xu',b'NORMAL')
+            siųsti('vi antras.txt\n'.encode(),b'NORMAL');siųsti(b'xu',b'NORMAL')
             siųsti(b'iX',b'INSERT');komanda_MODE();siųsti(b':q\r',b'Unsaved')
-            siųsti(b':q!\r');assert '두 번째 Langas'.encode() in apvalkalas('cat 둘째.txt')
+            siųsti(b':q!\r');assert '두 번째 Langas'.encode() in apvalkalas('cat antras.txt')
             siųsti(nuoroda_VALUE(1),b'TERMINAL FOCUS 1');rodyklė_įvykis(.2)
             siųsti(nuoroda_VALUE(1),b'TERMINAL FOCUS 3');rodyklė_įvykis(.2)
             siųsti(nuoroda_VALUE(1),b'TERMINAL FOCUS 4');rodyklė_įvykis(.2)

@@ -10,7 +10,7 @@ import 한국어.자체.입출력예외;
 
 public class 네트워크예제 {
     public static void གཡོག_བཀོལ() throws 입출력예외 {
-        // 호스트: python3 도구/예제되돌림.py --tcp-port 9000 --udp-port 9001
+        // 호스트: python3 ལག_ཆས_ཚུ/예제되돌림.py --tcp-port 9000 --udp-port 9001
         연결통로 མཐུད = 연결통로.ཁ_ཕྱེ("10.0.2.2", 문자.정수읽기(실행인수.བརྟག_ཞིབ(0)));
         try {
             མཐུད.대기시간(700);

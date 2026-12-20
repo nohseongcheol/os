@@ -16,7 +16,7 @@ public final class 핵심 {
     static int 촘촘분기(int 값) {
         switch (값) { case 0: return 9; case 1: return 12; case 2: return 17; case 3: return 20; default: return -1; }
     }
-    static int[] 배열돌려주기(int[] 배열) { return 배열; }
+    static int[] 배열돌려주기(int[] rêz) { return rêz; }
     static void 계산시험() {
         int 값 = 난수씨;
         확인(값 * 7 - 값 == 102 && 값 / 3 == 5 && 값 % 3 == 2, 1);
@@ -25,10 +25,10 @@ public final class 핵심 {
         확인(작은수 + 작은수 == 0 && -작은수 == 작은수, 3);
         확인((-값 >> 2) == -5 && (-값 >>> 2) == 1073741819 && (값 << 33) == 34, 4);
         확인((byte)(값 * 16) == 16 && (short)65535 == -1 && (char)마이너스 == 65535, 5);
-        int[] 배열 = new int[5];
-        for (int 반복자리 = 0; 반복자리 < 배열.length; 반복자리++) 배열[반복자리] = 반복자리 * 값;
-        배열[2]++;
-        확인(배열돌려주기(배열) == 배열 && 배열[2] == 35 && 배열[4] == 68, 6);
+        int[] rêz = new int[5];
+        for (int 반복자리 = 0; 반복자리 < rêz.length; 반복자리++) rêz[반복자리] = 반복자리 * 값;
+        rêz[2]++;
+        확인(배열돌려주기(rêz) == rêz && rêz[2] == 35 && rêz[4] == 68, 6);
         확인(분기(값 - 117) == 7 && 분기(값 - 15) == 9 && 분기(값) == 3 && 촘촘분기(값 - 15) == 17, 7);
         String 글 = "한글 😀";
         확인(글.length() == 5 && 글.charAt(0) == '한' && 글.charAt(3) == 0xd83d, 8);
@@ -61,9 +61,9 @@ public final class 핵심 {
         확인(작업합[1] == 155 && 작업합[2] == 265, 23);
         단말.쓰기("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int 세로, int 너비, int 높이, int 색) {
+    static void 사각형(int 가로, int 세로, int 너비, int 높이, int rang) {
         for (int 세로좌표 = 세로; 세로좌표 < 세로 + 높이; 세로좌표++)
-            for (int 가로좌표 = 가로; 가로좌표 < 가로 + 너비; 가로좌표++) 보드.화면점(가로좌표, 세로좌표, 색);
+            for (int 가로좌표 = 가로; 가로좌표 < 가로 + 너비; 가로좌표++) 보드.화면점(가로좌표, 세로좌표, rang);
     }
     static void 화면() {
         if (보드.화면준비() == 0) { 단말.쓰기("FRAMEBUFFER unavailable\n"); return; }

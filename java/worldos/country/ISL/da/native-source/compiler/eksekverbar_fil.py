@@ -33,7 +33,7 @@ def Hold_post_navn(path):
         elif tag == 15:
             r.Læse(3)
         else:
-            raise kompileringsfejl('알 tal 없는 konstant_VÆRDI 종류: ' + str(tag))
+            raise kompileringsfejl('알 tal 없는 konstant_VÆRDI art: ' + str(tag))
         i += 1
     r.Læse(2)
     try:

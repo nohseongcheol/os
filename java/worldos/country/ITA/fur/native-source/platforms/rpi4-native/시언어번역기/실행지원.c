@@ -10,8 +10,8 @@
 #include "resources.h"
 static int Erôr;
 int *__errno_location(void){return &Erôr;}
-void exit(int 상태){사용자호출(6,상태,0,0,0,0,0);for(;;){}}
-void __assert_fail(const char *검사식,const char *파일,unsigned 줄,const char *함수이름){fprintf(stderr,"cc assertion: %s %s:%u %s\n",검사식,파일,줄,함수이름);exit(1);}
+void exit(int Stât){사용자호출(6,Stât,0,0,0,0,0);for(;;){}}
+void __assert_fail(const char *검사식,const char *Figure,unsigned Rie,const char *함수이름){fprintf(stderr,"cc assertion: %s %s:%u %s\n",검사식,Figure,Rie,함수이름);exit(1);}
 size_t strlen(const char*문자열값){const char*자료위치=문자열값;while(*자료위치)자료위치++;return 자료위치-문자열값;}
 int strcmp(const char*첫째값,const char*둘째값){while(*첫째값&&*첫째값==*둘째값){첫째값++;둘째값++;}return (unsigned char)*첫째값-(unsigned char)*둘째값;}
 int strncmp(const char*첫째값,const char*둘째값,size_t 개수){while(개수--){unsigned char 가로좌표=*첫째값++,세로좌표=*둘째값++;if(가로좌표!=세로좌표)return 가로좌표-세로좌표;if(!가로좌표)return 0;}return 0;}
@@ -71,7 +71,7 @@ int open(const char*Nom,int 설정비트,...){
 }
 int close(int 파일기술자){if(파일기술자==100){출력열림=0;return 0;}if(파일기술자>=128&&파일기술자<152){열림[파일기술자-128].사용량=0;return 0;}intptr_t 반환값=사용자호출(4,파일기술자,0,0,0,0,0);if(반환값<0){Erôr=-반환값;return -1;}return 0;}
 long read(int 파일기술자,void*자료,size_t 개수){
-    if(파일기술자>=128&&파일기술자<152&&열림[파일기술자-128].사용량){int 순번=파일기술자-128;const 번역기자원*반환값=&번역기자원들[열림[순번].색인];size_t 왼쪽=반환값->Dimension-열림[순번].Posizion;if(개수>왼쪽)개수=왼쪽;memcpy(자료,반환값->자료+열림[순번].Posizion,개수);열림[순번].Posizion+=개수;return 개수;}
+    if(파일기술자>=128&&파일기술자<152&&열림[파일기술자-128].사용량){int 순번=파일기술자-128;const 번역기자원*반환값=&번역기자원들[열림[순번].색인];size_t çampe=반환값->Dimension-열림[순번].Posizion;if(개수>çampe)개수=çampe;memcpy(자료,반환값->자료+열림[순번].Posizion,개수);열림[순번].Posizion+=개수;return 개수;}
     intptr_t 반환값=사용자호출(2,파일기술자,(uintptr_t)자료,개수,0,0,0);if(반환값<0){Erôr=-반환값;return -1;}return 반환값;
 }
 long write(int 파일기술자,const void*자료,size_t 개수){
@@ -99,8 +99,8 @@ int fputs(const char*문자열값,FILE*파일항목){return fwrite(문자열값,
 static void 넣기(char*결과자료,size_t 용량한도,size_t*현재위치,char 문자값){if(*현재위치+1<용량한도)결과자료[*현재위치]=문자값;(*현재위치)++;}
 int vsnprintf(char*결과자료,size_t 용량한도,const char*서식,va_list 가변인수){
     size_t 현재위치=0;while(*서식){if(*서식!='%'){넣기(결과자료,용량한도,&현재위치,*서식++);continue;}서식++;
-        int 왼쪽=0,영값=0,대체값=0;while(*서식=='-'||*서식=='0'||*서식=='#'||*서식=='+'||*서식==' '){if(*서식=='-')왼쪽=1;if(*서식=='0')영값=1;if(*서식=='#')대체값=1;서식++;}
-        int 너비=0,정밀도=-1;if(*서식=='*'){너비=va_arg(가변인수,int);서식++;}else while(*서식>='0'&&*서식<='9')너비=너비*10+*서식++-'0';
+        int çampe=0,영값=0,대체값=0;while(*서식=='-'||*서식=='0'||*서식=='#'||*서식=='+'||*서식==' '){if(*서식=='-')çampe=1;if(*서식=='0')영값=1;if(*서식=='#')대체값=1;서식++;}
+        int Largjece=0,정밀도=-1;if(*서식=='*'){Largjece=va_arg(가변인수,int);서식++;}else while(*서식>='0'&&*서식<='9')Largjece=Largjece*10+*서식++-'0';
         if(*서식=='.'){서식++;정밀도=0;if(*서식=='*'){정밀도=va_arg(가변인수,int);서식++;}else while(*서식>='0'&&*서식<='9')정밀도=정밀도*10+*서식++-'0';}
         int 넓은글자=0;while(*서식=='l'||*서식=='z'||*서식=='t'||*서식=='j'||*서식=='h'){if(*서식!='h')넓은글자=1;서식++;}
         char 유형=*서식?*서식++:0,완충공간[80];const char*문자열값=완충공간;size_t 개수=0;
@@ -108,18 +108,18 @@ int vsnprintf(char*결과자료,size_t 용량한도,const char*서식,va_list �
         else if(유형=='c'){완충공간[0]=va_arg(가변인수,int);개수=1;}
         else if(유형=='%'){완충공간[0]='%';개수=1;}
         else if(유형=='d'||유형=='i'||유형=='u'||유형=='x'||유형=='X'||유형=='o'||유형=='p'){
-            unsigned long long 값;int 음수표시=0;
-            if(유형=='d'||유형=='i'){long long 임시값=넓은글자?va_arg(가변인수,long long):va_arg(가변인수,int);음수표시=임시값<0;값=음수표시?0-(unsigned long long)임시값:임시값;}
-            else 값=유형=='p'?(uintptr_t)va_arg(가변인수,void*):넓은글자?va_arg(가변인수,unsigned long long):va_arg(가변인수,unsigned);
+            unsigned long long Valôr;int 음수표시=0;
+            if(유형=='d'||유형=='i'){long long 임시값=넓은글자?va_arg(가변인수,long long):va_arg(가변인수,int);음수표시=임시값<0;Valôr=음수표시?0-(unsigned long long)임시값:임시값;}
+            else Valôr=유형=='p'?(uintptr_t)va_arg(가변인수,void*):넓은글자?va_arg(가변인수,unsigned long long):va_arg(가변인수,unsigned);
             unsigned 바탕=유형=='x'||유형=='X'||유형=='p'?16:유형=='o'?8:10;char 숫자수[64];unsigned 사용량=0;
-            do{숫자수[사용량++]="0123456789abcdef"[값%바탕];값/=바탕;}while(값);
+            do{숫자수[사용량++]="0123456789abcdef"[Valôr%바탕];Valôr/=바탕;}while(Valôr);
             if(음수표시)완충공간[개수++]='-';if(유형=='p'||(대체값&&바탕==16)){완충공간[개수++]='0';완충공간[개수++]='x';}
-            for(int 채움=(int)사용량;정밀도>채움&&개수<sizeof(완충공간)-사용량;채움++)완충공간[개수++]='0';
-            if(영값&&!왼쪽&&정밀도<0)while(너비>(int)(개수+사용량)&&개수<sizeof(완충공간)-사용량)완충공간[개수++]='0';
+            for(int Jemple=(int)사용량;정밀도>Jemple&&개수<sizeof(완충공간)-사용량;Jemple++)완충공간[개수++]='0';
+            if(영값&&!çampe&&정밀도<0)while(Largjece>(int)(개수+사용량)&&개수<sizeof(완충공간)-사용량)완충공간[개수++]='0';
             while(사용량)완충공간[개수++]=숫자수[--사용량];
         }else{완충공간[0]='?';개수=1;}
-        if(너비>4096)너비=4096;while(!왼쪽&&너비>(int)개수){넣기(결과자료,용량한도,&현재위치,' ');너비--;}
-        for(size_t 순번=0;순번<개수;순번++)넣기(결과자료,용량한도,&현재위치,문자열값[순번]);while(왼쪽&&너비>(int)개수){넣기(결과자료,용량한도,&현재위치,' ');너비--;}
+        if(Largjece>4096)Largjece=4096;while(!çampe&&Largjece>(int)개수){넣기(결과자료,용량한도,&현재위치,' ');Largjece--;}
+        for(size_t 순번=0;순번<개수;순번++)넣기(결과자료,용량한도,&현재위치,문자열값[순번]);while(çampe&&Largjece>(int)개수){넣기(결과자료,용량한도,&현재위치,' ');Largjece--;}
     }if(용량한도)결과자료[현재위치<용량한도?현재위치:용량한도-1]=0;return 현재위치;
 }
 int snprintf(char*결과자료,size_t 용량한도,const char*파일항목,...){va_list 첫째값;va_start(첫째값,파일항목);int 반환값=vsnprintf(결과자료,용량한도,파일항목,첫째값);va_end(첫째값);return 반환값;}
@@ -127,3 +127,5 @@ int sprintf(char*결과자료,const char*파일항목,...){va_list 첫째값;va_
 int vfprintf(FILE*흐름,const char*파일항목,va_list 첫째값){char 둘째값[2048];int 개수=vsnprintf(둘째값,sizeof(둘째값),파일항목,첫째값);if(개수>2047)개수=2047;return fwrite(둘째값,1,개수,흐름)==(size_t)개수?개수:-1;}
 int fprintf(FILE*흐름,const char*파일항목,...){va_list 첫째값;va_start(첫째값,파일항목);int 반환값=vfprintf(흐름,파일항목,첫째값);va_end(첫째값);return 반환값;}
 int printf(const char*파일항목,...){va_list 첫째값;va_start(첫째값,파일항목);int 반환값=vfprintf(stdout,파일항목,첫째값);va_end(첫째값);return 반환값;}
+
+extern __typeof__(시언어출력) cc_output __attribute__((alias("시언어출력")));

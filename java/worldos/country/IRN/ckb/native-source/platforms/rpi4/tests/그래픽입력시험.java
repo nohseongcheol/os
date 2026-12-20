@@ -44,7 +44,7 @@ public class 그래픽입력시험 {
         if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 화면 없음");
         SwingUtilities.invokeAndWait(() -> {
             پەنجەرە = new JFrame("QEMU 키보드·마우스 시험");
-            JButton دوگمه = new JButton("한글 화면 · 이 단추를 누르고 K를 입력");
+            JButton دوگمه = new JButton("한글 화면 · 이 단추를 누르고 K를 تێخستە");
             دوگمه.addActionListener(پێشهات -> { 누름 = true; سەلماندن(); });
             پەنجەرە.getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
                     .put(KeyStroke.getKeyStroke('k'), "키시험");
@@ -59,9 +59,9 @@ public class 그래픽입력시험 {
             پەنجەرە.setVisible(true);
             پەنجەرە.toFront();
             Timer ئامادە_کردن_9ce364fc = new Timer(750, پێشهات -> {
-                Point 위치 = دوگمه.getLocationOnScreen();
-                System.out.println("JKOROS_GUI_READY " + (위치.x + دوگمه.getWidth() / 2)
-                        + " " + (위치.y + دوگمه.getHeight() / 2));
+                Point شوێن = دوگمه.getLocationOnScreen();
+                System.out.println("JKOROS_GUI_READY " + (شوێن.x + دوگمه.getWidth() / 2)
+                        + " " + (شوێن.y + دوگمه.getHeight() / 2));
             });
             ئامادە_کردن_9ce364fc.setRepeats(false);
             ئامادە_کردن_9ce364fc.start();

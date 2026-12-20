@@ -1,8 +1,8 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** COM1 직렬 출력과 VGA 80x25 문자 화면. 한글은 직렬 단말에 UTF-8로 출력한다. */
+/** COM1 직렬 출력과 VGA 80x25 문자 ekran. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class SMS_Terminal {
     static int gniazdo_wpis = 0;
-    static int 색 = 7;
+    static int barwa = 7;
 
     static void Przygotuj() {
         urządzenie_WARTOŚĆ.입출력바이트쓰기(0x3f9, 0);
@@ -24,7 +24,7 @@ public final class SMS_Terminal {
     static void usunąć_wpis() {
         for (int INDEKS = 0; INDEKS < 2000; INDEKS++) {
             urządzenie_WARTOŚĆ.zapis_Pamięć(0xb8000 + INDEKS * 2, 32);
-            urządzenie_WARTOŚĆ.zapis_Pamięć(0xb8001 + INDEKS * 2, 색);
+            urządzenie_WARTOŚĆ.zapis_Pamięć(0xb8001 + INDEKS * 2, barwa);
         }
         gniazdo_wpis = 0;
         kursor_WARTOŚĆ();
@@ -48,7 +48,7 @@ public final class SMS_Terminal {
             }
         } else {
             urządzenie_WARTOŚĆ.zapis_Pamięć(0xb8000 + gniazdo_wpis * 2, WARTOŚĆ < 128 ? WARTOŚĆ : '?');
-            urządzenie_WARTOŚĆ.zapis_Pamięć(0xb8001 + gniazdo_wpis * 2, 색);
+            urządzenie_WARTOŚĆ.zapis_Pamięć(0xb8001 + gniazdo_wpis * 2, barwa);
             gniazdo_wpis++;
         }
         if (gniazdo_wpis >= 2000) {
@@ -56,7 +56,7 @@ public final class SMS_Terminal {
                 urządzenie_WARTOŚĆ.zapis_Pamięć(0xb8000 + INDEKS, urządzenie_WARTOŚĆ.기억읽기(0xb80a0 + INDEKS));
             for (int INDEKS = 1920; INDEKS < 2000; INDEKS++) {
                 urządzenie_WARTOŚĆ.zapis_Pamięć(0xb8000 + INDEKS * 2, 32);
-                urządzenie_WARTOŚĆ.zapis_Pamięć(0xb8001 + INDEKS * 2, 색);
+                urządzenie_WARTOŚĆ.zapis_Pamięć(0xb8001 + INDEKS * 2, barwa);
             }
             gniazdo_wpis = 1920;
         }

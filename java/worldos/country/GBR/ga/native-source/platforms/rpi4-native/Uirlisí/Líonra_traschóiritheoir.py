@@ -73,10 +73,10 @@ class Líonra_traschóiritheoir:
     def 실행틀(자신, paicéad_sonraí):
         자신.teicneolaíocht_faisnéise_Ar_feitheamh[1] += struct.pack('!I', len(paicéad_sonraí)) + paicéad_sonraí
 
-    def rian_paicéad(자신, 방향, paicéad_sonraí):
+    def rian_paicéad(자신, bealach, paicéad_sonraí):
         if not 자신.taifead or len(paicéad_sonraí)<20: return
         OFFSET_VALUE=(paicéad_sonraí[0]&15)*4
-        iontráil_VALUE={'time':time.monotonic(),'direction':방향,'bytes':len(paicéad_sonraí),'protocol':paicéad_sonraí[9]}
+        iontráil_VALUE={'time':time.monotonic(),'direction':bealach,'bytes':len(paicéad_sonraí),'protocol':paicéad_sonraí[9]}
         if paicéad_sonraí[9]==6 and len(paicéad_sonraí)>=OFFSET_VALUE+20:
             원본자료,sprioc_sonraí_ADDRESS,순서번호,확인번호,설정비트,fuinneog=struct.unpack_from('!HHIIHH',paicéad_sonraí,OFFSET_VALUE)
             iontráil_VALUE.update(source=원본자료,destination=sprioc_sonraí_ADDRESS,seq=순서번호,ack=확인번호,flags=설정비트&255,window=fuinneog,

@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* 한국어 자료형은 മാക്രോ_മൂല്യം 별칭이 아닌 독립된 구조체다.
- * ഇമെയിൽ(住所)는 도착할 곳, 갈래는 ഇമെയിൽ ഓപ്പറേറ്റിംഗ്_സിസ്റ്റം_മൂല്യം, 전문(電文)은 경계 있는 통신 자료다. */
+ * ഇമെയിൽ(住所)는 도착할 곳, 갈래는 ഇമെയിൽ ഓപ്പറേറ്റിംഗ്_സിസ്റ്റം_മൂല്യം, 전문(電文)은 അതിർത്തി 있는 ആശയവിനിമയം 자료다. */
 enum നെറ്റ്_വർക്ക്_സ്ഥിരം {
     ക്ലൌഡ്_കുടുംബം = 2, സ്ട്രീം_നെറ്റ്_വർക്ക് = 1, 전문통신 = 2,
     흐름전송규약 = 6, 전문전송규약 = 17,
@@ -46,14 +46,14 @@ int കണക്റ്റ്_നെറ്റ്_വർക്ക്(int അവസ
 int 통신연결기다리기(int അവസാനബിന്ദു, int 대기수);
 int സ്വീകരിക്കുക_നെറ്റ്_വർക്ക്_കണക്ഷൻ(int അവസാനബിന്ദു, struct 통신주소 *ഇമെയിൽ, 통신주소길이형 *ദൈര്_ഘ്യം_മൂല്യം);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
+int pk_connect(int fd, const struct pk_sockaddr *ഇമെയിൽ, pk_socklen_t ദൈര്_ഘ്യം_മൂല്യം);
 int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_accept(int fd, struct pk_sockaddr *ഇമെയിൽ, pk_socklen_t *ദൈര്_ഘ്യം_മൂല്യം);
+int pk_socket(int ഇമെയിൽ_കുടുംബം, int type, int കൈമാറുക_പ്രോട്ടോക്കോള്);
+int pk_bind(int fd, const struct pk_sockaddr *ഇമെയിൽ, pk_socklen_t ദൈര്_ഘ്യം_മൂല്യം);
+intptr_t pk_sendto(int fd, const void *ഡാറ്റാ, size_t count, int സജ്ജീകരണം, const struct pk_sockaddr *ഇമെയിൽ, pk_socklen_t ദൈര്_ഘ്യം_മൂല്യം);
+intptr_t pk_recvfrom(int fd, void *ഡാറ്റാ, size_t count, int സജ്ജീകരണം, struct pk_sockaddr *ഇമെയിൽ, pk_socklen_t *ദൈര്_ഘ്യം_മൂല്യം);
+int pk_getsockname(int fd, struct pk_sockaddr *ഇമെയിൽ, pk_socklen_t *ദൈര്_ഘ്യം_മൂല്യം);
 #ifdef __cplusplus
 }
 #endif

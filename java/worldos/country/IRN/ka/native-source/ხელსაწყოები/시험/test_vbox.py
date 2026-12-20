@@ -17,37 +17,37 @@ class 가짜상자:
         self.가상기계들 = {}
         self.მარცხი_მნიშვნელობა = None
 
-    def __call__(self, 인수):
-        인수 = list(map(str, 인수))
-        self.명령들.append(인수)
-        if self.მარცხი_მნიშვნელობა == 인수[1] or (인수[0] == 'make' and self.მარცხი_მნიშვნელობა == 'make'):
+    def __call__(self, არგუმენტები):
+        არგუმენტები = list(map(str, არგუმენტები))
+        self.명령들.append(არგუმენტები)
+        if self.მარცხი_მნიშვნელობა == არგუმენტები[1] or (არგუმენტები[0] == 'make' and self.მარცხი_მნიშვნელობა == 'make'):
             self.მარცხი_მნიშვნელობა = None
             raise მოდული_მნიშვნელობა.실행오류('시험용 მარცხი_მნიშვნელობა')
-        if 인수[0] == 'make':
+        if არგუმენტები[0] == 'make':
             გეზი = self.ფესვი_მნიშვნელობა / 'os/build/kernel.iso'
             გეზი.parent.mkdir(parents=True, exist_ok=True)
             გეზი.write_bytes(b'fake-iso-for-launcher-test')
             return 'build complete\n'
-        ქმედება = 인수[1]
+        ქმედება = არგუმენტები[1]
         if ქმედება == 'list':
             return '\n'.join('"{}" {{{}}}'.format(მნიშვნელობა['name'], ინდექსი) for ინდექსი, მნიშვნელობა in self.가상기계들.items())
         if ქმედება == 'createvm':
-            ინდექსი, სახელი = 인수[인수.index('--uuid') + 1], 인수[인수.index('--name') + 1]
+            ინდექსი, სახელი = არგუმენტები[არგუმენტები.index('--uuid') + 1], არგუმენტები[არგუმენტები.index('--name') + 1]
             self.가상기계들[ინდექსი] = {'UUID': ინდექსი, 'name': სახელი, 'VMState': 'poweroff',
                 'CfgFile': str(self.ფესვი_მნიშვნელობა / '.vbox/machines' / სახელი / (სახელი + '.vbox')), 'owner': None}
             return ''
-        კომპიუტერი = self.가상기계들[인수[2]]
+        კომპიუტერი = self.가상기계들[არგუმენტები[2]]
         if ქმედება == 'showvminfo':
             return '\n'.join('{}={}'.format(json.dumps(სახელი), json.dumps(მნიშვნელობა)) for სახელი, მნიშვნელობა in კომპიუტერი.items() if სახელი != 'owner')
         if ქმედება == 'getextradata': return 'Value: ' + კომპიუტერი['owner'] if კომპიუტერი['owner'] else 'No value set!'
-        if ქმედება == 'setextradata': კომპიუტერი['owner'] = 인수[4]
+        if ქმედება == 'setextradata': კომპიუტერი['owner'] = არგუმენტები[4]
         elif ქმედება == 'storagectl': კომპიუტერი['storagecontrollername0'] = 'JKOROS IDE'
-        elif ქმედება == 'storageattach': კომპიუტერი['JKOROS IDE-0-0'] = 인수[인수.index('--medium') + 1]
+        elif ქმედება == 'storageattach': კომპიუტერი['JKOROS IDE-0-0'] = არგუმენტები[არგუმენტები.index('--medium') + 1]
         elif ქმედება == 'startvm': კომპიუტერი['VMState'] = 'running'
         elif ქმედება == 'controlvm':
-            assert 인수[3] == 'resume'
+            assert არგუმენტები[3] == 'resume'
             კომპიუტერი['VMState'] = 'running'
-        elif ქმედება != 'modifyvm': raise AssertionError(인수)
+        elif ქმედება != 'modifyvm': raise AssertionError(არგუმენტები)
         return ''
 
 

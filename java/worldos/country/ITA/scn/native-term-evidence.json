@@ -38,5 +38,583 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Cunfijurazzioni",
+      "오류": "Erruri",
+      "이름": "Nomu",
+      "크기": "Grannizza",
+      "도구": "Stigghi",
+      "취소": "Sfai",
+      "파일명": "Nomu_dû_file",
+      "값": "Cu_valuri",
+      "기본": "mposti",
+      "기억": "mimòria",
+      "길이": "lunghizza",
+      "까닭": "causanza",
+      "높이": "autizza",
+      "동작": "azzioni",
+      "둘": "dui",
+      "둘째": "sicunnu",
+      "밀리초": "Millisecunnu",
+      "비트": "bit",
+      "사각형": "rittànculu",
+      "색": "culuri",
+      "설명": "Discrizzioni",
+      "소유자": "don",
+      "쌓임공간": "pila",
+      "암호": "Password",
+      "언어": "Lingua",
+      "왼쪽": "manca",
+      "접두": "Prifissu",
+      "정수": "nùmmuru_rilativu",
+      "첫째": "primu",
+      "초": "secunnu",
+      "판번호": "Virsioni",
+      "하나": "unu",
+      "결과": "dicisioni",
+      "나라": "pajisi",
+      "넷째": "quàrtu",
+      "다섯째": "quintu",
+      "단어": "palora",
+      "모양": "figura",
+      "목표": "porta",
+      "방향": "direzzioni",
+      "셋째": "terzu",
+      "수": "nummuru",
+      "시간": "tempu",
+      "아이피": "nnirizzu_IP",
+      "정보": "nfurmazzioni",
+      "통신": "cumunicazzioni",
+      "test_낱말": "test_palora",
+      "test_언어": "test_Lingua",
+      "계속": "Cuntinua",
+      "규칙": "règula",
+      "나눗셈": "spartuta",
+      "내려받기": "Scàrrica",
+      "다음": "Avanti",
+      "닫기": "Chiuji",
+      "도움말": "Ajutu",
+      "뒤로": "Nnarrè",
+      "성공": "successu",
+      "자바": "Java",
+      "저장": "Sarba",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Cu valuri",
+      "mw/redirect-value"
+    ],
+    "결과": [
+      "dicisioni",
+      "plm/31732844/scn-000"
+    ],
+    "계속": [
+      "Cuntinua",
+      "commonvoice/scn/pages/contribute/common.ftl#continue"
+    ],
+    "규칙": [
+      "règula",
+      "wikt-fr/40062121/1"
+    ],
+    "기본": [
+      "mposti",
+      "wikt/default"
+    ],
+    "기억": [
+      "mimòria",
+      "wikt/memory"
+    ],
+    "길이": [
+      "lunghizza",
+      "wd/P2043"
+    ],
+    "까닭": [
+      "causanza",
+      "wikt/cause"
+    ],
+    "나눗셈": [
+      "spartuta",
+      "wikt-fr/40102092/2"
+    ],
+    "나라": [
+      "pajisi",
+      "wikt-native/Sicilian",
+      {
+        "entry_language": "Sicilian",
+        "form": "pāgēnsis",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "내려받기": [
+      "Scàrrica",
+      "commonvoice/scn/pages/datasets.ftl#download"
+    ],
+    "넷째": [
+      "quàrtu",
+      "number-tables/sicilian.htm"
+    ],
+    "높이": [
+      "autizza",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "quintu",
+      "number-tables/sicilian.htm"
+    ],
+    "다음": [
+      "Avanti",
+      "commonvoice/scn/pages/demo.ftl#card-button-next"
+    ],
+    "단어": [
+      "palora",
+      "wikt-native/Sicilian",
+      {
+        "entry_language": "Sicilian",
+        "form": "-",
+        "language": "la-lat",
+        "relation": "inherited"
+      }
+    ],
+    "닫기": [
+      "Chiuji",
+      "commonvoice/scn/pages/profile/info.ftl#profile-close"
+    ],
+    "도구": [
+      "Stigghi",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "Ajutu",
+      "commonvoice/scn/pages/common.ftl#help"
+    ],
+    "동작": [
+      "azzioni",
+      "wikt/action"
+    ],
+    "둘": [
+      "dui",
+      "wikt/two",
+      {
+        "entry_language": "Sicilian",
+        "form": "duōs",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "sicunnu",
+      "wikt/second"
+    ],
+    "뒤로": [
+      "Nnarrè",
+      "commonvoice/scn/pages/demo.ftl#card-button-back"
+    ],
+    "모양": [
+      "figura",
+      "wikt-native/Sicilian",
+      {
+        "entry_language": "Sicilian",
+        "form": "figūra",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "목표": [
+      "porta",
+      "wikt-native/Sicilian",
+      {
+        "entry_language": "Sicilian",
+        "form": "porta",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "밀리초": [
+      "Millisecunnu",
+      "wd/Q723733"
+    ],
+    "방향": [
+      "direzzioni",
+      "wikt-native/Sicilian"
+    ],
+    "비트": [
+      "bit",
+      "wd/Q8805"
+    ],
+    "사각형": [
+      "rittànculu",
+      "wikt/rectangle"
+    ],
+    "색": [
+      "culuri",
+      "wd/Q1075",
+      {
+        "entry_language_code": "scn",
+        "form": "color",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "설명": [
+      "Discrizzioni",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "successu",
+      "wikt-fr/39320838/0"
+    ],
+    "셋째": [
+      "terzu",
+      "number-tables/sicilian.htm"
+    ],
+    "소유자": [
+      "don",
+      "wikt/owner",
+      {
+        "entry_language_code": "scn",
+        "form": "dom",
+        "language": "la-lat",
+        "relation": "inherited"
+      }
+    ],
+    "수": [
+      "nummuru",
+      "plm/33792/scn-000",
+      {
+        "entry_language_code": "scn",
+        "form": "numerus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "시간": [
+      "tempu",
+      "plm/28534963/scn-000",
+      {
+        "entry_language_code": "scn",
+        "form": "tempus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ],
+    "쌓임공간": [
+      "pila",
+      "wikt/stack"
+    ],
+    "아이피": [
+      "nnirizzu IP",
+      "plm/28077299/scn-000"
+    ],
+    "암호": [
+      "Password",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Lingua",
+      "mw/pagelang-language"
+    ],
+    "왼쪽": [
+      "manca",
+      "panlex/207/scn-000/200"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Sarba",
+      "commonvoice/scn/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "접두": [
+      "Prifissu",
+      "mw/interwiki-prefix-label"
+    ],
+    "정보": [
+      "nfurmazzioni",
+      "wikt-native/Sicilian"
+    ],
+    "정수": [
+      "nùmmuru rilativu",
+      "wd/Q12503"
+    ],
+    "첫째": [
+      "primu",
+      "wikt/first"
+    ],
+    "초": [
+      "secunnu",
+      "wd/Q11574"
+    ],
+    "통신": [
+      "cumunicazzioni",
+      "wikt-native/Sicilian"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Nomu dû file",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "Virsioni",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "unu",
+      "wikt/one",
+      {
+        "entry_language": "Sicilian",
+        "form": "ūnus",
+        "language": "la",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "commonvoice/scn/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/scn/pages/contribute/common.ftl"
+    },
+    "wikt-fr/40062121/1": {
+      "entry": "règle",
+      "role": "규칙",
+      "translation_section": 1,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40062121"
+    },
+    "wikt/default": {
+      "url": "https://en.wiktionary.org/wiki/default#English"
+    },
+    "wikt/memory": {
+      "url": "https://en.wiktionary.org/wiki/memory#English"
+    },
+    "wd/P2043": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2043.json",
+      "revision": 2581058780
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "wikt-fr/40102092/2": {
+      "entry": "division",
+      "role": "나눗셈",
+      "translation_section": 2,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40102092"
+    },
+    "wikt-native/Sicilian/pajisi": {
+      "url": "https://en.wiktionary.org/wiki/pajisi#Sicilian",
+      "language": "scn"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "commonvoice/scn/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/scn/pages/datasets.ftl"
+    },
+    "number-tables/sicilian.htm": {
+      "language": "Sicilian",
+      "sha256": "e9904a58f9c7dd67b0340397cb9ed2f1e72b6b713b33a6065509c5bb5aaf9a4f",
+      "url": "https://www.omniglot.com/language/numbers/sicilian.htm"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "commonvoice/scn/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/scn/pages/demo.ftl"
+    },
+    "wikt-native/Sicilian/palora": {
+      "url": "https://en.wiktionary.org/wiki/palora#Sicilian",
+      "language": "scn"
+    },
+    "commonvoice/scn/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/scn/pages/profile/info.ftl"
+    },
+    "commonvoice/scn/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/scn/pages/common.ftl"
+    },
+    "wikt/action": {
+      "url": "https://en.wiktionary.org/wiki/action#English"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/scn/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/scn/pages/demo.ftl"
+    },
+    "wikt-native/Sicilian/figura": {
+      "url": "https://en.wiktionary.org/wiki/figura#Sicilian",
+      "language": "scn"
+    },
+    "wikt-native/Sicilian/porta": {
+      "url": "https://en.wiktionary.org/wiki/porta#Sicilian",
+      "language": "scn"
+    },
+    "wd/Q723733": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q723733.json",
+      "revision": 2574973049
+    },
+    "wikt-native/Sicilian/direzzioni": {
+      "url": "https://en.wiktionary.org/wiki/direzzioni#Sicilian",
+      "language": "scn"
+    },
+    "wd/Q8805": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q8805.json",
+      "revision": 2576960840
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt-fr/39320838/0": {
+      "entry": "succès",
+      "role": "성공",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39320838"
+    },
+    "wikt/owner": {
+      "url": "https://en.wiktionary.org/wiki/owner#English"
+    },
+    "wikt/stack": {
+      "url": "https://en.wiktionary.org/wiki/stack#English"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/scn/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/scn/pages/profile/info.ftl"
+    },
+    "wikt-native/Sicilian/nfurmazzioni": {
+      "url": "https://en.wiktionary.org/wiki/nfurmazzioni#Sicilian",
+      "language": "scn"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "wikt-native/Sicilian/cumunicazzioni": {
+      "url": "https://en.wiktionary.org/wiki/cumunicazzioni#Sicilian",
+      "language": "scn"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_palora",
+      "subject_role": "단어",
+      "attestation": [
+        "palora",
+        "wikt-native/Sicilian",
+        {
+          "entry_language": "Sicilian",
+          "form": "-",
+          "language": "la-lat",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Sicilian/palora": {
+          "url": "https://en.wiktionary.org/wiki/palora#Sicilian",
+          "language": "scn"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Lingua",
+      "subject_role": "언어",
+      "attestation": [
+        "Lingua",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

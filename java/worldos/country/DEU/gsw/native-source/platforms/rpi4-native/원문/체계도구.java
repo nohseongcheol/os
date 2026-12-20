@@ -4,33 +4,33 @@ public final class 체계도구 {
     static int 주소값;
     static boolean 같음(int 번호, String 말) { return 명령해석기.같음(번호, 말); }
     static int 개수() { return 명령해석기.토큰수; }
-    static void 실패(String 안내) { 명령해석기.결과=2; 단말.쓰기(안내); 단말.문자(10); }
-    static void 오류(int 값) { 명령해석기.오류(값); }
-    static void 수항목(String 이름, int 값) { 단말.쓰기(이름); 단말.수(값); 단말.문자(10); }
+    static void 실패(String 안내) { 명령해석기.Ergebnis=2; 단말.쓰기(안내); 단말.문자(10); }
+    static void Fähler(int Wärt) { 명령해석기.Fähler(Wärt); }
+    static void 수항목(String Name, int Wärt) { 단말.쓰기(Name); 단말.수(Wärt); 단말.문자(10); }
     static int 숫자(int 번호, int 한도) {
-        if (번호>=개수() || 명령해석기.길이[번호]==0) return -1;
-        int 값=0;
-        for (int 순번=0; 순번<명령해석기.길이[번호]; 순번++) {
+        if (번호>=개수() || 명령해석기.Lengi[번호]==0) return -1;
+        int Wärt=0;
+        for (int 순번=0; 순번<명령해석기.Lengi[번호]; 순번++) {
             int 글자=명령해석기.토큰[명령해석기.시작점[번호]+순번]-'0';
-            if (글자<0 || 글자>9 || 값>(한도-글자)/10) return -1;
-            값=값*10+글자;
+            if (글자<0 || 글자>9 || Wärt>(한도-글자)/10) return -1;
+            Wärt=Wärt*10+글자;
         }
-        return 값<=한도?값:-1;
+        return Wärt<=한도?Wärt:-1;
     }
     static boolean 주소읽기(int 번호) {
         if (번호>=개수()) return false;
-        int 값=0, 덩이=0, 숫자수=0, 점수=0;
-        for (int 순번=0; 순번<명령해석기.길이[번호]; 순번++) {
+        int Wärt=0, 덩이=0, 숫자수=0, 점수=0;
+        for (int 순번=0; 순번<명령해석기.Lengi[번호]; 순번++) {
             int 글자=명령해석기.토큰[명령해석기.시작점[번호]+순번];
-            if (글자=='.') { if (숫자수==0 || ++점수>3) return false; 값=(값<<8)|덩이; 덩이=숫자수=0; }
+            if (글자=='.') { if (숫자수==0 || ++점수>3) return false; Wärt=(Wärt<<8)|덩이; 덩이=숫자수=0; }
             else { if (글자<'0' || 글자>'9' || ++숫자수>3) return false; 덩이=덩이*10+글자-'0'; if(덩이>255)return false; }
         }
         if (점수!=3 || 숫자수==0) return false;
-        주소값=(값<<8)|덩이; return true;
+        주소값=(Wärt<<8)|덩이; return true;
     }
-    static void 주소쓰기(int 값) {
-        단말.수((값>>>24)&255); 단말.문자('.'); 단말.수((값>>>16)&255); 단말.문자('.');
-        단말.수((값>>>8)&255); 단말.문자('.'); 단말.수(값&255);
+    static void 주소쓰기(int Wärt) {
+        단말.수((Wärt>>>24)&255); 단말.문자('.'); 단말.수((Wärt>>>16)&255); 단말.문자('.');
+        단말.수((Wärt>>>8)&255); 단말.문자('.'); 단말.수(Wärt&255);
     }
     static void 망보기() {
         단말.쓰기(보드.망상태(20,0)!=0?"en0: ":"sl0: "); 단말.쓰기(보드.망상태(3,0)!=0?"UP":"DOWN");
@@ -46,16 +46,16 @@ public final class 체계도구 {
         int 주소=주소값;
         if(!주소읽기(시작+1)){실패("Invalid IPv4 netmask");return;} int 가림=주소값;
         if(!주소읽기(시작+2)){실패("Invalid IPv4 gateway");return;}
-        int 결과=보드.망설정(0,주소,가림,주소값);
-        if(결과<0) { 오류(결과); if(결과==-16)단말.쓰기("Close sockets and stop ftpd before changing address.\n"); }
+        int Ergebnis=보드.망설정(0,주소,가림,주소값);
+        if(Ergebnis<0) { Fähler(Ergebnis); if(Ergebnis==-16)단말.쓰기("Close sockets and stop ftpd before changing address.\n"); }
         else { 단말.쓰기("IPv4 configuration applied (until reboot)\n"); 망보기(); }
     }
-    static void 망명령(boolean 아이피) {
+    static void 망명령(boolean IP_Adresse) {
         if (개수()==1 || 개수()==2 && (같음(1,"show") || 같음(1,"addr") || 같음(1,"address") || 같음(1,"sl0") || 같음(1,"en0")) || 개수()==3 && (같음(1,"addr") || 같음(1,"address")) && 같음(2,"show")) { 망보기();return; }
-        if (아이피 && 같음(1,"route") && (개수()==2 || 개수()==3&&같음(2,"show"))) { 경로보기();return; }
+        if (IP_Adresse && 같음(1,"route") && (개수()==2 || 개수()==3&&같음(2,"show"))) { 경로보기();return; }
         if (같음(1,"set")) { 주소설정(2);return; }
         if (개수()==2 && (같음(1,"up") || 같음(1,"down"))) { 보드.망설정(같음(1,"up")?1:2,0,0,0);망보기();return; }
-        if (아이피 && 개수()==6 && 같음(1,"link") && 같음(2,"set") && 같음(3,"dev") && (같음(4,"sl0")||같음(4,"en0")) && (같음(5,"up") || 같음(5,"down"))) { 보드.망설정(같음(5,"up")?1:2,0,0,0);망보기();return; }
+        if (IP_Adresse && 개수()==6 && 같음(1,"link") && 같음(2,"set") && 같음(3,"dev") && (같음(4,"sl0")||같음(4,"en0")) && (같음(5,"up") || 같음(5,"down"))) { 보드.망설정(같음(5,"up")?1:2,0,0,0);망보기();return; }
         실패("사용법: ip [addr show|route show|set 주소 주소가림 관문|link set dev sl0 up|down]");
     }
     static void 경로보기() {
@@ -74,9 +74,9 @@ public final class 체계도구 {
         }
         단말.쓰기("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
-    static boolean 기다림(int 밀리초) {
-        int 시작=보드.밀리초();
-        while(보드.밀리초()-시작<밀리초) {
+    static boolean 기다림(int Millisekunde) {
+        int 시작=보드.Millisekunde();
+        while(보드.Millisekunde()-시작<Millisekunde) {
             if(셸입출력.대화가능()!=0){int 글자=보드.직렬읽기();if(글자==3 || 글자=='q' || 글자=='Q' || 글자==27 || 글자==-4096)return false;}
             보드.양보();
         }
@@ -87,29 +87,29 @@ public final class 체계도구 {
         for(int 자리=1;자리<개수();자리++) {
             if(같음(자리,"-c")){횟수=숫자(++자리,100);if(횟수<1){실패("ping: -c 1..100");return;}}
             else if(같음(자리,"-W")){제한=숫자(++자리,10);if(제한<1){실패("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(대상<0)대상=자리;else{실패("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(대상<0)대상=자리;else{실패("사용법: ping [-c 횟수] [-W Sekunde] IPv4");return;}
         }
         if(대상<0 || !주소읽기(대상)){실패("ping: an IPv4 address is required (DNS is not configured)");return;}
         int 주소=주소값, 보낸수=0, 받은수=0, 누적=0, 최솟값=100000, 최댓값=0;
         단말.쓰기("PING ");주소쓰기(주소);단말.쓰기(" 32 ICMP bytes\n");
-        boolean 계속=true;
-        for(int 순서=1;순서<=횟수 && 계속;순서++) {
+        boolean Witterscht=true;
+        for(int 순서=1;순서<=횟수 && Witterscht;순서++) {
             int 처리값=보드.응답보내기(주소,순서);
-            if(처리값<0){오류(처리값);break;}보낸수++;
-            int 시작=보드.밀리초();
-            while(보드.응답읽기(0)==-11 && 보드.밀리초()-시작<제한)if(!기다림(1)){계속=false;break;}
-            if(!계속)break;
+            if(처리값<0){Fähler(처리값);break;}보낸수++;
+            int 시작=보드.Millisekunde();
+            while(보드.응답읽기(0)==-11 && 보드.Millisekunde()-시작<제한)if(!기다림(1)){Witterscht=false;break;}
+            if(!Witterscht)break;
             if(보드.응답읽기(0)==0){
-                int 시간=보드.응답읽기(1);받은수++;누적+=시간;if(시간<최솟값)최솟값=시간;if(시간>최댓값)최댓값=시간;
-                단말.쓰기("32 bytes from ");주소쓰기(주소);단말.쓰기(" seq=");단말.수(순서);단말.쓰기(" ttl=");단말.수(보드.응답읽기(2));단말.쓰기(" time=");단말.수(시간);단말.쓰기(" ms\n");
+                int Ziit=보드.응답읽기(1);받은수++;누적+=Ziit;if(Ziit<최솟값)최솟값=Ziit;if(Ziit>최댓값)최댓값=Ziit;
+                단말.쓰기("32 bytes from ");주소쓰기(주소);단말.쓰기(" seq=");단말.수(순서);단말.쓰기(" ttl=");단말.수(보드.응답읽기(2));단말.쓰기(" time=");단말.수(Ziit);단말.쓰기(" ms\n");
             }else{단말.쓰기("Request timeout seq=");단말.수(순서);단말.문자(10);}
-            if(순서<횟수)계속=기다림(200);
+            if(순서<횟수)Witterscht=기다림(200);
         }
         단말.수(보낸수);단말.쓰기(" transmitted, ");단말.수(받은수);단말.쓰기(" received, ");단말.수(보낸수==0?100:(보낸수-받은수)*100/보낸수);단말.쓰기("% packet loss\n");
         if(받은수>0){단말.쓰기("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/받은수);단말.문자('/');단말.수(최댓값);단말.쓰기(" ms\n");}
-        명령해석기.결과=계속?(받은수==0?1:0):130;
+        명령해석기.Ergebnis=Witterscht?(받은수==0?1:0):130;
     }
-    static void 가동보기() { 단말.쓰기("up ");단말.수(보드.밀리초()/1000);단말.쓰기(" seconds\n"); }
+    static void 가동보기() { 단말.쓰기("up ");단말.수(보드.Millisekunde()/1000);단말.쓰기(" seconds\n"); }
     static void 기억보기() {
         수항목("ARM RAM KiB (firmware): ",보드.체계조회(0,0));
         수항목("Kernel image+BSS+stack KiB: ",보드.체계조회(1,0));
@@ -123,7 +123,7 @@ public final class 체계도구 {
     }
     static void 작업보기() {
         단말.쓰기("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.쓰기("1 - RUN - - ");단말.수(보드.밀리초());단말.쓰기(" kernel/shell\n");
+        단말.쓰기("1 - RUN - - ");단말.수(보드.Millisekunde());단말.쓰기(" kernel/shell\n");
         for(int 번호=1;번호<3;번호++)if(보드.작업상태(번호)>0){단말.수(번호+1);단말.쓰기(" - READY 64 - - kernel-task\n");}
         for(int 번호=0;번호<4;번호++){
             int 상태=보드.체계조회(20,번호);if(상태==0)continue;
@@ -134,7 +134,7 @@ public final class 체계도구 {
     }
     static void 저장보기() {
         int 칸수=0, 자료수=0;
-        for(int 번호=0;번호<기억파일.파일수;번호++)if(기억파일.이름길이[번호]>0 || 기억파일.참조수[번호]>0){칸수++;자료수+=기억파일.길이[번호];}
+        for(int 번호=0;번호<기억파일.파일수;번호++)if(기억파일.이름길이[번호]>0 || 기억파일.참조수[번호]>0){칸수++;자료수+=기억파일.Lengi[번호];}
         단말.쓰기("Filesystem Total Reserved Available Data Files Mount\nramfs ");단말.수(기억파일.파일수*16384);단말.문자(' ');단말.수(칸수*16384);단말.문자(' ');단말.수((기억파일.파일수-칸수)*16384);단말.문자(' ');단말.수(자료수);단말.문자(' ');단말.수(칸수);단말.문자('/');단말.수(기억파일.파일수);단말.쓰기(" /\nBytes; each occupied slot reserves 16384 bytes. RAM only, not persistent disk.\n");
     }
     static void 현황보기() {
@@ -153,7 +153,7 @@ public final class 체계도구 {
     }
     static void 도움말() {
         단말.쓰기("--- Network / system commands ---\n");
-        for(int 번호=0;번호<12;번호++){단말.쓰기(표준말(번호));단말.쓰기(" / ");단말.쓰기(관리명령.말(번호));단말.쓰기(" : ");단말.쓰기(관리명령.설명(번호));단말.문자(10);}
+        for(int 번호=0;번호<12;번호++){단말.쓰기(표준말(번호));단말.쓰기(" / ");단말.쓰기(관리명령.말(번호));단말.쓰기(" : ");단말.쓰기(관리명령.Bschryybig(번호));단말.문자(10);}
         단말.쓰기("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.쓰기("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.쓰기("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

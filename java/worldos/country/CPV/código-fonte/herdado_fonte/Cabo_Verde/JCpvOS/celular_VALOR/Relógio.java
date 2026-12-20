@@ -3,14 +3,14 @@ package Cabo_Verde.JCpvOS.celular_VALOR;
 
 /** PIT 계층이 올리는 틱과 선점 시점을 관리한다. */
 public final class Relógio {
-    private final int 초당틱;
+    private final int impulsosPorSegundo;
     private long contagem_em_escala;
 
-    public Relógio(int 초당틱) {
-        if (초당틱 <= 0) {
+    public Relógio(int impulsosPorSegundo) {
+        if (impulsosPorSegundo <= 0) {
             throw new IllegalArgumentException("초당 tique_VALOR 수가 올바르지 않습니다.");
         }
-        this.초당틱 = 초당틱;
+        this.impulsosPorSegundo = impulsosPorSegundo;
     }
 
     public long tique_VALOR() {
@@ -21,8 +21,8 @@ public final class Relógio {
         return contagem_em_escala;
     }
 
-    public long 지난밀리초() {
-        return contagem_em_escala * 1000L / 초당틱;
+    public long milissegundosDecorridos() {
+        return contagem_em_escala * 1000L / impulsosPorSegundo;
     }
 }
 

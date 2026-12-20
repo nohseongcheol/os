@@ -13,8 +13,8 @@ static char 원본자료[16385];
 static char 전달인수[8][256];
 
 // JSON이 사용하는 StringIO/BytesIO를 제공한다. 디스크 FileIO는 기존 Melayu API를 쓴다.
-static mp_obj_t buka_fail_objek(size_t item_COUNT, const mp_obj_t *인수, mp_map_t *pilihan_VALUE) {
-    (void)item_COUNT; (void)인수; (void)pilihan_VALUE;
+static mp_obj_t buka_fail_objek(size_t item_COUNT, const mp_obj_t *Argumen, mp_map_t *pilihan_VALUE) {
+    (void)item_COUNT; (void)Argumen; (void)pilihan_VALUE;
     mp_raise_msg(&mp_type_NotImplementedError, MP_ERROR_TEXT("use jkoros.read/write or Korean file API"));
 }
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, buka_fail_objek);
@@ -33,8 +33,8 @@ void nlr_jump_fail(void *VALUE) {
 void abort(void) { nlr_jump_fail(NULL); }
 void gc_collect(void) { gc_collect_start(); gc_helper_collect_regs_and_stack(); gc_collect_end(); }
 mp_import_stat_t mp_import_stat(const char *LALUAN) {
-    intptr_t 종류 = 사용자호출(18, (uintptr_t)LALUAN, 0, 0, 0, 0, 0);
-    return 종류 == 2 ? MP_IMPORT_STAT_DIR : 종류 == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
+    intptr_t jenis = 사용자호출(18, (uintptr_t)LALUAN, 0, 0, 0, 0, 0);
+    return jenis == 2 ? MP_IMPORT_STAT_DIR : jenis == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
 }
 mp_lexer_t *mp_lexer_new_from_file(qstr fail_pemasukan_nama) {
     intptr_t fail_pemegang = 사용자호출(3, (uintptr_t)qstr_str(fail_pemasukan_nama), 0, 0, 0, 0, 0);
@@ -92,3 +92,5 @@ int pengguna_Mula(int 미사용값) {
     }
     mp_deinit(); return status_VALUE;
 }
+
+extern __typeof__(pengguna_Mula) user_start __attribute__((alias("pengguna_Mula")));

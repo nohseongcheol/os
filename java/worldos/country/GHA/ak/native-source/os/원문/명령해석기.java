@@ -6,11 +6,11 @@ public final class 명령해석기 {
     static boolean 앞줄복귀 = false;
     static boolean 줄넘침 = false;
 
-    static boolean 명령(String 이름) {
-        if (길이 < 이름.length()) return false;
-        for (int 번호 = 0; 번호 < 이름.length(); 번호++)
-            if (입력[번호] != 이름.charAt(번호)) return false;
-        return 길이 == 이름.length() || 입력[이름.length()] == ' ';
+    static boolean 명령(String edin) {
+        if (길이 < edin.length()) return false;
+        for (int 번호 = 0; 번호 < edin.length(); 번호++)
+            if (입력[번호] != edin.charAt(번호)) return false;
+        return 길이 == edin.length() || 입력[edin.length()] == ' ';
     }
 
     static void 도움말() {
@@ -92,7 +92,7 @@ public final class 명령해석기 {
         문자단말.쓰기("READY\njkoros> ");
         while (true) {
             int 값 = 문자단말.직렬읽기();
-            if (값 < 0) 값 = 글쇠판.읽기();
+            if (값 < 0) 값 = kiibɔd.읽기();
             if (값 >= 0) 받아쓰기(값);
             else { 통신망.확인(); 장치.잠시양보(); }
         }

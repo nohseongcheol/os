@@ -7,7 +7,7 @@ public final class 명령해석기 {
     static boolean 앞줄;
     static void 원바이트(int 값) { 보드.직렬쓰기(값); }
     static int 줄읽기() { return 줄편집.읽기(); }
-    static boolean 나누기(int 크기) {
+    static boolean dele(int 크기) {
         int 위치 = 0, 끝 = 0; 토큰수 = 0;
         while (위치 < 크기) {
             while (위치 < 크기 && (줄[위치] == 32 || 줄[위치] == 9)) 위치++;
@@ -64,11 +64,11 @@ public final class 명령해석기 {
         단말.쓰기("EDIT: 파일 내용을 바꿉니다. .은 보존, Ctrl-C는 취소합니다(최대 16384바이트)\n");
         int 크기 = 0;
         while (true) {
-            단말.쓰기("edit> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.쓰기("EDIT CANCELLED\n"); return; }
-            if (입력 == 1 && 줄[0] == '.') break;
-            if (입력 + 1 > 편집내용.length - 크기) { 단말.쓰기("EDIT CANCELLED: file too large\n"); return; }
-            for (int 반복자리 = 0; 반복자리 < 입력; 반복자리++) 편집내용[크기++] = 줄[반복자리];
+            단말.쓰기("edit> "); int inndata = 줄읽기();
+            if (inndata < 0) { 단말.쓰기("EDIT CANCELLED\n"); return; }
+            if (inndata == 1 && 줄[0] == '.') break;
+            if (inndata + 1 > 편집내용.length - 크기) { 단말.쓰기("EDIT CANCELLED: file too large\n"); return; }
+            for (int 반복자리 = 0; 반복자리 < inndata; 반복자리++) 편집내용[크기++] = 줄[반복자리];
             편집내용[크기++] = 10;
         }
         기억파일.경로시작(편집이름길이);
@@ -103,11 +103,11 @@ public final class 명령해석기 {
         단말.쓰기("LOAD: 두 자리씩 십육진수를 입력하세요. .은 보존, Ctrl-C는 취소합니다\n");
         int 크기 = 0;
         while (true) {
-            단말.쓰기("hex> "); int 입력 = 줄읽기();
-            if (입력 < 0) { 단말.쓰기("LOAD CANCELLED\n"); return; }
-            if (입력 == 1 && 줄[0] == '.') break;
+            단말.쓰기("hex> "); int inndata = 줄읽기();
+            if (inndata < 0) { 단말.쓰기("LOAD CANCELLED\n"); return; }
+            if (inndata == 1 && 줄[0] == '.') break;
             int 앞 = -1;
-            for (int 반복자리 = 0; 반복자리 < 입력; 반복자리++) {
+            for (int 반복자리 = 0; 반복자리 < inndata; 반복자리++) {
                 if (줄[반복자리] == 32 || 줄[반복자리] == 9) continue;
                 int 값 = 십육(줄[반복자리]);
                 if (값 < 0 || 크기 >= 편집내용.length) { 단말.쓰기("LOAD CANCELLED: 십육진수가 잘못되었거나 파일이 너무 큽니다\n"); return; }
@@ -165,10 +165,10 @@ public final class 명령해석기 {
         return 보드.사용자실행(번호);
     }
     static void 글바이트(int 파일, int 값) { 기억파일.쓰기(파일, 값); }
-    static void 정적파일(String 이름, String 내용) {
+    static void 정적파일(String navn, String 내용) {
         // 꾸러미 파일명은 ASCII. 파일 내용은 UTF-8로 저장한다.
-        기억파일.경로시작(이름.length());
-        for (int 반복자리 = 0; 반복자리 < 이름.length(); 반복자리++) 기억파일.경로바이트(반복자리, 이름.charAt(반복자리));
+        기억파일.경로시작(navn.length());
+        for (int 반복자리 = 0; 반복자리 < navn.length(); 반복자리++) 기억파일.경로바이트(반복자리, navn.charAt(반복자리));
         int 파일 = 기억파일.열기(193); if (파일 < 0) return;
         for (int 반복자리 = 0; 반복자리 < 내용.length(); 반복자리++) {
             int 문자값 = 내용.charAt(반복자리);
@@ -190,25 +190,25 @@ public final class 명령해석기 {
         단말.쓰기("  Ctrl+Shift+U: Unicode hex → Enter | Right Alt: AltGr\n");
         단말.쓰기("  help input | vi: i ... Esc :wq | Ctrl+Shift+T: + terminal\n");
     }
-    static int 예제경로(String 이름) {
+    static int 예제경로(String navn) {
         int 바이트수 = 0;
-        for (int 반복자리 = 0; 반복자리 < 이름.length(); 반복자리++) { int 문자값 = 이름.charAt(반복자리); if (문자값 >= 0xd800 && 문자값 <= 0xdfff) return -22; 바이트수 += 문자값 < 128 ? 1 : 문자값 < 2048 ? 2 : 3; }
+        for (int 반복자리 = 0; 반복자리 < navn.length(); 반복자리++) { int 문자값 = navn.charAt(반복자리); if (문자값 >= 0xd800 && 문자값 <= 0xdfff) return -22; 바이트수 += 문자값 < 128 ? 1 : 문자값 < 2048 ? 2 : 3; }
         int 처리값 = 기억파일.경로시작(바이트수); if (처리값 < 0) return 처리값;
         int 자리 = 0;
-        for (int 반복자리 = 0; 반복자리 < 이름.length(); 반복자리++) {
-            int 문자값 = 이름.charAt(반복자리);
+        for (int 반복자리 = 0; 반복자리 < navn.length(); 반복자리++) {
+            int 문자값 = navn.charAt(반복자리);
             if (문자값 < 128) 기억파일.경로바이트(자리++, 문자값);
             else if (문자값 < 2048) { 기억파일.경로바이트(자리++, 0xc0 | (문자값 >> 6)); 기억파일.경로바이트(자리++, 0x80 | (문자값 & 63)); }
             else { 기억파일.경로바이트(자리++, 0xe0 | (문자값 >> 12)); 기억파일.경로바이트(자리++, 0x80 | ((문자값 >> 6) & 63)); 기억파일.경로바이트(자리++, 0x80 | (문자값 & 63)); }
         }
         return 0;
     }
-    static int 예제폴더(String 이름) {
-        int 처리값 = 예제경로(이름); if (처리값 < 0) return 처리값;
+    static int 예제폴더(String navn) {
+        int 처리값 = 예제경로(navn); if (처리값 < 0) return 처리값;
         처리값 = 기억파일.폴더만들기(); return 처리값 == -17 ? 0 : 처리값;
     }
-    static int 예제파일(String 이름, String 자료) {
-        int 처리값 = 예제경로(이름); if (처리값 < 0) return 처리값;
+    static int 예제파일(String navn, String 자료) {
+        int 처리값 = 예제경로(navn); if (처리값 < 0) return 처리값;
         int 파일 = 기억파일.열기(193); if (파일 == -17) return 0; if (파일 < 0) return 파일;
         for (int 반복자리 = 0; 반복자리 < 자료.length(); 반복자리 += 2) {
             처리값 = 기억파일.쓰기(파일, 십육(자료.charAt(반복자리)) * 16 + 십육(자료.charAt(반복자리 + 1)));
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.쓰기("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.쓰기("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.쓰기("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.쓰기("모서리 + 왼쪽 버튼 끌기: 터미널 크기 변경; terminal size: 열/행\n");
+        단말.쓰기("모서리 + venstre 버튼 끌기: 터미널 크기 변경; terminal size: 열/행\n");
         단말.쓰기("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.쓰기("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.쓰기("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -280,7 +280,7 @@ public final class 명령해석기 {
         else if (같음(0, "env")) 셸문법.환경보기();
         else if (같음(0, "export") || 같음(0, "unset")) {
             if (토큰수 == 1) 셸문법.환경보기();
-            for (int 반복자리 = 1; 반복자리 < 토큰수; 반복자리++) { int 처리값 = 셸문법.환경설정(반복자리, 같음(0, "unset")); if (처리값 != 0) { 결과 = 처리값; 단말.쓰기("명령 해석: 변수 이름이 잘못되었거나 예약된 이름이거나 환경 공간이 가득 찼습니다\n"); } }
+            for (int 반복자리 = 1; 반복자리 < 토큰수; 반복자리++) { int 처리값 = 셸문법.환경설정(반복자리, 같음(0, "unset")); if (처리값 != 0) { 결과 = 처리값; 단말.쓰기("명령 해석: variabel 이름이 잘못되었거나 예약된 이름이거나 환경 공간이 가득 찼습니다\n"); } }
         }
         else if (같음(0, "sh") || 같음(0, "source")) 셸문법.파일실행();
         else if (같음(0, "true")) 결과 = 0;
@@ -331,9 +331,9 @@ public final class 명령해석기 {
         }
         else if (같음(0, "samples")) { 꾸러미.준비(); 단말.쓰기("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
-            int 언어 = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (토큰수 != 2 || 언어 < 0) 단말.쓰기("example java|c|python: 출력, 파일, 네트워크, 그래픽, Java Swing 창 예제\n");
-            else { int 처리값 = 예제꾸러미.설치(언어); if (처리값 < 0) { 오류(처리값); if (처리값 == -28) 단말.쓰기("RAM full: remove unused files, then retry example\n"); } else 단말.쓰기("EXAMPLES READY /example (existing files kept)\n"); }
+            int språk = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
+            if (토큰수 != 2 || språk < 0) 단말.쓰기("example java|c|python: 출력, 파일, 네트워크, 그래픽, Java Swing 창 예제\n");
+            else { int 처리값 = 예제꾸러미.설치(språk); if (처리값 < 0) { 오류(처리값); if (처리값 == -28) 단말.쓰기("RAM full: remove unused files, then retry example\n"); } else 단말.쓰기("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {
             int 형식 = 실행형식();
@@ -346,7 +346,7 @@ public final class 명령해석기 {
     }
     public static void 실행() {
         꾸러미.준비();
-        for (int 언어 = 0; 언어 < 3; 언어++) { int 처리값 = 예제꾸러미.설치(언어); if (처리값 < 0) 오류(처리값); }
+        for (int språk = 0; språk < 3; språk++) { int 처리값 = 예제꾸러미.설치(språk); if (처리값 < 0) 오류(처리값); }
         도움말();
         while (true) {
             창세션.처리(); if (창세션.재개()) continue;

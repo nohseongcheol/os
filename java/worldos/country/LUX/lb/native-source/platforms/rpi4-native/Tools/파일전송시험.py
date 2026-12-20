@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] Quell = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<Quell.length;i++) if (Verbannen.getInputStream().read() != (Quell[i]&255)) throw new RuntimeException("TCP mismatch");
  Verbannen.close();
- DatagramSocket 종단 = 한국어.자체.통신.ariichten(0); 한국어.자체.통신.TIMEOUT(종단, 500);
- 한국어.자체.통신.mailen(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!한국어.자체.통신.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket 종단 = 한국어.자체.Kommunikatioun.ariichten(0); 한국어.자체.Kommunikatioun.TIMEOUT(종단, 500);
+ 한국어.자체.Kommunikatioun.mailen(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!한국어.자체.Kommunikatioun.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  종단.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(projezéieren_Racinn/'build/java-library/classes'),'-d',str(Mooss_Daten),str(통신원문)])

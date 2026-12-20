@@ -3,7 +3,7 @@ package भारत.JIndOS.कर्नेल;
 
 import भारत.JIndOS.기억공간.मेमरी_वेवस्थापक;
 import भारत.JIndOS.기억공간.पान_वेवस्थापक;
-import भारत.JIndOS.입력.입력관리자;
+import भारत.JIndOS.आदान.입력관리자;
 import भारत.JIndOS.작업.प्रक्रिया_मोल;
 import भारत.JIndOS.작업.नियोजक;
 import भारत.JIndOS.체계호출.체계호출;

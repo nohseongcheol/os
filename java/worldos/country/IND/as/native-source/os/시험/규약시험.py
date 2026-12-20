@@ -43,7 +43,7 @@ def নিষ্পাদন_আদেশ():
                 মেচিন.কমান্ড('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 মেচিন.কমান্ড('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 পৰিমাপ[종류] = মেচিন.লগ_শাৰী.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX নথিপত্ৰ/공유 অৱস্থান/삭제 수명/ঠিকনা প্রতিৰোধ_কৰক_মান/UDP/표준 입력/기존 Java', flush=True)
+                print('PASS:', 종류, 'POSIX নথিপত্ৰ/공유 অৱস্থান/삭제 수명/ঠিকনা প্রতিৰোধ_কৰক_মান/UDP/표준 ইনপুট/기존 Java', flush=True)
             finally:
                 মেচিন.বন্ধ_কৰক()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료

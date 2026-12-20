@@ -132,8 +132,8 @@ static mp_obj_t ලියන්න_දහර(mp_obj_t 종단,mp_obj_t අන්�
     return mp_obj_new_int(결과검사(사용자호출(1,mp_obj_get_int(종단),(uintptr_t)දත්ත.buf,දත්ත.len,0,0,0)));
 }
 static MP_DEFINE_CONST_FUN_OBJ_2(දහර_Windows_Live_ලේඛක_වස්තුව,ලියන්න_දහර);
-static mp_obj_t 잠시기다리기(mp_obj_t 시간) {
-    결과검사(사용자호출(17,mp_obj_get_int(시간),0,0,0,0,0)); return mp_const_none;
+static mp_obj_t 잠시기다리기(mp_obj_t කල) {
+    결과검사(사용자호출(17,mp_obj_get_int(කල),0,0,0,0,0)); return mp_const_none;
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(기다림객체,잠시기다리기);
 static mp_obj_t 항목종류(mp_obj_t නම) {

@@ -4,7 +4,7 @@ package 한국어.자체;
 /** 검사(檢査): tekeleza_amri 예제와 시험에서 기대한 조건을 확인한다. */
 public final class 검사 {
     private 검사() {}
-    public static void 참인지(boolean sharti, String 까닭) {
-        if (!sharti) throw new batili_hoja_vighairi(까닭);
+    public static void 참인지(boolean sharti, String sababu) {
+        if (!sharti) throw new batili_hoja_vighairi(sababu);
     }
 }

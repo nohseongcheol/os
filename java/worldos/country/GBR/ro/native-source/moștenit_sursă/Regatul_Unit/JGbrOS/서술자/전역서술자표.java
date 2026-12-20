@@ -7,12 +7,12 @@ import java.util.List;
 
 /** x86 전역 서술자표와 작업 Stare_VALUE secțiune_VALUE 설정값을 보관한다. */
 public final class 전역서술자표 {
-    public static final class 조각 {
+    public static final class crâmpei {
         private final int tapet_VALUE;
         private final int 한계;
         private final int acces_VALUE;
 
-        조각(int tapet_VALUE, int 한계, int acces_VALUE) {
+        crâmpei(int tapet_VALUE, int 한계, int acces_VALUE) {
             this.tapet_VALUE = tapet_VALUE;
             this.한계 = 한계;
             this.acces_VALUE = acces_VALUE;
@@ -23,14 +23,14 @@ public final class 전역서술자표 {
         public int acces_VALUE() { return acces_VALUE; }
     }
 
-    private final List<조각> 조각들 = new ArrayList<조각>();
+    private final List<crâmpei> 조각들 = new ArrayList<crâmpei>();
 
     public int adăuga_intrare(int tapet_VALUE, int 한계, int acces_VALUE) {
-        조각들.add(new 조각(tapet_VALUE, 한계, acces_VALUE));
+        조각들.add(new crâmpei(tapet_VALUE, 한계, acces_VALUE));
         return (조각들.size() - 1) * 8;
     }
 
-    public List<조각> 조각들() {
+    public List<crâmpei> 조각들() {
         return Collections.unmodifiableList(조각들);
     }
 

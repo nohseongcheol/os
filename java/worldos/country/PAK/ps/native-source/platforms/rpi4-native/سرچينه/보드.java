@@ -1,19 +1,19 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** ARM64 기계 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
+/** ARM64 ماشين 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class 보드 {
     public static native int 표시화소읽기(int 가로, int 세로);
-    public static native void ليکل_ښوون_پکسل(int 가로, int 세로, int 색);
+    public static native void ليکل_ښوون_پکسل(int 가로, int 세로, int رنگ);
     public static native int 원격제어(int 종류, int چار);
     public static native void 원격명령끝(int انکړ_ارزښت);
     public static native void 원격대기(int انکړ_ارزښت);
     public static native void 직렬쓰기(int ارزښت);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int ملی_ثانیه();
     public static native int 시피유권한();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int 세로, int 색);
+    public static native void 화면점(int 가로, int 세로, int رنگ);
     public static native void 양보();
     public static native int 작업만들기(int لړیال);
     public static native int دنده_انکړ(int لړیال);

@@ -1,4 +1,4 @@
-"""자체 커널의 fajl·통신·화면 호출과 Malti 예외. 표준 이름은 이 연결부에서만 쓴다."""
+"""자체 커널의 fajl·komunikazzjoni·화면 호출과 Malti 예외. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as sistema_operattiva
 import sys as tħaddim_tal_lingwa_komuni
 
@@ -13,10 +13,10 @@ numru_sħiħ = int
 다시시도오류 = 11
 
 class sistema_żball(OSError):
-    def __init__(자신, INDEX, 설명="sistema_operattiva 작업에 실패했습니다."):
-        super().__init__(INDEX, 설명)
+    def __init__(자신, INDEX, Deskrizzjoni="sistema_operattiva 작업에 실패했습니다."):
+        super().__init__(INDEX, Deskrizzjoni)
         자신.INDEX = INDEX
-        자신.설명 = 설명
+        자신.Deskrizzjoni = Deskrizzjoni
 
 def 운영호출(FUNCTION_VALUE, *인수):
     try:
@@ -64,4 +64,4 @@ def 화면크기():
 def 그림기다리기():
     return 운영호출(sistema_operattiva.wait_key)
 
-밀리초 = sistema_operattiva.ticks_ms
+millisekonda = sistema_operattiva.ticks_ms

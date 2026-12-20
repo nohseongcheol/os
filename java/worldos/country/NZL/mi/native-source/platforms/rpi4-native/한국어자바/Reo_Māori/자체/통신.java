@@ -31,8 +31,8 @@ public final class 통신 {
         } catch (java.io.IOException Pōhēhē) { throw 예외변환.I_O(Pōhēhē); }
         catch (RuntimeException Pōhēhē) { throw 예외변환.kawe_tono(Pōhēhē); }
     }
-    public static void KUA_PAU_TE_WĀ(DatagramSocket 종단, int 밀리초) throws 입출력예외 {
-        try { 종단.setSoTimeout(밀리초);
+    public static void KUA_PAU_TE_WĀ(DatagramSocket 종단, int hēkonamano) throws 입출력예외 {
+        try { 종단.setSoTimeout(hēkonamano);
         } catch (java.io.IOException Pōhēhē) { throw 예외변환.I_O(Pōhēhē); }
         catch (RuntimeException Pōhēhē) { throw 예외변환.kawe_tono(Pōhēhē); }
     }

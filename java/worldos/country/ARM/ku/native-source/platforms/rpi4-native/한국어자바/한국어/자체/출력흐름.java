@@ -5,8 +5,8 @@ package 한국어.자체;
 public final class 출력흐름 {
     private final java.io.OutputStream 표준흐름;
     출력흐름(java.io.OutputStream 표준흐름) { this.표준흐름 = 표준흐름; }
-    public void Binivîse(int 값) throws 입출력예외 {
-        try { 표준흐름.write(값);
+    public void Binivîse(int Nirx) throws 입출력예외 {
+        try { 표준흐름.write(Nirx);
         } catch (java.io.IOException Çewtî) { throw 예외변환.입출력(Çewtî); }
         catch (RuntimeException Çewtî) { throw 예외변환.실행(Çewtî); }
     }
@@ -15,8 +15,8 @@ public final class 출력흐름 {
         } catch (java.io.IOException Çewtî) { throw 예외변환.입출력(Çewtî); }
         catch (RuntimeException Çewtî) { throw 예외변환.실행(Çewtî); }
     }
-    public void Binivîse(byte[] 자료, int Bimeşîne, int 길이) throws 입출력예외 {
-        try { 표준흐름.write(자료, Bimeşîne, 길이);
+    public void Binivîse(byte[] 자료, int Bimeşîne, int dirêjahî) throws 입출력예외 {
+        try { 표준흐름.write(자료, Bimeşîne, dirêjahî);
         } catch (java.io.IOException Çewtî) { throw 예외변환.입출력(Çewtî); }
         catch (RuntimeException Çewtî) { throw 예외변환.실행(Çewtî); }
     }

@@ -38,5 +38,363 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "پاراميترات",
+      "오류": "غلط",
+      "이름": "السمية",
+      "크기": "لحجم",
+      "파일": "فيشي",
+      "도구": "أدوات",
+      "취소": "لغي",
+      "파일명": "سميت_لفيشي",
+      "값": "الوجهة",
+      "높이": "طول",
+      "밀리초": "ميليتانية",
+      "색": "لون",
+      "설명": "وصف",
+      "암호": "موضباص",
+      "언어": "لوغة",
+      "초": "تانية",
+      "판번호": "نسخة",
+      "나라": "بلاد",
+      "넷째": "رابع",
+      "다섯째": "خامس",
+      "단어": "كلمة",
+      "둘": "تنين",
+      "둘째": "تاني",
+      "목표": "بيت",
+      "셋째": "تالت",
+      "위치": "بلاصة",
+      "정보": "خبر",
+      "첫째": "أول",
+      "하나": "واحد",
+      "자바": "جاڤا",
+      "파이썬": "Python",
+      "test_낱말": "test_كلمة",
+      "test_언어": "test_لوغة"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "الوجهة",
+      "mw/redirect-value"
+    ],
+    "나라": [
+      "بلاد",
+      "wikt-native/Moroccan Arabic",
+      {
+        "entry_language": "Moroccan Arabic",
+        "form": "بِلَاد",
+        "language": "ar",
+        "relation": "inherited"
+      }
+    ],
+    "넷째": [
+      "رابع",
+      "wikt-native/Moroccan Arabic",
+      {
+        "entry_language": "Moroccan Arabic",
+        "form": "رَابِع",
+        "language": "ar",
+        "relation": "inherited"
+      }
+    ],
+    "높이": [
+      "طول",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "خامس",
+      "wikt-native/Moroccan Arabic",
+      {
+        "entry_language": "Moroccan Arabic",
+        "form": "خَامِس",
+        "language": "ar",
+        "relation": "inherited"
+      }
+    ],
+    "단어": [
+      "كلمة",
+      "wikt-native/Moroccan Arabic",
+      {
+        "entry_language": "Moroccan Arabic",
+        "form": "كَلِمَة",
+        "language": "ar",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "أدوات",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "تنين",
+      "wikt-native/Moroccan Arabic",
+      {
+        "entry_language": "Moroccan Arabic",
+        "form": "اثنان",
+        "language": "ar",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "تاني",
+      "wikt-native/Moroccan Arabic",
+      {
+        "entry_language": "Moroccan Arabic",
+        "form": "ثان",
+        "language": "ar",
+        "relation": "inherited"
+      }
+    ],
+    "목표": [
+      "بيت",
+      "wikt-native/Moroccan Arabic",
+      {
+        "entry_language": "Moroccan Arabic",
+        "form": "but",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "밀리초": [
+      "ميليتانية",
+      "wd/Q723733"
+    ],
+    "색": [
+      "لون",
+      "wd/Q1075",
+      {
+        "entry_language": "Moroccan Arabic",
+        "form": "لَوْن",
+        "language": "ar",
+        "relation": "inherited"
+      }
+    ],
+    "설명": [
+      "وصف",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "تالت",
+      "wikt-native/Moroccan Arabic",
+      {
+        "entry_language": "Moroccan Arabic",
+        "form": "ثَالِث",
+        "language": "ar",
+        "relation": "inherited"
+      }
+    ],
+    "암호": [
+      "موضباص",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "لوغة",
+      "wd/Q34770"
+    ],
+    "위치": [
+      "بلاصة",
+      "plm/30771452/ary-000"
+    ],
+    "자바": [
+      "جاڤا",
+      "wd/Q251"
+    ],
+    "정보": [
+      "خبر",
+      "wikt-native/Moroccan Arabic",
+      {
+        "entry_language": "Moroccan Arabic",
+        "form": "خَبَر",
+        "language": "ar",
+        "relation": "inherited"
+      }
+    ],
+    "첫째": [
+      "أول",
+      "wikt-native/Moroccan Arabic",
+      {
+        "entry_language": "Moroccan Arabic",
+        "form": "أَوَّل",
+        "language": "ar",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "تانية",
+      "wd/Q11574",
+      {
+        "entry_language_code": "ary",
+        "form": "ثَانِيَة",
+        "language": "ar",
+        "relation": "inherited"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "نسخة",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "واحد",
+      "wikt-native/Moroccan Arabic",
+      {
+        "entry_language": "Moroccan Arabic",
+        "form": "وَاحِد",
+        "language": "ar",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Moroccan Arabic/بلاد": {
+      "url": "https://en.wiktionary.org/wiki/%D8%A8%D9%84%D8%A7%D8%AF#Moroccan_Arabic",
+      "language": "ary"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Moroccan Arabic/رابع": {
+      "url": "https://en.wiktionary.org/wiki/%D8%B1%D8%A7%D8%A8%D8%B9#Moroccan_Arabic",
+      "language": "ary"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt-native/Moroccan Arabic/خامس": {
+      "url": "https://en.wiktionary.org/wiki/%D8%AE%D8%A7%D9%85%D8%B3#Moroccan_Arabic",
+      "language": "ary"
+    },
+    "wikt-native/Moroccan Arabic/كلمة": {
+      "url": "https://en.wiktionary.org/wiki/%D9%83%D9%84%D9%85%D8%A9#Moroccan_Arabic",
+      "language": "ary"
+    },
+    "wikt-native/Moroccan Arabic/تنين": {
+      "url": "https://en.wiktionary.org/wiki/%D8%AA%D9%86%D9%8A%D9%86#Moroccan_Arabic",
+      "language": "ary"
+    },
+    "wikt-native/Moroccan Arabic/تاني": {
+      "url": "https://en.wiktionary.org/wiki/%D8%AA%D8%A7%D9%86%D9%8A#Moroccan_Arabic",
+      "language": "ary"
+    },
+    "wikt-native/Moroccan Arabic/بيت": {
+      "url": "https://en.wiktionary.org/wiki/%D8%A8%D9%8A%D8%AA#Moroccan_Arabic",
+      "language": "ary"
+    },
+    "wd/Q723733": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q723733.json",
+      "revision": 2574973049
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt-native/Moroccan Arabic/تالت": {
+      "url": "https://en.wiktionary.org/wiki/%D8%AA%D8%A7%D9%84%D8%AA#Moroccan_Arabic",
+      "language": "ary"
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wd/Q251": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q251.json",
+      "revision": 2582093256
+    },
+    "wikt-native/Moroccan Arabic/خبر": {
+      "url": "https://en.wiktionary.org/wiki/%D8%AE%D8%A8%D8%B1#Moroccan_Arabic",
+      "language": "ary"
+    },
+    "wikt-native/Moroccan Arabic/أول": {
+      "url": "https://en.wiktionary.org/wiki/%D8%A3%D9%88%D9%84#Moroccan_Arabic",
+      "language": "ary"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt-native/Moroccan Arabic/واحد": {
+      "url": "https://en.wiktionary.org/wiki/%D9%88%D8%A7%D8%AD%D8%AF#Moroccan_Arabic",
+      "language": "ary"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_كلمة",
+      "subject_role": "단어",
+      "attestation": [
+        "كلمة",
+        "wikt-native/Moroccan Arabic",
+        {
+          "entry_language": "Moroccan Arabic",
+          "form": "كَلِمَة",
+          "language": "ar",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Moroccan Arabic/كلمة": {
+          "url": "https://en.wiktionary.org/wiki/%D9%83%D9%84%D9%85%D8%A9#Moroccan_Arabic",
+          "language": "ary"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_لوغة",
+      "subject_role": "언어",
+      "attestation": [
+        "لوغة",
+        "wd/Q34770"
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        }
+      }
+    }
   }
 }

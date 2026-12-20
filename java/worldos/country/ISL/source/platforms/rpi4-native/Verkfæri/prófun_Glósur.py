@@ -11,10 +11,10 @@ import zipfile
 verk_rót = Path(__file__).resolve().parents[1]
 
 def tæting_skrá(SLÓÐ):
-    계산 = hashlib.sha256()
+    útreikningur = hashlib.sha256()
     with SLÓÐ.open('rb') as Skrá:
-        for gögn in iter(lambda: Skrá.read(1048576), b''): 계산.update(gögn)
-    return 계산.hexdigest()
+        for gögn in iter(lambda: Skrá.read(1048576), b''): útreikningur.update(gögn)
+    return útreikningur.hexdigest()
 
 def Keyra_2():
     prófun_slóð = verk_rót/'build/verification'
@@ -24,7 +24,7 @@ def Keyra_2():
         상대경로 = 'report.json' if Heiti == 'boot' else Heiti+'/report.json'
         gögn = json.loads((prófun_slóð/상대경로).read_text())
         if not gögn.get('passed') or gögn.get('kernel_sha256') != kjarni_tæting:
-            raise SystemExit('현재 커널에 대한 성공 기록이 필요합니다: '+상대경로)
+            raise SystemExit('현재 커널에 대한 velgengni 기록이 필요합니다: '+상대경로)
         기록들[Heiti] = {'passed': True, 'report': 상대경로}
     athuga_heiti = json.loads((prófun_slóð/'naming/report.json').read_text())
     if not athuga_heiti['passed'] or not athuga_heiti['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -49,18 +49,18 @@ def Keyra_2():
     if sorted(athuga_breyta_stærð['resolutions']) != [[640,480],[1920,1080]]:
         raise SystemExit('두 해상도의 모서리 Stærð 조절 시험 필요')
     if not 예제검사.get('swing_example_korean_input_button_label_and_close') or 예제검사['examples_executed'] != 13:
-        raise SystemExit('Íslenska Swing 창을 포함한 예제 13개 시험 필요')
+        raise SystemExit('Íslenska Swing 창을 포함한 Dæmi 13개 시험 필요')
     if sorted(athuga_upplausn['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
         raise SystemExit('640×480, 1280×720, 1920×1080 raun_gögn 화면 시험 필요')
     if 자바검사['korean_library_sha256'] != tæting_skrá(verk_rót/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 TIL_BAKA_VALUE 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java 시험 TIL_BAKA_VALUE 라이브러리가 바뀌었습니다.')
     for Heiti in ('한국어통신시험','한국어예외시험'):
         if not any(færsla_VALUE['name']==Heiti and færsla_VALUE.get('openjdk_output_equal') for færsla_VALUE in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+Heiti)
     undantekning_Listi = sorted(SLÓÐ.stem for SLÓÐ in (verk_rót/'한국어자바/Íslenska/eigin').glob('*undantekning.java'))
     undantekning_LOG = (prófun_slóð/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for Heiti in undantekning_Listi:
-        if '\n'+Heiti+'\n' not in undantekning_LOG: raise SystemExit('undantekning skapa·잡기·설명 시험 필요: '+Heiti)
+        if '\n'+Heiti+'\n' not in undantekning_LOG: raise SystemExit('undantekning skapa·잡기·Lýsing 시험 필요: '+Heiti)
     명세 = json.loads((verk_rót/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != tæting_skrá(verk_rót/'dist/jkoros-native-rpi4.img'):
         raise SystemExit('dreifing_VALUE mynd_VALUE tæting_skrá 불일치')

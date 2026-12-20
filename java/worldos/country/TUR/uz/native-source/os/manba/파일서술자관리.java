@@ -5,7 +5,7 @@ public final class 파일서술자관리 {
     static final int o_qish_yozish_mumkin_bayroq = 2, Yaratish_kiritish = 64, 독점생성 = 128, tozalamoq_TOC = 512;
     static final int 이어쓰기 = 1024, 기다리지않기 = 2048, 실행시닫기 = 524288;
     static int[] ochmoq_deskriptor = new int[서술자한도], 서술자설정 = new int[서술자한도];
-    static int[] 종류 = new int[서술자한도], nishon = new int[서술자한도];
+    static int[] jins = new int[서술자한도], nishon = new int[서술자한도];
     static int[] fayl_holat_2aa21a9a = new int[서술자한도], ochmoq_Sozlamalar = new int[서술자한도], Ma_lumotnomalar_COUNT = new int[서술자한도];
     static int[] Tarmoq_deskriptor = new int[서술자한도], 수신대기밀리초 = new int[서술자한도];
     static int[] yo_l_nom = new int[64], uzatish_ma_lumotlar = new int[1024];
@@ -24,7 +24,7 @@ public final class 파일서술자관리 {
     }
     static int Ulanish(int 서술자, int 기술, int 파일종류, int fayl_nishon, int Moslamalar) {
         ochmoq_deskriptor[서술자] = 기술 + 1; 서술자설정[서술자] = (Moslamalar & 실행시닫기) != 0 ? 1 : 0;
-        종류[기술] = 파일종류; nishon[기술] = fayl_nishon; Ma_lumotnomalar_COUNT[기술] = 1;
+        jins[기술] = 파일종류; nishon[기술] = fayl_nishon; Ma_lumotnomalar_COUNT[기술] = 1;
         ochmoq_Sozlamalar[기술] = Moslamalar & (3 | 이어쓰기 | 기다리지않기); fayl_holat_2aa21a9a[기술] = 0;
         Tarmoq_deskriptor[기술] = 0; 수신대기밀리초[기술] = 0;
         return 서술자;
@@ -42,9 +42,9 @@ public final class 파일서술자관리 {
         ochmoq_deskriptor[서술자] = 0; 서술자설정[서술자] = 0;
         Ma_lumotnomalar_COUNT[기술]--;
         if (Ma_lumotnomalar_COUNT[기술] == 0) {
-            if (종류[기술] == 2) Xotira_fayllar_tizimi.ochmoq_COUNT[nishon[기술]]--;
-            if (종류[기술] == 3 && Tarmoq_deskriptor[기술] != 0) Tarmoq_Stack.Yopish(Tarmoq_deskriptor[기술]);
-            종류[기술] = 0;
+            if (jins[기술] == 2) Xotira_fayllar_tizimi.ochmoq_COUNT[nishon[기술]]--;
+            if (jins[기술] == 3 && Tarmoq_deskriptor[기술] != 0) Tarmoq_Stack.Yopish(Tarmoq_deskriptor[기술]);
+            jins[기술] = 0;
         }
         return 0;
     }
@@ -88,8 +88,8 @@ public final class 파일서술자관리 {
         if (uzunlik_VALUE < 0) return -22;
         if (uzunlik_VALUE == 0) return 0;
         if (!실행관리.klip(ma_lumotlar_manzil, uzunlik_VALUE)) return -14;
-        if (종류[기술] == 3) return 자료전문받기(서술자, ma_lumotlar_manzil, uzunlik_VALUE, 0, 0);
-        if (종류[기술] == 1) {
+        if (jins[기술] == 3) return 자료전문받기(서술자, ma_lumotlar_manzil, uzunlik_VALUE, 0, 0);
+        if (jins[기술] == 1) {
             int RECEIVED_COUNT = 0;
             while (RECEIVED_COUNT < uzunlik_VALUE) {
                 int VALUE = SMS_Terminal.직렬읽기();
@@ -119,8 +119,8 @@ public final class 파일서술자관리 {
         if (uzunlik_VALUE < 0) return -22;
         if (uzunlik_VALUE == 0) return 0;
         if (!실행관리.klip(ma_lumotlar_manzil, uzunlik_VALUE)) return -14;
-        if (종류[기술] == 3) return -89; // 연결하지 않은 자료전문 종단점에는 ko_chirish_joyi_VALUE 주소가 필요하다.
-        if (종류[기술] == 1) {
+        if (jins[기술] == 3) return -89; // 연결하지 않은 자료전문 종단점에는 ko_chirish_joyi_VALUE 주소가 필요하다.
+        if (jins[기술] == 1) {
             if (uzunlik_VALUE > 16384) uzunlik_VALUE = 16384;
             for (int INDEX = 0; INDEX < uzunlik_VALUE; INDEX++) {
                 int VALUE = qurilma_VALUE.기억읽기(ma_lumotlar_manzil + INDEX);
@@ -142,7 +142,7 @@ public final class 파일서술자관리 {
     static int izlamoq_fayl(int 서술자, int OFFSET_VALUE, int Project_ildiz) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        if (종류[기술] != 2) return -29;
+        if (jins[기술] != 2) return -29;
         if (Project_ildiz < 0 || Project_ildiz > 2) return -22;
         int Fon_VALUE = Project_ildiz == 0 ? 0 : (Project_ildiz == 1 ? fayl_holat_2aa21a9a[기술] : Xotira_fayllar_tizimi.o_lcham_Ro_yxat[nishon[기술]]);
         if (OFFSET_VALUE > 0 && Fon_VALUE > 2147483647 - OFFSET_VALUE) return -75;
@@ -171,7 +171,7 @@ public final class 파일서술자관리 {
     static int to_plam_fayl_uzunlik(int 서술자, int uzunlik_VALUE) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        if (종류[기술] != 2 || (ochmoq_Sozlamalar[기술] & 3) == 0 || uzunlik_VALUE < 0) return -22;
+        if (jins[기술] != 2 || (ochmoq_Sozlamalar[기술] & 3) == 0 || uzunlik_VALUE < 0) return -22;
         if (uzunlik_VALUE > Xotira_fayllar_tizimi.최대크기) return -27;
         int Fayl = nishon[기술], manzil = qurilma_VALUE.fayl_Xotira() + Fayl * Xotira_fayllar_tizimi.최대크기;
         for (int INDEX = Xotira_fayllar_tizimi.o_lcham_Ro_yxat[Fayl]; INDEX < uzunlik_VALUE; INDEX++) qurilma_VALUE.yozmoq_Xotira(manzil + INDEX, 0);
@@ -183,12 +183,12 @@ public final class 파일서술자관리 {
         if (기술 < 0) return -9;
         if (!실행관리.klip(manzil, 48)) return -14;
         for (int INDEX = 0; INDEX < 12; INDEX++) 실행관리.수쓰기(manzil + INDEX * 4, 0);
-        int Fayl = nishon[기술], Hajmi = 종류[기술] == 2 ? Xotira_fayllar_tizimi.o_lcham_Ro_yxat[Fayl] : 0;
-        int 허가 = 종류[기술] == 2 ? Xotira_fayllar_tizimi.허가들[Fayl] : 438;
+        int Fayl = nishon[기술], Hajmi = jins[기술] == 2 ? Xotira_fayllar_tizimi.o_lcham_Ro_yxat[Fayl] : 0;
+        int 허가 = jins[기술] == 2 ? Xotira_fayllar_tizimi.허가들[Fayl] : 438;
         실행관리.수쓰기(manzil, 1);
-        실행관리.수쓰기(manzil + 4, 종류[기술] == 2 ? Fayl + 1 : 100 + 기술);
-        실행관리.수쓰기(manzil + 8, (종류[기술] == 2 ? 32768 : (종류[기술] == 1 ? 8192 : 49152)) | 허가);
-        실행관리.수쓰기(manzil + 12, 종류[기술] == 2 && Xotira_fayllar_tizimi.이름들[Fayl * 64] == 0 ? 0 : 1);
+        실행관리.수쓰기(manzil + 4, jins[기술] == 2 ? Fayl + 1 : 100 + 기술);
+        실행관리.수쓰기(manzil + 8, (jins[기술] == 2 ? 32768 : (jins[기술] == 1 ? 8192 : 49152)) | 허가);
+        실행관리.수쓰기(manzil + 12, jins[기술] == 2 && Xotira_fayllar_tizimi.이름들[Fayl * 64] == 0 ? 0 : 1);
         실행관리.수쓰기(manzil + 28, Hajmi); 실행관리.수쓰기(manzil + 32, 512);
         실행관리.수쓰기(manzil + 36, (Hajmi + 511) / 512);
         return 0;
@@ -217,7 +217,7 @@ public final class 파일서술자관리 {
     static int 종단점기술(int 서술자) {
         int 기술 = 기술찾기(서술자);
         if (기술 < 0) return -9;
-        return 종류[기술] == 3 ? 기술 : -88;
+        return jins[기술] == 3 ? 기술 : -88;
     }
     static int manzil_32(int manzil) {
         return qurilma_VALUE.기억읽기(manzil) << 24 | qurilma_VALUE.기억읽기(manzil + 1) << 16
@@ -296,12 +296,12 @@ public final class 파일서술자관리 {
         }
         int o_lchov = Avtomatik_BOG_LAMOQ(기술);
         if (o_lchov < 0) return o_lchov;
-        int Bajarish = qurilma_VALUE.밀리초();
+        int Bajarish = qurilma_VALUE.millisoniya();
         while (true) {
             o_lchov = Tarmoq_Stack.받기(Tarmoq_deskriptor[기술], uzatish_ma_lumotlar, 1024, 0);
             if (o_lchov != -11) break;
             if ((Moslamalar & 64) != 0 || (ochmoq_Sozlamalar[기술] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[기술] > 0 && qurilma_VALUE.밀리초() - Bajarish >= 수신대기밀리초[기술]) return -11;
+            if (수신대기밀리초[기술] > 0 && qurilma_VALUE.millisoniya() - Bajarish >= 수신대기밀리초[기술]) return -11;
             if (qurilma_VALUE.사용자남은밀리초() <= 10) return -11;
             qurilma_VALUE.잠시양보();
         }
@@ -326,11 +326,11 @@ public final class 파일서술자관리 {
         실행관리.수쓰기(uzunlik_manzil, 16);
         return 0;
     }
-    static int 수신대기정하기(int 서술자, int 밀리초) {
+    static int 수신대기정하기(int 서술자, int millisoniya) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[기술] = 밀리초;
+        if (millisoniya < 0 || millisoniya > 2000) return -22;
+        수신대기밀리초[기술] = millisoniya;
         return 0;
     }
 }

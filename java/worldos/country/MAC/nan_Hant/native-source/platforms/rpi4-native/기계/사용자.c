@@ -1,6 +1,6 @@
 #include "../명명/기계연결이름.h"
 #include "화면정보.h"
-// EL0 실행 기계 계층. 파일 자료/정책은 기존 AOT Java 커널에 위임한다.
+// EL0 실행 기계 계층. 檔案 자료/정책은 기존 AOT Java 커널에 위임한다.
 #include "사용자.h"
 #include "파일규약.h"
 #include "통신규약.h"
@@ -147,7 +147,7 @@ void 사용자체계준비(void) {
 }
 
 typedef struct {
-    unsigned char 형식식별[16]; uint16_t 유형, 기계유형; uint32_t 판번호;
+    unsigned char 형식식별[16]; uint16_t 유형, 기계유형; uint32_t 版本;
     uint64_t 진입점, 프로그램머리변위, 구역머리변위; uint32_t 설정비트;
     uint16_t 실행머리크기, 프로그램머리항목크기, 프로그램머리개수, 구역머리항목크기, 구역머리개수, 구역이름표색인;
 } 실행파일머리;
@@ -167,9 +167,9 @@ static int 부가정보검사(const unsigned char *자료위치, size_t 크기) 
         const unsigned char 이름[] = {'J','K','O','R','O','S',0};
         int 일치 = 낱말들[0] == sizeof(이름) && 낱말들[1] == 4 && 낱말들[2] == 1;
         if (일치) for (unsigned 순번 = 0; 순번 < sizeof(이름); 순번++) if (자료위치[현재위치 + 순번] != 이름[순번]) 일치 = 0;
-        uint32_t 판번호 = 0;
-        if (일치) memcpy(&판번호, 자료위치 + 현재위치 + 이름영역크기, 4);
-        if (일치 && 판번호 == 1) return 1;
+        uint32_t 版本 = 0;
+        if (일치) memcpy(&版本, 자료위치 + 현재위치 + 이름영역크기, 4);
+        if (일치 && 版本 == 1) return 1;
         현재위치 += 이름영역크기 + 설명크기;
     }
     return 0;
@@ -179,7 +179,7 @@ static int 실행파일검사(const unsigned char *자료, size_t 크기, int �
     실행파일머리 실행머리; memcpy(&실행머리, 자료, sizeof(실행머리));
     if (실행머리.형식식별[0] != 127 || 실행머리.형식식별[1] != 'E' || 실행머리.형식식별[2] != 'L' || 실행머리.형식식별[3] != 'F' ||
         실행머리.형식식별[4] != 2 || 실행머리.형식식별[5] != 1 || 실행머리.형식식별[6] != 1 || (실행머리.형식식별[7] != 0 && (!리눅스방식 || 실행머리.형식식별[7] != 3)) ||
-        실행머리.유형 != 2 || 실행머리.기계유형 != 183 || 실행머리.판번호 != 1 || 실행머리.설정비트 || 실행머리.실행머리크기 != sizeof(실행머리) ||
+        실행머리.유형 != 2 || 실행머리.기계유형 != 183 || 실행머리.版本 != 1 || 실행머리.설정비트 || 실행머리.실행머리크기 != sizeof(실행머리) ||
         실행머리.프로그램머리항목크기 != sizeof(실행파일구획) || !실행머리.프로그램머리개수 || 실행머리.프로그램머리개수 > 16 ||
         실행머리.프로그램머리변위 < sizeof(실행머리) || !포함된범위(실행머리.프로그램머리변위, (uint64_t)실행머리.프로그램머리개수 * sizeof(실행파일구획), 크기)) return 사용자실행파일오류;
     uint8_t 사용량[(사용자영상끝 - 사용자바탕) / 쪽크기] = {0};
@@ -261,7 +261,7 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
     int 파일기술자, 결과;
     switch (파일항목->저장기값[8]) {
     case 0: return 1; // 자체 ABI 버전
-    case 1: // write: 포인터 전체를 검사한 뒤 출력/파일 변경
+    case 1: // write: 포인터 전체를 검사한 뒤 출력/檔案 변경
         if (문자값 > 65536) return -22;
         if (!사용자범위(둘째값, 문자값, 0)) return -14;
         if (첫째값 == 1 || 첫째값 == 2) {
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(사용자실행틀 *파일항목) {
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(사용자실행틀 *파일항목) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(파일항목) : 자체체계호출(파일항목);
 }
 static void 커널돌아가기(사용자실행틀 *파일항목, int 결과) {
@@ -581,3 +581,14 @@ uintptr_t 보드사용자검사(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].자료, 잘못된실행항목들[순번].크기) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(보드사용자검사) board_user_validate __attribute__((alias("보드사용자검사")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드사용자실행) board_user_run __attribute__((alias("보드사용자실행")));
+extern __typeof__(보드사용자제어) board_user_control __attribute__((alias("보드사용자제어")));
+extern __typeof__(보드사용자파일) board_user_file __attribute__((alias("보드사용자파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자예외) user_exception __attribute__((alias("사용자예외")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

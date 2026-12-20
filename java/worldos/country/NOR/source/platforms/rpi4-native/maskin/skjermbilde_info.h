@@ -11,7 +11,7 @@ void Tavle_Forbered_tegning(volatile uint32_t *data, unsigned 폭, unsigned leng
 int 보드그림범위(int *가로, int *vertikal_plassere, int *폭, int *lengde_VERDI);
 int Tavle_START_tegning(int 가로, int vertikal_plassere, int 폭, int lengde_VERDI);
 void Tavle_slutt_tegning(void);
-void Tavle_rektangel_fyll(int 가로, int vertikal_plassere, int 폭, int lengde_VERDI, uint32_t 색);
+void Tavle_rektangel_fyll(int 가로, int vertikal_plassere, int 폭, int lengde_VERDI, uint32_t farge);
 /* faktisk_data vise_VERDI_487749b8 메모리에 기록한 piksel nummer. peker 갱신은 제외한다. */
 uint64_t Tavle_tegning_ANTALL(void);
 uint32_t 보드화면읽기(unsigned 가로, unsigned vertikal_plassere);

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배포 묶음에서 libassh/TinyCC를 교체하고 নিজ 커널을 다시 연결한다."""
+"""বিতরণ 묶음에서 libassh/TinyCC를 교체하고 নিজ 커널을 다시 연결한다."""
 import argparse
 import hashlib
 import json
@@ -50,15 +50,15 @@ def চালনা():
     if আর্গুমেন্ট_তালিকা.tinycc:
         if not আর্গুমেন্ট_তালিকা.sdk:
             পার্সার_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = আর্গুমেন্ট_তালিকা.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        বিকাশ = আর্গুমেন্ট_তালিকা.sdk.resolve()
+        산술 = sorted((বিকাশ / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (বিকাশ / 'usr/include/stdio.h').is_file():
             পার্সার_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [বাছাই_মান for বাছাই_মান in সেটিংস if বাছাই_মান != '-mgeneral-regs-only']
         গন্তব্য_মান = 새묶음 / '번역기.o'
         কার্যকর_করুন_আদেশ([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', প্রকল্প_মূল / '시언어번역기', '-I', প্রকল্প_মূল / 'vendor/tinycc', '-I', প্রকল্প_মূল / 'ব্যবহারকারী',
-             '-I', গঠন_সিস্টেম / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', প্রকল্প_মূল / '시언어번역기/번역기.c', '-o', গন্তব্য_মান])
+             '-I', গঠন_সিস্টেম / 'ccompiler', '-isystem', বিকাশ / 'usr/include', '-c', প্রকল্প_মূল / '시언어번역기/번역기.c', '-o', গন্তব্য_মান])
         কার্যকর_করুন_আদেশ([সংযোজক, '--gc-sections', '-T', প্রকল্প_মূল / 'ব্যবহারকারী/লিংক_লেআউট.ld', '-z', 'max-page-size=4096',
              '-o', গঠন_সিস্টেম / 'user/cc.elf', গঠন_সিস্টেম / 'user/start.o', গঠন_সিস্টেম / 'user/runtime.o', গন্তব্য_মান] +
              [গঠন_সিস্টেম / 'ccompiler' / (নাম + '.o') for নাম in ('সাধারণ_ভাষা_রানটাইম_সমর্থন', 'চালনা', '미리번역', '되돌림')] +

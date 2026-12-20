@@ -16,7 +16,7 @@ from 예제되돌림서버 import ecou_Servere
 from executa_comandă import Project_rădăcină
 
 
-def test_언어(Limbi_străine,ecou_server_intrare,KR_date):
+def test_Limbă(Limbi_străine,ecou_server_intrare,KR_date):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));transfer_de_fișiere_număr_port=임시자원.getsockname()[1]
     Proces=subprocess.Popen(['python3',str(Project_rădăcină/'Instrumente/executa_comandă.py'),'--desktop','--network','--port','0','--ftp-port',str(transfer_de_fișiere_număr_port)],
@@ -107,13 +107,13 @@ def test_언어(Limbi_străine,ecou_server_intrare,KR_date):
         elif Limbi_străine=='c':
             for Nume,전달값,예상결과 in [('Rezultat','', 'C Rezultat: 안녕하세요 😀'),('Fișier','',예상파일),
                     ('네트워크',' '+str(ecou_server_intrare.UDP_muta),'C 네트워크 verifica: UDP 한글')]:
-                executa_comandă('cc '+Nume+'예제.c -o executa_comandă','Compiled native ARM64 ELF:')
+                executa_comandă('cc '+Nume+'exemplu.c -o executa_comandă','Compiled native ARM64 ELF:')
                 executa_comandă('./executa_comandă'+전달값,예상결과)
             executa_comandă('cc ExempluDesen.c -o executa_comandă','Compiled native ARM64 ELF:');grafice_comandă='./executa_comandă'
         else:
             for Nume,전달값,예상결과 in [('Rezultat','','PYTHON Rezultat: 안녕하세요 😀'),('Fișier','',예상파일),
                     ('네트워크',' '+str(ecou_server_intrare.UDP_muta),'PYTHON 네트워크 verifica: UDP 한글')]:
-                executa_comandă('python '+Nume+'예제.py'+전달값,예상결과)
+                executa_comandă('python '+Nume+'exemplu.py'+전달값,예상결과)
             grafice_comandă='python ExempluDesen.py'
         buta_desen=buta_OFFSET(grafice_comandă)
         SMS=primi_mesaj('그림을 확인한 ÎNAPOI_VALUE Enter를 누르세요.\r\n'.encode(),buta_desen)
@@ -130,7 +130,7 @@ def test_언어(Limbi_străine,ecou_server_intrare,KR_date):
         assert 'exit 0' in primi_mesaj(b'jkoros-native> ',buta_desen)
         if Limbi_străine=='java':
             buta_fereastră=buta_OFFSET('java ExempluFereastră')
-            primi_mesaj('GUI 예제 Pregătiți: ExempluFereastră'.encode(),buta_fereastră)
+            primi_mesaj('GUI exemplu Pregătiți: ExempluFereastră'.encode(),buta_fereastră)
             def clic_VALUE(가로,Verticală_poziție):
                 for buton in (1,0):client.sendall(struct.pack('>BBHH',5,buton,가로,Verticală_poziție))
             time.sleep(.3)
@@ -176,7 +176,7 @@ def Pornește():
     try:
         with ecou_Servere() as ecou_server_intrare:
             for Limbi_străine in ('java','c','python'):
-                test_언어(Limbi_străine,ecou_server_intrare,KR_date);validare_raport['languages'].append(Limbi_străine)
+                test_Limbă(Limbi_străine,ecou_server_intrare,KR_date);validare_raport['languages'].append(Limbi_străine)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert ecou_server_intrare.수신됨==[(zonă_VALUE,date.encode()) for zonă_VALUE,date in 예상결과],ecou_server_intrare.수신됨
             validare_raport['host_network_payloads']=[{'protocol':zonă_VALUE,'text':date.decode()} for zonă_VALUE,date in ecou_server_intrare.수신됨]

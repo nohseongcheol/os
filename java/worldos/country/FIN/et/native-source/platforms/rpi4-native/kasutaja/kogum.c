@@ -9,7 +9,7 @@ static char kirje_tund[256];
 static unsigned 두바이트읽기(unsigned tähtaja_piires_ametikoht) { return Arhiiv[tähtaja_piires_ametikoht] | Arhiiv[tähtaja_piires_ametikoht+1] << 8; }
 static uint32_t 네바이트읽기(unsigned tähtaja_piires_ametikoht) { return 두바이트읽기(tähtaja_piires_ametikoht) | (uint32_t)두바이트읽기(tähtaja_piires_ametikoht+2) << 16; }
 static int klipp(unsigned tähtaja_piires_ametikoht, unsigned kaup_COUNT, unsigned 한도) { return tähtaja_piires_ametikoht <= 한도 && kaup_COUNT <= 한도-tähtaja_piires_ametikoht; }
-static size_t 길이(const char *string_andmed) { size_t kaup_COUNT=0; while(string_andmed[kaup_COUNT]) kaup_COUNT++; return kaup_COUNT; }
+static size_t pikkus(const char *string_andmed) { size_t kaup_COUNT=0; while(string_andmed[kaup_COUNT]) kaup_COUNT++; return kaup_COUNT; }
 static int 같음(const unsigned char *첫째값, const unsigned char *SECOND_VALUE, unsigned kaup_COUNT) { for(unsigned 순번=0;순번<kaup_COUNT;순번++)if(첫째값[순번]!=SECOND_VALUE[순번])return 0;return 1; }
 static int Fail_lõpeta_kõne(void *미사용값) { (void)미사용값; return -1; }
 static int atribuut_andmed(const char *Joon,unsigned 사용량,int *진입점있음) {
@@ -45,7 +45,7 @@ static int liige(unsigned tähtaja_piires_ametikoht, unsigned char *näitaja_and
     return vabastama_suurust_muutma;
 }
 int 꾸러미읽기(const char *Nimi_2, unsigned char *näitaja_andmed, unsigned puhver_võimsus) {
-    if(!항목들)return -2;unsigned kaup_COUNT=길이(Nimi_2),tähtaja_piires_ametikoht=중앙목록;
+    if(!항목들)return -2;unsigned kaup_COUNT=pikkus(Nimi_2),tähtaja_piires_ametikoht=중앙목록;
     for(unsigned 순번=0;순번<항목들;순번++) {
         unsigned 이름길이=두바이트읽기(tähtaja_piires_ametikoht+28);
         if(이름길이==kaup_COUNT && 같음(Arhiiv+tähtaja_piires_ametikoht+46,(const unsigned char*)Nimi_2,kaup_COUNT))return liige(tähtaja_piires_ametikoht,näitaja_andmed,puhver_võimsus);
@@ -94,3 +94,7 @@ int 꾸러미열기(const char *Fail_kirje_nimetus) {
     int TULEMUS=atribuut_andmed(논리크기,사용량,&진입점있음);if(TULEMUS)return TULEMUS;
     return 진입점있음?0:-8;
 }
+
+extern __typeof__(꾸러미열기) jar_open __attribute__((alias("꾸러미열기")));
+extern __typeof__(꾸러미읽기) jar_read __attribute__((alias("꾸러미읽기")));
+extern __typeof__(꾸러미진입클래스) jar_main __attribute__((alias("꾸러미진입클래스")));

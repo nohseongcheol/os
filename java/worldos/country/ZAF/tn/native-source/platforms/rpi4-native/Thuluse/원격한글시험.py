@@ -103,7 +103,7 @@ def dirisa():
                 while True:
                     subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',fensetere,str(결과자료/leina)])
                     Setshwantsho_sa_maronthorontho_Setshwantsho=Image.open(str(결과자료/leina)).convert('RGB')
-                    if all(Setshwantsho_sa_maronthorontho_Setshwantsho.getpixel(위치)==빛 for 위치,빛 in 점들):return
+                    if all(Setshwantsho_sa_maronthorontho_Setshwantsho.getpixel(felo)==빛 for felo,빛 in 점들):return
                     assert time.monotonic()<마감,'Remmina framebuffer did not settle: '+leina
                     time.sleep(.1)
             화상기다리기('remmina-resize-cursor.png',[
@@ -116,10 +116,10 @@ def dirisa():
             화상기다리기('remmina-resized.png',[
                 ((bara_ya_setlhogo[0]+447,bara_ya_setlhogo[1]+279),(39,49,64)),((가로,세로),(24,32,48))])
             if shutil.which('dpkg-query'):
-                판번호=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
+                Thanolelo=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
             else:
-                판번호=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
-            netefatso_pego.update(passed=True,display=환경['DISPLAY'],remmina_version=판번호,
+                Thanolelo=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
+            netefatso_pego.update(passed=True,display=환경['DISPLAY'],remmina_version=Thanolelo,
                 checks=['actual Remmina VNC client, isolated X display and D-Bus',
                         'English ASCII keys -> F9 -> Korean composition -> English',
                         'Shift+Space toggles with compound vowels/final splitting',

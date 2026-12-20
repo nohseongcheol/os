@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) Offer/allgludo_SDK.py
 
-.PHONY: 모두 llunio_system Gweithredu_gorchymyn 시험 통신 bwrdd_gwaith_Gwedd llun_VALUE 개발꾸러미
+.PHONY: 모두 llunio_system Gweithredu_gorchymyn 시험 Cyfathrebu bwrdd_gwaith_Gwedd llun_VALUE 개발꾸러미
 모두: all
 llunio_system: build
 Gweithredu_gorchymyn: run
 시험: test
-통신: network
+Cyfathrebu: network
 bwrdd_gwaith_Gwedd: desktop
 llun_VALUE: image
 개발꾸러미: sdk

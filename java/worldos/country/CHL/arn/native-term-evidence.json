@@ -38,5 +38,205 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Trürümün",
+      "오류": "Welulkan",
+      "파일": "Eltukawün",
+      "도구": "Küdawpeyüm",
+      "취소": "Katrüntun",
+      "값": "Elael",
+      "둘": "epu",
+      "암호": "Nülawe",
+      "오른쪽": "man",
+      "왼쪽": "wele",
+      "하나": "kiñe",
+      "거리": "tuwvn",
+      "그림": "wirin",
+      "단어": "hemvl",
+      "속도": "ahue",
+      "시간": "anülantün",
+      "언어": "cezugun",
+      "이름": "vy",
+      "첫째": "inan",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_hemvl",
+      "test_언어": "test_cezugun"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Elael",
+      "mw/redirect-value"
+    ],
+    "거리": [
+      "tuwvn",
+      "wikt-native/Mapudungun"
+    ],
+    "그림": [
+      "wirin",
+      "wikt-native/Mapudungun"
+    ],
+    "단어": [
+      "hemvl",
+      "wikt-native/Mapudungun"
+    ],
+    "도구": [
+      "Küdawpeyüm",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "epu",
+      "wikt/two"
+    ],
+    "속도": [
+      "ahue",
+      "plm/28602793/arn-000"
+    ],
+    "시간": [
+      "anülantün",
+      "plm/28502418/arn-000"
+    ],
+    "암호": [
+      "Nülawe",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "cezugun",
+      "wikt-native/Mapudungun"
+    ],
+    "오른쪽": [
+      "man",
+      "panlex/207/arn-000/199"
+    ],
+    "왼쪽": [
+      "wele",
+      "panlex/207/arn-000/200"
+    ],
+    "이름": [
+      "vy",
+      "wikt-native/Mapudungun"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "inan",
+      "number-tables/mapuche.htm"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "kiñe",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Mapudungun/tuwvn": {
+      "url": "https://en.wiktionary.org/wiki/tuwvn#Mapudungun",
+      "language": "arn"
+    },
+    "wikt-native/Mapudungun/wirin": {
+      "url": "https://en.wiktionary.org/wiki/wirin#Mapudungun",
+      "language": "arn"
+    },
+    "wikt-native/Mapudungun/hemvl": {
+      "url": "https://en.wiktionary.org/wiki/hemvl#Mapudungun",
+      "language": "arn"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt-native/Mapudungun/cezugun": {
+      "url": "https://en.wiktionary.org/wiki/cezugun#Mapudungun",
+      "language": "arn"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt-native/Mapudungun/vy": {
+      "url": "https://en.wiktionary.org/wiki/vy#Mapudungun",
+      "language": "arn"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "number-tables/mapuche.htm": {
+      "language": "Mapuche",
+      "sha256": "de54995fbc2c9957af4a84f9a139a69b78cefd7686113db2121649c94024694a",
+      "url": "https://www.omniglot.com/language/numbers/mapuche.htm"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_hemvl",
+      "subject_role": "단어",
+      "attestation": [
+        "hemvl",
+        "wikt-native/Mapudungun"
+      ],
+      "sources": {
+        "wikt-native/Mapudungun/hemvl": {
+          "url": "https://en.wiktionary.org/wiki/hemvl#Mapudungun",
+          "language": "arn"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_cezugun",
+      "subject_role": "언어",
+      "attestation": [
+        "cezugun",
+        "wikt-native/Mapudungun"
+      ],
+      "sources": {
+        "wikt-native/Mapudungun/cezugun": {
+          "url": "https://en.wiktionary.org/wiki/cezugun#Mapudungun",
+          "language": "arn"
+        }
+      }
+    }
   }
 }

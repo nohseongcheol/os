@@ -16,9 +16,9 @@ public class ExempluRețea {
             Conectează.TIMEOUT(700);
             byte[] mesaj = 문자.codifica("JAVA TCP ro\n");
             Conectează.Rezultat().Scriere(mesaj);
-            flux_de_intrare 입력 = Conectează.입력();
-            for (int 수 = 0; 수 < 문자.byte_COUNT(mesaj); 수++) {
-                검사.참인지(입력.Citire() == (mesaj[수] & 255), "TCP replică 불일치");
+            flux_de_intrare intrare = Conectează.intrare();
+            for (int număr = 0; număr < 문자.byte_COUNT(mesaj); număr++) {
+                검사.참인지(intrare.Citire() == (mesaj[număr] & 255), "TCP replică 불일치");
             }
         } finally { Conectează.Închide(); }
         diagramă_informații_Canal participant = diagramă_informații_Canal.Deschide(0);

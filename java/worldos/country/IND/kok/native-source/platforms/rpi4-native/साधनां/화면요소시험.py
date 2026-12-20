@@ -7,7 +7,7 @@ from पाळो_दिवचो_आदेश import प्रॉजॅक्�
 def चलोवप():
     नियुक्त_स्थान_मोल_स्थिती=प्रॉजॅक्ट_रूट/'build/verification/swing';नियुक्त_स्थान_मोल_स्थिती.mkdir(parents=True,exist_ok=True)
     वर्ग_पाथ=प्रॉजॅक्ट_रूट/'build/verification/new-java';वर्ग_पाथ.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(प्रॉजॅक्ट_रूट/'dist/jkoros-native-korean.jar'),'-d',str(वर्ग_पाथ),str(प्रॉजॅक्ट_रूट/'시험/자바/스윙시험.java'),str(प्रॉजॅक्ट_रूट/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(प्रॉजॅक्ट_रूट/'dist/jkoros-native-korean.jar'),'-d',str(वर्ग_पाथ),str(प्रॉजॅक्ट_रूट/'시험/Java/스윙시험.java'),str(प्रॉजॅक्ट_रूट/'시험/Java/한글창시험.java')])
     वैधताय_अहवाल={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((प्रॉजॅक्ट_रूट/'build/kernel8.img').read_bytes()).hexdigest()};LOG_नोंद=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

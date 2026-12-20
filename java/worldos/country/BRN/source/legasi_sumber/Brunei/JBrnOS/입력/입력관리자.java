@@ -18,15 +18,15 @@ public final class 입력관리자 {
     }
 
     public synchronized void Kunci_bawah(int Kunci_data) {
-        넣기(new 입력사건(입력사건.종류.Kunci_bawah, Kunci_data & 0xff, 0));
+        넣기(new 입력사건(입력사건.jenis.Kunci_bawah, Kunci_data & 0xff, 0));
     }
 
     public synchronized void 키놓음(int Kunci_data) {
-        넣기(new 입력사건(입력사건.종류.키놓음, Kunci_data & 0xff, 0));
+        넣기(new 입력사건(입력사건.jenis.키놓음, Kunci_data & 0xff, 0));
     }
 
     public synchronized void 쥐이동(int 가로, int Menegak_jawatan) {
-        넣기(new 입력사건(입력사건.종류.쥐이동, 가로, Menegak_jawatan));
+        넣기(new 입력사건(입력사건.jenis.쥐이동, 가로, Menegak_jawatan));
     }
 
     public synchronized 입력사건 Seterusnya_acara() {

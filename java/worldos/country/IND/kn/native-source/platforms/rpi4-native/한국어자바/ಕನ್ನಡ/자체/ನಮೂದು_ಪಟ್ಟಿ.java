@@ -4,7 +4,7 @@ import java.util.ArrayList;
 /** ನಮೂದು_ಪಟ್ಟಿ(目錄): 순서가 있는 항목의 모음. 이 판은 ಸ್ಟ್ರಿಂಗ್_ಮೌಲ್ಯ 목록을 제공한다. */
 public final class ನಮೂದು_ಪಟ್ಟಿ {
     private final ArrayList<String> ನಮೂದು_ಮೌಲ್ಯ = new ArrayList<String>();
-    public void 더하기(String ಮೌಲ್ಯ) { ನಮೂದು_ಮೌಲ್ಯ.add(ಮೌಲ್ಯ); }
+    public void ಸಂಕಲನ_ಚಿಹ್ನೆ(String ಮೌಲ್ಯ) { ನಮೂದು_ಮೌಲ್ಯ.add(ಮೌಲ್ಯ); }
     public String ಓದು(int ಕ್ರಮ_ಮೌಲ್ಯ) { return ನಮೂದು_ಮೌಲ್ಯ.get(ಕ್ರಮ_ಮೌಲ್ಯ); }
     public String ಬದಲಾಯಿಸು_ಮೌಲ್ಯ(int ಕ್ರಮ_ಮೌಲ್ಯ, String ಮೌಲ್ಯ) { return ನಮೂದು_ಮೌಲ್ಯ.set(ಕ್ರಮ_ಮೌಲ್ಯ, ಮೌಲ್ಯ); }
     public String ಅಳಿಸು_ನಮೂದು(int ಕ್ರಮ_ಮೌಲ್ಯ) { return ನಮೂದು_ಮೌಲ್ಯ.remove(ಕ್ರಮ_ಮೌಲ್ಯ); }

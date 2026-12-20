@@ -34,7 +34,7 @@ def ਚਲਾਓ_2():
             기다리기(b'jkoros-native> ',0)
             ਸ਼ੈਲ('terminal');ਸੰਭਾਲਣਾ_ਇਵੈਂਟ(.3)
             ਸ਼ੈਲ('mkdir first; cd first; export NAME=one')
-            ਈਮੇਲ('vi 첫째.py\n'.encode(),b'NORMAL')
+            ਈਮੇਲ('vi ਪਹਿਲਾ.py\n'.encode(),b'NORMAL')
             ਈਮੇਲ('i값 = 21\nprint(ਕੀਮਤ * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             ਅੰਤ_ਔਫਸੈਟ=time.monotonic()+3
@@ -42,22 +42,22 @@ def ਚਲਾਓ_2():
             ਈਮੇਲ(ਸ਼ੌਰਟਕਟ_ਕੀਮਤ(1),b'TERMINAL FOCUS 2');ਸੰਭਾਲਣਾ_ਇਵੈਂਟ(.2)
             assert b'/\r\n' in ਸ਼ੈਲ('pwd')
             ਸ਼ੈਲ('export NAME=two')
-            ਈਮੇਲ('vi 둘째.txt\n'.encode(),b'NORMAL')
+            ਈਮੇਲ('vi ਦੂਜਾ.txt\n'.encode(),b'NORMAL')
             ਈਮੇਲ('i두 번째 ਵਿੰਡੋ\n'.encode(),b'INSERT')
             ਈਮੇਲ(ਕਲਿਕ_ਕਰੋ_ਬਟਨ(180,12),b'TERMINAL FOCUS 1');ਸੰਭਾਲਣਾ_ਇਵੈਂਟ(.2)
             ਆਦੇਸ਼_ਮੋਡ();ਈਮੇਲ(b':wq\r')
             assert b'one:/first' in ਸ਼ੈਲ('echo "$NAME:$PWD"')
-            assert 'ਕੀਮਤ = 21\r\nprint(ਕੀਮਤ * 2)'.encode() in ਸ਼ੈਲ('cat 첫째.py')
-            ਮਾਪ=ਸ਼ੈਲ('python 첫째.py');assert b'42\r\n' in ਮਾਪ,ਮਾਪ
+            assert 'ਕੀਮਤ = 21\r\nprint(ਕੀਮਤ * 2)'.encode() in ਸ਼ੈਲ('cat ਪਹਿਲਾ.py')
+            ਮਾਪ=ਸ਼ੈਲ('python ਪਹਿਲਾ.py');assert b'42\r\n' in ਮਾਪ,ਮਾਪ
             # Close the first shell with its actual title-bar X; second editor resumes.
             ਈਮੇਲ(ਕਲਿਕ_ਕਰੋ_ਬਟਨ(560,63),b'TERMINAL FOCUS 2');ਸੰਭਾਲਣਾ_ਇਵੈਂਟ(.2)
             ਆਦੇਸ਼_ਮੋਡ();ਈਮੇਲ(b':wq\r')
             assert b'two:/' in ਸ਼ੈਲ('echo "$NAME:$PWD"')
-            assert '두 번째 ਵਿੰਡੋ'.encode() in ਸ਼ੈਲ('cat 둘째.txt')
+            assert '두 번째 ਵਿੰਡੋ'.encode() in ਸ਼ੈਲ('cat ਦੂਜਾ.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            ਈਮੇਲ('vi 둘째.txt\n'.encode(),b'NORMAL');ਈਮੇਲ(b'xu',b'NORMAL')
+            ਈਮੇਲ('vi ਦੂਜਾ.txt\n'.encode(),b'NORMAL');ਈਮੇਲ(b'xu',b'NORMAL')
             ਈਮੇਲ(b'iX',b'INSERT');ਆਦੇਸ਼_ਮੋਡ();ਈਮੇਲ(b':q\r',b'Unsaved')
-            ਈਮੇਲ(b':q!\r');assert '두 번째 ਵਿੰਡੋ'.encode() in ਸ਼ੈਲ('cat 둘째.txt')
+            ਈਮੇਲ(b':q!\r');assert '두 번째 ਵਿੰਡੋ'.encode() in ਸ਼ੈਲ('cat ਦੂਜਾ.txt')
             ਈਮੇਲ(ਸ਼ੌਰਟਕਟ_ਕੀਮਤ(1),b'TERMINAL FOCUS 1');ਸੰਭਾਲਣਾ_ਇਵੈਂਟ(.2)
             ਈਮੇਲ(ਸ਼ੌਰਟਕਟ_ਕੀਮਤ(1),b'TERMINAL FOCUS 3');ਸੰਭਾਲਣਾ_ਇਵੈਂਟ(.2)
             ਈਮੇਲ(ਸ਼ੌਰਟਕਟ_ਕੀਮਤ(1),b'TERMINAL FOCUS 4');ਸੰਭਾਲਣਾ_ਇਵੈਂਟ(.2)

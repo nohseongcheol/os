@@ -11,9 +11,9 @@ LD ?= ld
 CFLAGS := -m32 -std=c11 -O2 -ffreestanding -fno-builtin -fno-pie -fno-pic -fno-stack-protector -fno-asynchronous-unwind-tables -fextended-identifiers -nostdinc -Wall -Wextra -Werror -Ibuild/eejeejetülein/포함
 .PHONY: all test test-tools
 all: build/libposix-kor.a $(시험목록)
-build/변환완료: $(원문목록) 도구/식별자변환.py
+build/변환완료: $(원문목록) A_yataayaapala/식별자변환.py
 	mkdir -p build
-	$(PYTHON) 도구/식별자변환.py eejeejetülein build/eejeejetülein
+	$(PYTHON) A_yataayaapala/식별자변환.py eejeejetülein build/eejeejetülein
 	touch $@
 build/%.o: build/변환완료
 	$(CC) $(CFLAGS) -c build/eejeejetülein/구현/$*.c -o $@
@@ -31,7 +31,7 @@ build/%.elf: build/변환완료 build/achuwalaa_ka_yataayakalü_akumajiaa.o buil
 test:
 	$(MAKE) -C ../os test-posix
 test-tools:
-	$(PYTHON) 도구/변환시험.py
+	$(PYTHON) A_yataayaapala/변환시험.py
 
 .PHONY: clean
 clean:

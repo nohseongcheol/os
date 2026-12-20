@@ -15,7 +15,7 @@ from ಪೂರೈಸು_ಆದೇಶ import ಬಿಂಬಿಸು_ಮೂಲ, ಆ
 def ಚಲಾಯಿಸು_2():
     ಪಾರ್ಸರ್_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     ಪಾರ್ಸರ್_48ee4b1b.add_argument('--sdk', type=Path, default=ಬಿಂಬಿಸು_ಮೂಲ.parent / 'rpi4/build/rootfs')
-    인수 = ಪಾರ್ಸರ್_48ee4b1b.parse_args()
+    ಆರ್ಗ್ಯುಮೆಂಟುಗಳು = ಪಾರ್ಸರ್_48ee4b1b.parse_args()
     ಔಟ್_ಪುಟ್ = ಬಿಂಬಿಸು_ಮೂಲ / 'build/verification/cosl-relink'
     ಔಟ್_ಪುಟ್.mkdir(parents=True, exist_ok=True)
     ವರದಿ_ಮೌಲ್ಯ = {'passed': False, 'physical_board_tested': False, 'checks': [],
@@ -41,7 +41,7 @@ def ಚಲಾಯಿಸು_2():
             ಸ್ಥಾನ = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
             assert ಮುಖ್ಯ_ಪಠ್ಯ.count(ಸ್ಥಾನ) == 1
             번역기.write_text(ಮುಖ್ಯ_ಪಠ್ಯ.replace(ಸ್ಥಾನ, ಸ್ಥಾನ + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
-            재연결('modified-tinycc.log', ['--tinycc', '--sdk', str(인수.sdk.resolve()),
+            재연결('modified-tinycc.log', ['--tinycc', '--sdk', str(ಆರ್ಗ್ಯುಮೆಂಟುಗಳು.sdk.resolve()),
                                          '--libassh-archive', 'build/relinked/libassh.a'])
             ಇಮೇಜ್_ಮೌಲ್ಯ = ಮೂಲ / 'build/relinked/kernel8.img'
             ವರದಿ_ಮೌಲ್ಯ['modified_kernel_sha256'] = hashlib.sha256(ಇಮೇಜ್_ಮೌಲ್ಯ.read_bytes()).hexdigest()

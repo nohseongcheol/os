@@ -52,14 +52,14 @@ class 네이티브시험(unittest.TestCase):
                     + (가 << 나) + (가 >> 나) + (가 >>> 나);
             }
             public static int ක්_රියාත්මක_කරන්න_2() {
-                int 합 = 7;
+                int එකතුව = 7;
                 int අගය = 12345;
                 for (int සූචිය = -65; සූචිය <= 65; සූචිය++) {
                     අගය = අගය * 1664525 + 1013904223;
-                    합 = 합 * 31 + 섞기(අගය, සූචිය);
-                    합 += (byte)අගය + (short)අගය + (char)අගය;
+                    එකතුව = එකතුව * 31 + 섞기(අගය, සූචිය);
+                    එකතුව += (byte)අගය + (short)අගය + (char)අගය;
                 }
-                return (합 & 0x7fffffff) % 251;
+                return (එකතුව & 0x7fffffff) % 251;
             }
         }''')
 
@@ -67,11 +67,11 @@ class 네이티브시험(unittest.TestCase):
         self.자바대조('''public class 시험 {
             static int[] අගය = {0, 1, -1, 7, -7, 2147483647, -2147483648};
             public static int ක්_රියාත්මක_කරන්න_2() {
-                int 합 = 13;
+                int එකතුව = 13;
                 for (int 가 = 0; 가 < අගය.length; 가++)
                     for (int 나 = 1; 나 < අගය.length; 나++)
-                        합 = 합 * 31 + අගය[가] / අගය[나] + අගය[가] % අගය[나];
-                return (합 & 0x7fffffff) % 251;
+                        එකතුව = එකතුව * 31 + අගය[가] / අගය[나] + අගය[가] % අගය[나];
+                return (එකතුව & 0x7fffffff) % 251;
             }
         }''')
 
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         선언 = '\n'.join('int අගය{} = {};'.format(සූචිය, සූචිය) for සූචිය in range(270))
         덧셈 = '+'.join('අගය{}'.format(සූචිය) for සූචිය in range(270))
         self.자바대조('public class 시험 { public static int ක්_රියාත්මක_කරන්න_2() {' + 선언 +
-                    'අගය_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'අගය269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -174,8 +174,8 @@ class 네이티브시험(unittest.TestCase):
     def test_ELF와독립실행(self):
         self.සාදන්න_මූලය('public class 시험 { public static int ක්_රියාත්මක_කරන්න_2() { return 37; } }')
         self.assertEqual((self.නාමාවලිය_අගය / 'native').read_bytes()[:5], b'\x7fELF\x01')
-        표 = subprocess.check_output(['readelf', '-l', str(self.නාමාවලිය_අගය / 'native')])
-        self.assertNotIn(b'INTERP', 표)
+        වගුව = subprocess.check_output(['readelf', '-l', str(self.නාමාවලිය_අගය / 'native')])
+        self.assertNotIn(b'INTERP', වගුව)
         self.assertEqual(self.실행결과(), 37)
 
     def test_사용자ELF와ABI분리(self):

@@ -7,7 +7,7 @@ public final class 셸입출력 {
     static int شکستهێنان_نرخ;
     static boolean ڕێپێدان_دانوستانی = true;
     public static int 대화가능() { return ڕێپێدان_دانوستانی && 입력파일 < 3 && فایلی_ئاوتپوت < 3 && !파이프입력 && !파이프출력 ? 1 : 0; }
-    public static int 출력(int کاناڵ_نرخ, int نرخ) {
+    public static int دەرخستە(int کاناڵ_نرخ, int نرخ) {
         if (کاناڵ_نرخ != 1) return 0;
         if (فایلی_ئاوتپوت >= 3) { int 처리값 = بیرگە_فایله_کان.ڕایت_کردن(فایلی_ئاوتپوت, نرخ); if (처리값 < 0) شکستهێنان_نرخ = 처리값; return 1; }
         if (!파이프출력) return 0;
@@ -15,7 +15,7 @@ public final class 셸입출력 {
         else 출력자료[출력길이++] = نرخ;
         return 1;
     }
-    public static int 입력() {
+    public static int تێخستە() {
         if (입력파일 >= 3) { int 처리값 = بیرگە_فایله_کان.읽기(입력파일); return 처리값 == 256 ? -2 : 처리값; }
         if (파이프입력) return 입력위치 < 입력길이 ? 입력자료[입력위치++] : -2;
         return -3; // UART로 رەوانەکردن_نرخ

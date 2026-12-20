@@ -26,8 +26,8 @@ def Kör():
         körbar_fil_fil=KR_data/'flöde_värde.elf'
         subprocess.check_call(['python3',str(development_kit/'compile.py'),str(development_kit/'examples/flöde_värde.c'),'-o',str(körbar_fil_fil)])
         köra_kommando('c-stream-queues',körbar_fil_fil,[],'C posix-kor 연결형 kommunikation PASS')
-        köra_kommando('korean-python',åtgärd_rot/'예제/한글코딩/인사.py',['--include',str(åtgärd_rot/'예제/한글코딩/Svenska.py')],'안녕하세요 누리')
-        köra_kommando('guest-korean-javac',åtgärd_rot/'예제/한글코딩/인사.java',[],'안녕하세요 · summa_värde=42')
+        köra_kommando('korean-python',åtgärd_rot/'exempel/한글코딩/인사.py',['--include',str(åtgärd_rot/'exempel/한글코딩/Svenska.py')],'안녕하세요 누리')
+        köra_kommando('guest-korean-javac',åtgärd_rot/'exempel/한글코딩/인사.java',[],'안녕하세요 · summa_värde=42')
         validering_Rapport['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(KR_data/'report.json').write_text(json.dumps(validering_Rapport,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':Kör()

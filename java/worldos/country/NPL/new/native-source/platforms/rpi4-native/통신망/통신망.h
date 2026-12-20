@@ -18,10 +18,10 @@ unsigned 통신접속번호(int 파일기술자);
 unsigned 상대접속번호(int 파일기술자);
 uint32_t 상대통신주소(int 파일기술자);
 void 통신닫기(int 파일기술자);
-int 파일전송제어(int 동작);
+int 파일전송제어(int चेष्टा);
 void 파일전송살피기(void);
 uint32_t 망상태읽기(unsigned 항목, unsigned 번호);
-int 망설정하기(unsigned 동작, uint32_t 주소, uint32_t 가림, uint32_t 관문);
+int 망설정하기(unsigned चेष्टा, uint32_t 주소, uint32_t 가림, uint32_t 관문);
 int 응답시험시작(uint32_t 주소, unsigned 순서);
 int 응답시험읽기(unsigned 항목);
 #endif

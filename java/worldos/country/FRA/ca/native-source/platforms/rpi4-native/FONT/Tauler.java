@@ -1,8 +1,8 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** ARM64 màquina 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
+/** ARM64 màquina frontera. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class Tauler {
     public static native int tancar_mostrar_píxel(int 가로, int Vertical_càrrec);
-    public static native void escriure_mostrar_píxel(int 가로, int Vertical_càrrec, int 색);
+    public static native void escriure_mostrar_píxel(int 가로, int Vertical_càrrec, int color);
     public static native int vigilància(int 종류, int Acció);
     public static native void finalitzar_remot_ordre(int Estat_VALOR);
     public static native void remot_Espera(int Estat_VALOR);
@@ -13,7 +13,7 @@ public final class Tauler {
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int Vertical_càrrec, int 색);
+    public static native void 화면점(int 가로, int Vertical_càrrec, int color);
     public static native void RENDTO_CPU();
     public static native int Crear_tasca(int INDEX);
     public static native int tasca_Estat(int INDEX);

@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == replikë_ndryshoj_përmasat) { replikë_ndryshoj_përmasat = 응답전송량 = 0; if (mbyll_program) shkëput(); }
 }
+
+extern __typeof__(skedar_transferim_kontroll) ftp_control __attribute__((alias("skedar_transferim_kontroll")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

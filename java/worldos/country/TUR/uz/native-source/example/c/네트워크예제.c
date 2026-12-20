@@ -13,11 +13,11 @@ int main(int dalil_COUNT,char **인수) {
     manzil.접속번호=망차례짧은수(port_VALUE);manzil.Internetdagi_manzil.manzil_VALUE=Tarmoq_butun_son(0x0a000202);
     const char 전문[]="C UDP uz";
     if(자료전문보내기(종단,전문,sizeof(전문)-1,0,(struct 통신주소 *)&manzil,sizeof(manzil))!=sizeof(전문)-1)return 5;
-    char javob_berish[512];unsigned Bajarish=밀리초();int RECEIVED_COUNT;
+    char javob_berish[512];unsigned Bajarish=millisoniya();int RECEIVED_COUNT;
     do {
         RECEIVED_COUNT=자료전문받기(종단,javob_berish,sizeof(javob_berish),0,0,0);
         if(RECEIVED_COUNT<0&&오류번호!=다시시도오류)return 6;
-    } while(RECEIVED_COUNT<0&&(unsigned)(밀리초()-Bajarish)<700);
+    } while(RECEIVED_COUNT<0&&(unsigned)(millisoniya()-Bajarish)<700);
     yopmoq_fayl(종단);if(RECEIVED_COUNT!=sizeof(전문)-1)return 7;
     for(int 수=0;수<RECEIVED_COUNT;수++)if(전문[수]!=javob_berish[수])return 8;
     return 출력("C 네트워크 tasdiqlamoq: UDP uz\n");

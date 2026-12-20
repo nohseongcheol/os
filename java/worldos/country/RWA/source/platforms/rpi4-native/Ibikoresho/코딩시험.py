@@ -25,9 +25,9 @@ def ihuriro():
             gukora_ibwiriza('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=결과자료/'Stream_agaciro.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/Stream_agaciro.c'),'-o',str(실행파일)])
-        gukora_ibwiriza('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        gukora_ibwiriza('korean-python',기준/'예제/한글코딩/인사.py',['--include',str(기준/'예제/한글코딩/Ikinyarwanda.py')],'안녕하세요 누리')
-        gukora_ibwiriza('guest-korean-javac',기준/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        gukora_ibwiriza('c-stream-queues',실행파일,[],'C posix-kor 연결형 Itumanaho PASS')
+        gukora_ibwiriza('korean-python',기준/'Urugero/한글코딩/인사.py',['--include',str(기준/'Urugero/한글코딩/Ikinyarwanda.py')],'안녕하세요 누리')
+        gukora_ibwiriza('guest-korean-javac',기준/'Urugero/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         iyemeza_raporo['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(결과자료/'report.json').write_text(json.dumps(iyemeza_raporo,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':ihuriro()

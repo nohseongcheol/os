@@ -20,8 +20,8 @@ static mp_obj_t بنڑاؤ_فائل_آبجیکٹ(size_t 개수, const mp_obj_t *
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, بنڑاؤ_فائل_آبجیکٹ);
 
 mp_uint_t mp_hal_stdout_tx_strn(const char *متن, size_t لمبائی_قدر) {
-    intptr_t 결과 = 사용자호출(1, 1, (uintptr_t)متن, لمبائی_قدر, 0, 0, 0);
-    return 결과 < 0 ? 0 : 결과;
+    intptr_t نَتِیجَہ = 사용자호출(1, 1, (uintptr_t)متن, لمبائی_قدر, 0, 0, 0);
+    return نَتِیجَہ < 0 ? 0 : نَتِیجَہ;
 }
 void mp_hal_stdout_tx_str(const char *سٹرنگ_کوائف) { mp_hal_stdout_tx_strn(سٹرنگ_کوائف, strlen(سٹرنگ_کوائف)); }
 void mp_hal_stdout_tx_strn_cooked(const char *سٹرنگ_کوائف, size_t 개수) { mp_hal_stdout_tx_strn(سٹرنگ_کوائف, 개수); }
@@ -33,8 +33,8 @@ void nlr_jump_fail(void *قدر) {
 void abort(void) { nlr_jump_fail(NULL); }
 void gc_collect(void) { gc_collect_start(); gc_helper_collect_regs_and_stack(); gc_collect_end(); }
 mp_import_stat_t mp_import_stat(const char *راہ) {
-    intptr_t 종류 = 사용자호출(18, (uintptr_t)راہ, 0, 0, 0, 0, 0);
-    return 종류 == 2 ? MP_IMPORT_STAT_DIR : 종류 == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
+    intptr_t قسم = 사용자호출(18, (uintptr_t)راہ, 0, 0, 0, 0, 0);
+    return قسم == 2 ? MP_IMPORT_STAT_DIR : قسم == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
 }
 mp_lexer_t *mp_lexer_new_from_file(qstr فائل_داخلہ_ناں) {
     intptr_t فائل_نبٹنا = 사용자호출(3, (uintptr_t)qstr_str(فائل_داخلہ_ناں), 0, 0, 0, 0, 0);
@@ -92,3 +92,5 @@ int صارف_مکھ(int 미사용값) {
     }
     mp_deinit(); return حالت_قدر;
 }
+
+extern __typeof__(صارف_مکھ) user_start __attribute__((alias("صارف_مکھ")));

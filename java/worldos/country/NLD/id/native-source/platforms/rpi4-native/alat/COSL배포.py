@@ -23,16 +23,16 @@ def hash_file(jalur):
 def 점검():
     for Nama_2 in ('vendor/wolfssh', 'vendor/wolfssl', 'jarak_jauh_VALUE/user_settings.h'):
         if (Tugas_akar / Nama_2).exists():
-            raise SystemExit('COSL 배포 Hentikan: 이전 GPL jarak_jauh_VALUE 구현이 sumber_pohon 트리에 남아 있습니다: ' + Nama_2)
+            raise SystemExit('COSL Distribusi Hentikan: 이전 GPL jarak_jauh_VALUE 구현이 sumber_pohon 트리에 남아 있습니다: ' + Nama_2)
     terkabel_VALUE = (Tugas_akar / 'jaringan_tumpuk/terkabel_jaringan.c').read_text()
     if 'BSD-2-Clause AND BSD-4-Clause' not in terkabel_VALUE or 'SPDX-License-Identifier: GPL' in terkabel_VALUE:
-        raise SystemExit('COSL 배포 Hentikan: BSD GENET implementasi·고지 periksa 필요')
+        raise SystemExit('COSL Distribusi Hentikan: BSD GENET implementasi·고지 periksa 필요')
     for Nama_2 in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
         if not (repositori_akar / Nama_2).is_file():
-            raise SystemExit('COSL 배포 고지 없음: ' + Nama_2)
+            raise SystemExit('COSL Distribusi 고지 없음: ' + Nama_2)
     simbol_VALUE = subprocess.check_output(['aarch64-linux-gnu-nm', str(Tugas_akar / 'build/kernel.elf')]).decode()
     if re.search(r'\b(?:wolfSSH_|wolfSSL_|wc_[A-Z])\w*', simbol_VALUE):
-        raise SystemExit('COSL 배포 Hentikan: 커널에 이전 GPL sandi_VALUE/SSH 심볼이 남아 있습니다. coba_lagi_VALUE 빌드하세요.')
+        raise SystemExit('COSL Distribusi Hentikan: 커널에 이전 GPL sandi_VALUE/SSH 심볼이 남아 있습니다. coba_lagi_VALUE 빌드하세요.')
     for Nama_2 in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
         if not re.search(r'\b' + Nama_2 + r'$', simbol_VALUE, re.M):
             raise SystemExit('COSL 대체 implementasi 누락: ' + Nama_2)
@@ -53,8 +53,8 @@ def 점검():
 
 def ikat_peserta():
     lapor_VALUE = 점검()
-    배포 = Tugas_akar / 'dist'
-    배포.mkdir(exist_ok=True)
+    Distribusi = Tugas_akar / 'dist'
+    Distribusi.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='cosl-', dir=str(Tugas_akar / 'build')) as 임시:
         grup_VALUE = Path(임시) / 'jkoros-native-relink'
         grup_VALUE.mkdir()
@@ -129,13 +129,13 @@ This is a relink kit for one device image. Objects contain the same embedded dev
 key as that image. Keep personal development images and build/remote credentials
 out of public source uploads; provision appropriate images for recipients.
 ''')
-        target = 배포 / 'jkoros-native-relink.tar.gz'
+        target = Distribusi / 'jkoros-native-relink.tar.gz'
         임시압축 = Path(임시) / target.name
         with tarfile.open(str(임시압축), 'w:gz') as Arsip_VALUE:
             Arsip_VALUE.add(str(grup_VALUE), arcname=grup_VALUE.name)
         임시압축.replace(target)
     lapor_VALUE['relink_archive_sha256'] = hash_file(target)
-    (배포 / 'cosl-distribution.json').write_text(json.dumps(lapor_VALUE, ensure_ascii=False, indent=2) + '\n')
+    (Distribusi / 'cosl-distribution.json').write_text(json.dumps(lapor_VALUE, ensure_ascii=False, indent=2) + '\n')
     return target
 
 

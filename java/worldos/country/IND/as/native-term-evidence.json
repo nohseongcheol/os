@@ -55,5 +55,1008 @@
     "verified_lexeme_history": null,
     "whole_roles": 1195,
     "pending_roles": 2436
+  },
+  "residual_names": {
+    "global_roles": {
+      "가운데": "মাজ",
+      "개발": "উন্নতি",
+      "거리": "দূৰৈ",
+      "경계": "সীমানা",
+      "너비": "পথালি",
+      "넷째": "চতুৰ্থ",
+      "높이": "উচ্চতা",
+      "둘": "দুই",
+      "둘째": "দ্বিতীয়",
+      "문서": "আলেখ্যন",
+      "밀리초": "মিলিছেকেণ্ড",
+      "색": "ৰং",
+      "설명": "বিৱৰণ",
+      "셋째": "তৃতীয়",
+      "오른쪽": "সোঁ",
+      "왼쪽": "বাওঁ",
+      "이유": "কাৰণ",
+      "첫째": "পহিলা",
+      "초": "ছেকেণ্ড",
+      "판번호": "সংস্কৰণ",
+      "하나": "এক",
+      "화면": "ইস্ক্ৰিন",
+      "간격": "মধ্যৱৰ্তী_স্থান",
+      "계산": "গণনা",
+      "나누기": "হৰণ",
+      "나라": "ৰাষ্ট্ৰ",
+      "단어": "শব্দ",
+      "더하기": "যোগ",
+      "뜻": "অৰ্থ",
+      "방향": "দিশ",
+      "변환": "ৰূপান্তৰ_কৰক",
+      "빼기": "বিয়োগ",
+      "연결됨": "সংযুক্ত",
+      "예제": "উদাহৰণসমূহ",
+      "인수": "তৰ্কসমূহ",
+      "지금": "এতিয়া",
+      "거부": "অস্বীকাৰ_কৰক",
+      "거짓": "মিছা",
+      "깊이": "গভীৰতা",
+      "다섯째": "পঞ্চম",
+      "새라이브러리": "নতুন_লাইব্রেৰী",
+      "새이름": "নতুন_নাম",
+      "시간": "সময়",
+      "아래": "তলত",
+      "위": "ওপৰ",
+      "음수": "ঋণাত্মক",
+      "입력": "ইনপুট",
+      "입력줄": "ইনপুট_ৰেখা",
+      "자바": "জাভা",
+      "참": "সঁচা",
+      "최대": "সর্বাধিক",
+      "최소": "নূন্যতম",
+      "통신": "যোগাযোগ",
+      "특수": "বিশেষ",
+      "파이썬": "পাইথন",
+      "플래그": "পতাকাবোৰ",
+      "합": "যোগফল",
+      "환경": "পৰিৱেশ",
+      "test_낱말": "test_শব্দ",
+      "test_언어": "test_ভাষা",
+      "계속": "অব্যাহত_ৰাখক",
+      "뒤로": "পিছলৈ",
+      "성공": "সফল"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "মাজ",
+      "wikt/middle",
+      {
+        "entry_language_code": "as",
+        "form": "মাঝ",
+        "language": "inc-oas",
+        "relation": "inherited"
+      }
+    ],
+    "간격": [
+      "মধ্যৱৰ্তী স্থান",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "개발": [
+      "উন্নতি",
+      "wikt/development"
+    ],
+    "거리": [
+      "দূৰৈ",
+      "wikt/distance"
+    ],
+    "거부": [
+      "অস্বীকাৰ কৰক",
+      "ui/libreoffice/ec9d2f305865973c"
+    ],
+    "거짓": [
+      "মিছা",
+      "ui/libreoffice/6b1ce6e34b2305b9"
+    ],
+    "경계": [
+      "সীমানা",
+      "wikt/boundary"
+    ],
+    "경로": [
+      "পথ",
+      "ui/gtk/696dcda53f7e14ba"
+    ],
+    "계산": [
+      "গণনা",
+      "wikt-native/Assamese"
+    ],
+    "계속": [
+      "অব্যাহত ৰাখক",
+      "commonvoice/as/pages/contribute/common.ftl#continue"
+    ],
+    "계승": [
+      "গৌণিক",
+      "ui/libreoffice/311a447e7f828ad1"
+    ],
+    "깊이": [
+      "গভীৰতা",
+      "ui/libreoffice/81f12a100b2e348a"
+    ],
+    "나누기": [
+      "হৰণ",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "ৰাষ্ট্ৰ",
+      "wikt-native/Assamese",
+      {
+        "entry_language": "Assamese",
+        "form": "राष्ट्र",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "너비": [
+      "পথালি",
+      "wikt/width",
+      {
+        "entry_language_code": "as",
+        "form": "प्रस्तार",
+        "language": "sa",
+        "relation": "derived"
+      }
+    ],
+    "넷째": [
+      "চতুৰ্থ",
+      "wikt/fourth",
+      {
+        "entry_language": "Assamese",
+        "form": "चतुर्थ",
+        "language": "sa",
+        "relation": "learned borrowing"
+      }
+    ],
+    "높이": [
+      "উচ্চতা",
+      "wikt/height"
+    ],
+    "다섯째": [
+      "পঞ্চম",
+      "number-tables/assamese.htm"
+    ],
+    "단어": [
+      "শব্দ",
+      "wikt-native/Assamese",
+      {
+        "entry_language": "Assamese",
+        "form": "शब्द",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "닫기": [
+      "বন্ধ কৰক",
+      "ui/gtk/5aed754f0aa692e2"
+    ],
+    "대상": [
+      "লক্ষ্য",
+      "ui/gtk/36abc913b9ba5188"
+    ],
+    "더하기": [
+      "যোগ",
+      "cldr/annotation-➕"
+    ],
+    "도구": [
+      "সঁজুলিসমূহ",
+      "mw/toolbox"
+    ],
+    "동작": [
+      "কাৰ্য্য",
+      "ui/gtk/deb5f0947cc1e3f4"
+    ],
+    "둘": [
+      "দুই",
+      "wikt/two",
+      {
+        "entry_language": "Assamese",
+        "form": "-",
+        "language": "pra-mag",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "দ্বিতীয়",
+      "wikt/second",
+      {
+        "entry_language": "Assamese",
+        "form": "द्वितीय",
+        "language": "sa",
+        "relation": "learned borrowing"
+      }
+    ],
+    "뒤로": [
+      "পিছলৈ",
+      "commonvoice/as/pages/demo.ftl#card-button-back"
+    ],
+    "뜻": [
+      "অৰ্থ",
+      "wikt-native/Assamese",
+      {
+        "entry_language": "Assamese",
+        "form": "अर्थ",
+        "language": "sa",
+        "relation": "learned borrowing"
+      }
+    ],
+    "문서": [
+      "আলেখ্যন",
+      "wikt/documentation"
+    ],
+    "밀리초": [
+      "মিলিছেকেণ্ড",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "দিশ",
+      "ui/gtk/60041dd87409b06f"
+    ],
+    "변환": [
+      "ৰূপান্তৰ কৰক",
+      "ui/gtk/c3d9f540b5890330"
+    ],
+    "빼기": [
+      "বিয়োগ",
+      "cldr/annotation-➖"
+    ],
+    "사전": [
+      "অভিধান",
+      "ui/libreoffice/6115ee9293292e86"
+    ],
+    "새라이브러리": [
+      "নতুন লাইব্রেৰী",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "নতুন নাম",
+      "ui/libreoffice/2fd63ad46ce3f4b2"
+    ],
+    "색": [
+      "ৰং",
+      "wd/Q1075",
+      {
+        "entry_language": "Assamese",
+        "form": "रङ्ग",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "설명": [
+      "বিৱৰণ",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "সফল",
+      "commonvoice/as/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "তৃতীয়",
+      "wikt/third",
+      {
+        "entry_language": "Assamese",
+        "form": "तृतीय",
+        "language": "sa",
+        "relation": "learned borrowing"
+      }
+    ],
+    "시간": [
+      "সময়",
+      "ui/libreoffice/e57a31703aa1b1e8"
+    ],
+    "아래": [
+      "তলত",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "언어": [
+      "ভাষা",
+      "mw/pagelang-language",
+      {
+        "entry_language": "Assamese",
+        "form": "भाषा",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "연결됨": [
+      "সংযুক্ত",
+      "ui/gtk/f357a636d8d50424"
+    ],
+    "예제": [
+      "উদাহৰণসমূহ",
+      "ui/nautilus/9538a137951cd508"
+    ],
+    "오류": [
+      "ত্ৰুটি",
+      "ui/gtk/dc45e90c35588b8b"
+    ],
+    "오류값": [
+      "ত্ৰুটি ক'ড",
+      "ui/libreoffice/a676c1110a71c34f"
+    ],
+    "오른쪽": [
+      "সোঁ",
+      "wikt/right",
+      {
+        "entry_language_code": "as",
+        "form": "सम",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "বাওঁ",
+      "wikt/left",
+      {
+        "entry_language_code": "as",
+        "form": "বাম",
+        "language": "inc-oas",
+        "relation": "inherited"
+      }
+    ],
+    "위": [
+      "ওপৰ",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "음수": [
+      "ঋণাত্মক",
+      "ui/libreoffice/39372842516ea1ca"
+    ],
+    "이름": [
+      "নাম",
+      "wd/Q82799",
+      {
+        "entry_language": "Assamese",
+        "form": "𑀡𑀸𑀫",
+        "language": "pra",
+        "relation": "inherited"
+      }
+    ],
+    "이유": [
+      "কাৰণ",
+      "wikt/reason",
+      {
+        "entry_language": "Assamese",
+        "form": "कारण",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "인수": [
+      "তৰ্কসমূহ",
+      "ui/glib/ba23e6e8b44596bf"
+    ],
+    "입력": [
+      "ইনপুট",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "입력줄": [
+      "ইনপুট ৰেখা",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자바": [
+      "জাভা",
+      "wd/Q251"
+    ],
+    "주소": [
+      "ঠিকনা",
+      "ui/gtk/aa70ae276ed11a54"
+    ],
+    "지금": [
+      "এতিয়া",
+      "ui/gtk/14b30289393fb03b"
+    ],
+    "참": [
+      "সঁচা",
+      "ui/libreoffice/9f9fa95c9ef33971"
+    ],
+    "첫째": [
+      "পহিলা",
+      "wikt/first",
+      {
+        "entry_language": "Assamese",
+        "form": "*pratʰila",
+        "language": "inc-pro",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "ছেকেণ্ড",
+      "wd/Q11574"
+    ],
+    "최대": [
+      "সর্বাধিক",
+      "ui/libreoffice/545df275cad7b585"
+    ],
+    "최소": [
+      "নূন্যতম",
+      "ui/libreoffice/3d5c810b82a592d0"
+    ],
+    "통신": [
+      "যোগাযোগ",
+      "ui/libreoffice/38d789ae55867e43"
+    ],
+    "특수": [
+      "বিশেষ",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "파이썬": [
+      "পাইথন",
+      "wd/Q28865"
+    ],
+    "판번호": [
+      "সংস্কৰণ",
+      "mw/version-software-version"
+    ],
+    "플래그": [
+      "পতাকাবোৰ",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "하나": [
+      "এক",
+      "wikt/one",
+      {
+        "entry_language": "Assamese",
+        "form": "𑀏𑀓𑁆𑀓",
+        "language": "pra-mag",
+        "relation": "inherited"
+      }
+    ],
+    "합": [
+      "যোগফল",
+      "ui/libreoffice/7c479273f4bb9e78"
+    ],
+    "화면": [
+      "ইস্ক্ৰিন",
+      "wikt/screen"
+    ],
+    "화소": [
+      "পিক্সেল",
+      "cldr/graphics-pixel"
+    ],
+    "환경": [
+      "পৰিৱেশ",
+      "ui/libreoffice/d397b7025ae62fa7"
+    ],
+    "활성": [
+      "সক্ৰিয়",
+      "ui/gtk/bf46653e269a7507"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/ec9d2f305865973c": {
+      "component": "svx",
+      "context": "acceptrejectchangesdialog|reject",
+      "korean": "거부(_R)",
+      "msgid": "_Reject",
+      "roles": [
+        "거부"
+      ]
+    },
+    "ui/libreoffice/6b1ce6e34b2305b9": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_FALSE",
+      "korean": "거짓",
+      "msgid": "False",
+      "roles": [
+        "거짓"
+      ]
+    },
+    "wikt/boundary": {
+      "url": "https://en.wiktionary.org/wiki/boundary#English"
+    },
+    "ui/gtk/696dcda53f7e14ba": {
+      "component": "po",
+      "context": "",
+      "korean": "경로",
+      "msgid": "Path",
+      "roles": [
+        "경로"
+      ]
+    },
+    "wikt-native/Assamese/গণনা": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A6%97%E0%A6%A3%E0%A6%A8%E0%A6%BE#Assamese",
+      "language": "as"
+    },
+    "commonvoice/as/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/as/pages/contribute/common.ftl"
+    },
+    "ui/libreoffice/311a447e7f828ad1": {
+      "component": "starmath",
+      "context": "RID_FACTX_HELP",
+      "korean": "계승",
+      "msgid": "Factorial",
+      "roles": [
+        "계승"
+      ]
+    },
+    "ui/libreoffice/81f12a100b2e348a": {
+      "component": "svx",
+      "context": "extrustiondepthdialog|label2",
+      "korean": "깊이",
+      "msgid": "Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/Assamese/ৰাষ্ট্ৰ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A7%B0%E0%A6%BE%E0%A6%B7%E0%A7%8D%E0%A6%9F%E0%A7%8D%E0%A7%B0#Assamese",
+      "language": "as"
+    },
+    "wikt/width": {
+      "url": "https://en.wiktionary.org/wiki/width#English"
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt/height": {
+      "url": "https://en.wiktionary.org/wiki/height#English"
+    },
+    "number-tables/assamese.htm": {
+      "language": "Assamese",
+      "sha256": "1390bbef5684aa5f65c5a062a766ef1a3fea938d401a01af894e3a21166c2fda",
+      "url": "https://www.omniglot.com/language/numbers/assamese.htm"
+    },
+    "wikt-native/Assamese/শব্দ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A6%B6%E0%A6%AC%E0%A7%8D%E0%A6%A6#Assamese",
+      "language": "as"
+    },
+    "ui/gtk/5aed754f0aa692e2": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기",
+      "msgid": "Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "ui/gtk/36abc913b9ba5188": {
+      "component": "po",
+      "context": "",
+      "korean": "대상",
+      "msgid": "Target",
+      "roles": [
+        "대상"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "ui/gtk/deb5f0947cc1e3f4": {
+      "component": "po",
+      "context": "",
+      "korean": "동작",
+      "msgid": "Action",
+      "roles": [
+        "동작"
+      ]
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/as/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/as/pages/demo.ftl"
+    },
+    "wikt-native/Assamese/অৰ্থ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A6%85%E0%A7%B0%E0%A7%8D%E0%A6%A5#Assamese",
+      "language": "as"
+    },
+    "wikt/documentation": {
+      "url": "https://en.wiktionary.org/wiki/documentation#English"
+    },
+    "ui/gtk/60041dd87409b06f": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "ui/gtk/c3d9f540b5890330": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "변환(_C)",
+      "msgid": "_Convert",
+      "roles": [
+        "변환"
+      ]
+    },
+    "ui/libreoffice/6115ee9293292e86": {
+      "component": "svtools",
+      "context": "STR_SVT_COLLATE_DICTIONARY",
+      "korean": "사전",
+      "msgid": "Dictionary",
+      "roles": [
+        "사전"
+      ]
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/2fd63ad46ce3f4b2": {
+      "component": "cui",
+      "context": "RID_SVXSTR_LABEL_NEW_NAME",
+      "korean": "새 이름(~N)",
+      "msgid": "~New name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "commonvoice/as/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/as/pages/contribute/common.ftl"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "ui/libreoffice/e57a31703aa1b1e8": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_TIME",
+      "korean": "시간",
+      "msgid": "Time",
+      "roles": [
+        "시간"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/gtk/f357a636d8d50424": {
+      "component": "po",
+      "context": "",
+      "korean": "연결됨",
+      "msgid": "Connected",
+      "roles": [
+        "연결됨"
+      ]
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/9538a137951cd508": {
+      "component": "po",
+      "context": "",
+      "korean": "예제: ",
+      "msgid": "Examples: ",
+      "roles": [
+        "예제"
+      ]
+    },
+    "ui/gtk/dc45e90c35588b8b": {
+      "component": "po",
+      "context": "",
+      "korean": "오류",
+      "msgid": "Error",
+      "roles": [
+        "오류"
+      ]
+    },
+    "ui/libreoffice/a676c1110a71c34f": {
+      "component": "dbaccess",
+      "context": "STR_EXCEPTION_ERRORCODE",
+      "korean": "오류 코드",
+      "msgid": "Error code",
+      "roles": [
+        "오류값"
+      ]
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/libreoffice/39372842516ea1ca": {
+      "component": "sc",
+      "context": "databaroptions|label7",
+      "korean": "음수:",
+      "msgid": "Negative:",
+      "roles": [
+        "음수"
+      ]
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "wikt/reason": {
+      "url": "https://en.wiktionary.org/wiki/reason#English"
+    },
+    "ui/glib": {
+      "sha256": "05c2031f9bdf6b5aba7a06ca84f0b4aced28b19bf1b50c6ab25cc675277cbc3f",
+      "url": "https://download.gnome.org/sources/glib/2.82/glib-2.82.5.tar.xz"
+    },
+    "ui/glib/ba23e6e8b44596bf": {
+      "component": "po",
+      "context": "",
+      "korean": "인수:\n",
+      "msgid": "Arguments:\n",
+      "roles": [
+        "인수"
+      ]
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "wd/Q251": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q251.json",
+      "revision": 2582093256
+    },
+    "ui/gtk/aa70ae276ed11a54": {
+      "component": "po",
+      "context": "",
+      "korean": "주소",
+      "msgid": "Address",
+      "roles": [
+        "주소"
+      ]
+    },
+    "ui/gtk/14b30289393fb03b": {
+      "component": "po",
+      "context": "",
+      "korean": "지금(_N)",
+      "msgid": "_Now",
+      "roles": [
+        "지금"
+      ]
+    },
+    "ui/libreoffice/9f9fa95c9ef33971": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_TRUE",
+      "korean": "참",
+      "msgid": "True",
+      "roles": [
+        "참"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "ui/libreoffice/545df275cad7b585": {
+      "component": "sc",
+      "context": "SCSTR_VALID_MAXIMUM",
+      "korean": "최대(~M)",
+      "msgid": "~Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "ui/libreoffice/3d5c810b82a592d0": {
+      "component": "svx",
+      "context": "functionmenu|min",
+      "korean": "최소",
+      "msgid": "Minimum",
+      "roles": [
+        "최소"
+      ]
+    },
+    "ui/libreoffice/38d789ae55867e43": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_COMMUNICATION",
+      "korean": "통신",
+      "msgid": "Communication",
+      "roles": [
+        "통신"
+      ]
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "wd/Q28865": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q28865.json",
+      "revision": 2579905709
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "ui/libreoffice/7c479273f4bb9e78": {
+      "component": "sc",
+      "context": "consolidatedialog|func",
+      "korean": "합",
+      "msgid": "Sum",
+      "roles": [
+        "합"
+      ]
+    },
+    "wikt/screen": {
+      "url": "https://en.wiktionary.org/wiki/screen#English"
+    },
+    "ui/libreoffice/d397b7025ae62fa7": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_ENVIRONMENT",
+      "korean": "환경",
+      "msgid": "Environment",
+      "roles": [
+        "환경"
+      ]
+    },
+    "ui/gtk/bf46653e269a7507": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "활성",
+      "msgid": "Active",
+      "roles": [
+        "활성"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_শব্দ",
+      "subject_role": "단어",
+      "attestation": [
+        "শব্দ",
+        "wikt-native/Assamese",
+        {
+          "entry_language": "Assamese",
+          "form": "शब्द",
+          "language": "sa",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "wikt-native/Assamese/শব্দ": {
+          "url": "https://en.wiktionary.org/wiki/%E0%A6%B6%E0%A6%AC%E0%A7%8D%E0%A6%A6#Assamese",
+          "language": "as"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_ভাষা",
+      "subject_role": "언어",
+      "attestation": [
+        "ভাষা",
+        "mw/pagelang-language",
+        {
+          "entry_language": "Assamese",
+          "form": "भाषा",
+          "language": "sa",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

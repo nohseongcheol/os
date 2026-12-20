@@ -19,3 +19,5 @@ unsigned मिलिसेकंद(void){return pk_ticks_ms();}
 int प्रतीक्षा_करा_साठी_रेखांकन(void){return pk_graphics_wait();}
 int पडदा_रुंदी(void){return पडदा_रुंदी_वाचा();}
 int पडदा_उंची(void){return पडदा_उंची_वाचा();}
+
+extern __typeof__(प्रयोक्ता_प्रारंभ) user_start __attribute__((alias("प्रयोक्ता_प्रारंभ")));

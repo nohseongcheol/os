@@ -11,7 +11,7 @@ void Tavle_Tilrettelæg_tegning(volatile uint32_t *data, unsigned 폭, unsigned 
 int 보드그림범위(int *가로, int *Lodret_placere, int *폭, int *varighed_VÆRDI);
 int Tavle_START_tegning(int 가로, int Lodret_placere, int 폭, int varighed_VÆRDI);
 void Tavle_Udfør_tegning(void);
-void Tavle_rektangel_udfyld(int 가로, int Lodret_placere, int 폭, int varighed_VÆRDI, uint32_t 색);
+void Tavle_rektangel_udfyld(int 가로, int Lodret_placere, int 폭, int varighed_VÆRDI, uint32_t farve);
 /* faktisk_data vise_VÆRDI 메모리에 기록한 pixel tal. markør 갱신은 제외한다. */
 uint64_t Tavle_tegning_TÆL(void);
 uint32_t 보드화면읽기(unsigned 가로, unsigned Lodret_placere);

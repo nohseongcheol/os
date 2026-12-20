@@ -26,7 +26,7 @@ static unsigned char 송신자료[32768];
 static unsigned 송신앞자리, 송신개수;
 static uint32_t MODTAGET_VED_UDLØB_datagram_TÆL, 보낸전문수, MODTAGET_VED_UDLØB_byte_TÆL, 보낸바이트수, 버린전문수;
 typedef struct {
-    int Type_område, modtage_port, it_Afventer, 연결됨, fil_afslutte_et_opkald, fejl;
+    int Type_område, modtage_port, it_Afventer, Tilsluttet, fil_afslutte_et_opkald, fejl;
     struct tcp_pcb *forbindelse_kontrol;
     struct udp_pcb *datagram_kontrol;
     unsigned frontvendt_post, post_TÆL_8f7753a1;
@@ -86,13 +86,13 @@ static err_t 수신됨(void *부가인수, struct tcp_pcb *통신제어블록, s
 }
 static void 실패여부(void *부가인수, err_t fejl) { socket_slutpunkt_3db661a2 *streng_data = 부가인수; streng_data->forbindelse_kontrol = 0; streng_data->fejl = fejlnummer(fejl); }
 static void 되부름목록(socket_slutpunkt_3db661a2 *streng_data) { tcp_arg(streng_data->forbindelse_kontrol, streng_data); tcp_recv(streng_data->forbindelse_kontrol, 수신됨); tcp_err(streng_data->forbindelse_kontrol, 실패여부); }
-static err_t 연결됨(void *부가인수, struct tcp_pcb *통신제어블록, err_t fejl) {
-    socket_slutpunkt_3db661a2 *streng_data = 부가인수; (void)통신제어블록; if (fejl) streng_data->fejl = fejlnummer(fejl); else streng_data->연결됨 = 1; return ERR_OK;
+static err_t Tilsluttet(void *부가인수, struct tcp_pcb *통신제어블록, err_t fejl) {
+    socket_slutpunkt_3db661a2 *streng_data = 부가인수; (void)통신제어블록; if (fejl) streng_data->fejl = fejlnummer(fejl); else streng_data->Tilsluttet = 1; return ERR_OK;
 }
 static err_t 연결받음(void *부가인수, struct tcp_pcb *통신제어블록, err_t fejl) {
     socket_slutpunkt_3db661a2 *overordnet = 부가인수; if (fejl) return fejl;
     int fil_handle = 예약하기(1); if (fil_handle < 0) return ERR_MEM;
-    socket_slutpunkt_3db661a2 *streng_data = &통신끝점들[fil_handle]; streng_data->forbindelse_kontrol = 통신제어블록; streng_data->연결됨 = 1; streng_data->it_Afventer = (int)(overordnet - 통신끝점들);
+    socket_slutpunkt_3db661a2 *streng_data = &통신끝점들[fil_handle]; streng_data->forbindelse_kontrol = 통신제어블록; streng_data->Tilsluttet = 1; streng_data->it_Afventer = (int)(overordnet - 통신끝점들);
     streng_data->peer_mail = lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(&통신제어블록->remote_ip))); streng_data->peer_slutpunkt_tal = 통신제어블록->remote_port;
     되부름목록(streng_data); return ERR_OK;
 }
@@ -131,12 +131,12 @@ int NET_lytte(int fil_handle) {
 int NET_Forbind(int fil_handle, uint32_t mail, unsigned portnummer) {
     socket_slutpunkt_3db661a2 *streng_data = hente_VÆRDI(fil_handle); if (!streng_data || streng_data->Type_område != 1) return -9;
     if (streng_data->fejl) return streng_data->fejl;
-    if (streng_data->연결됨) return 0;
+    if (streng_data->Tilsluttet) return 0;
     if (streng_data->peer_slutpunkt_tal) return -115;
     if (!portnummer || portnummer > 65535 || !mail) return -22;
     ip_addr_t internetadresse; ip_addr_set_ip4_u32(&internetadresse, lwip_htonl(mail));
     streng_data->peer_mail = mail; streng_data->peer_slutpunkt_tal = portnummer;
-    err_t 보조항목 = tcp_connect(streng_data->forbindelse_kontrol, &internetadresse, portnummer, 연결됨); return 보조항목 ? fejlnummer(보조항목) : -115;
+    err_t 보조항목 = tcp_connect(streng_data->forbindelse_kontrol, &internetadresse, portnummer, Tilsluttet); return 보조항목 ? fejlnummer(보조항목) : -115;
 }
 int NET_acceptere(int fil_handle) {
     socket_slutpunkt_3db661a2 *streng_data = hente_VÆRDI(fil_handle); if (!streng_data || !streng_data->modtage_port) return -22;
@@ -152,7 +152,7 @@ int 통신읽기(int fil_handle, void *data, unsigned vare_TÆL) {
 }
 int NET_skrive(int fil_handle, const void *data, unsigned vare_TÆL) {
     socket_slutpunkt_3db661a2 *streng_data = hente_VÆRDI(fil_handle); if (!streng_data || streng_data->Type_område != 1) return -9;
-    if (streng_data->fejl) return streng_data->fejl; if (!streng_data->forbindelse_kontrol || !streng_data->연결됨) return -107;
+    if (streng_data->fejl) return streng_data->fejl; if (!streng_data->forbindelse_kontrol || !streng_data->Tilsluttet) return -107;
     if (!vare_TÆL) return 0; if (vare_TÆL > tcp_sndbuf(streng_data->forbindelse_kontrol)) vare_TÆL = tcp_sndbuf(streng_data->forbindelse_kontrol);
     if (!vare_TÆL) return -11; if (vare_TÆL > 1024) vare_TÆL = 1024;
     err_t 보조항목 = tcp_write(streng_data->forbindelse_kontrol, data, vare_TÆL, TCP_WRITE_FLAG_COPY); if (보조항목) return fejlnummer(보조항목);
@@ -233,7 +233,7 @@ uint32_t 망상태읽기(unsigned post_VÆRDI_962f286b, unsigned INDEKS) {
     if (post_VÆRDI_962f286b == 11) return netværk_portnummer(INDEKS);
     if (post_VÆRDI_962f286b == 12) return afslutte_et_opkald_pege->peer_mail;
     if (post_VÆRDI_962f286b == 13) return afslutte_et_opkald_pege->peer_slutpunkt_tal;
-    if (post_VÆRDI_962f286b == 14) return afslutte_et_opkald_pege->modtage_port ? 1 : afslutte_et_opkald_pege->fil_afslutte_et_opkald ? 3 : afslutte_et_opkald_pege->fejl ? 4 : afslutte_et_opkald_pege->연결됨 ? 2 : 0;
+    if (post_VÆRDI_962f286b == 14) return afslutte_et_opkald_pege->modtage_port ? 1 : afslutte_et_opkald_pege->fil_afslutte_et_opkald ? 3 : afslutte_et_opkald_pege->fejl ? 4 : afslutte_et_opkald_pege->Tilsluttet ? 2 : 0;
     if (post_VÆRDI_962f286b == 15) return afslutte_et_opkald_pege->post_TÆL_8f7753a1;
     if (post_VÆRDI_962f286b == 16) {
         const ip_addr_t *mail = afslutte_et_opkald_pege->Type_område == 1 && afslutte_et_opkald_pege->forbindelse_kontrol ? &afslutte_et_opkald_pege->forbindelse_kontrol->local_ip :
@@ -309,3 +309,20 @@ int 응답시험읽기(unsigned post_VÆRDI_962f286b) {
     통신망살피기();
     return post_VÆRDI_962f286b == 0 ? svar_status : post_VÆRDI_962f286b == 1 ? (int)svartid : post_VÆRDI_962f286b == 2 ? (int)svar_SEKVENS : -22;
 }
+
+extern __typeof__(Luk_netværk) net_close __attribute__((alias("Luk_netværk")));
+extern __typeof__(NET_BIND) net_bind __attribute__((alias("NET_BIND")));
+extern __typeof__(NET_Forbind) net_connect __attribute__((alias("NET_Forbind")));
+extern __typeof__(NET_acceptere) net_accept __attribute__((alias("NET_acceptere")));
+extern __typeof__(NET_lytte) net_listen __attribute__((alias("NET_lytte")));
+extern __typeof__(NET_peer_mail) net_peer_address __attribute__((alias("NET_peer_mail")));
+extern __typeof__(NET_skrive) net_write __attribute__((alias("NET_skrive")));
+extern __typeof__(Tilrettelæg_netværk) network_init __attribute__((alias("Tilrettelæg_netværk")));
+extern __typeof__(maile_datagram) net_sendto __attribute__((alias("maile_datagram")));
+extern __typeof__(modtage_datagram) net_recvfrom __attribute__((alias("modtage_datagram")));
+extern __typeof__(netværk_portnummer) net_port __attribute__((alias("netværk_portnummer")));
+extern __typeof__(peer_portnummer) net_peer_port __attribute__((alias("peer_portnummer")));
+extern __typeof__(åbne_socket_slutpunkt) net_socket __attribute__((alias("åbne_socket_slutpunkt")));
+extern __typeof__(통신망살피기) network_poll __attribute__((alias("통신망살피기")));
+extern __typeof__(통신읽기) net_read __attribute__((alias("통신읽기")));
+extern __typeof__(통신주소재사용) net_reuse __attribute__((alias("통신주소재사용")));

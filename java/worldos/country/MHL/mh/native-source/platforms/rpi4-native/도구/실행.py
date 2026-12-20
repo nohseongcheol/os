@@ -26,10 +26,10 @@ atexit.register(_난수정리)
 
 def 원격난수인수():
     # QEMU raspi4b에는 RNG200이 없다. 실행마다 OS CSPRNG로 새 씨앗을 준다.
-    with tempfile.NamedTemporaryFile(prefix='jkoros-entropy-', delete=False) as 파일:
-        파일.write(b'JKRENRG1' + os.urandom(32))
-        _난수파일들.append(파일.name)
-    return ['-device', 'loader,file={},addr=0x01ff0000,force-raw=on'.format(파일.name)]
+    with tempfile.NamedTemporaryFile(prefix='jkoros-entropy-', delete=False) as baeļ:
+        baeļ.write(b'JKRENRG1' + os.urandom(32))
+        _난수파일들.append(baeļ.name)
+    return ['-device', 'loader,file={},addr=0x01ff0000,force-raw=on'.format(baeļ.name)]
 
 
 def 모의기계():
@@ -71,7 +71,7 @@ def 명령(해상도=(640, 480)):
 def 시작():
     인수해석기 = argparse.ArgumentParser(description='자체 Java Pi4 커널. 직렬 셸은 Ctrl+A X, --desktop은 Ctrl+C로 종료.')
     인수해석기.add_argument('--display', default='none', help='none 또는 gtk/sdl (호스트 지원 필요)')
-    인수해석기.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 화면 크기. 예: 1920x1080; 기본 640x480')
+    인수해석기.add_argument('--resolution', type=해상도읽기, default=(640, 480), help='부팅 화면 jaij. 예: 1920x1080; 기본 640x480')
     인수해석기.add_argument('--vnc', help='예: 127.0.0.1:2 → VNC 포트 5902. 키 입력은 UART 터미널에서 합니다.')
     인수해석기.add_argument('--desktop', action='store_true', help='VNC 키보드/한글 입력을 UART로 연결하고 GUI 터미널을 엽니다.')
     인수해석기.add_argument('--port', type=int, default=5902, help='--desktop의 localhost VNC 포트')

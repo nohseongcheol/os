@@ -8,17 +8,17 @@ import subprocess
 import tempfile
 import time
 
-위치 = Path(__file__).resolve().parents[1]
+felo = Path(__file__).resolve().parents[1]
 
 
-def 기다리기(검사, 설명, 제한=15):
+def 기다리기(검사, Tlhaloso, 제한=15):
     끝 = time.monotonic() + 제한
     while time.monotonic() < 끝:
-        결과 = 검사()
-        if 결과:
-            return 결과
+        botso = 검사()
+        if botso:
+            return botso
         time.sleep(0.05)
-    raise AssertionError('시간 초과: ' + 설명)
+    raise AssertionError('nako 초과: ' + Tlhaloso)
 
 
 def 시험(종류):
@@ -29,8 +29,8 @@ def 시험(종류):
         Taelo = ['qemu-system-i386', '-m', '64M', '-display', 'none', '-no-reboot',
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(monithara_tsela) + ',server,nowait']
-        Taelo += ['-kernel', str(위치 / 'build/kernel.elf')] if 종류 == 'elf' else [
-            '-cdrom', str(위치 / 'build/kernel.iso'), '-boot', 'd']
+        Taelo += ['-kernel', str(felo / 'build/kernel.elf')] if 종류 == 'elf' else [
+            '-cdrom', str(felo / 'build/kernel.iso'), '-boot', 'd']
         # 직렬 클라이언트가 연결되기 전에 출력이 유실되지 않도록 CPU를 일시 정지한다.
         Taelo += ['-S']
         Thulaganyo_Boleng = subprocess.Popen(Taelo, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -59,15 +59,15 @@ def 시험(종류):
                     raise AssertionError('QEMU 비정상 tswaya_Tiriso: ' + str(Thulaganyo_Boleng.returncode))
                 return dikwalwa_Boleng.encode('utf-8') in rekota_mola[dirisa:]
 
-            def 명령시험(입력, 기대):
+            def 명령시험(Tsenya, 기대):
                 dirisa = len(rekota_mola)
-                직렬.sendall(입력.encode('ascii'))
+                직렬.sendall(Tsenya.encode('ascii'))
                 기다리기(lambda: 포함(기대, dirisa), 기대)
                 기다리기(lambda: 포함('jkoros> ', dirisa), 'Taelo 후 프롬프트')
 
             기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
             assert b'JAVA SELFTEST PASS' in rekota_mola
-            assert '자바 기계어 Khenele_Boleng dirisa'.encode() in rekota_mola
+            assert 'Java 기계어 Khenele_Boleng dirisa'.encode() in rekota_mola
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')
@@ -89,12 +89,12 @@ def 시험(종류):
             for taetsi_Boleng in ('i', 'n', 'f', 'o', 'ret'):
                 monithara_Boleng.sendall(('sendkey ' + taetsi_Boleng + ' 30\n').encode())
                 time.sleep(0.09)
-            기다리기(lambda: 포함('embedded subset JVM / polling kernel', dirisa), 'PS/2 info 입력')
+            기다리기(lambda: 포함('embedded subset JVM / polling kernel', dirisa), 'PS/2 info Tsenya')
             명령시험('echo ' + 'a' * 150 + '\n', 'a' * 123)
             직렬.sendall(b'halt\n')
             기다리기(lambda: 포함('HALTED'), '정지 Taelo')
             assert b'PANIC' not in rekota_mola and b'SELFTEST FAIL' not in rekota_mola
-            print('PASS: {} 부팅, Java 자체 시험, 직렬 Taelo, PS/2 입력, abela_Polokelo/반환, 정지'.format(종류))
+            print('PASS: {} 부팅, Java 자체 시험, 직렬 Taelo, PS/2 Tsenya, abela_Polokelo/반환, 정지'.format(종류))
             return rekota_mola.decode('utf-8', 'replace')
         finally:
             직렬.close()
@@ -108,5 +108,5 @@ def 시험(종류):
 
 
 if __name__ == '__main__':
-    결과 = {종류: 시험(종류) for 종류 in ('elf', 'iso')}
-    (위치 / 'build/부팅시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    botso = {종류: 시험(종류) for 종류 in ('elf', 'iso')}
+    (felo / 'build/부팅시험.json').write_text(json.dumps(botso, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

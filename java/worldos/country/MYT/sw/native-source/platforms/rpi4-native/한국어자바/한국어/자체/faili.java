@@ -11,7 +11,7 @@ public final class faili {
         try {
             byte[] 임시 = new byte[16384]; int 수 = 0, thamani;
             while ((thamani = Stream_thamani.read()) != -1) { if (수 == 임시.length) throw new I_T_vighairi("faili panga_ukubwa 제한"); 임시[수++] = (byte)thamani; }
-            byte[] 결과 = new byte[수]; System.arraycopy(임시, 0, 결과, 0, 수); return 결과;
+            byte[] tokeo = new byte[수]; System.arraycopy(임시, 0, tokeo, 0, 수); return tokeo;
         } finally { Stream_thamani.close(); }
         } catch (java.io.IOException kosa) { throw 예외변환.I_T(kosa); }
         catch (RuntimeException kosa) { throw 예외변환.tekeleza_amri(kosa); }

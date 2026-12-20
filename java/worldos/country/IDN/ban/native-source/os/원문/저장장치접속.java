@@ -23,8 +23,8 @@ public final class 저장장치접속 {
         if (구역 < 0 || 구역 >= 2048) return -22;
         장치.입출력바이트쓰기(0x3f6, 2); // polling; IDE IRQ 사용 안 함
         장치.입출력바이트쓰기(0x1f6, 0xe0); 잠깐기다리기();
-        int 결과 = 준비기다리기(false);
-        if (결과 < 0) return 결과;
+        int pala = 준비기다리기(false);
+        if (pala < 0) return pala;
         장치.입출력바이트쓰기(0x1f2, 1);
         장치.입출력바이트쓰기(0x1f3, 구역 & 255);
         장치.입출력바이트쓰기(0x1f4, (구역 >>> 8) & 255);
@@ -33,18 +33,18 @@ public final class 저장장치접속 {
         return 준비기다리기(true);
     }
     static int 읽기(int 구역) {
-        int 결과 = 요청(구역, 0x20);
-        if (결과 < 0) return 결과;
+        int pala = 요청(구역, 0x20);
+        if (pala < 0) return pala;
         for (int 번호 = 0; 번호 < 256; 번호++) {
-            int 값 = 장치.입출력짧은수읽기(0x1f0);
-            구역자료[번호 * 2] = 값 & 255; 구역자료[번호 * 2 + 1] = 값 >>> 8;
+            int Aji = 장치.입출력짧은수읽기(0x1f0);
+            구역자료[번호 * 2] = Aji & 255; 구역자료[번호 * 2 + 1] = Aji >>> 8;
         }
         잠깐기다리기(); return 준비기다리기(false);
     }
     static int 쓰기(int 구역) {
         if (!사용가능 || 구역 < 1 || 구역 > 518) return -19;
-        int 결과 = 요청(구역, 0x30);
-        if (결과 < 0) return 결과;
+        int pala = 요청(구역, 0x30);
+        if (pala < 0) return pala;
         for (int 번호 = 0; 번호 < 256; 번호++)
             장치.입출력짧은수쓰기(0x1f0, 구역자료[번호 * 2] | 구역자료[번호 * 2 + 1] << 8);
         잠깐기다리기(); return 준비기다리기(false);
@@ -57,7 +57,7 @@ public final class 저장장치접속 {
     static int 정수읽기(int 위치) {
         return 구역자료[위치] | 구역자료[위치 + 1] << 8 | 구역자료[위치 + 2] << 16 | 구역자료[위치 + 3] << 24;
     }
-    static void 정수쓰기(int 위치, int 값) {
-        for (int 번호 = 0; 번호 < 4; 번호++) 구역자료[위치 + 번호] = (값 >>> (번호 * 8)) & 255;
+    static void 정수쓰기(int 위치, int Aji) {
+        for (int 번호 = 0; 번호 < 4; 번호++) 구역자료[위치 + 번호] = (Aji >>> (번호 * 8)) & 255;
     }
 }

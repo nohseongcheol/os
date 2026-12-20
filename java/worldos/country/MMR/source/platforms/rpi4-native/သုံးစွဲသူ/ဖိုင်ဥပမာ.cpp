@@ -1,4 +1,4 @@
-#include "파일규약.h"
+#include "ဖိုင်ဒွိစုံကြားခံစံ.h"
 #include "ခေါ်လုပ်.h"
 static int 초기화값;
 static volatile int 초기화씨 = 72;

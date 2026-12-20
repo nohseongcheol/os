@@ -57,10 +57,10 @@ int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
 #ifdef __cplusplus
 }
 #endif
-static inline uint16_t 망차례짧은수(uint16_t 값) { return (uint16_t)((값 >> 8) | (값 << 8)); }
-static inline uint32_t 망차례정수(uint32_t 값) { return ((값 & 255u) << 24) | ((값 & 0xff00u) << 8) | ((값 >> 8) & 0xff00u) | (값 >> 24); }
-static inline uint16_t 장치차례짧은수(uint16_t 값) { return 망차례짧은수(값); }
-static inline uint32_t 장치차례정수(uint32_t 값) { return 망차례정수(값); }
+static inline uint16_t 망차례짧은수(uint16_t Varòri) { return (uint16_t)((Varòri >> 8) | (Varòri << 8)); }
+static inline uint32_t 망차례정수(uint32_t Varòri) { return ((Varòri & 255u) << 24) | ((Varòri & 0xff00u) << 8) | ((Varòri >> 8) & 0xff00u) | (Varòri >> 24); }
+static inline uint16_t 장치차례짧은수(uint16_t Varòri) { return 망차례짧은수(Varòri); }
+static inline uint32_t 장치차례정수(uint32_t Varòri) { return 망차례정수(Varòri); }
 static inline uint16_t pk_htons(uint16_t x) { return 망차례짧은수(x); }
 static inline uint32_t pk_htonl(uint32_t x) { return 망차례정수(x); }
 #endif

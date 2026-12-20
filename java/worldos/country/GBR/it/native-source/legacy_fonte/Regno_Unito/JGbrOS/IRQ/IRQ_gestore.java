@@ -3,6 +3,6 @@ package Regno_Unito.JGbrOS.IRQ;
 
 @FunctionalInterface
 public interface IRQ_gestore {
-    int Processi_VALORE_voce(int 저장된쌓임주소);
+    int Processi_VALORE_voce(int indirizzoSalvatoDellaPila);
 }
 

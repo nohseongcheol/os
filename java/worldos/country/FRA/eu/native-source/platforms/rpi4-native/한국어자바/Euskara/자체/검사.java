@@ -4,7 +4,7 @@ package Euskara.자체;
 /** 검사(檢査): exekutatu_komando 예제와 시험에서 기대한 조건을 확인한다. */
 public final class 검사 {
     private 검사() {}
-    public static void 참인지(boolean baldintza, String 까닭) {
-        if (!baldintza) throw new baliogabe_arg_salbuespen(까닭);
+    public static void 참인지(boolean baldintza, String kausa) {
+        if (!baldintza) throw new baliogabe_arg_salbuespen(kausa);
     }
 }

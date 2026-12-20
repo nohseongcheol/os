@@ -8,7 +8,7 @@ njaatigi 터미널 1:
 
 ```sh
 cd /home/user/jkoros
-python3 os/도구/자료되돌리기.py --port 9000
+python3 os/Kuuruɗum/자료되돌리기.py --port 9000
 ```
 
 이 서버는 `127.0.0.1`에만 바인딩한다. 외부 연결을 받도록 방화벽이나 포트 전달을 변경하지 않는다. Ctrl+C로 종료한다.
@@ -33,14 +33,14 @@ run stress 9000
 
 - `hello`: 독립 Java ELF 실행과 laatii_keɓe CPU 권한 `ring 3`, 인수 출력.
 - `netcheck`: poor_njaru 중복, 잘못된 jaggoode_njaru/포인터/njuuteendi_njaru, 비차단 받기와 시간 초과 ƴeewtaade.
-- `udp`: IPv4 ñiiɓirde·tiindaare_njaru poor_njaru·한 단어 메시지를 받아 UDP로 보내고 같은 응답을 ƴeewtaade. `UDP ECHO PASS`, `Exit: 0`이면 성공.
+- `udp`: IPv4 ñiiɓirde·tiindaare_njaru poor_njaru·한 haala 메시지를 받아 UDP로 보내고 같은 응답을 ƴeewtaade. `UDP ECHO PASS`, `Exit: 0`이면 Moƴƴii.
 - `stress`: njaatigi `10.0.2.2`의 지정 창구와 1,023/1,024바이트 데이터그램을 24회 왕복. 수신 kowal_njaru 경계를 여러 번 지난다.
 
 `make run`/`run-gui`는 `-netdev user,id=net0 -device rtl8139,netdev=net0`을 사용한다. 현재 주소는 게스트 `10.0.2.15/24`, 관문 `10.0.2.2`로 고정돼 있다. QEMU kuutoro 네트워크의 njaatigi naatde_naatnugol 주소를 사용한 예제다. 다른 네트워크 설정에는 맞춰 수정해야 하며 자동 DHCP는 없다. NIC 없이 실행하려면 `make -C os run NET_ARGS='-net none'`을 사용한다. 이때 tafirde_f5044b9b 실행은 되지만 UDP 열기는 `-19`로 실패한다.
 
 ## 새 Java tafirde_f5044b9b 추가
 
-`예제/내프로그램.java`를 다음 형식으로 만든다. 진입점은 인수 없는 `static int` 또는 `static void` 함수다. 인수는 kuutoro API로 조회한다.
+`예제/내프로그램.java`를 Yeeso 형식으로 만든다. 진입점은 인수 없는 `static int` 또는 `static void` 함수다. 인수는 kuutoro API로 조회한다.
 
 ```java
 public final class 내프로그램 {
@@ -81,7 +81,7 @@ python3 compiler/컴파일러.py --target user --entry 인사.huutoraade \
 
 ## kuutoro 네트워크 API
 
-선언은 `선언/kuutoro.java`에 있다. `neldude_keɓe`/`자료받기`의 `int[]` geɗal_geɗel 한 개는 oktee_njaru 하나(0~255)를 나타낸다. 한 데이터그램의 최대 keɓe 길이는 1,024바이트다.
+선언은 `선언/kuutoro.java`에 있다. `neldude_keɓe`/`자료받기`의 `int[]` geɗal_geɗel 한 개는 oktee_njaru go_o(0~255)를 나타낸다. 한 데이터그램의 최대 keɓe 길이는 1,024바이트다.
 
 ```java
 int jaggoode_njaru = kuutoro.udditde_laylaytol(0); // 0: 임시 nokkuwal_njaajeendi UDP poor_njaru 자동 cuɓal_njaru
@@ -96,9 +96,9 @@ laatii_keɓe 프로그램에서는 udditde·neldude·받기의 음수 반환값�
 
 | 반환값 | 의미 |
 | --- | --- |
-| 0 이상 | jaggoode_njaru·Yuɓɓo_golle_njaru_naatnugol njuuteendi_njaru·성공 등 해당 함수의 결과 |
+| 0 이상 | jaggoode_njaru·Yuɓɓo_golle_njaru_naatnugol njuuteendi_njaru·Moƴƴii 등 해당 함수의 결과 |
 | -5 | kaɓirgal_njaru neldude_njaru ella_njaru |
-| -9 | 잘못되었거나 닫힌 통신 jaggoode_njaru |
+| -9 | 잘못되었거나 닫힌 jokkondiral jaggoode_njaru |
 | -11 | 비차단 받기에서 도착한 keɓe 없음 |
 | -14 | kuutoro 포인터/배열 kilip juumre |
 | -19 | ballital_njaru NIC 없음 |
@@ -147,8 +147,8 @@ fiilde API는 `kuutoro.파일읽기(int[] innde, int[] keɓe)`와 `kuutoro.winnd
 
 - 한 번에 한 프로그램만 실행하며 완료 후 셸로 돌아온다. 백그라운드 실행, 파이프, 프로세스 간 통신은 없다. 실행 파일은 커널의 읽기 전용 JKAP 묶음에서 적재한다. keɓe 파일에는 주기억 파일체계와 전용 IDE 보존 형식이 있다.
 - kuutoro 가상 ñiiɓirde `0x04000000..0x043fffff`를 물리 8~12MiB에 연결한다. 실행 영상은 앞 2MiB, 인수는 `0x04300000`부터, 스택은 영역 끝에서 시작한다. aaluude_njaru identity 페이지는 supervisor 전용이다.
-- 실행마다 4MiB kuutoro 영역을 비우고 fiilde 구역을 복사해 BSS·배열 영역을 초기화한다. kuutoro GC는 없지만 yaltude_tafirde 후 다음 실행 때 영역을 재사용한다. 인수는 공백으로 분리한 최대 16개이며 따옴표/이스케이프 파싱은 없다.
-- kuutoro 페이지의 코드/keɓe 분리 읽기 전용 설정, NX, 스택 guard, ASLR은 아직 없다. 커널과 kuutoro teskordu_keɓe·포트 권한 경계를 구현한 초기판이지 보안 인증된 샌드박스는 아니다.
+- 실행마다 4MiB kuutoro 영역을 비우고 fiilde 구역을 복사해 BSS·배열 영역을 초기화한다. kuutoro GC는 없지만 yaltude_tafirde 후 Yeeso 실행 때 영역을 재사용한다. 인수는 공백으로 분리한 최대 16개이며 따옴표/이스케이프 파싱은 없다.
+- kuutoro 페이지의 코드/keɓe 분리 읽기 전용 Dartinde, NX, 스택 guard, ASLR은 아직 없다. 커널과 kuutoro teskordu_keɓe·포트 권한 경계를 구현한 초기판이지 보안 인증된 샌드박스는 아니다.
 - PIT 100Hz로 약 3초 실행 상한을 두며 시간 초과는 `Exit: 124`다. kuutoro CPU 예외는 `128 + 예외 joopirdu`(페이지 juumre 142, 특권 위반 141), Java 배열/계산 오류는 101~105다. aaluude_njaru 오류까지 복구하는 구조는 아니다.
 - 네트워크는 PCI bus 0/function 0의 RTL8139, ñiiɓ_njaru IPv4, ARP, UDP만 지원한다. NIC는 폴링하고 송신은 동기식이다. IPv4 단편 재조립·TCP·DNS·DHCP·IPv6·HTTP·TLS·일반 `java.net`은 미지원이다. IPv4 UDP 검사합 0은 규약에 따라 허용하고, 그 외 UDP/IP 검사합과 길이는 검증한다.
 - kuutoro 실행·네트워크·suurde_njaru 경계 전체 시험은 QEMU에서 수행했다. VirtualBox에서도 `make vbox`로 부팅과 `run hello vbox`의 ring 3 실행·정상 종료를 확인했다. VirtualBox PCnet/E1000용 드라이버는 없어 그 환경의 네트워크는 지원하지 않는다.

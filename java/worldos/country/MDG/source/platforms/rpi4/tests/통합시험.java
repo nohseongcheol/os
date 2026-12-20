@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -12,9 +12,9 @@ import java.util.concurrent.*;
 import java.util.concurrent.atomic.AtomicInteger;
 
 public class 통합시험 {
-    interface 값 { long Mamaky(); }
-    static class 부모 { protected long 값 = 42; }
-    static class 자식 extends 부모 implements 값 { public long Mamaky() { return 값; } }
+    interface Sanda { long Mamaky(); }
+    static class 부모 { protected long Sanda = 42; }
+    static class 자식 extends 부모 implements Sanda { public long Mamaky() { return Sanda; } }
     private static void 확인(boolean 조건, String Anarana) {
         if (!조건) throw new AssertionError(Anarana);
         System.out.println("PASS " + Anarana);
@@ -26,7 +26,7 @@ public class 통합시험 {
         확인(Rakitra.Mamaky(저장).equals(Soratra), "UTF8_FILE");
         확인(문자.코드포인트수("한😀") == 2, "UNICODE");
         확인(문자.정규화("\u1100\u1161").equals("가"), "NORMALIZATION");
-        값 객체 = new 자식();
+        Sanda 객체 = new 자식();
         확인(객체.Mamaky() == 42 && (long)자식.class.getMethod("Mamaky").invoke(객체) == 42, "OBJECT_INHERITANCE_REFLECTION");
         확인(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("검증"); }

@@ -50,10 +50,10 @@ def 모의기계():
 def tancar_resolució(SMS):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', SMS):
         raise argparse.ArgumentTypeError('resolució_VALOR format_VALOR: 1920x1080')
-    너비, 높이 = map(int, SMS.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('suport_VALOR clip: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    amplada, alçària = map(int, SMS.split('x'))
+    if not (640 <= amplada <= 1920 and 480 <= alçària <= 1080):
+        raise argparse.ArgumentTypeError('suport_VALOR clip: amplada 640~1920, alçària 480~1080')
+    return amplada, alçària
 
 
 def Ordre(resolució_VALOR=(640, 480)):
@@ -61,10 +61,10 @@ def Ordre(resolució_VALOR=(640, 480)):
     지원목록 = subprocess.check_output(Fons_VALOR + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = tancar_resolució('{}x{}'.format(*resolució_VALOR))
+    amplada, alçària = tancar_resolució('{}x{}'.format(*resolució_VALOR))
     return Fons_VALOR + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
-                   '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
+                   '-global', 'bcm2835-fb.xres=' + str(amplada),
+                   '-global', 'bcm2835-fb.yres=' + str(alçària), '-kernel',
                    str(Project_rel / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
 
@@ -84,7 +84,7 @@ def Executa_2():
     analitzador.add_argument('--pip', action='store_true', help='PyPI font_arbre paquet 중계 Executa_2 (--network 필요, MicroPython 호환 소스만)')
     analitzador.add_argument('--pip-port', type=int, default=8027, help='paquet 중계의 localhost TCP 포트')
     analitzador.add_argument('--pip-cache', type=Path, default=Project_rel/'build/pip-cache')
-    analitzador.add_argument('--pip-offline', action='store_true', help='이미 받은 배포 파일만 제공')
+    analitzador.add_argument('--pip-offline', action='store_true', help='이미 받은 Distribució 파일만 제공')
     arg_MATRIU = analitzador.parse_args()
     if arg_MATRIU.remote:
         arg_MATRIU.network=True

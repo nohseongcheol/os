@@ -5,7 +5,7 @@ package 한국어.자체;
 public final class 전문통로 {
     private final java.net.DatagramSocket 표준종단;
     private 전문통로(int број_порта) throws У_И_изузетак {
-        try { 표준종단 = 통신.Отвори(број_порта);
+        try { 표준종단 = комуникација.Отвори(број_порта);
         } catch (java.io.IOException ГРЕШКА) { throw конвертовати_изузетак.У_И(ГРЕШКА); }
         catch (RuntimeException ГРЕШКА) { throw конвертовати_изузетак.Изврши_команда(ГРЕШКА); }
     }
@@ -15,21 +15,21 @@ public final class 전문통로 {
         catch (RuntimeException ГРЕШКА) { throw конвертовати_изузетак.Изврши_команда(ГРЕШКА); }
     }
     public void послати(String адреса, int број_порта, String подаци) throws У_И_изузетак {
-        try { 통신.послати(표준종단, адреса, број_порта, подаци);
+        try { комуникација.послати(표준종단, адреса, број_порта, подаци);
         } catch (java.io.IOException ГРЕШКА) { throw конвертовати_изузетак.У_И(ГРЕШКА); }
         catch (RuntimeException ГРЕШКА) { throw конвертовати_изузетак.Изврши_команда(ГРЕШКА); }
     }
     public String 받기() throws У_И_изузетак {
-        try { return 통신.받기(표준종단);
+        try { return комуникација.받기(표준종단);
         } catch (java.io.IOException ГРЕШКА) { throw конвертовати_изузетак.У_И(ГРЕШКА); }
         catch (RuntimeException ГРЕШКА) { throw конвертовати_изузетак.Изврши_команда(ГРЕШКА); }
     }
-    public void 대기시간(int 밀리초) throws У_И_изузетак {
-        try { 통신.대기시간(표준종단, 밀리초);
+    public void 대기시간(int милисекунда) throws У_И_изузетак {
+        try { комуникација.대기시간(표준종단, милисекунда);
         } catch (java.io.IOException ГРЕШКА) { throw конвертовати_изузетак.У_И(ГРЕШКА); }
         catch (RuntimeException ГРЕШКА) { throw конвертовати_изузетак.Изврши_команда(ГРЕШКА); }
     }
     public int број_порта() { return 표준종단.getLocalPort(); }
     public boolean 닫힘() { return 표준종단.isClosed(); }
-    public void Затворен() { 통신.Затворен(표준종단); }
+    public void Затворен() { комуникација.Затворен(표준종단); }
 }

@@ -38,5 +38,212 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_سکت",
+      "계속": "درولینگ_دوک",
+      "길이": "رینگپو",
+      "내려받기": "ڈاون_لوڈ",
+      "다음": "اخا",
+      "닫기": "بند_تونگ",
+      "도움말": "روخ_بیوس",
+      "뒤로": "گیاپ_لا",
+      "설정": "سیٹینگ_کن",
+      "성공": "کھوم_لوکھ",
+      "언어": "سکت",
+      "저장": "فسوق",
+      "크기": "پھل_رینگپو",
+      "판번호": "پھروسنہ"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "계속": [
+      "درولینگ دوک",
+      "commonvoice/bft/pages/contribute/common.ftl#continue"
+    ],
+    "길이": [
+      "رینگپو",
+      "commonvoice/bft/pages/guidelines.ftl#adding-sentences-subheader-length"
+    ],
+    "내려받기": [
+      "ڈاون لوڈ",
+      "commonvoice/bft/pages/datasets.ftl#download"
+    ],
+    "다음": [
+      "اخا",
+      "commonvoice/bft/pages/demo.ftl#card-button-next"
+    ],
+    "닫기": [
+      "بند تونگ",
+      "commonvoice/bft/pages/profile/info.ftl#profile-close"
+    ],
+    "도움말": [
+      "روخ بیوس",
+      "commonvoice/bft/pages/common.ftl#help"
+    ],
+    "뒤로": [
+      "گیاپ لا",
+      "commonvoice/bft/pages/demo.ftl#card-button-back"
+    ],
+    "설정": [
+      "سیٹینگ کن",
+      "commonvoice/bft/pages/profile/info.ftl#settings"
+    ],
+    "성공": [
+      "کھوم لوکھ",
+      "commonvoice/bft/pages/contribute/common.ftl#success"
+    ],
+    "언어": [
+      "سکت",
+      "commonvoice/bft/pages/datasets.ftl#language"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "فسوق",
+      "commonvoice/bft/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "크기": [
+      "پھل رینگپو",
+      "commonvoice/bft/pages/datasets.ftl#size"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "پھروسنہ",
+      "commonvoice/bft/pages/datasets.ftl#dataset-version"
+    ]
+  },
+  "dictionary_sources": {
+    "commonvoice/bft/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/bft/pages/contribute/common.ftl"
+    },
+    "commonvoice/bft/pages/guidelines.ftl#adding-sentences-subheader-length": {
+      "key": "adding-sentences-subheader-length",
+      "english": "Length",
+      "korean": "길이",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/bft/pages/guidelines.ftl"
+    },
+    "commonvoice/bft/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/bft/pages/datasets.ftl"
+    },
+    "commonvoice/bft/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/bft/pages/demo.ftl"
+    },
+    "commonvoice/bft/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/bft/pages/profile/info.ftl"
+    },
+    "commonvoice/bft/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/bft/pages/common.ftl"
+    },
+    "commonvoice/bft/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/bft/pages/demo.ftl"
+    },
+    "commonvoice/bft/pages/profile/info.ftl#settings": {
+      "key": "settings",
+      "english": "Settings",
+      "korean": "설정",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/bft/pages/profile/info.ftl"
+    },
+    "commonvoice/bft/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/bft/pages/contribute/common.ftl"
+    },
+    "commonvoice/bft/pages/datasets.ftl#language": {
+      "key": "language",
+      "english": "Language",
+      "korean": "언어",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/bft/pages/datasets.ftl"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/bft/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/bft/pages/profile/info.ftl"
+    },
+    "commonvoice/bft/pages/datasets.ftl#size": {
+      "key": "size",
+      "english": "Size",
+      "korean": "크기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/bft/pages/datasets.ftl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "commonvoice/bft/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/bft/pages/datasets.ftl"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_سکت",
+      "subject_role": "언어",
+      "attestation": [
+        "سکت",
+        "commonvoice/bft/pages/datasets.ftl#language"
+      ],
+      "sources": {
+        "commonvoice/bft/pages/datasets.ftl#language": {
+          "key": "language",
+          "english": "Language",
+          "korean": "언어",
+          "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/bft/pages/datasets.ftl"
+        }
+      }
+    }
   }
 }

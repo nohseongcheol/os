@@ -26,12 +26,12 @@
 #include <string.h>
 extern uintptr_t 보드밀리초(void);
 extern uintptr_t 보드글자쓰기(uintptr_t);
-static struct assh_context_s *문맥;
+static struct assh_context_s *Testuingurua;
 static struct assh_session_s *konexio_e05f319b;
 static struct assh_channel_s *kanal_sarrera;
 static int Entzuten_amaiera_puntu=-1,pareko_balio=-1,인증됨,셸시작됨,komando_MOTA,amaitu_Egoera=-1,닫을예정,abio_errore,shell_Zain;
 static uintptr_t konexio_ordua,재접속시각,닫는시각;
-static unsigned char 입력줄[8192],출력줄[65536];
+static unsigned char Sarrerako_lerroa[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *Word_SMS,unsigned balio) {
     while(*Word_SMS)보드글자쓰기(*Word_SMS++);
@@ -61,11 +61,11 @@ static void itxi_konexio(void) {
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
 int 원격입력넣기(const unsigned char *datuak,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=datuak[순번];return 수;
+    if(수>sizeof(Sarrerako_lerroa)-입력수)return -11;
+    for(unsigned 순번=0;순번<수;순번++)Sarrerako_lerroa[(입력앞+입력수++)%sizeof(Sarrerako_lerroa)]=datuak[순번];return 수;
 }
 int 원격입력(void) {
-    if(!입력수)return -1;int karaktere_balio=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return karaktere_balio;
+    if(!입력수)return -1;int karaktere_balio=Sarrerako_lerroa[입력앞];입력앞=(입력앞+1)%sizeof(Sarrerako_lerroa);입력수--;return karaktere_balio;
 }
 void 원격출력(unsigned char karaktere_balio) {
     if(!셸시작됨||닫을예정)return;
@@ -78,8 +78,8 @@ uintptr_t arbel_amaitu_urruneko_komando(uintptr_t Egoera_balio){if(셸시작됨&
 uintptr_t arbel_urruneko_itxaron(uintptr_t Egoera_balio){shell_Zain=Egoera_balio!=0;return 0;}
 static int 셸준비(void) {
     if(Entzuten_amaiera_puntu>=0)return 0;
-    if(!문맥){
-        assh_status_t errorea=assh_context_create(&문맥,ASSH_SERVER,기억마련,0,&난수기,0);
+    if(!Testuingurua){
+        assh_status_t errorea=assh_context_create(&Testuingurua,ASSH_SERVER,기억마련,0,&난수기,0);
         if(errorea)return -5;
         /* Explicit allowlist: no CBC, chacha20-poly1305, SHA1 MAC or compression.
          * Classic AES-CTR + HMAC-SHA256 avoids the affected Terrapin modes.
@@ -89,12 +89,12 @@ static int 셸준비(void) {
             &assh_sign_builtin_nistp256.algo_wk.algo,
             &assh_cipher_builtin_aes128_ctr.algo,
             &assh_mac_builtin_sha256.algo,&assh_compress_none.algo,0};
-        errorea=assh_algo_register(문맥,ASSH_SAFETY_WEAK,방식);
-        if(!errorea)errorea=assh_service_register_va(문맥,&assh_service_userauth_server,&assh_service_connection,NULL);
+        errorea=assh_algo_register(Testuingurua,ASSH_SAFETY_WEAK,방식);
+        if(!errorea)errorea=assh_service_register_va(Testuingurua,&assh_service_userauth_server,&assh_service_connection,NULL);
         const uint8_t *열쇠=gailu_gako;
-        if(!errorea)errorea=assh_key_load(문맥,assh_context_keys(문맥),&assh_key_builtin_ecdsa_nist,
+        if(!errorea)errorea=assh_key_load(Testuingurua,assh_context_keys(Testuingurua),&assh_key_builtin_ecdsa_nist,
             ASSH_ALGO_SIGN,ASSH_KEY_FMT_PV_PEM_ASN1,&열쇠,sizeof(gailu_gako));
-        if(errorea){진단("SSH init error ",errorea);assh_context_release(문맥);문맥=0;return -5;}
+        if(errorea){진단("SSH init error ",errorea);assh_context_release(Testuingurua);Testuingurua=0;return -5;}
     }
     int ataka_balio=통신끝점만들기(1);if(ataka_balio<0)return ataka_balio;통신주소재사용(ataka_balio);
     int EMAITZA=망주소묶기(ataka_balio,0,22);if(!EMAITZA)EMAITZA=연결기다리기(ataka_balio);
@@ -137,7 +137,7 @@ static void helduleku_eskaera(struct assh_event_request_s *Gertaera) {
         for(unsigned 순번=0;순번<luzera_balio;순번++)if(!Komandoa[순번])return;
         komando_MOTA=1;
     }else if(!같은말(&Gertaera->type,"shell")||Gertaera->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<luzera_balio+2)return;
+    if(sizeof(Sarrerako_lerroa)-입력수<luzera_balio+2)return;
     const unsigned char 지움=21,끝=13;
     원격입력넣기(&지움,1);if(luzera_balio)원격입력넣기(Komandoa,luzera_balio);원격입력넣기(&끝,1);
     셸시작됨=1;Gertaera->reply=ASSH_CONNECTION_REPLY_SUCCESS;
@@ -148,7 +148,7 @@ void 원격살피기(void) {
     if(Entzuten_amaiera_puntu<0)return;
     uintptr_t ORAIN_balio=보드밀리초();
     if(pareko_balio<0){if(ORAIN_balio<재접속시각)return;pareko_balio=망연결받기(Entzuten_amaiera_puntu);if(pareko_balio<0)return;
-        konexio_ordua=ORAIN_balio;assh_status_t errorea=assh_session_create(문맥,&konexio_e05f319b);
+        konexio_ordua=ORAIN_balio;assh_status_t errorea=assh_session_create(Testuingurua,&konexio_e05f319b);
         if(errorea){konexio_e05f319b=0;진단("SSH session error ",errorea);itxi_konexio();return;}}
     if((!인증됨&&ORAIN_balio-konexio_ordua>30000)||닫을예정==2||(닫을예정&&ORAIN_balio>=닫는시각)){itxi_konexio();return;}
     if(kanal_sarrera&&셸시작됨&&!닫을예정) {
@@ -186,8 +186,8 @@ void 원격살피기(void) {
         case ASSH_EVENT_USERAUTH_SERVER_PASSWORD: {
             struct assh_event_userauth_server_password_s *datuak=&Gertaera.userauth_server.password;
             if(같은말(&datuak->username,"user")&&datuak->password.size<=256&&!datuak->new_password.size) {
-                unsigned char 요약[32];원격요약(datuak->password.data,datuak->password.size,요약);
-                unsigned 차이=0;for(unsigned 순번=0;순번<32;순번++)차이|=요약[순번]^셸암호요약[순번];memset(요약,0,32);
+                unsigned char Laburpena[32];원격요약(datuak->password.data,datuak->password.size,Laburpena);
+                unsigned 차이=0;for(unsigned 순번=0;순번<32;순번++)차이|=Laburpena[순번]^셸암호요약[순번];memset(Laburpena,0,32);
                 if(!차이)datuak->result=ASSH_SERVER_PWSTATUS_SUCCESS;
             }break;
         }
@@ -203,7 +203,7 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *datuak=&Gertaera.connection.channel_data;
             if(!셸시작됨||datuak->ch!=kanal_sarrera||datuak->ext){deskonektatu_amaiera_puntu=1;break;}
-            unsigned 수=datuak->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
+            unsigned 수=datuak->data.size;if(수>sizeof(Sarrerako_lerroa)-입력수)수=sizeof(Sarrerako_lerroa)-입력수;
             for(unsigned 순번=0;순번<수;순번++)if(datuak->data.data[순번]==4){amaitu_Egoera=0;수=순번;datuak->transferred=datuak->data.size;break;}
             원격입력넣기(datuak->data.data,수);if(!datuak->transferred)datuak->transferred=수;
             if(!수&&amaitu_Egoera<0)쉬기=1;

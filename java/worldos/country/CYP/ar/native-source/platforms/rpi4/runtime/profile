@@ -7,6 +7,6 @@ export PATH="$HOME/.local/bin:$HOME/bin:$JAVA_HOME/bin:/usr/local/bin:/usr/bin:/
 export GTK_IM_MODULE=fcitx
 export QT_IM_MODULE=fcitx
 export XMODIFIERS=@im=fcitx
-export CLASSPATH=".:/opt/jkoros/lib/한국어자바.jar"
+export CLASSPATH=".:/opt/jkoros/lib/جافا_الأصلية.jar"
 export PIP_CACHE_DIR="$HOME/.cache/pip"
 umask 022

@@ -4,7 +4,7 @@ public final class shell_sintaxi {
     static int[] ITURBURUA = new int[4 * 4096], 종류 = new int[4 * 128], Exekutatu_2 = new int[4 * 128], 끝 = new int[4 * 128];
     static int[] 변수이름 = new int[16 * 32], 변수값 = new int[16 * 256], 이름길이 = new int[16], balio_luzera = new int[16];
     static int[] script_balio = new int[4 * 16384];
-    static int Egoera_balio, 깊이, 쓴수;
+    static int Egoera_balio, Sakonera, 쓴수;
     static boolean 연결중, script_amaitu, luzapen_errore;
     static boolean izen_karaktere(int karaktere_kode) { return karaktere_kode >= 'a' && karaktere_kode <= 'z' || karaktere_kode >= 'A' && karaktere_kode <= 'Z' || karaktere_kode == '_' || karaktere_kode >= 128; }
     static boolean 이름뒤(int karaktere_kode) { return izen_karaktere(karaktere_kode) || karaktere_kode >= '0' && karaktere_kode <= '9'; }
@@ -58,7 +58,7 @@ public final class shell_sintaxi {
         if (쓴수 >= 명령해석기.token_balio.length) { if (!luzapen_errore) errorea("변수를 펼친 명령이 너무 깁니다"); luzapen_errore = true; return; }
         명령해석기.token_balio[쓴수++] = byte_datuak;
     }
-    static void 변수(int[] datuak_matrize, int HASI_kargu, int sarrera_ZENBATU) {
+    static void Aldakorra(int[] datuak_matrize, int HASI_kargu, int sarrera_ZENBATU) {
         if (barruti_SMS(datuak_matrize, HASI_kargu, sarrera_ZENBATU, "PWD")) { 넣기('/'); for (int Loop_INDIZE = 0; Loop_INDIZE < Memoria_Fitxategiak.현재길이; Loop_INDIZE++) 넣기(Memoria_Fitxategiak.현재[Loop_INDIZE]); return; }
         if (barruti_SMS(datuak_matrize, HASI_kargu, sarrera_ZENBATU, "HOME")) { 넣기('/'); return; }
         if (barruti_SMS(datuak_matrize, HASI_kargu, sarrera_ZENBATU, "?")) {
@@ -85,7 +85,7 @@ public final class shell_sintaxi {
                 else while (읽는자리 < amaitu_kargu && 이름뒤(ITURBURUA[BASE_kargu + 읽는자리])) 읽는자리++;
                 if (중괄호자리 && (읽는자리 == amaitu_kargu || ITURBURUA[BASE_kargu + 읽는자리] != '}')) { errorea("변수의 중괄호가 닫히지 않았습니다"); return false; }
                 if (읽는자리 == 처음자리 && !중괄호자리) { 넣기('$'); continue; }
-                변수(ITURBURUA, BASE_kargu + 처음자리, 읽는자리 - 처음자리); if (중괄호자리) 읽는자리++; continue;
+                Aldakorra(ITURBURUA, BASE_kargu + 처음자리, 읽는자리 - 처음자리); if (중괄호자리) 읽는자리++; continue;
             }
             넣기(karaktere_kode);
         }
@@ -136,7 +136,7 @@ public final class shell_sintaxi {
                     명령해석기.token_ZENBATU = 0; 쓴수 = 0; luzapen_errore = false;
                     for (int Loop_INDIZE = 읽는자리; Loop_INDIZE < Hurrengoa_kargu; Loop_INDIZE++) {
                         int 자료종류 = 종류[중첩깊이 * 128 + Loop_INDIZE];
-                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { errorea("입력 전환이 겹쳤습니다"); return; } 입력쪽 = ++Loop_INDIZE; } else { if (출력쪽 >= 0) { errorea("Irteera 전환이 겹쳤습니다"); return; } 출력쪽 = ++Loop_INDIZE; 출력방식 = 자료종류; } continue; }
+                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { errorea("Sarrera 전환이 겹쳤습니다"); return; } 입력쪽 = ++Loop_INDIZE; } else { if (출력쪽 >= 0) { errorea("Irteera 전환이 겹쳤습니다"); return; } 출력쪽 = ++Loop_INDIZE; 출력방식 = 자료종류; } continue; }
                         if (명령해석기.token_ZENBATU == 32) { errorea("인수가 너무 많습니다"); return; }
                         int arg_INDIZE = 명령해석기.token_ZENBATU++; 명령해석기.시작점[arg_INDIZE] = 쓴수;
                         if (!Word_balio(Loop_INDIZE, 중첩깊이)) return;
@@ -152,10 +152,10 @@ public final class shell_sintaxi {
                         for (int barnekoa_kargu = HASI_kargu; 처리값 >= 0 && barnekoa_kargu < 쓴수; barnekoa_kargu++) 처리값 = Memoria_Fitxategiak.bide_izen_byte(barnekoa_kargu - HASI_kargu, 명령해석기.token_balio[barnekoa_kargu]);
                         if (처리값 >= 0) 처리값 = Memoria_Fitxategiak.Ireki(입출력바꿈 == 0 ? 0 : 출력방식 == 6 ? 1089 : 577);
                         if (처리값 < 0) { 셸입출력.끝(); 명령해석기.errorea(처리값); Egoera_balio = 1; return; }
-                        if (입출력바꿈 == 0) 셸입출력.sarrerako_fitxategi = 처리값; else 셸입출력.출력파일 = 처리값;
+                        if (입출력바꿈 == 0) 셸입출력.sarrerako_fitxategi = 처리값; else 셸입출력.Irteerako_fitxategia = 처리값;
                     }
                     셸입출력.Onartu_interaktibo = 중첩깊이 == 0 && 읽는자리 == 0 && Hurrengoa_kargu == 총수;
-                    깊이 = 중첩깊이; 명령해석기.EMAITZA = 0; arbel.입출력전환(1);
+                    Sakonera = 중첩깊이; 명령해석기.EMAITZA = 0; arbel.입출력전환(1);
                     명령해석기.Komandoa();
                     arbel.Terminala(3);
                     int 반환값 = 명령해석기.EMAITZA, Stream_errore = 셸입출력.hutsegite_balio;
@@ -171,8 +171,8 @@ public final class shell_sintaxi {
         }
     }
     static void exekutatu_fitxategi() {
-        if (명령해석기.token_ZENBATU != 2 || 깊이 >= 3) { 명령해석기.EMAITZA = 2; 단말.Idatzi("사용법: sh Fitxategia (habiaratze_balio 깊이 <= 3)\n"); return; }
-        int 중첩깊이 = 깊이 + 1, 처리값 = 명령해석기.Bide_izena(1); if (처리값 >= 0) 처리값 = Memoria_Fitxategiak.Ireki(0);
+        if (명령해석기.token_ZENBATU != 2 || Sakonera >= 3) { 명령해석기.EMAITZA = 2; 단말.Idatzi("사용법: sh Fitxategia (habiaratze_balio Sakonera <= 3)\n"); return; }
+        int 중첩깊이 = Sakonera + 1, 처리값 = 명령해석기.Bide_izena(1); if (처리값 >= 0) 처리값 = Memoria_Fitxategiak.Ireki(0);
         if (처리값 < 0) { 명령해석기.errorea(처리값); return; }
         int sarrera_ZENBATU = 0, byte_datuak;
         while ((byte_datuak = Memoria_Fitxategiak.Irakurri(처리값)) != 256 && byte_datuak >= 0 && sarrera_ZENBATU < 16384) script_balio[중첩깊이 * 16384 + sarrera_ZENBATU++] = byte_datuak;
@@ -182,6 +182,6 @@ public final class shell_sintaxi {
             int 유효길이 = amaitu_kargu - 읽는자리; if (유효길이 > 0 && script_balio[중첩깊이 * 16384 + amaitu_kargu - 1] == 13) 유효길이--;
             exekutatu_komando(script_balio, 중첩깊이 * 16384 + 읽는자리, 유효길이, 중첩깊이); 읽는자리 = amaitu_kargu + 1;
         }
-        명령해석기.EMAITZA = Egoera_balio; script_amaitu = false; 깊이 = 중첩깊이 - 1;
+        명령해석기.EMAITZA = Egoera_balio; script_amaitu = false; Sakonera = 중첩깊이 - 1;
     }
 }

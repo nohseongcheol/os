@@ -9,5 +9,5 @@ int main(void) {
     dùin_faidhle(faidhle);
     if(faid_VALUE!=sizeof(dàta)-1)return 4;
     for(int 수=0;수<faid_VALUE;수++)if(dàta[수]!=읽은글[수])return 5;
-    return 출력(읽은글);
+    return às_chur(읽은글);
 }

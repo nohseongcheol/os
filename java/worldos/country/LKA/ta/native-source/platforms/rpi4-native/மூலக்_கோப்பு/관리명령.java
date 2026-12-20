@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (அடைவு==10) return "poweroff";
         return "help";
     }
-    static String 설명(int அடைவு) {
+    static String விளக்கம்(int அடைவு) {
         if (அடைவு==0) return "IPv4 settings: address, netmask, gateway";
         if (அடைவு==1) return "IPv4 interface and route tools";
         if (அடைவு==2) return "ICMP echo and round-trip time";

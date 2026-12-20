@@ -35,7 +35,7 @@ def Pokreni():
     font_podaci = (projicirati_koijen / 'vendor/terminal-font.bin').read_bytes()
     if len(font_podaci) != 65616 * 32 or hashlib.sha256(font_podaci).hexdigest() != font_informacija['sha256']:
         raise SystemExit('Terminal font_VALUE Veličina/SHA256 불일치')
-    izvesti_tabela = {'jshell_interactive': '셸입출력.odjel_za_informacijske_tehnologije_interaktivno', 'jshell_output': '셸입출력.Ispis', 'jshell_input': '셸입출력.입력', 'java_task': 'jezgro.작업', 'jfs_path_start': 'Memorija_Fajlovi.put_START',
+    izvesti_tabela = {'jshell_interactive': '셸입출력.odjel_za_informacijske_tehnologije_interaktivno', 'jshell_output': '셸입출력.Ispis', 'jshell_input': '셸입출력.Ulaz', 'java_task': 'jezgro.작업', 'jfs_path_start': 'Memorija_Fajlovi.put_START',
                'jfs_path_byte': 'Memorija_Fajlovi.put_bajt', 'jfs_open': 'Memorija_Fajlovi.Otvori',
                'jfs_read': 'Memorija_Fajlovi.Čitaj', 'jfs_write': 'Memorija_Fajlovi.Piši',
                'jfs_seek': 'Memorija_Fajlovi.tražiti_položaj', 'jfs_close': 'Memorija_Fajlovi.Zatvori',
@@ -58,7 +58,7 @@ def Pokreni():
         if simbol_VALUE.startswith('jstream_') or simbol_VALUE.startswith('jnet_') and simbol_VALUE not in ('jnet_put', 'jnet_get'):
             izvesti_tabela[simbol_VALUE.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = izvesti_tabela.pop(simbol_VALUE)
     예제들 = ['public final class paket { public static void Pripremiti() {']
-    for Putanja in sorted((projicirati_koijen / '예제').iterdir()):
+    for Putanja in sorted((projicirati_koijen / 'Primjeri').iterdir()):
         if Putanja.is_file():
             예제들.append('명령해석기.statični_fajl(%s, %s);' %
                 (json.dumps(Putanja.name), json.dumps(Putanja.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def Pokreni():
         klasa_put = Path(작업경로)
         Izvrši_komanda(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', klasa_put, '-sourcepath', klasa_put, '-d', klasa_put] + sorted((projicirati_koijen / 'IZVOR').glob('*.java')) + [verzija_put / 'paket.java', verzija_put / '예제꾸러미.java'])
-        # Fajl·ljuska·prozor 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # Fajl·ljuska·prozor 세션·통신과 Java Ekran 합성 배열을 모두 수용한다.
         argument_niz = ['sh', 저장소 / 'compiler/미리번역.sh', '--entry', 'jezgro.Pokreni', '--heap-words', '1048576', '-o', verzija_put / 'kernel-java.c']
         for simbol_VALUE, metoda_unos in sorted(izvesti_tabela.items()):
             argument_niz += ['--export', simbol_VALUE + '=' + metoda_unos]

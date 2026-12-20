@@ -54,8 +54,8 @@ def Bitir():
             faýl_geçir_birikme = ftplib.FTP(); faýl_geçir_birikme.encoding = 'utf-8'; faýl_geçir_birikme.connect('127.0.0.1', 접속번호, timeout=20); faýl_geçir_birikme.login()
             ýük_gutujygy_maglumat = bytes(range(256)) * 32
             faýl_geçir_birikme.storbinary('STOR binary.dat', io.BytesIO(ýük_gutujygy_maglumat))
-            결과 = bytearray(); faýl_geçir_birikme.retrbinary('RETR binary.dat', 결과.extend)
-            assert 결과 == ýük_gutujygy_maglumat; assert faýl_geçir_birikme.size('binary.dat') == len(ýük_gutujygy_maglumat)
+            netije = bytearray(); faýl_geçir_birikme.retrbinary('RETR binary.dat', netije.extend)
+            assert netije == ýük_gutujygy_maglumat; assert faýl_geçir_birikme.size('binary.dat') == len(ýük_gutujygy_maglumat)
             barlag_hasabat['checks'].append('real TCP PASV binary STOR/RETR and SIZE, 8192 bytes including SLIP escapes')
             faýl_geçir_birikme.storbinary('STOR 한글.txt', io.BytesIO('안녕하세요 😀\n'.encode()))
             assert '안녕하세요 😀' in gabyjak('cat 한글.txt')
@@ -65,17 +65,17 @@ def Bitir():
             try: faýl_geçir_birikme.storbinary('STOR binary.dat', io.BytesIO(b'x' * 16385))
             except ftplib.error_perm as 보조항목: assert str(보조항목).startswith('552'), str(보조항목)
             else: raise AssertionError('oversized upload accepted')
-            결과 = bytearray(); faýl_geçir_birikme.retrbinary('RETR binary.dat', 결과.extend); assert 결과 == ýük_gutujygy_maglumat
+            netije = bytearray(); faýl_geçir_birikme.retrbinary('RETR binary.dat', netije.extend); assert netije == ýük_gutujygy_maglumat
             barlag_hasabat['checks'].append('oversized replacement rejected; previous file preserved')
             with faýl_geçir_birikme.transfercmd('STOR pending.txt') as ýükle_Faýllar:
                 # A control command must not change the active upload's destination.
                 assert faýl_geçir_birikme.size('binary.dat') == len(ýük_gutujygy_maglumat)
                 ýükle_Faýllar.sendall(b'UPLOAD TARGET PRESERVED')
             assert faýl_geçir_birikme.voidresp().startswith('226')
-            결과 = bytearray(); faýl_geçir_birikme.retrbinary('RETR pending.txt', 결과.extend)
-            assert 결과 == b'UPLOAD TARGET PRESERVED'
-            결과 = bytearray(); faýl_geçir_birikme.retrbinary('RETR binary.dat', 결과.extend)
-            assert 결과 == ýük_gutujygy_maglumat
+            netije = bytearray(); faýl_geçir_birikme.retrbinary('RETR pending.txt', netije.extend)
+            assert netije == b'UPLOAD TARGET PRESERVED'
+            netije = bytearray(); faýl_geçir_birikme.retrbinary('RETR binary.dat', netije.extend)
+            assert netije == ýük_gutujygy_maglumat
             faýl_geçir_birikme.delete('pending.txt')
             barlag_hasabat['checks'].append('interleaved SIZE cannot change the active STOR destination')
             faýl_geçir_birikme.storbinary('STOR 인사.jar', io.BytesIO(Arhiw.getvalue()))

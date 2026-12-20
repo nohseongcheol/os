@@ -74,12 +74,12 @@ public final class 전체시험 {
         과정 부모 = 커널.첫과정();
         체계호출 호출 = 커널.체계호출();
         int 서술자 = 호출.열기(부모, "/시험", 체계호출.읽기만);
-        확인(서술자 >= 3, "파일 열기");
+        확인(서술자 >= 3, "Fail 열기");
 
         byte[] 받을곳 = new byte[내용.length];
-        확인(호출.읽기(부모, 서술자, 받을곳, 받을곳.length) == 내용.length, "파일 읽기");
-        확인(Arrays.equals(내용, 받을곳), "파일 내용");
-        확인(호출.위치옮기기(부모, 서술자, 0, 체계호출.찾기시작) == 0, "파일 위치 이동");
+        확인(호출.읽기(부모, 서술자, 받을곳, 받을곳.length) == 내용.length, "Fail 읽기");
+        확인(Arrays.equals(내용, 받을곳), "Fail 내용");
+        확인(호출.위치옮기기(부모, 서술자, 0, 체계호출.찾기시작) == 0, "Fail posisen 이동");
 
         int 복제서술자 = 호출.서술자복제(부모, 서술자);
         확인(복제서술자 >= 0, "서술자 복제");
@@ -99,7 +99,7 @@ public final class 전체시험 {
         확인(호출.사용자식별자() == 0 && 호출.무리식별자() == 0, "사용자와 무리 식별자");
         확인("/".equals(호출.현재작업목록(2)) && 호출.작업목록바꾸기("/") == 0, "현재 작업 목록");
         확인(호출.단말인가(부모, 1), "표준 출력 단말");
-        확인("JPngOS".equals(호출.체계정보().체계이름()), "체계 정보");
+        확인("JPngOS".equals(호출.체계정보().체계이름()), "체계 infomesen");
     }
 
     private static void 실행파일시험(핵심 커널) {
@@ -124,9 +124,9 @@ public final class 전체시험 {
         확인(영상.구역들().size() == 1 && 영상.구역들().get(0).종류() == 8, "ELF 빈 자료 구역");
         int 서술자 = 커널.체계호출().열기(커널.첫과정(), "시험", 체계호출.읽기만);
         확인(커널.체계호출().파일제어(커널.첫과정(), 서술자, 2, 1) == 0, "실행 시 닫기 설정");
-        확인(커널.체계호출().실행(커널.첫과정(), 자료, new String[] {"시험", "값"}, new String[] {"언어=한국어"}) == 0, "ELF 실행 영상 적재");
+        확인(커널.체계호출().실행(커널.첫과정(), 자료, new String[] {"시험", "값"}, new String[] {"tokples=한국어"}) == 0, "ELF 실행 영상 적재");
         확인(커널.첫과정().실행시작주소() == 0x04001000, "실행 시작 주소 반영");
-        확인(커널.첫과정().실행인자().length == 2 && 커널.첫과정().환경값().length == 1, "실행 인자와 환경");
+        확인(커널.첫과정().실행인자().length == 2 && 커널.첫과정().환경값().length == 1, "실행 인자와 envaironmen");
         확인(!커널.첫과정().파일서술자().열려있음(서술자), "실행 시 서술자 닫기");
         확인(커널.쪽관리().바이트읽기(커널.첫과정().주소공간(), 0x04002000) == 0, "빈 자료 구역 영 초기화");
     }
@@ -217,23 +217,23 @@ public final class 전체시험 {
         확인(시계.지난밀리초() == 100, "시계 틱 변환");
     }
 
-    private static void 정수쓰기(byte[] 자료, int 위치, int 값) {
-        자료[위치] = (byte) 값;
-        자료[위치 + 1] = (byte) (값 >>> 8);
-        자료[위치 + 2] = (byte) (값 >>> 16);
-        자료[위치 + 3] = (byte) (값 >>> 24);
+    private static void 정수쓰기(byte[] 자료, int posisen, int 값) {
+        자료[posisen] = (byte) 값;
+        자료[posisen + 1] = (byte) (값 >>> 8);
+        자료[posisen + 2] = (byte) (값 >>> 16);
+        자료[posisen + 3] = (byte) (값 >>> 24);
     }
 
-    private static void 짧은정수쓰기(byte[] 자료, int 위치, int 값) {
-        자료[위치] = (byte) 값;
-        자료[위치 + 1] = (byte) (값 >>> 8);
+    private static void 짧은정수쓰기(byte[] 자료, int posisen, int 값) {
+        자료[posisen] = (byte) 값;
+        자료[posisen + 1] = (byte) (값 >>> 8);
     }
 
-    private static void 확인(boolean 조건, String 이름) {
+    private static void 확인(boolean 조건, String nem) {
         if (!조건) {
-            throw new AssertionError("실패: " + 이름);
+            throw new AssertionError("실패: " + nem);
         }
         통과수++;
-        System.out.println("통과: " + 이름);
+        System.out.println("통과: " + nem);
     }
 }

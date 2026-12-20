@@ -35,8 +35,8 @@ static unsigned char 입력줄[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *말,unsigned atuutilik) {
     while(*말)보드글자쓰기(*말++);
-    char 숫자[12];unsigned 수=0;do{숫자[수++]='0'+atuutilik%10;atuutilik/=10;}while(atuutilik);
-    while(수)보드글자쓰기(숫자[--수]);보드글자쓰기(10);
+    char 숫자[12];unsigned ᓈᓴᐅᑦ=0;do{숫자[ᓈᓴᐅᑦ++]='0'+atuutilik%10;atuutilik/=10;}while(atuutilik);
+    while(ᓈᓴᐅᑦ)보드글자쓰기(숫자[--ᓈᓴᐅᑦ]);보드글자쓰기(10);
 }
 static assh_status_t Parnalli_puigujjaikkut(void *titiqqat,void **turaarut,size_t anininga,enum assh_alloc_type_e 종류) {
     (void)titiqqat;(void)종류;
@@ -60,9 +60,9 @@ static void matuli_kasuqsimaniq(void) {
     if(ilagijaujuq_atuutilik>=0)matuli_Kasuqatigiitsimajut(ilagijaujuq_atuutilik);ilagijaujuq_atuutilik=-1;piqujijjut_qanuittuuninga=0;isulittuq_qanuilinganiq=-1;닫을예정=0;
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
-int 원격입력넣기(const unsigned char *titiqqat,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=titiqqat[순번];return 수;
+int 원격입력넣기(const unsigned char *titiqqat,unsigned ᓈᓴᐅᑦ) {
+    if(ᓈᓴᐅᑦ>sizeof(입력줄)-입력수)return -11;
+    for(unsigned 순번=0;순번<ᓈᓴᐅᑦ;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=titiqqat[순번];return ᓈᓴᐅᑦ;
 }
 int 원격입력(void) {
     if(!입력수)return -1;int immikkuuqtuq_atuutilik=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return immikkuuqtuq_atuutilik;
@@ -152,9 +152,9 @@ void 원격살피기(void) {
         if(tammarniq){kasuqsimaniq_e05f319b=0;진단("SSH session error ",tammarniq);matuli_kasuqsimaniq();return;}}
     if((!인증됨&&지금-접속시각>30000)||닫을예정==2||(닫을예정&&지금>=닫는시각)){matuli_kasuqsimaniq();return;}
     if(saana_Iliniku&&셸시작됨&&!닫을예정) {
-        if(출력수){size_t 수=sizeof(출력줄)-출력앞;if(수>출력수)수=출력수;if(수>2048)수=2048;
-            assh_status_t tammarniq=assh_channel_data(saana_Iliniku,출력줄+출력앞,&수);
-            if(!tammarniq){출력앞=(출력앞+수)%sizeof(출력줄);출력수-=수;}
+        if(출력수){size_t ᓈᓴᐅᑦ=sizeof(출력줄)-출력앞;if(ᓈᓴᐅᑦ>출력수)ᓈᓴᐅᑦ=출력수;if(ᓈᓴᐅᑦ>2048)ᓈᓴᐅᑦ=2048;
+            assh_status_t tammarniq=assh_channel_data(saana_Iliniku,출력줄+출력앞,&ᓈᓴᐅᑦ);
+            if(!tammarniq){출력앞=(출력앞+ᓈᓴᐅᑦ)%sizeof(출력줄);출력수-=ᓈᓴᐅᑦ;}
             else if(tammarniq!=ASSH_NO_DATA){matuli_kasuqsimaniq();return;}
         }
         if(isulittuq_qanuilinganiq>=0&&!출력수){unsigned char qanuilinganiq_atuutilik[4];assh_store_u32(qanuilinganiq_atuutilik,(uint32_t)isulittuq_qanuilinganiq);
@@ -168,15 +168,15 @@ void 원격살피기(void) {
         assh_status_t tammarniq=ASSH_OK;int 쉬기=0,끊기=0;
         switch(piniku.id) {
         case ASSH_EVENT_READ: {
-            int 수=통신읽기(ilagijaujuq_atuutilik,piniku.transport.read.buf.data,piniku.transport.read.buf.size);
-            if(수>0)piniku.transport.read.transferred=수;
-            else if(수==-11)쉬기=1;else 끊기=1;
+            int ᓈᓴᐅᑦ=통신읽기(ilagijaujuq_atuutilik,piniku.transport.read.buf.data,piniku.transport.read.buf.size);
+            if(ᓈᓴᐅᑦ>0)piniku.transport.read.transferred=ᓈᓴᐅᑦ;
+            else if(ᓈᓴᐅᑦ==-11)쉬기=1;else 끊기=1;
             break;
         }
         case ASSH_EVENT_WRITE: {
-            int 수=통신쓰기(ilagijaujuq_atuutilik,piniku.transport.write.buf.data,piniku.transport.write.buf.size);
-            if(수>0)piniku.transport.write.transferred=수;
-            else if(수==-11)쉬기=1;else 끊기=1;
+            int ᓈᓴᐅᑦ=통신쓰기(ilagijaujuq_atuutilik,piniku.transport.write.buf.data,piniku.transport.write.buf.size);
+            if(ᓈᓴᐅᑦ>0)piniku.transport.write.transferred=ᓈᓴᐅᑦ;
+            else if(ᓈᓴᐅᑦ==-11)쉬기=1;else 끊기=1;
             break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_METHODS:
@@ -203,10 +203,10 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *titiqqat=&piniku.connection.channel_data;
             if(!셸시작됨||titiqqat->ch!=saana_Iliniku||titiqqat->ext){끊기=1;break;}
-            unsigned 수=titiqqat->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
-            for(unsigned 순번=0;순번<수;순번++)if(titiqqat->data.data[순번]==4){isulittuq_qanuilinganiq=0;수=순번;titiqqat->transferred=titiqqat->data.size;break;}
-            원격입력넣기(titiqqat->data.data,수);if(!titiqqat->transferred)titiqqat->transferred=수;
-            if(!수&&isulittuq_qanuilinganiq<0)쉬기=1;
+            unsigned ᓈᓴᐅᑦ=titiqqat->data.size;if(ᓈᓴᐅᑦ>sizeof(입력줄)-입력수)ᓈᓴᐅᑦ=sizeof(입력줄)-입력수;
+            for(unsigned 순번=0;순번<ᓈᓴᐅᑦ;순번++)if(titiqqat->data.data[순번]==4){isulittuq_qanuilinganiq=0;ᓈᓴᐅᑦ=순번;titiqqat->transferred=titiqqat->data.size;break;}
+            원격입력넣기(titiqqat->data.data,ᓈᓴᐅᑦ);if(!titiqqat->transferred)titiqqat->transferred=ᓈᓴᐅᑦ;
+            if(!ᓈᓴᐅᑦ&&isulittuq_qanuilinganiq<0)쉬기=1;
             break;
         }
         case ASSH_EVENT_CHANNEL_EOF: break; /* stdin EOF does not close stdout. */

@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int გადატანა_პოზიცია(int ინდექსი, int 거리, int პროეცირება_ფესვი) {
+    public int გადატანა_პოზიცია(int ინდექსი, int დაშორება, int პროეცირება_ფესვი) {
         서술자 შენატანი_მნიშვნელობა = 서술자들.get(Integer.valueOf(ინდექსი));
         if (შენატანი_მნიშვნელობა == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = ფონი_მნიშვნელობა + 거리;
+        int 새위치 = ფონი_მნიშვნელობა + დაშორება;
         if (새위치 < 0) {
             return -22;
         }

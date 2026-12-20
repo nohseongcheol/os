@@ -59,10 +59,10 @@ run-gui:
 	$(MAKE) -C os run-gui
 
 vbox:
-	$(PYTHON) alat/가상상자.py run
+	$(PYTHON) alat/PengelolaVirtualBox.py run
 
 vbox-status:
-	$(PYTHON) alat/가상상자.py status
+	$(PYTHON) alat/PengelolaVirtualBox.py status
 
 test-vbox:
 	$(PYTHON) -m unittest discover -s alat/pengujian -p 'test_*.py' -v

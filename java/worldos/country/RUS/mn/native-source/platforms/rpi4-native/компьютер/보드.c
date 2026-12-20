@@ -66,7 +66,7 @@ static unsigned 직렬이전글자;
     return утга & 255;
 }
 компьютер_Үгэн 보드글자읽기(void) {
-    network_poll();
+    통신망살피기();
     static unsigned 꾸러미안쪽,사용량; static unsigned char пакет_өгөгдөл[6];
     if(터미널대기())return (uint32_t)-4096;
     if(흐름목록){int32_t тэмдэгтийн_код=자바셸입력();if(тэмдэгтийн_код!=-3)return (uint32_t)тэмдэгтийн_код;}
@@ -105,8 +105,8 @@ int 보드기계주소(unsigned char *хаяг) {
     шуудангийн_хайрцаг_өгөгдөл[0]=32;шуудангийн_хайрцаг_өгөгдөл[1]=0;шуудангийн_хайрцаг_өгөгдөл[2]=0x10003;шуудангийн_хайрцаг_өгөгдөл[3]=8;шуудангийн_хайрцаг_өгөгдөл[4]=0;
     шуудангийн_хайрцаг_өгөгдөл[5]=шуудангийн_хайрцаг_өгөгдөл[6]=шуудангийн_хайрцаг_өгөгдөл[7]=0;
     if(!шуудангийн_хайрцаг()||(шуудангийн_хайрцаг_өгөгдөл[4]&0x80000000u)==0||(шуудангийн_хайрцаг_өгөгдөл[4]&0xffff)!=6)return 0;
-    const unsigned char *өгөгдөл=(const unsigned char*)&шуудангийн_хайрцаг_өгөгдөл[5];unsigned 합=0;
-    for(unsigned 순번=0;순번<6;순번++){хаяг[순번]=өгөгдөл[순번];합|=өгөгдөл[순번];}return 합&&!(хаяг[0]&1);
+    const unsigned char *өгөгдөл=(const unsigned char*)&шуудангийн_хайрцаг_өгөгдөл[5];unsigned Нийлбэр=0;
+    for(unsigned 순번=0;순번<6;순번++){хаяг[순번]=өгөгдөл[순번];Нийлбэр|=өгөгдөл[순번];}return Нийлбэр&&!(хаяг[0]&1);
 }
 void 보드준비(void) {
     __asm__ volatile("mrs %0, cntfrq_el0" : "=r"(진동수));
@@ -132,15 +132,15 @@ void 보드준비(void) {
     기억장벽();
     직렬글출력("JKOROS AARCH64 BARE METAL\r\n");
     사용자체계준비();
-    network_init();
+    Бэлтгэх_Сүлжээ();
 }
-компьютер_Үгэн 보드파일전송(компьютер_Үгэн Үйлдэл) { return (uint32_t)ftp_control((int)Үйлдэл); }
+компьютер_Үгэн 보드파일전송(компьютер_Үгэн Үйлдэл) { return (uint32_t)файл_дамжуулах_хяналт((int)Үйлдэл); }
 компьютер_Үгэн 보드망상태(компьютер_Үгэн оролт_утга, компьютер_Үгэн индекс) { return 망상태읽기(оролт_утга, индекс); }
 компьютер_Үгэн 보드망설정(компьютер_Үгэн Үйлдэл, компьютер_Үгэн хаяг, компьютер_Үгэн маск_утга, компьютер_Үгэн гарц_утга) { return (uint32_t)тохируулах_Сүлжээ(Үйлдэл, хаяг, маск_утга, гарц_утга); }
 компьютер_Үгэн 보드응답보내기(компьютер_Үгэн хаяг, компьютер_Үгэн дараалал_утга) { return (uint32_t)응답시험시작(хаяг, дараалал_утга); }
 компьютер_Үгэн 보드응답읽기(компьютер_Үгэн оролт_утга) { return (uint32_t)응답시험읽기(оролт_утга); }
 компьютер_Үгэн 보드전원끄기(void) {
-    ftp_control(0);
+    файл_дамжуулах_хяналт(0);
     for (unsigned индекс=0; индекс<32; индекс++) хаах_Сүлжээ(индекс);
     for (unsigned индекс=0; индекс<4; индекс++) 보드사용자제어(32+индекс);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -177,7 +177,7 @@ void 보드준비(void) {
         0
     };
     for (size_t 순번 = 0; 순번 < sizeof(요청)/4; 순번++) шуудангийн_хайрцаг_өгөгдөл[순번] = 요청[순번];
-    // 위 메시지의 бодит_өгөгдөл 길이를 사용: 태그 추가 시 урт_утга 불일치를 방지한다.
+    // Дээр 메시지의 бодит_өгөгдөл 길이를 사용: 태그 추가 시 урт_утга 불일치를 방지한다.
     шуудангийн_хайрцаг_өгөгдөл[0] = sizeof(요청);
     if (!шуудангийн_хайрцаг()) return 0;
     const unsigned 응답들[] = {4, 9, 14, 18, 22, 27, 32};
@@ -207,7 +207,7 @@ static int 현재작업;
 extern void Хам_сэдэв_шилжих(Хам_сэдэв *, Хам_сэдэв *);
 extern void 자바작업(int32_t);
 компьютер_Үгэн 보드양보(void) {
-    network_poll();
+    통신망살피기();
     int 이전 = 현재작업, 다음 = (이전 + 1) % 3;
     while (다음 != 이전 && !실행중[다음]) 다음 = (다음 + 1) % 3;
     if (다음 != 이전) {
@@ -248,3 +248,20 @@ extern unsigned char 커널쌓임공간끝[];
     return 0;
 }
 int *pk_errno_location(void) { static int 오류들[3]; return &오류들[현재작업]; }
+
+extern __typeof__(보드글자쓰기) board_putc __attribute__((alias("보드글자쓰기")));
+extern __typeof__(보드글자읽기) board_getc __attribute__((alias("보드글자읽기")));
+extern __typeof__(보드멈추기) board_stop __attribute__((alias("보드멈추기")));
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));
+extern __typeof__(보드양보) board_yield __attribute__((alias("보드양보")));
+extern __typeof__(보드예외) board_exception __attribute__((alias("보드예외")));
+extern __typeof__(보드예외수준) board_el __attribute__((alias("보드예외수준")));
+extern __typeof__(보드원시글자읽기) board_raw_getc __attribute__((alias("보드원시글자읽기")));
+extern __typeof__(보드작업만들기) board_task_create __attribute__((alias("보드작업만들기")));
+extern __typeof__(보드작업상태) board_task_state __attribute__((alias("보드작업상태")));
+extern __typeof__(보드준비) board_init __attribute__((alias("보드준비")));
+extern __typeof__(보드통로) board_channel __attribute__((alias("보드통로")));
+extern __typeof__(보드파일전송) board_ftp __attribute__((alias("보드파일전송")));
+extern __typeof__(보드화면기억공간) board_framebuffer __attribute__((alias("보드화면기억공간")));
+extern __typeof__(보드흐름설정) board_streams __attribute__((alias("보드흐름설정")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

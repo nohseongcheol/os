@@ -5,14 +5,14 @@
 void მომზადება_ქსელი(void);
 void 통신망살피기(void);
 int 통신끝점만들기(int აკრეფა_კატეგორია);
-int 망주소묶기(int ფაილი_სახელური, uint32_t მისამართი, unsigned 접속번호);
+int 망주소묶기(int ფაილი_სახელური, uint32_t მისამართი, unsigned პორტის_ნომერი);
 int 연결기다리기(int ფაილი_სახელური);
 void 통신주소재사용(int ფაილი_სახელური);
-int 망연결하기(int ფაილი_სახელური, uint32_t მისამართი, unsigned 접속번호);
+int 망연결하기(int ფაილი_სახელური, uint32_t მისამართი, unsigned პორტის_ნომერი);
 int 망연결받기(int ფაილი_სახელური);
 int 통신읽기(int ფაილი_სახელური, void *მონაცემები, unsigned 개수);
 int 통신쓰기(int ფაილი_სახელური, const void *მონაცემები, unsigned 개수);
-int 전문보내기(int ფაილი_სახელური, const void *მონაცემები, unsigned 개수, uint32_t მისამართი, unsigned 접속번호);
+int 전문보내기(int ფაილი_სახელური, const void *მონაცემები, unsigned 개수, uint32_t მისამართი, unsigned პორტის_ნომერი);
 int 전문받기(int ფაილი_სახელური, void *მონაცემები, unsigned 개수);
 unsigned 통신접속번호(int ფაილი_სახელური);
 unsigned 상대접속번호(int ფაილი_სახელური);

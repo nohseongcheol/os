@@ -36,7 +36,7 @@ extern int उपयोगकर्ता_दर्ज_करें(uintptr_t �
 extern void उपयोगकर्ता_वापस_करें(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t मूल_पता[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t मध्य[4][512] __attribute__((aligned(4096)));
 static uint64_t पेज_सूची[사용자쪽수] __attribute__((aligned(4096)));
 static uint8_t अनुमतियाँ_सूची[사용자쪽수];
 static int सक्रिय, फ़ाइल_सूची[16], 리눅스규약;
@@ -107,16 +107,16 @@ static void 시간제한시작(void) {
 }
 void 사용자체계준비(void) {
     for (unsigned डेटा_ब्_लॉक = 0; डेटा_ब्_लॉक < 4; डेटा_ब्_लॉक++) {
-        मूल_पता[डेटा_ब्_लॉक] = (uintptr_t)가운데[डेटा_ब्_लॉक] | 3;
+        मूल_पता[डेटा_ब्_लॉक] = (uintptr_t)मध्य[डेटा_ब्_लॉक] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t पता = ((uintptr_t)डेटा_ब्_लॉक << 30) | ((uintptr_t)순번 << 21);
-            가운데[डेटा_ब्_लॉक][순번] = पता | 1 | पहुँच_मार्कर | उपयोगकर्ता_नहीं_निष्पादित_करें;
-            if (पता >= 0xfc000000ul) 가운데[डेटा_ब्_लॉक][순번] |= नहीं_निष्पादित_करें_अनुमति; // Device-nGnRnE
-            else 가운데[डेटा_ब्_लॉक][순번] |= 보통기억; // Normal, non-cacheable
+            मध्य[डेटा_ब्_लॉक][순번] = पता | 1 | पहुँच_मार्कर | उपयोगकर्ता_नहीं_निष्पादित_करें;
+            if (पता >= 0xfc000000ul) मध्य[डेटा_ब्_लॉक][순번] |= नहीं_निष्पादित_करें_अनुमति; // Device-nGnRnE
+            else मध्य[डेटा_ब्_लॉक][순번] |= 보통기억; // Normal, non-cacheable
         }
     }
     for (unsigned 둘째값 = 0; 둘째값 < 사용자쪽수 / 512; 둘째값++)
-        가운데[0][(사용자바탕 >> 21) + 둘째값] = (uintptr_t)(पेज_सूची + 둘째값 * 512) | 3;
+        मध्य[0][(사용자바탕 >> 21) + 둘째값] = (uintptr_t)(पेज_सूची + 둘째값 * 512) | 3;
     for (unsigned 순번 = 0; 순번 < 사용자쪽수; 순번++) पेज_सूची[순번] = (사용자바탕 + 순번 * पृष्ठ_आकार) | कर्नेल_पेज;
     uint64_t मेमोरी_विशेषता_रजिस्टर = 0x4400, पता_अनुवाद_नियंत्रण = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -139,7 +139,7 @@ void 사용자체계준비(void) {
     यंत्र_रजिस्टर(इंटरप्_ट_प्रोसेसर_इंटरफ़ेस + 4) = 0xff;
     यंत्र_रजिस्टर(इंटरप्_ट_प्रोसेसर_इंटरफ़ेस + 8) = 0;
     // Security 확장이 없는 GICv2는 Secure 뷰로 보인다. Group1 enable과
-    // AckCtl을 함께 설정해야 IRQ 30을 IAR에서 정상 확인할 수 있다.
+    // AckCtl을 함께 설정해야 IRQ 30을 IAR에서 정상 확인할 संख्या 있다.
     int सुरक्षा = (यंत्र_रजिस्टर(इंटरप्_ट_वितरक + 4) & (1u << 10)) != 0;
     यंत्र_रजिस्टर(इंटरप्_ट_वितरक) = सुरक्षा ? 1 : 3;
     यंत्र_रजिस्टर(इंटरप्_ट_प्रोसेसर_इंटरफ़ेस) = सुरक्षा ? 1 : 7;
@@ -235,9 +235,9 @@ static int आवृत्ति_पथ(uintptr_t पता, char *पथ) {
 static intptr_t कर्नेल_परिणाम(intptr_t परिणाम) { return परिणाम < 0 ? -त्रुटि_संख्या : परिणाम; }
 static int 대응파일기술자(uint64_t फ़ाइल_हैंडल) { return फ़ाइल_हैंडल >= 3 && फ़ाइल_हैंडल < 19 ? फ़ाइल_सूची[फ़ाइल_हैंडल - 3] : -1; }
 static int सॉकेट_एंडपॉइंट_स्वामी(uint64_t फ़ाइल_हैंडल) { return फ़ाइल_हैंडल >= 32 && फ़ाइल_हैंडल < 56 && 통신끝점들[फ़ाइल_हैंडल - 32]; }
-static int 주소입력(uintptr_t 가리킴값, size_t 길이, struct pk_sockaddr_in *पता) {
-    if (길이 != sizeof(*पता)) return -22;
-    if (!उपयोगकर्ता_श्रेणी(가리킴값, 길이, 0)) return -14;
+static int 주소입력(uintptr_t 가리킴값, size_t लंबाई, struct pk_sockaddr_in *पता) {
+    if (लंबाई != sizeof(*पता)) return -22;
+    if (!उपयोगकर्ता_श्रेणी(가리킴값, लंबाई, 0)) return -14;
     memcpy(पता, (const void *)가리킴값, sizeof(*पता));
     return पता->sin_family == AF_INET ? 0 : -97;
 }
@@ -252,7 +252,7 @@ static void 주소출력(uintptr_t 가리킴값, uintptr_t 길이포인터, pk_s
     struct pk_sockaddr_in मान; memset(&मान, 0, sizeof(मान));
     मान.sin_family = AF_INET; मान.sin_port = pk_htons(पोर्ट_संख्या); मान.sin_addr.s_addr = pk_htonl(पता);
     if (बफ़र_क्षमता) memcpy((void *)가리킴값, &मान, बफ़र_क्षमता);
-    pk_socklen_t 길이 = sizeof(मान); memcpy((void *)길이포인터, &길이, sizeof(길이));
+    pk_socklen_t लंबाई = sizeof(मान); memcpy((void *)길이포인터, &लंबाई, sizeof(लंबाई));
 }
 extern uintptr_t बोर्ड_चैनल(uintptr_t, uintptr_t);
 static intptr_t 자체체계호출(उपयोगकर्ता_फ़्रेम *फ़ाइल_एन्ट्री) {
@@ -267,7 +267,7 @@ static intptr_t 자체체계호출(उपयोगकर्ता_फ़्र�
         if (첫째값 == 1 || 첫째값 == 2) {
             uint64_t 출력시작=घड़ी_मान();
             for (size_t 순번 = 0; 순번 < वर्ण_कोड; 순번++) बोर्ड_चैनल(첫째값, ((const unsigned char *)둘째값)[순번]);
-            /* 큰 tty를 그린 कर्नेल_मान 시간만 돌려준다. EL0 계산 기한은 늘리지 않는다. */
+            /* 큰 tty를 그린 कर्नेल_मान 시간만 돌려준다. EL0 गणना 기한은 늘리지 않는다. */
             if(대화형){
                 अंति_म_समय_सीमा_समय+=घड़ी_मान()-출력시작;
                 __asm__ volatile("msr cntp_cval_el0, %0; isb" :: "r"(अंति_म_समय_सीमा_समय) : "memory");
@@ -348,7 +348,7 @@ static intptr_t 자체체계호출(उपयोगकर्ता_फ़्र�
         return 0;
     }
     case 14: return (int32_t)보드글자읽기();
-    case 15: // args(-1,0,0)=개수; args(index,buffer,capacity)=UTF-8 길이
+    case 15: // args(-1,0,0)=개수; args(index,buffer,capacity)=UTF-8 लंबाई
         if (첫째값 == UINTPTR_MAX) return 전달인수개수;
         if (첫째값 >= 전달인수개수) return -22;
         if (वर्ण_कोड <= 전달인수길이[첫째값]) return -36;
@@ -363,7 +363,7 @@ static intptr_t 자체체계호출(उपयोगकर्ता_फ़्र�
         परिणाम=(int32_t)보드글자읽기();
         if(परिणाम==-4096)return परिणाम;
         시간제한시작();return परिणाम<0?-11:परिणाम;
-    case 17: { // 유한한 협력 प्रतीक्षा_करें_मान: 통신 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
+    case 17: { // 유한한 협력 प्रतीक्षा_करें_मान: संचार 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
         if (첫째값 > 100) return -22;
         uint64_t समाप्त_करें_समय = घड़ी_मान() + 진동수 * 첫째값 / 1000;
         do { 통신망살피기(); 파일전송살피기(); __asm__ volatile("yield"); } while (घड़ी_मान() < समाप्त_करें_समय);
@@ -372,9 +372,9 @@ static intptr_t 자체체계호출(उपयोगकर्ता_फ़्र�
     case 18: { // kind(0), mkdir(1), rmdir(2); VFS가 경로와 पैरेंट_मान·빈 폴더를 검사한다.
         if (둘째값 > 2) return -22;
         परिणाम = आवृत्ति_पथ(첫째값, पथ); if (परिणाम) return परिणाम;
-        unsigned 길이 = 0; while (पथ[길이]) 길이++;
-        परिणाम = 자바경로시작(길이); if (परिणाम < 0) return परिणाम;
-        for (unsigned 순번 = 0; 순번 < 길이; 순번++) 자바경로바이트(순번, (unsigned char)पथ[순번]);
+        unsigned लंबाई = 0; while (पथ[लंबाई]) लंबाई++;
+        परिणाम = 자바경로시작(लंबाई); if (परिणाम < 0) return परिणाम;
+        for (unsigned 순번 = 0; 순번 < लंबाई; 순번++) 자바경로바이트(순번, (unsigned char)पथ[순번]);
         return 둘째값 == 0 ? 자바항목종류() : 둘째값 == 1 ? 자바폴더만들기() : 자바폴더지우기();
     }
     case 20:
@@ -384,7 +384,7 @@ static intptr_t 자체체계호출(उपयोगकर्ता_फ़्र�
     case 21:
         if(वर्ण_कोड>127)return -22;if(!उपयोगकर्ता_श्रेणी(둘째값,वर्ण_कोड*sizeof(uint32_t),0))return -14;
         return 화면글(स्वामी_ऑब्जेक्ट,첫째값,(const uint32_t *)둘째값,वर्ण_कोड);
-    case 22: // 화면 आकार क्वेरी_मान: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // स्क्रीन आकार क्वेरी_मान: 0=चौड़ाई, 1=ऊँचाई. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(उपयोगकर्ता_फ़्र�
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(उपयोगकर्ता_फ़्रेम *फ़ाइल_एन्ट्री) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(फ़ाइल_एन्ट्री) : 자체체계호출(फ़ाइल_एन्ट्री);
 }
 static void वापस_करें_कर्नेल(उपयोगकर्ता_फ़्रेम *फ़ाइल_एन्ट्री, int परिणाम) {
@@ -581,3 +581,14 @@ uintptr_t बोर्ड_उपयोगकर्ता_मान्य_कर�
         if (사용자실행파일검사(잘못된실행항목들[순번].आँकड़े, 잘못된실행항목들[순번].आकार) != उपयोगकर्ता_निष्पादन_योग्य_फ़ाइल_त्रुटि) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(उपयोगकर्ता_अपवाद) user_exception __attribute__((alias("उपयोगकर्ता_अपवाद")));
+extern __typeof__(बोर्ड_उपयोगकर्ता_चलाएँ) board_user_run __attribute__((alias("बोर्ड_उपयोगकर्ता_चलाएँ")));
+extern __typeof__(बोर्ड_उपयोगकर्ता_नियंत्रण) board_user_control __attribute__((alias("बोर्ड_उपयोगकर्ता_नियंत्रण")));
+extern __typeof__(बोर्ड_उपयोगकर्ता_फ़ाइल) board_user_file __attribute__((alias("बोर्ड_उपयोगकर्ता_फ़ाइल")));
+extern __typeof__(बोर्ड_उपयोगकर्ता_मान्य_करें) board_user_validate __attribute__((alias("बोर्ड_उपयोगकर्ता_मान्य_करें")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

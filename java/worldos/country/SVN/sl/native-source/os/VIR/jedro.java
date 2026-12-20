@@ -10,13 +10,13 @@ public final class jedro {
     static boolean 시험() {
         int[] 값들 = new int[4];
         값들[2] = skupaj_VALUE(10);
-        int 음수 = -7;
-        int 최소 = 0x80000000;
+        int Negativno = -7;
+        int Minimum = 0x80000000;
         int sektor_KR = -1;
         int INDEX = pomnilnik_območje.dodeliti_Senzor_prostora();
         boolean posredovati_VALUE = 값들[0] == 0 && 값들[2] == 55 && 값들.length == 4
-            && 음수 / 3 == -2 && 음수 % 3 == -1 && 최소 / sektor_KR == 최소
-            && 최소 % sektor_KR == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
+            && Negativno / 3 == -2 && Negativno % 3 == -1 && Minimum / sektor_KR == Minimum
+            && Minimum % sektor_KR == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
             && INDEX >= 0 && pomnilnik_območje.vrni_KR(INDEX) && !pomnilnik_območje.vrni_KR(INDEX);
         SMS_Terminal.Pisanje(posredovati_VALUE ? "JAVA SELFTEST PASS\n" : "JAVA SELFTEST FAIL\n");
         return posredovati_VALUE;
@@ -25,7 +25,7 @@ public final class jedro {
     public static void Zaženi() {
         SMS_Terminal.Pripravi();
         SMS_Terminal.Pisanje("JKOROS NATIVE JAVA\n");
-        SMS_Terminal.Pisanje("자바 기계어 jedro_VALUE Zaženi\n");
+        SMS_Terminal.Pisanje("Java 기계어 jedro_VALUE Zaženi\n");
         if (naprava_VALUE.부팅표식() != 0x2badb002) {
             SMS_Terminal.Pisanje("BAD MULTIBOOT MAGIC\n");
             naprava_VALUE.정지();

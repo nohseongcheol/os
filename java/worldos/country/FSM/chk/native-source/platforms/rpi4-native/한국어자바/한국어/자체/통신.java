@@ -11,15 +11,15 @@ public final class 통신 {
         } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
         catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
     }
-    public static void 보내기(DatagramSocket 종단, int 창구, String 내용) throws 입출력예외 {
+    public static void 보내기(DatagramSocket 종단, int 창구, String masou) throws 입출력예외 {
         try {
-        보내기(종단, "127.0.0.1", 창구, 내용);
+        보내기(종단, "127.0.0.1", 창구, masou);
         } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
         catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
     }
-    public static void 보내기(DatagramSocket 종단, String 주소, int 창구, String 내용) throws 입출력예외 {
+    public static void 보내기(DatagramSocket 종단, String 주소, int 창구, String masou) throws 입출력예외 {
         try {
-        byte[] 바이트 = 문자.부호화(내용);
+        byte[] 바이트 = 문자.부호화(masou);
         종단.send(new DatagramPacket(바이트, 바이트.length, InetAddress.getByName(주소), 창구));
         } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
         catch (RuntimeException 오류) { throw 예외변환.실행(오류); }

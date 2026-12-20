@@ -6,18 +6,18 @@ public final class 명령해석기 {
     static boolean 앞줄복귀 = false;
     static boolean 줄넘침 = false;
 
-    static boolean 명령(String 이름) {
-        if (길이 < 이름.length()) return false;
-        for (int 번호 = 0; 번호 < 이름.length(); 번호++)
-            if (입력[번호] != 이름.charAt(번호)) return false;
-        return 길이 == 이름.length() || 입력[이름.length()] == ' ';
+    static boolean 명령(String ات) {
+        if (길이 < ات.length()) return false;
+        for (int 번호 = 0; 번호 < ات.length(); 번호++)
+            if (입력[번호] != ات.charAt(번호)) return false;
+        return 길이 == ات.length() || 입력[ات.length()] == ' ';
     }
 
     static void 도움말() {
         문자단말.쓰기("help | info | mem | alloc | free N | echo TEXT | clear | test | halt\n");
         문자단말.쓰기("apps | run NAME [ARGS] | net\n");
         문자단말.쓰기("ls | cat FILE | edit FILE | rm FILE | javac FILE.java | java CLASS [ARGS]\n");
-        문자단말.쓰기("sync (연결된 JKSTORE1 저장 장치에 파일 보존)\n");
+        문자단말.쓰기("sync (연결된 JKSTORE1 저장 장치에 فايل_بەتى 보존)\n");
     }
 
     static void 처리() {
@@ -44,7 +44,7 @@ public final class 명령해석기 {
             문자단말.쓰기("JKOROS: Java AOT / x86 32-bit / embedded subset JVM / polling kernel\n");
         } else if (명령("mem")) {
             문자단말.쓰기("위쪽 기억 공간(KiB): "); 문자단말.수쓰기(기억공간.위쪽기억크기());
-            문자단말.쓰기("\n배열 동적 기억 공간(바이트): "); 문자단말.수쓰기(장치.배열사용량());
+            문자단말.쓰기("\n배열 동적 기억 공간(بايت): "); 문자단말.수쓰기(장치.배열사용량());
             문자단말.쓰기(" / 262144\n작업 공간 구역: "); 문자단말.수쓰기(기억공간.사용개수());
             문자단말.쓰기(" / 8 (각 4096바이트)\n");
         } else if (명령("alloc")) {
@@ -62,7 +62,7 @@ public final class 명령해석기 {
         else if (명령("halt")) {
             문자단말.쓰기("HALTED\n");
             장치.정지();
-        } else 문자단말.쓰기("알 수 없는 명령입니다. help를 입력하세요.\n");
+        } else 문자단말.쓰기("알 سان 없는 명령입니다. help를 입력하세요.\n");
     }
 
     static void 받아쓰기(int 값) {
@@ -92,7 +92,7 @@ public final class 명령해석기 {
         문자단말.쓰기("READY\njkoros> ");
         while (true) {
             int 값 = 문자단말.직렬읽기();
-            if (값 < 0) 값 = 글쇠판.읽기();
+            if (값 < 0) 값 = پەرنەتاقتا.읽기();
             if (값 >= 0) 받아쓰기(값);
             else { 통신망.확인(); 장치.잠시양보(); }
         }

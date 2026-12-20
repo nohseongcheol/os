@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 import sys
 import tempfile
-from 컴파일러 import 컴파일오류
+from ترجمیسال import 컴파일오류
 
 نمایش_دادن_جذر = Path(__file__).resolve().parent
 

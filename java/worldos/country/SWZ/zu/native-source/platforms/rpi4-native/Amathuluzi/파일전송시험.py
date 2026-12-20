@@ -84,7 +84,7 @@ def Sebenzisa():
             Itekisi = isihumushi_miyalelo('./인사.jar 세상')
             assert 'JAR yenza_umyalo: 세상' in Itekisi and 'exit 0' in Itekisi, Itekisi
             ukufakazisa_umbiko['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct imininingwane { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct imininingwane inani = {합(10), 1.25}; if (inani.수 != 55 || inani.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = vula_ifayela("cc.txt", fundeka_bhaleka | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; bhala_ifayela_imininingwane(문서, 인사, sizeof(인사)-1); vala_ifayela(문서); bhala_ifayela_imininingwane(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct imininingwane { int 수; double 비율; };\nint Inani(int n) { return n ? n + Inani(n-1) : 0; }\nint main(void) { struct imininingwane inani = {Inani(10), 1.25}; if (inani.수 != 55 || inani.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = vula_ifayela("cc.txt", fundeka_bhaleka | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; bhala_ifayela_imininingwane(문서, 인사, sizeof(인사)-1); vala_ifayela(문서); bhala_ifayela_imininingwane(1, 인사, sizeof(인사)-1); return 0; }\n'
             ifayela_dlulisa_uxhumano.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             Itekisi = isihumushi_miyalelo('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in Itekisi and 'exit 0' in Itekisi, Itekisi
             Itekisi = isihumushi_miyalelo('run 한글.elf'); assert 'CC NATIVE PASS' in Itekisi and 'exit 0' in Itekisi, Itekisi
@@ -103,8 +103,8 @@ def Sebenzisa():
             Itekisi=isihumushi_miyalelo('run --linux 리눅스인사 한글인수');assert 예상결과+'exit 0' in Itekisi,Itekisi
             assert 'LINUX ELF FILE IO' in isihumushi_miyalelo('cat linux.txt')
             ifayela_dlulisa_uxhumano.delete('리눅스인사');ifayela_dlulisa_uxhumano.delete('linux.txt')
-            ifayela_dlulisa_uxhumano.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in isihumushi_miyalelo('./거짓.elf');ifayela_dlulisa_uxhumano.delete('거짓.elf')
+            ifayela_dlulisa_uxhumano.storbinary('STOR Amanga.elf',io.BytesIO(b'plain text'))
+            assert '실행할 수 없습니다:' in isihumushi_miyalelo('./Amanga.elf');ifayela_dlulisa_uxhumano.delete('Amanga.elf')
             ukufakazisa_umbiko['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as 되돌림서버항목:
                 통신원문 = 결과자료/'바깥통신.java'
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] umthombo = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<umthombo.length;i++) if (Xhumanisa.getInputStream().read() != (umthombo[i]&255)) throw new RuntimeException("TCP mismatch");
  Xhumanisa.close();
- DatagramSocket 종단 = Isi_Zulu.자체.통신.Vula(0); Isi_Zulu.자체.통신.대기시간(종단, 500);
- Isi_Zulu.자체.통신.Thumela(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!Isi_Zulu.자체.통신.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket 종단 = Isi_Zulu.자체.Ukuxoxisana.Vula(0); Isi_Zulu.자체.Ukuxoxisana.대기시간(종단, 500);
+ Isi_Zulu.자체.Ukuxoxisana.Thumela(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!Isi_Zulu.자체.Ukuxoxisana.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  종단.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(기준/'build/java-library/classes'),'-d',str(결과자료),str(통신원문)])
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             Itekisi=수신하기();assert 'INBOUND TCP UDP PASS' in Itekisi and 'exit 0' in Itekisi,Itekisi
             ukufakazisa_umbiko['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             ifayela_dlulisa_uxhumano.delete('서버시험.class')
-            umyalelo_UKULANDELANA = 'public class 빛 { public static void main(String[] 인수) throws Exception { int 합 = 0; int 수 = 1; while (수 <= 10) { 합 = 합 + 수; 수 = 수 + 1; } Isi_Zulu.자체.출력.수쓰기(합); Isi_Zulu.자체.Ihele.Bhala("aot.txt", "한글 AOT Ihele 😀"); Isi_Zulu.자체.출력.bhala_umugqa(Isi_Zulu.자체.Ihele.Funda("aot.txt")); } }'
+            umyalelo_UKULANDELANA = 'public class 빛 { public static void main(String[] 인수) throws Exception { int Inani = 0; int 수 = 1; while (수 <= 10) { Inani = Inani + 수; 수 = 수 + 1; } Isi_Zulu.자체.출력.수쓰기(Inani); Isi_Zulu.자체.Ihele.Bhala("aot.txt", "한글 AOT Ihele 😀"); Isi_Zulu.자체.출력.bhala_umugqa(Isi_Zulu.자체.Ihele.Funda("aot.txt")); } }'
             ifayela_dlulisa_uxhumano.storbinary('STOR 빛.java', io.BytesIO(umyalelo_UKULANDELANA.encode()))
             Itekisi = isihumushi_miyalelo('javac 빛.java'); assert 'exit 0' in Itekisi and 'Compiled:' in Itekisi, Itekisi
             Itekisi = isihumushi_miyalelo('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in Itekisi and 'exit 0' in Itekisi, Itekisi
@@ -169,9 +169,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             ngaguquki_umthombo=결과자료/'정적시험.java'
             ngaguquki_umthombo.write_text('''public class 정적시험 {
  static int 기준 = 3;
- static int 합(int n) { return n == 0 ? 0 : n + 합(n-1); }
+ static int Inani(int n) { return n == 0 ? 0 : n + Inani(n-1); }
  public static void main(String[] 인수) {
-  int[] inani = new int[] {기준, 합(10)};
+  int[] inani = new int[] {기준, Inani(10)};
   System.out.println(inani[0] + inani[1]); System.out.println(인수[0]);
  }
 }''',encoding='utf-8')

@@ -6,7 +6,7 @@
 #include <stdint.h>
 extern const unsigned char *시언어출력(size_t *);
 extern const char *자바미리번역원문(const char *);
-typedef struct { unsigned char Àfidámọ̀_iye[16];uint16_t irú_ìsọ̀rí,maṣíìnì_irú;uint32_t 판번호;uint64_t ìgbéwọlé_kókó,àtòjọ_ètò_àkọlé_Ìtayọ,abala_àkọlé_Ìtayọ;uint32_t 설정비트;uint16_t Ìwọ̀n,àtòjọ_ètò_àkọlé_ìwọn,프로그램머리개수,abala_àkọlé_ìwọn,구역머리개수,abala_orúkọ_atọ́ka; } àkọlé_iye;
+typedef struct { unsigned char Àfidámọ̀_iye[16];uint16_t irú_ìsọ̀rí,maṣíìnì_irú;uint32_t Àtẹ̀jáde;uint64_t ìgbéwọlé_kókó,àtòjọ_ètò_àkọlé_Ìtayọ,abala_àkọlé_Ìtayọ;uint32_t 설정비트;uint16_t Ìwọ̀n,àtòjọ_ètò_àkọlé_ìwọn,프로그램머리개수,abala_àkọlé_ìwọn,구역머리개수,abala_orúkọ_atọ́ka; } àkọlé_iye;
 typedef struct {uint32_t irú_ìsọ̀rí,설정비트;uint64_t Ìtayọ_iye,àdírẹ́ẹ̀sì,물리주소,파일영역크기,기억영역크기,맞춤;} abala_iye_32e9301f;
 static unsigned char àwòrán[16384];
 static int gbéjáde_ìgbéwọlé(const char *Orúkọ){

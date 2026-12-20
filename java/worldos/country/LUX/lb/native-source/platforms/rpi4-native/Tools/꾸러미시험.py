@@ -69,7 +69,7 @@ def Laf():
     실물기록 = json.loads((Späicher_Wee/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Numm, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import fettgedrécktent_Pluszeechen\n', '검증꾸러미/계산.py': 'def fettgedrécktent_Pluszeechen(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'VALUE=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         Daten = 시험휠(Numm, 파일들)
@@ -120,7 +120,7 @@ def Laf():
         ausféieren_Befeel('python -m pip list', 'micropython-bisect 3.3.3')
         ausféieren_Befeel('pip install micropython-bisect==3.3.3 --port '+str(접속번호), '이미 설치됨:')
         ausféieren_Befeel('pip install jkoros-fixture==1.0 --port '+str(접속번호), 'installéieren_VALUE 완료: jkoros-fixture')
-        ausféieren_Befeel('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        ausféieren_Befeel('python -c \'from 검증꾸러미 import fettgedrécktent_Pluszeechen; print(fettgedrécktent_Pluszeechen(20,22))\'', '\n42\n')
         ausféieren_Befeel('pip install jkoros-syntax==1.0 --port '+str(접속번호), 'Bëndel Feeler:', 1)
         ausféieren_Befeel('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 Feeler 보존")\'', '구문 Feeler 보존')
         eroplueden_Fichieren('공간시험.py', (projezéieren_Racinn/'시험/PYTHON/꾸러미공간시험.py').read_bytes())

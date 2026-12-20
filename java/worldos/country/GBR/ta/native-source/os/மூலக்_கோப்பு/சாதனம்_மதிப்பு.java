@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** x86 명령과 물리 முகவரி 접근만 담당하는 컴파일러의 제한된 native 경계. */
+/** x86 명령과 물리 முகவரி 접근만 담당하는 컴파일러의 제한된 native எல்லை. */
 public final class சாதனம்_மதிப்பு {
     public static native int கோப்பு_நினைவகம்();
     public static native int 자바파일묶음();
@@ -21,7 +21,7 @@ public final class சாதனம்_மதிப்பு {
     public static native void தயார்படுத்த_பயனர்_நிரல்();
     public static native void பயனர்_அழி_உள்ளடக்கங்கள்();
     public static native int இயக்கு_பயனர்_நிரல்(int உள்ளீடு_முகவரி, int 스택주소);
-    public static native int 밀리초();
+    public static native int மில்லிவிநாடி();
     public static native int 사용자남은밀리초();
     public static native int செயல்படுத்தக்கூடிய_கோப்பு_மூட்டை();
     public static native int செயல்படுத்தக்கூடிய_கோப்பு_மூட்டை_அளவு();

@@ -22,8 +22,8 @@ class 기계어번역기:
             if 범용문자표기: Загад.append('--ucn')
             for прызначыць_значэнне in 내보내기목록: Загад.extend(['--export', прызначыць_значэнне])
             Загад.extend(str(ШЛЯХ) for ШЛЯХ in 자신.шлях_Спіс)
-            결과 = subprocess.run(Загад, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-            if 결과.returncode: raise 컴파일오류(결과.stderr.decode('utf-8', 'replace'))
+            рэзультат = subprocess.run(Загад, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            if рэзультат.returncode: raise 컴파일오류(рэзультат.stderr.decode('utf-8', 'replace'))
             return 결과경로.read_text()
 
 def Выканаць():

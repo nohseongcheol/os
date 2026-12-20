@@ -28,13 +28,13 @@ static void 전송멈추기(void) {
     if (자료 >= 0) 통신닫기(자료); if (수동연결 >= 0) 통신닫기(수동연결);
     자료 = 수동연결 = -1; 수행작업 = 사용량 = 보낸수 = 실패여부 = 0;
 }
-static void 연결끊기(void) {
+static void Wekutuleko(void) {
     전송멈추기(); if (제어연결 >= 0) 통신닫기(제어연결); 제어연결 = -1;
     로그인됨 = 사용자확인 = 줄길이 = 줄오류 = 응답크기 = 응답전송량 = 끝내기 = 0;
 }
 int 파일전송제어(int 동작) {
     if (동작 == 2) return 수신창구 >= 0;
-    if (동작 == 0) { 연결끊기(); if (수신창구 >= 0) 통신닫기(수신창구); 수신창구 = -1; return 0; }
+    if (동작 == 0) { Wekutuleko(); if (수신창구 >= 0) 통신닫기(수신창구); 수신창구 = -1; return 0; }
     if (동작 != 1) return -22; if (수신창구 >= 0) return 0;
     수신창구 = 통신끝점만들기(1); if (수신창구 < 0) return 수신창구;
     int 반환값 = 망주소묶기(수신창구, 망상태읽기(0,0), 21); if (!반환값) 반환값 = 연결기다리기(수신창구);
@@ -136,10 +136,10 @@ void 파일전송살피기(void) {
         else { 제어연결 = 들어온연결; 활동시각 = 보드밀리초(); 응답("220 jkoros native ARM64 FTP ready\r\n"); }
     }
     if (제어연결 < 0) return;
-    if ((uint32_t)(보드밀리초() - 활동시각) > 60000) { 연결끊기(); return; }
+    if ((uint32_t)(보드밀리초() - 활동시각) > 60000) { Wekutuleko(); return; }
     if (!끝내기) for (unsigned 처리한도 = 0; 처리한도 < 256; 처리한도++) {
         unsigned char 문자값; int 반환값 = 통신읽기(제어연결, &문자값, 1);
-        if (반환값 == -11) break; if (반환값 <= 0) { 연결끊기(); return; } 활동시각 = 보드밀리초();
+        if (반환값 == -11) break; if (반환값 <= 0) { Wekutuleko(); return; } 활동시각 = 보드밀리초();
         if (문자값 == '\n') { if (줄오류) 응답("500 Command too long or invalid\r\n"); else Mulimu(); 줄길이 = 줄오류 = 0; if (끝내기) break; }
         else if (문자값 != '\r') { if (!문자값 || 줄길이 >= sizeof(줄) - 1) 줄오류 = 1; else 줄[줄길이++] = 문자값; }
     }
@@ -173,7 +173,10 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 < 응답크기) {
         int 개수 = 통신쓰기(제어연결, 응답모음 + 응답전송량, 응답크기 - 응답전송량);
-        if (개수 > 0) 응답전송량 += 개수; else if (개수 != -11) { 연결끊기(); return; }
+        if (개수 > 0) 응답전송량 += 개수; else if (개수 != -11) { Wekutuleko(); return; }
     }
-    if (응답전송량 == 응답크기) { 응답크기 = 응답전송량 = 0; if (끝내기) 연결끊기(); }
+    if (응답전송량 == 응답크기) { 응답크기 = 응답전송량 = 0; if (끝내기) Wekutuleko(); }
 }
+
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));
+extern __typeof__(파일전송제어) ftp_control __attribute__((alias("파일전송제어")));

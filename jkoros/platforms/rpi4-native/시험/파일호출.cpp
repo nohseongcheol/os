@@ -1,5 +1,5 @@
 #include "../명명/기계연결이름.h"
-#include "파일규약.h"
+#include "파일호출규약.h"
 // 표준 C++ 라이브러리 없는 freestanding C++11 프로그램. 커널에 정적 링크한다.
 extern "C" uintptr_t 시플플시험(void) {
     const char 내용[] = "C++ → Java 커널 · 한글 😀";

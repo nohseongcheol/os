@@ -20,9 +20,9 @@ from local_input import create
 def EXACT_uara(소켓, rahi):
     raraunga = bytearray()
     while len(raraunga) < rahi:
-        조각 = 소켓.recv(rahi - len(raraunga))
-        if not 조각: raise EOFError()
-        raraunga.extend(조각)
+        kongakonga = 소켓.recv(rahi - len(raraunga))
+        if not kongakonga: raise EOFError()
+        raraunga.extend(kongakonga)
     return bytes(raraunga)
 
 
@@ -127,7 +127,7 @@ class TŪHONO_papamahi:
         이전단추=0
         try:
             tūmau_uara.connect(str(ara))
-            # 초기 협상은 순서대로 끝낸다. 이후 출력 가닥만 클라이언트에 쓴다.
+            # 초기 협상은 순서대로 끝낸다. 이후 huaputa 가닥만 클라이언트에 쓴다.
             kiritaki.sendall(EXACT_uara(tūmau_uara,12))
             판번호=EXACT_uara(kiritaki,12)
             if 판번호 not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
@@ -153,10 +153,10 @@ class TŪHONO_papamahi:
                             if hunahuna_uara:kiritaki.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             kiritaki.sendall(bytes([kāwai_uara])+머리)
                             for _ in range(tāurunga_COUNT):
-                                사각형=EXACT_uara(tūmau_uara,12);가로,Poutū_tūranga,폭,높이,whakawaehere_uara=struct.unpack('>HHHHi',사각형)
+                                tapawhā=EXACT_uara(tūmau_uara,12);가로,Poutū_tūranga,폭,tiketike,whakawaehere_uara=struct.unpack('>HHHHi',tapawhā)
                                 if whakawaehere_uara!=0:raise ValueError('unexpected framebuffer encoding: '+str(whakawaehere_uara))
-                                kiritaki.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                kiritaki.sendall(tapawhā)
+                                남음=폭*tiketike*화소바이트
                                 while 남음:
                                     raraunga=EXACT_uara(tūmau_uara,min(남음,65536));kiritaki.sendall(raraunga);남음-=len(raraunga)
                         elif kāwai_uara==1:
@@ -208,7 +208,7 @@ class TŪHONO_papamahi:
                     if tāurunga_COUNT>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(tāurunga_COUNT)+'i',EXACT_uara(kiritaki,tāurunga_COUNT*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 uara_taunoa Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 mata 중계는 uara_taunoa Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     kuputuhi_tinana=struct.pack('>BHi',0,1,0)
                 elif kāwai_uara in (3,150): kuputuhi_tinana=EXACT_uara(kiritaki,9)
                 elif kāwai_uara==248:

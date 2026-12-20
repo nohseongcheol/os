@@ -4,6 +4,6 @@ package Gaeilge.자체;
 /** 한국어로 선언·던지기·잡기를 할 수 있는 snáithe_staid_eisceacht. */
 public class snáithe_staid_eisceacht extends java.lang.IllegalThreadStateException {
     public snáithe_staid_eisceacht() { super(); }
-    public snáithe_staid_eisceacht(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public snáithe_staid_eisceacht(String Tuairisc) { super(Tuairisc); }
+    public String Tuairisc() { return getMessage(); }
 }

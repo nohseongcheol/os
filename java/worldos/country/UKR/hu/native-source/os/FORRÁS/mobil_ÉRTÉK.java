@@ -21,7 +21,7 @@ public final class mobil_ÉRTÉK {
     public static native void Előkészítés_felhasználó_app();
     public static native void felhasználó_töröl_Tartalom();
     public static native int futtat_felhasználó_app(int bejegyzés_CÍM, int operandus_Sor_CÍM);
-    public static native int 밀리초();
+    public static native int ezredmásodperc();
     public static native int 사용자남은밀리초();
     public static native int végrehajtható_köteg();
     public static native int végrehajtható_köteg_méretez();

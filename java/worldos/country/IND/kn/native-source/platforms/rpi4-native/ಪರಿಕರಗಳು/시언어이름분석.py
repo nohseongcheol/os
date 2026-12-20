@@ -10,8 +10,8 @@ from pathlib import Path
 class ಸ್ಟ್ರಿಂಗ್_ಮೌಲ್ಯ(씨.Structure): _fields_ = [('ಡೇಟಾ',씨.c_void_p),('ಶೋ_ಮೌಲ್ಯ',씨.c_uint)]
 class ಕರ್ಸರ್_ಮೌಲ್ಯ(씨.Structure): _fields_ = [('종류',씨.c_uint),('보조',씨.c_int),('ಡೇಟಾ',씨.c_void_p*3)]
 class ಸ್ಥಾನ(씨.Structure): _fields_ = [('ಡೇಟಾ',씨.c_void_p*2),('ಆಫ್_ಸೆಟ್_ಮೌಲ್ಯ',씨.c_uint)]
-def ಕಾರ್ಯ_ಮೌಲ್ಯ(ಹೆಸರು, 반환, *인수):
-    ನಮೂದು_ಮೌಲ್ಯ = getattr(구현, ಹೆಸರು); ನಮೂದು_ಮೌಲ್ಯ.restype = 반환; ನಮೂದು_ಮೌಲ್ಯ.argtypes = list(인수); return ನಮೂದು_ಮೌಲ್ಯ
+def ಕಾರ್ಯ_ಮೌಲ್ಯ(ಹೆಸರು, 반환, *ಆರ್ಗ್ಯುಮೆಂಟುಗಳು):
+    ನಮೂದು_ಮೌಲ್ಯ = getattr(구현, ಹೆಸರು); ನಮೂದು_ಮೌಲ್ಯ.restype = 반환; ನಮೂದು_ಮೌಲ್ಯ.argtypes = list(ಆರ್ಗ್ಯುಮೆಂಟುಗಳು); return ನಮೂದು_ಮೌಲ್ಯ
 ಪಡೆದುಕೊಳ್ಳಿ_ಪಠ್ಯ = ಕಾರ್ಯ_ಮೌಲ್ಯ('clang_getCString',씨.c_char_p,ಸ್ಟ್ರಿಂಗ್_ಮೌಲ್ಯ)
 ಬಿಡುಗಡೆ_ಪಠ್ಯ = ಕಾರ್ಯ_ಮೌಲ್ಯ('clang_disposeString',None,ಸ್ಟ್ರಿಂಗ್_ಮೌಲ್ಯ)
 def ಪಠ್ಯ(ಮೌಲ್ಯ):
@@ -54,19 +54,19 @@ def ಪೂರೈಸು_ಆದೇಶ():
           '-I'+str(ಬಿಂಬಿಸು_ಮೂಲ/'vendor/lwip/src/include'),'-I'+str(ಬಿಂಬಿಸು_ಮೂಲ/'ನೆಟ್_ವರ್ಕ್_ಸ್ಟ್ಯಾಕ್'),
           '-I'+str(ಬಿಂಬಿಸು_ಮೂಲ/'ರಿಮೋಟ್_ಮೌಲ್ಯ'),'-I'+str(ಬಿಂಬಿಸು_ಮೂಲ/'시언어번역기')]
     for ಮಾರ್ಗ in sorted(Path(ಹೆಸರು) for ಹೆಸರು in 소유파일 if ಹೆಸರು.endswith(('.c','.cpp'))):
-        인수 = 공통 + ['-std=c++11' if ಮಾರ್ಗ.suffix=='.cpp' else '-std=c11']
-        if 'ನೆಟ್_ವರ್ಕ್_ಸ್ಟ್ಯಾಕ್' in ಮಾರ್ಗ.parts: 인수 += ['-I'+str(ಬಿಂಬಿಸು_ಮೂಲ/'ನೆಟ್_ವರ್ಕ್_ಸ್ಟ್ಯಾಕ್'),'-I'+str(ಬಿಂಬಿಸು_ಮೂಲ/'vendor/lwip/src/include')]
+        ಆರ್ಗ್ಯುಮೆಂಟುಗಳು = 공통 + ['-std=c++11' if ಮಾರ್ಗ.suffix=='.cpp' else '-std=c11']
+        if 'ನೆಟ್_ವರ್ಕ್_ಸ್ಟ್ಯಾಕ್' in ಮಾರ್ಗ.parts: ಆರ್ಗ್ಯುಮೆಂಟುಗಳು += ['-I'+str(ಬಿಂಬಿಸು_ಮೂಲ/'ನೆಟ್_ವರ್ಕ್_ಸ್ಟ್ಯಾಕ್'),'-I'+str(ಬಿಂಬಿಸು_ಮೂಲ/'vendor/lwip/src/include')]
         if '시언어번역기' in ಮಾರ್ಗ.parts:
-            인수 += ['-I'+str(ಬಿಂಬಿಸು_ಮೂಲ/'시언어번역기'),'-I'+str(ಬಿಂಬಿಸು_ಮೂಲ/'vendor/tinycc'),'-I'+str(ಬಿಂಬಿಸು_ಮೂಲ/'build/ccompiler'),
+            ಆರ್ಗ್ಯುಮೆಂಟುಗಳು += ['-I'+str(ಬಿಂಬಿಸು_ಮೂಲ/'시언어번역기'),'-I'+str(ಬಿಂಬಿಸು_ಮೂಲ/'vendor/tinycc'),'-I'+str(ಬಿಂಬಿಸು_ಮೂಲ/'build/ccompiler'),
                     '-isystem',str(ಬಿಂಬಿಸು_ಮೂಲ.parent/'rpi4/build/rootfs/usr/include')]
         if '파이썬연결' in ಮಾರ್ಗ.parts:
-            인수 += ['-I'+str(ಬಿಂಬಿಸು_ಮೂಲ/'파이썬연결'),'-I'+str(ಬಿಂಬಿಸು_ಮೂಲ/'build/micropython-1.24.1'),'-I'+str(ಬಿಂಬಿಸು_ಮೂಲ/'build/python'),'-isystem','/usr/include/newlib']
+            ಆರ್ಗ್ಯುಮೆಂಟುಗಳು += ['-I'+str(ಬಿಂಬಿಸು_ಮೂಲ/'파이썬연결'),'-I'+str(ಬಿಂಬಿಸು_ಮೂಲ/'build/micropython-1.24.1'),'-I'+str(ಬಿಂಬಿಸು_ಮೂಲ/'build/python'),'-isystem','/usr/include/newlib']
         if 'ರಿಮೋಟ್_ಮೌಲ್ಯ' in ಮಾರ್ಗ.parts:
-            인수 += ['-isystem', '/usr/include/newlib']
-        if '배포' in ಮಾರ್ಗ.parts: 인수 += ['-D__JKOROS__=1']
-        if ಮಾರ್ಗ.name=='ಬಂಡಲ್.c': 인수 += ['-I'+str(ಬಿಂಬಿಸು_ಮೂಲ/'vendor/uzlib'),'-DUZLIB_CONF_PARANOID_CHECKS=1']
-        ಸಮೂಹ_ಮೌಲ್ಯ = (씨.c_char_p*len(인수))(*[ನಮೂದು_ಮೌಲ್ಯ.encode() for ನಮೂದು_ಮೌಲ್ಯ in 인수])
-        ಅನುವಾದ_ಅಧ್ಯಯನ = 분석(ನೋಡುವ_ಪದಸೂಚಿ,str(ಮಾರ್ಗ).encode(),ಸಮೂಹ_ಮೌಲ್ಯ,len(인수),None,0,1)
+            ಆರ್ಗ್ಯುಮೆಂಟುಗಳು += ['-isystem', '/usr/include/newlib']
+        if '배포' in ಮಾರ್ಗ.parts: ಆರ್ಗ್ಯುಮೆಂಟುಗಳು += ['-D__JKOROS__=1']
+        if ಮಾರ್ಗ.name=='ಬಂಡಲ್.c': ಆರ್ಗ್ಯುಮೆಂಟುಗಳು += ['-I'+str(ಬಿಂಬಿಸು_ಮೂಲ/'vendor/uzlib'),'-DUZLIB_CONF_PARANOID_CHECKS=1']
+        ಸಮೂಹ_ಮೌಲ್ಯ = (씨.c_char_p*len(ಆರ್ಗ್ಯುಮೆಂಟುಗಳು))(*[ನಮೂದು_ಮೌಲ್ಯ.encode() for ನಮೂದು_ಮೌಲ್ಯ in ಆರ್ಗ್ಯುಮೆಂಟುಗಳು])
+        ಅನುವಾದ_ಅಧ್ಯಯನ = 분석(ನೋಡುವ_ಪದಸೂಚಿ,str(ಮಾರ್ಗ).encode(),ಸಮೂಹ_ಮೌಲ್ಯ,len(ಆರ್ಗ್ಯುಮೆಂಟುಗಳು),None,0,1)
         for ಪದಸೂಚಿ in range(진단수(ಅನುವಾದ_ಅಧ್ಯಯನ)):
             진단 = 진단얻기(ಅನುವಾದ_ಅಧ್ಯಯನ,ಪದಸೂಚಿ)
             if ತೀವ್ರತೆ_ಮೌಲ್ಯ(진단)>=3: 오류들.append((str(ಮಾರ್ಗ.relative_to(ಬಿಂಬಿಸು_ಮೂಲ)),ಪಠ್ಯ(진단문(진단))))

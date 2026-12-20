@@ -11,7 +11,7 @@ public final class cleachdaiche {
     public static native int sgrìobh_faidhle(int[] Ainm, int[] dàta, int faid_VALUE);
     public static native int sgrìobh(String susbaint_VALUE);
     public static native int 인수개수();
-    public static native String 인수(int INDEX);
+    public static native String Argamaidean(int INDEX);
     public static native int 실행권한();
     public static native int fosgail_lìonra(int ionadail_port);
     public static native int cuir_dàta(int làmhrachan_VALUE, int ADDRESS, int ceann_uidhe_port, int[] dàta, int faid_VALUE);

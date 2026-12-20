@@ -16,8 +16,8 @@ def هلائڻ():
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('--sdk', type=Path, default=기준.parent / 'rpi4/build/rootfs')
     인수 = 해석기.parse_args()
-    출력 = 기준 / 'build/verification/cosl-relink'
-    출력.mkdir(parents=True, exist_ok=True)
+    آئوٽ_پٽ = 기준 / 'build/verification/cosl-relink'
+    آئوٽ_پٽ.mkdir(parents=True, exist_ok=True)
     رپورٽ_قدر = {'passed': False, 'physical_board_tested': False, 'checks': [],
           'kernel_sha256': hashlib.sha256((기준 / 'build/kernel8.img').read_bytes()).hexdigest()}
     try:
@@ -30,7 +30,7 @@ def هلائڻ():
                 گروپ_قدر.extractall(str(راههه))
             ماخذ = راههه / 'jkoros-native-relink'
             def 재연결(نالو, 인수들):
-                with (출력 / نالو).open('wb') as لاگ_صف:
+                with (آئوٽ_پٽ / نالو).open('wb') as لاگ_صف:
                     subprocess.run(['python3', 'relink.py'] + 인수들, cwd=str(ماخذ),
                                    stdout=لاگ_صف, stderr=subprocess.STDOUT, check=True, timeout=180)
             재연결('original.log', ['--verify'])
@@ -38,9 +38,9 @@ def هلائڻ():
             # Only the extracted test copy is modified. The actual vendored source stays unchanged.
             번역기 = ماخذ / 'vendor/tinycc/libtcc.c'
             باڊي_متن = 번역기.read_text()
-            위치 = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
-            assert باڊي_متن.count(위치) == 1
-            번역기.write_text(باڊي_متن.replace(위치, 위치 + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
+            بيهڪ = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
+            assert باڊي_متن.count(بيهڪ) == 1
+            번역기.write_text(باڊي_متن.replace(بيهڪ, بيهڪ + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
             재연결('modified-tinycc.log', ['--tinycc', '--sdk', str(인수.sdk.resolve()),
                                          '--libassh-archive', 'build/relinked/libassh.a'])
             نقش_قدر = ماخذ / 'build/relinked/kernel8.img'
@@ -76,10 +76,10 @@ def هلائڻ():
                 for 자리 in range(0, len(시험), 64):
                     اي_ميل(시험[자리:자리+64].hex(), b'hex> ')
                 assert b'LOADED' in اي_ميل('.')
-                결과 = اي_ميل('cc /relink.c -o /relink')
-                assert b'Compiled native ARM64 ELF' in 결과, 결과
-                결과 = اي_ميل('run /relink')
-                assert b'LGPL_RELINKED_TINYCC_2026' in 결과 and b'exit 0' in 결과, 결과
+                نتيجو = اي_ميل('cc /relink.c -o /relink')
+                assert b'Compiled native ARM64 ELF' in نتيجو, نتيجو
+                نتيجو = اي_ميل('run /relink')
+                assert b'LGPL_RELINKED_TINYCC_2026' in نتيجو and b'exit 0' in نتيجو, نتيجو
                 رپورٽ_قدر['checks'].append('Booted modified kernel; guest cc compiled source requiring new macro; resulting ELF executed')
             finally:
                 چونڊ_قدر.close()
@@ -90,11 +90,11 @@ def هلائڻ():
                     except subprocess.TimeoutExpired:
                         عمل_قدر.kill()
                         عمل_قدر.wait()
-                (출력 / 'guest.log').write_bytes(لاگ_صف)
+                (آئوٽ_پٽ / 'guest.log').write_bytes(لاگ_صف)
         رپورٽ_قدر['passed'] = True
         print(json.dumps(رپورٽ_قدر, ensure_ascii=False, indent=2))
     finally:
-        (출력 / 'report.json').write_text(json.dumps(رپورٽ_قدر, ensure_ascii=False, indent=2) + '\n')
+        (آئوٽ_پٽ / 'report.json').write_text(json.dumps(رپورٽ_قدر, ensure_ascii=False, indent=2) + '\n')
 
 
 if __name__ == '__main__':

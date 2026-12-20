@@ -14,12 +14,12 @@ import java.io.*;
 import javax.swing.*;
 public class 자체빌드시험 {
     public static void main(String[] तर्क) throws Exception {
-        Path 문서 = Files.createTempFile("한글-", ".txt");
-        Files.writeString(문서, "안녕하세요 😀", StandardCharsets.UTF_8);
-        if (!Files.readString(문서).equals("안녕하세요 😀")) throw new AssertionError("file");
-        Files.delete(문서);
-        long 수 = 0x123456789abcdef0L;
-        if (Long.reverseBytes(Long.reverseBytes(수)) != 수 || Math.sqrt(81.0) != 9.0)
+        Path प्रलेखन = Files.createTempFile("한글-", ".txt");
+        Files.writeString(प्रलेखन, "안녕하세요 😀", StandardCharsets.UTF_8);
+        if (!Files.readString(प्रलेखन).equals("안녕하세요 😀")) throw new AssertionError("file");
+        Files.delete(प्रलेखन);
+        long संख्या = 0x123456789abcdef0L;
+        if (Long.reverseBytes(Long.reverseBytes(संख्या)) != संख्या || Math.sqrt(81.0) != 9.0)
             throw new AssertionError("numeric");
         try (ServerSocket 서버 = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Throwable[] त्रुटि = new Throwable[1];
@@ -43,7 +43,7 @@ public class 자체빌드시험 {
             बटन.addActionListener(e -> 눌림[0] = true); बटन.doClick();
             if (!눌림[0] || !SwingUtilities.isEventDispatchThread()) throw new AssertionError("Swing");
             if (तर्क.length != 0) {
-                JFrame खिड़की = new JFrame("OpenJDK निज बिल्ड_सिस्टम 시험");
+                JFrame खिड़की = new JFrame("OpenJDK निज बिल्ड_सिस्टम परीक्षण");
                 खिड़की.add(बटन); खिड़की.pack(); खिड़की.setVisible(true); खिड़की.dispose();
             }
         });

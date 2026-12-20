@@ -25,7 +25,7 @@ def ausféieren_Befeel():
     # generéieren AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Verbannen 이름만 유지한다.
     머리 = ['/* 한국어 Quell_Bamstruktur 이름과 기존 Computer Verbannen Job_VALUE. 자동 generéieren: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
-    머리 += ['#define '+새이름+' '+옛이름 for 옛이름,새이름 in sorted(Verbindung_Tabell.items())]
+    머리 += ['#define '+Neien_Numm+' '+옛이름 for 옛이름,Neien_Numm in sorted(Verbindung_Tabell.items())]
     머리 += ['#endif','']
     (projezéieren_Racinn/'명명/기계연결이름.h').write_text('\n'.join(머리))
     Ännerungen_Lëscht = defaultdict(dict)
@@ -36,12 +36,12 @@ def ausféieren_Befeel():
     ignoréieren_VALUE = []
     for Fichier,änneren_VALUE in Ännerungen_Lëscht.items():
         Wee = Path(Fichier); 원본 = Wee.read_bytes(); Daten = 원본
-        for OFFSET_VALUE,(옛이름,새이름) in sorted(änneren_VALUE.items(),reverse=True):
+        for OFFSET_VALUE,(옛이름,Neien_Numm) in sorted(änneren_VALUE.items(),reverse=True):
             끝 = OFFSET_VALUE+len(옛이름.encode())
             if 원본[OFFSET_VALUE:끝] != 옛이름.encode():
                 ignoréieren_VALUE.append((str(Wee.relative_to(projezéieren_Racinn)),OFFSET_VALUE,옛이름));continue
-            Daten = Daten[:OFFSET_VALUE]+새이름.encode()+Daten[끝:]
-            LOG_Rei.append('{}\t{}\t{}\t{}'.format(Wee.relative_to(projezéieren_Racinn),OFFSET_VALUE,옛이름,새이름))
+            Daten = Daten[:OFFSET_VALUE]+Neien_Numm.encode()+Daten[끝:]
+            LOG_Rei.append('{}\t{}\t{}\t{}'.format(Wee.relative_to(projezéieren_Racinn),OFFSET_VALUE,옛이름,Neien_Numm))
         Wee.write_bytes(Daten)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')

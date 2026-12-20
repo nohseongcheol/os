@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package 𞤄𞤵𞤪𞤳𞤭𞤲𞤢_𞤊𞤢𞤧𞤮𞥅.JBfaOS.통신망;
 
-/** Ethernet/ARP/IPv4/ICMP/UDP 계층이 공유하는 바이트 순서와 검사합 도구다. */
+/** Ethernet/ARP/IPv4/ICMP/UDP 계층이 공유하는 𞤶𞤫𞥅𞤼𞥆𞤵 순서와 검사합 도구다. */
 public final class 통신망도구 {
     private 통신망도구() {
     }

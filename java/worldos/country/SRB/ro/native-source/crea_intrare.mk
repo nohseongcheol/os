@@ -17,7 +17,7 @@ $(완료표시): $(moștenit_sursă_Fișiere)
 	@sh Instrumente/한글이름검사.sh
 
 검사: 한글검사 $(완료표시)
-	$(자바실행기) -ea -cp $(클래스위치) Serbia.JSrbOS.시험.전체시험
+	$(자바실행기) -ea -cp $(클래스위치) Serbia.JSrbOS.Teste.전체시험
 
 gazdă: 검사
 	$(자바실행기) -cp $(클래스위치) Serbia.JSrbOS.gazdă.gazdă_boot

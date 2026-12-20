@@ -87,8 +87,8 @@ public class 수신점검 {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             velja_vara = selectors.DefaultSelector()
             velja_vara.register(Ferli_VALUE.stdout, selectors.EVENT_READ)
-            def 받기(sýna_VALUE=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def 받기(sýna_VALUE=b'jkoros-native> ', 처음=0, Takmörk=60):
+                끝 = time.monotonic() + Takmörk
                 while sýna_VALUE not in LOG_lína[처음:]:
                     if time.monotonic() > 끝 or Ferli_VALUE.poll() is not None:
                         raise AssertionError('Missing ' + repr(sýna_VALUE) + '\n' + LOG_lína[처음:].decode('utf-8', 'replace'))
@@ -164,7 +164,7 @@ public class 수신점검 {
                     assert 'OUTBOUND_TCP_UDP_PASS' in Texti and 'exit 0' in Texti, Texti
                     assert jafningi_VALUE.수신됨 == {'tcp': 'TCP 한글\n'.encode(), 'udp': 'UDP 한글'.encode()}, jafningi_VALUE.수신됨
                     assert not jafningi_VALUE.오류들, jafningi_VALUE.오류들
-                    skrá_VALUE_ddf2aaf3['outbound_peers'] = {종류: gögn.decode() for 종류, gögn in jafningi_VALUE.수신됨.items()}
+                    skrá_VALUE_ddf2aaf3['outbound_peers'] = {stíll: gögn.decode() for stíll, gögn in jafningi_VALUE.수신됨.items()}
                 처음 = len(LOG_lína)
                 senda('java 수신점검\n'.encode())
                 받기(b'INBOUND_READY\r\n', 처음)
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOG_lína)
                 senda('java Gluggadæmi\n'.encode())
-                받기('GUI 예제 Undirbúa: Gluggadæmi\r\n'.encode(), 처음)
+                받기('GUI Dæmi Undirbúa: Gluggadæmi\r\n'.encode(), 처음)
                 처음 = len(LOG_lína)
                 senda(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

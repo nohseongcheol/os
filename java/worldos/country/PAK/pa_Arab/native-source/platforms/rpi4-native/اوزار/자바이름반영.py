@@ -8,7 +8,7 @@ from pathlib import Path
 대응 = json.loads((기준 / '명명/자바이름.json').read_text())
 토막식 = re.compile(r'//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[\w$]+|[^\w\s]', re.UNICODE)
 لاگ_صف = []
-for ڈائریکٹری_قدر in ('ماخذ', 'صارف/자바', '한국어자바'):
+for ڈائریکٹری_قدر in ('ماخذ', 'صارف/Java', '한국어자바'):
     for راہ in sorted((기준 / ڈائریکٹری_قدر).rglob('*.java')):
         ماخذ = راہ.read_text()
         토막들 = list(토막식.finditer(ماخذ))

@@ -26,7 +26,7 @@ def 정확한값(소켓, 크기):
     return bytes(자료)
 
 
-class 글쇠판:
+class kiibɔd:
     def __init__(자신, 보내기, 입력방식알림=None):
         자신.바이트전송 = 보내기; 자신.보조글쇠 = set(); 자신.붙임판 = b''
         자신.한글조합기 = create(보내기, Path(__file__).resolve().parents[1]); 자신.한글여부 = False; 자신.전환글쇠 = set()
@@ -123,7 +123,7 @@ class 바탕화면연결:
 
     def 접속자(자신, 접속자, 경로):
         서버=socket.socket(socket.AF_UNIX); 서버.settimeout(10); 접속자.settimeout(10)
-        글쇠판항목=글쇠판(자신.보내기,lambda 한글여부:자신.보내기(bytes([30,3,int(한글여부),0,0,0,0])))
+        글쇠판항목=kiibɔd(자신.보내기,lambda 한글여부:자신.보내기(bytes([30,3,int(한글여부),0,0,0,0])))
         이전단추=0
         try:
             서버.connect(str(경로))
@@ -153,9 +153,9 @@ class 바탕화면연결:
                             if 숨김:접속자.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             접속자.sendall(bytes([분류])+머리)
                             for _ in range(항목수):
-                                사각형=정확한값(서버,12);가로,세로,폭,높이,부호=struct.unpack('>HHHHi',사각형)
+                                fasene=정확한값(서버,12);가로,세로,폭,높이,부호=struct.unpack('>HHHHi',fasene)
                                 if 부호!=0:raise ValueError('unexpected framebuffer encoding: '+str(부호))
-                                접속자.sendall(사각형)
+                                접속자.sendall(fasene)
                                 남음=폭*높이*화소바이트
                                 while 남음:
                                     자료=정확한값(서버,min(남음,65536));접속자.sendall(자료);남음-=len(자료)

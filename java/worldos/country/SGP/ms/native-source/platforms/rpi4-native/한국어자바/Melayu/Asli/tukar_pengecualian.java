@@ -6,10 +6,10 @@ final class tukar_pengecualian {
     private tukar_pengecualian() {}
     public static I_O_pengecualian I_O(java.io.IOException RALAT) {
         if (RALAT instanceof I_O_pengecualian) return (I_O_pengecualian)RALAT;
-        if (RALAT instanceof java.net.SocketTimeoutException) return new tunggu_TIMEOUT_pengecualian("통신 대기시간을 넘었습니다.");
+        if (RALAT instanceof java.net.SocketTimeoutException) return new tunggu_TIMEOUT_pengecualian("komunikasi 대기시간을 넘었습니다.");
         if (RALAT instanceof java.net.UnknownHostException) return new e_mel_Carian_pengecualian("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (RALAT instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 lajur_VALUE 수 없습니다.");
-        if (RALAT instanceof java.net.SocketException) return new 통신예외("통신 Sambung 작업 kegagalan_VALUE: " + RALAT.getMessage());
+        if (RALAT instanceof java.net.SocketException) return new 통신예외("komunikasi Sambung 작업 kegagalan_VALUE: " + RALAT.getMessage());
         return new I_O_pengecualian("I_O 작업 kegagalan_VALUE: " + RALAT.getMessage());
     }
     public static RuntimeException laksanakan_perintah(RuntimeException RALAT) {

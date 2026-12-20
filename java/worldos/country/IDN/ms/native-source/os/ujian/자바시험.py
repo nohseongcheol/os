@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 laksanakan_perintah, kegagalan_VALUE/sumber_VALUE 경계 ujian."""
+"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 laksanakan_perintah, kegagalan_VALUE/sumber_VALUE had ujian."""
 import argparse
 import hashlib
 import json
@@ -48,8 +48,8 @@ def tetamu_fail(mesin, 슬롯, Saiz, LALUAN):
     raise AssertionError('guest file export failed')
 
 
-def jalanan_ujian(종류):
-    mesin = mesin_maya(Kedudukan / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, rangkaian_VALUE=False)
+def jalanan_ujian(jenis):
+    mesin = mesin_maya(Kedudukan / ('build/kernel.elf' if jenis == 'elf' else 'build/kernel.iso'), jenis, rangkaian_VALUE=False)
     ukuran = {}
     try:
         mesin.Perintah('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
@@ -98,8 +98,8 @@ def jalanan_ujian(종류):
         mesin.Perintah('javac Calc.java', ['Compiled: Calc.class', 'Exit: 0'])
         기대 = ['720', '21', '0', 'true', 'false', 'true', '-2147483648', 'guest', '5', '2',
                 'sum=21', '12xfalse', 'logic=true', 'b', 'letter=b', '20']
-        출력 = mesin.Perintah('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
-        ukuran['guest_output'] = 출력
+        output = mesin.Perintah('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
+        ukuran['guest_output'] = output
         pemasukan_Senarai = mesin.Perintah('ls', ['Calc.class'])
         Saiz = int(re.search(r'Calc\.class\s+(\d+) bytes', pemasukan_Senarai).group(1))
         with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as direktori_VALUE:
@@ -157,7 +157,7 @@ def jalanan_ujian(종류):
         mesin.Perintah('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in mesin.LOG_baris.decode('utf-8', 'replace')
         ukuran['serial'] = mesin.LOG_baris.decode('utf-8', 'replace')
-        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
+        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(jenis))
         return ukuran
     finally:
         mesin.Tutup()
@@ -178,15 +178,15 @@ def 주코드(data):
         return VALUE
     문자들 = {}
     for 수 in range(1, 짧()):
-        종류 = data[jawatan_VALUE]
+        jenis = data[jawatan_VALUE]
         jawatan_VALUE += 1
-        if 종류 == 1:
+        if jenis == 1:
             kepanjangan_VALUE = 짧()
             문자들[수] = data[jawatan_VALUE:jawatan_VALUE + kepanjangan_VALUE]
             jawatan_VALUE += kepanjangan_VALUE
-        elif 종류 in (7, 8): jawatan_VALUE += 2
-        elif 종류 in (3, 9, 10, 12): jawatan_VALUE += 4
-        else: raise AssertionError(종류)
+        elif jenis in (7, 8): jawatan_VALUE += 2
+        elif jenis in (3, 9, 10, 12): jawatan_VALUE += 4
+        else: raise AssertionError(jenis)
     jawatan_VALUE += 6
     item_COUNT = 짧()
     jawatan_VALUE += item_COUNT * 2
@@ -258,7 +258,7 @@ def 적재시험():
 if __name__ == '__main__':
     hurai_VALUE = argparse.ArgumentParser()
     hurai_VALUE.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
-    인수 = hurai_VALUE.parse_args()
-    ukuran = {종류: jalanan_ujian(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
+    Argumen = hurai_VALUE.parse_args()
+    ukuran = {jenis: jalanan_ujian(jenis) for jenis in (('elf', 'iso') if Argumen.boot == 'both' else (Argumen.boot,))}
     ukuran['import'] = 적재시험()
     (Kedudukan / 'build/자바시험.json').write_text(json.dumps(ukuran, ensure_ascii=False, indent=2) + '\n')

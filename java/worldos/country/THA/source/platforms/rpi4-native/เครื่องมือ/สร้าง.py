@@ -35,7 +35,7 @@ def เรียกใช้งาน():
     ฟอนต์_ข้อมูล = (แสดง_ราก / 'vendor/terminal-font.bin').read_bytes()
     if len(ฟอนต์_ข้อมูล) != 65616 * 32 or hashlib.sha256(ฟอนต์_ข้อมูล).hexdigest() != ฟอนต์_ข้อมูล_c16c0f1c['sha256']:
         raise SystemExit('เทอร์มินัล ฟอนต์_ค่า ขนาด/SHA256 불일치')
-    ส่งออก_ตาราง = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.ข้อความออก', 'jshell_input': '셸입출력.입력', 'java_task': 'แก่นระบบ.작업', 'jfs_path_start': 'แฟ้มในหน่วยความจํา.พาธ_เริ่ม',
+    ส่งออก_ตาราง = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.ข้อความออก', 'jshell_input': '셸입출력.ป้อนค่า', 'java_task': 'แก่นระบบ.작업', 'jfs_path_start': 'แฟ้มในหน่วยความจํา.พาธ_เริ่ม',
                'jfs_path_byte': 'แฟ้มในหน่วยความจํา.พาธ_ไบต์', 'jfs_open': 'แฟ้มในหน่วยความจํา.เปิด',
                'jfs_read': 'แฟ้มในหน่วยความจํา.อ่าน', 'jfs_write': 'แฟ้มในหน่วยความจํา.เขียน',
                'jfs_seek': 'แฟ้มในหน่วยความจํา.กรอ_ตําแหน่ง', 'jfs_close': 'แฟ้มในหน่วยความจํา.ปิด',
@@ -58,7 +58,7 @@ def เรียกใช้งาน():
         if สัญลักษณ์_ค่า.startswith('jstream_') or สัญลักษณ์_ค่า.startswith('jnet_') and สัญลักษณ์_ค่า not in ('jnet_put', 'jnet_get'):
             ส่งออก_ตาราง[สัญลักษณ์_ค่า.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = ส่งออก_ตาราง.pop(สัญลักษณ์_ค่า)
     예제들 = ['public final class รวม { public static void จัดเตรียม() {']
-    for เส้นทาง in sorted((แสดง_ราก / '예제').iterdir()):
+    for เส้นทาง in sorted((แสดง_ราก / 'ตัวอย่าง').iterdir()):
         if เส้นทาง.is_file():
             예제들.append('ตัวแปลคําสั่ง.คงที่_แฟ้ม(%s, %s);' %
                 (json.dumps(เส้นทาง.name), json.dumps(เส้นทาง.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def เรียกใช้งาน():
         คลาส_พาธ = Path(작업경로)
         ดําเนินการ_คําสั่ง(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', คลาส_พาธ, '-sourcepath', คลาส_พาธ, '-d', คลาส_พาธ] + sorted((แสดง_ราก / 'รหัสต้นฉบับ').glob('*.java')) + [รุ่น_พาธ / 'รวม.java', รุ่น_พาธ / '예제꾸러미.java'])
-        # แฟ้ม·เชลล์·หน้าต่าง 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # แฟ้ม·เชลล์·หน้าต่าง 세션·통신과 Java หน้าจอ 합성 배열을 모두 수용한다.
         อาร์กิวเมนต์_อาร์เรย์ = ['sh', ที่เก็บ_ราก / 'compiler/미리번역.sh', '--entry', 'แก่นระบบ.เรียกใช้งาน', '--heap-words', '1048576', '-o', รุ่น_พาธ / 'kernel-java.c']
         for สัญลักษณ์_ค่า, เมธอด_รายการ in sorted(ส่งออก_ตาราง.items()):
             อาร์กิวเมนต์_อาร์เรย์ += ['--export', สัญลักษณ์_ค่า + '=' + เมธอด_รายการ]

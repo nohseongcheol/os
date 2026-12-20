@@ -7,9 +7,9 @@ import Yr_Ariannin.JArgOS.작업.Trefnwr;
 import Yr_Ariannin.JArgOS.system_ffeiliau.실행파일적재기;
 import Yr_Ariannin.JArgOS.system_ffeiliau.system_ffeiliau;
 import Yr_Ariannin.JArgOS.system_ffeiliau.ffeil_gwybodaeth;
-import Yr_Ariannin.JArgOS.cnewyllyn.하드웨어;
-import Yr_Ariannin.JArgOS.입력.입력관리자;
-import Yr_Ariannin.JArgOS.입력.입력사건;
+import Yr_Ariannin.JArgOS.cnewyllyn.caledwedd;
+import Yr_Ariannin.JArgOS.mewnbwn.입력관리자;
+import Yr_Ariannin.JArgOS.mewnbwn.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {
@@ -22,10 +22,10 @@ public final class 체계호출 {
     private final tudalen_rheolwr 쪽관리;
     private final Trefnwr Trefnwr;
     private final 실행파일적재기 적재기 = new 실행파일적재기();
-    private final 하드웨어 dyfais_VALUE;
+    private final caledwedd dyfais_VALUE;
     private final 입력관리자 입력관리;
 
-    public 체계호출(system_ffeiliau system_ffeiliau, tudalen_rheolwr 쪽관리, Trefnwr Trefnwr, 하드웨어 dyfais_VALUE, 입력관리자 입력관리) {
+    public 체계호출(system_ffeiliau system_ffeiliau, tudalen_rheolwr 쪽관리, Trefnwr Trefnwr, caledwedd dyfais_VALUE, 입력관리자 입력관리) {
         this.system_ffeiliau = system_ffeiliau;
         this.쪽관리 = 쪽관리;
         this.Trefnwr = Trefnwr;
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().Cau(서술자);
     }
 
-    public int symud_safle(Proses_VALUE 현재과정, int 서술자, int 거리, int prosiect_gwraidd) {
-        return 현재과정.파일서술자().symud_safle(서술자, 거리, prosiect_gwraidd);
+    public int symud_safle(Proses_VALUE 현재과정, int 서술자, int ffordd, int prosiect_gwraidd) {
+        return 현재과정.파일서술자().symud_safle(서술자, ffordd, prosiect_gwraidd);
     }
 
     public int 서술자복제(Proses_VALUE 현재과정, int 서술자) {
@@ -207,14 +207,14 @@ public final class 체계호출 {
         return Gweithredu_gorchymyn(현재과정, 실행파일, new String[0], new String[0]);
     }
 
-    public int Gweithredu_gorchymyn(Proses_VALUE 현재과정, byte[] 실행파일, String[] paramedr_arg, String[] 환경) {
+    public int Gweithredu_gorchymyn(Proses_VALUE 현재과정, byte[] 실행파일, String[] paramedr_arg, String[] amgylchedd) {
         실행파일적재기.llun llun_VALUE;
         try {
             llun_VALUE = 적재기.검사(실행파일);
         } catch (IllegalArgumentException Gwall) {
             return -8;
         }
-        if (paramedr_arg == null || 환경 == null || paramedr_arg.length > 16 || 환경.length > 16) {
+        if (paramedr_arg == null || amgylchedd == null || paramedr_arg.length > 16 || amgylchedd.length > 16) {
             return -7;
         }
         for (실행파일적재기.adran_VALUE adran_VALUE : llun_VALUE.구역들()) {
@@ -237,7 +237,7 @@ public final class 체계호출 {
                 쪽관리.ysgrifennu_beit_VALUE(현재과정.ADDRESS_lle(), adran_VALUE.ADDRESS() + INDEX, VALUE);
             }
         }
-        현재과정.실행문맥설정(llun_VALUE.cyfeiriad_cychwyn(), paramedr_arg, 환경);
+        현재과정.실행문맥설정(llun_VALUE.cyfeiriad_cychwyn(), paramedr_arg, amgylchedd);
         현재과정.파일서술자().실행시닫기();
         return 0;
     }

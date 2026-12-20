@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 import time
 
-위치 = Path(__file__).resolve().parents[1]
+flach = Path(__file__).resolve().parents[1]
 
 
 def 기다리기(검사, 설명, 제한=15):
@@ -18,7 +18,7 @@ def 기다리기(검사, 설명, 제한=15):
         if 결과:
             return 결과
         time.sleep(0.05)
-    raise AssertionError('시간 초과: ' + 설명)
+    raise AssertionError('czas 초과: ' + 설명)
 
 
 def 시험(종류):
@@ -29,8 +29,8 @@ def 시험(종류):
         Pòlét = ['qemu-system-i386', '-m', '64M', '-display', 'none', '-no-reboot',
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(감시경로) + ',server,nowait']
-        Pòlét += ['-kernel', str(위치 / 'build/kernel.elf')] if 종류 == 'elf' else [
-            '-cdrom', str(위치 / 'build/kernel.iso'), '-boot', 'd']
+        Pòlét += ['-kernel', str(flach / 'build/kernel.elf')] if 종류 == 'elf' else [
+            '-cdrom', str(flach / 'build/kernel.iso'), '-boot', 'd']
         # 직렬 클라이언트가 연결되기 전에 출력이 유실되지 않도록 CPU를 일시 정지한다.
         Pòlét += ['-S']
         과정 = subprocess.Popen(Pòlét, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -67,7 +67,7 @@ def 시험(종류):
 
             기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
             assert b'JAVA SELFTEST PASS' in 기록
-            assert '자바 기계어 커널 시작'.encode() in 기록
+            assert 'Java 기계어 커널 시작'.encode() in 기록
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')
@@ -81,7 +81,7 @@ def 시험(종류):
             명령시험('alloc\n', '구역 번호: 3')
             명령시험('free 0\n', '반환됨')
             명령시험('test\n', 'JAVA SELFTEST PASS')
-            명령시험('unknown\n', '알 수 없는 명령입니다')
+            명령시험('unknown\n', '알 lëczba 없는 명령입니다')
             명령시험('clear\n', 'jkoros> ')
 
             # GUI 자판과 동일한 PS/2 장치를 통해 명령을 주입한다.
@@ -109,4 +109,4 @@ def 시험(종류):
 
 if __name__ == '__main__':
     결과 = {종류: 시험(종류) for 종류 in ('elf', 'iso')}
-    (위치 / 'build/부팅시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    (flach / 'build/부팅시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

@@ -69,7 +69,7 @@ def Uruchom_2():
     sprzęt_LOG = json.loads((Pamięć_ścieżka/'micropython-bisect==3.3.3.json').read_text())
     assert sprzęt_LOG['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Nazwa, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,SEKUNDA_operand):\n return 가+SEKUNDA_operand\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import znak_plus\n', '검증꾸러미/계산.py': 'def znak_plus(가,SEKUNDA_operand):\n return 가+SEKUNDA_operand\n'}),
             ('jkoros-space', {'space%d.py' % identyfikator: 'WARTOŚĆ=1\n' for identyfikator in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         dane = test_pokrętło(Nazwa, 파일들)
@@ -120,7 +120,7 @@ def Uruchom_2():
         Wykonaj_polecenie('python -m pip list', 'micropython-bisect 3.3.3')
         Wykonaj_polecenie('pip install micropython-bisect==3.3.3 --port '+str(numer_portu), '이미 설치됨:')
         Wykonaj_polecenie('pip install jkoros-fixture==1.0 --port '+str(numer_portu), 'instalować_WARTOŚĆ 완료: jkoros-fixture')
-        Wykonaj_polecenie('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        Wykonaj_polecenie('python -c \'from 검증꾸러미 import znak_plus; print(znak_plus(20,22))\'', '\n42\n')
         Wykonaj_polecenie('pip install jkoros-syntax==1.0 --port '+str(numer_portu), 'pakiet błąd:', 1)
         Wykonaj_polecenie('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 błąd 보존")\'', '구문 błąd 보존')
         Upload_Files('공간시험.py', (Project_korzeń/'testy/PYTHON/pakiet_obszar_nazw_test.py').read_bytes())

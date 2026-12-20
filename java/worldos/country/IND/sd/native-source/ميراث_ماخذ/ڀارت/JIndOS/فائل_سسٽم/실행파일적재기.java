@@ -8,22 +8,22 @@ import java.util.List;
 /** ELF32 little-endian تعميل_ڪرڻ_حڪم 파일의 머리부와 적재 구역을 검증한다. */
 public final class 실행파일적재기 {
     public static final class سيڪشن_قدر {
-        private final int 종류;
+        private final int قسم;
         private final int جهنڊو_قدر;
         private final int پتو;
         private final int 파일위치;
         private final int سائيز;
 
-        سيڪشن_قدر(int 종류, int جهنڊو_قدر, int پتو, int 파일위치, int سائيز) {
-            this.종류 = 종류;
+        سيڪشن_قدر(int قسم, int جهنڊو_قدر, int پتو, int 파일위치, int سائيز) {
+            this.قسم = قسم;
             this.جهنڊو_قدر = جهنڊو_قدر;
             this.پتو = پتو;
             this.파일위치 = 파일위치;
             this.سائيز = سائيز;
         }
 
-        public int 종류() {
-            return 종류;
+        public int قسم() {
+            return قسم;
         }
 
         public int جهنڊو_قدر() {
@@ -79,34 +79,34 @@ public final class 실행파일적재기 {
         }
         List<سيڪشن_قدر> 구역들 = new ArrayList<سيڪشن_قدر>();
         for (int ابتدائي = 0; ابتدائي < 구역수; ابتدائي++) {
-            int 위치 = 구역표위치 + ابتدائي * سيڪشن_داخلا_سائيز;
-            int 종류 = 정수읽기(ڪوائف, 위치 + 4);
-            int جهنڊو_قدر = 정수읽기(ڪوائف, 위치 + 8);
-            int پتو = 정수읽기(ڪوائف, 위치 + 12);
-            int 파일위치 = 정수읽기(ڪوائف, 위치 + 16);
-            int سائيز = 정수읽기(ڪوائف, 위치 + 20);
-            if (سائيز < 0 || (종류 != 8 && ((long) 파일위치 + سائيز > ڪوائف.length || 파일위치 < 0))) {
+            int بيهڪ = 구역표위치 + ابتدائي * سيڪشن_داخلا_سائيز;
+            int قسم = 정수읽기(ڪوائف, بيهڪ + 4);
+            int جهنڊو_قدر = 정수읽기(ڪوائف, بيهڪ + 8);
+            int پتو = 정수읽기(ڪوائف, بيهڪ + 12);
+            int 파일위치 = 정수읽기(ڪوائف, بيهڪ + 16);
+            int سائيز = 정수읽기(ڪوائف, بيهڪ + 20);
+            if (سائيز < 0 || (قسم != 8 && ((long) 파일위치 + سائيز > ڪوائف.length || 파일위치 < 0))) {
                 throw new IllegalArgumentException("ELF سيڪشن_قدر ڪوائف 범위가 올바르지 않습니다.");
             }
-            구역들.add(new سيڪشن_قدر(종류, جهنڊو_قدر, پتو, 파일위치, سائيز));
+            구역들.add(new سيڪشن_قدر(قسم, جهنڊو_قدر, پتو, 파일위치, سائيز));
         }
         return new نقش(شروع_پتو, 구역들);
     }
 
-    private int 정수읽기(byte[] ڪوائف, int 위치) {
-        if (위치 < 0 || 위치 > ڪوائف.length - 4) {
+    private int 정수읽기(byte[] ڪوائف, int بيهڪ) {
+        if (بيهڪ < 0 || بيهڪ > ڪوائف.length - 4) {
             throw new IllegalArgumentException("ELF عدد_صحيح 범위를 벗어났습니다.");
         }
-        return (ڪوائف[위치] & 0xff)
-                | ((ڪوائف[위치 + 1] & 0xff) << 8)
-                | ((ڪوائف[위치 + 2] & 0xff) << 16)
-                | ((ڪوائف[위치 + 3] & 0xff) << 24);
+        return (ڪوائف[بيهڪ] & 0xff)
+                | ((ڪوائف[بيهڪ + 1] & 0xff) << 8)
+                | ((ڪوائف[بيهڪ + 2] & 0xff) << 16)
+                | ((ڪوائف[بيهڪ + 3] & 0xff) << 24);
     }
 
-    private int 짧은정수읽기(byte[] ڪوائف, int 위치) {
-        if (위치 < 0 || 위치 > ڪوائف.length - 2) {
+    private int 짧은정수읽기(byte[] ڪوائف, int بيهڪ) {
+        if (بيهڪ < 0 || بيهڪ > ڪوائف.length - 2) {
             throw new IllegalArgumentException("ELF 짧은 عدد_صحيح 범위를 벗어났습니다.");
         }
-        return (ڪوائف[위치] & 0xff) | ((ڪوائف[위치 + 1] & 0xff) << 8);
+        return (ڪوائف[بيهڪ] & 0xff) | ((ڪوائف[بيهڪ + 1] & 0xff) << 8);
     }
 }

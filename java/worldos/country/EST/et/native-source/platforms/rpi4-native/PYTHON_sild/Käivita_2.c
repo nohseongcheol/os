@@ -19,8 +19,8 @@ static mp_obj_t avama_Fail_objekt(size_t kaup_COUNT, const mp_obj_t *Argumendid,
 }
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, avama_Fail_objekt);
 
-mp_uint_t mp_hal_stdout_tx_strn(const char *Tekst, size_t 길이) {
-    intptr_t TULEMUS = 사용자호출(1, 1, (uintptr_t)Tekst, 길이, 0, 0, 0);
+mp_uint_t mp_hal_stdout_tx_strn(const char *Tekst, size_t pikkus) {
+    intptr_t TULEMUS = 사용자호출(1, 1, (uintptr_t)Tekst, pikkus, 0, 0, 0);
     return TULEMUS < 0 ? 0 : TULEMUS;
 }
 void mp_hal_stdout_tx_str(const char *string_andmed) { mp_hal_stdout_tx_strn(string_andmed, strlen(string_andmed)); }
@@ -33,8 +33,8 @@ void nlr_jump_fail(void *VALUE) {
 void abort(void) { nlr_jump_fail(NULL); }
 void gc_collect(void) { gc_collect_start(); gc_helper_collect_regs_and_stack(); gc_collect_end(); }
 mp_import_stat_t mp_import_stat(const char *RADA) {
-    intptr_t 종류 = 사용자호출(18, (uintptr_t)RADA, 0, 0, 0, 0, 0);
-    return 종류 == 2 ? MP_IMPORT_STAT_DIR : 종류 == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
+    intptr_t tüüp = 사용자호출(18, (uintptr_t)RADA, 0, 0, 0, 0, 0);
+    return tüüp == 2 ? MP_IMPORT_STAT_DIR : tüüp == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
 }
 mp_lexer_t *mp_lexer_new_from_file(qstr Fail_kirje_nimetus) {
     intptr_t Fail_pide = 사용자호출(3, (uintptr_t)qstr_str(Fail_kirje_nimetus), 0, 0, 0, 0, 0);
@@ -92,3 +92,5 @@ int kasutaja_START(int 미사용값) {
     }
     mp_deinit(); return Olek_VALUE;
 }
+
+extern __typeof__(kasutaja_START) user_start __attribute__((alias("kasutaja_START")));

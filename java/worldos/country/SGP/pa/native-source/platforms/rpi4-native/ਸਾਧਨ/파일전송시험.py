@@ -84,7 +84,7 @@ def ਚਲਾਓ_2():
             ਟੈਕਸਟ = ਸ਼ੈਲ('./인사.jar 세상')
             assert 'JAR ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼: 세상' in ਟੈਕਸਟ and 'exit 0' in ਟੈਕਸਟ, ਟੈਕਸਟ
             ਮਾਨਤਾ_ਵਿਵਰਨ['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct ਸਮੱਗਰੀ { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct ਸਮੱਗਰੀ ਕੀਮਤ = {합(10), 1.25}; if (ਕੀਮਤ.수 != 55 || ਕੀਮਤ.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = ਖੋਲੋ_ਲਿਖਤ_ਪੱਤਰ("cc.txt", ਪੜ੍ਹਨ_ਲਿਖਣ | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; ਲਿੱਖੋ_ਲਿਖਤ_ਪੱਤਰ_ਸਮੱਗਰੀ(문서, 인사, sizeof(인사)-1); ਬੰਦ_ਕਰੋ_ਲਿਖਤ_ਪੱਤਰ(문서); ਲਿੱਖੋ_ਲਿਖਤ_ਪੱਤਰ_ਸਮੱਗਰੀ(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct ਸਮੱਗਰੀ { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct ਸਮੱਗਰੀ ਕੀਮਤ = {합(10), 1.25}; if (ਕੀਮਤ.수 != 55 || ਕੀਮਤ.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int ਡੌਕੂਮੈਂਟ = ਖੋਲੋ_ਲਿਖਤ_ਪੱਤਰ("cc.txt", ਪੜ੍ਹਨ_ਲਿਖਣ | 없으면만들기 | 내용비우기, 0600); if (ਡੌਕੂਮੈਂਟ < 0) return 1; ਲਿੱਖੋ_ਲਿਖਤ_ਪੱਤਰ_ਸਮੱਗਰੀ(ਡੌਕੂਮੈਂਟ, 인사, sizeof(인사)-1); ਬੰਦ_ਕਰੋ_ਲਿਖਤ_ਪੱਤਰ(ਡੌਕੂਮੈਂਟ); ਲਿੱਖੋ_ਲਿਖਤ_ਪੱਤਰ_ਸਮੱਗਰੀ(1, 인사, sizeof(인사)-1); return 0; }\n'
             ਲਿਖਤ_ਪੱਤਰ_ਸਥਾਂਨਤਰ_ਸਬੰਧ.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             ਟੈਕਸਟ = ਸ਼ੈਲ('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in ਟੈਕਸਟ and 'exit 0' in ਟੈਕਸਟ, ਟੈਕਸਟ
             ਟੈਕਸਟ = ਸ਼ੈਲ('run 한글.elf'); assert 'CC NATIVE PASS' in ਟੈਕਸਟ and 'exit 0' in ਟੈਕਸਟ, ਟੈਕਸਟ

@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import Y_Deyrnas_Unedig.JGbrOS.기억공간.Cof_rheolwr;
 import Y_Deyrnas_Unedig.JGbrOS.기억공간.tudalen_rheolwr;
-import Y_Deyrnas_Unedig.JGbrOS.입력.입력사건;
+import Y_Deyrnas_Unedig.JGbrOS.mewnbwn.입력사건;
 import Y_Deyrnas_Unedig.JGbrOS.작업.Proses_VALUE;
 import Y_Deyrnas_Unedig.JGbrOS.체계호출.체계호출;
 import Y_Deyrnas_Unedig.JGbrOS.system_ffeiliau.실행파일적재기;
@@ -19,7 +19,7 @@ import Y_Deyrnas_Unedig.JGbrOS.Rhwydwaith_pentwr.Rhwydwaith_Offer;
 import Y_Deyrnas_Unedig.JGbrOS.Rhwydwaith_pentwr.Rhwydwaith_haen;
 import Y_Deyrnas_Unedig.JGbrOS.dyfais_VALUE.Cloc;
 import Y_Deyrnas_Unedig.JGbrOS.서술자.tasg_cyflwr_segment;
-import Y_Deyrnas_Unedig.JGbrOS.화면.nod_dangos;
+import Y_Deyrnas_Unedig.JGbrOS.Sgrin.nod_dangos;
 import Y_Deyrnas_Unedig.JGbrOS.system_ffeiliau.기본분할영역표;
 
 public final class 전체시험 {
@@ -126,7 +126,7 @@ public final class 전체시험 {
         dilysu(cnewyllyn_VALUE.체계호출().ffeil_rheoli(cnewyllyn_VALUE.첫과정(), 서술자, 2, 1) == 0, "Gweithredu_gorchymyn 시 Cau Gosodiadau");
         dilysu(cnewyllyn_VALUE.체계호출().Gweithredu_gorchymyn(cnewyllyn_VALUE.첫과정(), data, new String[] {"시험", "값"}, new String[] {"Iaith=Cymraeg"}) == 0, "ELF Gweithredu_gorchymyn llun_VALUE 적재");
         dilysu(cnewyllyn_VALUE.첫과정().실행시작주소() == 0x04001000, "Gweithredu_gorchymyn Gweithredu_2 ADDRESS 반영");
-        dilysu(cnewyllyn_VALUE.첫과정().실행인자().length == 2 && cnewyllyn_VALUE.첫과정().환경값().length == 1, "Gweithredu_gorchymyn 인자와 환경");
+        dilysu(cnewyllyn_VALUE.첫과정().실행인자().length == 2 && cnewyllyn_VALUE.첫과정().환경값().length == 1, "Gweithredu_gorchymyn 인자와 amgylchedd");
         dilysu(!cnewyllyn_VALUE.첫과정().파일서술자().technoleg_gwybodaeth_agor(서술자), "Gweithredu_gorchymyn 시 서술자 Cau");
         dilysu(cnewyllyn_VALUE.쪽관리().바이트읽기(cnewyllyn_VALUE.첫과정().ADDRESS_lle(), 0x04002000) == 0, "빈 data adran_VALUE 영 ymgychwyn");
     }
@@ -142,7 +142,7 @@ public final class 전체시험 {
 
     private static void 하드웨어시험(호스트하드웨어 dyfais_VALUE) {
         dyfais_VALUE.ysgrifennu_porth_beit(0x3f8, 0xab);
-        dilysu(dyfais_VALUE.포트바이트읽기(0x3f8) == 0xab, "포트 I_O 경계");
+        dilysu(dyfais_VALUE.포트바이트읽기(0x3f8) == 0xab, "포트 I_O ffin");
         dilysu(dyfais_VALUE.직렬기록().contains("JGbrOS"), "직렬 LOG_rhes");
     }
 
@@ -207,9 +207,9 @@ public final class 전체시험 {
     }
 
     private static void 화면과시계시험() {
-        nod_dangos 화면 = new nod_dangos();
-        화면.Allbwn("가나\n다");
-        dilysu(화면.문자(0, 0) == '가' && 화면.문자(0, 1) == '다', "문자 화면 Allbwn");
+        nod_dangos Sgrin = new nod_dangos();
+        Sgrin.Allbwn("가나\n다");
+        dilysu(Sgrin.문자(0, 0) == '가' && Sgrin.문자(0, 1) == '다', "문자 Sgrin Allbwn");
         Cloc Cloc = new Cloc(100);
         for (int INDEX = 0; INDEX < 10; INDEX++) {
             Cloc.틱();

@@ -53,7 +53,7 @@ public final class 국가실행기 {
     }
     static String хэш_файл(Path Жол_2) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] деректер = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(Жол_2)) { for (int ұзындық_мән; (ұзындық_мән = 입력.read(деректер)) >= 0;) 계산.update(деректер,0,ұзындық_мән); }
+        try (InputStream Кіріс = Files.newInputStream(Жол_2)) { for (int ұзындық_мән; (ұзындық_мән = Кіріс.read(деректер)) >= 0;) 계산.update(деректер,0,ұзындық_мән); }
         return хэш_Мәтін(계산.digest());
     }
     static String хэш_Мәтін(byte[] деректер) {
@@ -76,14 +76,14 @@ public final class 국가실행기 {
     static void шығарып_алу(Path Мұрағат_мән, Path тағайындау_мән) throws Exception {
         for (String Аты : 명령출력(Arrays.asList("tar","-tzf",Мұрағат_мән.toString())).split("\n")) 내부경로(тағайындау_мән, Аты);
         for (String Жол : 명령출력(Arrays.asList("tar","-tvzf",Мұрағат_мән.toString())).split("\n"))
-            if (!Жол.isEmpty() && Жол.charAt(0) != '-' && Жол.charAt(0) != 'd') throw new IOException("сыртқы_мән 링크 또는 특수 파일을 포함한 의존성");
+            if (!Жол.isEmpty() && Жол.charAt(0) != '-' && Жол.charAt(0) != 'd') throw new IOException("сыртқы_мән 링크 또는 Арнайы 파일을 포함한 의존성");
         Files.createDirectories(тағайындау_мән);
         int күй_мән = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",Мұрағат_мән.toString(),"-C",тағайындау_мән.toString()).inheritIO().start().waitFor();
         if (күй_мән != 0) throw new IOException("의존성 Мұрағат_мән шығарылым_Жад қате_мән");
     }
-    static void 호출(Path 작업경로, Path Құралдар, List<String> Аргументтер, Map<String,String> 환경) throws Exception {
+    static void 호출(Path 작업경로, Path Құралдар, List<String> Аргументтер, Map<String,String> Қоршам) throws Exception {
         List<String> Команда = new ArrayList<>(Arrays.asList("python3", Құралдар.toString())); Команда.addAll(Аргументтер);
-        ProcessBuilder орындау_пәрмен = new ProcessBuilder(Команда).directory(작업경로.toFile()).inheritIO(); орындау_пәрмен.environment().putAll(환경);
+        ProcessBuilder орындау_пәрмен = new ProcessBuilder(Команда).directory(작업경로.toFile()).inheritIO(); орындау_пәрмен.environment().putAll(Қоршам);
         int күй_мән = орындау_пәрмен.start().waitFor(); if (күй_мән != 0) throw new IOException("Құралдар қате_мән: " + Құралдар + " (" + күй_мән + ")");
     }
     @SuppressWarnings("unchecked")
@@ -104,40 +104,40 @@ public final class 국가실행기 {
         if (!хэш_файл(Мұрағат_мән).equals(기대해시)) throw new IOException("의존성 SHA-256 불일치");
         Path 표식 = көз_дарақ.resolve(".vendor-sha256");
         if (!Files.isRegularFile(표식) || !Files.readString(표식).trim().equals(기대해시)) { шығарып_алу(Мұрағат_мән, көз_дарақ); Files.writeString(표식,기대해시 + "\n"); }
-        Map<String,String> 환경 = new HashMap<>(System.getenv());
+        Map<String,String> Қоршам = new HashMap<>(System.getenv());
         Path ipConfig = null;
-        if (환경.containsKey("IP_CONFIG")) ipConfig = Paths.get(환경.get("IP_CONFIG")).toAbsolutePath().normalize();
+        if (Қоршам.containsKey("IP_CONFIG")) ipConfig = Paths.get(Қоршам.get("IP_CONFIG")).toAbsolutePath().normalize();
         else for (Path parent = жоба_түбір; parent != null; parent = parent.getParent()) {
             if (Files.isRegularFile(parent.resolve("ip.conf"))) { ipConfig = parent.resolve("ip.conf"); break; }
         }
         if (ipConfig == null) ipConfig = көз_дарақ.resolve("ip.conf");
         if (!Files.isRegularFile(ipConfig)) throw new IOException("Missing ip.conf: " + ipConfig);
-        환경.put("IP_CONFIG", ipConfig.toString());
-        if (Arrays.asList("run","desktop","test-system").contains(Әрекет) && !환경.containsKey("QEMU_AARCH64")) {
+        Қоршам.put("IP_CONFIG", ipConfig.toString());
+        if (Arrays.asList("run","desktop","test-system").contains(Әрекет) && !Қоршам.containsKey("QEMU_AARCH64")) {
             Path бағдарлама_іске_қосу_құралы = ресурс_мән.resolve("host/qemu"), 실행기표식 = ресурс_мән.resolve("host/.qemu-sha256");
             String іске_қосу_құралы_хэш = (String)Баптаулар.get("qemu_sha256");
             if (!Files.isRegularFile(бағдарлама_іске_қосу_құралы) || !Files.isRegularFile(실행기표식) || !Files.readString(실행기표식).trim().equals(іске_қосу_құралы_хэш)) {
                 Path іске_қосу_құралы_Мұрағат = ресурс_мән.resolve("qemu-host.tar.gz"); if (!хэш_файл(іске_қосу_құралы_Мұрағат).equals(іске_қосу_құралы_хэш)) throw new IOException("QEMU SHA-256 불일치");
                 шығарып_алу(іске_қосу_құралы_Мұрағат,ресурс_мән.resolve("host")); Files.writeString(실행기표식,іске_қосу_құралы_хэш + "\n");
             }
-            환경.put("QEMU_AARCH64",бағдарлама_іске_қосу_құралы.toString());
+            Қоршам.put("QEMU_AARCH64",бағдарлама_іске_қосу_құралы.toString());
         }
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); Collections.sort(소유파일들);
         for (String Аты : 소유파일들) { 계산.update(Аты.getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(내부경로(көз_дарақ,Аты))); }
         계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
         String көз_хэш = хэш_Мәтін(계산.digest()); Path 빌드표식 = ядро_мән.resolve("build/worldos-source.sha256");
         if (Әрекет.equals("build") || !Files.isRegularFile(빌드표식) || !Files.readString(빌드표식).trim().equals(көз_хэш)) {
-            호출(ядро_мән,내부경로(ядро_мән,(String)Баптаулар.get("builder")),Collections.emptyList(),환경);
+            호출(ядро_мән,내부경로(ядро_мән,(String)Баптаулар.get("builder")),Collections.emptyList(),Қоршам);
             Files.writeString(빌드표식,көз_хэш + "\n");
         }
         List<String> 추가인수 = new ArrayList<>(Arrays.asList(Аргументтер).subList(1,Аргументтер.length));
         if (Әрекет.equals("run") || Әрекет.equals("desktop")) {
             if (Әрекет.equals("desktop")) 추가인수.add(0,"--desktop");
-            호출(ядро_мән,내부경로(ядро_мән,(String)Баптаулар.get("runner")),추가인수,환경);
-        } else if (Әрекет.equals("image")) 호출(ядро_мән,내부경로(ядро_мән,(String)Баптаулар.get("image_builder")),추가인수,환경);
+            호출(ядро_мән,내부경로(ядро_мән,(String)Баптаулар.get("runner")),추가인수,Қоршам);
+        } else if (Әрекет.equals("image")) 호출(ядро_мән,내부경로(ядро_мән,(String)Баптаулар.get("image_builder")),추가인수,Қоршам);
         else if (Әрекет.equals("test-system")) {
             추가인수.add(0,жоба_түбір.toString()); 추가인수.add(0,"--edition");
-            호출(ядро_мән,내부경로(ядро_мән,(String)Баптаулар.get("system_tester")),추가인수,환경);
+            호출(ядро_мән,내부경로(ядро_мән,(String)Баптаулар.get("system_tester")),추가인수,Қоршам);
         }
     }
 }

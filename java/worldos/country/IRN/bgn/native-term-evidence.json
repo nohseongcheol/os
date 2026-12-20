@@ -38,5 +38,110 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "خطا",
+      "크기": "اندازه",
+      "파일": "فایل",
+      "도구": "وسایللان",
+      "취소": "کنسیل",
+      "파일명": "فایلئ_نام",
+      "값": "اندازه_گ",
+      "설명": "توضیح",
+      "암호": "چیهر_گال_یا_پاسورد",
+      "언어": "زبان",
+      "판번호": "نخسه",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_زبان"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "اندازه گ",
+      "mw/redirect-value"
+    ],
+    "도구": [
+      "وسایللان",
+      "mw/toolbox"
+    ],
+    "설명": [
+      "توضیح",
+      "mw/listfiles_description"
+    ],
+    "암호": [
+      "چیهر گال یا پاسورد",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "زبان",
+      "mw/pagelang-language"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "فایلئ نام",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "نخسه",
+      "mw/version-software-version"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_زبان",
+      "subject_role": "언어",
+      "attestation": [
+        "زبان",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

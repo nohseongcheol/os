@@ -38,8 +38,8 @@ static void 진단(const char *말,unsigned 값) {
     char 숫자[12];unsigned 수=0;do{숫자[수++]='0'+값%10;값/=10;}while(값);
     while(수)보드글자쓰기(숫자[--수]);보드글자쓰기(10);
 }
-static assh_status_t 기억마련(void *자료,void **주소,size_t 크기,enum assh_alloc_type_e 종류) {
-    (void)자료;(void)종류;
+static assh_status_t 기억마련(void *자료,void **주소,size_t 크기,enum assh_alloc_type_e achʼ) {
+    (void)자료;(void)achʼ;
     if(!크기){원격해제(*주소);*주소=0;return ASSH_OK;}
     void *새주소=원격재할당(*주소,크기);
     if(!새주소)return ASSH_ERR_MEM;*주소=새주소;return ASSH_OK;
@@ -48,8 +48,8 @@ static assh_status_t 난수준비(struct assh_context_s *자료,const struct ass
     (void)자료;(void)씨앗;unsigned char 시험[32];int 결과=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
     return 결과?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *자료,uint8_t *결과,size_t 길이,uint_fast8_t 종류) {
-    (void)자료;(void)종류;if(길이>65536)return ASSH_ERR_CRYPTO;
+static assh_status_t 난수받기(struct assh_context_s *자료,uint8_t *결과,size_t 길이,uint_fast8_t achʼ) {
+    (void)자료;(void)achʼ;if(길이>65536)return ASSH_ERR_CRYPTO;
     return 원격난수(결과,길이)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *자료){(void)자료;}
@@ -100,8 +100,8 @@ static int 셸준비(void) {
     int 결과=망주소묶기(창구,0,22);if(!결과)결과=연결기다리기(창구);
     if(결과<0){통신닫기(창구);return 결과;}듣는곳=창구;return 0;
 }
-uintptr_t 보드원격제어(uintptr_t 종류,uintptr_t 동작) {
-    if(종류==1)return(uint32_t)원격화면제어(동작);
+uintptr_t 보드원격제어(uintptr_t achʼ,uintptr_t 동작) {
+    if(achʼ==1)return(uint32_t)원격화면제어(동작);
     if(동작==0){연결닫기();if(듣는곳>=0)통신닫기(듣는곳);듣는곳=-1;return 0;}
     if(동작==1){시작오류=셸준비();return(uint32_t)시작오류;}
     return(uint32_t)(듣는곳>=0?1:시작오류);

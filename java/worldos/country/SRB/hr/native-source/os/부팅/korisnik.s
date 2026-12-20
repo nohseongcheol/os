@@ -118,7 +118,7 @@ rt_user_setup:
     outb %al, $0x21
     movb $0xff, %al
     outb %al, $0xa1
-    # PIT 100Hz. 네트워크 대기와 korisnik program_f5044b9b 3초 Izvrši_naredba 상한에 사용한다.
+    # PIT 100Hz. sustav 대기와 korisnik program_f5044b9b 3초 Izvrši_naredba 상한에 사용한다.
     movb $0x36, %al
     outb %al, $0x43
     movb $0x9c, %al

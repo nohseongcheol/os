@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         선언 = '\n'.join('int ਕੀਮਤ{} = {};'.format(ਅਨੁਕ੍ਰਮਣਿਕਾ, ਅਨੁਕ੍ਰਮਣਿਕਾ) for ਅਨੁਕ੍ਰਮਣਿਕਾ in range(270))
         덧셈 = '+'.join('ਕੀਮਤ{}'.format(ਅਨੁਕ੍ਰਮਣਿਕਾ) for ਅਨੁਕ੍ਰਮਣਿਕਾ in range(270))
         self.자바대조('public class 시험 { public static int ਚਲਾਓ_2() {' + 선언 +
-                    'ਕੀਮਤ_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'ਕੀਮਤ269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [

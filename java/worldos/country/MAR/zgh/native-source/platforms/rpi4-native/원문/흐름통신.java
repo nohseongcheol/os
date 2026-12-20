@@ -3,7 +3,7 @@
 public final class 흐름통신 {
     static int[] 상태 = new int[16], 창구 = new int[16], 짝 = new int[16], 상대창구 = new int[16], 대기 = new int[16], 묶임 = new int[16];
     static int[] 앞 = new int[16], 수 = new int[16], 자료 = new int[16 * 1024];
-    static int 다음 = 50000;
+    static int ⵓⴹⴼⵉⵕ = 50000;
     static int 확인(int 열린파일번호) { return 열린파일번호 >= 40 && 열린파일번호 < 56 && 상태[열린파일번호 - 40] != 0 ? 열린파일번호 - 40 : -1; }
     static boolean 사용중(int 접속번호) { for (int 반복자리 = 0; 반복자리 < 16; 반복자리++) if (상태[반복자리] != 0 && 묶임[반복자리] != 0 && 창구[반복자리] == 접속번호) return true; return false; }
     public static int 만들기() {
@@ -14,7 +14,7 @@ public final class 흐름통신 {
         int 반복자리 = 확인(열린파일번호); if (반복자리 < 0) return -9;
         if (통신주소 != 0 && 통신주소 != 0x7f000001) return -99;
         if (상태[반복자리] != 1 || 접속번호 < 0 || 접속번호 > 65535) return -22;
-        if (접속번호 == 0) { do { 접속번호 = 다음++; if (다음 > 65535) 다음 = 50000; } while (사용중(접속번호)); }
+        if (접속번호 == 0) { do { 접속번호 = ⵓⴹⴼⵉⵕ++; if (ⵓⴹⴼⵉⵕ > 65535) ⵓⴹⴼⵉⵕ = 50000; } while (사용중(접속번호)); }
         if (사용중(접속번호)) return -98; 창구[반복자리] = 접속번호; 묶임[반복자리] = 1; 상태[반복자리] = 2; return 0;
     }
     public static int 듣기(int 열린파일번호, int 연결대기한도) { int 반복자리 = 확인(열린파일번호); if (반복자리 < 0) return -9; if (상태[반복자리] != 2 || 연결대기한도 < 1) return -22; 상태[반복자리] = 3; return 0; }
@@ -43,7 +43,7 @@ public final class 흐름통신 {
     }
     public static int 창구읽기(int 열린파일번호) { int 반복자리 = 확인(열린파일번호); return 반복자리 < 0 ? -9 : 창구[반복자리]; }
     public static int 상대창구읽기(int 열린파일번호) { int 반복자리 = 확인(열린파일번호); return 반복자리 < 0 ? -9 : 상대창구[반복자리]; }
-    public static int 닫기(int 열린파일번호) {
+    public static int ⵔⴳⵍ(int 열린파일번호) {
         int 반복자리 = 확인(열린파일번호); if (반복자리 < 0) return -9;
         if (상태[반복자리] == 3) for (int 안쪽자리 = 0; 안쪽자리 < 16; 안쪽자리++) if (대기[안쪽자리] == 반복자리 + 1) { if (짝[안쪽자리] >= 0) 짝[짝[안쪽자리]] = -1; 상태[안쪽자리] = 대기[안쪽자리] = 묶임[안쪽자리] = 0; }
         if (짝[반복자리] >= 0) 짝[짝[반복자리]] = -1; 상태[반복자리] = 묶임[반복자리] = 수[반복자리] = 대기[반복자리] = 0; return 0;

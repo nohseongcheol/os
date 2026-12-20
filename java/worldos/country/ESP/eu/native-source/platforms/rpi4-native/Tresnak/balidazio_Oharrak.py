@@ -24,7 +24,7 @@ def Exekutatu_2():
         상대경로 = 'report.json' if Izena == 'boot' else Izena+'/report.json'
         datuak = json.loads((balidazio_bide_izen/상대경로).read_text())
         if not datuak.get('passed') or datuak.get('kernel_sha256') != nukleo_hash:
-            raise SystemExit('현재 커널에 대한 성공 기록이 필요합니다: '+상대경로)
+            raise SystemExit('현재 커널에 대한 arrakasta 기록이 필요합니다: '+상대경로)
         기록들[Izena] = {'passed': True, 'report': 상대경로}
     txeke_izen = json.loads((balidazio_bide_izen/'naming/report.json').read_text())
     if not txeke_izen['passed'] or not txeke_izen['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -49,21 +49,21 @@ def Exekutatu_2():
     if sorted(크기검사['resolutions']) != [[640,480],[1920,1080]]:
         raise SystemExit('두 해상도의 모서리 Tamaina 조절 시험 필요')
     if not 예제검사.get('swing_example_korean_input_button_label_and_close') or 예제검사['examples_executed'] != 13:
-        raise SystemExit('Euskara Swing 창을 포함한 예제 13개 시험 필요')
+        raise SystemExit('Euskara Swing 창을 포함한 adibide 13개 시험 필요')
     if sorted(txeke_bereizmen['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
         raise SystemExit('640×480, 1280×720, 1920×1080 benetako_datuak 화면 시험 필요')
     if 자바검사['korean_library_sha256'] != hash_fitxategi(Project_erro/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 ATZERA_balio 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java 시험 ATZERA_balio 라이브러리가 바뀌었습니다.')
     for Izena in ('한국어통신시험','한국어예외시험'):
         if not any(sarrera_balio['name']==Izena and sarrera_balio.get('openjdk_output_equal') for sarrera_balio in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+Izena)
     salbuespen_Zerrenda = sorted(Bide_izena.stem for Bide_izena in (Project_erro/'한국어자바/Euskara/자체').glob('*salbuespen.java'))
     salbuespen_LOG = (balidazio_bide_izen/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for Izena in salbuespen_Zerrenda:
-        if '\n'+Izena+'\n' not in salbuespen_LOG: raise SystemExit('salbuespen sortu·잡기·설명 시험 필요: '+Izena)
+        if '\n'+Izena+'\n' not in salbuespen_LOG: raise SystemExit('salbuespen sortu·잡기·Deskribapena 시험 필요: '+Izena)
     명세 = json.loads((Project_erro/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != hash_fitxategi(Project_erro/'dist/jkoros-native-rpi4.img'):
-        raise SystemExit('배포 irudi_balio hash_fitxategi 불일치')
+        raise SystemExit('Banaketa irudi_balio hash_fitxategi 불일치')
     with zipfile.ZipFile(str(Project_erro/'dist/jkoros-native-rpi4-boot.zip')) as multzo:
         if hashlib.sha256(multzo.read('kernel8.img')).hexdigest() != nukleo_hash:
             raise SystemExit('부팅 ZIP nukleo_balio 불일치')

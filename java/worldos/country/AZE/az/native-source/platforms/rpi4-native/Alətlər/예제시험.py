@@ -16,7 +16,7 @@ from 예제되돌림서버 import 되돌림서버
 from icra_etmək_əmr import Project_kök
 
 
-def test_언어(Dil,되돌림서버항목,ölçü_verilənlər):
+def test_Dil(Dil,되돌림서버항목,ölçü_verilənlər):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));파일전송접속번호=임시자원.getsockname()[1]
     Proses=subprocess.Popen(['python3',str(Project_kök/'Alətlər/icra_etmək_əmr.py'),'--desktop','--network','--port','0','--ftp-port',str(파일전송접속번호)],
@@ -100,20 +100,20 @@ def test_언어(Dil,되돌림서버항목,ölçü_verilənlər):
         ad_cədvəl={'java':'JAVA','c':'C','python':'PYTHON'}[Dil]
         예상파일=ad_cədvəl+' FAYL: 한글 verilənlər 😀\n'
         if Dil=='java':
-            icra_etmək_əmr('javac 출력예제.java','Compiled:');icra_etmək_əmr('java 출력예제','JAVA 출력: 안녕하세요 😀')
+            icra_etmək_əmr('javac 출력예제.java','Compiled:');icra_etmək_əmr('java 출력예제','JAVA çıxış: 안녕하세요 😀')
             icra_etmək_əmr('javac 파일예제.java','Compiled:');icra_etmək_əmr('java 파일예제',예상파일)
             icra_etmək_əmr('java 네트워크예제 {} {}'.format(되돌림서버항목.TCP_port,되돌림서버항목.UDP_port),'JAVA 네트워크 yoxlamaq: TCP UDP 한글')
             qrafik_elementlər_əmr='java 그래픽예제'
         elif Dil=='c':
-            for Ad,전달값,예상결과 in [('출력','', 'C 출력: 안녕하세요 😀'),('FAYL','',예상파일),
+            for Ad,전달값,예상결과 in [('çıxış','', 'C çıxış: 안녕하세요 😀'),('FAYL','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.UDP_port),'C 네트워크 yoxlamaq: UDP 한글')]:
-                icra_etmək_əmr('cc '+Ad+'예제.c -o icra_etmək_əmr','Compiled native ARM64 ELF:')
+                icra_etmək_əmr('cc '+Ad+'illüstrasiya.c -o icra_etmək_əmr','Compiled native ARM64 ELF:')
                 icra_etmək_əmr('./icra_etmək_əmr'+전달값,예상결과)
             icra_etmək_əmr('cc 그래픽예제.c -o icra_etmək_əmr','Compiled native ARM64 ELF:');qrafik_elementlər_əmr='./icra_etmək_əmr'
         else:
-            for Ad,전달값,예상결과 in [('출력','','PYTHON 출력: 안녕하세요 😀'),('FAYL','',예상파일),
+            for Ad,전달값,예상결과 in [('çıxış','','PYTHON çıxış: 안녕하세요 😀'),('FAYL','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.UDP_port),'PYTHON 네트워크 yoxlamaq: UDP 한글')]:
-                icra_etmək_əmr('python '+Ad+'예제.py'+전달값,예상결과)
+                icra_etmək_əmr('python '+Ad+'illüstrasiya.py'+전달값,예상결과)
             qrafik_elementlər_əmr='python 그래픽예제.py'
         Başla_rəsm=Başla_OFFSET(qrafik_elementlər_əmr)
         Mətn=수신하기('그림을 확인한 GERİ_VALUE Enter를 누르세요.\r\n'.encode(),Başla_rəsm)
@@ -130,7 +130,7 @@ def test_언어(Dil,되돌림서버항목,ölçü_verilənlər):
         assert 'exit 0' in 수신하기(b'jkoros-native> ',Başla_rəsm)
         if Dil=='java':
             Başla_pəncərə=Başla_OFFSET('java 창예제')
-            수신하기('GUI 예제 Hazırla: 창예제'.encode(),Başla_pəncərə)
+            수신하기('GUI illüstrasiya Hazırla: 창예제'.encode(),Başla_pəncərə)
             def klikləmə_VALUE(가로,Şaquli_yerinə_qoymaq):
                 for düymə in (1,0):müştəri.sendall(struct.pack('>BBHH',5,düymə,가로,Şaquli_yerinə_qoymaq))
             time.sleep(.3)
@@ -176,7 +176,7 @@ def İcra_Et():
     try:
         with 되돌림서버() as 되돌림서버항목:
             for Dil in ('java','c','python'):
-                test_언어(Dil,되돌림서버항목,ölçü_verilənlər);yoxlama_hesabat['languages'].append(Dil)
+                test_Dil(Dil,되돌림서버항목,ölçü_verilənlər);yoxlama_hesabat['languages'].append(Dil)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert 되돌림서버항목.수신됨==[(sahə_VALUE,verilənlər.encode()) for sahə_VALUE,verilənlər in 예상결과],되돌림서버항목.수신됨
             yoxlama_hesabat['host_network_payloads']=[{'protocol':sahə_VALUE,'text':verilənlər.decode()} for sahə_VALUE,verilənlər in 되돌림서버항목.수신됨]

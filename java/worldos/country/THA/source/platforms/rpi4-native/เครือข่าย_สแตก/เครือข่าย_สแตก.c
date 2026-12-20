@@ -309,3 +309,20 @@ int 응답시험읽기(unsigned รายการ_ค่า) {
     통신망살피기();
     return รายการ_ค่า == 0 ? การตอบ_สถานะ : รายการ_ค่า == 1 ? (int)เวลาตอบสนอง : รายการ_ค่า == 2 ? (int)การตอบ_ลําดับ : -22;
 }
+
+extern __typeof__(จัดเตรียม_เครือข่าย) network_init __attribute__((alias("จัดเตรียม_เครือข่าย")));
+extern __typeof__(ชั้น_หมายเลขพอร์ต) net_peer_port __attribute__((alias("ชั้น_หมายเลขพอร์ต")));
+extern __typeof__(ปิด_เครือข่าย) net_close __attribute__((alias("ปิด_เครือข่าย")));
+extern __typeof__(รับ_เดตาแกรม) net_recvfrom __attribute__((alias("รับ_เดตาแกรม")));
+extern __typeof__(สุทธิ_ชั้น_อีเมล) net_peer_address __attribute__((alias("สุทธิ_ชั้น_อีเมล")));
+extern __typeof__(สุทธิ_ผูก) net_bind __attribute__((alias("สุทธิ_ผูก")));
+extern __typeof__(สุทธิ_ยอมรับ) net_accept __attribute__((alias("สุทธิ_ยอมรับ")));
+extern __typeof__(สุทธิ_รอการติดต่อ) net_listen __attribute__((alias("สุทธิ_รอการติดต่อ")));
+extern __typeof__(สุทธิ_เชื่อมต่อ) net_connect __attribute__((alias("สุทธิ_เชื่อมต่อ")));
+extern __typeof__(ส่ง_เดตาแกรม) net_sendto __attribute__((alias("ส่ง_เดตาแกรม")));
+extern __typeof__(เครือข่าย_หมายเลขพอร์ต) net_port __attribute__((alias("เครือข่าย_หมายเลขพอร์ต")));
+extern __typeof__(통신끝점만들기) net_socket __attribute__((alias("통신끝점만들기")));
+extern __typeof__(통신망살피기) network_poll __attribute__((alias("통신망살피기")));
+extern __typeof__(통신쓰기) net_write __attribute__((alias("통신쓰기")));
+extern __typeof__(통신읽기) net_read __attribute__((alias("통신읽기")));
+extern __typeof__(통신주소재사용) net_reuse __attribute__((alias("통신주소재사용")));

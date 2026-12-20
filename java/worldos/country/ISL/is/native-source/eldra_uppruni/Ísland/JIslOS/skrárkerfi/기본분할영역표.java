@@ -8,17 +8,17 @@ import java.util.List;
 /** DOS MBR의 네 sjálfgildi 분할 영역을 읽는다. */
 public final class 기본분할영역표 {
     public static final class sneið_VALUE {
-        private final int 종류;
+        private final int stíll;
         private final long Opna_hluti;
         private final long hluti_COUNT;
 
-        sneið_VALUE(int 종류, long Opna_hluti, long hluti_COUNT) {
-            this.종류 = 종류;
+        sneið_VALUE(int stíll, long Opna_hluti, long hluti_COUNT) {
+            this.stíll = stíll;
             this.Opna_hluti = Opna_hluti;
             this.hluti_COUNT = hluti_COUNT;
         }
 
-        public int 종류() { return 종류; }
+        public int stíll() { return stíll; }
         public long Opna_hluti() { return Opna_hluti; }
         public long hluti_COUNT() { return hluti_COUNT; }
     }
@@ -31,11 +31,11 @@ public final class 기본분할영역표 {
         List<sneið_VALUE> NIÐURSTAÐA = new ArrayList<sneið_VALUE>();
         for (int INDEX = 0; INDEX < 4; INDEX++) {
             int Staðsetning = 446 + INDEX * 16;
-            int 종류 = 첫구역[Staðsetning + 4] & 0xff;
+            int stíll = 첫구역[Staðsetning + 4] & 0xff;
             long Keyra_2 = 작은순서정수(첫구역, Staðsetning + 8);
             long Stærð = 작은순서정수(첫구역, Staðsetning + 12);
-            if (종류 != 0 && Stærð != 0) {
-                NIÐURSTAÐA.add(new sneið_VALUE(종류, Keyra_2, Stærð));
+            if (stíll != 0 && Stærð != 0) {
+                NIÐURSTAÐA.add(new sneið_VALUE(stíll, Keyra_2, Stærð));
             }
         }
         return Collections.unmodifiableList(NIÐURSTAÐA);

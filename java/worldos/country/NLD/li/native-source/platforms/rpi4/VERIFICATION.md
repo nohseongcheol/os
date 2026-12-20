@@ -8,7 +8,7 @@
 
 ## 배포물
 
-| Besjtandj | Gruutde(바이트) | 설명 |
+| Besjtandj | Gruutde(바이트) | Besjrieving |
 |---|---:|---|
 | `dist/jkoros-rpi4-system.img.gz` | 1,218,093,871 | 압축 시스템 이미지; 해제 후 1,475,747,840 바이트 |
 | `dist/jkoros-user.img.gz` | 18,761,147 | 빈 사용자 자료 이미지; 해제 후 4 GiB |
@@ -18,7 +18,7 @@
 
 해시는 [SHA256SUMS](dist/SHA256SUMS)에 기록했다. 두 압축 이미지 모두 끝까지 해제하여 원본 이미지의 SHA256과 일치함을 확인했다. [압축 검증 기록](build/verification/compression.json)
 
-ARM64 게스트에서 직접 확인한 버전은 OpenJDK/Javac 25.0.4, Python 3.14.7, GCC 15.2.0이다. Pi 커널은 6.18.52-0-rpi, QEMU 검증 커널은 6.18.53-0-virt다. 서명 검증한 Alpine 패키지 501개로 구성했으며, [패키지 목록](dist/packages.lock.json)과 [원본 출처](dist/sources.lock.json)를 제공한다.
+ARM64 게스트에서 직접 확인한 버전은 OpenJDK/Javac 25.0.4, Python 3.14.7, GCC 15.2.0이다. Pi 커널은 6.18.52-0-rpi, QEMU 검증 커널은 6.18.53-0-virt다. 서명 검증한 Alpine 패키지 501개로 구성했으며, [패키지 lies](dist/packages.lock.json)과 [원본 출처](dist/sources.lock.json)를 제공한다.
 
 ## 통과한 검사
 
@@ -27,7 +27,7 @@ ARM64 게스트에서 직접 확인한 버전은 OpenJDK/Javac 25.0.4, Python 3.
 | 호스트 컴파일러 시험 19개 | 기존 AOT 회귀 시험, `.class` 직접 입력, OpenJDK ELF 실행기, JAR 의존성, 상속·리플렉션·람다·스레드·리소스, Paad 이동, 실패 시 기존 출력 보존 | [compiler-tests.log](build/compiler-tests.log) |
 | Pi 이미지 구조 | MBR 경계, FAT 부팅 파티션, Pi 펌웨어, ARM64 커널, Pi 4 DTB, initramfs, SquashFS 및 해시 | [image.json](build/verification/image.json) |
 | ARM64 JDK/JRE | 아카이브 해시와 ELF 아키텍처 검사, 부팅 후 두 런타임의 실제 실행 | [런타임 기록](dist/java-runtimes.json), [seed.log](build/verification/seed.log) |
-| 첫 부팅 | Laeze 전용 시스템, Java Besjtandj·유니코드·예외·객체·스레드·HTTP/TCP·자식 프로세스, Swing, CJK·아랍어·데바나가리 글꼴, Python Besjtandj·스레드·소켓·가상환경·pip, GCC pthread | [seed.log](build/verification/seed.log) |
+| 첫 부팅 | Laeze 전용 시스템, Java Besjtandj·유니코드·예외·객체·스레드·HTTP/TCP·자식 프로세스, Swing, CJK·아랍어·데바나가리 Booksjtaaftiep, Python Besjtandj·스레드·소켓·가상환경·pip, GCC pthread | [seed.log](build/verification/seed.log) |
 | ARM64 실행 Besjtandj 생성 | 게스트의 javac/GCC로 Java 프로그램을 ELF 실행기로 묶고 JRE를 동봉; 유효한 JAVA_HOME 없이 실행 성공 | [seed.log](build/verification/seed.log) |
 | 재부팅 복원 | 사용자 자료, `/etc` Insjtèllinge, `/usr/local/bin` 프로그램, APK로 설치한 tree, pip 패키지, Besjtandj 삭제 정보, 소유권, sudo, Java 실행 Besjtandj 유지 | [restore.log](build/verification/restore.log) |
 | 오프라인 홈 이동 | 기존 환경을 사용하지 않는 유지보수 부팅에서 `/user` 전체를 새 ext4 이미지에 `cp -a`로 복사 | [migrate.log](build/verification/migrate.log) |
@@ -36,36 +36,36 @@ ARM64 게스트에서 직접 확인한 버전은 OpenJDK/Javac 25.0.4, Python 3.
 
 네 차례 부팅은 모두 QEMU `virt`, ARM64 Cortex-A72 TCG, RAM 2 GiB, vCPU 2개 환경에서 종료 코드 0으로 통과했다. [전체 부팅 결과와 로그 해시](build/verification/boot.json)
 
-QEMU 가상 NIC의 DHCP 주소 취득도 확인했다. HTTP/TCP 시험은 루프백 통신이며 외부 인터넷이나 Pi Wi-Fi의 검증 결과로 해석하면 안 된다. Swing은 Xvfb에서 실행했고, [화면 캡처](build/verification/swing.png)에서 한글·일본어·아랍어·힌디어 문자열이 표시되는 것을 확인했다.
+QEMU 가상 NIC의 DHCP 주소 취득도 확인했다. HTTP/TCP 시험은 루프백 통신이며 외부 인터넷이나 Pi Wi-Fi의 검증 결과로 해석하면 안 된다. Swing은 Xvfb에서 실행했고, [Sjirm 캡처](build/verification/swing.png)에서 한글·일본어·아랍어·힌디어 문자열이 표시되는 것을 확인했다.
 
 ## 구현 범위와 남은 검증
 
 ### QEMU 그래픽 실행 보완
 
-터미널 전용 실행에서 `인사.java`가 Swing 창을 만들 때 발생한 `HeadlessException`을 해결하기 위해 `make run`과 `make run-console`을 추가했다. 그래픽 실행은 bochs 가상 GPU, USB 키보드·태블릿, Xorg, 로컬 VNC를 사용한다. QEMU 전용 initramfs가 필요한 드라이버를 기존 루트 파일시스템에서 로딩한다. 배포 시스템 이미지와 base-id는 변경하지 않아 기존 사용자 자료 이미지를 계속 사용할 수 있다.
+터미널 전용 실행에서 `인사.java`가 Swing 창을 만들 때 발생한 `HeadlessException`을 해결하기 위해 `make run`과 `make run-console`을 추가했다. 그래픽 실행은 bochs 가상 GPU, USB 키보드·태블릿, Xorg, 로컬 VNC를 사용한다. QEMU 전용 initramfs가 필요한 드라이버를 기존 루트 파일시스템에서 로딩한다. 배포 시스템 이미지와 base-id는 변경하지 않아 기존 사용자 자료 이미지를 계속 사용할 nómmer 있다.
 
 실제 Xorg/VNC 화면에서 한국어 Java 작업마당, Swing 시험 창, 기존 이미지의 `인사.java` 창을 표시했다. VNC를 통한 USB 마우스 클릭과 키보드 입력이 Swing 이벤트로 전달되는 것도 확인했다. 종료 시 시스템 OverlayFS와 자료 파일시스템의 Laeze 전용 전환을 확인했다. 이번 시험은 Xvfb를 사용하지 않는다.
 
-- [그래픽 시험 결과](build/verification/desktop.json)
+- [그래픽 시험 autkoms](build/verification/desktop.json)
 - [그래픽 시험 로그](build/verification/desktop.log)
-- [키보드·마우스 시험 화면](build/verification/desktop-input.png)
-- [인사 예제 화면](build/verification/desktop-greeting.png)
-- [수정한 예제 원문의 화면 없는 실행 결과](build/verification/headless-example.log)
+- [키보드·마우스 시험 Sjirm](build/verification/desktop-input.png)
+- [인사 예제 Sjirm](build/verification/desktop-greeting.png)
+- [수정한 예제 원문의 Sjirm 없는 실행 autkoms](build/verification/headless-example.log)
 
 원문 예제에는 `GraphicsEnvironment.isHeadless()` 분기를 추가했다. 화면이 없는 환경에서는 Besjtandj·문자·스레드 기능을 실행하고 안내를 출력한다. 사용자 홈의 기존 원문을 자동 교체하지는 않는다. 향후 이미지 빌드에는 udev의 `add` 이벤트를 명시적으로 발생시키는 수정도 반영된다.
 
-### 한글 입력·글꼴 보완
+### 한글 입력·Booksjtaaftiep 보완
 
 `make test-korean`으로 실제 Xorg/VNC 화면의 Swing 입력창과 xterm에서 Ctrl+Space 전환 및 두벌식 키 입력을 시험했다. 양쪽에서 `한글 입력`을 조합했고 UTF-8 파일의 내용과 일치했다. 시험은 별도 사용자 자료 이미지에서 실행했으며 정상 종료 시 두 파일시스템의 Laeze 전용 전환을 확인했다.
 
-터미널 글꼴 진단에서 영문 DejaVu Sans Mono와 한글 Noto Sans Mono CJK KR의 실제 Besjtandj 로딩을 확인했다. 한글용으로 요청한 글꼴이 영문 전용 글꼴로 대체되던 Fontconfig 규칙의 우선순위도 수정했다. 화면 캡처에서 한글·영문 표시, Java 작업마당의 확대된 글꼴과 안티앨리어싱을 확인했다.
+터미널 Booksjtaaftiep 진단에서 영문 DejaVu Sans Mono와 한글 Noto Sans Mono CJK KR의 실제 Besjtandj 로딩을 확인했다. 한글용으로 요청한 글꼴이 영문 전용 글꼴로 대체되던 Fontconfig 규칙의 우선순위도 수정했다. Sjirm 캡처에서 한글·영문 표시, Java 작업마당의 확대된 글꼴과 안티앨리어싱을 확인했다.
 
 수정은 QEMU 전용 initramfs를 통해 사용자 시스템 변경분에 적용하며 배포 기본 이미지와 base-id는 유지한다. 기존 Besjtandj 백업, 동일 수정의 반복 적용 방지, 손상된 수정 Besjtandj 및 다른 base-id 거부, 사용자 입력기 Insjtèllinge 병합에 대한 호스트 시험 4개도 통과했다. 원래 사용자 자료 이미지 `build/manual-user.img`는 시험에 사용하지 않았다.
 
-- [한글 입력·글꼴 시험 결과](build/verification/korean.json)
-- [입력·실제 글꼴 로딩 로그](build/verification/korean.log)
-- [Swing·터미널 한글 화면](build/verification/korean-desktop.png)
-- [Java 작업마당 글꼴 화면](build/verification/korean-workbench.png)
+- [한글 입력·Booksjtaaftiep 시험 autkoms](build/verification/korean.json)
+- [입력·실제 Booksjtaaftiep 로딩 로그](build/verification/korean.log)
+- [Swing·터미널 한글 Sjirm](build/verification/korean-desktop.png)
+- [Java 작업마당 Booksjtaaftiep Sjirm](build/verification/korean-workbench.png)
 - [Insjtèllinge 보존 시험](build/verification/desktop-update-tests.log)
 
 ### 남은 범위

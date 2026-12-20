@@ -34,7 +34,7 @@ public final class 고급기술결합장치 {
         System.arraycopy(쓸자료, 0, data, adran_INDEX * adran_newid_maint, adran_newid_maint);
     }
 
-    public void 지우기() {
+    public void Dileu() {
         if (darllen_yn_unig_VALUE) {
             throw new IllegalStateException("Darllen 전용 장치입니다.");
         }

@@ -40,8 +40,8 @@ def Jalan():
         while penanda not in 출력결과:
             if time.monotonic() > tamat_Ofset: raise RuntimeError('UART timeout: ' + 출력결과.decode('utf-8', 'replace'))
             for 누름값, _ in 준비선택기.select(0.1):
-                조각 = 누름값.fileobj.read(4096)
-                if 조각: 출력결과.extend(조각)
+                serpih = 누름값.fileobj.read(4096)
+                if serpih: 출력결과.extend(serpih)
             if b'PANIC:' in 출력결과 or b'FAIL ' in 출력결과: raise RuntimeError(출력결과.decode('utf-8', 'replace'))
             if Proses.poll() is not None: raise RuntimeError('QEMU exited: ' + 출력결과.decode('utf-8', 'replace'))
         return bytes(출력결과)

@@ -28,13 +28,13 @@ class 되돌림서버:
         자신.ທີຊີພີ_ຜອດ=자신.ການເຊື່ອມຕໍ່_ຄວບຄຸມ.server_address[1];자신.ຢູດີພີ_ຜອດ=자신.전문제어.server_address[1]
 
     def __enter__(자신):
-        for 서버 in (자신.ການເຊື່ອມຕໍ່_ຄວບຄຸມ,자신.전문제어):
-            작업가닥=threading.Thread(target=서버.serve_forever,kwargs={'poll_interval':.1},daemon=True)
+        for ເຊີຟເວີ in (자신.ການເຊື່ອມຕໍ່_ຄວບຄຸມ,자신.전문제어):
+            작업가닥=threading.Thread(target=ເຊີຟເວີ.serve_forever,kwargs={'poll_interval':.1},daemon=True)
             작업가닥.start();자신.작업가닥들.append(작업가닥)
         return 자신
 
     def __exit__(자신,*ຂໍ້ພິສູດ_ການຈັດຄ່າຮອບວຽນ):
-        for 서버 in (자신.ການເຊື່ອມຕໍ່_ຄວບຄຸມ,자신.전문제어):서버.shutdown();서버.server_close()
+        for ເຊີຟເວີ in (자신.ການເຊື່ອມຕໍ່_ຄວບຄຸມ,자신.전문제어):ເຊີຟເວີ.shutdown();ເຊີຟເວີ.server_close()
         for 작업가닥 in 자신.작업가닥들:작업가닥.join(timeout=1)
 
 

@@ -251,3 +251,11 @@ void 終端熱鍵(unsigned 已按下值){if(已按下值==1)創建條目();if(�
     if(動作==3){重繪();return 0;}終端條目=&窗口列列表[輸出結果];if(!終端條目->是否存活中)return 0;
     if(動作==4)清空內容();if(動作==5||動作==6){unsigned 上一個項目=按鈕列;終端指針(動作==5?8:16,0,0);按鈕列=上一個項目;}return 1;
 }
+
+extern __typeof__(板終端) board_terminal __attribute__((alias("板終端")));
+extern __typeof__(終端位元組) terminal_byte __attribute__((alias("終端位元組")));
+extern __typeof__(終端字形) terminal_glyph __attribute__((alias("終端字形")));
+extern __typeof__(終端待處理) terminal_pending __attribute__((alias("終端待處理")));
+extern __typeof__(終端指針) terminal_pointer __attribute__((alias("終端指針")));
+extern __typeof__(終端熱鍵) terminal_hotkey __attribute__((alias("終端熱鍵")));
+extern __typeof__(終端輸入模式) terminal_input_mode __attribute__((alias("終端輸入模式")));

@@ -42,9 +42,9 @@ class sprejeti_sprejemati_prejeti_prejemati_tok:
         자신.남은자료 = b""
         자신.Zaženi = operacijski_sistem.ticks_ms()
 
-    def 정확히읽기(자신, 길이):
+    def 정확히읽기(자신, dolžina):
         podatki = bytearray()
-        while len(podatki) < 길이:
+        while len(podatki) < dolžina:
             if operacijski_sistem.ticks_ms() - 자신.Zaženi > 90000:
                 raise ValueError("sveženj 중계 odgovor čas_VALUE 초과")
             if not 자신.남은자료:
@@ -57,7 +57,7 @@ class sprejeti_sprejemati_prejeti_prejemati_tok:
                     continue
                 if not 자신.남은자료:
                     raise ValueError("sveženj 전송이 중간에 끝났습니다.")
-            element_COUNT = min(길이 - len(podatki), len(자신.남은자료))
+            element_COUNT = min(dolžina - len(podatki), len(자신.남은자료))
             podatki.extend(자신.남은자료[:element_COUNT])
             자신.남은자료 = 자신.남은자료[element_COUNT:]
             operacijski_sistem.sleep_ms(0)
@@ -95,10 +95,10 @@ def prenos(zahteva, številka_vrat):
         머리 = tok_VALUE.정확히읽기(8)
         if 머리[:4] != b"JKP1":
             raise ValueError("sveženj Prenos_VALUE primer_VALUE 불일치")
-        길이 = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
-        if 길이 > 8192:
+        dolžina = (머리[4] << 24) | (머리[5] << 16) | (머리[6] << 8) | 머리[7]
+        if dolžina > 8192:
             raise ValueError("sveženj 명세가 너무 큽니다.")
-        명세 = json.loads(tok_VALUE.정확히읽기(길이).decode())
+        명세 = json.loads(tok_VALUE.정확히읽기(dolžina).decode())
         if "error" in 명세:
             raise ValueError(명세["error"])
         if not 1 <= len(명세["files"]) <= 16:
@@ -150,11 +150,11 @@ def namesti_VALUE(zahteva, številka_vrat):
             부분들 = POT.split("/")
             for 수 in range(2, len(부분들)):
                 Imenik_VALUE = "/".join(부분들[:수])
-                종류 = operacijski_sistem.path_kind(Imenik_VALUE)
-                if 종류 == 0:
+                vrsta = operacijski_sistem.path_kind(Imenik_VALUE)
+                if vrsta == 0:
                     operacijski_sistem.mkdir(Imenik_VALUE)
                     만든폴더.append(Imenik_VALUE)
-                elif 종류 != 2:
+                elif vrsta != 2:
                     raise ValueError("Imenik_VALUE 경로에 파일이 있습니다: " + Imenik_VALUE)
             만든파일.append(POT)
             pisati_LOG(POT, podatki)

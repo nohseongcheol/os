@@ -236,7 +236,7 @@ def 적재시험():
             laawol = mooftordu_njaru / (innde + '.class'); laawol.write_bytes(keɓe)
             naatnugol_njaru.append(innde + '.class=' + str(laawol))
         seto_njaru = mooftordu_njaru / 'build/java-files.bin'
-        subprocess.run([sys.executable, str(위치 / '도구/자바파일묶기.py'), '-o', str(seto_njaru)] + naatnugol_njaru, check=True)
+        subprocess.run([sys.executable, str(위치 / 'Kuuruɗum/자바파일묶기.py'), '-o', str(seto_njaru)] + naatnugol_njaru, check=True)
         subprocess.run(['as', '--32', '-o', str(mooftordu_njaru / 'user.o'), str(위치 / '부팅/kuutoro.s')], cwd=str(mooftordu_njaru), check=True)
         aaluude_njaru = mooftordu_njaru / 'kernel.elf'
         subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/jokkere_lelngo.ld'), '-o', str(aaluude_njaru),

@@ -15,15 +15,15 @@ public final class 파일보존 {
     }
     static boolean tšekk_tabel() {
         for (int Fail = 0; Fail < 8; Fail++) {
-            int 길이 = 0;
+            int pikkus = 0;
             for (int 칸 = 0; 칸 < 64; 칸++) Mälu_failisüsteem.Nimi_2[칸] = Fail_tabel[Fail * 72 + 칸];
-            while (길이 < 64 && Mälu_failisüsteem.Nimi_2[길이] != 0) 길이++;
-            if (길이 == 0) continue;
-            if (!Mälu_failisüsteem.tšekk_nimetus(Mälu_failisüsteem.Nimi_2, 길이)
+            while (pikkus < 64 && Mälu_failisüsteem.Nimi_2[pikkus] != 0) pikkus++;
+            if (pikkus == 0) continue;
+            if (!Mälu_failisüsteem.tšekk_nimetus(Mälu_failisüsteem.Nimi_2, pikkus)
                 || tabel_täisarv(Fail * 72 + 64) < 0 || tabel_täisarv(Fail * 72 + 64) > 16384) return false;
             for (int esikaamera_VALUE = 0; esikaamera_VALUE < Fail; esikaamera_VALUE++) {
-                boolean 같음 = Fail_tabel[esikaamera_VALUE * 72 + 길이] == 0;
-                for (int 칸 = 0; 칸 < 길이; 칸++) if (Fail_tabel[esikaamera_VALUE * 72 + 칸] != Mälu_failisüsteem.Nimi_2[칸]) 같음 = false;
+                boolean 같음 = Fail_tabel[esikaamera_VALUE * 72 + pikkus] == 0;
+                for (int 칸 = 0; 칸 < pikkus; 칸++) if (Fail_tabel[esikaamera_VALUE * 72 + 칸] != Mälu_failisüsteem.Nimi_2[칸]) 같음 = false;
                 if (같음) return false;
             }
         }
@@ -70,9 +70,9 @@ public final class 파일보존 {
             SMS_terminal.Kirjutamine("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         salvesti_ühendus.infotehnoloogia_Aktiivne_9e72441a = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { SMS_terminal.Kirjutamine("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int esimene = 보존본검사(0), teine = 보존본검사(1);
+        if (esimene < 0 && teine < 0) { SMS_terminal.Kirjutamine("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = esimene >= teine ? 0 : 1; 세대번호 = esimene >= teine ? esimene : teine;
         if (Koormus(현재보존본) < 0) {
             SMS_terminal.Kirjutamine("STORE read failed; halted to preserve files\n"); seade_VALUE.정지();
         }

@@ -23,7 +23,7 @@ void *memset(void *جێمەبەست_نرخ, int نرخ, size_t 바이트수) {
 }
 int putchar(int 문자) { unsigned char نرخ = 문자; return write(1, &نرخ, 1) == 1 ? نرخ : EOF; }
 int puts(const char *رست_نرخ) {
-    size_t درێژی_نرخ = strlen(رست_نرخ), 위치 = 0;
-    while (위치 < درێژی_نرخ) { ssize_t 결과 = write(1, رست_نرخ + 위치, درێژی_نرخ - 위치); if (결과 <= 0) return EOF; 위치 += 결과; }
+    size_t درێژی_نرخ = strlen(رست_نرخ), شوێن = 0;
+    while (شوێن < درێژی_نرخ) { ssize_t ئەنجام = write(1, رست_نرخ + شوێن, درێژی_نرخ - شوێن); if (ئەنجام <= 0) return EOF; شوێن += ئەنجام; }
     return putchar('\n') == EOF ? EOF : 0;
 }

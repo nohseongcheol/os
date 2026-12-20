@@ -1,19 +1,19 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** ARM64 մեքենա 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
+/** ARM64 մեքենա սահման. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class տախտակ {
     public static native int 표시화소읽기(int 가로, int Ուղղահայաց_դիրք);
-    public static native void գրել_ցուցադրել_փիքսել(int 가로, int Ուղղահայաց_դիրք, int 색);
-    public static native int հետեւում(int 종류, int Գործողություն);
+    public static native void գրել_ցուցադրել_փիքսել(int 가로, int Ուղղահայաց_դիրք, int գույն);
+    public static native int հետեւում(int տեսակ, int Գործողություն);
     public static native void վերջացնել_հեռակա_հրաման(int վիճակ_արժեք);
     public static native void 원격대기(int վիճակ_արժեք);
     public static native void 직렬쓰기(int արժեք);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int միլիվայրկյան();
     public static native int պրոցեսոր_թույլտվություն_մակարդակ();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int Ուղղահայաց_դիրք, int 색);
+    public static native void 화면점(int 가로, int Ուղղահայաց_դիրք, int գույն);
     public static native void կասեցնել_պրոցեսոր();
     public static native int Կերտի_ր_խնդիր(int դասիչ);
     public static native int խնդիր_վիճակ(int դասիչ);

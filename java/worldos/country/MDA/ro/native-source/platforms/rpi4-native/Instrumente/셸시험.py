@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""propriu 커널의 shell, 프로세스 I_O, Unicode GUI 터미널을 real_date raspi4b에서 시험."""
+"""propriu 커널의 shell, 프로세스 I_O, Unicode GUI 터미널을 real_date raspi4b에서 Teste."""
 import hashlib
 import json
 from pathlib import Path
@@ -25,8 +25,8 @@ def Pornește():
             while marcaj not in date:
                 if time.monotonic()>termina_un_apel_OFFSET or Proces.poll() is not None: raise AssertionError('UART timeout/exit: '+date.decode('utf-8','replace'))
                 for 누름값,_ in 준비살피미.select(.1):
-                    조각=누름값.fileobj.read(4096)
-                    if 조각: date.extend(조각); transcriere.extend(조각)
+                    crâmpei=누름값.fileobj.read(4096)
+                    if crâmpei: date.extend(crâmpei); transcriere.extend(crâmpei)
                 if b'PANIC:' in date or b'FAIL ' in date: raise AssertionError(date)
             return date.decode('utf-8','replace').replace('\r\n','\n')
         def trimite(date, marcaj=b'jkoros-native> '):
@@ -72,11 +72,11 @@ def Pornește():
             shell('echo recovered | wc -c','10\n')
             shell("python -c 'import jkoros; print(jkoros.read("+'"/작업/program_f5044b9b.txt"'+"))'",'456','exit 0')
             shell('cd /; javac Hello.java','Compiled:','exit 0')
-            shell('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Fișier('/작업/자바.txt')
+            shell('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Fișier('/작업/Java.txt')
             shell('cd 작업; echo "echo script > executare_KR" > Comandă.sh; echo "false || echo recovered >> executare_KR" >> Comandă.sh; sh Comandă.sh')
             assert Fișier('executare_KR')==b'script\nrecovered\n'
             shell('rm executare_KR; echo "exit 7" > ieși_program.sh; sh ieși_program.sh; echo $?','7\n')
-            shell('rm ieși_program.sh Comandă.sh program_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            shell('rm ieși_program.sh Comandă.sh program_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             validare_raport['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             shell('echo history-proof','history-proof')
             KR=trimite(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert KR.count('history-proof')>=2, KR

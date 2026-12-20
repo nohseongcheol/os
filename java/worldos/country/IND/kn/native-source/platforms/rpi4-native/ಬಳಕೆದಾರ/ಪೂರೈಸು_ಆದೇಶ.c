@@ -11,3 +11,5 @@ int ಬಳಕೆದಾರ_ಆರಂಭಿಸು(int 전달값) {
 }
 void *memset(void *ಡೇಟಾ_ಹುದ್ದೆ, int ಮೌಲ್ಯ, size_t 항목수) { unsigned char *ಗಮ್ಯಸ್ಥಾನ_ಡೇಟಾ = ಡೇಟಾ_ಹುದ್ದೆ; while (항목수--) *ಗಮ್ಯಸ್ಥಾನ_ಡೇಟಾ++ = ಮೌಲ್ಯ; return ಡೇಟಾ_ಹುದ್ದೆ; }
 void *memcpy(void *ಗಮ್ಯಸ್ಥಾನ_ಡೇಟಾ, const void *ಸ್ಟ್ರಿಂಗ್_ಡೇಟಾ, size_t 항목수) { unsigned char *첫째값 = ಗಮ್ಯಸ್ಥಾನ_ಡೇಟಾ; const unsigned char *둘째값 = ಸ್ಟ್ರಿಂಗ್_ಡೇಟಾ; while (항목수--) *첫째값++ = *둘째값++; return ಗಮ್ಯಸ್ಥಾನ_ಡೇಟಾ; }
+
+extern __typeof__(ಬಳಕೆದಾರ_ಆರಂಭಿಸು) user_start __attribute__((alias("ಬಳಕೆದಾರ_ಆರಂಭಿಸು")));

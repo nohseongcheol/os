@@ -21,7 +21,7 @@ public final class ມືຖື_ຄ່າ {
     public static native void ກະ_ກຽມ_ຜູ້ໃຊ້_ແອັບ();
     public static native void ຜູ້ໃຊ້_ລ້າງ_ສາລະບານ();
     public static native int ແລ່ນ_ຜູ້ໃຊ້_ແອັບ(int ເຂົ້າໃນ_ອີເມວ, int 스택주소);
-    public static native int 밀리초();
+    public static native int ມິນລີວິນາທີ();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

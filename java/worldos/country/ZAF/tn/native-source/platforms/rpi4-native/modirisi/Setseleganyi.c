@@ -3,7 +3,7 @@
 #include "파일규약.h"
 #define 편집용량 16384
 static unsigned char SMS[편집용량],dirolola_tshedimosetso[편집용량],복사자료[편집용량],결과자료[1024];
-static int boleele_Boleng,tshupane_Boleng,맨위,왼쪽,변경됨,tsenya_8e07c86f,dirolola_boleele,위쪽,dirolola_Diphetogo,되돌림있음,leloko_boleele,사용량,열수=68,행수=19;
+static int boleele_Boleng,tshupane_Boleng,맨위,Molema,변경됨,tsenya_8e07c86f,dirolola_boleele,위쪽,dirolola_Diphetogo,되돌림있음,leloko_boleele,사용량,열수=68,행수=19;
 static char faele_tsenyo_leina[64],Taelo[128],batla_tsenyo[128];
 static const char *알림문="NORMAL  i:insert  :w:save  :q:quit";
 static unsigned sa_letile_taetsi;
@@ -14,27 +14,27 @@ static void 글내보내기(const char *dikwalwa_tshedimosetso){while(*dikwalwa_
 static void 수치(unsigned 개수){char 둘째값[12];int 순번=0;do{둘째값[순번++]='0'+개수%10;개수/=10;}while(개수);while(순번)baete_tshedimosetso(둘째값[--순번]);}
 static void sutisa_Boleng(int 행위치,int 열위치){글내보내기("\033[");수치(행위치);baete_tshedimosetso(';');수치(열위치);baete_tshedimosetso('H');}
 static int 이전항목(int 자료위치){if(자료위치){자료위치--;while(자료위치>0&&(SMS[자료위치]&192)==128)자료위치--;}return 자료위치;}
-static int 다음(int 자료위치){if(자료위치<boleele_Boleng){자료위치++;while(자료위치<boleele_Boleng&&(SMS[자료위치]&192)==128)자료위치++;}return 자료위치;}
+static int E_e_Latelang(int 자료위치){if(자료위치<boleele_Boleng){자료위치++;while(자료위치<boleele_Boleng&&(SMS[자료위치]&192)==128)자료위치++;}return 자료위치;}
 static int dirisa(int 자료위치){while(자료위치>0&&SMS[자료위치-1]!='\n')자료위치--;return 자료위치;}
 static int kgaola_Baya_ka_Tekatekanyo(int 자료위치){while(자료위치<boleele_Boleng&&SMS[자료위치]!='\n')자료위치++;return 자료위치;}
-static int 너비(unsigned khoutuletshwao){return khoutuletshwao>=196?2:1;}
-static int Kholomo(int 자료위치){int khoutuletshwao=0;for(int 순번=dirisa(자료위치);순번<자료위치;순번=다음(순번))khoutuletshwao+=SMS[순번]=='\t'?4-khoutuletshwao%4:너비(SMS[순번]);return khoutuletshwao;}
+static int Bophara(unsigned khoutuletshwao){return khoutuletshwao>=196?2:1;}
+static int Kholomo(int 자료위치){int khoutuletshwao=0;for(int 순번=dirisa(자료위치);순번<자료위치;순번=E_e_Latelang(순번))khoutuletshwao+=SMS[순번]=='\t'?4-khoutuletshwao%4:Bophara(SMS[순번]);return khoutuletshwao;}
 static void lefelotlholo(void){for(int 순번=0;순번<boleele_Boleng;순번++)dirolola_tshedimosetso[순번]=SMS[순번];dirolola_boleele=boleele_Boleng;위쪽=tshupane_Boleng;dirolola_Diphetogo=변경됨;되돌림있음=1;}
 static void 바이트지우기(int 출발위치,int 도착위치){lefelotlholo();for(int 순번=도착위치;순번<boleele_Boleng;순번++)SMS[출발위치+순번-도착위치]=SMS[순번];boleele_Boleng-=도착위치-출발위치;tshupane_Boleng=출발위치;변경됨=1;}
 static int 덧붙이기(const unsigned char *dikwalwa_tshedimosetso,int 개수){if(개수>편집용량-boleele_Boleng){알림문="File full (16384 bytes)";return 0;}lefelotlholo();for(int 순번=boleele_Boleng-1;순번>=tshupane_Boleng;순번--)SMS[순번+개수]=SMS[순번];for(int 순번=0;순번<개수;순번++)SMS[tshupane_Boleng+순번]=dikwalwa_tshedimosetso[순번];boleele_Boleng+=개수;tshupane_Boleng+=개수;변경됨=1;return 1;}
-static void Tsepamo_3b2f88eb(int 차이){int 열위치=Kholomo(tshupane_Boleng),자료위치=dirisa(tshupane_Boleng);if(차이<0){if(!자료위치)return;자료위치=dirisa(자료위치-1);}else{자료위치=kgaola_Baya_ka_Tekatekanyo(자료위치);if(자료위치==boleele_Boleng)return;자료위치++;}int khoutuletshwao=0;while(자료위치<boleele_Boleng&&SMS[자료위치]!='\n'&&khoutuletshwao<열위치){khoutuletshwao+=SMS[자료위치]=='\t'?4-khoutuletshwao%4:너비(SMS[자료위치]);자료위치=다음(자료위치);}tshupane_Boleng=자료위치;}
+static void Tsepamo_3b2f88eb(int 차이){int 열위치=Kholomo(tshupane_Boleng),자료위치=dirisa(tshupane_Boleng);if(차이<0){if(!자료위치)return;자료위치=dirisa(자료위치-1);}else{자료위치=kgaola_Baya_ka_Tekatekanyo(자료위치);if(자료위치==boleele_Boleng)return;자료위치++;}int khoutuletshwao=0;while(자료위치<boleele_Boleng&&SMS[자료위치]!='\n'&&khoutuletshwao<열위치){khoutuletshwao+=SMS[자료위치]=='\t'?4-khoutuletshwao%4:Bophara(SMS[자료위치]);자료위치=E_e_Latelang(자료위치);}tshupane_Boleng=자료위치;}
 static void 화면그리기(void){
     if(tshupane_Boleng>boleele_Boleng)tshupane_Boleng=boleele_Boleng;if(맨위>tshupane_Boleng)맨위=dirisa(tshupane_Boleng);맨위=dirisa(맨위);
     int 행위치=0;for(int 순번=맨위;순번<tshupane_Boleng;순번++)if(SMS[순번]=='\n')행위치++;
     while(행위치>=행수-1){맨위=kgaola_Baya_ka_Tekatekanyo(맨위);if(맨위<boleele_Boleng)맨위++;행위치--;}
-    int 열위치=Kholomo(tshupane_Boleng);if(열위치<왼쪽)왼쪽=열위치;if(열위치-왼쪽>=열수-1)왼쪽=열위치-열수+2;
+    int 열위치=Kholomo(tshupane_Boleng);if(열위치<Molema)Molema=열위치;if(열위치-Molema>=열수-1)Molema=열위치-열수+2;
     글내보내기("\033[?25l");int 자료위치=맨위;
     for(int 반환값=0;반환값<행수-1;반환값++){
         sutisa_Boleng(반환값+1,1);글내보내기("\033[0m\033[2K");int khoutuletshwao=0,그려진상태=0;
         if(자료위치>=boleele_Boleng&&반환값>행위치){글내보내기("\033[90m~\033[0m");continue;}
         while(자료위치<boleele_Boleng&&SMS[자료위치]!='\n'){
-            int 다음위치=다음(자료위치),너비값=SMS[자료위치]=='\t'?4-khoutuletshwao%4:너비(SMS[자료위치]);
-            if(khoutuletshwao>=왼쪽&&khoutuletshwao-왼쪽+너비값<열수){
+            int 다음위치=E_e_Latelang(자료위치),너비값=SMS[자료위치]=='\t'?4-khoutuletshwao%4:Bophara(SMS[자료위치]);
+            if(khoutuletshwao>=Molema&&khoutuletshwao-Molema+너비값<열수){
                 if(SMS[자료위치]=='\t'){for(int 안쪽순번=0;안쪽순번<너비값;안쪽순번++)baete_tshedimosetso(' ');}else if(SMS[자료위치]<32||SMS[자료위치]==127){baete_tshedimosetso('?');}else for(int 안쪽순번=자료위치;안쪽순번<다음위치;안쪽순번++)baete_tshedimosetso(SMS[안쪽순번]);그려진상태+=너비값;
             }khoutuletshwao+=너비값;자료위치=다음위치;
         }
@@ -45,7 +45,7 @@ static void 화면그리기(void){
     글내보내기("L");int Mola=1;for(int 순번=0;순번<tshupane_Boleng;순번++)if(SMS[순번]=='\n')Mola++;수치(Mola);글내보내기(" ");
     // A second status is printed only when it fits; command/message is ASCII.
     if(알림문){int 개수=0;글내보내기(" | ");while(알림문[개수]&&개수<20)baete_tshedimosetso(알림문[개수++]);}
-    kemo_Setshwantsho=0;글내보내기("\033[0m");sutisa_Boleng(행위치+1,열위치-왼쪽+1);글내보내기("\033[?25h");출력비우기();
+    kemo_Setshwantsho=0;글내보내기("\033[0m");sutisa_Boleng(행위치+1,열위치-Molema+1);글내보내기("\033[?25h");출력비우기();
 }
 static int 누름값(void){
     if(sa_letile_taetsi){int 셋째순번=sa_letile_taetsi;sa_letile_taetsi=0;return 셋째순번;}
@@ -97,13 +97,13 @@ int simolola_modirisi_Tiriso(int 무시값){
     글내보내기("\033[2J\033[H");출력비우기();
     int 앞부분=0,끝내기=0;
     while(!끝내기){화면그리기();int 셋째순번=누름값();if(셋째순번==27)셋째순번=탈출됨();알림문=0;
-        if(셋째순번==1001){Tsepamo_3b2f88eb(-1);continue;}if(셋째순번==1002){Tsepamo_3b2f88eb(1);continue;}if(셋째순번==1003){tshupane_Boleng=다음(tshupane_Boleng);continue;}if(셋째순번==1004){tshupane_Boleng=이전항목(tshupane_Boleng);continue;}
+        if(셋째순번==1001){Tsepamo_3b2f88eb(-1);continue;}if(셋째순번==1002){Tsepamo_3b2f88eb(1);continue;}if(셋째순번==1003){tshupane_Boleng=E_e_Latelang(tshupane_Boleng);continue;}if(셋째순번==1004){tshupane_Boleng=이전항목(tshupane_Boleng);continue;}
         if(셋째순번==1005){tshupane_Boleng=dirisa(tshupane_Boleng);continue;}if(셋째순번==1006){tshupane_Boleng=kgaola_Baya_ka_Tekatekanyo(tshupane_Boleng);continue;}
         if(셋째순번==1008||셋째순번==1009){for(int 순번=0;순번<행수-2;순번++)Tsepamo_3b2f88eb(셋째순번==1008?-1:1);continue;}
         if(tsenya_8e07c86f){
             if(셋째순번==27||셋째순번==3){tsenya_8e07c86f=0;continue;}
             if(셋째순번==127||셋째순번==8){if(tshupane_Boleng)바이트지우기(이전항목(tshupane_Boleng),tshupane_Boleng);continue;}
-            if(셋째순번==1007){if(tshupane_Boleng<boleele_Boleng)바이트지우기(tshupane_Boleng,다음(tshupane_Boleng));continue;}
+            if(셋째순번==1007){if(tshupane_Boleng<boleele_Boleng)바이트지우기(tshupane_Boleng,E_e_Latelang(tshupane_Boleng));continue;}
             if(셋째순번==13)셋째순번=10;if(셋째순번==10||셋째순번==9||(셋째순번>=32&&셋째순번<256)){
                 unsigned char 둘째값[4];둘째값[0]=셋째순번;int 개수=셋째순번<128?1:셋째순번>=0xc2&&셋째순번<0xe0?2:셋째순번<0xf0?3:셋째순번<=0xf4?4:0;
                 if(!개수){알림문="Invalid UTF-8";continue;}int 유효함=1;for(int 순번=1;순번<개수;순번++){int khoutuletshwao=누름값();if(khoutuletshwao<128||khoutuletshwao>191){sa_letile_taetsi=khoutuletshwao;유효함=0;break;}둘째값[순번]=khoutuletshwao;}
@@ -111,13 +111,13 @@ int simolola_modirisi_Tiriso(int 무시값){
             }continue;
         }
         if(앞부분){int 자료위치=앞부분;앞부분=0;if(자료위치=='g'&&셋째순번=='g'){tshupane_Boleng=0;continue;}if(자료위치=='Z'&&셋째순번=='Z'){끝내기=Store_Boleng();continue;}if((자료위치=='d'&&셋째순번=='d')||(자료위치=='y'&&셋째순번=='y')){int 첫째값=dirisa(tshupane_Boleng),둘째값=kgaola_Baya_ka_Tekatekanyo(tshupane_Boleng);if(둘째값<boleele_Boleng)둘째값++;leloko_boleele=둘째값-첫째값;for(int 순번=0;순번<leloko_boleele;순번++)복사자료[순번]=SMS[첫째값+순번];if(자료위치=='d')바이트지우기(첫째값,둘째값);continue;}}
-        if(셋째순번=='i'){tsenya_8e07c86f=1;continue;}if(셋째순번=='a'){if(tshupane_Boleng<kgaola_Baya_ka_Tekatekanyo(tshupane_Boleng))tshupane_Boleng=다음(tshupane_Boleng);tsenya_8e07c86f=1;continue;}
+        if(셋째순번=='i'){tsenya_8e07c86f=1;continue;}if(셋째순번=='a'){if(tshupane_Boleng<kgaola_Baya_ka_Tekatekanyo(tshupane_Boleng))tshupane_Boleng=E_e_Latelang(tshupane_Boleng);tsenya_8e07c86f=1;continue;}
         if(셋째순번=='I'){tshupane_Boleng=dirisa(tshupane_Boleng);tsenya_8e07c86f=1;continue;}if(셋째순번=='A'){tshupane_Boleng=kgaola_Baya_ka_Tekatekanyo(tshupane_Boleng);tsenya_8e07c86f=1;continue;}
         if(셋째순번=='o'||셋째순번=='O'){unsigned char Mola_kgaola='\n';tshupane_Boleng=셋째순번=='o'?kgaola_Baya_ka_Tekatekanyo(tshupane_Boleng):dirisa(tshupane_Boleng);if(덧붙이기(&Mola_kgaola,1)){if(셋째순번=='O')tshupane_Boleng--;tsenya_8e07c86f=1;}continue;}
-        if(셋째순번=='h'){tshupane_Boleng=이전항목(tshupane_Boleng);continue;}if(셋째순번=='l'){tshupane_Boleng=다음(tshupane_Boleng);continue;}if(셋째순번=='j'){Tsepamo_3b2f88eb(1);continue;}if(셋째순번=='k'){Tsepamo_3b2f88eb(-1);continue;}
+        if(셋째순번=='h'){tshupane_Boleng=이전항목(tshupane_Boleng);continue;}if(셋째순번=='l'){tshupane_Boleng=E_e_Latelang(tshupane_Boleng);continue;}if(셋째순번=='j'){Tsepamo_3b2f88eb(1);continue;}if(셋째순번=='k'){Tsepamo_3b2f88eb(-1);continue;}
         if(셋째순번=='0'){tshupane_Boleng=dirisa(tshupane_Boleng);continue;}if(셋째순번=='$'){tshupane_Boleng=kgaola_Baya_ka_Tekatekanyo(tshupane_Boleng);continue;}if(셋째순번=='G'){tshupane_Boleng=dirisa(boleele_Boleng);continue;}
         if(셋째순번=='g'||셋째순번=='d'||셋째순번=='y'||셋째순번=='Z'){앞부분=셋째순번;continue;}
-        if(셋째순번=='x'||셋째순번==1007){if(tshupane_Boleng<boleele_Boleng)바이트지우기(tshupane_Boleng,다음(tshupane_Boleng));continue;}
+        if(셋째순번=='x'||셋째순번==1007){if(tshupane_Boleng<boleele_Boleng)바이트지우기(tshupane_Boleng,E_e_Latelang(tshupane_Boleng));continue;}
         if(셋째순번=='p'&&leloko_boleele){tshupane_Boleng=kgaola_Baya_ka_Tekatekanyo(tshupane_Boleng);if(tshupane_Boleng<boleele_Boleng)tshupane_Boleng++;덧붙이기(복사자료,leloko_boleele);continue;}
         if(셋째순번=='u'&&되돌림있음){for(int 순번=0;순번<편집용량;순번++){unsigned char 둘째값=SMS[순번];SMS[순번]=dirolola_tshedimosetso[순번];dirolola_tshedimosetso[순번]=둘째값;}int 개수=boleele_Boleng;boleele_Boleng=dirolola_boleele;dirolola_boleele=개수;개수=tshupane_Boleng;tshupane_Boleng=위쪽;위쪽=개수;개수=변경됨;변경됨=dirolola_Diphetogo;dirolola_Diphetogo=개수;continue;}
         if(셋째순번==':'||셋째순번=='/'){끝내기=kgwetlho(셋째순번);continue;}if(셋째순번=='n'){다음찾기();continue;}

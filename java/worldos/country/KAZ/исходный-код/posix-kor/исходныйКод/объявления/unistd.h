@@ -12,7 +12,7 @@ ssize_t write(int файл_дескриптор, const void *данные, size_
 int close(int файл_дескриптор);
 off_t lseek(int файл_дескриптор, off_t СМЕЩ_ЗНАЧЕН, int задача_корень);
 int dup(int файл_дескриптор);
-int dup2(int файл_дескриптор, int 새서술자);
+int dup2(int файл_дескриптор, int новыйДескриптор);
 int unlink(const char *файл_ввод_имя);
 int ftruncate(int файл_дескриптор, off_t байт_СЧЁТ);
 int fsync(int файл_дескриптор);

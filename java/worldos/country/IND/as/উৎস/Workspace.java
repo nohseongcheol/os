@@ -12,19 +12,19 @@ import javax.swing.*;
 
 /** WorldOS project-owned source. Standard Java API names are preserved. */
 public final class Workspace {
-    private final JFrame window = new JFrame();
+    private final JFrame উইণ্ড = new JFrame();
     private final JTextArea উৎস = new JTextArea();
     private final JTextArea নিৰ্গম = new JTextArea();
     private final JTextField পথ = new JTextField("উৎস.java", 26);
     private final JTextField নাম = new JTextField("উৎস", 15);
     private final JTextField arguments = new JTextField(25);
-    private final Properties messages = new Properties();
+    private final Properties ব্যৱস্থাৰ_বতৰা = new Properties();
     private final Path ডিৰেক্টৰি = Paths.get(System.getProperty("user.home"), "workspace");
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private volatile Process প্ৰসেস;
 
     private String লেবেল(String key) {
-        return messages.getProperty(key, key);
+        return ব্যৱস্থাৰ_বতৰা.getProperty(key, key);
     }
 
     private void append(String টেক্সট) {
@@ -110,22 +110,22 @@ public final class Workspace {
         catch (Exception exception) { ত্ৰুটি(exception); }
     }
 
-    private void choose() {
+    private void ফাইল_নিৰ্বাচন_কৰক() {
         JFileChooser chooser = new JFileChooser(ডিৰেক্টৰি.toFile());
-        if (chooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION) {
+        if (chooser.showOpenDialog(উইণ্ড) == JFileChooser.APPROVE_OPTION) {
             পথ.setText(chooser.getSelectedFile().getAbsolutePath());
             তুলি_লওক();
         }
     }
 
-    private void initialize() {
+    private void আৰম্ভণি_কৰক() {
         try (Reader reader = new InputStreamReader(Workspace.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
-            messages.load(reader);
+            ব্যৱস্থাৰ_বতৰা.load(reader);
             Files.createDirectories(ডিৰেক্টৰি);
         } catch (Exception exception) { throw new IllegalStateException(exception); }
-        window.setTitle(লেবেল("workspace") + " · WorldOS " + লেবেল("identity"));
-        window.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-        window.addWindowListener(new WindowAdapter() {
+        উইণ্ড.setTitle(লেবেল("workspace") + " · WorldOS " + লেবেল("identity"));
+        উইণ্ড.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        উইণ্ড.addWindowListener(new WindowAdapter() {
             @Override public void windowClosed(WindowEvent event) {
                 বন্ধ_কৰক_2(); worker.shutdownNow(); System.exit(0);
             }
@@ -139,7 +139,7 @@ public final class Workspace {
         নথিপত্ৰ.add(new JLabel(লেবেল("file"))); নথিপত্ৰ.add(পথ);
         পেনেল.add(নথিপত্ৰ);
         JPanel টুল_বাৰ = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        button(টুল_বাৰ, "open", () -> choose());
+        button(টুল_বাৰ, "open", () -> ফাইল_নিৰ্বাচন_কৰক());
         button(টুল_বাৰ, "save", () -> সংৰক্ষণ());
         button(টুল_বাৰ, "compile", () -> compile(false));
         button(টুল_বাৰ, "run", () -> compile(true));
@@ -152,17 +152,17 @@ public final class Workspace {
         পেনেল.add(বৈশিষ্ট্য);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(উৎস), new JScrollPane(নিৰ্গম));
         split.setResizeWeight(0.72);
-        window.add(পেনেল, BorderLayout.NORTH);
-        window.add(split, BorderLayout.CENTER);
+        উইণ্ড.add(পেনেল, BorderLayout.NORTH);
+        উইণ্ড.add(split, BorderLayout.CENTER);
         পেনেল.applyComponentOrientation(ComponentOrientation.getOrientation(Locale.forLanguageTag(লেবেল("locale"))));
         split.applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         উৎস.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         নিৰ্গম.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         Dimension মাপ = Toolkit.getDefaultToolkit().getScreenSize();
-        window.setSize(Math.min(1240, মাপ.width - 40), Math.min(760, মাপ.height - 60));
-        window.setLocationRelativeTo(null);
-        window.setVisible(true);
+        উইণ্ড.setSize(Math.min(1240, মাপ.width - 40), Math.min(760, মাপ.height - 60));
+        উইণ্ড.setLocationRelativeTo(null);
+        উইণ্ড.setVisible(true);
         তুলি_লওক();
         split.setDividerLocation(0.72);
         append("OpenJDK " + System.getProperty("java.version") + " · " + System.getProperty("os.name") + "\n");
@@ -171,6 +171,6 @@ public final class Workspace {
 
     public static void main(String[] arguments) {
         Locale.setDefault(Locale.forLanguageTag(System.getProperty("worldos.locale", "en")));
-        SwingUtilities.invokeLater(() -> new Workspace().initialize());
+        SwingUtilities.invokeLater(() -> new Workspace().আৰম্ভণি_কৰক());
     }
 }

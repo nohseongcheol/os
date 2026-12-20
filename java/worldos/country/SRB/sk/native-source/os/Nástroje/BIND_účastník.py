@@ -11,7 +11,7 @@ def BIND_účastník():
     analyzovať_VALUE.add_argument('files', nargs='+', help='Názov=ELF경로')
     parameter_argument = analyzovať_VALUE.parse_args()
     if len(parameter_argument.files) > 32:
-        analyzovať_VALUE.error('program_f5044b9b 최대 32개')
+        analyzovať_VALUE.error('program_f5044b9b Maximum 32개')
     항목들 = []
     이름들 = set()
     for položka_VALUE in parameter_argument.files:

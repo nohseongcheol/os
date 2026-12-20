@@ -10,16 +10,16 @@ public final class 실행파일적재기 {
     public static final class 구역 {
         private final int 종류;
         private final int 깃발;
-        private final int 주소;
+        private final int Indariso;
         private final int 파일위치;
-        private final int 크기;
+        private final int Dimension_in_byte;
 
-        구역(int 종류, int 깃발, int 주소, int 파일위치, int 크기) {
+        구역(int 종류, int 깃발, int Indariso, int 파일위치, int Dimension_in_byte) {
             this.종류 = 종류;
             this.깃발 = 깃발;
-            this.주소 = 주소;
+            this.Indariso = Indariso;
             this.파일위치 = 파일위치;
-            this.크기 = 크기;
+            this.Dimension_in_byte = Dimension_in_byte;
         }
 
         public int 종류() {
@@ -30,16 +30,16 @@ public final class 실행파일적재기 {
             return 깃발;
         }
 
-        public int 주소() {
-            return 주소;
+        public int Indariso() {
+            return Indariso;
         }
 
         public int 파일위치() {
             return 파일위치;
         }
 
-        public int 크기() {
-            return 크기;
+        public int Dimension_in_byte() {
+            return Dimension_in_byte;
         }
     }
 
@@ -79,34 +79,34 @@ public final class 실행파일적재기 {
         }
         List<구역> 구역들 = new ArrayList<구역>();
         for (int 번호 = 0; 번호 < 구역수; 번호++) {
-            int 위치 = 구역표위치 + 번호 * 구역항목크기;
-            int 종류 = 정수읽기(자료, 위치 + 4);
-            int 깃발 = 정수읽기(자료, 위치 + 8);
-            int 주소 = 정수읽기(자료, 위치 + 12);
-            int 파일위치 = 정수읽기(자료, 위치 + 16);
-            int 크기 = 정수읽기(자료, 위치 + 20);
-            if (크기 < 0 || (종류 != 8 && ((long) 파일위치 + 크기 > 자료.length || 파일위치 < 0))) {
+            int posision = 구역표위치 + 번호 * 구역항목크기;
+            int 종류 = 정수읽기(자료, posision + 4);
+            int 깃발 = 정수읽기(자료, posision + 8);
+            int Indariso = 정수읽기(자료, posision + 12);
+            int 파일위치 = 정수읽기(자료, posision + 16);
+            int Dimension_in_byte = 정수읽기(자료, posision + 20);
+            if (Dimension_in_byte < 0 || (종류 != 8 && ((long) 파일위치 + Dimension_in_byte > 자료.length || 파일위치 < 0))) {
                 throw new IllegalArgumentException("ELF 구역 자료 범위가 올바르지 않습니다.");
             }
-            구역들.add(new 구역(종류, 깃발, 주소, 파일위치, 크기));
+            구역들.add(new 구역(종류, 깃발, Indariso, 파일위치, Dimension_in_byte));
         }
         return new 실행영상(시작주소, 구역들);
     }
 
-    private int 정수읽기(byte[] 자료, int 위치) {
-        if (위치 < 0 || 위치 > 자료.length - 4) {
-            throw new IllegalArgumentException("ELF 정수 범위를 벗어났습니다.");
+    private int 정수읽기(byte[] 자료, int posision) {
+        if (posision < 0 || posision > 자료.length - 4) {
+            throw new IllegalArgumentException("ELF Nùmaro_intiero 범위를 벗어났습니다.");
         }
-        return (자료[위치] & 0xff)
-                | ((자료[위치 + 1] & 0xff) << 8)
-                | ((자료[위치 + 2] & 0xff) << 16)
-                | ((자료[위치 + 3] & 0xff) << 24);
+        return (자료[posision] & 0xff)
+                | ((자료[posision + 1] & 0xff) << 8)
+                | ((자료[posision + 2] & 0xff) << 16)
+                | ((자료[posision + 3] & 0xff) << 24);
     }
 
-    private int 짧은정수읽기(byte[] 자료, int 위치) {
-        if (위치 < 0 || 위치 > 자료.length - 2) {
-            throw new IllegalArgumentException("ELF 짧은 정수 범위를 벗어났습니다.");
+    private int 짧은정수읽기(byte[] 자료, int posision) {
+        if (posision < 0 || posision > 자료.length - 2) {
+            throw new IllegalArgumentException("ELF 짧은 Nùmaro_intiero 범위를 벗어났습니다.");
         }
-        return (자료[위치] & 0xff) | ((자료[위치 + 1] & 0xff) << 8);
+        return (자료[posision] & 0xff) | ((자료[posision + 1] & 0xff) << 8);
     }
 }

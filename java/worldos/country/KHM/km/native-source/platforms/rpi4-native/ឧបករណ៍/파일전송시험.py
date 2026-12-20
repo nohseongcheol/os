@@ -84,7 +84,7 @@ def រត់():
             អត្ថបទ = 셸('./인사.jar 세상')
             assert 'JAR អនុវត្ត_ពាក្យបញ្ជា: 세상' in អត្ថបទ and 'exit 0' in អត្ថបទ, អត្ថបទ
             សុពលភាព_រាយការណ៍['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct ទិន្នន័យ { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct ទិន្នន័យ តំលៃ = {합(10), 1.25}; if (តំលៃ.수 != 55 || តំលៃ.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = បើក_ឯកសារ("cc.txt", អាន_សរសេរ | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; សរសេរ_ឯកសារ_ទិន្នន័យ(문서, 인사, sizeof(인사)-1); បិទ_ឯកសារ(문서); សរសេរ_ឯកសារ_ទិន្នន័យ(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct ទិន្នន័យ { int 수; double 비율; };\nint ផលបូក(int n) { return n ? n + ផលបូក(n-1) : 0; }\nint main(void) { struct ទិន្នន័យ តំលៃ = {ផលបូក(10), 1.25}; if (តំលៃ.수 != 55 || តំលៃ.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int ឯកសារកម្ម = បើក_ឯកសារ("cc.txt", អាន_សរសេរ | 없으면만들기 | 내용비우기, 0600); if (ឯកសារកម្ម < 0) return 1; សរសេរ_ឯកសារ_ទិន្នន័យ(ឯកសារកម្ម, 인사, sizeof(인사)-1); បិទ_ឯកសារ(ឯកសារកម្ម); សរសេរ_ឯកសារ_ទិន្នន័យ(1, 인사, sizeof(인사)-1); return 0; }\n'
             ឯកសារ_ផ្ទេរ_ការភ្ជាប់.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             អត្ថបទ = 셸('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in អត្ថបទ and 'exit 0' in អត្ថបទ, អត្ថបទ
             អត្ថបទ = 셸('run 한글.elf'); assert 'CC NATIVE PASS' in អត្ថបទ and 'exit 0' in អត្ថបទ, អត្ថបទ
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] ប្រភព = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<ប្រភព.length;i++) if (ភ្ជាប់.getInputStream().read() != (ប្រភព[i]&255)) throw new RuntimeException("TCP mismatch");
  ភ្ជាប់.close();
- DatagramSocket 종단 = 한국어.자체.통신.បើក(0); 한국어.자체.통신.អស់ម៉ោង(종단, 500);
- 한국어.자체.통신.ផ្ញើ(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!한국어.자체.통신.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket 종단 = 한국어.자체.គមនាគមន៍.បើក(0); 한국어.자체.គមនាគមន៍.អស់ម៉ោង(종단, 500);
+ 한국어.자체.គមនាគមន៍.ផ្ញើ(종단, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!한국어.자체.គមនាគមន៍.받기(종단).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  종단.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(បញ្ចាំង_ឬស/'build/java-library/classes'),'-d',str(ការវាស់វែង_ទិន្នន័យ),str(통신원문)])
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             អត្ថបទ=수신하기();assert 'INBOUND TCP UDP PASS' in អត្ថបទ and 'exit 0' in អត្ថបទ,អត្ថបទ
             សុពលភាព_រាយការណ៍['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             ឯកសារ_ផ្ទេរ_ការភ្ជាប់.delete('서버시험.class')
-            명령열 = 'public class 빛 { public static void main(String[] អាគុយម៉ង់) throws Exception { int 합 = 0; int 수 = 1; while (수 <= 10) { 합 = 합 + 수; 수 = 수 + 1; } 한국어.자체.លទ្ធផល.수쓰기(합); 한국어.자체.ឯកសារ.សរសេរ("aot.txt", "한글 AOT ឯកសារ 😀"); 한국어.자체.លទ្ធផល.សរសេរ_បណ្ដាញ(한국어.자체.ឯកសារ.អាន("aot.txt")); } }'
+            명령열 = 'public class 빛 { public static void main(String[] អាគុយម៉ង់) throws Exception { int ផលបូក = 0; int 수 = 1; while (수 <= 10) { ផលបូក = ផលបូក + 수; 수 = 수 + 1; } 한국어.자체.លទ្ធផល.수쓰기(ផលបូក); 한국어.자체.ឯកសារ.សរសេរ("aot.txt", "한글 AOT ឯកសារ 😀"); 한국어.자체.លទ្ធផល.សរសេរ_បណ្ដាញ(한국어.자체.ឯកសារ.អាន("aot.txt")); } }'
             ឯកសារ_ផ្ទេរ_ការភ្ជាប់.storbinary('STOR 빛.java', io.BytesIO(명령열.encode()))
             អត្ថបទ = 셸('javac 빛.java'); assert 'exit 0' in អត្ថបទ and 'Compiled:' in អត្ថបទ, អត្ថបទ
             អត្ថបទ = 셸('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in អត្ថបទ and 'exit 0' in អត្ថបទ, អត្ថបទ
@@ -169,9 +169,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             នឹង_ប្រភព=ការវាស់វែង_ទិន្នន័យ/'정적시험.java'
             នឹង_ប្រភព.write_text('''public class 정적시험 {
  static int បញ្ចាំង_ឬស = 3;
- static int 합(int n) { return n == 0 ? 0 : n + 합(n-1); }
+ static int ផលបូក(int n) { return n == 0 ? 0 : n + ផលបូក(n-1); }
  public static void main(String[] អាគុយម៉ង់) {
-  int[] តំលៃ = new int[] {បញ្ចាំង_ឬស, 합(10)};
+  int[] តំលៃ = new int[] {បញ្ចាំង_ឬស, ផលបូក(10)};
   System.out.println(តំលៃ[0] + តំលៃ[1]); System.out.println(អាគុយម៉ង់[0]);
  }
 }''',encoding='utf-8')

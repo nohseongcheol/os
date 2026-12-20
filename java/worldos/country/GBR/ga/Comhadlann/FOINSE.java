@@ -9,15 +9,15 @@ public class FOINSE {
         Files.writeString(Comhad, "Hello from WorldOS!\n");
         System.out.print(Files.readString(Comhad));
         SwingUtilities.invokeLater(() -> {
-            JFrame window = new JFrame("WorldOS · OpenJDK · Swing");
-            JButton button = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
-            button.setFont(new Font("Dialog", Font.PLAIN, 24));
-            button.addActionListener(event -> JOptionPane.showMessageDialog(window, "Swing is running inside Linux."));
-            window.add(button);
-            window.setSize(720, 200);
-            window.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-            window.setLocationRelativeTo(null);
-            window.setVisible(true);
+            JFrame fuinneog = new JFrame("WorldOS · OpenJDK · Swing");
+            JButton cnaipe = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
+            cnaipe.setFont(new Font("Dialog", Font.PLAIN, 24));
+            cnaipe.addActionListener(teagmhas -> JOptionPane.showMessageDialog(fuinneog, "Swing is running inside Linux."));
+            fuinneog.add(cnaipe);
+            fuinneog.setSize(720, 200);
+            fuinneog.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+            fuinneog.setLocationRelativeTo(null);
+            fuinneog.setVisible(true);
         });
     }
 }

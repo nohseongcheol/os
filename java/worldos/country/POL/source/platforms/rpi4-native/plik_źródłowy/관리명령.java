@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (INDEKS==10) return "wyłącz";
         return "pomoc";
     }
-    static String 설명(int INDEKS) {
+    static String Opis(int INDEKS) {
         if (INDEKS==0) return "IPv4 settings: address, netmask, gateway";
         if (INDEKS==1) return "IPv4 interface and route tools";
         if (INDEKS==2) return "ICMP echo and round-trip time";

@@ -165,4 +165,8 @@ class preskusiti_izvajati(unittest.TestCase):
         self.assertEqual(REZULTAT['IDE-0-0'], '/a b.iso')
 
 
+
+preskusiti_izvajati.test_preskusiti_Drugo_navidezni_računalnik_ime_spor = preskusiti_izvajati.preskusiti_Drugo_navidezni_računalnik_ime_spor
+preskusiti_izvajati.test_preskusiti_Premor_AND_nadaljevati = preskusiti_izvajati.preskusiti_Premor_AND_nadaljevati
+
 if __name__ == '__main__': unittest.main()

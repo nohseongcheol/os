@@ -110,8 +110,8 @@ public final class Zeil_Editeur {
         Curseur_VALUE = d_Gréisst_veränneren; 다시();
     }
     static int 탈출읽기() {
-        int 시작점 = Board.밀리초();
-        while (Board.밀리초() - 시작점 < 80) { int Byte_Daten = Board.직렬읽기(); if (Byte_Daten >= 0) return Byte_Daten; Board.YIELD_CPU(); }
+        int 시작점 = Board.Millisekonn();
+        while (Board.Millisekonn() - 시작점 < 80) { int Byte_Daten = Board.직렬읽기(); if (Byte_Daten >= 0) return Byte_Daten; Board.YIELD_CPU(); }
         return -1;
     }
     static void 탈출() {

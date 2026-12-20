@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java Clasă_VALUE 파일에서 독립 ARM64 커널용 C 원문을 만든다. gazdă JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Traducere_eroare extends RuntimeException {
-        Traducere_eroare(String 설명) { super(설명); }
+        Traducere_eroare(String Descriere) { super(Descriere); }
     }
     static final class date_Reader {
         final byte[] date;
@@ -56,8 +56,8 @@ public final class 기계어미리번역 {
             Reader_VALUE.Citire(4);
             int element_COUNT = Reader_VALUE.두바이트(); 상수종류 = new int[element_COUNT]; constantă_date = new Object[element_COUNT];
             for (int 순번 = 1; 순번 < element_COUNT; 순번++) {
-                int 종류 = Reader_VALUE.한바이트(); 상수종류[순번] = 종류;
-                switch (종류) {
+                int tipar = Reader_VALUE.한바이트(); 상수종류[순번] = tipar;
+                switch (tipar) {
                     case 1:
                         int lungime_VALUE = Reader_VALUE.두바이트();
                         byte[] caracter_tampon = Reader_VALUE.Citire(lungime_VALUE), 길이붙인자료 = new byte[lungime_VALUE + 2];
@@ -71,7 +71,7 @@ public final class 기계어미리번역 {
                     case 9: case 10: case 11: case 12: case 18:
                         constantă_date[순번] = new int[]{Reader_VALUE.두바이트(), Reader_VALUE.두바이트()}; break;
                     case 15: constantă_date[순번] = new int[]{Reader_VALUE.한바이트(), Reader_VALUE.두바이트()}; break;
-                    default: throw new Traducere_eroare("지원하지 않는 constantă_VALUE 종류: " + 종류);
+                    default: throw new Traducere_eroare("지원하지 않는 constantă_VALUE tipar: " + tipar);
                 }
             }
             Reader_VALUE.두바이트(); Nume = nume_de_clasă(Reader_VALUE.두바이트());
@@ -134,10 +134,10 @@ public final class 기계어미리번역 {
         }
         return KR;
     }
-    static String simbol(String 종류, String... 부분들) {
+    static String simbol(String tipar, String... 부분들) {
         try {
             byte[] cod_hash_Fișier = MessageDigest.getInstance("SHA-256").digest(String.join("\0", 부분들).getBytes(StandardCharsets.UTF_8));
-            StringBuilder SMS = new StringBuilder("j_" + 종류 + "_");
+            StringBuilder SMS = new StringBuilder("j_" + tipar + "_");
             for (int 순번 = 0; 순번 < 12; 순번++) SMS.append(String.format(Locale.ROOT, "%02x", cod_hash_Fișier[순번] & 255));
             return SMS.toString();
         } catch (Exception eroare) { throw new Traducere_eroare(eroare.toString()); }
@@ -162,12 +162,12 @@ public final class 기계어미리번역 {
             Clasă_date date = new Clasă_date(Cale);
             if (클래스들.put(date.Nume, date) != null) throw new Traducere_eroare("중복 Clasă_VALUE: " + date.Nume);
             for (membru_date valoare_câmp : date.valoare_câmp) {
-                if ((valoare_câmp.acces_intrare & 8) == 0 || 형식읽기(valoare_câmp.서술).equals(Collections.singletonList("V"))) throw new Traducere_eroare("정적 필드만 suport_VALUE");
+                if ((valoare_câmp.acces_intrare & 8) == 0 || 형식읽기(valoare_câmp.서술).equals(Collections.singletonList("V"))) throw new Traducere_eroare("Static 필드만 suport_VALUE");
                 if (필드들.put(new metodă_referință(date.Nume, valoare_câmp.Nume, valoare_câmp.서술), valoare_câmp) != null) throw new Traducere_eroare("중복 valoare_câmp");
             }
             for (membru_date funcție_VALUE : date.funcție_VALUE) {
                 if (funcție_VALUE.Nume.equals("<init>")) continue;
-                if ((funcție_VALUE.acces_intrare & 8) == 0 || (funcție_VALUE.acces_intrare & (0x20 | 0x400)) != 0) throw new Traducere_eroare("정적 비동기화 함수만 suport_VALUE");
+                if ((funcție_VALUE.acces_intrare & 8) == 0 || (funcție_VALUE.acces_intrare & (0x20 | 0x400)) != 0) throw new Traducere_eroare("Static 비동기화 함수만 suport_VALUE");
                 new 함수형식(funcție_VALUE.서술);
                 if (함수들.put(new metodă_referință(date.Nume, funcție_VALUE.Nume, funcție_VALUE.서술), funcție_VALUE) != null) throw new Traducere_eroare("중복 funcție_VALUE");
             }
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (comandă_date.Poziție % 4 != 0) comandă_date.한바이트();
                 int valoare_implicită = comandă_date.네바이트(); Rezultat.add("a = POP();");
                 if (Comandă == 170) {
-                    int 아래 = comandă_date.네바이트(), 위 = comandă_date.네바이트(); long element_COUNT = (long)위 - 아래 + 1;
+                    int Jos = comandă_date.네바이트(), Sus = comandă_date.네바이트(); long element_COUNT = (long)Sus - Jos + 1;
                     if (element_COUNT < 1 || element_COUNT > (comandă_date.date.length - comandă_date.Poziție) / 4) throw new Traducere_eroare("switch clip eroare");
-                    for (long VALUE = 아래; VALUE <= 위; VALUE++) 분기넣기(Rezultat, ramură_Listă, Poziție, comandă_date.네바이트(), "(int32_t)a == (" + VALUE + ")");
+                    for (long VALUE = Jos; VALUE <= Sus; VALUE++) 분기넣기(Rezultat, ramură_Listă, Poziție, comandă_date.네바이트(), "(int32_t)a == (" + VALUE + ")");
                 } else {
                     int element_COUNT = comandă_date.네바이트(), frontală_date = 0;
                     if (element_COUNT < 0 || element_COUNT > (comandă_date.date.length - comandă_date.Poziție) / 8) throw new Traducere_eroare("switch Mărime eroare");
@@ -256,11 +256,11 @@ public final class 기계어미리번역 {
                 분기넣기(Rezultat, ramură_Listă, Poziție, valoare_implicită, null);
             } else if (Comandă == 172 || Comandă == 176 || Comandă == 177) Rezultat.add("return " + (Comandă == 177 ? "0" : "POP()") + ";");
             else if (Comandă == 178 || Comandă == 179) {
-                metodă_referință referință = Clasă_VALUE.referință(comandă_date.두바이트()); if (!필드들.containsKey(referință)) throw new Traducere_eroare("알 수 없는 valoare_câmp");
+                metodă_referință referință = Clasă_VALUE.referință(comandă_date.두바이트()); if (!필드들.containsKey(referință)) throw new Traducere_eroare("알 număr 없는 valoare_câmp");
                 Rezultat.add(simbol("init", referință.proprietar_VALUE) + "();"); String valoare_câmp = simbol("field", referință.부분들());
                 Rezultat.add(Comandă == 178 ? "PUSH(" + valoare_câmp + ");" : valoare_câmp + " = POP();");
             } else if (Comandă == 184) {
-                metodă_referință referință = Clasă_VALUE.referință(comandă_date.두바이트()); if (!함수들.containsKey(referință)) throw new Traducere_eroare("알 수 없는 funcție_VALUE");
+                metodă_referință referință = Clasă_VALUE.referință(comandă_date.두바이트()); if (!함수들.containsKey(referință)) throw new Traducere_eroare("알 număr 없는 funcție_VALUE");
                 함수형식 호출형식 = new 함수형식(referință.서술); int element_COUNT = 호출형식.Argumente.size();
                 Rezultat.add(simbol("init", referință.proprietar_VALUE) + "();"); Rezultat.add("if(sp < " + element_COUNT + ") kernel_panic(\"call stack underflow\"); sp -= " + element_COUNT + ";");
                 List<String> 호출인수 = new ArrayList<>(); for (int 순번 = 0; 순번 < element_COUNT; 순번++) 호출인수.add("s[sp + " + 순번 + "]");
@@ -295,7 +295,7 @@ public final class 기계어미리번역 {
         }
         if (selecție_VALUE == null || (함수들.get(selecție_VALUE).acces_intrare & 0x100) != 0) throw new Traducere_eroare("내보낼 함수가 없음 또는 native funcție_VALUE");
         함수형식 format_VALUE = new 함수형식(selecție_VALUE.서술);
-        if ((진입점여부 && !format_VALUE.Argumente.isEmpty()) || !Arrays.asList("V", "I").contains(format_VALUE.restitui_KR)) throw new Traducere_eroare("intrare_p_VALUE 또는 C 경계 format_VALUE eroare");
+        if ((진입점여부 && !format_VALUE.Argumente.isEmpty()) || !Arrays.asList("V", "I").contains(format_VALUE.restitui_KR)) throw new Traducere_eroare("intrare_p_VALUE 또는 C frontieră format_VALUE eroare");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
         for (int 순번 = 0; 순번 < format_VALUE.Argumente.size(); 순번++) {
             if (!format_VALUE.Argumente.get(순번).equals("I")) throw new Traducere_eroare("C 경계는 int 인수만 suport_VALUE");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern bloc_expresie = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = bloc_expresie.matcher(SURSĂ); StringBuffer KR = new StringBuffer();
         while (찾개.find()) {
-            String Nume = 찾개.group(), 새이름 = Nume;
+            String Nume = 찾개.group(), Nume_nou = Nume;
             if (!Nume.startsWith("//") && !Nume.startsWith("/*") && !Nume.startsWith("\"") && !Nume.startsWith("'") && !공개이름.contains(Nume)) {
-                새이름 = nume_tabel.getOrDefault(Nume, Nume);
-                if (Nume.matches("a[0-9]+")) 새이름 = "Argumente" + Nume.substring(1);
-                if (Nume.matches("b[0-9]+")) 새이름 = "ramură" + Nume.substring(1);
+                Nume_nou = nume_tabel.getOrDefault(Nume, Nume);
+                if (Nume.matches("a[0-9]+")) Nume_nou = "Argumente" + Nume.substring(1);
+                if (Nume.matches("b[0-9]+")) Nume_nou = "ramură" + Nume.substring(1);
                 if (범용표기) {
                     StringBuilder notație_VALUE = new StringBuilder();
-                    for (char caracter_VALUE : 새이름.toCharArray()) notație_VALUE.append(caracter_VALUE < 128 ? Character.toString(caracter_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)caracter_VALUE));
-                    새이름 = notație_VALUE.toString();
+                    for (char caracter_VALUE : Nume_nou.toCharArray()) notație_VALUE.append(caracter_VALUE < 128 ? Character.toString(caracter_VALUE) : String.format(Locale.ROOT, "\\u%04x", (int)caracter_VALUE));
+                    Nume_nou = notație_VALUE.toString();
                 }
             }
-            찾개.appendReplacement(KR, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(KR, Matcher.quoteReplacement(Nume_nou));
         }
         찾개.appendTail(KR); return KR.toString();
     }
@@ -419,21 +419,21 @@ public final class 기계어미리번역 {
             } else if (Comandă == 170 || Comandă == 171) {
                 while (comandă_date.Poziție % 4 != 0) comandă_date.한바이트();
                 int valoare_implicită = Poziție + comandă_date.네바이트(); ramură_Listă.add(valoare_implicită); Linie.add("popl %eax");
-                int element_COUNT, 아래 = 0;
-                if (Comandă == 170) { 아래 = comandă_date.네바이트(); int 위 = comandă_date.네바이트(); long lungime_VALUE = (long)위 - 아래 + 1; if (lungime_VALUE < 1 || lungime_VALUE > (comandă_date.date.length - comandă_date.Poziție) / 4) throw new Traducere_eroare("switch clip eroare"); element_COUNT = (int)lungime_VALUE; }
+                int element_COUNT, Jos = 0;
+                if (Comandă == 170) { Jos = comandă_date.네바이트(); int Sus = comandă_date.네바이트(); long lungime_VALUE = (long)Sus - Jos + 1; if (lungime_VALUE < 1 || lungime_VALUE > (comandă_date.date.length - comandă_date.Poziție) / 4) throw new Traducere_eroare("switch clip eroare"); element_COUNT = (int)lungime_VALUE; }
                 else { element_COUNT = comandă_date.네바이트(); if (element_COUNT < 0 || element_COUNT > (comandă_date.date.length - comandă_date.Poziție) / 8) throw new Traducere_eroare("switch Mărime eroare"); }
                 for (int 순번 = 0; 순번 < element_COUNT; 순번++) {
-                    int VALUE = Comandă == 170 ? 아래 + 순번 : comandă_date.네바이트(), destinație_VALUE = Poziție + comandă_date.네바이트(); ramură_Listă.add(destinație_VALUE);
+                    int VALUE = Comandă == 170 ? Jos + 순번 : comandă_date.네바이트(), destinație_VALUE = Poziție + comandă_date.네바이트(); ramură_Listă.add(destinație_VALUE);
                     Collections.addAll(Linie,"cmpl $" + VALUE + ", %eax","je " + marcaj_VALUE + "_b" + destinație_VALUE);
                 }
                 Linie.add("jmp " + marcaj_VALUE + "_b" + valoare_implicită);
             } else if (Comandă == 172 || Comandă == 176 || Comandă == 177) {
                 if (Comandă != 177) Linie.add("popl %eax"); Collections.addAll(Linie,"leave","ret");
             } else if (Comandă == 178 || Comandă == 179) {
-                metodă_referință referință = Clasă_VALUE.referință(comandă_date.두바이트()); if (!필드들.containsKey(referință)) throw new Traducere_eroare("알 수 없는 valoare_câmp");
+                metodă_referință referință = Clasă_VALUE.referință(comandă_date.두바이트()); if (!필드들.containsKey(referință)) throw new Traducere_eroare("알 număr 없는 valoare_câmp");
                 Collections.addAll(Linie,"call " + simbol("init",referință.proprietar_VALUE),(Comandă == 178 ? "pushl " : "popl ") + simbol("field",referință.부분들()));
             } else if (Comandă == 184) {
-                metodă_referință referință = Clasă_VALUE.referință(comandă_date.두바이트()); if (!함수들.containsKey(referință)) throw new Traducere_eroare("알 수 없는 funcție_VALUE");
+                metodă_referință referință = Clasă_VALUE.referință(comandă_date.두바이트()); if (!함수들.containsKey(referință)) throw new Traducere_eroare("알 număr 없는 funcție_VALUE");
                 함수형식 호출형식 = new 함수형식(referință.서술); Collections.addAll(Linie,"call " + simbol("init",referință.proprietar_VALUE),"call " + simbol("method",referință.부분들()));
                 if (!호출형식.Argumente.isEmpty()) Linie.add("addl $" + 호출형식.Argumente.size() * 4 + ", %esp");
                 if (!호출형식.restitui_KR.equals("V")) Linie.add("pushl %eax");
@@ -508,10 +508,10 @@ public final class 기계어미리번역 {
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",Clasă_cale.toString(),"-sourcepath",Clasă_cale.toString(),"-d",Clasă_cale.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int sursă_COUNT = 0;
-            for (Path 입력 : 입력들) {
-                if (Rezultat.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new Traducere_eroare("Rezultat 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); sursă_COUNT++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path intrare : 입력들) {
+                if (Rezultat.toAbsolutePath().normalize().equals(intrare.toAbsolutePath().normalize())) throw new Traducere_eroare("Rezultat 파일과 입력이 같음");
+                if (intrare.toString().endsWith(".java")) { 자바명령.add(intrare.toString()); sursă_COUNT++; }
+                else if (intrare.toString().endsWith(".class")) 바이트코드.add(intrare);
                 else throw new Traducere_eroare(".java 또는 .class만 suport_VALUE");
             }
             if (sursă_COUNT > 0) executa_instrument(자바명령);
@@ -524,7 +524,7 @@ public final class 기계어미리번역 {
             List<String> Conectează = new ArrayList<>(Arrays.asList("ld","-m","elf_i386"));
             if (țintă.equals("kernel")) Conectează.add("-r");
             else {
-                executa_instrument(Arrays.asList("as","--32","-o",임시.resolve("start.o").toString(),instrument_poziție.resolve(țintă.equals("user") ? "buta_utilizator_program.s" : "리눅스시작.s").toString()));
+                executa_instrument(Arrays.asList("as","--32","-o",임시.resolve("start.o").toString(),instrument_poziție.resolve(țintă.equals("user") ? "buta_utilizator_program.s" : "IntrareProcesLinux.s").toString()));
                 Collections.addAll(Conectează,"-e","_start",임시.resolve("start.o").toString());
                 if (țintă.equals("user")) Collections.addAll(Conectează,"-T",instrument_poziție.resolve("utilizator_Link_Aspect.ld").toString());
             }
@@ -535,9 +535,9 @@ public final class 기계어미리번역 {
             Files.writeString(Paths.get(Rezultat + ".s"),조립,StandardCharsets.UTF_8);
             List<String> simbol_date = new ArrayList<>(), sursă_date = new ArrayList<>();
             for (metodă_referință referință : CONVERT_VALUE.함수들.keySet()) simbol_date.add(date_șir(simbol("method",referință.부분들())) + ":" + date_șir(referință.proprietar_VALUE + "." + referință.Nume + referință.서술));
-            for (Path 입력 : 입력들) {
-                byte[] cod_hash_Fișier = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder SMS = new StringBuilder(); for (byte VALUE : cod_hash_Fișier) SMS.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
-                sursă_date.add(date_șir(입력.toAbsolutePath().toString()) + ":" + date_șir(SMS.toString()));
+            for (Path intrare : 입력들) {
+                byte[] cod_hash_Fișier = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(intrare)); StringBuilder SMS = new StringBuilder(); for (byte VALUE : cod_hash_Fișier) SMS.append(String.format(Locale.ROOT,"%02x",VALUE & 255));
+                sursă_date.add(date_șir(intrare.toAbsolutePath().toString()) + ":" + date_șir(SMS.toString()));
             }
             Files.writeString(Paths.get(Rezultat + ".json"),"{\"target\":" + date_șir(țintă) + ",\"entry\":" + date_șir(intrare_p) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",simbol_date) + "},\"sources\":{" + String.join(",",sursă_date) + "}}\n",StandardCharsets.UTF_8);
         } finally {
@@ -559,13 +559,13 @@ public final class 기계어미리번역 {
                     case "--export": 내보냄.add(Argumente[++순번]); break;
                     case "-o": 출력경로 = Paths.get(Argumente[++순번]); break;
                     case "--ucn": 범용표기 = true; break;
-                    default: if (VALUE.startsWith("-")) throw new Traducere_eroare("알 수 없는 옵션: " + VALUE); cale_Listă.add(Paths.get(VALUE));
+                    default: if (VALUE.startsWith("-")) throw new Traducere_eroare("알 număr 없는 옵션: " + VALUE); cale_Listă.add(Paths.get(VALUE));
                 }
             }
             if (intrare_p == null || 출력경로 == null || cale_Listă.isEmpty()) throw new Traducere_eroare("--entry, -o, Clasă_VALUE 파일이 필요합니다");
             Path resursă_VALUE = Paths.get(System.getProperty("jkoros.compiler.resources"));
             if (X_86_țintă != null) {
-                if (!Arrays.asList("linux","kernel","user").contains(X_86_țintă)) throw new Traducere_eroare("알 수 없는 executa_comandă țintă");
+                if (!Arrays.asList("linux","kernel","user").contains(X_86_țintă)) throw new Traducere_eroare("알 număr 없는 executa_comandă țintă");
                 X_86_Traducere(cale_Listă,X_86_țintă,intrare_p,내보냄,출력경로,resursă_VALUE); return;
             }
             String SURSĂ = new 기계어미리번역(cale_Listă, țintă, 낱말수, resursă_VALUE).genera(intrare_p, 내보냄, 범용표기);

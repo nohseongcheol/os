@@ -69,7 +69,7 @@ def endesha():
     실물기록 = json.loads((Hifadhi_njia/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Jina, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import kuongeza\n', '검증꾸러미/계산.py': 'def kuongeza(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'thamani=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         data = 시험휠(Jina, 파일들)
@@ -113,17 +113,17 @@ def endesha():
     try:
         기다리기()
         tekeleza_amri('pip --help', 'MicroPython chanzo_mti 설치기')
-        pakia_Faili('오류시험.py', (기준/'시험/파이썬/한국어오류시험.py').read_bytes())
+        pakia_Faili('오류시험.py', (기준/'Majaribio/Python/한국어오류시험.py').read_bytes())
         tekeleza_amri('python 오류시험.py', '한국어 faili vighairi thibitisha')
         tekeleza_amri('pip install micropython-bisect==3.3.3 --port '+str(namba_ya_kituo), 'sakinisha_thamani 완료: micropython-bisect 3.3.3')
         tekeleza_amri('python -c \'from bisect import insort as 순서대로넣기; thamani=[1,5]; 순서대로넣기(thamani,3); print(thamani)\'', '[1, 3, 5]')
         tekeleza_amri('python -m pip list', 'micropython-bisect 3.3.3')
         tekeleza_amri('pip install micropython-bisect==3.3.3 --port '+str(namba_ya_kituo), '이미 설치됨:')
         tekeleza_amri('pip install jkoros-fixture==1.0 --port '+str(namba_ya_kituo), 'sakinisha_thamani 완료: jkoros-fixture')
-        tekeleza_amri('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        tekeleza_amri('python -c \'from 검증꾸러미 import kuongeza; print(kuongeza(20,22))\'', '\n42\n')
         tekeleza_amri('pip install jkoros-syntax==1.0 --port '+str(namba_ya_kituo), 'fungasha kosa:', 1)
         tekeleza_amri('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 kosa 보존")\'', '구문 kosa 보존')
-        pakia_Faili('공간시험.py', (기준/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        pakia_Faili('공간시험.py', (기준/'Majaribio/Python/꾸러미공간시험.py').read_bytes())
         tekeleza_amri('python 공간시험.py '+str(namba_ya_kituo), 'fungasha 공간 부족 되돌림 thibitisha')
         tekeleza_amri('pip uninstall jkoros-fixture', 'ondoa_ingizo 완료: jkoros-fixture')
         tekeleza_amri('pip uninstall micropython-bisect', 'ondoa_ingizo 완료: micropython-bisect')

@@ -148,7 +148,7 @@ static int 물리준비(void) {
 static void ኣዳልው_ደጋግም(unsigned ድሕረባይታ_ዋጋ) {
     /* Default queue layout from FreeBSD gen_init_{rx,tx}ring. */
     unsigned ደጋግም_ዋጋ = ድሕረባይታ_ዋጋ + 0xc00 + GENET_DMA_RING_SIZE * 고리번호;
-    for (unsigned 위치 = 0; 위치 <= 0x30; 위치 += 4) 유선저장기(ደጋግም_ዋጋ + 위치) = 0;
+    for (unsigned ኣቀማምጣ = 0; ኣቀማምጣ <= 0x30; ኣቀማምጣ += 4) 유선저장기(ደጋግም_ዋጋ + ኣቀማምጣ) = 0;
     유선저장기(ደጋግም_ዋጋ + 0x10) = (고리개수 << 16) | መዕቖሪ_ማህደር_መጠን;
     유선저장기(ደጋግም_ዋጋ + 0x1c) = 고리개수 * GENET_DMA_DESC_SIZE / 4 - 1;
     if (ድሕረባይታ_ዋጋ == GENET_RX_BASE) 유선저장기(ደጋግም_ዋጋ + 0x28) = (5 << 16) | (고리개수 >> 4);

@@ -5,7 +5,7 @@ package Català.propi;
 public final class 전문통로 {
     private final java.net.DatagramSocket 표준종단;
     private 전문통로(int número_de_port) throws E_S_excepció {
-        try { 표준종단 = 통신.Obre(número_de_port);
+        try { 표준종단 = comunicació.Obre(número_de_port);
         } catch (java.io.IOException s_ha_produït_un_error) { throw CONVERT_excepció.E_S(s_ha_produït_un_error); }
         catch (RuntimeException s_ha_produït_un_error) { throw CONVERT_excepció.Executa_ordre(s_ha_produït_un_error); }
     }
@@ -15,21 +15,21 @@ public final class 전문통로 {
         catch (RuntimeException s_ha_produït_un_error) { throw CONVERT_excepció.Executa_ordre(s_ha_produït_un_error); }
     }
     public void enviar(String Adreça, int número_de_port, String dades) throws E_S_excepció {
-        try { 통신.enviar(표준종단, Adreça, número_de_port, dades);
+        try { comunicació.enviar(표준종단, Adreça, número_de_port, dades);
         } catch (java.io.IOException s_ha_produït_un_error) { throw CONVERT_excepció.E_S(s_ha_produït_un_error); }
         catch (RuntimeException s_ha_produït_un_error) { throw CONVERT_excepció.Executa_ordre(s_ha_produït_un_error); }
     }
     public String rebre() throws E_S_excepció {
-        try { return 통신.rebre(표준종단);
+        try { return comunicació.rebre(표준종단);
         } catch (java.io.IOException s_ha_produït_un_error) { throw CONVERT_excepció.E_S(s_ha_produït_un_error); }
         catch (RuntimeException s_ha_produït_un_error) { throw CONVERT_excepció.Executa_ordre(s_ha_produït_un_error); }
     }
     public void TIMEOUT(int 밀리초) throws E_S_excepció {
-        try { 통신.TIMEOUT(표준종단, 밀리초);
+        try { comunicació.TIMEOUT(표준종단, 밀리초);
         } catch (java.io.IOException s_ha_produït_un_error) { throw CONVERT_excepció.E_S(s_ha_produït_un_error); }
         catch (RuntimeException s_ha_produït_un_error) { throw CONVERT_excepció.Executa_ordre(s_ha_produït_un_error); }
     }
     public int número_de_port() { return 표준종단.getLocalPort(); }
     public boolean 닫힘() { return 표준종단.isClosed(); }
-    public void Tanca() { 통신.Tanca(표준종단); }
+    public void Tanca() { comunicació.Tanca(표준종단); }
 }

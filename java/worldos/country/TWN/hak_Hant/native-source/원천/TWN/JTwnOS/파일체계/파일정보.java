@@ -2,16 +2,16 @@
 package TWN.JTwnOS.파일체계;
 
 public final class 파일정보 {
-    private final int 크기;
+    private final int 大細;
     private final int 형태;
 
-    public 파일정보(int 크기, int 형태) {
-        this.크기 = 크기;
+    public 파일정보(int 大細, int 형태) {
+        this.大細 = 大細;
         this.형태 = 형태;
     }
 
-    public int 크기() {
-        return 크기;
+    public int 大細() {
+        return 大細;
     }
 
     public int 형태() {

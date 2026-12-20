@@ -20,10 +20,10 @@ public final class chamada_ao_sistema {
     public static void Escrita(RandomAccessFile ficheiro, byte[] dados) throws IOException {
         ficheiro.write(dados);
     }
-    public static void seek(RandomAccessFile ficheiro, long posição) throws IOException {
+    public static void definirPosição(RandomAccessFile ficheiro, long posição) throws IOException {
         ficheiro.seek(posição);
     }
-    public static void sync(RandomAccessFile ficheiro) throws IOException {
+    public static void sincronizarArquivo(RandomAccessFile ficheiro) throws IOException {
         ficheiro.getFD().sync();
     }
     public static void Fechar(RandomAccessFile ficheiro) throws IOException {
@@ -38,7 +38,7 @@ public final class chamada_ao_sistema {
     public static Socket Ligar(String Endereço, int númeroPorta) throws IOException {
         return new Socket(Endereço, númeroPorta);
     }
-    public static DatagramSocket datagram(int númeroPorta) throws SocketException {
+    public static DatagramSocket abrirSocketDeDatagramas(int númeroPorta) throws SocketException {
         return new DatagramSocket(númeroPorta);
     }
     public static Thread fioExecução(Runnable Acção) {

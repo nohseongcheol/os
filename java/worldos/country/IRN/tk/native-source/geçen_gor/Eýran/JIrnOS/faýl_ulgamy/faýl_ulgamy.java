@@ -48,7 +48,7 @@ public final class faýl_ulgamy {
         if (Ad == null) {
             throw new NullPointerException("Faýl 이름이 없습니다.");
         }
-        String 결과 = Ad.startsWith("/") ? Ad.substring(1) : Ad;
-        return 결과.toUpperCase(Locale.ROOT);
+        String netije = Ad.startsWith("/") ? Ad.substring(1) : Ad;
+        return netije.toUpperCase(Locale.ROOT);
     }
 }

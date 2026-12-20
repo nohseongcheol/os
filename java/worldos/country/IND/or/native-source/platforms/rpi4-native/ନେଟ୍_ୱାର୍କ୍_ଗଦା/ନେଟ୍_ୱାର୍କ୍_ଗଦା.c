@@ -269,8 +269,8 @@ static struct raw_pcb *응답끝점;
 static uint32_t 시험주소, 시험시각, 응답시간;
 static unsigned 시험순서, 시험식별자, 응답차례;
 static int 응답상태;
-static u8_t 응답받음(void *인수, struct raw_pcb *ଶେଷ_କରନ୍ତୁ_ପଏଣ୍ଟ୍, struct pbuf *ଡାଟା, const ip_addr_t *ଠିକଣା) {
-    (void)인수; (void)ଶେଷ_କରନ୍ତୁ_ପଏଣ୍ଟ୍;
+static u8_t 응답받음(void *ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ, struct raw_pcb *ଶେଷ_କରନ୍ତୁ_ପଏଣ୍ଟ୍, struct pbuf *ଡାଟା, const ip_addr_t *ଠିକଣା) {
+    (void)ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ; (void)ଶେଷ_କରନ୍ତୁ_ପଏଣ୍ଟ୍;
     unsigned char 머리[20], ପ୍ରତ୍ୟୁତ୍ତର_କରନ୍ତୁ[16];
     if (응답상태 != -11 || ଡାଟା->tot_len < 36 ||
         lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(ଠିକଣା))) != 시험주소 || pbuf_copy_partial(ଡାଟା, 머리, 20, 0) != 20) return 0;
@@ -309,3 +309,20 @@ int 응답시험읽기(unsigned ଏଣ୍ଟ୍ରି_ମୂଲ୍ୟ) {
     통신망살피기();
     return ଏଣ୍ଟ୍ରି_ମୂଲ୍ୟ == 0 ? 응답상태 : ଏଣ୍ଟ୍ରି_ମୂଲ୍ୟ == 1 ? (int)응답시간 : ଏଣ୍ଟ୍ରି_ମୂଲ୍ୟ == 2 ? (int)응답차례 : -22;
 }
+
+extern __typeof__(ନେଟ୍_ୱାର୍କ୍_ପୋର୍ଟ୍_ନମ୍ଵର୍) net_port __attribute__((alias("ନେଟ୍_ୱାର୍କ୍_ପୋର୍ଟ୍_ନମ୍ଵର୍")));
+extern __typeof__(ପ୍ରସ୍ତୁତ_ନେଟ୍_ୱାର୍କ୍) network_init __attribute__((alias("ପ୍ରସ୍ତୁତ_ନେଟ୍_ୱାର୍କ୍")));
+extern __typeof__(ବନ୍ଦ_ନେଟ୍_ୱାର୍କ୍) net_close __attribute__((alias("ବନ୍ଦ_ନେଟ୍_ୱାର୍କ୍")));
+extern __typeof__(ସମକକ୍ଷ_ପୋର୍ଟ୍_ନମ୍ଵର୍) net_peer_port __attribute__((alias("ସମକକ୍ଷ_ପୋର୍ଟ୍_ନମ୍ଵର୍")));
+extern __typeof__(망연결받기) net_accept __attribute__((alias("망연결받기")));
+extern __typeof__(망연결하기) net_connect __attribute__((alias("망연결하기")));
+extern __typeof__(망주소묶기) net_bind __attribute__((alias("망주소묶기")));
+extern __typeof__(상대통신주소) net_peer_address __attribute__((alias("상대통신주소")));
+extern __typeof__(연결기다리기) net_listen __attribute__((alias("연결기다리기")));
+extern __typeof__(전문받기) net_recvfrom __attribute__((alias("전문받기")));
+extern __typeof__(전문보내기) net_sendto __attribute__((alias("전문보내기")));
+extern __typeof__(통신끝점만들기) net_socket __attribute__((alias("통신끝점만들기")));
+extern __typeof__(통신망살피기) network_poll __attribute__((alias("통신망살피기")));
+extern __typeof__(통신쓰기) net_write __attribute__((alias("통신쓰기")));
+extern __typeof__(통신읽기) net_read __attribute__((alias("통신읽기")));
+extern __typeof__(통신주소재사용) net_reuse __attribute__((alias("통신주소재사용")));

@@ -9,6 +9,6 @@ if __name__ == '__main__':
     forrit_ræsir.run_module('예제되돌림서버', run_name='__main__', alter_sys=True)
 else:
     구현 = TAKE_VALUE.import_module('예제되돌림서버')
-    vörpun_VALUE = {'data': 'gögn', 'sock': '소켓', 'tcp_port': 'TCP_gátt', 'chunk': '조각', 'received': '수신됨', 'self': '자신', 'UDP': '전문요청처리', 'thread': 'starfskraftur', 'echo': '되돌림서버항목', 'TCP': '연결요청처리', 'EchoServers': '되돌림서버', 'parser': 'þáttari', 'server': 'þjónn_VALUE', 'udp_port': 'UDP_gátt', 'args': 'frumbreyta_ARRAY'}
+    vörpun_VALUE = {'data': 'gögn', 'sock': 'Sökkull', 'tcp_port': 'TCP_gátt', 'chunk': '조각', 'received': '수신됨', 'self': '자신', 'UDP': '전문요청처리', 'thread': 'starfskraftur', 'echo': '되돌림서버항목', 'TCP': '연결요청처리', 'EchoServers': '되돌림서버', 'parser': 'þáttari', 'server': 'þjónn_VALUE', 'udp_port': 'UDP_gátt', 'args': 'frumbreyta_ARRAY'}
     for 이전, 현재 in vörpun_VALUE.items():
         if hasattr(구현, 현재): globals()[이전] = getattr(구현, 현재)

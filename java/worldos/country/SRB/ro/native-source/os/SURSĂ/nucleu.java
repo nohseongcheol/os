@@ -7,16 +7,16 @@ public final class nucleu {
         return SUM_VALUE;
     }
 
-    static boolean 시험() {
+    static boolean Teste() {
         int[] 값들 = new int[4];
         값들[2] = total_VALUE(10);
-        int 음수 = -7;
-        int 최소 = 0x80000000;
+        int Negativ = -7;
+        int minimum = 0x80000000;
         int divizie_KR = -1;
         int INDEX = Memorie_regiune.aloca_Stocare();
         boolean transfera_VALUE = 값들[0] == 0 && 값들[2] == 55 && 값들.length == 4
-            && 음수 / 3 == -2 && 음수 % 3 == -1 && 최소 / divizie_KR == 최소
-            && 최소 % divizie_KR == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
+            && Negativ / 3 == -2 && Negativ % 3 == -1 && minimum / divizie_KR == minimum
+            && minimum % divizie_KR == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
             && INDEX >= 0 && Memorie_regiune.restitui_KR(INDEX) && !Memorie_regiune.restitui_KR(INDEX);
         SMS_Terminal.Scriere(transfera_VALUE ? "JAVA SELFTEST PASS\n" : "JAVA SELFTEST FAIL\n");
         return transfera_VALUE;
@@ -25,12 +25,12 @@ public final class nucleu {
     public static void Pornește() {
         SMS_Terminal.Pregătiți();
         SMS_Terminal.Scriere("JKOROS NATIVE JAVA\n");
-        SMS_Terminal.Scriere("자바 기계어 nucleu_VALUE Pornește\n");
+        SMS_Terminal.Scriere("Java 기계어 nucleu_VALUE Pornește\n");
         if (mobil_VALUE.부팅표식() != 0x2badb002) {
             SMS_Terminal.Scriere("BAD MULTIBOOT MAGIC\n");
             mobil_VALUE.정지();
         }
-        if (!시험()) mobil_VALUE.정지();
+        if (!Teste()) mobil_VALUE.정지();
         if (Memorie_regiune.UPPER_Memorie_dimensiona() < 15360) {
             SMS_Terminal.Scriere("At least 16 MiB RAM required\n");
             mobil_VALUE.정지();

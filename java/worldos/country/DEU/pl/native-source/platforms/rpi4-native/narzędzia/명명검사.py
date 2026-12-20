@@ -22,7 +22,7 @@ def Uruchom_2():
     ze_zmienną_liczbą_argumentów_FUNKCJA = set()
     나무들 = {}
     공용번역기들 = [repozytorium_korzeń/'compiler/kompilator.py', repozytorium_korzeń/'compiler/기계어미리번역.py']
-    for ścieżka_2 in list((Project_korzeń/'narzędzia').glob('*.py')) + list((Project_korzeń/'예제').rglob('*.py')) + 공용번역기들:
+    for ścieżka_2 in list((Project_korzeń/'narzędzia').glob('*.py')) + list((Project_korzeń/'przykład').rglob('*.py')) + 공용번역기들:
         if ścieżka_2.name.endswith(('이름반영.py', '이름분석.py')): continue
         Plik_ILE_LICZB += 1
         나무 = ast.parse(ścieżka_2.read_text()); 나무들[ścieżka_2] = 나무
@@ -52,9 +52,9 @@ def Uruchom_2():
         Wstecz_towar, bieżący_towar, Proces_WARTOŚĆ_wpis = wiersz_wejścia.split('\t')
         if not (Project_korzeń/bieżący_towar).is_file(): 실패들.append('przenosić_WARTOŚĆ nazwa_pliku 없음: '+bieżący_towar)
         if Proces_WARTOŚĆ_wpis == '호환진입점유지' and not (Project_korzeń/Wstecz_towar).is_file(): 실패들.append('호환 punkt_wejścia 없음: '+Wstecz_towar)
-    예제 = (Project_korzeń.parents[1]/'example/java/PrzykładSieci.java').read_text()
+    przykład = (Project_korzeń.parents[1]/'example/java/PrzykładSieci.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in przykład: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for ścieżka_2 in sorted((Project_korzeń.parents[1]/'example/java').glob('*.java')):
@@ -76,7 +76,7 @@ def Uruchom_2():
     for Nazwa in ('chmura_Rodzina', 'gniazdo_do_przesyłania_datagramów', 'datagram_protokół', 'gniazdo_ADRES', 'chmura_gniazdo_ADRES', 'Twórca_uczestnik', 'wysłać_datagram_dane'):
         if re.search(r'^#define\s+'+Nazwa+r'\b', 머리, re.M): 실패들.append('C 직접 implementacja 대신 makro_WARTOŚĆ używać_WARTOŚĆ: '+Nazwa)
     자바파일수 = 0
-    for korzeń_WARTOŚĆ in ('plik_źródłowy', 'przestrzeń_użytkownika/자바', '한국어자바'):
+    for korzeń_WARTOŚĆ in ('plik_źródłowy', 'przestrzeń_użytkownika/Java', '한국어자바'):
         for ścieżka_2 in (Project_korzeń/korzeń_WARTOŚĆ).rglob('*.java'):
             자바파일수 += 1
             plik_źródłowy = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', ścieżka_2.read_text())
@@ -112,6 +112,6 @@ def Uruchom_2():
     cel_WARTOŚĆ = Project_korzeń/'build/verification/naming'; cel_WARTOŚĆ.mkdir(parents=True, exist_ok=True)
     (cel_WARTOŚĆ/'report.json').write_text(json.dumps(LOG_zapis, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: polski deklaracja·nazwa_pliku ścieżka_2·호환 punkt_wejścia·komunikacja 예제')
+    print('PASS: polski deklaracja·nazwa_pliku ścieżka_2·호환 punkt_wejścia·komunikacja przykład')
 
 if __name__ == '__main__': Uruchom_2()

@@ -38,5 +38,408 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "도구": "Ebikozesebwa",
+      "취소": "Biveeko",
+      "색": "langi",
+      "암호": "Ekigambo_ekikuumi",
+      "언어": "olurimi",
+      "하나": "emu",
+      "글꼴": "Nkula_y_ennukuta",
+      "바꾸기": "Esangidwawo_eggyibwewo",
+      "변환": "Fuula",
+      "복사": "Koppa",
+      "붙여넣기": "Paatiika",
+      "선택": "Ebirondedwa",
+      "연결": "Weyungeko",
+      "연결끊기": "Wekutuleko",
+      "오른쪽": "Ddyo",
+      "왼쪽": "Kkono",
+      "지금": "Kakati",
+      "초": "Kasikonda",
+      "파일체계": "Sisitemu_ya_fayiro",
+      "편집": "Kyusa",
+      "test_언어": "test_olurimi",
+      "계속": "Weyongereyo",
+      "다음": "ewaddako",
+      "도움말": "Yamba",
+      "자바": "Java",
+      "저장": "Seevinga",
+      "파이썬": "Python",
+      "판번호": "Enkola"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "계속": [
+      "Weyongereyo",
+      "commonvoice/lg/pages/contribute/common.ftl#continue"
+    ],
+    "글꼴": [
+      "Nkula y'ennukuta",
+      "ui/gtk/ad2dbca791c67614"
+    ],
+    "다음": [
+      "ewaddako",
+      "commonvoice/lg/pages/demo.ftl#card-button-next"
+    ],
+    "도구": [
+      "Ebikozesebwa",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "Yamba",
+      "commonvoice/lg/pages/common.ftl#help"
+    ],
+    "바꾸기": [
+      "Esangidwawo eggyibwewo",
+      "ui/gtk/51c7679061863427"
+    ],
+    "변환": [
+      "Fuula",
+      "ui/gtk/c3d9f540b5890330"
+    ],
+    "복사": [
+      "Koppa",
+      "ui/gtk/447becc64715f496"
+    ],
+    "붙여넣기": [
+      "Paatiika",
+      "ui/gtk/7fd9d6b85bbfe40b"
+    ],
+    "색": [
+      "langi",
+      "wd/Q1075"
+    ],
+    "선택": [
+      "Ebirondedwa",
+      "ui/gtk/c89a6cb738c2139e"
+    ],
+    "암호": [
+      "Ekigambo ekikuumi",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "olurimi",
+      "wikt/language"
+    ],
+    "연결": [
+      "Weyungeko",
+      "ui/gtk/4785f10a2c018e65"
+    ],
+    "연결끊기": [
+      "Wekutuleko",
+      "ui/gtk/a7622d32a2a68192"
+    ],
+    "열기": [
+      "Bikkula",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "오류": [
+      "Kiremya",
+      "ui/gtk/74a3e7670ad9e74e"
+    ],
+    "오른쪽": [
+      "Ddyo",
+      "ui/gtk/4a89e5ce60013949"
+    ],
+    "왼쪽": [
+      "Kkono",
+      "ui/gtk/ee2d65d716bcff19"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Seevinga",
+      "commonvoice/lg/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "지금": [
+      "Kakati",
+      "ui/gtk/14b30289393fb03b"
+    ],
+    "초": [
+      "Kasikonda",
+      "cldr/date-field-second"
+    ],
+    "크기": [
+      "Bunene",
+      "ui/gtk/00d9ea57eea249ec"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일": [
+      "Fayiro",
+      "ui/gtk/a837db01de4ef4f0"
+    ],
+    "파일체계": [
+      "Sisitemu ya fayiro",
+      "ui/gtk/beed4b8dd9c53e3d"
+    ],
+    "판번호": [
+      "Enkola",
+      "commonvoice/lg/pages/datasets.ftl#dataset-version"
+    ],
+    "편집": [
+      "Kyusa",
+      "ui/gtk/f8fcd75ed5904024"
+    ],
+    "하나": [
+      "emu",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "commonvoice/lg/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lg/pages/contribute/common.ftl"
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/ad2dbca791c67614": {
+      "component": "po",
+      "context": "",
+      "korean": "글꼴",
+      "msgid": "Font",
+      "roles": [
+        "글꼴"
+      ]
+    },
+    "commonvoice/lg/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lg/pages/demo.ftl"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/lg/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lg/pages/common.ftl"
+    },
+    "ui/gtk/51c7679061863427": {
+      "component": "po",
+      "context": "",
+      "korean": "바꾸기(_R)",
+      "msgid": "_Replace",
+      "roles": [
+        "바꾸기"
+      ]
+    },
+    "ui/gtk/c3d9f540b5890330": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "변환(_C)",
+      "msgid": "_Convert",
+      "roles": [
+        "변환"
+      ]
+    },
+    "ui/gtk/447becc64715f496": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "복사(_C)",
+      "msgid": "_Copy",
+      "roles": [
+        "복사"
+      ]
+    },
+    "ui/gtk/7fd9d6b85bbfe40b": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "붙여넣기(_P)",
+      "msgid": "_Paste",
+      "roles": [
+        "붙여넣기"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/gtk/c89a6cb738c2139e": {
+      "component": "po",
+      "context": "",
+      "korean": "선택(_L)",
+      "msgid": "Se_lection",
+      "roles": [
+        "선택"
+      ]
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "ui/gtk/4785f10a2c018e65": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_N)",
+      "msgid": "Co_nnect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/gtk/a7622d32a2a68192": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "연결 끊기(_D)",
+      "msgid": "_Disconnect",
+      "roles": [
+        "연결끊기"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "ui/gtk/74a3e7670ad9e74e": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "오류",
+      "msgid": "Error",
+      "roles": [
+        "오류"
+      ]
+    },
+    "ui/gtk/4a89e5ce60013949": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "오른쪽(_R)",
+      "msgid": "_Right",
+      "roles": [
+        "오른쪽"
+      ]
+    },
+    "ui/gtk/ee2d65d716bcff19": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "왼쪽(_L)",
+      "msgid": "_Left",
+      "roles": [
+        "왼쪽"
+      ]
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/lg/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lg/pages/profile/info.ftl"
+    },
+    "ui/gtk/14b30289393fb03b": {
+      "component": "po",
+      "context": "",
+      "korean": "지금(_N)",
+      "msgid": "_Now",
+      "roles": [
+        "지금"
+      ]
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "ui/gtk/00d9ea57eea249ec": {
+      "component": "po",
+      "context": "",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "ui/gtk/a837db01de4ef4f0": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "파일(_F)",
+      "msgid": "_File",
+      "roles": [
+        "파일"
+      ]
+    },
+    "ui/gtk/beed4b8dd9c53e3d": {
+      "component": "po",
+      "context": "",
+      "korean": "파일시스템",
+      "msgid": "File System",
+      "roles": [
+        "파일체계"
+      ]
+    },
+    "commonvoice/lg/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/lg/pages/datasets.ftl"
+    },
+    "ui/gtk/f8fcd75ed5904024": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "편집(_E)",
+      "msgid": "_Edit",
+      "roles": [
+        "편집"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_olurimi",
+      "subject_role": "언어",
+      "attestation": [
+        "olurimi",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

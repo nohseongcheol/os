@@ -8,7 +8,7 @@ import re
 import subprocess
 import tempfile
 from 원격설정 import 준비
-from COSL배포 import 목적이름, 라이브러리
+from COSL배포 import 목적이름, Pirogiraamete_mine
 
 기준 = Path(__file__).resolve().parents[1]
 
@@ -49,28 +49,28 @@ def 시작():
                 설정쓰기(자료)
                 try:
                     준비(시험터)
-                except SystemExit as 오류:
-                    assert 항목 in str(오류), 'Error did not identify its field'
+                except SystemExit as So_ro:
+                    assert 항목 in str(So_ro), 'Error did not identify its field'
                 else:
                     raise AssertionError('Invalid configuration accepted: ' + 항목)
             보고['checks'].append('Remaining user/type/encoding/server-size errors identify the actual field')
-            설정 = json.loads((기준 / 'build/remote/libassh-build.json').read_text())['flags']
+            Darguwa = json.loads((기준 / 'build/remote/libassh-build.json').read_text())['flags']
             번역기 = os.environ.get('ARM64_CC', 'clang')
             연결기 = os.environ.get('ARM64_LD', 'aarch64-linux-gnu-ld')
             묶음도구 = os.environ.get('ARM64_AR', 'aarch64-linux-gnu-ar')
             def 실행(인수, 기록):
                 subprocess.run(list(map(str, 인수)), cwd=str(기준), stdout=기록,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for 이름, 셸, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
-                print('Password authentication case: ' + 이름, flush=True)
+            for suʼma, 셸, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+                print('Password authentication case: ' + suʼma, flush=True)
                 설정확인(셸, 화면)
-                결과 = 출력 / 이름
-                결과.mkdir(exist_ok=True)
-                with (결과 / 'build.log').open('wb') as 기록:
+                Guma = 출력 / suʼma
+                Guma.mkdir(exist_ok=True)
+                with (Guma / 'build.log').open('wb') as 기록:
                     목적들 = []
                     for 원본 in sorted((기준 / '원격').glob('*.c')):
                         목적 = 시험터 / (원본.stem + '.o')
-                        실행([번역기] + 설정 + ['-std=c11', '-DNDEBUG', '-ffunction-sections', '-fdata-sections',
+                        실행([번역기] + Darguwa + ['-std=c11', '-DNDEBUG', '-ffunction-sections', '-fdata-sections',
                              '-I', 설정경로, '-I', 기준 / '원격', '-I', 기준 / 'vendor/libassh/src',
                              '-I', 기준 / 'vendor/bearssl/inc', '-I', 기준 / 'vendor/bearssl/src',
                              '-isystem', '/usr/include/newlib', '-c', 원본, '-o', 목적], 기록)
@@ -78,16 +78,16 @@ def 시작():
                     원격묶음 = 시험터 / 'libremote.a'
                     실행([묶음도구, 'rcs', 원격묶음] + 목적들, 기록)
                     실행([연결기, '--gc-sections', '-T', 기준 / '부팅/배치.ld', '-o', 시험터 / 'kernel.elf'] +
-                         [기준 / 'build' / (이름 + '.o') for 이름 in 목적이름] + ['--start-group'] +
-                         [원격묶음 if 경로 == 'remote/libremote.a' else 기준 / 'build' / 경로 for 경로 in 라이브러리] + ['--end-group'], 기록)
+                         [기준 / 'build' / (suʼma + '.o') for suʼma in 목적이름] + ['--start-group'] +
+                         [원격묶음 if 경로 == 'remote/libremote.a' else 기준 / 'build' / 경로 for 경로 in Pirogiraamete_mine] + ['--end-group'], 기록)
                     실행([os.environ.get('ARM64_OBJCOPY', 'aarch64-linux-gnu-objcopy'), '-O', 'binary',
                          시험터 / 'kernel.elf', 시험터 / 'kernel8.img'], 기록)
-                with (결과 / 'remote-test.log').open('wb') as 기록:
+                with (Guma / 'remote-test.log').open('wb') as 기록:
                     실행(['python3', 기준 / '도구/원격접속시험.py', '--kernel', 시험터 / 'kernel8.img',
-                         '--access', 설정파일, '--output', 결과], 기록)
-                검증 = json.loads((결과 / 'report.json').read_text())
+                         '--access', 설정파일, '--output', Guma], 기록)
+                검증 = json.loads((Guma / 'report.json').read_text())
                 assert 검증['passed']
-                보고['checks'].append(이름 + ': actual OpenSSH authentication/exec and VNC authentication/framebuffer/input passed; wrong passwords rejected')
+                보고['checks'].append(suʼma + ': actual OpenSSH authentication/exec and VNC authentication/framebuffer/input passed; wrong passwords rejected')
         보고['passed'] = True
     finally:
         보고['personal_settings_unchanged'] = 개인설정.read_bytes() == 원래설정

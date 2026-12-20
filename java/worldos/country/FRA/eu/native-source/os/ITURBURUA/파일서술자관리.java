@@ -296,12 +296,12 @@ public final class 파일서술자관리 {
         }
         int EMAITZA = Automatikoa_lotu(기술);
         if (EMAITZA < 0) return EMAITZA;
-        int Exekutatu_2 = gailu_balio.밀리초();
+        int Exekutatu_2 = gailu_balio.milisegundo();
         while (true) {
             EMAITZA = sare_pila.받기(sare_helduleku[기술], transferitu_datuak, 1024, 0);
             if (EMAITZA != -11) break;
             if ((Ezarpenak & 64) != 0 || (ireki_Ezarpenak[기술] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[기술] > 0 && gailu_balio.밀리초() - Exekutatu_2 >= 수신대기밀리초[기술]) return -11;
+            if (수신대기밀리초[기술] > 0 && gailu_balio.milisegundo() - Exekutatu_2 >= 수신대기밀리초[기술]) return -11;
             if (gailu_balio.사용자남은밀리초() <= 10) return -11;
             gailu_balio.잠시양보();
         }
@@ -326,11 +326,11 @@ public final class 파일서술자관리 {
         실행관리.수쓰기(luzera_helbide, 16);
         return 0;
     }
-    static int 수신대기정하기(int 서술자, int 밀리초) {
+    static int 수신대기정하기(int 서술자, int milisegundo) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[기술] = 밀리초;
+        if (milisegundo < 0 || milisegundo > 2000) return -22;
+        수신대기밀리초[기술] = milisegundo;
         return 0;
     }
 }

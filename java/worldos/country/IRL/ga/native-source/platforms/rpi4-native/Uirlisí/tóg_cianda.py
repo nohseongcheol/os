@@ -22,10 +22,10 @@ def Create_cianda(teilgean_fréamh, 번역기, Cartlann_uirlis, Socruithe, Rith_
     Argóintí = Socruithe + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', teilgean_fréamh / 'cianda_VALUE', '-I', Aschur, '-I', slán_blaosc,
                     '-I', pasfhocal_VALUE / 'inc', '-I', pasfhocal_VALUE / 'src', '-isystem', '/usr/include/newlib']
-    def 묶기(Ainm, cosán_Liosta, 접두):
+    def 묶기(Ainm, cosán_Liosta, réimír):
         목적들 = []
         for CONAIR in cosán_Liosta:
-            sprioc_VALUE = Aschur / (접두 + CONAIR.stem + '.o')
+            sprioc_VALUE = Aschur / (réimír + CONAIR.stem + '.o')
             Rith_ordú([번역기] + Argóintí + ['-c', CONAIR, '-o', sprioc_VALUE])
             목적들.append(sprioc_VALUE)
         with tempfile.TemporaryDirectory(dir=str(Aschur)) as 임시:

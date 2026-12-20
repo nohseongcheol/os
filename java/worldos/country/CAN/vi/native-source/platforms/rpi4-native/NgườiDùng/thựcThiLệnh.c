@@ -11,3 +11,5 @@ int bắtChạyNgườiDùng(int giáTrịĐãChuyểnTiếp) {
 }
 void *memset(void *vịTríDữLiệu, int giáTrị, size_t sốLượngMục) { unsigned char *dữLiệuĐích = vịTríDữLiệu; while (sốLượngMục--) *dữLiệuĐích++ = giáTrị; return vịTríDữLiệu; }
 void *memcpy(void *dữLiệuĐích, const void *dữLiệuChuỗi, size_t sốLượngMục) { unsigned char *giáTrịĐầuTiên = dữLiệuĐích; const unsigned char *giáTrịThứHai = dữLiệuChuỗi; while (sốLượngMục--) *giáTrịĐầuTiên++ = *giáTrịThứHai++; return dữLiệuĐích; }
+
+extern __typeof__(bắtChạyNgườiDùng) user_start __attribute__((alias("bắtChạyNgườiDùng")));

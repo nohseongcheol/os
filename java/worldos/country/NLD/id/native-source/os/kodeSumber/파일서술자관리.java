@@ -296,12 +296,12 @@ public final class 파일서술자관리 {
         }
         int hasil = Otomatis_ikat(기술);
         if (hasil < 0) return hasil;
-        int jalankan = Ponsel_VALUE.밀리초();
+        int jalankan = Ponsel_VALUE.milidetik();
         while (true) {
             hasil = jaringan_tumpuk.terima(jaringan_handel[기술], Transfer_data, 1024, 0);
             if (hasil != -11) break;
             if ((Konfigurasi & 64) != 0 || (buat_Pengaturan[기술] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[기술] > 0 && Ponsel_VALUE.밀리초() - jalankan >= 수신대기밀리초[기술]) return -11;
+            if (수신대기밀리초[기술] > 0 && Ponsel_VALUE.milidetik() - jalankan >= 수신대기밀리초[기술]) return -11;
             if (Ponsel_VALUE.사용자남은밀리초() <= 10) return -11;
             Ponsel_VALUE.잠시양보();
         }
@@ -326,11 +326,11 @@ public final class 파일서술자관리 {
         실행관리.수쓰기(panjang_surel, 16);
         return 0;
     }
-    static int set_terima_TIMEOUT(int 서술자, int 밀리초) {
+    static int set_terima_TIMEOUT(int 서술자, int milidetik) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[기술] = 밀리초;
+        if (milidetik < 0 || milidetik > 2000) return -22;
+        수신대기밀리초[기술] = milidetik;
         return 0;
     }
 }

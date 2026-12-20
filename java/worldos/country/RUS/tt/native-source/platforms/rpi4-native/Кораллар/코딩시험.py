@@ -26,8 +26,8 @@ def эшләтү():
         실행파일=үлчәм_мәгълүмат/'агым_VALUE.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/агым_VALUE.c'),'-o',str(실행파일)])
         үтәргә_команда('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        үтәргә_команда('korean-python',экранга_җибәрү_тамыр/'예제/한글코딩/인사.py',['--include',str(экранга_җибәрү_тамыр/'예제/한글코딩/Татарча.py')],'안녕하세요 누리')
-        үтәргә_команда('guest-korean-javac',экранга_җибәрү_тамыр/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        үтәргә_команда('korean-python',экранга_җибәрү_тамыр/'мисал/한글코딩/인사.py',['--include',str(экранга_җибәрү_тамыр/'мисал/한글코딩/Татарча.py')],'안녕하세요 누리')
+        үтәргә_команда('guest-korean-javac',экранга_җибәрү_тамыр/'мисал/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         раслау_отчет['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(үлчәм_мәгълүмат/'report.json').write_text(json.dumps(раслау_отчет,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':эшләтү()

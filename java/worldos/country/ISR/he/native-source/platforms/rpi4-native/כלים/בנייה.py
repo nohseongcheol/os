@@ -58,7 +58,7 @@ def הפעלה():
         if סימן_ערך.startswith('jstream_') or סימן_ערך.startswith('jnet_') and סימן_ערך not in ('jnet_put', 'jnet_get'):
             ייצא_טבלה[סימן_ערך.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = ייצא_טבלה.pop(סימן_ערך)
     예제들 = ['public final class חבילה { public static void להכין() {']
-    for נתיב in sorted((לשקף_בסיס / '예제').iterdir()):
+    for נתיב in sorted((לשקף_בסיס / 'דוגמאות').iterdir()):
         if נתיב.is_file():
             예제들.append('מפרשפקודות.סטטי_קובץ(%s, %s);' %
                 (json.dumps(נתיב.name), json.dumps(נתיב.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def הפעלה():
         כיתה_נתיב = Path(작업경로)
         לבצע_פקודה(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', כיתה_נתיב, '-sourcepath', כיתה_נתיב, '-d', כיתה_נתיב] + sorted((לשקף_בסיס / 'קודמקור').glob('*.java')) + [בנה_נתיב / 'חבילה.java', בנה_נתיב / '예제꾸러미.java'])
-        # קובץ·מעטפת·חלון 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # קובץ·מעטפת·חלון 세션·통신과 Java מָסָךְ 합성 배열을 모두 수용한다.
         ארגומנט_מערך = ['sh', מאגר_בסיס / 'compiler/미리번역.sh', '--entry', 'ליבה.הפעלה', '--heap-words', '1048576', '-o', בנה_נתיב / 'kernel-java.c']
         for סימן_ערך, פעולת_שירות_ערך_5c76dce4 in sorted(ייצא_טבלה.items()):
             ארגומנט_מערך += ['--export', סימן_ערך + '=' + פעולת_שירות_ערך_5c76dce4]
@@ -91,7 +91,7 @@ def הפעלה():
             (מ_מהדר, ['-std=c11', '-Wall', '-Wextra', '-Werror'], לשקף_בסיס / 'מחשב/משתמש.c', 'user.o'),
             (מ_מהדר, [], לשקף_בסיס / '부팅/נקודת_כניסה_ערך.S', 'entry.o'),
             (מ_מהדר, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 포직스경로 / 'חיבור.c', 'posix.o'),
-            (시플플번역기, ['-std=c++11', '-fno-exceptions', '-fno-rtti', '-Wall', '-Wextra', '-Werror'], לשקף_בסיס / '시험/קובץ_שיחות_טלפון.cpp', 'cpp.o')]
+            (시플플번역기, ['-std=c++11', '-fno-exceptions', '-fno-rtti', '-Wall', '-Wextra', '-Werror'], לשקף_בסיס / 'בדיקות/קובץ_שיחות_טלפון.cpp', 'cpp.o')]
     for מהדר_כלי, 추가영역, 원본자료, פלט in 빌드작업:
         원본설정 = [קובץ_ערך for קובץ_ערך in 설정비트 if קובץ_ערך != '-mgeneral-regs-only'] if 원본자료.suffix == '.S' else 설정비트
         לבצע_פקודה([מהדר_כלי] + 원본설정 + 추가영역 + 포함인수 + ['-c', 원본자료, '-o', בנה_נתיב / פלט])

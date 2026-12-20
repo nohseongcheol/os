@@ -12,7 +12,7 @@ import Malta.JMltOS.sistema_tal_fajls.sistema_tal_fajls;
 
 /** Java 관리 커널의 조립과 시작을 담당한다. */
 public final class kernel {
-    private final 하드웨어 mowbajl_VALUE;
+    private final ħardwer mowbajl_VALUE;
     private final Memorja_maniġer 기억공간 = new Memorja_maniġer(32 * 1024 * 1024);
     private final paġna_maniġer 쪽관리 = new paġna_maniġer();
     private final sistema_tal_fajls sistema_tal_fajls = new sistema_tal_fajls();
@@ -21,7 +21,7 @@ public final class kernel {
     private final Proċess_VALUE 첫과정;
     private final 체계호출 체계호출;
 
-    public kernel(하드웨어 mowbajl_VALUE) {
+    public kernel(ħardwer mowbajl_VALUE) {
         this.mowbajl_VALUE = mowbajl_VALUE;
         첫과정 = Skedatur.첫과정(new 파일서술자표(sistema_tal_fajls));
         체계호출 = new 체계호출(sistema_tal_fajls, 쪽관리, Skedatur, mowbajl_VALUE, 입력관리);

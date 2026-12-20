@@ -22,15 +22,15 @@ public final class 되돌림망 {
     }
     static int 임시창구() {
         for (int 시도 = 0; 시도 < 16; 시도++) {
-            int 후보 = 다음창구++;
+            int namizəd = 다음창구++;
             if (다음창구 > 65535) 다음창구 = 49152;
-            if (!겹침(후보)) return 후보;
+            if (!겹침(namizəd)) return namizəd;
         }
         return -98;
     }
-    public static int yarat_daxiletmə(int 영역, int 종류, int müqavilə_VALUE) {
+    public static int yarat_daxiletmə(int 영역, int tip, int müqavilə_VALUE) {
         if (영역 != 2) return -97;
-        if (종류 != 2 || (müqavilə_VALUE != 0 && müqavilə_VALUE != 17)) return -93;
+        if (tip != 2 || (müqavilə_VALUE != 0 && müqavilə_VALUE != 17)) return -93;
         for (int slot_daxiletmə = 0; slot_daxiletmə < 8; slot_daxiletmə++) if (사용[slot_daxiletmə] == 0) {
             사용[slot_daxiletmə] = 1; port_VALUE[slot_daxiletmə] = 0; ünvan[slot_daxiletmə] = 0; ön_VALUE[slot_daxiletmə] = 0; element_COUNT[slot_daxiletmə] = 0; RECEIVED_port[slot_daxiletmə] = 0;
             return slot_daxiletmə + 32;
@@ -63,7 +63,7 @@ public final class 되돌림망 {
             if (ölçü < 0) return ölçü;
         }
         int təyinat_VALUE_a0fbc067 = -1;
-        for (int 후보 = 0; 후보 < 8; 후보++) if (사용[후보] != 0 && port_VALUE[후보] == 창구번호) təyinat_VALUE_a0fbc067 = 후보;
+        for (int namizəd = 0; namizəd < 8; namizəd++) if (사용[namizəd] != 0 && port_VALUE[namizəd] == 창구번호) təyinat_VALUE_a0fbc067 = namizəd;
         if (təyinat_VALUE_a0fbc067 < 0) return -111;
         if (element_COUNT[təyinat_VALUE_a0fbc067] == 4) return -11;
         int yerinə_qoymaq_INDEX = təyinat_VALUE_a0fbc067 * 4 + (ön_VALUE[təyinat_VALUE_a0fbc067] + element_COUNT[təyinat_VALUE_a0fbc067]) % 4;

@@ -14,7 +14,7 @@ test-passwords: build
 .PHONY: test-genet
 test-genet:
 	mkdir -p build
-	clang -std=c11 -Wall -Wextra -Werror -idirafter δίκτυο_δέσμη -I vendor/lwip/src/include 시험/ενσύρματος_δίκτυο_δοκιμή.c -o build/genet-mock-test
+	clang -std=c11 -Wall -Wextra -Werror -idirafter δίκτυο_δέσμη -I vendor/lwip/src/include Δοκιμές/ενσύρματος_δίκτυο_δοκιμή.c -o build/genet-mock-test
 	build/genet-mock-test
 build:
 	$(PYTHON) Εργαλεία/δομή_Σύστημα.py
@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) Εργαλεία/개발꾸러미내보내기.py
 
-.PHONY: 모두 δομή_Σύστημα εκτελώ_εντολή 시험 통신 υπολογιστής_Προβολή εικόνα_τιμή κιτ_ανάπτυξης_λογισμικού
+.PHONY: 모두 δομή_Σύστημα εκτελώ_εντολή Δοκιμές συνεννόηση υπολογιστής_Προβολή εικόνα_τιμή κιτ_ανάπτυξης_λογισμικού
 모두: all
 δομή_Σύστημα: build
 εκτελώ_εντολή: run
-시험: test
-통신: network
+Δοκιμές: test
+συνεννόηση: network
 υπολογιστής_Προβολή: desktop
 εικόνα_τιμή: image
 κιτ_ανάπτυξης_λογισμικού: sdk

@@ -2,7 +2,7 @@
 package Svenska.eget;
 /** eget JVM이 직접 생성하고 그리는 Svenska skärmbild element_värde. */
 public final class Etikett extends skärmbild_element {
-    public Etikett(String text, int 가로, int bransch_placera, int 폭, int 높이) {
+    public Etikett(String text, int 가로, int bransch_placera, int 폭, int höjd) {
         throw new status_fel("eget JVM의 Svenska skärmbild element_värde generera 기능이 필요합니다.");
     }
 }

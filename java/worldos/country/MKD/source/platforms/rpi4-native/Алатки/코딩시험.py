@@ -25,9 +25,9 @@ def Изврши_2():
             Изврши_наредба('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=мерка_податоци/'Stream_VALUE.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/Stream_VALUE.c'),'-o',str(실행파일)])
-        Изврши_наредба('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        Изврши_наредба('korean-python',Project_корен/'예제/한글코딩/인사.py',['--include',str(Project_корен/'예제/한글코딩/Македонски.py')],'안녕하세요 누리')
-        Изврши_наредба('guest-korean-javac',Project_корен/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        Изврши_наредба('c-stream-queues',실행파일,[],'C posix-kor 연결형 комуникација PASS')
+        Изврши_наредба('korean-python',Project_корен/'пример/한글코딩/인사.py',['--include',str(Project_корен/'пример/한글코딩/Македонски.py')],'안녕하세요 누리')
+        Изврши_наредба('guest-korean-javac',Project_корен/'пример/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         проверка_извештај['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(мерка_податоци/'report.json').write_text(json.dumps(проверка_извештај,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':Изврши_2()

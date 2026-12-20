@@ -11,23 +11,23 @@ public final class 통신 {
         } catch (java.io.IOException טעות) { throw 예외변환.입출력(טעות); }
         catch (RuntimeException טעות) { throw 예외변환.실행(טעות); }
     }
-    public static void 보내기(DatagramSocket 종단, int 창구, String 내용) throws 입출력예외 {
+    public static void 보내기(DatagramSocket 종단, int 창구, String אינהאַלט) throws 입출력예외 {
         try {
-        보내기(종단, "127.0.0.1", 창구, 내용);
+        보내기(종단, "127.0.0.1", 창구, אינהאַלט);
         } catch (java.io.IOException טעות) { throw 예외변환.입출력(טעות); }
         catch (RuntimeException טעות) { throw 예외변환.실행(טעות); }
     }
-    public static void 보내기(DatagramSocket 종단, String 주소, int 창구, String 내용) throws 입출력예외 {
+    public static void 보내기(DatagramSocket 종단, String 주소, int 창구, String אינהאַלט) throws 입출력예외 {
         try {
-        byte[] 바이트 = 문자.부호화(내용);
-        종단.send(new DatagramPacket(바이트, 바이트.length, InetAddress.getByName(주소), 창구));
+        byte[] בײַט = 문자.부호화(אינהאַלט);
+        종단.send(new DatagramPacket(בײַט, בײַט.length, InetAddress.getByName(주소), 창구));
         } catch (java.io.IOException טעות) { throw 예외변환.입출력(טעות); }
         catch (RuntimeException טעות) { throw 예외변환.실행(טעות); }
     }
     public static String 받기(DatagramSocket 종단) throws 입출력예외 {
         try {
-        byte[] 바이트 = new byte[512]; DatagramPacket 전문 = new DatagramPacket(바이트, 바이트.length); 종단.receive(전문);
-        byte[] 결과 = new byte[전문.getLength()]; System.arraycopy(바이트, 0, 결과, 0, 결과.length); return 문자.복호화(결과);
+        byte[] בײַט = new byte[512]; DatagramPacket 전문 = new DatagramPacket(בײַט, בײַט.length); 종단.receive(전문);
+        byte[] רעזולטאַט = new byte[전문.getLength()]; System.arraycopy(בײַט, 0, רעזולטאַט, 0, רעזולטאַט.length); return 문자.복호화(רעזולטאַט);
         } catch (java.io.IOException טעות) { throw 예외변환.입출력(טעות); }
         catch (RuntimeException טעות) { throw 예외변환.실행(טעות); }
     }

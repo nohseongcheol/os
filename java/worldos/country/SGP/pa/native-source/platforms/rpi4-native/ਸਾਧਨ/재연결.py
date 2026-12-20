@@ -50,15 +50,15 @@ def ਚਲਾਓ_2():
     if ਆਰਗੂਮੈਂਟ.tinycc:
         if not ਆਰਗੂਮੈਂਟ.sdk:
             해석기.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = ਆਰਗੂਮੈਂਟ.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        ਵਿਕਾਸ = ਆਰਗੂਮੈਂਟ.sdk.resolve()
+        산술 = sorted((ਵਿਕਾਸ / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (ਵਿਕਾਸ / 'usr/include/stdio.h').is_file():
             해석기.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [ਚੋਣ_ਕੀਮਤ for ਚੋਣ_ਕੀਮਤ in ਸੈਟਿੰਗ if ਚੋਣ_ਕੀਮਤ != '-mgeneral-regs-only']
         ਮੰਜਿਲ_ਕੀਮਤ = 새묶음 / '번역기.o'
         ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', ਪ੍ਰੋਜੈਕਟ_ਰੂਟ / '시언어번역기', '-I', ਪ੍ਰੋਜੈਕਟ_ਰੂਟ / 'vendor/tinycc', '-I', ਪ੍ਰੋਜੈਕਟ_ਰੂਟ / 'ਉਪਭੋਗਤਾ',
-             '-I', ਬਿਲਡ_ਪਰਬੰਧ / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', ਪ੍ਰੋਜੈਕਟ_ਰੂਟ / '시언어번역기/번역기.c', '-o', ਮੰਜਿਲ_ਕੀਮਤ])
+             '-I', ਬਿਲਡ_ਪਰਬੰਧ / 'ccompiler', '-isystem', ਵਿਕਾਸ / 'usr/include', '-c', ਪ੍ਰੋਜੈਕਟ_ਰੂਟ / '시언어번역기/번역기.c', '-o', ਮੰਜਿਲ_ਕੀਮਤ])
         ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼([ਕਨੈਕਟਰ, '--gc-sections', '-T', ਪ੍ਰੋਜੈਕਟ_ਰੂਟ / 'ਉਪਭੋਗਤਾ/ਲਿੰਕ_ਖਾਕਾ.ld', '-z', 'max-page-size=4096',
              '-o', ਬਿਲਡ_ਪਰਬੰਧ / 'user/cc.elf', ਬਿਲਡ_ਪਰਬੰਧ / 'user/start.o', ਬਿਲਡ_ਪਰਬੰਧ / 'user/runtime.o', ਮੰਜਿਲ_ਕੀਮਤ] +
              [ਬਿਲਡ_ਪਰਬੰਧ / 'ccompiler' / (ਨਾਂ + '.o') for ਨਾਂ in ('ਸਾਧਾਰਨ_ਭਾਸ਼ਾ_ਰਨਟਾਈਮ_ਸਮਰਥਨ', 'ਚਲਾਓ_2', '미리번역', '되돌림')] +

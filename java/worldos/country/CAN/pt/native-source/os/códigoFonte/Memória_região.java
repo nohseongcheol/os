@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** arranque_da_máquina msinfo32_exe 조회와 4KiB 고정 Tamanho 작업 seção_VALOR alocar_Armazenamento/devolver_RC. 일반 물리 página_VALOR 관리자는 아니다. */
+/** arranque_da_máquina msinfo32_exe 조회와 4KiB 고정 Tamanho Tarefas seção_VALOR alocar_Armazenamento/devolver_RC. 일반 물리 página_VALOR 관리자는 아니다. */
 public final class Memória_região {
     static int[] seção_VALOR = new int[8192];
     static int[] uso_VALOR = new int[8];
@@ -10,8 +10,8 @@ public final class Memória_região {
     }
 
     static int MAIÚSCULA_Memória_dimensionar() {
-        int msinfo32_exe = celular_VALOR.부팅정보();
-        if (celular_VALOR.부팅표식() != 0x2badb002 || msinfo32_exe == 0 || (analisar_inteiro(msinfo32_exe) & 1) == 0) return -1;
+        int msinfo32_exe = celular_VALOR.informaçõesDeArranque();
+        if (celular_VALOR.marcaDeArranque() != 0x2badb002 || msinfo32_exe == 0 || (analisar_inteiro(msinfo32_exe) & 1) == 0) return -1;
         return analisar_inteiro(msinfo32_exe + 8);
     }
 
@@ -32,7 +32,7 @@ public final class Memória_região {
         return true;
     }
 
-    static int 사용개수() {
+    static int númeroDeEntradasUsadas() {
         int item_CONT_NÚM = 0;
         for (int ÍNDICE = 0; ÍNDICE < uso_VALOR.length; ÍNDICE++) item_CONT_NÚM += uso_VALOR[ÍNDICE];
         return item_CONT_NÚM;

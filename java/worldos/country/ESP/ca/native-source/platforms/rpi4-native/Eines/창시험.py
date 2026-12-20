@@ -34,7 +34,7 @@ def Executa_2():
             기다리기(b'jkoros-native> ',0)
             shell('terminal');control_incidència(.3)
             shell('mkdir first; cd first; export NAME=one')
-            enviar('vi 첫째.py\n'.encode(),b'NORMAL')
+            enviar('vi primer.py\n'.encode(),b'NORMAL')
             enviar('i값 = 21\nprint(VALOR * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             finalitzar_DESPLAÇAMENT=time.monotonic()+3
@@ -42,22 +42,22 @@ def Executa_2():
             enviar(drecera_VALOR(1),b'TERMINAL FOCUS 2');control_incidència(.2)
             assert b'/\r\n' in shell('pwd')
             shell('export NAME=two')
-            enviar('vi 둘째.txt\n'.encode(),b'NORMAL')
+            enviar('vi segon.txt\n'.encode(),b'NORMAL')
             enviar('i두 번째 Finestra\n'.encode(),b'INSERT')
             enviar(clic_botó(180,12),b'TERMINAL FOCUS 1');control_incidència(.2)
             ordre_MODA();enviar(b':wq\r')
             assert b'one:/first' in shell('echo "$NAME:$PWD"')
-            assert 'VALOR = 21\r\nprint(VALOR * 2)'.encode() in shell('cat 첫째.py')
-            RESULTAT=shell('python 첫째.py');assert b'42\r\n' in RESULTAT,RESULTAT
+            assert 'VALOR = 21\r\nprint(VALOR * 2)'.encode() in shell('cat primer.py')
+            RESULTAT=shell('python primer.py');assert b'42\r\n' in RESULTAT,RESULTAT
             # Close the first shell with its actual title-bar X; second editor resumes.
             enviar(clic_botó(560,63),b'TERMINAL FOCUS 2');control_incidència(.2)
             ordre_MODA();enviar(b':wq\r')
             assert b'two:/' in shell('echo "$NAME:$PWD"')
-            assert '두 번째 Finestra'.encode() in shell('cat 둘째.txt')
+            assert '두 번째 Finestra'.encode() in shell('cat segon.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            enviar('vi 둘째.txt\n'.encode(),b'NORMAL');enviar(b'xu',b'NORMAL')
+            enviar('vi segon.txt\n'.encode(),b'NORMAL');enviar(b'xu',b'NORMAL')
             enviar(b'iX',b'INSERT');ordre_MODA();enviar(b':q\r',b'Unsaved')
-            enviar(b':q!\r');assert '두 번째 Finestra'.encode() in shell('cat 둘째.txt')
+            enviar(b':q!\r');assert '두 번째 Finestra'.encode() in shell('cat segon.txt')
             enviar(drecera_VALOR(1),b'TERMINAL FOCUS 1');control_incidència(.2)
             enviar(drecera_VALOR(1),b'TERMINAL FOCUS 3');control_incidència(.2)
             enviar(drecera_VALOR(1),b'TERMINAL FOCUS 4');control_incidència(.2)

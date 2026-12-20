@@ -6,12 +6,12 @@ import json
 from pathlib import Path
 
 To_do_rod = Path(__file__).resolve().parents[1]
-구현 = C_kilde.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
+implementering = C_kilde.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
 class streng_VÆRDI(C_kilde.Structure): _fields_ = [('data',C_kilde.c_void_p),('vise_VÆRDI',C_kilde.c_uint)]
-class markør_VÆRDI(C_kilde.Structure): _fields_ = [('종류',C_kilde.c_uint),('보조',C_kilde.c_int),('data',C_kilde.c_void_p*3)]
+class markør_VÆRDI(C_kilde.Structure): _fields_ = [('art',C_kilde.c_uint),('보조',C_kilde.c_int),('data',C_kilde.c_void_p*3)]
 class Placering(C_kilde.Structure): _fields_ = [('data',C_kilde.c_void_p*2),('FORSKYDNING_VÆRDI',C_kilde.c_uint)]
 def FUNKTION_VÆRDI(Navn, returnere_KR, *Argumenter):
-    post_VÆRDI_962f286b = getattr(구현, Navn); post_VÆRDI_962f286b.restype = returnere_KR; post_VÆRDI_962f286b.argtypes = list(Argumenter); return post_VÆRDI_962f286b
+    post_VÆRDI_962f286b = getattr(implementering, Navn); post_VÆRDI_962f286b.restype = returnere_KR; post_VÆRDI_962f286b.argtypes = list(Argumenter); return post_VÆRDI_962f286b
 hente_sms = FUNKTION_VÆRDI('clang_getCString',C_kilde.c_char_p,streng_VÆRDI)
 udgive_sms = FUNKTION_VÆRDI('clang_disposeString',None,streng_VÆRDI)
 def Tekst(VÆRDI):
@@ -43,7 +43,7 @@ def positionsindeks(post_VÆRDI_962f286b):
 def Udfør_kommando():
     Opslag_INDEKS = generere(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # compiler_værktøj.c는 eget erklæring 없이 TinyCC ekstern_VÆRDI 단일 OVERSÆT_kilde 단위만 포함한다.
-    # ekstern_VÆRDI 선언을 eget 이름으로 세지 않으며, faktisk_data 빌드에서는 계속 컴파일한다.
+    # ekstern_VÆRDI 선언을 eget 이름으로 세지 않으며, faktisk_data 빌드에서는 Fortsæt 컴파일한다.
     소유파일 = {str(Sti.resolve()) for Sti in To_do_rod.rglob('*') if Sti.suffix in ('.c','.h','.cpp','.inc')
               and not set(Sti.relative_to(To_do_rod).parts)&{'build','dist','vendor','__pycache__'}
               and Sti.relative_to(To_do_rod).as_posix() != 'C_compiler/compiler_værktøj.c'}
@@ -74,12 +74,12 @@ def Udfør_kommando():
         @방문형
         def 살피기(post_VÆRDI_962f286b,overordnet_VÆRDI,data):
             Fil,FORSKYDNING_VÆRDI,Linje = positionsindeks(post_VÆRDI_962f286b)
-            if Fil not in 소유파일: return 2 if post_VÆRDI_962f286b.종류==300 else 1
+            if Fil not in 소유파일: return 2 if post_VÆRDI_962f286b.art==300 else 1
             낱말 = Tekst(hente_navn(post_VÆRDI_962f286b))
             if not 낱말 or any(ord(tegn_VÆRDI)>127 for tegn_VÆRDI in 낱말): return 2
-            if post_VÆRDI_962f286b.종류 in (2,3,4,5,6,7,8,9,10,20,21,501):
+            if post_VÆRDI_962f286b.art in (2,3,4,5,6,7,8,9,10,20,21,501):
                 ENTYDIGE_VÆRDI = Tekst(ENTYDIGE_navn(post_VÆRDI_962f286b)) or Fil+':'+str(FORSKYDNING_VÆRDI)
-                선언들[ENTYDIGE_VÆRDI] = {'Fil':Fil,'FORSKYDNING_VÆRDI':FORSKYDNING_VÆRDI,'Linje':Linje,'종류':post_VÆRDI_962f286b.종류,'Navn':낱말,'Tilslut':연결종류(post_VÆRDI_962f286b)}
+                선언들[ENTYDIGE_VÆRDI] = {'Fil':Fil,'FORSKYDNING_VÆRDI':FORSKYDNING_VÆRDI,'Linje':Linje,'art':post_VÆRDI_962f286b.art,'Navn':낱말,'Tilslut':연결종류(post_VÆRDI_962f286b)}
                 참조들.append((Fil,FORSKYDNING_VÆRDI,낱말,ENTYDIGE_VÆRDI))
             else:
                 referere = hente_referere(post_VÆRDI_962f286b)

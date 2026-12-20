@@ -6,8 +6,8 @@ public final class iNethiwekhi_idrayiva {
     static int[] idivayisi_ikheli = new int[6];
     static int 송신수 = 0, 수신수 = 0, 오류수 = 0;
 
-    static int 설정읽기(int 장치번호, int 위치) {
-        idivayisi_inani.입출력정수쓰기(0xcf8, 0x80000000 | (장치번호 << 11) | 위치);
+    static int 설정읽기(int 장치번호, int Isimo) {
+        idivayisi_inani.입출력정수쓰기(0xcf8, 0x80000000 | (장치번호 << 11) | Isimo);
         return idivayisi_inani.입출력정수읽기(0xcfc);
     }
 

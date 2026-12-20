@@ -25,7 +25,7 @@ public final class keetnerü {
     public static void 시작() {
         문자단말.준비();
         문자단말.ashajaa("JKOROS NATIVE JAVA\n");
-        문자단말.ashajaa("자바 기계어 keetnerü_ajutuu 시작\n");
+        문자단말.ashajaa("Java 기계어 keetnerü_ajutuu 시작\n");
         if (serulaalü_ajutuu.부팅표식() != 0x2badb002) {
             문자단말.ashajaa("BAD MULTIBOOT MAGIC\n");
             serulaalü_ajutuu.정지();

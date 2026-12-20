@@ -24,8 +24,8 @@ public final class 전문통로 {
         } catch (java.io.IOException Kuskure) { throw 예외변환.I_O(Kuskure); }
         catch (RuntimeException Kuskure) { throw 예외변환.gudanar_Umarni(Kuskure); }
     }
-    public void 대기시간(int 밀리초) throws I_O_banbanchi {
-        try { 통신.대기시간(표준종단, 밀리초);
+    public void 대기시간(int millisakan) throws I_O_banbanchi {
+        try { 통신.대기시간(표준종단, millisakan);
         } catch (java.io.IOException Kuskure) { throw 예외변환.I_O(Kuskure); }
         catch (RuntimeException Kuskure) { throw 예외변환.gudanar_Umarni(Kuskure); }
     }

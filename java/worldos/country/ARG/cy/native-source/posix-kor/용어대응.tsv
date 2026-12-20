@@ -24,16 +24,16 @@ htons	망차례짧은수	SWYDDOGAETH_VALUE	16비트 값을 망의 beit_VALUE 차
 htonl	Rhwydwaith_cyfanrif	SWYDDOGAETH_VALUE	32비트 값을 망의 beit_VALUE 차례로 바꾼다	통신규약.h
 ntohs	장치차례짧은수	SWYDDOGAETH_VALUE	16비트 값을 Gweithredu_gorchymyn 장치의 beit_VALUE 차례로 바꾼다	통신규약.h
 ntohl	dyfais_trefn_cyfanrif	SWYDDOGAETH_VALUE	32비트 값을 Gweithredu_gorchymyn 장치의 beit_VALUE 차례로 바꾼다	통신규약.h
-errno	오류번호	변수	실패한 C 호출의 양수 Gwall INDEX	errno.h
-fd	파일서술자	변수	Proses_VALUE 안의 열린 대상을 식별하는 cyfanrif	ffeil_I_O.c
-count	beit_COUNT	변수	data 전송량의 단위가 바이트임을 드러낸다	ffeil_I_O.c
-offset	OFFSET_VALUE	변수	prosiect_gwraidd 위치에 더할 amgodio_VALUE 있는 거리	ffeil_I_O.c
-flags	agor_Gosodiadau	변수	Ffeil mynediad_cofnod 방식과 Agor Gweithrediad	ffeil_I_O.c
-mode	허가	변수	cynhyrchu 파일에 기록할 허가 did_VALUE	ffeil_I_O.c
-timeout	수신대기밀리초	변수	수신 aros_VALUE 시간의 단위를 명시한다	파일서술자관리.java
-창구들	접속번호들	변수	UDP 종단점에 배정한 번호들	Rhwydwaith_pentwr.java
-통신장치.포트	Rhwydwaith_gyrrwr.입출력기준주소	변수	NIC의 CPU I_O ADDRESS 공간 prosiect_gwraidd	Rhwydwaith_gyrrwr.java
-generation	세대번호	변수	성공한 Store_VALUE 시점의 trefn_VALUE	파일보존.java
+errno	오류번호	Newidyn	실패한 C 호출의 양수 Gwall INDEX	errno.h
+fd	파일서술자	Newidyn	Proses_VALUE 안의 열린 대상을 식별하는 cyfanrif	ffeil_I_O.c
+count	beit_COUNT	Newidyn	data 전송량의 단위가 바이트임을 드러낸다	ffeil_I_O.c
+offset	OFFSET_VALUE	Newidyn	prosiect_gwraidd 위치에 더할 amgodio_VALUE 있는 ffordd	ffeil_I_O.c
+flags	agor_Gosodiadau	Newidyn	Ffeil mynediad_cofnod 방식과 Agor Gweithrediad	ffeil_I_O.c
+mode	허가	Newidyn	cynhyrchu 파일에 기록할 허가 did_VALUE	ffeil_I_O.c
+timeout	수신대기밀리초	Newidyn	수신 aros_VALUE 시간의 단위를 명시한다	파일서술자관리.java
+창구들	접속번호들	Newidyn	UDP 종단점에 배정한 번호들	Rhwydwaith_pentwr.java
+통신장치.포트	Rhwydwaith_gyrrwr.입출력기준주소	Newidyn	NIC의 CPU I_O ADDRESS 공간 prosiect_gwraidd	Rhwydwaith_gyrrwr.java
+generation	세대번호	Newidyn	성공한 Store_VALUE 시점의 trefn_VALUE	파일보존.java
 포트읽기	입출력바이트읽기	SWYDDOGAETH_VALUE	CPU I_O 주소에서 한 바이트를 읽는다	dyfais_VALUE.java
 포트쓰기	입출력바이트쓰기	SWYDDOGAETH_VALUE	CPU I_O 주소에 한 바이트를 쓴다	dyfais_VALUE.java
 포트정수읽기	입출력정수읽기	SWYDDOGAETH_VALUE	CPU I_O 주소에서 32비트를 읽는다	dyfais_VALUE.java
@@ -41,7 +41,7 @@ generation	세대번호	변수	성공한 Store_VALUE 시점의 trefn_VALUE	파�
 포트짧은쓰기	입출력짧은수쓰기	SWYDDOGAETH_VALUE	CPU I_O 주소에 16비트를 쓴다	dyfais_VALUE.java
 메모리파일.java	Cof_system_ffeiliau.java	Ffeil·fformat_VALUE	주기억 내 Ffeil 자료와 이름을 관리한다	os/FFYNHONNELL
 통신장치.java	Rhwydwaith_gyrrwr.java	Ffeil·fformat_VALUE	PCI 망장치를 찾아 초기화하고 송수신한다	os/FFYNHONNELL
-file I/O	ffeil_I_O.c	Ffeil	C 호출과 cnewyllyn_VALUE 파일서술자 호출의 경계	posix-kor/FFYNHONNELL/구현
-socket interface	통신종단점.c	Ffeil	C 소켓과 cnewyllyn_VALUE 자료전문 기능의 경계	posix-kor/FFYNHONNELL/구현
-syscall bridge	system_weithredu_Galwadau.s	Ffeil	C 호출 규약과 cnewyllyn_VALUE 레지스터 규약의 경계	posix-kor/peiriant
+file I/O	ffeil_I_O.c	Ffeil	C 호출과 cnewyllyn_VALUE 파일서술자 호출의 ffin	posix-kor/FFYNHONNELL/구현
+socket interface	통신종단점.c	Ffeil	C 소켓과 cnewyllyn_VALUE 자료전문 기능의 ffin	posix-kor/FFYNHONNELL/구현
+syscall bridge	system_weithredu_Galwadau.s	Ffeil	C 호출 규약과 cnewyllyn_VALUE 레지스터 규약의 ffin	posix-kor/peiriant
 startup	START_defnyddiwr_Rhaglen.s	Ffeil	defnyddiwr 진입점에서 C main을 시작한다	posix-kor/peiriant

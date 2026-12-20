@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Јава.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -31,10 +31,10 @@ public class 통합시험 {
         потврдити(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("потврдити_5fb2b747"); }
         catch (IOException изузетак) { потврдити(изузетак.getMessage().equals("потврдити_5fb2b747"), "EXCEPTION"); }
-        AtomicInteger 합 = new AtomicInteger();
-        Thread нит_вриједност = 작업.Покрени("한글 нит_вриједност", () -> 합.set(123));
+        AtomicInteger Збир = new AtomicInteger();
+        Thread нит_вриједност = 작업.Покрени("한글 нит_вриједност", () -> Збир.set(123));
         작업.기다리기(нит_вриједност);
-        потврдити(합.get() == 123, "THREAD");
+        потврдити(Збир.get() == 123, "THREAD");
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
         try (ServerSocket сервер_вриједност = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> одговор = 일꾼.submit(() -> {
@@ -47,7 +47,7 @@ public class 통합시험 {
                     소켓.getOutputStream().write(тело_текста);
                 } catch (IOException ГРЕШКА) { throw new UncheckedIOException(ГРЕШКА); }
             });
-            потврдити(통신.가져오기(URI.create("http://127.0.0.1:" + сервер_вриједност.getLocalPort()), Duration.ofSeconds(30)).body().equals(Текст), "HTTP_TCP");
+            потврдити(комуникација.가져오기(URI.create("http://127.0.0.1:" + сервер_вриједност.getLocalPort()), Duration.ofSeconds(30)).body().equals(Текст), "HTTP_TCP");
             одговор.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         потврдити(new ProcessBuilder("/bin/echo", "Процес_вриједност").start().waitFor() == 0, "PROCESS");
@@ -58,7 +58,7 @@ public class 통합시험 {
                 потврдити(фонт_вриједност.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea област_текста = new JTextArea(Текст);
                 област_текста.setFont(фонт_вриједност);
-                JFrame Прозор = 화면.Прозор("그래픽 потврдити_5fb2b747", област_текста, 800, 240);
+                JFrame Прозор = Екран.Прозор("그래픽 потврдити_5fb2b747", област_текста, 800, 240);
                 BufferedImage цртеж_вриједност = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = цртеж_вриједност.createGraphics();
                 Прозор.paint(붓); 붓.dispose();

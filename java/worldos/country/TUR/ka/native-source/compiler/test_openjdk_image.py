@@ -13,11 +13,11 @@ import java.net.*;
 import java.io.*;
 import javax.swing.*;
 public class 자체빌드시험 {
-    public static void main(String[] 인수) throws Exception {
-        Path 문서 = Files.createTempFile("한글-", ".txt");
-        Files.writeString(문서, "안녕하세요 😀", StandardCharsets.UTF_8);
-        if (!Files.readString(문서).equals("안녕하세요 😀")) throw new AssertionError("file");
-        Files.delete(문서);
+    public static void main(String[] არგუმენტები) throws Exception {
+        Path დოკუმენტაცია = Files.createTempFile("한글-", ".txt");
+        Files.writeString(დოკუმენტაცია, "안녕하세요 😀", StandardCharsets.UTF_8);
+        if (!Files.readString(დოკუმენტაცია).equals("안녕하세요 😀")) throw new AssertionError("file");
+        Files.delete(დოკუმენტაცია);
         long 수 = 0x123456789abcdef0L;
         if (Long.reverseBytes(Long.reverseBytes(수)) != 수 || Math.sqrt(81.0) != 9.0)
             throw new AssertionError("numeric");
@@ -25,13 +25,13 @@ public class 자체빌드시험 {
             Throwable[] შეცდომა = new Throwable[1];
             Thread 작업 = new Thread(() -> {
                 try (Socket დაკავშირება = new Socket(InetAddress.getLoopbackAddress(), სერვერი_მნიშვნელობა.getLocalPort())) {
-                    new DataOutputStream(დაკავშირება.getOutputStream()).writeUTF("한글 소켓");
+                    new DataOutputStream(დაკავშირება.getOutputStream()).writeUTF("한글 სოკეტი");
                 } catch (Throwable e) { შეცდომა[0] = e; }
             });
             სერვერი_მნიშვნელობა.setSoTimeout(10000); 작업.start();
             try (Socket 받은연결 = სერვერი_მნიშვნელობა.accept()) {
                 받은연결.setSoTimeout(10000);
-                if (!new DataInputStream(받은연결.getInputStream()).readUTF().equals("한글 소켓"))
+                if (!new DataInputStream(받은연결.getInputStream()).readUTF().equals("한글 სოკეტი"))
                     throw new AssertionError("socket");
             }
             작업.join(10000);
@@ -42,7 +42,7 @@ public class 자체빌드시험 {
             JButton ღილაკი = new JButton("한글 ღილაკი");
             ღილაკი.addActionListener(e -> 눌림[0] = true); ღილაკი.doClick();
             if (!눌림[0] || !SwingUtilities.isEventDispatchThread()) throw new AssertionError("Swing");
-            if (인수.length != 0) {
+            if (არგუმენტები.length != 0) {
                 JFrame ფანჯარა = new JFrame("OpenJDK 자체 აწყობა_სისტემა 시험");
                 ფანჯარა.add(ღილაკი); ფანჯარა.pack(); ფანჯარა.setVisible(true); ფანჯარა.dispose();
             }

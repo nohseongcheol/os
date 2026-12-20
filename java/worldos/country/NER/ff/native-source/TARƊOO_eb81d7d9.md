@@ -4,7 +4,7 @@
 
 자체 ARM64 판의 `ipconfig`/`ip`, `ping`, `ps`/`top`, `free`/`df`, `poweroff`와 한국어 명령은 [네트워크·yuɓɓo_kurdinɗo_njaru ginol TARƊOO_eb81d7d9](platforms/rpi4-native/네트워크와체계명령.md)를 참고한다. 새 커널을 부팅한 Caggal_njaru `help system`으로 볼 수 있다.
 
-Raspberry Pi 4 **자체 Java ARM64 aaluude_njaru**은 [자체 Pi4 TARƊOO_eb81d7d9](platforms/rpi4-native/TARƊOO_eb81d7d9.md)에 있다. Linux 없이 부팅하며 GUI 터미널·vi, 자체 JVM의 Swing 일부 API, TCP/UDP·FTP, 게스트 TinyCC·MicroPython, C/C++의 posix-kor 호출을 제공한다. [한국어 Java 통신·예외 API](platforms/rpi4-native/한국어자바/TARƊOO_eb81d7d9.md)와 [한국어 sewnde_lekki 명명](platforms/rpi4-native/명명/TARƊOO_eb81d7d9.md)을 지원한다. [자체 SSH·VNC 및 GENET 드라이버](platforms/rpi4-native/외부접속안내.md)를 포함하며, 네트워크는 QEMU의 UART SLIP 경로로 검증했다. laatii_keɓe Pi 4 GENET 동작은 미검증이고, USB 입력·영속 저장과 전체 OpenJDK·Swing은 아직 ballital_njaru kilip 밖이다.
+Raspberry Pi 4 **자체 Java ARM64 aaluude_njaru**은 [자체 Pi4 TARƊOO_eb81d7d9](platforms/rpi4-native/TARƊOO_eb81d7d9.md)에 있다. Linux 없이 부팅하며 GUI 터미널·vi, 자체 JVM의 Swing 일부 API, TCP/UDP·FTP, 게스트 TinyCC·MicroPython, C/C++의 posix-kor 호출을 제공한다. [한국어 Java jokkondiral·예외 API](platforms/rpi4-native/한국어자바/TARƊOO_eb81d7d9.md)와 [한국어 sewnde_lekki 명명](platforms/rpi4-native/명명/TARƊOO_eb81d7d9.md)을 지원한다. [자체 SSH·VNC 및 GENET 드라이버](platforms/rpi4-native/외부접속안내.md)를 포함하며, 네트워크는 QEMU의 UART SLIP 경로로 검증했다. laatii_keɓe Pi 4 GENET 동작은 미검증이고, USB 입력·영속 저장과 전체 OpenJDK·Swing은 아직 ballital_njaru kilip 밖이다.
 
 Raspberry Pi 4용 Linux·OpenJDK 실행판과 kuutoro 환경 dirtinde_njaru 기능은 [라즈베리파이 실행판](platforms/rpi4/README.md)에 있다. laatii_keɓe ARM64 JDK/JRE와 시스템·kuutoro tafde_natal tafde_yuɓɓo 경로를 제공한다. 기존 자체 x86 커널과는 별도 실행 기반이다. 일반 Java `.class`/JAR의 실행 fiilde 생성은 [OpenJDK 실행 fiilde](compiler/OpenJDK-실행파일.md), 한국어 API는 [한국어 Java defterdu](한국어자바/TARƊOO_eb81d7d9.md)를 참고한다.
 
@@ -34,7 +34,7 @@ cd /home/user/jkoros
 make                 # 네이티브 계산 예제 + Java aaluude_njaru ELF
 make iso             # os/build/kernel.iso
 make run             # QEMU 직렬 단말; help 입력 (종료는 Ctrl+A, X)
-make run-gui         # ISO를 QEMU 화면/PS2 키보드로 실행
+make run-gui         # ISO를 QEMU peewnoowo/PS2 키보드로 실행
 make vbox            # 전용 VirtualBox VM 자동 생성·실행 (GUI)
 make vbox-status     # VirtualBox ngonka_njaru·ISO·직렬 suurnal_winndande laawol ƴeewtaade
 make test-vbox       # VirtualBox 실행기 ngonka_njaru Yuɓɓo_golle_njaru_naatnugol 시험 (laatii_keɓe VM waklude_njaru 없음)
@@ -52,7 +52,7 @@ make legacy-test     # 아래 기존 JVM 관리 커널의 47개 시험
 
 네이티브 셸에 자체 제한형 `javac`와 `java`를 추가했다. `edit Demo.java`로 소스를 입력하고 `.save`로 저장한 Caggal_njaru `javac Demo.java`, `java Demo`로 **게스트 내부에서 컴파일하고 실행**할 수 있다. lasli_njaru 예제는 `javac Hello.java`, `java Hello`다. 파일은 RAM에서 동작하며, 전용 resde_njaru 매체를 연결하면 `sync`로 재부팅 후에도 보존할 수 있다. **OpenJDK/JDK 전체 이식은 아니며**, 단일 fedde_njaru·ñiiɓ_njaru juɓɓol_njaru·정수·ɓoggol_njaru·ngonka/반복문과 일부 표준 호출을 지원한다. ballital_njaru kilip, 외부 fiilde 적재와 시험은 [Java 개발 환경 TARƊOO_eb81d7d9](문서/자바개발환경.md)에 있다.
 
-네이티브 셸에서 `apps`, `run hello first second`, `net`, `run netcheck`를 사용할 수 있다. 독립 ELF를 ring 3에 적재하고 `int 0x80` 호출을 통해 출력·인수·UDP 네트워크를 제공한다. 별도 njaatigi 터미널에서 `python3 os/도구/자료되돌리기.py --port 9000`을 실행한 Caggal_njaru 게스트에서 `run udp 10.0.2.2 9000 hello`로 laatii_keɓe 왕복을 확인한다. 새 tafirde_f5044b9b 등록, API 및 제한은 [kuutoro 실행·네트워크 TARƊOO_eb81d7d9](os/kuutoro/TARƊOO_eb81d7d9.md)를 참고한다. 현재 QEMU RTL8139·ñiiɓ_njaru IPv4·UDP 전용이며 TCP/DNS는 미지원이며, 전용 IDE resde_njaru 형식과 POSIX fiilde/UDP 일부 기능을 추가했다.
+네이티브 셸에서 `apps`, `run hello first second`, `net`, `run netcheck`를 사용할 수 있다. 독립 ELF를 ring 3에 적재하고 `int 0x80` 호출을 통해 출력·인수·UDP 네트워크를 제공한다. 별도 njaatigi 터미널에서 `python3 os/Kuuruɗum/자료되돌리기.py --port 9000`을 실행한 Caggal_njaru 게스트에서 `run udp 10.0.2.2 9000 hello`로 laatii_keɓe 왕복을 확인한다. 새 tafirde_f5044b9b 등록, API 및 제한은 [kuutoro 실행·네트워크 TARƊOO_eb81d7d9](os/kuutoro/TARƊOO_eb81d7d9.md)를 참고한다. 현재 QEMU RTL8139·ñiiɓ_njaru IPv4·UDP 전용이며 TCP/DNS는 미지원이며, 전용 IDE resde_njaru 형식과 POSIX fiilde/UDP 일부 기능을 추가했다.
 
 `make vbox`는 `jkoros operating system` 전용 VM을 만들고 디스크 없이 ISO로 부팅한다. 실행 중이면 유지하고, resde_njaru·일시정지 상태이면 재개하며, 꺼져 있을 때만 새 ISO를 빌드해 연결한다. VirtualBox에서 부팅과 셸의 kuutoro tafirde_f5044b9b 실행을 확인했다. 다만 현재 VirtualBox용 네트워크 드라이버는 없어 네트워크 장치를 비활성화한다. UDP 시험에는 `make run`을 사용한다. 상태별 동작과 새 tafde_yuɓɓo 반영 방법은 [VirtualBox 실행 TARƊOO_eb81d7d9](문서/가상상자실행.md)에 있다.
 

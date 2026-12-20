@@ -84,7 +84,7 @@ def 시작():
             글 = 셸('./인사.jar 세상')
             assert 'JAR 실행: 세상' in 글 and 'exit 0' in 글, 글
             검증기록['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct 자료 { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct 자료 값 = {합(10), 1.25}; if (값.수 != 55 || 값.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = 파일열기("cc.txt", 읽고쓰기 | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; 파일자료쓰기(문서, 인사, sizeof(인사)-1); 파일닫기(문서); 파일자료쓰기(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct 자료 { int კორეცხალა; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct 자료 값 = {합(10), 1.25}; if (값.კორეცხალა != 55 || 값.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = 파일열기("cc.txt", 읽고쓰기 | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; 파일자료쓰기(문서, 인사, sizeof(인사)-1); 파일닫기(문서); 파일자료쓰기(1, 인사, sizeof(인사)-1); return 0; }\n'
             파일전송접속.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             글 = 셸('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in 글 and 'exit 0' in 글, 글
             글 = 셸('run 한글.elf'); assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글, 글
@@ -93,8 +93,8 @@ def 시작():
             assert 실행파일[:4] == b'\x7fELF' and 실행파일[18:20] == b'\xb7\x00'
             파일전송접속.storbinary('STOR 복사.elf', io.BytesIO(실행파일)); 글 = 셸('run 복사.elf'); assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글, 글
             파일전송접속.storbinary('STOR 실행', io.BytesIO(실행파일)); 글=셸('./실행');assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글,글
-            파일전송접속.storbinary('STOR 이름.txt', io.BytesIO(실행파일)); 글=셸('./이름.txt');assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글,글
-            셸('rm 실행 이름.txt')
+            파일전송접속.storbinary('STOR ჯოხო.txt', io.BytesIO(실행파일)); 글=셸('./ჯოხო.txt');assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글,글
+            셸('rm 실행 ჯოხო.txt')
             검증기록['checks'].append('guest TinyCC compiles UTF-8 C with recursion/struct/double and Korean POSIX; ELF64 download, re-upload and EL0 execution')
             셸('rm binary.dat 한글.txt 한글.c 한글.elf 복사.elf cc.txt jar.txt')
             리눅스파일,예상결과=리눅스예제(결과자료/'linux-reference')
@@ -104,7 +104,7 @@ def 시작():
             assert 'LINUX ELF FILE IO' in 셸('cat linux.txt')
             파일전송접속.delete('리눅스인사');파일전송접속.delete('linux.txt')
             파일전송접속.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in 셸('./거짓.elf');파일전송접속.delete('거짓.elf')
+            assert '실행할 კორეცხალა 없습니다:' in 셸('./거짓.elf');파일전송접속.delete('거짓.elf')
             검증기록['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as 되돌림서버항목:
                 통신원문 = 결과자료/'바깥통신.java'
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             글=수신하기();assert 'INBOUND TCP UDP PASS' in 글 and 'exit 0' in 글,글
             검증기록['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             파일전송접속.delete('서버시험.class')
-            명령열 = 'public class 빛 { public static void main(String[] 인수) throws Exception { int 합 = 0; int 수 = 1; while (수 <= 10) { 합 = 합 + 수; 수 = 수 + 1; } 한국어.자체.출력.수쓰기(합); 한국어.자체.파일.쓰기("aot.txt", "한글 AOT 파일 😀"); 한국어.자체.출력.줄쓰기(한국어.자체.파일.읽기("aot.txt")); } }'
+            명령열 = 'public class 빛 { public static void main(String[] 인수) throws Exception { int 합 = 0; int კორეცხალა = 1; while (კორეცხალა <= 10) { 합 = 합 + კორეცხალა; კორეცხალა = კორეცხალა + 1; } 한국어.자체.출력.수쓰기(합); 한국어.자체.파일.쓰기("aot.txt", "한글 AOT 파일 😀"); 한국어.자체.출력.줄쓰기(한국어.자체.파일.읽기("aot.txt")); } }'
             파일전송접속.storbinary('STOR 빛.java', io.BytesIO(명령열.encode()))
             글 = 셸('javac 빛.java'); assert 'exit 0' in 글 and 'Compiled:' in 글, 글
             글 = 셸('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in 글 and 'exit 0' in 글, 글

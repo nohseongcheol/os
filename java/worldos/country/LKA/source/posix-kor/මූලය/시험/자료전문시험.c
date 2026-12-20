@@ -21,11 +21,11 @@ int main(int 인수개수, char **විස්තාරකය_ලැයිස්
     තහවුරු_කරන්න(බඳින්න_යොමුව(종단점, (struct sockaddr *)&ස්ව_විෂය_පථය, sizeof ස්ව_විෂය_පථය) == 0);
     තහවුරු_කරන්න(통신주소읽기(종단점, (struct sockaddr *)&ස්ව_විෂය_පථය, &දිග_අගය) == 0 && ntohs(ස්ව_විෂය_පථය.sin_port) >= 49152);
     තහවුරු_කරන්න(බඳින්න_යොමුව(종단점, (struct sockaddr *)&ස්ව_විෂය_පථය, sizeof ස්ව_විෂය_පථය) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    තහවුරු_කරන්න(bind(둘째, (struct sockaddr *)&ස්ව_විෂය_පථය, sizeof ස්ව_විෂය_පථය) == -1 && errno == EADDRINUSE);
-    තහවුරු_කරන්න(close(둘째) == 0);
-    둘째 = dup(종단점);
-    තහවුරු_කරන්න(close(종단점) == 0); 종단점 = 둘째;
+    int දෙවැනි = socket(AF_INET, SOCK_DGRAM, 0);
+    තහවුරු_කරන්න(bind(දෙවැනි, (struct sockaddr *)&ස්ව_විෂය_පථය, sizeof ස්ව_විෂය_පථය) == -1 && errno == EADDRINUSE);
+    තහවුරු_කරන්න(close(දෙවැනි) == 0);
+    දෙවැනි = dup(종단점);
+    තහවුරු_කරන්න(close(종단점) == 0); 종단점 = දෙවැනි;
     සමානයා_අගය.sin_family = AF_INET; සමානයා_අගය.sin_port = 망차례짧은수(접속번호);
     තහවුරු_කරන්න(විශ්ලේෂණය_කරන්න_ජාලය_යොමුව(AF_INET, "10.0.2.2", &සමානයා_අගය.sin_addr) == 1);
     struct timeval 대기 = {0, 200000};

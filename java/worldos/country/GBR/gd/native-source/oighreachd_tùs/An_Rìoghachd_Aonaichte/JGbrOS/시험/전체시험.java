@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import An_Rìoghachd_Aonaichte.JGbrOS.기억공간.cuimhne_manaidsear;
 import An_Rìoghachd_Aonaichte.JGbrOS.기억공간.duilleag_manaidsear;
-import An_Rìoghachd_Aonaichte.JGbrOS.입력.입력사건;
+import An_Rìoghachd_Aonaichte.JGbrOS.Innteart.입력사건;
 import An_Rìoghachd_Aonaichte.JGbrOS.작업.Pròiseas_VALUE;
 import An_Rìoghachd_Aonaichte.JGbrOS.체계호출.체계호출;
 import An_Rìoghachd_Aonaichte.JGbrOS.siostam_fhaidhlichean.실행파일적재기;
@@ -19,7 +19,7 @@ import An_Rìoghachd_Aonaichte.JGbrOS.lìonra_stac.lìonra_innealan;
 import An_Rìoghachd_Aonaichte.JGbrOS.lìonra_stac.lìonra_breath;
 import An_Rìoghachd_Aonaichte.JGbrOS.uidheam_VALUE.cleoc;
 import An_Rìoghachd_Aonaichte.JGbrOS.서술자.saothair_cor_gearradh;
-import An_Rìoghachd_Aonaichte.JGbrOS.화면.caractar_taisbean;
+import An_Rìoghachd_Aonaichte.JGbrOS.sgàilean.caractar_taisbean;
 import An_Rìoghachd_Aonaichte.JGbrOS.siostam_fhaidhlichean.기본분할영역표;
 
 public final class 전체시험 {
@@ -95,10 +95,10 @@ public final class 전체시험 {
 
         duine_cloinne_VALUE.fàg_ap(7);
         dearbh(호출.자식기다리기(부모, duine_cloinne_VALUE.aithnichear_VALUE(), false) == (7 << 8), "duine_cloinne_VALUE fàg_ap 기다리기");
-        dearbh(호출.접근가능("시험", 1) == -13, "gnìomhaich_àithne cead_VALUE 거부");
+        dearbh(호출.접근가능("시험", 1) == -13, "gnìomhaich_àithne cead_VALUE Diùlt");
         dearbh(호출.cleachdaiche_aithnichear() == 0 && 호출.buidheann_aithnichear() == 0, "사용자와 무리 aithnichear_VALUE");
         dearbh("/".equals(호출.현재작업목록(2)) && 호출.SWITCH_liosta_nan_saothair("/") == 0, "현재 작업 cur_a_steach_Liosta");
-        dearbh(호출.단말인가(부모, 1), "표준 출력 단말");
+        dearbh(호출.단말인가(부모, 1), "표준 às_chur 단말");
         dearbh("JGbrOS".equals(호출.체계정보().siostam_ainm()), "siostam_obrachaidh_VALUE msinfo32_exe");
     }
 
@@ -121,12 +121,12 @@ public final class 전체시험 {
 
         실행파일적재기.IMAGE IMAGE_VALUE = new 실행파일적재기().검사(dàta);
         dearbh(IMAGE_VALUE.Start_ADDRESS() == 0x04001000, "ELF ruith ADDRESS");
-        dearbh(IMAGE_VALUE.구역들().size() == 1 && IMAGE_VALUE.구역들().get(0).종류() == 8, "ELF 빈 dàta earrann_VALUE");
+        dearbh(IMAGE_VALUE.구역들().size() == 1 && IMAGE_VALUE.구역들().get(0).clò() == 8, "ELF 빈 dàta earrann_VALUE");
         int 서술자 = eitean_VALUE.체계호출().fosgail(eitean_VALUE.첫과정(), "시험", 체계호출.ri_leughadh_a_mhàin_bratach);
         dearbh(eitean_VALUE.체계호출().faidhle_smachd(eitean_VALUE.첫과정(), 서술자, 2, 1) == 0, "gnìomhaich_àithne 시 dùin roghainnean");
         dearbh(eitean_VALUE.체계호출().gnìomhaich_àithne(eitean_VALUE.첫과정(), dàta, new String[] {"시험", "값"}, new String[] {"cànan=한국어"}) == 0, "ELF gnìomhaich_àithne IMAGE_VALUE 적재");
         dearbh(eitean_VALUE.첫과정().실행시작주소() == 0x04001000, "gnìomhaich_àithne ruith ADDRESS 반영");
-        dearbh(eitean_VALUE.첫과정().실행인자().length == 2 && eitean_VALUE.첫과정().환경값().length == 1, "gnìomhaich_àithne 인자와 환경");
+        dearbh(eitean_VALUE.첫과정().실행인자().length == 2 && eitean_VALUE.첫과정().환경값().length == 1, "gnìomhaich_àithne 인자와 àrainneachd");
         dearbh(!eitean_VALUE.첫과정().파일서술자().열려있음(서술자), "gnìomhaich_àithne 시 서술자 dùin");
         dearbh(eitean_VALUE.쪽관리().바이트읽기(eitean_VALUE.첫과정().ADDRESS_spàs(), 0x04002000) == 0, "빈 dàta earrann_VALUE 영 ro_shuidhich");
     }
@@ -136,7 +136,7 @@ public final class 전체시험 {
         eitean_VALUE.입력관리().쥐이동(3, -2);
         입력사건 첫사건 = eitean_VALUE.입력관리().air_adhart_tachartas();
         입력사건 SECOND_tachartas = eitean_VALUE.입력관리().air_adhart_tachartas();
-        dearbh(첫사건.사건종류() == 입력사건.종류.키누름, "자판 tachartas");
+        dearbh(첫사건.사건종류() == 입력사건.clò.키누름, "자판 tachartas");
         dearbh(SECOND_tachartas.첫째값() == 3 && SECOND_tachartas.SECOND_VALUE() == -2, "쥐 gluais_VALUE tachartas");
     }
 
@@ -207,9 +207,9 @@ public final class 전체시험 {
     }
 
     private static void 화면과시계시험() {
-        caractar_taisbean 화면 = new caractar_taisbean();
-        화면.출력("가나\n다");
-        dearbh(화면.문자(0, 0) == '가' && 화면.문자(0, 1) == '다', "문자 화면 출력");
+        caractar_taisbean sgàilean = new caractar_taisbean();
+        sgàilean.às_chur("가나\n다");
+        dearbh(sgàilean.문자(0, 0) == '가' && sgàilean.문자(0, 1) == '다', "문자 sgàilean às_chur");
         cleoc cleoc = new cleoc(100);
         for (int INDEX = 0; INDEX < 10; INDEX++) {
             cleoc.틱();

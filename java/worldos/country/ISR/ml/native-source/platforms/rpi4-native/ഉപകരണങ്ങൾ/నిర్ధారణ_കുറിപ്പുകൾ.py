@@ -24,7 +24,7 @@ def നടപ്പിലാക്കുക():
         ആപേക്ഷിക_പാത = 'report.json' if പേരു് == 'boot' else പേരു്+'/report.json'
         ഡാറ്റാ = json.loads((నిర్ధారణ_പാത/ആപേക്ഷിക_പാത).read_text())
         if not ഡാറ്റാ.get('passed') or ഡാറ്റാ.get('kernel_sha256') != കെര്_ണല്_ഹാഷ്:
-            raise SystemExit('현재 커널에 대한 성공 기록이 필요합니다: '+ആപേക്ഷിക_പാത)
+            raise SystemExit('현재 커널에 대한 വിജയം 기록이 필요합니다: '+ആപേക്ഷിക_പാത)
         기록들[പേരു്] = {'passed': True, 'report': ആപേക്ഷിക_പാത}
     ചെക്ക്_നാ_മം = json.loads((నిర్ధారణ_പാത/'naming/report.json').read_text())
     if not ചെക്ക്_നാ_മം['passed'] or not ചെക്ക്_നാ_മം['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -49,18 +49,18 @@ def നടപ്പിലാക്കുക():
     if sorted(ചെക്ക്_വലുപ്പം_ക്രമീകരിക്കുക['resolutions']) != [[640,480],[1920,1080]]:
         raise SystemExit('두 해상도의 모서리 വലിപ്പം 조절 시험 필요')
     if not 예제검사.get('swing_example_korean_input_button_label_and_close') or 예제검사['examples_executed'] != 13:
-        raise SystemExit('한국어 Swing 창을 포함한 예제 13개 시험 필요')
+        raise SystemExit('한국어 Swing 창을 포함한 ഉദാഹരണം 13개 시험 필요')
     if sorted(ചെക്ക്_റെസലൂഷന്['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
         raise SystemExit('640×480, 1280×720, 1920×1080 വാസ്തവമായ_ഡാറ്റാ 화면 시험 필요')
     if 자바검사['korean_library_sha256'] != ഹാഷ്_ഫയല്(പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 പിന്നിലേക്ക്_മൂല്യം 라이브러리가 바뀌었습니다.')
+        raise SystemExit('ജാവ 시험 പിന്നിലേക്ക്_മൂല്യം 라이브러리가 바뀌었습니다.')
     for പേരു് in ('한국어통신시험','한국어예외시험'):
         if not any(എന്_ട്രി_മൂല്യം['name']==പേരു് and എന്_ട്രി_മൂല്യം.get('openjdk_output_equal') for എന്_ട്രി_മൂല്യം in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+പേരു്)
     ഒഴിവാക്കൽ_ലിസ്റ്റ് = sorted(വഴി.stem for വഴി in (പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം/'한국어자바/한국어/자체').glob('*ഒഴിവാക്കൽ.java'))
     ഒഴിവാക്കൽ_ലോഗ് = (నిర్ధారణ_പാത/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for പേരു് in ഒഴിവാക്കൽ_ലിസ്റ്റ്:
-        if '\n'+പേരു്+'\n' not in ഒഴിവാക്കൽ_ലോഗ്: raise SystemExit('ഒഴിവാക്കൽ സൃഷ്_ടിക്കുക·잡기·설명 시험 필요: '+പേരു്)
+        if '\n'+പേരു്+'\n' not in ഒഴിവാക്കൽ_ലോഗ്: raise SystemExit('ഒഴിവാക്കൽ സൃഷ്_ടിക്കുക·잡기·വിവരണം 시험 필요: '+പേരു്)
     명세 = json.loads((പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != ഹാഷ്_ഫയല്(പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം/'dist/jkoros-native-rpi4.img'):
         raise SystemExit('배포 ഇമേജ്_മൂല്യം ഹാഷ്_ഫയല് 불일치')

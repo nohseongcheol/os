@@ -35,7 +35,7 @@ def запустити():
     шрифт_дані = (Дії_корінь / 'vendor/terminal-font.bin').read_bytes()
     if len(шрифт_дані) != 65616 * 32 or hashlib.sha256(шрифт_дані).hexdigest() != шрифт_відомості['sha256']:
         raise SystemExit('термінал шрифт_значення Розмір/SHA256 불일치')
-    експортувати_таблиця = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.Вивід', 'jshell_input': '셸입출력.입력', 'java_task': 'Ядро.작업', 'jfs_path_start': 'ФайлиПамʼяті.шлях_ПУСК',
+    експортувати_таблиця = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.Вивід', 'jshell_input': '셸입출력.вхід', 'java_task': 'Ядро.작업', 'jfs_path_start': 'ФайлиПамʼяті.шлях_ПУСК',
                'jfs_path_byte': 'ФайлиПамʼяті.шлях_байт', 'jfs_open': 'ФайлиПамʼяті.Відкрити',
                'jfs_read': 'ФайлиПамʼяті.Читання', 'jfs_write': 'ФайлиПамʼяті.Запис',
                'jfs_seek': 'ФайлиПамʼяті.шукати_посада', 'jfs_close': 'ФайлиПамʼяті.Закрити',
@@ -58,7 +58,7 @@ def запустити():
         if символ_значення.startswith('jstream_') or символ_значення.startswith('jnet_') and символ_значення not in ('jnet_put', 'jnet_get'):
             експортувати_таблиця[символ_значення.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = експортувати_таблиця.pop(символ_значення)
     예제들 = ['public final class набір { public static void Готувати() {']
-    for шлях in sorted((Дії_корінь / '예제').iterdir()):
+    for шлях in sorted((Дії_корінь / 'приклад').iterdir()):
         if шлях.is_file():
             예제들.append('ІнтерпретаторКоманд.정적파일(%s, %s);' %
                 (json.dumps(шлях.name), json.dumps(шлях.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def запустити():
         Клас_шлях = Path(작업경로)
         Виконати_команда(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', Клас_шлях, '-sourcepath', Клас_шлях, '-d', Клас_шлях] + sorted((Дії_корінь / 'вихіднийКод').glob('*.java')) + [збірка_шлях / 'набір.java', збірка_шлях / '예제꾸러미.java'])
-        # файл·оболонка·Вікно 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # файл·оболонка·Вікно 세션·통신과 Java екран 합성 배열을 모두 수용한다.
         аргумент_масив = ['sh', репозиторій_корінь / 'compiler/미리번역.sh', '--entry', 'Ядро.запустити', '--heap-words', '1048576', '-o', збірка_шлях / 'kernel-java.c']
         for символ_значення, метод_запис in sorted(експортувати_таблиця.items()):
             аргумент_масив += ['--export', символ_значення + '=' + метод_запис]

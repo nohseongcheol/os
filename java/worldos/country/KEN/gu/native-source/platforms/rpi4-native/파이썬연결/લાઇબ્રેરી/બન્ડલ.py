@@ -25,7 +25,7 @@ def લખો_લૉગ(પથ, ડેટા):
 
 def તપાસો_પાથ(પથ):
     if not isinstance(પથ, str) or not પથ.endswith(".py"):
-        raise ValueError("Python 소스만 설치할 수 있습니다.")
+        raise ValueError("Python 소스만 설치할 નંબર 있습니다.")
     if any(부분 in ("", ".", "..") or 부분.startswith(".") for 부분 in પથ.split("/")):
         raise ValueError("허용하지 않는 બન્ડલ પથ")
     if "\\" in પથ or any(ord(વર્ણ_મૂલ્ય) < 32 or ord(વર્ણ_મૂલ્ય) == 127 for વર્ણ_મૂલ્ય in પથ):
@@ -148,8 +148,8 @@ def સ્થાપિત_કરો_મૂલ્ય(요청, પોર્ટ_ન�
     try:
         for પથ, ડેટા in 파일들.items():
             부분들 = પથ.split("/")
-            for 수 in range(2, len(부분들)):
-                નિર્દેશિકા_મૂલ્ય = "/".join(부분들[:수])
+            for નંબર in range(2, len(부분들)):
+                નિર્દેશિકા_મૂલ્ય = "/".join(부분들[:નંબર])
                 종류 = ઑપરેટિંગ_સિસ્ટમ.path_kind(નિર્દેશિકા_મૂલ્ય)
                 if 종류 == 0:
                     ઑપરેટિંગ_સિસ્ટમ.mkdir(નિર્દેશિકા_મૂલ્ય)

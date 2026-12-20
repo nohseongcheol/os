@@ -20,12 +20,12 @@ build:
 	$(PYTHON) ferramentas/construir.py
 .PHONY: cosl-check cosl-dist test-relink
 cosl-check:
-	$(PYTHON) ferramentas/COSL배포.py check
+	$(PYTHON) ferramentas/DistribuiçãoCOSL.py check
 cosl-dist: build
 	$(PYTHON) ferramentas/Criar_foto.py --resolution $(RESOLUTION)
 test-relink:
-	$(PYTHON) ferramentas/COSL배포.py bundle
-	$(PYTHON) ferramentas/재연결시험.py
+	$(PYTHON) ferramentas/DistribuiçãoCOSL.py bundle
+	$(PYTHON) ferramentas/TesteDeReligação.py
 desktop: build
 	$(PYTHON) ferramentas/Executar_comando.py --desktop --resolution $(RESOLUTION) $(ARGS)
 test-shell: build
@@ -39,13 +39,13 @@ test-stream: build
 test-ftp: build
 	$(PYTHON) ferramentas/teste_FTP.py
 test-elf: build
-	$(PYTHON) ferramentas/실행파일시험.py
+	$(PYTHON) ferramentas/testarExecutávelELF.py
 test-examples: build
-	$(PYTHON) ferramentas/예제시험.py
+	$(PYTHON) ferramentas/testarExemplos.py
 network: build
 	$(PYTHON) ferramentas/Executar_comando.py --network --resolution $(RESOLUTION) $(ARGS)
 test-coding: build
-	$(PYTHON) ferramentas/코딩시험.py
+	$(PYTHON) ferramentas/testarProgramação.py
 test-desktop: build
 	$(PYTHON) ferramentas/teste_desktop.py
 run: build
@@ -55,15 +55,15 @@ test-compiler:
 test-jvm: build
 	$(PYTHON) ferramentas/teste_JVM.py
 test: build test-compiler
-	$(PYTHON) ferramentas/한글입력시험.py
+	$(PYTHON) ferramentas/TesteDeEntradaEmHangul.py
 	$(PYTHON) ferramentas/teste_shell.py
 	$(PYTHON) ferramentas/teste_desktop.py
 	$(PYTHON) ferramentas/teste_Windows.py
 	$(PYTHON) ferramentas/teste_Swing.py
 	$(PYTHON) ferramentas/teste_fluxo.py
-	$(PYTHON) ferramentas/코딩시험.py
+	$(PYTHON) ferramentas/testarProgramação.py
 	$(PYTHON) ferramentas/teste_JVM.py
-	$(PYTHON) ferramentas/부팅시험.py
+	$(PYTHON) ferramentas/testarArranque.py
 	$(PYTHON) ferramentas/teste_grupo.py
 	$(PYTHON) ferramentas/resolução_teste.py
 	$(PYTHON) ferramentas/teste_janela_redimensionamento.py
@@ -73,8 +73,8 @@ image: build
 sdk: build
 	$(PYTHON) ferramentas/exportar_SDK.py
 
-.PHONY: 모두 construir Executar_comando testes comunicação desktop_Exibir foto_VALOR kit_de_desenvolvimento
-모두: all
+.PHONY: compilarTudo construir Executar_comando testes comunicação desktop_Exibir foto_VALOR kit_de_desenvolvimento
+compilarTudo: all
 construir: build
 Executar_comando: run
 testes: test
@@ -85,12 +85,12 @@ kit_de_desenvolvimento: sdk
 
 .PHONY: test-boot test-remmina test-naming
 test-boot: build
-	$(PYTHON) ferramentas/부팅시험.py
+	$(PYTHON) ferramentas/testarArranque.py
 test-remmina: build
-	$(PYTHON) ferramentas/원격한글시험.py
+	$(PYTHON) ferramentas/testarEntradaHangulRemota.py
 test-naming:
-	$(PYTHON) ferramentas/명명검사.py --C_Idioma
-	$(PYTHON) ferramentas/직접호출검사.py
+	$(PYTHON) ferramentas/verificarNomenclatura.py --C_Idioma
+	$(PYTHON) ferramentas/verificarChamadasDiretas.py
 	$(PYTHON) ferramentas/fonte_análise.py
 
 .PHONY: test-pip
@@ -115,7 +115,7 @@ test-system: build
 
 .PHONY: test-layers
 test-layers: build
-	$(PYTHON) ferramentas/실행계층점검.py
+	$(PYTHON) ferramentas/VerificaçõesDaCamadaDeExecução.py
 
 .PHONY: clean
 clean:

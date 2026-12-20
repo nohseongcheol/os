@@ -38,5 +38,285 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Оттамаш",
+      "오류": "ГӀалат",
+      "이름": "ЦIи",
+      "크기": "Боарам",
+      "파일": "Файл",
+      "도구": "Кечалаш",
+      "취소": "Юхадаккха",
+      "파일명": "Файла_цӀи",
+      "설명": "Йоазонца_сурт_оттадар",
+      "성공": "аьттув",
+      "암호": "Пароль",
+      "언어": "Мотт",
+      "오른쪽": "аьтта",
+      "왼쪽": "аьрда",
+      "정수": "бӏарчча_таьрахь",
+      "초": "секунд",
+      "판번호": "Эрш",
+      "거리": "шин_моттига_юкъера_никъ",
+      "까닭": "бахьан",
+      "단어": "дош",
+      "도움": "гӏо",
+      "둘": "шиъ",
+      "량": "дукхал",
+      "색": "бос",
+      "셋째": "кхоалагӏа",
+      "속도": "массал",
+      "수": "номер",
+      "시간": "ха",
+      "하나": "цаӏ",
+      "test_낱말": "test_дош",
+      "test_언어": "test_Мотт",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "거리": [
+      "шин моттига юкъера никъ",
+      "plm/28595845/inh-000"
+    ],
+    "까닭": [
+      "бахьан",
+      "plm/28592122/inh-000"
+    ],
+    "단어": [
+      "дош",
+      "wikt-native/Ingush",
+      {
+        "entry_language": "Ingush",
+        "form": "*doš",
+        "language": "cau-nkh-pro",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "Кечалаш",
+      "mw/toolbox"
+    ],
+    "도움": [
+      "гӏо",
+      "wikt-native/Ingush"
+    ],
+    "둘": [
+      "шиъ",
+      "wikt-native/Ingush",
+      {
+        "entry_language": "Ingush",
+        "form": "*ši",
+        "language": "cau-nkh-pro",
+        "relation": "inherited"
+      }
+    ],
+    "량": [
+      "дукхал",
+      "plm/28558354/inh-000"
+    ],
+    "색": [
+      "бос",
+      "wikt-native/Ingush"
+    ],
+    "설명": [
+      "Йоазонца сурт оттадар",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "аьттув",
+      "wikt/success"
+    ],
+    "셋째": [
+      "кхоалагӏа",
+      "plm/28612062/inh-000"
+    ],
+    "속도": [
+      "массал",
+      "plm/28602793/inh-000"
+    ],
+    "수": [
+      "номер",
+      "plm/37301377/inh-000"
+    ],
+    "시간": [
+      "ха",
+      "plm/28534963/inh-000"
+    ],
+    "암호": [
+      "Пароль",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Мотт",
+      "mw/pagelang-language"
+    ],
+    "오른쪽": [
+      "аьтта",
+      "wikt/right",
+      {
+        "entry_language_code": "inh",
+        "form": "*aaṭṭiᶰ",
+        "language": "cau-nkh-pro",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "аьрда",
+      "wikt/left"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "정수": [
+      "бӏарчча таьрахь",
+      "wd/Q12503"
+    ],
+    "초": [
+      "секунд",
+      "wikt/second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Файла цӀи",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "Эрш",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "цаӏ",
+      "wikt-native/Ingush",
+      {
+        "entry_language": "Ingush",
+        "form": "*cħa",
+        "language": "cau-nkh-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt-native/Ingush/дош": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B4%D0%BE%D1%88#Ingush",
+      "language": "inh"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Ingush/гӏо": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B3%D3%8F%D0%BE#Ingush",
+      "language": "inh"
+    },
+    "wikt-native/Ingush/шиъ": {
+      "url": "https://en.wiktionary.org/wiki/%D1%88%D0%B8%D1%8A#Ingush",
+      "language": "inh"
+    },
+    "wikt-native/Ingush/бос": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B1%D0%BE%D1%81#Ingush",
+      "language": "inh"
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt-native/Ingush/цаӏ": {
+      "url": "https://en.wiktionary.org/wiki/%D1%86%D0%B0%D3%8F#Ingush",
+      "language": "inh"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_дош",
+      "subject_role": "단어",
+      "attestation": [
+        "дош",
+        "wikt-native/Ingush",
+        {
+          "entry_language": "Ingush",
+          "form": "*doš",
+          "language": "cau-nkh-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Ingush/дош": {
+          "url": "https://en.wiktionary.org/wiki/%D0%B4%D0%BE%D1%88#Ingush",
+          "language": "inh"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Мотт",
+      "subject_role": "언어",
+      "attestation": [
+        "Мотт",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

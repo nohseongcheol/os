@@ -1,4 +1,4 @@
-#include "../명명/စက်ချိတ်အမည်များ.h"
+#include "../အမည်ပေးခြင်း/စက်ချိတ်အမည်များ.h"
 /* Preserve the deterministic Java loopback endpoints; route external IPv4 to lwIP. */
 #include "ကွန်ရက်အလွှာစု.h"
 extern int32_t 되돌림전문만들기(int32_t,int32_t,int32_t), 되돌림전문묶기(int32_t,int32_t,int32_t);
@@ -73,3 +73,24 @@ int32_t 자바흐름접속번호(int32_t ဖိုင်ကိုင်တွယ
 int32_t 자바흐름상대(int32_t ဖိုင်ကိုင်တွယ်ရာ){int အရေအတွက်=ပြင်ပကိန်း(ဖိုင်ကိုင်တွယ်ရာ);return အရေအတွက်<0?되돌림흐름상대(ဖိုင်ကိုင်တွယ်ရာ):(int32_t)တစ်ဖက်ဆက်သွယ်ပေါက်အမှတ်(အရေအတွက်);}
 int32_t 자바흐름주소(int32_t ဖိုင်ကိုင်တွယ်ရာ){return ပြင်ပကိန်း(ဖိုင်ကိုင်တွယ်ရာ)<0?0x7f000001:양쪽수신창구[ဖိုင်ကိုင်တွယ်ရာ-32]?0:ကွန်ရက်လက်ရှိအခြေအနေဖတ်(0,0);}
 int32_t 자바흐름닫기(int32_t ဖိုင်ကိုင်တွယ်ရာ){int အရေအတွက်=ပြင်ပကိန်း(ဖိုင်ကိုင်တွယ်ရာ);if(အရေအတွက်>=0){ကွန်ရက်ပိတ်(အရေအတွက်);ပြင်ပ[ဖိုင်ကိုင်တွယ်ရာ-32]=0;}if(ဖိုင်ကိုင်တွယ်ရာ>=40&&ဖိုင်ကိုင်တွယ်ရာ<56)임의주소[ဖိုင်ကိုင်တွယ်ရာ-32]=양쪽수신창구[ဖိုင်ကိုင်တွယ်ရာ-32]=0;return 되돌림흐름닫기(ဖိုင်ကိုင်တွယ်ရာ);}
+
+extern __typeof__(자바전문닫기) jnet_close __attribute__((alias("자바전문닫기")));
+extern __typeof__(자바전문만들기) jnet_socket __attribute__((alias("자바전문만들기")));
+extern __typeof__(자바전문묶기) jnet_bind __attribute__((alias("자바전문묶기")));
+extern __typeof__(자바전문받기) jnet_recv __attribute__((alias("자바전문받기")));
+extern __typeof__(자바전문보내기) jnet_send __attribute__((alias("자바전문보내기")));
+extern __typeof__(자바전문상대) jnet_peer __attribute__((alias("자바전문상대")));
+extern __typeof__(자바전문원격주소) jnet_remote __attribute__((alias("자바전문원격주소")));
+extern __typeof__(자바전문접속번호) jnet_port __attribute__((alias("자바전문접속번호")));
+extern __typeof__(자바전문주소) jnet_address __attribute__((alias("자바전문주소")));
+extern __typeof__(자바흐름닫기) jstream_close __attribute__((alias("자바흐름닫기")));
+extern __typeof__(자바흐름듣기) jstream_listen __attribute__((alias("자바흐름듣기")));
+extern __typeof__(자바흐름만들기) jstream_create __attribute__((alias("자바흐름만들기")));
+extern __typeof__(자바흐름묶기) jstream_bind __attribute__((alias("자바흐름묶기")));
+extern __typeof__(자바흐름상대) jstream_peer __attribute__((alias("자바흐름상대")));
+extern __typeof__(자바흐름쓰기) jstream_write __attribute__((alias("자바흐름쓰기")));
+extern __typeof__(자바흐름연결) jstream_connect __attribute__((alias("자바흐름연결")));
+extern __typeof__(자바흐름연결받기) jstream_accept __attribute__((alias("자바흐름연결받기")));
+extern __typeof__(자바흐름읽기) jstream_read __attribute__((alias("자바흐름읽기")));
+extern __typeof__(자바흐름접속번호) jstream_port __attribute__((alias("자바흐름접속번호")));
+extern __typeof__(자바흐름주소) jstream_address __attribute__((alias("자바흐름주소")));

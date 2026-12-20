@@ -158,12 +158,12 @@ class fungasha_uwekaji:
             msinfo32_exe = json.loads(웹읽기(anwani, 4194304).decode())
             if msinfo32_exe['info'].get('requires_dist'):
                 raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다.')
-            후보 = [ingizo_thamani for ingizo_thamani in msinfo32_exe['urls'] if not ingizo_thamani.get('yanked') and ingizo_thamani['filename'].endswith('-none-any.whl')]
-            if not 후보 and Jina.startswith('micropython-'):
-                후보 = [ingizo_thamani for ingizo_thamani in msinfo32_exe['urls'] if not ingizo_thamani.get('yanked') and ingizo_thamani['filename'].endswith('.tar.gz')]
-            if not 후보:
+            mwaniaji = [ingizo_thamani for ingizo_thamani in msinfo32_exe['urls'] if not ingizo_thamani.get('yanked') and ingizo_thamani['filename'].endswith('-none-any.whl')]
+            if not mwaniaji and Jina.startswith('micropython-'):
+                mwaniaji = [ingizo_thamani for ingizo_thamani in msinfo32_exe['urls'] if not ingizo_thamani.get('yanked') and ingizo_thamani['filename'].endswith('.tar.gz')]
+            if not mwaniaji:
                 raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
-            uteuzi_thamani = 후보[0]
+            uteuzi_thamani = mwaniaji[0]
             data = 웹읽기(uteuzi_thamani['url'], 4194304)
             if hashlib.sha256(data).hexdigest() != uteuzi_thamani['digests']['sha256']:
                 raise ValueError('PyPI 배포 faili SHA-256 불일치')

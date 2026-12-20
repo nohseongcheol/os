@@ -2,6 +2,7 @@ original	localized	status
 _난수파일들	véletlenszerű_Files	functional-proposal
 c문자열	C_sztring	functional-proposal
 test_switch와재귀	teszt_vált_ÉS_rekurzió	functional-proposal
+test_낱말	test_ige	functional-proposal
 test_내보내기검증	teszt_exportál_ellenőrzés	functional-proposal
 test_다른VM이름충돌	teszt_Egyéb_VM_név_ütközés	functional-proposal
 test_붙이기유니코드	teszt_beilleszt_ÉS_UNICODE	functional-proposal
@@ -27,17 +28,23 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 가림값	bitmaszk	functional-proposal
 가상기계	VM	functional-proposal
 가상기계들	Virtual_Machines	functional-proposal
+가상상자	VirtualBoxKezelő	functional-proposal
+가상상자실행	IndításVirtualBoxszal	functional-proposal
 가상입력도구	virtuális_bevitel_eszköz	functional-proposal
 가상주소	virtuális_cím	functional-proposal
 가상표시장치	virtuális_kijelző	functional-proposal
 가상호출	virtuális_hív	functional-proposal
+가운데	középpont	functional-proposal
 가져오기	ÁTHELYEZ_ÉRTÉK	functional-proposal
 가지	ág_ÉRTÉK	functional-proposal
+가짜상자	VirtualBoxTesztpéldány	functional-proposal
+간격	Távolság	functional-proposal
 감시	figyelő_ÉRTÉK	functional-proposal
 감시경로	figyelő_útvonal	functional-proposal
 값	ÉRTÉK	functional-proposal
 값269	ÉRTÉK_269	functional-proposal
 값길이	ÉRTÉK_hossz	functional-proposal
+개발	fejlesztés	functional-proposal
 개발꾸러미	fejlesztőkészlet	functional-proposal
 개발꾸러미내보내기	exportál_SDK	functional-proposal
 개발꾸러미번역	SDK_épít	functional-proposal
@@ -52,6 +59,7 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 객체유효	informatikai_részleg_érvényes_objektum	functional-proposal
 객체참조	objektum_hivatkozik	functional-proposal
 갱신	frissít	functional-proposal
+거리	táv	functional-proposal
 거부	elutasít_ÉRTÉK	functional-proposal
 거짓	HAMIS_ÉRTÉK	functional-proposal
 검사수	csekk_DARAB	functional-proposal
@@ -87,6 +95,8 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 경로이름	útvonal_név	functional-proposal
 경로인수	útvonal_argumentum	functional-proposal
 경로확인	ellenőriz_útvonal	functional-proposal
+계산	kalkuláció	functional-proposal
+계속	Folytatás	functional-proposal
 계승	faktoriális	functional-proposal
 계층	réteg_ÉRTÉK	functional-proposal
 고객	kliens_ÉRTÉK	functional-proposal
@@ -132,6 +142,7 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 구역표위치	szakasz_tábla_pozíció	functional-proposal
 구역항목크기	szakasz_bejegyzés_méretez	functional-proposal
 구조	architektúra	functional-proposal
+구현	végrehajtás	functional-proposal
 구획	szegmens_ÉRTÉK	functional-proposal
 구획파일	partíció_Fájl	functional-proposal
 국가실행기	Country_indító	functional-proposal
@@ -237,6 +248,8 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 길이주소	hossz_CÍM	functional-proposal
 길이포인터	hossz_mutató	functional-proposal
 깃발	jelölő_ÉRTÉK_58846146	functional-proposal
+깊이	Mélység	functional-proposal
+까닭	ok	functional-proposal
 꺼내기	POP_ÉRTÉK	functional-proposal
 꼬리표들	Címkék_Lista	functional-proposal
 꾸러미	köteg	functional-proposal
@@ -264,8 +277,10 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 끝표시	megszüntet_jelölő	functional-proposal
 끼워넣기	Beszúrás	functional-proposal
 나	MPERC_operandus	functional-proposal
+나누기	osztás	functional-proposal
 나눔	osztás_KR	functional-proposal
 나라	Country_ÉRTÉK	functional-proposal
+나중에	Később	functional-proposal
 나형	MPERC_operandus_beír	functional-proposal
 난수기	véletlenszerű_generátor	functional-proposal
 난수끝	véletlenszerű_megszüntet	functional-proposal
@@ -280,19 +295,23 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 내용비우기	vág_Tartalom	functional-proposal
 내용시작	Tartalom_START	functional-proposal
 내용자료	teher_adat	functional-proposal
+너비	szélesség	functional-proposal
 넓은글자	kétbájtos_karakter	functional-proposal
 넘침	túlfolyás_ÉRTÉK	functional-proposal
 넘침여부	túlfolyás	functional-proposal
 네모그리기	Rajz_téglalap	functional-proposal
 네이티브시험	teszt_natív	functional-proposal
 네트워크예제	HálózatiPélda	functional-proposal
+넷째	negyedik	functional-proposal
 논리곱	AND	functional-proposal
+높이	magasság	functional-proposal
 누르기	kattint_gomb	functional-proposal
 다른매체	Egyéb_Multimédia	functional-proposal
 다른번호	Egyéb	functional-proposal
 다른항목	Egyéb_bejegyzés	functional-proposal
 다리	híd_ÉRTÉK	functional-proposal
 다리형	híd_beír	functional-proposal
+다섯째	ötödik	functional-proposal
 다시	újrapróbál_ÉRTÉK	functional-proposal
 다음	Tovább_cikk	functional-proposal
 다음가닥	Tovább_szál	functional-proposal
@@ -309,6 +328,7 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 다음확인	igazol_Tovább_cikk	functional-proposal
 단계	fázis_ÉRTÉK	functional-proposal
 단계수	fázis_DARAB	functional-proposal
+단말	terminál	functional-proposal
 단말인가	informatikai_részleg_Terminál	functional-proposal
 단어	szó_ÉRTÉK	functional-proposal
 단어값	szó_adat	functional-proposal
@@ -333,9 +353,11 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 대화기록	átirat	functional-proposal
 대화허용	engedélyez_interaktív	functional-proposal
 대화형	interaktív	functional-proposal
+더하기	plusz	functional-proposal
 덧붙이기	hozzáfűz_ÉRTÉK	functional-proposal
 덧붙임	hozzáfűz_mód	functional-proposal
 덧붙임여부	hozzáfűz	functional-proposal
+덧셈	összeadás	functional-proposal
 덩이	adatrészlet_ÉRTÉK	functional-proposal
 도구	Eszközök	functional-proposal
 도구글자	eszköz_karakter	functional-proposal
@@ -382,6 +404,8 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 되돌림저장	ellenőrzőpont	functional-proposal
 되돌림주소	visszacsatolási_cím	functional-proposal
 되보내기	visszhang_válasz	functional-proposal
+둘	kettő	functional-proposal
+둘째	második	functional-proposal
 둘째값	MPERC_ÉRTÉK	functional-proposal
 둘째글자	MPERC_karakter	functional-proposal
 둘째사건	MPERC_esemény	functional-proposal
@@ -390,6 +414,7 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 둘째화면	MPERC_vizuális_felület	functional-proposal
 뒤	BACK_ÉRTÉK	functional-proposal
 뒤길이	BACK_ÉRTÉK_hossz	functional-proposal
+뒤로	Vissza	functional-proposal
 뒤형	BACK_értéktípus	functional-proposal
 듣기	figyelés_végpont	functional-proposal
 듣는곳	Hallgatás_végpont	functional-proposal
@@ -397,11 +422,13 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 들어온수	Bejövő_DARAB	functional-proposal
 들어온연결	Bejövő_ismerős	functional-proposal
 등록	jegyzék_bejegyzés	functional-proposal
+등록목록	regisztráltGépekListájánakBeolvasása	functional-proposal
 따옴표	Idézet	functional-proposal
 라이브러리	kódtár	functional-proposal
 라이선스검토	licenc_vélemény	functional-proposal
 량	mennyiség_ÉRTÉK	functional-proposal
 로그	LOG_ÉRTÉK	functional-proposal
+리눅스시작	LinuxFolyamatBelépésiPont	functional-proposal
 마감	határidő_ÉRTÉK	functional-proposal
 마감시각	határidő_IDŐ	functional-proposal
 마디	csomópont_ÉRTÉK	functional-proposal
@@ -458,6 +485,7 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 명령방식	parancs_mód	functional-proposal
 명령시작	parancs_START	functional-proposal
 명령실행	végrehajt_felület_parancs	functional-proposal
+명령어	utasítás	functional-proposal
 명령위치	parancs_pozíció	functional-proposal
 명령자료	parancs_adat	functional-proposal
 명령주소	parancs_CÍM	functional-proposal
@@ -465,6 +493,7 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 명령출력	parancs_kimenet	functional-proposal
 명령코드	parancs_KÓD	functional-proposal
 명령판	parancs_panel	functional-proposal
+명령해석기	keretprogram	functional-proposal
 명령형	parancs_beír	functional-proposal
 모듈	modul_ÉRTÉK	functional-proposal
 모드	mód_ÉRTÉK	functional-proposal
@@ -504,6 +533,7 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 묶인주소	határ_CÍM	functional-proposal
 묶임	informatikai_részleg_határ	functional-proposal
 문맥	környezet_ÉRTÉK	functional-proposal
+문서	Dokumentáció	functional-proposal
 문서관리	üzenet_kezelő	functional-proposal
 문자값	kódpont	functional-proposal
 문자단말	SMS_Terminál	functional-proposal
@@ -525,6 +555,7 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 미리번역기억조회	AOT_Memória_KERES	functional-proposal
 미리번역실행	AOT_CLR	functional-proposal
 미리번역원문	AOT_forrás	functional-proposal
+밀리초	ezredmásodperc	functional-proposal
 밀어올리기	görget	functional-proposal
 밑	ALAP_ÉRTÉK	functional-proposal
 바깥전문보내기	küld_külső_datagram	functional-proposal
@@ -568,6 +599,7 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 받음	elfogad_ismerős	functional-proposal
 방송	adás_ÉRTÉK	functional-proposal
 방식	metódus_mód	functional-proposal
+방향	Irány	functional-proposal
 배열	TÖMB_ÉRTÉK	functional-proposal
 배열길이	TÖMB_hossz	functional-proposal
 배열돌려주기	visszaküld_TÖMB	functional-proposal
@@ -723,6 +755,7 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 빌드하기	épít	functional-proposal
 빨강이동	piros_eltol	functional-proposal
 빨이	piros_Csatorna_eltol	functional-proposal
+빼기	mínusz	functional-proposal
 뿌리	gyök_ÉRTÉK	functional-proposal
 뿌리주소	gyök_CÍM	functional-proposal
 사각그림	téglalap_kitöltés	functional-proposal
@@ -818,7 +851,10 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 상호통신망규약사판인가	informatikai_részleg_számlázási_árkülönbözet_4_protokoll	functional-proposal
 상호통신망등록	jegyzék_IP	functional-proposal
 상호통신망받기	fogad_háló_csomag	functional-proposal
+새라이브러리	Új_programkönyvtár	functional-proposal
 새번호	Új_telefonszám	functional-proposal
+새이름	Új_név	functional-proposal
+색	szín	functional-proposal
 색인	KERES_INDEX	functional-proposal
 생성	generálás	functional-proposal
 서버	kiszolgáló_ÉRTÉK	functional-proposal
@@ -833,6 +869,7 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 선택	kijelölés_ÉRTÉK	functional-proposal
 선택기	szelektor_a916db4e	functional-proposal
 선택사항	Beállítások_7f769d16	functional-proposal
+설명	Leírás	functional-proposal
 설정	Beállítások	functional-proposal
 설정값	Gépház_ÉRTÉK	functional-proposal
 설정경로	Gépház_útvonal	functional-proposal
@@ -844,10 +881,12 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 설정확인	igazol_Gépház	functional-proposal
 설치	telepít_ÉRTÉK	functional-proposal
 설치경로	telepítés_útvonal	functional-proposal
+성공	eredmény	functional-proposal
 세로	szektor_pozíció	functional-proposal
 세로이동	szektor	functional-proposal
 세로좌표	Y_koordináta	functional-proposal
 셈통	számláló_ÉRTÉK	functional-proposal
+셋째	harmadik	functional-proposal
 셸	felület	functional-proposal
 셸과터미널	felület_ÉS_Terminál	functional-proposal
 셸대기중	felület_Várok	functional-proposal
@@ -869,6 +908,7 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 소켓	szoftvercsatorna_ÉRTÉK	functional-proposal
 소켓연결	szoftvercsatorna_híd	functional-proposal
 소켓준비	Előkészítés_szoftvercsatorna	functional-proposal
+속도	sebesség	functional-proposal
 속성	attribútum_ÉRTÉK	functional-proposal
 속성값	attribútum_adat	functional-proposal
 속성건너	kihagy_attribútum	functional-proposal
@@ -902,6 +942,7 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 수신흐름	fogad_Stream	functional-proposal
 수쓰기	ír_szám	functional-proposal
 수용량	puffer_kapacitás	functional-proposal
+수정	Módosítás	functional-proposal
 수항목	szám_bejegyzés	functional-proposal
 순서	rendel_ÉRTÉK	functional-proposal
 순서들	rendel_Lista	functional-proposal
@@ -951,6 +992,7 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 시작클래스	bejegyzés_tanóra	functional-proposal
 시작하기	START_teendő	functional-proposal
 시피유권한	CPU_jog_szint	functional-proposal
+시험	Tesztek	functional-proposal
 시험목록	teszt_Lista	functional-proposal
 시험사례	teszt_eset	functional-proposal
 시험순서	teszt_szekvencia	functional-proposal
@@ -1031,6 +1073,7 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 씨시험	teszt_C	functional-proposal
 씨앗	kezdőérték	functional-proposal
 씨앗상태	beültet_Állapot	functional-proposal
+아래	Alulra	functional-proposal
 아래경계	KISBETŰ_határ_ÉRTÉK	functional-proposal
 아이피	IP_cím	functional-proposal
 안내	fontos_fájl_eb81d7d9	functional-proposal
@@ -1082,6 +1125,7 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 연결다리	híd	functional-proposal
 연결닫기	bezár_ismerős	functional-proposal
 연결대기한도	hátralék	functional-proposal
+연결됨	Kapcsolódva	functional-proposal
 연결요청처리	leíró_ismerős_kérés	functional-proposal
 연결장치	ismerős_mobil	functional-proposal
 연결접속번호	TCP_port	functional-proposal
@@ -1125,6 +1169,7 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 예외종	kivétel_tanóra	functional-proposal
 예외참조	kivétel_hivatkozik	functional-proposal
 예외처리	leíró_kivétel	functional-proposal
+예제	példa	functional-proposal
 오류	HIBA	functional-proposal
 오류값	hibakód	functional-proposal
 오류번호	hibaszám	functional-proposal
@@ -1155,6 +1200,7 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 왼	BAL_ÉRTÉK	functional-proposal
 왼경계	BAL_határ_ÉRTÉK	functional-proposal
 왼올림	eltol_BAL	functional-proposal
+왼쪽	bal	functional-proposal
 요구	követelmény_ÉRTÉK	functional-proposal
 요소	elem_ÉRTÉK	functional-proposal
 요약	összegzés_ÉRTÉK	functional-proposal
@@ -1210,6 +1256,8 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 원소형식	komponens	functional-proposal
 원천	örökség_forrás	functional-proposal
 원천파일	örökség_forrás_Files	functional-proposal
+웹	Web	functional-proposal
+위	Felülre	functional-proposal
 위경계	NAGYBETŰS_határ	functional-proposal
 위쪽기억크기	NAGYBETŰS_Memória_méretez	functional-proposal
 위치	Pozíció	functional-proposal
@@ -1232,6 +1280,7 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 유효무리식별자	hatékony_GID	functional-proposal
 유효사용자식별자	hatékony_felhasználóazonosító	functional-proposal
 유효함	érvényes	functional-proposal
+음수	Negatív	functional-proposal
 응답	válasz	functional-proposal
 응답길이	válasz_hossz	functional-proposal
 응답끝점	válasz_végpont	functional-proposal
@@ -1284,6 +1333,7 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 이전토막	Előző_adatrészlet	functional-proposal
 이전항목	Előző	functional-proposal
 이파일대응	fájlleképezés	functional-proposal
+이후	Utána	functional-proposal
 인수	Argumentumok	functional-proposal
 인수기억	argumentum_Memória	functional-proposal
 인수목록	argumentum_Lista	functional-proposal
@@ -1315,6 +1365,7 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 읽기작업	Olvasó	functional-proposal
 읽기전용	írásvédett_ÉRTÉK	functional-proposal
 읽기전용값	írásvédett_KÓD	functional-proposal
+읽은값	olvasottÉrték	functional-proposal
 임시파일	ideiglenes_fájl	functional-proposal
 입력	bevitel_ÉRTÉK	functional-proposal
 입력값	bevitel_argumentum_ÉRTÉK	functional-proposal
@@ -1368,6 +1419,7 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 자리	helyzetindex	functional-proposal
 자리값	INDEX_ÉRTÉK	functional-proposal
 자릿값	számjegy	functional-proposal
+자바	Java	functional-proposal
 자바가상기계시험	teszt_JVM	functional-proposal
 자바개발환경	Java_IDE	functional-proposal
 자식	gyermek_ÉRTÉK	functional-proposal
@@ -1491,6 +1543,7 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 접근값	hozzáfér_ÉRTÉK	functional-proposal
 접근권한	engedélyek	functional-proposal
 접근표시	hozzáfér_jelölő	functional-proposal
+접두	Előtag	functional-proposal
 접면수	csatoló_DARAB	functional-proposal
 접속	ismerős_e05f319b	functional-proposal
 접속번호	portszám	functional-proposal
@@ -1530,6 +1583,7 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 제어연결	vezérlő	functional-proposal
 제어열처리	leíró_vezérlő_szekvencia	functional-proposal
 제이코로스	JSrbOS	functional-proposal
+제한	Korlát	functional-proposal
 제한시간	időkorlát	functional-proposal
 조건	állapot	functional-proposal
 조립	fordít_ÉRTÉK	functional-proposal
@@ -1578,6 +1632,7 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 주소길이주소	CÍM_hossz_CÍM	functional-proposal
 주소문자	CÍM_karakter	functional-proposal
 주소바이트	CÍM_bájt	functional-proposal
+주소범위	Címtartomány	functional-proposal
 주소변환제어	CÍM_Fordítás_vezérlő	functional-proposal
 주소설정	halmaz_CÍM	functional-proposal
 주소쓰기	ír_CÍM	functional-proposal
@@ -1686,12 +1741,14 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 처리차례	feldolgozás_rendel	functional-proposal
 처리한도	költségkeret	functional-proposal
 첨자	alsó_index_ÉRTÉK	functional-proposal
+첫째	első	functional-proposal
 체계	operációs_rendszer_ÉRTÉK	functional-proposal
 체계도구	Rendszer_eszköz	functional-proposal
 체계도구시험	teszt_Rendszer_Eszközök	functional-proposal
 체계이름	Rendszer_név	functional-proposal
 체계정보	Rendszer_Részletek	functional-proposal
 체계조회	lekérdez_Rendszer	functional-proposal
+초	másodperc	functional-proposal
 초기	kiinduló_állapot	functional-proposal
 초기화	inicializál	functional-proposal
 초기화시험	teszt_inicializálás	functional-proposal
@@ -1703,6 +1760,8 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 총량	összesen_kapacitás	functional-proposal
 총수	összesen_DARAB	functional-proposal
 최근	aktuális_ÉRTÉK	functional-proposal
+최대	maximum	functional-proposal
+최소	Minimum	functional-proposal
 추가	hozzáfűz_bejegyzés	functional-proposal
 추적기록	nyomkövetési_napló	functional-proposal
 출력	Kimenet	functional-proposal
@@ -1848,6 +1907,7 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 통신주소형	szoftvercsatorna_CÍM_beír	functional-proposal
 통신창구	hálózat_port	functional-proposal
 통합시험	teszt_integráció	functional-proposal
+특수	Különleges	functional-proposal
 특수문자	speciális_karakter	functional-proposal
 틀	doboz_INDEX	functional-proposal
 틀스택	doboz_Sor	functional-proposal
@@ -1993,15 +2053,18 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 프로그램머리크기	app_fejléc_méretez	functional-proposal
 프로그램머리항목크기	app_fejléc_bejegyzés_méretez	functional-proposal
 프로그램실행	futtat_app	functional-proposal
+플래그	Jelzők	functional-proposal
 필드	mezőérték	functional-proposal
 필드상수	mező_állandó	functional-proposal
 필드수	mező_DARAB	functional-proposal
 필드이름	mezőnév	functional-proposal
+하나	egy	functional-proposal
 하드웨어	hardver_ÉRTÉK	functional-proposal
 하드웨어시험	teszt_hardver	functional-proposal
 한국	Szerbia	functional-proposal
 한국어	magyar	functional-proposal
 한단계실행	végrehajt_lépés	functional-proposal
+한쌍	pár	functional-proposal
 할당	kioszt_tár	functional-proposal
 할당마당	terhelés_Aréna	functional-proposal
 할일	teendő_Action	functional-proposal
@@ -2088,6 +2151,7 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 호스트하드웨어	gazda_hardver	functional-proposal
 호출경계	hív_határ	functional-proposal
 호출틀	doboz	functional-proposal
+화면	képernyő	functional-proposal
 화면갈무리	képernyőkép	functional-proposal
 화면마당	Asztal	functional-proposal
 화면요소	widget	functional-proposal
@@ -2117,6 +2181,7 @@ test_초기화순환	teszt_inicializálás_Ciklus	functional-proposal
 활성인가	informatikai_részleg_Aktív	functional-proposal
 활성화	bekapcsol	functional-proposal
 회전	elforgatás_DARAB	functional-proposal
+후보	jelölt	functional-proposal
 흐름	Stream_ÉRTÉK	functional-proposal
 흐름목록	adatfolyamok	functional-proposal
 흐름시험	teszt_Stream	functional-proposal

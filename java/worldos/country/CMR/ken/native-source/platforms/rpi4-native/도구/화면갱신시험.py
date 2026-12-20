@@ -14,7 +14,7 @@ def 시작():
     목적 = 기준/'build/verification/redraw'; 목적.mkdir(parents=True, exist_ok=True)
     기록 = {'passed': False, 'test_environment': 'host CPU, Java AOT framebuffer composition and native terminal/widgets with memory framebuffer',
           'kernel_sha256': hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest(),
-          'source_sha256': {이름: hashlib.sha256((기준/이름).read_bytes()).hexdigest() for 이름 in 검증원문들}}
+          'source_sha256': {nyɛ́n: hashlib.sha256((기준/nyɛ́n).read_bytes()).hexdigest() for nyɛ́n in 검증원문들}}
     try:
         클래스경로 = 목적/'classes'; 클래스경로.mkdir(exist_ok=True)
         subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(클래스경로),

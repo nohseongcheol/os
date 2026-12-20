@@ -5,9 +5,9 @@ public final class 체계호출 {
 
     static int 배열길이(int ADDRESS) {
         if (!실행관리.klipas(ADDRESS, 4)) return -14;
-        int 길이 = 실행관리.numeris(ADDRESS);
-        if (길이 < 0 || 길이 > (실행관리.naudotojas_baigti_pokalbį - ADDRESS - 4) / 4) return -14;
-        return 길이;
+        int ilgis = 실행관리.numeris(ADDRESS);
+        if (ilgis < 0 || ilgis > (실행관리.naudotojas_baigti_pokalbį - ADDRESS - 4) / 4) return -14;
+        return ilgis;
     }
 
     public static int Procesas_VALUE_įrašas(int INDEX, int 가, int SECOND_operandas, int 다, int 라, int 마) {
@@ -35,27 +35,27 @@ public final class 체계호출 {
             return 파일보존.sinchronizuoti();
         }
         if (INDEX == 1) {
-            int 길이 = 배열길이(가);
-            if (길이 < 0) return 길이;
-            if (길이 > 4096) return -90;
-            for (int simbolis_VALUE_068c2631 = 0; simbolis_VALUE_068c2631 < 길이; simbolis_VALUE_068c2631++) SMS_Terminalas.문자(실행관리.numeris(가 + 4 + simbolis_VALUE_068c2631 * 4) & 65535);
-            return 길이;
+            int ilgis = 배열길이(가);
+            if (ilgis < 0) return ilgis;
+            if (ilgis > 4096) return -90;
+            for (int simbolis_VALUE_068c2631 = 0; simbolis_VALUE_068c2631 < ilgis; simbolis_VALUE_068c2631++) SMS_Terminalas.문자(실행관리.numeris(가 + 4 + simbolis_VALUE_068c2631 * 4) & 65535);
+            return ilgis;
         }
         if (INDEX == 2) return 실행관리.argumentas_COUNT;
         if (INDEX == 3) return 가 >= 0 && 가 < 실행관리.argumentas_COUNT ? 실행관리.argumentas_ADDRESS[가] : 0;
         if (INDEX == 10) return tinklas_eilė.Atverti(가);
         if (INDEX == 11) {
-            int 길이 = 배열길이(라);
-            if (길이 < 0) return 길이;
-            if (마 < 0 || 마 > 길이 || 마 > 1024) return -90;
+            int ilgis = 배열길이(라);
+            if (ilgis < 0) return ilgis;
+            if (마 < 0 || 마 > ilgis || 마 > 1024) return -90;
             for (int Pozicija = 0; Pozicija < 마; Pozicija++) 임시자료[Pozicija] = 실행관리.numeris(라 + 4 + Pozicija * 4) & 255;
             return tinklas_eilė.siųsti(가, SECOND_operandas, 다, 임시자료, 마);
         }
         if (INDEX == 12) {
-            int 길이 = 배열길이(SECOND_operandas);
-            if (길이 < 0) return 길이;
+            int ilgis = 배열길이(SECOND_operandas);
+            if (ilgis < 0) return ilgis;
             if (다 < 0 || 다 > 2000) return -22;
-            int REZULTATAS = tinklas_eilė.gauti(가, 임시자료, 길이 < 1024 ? 길이 : 1024, 다);
+            int REZULTATAS = tinklas_eilė.gauti(가, 임시자료, ilgis < 1024 ? ilgis : 1024, 다);
             if (REZULTATAS >= 0) for (int Pozicija = 0; Pozicija < REZULTATAS; Pozicija++) 실행관리.rašymas_numeris(SECOND_operandas + 4 + Pozicija * 4, 임시자료[Pozicija]);
             return REZULTATAS;
         }
@@ -71,14 +71,14 @@ public final class 체계호출 {
             int pavadinimas_dydis = 배열길이(가), duomenys_dydis = 배열길이(SECOND_operandas);
             if (pavadinimas_dydis < 0 || duomenys_dydis < 0) return -14;
             if (pavadinimas_dydis < 1 || pavadinimas_dydis > 64) return -22;
-            int 길이 = 0;
-            while (길이 < pavadinimas_dydis && 실행관리.numeris(가 + 4 + 길이 * 4) != 0) {
-                atmintis_failų_sistema.Pavadinimas_2[길이] = 실행관리.numeris(가 + 4 + 길이 * 4);
-                길이++;
+            int ilgis = 0;
+            while (ilgis < pavadinimas_dydis && 실행관리.numeris(가 + 4 + ilgis * 4) != 0) {
+                atmintis_failų_sistema.Pavadinimas_2[ilgis] = 실행관리.numeris(가 + 4 + ilgis * 4);
+                ilgis++;
             }
-            if (!atmintis_failų_sistema.čekis_pavadinimas(atmintis_failų_sistema.Pavadinimas_2, 길이)) return -22;
+            if (!atmintis_failų_sistema.čekis_pavadinimas(atmintis_failų_sistema.Pavadinimas_2, ilgis)) return -22;
             if (INDEX == 20) {
-                int Failas = atmintis_failų_sistema.FIND_įrašas(atmintis_failų_sistema.Pavadinimas_2, 길이);
+                int Failas = atmintis_failų_sistema.FIND_įrašas(atmintis_failų_sistema.Pavadinimas_2, ilgis);
                 if (Failas < 0) return Failas;
                 int Dydis = atmintis_failų_sistema.dydis_Sąrašas[Failas];
                 if (Dydis > duomenys_dydis) return -90;
@@ -89,7 +89,7 @@ public final class 체계호출 {
             if (다 < 0 || 다 > duomenys_dydis) return -22;
             if (다 > atmintis_failų_sistema.최대크기) return -90;
             for (int numeris = 0; numeris < 다; numeris++) atmintis_failų_sistema.redaguoti_VALUE[numeris] = 실행관리.numeris(SECOND_operandas + 4 + numeris * 4) & 255;
-            return atmintis_failų_sistema.Store_VALUE(atmintis_failų_sistema.Pavadinimas_2, 길이, atmintis_failų_sistema.redaguoti_VALUE, 다);
+            return atmintis_failų_sistema.Store_VALUE(atmintis_failų_sistema.Pavadinimas_2, ilgis, atmintis_failų_sistema.redaguoti_VALUE, 다);
         }
         return -38;
     }

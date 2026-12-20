@@ -30,7 +30,7 @@ def Suorita_2():
     if alue_ARVO not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         jäsennin.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(argumentti_MATRIISI.arguments) > 7 or any(len(merkkijono_data.encode('utf-8')) > 255 or '\n' in merkkijono_data or '\r' in merkkijono_data for merkkijono_data in argumentti_MATRIISI.arguments):
-        jäsennin.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        jäsennin.error('인수는 maksimi 7개, 각각 UTF-8 255바이트 이하입니다.')
     Asetukset_7f769d16 = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if argumentti_MATRIISI.vnc: Asetukset_7f769d16 += ['-vnc', argumentti_MATRIISI.vnc]
     Prosessi = subprocess.Popen(komento() + Asetukset_7f769d16, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -40,8 +40,8 @@ def Suorita_2():
         while merkintä not in tulos:
             if time.monotonic() > lopettaa_puhelu_SIIRTYMÄ: raise RuntimeError('UART timeout: ' + tulos.decode('utf-8', 'replace'))
             for 누름값, _ in valitsin.select(0.1):
-                조각 = 누름값.fileobj.read(4096)
-                if 조각: tulos.extend(조각)
+                fragmentti = 누름값.fileobj.read(4096)
+                if fragmentti: tulos.extend(fragmentti)
             if b'PANIC:' in tulos or b'FAIL ' in tulos: raise RuntimeError(tulos.decode('utf-8', 'replace'))
             if Prosessi.poll() is not None: raise RuntimeError('QEMU exited: ' + tulos.decode('utf-8', 'replace'))
         return bytes(tulos)
@@ -64,7 +64,7 @@ def Suorita_2():
         tiedostoluettelo = [(kohde_LASKE, kohde_data) for kohde_LASKE, kohde_data in tiedostoluettelo if kohde_LASKE != Nimi] + [(Nimi, data)]
         for Upload_nimi, Upload_data in tiedostoluettelo:
             if len(Upload_data) > 16384 or len(Upload_nimi.encode('utf-8')) > 63 or '\n' in Upload_nimi or '\r' in Upload_nimi:
-                raise ValueError('liitä_merkintä 파일의 Nimi/Koko 제한 초과: ' + Upload_nimi)
+                raise ValueError('liitä_merkintä 파일의 Nimi/Koko Rajattu_määrä 초과: ' + Upload_nimi)
             lähettää('load ' + shlex.quote(Upload_nimi), b'hex> ')
             for 순번 in range(0, len(Upload_data), 64): lähettää(Upload_data[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in lähettää('.'): raise RuntimeError('upload failed: ' + Upload_nimi)

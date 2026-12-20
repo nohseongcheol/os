@@ -54,8 +54,8 @@ def dirisa():
             faele_fudusa_Kgolagano = ftplib.FTP(); faele_fudusa_Kgolagano.encoding = 'utf-8'; faele_fudusa_Kgolagano.connect('127.0.0.1', 접속번호, timeout=20); faele_fudusa_Kgolagano.login()
             selekanyo_sa_tshedimosetso_tshedimosetso = bytes(range(256)) * 32
             faele_fudusa_Kgolagano.storbinary('STOR binary.dat', io.BytesIO(selekanyo_sa_tshedimosetso_tshedimosetso))
-            결과 = bytearray(); faele_fudusa_Kgolagano.retrbinary('RETR binary.dat', 결과.extend)
-            assert 결과 == selekanyo_sa_tshedimosetso_tshedimosetso; assert faele_fudusa_Kgolagano.size('binary.dat') == len(selekanyo_sa_tshedimosetso_tshedimosetso)
+            botso = bytearray(); faele_fudusa_Kgolagano.retrbinary('RETR binary.dat', botso.extend)
+            assert botso == selekanyo_sa_tshedimosetso_tshedimosetso; assert faele_fudusa_Kgolagano.size('binary.dat') == len(selekanyo_sa_tshedimosetso_tshedimosetso)
             netefatso_pego['checks'].append('real TCP PASV binary STOR/RETR and SIZE, 8192 bytes including SLIP escapes')
             faele_fudusa_Kgolagano.storbinary('STOR 한글.txt', io.BytesIO('안녕하세요 😀\n'.encode()))
             assert '안녕하세요 😀' in setlhalosataelo('cat 한글.txt')
@@ -65,17 +65,17 @@ def dirisa():
             try: faele_fudusa_Kgolagano.storbinary('STOR binary.dat', io.BytesIO(b'x' * 16385))
             except ftplib.error_perm as 보조항목: assert str(보조항목).startswith('552'), str(보조항목)
             else: raise AssertionError('oversized upload accepted')
-            결과 = bytearray(); faele_fudusa_Kgolagano.retrbinary('RETR binary.dat', 결과.extend); assert 결과 == selekanyo_sa_tshedimosetso_tshedimosetso
+            botso = bytearray(); faele_fudusa_Kgolagano.retrbinary('RETR binary.dat', botso.extend); assert botso == selekanyo_sa_tshedimosetso_tshedimosetso
             netefatso_pego['checks'].append('oversized replacement rejected; previous file preserved')
             with faele_fudusa_Kgolagano.transfercmd('STOR pending.txt') as laisa_Difaele:
                 # A control command must not change the active upload's destination.
                 assert faele_fudusa_Kgolagano.size('binary.dat') == len(selekanyo_sa_tshedimosetso_tshedimosetso)
                 laisa_Difaele.sendall(b'UPLOAD TARGET PRESERVED')
             assert faele_fudusa_Kgolagano.voidresp().startswith('226')
-            결과 = bytearray(); faele_fudusa_Kgolagano.retrbinary('RETR pending.txt', 결과.extend)
-            assert 결과 == b'UPLOAD TARGET PRESERVED'
-            결과 = bytearray(); faele_fudusa_Kgolagano.retrbinary('RETR binary.dat', 결과.extend)
-            assert 결과 == selekanyo_sa_tshedimosetso_tshedimosetso
+            botso = bytearray(); faele_fudusa_Kgolagano.retrbinary('RETR pending.txt', botso.extend)
+            assert botso == b'UPLOAD TARGET PRESERVED'
+            botso = bytearray(); faele_fudusa_Kgolagano.retrbinary('RETR binary.dat', botso.extend)
+            assert botso == selekanyo_sa_tshedimosetso_tshedimosetso
             faele_fudusa_Kgolagano.delete('pending.txt')
             netefatso_pego['checks'].append('interleaved SIZE cannot change the active STOR destination')
             faele_fudusa_Kgolagano.storbinary('STOR 인사.jar', io.BytesIO(boloka.getvalue()))
@@ -84,7 +84,7 @@ def dirisa():
             SMS = setlhalosataelo('./인사.jar 세상')
             assert 'JAR diragatsa_Taelo: 세상' in SMS and 'exit 0' in SMS, SMS
             netefatso_pego['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct tshedimosetso { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct tshedimosetso Boleng = {합(10), 1.25}; if (Boleng.수 != 55 || Boleng.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = bula_faele("cc.txt", buisa_kwala | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; kwala_faele_tshedimosetso(문서, 인사, sizeof(인사)-1); tswala_faele(문서); kwala_faele_tshedimosetso(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct tshedimosetso { int 수; double 비율; };\nint Palo(int n) { return n ? n + Palo(n-1) : 0; }\nint main(void) { struct tshedimosetso Boleng = {Palo(10), 1.25}; if (Boleng.수 != 55 || Boleng.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = bula_faele("cc.txt", buisa_kwala | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; kwala_faele_tshedimosetso(문서, 인사, sizeof(인사)-1); tswala_faele(문서); kwala_faele_tshedimosetso(1, 인사, sizeof(인사)-1); return 0; }\n'
             faele_fudusa_Kgolagano.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             SMS = setlhalosataelo('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in SMS and 'exit 0' in SMS, SMS
             SMS = setlhalosataelo('run 한글.elf'); assert 'CC NATIVE PASS' in SMS and 'exit 0' in SMS, SMS
@@ -103,8 +103,8 @@ def dirisa():
             SMS=setlhalosataelo('run --linux 리눅스인사 한글인수');assert 예상결과+'exit 0' in SMS,SMS
             assert 'LINUX ELF FILE IO' in setlhalosataelo('cat linux.txt')
             faele_fudusa_Kgolagano.delete('리눅스인사');faele_fudusa_Kgolagano.delete('linux.txt')
-            faele_fudusa_Kgolagano.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in setlhalosataelo('./거짓.elf');faele_fudusa_Kgolagano.delete('거짓.elf')
+            faele_fudusa_Kgolagano.storbinary('STOR Maaka.elf',io.BytesIO(b'plain text'))
+            assert '실행할 수 없습니다:' in setlhalosataelo('./Maaka.elf');faele_fudusa_Kgolagano.delete('Maaka.elf')
             netefatso_pego['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as 되돌림서버항목:
                 통신원문 = 결과자료/'바깥통신.java'
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             SMS=수신하기();assert 'INBOUND TCP UDP PASS' in SMS and 'exit 0' in SMS,SMS
             netefatso_pego['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             faele_fudusa_Kgolagano.delete('서버시험.class')
-            taelo_TATELANO = 'public class 빛 { public static void main(String[] 인수) throws Exception { int 합 = 0; int 수 = 1; while (수 <= 10) { 합 = 합 + 수; 수 = 수 + 1; } 한국어.자체.출력.수쓰기(합); 한국어.자체.faele.kwala("aot.txt", "한글 AOT faele 😀"); 한국어.자체.출력.kwala_Mola(한국어.자체.faele.읽기("aot.txt")); } }'
+            taelo_TATELANO = 'public class 빛 { public static void main(String[] 인수) throws Exception { int Palo = 0; int 수 = 1; while (수 <= 10) { Palo = Palo + 수; 수 = 수 + 1; } 한국어.자체.출력.수쓰기(Palo); 한국어.자체.faele.kwala("aot.txt", "한글 AOT faele 😀"); 한국어.자체.출력.kwala_Mola(한국어.자체.faele.읽기("aot.txt")); } }'
             faele_fudusa_Kgolagano.storbinary('STOR 빛.java', io.BytesIO(taelo_TATELANO.encode()))
             SMS = setlhalosataelo('javac 빛.java'); assert 'exit 0' in SMS and 'Compiled:' in SMS, SMS
             SMS = setlhalosataelo('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in SMS and 'exit 0' in SMS, SMS
@@ -169,9 +169,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             e_e_emeng_Motswedi=결과자료/'정적시험.java'
             e_e_emeng_Motswedi.write_text('''public class 정적시험 {
  static int 기준 = 3;
- static int 합(int n) { return n == 0 ? 0 : n + 합(n-1); }
+ static int Palo(int n) { return n == 0 ? 0 : n + Palo(n-1); }
  public static void main(String[] 인수) {
-  int[] Boleng = new int[] {기준, 합(10)};
+  int[] Boleng = new int[] {기준, Palo(10)};
   System.out.println(Boleng[0] + Boleng[1]); System.out.println(인수[0]);
  }
 }''',encoding='utf-8')

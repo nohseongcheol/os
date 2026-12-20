@@ -3,19 +3,19 @@ package مالي.JMliOS.نظام_الملفات;
 
 public final class ملف_معلومات {
     private final int حجم;
-    private final int 형태;
+    private final int نوع_الشكل;
 
-    public ملف_معلومات(int حجم, int 형태) {
+    public ملف_معلومات(int حجم, int نوع_الشكل) {
         this.حجم = حجم;
-        this.형태 = 형태;
+        this.نوع_الشكل = نوع_الشكل;
     }
 
     public int حجم() {
         return حجم;
     }
 
-    public int 형태() {
-        return 형태;
+    public int نوع_الشكل() {
+        return نوع_الشكل;
     }
 }
 

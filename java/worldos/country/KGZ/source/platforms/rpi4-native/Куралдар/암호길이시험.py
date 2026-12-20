@@ -28,8 +28,8 @@ def Жүргүзүү():
             def жазуу_Орнотуулар(берилмелер):
                 Орнотуулар_файл.write_text(json.dumps(берилмелер, ensure_ascii=False) + '\n')
                 Орнотуулар_файл.chmod(0o600)
-            def тууралыгын_аныктоо_Орнотуулар(сырты, 화면):
-                жазуу_Орнотуулар({'user': 'user', 'ssh_password': сырты, 'vnc_password': 화면})
+            def тууралыгын_аныктоо_Орнотуулар(сырты, экран):
+                жазуу_Орнотуулар({'user': 'user', 'ssh_password': сырты, 'vnc_password': экран})
                 원본 = Орнотуулар_файл.read_bytes()
                 Даярдоо(시험터)
                 assert Орнотуулар_файл.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def Жүргүзүү():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (Орнотуулар_жол / 'Профиль.h').stat().st_mode & 0o777 == 0o600
-            for сырты, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for сырты, экран in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                тууралыгын_аныктоо_Орнотуулар(сырты, 화면)
+                тууралыгын_аныктоо_Орнотуулар(сырты, экран)
             отчет_маани_ddf2aaf3['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for өзгөртүү_маани, киргизме_жазуу_маани in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,12 +61,12 @@ def Жүргүзүү():
             def аткаруу_буйрук(인수, жазуу_катар):
                 subprocess.run(list(map(str, 인수)), cwd=str(기준), stdout=жазуу_катар,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for Аты, сырты, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for Аты, сырты, экран in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + Аты, flush=True)
-                тууралыгын_аныктоо_Орнотуулар(сырты, 화면)
-                결과 = Чыгыш / Аты
-                결과.mkdir(exist_ok=True)
-                with (결과 / 'build.log').open('wb') as жазуу_катар:
+                тууралыгын_аныктоо_Орнотуулар(сырты, экран)
+                натыйжа = Чыгыш / Аты
+                натыйжа.mkdir(exist_ok=True)
+                with (натыйжа / 'build.log').open('wb') as жазуу_катар:
                     목적들 = []
                     for 원본 in sorted((기준 / 'алыскы_маани').glob('*.c')):
                         көздөө_жайы_маани = 시험터 / (원본.stem + '.o')
@@ -82,10 +82,10 @@ def Жүргүзүү():
                          [алыскы_пакет if ЖОЛ == 'remote/libremote.a' else 기준 / 'build' / ЖОЛ for ЖОЛ in жыйнак] + ['--end-group'], жазуу_катар)
                     аткаруу_буйрук([os.environ.get('ARM64_OBJCOPY', 'aarch64-linux-gnu-objcopy'), '-O', 'binary',
                          시험터 / 'kernel.elf', 시험터 / 'kernel8.img'], жазуу_катар)
-                with (결과 / 'remote-test.log').open('wb') as жазуу_катар:
+                with (натыйжа / 'remote-test.log').open('wb') as жазуу_катар:
                     аткаруу_буйрук(['python3', 기준 / 'Куралдар/원격접속시험.py', '--kernel', 시험터 / 'kernel8.img',
-                         '--access', Орнотуулар_файл, '--output', 결과], жазуу_катар)
-                жарактуулугун_текшерүү = json.loads((결과 / 'report.json').read_text())
+                         '--access', Орнотуулар_файл, '--output', натыйжа], жазуу_катар)
+                жарактуулугун_текшерүү = json.loads((натыйжа / 'report.json').read_text())
                 assert жарактуулугун_текшерүү['passed']
                 отчет_маани_ddf2aaf3['checks'].append(Аты + ': actual OpenSSH authentication/exec and VNC authentication/framebuffer/input passed; wrong passwords rejected')
         отчет_маани_ddf2aaf3['passed'] = True

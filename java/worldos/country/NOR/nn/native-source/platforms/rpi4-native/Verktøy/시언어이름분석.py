@@ -6,12 +6,12 @@ import json
 from pathlib import Path
 
 spegle_rot = Path(__file__).resolve().parents[1]
-구현 = 씨.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
+gjennomføring = 씨.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
 class streng_VALUE(씨.Structure): _fields_ = [('data',씨.c_void_p),('vise_VALUE_487749b8',씨.c_uint)]
 class markør_VALUE(씨.Structure): _fields_ = [('종류',씨.c_uint),('보조',씨.c_int),('data',씨.c_void_p*3)]
 class Posisjon(씨.Structure): _fields_ = [('data',씨.c_void_p*2),('OFFSET_VALUE',씨.c_uint)]
 def FUNCTION_VALUE(Namn, levere_tilbake_forretningsmål, *Argument):
-    oppføring_VALUE = getattr(구현, Namn); oppføring_VALUE.restype = levere_tilbake_forretningsmål; oppføring_VALUE.argtypes = list(Argument); return oppføring_VALUE
+    oppføring_VALUE = getattr(gjennomføring, Namn); oppføring_VALUE.restype = levere_tilbake_forretningsmål; oppføring_VALUE.argtypes = list(Argument); return oppføring_VALUE
 글얻기 = FUNCTION_VALUE('clang_getCString',씨.c_char_p,streng_VALUE)
 frigi_SMS = FUNCTION_VALUE('clang_disposeString',None,streng_VALUE)
 def Tekst(VALUE):
@@ -63,7 +63,7 @@ def Utfør_kommando():
             Argument += ['-I'+str(spegle_rot/'PYTHON_bru'),'-I'+str(spegle_rot/'build/micropython-1.24.1'),'-I'+str(spegle_rot/'build/python'),'-isystem','/usr/include/newlib']
         if 'fjern_VALUE' in STIGE.parts:
             Argument += ['-isystem', '/usr/include/newlib']
-        if '배포' in STIGE.parts: Argument += ['-D__JKOROS__=1']
+        if 'Fordeling' in STIGE.parts: Argument += ['-D__JKOROS__=1']
         if STIGE.name=='bunt.c': Argument += ['-I'+str(spegle_rot/'vendor/uzlib'),'-DUZLIB_CONF_PARANOID_CHECKS=1']
         gruppe_VALUE = (씨.c_char_p*len(Argument))(*[oppføring_VALUE.encode() for oppføring_VALUE in Argument])
         Omsetjing_leksjon = 분석(LOOKUP_INDEX,str(STIGE).encode(),gruppe_VALUE,len(Argument),None,0,1)

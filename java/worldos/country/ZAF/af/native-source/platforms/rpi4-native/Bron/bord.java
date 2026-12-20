@@ -2,18 +2,18 @@
 /** ARM64 masjien 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class bord {
     public static native int 표시화소읽기(int 가로, int Vertikaal_plaas);
-    public static native void skryf_wys_pieksel(int 가로, int Vertikaal_plaas, int 색);
+    public static native void skryf_wys_pieksel(int 가로, int Vertikaal_plaas, int kleur);
     public static native int skaduwing(int 종류, int Aksie);
     public static native void beëindig_afstands_bevel(int stand_VALUE);
     public static native void afstands_wag(int stand_VALUE);
     public static native void 직렬쓰기(int VALUE);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int millisekonde();
     public static native int SVE_toestemming_vlak();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int Vertikaal_plaas, int 색);
+    public static native void 화면점(int 가로, int Vertikaal_plaas, int kleur);
     public static native void YIELD_SVE();
     public static native int Skep_taak(int INDEX);
     public static native int taak_stand(int INDEX);

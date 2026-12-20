@@ -7,7 +7,7 @@ public final class ọkọwa_okwu {
     public String 넣기(String 열쇠, String valuu) { return ndebà_valuu.put(열쇠, valuu); }
     public String chọta_ndebà(String 열쇠) { return ndebà_valuu.get(열쇠); }
     public boolean 있는가(String 열쇠) { return ndebà_valuu.containsKey(열쇠); }
-    public String 지우기(String 열쇠) { return ndebà_valuu.remove(열쇠); }
+    public String Hichapụ(String 열쇠) { return ndebà_valuu.remove(열쇠); }
     public int Ụhara() { return ndebà_valuu.size(); }
     public void hichaa_TOC() { ndebà_valuu.clear(); }
 }

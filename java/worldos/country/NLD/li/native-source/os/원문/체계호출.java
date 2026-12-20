@@ -5,7 +5,7 @@ public final class 체계호출 {
 
     static int 배열길이(int 주소) {
         if (!실행관리.범위(주소, 4)) return -14;
-        int 길이 = 실행관리.수(주소);
+        int 길이 = 실행관리.nómmer(주소);
         if (길이 < 0 || 길이 > (실행관리.사용자끝 - 주소 - 4) / 4) return -14;
         return 길이;
     }
@@ -38,7 +38,7 @@ public final class 체계호출 {
             int 길이 = 배열길이(가);
             if (길이 < 0) return 길이;
             if (길이 > 4096) return -90;
-            for (int 글자 = 0; 글자 < 길이; 글자++) 문자단말.문자(실행관리.수(가 + 4 + 글자 * 4) & 65535);
+            for (int 글자 = 0; 글자 < 길이; 글자++) 문자단말.문자(실행관리.nómmer(가 + 4 + 글자 * 4) & 65535);
             return 길이;
         }
         if (번호 == 2) return 실행관리.인수수;
@@ -48,16 +48,16 @@ public final class 체계호출 {
             int 길이 = 배열길이(라);
             if (길이 < 0) return 길이;
             if (마 < 0 || 마 > 길이 || 마 > 1024) return -90;
-            for (int 위치 = 0; 위치 < 마; 위치++) 임시자료[위치] = 실행관리.수(라 + 4 + 위치 * 4) & 255;
+            for (int Posisie = 0; Posisie < 마; Posisie++) 임시자료[Posisie] = 실행관리.nómmer(라 + 4 + Posisie * 4) & 255;
             return 통신망.보내기(가, 나, 다, 임시자료, 마);
         }
         if (번호 == 12) {
             int 길이 = 배열길이(나);
             if (길이 < 0) return 길이;
             if (다 < 0 || 다 > 2000) return -22;
-            int 결과 = 통신망.받기(가, 임시자료, 길이 < 1024 ? 길이 : 1024, 다);
-            if (결과 >= 0) for (int 위치 = 0; 위치 < 결과; 위치++) 실행관리.수쓰기(나 + 4 + 위치 * 4, 임시자료[위치]);
-            return 결과;
+            int autkoms = 통신망.받기(가, 임시자료, 길이 < 1024 ? 길이 : 1024, 다);
+            if (autkoms >= 0) for (int Posisie = 0; Posisie < autkoms; Posisie++) 실행관리.수쓰기(나 + 4 + Posisie * 4, 임시자료[Posisie]);
+            return autkoms;
         }
         if (번호 == 13) return 통신망.Sjloete(가);
         if (번호 == 14) return 통신망.내주소;
@@ -72,8 +72,8 @@ public final class 체계호출 {
             if (이름크기 < 0 || 자료크기 < 0) return -14;
             if (이름크기 < 1 || 이름크기 > 64) return -22;
             int 길이 = 0;
-            while (길이 < 이름크기 && 실행관리.수(가 + 4 + 길이 * 4) != 0) {
-                주기억파일체계.Naam[길이] = 실행관리.수(가 + 4 + 길이 * 4);
+            while (길이 < 이름크기 && 실행관리.nómmer(가 + 4 + 길이 * 4) != 0) {
+                주기억파일체계.Naam[길이] = 실행관리.nómmer(가 + 4 + 길이 * 4);
                 길이++;
             }
             if (!주기억파일체계.이름검사(주기억파일체계.Naam, 길이)) return -22;
@@ -83,12 +83,12 @@ public final class 체계호출 {
                 int Gruutde = 주기억파일체계.크기들[Besjtandj];
                 if (Gruutde > 자료크기) return -90;
                 int 주소 = 장치.파일기억() + Besjtandj * 주기억파일체계.최대크기;
-                for (int 수 = 0; 수 < Gruutde; 수++) 실행관리.수쓰기(나 + 4 + 수 * 4, 장치.기억읽기(주소 + 수));
+                for (int nómmer = 0; nómmer < Gruutde; nómmer++) 실행관리.수쓰기(나 + 4 + nómmer * 4, 장치.기억읽기(주소 + nómmer));
                 return Gruutde;
             }
             if (다 < 0 || 다 > 자료크기) return -22;
             if (다 > 주기억파일체계.최대크기) return -90;
-            for (int 수 = 0; 수 < 다; 수++) 주기억파일체계.편집[수] = 실행관리.수(나 + 4 + 수 * 4) & 255;
+            for (int nómmer = 0; nómmer < 다; nómmer++) 주기억파일체계.편집[nómmer] = 실행관리.nómmer(나 + 4 + nómmer * 4) & 255;
             return 주기억파일체계.저장(주기억파일체계.Naam, 길이, 주기억파일체계.편집, 다);
         }
         return -38;

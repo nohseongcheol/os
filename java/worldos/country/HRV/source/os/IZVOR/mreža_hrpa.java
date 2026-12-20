@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 정적 IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** Nepromjenjivo IPv4/ARP/UDP. Maksimum 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class mreža_hrpa {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int mreža_maska = 0xffffff00; /* ip.conf:NETMASK */
@@ -13,14 +13,14 @@ public final class mreža_hrpa {
     static int cijeli_broj_32(int[] kadar_INDEX, int Položaj) { return (cijeli_broj_16(kadar_INDEX, Položaj) << 16) | cijeli_broj_16(kadar_INDEX, Položaj + 2); }
     static void 넣기16(int[] kadar_INDEX, int Položaj, int VALUE) { kadar_INDEX[Položaj] = (VALUE >>> 8) & 255; kadar_INDEX[Položaj + 1] = VALUE & 255; }
     static void 넣기32(int[] kadar_INDEX, int Položaj, int VALUE) { 넣기16(kadar_INDEX, Položaj, VALUE >>> 16); 넣기16(kadar_INDEX, Položaj + 2, VALUE); }
-    static int SUM_VALUE(int[] kadar_INDEX, int Pokreni, int 길이, int VALUE) {
-        for (int INDEX = 0; INDEX < 길이; INDEX += 2)
-            VALUE += (kadar_INDEX[Pokreni + INDEX] << 8) | (INDEX + 1 < 길이 ? kadar_INDEX[Pokreni + INDEX + 1] : 0);
+    static int SUM_VALUE(int[] kadar_INDEX, int Pokreni, int duljina, int VALUE) {
+        for (int INDEX = 0; INDEX < duljina; INDEX += 2)
+            VALUE += (kadar_INDEX[Pokreni + INDEX] << 8) | (INDEX + 1 < duljina ? kadar_INDEX[Pokreni + INDEX + 1] : 0);
         while ((VALUE >>> 16) != 0) VALUE = (VALUE & 65535) + (VALUE >>> 16);
         return VALUE;
     }
-    static int 가상머리합(int 출발, int 도착, int 길이) {
-        return (출발 >>> 16) + (출발 & 65535) + (도착 >>> 16) + (도착 & 65535) + 17 + 길이;
+    static int 가상머리합(int 출발, int 도착, int duljina) {
+        return (출발 >>> 16) + (출발 & 65535) + (도착 >>> 16) + (도착 & 65535) + 17 + duljina;
     }
 
     static void CLEAN_Proces() {
@@ -75,8 +75,8 @@ public final class mreža_hrpa {
         넣기32(출력틀, 28, 내주소); 넣기32(출력틀, 38, odredište_VALUE);
         mreža_upravljački_program.slati(출력틀, 42);
     }
-    static void Proces_adresa(int 길이) {
-        if (길이 < 42 || cijeli_broj_16(입력틀, 14) != 1 || cijeli_broj_16(입력틀, 16) != 0x0800
+    static void Proces_adresa(int duljina) {
+        if (duljina < 42 || cijeli_broj_16(입력틀, 14) != 1 || cijeli_broj_16(입력틀, 16) != 0x0800
             || 입력틀[18] != 6 || 입력틀[19] != 4 || cijeli_broj_32(입력틀, 38) != 내주소) { 폐기수++; return; }
         int 종류 = cijeli_broj_16(입력틀, 20), ravnopravan_član_VALUE = cijeli_broj_32(입력틀, 28);
         if (종류 == 2 && ravnopravan_član_VALUE == 찾을주소) {
@@ -98,19 +98,19 @@ public final class mreža_hrpa {
         }
     }
 
-    static void Proces_kadar(int 길이) {
-        if (길이 < 14 || 길이 > 입력틀.length) { 폐기수++; return; }
+    static void Proces_kadar(int duljina) {
+        if (duljina < 14 || duljina > 입력틀.length) { 폐기수++; return; }
         boolean 자기 = true, emitirati_VALUE = true;
         for (int INDEX = 0; INDEX < 6; INDEX++) {
             if (입력틀[INDEX] != mreža_upravljački_program.uređaj_adresa[INDEX]) 자기 = false;
             if (입력틀[INDEX] != 255) emitirati_VALUE = false;
         }
         if (!자기 && !emitirati_VALUE) return;
-        if (cijeli_broj_16(입력틀, 12) == 0x0806) { Proces_adresa(길이); return; }
+        if (cijeli_broj_16(입력틀, 12) == 0x0806) { Proces_adresa(duljina); return; }
         if (cijeli_broj_16(입력틀, 12) != 0x0800) return;
-        if (길이 < 34 || (입력틀[14] >>> 4) != 4) { 폐기수++; return; }
+        if (duljina < 34 || (입력틀[14] >>> 4) != 4) { 폐기수++; return; }
         int 머리길이 = (입력틀[14] & 15) * 4, 전체길이 = cijeli_broj_16(입력틀, 16);
-        if (머리길이 < 20 || 머리길이 > 60 || 전체길이 < 머리길이 + 8 || 전체길이 > 길이 - 14
+        if (머리길이 < 20 || 머리길이 > 60 || 전체길이 < 머리길이 + 8 || 전체길이 > duljina - 14
             || (cijeli_broj_16(입력틀, 20) & 0x3fff) != 0 || 입력틀[23] != 17
             || cijeli_broj_32(입력틀, 30) != 내주소 || SUM_VALUE(입력틀, 14, 머리길이, 0) != 65535) { 폐기수++; return; }
         int Pokreni = 14 + 머리길이, 자료길이 = cijeli_broj_16(입력틀, Pokreni + 4);
@@ -130,9 +130,9 @@ public final class mreža_hrpa {
 
     static void provjeriti() {
         for (int INDEX = 0; INDEX < 16; INDEX++) {
-            int 길이 = mreža_upravljački_program.primiti(입력틀);
-            if (길이 == 0) return;
-            Proces_kadar(길이);
+            int duljina = mreža_upravljački_program.primiti(입력틀);
+            if (duljina == 0) return;
+            Proces_kadar(duljina);
         }
     }
     static int FIND_adresa(int adresa) {
@@ -140,51 +140,51 @@ public final class mreža_hrpa {
         int Dalje_artikl = (adresa & mreža_maska) == (내주소 & mreža_maska) ? adresa : pristupnik_VALUE;
         if (Dalje_artikl == 찾은주소) return 0;
         찾을주소 = Dalje_artikl;
-        int Pokreni = uređaj_VALUE.밀리초(), Dalje_zahtjev = Pokreni;
-        while (uređaj_VALUE.밀리초() - Pokreni < 1000) {
-            if (uređaj_VALUE.밀리초() - Dalje_zahtjev >= 0) { zahtjev_adresa(Dalje_artikl); Dalje_zahtjev += 300; }
+        int Pokreni = uređaj_VALUE.milisekunda(), Dalje_zahtjev = Pokreni;
+        while (uređaj_VALUE.milisekunda() - Pokreni < 1000) {
+            if (uređaj_VALUE.milisekunda() - Dalje_zahtjev >= 0) { zahtjev_adresa(Dalje_artikl); Dalje_zahtjev += 300; }
             provjeriti();
             if (찾은주소 == Dalje_artikl) return 0;
             uređaj_VALUE.잠시양보();
         }
         return -110;
     }
-    static int slati(int ustroj_VALUE, int adresa, int broj_priključka, int[] podaci, int 길이) {
+    static int slati(int ustroj_VALUE, int adresa, int broj_priključka, int[] podaci, int duljina) {
         int 칸 = INDEX(ustroj_VALUE);
         if (칸 < 0) return -9;
         if (mreža_upravljački_program.입출력기준주소 == 0) return -19;
-        if (broj_priključka < 1 || broj_priključka > 65535 || 길이 < 0 || 길이 > 1024) return -22;
+        if (broj_priključka < 1 || broj_priključka > 65535 || duljina < 0 || duljina > 1024) return -22;
         int REZULTAT = FIND_adresa(adresa);
         if (REZULTAT < 0) return REZULTAT;
         바깥머리(0x0800, false);
-        출력틀[14] = 0x45; 출력틀[15] = 0; 넣기16(출력틀, 16, 28 + 길이);
+        출력틀[14] = 0x45; 출력틀[15] = 0; 넣기16(출력틀, 16, 28 + duljina);
         넣기16(출력틀, 18, identifikator_VALUE++); 넣기16(출력틀, 20, 0x4000);
         출력틀[22] = 64; 출력틀[23] = 17; 넣기16(출력틀, 24, 0);
         넣기32(출력틀, 26, 내주소); 넣기32(출력틀, 30, adresa);
         넣기16(출력틀, 24, ~SUM_VALUE(출력틀, 14, 20, 0));
         넣기16(출력틀, 34, 접속번호들[칸]); 넣기16(출력틀, 36, broj_priključka);
-        넣기16(출력틀, 38, 길이 + 8); 넣기16(출력틀, 40, 0);
-        for (int INDEX = 0; INDEX < 길이; INDEX++) 출력틀[42 + INDEX] = podaci[INDEX] & 255;
-        int kontrolni_zbroj = (~SUM_VALUE(출력틀, 34, 길이 + 8, 가상머리합(내주소, adresa, 길이 + 8))) & 65535;
+        넣기16(출력틀, 38, duljina + 8); 넣기16(출력틀, 40, 0);
+        for (int INDEX = 0; INDEX < duljina; INDEX++) 출력틀[42 + INDEX] = podaci[INDEX] & 255;
+        int kontrolni_zbroj = (~SUM_VALUE(출력틀, 34, duljina + 8, 가상머리합(내주소, adresa, duljina + 8))) & 65535;
         넣기16(출력틀, 40, kontrolni_zbroj == 0 ? 65535 : kontrolni_zbroj);
-        REZULTAT = mreža_upravljački_program.slati(출력틀, 길이 + 42);
-        return REZULTAT < 0 ? REZULTAT : 길이;
+        REZULTAT = mreža_upravljački_program.slati(출력틀, duljina + 42);
+        return REZULTAT < 0 ? REZULTAT : duljina;
     }
-    static int primiti(int ustroj_VALUE, int[] podaci, int kapacitet_VALUE, int 제한) {
+    static int primiti(int ustroj_VALUE, int[] podaci, int kapacitet_VALUE, int Ograničenje) {
         int 칸 = INDEX(ustroj_VALUE);
         if (칸 < 0) return -9;
-        int Pokreni = uređaj_VALUE.밀리초();
+        int Pokreni = uređaj_VALUE.milisekunda();
         while (true) {
             provjeriti();
-            int 길이 = 받은길이[칸];
-            if (길이 >= 0) {
+            int duljina = 받은길이[칸];
+            if (duljina >= 0) {
                 받은길이[칸] = -1;
-                if (길이 > kapacitet_VALUE) return -90;
-                for (int INDEX = 0; INDEX < 길이; INDEX++) podaci[INDEX] = RECEIVED_podaci[칸 * 1024 + INDEX];
-                return 길이;
+                if (duljina > kapacitet_VALUE) return -90;
+                for (int INDEX = 0; INDEX < duljina; INDEX++) podaci[INDEX] = RECEIVED_podaci[칸 * 1024 + INDEX];
+                return duljina;
             }
-            if (제한 == 0) return -11;
-            if (uređaj_VALUE.밀리초() - Pokreni >= 제한) return -110;
+            if (Ograničenje == 0) return -11;
+            if (uređaj_VALUE.milisekunda() - Pokreni >= Ograničenje) return -110;
             uređaj_VALUE.잠시양보();
         }
     }

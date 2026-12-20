@@ -1,19 +1,19 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** ARM64 maskin 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
+/** ARM64 maskin grense. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class Tavle {
     public static native int 표시화소읽기(int 가로, int vertikalvising_plassere);
-    public static native void skrive_vise_piksel(int 가로, int vertikalvising_plassere, int 색);
+    public static native void skrive_vise_piksel(int 가로, int vertikalvising_plassere, int farge);
     public static native int skygging(int 종류, int Handling);
     public static native void avslutte_fjern_kommando(int status_VALUE);
     public static native void fjern_vent(int status_VALUE);
     public static native void 직렬쓰기(int VALUE);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int millisekund();
     public static native int CPU_løyve_nivå();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int vertikalvising_plassere, int 색);
+    public static native void 화면점(int 가로, int vertikalvising_plassere, int farge);
     public static native void YIELD_CPU();
     public static native int Opprett_oppgåve(int INDEX);
     public static native int oppgåve_status(int INDEX);

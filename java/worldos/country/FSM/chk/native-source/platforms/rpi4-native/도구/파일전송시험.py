@@ -93,8 +93,8 @@ def 시작():
             assert 실행파일[:4] == b'\x7fELF' and 실행파일[18:20] == b'\xb7\x00'
             파일전송접속.storbinary('STOR 복사.elf', io.BytesIO(실행파일)); 글 = 셸('run 복사.elf'); assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글, 글
             파일전송접속.storbinary('STOR 실행', io.BytesIO(실행파일)); 글=셸('./실행');assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글,글
-            파일전송접속.storbinary('STOR 이름.txt', io.BytesIO(실행파일)); 글=셸('./이름.txt');assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글,글
-            셸('rm 실행 이름.txt')
+            파일전송접속.storbinary('STOR it.txt', io.BytesIO(실행파일)); 글=셸('./it.txt');assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글,글
+            셸('rm 실행 it.txt')
             검증기록['checks'].append('guest TinyCC compiles UTF-8 C with recursion/struct/double and Korean POSIX; ELF64 download, re-upload and EL0 execution')
             셸('rm binary.dat 한글.txt 한글.c 한글.elf 복사.elf cc.txt jar.txt')
             리눅스파일,예상결과=리눅스예제(결과자료/'linux-reference')
@@ -134,7 +134,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
   ServerSocket 서버 = new ServerSocket(9300); DatagramSocket 종단 = new DatagramSocket(9301);
   System.out.println("SERVER READY"); Socket 손님 = 서버.accept();
   손님.getOutputStream().write(손님.getInputStream().read()+1); 손님.close(); 서버.close();
-  byte[] 내용 = new byte[8]; DatagramPacket 전문 = new DatagramPacket(내용, 내용.length); 종단.receive(전문);
+  byte[] masou = new byte[8]; DatagramPacket 전문 = new DatagramPacket(masou, masou.length); 종단.receive(전문);
   종단.send(전문); 종단.close(); System.out.println("INBOUND TCP UDP PASS");
  }
 }''',encoding='utf-8')

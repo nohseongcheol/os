@@ -105,7 +105,7 @@ class 실행기:
         정보 = 속성(self.명령(['VBoxManage', 'showvminfo', 상태['uuid'], '--machinereadable']))
         위치 = Path(정보.get('CfgFile', '')).resolve()
         if self.경로('machines').resolve() not in 위치.parents or 정보.get('UUID') != 상태['uuid']:
-            raise 실행오류('이 프로젝트의 VM 설정 경로/UUID와 일치하지 않아 변경하지 않습니다.')
+            raise 실행오류('이 프로젝트의 VM ooSetingu 경로/UUID와 일치하지 않아 변경하지 않습니다.')
         표식 = self.명령(['VBoxManage', 'getextradata', 상태['uuid'], 'JKOROS/Owner']).strip()
         if 표식 != 'Value: ' + 상태['owner']:
             if 복구 and 상태.get('pending') and 표식 == 'No value set!':

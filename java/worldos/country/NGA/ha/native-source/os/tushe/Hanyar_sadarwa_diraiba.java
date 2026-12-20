@@ -31,9 +31,9 @@ public final class Hanyar_sadarwa_diraiba {
 
     static boolean Sake_saiti_Daraja() {
         na_ura_Daraja.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int Tafiyar_da = na_ura_Daraja.밀리초();
+        int Tafiyar_da = na_ura_Daraja.millisakan();
         while ((na_ura_Daraja.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (na_ura_Daraja.밀리초() - Tafiyar_da > 100) return false;
+            if (na_ura_Daraja.millisakan() - Tafiyar_da > 100) return false;
         수신위치 = 0; 송신칸 = 0;
         na_ura_Daraja.입출력정수쓰기(입출력기준주소 + 0x30, na_ura_Daraja.Hanyar_sadarwa_Mahardatar_kwamfuta());
         for (int Indes = 0; Indes < 4; Indes++) na_ura_Daraja.입출력정수쓰기(입출력기준주소 + 0x20 + Indes * 4, na_ura_Daraja.Hanyar_sadarwa_Mahardatar_kwamfuta() + 12288);
@@ -49,16 +49,16 @@ public final class Hanyar_sadarwa_diraiba {
         if (입출력기준주소 == 0) return -19;
         if (Tsawo_Daraja < 14 || Tsawo_Daraja > 1514) return -90;
         int samuwa_fot = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int Tafiyar_da = na_ura_Daraja.밀리초();
+        int Tafiyar_da = na_ura_Daraja.millisakan();
         while ((na_ura_Daraja.입출력정수읽기(samuwa_fot) & 0x2000) == 0)
-            if (na_ura_Daraja.밀리초() - Tafiyar_da > 100) return -110;
+            if (na_ura_Daraja.millisakan() - Tafiyar_da > 100) return -110;
         int Girma = Tsawo_Daraja < 60 ? 60 : Tsawo_Daraja;
         for (int Indes = 0; Indes < Girma; Indes++)
             na_ura_Daraja.Rubuta_Mahardatar_kwamfuta(na_ura_Daraja.Hanyar_sadarwa_Mahardatar_kwamfuta() + 12288 + Indes, Indes < Tsawo_Daraja ? Tarin_bayani[Indes] : 0);
         na_ura_Daraja.입출력정수쓰기(samuwa_fot, Girma | 0x00080000);
-        Tafiyar_da = na_ura_Daraja.밀리초();
+        Tafiyar_da = na_ura_Daraja.millisakan();
         while ((na_ura_Daraja.입출력정수읽기(samuwa_fot) & 0xe0008000) == 0)
-            if (na_ura_Daraja.밀리초() - Tafiyar_da > 100) return -110;
+            if (na_ura_Daraja.millisakan() - Tafiyar_da > 100) return -110;
         if ((na_ura_Daraja.입출력정수읽기(samuwa_fot) & 0x8000) == 0) { 오류수++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;

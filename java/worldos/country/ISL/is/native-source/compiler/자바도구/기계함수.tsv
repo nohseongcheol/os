@@ -5,7 +5,7 @@ kernel	ljúka_fjartengdur_skipun	(I)V	bretti_ljúka_fjartengdur_skipun
 kernel	fjartengdur_Bíddu	(I)V	bretti_fjartengdur_Bíddu
 kernel	직렬쓰기	(I)V	board_putc
 kernel	직렬읽기	()I	board_getc
-kernel	밀리초	()I	board_millis
+kernel	millisekúnda	()I	board_millis
 kernel	화면준비	()I	board_framebuffer
 kernel	화면너비	()I	보드화면너비
 kernel	화면높이	()I	보드화면높이
@@ -54,6 +54,6 @@ user	senda_Net	(II[II)I	tool_udp_send
 user	senda_Net	(III[II)I	tool_udp_send_address
 user	통신받기	(I[II)I	tool_udp_recv
 user	Net_gátt	(I)I	tool_udp_port
-user	밀리초	()I	tool_millis
+user	millisekúnda	()I	tool_millis
 user	그림대기	()I	tool_graphics_wait
-user	사각형	(IIIII)I	tool_rectangle
+user	rétthyrningur	(IIIII)I	tool_rectangle

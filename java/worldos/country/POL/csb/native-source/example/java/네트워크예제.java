@@ -10,15 +10,15 @@ import 한국어.자체.입출력예외;
 
 public class 네트워크예제 {
     public static void 시작() throws 입출력예외 {
-        // 호스트: python3 도구/예제되돌림.py --tcp-port 9000 --udp-port 9001
+        // 호스트: python3 Nôrzãdza/예제되돌림.py --tcp-port 9000 --udp-port 9001
         연결통로 연결 = 연결통로.열기("10.0.2.2", 문자.정수읽기(실행인수.Tekst(0)));
         try {
             연결.대기시간(700);
             byte[] 보낼글 = 문자.부호화("JAVA TCP csb\n");
             연결.출력().Zapiszë(보낼글);
             입력흐름 입력 = 연결.입력();
-            for (int 수 = 0; 수 < 문자.바이트수(보낼글); 수++) {
-                검사.참인지(입력.Przeczëtóné() == (보낼글[수] & 255), "TCP 응답 불일치");
+            for (int lëczba = 0; lëczba < 문자.바이트수(보낼글); lëczba++) {
+                검사.참인지(입력.Przeczëtóné() == (보낼글[lëczba] & 255), "TCP 응답 불일치");
             }
         } finally { 연결.닫기(); }
         전문통로 종단 = 전문통로.열기(0);

@@ -7,8 +7,8 @@
 #define SEEK_SET 0
 #define SEEK_CUR 1
 #define SEEK_END 2
-ssize_t read(int 파일서술자, void *자료, size_t 바이트수);
-ssize_t write(int 파일서술자, const void *자료, size_t 바이트수);
+ssize_t read(int 파일서술자, void *datumi, size_t 바이트수);
+ssize_t write(int 파일서술자, const void *datumi, size_t 바이트수);
 int close(int 파일서술자);
 off_t lseek(int 파일서술자, off_t 변위, int 기준);
 int dup(int 파일서술자);

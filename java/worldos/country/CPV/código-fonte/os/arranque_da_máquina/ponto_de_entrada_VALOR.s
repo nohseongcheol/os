@@ -78,7 +78,7 @@ rt_test_exit:
     outl %eax, %dx
     ret
 
-# recuperar_Estado 가능한 Java exceção 대신 erro 번호를 직렬 단말로 알리고 중단한다.
+# recuperar_Estado 가능한 Java exceção 대신 erro 번호를 valorDaPortaSérie 단말로 알리고 중단한다.
 .globl rt_panic
 rt_panic:
     movl %eax, %ebp

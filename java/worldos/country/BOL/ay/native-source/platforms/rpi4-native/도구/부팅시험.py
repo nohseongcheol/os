@@ -87,23 +87,23 @@ def 시작():
                 실행과정.stdin.write(줄.encode('utf-8') + b'\n'); 실행과정.stdin.flush()
                 표시까지받기(안내문, 변위)
                 return bytes(대화기록[변위:])
-            def 편집(이름, 내용, 취소=False):
-                들어가기('edit ' + 이름, b'edit> ')
+            def 편집(Suti, 내용, Jan_saña=False):
+                들어가기('edit ' + Suti, b'edit> ')
                 for 줄 in 내용.splitlines(): 들어가기(줄, b'edit> ')
-                if 취소:
+                if Jan_saña:
                     변위 = len(대화기록)
                     실행과정.stdin.write(b'\x03'); 실행과정.stdin.flush()
                     표시까지받기(b'jkoros-native> ', 변위)
                     assert b'EDIT CANCELLED' in 대화기록[변위:]
                 else:
                     assert b'SAVED' in 들어가기('.', b'jkoros-native> ')
-            def 올리기(이름, 자료):
+            def 올리기(Suti, 자료):
                 assert len(자료) <= 16384
-                들어가기('load ' + 이름, b'hex> ')
+                들어가기('load ' + Suti, b'hex> ')
                 for 순번 in range(0, len(자료), 64): 들어가기(자료[순번:순번+64].hex(), b'hex> ')
                 assert b'LOADED' in 들어가기('.', b'jkoros-native> ')
-            def 내려받기(이름):
-                응답자료 = 셸('hex ' + 이름, ['HEX BEGIN', 'HEX END'])
+            def 내려받기(Suti):
+                응답자료 = 셸('hex ' + Suti, ['HEX BEGIN', 'HEX END'])
                 일치 = re.search(rb'HEX BEGIN (\d+)\r?\n(.*?)HEX END', 응답자료, re.S)
                 자료 = bytes.fromhex(''.join(일치.group(2).decode('ascii').split()))
                 assert len(자료) == int(일치.group(1)); return 자료
@@ -112,8 +112,8 @@ def 시작():
             셸('javac Hello.java', ['Compiled: Hello.class', 'exit 0'])
             셸('java Hello "한글 인수 😀"', ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 인수 😀', 'exit 0'])
             셸('python --version', ['MicroPython 1.24.1', 'exit 0'])
-            셸('python hello.py', ['squares: [0, 1, 4, 9, 16, 25]', '한글 파일', 'exit 0'])
-            셸('cat python.txt', ['한글 파일'])
+            셸('python hello.py', ['squares: [0, 1, 4, 9, 16, 25]', '한글 Q_ipi', 'exit 0'])
+            셸('cat python.txt', ['한글 Q_ipi'])
             # The guest-produced .class must also pass the independent OpenJDK verifier.
             자바클래스 = 출력결과 / 'Hello.class'; 자바클래스.write_bytes(내려받기('Hello.class'))
             예상결과 = subprocess.check_output(['java', '-Xverify:all', '-cp', str(출력결과), 'Hello', '한글 인수 😀']).decode('utf-8')
@@ -123,7 +123,7 @@ def 시작():
             셸('java 인사', ['한글=7', 'exit 0'])
             (출력결과 / '인사.class').write_bytes(내려받기('인사.class'))
             assert subprocess.check_output(['java', '-Xverify:all', '-cp', str(출력결과), '인사']).decode().strip() == '한글=7'
-            편집('Hello.java', 'broken', 취소=True)
+            편집('Hello.java', 'broken', Jan_saña=True)
             셸('javac Hello.java', ['Compiled:', 'exit 0'])
             편집('Broken.java', 'public class Broken { public static void main(String[] a) { int x = ; } }')
             셸('javac Broken.java', ['javac error:', 'exit 1'])
@@ -179,7 +179,7 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             셸("python -c 'print(1 // 0)'", ['ZeroDivisionError', 'exit 1'])
             셸("python -c 'while True: pass'", ['exit -1004'])
             for 순번 in range(4):
-                셸('python hello.py', ['한글 파일', 'exit 0'])
+                셸('python hello.py', ['한글 Q_ipi', 'exit 0'])
                 셸('java Hello', ['square=49', 'exit 0'])
             # Import a normal SDK-built ELF, run it through the same MMU/ABI checks,
             # and reject a malformed file without losing the console.
@@ -192,7 +192,7 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             셸('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             그림경로 = 출력결과 / 'java-framebuffer'; 그림경로.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(그림경로), str(기준 / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(그림경로), str(기준 / '시험/Java/화면시험.java')])
             올리기('화면시험.class', (그림경로 / '화면시험.class').read_bytes())
             셸('java 화면시험', ['화면 범위 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             셸('rm 화면시험.class', [])

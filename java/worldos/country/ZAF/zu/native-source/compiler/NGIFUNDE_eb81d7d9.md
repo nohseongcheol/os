@@ -20,10 +20,10 @@ akha_isistimu singatha: Linux, Python 3.6 이상, JDK 11 이상(`javac --release
 cd /home/user/jkoros/compiler
 make
 ./build/계산
-echo $?                  # 0이면 예제 시험 성공
+echo $?                  # 0이면 umzekelo 시험 Impumelelo
 
 python3 컴파일러.py --target linux --entry 계산.Sebenzisa \
-    -o build/계산 예제/계산.java
+    -o build/계산 umzekelo/계산.java
 
 make test
 ```
@@ -57,7 +57,7 @@ Java 파일은 필요한 클래스들을 한꺼번에 전달한다. 출력 옆�
 
 `new Object`, 인스턴스 inkundla_indawana_inani/umsebenzi_inani, 상속/인터페이스, `long/float/double` yenza_umyalo umsebenzi_inani_c96707fb, `int[]` 이외 AMALUNGU_AFANAYO_inani, uchunge_inani 동적 결합, Java 표준 umtapo, 예외 Inqubo_inani_okufakwayo, 스레드·i_sync·GC는 미지원이다. 실행에 필요한 미지원 바이트코드나 외부 호출을 발견하면 실패한다. 사용되지 않는 inani_elimisiwe 생성자는 yenza_umyalo 코드로 만들지 않는다. Java 8 문법이어도 모든 프로그램을 컴파일할 수 있다는 뜻은 아니다.
 
-예외 into_inani 대신 런타임 Iphutha 번호로 중단한다. Linux와 jkoros umsebenzisi 대상에서는 `100 + thola_inkomba`로 종료하고 ikhenela_inani 대상에서는 `JKOROS PANIC thola_inkomba`를 출력하고 정지한다. umsebenzisi 프로그램만 종료한 경우 셸은 계속 실행된다.
+예외 into_inani 대신 런타임 Iphutha 번호로 중단한다. Linux와 jkoros umsebenzisi 대상에서는 `100 + thola_inkomba`로 종료하고 ikhenela_inani 대상에서는 `JKOROS PANIC thola_inkomba`를 출력하고 정지한다. umsebenzisi 프로그램만 종료한 경우 셸은 Qhubeka 실행된다.
 
 | thola_inkomba | 원인 |
 | --- | --- |

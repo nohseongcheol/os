@@ -21,21 +21,21 @@ public class 자체빌드시험 {
         long 수 = 0x123456789abcdef0L;
         if (Long.reverseBytes(Long.reverseBytes(수)) != 수 || Math.sqrt(81.0) != 9.0)
             throw new AssertionError("numeric");
-        try (ServerSocket 서버 = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
-            Throwable[] 오류 = new Throwable[1];
+        try (ServerSocket сервер = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
+            Throwable[] Хатолик = new Throwable[1];
             Thread 작업 = new Thread(() -> {
-                try (Socket Уланиш = new Socket(InetAddress.getLoopbackAddress(), 서버.getLocalPort())) {
+                try (Socket Уланиш = new Socket(InetAddress.getLoopbackAddress(), сервер.getLocalPort())) {
                     new DataOutputStream(Уланиш.getOutputStream()).writeUTF("한글 소켓");
-                } catch (Throwable e) { 오류[0] = e; }
+                } catch (Throwable e) { Хатолик[0] = e; }
             });
-            서버.setSoTimeout(10000); 작업.start();
-            try (Socket 받은연결 = 서버.accept()) {
+            сервер.setSoTimeout(10000); 작업.start();
+            try (Socket 받은연결 = сервер.accept()) {
                 받은연결.setSoTimeout(10000);
                 if (!new DataInputStream(받은연결.getInputStream()).readUTF().equals("한글 소켓"))
                     throw new AssertionError("socket");
             }
             작업.join(10000);
-            if (작업.isAlive() || 오류[0] != null) throw new AssertionError("thread", 오류[0]);
+            if (작업.isAlive() || Хатолик[0] != null) throw new AssertionError("thread", Хатолик[0]);
         }
         SwingUtilities.invokeAndWait(() -> {
             boolean[] 눌림 = {false};

@@ -5,8 +5,8 @@
 typedef unsigned long यंत्र_Word;
 static यंत्र_Word 동적기억공간[8192];static unsigned 사용량;
 void 자바실패(void){const char SMS[]="AOT runtime error\n";बरोवचें_फायल_डेटा(2,SMS,sizeof(SMS)-1);사용자호출(6,1,0,0,0,0,0);for(;;){}}
-void 자바쌓기(यंत्र_Word *स्टॅक_सांठवण,int *깊이,यंत्र_Word मोल){if(*깊이<0||*깊이>=128)자바실패();स्टॅक_सांठवण[(*깊이)++]=मोल;}
-यंत्र_Word 자바꺼내기(यंत्र_Word *स्टॅक_सांठवण,int *깊이){if(*깊이<=0||*깊이>128)자바실패();return स्टॅक_सांठवण[--*깊이];}
+void 자바쌓기(यंत्र_Word *स्टॅक_सांठवण,int *खोलाय,यंत्र_Word मोल){if(*खोलाय<0||*खोलाय>=128)자바실패();स्टॅक_सांठवण[(*खोलाय)++]=मोल;}
+यंत्र_Word 자바꺼내기(यंत्र_Word *स्टॅक_सांठवण,int *खोलाय){if(*खोलाय<=0||*खोलाय>128)자바실패();return स्टॅक_सांठवण[--*खोलाय];}
 यंत्र_Word 자바배열(int आयटम_COUNT){if(आयटम_COUNT<0||(unsigned)आयटम_COUNT+1>8192-사용량)자바실패();यंत्र_Word*डेटा_स्थिती=동적기억공간+사용량;사용량+=आयटम_COUNT+1;डेटा_स्थिती[0]=आयटम_COUNT;return (यंत्र_Word)डेटा_स्थिती;}
 यंत्र_Word *자바색인(यंत्र_Word ऑब्जॅक्ट_संदर्भ,int आयटम_COUNT){यंत्र_Word*डेटा_स्थिती=(यंत्र_Word*)ऑब्जॅक्ट_संदर्भ;if(!डेटा_स्थिती||आयटम_COUNT<0||(यंत्र_Word)आयटम_COUNT>=डेटा_स्थिती[0])자바실패();return डेटा_स्थिती+आयटम_COUNT+1;}
 int 자바길이(यंत्र_Word ऑब्जॅक्ट_संदर्भ){if(!ऑब्जॅक्ट_संदर्भ)자바실패();return *(यंत्र_Word*)ऑब्जॅक्ट_संदर्भ;}
@@ -18,3 +18,14 @@ void 자바출력(यंत्र_Word डेटा_स्थिती,int 수�
 }
 यंत्र_Word 자바파일쓰기(यंत्र_Word पाथ,यंत्र_Word मोल){const char*स्ट्रिंग_डेटा=(const char*)मोल;unsigned आयटम_COUNT=लांबाय_मोल(स्ट्रिंग_डेटा);int फायल_हँडल=उगडचें_फायल((const char*)पाथ,쓰기전용|없으면만들기|내용비우기,0600);if(फायल_हँडल<0)자바실패();int 반환값=बरोवचें_फायल_डेटा(फायल_हँडल,स्ट्रिंग_डेटा,आयटम_COUNT);शेवट_फायल(फायल_हँडल);if(반환값!=(int)आयटम_COUNT)자바실패();return 0;}
 यंत्र_Word 자바파일읽기(यंत्र_Word पाथ){int फायल_हँडल=उगडचें_फायल((const char*)पाथ,फकत_वाचचें_मोल,0);if(फायल_हँडल<0)자바실패();int आयटम_COUNT=फायल_आवाठ(फायल_हँडल);if(आयटम_COUNT<0||आयटम_COUNT>16384||(unsigned)(आयटम_COUNT+8)/8>8192-사용량)자바실패();char*डेटा_स्थिती=(char*)(동적기억공간+사용량);사용량+=(आयटम_COUNT+8)/8;int 반환값=파일자료읽기(फायल_हँडल,डेटा_स्थिती,आयटम_COUNT);शेवट_फायल(फायल_हँडल);if(반환값!=आयटम_COUNT)자바실패();डेटा_स्थिती[आयटम_COUNT]=0;return (यंत्र_Word)डेटा_स्थिती;}
+
+extern __typeof__(자바길이) jlength __attribute__((alias("자바길이")));
+extern __typeof__(자바꺼내기) jpop __attribute__((alias("자바꺼내기")));
+extern __typeof__(자바나누기) jdivide __attribute__((alias("자바나누기")));
+extern __typeof__(자바배열) jarray __attribute__((alias("자바배열")));
+extern __typeof__(자바색인) jindex __attribute__((alias("자바색인")));
+extern __typeof__(자바실패) jfail __attribute__((alias("자바실패")));
+extern __typeof__(자바쌓기) jpush __attribute__((alias("자바쌓기")));
+extern __typeof__(자바출력) jprint __attribute__((alias("자바출력")));
+extern __typeof__(자바파일쓰기) jfwrite __attribute__((alias("자바파일쓰기")));
+extern __typeof__(자바파일읽기) jfread __attribute__((alias("자바파일읽기")));

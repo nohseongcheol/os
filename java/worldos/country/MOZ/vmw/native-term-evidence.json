@@ -38,5 +38,229 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Itefyinisawu",
+      "이름": "Nsina",
+      "파일": "Eyooniheryo",
+      "도구": "Ikaruma",
+      "취소": "Ohiiha",
+      "파일명": "Nsina_na_etthueene",
+      "값": "Evalore",
+      "설명": "Soohinmwa",
+      "둘": "pili",
+      "하나": "mosa",
+      "test_언어": "test_Nttava",
+      "계속": "Wuluxaa",
+      "길이": "Owittivala",
+      "내려받기": "Downloati",
+      "다음": "Opwahererya",
+      "닫기": "Owala",
+      "도움말": "Mukhaliheryo",
+      "뒤로": "Otthika",
+      "성공": "Okhoola",
+      "언어": "Nttava",
+      "자바": "Java",
+      "저장": "Opweha",
+      "파이썬": "Python",
+      "판번호": "Everesawu"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Evalore",
+      "mw/redirect-value"
+    ],
+    "계속": [
+      "Wuluxaa",
+      "commonvoice/vmw/pages/contribute/common.ftl#continue"
+    ],
+    "길이": [
+      "Owittivala",
+      "commonvoice/vmw/pages/guidelines.ftl#adding-sentences-subheader-length"
+    ],
+    "내려받기": [
+      "Downloati",
+      "commonvoice/vmw/pages/datasets.ftl#download"
+    ],
+    "다음": [
+      "Opwahererya",
+      "commonvoice/vmw/pages/demo.ftl#card-button-next"
+    ],
+    "닫기": [
+      "Owala",
+      "commonvoice/vmw/pages/profile/info.ftl#profile-close"
+    ],
+    "도구": [
+      "Ikaruma",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "Mukhaliheryo",
+      "commonvoice/vmw/pages/common.ftl#help"
+    ],
+    "둘": [
+      "pili",
+      "number-tables/makhuwa.htm"
+    ],
+    "뒤로": [
+      "Otthika",
+      "commonvoice/vmw/pages/demo.ftl#card-button-back"
+    ],
+    "설명": [
+      "Soohinmwa",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "Okhoola",
+      "commonvoice/vmw/pages/contribute/common.ftl#success"
+    ],
+    "언어": [
+      "Nttava",
+      "commonvoice/vmw/pages/datasets.ftl#language"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Opweha",
+      "commonvoice/vmw/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Everesawu",
+      "commonvoice/vmw/pages/datasets.ftl#dataset-version"
+    ],
+    "하나": [
+      "mosa",
+      "number-tables/makhuwa.htm"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/vmw/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/vmw/pages/contribute/common.ftl"
+    },
+    "commonvoice/vmw/pages/guidelines.ftl#adding-sentences-subheader-length": {
+      "key": "adding-sentences-subheader-length",
+      "english": "Length",
+      "korean": "길이",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/vmw/pages/guidelines.ftl"
+    },
+    "commonvoice/vmw/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/vmw/pages/datasets.ftl"
+    },
+    "commonvoice/vmw/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/vmw/pages/demo.ftl"
+    },
+    "commonvoice/vmw/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/vmw/pages/profile/info.ftl"
+    },
+    "commonvoice/vmw/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/vmw/pages/common.ftl"
+    },
+    "number-tables/makhuwa.htm": {
+      "language": "Makhuwa",
+      "sha256": "990138a909dda15971c280a310584a0467332411f877de0a1d57c9d2e0fc62dd",
+      "url": "https://www.omniglot.com/language/numbers/makhuwa.htm"
+    },
+    "commonvoice/vmw/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/vmw/pages/demo.ftl"
+    },
+    "commonvoice/vmw/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/vmw/pages/contribute/common.ftl"
+    },
+    "commonvoice/vmw/pages/datasets.ftl#language": {
+      "key": "language",
+      "english": "Language",
+      "korean": "언어",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/vmw/pages/datasets.ftl"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/vmw/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/vmw/pages/profile/info.ftl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "commonvoice/vmw/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/vmw/pages/datasets.ftl"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_Nttava",
+      "subject_role": "언어",
+      "attestation": [
+        "Nttava",
+        "commonvoice/vmw/pages/datasets.ftl#language"
+      ],
+      "sources": {
+        "commonvoice/vmw/pages/datasets.ftl#language": {
+          "key": "language",
+          "english": "Language",
+          "korean": "언어",
+          "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/vmw/pages/datasets.ftl"
+        }
+      }
+    }
   }
 }

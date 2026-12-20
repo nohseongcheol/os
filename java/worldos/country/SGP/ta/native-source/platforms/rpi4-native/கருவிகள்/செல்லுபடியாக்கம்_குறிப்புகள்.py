@@ -24,7 +24,7 @@ def செயல்படுத்துக():
         தொடர்புடைய_பாதை = 'report.json' if பெயர் == 'boot' else பெயர்+'/report.json'
         தரவு = json.loads((செல்லுபடியாக்கம்_பாதை/தொடர்புடைய_பாதை).read_text())
         if not தரவு.get('passed') or தரவு.get('kernel_sha256') != கரு_ஹாஷ்:
-            raise SystemExit('현재 커널에 대한 성공 기록이 필요합니다: '+தொடர்புடைய_பாதை)
+            raise SystemExit('현재 커널에 대한 வெற்றி 기록이 필요합니다: '+தொடர்புடைய_பாதை)
         기록들[பெயர்] = {'passed': True, 'report': தொடர்புடைய_பாதை}
     காசோலை_பெயர் = json.loads((செல்லுபடியாக்கம்_பாதை/'naming/report.json').read_text())
     if not காசோலை_பெயர்['passed'] or not காசோலை_பெயர்['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -32,7 +32,7 @@ def செயல்படுத்துக():
         if ஹாஷ்_கோப்பு(திட்டப்பணி_மூலம்/பாதை_2) != 기대값: raise SystemExit('명명 검사 பின்_மதிப்பு 바뀐 C மூலக்_கோப்பு: '+பாதை_2)
     자바검사 = json.loads((செல்லுபடியாக்கம்_பாதை/'jvm/report.json').read_text())
     직접화면 = json.loads((செல்லுபடியாக்கம்_பாதை/'swing/report.json').read_text())
-    if not 직접화면.get('direct_korean_gui'): raise SystemExit('தமிழ் 직접 화면 இயக்கு_கட்டளை 시험 필요')
+    if not 직접화면.get('direct_korean_gui'): raise SystemExit('தமிழ் 직접 திரை இயக்கு_கட்டளை 시험 필요')
     காசோலை_பைட்_மதிப்பு = json.loads((செல்லுபடியாக்கம்_பாதை/'naming/direct-bytecode.json').read_text())
     if not காசோலை_பைட்_மதிப்பு['passed'] or காசோலை_பைட்_மதிப்பு['jar_sha256'] != ஹாஷ்_கோப்பு(திட்டப்பணி_மூலம்/'dist/jkoros-native-korean.jar'):
         raise SystemExit('현재 தமிழ் 라이브러리의 직접 호출 바이트코드 சரிபார் 필요')
@@ -49,35 +49,35 @@ def செயல்படுத்துக():
     if sorted(காசோலை_அளவு['resolutions']) != [[640,480],[1920,1080]]:
         raise SystemExit('두 해상도의 모서리 அளவு 조절 시험 필요')
     if not 예제검사.get('swing_example_korean_input_button_label_and_close') or 예제검사['examples_executed'] != 13:
-        raise SystemExit('தமிழ் Swing 창을 포함한 예제 13개 시험 필요')
+        raise SystemExit('தமிழ் Swing 창을 포함한 எடுத்துக்காட்டு 13개 시험 필요')
     if sorted(காசோலை_தெளிவுத்திறன்['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
-        raise SystemExit('640×480, 1280×720, 1920×1080 அசல்_தரவு 화면 시험 필요')
+        raise SystemExit('640×480, 1280×720, 1920×1080 அசல்_தரவு திரை 시험 필요')
     if 자바검사['korean_library_sha256'] != ஹாஷ்_கோப்பு(திட்டப்பணி_மூலம்/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 பின்_மதிப்பு 라이브러리가 바뀌었습니다.')
+        raise SystemExit('ஜாவா 시험 பின்_மதிப்பு 라이브러리가 바뀌었습니다.')
     for பெயர் in ('한국어통신시험','한국어예외시험'):
         if not any(உள்ளீடு_மதிப்பு['name']==பெயர் and உள்ளீடு_மதிப்பு.get('openjdk_output_equal') for உள்ளீடு_மதிப்பு in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+பெயர்)
     விதிவிலக்கு_பட்டியல் = sorted(பாதை_2.stem for பாதை_2 in (திட்டப்பணி_மூலம்/'한국어자바/தமிழ்/자체').glob('*விதிவிலக்கு.java'))
     விதிவிலக்கு_பதிவு = (செல்லுபடியாக்கம்_பாதை/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for பெயர் in விதிவிலக்கு_பட்டியல்:
-        if '\n'+பெயர்+'\n' not in விதிவிலக்கு_பதிவு: raise SystemExit('விதிவிலக்கு உருவாக்குக·잡기·설명 시험 필요: '+பெயர்)
+        if '\n'+பெயர்+'\n' not in விதிவிலக்கு_பதிவு: raise SystemExit('விதிவிலக்கு உருவாக்குக·잡기·விளக்கம் 시험 필요: '+பெயர்)
     명세 = json.loads((திட்டப்பணி_மூலம்/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != ஹாஷ்_கோப்பு(திட்டப்பணி_மூலம்/'dist/jkoros-native-rpi4.img'):
-        raise SystemExit('배포 படம்_மதிப்பு ஹாஷ்_கோப்பு 불일치')
+        raise SystemExit('விநியோகம் படம்_மதிப்பு ஹாஷ்_கோப்பு 불일치')
     with zipfile.ZipFile(str(திட்டப்பணி_மூலம்/'dist/jkoros-native-rpi4-boot.zip')) as மூட்டை:
         if hashlib.sha256(மூட்டை.read('kernel8.img')).hexdigest() != கரு_ஹாஷ்:
             raise SystemExit('부팅 ZIP கரு_மதிப்பு 불일치')
         부팅설정 = மூட்டை.read('config.txt')
         for பெயர், அளவு in zip(('width', 'height'), 명세['framebuffer_resolution']):
             if 'framebuffer_'+பெயர்+'='+str(அளவு) not in 부팅설정.decode().splitlines():
-                raise SystemExit('부팅 ZIP 화면 அமைப்புகள் 불일치')
+                raise SystemExit('부팅 ZIP திரை அமைப்புகள் 불일치')
     with tempfile.TemporaryDirectory(prefix='release-check-', dir=str(திட்டப்பணி_மூலம்/'build')) as 임시:
         복사본 = Path(임시)/'kernel8.img'
         subprocess.check_call(['mcopy','-i',str(திட்டப்பணி_மூலம்/'dist/jkoros-native-rpi4.img')+'@@1048576','::/kernel8.img',str(복사본)])
         if ஹாஷ்_கோப்பு(복사본) != கரு_ஹாஷ்: raise SystemExit('SD படம்_மதிப்பு கரு_மதிப்பு 불일치')
         நகலெடு_அமைப்புகள் = Path(임시)/'config.txt'
         subprocess.check_call(['mcopy','-i',str(திட்டப்பணி_மூலம்/'dist/jkoros-native-rpi4.img')+'@@1048576','::/config.txt',str(நகலெடு_அமைப்புகள்)])
-        if நகலெடு_அமைப்புகள்.read_bytes() != 부팅설정: raise SystemExit('SD 영상과 ZIP 화면 அமைப்புகள் 불일치')
+        if நகலெடு_அமைப்புகள்.read_bytes() != 부팅설정: raise SystemExit('SD 영상과 ZIP திரை அமைப்புகள் 불일치')
     பதிவு_பதிவு = {'passed': True, 'verified_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
             'target': 'own Java AOT kernel, Raspberry Pi 4 ARM64', 'kernel_sha256': கரு_ஹாஷ்,
             'linux_kernel_loaded': False, 'physical_board_tested': False,

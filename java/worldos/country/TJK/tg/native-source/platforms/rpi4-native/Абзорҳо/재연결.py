@@ -19,7 +19,7 @@ def иҷро_кардан_фармон(Калимабозӣ_Матн):
 def порча():
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 тасдиқ_кардан')
-    해석기.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
+    해석기.add_argument('--libassh-archive', type=Path, help='별도로 Ислоҳкунӣ·컴파일한 libassh.a 사용')
     해석기.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     해석기.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     인수 = 해석기.parse_args()
@@ -50,15 +50,15 @@ def порча():
     if 인수.tinycc:
         if not 인수.sdk:
             해석기.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = 인수.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        пешрафт = 인수.sdk.resolve()
+        산술 = sorted((пешрафт / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (пешрафт / 'usr/include/stdio.h').is_file():
             해석기.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [интихоб_қимат for интихоб_қимат in Танзимот if интихоб_қимат != '-mgeneral-regs-only']
         ҷои_таъинот_қимат = 새묶음 / '번역기.o'
         иҷро_кардан_фармон([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', 기준 / '시언어번역기', '-I', 기준 / 'vendor/tinycc', '-I', 기준 / 'корбар',
-             '-I', сохт_система / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', 기준 / '시언어번역기/번역기.c', '-o', ҷои_таъинот_қимат])
+             '-I', сохт_система / 'ccompiler', '-isystem', пешрафт / 'usr/include', '-c', 기준 / '시언어번역기/번역기.c', '-o', ҷои_таъинот_қимат])
         иҷро_кардан_фармон([васлгар, '--gc-sections', '-T', 기준 / 'корбар/Пайванд_Тарҳбандӣ.ld', '-z', 'max-page-size=4096',
              '-o', сохт_система / 'user/cc.elf', сохт_система / 'user/start.o', сохт_система / 'user/runtime.o', ҷои_таъинот_қимат] +
              [сохт_система / 'ccompiler' / (Ном + '.o') for Ном in ('вақти_иҷрои_умумии_забон_Дастгирӣ', 'порча', '미리번역', '되돌림')] +

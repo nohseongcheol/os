@@ -10,36 +10,36 @@ import subprocess
 import sys
 import tempfile
 import time
-from 사용자통신시험 import 가상기계, 위치
+from 사용자통신시험 import 가상기계, Eplaeçmint
 
 
-def 편집(기계, No, 내용, 저장=True):
-    Enonder_2 = len(기계.기록)
-    기계.직렬.sendall(('edit ' + No + '\n').encode())
-    기계.기다림('...> ', Enonder_2)
+def 편집(machene, No, 내용, 저장=True):
+    Enonder_2 = len(machene.기록)
+    machene.직렬.sendall(('edit ' + No + '\n').encode())
+    machene.기다림('...> ', Enonder_2)
     for 줄 in 내용.splitlines():
         assert len(줄) <= 128
-        Enonder_2 = len(기계.기록)
-        기계.직렬.sendall((줄 + '\n').encode())
-        기계.기다림('...> ', Enonder_2)
-    Enonder_2 = len(기계.기록)
-    기계.직렬.sendall(b'.save\n' if 저장 else b'.cancel\n')
-    결과 = 기계.기다림('jkoros> ', Enonder_2)
-    assert ('Saved:' if 저장 else 'Cancelled; original preserved') in 결과, 결과
+        Enonder_2 = len(machene.기록)
+        machene.직렬.sendall((줄 + '\n').encode())
+        machene.기다림('...> ', Enonder_2)
+    Enonder_2 = len(machene.기록)
+    machene.직렬.sendall(b'.save\n' if 저장 else b'.cancel\n')
+    rizultat = machene.기다림('jkoros> ', Enonder_2)
+    assert ('Saved:' if 저장 else 'Cancelled; original preserved') in rizultat, rizultat
 
 
 def 파일주소():
-    결과 = subprocess.check_output(['nm', '-n', str(위치 / 'build/kernel.elf')], universal_newlines=True)
-    for 줄 in 결과.splitlines():
+    rizultat = subprocess.check_output(['nm', '-n', str(Eplaeçmint / 'build/kernel.elf')], universal_newlines=True)
+    for 줄 in rizultat.splitlines():
         if 줄.endswith(' ram_files'):
             return int(줄.split()[0], 16)
     raise AssertionError('ram_files symbol missing')
 
 
-def 게스트파일(기계, 슬롯, Grandeu, Tchimin):
+def 게스트파일(machene, 슬롯, Grandeu, Tchimin):
     # 시험 VM의 메모리에서 실제 생성한 파일을 읽어 독립 OpenJDK로 검증한다.
     주소 = 파일주소() + 슬롯 * 16384
-    기계.감시.sendall(('pmemsave 0x{:x} {} "{}"\n'.format(주소, Grandeu, Tchimin)).encode())
+    machene.감시.sendall(('pmemsave 0x{:x} {} "{}"\n'.format(주소, Grandeu, Tchimin)).encode())
     끝 = time.monotonic() + 5
     while time.monotonic() < 끝:
         if Tchimin.exists() and Tchimin.stat().st_size == Grandeu:
@@ -49,16 +49,16 @@ def 게스트파일(기계, 슬롯, Grandeu, Tchimin):
 
 
 def 실행시험(종류):
-    기계 = 가상기계(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, 망=False)
-    결과 = {}
+    machene = 가상기계(Eplaeçmint / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, 망=False)
+    rizultat = {}
     try:
-        기계.Comande('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
-        기계.Comande('java -version', ['class 45..52 subset; not OpenJDK', 'Exit: 0'])
-        기계.Comande('javac Hello.java', ['Compiled: Hello.class', 'Exit: 0'])
-        기계.Comande('java Hello', ['Hello from jkoros JVM!', '\r\n55\r\n', 'Exit: 0'])
-        기계.Comande('java Missing', ['cannot read class: -2', 'Exit: 1'])
-        기계.Comande('javac Missing.java', ['cannot read source: -2', 'Exit: 1'])
-        기계.Comande('javac Hello.class', ['expected FILE.java', 'Exit: 2'])
+        machene.Comande('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
+        machene.Comande('java -version', ['class 45..52 subset; not OpenJDK', 'Exit: 0'])
+        machene.Comande('javac Hello.java', ['Compiled: Hello.class', 'Exit: 0'])
+        machene.Comande('java Hello', ['Hello from jkoros JVM!', '\r\n55\r\n', 'Exit: 0'])
+        machene.Comande('java Missing', ['cannot read class: -2', 'Exit: 1'])
+        machene.Comande('javac Missing.java', ['cannot read source: -2', 'Exit: 1'])
+        machene.Comande('javac Hello.class', ['expected FILE.java', 'Exit: 2'])
         내용 = '''public class Calc {
  public static int fact(int n) {
   if (n <= 1) { return 1; } else { return n * fact(n - 1); }
@@ -94,24 +94,24 @@ def 실행시험(종류):
   System.out.println(extra);
  }
 }'''
-        편집(기계, 'Calc.java', 내용)
-        기계.Comande('javac Calc.java', ['Compiled: Calc.class', 'Exit: 0'])
+        편집(machene, 'Calc.java', 내용)
+        machene.Comande('javac Calc.java', ['Compiled: Calc.class', 'Exit: 0'])
         기대 = ['720', '21', '0', 'true', 'false', 'true', '-2147483648', 'guest', '5', '2',
                 'sum=21', '12xfalse', 'logic=true', 'b', 'letter=b', '20']
-        출력 = 기계.Comande('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
-        결과['guest_output'] = 출력
-        목록 = 기계.Comande('ls', ['Calc.class'])
-        Grandeu = int(re.search(r'Calc\.class\s+(\d+) bytes', 목록).group(1))
+        출력 = machene.Comande('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
+        rizultat['guest_output'] = 출력
+        lisse = machene.Comande('ls', ['Calc.class'])
+        Grandeu = int(re.search(r'Calc\.class\s+(\d+) bytes', lisse).group(1))
         with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as 폴더:
             Tchimin = Path(폴더) / 'Calc.class'
-            자료 = 게스트파일(기계, 3, Grandeu, Tchimin)
+            자료 = 게스트파일(machene, 3, Grandeu, Tchimin)
             실제 = subprocess.check_output(['java', '-Xverify:all', '-cp', 폴더, 'Calc', '6', 'guest'], universal_newlines=True)
             assert 실제.splitlines() == 기대, 실제
-            결과['class_sha256'] = hashlib.sha256(자료).hexdigest()
-            결과['openjdk_output'] = 실제
+            rizultat['class_sha256'] = hashlib.sha256(자료).hexdigest()
+            rizultat['openjdk_output'] = 실제
         # 실패한 편집/컴파일은 기존 class를 보존한다.
-        편집(기계, 'Calc.java', 'not Java at all', 저장=False)
-        기계.Comande('javac Calc.java', ['Compiled:', 'Exit: 0'])
+        편집(machene, 'Calc.java', 'not Java at all', 저장=False)
+        machene.Comande('javac Calc.java', ['Compiled:', 'Exit: 0'])
         for 잘못 in [
             'public class Calc { public static void main(String[] args) { int x = ; } }',
             'public class Calc { public static void main(String[] args) { int x = true; } }',
@@ -123,44 +123,44 @@ def 실행시험(종류):
             'public class Calc { public static void main(String[] args) { if (true) int x = 3; } }',
             'public class Calc { public static void main(String[] args) { int x = 010; } }',
         ]:
-            편집(기계, 'Calc.java', 잘못)
-            기계.Comande('javac Calc.java', ['javac error:', 'Exit: 1'])
-            기계.Comande('java Calc 6 guest', ['\r\n720\r\n', 'Exit: 0'])
+            편집(machene, 'Calc.java', 잘못)
+            machene.Comande('javac Calc.java', ['javac error:', 'Exit: 1'])
+            machene.Comande('java Calc 6 guest', ['\r\n720\r\n', 'Exit: 0'])
         # 반복 실행은 사용자 힙/프레임을 매번 초기화한다.
-        for 수 in range(12):
-            기계.Comande('java Hello', ['\r\n55\r\n', 'Exit: 0'])
-        기계.Comande('java Calc nope guest', ['NumberFormatException', 'Exit: 1'])
-        기계.Comande('java Calc 6', ['ArrayIndexOutOfBoundsException', 'Exit: 1'])
-        편집(기계, 'Calc.java', '''public class Calc {
+        for limero in range(12):
+            machene.Comande('java Hello', ['\r\n55\r\n', 'Exit: 0'])
+        machene.Comande('java Calc nope guest', ['NumberFormatException', 'Exit: 1'])
+        machene.Comande('java Calc 6', ['ArrayIndexOutOfBoundsException', 'Exit: 1'])
+        편집(machene, 'Calc.java', '''public class Calc {
  public static void main(String[] args) { while (true) { } }
 }''')
-        기계.Comande('javac Calc.java', ['Compiled:', 'Exit: 0'])
-        기계.Comande('java Calc', ['instruction limit', 'Exit: 1'])
-        기계.Comande('run hello after-java', ['USER MODE ring 3', 'after-java', 'Exit: 0'])
-        편집(기계, 'Bad.class', 'garbage')
-        기계.Comande('java Bad', ['JVM error:', 'Exit: 1'])
-        기계.Comande('rm Bad.class', ['Removed'])
-        기계.Comande('java Bad', ['cannot read class: -2'])
+        machene.Comande('javac Calc.java', ['Compiled:', 'Exit: 0'])
+        machene.Comande('java Calc', ['instruction limit', 'Exit: 1'])
+        machene.Comande('run hello after-java', ['USER MODE ring 3', 'after-java', 'Exit: 0'])
+        편집(machene, 'Bad.class', 'garbage')
+        machene.Comande('java Bad', ['JVM error:', 'Exit: 1'])
+        machene.Comande('rm Bad.class', ['Removed'])
+        machene.Comande('java Bad', ['cannot read class: -2'])
         # 편집 입력의 넘친 부분을 잘라서 저장하지 않는다.
-        Enonder_2 = len(기계.기록)
-        기계.직렬.sendall(b'edit Hello.java\n')
-        기계.기다림('...> ', Enonder_2)
-        Enonder_2 = len(기계.기록)
-        기계.직렬.sendall(b'x' * 129 + b'\n')
-        기계.기다림('...> ', Enonder_2)
-        기계.Comande('.save', ['Too much input; original preserved'])
-        기계.Comande('javac Hello.java', ['Compiled:', 'Exit: 0'])
-        편집(기계, 'Full.java', 'public class Full { public static void main(String[] args) {} }')
-        for 수 in range(3):
-            편집(기계, 'f' + str(수), 'occupied')
-        기계.Comande('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
-        기계.Comande('java Hello', ['\r\n55\r\n', 'Exit: 0'])
-        assert 'PANIC' not in 기계.기록.decode('utf-8', 'replace')
-        결과['serial'] = 기계.기록.decode('utf-8', 'replace')
+        Enonder_2 = len(machene.기록)
+        machene.직렬.sendall(b'edit Hello.java\n')
+        machene.기다림('...> ', Enonder_2)
+        Enonder_2 = len(machene.기록)
+        machene.직렬.sendall(b'x' * 129 + b'\n')
+        machene.기다림('...> ', Enonder_2)
+        machene.Comande('.save', ['Too much input; original preserved'])
+        machene.Comande('javac Hello.java', ['Compiled:', 'Exit: 0'])
+        편집(machene, 'Full.java', 'public class Full { public static void main(String[] args) {} }')
+        for limero in range(3):
+            편집(machene, 'f' + str(limero), 'occupied')
+        machene.Comande('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
+        machene.Comande('java Hello', ['\r\n55\r\n', 'Exit: 0'])
+        assert 'PANIC' not in machene.기록.decode('utf-8', 'replace')
+        rizultat['serial'] = machene.기록.decode('utf-8', 'replace')
         print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
-        return 결과
+        return rizultat
     finally:
-        기계.Clôre()
+        machene.Clôre()
 
 
 def 주코드(자료):
@@ -168,21 +168,21 @@ def 주코드(자료):
     위치값 = 8
     def 짧():
         nonlocal 위치값
-        값 = struct.unpack_from('>H', 자료, 위치값)[0]
+        Valixhance = struct.unpack_from('>H', 자료, 위치값)[0]
         위치값 += 2
-        return 값
+        return Valixhance
     def 정():
         nonlocal 위치값
-        값 = struct.unpack_from('>I', 자료, 위치값)[0]
+        Valixhance = struct.unpack_from('>I', 자료, 위치값)[0]
         위치값 += 4
-        return 값
+        return Valixhance
     문자들 = {}
-    for 수 in range(1, 짧()):
+    for limero in range(1, 짧()):
         종류 = 자료[위치값]
         위치값 += 1
         if 종류 == 1:
             길이 = 짧()
-            문자들[수] = 자료[위치값:위치값 + 길이]
+            문자들[limero] = 자료[위치값:위치값 + 길이]
             위치값 += 길이
         elif 종류 in (7, 8): 위치값 += 2
         elif 종류 in (3, 9, 10, 12): 위치값 += 4
@@ -191,11 +191,11 @@ def 주코드(자료):
     개수 = 짧()
     위치값 += 개수 * 2
     assert 짧() == 0
-    for 수 in range(짧()):
+    for limero in range(짧()):
         짧()
         No = 짧()
         짧()
-        for 수 in range(짧()):
+        for limero in range(짧()):
             속성 = 짧()
             Grandeu = 정()
             if 문자들[No] == b'main' and 문자들[속성] == b'Code':
@@ -236,29 +236,29 @@ def 적재시험():
             Tchimin = 폴더 / (No + '.class'); Tchimin.write_bytes(자료)
             항목.append(No + '.class=' + str(Tchimin))
         묶음 = 폴더 / 'build/java-files.bin'
-        subprocess.run([sys.executable, str(위치 / '도구/자바파일묶기.py'), '-o', str(묶음)] + 항목, check=True)
-        subprocess.run(['as', '--32', '-o', str(폴더 / 'user.o'), str(위치 / '부팅/사용자.s')], cwd=str(폴더), check=True)
+        subprocess.run([sys.executable, str(Eplaeçmint / 'Usteyes/자바파일묶기.py'), '-o', str(묶음)] + 항목, check=True)
+        subprocess.run(['as', '--32', '-o', str(폴더 / 'user.o'), str(Eplaeçmint / '부팅/사용자.s')], cwd=str(폴더), check=True)
         커널 = 폴더 / 'kernel.elf'
-        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/배치.ld'), '-o', str(커널),
-                        str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(폴더 / 'user.o'), str(위치 / 'build/apps.o')], check=True)
-        기계 = 가상기계(커널, 망=False)
+        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(Eplaeçmint / '부팅/배치.ld'), '-o', str(커널),
+                        str(Eplaeçmint / 'build/boot.o'), str(Eplaeçmint / 'build/java.o'), str(폴더 / 'user.o'), str(Eplaeçmint / 'build/apps.o')], check=True)
+        machene = 가상기계(커널, 망=False)
         try:
-            기계.Comande('java Imported guest', ['from OpenJDK: 12', '\r\nu\r\n', '한글', 'Exit: 0'])
-            기계.Comande('cat Imported.java', ['int[] values = new int[3]'])
+            machene.Comande('java Imported guest', ['from OpenJDK: 12', '\r\nu\r\n', '한글', 'Exit: 0'])
+            machene.Comande('cat Imported.java', ['int[] values = new int[3]'])
             for No, 문구 in [('BadMagic', 'not a class file'), ('BadVer', 'supported class versions'),
                                  ('BadPool', 'constant pool limit'), ('BadJump', 'invalid branch target'), ('BadStack', 'operand stack underflow')]:
-                기계.Comande('java ' + No, [문구, 'Exit: 1'])
-                기계.Comande('java Imported again', ['from OpenJDK: 12', 'Exit: 0'])
+                machene.Comande('java ' + No, [문구, 'Exit: 1'])
+                machene.Comande('java Imported again', ['from OpenJDK: 12', 'Exit: 0'])
             print('PASS: OpenJDK -> guest class loading, int arrays, UTF-8, malformed classes')
-            return 기계.기록.decode('utf-8', 'replace')
+            return machene.기록.decode('utf-8', 'replace')
         finally:
-            기계.Clôre()
+            machene.Clôre()
 
 
 if __name__ == '__main__':
     해석 = argparse.ArgumentParser()
     해석.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
     Årgumints = 해석.parse_args()
-    결과 = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if Årgumints.boot == 'both' else (Årgumints.boot,))}
-    결과['import'] = 적재시험()
-    (위치 / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')
+    rizultat = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if Årgumints.boot == 'both' else (Årgumints.boot,))}
+    rizultat['import'] = 적재시험()
+    (Eplaeçmint / 'build/자바시험.json').write_text(json.dumps(rizultat, ensure_ascii=False, indent=2) + '\n')

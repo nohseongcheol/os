@@ -10,7 +10,7 @@ public final class Файл {
         FileInputStream поток_стойност = new FileInputStream(Име);
         try {
             byte[] 임시 = new byte[16384]; int 수 = 0, стойност;
-            while ((стойност = поток_стойност.read()) != -1) { if (수 == 임시.length) throw new В_И_изключение("Файл Размер 제한"); 임시[수++] = (byte)стойност; }
+            while ((стойност = поток_стойност.read()) != -1) { if (수 == 임시.length) throw new В_И_изключение("Файл Размер Ограничение"); 임시[수++] = (byte)стойност; }
             byte[] РЕЗУЛТАТ = new byte[수]; System.arraycopy(임시, 0, РЕЗУЛТАТ, 0, 수); return РЕЗУЛТАТ;
         } finally { поток_стойност.close(); }
         } catch (java.io.IOException ГРЕШКА) { throw преобразувам_изключение.В_И(ГРЕШКА); }

@@ -92,3 +92,5 @@ int ተጠቃሚ_ጀምር(int 미사용값) {
     }
     mp_deinit(); return ዞን_እሴት;
 }
+
+extern __typeof__(ተጠቃሚ_ጀምር) user_start __attribute__((alias("ተጠቃሚ_ጀምር")));

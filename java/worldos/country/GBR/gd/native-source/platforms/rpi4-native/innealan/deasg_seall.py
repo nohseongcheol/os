@@ -17,10 +17,10 @@ from gnìomhaich_àithne import àithne
 from local_input import create
 
 
-def EXACT_VALUE(소켓, atharraich_am_meud):
+def EXACT_VALUE(Socaid, atharraich_am_meud):
     dàta = bytearray()
     while len(dàta) < atharraich_am_meud:
-        조각 = 소켓.recv(atharraich_am_meud - len(dàta))
+        조각 = Socaid.recv(atharraich_am_meud - len(dàta))
         if not 조각: raise EOFError()
         dàta.extend(조각)
     return bytes(dàta)
@@ -96,11 +96,11 @@ class meur_chlàr:
 
 class CONNECT_deasg:
     def __init__(자신, Pròiseas):
-        자신.Pròiseas=Pròiseas; 자신.잠금=threading.Lock(); 자신.준비완료=False; 자신.tèirmineal=False; 자신.시작화면=False; 자신.닫힘=False
+        자신.Pròiseas=Pròiseas; 자신.Glais=threading.Lock(); 자신.준비완료=False; 자신.tèirmineal=False; 자신.시작화면=False; 자신.닫힘=False
 
     def cuir(자신, dàta):
         if not dàta or 자신.닫힘: return
-        with 자신.잠금:
+        with 자신.Glais:
             try: 자신.Pròiseas.stdin.write(dàta); 자신.Pròiseas.stdin.flush()
             except (BrokenPipeError, ValueError): pass
 
@@ -127,16 +127,16 @@ class CONNECT_deasg:
         이전단추=0
         try:
             frithealaiche_VALUE.connect(str(Slighe))
-            # 초기 협상은 순서대로 끝낸다. 이후 출력 가닥만 클라이언트에 쓴다.
+            # 초기 협상은 순서대로 끝낸다. Na_dhèidh às_chur 가닥만 클라이언트에 쓴다.
             cliant.sendall(EXACT_VALUE(frithealaiche_VALUE,12))
-            판번호=EXACT_VALUE(cliant,12)
-            if 판번호 not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
-            frithealaiche_VALUE.sendall(판번호)
+            Tionndadh=EXACT_VALUE(cliant,12)
+            if Tionndadh not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
+            frithealaiche_VALUE.sendall(Tionndadh)
             nì_COUNT=EXACT_VALUE(frithealaiche_VALUE,1);cliant.sendall(nì_COUNT+EXACT_VALUE(frithealaiche_VALUE,nì_COUNT[0]))
             tèarainteachd=EXACT_VALUE(cliant,1)
             if tèarainteachd!=b'\x01': raise ValueError('unexpected security type')
             frithealaiche_VALUE.sendall(tèarainteachd)
-            if 판번호==b'RFB 003.008\n':cliant.sendall(EXACT_VALUE(frithealaiche_VALUE,4))
+            if Tionndadh==b'RFB 003.008\n':cliant.sendall(EXACT_VALUE(frithealaiche_VALUE,4))
             frithealaiche_VALUE.sendall(EXACT_VALUE(cliant,1))
             초기값=EXACT_VALUE(frithealaiche_VALUE,24)
             cliant.sendall(초기값+EXACT_VALUE(frithealaiche_VALUE,struct.unpack('>I',초기값[20:])[0]))
@@ -153,10 +153,10 @@ class CONNECT_deasg:
                             if falaichte_VALUE:cliant.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             cliant.sendall(bytes([roinn_seòrsa_VALUE])+머리)
                             for _ in range(cur_a_steach_COUNT):
-                                사각형=EXACT_VALUE(frithealaiche_VALUE,12);가로,inghearach_suidhich,폭,높이,còdachadh_VALUE=struct.unpack('>HHHHi',사각형)
+                                dronn_uileannag=EXACT_VALUE(frithealaiche_VALUE,12);가로,inghearach_suidhich,폭,àirde,còdachadh_VALUE=struct.unpack('>HHHHi',dronn_uileannag)
                                 if còdachadh_VALUE!=0:raise ValueError('unexpected framebuffer encoding: '+str(còdachadh_VALUE))
-                                cliant.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                cliant.sendall(dronn_uileannag)
+                                남음=폭*àirde*화소바이트
                                 while 남음:
                                     dàta=EXACT_VALUE(frithealaiche_VALUE,min(남음,65536));cliant.sendall(dàta);남음-=len(dàta)
                         elif roinn_seòrsa_VALUE==1:
@@ -208,7 +208,7 @@ class CONNECT_deasg:
                     if cur_a_steach_COUNT>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(cur_a_steach_COUNT)+'i',EXACT_VALUE(cliant,cur_a_steach_COUNT*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 luach_bunaiteach Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 sgàilean 중계는 luach_bunaiteach Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     bodhaig_an_teacsa=struct.pack('>BHi',0,1,0)
                 elif roinn_seòrsa_VALUE in (3,150): bodhaig_an_teacsa=EXACT_VALUE(cliant,9)
                 elif roinn_seòrsa_VALUE==248:
@@ -225,13 +225,13 @@ class CONNECT_deasg:
         except (OSError,EOFError,ValueError) as Mearachd:
             if str(Mearachd): print('VNC client:',Mearachd,file=sys.stderr,flush=True)
         finally:
-            for 소켓 in (cliant,frithealaiche_VALUE):
-                try: 소켓.shutdown(socket.SHUT_RDWR)
+            for Socaid in (cliant,frithealaiche_VALUE):
+                try: Socaid.shutdown(socket.SHUT_RDWR)
                 except OSError: pass
-                소켓.close()
+                Socaid.close()
 
 
-def ruith_deasg(접속번호=5902, lìonra=False, 파일전송접속번호=2121, 전달규칙들=(), dùmhlachd_bhreacaidh_VALUE=(640, 480), aoigh_ADDRESS=None, òstair_ADDRESS='127.0.0.1'):
+def ruith_deasg(Àireamh_a_phuirt=5902, lìonra=False, 파일전송접속번호=2121, 전달규칙들=(), dùmhlachd_bhreacaidh_VALUE=(640, 480), aoigh_ADDRESS=None, òstair_ADDRESS='127.0.0.1'):
     with ExitStack() as Goireasan, tempfile.TemporaryDirectory(prefix='jkoros-desktop-') as 작업경로:
         lìonra_drochaid_cur_a_steach = None
         if lìonra:
@@ -240,7 +240,7 @@ def ruith_deasg(접속번호=5902, lìonra=False, 파일전송접속번호=2121,
         Slighe=Path(작업경로)/'display.sock'
         with socket.socket() as 수신창구:
             수신창구.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
-            수신창구.bind(('127.0.0.1',접속번호)); 수신창구.listen(1); 수신창구.settimeout(.2)
+            수신창구.bind(('127.0.0.1',Àireamh_a_phuirt)); 수신창구.listen(1); 수신창구.settimeout(.2)
             원격화면접속번호=수신창구.getsockname()[1]
             if lìonra_drochaid_cur_a_steach and (원격화면접속번호==파일전송접속번호 or 50000<=원격화면접속번호<=50007 or any(통신규약=='tcp' and òstair==원격화면접속번호 for 통신규약,òstair,_ in lìonra_drochaid_cur_a_steach.전달규칙들)):
                 raise ValueError('VNC port conflicts with an FTP/TCP forwarding port')

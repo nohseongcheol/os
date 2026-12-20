@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_igama	functional-proposal
+test_언어	test_izilimi	functional-proposal
 가닥	uhlu_lwemilayezo_inani	functional-proposal
 가닥객체	uhlu_lwemilayezo_into	functional-proposal
 가닥대상	uhlu_lwemilayezo_impokophelo	functional-proposal
@@ -17,7 +19,9 @@ original	localized	status
 가상주소	ikheli_talagu	functional-proposal
 가상표시장치	utalagu_bonisa	functional-proposal
 가상호출	utalagu_fonela	functional-proposal
+가운데	phakathi	functional-proposal
 가지	igatsha_inani	functional-proposal
+간격	Isikhala	functional-proposal
 감시	imonitha_inani	functional-proposal
 감시경로	imonitha_umzila	functional-proposal
 값	inani	functional-proposal
@@ -31,6 +35,8 @@ original	localized	status
 객체	into_inani	functional-proposal
 객체참조	into_Ireferensi	functional-proposal
 갱신	vuselela	functional-proposal
+거리	ibanga	functional-proposal
+거짓	Amanga	functional-proposal
 검사식	hlola_ukusho	functional-proposal
 검증	qinisekisa	functional-proposal
 검증경로	ukufakazisa_umzila	functional-proposal
@@ -53,6 +59,7 @@ original	localized	status
 경로이름	umzila_igama	functional-proposal
 경로인수	umzila_i_agumenti	functional-proposal
 경로확인	qinisekisa_umzila	functional-proposal
+계속	Qhubeka	functional-proposal
 계승	ifakthoriyali	functional-proposal
 계층	ugqinsi_inani	functional-proposal
 고객	iklayenti_inani	functional-proposal
@@ -159,6 +166,8 @@ original	localized	status
 길이주소	ubude_ikheli	functional-proposal
 길이포인터	ubude_isikhombi	functional-proposal
 깃발	iflegi_inani	functional-proposal
+깊이	Ukujula	functional-proposal
+까닭	umsuka	functional-proposal
 꺼내기	I_POP_inani	functional-proposal
 꼬리	umsila_inani	functional-proposal
 꼬리표들	Izigaba_Uhlu	functional-proposal
@@ -171,6 +180,7 @@ original	localized	status
 끝점	yekisa_iphoyinti	functional-proposal
 끝주소	yekisa_ikheli	functional-proposal
 끼워넣기	faka_8e07c86f	functional-proposal
+나누기	uphawu_lokwahlukanisa_oluwugqinsi	functional-proposal
 내려받기	ehlisa	functional-proposal
 내보낼함수	thekelisa_indlela	functional-proposal
 내부값	endaweni	functional-proposal
@@ -178,11 +188,16 @@ original	localized	status
 내용길이	Okuqukethwe_ubude	functional-proposal
 내용시작	Okuqukethwe_qala	functional-proposal
 내용자료	ukulayisha_okukhokhelwayo_imininingwane	functional-proposal
+너비	Ububanzi	functional-proposal
 넘침	ukukapaka_inani	functional-proposal
 넘침여부	ukukapaka	functional-proposal
+넷째	okwesine	functional-proposal
+높이	ukuphakama	functional-proposal
 누르기	qhafaza_inkinobho	functional-proposal
 다리	ibhuloho_inani	functional-proposal
 다리형	ibhuloho_thayipha	functional-proposal
+다섯째	okwesihlanu	functional-proposal
+다음	Okulandelayo	functional-proposal
 단계	isigaba_inani_29ee1bb7	functional-proposal
 단어	Amagama_inani	functional-proposal
 단어값	Amagama_imininingwane	functional-proposal
@@ -197,6 +212,7 @@ original	localized	status
 대화	ingxoxo_nekhompiyutha_isikhathi_sokwenza	functional-proposal
 대화허용	vumela_ingxoxo_nekhompiyutha	functional-proposal
 대화형	ingxoxo_nekhompiyutha	functional-proposal
+더하기	hlanganisa	functional-proposal
 도구	Amathuluzi	functional-proposal
 도구글자	ithuluzi_uhlamvusimo	functional-proposal
 도구닫기	ithuluzi_vala	functional-proposal
@@ -219,11 +235,15 @@ original	localized	status
 되돌림변경	yekisa_Izinguquko	functional-proposal
 되돌림자료	yekisa_imininingwane	functional-proposal
 되돌림저장	indawo_yokuhlola	functional-proposal
+둘	bili	functional-proposal
+둘째	okwesibili	functional-proposal
 뒤	Impindamuva_inani	functional-proposal
 뒤길이	Impindamuva_inani_ubude	functional-proposal
+뒤로	Emuva	functional-proposal
 뒤형	Impindamuva_inani_thayipha	functional-proposal
 들어가기	faka_851ea840	functional-proposal
 등록	bhalisa_okufakwayo	functional-proposal
+뜻	umqondo	functional-proposal
 라이브러리	umtapo	functional-proposal
 라이선스검토	ilayisense_isibuyekezo	functional-proposal
 로그	loga_inani	functional-proposal
@@ -337,6 +357,7 @@ original	localized	status
 받음	yamukela_uxhumano	functional-proposal
 방송	ukusakaza_inani	functional-proposal
 방식	indlela_inqubo	functional-proposal
+방향	Indlela	functional-proposal
 배열	AMALUNGU_AFANAYO_inani	functional-proposal
 배열길이	AMALUNGU_AFANAYO_ubude	functional-proposal
 배열만들기	abela_AMALUNGU_AFANAYO	functional-proposal
@@ -408,6 +429,8 @@ original	localized	status
 빌드	akha_isistimu	functional-proposal
 빌드경로	akha_umzila	functional-proposal
 빌드하기	akha	functional-proposal
+빼기	uphawu_lokususa_oluwugqinsi	functional-proposal
+사각형	unxande	functional-proposal
 사건	isigameko	functional-proposal
 사건들	Izenzakalo_Uhlu	functional-proposal
 사건목록	isigameko_Uhlu	functional-proposal
@@ -466,6 +489,8 @@ original	localized	status
 상태열	isimo_ujenge	functional-proposal
 상태포트	isimo_intuba	functional-proposal
 상호통신망등록	bhalisa_i_IP	functional-proposal
+새라이브러리	Umtapo_wolwazi_Omusha	functional-proposal
+색	Umbala	functional-proposal
 서버	Iseva_inani	functional-proposal
 서버연결접속번호	Iseva_Stream_intuba	functional-proposal
 서버원문	Iseva_umthombo	functional-proposal
@@ -473,6 +498,7 @@ original	localized	status
 선택	okukhethiwe_inani	functional-proposal
 선택기	isiqoki_a916db4e	functional-proposal
 선택사항	Izinketho	functional-proposal
+설명	Ukulanda	functional-proposal
 설정	Izinhlelo	functional-proposal
 설정값	Amasethingi_inani	functional-proposal
 설정경로	Amasethingi_umzila	functional-proposal
@@ -483,8 +509,10 @@ original	localized	status
 설정확인	qiniseka_Amasethingi	functional-proposal
 설치	faka_inani	functional-proposal
 설치경로	ukufaka_umzila	functional-proposal
+성공	Impumelelo	functional-proposal
 세로이동	Okuqondile	functional-proposal
 셈통	isibali_inani	functional-proposal
+셋째	okwesithathu	functional-proposal
 셸	isihumushi_miyalelo	functional-proposal
 셸도구	isihumushi_miyalelo_Amathuluzi	functional-proposal
 셸문법	isihumushi_miyalelo_uhlelo_miyalelo	functional-proposal
@@ -497,6 +525,7 @@ original	localized	status
 소유	umnikazi_inani	functional-proposal
 소유자	umnikazi_into	functional-proposal
 소유종	umnikazi	functional-proposal
+속도	ijubane	functional-proposal
 속성	isibaluli_inani	functional-proposal
 속성값	isibaluli_imininingwane	functional-proposal
 속성이름	isibaluli_igama	functional-proposal
@@ -509,6 +538,7 @@ original	localized	status
 수동연결	isilandelwa_uxhumano	functional-proposal
 수동연결준비	Hlela_isilandelwa_uxhumano	functional-proposal
 수문자	idijithi_uhlamvusimo	functional-proposal
+수정	Lungisa	functional-proposal
 순서	ukuhleleka_inani	functional-proposal
 순서들	ukuhleleka_Uhlu	functional-proposal
 순환	Umjikelezo_inani	functional-proposal
@@ -519,6 +549,7 @@ original	localized	status
 스크립트끝	uhlelosiluleko_yekisa	functional-proposal
 스택명령	Isitaki_umyalelo	functional-proposal
 슬롯	isikhala_inani	functional-proposal
+시간	inkathi	functional-proposal
 시계	iwashi	functional-proposal
 시계값	iwashi_inani	functional-proposal
 시계객체	iwashi_into	functional-proposal
@@ -565,6 +596,7 @@ original	localized	status
 쓰기32	bhala_32	functional-proposal
 씨앗	isidi_inani	functional-proposal
 씨앗상태	isidi_isimo	functional-proposal
+아래	Ezansi	functional-proposal
 아이피	ikheli_le_IP	functional-proposal
 안내	NGIFUNDE_eb81d7d9	functional-proposal
 안내문	ozokusebenzisa	functional-proposal
@@ -603,14 +635,17 @@ original	localized	status
 영상	isithombe_inani	functional-proposal
 영상끝	isithombe_yekisa_ikheli	functional-proposal
 영상만들기	yakha_isithombe	functional-proposal
+예제	umzekelo	functional-proposal
 오류	Iphutha	functional-proposal
 오류값	ikhodi_yephutha	functional-proposal
 오류참조	iphutha_Ireferensi	functional-proposal
+오른쪽	kwesokudla	functional-proposal
 올리기	layisha_Amafayela	functional-proposal
 올릴이름	layisha_igama	functional-proposal
 올릴자료	layisha_imininingwane	functional-proposal
 완충공간	isikhumbulo_sesikhana_Indawo_yokugcina	functional-proposal
 완충크기	isikhumbulo_sesikhana_linganisa	functional-proposal
+왼쪽	kwesokunxele	functional-proposal
 요소	ilungu_inani	functional-proposal
 요약	isifinyezo_inani	functional-proposal
 우편자료	ibhokisi_leposi_imininingwane	functional-proposal
@@ -643,6 +678,8 @@ original	localized	status
 원소형식	isixa	functional-proposal
 원천	okumisiwe_umthombo	functional-proposal
 원천파일	okumisiwe_umthombo_Amafayela	functional-proposal
+위	Phezulu	functional-proposal
+위치	Isimo	functional-proposal
 윗글쇠	inkinobho_ye_SHIFT	functional-proposal
 유니코드	IYunikhodi_inani	functional-proposal
 유선	kunezintambo_inani	functional-proposal
@@ -694,6 +731,7 @@ original	localized	status
 읽기쓰기	fundeka_bhaleka_iflegi	functional-proposal
 읽기작업	umfundi	functional-proposal
 읽기전용	fundwayo_kuphela_inani	functional-proposal
+입력	Umfakela	functional-proposal
 입력칸	I_SMS_inkundla_indawana	functional-proposal
 입출력	i_I_O	functional-proposal
 잇기	xhuma_inani	functional-proposal
@@ -715,6 +753,7 @@ original	localized	status
 자르기	sika_inani	functional-proposal
 자리값	thola_inkomba_inani	functional-proposal
 자릿값	idijithi	functional-proposal
+자바	Java	functional-proposal
 자식	ingane_inani	functional-proposal
 자식공간	ingane_indawo	functional-proposal
 자식식별자	ingane_isivezi	functional-proposal
@@ -772,6 +811,7 @@ original	localized	status
 접근	ungeno_okufakwayo	functional-proposal
 접근값	ungeno_inani	functional-proposal
 접근권한	izimvume	functional-proposal
+접두	isiqalo	functional-proposal
 접속	uxhumano_e05f319b	functional-proposal
 접속설정	Iphrofayili	functional-proposal
 접속자	iklayenti	functional-proposal
@@ -878,6 +918,7 @@ original	localized	status
 쪽크기	ubungako_bekhasi	functional-proposal
 쪽표	ikhasi_ithebula	functional-proposal
 차례	UKULANDELANA_inani	functional-proposal
+참	Kuyiqiniso	functional-proposal
 참조	Ireferensi	functional-proposal
 참조이름	Ireferensi_igama	functional-proposal
 참조파일	Ireferensi_ifayela	functional-proposal
@@ -897,14 +938,18 @@ original	localized	status
 처리	Inqubo_inani_okufakwayo	functional-proposal
 처리방식	Inqubo_inqubo	functional-proposal
 첨자	umbhalo_ongezansi_inani	functional-proposal
+첫째	okokuqala	functional-proposal
 체계	isistimu_yokusebenza_inani	functional-proposal
 체계도구	isistimu_ithuluzi	functional-proposal
 체계이름	isistimu_igama	functional-proposal
 체계조회	umbuzo_isistimu	functional-proposal
+초	isekhondi	functional-proposal
 초기화	qalisa	functional-proposal
 초점	Ukugxila	functional-proposal
 초점요소	Okugxilile	functional-proposal
 최근	okwamuva_nje_inani	functional-proposal
+최대	Okukhulu	functional-proposal
+최소	Okuncane	functional-proposal
 추적기록	ithreyisi_loga	functional-proposal
 출력파일	ifayela_yokukhipha	functional-proposal
 취소	khansela_umsebenzi	functional-proposal
@@ -955,6 +1000,7 @@ original	localized	status
 통과	dlulisa_inani	functional-proposal
 통로	umgudu_okufakwayo	functional-proposal
 통로번호	umgudu	functional-proposal
+통신	Ukuxoxisana	functional-proposal
 통신기억	iNethiwekhi_inkumbulo	functional-proposal
 통신다리	iNethiwekhi_ibhuloho	functional-proposal
 통신다리항목	iNethiwekhi_ibhuloho_okufakwayo	functional-proposal
@@ -980,6 +1026,7 @@ original	localized	status
 통신제어블록	ukuthumela_isilawuli_vimbela	functional-proposal
 통신주소묶기	i_BIND_ikheli	functional-proposal
 통신창구	iNethiwekhi_intuba	functional-proposal
+특수	Okukhethiwe	functional-proposal
 특수문자	uhlamvu_olukhethekile	functional-proposal
 틀	uhlaka_thola_inkomba	functional-proposal
 틀명령	uhlaka_umyalelo	functional-proposal
@@ -987,6 +1034,7 @@ original	localized	status
 틀처리	Inqubo_uhlaka	functional-proposal
 틀초기화	qalisa_uhlaka	functional-proposal
 틀함수	uhlaka_indlela	functional-proposal
+파이썬	Python	functional-proposal
 파일	Ihele	functional-proposal
 파일객체열기	vula_ifayela_into	functional-proposal
 파일기술자	ifayela_isibambo	functional-proposal
@@ -1028,6 +1076,7 @@ original	localized	status
 파일항목	ifayela_okufakwayo	functional-proposal
 파일흐름호출	ifayela_Stream_fonela	functional-proposal
 판	isibuyekezo_inani	functional-proposal
+판번호	Inguqulo	functional-proposal
 판이름	isibuyekezo_igama	functional-proposal
 패턴	iphethini_inani	functional-proposal
 편집	hlela_inani	functional-proposal
@@ -1052,6 +1101,7 @@ original	localized	status
 폴더이름	umkhombandlela_igama	functional-proposal
 폴더지우기	khipha_umkhombandlela	functional-proposal
 폴더찾기	thola_umkhombandlela	functional-proposal
+표	Itafula	functional-proposal
 표검사	hlola_ithebula	functional-proposal
 표시	khombisa_inani	functional-proposal
 표시장치	isibonisi	functional-proposal
@@ -1067,9 +1117,11 @@ original	localized	status
 프로그램머리크기	i_app_Unhlokweni_linganisa	functional-proposal
 프로그램머리항목크기	i_app_Unhlokweni_okufakwayo_linganisa	functional-proposal
 프로그램실행	sebenzisa_i_app	functional-proposal
+플래그	Aamafulegi	functional-proposal
 필드	inkundla_indawana_inani	functional-proposal
 필드상수	inkundla_indawana_okungaguquki	functional-proposal
 필드이름	igama_lomkakha	functional-proposal
+하나	nye	functional-proposal
 한국	i_Mozambique	functional-proposal
 한국어	Isi_Zulu	functional-proposal
 할당	abela_Indawo_yokugcina	functional-proposal
@@ -1091,6 +1143,7 @@ original	localized	status
 함수찾기	thola_indlela	functional-proposal
 함수형	indlela_thayipha	functional-proposal
 함수호출	fonela_indlela	functional-proposal
+합	Inani	functional-proposal
 항목	okufakwayo_inani	functional-proposal
 항목시작	okufakwayo_qala	functional-proposal
 항목참조	okufakwayo_Ireferensi	functional-proposal
@@ -1132,6 +1185,7 @@ original	localized	status
 확인	qiniseka	functional-proposal
 확장	iselulo_inani	functional-proposal
 확장오류	iselulo_iphutha	functional-proposal
+환경	inhlalo	functional-proposal
 활동시각	isenzo	functional-proposal
 활성	kuyasebenza	functional-proposal
 활성화	vumela	functional-proposal

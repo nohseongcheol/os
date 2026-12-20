@@ -31,9 +31,9 @@ public final class whatunga_atekōkiri {
 
     static boolean Tautuhi_anō_uara() {
         pūkoro_uara.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int whakahaere = pūkoro_uara.밀리초();
+        int whakahaere = pūkoro_uara.hēkonamano();
         while ((pūkoro_uara.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (pūkoro_uara.밀리초() - whakahaere > 100) return false;
+            if (pūkoro_uara.hēkonamano() - whakahaere > 100) return false;
         수신위치 = 0; 송신칸 = 0;
         pūkoro_uara.입출력정수쓰기(입출력기준주소 + 0x30, pūkoro_uara.whatunga_Pūmahara());
         for (int INDEX = 0; INDEX < 4; INDEX++) pūkoro_uara.입출력정수쓰기(입출력기준주소 + 0x20 + INDEX * 4, pūkoro_uara.whatunga_Pūmahara() + 12288);
@@ -49,16 +49,16 @@ public final class whatunga_atekōkiri {
         if (입출력기준주소 == 0) return -19;
         if (roa_uara < 14 || roa_uara > 1514) return -90;
         int tūnga_kawe = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int whakahaere = pūkoro_uara.밀리초();
+        int whakahaere = pūkoro_uara.hēkonamano();
         while ((pūkoro_uara.입출력정수읽기(tūnga_kawe) & 0x2000) == 0)
-            if (pūkoro_uara.밀리초() - whakahaere > 100) return -110;
+            if (pūkoro_uara.hēkonamano() - whakahaere > 100) return -110;
         int rahi = roa_uara < 60 ? 60 : roa_uara;
         for (int INDEX = 0; INDEX < rahi; INDEX++)
             pūkoro_uara.tuhi_Pūmahara(pūkoro_uara.whatunga_Pūmahara() + 12288 + INDEX, INDEX < roa_uara ? raraunga[INDEX] : 0);
         pūkoro_uara.입출력정수쓰기(tūnga_kawe, rahi | 0x00080000);
-        whakahaere = pūkoro_uara.밀리초();
+        whakahaere = pūkoro_uara.hēkonamano();
         while ((pūkoro_uara.입출력정수읽기(tūnga_kawe) & 0xe0008000) == 0)
-            if (pūkoro_uara.밀리초() - whakahaere > 100) return -110;
+            if (pūkoro_uara.hēkonamano() - whakahaere > 100) return -110;
         if ((pūkoro_uara.입출력정수읽기(tūnga_kawe) & 0x8000) == 0) { hapa_COUNT++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;

@@ -56,13 +56,13 @@ public final class memori_tshepedišo_ya_difaele {
             : "임시 Faele 8칸, 파일당 16384바이트; 다시 시작하면 사라짐\n");
     }
 
-    static void Taelo(int[] 입력, int Diriša, int botelele_boleng, int Mogato) {
-        while (Diriša < botelele_boleng && 입력[Diriša] == ' ') Diriša++;
+    static void Taelo(int[] Tlaleletšo, int Diriša, int botelele_boleng, int Mogato) {
+        while (Diriša < botelele_boleng && Tlaleletšo[Diriša] == ' ') Diriša++;
         int 끝 = botelele_boleng;
-        while (끝 > Diriša && 입력[끝 - 1] == ' ') 끝--;
+        while (끝 > Diriša && Tlaleletšo[끝 - 1] == ' ') 끝--;
         int 수 = 끝 - Diriša;
         if (수 < 1 || 수 > 63) { 문자단말.Ngwala("올바르지 않은 Faele Leina\n"); return; }
-        for (int sekgobana_go_tsenya_tshedimošo = 0; sekgobana_go_tsenya_tshedimošo < 64; sekgobana_go_tsenya_tshedimošo++) Leina[sekgobana_go_tsenya_tshedimošo] = sekgobana_go_tsenya_tshedimošo < 수 ? 입력[Diriša + sekgobana_go_tsenya_tshedimošo] : 0;
+        for (int sekgobana_go_tsenya_tshedimošo = 0; sekgobana_go_tsenya_tshedimošo < 64; sekgobana_go_tsenya_tshedimošo++) Leina[sekgobana_go_tsenya_tshedimošo] = sekgobana_go_tsenya_tshedimošo < 수 ? Tlaleletšo[Diriša + sekgobana_go_tsenya_tshedimošo] : 0;
         int lokela = hwetša_go_tsenya_tshedimošo(Leina, 수);
         if (lokela == -22) { 문자단말.Ngwala("올바르지 않은 Faele Leina\n"); return; }
         if (Mogato == 0) {
@@ -76,16 +76,16 @@ public final class memori_tshepedišo_ya_difaele {
         } else { 이름들[lokela * 64] = 0; bogolo_Lenaneo[lokela] = 0; 문자단말.Ngwala("파일을 지웠습니다\n"); }
     }
 
-    static boolean 정확(int[] 입력, int botelele_boleng, String 문구) {
+    static boolean 정확(int[] Tlaleletšo, int botelele_boleng, String 문구) {
         if (botelele_boleng != 문구.length()) return false;
-        for (int sekgobana_go_tsenya_tshedimošo = 0; sekgobana_go_tsenya_tshedimošo < botelele_boleng; sekgobana_go_tsenya_tshedimošo++) if (입력[sekgobana_go_tsenya_tshedimošo] != 문구.charAt(sekgobana_go_tsenya_tshedimošo)) return false;
+        for (int sekgobana_go_tsenya_tshedimošo = 0; sekgobana_go_tsenya_tshedimošo < botelele_boleng; sekgobana_go_tsenya_tshedimošo++) if (Tlaleletšo[sekgobana_go_tsenya_tshedimošo] != 문구.charAt(sekgobana_go_tsenya_tshedimošo)) return false;
         return true;
     }
 
-    static void 편집줄(int[] 입력, int botelele_boleng, boolean mothaladi_mongwaloutama) {
-        if (정확(입력, botelele_boleng, ".cancel")) {
+    static void 편집줄(int[] Tlaleletšo, int botelele_boleng, boolean mothaladi_mongwaloutama) {
+        if (정확(Tlaleletšo, botelele_boleng, ".cancel")) {
             편집중 = false; 문자단말.Ngwala("취소했습니다. 원래 파일은 그대로입니다\n");
-        } else if (정확(입력, botelele_boleng, ".save")) {
+        } else if (정확(Tlaleletšo, botelele_boleng, ".save")) {
             편집중 = false;
             if (mongwaloutama_boleng) { 문자단말.Ngwala("입력이 너무 깁니다. 원래 파일은 그대로입니다\n"); return; }
             int 수 = 0;
@@ -95,19 +95,19 @@ public final class memori_tshepedišo_ya_difaele {
             문자단말.수쓰기(결과); 문자단말.문자(10);
         } else if (mothaladi_mongwaloutama || botelele_boleng + 1 > 최대크기 - rulaganya_bogolo) mongwaloutama_boleng = true;
         else {
-            for (int 수 = 0; 수 < botelele_boleng; 수++) rulaganya_boleng[rulaganya_bogolo++] = 입력[수];
+            for (int 수 = 0; 수 < botelele_boleng; 수++) rulaganya_boleng[rulaganya_bogolo++] = Tlaleletšo[수];
             rulaganya_boleng[rulaganya_bogolo++] = 10;
         }
     }
 
-    static void 예제(String Faele, String Diteng_boleng) {
+    static void Mohlala(String Faele, String Diteng_boleng) {
         for (int 수 = 0; 수 < 64; 수++) Leina[수] = 수 < Faele.length() ? Faele.charAt(수) : 0;
         for (int 수 = 0; 수 < Diteng_boleng.length(); 수++) rulaganya_boleng[수] = Diteng_boleng.charAt(수);
         lota_boleng(Leina, Faele.length(), rulaganya_boleng, Diteng_boleng.length());
     }
 
     static void Lokišetša() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        Mohlala("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int sehlopha_boleng = sedirišwa_boleng.자바파일묶음(), Bogolo = sedirišwa_boleng.자바파일묶음크기();
         if (Bogolo < 8 || 실행관리.수(sehlopha_boleng) != 0x464a4b4a) { 문자단말.Ngwala("올바르지 않은 Java Faele sehlopha_boleng\n"); return; }
         int 개수 = 실행관리.수(sehlopha_boleng + 4);
@@ -116,11 +116,11 @@ public final class memori_tshepedišo_ya_difaele {
             int go_tsenya_tshedimošo_boleng = sehlopha_boleng + 8 + 수 * 72, botelele_boleng = 0;
             for (int sekgobana_go_tsenya_tshedimošo = 0; sekgobana_go_tsenya_tshedimošo < 64; sekgobana_go_tsenya_tshedimošo++) Leina[sekgobana_go_tsenya_tshedimošo] = sedirišwa_boleng.기억읽기(go_tsenya_tshedimošo_boleng + sekgobana_go_tsenya_tshedimošo);
             while (botelele_boleng < 64 && Leina[botelele_boleng] != 0) botelele_boleng++;
-            int 위치 = 실행관리.수(go_tsenya_tshedimošo_boleng + 64), faele_bogolo = 실행관리.수(go_tsenya_tshedimošo_boleng + 68);
-            if (!lekola_leina(Leina, botelele_boleng) || faele_bogolo < 0 || faele_bogolo > 최대크기 || 위치 < 8 + 개수 * 72 || 위치 > Bogolo - faele_bogolo) {
+            int Boemo = 실행관리.수(go_tsenya_tshedimošo_boleng + 64), faele_bogolo = 실행관리.수(go_tsenya_tshedimošo_boleng + 68);
+            if (!lekola_leina(Leina, botelele_boleng) || faele_bogolo < 0 || faele_bogolo > 최대크기 || Boemo < 8 + 개수 * 72 || Boemo > Bogolo - faele_bogolo) {
                 문자단말.Ngwala("올바르지 않은 Java Faele go_tsenya_tshedimošo_boleng\n"); return;
             }
-            for (int sekgobana_go_tsenya_tshedimošo = 0; sekgobana_go_tsenya_tshedimošo < faele_bogolo; sekgobana_go_tsenya_tshedimošo++) rulaganya_boleng[sekgobana_go_tsenya_tshedimošo] = sedirišwa_boleng.기억읽기(sehlopha_boleng + 위치 + sekgobana_go_tsenya_tshedimošo);
+            for (int sekgobana_go_tsenya_tshedimošo = 0; sekgobana_go_tsenya_tshedimošo < faele_bogolo; sekgobana_go_tsenya_tshedimošo++) rulaganya_boleng[sekgobana_go_tsenya_tshedimošo] = sedirišwa_boleng.기억읽기(sehlopha_boleng + Boemo + sekgobana_go_tsenya_tshedimošo);
             if (lota_boleng(Leina, botelele_boleng, rulaganya_boleng, faele_bogolo) < 0) { 문자단말.Ngwala("Java 파일을 가져오지 못했습니다\n"); return; }
         }
     }

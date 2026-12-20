@@ -6,8 +6,8 @@ public final class Neteweke_selaodi {
     static int[] mobaele_aterese = new int[6];
     static int 송신수 = 0, 수신수 = 0, 오류수 = 0;
 
-    static int 설정읽기(int 장치번호, int 위치) {
-        mobaele_Boleng.입출력정수쓰기(0xcf8, 0x80000000 | (장치번호 << 11) | 위치);
+    static int 설정읽기(int 장치번호, int felo) {
+        mobaele_Boleng.입출력정수쓰기(0xcf8, 0x80000000 | (장치번호 << 11) | felo);
         return mobaele_Boleng.입출력정수읽기(0xcfc);
     }
 

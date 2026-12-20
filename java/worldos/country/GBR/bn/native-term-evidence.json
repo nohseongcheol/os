@@ -55,5 +55,1143 @@
     "verified_lexeme_history": null,
     "whole_roles": 1358,
     "pending_roles": 2259
+  },
+  "residual_names": {
+    "global_roles": {
+      "가운데": "মধ্য",
+      "개발": "বিকাশ",
+      "거리": "দূরত্ব",
+      "경계": "সীমানা",
+      "까닭": "কারণ",
+      "너비": "প্রস্থ",
+      "넷째": "চতুর্থ",
+      "높이": "উচ্চতা",
+      "다섯째": "পঞ্চম",
+      "둘": "দুই",
+      "둘째": "দ্বিতীয়",
+      "문서": "নথিপত্র",
+      "밀리초": "মিলিসেকেন্ড",
+      "사각형": "আয়তক্ষেত্র",
+      "색": "রং",
+      "설명": "বিবরণ",
+      "성공": "কামিয়াবি",
+      "셋째": "তৃতীয়",
+      "오른쪽": "ডান",
+      "왼쪽": "বাঁ",
+      "용량": "আওকাত",
+      "접두": "উপসর্গ",
+      "첫째": "প্রথম",
+      "초": "সেকেন্ড",
+      "판번호": "সংস্করণ",
+      "하나": "এক",
+      "한쌍": "জোড়া",
+      "화면": "পর্দা",
+      "간격": "স্পেস_স্থাপন",
+      "계산": "গণনা",
+      "나누기": "ভাগ",
+      "나라": "দেশ",
+      "더하기": "যোগ",
+      "뜻": "অর্থ",
+      "방향": "মুইখ্যা",
+      "변환": "রূপান্তর_করুন",
+      "빼기": "বিয়োগ",
+      "속도": "গতিবেগ",
+      "예제": "উদাহরণ",
+      "조각": "খণ্ড",
+      "종류": "জিনিস",
+      "회전": "পরিবর্তন",
+      "거짓": "মিথ্যা",
+      "고유": "স্বতন্ত্র",
+      "깊이": "গভীরতা",
+      "배포": "বিতরণ",
+      "새라이브러리": "নতুন_লাইব্রেরি",
+      "새이름": "নতুন_নাম",
+      "아래": "নিচে",
+      "위": "উপরে",
+      "음수": "ঋণাত্মক",
+      "이후": "পরে",
+      "입력": "ইনপুট",
+      "입력줄": "ইনপুট_লাইন",
+      "자바": "জাভা",
+      "참": "সত্য",
+      "최대": "সর্বোচ্চ",
+      "최소": "সর্বনিম্ন",
+      "통신": "যোগাযোগ",
+      "특수": "বিশেষ",
+      "파이썬": "পাইথন",
+      "플래그": "ফ্ল্যাগ",
+      "합": "যোগফল",
+      "환경": "পরিবেশ",
+      "test_낱말": "test_শব্দ",
+      "test_언어": "test_ভাষা",
+      "계속": "অব্যাহত_রাখুন",
+      "뒤로": "পূর্ববর্তী"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "মধ্য",
+      "wikt/middle",
+      {
+        "entry_language_code": "bn",
+        "form": "मध्य",
+        "language": "sa",
+        "relation": "learned borrowing"
+      }
+    ],
+    "간격": [
+      "স্পেস স্থাপন",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "값": [
+      "মান",
+      "mw/redirect-value",
+      {
+        "entry_language_code": "bn",
+        "form": "मान",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "개발": [
+      "বিকাশ",
+      "wikt/development"
+    ],
+    "거리": [
+      "দূরত্ব",
+      "wikt/distance",
+      {
+        "entry_language_code": "bn",
+        "form": "दूरत्व",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "거짓": [
+      "মিথ্যা",
+      "ui/libreoffice/6b1ce6e34b2305b9"
+    ],
+    "경계": [
+      "সীমানা",
+      "wikt/boundary",
+      {
+        "entry_language_code": "bn",
+        "form": "सीमन्",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "계산": [
+      "গণনা",
+      "wikt-native/Bengali",
+      {
+        "entry_language": "Bengali",
+        "form": "गणन",
+        "language": "sa",
+        "relation": "learned borrowing"
+      }
+    ],
+    "계속": [
+      "অব্যাহত রাখুন",
+      "commonvoice/bn/pages/contribute/common.ftl#continue"
+    ],
+    "고유": [
+      "স্বতন্ত্র",
+      "ui/libreoffice/89ddbb084cd20ae5"
+    ],
+    "기계": [
+      "মেশিন",
+      "wikt/machine"
+    ],
+    "기호": [
+      "প্রতীক",
+      "wikt/symbol"
+    ],
+    "깊이": [
+      "গভীরতা",
+      "ui/libreoffice/81f12a100b2e348a"
+    ],
+    "까닭": [
+      "কারণ",
+      "wikt/cause",
+      {
+        "entry_language_code": "bn",
+        "form": "कारण",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "나누기": [
+      "ভাগ",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "দেশ",
+      "wikt-native/Bengali",
+      {
+        "entry_language": "Bengali",
+        "form": "देश",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "내려받기": [
+      "ডাউনলোড",
+      "commonvoice/bn/pages/datasets.ftl#download"
+    ],
+    "너비": [
+      "প্রস্থ",
+      "wd/P2049"
+    ],
+    "넷째": [
+      "চতুর্থ",
+      "wikt/fourth"
+    ],
+    "높이": [
+      "উচ্চতা",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "পঞ্চম",
+      "wikt/fifth"
+    ],
+    "더하기": [
+      "যোগ",
+      "cldr/annotation-➕"
+    ],
+    "동작": [
+      "কাজ",
+      "ui/gtk/31c4e9becb1436f8",
+      {
+        "entry_language_code": "bn",
+        "form": "𑀓𑀚𑁆𑀚",
+        "language": "pra",
+        "relation": "inherited"
+      }
+    ],
+    "둘": [
+      "দুই",
+      "wikt/two",
+      {
+        "entry_language": "Bengali",
+        "form": "𑀤𑀼𑀯𑁂",
+        "language": "pra-mag",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "দ্বিতীয়",
+      "wikt/second"
+    ],
+    "뒤로": [
+      "পূর্ববর্তী",
+      "commonvoice/bn/pages/demo.ftl#card-button-back"
+    ],
+    "뜻": [
+      "অর্থ",
+      "wikt-native/Bengali",
+      {
+        "entry_language": "Bengali",
+        "form": "अर्थ",
+        "language": "sa",
+        "relation": "learned borrowing"
+      }
+    ],
+    "라이브러리": [
+      "লাইব্রেরি",
+      "ui/libreoffice/d77fbefef8107a87"
+    ],
+    "문서": [
+      "নথিপত্র",
+      "wikt/documentation"
+    ],
+    "밀리초": [
+      "মিলিসেকেন্ড",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "মুইখ্যা",
+      "wikt-native/Bengali"
+    ],
+    "배포": [
+      "বিতরণ",
+      "ui/libreoffice/955a34cb783ae2f2"
+    ],
+    "변환": [
+      "রূপান্তর করুন",
+      "ui/gtk/c3d9f540b5890330"
+    ],
+    "빼기": [
+      "বিয়োগ",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "আয়তক্ষেত্র",
+      "wikt/rectangle"
+    ],
+    "사용자": [
+      "ব্যবহারকারী",
+      "ui/libreoffice/a0b3afde7196f5e5"
+    ],
+    "사전": [
+      "অভিধান",
+      "ui/libreoffice/6115ee9293292e86"
+    ],
+    "새라이브러리": [
+      "নতুন লাইব্রেরি",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "নতুন নাম",
+      "ui/libreoffice/2fd63ad46ce3f4b2"
+    ],
+    "색": [
+      "রং",
+      "wd/Q1075",
+      {
+        "entry_language": "Bengali",
+        "form": "रङ्ग",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "서식": [
+      "বিন্যাস",
+      "ui/libreoffice/74ec0397d624d287"
+    ],
+    "설명": [
+      "বিবরণ",
+      "mw/listfiles_description",
+      {
+        "entry_language_code": "bn",
+        "form": "विवरण",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "성공": [
+      "কামিয়াবি",
+      "wikt/success",
+      {
+        "entry_language_code": "bn",
+        "form": "کامیابی",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "셋째": [
+      "তৃতীয়",
+      "wikt/third",
+      {
+        "entry_language": "Bengali",
+        "form": "तृतीय",
+        "language": "sa",
+        "relation": "learned borrowing"
+      }
+    ],
+    "속도": [
+      "গতিবেগ",
+      "wikt-native/Bengali"
+    ],
+    "아래": [
+      "নিচে",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "언어": [
+      "ভাষা",
+      "mw/pagelang-language",
+      {
+        "entry_language": "Bengali",
+        "form": "भाषा",
+        "language": "sa",
+        "relation": "learned borrowing"
+      }
+    ],
+    "열기": [
+      "খুলুন",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "예제": [
+      "উদাহরণ",
+      "ui/nautilus/9538a137951cd508",
+      {
+        "entry_language": "Bengali",
+        "form": "उदाहरण",
+        "language": "sa",
+        "relation": "derived"
+      }
+    ],
+    "오류": [
+      "ত্রুটি",
+      "ui/gtk/74a3e7670ad9e74e"
+    ],
+    "오류값": [
+      "ত্রুটি কোড",
+      "ui/libreoffice/a676c1110a71c34f"
+    ],
+    "오른쪽": [
+      "ডান",
+      "wikt/right",
+      {
+        "entry_language_code": "bn",
+        "form": "𑀤𑀸𑀳𑀺𑀡",
+        "language": "pra-mag",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "বাঁ",
+      "wikt/left",
+      {
+        "entry_language_code": "bn",
+        "form": "वाम",
+        "language": "sa",
+        "relation": "inherited"
+      }
+    ],
+    "용량": [
+      "আওকাত",
+      "wikt/capacity",
+      {
+        "entry_language_code": "bn",
+        "form": "أَوْقَات",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "위": [
+      "উপরে",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "위치": [
+      "অবস্থান",
+      "wikt/position"
+    ],
+    "음수": [
+      "ঋণাত্মক",
+      "ui/libreoffice/c2742fbd8c63866e"
+    ],
+    "이름": [
+      "নাম",
+      "wd/Q82799",
+      {
+        "entry_language": "Bengali",
+        "form": "𑀡𑀸𑀫",
+        "language": "pra",
+        "relation": "inherited"
+      }
+    ],
+    "이후": [
+      "পরে",
+      "ui/libreoffice/b47c51753ad55bac"
+    ],
+    "입력": [
+      "ইনপুট",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "입력줄": [
+      "ইনপুট লাইন",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자바": [
+      "জাভা",
+      "wd/Q251"
+    ],
+    "잘못된암호": [
+      "অবৈধ পাসওয়ার্ড",
+      "ui/libreoffice/95fd8b8a9332b1a8"
+    ],
+    "접두": [
+      "উপসর্গ",
+      "mw/interwiki-prefix-label"
+    ],
+    "조각": [
+      "খণ্ড",
+      "wikt-native/Bengali",
+      {
+        "entry_language": "Bengali",
+        "form": "खण्ड",
+        "language": "sa",
+        "relation": "learned borrowing"
+      }
+    ],
+    "조건": [
+      "শর্ত",
+      "ui/libreoffice/63e3e04968c904ad"
+    ],
+    "종류": [
+      "জিনিস",
+      "wikt-native/Bengali",
+      {
+        "entry_language": "Bengali",
+        "form": "جنس",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "참": [
+      "সত্য",
+      "ui/libreoffice/9f9fa95c9ef33971"
+    ],
+    "창": [
+      "উইন্ডো",
+      "ui/gtk/528cf8107333e52d"
+    ],
+    "첫째": [
+      "প্রথম",
+      "wikt/first",
+      {
+        "entry_language": "Bengali",
+        "form": "प्रथम",
+        "language": "sa",
+        "relation": "learned borrowing"
+      }
+    ],
+    "초": [
+      "সেকেন্ড",
+      "wd/Q11574",
+      {
+        "entry_language": "Bengali",
+        "form": "second",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "최대": [
+      "সর্বোচ্চ",
+      "ui/libreoffice/96fe0a9efb7f4407"
+    ],
+    "최소": [
+      "সর্বনিম্ন",
+      "ui/libreoffice/3d5c810b82a592d0"
+    ],
+    "크기": [
+      "আকার",
+      "ui/gtk/00d9ea57eea249ec",
+      {
+        "entry_language_code": "bn",
+        "form": "आकार",
+        "language": "sa",
+        "relation": "derived"
+      }
+    ],
+    "통신": [
+      "যোগাযোগ",
+      "ui/libreoffice/38d789ae55867e43"
+    ],
+    "특수": [
+      "বিশেষ",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "파이썬": [
+      "পাইথন",
+      "wd/Q28865"
+    ],
+    "판번호": [
+      "সংস্করণ",
+      "mw/version-software-version"
+    ],
+    "플래그": [
+      "ফ্ল্যাগ",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "하나": [
+      "এক",
+      "wikt/one",
+      {
+        "entry_language": "Bengali",
+        "form": "𑀏𑀓𑁆𑀓",
+        "language": "pra-mag",
+        "relation": "inherited"
+      }
+    ],
+    "한쌍": [
+      "জোড়া",
+      "wikt/pair"
+    ],
+    "합": [
+      "যোগফল",
+      "ui/libreoffice/7c479273f4bb9e78"
+    ],
+    "화면": [
+      "পর্দা",
+      "wikt/screen",
+      {
+        "entry_language_code": "bn",
+        "form": "پَرْدَه",
+        "language": "fa-cls",
+        "relation": "borrowed"
+      }
+    ],
+    "환경": [
+      "পরিবেশ",
+      "ui/libreoffice/d397b7025ae62fa7"
+    ],
+    "회전": [
+      "পরিবর্তন",
+      "wikt-native/Bengali",
+      {
+        "entry_language": "Bengali",
+        "form": "परिवर्तन",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/6b1ce6e34b2305b9": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_FALSE",
+      "korean": "거짓",
+      "msgid": "False",
+      "roles": [
+        "거짓"
+      ]
+    },
+    "wikt/boundary": {
+      "url": "https://en.wiktionary.org/wiki/boundary#English"
+    },
+    "wikt-native/Bengali/গণনা": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A6%97%E0%A6%A3%E0%A6%A8%E0%A6%BE#Bengali",
+      "language": "bn"
+    },
+    "commonvoice/bn/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/bn/pages/contribute/common.ftl"
+    },
+    "ui/libreoffice/89ddbb084cd20ae5": {
+      "component": "dbaccess",
+      "context": "indexdesigndialog|UNIQUE",
+      "korean": "고유(_U)",
+      "msgid": "_Unique",
+      "roles": [
+        "고유"
+      ]
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "wikt/symbol": {
+      "url": "https://en.wiktionary.org/wiki/symbol#English"
+    },
+    "ui/libreoffice/81f12a100b2e348a": {
+      "component": "svx",
+      "context": "extrustiondepthdialog|label2",
+      "korean": "깊이",
+      "msgid": "Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/Bengali/দেশ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A6%A6%E0%A7%87%E0%A6%B6#Bengali",
+      "language": "bn"
+    },
+    "commonvoice/bn/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/bn/pages/datasets.ftl"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "ui/gtk/31c4e9becb1436f8": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "동작",
+      "msgid": "Action",
+      "roles": [
+        "동작"
+      ]
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/bn/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/bn/pages/demo.ftl"
+    },
+    "wikt-native/Bengali/অর্থ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A6%85%E0%A6%B0%E0%A7%8D%E0%A6%A5#Bengali",
+      "language": "bn"
+    },
+    "ui/libreoffice/d77fbefef8107a87": {
+      "component": "cui",
+      "context": "macroselectordialog|libraryft",
+      "korean": "라이브러리",
+      "msgid": "Library",
+      "roles": [
+        "라이브러리"
+      ]
+    },
+    "wikt/documentation": {
+      "url": "https://en.wiktionary.org/wiki/documentation#English"
+    },
+    "wikt-native/Bengali/মুইখ্যা": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A6%AE%E0%A7%81%E0%A6%87%E0%A6%96%E0%A7%8D%E0%A6%AF%E0%A6%BE#Bengali",
+      "language": "bn"
+    },
+    "ui/libreoffice/955a34cb783ae2f2": {
+      "component": "sc",
+      "context": "randomnumbergenerator|distribution-label",
+      "korean": "배포:",
+      "msgid": "Distribution:",
+      "roles": [
+        "배포"
+      ]
+    },
+    "ui/gtk/c3d9f540b5890330": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "변환(_C)",
+      "msgid": "_Convert",
+      "roles": [
+        "변환"
+      ]
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "ui/libreoffice/a0b3afde7196f5e5": {
+      "component": "svtools",
+      "context": "placeedit|loginLabel",
+      "korean": "사용자:",
+      "msgid": "User:",
+      "roles": [
+        "사용자"
+      ]
+    },
+    "ui/libreoffice/6115ee9293292e86": {
+      "component": "svtools",
+      "context": "STR_SVT_COLLATE_DICTIONARY",
+      "korean": "사전",
+      "msgid": "Dictionary",
+      "roles": [
+        "사전"
+      ]
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/2fd63ad46ce3f4b2": {
+      "component": "cui",
+      "context": "RID_SVXSTR_LABEL_NEW_NAME",
+      "korean": "새 이름(~N)",
+      "msgid": "~New name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/libreoffice/74ec0397d624d287": {
+      "component": "sfx2",
+      "context": "STR_GID_FORMAT",
+      "korean": "서식",
+      "msgid": "Format",
+      "roles": [
+        "서식"
+      ]
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt-native/Bengali/গতিবেগ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A6%97%E0%A6%A4%E0%A6%BF%E0%A6%AC%E0%A7%87%E0%A6%97#Bengali",
+      "language": "bn"
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/9538a137951cd508": {
+      "component": "po",
+      "context": "",
+      "korean": "예제: ",
+      "msgid": "Examples: ",
+      "roles": [
+        "예제"
+      ]
+    },
+    "ui/gtk/74a3e7670ad9e74e": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "오류",
+      "msgid": "Error",
+      "roles": [
+        "오류"
+      ]
+    },
+    "ui/libreoffice/a676c1110a71c34f": {
+      "component": "dbaccess",
+      "context": "STR_EXCEPTION_ERRORCODE",
+      "korean": "오류 코드",
+      "msgid": "Error code",
+      "roles": [
+        "오류값"
+      ]
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt/capacity": {
+      "url": "https://en.wiktionary.org/wiki/capacity#English"
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "wikt/position": {
+      "url": "https://en.wiktionary.org/wiki/position#English"
+    },
+    "ui/libreoffice/c2742fbd8c63866e": {
+      "component": "sfx2",
+      "context": "editdurationdialog|negative",
+      "korean": "음수(_N)",
+      "msgid": "_Negative",
+      "roles": [
+        "음수"
+      ]
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "ui/libreoffice/b47c51753ad55bac": {
+      "component": "cui",
+      "context": "numberingoptionspage|suffixft",
+      "korean": "이후:",
+      "msgid": "After:",
+      "roles": [
+        "이후"
+      ]
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "wd/Q251": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q251.json",
+      "revision": 2582093256
+    },
+    "ui/libreoffice/95fd8b8a9332b1a8": {
+      "component": "svx",
+      "context": "RID_SVXSTR_ERR_OLD_PASSWD",
+      "korean": "잘못된 암호",
+      "msgid": "Invalid password",
+      "roles": [
+        "잘못된암호"
+      ]
+    },
+    "wikt-native/Bengali/খণ্ড": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A6%96%E0%A6%A3%E0%A7%8D%E0%A6%A1#Bengali",
+      "language": "bn"
+    },
+    "ui/libreoffice/63e3e04968c904ad": {
+      "component": "svx",
+      "context": "adddataitemdialog|calculatecond",
+      "korean": "조건",
+      "msgid": "Condition",
+      "roles": [
+        "조건"
+      ]
+    },
+    "wikt-native/Bengali/জিনিস": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A6%9C%E0%A6%BF%E0%A6%A8%E0%A6%BF%E0%A6%B8#Bengali",
+      "language": "bn"
+    },
+    "ui/libreoffice/9f9fa95c9ef33971": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_TRUE",
+      "korean": "참",
+      "msgid": "True",
+      "roles": [
+        "참"
+      ]
+    },
+    "ui/gtk/528cf8107333e52d": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "창",
+      "msgid": "Window",
+      "roles": [
+        "창"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "ui/libreoffice/96fe0a9efb7f4407": {
+      "component": "svx",
+      "context": "functionmenu|max",
+      "korean": "최대",
+      "msgid": "Maximum",
+      "roles": [
+        "최대"
+      ]
+    },
+    "ui/libreoffice/3d5c810b82a592d0": {
+      "component": "svx",
+      "context": "functionmenu|min",
+      "korean": "최소",
+      "msgid": "Minimum",
+      "roles": [
+        "최소"
+      ]
+    },
+    "ui/gtk/00d9ea57eea249ec": {
+      "component": "po",
+      "context": "",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "ui/libreoffice/38d789ae55867e43": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_COMMUNICATION",
+      "korean": "통신",
+      "msgid": "Communication",
+      "roles": [
+        "통신"
+      ]
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "wd/Q28865": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q28865.json",
+      "revision": 2579905709
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "ui/libreoffice/7c479273f4bb9e78": {
+      "component": "sc",
+      "context": "consolidatedialog|func",
+      "korean": "합",
+      "msgid": "Sum",
+      "roles": [
+        "합"
+      ]
+    },
+    "wikt/screen": {
+      "url": "https://en.wiktionary.org/wiki/screen#English"
+    },
+    "ui/libreoffice/d397b7025ae62fa7": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_ENVIRONMENT",
+      "korean": "환경",
+      "msgid": "Environment",
+      "roles": [
+        "환경"
+      ]
+    },
+    "wikt-native/Bengali/পরিবর্তন": {
+      "url": "https://en.wiktionary.org/wiki/%E0%A6%AA%E0%A6%B0%E0%A6%BF%E0%A6%AC%E0%A6%B0%E0%A7%8D%E0%A6%A4%E0%A6%A8#Bengali",
+      "language": "bn"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_শব্দ",
+      "subject_role": "단어",
+      "attestation": [
+        "শব্দ",
+        "wikt-native/Bengali",
+        {
+          "entry_language": "Bengali",
+          "form": "शब्द",
+          "language": "sa",
+          "relation": "learned borrowing"
+        }
+      ],
+      "sources": {
+        "wikt-native/Bengali/শব্দ": {
+          "url": "https://en.wiktionary.org/wiki/%E0%A6%B6%E0%A6%AC%E0%A7%8D%E0%A6%A6#Bengali",
+          "language": "bn"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_ভাষা",
+      "subject_role": "언어",
+      "attestation": [
+        "ভাষা",
+        "mw/pagelang-language",
+        {
+          "entry_language": "Bengali",
+          "form": "भाषा",
+          "language": "sa",
+          "relation": "learned borrowing"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

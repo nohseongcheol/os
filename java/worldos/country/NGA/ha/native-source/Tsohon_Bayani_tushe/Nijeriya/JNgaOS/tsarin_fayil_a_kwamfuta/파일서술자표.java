@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int 위치옮기기(int Indes, int 거리, int 기준) {
+    public int 위치옮기기(int Indes, int nisa, int 기준) {
         서술자 Mashigar_bayanai_Daraja = 서술자들.get(Integer.valueOf(Indes));
         if (Mashigar_bayanai_Daraja == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = Bi_bango_Daraja + 거리;
+        int 새위치 = Bi_bango_Daraja + nisa;
         if (새위치 < 0) {
             return -22;
         }

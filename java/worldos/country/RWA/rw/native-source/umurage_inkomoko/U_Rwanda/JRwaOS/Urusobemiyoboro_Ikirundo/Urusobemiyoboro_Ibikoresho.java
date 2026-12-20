@@ -6,35 +6,35 @@ public final class Urusobemiyoboro_Ibikoresho {
     private Urusobemiyoboro_Ibikoresho() {
     }
 
-    public static int 큰순서짧은정수(byte[] amakurushingiro, int 위치) {
-        범위확인(amakurushingiro, 위치, 2);
-        return ((amakurushingiro[위치] & 0xff) << 8) | (amakurushingiro[위치 + 1] & 0xff);
+    public static int 큰순서짧은정수(byte[] amakurushingiro, int umwanya) {
+        범위확인(amakurushingiro, umwanya, 2);
+        return ((amakurushingiro[umwanya] & 0xff) << 8) | (amakurushingiro[umwanya + 1] & 0xff);
     }
 
-    public static long 큰순서정수(byte[] amakurushingiro, int 위치) {
-        범위확인(amakurushingiro, 위치, 4);
-        return ((long) (amakurushingiro[위치] & 0xff) << 24)
-                | ((long) (amakurushingiro[위치 + 1] & 0xff) << 16)
-                | ((long) (amakurushingiro[위치 + 2] & 0xff) << 8)
-                | (amakurushingiro[위치 + 3] & 0xffL);
+    public static long 큰순서정수(byte[] amakurushingiro, int umwanya) {
+        범위확인(amakurushingiro, umwanya, 4);
+        return ((long) (amakurushingiro[umwanya] & 0xff) << 24)
+                | ((long) (amakurushingiro[umwanya + 1] & 0xff) << 16)
+                | ((long) (amakurushingiro[umwanya + 2] & 0xff) << 8)
+                | (amakurushingiro[umwanya + 3] & 0xffL);
     }
 
     public static int 인터넷검사합(byte[] amakurushingiro, int ihuriro, int uburebure_agaciro) {
         범위확인(amakurushingiro, ihuriro, uburebure_agaciro);
-        long 합 = 0;
+        long Igiteranyo = 0;
         int 끝 = ihuriro + uburebure_agaciro;
-        int 위치 = ihuriro;
-        while (위치 + 1 < 끝) {
-            합 += 큰순서짧은정수(amakurushingiro, 위치);
-            위치 += 2;
+        int umwanya = ihuriro;
+        while (umwanya + 1 < 끝) {
+            Igiteranyo += 큰순서짧은정수(amakurushingiro, umwanya);
+            umwanya += 2;
         }
-        if (위치 < 끝) {
-            합 += (amakurushingiro[위치] & 0xff) << 8;
+        if (umwanya < 끝) {
+            Igiteranyo += (amakurushingiro[umwanya] & 0xff) << 8;
         }
-        while ((합 >>> 16) != 0) {
-            합 = (합 & 0xffff) + (합 >>> 16);
+        while ((Igiteranyo >>> 16) != 0) {
+            Igiteranyo = (Igiteranyo & 0xffff) + (Igiteranyo >>> 16);
         }
-        return (int) (~합) & 0xffff;
+        return (int) (~Igiteranyo) & 0xffff;
     }
 
     public static boolean 이더넷틀인가(byte[] amakurushingiro) {
@@ -48,13 +48,13 @@ public final class Urusobemiyoboro_Ibikoresho {
         return 큰순서짧은정수(amakurushingiro, 12);
     }
 
-    public static boolean 상호통신망규약사판인가(byte[] amakurushingiro, int 위치) {
-        if (amakurushingiro == null || 위치 < 0 || amakurushingiro.length - 위치 < 20) {
+    public static boolean 상호통신망규약사판인가(byte[] amakurushingiro, int umwanya) {
+        if (amakurushingiro == null || umwanya < 0 || amakurushingiro.length - umwanya < 20) {
             return false;
         }
-        int verisiyo_agaciro = (amakurushingiro[위치] >>> 4) & 0xf;
-        int Umutwengaruka_uburebure = (amakurushingiro[위치] & 0xf) * 4;
-        return verisiyo_agaciro == 4 && Umutwengaruka_uburebure >= 20 && amakurushingiro.length - 위치 >= Umutwengaruka_uburebure;
+        int verisiyo_agaciro = (amakurushingiro[umwanya] >>> 4) & 0xf;
+        int Umutwengaruka_uburebure = (amakurushingiro[umwanya] & 0xf) * 4;
+        return verisiyo_agaciro == 4 && Umutwengaruka_uburebure >= 20 && amakurushingiro.length - umwanya >= Umutwengaruka_uburebure;
     }
 
     private static void 범위확인(byte[] amakurushingiro, int ihuriro, int uburebure_agaciro) {

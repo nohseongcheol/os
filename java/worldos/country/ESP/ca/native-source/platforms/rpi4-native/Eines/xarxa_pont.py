@@ -73,10 +73,10 @@ class xarxa_pont:
     def 실행틀(자신, paquet_dades):
         자신.tecnologies_de_la_informació_pendent[1] += struct.pack('!I', len(paquet_dades)) + paquet_dades
 
-    def traça_paquet(자신, 방향, paquet_dades):
+    def traça_paquet(자신, Direcció, paquet_dades):
         if not 자신.capturar or len(paquet_dades)<20: return
         DESPLAÇAMENT_VALOR=(paquet_dades[0]&15)*4
-        introducció_VALOR={'time':time.monotonic(),'direction':방향,'bytes':len(paquet_dades),'protocol':paquet_dades[9]}
+        introducció_VALOR={'time':time.monotonic(),'direction':Direcció,'bytes':len(paquet_dades),'protocol':paquet_dades[9]}
         if paquet_dades[9]==6 and len(paquet_dades)>=DESPLAÇAMENT_VALOR+20:
             원본자료,destinació_dades_ADREÇA,순서번호,확인번호,configuració_Servei_de_transferència_intel_ligent_en_segon_terme,Finestra=struct.unpack_from('!HHIIHH',paquet_dades,DESPLAÇAMENT_VALOR)
             introducció_VALOR.update(source=원본자료,destination=destinació_dades_ADREÇA,seq=순서번호,ack=확인번호,flags=configuració_Servei_de_transferència_intel_ligent_en_segon_terme&255,window=Finestra,

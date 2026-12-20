@@ -3,7 +3,7 @@ package ইন্দিয়া.JIndOS.핵심;
 
 import ইন্দিয়া.JIndOS.기억공간.기억공간관리자;
 import ইন্দিয়া.JIndOS.기억공간.쪽관리자;
-import ইন্দিয়া.JIndOS.입력.입력관리자;
+import ইন্দিয়া.JIndOS.ইনপুত.입력관리자;
 import ইন্দিয়া.JIndOS.작업.과정;
 import ইন্দিয়া.JIndOS.작업.배정기;
 import ইন্দিয়া.JIndOS.체계호출.체계호출;

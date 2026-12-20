@@ -3,7 +3,7 @@ package Italija.JItaOS.jedro;
 
 import Italija.JItaOS.pomnilnik_območje.pomnilnik_Upravitelj;
 import Italija.JItaOS.pomnilnik_območje.stran_Upravitelj;
-import Italija.JItaOS.입력.입력관리자;
+import Italija.JItaOS.Vnos.입력관리자;
 import Italija.JItaOS.작업.Proces_VALUE;
 import Italija.JItaOS.작업.Načrtovalec;
 import Italija.JItaOS.체계호출.체계호출;

@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.gids_VALUE = Path(self.임시.name)
 
-    def bou_bron(self, Bron, 추가=None, 성공=True, teiken='linux', 내보냄=None):
+    def bou_bron(self, Bron, 추가=None, sukses=True, teiken='linux', 내보냄=None):
         pad_Lys = []
         for Naam, Inhoud_VALUE in dict({'시험': Bron}, **(추가 or {})).items():
             Pad = self.gids_VALUE / (Naam + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: Opdrag += ['--export', 내보냄]
         maatreël = subprocess.run(Opdrag + pad_Lys,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if sukses:
             self.assertEqual(maatreël.returncode, 0, maatreël.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(maatreël.returncode, 0)
@@ -42,7 +42,7 @@ class 네이티브시험(unittest.TestCase):
                        [str(Pad) for Pad in self.gids_VALUE.glob('*.java')], check=True, timeout=30)
         기대 = subprocess.run(['java', '-cp', str(self.gids_VALUE), 'hou'], timeout=5).returncode
         werklik_data = self.실행결과()
-        self.assertGreaterEqual(werklik_data, 0, '신호로 종료됨 (샌드박스의 32비트 syscall 제한 여부 verifieer)')
+        self.assertGreaterEqual(werklik_data, 0, '신호로 종료됨 (샌드박스의 32비트 syscall Limiet 여부 verifieer)')
         self.assertEqual(werklik_data, 기대)
 
     def test_정수연산과이동(self):
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         verklaring = '\n'.join('int VALUE{} = {};'.format(INDEX, INDEX) for INDEX in range(270))
         덧셈 = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
         self.자바대조('public class 시험 { public static int Loop() {' + verklaring +
-                    'VALUE_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'VALUE269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
-                self.bou_bron('public class 시험 { ' + 몸체 + ' }', 성공=False)
+                self.bou_bron('public class 시험 { ' + 몸체 + ' }', sukses=False)
 
     def test_실패시기존출력보존(self):
         Afvoer = self.gids_VALUE / 'native'
         Afvoer.write_bytes(b'original-output')
-        self.bou_bron('public class 시험 { public static int Loop() { return missing; } }', 성공=False)
+        self.bou_bron('public class 시험 { public static int Loop() { return missing; } }', sukses=False)
         self.assertEqual(Afvoer.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.gids_VALUE / 'native')]))
         # gebruiker ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.bou_bron('public class 시험 { public static int Loop() { return mobiel_VALUE.포트읽기(1); } }',
-                    {'mobiel_VALUE': 'public class mobiel_VALUE { public static native int 포트읽기(int VALUE); }'}, 성공=False, teiken='user')
+                    {'mobiel_VALUE': 'public class mobiel_VALUE { public static native int 포트읽기(int VALUE); }'}, sukses=False, teiken='user')
 
     def test_내보내기검증(self):
         Bron = 'public class 시험 { public static int Loop() { return 0; } static int 호출(int VALUE) { return VALUE; } }'
         self.bou_bron(Bron, teiken='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.gids_VALUE / 'native')]))
-        self.bou_bron(Bron, 성공=False, 내보냄='bad;name=시험.호출')
-        self.bou_bron(Bron, 성공=False, 내보냄='missing=시험.없음')
+        self.bou_bron(Bron, sukses=False, 내보냄='bad;name=시험.호출')
+        self.bou_bron(Bron, sukses=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

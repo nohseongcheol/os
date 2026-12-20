@@ -31,9 +31,9 @@ public final class mreža_upravljački_program {
 
     static boolean vrati_VALUE() {
         uređaj_VALUE.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int Pokreni = uređaj_VALUE.밀리초();
+        int Pokreni = uređaj_VALUE.milisekunda();
         while ((uređaj_VALUE.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (uređaj_VALUE.밀리초() - Pokreni > 100) return false;
+            if (uređaj_VALUE.milisekunda() - Pokreni > 100) return false;
         primiti_položaj = 0; 송신칸 = 0;
         uređaj_VALUE.입출력정수쓰기(입출력기준주소 + 0x30, uređaj_VALUE.mreža_Memorija());
         for (int INDEX = 0; INDEX < 4; INDEX++) uređaj_VALUE.입출력정수쓰기(입출력기준주소 + 0x20 + INDEX * 4, uređaj_VALUE.mreža_Memorija() + 12288);
@@ -45,24 +45,24 @@ public final class mreža_upravljački_program {
         return true;
     }
 
-    static int slati(int[] podaci, int 길이) {
+    static int slati(int[] podaci, int duljina) {
         if (입출력기준주소 == 0) return -19;
-        if (길이 < 14 || 길이 > 1514) return -90;
+        if (duljina < 14 || duljina > 1514) return -90;
         int stanje_prebaciti = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int Pokreni = uređaj_VALUE.밀리초();
+        int Pokreni = uređaj_VALUE.milisekunda();
         while ((uređaj_VALUE.입출력정수읽기(stanje_prebaciti) & 0x2000) == 0)
-            if (uređaj_VALUE.밀리초() - Pokreni > 100) return -110;
-        int Veličina = 길이 < 60 ? 60 : 길이;
+            if (uređaj_VALUE.milisekunda() - Pokreni > 100) return -110;
+        int Veličina = duljina < 60 ? 60 : duljina;
         for (int INDEX = 0; INDEX < Veličina; INDEX++)
-            uređaj_VALUE.zapisivanje_Memorija(uređaj_VALUE.mreža_Memorija() + 12288 + INDEX, INDEX < 길이 ? podaci[INDEX] : 0);
+            uređaj_VALUE.zapisivanje_Memorija(uređaj_VALUE.mreža_Memorija() + 12288 + INDEX, INDEX < duljina ? podaci[INDEX] : 0);
         uređaj_VALUE.입출력정수쓰기(stanje_prebaciti, Veličina | 0x00080000);
-        Pokreni = uređaj_VALUE.밀리초();
+        Pokreni = uređaj_VALUE.milisekunda();
         while ((uređaj_VALUE.입출력정수읽기(stanje_prebaciti) & 0xe0008000) == 0)
-            if (uređaj_VALUE.밀리초() - Pokreni > 100) return -110;
+            if (uređaj_VALUE.milisekunda() - Pokreni > 100) return -110;
         if ((uređaj_VALUE.입출력정수읽기(stanje_prebaciti) & 0x8000) == 0) { pogreška_COUNT++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;
-        return 길이;
+        return duljina;
     }
 
     static int primiti(int[] podaci) {
@@ -81,15 +81,15 @@ public final class mreža_upravljački_program {
             if (!vrati_VALUE()) 입출력기준주소 = 0;
             return 0;
         }
-        int 길이 = Veličina - 4;
+        int duljina = Veličina - 4;
         if ((Stanje_VALUE & 1) != 0) {
-            for (int INDEX = 0; INDEX < 길이; INDEX++) podaci[INDEX] = uređaj_VALUE.기억읽기(머리 + 4 + INDEX);
+            for (int INDEX = 0; INDEX < duljina; INDEX++) podaci[INDEX] = uređaj_VALUE.기억읽기(머리 + 4 + INDEX);
             primiti_COUNT++;
-        } else { 길이 = 0; pogreška_COUNT++; }
+        } else { duljina = 0; pogreška_COUNT++; }
         primiti_položaj = (primiti_položaj + Veličina + 4 + 3) & ~3;
         primiti_položaj &= 8191;
         uređaj_VALUE.입출력짧은수쓰기(입출력기준주소 + 0x38, (primiti_položaj - 16) & 65535);
         uređaj_VALUE.입출력짧은수쓰기(입출력기준주소 + 0x3e, 0x000f);
-        return 길이;
+        return duljina;
     }
 }

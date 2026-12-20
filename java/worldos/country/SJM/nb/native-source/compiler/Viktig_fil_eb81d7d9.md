@@ -19,11 +19,11 @@ bygg_System vert: Linux, Python 3.6 이상, JDK 11 이상(`javac --release 8`), 
 ```sh
 cd /home/user/jkoros/compiler
 make
-./build/계산
-echo $?                  # 0이면 예제 시험 성공
+./build/regning
+echo $?                  # 0이면 Eksempler 시험 suksess
 
-python3 kompilator.py --target linux --entry 계산.Kjør_2 \
-    -o build/계산 예제/계산.java
+python3 kompilator.py --target linux --entry regning.Kjør_2 \
+    -o build/regning Eksempler/regning.java
 
 make test
 ```
@@ -47,10 +47,10 @@ Java 파일은 필요한 클래스들을 한꺼번에 전달한다. Utgang 옆�
 
 ## støtte_VERDI klippe
 
-- `int`, `boolean`, `byte`, `short`, `char`의 32비트 계산 및 Type_VERDI KONVERTER_VERDI.
+- `int`, `boolean`, `byte`, `short`, `char`의 32비트 regning 및 Type_VERDI KONVERTER_VERDI.
 - statisk_VERDI 필드와 statisk_VERDI FUNKSJON_VERDI, 매개변수·반환값, 재귀, 클래스별 지연 초기화와 starte Krets_VERDI.
 - 조건문, 반복문, 단락 평가, 삼항식, heltall `switch`, 넓은 lokal_Omfang variabel_VERDI 인덱스.
-- 덧셈·뺄셈·곱셈·나눗셈·나머지·bit_VERDI 연산과 flytte_VERDI_83b651b8. Java의 오버플로 및 `MIN_VALUE / -1` 동작을 유지한다.
+- addisjon·뺄셈·곱셈·나눗셈·나머지·bit_VERDI 연산과 flytte_VERDI_83b651b8. Java의 오버플로 및 `MIN_VALUE / -1` 동작을 유지한다.
 - `int[]` generere·초기값 0·lengde_VERDI·Les·Skriv·referere 비교. 256KiB 고정 MATRISE_VERDI område_VERDI_0e9a97ab, 널/senket_skrift_VERDI/Størrelse/e_post_område 검사.
 - streng_VERDI 리터럴과 `String` referere, `length()` 및 `charAt()`. 문자열은 UTF-16 KODE_VERDI 단위로 저장하고 같은 리터럴은 공유한다. NUL 및 대리쌍도 시험한다.
 - norsk time_VERDI·FUNKSJON_VERDI·variabel_VERDI·Fil Navn.
@@ -64,7 +64,7 @@ unntak objekt_VERDI 대신 런타임 feil 번호로 중단한다. Linux와 jkoro
 | 1 | 0으로 Divisjon_KR |
 | 2 | 널 referere |
 | 3 | MATRISE_VERDI/streng_VERDI senket_skrift_VERDI klippe 초과 |
-| 4 | 음수 MATRISE_VERDI Størrelse |
+| 4 | Negativ MATRISE_VERDI Størrelse |
 | 5 | MATRISE_VERDI område_VERDI_0e9a97ab 부족 |
 
 MATRISE_VERDI 영역은 증가식 할당이며 회수하지 않는다. 재귀 스택의 grense_VERDI 검사도 아직 없으므로 무제한 재귀를 안전하게 처리하는 런타임은 아니다. 특권 kjerne_VERDI 및 신뢰할 nummer 있는 작은 프로그램용 opprinnelig_tilstand 구현이다.
@@ -75,7 +75,7 @@ kjerne_VERDI 대상에서는 `os/KILDE/enhet_VERDI.java`, bruker 대상에서는
 
 Java KILDE 또는 `.class` 입력을 받는다. 전체 JVM 바이트코드 검증기는 제공하지 않는다. 어노테이션 처리는 비활성화하고 비어 있는 time_VERDI Sti/KILDE 경로에서 명시한 소스만 컴파일한다.
 
-## 검증과 구현 근거
+## 검증과 gjennomføring 근거
 
 `시험/test_compiler.py`의 14개 시험에는 네이티브 ELF와 OpenJDK의 operasjon_VERDI KR 대조, time_VERDI starte, heltall 극값, streng_VERDI/MATRISE_VERDI, 재귀·switch·wide, 런타임 오류와 미지원 기능 avvise_VERDI, feil_VERDI 시 Utgang 보존, bruker ELF/tillatelse_VERDI grense_VERDI 및 내보내기 검증이 포함된다. 이것은 Java 전체 적합성 시험은 아니다.
 

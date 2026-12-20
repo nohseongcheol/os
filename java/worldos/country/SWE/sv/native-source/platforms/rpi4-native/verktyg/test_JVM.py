@@ -13,7 +13,7 @@ def Kör():
     utleverans = åtgärd_rot / 'build/verification/jvm'
     Kurs_väg = utleverans / 'classes'; Kurs_väg.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = åtgärd_rot / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((åtgärd_rot / 'tester/자바').rglob('*.java'))
+    원문목록 = sorted((åtgärd_rot / 'tester/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(Kurs_väg)] + [str(sträng_data) for sträng_data in 원문목록])
     test_ange = [('객체시험', ['Bakgrund_värde', 'gren_värde', '계산가능']), ('예외시험', []), ('mängd_test', []),
              ('가닥시험', ['räknare_värde', 'uppgift_Action', 'tråd_värde']), ('한글시험', []), ('test_Nätverk', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('validera.test_bunt', []), ('post_kompatibilitet_test', [])]
@@ -27,7 +27,7 @@ def Kör():
             명령인수 = ['python3', str(åtgärd_rot / 'verktyg/köra_fil.py'), str(Kurs_väg / (Namn.replace('.', '/') + '.class'))]
             if '.' in Namn: 명령인수 += ['--class-name', Namn]
             for ta_med in 포함인수: 명령인수 += ['--include', str(Kurs_väg / (ta_med + '.class'))]
-            if Namn == '한글소스': 명령인수[2] = str(åtgärd_rot / 'tester/자바/한글소스.java')
+            if Namn == '한글소스': 명령인수[2] = str(åtgärd_rot / 'tester/Java/한글소스.java')
             Slutfört_belopp = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             verklig_KR = Slutfört_belopp.stdout.decode('utf-8').replace('\r\n', '\n')
             (utleverans / (Namn + '.log')).write_text(verklig_KR, encoding='utf-8')

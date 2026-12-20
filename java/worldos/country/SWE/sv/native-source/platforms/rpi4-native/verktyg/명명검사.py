@@ -22,7 +22,7 @@ def Kör():
     가변매개함수 = set()
     나무들 = {}
     공용번역기들 = [centrallager_rot/'compiler/kompilerare.py', centrallager_rot/'compiler/기계어미리번역.py']
-    for sökväg_2 in list((åtgärd_rot/'verktyg').glob('*.py')) + list((åtgärd_rot/'예제').rglob('*.py')) + 공용번역기들:
+    for sökväg_2 in list((åtgärd_rot/'verktyg').glob('*.py')) + list((åtgärd_rot/'exempel').rglob('*.py')) + 공용번역기들:
         if sökväg_2.name.endswith(('이름반영.py', '이름분석.py')): continue
         fil_ANTAL += 1
         나무 = ast.parse(sökväg_2.read_text()); 나무들[sökväg_2] = 나무
@@ -52,9 +52,9 @@ def Kör():
         Föregående_objekt, aktuellt_objekt, Process_värde_post = inmatningsrad.split('\t')
         if not (åtgärd_rot/aktuellt_objekt).is_file(): 실패들.append('flytta_värde filnamn 없음: '+aktuellt_objekt)
         if Process_värde_post == '호환진입점유지' and not (åtgärd_rot/Föregående_objekt).is_file(): 실패들.append('호환 startpunkt 없음: '+Föregående_objekt)
-    예제 = (åtgärd_rot.parents[1]/'example/java/Nätverksexempel.java').read_text()
+    exempel = (åtgärd_rot.parents[1]/'example/java/Nätverksexempel.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in exempel: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for sökväg_2 in sorted((åtgärd_rot.parents[1]/'example/java').glob('*.java')):
@@ -76,7 +76,7 @@ def Kör():
     for Namn in ('nät_serie', 'datagramsocket', 'datagram_protokoll', 'socket_ADRESS', 'nät_socket_ADRESS', 'Skapa_deltagare', 'skicka_datagram_data'):
         if re.search(r'^#define\s+'+Namn+r'\b', 머리, re.M): 실패들.append('C 직접 implementation 대신 makro_värde använda_värde: '+Namn)
     자바파일수 = 0
-    for rot_värde in ('källfil', 'användarutrymme/자바', '한국어자바'):
+    for rot_värde in ('källfil', 'användarutrymme/Java', '한국어자바'):
         for sökväg_2 in (åtgärd_rot/rot_värde).rglob('*.java'):
             자바파일수 += 1
             källfil = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', sökväg_2.read_text())
@@ -112,6 +112,6 @@ def Kör():
     mål_värde = åtgärd_rot/'build/verification/naming'; mål_värde.mkdir(parents=True, exist_ok=True)
     (mål_värde/'report.json').write_text(json.dumps(LOG_POST, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: Svenska deklaration·filnamn sökväg_2·호환 startpunkt·kommunikation 예제')
+    print('PASS: Svenska deklaration·filnamn sökväg_2·호환 startpunkt·kommunikation exempel')
 
 if __name__ == '__main__': Kör()

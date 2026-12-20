@@ -117,10 +117,10 @@ def daw():
                 tanneef_xëyma.close()
                 if duglante_lël.poll() is None:duglante_lël.kill();duglante_lël.wait()
             tënk_xëyma['checks'].append('SSH interactive terminal request, command, Ctrl-D disconnect')
-            def 정확히(JOKKOO, 수):
+            def 정확히(JOKKOO, lim):
                 mbir=bytearray()
-                while len(mbir)<수:
-                    덩이=JOKKOO.recv(수-len(mbir))
+                while len(mbir)<lim:
+                    덩이=JOKKOO.recv(lim-len(mbir))
                     if not 덩이: raise AssertionError('RFB EOF')
                     mbir.extend(덩이)
                 return bytes(mbir)
@@ -130,7 +130,7 @@ def daw():
                 JOKKOO.sendall(b'RFB 003.008\n');assert 정확히(JOKKOO,2)==b'\x01\x02'
                 JOKKOO.sendall(b'\x02');natt_xëyma=정확히(JOKKOO,16)
                 입력암호=pasu_dugg_xëyma.encode('ascii')[:8].ljust(8, b'\0')
-                열쇠=bytes(int('{:08b}'.format(수)[::-1],2) for 수 in 입력암호)
+                열쇠=bytes(int('{:08b}'.format(lim)[::-1],2) for lim in 입력암호)
                 JOKKOO.sendall(DES.new(열쇠,DES.MODE_ECB).encrypt(natt_xëyma))
                 nekkin_xëyma=struct.unpack('!I',정확히(JOKKOO,4))[0]
                 return JOKKOO,nekkin_xëyma
@@ -142,19 +142,19 @@ def daw():
                 JOKKOO.sendall(b'\x01');초기=정확히(JOKKOO,24);너비,높이=struct.unpack('!HH',초기[:4]);tur_253d1510=정확히(JOKKOO,struct.unpack('!I',초기[20:24])[0])
                 assert (너비,높이)==(640,480) and b'jkoros native'==tur_253d1510
                 def 화면(증분=0):
-                    JOKKOO.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(JOKKOO,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    JOKKOO.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(JOKKOO,4);lim=struct.unpack('!H',머리[2:])[0];합계=0
                     deseñ_xëyma=bytearray(너비*높이*4)
-                    for _ in range(수):
+                    for _ in range(lim):
                         rëddu_iks_yi,세로좌표,영역너비,영역높이,doxalin_anam=struct.unpack('!HHHHi',정확히(JOKKOO,12));assert doxalin_anam==0 and rëddu_iks_yi+영역너비<=너비 and 세로좌표+영역높이<=높이
                         piksel=정확히(JOKKOO,영역너비*영역높이*4);합계+=len(piksel)
                         for buum in range(영역높이):deseñ_xëyma[((세로좌표+buum)*너비+rëddu_iks_yi)*4:((세로좌표+buum)*너비+rëddu_iks_yi+영역너비)*4]=piksel[buum*영역너비*4:(buum+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
                         Image.frombytes('RGB',(너비,높이),bytes(deseñ_xëyma),'raw','BGRX').save(str(출력/'native-vnc.png'))
-                    return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                    return lim,합계
+                lim,합계=화면();assert lim>0 and 합계==너비*높이*4
                 tënk_xëyma['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                lim,합계=화면(1);assert 합계<너비*높이*4
                 tënk_xëyma['checks'].append('RFB incremental update')
                 처음=len(làq_Dënk)
                 for Araf_xëyma in 'echo VNC_NATIVE_PASS\r':

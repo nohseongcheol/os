@@ -31,7 +31,7 @@ def vahvista_polku(Nimi, asennus_polku=True):
     if '\\' in Nimi or any(ord(merkki_ARVO) < 32 or ord(merkki_ARVO) == 127 for merkki_ARVO in Nimi):
         raise ValueError('잘못된 nippu polku_2 문자')
     if asennus_polku and (len(('/lib/' + Nimi).encode()) > 63 or Nimi in ('suomi.py', 'nippu.py')):
-        raise ValueError('nippu polku_2 제한 또는 oletusarvo kirjasto 충돌: ' + Nimi)
+        raise ValueError('nippu polku_2 Rajattu_määrä 또는 oletusarvo kirjasto 충돌: ' + Nimi)
     return Nimi
 
 
@@ -43,7 +43,7 @@ def purkaa_794097ae(Tiedosto_merkintä_nimi, data, Nimi, versio_ARVO):
         if polku_2 in 파일들:
             raise ValueError('중복 nippu polku_2: ' + polku_2)
         if len(Sisältö_ARVO) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + polku_2)
+            raise ValueError('파일당 16 KiB Rajattu_määrä 초과: ' + polku_2)
         Sisältö_ARVO.decode('utf-8')
         파일들[polku_2] = Sisältö_ARVO
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def purkaa_794097ae(Tiedosto_merkintä_nimi, data, Nimi, versio_ARVO):
         with zipfile.ZipFile(io.BytesIO(data)) as nippu:
             항목들 = nippu.infolist()
             if len(항목들) > 256 or sum(merkintä_ARVO_962f286b.file_size for merkintä_ARVO_962f286b in 항목들) > 1048576:
-                raise ValueError('Arkisto_ARVO julkaista_Tallennus Koko 제한 초과')
+                raise ValueError('Arkisto_ARVO julkaista_Tallennus Koko Rajattu_määrä 초과')
             työ_luettelo = [merkintä_ARVO_962f286b for merkintä_ARVO_962f286b in 항목들 if merkintä_ARVO_962f286b.filename.endswith('.dist-info/WHEEL')]
             if len(työ_luettelo) != 1:
                 raise ValueError('wheel sopimuksen_arvo 명세가 필요합니다.')
@@ -83,7 +83,7 @@ def purkaa_794097ae(Tiedosto_merkintä_nimi, data, Nimi, versio_ARVO):
                 merkintä_LASKE += 1
                 summa_muuttaa_kokoa += merkintä_ARVO_962f286b.size
                 if merkintä_LASKE > 256 or summa_muuttaa_kokoa > 1048576:
-                    raise ValueError('Arkisto_ARVO julkaista_Tallennus Koko 제한 초과')
+                    raise ValueError('Arkisto_ARVO julkaista_Tallennus Koko Rajattu_määrä 초과')
                 vahvista_polku(merkintä_ARVO_962f286b.name, False)
                 부분들 = merkintä_ARVO_962f286b.name.split('/')
                 뿌리들.add(부분들[0])
@@ -121,7 +121,7 @@ def lukea_Verkko(OSOITE, 한도):
             raise ValueError('예상하지 않은 jakelu_ARVO OSOITE siirrä_ARVO_83b651b8')
         data = palaute.read(한도 + 1)
     if len(data) > 한도:
-        raise ValueError('jakelu_ARVO tiedoston_nimi Koko 제한 초과')
+        raise ValueError('jakelu_ARVO tiedoston_nimi Koko Rajattu_määrä 초과')
     return data
 
 
@@ -158,12 +158,12 @@ class nippu_säilö:
             msinfo32_exe = json.loads(lukea_Verkko(OSOITE, 4194304).decode())
             if msinfo32_exe['info'].get('requires_dist'):
                 raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다.')
-            후보 = [merkintä_ARVO_962f286b for merkintä_ARVO_962f286b in msinfo32_exe['urls'] if not merkintä_ARVO_962f286b.get('yanked') and merkintä_ARVO_962f286b['filename'].endswith('-none-any.whl')]
-            if not 후보 and Nimi.startswith('micropython-'):
-                후보 = [merkintä_ARVO_962f286b for merkintä_ARVO_962f286b in msinfo32_exe['urls'] if not merkintä_ARVO_962f286b.get('yanked') and merkintä_ARVO_962f286b['filename'].endswith('.tar.gz')]
-            if not 후보:
+            kandidaatti = [merkintä_ARVO_962f286b for merkintä_ARVO_962f286b in msinfo32_exe['urls'] if not merkintä_ARVO_962f286b.get('yanked') and merkintä_ARVO_962f286b['filename'].endswith('-none-any.whl')]
+            if not kandidaatti and Nimi.startswith('micropython-'):
+                kandidaatti = [merkintä_ARVO_962f286b for merkintä_ARVO_962f286b in msinfo32_exe['urls'] if not merkintä_ARVO_962f286b.get('yanked') and merkintä_ARVO_962f286b['filename'].endswith('.tar.gz')]
+            if not kandidaatti:
                 raise ValueError('지원되는 순수 Python jakelu_ARVO 파일이 없습니다.')
-            valinta_ARVO = 후보[0]
+            valinta_ARVO = kandidaatti[0]
             data = lukea_Verkko(valinta_ARVO['url'], 4194304)
             if hashlib.sha256(data).hexdigest() != valinta_ARVO['digests']['sha256']:
                 raise ValueError('PyPI jakelu_ARVO tiedoston_nimi SHA-256 불일치')
@@ -185,10 +185,10 @@ class nippu_pyyntö(socketserver.BaseRequestHandler):
         try:
             pyyntö = bytearray()
             while b'\n' not in pyyntö and len(pyyntö) < 100:
-                조각 = 자신.request.recv(100 - len(pyyntö))
-                if not 조각:
+                fragmentti = 자신.request.recv(100 - len(pyyntö))
+                if not fragmentti:
                     return
-                pyyntö.extend(조각)
+                pyyntö.extend(fragmentti)
             if not pyyntö.endswith(b'\n') or pyyntö.count(b'\n') != 1:
                 raise ValueError('잘못된 nippu pyyntö')
             palaute = 자신.server.säilö_juuri.Valmistele(pyyntö[:-1].decode('ascii'))

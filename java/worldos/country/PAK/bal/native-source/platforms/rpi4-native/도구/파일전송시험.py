@@ -84,7 +84,7 @@ def 시작():
             글 = 셸('./인사.jar 세상')
             assert 'JAR 실행: 세상' in 글 and 'exit 0' in 글, 글
             검증기록['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct 자료 { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct 자료 값 = {합(10), 1.25}; if (값.수 != 55 || 값.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = 파일열기("cc.txt", 읽고쓰기 | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; 파일자료쓰기(문서, 인사, sizeof(인사)-1); 파일닫기(문서); 파일자료쓰기(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct 자료 { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct 자료 값 = {합(10), 1.25}; if (값.수 != 55 || 값.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int نوشتانک = 파일열기("cc.txt", 읽고쓰기 | 없으면만들기 | 내용비우기, 0600); if (نوشتانک < 0) return 1; 파일자료쓰기(نوشتانک, 인사, sizeof(인사)-1); 파일닫기(نوشتانک); 파일자료쓰기(1, 인사, sizeof(인사)-1); return 0; }\n'
             파일전송접속.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             글 = 셸('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in 글 and 'exit 0' in 글, 글
             글 = 셸('run 한글.elf'); assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글, 글
@@ -93,8 +93,8 @@ def 시작():
             assert 실행파일[:4] == b'\x7fELF' and 실행파일[18:20] == b'\xb7\x00'
             파일전송접속.storbinary('STOR 복사.elf', io.BytesIO(실행파일)); 글 = 셸('run 복사.elf'); assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글, 글
             파일전송접속.storbinary('STOR 실행', io.BytesIO(실행파일)); 글=셸('./실행');assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글,글
-            파일전송접속.storbinary('STOR 이름.txt', io.BytesIO(실행파일)); 글=셸('./이름.txt');assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글,글
-            셸('rm 실행 이름.txt')
+            파일전송접속.storbinary('STOR نام.txt', io.BytesIO(실행파일)); 글=셸('./نام.txt');assert 'CC NATIVE PASS' in 글 and 'exit 0' in 글,글
+            셸('rm 실행 نام.txt')
             검증기록['checks'].append('guest TinyCC compiles UTF-8 C with recursion/struct/double and Korean POSIX; ELF64 download, re-upload and EL0 execution')
             셸('rm binary.dat 한글.txt 한글.c 한글.elf 복사.elf cc.txt jar.txt')
             리눅스파일,예상결과=리눅스예제(결과자료/'linux-reference')

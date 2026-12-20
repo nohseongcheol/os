@@ -82,7 +82,7 @@ static struct {
     unsigned char รับ[고리개수][ขนาดบัฟเฟอร์];
     unsigned char ส่ง[고리개수][ขนาดบัฟเฟอร์];
     uint16_t ใช้_ค่า_84aa75c8, 생산;
-    int 물리주소, จัดเตรียม, 속도;
+    int 물리주소, จัดเตรียม, อัตราเร็ว;
     uint32_t 집계[5];
     uintptr_t ยืนยัน_ถัดไป_รายการ;
 } แบบผ่านสาย_ค่า __attribute__((aligned(64)));
@@ -92,15 +92,15 @@ static void ซิงค์(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 #endif
 }
-static void สะอาดตา_แคช(void *ข้อมูล, unsigned 길이, int รับ) {
+static void สะอาดตา_แคช(void *ข้อมูล, unsigned ความยาว, int รับ) {
 #ifndef JKOROS_GENET_TEST
-    uintptr_t 끝 = (uintptr_t)ข้อมูล + 길이;
+    uintptr_t 끝 = (uintptr_t)ข้อมูล + ความยาว;
     for (uintptr_t อีเมล = (uintptr_t)ข้อมูล & ~(uintptr_t)63; อีเมล < 끝; อีเมล += 64) {
         if (รับ) __asm__ volatile("dc ivac, %0" :: "r"(อีเมล) : "memory");
         else __asm__ volatile("dc cvac, %0" :: "r"(อีเมล) : "memory");
     }
 #else
-    (void)ข้อมูล; (void)길이; (void)รับ;
+    (void)ข้อมูล; (void)ความยาว; (void)รับ;
 #endif
     ซิงค์();
 }
@@ -191,8 +191,8 @@ int 유선장치있음(void) {
 err_t จัดเตรียม_แบบผ่านสาย_เครือข่าย(struct netif *อุปกรณ์_ค่า) {
     unsigned char อีเมล[6];
     if (!유선장치있음() || !บอร์ด_เลขที่อยู่จริง(อีเมล) || (อีเมล[0] & 1)) return ERR_IF;
-    unsigned 합 = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) 합 |= อีเมล[순번];
-    if (!합) return ERR_IF;
+    unsigned ผลรวม = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) ผลรวม |= อีเมล[순번];
+    if (!ผลรวม) return ERR_IF;
     memset(&แบบผ่านสาย_ค่า, 0, sizeof(แบบผ่านสาย_ค่า));
     유선저장기(GENET_INTRL2_CPU_SET_MASK) = UINT32_MAX;
     유선저장기(GENET_RX_DMA_CTRL) = 유선저장기(GENET_TX_DMA_CTRL) = 0;
@@ -228,20 +228,20 @@ err_t จัดเตรียม_แบบผ่านสาย_เครือ
 }
 void 유선망살피기(struct netif *อุปกรณ์_ค่า) {
     if (!แบบผ่านสาย_ค่า.จัดเตรียม) return;
-    uintptr_t 지금 = 보드밀리초();
-    if (지금 >= แบบผ่านสาย_ค่า.ยืนยัน_ถัดไป_รายการ) {
-        แบบผ่านสาย_ค่า.ยืนยัน_ถัดไป_รายการ = 지금 + 500;
+    uintptr_t เดี๋ยวนี้ = 보드밀리초();
+    if (เดี๋ยวนี้ >= แบบผ่านสาย_ค่า.ยืนยัน_ถัดไป_รายการ) {
+        แบบผ่านสาย_ค่า.ยืนยัน_ถัดไป_รายการ = เดี๋ยวนี้ + 500;
         물리읽기(BRGPHY_MII_BMSR);
         int สถานะ_ค่า = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned เมธอด_โหมด = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = เมธอด_โหมด == 7 ? 1000 : เมธอด_โหมด == 5 ? 100 : เมธอด_โหมด == 2 ? 10 : 0;
-        แบบผ่านสาย_ค่า.속도 = สถานะ_ค่า >= 0 && (สถานะ_ค่า & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (แบบผ่านสาย_ค่า.속도) {
+        int อัตราเร็ว = เมธอด_โหมด == 7 ? 1000 : เมธอด_โหมด == 5 ? 100 : เมธอด_โหมด == 2 ? 10 : 0;
+        แบบผ่านสาย_ค่า.อัตราเร็ว = สถานะ_ค่า >= 0 && (สถานะ_ค่า & BRGPHY_BMSR_LINK) ? อัตราเร็ว : 0;
+        if (แบบผ่านสาย_ค่า.อัตราเร็ว) {
             uint32_t ตั้งค่า = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             ตั้งค่า &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = ตั้งค่า | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             ตั้งค่า = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = ตั้งค่า | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = ตั้งค่า | (อัตราเร็ว == 1000 ? GENET_UMAC_CMD_SPEED_1000 : อัตราเร็ว == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(อุปกรณ์_ค่า)) netif_set_link_up(อุปกรณ์_ค่า);
         } else if (netif_is_link_up(อุปกรณ์_ค่า)) netif_set_link_down(อุปกรณ์_ค่า);
     }
@@ -252,21 +252,21 @@ void 유선망살피기(struct netif *อุปกรณ์_ค่า) {
         unsigned ดัชนีชี้ตําแหน่ง = แบบผ่านสาย_ค่า.ใช้_ค่า_84aa75c8 % 고리개수;
         ซิงค์();
         uint32_t สถานะ_ค่า = 유선저장기(GENET_RX_DESC_STATUS(ดัชนีชี้ตําแหน่ง));
-        unsigned 길이 = (สถานะ_ค่า & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((สถานะ_ค่า & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || 길이 < 16 || 길이 > 1538) แบบผ่านสาย_ค่า.집계[4]++;
+        unsigned ความยาว = (สถานะ_ค่า & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
+        uint32_t เขต = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((สถานะ_ค่า & (เขต | GENET_RX_DESC_STATUS_RX_ERROR)) != เขต || ความยาว < 16 || ความยาว > 1538) แบบผ่านสาย_ค่า.집계[4]++;
         else {
-            สะอาดตา_แคช(แบบผ่านสาย_ค่า.รับ[ดัชนีชี้ตําแหน่ง], 길이, 1);
-            struct pbuf *ข้อมูล = pbuf_alloc(PBUF_RAW, 길이 - 2, PBUF_POOL);
+            สะอาดตา_แคช(แบบผ่านสาย_ค่า.รับ[ดัชนีชี้ตําแหน่ง], ความยาว, 1);
+            struct pbuf *ข้อมูล = pbuf_alloc(PBUF_RAW, ความยาว - 2, PBUF_POOL);
             if (!ข้อมูล) แบบผ่านสาย_ค่า.집계[4]++;
-            else if (pbuf_take(ข้อมูล, แบบผ่านสาย_ค่า.รับ[ดัชนีชี้ตําแหน่ง] + 2, 길이 - 2) != ERR_OK || อุปกรณ์_ค่า->input(ข้อมูล, อุปกรณ์_ค่า) != ERR_OK) {
+            else if (pbuf_take(ข้อมูล, แบบผ่านสาย_ค่า.รับ[ดัชนีชี้ตําแหน่ง] + 2, ความยาว - 2) != ERR_OK || อุปกรณ์_ค่า->input(ข้อมูล, อุปกรณ์_ค่า) != ERR_OK) {
                 pbuf_free(ข้อมูล); แบบผ่านสาย_ค่า.집계[4]++;
-            } else { แบบผ่านสาย_ค่า.집계[0]++; แบบผ่านสาย_ค่า.집계[1] += 길이 - 2; }
+            } else { แบบผ่านสาย_ค่า.집계[0]++; แบบผ่านสาย_ค่า.집계[1] += ความยาว - 2; }
         }
         받는주소(ดัชนีชี้ตําแหน่ง); ซิงค์(); แบบผ่านสาย_ค่า.ใช้_ค่า_84aa75c8++;
         유선저장기(GENET_RX_DMA_CONS_INDEX(วน_หมายเลข)) = แบบผ่านสาย_ค่า.ใช้_ค่า_84aa75c8;
     }
 }
 uint32_t 유선망집계(unsigned รายการ_ค่า) {
-    return รายการ_ค่า < 5 ? แบบผ่านสาย_ค่า.집계[รายการ_ค่า] : รายการ_ค่า == 5 ? แบบผ่านสาย_ค่า.속도 : รายการ_ค่า == 6 ? แบบผ่านสาย_ค่า.จัดเตรียม : 0;
+    return รายการ_ค่า < 5 ? แบบผ่านสาย_ค่า.집계[รายการ_ค่า] : รายการ_ค่า == 5 ? แบบผ่านสาย_ค่า.อัตราเร็ว : รายการ_ค่า == 6 ? แบบผ่านสาย_ค่า.จัดเตรียม : 0;
 }

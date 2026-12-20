@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 화면 taƴde_njaru·띠 합성·포인터 밑그림을 관리한다. laatii_keɓe 화면 teskordu_keɓe 접근은 보드가 담당한다. */
+/** peewnoowo taƴde_njaru·띠 합성·포인터 밑그림을 관리한다. laatii_keɓe peewnoowo teskordu_keɓe 접근은 보드가 담당한다. */
 public final class 화면합성 {
     static int 너비, 높이, 합성중, 왼경계, 위경계, 오른경계, 아래경계;
     static int 포인터가로, 포인터세로, 포인터모양;
@@ -54,14 +54,14 @@ public final class 화면합성 {
             if (포인터비트(가로 + 칸, 세로 + diidol, 포인터모양)) return 1;
         return 0;
     }
-    static void jaytino_piksel(int 가로, int 세로, int 색) {
+    static void jaytino_piksel(int 가로, int 세로, int bagol) {
         int 칸 = 가로 - 포인터가로, diidol = 세로 - 포인터세로;
         if (포인터모양 != 0 && 칸 >= 0 && diidol >= 0 && 칸 < 21 && diidol < 21) {
-            포인터밑그림[diidol * 21 + 칸] = 색;
-            int toɓɓere_njaru = 포인터화소(칸, diidol); if (toɓɓere_njaru != 0) 색 = toɓɓere_njaru == 2 ? 0xffffff : 0x101010;
+            포인터밑그림[diidol * 21 + 칸] = bagol;
+            int toɓɓere_njaru = 포인터화소(칸, diidol); if (toɓɓere_njaru != 0) bagol = toɓɓere_njaru == 2 ? 0xffffff : 0x101010;
         }
-        if (보드.표시화소읽기(가로, 세로) != 색) {
-            보드.winndude_jaytino_piksel(가로, 세로, 색);
+        if (보드.표시화소읽기(가로, 세로) != bagol) {
+            보드.winndude_jaytino_piksel(가로, 세로, bagol);
             기록아래낱말++; if (기록아래낱말 == 0) 기록위낱말++;
         }
     }
@@ -71,20 +71,20 @@ public final class 화면합성 {
             jaytino_piksel(칸, diidol, 완성그림[(diidol - 위경계) * 1920 + 칸]);
         합성중 = 0;
     }
-    public static int piksel(int 가로, int 세로, int 색) {
+    public static int piksel(int 가로, int 세로, int bagol) {
         if (가로 < 0 || 세로 < 0 || 가로 >= 너비 || 세로 >= 높이) return 0;
         if (합성중 != 0) {
             if (가로 >= 왼경계 && 가로 < 오른경계 && 세로 >= 위경계 && 세로 < 아래경계)
-                완성그림[(세로 - 위경계) * 1920 + 가로] = 색;
-        } else jaytino_piksel(가로, 세로, 색);
+                완성그림[(세로 - 위경계) * 1920 + 가로] = bagol;
+        } else jaytino_piksel(가로, 세로, bagol);
         return 0;
     }
-    public static void 사각그림(int 가로, int 세로, int 폭, int njuuteendi_njaru, int 색) {
+    public static void 사각그림(int 가로, int 세로, int 폭, int njuuteendi_njaru, int bagol) {
         if (kilip(가로, 세로, 폭, njuuteendi_njaru) == 0) return;
         가로 = 잘린범위[0]; 세로 = 잘린범위[1]; 폭 = 잘린범위[2]; njuuteendi_njaru = 잘린범위[3];
         for (int diidol = 세로; diidol < 세로 + njuuteendi_njaru; diidol++) for (int 칸 = 가로; 칸 < 가로 + 폭; 칸++) {
-            if (합성중 != 0) 완성그림[(diidol - 위경계) * 1920 + 칸] = 색;
-            else jaytino_piksel(칸, diidol, 색);
+            if (합성중 != 0) 완성그림[(diidol - 위경계) * 1920 + 칸] = bagol;
+            else jaytino_piksel(칸, diidol, bagol);
         }
     }
     public static void 포인터(int 가로, int 세로, int tagoodi_njaru) {

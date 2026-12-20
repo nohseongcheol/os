@@ -8,7 +8,7 @@ import java.util.Map;
 public final class שכבת_רשת {
     @FunctionalInterface
     public interface 자료처리기 {
-        void תהליך_ערך_ערך(byte[] נתונים, int הפעלה, int 길이);
+        void תהליך_ערך_ערך(byte[] נתונים, int הפעלה, int אורך);
     }
 
     private final Map<Integer, 자료처리기> 이더넷처리기 = new HashMap<Integer, 자료처리기>();
@@ -16,8 +16,8 @@ public final class שכבת_רשת {
     private final Map<Integer, 자료처리기> 사용자자료단위처리기 = new HashMap<Integer, 자료처리기>();
     private final Map<Integer, 자료처리기> 전송제어처리기 = new HashMap<Integer, 자료처리기>();
 
-    public void 이더넷등록(int 종류, 자료처리기 처리기) {
-        이더넷처리기.put(Integer.valueOf(종류 & 0xffff), 처리기);
+    public void 이더넷등록(int מין, 자료처리기 처리기) {
+        이더넷처리기.put(Integer.valueOf(מין & 0xffff), 처리기);
     }
 
     public void אוגר_פרוטוקול_אינטרנט(int ערך_חוזה, 자료처리기 처리기) {
@@ -36,13 +36,13 @@ public final class שכבת_רשת {
         if (!רשת_כלים.이더넷틀인가(למסגר_מדד)) {
             return false;
         }
-        int 종류 = רשת_כלים.이더넷상위규약(למסגר_מדד);
-        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(종류));
+        int מין = רשת_כלים.이더넷상위규약(למסגר_מדד);
+        자료처리기 직접처리기 = 이더넷처리기.get(Integer.valueOf(מין));
         if (직접처리기 != null) {
             직접처리기.תהליך_ערך_ערך(למסגר_מדד, 14, למסגר_מדד.length - 14);
             return true;
         }
-        return 종류 == 0x0800 && לקבל_ענן_מנה(למסגר_מדד, 14);
+        return מין == 0x0800 && לקבל_ענן_מנה(למסגר_מדד, 14);
     }
 
     private boolean לקבל_ענן_מנה(byte[] נתונים, int הפעלה) {

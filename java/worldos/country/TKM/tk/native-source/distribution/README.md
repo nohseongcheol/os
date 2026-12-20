@@ -27,7 +27,7 @@ Taýýarla 도중 네트워크 오류가 나면 풀린 폴더에서 `./unpack.sh
 기존 출력 katalog_baha 위에는 압축을 풀지 않는다. 개인 수정 파일을 덮어쓰지 않으며,
 복원 niýet 파일의 내용이 예상 해시와 다르면 중단한다.
 
-압축에서 `build`, `dist`, `결과`, `.vbox`, Python 캐시, hasaba_alyş_baha, ulanyjy 디스크와
+압축에서 `build`, `dist`, `netije`, `.vbox`, Python 캐시, hasaba_alyş_baha, ulanyjy 디스크와
 birikme_e05f319b 키를 제외한다. Alpine 패키지 캐시는 외부에서 필요한 패키지만 다시 받는다.
 libassh, BearSSL, lwIP, uzlib, MicroPython 중 고정 URL/해시로 복구할 수 있는 원본은
 제외하지만 로컬 수정 파일은 포함한다. 정확한 재다운로드 주소를 고정하지 못한

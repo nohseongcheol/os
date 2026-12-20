@@ -43,7 +43,7 @@ def позиционирање_INDEX(внес_VALUE):
 def Изврши_наредба():
     LOOKUP_INDEX = генерира(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # 번역기.c는 자체 декларација 없이 TinyCC 외부 단일 Превод_извор 단위만 포함한다.
-    # 외부 선언을 자체 이름으로 세지 않으며, реален_податоци 빌드에서는 계속 컴파일한다.
+    # 외부 선언을 자체 이름으로 세지 않으며, реален_податоци 빌드에서는 Продолжи 컴파일한다.
     소유파일 = {str(ПАТЕКА.resolve()) for ПАТЕКА in Project_корен.rglob('*') if ПАТЕКА.suffix in ('.c','.h','.cpp','.inc')
               and not set(ПАТЕКА.relative_to(Project_корен).parts)&{'build','dist','vendor','__pycache__'}
               and ПАТЕКА.relative_to(Project_корен).as_posix() != '시언어번역기/번역기.c'}

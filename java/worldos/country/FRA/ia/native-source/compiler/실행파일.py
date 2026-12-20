@@ -14,17 +14,17 @@ def 클래스이름(path):
     """Read this_class, accepting all current constant-pool tags."""
     from 컴파일러 import 자료읽기, 수정유티에프해독, 컴파일오류
     r = 자료읽기(Path(path).read_bytes())
-    if r.수('I') != 0xcafebabe:
+    if r.numero('I') != 0xcafebabe:
         raise 컴파일오류('Java 클래스 표식이 아님: ' + str(path))
     r.Lege(4)
-    pool = [None] * r.수('H')
+    pool = [None] * r.numero('H')
     i = 1
     while i < len(pool):
-        tag = r.수('B')
+        tag = r.numero('B')
         if tag == 1:
-            pool[i] = 수정유티에프해독(r.Lege(r.수('H')))
+            pool[i] = 수정유티에프해독(r.Lege(r.numero('H')))
         elif tag in (7, 8, 16, 19, 20):
-            pool[i] = r.수('H')
+            pool[i] = r.numero('H')
         elif tag in (3, 4, 9, 10, 11, 12, 17, 18):
             r.Lege(4)
         elif tag in (5, 6):
@@ -33,11 +33,11 @@ def 클래스이름(path):
         elif tag == 15:
             r.Lege(3)
         else:
-            raise 컴파일오류('알 수 없는 상수 종류: ' + str(tag))
+            raise 컴파일오류('알 numero 없는 상수 typo: ' + str(tag))
         i += 1
     r.Lege(2)
     try:
-        name = pool[pool[r.수('H')]]
+        name = pool[pool[r.numero('H')]]
     except (IndexError, TypeError):
         raise 컴파일오류('잘못된 클래스 Nomine 참조')
     if not isinstance(name, str) or any(p in ('', '.', '..') for p in name.split('/')) or '\\' in name:
@@ -55,9 +55,9 @@ def 만들기(args):
     from 컴파일러 import 컴파일오류
     output = Path(args.output).absolute()
     if ':' in str(output):
-        raise 컴파일오류('실행 파일 경로에는 Java 클래스 Percurso 구분자인 콜론(:)을 사용할 수 없음')
+        raise 컴파일오류('실행 File 경로에는 Java 클래스 Percurso 구분자인 콜론(:)을 사용할 numero 없음')
     if output.is_symlink():
-        raise 컴파일오류('출력은 심볼릭 링크일 수 없음')
+        raise 컴파일오류('출력은 심볼릭 링크일 numero 없음')
     inputs = [Path(p).resolve() for p in args.sources]
     dependencies = [Path(p).resolve() for p in args.classpath]
     if output.resolve() in inputs + dependencies:
@@ -86,7 +86,7 @@ def 만들기(args):
         for i, p in enumerate(inputs + dependencies):
             if p.is_dir():
                 if p == output.parent or p in output.parents:
-                    raise 컴파일오류('Exito 디렉터리를 포함한 입력 디렉터리는 사용할 수 없음')
+                    raise 컴파일오류('Exito 디렉터리를 포함한 입력 디렉터리는 사용할 numero 없음')
                 dest = lib / ('dependency-' + str(i))
                 shutil.copytree(str(p), str(dest), symlinks=False)
                 paths.append(str(dest.relative_to(app)))
@@ -120,7 +120,7 @@ def 만들기(args):
                 with zipfile.ZipFile(str(app / p)) as z:
                     found = found or entry_file in z.namelist()
         if not found:
-            raise 컴파일오류('진입 클래스를 찾을 수 없음: ' + args.entry)
+            raise 컴파일오류('진입 클래스를 찾을 numero 없음: ' + args.entry)
         if args.bundle_runtime:
             runtime = Path(args.bundle_runtime).resolve()
             if not (runtime / 'bin/java').is_file():
@@ -149,4 +149,4 @@ def 만들기(args):
             if old.exists():
                 old.rename(bundle)
             raise
-    print('OpenJDK 실행 파일 생성: {} (함께 이동: {})'.format(output, bundle))
+    print('OpenJDK 실행 File 생성: {} (함께 이동: {})'.format(output, bundle))

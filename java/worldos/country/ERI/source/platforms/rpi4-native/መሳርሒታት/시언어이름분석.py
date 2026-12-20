@@ -9,7 +9,7 @@ from pathlib import Path
 구현 = 씨.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
 class ሕብረ_ቁምፊ_ዋጋ(씨.Structure): _fields_ = [('ሓበሬታ',씨.c_void_p),('ኣርእይ_ዋጋ',씨.c_uint)]
 class ኣመልካቲ_ዋጋ(씨.Structure): _fields_ = [('종류',씨.c_uint),('보조',씨.c_int),('ሓበሬታ',씨.c_void_p*3)]
-class 위치(씨.Structure): _fields_ = [('ሓበሬታ',씨.c_void_p*2),('ሽፋን_ዋጋ',씨.c_uint)]
+class ኣቀማምጣ(씨.Structure): _fields_ = [('ሓበሬታ',씨.c_void_p*2),('ሽፋን_ዋጋ',씨.c_uint)]
 def ተግባር_ዋጋ(ሽም, 반환, *인수):
     ምእታው_ዋጋ = getattr(구현, ሽም); ምእታው_ዋጋ.restype = 반환; ምእታው_ዋጋ.argtypes = list(인수); return ምእታው_ዋጋ
 글얻기 = ተግባር_ዋጋ('clang_getCString',씨.c_char_p,ሕብረ_ቁምፊ_ዋጋ)
@@ -18,8 +18,8 @@ def ጽሑፍ(ዋጋ):
     결과 = (글얻기(ዋጋ) or b'').decode('utf-8'); ፍታሕ_ጽሑፍ(ዋጋ); return 결과
 이름얻기 = ተግባር_ዋጋ('clang_getCursorSpelling',ሕብረ_ቁምፊ_ዋጋ,ኣመልካቲ_ዋጋ)
 참조얻기 = ተግባር_ዋጋ('clang_getCursorReferenced',ኣመልካቲ_ዋጋ,ኣመልካቲ_ዋጋ)
-위치얻기 = ተግባር_ዋጋ('clang_getCursorLocation',위치,ኣመልካቲ_ዋጋ)
-파일위치 = ተግባር_ዋጋ('clang_getFileLocation',None,위치,씨.POINTER(씨.c_void_p),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint))
+위치얻기 = ተግባር_ዋጋ('clang_getCursorLocation',ኣቀማምጣ,ኣመልካቲ_ዋጋ)
+파일위치 = ተግባር_ዋጋ('clang_getFileLocation',None,ኣቀማምጣ,씨.POINTER(씨.c_void_p),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint),씨.POINTER(씨.c_uint))
 ፋይል_ምእታው_ሽም = ተግባር_ዋጋ('clang_getFileName',ሕብረ_ቁምፊ_ዋጋ,씨.c_void_p)
 고유이름 = ተግባር_ዋጋ('clang_getCursorUSR',ሕብረ_ቁምፊ_ዋጋ,ኣመልካቲ_ዋጋ)
 연결종류 = ተግባር_ዋጋ('clang_getCursorLinkage',씨.c_uint,ኣመልካቲ_ዋጋ)
@@ -43,7 +43,7 @@ def 자리(ምእታው_ዋጋ):
 def ተግብር_ትእዛዝ():
     색인 = 생성(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # 번역기.c는 자체 선언 없이 TinyCC 외부 단일 ተርጉም_ምንጪ 단위만 포함한다.
-    # 외부 선언을 자체 이름으로 세지 않으며, ትኽክለኛ_ሓበሬታ 빌드에서는 계속 컴파일한다.
+    # 외부 선언을 자체 이름으로 세지 않으며, ትኽክለኛ_ሓበሬታ 빌드에서는 ቀጽል 컴파일한다.
     소유파일 = {str(መገዲ.resolve()) for መገዲ in 기준.rglob('*') if መገዲ.suffix in ('.c','.h','.cpp','.inc')
               and not set(መገዲ.relative_to(기준).parts)&{'build','dist','vendor','__pycache__'}
               and መገዲ.relative_to(기준).as_posix() != '시언어번역기/번역기.c'}

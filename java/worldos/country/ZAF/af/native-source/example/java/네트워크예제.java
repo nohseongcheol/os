@@ -16,9 +16,9 @@ public class 네트워크예제 {
             Koppel.UITTELLING(700);
             byte[] e_pos_8c783e64 = 문자.부호화("JAVA TCP af\n");
             Koppel.Afvoer().Skryf(e_pos_8c783e64);
-            입력흐름 입력 = Koppel.입력();
-            for (int 수 = 0; 수 < 문자.greep_COUNT(e_pos_8c783e64); 수++) {
-                검사.참인지(입력.Lees() == (e_pos_8c783e64[수] & 255), "TCP antwoord 불일치");
+            입력흐름 toevoer = Koppel.toevoer();
+            for (int aantal = 0; aantal < 문자.greep_COUNT(e_pos_8c783e64); aantal++) {
+                검사.참인지(toevoer.Lees() == (e_pos_8c783e64[aantal] & 255), "TCP antwoord 불일치");
             }
         } finally { Koppel.Sluit(); }
         전문통로 종단 = 전문통로.skep(0);

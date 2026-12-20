@@ -54,8 +54,8 @@ def Palaist():
         with tilts_TYPE(porta_numurs,tvert=True,viesis_adrese=ipTestText('10.0.2.20'),viesot_adrese='127.0.0.2') as tilts_VALUE:
             Process_VALUE=subprocess.Popen(Komanda()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(vadība_ceļš)]+tilts_VALUE.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             CHOOSE_krājums=selectors.DefaultSelector();CHOOSE_krājums.register(Process_VALUE.stdout,selectors.EVENT_READ)
-            def saņemt(rādīt_VALUE,Palaist=0,제한=45):
-                끝=time.monotonic()+제한
+            def saņemt(rādīt_VALUE,Palaist=0,Robeža=45):
+                끝=time.monotonic()+Robeža
                 while rādīt_VALUE not in LOG_RECORD[Palaist:]:
                     if time.monotonic()>끝 or Process_VALUE.poll() is not None:raise AssertionError('Missing '+repr(rādīt_VALUE)+'\n'+LOG_RECORD[Palaist:].decode('utf-8','replace'))
                     for Atslēga_VALUE,_ in CHOOSE_krājums.select(.1):

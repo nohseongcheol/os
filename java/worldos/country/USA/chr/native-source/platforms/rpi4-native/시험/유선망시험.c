@@ -23,12 +23,12 @@ int 보드기계주소(unsigned char *ᎪᏪᎵ_ᏫᏗᎦᏅᏗ){const unsigned 
 void netif_set_link_up(struct netif *ᎠᏂᎩᏍᎩ_ᏧᎬᏩᎶᏗᏯ){ᎠᏂᎩᏍᎩ_ᏧᎬᏩᎶᏗᏯ->flags|=NETIF_FLAG_LINK_UP;}
 void netif_set_link_down(struct netif *ᎠᏂᎩᏍᎩ_ᏧᎬᏩᎶᏗᏯ){ᎠᏂᎩᏍᎩ_ᏧᎬᏩᎶᏗᏯ->flags&=~NETIF_FLAG_LINK_UP;}
 err_t etharp_output(struct netif *ᎠᏂᎩᏍᎩ_ᏧᎬᏩᎶᏗᏯ,struct pbuf *전문,const ip4_addr_t *ᎪᏪᎵ_ᏫᏗᎦᏅᏗ){(void)ᎠᏂᎩᏍᎩ_ᏧᎬᏩᎶᏗᏯ;(void)전문;(void)ᎪᏪᎵ_ᏫᏗᎦᏅᏗ;return ERR_OK;}
-struct pbuf *pbuf_alloc(pbuf_layer ᏗᏰᎦᏟ_ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ,u16_t 수,pbuf_type 종류){
-    (void)ᏗᏰᎦᏟ_ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ;(void)종류;struct pbuf *ᎦᏟᏌᏅᎯ=calloc(1,sizeof(*ᎦᏟᏌᏅᎯ)+수);assert(ᎦᏟᏌᏅᎯ);ᎦᏟᏌᏅᎯ->payload=ᎦᏟᏌᏅᎯ+1;ᎦᏟᏌᏅᎯ->len=ᎦᏟᏌᏅᎯ->tot_len=수;return ᎦᏟᏌᏅᎯ;
+struct pbuf *pbuf_alloc(pbuf_layer ᏗᏰᎦᏟ_ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ,u16_t ᏎᏍᏗ,pbuf_type ᎢᏳᏍᏗ){
+    (void)ᏗᏰᎦᏟ_ᏂᎬᎿᏅ_ᎠᏓᏎᎮᎯ;(void)ᎢᏳᏍᏗ;struct pbuf *ᎦᏟᏌᏅᎯ=calloc(1,sizeof(*ᎦᏟᏌᏅᎯ)+ᏎᏍᏗ);assert(ᎦᏟᏌᏅᎯ);ᎦᏟᏌᏅᎯ->payload=ᎦᏟᏌᏅᎯ+1;ᎦᏟᏌᏅᎯ->len=ᎦᏟᏌᏅᎯ->tot_len=ᏎᏍᏗ;return ᎦᏟᏌᏅᎯ;
 }
 u8_t pbuf_free(struct pbuf *ᎦᏟᏌᏅᎯ){free(ᎦᏟᏌᏅᎯ);return 1;}
-err_t pbuf_take(struct pbuf *ᎦᏟᏌᏅᎯ,const void *원본,u16_t 수){assert(수<=ᎦᏟᏌᏅᎯ->len);memcpy(ᎦᏟᏌᏅᎯ->payload,원본,수);return ERR_OK;}
-u16_t pbuf_copy_partial(const struct pbuf *ᎦᏟᏌᏅᎯ,void *ᏮᎦᏛᎢ_ᏧᎬᏩᎶᏗᏯ,u16_t 수,u16_t ᎠᎢᏎᏍᏗ){assert(ᎠᎢᏎᏍᏗ+수<=ᎦᏟᏌᏅᎯ->len);memcpy(ᏮᎦᏛᎢ_ᏧᎬᏩᎶᏗᏯ,(char*)ᎦᏟᏌᏅᎯ->payload+ᎠᎢᏎᏍᏗ,수);return 수;}
+err_t pbuf_take(struct pbuf *ᎦᏟᏌᏅᎯ,const void *원본,u16_t ᏎᏍᏗ){assert(ᏎᏍᏗ<=ᎦᏟᏌᏅᎯ->len);memcpy(ᎦᏟᏌᏅᎯ->payload,원본,ᏎᏍᏗ);return ERR_OK;}
+u16_t pbuf_copy_partial(const struct pbuf *ᎦᏟᏌᏅᎯ,void *ᏮᎦᏛᎢ_ᏧᎬᏩᎶᏗᏯ,u16_t ᏎᏍᏗ,u16_t ᎠᎢᏎᏍᏗ){assert(ᎠᎢᏎᏍᏗ+ᏎᏍᏗ<=ᎦᏟᏌᏅᎯ->len);memcpy(ᏮᎦᏛᎢ_ᏧᎬᏩᎶᏗᏯ,(char*)ᎦᏟᏌᏅᎯ->payload+ᎠᎢᏎᏍᏗ,ᏎᏍᏗ);return ᏎᏍᏗ;}
 static err_t 받음(struct pbuf *ᎦᏟᏌᏅᎯ,struct netif *ᎠᏂᎩᏍᎩ_ᏧᎬᏩᎶᏗᏯ){(void)ᎠᏂᎩᏍᎩ_ᏧᎬᏩᎶᏗᏯ;assert(ᎦᏟᏌᏅᎯ->len==60);assert(((unsigned char*)ᎦᏟᏌᏅᎯ->payload)[0]==0x42);들어온수++;pbuf_free(ᎦᏟᏌᏅᎯ);return ERR_OK;}
 int main(void){
     struct netif ᎠᏂᎩᏍᎩ_ᏧᎬᏩᎶᏗᏯ;memset(&ᎠᏂᎩᏍᎩ_ᏧᎬᏩᎶᏗᏯ,0,sizeof(ᎠᏂᎩᏍᎩ_ᏧᎬᏩᎶᏗᏯ));ᎠᏂᎩᏍᎩ_ᏧᎬᏩᎶᏗᏯ.input=받음;
@@ -52,3 +52,5 @@ int main(void){
     물리작동=0;assert(물리전송(1,2,0,0)==-1);
     puts("GENET mock PASS: initialization, DMA wrap, full TX, RX bounds, link, MDIO timeout");return 0;
 }
+
+extern __typeof__(보드밀리초) board_millis __attribute__((alias("보드밀리초")));

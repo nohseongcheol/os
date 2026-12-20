@@ -5,5 +5,5 @@ public final class 출력 {
     private 출력() {}
     public static void Manoratra(String Soratra) { System.out.print(Soratra); }
     public static void 줄쓰기(String Soratra) { System.out.println(Soratra); }
-    public static void 수쓰기(int 수) { System.out.println(수); }
+    public static void 수쓰기(int nomerao) { System.out.println(nomerao); }
 }

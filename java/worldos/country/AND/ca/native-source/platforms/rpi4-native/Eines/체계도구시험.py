@@ -19,13 +19,13 @@ import time
 
 
 def Executa_2():
-    analitzador_48ee4b1b=argparse.ArgumentParser();analitzador_48ee4b1b.add_argument('--edition',type=Path);analitzador_48ee4b1b.add_argument('--output',type=Path);analitzador_48ee4b1b.add_argument('--poweroff-only',action='store_true');인수=analitzador_48ee4b1b.parse_args()
+    analitzador_48ee4b1b=argparse.ArgumentParser();analitzador_48ee4b1b.add_argument('--edition',type=Path);analitzador_48ee4b1b.add_argument('--output',type=Path);analitzador_48ee4b1b.add_argument('--poweroff-only',action='store_true');argument=analitzador_48ee4b1b.parse_args()
     Project_rel=Path(__file__).resolve().parents[1];Ajusts={};nom_taula={}
-    if 인수.edition:
-        나라=인수.edition.resolve();Ajusts=json.loads((나라/'native.json').read_text());nom_taula=Ajusts['identifiers'];Project_rel=나라/Ajusts['source']/Ajusts['native']
+    if argument.edition:
+        país=argument.edition.resolve();Ajusts=json.loads((país/'native.json').read_text());nom_taula=Ajusts['identifiers'];Project_rel=país/Ajusts['source']/Ajusts['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        allotjar=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(país/'native-edition.py'),'check'])
+        allotjar=país/'host/qemu'
         if allotjar.is_file():os.environ['QEMU_AARCH64']=str(allotjar)
     Eines=Project_rel/Path(Ajusts.get('runner','Eines/Executa_ordre.py')).parent
     sys.path.insert(0,str(Eines))
@@ -43,7 +43,7 @@ def Executa_2():
                '10.0.2.2':ipSettings['GATEWAY'],'255.255.255.0':ipSettings['NETMASK']}
     def ipTestText(text):
         return re.sub(r'10\.0\.2\.(?:254|15|20|21|0|2)(?![0-9])|255\.255\.255\.0',lambda match:ipTestMap[match.group()],text)
-    Sortida=인수.output or Project_rel/'build/verification/system-tools';Sortida.mkdir(parents=True,exist_ok=True)
+    Sortida=argument.output or Project_rel/'build/verification/system-tools';Sortida.mkdir(parents=True,exist_ok=True)
     informe_VALOR={'passed':False,'country':Ajusts.get('country','jkoros'),'linux_loaded':False,'kernel_sha256':hashlib.sha256((Project_rel/'build/kernel8.img').read_bytes()).hexdigest(),'checks':[]}
     LOG_fila=bytearray();SEQÜÈNCIA_VALOR=[0]
     with tempfile.TemporaryDirectory(prefix='native-system-') as 임시:
@@ -54,8 +54,8 @@ def Executa_2():
         with pont_TIPUS(número_de_port,capturar=True,convidat_ADREÇA=ipTestText('10.0.2.20'),allotjar_ADREÇA='127.0.0.2') as pont_VALOR:
             Procés_VALOR=subprocess.Popen(Ordre()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(control_camí)]+pont_VALOR.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             TRIA_element=selectors.DefaultSelector();TRIA_element.register(Procés_VALOR.stdout,selectors.EVENT_READ)
-            def rebre(mostrar_VALOR,Executa_2=0,제한=45):
-                끝=time.monotonic()+제한
+            def rebre(mostrar_VALOR,Executa_2=0,Límit=45):
+                끝=time.monotonic()+Límit
                 while mostrar_VALOR not in LOG_fila[Executa_2:]:
                     if time.monotonic()>끝 or Procés_VALOR.poll() is not None:raise AssertionError('Missing '+repr(mostrar_VALOR)+'\n'+LOG_fila[Executa_2:].decode('utf-8','replace'))
                     for Clau_VALOR,_ in TRIA_element.select(.1):
@@ -77,7 +77,7 @@ def Executa_2():
                 return resposta
             try:
                 rebre(b'jkoros-native> ')
-                if not 인수.poweroff_only:
+                if not argument.poweroff_only:
                     ajuda_VALOR=verificar('help system','ipconfig','ping','ps','top','df','poweroff')
                     for 별칭 in àlies_VALOR.values():assert 별칭 in ajuda_VALOR,(별칭,ajuda_VALOR)
                     verificar(àlies_VALOR['help']+' system','Network / system')
@@ -123,7 +123,7 @@ def Executa_2():
                 with socket.socket(socket.AF_UNIX) as control_VALOR:
                     control_VALOR.settimeout(15);control_VALOR.connect(str(control_camí));flux_VALOR=control_VALOR.makefile('rwb');json.loads(flux_VALOR.readline());flux_VALOR.write(b'{"execute":"qmp_capabilities"}\n');flux_VALOR.flush()
                     while 'return' not in json.loads(flux_VALOR.readline()):pass
-                    enviar((('poweroff' if 인수.poweroff_only else àlies_VALOR['poweroff'])+'\n').encode())
+                    enviar((('poweroff' if argument.poweroff_only else àlies_VALOR['poweroff'])+'\n').encode())
                     while True:
                         Esdeveniment=json.loads(flux_VALOR.readline())
                         if Esdeveniment.get('event')=='SHUTDOWN':break
@@ -131,7 +131,7 @@ def Executa_2():
                     assert Procés_VALOR.wait(timeout=15)==0
                     informe_VALOR['shutdown']=Esdeveniment;informe_VALOR['checks'].append('guest poweroff causes QEMU SHUTDOWN and clean process exit')
                 informe_VALOR['network_trace']=pont_VALOR.traça_LOG
-                assert 인수.poweroff_only or any(introducció_VALOR['protocol']==1 and introducció_VALOR['direction']=='from_guest' for introducció_VALOR in pont_VALOR.traça_LOG)
+                assert argument.poweroff_only or any(introducció_VALOR['protocol']==1 and introducció_VALOR['direction']=='from_guest' for introducció_VALOR in pont_VALOR.traça_LOG)
                 informe_VALOR['passed']=True
             finally:
                 if Procés_VALOR.poll() is None:os.killpg(Procés_VALOR.pid,signal.SIGTERM)

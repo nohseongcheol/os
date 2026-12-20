@@ -7,8 +7,8 @@ public final class 핵심 {
     static int 작업오류;
     static int 난수씨 = 17;
 
-    static void 확인(boolean 조건, int 번호) {
-        if (!조건) { 단말.쓰기("FAIL "); 단말.수(번호); 보드.중지(번호); }
+    static void 확인(boolean táalan, int 번호) {
+        if (!táalan) { 단말.쓰기("FAIL "); 단말.수(번호); 보드.중지(번호); }
     }
     static int 분기(int 값) {
         switch (값) { case -100: return 7; case 2: return 9; case 1000: return 11; default: return 3; }
@@ -61,9 +61,9 @@ public final class 핵심 {
         확인(작업합[1] == 155 && 작업합[2] == 265, 23);
         단말.쓰기("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int 세로, int 너비, int 높이, int 색) {
+    static void 사각형(int 가로, int 세로, int 너비, int 높이, int ɲɛ) {
         for (int 세로좌표 = 세로; 세로좌표 < 세로 + 높이; 세로좌표++)
-            for (int 가로좌표 = 가로; 가로좌표 < 가로 + 너비; 가로좌표++) 보드.화면점(가로좌표, 세로좌표, 색);
+            for (int 가로좌표 = 가로; 가로좌표 < 가로 + 너비; 가로좌표++) 보드.화면점(가로좌표, 세로좌표, ɲɛ);
     }
     static void 화면() {
         if (보드.화면준비() == 0) { 단말.쓰기("FRAMEBUFFER unavailable\n"); return; }

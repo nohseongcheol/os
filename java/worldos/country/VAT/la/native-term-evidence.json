@@ -38,5 +38,758 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Modi",
+      "오류": "Erratum",
+      "창": "fenestra",
+      "크기": "Magnitudo",
+      "파일": "tabularium_informaticum",
+      "도구": "Instrumenta",
+      "취소": "Abrogare",
+      "파일명": "Nomen_fasciculi",
+      "가운데": "medium",
+      "거리": "distantia",
+      "결과": "frūctus",
+      "경계": "terminus",
+      "글쇠판": "claviatura",
+      "기계": "māchina",
+      "기억": "memoria",
+      "기호": "symbolum",
+      "길이": "longitūdō",
+      "까닭": "causa",
+      "너비": "latitudo",
+      "넷째": "quartus",
+      "높이": "altitudo",
+      "다섯째": "quintus",
+      "단추": "plēctrum",
+      "동작": "āctiō",
+      "둘": "duo",
+      "둘째": "secundus",
+      "마감": "terminus_ante_quem",
+      "면적": "area",
+      "모양": "fōrma",
+      "목록": "repertorium",
+      "바이트": "octetus",
+      "비트": "bītus",
+      "사각형": "rēctangulum",
+      "색": "color",
+      "설명": "Descriptio",
+      "성공": "successus",
+      "셋째": "tertius",
+      "소유자": "possessor",
+      "속도": "celeritās",
+      "시간": "tempus",
+      "실패": "dēliquium",
+      "암호": "Tessera",
+      "언어": "lingua",
+      "예제": "exemplar",
+      "오른쪽": "dexter",
+      "완충공간": "conditorium_intermedium",
+      "왼쪽": "laevus",
+      "용량": "capācitās",
+      "원문": "fōns",
+      "위치": "positiō",
+      "이름": "Nomen",
+      "접두": "Praefixum",
+      "정수": "numerus_integer",
+      "첫째": "prīmus",
+      "체계": "systema_internum",
+      "초": "secundum",
+      "최소": "minimum",
+      "판번호": "Versio",
+      "하나": "ūnus",
+      "한쌍": "par",
+      "합": "summa",
+      "화소": "Pixel",
+      "규칙": "dominatus",
+      "단계": "phasis",
+      "단어": "parabola",
+      "뜻": "significatus",
+      "정보": "delatura",
+      "조각": "pettia",
+      "좌표": "coordinata",
+      "환경": "ambitus",
+      "회전": "rotatio",
+      "test_낱말": "test_parabola",
+      "test_언어": "test_lingua",
+      "나눗셈": "divisio",
+      "수": "numerus",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "medium",
+      "wikt/middle"
+    ],
+    "거리": [
+      "distantia",
+      "wikt/distance"
+    ],
+    "결과": [
+      "frūctus",
+      "wikt/result"
+    ],
+    "경계": [
+      "terminus",
+      "wikt/boundary",
+      {
+        "entry_language_code": "la",
+        "form": "*term(e)nos",
+        "language": "itc-pro",
+        "relation": "inherited"
+      }
+    ],
+    "규칙": [
+      "dominatus",
+      "wikt-native/Latin"
+    ],
+    "글쇠판": [
+      "claviatura",
+      "wd/Q250"
+    ],
+    "기계": [
+      "māchina",
+      "wikt/machine"
+    ],
+    "기억": [
+      "memoria",
+      "wikt/memory"
+    ],
+    "기호": [
+      "symbolum",
+      "wikt/symbol",
+      {
+        "entry_language_code": "la",
+        "form": "σύμβολον",
+        "language": "grc",
+        "relation": "borrowed"
+      }
+    ],
+    "길이": [
+      "longitūdō",
+      "wikt/length"
+    ],
+    "까닭": [
+      "causa",
+      "wikt/cause"
+    ],
+    "나눗셈": [
+      "divisio",
+      "wikt-fr/40102092/2"
+    ],
+    "너비": [
+      "latitudo",
+      "wd/P2049"
+    ],
+    "넷째": [
+      "quartus",
+      "wikt/fourth",
+      {
+        "entry_language": "Latin",
+        "form": "*kʷeturtos",
+        "language": "itc-pro",
+        "relation": "inherited"
+      }
+    ],
+    "높이": [
+      "altitudo",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "quintus",
+      "wikt/fifth"
+    ],
+    "단계": [
+      "phasis",
+      "wikt-native/Latin",
+      {
+        "entry_language": "Latin",
+        "form": "φάσις",
+        "language": "grc",
+        "relation": "borrowed"
+      }
+    ],
+    "단어": [
+      "parabola",
+      "wikt-native/Latin",
+      {
+        "entry_language": "Latin",
+        "form": "παραβολή",
+        "language": "grc",
+        "relation": "borrowed"
+      }
+    ],
+    "단추": [
+      "plēctrum",
+      "wikt/button"
+    ],
+    "도구": [
+      "Instrumenta",
+      "mw/toolbox"
+    ],
+    "동작": [
+      "āctiō",
+      "wikt/action"
+    ],
+    "둘": [
+      "duo",
+      "wikt/two",
+      {
+        "entry_language_code": "la",
+        "form": "*duō",
+        "language": "itc-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "secundus",
+      "wikt/second"
+    ],
+    "뜻": [
+      "significatus",
+      "wikt-native/Latin"
+    ],
+    "마감": [
+      "terminus ante quem",
+      "wikt/deadline"
+    ],
+    "면적": [
+      "area",
+      "wikt/area"
+    ],
+    "모양": [
+      "fōrma",
+      "wikt/shape"
+    ],
+    "목록": [
+      "repertorium",
+      "wikt/list"
+    ],
+    "바이트": [
+      "octetus",
+      "wikt/byte"
+    ],
+    "비트": [
+      "bītus",
+      "wd/Q8805"
+    ],
+    "사각형": [
+      "rēctangulum",
+      "wikt/rectangle"
+    ],
+    "색": [
+      "color",
+      "wd/Q1075",
+      {
+        "entry_language_code": "la",
+        "form": "colōs",
+        "language": "itc-ola",
+        "relation": "inherited"
+      }
+    ],
+    "설명": [
+      "Descriptio",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "successus",
+      "wikt/success"
+    ],
+    "셋째": [
+      "tertius",
+      "wikt/third",
+      {
+        "entry_language": "Latin",
+        "form": "*tritios",
+        "language": "itc-pro",
+        "relation": "inherited"
+      }
+    ],
+    "소유자": [
+      "possessor",
+      "wikt/owner"
+    ],
+    "속도": [
+      "celeritās",
+      "wikt/speed"
+    ],
+    "수": [
+      "numerus",
+      "wikt-fr/39864643/0"
+    ],
+    "시간": [
+      "tempus",
+      "wikt/time",
+      {
+        "entry_language_code": "la",
+        "form": "*tempos",
+        "language": "itc-pro",
+        "relation": "inherited"
+      }
+    ],
+    "실패": [
+      "dēliquium",
+      "wikt/failure"
+    ],
+    "암호": [
+      "Tessera",
+      "mw/userlogin-yourpassword",
+      {
+        "entry_language_code": "la",
+        "form": "τέσσαρες",
+        "language": "grc",
+        "relation": "borrowed"
+      }
+    ],
+    "언어": [
+      "lingua",
+      "wd/Q34770",
+      {
+        "entry_language_code": "la",
+        "form": "*dn̥ɣwā",
+        "language": "itc-pro",
+        "relation": "inherited"
+      }
+    ],
+    "예제": [
+      "exemplar",
+      "wikt/example"
+    ],
+    "오른쪽": [
+      "dexter",
+      "wikt/right",
+      {
+        "entry_language_code": "la",
+        "form": "*deksteros",
+        "language": "itc-pro",
+        "relation": "inherited"
+      }
+    ],
+    "완충공간": [
+      "conditorium intermedium",
+      "wikt/buffer"
+    ],
+    "왼쪽": [
+      "laevus",
+      "wikt/left",
+      {
+        "entry_language_code": "la",
+        "form": "*leh₂iwos",
+        "language": "ine-pro",
+        "relation": "derived"
+      }
+    ],
+    "용량": [
+      "capācitās",
+      "wikt/capacity"
+    ],
+    "원문": [
+      "fōns",
+      "wikt/source code"
+    ],
+    "위치": [
+      "positiō",
+      "wikt/position"
+    ],
+    "이름": [
+      "Nomen",
+      "wd/Q82799",
+      {
+        "entry_language_code": "la",
+        "form": "*nōmn̥",
+        "language": "itc-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "Praefixum",
+      "mw/interwiki-prefix-label"
+    ],
+    "정보": [
+      "delatura",
+      "wikt-native/Latin"
+    ],
+    "정수": [
+      "numerus integer",
+      "wd/Q12503"
+    ],
+    "조각": [
+      "pettia",
+      "wikt-native/Latin"
+    ],
+    "좌표": [
+      "coordinata",
+      "wikt-native/Latin",
+      {
+        "entry_language": "Latin",
+        "form": "coōrdinātus",
+        "language": "la-med",
+        "relation": "derived"
+      }
+    ],
+    "창": [
+      "fenestra",
+      "wikt/window",
+      {
+        "entry_language_code": "la",
+        "form": "*𐌚𐌍𐌄𐌔𐌕𐌓𐌀",
+        "language": "ett",
+        "relation": "borrowed"
+      }
+    ],
+    "첫째": [
+      "prīmus",
+      "wikt/first"
+    ],
+    "체계": [
+      "systema internum",
+      "wikt/operating system"
+    ],
+    "초": [
+      "secundum",
+      "wd/Q11574"
+    ],
+    "최소": [
+      "minimum",
+      "wikt/minimum"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Versio",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "ūnus",
+      "wikt/one"
+    ],
+    "한쌍": [
+      "par",
+      "wikt/pair"
+    ],
+    "합": [
+      "summa",
+      "wikt/sum"
+    ],
+    "화소": [
+      "Pixel",
+      "wd/Q355198"
+    ],
+    "환경": [
+      "ambitus",
+      "wikt-native/Latin"
+    ],
+    "회전": [
+      "rotatio",
+      "wikt-native/Latin"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "wikt/result": {
+      "url": "https://en.wiktionary.org/wiki/result#English"
+    },
+    "wikt/boundary": {
+      "url": "https://en.wiktionary.org/wiki/boundary#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Latin/dominatus": {
+      "url": "https://en.wiktionary.org/wiki/dominatus#Latin",
+      "language": "la"
+    },
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "wikt/memory": {
+      "url": "https://en.wiktionary.org/wiki/memory#English"
+    },
+    "wikt/symbol": {
+      "url": "https://en.wiktionary.org/wiki/symbol#English"
+    },
+    "wikt/length": {
+      "url": "https://en.wiktionary.org/wiki/length#English"
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "wikt-fr/40102092/2": {
+      "entry": "division",
+      "role": "나눗셈",
+      "translation_section": 2,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40102092"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt-native/Latin/phasis": {
+      "url": "https://en.wiktionary.org/wiki/phasis#Latin",
+      "language": "la"
+    },
+    "wikt-native/Latin/parabola": {
+      "url": "https://en.wiktionary.org/wiki/parabola#Latin",
+      "language": "la"
+    },
+    "wikt/button": {
+      "url": "https://en.wiktionary.org/wiki/button#English"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/action": {
+      "url": "https://en.wiktionary.org/wiki/action#English"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "wikt-native/Latin/significatus": {
+      "url": "https://en.wiktionary.org/wiki/significatus#Latin",
+      "language": "la"
+    },
+    "wikt/deadline": {
+      "url": "https://en.wiktionary.org/wiki/deadline#English"
+    },
+    "wikt/area": {
+      "url": "https://en.wiktionary.org/wiki/area#English"
+    },
+    "wikt/shape": {
+      "url": "https://en.wiktionary.org/wiki/shape#English"
+    },
+    "wikt/list": {
+      "url": "https://en.wiktionary.org/wiki/list#English"
+    },
+    "wikt/byte": {
+      "url": "https://en.wiktionary.org/wiki/byte#English"
+    },
+    "wd/Q8805": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q8805.json",
+      "revision": 2576960840
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt/owner": {
+      "url": "https://en.wiktionary.org/wiki/owner#English"
+    },
+    "wikt/speed": {
+      "url": "https://en.wiktionary.org/wiki/speed#English"
+    },
+    "wikt-fr/39864643/0": {
+      "entry": "nombre",
+      "role": "수",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39864643"
+    },
+    "wikt/time": {
+      "url": "https://en.wiktionary.org/wiki/time#English"
+    },
+    "wikt/failure": {
+      "url": "https://en.wiktionary.org/wiki/failure#English"
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "wikt/example": {
+      "url": "https://en.wiktionary.org/wiki/example#English"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/buffer": {
+      "url": "https://en.wiktionary.org/wiki/buffer#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt/capacity": {
+      "url": "https://en.wiktionary.org/wiki/capacity#English"
+    },
+    "wikt/source code": {
+      "url": "https://en.wiktionary.org/wiki/source%20code#English"
+    },
+    "wikt/position": {
+      "url": "https://en.wiktionary.org/wiki/position#English"
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Latin/delatura": {
+      "url": "https://en.wiktionary.org/wiki/delatura#Latin",
+      "language": "la"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "wikt-native/Latin/pettia": {
+      "url": "https://en.wiktionary.org/wiki/pettia#Latin",
+      "language": "la"
+    },
+    "wikt-native/Latin/coordinata": {
+      "url": "https://en.wiktionary.org/wiki/coordinata#Latin",
+      "language": "la"
+    },
+    "wikt/window": {
+      "url": "https://en.wiktionary.org/wiki/window#English"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wikt/operating system": {
+      "url": "https://en.wiktionary.org/wiki/operating%20system#English"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "wikt/minimum": {
+      "url": "https://en.wiktionary.org/wiki/minimum#English"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "wikt/sum": {
+      "url": "https://en.wiktionary.org/wiki/sum#English"
+    },
+    "wd/Q355198": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q355198.json",
+      "revision": 2576862428
+    },
+    "wikt-native/Latin/ambitus": {
+      "url": "https://en.wiktionary.org/wiki/ambitus#Latin",
+      "language": "la"
+    },
+    "wikt-native/Latin/rotatio": {
+      "url": "https://en.wiktionary.org/wiki/rotatio#Latin",
+      "language": "la"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_parabola",
+      "subject_role": "단어",
+      "attestation": [
+        "parabola",
+        "wikt-native/Latin",
+        {
+          "entry_language": "Latin",
+          "form": "παραβολή",
+          "language": "grc",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "wikt-native/Latin/parabola": {
+          "url": "https://en.wiktionary.org/wiki/parabola#Latin",
+          "language": "la"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_lingua",
+      "subject_role": "언어",
+      "attestation": [
+        "lingua",
+        "wd/Q34770",
+        {
+          "entry_language_code": "la",
+          "form": "*dn̥ɣwā",
+          "language": "itc-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

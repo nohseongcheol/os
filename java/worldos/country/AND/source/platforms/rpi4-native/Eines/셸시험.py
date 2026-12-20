@@ -72,11 +72,11 @@ def Executa_2():
             shell('echo recovered | wc -c','10\n')
             shell("python -c 'import jkoros; print(jkoros.read("+'"/작업/programa_f5044b9b.txt"'+"))'",'456','exit 0')
             shell('cd /; javac Hello.java','Compiled:','exit 0')
-            shell('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Fitxer('/작업/자바.txt')
+            shell('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Fitxer('/작업/Java.txt')
             shell('cd 작업; echo "echo script > 실행결과" > Ordre.sh; echo "false || echo recovered >> 실행결과" >> Ordre.sh; sh Ordre.sh')
             assert Fitxer('실행결과')==b'script\nrecovered\n'
             shell('rm 실행결과; echo "exit 7" > Surt_programa.sh; sh Surt_programa.sh; echo $?','7\n')
-            shell('rm Surt_programa.sh Ordre.sh programa_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            shell('rm Surt_programa.sh Ordre.sh programa_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             validació_informe['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             shell('echo history-proof','history-proof')
             RESULTAT=enviar(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert RESULTAT.count('history-proof')>=2, RESULTAT

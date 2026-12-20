@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define készít_Fájl open
-#define készít_Fájl_e47823fb creat
-#define 파일자료읽기 read
-#define ír_Fájl_adat write
-#define bezár_Fájl close
-#define keres_Fájl lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define eltávolít_Fájl_bejegyzés_név unlink
-#define halmaz_Fájl_hossz ftruncate
-#define véglegesít_Files fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int készít_Fájl(const char *Fájl_bejegyzés_név, int készít_Gépház, ...);
+int készít_Fájl_e47823fb(const char *Fájl_bejegyzés_név, mode_t engedély_engedély);
+ssize_t 파일자료읽기(int 파일서술자, void *adat, size_t bájt_DARAB);
+ssize_t ír_Fájl_adat(int 파일서술자, const void *adat, size_t bájt_DARAB);
+int bezár_Fájl(int 파일서술자);
+off_t keres_Fájl(int 파일서술자, off_t Ofszet_ÉRTÉK, int teendő_gyök);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int eltávolít_Fájl_bejegyzés_név(const char *Fájl_bejegyzés_név);
+int halmaz_Fájl_hossz(int 파일서술자, off_t bájt_DARAB);
+int véglegesít_Files(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *Állapot_ÉRTÉK);
+int 파일서술자제어(int 파일서술자, int Parancs, ...);
+#ifdef __cplusplus
+}
+#endif
 #define írásvédett_ÉRTÉK O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define 읽고쓰기 O_RDWR

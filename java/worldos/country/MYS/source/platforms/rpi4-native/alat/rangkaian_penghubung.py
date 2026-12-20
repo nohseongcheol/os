@@ -73,10 +73,10 @@ class rangkaian_penghubung:
     def 실행틀(자신, paket_data):
         자신.teknologi_maklumat_belum_selesai[1] += struct.pack('!I', len(paket_data)) + paket_data
 
-    def jejak_paket(자신, 방향, paket_data):
+    def jejak_paket(자신, Arah, paket_data):
         if not 자신.rakam or len(paket_data)<20: return
         Ofset_VALUE=(paket_data[0]&15)*4
-        pemasukan_VALUE={'time':time.monotonic(),'direction':방향,'bytes':len(paket_data),'protocol':paket_data[9]}
+        pemasukan_VALUE={'time':time.monotonic(),'direction':Arah,'bytes':len(paket_data),'protocol':paket_data[9]}
         if paket_data[9]==6 and len(paket_data)>=Ofset_VALUE+20:
             원본자료,destinasi_data_e_mel,순서번호,확인번호,konfigurasi_Background_Intelligent_Transfer_Service,Tetingkap=struct.unpack_from('!HHIIHH',paket_data,Ofset_VALUE)
             pemasukan_VALUE.update(source=원본자료,destination=destinasi_data_e_mel,seq=순서번호,ack=확인번호,flags=konfigurasi_Background_Intelligent_Transfer_Service&255,window=Tetingkap,

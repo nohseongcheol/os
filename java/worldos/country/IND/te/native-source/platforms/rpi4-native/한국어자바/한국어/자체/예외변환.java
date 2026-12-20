@@ -6,10 +6,10 @@ final class 예외변환 {
     private 예외변환() {}
     public static మూ_ఫ_మినహాయింపు మూ_ఫ(java.io.IOException దోషం) {
         if (దోషం instanceof మూ_ఫ_మినహాయింపు) return (మూ_ఫ_మినహాయింపు)దోషం;
-        if (దోషం instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("통신 대기시간을 넘었습니다.");
+        if (దోషం instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("కమ్యూనికేషన్ 대기시간을 넘었습니다.");
         if (దోషం instanceof java.net.UnknownHostException) return new ఇమెయిల్_అంశం_శోధన_మినహాయింపు("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (దోషం instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 కాలమ్_మూల్యం 수 없습니다.");
-        if (దోషం instanceof java.net.SocketException) return new 통신예외("통신 కనెక్టుచేయి 작업 వైఫల్యం_మూల్యం: " + దోషం.getMessage());
+        if (దోషం instanceof java.net.SocketException) return new 통신예외("కమ్యూనికేషన్ కనెక్టుచేయి 작업 వైఫల్యం_మూల్యం: " + దోషం.getMessage());
         return new మూ_ఫ_మినహాయింపు("మూ_ఫ 작업 వైఫల్యం_మూల్యం: " + దోషం.getMessage());
     }
     public static RuntimeException అమలు_చేయి_ఆదేశం(RuntimeException దోషం) {

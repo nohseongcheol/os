@@ -60,8 +60,8 @@ static mp_obj_t 화면입력기다리기(void) { return mp_obj_new_int(결과검
 static MP_DEFINE_CONST_FUN_OBJ_0(화면기다림객체, 화면입력기다리기);
 static mp_obj_t Ժամացույց_արժեք(void) { return mp_obj_new_int_from_uint(사용자호출(7, 0, 0, 0, 0, 0, 0)); }
 static MP_DEFINE_CONST_FUN_OBJ_0(Ժամացույց_առարկա, Ժամացույց_արժեք);
-static mp_obj_t 전문열기(mp_obj_t 접속번호) {
-    int տվյալ_դիրք = mp_obj_get_int(접속번호); if (տվյալ_դիրք < 0 || տվյալ_դիրք > 65535) mp_raise_OSError(MP_EINVAL);
+static mp_obj_t 전문열기(mp_obj_t Հանգույցի_թիվը) {
+    int տվյալ_դիրք = mp_obj_get_int(Հանգույցի_թիվը); if (տվյալ_դիրք < 0 || տվյալ_դիրք > 65535) mp_raise_OSError(MP_EINVAL);
     intptr_t նիշք_բռնակ = 결과검사(사용자호출(32, AF_INET, SOCK_DGRAM, 0, 0, 0, 0));
     struct pk_sockaddr_in 첫째값 = {0}; 첫째값.sin_family = AF_INET; 첫째값.sin_port = pk_htons(տվյալ_դիրք); 첫째값.sin_addr.s_addr = 0;
     intptr_t չափ = 사용자호출(33, նիշք_բռնակ, (uintptr_t)&첫째값, sizeof(첫째값), 0, 0, 0);
@@ -69,8 +69,8 @@ static mp_obj_t 전문열기(mp_obj_t 접속번호) {
     return mp_obj_new_int(նիշք_բռնակ);
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(전문열기객체, 전문열기);
-static mp_obj_t 전문전송(mp_obj_t նիշք_բռնակ, mp_obj_t 접속번호, mp_obj_t Բովանդակություն_արժեք) {
-    int տվյալ_դիրք = mp_obj_get_int(접속번호); if (տվյալ_դիրք < 1 || տվյալ_դիրք > 65535) mp_raise_OSError(MP_EINVAL);
+static mp_obj_t 전문전송(mp_obj_t նիշք_բռնակ, mp_obj_t Հանգույցի_թիվը, mp_obj_t Բովանդակություն_արժեք) {
+    int տվյալ_դիրք = mp_obj_get_int(Հանգույցի_թիվը); if (տվյալ_դիրք < 1 || տվյալ_դիրք > 65535) mp_raise_OSError(MP_EINVAL);
     mp_buffer_info_t տվյալ; mp_get_buffer_raise(Բովանդակություն_արժեք, &տվյալ, MP_BUFFER_READ);
     struct pk_sockaddr_in 첫째값 = {0}; 첫째값.sin_family = AF_INET; 첫째값.sin_port = pk_htons(տվյալ_դիրք); 첫째값.sin_addr.s_addr = pk_htonl(0x7f000001);
     return mp_obj_new_int(결과검사(사용자호출(34, mp_obj_get_int(նիշք_բռնակ), (uintptr_t)տվյալ.buf, տվյալ.len, 0, (uintptr_t)&첫째값, sizeof(첫째값))));
@@ -93,9 +93,9 @@ static uint32_t 인터넷주소읽기(mp_obj_t արժեք) {
 }
 static mp_obj_t 전문주소전송(size_t 항목수, const mp_obj_t *արգումենտ_ԶԱՆԳՎԱԾ) {
     (void)항목수; uint32_t հասցե=인터넷주소읽기(արգումենտ_ԶԱՆԳՎԱԾ[1]);
-    int 접속번호=mp_obj_get_int(արգումենտ_ԶԱՆԳՎԱԾ[2]);if(접속번호<1||접속번호>65535)mp_raise_OSError(MP_EINVAL);
+    int Հանգույցի_թիվը=mp_obj_get_int(արգումենտ_ԶԱՆԳՎԱԾ[2]);if(Հանգույցի_թիվը<1||Հանգույցի_թիվը>65535)mp_raise_OSError(MP_EINVAL);
     mp_buffer_info_t տվյալ;mp_get_buffer_raise(արգումենտ_ԶԱՆԳՎԱԾ[3],&տվյալ,MP_BUFFER_READ);
-    struct pk_sockaddr_in թիրախ={0};թիրախ.sin_family=AF_INET;թիրախ.sin_port=pk_htons(접속번호);թիրախ.sin_addr.s_addr=pk_htonl(հասցե);
+    struct pk_sockaddr_in թիրախ={0};թիրախ.sin_family=AF_INET;թիրախ.sin_port=pk_htons(Հանգույցի_թիվը);թիրախ.sin_addr.s_addr=pk_htonl(հասցե);
     return mp_obj_new_int(결과검사(사용자호출(34,mp_obj_get_int(արգումենտ_ԶԱՆԳՎԱԾ[0]),(uintptr_t)տվյալ.buf,տվյալ.len,0,(uintptr_t)&թիրախ,sizeof(թիրախ))));
 }
 static MP_DEFINE_CONST_FUN_OBJ_VAR_BETWEEN(전문주소전송객체,4,4,전문주소전송);
@@ -113,9 +113,9 @@ static mp_obj_t բացել_հոսք(void) {
 }
 static MP_DEFINE_CONST_FUN_OBJ_0(흐름열기객체,բացել_հոսք);
 static mp_obj_t Կապակցել_հոսք(mp_obj_t 종단,mp_obj_t հասցե_Գրվածք,mp_obj_t դասիչ) {
-    int 접속번호=mp_obj_get_int(դասիչ); if(접속번호<1||접속번호>65535)mp_raise_OSError(MP_EINVAL);
+    int Հանգույցի_թիվը=mp_obj_get_int(դասիչ); if(Հանգույցի_թիվը<1||Հանգույցի_թիվը>65535)mp_raise_OSError(MP_EINVAL);
     struct 인터넷통신주소 հասցե={0}; հասցե.հասցե_Ընտանիք=ամպ_Ընտանիք;
-    հասցե.접속번호=망차례짧은수(접속번호); հասցե.համացանցի_հասցե.հասցե_արժեք=Ցանց_ամբողջ_թիվ(인터넷주소읽기(հասցե_Գրվածք));
+    հասցե.Հանգույցի_թիվը=망차례짧은수(Հանգույցի_թիվը); հասցե.համացանցի_հասցե.հասցե_արժեք=Ցանց_ամբողջ_թիվ(인터넷주소읽기(հասցե_Գրվածք));
     결과검사(사용자호출(37,mp_obj_get_int(종단),(uintptr_t)&հասցե,sizeof(հասցե),0,0,0));
     return mp_const_none;
 }
@@ -132,8 +132,8 @@ static mp_obj_t գրել_հոսք(mp_obj_t 종단,mp_obj_t Բովանդակու�
     return mp_obj_new_int(결과검사(사용자호출(1,mp_obj_get_int(종단),(uintptr_t)տվյալ.buf,տվյալ.len,0,0,0)));
 }
 static MP_DEFINE_CONST_FUN_OBJ_2(հոսք_Գրող_առարկա,գրել_հոսք);
-static mp_obj_t 잠시기다리기(mp_obj_t 시간) {
-    결과검사(사용자호출(17,mp_obj_get_int(시간),0,0,0,0,0)); return mp_const_none;
+static mp_obj_t 잠시기다리기(mp_obj_t ժամանակ) {
+    결과검사(사용자호출(17,mp_obj_get_int(ժամանակ),0,0,0,0,0)); return mp_const_none;
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(기다림객체,잠시기다리기);
 static mp_obj_t 항목종류(mp_obj_t Անուն) {

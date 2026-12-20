@@ -36,8 +36,8 @@ def შესრულება_ბრძანება():
             კომპიუტერი.დახურვა()
         კომპიუტერი = ვირტუალური_კომპიუტერი(პოზიცია / 'build/kernel.iso', 'iso', 저장매체=매체)
         try:
-            출력 = კომპიუტერი.ბრძანება('cat note.txt', ['generation-two'])
-            assert 'unsynced-three' not in 출력
+            გამოტანა = კომპიუტერი.ბრძანება('cat note.txt', ['generation-two'])
+            assert 'unsynced-three' not in გამოტანა
             კომპიუტერი.ბრძანება('cat stored.txt', ['saved-from-C'])
             გაზომვა['restore'] = კომპიუტერი.ჟურნალი_ჩაწერა.decode('utf-8', 'replace')
         finally:

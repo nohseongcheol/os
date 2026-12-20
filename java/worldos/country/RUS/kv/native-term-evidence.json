@@ -38,5 +38,121 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Ладмӧданін",
+      "오류": "Сорсьӧм",
+      "이름": "Ним",
+      "크기": "Ыджда",
+      "파일": "Файл",
+      "도구": "Инструментъяс",
+      "취소": "Дугӧдны",
+      "파일명": "Файл_ним",
+      "값": "Вежӧртас",
+      "글쇠판": "шыпаспӧв",
+      "설명": "Гӧгӧрвоӧдӧм",
+      "암호": "Гусякыв",
+      "언어": "Кыв",
+      "판번호": "Версия",
+      "test_언어": "test_Кыв",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Вежӧртас",
+      "mw/redirect-value"
+    ],
+    "글쇠판": [
+      "шыпаспӧв",
+      "wd/Q250"
+    ],
+    "도구": [
+      "Инструментъяс",
+      "mw/toolbox"
+    ],
+    "설명": [
+      "Гӧгӧрвоӧдӧм",
+      "mw/listfiles_description"
+    ],
+    "암호": [
+      "Гусякыв",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Кыв",
+      "mw/pagelang-language"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Файл ним",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "Версия",
+      "mw/version-software-version"
+    ]
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_Кыв",
+      "subject_role": "언어",
+      "attestation": [
+        "Кыв",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
   }
 }

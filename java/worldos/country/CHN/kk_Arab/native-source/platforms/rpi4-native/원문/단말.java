@@ -24,7 +24,7 @@ public final class 단말 {
             문자(값);
         }
     }
-    static void 수(int 값) {
+    static void سان(int 값) {
         if (값 < 0) 문자('-'); else 값 = -값;
         int 자리 = 1000000000;
         boolean 시작 = false;

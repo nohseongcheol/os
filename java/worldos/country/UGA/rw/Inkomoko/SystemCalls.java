@@ -14,11 +14,11 @@ public final class SystemCalls {
     public static RandomAccessFile Gufungura(String Inzira, String Ubwoko) throws IOException {
         return new RandomAccessFile(Inzira, Ubwoko);
     }
-    public static int read(RandomAccessFile Idosiye, byte[] data) throws IOException {
-        return Idosiye.read(data);
+    public static int read(RandomAccessFile Idosiye, byte[] amakurushingiro) throws IOException {
+        return Idosiye.read(amakurushingiro);
     }
-    public static void write(RandomAccessFile Idosiye, byte[] data) throws IOException {
-        Idosiye.write(data);
+    public static void kwandika(RandomAccessFile Idosiye, byte[] amakurushingiro) throws IOException {
+        Idosiye.write(amakurushingiro);
     }
     public static void seek(RandomAccessFile Idosiye, long position) throws IOException {
         Idosiye.seek(position);

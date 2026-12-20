@@ -3,8 +3,8 @@ QEMU ?= qemu-system-i386
 AS ?= as
 LD ?= ld
 SOURCES := $(sort $(wildcard kaynakKod/*.java))
-COMPILER := ../compiler/미리번역.sh
-COMPILER_SOURCES := $(wildcard ../compiler/자바도구/*)
+COMPILER := ../compiler/öncedenDerleme.sh
+COMPILER_SOURCES := $(wildcard ../compiler/JavaAraçları/*)
 IP_CONFIG_TOOL := ../platforms/rpi4-native/tools/ip_config.py
 NET_ARGS ?= -netdev user,id=net0,$(shell $(PYTHON) $(IP_CONFIG_TOOL) --root .. --qemu) -device rtl8139,netdev=net0
 JAVA_FILES ?=
@@ -29,8 +29,8 @@ build/java.o: $(SOURCES) $(COMPILER) $(COMPILER_SOURCES) ../compiler/CLR_Destek.
 build/boot.o: makine_başlatma/giriş_noktası_değer.s | build
 	$(AS) --32 -o $@ $<
 
-build/java-files.bin: FORCE araçlar/자바파일묶기.py | build
-	$(PYTHON) araçlar/자바파일묶기.py -o $@ $(JAVA_FILES)
+build/java-files.bin: FORCE araçlar/javaDosyalarınıPaketle.py | build
+	$(PYTHON) araçlar/javaDosyalarınıPaketle.py -o $@ $(JAVA_FILES)
 
 build/user.o: makine_başlatma/kullanıcı_alanı.s build/java-files.bin | build
 	$(AS) --32 -o $@ $<
@@ -49,7 +49,7 @@ build/posix-ready: FORCE
 	cp -u ../posix-kor/build/Dosya_ABI_test.elf build/apps/posixcheck.elf
 	cp -u ../posix-kor/build/veri_birimi_test.elf build/apps/posixudp.elf
 	cp -u ../posix-kor/build/STDIN_test.elf build/apps/posixinput.elf
-	cp -u ../posix-kor/build/파일보존시험.elf build/apps/posixstore.elf
+	cp -u ../posix-kor/build/DosyaKorumaSınaması.elf build/apps/posixstore.elf
 
 $(POSIX_OBJECTS): build/posix-ready
 	@test -f $@
@@ -95,23 +95,23 @@ vbox-status:
 test: build/kernel.iso
 	$(MAKE) -C ../posix-kor test-tools
 	$(PYTHON) sınamalar/paket_test.py
-	$(PYTHON) sınamalar/부팅시험.py
+	$(PYTHON) sınamalar/önyüklemeyiSına.py
 	$(PYTHON) sınamalar/test_kullanıcı_ağ.py
-	$(PYTHON) sınamalar/자바시험.py
-	$(PYTHON) sınamalar/자바파일시험.py
+	$(PYTHON) sınamalar/javayıSına.py
+	$(PYTHON) sınamalar/JavaDosyaSınaması.py
 	$(PYTHON) sınamalar/iş_test.py
-	$(PYTHON) sınamalar/보존시험.py
+	$(PYTHON) sınamalar/KorumaSınaması.py
 
 .PHONY: test-posix
 test-posix: build/kernel.iso
 	$(MAKE) -C ../posix-kor test-tools
 	$(PYTHON) sınamalar/iş_test.py
-	$(PYTHON) sınamalar/보존시험.py
-	$(PYTHON) sınamalar/자바파일시험.py
+	$(PYTHON) sınamalar/KorumaSınaması.py
+	$(PYTHON) sınamalar/JavaDosyaSınaması.py
 
 test-java: build/kernel.iso
-	$(PYTHON) sınamalar/자바시험.py
-	$(PYTHON) sınamalar/자바파일시험.py
+	$(PYTHON) sınamalar/javayıSına.py
+	$(PYTHON) sınamalar/JavaDosyaSınaması.py
 
 test-network: build/kernel.iso
 	$(PYTHON) sınamalar/test_kullanıcı_ağ.py

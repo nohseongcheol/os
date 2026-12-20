@@ -25,15 +25,15 @@ def ಚಲಾಯಿಸು_2():
           'network_scope': 'QEMU guest <-> independent host TCP/UDP peers; not a public Internet or remote LAN test'}
     ಮೂಲ_ಫೈಲ್_ಗಳು = {
         'ಅನುಮತಿ_ಚೆಕ್': '''public class ಅನುಮತಿ_ಚೆಕ್ {
- public static void main(String[] 인수) {
+ public static void main(String[] ಆರ್ಗ್ಯುಮೆಂಟುಗಳು) {
   System.out.println("EL0_PROBE_READY");
-  int 수 = 0; while (true) { 수++; }
+  int ಅಂಕಿ = 0; while (true) { ಅಂಕಿ++; }
  }
 }''',
         'ನೆಟ್_ವರ್ಕ್_ಚೆಕ್': '''import java.net.*;
 public class ನೆಟ್_ವರ್ಕ್_ಚೆಕ್ {
- public static void main(String[] 인수) throws Exception {
-  Socket ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು = new Socket("10.0.2.2", Integer.parseInt(인수[0]));
+ public static void main(String[] ಆರ್ಗ್ಯುಮೆಂಟುಗಳು) throws Exception {
+  Socket ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು = new Socket("10.0.2.2", Integer.parseInt(ಆರ್ಗ್ಯುಮೆಂಟುಗಳು[0]));
   ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು.setSoTimeout(3000);
   byte[] ಪಠ್ಯ = "TCP 한글\\n".getBytes("UTF-8");
   ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು.getOutputStream().write(ಪಠ್ಯ);
@@ -42,7 +42,7 @@ public class ನೆಟ್_ವರ್ಕ್_ಚೆಕ್ {
   ಸಂಪರ್ಕ_ಕಲ್ಪಿಸು.close();
   DatagramSocket 종단 = new DatagramSocket(); 종단.setSoTimeout(3000);
   ಪಠ್ಯ = "UDP 한글".getBytes("UTF-8");
-  종단.send(new DatagramPacket(ಪಠ್ಯ, ಪಠ್ಯ.length, InetAddress.getByName("10.0.2.2"), Integer.parseInt(인수[1])));
+  종단.send(new DatagramPacket(ಪಠ್ಯ, ಪಠ್ಯ.length, InetAddress.getByName("10.0.2.2"), Integer.parseInt(ಆರ್ಗ್ಯುಮೆಂಟುಗಳು[1])));
   byte[] ಪ್ರತ್ಯುತ್ತರ = new byte[64]; DatagramPacket 전문 = new DatagramPacket(ಪ್ರತ್ಯುತ್ತರ, ಪ್ರತ್ಯುತ್ತರ.length);
   종단.receive(전문);
   if (전문.getLength() != ಪಠ್ಯ.length) throw new RuntimeException("UDP length");
@@ -53,7 +53,7 @@ public class ನೆಟ್_ವರ್ಕ್_ಚೆಕ್ {
 }''',
         '수신점검': '''import java.net.*;
 public class 수신점검 {
- public static void main(String[] 인수) throws Exception {
+ public static void main(String[] ಆರ್ಗ್ಯುಮೆಂಟುಗಳು) throws Exception {
   ServerSocket ಸರ್ವರ್_ಮೌಲ್ಯ = new ServerSocket(9300); ಸರ್ವರ್_ಮೌಲ್ಯ.setSoTimeout(5000);
   DatagramSocket 종단 = new DatagramSocket(9301); 종단.setSoTimeout(5000);
   System.out.println("INBOUND_READY");
@@ -111,10 +111,10 @@ public class 수신점검 {
                 ನಿಯಂತ್ರಣ_ಮೌಲ್ಯ.connect(str(ನಿಯಂತ್ರಣ_ಹಾದಿ))
                 ಸ್ಟ್ರೀಮ್_ಮೌಲ್ಯ = ನಿಯಂತ್ರಣ_ಮೌಲ್ಯ.makefile('rwb')
                 json.loads(ಸ್ಟ್ರೀಮ್_ಮೌಲ್ಯ.readline())
-                def 요청(ಸೂಚನೆ_ಮೌಲ್ಯ, 인수=None):
+                def 요청(ಸೂಚನೆ_ಮೌಲ್ಯ, ಆರ್ಗ್ಯುಮೆಂಟುಗಳು=None):
                     ಡೇಟಾ = {'execute': ಸೂಚನೆ_ಮೌಲ್ಯ}
-                    if 인수 is not None:
-                        ಡೇಟಾ['arguments'] = 인수
+                    if ಆರ್ಗ್ಯುಮೆಂಟುಗಳು is not None:
+                        ಡೇಟಾ['arguments'] = ಆರ್ಗ್ಯುಮೆಂಟುಗಳು
                     ಸ್ಟ್ರೀಮ್_ಮೌಲ್ಯ.write((json.dumps(ಡೇಟಾ) + '\n').encode())
                     ಸ್ಟ್ರೀಮ್_ಮೌಲ್ಯ.flush()
                     while True:
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(ಲಾಗ್_ದಾಖಲೆ)
                 ಕಳುಹಿಸಿ('java 창예제\n'.encode())
-                받기('GUI 예제 ಸಿದ್ಧಪಡಿಸು: 창예제\r\n'.encode(), 처음)
+                받기('GUI ಉದಾಹರಣೆಗಳು ಸಿದ್ಧಪಡಿಸು: 창예제\r\n'.encode(), 처음)
                 처음 = len(ಲಾಗ್_ದಾಖಲೆ)
                 ಕಳುಹಿಸಿ(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

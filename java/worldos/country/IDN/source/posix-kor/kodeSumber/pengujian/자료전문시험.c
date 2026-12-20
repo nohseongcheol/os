@@ -21,11 +21,11 @@ int main(int 인수개수, char **argumen_Daftar) {
     periksa(ikat_surel(peserta_VALUE, (struct sockaddr *)&lokal_Cakupan, sizeof lokal_Cakupan) == 0);
     periksa(통신주소읽기(peserta_VALUE, (struct sockaddr *)&lokal_Cakupan, &panjang_VALUE) == 0 && ntohs(lokal_Cakupan.sin_port) >= 49152);
     periksa(ikat_surel(peserta_VALUE, (struct sockaddr *)&lokal_Cakupan, sizeof lokal_Cakupan) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    periksa(bind(둘째, (struct sockaddr *)&lokal_Cakupan, sizeof lokal_Cakupan) == -1 && errno == EADDRINUSE);
-    periksa(close(둘째) == 0);
-    둘째 = dup(peserta_VALUE);
-    periksa(close(peserta_VALUE) == 0); peserta_VALUE = 둘째;
+    int kedua = socket(AF_INET, SOCK_DGRAM, 0);
+    periksa(bind(kedua, (struct sockaddr *)&lokal_Cakupan, sizeof lokal_Cakupan) == -1 && errno == EADDRINUSE);
+    periksa(close(kedua) == 0);
+    kedua = dup(peserta_VALUE);
+    periksa(close(peserta_VALUE) == 0); peserta_VALUE = kedua;
     serekan_VALUE.sin_family = AF_INET; serekan_VALUE.sin_port = 망차례짧은수(nomor_port);
     periksa(urai_jaringan_surel(AF_INET, "10.0.2.2", &serekan_VALUE.sin_addr) == 1);
     struct timeval tunggu_VALUE = {0, 200000};

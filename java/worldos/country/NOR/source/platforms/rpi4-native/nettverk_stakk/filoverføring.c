@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == svar_skalere) { svar_skalere = 응답전송량 = 0; if (avslutt_app) legg_på(); }
 }
+
+extern __typeof__(filoverføring_kontroll) ftp_control __attribute__((alias("filoverføring_kontroll")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

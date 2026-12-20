@@ -24,7 +24,7 @@ def Käivita_2():
         suhteline_tee = 'report.json' if Nimi_2 == 'boot' else Nimi_2+'/report.json'
         andmed = json.loads((kinnitamine_tee/suhteline_tee).read_text())
         if not andmed.get('passed') or andmed.get('kernel_sha256') != tuum_räsikood:
-            raise SystemExit('tähtaja_piires_kaup 커널에 대한 성공 기록이 필요합니다: '+suhteline_tee)
+            raise SystemExit('tähtaja_piires_kaup 커널에 대한 edu 기록이 필요합니다: '+suhteline_tee)
         기록들[Nimi_2] = {'passed': True, 'report': suhteline_tee}
     tšekk_nimetus = json.loads((kinnitamine_tee/'naming/report.json').read_text())
     if not tšekk_nimetus['passed'] or not tšekk_nimetus['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -49,18 +49,18 @@ def Käivita_2():
     if sorted(tšekk_suurust_muutma['resolutions']) != [[640,480],[1920,1080]]:
         raise SystemExit('두 해상도의 모서리 Suurus 조절 시험 필요')
     if not 예제검사.get('swing_example_korean_input_button_label_and_close') or 예제검사['examples_executed'] != 13:
-        raise SystemExit('Eesti Swing 창을 포함한 예제 13개 시험 필요')
+        raise SystemExit('Eesti Swing 창을 포함한 Näited 13개 시험 필요')
     if sorted(tšekk_eraldusvõime['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
         raise SystemExit('640×480, 1280×720, 1920×1080 tegelik_andmed 화면 시험 필요')
     if 자바검사['korean_library_sha256'] != räsikood_Fail(Project_juur/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 Tagasi_VALUE 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java 시험 Tagasi_VALUE 라이브러리가 바뀌었습니다.')
     for Nimi_2 in ('한국어통신시험','한국어예외시험'):
         if not any(kirje_VALUE['name']==Nimi_2 and kirje_VALUE.get('openjdk_output_equal') for kirje_VALUE in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+Nimi_2)
     erand_Loend = sorted(RADA.stem for RADA in (Project_juur/'한국어자바/Eesti/oma').glob('*erand.java'))
     erand_LOG = (kinnitamine_tee/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for Nimi_2 in erand_Loend:
-        if '\n'+Nimi_2+'\n' not in erand_LOG: raise SystemExit('erand genereerima·잡기·설명 시험 필요: '+Nimi_2)
+        if '\n'+Nimi_2+'\n' not in erand_LOG: raise SystemExit('erand genereerima·잡기·Kirjeldus 시험 필요: '+Nimi_2)
     명세 = json.loads((Project_juur/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != räsikood_Fail(Project_juur/'dist/jkoros-native-rpi4.img'):
         raise SystemExit('turustus_VALUE pilt_VALUE räsikood_Fail 불일치')

@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** statikus_ÉRTÉK IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** statikus_ÉRTÉK IPv4/ARP/UDP. maximum 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class hálózat_Sor {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int hálózati_maszk = 0xffffff00; /* ip.conf:NETMASK */
@@ -140,9 +140,9 @@ public final class hálózat_Sor {
         int Tovább_cikk = (CÍM & hálózati_maszk) == (내주소 & hálózati_maszk) ? CÍM : átjáró_ÉRTÉK;
         if (Tovább_cikk == 찾은주소) return 0;
         찾을주소 = Tovább_cikk;
-        int Futtatás = mobil_ÉRTÉK.밀리초(), Tovább_kérés = Futtatás;
-        while (mobil_ÉRTÉK.밀리초() - Futtatás < 1000) {
-            if (mobil_ÉRTÉK.밀리초() - Tovább_kérés >= 0) { kérés_CÍM(Tovább_cikk); Tovább_kérés += 300; }
+        int Futtatás = mobil_ÉRTÉK.ezredmásodperc(), Tovább_kérés = Futtatás;
+        while (mobil_ÉRTÉK.ezredmásodperc() - Futtatás < 1000) {
+            if (mobil_ÉRTÉK.ezredmásodperc() - Tovább_kérés >= 0) { kérés_CÍM(Tovább_cikk); Tovább_kérés += 300; }
             igazol();
             if (찾은주소 == Tovább_cikk) return 0;
             mobil_ÉRTÉK.잠시양보();
@@ -170,10 +170,10 @@ public final class hálózat_Sor {
         KR = hálózat_eszközillesztő.küld(kimenet_doboz, hossz_ÉRTÉK + 42);
         return KR < 0 ? KR : hossz_ÉRTÉK;
     }
-    static int fogad(int leíró_ÉRTÉK, int[] adat, int kapacitás_ÉRTÉK, int 제한) {
+    static int fogad(int leíró_ÉRTÉK, int[] adat, int kapacitás_ÉRTÉK, int Korlát) {
         int tárolóhely_bejegyzés = INDEX(leíró_ÉRTÉK);
         if (tárolóhely_bejegyzés < 0) return -9;
-        int Futtatás = mobil_ÉRTÉK.밀리초();
+        int Futtatás = mobil_ÉRTÉK.ezredmásodperc();
         while (true) {
             igazol();
             int hossz_ÉRTÉK = KAPOTT_hossz[tárolóhely_bejegyzés];
@@ -183,8 +183,8 @@ public final class hálózat_Sor {
                 for (int INDEX = 0; INDEX < hossz_ÉRTÉK; INDEX++) adat[INDEX] = KAPOTT_adat[tárolóhely_bejegyzés * 1024 + INDEX];
                 return hossz_ÉRTÉK;
             }
-            if (제한 == 0) return -11;
-            if (mobil_ÉRTÉK.밀리초() - Futtatás >= 제한) return -110;
+            if (Korlát == 0) return -11;
+            if (mobil_ÉRTÉK.ezredmásodperc() - Futtatás >= Korlát) return -110;
             mobil_ÉRTÉK.잠시양보();
         }
     }

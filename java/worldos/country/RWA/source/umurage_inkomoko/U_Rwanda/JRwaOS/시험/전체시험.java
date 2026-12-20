@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import U_Rwanda.JRwaOS.기억공간.ububiko_Umugenzuzi;
 import U_Rwanda.JRwaOS.기억공간.paji_Umugenzuzi;
-import U_Rwanda.JRwaOS.입력.입력사건;
+import U_Rwanda.JRwaOS.Iyinjiza.입력사건;
 import U_Rwanda.JRwaOS.작업.Inzira_agaciro;
 import U_Rwanda.JRwaOS.체계호출.체계호출;
 import U_Rwanda.JRwaOS.sisitemu_ya_dosiye.실행파일적재기;
@@ -19,7 +19,7 @@ import U_Rwanda.JRwaOS.Urusobemiyoboro_Ikirundo.Urusobemiyoboro_Ibikoresho;
 import U_Rwanda.JRwaOS.Urusobemiyoboro_Ikirundo.Urusobemiyoboro_akugara;
 import U_Rwanda.JRwaOS.igendanwa_agaciro.isaha;
 import U_Rwanda.JRwaOS.서술자.umukoro_imimerere_agace;
-import U_Rwanda.JRwaOS.화면.inyuguti_kwerekana;
+import U_Rwanda.JRwaOS.Ikirahuri.inyuguti_kwerekana;
 import U_Rwanda.JRwaOS.sisitemu_ya_dosiye.기본분할영역표;
 
 public final class 전체시험 {
@@ -79,7 +79,7 @@ public final class 전체시험 {
         byte[] 받을곳 = new byte[Ibirimo_agaciro.length];
         gusuzuma(호출.읽기(부모, 서술자, 받을곳, 받을곳.length) == Ibirimo_agaciro.length, "Idosiye 읽기");
         gusuzuma(Arrays.equals(Ibirimo_agaciro, 받을곳), "Idosiye Ibirimo_agaciro");
-        gusuzuma(호출.위치옮기기(부모, 서술자, 0, 체계호출.Gushaka_Itangira) == 0, "Idosiye 위치 kwimura_agaciro");
+        gusuzuma(호출.위치옮기기(부모, 서술자, 0, 체계호출.Gushaka_Itangira) == 0, "Idosiye umwanya kwimura_agaciro");
 
         int 복제서술자 = 호출.서술자복제(부모, 서술자);
         gusuzuma(복제서술자 >= 0, "서술자 복제");
@@ -207,9 +207,9 @@ public final class 전체시험 {
     }
 
     private static void 화면과시계시험() {
-        inyuguti_kwerekana 화면 = new inyuguti_kwerekana();
-        화면.출력("가나\n다");
-        gusuzuma(화면.문자(0, 0) == '가' && 화면.문자(0, 1) == '다', "문자 화면 출력");
+        inyuguti_kwerekana Ikirahuri = new inyuguti_kwerekana();
+        Ikirahuri.출력("가나\n다");
+        gusuzuma(Ikirahuri.문자(0, 0) == '가' && Ikirahuri.문자(0, 1) == '다', "문자 Ikirahuri 출력");
         isaha isaha = new isaha(100);
         for (int umugerekashakiro = 0; umugerekashakiro < 10; umugerekashakiro++) {
             isaha.틱();
@@ -217,16 +217,16 @@ public final class 전체시험 {
         gusuzuma(isaha.지난밀리초() == 100, "isaha 틱 변환");
     }
 
-    private static void kwandika_umubare_wuzuye_agaciro(byte[] amakurushingiro, int 위치, int agaciro) {
-        amakurushingiro[위치] = (byte) agaciro;
-        amakurushingiro[위치 + 1] = (byte) (agaciro >>> 8);
-        amakurushingiro[위치 + 2] = (byte) (agaciro >>> 16);
-        amakurushingiro[위치 + 3] = (byte) (agaciro >>> 24);
+    private static void kwandika_umubare_wuzuye_agaciro(byte[] amakurushingiro, int umwanya, int agaciro) {
+        amakurushingiro[umwanya] = (byte) agaciro;
+        amakurushingiro[umwanya + 1] = (byte) (agaciro >>> 8);
+        amakurushingiro[umwanya + 2] = (byte) (agaciro >>> 16);
+        amakurushingiro[umwanya + 3] = (byte) (agaciro >>> 24);
     }
 
-    private static void 짧은정수쓰기(byte[] amakurushingiro, int 위치, int agaciro) {
-        amakurushingiro[위치] = (byte) agaciro;
-        amakurushingiro[위치 + 1] = (byte) (agaciro >>> 8);
+    private static void 짧은정수쓰기(byte[] amakurushingiro, int umwanya, int agaciro) {
+        amakurushingiro[umwanya] = (byte) agaciro;
+        amakurushingiro[umwanya + 1] = (byte) (agaciro >>> 8);
     }
 
     private static void gusuzuma(boolean icyangombwa, String Izina) {

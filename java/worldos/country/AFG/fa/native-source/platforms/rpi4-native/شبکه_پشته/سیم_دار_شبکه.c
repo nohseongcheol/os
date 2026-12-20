@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[고리개수][حافظه_میانی_اندازه_کردن];
     unsigned char ارسال[고리개수][حافظه_میانی_اندازه_کردن];
     uint16_t 소비, 생산;
-    int 물리주소, آماده_کردن, 속도;
+    int 물리주소, آماده_کردن, سرعت;
     uint32_t 집계[5];
     uintptr_t تأیید_صحت_بعدی_مورد;
 } سیم_دار_مقدار __attribute__((aligned(64)));
@@ -191,8 +191,8 @@ int 유선장치있음(void) {
 err_t آماده_کردن_سیم_دار_شبکه(struct netif *دستگاه_مقدار) {
     unsigned char آدرس[6];
     if (!유선장치있음() || !تخته_ای_دستگاه_آدرس(آدرس) || (آدرس[0] & 1)) return ERR_IF;
-    unsigned 합 = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) 합 |= آدرس[순번];
-    if (!합) return ERR_IF;
+    unsigned مجموع = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) مجموع |= آدرس[순번];
+    if (!مجموع) return ERR_IF;
     memset(&سیم_دار_مقدار, 0, sizeof(سیم_دار_مقدار));
     유선저장기(GENET_INTRL2_CPU_SET_MASK) = UINT32_MAX;
     유선저장기(GENET_RX_DMA_CTRL) = 유선저장기(GENET_TX_DMA_CTRL) = 0;
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *دستگاه_مقدار) {
         물리읽기(BRGPHY_MII_BMSR);
         int وضعیت_مقدار = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned روش_حالت = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = روش_حالت == 7 ? 1000 : روش_حالت == 5 ? 100 : روش_حالت == 2 ? 10 : 0;
-        سیم_دار_مقدار.속도 = وضعیت_مقدار >= 0 && (وضعیت_مقدار & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (سیم_دار_مقدار.속도) {
+        int سرعت = روش_حالت == 7 ? 1000 : روش_حالت == 5 ? 100 : روش_حالت == 2 ? 10 : 0;
+        سیم_دار_مقدار.سرعت = وضعیت_مقدار >= 0 && (وضعیت_مقدار & BRGPHY_BMSR_LINK) ? سرعت : 0;
+        if (سیم_دار_مقدار.سرعت) {
             uint32_t تنظیمات = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             تنظیمات &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = تنظیمات | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             تنظیمات = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = تنظیمات | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = تنظیمات | (سرعت == 1000 ? GENET_UMAC_CMD_SPEED_1000 : سرعت == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(دستگاه_مقدار)) netif_set_link_up(دستگاه_مقدار);
         } else if (netif_is_link_up(دستگاه_مقدار)) netif_set_link_down(دستگاه_مقدار);
     }
@@ -253,8 +253,8 @@ void 유선망살피기(struct netif *دستگاه_مقدار) {
         همگام_سازی();
         uint32_t وضعیت_مقدار = 유선저장기(GENET_RX_DESC_STATUS(مرتب_کردن_فهرست));
         unsigned طول_مقدار = (وضعیت_مقدار & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((وضعیت_مقدار & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || طول_مقدار < 16 || طول_مقدار > 1538) سیم_دار_مقدار.집계[4]++;
+        uint32_t مرز = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((وضعیت_مقدار & (مرز | GENET_RX_DESC_STATUS_RX_ERROR)) != مرز || طول_مقدار < 16 || طول_مقدار > 1538) سیم_دار_مقدار.집계[4]++;
         else {
             تمیز_حافظه_پنهان(سیم_دار_مقدار.받기[مرتب_کردن_فهرست], طول_مقدار, 1);
             struct pbuf *داده_ها = pbuf_alloc(PBUF_RAW, طول_مقدار - 2, PBUF_POOL);
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *دستگاه_مقدار) {
     }
 }
 uint32_t 유선망집계(unsigned ورودی_مقدار) {
-    return ورودی_مقدار < 5 ? سیم_دار_مقدار.집계[ورودی_مقدار] : ورودی_مقدار == 5 ? سیم_دار_مقدار.속도 : ورودی_مقدار == 6 ? سیم_دار_مقدار.آماده_کردن : 0;
+    return ورودی_مقدار < 5 ? سیم_دار_مقدار.집계[ورودی_مقدار] : ورودی_مقدار == 5 ? سیم_دار_مقدار.سرعت : ورودی_مقدار == 6 ? سیم_دار_مقدار.آماده_کردن : 0;
 }

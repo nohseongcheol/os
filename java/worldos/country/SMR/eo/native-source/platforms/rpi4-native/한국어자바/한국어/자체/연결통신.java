@@ -3,18 +3,18 @@ package 한국어.자체;
 import java.net.*;
 public final class 연결통신 {
     private 연결통신() {}
-    public static 연결통로 Malfermu(String 주소, int 접속번호) throws 입출력예외 {
-        try { return 연결통로.Malfermu(주소, 접속번호);
+    public static 연결통로 Malfermu(String adreso, int Porda_numero) throws 입출력예외 {
+        try { return 연결통로.Malfermu(adreso, Porda_numero);
         } catch (java.io.IOException eraro) { throw 예외변환.입출력(eraro); }
         catch (RuntimeException eraro) { throw 예외변환.실행(eraro); }
     }
-    public static 수신창구 수신열기(int 접속번호) throws 입출력예외 {
-        try { return 수신창구.Malfermu(접속번호);
+    public static 수신창구 수신열기(int Porda_numero) throws 입출력예외 {
+        try { return 수신창구.Malfermu(Porda_numero);
         } catch (java.io.IOException eraro) { throw 예외변환.입출력(eraro); }
         catch (RuntimeException eraro) { throw 예외변환.실행(eraro); }
     }
-    public static Socket Konekti(String 주소, int 창구) throws 입출력예외 {
-        try { return new Socket(주소, 창구);
+    public static Socket Konekti(String adreso, int 창구) throws 입출력예외 {
+        try { return new Socket(adreso, 창구);
         } catch (java.io.IOException eraro) { throw 예외변환.입출력(eraro); }
         catch (RuntimeException eraro) { throw 예외변환.실행(eraro); }
     }
@@ -23,8 +23,8 @@ public final class 연결통신 {
         } catch (java.io.IOException eraro) { throw 예외변환.입출력(eraro); }
         catch (RuntimeException eraro) { throw 예외변환.실행(eraro); }
     }
-    public static Socket 받기(ServerSocket 서버) throws 입출력예외 {
-        try { return 서버.accept();
+    public static Socket 받기(ServerSocket Servilo) throws 입출력예외 {
+        try { return Servilo.accept();
         } catch (java.io.IOException eraro) { throw 예외변환.입출력(eraro); }
         catch (RuntimeException eraro) { throw 예외변환.실행(eraro); }
     }

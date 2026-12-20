@@ -17,12 +17,12 @@ from executar_comando import Orde
 from local_input import create
 
 
-def EXACTO_VALOR(소켓, Tamaño):
+def EXACTO_VALOR(Socket, Tamaño):
     datos = bytearray()
     while len(datos) < Tamaño:
-        조각 = 소켓.recv(Tamaño - len(datos))
-        if not 조각: raise EOFError()
-        datos.extend(조각)
+        fragmento = Socket.recv(Tamaño - len(datos))
+        if not fragmento: raise EOFError()
+        datos.extend(fragmento)
     return bytes(datos)
 
 
@@ -127,16 +127,16 @@ class CONECTAR_escritorio:
         이전단추=0
         try:
             servidor_VALOR.connect(str(CAMIÑO))
-            # 초기 협상은 순서대로 끝낸다. 이후 Saída 가닥만 클라이언트에 쓴다.
+            # 초기 협상은 순서대로 끝낸다. Despois Saída 가닥만 클라이언트에 쓴다.
             cliente.sendall(EXACTO_VALOR(servidor_VALOR,12))
-            판번호=EXACTO_VALOR(cliente,12)
-            if 판번호 not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
-            servidor_VALOR.sendall(판번호)
+            Versión=EXACTO_VALOR(cliente,12)
+            if Versión not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
+            servidor_VALOR.sendall(Versión)
             elemento_CONTAR=EXACTO_VALOR(servidor_VALOR,1);cliente.sendall(elemento_CONTAR+EXACTO_VALOR(servidor_VALOR,elemento_CONTAR[0]))
             Seguranza=EXACTO_VALOR(cliente,1)
             if Seguranza!=b'\x01': raise ValueError('unexpected security type')
             servidor_VALOR.sendall(Seguranza)
-            if 판번호==b'RFB 003.008\n':cliente.sendall(EXACTO_VALOR(servidor_VALOR,4))
+            if Versión==b'RFB 003.008\n':cliente.sendall(EXACTO_VALOR(servidor_VALOR,4))
             servidor_VALOR.sendall(EXACTO_VALOR(cliente,1))
             초기값=EXACTO_VALOR(servidor_VALOR,24)
             cliente.sendall(초기값+EXACTO_VALOR(servidor_VALOR,struct.unpack('>I',초기값[20:])[0]))
@@ -153,10 +153,10 @@ class CONECTAR_escritorio:
                             if Oculto_VALOR:cliente.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             cliente.sendall(bytes([Categoría_VALOR])+머리)
                             for _ in range(introdución_CONTAR):
-                                사각형=EXACTO_VALOR(servidor_VALOR,12);가로,Vertical_cargo,폭,높이,codificación_VALOR=struct.unpack('>HHHHi',사각형)
+                                rectángulo=EXACTO_VALOR(servidor_VALOR,12);가로,Vertical_cargo,폭,altura,codificación_VALOR=struct.unpack('>HHHHi',rectángulo)
                                 if codificación_VALOR!=0:raise ValueError('unexpected framebuffer encoding: '+str(codificación_VALOR))
-                                cliente.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                cliente.sendall(rectángulo)
+                                남음=폭*altura*화소바이트
                                 while 남음:
                                     datos=EXACTO_VALOR(servidor_VALOR,min(남음,65536));cliente.sendall(datos);남음-=len(datos)
                         elif Categoría_VALOR==1:
@@ -225,10 +225,10 @@ class CONECTAR_escritorio:
         except (OSError,EOFError,ValueError) as ERRO:
             if str(ERRO): print('VNC client:',ERRO,file=sys.stderr,flush=True)
         finally:
-            for 소켓 in (cliente,servidor_VALOR):
-                try: 소켓.shutdown(socket.SHUT_RDWR)
+            for Socket in (cliente,servidor_VALOR):
+                try: Socket.shutdown(socket.SHUT_RDWR)
                 except OSError: pass
-                소켓.close()
+                Socket.close()
 
 
 def executar_escritorio(número_do_porto=5902, Rede=False, transferencia_de_ficheiros_número_do_porto=2121, 전달규칙들=(), resolución_VALOR=(640, 480), convidado_ENDEREZO=None, hospedar_ENDEREZO='127.0.0.1'):

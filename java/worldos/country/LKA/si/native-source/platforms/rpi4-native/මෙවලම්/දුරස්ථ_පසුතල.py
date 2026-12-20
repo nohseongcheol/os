@@ -47,7 +47,7 @@ def පිළියෙල_කරන්න(기준=기준):
     # The native DES code must always receive exactly eight bytes, even for "".
     화면열쇠 = 화면암호[:8].ljust(8, b'\0')
     def ආරා_ව_අගය(නම, අගය):
-        return 'static const unsigned char '+නම+'[] = {'+','.join(str(수) for 수 in අගය)+'};\n'
+        return 'static const unsigned char '+නම+'[] = {'+','.join(str(අංක) for අංක in අගය)+'};\n'
     머리 = ආරා_ව_අගය('ජංගම_යතුර', යතුර_අගය.read_bytes())
     머리 += ආරා_ව_අගය('කවචය_මුර_පදය_සාරාංශය', hashlib.sha256(කවචය_මුර_පදය).digest())
     머리 += ආරා_ව_අගය('화면암호', 화면열쇠)

@@ -38,5 +38,943 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "글표지": "עטיקעט",
+      "설정": "איינשטעלונגען",
+      "도구": "געצייג",
+      "취소": "אַנולירן",
+      "파일명": "טעקע_נאמען",
+      "가운데": "מיטל",
+      "값": "ווערט",
+      "결과": "רעזולטאַט",
+      "글쇠": "קלאַוויש",
+      "글쇠판": "קלאוויאטור",
+      "기계": "מאַשין",
+      "기호": "סימבאָל",
+      "길이": "לענג",
+      "내용": "אינהאַלט",
+      "너비": "ברייט",
+      "넷째": "פֿערט",
+      "높이": "הייך",
+      "다섯째": "פֿינפֿט",
+      "둘": "צוויי",
+      "둘째": "צווייט",
+      "망": "נעצווערק",
+      "모양": "פֿאָרעם",
+      "목록": "רשימה",
+      "바이트": "בײַט",
+      "비트": "ביט",
+      "사각형": "גראָדעק",
+      "색": "קאליר",
+      "설명": "באַשרײַבונג",
+      "성공": "הצלחה",
+      "셋째": "דריט",
+      "암호": "פאַסווארט",
+      "언어": "שפּראַך",
+      "예제": "בײַשפּיל",
+      "오른쪽": "רעכט",
+      "왼쪽": "לינק",
+      "자료": "דאַטן",
+      "접두": "פרעפֿיקס",
+      "정수": "גאנצע_צאל",
+      "첫째": "ערשט",
+      "초": "סעקונדע",
+      "판번호": "ווערסיע",
+      "하나": "איינס",
+      "한쌍": "פּאָר",
+      "화면": "עקראַן",
+      "간격": "אָפּרוקונג",
+      "계산": "חשבון",
+      "그림": "ציִונג",
+      "글꼴": "שריפֿט",
+      "나라": "מדינה",
+      "단계": "בינע",
+      "단어": "וואָרט",
+      "도움": "מיטהילף",
+      "동작": "אַקציע",
+      "뜻": "באַדײַטונג",
+      "모드": "מאָדע",
+      "목표": "ציל",
+      "소유자": "אייגנטימער",
+      "수량": "קוואַנטיטעט",
+      "위치": "פּאָזיציע",
+      "이유": "טעם",
+      "정보": "אינפֿאָרמאַציע",
+      "채움": "דערפֿיל",
+      "활성": "אַקטיװ",
+      "test_낱말": "test_וואָרט",
+      "test_언어": "test_שפּראַך",
+      "계속": "גיי_ווייטער",
+      "내려받기": "לאדנט_אראפ",
+      "다음": "קומענדיגע",
+      "도움말": "הילף",
+      "뒤로": "צוריק",
+      "자바": "Java",
+      "저장": "היט_אפ",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "מיטל",
+      "wikt/middle",
+      {
+        "entry_language": "Yiddish",
+        "form": "mittel",
+        "language": "gmh",
+        "relation": "inherited"
+      }
+    ],
+    "간격": [
+      "אָפּרוקונג",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "값": [
+      "ווערט",
+      "mw/redirect-value",
+      {
+        "entry_language_code": "yi",
+        "form": "wert",
+        "language": "gmh",
+        "relation": "inherited"
+      }
+    ],
+    "결과": [
+      "רעזולטאַט",
+      "wikt/result",
+      {
+        "entry_language_code": "yi",
+        "form": "результат",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "계산": [
+      "חשבון",
+      "wikt-native/Yiddish",
+      {
+        "entry_language": "Yiddish",
+        "form": "חֶשְׁבּוֹן",
+        "language": "he",
+        "relation": "borrowed"
+      }
+    ],
+    "계속": [
+      "גיי ווייטער",
+      "commonvoice/yi/pages/contribute/common.ftl#continue"
+    ],
+    "그림": [
+      "ציִונג",
+      "wikt-native/Yiddish"
+    ],
+    "글꼴": [
+      "שריפֿט",
+      "ui/gtk/ad2dbca791c67614",
+      {
+        "entry_language_code": "yi",
+        "form": "schrift",
+        "language": "gmh",
+        "relation": "inherited"
+      }
+    ],
+    "글쇠": [
+      "קלאַוויש",
+      "wikt/key",
+      {
+        "entry_language_code": "yi",
+        "form": "klawisz",
+        "language": "pl",
+        "relation": "borrowed"
+      }
+    ],
+    "글쇠판": [
+      "קלאוויאטור",
+      "wd/Q250"
+    ],
+    "기계": [
+      "מאַשין",
+      "wikt/machine",
+      {
+        "entry_language": "Yiddish",
+        "form": "machine",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "기호": [
+      "סימבאָל",
+      "wikt/symbol"
+    ],
+    "길이": [
+      "לענג",
+      "wd/P2043",
+      {
+        "entry_language_code": "yi",
+        "form": "*lenge",
+        "language": "dum",
+        "relation": "derived"
+      }
+    ],
+    "나라": [
+      "מדינה",
+      "wikt-native/Yiddish",
+      {
+        "entry_language": "Yiddish",
+        "form": "מדינה",
+        "language": "he",
+        "relation": "borrowed"
+      }
+    ],
+    "내려받기": [
+      "לאדנט אראפ",
+      "commonvoice/yi/pages/datasets.ftl#download"
+    ],
+    "내용": [
+      "אינהאַלט",
+      "wikt/content"
+    ],
+    "너비": [
+      "ברייט",
+      "wikt/width",
+      {
+        "entry_language": "Yiddish",
+        "form": "breit",
+        "language": "goh",
+        "relation": "inherited"
+      }
+    ],
+    "넷째": [
+      "פֿערט",
+      "wikt/fourth",
+      {
+        "entry_language": "Yiddish",
+        "form": "vierde",
+        "language": "gmh",
+        "relation": "inherited"
+      }
+    ],
+    "높이": [
+      "הייך",
+      "wd/P2048",
+      {
+        "entry_language_code": "yi",
+        "form": "hœhe",
+        "language": "gmh",
+        "relation": "inherited"
+      }
+    ],
+    "다섯째": [
+      "פֿינפֿט",
+      "wikt/fifth",
+      {
+        "entry_language": "Yiddish",
+        "form": "fünfte",
+        "language": "gmh",
+        "relation": "inherited"
+      }
+    ],
+    "다음": [
+      "קומענדיגע",
+      "commonvoice/yi/pages/demo.ftl#card-button-next"
+    ],
+    "단계": [
+      "בינע",
+      "wikt-native/Yiddish",
+      {
+        "entry_language": "Yiddish",
+        "form": "büne",
+        "language": "gmh",
+        "relation": "inherited"
+      }
+    ],
+    "단어": [
+      "וואָרט",
+      "wikt-native/Yiddish",
+      {
+        "entry_language": "Yiddish",
+        "form": "wort",
+        "language": "gmh",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "געצייג",
+      "mw/toolbox"
+    ],
+    "도움": [
+      "מיטהילף",
+      "wikt-native/Yiddish"
+    ],
+    "도움말": [
+      "הילף",
+      "commonvoice/yi/pages/common.ftl#help"
+    ],
+    "동작": [
+      "אַקציע",
+      "wikt-native/Yiddish",
+      {
+        "entry_language": "Yiddish",
+        "form": "а́кцыя",
+        "language": "be",
+        "relation": "borrowed"
+      }
+    ],
+    "둘": [
+      "צוויי",
+      "wikt/two",
+      {
+        "entry_language": "Yiddish",
+        "form": "zwēne",
+        "language": "goh",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "צווייט",
+      "wikt/second"
+    ],
+    "뒤로": [
+      "צוריק",
+      "commonvoice/yi/pages/demo.ftl#card-button-back"
+    ],
+    "뜻": [
+      "באַדײַטונג",
+      "wikt-native/Yiddish"
+    ],
+    "망": [
+      "נעצווערק",
+      "wikt/network"
+    ],
+    "모드": [
+      "מאָדע",
+      "ui/gtk/c91eb97a6a5ea42f"
+    ],
+    "모양": [
+      "פֿאָרעם",
+      "wikt/shape",
+      {
+        "entry_language_code": "yi",
+        "form": "forma",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "목록": [
+      "רשימה",
+      "wikt/list",
+      {
+        "entry_language_code": "yi",
+        "form": "רשימה",
+        "language": "he",
+        "relation": "borrowed"
+      }
+    ],
+    "목표": [
+      "ציל",
+      "wikt-native/Yiddish",
+      {
+        "entry_language": "Yiddish",
+        "form": "zil",
+        "language": "goh",
+        "relation": "inherited"
+      }
+    ],
+    "바이트": [
+      "בײַט",
+      "wikt/byte"
+    ],
+    "비트": [
+      "ביט",
+      "wd/Q8805"
+    ],
+    "사각형": [
+      "גראָדעק",
+      "wikt/rectangle"
+    ],
+    "색": [
+      "קאליר",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "באַשרײַבונג",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "הצלחה",
+      "wikt/success",
+      {
+        "entry_language": "Yiddish",
+        "form": "הַצְלָחָה",
+        "language": "he",
+        "relation": "derived"
+      }
+    ],
+    "셋째": [
+      "דריט",
+      "wikt/third",
+      {
+        "entry_language": "Yiddish",
+        "form": "dritte",
+        "language": "gmh",
+        "relation": "inherited"
+      }
+    ],
+    "소유자": [
+      "אייגנטימער",
+      "wikt-native/Yiddish"
+    ],
+    "수량": [
+      "קוואַנטיטעט",
+      "wikt-native/Yiddish",
+      {
+        "entry_language": "Yiddish",
+        "form": "quantitās",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "암호": [
+      "פאַסווארט",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "שפּראַך",
+      "mw/pagelang-language",
+      {
+        "entry_language": "Yiddish",
+        "form": "*sprāku",
+        "language": "gmw-pro",
+        "relation": "derived"
+      }
+    ],
+    "열기": [
+      "עפֿן",
+      "ui/nautilus/762bb841546f6657"
+    ],
+    "예제": [
+      "בײַשפּיל",
+      "wikt/example",
+      {
+        "entry_language_code": "yi",
+        "form": "bīspel",
+        "language": "goh",
+        "relation": "inherited"
+      }
+    ],
+    "오른쪽": [
+      "רעכט",
+      "wikt/right",
+      {
+        "entry_language_code": "yi",
+        "form": "rëht",
+        "language": "gmh",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "לינק",
+      "wikt/left"
+    ],
+    "위치": [
+      "פּאָזיציע",
+      "ui/gtk/0b99c5b0c00a3636"
+    ],
+    "이유": [
+      "טעם",
+      "wikt-native/Yiddish",
+      {
+        "entry_language": "Yiddish",
+        "form": "טַעַם",
+        "language": "he",
+        "relation": "borrowed"
+      }
+    ],
+    "자료": [
+      "דאַטן",
+      "wikt/data"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "היט אפ",
+      "commonvoice/yi/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "접두": [
+      "פרעפֿיקס",
+      "mw/interwiki-prefix-label"
+    ],
+    "정보": [
+      "אינפֿאָרמאַציע",
+      "wikt-native/Yiddish",
+      {
+        "entry_language": "Yiddish",
+        "form": "infōrmatiō",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "정수": [
+      "גאנצע צאל",
+      "wd/Q12503"
+    ],
+    "중지": [
+      "ענדיק",
+      "ui/nautilus/4efdc7308a32ade8"
+    ],
+    "채움": [
+      "דערפֿיל",
+      "ui/gtk/fa54b9a80dc68ae8"
+    ],
+    "첫째": [
+      "ערשט",
+      "wikt/first",
+      {
+        "entry_language": "Yiddish",
+        "form": "ērist",
+        "language": "goh",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "סעקונדע",
+      "wd/Q11574",
+      {
+        "entry_language": "Yiddish",
+        "form": "secunda",
+        "language": "la",
+        "relation": "borrowed"
+      }
+    ],
+    "크기": [
+      "גרײס",
+      "ui/gtk/00d9ea57eea249ec"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일": [
+      "טעקע",
+      "wikt/file",
+      {
+        "entry_language_code": "yi",
+        "form": "teka",
+        "language": "pl",
+        "relation": "borrowed"
+      }
+    ],
+    "파일명": [
+      "טעקע נאמען",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "ווערסיע",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "איינס",
+      "wikt/one",
+      {
+        "entry_language_code": "yi",
+        "form": "*ainatō",
+        "language": "gem-pro",
+        "relation": "derived"
+      }
+    ],
+    "한쌍": [
+      "פּאָר",
+      "wikt/pair",
+      {
+        "entry_language_code": "yi",
+        "form": "pār",
+        "language": "gmh",
+        "relation": "inherited"
+      }
+    ],
+    "화면": [
+      "עקראַן",
+      "wikt/screen"
+    ],
+    "활성": [
+      "אַקטיװ",
+      "ui/gtk/bf46653e269a7507"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/result": {
+      "url": "https://en.wiktionary.org/wiki/result#English"
+    },
+    "wikt-native/Yiddish/חשבון": {
+      "url": "https://en.wiktionary.org/wiki/%D7%97%D7%A9%D7%91%D7%95%D7%9F#Yiddish",
+      "language": "yi"
+    },
+    "commonvoice/yi/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/yi/pages/contribute/common.ftl"
+    },
+    "wikt-native/Yiddish/ציִונג": {
+      "url": "https://en.wiktionary.org/wiki/%D7%A6%D7%99%D6%B4%D7%95%D7%A0%D7%92#Yiddish",
+      "language": "yi"
+    },
+    "ui/gtk/ad2dbca791c67614": {
+      "component": "po",
+      "context": "",
+      "korean": "글꼴",
+      "msgid": "Font",
+      "roles": [
+        "글꼴"
+      ]
+    },
+    "wikt/key": {
+      "url": "https://en.wiktionary.org/wiki/key#English"
+    },
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "wikt/symbol": {
+      "url": "https://en.wiktionary.org/wiki/symbol#English"
+    },
+    "wd/P2043": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2043.json",
+      "revision": 2581058780
+    },
+    "wikt-native/Yiddish/מדינה": {
+      "url": "https://en.wiktionary.org/wiki/%D7%9E%D7%93%D7%99%D7%A0%D7%94#Yiddish",
+      "language": "yi"
+    },
+    "commonvoice/yi/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/yi/pages/datasets.ftl"
+    },
+    "wikt/content": {
+      "url": "https://en.wiktionary.org/wiki/content#English"
+    },
+    "wikt/width": {
+      "url": "https://en.wiktionary.org/wiki/width#English"
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "commonvoice/yi/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/yi/pages/demo.ftl"
+    },
+    "wikt-native/Yiddish/בינע": {
+      "url": "https://en.wiktionary.org/wiki/%D7%91%D7%99%D7%A0%D7%A2#Yiddish",
+      "language": "yi"
+    },
+    "wikt-native/Yiddish/וואָרט": {
+      "url": "https://en.wiktionary.org/wiki/%D7%95%D7%95%D7%90%D6%B8%D7%A8%D7%98#Yiddish",
+      "language": "yi"
+    },
+    "wikt-native/Yiddish/מיטהילף": {
+      "url": "https://en.wiktionary.org/wiki/%D7%9E%D7%99%D7%98%D7%94%D7%99%D7%9C%D7%A3#Yiddish",
+      "language": "yi"
+    },
+    "commonvoice/yi/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/yi/pages/common.ftl"
+    },
+    "wikt-native/Yiddish/אַקציע": {
+      "url": "https://en.wiktionary.org/wiki/%D7%90%D6%B7%D7%A7%D7%A6%D7%99%D7%A2#Yiddish",
+      "language": "yi"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/yi/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/yi/pages/demo.ftl"
+    },
+    "wikt-native/Yiddish/באַדײַטונג": {
+      "url": "https://en.wiktionary.org/wiki/%D7%91%D7%90%D6%B7%D7%93%D7%B2%D6%B7%D7%98%D7%95%D7%A0%D7%92#Yiddish",
+      "language": "yi"
+    },
+    "wikt/network": {
+      "url": "https://en.wiktionary.org/wiki/network#English"
+    },
+    "ui/gtk/c91eb97a6a5ea42f": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "모드",
+      "msgid": "Mode",
+      "roles": [
+        "모드"
+      ]
+    },
+    "wikt/shape": {
+      "url": "https://en.wiktionary.org/wiki/shape#English"
+    },
+    "wikt/list": {
+      "url": "https://en.wiktionary.org/wiki/list#English"
+    },
+    "wikt-native/Yiddish/ציל": {
+      "url": "https://en.wiktionary.org/wiki/%D7%A6%D7%99%D7%9C#Yiddish",
+      "language": "yi"
+    },
+    "wikt/byte": {
+      "url": "https://en.wiktionary.org/wiki/byte#English"
+    },
+    "wd/Q8805": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q8805.json",
+      "revision": 2576960840
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt-native/Yiddish/אייגנטימער": {
+      "url": "https://en.wiktionary.org/wiki/%D7%90%D7%99%D7%99%D7%92%D7%A0%D7%98%D7%99%D7%9E%D7%A2%D7%A8#Yiddish",
+      "language": "yi"
+    },
+    "wikt-native/Yiddish/קוואַנטיטעט": {
+      "url": "https://en.wiktionary.org/wiki/%D7%A7%D7%95%D7%95%D7%90%D6%B7%D7%A0%D7%98%D7%99%D7%98%D7%A2%D7%98#Yiddish",
+      "language": "yi"
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/762bb841546f6657": {
+      "component": "po",
+      "context": "",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt/example": {
+      "url": "https://en.wiktionary.org/wiki/example#English"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "ui/gtk/0b99c5b0c00a3636": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "위치",
+      "msgid": "Position",
+      "roles": [
+        "위치"
+      ]
+    },
+    "wikt-native/Yiddish/טעם": {
+      "url": "https://en.wiktionary.org/wiki/%D7%98%D7%A2%D7%9D#Yiddish",
+      "language": "yi"
+    },
+    "wikt/data": {
+      "url": "https://en.wiktionary.org/wiki/data#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/yi/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/yi/pages/profile/info.ftl"
+    },
+    "wikt-native/Yiddish/אינפֿאָרמאַציע": {
+      "url": "https://en.wiktionary.org/wiki/%D7%90%D7%99%D7%A0%D7%A4%D6%BF%D7%90%D6%B8%D7%A8%D7%9E%D7%90%D6%B7%D7%A6%D7%99%D7%A2#Yiddish",
+      "language": "yi"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "ui/nautilus/4efdc7308a32ade8": {
+      "component": "po",
+      "context": "",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "ui/gtk/fa54b9a80dc68ae8": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "채움",
+      "msgid": "Fill",
+      "roles": [
+        "채움"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "ui/gtk/00d9ea57eea249ec": {
+      "component": "po",
+      "context": "",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/file": {
+      "url": "https://en.wiktionary.org/wiki/file#English"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "wikt/screen": {
+      "url": "https://en.wiktionary.org/wiki/screen#English"
+    },
+    "ui/gtk/bf46653e269a7507": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "활성",
+      "msgid": "Active",
+      "roles": [
+        "활성"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_וואָרט",
+      "subject_role": "단어",
+      "attestation": [
+        "וואָרט",
+        "wikt-native/Yiddish",
+        {
+          "entry_language": "Yiddish",
+          "form": "wort",
+          "language": "gmh",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Yiddish/וואָרט": {
+          "url": "https://en.wiktionary.org/wiki/%D7%95%D7%95%D7%90%D6%B8%D7%A8%D7%98#Yiddish",
+          "language": "yi"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_שפּראַך",
+      "subject_role": "언어",
+      "attestation": [
+        "שפּראַך",
+        "mw/pagelang-language",
+        {
+          "entry_language": "Yiddish",
+          "form": "*sprāku",
+          "language": "gmw-pro",
+          "relation": "derived"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

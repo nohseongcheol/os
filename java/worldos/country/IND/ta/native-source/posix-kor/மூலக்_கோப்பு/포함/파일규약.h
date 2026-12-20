@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define திற_கோப்பு open
-#define உருவாக்கு_கோப்பு creat
-#define 파일자료읽기 read
-#define எழுது_கோப்பு_தரவு write
-#define மூடு_கோப்பு close
-#define தேடு_கோப்பு lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define அகற்று_கோப்பு_உள்ளீடு_பெயர் unlink
-#define அமை_கோப்பு_நீளம் ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int திற_கோப்பு(const char *கோப்பு_உள்ளீடு_பெயர், int திற_அமைப்புகள், ...);
+int உருவாக்கு_கோப்பு(const char *கோப்பு_உள்ளீடு_பெயர், mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *தரவு, size_t 바이트수);
+ssize_t எழுது_கோப்பு_தரவு(int 파일서술자, const void *தரவு, size_t 바이트수);
+int மூடு_கோப்பு(int 파일서술자);
+off_t தேடு_கோப்பு(int 파일서술자, off_t ஆஃப்செட்_மதிப்பு, int திட்டப்பணி_மூலம்);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int அகற்று_கோப்பு_உள்ளீடு_பெயர்(const char *கோப்பு_உள்ளீடு_பெயர்);
+int அமை_கோப்பு_நீளம்(int 파일서술자, off_t 바이트수);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *நிலை_மதிப்பு_e10195a1);
+int 파일서술자제어(int 파일서술자, int கட்டளை, ...);
+#ifdef __cplusplus
+}
+#endif
 #define படிக்க_மட்டும்_மதிப்பு O_RDONLY
 #define எழுதுதல்_மட்டும்_மதிப்பு O_WRONLY
 #define படிக்க_எழுத O_RDWR

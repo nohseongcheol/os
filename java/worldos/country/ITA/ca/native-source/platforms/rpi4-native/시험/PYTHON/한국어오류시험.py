@@ -7,7 +7,7 @@ try:
         raise AssertionError("비어 있는 전문 대기에서 예외가 필요합니다.")
     except sistema_error as s_ha_produït_un_error:
         assert s_ha_produït_un_error.INDEX == 다시시도오류
-        assert s_ha_produït_un_error.설명 == "sistema_operatiu 작업에 실패했습니다."
+        assert s_ha_produït_un_error.Descripció == "sistema_operatiu 작업에 실패했습니다."
         Sortida("Català 전문 excepció verificar")
 finally:
     Tanca_xarxa(extrem)

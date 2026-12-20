@@ -7,7 +7,7 @@ try:
         raise AssertionError("비어 있는 전문 대기에서 예외가 필요합니다.")
     except stelsel_fout as Fout:
         assert Fout.INDEX == 다시시도오류
-        assert Fout.설명 == "bedryfstelsel 작업에 실패했습니다."
+        assert Fout.Beskrywing == "bedryfstelsel 작업에 실패했습니다."
         Afvoer("한국어 전문 uitsondering verifieer")
 finally:
     sluit_Netwerk(종단)

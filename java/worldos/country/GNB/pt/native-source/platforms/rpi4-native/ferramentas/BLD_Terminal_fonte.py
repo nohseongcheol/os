@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Noto CJK/DejaVu의 라이선스와 출처를 보존한 고정 폭 terminal 비트맵 gerar. 평상시 빌드는 vendor ficheiro uso_VALOR."""
+"""Noto CJK/DejaVu의 라이선스와 출처를 보존한 고정 extensãoEmLargura terminal 비트맵 gerar. 평상시 빌드는 vendor ficheiro uso_VALOR."""
 from pathlib import Path
 import hashlib
 import json
@@ -20,8 +20,8 @@ def iniciar():
             for coordenada_X in range(16): BITS_Lista = BITS_Lista * 2 + (desenho_VALOR.getpixel((coordenada_X, Y_coordenada)) >= 96)
             dados += BITS_Lista.to_bytes(2, 'big')
     meta = ação_raiz / 'vendor/terminal-font.bin'; meta.write_bytes(dados)
-    이용허락목록 = [Path('/usr/share/doc/fonts-noto-cjk/copyright'), Path('/usr/share/doc/fonts-dejavu-core/copyright')]
-    for 원본주소 in 이용허락목록: (ação_raiz / 'vendor' / ('LICENSE.' + 원본주소.parent.name)).write_bytes(원본주소.read_bytes())
+    licençasDeUtilização = [Path('/usr/share/doc/fonts-noto-cjk/copyright'), Path('/usr/share/doc/fonts-dejavu-core/copyright')]
+    for endereçoDeOrigem in licençasDeUtilização: (ação_raiz / 'vendor' / ('LICENSE.' + endereçoDeOrigem.parent.name)).write_bytes(endereçoDeOrigem.read_bytes())
     (ação_raiz / 'vendor/terminal-font.json').write_text(json.dumps({'name': 'JKOROS terminal bitmap', 'format': '16 rows, big-endian uint16 mask; BMP then U+1F600..1F64F', 'glyphs': 65536+80, 'sha256': hashlib.sha256(dados).hexdigest(), 'sources': {dados_cargo: hashlib.sha256(Path(dados_cargo).read_bytes()).hexdigest() for dados_cargo in caminho_Lista}}, indent=2) + '\n')
     print(meta)
 

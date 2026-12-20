@@ -9,9 +9,9 @@ public final class ھۆججەت {
         try {
         FileInputStream ئېقىم_قىممىتى = new FileInputStream(ئاتى);
         try {
-            byte[] 임시 = new byte[16384]; int 수 = 0, قىممىتى;
-            while ((قىممىتى = ئېقىم_قىممىتى.read()) != -1) { if (수 == 임시.length) throw new 입출력예외("ھۆججەت چوڭلۇقى 제한"); 임시[수++] = (byte)قىممىتى; }
-            byte[] ئۆلچەم = new byte[수]; System.arraycopy(임시, 0, ئۆلچەم, 0, 수); return ئۆلچەم;
+            byte[] 임시 = new byte[16384]; int سان = 0, قىممىتى;
+            while ((قىممىتى = ئېقىم_قىممىتى.read()) != -1) { if (سان == 임시.length) throw new 입출력예외("ھۆججەت چوڭلۇقى 제한"); 임시[سان++] = (byte)قىممىتى; }
+            byte[] ئۆلچەم = new byte[سان]; System.arraycopy(임시, 0, ئۆلچەم, 0, سان); return ئۆلچەم;
         } finally { ئېقىم_قىممىتى.close(); }
         } catch (java.io.IOException خاتالىق) { throw 예외변환.입출력(خاتالىق); }
         catch (RuntimeException خاتالىق) { throw 예외변환.ئىجرا_قىلىش_بۇيرۇق(خاتالىق); }

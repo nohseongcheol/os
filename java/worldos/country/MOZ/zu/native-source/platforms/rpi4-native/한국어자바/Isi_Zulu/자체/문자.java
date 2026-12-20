@@ -37,10 +37,10 @@ public final class 문자 {
         for (int iluphu_thola_inkomba = 0; iluphu_thola_inkomba < ibhayithi_inani.length;) {
             int ikhodi_yohlamvu = ibhayithi_inani[iluphu_thola_inkomba++] & 255, 수 = ikhodi_yohlamvu < 128 ? 0 : ikhodi_yohlamvu >= 194 && ikhodi_yohlamvu < 224 ? 1 : ikhodi_yohlamvu >= 224 && ikhodi_yohlamvu < 240 ? 2 : ikhodi_yohlamvu >= 240 && ikhodi_yohlamvu <= 244 ? 3 : -1;
             if (수 < 0 || ibhayithi_inani.length - iluphu_thola_inkomba < 수) throw new 잘못된인수예외("잘못된 UTF-8");
-            int 최소 = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
+            int Okuncane = 수 == 1 ? 128 : 수 == 2 ? 2048 : 수 == 3 ? 65536 : 0;
             if (수 > 0) ikhodi_yohlamvu &= (1 << (6 - 수)) - 1;
             for (int 안쪽자리 = 0; 안쪽자리 < 수; 안쪽자리++) { int Impindamuva_inani = ibhayithi_inani[iluphu_thola_inkomba++] & 255; if ((Impindamuva_inani & 192) != 128) throw new 잘못된인수예외("잘못된 UTF-8"); ikhodi_yohlamvu = ikhodi_yohlamvu << 6 | Impindamuva_inani & 63; }
-            if (ikhodi_yohlamvu < 최소 || ikhodi_yohlamvu > 0x10ffff || ikhodi_yohlamvu >= 0xd800 && ikhodi_yohlamvu <= 0xdfff) throw new 잘못된인수예외("잘못된 UTF-8");
+            if (ikhodi_yohlamvu < Okuncane || ikhodi_yohlamvu > 0x10ffff || ikhodi_yohlamvu >= 0xd800 && ikhodi_yohlamvu <= 0xdfff) throw new 잘못된인수예외("잘못된 UTF-8");
             if (ikhodi_yohlamvu < 65536) 결과.append((char)ikhodi_yohlamvu);
             else { ikhodi_yohlamvu -= 65536; 결과.append((char)(0xd800 | ikhodi_yohlamvu >> 10)); 결과.append((char)(0xdc00 | ikhodi_yohlamvu & 1023)); }
         }

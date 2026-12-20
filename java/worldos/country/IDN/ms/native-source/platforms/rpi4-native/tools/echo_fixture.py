@@ -9,6 +9,6 @@ if __name__ == '__main__':
     aplikasi_pelancar.run_module('되돌림시험서버', run_name='__main__', alter_sys=True)
 else:
     pelaksanaan = TAKE_VALUE.import_module('되돌림시험서버')
-    대응 = {'data': 'data', 'e': '보조항목', 'connection': 'hubungan_e05f319b', 'f': 'fail_pemasukan', 'peer': 'rakan_VALUE', 'self': '자신', 'udp': '전문제어', 't': 'Terminal_pemasukan', 'tcp': 'hubungan_kawalan', 'EchoFixture': '되돌림시험서버', 'args': 'argumen_ARRAY', 'chunk': '조각'}
+    대응 = {'data': 'data', 'e': '보조항목', 'connection': 'hubungan_e05f319b', 'f': 'fail_pemasukan', 'peer': 'rakan_VALUE', 'self': '자신', 'udp': '전문제어', 't': 'Terminal_pemasukan', 'tcp': 'hubungan_kawalan', 'EchoFixture': '되돌림시험서버', 'args': 'argumen_ARRAY', 'chunk': 'serpih'}
     for 이전, 현재 in 대응.items():
         if hasattr(pelaksanaan, 현재): globals()[이전] = getattr(pelaksanaan, 현재)

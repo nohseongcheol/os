@@ -34,7 +34,7 @@ def ସୃଷ୍ଟି_ଉପଭୋକ୍ତା_ସ୍ଥାନ(ରୁଟ୍_ପ
         ଶ୍ରେଣୀ_ପଥ = Path(작업경로)
         ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', ଶ୍ରେଣୀ_ପଥ, '-sourcepath', ଶ୍ରେଣୀ_ପଥ, '-d', ଶ୍ରେଣୀ_ପଥ] +
-            [ଡାଟା_ସ୍ଥିତି for ଡାଟା_ସ୍ଥିତି in sorted((저장소경로 / 'os/ଉପଭୋକ୍ତା/자바').glob('*.java')) if ଡାଟା_ସ୍ଥିତି.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [ଡାଟା_ସ୍ଥିତି for ଡାଟା_ସ୍ଥିତି in sorted((저장소경로 / 'os/ଉପଭୋକ୍ତା/ଜାଭା').glob('*.java')) if ଡାଟା_ସ୍ଥିତି.name != '자바가상기계.java'] + sorted((원본자료 / 'ଜାଭା').glob('*.java')))
         ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ(['sh', 저장소경로 / 'compiler/미리번역.sh', '--entry', 'ଉପକରଣ_ଏଣ୍ଟ୍ରି.ଚଳାନ୍ତୁ',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(ଶ୍ରେଣୀ_ପଥ.glob('*.class')))
     압축해제경로 = ରୁଟ୍_ପଥ / 'vendor/uzlib'

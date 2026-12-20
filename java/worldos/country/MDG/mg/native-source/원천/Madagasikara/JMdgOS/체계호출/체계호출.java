@@ -54,7 +54,7 @@ public final class 체계호출 {
                 return 0;
             }
             입력사건 사건 = 입력관리.다음사건();
-            if (사건 == null || 사건.사건종류() != 입력사건.종류.키누름) {
+            if (사건 == null || 사건.사건종류() != 입력사건.lohavy.키누름) {
                 return -11;
             }
             받을곳[0] = (byte) 사건.첫째값();
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().hidio(서술자);
     }
 
-    public int 위치옮기기(과정 현재과정, int 서술자, int 거리, int 기준) {
-        return 현재과정.파일서술자().위치옮기기(서술자, 거리, 기준);
+    public int 위치옮기기(과정 현재과정, int 서술자, int halavirana, int 기준) {
+        return 현재과정.파일서술자().위치옮기기(서술자, halavirana, 기준);
     }
 
     public int 서술자복제(과정 현재과정, int 서술자) {
@@ -91,11 +91,11 @@ public final class 체계호출 {
     }
 
     public int 접근가능(String Anarana, int 방식) {
-        파일정보 정보 = 파일체계.정보(Anarana);
-        if (정보 == null) {
+        파일정보 vaovao = 파일체계.vaovao(Anarana);
+        if (vaovao == null) {
             return -2;
         }
-        if ((방식 & 1) != 0 && (정보.형태() & 0111) == 0) {
+        if ((방식 & 1) != 0 && (vaovao.형태() & 0111) == 0) {
             return -13;
         }
         if ((방식 & 2) != 0) {
@@ -118,7 +118,7 @@ public final class 체계호출 {
     public int 유효무리식별자() { return 0; }
 
     public int 파일동기화(과정 현재과정, int 서술자) {
-        return 현재과정.파일서술자().정보(서술자) == null ? -9 : 0;
+        return 현재과정.파일서술자().vaovao(서술자) == null ? -9 : 0;
     }
 
     public void 모두동기화() {
@@ -126,8 +126,8 @@ public final class 체계호출 {
     }
 
     public boolean 단말인가(과정 현재과정, int 서술자) {
-        파일정보 정보 = 현재과정.파일서술자().정보(서술자);
-        return 정보 != null && (정보.형태() & 0170000) == 0020000;
+        파일정보 vaovao = 현재과정.파일서술자().vaovao(서술자);
+        return vaovao != null && (vaovao.형태() & 0170000) == 0020000;
     }
 
     public int 파일제어(과정 현재과정, int 서술자, int Baiko, int 인자) {
@@ -141,7 +141,7 @@ public final class 체계호출 {
             return 현재과정.파일서술자().실행시닫기설정(서술자, (인자 & 1) != 0);
         }
         if (Baiko == 3) {
-            return 현재과정.파일서술자().정보(서술자) == null ? -9 : 읽기만;
+            return 현재과정.파일서술자().vaovao(서술자) == null ? -9 : 읽기만;
         }
         if (Baiko == 4) {
             return 인자 == 읽기만 ? 0 : -30;
@@ -154,7 +154,7 @@ public final class 체계호출 {
     }
 
     public 파일정보 서술자정보(과정 현재과정, int 서술자) {
-        return 현재과정.파일서술자().정보(서술자);
+        return 현재과정.파일서술자().vaovao(서술자);
     }
 
     public 체계정보 체계정보() {
@@ -162,7 +162,7 @@ public final class 체계호출 {
     }
 
     public 파일정보 파일정보(String Anarana) {
-        return 파일체계.정보(Anarana);
+        return 파일체계.vaovao(Anarana);
     }
 
     public 과정 과정복제(과정 부모) {
@@ -199,8 +199,8 @@ public final class 체계호출 {
 
     public int 프로그램끝늘리기(과정 현재과정, int 증가량) {
         int 이전끝 = 현재과정.프로그램끝();
-        int 결과 = 프로그램끝(현재과정, 이전끝 + 증가량);
-        return 결과 < 0 ? 결과 : 이전끝;
+        int vokatra = 프로그램끝(현재과정, 이전끝 + 증가량);
+        return vokatra < 0 ? vokatra : 이전끝;
     }
 
     public int 실행(과정 현재과정, byte[] 실행파일) {
@@ -233,8 +233,8 @@ public final class 체계호출 {
                 }
             }
             for (int 번호 = 0; 번호 < 구역.Habe(); 번호++) {
-                byte 값 = 구역.종류() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
-                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.주소() + 번호, 값);
+                byte Sanda = 구역.lohavy() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
+                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.주소() + 번호, Sanda);
             }
         }
         현재과정.실행문맥설정(영상.시작주소(), 인자, 환경);

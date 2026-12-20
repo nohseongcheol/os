@@ -1,6 +1,6 @@
 # jkoros posix-kor
 
-**자체 ARM64 Java 커널용 C++ Guhuza**은 [arm64-native](arm64-native/NSOMA_eb81d7d9.md)에 있다. intima_agaciro 내부 직접 Idosiye 호출과 EL0 ukoresha 프로그램의 Idosiye/UDP 루프백 SVC 호출을 별도 라이브러리로 제공한다. 아래 i386 isomero 및 ARM64 Linux libc와는 gusimbuza_igishya·ABI가 다르다.
+**자체 ARM64 Java 커널용 C++ Guhuza**은 [arm64-native](arm64-native/NSOMA_eb81d7d9.md)에 있다. intima_agaciro 내부 직접 Idosiye 호출과 EL0 ukoresha 프로그램의 Idosiye/UDP 루프백 SVC 호출을 별도 라이브러리로 제공한다. Hasi i386 isomero 및 ARM64 Linux libc와는 gusimbuza_igishya·ABI가 다르다.
 
 자체 jkoros 커널에서 실행되는 i386 C 라이브러리와 Ikinyarwanda API다. gucumbikira libc를 연결하지 않고 `int 0x80`으로 nyakuri_amakurushingiro 커널의 파일서술자·단말·UDP·Store_agaciro 계층을 호출한다. `umurage_inkomoko/`의 gucumbikira JVM 모형과 별개다.
 
@@ -59,10 +59,10 @@ int main(int 인수개수, char **ingingo_Urutonde) {
 | kiripu | 구현 | 현재 제한 |
 |---|---|---|
 | Idosiye | open/creat/read/write/close/lseek/unlink/ftruncate/fstat/fsync | 루트의 단일 Izina, ASCII 63바이트, 8개 Idosiye, 파일당 16KiB |
-| 서술자 | dup/dup2, F_DUPFD/F_DUPFD_CLOEXEC/F_GETFD/F_SETFD/F_GETFL/F_SETFL | Inzira_agaciro 하나, 최대 32개; 잠금·exec 미구현 |
+| 서술자 | dup/dup2, F_DUPFD/F_DUPFD_CLOEXEC/F_GETFD/F_SETFD/F_GETFL/F_SETFL | Inzira_agaciro rimwe, Kinini 32개; 잠금·exec 미구현 |
 | I_O Amagenamiterere | O_RDONLY/O_WRONLY/O_RDWR/O_CREAT/O_EXCL/O_TRUNC/O_APPEND/O_NONBLOCK/O_CLOEXEC | 그 밖의 비트는 ENOTSUP; nyakuri_amakurushingiro ukoresha·그룹 kwinjira_icyinjizwa 권한 검사는 없음 |
-| 표준 단말 | 0 읽기, 1·2 kwandika, bayiti_agaciro ibinyabumwe_agaciro 입력 | 터미널 guhindura_agaciro·termios·시그널 없음, 한글 imyandikire_agaciro/입력기 없음 |
-| UDP | socket/bind/sendto/recvfrom/getsockname, SO_RCVTIMEO | IPv4 UDP만, 묶인 종단점 4개, 전문당 1,024바이트, 수신 대기 Amagenamiterere 최대 2초 |
+| 표준 단말 | 0 읽기, 1·2 kwandika, bayiti_agaciro ibinyabumwe_agaciro Iyinjiza | 터미널 guhindura_agaciro·termios·시그널 없음, 한글 imyandikire_agaciro/입력기 없음 |
+| UDP | socket/bind/sendto/recvfrom/getsockname, SO_RCVTIMEO | IPv4 UDP만, 묶인 종단점 4개, 전문당 1,024바이트, 수신 대기 Amagenamiterere Kinini 2초 |
 | aderesi | htons/ntohs/htonl/ntohl/inet_pton/inet_ntop | IPv4 umubare_agaciro 주소만; DNS/IPv6 없음 |
 | 작은 C Ubufasha_agaciro | strlen/strcmp/memcpy/memset/memcmp/puts/putchar | 전체 libc·stdio FILE·malloc 없음 |
 | Store_agaciro | JKSTORE1 전용 IDE Store_agaciro, 두 보존본과 검사합 | FAT/ext sisitemu_ya_dosiye·디렉터리·하드 링크·심볼릭 링크 없음 |
@@ -70,7 +70,7 @@ int main(int 인수개수, char **ingingo_Urutonde) {
 
 `dup`으로 복제한 서술자는 Idosiye 위치와 이어쓰기 설정을 공유한다. `FD_CLOEXEC`는 서술자마다 저장한다. `unlink`는 이름만 제거하며, 열린 파일의 내용은 마지막 참조가 닫힐 때까지 접근할 수 있다. 빈 위치를 건너뛰어 쓰거나 길이를 늘린 영역은 0으로 읽힌다. 파일서술자 부족으로 실패한 `open`은 파일을 생성하거나 비우지 않는다. C 호출 실패는 `-1`과 `errno`, 내부 intima_agaciro 호출은 음수 IKOSA 번호를 반환한다.
 
-`fstat`는 이 프로젝트 전용 48바이트 구조체에 종류·Ingano·링크 수·허가 bit_agaciro 등을 반환한다. POSIX의 전체 시간 속성은 아직 제공하지 않는다. 다른 운영체제의 `struct stat` 또는 Linux 바이너리 ABI와 호환되지 않는다. `O_CLOEXEC`는 기록할 수 있지만 현재 exec 기능은 없다. 성공하는 FUNCTION_agaciro 이름만으로 전체 POSIX 의미가 구현되었다고 간주하면 안 된다.
+`fstat`는 이 프로젝트 전용 48바이트 구조체에 종류·Ingano·링크 수·허가 bit_agaciro 등을 반환한다. POSIX의 전체 igihe 속성은 아직 제공하지 않는다. 다른 운영체제의 `struct stat` 또는 Linux 바이너리 ABI와 호환되지 않는다. `O_CLOEXEC`는 기록할 수 있지만 현재 exec 기능은 없다. 성공하는 FUNCTION_agaciro 이름만으로 전체 POSIX 의미가 구현되었다고 간주하면 안 된다.
 
 UDP는 QEMU RTL8139의 nyakuri_amakurushingiro gucumbikira 왕복을 지원한다. 짧은 수신 버퍼에는 앞부분을 복사하고 나머지 전문을 버린다. 빈 전문도 송수신한다. `SO_RCVTIMEO` 또는 비차단 수신의 amakurushingiro 없음은 `EAGAIN`이다. TCP를 요청하면 `EPROTONOSUPPORT`를 반환한다. 루프백·브로드캐스트·멀티캐스트·연결형 소켓·listen/accept는 아직 없다. 기존 AOT Java UDP 손잡이는 이 POSIX 서술자와 별개이므로 서로 섞어 닫지 않는다.
 
@@ -78,10 +78,10 @@ UDP는 QEMU RTL8139의 nyakuri_amakurushingiro gucumbikira 왕복을 지원한�
 
 ## Store_agaciro 형식과 kwemeza
 
-매체는 512바이트 igice_agaciro 2,048개(1MiB)다. igice_agaciro 0의 `JKSTORE1` indanga_agaciro·Ingano·imiterere_agaciro 번호가 모두 맞는 장치만 kwandika 대상으로 삼는다. igice_agaciro 1과 260에서 각각 259구역짜리 보존본이 시작한다. 각 보존본은 완료 머리 1구역, Idosiye 표 2구역, Idosiye amakurushingiro 256구역으로 구성된다.
+매체는 512바이트 igice_agaciro 2,048개(1MiB)다. igice_agaciro 0의 `JKSTORE1` indanga_agaciro·Ingano·imiterere_agaciro 번호가 모두 맞는 장치만 kwandika 대상으로 삼는다. igice_agaciro 1과 260에서 각각 259구역짜리 보존본이 시작한다. 각 보존본은 완료 머리 1구역, Idosiye Imbonerahamwe 2구역, Idosiye amakurushingiro 256구역으로 구성된다.
 
 `fsync`와 `sync`는 이름이 남아 있는 모든 파일의 현재 상태를 저장한다. 반대편 보존본을 무효화한 Ikibanza_agaciro Idosiye 표와 자료를 쓰고 ATA 캐시 비우기를 실행한다. 마지막에 세대 번호와 FNV-1a 검사합을 가진 완료 머리를 기록하고 다시 캐시를 비운다. 부팅 시 검사합과 표가 유효한 가장 biheruka_agaciro 세대를 선택한다. 검사합은 우발적인 손상을 gushaka_icyinjizwa 위한 것이며 암호학적 무결성 검증은 아니다. nyakuri_amakurushingiro igendanwa_agaciro 전원 차단 시험은 하지 않았다.
 
-복원된 Idosiye 목록은 부팅 이미지의 agaciro_gasanzweho 예제/`JAVA_FILES` 목록을 대체한다. 새 예제를 이미지에 추가해도 기존 Store_agaciro 매체를 연결하면 저장된 목록이 우선한다. 동기화하지 않은 변경은 재부팅 후 사라진다.
+복원된 Idosiye 목록은 부팅 이미지의 agaciro_gasanzweho Urugero/`JAVA_FILES` 목록을 대체한다. 새 예제를 이미지에 추가해도 기존 Store_agaciro 매체를 연결하면 저장된 목록이 우선한다. 동기화하지 않은 변경은 재부팅 후 사라진다.
 
-`make test-posix`는 Ikinyarwanda indanga_agaciro 변환, ELF/ISO의 nyakuri_amakurushingiro C ABI 호출, 공유 위치, 삭제된 파일의 수명, Idosiye/서술자 고갈, mwerekana IKOSA, 표준 입력, UDP, `fsync`, 재부팅, 손상된 최신 보존본의 회피, 다른 형식의 매체 비변경, 게스트 Java Idosiye 처리와 OpenJDK 교차 실행을 확인한다. 기록은 `os/build/규약시험.json`, `보존시험.json`, `자바파일시험.json`이다.
+`make test-posix`는 Ikinyarwanda indanga_agaciro 변환, ELF/ISO의 nyakuri_amakurushingiro C ABI 호출, 공유 umwanya, 삭제된 파일의 수명, Idosiye/서술자 고갈, mwerekana IKOSA, 표준 Iyinjiza, UDP, `fsync`, 재부팅, 손상된 최신 보존본의 회피, 다른 형식의 매체 비변경, 게스트 Java Idosiye 처리와 OpenJDK 교차 실행을 확인한다. 기록은 `os/build/규약시험.json`, `보존시험.json`, `자바파일시험.json`이다.

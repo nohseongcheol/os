@@ -1,4 +1,4 @@
-"""실제 ELF 실행 + OpenJDK 결과 대조. 임시 시험 자료만 생성한다."""
+"""실제 ELF 실행 + OpenJDK ख़ंजपा 대조. 임시 시험 자료만 생성한다."""
 from pathlib import Path
 import subprocess
 import sys
@@ -16,20 +16,20 @@ class 네이티브시험(unittest.TestCase):
 
     def 컴파일(self, 원문, 추가=None, 성공=True, 대상='linux', 내보냄=None):
         경로들 = []
-        for 이름, 내용 in dict({'시험': 원문}, **(추가 or {})).items():
-            경로 = self.폴더 / (이름 + '.java')
+        for नामे, 내용 in dict({'시험': 원문}, **(추가 or {})).items():
+            경로 = self.폴더 / (नामे + '.java')
             경로.write_text(내용, encoding='utf-8')
             경로들.append(str(경로))
         명령 = [sys.executable, str(컴파일러), '--target', 대상, '--entry', '시험.시작', '-o', str(self.폴더 / 'native')]
         if 내보냄 is not None: 명령 += ['--export', 내보냄]
-        결과 = subprocess.run(명령 + 경로들,
+        ख़ंजपा = subprocess.run(명령 + 경로들,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
         if 성공:
-            self.assertEqual(결과.returncode, 0, 결과.stderr.decode('utf-8'))
+            self.assertEqual(ख़ंजपा.returncode, 0, ख़ंजपा.stderr.decode('utf-8'))
         else:
-            self.assertNotEqual(결과.returncode, 0)
-            self.assertIn('컴파일 오류'.encode(), 결과.stderr)
-        return 결과
+            self.assertNotEqual(ख़ंजपा.returncode, 0)
+            self.assertIn('컴파일 오류'.encode(), ख़ंजपा.stderr)
+        return ख़ंजपा
 
     def 실행결과(self):
         return subprocess.run([str(self.폴더 / 'native')], timeout=5).returncode

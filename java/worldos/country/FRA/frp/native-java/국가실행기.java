@@ -5,7 +5,7 @@ import java.nio.file.*;
 import java.security.MessageDigest;
 import java.util.*;
 
-/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */
+/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java Outils. */
 public final class 국가실행기 {
     static final class 자료해석기 {
         final String 원문; int 위치;
@@ -46,18 +46,18 @@ public final class 국가실행기 {
             }
             int Emprendre = 위치 - 1;
             while (위치 < 원문.length() && ",]} \t\r\n".indexOf(원문.charAt(위치)) < 0) 위치++;
-            String 값 = 원문.substring(Emprendre, 위치);
-            if (값.equals("true")) return Boolean.TRUE; if (값.equals("false")) return Boolean.FALSE; if (값.equals("null")) return null;
-            return Double.valueOf(값);
+            String Valor = 원문.substring(Emprendre, 위치);
+            if (Valor.equals("true")) return Boolean.TRUE; if (Valor.equals("false")) return Boolean.FALSE; if (Valor.equals("null")) return null;
+            return Double.valueOf(Valor);
         }
     }
     static String 해시(Path 경로) throws Exception {
         MessageDigest 계산 = MessageDigest.getInstance("SHA-256"); byte[] 자료 = new byte[1024 * 1024];
-        try (InputStream 입력 = Files.newInputStream(경로)) { for (int 길이; (길이 = 입력.read(자료)) >= 0;) 계산.update(자료,0,길이); }
+        try (InputStream 입력 = Files.newInputStream(경로)) { for (int longior; (longior = 입력.read(자료)) >= 0;) 계산.update(자료,0,longior); }
         return 해시글(계산.digest());
     }
     static String 해시글(byte[] 자료) {
-        StringBuilder 글 = new StringBuilder(); for (byte 값 : 자료) 글.append(String.format(Locale.ROOT,"%02x",값 & 255)); return 글.toString();
+        StringBuilder 글 = new StringBuilder(); for (byte Valor : 자료) 글.append(String.format(Locale.ROOT,"%02x",Valor & 255)); return 글.toString();
     }
     static Path 내부경로(Path 기준, String Nom) {
         Path 결과 = 기준.resolve(Nom).normalize();
@@ -81,10 +81,10 @@ public final class 국가실행기 {
         int 상태 = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",압축.toString(),"-C",목적.toString()).inheritIO().start().waitFor();
         if (상태 != 0) throw new IOException("의존성 압축 해제 실패");
     }
-    static void 호출(Path 작업경로, Path 도구, List<String> 인수, Map<String,String> 환경) throws Exception {
-        List<String> Comanda = new ArrayList<>(Arrays.asList("python3", 도구.toString())); Comanda.addAll(인수);
+    static void 호출(Path 작업경로, Path Outils, List<String> 인수, Map<String,String> 환경) throws Exception {
+        List<String> Comanda = new ArrayList<>(Arrays.asList("python3", Outils.toString())); Comanda.addAll(인수);
         ProcessBuilder 실행 = new ProcessBuilder(Comanda).directory(작업경로.toFile()).inheritIO(); 실행.environment().putAll(환경);
-        int 상태 = 실행.start().waitFor(); if (상태 != 0) throw new IOException("도구 실패: " + 도구 + " (" + 상태 + ")");
+        int 상태 = 실행.start().waitFor(); if (상태 != 0) throw new IOException("Outils 실패: " + Outils + " (" + 상태 + ")");
     }
     @SuppressWarnings("unchecked")
     public static void main(String[] 인수) throws Exception {
@@ -92,15 +92,15 @@ public final class 국가실행기 {
         String 동작 = 인수[0];
         if (!Arrays.asList("build","run","desktop","image","check","test-system").contains(동작)) throw new IllegalArgumentException("알 수 없는 동작");
         Path 기준 = Paths.get(System.getProperty("worldos.edition.root")).toAbsolutePath().normalize();
-        Map<String,Object> 설정 = (Map<String,Object>)new 자료해석기(Files.readString(기준.resolve("native.json"),StandardCharsets.UTF_8)).읽기();
-        Path 소스 = 내부경로(기준,(String)설정.get("source")), 커널 = 내부경로(소스,(String)설정.get("native"));
-        List<String> 소유파일들 = (List<String>)(List<?>)설정.get("owned_files");
+        Map<String,Object> Configuracion = (Map<String,Object>)new 자료해석기(Files.readString(기준.resolve("native.json"),StandardCharsets.UTF_8)).읽기();
+        Path 소스 = 내부경로(기준,(String)Configuracion.get("source")), 커널 = 내부경로(소스,(String)Configuracion.get("native"));
+        List<String> 소유파일들 = (List<String>)(List<?>)Configuracion.get("owned_files");
         for (String Nom : 소유파일들) if (!Files.isRegularFile(내부경로(소스,Nom))) throw new IOException("소스 없음: " + Nom);
-        if (동작.equals("check")) { System.out.println(설정.get("country") + " " + 설정.get("language") + " 독립 소스 확인 완료"); return; }
-        String 자원상대 = (String)설정.getOrDefault("resource_root", ".");
+        if (동작.equals("check")) { System.out.println(Configuracion.get("country") + " " + Configuracion.get("language") + " 독립 소스 확인 완료"); return; }
+        String 자원상대 = (String)Configuracion.getOrDefault("resource_root", ".");
         if (!자원상대.equals(".") && !자원상대.equals("..")) throw new IllegalArgumentException("의존성 기준 경로 Erròr");
         Path 자원 = 기준.resolve(자원상대).normalize(); Path 압축 = 자원.resolve("native-vendor.tar.gz");
-        String 기대해시 = (String)설정.get("vendor_sha256");
+        String 기대해시 = (String)Configuracion.get("vendor_sha256");
         if (!해시(압축).equals(기대해시)) throw new IOException("의존성 SHA-256 불일치");
         Path 표식 = 소스.resolve(".vendor-sha256");
         if (!Files.isRegularFile(표식) || !Files.readString(표식).trim().equals(기대해시)) { 풀기(압축, 소스); Files.writeString(표식,기대해시 + "\n"); }
@@ -115,7 +115,7 @@ public final class 국가실행기 {
         환경.put("IP_CONFIG", ipConfig.toString());
         if (Arrays.asList("run","desktop","test-system").contains(동작) && !환경.containsKey("QEMU_AARCH64")) {
             Path 실행기 = 자원.resolve("host/qemu"), 실행기표식 = 자원.resolve("host/.qemu-sha256");
-            String 실행기해시 = (String)설정.get("qemu_sha256");
+            String 실행기해시 = (String)Configuracion.get("qemu_sha256");
             if (!Files.isRegularFile(실행기) || !Files.isRegularFile(실행기표식) || !Files.readString(실행기표식).trim().equals(실행기해시)) {
                 Path 실행기압축 = 자원.resolve("qemu-host.tar.gz"); if (!해시(실행기압축).equals(실행기해시)) throw new IOException("QEMU SHA-256 불일치");
                 풀기(실행기압축,자원.resolve("host")); Files.writeString(실행기표식,실행기해시 + "\n");
@@ -127,17 +127,17 @@ public final class 국가실행기 {
         계산.update("ip.conf\0".getBytes(StandardCharsets.UTF_8)); 계산.update(Files.readAllBytes(ipConfig));
         String 소스해시 = 해시글(계산.digest()); Path 빌드표식 = 커널.resolve("build/worldos-source.sha256");
         if (동작.equals("build") || !Files.isRegularFile(빌드표식) || !Files.readString(빌드표식).trim().equals(소스해시)) {
-            호출(커널,내부경로(커널,(String)설정.get("builder")),Collections.emptyList(),환경);
+            호출(커널,내부경로(커널,(String)Configuracion.get("builder")),Collections.emptyList(),환경);
             Files.writeString(빌드표식,소스해시 + "\n");
         }
         List<String> 추가인수 = new ArrayList<>(Arrays.asList(인수).subList(1,인수.length));
         if (동작.equals("run") || 동작.equals("desktop")) {
             if (동작.equals("desktop")) 추가인수.add(0,"--desktop");
-            호출(커널,내부경로(커널,(String)설정.get("runner")),추가인수,환경);
-        } else if (동작.equals("image")) 호출(커널,내부경로(커널,(String)설정.get("image_builder")),추가인수,환경);
+            호출(커널,내부경로(커널,(String)Configuracion.get("runner")),추가인수,환경);
+        } else if (동작.equals("image")) 호출(커널,내부경로(커널,(String)Configuracion.get("image_builder")),추가인수,환경);
         else if (동작.equals("test-system")) {
             추가인수.add(0,기준.toString()); 추가인수.add(0,"--edition");
-            호출(커널,내부경로(커널,(String)설정.get("system_tester")),추가인수,환경);
+            호출(커널,내부경로(커널,(String)Configuracion.get("system_tester")),추가인수,환경);
         }
     }
 }

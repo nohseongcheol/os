@@ -32,7 +32,7 @@ def ihuriro():
         if hashi_dosiye(기준/Inzira) != 기대값: raise SystemExit('명명 검사 Ikibanza_agaciro 바뀐 C Inkomoko: '+Inzira)
     자바검사 = json.loads((iyemeza_inzira/'jvm/report.json').read_text())
     직접화면 = json.loads((iyemeza_inzira/'swing/report.json').read_text())
-    if not 직접화면.get('direct_korean_gui'): raise SystemExit('Ikinyarwanda 직접 화면 gukora_ibwiriza 시험 필요')
+    if not 직접화면.get('direct_korean_gui'): raise SystemExit('Ikinyarwanda 직접 Ikirahuri gukora_ibwiriza 시험 필요')
     sheki_bayiti_agaciro = json.loads((iyemeza_inzira/'naming/direct-bytecode.json').read_text())
     if not sheki_bayiti_agaciro['passed'] or sheki_bayiti_agaciro['jar_sha256'] != hashi_dosiye(기준/'dist/jkoros-native-korean.jar'):
         raise SystemExit('현재 Ikinyarwanda 라이브러리의 직접 호출 바이트코드 gusuzuma 필요')
@@ -49,18 +49,18 @@ def ihuriro():
     if sorted(sheki_ingano['resolutions']) != [[640,480],[1920,1080]]:
         raise SystemExit('두 해상도의 모서리 Ingano 조절 시험 필요')
     if not 예제검사.get('swing_example_korean_input_button_label_and_close') or 예제검사['examples_executed'] != 13:
-        raise SystemExit('Ikinyarwanda Swing 창을 포함한 예제 13개 시험 필요')
+        raise SystemExit('Ikinyarwanda Swing 창을 포함한 Urugero 13개 시험 필요')
     if sorted(sheki_ibonerana['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
-        raise SystemExit('640×480, 1280×720, 1920×1080 nyakuri_amakurushingiro 화면 시험 필요')
+        raise SystemExit('640×480, 1280×720, 1920×1080 nyakuri_amakurushingiro Ikirahuri 시험 필요')
     if 자바검사['korean_library_sha256'] != hashi_dosiye(기준/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 Ikibanza_agaciro 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java 시험 Ikibanza_agaciro 라이브러리가 바뀌었습니다.')
     for Izina in ('한국어통신시험','한국어예외시험'):
         if not any(icyinjizwa_agaciro['name']==Izina and icyinjizwa_agaciro.get('openjdk_output_equal') for icyinjizwa_agaciro in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+Izina)
     예외들 = sorted(Inzira.stem for Inzira in (기준/'한국어자바/Ikinyarwanda/자체').glob('*예외.java'))
     예외기록 = (iyemeza_inzira/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for Izina in 예외들:
-        if '\n'+Izina+'\n' not in 예외기록: raise SystemExit('예외 생성·잡기·설명 시험 필요: '+Izina)
+        if '\n'+Izina+'\n' not in 예외기록: raise SystemExit('예외 생성·잡기·Isobanuramiterere 시험 필요: '+Izina)
     명세 = json.loads((기준/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != hashi_dosiye(기준/'dist/jkoros-native-rpi4.img'):
         raise SystemExit('배포 ishusho_agaciro hashi_dosiye 불일치')
@@ -70,14 +70,14 @@ def ihuriro():
         부팅설정 = ipaki.read('config.txt')
         for Izina, Ingano in zip(('width', 'height'), 명세['framebuffer_resolution']):
             if 'framebuffer_'+Izina+'='+str(Ingano) not in 부팅설정.decode().splitlines():
-                raise SystemExit('부팅 ZIP 화면 Amagenamiterere 불일치')
+                raise SystemExit('부팅 ZIP Ikirahuri Amagenamiterere 불일치')
     with tempfile.TemporaryDirectory(prefix='release-check-', dir=str(기준/'build')) as 임시:
         복사본 = Path(임시)/'kernel8.img'
         subprocess.check_call(['mcopy','-i',str(기준/'dist/jkoros-native-rpi4.img')+'@@1048576','::/kernel8.img',str(복사본)])
         if hashi_dosiye(복사본) != intima_hashi: raise SystemExit('SD ishusho_agaciro intima_agaciro 불일치')
         kopi_Amagenamiterere = Path(임시)/'config.txt'
         subprocess.check_call(['mcopy','-i',str(기준/'dist/jkoros-native-rpi4.img')+'@@1048576','::/config.txt',str(kopi_Amagenamiterere)])
-        if kopi_Amagenamiterere.read_bytes() != 부팅설정: raise SystemExit('SD 영상과 ZIP 화면 Amagenamiterere 불일치')
+        if kopi_Amagenamiterere.read_bytes() != 부팅설정: raise SystemExit('SD 영상과 ZIP Ikirahuri Amagenamiterere 불일치')
     kubika_umurongo = {'passed': True, 'verified_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
             'target': 'own Java AOT kernel, Raspberry Pi 4 ARM64', 'kernel_sha256': intima_hashi,
             'linux_kernel_loaded': False, 'physical_board_tested': False,

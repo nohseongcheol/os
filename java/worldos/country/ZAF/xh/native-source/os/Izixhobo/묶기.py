@@ -11,7 +11,7 @@ def 묶기():
     ingcaciso_yegama_ixabiso.add_argument('files', nargs='+', help='Igama=ELF경로')
     인자 = ingcaciso_yegama_ixabiso.parse_args()
     if len(인자.files) > 32:
-        ingcaciso_yegama_ixabiso.error('inkqubo_f5044b9b 최대 32개')
+        ingcaciso_yegama_ixabiso.error('inkqubo_f5044b9b Okona_kuninzi 32개')
     항목들 = []
     이름들 = set()
     for ufako_nkcukacha_ixabiso in 인자.files:

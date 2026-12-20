@@ -3,7 +3,7 @@ package Türkiyə.JTurOS.nüvə;
 
 import Türkiyə.JTurOS.기억공간.Yaddaş_menecer;
 import Türkiyə.JTurOS.기억공간.səhifə_menecer;
-import Türkiyə.JTurOS.입력.입력관리자;
+import Türkiyə.JTurOS.giriş.입력관리자;
 import Türkiyə.JTurOS.작업.Proses_VALUE;
 import Türkiyə.JTurOS.작업.Planlaşdırıcı;
 import Türkiyə.JTurOS.체계호출.체계호출;
@@ -12,7 +12,7 @@ import Türkiyə.JTurOS.fayl_sistemi.fayl_sistemi;
 
 /** Java 관리 커널의 조립과 시작을 담당한다. */
 public final class nüvə {
-    private final 하드웨어 cihaz_VALUE;
+    private final aparat_təminatı cihaz_VALUE;
     private final Yaddaş_menecer 기억공간 = new Yaddaş_menecer(32 * 1024 * 1024);
     private final səhifə_menecer 쪽관리 = new səhifə_menecer();
     private final fayl_sistemi fayl_sistemi = new fayl_sistemi();
@@ -21,7 +21,7 @@ public final class nüvə {
     private final Proses_VALUE 첫과정;
     private final 체계호출 체계호출;
 
-    public nüvə(하드웨어 cihaz_VALUE) {
+    public nüvə(aparat_təminatı cihaz_VALUE) {
         this.cihaz_VALUE = cihaz_VALUE;
         첫과정 = Planlaşdırıcı.첫과정(new 파일서술자표(fayl_sistemi));
         체계호출 = new 체계호출(fayl_sistemi, 쪽관리, Planlaşdırıcı, cihaz_VALUE, 입력관리);

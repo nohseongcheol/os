@@ -4,6 +4,6 @@ package 한국어.자체;
 /** 한국어로 선언·던지기·잡기를 할 수 있는 산술예외. */
 public class 산술예외 extends java.lang.ArithmeticException {
     public 산술예외() { super(); }
-    public 산술예외(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public 산술예외(String Bschryybig) { super(Bschryybig); }
+    public String Bschryybig() { return getMessage(); }
 }

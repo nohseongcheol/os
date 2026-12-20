@@ -25,7 +25,7 @@ def Utfør_kommando():
     # generere AOT C·어셈블리·공개 SDK가 공유하는 바이너리 Koble_til 이름만 유지한다.
     머리 = ['/* norsk kilde_tre 이름과 기존 maskin Koble_til kontraktverdi. 자동 generere: 명명/시언어이름.json */',
            '#ifndef 자체기계연결이름머리', '#define 자체기계연결이름머리']
-    머리 += ['#define '+새이름+' '+옛이름 for 옛이름,새이름 in sorted(kontakt_tabell.items())]
+    머리 += ['#define '+Nytt_navn+' '+옛이름 for 옛이름,Nytt_navn in sorted(kontakt_tabell.items())]
     머리 += ['#endif','']
     (speile_rot/'명명/기계연결이름.h').write_text('\n'.join(머리))
     Endringer_Liste = defaultdict(dict)
@@ -36,12 +36,12 @@ def Utfør_kommando():
     avvis_VERDI = []
     for Fil,endre_VERDI in Endringer_Liste.items():
         Sti = Path(Fil); 원본 = Sti.read_bytes(); data = 원본
-        for FORSKYVNING_VERDI,(옛이름,새이름) in sorted(endre_VERDI.items(),reverse=True):
+        for FORSKYVNING_VERDI,(옛이름,Nytt_navn) in sorted(endre_VERDI.items(),reverse=True):
             끝 = FORSKYVNING_VERDI+len(옛이름.encode())
             if 원본[FORSKYVNING_VERDI:끝] != 옛이름.encode():
                 avvis_VERDI.append((str(Sti.relative_to(speile_rot)),FORSKYVNING_VERDI,옛이름));continue
-            data = data[:FORSKYVNING_VERDI]+새이름.encode()+data[끝:]
-            LOG_POST.append('{}\t{}\t{}\t{}'.format(Sti.relative_to(speile_rot),FORSKYVNING_VERDI,옛이름,새이름))
+            data = data[:FORSKYVNING_VERDI]+Nytt_navn.encode()+data[끝:]
+            LOG_POST.append('{}\t{}\t{}\t{}'.format(Sti.relative_to(speile_rot),FORSKYVNING_VERDI,옛이름,Nytt_navn))
         Sti.write_bytes(data)
     # 전처리 매개변수는 AST의 선언으로 나타나지 않는다. 전처리 줄만 보완한다.
     낱말 = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/|\b[A-Za-z_]\w*\b')

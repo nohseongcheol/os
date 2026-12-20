@@ -84,7 +84,7 @@ def הפעלה():
             טקסט = מעטפת('./인사.jar 세상')
             assert 'JAR לבצע_פקודה: 세상' in טקסט and 'exit 0' in טקסט, טקסט
             אימות_דוח['checks'].append('DEFLATE JAR upload, Main-Class, Korean API/file I/O, arguments, java -jar and direct shell execution')
-            원본자료 = '#include <파일규약.h>\nstruct נתונים { int 수; double 비율; };\nint 합(int n) { return n ? n + 합(n-1) : 0; }\nint main(void) { struct נתונים ערך = {합(10), 1.25}; if (ערך.수 != 55 || ערך.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int 문서 = פתח_קובץ("cc.txt", קריאה_כתיבה | 없으면만들기 | 내용비우기, 0600); if (문서 < 0) return 1; כתיבה_קובץ_נתונים(문서, 인사, sizeof(인사)-1); סגור_קובץ(문서); כתיבה_קובץ_נתונים(1, 인사, sizeof(인사)-1); return 0; }\n'
+            원본자료 = '#include <파일규약.h>\nstruct נתונים { int 수; double 비율; };\nint סְכוּם(int n) { return n ? n + סְכוּם(n-1) : 0; }\nint main(void) { struct נתונים ערך = {סְכוּם(10), 1.25}; if (ערך.수 != 55 || ערך.비율 * 2 != 2.5) return 3; const char 인사[] = "CC NATIVE PASS\\n"; int תיעוד = פתח_קובץ("cc.txt", קריאה_כתיבה | 없으면만들기 | 내용비우기, 0600); if (תיעוד < 0) return 1; כתיבה_קובץ_נתונים(תיעוד, 인사, sizeof(인사)-1); סגור_קובץ(תיעוד); כתיבה_קובץ_נתונים(1, 인사, sizeof(인사)-1); return 0; }\n'
             העברת_קבצים_קשר.storbinary('STOR 한글.c', io.BytesIO(원본자료.encode()))
             טקסט = מעטפת('cc 한글.c -o 한글.elf'); assert 'Compiled native ARM64 ELF:' in טקסט and 'exit 0' in טקסט, טקסט
             טקסט = מעטפת('run 한글.elf'); assert 'CC NATIVE PASS' in טקסט and 'exit 0' in טקסט, טקסט
@@ -103,8 +103,8 @@ def הפעלה():
             טקסט=מעטפת('run --linux 리눅스인사 한글인수');assert 예상결과+'exit 0' in טקסט,טקסט
             assert 'LINUX ELF FILE IO' in מעטפת('cat linux.txt')
             העברת_קבצים_קשר.delete('리눅스인사');העברת_קבצים_קשר.delete('linux.txt')
-            העברת_קבצים_קשר.storbinary('STOR 거짓.elf',io.BytesIO(b'plain text'))
-            assert '실행할 수 없습니다:' in מעטפת('./거짓.elf');העברת_קבצים_קשר.delete('거짓.elf')
+            העברת_קבצים_קשר.storbinary('STOR שקר.elf',io.BytesIO(b'plain text'))
+            assert '실행할 수 없습니다:' in מעטפת('./שקר.elf');העברת_קבצים_קשר.delete('שקר.elf')
             אימות_דוח['checks'].append('ELF header detection independent of suffix, extensionless and .txt native binaries; same extensionless Linux ARM64 ELF uploaded and run through explicit Linux ABI')
             with 되돌림시험서버() as הד_שרת_ערך:
                 נטו_מקור = תוצאה_נתונים/'바깥통신.java'
@@ -115,9 +115,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
  byte[] קודמקור = "TCP 한글\\n".getBytes("UTF-8");
  for (int i=0;i<קודמקור.length;i++) if (חיבור.getInputStream().read() != (קודמקור[i]&255)) throw new RuntimeException("TCP mismatch");
  חיבור.close();
- DatagramSocket משתתף = עברית.עצמי.통신.פתח(0); עברית.עצמי.통신.פסק_זמן(משתתף, 500);
- עברית.עצמי.통신.שלח(משתתף, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
- if (!עברית.עצמי.통신.לקבל(משתתף).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
+ DatagramSocket משתתף = עברית.עצמי.תקשורת.פתח(0); עברית.עצמי.תקשורת.פסק_זמן(משתתף, 500);
+ עברית.עצמי.תקשורת.שלח(משתתף, "10.0.2.2", Integer.parseInt(args[1]), "UDP 한글");
+ if (!עברית.עצמי.תקשורת.לקבל(משתתף).equals("UDP 한글")) throw new RuntimeException("UDP mismatch");
  משתתף.close(); System.out.println(InetAddress.getByName("10.0.2.2").getHostAddress()); System.out.println("EXTERNAL TCP UDP PASS");
 } }''', encoding='utf-8')
                 subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(לשקף_בסיס/'build/java-library/classes'),'-d',str(תוצאה_נתונים),str(נטו_מקור)])
@@ -148,7 +148,7 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             טקסט=לקבל_דואר();assert 'INBOUND TCP UDP PASS' in טקסט and 'exit 0' in טקסט,טקסט
             אימות_דוח['checks'].append('host initiates TCP/UDP to guest ServerSocket/DatagramSocket through explicit port forwards')
             העברת_קבצים_קשר.delete('שרת_נסה.class')
-            הוראה_רצף = 'public class 빛 { public static void main(String[] ארגומנטים) throws Exception { int 합 = 0; int 수 = 1; while (수 <= 10) { 합 = 합 + 수; 수 = 수 + 1; } עברית.עצמי.פלטטקסט.수쓰기(합); עברית.עצמי.קובץ.כתוב("aot.txt", "한글 AOT קובץ 😀"); עברית.עצמי.פלטטקסט.כתיבה_קו(עברית.עצמי.קובץ.קרא("aot.txt")); } }'
+            הוראה_רצף = 'public class 빛 { public static void main(String[] ארגומנטים) throws Exception { int סְכוּם = 0; int 수 = 1; while (수 <= 10) { סְכוּם = סְכוּם + 수; 수 = 수 + 1; } עברית.עצמי.פלטטקסט.수쓰기(סְכוּם); עברית.עצמי.קובץ.כתוב("aot.txt", "한글 AOT קובץ 😀"); עברית.עצמי.פלטטקסט.כתיבה_קו(עברית.עצמי.קובץ.קרא("aot.txt")); } }'
             העברת_קבצים_קשר.storbinary('STOR 빛.java', io.BytesIO(הוראה_רצף.encode()))
             טקסט = מעטפת('javac 빛.java'); assert 'exit 0' in טקסט and 'Compiled:' in טקסט, טקסט
             טקסט = מעטפת('jaot 빛.class -o 빛.elf'); assert 'AOT compiled native ARM64 ELF:' in טקסט and 'exit 0' in טקסט, טקסט
@@ -169,9 +169,9 @@ public class 바깥통신 { public static void main(String[] args) throws Except
             סטטי_מקור=תוצאה_נתונים/'סטטי_נסה.java'
             סטטי_מקור.write_text('''public class סטטי_נסה {
  static int לשקף_בסיס = 3;
- static int 합(int n) { return n == 0 ? 0 : n + 합(n-1); }
+ static int סְכוּם(int n) { return n == 0 ? 0 : n + סְכוּם(n-1); }
  public static void main(String[] ארגומנטים) {
-  int[] ערך = new int[] {לשקף_בסיס, 합(10)};
+  int[] ערך = new int[] {לשקף_בסיס, סְכוּם(10)};
   System.out.println(ערך[0] + ערך[1]); System.out.println(ארגומנטים[0]);
  }
 }''',encoding='utf-8')

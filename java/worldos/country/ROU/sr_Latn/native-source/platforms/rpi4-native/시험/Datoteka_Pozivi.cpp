@@ -1,6 +1,6 @@
 #include "../명명/기계연결이름.h"
 #include "파일규약.h"
-// 표준 C++ biblioteka 없는 freestanding C++11 program_f5044b9b. 커널에 정적 링크한다.
+// 표준 C++ biblioteka 없는 freestanding C++11 program_f5044b9b. 커널에 Statično 링크한다.
 extern "C" uintptr_t 시플플시험(void) {
     const char Sadržaj_VALUE[] = "C++ → Java jezgro_VALUE · 한글 😀";
     unsigned char 읽은값[sizeof(Sadržaj_VALUE)] = {};
@@ -29,4 +29,8 @@ extern "C" uintptr_t 시플플시험(void) {
     if (otvoren_Datoteka("시험.txt", za_čitanje_pisanje | 새파일만들기, 0600) != -1 || broj_greške != 17) return 18;
     if (otvoren_Datoteka("../금지", samo_za_čitanje_VALUE) != -1) return 19;
     return 0;
+}
+
+extern "C" {
+extern __typeof__(시플플시험) cpp_test __attribute__((alias("시플플시험")));
 }

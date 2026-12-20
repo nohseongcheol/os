@@ -156,12 +156,12 @@ void 파일전송살피기(void) {
         if (개수 < 0) { guhagarika_iyimura(); gusubiza("426 Data connection failed\r\n"); break; }
         Igikorwa_4d9c9a53 = 보드밀리초();
         if (개수 == 0) {
-            int 결과 = -1;
+            int Igisubizo = -1;
             if (!실패여부) {
                 int dosiye_umukondo = pk_open(iyimura_izina, 쓰기전용 | 없으면만들기 | 내용비우기, 0600);
-                if (dosiye_umukondo >= 0) { 결과 = pk_write(dosiye_umukondo, iyimura_imimerere, 사용량); pk_close(dosiye_umukondo); }
+                if (dosiye_umukondo >= 0) { Igisubizo = pk_write(dosiye_umukondo, iyimura_imimerere, 사용량); pk_close(dosiye_umukondo); }
             }
-            int 성공여부 = !실패여부 && 결과 == (int)사용량; guhagarika_iyimura(); gusubiza(성공여부 ? "226 Upload committed to RAM\r\n" : "552 File exceeds RAM limit or storage full\r\n"); break;
+            int 성공여부 = !실패여부 && Igisubizo == (int)사용량; guhagarika_iyimura(); gusubiza(성공여부 ? "226 Upload committed to RAM\r\n" : "552 File exceeds RAM limit or storage full\r\n"); break;
         }
         if ((unsigned)개수 > sizeof(iyimura_imimerere) - 사용량) 실패여부 = 1;
         if (!실패여부) { memcpy(iyimura_imimerere + 사용량, amakurushingiro_guheza, 개수); 사용량 += 개수; }
@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == gusubiza_ingano) { gusubiza_ingano = 응답전송량 = 0; if (끝내기) kureka_kwihuza(); }
 }
+
+extern __typeof__(dosiye_iyimura_icunga) ftp_control __attribute__((alias("dosiye_iyimura_icunga")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

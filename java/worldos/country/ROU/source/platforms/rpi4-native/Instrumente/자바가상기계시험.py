@@ -13,7 +13,7 @@ def Pornește():
     출력결과 = Project_rădăcină / 'build/verification/jvm'
     Clasă_cale = 출력결과 / 'classes'; Clasă_cale.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = Project_rădăcină / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((Project_rădăcină / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((Project_rădăcină / 'Teste/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(Clasă_cale)] + [str(șir_date) for șir_date in 원문목록])
     시험목록 = [('객체시험', ['tapet_VALUE', 'ramură_VALUE', '계산가능']), ('예외시험', []), ('모음시험', []),
              ('가닥시험', ['contor_VALUE', 'sarcină_Acțiune', 'fir_VALUE']), ('한글시험', []), ('통신시험', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('valida.꾸러미시험', []), ('진입호환시험', [])]
@@ -27,7 +27,7 @@ def Pornește():
             명령인수 = ['python3', str(Project_rădăcină / 'Instrumente/executa_Fișier.py'), str(Clasă_cale / (Nume.replace('.', '/') + '.class'))]
             if '.' in Nume: 명령인수 += ['--class-name', Nume]
             for include in 포함인수: 명령인수 += ['--include', str(Clasă_cale / (include + '.class'))]
-            if Nume == '한글소스': 명령인수[2] = str(Project_rădăcină / '시험/자바/한글소스.java')
+            if Nume == '한글소스': 명령인수[2] = str(Project_rădăcină / 'Teste/Java/한글소스.java')
             Finalizate_sumă = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             real_KR = Finalizate_sumă.stdout.decode('utf-8').replace('\r\n', '\n')
             (출력결과 / (Nume + '.log')).write_text(real_KR, encoding='utf-8')

@@ -6,10 +6,10 @@ final class CONVERT_istisno {
     private CONVERT_istisno() {}
     public static I_O_istisno I_O(java.io.IOException Xato) {
         if (Xato instanceof I_O_istisno) return (I_O_istisno)Xato;
-        if (Xato instanceof java.net.SocketTimeoutException) return new bir_daqiqa_TANAFFUS_istisno("통신 대기시간을 넘었습니다.");
+        if (Xato instanceof java.net.SocketTimeoutException) return new bir_daqiqa_TANAFFUS_istisno("Aloqa 대기시간을 넘었습니다.");
         if (Xato instanceof java.net.UnknownHostException) return new manzil_LOOKUP_istisno("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (Xato instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 ustun_VALUE 수 없습니다.");
-        if (Xato instanceof java.net.SocketException) return new 통신예외("통신 Ulanish 작업 to_xtab_qolish_VALUE: " + Xato.getMessage());
+        if (Xato instanceof java.net.SocketException) return new 통신예외("Aloqa Ulanish 작업 to_xtab_qolish_VALUE: " + Xato.getMessage());
         return new I_O_istisno("I_O 작업 to_xtab_qolish_VALUE: " + Xato.getMessage());
     }
     public static RuntimeException bajarmoq_buyruq(RuntimeException Xato) {

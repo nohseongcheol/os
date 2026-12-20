@@ -6,10 +6,10 @@ final class BIHURTU_salbuespen {
     private BIHURTU_salbuespen() {}
     public static S_I_salbuespen S_I(java.io.IOException errorea) {
         if (errorea instanceof S_I_salbuespen) return (S_I_salbuespen)errorea;
-        if (errorea instanceof java.net.SocketTimeoutException) return new itxaron_DENBORA_MUGA_salbuespen("통신 대기시간을 넘었습니다.");
+        if (errorea instanceof java.net.SocketTimeoutException) return new itxaron_DENBORA_MUGA_salbuespen("Komunikazioa 대기시간을 넘었습니다.");
         if (errorea instanceof java.net.UnknownHostException) return new helbide_BEGIRATU_salbuespen("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (errorea instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 zutabe_balio 수 없습니다.");
-        if (errorea instanceof java.net.SocketException) return new 통신예외("통신 Konektatu 작업 hutsegite_balio: " + errorea.getMessage());
+        if (errorea instanceof java.net.SocketException) return new 통신예외("Komunikazioa Konektatu 작업 hutsegite_balio: " + errorea.getMessage());
         return new S_I_salbuespen("S_I 작업 hutsegite_balio: " + errorea.getMessage());
     }
     public static RuntimeException exekutatu_komando(RuntimeException errorea) {

@@ -30,7 +30,7 @@ def चलाउनुहोस्():
     if कोटि_मान not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         인수해석기.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(तर्क_विन्यास.arguments) > 7 or any(len(स्ट्रिङ_लगत.encode('utf-8')) > 255 or '\n' in स्ट्रिङ_लगत or '\r' in स्ट्रिङ_लगत for स्ट्रिङ_लगत in तर्क_विन्यास.arguments):
-        인수해석기.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        인수해석기.error('인수는 अधिकतम 7개, 각각 UTF-8 255바이트 이하입니다.')
     विकल्पहरु = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if तर्क_विन्यास.vnc: विकल्पहरु += ['-vnc', तर्क_विन्यास.vnc]
     प्रक्रिया = subprocess.Popen(आदेश() + विकल्पहरु, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)

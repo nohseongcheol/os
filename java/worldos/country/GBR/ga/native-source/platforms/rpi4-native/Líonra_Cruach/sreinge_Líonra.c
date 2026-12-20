@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[lúb_COUNT][maolán_socraigh_méid];
     unsigned char seol[lúb_COUNT][maolán_socraigh_méid];
     uint16_t 소비, 생산;
-    int 물리주소, Ullmhaigh, 속도;
+    int 물리주소, Ullmhaigh, gearradh;
     uint32_t 집계[5];
     uintptr_t fíoraigh_Ar_aghaidh_mír;
 } sreinge_VALUE __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *gléas_VALUE) {
         물리읽기(BRGPHY_MII_BMSR);
         int staid_VALUE = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned modh_mód = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = modh_mód == 7 ? 1000 : modh_mód == 5 ? 100 : modh_mód == 2 ? 10 : 0;
-        sreinge_VALUE.속도 = staid_VALUE >= 0 && (staid_VALUE & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (sreinge_VALUE.속도) {
+        int gearradh = modh_mód == 7 ? 1000 : modh_mód == 5 ? 100 : modh_mód == 2 ? 10 : 0;
+        sreinge_VALUE.gearradh = staid_VALUE >= 0 && (staid_VALUE & BRGPHY_BMSR_LINK) ? gearradh : 0;
+        if (sreinge_VALUE.gearradh) {
             uint32_t Socruithe = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Socruithe &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Socruithe | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Socruithe = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Socruithe | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Socruithe | (gearradh == 1000 ? GENET_UMAC_CMD_SPEED_1000 : gearradh == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(gléas_VALUE)) netif_set_link_up(gléas_VALUE);
         } else if (netif_is_link_up(gléas_VALUE)) netif_set_link_down(gléas_VALUE);
     }
@@ -253,8 +253,8 @@ void 유선망살피기(struct netif *gléas_VALUE) {
         sioncronaigh();
         uint32_t staid_VALUE = 유선저장기(GENET_RX_DESC_STATUS(suíomh_INDEX));
         unsigned fad_VALUE = (staid_VALUE & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((staid_VALUE & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || fad_VALUE < 16 || fad_VALUE > 1538) sreinge_VALUE.집계[4]++;
+        uint32_t teorainn = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((staid_VALUE & (teorainn | GENET_RX_DESC_STATUS_RX_ERROR)) != teorainn || fad_VALUE < 16 || fad_VALUE > 1538) sreinge_VALUE.집계[4]++;
         else {
             CLEAN_taisc(sreinge_VALUE.받기[suíomh_INDEX], fad_VALUE, 1);
             struct pbuf *sonraí = pbuf_alloc(PBUF_RAW, fad_VALUE - 2, PBUF_POOL);
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *gléas_VALUE) {
     }
 }
 uint32_t 유선망집계(unsigned iontráil_VALUE) {
-    return iontráil_VALUE < 5 ? sreinge_VALUE.집계[iontráil_VALUE] : iontráil_VALUE == 5 ? sreinge_VALUE.속도 : iontráil_VALUE == 6 ? sreinge_VALUE.Ullmhaigh : 0;
+    return iontráil_VALUE < 5 ? sreinge_VALUE.집계[iontráil_VALUE] : iontráil_VALUE == 5 ? sreinge_VALUE.gearradh : iontráil_VALUE == 6 ? sreinge_VALUE.Ullmhaigh : 0;
 }

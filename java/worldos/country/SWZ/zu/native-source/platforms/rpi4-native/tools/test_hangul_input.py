@@ -9,6 +9,6 @@ if __name__ == '__main__':
     i_app_ikhabethe_le_app.run_module('한글입력시험', run_name='__main__', alter_sys=True)
 else:
     구현 = 가져오기.import_module('한글입력시험')
-    대응 = {'expected': '예상결과', 'Keyboard': 'ikhibhodi', 'press': '글쇠누르기', 'self': '자신', 'test_modes_repeat_and_commit': 'test_전환반복확정', 'keys': '누름열', 'test_paste_and_unicode': 'test_붙이기유니코드', 'data': 'imininingwane', 'key': '누름값', 'send': 'Thumela', 'test_words': 'test_낱말', 'InputTests': '한글입력시험', 'test_backspace': 'test_앞글자지우기', 'symbol': 'uphawu_inani', 'char': 'uhlamvusimo_imininingwane', 'type': 'thayipha_umunxa'}
+    대응 = {'expected': '예상결과', 'Keyboard': 'ikhibhodi', 'press': '글쇠누르기', 'self': '자신', 'test_modes_repeat_and_commit': 'test_전환반복확정', 'keys': '누름열', 'test_paste_and_unicode': 'test_붙이기유니코드', 'data': 'imininingwane', 'key': '누름값', 'send': 'Thumela', 'test_words': 'test_igama', 'InputTests': '한글입력시험', 'test_backspace': 'test_앞글자지우기', 'symbol': 'uphawu_inani', 'char': 'uhlamvusimo_imininingwane', 'type': 'thayipha_umunxa'}
     for 이전, 현재 in 대응.items():
         if hasattr(구현, 현재): globals()[이전] = getattr(구현, 현재)

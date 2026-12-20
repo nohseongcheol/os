@@ -16,7 +16,7 @@ int 화면보임(int właściciel_obiekt){if(właściciel_obiekt<0||właściciel
 void 화면초기화(int właściciel_obiekt){memset(요소들[właściciel_obiekt],0,sizeof(요소들[właściciel_obiekt]));wpis_ILE_LICZB[właściciel_obiekt]=첫항목[właściciel_obiekt]=Priorytetowe[właściciel_obiekt]=긴부호없는값[właściciel_obiekt]=0;}
 static void pozycja(int właściciel_obiekt,widget_Stan *너비값,int *współrzędna_X,int *Y_współrzędna){*współrzędna_X=너비값->współrzędna_X;*Y_współrzędna=너비값->Y_współrzędna;int dane_stanowisko=너비값->nadrzędny;for(int towar_ILE_LICZB=0;dane_stanowisko&&towar_ILE_LICZB<32;towar_ILE_LICZB++){widget_Stan *위쪽=element_WARTOŚĆ(właściciel_obiekt,dane_stanowisko);if(!위쪽)break;*współrzędna_X+=위쪽->współrzędna_X;*Y_współrzędna+=위쪽->Y_współrzędna+(위쪽->obszar_WARTOŚĆ==1?30:0);dane_stanowisko=위쪽->nadrzędny;}}
 static int 표시됨(int właściciel_obiekt,widget_Stan *너비값){for(int towar_ILE_LICZB=0;towar_ILE_LICZB<32;towar_ILE_LICZB++){if(!너비값->보이는지)return 0;if(너비값->obszar_WARTOŚĆ==1)return 1;너비값=element_WARTOŚĆ(właściciel_obiekt,너비값->nadrzędny);if(!너비값)return 0;}return 0;}
-static void tekst(int współrzędna_X,int Y_współrzędna,widget_Stan *너비값,int 최대값,unsigned 색상,unsigned 배경색){int bieżący_stanowisko=0;for(unsigned 순번=0;순번<너비값->długość_WARTOŚĆ;순번++){unsigned kodowanie_znaku=너비값->tekst[순번],너비=kodowanie_znaku>=256?16:8;if(bieżący_stanowisko+(int)너비>최대값)break;Terminal_symbol(współrzędna_X+bieżący_stanowisko,Y_współrzędna,kodowanie_znaku,색상,배경색);bieżący_stanowisko+=너비;}}
+static void tekst(int współrzędna_X,int Y_współrzędna,widget_Stan *너비값,int 최대값,unsigned 색상,unsigned 배경색){int bieżący_stanowisko=0;for(unsigned 순번=0;순번<너비값->długość_WARTOŚĆ;순번++){unsigned kodowanie_znaku=너비값->tekst[순번],szerokość=kodowanie_znaku>=256?16:8;if(bieżący_stanowisko+(int)szerokość>최대값)break;Terminal_symbol(współrzędna_X+bieżący_stanowisko,Y_współrzędna,kodowanie_znaku,색상,배경색);bieżący_stanowisko+=szerokość;}}
 void 화면다시그림(int właściciel_obiekt){
     if(!화면보임(właściciel_obiekt))return;
     for(int przetwarzanie_zamówić=1;przetwarzanie_zamówić<=5;przetwarzanie_zamówić++)for(int 순번=0;순번<32;순번++){
@@ -64,7 +64,7 @@ int 화면호출(int właściciel_obiekt,unsigned Akcja,int identyfikator_WARTO�
     if(!너비값)return -9;
     int 이전표시=표시됨(właściciel_obiekt,너비값);
     if(Akcja==1){int 바탕너비=보드화면너비(),Tło_wysokość=보드화면높이();if(첫째값<0||SEKUNDA_WARTOŚĆ<0||kod_znaku<1||cel_dane<1||첫째값>바탕너비||SEKUNDA_WARTOŚĆ>Tło_wysokość||kod_znaku>바탕너비-첫째값||cel_dane>Tło_wysokość-SEKUNDA_WARTOŚĆ)return -22;너비값->współrzędna_X=첫째값;너비값->Y_współrzędna=SEKUNDA_WARTOŚĆ;너비값->너비값=kod_znaku;너비값->wymagane_wysokość_WARTOŚĆ=cel_dane;너비값->수동배치=1;}
-    else if(Akcja==2){widget_Stan *element_podrzędny=element_WARTOŚĆ(właściciel_obiekt,첫째값);if(!element_podrzędny||element_podrzędny==너비값||element_podrzędny->obszar_WARTOŚĆ==1)return -22;int dane_stanowisko=identyfikator_WARTOŚĆ;for(int 깊이=0;dane_stanowisko&&깊이<32;깊이++){if(dane_stanowisko==첫째값)return -22;widget_Stan *위쪽=element_WARTOŚĆ(właściciel_obiekt,dane_stanowisko);dane_stanowisko=위쪽?위쪽->nadrzędny:0;}element_podrzędny->nadrzędny=identyfikator_WARTOŚĆ;if(!element_podrzędny->수동배치){int 형제요소=0;for(int 순번=0;순번<32;순번++)if(&요소들[właściciel_obiekt][순번]!=element_podrzędny&&요소들[właściciel_obiekt][순번].nadrzędny==identyfikator_WARTOŚĆ)형제요소++;element_podrzędny->Y_współrzędna=16+형제요소*36;}}
+    else if(Akcja==2){widget_Stan *element_podrzędny=element_WARTOŚĆ(właściciel_obiekt,첫째값);if(!element_podrzędny||element_podrzędny==너비값||element_podrzędny->obszar_WARTOŚĆ==1)return -22;int dane_stanowisko=identyfikator_WARTOŚĆ;for(int Głębia=0;dane_stanowisko&&Głębia<32;Głębia++){if(dane_stanowisko==첫째값)return -22;widget_Stan *위쪽=element_WARTOŚĆ(właściciel_obiekt,dane_stanowisko);dane_stanowisko=위쪽?위쪽->nadrzędny:0;}element_podrzędny->nadrzędny=identyfikator_WARTOŚĆ;if(!element_podrzędny->수동배치){int 형제요소=0;for(int 순번=0;순번<32;순번++)if(&요소들[właściciel_obiekt][순번]!=element_podrzędny&&요소들[właściciel_obiekt][순번].nadrzędny==identyfikator_WARTOŚĆ)형제요소++;element_podrzędny->Y_współrzędna=16+형제요소*36;}}
     else if(Akcja==3)너비값->보이는지=첫째값!=0;
     else if(Akcja==4)너비값->보이는지=0;
     else if(Akcja==7)너비값->Układ_Policy=첫째값;
@@ -74,3 +74,11 @@ int 화면호출(int właściciel_obiekt,unsigned Akcja,int identyfikator_WARTO�
     if(이전표시||표시됨(właściciel_obiekt,너비값))Tablica_Terminal(3);return 0;
 }
 int 화면글(int właściciel_obiekt,int identyfikator_WARTOŚĆ,const uint32_t *dane,unsigned towar_ILE_LICZB){widget_Stan *너비값=element_WARTOŚĆ(właściciel_obiekt,identyfikator_WARTOŚĆ);if(!너비값)return -9;if(towar_ILE_LICZB>127)return -22;for(unsigned 순번=0;순번<towar_ILE_LICZB;순번++){unsigned kodowanie_znaku=dane[순번];if(kodowanie_znaku>0x10ffff||(kodowanie_znaku>=0xd800&&kodowanie_znaku<=0xdfff))return -22;}for(unsigned 순번=0;순번<towar_ILE_LICZB;순번++)너비값->tekst[순번]=dane[순번];너비값->długość_WARTOŚĆ=towar_ILE_LICZB;if(표시됨(właściciel_obiekt,너비값))Tablica_Terminal(3);return 0;}
+
+extern __typeof__(화면가리킴) gui_pointer __attribute__((alias("화면가리킴")));
+extern __typeof__(화면글) gui_text __attribute__((alias("화면글")));
+extern __typeof__(화면누름) gui_key __attribute__((alias("화면누름")));
+extern __typeof__(화면다시그림) gui_redraw __attribute__((alias("화면다시그림")));
+extern __typeof__(화면보임) gui_visible __attribute__((alias("화면보임")));
+extern __typeof__(화면초기화) gui_reset __attribute__((alias("화면초기화")));
+extern __typeof__(화면호출) gui_call __attribute__((alias("화면호출")));

@@ -5,14 +5,14 @@ from pathlib import Path
 import struct
 
 def cipta_pemasukan(LALUAN):
-    with Path(LALUAN).open('xb') as 출력:
+    with Path(LALUAN).open('xb') as output:
         머리 = bytearray(512)
         struct.pack_into('<8sII', 머리, 0, b'JKSTORE1', 2048, 0x3153464a)
-        출력.write(머리)
-        출력.truncate(2048 * 512)
+        output.write(머리)
+        output.truncate(2048 * 512)
 
 if __name__ == '__main__':
     penghurai_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     penghurai_48ee4b1b.add_argument('LALUAN')
-    인수 = penghurai_48ee4b1b.parse_args()
-    cipta_pemasukan(인수.LALUAN)
+    Argumen = penghurai_48ee4b1b.parse_args()
+    cipta_pemasukan(Argumen.LALUAN)

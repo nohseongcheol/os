@@ -18,8 +18,8 @@ from 되돌림시험서버 import 되돌림시험서버
 
 
 def Ажиллуулах():
-    출력 = 기준 / 'build/verification/execution-network-review'
-    출력.mkdir(parents=True, exist_ok=True)
+    Хариу = 기준 / 'build/verification/execution-network-review'
+    Хариу.mkdir(parents=True, exist_ok=True)
     тайлан_утга_ddf2aaf3 = {'passed': False, 'linux_loaded': False, 'checks': [],
           'kernel_sha256': hashlib.sha256((기준 / 'build/kernel8.img').read_bytes()).hexdigest(),
           'network_scope': 'QEMU guest <-> independent host TCP/UDP peers; not a public Internet or remote LAN test'}
@@ -67,9 +67,9 @@ public class 수신점검 {
 }''',
     }
     for Нэр, ЭХ in эх_Файлууд.items():
-        (출력 / (Нэр + '.java')).write_text(ЭХ, encoding='utf-8')
-    subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(출력)] +
-                          [str(출력 / (Нэр + '.java')) for Нэр in эх_Файлууд])
+        (Хариу / (Нэр + '.java')).write_text(ЭХ, encoding='utf-8')
+    subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(Хариу)] +
+                          [str(Хариу / (Нэр + '.java')) for Нэр in эх_Файлууд])
     бичих_мөр_6e8b375a = bytearray()
     def 빈접속번호(бичих_ангилал=socket.SOCK_STREAM):
         with socket.socket(socket.AF_INET, бичих_ангилал) as Хайх_утга:
@@ -87,8 +87,8 @@ public class 수신점검 {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             сонгох_зүйл = selectors.DefaultSelector()
             сонгох_зүйл.register(үйл_явц_утга.stdout, selectors.EVENT_READ)
-            def 받기(үзүүлэх_утга=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def 받기(үзүүлэх_утга=b'jkoros-native> ', 처음=0, Хязгаарлалт=60):
+                끝 = time.monotonic() + Хязгаарлалт
                 while үзүүлэх_утга not in бичих_мөр_6e8b375a[처음:]:
                     if time.monotonic() > 끝 or үйл_явц_утга.poll() is not None:
                         raise AssertionError('Missing ' + repr(үзүүлэх_утга) + '\n' + бичих_мөр_6e8b375a[처음:].decode('utf-8', 'replace'))
@@ -144,7 +144,7 @@ public class 수신점검 {
                     дамжуулах_утга.connect('127.0.0.4', 파일접속번호, timeout=20)
                     дамжуулах_утга.login()
                     for Нэр in эх_Файлууд:
-                        дамжуулах_утга.storbinary('STOR ' + Нэр + '.class', io.BytesIO((출력 / (Нэр + '.class')).read_bytes()))
+                        дамжуулах_утга.storbinary('STOR ' + Нэр + '.class', io.BytesIO((Хариу / (Нэр + '.class')).read_bytes()))
                 처음 = len(бичих_мөр_6e8b375a)
                 илгээх('java зөвшөөрөл_чек\n'.encode())
                 받기(b'EL0_PROBE_READY\r\n', 처음)
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(бичих_мөр_6e8b375a)
                 илгээх('java 창예제\n'.encode())
-                받기('GUI 예제 Бэлтгэх: 창예제\r\n'.encode(), 처음)
+                받기('GUI жишээ Бэлтгэх: 창예제\r\n'.encode(), 처음)
                 처음 = len(бичих_мөр_6e8b375a)
                 илгээх(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)
@@ -210,8 +210,8 @@ public class 수신점검 {
             except subprocess.TimeoutExpired:
                 үйл_явц_утга.kill()
                 үйл_явц_утга.wait()
-        (출력 / 'serial.log').write_bytes(бичих_мөр_6e8b375a)
-        (출력 / 'report.json').write_text(json.dumps(тайлан_утга_ddf2aaf3, ensure_ascii=False, indent=2) + '\n')
+        (Хариу / 'serial.log').write_bytes(бичих_мөр_6e8b375a)
+        (Хариу / 'report.json').write_text(json.dumps(тайлан_утга_ddf2aaf3, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps({түлхүүр_утга: тайлан_утга_ddf2aaf3[түлхүүр_утга] for түлхүүр_утга in ('passed', 'checks', 'network_scope')}, ensure_ascii=False, indent=2))
 
 

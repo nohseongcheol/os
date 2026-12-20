@@ -4,7 +4,7 @@
 #include "py/mperrno.h"
 #include "호출.h"
 #include "통신규약.h"
-static intptr_t 결과검사(intptr_t 결과) { if (결과 < 0) mp_raise_OSError(-결과); return 결과; }
+static intptr_t 결과검사(intptr_t resultaat) { if (resultaat < 0) mp_raise_OSError(-resultaat); return resultaat; }
 static const char *경로인수(mp_obj_t 값) {
     size_t 개수; const char *경로 = mp_obj_str_get_data(값, &개수);
     if (!개수 || 개수 > 63) mp_raise_OSError(36 /* ENAMETOOLONG */);
@@ -18,8 +18,8 @@ static mp_obj_t 파일읽기(mp_obj_t 이름) {
     if (nlr_push(&비지역복귀) == 0) {
         size_t 크기 = 결과검사(사용자호출(9, 파일기술자, 0, 0, 0, 0, 0));
         vstr_t 자료; vstr_init_len(&자료, 크기);
-        intptr_t 결과 = 사용자호출(2, 파일기술자, (uintptr_t)자료.buf, 크기, 0, 0, 0);
-        결과검사(결과); 자료.len = 결과;
+        intptr_t resultaat = 사용자호출(2, 파일기술자, (uintptr_t)자료.buf, 크기, 0, 0, 0);
+        결과검사(resultaat); 자료.len = resultaat;
         mp_obj_t 값 = mp_obj_new_bytes_from_vstr(&자료);
         nlr_pop(); 사용자호출(4, 파일기술자, 0, 0, 0, 0, 0); return 값;
     }
@@ -64,8 +64,8 @@ static mp_obj_t 전문열기(mp_obj_t 접속번호) {
     int 자료위치 = mp_obj_get_int(접속번호); if (자료위치 < 0 || 자료위치 > 65535) mp_raise_OSError(MP_EINVAL);
     intptr_t 파일기술자 = 결과검사(사용자호출(32, AF_INET, SOCK_DGRAM, 0, 0, 0, 0));
     struct pk_sockaddr_in 첫째값 = {0}; 첫째값.sin_family = AF_INET; 첫째값.sin_port = pk_htons(자료위치); 첫째값.sin_addr.s_addr = 0;
-    intptr_t 결과 = 사용자호출(33, 파일기술자, (uintptr_t)&첫째값, sizeof(첫째값), 0, 0, 0);
-    if (결과 < 0) { 사용자호출(4, 파일기술자, 0, 0, 0, 0, 0); 결과검사(결과); }
+    intptr_t resultaat = 사용자호출(33, 파일기술자, (uintptr_t)&첫째값, sizeof(첫째값), 0, 0, 0);
+    if (resultaat < 0) { 사용자호출(4, 파일기술자, 0, 0, 0, 0, 0); 결과검사(resultaat); }
     return mp_obj_new_int(파일기술자);
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(전문열기객체, 전문열기);

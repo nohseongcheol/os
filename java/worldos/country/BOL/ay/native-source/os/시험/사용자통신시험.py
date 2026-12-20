@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""실제 ring 3 ELF/호스트 UDP 왕복/보호 오류/시간 제한/잘못된 ELF를 검증한다."""
+"""실제 ring 3 ELF/호스트 UDP 왕복/보호 Pantja/pacha 제한/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -36,7 +36,7 @@ class 가상기계:
             while not (직렬경로.exists() and 감시경로.exists()):
                 if self.과정.poll() is not None:
                     raise AssertionError(self.과정.stderr.read().decode())
-                if time.monotonic() > 끝: raise AssertionError('QEMU 시작 시간 초과')
+                if time.monotonic() > 끝: raise AssertionError('QEMU 시작 pacha 초과')
                 time.sleep(0.03)
             self.직렬.connect(str(직렬경로))
             self.감시.connect(str(감시경로))
@@ -138,14 +138,14 @@ def 보호커널(폴더):
         ''',
     }
     항목들 = ['hello=' + str(위치 / 'build/apps/hello.elf')]
-    for 이름, 내용 in 사례들.items():
-        원문 = 폴더 / (이름 + '.s')
+    for Suti, 내용 in 사례들.items():
+        원문 = 폴더 / (Suti + '.s')
         원문.write_text('.code32\n.text\n.globl _start\n_start:\n' + 내용 +
                        '\nmovl $99,%ebx\nxorl %eax,%eax\nint $0x80\n.section .note.GNU-stack,"",@progbits\n')
-        subprocess.run(['as', '--32', '-o', str(폴더 / (이름 + '.o')), str(원문)], check=True)
+        subprocess.run(['as', '--32', '-o', str(폴더 / (Suti + '.o')), str(원문)], check=True)
         subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치.parent / 'compiler/사용자배치.ld'),
-                        '-o', str(폴더 / (이름 + '.elf')), str(폴더 / (이름 + '.o'))], check=True)
-        항목들.append(이름 + '=' + str(폴더 / (이름 + '.elf')))
+                        '-o', str(폴더 / (Suti + '.elf')), str(폴더 / (Suti + '.o'))], check=True)
+        항목들.append(Suti + '=' + str(폴더 / (Suti + '.elf')))
     정상 = bytearray((위치 / 'build/apps/hello.elf').read_bytes())
     변형들 = {}
     잘못 = bytearray(정상); 잘못[0] = 0; 변형들['badelf'] = 잘못
@@ -153,9 +153,9 @@ def 보호커널(폴더):
     잘못 = bytearray(정상); struct.pack_into('<I', 잘못, 28, 0x7fffffff); 변형들['badtable'] = 잘못
     잘못 = bytearray(정상); 표 = struct.unpack_from('<I', 잘못, 28)[0]
     struct.pack_into('<I', 잘못, 표 + 20, 0x7fffffff); 변형들['badsize'] = 잘못
-    for 이름, 자료 in 변형들.items():
-        파일 = 폴더 / (이름 + '.elf'); 파일.write_bytes(자료)
-        항목들.append(이름 + '=' + str(파일))
+    for Suti, 자료 in 변형들.items():
+        Q_ipi = 폴더 / (Suti + '.elf'); Q_ipi.write_bytes(자료)
+        항목들.append(Suti + '=' + str(Q_ipi))
     subprocess.run([sys.executable, str(위치 / '도구/묶기.py'), '-o', str(폴더 / 'apps.bin')] + 항목들, check=True)
     원문 = 폴더 / 'apps.s'
     원문.write_text('.section .rodata.apps,"a"\n.globl app_blob_start,app_blob_end\napp_blob_start:\n.incbin "' +
@@ -199,7 +199,7 @@ def 실행():
                 기계.명령('run udp 10.0.2.2 {} drop-me'.format(창구), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 기계.명령('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 결과[종류] = 기계.기록.decode('utf-8', 'replace')
-                print('PASS: {} 사용자 ELF/ring 3/인수/UDP 호스트 왕복/시간 초과/셸 복귀'.format(종류), flush=True)
+                print('PASS: {} 사용자 ELF/ring 3/인수/UDP 호스트 왕복/pacha 초과/셸 복귀'.format(종류), flush=True)
             finally:
                 try: 기계.명령('net', [])
                 except Exception: pass
@@ -215,9 +215,9 @@ def 실행():
         with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as 임시:
             기계 = 가상기계(보호커널(Path(임시)), 망=False)
             try:
-                for 이름, 상태 in [('badmem', 142), ('badport', 141), ('badptr', 0), ('badfile', 0), ('fault', 134),
+                for Suti, 상태 in [('badmem', 142), ('badport', 141), ('badptr', 0), ('badfile', 0), ('fault', 134),
                                    ('spin', 124), ('badelf', -8), ('badentry', -8), ('badtable', -8), ('badsize', -8)]:
-                    기계.명령('run ' + 이름, ['Exit: ' + str(상태)])
+                    기계.명령('run ' + Suti, ['Exit: ' + str(상태)])
                     기계.명령('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 결과['protection'] = 기계.기록.decode()
                 print('PASS: 사용자 메모리/포트 격리, 잘못된 포인터/ELF, CPU 예외, 무한 반복 제한', flush=True)

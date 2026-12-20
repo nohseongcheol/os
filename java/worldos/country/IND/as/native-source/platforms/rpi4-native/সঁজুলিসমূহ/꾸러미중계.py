@@ -215,7 +215,7 @@ class 꾸러미중계:
         자신.আঁহ_মান.start()
         return 자신
 
-    def __exit__(자신, *인수):
+    def __exit__(자신, *তৰ্কসমূহ):
         자신.ছাৰ্ভাৰ_মান.shutdown()
         자신.ছাৰ্ভাৰ_মান.server_close()
         자신.আঁহ_মান.join(timeout=2)
@@ -227,12 +227,12 @@ def সঞ্চালন():
     해석기.add_argument('--cache', type=Path, default=기준/'build/pip-cache')
     해석기.add_argument('--offline', action='store_true')
     해석기.add_argument('--fetch', help='নিষ্পাদন_আদেশ 없이 호환 배포 파일을 내려받아 검사·জমা_কৰক_মান')
-    인수 = 해석기.parse_args()
-    if 인수.fetch:
-        ডাটা = 꾸러미저장소(인수.cache, 인수.offline).প্ৰস্তুত_কৰক(인수.fetch)
-        print('বাণ্ডল প্ৰস্তুত_কৰক 완료:', 인수.fetch, len(ডাটা), 'বাইট_মান')
+    তৰ্কসমূহ = 해석기.parse_args()
+    if তৰ্কসমূহ.fetch:
+        ডাটা = 꾸러미저장소(তৰ্কসমূহ.cache, তৰ্কসমূহ.offline).প্ৰস্তুত_কৰক(তৰ্কসমূহ.fetch)
+        print('বাণ্ডল প্ৰস্তুত_কৰক 완료:', তৰ্কসমূহ.fetch, len(ডাটা), 'বাইট_মান')
         return
-    with 꾸러미중계(인수.port, 인수.cache, 인수.offline) as 중계:
+    with 꾸러미중계(তৰ্কসমূহ.port, তৰ্কসমূহ.cache, তৰ্কসমূহ.offline) as 중계:
         print('বাণ্ডল 중계: 127.0.0.1:' + str(중계.접속번호), flush=True)
         try:
             중계.আঁহ_মান.join()

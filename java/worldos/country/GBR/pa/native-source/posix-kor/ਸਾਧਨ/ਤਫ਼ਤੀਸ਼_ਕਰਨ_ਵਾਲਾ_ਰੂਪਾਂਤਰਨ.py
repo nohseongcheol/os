@@ -6,7 +6,7 @@ import re
 
 ਟੋਕਨ_ਕੀਮਤ = re.compile(r'(?P<보존>//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|^[ \t]*#[ \t]*include[ \t]*<[^>]*>)|(?P<ਤਫ਼ਤੀਸ਼_ਕਰਨ_ਵਾਲਾ_ਕੀਮਤ>[^\W\d]\w*)', re.S | re.M)
 
-def 변환(ਸਰੋਤ):
+def ਬਦਲੋ(ਸਰੋਤ):
     def ਸਥਾਨ_ਬਦਲੋ_ਕੀਮਤ(일치):
         if 일치.lastgroup == '보존':
             return 일치[0]
@@ -25,7 +25,7 @@ def ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼():
             continue
         ਆਉਟਪੁੱਟ = ਆਰਗੂਮੈਂਟ.ਆਉਟਪੁੱਟ / ਫਾਇਲ.relative_to(ਆਰਗੂਮੈਂਟ.원본)
         ਆਉਟਪੁੱਟ.parent.mkdir(parents=True, exist_ok=True)
-        새원문 = 변환(ਫਾਇਲ.read_text())
+        새원문 = ਬਦਲੋ(ਫਾਇਲ.read_text())
         if not ਆਉਟਪੁੱਟ.exists() or ਆਉਟਪੁੱਟ.read_text() != 새원문:
             ਆਉਟਪੁੱਟ.write_text(새원문)
 

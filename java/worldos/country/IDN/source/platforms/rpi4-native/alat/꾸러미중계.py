@@ -31,7 +31,7 @@ def validasi_jalur_f98b46e1(Nama_2, penginstalan_jalur=True):
     if '\\' in Nama_2 or any(ord(karakter_VALUE) < 32 or ord(karakter_VALUE) == 127 for karakter_VALUE in Nama_2):
         raise ValueError('잘못된 paket jalur 문자')
     if penginstalan_jalur and (len(('/lib/' + Nama_2).encode()) > 63 or Nama_2 in ('Indonesia.py', 'paket.py')):
-        raise ValueError('paket jalur 제한 또는 nilai_default pustaka 충돌: ' + Nama_2)
+        raise ValueError('paket jalur Batas 또는 nilai_default pustaka 충돌: ' + Nama_2)
     return Nama_2
 
 
@@ -43,7 +43,7 @@ def 압축풀기(file_entri_nama, data, Nama_2, versi_VALUE):
         if jalur in 파일들:
             raise ValueError('중복 paket jalur: ' + jalur)
         if len(Isi_VALUE) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + jalur)
+            raise ValueError('파일당 16 KiB Batas 초과: ' + jalur)
         Isi_VALUE.decode('utf-8')
         파일들[jalur] = Isi_VALUE
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def 압축풀기(file_entri_nama, data, Nama_2, versi_VALUE):
         with zipfile.ZipFile(io.BytesIO(data)) as paket:
             항목들 = paket.infolist()
             if len(항목들) > 256 or sum(entri_VALUE.file_size for entri_VALUE in 항목들) > 1048576:
-                raise ValueError('Arsip_VALUE lepas_Storage Ukuran 제한 초과')
+                raise ValueError('Arsip_VALUE lepas_Storage Ukuran Batas 초과')
             kasus_Daftar = [entri_VALUE for entri_VALUE in 항목들 if entri_VALUE.filename.endswith('.dist-info/WHEEL')]
             if len(kasus_Daftar) != 1:
                 raise ValueError('wheel kasus_VALUE 명세가 필요합니다.')
@@ -83,7 +83,7 @@ def 압축풀기(file_entri_nama, data, Nama_2, versi_VALUE):
                 entri_COUNT += 1
                 total_ukuran += entri_VALUE.size
                 if entri_COUNT > 256 or total_ukuran > 1048576:
-                    raise ValueError('Arsip_VALUE lepas_Storage Ukuran 제한 초과')
+                    raise ValueError('Arsip_VALUE lepas_Storage Ukuran Batas 초과')
                 validasi_jalur_f98b46e1(entri_VALUE.name, False)
                 부분들 = entri_VALUE.name.split('/')
                 뿌리들.add(부분들[0])
@@ -104,10 +104,10 @@ def 압축풀기(file_entri_nama, data, Nama_2, versi_VALUE):
     else:
         raise ValueError('순수 Python wheel 또는 micropython-* sumber_pohon 배포형이 필요합니다.')
     if not 파일들 or len(명세들) != 1:
-        raise ValueError('소스와 배포 메타데이터가 필요합니다.')
+        raise ValueError('소스와 Distribusi 메타데이터가 필요합니다.')
     spes = email.parser.Parser().parsestr(명세들[0])
     if urai_permintaan(spes.get('Name', ''))[0] != Nama_2 or spes.get('Version') != versi_VALUE:
-        raise ValueError('배포 메타데이터의 Nama_2·버전 불일치')
+        raise ValueError('Distribusi 메타데이터의 Nama_2·버전 불일치')
     if spes.get_all('Requires-Dist') or spes.get_all('Requires'):
         raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다. 의존성 없는 호환 꾸러미를 사용하십시오.')
     return 파일들
@@ -115,13 +115,13 @@ def 압축풀기(file_entri_nama, data, Nama_2, versi_VALUE):
 
 def 웹읽기(surel, 한도):
     if not surel.startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-        raise ValueError('PyPI HTTPS 배포 주소만 허용합니다.')
+        raise ValueError('PyPI HTTPS Distribusi 주소만 허용합니다.')
     with urllib.request.urlopen(surel, timeout=30) as balas:
         if not balas.geturl().startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-            raise ValueError('예상하지 않은 배포 surel gerak_VALUE')
+            raise ValueError('예상하지 않은 Distribusi surel gerak_VALUE')
         data = balas.read(한도 + 1)
     if len(data) > 한도:
-        raise ValueError('배포 berkas Ukuran 제한 초과')
+        raise ValueError('Distribusi berkas Ukuran Batas 초과')
     return data
 
 
@@ -150,7 +150,7 @@ class paket_repositori:
             LOG_baris = json.loads(LOG_jalur.read_text())
             data = 배포경로.read_bytes()
             if hashlib.sha256(data).hexdigest() != LOG_baris['sha256']:
-                raise ValueError('저장된 배포 파일의 SHA-256 불일치')
+                raise ValueError('저장된 Distribusi 파일의 SHA-256 불일치')
         else:
             if 자신.teknologi_informasi_luring:
                 raise ValueError('teknologi_informasi_luring 저장소에 없는 paket: ' + permintaan)
@@ -158,15 +158,15 @@ class paket_repositori:
             msinfo32_exe = json.loads(웹읽기(surel, 4194304).decode())
             if msinfo32_exe['info'].get('requires_dist'):
                 raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다.')
-            후보 = [entri_VALUE for entri_VALUE in msinfo32_exe['urls'] if not entri_VALUE.get('yanked') and entri_VALUE['filename'].endswith('-none-any.whl')]
-            if not 후보 and Nama_2.startswith('micropython-'):
-                후보 = [entri_VALUE for entri_VALUE in msinfo32_exe['urls'] if not entri_VALUE.get('yanked') and entri_VALUE['filename'].endswith('.tar.gz')]
-            if not 후보:
-                raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
-            pilihan_VALUE = 후보[0]
+            aspiran = [entri_VALUE for entri_VALUE in msinfo32_exe['urls'] if not entri_VALUE.get('yanked') and entri_VALUE['filename'].endswith('-none-any.whl')]
+            if not aspiran and Nama_2.startswith('micropython-'):
+                aspiran = [entri_VALUE for entri_VALUE in msinfo32_exe['urls'] if not entri_VALUE.get('yanked') and entri_VALUE['filename'].endswith('.tar.gz')]
+            if not aspiran:
+                raise ValueError('지원되는 순수 Python Distribusi 파일이 없습니다.')
+            pilihan_VALUE = aspiran[0]
             data = 웹읽기(pilihan_VALUE['url'], 4194304)
             if hashlib.sha256(data).hexdigest() != pilihan_VALUE['digests']['sha256']:
-                raise ValueError('PyPI 배포 berkas SHA-256 불일치')
+                raise ValueError('PyPI Distribusi berkas SHA-256 불일치')
             LOG_baris = {'name': Nama_2, 'version': msinfo32_exe['info']['version'], 'filename': pilihan_VALUE['filename'],
                     'url': pilihan_VALUE['url'], 'sha256': pilihan_VALUE['digests']['sha256']}
             # 검사가 끝나기 전에는 저장하지 않는다.
@@ -185,10 +185,10 @@ class paket_permintaan(socketserver.BaseRequestHandler):
         try:
             permintaan = bytearray()
             while b'\n' not in permintaan and len(permintaan) < 100:
-                조각 = 자신.request.recv(100 - len(permintaan))
-                if not 조각:
+                fragmen = 자신.request.recv(100 - len(permintaan))
+                if not fragmen:
                     return
-                permintaan.extend(조각)
+                permintaan.extend(fragmen)
             if not permintaan.endswith(b'\n') or permintaan.count(b'\n') != 1:
                 raise ValueError('잘못된 paket permintaan')
             balas = 자신.server.repositori_akar.Siapkan(permintaan[:-1].decode('ascii'))
@@ -226,7 +226,7 @@ def jalankan():
     parser_48ee4b1b.add_argument('--port', type=int, default=8027)
     parser_48ee4b1b.add_argument('--cache', type=Path, default=Tugas_akar/'build/pip-cache')
     parser_48ee4b1b.add_argument('--offline', action='store_true')
-    parser_48ee4b1b.add_argument('--fetch', help='Jalankan_perintah 없이 호환 배포 파일을 내려받아 검사·Store_VALUE')
+    parser_48ee4b1b.add_argument('--fetch', help='Jalankan_perintah 없이 호환 Distribusi 파일을 내려받아 검사·Store_VALUE')
     argumen = parser_48ee4b1b.parse_args()
     if argumen.fetch:
         data = paket_repositori(argumen.cache, argumen.offline).Siapkan(argumen.fetch)

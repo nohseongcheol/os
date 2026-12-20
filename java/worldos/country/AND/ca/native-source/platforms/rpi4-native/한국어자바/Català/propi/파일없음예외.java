@@ -4,6 +4,6 @@ package Català.propi;
 /** 한국어로 declaració·던지기·잡기를 할 수 있는 파일없음예외. */
 public class 파일없음예외 extends E_S_excepció {
     public 파일없음예외() { super(); }
-    public 파일없음예외(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public 파일없음예외(String Descripció) { super(Descripció); }
+    public String Descripció() { return getMessage(); }
 }

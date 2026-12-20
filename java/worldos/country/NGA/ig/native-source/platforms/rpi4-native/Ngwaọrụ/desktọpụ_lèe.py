@@ -129,14 +129,14 @@ class JIKỌ_desktọpụ:
             savà_valuu.connect(str(ụzọ_ozi))
             # 초기 협상은 순서대로 끝낸다. 이후 출력 가닥만 클라이언트에 쓴다.
             klayènt.sendall(정확한값(savà_valuu,12))
-            판번호=정확한값(klayènt,12)
-            if 판번호 not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
-            savà_valuu.sendall(판번호)
+            Ùdị=정확한값(klayènt,12)
+            if Ùdị not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
+            savà_valuu.sendall(Ùdị)
             개수=정확한값(savà_valuu,1);klayènt.sendall(개수+정확한값(savà_valuu,개수[0]))
             Nche=정확한값(klayènt,1)
             if Nche!=b'\x01': raise ValueError('unexpected security type')
             savà_valuu.sendall(Nche)
-            if 판번호==b'RFB 003.008\n':klayènt.sendall(정확한값(savà_valuu,4))
+            if Ùdị==b'RFB 003.008\n':klayènt.sendall(정확한값(savà_valuu,4))
             savà_valuu.sendall(정확한값(klayènt,1))
             초기값=정확한값(savà_valuu,24)
             klayènt.sendall(초기값+정확한값(savà_valuu,struct.unpack('>I',초기값[20:])[0]))
@@ -153,10 +153,10 @@ class JIKỌ_desktọpụ:
                             if nzòròèzo_valuu:klayènt.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             klayènt.sendall(bytes([otu_valuu_4b6d6445])+머리)
                             for _ in range(항목수):
-                                사각형=정확한값(savà_valuu,12);가로,세로,폭,높이,ntinye_koòdù_valuu=struct.unpack('>HHHHi',사각형)
+                                사각형=정확한값(savà_valuu,12);가로,세로,폭,Ogo_Ogologo,ntinye_koòdù_valuu=struct.unpack('>HHHHi',사각형)
                                 if ntinye_koòdù_valuu!=0:raise ValueError('unexpected framebuffer encoding: '+str(ntinye_koòdù_valuu))
                                 klayènt.sendall(사각형)
-                                남음=폭*높이*화소바이트
+                                남음=폭*Ogo_Ogologo*화소바이트
                                 while 남음:
                                     datà=정확한값(savà_valuu,min(남음,65536));klayènt.sendall(datà);남음-=len(datà)
                         elif otu_valuu_4b6d6445==1:

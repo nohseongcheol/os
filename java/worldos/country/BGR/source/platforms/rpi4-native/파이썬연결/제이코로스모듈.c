@@ -77,18 +77,18 @@ static mp_obj_t 전문전송(mp_obj_t Файл_манипулатор, mp_obj_t 
 }
 static MP_DEFINE_CONST_FUN_OBJ_3(전문전송객체, 전문전송);
 static uint32_t 인터넷주소읽기(mp_obj_t стойност) {
-    size_t 길이; const char *Текст=mp_obj_str_get_data(стойност,&길이);
+    size_t дължина; const char *Текст=mp_obj_str_get_data(стойност,&дължина);
     unsigned в_срок_позиция=0; uint32_t адрес=0;
     for(unsigned 부분=0;부분<4;부분++) {
         unsigned стойност=0,숫자수=0;
-        while(в_срок_позиция<길이&&Текст[в_срок_позиция]>='0'&&Текст[в_срок_позиция]<='9') {
+        while(в_срок_позиция<дължина&&Текст[в_срок_позиция]>='0'&&Текст[в_срок_позиция]<='9') {
             стойност=стойност*10+Текст[в_срок_позиция++]-'0'; if(++숫자수>3||стойност>255)mp_raise_OSError(MP_EINVAL);
         }
         if(!숫자수)mp_raise_OSError(MP_EINVAL);
         адрес=адрес<<8|стойност;
-        if(부분<3&&(в_срок_позиция>=길이||Текст[в_срок_позиция++]!='.'))mp_raise_OSError(MP_EINVAL);
+        if(부분<3&&(в_срок_позиция>=дължина||Текст[в_срок_позиция++]!='.'))mp_raise_OSError(MP_EINVAL);
     }
-    if(в_срок_позиция!=길이)mp_raise_OSError(MP_EINVAL);
+    if(в_срок_позиция!=дължина)mp_raise_OSError(MP_EINVAL);
     return адрес;
 }
 static mp_obj_t 전문주소전송(size_t 항목수, const mp_obj_t *аргумент_масив) {
@@ -121,9 +121,9 @@ static mp_obj_t връзка_поток(mp_obj_t участник,mp_obj_t ад�
 }
 static MP_DEFINE_CONST_FUN_OBJ_3(поток_Конектор_обект,връзка_поток);
 static mp_obj_t 흐름읽기(mp_obj_t участник,mp_obj_t 한도) {
-    int 길이=mp_obj_get_int(한도); if(길이<1||길이>512)mp_raise_OSError(MP_EINVAL);
+    int дължина=mp_obj_get_int(한도); if(дължина<1||дължина>512)mp_raise_OSError(MP_EINVAL);
     unsigned char данни[512];
-    intptr_t 개수=결과검사(사용자호출(2,mp_obj_get_int(участник),(uintptr_t)данни,길이,0,0,0));
+    intptr_t 개수=결과검사(사용자호출(2,mp_obj_get_int(участник),(uintptr_t)данни,дължина,0,0,0));
     return mp_obj_new_bytes(данни,개수);
 }
 static MP_DEFINE_CONST_FUN_OBJ_2(поток_читател_обект,흐름읽기);

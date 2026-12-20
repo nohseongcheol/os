@@ -54,8 +54,8 @@ def Käivita_2():
         with sild_TYPE(pordinumber,hõivama=True,külaline_ADDRESS=ipTestText('10.0.2.20'),host_ADDRESS='127.0.0.2') as sild_VALUE:
             Joonis_VALUE=subprocess.Popen(Käsk()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(meede_tee)]+sild_VALUE.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             CHOOSE_kaup=selectors.DefaultSelector();CHOOSE_kaup.register(Joonis_VALUE.stdout,selectors.EVENT_READ)
-            def saama(saade_VALUE,Käivita_2=0,제한=45):
-                끝=time.monotonic()+제한
+            def saama(saade_VALUE,Käivita_2=0,Piirväärtus=45):
+                끝=time.monotonic()+Piirväärtus
                 while saade_VALUE not in LOG_kirje[Käivita_2:]:
                     if time.monotonic()>끝 or Joonis_VALUE.poll() is not None:raise AssertionError('Missing '+repr(saade_VALUE)+'\n'+LOG_kirje[Käivita_2:].decode('utf-8','replace'))
                     for Võti_VALUE,_ in CHOOSE_kaup.select(.1):

@@ -43,7 +43,7 @@ def Vykdyti_komanda():
                 mašina.Komanda('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 mašina.Komanda('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 REZULTATAS[종류] = mašina.LOG_RECORD.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX Failas/공유 Pozicija/삭제 수명/ADDRESS apsaugoti_VALUE/UDP/표준 입력/기존 Java', flush=True)
+                print('PASS:', 종류, 'POSIX Failas/공유 Pozicija/삭제 수명/ADDRESS apsaugoti_VALUE/UDP/표준 Įvesti/기존 Java', flush=True)
             finally:
                 mašina.Užverti()
         assert b'posix-udp' in RECEIVED_duomenys and b'truncate' in RECEIVED_duomenys and b'' in RECEIVED_duomenys

@@ -51,12 +51,12 @@ def چلاؤ():
             with socket.socket(socket.AF_UNIX) as 화면접속자:
                 화면접속자.settimeout(5); 화면접속자.connect(str(Path(작업경로) / 'vnc.sock'))
                 def 정확한값(سائز):
-                    결과 = b''
-                    while len(결과) < سائز:
-                        조각 = 화면접속자.recv(سائز - len(결과))
+                    نَتِیجَہ = b''
+                    while len(نَتِیجَہ) < سائز:
+                        조각 = 화면접속자.recv(سائز - len(نَتِیجَہ))
                         if not 조각: raise AssertionError('VNC disconnected')
-                        결과 += 조각
-                    return 결과
+                        نَتِیجَہ += 조각
+                    return نَتِیجَہ
                 assert 정확한값(12) == b'RFB 003.008\n'
                 화면접속자.sendall(b'RFB 003.008\n')
                 assert 1 in 정확한값(정확한값(1)[0]); 화면접속자.sendall(b'\x01')
@@ -192,7 +192,7 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             شیل('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             ڈرائنگ_راہ = 출력결과 / 'java-framebuffer'; ڈرائنگ_راہ.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(ڈرائنگ_راہ), str(기준 / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(ڈرائنگ_راہ), str(기준 / '시험/Java/화면시험.java')])
             اپ_لوڈ_کرو_فائلاں('화면시험.class', (ڈرائنگ_راہ / '화면시험.class').read_bytes())
             شیل('java 화면시험', ['화면 تراشہ 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             شیل('rm 화면시험.class', [])

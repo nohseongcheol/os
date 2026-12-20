@@ -31,7 +31,7 @@ static struct assh_session_s *nasc_e05f319b;
 static struct assh_channel_s *cainéal_iontráil;
 static int 듣는곳=-1,piara_VALUE=-1,인증됨,셸시작됨,ordú_TYPE,cuir_deireadh_le_staid=-1,닫을예정,tosú_earráid,셸대기중;
 static uintptr_t nasc_TIME,재접속시각,닫는시각;
-static unsigned char 입력줄[8192],출력줄[65536];
+static unsigned char Líne_an_ionchuir[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *Word_SMS,unsigned VALUE) {
     while(*Word_SMS)보드글자쓰기(*Word_SMS++);
@@ -45,7 +45,7 @@ static assh_status_t Ullmhaigh_Cuimhne(void *sonraí,void **ADDRESS,size_t Méid
     if(!새주소)return ASSH_ERR_MEM;*ADDRESS=새주소;return ASSH_OK;
 }
 static assh_status_t 난수준비(struct assh_context_s *sonraí,const struct assh_buffer_s *síol_VALUE) {
-    (void)sonraí;(void)síol_VALUE;unsigned char 시험[32];int tomhas=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
+    (void)sonraí;(void)síol_VALUE;unsigned char Tástálacha[32];int tomhas=원격난수(Tástálacha,sizeof(Tástálacha));memset(Tástálacha,0,sizeof(Tástálacha));
     return tomhas?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static assh_status_t 난수받기(struct assh_context_s *sonraí,uint8_t *tomhas,size_t fad_VALUE,uint_fast8_t 종류) {
@@ -61,11 +61,11 @@ static void dún_nasc(void) {
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
 int 원격입력넣기(const unsigned char *sonraí,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=sonraí[순번];return 수;
+    if(수>sizeof(Líne_an_ionchuir)-입력수)return -11;
+    for(unsigned 순번=0;순번<수;순번++)Líne_an_ionchuir[(입력앞+입력수++)%sizeof(Líne_an_ionchuir)]=sonraí[순번];return 수;
 }
 int 원격입력(void) {
-    if(!입력수)return -1;int carachtar_VALUE=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return carachtar_VALUE;
+    if(!입력수)return -1;int carachtar_VALUE=Líne_an_ionchuir[입력앞];입력앞=(입력앞+1)%sizeof(Líne_an_ionchuir);입력수--;return carachtar_VALUE;
 }
 void 원격출력(unsigned char carachtar_VALUE) {
     if(!셸시작됨||닫을예정)return;
@@ -137,7 +137,7 @@ static void hanla_iarratas_HTTP(struct assh_event_request_s *ócáid) {
         for(unsigned 순번=0;순번<fad_VALUE;순번++)if(!Ordú[순번])return;
         ordú_TYPE=1;
     }else if(!같은말(&ócáid->type,"shell")||ócáid->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<fad_VALUE+2)return;
+    if(sizeof(Líne_an_ionchuir)-입력수<fad_VALUE+2)return;
     const unsigned char 지움=21,끝=13;
     원격입력넣기(&지움,1);if(fad_VALUE)원격입력넣기(Ordú,fad_VALUE);원격입력넣기(&끝,1);
     셸시작됨=1;ócáid->reply=ASSH_CONNECTION_REPLY_SUCCESS;
@@ -187,8 +187,8 @@ void 원격살피기(void) {
             struct assh_event_userauth_server_password_s *sonraí=&ócáid.userauth_server.password;
             if(같은말(&sonraí->username,"user")&&sonraí->password.size<=256&&!sonraí->new_password.size) {
                 unsigned char achoimre_VALUE[32];cianda_achoimre(sonraí->password.data,sonraí->password.size,achoimre_VALUE);
-                unsigned 차이=0;for(unsigned 순번=0;순번<32;순번++)차이|=achoimre_VALUE[순번]^blaosc_pasfhocal_achoimre[순번];memset(achoimre_VALUE,0,32);
-                if(!차이)sonraí->result=ASSH_SERVER_PWSTATUS_SUCCESS;
+                unsigned difríocht=0;for(unsigned 순번=0;순번<32;순번++)difríocht|=achoimre_VALUE[순번]^blaosc_pasfhocal_achoimre[순번];memset(achoimre_VALUE,0,32);
+                if(!difríocht)sonraí->result=ASSH_SERVER_PWSTATUS_SUCCESS;
             }break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_SUCCESS: 인증됨=1;break;
@@ -203,7 +203,7 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *sonraí=&ócáid.connection.channel_data;
             if(!셸시작됨||sonraí->ch!=cainéal_iontráil||sonraí->ext){끊기=1;break;}
-            unsigned 수=sonraí->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
+            unsigned 수=sonraí->data.size;if(수>sizeof(Líne_an_ionchuir)-입력수)수=sizeof(Líne_an_ionchuir)-입력수;
             for(unsigned 순번=0;순번<수;순번++)if(sonraí->data.data[순번]==4){cuir_deireadh_le_staid=0;수=순번;sonraí->transferred=sonraí->data.size;break;}
             원격입력넣기(sonraí->data.data,수);if(!sonraí->transferred)sonraí->transferred=수;
             if(!수&&cuir_deireadh_le_staid<0)쉬기=1;

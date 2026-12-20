@@ -2,21 +2,21 @@
 import jkoros as 운영체제
 import sys as 실행환경
 
-def 출력(*값, 사이=" ", 끝="\n", **기존인수):
+def 출력(*Sanda, 사이=" ", 끝="\n", **기존인수):
     # 기존 print의 sep/end 인수도 연결부에서 호환한다.
     if "sep" not in 기존인수: 기존인수["sep"] = 사이
     if "end" not in 기존인수: 기존인수["end"] = 끝
-    print(*값, **기존인수)
+    print(*Sanda, **기존인수)
 
-정수 = int
+isa_tsimivaky = int
 명령인수 = 실행환경.argv
 다시시도오류 = 11
 
 class 운영체제오류(OSError):
-    def __init__(자신, 번호, 설명="운영체제 작업에 실패했습니다."):
-        super().__init__(번호, 설명)
+    def __init__(자신, 번호, Visavisa="운영체제 작업에 실패했습니다."):
+        super().__init__(번호, Visavisa)
         자신.번호 = 번호
-        자신.설명 = 설명
+        자신.Visavisa = Visavisa
 
 def 운영호출(함수, *인수):
     try:

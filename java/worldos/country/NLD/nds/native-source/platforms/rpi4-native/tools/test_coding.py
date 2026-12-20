@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""기존 PADD 호환 진입점. 실제 구현: ../도구/코딩시험.py"""
+"""기존 PADD 호환 진입점. 실제 구현: ../Warktüüch/코딩시험.py"""
 import importlib as 가져오기
-import sys as 체계
+import sys as Bedriefsysteem
 from pathlib import Path as PADD
-체계.path.insert(0, str(PADD(__file__).resolve().parents[1] / '도구'))
+Bedriefsysteem.path.insert(0, str(PADD(__file__).resolve().parents[1] / 'Warktüüch'))
 if __name__ == '__main__':
     import runpy as 실행기
     실행기.run_module('코딩시험', run_name='__main__', alter_sys=True)

@@ -29,11 +29,11 @@ public final class 문자 {
             else if (msimbo_wa_kibambo < 65536) { 임시[쓴수++] = (byte)(224 | msimbo_wa_kibambo >> 12); 임시[쓴수++] = (byte)(128 | msimbo_wa_kibambo >> 6 & 63); 임시[쓴수++] = (byte)(128 | msimbo_wa_kibambo & 63); }
             else { 임시[쓴수++] = (byte)(240 | msimbo_wa_kibambo >> 18); 임시[쓴수++] = (byte)(128 | msimbo_wa_kibambo >> 12 & 63); 임시[쓴수++] = (byte)(128 | msimbo_wa_kibambo >> 6 & 63); 임시[쓴수++] = (byte)(128 | msimbo_wa_kibambo & 63); }
         }
-        byte[] 결과 = new byte[쓴수]; System.arraycopy(임시, 0, 결과, 0, 쓴수); return 결과;
+        byte[] tokeo = new byte[쓴수]; System.arraycopy(임시, 0, tokeo, 0, 쓴수); return tokeo;
     }
     /** 잘못된 UTF-8은 잘못된인수예외으로 거부한다. */
     public static String simbua_fiche_data(byte[] baiti_thamani) {
-        StringBuilder 결과 = new StringBuilder();
+        StringBuilder tokeo = new StringBuilder();
         for (int kitanzi_kielezo = 0; kitanzi_kielezo < baiti_thamani.length;) {
             int msimbo_wa_kibambo = baiti_thamani[kitanzi_kielezo++] & 255, 수 = msimbo_wa_kibambo < 128 ? 0 : msimbo_wa_kibambo >= 194 && msimbo_wa_kibambo < 224 ? 1 : msimbo_wa_kibambo >= 224 && msimbo_wa_kibambo < 240 ? 2 : msimbo_wa_kibambo >= 240 && msimbo_wa_kibambo <= 244 ? 3 : -1;
             if (수 < 0 || baiti_thamani.length - kitanzi_kielezo < 수) throw new batili_hoja_vighairi("잘못된 UTF-8");
@@ -41,9 +41,9 @@ public final class 문자 {
             if (수 > 0) msimbo_wa_kibambo &= (1 << (6 - 수)) - 1;
             for (int 안쪽자리 = 0; 안쪽자리 < 수; 안쪽자리++) { int Nyuma_thamani = baiti_thamani[kitanzi_kielezo++] & 255; if ((Nyuma_thamani & 192) != 128) throw new batili_hoja_vighairi("잘못된 UTF-8"); msimbo_wa_kibambo = msimbo_wa_kibambo << 6 | Nyuma_thamani & 63; }
             if (msimbo_wa_kibambo < 최소 || msimbo_wa_kibambo > 0x10ffff || msimbo_wa_kibambo >= 0xd800 && msimbo_wa_kibambo <= 0xdfff) throw new batili_hoja_vighairi("잘못된 UTF-8");
-            if (msimbo_wa_kibambo < 65536) 결과.append((char)msimbo_wa_kibambo);
-            else { msimbo_wa_kibambo -= 65536; 결과.append((char)(0xd800 | msimbo_wa_kibambo >> 10)); 결과.append((char)(0xdc00 | msimbo_wa_kibambo & 1023)); }
+            if (msimbo_wa_kibambo < 65536) tokeo.append((char)msimbo_wa_kibambo);
+            else { msimbo_wa_kibambo -= 65536; tokeo.append((char)(0xd800 | msimbo_wa_kibambo >> 10)); tokeo.append((char)(0xdc00 | msimbo_wa_kibambo & 1023)); }
         }
-        return 결과.toString();
+        return tokeo.toString();
     }
 }

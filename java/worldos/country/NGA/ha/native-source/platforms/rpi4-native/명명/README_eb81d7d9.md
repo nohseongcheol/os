@@ -44,7 +44,7 @@ Linux 실행판의 sauka Kaya, OpenJDK 보조 Kaya 및 외부 배포 tushe_Li_ir
 | 구현 | 한국어 Hanyar_shiga |
 |---|---|
 | Kwara_Daraja·Mai_fayyace_umani·Fayil Tsarkiya_Daraja | `tushe/*.java` |
-| Mai_anfani_da_kwamfuta JVM | `Mai_anfani_da_kwamfuta/자바/자바가상기계.java` |
+| Mai_anfani_da_kwamfuta JVM | `Mai_anfani_da_kwamfuta/Java_programming_language/자바가상기계.java` |
 | ARM64 na_ura_mai_kwakwalwa Haɗi | `na_ura_mai_kwakwalwa/*.c`, `부팅/` |
 | TCP·UDP·FTP | `Hanyar_sadarwa_tara/Hanyar_sadarwa_tara.c`, `Hanyar_sadarwa_tara/Fayil_Gusar_da.c` |
 | C 번역기 이식 | `시언어번역기/` |
@@ -164,7 +164,7 @@ Fayil 이름은 주된 기능을 나타내고, AIKI_Daraja 이름은 행동을, 
 추가로 보존한 C·POSIX/lwIP/libassh 이름의 이유는
 [규격이름근거.json](규격이름근거.json)에 기록한다.
 `시언어번역기/번역기.c`는 TinyCC 외부 원문을 포함하는 Haɗi 파일로 자체 선언이 없어서
-C 자체 bayyanarwa 분석에서는 제외한다. Na_hakika_Tarin_bayani Kwara_Daraja 빌드에서는 계속 컴파일한다.
+C 자체 bayyanarwa 분석에서는 제외한다. Na_hakika_Tarin_bayani Kwara_Daraja 빌드에서는 Ci_gaba 컴파일한다.
 
 ### 말의 뿌리와 새로운 복합 Suna
 

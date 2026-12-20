@@ -1,5 +1,7 @@
 original	localized	status
 _난수파일들	кездейсоқ_Файлдар	functional-proposal
+test_낱말	test_сөз	functional-proposal
+test_언어	test_Тіл	functional-proposal
 가닥	ағын_мән	functional-proposal
 가닥객체	ағын_нысан	functional-proposal
 가닥대상	ағын_мақсат	functional-proposal
@@ -20,12 +22,15 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 가상주소	виртуалды_мекенжай	functional-proposal
 가상표시장치	виртуалды_дисплей	functional-proposal
 가상호출	виртуалды_шақыру	functional-proposal
+가운데	орта	functional-proposal
 가지	тармақ_мән	functional-proposal
+간격	Аралықтар	functional-proposal
 감시	бақылау_мән	functional-proposal
 감시경로	бақылау_жол	functional-proposal
 값	мән	functional-proposal
 값269	мән_269	functional-proposal
 값길이	мән_ұзындық	functional-proposal
+개발	даму	functional-proposal
 개발꾸러미내보내기	экспорттау_бағдарламалық_құралды_әзірлеуге_арналған_құралдар_жиынтығы	functional-proposal
 개발꾸러미번역	бағдарламалық_құралды_әзірлеуге_арналған_құралдар_жиынтығы_құрастыру	functional-proposal
 개인설정	жеке_параметрлер	functional-proposal
@@ -36,7 +41,9 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 객체	нысан_мән	functional-proposal
 객체참조	нысан_Анықтамалық	functional-proposal
 갱신	жаңарту	functional-proposal
+거리	арақашықтық	functional-proposal
 거부	қабылдамау_мән	functional-proposal
+거짓	Жалған	functional-proposal
 검사식	чек_өрнек	functional-proposal
 검사자리	чек_лауазым	functional-proposal
 검사합	тексеру_қорытындысы	functional-proposal
@@ -67,12 +74,14 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 경로이름	жол_аты	functional-proposal
 경로인수	жол_аргумент	functional-proposal
 경로확인	тексеру_жол	functional-proposal
+계속	Жалғастыру	functional-proposal
 계승	факториал	functional-proposal
 계층	қабат_мән	functional-proposal
 고객	клиент_мән	functional-proposal
 고르기	таңдау_элемент	functional-proposal
 고리	тұйық_мән	functional-proposal
 고리준비	Дайындау_тұйық	functional-proposal
+고유	Бірегей	functional-proposal
 공간	мекенжай_аумақ	functional-proposal
 공개목록	экспорттау_кесте	functional-proposal
 공개하기	жариялау_енгізу	functional-proposal
@@ -191,6 +200,8 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 길이주소	ұзындық_мекенжай	functional-proposal
 길이포인터	ұзындық_меңзер	functional-proposal
 깃발	жалауша_мән	functional-proposal
+깊이	Тереңдігі	functional-proposal
+까닭	себепкер	functional-proposal
 꼬리표들	тегтер_Тізім	functional-proposal
 꾸러미	жинау	functional-proposal
 꾸러미자료	пакет_деректер	functional-proposal
@@ -210,7 +221,10 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 끝점	тоқтату_ұпай	functional-proposal
 끝주소	тоқтату_мекенжай	functional-proposal
 끼워넣기	Кірістіру	functional-proposal
+나누기	бөлу	functional-proposal
 나눔	бөлу_өлшем	functional-proposal
+나라	жер	functional-proposal
+나중에	Кейін	functional-proposal
 난수기	кездейсоқ_генератор	functional-proposal
 난수끝	кездейсоқ_тоқтату	functional-proposal
 난수씨	кездейсоқ_бастапқы_мән	functional-proposal
@@ -223,14 +237,18 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 내용비우기	қысқарту_Мазмұны	functional-proposal
 내용시작	мазмұн_басы	functional-proposal
 내용자료	жүктеме_деректер	functional-proposal
+너비	ені	functional-proposal
 넓은글자	кеңейтілген_таңба	functional-proposal
 넘침	толып_кету_мән	functional-proposal
 넘침여부	толып_кету	functional-proposal
 네모그리기	Сурет_салу_тік_төртбұрыш	functional-proposal
+넷째	төртінші	functional-proposal
+높이	биіктік	functional-proposal
 누르기	басу_түйме	functional-proposal
 누름	басу_мән_3efd25d6	functional-proposal
 다리	көпір_мән	functional-proposal
 다리형	көпір_Түрі	functional-proposal
+다섯째	бесінші	functional-proposal
 다음	Келесі_элемент	functional-proposal
 다음가닥	Келесі_ағын	functional-proposal
 다음과정	Келесі_Процесс	functional-proposal
@@ -263,6 +281,7 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 대화가능	ақпараттық_жүйелер_көзбе_көз_белсенді	functional-proposal
 대화허용	рұқсат_ету_көзбе_көз_белсенді	functional-proposal
 대화형	көзбе_көз_белсенді	functional-proposal
+더하기	плюс	functional-proposal
 덧붙이기	қосу_мән	functional-proposal
 덧붙임	қосу_режим	functional-proposal
 덧붙임여부	қосу	functional-proposal
@@ -301,8 +320,11 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 되돌림저장	бақылау_орны	functional-proposal
 되돌림주소	кері_тұйықталу_мекенжайы	functional-proposal
 되보내기	экранға_шығару_жауап	functional-proposal
+둘	екі	functional-proposal
+둘째	екінші	functional-proposal
 뒤	АРТҚА_мән	functional-proposal
 뒤길이	АРТҚА_мән_ұзындық	functional-proposal
+뒤로	Артқа	functional-proposal
 뒤형	АРТҚА_мән_Түрі	functional-proposal
 듣기	деректердің_берілуін_күту_қатысушы	functional-proposal
 듣는곳	Құлақ_қою_қатысушы	functional-proposal
@@ -404,6 +426,8 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 묶음수	Топ_өлшемді_өзгерту	functional-proposal
 묶인주소	шек_мекенжай	functional-proposal
 묶임	ақпараттық_жүйелер_шек	functional-proposal
+문맥	Контекст	functional-proposal
+문서	Құжаттама	functional-proposal
 문서관리	құжат_менеджер	functional-proposal
 문자값	таңба_коды	functional-proposal
 문자단말	Мәтін_Терминал	functional-proposal
@@ -422,6 +446,7 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 문자자료	таңба_буфер	functional-proposal
 문자화면	таңба_дисплей	functional-proposal
 문장	нұсқау_мән	functional-proposal
+밀리초	миллисекунд	functional-proposal
 밀어올리기	айналдыру	functional-proposal
 바꾸기	ауыстыру_мән	functional-proposal
 바로가기	таңбаша_мән	functional-proposal
@@ -441,6 +466,7 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 받음	қабылдау_қосылым	functional-proposal
 방송	тарату_мән	functional-proposal
 방식	әдіс_режим	functional-proposal
+방향	беталыс	functional-proposal
 배열	массив_мән	functional-proposal
 배열길이	массив_ұзындық	functional-proposal
 배열돌려주기	қайтару_массив	functional-proposal
@@ -457,6 +483,7 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 배치정책	макет_саясат	functional-proposal
 배치조건	макет_шарт	functional-proposal
 배치참조	макет_Анықтамалық	functional-proposal
+배포	Үлестірім	functional-proposal
 번역	Аудару_көз	functional-proposal
 번역단위	Аударма_сабақ	functional-proposal
 번역오류	Аударма_қате	functional-proposal
@@ -558,6 +585,7 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 빌드	құрастыру_жүйе	functional-proposal
 빌드경로	құрастыру_жол	functional-proposal
 빌드하기	құрастыру	functional-proposal
+빼기	минус	functional-proposal
 뿌리	түбір_мән	functional-proposal
 뿌리주소	түбір_мекенжай	functional-proposal
 사각그림	тік_төртбұрыш_бояу	functional-proposal
@@ -635,7 +663,10 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 상태예외	күй_ерекшелік	functional-proposal
 상태포트	күй_порт	functional-proposal
 상호통신망등록	тіркеу_IP_протоколы	functional-proposal
+새라이브러리	Жаңа_библиотека	functional-proposal
 새번호	Жаңа_нөмір	functional-proposal
+새이름	Жаңа_аты	functional-proposal
+색	түс	functional-proposal
 색인	Іздеу_индекс	functional-proposal
 생성	жасау	functional-proposal
 서버	сервер_мән	functional-proposal
@@ -648,6 +679,7 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 선택	таңдау_мән	functional-proposal
 선택기	селектор_a916db4e	functional-proposal
 선택사항	Параметрлер	functional-proposal
+설명	Сипаттамасы	functional-proposal
 설정	Баптаулар	functional-proposal
 설정값	Параметрлер_мән	functional-proposal
 설정경로	Параметрлер_жол	functional-proposal
@@ -659,10 +691,12 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 설정확인	тексеру_Параметрлер	functional-proposal
 설치	орнату_мән	functional-proposal
 설치경로	орнатым_жол	functional-proposal
+성공	жетістік	functional-proposal
 세로	Тік_лауазым	functional-proposal
 세로이동	Тік	functional-proposal
 세로좌표	Y_түймешігі_координата	functional-proposal
 셈통	есептегіш_мән	functional-proposal
+셋째	үшінші	functional-proposal
 셸	қоршам	functional-proposal
 셸대기중	қоршам_Күту	functional-proposal
 셸도구	қоршам_Құралдар	functional-proposal
@@ -677,6 +711,8 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 소유	ие_мән	functional-proposal
 소유자	ие_нысан	functional-proposal
 소유종	ие	functional-proposal
+소켓	Сокет	functional-proposal
+속도	жылдамдық	functional-proposal
 속성	атрибут_мән	functional-proposal
 속성값	атрибут_деректер	functional-proposal
 속성들	атрибуттар	functional-proposal
@@ -691,6 +727,7 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 수동연결준비	Дайындау_қолдан_қосылым	functional-proposal
 수문자	сан_таңба	functional-proposal
 수용량	буфер_мүмкіндік	functional-proposal
+수정	Іске_асыру	functional-proposal
 순서	рет_мән	functional-proposal
 순서들	рет_Тізім	functional-proposal
 순환	Айналым_мән	functional-proposal
@@ -765,6 +802,7 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 쓰기위치	жазу_лауазым	functional-proposal
 씨앗	бастапқы_мән	functional-proposal
 씨앗상태	бастапқы_мән_күй	functional-proposal
+아래	Төменнен	functional-proposal
 아이피	IP_мекенжайы	functional-proposal
 안내	readme_файлы_eb81d7d9	functional-proposal
 안내문	сұрау	functional-proposal
@@ -806,6 +844,7 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 연결끊기	ажырату	functional-proposal
 연결다리	көпір	functional-proposal
 연결닫기	Жабу_қосылым	functional-proposal
+연결됨	Байланысқан	functional-proposal
 연결장치	қосылым_құрылғы	functional-proposal
 연결접속번호	TCP_протоколы_порт	functional-proposal
 연결제어	қосылым_Басқару	functional-proposal
@@ -839,10 +878,12 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 예외종	ерекшелік_оқу	functional-proposal
 예외참조	ерекшелік_Анықтамалық	functional-proposal
 예외처리	дескриптор_ерекшелік	functional-proposal
+예제	мысал	functional-proposal
 오류	Қате	functional-proposal
 오류값	қате_коды	functional-proposal
 오류번호	қате_нөмірі	functional-proposal
 오류참조	қате_Анықтамалық	functional-proposal
+오른쪽	оң	functional-proposal
 오프라인	ақпараттық_жүйелер_Офлайн	functional-proposal
 올리기	Жүктеп_салу_Файлдар	functional-proposal
 올릴이름	Жүктеп_салу_аты	functional-proposal
@@ -858,6 +899,7 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 외부원문	жоғарғы	functional-proposal
 외부접속안내	сыртқы_қосылым_гид	functional-proposal
 외부참조	сыртқы_Анықтамалық	functional-proposal
+왼쪽	сол	functional-proposal
 요소	элемент_мән	functional-proposal
 요약	жиынтық_мән	functional-proposal
 용량	мүмкіндік_мән	functional-proposal
@@ -879,6 +921,8 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 원소형식	құрамдас	functional-proposal
 원천	бұрынғы_көз	functional-proposal
 원천파일	бұрынғы_көз_Файлдар	functional-proposal
+웹	Веб	functional-proposal
+위	Жоғарыдан	functional-proposal
 위치	Орны	functional-proposal
 위치값	лауазым_мән	functional-proposal
 위치얻기	алу_лауазым	functional-proposal
@@ -893,6 +937,7 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 유형	Түрі_Санат	functional-proposal
 유효무리식별자	нәтижелі_Топ_идентификатор	functional-proposal
 유효사용자식별자	нәтижелі_пайдаланушы_идентификаторы	functional-proposal
+음수	Теріс	functional-proposal
 응답	жауап	functional-proposal
 응답길이	жауап_ұзындық	functional-proposal
 응답끝점	жауап_қатысушы	functional-proposal
@@ -923,6 +968,7 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 이름형식	аты_пішім	functional-proposal
 이미지	құрастыру_сурет	functional-proposal
 이용허락파일	лицензия	functional-proposal
+이유	себеп	functional-proposal
 이파일대응	файлдарды_салыстыру	functional-proposal
 인수	Аргументтер	functional-proposal
 인수기억	аргумент_Жад	functional-proposal
@@ -951,6 +997,8 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 읽기전용	тек_оқу_үшін_мән	functional-proposal
 읽기전용값	тек_оқу_үшін_код	functional-proposal
 임시파일	уақытша_файл	functional-proposal
+입력	Кіріс	functional-proposal
+입력줄	Енгізу_жолы	functional-proposal
 입력칸	мәтіндік_өріс	functional-proposal
 입력파일	кіріс_файлы	functional-proposal
 입력흐름	кіріс_ағыны	functional-proposal
@@ -979,6 +1027,7 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 자리	лауазым_индекс	functional-proposal
 자리값	индекс_мән	functional-proposal
 자릿값	сан	functional-proposal
+자바	Java	functional-proposal
 자식	еншілес_элемент_мән	functional-proposal
 자식공간	еншілес_элемент_орын	functional-proposal
 자식식별자	еншілес_элемент_идентификатор	functional-proposal
@@ -1050,6 +1099,7 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 접근	қатынас_енгізу	functional-proposal
 접근값	қатынас_мән	functional-proposal
 접근권한	рұқсаттар	functional-proposal
+접두	Префикс	functional-proposal
 접속	қосылым_e05f319b	functional-proposal
 접속번호	порт_нөмірі	functional-proposal
 접속설정	Профиль	functional-proposal
@@ -1080,6 +1130,7 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 제어문	Басқару_нұсқау	functional-proposal
 제어연결	Басқару	functional-proposal
 제이코로스	JKazOS	functional-proposal
+제한	Шегі	functional-proposal
 제한시간	уақыт_шектеуі	functional-proposal
 조건	шарт	functional-proposal
 조회	сұрау_мән	functional-proposal
@@ -1117,6 +1168,7 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 주소길이주소	мекенжай_ұзындық_мекенжай	functional-proposal
 주소문자	мекенжай_таңба	functional-proposal
 주소바이트	мекенжай_байт	functional-proposal
+주소범위	Адрестер_ауқымы	functional-proposal
 주소변환제어	мекенжай_Аударма_Басқару	functional-proposal
 주소설정	жинақ_мекенжай	functional-proposal
 주소쓰기	жазу_мекенжай	functional-proposal
@@ -1174,6 +1226,7 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 쪽찾기	Табу_бет	functional-proposal
 쪽크기	бет_өлшемі	functional-proposal
 쪽표	бет_кесте	functional-proposal
+참	Ақиқат	functional-proposal
 참거짓	Логикалық_мән	functional-proposal
 참조	Анықтамалық	functional-proposal
 참조얻기	алу_Анықтамалық	functional-proposal
@@ -1205,17 +1258,21 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 처리차례	өңдеу_рет	functional-proposal
 처리한도	бөлінген_бюджет	functional-proposal
 첨자	жоласты_мән	functional-proposal
+첫째	бірінші	functional-proposal
 체계	операциялық_жүйе_мән	functional-proposal
 체계도구	жүйе_құрал	functional-proposal
 체계이름	жүйе_аты	functional-proposal
 체계정보	жүйе_Мәліметтер	functional-proposal
 체계조회	сұрау_жүйе	functional-proposal
+초	секунд	functional-proposal
 초기	бастапқы_күй	functional-proposal
 초기화	баптандыру	functional-proposal
 초점	Фокус	functional-proposal
 초점알리기	сигнал_Фокус	functional-proposal
 초점요소	Cұрыпталған	functional-proposal
 최근	соңғы_мән	functional-proposal
+최대	Максимум	functional-proposal
+최소	ең_аз_шама	functional-proposal
 추가	қосу_енгізу	functional-proposal
 추적기록	трассалау_журналы	functional-proposal
 출력	Шығысы	functional-proposal
@@ -1232,6 +1289,7 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 커널해시	ядро_хэш	functional-proposal
 커서	курсор_мән	functional-proposal
 컴파일	құрастыру_көз	functional-proposal
+컴파일러	компилятор	functional-proposal
 컴파일오류	құрастыру_қатесі	functional-proposal
 코드	код_мән	functional-proposal
 코드길이	код_ұзындық	functional-proposal
@@ -1285,6 +1343,7 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 통과	өткізу_мән	functional-proposal
 통로	Арна_енгізу	functional-proposal
 통로번호	Арна	functional-proposal
+통신	Байланыс	functional-proposal
 통신기억	желі_Жад	functional-proposal
 통신다리	желі_көпір	functional-proposal
 통신다리항목	желі_көпір_енгізу	functional-proposal
@@ -1312,6 +1371,7 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 통신종단점만들기	жасау_қатысушы	functional-proposal
 통신주소묶기	байланыстыру_мекенжай	functional-proposal
 통신창구	желі_порт	functional-proposal
+특수	Арнайы	functional-proposal
 특수문자	айрықша_таңба	functional-proposal
 틀	кадр_индекс	functional-proposal
 틀명령	кадр_нұсқау	functional-proposal
@@ -1323,6 +1383,7 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 틀함수	кадр_әдіс	functional-proposal
 틱	такт_мән	functional-proposal
 틱수	тактілер_санауыш	functional-proposal
+파이썬	Python	functional-proposal
 파일	Файл	functional-proposal
 파일객체열기	ашу_файл_нысан	functional-proposal
 파일기술자	файл_дескриптор	functional-proposal
@@ -1423,11 +1484,14 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 프로그램머리크기	бағдарлама_Тақырып_өлшемді_өзгерту	functional-proposal
 프로그램머리항목크기	бағдарлама_Тақырып_енгізу_өлшемді_өзгерту	functional-proposal
 프로그램실행	орындалу_бағдарлама	functional-proposal
+플래그	Жалаушалар	functional-proposal
 필드	өріс_мәні	functional-proposal
 필드상수	өріс_тұрақты_мән	functional-proposal
 필드이름	өріс_атауы	functional-proposal
+하나	бір	functional-proposal
 한국	Қазақстан	functional-proposal
 한단계실행	орындау_қадам	functional-proposal
+한쌍	жұп	functional-proposal
 할당	бекіту_Жад	functional-proposal
 할당마당	бөлу_Арена	functional-proposal
 할일	тапсырма_ұсыныс	functional-proposal
@@ -1452,6 +1516,7 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 함수코드	әдіс_код	functional-proposal
 함수형	әдіс_Түрі	functional-proposal
 함수호출	шақыру_әдіс	functional-proposal
+합	Қосынды	functional-proposal
 항목	енгізу_мән	functional-proposal
 항목시작	енгізу_басы	functional-proposal
 항목자리	енгізу_лауазым	functional-proposal
@@ -1498,6 +1563,7 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 호스트시작	орналастыру_іске_қосу	functional-proposal
 호스트주소	орналастыру_мекенжай	functional-proposal
 호출틀	кадр	functional-proposal
+화면	бейнебет	functional-proposal
 화면갈무리	скриншот	functional-proposal
 화면마당	үстелдік	functional-proposal
 화면요소	виджет	functional-proposal
@@ -1514,10 +1580,12 @@ _난수파일들	кездейсоқ_Файлдар	functional-proposal
 확장	кеңейтім_мән	functional-proposal
 확장오류	кеңейтім_қате	functional-proposal
 확정	бекіту_мән_5689404b	functional-proposal
+환경	Қоршам	functional-proposal
 활동시각	әрекет	functional-proposal
 활성	желіде	functional-proposal
 활성인가	ақпараттық_жүйелер_желіде	functional-proposal
 활성화	қосу_0b9ce0d7	functional-proposal
+회전	айналу	functional-proposal
 흐름	ағым_мән	functional-proposal
 흐름목록	Тізбектер	functional-proposal
 흐름쓰기	жазу_ағым	functional-proposal

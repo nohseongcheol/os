@@ -88,7 +88,7 @@ def Pokreni():
             subprocess.check_call(['import','-display',operativno_okruženje['DISPLAY'],'-window',prozor,str(mjera_podaci/'remmina-korean.png')])
             누름값('F9','Return')
             기다리기(b'jkoros-native> ',Pomak_VALUE)
-            # stvaran_podaci Remmina의 화면 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
+            # stvaran_podaci Remmina의 Ekran 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
             from PIL import Image
             ucrtavanje_VALUE=Image.open(str(mjera_podaci/'remmina-korean.png')).convert('RGB')
             traka_s_naslovom=None

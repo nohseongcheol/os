@@ -30,7 +30,7 @@ def Loop():
     if kategorie_VALUE not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         ontleder.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(argument_ARRAY.arguments) > 7 or any(len(string_data.encode('utf-8')) > 255 or '\n' in string_data or '\r' in string_data for string_data in argument_ARRAY.arguments):
-        ontleder.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        ontleder.error('인수는 Maksimum 7개, 각각 UTF-8 255바이트 이하입니다.')
     opsies = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if argument_ARRAY.vnc: opsies += ['-vnc', argument_ARRAY.vnc]
     Proses = subprocess.Popen(Opdrag() + opsies, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -64,7 +64,7 @@ def Loop():
         lêer_Lys = [(item_COUNT, bestemming_data) for item_COUNT, bestemming_data in lêer_Lys if item_COUNT != Naam] + [(Naam, data)]
         for oplaai_naam, oplaai_data in lêer_Lys:
             if len(oplaai_data) > 16384 or len(oplaai_naam.encode('utf-8')) > 63 or '\n' in oplaai_naam or '\r' in oplaai_naam:
-                raise ValueError('추가 파일의 Naam/Grootte 제한 초과: ' + oplaai_naam)
+                raise ValueError('추가 파일의 Naam/Grootte Limiet 초과: ' + oplaai_naam)
             e_pos('load ' + shlex.quote(oplaai_naam), b'hex> ')
             for 순번 in range(0, len(oplaai_data), 64): e_pos(oplaai_data[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in e_pos('.'): raise RuntimeError('upload failed: ' + oplaai_naam)

@@ -5,7 +5,7 @@
 #include "암호기반.h"
 #include "접속설정.h"
 #include "../통신망/통신망.h"
-#include "../기계/화면정보.h"
+#include "../makiina/화면정보.h"
 #include <string.h>
 #include <bearssl_block.h>
 _Static_assert(sizeof(화면암호)==8, "VNC authentication requires a padded eight-byte key");
@@ -34,8 +34,8 @@ int 원격화면제어(unsigned 동작){
     if(동작!=1)return 듣는곳>=0;
     if(듣는곳>=0)return 0;
     int 창구=통신끝점만들기(1);if(창구<0)return 창구;통신주소재사용(창구);
-    int 결과=망주소묶기(창구,0,5900);if(!결과)결과=연결기다리기(창구);
-    if(결과<0){통신닫기(창구);return 결과;}듣는곳=창구;return 0;
+    int xalu=망주소묶기(창구,0,5900);if(!xalu)xalu=연결기다리기(창구);
+    if(xalu<0){통신닫기(창구);return xalu;}듣는곳=창구;return 0;
 }
 static uint32_t 타일요약(unsigned 가로,unsigned 세로){
     uint32_t 값=2166136261u;
@@ -65,8 +65,8 @@ static void 타일보내기(void){
     쓰기16(출력,가로);쓰기16(출력+2,세로);쓰기16(출력+4,끝가로-가로);쓰기16(출력+6,끝세로-세로);쓰기32(출력+8,0);
     출력수=12;보낸수=0;
     for(unsigned 세로좌표=세로;세로좌표<끝세로;세로좌표++)for(unsigned 가로좌표=가로;가로좌표<끝가로;가로좌표++){
-        uint32_t 색=보드화면읽기(가로좌표,세로좌표),값=(((색>>16)&255)*빨강최대/255)<<빨강이동|
-            (((색>>8)&255)*초록최대/255)<<초록이동|((색&255)*파랑최대/255)<<파랑이동;
+        uint32_t bisu=보드화면읽기(가로좌표,세로좌표),값=(((bisu>>16)&255)*빨강최대/255)<<빨강이동|
+            (((bisu>>8)&255)*초록최대/255)<<초록이동|((bisu&255)*파랑최대/255)<<파랑이동;
         for(unsigned 순번=0;순번<화소크기;순번++)출력[출력수++]=값>>(8*(큰끝?화소크기-1-순번:순번));
     }
 }
@@ -96,7 +96,7 @@ void 원격화면살피기(void){
         if(!보드터미널(7)){const unsigned char 사건[]={30,2,1,0,0,0,0};원격입력넣기(사건,7);}
         memset(출력,0,40);쓰기16(출력,너비);쓰기16(출력+2,높이);출력[4]=32;출력[5]=24;출력[7]=1;
         쓰기16(출력+8,255);쓰기16(출력+10,255);쓰기16(출력+12,255);출력[14]=16;출력[15]=8;
-        const char *이름="jkoros native";쓰기32(출력+20,strlen(이름));memcpy(출력+24,이름,strlen(이름));출력수=24+strlen(이름);보낸수=0;단계=5;return;}
+        const char *migaq="jkoros native";쓰기32(출력+20,strlen(migaq));memcpy(출력+24,migaq,strlen(migaq));출력수=24+strlen(migaq);보낸수=0;단계=5;return;}
     if(단계!=5||!입력수)return;
     unsigned 유형=입력[0],필요=유형==0?20:유형==2?4:유형==3?10:유형==4?8:유형==5?6:유형==6?8:0;
     if(!필요){닫기();return;}if(입력수<필요)return;

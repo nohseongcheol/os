@@ -18,11 +18,11 @@ import time
 class 가상기계:
     def __init__(self, 경로, 종류='elf', 망=True, 저장매체=None):
         self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
-        폴더 = Path(self.임시.name)
+        arkivmappe = Path(self.임시.name)
         self.기록 = bytearray()
         self.직렬 = socket.socket(socket.AF_UNIX)
         self.감시 = socket.socket(socket.AF_UNIX)
-        직렬경로, 감시경로 = 폴더 / 'serial.sock', 폴더 / 'monitor.sock'
+        직렬경로, 감시경로 = arkivmappe / 'serial.sock', arkivmappe / 'monitor.sock'
         명령 = ['qemu-system-i386', '-m', '64M', '-display', 'none', '-no-reboot', '-S',
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(감시경로) + ',server,nowait']
@@ -82,7 +82,7 @@ class 가상기계:
         self.임시.cleanup()
 
 
-def 보호커널(폴더):
+def 보호커널(arkivmappe):
     사례들 = {
         'badmem': 'movl $7, 0x00100000',
         'badport': 'movw $0x3f8, %dx\noutb %al, %dx',
@@ -138,14 +138,14 @@ def 보호커널(폴더):
         ''',
     }
     항목들 = ['hello=' + str(위치 / 'build/apps/hello.elf')]
-    for 이름, 내용 in 사례들.items():
-        원문 = 폴더 / (이름 + '.s')
+    for navn, 내용 in 사례들.items():
+        원문 = arkivmappe / (navn + '.s')
         원문.write_text('.code32\n.text\n.globl _start\n_start:\n' + 내용 +
                        '\nmovl $99,%ebx\nxorl %eax,%eax\nint $0x80\n.section .note.GNU-stack,"",@progbits\n')
-        subprocess.run(['as', '--32', '-o', str(폴더 / (이름 + '.o')), str(원문)], check=True)
+        subprocess.run(['as', '--32', '-o', str(arkivmappe / (navn + '.o')), str(원문)], check=True)
         subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치.parent / 'compiler/사용자배치.ld'),
-                        '-o', str(폴더 / (이름 + '.elf')), str(폴더 / (이름 + '.o'))], check=True)
-        항목들.append(이름 + '=' + str(폴더 / (이름 + '.elf')))
+                        '-o', str(arkivmappe / (navn + '.elf')), str(arkivmappe / (navn + '.o'))], check=True)
+        항목들.append(navn + '=' + str(arkivmappe / (navn + '.elf')))
     정상 = bytearray((위치 / 'build/apps/hello.elf').read_bytes())
     변형들 = {}
     잘못 = bytearray(정상); 잘못[0] = 0; 변형들['badelf'] = 잘못
@@ -153,34 +153,34 @@ def 보호커널(폴더):
     잘못 = bytearray(정상); struct.pack_into('<I', 잘못, 28, 0x7fffffff); 변형들['badtable'] = 잘못
     잘못 = bytearray(정상); 표 = struct.unpack_from('<I', 잘못, 28)[0]
     struct.pack_into('<I', 잘못, 표 + 20, 0x7fffffff); 변형들['badsize'] = 잘못
-    for 이름, 자료 in 변형들.items():
-        파일 = 폴더 / (이름 + '.elf'); 파일.write_bytes(자료)
-        항목들.append(이름 + '=' + str(파일))
-    subprocess.run([sys.executable, str(위치 / '도구/묶기.py'), '-o', str(폴더 / 'apps.bin')] + 항목들, check=True)
-    원문 = 폴더 / 'apps.s'
+    for navn, 자료 in 변형들.items():
+        파일 = arkivmappe / (navn + '.elf'); 파일.write_bytes(자료)
+        항목들.append(navn + '=' + str(파일))
+    subprocess.run([sys.executable, str(위치 / '도구/묶기.py'), '-o', str(arkivmappe / 'apps.bin')] + 항목들, check=True)
+    원문 = arkivmappe / 'apps.s'
     원문.write_text('.section .rodata.apps,"a"\n.globl app_blob_start,app_blob_end\napp_blob_start:\n.incbin "' +
-                   str(폴더 / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')
-    subprocess.run(['as', '--32', '-o', str(폴더 / 'apps.o'), str(원문)], check=True)
-    커널 = 폴더 / 'kernel.elf'
+                   str(arkivmappe / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')
+    subprocess.run(['as', '--32', '-o', str(arkivmappe / 'apps.o'), str(원문)], check=True)
+    커널 = arkivmappe / 'kernel.elf'
     subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/배치.ld'), '-o', str(커널),
-                    str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(위치 / 'build/user.o'), str(폴더 / 'apps.o')], check=True)
+                    str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(위치 / 'build/user.o'), str(arkivmappe / 'apps.o')], check=True)
     return 커널
 
 
 def 실행():
     결과 = {}
-    서버 = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    서버.bind(('127.0.0.1', 0))
-    서버.settimeout(0.1)
-    창구 = 서버.getsockname()[1]
+    tjener = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    tjener.bind(('127.0.0.1', 0))
+    tjener.settimeout(0.1)
+    창구 = tjener.getsockname()[1]
     받은것 = []
     종료 = threading.Event()
     def 되보내기():
         while not 종료.is_set():
-            try: 자료, 상대 = 서버.recvfrom(4096)
+            try: 자료, 상대 = tjener.recvfrom(4096)
             except socket.timeout: continue
             받은것.append(자료)
-            if 자료 != b'drop-me': 서버.sendto(자료, 상대)
+            if 자료 != b'drop-me': tjener.sendto(자료, 상대)
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
@@ -215,19 +215,19 @@ def 실행():
         with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as 임시:
             기계 = 가상기계(보호커널(Path(임시)), 망=False)
             try:
-                for 이름, 상태 in [('badmem', 142), ('badport', 141), ('badptr', 0), ('badfile', 0), ('fault', 134),
+                for navn, 상태 in [('badmem', 142), ('badport', 141), ('badptr', 0), ('badfile', 0), ('fault', 134),
                                    ('spin', 124), ('badelf', -8), ('badentry', -8), ('badtable', -8), ('badsize', -8)]:
-                    기계.명령('run ' + 이름, ['Exit: ' + str(상태)])
+                    기계.명령('run ' + navn, ['Exit: ' + str(상태)])
                     기계.명령('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 결과['protection'] = 기계.기록.decode()
-                print('PASS: 사용자 메모리/포트 격리, 잘못된 포인터/ELF, CPU 예외, 무한 반복 제한', flush=True)
+                print('PASS: 사용자 메모리/포트 격리, 잘못된 포인터/ELF, CPU 예외, 무한 iterasjon 제한', flush=True)
             finally:
                 (위치 / 'build/보호시험-last.log').write_bytes(기계.기록)
                 기계.Lukk()
     finally:
         종료.set()
         일꾼.join(timeout=2)
-        서버.close()
+        tjener.close()
     결과['host_udp_received'] = [{'length': len(자료), 'sha256': hashlib.sha256(자료).hexdigest()} for 자료 in 받은것]
     (위치 / 'build/사용자통신시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 

@@ -45,13 +45,13 @@ class 통신다리:
             사용중주소.add((통신규약, 호스트)); 자신.전달규칙들.append((통신규약, 호스트, 커널실행))
         자신.수신창구들 = []
         for _ in range(2):
-            서버 = socket.socket()
-            서버.bind(('127.0.0.1', 0)); 서버.listen(1); 서버.setblocking(False)
-            자신.수신창구들.append(서버)
+            сервер = socket.socket()
+            сервер.bind(('127.0.0.1', 0)); сервер.listen(1); сервер.setblocking(False)
+            자신.수신창구들.append(сервер)
         자신.접속자들 = [None, None]
         자신.대기중 = [bytearray(), bytearray()]
         자신.이더넷자료 = bytearray(); 자신.직렬전문 = bytearray(); 자신.탈출됨 = 자신.잘못됨 = False
-        자신.멈춤사건 = threading.Event(); 자신.오류 = None
+        자신.멈춤사건 = threading.Event(); 자신.Хатолик = None
         자신.커널수신틀수 = 자신.커널발신틀수 = 0
         자신.작업가닥 = threading.Thread(target=자신.순환, daemon=True)
         자신.작업가닥.start()
@@ -152,12 +152,12 @@ class 통신다리:
                 if any(len(둘째값) > 1024 * 1024 for 둘째값 in 자신.대기중):
                     raise RuntimeError('SLIP bridge queue exhausted')
         except Exception as 보조항목:
-            if not 자신.멈춤사건.is_set(): 자신.오류 = str(보조항목)
+            if not 자신.멈춤사건.is_set(): 자신.Хатолик = str(보조항목)
 
-    def 닫기(자신):
+    def Ёпиш(자신):
         자신.멈춤사건.set(); 자신.작업가닥.join(timeout=2)
         for 문자열값 in 자신.수신창구들 + 자신.접속자들:
             if 문자열값 is not None: 문자열값.close()
 
     def __enter__(자신): return 자신
-    def __exit__(자신, *인수배열): 자신.닫기()
+    def __exit__(자신, *인수배열): 자신.Ёпиш()

@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import தமிழ்.자바.*;
+import தமிழ்.ஜாவா.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -38,16 +38,16 @@ public class 통합시험 {
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
         try (ServerSocket சேவையகம்_மதிப்பு = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> பதிலளி = 일꾼.submit(() -> {
-                try (Socket 소켓 = சேவையகம்_மதிப்பு.accept()) {
-                    BufferedReader படி = new BufferedReader(new InputStreamReader(소켓.getInputStream()));
+                try (Socket வாய் = சேவையகம்_மதிப்பு.accept()) {
+                    BufferedReader படி = new BufferedReader(new InputStreamReader(வாய்.getInputStream()));
                     String உள்ளீட்டு_வரி;
                     while ((உள்ளீட்டு_வரி = படி.readLine()) != null && !உள்ளீட்டு_வரி.isEmpty()) {}
                     byte[] தகவல்_உரை = 문자.부호화(உரை);
-                    소켓.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + தகவல்_உரை.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
-                    소켓.getOutputStream().write(தகவல்_உரை);
+                    வாய்.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + தகவல்_உரை.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
+                    வாய்.getOutputStream().write(தகவல்_உரை);
                 } catch (IOException பிழை) { throw new UncheckedIOException(பிழை); }
             });
-            சரிபார்(통신.가져오기(URI.create("http://127.0.0.1:" + சேவையகம்_மதிப்பு.getLocalPort()), Duration.ofSeconds(30)).body().equals(உரை), "HTTP_TCP");
+            சரிபார்(தொடர்பு.가져오기(URI.create("http://127.0.0.1:" + சேவையகம்_மதிப்பு.getLocalPort()), Duration.ofSeconds(30)).body().equals(உரை), "HTTP_TCP");
             பதிலளி.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         சரிபார்(new ProcessBuilder("/bin/echo", "செயலகம்_மதிப்பு").start().waitFor() == 0, "PROCESS");
@@ -58,7 +58,7 @@ public class 통합시험 {
                 சரிபார்(எழுத்துரு_மதிப்பு.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea உரைப்_பகுதி = new JTextArea(உரை);
                 உரைப்_பகுதி.setFont(எழுத்துரு_மதிப்பு);
-                JFrame சாளரம் = 화면.சாளரம்("그래픽 சரிபார்_5fb2b747", உரைப்_பகுதி, 800, 240);
+                JFrame சாளரம் = திரை.சாளரம்("그래픽 சரிபார்_5fb2b747", உரைப்_பகுதி, 800, 240);
                 BufferedImage வரைதல்_மதிப்பு = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = வரைதல்_மதிப்பு.createGraphics();
                 சாளரம்.paint(붓); 붓.dispose();

@@ -257,8 +257,8 @@ public final class 파일서술자관리 {
         if (takininga_atuutilik < 0 || takininga_atuutilik > 1024) return -90;
         if (takininga_atuutilik != 0 && !실행관리.Nakatigat(titiqqat_turaarut, takininga_atuutilik)) return -14;
         if (!실행관리.Nakatigat(요청주소, 8)) return -14;
-        int turaarut = 실행관리.수(요청주소);
-        int 결과 = qaujigiarli_turaarut(turaarut, 실행관리.수(요청주소 + 4));
+        int turaarut = 실행관리.ᓈᓴᐅᑦ(요청주소);
+        int 결과 = qaujigiarli_turaarut(turaarut, 실행관리.ᓈᓴᐅᑦ(요청주소 + 4));
         if (결과 < 0) return 결과;
         int 접속번호 = sunakkutaaq_atuutilik.기억읽기(turaarut + 2) << 8 | sunakkutaaq_atuutilik.기억읽기(turaarut + 3);
         if (접속번호 == 0) return -22;
@@ -286,10 +286,10 @@ public final class 파일서술자관리 {
         int turaarut = 0, turaarut_takininga_turaarut = 0, turaarut_takininga = 0;
         if (요청주소 != 0) {
             if (!실행관리.Nakatigat(요청주소, 8)) return -14;
-            turaarut = 실행관리.수(요청주소); turaarut_takininga_turaarut = 실행관리.수(요청주소 + 4);
+            turaarut = 실행관리.ᓈᓴᐅᑦ(요청주소); turaarut_takininga_turaarut = 실행관리.ᓈᓴᐅᑦ(요청주소 + 4);
             if (turaarut != 0) {
                 if (!실행관리.Nakatigat(turaarut_takininga_turaarut, 4)) return -14;
-                turaarut_takininga = 실행관리.수(turaarut_takininga_turaarut);
+                turaarut_takininga = 실행관리.ᓈᓴᐅᑦ(turaarut_takininga_turaarut);
                 if (turaarut_takininga < 0) return -22;
                 if (!실행관리.Nakatigat(turaarut, turaarut_takininga < 16 ? turaarut_takininga : 16)) return -14;
             }
@@ -318,7 +318,7 @@ public final class 파일서술자관리 {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
         if (!실행관리.Nakatigat(takininga_turaarut, 4)) return -14;
-        int takininga_atuutilik = 실행관리.수(takininga_turaarut);
+        int takininga_atuutilik = 실행관리.ᓈᓴᐅᑦ(takininga_turaarut);
         if (takininga_atuutilik < 0) return -22;
         if (!실행관리.Nakatigat(turaarut, takininga_atuutilik < 16 ? takininga_atuutilik : 16)) return -14;
         int 칸 = 통신망.nalunaiqsimavik(Kasuqatigiitsimajut_nuuttarut[기술]);

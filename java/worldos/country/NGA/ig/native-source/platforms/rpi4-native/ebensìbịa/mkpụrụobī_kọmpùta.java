@@ -61,9 +61,9 @@ public final class mkpụrụobī_kọmpùta {
         nkwàdo_eziokwū(작업합[1] == 155 && 작업합[2] == 265, 23);
         단말.Chekwaa_ozi("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int 세로, int 너비, int 높이, int 색) {
-        for (int 세로좌표 = 세로; 세로좌표 < 세로 + 높이; 세로좌표++)
-            for (int ngakọrịta_x = 가로; ngakọrịta_x < 가로 + 너비; ngakọrịta_x++) 보드.화면점(ngakọrịta_x, 세로좌표, 색);
+    static void 사각형(int 가로, int 세로, int obosara, int Ogo_Ogologo, int àgwà) {
+        for (int 세로좌표 = 세로; 세로좌표 < 세로 + Ogo_Ogologo; 세로좌표++)
+            for (int ngakọrịta_x = 가로; ngakọrịta_x < 가로 + obosara; ngakọrịta_x++) 보드.화면점(ngakọrịta_x, 세로좌표, àgwà);
     }
     static void 화면() {
         if (보드.화면준비() == 0) { 단말.Chekwaa_ozi("FRAMEBUFFER unavailable\n"); return; }

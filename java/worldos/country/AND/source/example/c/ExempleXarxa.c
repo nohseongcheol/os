@@ -1,10 +1,10 @@
 #include "예제규약.h"
 #include <통신규약.h>
-int main(int arg_COMPT,char **인수) {
+int main(int arg_COMPT,char **argument) {
     if(arg_COMPT!=2)return Sortida("사용법: ./네트워크 UDP창구번호\n");
-    unsigned port_VALOR=0;for(int 수=0;인수[1][수];수++) {
-        if(인수[1][수]<'0'||인수[1][수]>'9')return 2;
-        port_VALOR=port_VALOR*10+인수[1][수]-'0';if(port_VALOR>65535)return 2;
+    unsigned port_VALOR=0;for(int 수=0;argument[1][수];수++) {
+        if(argument[1][수]<'0'||argument[1][수]>'9')return 2;
+        port_VALOR=port_VALOR*10+argument[1][수]-'0';if(port_VALOR>65535)return 2;
     }
     if(!port_VALOR)return 2;
     int extrem=Crear_extrem(núvol_Família,전문통신,전문전송규약);if(extrem<0)return 3;

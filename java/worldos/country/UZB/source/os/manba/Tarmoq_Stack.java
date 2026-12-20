@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** statik_VALUE IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** statik_VALUE IPv4/ARP/UDP. Maksimum 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class Tarmoq_Stack {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int Tarmoq_niqob = 0xffffff00; /* ip.conf:NETMASK */
@@ -58,12 +58,12 @@ public final class Tarmoq_Stack {
     static int bir_rangli_manzil(int deskriptor_VALUE) { int in_kiritish = INDEX(deskriptor_VALUE); return in_kiritish < 0 ? -9 : RECEIVED_manzil[in_kiritish]; }
     static int 상대접속번호(int deskriptor_VALUE) { int in_kiritish = INDEX(deskriptor_VALUE); return in_kiritish < 0 ? -9 : 받은접속번호[in_kiritish]; }
 
-    static void 바깥머리(int 종류, boolean translyatsiya_qilish_VALUE) {
+    static void 바깥머리(int jins, boolean translyatsiya_qilish_VALUE) {
         for (int INDEX = 0; INDEX < 6; INDEX++) {
             출력틀[INDEX] = translyatsiya_qilish_VALUE ? 255 : 찾은장치[INDEX];
             출력틀[6 + INDEX] = Tarmoq_drayver.qurilma_manzil[INDEX];
         }
-        넣기16(출력틀, 12, 종류);
+        넣기16(출력틀, 12, jins);
     }
     static void 주소요청(int ko_chirish_joyi_VALUE) {
         바깥머리(0x0806, true);
@@ -78,14 +78,14 @@ public final class Tarmoq_Stack {
     static void Jarayon_manzil(int uzunlik_VALUE) {
         if (uzunlik_VALUE < 42 || butun_son_16(입력틀, 14) != 1 || butun_son_16(입력틀, 16) != 0x0800
             || 입력틀[18] != 6 || 입력틀[19] != 4 || butun_son_32(입력틀, 38) != 내주소) { 폐기수++; return; }
-        int 종류 = butun_son_16(입력틀, 20), bir_rangli_VALUE = butun_son_32(입력틀, 28);
-        if (종류 == 2 && bir_rangli_VALUE == 찾을주소) {
+        int jins = butun_son_16(입력틀, 20), bir_rangli_VALUE = butun_son_32(입력틀, 28);
+        if (jins == 2 && bir_rangli_VALUE == 찾을주소) {
             for (int INDEX = 0; INDEX < 6; INDEX++) {
                 if (입력틀[6 + INDEX] != 입력틀[22 + INDEX] || 입력틀[32 + INDEX] != Tarmoq_drayver.qurilma_manzil[INDEX]) return;
             }
             for (int INDEX = 0; INDEX < 6; INDEX++) 찾은장치[INDEX] = 입력틀[22 + INDEX];
             찾은주소 = bir_rangli_VALUE;
-        } else if (종류 == 1) {
+        } else if (jins == 1) {
             바깥머리(0x0806, false);
             넣기16(출력틀, 14, 1); 넣기16(출력틀, 16, 0x0800);
             출력틀[18] = 6; 출력틀[19] = 4; 넣기16(출력틀, 20, 2);
@@ -140,9 +140,9 @@ public final class Tarmoq_Stack {
         int Keyingi_element = (manzil & Tarmoq_niqob) == (내주소 & Tarmoq_niqob) ? manzil : shluz_VALUE;
         if (Keyingi_element == 찾은주소) return 0;
         찾을주소 = Keyingi_element;
-        int Bajarish = qurilma_VALUE.밀리초(), 다음요청 = Bajarish;
-        while (qurilma_VALUE.밀리초() - Bajarish < 1000) {
-            if (qurilma_VALUE.밀리초() - 다음요청 >= 0) { 주소요청(Keyingi_element); 다음요청 += 300; }
+        int Bajarish = qurilma_VALUE.millisoniya(), 다음요청 = Bajarish;
+        while (qurilma_VALUE.millisoniya() - Bajarish < 1000) {
+            if (qurilma_VALUE.millisoniya() - 다음요청 >= 0) { 주소요청(Keyingi_element); 다음요청 += 300; }
             tasdiqlamoq();
             if (찾은주소 == Keyingi_element) return 0;
             qurilma_VALUE.잠시양보();
@@ -173,7 +173,7 @@ public final class Tarmoq_Stack {
     static int 받기(int deskriptor_VALUE, int[] ma_lumotlar, int 용량, int 제한) {
         int in_kiritish = INDEX(deskriptor_VALUE);
         if (in_kiritish < 0) return -9;
-        int Bajarish = qurilma_VALUE.밀리초();
+        int Bajarish = qurilma_VALUE.millisoniya();
         while (true) {
             tasdiqlamoq();
             int uzunlik_VALUE = RECEIVED_uzunlik[in_kiritish];
@@ -184,7 +184,7 @@ public final class Tarmoq_Stack {
                 return uzunlik_VALUE;
             }
             if (제한 == 0) return -11;
-            if (qurilma_VALUE.밀리초() - Bajarish >= 제한) return -110;
+            if (qurilma_VALUE.millisoniya() - Bajarish >= 제한) return -110;
             qurilma_VALUE.잠시양보();
         }
     }

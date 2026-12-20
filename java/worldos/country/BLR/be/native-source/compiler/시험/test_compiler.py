@@ -1,4 +1,4 @@
-"""фактычны_дадзеныя ELF выканаць_каманда + OpenJDK 결과 대조. 임시 시험 자료만 생성한다."""
+"""фактычны_дадзеныя ELF выканаць_каманда + OpenJDK рэзультат 대조. 임시 시험 자료만 생성한다."""
 from pathlib import Path
 import subprocess
 import sys
@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.каталог_значэнне = Path(self.임시.name)
 
-    def будаваць_крыніца(self, КРЫНІЦА, 추가=None, 성공=True, мэтавы_паказчык='linux', 내보냄=None):
+    def будаваць_крыніца(self, КРЫНІЦА, 추가=None, поспех=True, мэтавы_паказчык='linux', 내보냄=None):
         шлях_Спіс = []
         for Назва, кантэнт_значэнне in dict({'시험': КРЫНІЦА}, **(추가 or {})).items():
             ШЛЯХ = self.каталог_значэнне / (Назва + '.java')
@@ -22,14 +22,14 @@ class 네이티브시험(unittest.TestCase):
             шлях_Спіс.append(str(ШЛЯХ))
         Загад = [sys.executable, str(컴파일러), '--target', мэтавы_паказчык, '--entry', '시험.Выканаць', '-o', str(self.каталог_значэнне / 'native')]
         if 내보냄 is not None: Загад += ['--export', 내보냄]
-        결과 = subprocess.run(Загад + шлях_Спіс,
+        рэзультат = subprocess.run(Загад + шлях_Спіс,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
-            self.assertEqual(결과.returncode, 0, 결과.stderr.decode('utf-8'))
+        if поспех:
+            self.assertEqual(рэзультат.returncode, 0, рэзультат.stderr.decode('utf-8'))
         else:
-            self.assertNotEqual(결과.returncode, 0)
-            self.assertIn('будаваць_крыніца ПАМЫЛКА'.encode(), 결과.stderr)
-        return 결과
+            self.assertNotEqual(рэзультат.returncode, 0)
+            self.assertIn('будаваць_крыніца ПАМЫЛКА'.encode(), рэзультат.stderr)
+        return рэзультат
 
     def 실행결과(self):
         return subprocess.run([str(self.каталог_значэнне / 'native')], timeout=5).returncode
@@ -37,12 +37,12 @@ class 네이티브시험(unittest.TestCase):
     def 자바대조(self, КРЫНІЦА, 추가=None):
         self.будаваць_крыніца(КРЫНІЦА, 추가)
         (self.каталог_значэнне / 'вузел.java').write_text(
-            'public class вузел { public static void main(String[] 인수) { System.exit(시험.Выканаць()); } }', encoding='utf-8')
+            'public class вузел { public static void main(String[] Аргументы) { System.exit(시험.Выканаць()); } }', encoding='utf-8')
         subprocess.run(['javac', '-encoding', 'UTF-8', '-d', str(self.каталог_значэнне)] +
                        [str(ШЛЯХ) for ШЛЯХ in self.каталог_значэнне.glob('*.java')], check=True, timeout=30)
         기대 = subprocess.run(['java', '-cp', str(self.каталог_значэнне), 'вузел'], timeout=5).returncode
         фактычны_дадзеныя = self.실행결과()
-        self.assertGreaterEqual(фактычны_дадзеныя, 0, '신호로 종료됨 (샌드박스의 32비트 syscall 제한 여부 праверыць)')
+        self.assertGreaterEqual(фактычны_дадзеныя, 0, '신호로 종료됨 (샌드박스의 32비트 syscall Абмежаванне 여부 праверыць)')
         self.assertEqual(фактычны_дадзеныя, 기대)
 
     def test_정수연산과이동(self):
@@ -52,14 +52,14 @@ class 네이티브시험(unittest.TestCase):
                     + (가 << 나) + (가 >> 나) + (가 >>> 나);
             }
             public static int Выканаць() {
-                int 합 = 7;
+                int сума = 7;
                 int значэнне = 12345;
                 for (int індэкс = -65; індэкс <= 65; індэкс++) {
                     значэнне = значэнне * 1664525 + 1013904223;
-                    합 = 합 * 31 + 섞기(значэнне, індэкс);
-                    합 += (byte)значэнне + (short)значэнне + (char)значэнне;
+                    сума = сума * 31 + 섞기(значэнне, індэкс);
+                    сума += (byte)значэнне + (short)значэнне + (char)значэнне;
                 }
-                return (합 & 0x7fffffff) % 251;
+                return (сума & 0x7fffffff) % 251;
             }
         }''')
 
@@ -67,11 +67,11 @@ class 네이티브시험(unittest.TestCase):
         self.자바대조('''public class 시험 {
             static int[] значэнне = {0, 1, -1, 7, -7, 2147483647, -2147483648};
             public static int Выканаць() {
-                int 합 = 13;
+                int сума = 13;
                 for (int 가 = 0; 가 < значэнне.length; 가++)
                     for (int 나 = 1; 나 < значэнне.length; 나++)
-                        합 = 합 * 31 + значэнне[가] / значэнне[나] + значэнне[가] % значэнне[나];
-                return (합 & 0x7fffffff) % 251;
+                        сума = сума * 31 + значэнне[가] / значэнне[나] + значэнне[가] % значэнне[나];
+                return (сума & 0x7fffffff) % 251;
             }
         }''')
 
@@ -131,9 +131,9 @@ class 네이티브시험(unittest.TestCase):
 
     def test_wide지역변수(self):
         абвяшчэнне = '\n'.join('int значэнне{} = {};'.format(індэкс, індэкс) for індэкс in range(270))
-        덧셈 = '+'.join('значэнне{}'.format(індэкс) for індэкс in range(270))
+        складанне = '+'.join('значэнне{}'.format(індэкс) for індэкс in range(270))
         self.자바대조('public class 시험 { public static int Выканаць() {' + абвяшчэнне +
-                    'значэнне_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'значэнне269 += 300; return (' + складанне + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,19 +163,19 @@ class 네이티브시험(unittest.TestCase):
         ]
         for тэкст_паведамлення_значэнне in 경우들:
             with self.subTest(тэкст_паведамлення_значэнне=тэкст_паведамлення_значэнне):
-                self.будаваць_крыніца('public class 시험 { ' + тэкст_паведамлення_значэнне + ' }', 성공=False)
+                self.будаваць_крыніца('public class 시험 { ' + тэкст_паведамлення_значэнне + ' }', поспех=False)
 
     def test_실패시기존출력보존(self):
         Выхад = self.каталог_значэнне / 'native'
         Выхад.write_bytes(b'original-output')
-        self.будаваць_крыніца('public class 시험 { public static int Выканаць() { return missing; } }', 성공=False)
+        self.будаваць_крыніца('public class 시험 { public static int Выканаць() { return missing; } }', поспех=False)
         self.assertEqual(Выхад.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
         self.будаваць_крыніца('public class 시험 { public static int Выканаць() { return 37; } }')
         self.assertEqual((self.каталог_значэнне / 'native').read_bytes()[:5], b'\x7fELF\x01')
-        표 = subprocess.check_output(['readelf', '-l', str(self.каталог_значэнне / 'native')])
-        self.assertNotIn(b'INTERP', 표)
+        Табліца = subprocess.check_output(['readelf', '-l', str(self.каталог_значэнне / 'native')])
+        self.assertNotIn(b'INTERP', Табліца)
         self.assertEqual(self.실행결과(), 37)
 
     def test_사용자ELF와ABI분리(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.каталог_значэнне / 'native')]))
         # карыстальнік ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.будаваць_крыніца('public class 시험 { public static int Выканаць() { return прылада_значэнне.포트읽기(1); } }',
-                    {'прылада_значэнне': 'public class прылада_значэнне { public static native int 포트읽기(int значэнне); }'}, 성공=False, мэтавы_паказчык='user')
+                    {'прылада_значэнне': 'public class прылада_значэнне { public static native int 포트읽기(int значэнне); }'}, поспех=False, мэтавы_паказчык='user')
 
     def test_내보내기검증(self):
         КРЫНІЦА = 'public class 시험 { public static int Выканаць() { return 0; } static int 호출(int значэнне) { return значэнне; } }'
         self.будаваць_крыніца(КРЫНІЦА, мэтавы_паказчык='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.каталог_значэнне / 'native')]))
-        self.будаваць_крыніца(КРЫНІЦА, 성공=False, 내보냄='bad;name=시험.호출')
-        self.будаваць_крыніца(КРЫНІЦА, 성공=False, 내보냄='missing=시험.없음')
+        self.будаваць_крыніца(КРЫНІЦА, поспех=False, 내보냄='bad;name=시험.호출')
+        self.будаваць_крыніца(КРЫНІЦА, поспех=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

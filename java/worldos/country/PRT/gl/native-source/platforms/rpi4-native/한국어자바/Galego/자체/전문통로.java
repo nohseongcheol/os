@@ -5,7 +5,7 @@ package Galego.자체;
 public final class 전문통로 {
     private final java.net.DatagramSocket 표준종단;
     private 전문통로(int número_do_porto) throws E_S_excepción {
-        try { 표준종단 = 통신.Abrir(número_do_porto);
+        try { 표준종단 = comunicación.Abrir(número_do_porto);
         } catch (java.io.IOException ERRO) { throw CONVERTER_excepción.E_S(ERRO); }
         catch (RuntimeException ERRO) { throw CONVERTER_excepción.executar_comando(ERRO); }
     }
@@ -15,21 +15,21 @@ public final class 전문통로 {
         catch (RuntimeException ERRO) { throw CONVERTER_excepción.executar_comando(ERRO); }
     }
     public void enviar(String ENDEREZO, int número_do_porto, String datos) throws E_S_excepción {
-        try { 통신.enviar(표준종단, ENDEREZO, número_do_porto, datos);
+        try { comunicación.enviar(표준종단, ENDEREZO, número_do_porto, datos);
         } catch (java.io.IOException ERRO) { throw CONVERTER_excepción.E_S(ERRO); }
         catch (RuntimeException ERRO) { throw CONVERTER_excepción.executar_comando(ERRO); }
     }
     public String 받기() throws E_S_excepción {
-        try { return 통신.받기(표준종단);
+        try { return comunicación.받기(표준종단);
         } catch (java.io.IOException ERRO) { throw CONVERTER_excepción.E_S(ERRO); }
         catch (RuntimeException ERRO) { throw CONVERTER_excepción.executar_comando(ERRO); }
     }
-    public void TIMEOUT(int 밀리초) throws E_S_excepción {
-        try { 통신.TIMEOUT(표준종단, 밀리초);
+    public void TIMEOUT(int milisegundo) throws E_S_excepción {
+        try { comunicación.TIMEOUT(표준종단, milisegundo);
         } catch (java.io.IOException ERRO) { throw CONVERTER_excepción.E_S(ERRO); }
         catch (RuntimeException ERRO) { throw CONVERTER_excepción.executar_comando(ERRO); }
     }
     public int número_do_porto() { return 표준종단.getLocalPort(); }
     public boolean 닫힘() { return 표준종단.isClosed(); }
-    public void Pechar() { 통신.Pechar(표준종단); }
+    public void Pechar() { comunicación.Pechar(표준종단); }
 }

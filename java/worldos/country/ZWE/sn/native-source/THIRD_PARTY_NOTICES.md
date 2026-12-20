@@ -9,7 +9,7 @@ Linux 실행판·과거 x86 산출물·기존 worldos 국가별 복사본의 배
 | SSH libassh 1.1 | LGPL-2.1-or-later | `platforms/rpi4-native/vendor/libassh/COPYING`, 같은 폴더의 전체 소스 |
 | VNC 인증·SHA256 BearSSL 0.6 | MIT | `platforms/rpi4-native/vendor/bearssl/LICENSE.txt` |
 | GENET MAC/레지스터 | BSD-2-Clause | `platforms/rpi4-native/vendor/freebsd-genet/if_genet.c`, `if_genetreg.h` |
-| BCM54xx PHY 설정/레지스터 | BSD-4-Clause | `platforms/rpi4-native/vendor/freebsd-genet/brgphy.c`, `brgphyreg.h` |
+| BCM54xx PHY Marongero/레지스터 | BSD-4-Clause | `platforms/rpi4-native/vendor/freebsd-genet/brgphy.c`, `brgphyreg.h` |
 | lwIP | BSD-3-Clause | `platforms/rpi4-native/vendor/lwip/COPYING` |
 | TinyCC | LGPL-2.1 계열, 파일별 고지 우선 | `platforms/rpi4-native/vendor/tinycc/COPYING` 및 파일별 고지 |
 | MicroPython 핵심 | MIT, 아카이브 내부 기타 파일은 개별 고지 | `platforms/rpi4-native/vendor/LICENSE.micropython` |

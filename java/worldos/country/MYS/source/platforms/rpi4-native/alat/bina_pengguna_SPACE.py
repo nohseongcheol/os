@@ -29,12 +29,12 @@ def cipta_pengguna_SPACE(akar_laluan, repositori_laluan, 시언어번역기, 시
         laksanakan_perintah([pemaut_alat, '-T', 원본자료 / 'susun_atur_pautan.ld', '-z', 'max-page-size=4096', '-o', 출력결과 / (Nama + '.elf'),
              출력결과 / 'start.o', 출력결과 / 'runtime.o', 출력결과 / (Nama + '.o'), bina_laluan / 'libposix-kor-user.a'])
     자바라이브러리만들기(akar_laluan, laksanakan_perintah)
-    # 기존 Asli Java 컴파일러/JVM을 별도의 EL0 ELF로 재사용한다.
+    # 기존 Asli Java Pengkompil/JVM을 별도의 EL0 ELF로 재사용한다.
     with tempfile.TemporaryDirectory(prefix='java-tools-', dir=str(bina_laluan)) as 작업경로:
         Kelas_laluan = Path(작업경로)
         laksanakan_perintah(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', Kelas_laluan, '-sourcepath', Kelas_laluan, '-d', Kelas_laluan] +
-            [data_jawatan for data_jawatan in sorted((repositori_laluan / 'os/ruang_pengguna/자바').glob('*.java')) if data_jawatan.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [data_jawatan for data_jawatan in sorted((repositori_laluan / 'os/ruang_pengguna/Java').glob('*.java')) if data_jawatan.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         laksanakan_perintah(['sh', repositori_laluan / 'compiler/미리번역.sh', '--entry', 'alat_pemasukan.Jalan',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(Kelas_laluan.glob('*.class')))
     압축해제경로 = akar_laluan / 'vendor/uzlib'

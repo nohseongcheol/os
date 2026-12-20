@@ -2,7 +2,7 @@
 package 한국어.자체;
 /** 자체 JVM과 커널의 উইণ্ড 관리 기능에 직접 연결되는 উইণ্ড. */
 public final class উইণ্ড extends 화면구성요소 {
-    public উইণ্ড(String উইণ্ড_শিৰোনাম, int 폭, int 높이) {
+    public উইণ্ড(String উইণ্ড_শিৰোনাম, int 폭, int উচ্চতা) {
         throw new 상태예외("자체 JVM의 한국어 উইণ্ড সৃষ্টি_কৰক 기능이 필요합니다.");
     }
     public native void যোগ_কৰক_উপাদান(화면구성요소 উপাদান_মান);

@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java klas_baha 파일에서 독립 ARM64 커널용 C 원문을 만든다. esasy JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Terjime_säwlik extends RuntimeException {
-        Terjime_säwlik(String 설명) { super(설명); }
+        Terjime_säwlik(String Düşündiriş) { super(Düşündiriş); }
     }
     static final class maglumat_okyjy {
         final byte[] maglumat;
@@ -17,7 +17,7 @@ public final class 기계어미리번역 {
         maglumat_okyjy(byte[] 입력자료) { maglumat = 입력자료; }
         byte[] Oka(int dowamlylyk_baha) {
             if (dowamlylyk_baha < 0 || dowamlylyk_baha > maglumat.length - 위치) throw new Terjime_säwlik("잘린 klas_baha 또는 buýruk maglumat");
-            byte[] 결과 = Arrays.copyOfRange(maglumat, 위치, 위치 + dowamlylyk_baha); 위치 += dowamlylyk_baha; return 결과;
+            byte[] netije = Arrays.copyOfRange(maglumat, 위치, 위치 + dowamlylyk_baha); 위치 += dowamlylyk_baha; return netije;
         }
         int 한바이트() { if (위치 >= maglumat.length) throw new Terjime_säwlik("잘린 buýruk maglumat"); return maglumat[위치++] & 255; }
         int 두바이트() { return (한바이트() << 8) | 한바이트(); }
@@ -94,21 +94,21 @@ public final class 기계어미리번역 {
             return new usul_Salgylanma(klas_at(goşa_bol_baha[0]), 문자(at_goşa_bol[0]), 문자(at_goşa_bol[1]));
         }
         Map<String, byte[]> 속성읽기(maglumat_okyjy okyjy_baha) {
-            Map<String, byte[]> 결과 = new LinkedHashMap<>();
+            Map<String, byte[]> netije = new LinkedHashMap<>();
             int 개수 = okyjy_baha.두바이트();
             for (int 순번 = 0; 순번 < 개수; 순번++) {
                 String alamat_at = 문자(okyjy_baha.두바이트()); byte[] baha = okyjy_baha.Oka(okyjy_baha.네바이트());
-                if (결과.put(alamat_at, baha) != null) throw new Terjime_säwlik("겹친 alamat_baha: " + alamat_at);
+                if (netije.put(alamat_at, baha) != null) throw new Terjime_säwlik("겹친 alamat_baha: " + alamat_at);
             }
-            return 결과;
+            return netije;
         }
         List<agza_maglumat> 멤버읽기(maglumat_okyjy okyjy_baha) {
-            List<agza_maglumat> 결과 = new ArrayList<>(); int 개수 = okyjy_baha.두바이트();
+            List<agza_maglumat> netije = new ArrayList<>(); int 개수 = okyjy_baha.두바이트();
             for (int 순번 = 0; 순번 < 개수; 순번++) {
                 int ygtyýarlylyk_girizmeklik = okyjy_baha.두바이트(); String usul_girizmeklik_at = 문자(okyjy_baha.두바이트()), 서술 = 문자(okyjy_baha.두바이트());
-                결과.add(new agza_maglumat(ygtyýarlylyk_girizmeklik, usul_girizmeklik_at, 서술, 속성읽기(okyjy_baha)));
+                netije.add(new agza_maglumat(ygtyýarlylyk_girizmeklik, usul_girizmeklik_at, 서술, 속성읽기(okyjy_baha)));
             }
-            return 결과;
+            return netije;
         }
     }
     static final class 함수형식 {
@@ -124,15 +124,15 @@ public final class 기계어미리번역 {
         }
     }
     static List<String> 형식읽기(String 서술) {
-        List<String> 결과 = new ArrayList<>();
+        List<String> netije = new ArrayList<>();
         String[] 허용형식 = {"Ljava/lang/String;", "[I", "I", "Z", "B", "C", "S", "V"};
         for (int 위치 = 0; 위치 < 서술.length();) {
             String saýlama_baha = null;
             for (String format_baha : 허용형식) if (서술.startsWith(format_baha, 위치)) { saýlama_baha = format_baha; break; }
             if (saýlama_baha == null) throw new Terjime_säwlik("지원하지 않는 maglumatlaryň_görnüşi: " + 서술);
-            결과.add(saýlama_baha); 위치 += saýlama_baha.length();
+            netije.add(saýlama_baha); 위치 += saýlama_baha.length();
         }
-        return 결과;
+        return netije;
     }
     static String nyşan(String 종류, String... 부분들) {
         try {
@@ -347,7 +347,7 @@ public final class 기계어미리번역 {
             String[] goşa_bol_baha = setir.split("\t"); at_tablisa.put(goşa_bol_baha[0], goşa_bol_baha[1]);
         }
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
-        Matcher 찾개 = 토막식.matcher(Çeşme); StringBuffer 결과 = new StringBuffer();
+        Matcher 찾개 = 토막식.matcher(Çeşme); StringBuffer netije = new StringBuffer();
         while (찾개.find()) {
             String Ad = 찾개.group(), 새이름 = Ad;
             if (!Ad.startsWith("//") && !Ad.startsWith("/*") && !Ad.startsWith("\"") && !Ad.startsWith("'") && !공개이름.contains(Ad)) {
@@ -360,9 +360,9 @@ public final class 기계어미리번역 {
                     새이름 = 표기.toString();
                 }
             }
-            찾개.appendReplacement(결과, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(netije, Matcher.quoteReplacement(새이름));
         }
-        찾개.appendTail(결과); return 결과.toString();
+        찾개.appendTail(netije); return netije.toString();
     }
     String 엑스함수본문(usul_Salgylanma FUNCTION_baha, agza_maglumat maglumat, Map<String,String> kompýuter_tablisa, String niýet) {
         String 표식 = nyşan("method", FUNCTION_baha.부분들());

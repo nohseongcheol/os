@@ -31,9 +31,9 @@ public final class mreža_gonilnik {
 
     static boolean ponastavi_VALUE() {
         naprava_VALUE.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int Zaženi = naprava_VALUE.밀리초();
+        int Zaženi = naprava_VALUE.milisekunda();
         while ((naprava_VALUE.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (naprava_VALUE.밀리초() - Zaženi > 100) return false;
+            if (naprava_VALUE.milisekunda() - Zaženi > 100) return false;
         sprejeti_sprejemati_prejeti_prejemati_položaj = 0; 송신칸 = 0;
         naprava_VALUE.입출력정수쓰기(입출력기준주소 + 0x30, naprava_VALUE.mreža_pomnilnik());
         for (int INDEX = 0; INDEX < 4; INDEX++) naprava_VALUE.입출력정수쓰기(입출력기준주소 + 0x20 + INDEX * 4, naprava_VALUE.mreža_pomnilnik() + 12288);
@@ -45,24 +45,24 @@ public final class mreža_gonilnik {
         return true;
     }
 
-    static int poslati(int[] podatki, int 길이) {
+    static int poslati(int[] podatki, int dolžina) {
         if (입출력기준주소 == 0) return -19;
-        if (길이 < 14 || 길이 > 1514) return -90;
+        if (dolžina < 14 || dolžina > 1514) return -90;
         int stanje_vrata = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int Zaženi = naprava_VALUE.밀리초();
+        int Zaženi = naprava_VALUE.milisekunda();
         while ((naprava_VALUE.입출력정수읽기(stanje_vrata) & 0x2000) == 0)
-            if (naprava_VALUE.밀리초() - Zaženi > 100) return -110;
-        int Velikost = 길이 < 60 ? 60 : 길이;
+            if (naprava_VALUE.milisekunda() - Zaženi > 100) return -110;
+        int Velikost = dolžina < 60 ? 60 : dolžina;
         for (int INDEX = 0; INDEX < Velikost; INDEX++)
-            naprava_VALUE.pisati_pomnilnik(naprava_VALUE.mreža_pomnilnik() + 12288 + INDEX, INDEX < 길이 ? podatki[INDEX] : 0);
+            naprava_VALUE.pisati_pomnilnik(naprava_VALUE.mreža_pomnilnik() + 12288 + INDEX, INDEX < dolžina ? podatki[INDEX] : 0);
         naprava_VALUE.입출력정수쓰기(stanje_vrata, Velikost | 0x00080000);
-        Zaženi = naprava_VALUE.밀리초();
+        Zaženi = naprava_VALUE.milisekunda();
         while ((naprava_VALUE.입출력정수읽기(stanje_vrata) & 0xe0008000) == 0)
-            if (naprava_VALUE.밀리초() - Zaženi > 100) return -110;
+            if (naprava_VALUE.milisekunda() - Zaženi > 100) return -110;
         if ((naprava_VALUE.입출력정수읽기(stanje_vrata) & 0x8000) == 0) { 오류수++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;
-        return 길이;
+        return dolžina;
     }
 
     static int sprejeti_sprejemati_prejeti_prejemati(int[] podatki) {
@@ -81,15 +81,15 @@ public final class mreža_gonilnik {
             if (!ponastavi_VALUE()) 입출력기준주소 = 0;
             return 0;
         }
-        int 길이 = Velikost - 4;
+        int dolžina = Velikost - 4;
         if ((stanje_VALUE & 1) != 0) {
-            for (int INDEX = 0; INDEX < 길이; INDEX++) podatki[INDEX] = naprava_VALUE.기억읽기(머리 + 4 + INDEX);
+            for (int INDEX = 0; INDEX < dolžina; INDEX++) podatki[INDEX] = naprava_VALUE.기억읽기(머리 + 4 + INDEX);
             sprejeti_sprejemati_prejeti_prejemati_COUNT++;
-        } else { 길이 = 0; 오류수++; }
+        } else { dolžina = 0; 오류수++; }
         sprejeti_sprejemati_prejeti_prejemati_položaj = (sprejeti_sprejemati_prejeti_prejemati_položaj + Velikost + 4 + 3) & ~3;
         sprejeti_sprejemati_prejeti_prejemati_položaj &= 8191;
         naprava_VALUE.입출력짧은수쓰기(입출력기준주소 + 0x38, (sprejeti_sprejemati_prejeti_prejemati_položaj - 16) & 65535);
         naprava_VALUE.입출력짧은수쓰기(입출력기준주소 + 0x3e, 0x000f);
-        return 길이;
+        return dolžina;
     }
 }

@@ -4,7 +4,7 @@ public final class isihumushi_miyalelo_uhlelo_miyalelo {
     static int[] umthombo = new int[4 * 4096], 종류 = new int[4 * 128], Sebenzisa = new int[4 * 128], 끝 = new int[4 * 128];
     static int[] 변수이름 = new int[16 * 32], 변수값 = new int[16 * 256], 이름길이 = new int[16], inani_ubude = new int[16];
     static int[] uhlelosiluleko_inani = new int[4 * 16384];
-    static int isimo_inani, 깊이, 쓴수;
+    static int isimo_inani, Ukujula, 쓴수;
     static boolean 연결중, uhlelosiluleko_yekisa, iselulo_iphutha;
     static boolean igama_uhlamvusimo(int ikhodi_yohlamvu) { return ikhodi_yohlamvu >= 'a' && ikhodi_yohlamvu <= 'z' || ikhodi_yohlamvu >= 'A' && ikhodi_yohlamvu <= 'Z' || ikhodi_yohlamvu == '_' || ikhodi_yohlamvu >= 128; }
     static boolean 이름뒤(int ikhodi_yohlamvu) { return igama_uhlamvusimo(ikhodi_yohlamvu) || ikhodi_yohlamvu >= '0' && ikhodi_yohlamvu <= '9'; }
@@ -136,7 +136,7 @@ public final class isihumushi_miyalelo_uhlelo_miyalelo {
                     명령해석기.토큰수 = 0; 쓴수 = 0; iselulo_iphutha = false;
                     for (int iluphu_thola_inkomba = 읽는자리; iluphu_thola_inkomba < 다음자리; iluphu_thola_inkomba++) {
                         int 자료종류 = 종류[중첩깊이 * 128 + iluphu_thola_inkomba];
-                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { Iphutha("입력 전환이 겹쳤습니다"); return; } 입력쪽 = ++iluphu_thola_inkomba; } else { if (출력쪽 >= 0) { Iphutha("출력 전환이 겹쳤습니다"); return; } 출력쪽 = ++iluphu_thola_inkomba; 출력방식 = 자료종류; } continue; }
+                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { Iphutha("Umfakela 전환이 겹쳤습니다"); return; } 입력쪽 = ++iluphu_thola_inkomba; } else { if (출력쪽 >= 0) { Iphutha("출력 전환이 겹쳤습니다"); return; } 출력쪽 = ++iluphu_thola_inkomba; 출력방식 = 자료종류; } continue; }
                         if (명령해석기.토큰수 == 32) { Iphutha("인수가 너무 많습니다"); return; }
                         int i_agumenti_thola_inkomba = 명령해석기.토큰수++; 명령해석기.시작점[i_agumenti_thola_inkomba] = 쓴수;
                         if (!Amagama_inani(iluphu_thola_inkomba, 중첩깊이)) return;
@@ -155,7 +155,7 @@ public final class isihumushi_miyalelo_uhlelo_miyalelo {
                         if (입출력바꿈 == 0) 셸입출력.입력파일 = 처리값; else 셸입출력.ifayela_yokukhipha = 처리값;
                     }
                     셸입출력.vumela_ingxoxo_nekhompiyutha = 중첩깊이 == 0 && 읽는자리 == 0 && 다음자리 == 총수;
-                    깊이 = 중첩깊이; 명령해석기.결과 = 0; 보드.입출력전환(1);
+                    Ukujula = 중첩깊이; 명령해석기.결과 = 0; 보드.입출력전환(1);
                     명령해석기.Umlayelo();
                     보드.터미널(3);
                     int 반환값 = 명령해석기.결과, Stream_iphutha = 셸입출력.ukwehluleka_inani;
@@ -171,8 +171,8 @@ public final class isihumushi_miyalelo_uhlelo_miyalelo {
         }
     }
     static void yenza_ifayela() {
-        if (명령해석기.토큰수 != 2 || 깊이 >= 3) { 명령해석기.결과 = 2; 단말.Bhala("사용법: sh Ihele (중첩 깊이 <= 3)\n"); return; }
-        int 중첩깊이 = 깊이 + 1, 처리값 = 명령해석기.Indlela_2(1); if (처리값 >= 0) 처리값 = inkumbulo_Amafayela.Vula(0);
+        if (명령해석기.토큰수 != 2 || Ukujula >= 3) { 명령해석기.결과 = 2; 단말.Bhala("사용법: sh Ihele (중첩 Ukujula <= 3)\n"); return; }
+        int 중첩깊이 = Ukujula + 1, 처리값 = 명령해석기.Indlela_2(1); if (처리값 >= 0) 처리값 = inkumbulo_Amafayela.Vula(0);
         if (처리값 < 0) { 명령해석기.Iphutha(처리값); return; }
         int 항목수 = 0, ibhayithi_imininingwane;
         while ((ibhayithi_imininingwane = inkumbulo_Amafayela.Funda(처리값)) != 256 && ibhayithi_imininingwane >= 0 && 항목수 < 16384) uhlelosiluleko_inani[중첩깊이 * 16384 + 항목수++] = ibhayithi_imininingwane;
@@ -182,6 +182,6 @@ public final class isihumushi_miyalelo_uhlelo_miyalelo {
             int 유효길이 = 끝자리 - 읽는자리; if (유효길이 > 0 && uhlelosiluleko_inani[중첩깊이 * 16384 + 끝자리 - 1] == 13) 유효길이--;
             yenza_umyalo(uhlelosiluleko_inani, 중첩깊이 * 16384 + 읽는자리, 유효길이, 중첩깊이); 읽는자리 = 끝자리 + 1;
         }
-        명령해석기.결과 = isimo_inani; uhlelosiluleko_yekisa = false; 깊이 = 중첩깊이 - 1;
+        명령해석기.결과 = isimo_inani; uhlelosiluleko_yekisa = false; Ukujula = 중첩깊이 - 1;
     }
 }

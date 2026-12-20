@@ -21,8 +21,8 @@ class OpenJDKPackaging(unittest.TestCase):
         self.assertEqual(result.returncode, expected, result.stdout + result.stderr)
         return result.stdout
 
-    def package(self, inputs, entry='예제.Main', extra=()):
-        output = self.root / '배포 գրացուցակ_արժեք' / 'ծրագիր_f5044b9b'
+    def package(self, inputs, entry='օրինակ.Main', extra=()):
+        output = self.root / 'Բաշխում գրացուցակ_արժեք' / 'ծրագիր_f5044b9b'
         self.run_command([sys.executable, COMPILER, '--target', 'openjdk', '--entry', entry,
                           '-o', output] + list(extra) + list(inputs))
         self.assertEqual(output.read_bytes()[:4], b'\x7fELF')
@@ -30,7 +30,7 @@ class OpenJDKPackaging(unittest.TestCase):
 
     def test_objects_lambdas_reflection_threads_resources_and_relocation(self):
         source = self.root / 'Main.java'
-        source.write_text('''package 예제;
+        source.write_text('''package օրինակ;
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.*;
 interface Number { double value(); }
@@ -38,7 +38,7 @@ class Base { protected long value = 42; }
 public class Main extends Base implements Number {
  public double value() { return value + 0.5; }
  public static void main(String[] args) throws Exception {
-  Number x = (Number)Class.forName("예제.Main").getConstructor().newInstance();
+  Number x = (Number)Class.forName("օրինակ.Main").getConstructor().newInstance();
   ExecutorService e = Executors.newSingleThreadExecutor();
   try {
    double v = e.submit(() -> x.value()).get();
@@ -53,8 +53,8 @@ public class Main extends Base implements Number {
         output = self.package([classes])
         moved = self.root / '다른 장소'
         output.parent.rename(moved)
-        actual = self.run_command([moved / output.name, '인수 $() `그대로`'])
-        self.assertEqual(actual.strip(), '한글😀:42.5:인수 $() `그대로`')
+        actual = self.run_command([moved / output.name, 'արգումենտ $() `그대로`'])
+        self.assertEqual(actual.strip(), '한글😀:42.5:արգումենտ $() `그대로`')
         metadata = json.loads((moved / (output.name + '.app') / 'jkoros-application.json').read_text())
         self.assertTrue(metadata['runtime_jvm'])
         self.assertFalse(metadata['bytecode_aot'])

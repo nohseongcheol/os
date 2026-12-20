@@ -10,7 +10,7 @@
     "source/Workspace.java",
     "source/SystemCalls.java"
   ],
-  "messages": "messages.properties",
+  "messages": "Tau_fakailoaga.properties",
   "examples": "directory",
   "posix": "posix-NIU/SystemCalls.h",
   "identifiers": {
@@ -41,7 +41,7 @@
     "label": "label",
     "line": "line",
     "load": "load",
-    "messages": "messages",
+    "messages": "Tau_fakailoaga",
     "mode": "mode",
     "name": "name",
     "open": "open",
@@ -74,6 +74,16 @@
     "workspace": "Workspace",
     "write": "write"
   },
+  "posix_identifiers": {
+    "open": "SystemCalls_open",
+    "read": "SystemCalls_read",
+    "write": "SystemCalls_write",
+    "close": "SystemCalls_close",
+    "seek": "seek",
+    "sync": "SystemCalls_sync",
+    "remove": "SystemCalls_remove",
+    "connect": "SystemCalls_connect"
+  },
   "untranslated": [
     "action",
     "address",
@@ -102,7 +112,6 @@
     "label",
     "line",
     "load",
-    "messages",
     "mode",
     "name",
     "open",

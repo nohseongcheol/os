@@ -34,7 +34,7 @@ def నడుపుము():
             기다리기(b'jkoros-native> ',0)
             షెల్('terminal');నిర్వాహకం_ఈవెంట్(.3)
             షెల్('mkdir first; cd first; export NAME=one')
-            పంపు('vi 첫째.py\n'.encode(),b'NORMAL')
+            పంపు('vi మొదటి.py\n'.encode(),b'NORMAL')
             పంపు('i값 = 21\nprint(మూల్యం * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             ముగించు_ఆఫ్_సెట్=time.monotonic()+3
@@ -42,22 +42,22 @@ def నడుపుము():
             పంపు(సత్వరమార్గం_మూల్యం(1),b'TERMINAL FOCUS 2');నిర్వాహకం_ఈవెంట్(.2)
             assert b'/\r\n' in షెల్('pwd')
             షెల్('export NAME=two')
-            పంపు('vi 둘째.txt\n'.encode(),b'NORMAL')
+            పంపు('vi రెండవ.txt\n'.encode(),b'NORMAL')
             పంపు('i두 번째 విండో\n'.encode(),b'INSERT')
             పంపు(క్లిక్_చెయండి_బటన్(180,12),b'TERMINAL FOCUS 1');నిర్వాహకం_ఈవెంట్(.2)
             ఆదేశం_మోడ్();పంపు(b':wq\r')
             assert b'one:/first' in షెల్('echo "$NAME:$PWD"')
-            assert 'మూల్యం = 21\r\nprint(మూల్యం * 2)'.encode() in షెల్('cat 첫째.py')
-            ప్రమాణం=షెల్('python 첫째.py');assert b'42\r\n' in ప్రమాణం,ప్రమాణం
+            assert 'మూల్యం = 21\r\nprint(మూల్యం * 2)'.encode() in షెల్('cat మొదటి.py')
+            ప్రమాణం=షెల్('python మొదటి.py');assert b'42\r\n' in ప్రమాణం,ప్రమాణం
             # Close the first shell with its actual title-bar X; second editor resumes.
             పంపు(క్లిక్_చెయండి_బటన్(560,63),b'TERMINAL FOCUS 2');నిర్వాహకం_ఈవెంట్(.2)
             ఆదేశం_మోడ్();పంపు(b':wq\r')
             assert b'two:/' in షెల్('echo "$NAME:$PWD"')
-            assert '두 번째 విండో'.encode() in షెల్('cat 둘째.txt')
+            assert '두 번째 విండో'.encode() in షెల్('cat రెండవ.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            పంపు('vi 둘째.txt\n'.encode(),b'NORMAL');పంపు(b'xu',b'NORMAL')
+            పంపు('vi రెండవ.txt\n'.encode(),b'NORMAL');పంపు(b'xu',b'NORMAL')
             పంపు(b'iX',b'INSERT');ఆదేశం_మోడ్();పంపు(b':q\r',b'Unsaved')
-            పంపు(b':q!\r');assert '두 번째 విండో'.encode() in షెల్('cat 둘째.txt')
+            పంపు(b':q!\r');assert '두 번째 విండో'.encode() in షెల్('cat రెండవ.txt')
             పంపు(సత్వరమార్గం_మూల్యం(1),b'TERMINAL FOCUS 1');నిర్వాహకం_ఈవెంట్(.2)
             పంపు(సత్వరమార్గం_మూల్యం(1),b'TERMINAL FOCUS 3');నిర్వాహకం_ఈవెంట్(.2)
             పంపు(సత్వరమార్గం_మూల్యం(1),b'TERMINAL FOCUS 4');నిర్వాహకం_ఈవెంట్(.2)

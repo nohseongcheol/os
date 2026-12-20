@@ -19,8 +19,8 @@ static mp_obj_t отварям_Файл_обект(size_t 개수, const mp_obj_t
 }
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, отварям_Файл_обект);
 
-mp_uint_t mp_hal_stdout_tx_strn(const char *Текст, size_t 길이) {
-    intptr_t РЕЗУЛТАТ = 사용자호출(1, 1, (uintptr_t)Текст, 길이, 0, 0, 0);
+mp_uint_t mp_hal_stdout_tx_strn(const char *Текст, size_t дължина) {
+    intptr_t РЕЗУЛТАТ = 사용자호출(1, 1, (uintptr_t)Текст, дължина, 0, 0, 0);
     return РЕЗУЛТАТ < 0 ? 0 : РЕЗУЛТАТ;
 }
 void mp_hal_stdout_tx_str(const char *низ_данни) { mp_hal_stdout_tx_strn(низ_данни, strlen(низ_данни)); }
@@ -92,3 +92,5 @@ int потребител_Старт(int 미사용값) {
     }
     mp_deinit(); return Състояние_стойност;
 }
+
+extern __typeof__(потребител_Старт) user_start __attribute__((alias("потребител_Старт")));

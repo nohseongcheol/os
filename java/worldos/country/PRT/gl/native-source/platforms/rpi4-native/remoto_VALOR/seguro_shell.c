@@ -26,20 +26,20 @@
 #include <string.h>
 extern uintptr_t 보드밀리초(void);
 extern uintptr_t 보드글자쓰기(uintptr_t);
-static struct assh_context_s *문맥;
+static struct assh_context_s *Contexto;
 static struct assh_session_s *conexión_e05f319b;
 static struct assh_channel_s *Canle_introdución;
 static int A_escoitar_extremo=-1,punto_VALOR=-1,인증됨,셸시작됨,comando_TIPO,finalizar_Estado=-1,닫을예정,inicio_erro,shell_Agardando;
 static uintptr_t conexión_hora,재접속시각,닫는시각;
-static unsigned char 입력줄[8192],출력줄[65536];
+static unsigned char Liña_de_entrada[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *Word_SMS,unsigned VALOR) {
     while(*Word_SMS)보드글자쓰기(*Word_SMS++);
     char díxito_VALOR[12];unsigned 수=0;do{díxito_VALOR[수++]='0'+VALOR%10;VALOR/=10;}while(VALOR);
     while(수)보드글자쓰기(díxito_VALOR[--수]);보드글자쓰기(10);
 }
-static assh_status_t 기억마련(void *datos,void **ENDEREZO,size_t Tamaño,enum assh_alloc_type_e 종류) {
-    (void)datos;(void)종류;
+static assh_status_t 기억마련(void *datos,void **ENDEREZO,size_t Tamaño,enum assh_alloc_type_e tipo) {
+    (void)datos;(void)tipo;
     if(!Tamaño){liberar_remoto(*ENDEREZO);*ENDEREZO=0;return ASSH_OK;}
     void *새주소=원격재할당(*ENDEREZO,Tamaño);
     if(!새주소)return ASSH_ERR_MEM;*ENDEREZO=새주소;return ASSH_OK;
@@ -48,8 +48,8 @@ static assh_status_t 난수준비(struct assh_context_s *datos,const struct assh
     (void)datos;(void)valor_de_inicio;unsigned char 시험[32];int RESULTANTE=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
     return RESULTANTE?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *datos,uint8_t *RESULTANTE,size_t duración_VALOR,uint_fast8_t 종류) {
-    (void)datos;(void)종류;if(duración_VALOR>65536)return ASSH_ERR_CRYPTO;
+static assh_status_t 난수받기(struct assh_context_s *datos,uint8_t *RESULTANTE,size_t duración_VALOR,uint_fast8_t tipo) {
+    (void)datos;(void)tipo;if(duración_VALOR>65536)return ASSH_ERR_CRYPTO;
     return 원격난수(RESULTANTE,duración_VALOR)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *datos){(void)datos;}
@@ -61,11 +61,11 @@ static void peche_conexión(void) {
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
 int 원격입력넣기(const unsigned char *datos,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=datos[순번];return 수;
+    if(수>sizeof(Liña_de_entrada)-입력수)return -11;
+    for(unsigned 순번=0;순번<수;순번++)Liña_de_entrada[(입력앞+입력수++)%sizeof(Liña_de_entrada)]=datos[순번];return 수;
 }
 int 원격입력(void) {
-    if(!입력수)return -1;int carácter_VALOR=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return carácter_VALOR;
+    if(!입력수)return -1;int carácter_VALOR=Liña_de_entrada[입력앞];입력앞=(입력앞+1)%sizeof(Liña_de_entrada);입력수--;return carácter_VALOR;
 }
 void 원격출력(unsigned char carácter_VALOR) {
     if(!셸시작됨||닫을예정)return;
@@ -78,8 +78,8 @@ uintptr_t Panel_finalizar_remoto_comando(uintptr_t Estado_VALOR){if(셸시작됨
 uintptr_t Panel_remoto_agarda(uintptr_t Estado_VALOR){shell_Agardando=Estado_VALOR!=0;return 0;}
 static int 셸준비(void) {
     if(A_escoitar_extremo>=0)return 0;
-    if(!문맥){
-        assh_status_t ERRO=assh_context_create(&문맥,ASSH_SERVER,기억마련,0,&난수기,0);
+    if(!Contexto){
+        assh_status_t ERRO=assh_context_create(&Contexto,ASSH_SERVER,기억마련,0,&난수기,0);
         if(ERRO)return -5;
         /* Explicit allowlist: no CBC, chacha20-poly1305, SHA1 MAC or compression.
          * Classic AES-CTR + HMAC-SHA256 avoids the affected Terrapin modes.
@@ -89,19 +89,19 @@ static int 셸준비(void) {
             &assh_sign_builtin_nistp256.algo_wk.algo,
             &assh_cipher_builtin_aes128_ctr.algo,
             &assh_mac_builtin_sha256.algo,&assh_compress_none.algo,0};
-        ERRO=assh_algo_register(문맥,ASSH_SAFETY_WEAK,방식);
-        if(!ERRO)ERRO=assh_service_register_va(문맥,&assh_service_userauth_server,&assh_service_connection,NULL);
+        ERRO=assh_algo_register(Contexto,ASSH_SAFETY_WEAK,방식);
+        if(!ERRO)ERRO=assh_service_register_va(Contexto,&assh_service_userauth_server,&assh_service_connection,NULL);
         const uint8_t *열쇠=dispositivo_Chave;
-        if(!ERRO)ERRO=assh_key_load(문맥,assh_context_keys(문맥),&assh_key_builtin_ecdsa_nist,
+        if(!ERRO)ERRO=assh_key_load(Contexto,assh_context_keys(Contexto),&assh_key_builtin_ecdsa_nist,
             ASSH_ALGO_SIGN,ASSH_KEY_FMT_PV_PEM_ASN1,&열쇠,sizeof(dispositivo_Chave));
-        if(ERRO){진단("SSH init error ",ERRO);assh_context_release(문맥);문맥=0;return -5;}
+        if(ERRO){진단("SSH init error ",ERRO);assh_context_release(Contexto);Contexto=0;return -5;}
     }
     int porto_VALOR=통신끝점만들기(1);if(porto_VALOR<0)return porto_VALOR;통신주소재사용(porto_VALOR);
     int RESULTANTE=망주소묶기(porto_VALOR,0,22);if(!RESULTANTE)RESULTANTE=연결기다리기(porto_VALOR);
     if(RESULTANTE<0){peche_Rede(porto_VALOR);return RESULTANTE;}A_escoitar_extremo=porto_VALOR;return 0;
 }
-uintptr_t Panel_vixilancia(uintptr_t 종류,uintptr_t Acción) {
-    if(종류==1)return(uint32_t)control_remoto_mostrar(Acción);
+uintptr_t Panel_vixilancia(uintptr_t tipo,uintptr_t Acción) {
+    if(tipo==1)return(uint32_t)control_remoto_mostrar(Acción);
     if(Acción==0){peche_conexión();if(A_escoitar_extremo>=0)peche_Rede(A_escoitar_extremo);A_escoitar_extremo=-1;return 0;}
     if(Acción==1){inicio_erro=셸준비();return(uint32_t)inicio_erro;}
     return(uint32_t)(A_escoitar_extremo>=0?1:inicio_erro);
@@ -137,7 +137,7 @@ static void agarradoira_solicitude(struct assh_event_request_s *Evento) {
         for(unsigned 순번=0;순번<duración_VALOR;순번++)if(!Orde[순번])return;
         comando_TIPO=1;
     }else if(!같은말(&Evento->type,"shell")||Evento->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<duración_VALOR+2)return;
+    if(sizeof(Liña_de_entrada)-입력수<duración_VALOR+2)return;
     const unsigned char 지움=21,끝=13;
     원격입력넣기(&지움,1);if(duración_VALOR)원격입력넣기(Orde,duración_VALOR);원격입력넣기(&끝,1);
     셸시작됨=1;Evento->reply=ASSH_CONNECTION_REPLY_SUCCESS;
@@ -148,7 +148,7 @@ void 원격살피기(void) {
     if(A_escoitar_extremo<0)return;
     uintptr_t AGORA_VALOR=보드밀리초();
     if(punto_VALOR<0){if(AGORA_VALOR<재접속시각)return;punto_VALOR=망연결받기(A_escoitar_extremo);if(punto_VALOR<0)return;
-        conexión_hora=AGORA_VALOR;assh_status_t ERRO=assh_session_create(문맥,&conexión_e05f319b);
+        conexión_hora=AGORA_VALOR;assh_status_t ERRO=assh_session_create(Contexto,&conexión_e05f319b);
         if(ERRO){conexión_e05f319b=0;진단("SSH session error ",ERRO);peche_conexión();return;}}
     if((!인증됨&&AGORA_VALOR-conexión_hora>30000)||닫을예정==2||(닫을예정&&AGORA_VALOR>=닫는시각)){peche_conexión();return;}
     if(Canle_introdución&&셸시작됨&&!닫을예정) {
@@ -187,8 +187,8 @@ void 원격살피기(void) {
             struct assh_event_userauth_server_password_s *datos=&Evento.userauth_server.password;
             if(같은말(&datos->username,"user")&&datos->password.size<=256&&!datos->new_password.size) {
                 unsigned char resumo_VALOR[32];remoto_resumo(datos->password.data,datos->password.size,resumo_VALOR);
-                unsigned 차이=0;for(unsigned 순번=0;순번<32;순번++)차이|=resumo_VALOR[순번]^shell_contrasinal_resumo[순번];memset(resumo_VALOR,0,32);
-                if(!차이)datos->result=ASSH_SERVER_PWSTATUS_SUCCESS;
+                unsigned diferenza=0;for(unsigned 순번=0;순번<32;순번++)diferenza|=resumo_VALOR[순번]^shell_contrasinal_resumo[순번];memset(resumo_VALOR,0,32);
+                if(!diferenza)datos->result=ASSH_SERVER_PWSTATUS_SUCCESS;
             }break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_SUCCESS: 인증됨=1;break;
@@ -203,7 +203,7 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *datos=&Evento.connection.channel_data;
             if(!셸시작됨||datos->ch!=Canle_introdución||datos->ext){desconectar_extremo=1;break;}
-            unsigned 수=datos->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
+            unsigned 수=datos->data.size;if(수>sizeof(Liña_de_entrada)-입력수)수=sizeof(Liña_de_entrada)-입력수;
             for(unsigned 순번=0;순번<수;순번++)if(datos->data.data[순번]==4){finalizar_Estado=0;수=순번;datos->transferred=datos->data.size;break;}
             원격입력넣기(datos->data.data,수);if(!datos->transferred)datos->transferred=수;
             if(!수&&finalizar_Estado<0)쉬기=1;

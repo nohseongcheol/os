@@ -11,7 +11,7 @@ def BIND_dalyvis():
     analizuoti_sintaksę_VALUE.add_argument('files', nargs='+', help='Pavadinimas_2=ELF경로')
     parametras_argumentas = analizuoti_sintaksę_VALUE.parse_args()
     if len(parametras_argumentas.files) > 32:
-        analizuoti_sintaksę_VALUE.error('programa_f5044b9b 최대 32개')
+        analizuoti_sintaksę_VALUE.error('programa_f5044b9b Maksimumas 32개')
     항목들 = []
     이름들 = set()
     for įrašas_VALUE in parametras_argumentas.files:

@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -19,7 +19,7 @@ public class 통합시험 {
         if (!stanje) throw new AssertionError(ime);
         System.out.println("PASS " + ime);
     }
-    public static void main(String[] 인수) throws Exception {
+    public static void main(String[] Argumenti) throws Exception {
         String SMS = "한글 日本語 العربية हिन्दी 😀";
         Path Store_VALUE = Path.of(System.getProperty("user.home"), "provera_valjanosti_podaci.txt");
         Datoteka.쓰기(Store_VALUE, SMS);
@@ -47,18 +47,18 @@ public class 통합시험 {
                     소켓.getOutputStream().write(telo_teksta);
                 } catch (IOException greška) { throw new UncheckedIOException(greška); }
             });
-            verifikovati(통신.TAKE_VALUE(URI.create("http://127.0.0.1:" + server_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(SMS), "HTTP_TCP");
+            verifikovati(komunikacija.TAKE_VALUE(URI.create("http://127.0.0.1:" + server_VALUE.getLocalPort()), Duration.ofSeconds(30)).body().equals(SMS), "HTTP_TCP");
             odgovor.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         verifikovati(new ProcessBuilder("/bin/echo", "Proces_VALUE").start().waitFor() == 0, "PROCESS");
-        if (인수.length > 0 && 인수[0].equals("gui")) {
+        if (Argumenti.length > 0 && Argumenti[0].equals("gui")) {
             SwingUtilities.invokeAndWait(() -> {
                 Font font_VALUE = new Font("Dialog", Font.PLAIN, 18);
                 verifikovati(font_VALUE.canDisplayUpTo("한글日本語") == -1, "CJK_FONT");
                 verifikovati(font_VALUE.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea polje_za_uređivanje = new JTextArea(SMS);
                 polje_za_uređivanje.setFont(font_VALUE);
-                JFrame prozor = 화면.prozor("그래픽 potvrditi", polje_za_uređivanje, 800, 240);
+                JFrame prozor = Ekran.prozor("그래픽 potvrditi", polje_za_uređivanje, 800, 240);
                 BufferedImage crtež_VALUE = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = crtež_VALUE.createGraphics();
                 prozor.paint(붓); 붓.dispose();

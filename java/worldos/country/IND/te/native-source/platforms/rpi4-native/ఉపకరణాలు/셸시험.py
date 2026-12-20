@@ -72,11 +72,11 @@ def నడుపుము():
             షెల్('echo recovered | wc -c','10\n')
             షెల్("python -c 'import jkoros; print(jkoros.read("+'"/작업/అనువర్తనం_f5044b9b.txt"'+"))'",'456','exit 0')
             షెల్('cd /; javac Hello.java','Compiled:','exit 0')
-            షెల్('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in దస్త్రం('/작업/자바.txt')
+            షెల్('java Hello > /작업/జావా.txt'); assert '안녕하세요'.encode() in దస్త్రం('/작업/జావా.txt')
             షెల్('cd 작업; echo "echo script > 실행결과" > ఆదేశము.sh; echo "false || echo recovered >> 실행결과" >> ఆదేశము.sh; sh ఆదేశము.sh')
             assert దస్త్రం('실행결과')==b'script\nrecovered\n'
             షెల్('rm 실행결과; echo "exit 7" > నిష్క్రమణ_అనువర్తనం.sh; sh నిష్క్రమణ_అనువర్తనం.sh; echo $?','7\n')
-            షెల్('rm నిష్క్రమణ_అనువర్తనం.sh ఆదేశము.sh అనువర్తనం_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            షెల్('rm నిష్క్రమణ_అనువర్తనం.sh ఆదేశము.sh అనువర్తనం_f5044b9b.txt జావా.txt 인사.txt; cd /; rmdir 작업')
             నిర్ధారణ_నివేదిక['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             షెల్('echo history-proof','history-proof')
             ప్రమాణం=పంపు(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert ప్రమాణం.count('history-proof')>=2, ప్రమాణం

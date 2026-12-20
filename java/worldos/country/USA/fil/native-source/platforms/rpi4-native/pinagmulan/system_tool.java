@@ -74,9 +74,9 @@ public final class system_tool {
         }
         단말.sumulat("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
-    static boolean maghintay_katayuan(int 밀리초) {
-        int run=board.밀리초();
-        while(board.밀리초()-run<밀리초) {
+    static boolean maghintay_katayuan(int milisegundo) {
+        int run=board.milisegundo();
+        while(board.milisegundo()-run<milisegundo) {
             if(셸입출력.information_technology_tumutugon_interactive()!=0){int karakter_VALUE=board.직렬읽기();if(karakter_VALUE==3 || karakter_VALUE=='q' || karakter_VALUE=='Q' || karakter_VALUE==27 || karakter_VALUE==-4096)return false;}
             board.YIELD_CPU();
         }
@@ -87,7 +87,7 @@ public final class system_tool {
         for(int posisyon_INDEX=1;posisyon_INDEX<item_COUNT();posisyon_INDEX++) {
             if(같음(posisyon_INDEX,"-c")){횟수=digit_VALUE(++posisyon_INDEX,100);if(횟수<1){pagpalya_VALUE("ping: -c 1..100");return;}}
             else if(같음(posisyon_INDEX,"-W")){제한=digit_VALUE(++posisyon_INDEX,10);if(제한<1){pagpalya_VALUE("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(layunin<0)layunin=posisyon_INDEX;else{pagpalya_VALUE("사용법: ping [-c 횟수] [-W 초] IPv4");return;}
+            else if(layunin<0)layunin=posisyon_INDEX;else{pagpalya_VALUE("사용법: ping [-c 횟수] [-W segundo] IPv4");return;}
         }
         if(layunin<0 || !주소읽기(layunin)){pagpalya_VALUE("ping: an IPv4 address is required (DNS is not configured)");return;}
         int email=email_VALUE, 보낸수=0, RECEIVED_COUNT=0, 누적=0, 최솟값=100000, 최댓값=0;
@@ -96,8 +96,8 @@ public final class system_tool {
         for(int pagkakasunud_sunod_VALUE=1;pagkakasunud_sunod_VALUE<=횟수 && 계속;pagkakasunud_sunod_VALUE++) {
             int 처리값=board.응답보내기(email,pagkakasunud_sunod_VALUE);
             if(처리값<0){error(처리값);break;}보낸수++;
-            int run=board.밀리초();
-            while(board.응답읽기(0)==-11 && board.밀리초()-run<제한)if(!maghintay_katayuan(1)){계속=false;break;}
+            int run=board.milisegundo();
+            while(board.응답읽기(0)==-11 && board.milisegundo()-run<제한)if(!maghintay_katayuan(1)){계속=false;break;}
             if(!계속)break;
             if(board.응답읽기(0)==0){
                 int TIME_VALUE=board.응답읽기(1);RECEIVED_COUNT++;누적+=TIME_VALUE;if(TIME_VALUE<최솟값)최솟값=TIME_VALUE;if(TIME_VALUE>최댓값)최댓값=TIME_VALUE;
@@ -109,7 +109,7 @@ public final class system_tool {
         if(RECEIVED_COUNT>0){단말.sumulat("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/RECEIVED_COUNT);단말.문자('/');단말.수(최댓값);단말.sumulat(" ms\n");}
         명령해석기.sukat=계속?(RECEIVED_COUNT==0?1:0):130;
     }
-    static void ipakita_Aktibidad() { 단말.sumulat("up ");단말.수(board.밀리초()/1000);단말.sumulat(" seconds\n"); }
+    static void ipakita_Aktibidad() { 단말.sumulat("up ");단말.수(board.milisegundo()/1000);단말.sumulat(" seconds\n"); }
     static void ipakita_Memory() {
         수항목("ARM RAM KiB (firmware): ",board.query_system(0,0));
         수항목("Kernel image+BSS+stack KiB: ",board.query_system(1,0));
@@ -123,7 +123,7 @@ public final class system_tool {
     }
     static void ipakita_Tasks() {
         단말.sumulat("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.sumulat("1 - RUN - - ");단말.수(board.밀리초());단말.sumulat(" kernel/shell\n");
+        단말.sumulat("1 - RUN - - ");단말.수(board.milisegundo());단말.sumulat(" kernel/shell\n");
         for(int INDEX=1;INDEX<3;INDEX++)if(board.gawain_katayuan(INDEX)>0){단말.수(INDEX+1);단말.sumulat(" - READY 64 - - kernel-task\n");}
         for(int INDEX=0;INDEX<4;INDEX++){
             int katayuan_VALUE=board.query_system(20,INDEX);if(katayuan_VALUE==0)continue;

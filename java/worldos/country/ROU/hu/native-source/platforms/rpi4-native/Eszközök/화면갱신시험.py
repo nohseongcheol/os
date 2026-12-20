@@ -9,7 +9,7 @@ import subprocess
 teendő_gyök = Path(__file__).resolve().parents[1]
 
 def Futtatás():
-    forrás_Files = ['시험/화면갱신.c', 'gép/화면그림.c', 'gép/Terminál.c', 'gép/widget.c']
+    forrás_Files = ['Tesztek/화면갱신.c', 'gép/화면그림.c', 'gép/Terminál.c', 'gép/widget.c']
     검증원문들 = forrás_Files + ['FORRÁS/화면합성.java', 'FORRÁS/fal.java', '../../compiler/자바도구/기계어미리번역.java']
     cél_ÉRTÉK = teendő_gyök/'build/verification/redraw'; cél_ÉRTÉK.mkdir(parents=True, exist_ok=True)
     LOG_REKORD = {'passed': False, 'test_environment': 'host CPU, Java AOT framebuffer composition and native terminal/widgets with memory framebuffer',

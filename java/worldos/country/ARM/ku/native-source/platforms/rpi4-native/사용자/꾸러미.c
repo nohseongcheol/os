@@ -9,15 +9,15 @@ static char 시작클래스[256];
 static unsigned 두바이트읽기(unsigned 현재위치) { return 압축꾸러미[현재위치] | 압축꾸러미[현재위치+1] << 8; }
 static uint32_t 네바이트읽기(unsigned 현재위치) { return 두바이트읽기(현재위치) | (uint32_t)두바이트읽기(현재위치+2) << 16; }
 static int 범위(unsigned 현재위치, unsigned 개수, unsigned 한도) { return 현재위치 <= 한도 && 개수 <= 한도-현재위치; }
-static size_t 길이(const char *문자열값) { size_t 개수=0; while(문자열값[개수]) 개수++; return 개수; }
+static size_t dirêjahî(const char *문자열값) { size_t 개수=0; while(문자열값[개수]) 개수++; return 개수; }
 static int 같음(const unsigned char *첫째값, const unsigned char *둘째값, unsigned 개수) { for(unsigned 순번=0;순번<개수;순번++)if(첫째값[순번]!=둘째값[순번])return 0;return 1; }
 static int 파일끝(void *미사용값) { (void)미사용값; return -1; }
 static int 속성값(const char *줄,unsigned 사용량,int *진입점있음) {
     if(사용량>=12 && 같음((const unsigned char*)줄,(const unsigned char*)"Class-Path: ",12))return -95;
     if(사용량>=12 && 같음((const unsigned char*)줄,(const unsigned char*)"Main-Class: ",12)) {
-        unsigned 값=사용량-12;if(*진입점있음||!값||값>=sizeof(시작클래스))return -8;
-        for(unsigned 순번=0;순번<값;순번++){unsigned char 문자값=줄[12+순번];if(문자값<=32||문자값=='/'||문자값=='\\')return -8;시작클래스[순번]=문자값;}
-        시작클래스[값]=0;*진입점있음=1;
+        unsigned Nirx=사용량-12;if(*진입점있음||!Nirx||Nirx>=sizeof(시작클래스))return -8;
+        for(unsigned 순번=0;순번<Nirx;순번++){unsigned char 문자값=줄[12+순번];if(문자값<=32||문자값=='/'||문자값=='\\')return -8;시작클래스[순번]=문자값;}
+        시작클래스[Nirx]=0;*진입점있음=1;
     }
     return 0;
 }
@@ -45,7 +45,7 @@ static int 구성원(unsigned 현재위치, unsigned char *결과자료, unsigne
     return 해제크기;
 }
 int 꾸러미읽기(const char *Nav, unsigned char *결과자료, unsigned 수용량) {
-    if(!항목들)return -2;unsigned 개수=길이(Nav),현재위치=중앙목록;
+    if(!항목들)return -2;unsigned 개수=dirêjahî(Nav),현재위치=중앙목록;
     for(unsigned 순번=0;순번<항목들;순번++) {
         unsigned 이름길이=두바이트읽기(현재위치+28);
         if(이름길이==개수 && 같음(압축꾸러미+현재위치+46,(const unsigned char*)Nav,개수))return 구성원(현재위치,결과자료,수용량);
@@ -94,3 +94,7 @@ int 꾸러미열기(const char *파일이름) {
     int 결과=속성값(논리크기,사용량,&진입점있음);if(결과)return 결과;
     return 진입점있음?0:-8;
 }
+
+extern __typeof__(꾸러미열기) jar_open __attribute__((alias("꾸러미열기")));
+extern __typeof__(꾸러미읽기) jar_read __attribute__((alias("꾸러미읽기")));
+extern __typeof__(꾸러미진입클래스) jar_main __attribute__((alias("꾸러미진입클래스")));

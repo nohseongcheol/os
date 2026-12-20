@@ -205,7 +205,7 @@ def run():
         for hindi_tama_VALUE in ('0x0', '639x480', '1920x1081', '1921x1080', '1920*1080'):
             sukat = subprocess.run(['python3', str(Project_root/'Mga_Tool/Mag_execute_utos.py'), '--resolution', hindi_tama_VALUE], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             assert sukat.returncode == 2 and b'--resolution' in sukat.stderr
-        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(sukat_path), str(Project_root/'시험/자바/스윙시험.java')])
+        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(sukat_path), str(Project_root/'시험/Java/스윙시험.java')])
         for 너비, 높이 in ((1920,1080), (1280,720), (640,480)):
             해상도시험(너비, 높이, sukat_path); LOG_hanay['resolutions'].append([너비, 높이])
         LOG_hanay.update(passed=True, linux_loaded=False, physical_board_tested=False,

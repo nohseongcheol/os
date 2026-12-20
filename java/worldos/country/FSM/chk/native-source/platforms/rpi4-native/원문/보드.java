@@ -3,7 +3,7 @@
 public final class 보드 {
     public static native int 표시화소읽기(int 가로, int 세로);
     public static native void 표시화소쓰기(int 가로, int 세로, int 색);
-    public static native int 원격제어(int 종류, int 동작);
+    public static native int 원격제어(int 종류, int föfför);
     public static native void 원격명령끝(int 상태);
     public static native void 원격대기(int 상태);
     public static native void 직렬쓰기(int 값);
@@ -25,12 +25,12 @@ public final class 보드 {
     public static native int 사용자파일실행();
     public static native int 리눅스파일실행();
     public static native int 인수바이트(int 번호, int 위치, int 값);
-    public static native int 터미널(int 동작);
-    public static native int 사용자제어(int 동작);
-    public static native void 입출력전환(int 동작);
-    public static native int 파일전송서비스(int 동작);
+    public static native int 터미널(int föfför);
+    public static native int 사용자제어(int föfför);
+    public static native void 입출력전환(int föfför);
+    public static native int 파일전송서비스(int föfför);
     public static native int 망상태(int 항목, int 번호);
-    public static native int 망설정(int 동작, int 주소, int 가림, int 관문);
+    public static native int 망설정(int föfför, int 주소, int 가림, int 관문);
     public static native int 응답보내기(int 주소, int 순서);
     public static native int 응답읽기(int 항목);
     public static native int 체계조회(int 항목, int 번호);

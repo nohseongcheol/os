@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 프레임버퍼 위의 작은 végrehajt_parancs 화면. 입력은 UART의 TAB/ENTER/Q를 사용한다.
+/** 프레임버퍼 위의 작은 végrehajt_parancs képernyő. 입력은 UART의 TAB/ENTER/Q를 사용한다.
  * saját 5x7 영문 글꼴의 제한된 UI이며 Swing, USB HID, 한글 입력기는 아니다.
  */
 public final class Asztal {
@@ -17,16 +17,16 @@ public final class Asztal {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int számjegy_ÉRTÉK(int karakter_ÉRTÉK) { return karakter_ÉRTÉK <= '9' ? karakter_ÉRTÉK - '0' : karakter_ÉRTÉK - 'A' + 10; }
-    static void Szöveg(int 가로, int szektor_pozíció, String Tartalom_ÉRTÉK, int 색) {
+    static void Szöveg(int 가로, int szektor_pozíció, String Tartalom_ÉRTÉK, int szín) {
         for (int karakter_ÉRTÉK = 0; karakter_ÉRTÉK < Tartalom_ÉRTÉK.length(); karakter_ÉRTÉK++) {
             int 찾음 = -1;
-            for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == Tartalom_ÉRTÉK.charAt(karakter_ÉRTÉK)) 찾음 = 후보;
+            for (int jelölt = 0; jelölt < 문자들.length(); jelölt++) if (문자들.charAt(jelölt) == Tartalom_ÉRTÉK.charAt(karakter_ÉRTÉK)) 찾음 = jelölt;
             if (찾음 < 0) continue;
             for (int SOR_ÉRTÉK = 0; SOR_ÉRTÉK < 7; SOR_ÉRTÉK++) {
                 int Pozíció = 찾음 * 14 + SOR_ÉRTÉK * 2;
                 int bit_ÉRTÉK = számjegy_ÉRTÉK(모양들.charAt(Pozíció)) * 16 + számjegy_ÉRTÉK(모양들.charAt(Pozíció + 1));
                 for (int OSZLOP_ÉRTÉK = 0; OSZLOP_ÉRTÉK < 5; OSZLOP_ÉRTÉK++) if ((bit_ÉRTÉK & (16 >> OSZLOP_ÉRTÉK)) != 0)
-                    kernel.téglalap(가로 + karakter_ÉRTÉK * 12 + OSZLOP_ÉRTÉK * 2, szektor_pozíció + SOR_ÉRTÉK * 2, 2, 2, 색);
+                    kernel.téglalap(가로 + karakter_ÉRTÉK * 12 + OSZLOP_ÉRTÉK * 2, szektor_pozíció + SOR_ÉRTÉK * 2, 2, 2, szín);
             }
         }
     }
@@ -43,36 +43,36 @@ public final class Asztal {
         Szöveg(52, 420, "TAB SELECT  ENTER RUN  Q EXIT", 0x302018);
     }
     public static void végrehajt_parancs() {
-        if (fal.화면준비() == 0) { 단말.Írás("GUI unavailable\n"); return; }
+        if (fal.화면준비() == 0) { terminál.Írás("GUI unavailable\n"); return; }
         int kijelölés_ÉRTÉK = 0;
         String Állapot_ÉRTÉK = "READY";
-        boolean Előző_sor = 명령해석기.Előző_sor;
+        boolean Előző_sor = keretprogram.Előző_sor;
         그리기(kijelölés_ÉRTÉK, Állapot_ÉRTÉK);
-        단말.Írás("GUI READY: UART TAB selects, ENTER runs, Q exits\n");
+        terminál.Írás("GUI READY: UART TAB selects, ENTER runs, Q exits\n");
         while (true) {
             int bevitel_ÉRTÉK = fal.직렬읽기();
             if (bevitel_ÉRTÉK < 0) { fal.HOZAM_CPU(); continue; }
             if (bevitel_ÉRTÉK == 10 && Előző_sor) { Előző_sor = false; continue; }
             Előző_sor = bevitel_ÉRTÉK == 13;
             if (bevitel_ÉRTÉK >= '1' && bevitel_ÉRTÉK <= '5') { kijelölés_ÉRTÉK = bevitel_ÉRTÉK - '1'; bevitel_ÉRTÉK = 13; }
-            if (bevitel_ÉRTÉK == 't' || bevitel_ÉRTÉK == 'T') { 명령해석기.Terminál(false); return; }
+            if (bevitel_ÉRTÉK == 't' || bevitel_ÉRTÉK == 'T') { keretprogram.Terminál(false); return; }
             if (bevitel_ÉRTÉK == 'q' || bevitel_ÉRTÉK == 'Q' || bevitel_ÉRTÉK == 27) break;
             if (bevitel_ÉRTÉK == 9 || bevitel_ÉRTÉK == 'j') {
-                kijelölés_ÉRTÉK = (kijelölés_ÉRTÉK + 1) % 5; 그리기(kijelölés_ÉRTÉK, Állapot_ÉRTÉK); 단말.Írás("GUI FOCUS "); 단말.szám(kijelölés_ÉRTÉK); 단말.문자(10);
+                kijelölés_ÉRTÉK = (kijelölés_ÉRTÉK + 1) % 5; 그리기(kijelölés_ÉRTÉK, Állapot_ÉRTÉK); terminál.Írás("GUI FOCUS "); terminál.szám(kijelölés_ÉRTÉK); terminál.문자(10);
             } else if (bevitel_ÉRTÉK == 13 || bevitel_ÉRTÉK == 10) {
-                if (kijelölés_ÉRTÉK == 4) { 명령해석기.Terminál(false); return; }
+                if (kijelölés_ÉRTÉK == 4) { keretprogram.Terminál(false); return; }
                 int KR;
                 if (kijelölés_ÉRTÉK < 2) KR = fal.futtat_felhasználó_app(kijelölés_ÉRTÉK == 0 ? 0 : 9);
                 else if (kijelölés_ÉRTÉK == 2) {
-                    KR = 명령해석기.예제실행(10, "Hello.java");
-                    if (KR == 0) KR = 명령해석기.예제실행(11, "Hello");
-                } else KR = 명령해석기.예제실행(12, "hello.py");
+                    KR = keretprogram.예제실행(10, "Hello.java");
+                    if (KR == 0) KR = keretprogram.예제실행(11, "Hello");
+                } else KR = keretprogram.예제실행(12, "hello.py");
                 Állapot_ÉRTÉK = KR != 0 ? "PROGRAM FAILED" : kijelölés_ÉRTÉK == 0 ? "C++ FILE OK" : kijelölés_ÉRTÉK == 1 ? "UDP LOOPBACK OK" : kijelölés_ÉRTÉK == 2 ? "JAVA OK" : "MICROPYTHON OK";
                 그리기(kijelölés_ÉRTÉK, Állapot_ÉRTÉK);
-                단말.Írás("GUI ACTION "); 단말.szám(kijelölés_ÉRTÉK); 단말.Írás(" RESULT "); 단말.szám(KR); 단말.문자(10);
+                terminál.Írás("GUI ACTION "); terminál.szám(kijelölés_ÉRTÉK); terminál.Írás(" RESULT "); terminál.szám(KR); terminál.문자(10);
             }
         }
-        kernel.화면();
-        단말.Írás("GUI EXIT\n");
+        kernel.képernyő();
+        terminál.Írás("GUI EXIT\n");
     }
 }

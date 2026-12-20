@@ -8,14 +8,14 @@ static unsigned 기록수;
 void 원격글쇠확정(void){memset(&조합,0,sizeof(조합));기록수=0;}
 void 원격글쇠초기화(void){ቁጽጽር_ዋጋ=SHIFT_መፍትሕ=한글=0;원격글쇠확정();}
 static void 글넣기(unsigned ዋጋ){
-    unsigned char ጽሑፍ[4];unsigned 수;
-    if(ዋጋ<128){ጽሑፍ[0]=ዋጋ;수=1;}else if(ዋጋ<2048){ጽሑፍ[0]=0xc0|(ዋጋ>>6);ጽሑፍ[1]=0x80|(ዋጋ&63);수=2;}
-    else if(ዋጋ<65536){ጽሑፍ[0]=0xe0|(ዋጋ>>12);ጽሑፍ[1]=0x80|((ዋጋ>>6)&63);ጽሑፍ[2]=0x80|(ዋጋ&63);수=3;}
-    else{ጽሑፍ[0]=0xf0|(ዋጋ>>18);ጽሑፍ[1]=0x80|((ዋጋ>>12)&63);ጽሑፍ[2]=0x80|((ዋጋ>>6)&63);ጽሑፍ[3]=0x80|(ዋጋ&63);수=4;}
-    원격입력넣기(ጽሑፍ,수);
+    unsigned char ጽሑፍ[4];unsigned ቁጽሪ;
+    if(ዋጋ<128){ጽሑፍ[0]=ዋጋ;ቁጽሪ=1;}else if(ዋጋ<2048){ጽሑፍ[0]=0xc0|(ዋጋ>>6);ጽሑፍ[1]=0x80|(ዋጋ&63);ቁጽሪ=2;}
+    else if(ዋጋ<65536){ጽሑፍ[0]=0xe0|(ዋጋ>>12);ጽሑፍ[1]=0x80|((ዋጋ>>6)&63);ጽሑፍ[2]=0x80|(ዋጋ&63);ቁጽሪ=3;}
+    else{ጽሑፍ[0]=0xf0|(ዋጋ>>18);ጽሑፍ[1]=0x80|((ዋጋ>>12)&63);ጽሑፍ[2]=0x80|((ዋጋ>>6)&63);ጽሑፍ[3]=0x80|(ዋጋ&63);ቁጽሪ=4;}
+    원격입력넣기(ጽሑፍ,ቁጽሪ);
 }
-static int ርኸብ_ምእታው(const unsigned *ምእታው_ዝርዝር,unsigned 수,unsigned ዋጋ){for(unsigned 순번=0;순번<수;순번++)if(ምእታው_ዝርዝር[순번]==ዋጋ)return 순번;return -1;}
-static unsigned 겹찾기(const unsigned 표[][3],unsigned 수,unsigned 가,unsigned 나){for(unsigned 순번=0;순번<수;순번++)if(표[순번][0]==가&&표[순번][1]==나)return 표[순번][2];return 0;}
+static int ርኸብ_ምእታው(const unsigned *ምእታው_ዝርዝር,unsigned ቁጽሪ,unsigned ዋጋ){for(unsigned 순번=0;순번<ቁጽሪ;순번++)if(ምእታው_ዝርዝር[순번]==ዋጋ)return 순번;return -1;}
+static unsigned 겹찾기(const unsigned 표[][3],unsigned ቁጽሪ,unsigned 가,unsigned 나){for(unsigned 순번=0;순번<ቁጽሪ;순번++)if(표[순번][0]==가&&표[순번][1]==나)return 표[순번][2];return 0;}
 static unsigned 조합글(void){
     if(조합.첫&&조합.가운데)return 0xac00+(ርኸብ_ምእታው(첫소리목록,19,조합.첫)*21+ርኸብ_ምእታው(가운뎃소리목록,21,조합.가운데))*28+(조합.끝?ርኸብ_ምእታው(끝소리목록,28,조합.끝):0);
     return 조합.첫?조합.첫:조합.가운데;

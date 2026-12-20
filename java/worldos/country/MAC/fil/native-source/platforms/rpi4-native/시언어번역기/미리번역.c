@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*pangalan){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",pagpasok_point);
     return information_technology_hindi_tama?0:SMS;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

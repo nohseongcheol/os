@@ -48,7 +48,7 @@ public final class دوتنه_سېسټم {
         if (نوم == null) {
             throw new NullPointerException("دوتنه 이름이 없습니다.");
         }
-        String 결과 = نوم.startsWith("/") ? نوم.substring(1) : نوم;
-        return 결과.toUpperCase(Locale.ROOT);
+        String نتيجه = نوم.startsWith("/") ? نوم.substring(1) : نوم;
+        return نتيجه.toUpperCase(Locale.ROOT);
     }
 }

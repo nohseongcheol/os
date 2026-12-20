@@ -6,7 +6,7 @@
 #include <stdint.h>
 extern const unsigned char *시언어출력(size_t *);
 extern const char *자바미리번역원문(const char *);
-typedef struct { unsigned char identificador_VALOR[16];uint16_t TIPUS_Categoria,màquina_TIPUS;uint32_t 판번호;uint64_t introducció_p,programa_Capçalera_DESPLAÇAMENT,capçalera_de_la_secció_DESPLAÇAMENT;uint32_t configuració_Servei_de_transferència_intel_ligent_en_segon_terme;uint16_t Mida,programa_Capçalera_canviar_la_mida,programa_Capçalera_COMPT,capçalera_de_la_secció_canviar_la_mida,capçalera_de_la_secció_COMPT,secció_nom_taula; } Capçalera_VALOR;
+typedef struct { unsigned char identificador_VALOR[16];uint16_t TIPUS_Categoria,màquina_TIPUS;uint32_t Versió;uint64_t introducció_p,programa_Capçalera_DESPLAÇAMENT,capçalera_de_la_secció_DESPLAÇAMENT;uint32_t configuració_Servei_de_transferència_intel_ligent_en_segon_terme;uint16_t Mida,programa_Capçalera_canviar_la_mida,programa_Capçalera_COMPT,capçalera_de_la_secció_canviar_la_mida,capçalera_de_la_secció_COMPT,secció_nom_taula; } Capçalera_VALOR;
 typedef struct {uint32_t TIPUS_Categoria,configuració_Servei_de_transferència_intel_ligent_en_segon_terme;uint64_t DESPLAÇAMENT_VALOR,Adreça,물리주소,파일영역크기,기억영역크기,맞춤;} segment_VALOR;
 static unsigned char IMATGE[16384];
 static int publicar_introducció(const char *Nom){

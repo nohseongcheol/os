@@ -9,8 +9,8 @@ extern int 자바그림범위(int,int,int,int),자바그림범위값(int),자바
 uintptr_t 보드표시화소읽기(uintptr_t 가로,uintptr_t vertikal_plassere){
     return 화소들&&가로<화면너비&&vertikal_plassere<화면높이?화소들[vertikal_plassere*skjermbilde_RAD_ord_ANTALL+가로]:0;
 }
-void 보드표시화소쓰기(uintptr_t 가로,uintptr_t vertikal_plassere,uintptr_t 색){
-    if(화소들&&가로<화면너비&&vertikal_plassere<화면높이)화소들[vertikal_plassere*skjermbilde_RAD_ord_ANTALL+가로]=(uint32_t)색;
+void 보드표시화소쓰기(uintptr_t 가로,uintptr_t vertikal_plassere,uintptr_t farge){
+    if(화소들&&가로<화면너비&&vertikal_plassere<화면높이)화소들[vertikal_plassere*skjermbilde_RAD_ord_ANTALL+가로]=(uint32_t)farge;
 }
 void Tavle_Forbered_tegning(volatile uint32_t *data,unsigned 폭,unsigned lengde_VERDI,unsigned linjeavstand_VERDI){
     화소들=data;화면너비=폭;화면높이=lengde_VERDI;skjermbilde_RAD_ord_ANTALL=linjeavstand_VERDI/4;자바그림준비((int)폭,(int)lengde_VERDI);
@@ -25,6 +25,10 @@ int 보드그림범위(int *가로,int *vertikal_plassere,int *폭,int *lengde_V
 }
 int Tavle_START_tegning(int 가로,int vertikal_plassere,int 폭,int lengde_VERDI){return 자바그림시작(가로,vertikal_plassere,폭,lengde_VERDI);}
 void Tavle_slutt_tegning(void){자바그림마침();}
-uintptr_t Tavle_piksel(uintptr_t 가로,uintptr_t vertikal_plassere,uintptr_t 색){return (unsigned)자바그림화소((int)가로,(int)vertikal_plassere,(int)색);}
-void Tavle_rektangel_fyll(int 가로,int vertikal_plassere,int 폭,int lengde_VERDI,uint32_t 색){자바사각그림(가로,vertikal_plassere,폭,lengde_VERDI,(int)색);}
+uintptr_t Tavle_piksel(uintptr_t 가로,uintptr_t vertikal_plassere,uintptr_t farge){return (unsigned)자바그림화소((int)가로,(int)vertikal_plassere,(int)farge);}
+void Tavle_rektangel_fyll(int 가로,int vertikal_plassere,int 폭,int lengde_VERDI,uint32_t farge){자바사각그림(가로,vertikal_plassere,폭,lengde_VERDI,(int)farge);}
 void Tavle_peker(int 가로,int vertikal_plassere,unsigned figur_VERDI){자바포인터(가로,vertikal_plassere,(int)figur_VERDI);}
+
+extern __typeof__(Tavle_piksel) board_pixel __attribute__((alias("Tavle_piksel")));
+extern __typeof__(보드표시화소쓰기) board_framebuffer_write __attribute__((alias("보드표시화소쓰기")));
+extern __typeof__(보드표시화소읽기) board_framebuffer_read __attribute__((alias("보드표시화소읽기")));

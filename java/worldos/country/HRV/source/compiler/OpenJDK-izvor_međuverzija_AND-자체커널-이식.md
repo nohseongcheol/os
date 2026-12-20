@@ -17,7 +17,7 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 OpenJDK는 Java Datoteka 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI Spoji_se,
 poduka_VALUE 라이브러리의 C/C++ 구현, program_pokretač, modul_VALUE međuverzija_IMAGE 및 generirati 도구를 함께 빌드한다.
 따라서 vlastiti AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
-공식 절차는 [OpenJDK međuverzija_sustav 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
+공식 절차는 [OpenJDK međuverzija_sustav Dokumentacija](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
 
 ## izvor_stablo međuverzija_sustav Naredba
 
@@ -34,13 +34,13 @@ python3 compiler/kompilator.py --target openjdk-build \
 
 `--entry`는 지정하지 않는다. `-o`는 izvor_stablo 트리 밖의 전용 međuverzija_sustav 디렉터리다.
 izvor_stablo·međuverzija_sustav·부트 JDK 경로에 공백을 허용하지 않는다. 다른 프로젝트의 비어 있지 않은
-디렉터리를 덮어쓰지 않으며, 같은 소스의 관리된 međuverzija_sustav 디렉터리는 재실행할 수 있다.
+디렉터리를 덮어쓰지 않으며, 같은 소스의 관리된 međuverzija_sustav 디렉터리는 재실행할 broj 있다.
 
 주요 산출물:
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI biblioteka
-- `jkoros-openjdk-build.json`: faza_VALUE·Naredba·izvor_stablo 식별 raspršivanje_Datoteka·성공/kvar_VALUE·ABI 검사
+- `jkoros-openjdk-build.json`: faza_VALUE·Naredba·izvor_stablo 식별 raspršivanje_Datoteka·Uspješno/kvar_VALUE·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 LOG_VALUE
 
 실패하면 Izlaz_program 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -74,15 +74,15 @@ međuverzija_sustav 도구는 `build/openjdk-port/host`의 별도 Alpine x86_64 
 
 이 소스로 `make images`를 완료하고, 생성한 **OpenJDK 25.0.4-internal / Linux x86_64 musl**의
 java·javac Izvrši_naredba 시험을 통과했다. 기존 kompilator 회귀 시험과 새 međuverzija_sustav PUTANJA 시험도
-총 **25개 proslijediti_VALUE**했다. 공식 배포 바이너리나 Java SE 호환 인증을 받은 배포판은 아니다.
+총 **25개 proslijediti_VALUE**했다. 공식 Raspodjela 바이너리나 Java SE 호환 인증을 받은 배포판은 아니다.
 [통합 potvrditi LOG_zapis](build/openjdk-port/verification.json)은 međuverzija_sustav 산출물과 Izvrši_naredba 시험의
 java·libjvm 해시가 일치하는지도 확인한 결과다.
 
 [međuverzija_sustav LOG_zapis](build/openjdk-port/linux-x86_64/jkoros-openjdk-build.json)의 `passed`와
-[Izvrši_naredba 시험](build/openjdk-port/smoke/report.json)을 각각 확인한다.
+[Izvrši_naredba Testovi](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 Izvrši_naredba 시험은 새로 빌드한 java/javac로 한글 izvor_stablo, long/double, UTF-8 Datoteka,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 stvaran_podaci JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 stvaran_podaci JFrame Zaslon 시험을 뜻하지 않는다.
 Linux에서 한 시험이 vlastiti jezgra_sustava_VALUE 시험으로 바뀌는 것은 아니다.
 
 ```sh
@@ -91,11 +91,11 @@ python3 compiler/test_openjdk_image.py \
 ```
 
 redovno_artikl 별도 환경에서 만든 JDK는 **Linux x86_64 musl용**이다. 일반 glibc 호스트에서
-경로만 지정해 실행할 수 없으며, 준비한 musl okruženje 또는 일치하는 Linux 환경이 필요하다.
+경로만 지정해 실행할 broj 없으며, 준비한 musl okruženje 또는 일치하는 Linux 환경이 필요하다.
 Raspberry Pi용 ARM64 산출물이라고 표시하지 않는다.
 
 준비된 이 작업 공간에서는 Dalje_artikl 단축 명령으로 같은 musl 환경을 사용한다.
-korisnik·마운트·PID 네임스페이스를 허용하는 호스트에서 실행하며, `build`는 앞의 고정 izvor_stablo/전용 환경을 재사용한다. 마운트는 새 네임스페이스 안에서만 생성되고 종료하면 사라진다. 네임스페이스를 사용할 수 없으면 `openjdk_local.py --proot build` 형식의 느린 대체 경로가 있다.
+korisnik·마운트·PID 네임스페이스를 허용하는 호스트에서 실행하며, `build`는 앞의 고정 izvor_stablo/전용 환경을 재사용한다. 마운트는 새 네임스페이스 안에서만 생성되고 종료하면 사라진다. 네임스페이스를 사용할 broj 없으면 `openjdk_local.py --proot build` 형식의 느린 대체 경로가 있다.
 
 ```sh
 python3 compiler/openjdk_local.py build
@@ -105,7 +105,7 @@ python3 compiler/openjdk_local.py javac -version
 ```
 
 `/home/user` 아래에서 호출하면 redovno_artikl 디렉터리를 유지하므로, 한글 소스도 ravnopravan_član_VALUE 경로로
-컴파일하고 실행할 수 있다. 예를 들어 앞의 시험에서 생성한 소스를 pokušati_ponovno_VALUE 실행하려면:
+컴파일하고 실행할 broj 있다. 예를 들어 앞의 시험에서 생성한 소스를 pokušati_ponovno_VALUE 실행하려면:
 
 ```sh
 python3 compiler/openjdk_local.py javac -encoding UTF-8 \
@@ -114,9 +114,9 @@ python3 compiler/openjdk_local.py java -Djava.awt.headless=true \
   -cp compiler/build/openjdk-port/smoke 자체빌드시험
 ```
 
-## 기존 ARM64 OpenJDK를 vlastiti 커널에 복사할 수 있는가
+## 기존 ARM64 OpenJDK를 vlastiti 커널에 복사할 broj 있는가
 
-현재는 실행할 수 없다. 저장되어 있는 ARM64 OpenJDK 25의 정적 검사 결과는
+현재는 실행할 broj 없다. 저장되어 있는 ARM64 OpenJDK 25의 Nepromjenjivo 검사 결과는
 [arm64-runtime.json](build/openjdk-port/arm64-runtime.json)에 있다.
 검사 도구는 Izvrši_naredba 파일을 **실행하지 않고** ELF와 동적 simbol·모듈을 읽는다.
 
@@ -126,7 +126,7 @@ python3 compiler/openjdk_probe.py \
   -o compiler/build/openjdk-port/arm64-runtime.json --require-native
 ```
 
-vlastiti 커널에 직접 적재할 수 없으면 검사 결과를 저장한 TRAG_VALUE **Izlaz_program kod_VALUE 3**을 반환한다.
+vlastiti 커널에 직접 적재할 broj 없으면 검사 결과를 저장한 TRAG_VALUE **Izlaz_program kod_VALUE 3**을 반환한다.
 ELF 호환성 검사는 stvaran_podaci jezgra_sustava_VALUE 로더의 모든 검증을 대체하지 않는다.
 
 | 확인한 uvjet | ARM64 OpenJDK | redovno_artikl vlastiti jezgra_sustava_VALUE |
@@ -144,7 +144,7 @@ stvaran_podaci ARM64 이미지의 `libjvm.so`는 19,708,720바이트, `lib/modul
 [ELF 로더](../platforms/rpi4-native/stroj/korisnik.c),
 [adresa adresa_regije definicija_VALUE](../platforms/rpi4-native/stroj/korisnik.h),
 [RAM Datoteka 구현](../platforms/rpi4-native/IZVOR/Memorija_Datoteke.java),
-[korisnik ABI](../platforms/rpi4-native/USER-ABI.md)에서 확인할 수 있다.
+[korisnik ABI](../platforms/rpi4-native/USER-ABI.md)에서 확인할 broj 있다.
 큰 내장 프로그램을 커널에 묶는 기존 경로는 RAM Datoteka 업로드 제한을 피하지만,
 OpenJDK에 필요한 adresa adresa_regije·스레드·동적 Spoji_se 기능까지 제공하지는 않는다.
 
@@ -154,7 +154,7 @@ Datoteka Veličina 제한이나 ELF oblik_VALUE 검사만 풀어도 해결되는
 ## vlastiti 커널을 유지하면서 이식하는 faza_VALUE
 
 커널을 Java로 작성했다는 사실은 이식의 장애가 아니다. 이미 제공하는 EL0 C/C++ 실행처럼
-OpenJDK의 네이티브 VM도 operacijski_sustav ABI를 갖춘 korisnik 프로그램으로 실행할 수 있다.
+OpenJDK의 네이티브 VM도 operacijski_sustav ABI를 갖춘 korisnik 프로그램으로 실행할 broj 있다.
 
 기술적으로는 새 운영체제용 OpenJDK 포트 또는 충분한 Linux korisnik ABI 호환 계층을
 구현하는 방식으로 가능하다. 아래는 redovno_artikl 코드와 stvaran_podaci 의존성에 근거한 설계 방향이며,
@@ -164,18 +164,18 @@ OpenJDK의 네이티브 VM도 operacijski_sustav ABI를 갖춘 korisnik 프로�
    표준 Datoteka/Sat 인터페이스, GREŠKA INDEX·C 런타임·cilj sysroot를 구현한다.
 2. **stvaran_podaci 네이티브 스레드와 sinkronizacija**: pthread에 대응하는 스케줄링·TLS·뮤텍스·uvjet varijabla_VALUE,
    원자 operacija_VALUE·Memorija_podaci narudžba_VALUE·중단/깨우기, 신호/iznimka 문맥과 가드 페이지를 제공한다.
-   redovno_artikl vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
-3. **로더와 런타임 수명**: ELF 재배치·공유 biblioteka·TLS 또는 이식에 맞는 정적 Spoji_se,
-   JVM 네이티브 simbol 해결, 영속 Datoteka 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
+   redovno_artikl vi/Swing의 Unos 대기에서 문맥을 보관하는 기능만으로 대체할 broj 없다.
+3. **로더와 런타임 수명**: ELF 재배치·공유 biblioteka·TLS 또는 이식에 맞는 Nepromjenjivo Spoji_se,
+   JVM 네이티브 simbol 해결, 영속 Datoteka 시스템, 일반 프로그램의 2초 Ograničenje 재설계를 수행한다.
 4. **HotSpot OS 포트**: međuverzija_sustav 시스템과 `src/hotspot/os`, `os_cpu`에 vlastiti OS/AArch64 경계를
-   구현한다. 기존 AArch64 Naredba 생성기는 재사용할 수 있지만 OS 종속부를 구현해야 한다.
+   구현한다. 기존 AArch64 Naredba 생성기는 재사용할 broj 있지만 OS 종속부를 구현해야 한다.
    첫 Izvrši_naredba 목표는 `java -Xint -version`과 작은 HelloWorld다.
-5. **poduka_VALUE biblioteka·javac**: java.base의 JNI/Datoteka/네트워크/프로세스 연결과 modul_VALUE 적재를
+5. **poduka_VALUE biblioteka·javac**: java.base의 JNI/Datoteka/sustav/프로세스 연결과 modul_VALUE 적재를
    구현한 TRAG_VALUE vlastiti jezgra_sustava_VALUE 안에서 `javac Hello.java`, `java Hello`를 확인한다.
-6. **GUI와 vanjski_VALUE 네트워크**: AWT/Java2D의 Prozor·입력·font_VALUE 백엔드와 stvaran_podaci NIC/TCP/IP를
+6. **GUI와 vanjski_VALUE sustav**: AWT/Java2D의 Prozor·Unos·font_VALUE 백엔드와 stvaran_podaci NIC/TCP/IP를
    이식한다. redovno_artikl vlastiti Swing 부분집합이나 루프백 API가 OpenJDK의 구현을 대신하지 않는다.
-7. **potvrditi**: 단계별 OS ABI 시험, OpenJDK jtreg 시험, GUI/한글/네트워크 부하 시험,
-   stvaran_podaci Pi4 검증을 수행한다. 일부 시험 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.
+7. **potvrditi**: 단계별 OS ABI Testovi, OpenJDK jtreg Testovi, GUI/한글/sustav 부하 Testovi,
+   stvaran_podaci Pi4 검증을 수행한다. 일부 Testovi 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.
 
 근거가 되는 OpenJDK kod_VALUE:
 [POSIX Memorija_podaci·OS 구현](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/posix/os_posix.cpp),

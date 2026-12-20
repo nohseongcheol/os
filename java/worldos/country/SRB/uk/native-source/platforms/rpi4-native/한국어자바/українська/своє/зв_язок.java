@@ -11,7 +11,7 @@ public final class зв_язок {
         } catch (java.io.IOException ПОМИЛКА) { throw перетворити_виняток.ввід_вивід(ПОМИЛКА); }
         catch (RuntimeException ПОМИЛКА) { throw перетворити_виняток.Виконати_команда(ПОМИЛКА); }
     }
-    public вхідний_потік 입력() throws ввід_вивід_виняток {
+    public вхідний_потік вхід() throws ввід_вивід_виняток {
         try { return new вхідний_потік(표준연결.getInputStream());
         } catch (java.io.IOException ПОМИЛКА) { throw перетворити_виняток.ввід_вивід(ПОМИЛКА); }
         catch (RuntimeException ПОМИЛКА) { throw перетворити_виняток.Виконати_команда(ПОМИЛКА); }
@@ -21,15 +21,15 @@ public final class зв_язок {
         } catch (java.io.IOException ПОМИЛКА) { throw перетворити_виняток.ввід_вивід(ПОМИЛКА); }
         catch (RuntimeException ПОМИЛКА) { throw перетворити_виняток.Виконати_команда(ПОМИЛКА); }
     }
-    public void 대기시간(int 밀리초) throws ввід_вивід_виняток {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void 대기시간(int мілісекунда) throws ввід_вивід_виняток {
+        try { 표준연결.setSoTimeout(мілісекунда);
         } catch (java.io.IOException ПОМИЛКА) { throw перетворити_виняток.ввід_вивід(ПОМИЛКА); }
         catch (RuntimeException ПОМИЛКА) { throw перетворити_виняток.Виконати_команда(ПОМИЛКА); }
     }
     public int номер_порту() { return 표준연결.getPort(); }
     public int місцевий_номер_порту() { return 표준연결.getLocalPort(); }
     public boolean 닫힘() { return 표준연결.isClosed(); }
-    public boolean 연결됨() { return 표준연결.isConnected(); }
+    public boolean З_єднано() { return 표준연결.isConnected(); }
     public void Закрити() throws ввід_вивід_виняток {
         try { 표준연결.close();
         } catch (java.io.IOException ПОМИЛКА) { throw перетворити_виняток.ввід_вивід(ПОМИЛКА); }

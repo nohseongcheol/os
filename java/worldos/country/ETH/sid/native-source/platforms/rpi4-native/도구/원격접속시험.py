@@ -25,7 +25,7 @@ def 시작():
     인수 = 해석기.parse_args()
     출력 = 인수.output
     출력.mkdir(parents=True, exist_ok=True)
-    설정 = json.loads(인수.access.read_text())
+    Darguwa = json.loads(인수.access.read_text())
     보고 = {'passed': False, 'physical_board_tested': False, 'linux_loaded': False,
           'kernel_sha256': hashlib.sha256(인수.kernel.read_bytes()).hexdigest(), 'checks': []}
     def 빈포트():
@@ -59,62 +59,62 @@ def 시작():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
-            def 보안셸(암호, 명령어, 추가=()):
-                환경['JKOROS_TEST_PASSWORD']=암호
+            Qarqara = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            def 보안셸(Saiqaale, 명령어, 추가=()):
+                Qarqara['JKOROS_TEST_PASSWORD']=Saiqaale
                 인수=['ssh','-v']+list(추가)+['-p',str(셸포트),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',명령어]
-                결과=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
-                return 결과
-            결과=보안셸('!' + 설정['ssh_password'], 'echo SHOULD_NOT_RUN')
-            (출력/'ssh-rejected.log').write_bytes(결과.stderr)
-            assert 결과.returncode!=0 and b'Permission denied' in 결과.stderr and b'SHOULD_NOT_RUN' not in 기록, 결과.stderr
+                Guma=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                                    env=Qarqara,start_new_session=True,timeout=50)
+                return Guma
+            Guma=보안셸('!' + Darguwa['ssh_password'], 'echo SHOULD_NOT_RUN')
+            (출력/'ssh-rejected.log').write_bytes(Guma.stderr)
+            assert Guma.returncode!=0 and b'Permission denied' in Guma.stderr and b'SHOULD_NOT_RUN' not in 기록, Guma.stderr
             보고['checks'].append('SSH incorrect password rejected')
             time.sleep(.5)
-            결과=보안셸(설정['ssh_password'], 'echo SSH_NATIVE_PASS')
-            (출력/'ssh.log').write_bytes(결과.stderr)
-            (출력/'ssh-output.txt').write_bytes(결과.stdout)
-            assert 결과.returncode==0 and b'SSH_NATIVE_PASS' in 결과.stdout, (결과.returncode,결과.stdout,결과.stderr)
+            Guma=보안셸(Darguwa['ssh_password'], 'echo SSH_NATIVE_PASS')
+            (출력/'ssh.log').write_bytes(Guma.stderr)
+            (출력/'ssh-output.txt').write_bytes(Guma.stdout)
+            assert Guma.returncode==0 and b'SSH_NATIVE_PASS' in Guma.stdout, (Guma.returncode,Guma.stdout,Guma.stderr)
             보고['checks'].append('OpenSSH password authentication and native shell exec')
-            assert b'cipher: aes128-ctr MAC: hmac-sha2-256' in 결과.stderr, 결과.stderr
+            assert b'cipher: aes128-ctr MAC: hmac-sha2-256' in Guma.stderr, Guma.stderr
             보고['checks'].append('Negotiated allowlisted AES-CTR / HMAC-SHA256')
             print('SSH authentication / exec PASS',flush=True)
             time.sleep(.3)
-            결과=보안셸(설정['ssh_password'], 'cd /example/java; java 출력예제; cd /')
-            assert 결과.returncode==0 and 'JAVA 출력: 안녕하세요 😀'.encode() in 결과.stdout,결과.stdout
+            Guma=보안셸(Darguwa['ssh_password'], 'cd /example/java; java 출력예제; cd /')
+            assert Guma.returncode==0 and 'JAVA 출력: 안녕하세요 😀'.encode() in Guma.stdout,Guma.stdout
             보고['checks'].append('SSH executes EL0 Java example with UTF-8 output')
             time.sleep(.3)
-            결과=보안셸(설정['ssh_password'], 'missing_remote_command')
-            assert 결과.returncode==127,결과.returncode
+            Guma=보안셸(Darguwa['ssh_password'], 'missing_remote_command')
+            assert Guma.returncode==127,Guma.returncode
             보고['checks'].append('SSH nonzero command exit status')
             time.sleep(.3)
-            결과=보안셸(설정['ssh_password'], 'cat /example/java/창예제.java', ('-o', 'RekeyLimit=1K'))
-            (출력/'ssh-rekey.log').write_bytes(결과.stderr)
-            assert 결과.returncode==0 and 'class 창예제'.encode() in 결과.stdout, (결과.returncode,결과.stdout,결과.stderr)
-            assert 결과.stderr.count(b'SSH2_MSG_NEWKEYS received')>=2, 결과.stderr
+            Guma=보안셸(Darguwa['ssh_password'], 'cat /example/java/창예제.java', ('-o', 'RekeyLimit=1K'))
+            (출력/'ssh-rekey.log').write_bytes(Guma.stderr)
+            assert Guma.returncode==0 and 'class 창예제'.encode() in Guma.stdout, (Guma.returncode,Guma.stdout,Guma.stderr)
+            assert Guma.stderr.count(b'SSH2_MSG_NEWKEYS received')>=2, Guma.stderr
             보고['checks'].append('OpenSSH rekey during native command output')
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(셸포트),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            대화=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
-            대화기록=bytearray();선택=selectors.DefaultSelector();선택.register(대화.stdout,selectors.EVENT_READ)
+            대화=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=Qarqara,start_new_session=True,bufsize=0)
+            대화기록=bytearray();Doorsha=selectors.DefaultSelector();Doorsha.register(대화.stdout,selectors.EVENT_READ)
             def 대화읽기(표시):
                 마감=time.monotonic()+30
                 while 표시 not in 대화기록:
                     if time.monotonic()>마감 or 대화.poll() is not None:raise AssertionError('SSH interactive missing '+repr(표시)+' '+repr(bytes(대화기록)))
-                    for 항목,_ in 선택.select(.1):
+                    for 항목,_ in Doorsha.select(.1):
                         조각=항목.fileobj.read(4096)
                         if 조각:대화기록.extend(조각)
             try:
                 대화읽기(b'shared native console')
                 대화.stdin.write(b'echo SSH_INTERACTIVE_PASS\r');대화.stdin.flush();대화읽기(b'\r\nSSH_INTERACTIVE_PASS\r\n')
-                대화.stdin.write(b'\x04');대화.stdin.flush();나머지,오류=대화.communicate(timeout=15)
-                assert 대화.returncode==0 and b'PTY allocation request failed' not in 오류,(대화.returncode,오류)
+                대화.stdin.write(b'\x04');대화.stdin.flush();나머지,So_ro=대화.communicate(timeout=15)
+                assert 대화.returncode==0 and b'PTY allocation request failed' not in So_ro,(대화.returncode,So_ro)
                 (출력/'ssh-interactive.txt').write_bytes(대화기록+나머지)
             finally:
-                선택.close()
+                Doorsha.close()
                 if 대화.poll() is None:대화.kill();대화.wait()
             보고['checks'].append('SSH interactive terminal request, command, Ctrl-D disconnect')
             def 정확히(연결, 수):
@@ -124,37 +124,37 @@ def 시작():
                     if not 덩이: raise AssertionError('RFB EOF')
                     자료.extend(덩이)
                 return bytes(자료)
-            def 화면인증(암호):
+            def 화면인증(Saiqaale):
                 연결=socket.create_connection(('127.0.0.5',화면포트),10);연결.settimeout(30)
                 assert 정확히(연결,12)==b'RFB 003.008\n'
                 연결.sendall(b'RFB 003.008\n');assert 정확히(연결,2)==b'\x01\x02'
                 연결.sendall(b'\x02');도전=정확히(연결,16)
-                입력암호=암호.encode('ascii')[:8].ljust(8, b'\0')
+                입력암호=Saiqaale.encode('ascii')[:8].ljust(8, b'\0')
                 열쇠=bytes(int('{:08b}'.format(수)[::-1],2) for 수 in 입력암호)
                 연결.sendall(DES.new(열쇠,DES.MODE_ECB).encrypt(도전))
                 상태=struct.unpack('!I',정확히(연결,4))[0]
                 return 연결,상태
-            잘못된암호='!' if not 설정['vnc_password'].startswith('!') else '?'
+            잘못된암호='!' if not Darguwa['vnc_password'].startswith('!') else '?'
             연결,상태=화면인증(잘못된암호);assert 상태==1;연결.close();time.sleep(.6)
             보고['checks'].append('VNC incorrect password rejected')
-            연결,상태=화면인증(설정['vnc_password']);assert 상태==0
+            연결,상태=화면인증(Darguwa['vnc_password']);assert 상태==0
             with 연결:
-                연결.sendall(b'\x01');초기=정확히(연결,24);너비,높이=struct.unpack('!HH',초기[:4]);이름=정확히(연결,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==이름
+                연결.sendall(b'\x01');초기=정확히(연결,24);Baqqo,Hojja=struct.unpack('!HH',초기[:4]);suʼma=정확히(연결,struct.unpack('!I',초기[20:24])[0])
+                assert (Baqqo,Hojja)==(640,480) and b'jkoros native'==suʼma
                 def 화면(증분=0):
-                    연결.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(연결,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    그림=bytearray(너비*높이*4)
+                    연결.sendall(struct.pack('!BBHHHH',3,증분,0,0,Baqqo,Hojja));머리=정확히(연결,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    Misilsa=bytearray(Baqqo*Hojja*4)
                     for _ in range(수):
-                        가로좌표,세로좌표,영역너비,영역높이,방식=struct.unpack('!HHHHi',정확히(연결,12));assert 방식==0 and 가로좌표+영역너비<=너비 and 세로좌표+영역높이<=높이
-                        화소=정확히(연결,영역너비*영역높이*4);합계+=len(화소)
-                        for 줄 in range(영역높이):그림[((세로좌표+줄)*너비+가로좌표)*4:((세로좌표+줄)*너비+가로좌표+영역너비)*4]=화소[줄*영역너비*4:(줄+1)*영역너비*4]
+                        가로좌표,세로좌표,영역너비,영역높이,방식=struct.unpack('!HHHHi',정확히(연결,12));assert 방식==0 and 가로좌표+영역너비<=Baqqo and 세로좌표+영역높이<=Hojja
+                        pikseele=정확히(연결,영역너비*영역높이*4);합계+=len(pikseele)
+                        for 줄 in range(영역높이):Misilsa[((세로좌표+줄)*Baqqo+가로좌표)*4:((세로좌표+줄)*Baqqo+가로좌표+영역너비)*4]=pikseele[줄*영역너비*4:(줄+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(그림),'raw','BGRX').save(str(출력/'native-vnc.png'))
+                        Image.frombytes('RGB',(Baqqo,Hojja),bytes(Misilsa),'raw','BGRX').save(str(출력/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=화면();assert 수>0 and 합계==Baqqo*Hojja*4
                 보고['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=화면(1);assert 합계<Baqqo*Hojja*4
                 보고['checks'].append('RFB incremental update')
                 처음=len(기록)
                 for 글자 in 'echo VNC_NATIVE_PASS\r':

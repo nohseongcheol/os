@@ -6,7 +6,7 @@ int main(int öğe_BAĞ_DEĞ_SAY, char **girdi_Liste) {
     char veri[6]; int süre_değer = 0;
     puts("POSIX INPUT READY");
     while (süre_değer < 6) {
-        int sonuç = 파일자료읽기(0, veri + süre_değer, 6 - süre_değer);
+        int sonuç = dosyaVerisiniOku(0, veri + süre_değer, 6 - süre_değer);
         if (sonuç <= 0) return 1;
         süre_değer += sonuç;
     }

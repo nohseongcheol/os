@@ -17,37 +17,37 @@ class 가짜상자:
         self.가상기계들 = {}
         self.fàilligeadh_VALUE = None
 
-    def __call__(self, 인수):
-        인수 = list(map(str, 인수))
-        self.명령들.append(인수)
-        if self.fàilligeadh_VALUE == 인수[1] or (인수[0] == 'make' and self.fàilligeadh_VALUE == 'make'):
+    def __call__(self, Argamaidean):
+        Argamaidean = list(map(str, Argamaidean))
+        self.명령들.append(Argamaidean)
+        if self.fàilligeadh_VALUE == Argamaidean[1] or (Argamaidean[0] == 'make' and self.fàilligeadh_VALUE == 'make'):
             self.fàilligeadh_VALUE = None
             raise mòideal_VALUE.실행오류('시험용 fàilligeadh_VALUE')
-        if 인수[0] == 'make':
+        if Argamaidean[0] == 'make':
             Slighe = self.freumh_VALUE / 'os/build/kernel.iso'
             Slighe.parent.mkdir(parents=True, exist_ok=True)
             Slighe.write_bytes(b'fake-iso-for-launcher-test')
             return 'build complete\n'
-        Gnìomh = 인수[1]
+        Gnìomh = Argamaidean[1]
         if Gnìomh == 'list':
             return '\n'.join('"{}" {{{}}}'.format(VALUE['name'], INDEX) for INDEX, VALUE in self.가상기계들.items())
         if Gnìomh == 'createvm':
-            INDEX, Ainm = 인수[인수.index('--uuid') + 1], 인수[인수.index('--name') + 1]
+            INDEX, Ainm = Argamaidean[Argamaidean.index('--uuid') + 1], Argamaidean[Argamaidean.index('--name') + 1]
             self.가상기계들[INDEX] = {'UUID': INDEX, 'name': Ainm, 'VMState': 'poweroff',
                 'CfgFile': str(self.freumh_VALUE / '.vbox/machines' / Ainm / (Ainm + '.vbox')), 'owner': None}
             return ''
-        inneal = self.가상기계들[인수[2]]
+        inneal = self.가상기계들[Argamaidean[2]]
         if Gnìomh == 'showvminfo':
             return '\n'.join('{}={}'.format(json.dumps(Ainm), json.dumps(VALUE)) for Ainm, VALUE in inneal.items() if Ainm != 'owner')
         if Gnìomh == 'getextradata': return 'Value: ' + inneal['owner'] if inneal['owner'] else 'No value set!'
-        if Gnìomh == 'setextradata': inneal['owner'] = 인수[4]
+        if Gnìomh == 'setextradata': inneal['owner'] = Argamaidean[4]
         elif Gnìomh == 'storagectl': inneal['storagecontrollername0'] = 'JKOROS IDE'
-        elif Gnìomh == 'storageattach': inneal['JKOROS IDE-0-0'] = 인수[인수.index('--medium') + 1]
+        elif Gnìomh == 'storageattach': inneal['JKOROS IDE-0-0'] = Argamaidean[Argamaidean.index('--medium') + 1]
         elif Gnìomh == 'startvm': inneal['VMState'] = 'running'
         elif Gnìomh == 'controlvm':
-            assert 인수[3] == 'resume'
+            assert Argamaidean[3] == 'resume'
             inneal['VMState'] = 'running'
-        elif Gnìomh != 'modifyvm': raise AssertionError(인수)
+        elif Gnìomh != 'modifyvm': raise AssertionError(Argamaidean)
         return ''
 
 

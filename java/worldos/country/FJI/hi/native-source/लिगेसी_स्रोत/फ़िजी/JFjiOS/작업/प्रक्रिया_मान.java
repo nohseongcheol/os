@@ -67,10 +67,10 @@ public final class प्रक्रिया_मान {
         ऐप_विराम = 새끝;
     }
 
-    public void 실행문맥설정(int प्रारंभ_पता, String[] पैरामीटर_तर्क, String[] 환경) {
+    public void 실행문맥설정(int प्रारंभ_पता, String[] पैरामीटर_तर्क, String[] पर्यावरण) {
         실행시작주소 = प्रारंभ_पता;
         실행인자 = पैरामीटर_तर्क.clone();
-        환경값 = 환경.clone();
+        환경값 = पर्यावरण.clone();
     }
 
     public int 실행시작주소() { return 실행시작주소; }

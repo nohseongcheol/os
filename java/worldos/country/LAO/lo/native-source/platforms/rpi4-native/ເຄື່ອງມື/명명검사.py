@@ -22,7 +22,7 @@ def ແລ່ນ():
     가변매개함수 = set()
     나무들 = {}
     공용번역기들 = [ຣີໂພຊິທໍຣີ_ເລກຮາກ/'compiler/컴파일러.py', ຣີໂພຊິທໍຣີ_ເລກຮາກ/'compiler/기계어미리번역.py']
-    for ທາງໂຄຈອນ in list((ໂຄງ_ການ_ເລກຮາກ/'ເຄື່ອງມື').glob('*.py')) + list((ໂຄງ_ການ_ເລກຮາກ/'예제').rglob('*.py')) + 공용번역기들:
+    for ທາງໂຄຈອນ in list((ໂຄງ_ການ_ເລກຮາກ/'ເຄື່ອງມື').glob('*.py')) + list((ໂຄງ_ການ_ເລກຮາກ/'ຕົວຢ່າງ').rglob('*.py')) + 공용번역기들:
         if ທາງໂຄຈອນ.name.endswith(('이름반영.py', '이름분석.py')): continue
         파일수 += 1
         나무 = ast.parse(ທາງໂຄຈອນ.read_text()); 나무들[ທາງໂຄຈອນ] = 나무
@@ -50,11 +50,11 @@ def ແລ່ນ():
                     실패들.append('{}:{}: {}의 매개변수 {}'.format(ທາງໂຄຈອນ.relative_to(ຣີໂພຊິທໍຣີ_ເລກຮາກ), 호출.lineno, ຊື່, ພາຣາມິເຕີ_ຂໍ້ພິສູດ.arg))
     for ສາຍ in (ໂຄງ_ການ_ເລກຮາກ/'명명/파일이름대응.tsv').read_text().splitlines()[1:]:
         이전, 현재, ຂະ_ບວນ_ການ_ຄ່າ_ເຂົ້າໃນ = ສາຍ.split('\t')
-        if not (ໂຄງ_ການ_ເລກຮາກ/현재).is_file(): 실패들.append('이동 ຟາຍ 없음: '+현재)
+        if not (ໂຄງ_ການ_ເລກຮາກ/현재).is_file(): 실패들.append('ຍ້າຍ ຟາຍ 없음: '+현재)
         if ຂະ_ບວນ_ການ_ຄ່າ_ເຂົ້າໃນ == '호환진입점유지' and not (ໂຄງ_ການ_ເລກຮາກ/이전).is_file(): 실패들.append('호환 ເຂົ້າໃນ_ຈຸດ 없음: '+이전)
-    예제 = (ໂຄງ_ການ_ເລກຮາກ.parents[1]/'example/java/네트워크예제.java').read_text()
+    ຕົວຢ່າງ = (ໂຄງ_ການ_ເລກຮາກ.parents[1]/'example/java/네트워크예제.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in ຕົວຢ່າງ: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for ທາງໂຄຈອນ in sorted((ໂຄງ_ການ_ເລກຮາກ.parents[1]/'example/java').glob('*.java')):
@@ -69,14 +69,14 @@ def ແລ່ນ():
             실패들.append(ຊື່+': 한국어 직접 구현에 표준 ວັດ_ຖຸ_ຄ່າ 래퍼가 남았습니다.')
     시언어예제 = (ໂຄງ_ການ_ເລກຮາກ.parents[1]/'example/c/네트워크예제.c').read_text()
     for ຊື່ in ('AF_INET', 'SOCK_DGRAM', 'IPPROTO_UDP', 'pk_sockaddr', 'sin_family', 'sin_port', 'sin_addr', 's_addr'):
-        if ຊື່ in 시언어예제: 실패들.append('C 통신 예제에 남은 표준 ຊື່: '+ຊື່)
+        if ຊື່ in 시언어예제: 실패들.append('C ການຕິດຕໍ່ 예제에 남은 표준 ຊື່: '+ຊື່)
     파이썬예제 = (ໂຄງ_ການ_ເລກຮາກ.parents[1]/'example/python/네트워크예제.py').read_text()
-    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python 통신 예제에 남은 표준 ຂໍ້ຍົກເວັ້ນ 직접 사용')
+    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python ການຕິດຕໍ່ 예제에 남은 표준 ຂໍ້ຍົກເວັ້ນ 직접 사용')
     머리 = (ໂຄງ_ການ_ເລກຮາກ.parents[1]/'posix-kor/arm64-native/포함/통신규약.h').read_text()
     for ຊື່ in ('ຄລາວ_ຄອບຄົວ', '전문통신', '전문전송규약', '통신주소', '인터넷통신주소', '통신종단점만들기', '자료전문보내기'):
         if re.search(r'^#define\s+'+ຊື່+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 ມາກໂຄຣ_ຄ່າ 사용: '+ຊື່)
     자바파일수 = 0
-    for ເລກຮາກ_ຄ່າ in ('ແຫຼ່ງທີ່ມາ', 'ຜູ້ໃຊ້/자바', '한국어자바'):
+    for ເລກຮາກ_ຄ່າ in ('ແຫຼ່ງທີ່ມາ', 'ຜູ້ໃຊ້/ພາສາຈາວາ', '한국어자바'):
         for ທາງໂຄຈອນ in (ໂຄງ_ການ_ເລກຮາກ/ເລກຮາກ_ຄ່າ).rglob('*.java'):
             자바파일수 += 1
             ແຫຼ່ງທີ່ມາ = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', ທາງໂຄຈອນ.read_text())
@@ -112,6 +112,6 @@ def ແລ່ນ():
     ປາຍທາງ_ຄ່າ = ໂຄງ_ການ_ເລກຮາກ/'build/verification/naming'; ປາຍທາງ_ຄ່າ.mkdir(parents=True, exist_ok=True)
     (ປາຍທາງ_ຄ່າ/'report.json').write_text(json.dumps(ບັນທຶກ_ແຖວ, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: 한국어 ການປະກາດ·ຟາຍ ທາງໂຄຈອນ·호환 ເຂົ້າໃນ_ຈຸດ·통신 예제')
+    print('PASS: 한국어 ການປະກາດ·ຟາຍ ທາງໂຄຈອນ·호환 ເຂົ້າໃນ_ຈຸດ·ການຕິດຕໍ່ ຕົວຢ່າງ')
 
 if __name__ == '__main__': ແລ່ນ()

@@ -38,5 +38,213 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Saray_setting",
+      "오류": "Lingo",
+      "이름": "Ngaran",
+      "파일": "Say_File",
+      "도구": "Kagawaan",
+      "취소": "I_tonda",
+      "값": "Balor",
+      "너비": "buenlag",
+      "언어": "Salita",
+      "왼쪽": "kawigi",
+      "판번호": "Bersion",
+      "하나": "sakey",
+      "단어": "salita",
+      "도움": "tolong",
+      "둘": "dua",
+      "뜻": "kabaliksan",
+      "test_낱말": "test_salita",
+      "test_언어": "test_Salita",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Balor",
+      "mw/redirect-value"
+    ],
+    "너비": [
+      "buenlag",
+      "wikt/width"
+    ],
+    "단어": [
+      "salita",
+      "wikt-native/Pangasinan",
+      {
+        "entry_language": "Pangasinan",
+        "form": "cerita",
+        "language": "ms",
+        "relation": "borrowed"
+      }
+    ],
+    "도구": [
+      "Kagawaan",
+      "mw/toolbox"
+    ],
+    "도움": [
+      "tolong",
+      "wikt-native/Pangasinan",
+      {
+        "entry_language": "Pangasinan",
+        "form": "*tuluŋ",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘": [
+      "dua",
+      "plm/19702156/pag-000"
+    ],
+    "뜻": [
+      "kabaliksan",
+      "wikt-native/Pangasinan"
+    ],
+    "언어": [
+      "Salita",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "pag",
+        "form": "cerita",
+        "language": "ms",
+        "relation": "borrowed"
+      }
+    ],
+    "왼쪽": [
+      "kawigi",
+      "wikt/left"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Bersion",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "sakey",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/width": {
+      "url": "https://en.wiktionary.org/wiki/width#English"
+    },
+    "wikt-native/Pangasinan/salita": {
+      "url": "https://en.wiktionary.org/wiki/salita#Pangasinan",
+      "language": "pag"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Pangasinan/tolong": {
+      "url": "https://en.wiktionary.org/wiki/tolong#Pangasinan",
+      "language": "pag"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt-native/Pangasinan/kabaliksan": {
+      "url": "https://en.wiktionary.org/wiki/kabaliksan#Pangasinan",
+      "language": "pag"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_salita",
+      "subject_role": "단어",
+      "attestation": [
+        "salita",
+        "wikt-native/Pangasinan",
+        {
+          "entry_language": "Pangasinan",
+          "form": "cerita",
+          "language": "ms",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "wikt-native/Pangasinan/salita": {
+          "url": "https://en.wiktionary.org/wiki/salita#Pangasinan",
+          "language": "pag"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Salita",
+      "subject_role": "언어",
+      "attestation": [
+        "Salita",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "pag",
+          "form": "cerita",
+          "language": "ms",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** 디스크 Skrift 없이 동작하는 작은 직렬/PS2 명령해석기. */
 public final class 명령해석기 {
-    static int[] 입력 = new int[128];
+    static int[] Inntak = new int[128];
     static int lengd_VALUE = 0;
     static boolean 앞줄복귀 = false;
     static boolean lína_yfirflæði = false;
@@ -9,8 +9,8 @@ public final class 명령해석기 {
     static boolean Skipun(String Heiti) {
         if (lengd_VALUE < Heiti.length()) return false;
         for (int INDEX = 0; INDEX < Heiti.length(); INDEX++)
-            if (입력[INDEX] != Heiti.charAt(INDEX)) return false;
-        return lengd_VALUE == Heiti.length() || 입력[Heiti.length()] == ' ';
+            if (Inntak[INDEX] != Heiti.charAt(INDEX)) return false;
+        return lengd_VALUE == Heiti.length() || Inntak[Heiti.length()] == ' ';
     }
 
     static void sýna_hjálp() {
@@ -28,17 +28,17 @@ public final class 명령해석기 {
             SMS_Endastöð.Skrift("Sync: "); SMS_Endastöð.skrifa_númer(NIÐURSTAÐA); SMS_Endastöð.문자(10);
         }
         else if (Skipun("ls")) Minni_skrárkerfi.færsla_Listi();
-        else if (Skipun("edit")) Minni_skrárkerfi.Skipun(입력, 4, lengd_VALUE, 0);
-        else if (Skipun("cat")) Minni_skrárkerfi.Skipun(입력, 3, lengd_VALUE, 1);
-        else if (Skipun("rm")) Minni_skrárkerfi.Skipun(입력, 2, lengd_VALUE, 2);
+        else if (Skipun("edit")) Minni_skrárkerfi.Skipun(Inntak, 4, lengd_VALUE, 0);
+        else if (Skipun("cat")) Minni_skrárkerfi.Skipun(Inntak, 3, lengd_VALUE, 1);
+        else if (Skipun("rm")) Minni_skrárkerfi.Skipun(Inntak, 2, lengd_VALUE, 2);
         else if (Skipun("java") || Skipun("javac")) {
-            int NIÐURSTAÐA = 실행관리.keyra_skipun(입력, 0, lengd_VALUE);
+            int NIÐURSTAÐA = 실행관리.keyra_skipun(Inntak, 0, lengd_VALUE);
             SMS_Endastöð.Skrift("Exit: "); SMS_Endastöð.skrifa_númer(NIÐURSTAÐA); SMS_Endastöð.문자(10);
         }
         else if (Skipun("apps")) 실행관리.færsla_Listi();
         else if (Skipun("net")) Net_bunki.staða_VALUE_e10195a1();
         else if (Skipun("run")) {
-            int NIÐURSTAÐA = 실행관리.keyra_skipun(입력, 3, lengd_VALUE);
+            int NIÐURSTAÐA = 실행관리.keyra_skipun(Inntak, 3, lengd_VALUE);
             SMS_Endastöð.Skrift("Exit: "); SMS_Endastöð.skrifa_númer(NIÐURSTAÐA); SMS_Endastöð.Skrift("\n");
         } else if (Skipun("info")) {
             SMS_Endastöð.Skrift("JKOROS: Java AOT / x86 32-bit / embedded subset JVM / polling kernel\n");
@@ -51,11 +51,11 @@ public final class 명령해석기 {
             int INDEX = 기억공간.úthluta_geymsla();
             SMS_Endastöð.Skrift("hluti_VALUE INDEX: "); SMS_Endastöð.skrifa_númer(INDEX); SMS_Endastöð.Skrift("\n");
         } else if (Skipun("free")) {
-            if (lengd_VALUE == 6 && 입력[4] == ' ' && 입력[5] >= '0' && 입력[5] <= '7') {
-                SMS_Endastöð.Skrift(기억공간.skila_mæld_stærð(입력[5] - '0') ? "반환됨\n" : "할당되지 않은 hluti_VALUE\n");
+            if (lengd_VALUE == 6 && Inntak[4] == ' ' && Inntak[5] >= '0' && Inntak[5] <= '7') {
+                SMS_Endastöð.Skrift(기억공간.skila_mæld_stærð(Inntak[5] - '0') ? "반환됨\n" : "할당되지 않은 hluti_VALUE\n");
             } else SMS_Endastöð.Skrift("사용법: free 0..7\n");
         } else if (Skipun("echo")) {
-            for (int INDEX = 5; INDEX < lengd_VALUE; INDEX++) SMS_Endastöð.문자(입력[INDEX]);
+            for (int INDEX = 5; INDEX < lengd_VALUE; INDEX++) SMS_Endastöð.문자(Inntak[INDEX]);
             SMS_Endastöð.문자(10);
         } else if (Skipun("clear")) SMS_Endastöð.eyða_færsla();
         else if (Skipun("test")) kjarni.시험();
@@ -70,7 +70,7 @@ public final class 명령해석기 {
         앞줄복귀 = VALUE == 13;
         if (VALUE == 10 || VALUE == 13) {
             SMS_Endastöð.문자(10);
-            if (Minni_skrárkerfi.편집중) Minni_skrárkerfi.편집줄(입력, lengd_VALUE, lína_yfirflæði);
+            if (Minni_skrárkerfi.편집중) Minni_skrárkerfi.편집줄(Inntak, lengd_VALUE, lína_yfirflæði);
             else Ferli_VALUE_færsla();
             lengd_VALUE = 0;
             lína_yfirflæði = false;
@@ -81,8 +81,8 @@ public final class 명령해석기 {
                 SMS_Endastöð.직렬바이트(8); SMS_Endastöð.직렬바이트(32); SMS_Endastöð.직렬바이트(8);
                 SMS_Endastöð.화면문자(8);
             }
-        } else if (VALUE >= 32 && VALUE < 127 && lengd_VALUE < 입력.length) {
-            입력[lengd_VALUE++] = VALUE;
+        } else if (VALUE >= 32 && VALUE < 127 && lengd_VALUE < Inntak.length) {
+            Inntak[lengd_VALUE++] = VALUE;
             SMS_Endastöð.문자(VALUE);
         } else if (VALUE >= 32 && VALUE < 127) lína_yfirflæði = true;
     }

@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.mooftordu_njaru = Path(self.임시.name)
 
-    def tafde_sewnde(self, sewnde, 추가=None, 성공=True, faandaare='linux', 내보냄=None):
+    def tafde_sewnde(self, sewnde, 추가=None, Moƴƴii=True, faandaare='linux', 내보냄=None):
         laawol_Doggol = []
         for innde, loowdi_njaru in dict({'시험': sewnde}, **(추가 or {})).items():
             laawol = self.mooftordu_njaru / (innde + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: ginol += ['--export', 내보냄]
         결과 = subprocess.run(ginol + laawol_Doggol,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if Moƴƴii:
             self.assertEqual(결과.returncode, 0, 결과.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(결과.returncode, 0)
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         선언 = '\n'.join('int njaru{} = {};'.format(joopirdu, joopirdu) for joopirdu in range(270))
         덧셈 = '+'.join('njaru{}'.format(joopirdu) for joopirdu in range(270))
         self.자바대조('public class 시험 { public static int huutoraade() {' + 선언 +
-                    'njaru_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'njaru269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
-                self.tafde_sewnde('public class 시험 { ' + 몸체 + ' }', 성공=False)
+                self.tafde_sewnde('public class 시험 { ' + 몸체 + ' }', Moƴƴii=False)
 
     def test_실패시기존출력보존(self):
         출력 = self.mooftordu_njaru / 'native'
         출력.write_bytes(b'original-output')
-        self.tafde_sewnde('public class 시험 { public static int huutoraade() { return missing; } }', 성공=False)
+        self.tafde_sewnde('public class 시험 { public static int huutoraade() { return missing; } }', Moƴƴii=False)
         self.assertEqual(출력.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.mooftordu_njaru / 'native')]))
         # kuutoro ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.tafde_sewnde('public class 시험 { public static int huutoraade() { return kaɓirgal_njaru.포트읽기(1); } }',
-                    {'kaɓirgal_njaru': 'public class kaɓirgal_njaru { public static native int 포트읽기(int njaru); }'}, 성공=False, faandaare='user')
+                    {'kaɓirgal_njaru': 'public class kaɓirgal_njaru { public static native int 포트읽기(int njaru); }'}, Moƴƴii=False, faandaare='user')
 
     def test_내보내기검증(self):
         sewnde = 'public class 시험 { public static int huutoraade() { return 0; } static int 호출(int njaru) { return njaru; } }'
         self.tafde_sewnde(sewnde, faandaare='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.mooftordu_njaru / 'native')]))
-        self.tafde_sewnde(sewnde, 성공=False, 내보냄='bad;name=시험.호출')
-        self.tafde_sewnde(sewnde, 성공=False, 내보냄='missing=시험.없음')
+        self.tafde_sewnde(sewnde, Moƴƴii=False, 내보냄='bad;name=시험.호출')
+        self.tafde_sewnde(sewnde, Moƴƴii=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

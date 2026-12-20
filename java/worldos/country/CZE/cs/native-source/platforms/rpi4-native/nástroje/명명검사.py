@@ -22,7 +22,7 @@ def Spustit_2():
     variadický_funkce = set()
     나무들 = {}
     공용번역기들 = [úložiště_kořen/'compiler/kompilátor.py', úložiště_kořen/'compiler/기계어미리번역.py']
-    for cesta_2 in list((akce_kořen/'nástroje').glob('*.py')) + list((akce_kořen/'예제').rglob('*.py')) + 공용번역기들:
+    for cesta_2 in list((akce_kořen/'nástroje').glob('*.py')) + list((akce_kořen/'příklad').rglob('*.py')) + 공용번역기들:
         if cesta_2.name.endswith(('이름반영.py', '이름분석.py')): continue
         Soubor_POČET += 1
         나무 = ast.parse(cesta_2.read_text()); 나무들[cesta_2] = 나무
@@ -52,9 +52,9 @@ def Spustit_2():
         Předchozí_zboží, dobrá_zboží, Proces_HODNOTA_položka = vstupní_řádek.split('\t')
         if not (akce_kořen/dobrá_zboží).is_file(): 실패들.append('přesunout_HODNOTA název_souboru 없음: '+dobrá_zboží)
         if Proces_HODNOTA_položka == '호환진입점유지' and not (akce_kořen/Předchozí_zboží).is_file(): 실패들.append('호환 vstupní_bod 없음: '+Předchozí_zboží)
-    예제 = (akce_kořen.parents[1]/'example/java/UkázkaSítě.java').read_text()
+    příklad = (akce_kořen.parents[1]/'example/java/UkázkaSítě.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in příklad: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for cesta_2 in sorted((akce_kořen.parents[1]/'example/java').glob('*.java')):
@@ -76,7 +76,7 @@ def Spustit_2():
     for Název in ('cloud_řada', 'datagramový_soket', 'datagram_protokol', 'soket_ODKAZ', 'cloud_soket_ODKAZ', 'Create_účastník', 'poslat_datagram_data'):
         if re.search(r'^#define\s+'+Název+r'\b', 머리, re.M): 실패들.append('C 직접 implementace 대신 makro_HODNOTA použít_HODNOTA: '+Název)
     자바파일수 = 0
-    for kořen_HODNOTA in ('zdrojový_soubor', 'uživatelský_prostor/자바', '한국어자바'):
+    for kořen_HODNOTA in ('zdrojový_soubor', 'uživatelský_prostor/Java', '한국어자바'):
         for cesta_2 in (akce_kořen/kořen_HODNOTA).rglob('*.java'):
             자바파일수 += 1
             zdrojový_soubor = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', cesta_2.read_text())
@@ -112,6 +112,6 @@ def Spustit_2():
     cíl_HODNOTA = akce_kořen/'build/verification/naming'; cíl_HODNOTA.mkdir(parents=True, exist_ok=True)
     (cíl_HODNOTA/'report.json').write_text(json.dumps(LOGZ_ZÁZNAM, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: čeština deklarace_4f4f026b·název_souboru cesta_2·호환 vstupní_bod·komunikace 예제')
+    print('PASS: čeština deklarace_4f4f026b·název_souboru cesta_2·호환 vstupní_bod·komunikace příklad')
 
 if __name__ == '__main__': Spustit_2()

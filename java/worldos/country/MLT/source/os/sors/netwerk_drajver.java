@@ -31,9 +31,9 @@ public final class netwerk_drajver {
 
     static boolean rrisettja_VALUE() {
         mowbajl_VALUE.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int serje = mowbajl_VALUE.밀리초();
+        int serje = mowbajl_VALUE.millisekonda();
         while ((mowbajl_VALUE.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (mowbajl_VALUE.밀리초() - serje > 100) return false;
+            if (mowbajl_VALUE.millisekonda() - serje > 100) return false;
         수신위치 = 0; 송신칸 = 0;
         mowbajl_VALUE.입출력정수쓰기(입출력기준주소 + 0x30, mowbajl_VALUE.netwerk_Memorja());
         for (int INDEX = 0; INDEX < 4; INDEX++) mowbajl_VALUE.입출력정수쓰기(입출력기준주소 + 0x20 + INDEX * 4, mowbajl_VALUE.netwerk_Memorja() + 12288);
@@ -49,16 +49,16 @@ public final class netwerk_drajver {
         if (입출력기준주소 == 0) return -19;
         if (tul_VALUE < 14 || tul_VALUE > 1514) return -90;
         int stat_port = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int serje = mowbajl_VALUE.밀리초();
+        int serje = mowbajl_VALUE.millisekonda();
         while ((mowbajl_VALUE.입출력정수읽기(stat_port) & 0x2000) == 0)
-            if (mowbajl_VALUE.밀리초() - serje > 100) return -110;
+            if (mowbajl_VALUE.millisekonda() - serje > 100) return -110;
         int daqqas = tul_VALUE < 60 ? 60 : tul_VALUE;
         for (int INDEX = 0; INDEX < daqqas; INDEX++)
             mowbajl_VALUE.kiteb_Memorja(mowbajl_VALUE.netwerk_Memorja() + 12288 + INDEX, INDEX < tul_VALUE ? data[INDEX] : 0);
         mowbajl_VALUE.입출력정수쓰기(stat_port, daqqas | 0x00080000);
-        serje = mowbajl_VALUE.밀리초();
+        serje = mowbajl_VALUE.millisekonda();
         while ((mowbajl_VALUE.입출력정수읽기(stat_port) & 0xe0008000) == 0)
-            if (mowbajl_VALUE.밀리초() - serje > 100) return -110;
+            if (mowbajl_VALUE.millisekonda() - serje > 100) return -110;
         if ((mowbajl_VALUE.입출력정수읽기(stat_port) & 0x8000) == 0) { żball_COUNT++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;

@@ -20,8 +20,8 @@ public final class 수신창구 {
         catch (RuntimeException GABIM) { throw CONVERT_përjashtim.zbatoj_komandë(GABIM); }
     }
     public int numri_i_portës() { return 표준창구.getLocalPort(); }
-    public void TIMEOUT(int 밀리초) throws I_O_përjashtim {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void TIMEOUT(int milisekondë) throws I_O_përjashtim {
+        try { 표준창구.setSoTimeout(milisekondë);
         } catch (java.io.IOException GABIM) { throw CONVERT_përjashtim.I_O(GABIM); }
         catch (RuntimeException GABIM) { throw CONVERT_përjashtim.zbatoj_komandë(GABIM); }
     }

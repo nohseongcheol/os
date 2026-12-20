@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -31,10 +31,10 @@ public class 통합시험 {
         netefatsa(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("netefatsa_5fb2b747"); }
         catch (IOException 예외) { netefatsa(예외.getMessage().equals("netefatsa_5fb2b747"), "EXCEPTION"); }
-        AtomicInteger 합 = new AtomicInteger();
-        Thread tlhale_Boleng = 작업.dirisa("한글 tlhale_Boleng", () -> 합.set(123));
+        AtomicInteger Palo = new AtomicInteger();
+        Thread tlhale_Boleng = 작업.dirisa("한글 tlhale_Boleng", () -> Palo.set(123));
         작업.기다리기(tlhale_Boleng);
-        netefatsa(합.get() == 123, "THREAD");
+        netefatsa(Palo.get() == 123, "THREAD");
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
         try (ServerSocket sefara_Boleng = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> araba = 일꾼.submit(() -> {

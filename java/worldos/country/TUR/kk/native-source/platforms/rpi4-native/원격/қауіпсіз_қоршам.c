@@ -26,12 +26,12 @@
 #include <string.h>
 extern uintptr_t 보드밀리초(void);
 extern uintptr_t 보드글자쓰기(uintptr_t);
-static struct assh_context_s *문맥;
+static struct assh_context_s *Контекст;
 static struct assh_session_s *қосылым_e05f319b;
 static struct assh_channel_s *Арна_енгізу;
 static int Құлақ_қою_қатысушы=-1,бір_рангілі_мән=-1,인증됨,셸시작됨,пәрмен_Түрі,тоқтату_күй=-1,닫을예정,іске_қосу_қате,қоршам_Күту;
 static uintptr_t қосылым_уақыт,재접속시각,닫는시각;
-static unsigned char 입력줄[8192],출력줄[65536];
+static unsigned char Енгізу_жолы[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *Сөз_Мәтін,unsigned мән) {
     while(*Сөз_Мәтін)보드글자쓰기(*Сөз_Мәтін++);
@@ -61,11 +61,11 @@ static void Жабу_қосылым(void) {
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
 int 원격입력넣기(const unsigned char *деректер,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=деректер[순번];return 수;
+    if(수>sizeof(Енгізу_жолы)-입력수)return -11;
+    for(unsigned 순번=0;순번<수;순번++)Енгізу_жолы[(입력앞+입력수++)%sizeof(Енгізу_жолы)]=деректер[순번];return 수;
 }
 int 원격입력(void) {
-    if(!입력수)return -1;int таңба_мән=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return таңба_мән;
+    if(!입력수)return -1;int таңба_мән=Енгізу_жолы[입력앞];입력앞=(입력앞+1)%sizeof(Енгізу_жолы);입력수--;return таңба_мән;
 }
 void 원격출력(unsigned char таңба_мән) {
     if(!셸시작됨||닫을예정)return;
@@ -78,8 +78,8 @@ uintptr_t 보드원격명령끝(uintptr_t күй_мән){if(셸시작됨&&пәр
 uintptr_t 보드원격대기(uintptr_t күй_мән){қоршам_Күту=күй_мән!=0;return 0;}
 static int Дайындау_қоршам(void) {
     if(Құлақ_қою_қатысушы>=0)return 0;
-    if(!문맥){
-        assh_status_t Қате=assh_context_create(&문맥,ASSH_SERVER,Дайындау_Жад,0,&кездейсоқ_генератор,0);
+    if(!Контекст){
+        assh_status_t Қате=assh_context_create(&Контекст,ASSH_SERVER,Дайындау_Жад,0,&кездейсоқ_генератор,0);
         if(Қате)return -5;
         /* Explicit allowlist: no CBC, chacha20-poly1305, SHA1 MAC or compression.
          * Classic AES-CTR + HMAC-SHA256 avoids the affected Terrapin modes.
@@ -89,12 +89,12 @@ static int Дайындау_қоршам(void) {
             &assh_sign_builtin_nistp256.algo_wk.algo,
             &assh_cipher_builtin_aes128_ctr.algo,
             &assh_mac_builtin_sha256.algo,&assh_compress_none.algo,0};
-        Қате=assh_algo_register(문맥,ASSH_SAFETY_WEAK,әдіс_режим);
-        if(!Қате)Қате=assh_service_register_va(문맥,&assh_service_userauth_server,&assh_service_connection,NULL);
+        Қате=assh_algo_register(Контекст,ASSH_SAFETY_WEAK,әдіс_режим);
+        if(!Қате)Қате=assh_service_register_va(Контекст,&assh_service_userauth_server,&assh_service_connection,NULL);
         const uint8_t *열쇠=құрылғы_Кілт;
-        if(!Қате)Қате=assh_key_load(문맥,assh_context_keys(문맥),&assh_key_builtin_ecdsa_nist,
+        if(!Қате)Қате=assh_key_load(Контекст,assh_context_keys(Контекст),&assh_key_builtin_ecdsa_nist,
             ASSH_ALGO_SIGN,ASSH_KEY_FMT_PV_PEM_ASN1,&열쇠,sizeof(құрылғы_Кілт));
-        if(Қате){진단("SSH init error ",Қате);assh_context_release(문맥);문맥=0;return -5;}
+        if(Қате){진단("SSH init error ",Қате);assh_context_release(Контекст);Контекст=0;return -5;}
     }
     int порт_мән=통신끝점만들기(1);if(порт_мән<0)return порт_мән;통신주소재사용(порт_мән);
     int НӘТИЖЕ=망주소묶기(порт_мән,0,22);if(!НӘТИЖЕ)НӘТИЖЕ=연결기다리기(порт_мән);
@@ -137,7 +137,7 @@ static void 요청처리(struct assh_event_request_s *Оқиға) {
         for(unsigned 순번=0;순번<ұзындық_мән;순번++)if(!Команда[순번])return;
         пәрмен_Түрі=1;
     }else if(!같은말(&Оқиға->type,"shell")||Оқиға->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<ұзындық_мән+2)return;
+    if(sizeof(Енгізу_жолы)-입력수<ұзындық_мән+2)return;
     const unsigned char 지움=21,끝=13;
     원격입력넣기(&지움,1);if(ұзындық_мән)원격입력넣기(Команда,ұзындық_мән);원격입력넣기(&끝,1);
     셸시작됨=1;Оқиға->reply=ASSH_CONNECTION_REPLY_SUCCESS;
@@ -148,7 +148,7 @@ void 원격살피기(void) {
     if(Құлақ_қою_қатысушы<0)return;
     uintptr_t ҚАЗІР_мән=보드밀리초();
     if(бір_рангілі_мән<0){if(ҚАЗІР_мән<재접속시각)return;бір_рангілі_мән=망연결받기(Құлақ_қою_қатысушы);if(бір_рангілі_мән<0)return;
-        қосылым_уақыт=ҚАЗІР_мән;assh_status_t Қате=assh_session_create(문맥,&қосылым_e05f319b);
+        қосылым_уақыт=ҚАЗІР_мән;assh_status_t Қате=assh_session_create(Контекст,&қосылым_e05f319b);
         if(Қате){қосылым_e05f319b=0;진단("SSH session error ",Қате);Жабу_қосылым();return;}}
     if((!인증됨&&ҚАЗІР_мән-қосылым_уақыт>30000)||닫을예정==2||(닫을예정&&ҚАЗІР_мән>=닫는시각)){Жабу_қосылым();return;}
     if(Арна_енгізу&&셸시작됨&&!닫을예정) {
@@ -203,7 +203,7 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *деректер=&Оқиға.connection.channel_data;
             if(!셸시작됨||деректер->ch!=Арна_енгізу||деректер->ext){ажырату_қатысушы=1;break;}
-            unsigned 수=деректер->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
+            unsigned 수=деректер->data.size;if(수>sizeof(Енгізу_жолы)-입력수)수=sizeof(Енгізу_жолы)-입력수;
             for(unsigned 순번=0;순번<수;순번++)if(деректер->data.data[순번]==4){тоқтату_күй=0;수=순번;деректер->transferred=деректер->data.size;break;}
             원격입력넣기(деректер->data.data,수);if(!деректер->transferred)деректер->transferred=수;
             if(!수&&тоқтату_күй<0)쉬기=1;

@@ -31,25 +31,25 @@ static struct assh_session_s *conexiune_e05f319b;
 static struct assh_channel_s *Canal_intrare;
 static int Ascult_participant=-1,pereche_VALUE=-1,인증됨,셸시작됨,comandă_Tip,termina_un_apel_Stare=-1,닫을예정,boot_eroare,shell_Aștept;
 static uintptr_t conexiune_oră,재접속시각,닫는시각;
-static unsigned char 입력줄[8192],출력줄[65536];
+static unsigned char Rând_de_intrare[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *Word_SMS,unsigned VALUE) {
     while(*Word_SMS)보드글자쓰기(*Word_SMS++);
-    char cifră_VALUE[12];unsigned 수=0;do{cifră_VALUE[수++]='0'+VALUE%10;VALUE/=10;}while(VALUE);
-    while(수)보드글자쓰기(cifră_VALUE[--수]);보드글자쓰기(10);
+    char cifră_VALUE[12];unsigned număr=0;do{cifră_VALUE[număr++]='0'+VALUE%10;VALUE/=10;}while(VALUE);
+    while(număr)보드글자쓰기(cifră_VALUE[--număr]);보드글자쓰기(10);
 }
-static assh_status_t Pregătiți_Memorie(void *date,void **adresa,size_t Mărime,enum assh_alloc_type_e 종류) {
-    (void)date;(void)종류;
+static assh_status_t Pregătiți_Memorie(void *date,void **adresa,size_t Mărime,enum assh_alloc_type_e tipar) {
+    (void)date;(void)tipar;
     if(!Mărime){lansa_la_distanță(*adresa);*adresa=0;return ASSH_OK;}
     void *새주소=원격재할당(*adresa,Mărime);
     if(!새주소)return ASSH_ERR_MEM;*adresa=새주소;return ASSH_OK;
 }
 static assh_status_t Pregătiți_aleator(struct assh_context_s *date,const struct assh_buffer_s *valoare_inițială) {
-    (void)date;(void)valoare_inițială;unsigned char 시험[32];int KR=la_distanță_aleator(시험,sizeof(시험));memset(시험,0,sizeof(시험));
+    (void)date;(void)valoare_inițială;unsigned char Teste[32];int KR=la_distanță_aleator(Teste,sizeof(Teste));memset(Teste,0,sizeof(Teste));
     return KR?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *date,uint8_t *KR,size_t lungime_VALUE,uint_fast8_t 종류) {
-    (void)date;(void)종류;if(lungime_VALUE>65536)return ASSH_ERR_CRYPTO;
+static assh_status_t 난수받기(struct assh_context_s *date,uint8_t *KR,size_t lungime_VALUE,uint_fast8_t tipar) {
+    (void)date;(void)tipar;if(lungime_VALUE>65536)return ASSH_ERR_CRYPTO;
     return la_distanță_aleator(KR,lungime_VALUE)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void aleator_termina_un_apel(struct assh_context_s *date){(void)date;}
@@ -60,12 +60,12 @@ static void închide_conexiune(void) {
     if(pereche_VALUE>=0)închide_rețea(pereche_VALUE);pereche_VALUE=-1;comandă_Tip=0;termina_un_apel_Stare=-1;닫을예정=0;
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
-int 원격입력넣기(const unsigned char *date,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=date[순번];return 수;
+int 원격입력넣기(const unsigned char *date,unsigned număr) {
+    if(număr>sizeof(Rând_de_intrare)-입력수)return -11;
+    for(unsigned 순번=0;순번<număr;순번++)Rând_de_intrare[(입력앞+입력수++)%sizeof(Rând_de_intrare)]=date[순번];return număr;
 }
 int 원격입력(void) {
-    if(!입력수)return -1;int caracter_VALUE=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return caracter_VALUE;
+    if(!입력수)return -1;int caracter_VALUE=Rând_de_intrare[입력앞];입력앞=(입력앞+1)%sizeof(Rând_de_intrare);입력수--;return caracter_VALUE;
 }
 void 원격출력(unsigned char caracter_VALUE) {
     if(!셸시작됨||닫을예정)return;
@@ -100,8 +100,8 @@ static int Pregătiți_shell(void) {
     int KR=NET_BIND(muta_VALUE,0,22);if(!KR)KR=NET_asculta(muta_VALUE);
     if(KR<0){închide_rețea(muta_VALUE);return KR;}Ascult_participant=muta_VALUE;return 0;
 }
-uintptr_t Avizier_control_la_distanță(uintptr_t 종류,uintptr_t Acțiuni) {
-    if(종류==1)return(uint32_t)control_la_distanță_afișa(Acțiuni);
+uintptr_t Avizier_control_la_distanță(uintptr_t tipar,uintptr_t Acțiuni) {
+    if(tipar==1)return(uint32_t)control_la_distanță_afișa(Acțiuni);
     if(Acțiuni==0){închide_conexiune();if(Ascult_participant>=0)închide_rețea(Ascult_participant);Ascult_participant=-1;return 0;}
     if(Acțiuni==1){boot_eroare=Pregătiți_shell();return(uint32_t)boot_eroare;}
     return(uint32_t)(Ascult_participant>=0?1:boot_eroare);
@@ -137,7 +137,7 @@ static void handle_cerere(struct assh_event_request_s *Eveniment) {
         for(unsigned 순번=0;순번<lungime_VALUE;순번++)if(!Comandă[순번])return;
         comandă_Tip=1;
     }else if(!같은말(&Eveniment->type,"shell")||Eveniment->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<lungime_VALUE+2)return;
+    if(sizeof(Rând_de_intrare)-입력수<lungime_VALUE+2)return;
     const unsigned char 지움=21,끝=13;
     원격입력넣기(&지움,1);if(lungime_VALUE)원격입력넣기(Comandă,lungime_VALUE);원격입력넣기(&끝,1);
     셸시작됨=1;Eveniment->reply=ASSH_CONNECTION_REPLY_SUCCESS;
@@ -152,9 +152,9 @@ void 원격살피기(void) {
         if(eroare){conexiune_e05f319b=0;진단("SSH session error ",eroare);închide_conexiune();return;}}
     if((!인증됨&&NOW_VALUE-conexiune_oră>30000)||닫을예정==2||(닫을예정&&NOW_VALUE>=닫는시각)){închide_conexiune();return;}
     if(Canal_intrare&&셸시작됨&&!닫을예정) {
-        if(출력수){size_t 수=sizeof(출력줄)-출력앞;if(수>출력수)수=출력수;if(수>2048)수=2048;
-            assh_status_t eroare=assh_channel_data(Canal_intrare,출력줄+출력앞,&수);
-            if(!eroare){출력앞=(출력앞+수)%sizeof(출력줄);출력수-=수;}
+        if(출력수){size_t număr=sizeof(출력줄)-출력앞;if(număr>출력수)număr=출력수;if(număr>2048)număr=2048;
+            assh_status_t eroare=assh_channel_data(Canal_intrare,출력줄+출력앞,&număr);
+            if(!eroare){출력앞=(출력앞+număr)%sizeof(출력줄);출력수-=număr;}
             else if(eroare!=ASSH_NO_DATA){închide_conexiune();return;}
         }
         if(termina_un_apel_Stare>=0&&!출력수){unsigned char Stare_VALUE[4];assh_store_u32(Stare_VALUE,(uint32_t)termina_un_apel_Stare);
@@ -168,15 +168,15 @@ void 원격살피기(void) {
         assh_status_t eroare=ASSH_OK;int 쉬기=0,deconecta_participant=0;
         switch(Eveniment.id) {
         case ASSH_EVENT_READ: {
-            int 수=통신읽기(pereche_VALUE,Eveniment.transport.read.buf.data,Eveniment.transport.read.buf.size);
-            if(수>0)Eveniment.transport.read.transferred=수;
-            else if(수==-11)쉬기=1;else deconecta_participant=1;
+            int număr=통신읽기(pereche_VALUE,Eveniment.transport.read.buf.data,Eveniment.transport.read.buf.size);
+            if(număr>0)Eveniment.transport.read.transferred=număr;
+            else if(număr==-11)쉬기=1;else deconecta_participant=1;
             break;
         }
         case ASSH_EVENT_WRITE: {
-            int 수=NET_scriere(pereche_VALUE,Eveniment.transport.write.buf.data,Eveniment.transport.write.buf.size);
-            if(수>0)Eveniment.transport.write.transferred=수;
-            else if(수==-11)쉬기=1;else deconecta_participant=1;
+            int număr=NET_scriere(pereche_VALUE,Eveniment.transport.write.buf.data,Eveniment.transport.write.buf.size);
+            if(număr>0)Eveniment.transport.write.transferred=număr;
+            else if(număr==-11)쉬기=1;else deconecta_participant=1;
             break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_METHODS:
@@ -187,8 +187,8 @@ void 원격살피기(void) {
             struct assh_event_userauth_server_password_s *date=&Eveniment.userauth_server.password;
             if(같은말(&date->username,"user")&&date->password.size<=256&&!date->new_password.size) {
                 unsigned char rezumat_VALUE[32];la_distanță_rezumat(date->password.data,date->password.size,rezumat_VALUE);
-                unsigned 차이=0;for(unsigned 순번=0;순번<32;순번++)차이|=rezumat_VALUE[순번]^shell_parolă_rezumat[순번];memset(rezumat_VALUE,0,32);
-                if(!차이)date->result=ASSH_SERVER_PWSTATUS_SUCCESS;
+                unsigned diferență=0;for(unsigned 순번=0;순번<32;순번++)diferență|=rezumat_VALUE[순번]^shell_parolă_rezumat[순번];memset(rezumat_VALUE,0,32);
+                if(!diferență)date->result=ASSH_SERVER_PWSTATUS_SUCCESS;
             }break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_SUCCESS: 인증됨=1;break;
@@ -203,10 +203,10 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *date=&Eveniment.connection.channel_data;
             if(!셸시작됨||date->ch!=Canal_intrare||date->ext){deconecta_participant=1;break;}
-            unsigned 수=date->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
-            for(unsigned 순번=0;순번<수;순번++)if(date->data.data[순번]==4){termina_un_apel_Stare=0;수=순번;date->transferred=date->data.size;break;}
-            원격입력넣기(date->data.data,수);if(!date->transferred)date->transferred=수;
-            if(!수&&termina_un_apel_Stare<0)쉬기=1;
+            unsigned număr=date->data.size;if(număr>sizeof(Rând_de_intrare)-입력수)număr=sizeof(Rând_de_intrare)-입력수;
+            for(unsigned 순번=0;순번<număr;순번++)if(date->data.data[순번]==4){termina_un_apel_Stare=0;număr=순번;date->transferred=date->data.size;break;}
+            원격입력넣기(date->data.data,număr);if(!date->transferred)date->transferred=număr;
+            if(!număr&&termina_un_apel_Stare<0)쉬기=1;
             break;
         }
         case ASSH_EVENT_CHANNEL_EOF: break; /* stdin EOF does not close stdout. */

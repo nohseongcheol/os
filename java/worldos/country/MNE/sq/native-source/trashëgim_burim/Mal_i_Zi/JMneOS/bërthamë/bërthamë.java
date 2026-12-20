@@ -3,7 +3,7 @@ package Mal_i_Zi.JMneOS.bërthamë;
 
 import Mal_i_Zi.JMneOS.기억공간.Memorie_menaxher;
 import Mal_i_Zi.JMneOS.기억공간.faqe_menaxher;
-import Mal_i_Zi.JMneOS.입력.입력관리자;
+import Mal_i_Zi.JMneOS.Hyrje.입력관리자;
 import Mal_i_Zi.JMneOS.작업.Proces_VALUE;
 import Mal_i_Zi.JMneOS.작업.Planifikuesi;
 import Mal_i_Zi.JMneOS.체계호출.체계호출;

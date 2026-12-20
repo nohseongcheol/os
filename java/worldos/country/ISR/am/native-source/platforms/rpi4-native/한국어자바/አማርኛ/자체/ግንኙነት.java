@@ -11,7 +11,7 @@ public final class ግንኙነት {
         } catch (java.io.IOException ስህተት) { throw 예외변환.ግቤት_ውጤት(ስህተት); }
         catch (RuntimeException ስህተት) { throw 예외변환.ፈጽም_ትእዛዝ(ስህተት); }
     }
-    public 입력흐름 입력() throws ግቤት_ውጤት_ልዩነት {
+    public 입력흐름 ማስገቢያ() throws ግቤት_ውጤት_ልዩነት {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException ስህተት) { throw 예외변환.ግቤት_ውጤት(ስህተት); }
         catch (RuntimeException ስህተት) { throw 예외변환.ፈጽም_ትእዛዝ(ስህተት); }
@@ -21,8 +21,8 @@ public final class ግንኙነት {
         } catch (java.io.IOException ስህተት) { throw 예외변환.ግቤት_ውጤት(ስህተት); }
         catch (RuntimeException ስህተት) { throw 예외변환.ፈጽም_ትእዛዝ(ስህተት); }
     }
-    public void 대기시간(int 밀리초) throws ግቤት_ውጤት_ልዩነት {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void 대기시간(int ሚሊሰከንድ) throws ግቤት_ውጤት_ልዩነት {
+        try { 표준연결.setSoTimeout(ሚሊሰከንድ);
         } catch (java.io.IOException ስህተት) { throw 예외변환.ግቤት_ውጤት(ስህተት); }
         catch (RuntimeException ስህተት) { throw 예외변환.ፈጽም_ትእዛዝ(ስህተት); }
     }

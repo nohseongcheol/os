@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) Verkfæri/개발꾸러미내보내기.py
 
-.PHONY: 모두 smíð_kerfi keyra_skipun 시험 통신 skjáborð_Sýn mynd_VALUE 개발꾸러미
+.PHONY: 모두 smíð_kerfi keyra_skipun 시험 Samskipti skjáborð_Sýn mynd_VALUE 개발꾸러미
 모두: all
 smíð_kerfi: build
 keyra_skipun: run
 시험: test
-통신: network
+Samskipti: network
 skjáborð_Sýn: desktop
 mynd_VALUE: image
 개발꾸러미: sdk

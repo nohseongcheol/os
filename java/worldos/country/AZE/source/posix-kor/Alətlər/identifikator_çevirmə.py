@@ -18,16 +18,16 @@ def CONVERT_VALUE(QAYNAQ):
 def icra_etmək_əmr():
     parser_48ee4b1b = argparse.ArgumentParser()
     parser_48ee4b1b.add_argument('원본', type=Path)
-    parser_48ee4b1b.add_argument('출력', type=Path)
+    parser_48ee4b1b.add_argument('çıxış', type=Path)
     인수 = parser_48ee4b1b.parse_args()
     for FAYL in sorted(인수.원본.rglob('*')):
         if FAYL.suffix not in ('.c', '.h'):
             continue
-        출력 = 인수.출력 / FAYL.relative_to(인수.원본)
-        출력.parent.mkdir(parents=True, exist_ok=True)
+        çıxış = 인수.çıxış / FAYL.relative_to(인수.원본)
+        çıxış.parent.mkdir(parents=True, exist_ok=True)
         새원문 = CONVERT_VALUE(FAYL.read_text())
-        if not 출력.exists() or 출력.read_text() != 새원문:
-            출력.write_text(새원문)
+        if not çıxış.exists() or çıxış.read_text() != 새원문:
+            çıxış.write_text(새원문)
 
 if __name__ == '__main__':
     icra_etmək_əmr()

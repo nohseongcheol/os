@@ -22,10 +22,10 @@ def چلائیں():
     해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');دلائل=해석기.parse_args()
     عکس_ڈالنا_روٹ=Path(__file__).resolve().parents[1];ترتیبات={};نام_جدول={}
     if دلائل.edition:
-        나라=دلائل.edition.resolve();ترتیبات=json.loads((나라/'native.json').read_text());نام_جدول=ترتیبات['identifiers'];عکس_ڈالنا_روٹ=나라/ترتیبات['source']/ترتیبات['native']
+        خطہ=دلائل.edition.resolve();ترتیبات=json.loads((خطہ/'native.json').read_text());نام_جدول=ترتیبات['identifiers'];عکس_ڈالنا_روٹ=خطہ/ترتیبات['source']/ترتیبات['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        میزبان=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(خطہ/'native-edition.py'),'check'])
+        میزبان=خطہ/'host/qemu'
         if میزبان.is_file():os.environ['QEMU_AARCH64']=str(میزبان)
     ٹولز=عکس_ڈالنا_روٹ/Path(ترتیبات.get('runner','ٹولز/نفاذ_کریں_حکم.py')).parent
     sys.path.insert(0,str(ٹولز))

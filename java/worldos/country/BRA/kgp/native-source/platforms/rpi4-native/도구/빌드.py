@@ -46,7 +46,7 @@ def 시작():
         'jdraw_height': '화면합성.높이얻기', 'jdraw_count_low': '화면합성.기록아래얻기',
         'jdraw_count_high': '화면합성.기록위얻기', 'jdraw_clip': '화면합성.범위',
         'jdraw_clip_value': '화면합성.범위값', 'jdraw_begin': '화면합성.시작',
-        'jdraw_end': '화면합성.마침', 'jdraw_pixel': '화면합성.화소',
+        'jdraw_end': '화면합성.마침', 'jdraw_pixel': '화면합성.pixel',
         'jdraw_rectangle': '화면합성.사각그림', 'jdraw_pointer': '화면합성.포인터'})
     공개목록.update({'jfs_mkdir': '기억파일.폴더만들기', 'jfs_rmdir': '기억파일.폴더지우기', 'jfs_kind': '기억파일.항목종류'})
     공개목록.update({'jnet_socket': '되돌림망.만들기', 'jnet_bind': '되돌림망.묶기',

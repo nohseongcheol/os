@@ -11,8 +11,8 @@ from 자바시험 import تەھرىرلەش_قىممىتى, مېھمان_ھۆج�
 def ئىجرا_قىلىش_بۇيرۇق():
     ئۆلچەم = {}
     مەنبە = (ئورۇن.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
-    for 종류 in ('elf', 'iso'):
-        ماشىنا = مەۋھۇم_ماشىنا(ئورۇن / ('build/kernel.' + 종류), 종류, تور_قىممىتى=False)
+    for تۈر in ('elf', 'iso'):
+        ماشىنا = مەۋھۇم_ماشىنا(ئورۇن / ('build/kernel.' + تۈر), تۈر, تور_قىممىتى=False)
         try:
             تەھرىرلەش_قىممىتى(ماشىنا, 'FileDemo.java', مەنبە)
             ماشىنا.بۇيرۇق('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
@@ -38,10 +38,10 @@ public class FileDemo {
             ماشىنا.بۇيرۇق('javac FileDemo.java', ['Exit: 0'])
             ماشىنا.بۇيرۇق('java FileDemo', ['FileNotFoundException', 'Exit: 1'])
             ماشىنا.بۇيرۇق('run hello recovered', ['Exit: 0'])
-            ئۆلچەم[종류] = ماشىنا.خاتىرە_قۇر.decode('utf-8', 'replace')
+            ئۆلچەم[تۈر] = ماشىنا.خاتىرە_قۇر.decode('utf-8', 'replace')
         finally:
             ماشىنا.ياپ()
-        print('PASS:', 종류, '게스트 Java ھۆججەت ھاسىل_قىلىش/이어쓰기/بايت_قىممىتى/EOF/닫힘/مەغلۇپ_بولۇش_قىممىتى/OpenJDK 교차 ئىجرا_قىلىش_بۇيرۇق', flush=True)
+        print('PASS:', تۈر, '게스트 Java ھۆججەت ھاسىل_قىلىش/이어쓰기/بايت_قىممىتى/EOF/닫힘/مەغلۇپ_بولۇش_قىممىتى/OpenJDK 교차 ئىجرا_قىلىش_بۇيرۇق', flush=True)
     (ئورۇن / 'build/자바파일시험.json').write_text(json.dumps(ئۆلچەم, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':

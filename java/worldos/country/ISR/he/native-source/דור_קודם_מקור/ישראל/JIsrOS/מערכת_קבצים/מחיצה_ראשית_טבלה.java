@@ -8,17 +8,17 @@ import java.util.List;
 /** DOS MBR의 네 ערך_ברירת_מחדל 분할 영역을 읽는다. */
 public final class מחיצה_ראשית_טבלה {
     public static final class מחיצה_ערך {
-        private final int 종류;
+        private final int מין;
         private final long התחל_מקטע;
         private final long 구역수;
 
-        מחיצה_ערך(int 종류, long התחל_מקטע, long 구역수) {
-            this.종류 = 종류;
+        מחיצה_ערך(int מין, long התחל_מקטע, long 구역수) {
+            this.מין = מין;
             this.התחל_מקטע = התחל_מקטע;
             this.구역수 = 구역수;
         }
 
-        public int 종류() { return 종류; }
+        public int מין() { return מין; }
         public long התחל_מקטע() { return התחל_מקטע; }
         public long 구역수() { return 구역수; }
     }
@@ -31,11 +31,11 @@ public final class מחיצה_ראשית_טבלה {
         List<מחיצה_ערך> תוצאה = new ArrayList<מחיצה_ערך>();
         for (int מדד = 0; מדד < 4; מדד++) {
             int מיקום = 446 + מדד * 16;
-            int 종류 = 첫구역[מיקום + 4] & 0xff;
+            int מין = 첫구역[מיקום + 4] & 0xff;
             long הפעלה = 작은순서정수(첫구역, מיקום + 8);
             long גודל = 작은순서정수(첫구역, מיקום + 12);
-            if (종류 != 0 && גודל != 0) {
-                תוצאה.add(new מחיצה_ערך(종류, הפעלה, גודל));
+            if (מין != 0 && גודל != 0) {
+                תוצאה.add(new מחיצה_ערך(מין, הפעלה, גודל));
             }
         }
         return Collections.unmodifiableList(תוצאה);

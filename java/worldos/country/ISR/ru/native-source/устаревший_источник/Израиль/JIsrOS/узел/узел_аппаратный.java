@@ -8,11 +8,11 @@ import Израиль.JIsrOS.Ядро.аппаратный_ЗНАЧЕН;
 /** 일반 JVM에서 관리 커널을 결정적으로 시험하는 аппаратный_ЗНАЧЕН 대역이다. */
 public final class узел_аппаратный implements аппаратный_ЗНАЧЕН {
     private final Map<Integer, Integer> аппаратный_порт_ЗНАЧЕН = new HashMap<Integer, Integer>();
-    private final StringBuilder 직렬기록 = new StringBuilder();
+    private final StringBuilder журналПоследовательногоПорта = new StringBuilder();
 
     @Override
-    public void 직렬출력(String контент_ЗНАЧЕН) {
-        직렬기록.append(контент_ЗНАЧЕН);
+    public void последовательныйВывод(String контент_ЗНАЧЕН) {
+        журналПоследовательногоПорта.append(контент_ЗНАЧЕН);
         System.out.print(контент_ЗНАЧЕН);
     }
 
@@ -28,12 +28,12 @@ public final class узел_аппаратный implements аппаратный
     }
 
     @Override
-    public void 중앙처리장치멈춤() {
+    public void остановитьПроцессор() {
         // узел 시험에서는 Далее_товар 사건을 기다리지 않고 즉시 반환한다.
     }
 
-    public String 직렬기록() {
-        return 직렬기록.toString();
+    public String журналПоследовательногоПорта() {
+        return журналПоследовательногоПорта.toString();
     }
 }
 

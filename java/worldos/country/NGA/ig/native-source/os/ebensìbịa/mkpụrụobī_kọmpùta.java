@@ -25,7 +25,7 @@ public final class mkpụrụobī_kọmpùta {
     public static void Bido() {
         문자단말.Kwado();
         문자단말.Chekwaa_ozi("JKOROS NATIVE JAVA\n");
-        문자단말.Chekwaa_ozi("자바 기계어 mkpụrụobī_kọmpùta_valuu Bido\n");
+        문자단말.Chekwaa_ozi("Java 기계어 mkpụrụobī_kọmpùta_valuu Bido\n");
         if (njìarụ_valuu.부팅표식() != 0x2badb002) {
             문자단말.Chekwaa_ozi("BAD MULTIBOOT MAGIC\n");
             njìarụ_valuu.정지();

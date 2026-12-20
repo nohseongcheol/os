@@ -10,13 +10,13 @@ public final class kodols {
     static boolean 시험() {
         int[] 값들 = new int[4];
         값들[2] = kopsumma_VALUE(10);
-        int 음수 = -7;
-        int 최소 = 0x80000000;
+        int Negatīvs = -7;
+        int Minimums = 0x80000000;
         int nodaļa_mērs = -1;
         int INDEX = atmiņa_reģions.piešķirt_Krātuve();
         boolean padot_VALUE = 값들[0] == 0 && 값들[2] == 55 && 값들.length == 4
-            && 음수 / 3 == -2 && 음수 % 3 == -1 && 최소 / nodaļa_mērs == 최소
-            && 최소 % nodaļa_mērs == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
+            && Negatīvs / 3 == -2 && Negatīvs % 3 == -1 && Minimums / nodaļa_mērs == Minimums
+            && Minimums % nodaļa_mērs == 0 && "한글".length() == 2 && "한글".charAt(1) == '글'
             && INDEX >= 0 && atmiņa_reģions.atdot_mērs(INDEX) && !atmiņa_reģions.atdot_mērs(INDEX);
         SMS_Terminālis.Rakstīt(padot_VALUE ? "JAVA SELFTEST PASS\n" : "JAVA SELFTEST FAIL\n");
         return padot_VALUE;
@@ -25,7 +25,7 @@ public final class kodols {
     public static void Palaist() {
         SMS_Terminālis.Sagatavot();
         SMS_Terminālis.Rakstīt("JKOROS NATIVE JAVA\n");
-        SMS_Terminālis.Rakstīt("자바 기계어 kodols_VALUE Palaist\n");
+        SMS_Terminālis.Rakstīt("Java 기계어 kodols_VALUE Palaist\n");
         if (ierīce_VALUE.부팅표식() != 0x2badb002) {
             SMS_Terminālis.Rakstīt("BAD MULTIBOOT MAGIC\n");
             ierīce_VALUE.정지();

@@ -19,11 +19,11 @@ def կատարել_հրաման():
     해석기 = argparse.ArgumentParser()
     해석기.add_argument('원본', type=Path)
     해석기.add_argument('Ելք', type=Path)
-    인수 = 해석기.parse_args()
-    for Ֆայլ in sorted(인수.원본.rglob('*')):
+    արգումենտ = 해석기.parse_args()
+    for Ֆայլ in sorted(արգումենտ.원본.rglob('*')):
         if Ֆայլ.suffix not in ('.c', '.h'):
             continue
-        Ելք = 인수.Ելք / Ֆայլ.relative_to(인수.원본)
+        Ելք = արգումենտ.Ելք / Ֆայլ.relative_to(արգումենտ.원본)
         Ելք.parent.mkdir(parents=True, exist_ok=True)
         새원문 = 변환(Ֆայլ.read_text())
         if not Ելք.exists() or Ելք.read_text() != 새원문:

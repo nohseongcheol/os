@@ -7,7 +7,7 @@ from നടപ്പാക്കുക_കമാന്_ഡ് import പ്ര�
 def നടപ്പിലാക്കുക():
     ഉദ്ദിഷ്ടസ്ഥാനം_മൂല്യം_പദവി=പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം/'build/verification/swing';ഉദ്ദിഷ്ടസ്ഥാനം_മൂല്യം_പദവി.mkdir(parents=True,exist_ok=True)
     ക്ലാസ്_പാത=പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം/'build/verification/new-java';ക്ലാസ്_പാത.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം/'dist/jkoros-native-korean.jar'),'-d',str(ക്ലാസ്_പാത),str(പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം/'시험/자바/스윙시험.java'),str(പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം/'dist/jkoros-native-korean.jar'),'-d',str(ക്ലാസ്_പാത),str(പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം/'시험/ജാവ/스윙시험.java'),str(പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം/'시험/ജാവ/한글창시험.java')])
     నిర్ధారణ_నివేదిక={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം/'build/kernel8.img').read_bytes()).hexdigest()};ലോഗ്_രേഖ=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

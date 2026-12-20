@@ -9,15 +9,15 @@ public class UMTHOMBO {
         Files.writeString(iFayili, "Hello from WorldOS!\n");
         System.out.print(Files.readString(iFayili));
         SwingUtilities.invokeLater(() -> {
-            JFrame window = new JFrame("WorldOS · OpenJDK · Swing");
+            JFrame i_window = new JFrame("WorldOS · OpenJDK · Swing");
             JButton button = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
             button.setFont(new Font("Dialog", Font.PLAIN, 24));
-            button.addActionListener(event -> JOptionPane.showMessageDialog(window, "Swing is running inside Linux."));
-            window.add(button);
-            window.setSize(720, 200);
-            window.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-            window.setLocationRelativeTo(null);
-            window.setVisible(true);
+            button.addActionListener(umcimbi -> JOptionPane.showMessageDialog(i_window, "Swing is running inside Linux."));
+            i_window.add(button);
+            i_window.setSize(720, 200);
+            i_window.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+            i_window.setLocationRelativeTo(null);
+            i_window.setVisible(true);
         });
     }
 }

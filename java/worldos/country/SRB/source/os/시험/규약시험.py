@@ -43,7 +43,7 @@ def Изврши_команда():
                 рачунар.Наредба('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 рачунар.Наредба('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 ИСХОД[종류] = рачунар.евиденција_ред.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX Датотека/공유 Положај/삭제 수명/адреса заштитити_вриједност/UDP/표준 입력/기존 Java', flush=True)
+                print('PASS:', 종류, 'POSIX Датотека/공유 Положај/삭제 수명/адреса заштитити_вриједност/UDP/표준 Унос/기존 Java', flush=True)
             finally:
                 рачунар.Затворен()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료

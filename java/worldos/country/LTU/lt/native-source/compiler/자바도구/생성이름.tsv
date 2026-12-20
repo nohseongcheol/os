@@ -4,7 +4,7 @@ heap_used	동적기억사용량
 new_array	priskirti_ARRAY
 checked	čekis_ARRAY_INDEX
 length	길이얻기
-divide	나누기
+divide	paryškintas_dalybos_ženklas
 remainder	나머지여부
 arithmetic_shift	부호유지옮기기
 count	prekė_COUNT

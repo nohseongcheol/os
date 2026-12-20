@@ -51,8 +51,8 @@ public final class 과정 {
         return 종료값;
     }
 
-    public void 종료(int 값) {
-        종료값 = 값 & 0xff;
+    public void 종료(int Virði) {
+        종료값 = Virði & 0xff;
         상태 = 과정상태.종료;
     }
 
@@ -62,15 +62,15 @@ public final class 과정 {
 
     public void 프로그램끝설정(int 새끝) {
         if (새끝 < 0x06000000 || 새끝 > 0x07000000) {
-            throw new IllegalArgumentException("프로그램 끝 범위를 벗어났습니다.");
+            throw new IllegalArgumentException("Forrit 끝 범위를 벗어났습니다.");
         }
         프로그램끝 = 새끝;
     }
 
-    public void 실행문맥설정(int 시작주소, String[] 인자, String[] 환경) {
+    public void 실행문맥설정(int 시작주소, String[] 인자, String[] umhvørvi) {
         실행시작주소 = 시작주소;
         실행인자 = 인자.clone();
-        환경값 = 환경.clone();
+        환경값 = umhvørvi.clone();
     }
 
     public int 실행시작주소() { return 실행시작주소; }

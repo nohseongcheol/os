@@ -16,7 +16,7 @@ from 예제되돌림서버 import kaja_Serverid
 from Täida_käsk import Project_juur
 
 
-def test_언어(Keeled,kaja_server_kirje,näitaja_andmed):
+def test_Keel(Keeled,kaja_server_kirje,näitaja_andmed):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));failiedastus_pordinumber=임시자원.getsockname()[1]
     Protsess=subprocess.Popen(['python3',str(Project_juur/'Tööriistad/Täida_käsk.py'),'--desktop','--network','--port','0','--ftp-port',str(failiedastus_pordinumber)],
@@ -107,13 +107,13 @@ def test_언어(Keeled,kaja_server_kirje,näitaja_andmed):
         elif Keeled=='c':
             for Nimi_2,전달값,예상결과 in [('Väljund','', 'C Väljund: 안녕하세요 😀'),('Fail','',예상파일),
                     ('네트워크',' '+str(kaja_server_kirje.UDP_port),'C 네트워크 kinnitama: UDP 한글')]:
-                Täida_käsk('cc '+Nimi_2+'예제.c -o Täida_käsk','Compiled native ARM64 ELF:')
+                Täida_käsk('cc '+Nimi_2+'Näited.c -o Täida_käsk','Compiled native ARM64 ELF:')
                 Täida_käsk('./Täida_käsk'+전달값,예상결과)
             Täida_käsk('cc JooniseNäide.c -o Täida_käsk','Compiled native ARM64 ELF:');graafika_käsk='./Täida_käsk'
         else:
             for Nimi_2,전달값,예상결과 in [('Väljund','','PYTHON Väljund: 안녕하세요 😀'),('Fail','',예상파일),
                     ('네트워크',' '+str(kaja_server_kirje.UDP_port),'PYTHON 네트워크 kinnitama: UDP 한글')]:
-                Täida_käsk('python '+Nimi_2+'예제.py'+전달값,예상결과)
+                Täida_käsk('python '+Nimi_2+'Näited.py'+전달값,예상결과)
             graafika_käsk='python JooniseNäide.py'
         START_joonis=START_nihe(graafika_käsk)
         Tekst=saama_meil('그림을 확인한 Tagasi_VALUE Enter를 누르세요.\r\n'.encode(),START_joonis)
@@ -130,7 +130,7 @@ def test_언어(Keeled,kaja_server_kirje,näitaja_andmed):
         assert 'exit 0' in saama_meil(b'jkoros-native> ',START_joonis)
         if Keeled=='java':
             START_aken=START_nihe('java AknaNäide')
-            saama_meil('GUI 예제 Ettevalmistamine: AknaNäide'.encode(),START_aken)
+            saama_meil('GUI Näited Ettevalmistamine: AknaNäide'.encode(),START_aken)
             def klõps_VALUE(가로,vertikaal_ametikoht):
                 for nupp in (1,0):klient.sendall(struct.pack('>BBHH',5,nupp,가로,vertikaal_ametikoht))
             time.sleep(.3)
@@ -176,7 +176,7 @@ def Käivita_2():
     try:
         with kaja_Serverid() as kaja_server_kirje:
             for Keeled in ('java','c','python'):
-                test_언어(Keeled,kaja_server_kirje,näitaja_andmed);kinnitamine_aruanne['languages'].append(Keeled)
+                test_Keel(Keeled,kaja_server_kirje,näitaja_andmed);kinnitamine_aruanne['languages'].append(Keeled)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert kaja_server_kirje.수신됨==[(ala_VALUE,andmed.encode()) for ala_VALUE,andmed in 예상결과],kaja_server_kirje.수신됨
             kinnitamine_aruanne['host_network_payloads']=[{'protocol':ala_VALUE,'text':andmed.decode()} for ala_VALUE,andmed in kaja_server_kirje.수신됨]

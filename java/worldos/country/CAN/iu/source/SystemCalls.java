@@ -11,42 +11,42 @@ import java.util.*;
 /** Local-language Java entry points into the real JDK/Linux implementation. */
 public final class SystemCalls {
     private SystemCalls() { }
-    public static RandomAccessFile open(String path, String mode) throws IOException {
-        return new RandomAccessFile(path, mode);
+    public static RandomAccessFile open(String aqqut, String mode) throws IOException {
+        return new RandomAccessFile(aqqut, mode);
     }
-    public static int read(RandomAccessFile file, byte[] data) throws IOException {
-        return file.read(data);
+    public static int read(RandomAccessFile ini, byte[] titiqqat) throws IOException {
+        return ini.read(titiqqat);
     }
-    public static void write(RandomAccessFile file, byte[] data) throws IOException {
-        file.write(data);
+    public static void titiraq(RandomAccessFile ini, byte[] titiqqat) throws IOException {
+        ini.write(titiqqat);
     }
-    public static void seek(RandomAccessFile file, long position) throws IOException {
-        file.seek(position);
+    public static void seek(RandomAccessFile ini, long position) throws IOException {
+        ini.seek(position);
     }
-    public static void sync(RandomAccessFile file) throws IOException {
-        file.getFD().sync();
+    public static void sync(RandomAccessFile ini) throws IOException {
+        ini.getFD().sync();
     }
-    public static void close(RandomAccessFile file) throws IOException {
-        file.close();
+    public static void matuli(RandomAccessFile ini) throws IOException {
+        ini.close();
     }
-    public static void remove(String path) throws IOException {
-        Files.delete(Paths.get(path));
+    public static void remove(String aqqut) throws IOException {
+        Files.delete(Paths.get(aqqut));
     }
-    public static long size(String path) throws IOException {
-        return Files.size(Paths.get(path));
+    public static long size(String aqqut) throws IOException {
+        return Files.size(Paths.get(aqqut));
     }
-    public static Socket connect(String address, int port) throws IOException {
+    public static Socket kasurli(String address, int port) throws IOException {
         return new Socket(address, port);
     }
     public static DatagramSocket datagram(int port) throws SocketException {
         return new DatagramSocket(port);
     }
-    public static Thread thread(Runnable action) {
-        Thread thread = new Thread(action);
+    public static Thread thread(Runnable sugiarut) {
+        Thread thread = new Thread(sugiarut);
         thread.start();
         return thread;
     }
-    public static Process execute(List<String> command) throws IOException {
-        return new ProcessBuilder(command).start();
+    public static Process execute(List<String> piqujijjut) throws IOException {
+        return new ProcessBuilder(piqujijjut).start();
     }
 }

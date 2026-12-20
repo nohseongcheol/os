@@ -22,7 +22,7 @@ compiler/기계어미리번역.py	140	self	자신
 compiler/기계어미리번역.py	140	ref	참조
 compiler/기계어미리번역.py	145	self	자신
 compiler/기계어미리번역.py	145	cls	클래스자료
-compiler/기계어미리번역.py	145	name	이름
+compiler/기계어미리번역.py	145	name	areng
 compiler/기계어미리번역.py	145	desc	서술
 compiler/기계어미리번역.py	145	attrs	속성
 compiler/기계어미리번역.py	148	reader	읽개
@@ -35,7 +35,7 @@ compiler/기계어미리번역.py	276	self	자신
 compiler/기계어미리번역.py	276	entry	진입점
 compiler/기계어미리번역.py	276	exports	내보내기목록
 compiler/기계어미리번역.py	291	fields	필드선언들
-compiler/기계어미리번역.py	295	name	이름
+compiler/기계어미리번역.py	295	name	areng
 compiler/기계어미리번역.py	319	spec	내보내기지정
 compiler/기계어미리번역.py	319	exports	내보내기목록
 compiler/기계어미리번역.py	322	strings	문자열선언들
@@ -53,7 +53,7 @@ compiler/기계어미리번역.py	134	tag	종류
 compiler/기계어미리번역.py	136	tag	종류
 compiler/기계어미리번역.py	141	args	인수
 compiler/기계어미리번역.py	147	cls	클래스자료
-compiler/기계어미리번역.py	147	name	이름
+compiler/기계어미리번역.py	147	name	areng
 compiler/기계어미리번역.py	147	desc	서술
 compiler/기계어미리번역.py	147	attrs	속성
 compiler/기계어미리번역.py	149	stack	쌓임깊이
@@ -123,7 +123,7 @@ compiler/기계어미리번역.py	299	init	초기화함수
 compiler/기계어미리번역.py	299	state	초기화상태
 compiler/기계어미리번역.py	301	body	함수원문
 compiler/기계어미리번역.py	304	cls	클래스자료
-compiler/기계어미리번역.py	304	name	이름
+compiler/기계어미리번역.py	304	name	areng
 compiler/기계어미리번역.py	305	r	후보
 compiler/기계어미리번역.py	308	candidates	후보들
 compiler/기계어미리번역.py	309	params	매개변수들
@@ -167,13 +167,13 @@ compiler/기계어미리번역.py	293	attrs	속성
 compiler/기계어미리번역.py	293	constant	상수표현
 compiler/기계어미리번역.py	294	fields	필드선언들
 compiler/기계어미리번역.py	294	value	상수값
-compiler/기계어미리번역.py	296	name	이름
-compiler/기계어미리번역.py	296	name	이름
+compiler/기계어미리번역.py	296	name	areng
+compiler/기계어미리번역.py	296	name	areng
 compiler/기계어미리번역.py	297	declarations	선언들
 compiler/기계어미리번역.py	297	init	초기화함수
 compiler/기계어미리번역.py	298	fields	필드선언들
 compiler/기계어미리번역.py	298	state	초기화상태
-compiler/기계어미리번역.py	300	name	이름
+compiler/기계어미리번역.py	300	name	areng
 compiler/기계어미리번역.py	300	self	자신
 compiler/기계어미리번역.py	302	bodies	함수본문들
 compiler/기계어미리번역.py	304	target	대상함수
@@ -199,7 +199,7 @@ compiler/기계어미리번역.py	137	self	자신
 compiler/기계어미리번역.py	137	value	상수값
 compiler/기계어미리번역.py	150	reader	읽개
 compiler/기계어미리번역.py	154	self	자신
-compiler/기계어미리번역.py	154	name	이름
+compiler/기계어미리번역.py	154	name	areng
 compiler/기계어미리번역.py	154	desc	서술
 compiler/기계어미리번역.py	168	emit	출력줄넣기
 compiler/기계어미리번역.py	169	op	명령번호
@@ -254,9 +254,9 @@ compiler/기계어미리번역.py	290	ref	참조
 compiler/기계어미리번역.py	293	self	자신
 compiler/기계어미리번역.py	294	ref	참조
 compiler/기계어미리번역.py	301	self	자신
-compiler/기계어미리번역.py	301	name	이름
+compiler/기계어미리번역.py	301	name	areng
 compiler/기계어미리번역.py	305	r	후보
-compiler/기계어미리번역.py	305	name	이름
+compiler/기계어미리번역.py	305	name	areng
 compiler/기계어미리번역.py	310	p	경로
 compiler/기계어미리번역.py	310	p	경로
 compiler/기계어미리번역.py	310	params	매개변수들

@@ -67,8 +67,8 @@ public final class 셸도구 {
         int Byte_COUNT = 0, 줄수 = 0, 낱말수 = 0, Byte_údaje; boolean 낱말 = false;
         while ((Byte_údaje = Čítanie()) >= 0 && Byte_údaje != 256) { Byte_COUNT++; if (Byte_údaje == 10) 줄수++; boolean priestor = Byte_údaje == 32 || Byte_údaje >= 9 && Byte_údaje <= 13; if (!priestor && !낱말) 낱말수++; 낱말 = !priestor; }
         Zatvoriť(); if (Byte_údaje < 0) { 명령해석기.chyba(Byte_údaje); return; }
-        if (선택번호 != 0) 단말.수(선택번호 == 1 ? Byte_COUNT : 선택번호 == 2 ? 줄수 : 낱말수);
-        else { 단말.수(줄수); 단말.문자(' '); 단말.수(낱말수); 단말.문자(' '); 단말.수(Byte_COUNT); } 단말.문자(10);
+        if (선택번호 != 0) 단말.číslo(선택번호 == 1 ? Byte_COUNT : 선택번호 == 2 ? 줄수 : 낱말수);
+        else { 단말.číslo(줄수); 단말.문자(' '); 단말.číslo(낱말수); 단말.문자(' '); 단말.číslo(Byte_COUNT); } 단말.문자(10);
     }
     static void FIND_položka() {
         if (명령해석기.token_COUNT < 2 || 명령해석기.token_COUNT > 3) { 명령해석기.KR = 2; 단말.Zápis("사용법: grep 찾을문구 [Súbor]\n"); return; }

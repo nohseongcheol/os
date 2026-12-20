@@ -16,7 +16,7 @@ int 화면보임(int vlasnik_objekt){if(vlasnik_objekt<0||vlasnik_objekt>=4)retu
 void 화면초기화(int vlasnik_objekt){memset(요소들[vlasnik_objekt],0,sizeof(요소들[vlasnik_objekt]));unos_COUNT[vlasnik_objekt]=첫항목[vlasnik_objekt]=U_fokusu[vlasnik_objekt]=긴부호없는값[vlasnik_objekt]=0;}
 static void Pozicija(int vlasnik_objekt,vidžet_stanje *너비값,int *koordinata_x,int *Y_koordinata){*koordinata_x=너비값->koordinata_x;*Y_koordinata=너비값->Y_koordinata;int podaci_položaj=너비값->roditelj;for(int stavka_COUNT=0;podaci_položaj&&stavka_COUNT<32;stavka_COUNT++){vidžet_stanje *위쪽=element_VALUE(vlasnik_objekt,podaci_položaj);if(!위쪽)break;*koordinata_x+=위쪽->koordinata_x;*Y_koordinata+=위쪽->Y_koordinata+(위쪽->oblast_VALUE==1?30:0);podaci_položaj=위쪽->roditelj;}}
 static int 표시됨(int vlasnik_objekt,vidžet_stanje *너비값){for(int stavka_COUNT=0;stavka_COUNT<32;stavka_COUNT++){if(!너비값->보이는지)return 0;if(너비값->oblast_VALUE==1)return 1;너비값=element_VALUE(vlasnik_objekt,너비값->roditelj);if(!너비값)return 0;}return 0;}
-static void Tekst(int koordinata_x,int Y_koordinata,vidžet_stanje *너비값,int 최대값,unsigned 색상,unsigned 배경색){int trenutno_položaj=0;for(unsigned 순번=0;순번<너비값->dužina_VALUE;순번++){unsigned znak_kodiranje=너비값->Tekst[순번],너비=znak_kodiranje>=256?16:8;if(trenutno_položaj+(int)너비>최대값)break;Terminal_glif(koordinata_x+trenutno_položaj,Y_koordinata,znak_kodiranje,색상,배경색);trenutno_položaj+=너비;}}
+static void Tekst(int koordinata_x,int Y_koordinata,vidžet_stanje *너비값,int 최대값,unsigned 색상,unsigned 배경색){int trenutno_položaj=0;for(unsigned 순번=0;순번<너비값->dužina_VALUE;순번++){unsigned znak_kodiranje=너비값->Tekst[순번],širina=znak_kodiranje>=256?16:8;if(trenutno_položaj+(int)širina>최대값)break;Terminal_glif(koordinata_x+trenutno_položaj,Y_koordinata,znak_kodiranje,색상,배경색);trenutno_položaj+=širina;}}
 void 화면다시그림(int vlasnik_objekt){
     if(!화면보임(vlasnik_objekt))return;
     for(int 처리차례=1;처리차례<=5;처리차례++)for(int 순번=0;순번<32;순번++){
@@ -64,7 +64,7 @@ int 화면호출(int vlasnik_objekt,unsigned radnja,int identifikator_VALUE,int 
     if(!너비값)return -9;
     int 이전표시=표시됨(vlasnik_objekt,너비값);
     if(radnja==1){int 바탕너비=보드화면너비(),바탕높이=보드화면높이();if(첫째값<0||SECOND_VALUE<0||kôd_znaka<1||odredište_podaci<1||첫째값>바탕너비||SECOND_VALUE>바탕높이||kôd_znaka>바탕너비-첫째값||odredište_podaci>바탕높이-SECOND_VALUE)return -22;너비값->koordinata_x=첫째값;너비값->Y_koordinata=SECOND_VALUE;너비값->너비값=kôd_znaka;너비값->높이값=odredište_podaci;너비값->ručno_izgled=1;}
-    else if(radnja==2){vidžet_stanje *podređeni_element=element_VALUE(vlasnik_objekt,첫째값);if(!podređeni_element||podređeni_element==너비값||podređeni_element->oblast_VALUE==1)return -22;int podaci_položaj=identifikator_VALUE;for(int 깊이=0;podaci_položaj&&깊이<32;깊이++){if(podaci_položaj==첫째값)return -22;vidžet_stanje *위쪽=element_VALUE(vlasnik_objekt,podaci_položaj);podaci_položaj=위쪽?위쪽->roditelj:0;}podređeni_element->roditelj=identifikator_VALUE;if(!podređeni_element->ručno_izgled){int 형제요소=0;for(int 순번=0;순번<32;순번++)if(&요소들[vlasnik_objekt][순번]!=podređeni_element&&요소들[vlasnik_objekt][순번].roditelj==identifikator_VALUE)형제요소++;podređeni_element->Y_koordinata=16+형제요소*36;}}
+    else if(radnja==2){vidžet_stanje *podređeni_element=element_VALUE(vlasnik_objekt,첫째값);if(!podređeni_element||podređeni_element==너비값||podređeni_element->oblast_VALUE==1)return -22;int podaci_položaj=identifikator_VALUE;for(int Dubina=0;podaci_položaj&&Dubina<32;Dubina++){if(podaci_položaj==첫째값)return -22;vidžet_stanje *위쪽=element_VALUE(vlasnik_objekt,podaci_položaj);podaci_položaj=위쪽?위쪽->roditelj:0;}podređeni_element->roditelj=identifikator_VALUE;if(!podređeni_element->ručno_izgled){int 형제요소=0;for(int 순번=0;순번<32;순번++)if(&요소들[vlasnik_objekt][순번]!=podređeni_element&&요소들[vlasnik_objekt][순번].roditelj==identifikator_VALUE)형제요소++;podređeni_element->Y_koordinata=16+형제요소*36;}}
     else if(radnja==3)너비값->보이는지=첫째값!=0;
     else if(radnja==4)너비값->보이는지=0;
     else if(radnja==7)너비값->izgled_pravilo=첫째값;
@@ -74,3 +74,11 @@ int 화면호출(int vlasnik_objekt,unsigned radnja,int identifikator_VALUE,int 
     if(이전표시||표시됨(vlasnik_objekt,너비값))ploča_Terminal(3);return 0;
 }
 int 화면글(int vlasnik_objekt,int identifikator_VALUE,const uint32_t *podaci,unsigned stavka_COUNT){vidžet_stanje *너비값=element_VALUE(vlasnik_objekt,identifikator_VALUE);if(!너비값)return -9;if(stavka_COUNT>127)return -22;for(unsigned 순번=0;순번<stavka_COUNT;순번++){unsigned znak_kodiranje=podaci[순번];if(znak_kodiranje>0x10ffff||(znak_kodiranje>=0xd800&&znak_kodiranje<=0xdfff))return -22;}for(unsigned 순번=0;순번<stavka_COUNT;순번++)너비값->Tekst[순번]=podaci[순번];너비값->dužina_VALUE=stavka_COUNT;if(표시됨(vlasnik_objekt,너비값))ploča_Terminal(3);return 0;}
+
+extern __typeof__(화면가리킴) gui_pointer __attribute__((alias("화면가리킴")));
+extern __typeof__(화면글) gui_text __attribute__((alias("화면글")));
+extern __typeof__(화면누름) gui_key __attribute__((alias("화면누름")));
+extern __typeof__(화면다시그림) gui_redraw __attribute__((alias("화면다시그림")));
+extern __typeof__(화면보임) gui_visible __attribute__((alias("화면보임")));
+extern __typeof__(화면초기화) gui_reset __attribute__((alias("화면초기화")));
+extern __typeof__(화면호출) gui_call __attribute__((alias("화면호출")));

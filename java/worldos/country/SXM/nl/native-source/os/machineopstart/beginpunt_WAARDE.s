@@ -78,7 +78,7 @@ rt_test_exit:
     outl %eax, %dx
     ret
 
-# herstellen_Status 가능한 Java uitzondering 대신 fout 번호를 직렬 단말로 알리고 중단한다.
+# herstellen_Status 가능한 Java uitzondering 대신 fout 번호를 seriëleWaarde 단말로 알리고 중단한다.
 .globl rt_panic
 rt_panic:
     movl %eax, %ebp

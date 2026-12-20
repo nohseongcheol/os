@@ -22,10 +22,10 @@ def ihuriro():
     해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');인수=해석기.parse_args()
     기준=Path(__file__).resolve().parents[1];Amagenamiterere={};izina_imbonerahamwe={}
     if 인수.edition:
-        나라=인수.edition.resolve();Amagenamiterere=json.loads((나라/'native.json').read_text());izina_imbonerahamwe=Amagenamiterere['identifiers'];기준=나라/Amagenamiterere['source']/Amagenamiterere['native']
+        igihugu=인수.edition.resolve();Amagenamiterere=json.loads((igihugu/'native.json').read_text());izina_imbonerahamwe=Amagenamiterere['identifiers'];기준=igihugu/Amagenamiterere['source']/Amagenamiterere['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        gucumbikira=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(igihugu/'native-edition.py'),'check'])
+        gucumbikira=igihugu/'host/qemu'
         if gucumbikira.is_file():os.environ['QEMU_AARCH64']=str(gucumbikira)
     Ibikoresho=기준/Path(Amagenamiterere.get('runner','Ibikoresho/gukora_ibwiriza.py')).parent
     sys.path.insert(0,str(Ibikoresho))

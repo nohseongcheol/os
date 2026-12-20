@@ -89,7 +89,7 @@ def 시작():
     if 인수배열.remote:
         인수배열.network=True
         인수배열.forward += ['tcp:2222:22','tcp:5903:5900']
-        print('게스트 SSH → {}:2222, VNC → {}:5903; 암호: python3 도구/원격설정.py show'.format(인수배열.network_host,인수배열.network_host),flush=True)
+        print('게스트 SSH → {}:2222, VNC → {}:5903; isissutissaq: python3 도구/원격설정.py show'.format(인수배열.network_host,인수배열.network_host),flush=True)
     if 인수배열.pip and not 인수배열.network: 인수해석기.error('--pip는 --network와 함께 사용합니다.')
     if not 1 <= 인수배열.pip_port <= 65535: 인수해석기.error('--pip-port 범위는 1~65535입니다.')
     if 인수배열.forward and not 인수배열.network: 인수해석기.error('--forward는 --network와 함께 사용합니다.')

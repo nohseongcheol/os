@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == wieġeb_daqqas) { wieġeb_daqqas = 응답전송량 = 0; if (ħruġ_programm) skonnettja(); }
 }
+
+extern __typeof__(fajl_trasferiment_kontroll) ftp_control __attribute__((alias("fajl_trasferiment_kontroll")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

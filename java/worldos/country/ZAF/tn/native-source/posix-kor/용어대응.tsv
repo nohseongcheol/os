@@ -27,7 +27,7 @@ ntohl	mobaele_thulaganyo_Palotlalo	TIRISO_Boleng	32비트 값을 diragatsa_Taelo
 errno	오류번호	변수	실패한 C 호출의 양수 phoso tshupane	errno.h
 fd	파일서술자	변수	Thulaganyo_Boleng 안의 열린 대상을 식별하는 Palotlalo	faele_I_O.c
 count	바이트수	변수	tshedimosetso 전송량의 단위가 바이트임을 드러낸다	faele_I_O.c
-offset	Baya_ka_Tekatekanyo_Boleng	변수	기준 위치에 더할 khoutufatso_Boleng 있는 거리	faele_I_O.c
+offset	Baya_ka_Tekatekanyo_Boleng	변수	기준 위치에 더할 khoutufatso_Boleng 있는 kgala	faele_I_O.c
 flags	bula_Diseting	변수	faele letlelesega_tsenyo 방식과 bula tiro	faele_I_O.c
 mode	허가	변수	생성 파일에 기록할 허가 bit_Boleng	faele_I_O.c
 timeout	수신대기밀리초	변수	수신 대기 시간의 단위를 명시한다	파일서술자관리.java

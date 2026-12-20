@@ -13,13 +13,13 @@ public final class 기계어미리번역 {
     }
     static final class 자료읽개 {
         final byte[] 자료;
-        int 위치;
+        int baab;
         자료읽개(byte[] 입력자료) { 자료 = 입력자료; }
         byte[] 읽기(int 길이) {
-            if (길이 < 0 || 길이 > 자료.length - 위치) throw new 번역오류("잘린 클래스 또는 명령 자료");
-            byte[] 결과 = Arrays.copyOfRange(자료, 위치, 위치 + 길이); 위치 += 길이; return 결과;
+            if (길이 < 0 || 길이 > 자료.length - baab) throw new 번역오류("잘린 클래스 또는 명령 자료");
+            byte[] 결과 = Arrays.copyOfRange(자료, baab, baab + 길이); baab += 길이; return 결과;
         }
-        int 한바이트() { if (위치 >= 자료.length) throw new 번역오류("잘린 명령 자료"); return 자료[위치++] & 255; }
+        int 한바이트() { if (baab >= 자료.length) throw new 번역오류("잘린 명령 자료"); return 자료[baab++] & 255; }
         int 두바이트() { return (한바이트() << 8) | 한바이트(); }
         int 네바이트() { return (두바이트() << 16) | 두바이트(); }
         int 부호한바이트() { return (byte) 한바이트(); }
@@ -78,7 +78,7 @@ public final class 기계어미리번역 {
             if (!클래스명(읽개.두바이트()).equals("java/lang/Object") || 읽개.두바이트() != 0)
                 throw new 번역오류(이름 + ": 상속 및 인터페이스 미지원");
             필드 = 멤버읽기(읽개); 함수 = 멤버읽기(읽개); 속성읽기(읽개);
-            if (읽개.위치 != 읽개.자료.length) throw new 번역오류("클래스 뒤에 남은 자료");
+            if (읽개.baab != 읽개.자료.length) throw new 번역오류("클래스 뒤에 남은 자료");
         }
         String 문자(int 번호) {
             if (번호 < 1 || 번호 >= 상수종류.length || 상수종류[번호] != 1) throw new 번역오류("문자 상수 번호 오류");
@@ -126,11 +126,11 @@ public final class 기계어미리번역 {
     static List<String> 형식읽기(String 서술) {
         List<String> 결과 = new ArrayList<>();
         String[] 허용형식 = {"Ljava/lang/String;", "[I", "I", "Z", "B", "C", "S", "V"};
-        for (int 위치 = 0; 위치 < 서술.length();) {
+        for (int baab = 0; baab < 서술.length();) {
             String 선택 = null;
-            for (String 형식 : 허용형식) if (서술.startsWith(형식, 위치)) { 선택 = 형식; break; }
+            for (String 형식 : 허용형식) if (서술.startsWith(형식, baab)) { 선택 = 형식; break; }
             if (선택 == null) throw new 번역오류("지원하지 않는 자료형: " + 서술);
-            결과.add(선택); 위치 += 선택.length();
+            결과.add(선택); baab += 선택.length();
         }
         return 결과;
     }
@@ -186,8 +186,8 @@ public final class 기계어미리번역 {
         return "static word " + 기호("method", 참조.부분들()) + "(" + (개수 == 0 ? "void" : String.join(", ", 인수들)) + ")";
     }
     void 지역검사(int 번호, int 지역변수수) { if (번호 < 0 || 번호 >= 지역변수수) throw new 번역오류("지역 변수 번호 범위 오류"); }
-    void 분기넣기(List<String> 출력, Set<Integer> 분기들, int 위치, int 이동량, String 조건) {
-        int 목적 = 위치 + 이동량; 분기들.add(목적);
+    void 분기넣기(List<String> 출력, Set<Integer> 분기들, int baab, int 이동량, String 조건) {
+        int 목적 = baab + 이동량; 분기들.add(목적);
         출력.add((조건 == null ? "" : "if (" + 조건 + ") ") + "goto b" + 목적 + ";");
     }
     String 함수본문(함수참조 함수, 멤버자료 자료) {
@@ -202,8 +202,8 @@ public final class 기계어미리번역 {
         for (int 순번 = 0; 순번 < 형식.인수.size(); 순번++) 출력.add("l[" + 순번 + "] = a" + 순번 + ";");
         Set<Integer> 경계들 = new HashSet<>(), 분기들 = new HashSet<>();
         String[] 비교들 = {"==", "!=", "<", ">=", ">", "<=", "==", "!="};
-        while (명령자료.위치 < 명령자료.자료.length) {
-            int 위치 = 명령자료.위치, 명령 = 명령자료.한바이트(); 경계들.add(위치); 출력.add("b" + 위치 + ":;");
+        while (명령자료.baab < 명령자료.자료.length) {
+            int baab = 명령자료.baab, 명령 = 명령자료.한바이트(); 경계들.add(baab); 출력.add("b" + baab + ":;");
             if (명령 == 0) continue;
             if (명령 == 1) 출력.add("PUSH(0);");
             else if (명령 >= 2 && 명령 <= 8) 출력.add("PUSH((uint32_t)(" + (명령 - 3) + "));");
@@ -234,26 +234,26 @@ public final class 기계어미리번역 {
                 출력.add("l[" + 번호 + "] = (uint32_t)l[" + 번호 + "] + (uint32_t)(" + 증가량 + ");");
             } else if (명령 >= 145 && 명령 <= 147) 출력.add("a = POP(); PUSH((uint32_t)(" + (명령 == 145 ? "int8_t" : 명령 == 146 ? "uint16_t" : "int16_t") + ")a);");
             else if (명령 >= 153 && 명령 <= 158) {
-                출력.add("a = POP();"); 분기넣기(출력, 분기들, 위치, 명령자료.부호두바이트(), "(int32_t)a " + 비교들[명령 - 153] + " 0");
+                출력.add("a = POP();"); 분기넣기(출력, 분기들, baab, 명령자료.부호두바이트(), "(int32_t)a " + 비교들[명령 - 153] + " 0");
             } else if (명령 >= 159 && 명령 <= 166) {
-                출력.add("b = POP(); a = POP();"); 분기넣기(출력, 분기들, 위치, 명령자료.부호두바이트(), 명령 >= 165 ? "a " + 비교들[명령 - 159] + " b" : "(int32_t)a " + 비교들[명령 - 159] + " (int32_t)b");
-            } else if (명령 == 167 || 명령 == 200) 분기넣기(출력, 분기들, 위치, 명령 == 167 ? 명령자료.부호두바이트() : 명령자료.네바이트(), null);
+                출력.add("b = POP(); a = POP();"); 분기넣기(출력, 분기들, baab, 명령자료.부호두바이트(), 명령 >= 165 ? "a " + 비교들[명령 - 159] + " b" : "(int32_t)a " + 비교들[명령 - 159] + " (int32_t)b");
+            } else if (명령 == 167 || 명령 == 200) 분기넣기(출력, 분기들, baab, 명령 == 167 ? 명령자료.부호두바이트() : 명령자료.네바이트(), null);
             else if (명령 == 170 || 명령 == 171) {
-                while (명령자료.위치 % 4 != 0) 명령자료.한바이트();
+                while (명령자료.baab % 4 != 0) 명령자료.한바이트();
                 int 기본 = 명령자료.네바이트(); 출력.add("a = POP();");
                 if (명령 == 170) {
                     int 아래 = 명령자료.네바이트(), 위 = 명령자료.네바이트(); long 개수 = (long)위 - 아래 + 1;
-                    if (개수 < 1 || 개수 > (명령자료.자료.length - 명령자료.위치) / 4) throw new 번역오류("switch 범위 오류");
-                    for (long 값 = 아래; 값 <= 위; 값++) 분기넣기(출력, 분기들, 위치, 명령자료.네바이트(), "(int32_t)a == (" + 값 + ")");
+                    if (개수 < 1 || 개수 > (명령자료.자료.length - 명령자료.baab) / 4) throw new 번역오류("switch 범위 오류");
+                    for (long 값 = 아래; 값 <= 위; 값++) 분기넣기(출력, 분기들, baab, 명령자료.네바이트(), "(int32_t)a == (" + 값 + ")");
                 } else {
                     int 개수 = 명령자료.네바이트(), 앞값 = 0;
-                    if (개수 < 0 || 개수 > (명령자료.자료.length - 명령자료.위치) / 8) throw new 번역오류("switch 크기 오류");
+                    if (개수 < 0 || 개수 > (명령자료.자료.length - 명령자료.baab) / 8) throw new 번역오류("switch 크기 오류");
                     for (int 순번 = 0; 순번 < 개수; 순번++) {
                         int 값 = 명령자료.네바이트(); if (순번 > 0 && 값 <= 앞값) throw new 번역오류("switch 순서 오류"); 앞값 = 값;
-                        분기넣기(출력, 분기들, 위치, 명령자료.네바이트(), "(int32_t)a == (" + 값 + ")");
+                        분기넣기(출력, 분기들, baab, 명령자료.네바이트(), "(int32_t)a == (" + 값 + ")");
                     }
                 }
-                분기넣기(출력, 분기들, 위치, 기본, null);
+                분기넣기(출력, 분기들, baab, 기본, null);
             } else if (명령 == 172 || 명령 == 176 || 명령 == 177) 출력.add("return " + (명령 == 177 ? "0" : "POP()") + ";");
             else if (명령 == 178 || 명령 == 179) {
                 함수참조 참조 = 클래스.참조(명령자료.두바이트()); if (!필드들.containsKey(참조)) throw new 번역오류("알 수 없는 필드");
@@ -281,8 +281,8 @@ public final class 기계어미리번역 {
                 else if (확장 == 132) 출력.add("l[" + 번호 + "] = (uint32_t)l[" + 번호 + "] + (uint32_t)(" + 명령자료.부호두바이트() + ");");
                 else throw new 번역오류("미지원 wide 명령");
             } else if (명령 == 198 || 명령 == 199) {
-                출력.add("a = POP();"); 분기넣기(출력, 분기들, 위치, 명령자료.부호두바이트(), "a " + (명령 == 198 ? "==" : "!=") + " 0");
-            } else throw new 번역오류(함수.소유 + "." + 함수.이름 + ", 바이트 " + 위치 + ": 미지원 명령 " + 명령);
+                출력.add("a = POP();"); 분기넣기(출력, 분기들, baab, 명령자료.부호두바이트(), "a " + (명령 == 198 ? "==" : "!=") + " 0");
+            } else throw new 번역오류(함수.소유 + "." + 함수.이름 + ", 바이트 " + baab + ": 미지원 명령 " + 명령);
         }
         if (!경계들.containsAll(분기들)) throw new 번역오류("명령 경계가 아닌 곳으로 분기");
         출력.add("kernel_panic(\"method fell through\"); }"); return String.join("\n", 출력);
@@ -381,9 +381,9 @@ public final class 기계어미리번역 {
         for (int 순번 = 0; 순번 < 형식.인수.size(); 순번++) Collections.addAll(줄,"movl " + (8 + 4 * (형식.인수.size() - 순번 - 1)) + "(%ebp), %eax","movl %eax, -" + (4 * (순번 + 1)) + "(%ebp)");
         클래스자료 클래스 = 클래스들.get(함수.소유); Set<Integer> 경계들 = new HashSet<>(), 분기들 = new HashSet<>();
         String[] 비교들 = {"je","jne","jl","jge","jg","jle","je","jne"};
-        while (명령자료.위치 < 명령자료.자료.length) {
-            int 위치 = 명령자료.위치, 명령 = 명령자료.한바이트(); String 자리 = 표식 + "_b" + 위치;
-            줄.add(자리 + ":"); 경계들.add(위치);
+        while (명령자료.baab < 명령자료.자료.length) {
+            int baab = 명령자료.baab, 명령 = 명령자료.한바이트(); String 자리 = 표식 + "_b" + baab;
+            줄.add(자리 + ":"); 경계들.add(baab);
             if (명령 == 0) 줄.add("nop");
             else if (명령 == 1) 줄.add("pushl $0");
             else if (명령 >= 2 && 명령 <= 8) 줄.add("pushl $" + (명령 - 3));
@@ -413,17 +413,17 @@ public final class 기계어미리번역 {
             else if (명령 >= 153 && 명령 <= 166) {
                 if (명령 <= 158) Collections.addAll(줄,"popl %eax","testl %eax, %eax");
                 else Collections.addAll(줄,"popl %ecx","popl %eax","cmpl %ecx, %eax");
-                int 목적 = 위치 + 명령자료.부호두바이트(); 분기들.add(목적); 줄.add(비교들[명령 - (명령 <= 158 ? 153 : 159)] + " " + 표식 + "_b" + 목적);
+                int 목적 = baab + 명령자료.부호두바이트(); 분기들.add(목적); 줄.add(비교들[명령 - (명령 <= 158 ? 153 : 159)] + " " + 표식 + "_b" + 목적);
             } else if (명령 == 167 || 명령 == 200) {
-                int 목적 = 위치 + (명령 == 167 ? 명령자료.부호두바이트() : 명령자료.네바이트()); 분기들.add(목적); 줄.add("jmp " + 표식 + "_b" + 목적);
+                int 목적 = baab + (명령 == 167 ? 명령자료.부호두바이트() : 명령자료.네바이트()); 분기들.add(목적); 줄.add("jmp " + 표식 + "_b" + 목적);
             } else if (명령 == 170 || 명령 == 171) {
-                while (명령자료.위치 % 4 != 0) 명령자료.한바이트();
-                int 기본 = 위치 + 명령자료.네바이트(); 분기들.add(기본); 줄.add("popl %eax");
+                while (명령자료.baab % 4 != 0) 명령자료.한바이트();
+                int 기본 = baab + 명령자료.네바이트(); 분기들.add(기본); 줄.add("popl %eax");
                 int 개수, 아래 = 0;
-                if (명령 == 170) { 아래 = 명령자료.네바이트(); int 위 = 명령자료.네바이트(); long 길이 = (long)위 - 아래 + 1; if (길이 < 1 || 길이 > (명령자료.자료.length - 명령자료.위치) / 4) throw new 번역오류("switch 범위 오류"); 개수 = (int)길이; }
-                else { 개수 = 명령자료.네바이트(); if (개수 < 0 || 개수 > (명령자료.자료.length - 명령자료.위치) / 8) throw new 번역오류("switch 크기 오류"); }
+                if (명령 == 170) { 아래 = 명령자료.네바이트(); int 위 = 명령자료.네바이트(); long 길이 = (long)위 - 아래 + 1; if (길이 < 1 || 길이 > (명령자료.자료.length - 명령자료.baab) / 4) throw new 번역오류("switch 범위 오류"); 개수 = (int)길이; }
+                else { 개수 = 명령자료.네바이트(); if (개수 < 0 || 개수 > (명령자료.자료.length - 명령자료.baab) / 8) throw new 번역오류("switch 크기 오류"); }
                 for (int 순번 = 0; 순번 < 개수; 순번++) {
-                    int 값 = 명령 == 170 ? 아래 + 순번 : 명령자료.네바이트(), 목적 = 위치 + 명령자료.네바이트(); 분기들.add(목적);
+                    int 값 = 명령 == 170 ? 아래 + 순번 : 명령자료.네바이트(), 목적 = baab + 명령자료.네바이트(); 분기들.add(목적);
                     Collections.addAll(줄,"cmpl $" + 값 + ", %eax","je " + 표식 + "_b" + 목적);
                 }
                 줄.add("jmp " + 표식 + "_b" + 기본);
@@ -451,7 +451,7 @@ public final class 기계어미리번역 {
                 else if (확장 == 132) 줄.add("addl $" + 명령자료.부호두바이트() + ", -" + 4 * (번호 + 1) + "(%ebp)");
                 else throw new 번역오류("wide 명령 미지원");
             } else if (명령 == 198 || 명령 == 199) {
-                int 목적 = 위치 + 명령자료.부호두바이트(); 분기들.add(목적); Collections.addAll(줄,"popl %eax","testl %eax, %eax",(명령 == 198 ? "je " : "jne ") + 표식 + "_b" + 목적);
+                int 목적 = baab + 명령자료.부호두바이트(); 분기들.add(목적); Collections.addAll(줄,"popl %eax","testl %eax, %eax",(명령 == 198 ? "je " : "jne ") + 표식 + "_b" + 목적);
             } else throw new 번역오류("미지원 명령: " + 명령);
         }
         if (!경계들.containsAll(분기들)) throw new 번역오류("명령 경계가 아닌 곳으로 분기");

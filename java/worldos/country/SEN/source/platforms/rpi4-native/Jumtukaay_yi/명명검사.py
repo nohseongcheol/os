@@ -76,7 +76,7 @@ def daw():
     for tur_253d1510 in ('net_Njaboot', '전문통신', '전문전송규약', '통신주소', '인터넷통신주소', '통신종단점만들기', '자료전문보내기'):
         if re.search(r'^#define\s+'+tur_253d1510+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 gaawtal_xëyma 사용: '+tur_253d1510)
     자바파일수 = 0
-    for 뿌리 in ('Cosaan', 'kiy_jariñoo_internet/자바', '한국어자바'):
+    for 뿌리 in ('Cosaan', 'kiy_jariñoo_internet/Java', '한국어자바'):
         for Yoonu_jëmale in (기준/뿌리).rglob('*.java'):
             자바파일수 += 1
             Cosaan = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', Yoonu_jëmale.read_text())

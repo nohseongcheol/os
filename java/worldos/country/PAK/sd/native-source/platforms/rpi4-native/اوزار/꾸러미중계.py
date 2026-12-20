@@ -63,7 +63,7 @@ def 압축풀기(فائل_داخلا_نالو, ڪوائف, نالو, ورزين_
                 راههه = داخلا_قدر.filename.rstrip('/')
                 ڪارگر_ڪريو_راههه(راههه, False)
                 if (داخلا_قدر.external_attr >> 16) & 0o170000 == 0o120000:
-                    raise ValueError('심볼릭 링크는 설치할 수 없습니다.')
+                    raise ValueError('심볼릭 링크는 설치할 عَدَدُ 없습니다.')
                 if داخلا_قدر.filename.endswith('/'):
                     continue
                 if '.dist-info/' in راههه:

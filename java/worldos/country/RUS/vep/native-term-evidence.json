@@ -38,5 +38,476 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Valičused",
+      "오류": "Viga",
+      "이름": "Nimi",
+      "크기": "Suruz",
+      "파일": "Fail",
+      "도구": "Instrumentad",
+      "취소": "Heitä",
+      "파일명": "Failan_nimi",
+      "값": "Znamoičend",
+      "둘": "kaksʹ",
+      "색": "muju",
+      "설명": "Kirjutuz",
+      "암호": "Peitsana",
+      "언어": "Kel",
+      "오른쪽": "oiged",
+      "왼쪽": "hura",
+      "접두": "Prefiks",
+      "초": "sekund",
+      "판번호": "Versii",
+      "하나": "üksʹ",
+      "거리": "matk",
+      "규칙": "sänd",
+      "기계": "mašin",
+      "길이": "piduzʹ",
+      "까닭": "sü",
+      "넷째": "nellänzʹ",
+      "높이": "korktuzʹ",
+      "다섯째": "videnzʹ",
+      "단어": "sana",
+      "동작": "tego",
+      "둘째": "toine",
+      "방향": "polʹ",
+      "셋째": "koumanzʹ",
+      "소유자": "pidäi",
+      "수": "nomer",
+      "시간": "aig",
+      "이유": "hama",
+      "정보": "tedo",
+      "첫째": "ezmäine",
+      "test_낱말": "test_sana",
+      "test_언어": "test_Kel",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Znamoičend",
+      "mw/redirect-value"
+    ],
+    "거리": [
+      "matk",
+      "wikt-native/Veps",
+      {
+        "entry_language": "Veps",
+        "form": "*matka",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "규칙": [
+      "sänd",
+      "wikt-native/Veps",
+      {
+        "entry_language": "Veps",
+        "form": "sääntö",
+        "language": "fi",
+        "relation": "borrowed"
+      }
+    ],
+    "기계": [
+      "mašin",
+      "wikt-native/Veps",
+      {
+        "entry_language": "Veps",
+        "form": "маши́на",
+        "language": "ru",
+        "relation": "borrowed"
+      }
+    ],
+    "길이": [
+      "piduzʹ",
+      "wikt-native/Veps",
+      {
+        "entry_language": "Veps",
+        "form": "*piduc",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "까닭": [
+      "sü",
+      "wikt-native/Veps",
+      {
+        "entry_language": "Veps",
+        "form": "*süü",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "넷째": [
+      "nellänzʹ",
+      "wikt-native/Veps",
+      {
+        "entry_language": "Veps",
+        "form": "*neljänci",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "높이": [
+      "korktuzʹ",
+      "wikt-native/Veps",
+      {
+        "entry_language": "Veps",
+        "form": "*korkëduc",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "다섯째": [
+      "videnzʹ",
+      "wikt-native/Veps",
+      {
+        "entry_language": "Veps",
+        "form": "*viidenci",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "단어": [
+      "sana",
+      "wikt-native/Veps",
+      {
+        "entry_language": "Veps",
+        "form": "*sana",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "Instrumentad",
+      "mw/toolbox"
+    ],
+    "동작": [
+      "tego",
+      "wikt-native/Veps",
+      {
+        "entry_language": "Veps",
+        "form": "*teko",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘": [
+      "kaksʹ",
+      "wikt/two",
+      {
+        "entry_language": "Veps",
+        "form": "*kakci",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "toine",
+      "wikt-native/Veps",
+      {
+        "entry_language": "Veps",
+        "form": "*toinën",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "방향": [
+      "polʹ",
+      "wikt-native/Veps",
+      {
+        "entry_language": "Veps",
+        "form": "*pooli",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "색": [
+      "muju",
+      "wd/Q1075",
+      {
+        "entry_language": "Veps",
+        "form": "*muju",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "설명": [
+      "Kirjutuz",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "koumanzʹ",
+      "wikt-native/Veps",
+      {
+        "entry_language": "Veps",
+        "form": "*kolmanci",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "소유자": [
+      "pidäi",
+      "wikt-native/Veps"
+    ],
+    "수": [
+      "nomer",
+      "plm/37301377/vep-000"
+    ],
+    "시간": [
+      "aig",
+      "plm/27951667/vep-000",
+      {
+        "entry_language_code": "vep",
+        "form": "*aika",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "암호": [
+      "Peitsana",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Kel’",
+      "mw/pagelang-language"
+    ],
+    "오른쪽": [
+      "oiged",
+      "panlex/207/vep-000/199",
+      {
+        "entry_language_code": "vep",
+        "form": "*oikëda",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "왼쪽": [
+      "hura",
+      "panlex/207/vep-000/200"
+    ],
+    "이유": [
+      "hama",
+      "wikt-native/Veps"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "Prefiks",
+      "mw/interwiki-prefix-label"
+    ],
+    "정보": [
+      "tedo",
+      "wikt-native/Veps",
+      {
+        "entry_language": "Veps",
+        "form": "*teeto",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "첫째": [
+      "ezmäine",
+      "wikt-native/Veps"
+    ],
+    "초": [
+      "sekund",
+      "wd/Q11574"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Failan nimi",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "Versii",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "üksʹ",
+      "wikt/one",
+      {
+        "entry_language": "Veps",
+        "form": "*ükci",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Veps/matk": {
+      "url": "https://en.wiktionary.org/wiki/matk#Veps",
+      "language": "vep"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Veps/sänd": {
+      "url": "https://en.wiktionary.org/wiki/s%C3%A4nd#Veps",
+      "language": "vep"
+    },
+    "wikt-native/Veps/mašin": {
+      "url": "https://en.wiktionary.org/wiki/ma%C5%A1in#Veps",
+      "language": "vep"
+    },
+    "wikt-native/Veps/piduzʹ": {
+      "url": "https://en.wiktionary.org/wiki/piduz%CA%B9#Veps",
+      "language": "vep"
+    },
+    "wikt-native/Veps/sü": {
+      "url": "https://en.wiktionary.org/wiki/s%C3%BC#Veps",
+      "language": "vep"
+    },
+    "wikt-native/Veps/nellänzʹ": {
+      "url": "https://en.wiktionary.org/wiki/nell%C3%A4nz%CA%B9#Veps",
+      "language": "vep"
+    },
+    "wikt-native/Veps/korktuzʹ": {
+      "url": "https://en.wiktionary.org/wiki/korktuz%CA%B9#Veps",
+      "language": "vep"
+    },
+    "wikt-native/Veps/videnzʹ": {
+      "url": "https://en.wiktionary.org/wiki/videnz%CA%B9#Veps",
+      "language": "vep"
+    },
+    "wikt-native/Veps/sana": {
+      "url": "https://en.wiktionary.org/wiki/sana#Veps",
+      "language": "vep"
+    },
+    "wikt-native/Veps/tego": {
+      "url": "https://en.wiktionary.org/wiki/tego#Veps",
+      "language": "vep"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Veps/toine": {
+      "url": "https://en.wiktionary.org/wiki/toine#Veps",
+      "language": "vep"
+    },
+    "wikt-native/Veps/polʹ": {
+      "url": "https://en.wiktionary.org/wiki/pol%CA%B9#Veps",
+      "language": "vep"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt-native/Veps/koumanzʹ": {
+      "url": "https://en.wiktionary.org/wiki/koumanz%CA%B9#Veps",
+      "language": "vep"
+    },
+    "wikt-native/Veps/pidäi": {
+      "url": "https://en.wiktionary.org/wiki/pid%C3%A4i#Veps",
+      "language": "vep"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "wikt-native/Veps/hama": {
+      "url": "https://en.wiktionary.org/wiki/hama#Veps",
+      "language": "vep"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Veps/tedo": {
+      "url": "https://en.wiktionary.org/wiki/tedo#Veps",
+      "language": "vep"
+    },
+    "wikt-native/Veps/ezmäine": {
+      "url": "https://en.wiktionary.org/wiki/ezm%C3%A4ine#Veps",
+      "language": "vep"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_sana",
+      "subject_role": "단어",
+      "attestation": [
+        "sana",
+        "wikt-native/Veps",
+        {
+          "entry_language": "Veps",
+          "form": "*sana",
+          "language": "urj-fin-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Veps/sana": {
+          "url": "https://en.wiktionary.org/wiki/sana#Veps",
+          "language": "vep"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Kel",
+      "subject_role": "언어",
+      "attestation": [
+        "Kel’",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

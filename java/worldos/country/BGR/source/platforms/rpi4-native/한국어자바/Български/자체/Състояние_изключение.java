@@ -4,6 +4,6 @@ package Български.자체;
 /** 한국어로 декларация·던지기·잡기를 할 수 있는 Състояние_изключение. */
 public class Състояние_изключение extends java.lang.IllegalStateException {
     public Състояние_изключение() { super(); }
-    public Състояние_изключение(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public Състояние_изключение(String Описание) { super(Описание); }
+    public String Описание() { return getMessage(); }
 }

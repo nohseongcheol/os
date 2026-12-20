@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java tauaha_uara 파일에서 독립 ARM64 커널용 C 원문을 만든다. taurima JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Whakawhiti_Reo_hapa extends RuntimeException {
-        Whakawhiti_Reo_hapa(String 설명) { super(설명); }
+        Whakawhiti_Reo_hapa(String Whakaaturanga) { super(Whakaaturanga); }
     }
     static final class raraunga_Pūpānui {
         final byte[] raraunga;
@@ -186,9 +186,9 @@ public final class 기계어미리번역 {
         return "static word " + tohu("method", Pūranga_kōrero.부분들()) + "(" + (tuemi_COUNT == 0 ? "void" : String.join(", ", 인수들)) + ")";
     }
     void taki_paetata(int INDEX, int 지역변수수) { if (INDEX < 0 || INDEX >= 지역변수수) throw new Whakawhiti_Reo_hapa("paetata_whānuitanga 변수 INDEX topenga Pōhēhē"); }
-    void 분기넣기(List<String> 출력, Set<Integer> peka_Rārangi, int tūranga, int 이동량, String here) {
+    void 분기넣기(List<String> huaputa, Set<Integer> peka_Rārangi, int tūranga, int 이동량, String here) {
         int ūnga_uara = tūranga + 이동량; peka_Rārangi.add(ūnga_uara);
-        출력.add((here == null ? "" : "if (" + here + ") ") + "goto b" + ūnga_uara + ";");
+        huaputa.add((here == null ? "" : "if (" + here + ") ") + "goto b" + ūnga_uara + ";");
     }
     String 함수본문(aratuka_Pūranga_kōrero TAUMAHI_uara, mema_raraunga raraunga) {
         byte[] 본문자료 = raraunga.huanga_uara.get("Code"); if (본문자료 == null) throw new Whakawhiti_Reo_hapa("TAUMAHI_uara 몸체가 없음: " + TAUMAHI_uara.Ingoa);
@@ -197,95 +197,95 @@ public final class 기계어미리번역 {
         if (Pūpānui_uara.두바이트() != 0) throw new Whakawhiti_Reo_hapa("try/catch/finally 미지원");
         함수형식 hōputu_uara = new 함수형식(TAUMAHI_uara.서술); if (지역변수수 < hōputu_uara.인수.size()) throw new Whakawhiti_Reo_hapa("매개변수보다 적은 paetata_whānuitanga 변수");
         tauaha_raraunga tauaha_uara = 클래스들.get(TAUMAHI_uara.kaipupuri_uara);
-        List<String> 출력 = new ArrayList<>(); 출력.add(함수원형(TAUMAHI_uara) + " {");
-        출력.add("word s[" + Math.max(쌓임깊이, 1) + "], l[" + Math.max(지역변수수, 1) + "] = {0}, a,b,c,d; size_t sp = 0;");
-        for (int 순번 = 0; 순번 < hōputu_uara.인수.size(); 순번++) 출력.add("l[" + 순번 + "] = a" + 순번 + ";");
+        List<String> huaputa = new ArrayList<>(); huaputa.add(함수원형(TAUMAHI_uara) + " {");
+        huaputa.add("word s[" + Math.max(쌓임깊이, 1) + "], l[" + Math.max(지역변수수, 1) + "] = {0}, a,b,c,d; size_t sp = 0;");
+        for (int 순번 = 0; 순번 < hōputu_uara.인수.size(); 순번++) huaputa.add("l[" + 순번 + "] = a" + 순번 + ";");
         Set<Integer> 경계들 = new HashSet<>(), peka_Rārangi = new HashSet<>();
         String[] 비교들 = {"==", "!=", "<", ">=", ">", "<=", "==", "!="};
         while (tono_raraunga.tūranga < tono_raraunga.raraunga.length) {
-            int tūranga = tono_raraunga.tūranga, tono = tono_raraunga.한바이트(); 경계들.add(tūranga); 출력.add("b" + tūranga + ":;");
+            int tūranga = tono_raraunga.tūranga, tono = tono_raraunga.한바이트(); 경계들.add(tūranga); huaputa.add("b" + tūranga + ":;");
             if (tono == 0) continue;
-            if (tono == 1) 출력.add("PUSH(0);");
-            else if (tono >= 2 && tono <= 8) 출력.add("PUSH((uint32_t)(" + (tono - 3) + "));");
-            else if (tono == 16 || tono == 17) 출력.add("PUSH((uint32_t)(" + (tono == 16 ? tono_raraunga.부호한바이트() : tono_raraunga.부호두바이트()) + "));");
-            else if (tono == 18 || tono == 19) 출력.add("PUSH(" + taimau_kīanga(tauaha_uara, tono == 18 ? tono_raraunga.한바이트() : tono_raraunga.두바이트()) + ");");
+            if (tono == 1) huaputa.add("PUSH(0);");
+            else if (tono >= 2 && tono <= 8) huaputa.add("PUSH((uint32_t)(" + (tono - 3) + "));");
+            else if (tono == 16 || tono == 17) huaputa.add("PUSH((uint32_t)(" + (tono == 16 ? tono_raraunga.부호한바이트() : tono_raraunga.부호두바이트()) + "));");
+            else if (tono == 18 || tono == 19) huaputa.add("PUSH(" + taimau_kīanga(tauaha_uara, tono == 18 ? tono_raraunga.한바이트() : tono_raraunga.두바이트()) + ");");
             else if (tono == 21 || tono == 25 || (tono >= 26 && tono <= 29) || (tono >= 42 && tono <= 45)) {
                 int INDEX = tono == 21 || tono == 25 ? tono_raraunga.한바이트() : tono - (tono <= 29 ? 26 : 42);
-                taki_paetata(INDEX, 지역변수수); 출력.add("PUSH(l[" + INDEX + "]);");
+                taki_paetata(INDEX, 지역변수수); huaputa.add("PUSH(l[" + INDEX + "]);");
             } else if (tono == 54 || tono == 58 || (tono >= 59 && tono <= 62) || (tono >= 75 && tono <= 78)) {
                 int INDEX = tono == 54 || tono == 58 ? tono_raraunga.한바이트() : tono - (tono <= 62 ? 59 : 75);
-                taki_paetata(INDEX, 지역변수수); 출력.add("l[" + INDEX + "] = POP();");
-            } else if (tono == 46) 출력.add("b = POP(); a = POP(); PUSH(*checked(a,(int32_t)b));");
-            else if (tono == 79) 출력.add("c = POP(); b = POP(); a = POP(); *checked(a,(int32_t)b) = (uint32_t)c;");
-            else if (tono == 87 || tono == 88) 출력.add(tono == 87 ? "(void)POP();" : "(void)POP(); (void)POP();");
+                taki_paetata(INDEX, 지역변수수); huaputa.add("l[" + INDEX + "] = POP();");
+            } else if (tono == 46) huaputa.add("b = POP(); a = POP(); PUSH(*checked(a,(int32_t)b));");
+            else if (tono == 79) huaputa.add("c = POP(); b = POP(); a = POP(); *checked(a,(int32_t)b) = (uint32_t)c;");
+            else if (tono == 87 || tono == 88) huaputa.add(tono == 87 ? "(void)POP();" : "(void)POP(); (void)POP();");
             else if (tono >= 89 && tono <= 95) {
                 int[] 개수들 = {1,2,3,2,3,4,2}; String[] whakaraupapa_Rārangi = {"aa","aba","acba","baba","bacba","badcba","ab"};
-                for (int 순번 = 0; 순번 < 개수들[tono - 89]; 순번++) 출력.add("abcd".charAt(순번) + " = POP();");
-                for (char uara : whakaraupapa_Rārangi[tono - 89].toCharArray()) 출력.add("PUSH(" + uara + ");");
+                for (int 순번 = 0; 순번 < 개수들[tono - 89]; 순번++) huaputa.add("abcd".charAt(순번) + " = POP();");
+                for (char uara : whakaraupapa_Rārangi[tono - 89].toCharArray()) huaputa.add("PUSH(" + uara + ");");
             } else if (tono == 96 || tono == 100 || tono == 104 || tono == 126 || tono == 128 || tono == 130) {
                 String mahi_uara = tono == 96 ? "+" : tono == 100 ? "-" : tono == 104 ? "*" : tono == 126 ? "&" : tono == 128 ? "|" : "^";
-                출력.add("b = POP(); a = POP(); PUSH((uint32_t)a " + mahi_uara + " (uint32_t)b);");
-            } else if (tono == 108 || tono == 112) 출력.add("b = POP(); a = POP(); PUSH(divide(a,b," + (tono == 112 ? 1 : 0) + "));");
-            else if (tono == 116) 출력.add("a = POP(); PUSH(0u-(uint32_t)a);");
+                huaputa.add("b = POP(); a = POP(); PUSH((uint32_t)a " + mahi_uara + " (uint32_t)b);");
+            } else if (tono == 108 || tono == 112) huaputa.add("b = POP(); a = POP(); PUSH(divide(a,b," + (tono == 112 ? 1 : 0) + "));");
+            else if (tono == 116) huaputa.add("a = POP(); PUSH(0u-(uint32_t)a);");
             else if (tono == 120 || tono == 122 || tono == 124) {
-                출력.add("b = POP(); a = POP();"); 출력.add("PUSH(" + (tono == 122 ? "arithmetic_shift(a,b)" : "(uint32_t)a " + (tono == 120 ? "<<" : ">>") + " ((uint32_t)b & 31)") + ");");
+                huaputa.add("b = POP(); a = POP();"); huaputa.add("PUSH(" + (tono == 122 ? "arithmetic_shift(a,b)" : "(uint32_t)a " + (tono == 120 ? "<<" : ">>") + " ((uint32_t)b & 31)") + ");");
             } else if (tono == 132) {
                 int INDEX = tono_raraunga.한바이트(), 증가량 = tono_raraunga.부호한바이트(); taki_paetata(INDEX, 지역변수수);
-                출력.add("l[" + INDEX + "] = (uint32_t)l[" + INDEX + "] + (uint32_t)(" + 증가량 + ");");
-            } else if (tono >= 145 && tono <= 147) 출력.add("a = POP(); PUSH((uint32_t)(" + (tono == 145 ? "int8_t" : tono == 146 ? "uint16_t" : "int16_t") + ")a);");
+                huaputa.add("l[" + INDEX + "] = (uint32_t)l[" + INDEX + "] + (uint32_t)(" + 증가량 + ");");
+            } else if (tono >= 145 && tono <= 147) huaputa.add("a = POP(); PUSH((uint32_t)(" + (tono == 145 ? "int8_t" : tono == 146 ? "uint16_t" : "int16_t") + ")a);");
             else if (tono >= 153 && tono <= 158) {
-                출력.add("a = POP();"); 분기넣기(출력, peka_Rārangi, tūranga, tono_raraunga.부호두바이트(), "(int32_t)a " + 비교들[tono - 153] + " 0");
+                huaputa.add("a = POP();"); 분기넣기(huaputa, peka_Rārangi, tūranga, tono_raraunga.부호두바이트(), "(int32_t)a " + 비교들[tono - 153] + " 0");
             } else if (tono >= 159 && tono <= 166) {
-                출력.add("b = POP(); a = POP();"); 분기넣기(출력, peka_Rārangi, tūranga, tono_raraunga.부호두바이트(), tono >= 165 ? "a " + 비교들[tono - 159] + " b" : "(int32_t)a " + 비교들[tono - 159] + " (int32_t)b");
-            } else if (tono == 167 || tono == 200) 분기넣기(출력, peka_Rārangi, tūranga, tono == 167 ? tono_raraunga.부호두바이트() : tono_raraunga.네바이트(), null);
+                huaputa.add("b = POP(); a = POP();"); 분기넣기(huaputa, peka_Rārangi, tūranga, tono_raraunga.부호두바이트(), tono >= 165 ? "a " + 비교들[tono - 159] + " b" : "(int32_t)a " + 비교들[tono - 159] + " (int32_t)b");
+            } else if (tono == 167 || tono == 200) 분기넣기(huaputa, peka_Rārangi, tūranga, tono == 167 ? tono_raraunga.부호두바이트() : tono_raraunga.네바이트(), null);
             else if (tono == 170 || tono == 171) {
                 while (tono_raraunga.tūranga % 4 != 0) tono_raraunga.한바이트();
-                int uara_taunoa = tono_raraunga.네바이트(); 출력.add("a = POP();");
+                int uara_taunoa = tono_raraunga.네바이트(); huaputa.add("a = POP();");
                 if (tono == 170) {
                     int 아래 = tono_raraunga.네바이트(), 위 = tono_raraunga.네바이트(); long tuemi_COUNT = (long)위 - 아래 + 1;
                     if (tuemi_COUNT < 1 || tuemi_COUNT > (tono_raraunga.raraunga.length - tono_raraunga.tūranga) / 4) throw new Whakawhiti_Reo_hapa("switch topenga Pōhēhē");
-                    for (long uara = 아래; uara <= 위; uara++) 분기넣기(출력, peka_Rārangi, tūranga, tono_raraunga.네바이트(), "(int32_t)a == (" + uara + ")");
+                    for (long uara = 아래; uara <= 위; uara++) 분기넣기(huaputa, peka_Rārangi, tūranga, tono_raraunga.네바이트(), "(int32_t)a == (" + uara + ")");
                 } else {
                     int tuemi_COUNT = tono_raraunga.네바이트(), 앞값 = 0;
                     if (tuemi_COUNT < 0 || tuemi_COUNT > (tono_raraunga.raraunga.length - tono_raraunga.tūranga) / 8) throw new Whakawhiti_Reo_hapa("switch rahi Pōhēhē");
                     for (int 순번 = 0; 순번 < tuemi_COUNT; 순번++) {
                         int uara = tono_raraunga.네바이트(); if (순번 > 0 && uara <= 앞값) throw new Whakawhiti_Reo_hapa("switch whakaraupapa_uara Pōhēhē"); 앞값 = uara;
-                        분기넣기(출력, peka_Rārangi, tūranga, tono_raraunga.네바이트(), "(int32_t)a == (" + uara + ")");
+                        분기넣기(huaputa, peka_Rārangi, tūranga, tono_raraunga.네바이트(), "(int32_t)a == (" + uara + ")");
                     }
                 }
-                분기넣기(출력, peka_Rārangi, tūranga, uara_taunoa, null);
-            } else if (tono == 172 || tono == 176 || tono == 177) 출력.add("return " + (tono == 177 ? "0" : "POP()") + ";");
+                분기넣기(huaputa, peka_Rārangi, tūranga, uara_taunoa, null);
+            } else if (tono == 172 || tono == 176 || tono == 177) huaputa.add("return " + (tono == 177 ? "0" : "POP()") + ";");
             else if (tono == 178 || tono == 179) {
                 aratuka_Pūranga_kōrero Pūranga_kōrero = tauaha_uara.Pūranga_kōrero(tono_raraunga.두바이트()); if (!필드들.containsKey(Pūranga_kōrero)) throw new Whakawhiti_Reo_hapa("알 수 없는 āpure_uara");
-                출력.add(tohu("init", Pūranga_kōrero.kaipupuri_uara) + "();"); String āpure_uara = tohu("field", Pūranga_kōrero.부분들());
-                출력.add(tono == 178 ? "PUSH(" + āpure_uara + ");" : āpure_uara + " = POP();");
+                huaputa.add(tohu("init", Pūranga_kōrero.kaipupuri_uara) + "();"); String āpure_uara = tohu("field", Pūranga_kōrero.부분들());
+                huaputa.add(tono == 178 ? "PUSH(" + āpure_uara + ");" : āpure_uara + " = POP();");
             } else if (tono == 184) {
                 aratuka_Pūranga_kōrero Pūranga_kōrero = tauaha_uara.Pūranga_kōrero(tono_raraunga.두바이트()); if (!함수들.containsKey(Pūranga_kōrero)) throw new Whakawhiti_Reo_hapa("알 수 없는 TAUMAHI_uara");
                 함수형식 호출형식 = new 함수형식(Pūranga_kōrero.서술); int tuemi_COUNT = 호출형식.인수.size();
-                출력.add(tohu("init", Pūranga_kōrero.kaipupuri_uara) + "();"); 출력.add("if(sp < " + tuemi_COUNT + ") kernel_panic(\"call stack underflow\"); sp -= " + tuemi_COUNT + ";");
+                huaputa.add(tohu("init", Pūranga_kōrero.kaipupuri_uara) + "();"); huaputa.add("if(sp < " + tuemi_COUNT + ") kernel_panic(\"call stack underflow\"); sp -= " + tuemi_COUNT + ";");
                 List<String> 호출인수 = new ArrayList<>(); for (int 순번 = 0; 순번 < tuemi_COUNT; 순번++) 호출인수.add("s[sp + " + 순번 + "]");
-                출력.add("a = " + tohu("method", Pūranga_kōrero.부분들()) + "(" + String.join(",", 호출인수) + ");");
-                if (!호출형식.반환.equals("V")) 출력.add("PUSH(a);");
+                huaputa.add("a = " + tohu("method", Pūranga_kōrero.부분들()) + "(" + String.join(",", 호출인수) + ");");
+                if (!호출형식.반환.equals("V")) huaputa.add("PUSH(a);");
             } else if (tono == 182) {
                 aratuka_Pūranga_kōrero Pūranga_kōrero = tauaha_uara.Pūranga_kōrero(tono_raraunga.두바이트());
-                if (Pūranga_kōrero.equals(new aratuka_Pūranga_kōrero("java/lang/String", "length", "()I"))) 출력.add("a = POP(); PUSH(length(a));");
-                else if (Pūranga_kōrero.equals(new aratuka_Pūranga_kōrero("java/lang/String", "charAt", "(I)C"))) 출력.add("b = POP(); a = POP(); PUSH(*checked(a,(int32_t)b));");
+                if (Pūranga_kōrero.equals(new aratuka_Pūranga_kōrero("java/lang/String", "length", "()I"))) huaputa.add("a = POP(); PUSH(length(a));");
+                else if (Pūranga_kōrero.equals(new aratuka_Pūranga_kōrero("java/lang/String", "charAt", "(I)C"))) huaputa.add("b = POP(); a = POP(); PUSH(*checked(a,(int32_t)b));");
                 else throw new Whakawhiti_Reo_hapa("가상 TAUMAHI_uara 호출 미지원");
             } else if (tono == 188) {
-                if (tono_raraunga.한바이트() != 10) throw new Whakawhiti_Reo_hapa("new int[]만 Tautoko_uara"); 출력.add("a = POP(); PUSH(new_array((int32_t)a));");
-            } else if (tono == 190) 출력.add("a = POP(); PUSH(length(a));");
+                if (tono_raraunga.한바이트() != 10) throw new Whakawhiti_Reo_hapa("new int[]만 Tautoko_uara"); huaputa.add("a = POP(); PUSH(new_array((int32_t)a));");
+            } else if (tono == 190) huaputa.add("a = POP(); PUSH(length(a));");
             else if (tono == 196) {
                 int toronga_uara = tono_raraunga.한바이트(), INDEX = tono_raraunga.두바이트(); taki_paetata(INDEX, 지역변수수);
-                if (toronga_uara == 21 || toronga_uara == 25) 출력.add("PUSH(l[" + INDEX + "]);");
-                else if (toronga_uara == 54 || toronga_uara == 58) 출력.add("l[" + INDEX + "] = POP();");
-                else if (toronga_uara == 132) 출력.add("l[" + INDEX + "] = (uint32_t)l[" + INDEX + "] + (uint32_t)(" + tono_raraunga.부호두바이트() + ");");
+                if (toronga_uara == 21 || toronga_uara == 25) huaputa.add("PUSH(l[" + INDEX + "]);");
+                else if (toronga_uara == 54 || toronga_uara == 58) huaputa.add("l[" + INDEX + "] = POP();");
+                else if (toronga_uara == 132) huaputa.add("l[" + INDEX + "] = (uint32_t)l[" + INDEX + "] + (uint32_t)(" + tono_raraunga.부호두바이트() + ");");
                 else throw new Whakawhiti_Reo_hapa("미지원 wide tono");
             } else if (tono == 198 || tono == 199) {
-                출력.add("a = POP();"); 분기넣기(출력, peka_Rārangi, tūranga, tono_raraunga.부호두바이트(), "a " + (tono == 198 ? "==" : "!=") + " 0");
+                huaputa.add("a = POP();"); 분기넣기(huaputa, peka_Rārangi, tūranga, tono_raraunga.부호두바이트(), "a " + (tono == 198 ? "==" : "!=") + " 0");
             } else throw new Whakawhiti_Reo_hapa(TAUMAHI_uara.kaipupuri_uara + "." + TAUMAHI_uara.Ingoa + ", paita_uara " + tūranga + ": 미지원 tono " + tono);
         }
         if (!경계들.containsAll(peka_Rārangi)) throw new Whakawhiti_Reo_hapa("tono 경계가 아닌 곳으로 peka");
-        출력.add("kernel_panic(\"method fell through\"); }"); return String.join("\n", 출력);
+        huaputa.add("kernel_panic(\"method fell through\"); }"); return String.join("\n", huaputa);
     }
     String kaweake_aratuka(String Hono_tohu, String ūnga, boolean 진입점여부) {
         int tūranga_INDEX = ūnga.lastIndexOf('.'); if (tūranga_INDEX < 0 || !Hono_tohu.matches("[A-Za-z_][A-Za-z0-9_]*")) throw new Whakawhiti_Reo_hapa("내보내기 tautapa_uara Pōhēhē");
@@ -295,7 +295,7 @@ public final class 기계어미리번역 {
         }
         if (tīpakonga_uara == null || (함수들.get(tīpakonga_uara).uru_tāurunga & 0x100) != 0) throw new Whakawhiti_Reo_hapa("내보낼 함수가 없음 또는 native TAUMAHI_uara");
         함수형식 hōputu_uara = new 함수형식(tīpakonga_uara.서술);
-        if ((진입점여부 && !hōputu_uara.인수.isEmpty()) || !Arrays.asList("V", "I").contains(hōputu_uara.반환)) throw new Whakawhiti_Reo_hapa("tāurunga_ira_uara 또는 C 경계 hōputu_uara Pōhēhē");
+        if ((진입점여부 && !hōputu_uara.인수.isEmpty()) || !Arrays.asList("V", "I").contains(hōputu_uara.반환)) throw new Whakawhiti_Reo_hapa("tāurunga_ira_uara 또는 C kotinga hōputu_uara Pōhēhē");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
         for (int 순번 = 0; 순번 < hōputu_uara.인수.size(); 순번++) {
             if (!hōputu_uara.인수.get(순번).equals("I")) throw new Whakawhiti_Reo_hapa("C 경계는 int 인수만 Tautoko_uara");
@@ -355,9 +355,9 @@ public final class 기계어미리번역 {
                 if (Ingoa.matches("a[0-9]+")) 새이름 = "인수" + Ingoa.substring(1);
                 if (Ingoa.matches("b[0-9]+")) 새이름 = "peka" + Ingoa.substring(1);
                 if (범용표기) {
-                    StringBuilder 표기 = new StringBuilder();
-                    for (char pūāhua_uara : 새이름.toCharArray()) 표기.append(pūāhua_uara < 128 ? Character.toString(pūāhua_uara) : String.format(Locale.ROOT, "\\u%04x", (int)pūāhua_uara));
-                    새이름 = 표기.toString();
+                    StringBuilder reo_tohu = new StringBuilder();
+                    for (char pūāhua_uara : 새이름.toCharArray()) reo_tohu.append(pūāhua_uara < 128 ? Character.toString(pūāhua_uara) : String.format(Locale.ROOT, "\\u%04x", (int)pūāhua_uara));
+                    새이름 = reo_tohu.toString();
                 }
             }
             찾개.appendReplacement(mēhua, Matcher.quoteReplacement(새이름));
@@ -503,15 +503,15 @@ public final class 기계어미리번역 {
         if (new ProcessBuilder(tono).inheritIO().start().waitFor() != 0) throw new Whakawhiti_Reo_hapa("hanga_pūtake Pōhēhē: " + tono.get(0));
     }
     static String raraunga_aho(String Ngā_kupu) { return "\"" + Ngā_kupu.replace("\\","\\\\").replace("\"","\\\"").replace("\n","\\n").replace("\r","\\r").replace("\t","\\t") + "\""; }
-    static void 엑스번역(List<Path> 입력들, String ūnga, String tāurunga_ira, List<String> 내보냄, Path 출력, Path rauemi_uara) throws Exception {
+    static void 엑스번역(List<Path> 입력들, String ūnga, String tāurunga_ira, List<String> 내보냄, Path huaputa, Path rauemi_uara) throws Exception {
         Path 임시 = Files.createTempDirectory("jkoros-java-x86-"), tauaha_ara = 임시.resolve("classes"); Files.createDirectory(tauaha_ara);
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",tauaha_ara.toString(),"-sourcepath",tauaha_ara.toString(),"-d",tauaha_ara.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int pūtake_COUNT = 0;
-            for (Path 입력 : 입력들) {
-                if (출력.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new Whakawhiti_Reo_hapa("출력 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); pūtake_COUNT++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path kōkuhunga : 입력들) {
+                if (huaputa.toAbsolutePath().normalize().equals(kōkuhunga.toAbsolutePath().normalize())) throw new Whakawhiti_Reo_hapa("huaputa 파일과 입력이 같음");
+                if (kōkuhunga.toString().endsWith(".java")) { 자바명령.add(kōkuhunga.toString()); pūtake_COUNT++; }
+                else if (kōkuhunga.toString().endsWith(".class")) 바이트코드.add(kōkuhunga);
                 else throw new Whakawhiti_Reo_hapa(".java 또는 .class만 Tautoko_uara");
             }
             if (pūtake_COUNT > 0) kawe_utauta(자바명령);
@@ -529,17 +529,17 @@ public final class 기계어미리번역 {
                 if (ūnga.equals("user")) Collections.addAll(TŪHONO,"-T",utauta_tūranga.resolve("kaiwhakamahi_Hono_Tahora.ld").toString());
             }
             Collections.addAll(TŪHONO,"-o",임시.resolve("result").toString(),임시.resolve("program.o").toString(),임시.resolve("runtime.o").toString()); kawe_utauta(TŪHONO);
-            출력 = 출력.toAbsolutePath(); Files.createDirectories(출력.getParent()); Path whakaputa_uara = Files.createTempFile(출력.getParent(),".elf-",".tmp");
-            try { Files.copy(임시.resolve("result"),whakaputa_uara,StandardCopyOption.REPLACE_EXISTING); Files.move(whakaputa_uara,출력,StandardCopyOption.REPLACE_EXISTING); } finally { Files.deleteIfExists(whakaputa_uara); }
-            Files.setPosixFilePermissions(출력,java.nio.file.attribute.PosixFilePermissions.fromString(ūnga.equals("linux") ? "rwxr-xr-x" : "rw-r--r--"));
-            Files.writeString(Paths.get(출력 + ".s"),조립,StandardCharsets.UTF_8);
+            huaputa = huaputa.toAbsolutePath(); Files.createDirectories(huaputa.getParent()); Path whakaputa_uara = Files.createTempFile(huaputa.getParent(),".elf-",".tmp");
+            try { Files.copy(임시.resolve("result"),whakaputa_uara,StandardCopyOption.REPLACE_EXISTING); Files.move(whakaputa_uara,huaputa,StandardCopyOption.REPLACE_EXISTING); } finally { Files.deleteIfExists(whakaputa_uara); }
+            Files.setPosixFilePermissions(huaputa,java.nio.file.attribute.PosixFilePermissions.fromString(ūnga.equals("linux") ? "rwxr-xr-x" : "rw-r--r--"));
+            Files.writeString(Paths.get(huaputa + ".s"),조립,StandardCharsets.UTF_8);
             List<String> tohu_raraunga = new ArrayList<>(), raraunga_pūtake = new ArrayList<>();
             for (aratuka_Pūranga_kōrero Pūranga_kōrero : CONVERT_uara.함수들.keySet()) tohu_raraunga.add(raraunga_aho(tohu("method",Pūranga_kōrero.부분들())) + ":" + raraunga_aho(Pūranga_kōrero.kaipupuri_uara + "." + Pūranga_kōrero.Ingoa + Pūranga_kōrero.서술));
-            for (Path 입력 : 입력들) {
-                byte[] hash_kōnae = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder Ngā_kupu = new StringBuilder(); for (byte uara : hash_kōnae) Ngā_kupu.append(String.format(Locale.ROOT,"%02x",uara & 255));
-                raraunga_pūtake.add(raraunga_aho(입력.toAbsolutePath().toString()) + ":" + raraunga_aho(Ngā_kupu.toString()));
+            for (Path kōkuhunga : 입력들) {
+                byte[] hash_kōnae = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(kōkuhunga)); StringBuilder Ngā_kupu = new StringBuilder(); for (byte uara : hash_kōnae) Ngā_kupu.append(String.format(Locale.ROOT,"%02x",uara & 255));
+                raraunga_pūtake.add(raraunga_aho(kōkuhunga.toAbsolutePath().toString()) + ":" + raraunga_aho(Ngā_kupu.toString()));
             }
-            Files.writeString(Paths.get(출력 + ".json"),"{\"target\":" + raraunga_aho(ūnga) + ",\"entry\":" + raraunga_aho(tāurunga_ira) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",tohu_raraunga) + "},\"sources\":{" + String.join(",",raraunga_pūtake) + "}}\n",StandardCharsets.UTF_8);
+            Files.writeString(Paths.get(huaputa + ".json"),"{\"target\":" + raraunga_aho(ūnga) + ",\"entry\":" + raraunga_aho(tāurunga_ira) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",tohu_raraunga) + "},\"sources\":{" + String.join(",",raraunga_pūtake) + "}}\n",StandardCharsets.UTF_8);
         } finally {
             try (java.util.stream.Stream<Path> ara_Rārangi = Files.walk(임시)) { for (Path ara : (Iterable<Path>)ara_Rārangi.sorted(Comparator.reverseOrder())::iterator) Files.deleteIfExists(ara); }
         }
@@ -552,7 +552,7 @@ public final class 기계어미리번역 {
                 String uara = 인수[순번];
                 switch (uara) {
                     case "--target": 엑스대상 = 인수[++순번]; break;
-                    case "--help": case "-h": System.out.println("사용법: --entry tauaha_uara.TAUMAHI_uara -o 출력 [--target linux|kernel|user] [--profile kernel|user] [--export tohu=tauaha_uara.TAUMAHI_uara] 클래스파일 또는 Java원문"); return;
+                    case "--help": case "-h": System.out.println("사용법: --entry tauaha_uara.TAUMAHI_uara -o huaputa [--target linux|kernel|user] [--profile kernel|user] [--export tohu=tauaha_uara.TAUMAHI_uara] 클래스파일 또는 Java원문"); return;
                     case "--entry": tāurunga_ira = 인수[++순번]; break;
                     case "--profile": ūnga = 인수[++순번]; break;
                     case "--heap-words": 낱말수 = Integer.parseInt(인수[++순번]); break;

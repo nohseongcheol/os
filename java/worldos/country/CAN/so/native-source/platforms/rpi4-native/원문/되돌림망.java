@@ -10,7 +10,7 @@ public final class 되돌림망 {
     static int[] 앞 = new int[8];
     static int[] 개수 = new int[8];
     static int[] 받은창구 = new int[8];
-    static int[] 길이 = new int[32];
+    static int[] dherer = new int[32];
     static int[] 보낸창구 = new int[32];
     static int[] 자료 = new int[32 * 512];
     static int[] 전달 = new int[512];
@@ -28,9 +28,9 @@ public final class 되돌림망 {
         }
         return -98;
     }
-    public static int 만들기(int 영역, int 종류, int 규약) {
+    public static int 만들기(int 영역, int nooc, int 규약) {
         if (영역 != 2) return -97;
-        if (종류 != 2 || (규약 != 0 && 규약 != 17)) return -93;
+        if (nooc != 2 || (규약 != 0 && 규약 != 17)) return -93;
         for (int 칸 = 0; 칸 < 8; 칸++) if (사용[칸] == 0) {
             사용[칸] = 1; 창구[칸] = 0; 주소[칸] = 0; 앞[칸] = 0; 개수[칸] = 0; 받은창구[칸] = 0;
             return 칸 + 32;
@@ -68,7 +68,7 @@ public final class 되돌림망 {
         if (개수[목적] == 4) return -11;
         int 자리 = 목적 * 4 + (앞[목적] + 개수[목적]) % 4;
         for (int 바이트 = 0; 바이트 < 크기; 바이트++) 자료[자리 * 512 + 바이트] = 전달[바이트];
-        길이[자리] = 크기; 보낸창구[자리] = 창구[칸]; 개수[목적]++;
+        dherer[자리] = 크기; 보낸창구[자리] = 창구[칸]; 개수[목적]++;
         return 크기;
     }
     public static int 받기(int 번호, int 용량) {
@@ -77,7 +77,7 @@ public final class 되돌림망 {
         if (용량 < 0 || 용량 > 512) return -22;
         if (개수[칸] == 0) return -11;
         int 자리 = 칸 * 4 + 앞[칸];
-        int 크기 = 길이[자리] < 용량 ? 길이[자리] : 용량;
+        int 크기 = dherer[자리] < 용량 ? dherer[자리] : 용량;
         for (int 바이트 = 0; 바이트 < 크기; 바이트++) 전달[바이트] = 자료[자리 * 512 + 바이트];
         받은창구[칸] = 보낸창구[자리]; 앞[칸] = (앞[칸] + 1) % 4; 개수[칸]--;
         return 크기;

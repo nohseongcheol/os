@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == vastus_suurust_muutma) { vastus_suurust_muutma = 응답전송량 = 0; if (välju_programm) ühendust_katkestama(); }
 }
+
+extern __typeof__(failiedastus_meede) ftp_control __attribute__((alias("failiedastus_meede")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

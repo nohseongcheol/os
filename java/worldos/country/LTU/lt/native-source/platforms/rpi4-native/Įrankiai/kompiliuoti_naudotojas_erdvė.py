@@ -34,7 +34,7 @@ def kurti_naudotojas_erdvė(šaknis_kelias, saugykla_kelias, C_kompiliatorius, �
         klasė_kelias = Path(작업경로)
         Vykdyti_komanda(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', klasė_kelias, '-sourcepath', klasė_kelias, '-d', klasė_kelias] +
-            [duomenys_padėtis for duomenys_padėtis in sorted((saugykla_kelias / 'os/naudotojas/자바').glob('*.java')) if duomenys_padėtis.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [duomenys_padėtis for duomenys_padėtis in sorted((saugykla_kelias / 'os/naudotojas/Java').glob('*.java')) if duomenys_padėtis.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         Vykdyti_komanda(['sh', saugykla_kelias / 'compiler/미리번역.sh', '--entry', 'įrankis_įrašas.Paleisti',
              '--profile', 'user', '--heap-words', '1048576', '-o', išeiga / 'java-tools.c'] + sorted(klasė_kelias.glob('*.class')))
     압축해제경로 = šaknis_kelias / 'vendor/uzlib'

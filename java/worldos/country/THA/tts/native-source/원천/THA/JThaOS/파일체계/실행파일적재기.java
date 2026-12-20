@@ -8,22 +8,22 @@ import java.util.List;
 /** ELF32 little-endian 실행 파일의 머리부와 적재 구역을 검증한다. */
 public final class 실행파일적재기 {
     public static final class 구역 {
-        private final int 종류;
+        private final int จัง;
         private final int 깃발;
         private final int 주소;
         private final int 파일위치;
         private final int 크기;
 
-        구역(int 종류, int 깃발, int 주소, int 파일위치, int 크기) {
-            this.종류 = 종류;
+        구역(int จัง, int 깃발, int 주소, int 파일위치, int 크기) {
+            this.จัง = จัง;
             this.깃발 = 깃발;
             this.주소 = 주소;
             this.파일위치 = 파일위치;
             this.크기 = 크기;
         }
 
-        public int 종류() {
-            return 종류;
+        public int จัง() {
+            return จัง;
         }
 
         public int 깃발() {
@@ -80,15 +80,15 @@ public final class 실행파일적재기 {
         List<구역> 구역들 = new ArrayList<구역>();
         for (int 번호 = 0; 번호 < 구역수; 번호++) {
             int 위치 = 구역표위치 + 번호 * 구역항목크기;
-            int 종류 = 정수읽기(자료, 위치 + 4);
+            int จัง = 정수읽기(자료, 위치 + 4);
             int 깃발 = 정수읽기(자료, 위치 + 8);
             int 주소 = 정수읽기(자료, 위치 + 12);
             int 파일위치 = 정수읽기(자료, 위치 + 16);
             int 크기 = 정수읽기(자료, 위치 + 20);
-            if (크기 < 0 || (종류 != 8 && ((long) 파일위치 + 크기 > 자료.length || 파일위치 < 0))) {
+            if (크기 < 0 || (จัง != 8 && ((long) 파일위치 + 크기 > 자료.length || 파일위치 < 0))) {
                 throw new IllegalArgumentException("ELF 구역 자료 범위가 올바르지 않습니다.");
             }
-            구역들.add(new 구역(종류, 깃발, 주소, 파일위치, 크기));
+            구역들.add(new 구역(จัง, 깃발, 주소, 파일위치, 크기));
         }
         return new 실행영상(시작주소, 구역들);
     }

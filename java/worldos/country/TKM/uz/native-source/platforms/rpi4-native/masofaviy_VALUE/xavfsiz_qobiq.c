@@ -31,15 +31,15 @@ static struct assh_session_s *aloqa_e05f319b;
 static struct assh_channel_s *kanal_kiritish;
 static int 듣는곳=-1,bir_rangli_VALUE=-1,인증됨,셸시작됨,buyruq_TYPE,to_xtatmoq_holat_2bce2943=-1,닫을예정,yuklash_xato,qobiq_Kutish;
 static uintptr_t aloqa_TIME,재접속시각,닫는시각;
-static unsigned char 입력줄[8192],출력줄[65536];
+static unsigned char Kiritish_qatori[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *Word_SMS,unsigned VALUE) {
     while(*Word_SMS)보드글자쓰기(*Word_SMS++);
     char raqam_VALUE[12];unsigned 수=0;do{raqam_VALUE[수++]='0'+VALUE%10;VALUE/=10;}while(VALUE);
     while(수)보드글자쓰기(raqam_VALUE[--수]);보드글자쓰기(10);
 }
-static assh_status_t Tayyorlamoq_Xotira(void *ma_lumotlar,void **manzil,size_t Hajmi,enum assh_alloc_type_e 종류) {
-    (void)ma_lumotlar;(void)종류;
+static assh_status_t Tayyorlamoq_Xotira(void *ma_lumotlar,void **manzil,size_t Hajmi,enum assh_alloc_type_e jins) {
+    (void)ma_lumotlar;(void)jins;
     if(!Hajmi){nashr_masofaviy(*manzil);*manzil=0;return ASSH_OK;}
     void *새주소=원격재할당(*manzil,Hajmi);
     if(!새주소)return ASSH_ERR_MEM;*manzil=새주소;return ASSH_OK;
@@ -48,8 +48,8 @@ static assh_status_t 난수준비(struct assh_context_s *ma_lumotlar,const struc
     (void)ma_lumotlar;(void)quvvatlash_VALUE;unsigned char 시험[32];int o_lchov=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
     return o_lchov?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *ma_lumotlar,uint8_t *o_lchov,size_t uzunlik_VALUE,uint_fast8_t 종류) {
-    (void)ma_lumotlar;(void)종류;if(uzunlik_VALUE>65536)return ASSH_ERR_CRYPTO;
+static assh_status_t 난수받기(struct assh_context_s *ma_lumotlar,uint8_t *o_lchov,size_t uzunlik_VALUE,uint_fast8_t jins) {
+    (void)ma_lumotlar;(void)jins;if(uzunlik_VALUE>65536)return ASSH_ERR_CRYPTO;
     return 원격난수(o_lchov,uzunlik_VALUE)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *ma_lumotlar){(void)ma_lumotlar;}
@@ -61,11 +61,11 @@ static void yopmoq_aloqa(void) {
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
 int 원격입력넣기(const unsigned char *ma_lumotlar,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=ma_lumotlar[순번];return 수;
+    if(수>sizeof(Kiritish_qatori)-입력수)return -11;
+    for(unsigned 순번=0;순번<수;순번++)Kiritish_qatori[(입력앞+입력수++)%sizeof(Kiritish_qatori)]=ma_lumotlar[순번];return 수;
 }
 int 원격입력(void) {
-    if(!입력수)return -1;int belgi_VALUE=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return belgi_VALUE;
+    if(!입력수)return -1;int belgi_VALUE=Kiritish_qatori[입력앞];입력앞=(입력앞+1)%sizeof(Kiritish_qatori);입력수--;return belgi_VALUE;
 }
 void 원격출력(unsigned char belgi_VALUE) {
     if(!셸시작됨||닫을예정)return;
@@ -100,8 +100,8 @@ static int Tayyorlamoq_qobiq(void) {
     int o_lchov=망주소묶기(port_VALUE,0,22);if(!o_lchov)o_lchov=연결기다리기(port_VALUE);
     if(o_lchov<0){yopmoq_Tarmoq(port_VALUE);return o_lchov;}듣는곳=port_VALUE;return 0;
 }
-uintptr_t yozuv_taxtasi_soyalashtirish(uintptr_t 종류,uintptr_t Amal) {
-    if(종류==1)return(uint32_t)boshqaruv_masofaviy_ekran(Amal);
+uintptr_t yozuv_taxtasi_soyalashtirish(uintptr_t jins,uintptr_t Amal) {
+    if(jins==1)return(uint32_t)boshqaruv_masofaviy_ekran(Amal);
     if(Amal==0){yopmoq_aloqa();if(듣는곳>=0)yopmoq_Tarmoq(듣는곳);듣는곳=-1;return 0;}
     if(Amal==1){yuklash_xato=Tayyorlamoq_qobiq();return(uint32_t)yuklash_xato;}
     return(uint32_t)(듣는곳>=0?1:yuklash_xato);
@@ -137,7 +137,7 @@ static void 요청처리(struct assh_event_request_s *hodisa) {
         for(unsigned 순번=0;순번<uzunlik_VALUE;순번++)if(!Buyruq[순번])return;
         buyruq_TYPE=1;
     }else if(!같은말(&hodisa->type,"shell")||hodisa->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<uzunlik_VALUE+2)return;
+    if(sizeof(Kiritish_qatori)-입력수<uzunlik_VALUE+2)return;
     const unsigned char 지움=21,끝=13;
     원격입력넣기(&지움,1);if(uzunlik_VALUE)원격입력넣기(Buyruq,uzunlik_VALUE);원격입력넣기(&끝,1);
     셸시작됨=1;hodisa->reply=ASSH_CONNECTION_REPLY_SUCCESS;
@@ -203,7 +203,7 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *ma_lumotlar=&hodisa.connection.channel_data;
             if(!셸시작됨||ma_lumotlar->ch!=kanal_kiritish||ma_lumotlar->ext){끊기=1;break;}
-            unsigned 수=ma_lumotlar->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
+            unsigned 수=ma_lumotlar->data.size;if(수>sizeof(Kiritish_qatori)-입력수)수=sizeof(Kiritish_qatori)-입력수;
             for(unsigned 순번=0;순번<수;순번++)if(ma_lumotlar->data.data[순번]==4){to_xtatmoq_holat_2bce2943=0;수=순번;ma_lumotlar->transferred=ma_lumotlar->data.size;break;}
             원격입력넣기(ma_lumotlar->data.data,수);if(!ma_lumotlar->transferred)ma_lumotlar->transferred=수;
             if(!수&&to_xtatmoq_holat_2bce2943<0)쉬기=1;

@@ -16,7 +16,7 @@ import time
 
 
 class কল্পিত_মেশিন:
-    def __init__(self, পথ_2, 종류='elf', নেটওয়ার্ক_মান=True, 저장매체=None):
+    def __init__(self, পথ_2, জিনিস='elf', নেটওয়ার্ক_মান=True, 저장매체=None):
         self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
         ডিরেক্টরি_মান = Path(self.임시.name)
         self.লগ_সারি = bytearray()
@@ -27,7 +27,7 @@ class কল্পিত_মেশিন:
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(মনিটর_পথ) + ',server,nowait']
         আদেশ += ['-netdev', 'user,id=net0', '-device', 'rtl8139,netdev=net0'] if নেটওয়ার্ক_মান else ['-net', 'none']
-        আদেশ += ['-kernel', str(পথ_2)] if 종류 == 'elf' else ['-cdrom', str(পথ_2), '-boot', 'd']
+        আদেশ += ['-kernel', str(পথ_2)] if জিনিস == 'elf' else ['-cdrom', str(পথ_2), '-boot', 'd']
         if 저장매체 is not None:
             আদেশ += ['-drive', 'file=' + str(저장매체) + ',format=raw,if=ide,index=0']
         self.প্রসেসর_মান = subprocess.Popen(আদেশ, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -184,8 +184,8 @@ def কার্যকর_করুন_আদেশ():
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            মেশিন = কল্পিত_মেশিন(অবস্থান / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+        for জিনিস in ('elf', 'iso'):
+            মেশিন = কল্পিত_মেশিন(অবস্থান / ('build/kernel.elf' if জিনিস == 'elf' else 'build/kernel.iso'), জিনিস)
             try:
                 মেশিন.আদেশ('apps', ['hello', 'udp', 'netcheck', 'stress'])
                 মেশিন.আদেশ('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
@@ -198,8 +198,8 @@ def কার্যকর_করুন_আদেশ():
                 মেশিন.আদেশ('run stress {}'.format(পোর্ট_মান), ['UDP STRESS PASS', 'Exit: 0'])
                 মেশিন.আদেশ('run udp 10.0.2.2 {} drop-me'.format(পোর্ট_মান), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 মেশিন.আদেশ('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                পরিমাপ[종류] = মেশিন.লগ_সারি.decode('utf-8', 'replace')
-                print('PASS: {} ব্যবহারকারী ELF/ring 3/আর্গুমেন্ট_তালিকা/UDP হোস্ট 왕복/সময়_মান 초과/শেল 복귀'.format(종류), flush=True)
+                পরিমাপ[জিনিস] = মেশিন.লগ_সারি.decode('utf-8', 'replace')
+                print('PASS: {} ব্যবহারকারী ELF/ring 3/আর্গুমেন্ট_তালিকা/UDP হোস্ট 왕복/সময়_মান 초과/শেল 복귀'.format(জিনিস), flush=True)
             finally:
                 try: মেশিন.আদেশ('net', [])
                 except Exception: pass

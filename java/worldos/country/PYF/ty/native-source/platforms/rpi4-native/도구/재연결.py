@@ -37,10 +37,10 @@ def 시작():
     else:
         목적들 = []
         포함 = ['-I', 기준 / '원격', '-I', 기준 / 'vendor/libassh/src', '-isystem', '/usr/include/newlib']
-        for 이름 in 원격설정['sources']:
-            목적 = 새묶음 / (Path(이름).stem + '.o')
+        for iʻoa in 원격설정['sources']:
+            목적 = 새묶음 / (Path(iʻoa).stem + '.o')
             실행([번역기] + 설정 + ['-std=c11', '-DNDEBUG', '-ffunction-sections', '-fdata-sections'] + 포함 +
-                 ['-c', 기준 / 이름, '-o', 목적])
+                 ['-c', 기준 / iʻoa, '-o', 목적])
             목적들.append(목적)
         보안묶음 = 새묶음 / 'libassh.a'
         with tempfile.TemporaryDirectory(dir=str(새묶음)) as 임시:
@@ -61,8 +61,8 @@ def 시작():
              '-I', 빌드 / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', 기준 / '시언어번역기/번역기.c', '-o', 목적])
         실행([연결기, '--gc-sections', '-T', 기준 / '사용자/배치.ld', '-z', 'max-page-size=4096',
              '-o', 빌드 / 'user/cc.elf', 빌드 / 'user/start.o', 빌드 / 'user/runtime.o', 목적] +
-             [빌드 / 'ccompiler' / (이름 + '.o') for 이름 in ('실행지원', '시작', '미리번역', '되돌림')] +
-             [빌드 / 'user' / (이름 + '.o') for 이름 in ('jar', 'tinflate', 'crc32', 'adler32')] + [산술[-1]])
+             [빌드 / 'ccompiler' / (iʻoa + '.o') for iʻoa in ('실행지원', '시작', '미리번역', '되돌림')] +
+             [빌드 / 'user' / (iʻoa + '.o') for iʻoa in ('jar', 'tinflate', 'crc32', 'adler32')] + [산술[-1]])
         머리 = 빌드 / 'programs.h'
         머리.write_text(re.sub(r'(\{user_blob_cc, )\d+', lambda 일치: 일치.group(1) + str((빌드 / 'user/cc.elf').stat().st_size), 머리.read_text()))
         실행([번역기] + 설정 + ['-c', 빌드 / 'programs.S', '-o', 기준 / 'objects/programs.o'])

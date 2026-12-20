@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""действителен_данни raspi4b 부팅, UART 입력, 재실행, framebuffer 픽셀을 검사한다."""
+"""действителен_данни raspi4b 부팅, UART Вход, 재실행, framebuffer 픽셀을 검사한다."""
 import hashlib
 import json
 from pathlib import Path
@@ -53,9 +53,9 @@ def Стартиране():
                 def 정확한값(Размер):
                     РЕЗУЛТАТ = b''
                     while len(РЕЗУЛТАТ) < Размер:
-                        조각 = 화면접속자.recv(Размер - len(РЕЗУЛТАТ))
-                        if not 조각: raise AssertionError('VNC disconnected')
-                        РЕЗУЛТАТ += 조각
+                        отломък = 화면접속자.recv(Размер - len(РЕЗУЛТАТ))
+                        if not отломък: raise AssertionError('VNC disconnected')
+                        РЕЗУЛТАТ += отломък
                     return РЕЗУЛТАТ
                 assert 정확한값(12) == b'RFB 003.008\n'
                 화면접속자.sendall(b'RFB 003.008\n')
@@ -68,7 +68,7 @@ def Стартиране():
             for команда_байт, маркер in [(b'c', b'C++ POSIX-KOR PASS')] * 20 + [(b't', b'TASK PASS')] * 3 + [
                     (b'e', b'ELF DEMO PASS')] * 20 + [(b'n', b'EL0 UDP LOOPBACK PASS')] * 12 + [
                     (b'u', b'USER PROTECTION PASS'),
-                    (b'f', '시험.txt'.encode('utf-8')), (b'i', b'Java subset + MicroPython; no full OpenJDK/CPython/Swing.')]:
+                    (b'f', 'Тестове.txt'.encode('utf-8')), (b'i', b'Java subset + MicroPython; no full OpenJDK/CPython/Swing.')]:
                 Изместване_стойност = len(препис)
                 Процес.stdin.write(команда_байт + b'\n')
                 Процес.stdin.flush()
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             обвивка('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             чертеж_път = 출력결과 / 'java-framebuffer'; чертеж_път.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(проект_корен / 'dist/jkoros-native-korean.jar'), '-d', str(чертеж_път), str(проект_корен / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(проект_корен / 'dist/jkoros-native-korean.jar'), '-d', str(чертеж_път), str(проект_корен / 'Тестове/Java/화면시험.java')])
             качвам_Файлове('화면시험.class', (чертеж_път / '화면시험.class').read_bytes())
-            обвивка('java 화면시험', ['화면 клип отхвърлям_стойност_e3ecc00b', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            обвивка('java 화면시험', ['екран клип отхвърлям_стойност_e3ecc00b', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             обвивка('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as клиент:
                 клиент.settimeout(10)

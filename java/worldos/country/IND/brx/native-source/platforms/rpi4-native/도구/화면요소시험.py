@@ -7,7 +7,7 @@ from 실행 import 기준,명령
 def 시작():
     목적위치=기준/'build/verification/swing';목적위치.mkdir(parents=True,exist_ok=True)
     클래스경로=기준/'build/verification/new-java';클래스경로.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(기준/'dist/jkoros-native-korean.jar'),'-d',str(클래스경로),str(기준/'시험/자바/스윙시험.java'),str(기준/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(기준/'dist/jkoros-native-korean.jar'),'-d',str(클래스경로),str(기준/'시험/Java/스윙시험.java'),str(기준/'시험/Java/한글창시험.java')])
     검증기록={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest()};기록=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'
@@ -47,10 +47,10 @@ def 시작():
             자료위치.stdin.write('누리'.encode());자료위치.stdin.flush()
             끝위치=time.monotonic()+.3
             while time.monotonic()<끝위치:사건처리(.05)
-            결과=보내기(누르기(200,255),'SWING CLICK 이름누리'.encode())
-            기다리기(b'true',len(기록)-len(결과))
+            फिथाय=보내기(누르기(200,255),'SWING CLICK 이름누리'.encode())
+            기다리기(b'true',len(기록)-len(फिथाय))
             보내기(바로가기(1),b'TERMINAL FOCUS 2')
-            결과=셸('echo GUI_SUSPENDED_OK');assert b'GUI_SUSPENDED_OK' in 결과
+            फिथाय=셸('echo GUI_SUSPENDED_OK');assert b'GUI_SUSPENDED_OK' in फिथाय
             보내기(누르기(180,12),b'TERMINAL FOCUS 1')
             끝위치=time.monotonic()+.3
             while time.monotonic()<끝위치:사건처리(.05)

@@ -58,7 +58,7 @@ def ಚಲಾಯಿಸು_2():
         if ಚಿಹ್ನೆ_ಮೌಲ್ಯ.startswith('jstream_') or ಚಿಹ್ನೆ_ಮೌಲ್ಯ.startswith('jnet_') and ಚಿಹ್ನೆ_ಮೌಲ್ಯ not in ('jnet_put', 'jnet_get'):
             ರಫ್ತುಗೊಳಿಸು_ಕೋಷ್ಟಕ[ಚಿಹ್ನೆ_ಮೌಲ್ಯ.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = ರಫ್ತುಗೊಳಿಸು_ಕೋಷ್ಟಕ.pop(ಚಿಹ್ನೆ_ಮೌಲ್ಯ)
     예제들 = ['public final class ಬಂಡಲ್ { public static void ಸಿದ್ಧಪಡಿಸು() {']
-    for ಮಾರ್ಗ in sorted((ಬಿಂಬಿಸು_ಮೂಲ / '예제').iterdir()):
+    for ಮಾರ್ಗ in sorted((ಬಿಂಬಿಸು_ಮೂಲ / 'ಉದಾಹರಣೆಗಳು').iterdir()):
         if ಮಾರ್ಗ.is_file():
             예제들.append('명령해석기.ಸ್ಥಾಯಿ_ಫೈಲ್(%s, %s);' %
                 (json.dumps(ಮಾರ್ಗ.name), json.dumps(ಮಾರ್ಗ.read_text(encoding='utf-8'), ensure_ascii=True)))

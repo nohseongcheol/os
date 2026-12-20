@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import العربية.자바.*;
+import العربية.جافا.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -24,17 +24,17 @@ public class يختبر_التكامل {
         Path مخزن_قيمة = Path.of(System.getProperty("user.home"), "التحقق_من_صحة_بيانات.txt");
         ملف.كتابة(مخزن_قيمة, نص);
         يتحقق(ملف.قراءة(مخزن_قيمة).equals(نص), "UTF8_FILE");
-        يتحقق(문자.코드포인트수("한😀") == 2, "UNICODE");
-        يتحقق(문자.يقلل_التكرار_قيمة("\u1100\u1161").equals("가"), "NORMALIZATION");
+        يتحقق(المحارف.عدد_نقاط_الترميز("한😀") == 2, "UNICODE");
+        يتحقق(المحارف.يقلل_التكرار_قيمة("\u1100\u1161").equals("가"), "NORMALIZATION");
         قيمة عنصر_قيمة_2ed200e9 = new طفل_قيمة();
         يتحقق(عنصر_قيمة_2ed200e9.قراءة() == 42 && (long)طفل_قيمة.class.getMethod("قراءة").invoke(عنصر_قيمة_2ed200e9) == 42, "OBJECT_INHERITANCE_REFLECTION");
         يتحقق(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("التحقق_من_صحة"); }
         catch (IOException استثناء) { يتحقق(استثناء.getMessage().equals("التحقق_من_صحة"), "EXCEPTION"); }
-        AtomicInteger 합 = new AtomicInteger();
-        Thread محادثة_قيمة = 작업.تشغيل("한글 محادثة_قيمة", () -> 합.set(123));
-        작업.기다리기(محادثة_قيمة);
-        يتحقق(합.get() == 123, "THREAD");
+        AtomicInteger مَجْمُوع = new AtomicInteger();
+        Thread محادثة_قيمة = تنفيذ_المهمة.تشغيل("한글 محادثة_قيمة", () -> مَجْمُوع.set(123));
+        تنفيذ_المهمة.انتظار_الاكتمال(محادثة_قيمة);
+        يتحقق(مَجْمُوع.get() == 123, "THREAD");
         ExecutorService عامل_قيمة = Executors.newSingleThreadExecutor();
         try (ServerSocket خادم_قيمة = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> رد = عامل_قيمة.submit(() -> {
@@ -42,12 +42,12 @@ public class يختبر_التكامل {
                     BufferedReader قراءة = new BufferedReader(new InputStreamReader(مأخذ_التوصيل_قيمة.getInputStream()));
                     String سطر;
                     while ((سطر = قراءة.readLine()) != null && !سطر.isEmpty()) {}
-                    byte[] نص_أساسي = 문자.يرمّز(نص);
+                    byte[] نص_أساسي = المحارف.يرمّز(نص);
                     مأخذ_التوصيل_قيمة.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + نص_أساسي.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
                     مأخذ_التوصيل_قيمة.getOutputStream().write(نص_أساسي);
                 } catch (IOException خطأ) { throw new UncheckedIOException(خطأ); }
             });
-            يتحقق(통신.가져오기(URI.create("http://127.0.0.1:" + خادم_قيمة.getLocalPort()), Duration.ofSeconds(30)).body().equals(نص), "HTTP_TCP");
+            يتحقق(الاتصالات.أخذ_القيمة(URI.create("http://127.0.0.1:" + خادم_قيمة.getLocalPort()), Duration.ofSeconds(30)).body().equals(نص), "HTTP_TCP");
             رد.get(30, TimeUnit.SECONDS);
         } finally { عامل_قيمة.shutdownNow(); }
         يتحقق(new ProcessBuilder("/bin/echo", "عملية_قيمة").start().waitFor() == 0, "PROCESS");
@@ -58,7 +58,7 @@ public class يختبر_التكامل {
                 يتحقق(خط_قيمة.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea مربع_نص = new JTextArea(نص);
                 مربع_نص.setFont(خط_قيمة);
-                JFrame نافذة = 화면.نافذة("그래픽 التحقق_من_صحة", مربع_نص, 800, 240);
+                JFrame نافذة = شَاشَة.نافذة("그래픽 التحقق_من_صحة", مربع_نص, 800, 240);
                 BufferedImage رسم_قيمة = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D فرشاة_قيمة = رسم_قيمة.createGraphics();
                 نافذة.paint(فرشاة_قيمة); فرشاة_قيمة.dispose();

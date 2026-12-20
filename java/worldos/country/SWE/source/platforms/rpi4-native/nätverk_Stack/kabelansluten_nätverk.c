@@ -82,7 +82,7 @@ static struct {
     unsigned char få[Loop_ANTAL][buffertstorlek];
     unsigned char skicka[Loop_ANTAL][buffertstorlek];
     uint16_t använda_värde_84aa75c8, 생산;
-    int 물리주소, Förbereda, 속도;
+    int 물리주소, Förbereda, hastighet;
     uint32_t Statistik_värde[5];
     uintptr_t verifiera_Nästa_objekt;
 } kabelansluten_värde __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *enhet_värde) {
         물리읽기(BRGPHY_MII_BMSR);
         int status_värde = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned metod_läge = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = metod_läge == 7 ? 1000 : metod_läge == 5 ? 100 : metod_läge == 2 ? 10 : 0;
-        kabelansluten_värde.속도 = status_värde >= 0 && (status_värde & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (kabelansluten_värde.속도) {
+        int hastighet = metod_läge == 7 ? 1000 : metod_läge == 5 ? 100 : metod_läge == 2 ? 10 : 0;
+        kabelansluten_värde.hastighet = status_värde >= 0 && (status_värde & BRGPHY_BMSR_LINK) ? hastighet : 0;
+        if (kabelansluten_värde.hastighet) {
             uint32_t Inställningar = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Inställningar &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Inställningar | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Inställningar = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Inställningar | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Inställningar | (hastighet == 1000 ? GENET_UMAC_CMD_SPEED_1000 : hastighet == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(enhet_värde)) netif_set_link_up(enhet_värde);
         } else if (netif_is_link_up(enhet_värde)) netif_set_link_down(enhet_värde);
     }
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *enhet_värde) {
     }
 }
 uint32_t kabelansluten_nätverk_Statistik(unsigned post_värde) {
-    return post_värde < 5 ? kabelansluten_värde.Statistik_värde[post_värde] : post_värde == 5 ? kabelansluten_värde.속도 : post_värde == 6 ? kabelansluten_värde.Förbereda : 0;
+    return post_värde < 5 ? kabelansluten_värde.Statistik_värde[post_värde] : post_värde == 5 ? kabelansluten_värde.hastighet : post_värde == 6 ? kabelansluten_värde.Förbereda : 0;
 }

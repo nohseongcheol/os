@@ -61,9 +61,9 @@ public final class kjerne {
         bekrefte(oppgave_SUMMER[1] == 155 && oppgave_SUMMER[2] == 265, 23);
         단말.Skriv("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void rektangel(int 가로, int vertikal_plassere, int 너비, int 높이, int 색) {
-        for (int Y_koordinat = vertikal_plassere; Y_koordinat < vertikal_plassere + 높이; Y_koordinat++)
-            for (int x_koordinat = 가로; x_koordinat < 가로 + 너비; x_koordinat++) Tavle.화면점(x_koordinat, Y_koordinat, 색);
+    static void rektangel(int 가로, int vertikal_plassere, int bredde, int høyde, int farge) {
+        for (int Y_koordinat = vertikal_plassere; Y_koordinat < vertikal_plassere + høyde; Y_koordinat++)
+            for (int x_koordinat = 가로; x_koordinat < 가로 + bredde; x_koordinat++) Tavle.화면점(x_koordinat, Y_koordinat, farge);
     }
     static void skjermbilde() {
         if (Tavle.Forbered_skjermbilde() == 0) { 단말.Skriv("FRAMEBUFFER unavailable\n"); return; }

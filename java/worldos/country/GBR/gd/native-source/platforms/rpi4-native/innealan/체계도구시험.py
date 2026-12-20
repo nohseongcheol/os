@@ -19,10 +19,10 @@ import time
 
 
 def ruith():
-    해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');인수=해석기.parse_args()
+    해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');Argamaidean=해석기.parse_args()
     tilg_freumh=Path(__file__).resolve().parents[1];roghainnean={};ainm_clàr={}
-    if 인수.edition:
-        나라=인수.edition.resolve();roghainnean=json.loads((나라/'native.json').read_text());ainm_clàr=roghainnean['identifiers'];tilg_freumh=나라/roghainnean['source']/roghainnean['native']
+    if Argamaidean.edition:
+        나라=Argamaidean.edition.resolve();roghainnean=json.loads((나라/'native.json').read_text());ainm_clàr=roghainnean['identifiers'];tilg_freumh=나라/roghainnean['source']/roghainnean['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
         subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
         òstair=나라/'host/qemu'
@@ -43,19 +43,19 @@ def ruith():
                '10.0.2.2':ipSettings['GATEWAY'],'255.255.255.0':ipSettings['NETMASK']}
     def ipTestText(text):
         return re.sub(r'10\.0\.2\.(?:254|15|20|21|0|2)(?![0-9])|255\.255\.255\.0',lambda match:ipTestMap[match.group()],text)
-    출력=인수.output or tilg_freumh/'build/verification/system-tools';출력.mkdir(parents=True,exist_ok=True)
+    às_chur=Argamaidean.output or tilg_freumh/'build/verification/system-tools';às_chur.mkdir(parents=True,exist_ok=True)
     aithisg_VALUE={'passed':False,'country':roghainnean.get('country','jkoros'),'linux_loaded':False,'kernel_sha256':hashlib.sha256((tilg_freumh/'build/kernel8.img').read_bytes()).hexdigest(),'checks':[]}
     LOG_ràgh=bytearray();SEQUENCE_VALUE=[0]
     with tempfile.TemporaryDirectory(prefix='native-system-') as 임시:
         smachd_slighe=Path(임시)/'qmp.sock'
         while True:
-            with socket.socket() as lorg_VALUE:lorg_VALUE.bind(('127.0.0.1',0));접속번호=lorg_VALUE.getsockname()[1]
-            if not 50000<=접속번호<=50007:break
-        with drochaid_TYPE(접속번호,glac=True,aoigh_ADDRESS=ipTestText('10.0.2.20'),òstair_ADDRESS='127.0.0.2') as drochaid_VALUE:
+            with socket.socket() as lorg_VALUE:lorg_VALUE.bind(('127.0.0.1',0));Àireamh_a_phuirt=lorg_VALUE.getsockname()[1]
+            if not 50000<=Àireamh_a_phuirt<=50007:break
+        with drochaid_TYPE(Àireamh_a_phuirt,glac=True,aoigh_ADDRESS=ipTestText('10.0.2.20'),òstair_ADDRESS='127.0.0.2') as drochaid_VALUE:
             Pròiseas_VALUE=subprocess.Popen(àithne()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(smachd_slighe)]+drochaid_VALUE.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             tagh_nì=selectors.DefaultSelector();tagh_nì.register(Pròiseas_VALUE.stdout,selectors.EVENT_READ)
-            def 받기(show_VALUE,ruith=0,제한=45):
-                끝=time.monotonic()+제한
+            def 받기(show_VALUE,ruith=0,Crìoch=45):
+                끝=time.monotonic()+Crìoch
                 while show_VALUE not in LOG_ràgh[ruith:]:
                     if time.monotonic()>끝 or Pròiseas_VALUE.poll() is not None:raise AssertionError('Missing '+repr(show_VALUE)+'\n'+LOG_ràgh[ruith:].decode('utf-8','replace'))
                     for Iuchair_VALUE,_ in tagh_nì.select(.1):
@@ -77,7 +77,7 @@ def ruith():
                 return freagair
             try:
                 받기(b'jkoros-native> ')
-                if not 인수.poweroff_only:
+                if not Argamaidean.poweroff_only:
                     cuideachadh_VALUE=dearbh('help system','ipconfig','ping','ps','top','df','poweroff')
                     for 별칭 in alias_VALUE.values():assert 별칭 in cuideachadh_VALUE,(별칭,cuideachadh_VALUE)
                     dearbh(alias_VALUE['help']+' system','Network / system')
@@ -98,7 +98,7 @@ def ruith():
                     dearbh(alias_VALUE['netstat'],'10.0.2.20:21','LISTEN');dearbh('ss','LISTEN')
                     dearbh('ipconfig set 10.0.2.21 255.255.255.0 10.0.2.2','Mearachd -16')
                     with ftplib.FTP() as cliant_VALUE:
-                        cliant_VALUE.connect('127.0.0.2',접속번호,timeout=20);cliant_VALUE.login();dàta=b'Network address was changed in the guest.\n'
+                        cliant_VALUE.connect('127.0.0.2',Àireamh_a_phuirt,timeout=20);cliant_VALUE.login();dàta=b'Network address was changed in the guest.\n'
                         cliant_VALUE.storbinary('STOR net-state.txt',io.BytesIO(dàta));RECEIVED_dàta=bytearray();cliant_VALUE.retrbinary('RETR net-state.txt',RECEIVED_dàta.extend);assert RECEIVED_dàta==dàta;cliant_VALUE.delete('net-state.txt')
                     dearbh('ftpd stop','FTP stopped');dearbh('ipconfig set 10.0.2.15 255.255.255.0 10.0.2.2','inet 10.0.2.15')
                     aithisg_VALUE['checks'].append('IPv4 validation, real address/link/route changes, ICMP success/timeout, FTP after IP change, socket table')
@@ -123,7 +123,7 @@ def ruith():
                 with socket.socket(socket.AF_UNIX) as smachd_VALUE:
                     smachd_VALUE.settimeout(15);smachd_VALUE.connect(str(smachd_slighe));sruth_VALUE=smachd_VALUE.makefile('rwb');json.loads(sruth_VALUE.readline());sruth_VALUE.write(b'{"execute":"qmp_capabilities"}\n');sruth_VALUE.flush()
                     while 'return' not in json.loads(sruth_VALUE.readline()):pass
-                    cuir((('poweroff' if 인수.poweroff_only else alias_VALUE['poweroff'])+'\n').encode())
+                    cuir((('poweroff' if Argamaidean.poweroff_only else alias_VALUE['poweroff'])+'\n').encode())
                     while True:
                         tachartas=json.loads(sruth_VALUE.readline())
                         if tachartas.get('event')=='SHUTDOWN':break
@@ -131,13 +131,13 @@ def ruith():
                     assert Pròiseas_VALUE.wait(timeout=15)==0
                     aithisg_VALUE['shutdown']=tachartas;aithisg_VALUE['checks'].append('guest poweroff causes QEMU SHUTDOWN and clean process exit')
                 aithisg_VALUE['network_trace']=drochaid_VALUE.treus_LOG
-                assert 인수.poweroff_only or any(cur_a_steach_VALUE['protocol']==1 and cur_a_steach_VALUE['direction']=='from_guest' for cur_a_steach_VALUE in drochaid_VALUE.treus_LOG)
+                assert Argamaidean.poweroff_only or any(cur_a_steach_VALUE['protocol']==1 and cur_a_steach_VALUE['direction']=='from_guest' for cur_a_steach_VALUE in drochaid_VALUE.treus_LOG)
                 aithisg_VALUE['passed']=True
             finally:
                 if Pròiseas_VALUE.poll() is None:os.killpg(Pròiseas_VALUE.pid,signal.SIGTERM)
                 try:Pròiseas_VALUE.wait(timeout=10)
                 except subprocess.TimeoutExpired:Pròiseas_VALUE.kill();Pròiseas_VALUE.wait()
-                tagh_nì.close();(출력/'serial.log').write_bytes(LOG_ràgh);(출력/'report.json').write_text(json.dumps(aithisg_VALUE,ensure_ascii=False,indent=2)+'\n')
+                tagh_nì.close();(às_chur/'serial.log').write_bytes(LOG_ràgh);(às_chur/'report.json').write_text(json.dumps(aithisg_VALUE,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({Iuchair_VALUE:VALUE for Iuchair_VALUE,VALUE in aithisg_VALUE.items() if Iuchair_VALUE!='network_trace'},ensure_ascii=False),flush=True)
 
 

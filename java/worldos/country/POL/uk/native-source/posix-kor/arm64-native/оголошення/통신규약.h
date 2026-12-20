@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* українська 자료형은 макрос_значення 별칭이 아닌 독립된 구조체다.
- * Адреса(住所)는 도착할 곳, 갈래는 Адреса операційна_система_ОС_значення, дейтаграма(電文)은 경계 있는 통신 자료다. */
+ * Адреса(住所)는 도착할 곳, 갈래는 Адреса операційна_система_ОС_значення, дейтаграма(電文)은 кордон 있는 комунікація 자료다. */
 enum мережа_константа {
     хмара_сім_я = 2, потік_мережа = 1, сокет_дейтаграми = 2,
     потік_транспортний_протокол = 6, дейтаграма_протокол = 17,
@@ -38,22 +38,22 @@ typedef char перевіряти_хмара_сокет_адреса_Макет[
 extern "C" {
 #endif
 int Створення_учасник(int адреса_сім_я, int 통신방식, int передача_протокол);
-int зв_язувати_адреса(int учасник, const struct сокет_адреса *Адреса, 통신주소길이형 길이);
-intptr_t надсилати_дейтаграма_дані(int учасник, const void *дані, size_t 개수, int вибране_значення, const struct сокет_адреса *Адреса, 통신주소길이형 길이);
-intptr_t отримувати_дейтаграма_дані(int учасник, void *дані, size_t 개수, int вибране_значення, struct сокет_адреса *Адреса, 통신주소길이형 *길이);
-int 통신주소읽기(int учасник, struct сокет_адреса *Адреса, 통신주소길이형 *길이);
-int зв_язок_мережа(int учасник, const struct сокет_адреса *Адреса, 통신주소길이형 길이);
+int зв_язувати_адреса(int учасник, const struct сокет_адреса *Адреса, 통신주소길이형 довжина_або_відстань);
+intptr_t надсилати_дейтаграма_дані(int учасник, const void *дані, size_t 개수, int вибране_значення, const struct сокет_адреса *Адреса, 통신주소길이형 довжина_або_відстань);
+intptr_t отримувати_дейтаграма_дані(int учасник, void *дані, size_t 개수, int вибране_значення, struct сокет_адреса *Адреса, 통신주소길이형 *довжина_або_відстань);
+int 통신주소읽기(int учасник, struct сокет_адреса *Адреса, 통신주소길이형 *довжина_або_відстань);
+int зв_язок_мережа(int учасник, const struct сокет_адреса *Адреса, 통신주소길이형 довжина_або_відстань);
 int 통신연결기다리기(int учасник, int 대기수);
-int приймати_підключення_до_мережі(int учасник, struct сокет_адреса *Адреса, 통신주소길이형 *길이);
+int приймати_підключення_до_мережі(int учасник, struct сокет_адреса *Адреса, 통신주소길이형 *довжина_або_відстань);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
+int pk_connect(int fd, const struct pk_sockaddr *Адреса, pk_socklen_t length);
 int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_accept(int fd, struct pk_sockaddr *Адреса, pk_socklen_t *length);
+int pk_socket(int адреса_сім_я, int type, int передача_протокол);
+int pk_bind(int fd, const struct pk_sockaddr *Адреса, pk_socklen_t length);
+intptr_t pk_sendto(int fd, const void *дані, size_t count, int Налаштування, const struct pk_sockaddr *Адреса, pk_socklen_t length);
+intptr_t pk_recvfrom(int fd, void *дані, size_t count, int Налаштування, struct pk_sockaddr *Адреса, pk_socklen_t *length);
+int pk_getsockname(int fd, struct pk_sockaddr *Адреса, pk_socklen_t *length);
 #ifdef __cplusplus
 }
 #endif

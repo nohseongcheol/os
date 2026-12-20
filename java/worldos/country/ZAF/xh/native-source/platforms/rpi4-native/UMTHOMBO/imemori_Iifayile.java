@@ -13,7 +13,7 @@ public final class imemori_Iifayile {
     static int[] 참조수 = new int[파일수];
     static int[] 사용 = new int[16];
     static int[] ithagethi = new int[16];
-    static int[] 위치 = new int[16];
+    static int[] Indawo = new int[16];
     static int[] imethodi_imo = new int[16];
     static int[] INDLELA = new int[64];
     static int indlela_ubude;
@@ -40,16 +40,16 @@ public final class imemori_Iifayile {
         for (int ifayile_indeksa = 0; ifayile_indeksa < 파일수; ifayile_indeksa++) if (이름길이[ifayile_indeksa] > 0 && 이름길이[ifayile_indeksa] == 정규길이 && 접두(Igama, ifayile_indeksa * 64, 이름길이[ifayile_indeksa], 정규, 정규길이)) return ifayile_indeksa;
         return -1;
     }
-    public static int Vula(int 플래그) {
-        if (indlela_ubude == 0 || (플래그 & ~0x6c3) != 0 || (플래그 & 3) == 3) return -22;
+    public static int Vula(int Iiflegi) {
+        if (indlela_ubude == 0 || (Iiflegi & ~0x6c3) != 0 || (Iiflegi & 3) == 3) return -22;
         for (int iluphu_indeksa = 0; iluphu_indeksa < indlela_ubude; iluphu_indeksa++) if (INDLELA[iluphu_indeksa] == 0) return -22;
-        if ((플래그 & 0x200) != 0 && (플래그 & 3) == 0) return -22;
+        if ((Iiflegi & 0x200) != 0 && (Iiflegi & 3) == 0) return -22;
         int 결과 = qhelekisa_ixabiso(); if (결과 < 0) return 결과;
         if (fumana_isalathisi(정규길이) >= 0) return -21;
         결과 = 부모확인(); if (결과 < 0) return 결과;
         int iFayili = fumana_ufako_nkcukacha();
-        if (iFayili >= 0 && (플래그 & 0xc0) == 0xc0) return -17;
-        if (iFayili < 0 && (플래그 & 0x40) == 0) return -2;
+        if (iFayili >= 0 && (Iiflegi & 0xc0) == 0xc0) return -17;
+        if (iFayili < 0 && (Iiflegi & 0x40) == 0) return -2;
         int 서술자 = -1;
         for (int iluphu_indeksa = 0; iluphu_indeksa < 16; iluphu_indeksa++) if (사용[iluphu_indeksa] == 0) { 서술자 = iluphu_indeksa; break; }
         if (서술자 < 0) return -24;
@@ -60,8 +60,8 @@ public final class imemori_Iifayile {
             for (int iluphu_indeksa = 0; iluphu_indeksa < 정규길이; iluphu_indeksa++) Igama[iFayili * 64 + iluphu_indeksa] = 정규[iluphu_indeksa];
             ubude_ixabiso[iFayili] = 0;
         }
-        if ((플래그 & 0x200) != 0) ubude_ixabiso[iFayili] = 0;
-        사용[서술자] = 1; ithagethi[서술자] = iFayili; 위치[서술자] = 0; imethodi_imo[서술자] = 플래그;
+        if ((Iiflegi & 0x200) != 0) ubude_ixabiso[iFayili] = 0;
+        사용[서술자] = 1; ithagethi[서술자] = iFayili; Indawo[서술자] = 0; imethodi_imo[서술자] = Iiflegi;
         참조수[iFayili]++;
         return 서술자 + 3;
     }
@@ -72,27 +72,27 @@ public final class imemori_Iifayile {
         int isithuba_ufako_nkcukacha = ngqinisisa(서술자);
         if (isithuba_ufako_nkcukacha < 0 || (imethodi_imo[isithuba_ufako_nkcukacha] & 3) == 1) return -9;
         int iFayili = ithagethi[isithuba_ufako_nkcukacha];
-        if (위치[isithuba_ufako_nkcukacha] >= ubude_ixabiso[iFayili]) return 256; // EOF와 eyona_yenzekileyo_iingcombolo 0x00..0xff 구별
-        return 자료읽기(iFayili, 위치[isithuba_ufako_nkcukacha]++);
+        if (Indawo[isithuba_ufako_nkcukacha] >= ubude_ixabiso[iFayili]) return 256; // EOF와 eyona_yenzekileyo_iingcombolo 0x00..0xff 구별
+        return 자료읽기(iFayili, Indawo[isithuba_ufako_nkcukacha]++);
     }
     public static int Bhala(int 서술자, int ixabiso) {
         int isithuba_ufako_nkcukacha = ngqinisisa(서술자);
         if (isithuba_ufako_nkcukacha < 0 || (imethodi_imo[isithuba_ufako_nkcukacha] & 3) == 0) return -9;
         int iFayili = ithagethi[isithuba_ufako_nkcukacha];
-        if ((imethodi_imo[isithuba_ufako_nkcukacha] & 0x400) != 0) 위치[isithuba_ufako_nkcukacha] = ubude_ixabiso[iFayili];
-        if (위치[isithuba_ufako_nkcukacha] >= 16384) return -28;
-        while (ubude_ixabiso[iFayili] < 위치[isithuba_ufako_nkcukacha]) bhala_iingcombolo(iFayili, ubude_ixabiso[iFayili]++, 0);
-        bhala_iingcombolo(iFayili, 위치[isithuba_ufako_nkcukacha]++, ixabiso);
-        if (ubude_ixabiso[iFayili] < 위치[isithuba_ufako_nkcukacha]) ubude_ixabiso[iFayili] = 위치[isithuba_ufako_nkcukacha];
+        if ((imethodi_imo[isithuba_ufako_nkcukacha] & 0x400) != 0) Indawo[isithuba_ufako_nkcukacha] = ubude_ixabiso[iFayili];
+        if (Indawo[isithuba_ufako_nkcukacha] >= 16384) return -28;
+        while (ubude_ixabiso[iFayili] < Indawo[isithuba_ufako_nkcukacha]) bhala_iingcombolo(iFayili, ubude_ixabiso[iFayili]++, 0);
+        bhala_iingcombolo(iFayili, Indawo[isithuba_ufako_nkcukacha]++, ixabiso);
+        if (ubude_ixabiso[iFayili] < Indawo[isithuba_ufako_nkcukacha]) ubude_ixabiso[iFayili] = Indawo[isithuba_ufako_nkcukacha];
         return 1;
     }
-    public static int 옮기기(int 서술자, int 거리, int 기준) {
+    public static int 옮기기(int 서술자, int umgama, int 기준) {
         int isithuba_ufako_nkcukacha = ngqinisisa(서술자);
         if (isithuba_ufako_nkcukacha < 0) return -9;
-        if (기준 < 0 || 기준 > 2 || 거리 < -16384 || 거리 > 16384) return -22;
-        int 새위치 = 거리 + (기준 == 0 ? 0 : 기준 == 1 ? 위치[isithuba_ufako_nkcukacha] : ubude_ixabiso[ithagethi[isithuba_ufako_nkcukacha]]);
+        if (기준 < 0 || 기준 > 2 || umgama < -16384 || umgama > 16384) return -22;
+        int 새위치 = umgama + (기준 == 0 ? 0 : 기준 == 1 ? Indawo[isithuba_ufako_nkcukacha] : ubude_ixabiso[ithagethi[isithuba_ufako_nkcukacha]]);
         if (새위치 < 0 || 새위치 > 16384) return -22;
-        위치[isithuba_ufako_nkcukacha] = 새위치; return 새위치;
+        Indawo[isithuba_ufako_nkcukacha] = 새위치; return 새위치;
     }
     public static int Vala(int 서술자) {
         int isithuba_ufako_nkcukacha = ngqinisisa(서술자);
@@ -219,7 +219,7 @@ public final class imemori_Iifayile {
     static int 경로목록() {
         int 처리값 = qhelekisa_ixabiso(); if (처리값 < 0) return 처리값;
         int ifayile_ithagethi = fumana_ufako_nkcukacha();
-        if (ifayile_ithagethi >= 0) { for (int iluphu_indeksa = 0; iluphu_indeksa < 정규길이; iluphu_indeksa++) 보드.직렬쓰기(정규[iluphu_indeksa]); 단말.Bhala("  "); 단말.수(ubude_ixabiso[ifayile_ithagethi]); 단말.Bhala("ibhayithi_ixabiso(주기억 iFayili)\n"); return 0; }
+        if (ifayile_ithagethi >= 0) { for (int iluphu_indeksa = 0; iluphu_indeksa < 정규길이; iluphu_indeksa++) 보드.직렬쓰기(정규[iluphu_indeksa]); 단말.Bhala("  "); 단말.inamba(ubude_ixabiso[ifayile_ithagethi]); 단말.Bhala("ibhayithi_ixabiso(주기억 iFayili)\n"); return 0; }
         if (fumana_isalathisi(정규길이) < 0) return -2;
         for (int 뒷값 = 1; 뒷값 < 16; 뒷값++) if (isalathisi_ubude[뒷값] > 0) {
             int 시작자리 = ufako_nkcukacha_qala(isalathisi_igama, 뒷값 * 64, isalathisi_ubude[뒷값]); if (시작자리 < 0) continue;
@@ -228,7 +228,7 @@ public final class imemori_Iifayile {
         for (int ifayile_indeksa = 0; ifayile_indeksa < 파일수; ifayile_indeksa++) if (이름길이[ifayile_indeksa] > 0) {
             int 시작자리 = ufako_nkcukacha_qala(Igama, ifayile_indeksa * 64, 이름길이[ifayile_indeksa]); if (시작자리 < 0) continue;
             for (int iluphu_indeksa = 시작자리; iluphu_indeksa < 이름길이[ifayile_indeksa]; iluphu_indeksa++) 보드.직렬쓰기(Igama[ifayile_indeksa * 64 + iluphu_indeksa]);
-            단말.Bhala("  "); 단말.수(ubude_ixabiso[ifayile_indeksa]); 단말.Bhala("ibhayithi_ixabiso(주기억 iFayili)\n");
+            단말.Bhala("  "); 단말.inamba(ubude_ixabiso[ifayile_indeksa]); 단말.Bhala("ibhayithi_ixabiso(주기억 iFayili)\n");
         }
         return 0;
     }

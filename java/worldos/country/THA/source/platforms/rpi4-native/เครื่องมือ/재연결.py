@@ -19,7 +19,7 @@ def ดําเนินการ_คําสั่ง(คํา_ข้อค�
 def เรียกใช้งาน():
     ตัวแยกวิเคราะห์_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     ตัวแยกวิเคราะห์_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 ยืนยัน')
-    ตัวแยกวิเคราะห์_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a ใช้_ค่า')
+    ตัวแยกวิเคราะห์_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 เปลี่ยนแปลง·컴파일한 libassh.a ใช้_ค่า')
     ตัวแยกวิเคราะห์_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 ลองอีกครั้ง_ค่า 컴파일하고 커널에 탑재')
     ตัวแยกวิเคราะห์_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     อาร์กิวเมนต์ = ตัวแยกวิเคราะห์_48ee4b1b.parse_args()
@@ -50,15 +50,15 @@ def เรียกใช้งาน():
     if อาร์กิวเมนต์.tinycc:
         if not อาร์กิวเมนต์.sdk:
             ตัวแยกวิเคราะห์_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = อาร์กิวเมนต์.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        การพัฒนา = อาร์กิวเมนต์.sdk.resolve()
+        산술 = sorted((การพัฒนา / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (การพัฒนา / 'usr/include/stdio.h').is_file():
             ตัวแยกวิเคราะห์_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [การเลือก_ค่า for การเลือก_ค่า in ตั้งค่า if การเลือก_ค่า != '-mgeneral-regs-only']
         ปลายทาง_ค่า_a0fbc067 = 새묶음 / 'คอมไพเลอร์_เครื่องมือ.o'
         ดําเนินการ_คําสั่ง([คอมไพเลอร์_เครื่องมือ] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', แสดง_ราก / '시언어번역기', '-I', แสดง_ราก / 'vendor/tinycc', '-I', แสดง_ราก / 'ผู้ใช้',
-             '-I', สร้าง / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', แสดง_ราก / '시언어번역기/คอมไพเลอร์_เครื่องมือ.c', '-o', ปลายทาง_ค่า_a0fbc067])
+             '-I', สร้าง / 'ccompiler', '-isystem', การพัฒนา / 'usr/include', '-c', แสดง_ราก / '시언어번역기/คอมไพเลอร์_เครื่องมือ.c', '-o', ปลายทาง_ค่า_a0fbc067])
         ดําเนินการ_คําสั่ง([หัวต่อ, '--gc-sections', '-T', แสดง_ราก / 'ผู้ใช้/ลิงก์_การนําทาง.ld', '-z', 'max-page-size=4096',
              '-o', สร้าง / 'user/cc.elf', สร้าง / 'user/start.o', สร้าง / 'user/runtime.o', ปลายทาง_ค่า_a0fbc067] +
              [สร้าง / 'ccompiler' / (ชื่อ + '.o') for ชื่อ in ('รันไทม์_สนับสนุน', 'เรียกใช้งาน', '미리번역', 'ส่งคืน_บริดจ์')] +

@@ -54,8 +54,8 @@ def Pornește():
         with punte_Tip(număr_port,captura=True,invitat_adresa=ipTestText('10.0.2.20'),gazdă_adresa='127.0.0.2') as punte_VALUE:
             Proces_VALUE=subprocess.Popen(Comandă()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(control_cale)]+punte_VALUE.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             alege_element=selectors.DefaultSelector();alege_element.register(Proces_VALUE.stdout,selectors.EVENT_READ)
-            def primi(afișa_VALUE,Pornește=0,제한=45):
-                끝=time.monotonic()+제한
+            def primi(afișa_VALUE,Pornește=0,Limită=45):
+                끝=time.monotonic()+Limită
                 while afișa_VALUE not in LOG_RECORD[Pornește:]:
                     if time.monotonic()>끝 or Proces_VALUE.poll() is not None:raise AssertionError('Missing '+repr(afișa_VALUE)+'\n'+LOG_RECORD[Pornește:].decode('utf-8','replace'))
                     for Cheie_VALUE,_ in alege_element.select(.1):

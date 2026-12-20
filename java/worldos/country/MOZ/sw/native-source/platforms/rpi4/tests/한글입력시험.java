@@ -19,11 +19,11 @@ public class 한글입력시험 {
             NISOME_eb81d7d9.setFont(fonti_thamani.deriveFont(16f)); 입력.setFont(fonti_thamani);
             입력.enableInputMethods(true);
             입력.addActionListener(tukio -> {
-                String 결과 = 입력.getText().trim();
+                String tokeo = 입력.getText().trim();
                 try {
-                    Files.writeString(Path.of(System.getProperty("user.home"), "한글입력검증.txt"), 결과, StandardCharsets.UTF_8);
+                    Files.writeString(Path.of(System.getProperty("user.home"), "한글입력검증.txt"), tokeo, StandardCharsets.UTF_8);
                 } catch (Exception kosa) { throw new RuntimeException(kosa); }
-                System.out.println("JKOROS_HANGUL_RESULT " + Base64.getEncoder().encodeToString(결과.getBytes(StandardCharsets.UTF_8)));
+                System.out.println("JKOROS_HANGUL_RESULT " + Base64.getEncoder().encodeToString(tokeo.getBytes(StandardCharsets.UTF_8)));
             });
             toleo_thamani.add(NISOME_eb81d7d9, BorderLayout.NORTH); toleo_thamani.add(입력, BorderLayout.CENTER);
             dirisha.add(toleo_thamani); dirisha.setSize(850, 230); dirisha.setLocation(100, 100);

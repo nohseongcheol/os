@@ -9,6 +9,6 @@ if __name__ == '__main__':
     program_Launcher.run_module('yükle_Dosyalar', run_name='__main__', alter_sys=True)
 else:
     gerçekleme = AL_değer.import_module('yükle_Dosyalar')
-    eşleme_değer = {'data': 'veri', 'i': '순번', 'name': 'İsim', 'c': 'kod_noktası', 'p': 'veri_konum', 'args': 'bağımsız_değişken_DİZİ'}
+    eşleme_değer = {'data': 'veri', 'i': 'sıraDizini', 'name': 'İsim', 'c': 'kod_noktası', 'p': 'veri_konum', 'args': 'bağımsız_değişken_DİZİ'}
     for Önceki_öğe, geçerli_öğe in eşleme_değer.items():
         if hasattr(gerçekleme, geçerli_öğe): globals()[Önceki_öğe] = getattr(gerçekleme, geçerli_öğe)

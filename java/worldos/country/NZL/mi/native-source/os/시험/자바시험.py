@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 kawe_tono, rahunga_uara/rauemi_uara 경계 시험."""
+"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 kawe_tono, rahunga_uara/rauemi_uara kotinga 시험."""
 import argparse
 import hashlib
 import json
@@ -98,8 +98,8 @@ def 실행시험(종류):
         mīhini.tono('javac Calc.java', ['Compiled: Calc.class', 'Exit: 0'])
         기대 = ['720', '21', '0', 'true', 'false', 'true', '-2147483648', 'guest', '5', '2',
                 'sum=21', '12xfalse', 'logic=true', 'b', 'letter=b', '20']
-        출력 = mīhini.tono('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
-        mēhua['guest_output'] = 출력
+        huaputa = mīhini.tono('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
+        mēhua['guest_output'] = huaputa
         tāurunga_Rārangi = mīhini.tono('ls', ['Calc.class'])
         rahi = int(re.search(r'Calc\.class\s+(\d+) bytes', tāurunga_Rārangi).group(1))
         with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as whaiaronga_uara:

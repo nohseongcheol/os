@@ -29,7 +29,7 @@ public final class 호스트하드웨어 implements 하드웨어 {
 
     @Override
     public void 중앙처리장치멈춤() {
-        // کوربه 시험에서는 다음 사건을 기다리지 않고 즉시 반환한다.
+        // کوربه 시험에서는 بل 사건을 기다리지 않고 즉시 반환한다.
     }
 
     public String 직렬기록() {

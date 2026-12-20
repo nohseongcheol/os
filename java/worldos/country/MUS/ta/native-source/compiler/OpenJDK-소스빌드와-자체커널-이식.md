@@ -17,13 +17,13 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 OpenJDK는 Java கோப்பின்_பெயர் 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI இணைக்க,
 பிரிவு_மதிப்பு_55654bf1 라이브러리의 C/C++ 구현, நிரல்_துவக்குநர், தொகுதி_மதிப்பு தொகு_படம் 및 உருவாக்குக 도구를 함께 빌드한다.
 따라서 자체 AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
-공식 절차는 [OpenJDK தொகு_முறைமை 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
+공식 절차는 [OpenJDK தொகு_முறைமை ஆவணமாக்கம்](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
 
 ## மூலம்_மரம் தொகு_முறைமை கட்டளை
 
 호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ 컴파일러·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux நூலகம் 빌드에는 X11·எழுத்துரு_மதிப்பு 등의
-개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
+ஆக்கம் 헤더를 준비한다. Swing/AWT의 Linux நூலகம் 빌드에는 X11·எழுத்துரு_மதிப்பு 등의
+ஆக்கம் 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
 cd /home/user/jkoros
@@ -40,7 +40,7 @@ python3 compiler/컴파일러.py --target openjdk-build \
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI நூலகம்
-- `jkoros-openjdk-build.json`: நிலை_மதிப்பு_29ee1bb7·கட்டளை·மூலம்_மரம் 식별 ஹாஷ்_கோப்பு·성공/செயலிழப்பு_மதிப்பு·ABI 검사
+- `jkoros-openjdk-build.json`: நிலை_மதிப்பு_29ee1bb7·கட்டளை·மூலம்_மரம் 식별 ஹாஷ்_கோப்பு·வெற்றி/செயலிழப்பு_மதிப்பு·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 பதிவு_மதிப்பு
 
 실패하면 முடிவு_நிரல் 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -74,7 +74,7 @@ python3 compiler/컴파일러.py --target openjdk-build \
 
 이 소스로 `make images`를 완료하고, 생성한 **OpenJDK 25.0.4-internal / Linux x86_64 musl**의
 java·javac இயக்கு_கட்டளை 시험을 통과했다. 기존 컴파일러 회귀 시험과 새 தொகு_முறைமை பாதை_2 시험도
-총 **25개 அனுப்பு_மதிப்பு**했다. 공식 배포 바이너리나 Java SE 호환 인증을 받은 배포판은 아니다.
+총 **25개 அனுப்பு_மதிப்பு**했다. 공식 விநியோகம் 바이너리나 Java SE 호환 인증을 받은 배포판은 아니다.
 [통합 சரிபார்_5fb2b747 பதிவு_பதிவு](build/openjdk-port/verification.json)은 தொகு_முறைமை 산출물과 இயக்கு_கட்டளை 시험의
 java·libjvm 해시가 일치하는지도 확인한 결과다.
 
@@ -82,7 +82,7 @@ java·libjvm 해시가 일치하는지도 확인한 결과다.
 [இயக்கு_கட்டளை 시험](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 இயக்கு_கட்டளை 시험은 새로 빌드한 java/javac로 한글 மூலம்_மரம், long/double, UTF-8 கோப்பின்_பெயர்,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 அசல்_தரவு JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 அசல்_தரவு JFrame திரை 시험을 뜻하지 않는다.
 Linux에서 한 시험이 자체 கரு_மதிப்பு 시험으로 바뀌는 것은 아니다.
 
 ```sh
@@ -91,7 +91,7 @@ python3 compiler/test_openjdk_image.py \
 ```
 
 현재 별도 환경에서 만든 JDK는 **Linux x86_64 musl용**이다. 일반 glibc 호스트에서
-경로만 지정해 실행할 수 없으며, 준비한 musl 환경 또는 일치하는 Linux 환경이 필요하다.
+경로만 지정해 실행할 수 없으며, 준비한 musl சுற்றுச்_சூழல் 또는 일치하는 Linux 환경이 필요하다.
 Raspberry Pi용 ARM64 산출물이라고 표시하지 않는다.
 
 준비된 이 작업 공간에서는 அடுத்து_உருப்படி 단축 명령으로 같은 musl 환경을 사용한다.
@@ -164,22 +164,22 @@ OpenJDK의 네이티브 VM도 இயக்க_முறைமை ABI를 갖춘 �
    표준 கோப்பின்_பெயர்/கடிகாரம் 인터페이스, பிழை அடைவு·C 런타임·இலக்கு sysroot를 구현한다.
 2. **அசல்_தரவு 네이티브 스레드와 ஒத்திசை**: pthread에 대응하는 스케줄링·TLS·뮤텍스·நிபந்தனை 변수,
    원자 இயக்கம்_மதிப்பு·நினைவகம்_தரவு வரிசை_மதிப்பு·중단/깨우기, 신호/விதிவிலக்கு 문맥과 가드 페이지를 제공한다.
-   현재 vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
+   현재 vi/Swing의 உள்ளீடு 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 நூலகம்·TLS 또는 이식에 맞는 மாறா_மதிப்பு இணைக்க,
-   JVM 네이티브 சின்னம் 해결, 영속 கோப்பின்_பெயர் 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
+   JVM 네이티브 சின்னம் 해결, 영속 கோப்பின்_பெயர் 시스템, 일반 프로그램의 2초 வரம்பு 재설계를 수행한다.
 4. **HotSpot OS 포트**: தொகு_முறைமை 시스템과 `src/hotspot/os`, `os_cpu`에 자체 OS/AArch64 경계를
    구현한다. 기존 AArch64 கட்டளை 생성기는 재사용할 수 있지만 OS 종속부를 구현해야 한다.
    첫 இயக்கு_கட்டளை 목표는 `java -Xint -version`과 작은 HelloWorld다.
 5. **பிரிவு_மதிப்பு_55654bf1 நூலகம்·javac**: java.base의 JNI/கோப்பின்_பெயர்/네트워크/프로세스 연결과 தொகுதி_மதிப்பு 적재를
    구현한 பின்_மதிப்பு 자체 கரு_மதிப்பு 안에서 `javac Hello.java`, `java Hello`를 확인한다.
-6. **GUI와 외부 네트워크**: AWT/Java2D의 சாளரம்·입력·எழுத்துரு_மதிப்பு 백엔드와 அசல்_தரவு NIC/TCP/IP를
+6. **GUI와 외부 네트워크**: AWT/Java2D의 சாளரம்·உள்ளீடு·எழுத்துரு_மதிப்பு 백엔드와 அசல்_தரவு NIC/TCP/IP를
    이식한다. 현재 자체 Swing 부분집합이나 루프백 API가 OpenJDK의 구현을 대신하지 않는다.
 7. **சரிபார்_5fb2b747**: 단계별 OS ABI 시험, OpenJDK jtreg 시험, GUI/한글/네트워크 부하 시험,
    அசல்_தரவு Pi4 검증을 수행한다. 일부 시험 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.
 
 근거가 되는 OpenJDK குறியீடு_மதிப்பு:
 [POSIX நினைவகம்_தரவு·OS 구현](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/posix/os_posix.cpp),
-[Linux AArch64 OS 경계](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
+[Linux AArch64 OS எல்லை](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
 [Linux 스레드·신호·நினைவகம்_தரவு செயலகம்_மதிப்பு_உள்ளீடு](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/linux/os_linux.cpp).
 
 자체 Java AOT 자체를 OpenJDK의 Java குறியீடு_மதிப்பு 전체를 처리하도록 확장하는 경로도 별도 개발이다.

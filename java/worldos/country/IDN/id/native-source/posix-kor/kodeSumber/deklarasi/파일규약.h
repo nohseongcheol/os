@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define buat_file open
-#define Buat_file creat
-#define 파일자료읽기 read
-#define tulis_file_data write
-#define Tutup_file close
-#define cari_file lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define hapus_file_entri_nama unlink
-#define set_file_panjang ftruncate
-#define penerapan_Files fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int buat_file(const char *file_entri_nama, int buat_Pengaturan, ...);
+int Buat_file(const char *file_entri_nama, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *data, size_t byte_COUNT);
+ssize_t tulis_file_data(int 파일서술자, const void *data, size_t byte_COUNT);
+int Tutup_file(int 파일서술자);
+off_t cari_file(int 파일서술자, off_t OFFSET_VALUE, int Tugas_akar);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int hapus_file_entri_nama(const char *file_entri_nama);
+int set_file_panjang(int 파일서술자, off_t byte_COUNT);
+int penerapan_Files(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *Status_VALUE);
+int 파일서술자제어(int 파일서술자, int perintah, ...);
+#ifdef __cplusplus
+}
+#endif
 #define baca_saja_VALUE O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define baca_tulis O_RDWR

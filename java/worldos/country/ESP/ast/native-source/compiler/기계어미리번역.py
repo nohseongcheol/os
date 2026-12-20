@@ -22,8 +22,8 @@ class 기계어번역기:
             if 범용문자표기: Comandu.append('--ucn')
             for 지정 in 내보내기목록: Comandu.extend(['--export', 지정])
             Comandu.extend(str(Camín) for Camín in 자신.경로들)
-            결과 = subprocess.run(Comandu, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-            if 결과.returncode: raise 컴파일오류(결과.stderr.decode('utf-8', 'replace'))
+            resultáu = subprocess.run(Comandu, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            if resultáu.returncode: raise 컴파일오류(resultáu.stderr.decode('utf-8', 'replace'))
             return 결과경로.read_text()
 
 def Executar_2():

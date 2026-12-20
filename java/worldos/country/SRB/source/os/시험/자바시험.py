@@ -127,7 +127,7 @@ def 실행시험(종류):
             рачунар.Наредба('javac Calc.java', ['javac error:', 'Exit: 1'])
             рачунар.Наредба('java Calc 6 guest', ['\r\n720\r\n', 'Exit: 0'])
         # спринт_вриједност 실행은 корисник 힙/프레임을 매번 초기화한다.
-        for 수 in range(12):
+        for број in range(12):
             рачунар.Наредба('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         рачунар.Наредба('java Calc nope guest', ['NumberFormatException', 'Exit: 1'])
         рачунар.Наредба('java Calc 6', ['ArrayIndexOutOfBoundsException', 'Exit: 1'])
@@ -151,8 +151,8 @@ def 실행시험(종류):
         рачунар.Наредба('.save', ['Too much input; original preserved'])
         рачунар.Наредба('javac Hello.java', ['Compiled:', 'Exit: 0'])
         Уреди_вриједност(рачунар, 'Full.java', 'public class Full { public static void main(String[] args) {} }')
-        for 수 in range(3):
-            Уреди_вриједност(рачунар, 'f' + str(수), 'occupied')
+        for број in range(3):
+            Уреди_вриједност(рачунар, 'f' + str(број), 'occupied')
         рачунар.Наредба('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
         рачунар.Наредба('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in рачунар.евиденција_ред.decode('utf-8', 'replace')
@@ -177,12 +177,12 @@ def 주코드(подаци):
         позиција_вриједност += 4
         return вриједност
     문자들 = {}
-    for 수 in range(1, 짧()):
+    for број in range(1, 짧()):
         종류 = подаци[позиција_вриједност]
         позиција_вриједност += 1
         if 종류 == 1:
             дужина_вриједност = 짧()
-            문자들[수] = подаци[позиција_вриједност:позиција_вриједност + дужина_вриједност]
+            문자들[број] = подаци[позиција_вриједност:позиција_вриједност + дужина_вриједност]
             позиција_вриједност += дужина_вриједност
         elif 종류 in (7, 8): позиција_вриједност += 2
         elif 종류 in (3, 9, 10, 12): позиција_вриједност += 4
@@ -191,11 +191,11 @@ def 주코드(подаци):
     개수 = 짧()
     позиција_вриједност += 개수 * 2
     assert 짧() == 0
-    for 수 in range(짧()):
+    for број in range(짧()):
         짧()
         Назив = 짧()
         짧()
-        for 수 in range(짧()):
+        for број in range(짧()):
             атрибут_вриједност = 짧()
             Величина = 정()
             if 문자들[Назив] == b'main' and 문자들[атрибут_вриједност] == b'Code':

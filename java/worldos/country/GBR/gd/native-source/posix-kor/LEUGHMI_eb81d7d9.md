@@ -1,6 +1,6 @@
 # jkoros posix-kor
 
-**자체 ARM64 Java 커널용 C++ CONNECT**은 [arm64-native](arm64-native/LEUGHMI_eb81d7d9.md)에 있다. eitean_VALUE 내부 직접 faidhle 호출과 EL0 cleachdaiche 프로그램의 faidhle/UDP 루프백 SVC 호출을 별도 라이브러리로 제공한다. 아래 i386 leabhar_lann 및 ARM64 Linux libc와는 targaid·ABI가 다르다.
+**자체 ARM64 Java 커널용 C++ CONNECT**은 [arm64-native](arm64-native/LEUGHMI_eb81d7d9.md)에 있다. eitean_VALUE 내부 직접 faidhle 호출과 EL0 cleachdaiche 프로그램의 faidhle/UDP 루프백 SVC 호출을 별도 라이브러리로 제공한다. Bonn i386 leabhar_lann 및 ARM64 Linux libc와는 targaid·ABI가 다르다.
 
 자체 jkoros 커널에서 실행되는 i386 C 라이브러리와 한국어 API다. òstair libc를 연결하지 않고 `int 0x80`으로 dearbh_dàta 커널의 파일서술자·단말·UDP·Store_VALUE 계층을 호출한다. `oighreachd_tùs/`의 òstair JVM 모형과 별개다.
 
@@ -56,23 +56,23 @@ int main(int 인수개수, char **argamaid_Liosta) {
 
 ## 제공하는 기능
 
-| cliop | 구현 | 현재 제한 |
+| cliop | 구현 | 현재 Crìoch |
 |---|---|---|
 | faidhle | open/creat/read/write/close/lseek/unlink/ftruncate/fstat/fsync | 루트의 단일 Ainm, ASCII 63바이트, 8개 faidhle, 파일당 16KiB |
-| 서술자 | dup/dup2, F_DUPFD/F_DUPFD_CLOEXEC/F_GETFD/F_SETFD/F_GETFL/F_SETFL | Pròiseas_VALUE 하나, 최대 32개; 잠금·exec 미구현 |
+| 서술자 | dup/dup2, F_DUPFD/F_DUPFD_CLOEXEC/F_GETFD/F_SETFD/F_GETFL/F_SETFL | Pròiseas_VALUE aon, Meud_as_motha 32개; Glais·exec 미구현 |
 | I_O roghainnean | O_RDONLY/O_WRONLY/O_RDWR/O_CREAT/O_EXCL/O_TRUNC/O_APPEND/O_NONBLOCK/O_CLOEXEC | 그 밖의 비트는 ENOTSUP; dearbh_dàta cleachdaiche·그룹 inntrigeadh_cur_a_steach cead_VALUE 검사는 없음 |
-| 표준 단말 | 0 읽기, 1·2 sgrìobh, baidht_VALUE leasan_VALUE 입력 | tèirmineal deasaich_VALUE·termios·시그널 없음, 한글 cruth_clò_VALUE/입력기 없음 |
-| UDP | socket/bind/sendto/recvfrom/getsockname, SO_RCVTIMEO | IPv4 UDP만, 묶인 종단점 4개, 전문당 1,024바이트, 수신 fuirich_VALUE roghainnean 최대 2초 |
+| 표준 단말 | 0 읽기, 1·2 sgrìobh, baidht_VALUE leasan_VALUE Innteart | tèirmineal deasaich_VALUE·termios·시그널 없음, 한글 cruth_clò_VALUE/입력기 없음 |
+| UDP | socket/bind/sendto/recvfrom/getsockname, SO_RCVTIMEO | IPv4 UDP만, 묶인 종단점 4개, 전문당 1,024바이트, 수신 fuirich_VALUE roghainnean Meud_as_motha 2초 |
 | ADDRESS | htons/ntohs/htonl/ntohl/inet_pton/inet_ntop | IPv4 figear_VALUE 주소만; DNS/IPv6 없음 |
 | 작은 C taic_VALUE | strlen/strcmp/memcpy/memset/memcmp/puts/putchar | 전체 libc·stdio FILE·malloc 없음 |
 | Store_VALUE | JKSTORE1 전용 IDE Store_VALUE, 두 보존본과 검사합 | FAT/ext siostam_fhaidhlichean·디렉터리·하드 링크·심볼릭 링크 없음 |
 | 게스트 Java | FileInputStream(String).read()/close(), FileOutputStream(String[, boolean]).write(int)/close() | ARRAY_VALUE I_O·일반 java.io·예외 Pròiseas_VALUE_cur_a_steach 없음 |
 
-`dup`으로 복제한 서술자는 faidhle 위치와 이어쓰기 설정을 공유한다. `FD_CLOEXEC`는 서술자마다 저장한다. `unlink`는 이름만 제거하며, 열린 파일의 내용은 마지막 참조가 닫힐 때까지 접근할 수 있다. 빈 위치를 건너뛰어 쓰거나 길이를 늘린 영역은 0으로 읽힌다. 파일서술자 부족으로 실패한 `open`은 파일을 생성하거나 비우지 않는다. C 호출 실패는 `-1`과 `errno`, 내부 eitean_VALUE 호출은 음수 Mearachd 번호를 반환한다.
+`dup`으로 복제한 서술자는 faidhle 위치와 이어쓰기 설정을 공유한다. `FD_CLOEXEC`는 서술자마다 저장한다. `unlink`는 이름만 제거하며, 열린 파일의 내용은 마지막 참조가 닫힐 때까지 접근할 수 있다. 빈 위치를 건너뛰어 쓰거나 길이를 늘린 영역은 0으로 읽힌다. 파일서술자 부족으로 실패한 `open`은 파일을 생성하거나 비우지 않는다. C 호출 실패는 `-1`과 `errno`, 내부 eitean_VALUE 호출은 Àicheil Mearachd 번호를 반환한다.
 
-`fstat`는 이 프로젝트 전용 48바이트 구조체에 종류·atharraich_am_meud·링크 수·허가 biot_VALUE 등을 반환한다. POSIX의 전체 TIME_VALUE 속성은 아직 제공하지 않는다. 다른 운영체제의 `struct stat` 또는 Linux 바이너리 ABI와 호환되지 않는다. `O_CLOEXEC`는 기록할 수 있지만 현재 exec 기능은 없다. 성공하는 FUNCTION_VALUE 이름만으로 전체 POSIX 의미가 구현되었다고 간주하면 안 된다.
+`fstat`는 이 프로젝트 전용 48바이트 구조체에 clò·atharraich_am_meud·링크 수·허가 biot_VALUE 등을 반환한다. POSIX의 전체 TIME_VALUE 속성은 아직 제공하지 않는다. 다른 운영체제의 `struct stat` 또는 Linux 바이너리 ABI와 호환되지 않는다. `O_CLOEXEC`는 기록할 수 있지만 현재 exec 기능은 없다. 성공하는 FUNCTION_VALUE 이름만으로 전체 POSIX 의미가 구현되었다고 간주하면 안 된다.
 
-UDP는 QEMU RTL8139의 dearbh_dàta òstair 왕복을 지원한다. 짧은 수신 버퍼에는 앞부분을 복사하고 나머지 전문을 버린다. 빈 전문도 송수신한다. `SO_RCVTIMEO` 또는 비차단 수신의 dàta 없음은 `EAGAIN`이다. TCP를 요청하면 `EPROTONOSUPPORT`를 반환한다. 루프백·브로드캐스트·멀티캐스트·연결형 소켓·listen/accept는 아직 없다. 기존 AOT Java UDP 손잡이는 이 POSIX 서술자와 별개이므로 서로 섞어 닫지 않는다.
+UDP는 QEMU RTL8139의 dearbh_dàta òstair 왕복을 지원한다. 짧은 수신 버퍼에는 앞부분을 복사하고 나머지 전문을 버린다. 빈 전문도 송수신한다. `SO_RCVTIMEO` 또는 비차단 수신의 dàta 없음은 `EAGAIN`이다. TCP를 요청하면 `EPROTONOSUPPORT`를 반환한다. 루프백·브로드캐스트·멀티캐스트·연결형 Socaid·listen/accept는 아직 없다. 기존 AOT Java UDP 손잡이는 이 POSIX 서술자와 별개이므로 서로 섞어 닫지 않는다.
 
 모든 cleachdaiche 프로그램에는 기존 약 3초 gnìomhaich_àithne 상한이 적용된다. `errno`는 현재 단일 Pròiseas_VALUE·단일 스레드 변수다. JDK 전체, Swing/AWT/JavaFX, TCP/DNS/HTTP/TLS, 스레드·GC·JIT·동적 연결은 아직 구현하지 않았다. 전체 Java SE gnìomhaich_àithne 환경을 만들려면 해당 eitean_VALUE 기반과 런타임 이식을 계속 진행하거나 별도 Linux 기반 gnìomhaich_àithne 방식을 결정해야 한다.
 
@@ -82,6 +82,6 @@ UDP는 QEMU RTL8139의 dearbh_dàta òstair 왕복을 지원한다. 짧은 수�
 
 `fsync`와 `sync`는 이름이 남아 있는 모든 파일의 현재 상태를 저장한다. 반대편 보존본을 무효화한 Air_ais_VALUE faidhle 표와 자료를 쓰고 ATA 캐시 비우기를 실행한다. 마지막에 세대 번호와 FNV-1a 검사합을 가진 완료 머리를 기록하고 다시 캐시를 비운다. 부팅 시 검사합과 표가 유효한 가장 o_chionn_ghoirid_VALUE 세대를 선택한다. 검사합은 우발적인 손상을 FIND_cur_a_steach 위한 것이며 암호학적 무결성 검증은 아니다. dearbh_dàta uidheam_VALUE 전원 차단 시험은 하지 않았다.
 
-복원된 faidhle 목록은 부팅 이미지의 luach_bunaiteach 예제/`JAVA_FILES` 목록을 대체한다. 새 예제를 이미지에 추가해도 기존 Store_VALUE 매체를 연결하면 저장된 목록이 우선한다. 동기화하지 않은 변경은 재부팅 후 사라진다.
+복원된 faidhle 목록은 부팅 이미지의 luach_bunaiteach Buill_eisimpleir/`JAVA_FILES` 목록을 대체한다. 새 예제를 이미지에 추가해도 기존 Store_VALUE 매체를 연결하면 저장된 목록이 우선한다. 동기화하지 않은 변경은 재부팅 후 사라진다.
 
-`make test-posix`는 한국어 aithnichear_VALUE CONVERT_VALUE, ELF/ISO의 dearbh_dàta C ABI 호출, 공유 suidhich, 삭제된 파일의 수명, faidhle/서술자 고갈, tomhaire Mearachd, 표준 입력, UDP, `fsync`, 재부팅, 손상된 최신 보존본의 회피, 다른 형식의 meadhanan_VALUE 비변경, 게스트 Java faidhle 처리와 OpenJDK 교차 실행을 확인한다. 기록은 `os/build/규약시험.json`, `보존시험.json`, `자바파일시험.json`이다.
+`make test-posix`는 한국어 aithnichear_VALUE CONVERT_VALUE, ELF/ISO의 dearbh_dàta C ABI 호출, 공유 suidhich, 삭제된 파일의 수명, faidhle/서술자 고갈, tomhaire Mearachd, 표준 Innteart, UDP, `fsync`, 재부팅, 손상된 최신 보존본의 회피, 다른 형식의 meadhanan_VALUE 비변경, 게스트 Java faidhle 처리와 OpenJDK 교차 실행을 확인한다. 기록은 `os/build/규약시험.json`, `보존시험.json`, `자바파일시험.json`이다.

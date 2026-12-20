@@ -9,7 +9,7 @@ import 한국어.자체.실행할일;
 import 한국어.자체.동작받이;
 import 한국어.자체.동작알림;
 
-/** 자체 커널의 Swing venster: af 입력 → knoppie → README_eb81d7d9 Teks verfris. */
+/** 자체 커널의 Swing venster: af toevoer → knoppie → README_eb81d7d9 Teks verfris. */
 public class 창예제 implements 실행할일, 동작받이 {
     private venster 인사창;
     private SMS_veld naam_veld;
@@ -26,7 +26,7 @@ public class 창예제 implements 실행할일, 동작받이 {
         인사창.byvoeg_element(인사말);
         인사창.byvoeg_element(new etiket("F9 / Shift+Space | X", 20, 204, 420, 28));
         인사창.wys_venster();
-        Afvoer.skryf_lyn("GUI 예제 Maak_gereed: 창예제");
+        Afvoer.skryf_lyn("GUI Voorbeelde Maak_gereed: 창예제");
     }
 
     public void 인사하기() {

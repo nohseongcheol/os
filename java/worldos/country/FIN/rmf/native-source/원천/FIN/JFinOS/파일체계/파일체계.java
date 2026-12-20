@@ -20,35 +20,35 @@ public final class 파일체계 {
 
     private final Map<String, byte[]> 파일들 = new LinkedHashMap<String, byte[]>();
 
-    public void 파일추가(String 이름, byte[] 자료) {
-        파일들.put(정규이름(이름), Arrays.copyOf(자료, 자료.length));
+    public void 파일추가(String nau, byte[] 자료) {
+        파일들.put(정규이름(nau), Arrays.copyOf(자료, 자료.length));
     }
 
-    열린파일 열기(String 이름) {
-        byte[] 자료 = 파일들.get(정규이름(이름));
+    열린파일 열기(String nau) {
+        byte[] 자료 = 파일들.get(정규이름(nau));
         if (자료 == null) {
             return null;
         }
         return new 열린파일(자료);
     }
 
-    public boolean 존재함(String 이름) {
-        return 파일들.containsKey(정규이름(이름));
+    public boolean 존재함(String nau) {
+        return 파일들.containsKey(정규이름(nau));
     }
 
-    public 파일정보 정보(String 이름) {
-        byte[] 자료 = 파일들.get(정규이름(이름));
+    public 파일정보 정보(String nau) {
+        byte[] 자료 = 파일들.get(정규이름(nau));
         if (자료 == null) {
             return null;
         }
         return new 파일정보(자료.length, 0100444);
     }
 
-    private String 정규이름(String 이름) {
-        if (이름 == null) {
+    private String 정규이름(String nau) {
+        if (nau == null) {
             throw new NullPointerException("파일 이름이 없습니다.");
         }
-        String 결과 = 이름.startsWith("/") ? 이름.substring(1) : 이름;
+        String 결과 = nau.startsWith("/") ? nau.substring(1) : nau;
         return 결과.toUpperCase(Locale.ROOT);
     }
 }

@@ -67,10 +67,10 @@ public final class Próiseas_VALUE {
         프로그램끝 = 새끝;
     }
 
-    public void 실행문맥설정(int seoladh_tosaithe, String[] paraiméadar_argóint, String[] 환경) {
+    public void 실행문맥설정(int seoladh_tosaithe, String[] paraiméadar_argóint, String[] Timpeallacht) {
         실행시작주소 = seoladh_tosaithe;
         실행인자 = paraiméadar_argóint.clone();
-        환경값 = 환경.clone();
+        환경값 = Timpeallacht.clone();
     }
 
     public int 실행시작주소() { return 실행시작주소; }

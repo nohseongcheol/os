@@ -35,7 +35,7 @@ def Pornește():
     font_date = (Project_rădăcină / 'vendor/terminal-font.bin').read_bytes()
     if len(font_date) != 65616 * 32 or hashlib.sha256(font_date).hexdigest() != font_info['sha256']:
         raise SystemExit('Terminal font_VALUE Mărime/SHA256 불일치')
-    exporta_tabel = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.Rezultat', 'jshell_input': '셸입출력.입력', 'java_task': 'nucleu.작업', 'jfs_path_start': 'Memorie_Fișiere.cale_buta',
+    exporta_tabel = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.Rezultat', 'jshell_input': '셸입출력.intrare', 'java_task': 'nucleu.작업', 'jfs_path_start': 'Memorie_Fișiere.cale_buta',
                'jfs_path_byte': 'Memorie_Fișiere.cale_byte', 'jfs_open': 'Memorie_Fișiere.Deschide',
                'jfs_read': 'Memorie_Fișiere.Citire', 'jfs_write': 'Memorie_Fișiere.Scriere',
                'jfs_seek': 'Memorie_Fișiere.căuta_poziție', 'jfs_close': 'Memorie_Fișiere.Închide',
@@ -58,7 +58,7 @@ def Pornește():
         if simbol_VALUE.startswith('jstream_') or simbol_VALUE.startswith('jnet_') and simbol_VALUE not in ('jnet_put', 'jnet_get'):
             exporta_tabel[simbol_VALUE.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = exporta_tabel.pop(simbol_VALUE)
     예제들 = ['public final class set { public static void Pregătiți() {']
-    for Cale in sorted((Project_rădăcină / '예제').iterdir()):
+    for Cale in sorted((Project_rădăcină / 'exemplu').iterdir()):
         if Cale.is_file():
             예제들.append('명령해석기.정적파일(%s, %s);' %
                 (json.dumps(Cale.name), json.dumps(Cale.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def Pornește():
         Clasă_cale = Path(작업경로)
         executa_comandă(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', Clasă_cale, '-sourcepath', Clasă_cale, '-d', Clasă_cale] + sorted((Project_rădăcină / 'SURSĂ').glob('*.java')) + [generare_cale / 'set.java', generare_cale / '예제꾸러미.java'])
-        # Fișier·shell·Fereastră 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # Fișier·shell·Fereastră 세션·통신과 Java ecran 합성 배열을 모두 수용한다.
         argument_ARRAY = ['sh', depozit_rădăcină / 'compiler/미리번역.sh', '--entry', 'nucleu.Pornește', '--heap-words', '1048576', '-o', generare_cale / 'kernel-java.c']
         for simbol_VALUE, metodă_intrare in sorted(exporta_tabel.items()):
             argument_ARRAY += ['--export', simbol_VALUE + '=' + metodă_intrare]
@@ -91,7 +91,7 @@ def Pornește():
             (C_compilator, ['-std=c11', '-Wall', '-Wextra', '-Werror'], Project_rădăcină / 'mașină/utilizator.c', 'user.o'),
             (C_compilator, [], Project_rădăcină / '부팅/intrare_p_VALUE.S', 'entry.o'),
             (C_compilator, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 포직스경로 / 'Conectează.c', 'posix.o'),
-            (시플플번역기, ['-std=c++11', '-fno-exceptions', '-fno-rtti', '-Wall', '-Wextra', '-Werror'], Project_rădăcină / '시험/Fișier_Apeluri.cpp', 'cpp.o')]
+            (시플플번역기, ['-std=c++11', '-fno-exceptions', '-fno-rtti', '-Wall', '-Wextra', '-Werror'], Project_rădăcină / 'Teste/Fișier_Apeluri.cpp', 'cpp.o')]
     for compilator_instrument, 추가영역, 원본자료, 출력결과 in 빌드작업:
         원본설정 = [Fișier_intrare for Fișier_intrare in configurație_Serviciu_de_transfer_inteligent_în_fundal if Fișier_intrare != '-mgeneral-regs-only'] if 원본자료.suffix == '.S' else configurație_Serviciu_de_transfer_inteligent_în_fundal
         executa_comandă([compilator_instrument] + 원본설정 + 추가영역 + 포함인수 + ['-c', 원본자료, '-o', generare_cale / 출력결과])

@@ -34,7 +34,7 @@ def Kjør_2():
             기다리기(b'jkoros-native> ',0)
             Shell('terminal');håndtak_hendelse(.3)
             Shell('mkdir first; cd first; export NAME=one')
-            sende('vi 첫째.py\n'.encode(),b'NORMAL')
+            sende('vi første.py\n'.encode(),b'NORMAL')
             sende('i값 = 21\nprint(VERDI * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             avslutte_en_samtale_FORSKYVNING=time.monotonic()+3
@@ -42,22 +42,22 @@ def Kjør_2():
             sende(alias_VERDI(1),b'TERMINAL FOCUS 2');håndtak_hendelse(.2)
             assert b'/\r\n' in Shell('pwd')
             Shell('export NAME=two')
-            sende('vi 둘째.txt\n'.encode(),b'NORMAL')
+            sende('vi annen.txt\n'.encode(),b'NORMAL')
             sende('i두 번째 Vindu\n'.encode(),b'INSERT')
             sende(klikk_knapp(180,12),b'TERMINAL FOCUS 1');håndtak_hendelse(.2)
             kommando_MODUS();sende(b':wq\r')
             assert b'one:/first' in Shell('echo "$NAME:$PWD"')
-            assert 'VERDI = 21\r\nprint(VERDI * 2)'.encode() in Shell('cat 첫째.py')
-            KR=Shell('python 첫째.py');assert b'42\r\n' in KR,KR
+            assert 'VERDI = 21\r\nprint(VERDI * 2)'.encode() in Shell('cat første.py')
+            KR=Shell('python første.py');assert b'42\r\n' in KR,KR
             # Close the first shell with its actual title-bar X; second editor resumes.
             sende(klikk_knapp(560,63),b'TERMINAL FOCUS 2');håndtak_hendelse(.2)
             kommando_MODUS();sende(b':wq\r')
             assert b'two:/' in Shell('echo "$NAME:$PWD"')
-            assert '두 번째 Vindu'.encode() in Shell('cat 둘째.txt')
+            assert '두 번째 Vindu'.encode() in Shell('cat annen.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            sende('vi 둘째.txt\n'.encode(),b'NORMAL');sende(b'xu',b'NORMAL')
+            sende('vi annen.txt\n'.encode(),b'NORMAL');sende(b'xu',b'NORMAL')
             sende(b'iX',b'INSERT');kommando_MODUS();sende(b':q\r',b'Unsaved')
-            sende(b':q!\r');assert '두 번째 Vindu'.encode() in Shell('cat 둘째.txt')
+            sende(b':q!\r');assert '두 번째 Vindu'.encode() in Shell('cat annen.txt')
             sende(alias_VERDI(1),b'TERMINAL FOCUS 1');håndtak_hendelse(.2)
             sende(alias_VERDI(1),b'TERMINAL FOCUS 3');håndtak_hendelse(.2)
             sende(alias_VERDI(1),b'TERMINAL FOCUS 4');håndtak_hendelse(.2)

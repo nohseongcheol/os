@@ -71,10 +71,10 @@ def चलाएँ():
                 return प्रतीक्षा_स्थिति(शो_मान, 처음)
             try:
                 प्रतीक्षा_स्थिति()
-                시험 = '#include <파일규약.h>\n#if JKOROS_RELINK_TEST != 2026\n#error Modified_TinyCC_required\n#endif\nint main(void){const char s[]="LGPL_RELINKED_TINYCC_2026\\n";return लिखना_फ़ाइल_डेटा(1,s,sizeof(s)-1)==sizeof(s)-1?0:1;}\n'.encode()
+                परीक्षण = '#include <파일규약.h>\n#if JKOROS_RELINK_TEST != 2026\n#error Modified_TinyCC_required\n#endif\nint main(void){const char s[]="LGPL_RELINKED_TINYCC_2026\\n";return लिखना_फ़ाइल_डेटा(1,s,sizeof(s)-1)==sizeof(s)-1?0:1;}\n'.encode()
                 भेजें('load /relink.c', b'hex> ')
-                for पद_इंडेक्स in range(0, len(시험), 64):
-                    भेजें(시험[पद_इंडेक्स:पद_इंडेक्स+64].hex(), b'hex> ')
+                for पद_इंडेक्स in range(0, len(परीक्षण), 64):
+                    भेजें(परीक्षण[पद_इंडेक्स:पद_इंडेक्स+64].hex(), b'hex> ')
                 assert b'LOADED' in भेजें('.')
                 परिणाम = भेजें('cc /relink.c -o /relink')
                 assert b'Compiled native ARM64 ELF' in परिणाम, परिणाम

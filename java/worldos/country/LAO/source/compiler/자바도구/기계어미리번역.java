@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java ປະເພດສິ່ງຂອງ_ຄ່າ 파일에서 독립 ARM64 커널용 C 원문을 만든다. ໂຮສ JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class ການແປພາສາ_ຂໍ້ຜິດພາດ extends RuntimeException {
-        ການແປພາສາ_ຂໍ້ຜິດພາດ(String 설명) { super(설명); }
+        ການແປພາສາ_ຂໍ້ຜິດພາດ(String ລາຍລະອຽດ) { super(ລາຍລະອຽດ); }
     }
     static final class ຂໍ້ມູນ_ຜູ້ອ່ານ {
         final byte[] ຂໍ້ມູນ;
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (ຄໍາສັ່ງ_ຂໍ້ມູນ.ຈັດຕໍາແຫນ່ງ % 4 != 0) ຄໍາສັ່ງ_ຂໍ້ມູນ.한바이트();
                 int ຄ່າທີ່ກໍານົດໄວ້ແລ້ວ = ຄໍາສັ່ງ_ຂໍ້ມູນ.네바이트(); 출력.add("a = POP();");
                 if (ຄໍາສັ່ງ_1f12b8e2 == 170) {
-                    int 아래 = ຄໍາສັ່ງ_ຂໍ້ມູນ.네바이트(), 위 = ຄໍາສັ່ງ_ຂໍ້ມູນ.네바이트(); long 개수 = (long)위 - 아래 + 1;
+                    int ລຸ່ມ = ຄໍາສັ່ງ_ຂໍ້ມູນ.네바이트(), ເທິງ = ຄໍາສັ່ງ_ຂໍ້ມູນ.네바이트(); long 개수 = (long)ເທິງ - ລຸ່ມ + 1;
                     if (개수 < 1 || 개수 > (ຄໍາສັ່ງ_ຂໍ້ມູນ.ຂໍ້ມູນ.length - ຄໍາສັ່ງ_ຂໍ້ມູນ.ຈັດຕໍາແຫນ່ງ) / 4) throw new ການແປພາສາ_ຂໍ້ຜິດພາດ("switch ຄ_ລິບ ຂໍ້ຜິດພາດ");
-                    for (long ຄ່າ = 아래; ຄ່າ <= 위; ຄ່າ++) 분기넣기(출력, ສາຂາ_ລາຍຊື່, ຈັດຕໍາແຫນ່ງ, ຄໍາສັ່ງ_ຂໍ້ມູນ.네바이트(), "(int32_t)a == (" + ຄ່າ + ")");
+                    for (long ຄ່າ = ລຸ່ມ; ຄ່າ <= ເທິງ; ຄ່າ++) 분기넣기(출력, ສາຂາ_ລາຍຊື່, ຈັດຕໍາແຫນ່ງ, ຄໍາສັ່ງ_ຂໍ້ມູນ.네바이트(), "(int32_t)a == (" + ຄ່າ + ")");
                 } else {
                     int 개수 = ຄໍາສັ່ງ_ຂໍ້ມູນ.네바이트(), ດ້ານຫນ້າ_ຂໍ້ມູນ = 0;
                     if (개수 < 0 || 개수 > (ຄໍາສັ່ງ_ຂໍ້ມູນ.ຂໍ້ມູນ.length - ຄໍາສັ່ງ_ຂໍ້ມູນ.ຈັດຕໍາແຫນ່ງ) / 8) throw new ການແປພາສາ_ຂໍ້ຜິດພາດ("switch ຂະ_ຫນາດ ຂໍ້ຜິດພາດ");
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (ຄໍາສັ່ງ_1f12b8e2 == 170 || ຄໍາສັ່ງ_1f12b8e2 == 171) {
                 while (ຄໍາສັ່ງ_ຂໍ້ມູນ.ຈັດຕໍາແຫນ່ງ % 4 != 0) ຄໍາສັ່ງ_ຂໍ້ມູນ.한바이트();
                 int ຄ່າທີ່ກໍານົດໄວ້ແລ້ວ = ຈັດຕໍາແຫນ່ງ + ຄໍາສັ່ງ_ຂໍ້ມູນ.네바이트(); ສາຂາ_ລາຍຊື່.add(ຄ່າທີ່ກໍານົດໄວ້ແລ້ວ); ສາຍ.add("popl %eax");
-                int 개수, 아래 = 0;
-                if (ຄໍາສັ່ງ_1f12b8e2 == 170) { 아래 = ຄໍາສັ່ງ_ຂໍ້ມູນ.네바이트(); int 위 = ຄໍາສັ່ງ_ຂໍ້ມູນ.네바이트(); long ຄວາມຍາວ_ຄ່າ = (long)위 - 아래 + 1; if (ຄວາມຍາວ_ຄ່າ < 1 || ຄວາມຍາວ_ຄ່າ > (ຄໍາສັ່ງ_ຂໍ້ມູນ.ຂໍ້ມູນ.length - ຄໍາສັ່ງ_ຂໍ້ມູນ.ຈັດຕໍາແຫນ່ງ) / 4) throw new ການແປພາສາ_ຂໍ້ຜິດພາດ("switch ຄ_ລິບ ຂໍ້ຜິດພາດ"); 개수 = (int)ຄວາມຍາວ_ຄ່າ; }
+                int 개수, ລຸ່ມ = 0;
+                if (ຄໍາສັ່ງ_1f12b8e2 == 170) { ລຸ່ມ = ຄໍາສັ່ງ_ຂໍ້ມູນ.네바이트(); int ເທິງ = ຄໍາສັ່ງ_ຂໍ້ມູນ.네바이트(); long ຄວາມຍາວ_ຄ່າ = (long)ເທິງ - ລຸ່ມ + 1; if (ຄວາມຍາວ_ຄ່າ < 1 || ຄວາມຍາວ_ຄ່າ > (ຄໍາສັ່ງ_ຂໍ້ມູນ.ຂໍ້ມູນ.length - ຄໍາສັ່ງ_ຂໍ້ມູນ.ຈັດຕໍາແຫນ່ງ) / 4) throw new ການແປພາສາ_ຂໍ້ຜິດພາດ("switch ຄ_ລິບ ຂໍ້ຜິດພາດ"); 개수 = (int)ຄວາມຍາວ_ຄ່າ; }
                 else { 개수 = ຄໍາສັ່ງ_ຂໍ້ມູນ.네바이트(); if (개수 < 0 || 개수 > (ຄໍາສັ່ງ_ຂໍ້ມູນ.ຂໍ້ມູນ.length - ຄໍາສັ່ງ_ຂໍ້ມູນ.ຈັດຕໍາແຫນ່ງ) / 8) throw new ການແປພາສາ_ຂໍ້ຜິດພາດ("switch ຂະ_ຫນາດ ຂໍ້ຜິດພາດ"); }
                 for (int 순번 = 0; 순번 < 개수; 순번++) {
-                    int ຄ່າ = ຄໍາສັ່ງ_1f12b8e2 == 170 ? 아래 + 순번 : ຄໍາສັ່ງ_ຂໍ້ມູນ.네바이트(), ປາຍທາງ_ຄ່າ = ຈັດຕໍາແຫນ່ງ + ຄໍາສັ່ງ_ຂໍ້ມູນ.네바이트(); ສາຂາ_ລາຍຊື່.add(ປາຍທາງ_ຄ່າ);
+                    int ຄ່າ = ຄໍາສັ່ງ_1f12b8e2 == 170 ? ລຸ່ມ + 순번 : ຄໍາສັ່ງ_ຂໍ້ມູນ.네바이트(), ປາຍທາງ_ຄ່າ = ຈັດຕໍາແຫນ່ງ + ຄໍາສັ່ງ_ຂໍ້ມູນ.네바이트(); ສາຂາ_ລາຍຊື່.add(ປາຍທາງ_ຄ່າ);
                     Collections.addAll(ສາຍ,"cmpl $" + ຄ່າ + ", %eax","je " + 표식 + "_b" + ປາຍທາງ_ຄ່າ);
                 }
                 ສາຍ.add("jmp " + 표식 + "_b" + ຄ່າທີ່ກໍານົດໄວ້ແລ້ວ);
@@ -508,10 +508,10 @@ public final class 기계어미리번역 {
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",ປະເພດສິ່ງຂອງ_ທາງໂຄຈອນ.toString(),"-sourcepath",ປະເພດສິ່ງຂອງ_ທາງໂຄຈອນ.toString(),"-d",ປະເພດສິ່ງຂອງ_ທາງໂຄຈອນ.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int 원문수 = 0;
-            for (Path 입력 : 입력들) {
-                if (출력.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new ການແປພາສາ_ຂໍ້ຜິດພາດ("출력 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); 원문수++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path ຂາເຂົ້າ : 입력들) {
+                if (출력.toAbsolutePath().normalize().equals(ຂາເຂົ້າ.toAbsolutePath().normalize())) throw new ການແປພາສາ_ຂໍ້ຜິດພາດ("출력 파일과 입력이 같음");
+                if (ຂາເຂົ້າ.toString().endsWith(".java")) { 자바명령.add(ຂາເຂົ້າ.toString()); 원문수++; }
+                else if (ຂາເຂົ້າ.toString().endsWith(".class")) 바이트코드.add(ຂາເຂົ້າ);
                 else throw new ການແປພາສາ_ຂໍ້ຜິດພາດ(".java 또는 .class만 ການຮອງຮັບ_ຄ່າ");
             }
             if (원문수 > 0) ປະ_ຕິ_ບັດ_ເຄື່ອງມື(자바명령);
@@ -535,9 +535,9 @@ public final class 기계어미리번역 {
             Files.writeString(Paths.get(출력 + ".s"),조립,StandardCharsets.UTF_8);
             List<String> ສັນຍາລັກ_ຂໍ້ມູນ = new ArrayList<>(), ຂໍ້_ມູນ_ແຫຼ່ງ_ທີ່_ມາ = new ArrayList<>();
             for (ວິ_ທີ_ການ_ອ້າງ_ອີງ ການ_ອ້າງ_ອີງ : 변환.함수들.keySet()) ສັນຍາລັກ_ຂໍ້ມູນ.add(ຂໍ້ມູນ_ສະຕຣິງ(ສັນຍາລັກ("method",ການ_ອ້າງ_ອີງ.부분들())) + ":" + ຂໍ້ມູນ_ສະຕຣິງ(ການ_ອ້າງ_ອີງ.ເຈົ້າຂອງ_ຄ່າ + "." + ການ_ອ້າງ_ອີງ.ຊື່ + ການ_ອ້າງ_ອີງ.서술));
-            for (Path 입력 : 입력들) {
-                byte[] ແຮຊ_ຟາຍ = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder ຂໍ້ຄວາມ = new StringBuilder(); for (byte ຄ່າ : ແຮຊ_ຟາຍ) ຂໍ້ຄວາມ.append(String.format(Locale.ROOT,"%02x",ຄ່າ & 255));
-                ຂໍ້_ມູນ_ແຫຼ່ງ_ທີ່_ມາ.add(ຂໍ້ມູນ_ສະຕຣິງ(입력.toAbsolutePath().toString()) + ":" + ຂໍ້ມູນ_ສະຕຣິງ(ຂໍ້ຄວາມ.toString()));
+            for (Path ຂາເຂົ້າ : 입력들) {
+                byte[] ແຮຊ_ຟາຍ = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(ຂາເຂົ້າ)); StringBuilder ຂໍ້ຄວາມ = new StringBuilder(); for (byte ຄ່າ : ແຮຊ_ຟາຍ) ຂໍ້ຄວາມ.append(String.format(Locale.ROOT,"%02x",ຄ່າ & 255));
+                ຂໍ້_ມູນ_ແຫຼ່ງ_ທີ່_ມາ.add(ຂໍ້ມູນ_ສະຕຣິງ(ຂາເຂົ້າ.toAbsolutePath().toString()) + ":" + ຂໍ້ມູນ_ສະຕຣິງ(ຂໍ້ຄວາມ.toString()));
             }
             Files.writeString(Paths.get(출력 + ".json"),"{\"target\":" + ຂໍ້ມູນ_ສະຕຣິງ(ເປົ້າ_ຫມາຍ) + ",\"entry\":" + ຂໍ້ມູນ_ສະຕຣິງ(ເຂົ້າໃນ_ຈຸດ) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",ສັນຍາລັກ_ຂໍ້ມູນ) + "},\"sources\":{" + String.join(",",ຂໍ້_ມູນ_ແຫຼ່ງ_ທີ່_ມາ) + "}}\n",StandardCharsets.UTF_8);
         } finally {

@@ -38,5 +38,371 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "პარამეტრეფი",
+      "오류": "ჩილათა",
+      "이름": "ჯოხო",
+      "크기": "ზჷმა",
+      "파일": "ფაილი",
+      "도구": "ხეჭკუდეფი",
+      "취소": "გოუქვაფა",
+      "파일명": "ფაილიშ_ჯოხო",
+      "값": "შანულობა",
+      "글쇠판": "კომპიუტერიშ_კლავიატურა",
+      "길이": "სიგჷნძა",
+      "너비": "სიგანა",
+      "높이": "სიმაღალა",
+      "설명": "ეჭარუა",
+      "암호": "პაროლი",
+      "언어": "ნინა",
+      "초": "მერქა",
+      "판번호": "ვერსია",
+      "계층": "შორტი",
+      "나라": "ქიჸანა",
+      "둘": "ჟირი",
+      "셋째": "მასუმა",
+      "첫째": "პირველი",
+      "하나": "აკა",
+      "test_낱말": "test_ნინა",
+      "계속": "გაგძელება",
+      "내려받기": "გიმოხარგუა",
+      "다음": "უკულიანი",
+      "닫기": "კილუა",
+      "도움말": "მეხვარა",
+      "둘째": "მაჟირა",
+      "뒤로": "უკახალე",
+      "성공": "გომორძგუა",
+      "자바": "Java",
+      "저장": "შენახება",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "შანულობა",
+      "mw/redirect-value"
+    ],
+    "계속": [
+      "გაგძელება",
+      "commonvoice/xmf/pages/contribute/common.ftl#continue"
+    ],
+    "계층": [
+      "შორტი",
+      "wikt-native/Mingrelian"
+    ],
+    "글쇠판": [
+      "კომპიუტერიშ კლავიატურა",
+      "wd/Q250"
+    ],
+    "길이": [
+      "სიგჷნძა",
+      "wd/P2043"
+    ],
+    "나라": [
+      "ქიჸანა",
+      "wikt-native/Mingrelian"
+    ],
+    "내려받기": [
+      "გიმოხარგუა",
+      "commonvoice/xmf/pages/datasets.ftl#download"
+    ],
+    "너비": [
+      "სიგანა",
+      "wd/P2049"
+    ],
+    "높이": [
+      "სიმაღალა",
+      "wd/P2048"
+    ],
+    "다음": [
+      "უკულიანი",
+      "commonvoice/xmf/pages/demo.ftl#card-button-next"
+    ],
+    "닫기": [
+      "კილუა",
+      "commonvoice/xmf/pages/profile/info.ftl#profile-close"
+    ],
+    "도구": [
+      "ხეჭკუდეფი",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "მეხვარა",
+      "commonvoice/xmf/pages/common.ftl#help"
+    ],
+    "둘": [
+      "ჟირი",
+      "wikt-native/Mingrelian",
+      {
+        "entry_language": "Mingrelian",
+        "form": "*jor-",
+        "language": "ccs-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "მაჟირა",
+      "number-tables/mingrelian.htm"
+    ],
+    "뒤로": [
+      "უკახალე",
+      "commonvoice/xmf/pages/demo.ftl#card-button-back"
+    ],
+    "설명": [
+      "ეჭარუა",
+      "mw/listfiles_description"
+    ],
+    "설정": [
+      "პარამეტრეფი",
+      "commonvoice/xmf/pages/profile/info.ftl#settings"
+    ],
+    "성공": [
+      "გომორძგუა",
+      "commonvoice/xmf/pages/contribute/common.ftl#success"
+    ],
+    "셋째": [
+      "მასუმა",
+      "plm/28612062/xmf-000"
+    ],
+    "암호": [
+      "პაროლი",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "ნინა",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "xmf",
+        "form": "*nen-",
+        "language": "ccs-pro",
+        "relation": "inherited"
+      }
+    ],
+    "이름": [
+      "ჯოხო",
+      "wikt-native/Mingrelian",
+      {
+        "entry_language": "Mingrelian",
+        "form": "*ʒ₁ax-e-",
+        "language": "ccs-pro",
+        "relation": "derived"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "შენახება",
+      "commonvoice/xmf/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "첫째": [
+      "პირველი",
+      "wikt-native/Mingrelian",
+      {
+        "entry_language": "Mingrelian",
+        "form": "პირველი",
+        "language": "ka",
+        "relation": "borrowed"
+      }
+    ],
+    "초": [
+      "მერქა",
+      "wd/Q11574"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "ფაილიშ ჯოხო",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "ვერსია",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "აკა",
+      "wikt-native/Mingrelian",
+      {
+        "entry_language": "Mingrelian",
+        "form": "акы",
+        "language": "ab",
+        "relation": "borrowed"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/xmf/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/xmf/pages/contribute/common.ftl"
+    },
+    "wikt-native/Mingrelian/შორტი": {
+      "url": "https://en.wiktionary.org/wiki/%E1%83%A8%E1%83%9D%E1%83%A0%E1%83%A2%E1%83%98#Mingrelian",
+      "language": "xmf"
+    },
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "wd/P2043": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2043.json",
+      "revision": 2581058780
+    },
+    "wikt-native/Mingrelian/ქიჸანა": {
+      "url": "https://en.wiktionary.org/wiki/%E1%83%A5%E1%83%98%E1%83%B8%E1%83%90%E1%83%9C%E1%83%90#Mingrelian",
+      "language": "xmf"
+    },
+    "commonvoice/xmf/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/xmf/pages/datasets.ftl"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "commonvoice/xmf/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/xmf/pages/demo.ftl"
+    },
+    "commonvoice/xmf/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/xmf/pages/profile/info.ftl"
+    },
+    "commonvoice/xmf/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/xmf/pages/common.ftl"
+    },
+    "wikt-native/Mingrelian/ჟირი": {
+      "url": "https://en.wiktionary.org/wiki/%E1%83%9F%E1%83%98%E1%83%A0%E1%83%98#Mingrelian",
+      "language": "xmf"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "number-tables/mingrelian.htm": {
+      "language": "Mingrelian",
+      "sha256": "545512e7ba3c407686880a0af5765067919339aade59ae170db8603037a70516",
+      "url": "https://www.omniglot.com/language/numbers/mingrelian.htm"
+    },
+    "commonvoice/xmf/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/xmf/pages/demo.ftl"
+    },
+    "commonvoice/xmf/pages/profile/info.ftl#settings": {
+      "key": "settings",
+      "english": "Settings",
+      "korean": "설정",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/xmf/pages/profile/info.ftl"
+    },
+    "commonvoice/xmf/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/xmf/pages/contribute/common.ftl"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt-native/Mingrelian/ჯოხო": {
+      "url": "https://en.wiktionary.org/wiki/%E1%83%AF%E1%83%9D%E1%83%AE%E1%83%9D#Mingrelian",
+      "language": "xmf"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/xmf/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/xmf/pages/profile/info.ftl"
+    },
+    "wikt-native/Mingrelian/პირველი": {
+      "url": "https://en.wiktionary.org/wiki/%E1%83%9E%E1%83%98%E1%83%A0%E1%83%95%E1%83%94%E1%83%9A%E1%83%98#Mingrelian",
+      "language": "xmf"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt-native/Mingrelian/აკა": {
+      "url": "https://en.wiktionary.org/wiki/%E1%83%90%E1%83%99%E1%83%90#Mingrelian",
+      "language": "xmf"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ნინა",
+      "subject_role": "단어",
+      "attestation": [
+        "ნინა",
+        "wikt-native/Mingrelian",
+        {
+          "entry_language": "Mingrelian",
+          "form": "*nen-",
+          "language": "ccs-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Mingrelian/ნინა": {
+          "url": "https://en.wiktionary.org/wiki/%E1%83%9C%E1%83%98%E1%83%9C%E1%83%90#Mingrelian",
+          "language": "xmf"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

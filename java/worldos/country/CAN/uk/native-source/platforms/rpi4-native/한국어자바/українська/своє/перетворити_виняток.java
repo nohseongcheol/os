@@ -6,10 +6,10 @@ final class перетворити_виняток {
     private перетворити_виняток() {}
     public static ввід_вивід_виняток ввід_вивід(java.io.IOException ПОМИЛКА) {
         if (ПОМИЛКА instanceof ввід_вивід_виняток) return (ввід_вивід_виняток)ПОМИЛКА;
-        if (ПОМИЛКА instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("통신 대기시간을 넘었습니다.");
-        if (ПОМИЛКА instanceof java.net.UnknownHostException) return new адреса_Інформування_виняток("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
-        if (ПОМИЛКА instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 стовпець_значення 수 없습니다.");
-        if (ПОМИЛКА instanceof java.net.SocketException) return new 통신예외("통신 З_єднання 작업 неполадка_значення: " + ПОМИЛКА.getMessage());
+        if (ПОМИЛКА instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("комунікація 대기시간을 넘었습니다.");
+        if (ПОМИЛКА instanceof java.net.UnknownHostException) return new адреса_Інформування_виняток("주소를 확인할 числівник 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
+        if (ПОМИЛКА instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 стовпець_значення числівник 없습니다.");
+        if (ПОМИЛКА instanceof java.net.SocketException) return new 통신예외("комунікація З_єднання 작업 неполадка_значення: " + ПОМИЛКА.getMessage());
         return new ввід_вивід_виняток("ввід_вивід 작업 неполадка_значення: " + ПОМИЛКА.getMessage());
     }
     public static RuntimeException Виконати_команда(RuntimeException ПОМИЛКА) {

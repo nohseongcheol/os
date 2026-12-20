@@ -7,7 +7,7 @@ from இயக்கு_கட்டளை import திட்டப்பணி
 def செயல்படுத்துக():
     இலக்கு_மதிப்பு_நிலை=திட்டப்பணி_மூலம்/'build/verification/swing';இலக்கு_மதிப்பு_நிலை.mkdir(parents=True,exist_ok=True)
     பிரிவு_பாதை=திட்டப்பணி_மூலம்/'build/verification/new-java';பிரிவு_பாதை.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(திட்டப்பணி_மூலம்/'dist/jkoros-native-korean.jar'),'-d',str(பிரிவு_பாதை),str(திட்டப்பணி_மூலம்/'시험/자바/스윙시험.java'),str(திட்டப்பணி_மூலம்/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(திட்டப்பணி_மூலம்/'dist/jkoros-native-korean.jar'),'-d',str(பிரிவு_பாதை),str(திட்டப்பணி_மூலம்/'시험/ஜாவா/스윙시험.java'),str(திட்டப்பணி_மூலம்/'시험/ஜாவா/한글창시험.java')])
     செல்லுபடியாக்கம்_அறிக்கை={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((திட்டப்பணி_மூலம்/'build/kernel8.img').read_bytes()).hexdigest()};பதிவு_பதிவு=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

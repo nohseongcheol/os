@@ -2,14 +2,14 @@
 package Sanmarino.JSmrOS.작업;
 
 import Sanmarino.JSmrOS.기억공간.쪽관리자;
-import Sanmarino.JSmrOS.파일체계.파일서술자표;
+import Sanmarino.JSmrOS.Dosiersistemo.파일서술자표;
 
 public final class 과정 {
     private final int 식별자;
     private final int 부모식별자;
     private final 쪽관리자.주소공간 주소공간;
     private final 파일서술자표 파일서술자;
-    private 과정상태 상태 = 과정상태.준비;
+    private 과정상태 Stato = 과정상태.준비;
     private int 종료값;
     private int 프로그램끝 = 0x06000000;
     private int 실행시작주소;
@@ -39,21 +39,21 @@ public final class 과정 {
         return 파일서술자;
     }
 
-    public 과정상태 상태() {
-        return 상태;
+    public 과정상태 Stato() {
+        return Stato;
     }
 
     public void 상태설정(과정상태 새상태) {
-        상태 = 새상태;
+        Stato = 새상태;
     }
 
     public int 종료값() {
         return 종료값;
     }
 
-    public void 종료(int 값) {
-        종료값 = 값 & 0xff;
-        상태 = 과정상태.종료;
+    public void 종료(int Valoro) {
+        종료값 = Valoro & 0xff;
+        Stato = 과정상태.종료;
     }
 
     public int 프로그램끝() {
@@ -62,15 +62,15 @@ public final class 과정 {
 
     public void 프로그램끝설정(int 새끝) {
         if (새끝 < 0x06000000 || 새끝 > 0x07000000) {
-            throw new IllegalArgumentException("프로그램 끝 범위를 벗어났습니다.");
+            throw new IllegalArgumentException("Programo 끝 범위를 벗어났습니다.");
         }
         프로그램끝 = 새끝;
     }
 
-    public void 실행문맥설정(int 시작주소, String[] 인자, String[] 환경) {
+    public void 실행문맥설정(int 시작주소, String[] 인자, String[] Medio) {
         실행시작주소 = 시작주소;
         실행인자 = 인자.clone();
-        환경값 = 환경.clone();
+        환경값 = Medio.clone();
     }
 
     public int 실행시작주소() { return 실행시작주소; }

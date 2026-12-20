@@ -27,7 +27,7 @@ ntohl	enhet_order_heltal	FUNKTION_värde	32비트 값을 köra_kommando 장치�
 errno	felnummer	variabel_värde	실패한 C 호출의 양수 fel INDEX	errno.h
 fd	파일서술자	variabel_värde	Process_värde 안의 열린 대상을 식별하는 heltal	fil_indata_utleverans.c
 count	byte_ANTAL	variabel_värde	data 전송량의 단위가 바이트임을 드러낸다	fil_indata_utleverans.c
-offset	FÖRSKJUTNING_värde	variabel_värde	åtgärd_rot 위치에 더할 kodning_värde 있는 거리	fil_indata_utleverans.c
+offset	FÖRSKJUTNING_värde	variabel_värde	åtgärd_rot 위치에 더할 kodning_värde 있는 distans	fil_indata_utleverans.c
 flags	skapa_Inställningar	variabel_värde	filnamn ansluta_post 방식과 Öppna Åtgärd	fil_indata_utleverans.c
 mode	beviljande_behörighet	variabel_värde	generera 파일에 기록할 beviljande_behörighet bit_värde	fil_indata_utleverans.c
 timeout	수신대기밀리초	variabel_värde	få_värde vänta_värde 시간의 단위를 명시한다	파일서술자관리.java

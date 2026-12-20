@@ -24,7 +24,7 @@ def stofna_Net(rót_slóð_3f268910, 시언어번역기, Safn_verkfæri, afbrig�
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(úttak_54cd5e1d)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        keyra_skipun([Safn_verkfæri, 'rcs', 새라이브러리] + endastaður_Skrár)
-        새라이브러리.replace(safn)
+        Nýtt_aðgerðasafn=Path(임시경로)/'libnetwork.a'
+        keyra_skipun([Safn_verkfæri, 'rcs', Nýtt_aðgerðasafn] + endastaður_Skrár)
+        Nýtt_aðgerðasafn.replace(safn)
     return safn

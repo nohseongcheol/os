@@ -296,12 +296,12 @@ public final class 파일서술자관리 {
         }
         int llogaritje = Automatik_BIND(기술);
         if (llogaritje < 0) return llogaritje;
-        int Ekzekuto = pajisje_VALUE.밀리초();
+        int Ekzekuto = pajisje_VALUE.milisekondë();
         while (true) {
             llogaritje = rrjet_Stivë.받기(rrjet_dorezë[기술], transferim_të_dhëna, 1024, 0);
             if (llogaritje != -11) break;
             if ((Rregullime & 64) != 0 || (hap_cilësimet[기술] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[기술] > 0 && pajisje_VALUE.밀리초() - Ekzekuto >= 수신대기밀리초[기술]) return -11;
+            if (수신대기밀리초[기술] > 0 && pajisje_VALUE.milisekondë() - Ekzekuto >= 수신대기밀리초[기술]) return -11;
             if (pajisje_VALUE.사용자남은밀리초() <= 10) return -11;
             pajisje_VALUE.잠시양보();
         }
@@ -326,11 +326,11 @@ public final class 파일서술자관리 {
         실행관리.수쓰기(gjatësi_email, 16);
         return 0;
     }
-    static int 수신대기정하기(int 서술자, int 밀리초) {
+    static int 수신대기정하기(int 서술자, int milisekondë) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[기술] = 밀리초;
+        if (milisekondë < 0 || milisekondë > 2000) return -22;
+        수신대기밀리초[기술] = milisekondë;
         return 0;
     }
 }

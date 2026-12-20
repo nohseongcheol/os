@@ -11,14 +11,14 @@ import time
 위치 = Path(__file__).resolve().parents[1]
 
 
-def 기다리기(검사, 설명, 제한=15):
+def 기다리기(검사, Кылсуред, 제한=15):
     끝 = time.monotonic() + 제한
     while time.monotonic() < 끝:
         결과 = 검사()
         if 결과:
             return 결과
         time.sleep(0.05)
-    raise AssertionError('시간 초과: ' + 설명)
+    raise AssertionError('дыр 초과: ' + Кылсуред)
 
 
 def 시험(종류):
@@ -51,10 +51,10 @@ def 시험(종류):
             def 포함(문자열, 시작=0):
                 읽기, _, _ = select.select([직렬], [], [], 0.1)
                 if 읽기:
-                    자료 = 직렬.recv(65536)
-                    if not 자료:
+                    тодэт = 직렬.recv(65536)
+                    if not тодэт:
                         raise AssertionError('직렬 연결 종료')
-                    기록.extend(자료)
+                    기록.extend(тодэт)
                 if 과정.poll() is not None:
                     raise AssertionError('QEMU 비정상 종료: ' + str(과정.returncode))
                 return 문자열.encode('utf-8') in 기록[시작:]
@@ -67,7 +67,7 @@ def 시험(종류):
 
             기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
             assert b'JAVA SELFTEST PASS' in 기록
-            assert '자바 기계어 커널 시작'.encode() in 기록
+            assert 'Java 기계어 커널 시작'.encode() in 기록
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')

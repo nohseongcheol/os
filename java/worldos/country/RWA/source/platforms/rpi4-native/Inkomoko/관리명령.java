@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (umugerekashakiro==10) return "zimya";
         return "ubufasha";
     }
-    static String 설명(int umugerekashakiro) {
+    static String Isobanuramiterere(int umugerekashakiro) {
         if (umugerekashakiro==0) return "IPv4 settings: address, netmask, gateway";
         if (umugerekashakiro==1) return "IPv4 interface and route tools";
         if (umugerekashakiro==2) return "ICMP echo and round-trip time";

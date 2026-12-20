@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""faktisks_dati ring 3 ELF/viesot UDP 왕복/aizsargāt_VALUE Kļūda/TIME_VALUE 제한/잘못된 ELF를 검증한다."""
+"""faktisks_dati ring 3 ELF/viesot UDP 왕복/aizsargāt_VALUE Kļūda/TIME_VALUE Robeža/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -47,8 +47,8 @@ class VM:
             self.Aizvērt()
             raise
 
-    def nogaides_stāvoklis(self, 문구, Palaist=0, 제한=15):
-        끝 = time.monotonic() + 제한
+    def nogaides_stāvoklis(self, 문구, Palaist=0, Robeža=15):
+        끝 = time.monotonic() + Robeža
         while time.monotonic() < 끝:
             if 문구.encode() in self.LOG_RECORD[Palaist:]:
                 return self.LOG_RECORD[Palaist:].decode('utf-8', 'replace')
@@ -220,7 +220,7 @@ def Izpildīt_komanda():
                     mašīna.Komanda('run ' + Nosaukums, ['Exit: ' + str(Statuss_VALUE)])
                     mašīna.Komanda('run hello', ['USER MODE ring 3', 'Exit: 0'])
                 mērs['protection'] = mašīna.LOG_RECORD.decode()
-                print('PASS: lietotājs atmiņa_dati/포트 격리, 잘못된 rādītājs/ELF, CPU izņēmums, 무한 sprints_VALUE 제한', flush=True)
+                print('PASS: lietotājs atmiņa_dati/포트 격리, 잘못된 rādītājs/ELF, CPU izņēmums, 무한 sprints_VALUE Robeža', flush=True)
             finally:
                 (Novietojums / 'build/보호시험-last.log').write_bytes(mašīna.LOG_RECORD)
                 mašīna.Aizvērt()

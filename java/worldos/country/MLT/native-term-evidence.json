@@ -51,5 +51,443 @@
     "etymology_review": "pending",
     "whole_roles": 1377,
     "pending_roles": 2278
+  },
+  "residual_names": {
+    "global_roles": {
+      "까닭": "kaġun",
+      "넷째": "ir_raba",
+      "다섯째": "il_ħames",
+      "덧셈": "żied",
+      "둘": "tnejn",
+      "둘째": "it_tieni",
+      "밀리초": "millisekonda",
+      "색": "kulur",
+      "설명": "Deskrizzjoni",
+      "셋째": "it_tilet",
+      "왼쪽": "xellug",
+      "접두": "Prefiss",
+      "첫째": "l_ewwel",
+      "초": "sekonda",
+      "판번호": "Verżjoni",
+      "하나": "wieħed",
+      "하드웨어": "ħardwer",
+      "나누기": "sinjal_diviżjoni_grassett",
+      "나라": "pajjiż",
+      "더하기": "sinjal_plus_grassett",
+      "방향": "direzzjoni",
+      "빼기": "sinjal_minus_grassett",
+      "성공": "suċċess",
+      "속도": "veloċità",
+      "예제": "eżempju",
+      "통신": "komunikazzjoni",
+      "자바": "Java",
+      "test_낱말": "test_kelma",
+      "test_언어": "test_Lingwa",
+      "계속": "Kompli"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "계속": [
+      "Kompli",
+      "commonvoice/mt/pages/contribute/common.ftl#continue"
+    ],
+    "글쇠판": [
+      "tastiera",
+      "cldr/keyboard",
+      {
+        "entry_language_code": "mt",
+        "form": "tastiera",
+        "language": "it",
+        "relation": "borrowed"
+      }
+    ],
+    "기호": [
+      "simbolu",
+      "wikt-native/Maltese",
+      {
+        "entry_language": "Maltese",
+        "form": "simbolo",
+        "language": "it",
+        "relation": "borrowed"
+      }
+    ],
+    "까닭": [
+      "kaġun",
+      "wikt/cause"
+    ],
+    "나누기": [
+      "sinjal diviżjoni grassett",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "pajjiż",
+      "wikt-native/Maltese",
+      {
+        "entry_language": "Maltese",
+        "form": "pajisi",
+        "language": "scn",
+        "relation": "borrowed"
+      }
+    ],
+    "넷째": [
+      "ir-raba’",
+      "wikt/fourth"
+    ],
+    "다섯째": [
+      "il-ħames",
+      "wikt/fifth"
+    ],
+    "더하기": [
+      "sinjal plus grassett",
+      "cldr/annotation-➕"
+    ],
+    "덧셈": [
+      "żied",
+      "wikt/addition"
+    ],
+    "동작": [
+      "azzjoni",
+      "wikt/action",
+      {
+        "entry_language": "Maltese",
+        "form": "azione",
+        "language": "it",
+        "relation": "borrowed"
+      }
+    ],
+    "둘": [
+      "tnejn",
+      "wikt/two"
+    ],
+    "둘째": [
+      "it-tieni",
+      "wikt/second"
+    ],
+    "밀리초": [
+      "millisekonda",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "direzzjoni",
+      "wikt-native/Maltese",
+      {
+        "entry_language": "Maltese",
+        "form": "direzzioni",
+        "language": "scn",
+        "relation": "borrowed"
+      }
+    ],
+    "빼기": [
+      "sinjal minus grassett",
+      "cldr/annotation-➖"
+    ],
+    "색": [
+      "kulur",
+      "wd/Q1075",
+      {
+        "entry_language": "Maltese",
+        "form": "culuri",
+        "language": "scn",
+        "relation": "borrowed"
+      }
+    ],
+    "설명": [
+      "Deskrizzjoni",
+      "mw/listfiles_description",
+      {
+        "entry_language_code": "mt",
+        "form": "descrizione",
+        "language": "it",
+        "relation": "borrowed"
+      }
+    ],
+    "성공": [
+      "suċċess",
+      "wikt-native/Maltese",
+      {
+        "entry_language": "Maltese",
+        "form": "successo",
+        "language": "it",
+        "relation": "borrowed"
+      }
+    ],
+    "셋째": [
+      "it-tilet",
+      "wikt/third"
+    ],
+    "속도": [
+      "veloċità",
+      "wikt-native/Maltese",
+      {
+        "entry_language": "Maltese",
+        "form": "velocità",
+        "language": "it",
+        "relation": "borrowed"
+      }
+    ],
+    "언어": [
+      "Lingwa",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "mt",
+        "form": "lingua",
+        "language": "scn",
+        "relation": "borrowed"
+      }
+    ],
+    "예제": [
+      "eżempju",
+      "wikt-native/Maltese",
+      {
+        "entry_language": "Maltese",
+        "form": "esempio",
+        "language": "it",
+        "relation": "borrowed"
+      }
+    ],
+    "왼쪽": [
+      "xellug",
+      "wikt/left"
+    ],
+    "이름": [
+      "isem",
+      "wikt/name",
+      {
+        "entry_language": "Maltese",
+        "form": "اِسْم",
+        "language": "ar",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "Prefiss",
+      "mw/interwiki-prefix-label"
+    ],
+    "첫째": [
+      "l-ewwel",
+      "wikt/first"
+    ],
+    "초": [
+      "sekonda",
+      "wd/Q11574",
+      {
+        "entry_language": "Maltese",
+        "form": "secondo",
+        "language": "it",
+        "relation": "borrowed"
+      }
+    ],
+    "통신": [
+      "komunikazzjoni",
+      "wikt-native/Maltese"
+    ],
+    "파일": [
+      "fajl",
+      "wikt/file",
+      {
+        "entry_language_code": "mt",
+        "form": "file",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "판번호": [
+      "Verżjoni",
+      "mw/version-software-version",
+      {
+        "entry_language_code": "mt",
+        "form": "versione",
+        "language": "it",
+        "relation": "borrowed"
+      }
+    ],
+    "하나": [
+      "wieħed",
+      "wikt/one",
+      {
+        "entry_language": "Maltese",
+        "form": "وَاحِد",
+        "language": "ar",
+        "relation": "inherited"
+      }
+    ],
+    "하드웨어": [
+      "ħardwer",
+      "wikt/hardware"
+    ]
+  },
+  "dictionary_sources": {
+    "commonvoice/mt/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mt/pages/contribute/common.ftl"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Maltese/simbolu": {
+      "url": "https://en.wiktionary.org/wiki/simbolu#Maltese",
+      "language": "mt"
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "wikt-native/Maltese/pajjiż": {
+      "url": "https://en.wiktionary.org/wiki/pajji%C5%BC#Maltese",
+      "language": "mt"
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt/addition": {
+      "url": "https://en.wiktionary.org/wiki/addition#English"
+    },
+    "wikt/action": {
+      "url": "https://en.wiktionary.org/wiki/action#English"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "wikt-native/Maltese/direzzjoni": {
+      "url": "https://en.wiktionary.org/wiki/direzzjoni#Maltese",
+      "language": "mt"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Maltese/suċċess": {
+      "url": "https://en.wiktionary.org/wiki/su%C4%8B%C4%8Bess#Maltese",
+      "language": "mt"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt-native/Maltese/veloċità": {
+      "url": "https://en.wiktionary.org/wiki/velo%C4%8Bit%C3%A0#Maltese",
+      "language": "mt"
+    },
+    "wikt-native/Maltese/eżempju": {
+      "url": "https://en.wiktionary.org/wiki/e%C5%BCempju#Maltese",
+      "language": "mt"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "wikt-native/Maltese/komunikazzjoni": {
+      "url": "https://en.wiktionary.org/wiki/komunikazzjoni#Maltese",
+      "language": "mt"
+    },
+    "wikt/file": {
+      "url": "https://en.wiktionary.org/wiki/file#English"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/hardware": {
+      "url": "https://en.wiktionary.org/wiki/hardware#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_kelma",
+      "subject_role": "단어",
+      "attestation": [
+        "kelma",
+        "wikt-native/Maltese",
+        {
+          "entry_language": "Maltese",
+          "form": "كَلِمَة",
+          "language": "ar",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Maltese/kelma": {
+          "url": "https://en.wiktionary.org/wiki/kelma#Maltese",
+          "language": "mt"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Lingwa",
+      "subject_role": "언어",
+      "attestation": [
+        "Lingwa",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "mt",
+          "form": "lingua",
+          "language": "scn",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

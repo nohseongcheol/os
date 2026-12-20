@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.Adresár_VALUE = Path(self.임시.name)
 
-    def kompilovať_zdroj(self, ZDROJ, Pripojiť_položka=None, 성공=True, cieľová_hodnota='linux', 내보냄=None):
+    def kompilovať_zdroj(self, ZDROJ, Pripojiť_položka=None, úspech=True, cieľová_hodnota='linux', 내보냄=None):
         cesta_Zoznam = []
         for Názov, obsah_VALUE in dict({'시험': ZDROJ}, **(Pripojiť_položka or {})).items():
             Cesta = self.Adresár_VALUE / (Názov + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: Príkaz += ['--export', 내보냄]
         KR = subprocess.run(Príkaz + cesta_Zoznam,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if úspech:
             self.assertEqual(KR.returncode, 0, KR.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(KR.returncode, 0)
@@ -42,7 +42,7 @@ class 네이티브시험(unittest.TestCase):
                        [str(Cesta) for Cesta in self.Adresár_VALUE.glob('*.java')], check=True, timeout=30)
         기대 = subprocess.run(['java', '-cp', str(self.Adresár_VALUE), 'hostiteľ'], timeout=5).returncode
         skutočný_údaje = self.실행결과()
-        self.assertGreaterEqual(skutočný_údaje, 0, '신호로 종료됨 (샌드박스의 32비트 syscall 제한 여부 overiť)')
+        self.assertGreaterEqual(skutočný_údaje, 0, '신호로 종료됨 (샌드박스의 32비트 syscall Ohraničenie 여부 overiť)')
         self.assertEqual(skutočný_údaje, 기대)
 
     def test_정수연산과이동(self):
@@ -89,10 +89,10 @@ class 네이티브시험(unittest.TestCase):
     def test_정적필드와인수순서(self):
         self.자바대조('''public class 시험 {
             static int VALUE = 보조.초기값();
-            static int 계산(int 가, int SECOND_operand, int 다, int 라, int 마) {
+            static int kalkulácia(int 가, int SECOND_operand, int 다, int 라, int 마) {
                 return 가 + SECOND_operand * 2 + 다 * 3 + 라 * 4 + 마 * 5;
             }
-            public static int Spustiť_2() { return 계산(1, 2, 3, 4, VALUE) + 보조.Čítanie(); }
+            public static int Spustiť_2() { return kalkulácia(1, 2, 3, 4, VALUE) + 보조.Čítanie(); }
         }''', {'보조': '''public class 보조 {
             static int VALUE = 3;
             static int 초기값() { return ++VALUE; }
@@ -131,9 +131,9 @@ class 네이티브시험(unittest.TestCase):
 
     def test_wide지역변수(self):
         deklarácia = '\n'.join('int VALUE{} = {};'.format(INDEX, INDEX) for INDEX in range(270))
-        덧셈 = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
+        sčítanie = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
         self.자바대조('public class 시험 { public static int Spustiť_2() {' + deklarácia +
-                    'VALUE_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'VALUE269 += 300; return (' + sčítanie + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for telo_správy_VALUE in 경우들:
             with self.subTest(telo_správy_VALUE=telo_správy_VALUE):
-                self.kompilovať_zdroj('public class 시험 { ' + telo_správy_VALUE + ' }', 성공=False)
+                self.kompilovať_zdroj('public class 시험 { ' + telo_správy_VALUE + ' }', úspech=False)
 
     def test_실패시기존출력보존(self):
         Výstup = self.Adresár_VALUE / 'native'
         Výstup.write_bytes(b'original-output')
-        self.kompilovať_zdroj('public class 시험 { public static int Spustiť_2() { return missing; } }', 성공=False)
+        self.kompilovať_zdroj('public class 시험 { public static int Spustiť_2() { return missing; } }', úspech=False)
         self.assertEqual(Výstup.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.Adresár_VALUE / 'native')]))
         # používateľ ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.kompilovať_zdroj('public class 시험 { public static int Spustiť_2() { return telefón_VALUE.포트읽기(1); } }',
-                    {'telefón_VALUE': 'public class telefón_VALUE { public static native int 포트읽기(int VALUE); }'}, 성공=False, cieľová_hodnota='user')
+                    {'telefón_VALUE': 'public class telefón_VALUE { public static native int 포트읽기(int VALUE); }'}, úspech=False, cieľová_hodnota='user')
 
     def test_exportovať_overenie(self):
         ZDROJ = 'public class 시험 { public static int Spustiť_2() { return 0; } static int 호출(int VALUE) { return VALUE; } }'
         self.kompilovať_zdroj(ZDROJ, cieľová_hodnota='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.Adresár_VALUE / 'native')]))
-        self.kompilovať_zdroj(ZDROJ, 성공=False, 내보냄='bad;name=시험.호출')
-        self.kompilovať_zdroj(ZDROJ, 성공=False, 내보냄='missing=시험.없음')
+        self.kompilovať_zdroj(ZDROJ, úspech=False, 내보냄='bad;name=시험.호출')
+        self.kompilovať_zdroj(ZDROJ, úspech=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

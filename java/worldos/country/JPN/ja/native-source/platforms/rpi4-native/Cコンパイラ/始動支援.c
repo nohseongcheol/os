@@ -19,3 +19,5 @@ unsigned ミリ秒(void){return pk_ticks_ms();}
 int 対象描画中待合(void){return pk_graphics_wait();}
 int 画面幅(void){return 画面幅読取();}
 int 画面高さ(void){return 画面高さ読取();}
+
+extern __typeof__(利用者開始処理) user_start __attribute__((alias("利用者開始処理")));

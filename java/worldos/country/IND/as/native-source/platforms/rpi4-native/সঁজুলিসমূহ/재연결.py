@@ -22,7 +22,7 @@ def সঞ্চালন():
     해석기.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
     해석기.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     해석기.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
-    인수 = 해석기.parse_args()
+    তৰ্কসমূহ = 해석기.parse_args()
     명세 = json.loads((기준 / 'relink.json').read_text())
     বিল্ড_ছিষ্টেম = 기준 / 'build'
     새묶음 = বিল্ড_ছিষ্টেম / 'relinked'
@@ -32,8 +32,8 @@ def সঞ্চালন():
     অভিলেখাগাৰ_সঁজুলি = os.environ.get('ARM64_AR', 'aarch64-linux-gnu-ar')
     দূৰবৰ্তী_ছেটিংছ = json.loads((বিল্ড_ছিষ্টেম / 'remote/libassh-build.json').read_text())
     বৈশিষ্ট্য = দূৰবৰ্তী_ছেটিংছ['flags']
-    if 인수.libassh_archive:
-        নিৰাপত্তা_বাণ্ডল = 인수.libassh_archive.resolve()
+    if তৰ্কসমূহ.libassh_archive:
+        নিৰাপত্তা_বাণ্ডল = তৰ্কসমূহ.libassh_archive.resolve()
     else:
         목적들 = []
         포함 = ['-I', 기준 / 'দূৰবৰ্তী_মান', '-I', 기준 / 'vendor/libassh/src', '-isystem', '/usr/include/newlib']
@@ -47,18 +47,18 @@ def সঞ্চালন():
             임시묶음 = Path(임시) / 'libassh.a'
             নিষ্পাদন_আদেশ([অভিলেখাগাৰ_সঁজুলি, 'rcs', 임시묶음] + 목적들)
             임시묶음.replace(নিৰাপত্তা_বাণ্ডল)
-    if 인수.tinycc:
-        if not 인수.sdk:
+    if তৰ্কসমূহ.tinycc:
+        if not তৰ্কসমূহ.sdk:
             해석기.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = 인수.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        উন্নতি = তৰ্কসমূহ.sdk.resolve()
+        산술 = sorted((উন্নতি / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (উন্নতি / 'usr/include/stdio.h').is_file():
             해석기.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [চয়ন_মান for চয়ন_মান in বৈশিষ্ট্য if চয়ন_মান != '-mgeneral-regs-only']
         গন্তব্য_স্থান_মান = 새묶음 / '번역기.o'
         নিষ্পাদন_আদেশ([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', 기준 / '시언어번역기', '-I', 기준 / 'vendor/tinycc', '-I', 기준 / 'ব্যৱহাৰকৰ্তা',
-             '-I', বিল্ড_ছিষ্টেম / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', 기준 / '시언어번역기/번역기.c', '-o', গন্তব্য_স্থান_মান])
+             '-I', বিল্ড_ছিষ্টেম / 'ccompiler', '-isystem', উন্নতি / 'usr/include', '-c', 기준 / '시언어번역기/번역기.c', '-o', গন্তব্য_স্থান_মান])
         নিষ্পাদন_আদেশ([সংযোজক, '--gc-sections', '-T', 기준 / 'ব্যৱহাৰকৰ্তা/লিংক_লেআউট.ld', '-z', 'max-page-size=4096',
              '-o', বিল্ড_ছিষ্টেম / 'user/cc.elf', বিল্ড_ছিষ্টেম / 'user/start.o', বিল্ড_ছিষ্টেম / 'user/runtime.o', গন্তব্য_স্থান_মান] +
              [বিল্ড_ছিষ্টেম / 'ccompiler' / (নাম + '.o') for নাম in ('উমৈহতীয়া_ভাষা_ৰানটাইম_সমর্থন', 'সঞ্চালন', '미리번역', '되돌림')] +
@@ -73,7 +73,7 @@ def সঞ্চালন():
          [নিৰাপত্তা_বাণ্ডল if পথ == 'objects/libassh.a' else 기준 / পথ for পথ in 명세['libraries']] + ['--end-group'])
     নিষ্পাদন_আদেশ([os.environ.get('ARM64_OBJCOPY', 'aarch64-linux-gnu-objcopy'), '-O', 'binary', 새묶음 / 'kernel.elf', 새묶음 / 'kernel8.img'])
     হেচ_ফাইল = hashlib.sha256((새묶음 / 'kernel8.img').read_bytes()).hexdigest()
-    if 인수.verify and হেচ_ফাইল != 명세['kernel_sha256']:
+    if তৰ্কসমূহ.verify and হেচ_ফাইল != 명세['kernel_sha256']:
         raise SystemExit('재연결 결과가 원본과 다릅니다. 의도적으로 라이브러리를 수정했다면 --verify 없이 실행하세요. SHA256=' + হেচ_ফাইল)
     print('RELINK PASS', হেচ_ফাইল, 새묶음 / 'kernel8.img')
 

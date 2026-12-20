@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package 한국어.자체;
 
-/** 연결(連結)·통로(通路): 상대와 이어진 TCP 바이트 흐름의 종단. */
+/** 연결(連結)·통로(通路): 상대와 이어진 TCP ܒܐܝܬ 흐름의 종단. */
 public final class 연결통로 {
     private final java.net.Socket 표준연결;
     연결통로(java.net.Socket 표준연결) { this.표준연결 = 표준연결; }
@@ -30,7 +30,7 @@ public final class 연결통로 {
     public int 지역접속번호() { return 표준연결.getLocalPort(); }
     public boolean 닫힘() { return 표준연결.isClosed(); }
     public boolean 연결됨() { return 표준연결.isConnected(); }
-    public void 닫기() throws 입출력예외 {
+    public void ܕܥܘܪ() throws 입출력예외 {
         try { 표준연결.close();
         } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
         catch (RuntimeException 오류) { throw 예외변환.실행(오류); }

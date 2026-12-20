@@ -48,7 +48,7 @@ int main(int 인수개수, char **hujja_Doggol) {
 }
 ```
 
-작성 원문은 한글을 그대로 유지한다. `도구/식별자변환.py`가 tafde_yuɓɓo 복사본의 식별자만 C 표준 UCN 표기로 바꾸어 GCC 7에서도 컴파일되게 한다. ɓoggol_njaru, 주석, `#include` 경로는 변환하지 않는다. 이 도구는 C의 모든 전처리 표기법을 해석하는 전처리기가 아니며, 프로젝트가 사용하는 일반 토큰과 include 문법을 대상으로 한다.
+작성 원문은 한글을 그대로 유지한다. `Kuuruɗum/식별자변환.py`가 tafde_yuɓɓo 복사본의 식별자만 C 표준 UCN 표기로 바꾸어 GCC 7에서도 컴파일되게 한다. ɓoggol_njaru, 주석, `#include` 경로는 변환하지 않는다. 이 도구는 C의 모든 전처리 표기법을 해석하는 전처리기가 아니며, 프로젝트가 사용하는 일반 토큰과 include 문법을 대상으로 한다.
 
 라이브러리는 `build/libposix-kor.a`, huutoraade 코드는 `build/huɓɓude_kuutoro_tafirde.o`, 생성 헤더는 `build/sewnde/포함/`이다. tafde_yuɓɓo 옵션과 seŋaade 명령은 [Makefile](Makefile), laatii_keɓe 예제는 [파일규약시험.c](sewnde/시험/파일규약시험.c)와 [자료전문시험.c](sewnde/시험/자료전문시험.c)에 있다. 새 ELF를 OS에 포함하려면 `os/Makefile`의 kuutoro 실행 묶음에 명시적으로 등록한다. 게스트 안에서 C를 컴파일하는 도구는 제공하지 않는다.
 
@@ -59,10 +59,10 @@ int main(int 인수개수, char **hujja_Doggol) {
 | kilip | 구현 | 현재 제한 |
 |---|---|---|
 | fiilde | open/creat/read/write/close/lseek/unlink/ftruncate/fstat/fsync | 루트의 단일 innde, ASCII 63바이트, 8개 fiilde, 파일당 16KiB |
-| 서술자 | dup/dup2, F_DUPFD/F_DUPFD_CLOEXEC/F_GETFD/F_SETFD/F_GETFL/F_SETFL | Yuɓɓo_golle_njaru 하나, 최대 32개; 잠금·exec 미구현 |
-| I_O 설정 | O_RDONLY/O_WRONLY/O_RDWR/O_CREAT/O_EXCL/O_TRUNC/O_APPEND/O_NONBLOCK/O_CLOEXEC | 그 밖의 비트는 ENOTSUP; laatii_keɓe kuutoro·그룹 naatde_naatnugol 권한 검사는 없음 |
+| 서술자 | dup/dup2, F_DUPFD/F_DUPFD_CLOEXEC/F_GETFD/F_SETFD/F_GETFL/F_SETFL | Yuɓɓo_golle_njaru go_o, 최대 32개; 잠금·exec 미구현 |
+| I_O Dartinde | O_RDONLY/O_WRONLY/O_RDWR/O_CREAT/O_EXCL/O_TRUNC/O_APPEND/O_NONBLOCK/O_CLOEXEC | 그 밖의 비트는 ENOTSUP; laatii_keɓe kuutoro·그룹 naatde_naatnugol 권한 검사는 없음 |
 | 표준 단말 | 0 읽기, 1·2 winndude, oktee_njaru ngootoñ_njaru 입력 | 터미널 feewnditde_njaru·termios·시그널 없음, 한글 fontere_njaru/입력기 없음 |
-| UDP | socket/bind/sendto/recvfrom/getsockname, SO_RCVTIMEO | IPv4 UDP만, 묶인 종단점 4개, 전문당 1,024바이트, 수신 대기 설정 최대 2초 |
+| UDP | socket/bind/sendto/recvfrom/getsockname, SO_RCVTIMEO | IPv4 UDP만, 묶인 종단점 4개, 전문당 1,024바이트, 수신 대기 Dartinde 최대 2초 |
 | ñiiɓirde | htons/ntohs/htonl/ntohl/inet_pton/inet_ntop | IPv4 숫자 주소만; DNS/IPv6 없음 |
 | 작은 C ballital_njaru | strlen/strcmp/memcpy/memset/memcmp/puts/putchar | 전체 libc·stdio FILE·malloc 없음 |
 | resde_njaru | JKSTORE1 전용 IDE resde_njaru, 두 보존본과 검사합 | FAT/ext yuɓɓo_piille·디렉터리·하드 링크·심볼릭 링크 없음 |
@@ -74,7 +74,7 @@ int main(int 인수개수, char **hujja_Doggol) {
 
 UDP는 QEMU RTL8139의 laatii_keɓe njaatigi 왕복을 지원한다. 짧은 수신 버퍼에는 앞부분을 복사하고 나머지 전문을 버린다. 빈 전문도 송수신한다. `SO_RCVTIMEO` 또는 비차단 수신의 keɓe 없음은 `EAGAIN`이다. TCP를 요청하면 `EPROTONOSUPPORT`를 반환한다. 루프백·브로드캐스트·멀티캐스트·연결형 소켓·listen/accept는 아직 없다. 기존 AOT Java UDP 손잡이는 이 POSIX 서술자와 별개이므로 서로 섞어 닫지 않는다.
 
-모든 kuutoro 프로그램에는 기존 약 3초 실행 상한이 적용된다. `errno`는 현재 단일 Yuɓɓo_golle_njaru·단일 스레드 변수다. JDK 전체, Swing/AWT/JavaFX, TCP/DNS/HTTP/TLS, 스레드·GC·JIT·동적 연결은 아직 구현하지 않았다. 전체 Java SE 실행 환경을 만들려면 해당 aaluude_njaru 기반과 런타임 이식을 계속 진행하거나 별도 Linux 기반 실행 방식을 결정해야 한다.
+모든 kuutoro 프로그램에는 기존 약 3초 실행 상한이 적용된다. `errno`는 현재 단일 Yuɓɓo_golle_njaru·단일 스레드 변수다. JDK 전체, Swing/AWT/JavaFX, TCP/DNS/HTTP/TLS, 스레드·GC·JIT·동적 연결은 아직 구현하지 않았다. 전체 Java SE 실행 환경을 만들려면 해당 aaluude_njaru 기반과 런타임 이식을 Jokku 진행하거나 별도 Linux 기반 실행 방식을 결정해야 한다.
 
 ## resde_njaru 형식과 검증
 

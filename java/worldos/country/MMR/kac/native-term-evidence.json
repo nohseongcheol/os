@@ -38,5 +38,127 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Setting_ni",
+      "언어": "ga",
+      "단어": "matsun",
+      "목표": "ban_dung",
+      "이름": "a_mying",
+      "test_낱말": "test_matsun",
+      "test_언어": "test_ga",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "단어": [
+      "matsun",
+      "wikt-native/Jingpho"
+    ],
+    "목표": [
+      "ban dung",
+      "wikt-native/Jingpho",
+      {
+        "entry_language": "Jingpho",
+        "form": "ပန်းတိုင်",
+        "language": "my",
+        "relation": "borrowed"
+      }
+    ],
+    "언어": [
+      "ga",
+      "wikt/language"
+    ],
+    "이름": [
+      "a mying",
+      "wikt-native/Jingpho"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Jingpho/matsun": {
+      "url": "https://en.wiktionary.org/wiki/matsun#Jingpho",
+      "language": "kac"
+    },
+    "wikt-native/Jingpho/ban dung": {
+      "url": "https://en.wiktionary.org/wiki/ban_dung#Jingpho",
+      "language": "kac"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt-native/Jingpho/a mying": {
+      "url": "https://en.wiktionary.org/wiki/a_mying#Jingpho",
+      "language": "kac"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_matsun",
+      "subject_role": "단어",
+      "attestation": [
+        "matsun",
+        "wikt-native/Jingpho"
+      ],
+      "sources": {
+        "wikt-native/Jingpho/matsun": {
+          "url": "https://en.wiktionary.org/wiki/matsun#Jingpho",
+          "language": "kac"
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_ga",
+      "subject_role": "언어",
+      "attestation": [
+        "ga",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

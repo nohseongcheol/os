@@ -165,14 +165,14 @@ static void 받는주소(unsigned 자리) {
 }
 static err_t 전문보내기(struct netif *장치, struct pbuf *전문) {
     if (!유선.준비 || !netif_is_link_up(장치)) return ERR_RTE;
-    unsigned 크기 = 전문->tot_len;
-    if (!크기 || 크기 > 1536) return ERR_BUF;
+    unsigned Kundama = 전문->tot_len;
+    if (!Kundama || Kundama > 1536) return ERR_BUF;
     uint16_t 소비 = 유선저장기(GENET_TX_DMA_CONS_INDEX(고리번호));
     if ((uint16_t)(유선.생산 - 소비) >= 고리개수 - 1) return ERR_MEM;
-    unsigned 자리 = 유선.생산 % 고리개수, 송신길이 = 크기 < 60 ? 60 : 크기;
+    unsigned 자리 = 유선.생산 % 고리개수, 송신길이 = Kundama < 60 ? 60 : Kundama;
     unsigned char *자료 = 유선.보내기[자리];
     memset(자료, 0, 송신길이);
-    if (pbuf_copy_partial(전문, 자료, 크기, 0) != 크기) return ERR_BUF;
+    if (pbuf_copy_partial(전문, 자료, Kundama, 0) != Kundama) return ERR_BUF;
     캐시정리(자료, 송신길이, 0);
     유선저장기(GENET_TX_DESC_ADDRESS_LO(자리)) = (uint32_t)(uintptr_t)자료;
     유선저장기(GENET_TX_DESC_ADDRESS_HI(자리)) = (uint64_t)(uintptr_t)자료 >> 32;
@@ -182,7 +182,7 @@ static err_t 전문보내기(struct netif *장치, struct pbuf *전문) {
     동기화();
     유선.생산++;
     유선저장기(GENET_TX_DMA_PROD_INDEX(고리번호)) = 유선.생산;
-    유선.집계[2]++; 유선.집계[3] += 크기;
+    유선.집계[2]++; 유선.집계[3] += Kundama;
     return ERR_OK;
 }
 int 유선장치있음(void) {
@@ -237,11 +237,11 @@ void 유선망살피기(struct netif *장치) {
         int 속도 = 방식 == 7 ? 1000 : 방식 == 5 ? 100 : 방식 == 2 ? 10 : 0;
         유선.속도 = 상태 >= 0 && (상태 & BRGPHY_BMSR_LINK) ? 속도 : 0;
         if (유선.속도) {
-            uint32_t 설정 = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
-            설정 &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
-            유선저장기(GENET_EXT_RGMII_OOB_CTRL) = 설정 | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
-            설정 = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = 설정 | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            uint32_t Segin_ka_bɔnyew = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
+            Segin_ka_bɔnyew &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
+            유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Segin_ka_bɔnyew | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
+            Segin_ka_bɔnyew = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
+            유선저장기(GENET_UMAC_CMD) = Segin_ka_bɔnyew | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(장치)) netif_set_link_up(장치);
         } else if (netif_is_link_up(장치)) netif_set_link_down(장치);
     }

@@ -70,7 +70,7 @@ def 묶기():
         for Nomi in kutubxona:
             namuna_VALUE(Project_ildiz / 'build' / Nomi, 'objects/' + Path(Nomi).name)
         for Nomi in ('vendor/libassh', 'vendor/tinycc', 'vendor/uzlib', 'vendor/bearssl', 'vendor/freebsd-genet',
-                     '시언어번역기', 'foydalanuvchi', '명명', '기계', 'Tarmoq_Stack/Tarmoq_Stack.h', '부팅/ulash_Maket.ld',
+                     '시언어번역기', 'foydalanuvchi', '명명', 'mashina', 'Tarmoq_Stack/Tarmoq_Stack.h', '부팅/ulash_Maket.ld',
                      'masofaviy_VALUE/assh_config.h', 'masofaviy_VALUE/config.h', 'masofaviy_VALUE/ctype.h', 'masofaviy_VALUE/arpa',
                      'build/remote/libassh-build.json', 'build/programs.S', 'build/programs.h',
                      'build/ccompiler/resources.h', 'vendor/remote-sources.json', 'COSL배포안내.md'):

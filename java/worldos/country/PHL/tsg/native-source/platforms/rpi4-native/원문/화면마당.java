@@ -17,7 +17,7 @@ public final class 화면마당 {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int 숫자(int 글자) { return 글자 <= '9' ? 글자 - '0' : 글자 - 'A' + 10; }
-    static void 글(int 가로, int 세로, String 내용, int 색) {
+    static void 글(int 가로, int 세로, String 내용, int walna) {
         for (int 글자 = 0; 글자 < 내용.length(); 글자++) {
             int 찾음 = -1;
             for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == 내용.charAt(글자)) 찾음 = 후보;
@@ -26,17 +26,17 @@ public final class 화면마당 {
                 int 위치 = 찾음 * 14 + 행 * 2;
                 int 비트 = 숫자(모양들.charAt(위치)) * 16 + 숫자(모양들.charAt(위치 + 1));
                 for (int 열 = 0; 열 < 5; 열++) if ((비트 & (16 >> 열)) != 0)
-                    핵심.사각형(가로 + 글자 * 12 + 열 * 2, 세로 + 행 * 2, 2, 2, 색);
+                    핵심.mustatil(가로 + 글자 * 12 + 열 * 2, 세로 + 행 * 2, 2, 2, walna);
             }
         }
     }
     static void 그리기(int 선택, String 상태) {
-        핵심.사각형(0, 0, 보드.화면너비(), 보드.화면높이(), 0x302018);
-        핵심.사각형(32, 24, 576, 432, 0xefe8e2);
-        핵심.사각형(32, 24, 576, 48, 0x905020);
+        핵심.mustatil(0, 0, 보드.화면너비(), 보드.화면높이(), 0x302018);
+        핵심.mustatil(32, 24, 576, 432, 0xefe8e2);
+        핵심.mustatil(32, 24, 576, 48, 0x905020);
         글(52, 40, "JKOROS PROGRAMS", 0xffffff);
         for (int 번호 = 0; 번호 < 5; 번호++) {
-            핵심.사각형(64, 112 + 번호 * 52, 512, 40, 번호 == 선택 ? 0xd0a040 : 0xd8d0c8);
+            핵심.mustatil(64, 112 + 번호 * 52, 512, 40, 번호 == 선택 ? 0xd0a040 : 0xd8d0c8);
             글(84, 128 + 번호 * 52, 번호 == 0 ? "RUN C++ FILE PROGRAM" : 번호 == 1 ? "RUN UDP LOOPBACK" : 번호 == 2 ? "COMPILE AND RUN JAVA" : 번호 == 3 ? "RUN MICROPYTHON" : "OPEN TERMINAL", 0x201810);
         }
         글(68, 384, 상태, 0x205020);

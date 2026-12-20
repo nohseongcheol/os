@@ -1,4 +1,4 @@
-"""자체 커널의 Ficheiro·통신·화면 호출과 Galego excepción. 표준 이름은 이 연결부에서만 쓴다."""
+"""자체 커널의 Ficheiro·comunicación·화면 호출과 Galego excepción. 표준 이름은 이 연결부에서만 쓴다."""
 import jkoros as sistema_operativo
 import sys as 실행환경
 
@@ -13,10 +13,10 @@ número_enteiro = int
 다시시도오류 = 11
 
 class sistema_erro(OSError):
-    def __init__(자신, ÍNDICE, 설명="sistema_operativo 작업에 실패했습니다."):
-        super().__init__(ÍNDICE, 설명)
+    def __init__(자신, ÍNDICE, Descrición="sistema_operativo 작업에 실패했습니다."):
+        super().__init__(ÍNDICE, Descrición)
         자신.ÍNDICE = ÍNDICE
-        자신.설명 = 설명
+        자신.Descrición = Descrición
 
 def 운영호출(FUNCIÓN_VALOR, *Argumentos):
     try:
@@ -64,4 +64,4 @@ def 화면크기():
 def 그림기다리기():
     return 운영호출(sistema_operativo.wait_key)
 
-밀리초 = sistema_operativo.ticks_ms
+milisegundo = sistema_operativo.ticks_ms

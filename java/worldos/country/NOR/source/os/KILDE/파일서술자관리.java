@@ -296,12 +296,12 @@ public final class 파일서술자관리 {
         }
         int KR = Auto_BIND(기술);
         if (KR < 0) return KR;
-        int Kjør_2 = enhet_VERDI.밀리초();
+        int Kjør_2 = enhet_VERDI.millisekund();
         while (true) {
             KR = nettverk_stakk.motta(nettverk_håndtak[기술], overføre_data, 1024, 0);
             if (KR != -11) break;
             if ((Innstillinger & 64) != 0 || (åpen_Innstillinger[기술] & 기다리지않기) != 0) return -11;
-            if (수신대기밀리초[기술] > 0 && enhet_VERDI.밀리초() - Kjør_2 >= 수신대기밀리초[기술]) return -11;
+            if (수신대기밀리초[기술] > 0 && enhet_VERDI.millisekund() - Kjør_2 >= 수신대기밀리초[기술]) return -11;
             if (enhet_VERDI.사용자남은밀리초() <= 10) return -11;
             enhet_VERDI.잠시양보();
         }
@@ -326,11 +326,11 @@ public final class 파일서술자관리 {
         kjøring_overordnet.skrive_nummer(lengde_e_post, 16);
         return 0;
     }
-    static int sett_motta_TIMEOUT(int 서술자, int 밀리초) {
+    static int sett_motta_TIMEOUT(int 서술자, int millisekund) {
         int 기술 = 종단점기술(서술자);
         if (기술 < 0) return 기술;
-        if (밀리초 < 0 || 밀리초 > 2000) return -22;
-        수신대기밀리초[기술] = 밀리초;
+        if (millisekund < 0 || millisekund > 2000) return -22;
+        수신대기밀리초[기술] = millisekund;
         return 0;
     }
 }

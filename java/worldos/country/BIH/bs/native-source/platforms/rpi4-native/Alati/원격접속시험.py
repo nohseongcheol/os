@@ -139,22 +139,22 @@ def Pokreni():
             izvještaj_VALUE['checks'].append('VNC incorrect password rejected')
             Spoji_se,stanje_VALUE=화면인증(Postavke['vnc_password']);assert stanje_VALUE==0
             with Spoji_se:
-                Spoji_se.sendall(b'\x01');초기=정확히(Spoji_se,24);너비,높이=struct.unpack('!HH',초기[:4]);Naziv=정확히(Spoji_se,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Naziv
-                def 화면(증분=0):
-                    Spoji_se.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(Spoji_se,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    ucrtavanje_VALUE=bytearray(너비*높이*4)
+                Spoji_se.sendall(b'\x01');초기=정확히(Spoji_se,24);širina,visina=struct.unpack('!HH',초기[:4]);Naziv=정확히(Spoji_se,struct.unpack('!I',초기[20:24])[0])
+                assert (širina,visina)==(640,480) and b'jkoros native'==Naziv
+                def Ekran(증분=0):
+                    Spoji_se.sendall(struct.pack('!BBHHHH',3,증분,0,0,širina,visina));머리=정확히(Spoji_se,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    ucrtavanje_VALUE=bytearray(širina*visina*4)
                     for _ in range(수):
-                        koordinata_x,Y_koordinata,영역너비,영역높이,metoda_mod=struct.unpack('!HHHHi',정확히(Spoji_se,12));assert metoda_mod==0 and koordinata_x+영역너비<=너비 and Y_koordinata+영역높이<=높이
+                        koordinata_x,Y_koordinata,영역너비,영역높이,metoda_mod=struct.unpack('!HHHHi',정확히(Spoji_se,12));assert metoda_mod==0 and koordinata_x+영역너비<=širina and Y_koordinata+영역높이<=visina
                         pel=정확히(Spoji_se,영역너비*영역높이*4);합계+=len(pel)
-                        for Linija in range(영역높이):ucrtavanje_VALUE[((Y_koordinata+Linija)*너비+koordinata_x)*4:((Y_koordinata+Linija)*너비+koordinata_x+영역너비)*4]=pel[Linija*영역너비*4:(Linija+1)*영역너비*4]
+                        for Linija in range(영역높이):ucrtavanje_VALUE[((Y_koordinata+Linija)*širina+koordinata_x)*4:((Y_koordinata+Linija)*širina+koordinata_x+영역너비)*4]=pel[Linija*영역너비*4:(Linija+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(ucrtavanje_VALUE),'raw','BGRX').save(str(Ispis/'native-vnc.png'))
+                        Image.frombytes('RGB',(širina,visina),bytes(ucrtavanje_VALUE),'raw','BGRX').save(str(Ispis/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=Ekran();assert 수>0 and 합계==širina*visina*4
                 izvještaj_VALUE['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=Ekran(1);assert 합계<širina*visina*4
                 izvještaj_VALUE['checks'].append('RFB incremental update')
                 처음=len(LOG_red)
                 for znak_VALUE in 'echo VNC_NATIVE_PASS\r':

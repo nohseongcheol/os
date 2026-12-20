@@ -19,10 +19,10 @@ public final class tinklas_Įrankiai {
                 | (duomenys[Pozicija + 3] & 0xffL);
     }
 
-    public static int debesis_kontrolinė_suma(byte[] duomenys, int Paleisti, int 길이) {
-        čekis_diapazonas(duomenys, Paleisti, 길이);
+    public static int debesis_kontrolinė_suma(byte[] duomenys, int Paleisti, int ilgis) {
+        čekis_diapazonas(duomenys, Paleisti, ilgis);
         long SUM_VALUE = 0;
-        int 끝 = Paleisti + 길이;
+        int 끝 = Paleisti + ilgis;
         int Pozicija = Paleisti;
         while (Pozicija + 1 < 끝) {
             SUM_VALUE += 큰순서짧은정수(duomenys, Pozicija);
@@ -57,8 +57,8 @@ public final class tinklas_Įrankiai {
         return versija_VALUE == 4 && 머리길이 >= 20 && duomenys.length - Pozicija >= 머리길이;
     }
 
-    private static void čekis_diapazonas(byte[] duomenys, int Paleisti, int 길이) {
-        if (duomenys == null || Paleisti < 0 || 길이 < 0 || Paleisti > duomenys.length - 길이) {
+    private static void čekis_diapazonas(byte[] duomenys, int Paleisti, int ilgis) {
+        if (duomenys == null || Paleisti < 0 || ilgis < 0 || Paleisti > duomenys.length - ilgis) {
             throw new IllegalArgumentException("tinklas_eilė duomenys 범위를 벗어났습니다.");
         }
     }

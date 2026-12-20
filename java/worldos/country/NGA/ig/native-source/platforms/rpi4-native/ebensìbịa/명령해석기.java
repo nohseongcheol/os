@@ -295,7 +295,7 @@ public final class 명령해석기 {
         else if (같음(0, "load") || 같음(0, "hex")) 이진입출력(같음(0, "load"));
         else if (같음(0, "rm")) {
             if (토큰수 < 2) { 결과 = 2; 단말.Chekwaa_ozi("사용법: rm Faịlụ...\n"); }
-            for (int memmenwè_indèks = 1; memmenwè_indèks < 토큰수; memmenwè_indèks++) { int 처리값 = ụzọ_ozi(memmenwè_indèks); if (처리값 == 0) 처리값 = memọrị_Ndi_ọbọakwụkwọ.지우기(); if (처리값 < 0) mmejọ(처리값); }
+            for (int memmenwè_indèks = 1; memmenwè_indèks < 토큰수; memmenwè_indèks++) { int 처리값 = ụzọ_ozi(memmenwè_indèks); if (처리값 == 0) 처리값 = memọrị_Ndi_ọbọakwụkwọ.Hichapụ(); if (처리값 < 0) mmejọ(처리값); }
         }
         else if (같음(0, "echo")) {
             int 시작자리 = 같음(1, "-n") ? 2 : 1;

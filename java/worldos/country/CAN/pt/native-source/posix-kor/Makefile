@@ -3,15 +3,15 @@ CC := gcc
 AR ?= ar
 AS ?= as
 LD ?= ld
-원문목록 := $(shell rg --files códigoFonte)
-구현이름 := Arquivo_E_S soquete_empresa byte_cadeia usuário_inserir
-arquivo_objeto_Lista := $(addprefix build/,$(addsuffix .o,$(구현이름))) build/SO_Chamadas.o
-시험이름 := Arquivo_ABI_teste datagrama_teste STDIN_teste 파일보존시험
-lista_de_testes := $(addprefix build/,$(addsuffix .elf,$(시험이름)))
+fontes := $(shell rg --files códigoFonte)
+nomesDaImplementação := Arquivo_E_S soquete_empresa byte_cadeia usuário_inserir
+arquivo_objeto_Lista := $(addprefix build/,$(addsuffix .o,$(nomesDaImplementação))) build/SO_Chamadas.o
+nomesDosTestes := Arquivo_ABI_teste datagrama_teste STDIN_teste TesteDePersistênciaDoFicheiro
+lista_de_testes := $(addprefix build/,$(addsuffix .elf,$(nomesDosTestes)))
 CFLAGS := -m32 -std=c11 -O2 -ffreestanding -fno-builtin -fno-pie -fno-pic -fno-stack-protector -fno-asynchronous-unwind-tables -fextended-identifiers -nostdinc -Wall -Wextra -Werror -Ibuild/códigoFonte/declarações
 .PHONY: all test test-tools
 all: build/libposix-kor.a $(lista_de_testes)
-build/변환완료: $(원문목록) ferramentas/identificador_conversão.py
+build/변환완료: $(fontes) ferramentas/identificador_conversão.py
 	mkdir -p build
 	$(PYTHON) ferramentas/identificador_conversão.py códigoFonte build/códigoFonte
 	touch $@

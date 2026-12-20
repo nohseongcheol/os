@@ -3,5 +3,5 @@
 #include <netinet/in.h>
 #define INET_ADDRSTRLEN 16
 int inet_pton(int 주소체계, const char *স্ট্রিং_মান, void *ইমেইল);
-const char *inet_ntop(int 주소체계, const void *ইমেইল, char *স্ট্রিং_মান, socklen_t 용량);
+const char *inet_ntop(int 주소체계, const void *ইমেইল, char *স্ট্রিং_মান, socklen_t আওকাত);
 #endif

@@ -49,8 +49,8 @@ def Rith_2():
                     LOG_ró.extend(sonraí)
             snáithe_VALUE = threading.Thread(target=수집, daemon=True)
             snáithe_VALUE.start()
-            def 기다림(Word_SMS, 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def 기다림(Word_SMS, 처음=0, Teorainn=60):
+                끝 = time.monotonic() + Teorainn
                 while Word_SMS not in LOG_ró[처음:]:
                     if time.monotonic()>끝 or Próiseas_VALUE.poll() is not None:
                         raise AssertionError('Missing '+repr(Word_SMS)+'\n'+LOG_ró[처음:].decode('utf-8','replace'))
@@ -59,14 +59,14 @@ def Rith_2():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            Timpeallacht = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def slán_blaosc(pasfhocal_VALUE, treoir_VALUE, 추가=()):
-                환경['JKOROS_TEST_PASSWORD']=pasfhocal_VALUE
+                Timpeallacht['JKOROS_TEST_PASSWORD']=pasfhocal_VALUE
                 Argóintí=['ssh','-v']+list(추가)+['-p',str(blaosc_port),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',treoir_VALUE]
                 tomhas=subprocess.run(Argóintí,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                                    env=Timpeallacht,start_new_session=True,timeout=50)
                 return tomhas
             tomhas=slán_blaosc('!' + Socruithe['ssh_password'], 'echo SHOULD_NOT_RUN')
             (Aschur/'ssh-rejected.log').write_bytes(tomhas.stderr)
@@ -98,12 +98,12 @@ def Rith_2():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(blaosc_port),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            idirghníomhach_seisiún=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            idirghníomhach_seisiún=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=Timpeallacht,start_new_session=True,bufsize=0)
             대화기록=bytearray();roghnú_VALUE=selectors.DefaultSelector();roghnú_VALUE.register(idirghníomhach_seisiún.stdout,selectors.EVENT_READ)
             def 대화읽기(seó_VALUE):
-                마감=time.monotonic()+30
+                spriocdháta=time.monotonic()+30
                 while seó_VALUE not in 대화기록:
-                    if time.monotonic()>마감 or idirghníomhach_seisiún.poll() is not None:raise AssertionError('SSH interactive missing '+repr(seó_VALUE)+' '+repr(bytes(대화기록)))
+                    if time.monotonic()>spriocdháta or idirghníomhach_seisiún.poll() is not None:raise AssertionError('SSH interactive missing '+repr(seó_VALUE)+' '+repr(bytes(대화기록)))
                     for iontráil_VALUE,_ in roghnú_VALUE.select(.1):
                         조각=iontráil_VALUE.fileobj.read(4096)
                         if 조각:대화기록.extend(조각)
@@ -139,22 +139,22 @@ def Rith_2():
             tuairisc_VALUE['checks'].append('VNC incorrect password rejected')
             Nasc,staid_VALUE=화면인증(Socruithe['vnc_password']);assert staid_VALUE==0
             with Nasc:
-                Nasc.sendall(b'\x01');초기=정확히(Nasc,24);너비,높이=struct.unpack('!HH',초기[:4]);Ainm=정확히(Nasc,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Ainm
-                def 화면(증분=0):
-                    Nasc.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(Nasc,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    líníocht_VALUE=bytearray(너비*높이*4)
+                Nasc.sendall(b'\x01');초기=정확히(Nasc,24);leithead,airde=struct.unpack('!HH',초기[:4]);Ainm=정확히(Nasc,struct.unpack('!I',초기[20:24])[0])
+                assert (leithead,airde)==(640,480) and b'jkoros native'==Ainm
+                def scáileán(증분=0):
+                    Nasc.sendall(struct.pack('!BBHHHH',3,증분,0,0,leithead,airde));머리=정확히(Nasc,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    líníocht_VALUE=bytearray(leithead*airde*4)
                     for _ in range(수):
-                        x_chomhordanáid,세로좌표,영역너비,영역높이,modh_mód=struct.unpack('!HHHHi',정확히(Nasc,12));assert modh_mód==0 and x_chomhordanáid+영역너비<=너비 and 세로좌표+영역높이<=높이
+                        x_chomhordanáid,세로좌표,영역너비,영역높이,modh_mód=struct.unpack('!HHHHi',정확히(Nasc,12));assert modh_mód==0 and x_chomhordanáid+영역너비<=leithead and 세로좌표+영역높이<=airde
                         picteilín=정확히(Nasc,영역너비*영역높이*4);합계+=len(picteilín)
-                        for Líne in range(영역높이):líníocht_VALUE[((세로좌표+Líne)*너비+x_chomhordanáid)*4:((세로좌표+Líne)*너비+x_chomhordanáid+영역너비)*4]=picteilín[Líne*영역너비*4:(Líne+1)*영역너비*4]
+                        for Líne in range(영역높이):líníocht_VALUE[((세로좌표+Líne)*leithead+x_chomhordanáid)*4:((세로좌표+Líne)*leithead+x_chomhordanáid+영역너비)*4]=picteilín[Líne*영역너비*4:(Líne+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(líníocht_VALUE),'raw','BGRX').save(str(Aschur/'native-vnc.png'))
+                        Image.frombytes('RGB',(leithead,airde),bytes(líníocht_VALUE),'raw','BGRX').save(str(Aschur/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=scáileán();assert 수>0 and 합계==leithead*airde*4
                 tuairisc_VALUE['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=scáileán(1);assert 합계<leithead*airde*4
                 tuairisc_VALUE['checks'].append('RFB incremental update')
                 처음=len(LOG_ró)
                 for carachtar_VALUE in 'echo VNC_NATIVE_PASS\r':
@@ -162,12 +162,12 @@ def Rith_2():
                     Nasc.sendall(struct.pack('!BBHI',4,1,0,siombail));Nasc.sendall(struct.pack('!BBHI',4,0,0,siombail))
                 기다림(b'VNC_NATIVE_PASS',처음)
                 tuairisc_VALUE['checks'].append('Authenticated VNC keyboard executes guest shell command')
-                def 글쇠(siombail,누름=1):Nasc.sendall(struct.pack('!BBHI',4,누름,0,siombail))
+                def eochair(siombail,누름=1):Nasc.sendall(struct.pack('!BBHI',4,누름,0,siombail))
                 처음=len(LOG_ró)
-                for carachtar_VALUE in 'echo ':글쇠(ord(carachtar_VALUE))
-                글쇠(0xffc6)
-                for carachtar_VALUE in 'gksrmf':글쇠(ord(carachtar_VALUE))
-                글쇠(0xffc6);글쇠(0xff0d)
+                for carachtar_VALUE in 'echo ':eochair(ord(carachtar_VALUE))
+                eochair(0xffc6)
+                for carachtar_VALUE in 'gksrmf':eochair(ord(carachtar_VALUE))
+                eochair(0xffc6);eochair(0xff0d)
                 기다림('\r\n한글\r\n'.encode(),처음)
                 tuairisc_VALUE['checks'].append('Native VNC F9 two-set Hangul composition')
                 Nasc.sendall(struct.pack('!BBHH',5,0,120,100))

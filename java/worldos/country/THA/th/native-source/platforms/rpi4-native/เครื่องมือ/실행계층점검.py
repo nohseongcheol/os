@@ -87,8 +87,8 @@ public class รับ_เช็ค {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             เลือก_รายการ = selectors.DefaultSelector()
             เลือก_รายการ.register(กระบวนการ_ค่า.stdout, selectors.EVENT_READ)
-            def รับ(แสดง_ค่า=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def รับ(แสดง_ค่า=b'jkoros-native> ', 처음=0, ขีดจํากัด=60):
+                끝 = time.monotonic() + ขีดจํากัด
                 while แสดง_ค่า not in บันทึก_สถิติ[처음:]:
                     if time.monotonic() > 끝 or กระบวนการ_ค่า.poll() is not None:
                         raise AssertionError('Missing ' + repr(แสดง_ค่า) + '\n' + บันทึก_สถิติ[처음:].decode('utf-8', 'replace'))
@@ -184,7 +184,7 @@ public class รับ_เช็ค {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(บันทึก_สถิติ)
                 ส่ง('java 창예제\n'.encode())
-                รับ('GUI 예제 จัดเตรียม: 창예제\r\n'.encode(), 처음)
+                รับ('GUI ตัวอย่าง จัดเตรียม: 창예제\r\n'.encode(), 처음)
                 처음 = len(บันทึก_สถิติ)
                 ส่ง(bytes([30, 2, 1, 0, 0, 0, 0]))
                 รับ(처음=처음)

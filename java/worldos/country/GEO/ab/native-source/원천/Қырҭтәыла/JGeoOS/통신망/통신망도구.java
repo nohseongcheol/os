@@ -6,35 +6,35 @@ public final class 통신망도구 {
     private 통신망도구() {
     }
 
-    public static int 큰순서짧은정수(byte[] 자료, int 위치) {
-        범위확인(자료, 위치, 2);
-        return ((자료[위치] & 0xff) << 8) | (자료[위치 + 1] & 0xff);
+    public static int 큰순서짧은정수(byte[] 자료, int Аҭагылазаашьа) {
+        범위확인(자료, Аҭагылазаашьа, 2);
+        return ((자료[Аҭагылазаашьа] & 0xff) << 8) | (자료[Аҭагылазаашьа + 1] & 0xff);
     }
 
-    public static long 큰순서정수(byte[] 자료, int 위치) {
-        범위확인(자료, 위치, 4);
-        return ((long) (자료[위치] & 0xff) << 24)
-                | ((long) (자료[위치 + 1] & 0xff) << 16)
-                | ((long) (자료[위치 + 2] & 0xff) << 8)
-                | (자료[위치 + 3] & 0xffL);
+    public static long 큰순서정수(byte[] 자료, int Аҭагылазаашьа) {
+        범위확인(자료, Аҭагылазаашьа, 4);
+        return ((long) (자료[Аҭагылазаашьа] & 0xff) << 24)
+                | ((long) (자료[Аҭагылазаашьа + 1] & 0xff) << 16)
+                | ((long) (자료[Аҭагылазаашьа + 2] & 0xff) << 8)
+                | (자료[Аҭагылазаашьа + 3] & 0xffL);
     }
 
-    public static int 인터넷검사합(byte[] 자료, int 시작, int 길이) {
-        범위확인(자료, 시작, 길이);
-        long 합 = 0;
-        int 끝 = 시작 + 길이;
-        int 위치 = 시작;
-        while (위치 + 1 < 끝) {
-            합 += 큰순서짧은정수(자료, 위치);
-            위치 += 2;
+    public static int 인터넷검사합(byte[] 자료, int 시작, int Аура) {
+        범위확인(자료, 시작, Аура);
+        long Аицҵалыҵ = 0;
+        int 끝 = 시작 + Аура;
+        int Аҭагылазаашьа = 시작;
+        while (Аҭагылазаашьа + 1 < 끝) {
+            Аицҵалыҵ += 큰순서짧은정수(자료, Аҭагылазаашьа);
+            Аҭагылазаашьа += 2;
         }
-        if (위치 < 끝) {
-            합 += (자료[위치] & 0xff) << 8;
+        if (Аҭагылазаашьа < 끝) {
+            Аицҵалыҵ += (자료[Аҭагылазаашьа] & 0xff) << 8;
         }
-        while ((합 >>> 16) != 0) {
-            합 = (합 & 0xffff) + (합 >>> 16);
+        while ((Аицҵалыҵ >>> 16) != 0) {
+            Аицҵалыҵ = (Аицҵалыҵ & 0xffff) + (Аицҵалыҵ >>> 16);
         }
-        return (int) (~합) & 0xffff;
+        return (int) (~Аицҵалыҵ) & 0xffff;
     }
 
     public static boolean 이더넷틀인가(byte[] 자료) {
@@ -48,17 +48,17 @@ public final class 통신망도구 {
         return 큰순서짧은정수(자료, 12);
     }
 
-    public static boolean 상호통신망규약사판인가(byte[] 자료, int 위치) {
-        if (자료 == null || 위치 < 0 || 자료.length - 위치 < 20) {
+    public static boolean 상호통신망규약사판인가(byte[] 자료, int Аҭагылазаашьа) {
+        if (자료 == null || Аҭагылазаашьа < 0 || 자료.length - Аҭагылазаашьа < 20) {
             return false;
         }
-        int 판 = (자료[위치] >>> 4) & 0xf;
-        int 머리길이 = (자료[위치] & 0xf) * 4;
-        return 판 == 4 && 머리길이 >= 20 && 자료.length - 위치 >= 머리길이;
+        int 판 = (자료[Аҭагылазаашьа] >>> 4) & 0xf;
+        int 머리길이 = (자료[Аҭагылазаашьа] & 0xf) * 4;
+        return 판 == 4 && 머리길이 >= 20 && 자료.length - Аҭагылазаашьа >= 머리길이;
     }
 
-    private static void 범위확인(byte[] 자료, int 시작, int 길이) {
-        if (자료 == null || 시작 < 0 || 길이 < 0 || 시작 > 자료.length - 길이) {
+    private static void 범위확인(byte[] 자료, int 시작, int Аура) {
+        if (자료 == null || 시작 < 0 || Аура < 0 || 시작 > 자료.length - Аура) {
             throw new IllegalArgumentException("통신망 자료 범위를 벗어났습니다.");
         }
     }

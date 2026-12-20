@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[Loop_COUNT][bufer_o_lcham];
     unsigned char yuborish[Loop_COUNT][bufer_o_lcham];
     uint16_t 소비, 생산;
-    int 물리주소, Tayyorlamoq, 속도;
+    int 물리주소, Tayyorlamoq, jadal;
     uint32_t 집계[5];
     uintptr_t tasdiqlamoq_Keyingi_element;
 } o_tkazish_VALUE __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *qurilma_VALUE) {
         물리읽기(BRGPHY_MII_BMSR);
         int holat_VALUE_e10195a1 = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned uslub_MODE = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = uslub_MODE == 7 ? 1000 : uslub_MODE == 5 ? 100 : uslub_MODE == 2 ? 10 : 0;
-        o_tkazish_VALUE.속도 = holat_VALUE_e10195a1 >= 0 && (holat_VALUE_e10195a1 & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (o_tkazish_VALUE.속도) {
+        int jadal = uslub_MODE == 7 ? 1000 : uslub_MODE == 5 ? 100 : uslub_MODE == 2 ? 10 : 0;
+        o_tkazish_VALUE.jadal = holat_VALUE_e10195a1 >= 0 && (holat_VALUE_e10195a1 & BRGPHY_BMSR_LINK) ? jadal : 0;
+        if (o_tkazish_VALUE.jadal) {
             uint32_t Moslamalar = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Moslamalar &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Moslamalar | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Moslamalar = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Moslamalar | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Moslamalar | (jadal == 1000 ? GENET_UMAC_CMD_SPEED_1000 : jadal == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(qurilma_VALUE)) netif_set_link_up(qurilma_VALUE);
         } else if (netif_is_link_up(qurilma_VALUE)) netif_set_link_down(qurilma_VALUE);
     }
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *qurilma_VALUE) {
     }
 }
 uint32_t 유선망집계(unsigned kiritish_VALUE) {
-    return kiritish_VALUE < 5 ? o_tkazish_VALUE.집계[kiritish_VALUE] : kiritish_VALUE == 5 ? o_tkazish_VALUE.속도 : kiritish_VALUE == 6 ? o_tkazish_VALUE.Tayyorlamoq : 0;
+    return kiritish_VALUE < 5 ? o_tkazish_VALUE.집계[kiritish_VALUE] : kiritish_VALUE == 5 ? o_tkazish_VALUE.jadal : kiritish_VALUE == 6 ? o_tkazish_VALUE.Tayyorlamoq : 0;
 }

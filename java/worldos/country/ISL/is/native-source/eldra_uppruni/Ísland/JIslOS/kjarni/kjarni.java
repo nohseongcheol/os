@@ -3,7 +3,7 @@ package Ísland.JIslOS.kjarni;
 
 import Ísland.JIslOS.기억공간.Minni_stjórnandi;
 import Ísland.JIslOS.기억공간.síða_stjórnandi;
-import Ísland.JIslOS.입력.입력관리자;
+import Ísland.JIslOS.Inntak.입력관리자;
 import Ísland.JIslOS.작업.Ferli_VALUE;
 import Ísland.JIslOS.작업.Verkraðari;
 import Ísland.JIslOS.체계호출.체계호출;
@@ -12,7 +12,7 @@ import Ísland.JIslOS.skrárkerfi.skrárkerfi;
 
 /** Java 관리 커널의 조립과 시작을 담당한다. */
 public final class kjarni {
-    private final 하드웨어 tæki_VALUE;
+    private final vélbúnaður tæki_VALUE;
     private final Minni_stjórnandi 기억공간 = new Minni_stjórnandi(32 * 1024 * 1024);
     private final síða_stjórnandi 쪽관리 = new síða_stjórnandi();
     private final skrárkerfi skrárkerfi = new skrárkerfi();
@@ -21,7 +21,7 @@ public final class kjarni {
     private final Ferli_VALUE 첫과정;
     private final 체계호출 체계호출;
 
-    public kjarni(하드웨어 tæki_VALUE) {
+    public kjarni(vélbúnaður tæki_VALUE) {
         this.tæki_VALUE = tæki_VALUE;
         첫과정 = Verkraðari.첫과정(new 파일서술자표(skrárkerfi));
         체계호출 = new 체계호출(skrárkerfi, 쪽관리, Verkraðari, tæki_VALUE, 입력관리);

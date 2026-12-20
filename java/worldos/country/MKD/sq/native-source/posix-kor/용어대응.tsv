@@ -27,7 +27,7 @@ ntohl	pajisje_renditja_numër_i_plotë	FUNCTION_VALUE	32비트 값을 zbatoj_kom
 errno	오류번호	변수	실패한 C 호출의 양수 GABIM INDEX	errno.h
 fd	파일서술자	변수	Proces_VALUE 안의 열린 대상을 식별하는 numër_i_plotë	skedar_I_O.c
 count	bajt_COUNT	변수	të_dhëna 전송량의 단위가 바이트임을 드러낸다	skedar_I_O.c
-offset	OFFSET_VALUE	변수	Project_rrënjë 위치에 더할 enkodim_VALUE 있는 거리	skedar_I_O.c
+offset	OFFSET_VALUE	변수	Project_rrënjë 위치에 더할 enkodim_VALUE 있는 distancë	skedar_I_O.c
 flags	hap_cilësimet	변수	Kartelë qasem_futje 방식과 Hap Veprim	skedar_I_O.c
 mode	허가	변수	gjeneroj 파일에 기록할 허가 bit_VALUE	skedar_I_O.c
 timeout	수신대기밀리초	변수	수신 Prit_VALUE 시간의 단위를 명시한다	파일서술자관리.java

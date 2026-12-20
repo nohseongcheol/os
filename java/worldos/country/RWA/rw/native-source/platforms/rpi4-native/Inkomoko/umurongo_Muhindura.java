@@ -110,8 +110,8 @@ public final class umurongo_Muhindura {
         inyoboranyandika_agaciro = Ingano; 다시();
     }
     static int 탈출읽기() {
-        int 시작점 = 보드.밀리초();
-        while (보드.밀리초() - 시작점 < 80) { int bayiti_amakurushingiro = 보드.직렬읽기(); if (bayiti_amakurushingiro >= 0) return bayiti_amakurushingiro; 보드.gusubika_CPU(); }
+        int 시작점 = 보드.milisegonda();
+        while (보드.milisegonda() - 시작점 < 80) { int bayiti_amakurushingiro = 보드.직렬읽기(); if (bayiti_amakurushingiro >= 0) return bayiti_amakurushingiro; 보드.gusubika_CPU(); }
         return -1;
     }
     static void 탈출() {

@@ -14,7 +14,7 @@ test-passwords: build
 .PHONY: test-genet
 test-genet:
 	mkdir -p build
-	clang -std=c11 -Wall -Wextra -Werror -idirafter شبکه_پشته -I vendor/lwip/src/include 시험/유선망시험.c -o build/genet-mock-test
+	clang -std=c11 -Wall -Wextra -Werror -idirafter شبکه_پشته -I vendor/lwip/src/include آزمونها/유선망시험.c -o build/genet-mock-test
 	build/genet-mock-test
 build:
 	$(PYTHON) ابزارها/ساخت_سیستم.py
@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) ابزارها/개발꾸러미내보내기.py
 
-.PHONY: 모두 ساخت_سیستم اجرا_فرمان 시험 통신 رایانه_نما عکس_مقدار 개발꾸러미
+.PHONY: 모두 ساخت_سیستم اجرا_فرمان آزمونها ارتباط رایانه_نما عکس_مقدار 개발꾸러미
 모두: all
 ساخت_سیستم: build
 اجرا_فرمان: run
-시험: test
-통신: network
+آزمونها: test
+ارتباط: network
 رایانه_نما: desktop
 عکس_مقدار: image
 개발꾸러미: sdk

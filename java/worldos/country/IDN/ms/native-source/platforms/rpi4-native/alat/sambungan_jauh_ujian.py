@@ -22,12 +22,12 @@ def Jalan():
     penghurai_48ee4b1b.add_argument('--kernel', type=Path, default=projek_akar / 'build/kernel8.img')
     penghurai_48ee4b1b.add_argument('--access', type=Path, default=projek_akar / 'build/remote/access.json')
     penghurai_48ee4b1b.add_argument('--output', type=Path, default=projek_akar / 'build/verification/native-remote')
-    인수 = penghurai_48ee4b1b.parse_args()
-    출력 = 인수.output
-    출력.mkdir(parents=True, exist_ok=True)
-    Tetapan = json.loads(인수.access.read_text())
+    Argumen = penghurai_48ee4b1b.parse_args()
+    output = Argumen.output
+    output.mkdir(parents=True, exist_ok=True)
+    Tetapan = json.loads(Argumen.access.read_text())
     lapor_VALUE = {'passed': False, 'physical_board_tested': False, 'linux_loaded': False,
-          'kernel_sha256': hashlib.sha256(인수.kernel.read_bytes()).hexdigest(), 'checks': []}
+          'kernel_sha256': hashlib.sha256(Argumen.kernel.read_bytes()).hexdigest(), 'checks': []}
     def 빈포트():
         with socket.socket() as Sambung:
             Sambung.bind(('127.0.0.5', 0))
@@ -39,7 +39,7 @@ def Jalan():
         with tempfile.TemporaryDirectory(prefix='jkoros-remote-') as 임시, rangkaian_penghubung(fail_port,
                 ['tcp:{}:22'.format(cangkerang_port), 'tcp:{}:5900'.format(화면포트)], hos_e_mel='127.0.0.5') as penghubung_VALUE:
             실행인수 = Perintah()
-            실행인수[실행인수.index('-kernel') + 1] = str(인수.kernel.resolve())
+            실행인수[실행인수.index('-kernel') + 1] = str(Argumen.kernel.resolve())
             Proses_VALUE = subprocess.Popen(실행인수 + ['-display','none','-monitor','none','-serial','stdio'] + penghubung_VALUE.전달인수(),
                     stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             def 수집():
@@ -62,20 +62,20 @@ def Jalan():
             persekitaran = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def selamat_cangkerang(kata_laluan_VALUE, suruhan_VALUE, Tambah_pemasukan=()):
                 persekitaran['JKOROS_TEST_PASSWORD']=kata_laluan_VALUE
-                인수=['ssh','-v']+list(Tambah_pemasukan)+['-p',str(cangkerang_port),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
+                Argumen=['ssh','-v']+list(Tambah_pemasukan)+['-p',str(cangkerang_port),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',suruhan_VALUE]
-                ukuran=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                ukuran=subprocess.run(Argumen,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                                     env=persekitaran,start_new_session=True,timeout=50)
                 return ukuran
             ukuran=selamat_cangkerang('!' + Tetapan['ssh_password'], 'echo SHOULD_NOT_RUN')
-            (출력/'ssh-rejected.log').write_bytes(ukuran.stderr)
+            (output/'ssh-rejected.log').write_bytes(ukuran.stderr)
             assert ukuran.returncode!=0 and b'Permission denied' in ukuran.stderr and b'SHOULD_NOT_RUN' not in LOG_baris, ukuran.stderr
             lapor_VALUE['checks'].append('SSH incorrect password rejected')
             time.sleep(.5)
             ukuran=selamat_cangkerang(Tetapan['ssh_password'], 'echo SSH_NATIVE_PASS')
-            (출력/'ssh.log').write_bytes(ukuran.stderr)
-            (출력/'ssh-output.txt').write_bytes(ukuran.stdout)
+            (output/'ssh.log').write_bytes(ukuran.stderr)
+            (output/'ssh-output.txt').write_bytes(ukuran.stdout)
             assert ukuran.returncode==0 and b'SSH_NATIVE_PASS' in ukuran.stdout, (ukuran.returncode,ukuran.stdout,ukuran.stderr)
             lapor_VALUE['checks'].append('OpenSSH password authentication and native shell exec')
             assert b'cipher: aes128-ctr MAC: hmac-sha2-256' in ukuran.stderr, ukuran.stderr
@@ -83,7 +83,7 @@ def Jalan():
             print('SSH authentication / exec PASS',flush=True)
             time.sleep(.3)
             ukuran=selamat_cangkerang(Tetapan['ssh_password'], 'cd /example/java; java ContohKeluaran; cd /')
-            assert ukuran.returncode==0 and 'JAVA 출력: 안녕하세요 😀'.encode() in ukuran.stdout,ukuran.stdout
+            assert ukuran.returncode==0 and 'JAVA output: 안녕하세요 😀'.encode() in ukuran.stdout,ukuran.stdout
             lapor_VALUE['checks'].append('SSH executes EL0 Java example with UTF-8 output')
             time.sleep(.3)
             ukuran=selamat_cangkerang(Tetapan['ssh_password'], 'missing_remote_command')
@@ -91,7 +91,7 @@ def Jalan():
             lapor_VALUE['checks'].append('SSH nonzero command exit status')
             time.sleep(.3)
             ukuran=selamat_cangkerang(Tetapan['ssh_password'], 'cat /example/java/ContohTetingkap.java', ('-o', 'RekeyLimit=1K'))
-            (출력/'ssh-rekey.log').write_bytes(ukuran.stderr)
+            (output/'ssh-rekey.log').write_bytes(ukuran.stderr)
             assert ukuran.returncode==0 and 'class ContohTetingkap'.encode() in ukuran.stdout, (ukuran.returncode,ukuran.stdout,ukuran.stderr)
             assert ukuran.stderr.count(b'SSH2_MSG_NEWKEYS received')>=2, ukuran.stderr
             lapor_VALUE['checks'].append('OpenSSH rekey during native command output')
@@ -105,14 +105,14 @@ def Jalan():
                 while tayang_VALUE not in 대화기록:
                     if time.monotonic()>마감 or interaktif_sesi.poll() is not None:raise AssertionError('SSH interactive missing '+repr(tayang_VALUE)+' '+repr(bytes(대화기록)))
                     for pemasukan_VALUE,_ in pilihan_VALUE.select(.1):
-                        조각=pemasukan_VALUE.fileobj.read(4096)
-                        if 조각:대화기록.extend(조각)
+                        serpih=pemasukan_VALUE.fileobj.read(4096)
+                        if serpih:대화기록.extend(serpih)
             try:
                 대화읽기(b'shared native console')
                 interaktif_sesi.stdin.write(b'echo SSH_INTERACTIVE_PASS\r');interaktif_sesi.stdin.flush();대화읽기(b'\r\nSSH_INTERACTIVE_PASS\r\n')
                 interaktif_sesi.stdin.write(b'\x04');interaktif_sesi.stdin.flush();나머지,RALAT=interaktif_sesi.communicate(timeout=15)
                 assert interaktif_sesi.returncode==0 and b'PTY allocation request failed' not in RALAT,(interaktif_sesi.returncode,RALAT)
-                (출력/'ssh-interactive.txt').write_bytes(대화기록+나머지)
+                (output/'ssh-interactive.txt').write_bytes(대화기록+나머지)
             finally:
                 pilihan_VALUE.close()
                 if interaktif_sesi.poll() is None:interaktif_sesi.kill();interaktif_sesi.wait()
@@ -139,22 +139,22 @@ def Jalan():
             lapor_VALUE['checks'].append('VNC incorrect password rejected')
             Sambung,status_VALUE=화면인증(Tetapan['vnc_password']);assert status_VALUE==0
             with Sambung:
-                Sambung.sendall(b'\x01');초기=정확히(Sambung,24);너비,높이=struct.unpack('!HH',초기[:4]);Nama=정확히(Sambung,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Nama
-                def 화면(tokokan_langkah=0):
-                    Sambung.sendall(struct.pack('!BBHHHH',3,tokokan_langkah,0,0,너비,높이));머리=정확히(Sambung,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    lukisan_VALUE=bytearray(너비*높이*4)
+                Sambung.sendall(b'\x01');초기=정확히(Sambung,24);lebar,tinggi=struct.unpack('!HH',초기[:4]);Nama=정확히(Sambung,struct.unpack('!I',초기[20:24])[0])
+                assert (lebar,tinggi)==(640,480) and b'jkoros native'==Nama
+                def skrin(tokokan_langkah=0):
+                    Sambung.sendall(struct.pack('!BBHHHH',3,tokokan_langkah,0,0,lebar,tinggi));머리=정확히(Sambung,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    lukisan_VALUE=bytearray(lebar*tinggi*4)
                     for _ in range(수):
-                        koordinat_x,Y_koordinat,영역너비,영역높이,kaedah_mod=struct.unpack('!HHHHi',정확히(Sambung,12));assert kaedah_mod==0 and koordinat_x+영역너비<=너비 and Y_koordinat+영역높이<=높이
+                        koordinat_x,Y_koordinat,영역너비,영역높이,kaedah_mod=struct.unpack('!HHHHi',정확히(Sambung,12));assert kaedah_mod==0 and koordinat_x+영역너비<=lebar and Y_koordinat+영역높이<=tinggi
                         pel=정확히(Sambung,영역너비*영역높이*4);합계+=len(pel)
-                        for baris in range(영역높이):lukisan_VALUE[((Y_koordinat+baris)*너비+koordinat_x)*4:((Y_koordinat+baris)*너비+koordinat_x+영역너비)*4]=pel[baris*영역너비*4:(baris+1)*영역너비*4]
+                        for baris in range(영역높이):lukisan_VALUE[((Y_koordinat+baris)*lebar+koordinat_x)*4:((Y_koordinat+baris)*lebar+koordinat_x+영역너비)*4]=pel[baris*영역너비*4:(baris+1)*영역너비*4]
                     if not tokokan_langkah:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(lukisan_VALUE),'raw','BGRX').save(str(출력/'native-vnc.png'))
+                        Image.frombytes('RGB',(lebar,tinggi),bytes(lukisan_VALUE),'raw','BGRX').save(str(output/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=skrin();assert 수>0 and 합계==lebar*tinggi*4
                 lapor_VALUE['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=skrin(1);assert 합계<lebar*tinggi*4
                 lapor_VALUE['checks'].append('RFB incremental update')
                 처음=len(LOG_baris)
                 for aksara_VALUE in 'echo VNC_NATIVE_PASS\r':
@@ -162,12 +162,12 @@ def Jalan():
                     Sambung.sendall(struct.pack('!BBHI',4,1,0,simbol));Sambung.sendall(struct.pack('!BBHI',4,0,0,simbol))
                 keadaan_tunggu(b'VNC_NATIVE_PASS',처음)
                 lapor_VALUE['checks'].append('Authenticated VNC keyboard executes guest shell command')
-                def 글쇠(simbol,tekan_VALUE=1):Sambung.sendall(struct.pack('!BBHI',4,tekan_VALUE,0,simbol))
+                def kekunci(simbol,tekan_VALUE=1):Sambung.sendall(struct.pack('!BBHI',4,tekan_VALUE,0,simbol))
                 처음=len(LOG_baris)
-                for aksara_VALUE in 'echo ':글쇠(ord(aksara_VALUE))
-                글쇠(0xffc6)
-                for aksara_VALUE in 'gksrmf':글쇠(ord(aksara_VALUE))
-                글쇠(0xffc6);글쇠(0xff0d)
+                for aksara_VALUE in 'echo ':kekunci(ord(aksara_VALUE))
+                kekunci(0xffc6)
+                for aksara_VALUE in 'gksrmf':kekunci(ord(aksara_VALUE))
+                kekunci(0xffc6);kekunci(0xff0d)
                 keadaan_tunggu('\r\n한글\r\n'.encode(),처음)
                 lapor_VALUE['checks'].append('Native VNC F9 two-set Hangul composition')
                 Sambung.sendall(struct.pack('!BBHH',5,0,120,100))
@@ -179,8 +179,8 @@ def Jalan():
             Proses_VALUE.terminate()
             try: Proses_VALUE.wait(timeout=5)
             except subprocess.TimeoutExpired: Proses_VALUE.kill();Proses_VALUE.wait()
-        (출력/'serial.log').write_bytes(LOG_baris)
-        (출력/'report.json').write_text(json.dumps(lapor_VALUE,ensure_ascii=False,indent=2)+'\n')
+        (output/'serial.log').write_bytes(LOG_baris)
+        (output/'report.json').write_text(json.dumps(lapor_VALUE,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(lapor_VALUE,ensure_ascii=False,indent=2))
 
 

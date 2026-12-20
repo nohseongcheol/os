@@ -10,7 +10,7 @@ public final class แฟ้ม {
         FileInputStream สตรีม_ค่า = new FileInputStream(ชื่อ);
         try {
             byte[] 임시 = new byte[16384]; int หมายเลข = 0, ค่า;
-            while ((ค่า = สตรีม_ค่า.read()) != -1) { if (หมายเลข == 임시.length) throw new รับเข้า_ส่งออก_ข้อยกเว้น("แฟ้ม ขนาด 제한"); 임시[หมายเลข++] = (byte)ค่า; }
+            while ((ค่า = สตรีม_ค่า.read()) != -1) { if (หมายเลข == 임시.length) throw new รับเข้า_ส่งออก_ข้อยกเว้น("แฟ้ม ขนาด ขีดจํากัด"); 임시[หมายเลข++] = (byte)ค่า; }
             byte[] ผลลัพธ์ = new byte[หมายเลข]; System.arraycopy(임시, 0, ผลลัพธ์, 0, หมายเลข); return ผลลัพธ์;
         } finally { สตรีม_ค่า.close(); }
         } catch (java.io.IOException ข้อผิดพลาด) { throw แปลง_ข้อยกเว้น.รับเข้า_ส่งออก(ข้อผิดพลาด); }

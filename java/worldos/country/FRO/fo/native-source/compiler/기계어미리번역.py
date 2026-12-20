@@ -10,7 +10,7 @@ from 컴파일러 import 컴파일오류
 
 class 기계어번역기:
     def __init__(자신, 입력클래스들, 실행대상='kernel', 동적기억낱말수=262144):
-        자신.경로들 = [자료.경로 for 자료 in 입력클래스들]
+        자신.경로들 = [dáta.경로 for dáta in 입력클래스들]
         자신.실행대상 = 실행대상
         자신.동적기억낱말수 = 동적기억낱말수
 
@@ -22,8 +22,8 @@ class 기계어번역기:
             if 범용문자표기: Stýriboð.append('--ucn')
             for 지정 in 내보내기목록: Stýriboð.extend(['--export', 지정])
             Stýriboð.extend(str(경로) for 경로 in 자신.경로들)
-            결과 = subprocess.run(Stýriboð, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-            if 결과.returncode: raise 컴파일오류(결과.stderr.decode('utf-8', 'replace'))
+            úrslit = subprocess.run(Stýriboð, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            if úrslit.returncode: raise 컴파일오류(úrslit.stderr.decode('utf-8', 'replace'))
             return 결과경로.read_text()
 
 def Koyr():

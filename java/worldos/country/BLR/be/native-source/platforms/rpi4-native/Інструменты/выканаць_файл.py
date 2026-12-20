@@ -30,7 +30,7 @@ def Выканаць():
     if катэгорыя_значэнне not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         аналізатар.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(аргумент_масіў.arguments) > 7 or any(len(радок_дадзеныя.encode('utf-8')) > 255 or '\n' in радок_дадзеныя or '\r' in радок_дадзеныя for радок_дадзеныя in аргумент_масіў.arguments):
-        аналізатар.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        аналізатар.error('인수는 Максімум 7개, 각각 UTF-8 255바이트 이하입니다.')
     Параметры = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if аргумент_масіў.vnc: Параметры += ['-vnc', аргумент_масіў.vnc]
     Працэс = subprocess.Popen(Загад() + Параметры, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -64,7 +64,7 @@ def Выканаць():
         файл_Спіс = [(개수, прызначэнне_дадзеныя) for 개수, прызначэнне_дадзеныя in файл_Спіс if 개수 != Назва] + [(Назва, дадзеныя)]
         for запампоўка_імя, запампоўка_дадзеныя in файл_Спіс:
             if len(запампоўка_дадзеныя) > 16384 or len(запампоўка_імя.encode('utf-8')) > 63 or '\n' in запампоўка_імя or '\r' in запампоўка_імя:
-                raise ValueError('추가 파일의 Назва/Памер 제한 초과: ' + запампоўка_імя)
+                raise ValueError('추가 파일의 Назва/Памер Абмежаванне 초과: ' + запампоўка_імя)
             адправіць('load ' + shlex.quote(запампоўка_імя), b'hex> ')
             for 순번 in range(0, len(запампоўка_дадзеныя), 64): адправіць(запампоўка_дадзеныя[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in адправіць('.'): raise RuntimeError('upload failed: ' + запампоўка_імя)

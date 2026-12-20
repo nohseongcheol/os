@@ -21,11 +21,11 @@ int main(int 인수개수, char **ຂໍ້ພິສູດ_ລາຍຊື່) {
     확인(ຜູກ_ມັດ_ອີເມວ(종단점, (struct sockaddr *)&ໃນເຄື່ອງ_ຂອບ_ເຂດ, sizeof ໃນເຄື່ອງ_ຂອບ_ເຂດ) == 0);
     확인(통신주소읽기(종단점, (struct sockaddr *)&ໃນເຄື່ອງ_ຂອບ_ເຂດ, &ຄວາມຍາວ_ຄ່າ) == 0 && ntohs(ໃນເຄື່ອງ_ຂອບ_ເຂດ.sin_port) >= 49152);
     확인(ຜູກ_ມັດ_ອີເມວ(종단점, (struct sockaddr *)&ໃນເຄື່ອງ_ຂອບ_ເຂດ, sizeof ໃນເຄື່ອງ_ຂອບ_ເຂດ) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    확인(bind(둘째, (struct sockaddr *)&ໃນເຄື່ອງ_ຂອບ_ເຂດ, sizeof ໃນເຄື່ອງ_ຂອບ_ເຂດ) == -1 && errno == EADDRINUSE);
-    확인(close(둘째) == 0);
-    둘째 = dup(종단점);
-    확인(close(종단점) == 0); 종단점 = 둘째;
+    int ທີ່ສອງ = socket(AF_INET, SOCK_DGRAM, 0);
+    확인(bind(ທີ່ສອງ, (struct sockaddr *)&ໃນເຄື່ອງ_ຂອບ_ເຂດ, sizeof ໃນເຄື່ອງ_ຂອບ_ເຂດ) == -1 && errno == EADDRINUSE);
+    확인(close(ທີ່ສອງ) == 0);
+    ທີ່ສອງ = dup(종단점);
+    확인(close(종단점) == 0); 종단점 = ທີ່ສອງ;
     ລຸ້ນດຽວກັນ_ຄ່າ.sin_family = AF_INET; ລຸ້ນດຽວກັນ_ຄ່າ.sin_port = 망차례짧은수(ຫມາຍເລກພອດ);
     확인(ການແຈກຄໍາສັບ_ເຄືອຂ່າຍ_ອີເມວ(AF_INET, "10.0.2.2", &ລຸ້ນດຽວກັນ_ຄ່າ.sin_addr) == 1);
     struct timeval ລໍຖ້າ_ຄ່າ = {0, 200000};

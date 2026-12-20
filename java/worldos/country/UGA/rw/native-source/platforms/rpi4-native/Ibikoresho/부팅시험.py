@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""nyakuri_amakurushingiro raspi4b 부팅, UART 입력, 재실행, framebuffer 픽셀을 검사한다."""
+"""nyakuri_amakurushingiro raspi4b 부팅, UART Iyinjiza, 재실행, framebuffer 픽셀을 검사한다."""
 import hashlib
 import json
 from pathlib import Path
@@ -51,12 +51,12 @@ def ihuriro():
             with socket.socket(socket.AF_UNIX) as 화면접속자:
                 화면접속자.settimeout(5); 화면접속자.connect(str(Path(작업경로) / 'vnc.sock'))
                 def 정확한값(Ingano):
-                    결과 = b''
-                    while len(결과) < Ingano:
-                        조각 = 화면접속자.recv(Ingano - len(결과))
+                    Igisubizo = b''
+                    while len(Igisubizo) < Ingano:
+                        조각 = 화면접속자.recv(Ingano - len(Igisubizo))
                         if not 조각: raise AssertionError('VNC disconnected')
-                        결과 += 조각
-                    return 결과
+                        Igisubizo += 조각
+                    return Igisubizo
                 assert 정확한값(12) == b'RFB 003.008\n'
                 화면접속자.sendall(b'RFB 003.008\n')
                 assert 1 in 정확한값(정확한값(1)[0]); 화면접속자.sendall(b'\x01')
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             insomamabwiriza('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             igishushanyo_inzira = 출력결과 / 'java-framebuffer'; igishushanyo_inzira.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(igishushanyo_inzira), str(기준 / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(igishushanyo_inzira), str(기준 / '시험/Java/화면시험.java')])
             gukurura_Dosiye('화면시험.class', (igishushanyo_inzira / '화면시험.class').read_bytes())
-            insomamabwiriza('java 화면시험', ['화면 kiripu 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            insomamabwiriza('java 화면시험', ['Ikirahuri kiripu 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             insomamabwiriza('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as umukiriya:
                 umukiriya.settimeout(10)

@@ -8,7 +8,7 @@ def 출력(*값, 사이=" ", 끝="\n", **기존인수):
     if "end" not in 기존인수: 기존인수["end"] = 끝
     print(*값, **기존인수)
 
-정수 = int
+gehêel_getal = int
 명령인수 = 실행환경.argv
 다시시도오류 = 11
 

@@ -22,10 +22,10 @@ def চালনা():
     পার্সার_48ee4b1b=argparse.ArgumentParser();পার্সার_48ee4b1b.add_argument('--edition',type=Path);পার্সার_48ee4b1b.add_argument('--output',type=Path);পার্সার_48ee4b1b.add_argument('--poweroff-only',action='store_true');আর্গুমেন্ট_তালিকা=পার্সার_48ee4b1b.parse_args()
     প্রকল্প_মূল=Path(__file__).resolve().parents[1];সেটিংস={};নাম_সারণি={}
     if আর্গুমেন্ট_তালিকা.edition:
-        나라=আর্গুমেন্ট_তালিকা.edition.resolve();সেটিংস=json.loads((나라/'native.json').read_text());নাম_সারণি=সেটিংস['identifiers'];প্রকল্প_মূল=나라/সেটিংস['source']/সেটিংস['native']
+        দেশ=আর্গুমেন্ট_তালিকা.edition.resolve();সেটিংস=json.loads((দেশ/'native.json').read_text());নাম_সারণি=সেটিংস['identifiers'];প্রকল্প_মূল=দেশ/সেটিংস['source']/সেটিংস['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        হোস্ট=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(দেশ/'native-edition.py'),'check'])
+        হোস্ট=দেশ/'host/qemu'
         if হোস্ট.is_file():os.environ['QEMU_AARCH64']=str(হোস্ট)
     সরঞ্জামগুলি=প্রকল্প_মূল/Path(সেটিংস.get('runner','সরঞ্জামগুলি/কার্যকর_করুন_আদেশ.py')).parent
     sys.path.insert(0,str(সরঞ্জামগুলি))

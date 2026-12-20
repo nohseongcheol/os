@@ -5,10 +5,10 @@ package Francia.JFraOS.Nucleo;
 public interface hardware_VALORE {
     void seriale_output(String Contenuto_VALORE);
 
-    int 포트바이트읽기(int hardware_numero_di_porta);
+    int leggiByteDallaPorta(int hardware_numero_di_porta);
 
     void scrivere_porta_byte(int hardware_numero_di_porta, int VALORE);
 
-    void 중앙처리장치멈춤();
+    void arrestaProcessore();
 }
 

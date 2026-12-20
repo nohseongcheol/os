@@ -48,16 +48,16 @@ public final class 체계호출 {
             int boleele_Boleng = setlhopha_boleele(라);
             if (boleele_Boleng < 0) return boleele_Boleng;
             if (마 < 0 || 마 > boleele_Boleng || 마 > 1024) return -90;
-            for (int 위치 = 0; 위치 < 마; 위치++) 임시자료[위치] = 실행관리.수(라 + 4 + 위치 * 4) & 255;
+            for (int felo = 0; felo < 마; felo++) 임시자료[felo] = 실행관리.수(라 + 4 + felo * 4) & 255;
             return Neteweke_kokoanyodinepe.romela(가, 나, 다, 임시자료, 마);
         }
         if (tshupane == 12) {
             int boleele_Boleng = setlhopha_boleele(나);
             if (boleele_Boleng < 0) return boleele_Boleng;
             if (다 < 0 || 다 > 2000) return -22;
-            int 결과 = Neteweke_kokoanyodinepe.받기(가, 임시자료, boleele_Boleng < 1024 ? boleele_Boleng : 1024, 다);
-            if (결과 >= 0) for (int 위치 = 0; 위치 < 결과; 위치++) 실행관리.수쓰기(나 + 4 + 위치 * 4, 임시자료[위치]);
-            return 결과;
+            int botso = Neteweke_kokoanyodinepe.받기(가, 임시자료, boleele_Boleng < 1024 ? boleele_Boleng : 1024, 다);
+            if (botso >= 0) for (int felo = 0; felo < botso; felo++) 실행관리.수쓰기(나 + 4 + felo * 4, 임시자료[felo]);
+            return botso;
         }
         if (tshupane == 13) return Neteweke_kokoanyodinepe.tswala(가);
         if (tshupane == 14) return Neteweke_kokoanyodinepe.내주소;

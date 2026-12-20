@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 Гүйцэтгэх_команд, гэмтэл_утга/хэрэгсэл_утга 경계 시험."""
+"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 Гүйцэтгэх_команд, гэмтэл_утга/хэрэгсэл_утга хил 시험."""
 import argparse
 import hashlib
 import json
@@ -10,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from 사용자통신시험 import виртуал_компьютер, 위치
+from 사용자통신시험 import виртуал_компьютер, Байрлал
 
 
 def засварлах_утга(компьютер, Нэр, Агуулга_утга, хадгалах_утга=True):
@@ -24,13 +24,13 @@ def засварлах_утга(компьютер, Нэр, Агуулга_ут�
         компьютер.기다림('...> ', Ажиллуулах)
     Ажиллуулах = len(компьютер.бичих_мөр_6e8b375a)
     компьютер.직렬.sendall(b'.save\n' if хадгалах_утга else b'.cancel\n')
-    결과 = компьютер.기다림('jkoros> ', Ажиллуулах)
-    assert ('Saved:' if хадгалах_утга else 'Cancelled; original preserved') in 결과, 결과
+    дүн = компьютер.기다림('jkoros> ', Ажиллуулах)
+    assert ('Saved:' if хадгалах_утга else 'Cancelled; original preserved') in дүн, дүн
 
 
 def файл_хаяг():
-    결과 = subprocess.check_output(['nm', '-n', str(위치 / 'build/kernel.elf')], universal_newlines=True)
-    for Шугам in 결과.splitlines():
+    дүн = subprocess.check_output(['nm', '-n', str(Байрлал / 'build/kernel.elf')], universal_newlines=True)
+    for Шугам in дүн.splitlines():
         if Шугам.endswith(' ram_files'):
             return int(Шугам.split()[0], 16)
     raise AssertionError('ram_files symbol missing')
@@ -49,8 +49,8 @@ def 게스트파일(компьютер, зай_утга, Хэмжээ, ЗАМ):
 
 
 def 실행시험(종류):
-    компьютер = виртуал_компьютер(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, Сүлжээ_утга=False)
-    결과 = {}
+    компьютер = виртуал_компьютер(Байрлал / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, Сүлжээ_утга=False)
+    дүн = {}
     try:
         компьютер.Тушаал('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
         компьютер.Тушаал('java -version', ['class 45..52 subset; not OpenJDK', 'Exit: 0'])
@@ -98,8 +98,8 @@ def 실행시험(종류):
         компьютер.Тушаал('javac Calc.java', ['Compiled: Calc.class', 'Exit: 0'])
         기대 = ['720', '21', '0', 'true', 'false', 'true', '-2147483648', 'guest', '5', '2',
                 'sum=21', '12xfalse', 'logic=true', 'b', 'letter=b', '20']
-        출력 = компьютер.Тушаал('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
-        결과['guest_output'] = 출력
+        Хариу = компьютер.Тушаал('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
+        дүн['guest_output'] = Хариу
         оролт_Жагсаалт = компьютер.Тушаал('ls', ['Calc.class'])
         Хэмжээ = int(re.search(r'Calc\.class\s+(\d+) bytes', оролт_Жагсаалт).group(1))
         with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as лавлах_утга:
@@ -107,8 +107,8 @@ def 실행시험(종류):
             өгөгдөл = 게스트파일(компьютер, 3, Хэмжээ, ЗАМ)
             бодит_өгөгдөл = subprocess.check_output(['java', '-Xverify:all', '-cp', лавлах_утга, 'Calc', '6', 'guest'], universal_newlines=True)
             assert бодит_өгөгдөл.splitlines() == 기대, бодит_өгөгдөл
-            결과['class_sha256'] = hashlib.sha256(өгөгдөл).hexdigest()
-            결과['openjdk_output'] = бодит_өгөгдөл
+            дүн['class_sha256'] = hashlib.sha256(өгөгдөл).hexdigest()
+            дүн['openjdk_output'] = бодит_өгөгдөл
         # 실패한 засварлах_утга/컴파일은 기존 class를 보존한다.
         засварлах_утга(компьютер, 'Calc.java', 'not Java at all', хадгалах_утга=False)
         компьютер.Тушаал('javac Calc.java', ['Compiled:', 'Exit: 0'])
@@ -156,9 +156,9 @@ def 실행시험(종류):
         компьютер.Тушаал('javac Full.java', ['cannot save class: -28', 'Exit: 1'])
         компьютер.Тушаал('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in компьютер.бичих_мөр_6e8b375a.decode('utf-8', 'replace')
-        결과['serial'] = компьютер.бичих_мөр_6e8b375a.decode('utf-8', 'replace')
+        дүн['serial'] = компьютер.бичих_мөр_6e8b375a.decode('utf-8', 'replace')
         print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
-        return 결과
+        return дүн
     finally:
         компьютер.Хаах()
 
@@ -236,11 +236,11 @@ def 적재시험():
             ЗАМ = лавлах_утга / (Нэр + '.class'); ЗАМ.write_bytes(өгөгдөл)
             оролт_утга.append(Нэр + '.class=' + str(ЗАМ))
         бүлэг_утга = лавлах_утга / 'build/java-files.bin'
-        subprocess.run([sys.executable, str(위치 / 'Хэрэгслүүд/자바파일묶기.py'), '-o', str(бүлэг_утга)] + оролт_утга, check=True)
-        subprocess.run(['as', '--32', '-o', str(лавлах_утга / 'user.o'), str(위치 / '부팅/хэрэглэгч.s')], cwd=str(лавлах_утга), check=True)
+        subprocess.run([sys.executable, str(Байрлал / 'Хэрэгслүүд/자바파일묶기.py'), '-o', str(бүлэг_утга)] + оролт_утга, check=True)
+        subprocess.run(['as', '--32', '-o', str(лавлах_утга / 'user.o'), str(Байрлал / '부팅/хэрэглэгч.s')], cwd=str(лавлах_утга), check=True)
         кернел_утга = лавлах_утга / 'kernel.elf'
-        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/Холбох_Бүдүүвч.ld'), '-o', str(кернел_утга),
-                        str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(лавлах_утга / 'user.o'), str(위치 / 'build/apps.o')], check=True)
+        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(Байрлал / '부팅/Холбох_Бүдүүвч.ld'), '-o', str(кернел_утга),
+                        str(Байрлал / 'build/boot.o'), str(Байрлал / 'build/java.o'), str(лавлах_утга / 'user.o'), str(Байрлал / 'build/apps.o')], check=True)
         компьютер = виртуал_компьютер(кернел_утга, Сүлжээ_утга=False)
         try:
             компьютер.Тушаал('java Imported guest', ['from OpenJDK: 12', '\r\nu\r\n', '한글', 'Exit: 0'])
@@ -259,6 +259,6 @@ if __name__ == '__main__':
     задлан_ялгал_хийх_утга = argparse.ArgumentParser()
     задлан_ялгал_хийх_утга.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
     인수 = задлан_ялгал_хийх_утга.parse_args()
-    결과 = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
-    결과['import'] = 적재시험()
-    (위치 / 'build/자바시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n')
+    дүн = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
+    дүн['import'] = 적재시험()
+    (Байрлал / 'build/자바시험.json').write_text(json.dumps(дүн, ensure_ascii=False, indent=2) + '\n')

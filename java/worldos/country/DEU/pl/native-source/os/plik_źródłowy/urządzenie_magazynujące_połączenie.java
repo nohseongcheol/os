@@ -7,8 +7,8 @@ public final class urządzenie_magazynujące_połączenie {
         for (int INDEKS = 0; INDEKS < 4; INDEKS++) urządzenie_WARTOŚĆ.입출력바이트읽기(0x3f6);
     }
     static int 준비기다리기(boolean 자료필요) {
-        int Uruchom_2 = urządzenie_WARTOŚĆ.밀리초();
-        while (urządzenie_WARTOŚĆ.밀리초() - Uruchom_2 < 500) {
+        int Uruchom_2 = urządzenie_WARTOŚĆ.milisekunda();
+        while (urządzenie_WARTOŚĆ.milisekunda() - Uruchom_2 < 500) {
             int Stan_WARTOŚĆ = urządzenie_WARTOŚĆ.입출력바이트읽기(0x1f7);
             if (Stan_WARTOŚĆ == 0 || Stan_WARTOŚĆ == 255) return -19;
             if ((Stan_WARTOŚĆ & 128) == 0) {

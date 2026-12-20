@@ -3,7 +3,7 @@
 Ubuntu x86_64에서 프로젝트 루트의 `./pack.sh`를 실행한다.
 `dist/jkoros-source.tar.xz`, 체크섬 Kōnae, 독립 kawe_tono 가능한 `dist/unpack.sh`가 생성된다.
 원본 캐시, pūtake_rākau, kaiwhakamahi 디스크는 삭제하거나 변경하지 않는다. 압축파일은 2 GB를
-넘으면 생성에 실패한다. 출력 경로는 `./pack.sh /ara/jkoros-source.tar.xz`로 지정한다.
+넘으면 생성에 실패한다. huaputa 경로는 `./pack.sh /ara/jkoros-source.tar.xz`로 지정한다.
 
 다른 Ubuntu PC에 압축파일, `.sha256`, `unpack.sh`를 함께 전달한 Hoki_uara 실행한다.
 
@@ -24,7 +24,7 @@ SHA-256을 확인하고 ARM64 SDK/Linux kawe_tono 환경, taurima 도구와 JRE�
 `--no-prepare`는 다운로드하지 않고 소스만 검사할 때 쓰는 명시적 선택이다.
 
 Whakarite 도중 네트워크 오류가 나면 풀린 폴더에서 `./unpack.sh --prepare`를 다시 실행한다.
-기존 출력 whaiaronga_uara 위에는 압축을 풀지 않는다. 개인 수정 파일을 덮어쓰지 않으며,
+기존 huaputa whaiaronga_uara 위에는 압축을 풀지 않는다. 개인 수정 파일을 덮어쓰지 않으며,
 복원 ūnga 파일의 내용이 예상 해시와 다르면 중단한다.
 
 압축에서 `build`, `dist`, `mēhua`, `.vbox`, Python 캐시, LOG_uara, kaiwhakamahi 디스크와

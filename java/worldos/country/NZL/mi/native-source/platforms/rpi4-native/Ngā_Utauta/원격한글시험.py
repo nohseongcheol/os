@@ -88,7 +88,7 @@ def whakahaere():
             subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',matapihi,str(mēhua_raraunga/'remmina-korean.png')])
             누름값('F9','Return')
             기다리기(b'jkoros-native> ',OFFSET_uara)
-            # tūturu_raraunga Remmina의 화면 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
+            # tūturu_raraunga Remmina의 mata 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
             from PIL import Image
             tātuhi_uara=Image.open(str(mēhua_raraunga/'remmina-korean.png')).convert('RGB')
             pae_taitara=None

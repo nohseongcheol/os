@@ -8,8 +8,8 @@ import پاکِستان.JPakOS.파일체계.실행파일적재기;
 import پاکِستان.JPakOS.파일체계.파일체계;
 import پاکِستان.JPakOS.파일체계.파일정보;
 import پاکِستان.JPakOS.핵심.하드웨어;
-import پاکِستان.JPakOS.입력.입력관리자;
-import پاکِستان.JPakOS.입력.입력사건;
+import پاکِستان.JPakOS.ان_پٹ.입력관리자;
+import پاکِستان.JPakOS.ان_پٹ.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {
@@ -41,11 +41,11 @@ public final class 체계호출 {
         return 현재과정.부모식별자();
     }
 
-    public int 열기(과정 현재과정, String 이름, int 깃발) {
+    public int کھولنا(과정 현재과정, String ناو, int 깃발) {
         if (깃발 != 읽기만) {
             return -30;
         }
-        return 현재과정.파일서술자().열기(이름);
+        return 현재과정.파일서술자().کھولنا(ناو);
     }
 
     public int 읽기(과정 현재과정, int 서술자, byte[] 받을곳, int नाप) {
@@ -90,8 +90,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().지정복제(서술자, 새서술자);
     }
 
-    public int 접근가능(String 이름, int 방식) {
-        파일정보 정보 = 파일체계.정보(이름);
+    public int 접근가능(String ناو, int 방식) {
+        파일정보 정보 = 파일체계.정보(ناو);
         if (정보 == null) {
             return -2;
         }
@@ -104,8 +104,8 @@ public final class 체계호출 {
         return 0;
     }
 
-    public int 작업목록바꾸기(String 이름) {
-        return "/".equals(이름) ? 0 : -20;
+    public int 작업목록바꾸기(String ناو) {
+        return "/".equals(ناو) ? 0 : -20;
     }
 
     public String 현재작업목록(int 받을크기) {
@@ -149,7 +149,7 @@ public final class 체계호출 {
         return -22;
     }
 
-    public int 만들기(String 이름, int 권한) {
+    public int 만들기(String ناو, int 권한) {
         return -30;
     }
 
@@ -161,8 +161,8 @@ public final class 체계호출 {
         return new 체계정보("JPakOS", "JPakOS", "0.1", "Java managed kernel", "i386");
     }
 
-    public 파일정보 파일정보(String 이름) {
-        return 파일체계.정보(이름);
+    public 파일정보 파일정보(String ناو) {
+        return 파일체계.정보(ناو);
     }
 
     public 과정 과정복제(과정 부모) {
@@ -185,11 +185,11 @@ public final class 체계호출 {
         int 끝쪽 = (새끝 + 쪽관리자.쪽크기 - 1) / 쪽관리자.쪽크기;
         if (새끝 > 이전끝) {
             for (int 번호 = 첫쪽; 번호 < 끝쪽; 번호++) {
-                int 주소 = 번호 * 쪽관리자.쪽크기;
+                int ایڈریس = 번호 * 쪽관리자.쪽크기;
                 try {
-                    쪽관리.바이트읽기(현재과정.주소공간(), 주소);
-                } catch (IllegalStateException 오류) {
-                    쪽관리.쪽연결(현재과정.주소공간(), 주소, true);
+                    쪽관리.바이트읽기(현재과정.주소공간(), ایڈریس);
+                } catch (IllegalStateException نُقُص) {
+                    쪽관리.쪽연결(현재과정.주소공간(), ایڈریس, true);
                 }
             }
         }
@@ -199,8 +199,8 @@ public final class 체계호출 {
 
     public int 프로그램끝늘리기(과정 현재과정, int 증가량) {
         int 이전끝 = 현재과정.프로그램끝();
-        int 결과 = 프로그램끝(현재과정, 이전끝 + 증가량);
-        return 결과 < 0 ? 결과 : 이전끝;
+        int نتیجئ = 프로그램끝(현재과정, 이전끝 + 증가량);
+        return نتیجئ < 0 ? نتیجئ : 이전끝;
     }
 
     public int 실행(과정 현재과정, byte[] 실행파일) {
@@ -211,7 +211,7 @@ public final class 체계호출 {
         실행파일적재기.실행영상 영상;
         try {
             영상 = 적재기.검사(실행파일);
-        } catch (IllegalArgumentException 오류) {
+        } catch (IllegalArgumentException نُقُص) {
             return -8;
         }
         if (인자 == null || 환경 == null || 인자.length > 16 || 환경.length > 16) {
@@ -221,20 +221,20 @@ public final class 체계호출 {
             if ((구역.깃발() & 2) == 0 || 구역.नाप() == 0) {
                 continue;
             }
-            int 첫쪽 = 구역.주소() / 쪽관리자.쪽크기;
-            int 끝쪽 = (구역.주소() + 구역.नाप() + 쪽관리자.쪽크기 - 1) / 쪽관리자.쪽크기;
+            int 첫쪽 = 구역.ایڈریس() / 쪽관리자.쪽크기;
+            int 끝쪽 = (구역.ایڈریس() + 구역.नाप() + 쪽관리자.쪽크기 - 1) / 쪽관리자.쪽크기;
             for (int 번호 = 첫쪽; 번호 < 끝쪽; 번호++) {
-                int 주소 = 번호 * 쪽관리자.쪽크기;
+                int ایڈریس = 번호 * 쪽관리자.쪽크기;
                 try {
-                    쪽관리.바이트읽기(현재과정.주소공간(), 주소);
-                    쪽관리.범위개인쓰기(현재과정.주소공간(), 주소, 쪽관리자.쪽크기);
-                } catch (IllegalStateException 오류) {
-                    쪽관리.쪽연결(현재과정.주소공간(), 주소, true);
+                    쪽관리.바이트읽기(현재과정.주소공간(), ایڈریس);
+                    쪽관리.범위개인쓰기(현재과정.주소공간(), ایڈریس, 쪽관리자.쪽크기);
+                } catch (IllegalStateException نُقُص) {
+                    쪽관리.쪽연결(현재과정.주소공간(), ایڈریس, true);
                 }
             }
             for (int 번호 = 0; 번호 < 구역.नाप(); 번호++) {
-                byte 값 = 구역.종류() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
-                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.주소() + 번호, 값);
+                byte قئمتھ = 구역.종류() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
+                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.ایڈریس() + 번호, قئمتھ);
             }
         }
         현재과정.실행문맥설정(영상.시작주소(), 인자, 환경);

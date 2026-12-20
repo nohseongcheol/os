@@ -7,7 +7,7 @@ try:
         raise AssertionError("비어 있는 전문 대기에서 예외가 필요합니다.")
     except sistem_gabim as GABIM:
         assert GABIM.INDEX == 다시시도오류
-        assert GABIM.설명 == "sistem_operativ 작업에 실패했습니다."
+        assert GABIM.Përshkrimi == "sistem_operativ 작업에 실패했습니다."
         출력("한국어 전문 përjashtim verifikoj")
 finally:
     mbyll_rrjet(종단)

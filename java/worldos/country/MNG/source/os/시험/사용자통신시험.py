@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""бодит_өгөгдөл ring 3 ELF/хост UDP 왕복/хамгаалах_утга Алдаа/시간 제한/잘못된 ELF를 검증한다."""
+"""бодит_өгөгдөл ring 3 ELF/хост UDP 왕복/хамгаалах_утга Алдаа/Цаг Хязгаарлалт/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -12,7 +12,7 @@ import tempfile
 import threading
 import time
 
-위치 = Path(__file__).resolve().parents[1]
+Байрлал = Path(__file__).resolve().parents[1]
 
 
 class виртуал_компьютер:
@@ -36,7 +36,7 @@ class виртуал_компьютер:
             while not (직렬경로.exists() and хяналтын_төхөөрөмж_зам.exists()):
                 if self.үйл_явц_утга.poll() is not None:
                     raise AssertionError(self.үйл_явц_утга.stderr.read().decode())
-                if time.monotonic() > 끝: raise AssertionError('QEMU Ажиллуулах 시간 초과')
+                if time.monotonic() > 끝: raise AssertionError('QEMU Ажиллуулах Цаг 초과')
                 time.sleep(0.03)
             self.직렬.connect(str(직렬경로))
             self.хяналтын_төхөөрөмж_утга.connect(str(хяналтын_төхөөрөмж_зам))
@@ -47,8 +47,8 @@ class виртуал_компьютер:
             self.Хаах()
             raise
 
-    def 기다림(self, 문구, Ажиллуулах=0, 제한=15):
-        끝 = time.monotonic() + 제한
+    def 기다림(self, 문구, Ажиллуулах=0, Хязгаарлалт=15):
+        끝 = time.monotonic() + Хязгаарлалт
         while time.monotonic() < 끝:
             if 문구.encode() in self.бичих_мөр_6e8b375a[Ажиллуулах:]:
                 return self.бичих_мөр_6e8b375a[Ажиллуулах:].decode('utf-8', 'replace')
@@ -63,11 +63,11 @@ class виртуал_компьютер:
     def Тушаал(self, мөр_утга_6ca8363c, 기대):
         Ажиллуулах = len(self.бичих_мөр_6e8b375a)
         self.직렬.sendall((мөр_утга_6ca8363c + '\n').encode())
-        결과 = self.기다림('jkoros> ', Ажиллуулах)
+        дүн = self.기다림('jkoros> ', Ажиллуулах)
         for 문구 in 기대:
-            assert 문구 in 결과, (мөр_утга_6ca8363c, 문구, 결과)
-        assert 'PANIC' not in 결과, 결과
-        return 결과
+            assert 문구 in дүн, (мөр_утга_6ca8363c, 문구, дүн)
+        assert 'PANIC' not in дүн, дүн
+        return дүн
 
     def Хаах(self):
         self.직렬.close()
@@ -137,38 +137,38 @@ def 보호커널(лавлах_утга):
         negative: .long -1
         ''',
     }
-    항목들 = ['hello=' + str(위치 / 'build/apps/hello.elf')]
+    항목들 = ['hello=' + str(Байрлал / 'build/apps/hello.elf')]
     for Нэр, Агуулга_утга in 사례들.items():
         ЭХ = лавлах_утга / (Нэр + '.s')
         ЭХ.write_text('.code32\n.text\n.globl _start\n_start:\n' + Агуулга_утга +
                        '\nmovl $99,%ebx\nxorl %eax,%eax\nint $0x80\n.section .note.GNU-stack,"",@progbits\n')
         subprocess.run(['as', '--32', '-o', str(лавлах_утга / (Нэр + '.o')), str(ЭХ)], check=True)
-        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치.parent / 'compiler/хэрэглэгч_Холбох_Бүдүүвч.ld'),
+        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(Байрлал.parent / 'compiler/хэрэглэгч_Холбох_Бүдүүвч.ld'),
                         '-o', str(лавлах_утга / (Нэр + '.elf')), str(лавлах_утга / (Нэр + '.o'))], check=True)
         항목들.append(Нэр + '=' + str(лавлах_утга / (Нэр + '.elf')))
-    정상 = bytearray((위치 / 'build/apps/hello.elf').read_bytes())
+    정상 = bytearray((Байрлал / 'build/apps/hello.elf').read_bytes())
     변형들 = {}
     잘못 = bytearray(정상); 잘못[0] = 0; 변형들['badelf'] = 잘못
     잘못 = bytearray(정상); struct.pack_into('<I', 잘못, 24, 0x00100000); 변형들['badentry'] = 잘못
     잘못 = bytearray(정상); struct.pack_into('<I', 잘못, 28, 0x7fffffff); 변형들['badtable'] = 잘못
-    잘못 = bytearray(정상); 표 = struct.unpack_from('<I', 잘못, 28)[0]
-    struct.pack_into('<I', 잘못, 표 + 20, 0x7fffffff); 변형들['badsize'] = 잘못
+    잘못 = bytearray(정상); Хүснэгт = struct.unpack_from('<I', 잘못, 28)[0]
+    struct.pack_into('<I', 잘못, Хүснэгт + 20, 0x7fffffff); 변형들['badsize'] = 잘못
     for Нэр, өгөгдөл in 변형들.items():
         Файл = лавлах_утга / (Нэр + '.elf'); Файл.write_bytes(өгөгдөл)
         항목들.append(Нэр + '=' + str(Файл))
-    subprocess.run([sys.executable, str(위치 / 'Хэрэгслүүд/묶기.py'), '-o', str(лавлах_утга / 'apps.bin')] + 항목들, check=True)
+    subprocess.run([sys.executable, str(Байрлал / 'Хэрэгслүүд/묶기.py'), '-o', str(лавлах_утга / 'apps.bin')] + 항목들, check=True)
     ЭХ = лавлах_утга / 'apps.s'
     ЭХ.write_text('.section .rodata.apps,"a"\n.globl app_blob_start,app_blob_end\napp_blob_start:\n.incbin "' +
                    str(лавлах_утга / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')
     subprocess.run(['as', '--32', '-o', str(лавлах_утга / 'apps.o'), str(ЭХ)], check=True)
     кернел_утга = лавлах_утга / 'kernel.elf'
-    subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/Холбох_Бүдүүвч.ld'), '-o', str(кернел_утга),
-                    str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(위치 / 'build/user.o'), str(лавлах_утга / 'apps.o')], check=True)
+    subprocess.run(['ld', '-m', 'elf_i386', '-T', str(Байрлал / '부팅/Холбох_Бүдүүвч.ld'), '-o', str(кернел_утга),
+                    str(Байрлал / 'build/boot.o'), str(Байрлал / 'build/java.o'), str(Байрлал / 'build/user.o'), str(лавлах_утга / 'apps.o')], check=True)
     return кернел_утга
 
 
 def Гүйцэтгэх_команд():
-    결과 = {}
+    дүн = {}
     сервер_утга = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     сервер_утга.bind(('127.0.0.1', 0))
     сервер_утга.settimeout(0.1)
@@ -185,7 +185,7 @@ def Гүйцэтгэх_команд():
     일꾼.start()
     try:
         for 종류 in ('elf', 'iso'):
-            компьютер = виртуал_компьютер(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+            компьютер = виртуал_компьютер(Байрлал / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
             try:
                 компьютер.Тушаал('apps', ['hello', 'udp', 'netcheck', 'stress'])
                 компьютер.Тушаал('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
@@ -198,19 +198,19 @@ def Гүйцэтгэх_команд():
                 компьютер.Тушаал('run stress {}'.format(порт_утга), ['UDP STRESS PASS', 'Exit: 0'])
                 компьютер.Тушаал('run udp 10.0.2.2 {} drop-me'.format(порт_утга), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 компьютер.Тушаал('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                결과[종류] = компьютер.бичих_мөр_6e8b375a.decode('utf-8', 'replace')
-                print('PASS: {} хэрэглэгч ELF/ring 3/인수/UDP хост 왕복/시간 초과/бүрхүүл 복귀'.format(종류), flush=True)
+                дүн[종류] = компьютер.бичих_мөр_6e8b375a.decode('utf-8', 'replace')
+                print('PASS: {} хэрэглэгч ELF/ring 3/인수/UDP хост 왕복/Цаг 초과/бүрхүүл 복귀'.format(종류), flush=True)
             finally:
                 try: компьютер.Тушаал('net', [])
                 except Exception: pass
-                (위치 / 'build/사용자통신-last.log').write_bytes(компьютер.бичих_мөр_6e8b375a)
+                (Байрлал / 'build/사용자통신-last.log').write_bytes(компьютер.бичих_мөр_6e8b375a)
                 компьютер.Хаах()
-        компьютер = виртуал_компьютер(위치 / 'build/kernel.elf', Сүлжээ_утга=False)
+        компьютер = виртуал_компьютер(Байрлал / 'build/kernel.elf', Сүлжээ_утга=False)
         try:
             компьютер.Тушаал('net', ['NET unavailable'])
             компьютер.Тушаал('run udp 10.0.2.2 9 hello', ['UDP OPEN FAILED', 'Exit: 3'])
             компьютер.Тушаал('run hello', ['USER MODE ring 3', 'Exit: 0'])
-            결과['no_nic'] = компьютер.бичих_мөр_6e8b375a.decode()
+            дүн['no_nic'] = компьютер.бичих_мөр_6e8b375a.decode()
         finally: компьютер.Хаах()
         with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as 임시:
             компьютер = виртуал_компьютер(보호커널(Path(임시)), Сүлжээ_утга=False)
@@ -219,17 +219,17 @@ def Гүйцэтгэх_команд():
                                    ('spin', 124), ('badelf', -8), ('badentry', -8), ('badtable', -8), ('badsize', -8)]:
                     компьютер.Тушаал('run ' + Нэр, ['Exit: ' + str(төлөв_утга)])
                     компьютер.Тушаал('run hello', ['USER MODE ring 3', 'Exit: 0'])
-                결과['protection'] = компьютер.бичих_мөр_6e8b375a.decode()
-                print('PASS: хэрэглэгч санах_ой_өгөгдөл/포트 격리, 잘못된 заагч/ELF, CPU 예외, 무한 давталт_утга 제한', flush=True)
+                дүн['protection'] = компьютер.бичих_мөр_6e8b375a.decode()
+                print('PASS: хэрэглэгч санах_ой_өгөгдөл/포트 격리, 잘못된 заагч/ELF, CPU 예외, 무한 давталт_утга Хязгаарлалт', flush=True)
             finally:
-                (위치 / 'build/보호시험-last.log').write_bytes(компьютер.бичих_мөр_6e8b375a)
+                (Байрлал / 'build/보호시험-last.log').write_bytes(компьютер.бичих_мөр_6e8b375a)
                 компьютер.Хаах()
     finally:
         Гарах_програм.set()
         일꾼.join(timeout=2)
         сервер_утга.close()
-    결과['host_udp_received'] = [{'length': len(өгөгдөл), 'sha256': hashlib.sha256(өгөгдөл).hexdigest()} for өгөгдөл in 받은것]
-    (위치 / 'build/사용자통신시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    дүн['host_udp_received'] = [{'length': len(өгөгдөл), 'sha256': hashlib.sha256(өгөгдөл).hexdigest()} for өгөгдөл in 받은것]
+    (Байрлал / 'build/사용자통신시험.json').write_text(json.dumps(дүн, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

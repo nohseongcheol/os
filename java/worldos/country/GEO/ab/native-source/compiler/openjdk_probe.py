@@ -120,7 +120,7 @@ def main():
         args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
     except (ValueError, OSError, subprocess.CalledProcessError, zipfile.BadZipFile) as exc:
         p.exit(1, str(exc) + '\n')
-    print('검사 완료: {}; 자체 커널 직접 실행 불가'.format(args.output))
+    print('검사 완료: {}; 자체 агәаҭа 직접 실행 불가'.format(args.output))
     return 3 if args.require_native else 0
 
 

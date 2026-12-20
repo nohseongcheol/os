@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""real_ma_lumotlar raspi4b 부팅, UART 입력, 재실행, framebuffer 픽셀을 검사한다."""
+"""real_ma_lumotlar raspi4b 부팅, UART Kiritish, 재실행, framebuffer 픽셀을 검사한다."""
 import hashlib
 import json
 from pathlib import Path
@@ -192,7 +192,7 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             qobiq('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             chizish_yo_l = 출력결과 / 'java-framebuffer'; chizish_yo_l.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(Project_ildiz / 'dist/jkoros-native-korean.jar'), '-d', str(chizish_yo_l), str(Project_ildiz / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(Project_ildiz / 'dist/jkoros-native-korean.jar'), '-d', str(chizish_yo_l), str(Project_ildiz / '시험/Java/화면시험.java')])
             uzatmoq_Fayllar('화면시험.class', (chizish_yo_l / '화면시험.class').read_bytes())
             qobiq('java 화면시험', ['화면 klip 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             qobiq('rm 화면시험.class', [])

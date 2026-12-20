@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import Ermənistan.JArmOS.기억공간.Yaddaş_menecer;
 import Ermənistan.JArmOS.기억공간.səhifə_menecer;
-import Ermənistan.JArmOS.입력.입력사건;
+import Ermənistan.JArmOS.giriş.입력사건;
 import Ermənistan.JArmOS.작업.Proses_VALUE;
 import Ermənistan.JArmOS.체계호출.체계호출;
 import Ermənistan.JArmOS.fayl_sistemi.실행파일적재기;
@@ -19,7 +19,7 @@ import Ermənistan.JArmOS.Şəbəkə_Yığın.Şəbəkə_Alətlər;
 import Ermənistan.JArmOS.Şəbəkə_Yığın.Şəbəkə_lay;
 import Ermənistan.JArmOS.cihaz_VALUE.Saat;
 import Ermənistan.JArmOS.서술자.tapşırıq_vəziyyət_seqment;
-import Ermənistan.JArmOS.화면.simvol_displey;
+import Ermənistan.JArmOS.ekran.simvol_displey;
 import Ermənistan.JArmOS.fayl_sistemi.기본분할영역표;
 
 public final class 전체시험 {
@@ -98,7 +98,7 @@ public final class 전체시험 {
         yoxlamaq(호출.접근가능("시험", 1) == -13, "icra_etmək_əmr icazə_VALUE 거부");
         yoxlamaq(호출.istifadəçi_identifikator() == 0 && 호출.Qrup_identifikator() == 0, "사용자와 무리 identifikator_VALUE");
         yoxlamaq("/".equals(호출.현재작업목록(2)) && 호출.SWITCH_tapşırıq_siyahısı("/") == 0, "현재 작업 daxiletmə_Siyahı");
-        yoxlamaq(호출.단말인가(부모, 1), "표준 출력 단말");
+        yoxlamaq(호출.단말인가(부모, 1), "표준 çıxış 단말");
         yoxlamaq("JArmOS".equals(호출.체계정보().sistem_ad()), "əməliyyat_sistemi_VALUE msinfo32_exe");
     }
 
@@ -121,12 +121,12 @@ public final class 전체시험 {
 
         실행파일적재기.IMAGE IMAGE_VALUE = new 실행파일적재기().검사(verilənlər);
         yoxlamaq(IMAGE_VALUE.başlama_ünvanı() == 0x04001000, "ELF İcra_Et ünvan");
-        yoxlamaq(IMAGE_VALUE.구역들().size() == 1 && IMAGE_VALUE.구역들().get(0).종류() == 8, "ELF 빈 verilənlər bölmə_VALUE_366e0bfa");
+        yoxlamaq(IMAGE_VALUE.구역들().size() == 1 && IMAGE_VALUE.구역들().get(0).tip() == 8, "ELF 빈 verilənlər bölmə_VALUE_366e0bfa");
         int 서술자 = nüvə_VALUE.체계호출().Aç(nüvə_VALUE.첫과정(), "시험", 체계호출.yalnız_oxunan_bayraq);
         yoxlamaq(nüvə_VALUE.체계호출().fayl_nəzarət(nüvə_VALUE.첫과정(), 서술자, 2, 1) == 0, "icra_etmək_əmr 시 Bağla Sazlama");
         yoxlamaq(nüvə_VALUE.체계호출().icra_etmək_əmr(nüvə_VALUE.첫과정(), verilənlər, new String[] {"시험", "값"}, new String[] {"Dil=한국어"}) == 0, "ELF icra_etmək_əmr IMAGE_VALUE 적재");
         yoxlamaq(nüvə_VALUE.첫과정().실행시작주소() == 0x04001000, "icra_etmək_əmr İcra_Et ünvan 반영");
-        yoxlamaq(nüvə_VALUE.첫과정().실행인자().length == 2 && nüvə_VALUE.첫과정().환경값().length == 1, "icra_etmək_əmr 인자와 환경");
+        yoxlamaq(nüvə_VALUE.첫과정().실행인자().length == 2 && nüvə_VALUE.첫과정().환경값().length == 1, "icra_etmək_əmr 인자와 mühit");
         yoxlamaq(!nüvə_VALUE.첫과정().파일서술자().열려있음(서술자), "icra_etmək_əmr 시 서술자 Bağla");
         yoxlamaq(nüvə_VALUE.쪽관리().바이트읽기(nüvə_VALUE.첫과정().ünvan_məkan(), 0x04002000) == 0, "빈 verilənlər bölmə_VALUE_366e0bfa 영 ilkin_qiymət_vermək");
     }
@@ -136,7 +136,7 @@ public final class 전체시험 {
         nüvə_VALUE.입력관리().쥐이동(3, -2);
         입력사건 첫사건 = nüvə_VALUE.입력관리().Sonrakı_hadisə();
         입력사건 SECOND_hadisə = nüvə_VALUE.입력관리().Sonrakı_hadisə();
-        yoxlamaq(첫사건.사건종류() == 입력사건.종류.키누름, "자판 hadisə");
+        yoxlamaq(첫사건.사건종류() == 입력사건.tip.키누름, "자판 hadisə");
         yoxlamaq(SECOND_hadisə.첫째값() == 3 && SECOND_hadisə.SECOND_VALUE() == -2, "쥐 hərəkət_etdir_VALUE hadisə");
     }
 
@@ -207,9 +207,9 @@ public final class 전체시험 {
     }
 
     private static void 화면과시계시험() {
-        simvol_displey 화면 = new simvol_displey();
-        화면.출력("가나\n다");
-        yoxlamaq(화면.문자(0, 0) == '가' && 화면.문자(0, 1) == '다', "문자 화면 출력");
+        simvol_displey ekran = new simvol_displey();
+        ekran.çıxış("가나\n다");
+        yoxlamaq(ekran.문자(0, 0) == '가' && ekran.문자(0, 1) == '다', "문자 ekran çıxış");
         Saat Saat = new Saat(100);
         for (int INDEX = 0; INDEX < 10; INDEX++) {
             Saat.틱();

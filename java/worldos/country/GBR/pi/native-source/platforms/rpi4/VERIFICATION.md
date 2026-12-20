@@ -24,15 +24,15 @@ ARM64 게스트에서 직접 확인한 버전은 OpenJDK/Javac 25.0.4, Python 3.
 
 | 검사 | 실제 확인 내용 | 기록 |
 |---|---|---|
-| 호스트 컴파일러 시험 19개 | 기존 AOT 회귀 시험, `.class` 직접 입력, OpenJDK ELF 실행기, JAR 의존성, 상속·리플렉션·람다·스레드·리소스, 경로 이동, 실패 시 기존 출력 보존 | [compiler-tests.log](build/compiler-tests.log) |
-| Pi 이미지 구조 | MBR 경계, FAT 부팅 파티션, Pi 펌웨어, ARM64 커널, Pi 4 DTB, initramfs, SquashFS 및 해시 | [image.json](build/verification/image.json) |
+| 호스트 컴파일러 시험 19개 | 기존 AOT 회귀 시험, `.class` 직접 입력, OpenJDK ELF 실행기, JAR 의존성, 상속·리플렉션·람다·스레드·리소스, 경로 이동, vipatti 시 기존 출력 보존 | [compiler-tests.log](build/compiler-tests.log) |
+| Pi 이미지 구조 | MBR velā, FAT 부팅 파티션, Pi 펌웨어, ARM64 커널, Pi 4 DTB, initramfs, SquashFS 및 해시 | [image.json](build/verification/image.json) |
 | ARM64 JDK/JRE | 아카이브 해시와 ELF 아키텍처 검사, 부팅 후 두 런타임의 실제 실행 | [런타임 기록](dist/java-runtimes.json), [seed.log](build/verification/seed.log) |
 | 첫 부팅 | 읽기 전용 시스템, Java 파일·유니코드·예외·객체·스레드·HTTP/TCP·자식 프로세스, Swing, CJK·아랍어·데바나가리 글꼴, Python 파일·스레드·소켓·가상환경·pip, GCC pthread | [seed.log](build/verification/seed.log) |
-| ARM64 실행 파일 생성 | 게스트의 javac/GCC로 Java 프로그램을 ELF 실행기로 묶고 JRE를 동봉; 유효한 JAVA_HOME 없이 실행 성공 | [seed.log](build/verification/seed.log) |
+| ARM64 실행 파일 생성 | 게스트의 javac/GCC로 Java 프로그램을 ELF 실행기로 묶고 JRE를 동봉; 유효한 JAVA_HOME 없이 실행 samiddhi | [seed.log](build/verification/seed.log) |
 | 재부팅 복원 | 사용자 자료, `/etc` 설정, `/usr/local/bin` 프로그램, APK로 설치한 tree, pip 패키지, 파일 삭제 정보, 소유권, sudo, Java 실행 파일 유지 | [restore.log](build/verification/restore.log) |
 | 오프라인 홈 이동 | 기존 환경을 사용하지 않는 유지보수 부팅에서 `/user` 전체를 새 ext4 이미지에 `cp -a`로 복사 | [migrate.log](build/verification/migrate.log) |
 | 이동 후 부팅 | 새 자료 이미지로 부팅하여 재부팅 복원 항목을 다시 확인 | [migrated-restore.log](build/verification/migrated-restore.log) |
-| 정상 종료 및 자료 무결성 | 일반 부팅 3회 모두 OverlayFS/자료 장치 읽기 전용 전환 성공; 원본·복사본 ext4의 `e2fsck -fn` 종료 코드 0 | [원본 검사](build/verification/fsck-original.log), [복사본 검사](build/verification/fsck-migrated.log) |
+| 정상 종료 및 자료 무결성 | 일반 부팅 3회 모두 OverlayFS/자료 장치 읽기 전용 전환 samiddhi; 원본·복사본 ext4의 `e2fsck -fn` 종료 코드 0 | [원본 검사](build/verification/fsck-original.log), [복사본 검사](build/verification/fsck-migrated.log) |
 
 네 차례 부팅은 모두 QEMU `virt`, ARM64 Cortex-A72 TCG, RAM 2 GiB, vCPU 2개 환경에서 종료 코드 0으로 통과했다. [전체 부팅 결과와 로그 해시](build/verification/boot.json)
 

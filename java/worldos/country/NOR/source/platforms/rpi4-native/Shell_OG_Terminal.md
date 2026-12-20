@@ -22,7 +22,7 @@ QEMU Utfør_kommando 도구가 VNC 키보드/마우스를 UART 입력으로 변�
 
 ## 창과 inndata_VERDI
 
-- 640×480~1920×1080 화면에서 최대 네 개 Terminal Vindu, standardverdi 568×360(68열 × 19행)과 nyeste_VERDI 160행 보관, standardverdi ANSI 색상·markør_VERDI·slette_oppføring Prosess_VERDI_oppføring.
+- 640×480~1920×1080 화면에서 maksimum 네 개 Terminal Vindu, standardverdi 568×360(68열 × 19행)과 nyeste_VERDI 160행 보관, standardverdi ANSI 색상·markør_VERDI·slette_oppføring Prosess_VERDI_oppføring.
 - 상단 **+ New terminal** 또는 Ctrl+Shift+T로 새 창을 연다. 제목줄을 끌어 이동하고 Vindu/상단 버튼을 클릭하거나 F6으로 전환한다. 각 창의 작업 Sti·variabel_VERDI·Kommando LOG_POST·inndata_VERDI 중인 줄은 독립적이다.
 - UTF-8 한글·CJK·라틴 문자와 일부 이모지 비트맵 skrift_VERDI. 복잡한 문자 조판·결합 문자·양방향 koble_Oppsett·모든 Unicode 글리프를 보장하지 않는다.
 - 좌우 방향키/Home/End/Delete/Backspace로 명령을 편집하고 위아래 방향키로 nyeste_VERDI 16개 명령을 찾는다. 긴 명령은 inndata_VERDI 줄을 가로로 이동해 보여 주며 `<`, `>`가 숨겨진 부분을 나타낸다.
@@ -55,7 +55,7 @@ eget 처리하면 **F9**를 사용한다. Alt 단독은 bytt_MODUS 키가 아니
 
 | Kommando | klippe |
 |---|---|
-| `help`, `info` | 사용법과 구현 status_VERDI |
+| `help`, `info` | 사용법과 gjennomføring status_VERDI |
 | `pwd`, `cd [DIR]`, `ls [-l] [PATH]` | betalt_vare Sti·디렉터리/Fil oppføring_Liste; Argumenter 없는 cd는 `/` |
 | `mkdir DIR`, `rmdir DIR` | 디렉터리 한 개 åpne_oppføring/빈 디렉터리 삭제; `-p` 없음 |
 | `touch FILE`, `rm FILE...` | Fil åpne_oppføring/삭제; timestamp_VERDI msinfo32_exe 없음 |
@@ -67,7 +67,7 @@ eget 처리하면 **F9**를 사용한다. Alt 단독은 bytt_MODUS 키가 아니
 | `head [-n N] [FILE]`, `tail [-n N] [FILE]` | frontkamera_VERDI/TILBAKE_VERDI N줄, standardverdi 10줄 |
 | `tee [-a] FILE` | 표준 입력을 파일과 표준 출력에 LOG_POST |
 | `export NAME=VALUE`, `unset NAME`, `env` | Shell variabel_VERDI Innstillinger·삭제·oppføring_Liste; HOME/PWD는 Les 전용 |
-| `sh FILE`, `source FILE` | Kommando 파일을 같은 Shell 환경에서 줄별 Utfør_kommando; 최대 nesting_VERDI 3 |
+| `sh FILE`, `source FILE` | Kommando 파일을 같은 Shell 환경에서 줄별 Utfør_kommando; maksimum nesting_VERDI 3 |
 | `true`, `false`, `exit [N]` | status_VERDI 0/1; skript_VERDI 안의 exit는 betalt_vare skript_VERDI Utgang_app |
 | `history`, `clear` | Kommando LOG_POST·skjermbilde slette_oppføring |
 | `vi FILE` | EL0 vi metode_MODUS Redaktør: inndata_VERDI/Kommando MODUS_VERDI, UTF-8 flytte_VERDI_83b651b8, 검색, 삭제·kopiere_VERDI·lime_inn_SMS·되돌리기, `:w`/`:q`/`:wq` |
@@ -83,7 +83,7 @@ echo "안녕하세요" > 인사.txt
 echo "반갑습니다" >> 인사.txt
 cat < 인사.txt | grep 안녕 | tee 추림.txt | wc -l
 cp 인사.txt kopiere_VERDI.txt
-mv kopiere_VERDI.txt 새이름.txt
+mv kopiere_VERDI.txt Nytt_navn.txt
 export Navn=누리
 echo "$이름: ${PWD}"
 false && echo 건너뜀 || echo gjenopprette_status
@@ -94,17 +94,17 @@ sh Utfør_kommando.sh
 echo $?
 ```
 
-## 문법과 제한
+## 문법과 Grense
 
 작은따옴표·큰따옴표·백슬래시, `$NAME`/`${NAME}`/`$?`, ord_VERDI frontkamera_VERDI `~`, Linje 주석 `#`, 순차 Utfør_kommando `;`, vilkår Utfør_kommando `&&`/`||`, 파이프 `|`, inndata_VERDI `<`, 새 Utgang `>`, Tilføye_oppføring Utgang `>>`를 제공한다. variabel_VERDI 확장은 Argumenter 안에서 수행하며 filtype_VERDI 결과를 공백으로 prøve_på_nytt_VERDI 나누지 않는다. `export`의 값은 Shell 안에서만 공유하며 bruker ELF의 envp/getenv 환경은 아직 없다.
 
-파이프는 각 단계를 순서대로 실행하고 최대 **16384바이트**를 Neste_vare 단계로 넘긴다. 여러 프로세스가 동시에 읽고 쓰는 POSIX 파이프가 아니다. kapasitet_VERDI 초과는 feil 28과 feil_VERDI 상태를 반환하고 해당 실행을 중단한다. `<`는 EOF를 제공하며 `>`/`>>`는 stdout만 바꾼다. EL0 fd 2는 skjermbilde/UART로 출력된다. `2>` 등 번호를 붙인 리다이렉션은 거부한다. 일부 내장 명령의 진단은 stdout을 사용한다. 연결한 프로그램의 `exit N` 진단은 데이터에 섞이지 않도록 생략한다.
+파이프는 각 단계를 순서대로 실행하고 maksimum **16384바이트**를 Neste_vare 단계로 넘긴다. 여러 프로세스가 동시에 읽고 쓰는 POSIX 파이프가 아니다. kapasitet_VERDI 초과는 feil 28과 feil_VERDI 상태를 반환하고 해당 실행을 중단한다. `<`는 EOF를 제공하며 `>`/`>>`는 stdout만 바꾼다. EL0 fd 2는 skjermbilde/UART로 출력된다. `2>` 등 번호를 붙인 리다이렉션은 거부한다. 일부 내장 명령의 진단은 stdout을 사용한다. 연결한 프로그램의 `exit N` 진단은 데이터에 섞이지 않도록 생략한다.
 
 `vi`, `edit`, `load`, `gui`, `terminal`, `sh`, `source`에는 파이프와 리다이렉션을 적용할 nummer 없다. 리다이렉션 파일을 열지 못하거나 파이프 용량을 초과하면 betalt_vare 명령줄을 중단하며, 그 줄의 뒤쪽 `||` 명령도 실행하지 않는다. skript_VERDI 파일을 입력할 때 멀티라인 Sitat·이어 쓰기는 제공하지 않는다. `if`/`for`/`while`, FUNKSJON_VERDI, Kommando 치환, glob, 별칭, 백그라운드 `&`, jobs/fg/bg, 일반 프로세스·신호·PTY는 아직 없다. Bash/POSIX sh 전체 호환으로 표시하지 않는다.
 
-Fil 64개 × 각 16384바이트, 루트 외 디렉터리 15개, Fil 서술자 16개, Sti 최대 UTF-8 63바이트다. node_VERDI_6a3b6fa7/절대 경로와 `.`/`..`를 정규화하지만 tillatelse_VERDI·심볼릭 링크·마운트·디스크 영속 저장은 없다. **Fil·디렉터리·variabel_VERDI·기록의 수정 내용은 재부팅하면 사라진다.** bruker 실행도 betalt_vare Shell 경로를 사용한다. Java/Python/C++의 Fil API는 같은 RAM 저장소를 본다. `/example`의 세 Språk 예제와 설명서는 부팅할 때 원본으로 준비된다.
+Fil 64개 × 각 16384바이트, 루트 외 디렉터리 15개, Fil 서술자 16개, Sti maksimum UTF-8 63바이트다. node_VERDI_6a3b6fa7/절대 경로와 `.`/`..`를 정규화하지만 tillatelse_VERDI·심볼릭 링크·마운트·디스크 영속 저장은 없다. **Fil·디렉터리·variabel_VERDI·기록의 Endre 내용은 재부팅하면 사라진다.** bruker 실행도 betalt_vare Shell 경로를 사용한다. Java/Python/C++의 Fil API는 같은 RAM 저장소를 본다. `/example`의 세 Språk 예제와 설명서는 부팅할 때 원본으로 준비된다.
 
-한 명령줄은 4096바이트, 구문 token_VERDI 128개, Utfør_kommando Argumenter 32개, 변수는 16개(Navn 31바이트·VERDI 255바이트)까지다. bruker 프로그램에 전달하는 인수는 기존 ABI대로 최대 8개·각 255바이트다. Kommando 기록은 1024바이트 이하 줄을 nyeste_VERDI 16개까지 저장한다.
+한 명령줄은 4096바이트, 구문 token_VERDI 128개, Utfør_kommando Argumenter 32개, 변수는 16개(Navn 31바이트·VERDI 255바이트)까지다. bruker 프로그램에 전달하는 인수는 기존 ABI대로 maksimum 8개·각 255바이트다. Kommando 기록은 1024바이트 이하 줄을 nyeste_VERDI 16개까지 저장한다.
 
 ## 재현 가능한 시험
 
@@ -123,20 +123,20 @@ Shell 시험은 faktisk_data raspi4b QEMU에서 Sti·Fil·variabel_VERDI·vilkå
 ## 마우스로 Størrelse endre_VERDI
 
 네 모서리의 안쪽 8픽셀에 마우스를 대면 방향에 맞는 대각선 양방향 포인터가
-나타난다. **왼쪽 버튼을 누른 채 끌고 놓는다.** HØYRE 버튼으로는 크기가 바뀌지 않는다.
-vindu_Tittel 표시줄의 나머지 부분은 flytte_VERDI_83b651b8, HØYRE 위 X는 닫기다.
-최소 크기는 360×216이며 최대 크기는 betalt_vare skjermbilde 안에 제한된다.
-각 창의 tegn_VERDI 칸은 `(폭-24)/8`spalte_VERDI, `(높이-56)/16`행이다. `terminal size`로 조회한다.
+나타난다. **venstre 버튼을 누른 채 끌고 놓는다.** HØYRE 버튼으로는 크기가 바뀌지 않는다.
+vindu_Tittel 표시줄의 나머지 부분은 flytte_VERDI_83b651b8, HØYRE Øverst X는 닫기다.
+minimum 크기는 360×216이며 maksimum 크기는 betalt_vare skjermbilde 안에 제한된다.
+각 창의 tegn_VERDI 칸은 `(폭-24)/8`spalte_VERDI, `(høyde-56)/16`행이다. `terminal size`로 조회한다.
 
 명령줄의 inndata_VERDI·markør_VERDI·기록과 vi의 미저장 문서를 유지하며 보이는 영역을 갱신한다.
 지난 출력은 저장된 Linje 단위를 유지하고, 좁아진 창에서 가려진 열은 prøve_på_nytt_VERDI 넓히면
 볼 nummer 있다. 과거 Utgang 전체를 새 너비에 맞춰 재배열하는 기능은 아니다.
 크기를 바꾼 TILBAKE_VERDI 출력되는 글은 새 spalte_VERDI 수로 줄바꿈한다. vi는 inndata_VERDI vent_VERDI 중에도
 SVC 16의 Handling 3으로 betalt_vare Størrelse(상위 16비트 RAD_VERDI, 하위 16비트 spalte_VERDI)를 조회한다.
-interaktiv tty의 kjerne_VERDI skjermbilde Utgang 시간은 bruker 계산 기한에서 제외하며, inndata_VERDI vent_VERDI 없이
+interaktiv tty의 kjerne_VERDI skjermbilde Utgang 시간은 bruker regning 기한에서 제외하며, inndata_VERDI vent_VERDI 없이
 계산만 반복하는 bruker 프로그램의 TID_VERDI 제한은 유지한다.
 커널이 프레임버퍼에 포인터를 그리며, Remmina 중계는 ekstern_VERDI_28edcfa1 포인터를 숨겨 중복을 피한다.
 로컬 VNC 중계는 standardverdi Raw 인코딩을 사용한다.
 
-bekrefte_5fb2b747: `make test-resize` — 640×480·1920×1080에서 네 모서리, 왼쪽/HØYRE 버튼,
-최소·최대 Størrelse, peker 복원, inndata_VERDI 보존, vi Store_VERDI·계속 inndata_VERDI, 창별 크기를 확인한다.
+bekrefte_5fb2b747: `make test-resize` — 640×480·1920×1080에서 네 모서리, venstre/HØYRE 버튼,
+minimum·maksimum Størrelse, peker 복원, inndata_VERDI 보존, vi Store_VERDI·계속 inndata_VERDI, 창별 크기를 확인한다.

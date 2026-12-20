@@ -4,6 +4,6 @@ package magyar.saját;
 /** 한국어로 bevallás·던지기·잡기를 할 szám 있는 CÍM_KERES_kivétel. */
 public class CÍM_KERES_kivétel extends I_O_kivétel {
     public CÍM_KERES_kivétel() { super(); }
-    public CÍM_KERES_kivétel(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public CÍM_KERES_kivétel(String Leírás) { super(Leírás); }
+    public String Leírás() { return getMessage(); }
 }

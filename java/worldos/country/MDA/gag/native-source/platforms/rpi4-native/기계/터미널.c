@@ -52,7 +52,7 @@ static void 내용(void){
     if(보드그림범위(&가로,&세로,&폭,&길이)){
     unsigned 첫줄=(세로-터미널항목->세로좌표-36)/16,끝줄=(세로+길이-터미널항목->세로좌표-36+15)/16;
     unsigned 첫칸=(가로-터미널항목->가로좌표-12)/8,끝칸=(가로+폭-터미널항목->가로좌표-12+7)/8;
-    if(첫칸)첫칸--; /* 잘림 경계 왼쪽에서 시작한 두 칸 글자도 그린다. */
+    if(첫칸)첫칸--; /* 잘림 graniţa 왼쪽에서 시작한 두 칸 글자도 그린다. */
     for(unsigned 반환값=첫줄;반환값<끝줄;반환값++)for(unsigned 문자값=첫칸;문자값<끝칸;문자값++){
         unsigned 행위치=첫항목()-터미널항목->밀어올리기+반환값,글자=터미널항목->글자칸들[행위치%기록줄수][문자값],문자열값=터미널항목->모양들[행위치%기록줄수][문자값];
         if(넓은글자(글자)==2&&문자값+1>=터미널항목->열수)글자=' ';
@@ -251,3 +251,11 @@ void 터미널바로가기키(unsigned 누름값){if(누름값==1)만들기();if
     if(동작==3){다시그리기();return 0;}터미널항목=&창들[출력결과];if(!터미널항목->살아있음)return 0;
     if(동작==4)비우기();if(동작==5||동작==6){unsigned 이전=단추들;터미널가리킴(동작==5?8:16,0,0);단추들=이전;}return 1;
 }
+
+extern __typeof__(보드터미널) board_terminal __attribute__((alias("보드터미널")));
+extern __typeof__(터미널가리킴) terminal_pointer __attribute__((alias("터미널가리킴")));
+extern __typeof__(터미널글자그림) terminal_glyph __attribute__((alias("터미널글자그림")));
+extern __typeof__(터미널대기) terminal_pending __attribute__((alias("터미널대기")));
+extern __typeof__(터미널바로가기키) terminal_hotkey __attribute__((alias("터미널바로가기키")));
+extern __typeof__(터미널바이트) terminal_byte __attribute__((alias("터미널바이트")));
+extern __typeof__(터미널입력방식) terminal_input_mode __attribute__((alias("터미널입력방식")));

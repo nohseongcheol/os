@@ -61,9 +61,9 @@ public final class Kwara {
         Tabbatar_da(작업합[1] == 155 && 작업합[2] == 265, 23);
         단말.Yi_Rubutu("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int 세로, int 너비, int 높이, int 색) {
+    static void 사각형(int 가로, int 세로, int 너비, int 높이, int launi) {
         for (int Maɓallin_Y_Mai_tsarawa = 세로; Maɓallin_Y_Mai_tsarawa < 세로 + 높이; Maɓallin_Y_Mai_tsarawa++)
-            for (int gamayyar_x = 가로; gamayyar_x < 가로 + 너비; gamayyar_x++) 보드.화면점(gamayyar_x, Maɓallin_Y_Mai_tsarawa, 색);
+            for (int gamayyar_x = 가로; gamayyar_x < 가로 + 너비; gamayyar_x++) 보드.화면점(gamayyar_x, Maɓallin_Y_Mai_tsarawa, launi);
     }
     static void 화면() {
         if (보드.화면준비() == 0) { 단말.Yi_Rubutu("FRAMEBUFFER unavailable\n"); return; }

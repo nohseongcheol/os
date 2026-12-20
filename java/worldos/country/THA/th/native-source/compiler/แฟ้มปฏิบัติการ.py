@@ -86,7 +86,7 @@ def เปิด_รายการ(args):
         for i, p in enumerate(inputs + dependencies):
             if p.is_dir():
                 if p == output.parent or p in output.parents:
-                    raise 컴파일오류('ข้อความออก 디렉터리를 포함한 입력 디렉터리는 사용할 หมายเลข 없음')
+                    raise 컴파일오류('ข้อความออก 디렉터리를 포함한 ป้อนค่า 디렉터리는 사용할 หมายเลข 없음')
                 dest = lib / ('dependency-' + str(i))
                 shutil.copytree(str(p), str(dest), symlinks=False)
                 paths.append(str(dest.relative_to(app)))
@@ -106,7 +106,7 @@ def เปิด_รายการ(args):
                 shutil.copy2(str(p), str(dest))
                 paths.append(str(dest.relative_to(app)))
             else:
-                raise 컴파일오류('สนับสนุน_ค่า 입력: .java, .class, .jar, คลาส_ค่า/리소스 디렉터리')
+                raise 컴파일오류('สนับสนุน_ค่า ป้อนค่า: .java, .class, .jar, คลาส_ค่า/리소스 디렉터리')
             if p.is_file():
                 digests[str(p)] = hashlib.sha256(p.read_bytes()).hexdigest()
         if sources:

@@ -36,7 +36,7 @@ public final class 핵심 {
         단말.쓰기("JAVA AOT PASS int32/ref64/array/string/switch EL1\n");
     }
     public static void 작업(int 번호) {
-        // 양보 전후 지역 변수가 보존되는지 검사: 각 작업은 독립된 기계 스택을 쓴다.
+        // 양보 전후 지역 변수가 보존되는지 검사: 각 작업은 독립된 ϩⲟⲓ 스택을 쓴다.
         int 지역값 = 번호 * 100;
         for (int 반복자리 = 0; 반복자리 < 10; 반복자리++) {
             if (작업순서 % 2 + 1 != 번호) 작업오류++;
@@ -61,9 +61,9 @@ public final class 핵심 {
         확인(작업합[1] == 155 && 작업합[2] == 265, 23);
         단말.쓰기("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int 세로, int 너비, int 높이, int 색) {
+    static void 사각형(int 가로, int 세로, int ⲟⲩⲱϣⲥ, int 높이, int ⲁⲟⲩⲁⲛ) {
         for (int 세로좌표 = 세로; 세로좌표 < 세로 + 높이; 세로좌표++)
-            for (int 가로좌표 = 가로; 가로좌표 < 가로 + 너비; 가로좌표++) 보드.화면점(가로좌표, 세로좌표, 색);
+            for (int 가로좌표 = 가로; 가로좌표 < 가로 + ⲟⲩⲱϣⲥ; 가로좌표++) 보드.화면점(가로좌표, 세로좌표, ⲁⲟⲩⲁⲛ);
     }
     static void 화면() {
         if (보드.화면준비() == 0) { 단말.쓰기("FRAMEBUFFER unavailable\n"); return; }

@@ -13,7 +13,7 @@ def Loop():
     출력결과 = Project_wortel / 'build/verification/jvm'
     Klas_pad = 출력결과 / 'classes'; Klas_pad.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = Project_wortel / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((Project_wortel / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((Project_wortel / '시험/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(Klas_pad)] + [str(string_data) for string_data in 원문목록])
     시험목록 = [('객체시험', ['muur_VALUE', 'tak_VALUE', '계산가능']), ('예외시험', []), ('모음시험', []),
              ('가닥시험', ['besoekteller_VALUE', 'taak_aksie', 'draad_VALUE']), ('한글시험', []), ('통신시험', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('valideer.꾸러미시험', []), ('진입호환시험', [])]
@@ -27,7 +27,7 @@ def Loop():
             명령인수 = ['python3', str(Project_wortel / 'Nutsmiddels/uitvoer_lêer.py'), str(Klas_pad / (Naam.replace('.', '/') + '.class'))]
             if '.' in Naam: 명령인수 += ['--class-name', Naam]
             for 포함항목 in 포함인수: 명령인수 += ['--include', str(Klas_pad / (포함항목 + '.class'))]
-            if Naam == '한글소스': 명령인수[2] = str(Project_wortel / '시험/자바/한글소스.java')
+            if Naam == '한글소스': 명령인수[2] = str(Project_wortel / '시험/Java/한글소스.java')
             완료량 = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             werklik_maatreël = 완료량.stdout.decode('utf-8').replace('\r\n', '\n')
             (출력결과 / (Naam + '.log')).write_text(werklik_maatreël, encoding='utf-8')

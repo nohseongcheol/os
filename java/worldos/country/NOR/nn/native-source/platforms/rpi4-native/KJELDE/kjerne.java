@@ -61,18 +61,18 @@ public final class kjerne {
         stadfeste(oppgåve_SUM[1] == 155 && oppgåve_SUM[2] == 265, 23);
         단말.Skriv("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int vertikalvising_plassere, int 너비, int 높이, int 색) {
-        for (int Y_koordinat = vertikalvising_plassere; Y_koordinat < vertikalvising_plassere + 높이; Y_koordinat++)
-            for (int x_koordinat = 가로; x_koordinat < 가로 + 너비; x_koordinat++) Tavle.화면점(x_koordinat, Y_koordinat, 색);
+    static void rektangel(int 가로, int vertikalvising_plassere, int breidd, int høgd, int farge) {
+        for (int Y_koordinat = vertikalvising_plassere; Y_koordinat < vertikalvising_plassere + høgd; Y_koordinat++)
+            for (int x_koordinat = 가로; x_koordinat < 가로 + breidd; x_koordinat++) Tavle.화면점(x_koordinat, Y_koordinat, farge);
     }
     static void 화면() {
         if (Tavle.화면준비() == 0) { 단말.Skriv("FRAMEBUFFER unavailable\n"); return; }
-        사각형(0, 0, Tavle.화면너비(), Tavle.화면높이(), 0x302018);
-        사각형(40, 40, 560, 400, 0xefe8e2);
-        사각형(40, 40, 560, 40, 0x905020);
-        사각형(60, 110, 240, 140, 0x90b050);
-        사각형(320, 110, 260, 140, 0xd0a040);
-        사각형(60, 290, 520, 120, 0xd8d0c8);
+        rektangel(0, 0, Tavle.화면너비(), Tavle.화면높이(), 0x302018);
+        rektangel(40, 40, 560, 400, 0xefe8e2);
+        rektangel(40, 40, 560, 40, 0x905020);
+        rektangel(60, 110, 240, 140, 0x90b050);
+        rektangel(320, 110, 260, 140, 0xd0a040);
+        rektangel(60, 290, 520, 120, 0xd8d0c8);
         단말.Skriv("FRAMEBUFFER PASS "); 단말.수(Tavle.화면너비()); 단말.문자('x');
         단말.수(Tavle.화면높이()); 단말.Skriv(" RGB32 (drawing only)\n");
     }

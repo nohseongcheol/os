@@ -1,4 +1,4 @@
-"""독립된 עצמי ABI ELF64와 로더 דחייה_ערך 시험 자료를 만든다."""
+"""독립된 עצמי ABI ELF64와 로더 דחייה_ערך בדיקות 자료를 만든다."""
 import struct
 import tempfile
 from pathlib import Path
@@ -34,7 +34,7 @@ def ליצור_משתמש_חלל(בסיס_נתיב, מאגר_נתיב, מ_מהד
         כיתה_נתיב = Path(작업경로)
         לבצע_פקודה(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', כיתה_נתיב, '-sourcepath', כיתה_נתיב, '-d', כיתה_נתיב] +
-            [נתונים_עמדה for נתונים_עמדה in sorted((מאגר_נתיב / 'os/משתמש/자바').glob('*.java')) if נתונים_עמדה.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [נתונים_עמדה for נתונים_עמדה in sorted((מאגר_נתיב / 'os/משתמש/Java').glob('*.java')) if נתונים_עמדה.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         לבצע_פקודה(['sh', מאגר_נתיב / 'compiler/미리번역.sh', '--entry', 'כלי_ערך.הפעלה',
              '--profile', 'user', '--heap-words', '1048576', '-o', פלט / 'java-tools.c'] + sorted(כיתה_נתיב.glob('*.class')))
     압축해제경로 = בסיס_נתיב / 'vendor/uzlib'

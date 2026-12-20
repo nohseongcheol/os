@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tota_tshedimosetso ring 3 ELF/pinagare UDP 왕복/sireletsa_Boleng phoso/시간 제한/잘못된 ELF를 검증한다."""
+"""tota_tshedimosetso ring 3 ELF/pinagare UDP 왕복/sireletsa_Boleng phoso/nako 제한/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -12,7 +12,7 @@ import tempfile
 import threading
 import time
 
-위치 = Path(__file__).resolve().parents[1]
+felo = Path(__file__).resolve().parents[1]
 
 
 class seka_motšhine:
@@ -36,7 +36,7 @@ class seka_motšhine:
             while not (직렬경로.exists() and monithara_tsela.exists()):
                 if self.Thulaganyo_Boleng.poll() is not None:
                     raise AssertionError(self.Thulaganyo_Boleng.stderr.read().decode())
-                if time.monotonic() > 끝: raise AssertionError('QEMU dirisa 시간 초과')
+                if time.monotonic() > 끝: raise AssertionError('QEMU dirisa nako 초과')
                 time.sleep(0.03)
             self.직렬.connect(str(직렬경로))
             self.monithara_Boleng.connect(str(monithara_tsela))
@@ -63,11 +63,11 @@ class seka_motšhine:
     def Taelo(self, dikwalwa_Boleng, 기대):
         dirisa = len(self.rekota_mola)
         self.직렬.sendall((dikwalwa_Boleng + '\n').encode())
-        결과 = self.기다림('jkoros> ', dirisa)
+        botso = self.기다림('jkoros> ', dirisa)
         for 문구 in 기대:
-            assert 문구 in 결과, (dikwalwa_Boleng, 문구, 결과)
-        assert 'PANIC' not in 결과, 결과
-        return 결과
+            assert 문구 in botso, (dikwalwa_Boleng, 문구, botso)
+        assert 'PANIC' not in botso, botso
+        return botso
 
     def tswala(self):
         self.직렬.close()
@@ -137,38 +137,38 @@ def 보호커널(Lenaneofaele_Boleng):
         negative: .long -1
         ''',
     }
-    항목들 = ['hello=' + str(위치 / 'build/apps/hello.elf')]
+    항목들 = ['hello=' + str(felo / 'build/apps/hello.elf')]
     for leina, Diteng_Boleng in 사례들.items():
         Motswedi = Lenaneofaele_Boleng / (leina + '.s')
         Motswedi.write_text('.code32\n.text\n.globl _start\n_start:\n' + Diteng_Boleng +
                        '\nmovl $99,%ebx\nxorl %eax,%eax\nint $0x80\n.section .note.GNU-stack,"",@progbits\n')
         subprocess.run(['as', '--32', '-o', str(Lenaneofaele_Boleng / (leina + '.o')), str(Motswedi)], check=True)
-        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치.parent / 'compiler/modirisi_Kgokagano_Boalo.ld'),
+        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(felo.parent / 'compiler/modirisi_Kgokagano_Boalo.ld'),
                         '-o', str(Lenaneofaele_Boleng / (leina + '.elf')), str(Lenaneofaele_Boleng / (leina + '.o'))], check=True)
         항목들.append(leina + '=' + str(Lenaneofaele_Boleng / (leina + '.elf')))
-    정상 = bytearray((위치 / 'build/apps/hello.elf').read_bytes())
+    정상 = bytearray((felo / 'build/apps/hello.elf').read_bytes())
     변형들 = {}
     잘못 = bytearray(정상); 잘못[0] = 0; 변형들['badelf'] = 잘못
     잘못 = bytearray(정상); struct.pack_into('<I', 잘못, 24, 0x00100000); 변형들['badentry'] = 잘못
     잘못 = bytearray(정상); struct.pack_into('<I', 잘못, 28, 0x7fffffff); 변형들['badtable'] = 잘못
-    잘못 = bytearray(정상); 표 = struct.unpack_from('<I', 잘못, 28)[0]
-    struct.pack_into('<I', 잘못, 표 + 20, 0x7fffffff); 변형들['badsize'] = 잘못
+    잘못 = bytearray(정상); Tafole = struct.unpack_from('<I', 잘못, 28)[0]
+    struct.pack_into('<I', 잘못, Tafole + 20, 0x7fffffff); 변형들['badsize'] = 잘못
     for leina, tshedimosetso in 변형들.items():
         faele = Lenaneofaele_Boleng / (leina + '.elf'); faele.write_bytes(tshedimosetso)
         항목들.append(leina + '=' + str(faele))
-    subprocess.run([sys.executable, str(위치 / 'Thuluse/묶기.py'), '-o', str(Lenaneofaele_Boleng / 'apps.bin')] + 항목들, check=True)
+    subprocess.run([sys.executable, str(felo / 'Thuluse/묶기.py'), '-o', str(Lenaneofaele_Boleng / 'apps.bin')] + 항목들, check=True)
     Motswedi = Lenaneofaele_Boleng / 'apps.s'
     Motswedi.write_text('.section .rodata.apps,"a"\n.globl app_blob_start,app_blob_end\napp_blob_start:\n.incbin "' +
                    str(Lenaneofaele_Boleng / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')
     subprocess.run(['as', '--32', '-o', str(Lenaneofaele_Boleng / 'apps.o'), str(Motswedi)], check=True)
     Khenele_Boleng = Lenaneofaele_Boleng / 'kernel.elf'
-    subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/Kgokagano_Boalo.ld'), '-o', str(Khenele_Boleng),
-                    str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(위치 / 'build/user.o'), str(Lenaneofaele_Boleng / 'apps.o')], check=True)
+    subprocess.run(['ld', '-m', 'elf_i386', '-T', str(felo / '부팅/Kgokagano_Boalo.ld'), '-o', str(Khenele_Boleng),
+                    str(felo / 'build/boot.o'), str(felo / 'build/java.o'), str(felo / 'build/user.o'), str(Lenaneofaele_Boleng / 'apps.o')], check=True)
     return Khenele_Boleng
 
 
 def diragatsa_Taelo():
-    결과 = {}
+    botso = {}
     sefara_Boleng = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     sefara_Boleng.bind(('127.0.0.1', 0))
     sefara_Boleng.settimeout(0.1)
@@ -185,7 +185,7 @@ def diragatsa_Taelo():
     일꾼.start()
     try:
         for 종류 in ('elf', 'iso'):
-            motšhine = seka_motšhine(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+            motšhine = seka_motšhine(felo / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
             try:
                 motšhine.Taelo('apps', ['hello', 'udp', 'netcheck', 'stress'])
                 motšhine.Taelo('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
@@ -198,19 +198,19 @@ def diragatsa_Taelo():
                 motšhine.Taelo('run stress {}'.format(gorogisetsa_Boleng), ['UDP STRESS PASS', 'Exit: 0'])
                 motšhine.Taelo('run udp 10.0.2.2 {} drop-me'.format(gorogisetsa_Boleng), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 motšhine.Taelo('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                결과[종류] = motšhine.rekota_mola.decode('utf-8', 'replace')
-                print('PASS: {} modirisi ELF/ring 3/인수/UDP pinagare 왕복/시간 초과/setlhalosataelo 복귀'.format(종류), flush=True)
+                botso[종류] = motšhine.rekota_mola.decode('utf-8', 'replace')
+                print('PASS: {} modirisi ELF/ring 3/인수/UDP pinagare 왕복/nako 초과/setlhalosataelo 복귀'.format(종류), flush=True)
             finally:
                 try: motšhine.Taelo('net', [])
                 except Exception: pass
-                (위치 / 'build/사용자통신-last.log').write_bytes(motšhine.rekota_mola)
+                (felo / 'build/사용자통신-last.log').write_bytes(motšhine.rekota_mola)
                 motšhine.tswala()
-        motšhine = seka_motšhine(위치 / 'build/kernel.elf', Neteweke_Boleng=False)
+        motšhine = seka_motšhine(felo / 'build/kernel.elf', Neteweke_Boleng=False)
         try:
             motšhine.Taelo('net', ['NET unavailable'])
             motšhine.Taelo('run udp 10.0.2.2 9 hello', ['UDP OPEN FAILED', 'Exit: 3'])
             motšhine.Taelo('run hello', ['USER MODE ring 3', 'Exit: 0'])
-            결과['no_nic'] = motšhine.rekota_mola.decode()
+            botso['no_nic'] = motšhine.rekota_mola.decode()
         finally: motšhine.tswala()
         with tempfile.TemporaryDirectory(prefix='jkoros-protection-test-') as 임시:
             motšhine = seka_motšhine(보호커널(Path(임시)), Neteweke_Boleng=False)
@@ -219,17 +219,17 @@ def diragatsa_Taelo():
                                    ('spin', 124), ('badelf', -8), ('badentry', -8), ('badtable', -8), ('badsize', -8)]:
                     motšhine.Taelo('run ' + leina, ['Exit: ' + str(kemo_Boleng)])
                     motšhine.Taelo('run hello', ['USER MODE ring 3', 'Exit: 0'])
-                결과['protection'] = motšhine.rekota_mola.decode()
+                botso['protection'] = motšhine.rekota_mola.decode()
                 print('PASS: modirisi memori_tshedimosetso/포트 격리, 잘못된 sesupi/ELF, CPU 예외, 무한 poeletso_Boleng 제한', flush=True)
             finally:
-                (위치 / 'build/보호시험-last.log').write_bytes(motšhine.rekota_mola)
+                (felo / 'build/보호시험-last.log').write_bytes(motšhine.rekota_mola)
                 motšhine.tswala()
     finally:
         tswaya_Tiriso.set()
         일꾼.join(timeout=2)
         sefara_Boleng.close()
-    결과['host_udp_received'] = [{'length': len(tshedimosetso), 'sha256': hashlib.sha256(tshedimosetso).hexdigest()} for tshedimosetso in 받은것]
-    (위치 / 'build/사용자통신시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    botso['host_udp_received'] = [{'length': len(tshedimosetso), 'sha256': hashlib.sha256(tshedimosetso).hexdigest()} for tshedimosetso in 받은것]
+    (felo / 'build/사용자통신시험.json').write_text(json.dumps(botso, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

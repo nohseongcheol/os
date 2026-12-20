@@ -55,9 +55,9 @@ public final class 체계호출 {
             int 길이 = 배열길이(나);
             if (길이 < 0) return 길이;
             if (다 < 0 || 다 > 2000) return -22;
-            int 결과 = 통신망.받기(가, 임시자료, 길이 < 1024 ? 길이 : 1024, 다);
-            if (결과 >= 0) for (int 위치 = 0; 위치 < 결과; 위치++) 실행관리.수쓰기(나 + 4 + 위치 * 4, 임시자료[위치]);
-            return 결과;
+            int resultaat = 통신망.받기(가, 임시자료, 길이 < 1024 ? 길이 : 1024, 다);
+            if (resultaat >= 0) for (int 위치 = 0; 위치 < resultaat; 위치++) 실행관리.수쓰기(나 + 4 + 위치 * 4, 임시자료[위치]);
+            return resultaat;
         }
         if (번호 == 13) return 통신망.닫기(가);
         if (번호 == 14) return 통신망.내주소;

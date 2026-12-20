@@ -25,15 +25,15 @@ def لکو_لاگ(راههه, ڪوائف):
 
 def پڙتال_ڪريو_راههه(راههه):
     if not isinstance(راههه, str) or not راههه.endswith(".py"):
-        raise ValueError("Python 소스만 설치할 수 있습니다.")
+        raise ValueError("Python 소스만 설치할 عَدَدُ 있습니다.")
     if any(부분 in ("", ".", "..") or 부분.startswith(".") for 부분 in راههه.split("/")):
         raise ValueError("허용하지 않는 بنڊل راههه")
     if "\\" in راههه or any(ord(ڪريڪٽر_قدر) < 32 or ord(ڪريڪٽر_قدر) == 127 for ڪريڪٽر_قدر in راههه):
         raise ValueError("잘못된 راههه 문자")
-    결과 = "/lib/" + راههه
-    if len(결과.encode("utf-8")) > 63 or راههه in ("한국어.py", "بنڊل.py"):
+    نتيجو = "/lib/" + راههه
+    if len(نتيجو.encode("utf-8")) > 63 or راههه in ("한국어.py", "بنڊل.py"):
         raise ValueError("بنڊل 경로가 너무 길거나 طئي_ٿيل_ملهه 라이브러리와 겹칩니다.")
-    return 결과
+    return نتيجو
 
 
 class 수신흐름:
@@ -46,7 +46,7 @@ class 수신흐름:
         ڪوائف = bytearray()
         while len(ڪوائف) < لمبائي_قدر:
             if آپريٽنگ_سسٽم.ticks_ms() - 자신.هلائڻ > 90000:
-                raise ValueError("بنڊل 중계 جواب_ڏيو 시간 초과")
+                raise ValueError("بنڊل 중계 جواب_ڏيو وقت 초과")
             if not 자신.남은자료:
                 try:
                     자신.남은자료 = آپريٽنگ_سسٽم.tcp_read(자신.종단, 512)
@@ -90,7 +90,7 @@ def ڊائونلوڊ(요청, 접속번호):
                     raise
                 آپريٽنگ_سسٽم.sleep_ms(10)
                 if آپريٽنگ_سسٽم.ticks_ms() - هلائڻ > 10000:
-                    raise ValueError("بنڊل 요청 منتقلي_قدر 시간 초과")
+                    raise ValueError("بنڊل 요청 منتقلي_قدر وقت 초과")
         اسٽريم_قدر = 수신흐름(종단)
         머리 = اسٽريم_قدر.정확히읽기(8)
         if 머리[:4] != b"JKP1":
@@ -148,13 +148,13 @@ def نصب_ڪريو_قدر(요청, 접속번호):
     try:
         for راههه, ڪوائف in 파일들.items():
             부분들 = راههه.split("/")
-            for 수 in range(2, len(부분들)):
-                ڊائريڪٽري_قدر = "/".join(부분들[:수])
-                종류 = آپريٽنگ_سسٽم.path_kind(ڊائريڪٽري_قدر)
-                if 종류 == 0:
+            for عَدَدُ in range(2, len(부분들)):
+                ڊائريڪٽري_قدر = "/".join(부분들[:عَدَدُ])
+                قسم = آپريٽنگ_سسٽم.path_kind(ڊائريڪٽري_قدر)
+                if قسم == 0:
                     آپريٽنگ_سسٽم.mkdir(ڊائريڪٽري_قدر)
                     만든폴더.append(ڊائريڪٽري_قدر)
-                elif 종류 != 2:
+                elif قسم != 2:
                     raise ValueError("ڊائريڪٽري_قدر 경로에 파일이 있습니다: " + ڊائريڪٽري_قدر)
             만든파일.append(راههه)
             لکو_لاگ(راههه, ڪوائف)

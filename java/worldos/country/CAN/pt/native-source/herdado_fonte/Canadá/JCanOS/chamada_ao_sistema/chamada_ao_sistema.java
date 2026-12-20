@@ -2,8 +2,8 @@
 package Canadá.JCanOS.chamada_ao_sistema;
 
 import Canadá.JCanOS.Memória_região.Gerenciador_de_Páginas;
-import Canadá.JCanOS.작업.Processo_VALOR;
-import Canadá.JCanOS.작업.Agendador;
+import Canadá.JCanOS.Tarefas.Processo_VALOR;
+import Canadá.JCanOS.Tarefas.Agendador;
 import Canadá.JCanOS.sistema_de_arquivos.executável_carregador;
 import Canadá.JCanOS.sistema_de_arquivos.sistema_de_arquivos;
 import Canadá.JCanOS.sistema_de_arquivos.Arquivo_informações;
@@ -19,18 +19,18 @@ public final class chamada_ao_sistema {
     public static final int PROCURAR_entrada_encerrar = 2;
 
     private final sistema_de_arquivos sistema_de_arquivos;
-    private final Gerenciador_de_Páginas 쪽관리;
+    private final Gerenciador_de_Páginas gestãoDePáginas;
     private final Agendador Agendador;
     private final executável_carregador carregador = new executável_carregador();
     private final hardware_VALOR celular_VALOR;
-    private final entrada_gerente 입력관리;
+    private final entrada_gerente GestãoDeEntrada;
 
-    public chamada_ao_sistema(sistema_de_arquivos sistema_de_arquivos, Gerenciador_de_Páginas 쪽관리, Agendador Agendador, hardware_VALOR celular_VALOR, entrada_gerente 입력관리) {
+    public chamada_ao_sistema(sistema_de_arquivos sistema_de_arquivos, Gerenciador_de_Páginas gestãoDePáginas, Agendador Agendador, hardware_VALOR celular_VALOR, entrada_gerente GestãoDeEntrada) {
         this.sistema_de_arquivos = sistema_de_arquivos;
-        this.쪽관리 = 쪽관리;
+        this.gestãoDePáginas = gestãoDePáginas;
         this.Agendador = Agendador;
         this.celular_VALOR = celular_VALOR;
-        this.입력관리 = 입력관리;
+        this.GestãoDeEntrada = GestãoDeEntrada;
     }
 
     public int Processo_identificador(Processo_VALOR em_dia_Processo) {
@@ -53,11 +53,11 @@ public final class chamada_ao_sistema {
             if (Tamanho <= 0 || receber_destino.length == 0) {
                 return 0;
             }
-            entrada_Evento Evento = 입력관리.Avançar_Evento();
+            entrada_Evento Evento = GestãoDeEntrada.Avançar_Evento();
             if (Evento == null || Evento.tipo_de_evento() != entrada_Evento.Tipo_VALOR.Chave_inoperante) {
                 return -11;
             }
-            receber_destino[0] = (byte) Evento.첫째값();
+            receber_destino[0] = (byte) Evento.primeiroValor();
             return 1;
         }
         return em_dia_Processo.Arquivo_descritor().Leitura(descritor_entrada, receber_destino, Tamanho);
@@ -70,7 +70,7 @@ public final class chamada_ao_sistema {
         if (Tamanho < 0 || Tamanho > dados.length) {
             return -22;
         }
-        celular_VALOR.직렬출력(new String(dados, 0, Tamanho, java.nio.charset.StandardCharsets.UTF_8));
+        celular_VALOR.saídaSérie(new String(dados, 0, Tamanho, java.nio.charset.StandardCharsets.UTF_8));
         return Tamanho;
     }
 
@@ -78,19 +78,19 @@ public final class chamada_ao_sistema {
         return em_dia_Processo.Arquivo_descritor().Fechar(descritor_entrada);
     }
 
-    public int mover_cargo(Processo_VALOR em_dia_Processo, int descritor_entrada, int 거리, int ação_raiz) {
-        return em_dia_Processo.Arquivo_descritor().mover_cargo(descritor_entrada, 거리, ação_raiz);
+    public int mover_cargo(Processo_VALOR em_dia_Processo, int descritor_entrada, int valorDaDistância, int ação_raiz) {
+        return em_dia_Processo.Arquivo_descritor().mover_cargo(descritor_entrada, valorDaDistância, ação_raiz);
     }
 
     public int Duplicar_descritor(Processo_VALOR em_dia_Processo, int descritor_entrada) {
-        return em_dia_Processo.Arquivo_descritor().복제서술자(descritor_entrada, 0);
+        return em_dia_Processo.Arquivo_descritor().descritorClonado(descritor_entrada, 0);
     }
 
-    public int 지정서술자복제(Processo_VALOR em_dia_Processo, int descritor_entrada, int 새서술자) {
-        return em_dia_Processo.Arquivo_descritor().지정복제(descritor_entrada, 새서술자);
+    public int duplicarDescritorNaPosição(Processo_VALOR em_dia_Processo, int descritor_entrada, int novoDescritor) {
+        return em_dia_Processo.Arquivo_descritor().duplicarNaPosição(descritor_entrada, novoDescritor);
     }
 
-    public int 접근가능(String Nome, int método_MODO) {
+    public int temAcesso(String Nome, int método_MODO) {
         Arquivo_informações msinfo32_exe = sistema_de_arquivos.msinfo32_exe(Nome);
         if (msinfo32_exe == null) {
             return -2;
@@ -121,7 +121,7 @@ public final class chamada_ao_sistema {
         return em_dia_Processo.Arquivo_descritor().msinfo32_exe(descritor_entrada) == null ? -9 : 0;
     }
 
-    public void 모두동기화() {
+    public void sincronizarTudo() {
         // em_dia_item 파일체계는 Leitura 전용이어서 밀어낼 자료가 없다.
     }
 
@@ -132,13 +132,13 @@ public final class chamada_ao_sistema {
 
     public int controlo_de_ficheiro(Processo_VALOR em_dia_Processo, int descritor_entrada, int comando, int parâmetro_argumento) {
         if (comando == 0) {
-            return em_dia_Processo.Arquivo_descritor().복제서술자(descritor_entrada, parâmetro_argumento);
+            return em_dia_Processo.Arquivo_descritor().descritorClonado(descritor_entrada, parâmetro_argumento);
         }
         if (comando == 1) {
-            return em_dia_Processo.Arquivo_descritor().실행시닫기값(descritor_entrada);
+            return em_dia_Processo.Arquivo_descritor().valorDeFechoAoExecutar(descritor_entrada);
         }
         if (comando == 2) {
-            return em_dia_Processo.Arquivo_descritor().실행시닫기설정(descritor_entrada, (parâmetro_argumento & 1) != 0);
+            return em_dia_Processo.Arquivo_descritor().ativarFechoAoExecutar(descritor_entrada, (parâmetro_argumento & 1) != 0);
         }
         if (comando == 3) {
             return em_dia_Processo.Arquivo_descritor().msinfo32_exe(descritor_entrada) == null ? -9 : somente_leitura_sinalizar;
@@ -169,35 +169,35 @@ public final class chamada_ao_sistema {
         return Agendador.clone_VALOR(pai_VALOR);
     }
 
-    public int 자식기다리기(Processo_VALOR pai_VALOR, int filho_identificador, boolean 기다리지않음) {
-        return Agendador.자식기다리기(pai_VALOR, filho_identificador, 기다리지않음);
+    public int aguardarPeloProcessoFilho(Processo_VALOR pai_VALOR, int filho_identificador, boolean semBloqueio) {
+        return Agendador.aguardarPeloProcessoFilho(pai_VALOR, filho_identificador, semBloqueio);
     }
 
-    public int app_intervalo(Processo_VALOR em_dia_Processo, int 새끝) {
+    public int app_intervalo(Processo_VALOR em_dia_Processo, int novoFim) {
         int Anterior_encerrar = em_dia_Processo.app_intervalo();
-        if (새끝 == 0) {
+        if (novoFim == 0) {
             return Anterior_encerrar;
         }
-        if (새끝 < 0x06000000 || 새끝 > 0x07000000) {
+        if (novoFim < 0x06000000 || novoFim > 0x07000000) {
             return -12;
         }
-        int 첫쪽 = Anterior_encerrar / Gerenciador_de_Páginas.tamanho_da_página;
-        int 끝쪽 = (새끝 + Gerenciador_de_Páginas.tamanho_da_página - 1) / Gerenciador_de_Páginas.tamanho_da_página;
-        if (새끝 > Anterior_encerrar) {
-            for (int ÍNDICE = 첫쪽; ÍNDICE < 끝쪽; ÍNDICE++) {
+        int primeiraPágina = Anterior_encerrar / Gerenciador_de_Páginas.tamanho_da_página;
+        int últimaPágina = (novoFim + Gerenciador_de_Páginas.tamanho_da_página - 1) / Gerenciador_de_Páginas.tamanho_da_página;
+        if (novoFim > Anterior_encerrar) {
+            for (int ÍNDICE = primeiraPágina; ÍNDICE < últimaPágina; ÍNDICE++) {
                 int Endereço = ÍNDICE * Gerenciador_de_Páginas.tamanho_da_página;
                 try {
-                    쪽관리.leitura_byte_VALOR(em_dia_Processo.espaço_de_endereço(), Endereço);
+                    gestãoDePáginas.leitura_byte_VALOR(em_dia_Processo.espaço_de_endereço(), Endereço);
                 } catch (IllegalStateException erro) {
-                    쪽관리.MAP_página(em_dia_Processo.espaço_de_endereço(), Endereço, true);
+                    gestãoDePáginas.MAP_página(em_dia_Processo.espaço_de_endereço(), Endereço, true);
                 }
             }
         }
-        em_dia_Processo.set_app_intervalo(새끝);
-        return 새끝;
+        em_dia_Processo.set_app_intervalo(novoFim);
+        return novoFim;
     }
 
-    public int 프로그램끝늘리기(Processo_VALOR em_dia_Processo, int incremento_valor) {
+    public int aumentarLimiteDoSegmentoDeDados(Processo_VALOR em_dia_Processo, int incremento_valor) {
         int Anterior_encerrar = em_dia_Processo.app_intervalo();
         int resultado = app_intervalo(em_dia_Processo, Anterior_encerrar + incremento_valor);
         return resultado < 0 ? resultado : Anterior_encerrar;
@@ -210,35 +210,35 @@ public final class chamada_ao_sistema {
     public int Executar_comando(Processo_VALOR em_dia_Processo, byte[] executável, String[] parâmetro_argumento, String[] ambiente) {
         executável_carregador.foto foto_VALOR;
         try {
-            foto_VALOR = carregador.검사(executável);
+            foto_VALOR = carregador.Verificações(executável);
         } catch (IllegalArgumentException erro) {
             return -8;
         }
         if (parâmetro_argumento == null || ambiente == null || parâmetro_argumento.length > 16 || ambiente.length > 16) {
             return -7;
         }
-        for (executável_carregador.seção_VALOR seção_VALOR : foto_VALOR.구역들()) {
+        for (executável_carregador.seção_VALOR seção_VALOR : foto_VALOR.listaDeSecções()) {
             if ((seção_VALOR.sinalizar_VALOR() & 2) == 0 || seção_VALOR.Tamanho() == 0) {
                 continue;
             }
-            int 첫쪽 = seção_VALOR.Endereço() / Gerenciador_de_Páginas.tamanho_da_página;
-            int 끝쪽 = (seção_VALOR.Endereço() + seção_VALOR.Tamanho() + Gerenciador_de_Páginas.tamanho_da_página - 1) / Gerenciador_de_Páginas.tamanho_da_página;
-            for (int ÍNDICE = 첫쪽; ÍNDICE < 끝쪽; ÍNDICE++) {
+            int primeiraPágina = seção_VALOR.Endereço() / Gerenciador_de_Páginas.tamanho_da_página;
+            int últimaPágina = (seção_VALOR.Endereço() + seção_VALOR.Tamanho() + Gerenciador_de_Páginas.tamanho_da_página - 1) / Gerenciador_de_Páginas.tamanho_da_página;
+            for (int ÍNDICE = primeiraPágina; ÍNDICE < últimaPágina; ÍNDICE++) {
                 int Endereço = ÍNDICE * Gerenciador_de_Páginas.tamanho_da_página;
                 try {
-                    쪽관리.leitura_byte_VALOR(em_dia_Processo.espaço_de_endereço(), Endereço);
-                    쪽관리.Bloqueado_alcance_gravar(em_dia_Processo.espaço_de_endereço(), Endereço, Gerenciador_de_Páginas.tamanho_da_página);
+                    gestãoDePáginas.leitura_byte_VALOR(em_dia_Processo.espaço_de_endereço(), Endereço);
+                    gestãoDePáginas.Bloqueado_alcance_gravar(em_dia_Processo.espaço_de_endereço(), Endereço, Gerenciador_de_Páginas.tamanho_da_página);
                 } catch (IllegalStateException erro) {
-                    쪽관리.MAP_página(em_dia_Processo.espaço_de_endereço(), Endereço, true);
+                    gestãoDePáginas.MAP_página(em_dia_Processo.espaço_de_endereço(), Endereço, true);
                 }
             }
             for (int ÍNDICE = 0; ÍNDICE < seção_VALOR.Tamanho(); ÍNDICE++) {
                 byte VALOR = seção_VALOR.Tipo_VALOR() == 8 ? 0 : executável[seção_VALOR.Arquivo_cargo_2aa21a9a() + ÍNDICE];
-                쪽관리.gravar_byte_VALOR(em_dia_Processo.espaço_de_endereço(), seção_VALOR.Endereço() + ÍNDICE, VALOR);
+                gestãoDePáginas.gravar_byte_VALOR(em_dia_Processo.espaço_de_endereço(), seção_VALOR.Endereço() + ÍNDICE, VALOR);
             }
         }
         em_dia_Processo.set_contexto(foto_VALOR.START_email(), parâmetro_argumento, ambiente);
-        em_dia_Processo.Arquivo_descritor().실행시닫기();
+        em_dia_Processo.Arquivo_descritor().fecharAoExecutar();
         return 0;
     }
 

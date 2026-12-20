@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배포 묶음에서 libassh/TinyCC를 교체하고 자체 커널을 다시 연결한다."""
+"""Banaketa 묶음에서 libassh/TinyCC를 교체하고 자체 커널을 다시 연결한다."""
 import argparse
 import hashlib
 import json
@@ -19,7 +19,7 @@ def exekutatu_komando(Word_SMS):
 def Exekutatu_2():
     analizatzaile_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     analizatzaile_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 egiaztatu')
-    analizatzaile_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
+    analizatzaile_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 Aldatu·컴파일한 libassh.a 사용')
     analizatzaile_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     analizatzaile_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     Argumentuak = analizatzaile_48ee4b1b.parse_args()

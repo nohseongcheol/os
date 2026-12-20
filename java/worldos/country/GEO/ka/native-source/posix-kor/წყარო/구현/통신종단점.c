@@ -2,26 +2,26 @@
 #include <errno.h>
 #include "호출경계.h"
 
-int socket(int 주소체계, int 통신종류, int 규약번호) {
+int 통신종단점만들기(int 주소체계, int 통신종류, int 규약번호) {
     return 호출결과(jkoros_syscall(41, 주소체계, 통신종류, 규약번호, 0, 0));
 }
-int bind(int 파일서술자, const struct sockaddr *მისამართი, socklen_t მისამართი_სიგრძე) {
+int მიბმა_მისამართი(int 파일서술자, const struct sockaddr *მისამართი, socklen_t მისამართი_სიგრძე) {
     return 호출결과(jkoros_syscall(42, 파일서술자, (int)მისამართი, მისამართი_სიგრძე, 0, 0));
 }
-ssize_t sendto(int 파일서술자, const void *მონაცემები, size_t 바이트수, int პარამეტრები,
+ssize_t 자료전문보내기(int 파일서술자, const void *მონაცემები, size_t 바이트수, int პარამეტრები,
                const struct sockaddr *მისამართი, socklen_t მისამართი_სიგრძე) {
     int 요청[2] = {(int)მისამართი, მისამართი_სიგრძე};
     return 호출결과(jkoros_syscall(43, 파일서술자, (int)მონაცემები, 바이트수, პარამეტრები, (int)요청));
 }
-ssize_t recvfrom(int 파일서술자, void *მონაცემები, size_t 바이트수, int პარამეტრები,
+ssize_t 자료전문받기(int 파일서술자, void *მონაცემები, size_t 바이트수, int პარამეტრები,
                  struct sockaddr *მისამართი, socklen_t *მისამართი_სიგრძე) {
     int 요청[2] = {(int)მისამართი, (int)მისამართი_სიგრძე};
     return 호출결과(jkoros_syscall(44, 파일서술자, (int)მონაცემები, 바이트수, პარამეტრები, (int)요청));
 }
-int getsockname(int 파일서술자, struct sockaddr *მისამართი, socklen_t *მისამართი_სიგრძე) {
+int 통신주소읽기(int 파일서술자, struct sockaddr *მისამართი, socklen_t *მისამართი_სიგრძე) {
     return 호출결과(jkoros_syscall(45, 파일서술자, (int)მისამართი, (int)მისამართი_სიგრძე, 0, 0));
 }
-int setsockopt(int 파일서술자, int შრე_მნიშვნელობა, int პარამეტრები_სახელი, const void *მნიშვნელობა, socklen_t მნიშვნელობა_სიგრძე) {
+int შეცვლა_ქსელი_პარამეტრები(int 파일서술자, int შრე_მნიშვნელობა, int პარამეტრები_სახელი, const void *მნიშვნელობა, socklen_t მნიშვნელობა_სიგრძე) {
     if (შრე_მნიშვნელობა != SOL_SOCKET || პარამეტრები_სახელი != SO_RCVTIMEO) { errno = ENOPROTOOPT; return -1; }
     if (!მნიშვნელობა) { errno = EFAULT; return -1; }
     if (მნიშვნელობა_სიგრძე != sizeof(struct timeval)) { errno = EINVAL; return -1; }
@@ -29,16 +29,16 @@ int setsockopt(int 파일서술자, int შრე_მნიშვნელობ
     if (დრო_მნიშვნელობა->tv_sec < 0 || დრო_მნიშვნელობა->tv_sec > 2 || დრო_მნიშვნელობა->tv_usec < 0 || დრო_მნიშვნელობა->tv_usec >= 1000000) {
         errno = EINVAL; return -1;
     }
-    int 밀리초 = დრო_მნიშვნელობა->tv_sec * 1000 + (დრო_მნიშვნელობა->tv_usec + 999) / 1000;
-    return 호출결과(jkoros_syscall(46, 파일서술자, 밀리초, 0, 0, 0));
+    int მილიწამი = დრო_მნიშვნელობა->tv_sec * 1000 + (დრო_მნიშვნელობა->tv_usec + 999) / 1000;
+    return 호출결과(jkoros_syscall(46, 파일서술자, მილიწამი, 0, 0, 0));
 }
-uint16_t htons(uint16_t მნიშვნელობა) { return (მნიშვნელობა << 8) | (მნიშვნელობა >> 8); }
-uint16_t ntohs(uint16_t მნიშვნელობა) { return htons(მნიშვნელობა); }
-uint32_t htonl(uint32_t მნიშვნელობა) {
+uint16_t 망차례짧은수(uint16_t მნიშვნელობა) { return (მნიშვნელობა << 8) | (მნიშვნელობა >> 8); }
+uint16_t 장치차례짧은수(uint16_t მნიშვნელობა) { return 망차례짧은수(მნიშვნელობა); }
+uint32_t ქსელი_მთელი_რიცხვი(uint32_t მნიშვნელობა) {
     return (მნიშვნელობა << 24) | ((მნიშვნელობა << 8) & 0xff0000U) | ((მნიშვნელობა >> 8) & 0xff00U) | (მნიშვნელობა >> 24);
 }
-uint32_t ntohl(uint32_t მნიშვნელობა) { return htonl(მნიშვნელობა); }
-int inet_pton(int 주소체계, const char *სტრიქონი_მნიშვნელობა, void *მისამართი) {
+uint32_t მობილური_დახარისხების_თანმიმდევრობა_მთელი_რიცხვი(uint32_t მნიშვნელობა) { return ქსელი_მთელი_რიცხვი(მნიშვნელობა); }
+int ანალიზი_ქსელი_მისამართი(int 주소체계, const char *სტრიქონი_მნიშვნელობა, void *მისამართი) {
     if (주소체계 != AF_INET) { errno = EAFNOSUPPORT; return -1; }
     if (!სტრიქონი_მნიშვნელობა || !მისამართი) { errno = EFAULT; return -1; }
     unsigned char 임시[4];
@@ -57,7 +57,7 @@ int inet_pton(int 주소체계, const char *სტრიქონი_მნი�
     for (int სლოტი_შენატანი = 0; სლოტი_შენატანი < 4; სლოტი_შენატანი++) ((unsigned char *)მისამართი)[სლოტი_შენატანი] = 임시[სლოტი_შენატანი];
     return 1;
 }
-const char *inet_ntop(int 주소체계, const void *მისამართი, char *სტრიქონი_მნიშვნელობა, socklen_t 용량) {
+const char *ფორმატი_ქსელი_მისამართი(int 주소체계, const void *მისამართი, char *სტრიქონი_მნიშვნელობა, socklen_t 용량) {
     if (주소체계 != AF_INET) { errno = EAFNOSUPPORT; return 0; }
     if (!მისამართი || !სტრიქონი_მნიშვნელობა) { errno = EFAULT; return 0; }
     const unsigned char *수 = მისამართი;
@@ -73,4 +73,43 @@ const char *inet_ntop(int 주소체계, const void *მისამართი,
     if (용량 < სიგრძე_მნიშვნელობა) { errno = ENOSPC; return 0; }
     for (unsigned int სლოტი_შენატანი = 0; სლოტი_შენატანი < სიგრძე_მნიშვნელობა; სლოტი_შენატანი++) სტრიქონი_მნიშვნელობა[სლოტი_შენატანი] = 임시[სლოტი_შენატანი];
     return სტრიქონი_მნიშვნელობა;
+}
+
+int socket(int 주소체계, int 통신종류, int 규약번호) {
+    return 통신종단점만들기(주소체계, 통신종류, 규약번호);
+}
+int bind(int 파일서술자, const struct sockaddr *მისამართი, socklen_t მისამართი_სიგრძე) {
+    return მიბმა_მისამართი(파일서술자, მისამართი, მისამართი_სიგრძე);
+}
+ssize_t sendto(int 파일서술자, const void *მონაცემები, size_t 바이트수, int პარამეტრები,
+               const struct sockaddr *მისამართი, socklen_t მისამართი_სიგრძე) {
+    return 자료전문보내기(파일서술자, მონაცემები, 바이트수, პარამეტრები, მისამართი, მისამართი_სიგრძე);
+}
+ssize_t recvfrom(int 파일서술자, void *მონაცემები, size_t 바이트수, int პარამეტრები,
+                 struct sockaddr *მისამართი, socklen_t *მისამართი_სიგრძე) {
+    return 자료전문받기(파일서술자, მონაცემები, 바이트수, პარამეტრები, მისამართი, მისამართი_სიგრძე);
+}
+int getsockname(int 파일서술자, struct sockaddr *მისამართი, socklen_t *მისამართი_სიგრძე) {
+    return 통신주소읽기(파일서술자, მისამართი, მისამართი_სიგრძე);
+}
+int setsockopt(int 파일서술자, int შრე_მნიშვნელობა, int პარამეტრები_სახელი, const void *მნიშვნელობა, socklen_t მნიშვნელობა_სიგრძე) {
+    return შეცვლა_ქსელი_პარამეტრები(파일서술자, შრე_მნიშვნელობა, პარამეტრები_სახელი, მნიშვნელობა, მნიშვნელობა_სიგრძე);
+}
+int inet_pton(int 주소체계, const char *სტრიქონი_მნიშვნელობა, void *მისამართი) {
+    return ანალიზი_ქსელი_მისამართი(주소체계, სტრიქონი_მნიშვნელობა, მისამართი);
+}
+const char *inet_ntop(int 주소체계, const void *მისამართი, char *სტრიქონი_მნიშვნელობა, socklen_t 용량) {
+    return ფორმატი_ქსელი_მისამართი(주소체계, მისამართი, სტრიქონი_მნიშვნელობა, 용량);
+}
+uint16_t htons(uint16_t მნიშვნელობა) {
+    return 망차례짧은수(მნიშვნელობა);
+}
+uint32_t htonl(uint32_t მნიშვნელობა) {
+    return ქსელი_მთელი_რიცხვი(მნიშვნელობა);
+}
+uint16_t ntohs(uint16_t მნიშვნელობა) {
+    return 장치차례짧은수(მნიშვნელობა);
+}
+uint32_t ntohl(uint32_t მნიშვნელობა) {
+    return მობილური_დახარისხების_თანმიმდევრობა_მთელი_რიცხვი(მნიშვნელობა);
 }

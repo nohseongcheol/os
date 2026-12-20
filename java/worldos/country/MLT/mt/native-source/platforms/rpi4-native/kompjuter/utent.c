@@ -147,7 +147,7 @@ void 사용자체계준비(void) {
 }
 
 typedef struct {
-    unsigned char 형식식별[16]; uint16_t TYPE_kategorija, kompjuter_TYPE; uint32_t 판번호;
+    unsigned char 형식식별[16]; uint16_t TYPE_kategorija, kompjuter_TYPE; uint32_t Verżjoni;
     uint64_t entrata_punt, programm_Intestazzjoni_OFFSET, taqsima_Intestazzjoni_OFFSET; uint32_t 설정비트;
     uint16_t 실행머리크기, programm_Intestazzjoni_entrata_daqqas, programm_Intestazzjoni_COUNT, taqsima_Intestazzjoni_entrata_daqqas, taqsima_Intestazzjoni_COUNT, taqsima_isem_tabella_INDEX;
 } 실행파일머리;
@@ -167,9 +167,9 @@ static int 부가정보검사(const unsigned char *data_pożizzjoni, size_t daqq
         const unsigned char isem[] = {'J','K','O','R','O','S',0};
         int 일치 = 낱말들[0] == sizeof(isem) && 낱말들[1] == 4 && 낱말들[2] == 1;
         if (일치) for (unsigned 순번 = 0; 순번 < sizeof(isem); 순번++) if (data_pożizzjoni[현재위치 + 순번] != isem[순번]) 일치 = 0;
-        uint32_t 판번호 = 0;
-        if (일치) memcpy(&판번호, data_pożizzjoni + 현재위치 + 이름영역크기, 4);
-        if (일치 && 판번호 == 1) return 1;
+        uint32_t Verżjoni = 0;
+        if (일치) memcpy(&Verżjoni, data_pożizzjoni + 현재위치 + 이름영역크기, 4);
+        if (일치 && Verżjoni == 1) return 1;
         현재위치 += 이름영역크기 + 설명크기;
     }
     return 0;
@@ -179,7 +179,7 @@ static int 실행파일검사(const unsigned char *data, size_t daqqas, int 리�
     실행파일머리 실행머리; memcpy(&실행머리, data, sizeof(실행머리));
     if (실행머리.형식식별[0] != 127 || 실행머리.형식식별[1] != 'E' || 실행머리.형식식별[2] != 'L' || 실행머리.형식식별[3] != 'F' ||
         실행머리.형식식별[4] != 2 || 실행머리.형식식별[5] != 1 || 실행머리.형식식별[6] != 1 || (실행머리.형식식별[7] != 0 && (!리눅스방식 || 실행머리.형식식별[7] != 3)) ||
-        실행머리.TYPE_kategorija != 2 || 실행머리.kompjuter_TYPE != 183 || 실행머리.판번호 != 1 || 실행머리.설정비트 || 실행머리.실행머리크기 != sizeof(실행머리) ||
+        실행머리.TYPE_kategorija != 2 || 실행머리.kompjuter_TYPE != 183 || 실행머리.Verżjoni != 1 || 실행머리.설정비트 || 실행머리.실행머리크기 != sizeof(실행머리) ||
         실행머리.programm_Intestazzjoni_entrata_daqqas != sizeof(실행파일구획) || !실행머리.programm_Intestazzjoni_COUNT || 실행머리.programm_Intestazzjoni_COUNT > 16 ||
         실행머리.programm_Intestazzjoni_OFFSET < sizeof(실행머리) || !포함된범위(실행머리.programm_Intestazzjoni_OFFSET, (uint64_t)실행머리.programm_Intestazzjoni_COUNT * sizeof(실행파일구획), daqqas)) return 사용자실행파일오류;
     uint8_t 사용량[(utent_IMAGE_ttermina - utent_BASE) / daqs_tal_paġna] = {0};
@@ -363,7 +363,7 @@ static intptr_t 자체체계호출(utent_frejm *fajl_entrata) {
         miżura=(int32_t)보드글자읽기();
         if(miżura==-4096)return miżura;
         Bidu_TIMEOUT();return miżura<0?-11:miżura;
-    case 17: { // 유한한 협력 대기: 통신 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
+    case 17: { // 유한한 협력 대기: komunikazzjoni 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
         if (첫째값 > 100) return -22;
         uint64_t ttermina_TIME = Arloġġ_VALUE() + FREQUENCY * 첫째값 / 1000;
         do { 통신망살피기(); 파일전송살피기(); __asm__ volatile("yield"); } while (Arloġġ_VALUE() < ttermina_TIME);
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(utent_frejm *fajl_entrata) {
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(utent_frejm *fajl_entrata) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(fajl_entrata) : 자체체계호출(fajl_entrata);
 }
 static void 커널돌아가기(utent_frejm *fajl_entrata, int miżura) {
@@ -581,3 +581,14 @@ uintptr_t bord_utent_vvalida(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].data, 잘못된실행항목들[순번].daqqas) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(bord_kontroll_tal_utent) board_user_control __attribute__((alias("bord_kontroll_tal_utent")));
+extern __typeof__(bord_utent_fajl) board_user_file __attribute__((alias("bord_utent_fajl")));
+extern __typeof__(bord_utent_serje) board_user_run __attribute__((alias("bord_utent_serje")));
+extern __typeof__(bord_utent_vvalida) board_user_validate __attribute__((alias("bord_utent_vvalida")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자예외) user_exception __attribute__((alias("사용자예외")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

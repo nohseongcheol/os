@@ -17,7 +17,7 @@ public final class 명령해석기 {
         문자단말.쓰기("help | info | mem | alloc | free N | echo TEXT | clear | test | halt\n");
         문자단말.쓰기("apps | run NAME [ARGS] | net\n");
         문자단말.쓰기("ls | cat FILE | edit FILE | rm FILE | javac FILE.java | java CLASS [ARGS]\n");
-        문자단말.쓰기("sync (연결된 JKSTORE1 저장 장치에 파일 보존)\n");
+        문자단말.쓰기("sync (연결된 JKSTORE1 저장 장치에 Datei 보존)\n");
     }
 
     static void 처리() {
@@ -65,35 +65,35 @@ public final class 명령해석기 {
         } else 문자단말.쓰기("알 수 없는 명령입니다. help를 입력하세요.\n");
     }
 
-    static void 받아쓰기(int 값) {
-        if (값 == 10 && 앞줄복귀) { 앞줄복귀 = false; return; }
-        앞줄복귀 = 값 == 13;
-        if (값 == 10 || 값 == 13) {
+    static void 받아쓰기(int Kennung_oder_Dateinoame) {
+        if (Kennung_oder_Dateinoame == 10 && 앞줄복귀) { 앞줄복귀 = false; return; }
+        앞줄복귀 = Kennung_oder_Dateinoame == 13;
+        if (Kennung_oder_Dateinoame == 10 || Kennung_oder_Dateinoame == 13) {
             문자단말.문자(10);
             if (주기억파일체계.편집중) 주기억파일체계.편집줄(입력, 길이, 줄넘침);
             else 처리();
             길이 = 0;
             줄넘침 = false;
             문자단말.쓰기(주기억파일체계.편집중 ? "...> " : "jkoros> ");
-        } else if (값 == 8 || 값 == 127) {
+        } else if (Kennung_oder_Dateinoame == 8 || Kennung_oder_Dateinoame == 127) {
             if (길이 > 0) {
                 길이--;
                 문자단말.직렬바이트(8); 문자단말.직렬바이트(32); 문자단말.직렬바이트(8);
                 문자단말.화면문자(8);
             }
-        } else if (값 >= 32 && 값 < 127 && 길이 < 입력.length) {
-            입력[길이++] = 값;
-            문자단말.문자(값);
-        } else if (값 >= 32 && 값 < 127) 줄넘침 = true;
+        } else if (Kennung_oder_Dateinoame >= 32 && Kennung_oder_Dateinoame < 127 && 길이 < 입력.length) {
+            입력[길이++] = Kennung_oder_Dateinoame;
+            문자단말.문자(Kennung_oder_Dateinoame);
+        } else if (Kennung_oder_Dateinoame >= 32 && Kennung_oder_Dateinoame < 127) 줄넘침 = true;
     }
 
     static void 시작() {
         도움말();
         문자단말.쓰기("READY\njkoros> ");
         while (true) {
-            int 값 = 문자단말.직렬읽기();
-            if (값 < 0) 값 = 글쇠판.읽기();
-            if (값 >= 0) 받아쓰기(값);
+            int Kennung_oder_Dateinoame = 문자단말.직렬읽기();
+            if (Kennung_oder_Dateinoame < 0) Kennung_oder_Dateinoame = 글쇠판.읽기();
+            if (Kennung_oder_Dateinoame >= 0) 받아쓰기(Kennung_oder_Dateinoame);
             else { 통신망.확인(); 장치.잠시양보(); }
         }
     }

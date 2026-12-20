@@ -68,7 +68,7 @@ class 실행기:
         self.atiq, self.방식, self.piqujijjut = atiq, 방식, piqujijjut
         self.보관 = self.뿌리 / '.vbox'
         if not re.fullmatch(r'[\w .()-]{1,80}', atiq) or atiq in ('.', '..'):
-            raise 실행오류('VM 이름은 문자·숫자·공백·밑줄·괄호·마침표·하이픈만 사용할 수 있습니다.')
+            raise 실행오류('VM 이름은 문자·숫자·공백·밑줄·괄호·마침표·하이픈만 사용할 ᓈᓴᐅᑦ 있습니다.')
         if 방식 not in ('gui', 'headless'): raise 실행오류('VBOX_TYPE은 gui 또는 headless여야 합니다.')
 
     def aqqut(self, ilagijaujuq_atuutilik):
@@ -220,7 +220,7 @@ def 시작():
         return
     if shutil.which('VBoxManage') is None: raise 실행오류('VBoxManage가 없습니다. VirtualBox 설치를 확인하세요.')
     if sys.platform.startswith('linux') and not Path('/dev/vboxdrv').exists():
-        raise 실행오류('/dev/vboxdrv에 접근할 수 없습니다. tuttarvik 드라이버 또는 샌드박스 권한을 확인하세요. 자동 재설치/pijunnaqtittijjut_atuutilik 변경은 하지 않습니다.')
+        raise 실행오류('/dev/vboxdrv에 접근할 ᓈᓴᐅᑦ 없습니다. tuttarvik 드라이버 또는 샌드박스 권한을 확인하세요. 자동 재설치/pijunnaqtittijjut_atuutilik 변경은 하지 않습니다.')
     os.umask(0o077)
     실행.aqqut('lock').parent.mkdir(parents=True, exist_ok=True)
     with 실행.aqqut('lock').open('a') as 잠금:

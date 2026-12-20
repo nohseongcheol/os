@@ -31,9 +31,9 @@ public final class Reseau_Driver {
 
     static boolean reset_VALUE() {
         Mobil_VALUE.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int Laf = Mobil_VALUE.밀리초();
+        int Laf = Mobil_VALUE.Millisekonn();
         while ((Mobil_VALUE.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (Mobil_VALUE.밀리초() - Laf > 100) return false;
+            if (Mobil_VALUE.Millisekonn() - Laf > 100) return false;
         수신위치 = 0; 송신칸 = 0;
         Mobil_VALUE.입출력정수쓰기(입출력기준주소 + 0x30, Mobil_VALUE.Reseau_Späicher());
         for (int INDEX = 0; INDEX < 4; INDEX++) Mobil_VALUE.입출력정수쓰기(입출력기준주소 + 0x20 + INDEX * 4, Mobil_VALUE.Reseau_Späicher() + 12288);
@@ -49,16 +49,16 @@ public final class Reseau_Driver {
         if (입출력기준주소 == 0) return -19;
         if (Längt_VALUE < 14 || Längt_VALUE > 1514) return -90;
         int Status_Port = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int Laf = Mobil_VALUE.밀리초();
+        int Laf = Mobil_VALUE.Millisekonn();
         while ((Mobil_VALUE.입출력정수읽기(Status_Port) & 0x2000) == 0)
-            if (Mobil_VALUE.밀리초() - Laf > 100) return -110;
+            if (Mobil_VALUE.Millisekonn() - Laf > 100) return -110;
         int d_Gréisst_veränneren = Längt_VALUE < 60 ? 60 : Längt_VALUE;
         for (int INDEX = 0; INDEX < d_Gréisst_veränneren; INDEX++)
             Mobil_VALUE.schreiwen_Späicher(Mobil_VALUE.Reseau_Späicher() + 12288 + INDEX, INDEX < Längt_VALUE ? Daten[INDEX] : 0);
         Mobil_VALUE.입출력정수쓰기(Status_Port, d_Gréisst_veränneren | 0x00080000);
-        Laf = Mobil_VALUE.밀리초();
+        Laf = Mobil_VALUE.Millisekonn();
         while ((Mobil_VALUE.입출력정수읽기(Status_Port) & 0xe0008000) == 0)
-            if (Mobil_VALUE.밀리초() - Laf > 100) return -110;
+            if (Mobil_VALUE.Millisekonn() - Laf > 100) return -110;
         if ((Mobil_VALUE.입출력정수읽기(Status_Port) & 0x8000) == 0) { Feeler_COUNT++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;

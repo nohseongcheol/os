@@ -46,14 +46,14 @@ int 連接網路(int 端點, const struct 通訊端地址 *地址, 通訊端地�
 int 等待狀態用於網路連接狀態(int 端點, int 等待中個數);
 int 接受網路連接狀態(int 端點, struct 通訊端地址 *地址, 通訊端地址長度類型 *長度);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_connect(int 檔案描述符, const struct pk_sockaddr *地址, pk_socklen_t 長度);
+int pk_listen(int 檔案描述符, int 等待中個數);
+int pk_accept(int 檔案描述符, struct pk_sockaddr *地址, pk_socklen_t *長度);
+int pk_socket(int 地址族, int 通信模式, int 傳送通訊協定);
+int pk_bind(int 檔案描述符, const struct pk_sockaddr *地址, pk_socklen_t 長度);
+intptr_t pk_sendto(int 檔案描述符, const void *資料, size_t 位元組個數, int 設置, const struct pk_sockaddr *地址, pk_socklen_t 長度);
+intptr_t pk_recvfrom(int 檔案描述符, void *資料, size_t 位元組個數, int 設置, struct pk_sockaddr *地址, pk_socklen_t *長度);
+int pk_getsockname(int 檔案描述符, struct pk_sockaddr *地址, pk_socklen_t *長度);
 #ifdef __cplusplus
 }
 #endif

@@ -38,5 +38,93 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "초": "𐓰𐓘𐓲𐓟_𐓤𐓯𐓣𐓵𐓟_𐓻𐓣͘",
+      "이름": "𐓻𐓘́𐓻𐓟",
+      "둘": "𐓍𐓂͘𐓄𐒰",
+      "자바": "Java",
+      "첫째": "𐓄𐒰𐒹𐒰͘𐒿𐒷",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "둘": [
+      "𐓍𐓂͘𐓄𐒰",
+      "number-tables/osage.htm"
+    ],
+    "이름": [
+      "𐓻𐓘́𐓻𐓟",
+      "wikt-native/Osage",
+      {
+        "entry_language": "Osage",
+        "form": "*yá·še",
+        "language": "sio-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "𐓄𐒰𐒹𐒰͘𐒿𐒷",
+      "number-tables/osage.htm"
+    ],
+    "초": [
+      "𐓰𐓘𐓲𐓟 𐓤𐓯𐓣𐓵𐓟 𐓻𐓣͘",
+      "cldr/duration-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ]
+  },
+  "dictionary_sources": {
+    "number-tables/osage.htm": {
+      "language": "Osage",
+      "sha256": "d78d8c24996792692013d9bc096504ec4a5fe0843115a90893ad8b9c9ee18584",
+      "url": "https://www.omniglot.com/language/numbers/osage.htm"
+    },
+    "wikt-native/Osage/𐓻𐓘́𐓻𐓟": {
+      "url": "https://en.wiktionary.org/wiki/%F0%90%93%BB%F0%90%93%98%CC%81%F0%90%93%BB%F0%90%93%9F#Osage",
+      "language": "osa"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
   }
 }

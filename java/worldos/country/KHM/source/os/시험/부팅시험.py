@@ -11,14 +11,14 @@ import time
 កំណត់ទីតាំង = Path(__file__).resolve().parents[1]
 
 
-def 기다리기(검사, 설명, 제한=15):
+def 기다리기(검사, ការពិពណ៌នា, 제한=15):
     끝 = time.monotonic() + 제한
     while time.monotonic() < 끝:
         ការវាស់វែង = 검사()
         if ការវាស់វែង:
             return ការវាស់វែង
         time.sleep(0.05)
-    raise AssertionError('ពេល_វេលា_តំលៃ 초과: ' + 설명)
+    raise AssertionError('ពេល_វេលា_តំលៃ 초과: ' + ការពិពណ៌នា)
 
 
 def 시험(종류):
@@ -67,7 +67,7 @@ def 시험(종류):
 
             기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
             assert b'JAVA SELFTEST PASS' in កំណត់_ហេតុ_ថត
-            assert '자바 기계어 ខឺណេល_តំលៃ រត់'.encode() in កំណត់_ហេតុ_ថត
+            assert 'Java 기계어 ខឺណេល_តំលៃ រត់'.encode() in កំណត់_ហេតុ_ថត
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')

@@ -14,7 +14,7 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 | `openjdk` | Java 앱 → 기존 OpenJDK를 호출하는 실행기와 `.app` | 일치하는 OS/CPU의 설치된 JVM |
 | **`openjdk-build`** | OpenJDK 전체 소스 → 공식 configure/make → JDK 이미지 | **빌드 대상 OS/CPU의 실행 규약** |
 
-OpenJDK는 Java 파일 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI 연결,
+OpenJDK는 Java Figura 묶음만으로 이루어져 있지 않다. HotSpot VM, JNI Conexer,
 클래스 라이브러리의 C/C++ 구현, 실행기, 모듈 이미지 및 생성 도구를 함께 빌드한다.
 따라서 자체 AOT에 Java 명령을 더하는 것만으로 OpenJDK 전체 빌드가 완성되지는 않는다.
 공식 절차는 [OpenJDK 빌드 문서](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/doc/building.md)를 따른다.
@@ -22,14 +22,14 @@ OpenJDK는 Java 파일 묶음만으로 이루어져 있지 않다. HotSpot VM, J
 ## 소스 빌드 명령
 
 호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ 컴파일러·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux 라이브러리 빌드에는 X11·글꼴 등의
+개발 헤더를 준비한다. Swing/AWT의 Linux 라이브러리 빌드에는 X11·Fonde 등의
 개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
 cd /home/user/jkoros
 python3 compiler/컴파일러.py --target openjdk-build \
-  --java-home /경로/부트JDK --jobs 2 \
-  -o compiler/build/openjdk-linux /경로/OpenJDK소스
+  --java-home /Rute/부트JDK --jobs 2 \
+  -o compiler/build/openjdk-linux /Rute/OpenJDK소스
 ```
 
 `--entry`는 지정하지 않는다. `-o`는 소스 트리 밖의 전용 빌드 디렉터리다.
@@ -52,12 +52,12 @@ python3 compiler/컴파일러.py --target openjdk-build \
 
 ```sh
 python3 compiler/컴파일러.py --target openjdk-build \
-  --java-home /경로/호스트용부트JDK \
+  --java-home /Rute/호스트용부트JDK \
   --openjdk-target aarch64-linux-gnu \
   --cc /교차도구/bin/aarch64-linux-gnu-gcc \
   --cxx /교차도구/bin/aarch64-linux-gnu-g++ \
-  --sysroot /경로/ARM64-Linux-sysroot --jobs 2 \
-  -o compiler/build/openjdk-aarch64 /경로/OpenJDK소스
+  --sysroot /Rute/ARM64-Linux-sysroot --jobs 2 \
+  -o compiler/build/openjdk-aarch64 /Rute/OpenJDK소스
 ```
 
 부트 JDK는 빌드 호스트에서 실행된다. 교차 빌드 결과를 호스트에서 실행하지 않는다.
@@ -73,16 +73,16 @@ python3 compiler/컴파일러.py --target openjdk-build \
 이 환경은 빌드 호스트용이며 자체 커널 이미지에 들어가지 않는다.
 
 이 소스로 `make images`를 완료하고, 생성한 **OpenJDK 25.0.4-internal / Linux x86_64 musl**의
-java·javac 실행 시험을 통과했다. 기존 컴파일러 회귀 시험과 새 빌드 경로 시험도
+java·javac 실행 시험을 통과했다. 기존 컴파일러 회귀 시험과 새 빌드 Rute 시험도
 총 **25개 통과**했다. 공식 배포 바이너리나 Java SE 호환 인증을 받은 배포판은 아니다.
 [통합 검증 기록](build/openjdk-port/verification.json)은 빌드 산출물과 실행 시험의
 java·libjvm 해시가 일치하는지도 확인한 결과다.
 
 [빌드 기록](build/openjdk-port/linux-x86_64/jkoros-openjdk-build.json)의 `passed`와
 [실행 시험](build/openjdk-port/smoke/report.json)을 각각 확인한다.
-실행 시험은 새로 빌드한 java/javac로 한글 소스, long/double, UTF-8 파일,
+실행 시험은 새로 빌드한 java/javac로 한글 소스, long/double, UTF-8 Figura,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 실제 JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 실제 JFrame Ecran 시험을 뜻하지 않는다.
 Linux에서 한 시험이 자체 커널 시험으로 바뀌는 것은 아니다.
 
 ```sh
@@ -131,48 +131,48 @@ ELF 호환성 검사는 실제 커널 로더의 모든 검증을 대체하지 �
 
 | 확인한 조건 | ARM64 OpenJDK | 현재 자체 커널 |
 |---|---|---|
-| ELF | PIE/공유 라이브러리, 동적 재배치 | 고정 주소 ET_EXEC, 자체 ABI note |
+| ELF | PIE/공유 라이브러리, 동적 재배치 | 고정 Adresse ET_EXEC, 자체 ABI note |
 | 실행기 | `/lib/ld-musl-aarch64.so.1` 필요 | PT_INTERP/PT_DYNAMIC/PT_TLS 거부 |
-| 네이티브 VM | pthread, mmap/mprotect, signal, dlopen 등 호출 | 일부 파일·루프백·GUI SVC와 협력식 세션 |
-| 메모리 | VM·GC·클래스·코드 캐시의 동적 주소 공간 | 사용자 영역 16 MiB, 이미지 영역 12 MiB |
-| 파일 | 큰 `lib/modules`, 공유 라이브러리 및 자료 | RAM 파일 하나당 16 KiB, 영속 저장 없음 |
+| 네이티브 VM | pthread, mmap/mprotect, signal, dlopen 등 호출 | 일부 Figura·루프백·GUI SVC와 협력식 세션 |
+| 메모리 | VM·GC·클래스·코드 캐시의 동적 Adresse 공간 | 사용자 영역 16 MiB, 이미지 영역 12 MiB |
+| Figura | 큰 `lib/modules`, 공유 라이브러리 및 자료 | RAM Figura 하나당 16 KiB, 영속 Gardar 없음 |
 | Java 클래스 | OpenJDK 25 class 버전 69 | 자체 JVM은 class 45…52 부분집합 |
-| Swing | OpenJDK AWT/Java2D/JNI·글꼴·창 시스템 | 별도로 구현한 Swing API 부분집합 |
+| Swing | OpenJDK AWT/Java2D/JNI·Fonde·Fenestre 시스템 | 별도로 구현한 Swing API 부분집합 |
 
 실제 ARM64 이미지의 `libjvm.so`는 19,708,720바이트, `lib/modules`는
 146,199,951바이트다. 커널의 현재 제한은
 [ELF 로더](../platforms/rpi4-native/기계/사용자.c),
-[주소 공간 정의](../platforms/rpi4-native/기계/사용자.h),
-[RAM 파일 구현](../platforms/rpi4-native/원문/기억파일.java),
+[Adresse 공간 정의](../platforms/rpi4-native/기계/사용자.h),
+[RAM Figura 구현](../platforms/rpi4-native/원문/기억파일.java),
 [사용자 ABI](../platforms/rpi4-native/USER-ABI.md)에서 확인할 수 있다.
-큰 내장 프로그램을 커널에 묶는 기존 경로는 RAM 파일 업로드 제한을 피하지만,
-OpenJDK에 필요한 주소 공간·스레드·동적 연결 기능까지 제공하지는 않는다.
+큰 내장 프로그램을 커널에 묶는 기존 경로는 RAM Figura 업로드 제한을 피하지만,
+OpenJDK에 필요한 Adresse 공간·스레드·동적 Conexer 기능까지 제공하지는 않는다.
 
-같은 AArch64 기계어라는 사실만으로 운영체제 호출·메모리·동적 연결 규약까지 맞지는 않는다.
-파일 크기 제한이나 ELF 형식 검사만 풀어도 해결되는 문제가 아니다.
+같은 AArch64 기계어라는 사실만으로 Sistema_operativ 호출·메모리·동적 Conexer 규약까지 맞지는 않는다.
+Figura Grandore 제한이나 ELF 형식 검사만 풀어도 해결되는 문제가 아니다.
 
 ## 자체 커널을 유지하면서 이식하는 단계
 
 커널을 Java로 작성했다는 사실은 이식의 장애가 아니다. 이미 제공하는 EL0 C/C++ 실행처럼
-OpenJDK의 네이티브 VM도 운영체제 ABI를 갖춘 사용자 프로그램으로 실행할 수 있다.
+OpenJDK의 네이티브 VM도 Sistema_operativ ABI를 갖춘 사용자 프로그램으로 실행할 수 있다.
 
 기술적으로는 새 운영체제용 OpenJDK 포트 또는 충분한 Linux 사용자 ABI 호환 계층을
 구현하는 방식으로 가능하다. 아래는 현재 코드와 실제 의존성에 근거한 설계 방향이며,
 이미 구현되었다는 목록은 아니다.
 
-1. **운영체제 ABI와 libc 기반**: 큰 파일·주소 공간, 페이지 예약/확정/해제와 보호 변경,
-   표준 파일/시계 인터페이스, 오류 번호·C 런타임·대상 sysroot를 구현한다.
+1. **Sistema_operativ ABI와 libc 기반**: 큰 Figura·Adresse 공간, 페이지 예약/확정/해제와 보호 변경,
+   표준 Figura/시계 인터페이스, Erra 번호·C 런타임·대상 sysroot를 구현한다.
 2. **실제 네이티브 스레드와 동기화**: pthread에 대응하는 스케줄링·TLS·뮤텍스·조건 변수,
    원자 연산·메모리 순서·중단/깨우기, 신호/예외 문맥과 가드 페이지를 제공한다.
    현재 vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
-3. **로더와 런타임 수명**: ELF 재배치·공유 라이브러리·TLS 또는 이식에 맞는 정적 연결,
-   JVM 네이티브 기호 해결, 영속 파일 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
+3. **로더와 런타임 수명**: ELF 재배치·공유 라이브러리·TLS 또는 이식에 맞는 정적 Conexer,
+   JVM 네이티브 기호 해결, 영속 Figura 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
 4. **HotSpot OS 포트**: 빌드 시스템과 `src/hotspot/os`, `os_cpu`에 자체 OS/AArch64 경계를
    구현한다. 기존 AArch64 명령 생성기는 재사용할 수 있지만 OS 종속부를 구현해야 한다.
    첫 실행 목표는 `java -Xint -version`과 작은 HelloWorld다.
-5. **클래스 라이브러리·javac**: java.base의 JNI/파일/네트워크/프로세스 연결과 모듈 적재를
+5. **클래스 라이브러리·javac**: java.base의 JNI/Figura/네트워크/프로세스 연결과 모듈 적재를
    구현한 뒤 자체 커널 안에서 `javac Hello.java`, `java Hello`를 확인한다.
-6. **GUI와 외부 네트워크**: AWT/Java2D의 창·입력·글꼴 백엔드와 실제 NIC/TCP/IP를
+6. **GUI와 외부 네트워크**: AWT/Java2D의 Fenestre·입력·Fonde 백엔드와 실제 NIC/TCP/IP를
    이식한다. 현재 자체 Swing 부분집합이나 루프백 API가 OpenJDK의 구현을 대신하지 않는다.
 7. **검증**: 단계별 OS ABI 시험, OpenJDK jtreg 시험, GUI/한글/네트워크 부하 시험,
    실제 Pi4 검증을 수행한다. 일부 시험 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.

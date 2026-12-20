@@ -38,5 +38,738 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Konfigirasyon",
+      "오류": "Erè",
+      "파일": "Fichye",
+      "도구": "Bwat_zouti",
+      "취소": "Anile",
+      "가운데": "mitan",
+      "값": "Valè",
+      "거리": "distans",
+      "결과": "rezilta",
+      "글쇠판": "klavye",
+      "기계": "machin",
+      "까닭": "lakòz",
+      "너비": "lajè",
+      "높이": "wotè",
+      "둘": "de",
+      "마감": "dat_limit",
+      "목록": "lis",
+      "밀리초": "milisgond",
+      "사각형": "rektang",
+      "색": "koulè",
+      "성공": "siksè",
+      "속도": "vitès",
+      "암호": "Mopas",
+      "언어": "lang",
+      "이름": "Non",
+      "접두": "Prefiks",
+      "첫째": "premye",
+      "체계": "sistèm_operasyon",
+      "초": "segonn",
+      "판번호": "Vèsyon",
+      "하나": "en",
+      "길이": "longè",
+      "나라": "peyi",
+      "넷째": "katryèm",
+      "다섯째": "senkyèm",
+      "단계": "sèn",
+      "단어": "mo",
+      "도움": "èd",
+      "둘째": "dezyèm",
+      "셋째": "twazyèm",
+      "소유자": "mèt",
+      "수": "nimewo",
+      "수량": "kantite",
+      "시간": "tan",
+      "예제": "egzanp",
+      "위치": "andwa",
+      "정보": "enfòmasyon",
+      "정의": "definisyon",
+      "환경": "anviwònman",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_mo",
+      "test_언어": "test_lang",
+      "계속": "Kontinye",
+      "내려받기": "Telechaje",
+      "다음": "Pwochen",
+      "닫기": "Fèmen",
+      "뒤로": "Retounen",
+      "저장": "Sere",
+      "크기": "Gwosè"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "mitan",
+      "wikt/middle",
+      {
+        "entry_language": "Haitian Creole",
+        "form": "mitan",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "값": [
+      "Valè",
+      "mw/redirect-value",
+      {
+        "entry_language_code": "ht",
+        "form": "valeur",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "거리": [
+      "distans",
+      "wikt/distance",
+      {
+        "entry_language": "Haitian Creole",
+        "form": "distance",
+        "language": "fr",
+        "relation": "derived"
+      }
+    ],
+    "결과": [
+      "rezilta",
+      "wikt/result",
+      {
+        "entry_language": "Haitian Creole",
+        "form": "résultat",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "계속": [
+      "Kontinye",
+      "commonvoice/ht/pages/contribute/common.ftl#continue"
+    ],
+    "글쇠판": [
+      "klavye",
+      "wd/Q250"
+    ],
+    "기계": [
+      "machin",
+      "wikt/machine",
+      {
+        "entry_language": "Haitian Creole",
+        "form": "machine",
+        "language": "fr",
+        "relation": "derived"
+      }
+    ],
+    "길이": [
+      "longè",
+      "wikt-native/Haitian Creole",
+      {
+        "entry_language": "Haitian Creole",
+        "form": "longueur",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "까닭": [
+      "lakòz",
+      "wikt/cause",
+      {
+        "entry_language": "Haitian Creole",
+        "form": "cause",
+        "language": "fr",
+        "relation": "derived"
+      }
+    ],
+    "나라": [
+      "peyi",
+      "plm/27872404/hat-000",
+      {
+        "entry_language_code": "ht",
+        "form": "pays",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "내려받기": [
+      "Telechaje",
+      "commonvoice/ht/pages/datasets.ftl#download"
+    ],
+    "너비": [
+      "lajè",
+      "wd/P2049",
+      {
+        "entry_language_code": "ht",
+        "form": "largeur",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "넷째": [
+      "katryèm",
+      "number-tables/haitiancreole.htm"
+    ],
+    "높이": [
+      "wotè",
+      "wd/P2048",
+      {
+        "entry_language": "Haitian Creole",
+        "form": "hauteur",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "다섯째": [
+      "senkyèm",
+      "number-tables/haitiancreole.htm"
+    ],
+    "다음": [
+      "Pwochen",
+      "commonvoice/ht/pages/demo.ftl#card-button-next"
+    ],
+    "단계": [
+      "sèn",
+      "wikt-native/Haitian Creole",
+      {
+        "entry_language": "Haitian Creole",
+        "form": "scène",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "단어": [
+      "mo",
+      "wikt-native/Haitian Creole",
+      {
+        "entry_language": "Haitian Creole",
+        "form": "mot",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "닫기": [
+      "Fèmen",
+      "commonvoice/ht/pages/profile/info.ftl#profile-close"
+    ],
+    "도구": [
+      "Bwat zouti",
+      "mw/toolbox"
+    ],
+    "도움": [
+      "èd",
+      "wikt-native/Haitian Creole",
+      {
+        "entry_language": "Haitian Creole",
+        "form": "aide",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "둘": [
+      "de",
+      "wikt/two",
+      {
+        "entry_language": "Haitian Creole",
+        "form": "deux",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "dezyèm",
+      "number-tables/haitiancreole.htm",
+      {
+        "entry_language_code": "ht",
+        "form": "deuxième",
+        "language": "fr",
+        "relation": "derived"
+      }
+    ],
+    "뒤로": [
+      "Retounen",
+      "commonvoice/ht/pages/demo.ftl#card-button-back"
+    ],
+    "마감": [
+      "dat limit",
+      "wikt/deadline"
+    ],
+    "목록": [
+      "lis",
+      "wikt/list"
+    ],
+    "밀리초": [
+      "milisgond",
+      "wikt/millisecond"
+    ],
+    "사각형": [
+      "rektang",
+      "wikt/rectangle"
+    ],
+    "색": [
+      "koulè",
+      "wd/Q1075",
+      {
+        "entry_language_code": "ht",
+        "form": "couleur",
+        "language": "fr",
+        "relation": "derived"
+      }
+    ],
+    "설정": [
+      "Konfigirasyon",
+      "commonvoice/ht/pages/profile/info.ftl#settings"
+    ],
+    "성공": [
+      "siksè",
+      "wikt/success"
+    ],
+    "셋째": [
+      "twazyèm",
+      "number-tables/haitiancreole.htm"
+    ],
+    "소유자": [
+      "mèt",
+      "wikt-native/Haitian Creole",
+      {
+        "entry_language": "Haitian Creole",
+        "form": "maître",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "속도": [
+      "vitès",
+      "wikt/speed",
+      {
+        "entry_language": "Haitian Creole",
+        "form": "vitesse",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "수": [
+      "nimewo",
+      "plm/37301377/hat-000",
+      {
+        "entry_language_code": "ht",
+        "form": "numéro",
+        "language": "fr",
+        "relation": "derived"
+      }
+    ],
+    "수량": [
+      "kantite",
+      "wikt-native/Haitian Creole",
+      {
+        "entry_language": "Haitian Creole",
+        "form": "quantité",
+        "language": "fr",
+        "relation": "derived"
+      }
+    ],
+    "시간": [
+      "tan",
+      "plm/28534963/hat-000",
+      {
+        "entry_language_code": "ht",
+        "form": "temps",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "암호": [
+      "Mopas",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "lang",
+      "wikt/language",
+      {
+        "entry_language": "Haitian Creole",
+        "form": "langue",
+        "language": "fr",
+        "relation": "derived"
+      }
+    ],
+    "예제": [
+      "egzanp",
+      "wikt-native/Haitian Creole",
+      {
+        "entry_language": "Haitian Creole",
+        "form": "exemple",
+        "language": "fr",
+        "relation": "derived"
+      }
+    ],
+    "위치": [
+      "andwa",
+      "plm/28568461/hat-000",
+      {
+        "entry_language_code": "ht",
+        "form": "endroit",
+        "language": "fr",
+        "relation": "derived"
+      }
+    ],
+    "이름": [
+      "Non",
+      "wd/Q82799",
+      {
+        "entry_language_code": "ht",
+        "form": "nom",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Sere",
+      "commonvoice/ht/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "접두": [
+      "Prefiks",
+      "mw/interwiki-prefix-label"
+    ],
+    "정보": [
+      "enfòmasyon",
+      "wikt-native/Haitian Creole",
+      {
+        "entry_language": "Haitian Creole",
+        "form": "information",
+        "language": "fr",
+        "relation": "derived"
+      }
+    ],
+    "정의": [
+      "definisyon",
+      "wikt-native/Haitian Creole",
+      {
+        "entry_language": "Haitian Creole",
+        "form": "définition",
+        "language": "fr",
+        "relation": "derived"
+      }
+    ],
+    "첫째": [
+      "premye",
+      "wikt/first",
+      {
+        "entry_language": "Haitian Creole",
+        "form": "premier",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "체계": [
+      "sistèm operasyon",
+      "wikt/operating system"
+    ],
+    "초": [
+      "segonn",
+      "wd/Q11574",
+      {
+        "entry_language_code": "ht",
+        "form": "seconde",
+        "language": "fr",
+        "relation": "inherited"
+      }
+    ],
+    "크기": [
+      "Gwosè",
+      "commonvoice/ht/pages/datasets.ftl#size"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Vèsyon",
+      "mw/version-software-version",
+      {
+        "entry_language_code": "ht",
+        "form": "version",
+        "language": "fr",
+        "relation": "derived"
+      }
+    ],
+    "하나": [
+      "en",
+      "wikt/one",
+      {
+        "entry_language": "Haitian Creole",
+        "form": "un",
+        "language": "fr",
+        "relation": "derived"
+      }
+    ],
+    "환경": [
+      "anviwònman",
+      "wikt-native/Haitian Creole",
+      {
+        "entry_language": "Haitian Creole",
+        "form": "environnement",
+        "language": "fr",
+        "relation": "derived"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/distance": {
+      "url": "https://en.wiktionary.org/wiki/distance#English"
+    },
+    "wikt/result": {
+      "url": "https://en.wiktionary.org/wiki/result#English"
+    },
+    "commonvoice/ht/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ht/pages/contribute/common.ftl"
+    },
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "wikt-native/Haitian Creole/longè": {
+      "url": "https://en.wiktionary.org/wiki/long%C3%A8#Haitian_Creole",
+      "language": "ht"
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "commonvoice/ht/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ht/pages/datasets.ftl"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "number-tables/haitiancreole.htm": {
+      "language": "Haitian Creole",
+      "sha256": "1813d8eac3f836f4ba04a629083b372d76f411753745c6f01e7051da8fb9001d",
+      "url": "https://www.omniglot.com/language/numbers/haitiancreole.htm"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "commonvoice/ht/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ht/pages/demo.ftl"
+    },
+    "wikt-native/Haitian Creole/sèn": {
+      "url": "https://en.wiktionary.org/wiki/s%C3%A8n#Haitian_Creole",
+      "language": "ht"
+    },
+    "wikt-native/Haitian Creole/mo": {
+      "url": "https://en.wiktionary.org/wiki/mo#Haitian_Creole",
+      "language": "ht"
+    },
+    "commonvoice/ht/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ht/pages/profile/info.ftl"
+    },
+    "wikt-native/Haitian Creole/èd": {
+      "url": "https://en.wiktionary.org/wiki/%C3%A8d#Haitian_Creole",
+      "language": "ht"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "commonvoice/ht/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ht/pages/demo.ftl"
+    },
+    "wikt/deadline": {
+      "url": "https://en.wiktionary.org/wiki/deadline#English"
+    },
+    "wikt/list": {
+      "url": "https://en.wiktionary.org/wiki/list#English"
+    },
+    "wikt/millisecond": {
+      "url": "https://en.wiktionary.org/wiki/millisecond#English"
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "commonvoice/ht/pages/profile/info.ftl#settings": {
+      "key": "settings",
+      "english": "Settings",
+      "korean": "설정",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ht/pages/profile/info.ftl"
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt-native/Haitian Creole/mèt": {
+      "url": "https://en.wiktionary.org/wiki/m%C3%A8t#Haitian_Creole",
+      "language": "ht"
+    },
+    "wikt/speed": {
+      "url": "https://en.wiktionary.org/wiki/speed#English"
+    },
+    "wikt-native/Haitian Creole/kantite": {
+      "url": "https://en.wiktionary.org/wiki/kantite#Haitian_Creole",
+      "language": "ht"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt-native/Haitian Creole/egzanp": {
+      "url": "https://en.wiktionary.org/wiki/egzanp#Haitian_Creole",
+      "language": "ht"
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/ht/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ht/pages/profile/info.ftl"
+    },
+    "wikt-native/Haitian Creole/enfòmasyon": {
+      "url": "https://en.wiktionary.org/wiki/enf%C3%B2masyon#Haitian_Creole",
+      "language": "ht"
+    },
+    "wikt-native/Haitian Creole/definisyon": {
+      "url": "https://en.wiktionary.org/wiki/definisyon#Haitian_Creole",
+      "language": "ht"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wikt/operating system": {
+      "url": "https://en.wiktionary.org/wiki/operating%20system#English"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "commonvoice/ht/pages/datasets.ftl#size": {
+      "key": "size",
+      "english": "Size",
+      "korean": "크기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/ht/pages/datasets.ftl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt-native/Haitian Creole/anviwònman": {
+      "url": "https://en.wiktionary.org/wiki/anviw%C3%B2nman#Haitian_Creole",
+      "language": "ht"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_mo",
+      "subject_role": "단어",
+      "attestation": [
+        "mo",
+        "wikt-native/Haitian Creole",
+        {
+          "entry_language": "Haitian Creole",
+          "form": "mot",
+          "language": "fr",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Haitian Creole/mo": {
+          "url": "https://en.wiktionary.org/wiki/mo#Haitian_Creole",
+          "language": "ht"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_lang",
+      "subject_role": "언어",
+      "attestation": [
+        "lang",
+        "wikt/language",
+        {
+          "entry_language": "Haitian Creole",
+          "form": "langue",
+          "language": "fr",
+          "relation": "derived"
+        }
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

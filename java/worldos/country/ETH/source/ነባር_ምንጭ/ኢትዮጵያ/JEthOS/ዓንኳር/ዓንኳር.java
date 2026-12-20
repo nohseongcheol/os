@@ -3,7 +3,7 @@ package ኢትዮጵያ.JEthOS.ዓንኳር;
 
 import ኢትዮጵያ.JEthOS.기억공간.ማስቀመጫ_አስተዳዳሪ;
 import ኢትዮጵያ.JEthOS.기억공간.ገጽ_አስተዳዳሪ;
-import ኢትዮጵያ.JEthOS.입력.입력관리자;
+import ኢትዮጵያ.JEthOS.ማስገቢያ.입력관리자;
 import ኢትዮጵያ.JEthOS.작업.ሂደት_እሴት;
 import ኢትዮጵያ.JEthOS.작업.መርሀግብር_ኣውጭ;
 import ኢትዮጵያ.JEthOS.체계호출.체계호출;

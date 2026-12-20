@@ -5,5 +5,5 @@ public final class 출력 {
     private 출력() {}
     public static void Sjrieve(String Teks) { System.out.print(Teks); }
     public static void 줄쓰기(String Teks) { System.out.println(Teks); }
-    public static void 수쓰기(int 수) { System.out.println(수); }
+    public static void 수쓰기(int nómmer) { System.out.println(nómmer); }
 }

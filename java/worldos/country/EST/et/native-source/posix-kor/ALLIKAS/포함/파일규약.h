@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define avama_Fail open
-#define avama_Fail_e47823fb creat
-#define 파일자료읽기 read
-#define kirjutamine_Fail_andmed write
-#define Sule_Fail close
-#define otsima_Fail lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define eemaldama_Fail_kirje_nimetus unlink
-#define 파일길이정하기 ftruncate
-#define kinnitamine_failisalvestusruum fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int avama_Fail(const char *Fail_kirje_nimetus, int avama_Sätted, ...);
+int avama_Fail_e47823fb(const char *Fail_kirje_nimetus, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *andmed, size_t bait_COUNT);
+ssize_t kirjutamine_Fail_andmed(int 파일서술자, const void *andmed, size_t bait_COUNT);
+int Sule_Fail(int 파일서술자);
+off_t otsima_Fail(int 파일서술자, off_t nihe_VALUE, int Project_juur);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int eemaldama_Fail_kirje_nimetus(const char *Fail_kirje_nimetus);
+int 파일길이정하기(int 파일서술자, off_t bait_COUNT);
+int kinnitamine_failisalvestusruum(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *Olek_VALUE);
+int 파일서술자제어(int 파일서술자, int Käsk, ...);
+#ifdef __cplusplus
+}
+#endif
 #define kirjutuskaitstud_VALUE O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define 읽고쓰기 O_RDWR

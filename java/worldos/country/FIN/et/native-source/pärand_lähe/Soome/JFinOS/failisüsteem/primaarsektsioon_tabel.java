@@ -8,17 +8,17 @@ import java.util.List;
 /** DOS MBR의 네 vaikeväärtus 분할 영역을 읽는다. */
 public final class primaarsektsioon_tabel {
     public static final class sektsioon_VALUE {
-        private final int 종류;
+        private final int tüüp;
         private final long START_jaotis;
         private final long jaotis_COUNT;
 
-        sektsioon_VALUE(int 종류, long START_jaotis, long jaotis_COUNT) {
-            this.종류 = 종류;
+        sektsioon_VALUE(int tüüp, long START_jaotis, long jaotis_COUNT) {
+            this.tüüp = tüüp;
             this.START_jaotis = START_jaotis;
             this.jaotis_COUNT = jaotis_COUNT;
         }
 
-        public int 종류() { return 종류; }
+        public int tüüp() { return tüüp; }
         public long START_jaotis() { return START_jaotis; }
         public long jaotis_COUNT() { return jaotis_COUNT; }
     }
@@ -31,11 +31,11 @@ public final class primaarsektsioon_tabel {
         List<sektsioon_VALUE> TULEMUS = new ArrayList<sektsioon_VALUE>();
         for (int INDEX = 0; INDEX < 4; INDEX++) {
             int Asukoht = 446 + INDEX * 16;
-            int 종류 = 첫구역[Asukoht + 4] & 0xff;
+            int tüüp = 첫구역[Asukoht + 4] & 0xff;
             long Käivita_2 = pöördjärjestusega_täisarv(첫구역, Asukoht + 8);
             long Suurus = pöördjärjestusega_täisarv(첫구역, Asukoht + 12);
-            if (종류 != 0 && Suurus != 0) {
-                TULEMUS.add(new sektsioon_VALUE(종류, Käivita_2, Suurus));
+            if (tüüp != 0 && Suurus != 0) {
+                TULEMUS.add(new sektsioon_VALUE(tüüp, Käivita_2, Suurus));
             }
         }
         return Collections.unmodifiableList(TULEMUS);

@@ -2,7 +2,7 @@
 
 대상은 `platforms/rpi4-native`의 자체 Java kánẹ́ẹ̀lì_iye, aṣàmúlò JVM, C maṣíìnì Darapọ̀,
 TCP/UDP·FTP, C 번역기 이식부, MicroPython 이식부, àtòpọ̀_ètò·ṣiṣẹ́_àṣẹ·시험 도구다.
-`golang/worldos/나라/KOR/orísun`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
+`golang/worldos/ilu/KOR/orísun`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
 x86 Java 커널과 공용 x86·ARM64 미리 번역기의 자체 선언도 명명 검사에 포함한다.
 Linux 실행판의 olùpèsè Àwọn_irinṣẹ́, OpenJDK 보조 Àwọn_irinṣẹ́ 및 외부 배포 orísun_ètò_afigijúwe 전체를
 한국어로 다시 작성했다는 뜻은 아니다.
@@ -44,7 +44,7 @@ Linux 실행판의 olùpèsè Àwọn_irinṣẹ́, OpenJDK 보조 Àwọn_irin�
 | 구현 | 한국어 ọ̀nà |
 |---|---|
 | kánẹ́ẹ̀lì_iye·ṣẹ́ẹ̀lì·Fáìlì ìpele_iye | `orísun/*.java` |
-| aṣàmúlò JVM | `aṣàmúlò/자바/자바가상기계.java` |
+| aṣàmúlò JVM | `aṣàmúlò/Java/자바가상기계.java` |
 | ARM64 maṣíìnì Darapọ̀ | `maṣíìnì/*.c`, `부팅/` |
 | TCP·UDP·FTP | `Alásopọ̀_kójọ/Alásopọ̀_kójọ.c`, `Alásopọ̀_kójọ/fáìlì_ṣàgbélọ.c` |
 | C 번역기 이식 | `시언어번역기/` |
@@ -164,7 +164,7 @@ Fáìlì 이름은 주된 기능을 나타내고, ÀKÀNṢEFỌMÚLÀ_iye 이�
 추가로 보존한 C·POSIX/lwIP/libassh 이름의 이유는
 [규격이름근거.json](규격이름근거.json)에 기록한다.
 `시언어번역기/번역기.c`는 TinyCC 외부 원문을 포함하는 Darapọ̀ 파일로 자체 선언이 없어서
-C 자체 선언 분석에서는 제외한다. gangan_détà kánẹ́ẹ̀lì_iye 빌드에서는 계속 컴파일한다.
+C 자체 선언 분석에서는 제외한다. gangan_détà kánẹ́ẹ̀lì_iye 빌드에서는 Tẹ̀_síwájú 컴파일한다.
 
 ### 말의 뿌리와 새로운 복합 Orúkọ
 

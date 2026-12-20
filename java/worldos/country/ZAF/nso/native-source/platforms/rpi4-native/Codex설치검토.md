@@ -37,7 +37,7 @@ SSH/VNC를 위한 phasewete_boleng 라이브러리를 넣은 상태도 HTTPS 구
 
 2. **외부 go_nea_ditirelo Codex와 자체 khenele_boleng Ikgokaganye — 첫 구현으로 권장**
    Linux PC에서 공식 CLI 또는 app-server를 실행하고 jkoros에는 전용 mošomiši Taelo/화면을 만든다.
-   호스트의 인증된 연결과 게스트 Faele Bala·수정·업로드·Taelo phethagatša_taelo 어댑터가 필요하다.
+   호스트의 인증된 연결과 게스트 Faele Bala·Fetoša·업로드·Taelo phethagatša_taelo 어댑터가 필요하다.
    기존 SSH/TCP 경로를 활용할 수 있으나, Faele 동기화나 Codex 전용 어댑터는 현재 구현되어 있지 않다.
    호스트에서 수행한 빌드와 게스트에서 수행한 phethagatša_taelo 결과를 명확히 구분한다.
    이 구성은 자체 커널을 유지하지만, 공식 CLI 자체는 외부 호스트에서 실행된다.
@@ -54,11 +54,11 @@ SSH/VNC를 위한 phasewete_boleng 라이브러리를 넣은 상태도 HTTPS 구
 
 ## 단계별 완료 기준
 
-- 직접 이식: `--version` Diriša → 인증/HTTPS → Faele Bala·수정 → ngwana_boleng Taelo phethagatša_taelo →
-  ya_kgokagano 입력/스트리밍 → tumelelo_boleng 제한·Khansela_tiro → 재부팅 후 Dipeakanyo/세션 보존을 각각 kgonthe_data 게스트에서 확인한다.
-- go_nea_ditirelo Ikgokaganye: 게스트에서 요청 입력 → go_nea_ditirelo Codex tiragalo_boleng_go_tsenya_tshedimošo → 게스트 Faele fetoša_boleng kgonthiša →
+- 직접 이식: `--version` Diriša → 인증/HTTPS → Faele Bala·Fetoša → ngwana_boleng Taelo phethagatša_taelo →
+  ya_kgokagano Tlaleletšo/스트리밍 → tumelelo_boleng 제한·Khansela_tiro → 재부팅 후 Dipeakanyo/세션 보존을 각각 kgonthe_data 게스트에서 확인한다.
+- go_nea_ditirelo Ikgokaganye: 게스트에서 요청 Tlaleletšo → go_nea_ditirelo Codex tiragalo_boleng_go_tsenya_tshedimošo → 게스트 Faele fetoša_boleng kgonthiša →
   게스트 javac/cc phethagatša_taelo → 결과 표시를 처음부터 끝까지 검증한다.
-- COSL 상업 조건을 유지하려면 새로 도입하는 런타임/통신 라이브러리의 라이선스와
+- COSL 상업 조건을 유지하려면 새로 도입하는 런타임/Poledišano 라이브러리의 라이선스와
   Codex 배포 버전의 제3자 고지를 검토한다. 외부 구성요소를 일괄 COSL로 재라이선스하지 않는다.
 
 ## 공식 문서
@@ -68,5 +68,5 @@ SSH/VNC를 위한 phasewete_boleng 라이브러리를 넣은 상태도 HTTPS 구
 - [샌드박스](https://learn.chatgpt.com/docs/sandboxing): 운영체제별 집행 mokgwa_mokgwa, Linux의 bubblewrap 및 mošomiši 네임스페이스 요구 사항.
 - [공개 구성요소](https://learn.chatgpt.com/docs/open-source): CLI/SDK/app-server의 공개 mohlodi_mohlare 위치와 비공개 구성요소 searoganyi_boleng_d8ba4873.
 
-공식 문서에는 jkoros를 Thekgo_boleng 대상으로 명시한 내용이 없다. 위 구현 Tsejana·개발 순서는
+공식 문서에는 jkoros를 Thekgo_boleng 대상으로 명시한 내용이 없다. Godimo 구현 Tsejana·개발 순서는
 현재 소스와 요구 기능을 대조한 기술적 판단이다.

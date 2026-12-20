@@ -31,9 +31,9 @@ public final class Nettverk_drivar {
 
     static boolean tilbakestill_VALUE() {
         mobil_VALUE.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int Køyr_2 = mobil_VALUE.밀리초();
+        int Køyr_2 = mobil_VALUE.millisekund();
         while ((mobil_VALUE.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (mobil_VALUE.밀리초() - Køyr_2 > 100) return false;
+            if (mobil_VALUE.millisekund() - Køyr_2 > 100) return false;
         수신위치 = 0; 송신칸 = 0;
         mobil_VALUE.입출력정수쓰기(입출력기준주소 + 0x30, mobil_VALUE.Nettverk_Minne());
         for (int INDEX = 0; INDEX < 4; INDEX++) mobil_VALUE.입출력정수쓰기(입출력기준주소 + 0x20 + INDEX * 4, mobil_VALUE.Nettverk_Minne() + 12288);
@@ -49,16 +49,16 @@ public final class Nettverk_drivar {
         if (입출력기준주소 == 0) return -19;
         if (lengd_VALUE < 14 || lengd_VALUE > 1514) return -90;
         int merkje_port = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int Køyr_2 = mobil_VALUE.밀리초();
+        int Køyr_2 = mobil_VALUE.millisekund();
         while ((mobil_VALUE.입출력정수읽기(merkje_port) & 0x2000) == 0)
-            if (mobil_VALUE.밀리초() - Køyr_2 > 100) return -110;
+            if (mobil_VALUE.millisekund() - Køyr_2 > 100) return -110;
         int Storleik = lengd_VALUE < 60 ? 60 : lengd_VALUE;
         for (int INDEX = 0; INDEX < Storleik; INDEX++)
             mobil_VALUE.skrive_Minne(mobil_VALUE.Nettverk_Minne() + 12288 + INDEX, INDEX < lengd_VALUE ? data[INDEX] : 0);
         mobil_VALUE.입출력정수쓰기(merkje_port, Storleik | 0x00080000);
-        Køyr_2 = mobil_VALUE.밀리초();
+        Køyr_2 = mobil_VALUE.millisekund();
         while ((mobil_VALUE.입출력정수읽기(merkje_port) & 0xe0008000) == 0)
-            if (mobil_VALUE.밀리초() - Køyr_2 > 100) return -110;
+            if (mobil_VALUE.millisekund() - Køyr_2 > 100) return -110;
         if ((mobil_VALUE.입출력정수읽기(merkje_port) & 0x8000) == 0) { feil_COUNT++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;

@@ -5,7 +5,7 @@ kernel	અંત_કરો_રિમોટ_આદેશ	(I)V	બોર્ડ_અ
 kernel	રિમોટ_પ્રતીક્ષા	(I)V	બોર્ડ_રિમોટ_પ્રતીક્ષા
 kernel	직렬쓰기	(I)V	board_putc
 kernel	직렬읽기	()I	board_getc
-kernel	밀리초	()I	board_millis
+kernel	મિલિસેકન્ડ	()I	board_millis
 kernel	화면준비	()I	board_framebuffer
 kernel	화면너비	()I	보드화면너비
 kernel	화면높이	()I	보드화면높이
@@ -54,6 +54,6 @@ user	મોકલો_નેટવર્ક	(II[II)I	tool_udp_send
 user	મોકલો_નેટવર્ક	(III[II)I	tool_udp_send_address
 user	통신받기	(I[II)I	tool_udp_recv
 user	નેટવર્ક_પૉર્ટ	(I)I	tool_udp_port
-user	밀리초	()I	tool_millis
+user	મિલિસેકન્ડ	()I	tool_millis
 user	그림대기	()I	tool_graphics_wait
-user	사각형	(IIIII)I	tool_rectangle
+user	લંબચોરસ	(IIIII)I	tool_rectangle

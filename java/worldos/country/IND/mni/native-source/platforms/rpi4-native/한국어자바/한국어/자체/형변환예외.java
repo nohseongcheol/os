@@ -4,6 +4,6 @@ package 한국어.자체;
 /** 한국어로 선언·던지기·잡기를 할 수 있는 형변환예외. */
 public class 형변환예외 extends java.lang.ClassCastException {
     public 형변환예외() { super(); }
-    public 형변환예외(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public 형변환예외(String শন্দোকনা_তাকপা) { super(শন্দোকনা_তাকপা); }
+    public String শন্দোকনা_তাকপা() { return getMessage(); }
 }

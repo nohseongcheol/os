@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[Loop_COUNT][buffer_endre_storleik];
     unsigned char sende[Loop_COUNT][buffer_endre_storleik];
     uint16_t 소비, 생산;
-    int 물리주소, Klargjer, 속도;
+    int 물리주소, Klargjer, hastigheit;
     uint32_t 집계[5];
     uintptr_t stadfeste_Neste_vare;
 } kabelbasert_VALUE __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *mobil_VALUE) {
         물리읽기(BRGPHY_MII_BMSR);
         int status_VALUE = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned metode_MODE = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = metode_MODE == 7 ? 1000 : metode_MODE == 5 ? 100 : metode_MODE == 2 ? 10 : 0;
-        kabelbasert_VALUE.속도 = status_VALUE >= 0 && (status_VALUE & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (kabelbasert_VALUE.속도) {
+        int hastigheit = metode_MODE == 7 ? 1000 : metode_MODE == 5 ? 100 : metode_MODE == 2 ? 10 : 0;
+        kabelbasert_VALUE.hastigheit = status_VALUE >= 0 && (status_VALUE & BRGPHY_BMSR_LINK) ? hastigheit : 0;
+        if (kabelbasert_VALUE.hastigheit) {
             uint32_t Innstillingar = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Innstillingar &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Innstillingar | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Innstillingar = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Innstillingar | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Innstillingar | (hastigheit == 1000 ? GENET_UMAC_CMD_SPEED_1000 : hastigheit == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(mobil_VALUE)) netif_set_link_up(mobil_VALUE);
         } else if (netif_is_link_up(mobil_VALUE)) netif_set_link_down(mobil_VALUE);
     }
@@ -253,8 +253,8 @@ void 유선망살피기(struct netif *mobil_VALUE) {
         synkronisere();
         uint32_t status_VALUE = 유선저장기(GENET_RX_DESC_STATUS(plassere_INDEX));
         unsigned lengd_VALUE = (status_VALUE & GENET_RX_DESC_STATUS_BUFLEN_MASK) >> GENET_RX_DESC_STATUS_BUFLEN_SHIFT;
-        uint32_t 경계 = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
-        if ((status_VALUE & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || lengd_VALUE < 16 || lengd_VALUE > 1538) kabelbasert_VALUE.집계[4]++;
+        uint32_t grense = GENET_RX_DESC_STATUS_SOP | GENET_RX_DESC_STATUS_EOP;
+        if ((status_VALUE & (grense | GENET_RX_DESC_STATUS_RX_ERROR)) != grense || lengd_VALUE < 16 || lengd_VALUE > 1538) kabelbasert_VALUE.집계[4]++;
         else {
             CLEAN_hurtigbufre(kabelbasert_VALUE.받기[plassere_INDEX], lengd_VALUE, 1);
             struct pbuf *data = pbuf_alloc(PBUF_RAW, lengd_VALUE - 2, PBUF_POOL);
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *mobil_VALUE) {
     }
 }
 uint32_t 유선망집계(unsigned oppføring_VALUE) {
-    return oppføring_VALUE < 5 ? kabelbasert_VALUE.집계[oppføring_VALUE] : oppføring_VALUE == 5 ? kabelbasert_VALUE.속도 : oppføring_VALUE == 6 ? kabelbasert_VALUE.Klargjer : 0;
+    return oppføring_VALUE < 5 ? kabelbasert_VALUE.집계[oppføring_VALUE] : oppføring_VALUE == 5 ? kabelbasert_VALUE.hastigheit : oppføring_VALUE == 6 ? kabelbasert_VALUE.Klargjer : 0;
 }

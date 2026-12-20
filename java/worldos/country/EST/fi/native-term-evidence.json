@@ -6,7 +6,16 @@
     "WorldOS native/terms.py (current implementation roles)"
   ],
   "review": "Native-speaker review pending; proposals are not official standard terminology.",
-  "lexical_evidence": [],
+  "lexical_evidence": [
+    {
+      "lexeme": "kone",
+      "role": "registered virtual machines",
+      "reference": "https://kotus.fi/sana/kone/",
+      "verified": "historical dictionary usage",
+      "historical_etymology": "Kotus documents instrument or device as a meaning in eighteenth-century Finnish writing.",
+      "compound_status": "modern function-based project proposal"
+    }
+  ],
   "thread_example": {
     "name": "작업가닥",
     "meaning": "An independently scheduled execution sequence; current kernel schedules cooperatively.",
@@ -51,5 +60,912 @@
     "etymology_review": "pending",
     "whole_roles": 2117,
     "pending_roles": 1481
+  },
+  "residual_names": {
+    "global_roles": {
+      "가상상자": "VirtualBoxHallinta",
+      "가상상자실행": "KäynnistysVirtualBoxilla",
+      "가짜상자": "VirtualBoxTestikaksonen",
+      "등록목록": "lueRekisteröityjenKoneidenLuettelo",
+      "리눅스시작": "LinuxProsessinAloituskohta",
+      "문서": "Ohjeet",
+      "가운데": "keskipiste",
+      "까닭": "syy",
+      "너비": "leveys",
+      "넷째": "neljäs",
+      "높이": "korkeus",
+      "다섯째": "viides",
+      "단말": "pääte",
+      "덧셈": "yhteenlasku",
+      "둘": "kaksi",
+      "둘째": "toinen",
+      "밀리초": "millisekunti",
+      "색": "väri",
+      "설명": "Kuvaus",
+      "성공": "menestys",
+      "셋째": "kolmas",
+      "속도": "vauhti",
+      "예제": "esimerkki",
+      "왼쪽": "vasen",
+      "접두": "Etuliite",
+      "차이": "erotus",
+      "첫째": "ensimmäinen",
+      "초": "sekunti",
+      "최대": "maksimi",
+      "최소": "minimi",
+      "하나": "yksi",
+      "한쌍": "pari",
+      "화면": "kuvaruutu",
+      "간격": "Välit",
+      "나누기": "jakomerkki",
+      "더하기": "plusmerkki",
+      "방향": "Suunta",
+      "빼기": "miinusmerkki",
+      "수량": "suure",
+      "연결됨": "Yhdistetty",
+      "조각": "fragmentti",
+      "통신": "kommunikaatio",
+      "후보": "kandidaatti",
+      "깊이": "Syvyys",
+      "나눗셈": "jakolasku",
+      "나중에": "Myöhemmin",
+      "네트워크": "netti",
+      "새라이브러리": "Uusi_kirjasto",
+      "새이름": "Uusi_nimi",
+      "수정": "Muuta",
+      "아래": "Alalaita",
+      "위": "Ylälaita",
+      "음수": "Negatiivinen",
+      "이후": "Jälkeen",
+      "자바": "Java",
+      "제한": "Rajattu_määrä",
+      "중앙처리장치": "suoritin",
+      "특수": "Erikoismerkit",
+      "플래그": "Tunnisteet",
+      "test_낱말": "test_sananen",
+      "계속": "Jatka",
+      "뒤로": "Takaisin"
+    },
+    "launcher_local_roles": {
+      "계산": "tiivisteenLaskija",
+      "기대해시": "odotettuTiiviste",
+      "부분": "polunOsa",
+      "빈칸": "ohitaTyhjämerkit",
+      "소유파일들": "julkaisunTiedostot",
+      "작업경로": "työhakemisto",
+      "추가인수": "lisäargumentit",
+      "호출": "suoritaTyökalu"
+    },
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "keskipiste",
+      "wikt/middle"
+    ],
+    "간격": [
+      "Välit",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "계속": [
+      "Jatka",
+      "commonvoice/fi/pages/contribute/common.ftl#continue"
+    ],
+    "글쇠판": [
+      "näppäimistö",
+      "cldr/keyboard"
+    ],
+    "기계": [
+      "kone",
+      "wikt/machine",
+      {
+        "entry_language_code": "fi",
+        "form": "*konëh",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "깊이": [
+      "Syvyys",
+      "ui/libreoffice/dbef70447901f730"
+    ],
+    "까닭": [
+      "syy",
+      "wikt/cause",
+      {
+        "entry_language_code": "fi",
+        "form": "*süü",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "나누기": [
+      "jakomerkki",
+      "cldr/annotation-➗"
+    ],
+    "나눗셈": [
+      "jakolasku",
+      "wikt-fr/40102092/2"
+    ],
+    "나중에": [
+      "Myöhemmin",
+      "ui/libreoffice/fd798b6e034b7a70"
+    ],
+    "너비": [
+      "leveys",
+      "wd/P2049"
+    ],
+    "네트워크": [
+      "netti",
+      "wikt-fr/40090341/3"
+    ],
+    "넷째": [
+      "neljäs",
+      "wikt/fourth",
+      {
+        "entry_language": "Finnish",
+        "form": "*neljänci",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "높이": [
+      "korkeus",
+      "wd/P2048",
+      {
+        "entry_language_code": "fi",
+        "form": "*korkëduc",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "다섯째": [
+      "viides",
+      "wikt/fifth",
+      {
+        "entry_language": "Finnish",
+        "form": "*viidenci",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "단말": [
+      "pääte",
+      "wikt/terminal"
+    ],
+    "단추": [
+      "painike",
+      "wikt/button"
+    ],
+    "닫기": [
+      "Sulje",
+      "ui/gtk/5aed754f0aa692e2"
+    ],
+    "더하기": [
+      "plusmerkki",
+      "cldr/annotation-➕"
+    ],
+    "덧셈": [
+      "yhteenlasku",
+      "wikt/addition"
+    ],
+    "둘": [
+      "kaksi",
+      "wikt/two",
+      {
+        "entry_language": "Finnish",
+        "form": "*kakci",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "toinen",
+      "wikt/second",
+      {
+        "entry_language_code": "fi",
+        "form": "*toinën",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "뒤로": [
+      "Takaisin",
+      "commonvoice/fi/pages/demo.ftl#card-button-back"
+    ],
+    "밀리초": [
+      "millisekunti",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "Suunta",
+      "ui/gtk/60041dd87409b06f"
+    ],
+    "빼기": [
+      "miinusmerkki",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "suorakulmio",
+      "wikt/rectangle"
+    ],
+    "새라이브러리": [
+      "Uusi kirjasto",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "Uusi nimi",
+      "ui/libreoffice/4db13c920910af6d"
+    ],
+    "색": [
+      "väri",
+      "wd/Q1075",
+      {
+        "entry_language_code": "fi",
+        "form": "färg",
+        "language": "sv",
+        "relation": "borrowed"
+      }
+    ],
+    "설명": [
+      "Kuvaus",
+      "mw/listfiles_description"
+    ],
+    "설정": [
+      "Asetukset",
+      "ui/gtk/2762d4edf524f1a9"
+    ],
+    "성공": [
+      "menestys",
+      "wikt/success"
+    ],
+    "셋째": [
+      "kolmas",
+      "wikt/third",
+      {
+        "entry_language": "Finnish",
+        "form": "*kolmanci",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "속도": [
+      "vauhti",
+      "wikt/speed"
+    ],
+    "수량": [
+      "suure",
+      "wikt-native/Finnish"
+    ],
+    "수정": [
+      "Muuta",
+      "ui/libreoffice/c9c4ca6370b242f4"
+    ],
+    "아래": [
+      "Alalaita",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "언어": [
+      "Kieli",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "fi",
+        "form": "*keeli",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "연결": [
+      "Yhdistä",
+      "ui/gtk/4785f10a2c018e65"
+    ],
+    "연결됨": [
+      "Yhdistetty",
+      "ui/gtk/f357a636d8d50424"
+    ],
+    "열기": [
+      "Avaa",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "예외": [
+      "poikkeus",
+      "wikt/exception"
+    ],
+    "예제": [
+      "esimerkki",
+      "wikt/example"
+    ],
+    "왼쪽": [
+      "vasen",
+      "wikt/left",
+      {
+        "entry_language_code": "fi",
+        "form": "*vasën",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "위": [
+      "Ylälaita",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "위치": [
+      "paikka",
+      "wikt/position"
+    ],
+    "음수": [
+      "Negatiivinen",
+      "ui/libreoffice/c2742fbd8c63866e"
+    ],
+    "이후": [
+      "Jälkeen",
+      "ui/libreoffice/b47c51753ad55bac"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장기": [
+      "rekisteri",
+      "wikt/register",
+      {
+        "entry_language_code": "fi",
+        "form": "register",
+        "language": "sv",
+        "relation": "derived"
+      }
+    ],
+    "전문": [
+      "datagrammi",
+      "wikt-native/Finnish",
+      {
+        "entry_language": "Finnish",
+        "form": "datagram",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "접두": [
+      "Etuliite",
+      "mw/interwiki-prefix-label"
+    ],
+    "정수": [
+      "kokonaisluku",
+      "wd/Q12503"
+    ],
+    "제한": [
+      "Rajattu määrä",
+      "ui/libreoffice/407d857343cd6c8e"
+    ],
+    "조각": [
+      "fragmentti",
+      "wikt-native/Finnish",
+      {
+        "entry_language": "Finnish",
+        "form": "fragmentum",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "중앙처리장치": [
+      "suoritin",
+      "wikt-fr/39770912/0"
+    ],
+    "중지": [
+      "Pysäytä",
+      "ui/gtk/6ffda5fd75fe43e2"
+    ],
+    "차이": [
+      "erotus",
+      "wikt/difference"
+    ],
+    "참조": [
+      "viite",
+      "wikt/reference"
+    ],
+    "첫째": [
+      "ensimmäinen",
+      "wikt/first",
+      {
+        "entry_language": "Finnish",
+        "form": "*encimeinen",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "초": [
+      "sekunti",
+      "cldr/duration-second",
+      {
+        "entry_language_code": "fi",
+        "form": "sekund",
+        "language": "sv",
+        "relation": "borrowed"
+      }
+    ],
+    "최대": [
+      "maksimi",
+      "wikt/maximum",
+      {
+        "entry_language": "Finnish",
+        "form": "maximus",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "최소": [
+      "minimi",
+      "wikt/minimum",
+      {
+        "entry_language": "Finnish",
+        "form": "minimus",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "컴파일러": [
+      "kääntäjä",
+      "wikt/compiler"
+    ],
+    "통신": [
+      "kommunikaatio",
+      "wikt-native/Finnish",
+      {
+        "entry_language": "Finnish",
+        "form": "commūnicātiō",
+        "language": "la",
+        "relation": "derived"
+      }
+    ],
+    "특수": [
+      "Erikoismerkit",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "파일체계": [
+      "tiedostojärjestelmä",
+      "wikt/file system"
+    ],
+    "플래그": [
+      "Tunnisteet",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "하나": [
+      "yksi",
+      "wikt/one",
+      {
+        "entry_language": "Finnish",
+        "form": "*ükci",
+        "language": "urj-fin-pro",
+        "relation": "inherited"
+      }
+    ],
+    "한쌍": [
+      "pari",
+      "wikt/pair",
+      {
+        "entry_language_code": "fi",
+        "form": "par",
+        "language": "gmq-osw",
+        "relation": "borrowed"
+      }
+    ],
+    "화면": [
+      "kuvaruutu",
+      "wikt/screen"
+    ],
+    "활성": [
+      "Aktiivinen",
+      "ui/gtk/bf46653e269a7507"
+    ],
+    "후보": [
+      "kandidaatti",
+      "wikt-native/Finnish",
+      {
+        "entry_language": "Finnish",
+        "form": "candidātus",
+        "language": "la",
+        "relation": "derived"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/middle": {
+      "url": "https://en.wiktionary.org/wiki/middle#English"
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "commonvoice/fi/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/fi/pages/contribute/common.ftl"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt/machine": {
+      "url": "https://en.wiktionary.org/wiki/machine#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/dbef70447901f730": {
+      "component": "svx",
+      "context": "docking3deffects|depthft",
+      "korean": "깊이(_D)",
+      "msgid": "_Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "wikt-fr/40102092/2": {
+      "entry": "division",
+      "role": "나눗셈",
+      "translation_section": 2,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40102092"
+    },
+    "ui/libreoffice/fd798b6e034b7a70": {
+      "component": "dbaccess",
+      "context": "migrationwarndialog|later",
+      "korean": "나중에(_L)",
+      "msgid": "_Later",
+      "roles": [
+        "나중에"
+      ]
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt-fr/40090341/3": {
+      "entry": "réseau",
+      "role": "네트워크",
+      "translation_section": 3,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40090341"
+    },
+    "wikt/fourth": {
+      "url": "https://en.wiktionary.org/wiki/fourth#English"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt/fifth": {
+      "url": "https://en.wiktionary.org/wiki/fifth#English"
+    },
+    "wikt/terminal": {
+      "url": "https://en.wiktionary.org/wiki/terminal#English"
+    },
+    "wikt/button": {
+      "url": "https://en.wiktionary.org/wiki/button#English"
+    },
+    "ui/gtk/5aed754f0aa692e2": {
+      "component": "po",
+      "context": "",
+      "korean": "닫기",
+      "msgid": "Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "wikt/addition": {
+      "url": "https://en.wiktionary.org/wiki/addition#English"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/fi/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/fi/pages/demo.ftl"
+    },
+    "ui/gtk/60041dd87409b06f": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/4db13c920910af6d": {
+      "component": "sc",
+      "context": "movecopysheet|newNameLabel",
+      "korean": "새 이름(_N)",
+      "msgid": "New _name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "ui/gtk/2762d4edf524f1a9": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "설정",
+      "msgid": "Settings",
+      "roles": [
+        "설정"
+      ]
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt/speed": {
+      "url": "https://en.wiktionary.org/wiki/speed#English"
+    },
+    "wikt-native/Finnish/suure": {
+      "url": "https://en.wiktionary.org/wiki/suure#Finnish",
+      "language": "fi"
+    },
+    "ui/libreoffice/c9c4ca6370b242f4": {
+      "component": "svx",
+      "context": "chinesedictionary|modify",
+      "korean": "수정(_M)",
+      "msgid": "_Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/gtk/4785f10a2c018e65": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_N)",
+      "msgid": "Co_nnect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/gtk/f357a636d8d50424": {
+      "component": "po",
+      "context": "",
+      "korean": "연결됨",
+      "msgid": "Connected",
+      "roles": [
+        "연결됨"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt/exception": {
+      "url": "https://en.wiktionary.org/wiki/exception#English"
+    },
+    "wikt/example": {
+      "url": "https://en.wiktionary.org/wiki/example#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "wikt/position": {
+      "url": "https://en.wiktionary.org/wiki/position#English"
+    },
+    "ui/libreoffice/c2742fbd8c63866e": {
+      "component": "sfx2",
+      "context": "editdurationdialog|negative",
+      "korean": "음수(_N)",
+      "msgid": "_Negative",
+      "roles": [
+        "음수"
+      ]
+    },
+    "ui/libreoffice/b47c51753ad55bac": {
+      "component": "cui",
+      "context": "numberingoptionspage|suffixft",
+      "korean": "이후:",
+      "msgid": "After:",
+      "roles": [
+        "이후"
+      ]
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt/register": {
+      "url": "https://en.wiktionary.org/wiki/register#English"
+    },
+    "wikt-native/Finnish/datagrammi": {
+      "url": "https://en.wiktionary.org/wiki/datagrammi#Finnish",
+      "language": "fi"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "ui/libreoffice/407d857343cd6c8e": {
+      "component": "dbaccess",
+      "context": "querypropertiesdialog|limit-label",
+      "korean": "제한:",
+      "msgid": "Limit:",
+      "roles": [
+        "제한"
+      ]
+    },
+    "wikt-native/Finnish/fragmentti": {
+      "url": "https://en.wiktionary.org/wiki/fragmentti#Finnish",
+      "language": "fi"
+    },
+    "wikt-fr/39770912/0": {
+      "entry": "processeur",
+      "role": "중앙처리장치",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39770912"
+    },
+    "ui/gtk/6ffda5fd75fe43e2": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "wikt/difference": {
+      "url": "https://en.wiktionary.org/wiki/difference#English"
+    },
+    "wikt/reference": {
+      "url": "https://en.wiktionary.org/wiki/reference#English"
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wikt/maximum": {
+      "url": "https://en.wiktionary.org/wiki/maximum#English"
+    },
+    "wikt/minimum": {
+      "url": "https://en.wiktionary.org/wiki/minimum#English"
+    },
+    "wikt/compiler": {
+      "url": "https://en.wiktionary.org/wiki/compiler#English"
+    },
+    "wikt-native/Finnish/kommunikaatio": {
+      "url": "https://en.wiktionary.org/wiki/kommunikaatio#Finnish",
+      "language": "fi"
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "wikt/file system": {
+      "url": "https://en.wiktionary.org/wiki/file%20system#English"
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    },
+    "wikt/screen": {
+      "url": "https://en.wiktionary.org/wiki/screen#English"
+    },
+    "ui/gtk/bf46653e269a7507": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "활성",
+      "msgid": "Active",
+      "roles": [
+        "활성"
+      ]
+    },
+    "wikt-native/Finnish/kandidaatti": {
+      "url": "https://en.wiktionary.org/wiki/kandidaatti#Finnish",
+      "language": "fi"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_sananen",
+      "subject_role": "단어",
+      "attestation": [
+        "sananen",
+        "wikt-native/Finnish"
+      ],
+      "sources": {
+        "wikt-native/Finnish/sananen": {
+          "url": "https://en.wiktionary.org/wiki/sananen#Finnish",
+          "language": "fi"
+        }
+      }
+    }
   }
 }

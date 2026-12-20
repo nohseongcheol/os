@@ -24,7 +24,7 @@ def main():
     if args.action == 'build':
         if args.arguments: parser.error('build uses the pinned workspace configuration; use openjdk_build.py for options')
         record = json.loads((work / 'source.json').read_text())
-        target = ['/usr/bin/python3', str(root / 'compiler/컴파일러.py'), '--target', 'openjdk-build',
+        target = ['/usr/bin/python3', str(root / 'compiler/compilador.py'), '--target', 'openjdk-build',
                   '--java-home', '/usr/lib/jvm/java-25-openjdk', '--jobs', '2',
                   '-o', str(work / 'linux-x86_64'), record['source_directory']]
     elif args.action == 'test':

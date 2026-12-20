@@ -5,7 +5,7 @@ import java.nio.file.*;
 import java.security.MessageDigest;
 import java.util.*;
 
-/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java 도구. */
+/** 독립 국가판의 의존성 검사·복원·빌드·실행을 맡는 호스트 Java Werkzeuge. */
 public final class 국가실행기 {
     static final class 자료해석기 {
         final String 원문; int 위치;
@@ -46,9 +46,9 @@ public final class 국가실행기 {
             }
             int 시작 = 위치 - 1;
             while (위치 < 원문.length() && ",]} \t\r\n".indexOf(원문.charAt(위치)) < 0) 위치++;
-            String 값 = 원문.substring(시작, 위치);
-            if (값.equals("true")) return Boolean.TRUE; if (값.equals("false")) return Boolean.FALSE; if (값.equals("null")) return null;
-            return Double.valueOf(값);
+            String Kennung_oder_Dateinoame = 원문.substring(시작, 위치);
+            if (Kennung_oder_Dateinoame.equals("true")) return Boolean.TRUE; if (Kennung_oder_Dateinoame.equals("false")) return Boolean.FALSE; if (Kennung_oder_Dateinoame.equals("null")) return null;
+            return Double.valueOf(Kennung_oder_Dateinoame);
         }
     }
     static String 해시(Path 경로) throws Exception {
@@ -57,7 +57,7 @@ public final class 국가실행기 {
         return 해시글(계산.digest());
     }
     static String 해시글(byte[] 자료) {
-        StringBuilder 글 = new StringBuilder(); for (byte 값 : 자료) 글.append(String.format(Locale.ROOT,"%02x",값 & 255)); return 글.toString();
+        StringBuilder 글 = new StringBuilder(); for (byte Kennung_oder_Dateinoame : 자료) 글.append(String.format(Locale.ROOT,"%02x",Kennung_oder_Dateinoame & 255)); return 글.toString();
     }
     static Path 내부경로(Path 기준, String 이름) {
         Path 결과 = 기준.resolve(이름).normalize();
@@ -81,10 +81,10 @@ public final class 국가실행기 {
         int 상태 = new ProcessBuilder("tar","--no-same-owner","--no-same-permissions","-xzf",압축.toString(),"-C",목적.toString()).inheritIO().start().waitFor();
         if (상태 != 0) throw new IOException("의존성 압축 해제 실패");
     }
-    static void 호출(Path 작업경로, Path 도구, List<String> 인수, Map<String,String> 환경) throws Exception {
-        List<String> 명령 = new ArrayList<>(Arrays.asList("python3", 도구.toString())); 명령.addAll(인수);
+    static void 호출(Path 작업경로, Path Werkzeuge, List<String> 인수, Map<String,String> 환경) throws Exception {
+        List<String> 명령 = new ArrayList<>(Arrays.asList("python3", Werkzeuge.toString())); 명령.addAll(인수);
         ProcessBuilder 실행 = new ProcessBuilder(명령).directory(작업경로.toFile()).inheritIO(); 실행.environment().putAll(환경);
-        int 상태 = 실행.start().waitFor(); if (상태 != 0) throw new IOException("도구 실패: " + 도구 + " (" + 상태 + ")");
+        int 상태 = 실행.start().waitFor(); if (상태 != 0) throw new IOException("Werkzeuge 실패: " + Werkzeuge + " (" + 상태 + ")");
     }
     @SuppressWarnings("unchecked")
     public static void main(String[] 인수) throws Exception {

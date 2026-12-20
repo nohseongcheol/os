@@ -33,8 +33,8 @@ void nlr_jump_fail(void *মান) {
 void abort(void) { nlr_jump_fail(NULL); }
 void gc_collect(void) { gc_collect_start(); gc_helper_collect_regs_and_stack(); gc_collect_end(); }
 mp_import_stat_t mp_import_stat(const char *পথ_2) {
-    intptr_t 종류 = 사용자호출(18, (uintptr_t)পথ_2, 0, 0, 0, 0, 0);
-    return 종류 == 2 ? MP_IMPORT_STAT_DIR : 종류 == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
+    intptr_t জিনিস = 사용자호출(18, (uintptr_t)পথ_2, 0, 0, 0, 0, 0);
+    return জিনিস == 2 ? MP_IMPORT_STAT_DIR : জিনিস == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
 }
 mp_lexer_t *mp_lexer_new_from_file(qstr ফাইল_ভুক্তি_নাম) {
     intptr_t ফাইল_হাতল = 사용자호출(3, (uintptr_t)qstr_str(ফাইল_ভুক্তি_নাম), 0, 0, 0, 0, 0);
@@ -92,3 +92,5 @@ int ব্যবহারকারী_শুরু(int 미사용값) {
     }
     mp_deinit(); return অবস্হা_মান;
 }
+
+extern __typeof__(ব্যবহারকারী_শুরু) user_start __attribute__((alias("ব্যবহারকারী_শুরু")));

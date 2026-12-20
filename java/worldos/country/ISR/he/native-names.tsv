@@ -1,6 +1,7 @@
 original	localized	status
 c문자열	מ_מחרוזת	functional-proposal
 test_switch와재귀	נסה_מתג_פעולת_גם_רקורסיה	functional-proposal
+test_낱말	test_מילה	functional-proposal
 test_내보내기검증	נסה_ייצא_אימות	functional-proposal
 test_다른VM이름충돌	נסה_אחר_מחשב_וירטואלי_שם_התנגשות	functional-proposal
 test_붙이기유니코드	נסה_הדבק_פעולת_גם_יוניקוד	functional-proposal
@@ -25,15 +26,22 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 가림	מסיכה_ערך	functional-proposal
 가림값	מסיכת_סיביות	functional-proposal
 가상기계	מחשב_וירטואלי	functional-proposal
+가상기계들	מכונות_וירטואליות	functional-proposal
+가상상자	מנהל_VirtualBox	functional-proposal
+가상상자실행	הפעלה_באמצעות_VirtualBox	functional-proposal
 가상입력도구	וירטואלי_קלט_כלי	functional-proposal
 가상주소	כתובת_וירטואלית	functional-proposal
 가상표시장치	וירטואלי_צג	functional-proposal
 가상호출	וירטואלי_שיחה	functional-proposal
+가운데	אֶמְצַע	functional-proposal
 가지	ענף_ערך	functional-proposal
+가짜상자	כפיל_בדיקה_VirtualBox	functional-proposal
+간격	ריווח	functional-proposal
 감시	צג_ערך	functional-proposal
 감시경로	צג_נתיב	functional-proposal
 값	ערך	functional-proposal
 값269	ערך_269	functional-proposal
+개발	הִתְפַּתְּחוּת	functional-proposal
 개발꾸러미	ערכת_פיתוח	functional-proposal
 개발꾸러미내보내기	ייצא_ערכת_פיתוח_תוכנה	functional-proposal
 개발꾸러미번역	ערכת_פיתוח_תוכנה_בנה	functional-proposal
@@ -45,7 +53,9 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 객체	אובייקט_ערך	functional-proposal
 객체참조	אובייקט_הפנה	functional-proposal
 갱신	רענן	functional-proposal
+거리	מֶרְחָק	functional-proposal
 거부	דחייה_ערך	functional-proposal
+거짓	שקר	functional-proposal
 검사식	שיק_ביטוי	functional-proposal
 검사자리	שיק_עמדה	functional-proposal
 검사합	בדיקת_סיכום	functional-proposal
@@ -64,6 +74,7 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 결과자료	תוצאה_נתונים	functional-proposal
 겹	שכבת_על_ערך	functional-proposal
 겹찾기	חפש_שכפל	functional-proposal
+경계	גְּבוּל	functional-proposal
 경로	נתיב	functional-proposal
 경로검사	שיק_נתיב	functional-proposal
 경로들	נתיב_רשימה	functional-proposal
@@ -75,6 +86,8 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 경로이름	נתיב_שם	functional-proposal
 경로인수	נתיב_ארגומנט	functional-proposal
 경로확인	לאמת_נתיב	functional-proposal
+계산	חישוב	functional-proposal
+계속	המשך	functional-proposal
 계승	עצרת	functional-proposal
 계층	שכבה_ערך	functional-proposal
 고객	לקוח_ערך	functional-proposal
@@ -113,6 +126,7 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 구역표위치	מקטע_טבלה_עמדה	functional-proposal
 구역항목크기	מקטע_ערך_גודל	functional-proposal
 구조	ארכיטקטורה	functional-proposal
+구현	מִימוּשׁ	functional-proposal
 구획	פלח_ערך	functional-proposal
 구획파일	מחיצה_קובץ	functional-proposal
 국가실행기	מוסיקת_קאנטרי_מפעיל	functional-proposal
@@ -203,7 +217,9 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 기호	סימן	functional-proposal
 기호자료	סימן_נתונים	functional-proposal
 길	נתיב_ערך	functional-proposal
+길이	אורך	functional-proposal
 깃발	דגל_ערך	functional-proposal
+깊이	עומק	functional-proposal
 꺼내기	מוסיקת_פופ_ערך	functional-proposal
 꼬리표들	קטגוריות_רשימה	functional-proposal
 꾸러미	חבילה	functional-proposal
@@ -226,7 +242,9 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 끝주소	כתובת_קצה	functional-proposal
 끝표시	סיים_שיחה_סמן	functional-proposal
 끼워넣기	הוספה	functional-proposal
+나누기	סימן_חילוק	functional-proposal
 나눔	בית_תוצאה	functional-proposal
+나눗셈	חילוק	functional-proposal
 나라	מוסיקת_קאנטרי_ערך	functional-proposal
 내려받기	הורד	functional-proposal
 내보낼함수	ייצא_פעולת_שירות	functional-proposal
@@ -235,12 +253,14 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 내용	תוכן_ערך	functional-proposal
 내용시작	תוכן_התחל	functional-proposal
 내용자료	מטען_נתונים	functional-proposal
+너비	רוחב	functional-proposal
 넓은글자	תו_רחב	functional-proposal
 넘침	גלישה_ערך	functional-proposal
 넘침여부	גלישה	functional-proposal
 네모그리기	ציור_מלבן	functional-proposal
 네이티브시험	נסה_מקורי	functional-proposal
 네트워크예제	דוגמתרשת	functional-proposal
+넷째	רביעי	functional-proposal
 논리곱	פעולת_גם	functional-proposal
 높이	גובה_ערך	functional-proposal
 높이값	נדרש_גובה_ערך	functional-proposal
@@ -251,6 +271,7 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 다른항목	אחר_ערך	functional-proposal
 다리	גשר_ערך	functional-proposal
 다리형	גשר_כתב	functional-proposal
+다섯째	חמישי	functional-proposal
 다시	נסה_שנית_ערך	functional-proposal
 다음	הבא_פריט	functional-proposal
 다음가닥	הבא_שרשור	functional-proposal
@@ -287,9 +308,11 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 대화기록	תמליל	functional-proposal
 대화허용	אפשר_אינטראקטיבי	functional-proposal
 대화형	אינטראקטיבי	functional-proposal
+더하기	סימן_חיבור	functional-proposal
 덧붙이기	צירוף_ערך	functional-proposal
 덧붙임	צירוף_מצב	functional-proposal
 덧붙임여부	צירוף	functional-proposal
+덧셈	חִיבּוּר	functional-proposal
 도구	כלים	functional-proposal
 도구글자	כלי_תו	functional-proposal
 도구닫기	כלי_סגור	functional-proposal
@@ -331,7 +354,10 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 되돌림저장	נקודת_ביקורת	functional-proposal
 되돌림주소	כתובת_לולאה_חוזרת	functional-proposal
 되보내기	הד_מענה	functional-proposal
+둘	שתיים	functional-proposal
+둘째	שני	functional-proposal
 뒤	הקודם_ערך	functional-proposal
+뒤로	הקודם	functional-proposal
 뒤범위	נגרר_טווח	functional-proposal
 뒤파이프	נגרר_פס_אנכי	functional-proposal
 뒤형	הקודם_סוג_ערך	functional-proposal
@@ -341,11 +367,14 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 들어가기	הזן	functional-proposal
 들어온연결	שיחה_נכנסת_קשר	functional-proposal
 등록	אוגר_ערך_bb216f10	functional-proposal
+등록목록	פענוח_רשימת_המכונות_הרשומות	functional-proposal
 따옴표	ציטוט	functional-proposal
+뜻	כוונה	functional-proposal
 띠높이	רצועה_גובה	functional-proposal
 라이브러리	ספריה	functional-proposal
 라이선스검토	רשיון_סקירה	functional-proposal
 로그	לרשום_ערך	functional-proposal
+리눅스시작	נקודת_כניסה_לתהליך_לינוקס	functional-proposal
 마감	תאריך_יעד_ערך	functional-proposal
 마감시각	תאריך_יעד_זמן	functional-proposal
 마디	צומת_ערך	functional-proposal
@@ -447,6 +476,7 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 묶인주소	גבול_למען	functional-proposal
 묶임	מערכות_מידע_גבול	functional-proposal
 문맥	הקשר_ערך	functional-proposal
+문서	תיעוד	functional-proposal
 문서관리	מסמך_מנהל	functional-proposal
 문자값	נקודת_קוד	functional-proposal
 문자단말	טקסט_מסוף	functional-proposal
@@ -468,9 +498,11 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 미리번역기억조회	עץ_אובייקטי_יישומים_זיכרון_חפושׂ	functional-proposal
 미리번역실행	עץ_אובייקטי_יישומים_זמן_ריצה	functional-proposal
 미리번역원문	עץ_אובייקטי_יישומים_מקור	functional-proposal
+밀리초	אלפית_שנייה	functional-proposal
 밀어쓰기	מיושר_פלט	functional-proposal
 밀어올리기	גלול	functional-proposal
 바깥전문보내기	שלח_חיצוני_יחידת_נתונים	functional-proposal
+바꾸기	החלפה	functional-proposal
 바꿈요청	שנה_בקשה	functional-proposal
 바로가기	קיצור_דרך_ערך	functional-proposal
 바이트	בית_ערך	functional-proposal
@@ -495,6 +527,7 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 받음	לקבל_קשר	functional-proposal
 방송	שדר_ערך	functional-proposal
 방식	פעולת_שירות_מצב	functional-proposal
+방향	כיוון	functional-proposal
 배열	מערך_ערך	functional-proposal
 배열돌려주기	החזר_מערך	functional-proposal
 배열만들기	הקצה_מערך	functional-proposal
@@ -643,6 +676,7 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 빌드하기	בנה	functional-proposal
 빨강이동	אדום_הזזה	functional-proposal
 빨이	אדום_ערוץ_הזזה	functional-proposal
+빼기	סימן_חיסור	functional-proposal
 뿌리	בסיס_ערך	functional-proposal
 뿌리주소	בסיס_למען	functional-proposal
 사각그림	מלבן_למלא	functional-proposal
@@ -728,7 +762,10 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 상호통신망규약사판인가	מערכות_מידע_חיסון_נגד_פוליו_4_פרוטוקול	functional-proposal
 상호통신망등록	אוגר_פרוטוקול_אינטרנט	functional-proposal
 상호통신망받기	לקבל_ענן_מנה	functional-proposal
+새라이브러리	ספרייה_חדשה	functional-proposal
 새번호	מספר_חדש	functional-proposal
+새이름	שם_חדש	functional-proposal
+색	צבע	functional-proposal
 색인	חפושׂ_מדד	functional-proposal
 생성	יצר	functional-proposal
 서버	שרת_ערך	functional-proposal
@@ -743,6 +780,7 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 선택	קטע_נבחר_ערך	functional-proposal
 선택기	בורר_a916db4e	functional-proposal
 선택사항	אפשרויות	functional-proposal
+설명	תיאור	functional-proposal
 설정	הגדרות	functional-proposal
 설정값	הגדרות_ערך	functional-proposal
 설정경로	הגדרות_נתיב	functional-proposal
@@ -753,10 +791,12 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 설정확인	ודא_אמת_הגדרות	functional-proposal
 설치	התקן_ערך	functional-proposal
 설치경로	התקנה_נתיב	functional-proposal
+성공	הַצלָחָה	functional-proposal
 세대	דור_ערך	functional-proposal
 세로	אנכי_עמדה	functional-proposal
 세로이동	אנכי	functional-proposal
 셈통	מונה_ערך	functional-proposal
+셋째	שלישי	functional-proposal
 셸	מעטפת	functional-proposal
 셸과터미널	מעטפת_פעולת_גם_מסוף	functional-proposal
 셸대기중	מעטפת_ממתין	functional-proposal
@@ -775,6 +815,7 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 소유자	בעלים_אובייקט	functional-proposal
 소유종	בעלים	functional-proposal
 소유표식	בעלות_סמן	functional-proposal
+속도	מְהִירוּת	functional-proposal
 속성	ערך_תכונה	functional-proposal
 속성값	תכונה_נתונים	functional-proposal
 속성건너	דלג_תכונה	functional-proposal
@@ -800,6 +841,7 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 수신하기	לקבל_דואר	functional-proposal
 수신흐름	לקבל_זרם	functional-proposal
 수용량	מאגר_קיבולת	functional-proposal
+수정	שינוי	functional-proposal
 순서	סדר_ערך	functional-proposal
 순서들	סדר_רשימה	functional-proposal
 순환	מחזור_ערך	functional-proposal
@@ -839,6 +881,7 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 시작클래스	ערך_כיתה	functional-proposal
 시작하기	התחל_משימה	functional-proposal
 시피유권한	מעבד_הרשאה_רמה	functional-proposal
+시험	בדיקות	functional-proposal
 시험목록	רשימת_בדיקות	functional-proposal
 시험사례	מפרט_בדיקה	functional-proposal
 시험순서	נסה_רצף	functional-proposal
@@ -900,6 +943,7 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 씨시험	נסה_מ	functional-proposal
 씨앗	ערך_זרע	functional-proposal
 씨앗상태	זרע_מצב	functional-proposal
+아래	למטה	functional-proposal
 아이피	כתובת_IP	functional-proposal
 안내문	לבקש	functional-proposal
 안내분류	עזרה_אזור	functional-proposal
@@ -933,6 +977,7 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 연결다리	גשר	functional-proposal
 연결닫기	סגור_קשר	functional-proposal
 연결대기한도	מצבור_פריטי_עבודה	functional-proposal
+연결됨	מחובר	functional-proposal
 연결요청처리	נקודת_אחיזה_קשר_בקשה	functional-proposal
 연결장치	קשר_התקן	functional-proposal
 연결접속번호	יציאת_TCP	functional-proposal
@@ -974,6 +1019,7 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 예외종	חריגה_כיתה	functional-proposal
 예외참조	חריגה_הפנה	functional-proposal
 예외처리	נקודת_אחיזה_חריגה	functional-proposal
+예제	דוגמאות	functional-proposal
 오류	שגיאה	functional-proposal
 오류값	קוד_שגיאה	functional-proposal
 오류번호	מספר_שגיאה	functional-proposal
@@ -997,6 +1043,7 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 외부원문	במעלה	functional-proposal
 외부접속안내	חיצוני_קשר_מדריך	functional-proposal
 외부참조	חיצוני_הפנה	functional-proposal
+왼쪽	שְׂמֹאל	functional-proposal
 요구	דרישה_ערך	functional-proposal
 요소	רכיב_ערך	functional-proposal
 요약	סיכום_ערך	functional-proposal
@@ -1046,6 +1093,8 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 원소형식	רכיב	functional-proposal
 원천	דור_קודם_מקור	functional-proposal
 원천파일	דור_קודם_מקור_קבצים	functional-proposal
+웹	דפדפן	functional-proposal
+위	למעלה	functional-proposal
 위치	מיקום	functional-proposal
 위치값	עמדה_ערך	functional-proposal
 위치얻기	לקבל_עמדה_9492ef84	functional-proposal
@@ -1063,6 +1112,7 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 유형	כתב_אזור	functional-proposal
 유효무리식별자	יעיל_לקבץ_מזהה	functional-proposal
 유효사용자식별자	יעיל_מזהה_משתמש	functional-proposal
+음수	שלילי	functional-proposal
 응답	מענה	functional-proposal
 응답끝점	תגובה_משתתף	functional-proposal
 응답보내기	שלח_תגובה	functional-proposal
@@ -1095,6 +1145,8 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 이름형식	שם_לעצב	functional-proposal
 이미지	בנה_תמונה	functional-proposal
 이용허락파일	רשיון	functional-proposal
+이유	סיבה	functional-proposal
+이후	אחרי	functional-proposal
 인수	ארגומנטים	functional-proposal
 인수기억	ארגומנט_זיכרון	functional-proposal
 인수목록	ארגומנט_רשימה	functional-proposal
@@ -1122,6 +1174,7 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 읽기작업	קורא	functional-proposal
 읽기전용	לקריאה_בלבד_ערך	functional-proposal
 읽기전용값	לקריאה_בלבד_קוד	functional-proposal
+읽은값	הערך_שנקרא	functional-proposal
 임시파일	קובץ_זמני	functional-proposal
 입력	קלט_ערך	functional-proposal
 입력값	קלט_ארגומנט_ערך	functional-proposal
@@ -1170,6 +1223,7 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 자리	עמדה_מדד	functional-proposal
 자리값	מדד_ערך	functional-proposal
 자릿값	ספרה	functional-proposal
+자바	Java	functional-proposal
 자바가상기계시험	נסה_מחשב_וירטואלי_java	functional-proposal
 자식	ילד_ערך	functional-proposal
 자식공간	ילד_חלל	functional-proposal
@@ -1277,6 +1331,7 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 접근값	גישה_ערך	functional-proposal
 접근권한	הרשאות	functional-proposal
 접근표시	גישה_סמן	functional-proposal
+접두	תחילית	functional-proposal
 접속	קשר_e05f319b	functional-proposal
 접속번호	מספר_יציאה	functional-proposal
 접속설정	פרופיל	functional-proposal
@@ -1323,6 +1378,7 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 종료값	קוד_יציאה	functional-proposal
 종료시키기	סיום_7f587623	functional-proposal
 종료정책	מדיניות	functional-proposal
+종류	מין	functional-proposal
 종부모	כיתה_הגדרה_אב	functional-proposal
 종상태	כיתה_הגדרה_מצב	functional-proposal
 종이름	כיתה_הגדרה_שם	functional-proposal
@@ -1349,6 +1405,7 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 주소글	למען_טקסט	functional-proposal
 주소문자	למען_תו	functional-proposal
 주소바이트	למען_בית	functional-proposal
+주소범위	טווח_כתובות	functional-proposal
 주소변환제어	למען_תרגום_פקד	functional-proposal
 주소설정	ערכה_למען	functional-proposal
 주소쓰기	כתיבה_למען	functional-proposal
@@ -1413,6 +1470,8 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 쪽크기	גודל_עמוד	functional-proposal
 쪽표	דף_טבלה	functional-proposal
 차례	רצף_ערך	functional-proposal
+차이	הֶפְרֵשׁ	functional-proposal
+참	אמת	functional-proposal
 참거짓	בוליאני_ערך	functional-proposal
 참조	הפנה	functional-proposal
 참조얻기	לקבל_הפנה_10d0a960	functional-proposal
@@ -1443,12 +1502,14 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 처리차례	עיבוד_סדר	functional-proposal
 처리한도	תקציב	functional-proposal
 첨자	כתב_תחתי_ערך	functional-proposal
+첫째	רִאשׁוֹן	functional-proposal
 체계	מערכת_הפעלה_ערך	functional-proposal
 체계도구	מערכת_כלי	functional-proposal
 체계도구시험	נסה_מערכת_כלים	functional-proposal
 체계이름	מערכת_שם	functional-proposal
 체계정보	מערכת_פרטים	functional-proposal
 체계조회	שאילתה_מערכת	functional-proposal
+초	שניה	functional-proposal
 초기	מצב_התחלתי	functional-proposal
 초기화	אתחול	functional-proposal
 초기화시험	נסה_יורש	functional-proposal
@@ -1459,6 +1520,8 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 초점요소	ממוקד	functional-proposal
 총량	סך_הכל_קיבולת	functional-proposal
 최근	לאחרונה_ערך	functional-proposal
+최대	מקסימום	functional-proposal
+최소	מִינִימוּם	functional-proposal
 추가	צירוף_ערך_b73accca	functional-proposal
 추적기록	יומן_מעקב	functional-proposal
 출력	פלטטקסט	functional-proposal
@@ -1548,6 +1611,7 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 통과	להעביר_ערך_07b9cb2b	functional-proposal
 통로	ערוץ_ערך_a3973059	functional-proposal
 통로번호	ערוץ	functional-proposal
+통신	תקשורת	functional-proposal
 통신기억	רשת_זיכרון	functional-proposal
 통신다리	גשר_3de4fe3a	functional-proposal
 통신다리항목	גשר_ערך_d01f7493	functional-proposal
@@ -1579,6 +1643,7 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 통신주소묶기	לאגד_למען	functional-proposal
 통신창구	רשת_הסב	functional-proposal
 통합시험	נסה_אינטגרציה	functional-proposal
+특수	מיוחדת	functional-proposal
 특수문자	תו_מיוחד	functional-proposal
 틀	למסגר_מדד	functional-proposal
 틀명령	למסגר_הוראה	functional-proposal
@@ -1591,6 +1656,7 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 틱수	ספירת_שנתות	functional-proposal
 파랑이동	כחול_הזזה	functional-proposal
 파이	כחול_ערוץ_הזזה	functional-proposal
+파이썬	פייתון	functional-proposal
 파이프입력	פס_אנכי_קלט	functional-proposal
 파이프출력	פס_אנכי_פלט	functional-proposal
 파일	קובץ	functional-proposal
@@ -1703,14 +1769,17 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 프로그램머리크기	תוכנית_כותרת_גודל	functional-proposal
 프로그램머리항목크기	תוכנית_כותרת_ערך_גודל	functional-proposal
 프로그램실행	להפעיל_תוכנית	functional-proposal
+플래그	דגלים	functional-proposal
 필드	ערך_שדה	functional-proposal
 필드상수	שדה_קבוע	functional-proposal
 필드이름	שם_שדה_98daa19b	functional-proposal
+하나	אַחַת	functional-proposal
 하드웨어	חומרה_ערך_9591fb0a	functional-proposal
 하드웨어시험	נסה_חומרה	functional-proposal
 한국	ישראל	functional-proposal
 한국어	עברית	functional-proposal
 한단계실행	לבצע_צעד	functional-proposal
+한쌍	זוּג	functional-proposal
 할당	הקצה_אחסון	functional-proposal
 할당마당	הקצאה_זירה	functional-proposal
 할일	משימה_המלצה	functional-proposal
@@ -1735,6 +1804,7 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 함수코드	פעולת_שירות_קוד	functional-proposal
 함수형	פעולת_שירות_כתב	functional-proposal
 함수호출	שיחה_פעולת_שירות	functional-proposal
+합	סְכוּם	functional-proposal
 합계	סך_הכל_ערך	functional-proposal
 항목	ערך_ערך	functional-proposal
 항목시작	ערך_התחל	functional-proposal
@@ -1783,6 +1853,7 @@ test_초기화순환	נסה_יורש_מחזור	functional-proposal
 호스트주소	ארח_למען	functional-proposal
 호스트하드웨어	ארח_חומרה	functional-proposal
 호출틀	למסגר	functional-proposal
+화면	מָסָךְ	functional-proposal
 화면갈무리	גזירת_מסך	functional-proposal
 화면마당	מחשב_שולחני	functional-proposal
 화면요소	רכיב_גרפי	functional-proposal

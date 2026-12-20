@@ -19,8 +19,8 @@ static mp_obj_t otvoreno_Datoteka_objekt(size_t artikl_COUNT, const mp_obj_t *Ar
 }
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, otvoreno_Datoteka_objekt);
 
-mp_uint_t mp_hal_stdout_tx_strn(const char *Tekst, size_t 길이) {
-    intptr_t REZULTAT = 사용자호출(1, 1, (uintptr_t)Tekst, 길이, 0, 0, 0);
+mp_uint_t mp_hal_stdout_tx_strn(const char *Tekst, size_t duljina) {
+    intptr_t REZULTAT = 사용자호출(1, 1, (uintptr_t)Tekst, duljina, 0, 0, 0);
     return REZULTAT < 0 ? 0 : REZULTAT;
 }
 void mp_hal_stdout_tx_str(const char *niz_podaci) { mp_hal_stdout_tx_strn(niz_podaci, strlen(niz_podaci)); }
@@ -92,3 +92,5 @@ int korisnik_START(int 미사용값) {
     }
     mp_deinit(); return Stanje_VALUE;
 }
+
+extern __typeof__(korisnik_START) user_start __attribute__((alias("korisnik_START")));

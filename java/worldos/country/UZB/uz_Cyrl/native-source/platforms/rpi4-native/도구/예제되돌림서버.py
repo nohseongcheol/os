@@ -28,13 +28,13 @@ class 되돌림서버:
         자신.연결접속번호=자신.연결제어.server_address[1];자신.전문접속번호=자신.전문제어.server_address[1]
 
     def __enter__(자신):
-        for 서버 in (자신.연결제어,자신.전문제어):
-            작업가닥=threading.Thread(target=서버.serve_forever,kwargs={'poll_interval':.1},daemon=True)
+        for сервер in (자신.연결제어,자신.전문제어):
+            작업가닥=threading.Thread(target=сервер.serve_forever,kwargs={'poll_interval':.1},daemon=True)
             작업가닥.start();자신.작업가닥들.append(작업가닥)
         return 자신
 
     def __exit__(자신,*인수배열):
-        for 서버 in (자신.연결제어,자신.전문제어):서버.shutdown();서버.server_close()
+        for сервер in (자신.연결제어,자신.전문제어):сервер.shutdown();сервер.server_close()
         for 작업가닥 in 자신.작업가닥들:작업가닥.join(timeout=1)
 
 

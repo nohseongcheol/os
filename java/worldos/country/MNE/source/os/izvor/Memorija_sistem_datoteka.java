@@ -100,14 +100,14 @@ public final class Memorija_sistem_datoteka {
         }
     }
 
-    static void 예제(String Datoteka, String Sadržaj_VALUE) {
+    static void Primeri(String Datoteka, String Sadržaj_VALUE) {
         for (int 수 = 0; 수 < 64; 수++) ime[수] = 수 < Datoteka.length() ? Datoteka.charAt(수) : 0;
         for (int 수 = 0; 수 < Sadržaj_VALUE.length(); 수++) Uredi_VALUE[수] = Sadržaj_VALUE.charAt(수);
         Store_VALUE(ime, Datoteka.length(), Uredi_VALUE, Sadržaj_VALUE.length());
     }
 
     static void Pripremi() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        Primeri("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int Grupa_VALUE = uređaj_VALUE.자바파일묶음(), promeniti_veličinu = uređaj_VALUE.자바파일묶음크기();
         if (promeniti_veličinu < 8 || 실행관리.수(Grupa_VALUE) != 0x464a4b4a) { SMS_Terminal.쓰기("올바르지 않은 Java Datoteka Grupa_VALUE\n"); return; }
         int stavka_COUNT = 실행관리.수(Grupa_VALUE + 4);

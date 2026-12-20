@@ -38,5 +38,354 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Pangaturan",
+      "오류": "Kaiwangan",
+      "이름": "Peséngan",
+      "크기": "Ageng",
+      "파일": "Berkas",
+      "도구": "Piranti",
+      "취소": "Wangdé",
+      "파일명": "Aran_berkas",
+      "값": "Aji",
+      "길이": "lantang",
+      "너비": "linggah",
+      "높이": "tegeh",
+      "둘": "dadua",
+      "색": "Warna",
+      "설명": "Déskripsi",
+      "암호": "Kruna_sandi",
+      "언어": "Basa",
+      "오른쪽": "tengen",
+      "왼쪽": "kebot",
+      "접두": "Pangater",
+      "초": "detik",
+      "판번호": "Vérsi",
+      "하나": "sa",
+      "결과": "pala",
+      "규칙": "acara",
+      "까닭": "awan",
+      "단어": "wacana",
+      "동작": "laksana",
+      "뜻": "arta",
+      "첫째": "pratama",
+      "넷째": "ping_empat",
+      "다섯째": "ping_lim",
+      "셋째": "ping_telu",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_낱말": "test_wacana",
+      "test_언어": "test_Basa"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Aji",
+      "mw/redirect-value"
+    ],
+    "결과": [
+      "pala",
+      "wikt-native/Balinese",
+      {
+        "entry_language": "Balinese",
+        "form": "phala",
+        "language": "kaw",
+        "relation": "derived"
+      }
+    ],
+    "규칙": [
+      "acara",
+      "wikt-native/Balinese",
+      {
+        "entry_language": "Balinese",
+        "form": "ācāra",
+        "language": "kaw",
+        "relation": "borrowed"
+      }
+    ],
+    "길이": [
+      "lantang",
+      "wd/P2043"
+    ],
+    "까닭": [
+      "awan",
+      "wikt-native/Balinese"
+    ],
+    "너비": [
+      "linggah",
+      "wd/P2049"
+    ],
+    "넷째": [
+      "ping empat",
+      "number-tables/balinese.htm"
+    ],
+    "높이": [
+      "tegeh",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "ping lim",
+      "number-tables/balinese.htm"
+    ],
+    "단어": [
+      "wacana",
+      "wikt-native/Balinese",
+      {
+        "entry_language": "Balinese",
+        "form": "वचन",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "도구": [
+      "Piranti",
+      "mw/toolbox"
+    ],
+    "동작": [
+      "laksana",
+      "wikt-native/Balinese",
+      {
+        "entry_language": "Balinese",
+        "form": "lakṣaṇa",
+        "language": "kaw",
+        "relation": "borrowed"
+      }
+    ],
+    "둘": [
+      "dadua",
+      "wikt/two"
+    ],
+    "뜻": [
+      "arta",
+      "wikt-native/Balinese",
+      {
+        "entry_language": "Balinese",
+        "form": "artha",
+        "language": "kaw",
+        "relation": "borrowed"
+      }
+    ],
+    "색": [
+      "Warna",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Déskripsi",
+      "mw/listfiles_description"
+    ],
+    "셋째": [
+      "ping telu",
+      "number-tables/balinese.htm"
+    ],
+    "암호": [
+      "Kruna sandi",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Basa",
+      "mw/pagelang-language"
+    ],
+    "오른쪽": [
+      "tengen",
+      "wikt/right",
+      {
+        "entry_language_code": "ban",
+        "form": "tĕṅĕn",
+        "language": "kaw",
+        "relation": "borrowed"
+      }
+    ],
+    "왼쪽": [
+      "kebot",
+      "wikt/left"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "Pangater",
+      "mw/interwiki-prefix-label"
+    ],
+    "첫째": [
+      "pratama",
+      "wikt-native/Balinese",
+      {
+        "entry_language": "Balinese",
+        "form": "prathama",
+        "language": "kaw",
+        "relation": "borrowed"
+      }
+    ],
+    "초": [
+      "detik",
+      "wd/Q11574"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Aran berkas",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "Vérsi",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "sa",
+      "wikt/one",
+      {
+        "entry_language": "Balinese",
+        "form": "*əsa",
+        "language": "poz-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Balinese/pala": {
+      "url": "https://en.wiktionary.org/wiki/pala#Balinese",
+      "language": "ban"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Balinese/acara": {
+      "url": "https://en.wiktionary.org/wiki/acara#Balinese",
+      "language": "ban"
+    },
+    "wd/P2043": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2043.json",
+      "revision": 2581058780
+    },
+    "wikt-native/Balinese/awan": {
+      "url": "https://en.wiktionary.org/wiki/awan#Balinese",
+      "language": "ban"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "number-tables/balinese.htm": {
+      "language": "Balinese",
+      "sha256": "97feeaa5bb0f8a5870e86b4a78f28a63d96f2b1ebc75169343e4390b5fc32225",
+      "url": "https://www.omniglot.com/language/numbers/balinese.htm"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt-native/Balinese/wacana": {
+      "url": "https://en.wiktionary.org/wiki/wacana#Balinese",
+      "language": "ban"
+    },
+    "wikt-native/Balinese/laksana": {
+      "url": "https://en.wiktionary.org/wiki/laksana#Balinese",
+      "language": "ban"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Balinese/arta": {
+      "url": "https://en.wiktionary.org/wiki/arta#Balinese",
+      "language": "ban"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Balinese/pratama": {
+      "url": "https://en.wiktionary.org/wiki/pratama#Balinese",
+      "language": "ban"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_wacana",
+      "subject_role": "단어",
+      "attestation": [
+        "wacana",
+        "wikt-native/Balinese",
+        {
+          "entry_language": "Balinese",
+          "form": "वचन",
+          "language": "sa",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "wikt-native/Balinese/wacana": {
+          "url": "https://en.wiktionary.org/wiki/wacana#Balinese",
+          "language": "ban"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Basa",
+      "subject_role": "언어",
+      "attestation": [
+        "Basa",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

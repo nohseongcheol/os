@@ -21,7 +21,7 @@ public final class құрылғы_мән {
     public static native void Дайындау_пайдаланушы_бағдарлама();
     public static native void пайдаланушы_тазалау_Мазмұны();
     public static native int орындалу_пайдаланушы_бағдарлама(int енгізу_мекенжай, int операнд_Бума_мекенжай);
-    public static native int 밀리초();
+    public static native int миллисекунд();
     public static native int 사용자남은밀리초();
     public static native int 실행묶음();
     public static native int 실행묶음크기();

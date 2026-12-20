@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""প্ৰকৃত_ডাটা ring 3 ELF/হ_ষ্ট UDP 왕복/প্রতিৰোধ_কৰক_মান ত্ৰুটি/시간 제한/잘못된 ELF를 검증한다."""
+"""প্ৰকৃত_ডাটা ring 3 ELF/হ_ষ্ট UDP 왕복/প্রতিৰোধ_কৰক_মান ত্ৰুটি/সময় 제한/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -36,7 +36,7 @@ class ভাৰ্ছুৱেল_মেচিন:
             while not (직렬경로.exists() and মনিটৰ_পথ.exists()):
                 if self.প্ৰক্ৰিয়া_মান.poll() is not None:
                     raise AssertionError(self.প্ৰক্ৰিয়া_মান.stderr.read().decode())
-                if time.monotonic() > 끝: raise AssertionError('QEMU সঞ্চালন 시간 초과')
+                if time.monotonic() > 끝: raise AssertionError('QEMU সঞ্চালন সময় 초과')
                 time.sleep(0.03)
             self.직렬.connect(str(직렬경로))
             self.মনিটৰ_মান.connect(str(মনিটৰ_পথ))
@@ -199,7 +199,7 @@ def নিষ্পাদন_আদেশ():
                 মেচিন.কমান্ড('run udp 10.0.2.2 {} drop-me'.format(পৰ্ট_মান), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 মেচিন.কমান্ড('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 পৰিমাপ[종류] = মেচিন.লগ_শাৰী.decode('utf-8', 'replace')
-                print('PASS: {} ব্যৱহাৰকৰ্তা ELF/ring 3/인수/UDP হ_ষ্ট 왕복/시간 초과/শ্বেল 복귀'.format(종류), flush=True)
+                print('PASS: {} ব্যৱহাৰকৰ্তা ELF/ring 3/তৰ্কসমূহ/UDP হ_ষ্ট 왕복/সময় 초과/শ্বেল 복귀'.format(종류), flush=True)
             finally:
                 try: মেচিন.কমান্ড('net', [])
                 except Exception: pass

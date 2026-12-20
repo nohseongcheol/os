@@ -78,8 +78,8 @@ public final class 체계호출 {
         return betalt_Prosess.파일서술자().Lukk(서술자);
     }
 
-    public int flytte_plassere(Prosess_VERDI betalt_Prosess, int 서술자, int 거리, int speile_rot) {
-        return betalt_Prosess.파일서술자().flytte_plassere(서술자, 거리, speile_rot);
+    public int flytte_plassere(Prosess_VERDI betalt_Prosess, int 서술자, int avstand, int speile_rot) {
+        return betalt_Prosess.파일서술자().flytte_plassere(서술자, avstand, speile_rot);
     }
 
     public int 서술자복제(Prosess_VERDI betalt_Prosess, int 서술자) {

@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 프레임버퍼 위의 작은 Izvrši_naredba 화면. 입력은 UART의 TAB/ENTER/Q를 사용한다.
+/** 프레임버퍼 위의 작은 Izvrši_naredba Zaslon. 입력은 UART의 TAB/ENTER/Q를 사용한다.
  * vlastiti 5x7 영문 글꼴의 제한된 UI이며 Swing, USB HID, 한글 입력기는 아니다.
  */
 public final class stolni {
@@ -17,7 +17,7 @@ public final class stolni {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int znamenka_VALUE(int znak_VALUE) { return znak_VALUE <= '9' ? znak_VALUE - '0' : znak_VALUE - 'A' + 10; }
-    static void Tekst(int 가로, int Okomito_položaj, String Sadržaj_VALUE, int 색) {
+    static void Tekst(int 가로, int Okomito_položaj, String Sadržaj_VALUE, int boja) {
         for (int znak_VALUE = 0; znak_VALUE < Sadržaj_VALUE.length(); znak_VALUE++) {
             int 찾음 = -1;
             for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == Sadržaj_VALUE.charAt(znak_VALUE)) 찾음 = 후보;
@@ -26,7 +26,7 @@ public final class stolni {
                 int Položaj = 찾음 * 14 + ROW_VALUE * 2;
                 int bit_VALUE = znamenka_VALUE(모양들.charAt(Položaj)) * 16 + znamenka_VALUE(모양들.charAt(Položaj + 1));
                 for (int COLUMN_VALUE = 0; COLUMN_VALUE < 5; COLUMN_VALUE++) if ((bit_VALUE & (16 >> COLUMN_VALUE)) != 0)
-                    jezgra_sustava.pravokutnik(가로 + znak_VALUE * 12 + COLUMN_VALUE * 2, Okomito_položaj + ROW_VALUE * 2, 2, 2, 색);
+                    jezgra_sustava.pravokutnik(가로 + znak_VALUE * 12 + COLUMN_VALUE * 2, Okomito_položaj + ROW_VALUE * 2, 2, 2, boja);
             }
         }
     }
@@ -43,23 +43,23 @@ public final class stolni {
         Tekst(52, 420, "TAB SELECT  ENTER RUN  Q EXIT", 0x302018);
     }
     public static void Izvrši_naredba() {
-        if (pano.화면준비() == 0) { 단말.Zapisuj("GUI unavailable\n"); return; }
+        if (pano.화면준비() == 0) { terminal.Zapisuj("GUI unavailable\n"); return; }
         int odabir_VALUE = 0;
         String Stanje_VALUE = "READY";
         boolean 앞줄 = 명령해석기.앞줄;
         그리기(odabir_VALUE, Stanje_VALUE);
-        단말.Zapisuj("GUI READY: UART TAB selects, ENTER runs, Q exits\n");
+        terminal.Zapisuj("GUI READY: UART TAB selects, ENTER runs, Q exits\n");
         while (true) {
-            int 입력 = pano.직렬읽기();
-            if (입력 < 0) { pano.YIELD_CPU(); continue; }
-            if (입력 == 10 && 앞줄) { 앞줄 = false; continue; }
-            앞줄 = 입력 == 13;
-            if (입력 >= '1' && 입력 <= '5') { odabir_VALUE = 입력 - '1'; 입력 = 13; }
-            if (입력 == 't' || 입력 == 'T') { 명령해석기.Terminal(false); return; }
-            if (입력 == 'q' || 입력 == 'Q' || 입력 == 27) break;
-            if (입력 == 9 || 입력 == 'j') {
-                odabir_VALUE = (odabir_VALUE + 1) % 5; 그리기(odabir_VALUE, Stanje_VALUE); 단말.Zapisuj("GUI FOCUS "); 단말.수(odabir_VALUE); 단말.문자(10);
-            } else if (입력 == 13 || 입력 == 10) {
+            int Unos = pano.직렬읽기();
+            if (Unos < 0) { pano.YIELD_CPU(); continue; }
+            if (Unos == 10 && 앞줄) { 앞줄 = false; continue; }
+            앞줄 = Unos == 13;
+            if (Unos >= '1' && Unos <= '5') { odabir_VALUE = Unos - '1'; Unos = 13; }
+            if (Unos == 't' || Unos == 'T') { 명령해석기.Terminal(false); return; }
+            if (Unos == 'q' || Unos == 'Q' || Unos == 27) break;
+            if (Unos == 9 || Unos == 'j') {
+                odabir_VALUE = (odabir_VALUE + 1) % 5; 그리기(odabir_VALUE, Stanje_VALUE); terminal.Zapisuj("GUI FOCUS "); terminal.broj(odabir_VALUE); terminal.문자(10);
+            } else if (Unos == 13 || Unos == 10) {
                 if (odabir_VALUE == 4) { 명령해석기.Terminal(false); return; }
                 int REZULTAT;
                 if (odabir_VALUE < 2) REZULTAT = pano.izvršiti_korisnik_program(odabir_VALUE == 0 ? 0 : 9);
@@ -69,10 +69,10 @@ public final class stolni {
                 } else REZULTAT = 명령해석기.예제실행(12, "hello.py");
                 Stanje_VALUE = REZULTAT != 0 ? "PROGRAM FAILED" : odabir_VALUE == 0 ? "C++ FILE OK" : odabir_VALUE == 1 ? "UDP LOOPBACK OK" : odabir_VALUE == 2 ? "JAVA OK" : "MICROPYTHON OK";
                 그리기(odabir_VALUE, Stanje_VALUE);
-                단말.Zapisuj("GUI ACTION "); 단말.수(odabir_VALUE); 단말.Zapisuj(" RESULT "); 단말.수(REZULTAT); 단말.문자(10);
+                terminal.Zapisuj("GUI ACTION "); terminal.broj(odabir_VALUE); terminal.Zapisuj(" RESULT "); terminal.broj(REZULTAT); terminal.문자(10);
             }
         }
-        jezgra_sustava.화면();
-        단말.Zapisuj("GUI EXIT\n");
+        jezgra_sustava.Zaslon();
+        terminal.Zapisuj("GUI EXIT\n");
     }
 }

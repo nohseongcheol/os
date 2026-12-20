@@ -55,5 +55,661 @@
     "verified_lexeme_history": null,
     "whole_roles": 18,
     "pending_roles": 3638
+  },
+  "residual_names": {
+    "global_roles": {
+      "이름": "Номи",
+      "크기": "Ўлчами",
+      "파일": "Файл",
+      "밀리초": "миллисония",
+      "간격": "Оралиқ",
+      "값": "Қиймат",
+      "글꼴": "Шрифт",
+      "너비": "Кенглиги",
+      "넷째": "тўртинчи",
+      "높이": "Баландлиги",
+      "다섯째": "бешинчи",
+      "단위": "Бирлик",
+      "닫기": "Ёпиш",
+      "동작": "Амал",
+      "둘": "икки",
+      "둘째": "иккинчи",
+      "명령줄": "Буйруқлар_сатри",
+      "모드": "Усул",
+      "바꾸기": "Алмаштириш",
+      "복사": "Нусха_олиш",
+      "붙여넣기": "Қўйиш",
+      "색": "Ранг",
+      "설명": "Таърифи",
+      "셋째": "учинчи",
+      "소유자": "Эгаси",
+      "연결끊기": "Узиш",
+      "열기": "Очиш",
+      "오류": "Хатолик",
+      "오른쪽": "Ўнг_томонга",
+      "왼쪽": "Чап_томонга",
+      "위치": "Ўрни",
+      "중지": "Тўхтатиш",
+      "지금": "Ҳозир",
+      "채움": "Тўлдириш",
+      "첫째": "биринчи",
+      "초": "Сония",
+      "파일명": "Файл_номи",
+      "파일체계": "Файл_тизими",
+      "패턴": "Намуна",
+      "편집": "Таҳрирлаш",
+      "하나": "бир",
+      "화면": "Экран",
+      "활성": "Актив",
+      "test_언어": "test_Тил",
+      "서버": "сервер",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "간격": [
+      "Оралиқ",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "값": [
+      "Қиймат",
+      "ui/gtk/a6348e1cee1b4fa1"
+    ],
+    "글꼴": [
+      "Шрифт",
+      "ui/gtk/ad2dbca791c67614"
+    ],
+    "너비": [
+      "Кенглиги",
+      "ui/gtk/35b93ae761a78831"
+    ],
+    "넷째": [
+      "тўртинчи",
+      "number-tables/uzbek.htm"
+    ],
+    "높이": [
+      "Баландлиги",
+      "ui/gtk/60ccd6be51c892a8"
+    ],
+    "다섯째": [
+      "бешинчи",
+      "number-tables/uzbek.htm"
+    ],
+    "단위": [
+      "Бирлик",
+      "ui/gtk/05ba1407caa14510"
+    ],
+    "닫기": [
+      "Ёпиш",
+      "ui/gtk/524b0a14d4e89900"
+    ],
+    "동작": [
+      "Амал",
+      "ui/gtk/31c4e9becb1436f8"
+    ],
+    "둘": [
+      "икки",
+      "number-tables/uzbek.htm"
+    ],
+    "둘째": [
+      "иккинчи",
+      "number-tables/uzbek.htm"
+    ],
+    "명령줄": [
+      "Буйруқлар сатри",
+      "ui/gtk/0e4d38536d49d9ad"
+    ],
+    "모드": [
+      "Усул",
+      "ui/gtk/c91eb97a6a5ea42f"
+    ],
+    "밀리초": [
+      "миллисония",
+      "cldr/duration-millisecond"
+    ],
+    "바꾸기": [
+      "Алмаштириш",
+      "ui/gtk/51c7679061863427"
+    ],
+    "복사": [
+      "Нусха олиш",
+      "ui/gtk/447becc64715f496"
+    ],
+    "붙여넣기": [
+      "Қўйиш",
+      "ui/gtk/7fd9d6b85bbfe40b"
+    ],
+    "색": [
+      "Ранг",
+      "ui/gtk/b3e808583205d46c"
+    ],
+    "서버": [
+      "сервер",
+      "wikt-fr/39921280/1"
+    ],
+    "설명": [
+      "Таърифи",
+      "ui/nautilus/e12d1cce9c3a0ac3"
+    ],
+    "셋째": [
+      "учинчи",
+      "number-tables/uzbek.htm"
+    ],
+    "소유자": [
+      "Эгаси",
+      "ui/nautilus/3e28ea53311746cb"
+    ],
+    "언어": [
+      "Тил",
+      "ui/gtk/6a6cb10e444ba709"
+    ],
+    "연결": [
+      "Уланиш",
+      "ui/gtk/4785f10a2c018e65"
+    ],
+    "연결끊기": [
+      "Узиш",
+      "ui/gtk/a7622d32a2a68192"
+    ],
+    "열기": [
+      "Очиш",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "오류": [
+      "Хатолик",
+      "ui/gtk/74a3e7670ad9e74e"
+    ],
+    "오른쪽": [
+      "Ўнг томонга",
+      "ui/gtk/4a89e5ce60013949"
+    ],
+    "왼쪽": [
+      "Чап томонга",
+      "ui/gtk/ee2d65d716bcff19"
+    ],
+    "위치": [
+      "Ўрни",
+      "ui/gtk/0b99c5b0c00a3636"
+    ],
+    "이름": [
+      "Номи",
+      "ui/gtk/56f30c4b6f2b577a"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "중지": [
+      "Тўхтатиш",
+      "ui/gtk/6ffda5fd75fe43e2"
+    ],
+    "지금": [
+      "Ҳозир",
+      "ui/gtk/14b30289393fb03b"
+    ],
+    "채움": [
+      "Тўлдириш",
+      "ui/gtk/fa54b9a80dc68ae8"
+    ],
+    "첫째": [
+      "биринчи",
+      "number-tables/uzbek.htm"
+    ],
+    "초": [
+      "Сония",
+      "cldr/date-field-second"
+    ],
+    "크기": [
+      "Ўлчами",
+      "ui/gtk/00d9ea57eea249ec"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일": [
+      "Файл",
+      "ui/gtk/ba8235817b8cc2e5"
+    ],
+    "파일명": [
+      "Файл номи",
+      "ui/gtk/3eb40d60cd9638a5"
+    ],
+    "파일체계": [
+      "Файл тизими",
+      "ui/gtk/beed4b8dd9c53e3d"
+    ],
+    "패턴": [
+      "Намуна",
+      "ui/gtk/1c2b451e803c1111"
+    ],
+    "편집": [
+      "Таҳрирлаш",
+      "ui/gtk/f8fcd75ed5904024"
+    ],
+    "하나": [
+      "бир",
+      "number-tables/uzbek.htm",
+      {
+        "entry_language": "Uzbek",
+        "form": "*bīr",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "화면": [
+      "Экран",
+      "ui/gtk/ae7e01f36b8da1ac"
+    ],
+    "활성": [
+      "Актив",
+      "ui/gtk/bf46653e269a7507"
+    ]
+  },
+  "dictionary_sources": {
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "ui/gtk/a6348e1cee1b4fa1": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "값",
+      "msgid": "Value",
+      "roles": [
+        "값"
+      ]
+    },
+    "ui/gtk/ad2dbca791c67614": {
+      "component": "po",
+      "context": "",
+      "korean": "글꼴",
+      "msgid": "Font",
+      "roles": [
+        "글꼴"
+      ]
+    },
+    "ui/gtk/35b93ae761a78831": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "너비",
+      "msgid": "Width",
+      "roles": [
+        "너비"
+      ]
+    },
+    "number-tables/uzbek.htm": {
+      "language": "Uzbek",
+      "sha256": "57f6e6537d2c7ef7bd2a8178150a25c3657f6f794844da0960e8ae3ddc677b62",
+      "url": "https://www.omniglot.com/language/numbers/uzbek.htm"
+    },
+    "ui/gtk/60ccd6be51c892a8": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "높이",
+      "msgid": "Height",
+      "roles": [
+        "높이"
+      ]
+    },
+    "ui/gtk/05ba1407caa14510": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "단위",
+      "msgid": "Unit",
+      "roles": [
+        "단위"
+      ]
+    },
+    "ui/gtk/524b0a14d4e89900": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "닫기(_C)",
+      "msgid": "_Close",
+      "roles": [
+        "닫기"
+      ]
+    },
+    "ui/gtk/31c4e9becb1436f8": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "동작",
+      "msgid": "Action",
+      "roles": [
+        "동작"
+      ]
+    },
+    "ui/gtk/0e4d38536d49d9ad": {
+      "component": "po",
+      "context": "",
+      "korean": "명령행",
+      "msgid": "Command Line",
+      "roles": [
+        "명령줄"
+      ]
+    },
+    "ui/gtk/c91eb97a6a5ea42f": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "모드",
+      "msgid": "Mode",
+      "roles": [
+        "모드"
+      ]
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "ui/gtk/51c7679061863427": {
+      "component": "po",
+      "context": "",
+      "korean": "바꾸기(_R)",
+      "msgid": "_Replace",
+      "roles": [
+        "바꾸기"
+      ]
+    },
+    "ui/gtk/447becc64715f496": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "복사(_C)",
+      "msgid": "_Copy",
+      "roles": [
+        "복사"
+      ]
+    },
+    "ui/gtk/7fd9d6b85bbfe40b": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "붙여넣기(_P)",
+      "msgid": "_Paste",
+      "roles": [
+        "붙여넣기"
+      ]
+    },
+    "ui/gtk/b3e808583205d46c": {
+      "component": "po",
+      "context": "",
+      "korean": "색",
+      "msgid": "Color",
+      "roles": [
+        "색"
+      ]
+    },
+    "wikt-fr/39921280/1": {
+      "entry": "serveur",
+      "role": "서버",
+      "translation_section": 1,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39921280"
+    },
+    "ui/nautilus": {
+      "sha256": "cda3f3ef758c682259cec0be96bc6515c03ecd298b798073ad6f03b0faa7c710",
+      "url": "https://download.gnome.org/sources/nautilus/47/nautilus-47.6.tar.xz"
+    },
+    "ui/nautilus/e12d1cce9c3a0ac3": {
+      "component": "po",
+      "context": "",
+      "korean": "설명",
+      "msgid": "Description",
+      "roles": [
+        "설명"
+      ]
+    },
+    "ui/nautilus/3e28ea53311746cb": {
+      "component": "po",
+      "context": "",
+      "korean": "소유자",
+      "msgid": "Owner",
+      "roles": [
+        "소유자"
+      ]
+    },
+    "ui/gtk/6a6cb10e444ba709": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "언어",
+      "msgid": "Language",
+      "roles": [
+        "언어"
+      ]
+    },
+    "ui/gtk/4785f10a2c018e65": {
+      "component": "po",
+      "context": "",
+      "korean": "연결(_N)",
+      "msgid": "Co_nnect",
+      "roles": [
+        "연결"
+      ]
+    },
+    "ui/gtk/a7622d32a2a68192": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "연결 끊기(_D)",
+      "msgid": "_Disconnect",
+      "roles": [
+        "연결끊기"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "ui/gtk/74a3e7670ad9e74e": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "오류",
+      "msgid": "Error",
+      "roles": [
+        "오류"
+      ]
+    },
+    "ui/gtk/4a89e5ce60013949": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "오른쪽(_R)",
+      "msgid": "_Right",
+      "roles": [
+        "오른쪽"
+      ]
+    },
+    "ui/gtk/ee2d65d716bcff19": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "왼쪽(_L)",
+      "msgid": "_Left",
+      "roles": [
+        "왼쪽"
+      ]
+    },
+    "ui/gtk/0b99c5b0c00a3636": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "위치",
+      "msgid": "Position",
+      "roles": [
+        "위치"
+      ]
+    },
+    "ui/gtk/56f30c4b6f2b577a": {
+      "component": "po",
+      "context": "",
+      "korean": "이름",
+      "msgid": "Name",
+      "roles": [
+        "이름"
+      ]
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "ui/gtk/6ffda5fd75fe43e2": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "중지(_S)",
+      "msgid": "_Stop",
+      "roles": [
+        "중지"
+      ]
+    },
+    "ui/gtk/14b30289393fb03b": {
+      "component": "po",
+      "context": "",
+      "korean": "지금(_N)",
+      "msgid": "_Now",
+      "roles": [
+        "지금"
+      ]
+    },
+    "ui/gtk/fa54b9a80dc68ae8": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "채움",
+      "msgid": "Fill",
+      "roles": [
+        "채움"
+      ]
+    },
+    "ui/gtk/00d9ea57eea249ec": {
+      "component": "po",
+      "context": "",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "ui/gtk/ba8235817b8cc2e5": {
+      "component": "po",
+      "context": "",
+      "korean": "파일",
+      "msgid": "File",
+      "roles": [
+        "파일"
+      ]
+    },
+    "ui/gtk/3eb40d60cd9638a5": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "파일 이름",
+      "msgid": "Filename",
+      "roles": [
+        "파일명"
+      ]
+    },
+    "ui/gtk/beed4b8dd9c53e3d": {
+      "component": "po",
+      "context": "",
+      "korean": "파일시스템",
+      "msgid": "File System",
+      "roles": [
+        "파일체계"
+      ]
+    },
+    "ui/gtk/1c2b451e803c1111": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "패턴",
+      "msgid": "Pattern",
+      "roles": [
+        "패턴"
+      ]
+    },
+    "ui/gtk/f8fcd75ed5904024": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "편집(_E)",
+      "msgid": "_Edit",
+      "roles": [
+        "편집"
+      ]
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "ui/gtk/ae7e01f36b8da1ac": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "화면",
+      "msgid": "Screen",
+      "roles": [
+        "화면"
+      ]
+    },
+    "ui/gtk/bf46653e269a7507": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "활성",
+      "msgid": "Active",
+      "roles": [
+        "활성"
+      ]
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_Тил",
+      "subject_role": "언어",
+      "attestation": [
+        "Тил",
+        "ui/gtk/6a6cb10e444ba709"
+      ],
+      "sources": {
+        "ui/gtk": {
+          "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+          "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+        },
+        "ui/gtk/6a6cb10e444ba709": {
+          "component": "po-properties",
+          "context": "",
+          "korean": "언어",
+          "msgid": "Language",
+          "roles": [
+            "언어"
+          ]
+        }
+      }
+    }
   }
 }

@@ -78,7 +78,7 @@ rt_test_exit:
     outl %eax, %dx
     ret
 
-# kurtarmak_Durum 가능한 Java özel_durum 대신 hata 번호를 직렬 단말로 알리고 중단한다.
+# kurtarmak_Durum 가능한 Java özel_durum 대신 hata 번호를 seriDeğer 단말로 알리고 중단한다.
 .globl rt_panic
 rt_panic:
     movl %eax, %ebp

@@ -16,7 +16,7 @@ public final class Workspace {
     private final JTextArea source = new JTextArea();
     private final JTextArea output = new JTextArea();
     private final JTextField path = new JTextField("source.java", 26);
-    private final JTextField name = new JTextField("source", 15);
+    private final JTextField Nem = new JTextField("source", 15);
     private final JTextField arguments = new JTextField(25);
     private final Properties messages = new Properties();
     private final Path directory = Paths.get(System.getProperty("user.home"), "workspace");
@@ -76,7 +76,7 @@ public final class Workspace {
     private void compile(boolean run) {
         if (!save()) return;
         String file = directory.resolve(path.getText()).toString();
-        String className = name.getText().trim();
+        String className = Nem.getText().trim();
         String text = arguments.getText();
         worker.submit(() -> {
             try {
@@ -146,10 +146,10 @@ public final class Workspace {
         button(toolbar, "stop", () -> stop());
         button(toolbar, "terminal", () -> terminal());
         panel.add(toolbar);
-        JPanel settings = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        settings.add(new JLabel(label("class"))); settings.add(name);
-        settings.add(new JLabel(label("arguments"))); settings.add(arguments);
-        panel.add(settings);
+        JPanel How_you_like_am = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        How_you_like_am.add(new JLabel(label("class"))); How_you_like_am.add(Nem);
+        How_you_like_am.add(new JLabel(label("arguments"))); How_you_like_am.add(arguments);
+        panel.add(How_you_like_am);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(source), new JScrollPane(output));
         split.setResizeWeight(0.72);
         window.add(panel, BorderLayout.NORTH);

@@ -35,7 +35,7 @@ def Pokreni():
     font_podaci = (akcija_korijen / 'vendor/terminal-font.bin').read_bytes()
     if len(font_podaci) != 65616 * 32 or hashlib.sha256(font_podaci).hexdigest() != font_informacija['sha256']:
         raise SystemExit('Terminal font_VALUE Veličina/SHA256 불일치')
-    izvezi_tablica = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.Izlaz', 'jshell_input': '셸입출력.입력', 'java_task': 'jezgra_sustava.작업', 'jfs_path_start': 'Memorija_Datoteke.put_START',
+    izvezi_tablica = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.Izlaz', 'jshell_input': '셸입출력.Unos', 'java_task': 'jezgra_sustava.작업', 'jfs_path_start': 'Memorija_Datoteke.put_START',
                'jfs_path_byte': 'Memorija_Datoteke.put_bajt', 'jfs_open': 'Memorija_Datoteke.Otvori',
                'jfs_read': 'Memorija_Datoteke.Čitaj', 'jfs_write': 'Memorija_Datoteke.Zapisuj',
                'jfs_seek': 'Memorija_Datoteke.tražiti_položaj', 'jfs_close': 'Memorija_Datoteke.Zatvori',
@@ -58,7 +58,7 @@ def Pokreni():
         if simbol_VALUE.startswith('jstream_') or simbol_VALUE.startswith('jnet_') and simbol_VALUE not in ('jnet_put', 'jnet_get'):
             izvezi_tablica[simbol_VALUE.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = izvezi_tablica.pop(simbol_VALUE)
     예제들 = ['public final class komplet { public static void Pripremi() {']
-    for PUTANJA in sorted((akcija_korijen / '예제').iterdir()):
+    for PUTANJA in sorted((akcija_korijen / 'Primjeri').iterdir()):
         if PUTANJA.is_file():
             예제들.append('명령해석기.정적파일(%s, %s);' %
                 (json.dumps(PUTANJA.name), json.dumps(PUTANJA.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def Pokreni():
         poduka_put = Path(작업경로)
         Izvrši_naredba(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', poduka_put, '-sourcepath', poduka_put, '-d', poduka_put] + sorted((akcija_korijen / 'IZVOR').glob('*.java')) + [međuverzija_put / 'komplet.java', međuverzija_put / '예제꾸러미.java'])
-        # Datoteka·ljuska·Prozor 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # Datoteka·ljuska·Prozor 세션·통신과 Java Zaslon 합성 배열을 모두 수용한다.
         argument_ARRAY = ['sh', spremište_korijen / 'compiler/미리번역.sh', '--entry', 'jezgra_sustava.Pokreni', '--heap-words', '1048576', '-o', međuverzija_put / 'kernel-java.c']
         for simbol_VALUE, postupak_unos in sorted(izvezi_tablica.items()):
             argument_ARRAY += ['--export', simbol_VALUE + '=' + postupak_unos]
@@ -91,7 +91,7 @@ def Pokreni():
             (C_kompilator, ['-std=c11', '-Wall', '-Wextra', '-Werror'], akcija_korijen / 'stroj/korisnik.c', 'user.o'),
             (C_kompilator, [], akcija_korijen / '부팅/unos_p_VALUE.S', 'entry.o'),
             (C_kompilator, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 포직스경로 / 'Spoji_se.c', 'posix.o'),
-            (시플플번역기, ['-std=c++11', '-fno-exceptions', '-fno-rtti', '-Wall', '-Wextra', '-Werror'], akcija_korijen / '시험/Datoteka_Pozivi.cpp', 'cpp.o')]
+            (시플플번역기, ['-std=c++11', '-fno-exceptions', '-fno-rtti', '-Wall', '-Wextra', '-Werror'], akcija_korijen / 'Testovi/Datoteka_Pozivi.cpp', 'cpp.o')]
     for kompilator_alat, 추가영역, 원본자료, 출력결과 in 빌드작업:
         원본설정 = [Datoteka_unos for Datoteka_unos in konfiguracija_Pozadinski_pametni_servis_za_transfer if Datoteka_unos != '-mgeneral-regs-only'] if 원본자료.suffix == '.S' else konfiguracija_Pozadinski_pametni_servis_za_transfer
         Izvrši_naredba([kompilator_alat] + 원본설정 + 추가영역 + 포함인수 + ['-c', 원본자료, '-o', međuverzija_put / 출력결과])

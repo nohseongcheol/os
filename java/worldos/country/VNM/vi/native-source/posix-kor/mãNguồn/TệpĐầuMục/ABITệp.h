@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define mởTệp open
-#define tạoTệp creat
-#define đọcDữLiệuTệp read
-#define ghiDữLiệuTệp write
-#define đóngTệp close
-#define dịchVịTệp lseek
-#define bộMôTảTệpBảnSao dup
-#define tạiBộMôTảTệpBảnSao dup2
-#define gỡTênMụcTệp unlink
-#define đặtGiáTrịĐộDàiTệp ftruncate
-#define lưuTrữTệpChốt fsync
-#define đọcTìnhTrạngTệp fstat
-#define bộMôTảTệpĐiềuKhiển fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int mởTệp(const char *tênMụcTệp, int mởCácThiếtLập, ...);
+int tạoTệp(const char *tênMụcTệp, mode_t cấpQuyềnQuyền);
+ssize_t đọcDữLiệuTệp(int bộMôTảTệp, void *DữLiệu, size_t sốLượngByte);
+ssize_t ghiDữLiệuTệp(int bộMôTảTệp, const void *DữLiệu, size_t sốLượngByte);
+int đóngTệp(int bộMôTảTệp);
+off_t dịchVịTệp(int bộMôTảTệp, off_t giáTrịĐộLệch, int gốcCâyDựÁn);
+int bộMôTảTệpBảnSao(int bộMôTảTệp);
+int tạiBộMôTảTệpBảnSao(int bộMôTảTệp, int bộMôTảMới);
+int gỡTênMụcTệp(const char *tênMụcTệp);
+int đặtGiáTrịĐộDàiTệp(int bộMôTảTệp, off_t sốLượngByte);
+int lưuTrữTệpChốt(int bộMôTảTệp);
+int đọcTìnhTrạngTệp(int bộMôTảTệp, struct stat *giáTrịTrạngThái);
+int bộMôTảTệpĐiềuKhiển(int bộMôTảTệp, int lệnh, ...);
+#ifdef __cplusplus
+}
+#endif
 #define đọcGiáTrịChỉ O_RDONLY
 #define ghiGiáTrịChỉ O_WRONLY
 #define GhiĐọc O_RDWR

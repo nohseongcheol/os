@@ -2,14 +2,14 @@
 /** 네 터미널의 insomamabwiriza imimerere_agaciro. Idosiye 저장소는 공유하고 Inzira/변수/kubika_umurongo/입력은 분리한다. */
 public final class idirishya_kwihuza {
     static int[] 보관 = new int[4 * 30000], Gutegura = new int[4];
-    static int 현재, 위치;
+    static int 현재, umwanya;
     static boolean 이어읽기;
     static void ARRAY_agaciro(int[] amakurushingiro, boolean Store_agaciro) {
-        for (int gukora_mu_matsinda_umugerekashakiro = 0; gukora_mu_matsinda_umugerekashakiro < amakurushingiro.length; gukora_mu_matsinda_umugerekashakiro++) { if (Store_agaciro) 보관[위치++] = amakurushingiro[gukora_mu_matsinda_umugerekashakiro]; else amakurushingiro[gukora_mu_matsinda_umugerekashakiro] = 보관[위치++]; }
+        for (int gukora_mu_matsinda_umugerekashakiro = 0; gukora_mu_matsinda_umugerekashakiro < amakurushingiro.length; gukora_mu_matsinda_umugerekashakiro++) { if (Store_agaciro) 보관[umwanya++] = amakurushingiro[gukora_mu_matsinda_umugerekashakiro]; else amakurushingiro[gukora_mu_matsinda_umugerekashakiro] = 보관[umwanya++]; }
     }
-    static int agaciro(int amakurushingiro_agaciro, boolean 저장여부) { if (저장여부) { 보관[위치++] = amakurushingiro_agaciro; return amakurushingiro_agaciro; } return 보관[위치++]; }
+    static int agaciro(int amakurushingiro_agaciro, boolean 저장여부) { if (저장여부) { 보관[umwanya++] = amakurushingiro_agaciro; return amakurushingiro_agaciro; } return 보관[umwanya++]; }
     static void 옮기기(int 보관칸, boolean 저장여부) {
-        위치 = 보관칸 * 30000;
+        umwanya = 보관칸 * 30000;
         ARRAY_agaciro(ububiko_Dosiye.현재, 저장여부); ububiko_Dosiye.현재길이 = agaciro(ububiko_Dosiye.현재길이, 저장여부);
         ARRAY_agaciro(insomamabwiriza_interuro.변수이름, 저장여부); ARRAY_agaciro(insomamabwiriza_interuro.변수값, 저장여부); ARRAY_agaciro(insomamabwiriza_interuro.이름길이, 저장여부); ARRAY_agaciro(insomamabwiriza_interuro.agaciro_uburebure, 저장여부);
         insomamabwiriza_interuro.imimerere_agaciro = agaciro(insomamabwiriza_interuro.imimerere_agaciro, 저장여부);

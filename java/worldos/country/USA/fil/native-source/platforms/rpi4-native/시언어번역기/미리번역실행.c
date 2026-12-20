@@ -18,3 +18,14 @@ void 자바출력(machine_Word data_posisyon,int 수치,int 줄바꿈){
 }
 machine_Word 자바파일쓰기(machine_Word path,machine_Word VALUE){const char*string_data=(const char*)VALUE;unsigned item_COUNT=haba_VALUE(string_data);int file_hawakán=buksan_file((const char*)path,쓰기전용|없으면만들기|내용비우기,0600);if(file_hawakán<0)자바실패();int 반환값=sumulat_file_data(file_hawakán,string_data,item_COUNT);isara_file(file_hawakán);if(반환값!=(int)item_COUNT)자바실패();return 0;}
 machine_Word 자바파일읽기(machine_Word path){int file_hawakán=buksan_file((const char*)path,mababasa_lamang_VALUE,0);if(file_hawakán<0)자바실패();int item_COUNT=file_sukat(file_hawakán);if(item_COUNT<0||item_COUNT>16384||(unsigned)(item_COUNT+8)/8>8192-사용량)자바실패();char*data_posisyon=(char*)(동적기억공간+사용량);사용량+=(item_COUNT+8)/8;int 반환값=파일자료읽기(file_hawakán,data_posisyon,item_COUNT);isara_file(file_hawakán);if(반환값!=item_COUNT)자바실패();data_posisyon[item_COUNT]=0;return (machine_Word)data_posisyon;}
+
+extern __typeof__(자바길이) jlength __attribute__((alias("자바길이")));
+extern __typeof__(자바꺼내기) jpop __attribute__((alias("자바꺼내기")));
+extern __typeof__(자바나누기) jdivide __attribute__((alias("자바나누기")));
+extern __typeof__(자바배열) jarray __attribute__((alias("자바배열")));
+extern __typeof__(자바색인) jindex __attribute__((alias("자바색인")));
+extern __typeof__(자바실패) jfail __attribute__((alias("자바실패")));
+extern __typeof__(자바쌓기) jpush __attribute__((alias("자바쌓기")));
+extern __typeof__(자바출력) jprint __attribute__((alias("자바출력")));
+extern __typeof__(자바파일쓰기) jfwrite __attribute__((alias("자바파일쓰기")));
+extern __typeof__(자바파일읽기) jfread __attribute__((alias("자바파일읽기")));

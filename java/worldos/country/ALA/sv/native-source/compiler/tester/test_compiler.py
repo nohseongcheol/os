@@ -14,7 +14,7 @@ class test_ursprunglig(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.Katalog_värde = Path(self.임시.name)
 
-    def kompilera_källa(self, källfil, Lägga_till_post=None, 성공=True, mål='linux', 내보냄=None):
+    def kompilera_källa(self, källfil, Lägga_till_post=None, framgång=True, mål='linux', 내보냄=None):
         väg_ange = []
         for Namn, Innehåll_värde in dict({'tester': källfil}, **(Lägga_till_post or {})).items():
             sökväg_2 = self.Katalog_värde / (Namn + '.java')
@@ -24,7 +24,7 @@ class test_ursprunglig(unittest.TestCase):
         if 내보냄 is not None: kommando += ['--export', 내보냄]
         RESULTAT = subprocess.run(kommando + väg_ange,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if framgång:
             self.assertEqual(RESULTAT.returncode, 0, RESULTAT.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(RESULTAT.returncode, 0)
@@ -42,7 +42,7 @@ class test_ursprunglig(unittest.TestCase):
                        [str(sökväg_2) for sökväg_2 in self.Katalog_värde.glob('*.java')], check=True, timeout=30)
         기대 = subprocess.run(['java', '-cp', str(self.Katalog_värde), 'värd'], timeout=5).returncode
         verklig_data = self.körning_KR()
-        self.assertGreaterEqual(verklig_data, 0, '신호로 종료됨 (샌드박스의 32비트 syscall 제한 여부 verifiera)')
+        self.assertGreaterEqual(verklig_data, 0, '신호로 종료됨 (샌드박스의 32비트 syscall Gräns 여부 verifiera)')
         self.assertEqual(verklig_data, 기대)
 
     def test_정수연산과이동(self):
@@ -89,10 +89,10 @@ class test_ursprunglig(unittest.TestCase):
     def test_정적필드와인수순서(self):
         self.자바대조('''public class tester {
             static int värde = 보조.초기값();
-            static int 계산(int 가, int SEKUND_operand, int 다, int 라, int 마) {
+            static int kalkylering(int 가, int SEKUND_operand, int 다, int 라, int 마) {
                 return 가 + SEKUND_operand * 2 + 다 * 3 + 라 * 4 + 마 * 5;
             }
-            public static int Kör() { return 계산(1, 2, 3, 4, värde) + 보조.Läs(); }
+            public static int Kör() { return kalkylering(1, 2, 3, 4, värde) + 보조.Läs(); }
         }''', {'보조': '''public class 보조 {
             static int värde = 3;
             static int 초기값() { return ++värde; }
@@ -131,9 +131,9 @@ class test_ursprunglig(unittest.TestCase):
 
     def test_wide지역변수(self):
         deklaration = '\n'.join('int värde{} = {};'.format(INDEX, INDEX) for INDEX in range(270))
-        덧셈 = '+'.join('värde{}'.format(INDEX) for INDEX in range(270))
+        addition = '+'.join('värde{}'.format(INDEX) for INDEX in range(270))
         self.자바대조('public class tester { public static int Kör() {' + deklaration +
-                    'värde_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'värde269 += 300; return (' + addition + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class test_ursprunglig(unittest.TestCase):
         ]
         for brödtext_värde in 경우들:
             with self.subTest(brödtext_värde=brödtext_värde):
-                self.kompilera_källa('public class tester { ' + brödtext_värde + ' }', 성공=False)
+                self.kompilera_källa('public class tester { ' + brödtext_värde + ' }', framgång=False)
 
     def test_실패시기존출력보존(self):
         utmatningsposition = self.Katalog_värde / 'native'
         utmatningsposition.write_bytes(b'original-output')
-        self.kompilera_källa('public class tester { public static int Kör() { return missing; } }', 성공=False)
+        self.kompilera_källa('public class tester { public static int Kör() { return missing; } }', framgång=False)
         self.assertEqual(utmatningsposition.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class test_ursprunglig(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.Katalog_värde / 'native')]))
         # användarutrymme ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.kompilera_källa('public class tester { public static int Kör() { return enhet_värde.läsa_maskinvara_port(1); } }',
-                    {'enhet_värde': 'public class enhet_värde { public static native int läsa_maskinvara_port(int värde); }'}, 성공=False, mål='user')
+                    {'enhet_värde': 'public class enhet_värde { public static native int läsa_maskinvara_port(int värde); }'}, framgång=False, mål='user')
 
     def test_exportera_validering(self):
         källfil = 'public class tester { public static int Kör() { return 0; } static int 호출(int värde) { return värde; } }'
         self.kompilera_källa(källfil, mål='kernel', 내보냄='kernel_dispatch=tester.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.Katalog_värde / 'native')]))
-        self.kompilera_källa(källfil, 성공=False, 내보냄='bad;name=tester.호출')
-        self.kompilera_källa(källfil, 성공=False, 내보냄='missing=tester.없음')
+        self.kompilera_källa(källfil, framgång=False, 내보냄='bad;name=tester.호출')
+        self.kompilera_källa(källfil, framgång=False, 내보냄='missing=tester.없음')
 
 
 if __name__ == '__main__':

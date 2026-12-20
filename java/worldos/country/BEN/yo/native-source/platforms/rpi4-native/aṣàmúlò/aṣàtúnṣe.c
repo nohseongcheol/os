@@ -3,7 +3,7 @@
 #include "파일규약.h"
 #define 편집용량 16384
 static unsigned char SMS[편집용량],padàsẹ́yìn_détà[편집용량],복사자료[편집용량],결과자료[1024];
-static int gígùn_iye,wá_atọ̀ka_àkóónú_iye,맨위,왼쪽,변경됨,ṣèfibọ̀,padàsẹ́yìn_gígùn,위쪽,padàsẹ́yìn_Àwọn_àyípadà,되돌림있음,ṣẹ̀dà_gígùn,사용량,열수=68,행수=19;
+static int gígùn_iye,wá_atọ̀ka_àkóónú_iye,맨위,òsì,변경됨,ṣèfibọ̀,padàsẹ́yìn_gígùn,위쪽,padàsẹ́yìn_Àwọn_àyípadà,되돌림있음,ṣẹ̀dà_gígùn,사용량,열수=68,행수=19;
 static char fáìlì_ìgbéwọlé_orúkọ[64],Àṣẹ[128],wá_ìgbéwọlé[128];
 static const char *알림문="NORMAL  i:insert  :w:save  :q:quit";
 static unsigned Wànídúró_ráńpẹ́_bọ́tìnnì;
@@ -27,14 +27,14 @@ static void 화면그리기(void){
     if(wá_atọ̀ka_àkóónú_iye>gígùn_iye)wá_atọ̀ka_àkóónú_iye=gígùn_iye;if(맨위>wá_atọ̀ka_àkóónú_iye)맨위=Rọ́ọ̀nù(wá_atọ̀ka_àkóónú_iye);맨위=Rọ́ọ̀nù(맨위);
     int 행위치=0;for(int 순번=맨위;순번<wá_atọ̀ka_àkóónú_iye;순번++)if(SMS[순번]=='\n')행위치++;
     while(행위치>=행수-1){맨위=parí_Ìtayọ(맨위);if(맨위<gígùn_iye)맨위++;행위치--;}
-    int 열위치=ìlà_òró(wá_atọ̀ka_àkóónú_iye);if(열위치<왼쪽)왼쪽=열위치;if(열위치-왼쪽>=열수-1)왼쪽=열위치-열수+2;
+    int 열위치=ìlà_òró(wá_atọ̀ka_àkóónú_iye);if(열위치<òsì)òsì=열위치;if(열위치-òsì>=열수-1)òsì=열위치-열수+2;
     글내보내기("\033[?25l");int 자료위치=맨위;
     for(int 반환값=0;반환값<행수-1;반환값++){
         gbé_iye(반환값+1,1);글내보내기("\033[0m\033[2K");int kóòdù_ẹyọ_ọ̀rọ̀=0,그려진상태=0;
         if(자료위치>=gígùn_iye&&반환값>행위치){글내보내기("\033[90m~\033[0m");continue;}
         while(자료위치<gígùn_iye&&SMS[자료위치]!='\n'){
             int 다음위치=다음(자료위치),너비값=SMS[자료위치]=='\t'?4-kóòdù_ẹyọ_ọ̀rọ̀%4:너비(SMS[자료위치]);
-            if(kóòdù_ẹyọ_ọ̀rọ̀>=왼쪽&&kóòdù_ẹyọ_ọ̀rọ̀-왼쪽+너비값<열수){
+            if(kóòdù_ẹyọ_ọ̀rọ̀>=òsì&&kóòdù_ẹyọ_ọ̀rọ̀-òsì+너비값<열수){
                 if(SMS[자료위치]=='\t'){for(int 안쪽순번=0;안쪽순번<너비값;안쪽순번++)báìtì_détà(' ');}else if(SMS[자료위치]<32||SMS[자료위치]==127){báìtì_détà('?');}else for(int 안쪽순번=자료위치;안쪽순번<다음위치;안쪽순번++)báìtì_détà(SMS[안쪽순번]);그려진상태+=너비값;
             }kóòdù_ẹyọ_ọ̀rọ̀+=너비값;자료위치=다음위치;
         }
@@ -45,7 +45,7 @@ static void 화면그리기(void){
     글내보내기("L");int ìlà=1;for(int 순번=0;순번<wá_atọ̀ka_àkóónú_iye;순번++)if(SMS[순번]=='\n')ìlà++;수치(ìlà);글내보내기(" ");
     // A second status is printed only when it fits; command/message is ASCII.
     if(알림문){int 개수=0;글내보내기(" | ");while(알림문[개수]&&개수<20)báìtì_détà(알림문[개수++]);}
-    ipò_àwòrán=0;글내보내기("\033[0m");gbé_iye(행위치+1,열위치-왼쪽+1);글내보내기("\033[?25h");출력비우기();
+    ipò_àwòrán=0;글내보내기("\033[0m");gbé_iye(행위치+1,열위치-òsì+1);글내보내기("\033[?25h");출력비우기();
 }
 static int 누름값(void){
     if(Wànídúró_ráńpẹ́_bọ́tìnnì){int 셋째순번=Wànídúró_ráńpẹ́_bọ́tìnnì;Wànídúró_ráńpẹ́_bọ́tìnnì=0;return 셋째순번;}

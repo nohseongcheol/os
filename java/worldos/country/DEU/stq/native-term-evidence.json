@@ -38,5 +38,285 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Ienstaalengen",
+      "오류": "Failer",
+      "크기": "Grööte",
+      "파일": "Bielde",
+      "도구": "Reewen",
+      "취소": "Oubreeke",
+      "파일명": "Doatäinoome",
+      "까닭": "Uurseeke",
+      "둘": "two",
+      "색": "Faawe",
+      "설명": "Beskrieuwenge",
+      "암호": "Paaswoud",
+      "이름": "Noome",
+      "접두": "Präfix",
+      "판번호": "Version",
+      "하나": "een",
+      "가운데": "Middel",
+      "나라": "Lound",
+      "단어": "Woud",
+      "사각형": "Gjuchtkaant",
+      "수": "Nuumer",
+      "시간": "Tied",
+      "실패": "Lak",
+      "언어": "Sproake",
+      "예제": "Biespil",
+      "test_낱말": "test_Woud",
+      "test_언어": "test_Sproake",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "Middel",
+      "wikt-native/Saterland Frisian",
+      {
+        "entry_language": "Saterland Frisian",
+        "form": "middel",
+        "language": "ofs",
+        "relation": "derived"
+      }
+    ],
+    "까닭": [
+      "Uurseeke",
+      "wikt/cause"
+    ],
+    "나라": [
+      "Lound",
+      "wikt-native/Saterland Frisian",
+      {
+        "entry_language": "Saterland Frisian",
+        "form": "land",
+        "language": "ofs",
+        "relation": "inherited"
+      }
+    ],
+    "단어": [
+      "Woud",
+      "wikt-native/Saterland Frisian",
+      {
+        "entry_language": "Saterland Frisian",
+        "form": "word",
+        "language": "ofs",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "Reewen",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "two",
+      "wikt/two"
+    ],
+    "사각형": [
+      "Gjuchtkaant",
+      "wikt-native/Saterland Frisian"
+    ],
+    "색": [
+      "Faawe",
+      "wd/Q1075",
+      {
+        "entry_language": "Saterland Frisian",
+        "form": "*farwe",
+        "language": "ofs",
+        "relation": "derived"
+      }
+    ],
+    "설명": [
+      "Beskrieuwenge",
+      "mw/listfiles_description"
+    ],
+    "수": [
+      "Nuumer",
+      "plm/37301377/stq-000"
+    ],
+    "시간": [
+      "Tied",
+      "plm/37301444/stq-000",
+      {
+        "entry_language_code": "stq",
+        "form": "tīd",
+        "language": "ofs",
+        "relation": "inherited"
+      }
+    ],
+    "실패": [
+      "Lak",
+      "wikt-native/Saterland Frisian",
+      {
+        "entry_language": "Saterland Frisian",
+        "form": "*lak",
+        "language": "ofs",
+        "relation": "inherited"
+      }
+    ],
+    "암호": [
+      "Paaswoud",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Sproake",
+      "wikt-native/Saterland Frisian"
+    ],
+    "예제": [
+      "Biespil",
+      "wikt-native/Saterland Frisian"
+    ],
+    "이름": [
+      "Noome",
+      "wikt/name"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "접두": [
+      "Präfix",
+      "mw/interwiki-prefix-label"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Version",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "een",
+      "wikt/one"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Saterland Frisian/Middel": {
+      "url": "https://en.wiktionary.org/wiki/Middel#Saterland_Frisian",
+      "language": "stq"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "wikt-native/Saterland Frisian/Lound": {
+      "url": "https://en.wiktionary.org/wiki/Lound#Saterland_Frisian",
+      "language": "stq"
+    },
+    "wikt-native/Saterland Frisian/Woud": {
+      "url": "https://en.wiktionary.org/wiki/Woud#Saterland_Frisian",
+      "language": "stq"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Saterland Frisian/Gjuchtkaant": {
+      "url": "https://en.wiktionary.org/wiki/Gjuchtkaant#Saterland_Frisian",
+      "language": "stq"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt-native/Saterland Frisian/Lak": {
+      "url": "https://en.wiktionary.org/wiki/Lak#Saterland_Frisian",
+      "language": "stq"
+    },
+    "wikt-native/Saterland Frisian/Sproake": {
+      "url": "https://en.wiktionary.org/wiki/Sproake#Saterland_Frisian",
+      "language": "stq"
+    },
+    "wikt-native/Saterland Frisian/Biespil": {
+      "url": "https://en.wiktionary.org/wiki/Biespil#Saterland_Frisian",
+      "language": "stq"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_Woud",
+      "subject_role": "단어",
+      "attestation": [
+        "Woud",
+        "wikt-native/Saterland Frisian",
+        {
+          "entry_language": "Saterland Frisian",
+          "form": "word",
+          "language": "ofs",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Saterland Frisian/Woud": {
+          "url": "https://en.wiktionary.org/wiki/Woud#Saterland_Frisian",
+          "language": "stq"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_Sproake",
+      "subject_role": "언어",
+      "attestation": [
+        "Sproake",
+        "wikt-native/Saterland Frisian"
+      ],
+      "sources": {
+        "wikt-native/Saterland Frisian/Sproake": {
+          "url": "https://en.wiktionary.org/wiki/Sproake#Saterland_Frisian",
+          "language": "stq"
+        }
+      }
+    }
   }
 }

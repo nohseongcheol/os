@@ -16,8 +16,8 @@ def İcra_Et():
     parser_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     parser_48ee4b1b.add_argument('--sdk', type=Path, default=Project_kök.parent / 'rpi4/build/rootfs')
     인수 = parser_48ee4b1b.parse_args()
-    출력 = Project_kök / 'build/verification/cosl-relink'
-    출력.mkdir(parents=True, exist_ok=True)
+    çıxış = Project_kök / 'build/verification/cosl-relink'
+    çıxış.mkdir(parents=True, exist_ok=True)
     hesabat_VALUE = {'passed': False, 'physical_board_tested': False, 'checks': [],
           'kernel_sha256': hashlib.sha256((Project_kök / 'build/kernel8.img').read_bytes()).hexdigest()}
     try:
@@ -30,7 +30,7 @@ def İcra_Et():
                 Qrup_VALUE.extractall(str(Cığır))
             QAYNAQ = Cığır / 'jkoros-native-relink'
             def 재연결(Ad, 인수들):
-                with (출력 / Ad).open('wb') as LOG_yaz:
+                with (çıxış / Ad).open('wb') as LOG_yaz:
                     subprocess.run(['python3', 'relink.py'] + 인수들, cwd=str(QAYNAQ),
                                    stdout=LOG_yaz, stderr=subprocess.STDOUT, check=True, timeout=180)
             재연결('original.log', ['--verify'])
@@ -90,11 +90,11 @@ def İcra_Et():
                     except subprocess.TimeoutExpired:
                         Proses_VALUE.kill()
                         Proses_VALUE.wait()
-                (출력 / 'guest.log').write_bytes(LOG_yaz)
+                (çıxış / 'guest.log').write_bytes(LOG_yaz)
         hesabat_VALUE['passed'] = True
         print(json.dumps(hesabat_VALUE, ensure_ascii=False, indent=2))
     finally:
-        (출력 / 'report.json').write_text(json.dumps(hesabat_VALUE, ensure_ascii=False, indent=2) + '\n')
+        (çıxış / 'report.json').write_text(json.dumps(hesabat_VALUE, ensure_ascii=False, indent=2) + '\n')
 
 
 if __name__ == '__main__':

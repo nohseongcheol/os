@@ -38,5 +38,80 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "넷째": "newewey",
+      "다섯째": "nanewey",
+      "둘째": "nisewey",
+      "셋째": "nuhuwewey",
+      "첫째": "amsqahsewey",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "넷째": [
+      "newewey",
+      "number-tables/malecitepassamaquoddy.htm"
+    ],
+    "다섯째": [
+      "nanewey",
+      "number-tables/malecitepassamaquoddy.htm"
+    ],
+    "둘째": [
+      "nisewey",
+      "number-tables/malecitepassamaquoddy.htm"
+    ],
+    "셋째": [
+      "nuhuwewey",
+      "number-tables/malecitepassamaquoddy.htm"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "amsqahsewey",
+      "number-tables/malecitepassamaquoddy.htm"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ]
+  },
+  "dictionary_sources": {
+    "number-tables/malecitepassamaquoddy.htm": {
+      "language": "Malecite-Passamaquoddy",
+      "sha256": "8091a2a261959e71e906893d29e339a25b1ed5324de649784c30c9b50f682244",
+      "url": "https://www.omniglot.com/language/numbers/malecitepassamaquoddy.htm"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
   }
 }

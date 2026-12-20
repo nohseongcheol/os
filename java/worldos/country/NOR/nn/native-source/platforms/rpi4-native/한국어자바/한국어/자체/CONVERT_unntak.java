@@ -6,10 +6,10 @@ final class CONVERT_unntak {
     private CONVERT_unntak() {}
     public static I_U_unntak I_U(java.io.IOException FEIL) {
         if (FEIL instanceof I_U_unntak) return (I_U_unntak)FEIL;
-        if (FEIL instanceof java.net.SocketTimeoutException) return new vent_TIMEOUT_unntak("통신 대기시간을 넘었습니다.");
+        if (FEIL instanceof java.net.SocketTimeoutException) return new vent_TIMEOUT_unntak("kommunikasjon 대기시간을 넘었습니다.");
         if (FEIL instanceof java.net.UnknownHostException) return new ADDRESS_LOOKUP_unntak("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (FEIL instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 COLUMN_VALUE 수 없습니다.");
-        if (FEIL instanceof java.net.SocketException) return new 통신예외("통신 Kopla_til 작업 feil_VALUE: " + FEIL.getMessage());
+        if (FEIL instanceof java.net.SocketException) return new 통신예외("kommunikasjon Kopla_til 작업 feil_VALUE: " + FEIL.getMessage());
         return new I_U_unntak("I_U 작업 feil_VALUE: " + FEIL.getMessage());
     }
     public static RuntimeException Utfør_kommando(RuntimeException FEIL) {

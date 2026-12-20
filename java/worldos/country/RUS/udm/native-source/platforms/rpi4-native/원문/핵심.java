@@ -10,33 +10,33 @@ public final class 핵심 {
     static void 확인(boolean 조건, int 번호) {
         if (!조건) { 단말.쓰기("FAIL "); 단말.수(번호); 보드.중지(번호); }
     }
-    static int 분기(int 값) {
-        switch (값) { case -100: return 7; case 2: return 9; case 1000: return 11; default: return 3; }
+    static int 분기(int Пуштрос) {
+        switch (Пуштрос) { case -100: return 7; case 2: return 9; case 1000: return 11; default: return 3; }
     }
-    static int 촘촘분기(int 값) {
-        switch (값) { case 0: return 9; case 1: return 12; case 2: return 17; case 3: return 20; default: return -1; }
+    static int 촘촘분기(int Пуштрос) {
+        switch (Пуштрос) { case 0: return 9; case 1: return 12; case 2: return 17; case 3: return 20; default: return -1; }
     }
     static int[] 배열돌려주기(int[] 배열) { return 배열; }
     static void 계산시험() {
-        int 값 = 난수씨;
-        확인(값 * 7 - 값 == 102 && 값 / 3 == 5 && 값 % 3 == 2, 1);
+        int Пуштрос = 난수씨;
+        확인(Пуштрос * 7 - Пуштрос == 102 && Пуштрос / 3 == 5 && Пуштрос % 3 == 2, 1);
         int 작은수 = 0x80000000, 마이너스 = -1;
         확인(작은수 / 마이너스 == 작은수 && 작은수 % 마이너스 == 0, 2);
         확인(작은수 + 작은수 == 0 && -작은수 == 작은수, 3);
-        확인((-값 >> 2) == -5 && (-값 >>> 2) == 1073741819 && (값 << 33) == 34, 4);
-        확인((byte)(값 * 16) == 16 && (short)65535 == -1 && (char)마이너스 == 65535, 5);
+        확인((-Пуштрос >> 2) == -5 && (-Пуштрос >>> 2) == 1073741819 && (Пуштрос << 33) == 34, 4);
+        확인((byte)(Пуштрос * 16) == 16 && (short)65535 == -1 && (char)마이너스 == 65535, 5);
         int[] 배열 = new int[5];
-        for (int 반복자리 = 0; 반복자리 < 배열.length; 반복자리++) 배열[반복자리] = 반복자리 * 값;
+        for (int 반복자리 = 0; 반복자리 < 배열.length; 반복자리++) 배열[반복자리] = 반복자리 * Пуштрос;
         배열[2]++;
         확인(배열돌려주기(배열) == 배열 && 배열[2] == 35 && 배열[4] == 68, 6);
-        확인(분기(값 - 117) == 7 && 분기(값 - 15) == 9 && 분기(값) == 3 && 촘촘분기(값 - 15) == 17, 7);
+        확인(분기(Пуштрос - 117) == 7 && 분기(Пуштрос - 15) == 9 && 분기(Пуштрос) == 3 && 촘촘분기(Пуштрос - 15) == 17, 7);
         String 글 = "한글 😀";
         확인(글.length() == 5 && 글.charAt(0) == '한' && 글.charAt(3) == 0xd83d, 8);
         확인(보드.시피유권한() == 1, 9);
         단말.쓰기("JAVA AOT PASS int32/ref64/array/string/switch EL1\n");
     }
     public static void 작업(int 번호) {
-        // 양보 전후 지역 변수가 보존되는지 검사: 각 작업은 독립된 기계 스택을 쓴다.
+        // 양보 전후 지역 변수가 보존되는지 검사: 각 작업은 독립된 машина 스택을 쓴다.
         int 지역값 = 번호 * 100;
         for (int 반복자리 = 0; 반복자리 < 10; 반복자리++) {
             if (작업순서 % 2 + 1 != 번호) 작업오류++;
@@ -61,9 +61,9 @@ public final class 핵심 {
         확인(작업합[1] == 155 && 작업합[2] == 265, 23);
         단말.쓰기("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int 세로, int 너비, int 높이, int 색) {
+    static void 사각형(int 가로, int 세로, int 너비, int 높이, int буёл) {
         for (int 세로좌표 = 세로; 세로좌표 < 세로 + 높이; 세로좌표++)
-            for (int 가로좌표 = 가로; 가로좌표 < 가로 + 너비; 가로좌표++) 보드.화면점(가로좌표, 세로좌표, 색);
+            for (int 가로좌표 = 가로; 가로좌표 < 가로 + 너비; 가로좌표++) 보드.화면점(가로좌표, 세로좌표, буёл);
     }
     static void 화면() {
         if (보드.화면준비() == 0) { 단말.쓰기("FRAMEBUFFER unavailable\n"); return; }
@@ -103,7 +103,7 @@ public final class 핵심 {
         if (결과 != 0) { 단말.쓰기("UDP RESULT "); 단말.수(결과); 단말.문자(10); }
         확인(결과 == 0, 230);
     }
-    static void 정보() {
+    static void ивортодэт() {
         단말.쓰기("Own Java AOT kernel / AArch64 EL1 / Raspberry Pi 4\n");
         단말.쓰기("No Linux kernel. Java subset + MicroPython; no full OpenJDK/CPython/Swing.\n");
         단말.쓰기("EL0 ELF64 / MMU / W^X / SVC ABI v1 / 2-second user deadline\n");

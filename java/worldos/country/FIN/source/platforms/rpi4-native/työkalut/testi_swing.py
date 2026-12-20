@@ -7,7 +7,7 @@ from Suorita_komento import aloite_juuri,komento
 def Suorita_2():
     kohde_ARVO_toimi=aloite_juuri/'build/verification/swing';kohde_ARVO_toimi.mkdir(parents=True,exist_ok=True)
     Luokka_polku=aloite_juuri/'build/verification/new-java';Luokka_polku.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(aloite_juuri/'dist/jkoros-native-korean.jar'),'-d',str(Luokka_polku),str(aloite_juuri/'testit/자바/swing_testi.java'),str(aloite_juuri/'testit/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(aloite_juuri/'dist/jkoros-native-korean.jar'),'-d',str(Luokka_polku),str(aloite_juuri/'testit/Java/swing_testi.java'),str(aloite_juuri/'testit/Java/한글창시험.java')])
     vahvistus_raportti={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((aloite_juuri/'build/kernel8.img').read_bytes()).hexdigest()};LOG_TIETUE=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

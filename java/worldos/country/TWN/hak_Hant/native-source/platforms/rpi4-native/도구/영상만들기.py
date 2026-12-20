@@ -23,7 +23,7 @@ def 해시계산(경로):
 
 def 시작():
     해석기 = argparse.ArgumentParser(description=__doc__)
-    해석기.add_argument('--resolution', choices=('640x480', '1280x720', '1920x1080'), default='640x480', help='SD 부팅 HDMI/프레임버퍼 크기')
+    해석기.add_argument('--resolution', choices=('640x480', '1280x720', '1920x1080'), default='640x480', help='SD 부팅 HDMI/프레임버퍼 大細')
     해상도 = 해석기.parse_args().resolution
     너비, 높이 = map(int, 해상도.split('x'))
     화면무리, 화면방식 = {'640x480': (2, 4), '1280x720': (1, 4), '1920x1080': (1, 16)}[해상도]

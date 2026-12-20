@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import Türkçe.자바.*;
+import Türkçe.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -24,16 +24,16 @@ public class test_tümleştirme {
         Path depo_değer = Path.of(System.getProperty("user.home"), "doğrulama_veri.txt");
         dosya.Yazma(depo_değer, metin);
         doğrulamak(dosya.Okuma(depo_değer).equals(metin), "UTF8_FILE");
-        doğrulamak(문자.kod_öğesi_BAĞ_DEĞ_SAY("한😀") == 2, "UNICODE");
-        doğrulamak(문자.normalleştirmek_değer("\u1100\u1161").equals("가"), "NORMALIZATION");
+        doğrulamak(Karakterler.kod_öğesi_BAĞ_DEĞ_SAY("한😀") == 2, "UNICODE");
+        doğrulamak(Karakterler.normalleştirmek_değer("\u1100\u1161").equals("가"), "NORMALIZATION");
         değer nesne_değer = new alt_değer();
         doğrulamak(nesne_değer.Okuma() == 42 && (long)alt_değer.class.getMethod("Okuma").invoke(nesne_değer) == 42, "OBJECT_INHERITANCE_REFLECTION");
         doğrulamak(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("doğrulamak_5fb2b747"); }
         catch (IOException özel_durum) { doğrulamak(özel_durum.getMessage().equals("doğrulamak_5fb2b747"), "EXCEPTION"); }
         AtomicInteger SUM_değer = new AtomicInteger();
-        Thread yazışma_değer = 작업.çalıştır("한글 yazışma_değer", () -> SUM_değer.set(123));
-        작업.기다리기(yazışma_değer);
+        Thread yazışma_değer = göreviYap.çalıştır("한글 yazışma_değer", () -> SUM_değer.set(123));
+        göreviYap.beklemeyeGeç(yazışma_değer);
         doğrulamak(SUM_değer.get() == 123, "THREAD");
         ExecutorService çalışan_değer = Executors.newSingleThreadExecutor();
         try (ServerSocket sunucu_değer = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
@@ -42,7 +42,7 @@ public class test_tümleştirme {
                     BufferedReader Okuma = new BufferedReader(new InputStreamReader(yuva_değer.getInputStream()));
                     String girdi_satırı;
                     while ((girdi_satırı = Okuma.readLine()) != null && !girdi_satırı.isEmpty()) {}
-                    byte[] gövde_metni = 문자.kodlamak(metin);
+                    byte[] gövde_metni = Karakterler.kodlamak(metin);
                     yuva_değer.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + gövde_metni.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
                     yuva_değer.getOutputStream().write(gövde_metni);
                 } catch (IOException hata) { throw new UncheckedIOException(hata); }
@@ -58,7 +58,7 @@ public class test_tümleştirme {
                 doğrulamak(yazı_tipi_değer.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea metin_kutusu = new JTextArea(metin);
                 metin_kutusu.setFont(yazı_tipi_değer);
-                JFrame Pencere = 화면.Pencere("그래픽 doğrulamak_5fb2b747", metin_kutusu, 800, 240);
+                JFrame Pencere = ekran.Pencere("그래픽 doğrulamak_5fb2b747", metin_kutusu, 800, 240);
                 BufferedImage çizim_değer = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D fırça_değer = çizim_değer.createGraphics();
                 Pencere.paint(fırça_değer); fırça_değer.dispose();

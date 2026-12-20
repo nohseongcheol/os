@@ -60,9 +60,9 @@ def Sediakan(projek_akar=projek_akar):
 if __name__ == '__main__':
     penghurai_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     penghurai_48ee4b1b.add_argument('Aksi', choices=['show', 'prepare'], nargs='?', default='prepare')
-    인수 = penghurai_48ee4b1b.parse_args()
+    Argumen = penghurai_48ee4b1b.parse_args()
     data = Sediakan()
-    if 인수.Aksi == 'show':
+    if Argumen.Aksi == 'show':
         print(json.dumps(data, ensure_ascii=False, indent=2))
     else:
         print('장치별 jauh_VALUE hubungan_e05f319b Tetapan 준비됨. kata_laluan_VALUE tentu_sahkan: python3 alat/jauh_Seting.py show')

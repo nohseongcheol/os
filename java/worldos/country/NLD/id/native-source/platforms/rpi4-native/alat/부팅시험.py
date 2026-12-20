@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""aktual_data raspi4b awal_mesin, UART 입력, 재실행, framebuffer 픽셀을 검사한다."""
+"""aktual_data raspi4b awal_mesin, UART Masukan, 재실행, framebuffer 픽셀을 검사한다."""
 import hashlib
 import json
 from pathlib import Path
@@ -53,9 +53,9 @@ def jalankan():
                 def EXACT_VALUE(Ukuran):
                     hasil = b''
                     while len(hasil) < Ukuran:
-                        조각 = 화면접속자.recv(Ukuran - len(hasil))
-                        if not 조각: raise AssertionError('VNC disconnected')
-                        hasil += 조각
+                        fragmen = 화면접속자.recv(Ukuran - len(hasil))
+                        if not fragmen: raise AssertionError('VNC disconnected')
+                        hasil += fragmen
                     return hasil
                 assert EXACT_VALUE(12) == b'RFB 003.008\n'
                 화면접속자.sendall(b'RFB 003.008\n')
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             shell('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             gambar_jalur = 출력결과 / 'java-framebuffer'; gambar_jalur.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(Tugas_akar / 'dist/jkoros-native-korean.jar'), '-d', str(gambar_jalur), str(Tugas_akar / 'pengujian/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(Tugas_akar / 'dist/jkoros-native-korean.jar'), '-d', str(gambar_jalur), str(Tugas_akar / 'pengujian/Java/화면시험.java')])
             Upload_File('화면시험.class', (gambar_jalur / '화면시험.class').read_bytes())
-            shell('java 화면시험', ['화면 klip tolak_VALUE', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            shell('java 화면시험', ['layar klip tolak_VALUE', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             shell('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as klien:
                 klien.settimeout(10)

@@ -79,8 +79,8 @@ uintptr_t 보드원격대기(uintptr_t 상태){셸대기중=상태!=0;return 0;}
 static int 셸준비(void) {
     if(듣는곳>=0)return 0;
     if(!문맥){
-        assh_status_t 오류=assh_context_create(&문맥,ASSH_SERVER,기억마련,0,&난수기,0);
-        if(오류)return -5;
+        assh_status_t Bala=assh_context_create(&문맥,ASSH_SERVER,기억마련,0,&난수기,0);
+        if(Bala)return -5;
         /* Explicit allowlist: no CBC, chacha20-poly1305, SHA1 MAC or compression.
          * Classic AES-CTR + HMAC-SHA256 avoids the affected Terrapin modes.
          */
@@ -89,12 +89,12 @@ static int 셸준비(void) {
             &assh_sign_builtin_nistp256.algo_wk.algo,
             &assh_cipher_builtin_aes128_ctr.algo,
             &assh_mac_builtin_sha256.algo,&assh_compress_none.algo,0};
-        오류=assh_algo_register(문맥,ASSH_SAFETY_WEAK,방식);
-        if(!오류)오류=assh_service_register_va(문맥,&assh_service_userauth_server,&assh_service_connection,NULL);
+        Bala=assh_algo_register(문맥,ASSH_SAFETY_WEAK,방식);
+        if(!Bala)Bala=assh_service_register_va(문맥,&assh_service_userauth_server,&assh_service_connection,NULL);
         const uint8_t *열쇠=장치열쇠;
-        if(!오류)오류=assh_key_load(문맥,assh_context_keys(문맥),&assh_key_builtin_ecdsa_nist,
+        if(!Bala)Bala=assh_key_load(문맥,assh_context_keys(문맥),&assh_key_builtin_ecdsa_nist,
             ASSH_ALGO_SIGN,ASSH_KEY_FMT_PV_PEM_ASN1,&열쇠,sizeof(장치열쇠));
-        if(오류){진단("SSH init error ",오류);assh_context_release(문맥);문맥=0;return -5;}
+        if(Bala){진단("SSH init error ",Bala);assh_context_release(문맥);문맥=0;return -5;}
     }
     int 창구=통신끝점만들기(1);if(창구<0)return 창구;통신주소재사용(창구);
     int 결과=망주소묶기(창구,0,22);if(!결과)결과=연결기다리기(창구);
@@ -148,14 +148,14 @@ void 원격살피기(void) {
     if(듣는곳<0)return;
     uintptr_t 지금=보드밀리초();
     if(상대<0){if(지금<재접속시각)return;상대=망연결받기(듣는곳);if(상대<0)return;
-        접속시각=지금;assh_status_t 오류=assh_session_create(문맥,&접속);
-        if(오류){접속=0;진단("SSH session error ",오류);연결닫기();return;}}
+        접속시각=지금;assh_status_t Bala=assh_session_create(문맥,&접속);
+        if(Bala){접속=0;진단("SSH session error ",Bala);연결닫기();return;}}
     if((!인증됨&&지금-접속시각>30000)||닫을예정==2||(닫을예정&&지금>=닫는시각)){연결닫기();return;}
     if(통로&&셸시작됨&&!닫을예정) {
         if(출력수){size_t 수=sizeof(출력줄)-출력앞;if(수>출력수)수=출력수;if(수>2048)수=2048;
-            assh_status_t 오류=assh_channel_data(통로,출력줄+출력앞,&수);
-            if(!오류){출력앞=(출력앞+수)%sizeof(출력줄);출력수-=수;}
-            else if(오류!=ASSH_NO_DATA){연결닫기();return;}
+            assh_status_t Bala=assh_channel_data(통로,출력줄+출력앞,&수);
+            if(!Bala){출력앞=(출력앞+수)%sizeof(출력줄);출력수-=수;}
+            else if(Bala!=ASSH_NO_DATA){연결닫기();return;}
         }
         if(끝상태>=0&&!출력수){unsigned char 상태[4];assh_store_u32(상태,(uint32_t)끝상태);
             if(assh_request(접속,통로,"exit-status",11,상태,4,0)||assh_channel_eof(통로)||assh_channel_close(통로)) {연결닫기();return;}
@@ -165,7 +165,7 @@ void 원격살피기(void) {
     for(unsigned 차례=0;차례<16;차례++) {
         struct assh_event_s 사건;
         if(!assh_event_get(접속,&사건,지금/1000)){연결닫기();return;}
-        assh_status_t 오류=ASSH_OK;int 쉬기=0,끊기=0;
+        assh_status_t Bala=ASSH_OK;int 쉬기=0,끊기=0;
         switch(사건.id) {
         case ASSH_EVENT_READ: {
             int 수=통신읽기(상대,사건.transport.read.buf.data,사건.transport.read.buf.size);
@@ -216,7 +216,7 @@ void 원격살피기(void) {
         case ASSH_EVENT_DISCONNECT: 끊기=1;break;
         default: break;
         }
-        assh_event_done(접속,&사건,오류);
+        assh_event_done(접속,&사건,Bala);
         if(끊기){연결닫기();return;}if(쉬기)return;
     }
 }

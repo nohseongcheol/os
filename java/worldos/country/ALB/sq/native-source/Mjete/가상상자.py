@@ -19,9 +19,9 @@ class 실행오류(RuntimeError):
 
 
 def zbatoj_pasues_komandë(Argumente):
-    환경 = dict(os.environ, LC_ALL='C')
+    ajër = dict(os.environ, LC_ALL='C')
     llogaritje = subprocess.run([str(VALUE) for VALUE in Argumente], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+                         env=ajër, timeout=180)
     Përmbajtje_VALUE = llogaritje.stdout.decode('utf-8', 'replace')
     if llogaritje.returncode:
         raise 실행오류('Komanda dështim_VALUE: ' + ' '.join(str(VALUE) for VALUE in Argumente) + '\n' + Përmbajtje_VALUE[-10000:])

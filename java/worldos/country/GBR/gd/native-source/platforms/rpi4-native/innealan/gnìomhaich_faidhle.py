@@ -30,7 +30,7 @@ def ruith():
     if roinn_seòrsa_VALUE not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         인수해석기.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(argamaid_ARRAY.arguments) > 7 or any(len(sreang_dàta.encode('utf-8')) > 255 or '\n' in sreang_dàta or '\r' in sreang_dàta for sreang_dàta in argamaid_ARRAY.arguments):
-        인수해석기.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        인수해석기.error('인수는 Meud_as_motha 7개, 각각 UTF-8 255바이트 이하입니다.')
     Roghainnean = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if argamaid_ARRAY.vnc: Roghainnean += ['-vnc', argamaid_ARRAY.vnc]
     Pròiseas = subprocess.Popen(àithne() + Roghainnean, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -64,7 +64,7 @@ def ruith():
         faidhle_Liosta = [(nì_COUNT, ceann_uidhe_dàta) for nì_COUNT, ceann_uidhe_dàta in faidhle_Liosta if nì_COUNT != Ainm] + [(Ainm, dàta)]
         for luchdaich_suas_ainm, luchdaich_suas_dàta in faidhle_Liosta:
             if len(luchdaich_suas_dàta) > 16384 or len(luchdaich_suas_ainm.encode('utf-8')) > 63 or '\n' in luchdaich_suas_ainm or '\r' in luchdaich_suas_ainm:
-                raise ValueError('추가 파일의 Ainm/atharraich_am_meud 제한 초과: ' + luchdaich_suas_ainm)
+                raise ValueError('추가 파일의 Ainm/atharraich_am_meud Crìoch 초과: ' + luchdaich_suas_ainm)
             cuir('load ' + shlex.quote(luchdaich_suas_ainm), b'hex> ')
             for 순번 in range(0, len(luchdaich_suas_dàta), 64): cuir(luchdaich_suas_dàta[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in cuir('.'): raise RuntimeError('upload failed: ' + luchdaich_suas_ainm)

@@ -21,8 +21,8 @@ public final class ርክብ {
         } catch (java.io.IOException ጌጋ) { throw 예외변환.입출력(ጌጋ); }
         catch (RuntimeException ጌጋ) { throw 예외변환.ተግብር_ትእዛዝ(ጌጋ); }
     }
-    public void 대기시간(int 밀리초) throws 입출력예외 {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void 대기시간(int ሚሊሴኮንድ) throws 입출력예외 {
+        try { 표준연결.setSoTimeout(ሚሊሴኮንድ);
         } catch (java.io.IOException ጌጋ) { throw 예외변환.입출력(ጌጋ); }
         catch (RuntimeException ጌጋ) { throw 예외변환.ተግብር_ትእዛዝ(ጌጋ); }
     }

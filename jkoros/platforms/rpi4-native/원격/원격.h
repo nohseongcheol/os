@@ -5,6 +5,9 @@
 void 원격준비(void);
 void 원격살피기(void);
 void 원격출력(unsigned char);
+int 원격활성(void);
+int 원격사용자(void);
+int 원격전환대기(void);
 int 원격입력(void);
 int 원격입력넣기(const unsigned char *,unsigned);
 uintptr_t 보드원격제어(uintptr_t,uintptr_t);

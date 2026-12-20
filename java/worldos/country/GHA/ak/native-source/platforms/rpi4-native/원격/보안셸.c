@@ -100,10 +100,10 @@ static int 셸준비(void) {
     int 결과=망주소묶기(창구,0,22);if(!결과)결과=연결기다리기(창구);
     if(결과<0){통신닫기(창구);return 결과;}듣는곳=창구;return 0;
 }
-uintptr_t 보드원격제어(uintptr_t 종류,uintptr_t 동작) {
-    if(종류==1)return(uint32_t)원격화면제어(동작);
-    if(동작==0){연결닫기();if(듣는곳>=0)통신닫기(듣는곳);듣는곳=-1;return 0;}
-    if(동작==1){시작오류=셸준비();return(uint32_t)시작오류;}
+uintptr_t 보드원격제어(uintptr_t 종류,uintptr_t adeyɛ) {
+    if(종류==1)return(uint32_t)원격화면제어(adeyɛ);
+    if(adeyɛ==0){연결닫기();if(듣는곳>=0)통신닫기(듣는곳);듣는곳=-1;return 0;}
+    if(adeyɛ==1){시작오류=셸준비();return(uint32_t)시작오류;}
     return(uint32_t)(듣는곳>=0?1:시작오류);
 }
 void 원격준비(void){시작오류=셸준비();원격화면제어(1);}

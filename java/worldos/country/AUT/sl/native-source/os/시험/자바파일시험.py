@@ -11,8 +11,8 @@ from 자바시험 import Uredi_VALUE, gost_Datoteka
 def Izvedi_ukaz():
     REZULTAT = {}
     VIR = (Položaj.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
-    for 종류 in ('elf', 'iso'):
-        računalnik = navidezni_računalnik(Položaj / ('build/kernel.' + 종류), 종류, mreža_VALUE=False)
+    for vrsta in ('elf', 'iso'):
+        računalnik = navidezni_računalnik(Položaj / ('build/kernel.' + vrsta), vrsta, mreža_VALUE=False)
         try:
             Uredi_VALUE(računalnik, 'FileDemo.java', VIR)
             računalnik.Ukaz('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
@@ -38,10 +38,10 @@ public class FileDemo {
             računalnik.Ukaz('javac FileDemo.java', ['Exit: 0'])
             računalnik.Ukaz('java FileDemo', ['FileNotFoundException', 'Exit: 1'])
             računalnik.Ukaz('run hello recovered', ['Exit: 0'])
-            REZULTAT[종류] = računalnik.LOG_zapis.decode('utf-8', 'replace')
+            REZULTAT[vrsta] = računalnik.LOG_zapis.decode('utf-8', 'replace')
         finally:
             računalnik.Zapri()
-        print('PASS:', 종류, '게스트 Java Datoteka ustvariti/이어쓰기/bajt_VALUE/EOF/닫힘/napaka_VALUE/OpenJDK 교차 Izvedi_ukaz', flush=True)
+        print('PASS:', vrsta, '게스트 Java Datoteka ustvariti/이어쓰기/bajt_VALUE/EOF/닫힘/napaka_VALUE/OpenJDK 교차 Izvedi_ukaz', flush=True)
     (Položaj / 'build/자바파일시험.json').write_text(json.dumps(REZULTAT, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':

@@ -8,7 +8,7 @@ mål: `jkoros-rpi4-aarch64-349b52891a471c8e782da597`
 
 ## 배포물
 
-| filnamn | Storlek(byte_värde) | 설명 |
+| filnamn | Storlek(byte_värde) | Beskrivning |
 |---|---:|---|
 | `dist/jkoros-rpi4-system.img.gz` | 1,218,093,871 | Arkiv_värde 시스템 version_BILD; släppa_minne 후 1,475,747,840 byte_värde |
 | `dist/jkoros-user.img.gz` | 18,761,147 | 빈 användarutrymme data version_BILD; släppa_minne 후 4 GiB |
@@ -28,11 +28,11 @@ ARM64 게스트에서 직접 확인한 버전은 OpenJDK/Javac 25.0.4, Python 3.
 | Pi version_BILD arkitektur | MBR gräns_värde, FAT maskinstart 파티션, Pi 펌웨어, ARM64 kärna_värde, Pi 4 DTB, initramfs, SquashFS 및 hash_fil | [image.json](build/verification/image.json) |
 | ARM64 JDK/JRE | 아카이브 해시와 ELF 아키텍처 검사, maskinstart 후 두 런타임의 verklig_data köra_kommando | [런타임 LOG_POST](dist/java-runtimes.json), [seed.log](build/verification/seed.log) |
 | 첫 maskinstart | Läs 전용 시스템, Java filnamn·UNICODE_värde·fel_31f743d2·objekt_värde·스레드·HTTP/TCP·barn_värde 프로세스, Swing, CJK·아랍어·데바나가리 teckensnitt_värde, Python filnamn·스레드·socket_värde·가상환경·pip, GCC pthread | [seed.log](build/verification/seed.log) |
-| ARM64 köra_kommando filnamn generera | 게스트의 javac/GCC로 Java 프로그램을 ELF 실행기로 묶고 JRE를 동봉; 유효한 JAVA_HOME 없이 köra_kommando 성공 | [seed.log](build/verification/seed.log) |
+| ARM64 köra_kommando filnamn generera | 게스트의 javac/GCC로 Java 프로그램을 ELF 실행기로 묶고 JRE를 동봉; 유효한 JAVA_HOME 없이 köra_kommando framgång | [seed.log](build/verification/seed.log) |
 | 재부팅 복원 | användarutrymme data, `/etc` Inställningar, `/usr/local/bin` app_f5044b9b, APK로 설치한 tree, pip 패키지, filnamn 삭제 msinfo32_exe, 소유권, sudo, Java köra_kommando filnamn 유지 | [restore.log](build/verification/restore.log) |
 | informationsteknik_Offline 홈 flytta_värde | 기존 환경을 사용하지 않는 유지보수 부팅에서 `/user` 전체를 새 ext4 이미지에 `cp -a`로 kopia_värde | [migrate.log](build/verification/migrate.log) |
 | flytta_värde 후 maskinstart | 새 data 이미지로 부팅하여 재부팅 복원 항목을 försöka_igen_värde verifiera | [migrated-restore.log](build/verification/migrated-restore.log) |
-| informationsteknik_normal Utgång_app 및 data 무결성 | 일반 maskinstart 3회 모두 OverlayFS/data enhet_värde Läs 전용 byta_läge 성공; 원본·복사본 ext4의 `e2fsck -fn` Utgång_app KOD_värde 0 | [원본 검사](build/verification/fsck-original.log), [복사본 검사](build/verification/fsck-migrated.log) |
+| informationsteknik_normal Utgång_app 및 data 무결성 | 일반 maskinstart 3회 모두 OverlayFS/data enhet_värde Läs 전용 byta_läge framgång; 원본·복사본 ext4의 `e2fsck -fn` Utgång_app KOD_värde 0 | [원본 검사](build/verification/fsck-original.log), [복사본 검사](build/verification/fsck-migrated.log) |
 
 네 SEKVENS_värde 부팅은 모두 QEMU `virt`, ARM64 Cortex-A72 TCG, RAM 2 GiB, vCPU 2개 환경에서 Utgång_app KOD_värde 0으로 통과했다. [전체 maskinstart 결과와 LOG_värde hash_fil](build/verification/boot.json)
 
@@ -49,8 +49,8 @@ verklig_data Xorg/VNC 화면에서 Svenska Java arbetsyta, Swing tester Fönster
 - [그래픽 tester RESULTAT](build/verification/desktop.json)
 - [그래픽 tester LOG_värde](build/verification/desktop.log)
 - [키보드·마우스 tester skärmbild](build/verification/desktop-input.png)
-- [인사 예제 skärmbild](build/verification/desktop-greeting.png)
-- [수정한 예제 원문의 skärmbild 없는 köra_kommando RESULTAT](build/verification/headless-example.log)
+- [인사 exempel skärmbild](build/verification/desktop-greeting.png)
+- [수정한 exempel 원문의 skärmbild 없는 köra_kommando RESULTAT](build/verification/headless-example.log)
 
 källfil 예제에는 `GraphicsEnvironment.isHeadless()` 분기를 추가했다. 화면이 없는 환경에서는 filnamn·문자·스레드 기능을 실행하고 안내를 출력한다. användarutrymme 홈의 기존 원문을 자동 교체하지는 않는다. 향후 version_BILD 빌드에는 udev의 `add` 이벤트를 명시적으로 발생시키는 수정도 반영된다.
 
@@ -60,7 +60,7 @@ källfil 예제에는 `GraphicsEnvironment.isHeadless()` 분기를 추가했다.
 
 kommandotolk teckensnitt_värde 진단에서 영문 DejaVu Sans Mono와 한글 Noto Sans Mono CJK KR의 verklig_data filnamn 로딩을 확인했다. 한글용으로 요청한 글꼴이 영문 전용 글꼴로 대체되던 Fontconfig 규칙의 우선순위도 수정했다. skärmbild 캡처에서 한글·영문 visa_värde, Java 작업마당의 확대된 글꼴과 안티앨리어싱을 확인했다.
 
-수정은 QEMU 전용 initramfs를 통해 användarutrymme 시스템 변경분에 적용하며 fördelning_värde standardvärde 이미지와 base-id는 유지한다. 기존 filnamn 백업, 동일 수정의 sprint_värde 적용 방지, 손상된 수정 filnamn 및 다른 base-id avvisa_värde, användarutrymme 입력기 Inställningar 병합에 대한 värd tester 4개도 통과했다. 원래 användarutrymme data version_BILD `build/manual-user.img`는 시험에 사용하지 않았다.
+수정은 QEMU 전용 initramfs를 통해 användarutrymme 시스템 변경분에 적용하며 fördelning_värde standardvärde 이미지와 base-id는 유지한다. 기존 filnamn 백업, 동일 수정의 sprint_värde 적용 방지, 손상된 Ändra filnamn 및 다른 base-id avvisa_värde, användarutrymme 입력기 Inställningar 병합에 대한 värd tester 4개도 통과했다. 원래 användarutrymme data version_BILD `build/manual-user.img`는 시험에 사용하지 않았다.
 
 - [한글 indata_värde·teckensnitt_värde tester RESULTAT](build/verification/korean.json)
 - [indata_värde·verklig_data teckensnitt_värde 로딩 LOG_värde](build/verification/korean.log)

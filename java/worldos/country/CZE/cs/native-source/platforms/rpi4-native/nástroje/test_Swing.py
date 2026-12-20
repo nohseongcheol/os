@@ -7,7 +7,7 @@ from Provést_příkaz import akce_kořen,příkaz
 def Spustit_2():
     cíl_HODNOTA_pozice=akce_kořen/'build/verification/swing';cíl_HODNOTA_pozice.mkdir(parents=True,exist_ok=True)
     Třída_cesta=akce_kořen/'build/verification/new-java';Třída_cesta.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(akce_kořen/'dist/jkoros-native-korean.jar'),'-d',str(Třída_cesta),str(akce_kořen/'zkoušky/자바/Swing_test.java'),str(akce_kořen/'zkoušky/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(akce_kořen/'dist/jkoros-native-korean.jar'),'-d',str(Třída_cesta),str(akce_kořen/'zkoušky/Java/Swing_test.java'),str(akce_kořen/'zkoušky/Java/한글창시험.java')])
     ověření_Zpráva={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((akce_kořen/'build/kernel8.img').read_bytes()).hexdigest()};LOGZ_ZÁZNAM=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

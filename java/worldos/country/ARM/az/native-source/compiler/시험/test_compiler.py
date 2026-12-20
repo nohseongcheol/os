@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.kataloq_VALUE = Path(self.임시.name)
 
-    def qurmaq_mənbə(self, QAYNAQ, 추가=None, 성공=True, hədəf='linux', 내보냄=None):
+    def qurmaq_mənbə(self, QAYNAQ, 추가=None, uğur=True, hədəf='linux', 내보냄=None):
         yol_Siyahı = []
         for Ad, Məzmun_VALUE in dict({'시험': QAYNAQ}, **(추가 or {})).items():
             Cığır = self.kataloq_VALUE / (Ad + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: Əmr += ['--export', 내보냄]
         ölçü = subprocess.run(Əmr + yol_Siyahı,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if uğur:
             self.assertEqual(ölçü.returncode, 0, ölçü.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(ölçü.returncode, 0)
@@ -89,10 +89,10 @@ class 네이티브시험(unittest.TestCase):
     def test_정적필드와인수순서(self):
         self.자바대조('''public class 시험 {
             static int VALUE = 보조.초기값();
-            static int 계산(int 가, int 나, int 다, int 라, int 마) {
+            static int haqq_hesab(int 가, int 나, int 다, int 라, int 마) {
                 return 가 + 나 * 2 + 다 * 3 + 라 * 4 + 마 * 5;
             }
-            public static int İcra_Et() { return 계산(1, 2, 3, 4, VALUE) + 보조.Oxuma(); }
+            public static int İcra_Et() { return haqq_hesab(1, 2, 3, 4, VALUE) + 보조.Oxuma(); }
         }''', {'보조': '''public class 보조 {
             static int VALUE = 3;
             static int 초기값() { return ++VALUE; }
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         bəyannamə = '\n'.join('int VALUE{} = {};'.format(INDEX, INDEX) for INDEX in range(270))
         덧셈 = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
         self.자바대조('public class 시험 { public static int İcra_Et() {' + bəyannamə +
-                    'VALUE_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'VALUE269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,13 +163,13 @@ class 네이티브시험(unittest.TestCase):
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
-                self.qurmaq_mənbə('public class 시험 { ' + 몸체 + ' }', 성공=False)
+                self.qurmaq_mənbə('public class 시험 { ' + 몸체 + ' }', uğur=False)
 
     def test_실패시기존출력보존(self):
-        출력 = self.kataloq_VALUE / 'native'
-        출력.write_bytes(b'original-output')
-        self.qurmaq_mənbə('public class 시험 { public static int İcra_Et() { return missing; } }', 성공=False)
-        self.assertEqual(출력.read_bytes(), b'original-output')
+        çıxış = self.kataloq_VALUE / 'native'
+        çıxış.write_bytes(b'original-output')
+        self.qurmaq_mənbə('public class 시험 { public static int İcra_Et() { return missing; } }', uğur=False)
+        self.assertEqual(çıxış.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
         self.qurmaq_mənbə('public class 시험 { public static int İcra_Et() { return 37; } }')
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.kataloq_VALUE / 'native')]))
         # istifadəçi ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.qurmaq_mənbə('public class 시험 { public static int İcra_Et() { return cihaz_VALUE.포트읽기(1); } }',
-                    {'cihaz_VALUE': 'public class cihaz_VALUE { public static native int 포트읽기(int VALUE); }'}, 성공=False, hədəf='user')
+                    {'cihaz_VALUE': 'public class cihaz_VALUE { public static native int 포트읽기(int VALUE); }'}, uğur=False, hədəf='user')
 
     def test_내보내기검증(self):
         QAYNAQ = 'public class 시험 { public static int İcra_Et() { return 0; } static int 호출(int VALUE) { return VALUE; } }'
         self.qurmaq_mənbə(QAYNAQ, hədəf='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.kataloq_VALUE / 'native')]))
-        self.qurmaq_mənbə(QAYNAQ, 성공=False, 내보냄='bad;name=시험.호출')
-        self.qurmaq_mənbə(QAYNAQ, 성공=False, 내보냄='missing=시험.없음')
+        self.qurmaq_mənbə(QAYNAQ, uğur=False, 내보냄='bad;name=시험.호출')
+        self.qurmaq_mənbə(QAYNAQ, uğur=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

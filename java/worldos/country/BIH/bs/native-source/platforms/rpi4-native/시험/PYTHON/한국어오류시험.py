@@ -7,7 +7,7 @@ try:
         raise AssertionError("비어 있는 전문 대기에서 예외가 필요합니다.")
     except sistem_greška as GRESKA:
         assert GRESKA.INDEX == 다시시도오류
-        assert GRESKA.설명 == "operativni_sistem 작업에 실패했습니다."
+        assert GRESKA.Opis == "operativni_sistem 작업에 실패했습니다."
         Ispis("한국어 전문 izuzetak potvrditi")
 finally:
     zatvoriti_Mreža(završna_tačka)

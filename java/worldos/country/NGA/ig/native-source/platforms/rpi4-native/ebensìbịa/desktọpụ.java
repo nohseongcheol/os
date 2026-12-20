@@ -17,7 +17,7 @@ public final class desktọpụ {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int ọbula_valuu(int mkpụrụedemede_valuu) { return mkpụrụedemede_valuu <= '9' ? mkpụrụedemede_valuu - '0' : mkpụrụedemede_valuu - 'A' + 10; }
-    static void SMS(int 가로, int 세로, String ndịnà_valuu, int 색) {
+    static void SMS(int 가로, int 세로, String ndịnà_valuu, int àgwà) {
         for (int mkpụrụedemede_valuu = 0; mkpụrụedemede_valuu < ndịnà_valuu.length(); mkpụrụedemede_valuu++) {
             int 찾음 = -1;
             for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == ndịnà_valuu.charAt(mkpụrụedemede_valuu)) 찾음 = 후보;
@@ -26,7 +26,7 @@ public final class desktọpụ {
                 int 위치 = 찾음 * 14 + ihendekọta_valuu * 2;
                 int bit_valuu = ọbula_valuu(모양들.charAt(위치)) * 16 + ọbula_valuu(모양들.charAt(위치 + 1));
                 for (int ọgbàràogō_valuu = 0; ọgbàràogō_valuu < 5; ọgbàràogō_valuu++) if ((bit_valuu & (16 >> ọgbàràogō_valuu)) != 0)
-                    mkpụrụobī_kọmpùta.사각형(가로 + mkpụrụedemede_valuu * 12 + ọgbàràogō_valuu * 2, 세로 + ihendekọta_valuu * 2, 2, 2, 색);
+                    mkpụrụobī_kọmpùta.사각형(가로 + mkpụrụedemede_valuu * 12 + ọgbàràogō_valuu * 2, 세로 + ihendekọta_valuu * 2, 2, 2, àgwà);
             }
         }
     }

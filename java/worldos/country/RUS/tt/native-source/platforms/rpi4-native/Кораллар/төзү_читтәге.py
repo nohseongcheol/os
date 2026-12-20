@@ -22,10 +22,10 @@ def Төзү_читтәге(экранга_җибәрү_тамыр, 번역기, �
     인수 = Caylaw + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
                     '-I', экранга_җибәрү_тамыр / 'читтәге_VALUE', '-I', 출력, '-I', имин_тышча,
                     '-I', серсүз_VALUE / 'inc', '-I', серсүз_VALUE / 'src', '-isystem', '/usr/include/newlib']
-    def 묶기(исем, юл_Исемлек_4d1a5003, 접두):
+    def 묶기(исем, юл_Исемлек_4d1a5003, Өстәлмә):
         목적들 = []
         for Yul in юл_Исемлек_4d1a5003:
-            күчерү_урыны_VALUE = 출력 / (접두 + Yul.stem + '.o')
+            күчерү_урыны_VALUE = 출력 / (Өстәлмә + Yul.stem + '.o')
             үтәргә_команда([번역기] + 인수 + ['-c', Yul, '-o', күчерү_урыны_VALUE])
             목적들.append(күчерү_урыны_VALUE)
         with tempfile.TemporaryDirectory(dir=str(출력)) as 임시:

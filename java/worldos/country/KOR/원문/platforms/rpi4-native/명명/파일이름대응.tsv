@@ -66,3 +66,5 @@ tools/test_stream.py	도구/흐름시험.py	호환진입점유지
 tools/test_swing.py	도구/화면요소시험.py	호환진입점유지
 tools/test_windows.py	도구/창시험.py	호환진입점유지
 tools/upload.py	도구/올리기.py	호환진입점유지
+tools/ip_config.py	도구/통신주소설정.py	호환진입점유지
+도구/local_input.py	도구/언어입력.py	호환진입점유지

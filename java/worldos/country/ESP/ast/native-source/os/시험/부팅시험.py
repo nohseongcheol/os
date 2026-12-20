@@ -11,17 +11,17 @@ import time
 Posición = Path(__file__).resolve().parents[1]
 
 
-def 기다리기(검사, 설명, 제한=15):
-    끝 = time.monotonic() + 제한
+def 기다리기(검사, Descripción, Llende=15):
+    끝 = time.monotonic() + Llende
     while time.monotonic() < 끝:
-        결과 = 검사()
-        if 결과:
-            return 결과
+        resultáu = 검사()
+        if resultáu:
+            return resultáu
         time.sleep(0.05)
-    raise AssertionError('시간 초과: ' + 설명)
+    raise AssertionError('Tiempu 초과: ' + Descripción)
 
 
-def 시험(종류):
+def 시험(clas):
     with tempfile.TemporaryDirectory(prefix='jkoros-boot-test-') as 임시:
         임시 = Path(임시)
         직렬경로 = 임시 / 'serial.sock'
@@ -29,7 +29,7 @@ def 시험(종류):
         Comandu = ['qemu-system-i386', '-m', '64M', '-display', 'none', '-no-reboot',
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(감시경로) + ',server,nowait']
-        Comandu += ['-kernel', str(Posición / 'build/kernel.elf')] if 종류 == 'elf' else [
+        Comandu += ['-kernel', str(Posición / 'build/kernel.elf')] if clas == 'elf' else [
             '-cdrom', str(Posición / 'build/kernel.iso'), '-boot', 'd']
         # 직렬 클라이언트가 연결되기 전에 출력이 유실되지 않도록 CPU를 일시 정지한다.
         Comandu += ['-S']
@@ -42,7 +42,7 @@ def 시험(종류):
                 if 과정.poll() is not None:
                     raise AssertionError(과정.stderr.read().decode('utf-8', 'replace'))
                 return 직렬경로.exists() and 감시경로.exists()
-            기다리기(소켓준비, 'QEMU 소켓')
+            기다리기(소켓준비, 'QEMU Socket')
             직렬.connect(str(직렬경로))
             감시.connect(str(감시경로))
             직렬.setblocking(False)
@@ -59,15 +59,15 @@ def 시험(종류):
                     raise AssertionError('QEMU 비정상 종료: ' + str(과정.returncode))
                 return 문자열.encode('utf-8') in 기록[Executar_2:]
 
-            def 명령시험(입력, 기대):
+            def 명령시험(Entrada, 기대):
                 Executar_2 = len(기록)
-                직렬.sendall(입력.encode('ascii'))
+                직렬.sendall(Entrada.encode('ascii'))
                 기다리기(lambda: 포함(기대, Executar_2), 기대)
                 기다리기(lambda: 포함('jkoros> ', Executar_2), 'Comandu 후 프롬프트')
 
-            기다리기(lambda: 포함('READY'), 종류 + ' 부팅')
+            기다리기(lambda: 포함('READY'), clas + ' 부팅')
             assert b'JAVA SELFTEST PASS' in 기록
-            assert '자바 기계어 커널 Executar_2'.encode() in 기록
+            assert 'Java 기계어 커널 Executar_2'.encode() in 기록
             명령시험('info\r\n', 'embedded subset JVM / polling kernel')
             명령시험('help\n', 'free N | echo TEXT')
             명령시험('mem\n', ' / 8 (각 4096바이트)')
@@ -89,12 +89,12 @@ def 시험(종류):
             for 키 in ('i', 'n', 'f', 'o', 'ret'):
                 감시.sendall(('sendkey ' + 키 + ' 30\n').encode())
                 time.sleep(0.09)
-            기다리기(lambda: 포함('embedded subset JVM / polling kernel', Executar_2), 'PS/2 info 입력')
+            기다리기(lambda: 포함('embedded subset JVM / polling kernel', Executar_2), 'PS/2 info Entrada')
             명령시험('echo ' + 'a' * 150 + '\n', 'a' * 123)
             직렬.sendall(b'halt\n')
             기다리기(lambda: 포함('HALTED'), '정지 Comandu')
             assert b'PANIC' not in 기록 and b'SELFTEST FAIL' not in 기록
-            print('PASS: {} 부팅, Java 자체 시험, 직렬 Comandu, PS/2 입력, 할당/반환, 정지'.format(종류))
+            print('PASS: {} 부팅, Java 자체 시험, 직렬 Comandu, PS/2 Entrada, 할당/반환, 정지'.format(clas))
             return 기록.decode('utf-8', 'replace')
         finally:
             직렬.close()
@@ -108,5 +108,5 @@ def 시험(종류):
 
 
 if __name__ == '__main__':
-    결과 = {종류: 시험(종류) for 종류 in ('elf', 'iso')}
-    (Posición / 'build/부팅시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    resultáu = {clas: 시험(clas) for clas in ('elf', 'iso')}
+    (Posición / 'build/부팅시험.json').write_text(json.dumps(resultáu, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

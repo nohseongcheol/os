@@ -31,7 +31,7 @@ def walidować_ścieżka(Nazwa, instalacja_ścieżka=True):
     if '\\' in Nazwa or any(ord(znak_WARTOŚĆ) < 32 or ord(znak_WARTOŚĆ) == 127 for znak_WARTOŚĆ in Nazwa):
         raise ValueError('잘못된 pakiet ścieżka_2 문자')
     if instalacja_ścieżka and (len(('/lib/' + Nazwa).encode()) > 63 or Nazwa in ('polski.py', 'pakiet.py')):
-        raise ValueError('pakiet ścieżka_2 제한 또는 wartość_domyślna biblioteka 충돌: ' + Nazwa)
+        raise ValueError('pakiet ścieżka_2 Ograniczenie 또는 wartość_domyślna biblioteka 충돌: ' + Nazwa)
     return Nazwa
 
 
@@ -43,7 +43,7 @@ def dekompresować(Plik_wpis_nazwa, dane, Nazwa, wersja_WARTOŚĆ):
         if ścieżka_2 in 파일들:
             raise ValueError('중복 pakiet ścieżka_2: ' + ścieżka_2)
         if len(treść_WARTOŚĆ_cb0f2404) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + ścieżka_2)
+            raise ValueError('파일당 16 KiB Ograniczenie 초과: ' + ścieżka_2)
         treść_WARTOŚĆ_cb0f2404.decode('utf-8')
         파일들[ścieżka_2] = treść_WARTOŚĆ_cb0f2404
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def dekompresować(Plik_wpis_nazwa, dane, Nazwa, wersja_WARTOŚĆ):
         with zipfile.ZipFile(io.BytesIO(dane)) as pakiet:
             항목들 = pakiet.infolist()
             if len(항목들) > 256 or sum(wpis_WARTOŚĆ.file_size for wpis_WARTOŚĆ in 항목들) > 1048576:
-                raise ValueError('Archiwum_WARTOŚĆ wersja_Pamięć Rozmiar 제한 초과')
+                raise ValueError('Archiwum_WARTOŚĆ wersja_Pamięć Rozmiar Ograniczenie 초과')
             sprawa_Lista = [wpis_WARTOŚĆ for wpis_WARTOŚĆ in 항목들 if wpis_WARTOŚĆ.filename.endswith('.dist-info/WHEEL')]
             if len(sprawa_Lista) != 1:
                 raise ValueError('wheel wartość_kontraktu 명세가 필요합니다.')
@@ -83,7 +83,7 @@ def dekompresować(Plik_wpis_nazwa, dane, Nazwa, wersja_WARTOŚĆ):
                 wpis_ILE_LICZB += 1
                 suma_zmienić_rozmiar += wpis_WARTOŚĆ.size
                 if wpis_ILE_LICZB > 256 or suma_zmienić_rozmiar > 1048576:
-                    raise ValueError('Archiwum_WARTOŚĆ wersja_Pamięć Rozmiar 제한 초과')
+                    raise ValueError('Archiwum_WARTOŚĆ wersja_Pamięć Rozmiar Ograniczenie 초과')
                 walidować_ścieżka(wpis_WARTOŚĆ.name, False)
                 부분들 = wpis_WARTOŚĆ.name.split('/')
                 뿌리들.add(부분들[0])
@@ -121,7 +121,7 @@ def 웹읽기(Adres, 한도):
             raise ValueError('예상하지 않은 dystrybucja_WARTOŚĆ Adres przenosić_WARTOŚĆ')
         dane = odpowiedź.read(한도 + 1)
     if len(dane) > 한도:
-        raise ValueError('dystrybucja_WARTOŚĆ nazwa_pliku Rozmiar 제한 초과')
+        raise ValueError('dystrybucja_WARTOŚĆ nazwa_pliku Rozmiar Ograniczenie 초과')
     return dane
 
 

@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (lokela==10) return "poweroff";
         return "help";
     }
-    static String 설명(int lokela) {
+    static String Tlhaloso(int lokela) {
         if (lokela==0) return "IPv4 settings: address, netmask, gateway";
         if (lokela==1) return "IPv4 interface and route tools";
         if (lokela==2) return "ICMP echo and round-trip time";

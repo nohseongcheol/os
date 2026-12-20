@@ -8,7 +8,7 @@ public final class 핵심 {
     static int 난수씨 = 17;
 
     static void 확인(boolean 조건, int 번호) {
-        if (!조건) { 단말.쓰기("FAIL "); 단말.수(번호); 보드.중지(번호); }
+        if (!조건) { 단말.쓰기("FAIL "); 단말.수(번호); 보드.yambula(번호); }
     }
     static int 분기(int 값) {
         switch (값) { case -100: return 7; case 2: return 9; case 1000: return 11; default: return 3; }
@@ -36,7 +36,7 @@ public final class 핵심 {
         단말.쓰기("JAVA AOT PASS int32/ref64/array/string/switch EL1\n");
     }
     public static void 작업(int 번호) {
-        // 양보 전후 지역 변수가 보존되는지 검사: 각 작업은 독립된 기계 스택을 쓴다.
+        // 양보 전후 지역 변수가 보존되는지 검사: 각 작업은 독립된 masini 스택을 쓴다.
         int 지역값 = 번호 * 100;
         for (int 반복자리 = 0; 반복자리 < 10; 반복자리++) {
             if (작업순서 % 2 + 1 != 번호) 작업오류++;
@@ -61,11 +61,11 @@ public final class 핵심 {
         확인(작업합[1] == 155 && 작업합[2] == 265, 23);
         단말.쓰기("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void 사각형(int 가로, int 세로, int 너비, int 높이, int 색) {
-        for (int 세로좌표 = 세로; 세로좌표 < 세로 + 높이; 세로좌표++)
-            for (int 가로좌표 = 가로; 가로좌표 < 가로 + 너비; 가로좌표++) 보드.화면점(가로좌표, 세로좌표, 색);
+    static void 사각형(int 가로, int 세로, int 너비, int nda, int langi) {
+        for (int 세로좌표 = 세로; 세로좌표 < 세로 + nda; 세로좌표++)
+            for (int 가로좌표 = 가로; 가로좌표 < 가로 + 너비; 가로좌표++) 보드.화면점(가로좌표, 세로좌표, langi);
     }
-    static void 화면() {
+    static void mboninu() {
         if (보드.화면준비() == 0) { 단말.쓰기("FRAMEBUFFER unavailable\n"); return; }
         사각형(0, 0, 보드.화면너비(), 보드.화면높이(), 0x302018);
         사각형(40, 40, 560, 400, 0xefe8e2);
@@ -115,7 +115,7 @@ public final class 핵심 {
         계산시험();
         씨시험();
         작업시험();
-        화면();
+        mboninu();
         사용자시험();
         통신시험();
         단말.쓰기("NATIVE READY\n");

@@ -42,7 +42,7 @@ def चेक_होस्ट():
             pass
         else:
             raise AssertionError('지원하지 않는 wheel을 받아들였습니다.')
-    print('PASS: wheel मार्ग·आकार·C विस्तार_मान·의존성 거부')
+    print('PASS: wheel मार्ग·आकार·C विस्तार_मान·의존성 अस्वीकार_गर्नुहोस्')
 
 
 def 빈접속번호():
@@ -69,7 +69,7 @@ def चलाउनुहोस्():
     हार्डवेयर_लग = json.loads((भण्डारण_बाटो/'micropython-bisect==3.3.3.json').read_text())
     assert हार्डवेयर_लग['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for नाम, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import जोड\n', '검증꾸러미/계산.py': 'def जोड(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'मान=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         लगत = 시험휠(नाम, 파일들)
@@ -113,17 +113,17 @@ def चलाउनुहोस्():
     try:
         기다리기()
         कार्यान्वयन_गर्नुहोस्_आदेश('pip --help', 'MicroPython स्रोत_वृक्ष 설치기')
-        अपलोड_गर्नुहोस्_फाइलहरू('오류시험.py', (परियोजना_रूट/'시험/파이썬/한국어오류시험.py').read_bytes())
+        अपलोड_गर्नुहोस्_फाइलहरू('오류시험.py', (परियोजना_रूट/'시험/पाइथन_प्रोग्रामिङ्ग_भाषा/한국어오류시험.py').read_bytes())
         कार्यान्वयन_गर्नुहोस्_आदेश('python 오류시험.py', 'नेपाली फाइल 예외 रुजू_गर्नुहोस्')
         कार्यान्वयन_गर्नुहोस्_आदेश('pip install micropython-bisect==3.3.3 --port '+str(접속번호), 'स्थापना_गर्नुहोस्_मान 완료: micropython-bisect 3.3.3')
         कार्यान्वयन_गर्नुहोस्_आदेश('python -c \'from bisect import insort as 순서대로넣기; मान=[1,5]; 순서대로넣기(मान,3); print(मान)\'', '[1, 3, 5]')
         कार्यान्वयन_गर्नुहोस्_आदेश('python -m pip list', 'micropython-bisect 3.3.3')
         कार्यान्वयन_गर्नुहोस्_आदेश('pip install micropython-bisect==3.3.3 --port '+str(접속번호), '이미 설치됨:')
         कार्यान्वयन_गर्नुहोस्_आदेश('pip install jkoros-fixture==1.0 --port '+str(접속번호), 'स्थापना_गर्नुहोस्_मान 완료: jkoros-fixture')
-        कार्यान्वयन_गर्नुहोस्_आदेश('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        कार्यान्वयन_गर्नुहोस्_आदेश('python -c \'from 검증꾸러미 import जोड; print(जोड(20,22))\'', '\n42\n')
         कार्यान्वयन_गर्नुहोस्_आदेश('pip install jkoros-syntax==1.0 --port '+str(접속번호), 'पोको त्रुटि:', 1)
         कार्यान्वयन_गर्नुहोस्_आदेश('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 त्रुटि 보존")\'', '구문 त्रुटि 보존')
-        अपलोड_गर्नुहोस्_फाइलहरू('공간시험.py', (परियोजना_रूट/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        अपलोड_गर्नुहोस्_फाइलहरू('공간시험.py', (परियोजना_रूट/'시험/पाइथन_प्रोग्रामिङ्ग_भाषा/꾸러미공간시험.py').read_bytes())
         कार्यान्वयन_गर्नुहोस्_आदेश('python 공간시험.py '+str(접속번호), 'पोको 공간 부족 되돌림 रुजू_गर्नुहोस्')
         कार्यान्वयन_गर्नुहोस्_आदेश('pip uninstall jkoros-fixture', 'हटाउनुहोस्_प्रविष्टि 완료: jkoros-fixture')
         कार्यान्वयन_गर्नुहोस्_आदेश('pip uninstall micropython-bisect', 'हटाउनुहोस्_प्रविष्टि 완료: micropython-bisect')

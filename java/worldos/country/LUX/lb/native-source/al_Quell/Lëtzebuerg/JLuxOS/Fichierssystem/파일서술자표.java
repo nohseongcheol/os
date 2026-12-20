@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int verréckelen_positionéieren(int INDEX, int 거리, int projezéieren_Racinn) {
+    public int verréckelen_positionéieren(int INDEX, int Distanz, int projezéieren_Racinn) {
         서술자 Agab_VALUE = 서술자들.get(Integer.valueOf(INDEX));
         if (Agab_VALUE == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = Hannergrond_VALUE + 거리;
+        int 새위치 = Hannergrond_VALUE + Distanz;
         if (새위치 < 0) {
             return -22;
         }

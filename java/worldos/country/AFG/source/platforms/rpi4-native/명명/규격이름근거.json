@@ -19,7 +19,7 @@
   "ASSH_PV": "libassh의 공개 تنظیمات 및 مدول_مقدار اعلامیه شغل_مقدار",
   "NDEBUG": "libassh의 공개 تنظیمات 및 مدول_مقدار اعلامیه شغل_مقدار",
   "__BIT": "FreeBSD GENET 외부 헤더가 요구하는 بیت_مقدار ماکرو_مقدار",
-  "JKOROS_GENET_TEST": "실물 MMIO 접근을 모의 장치로 바꾸는 시험 ساخت_سیستم شغل_مقدار",
+  "JKOROS_GENET_TEST": "실물 MMIO 접근을 모의 장치로 바꾸는 آزمونها ساخت_سیستم شغل_مقدار",
   "CONFIG_ASSH_SERVER": "libassh의 공개 تنظیمات شغل_مقدار",
   "CONFIG_ASSH_SERVER_AUTH_PASSWORD": "libassh의 공개 تنظیمات شغل_مقدار",
   "CONFIG_ASSH_BIGNUM_BUILTIN": "libassh의 공개 تنظیمات شغل_مقدار",

@@ -92,3 +92,5 @@ int userStart(int unused) {
     }
     mp_deinit(); return stateValue;
 }
+
+extern __typeof__(userStart) user_start __attribute__((alias("userStart")));

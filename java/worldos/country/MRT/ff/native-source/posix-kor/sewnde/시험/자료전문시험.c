@@ -21,11 +21,11 @@ int main(int 인수개수, char **hujja_Doggol) {
     ƴeewtaade(seŋondir_ñiiɓirde(종단점, (struct sockaddr *)&nokkuwal_njaajeendi, sizeof nokkuwal_njaajeendi) == 0);
     ƴeewtaade(통신주소읽기(종단점, (struct sockaddr *)&nokkuwal_njaajeendi, &njuuteendi_njaru) == 0 && ntohs(nokkuwal_njaajeendi.sin_port) >= 49152);
     ƴeewtaade(seŋondir_ñiiɓirde(종단점, (struct sockaddr *)&nokkuwal_njaajeendi, sizeof nokkuwal_njaajeendi) == -1 && errno == EINVAL);
-    int 둘째 = socket(AF_INET, SOCK_DGRAM, 0);
-    ƴeewtaade(bind(둘째, (struct sockaddr *)&nokkuwal_njaajeendi, sizeof nokkuwal_njaajeendi) == -1 && errno == EADDRINUSE);
-    ƴeewtaade(close(둘째) == 0);
-    둘째 = dup(종단점);
-    ƴeewtaade(close(종단점) == 0); 종단점 = 둘째;
+    int ɗiɗaɓo = socket(AF_INET, SOCK_DGRAM, 0);
+    ƴeewtaade(bind(ɗiɗaɓo, (struct sockaddr *)&nokkuwal_njaajeendi, sizeof nokkuwal_njaajeendi) == -1 && errno == EADDRINUSE);
+    ƴeewtaade(close(ɗiɗaɓo) == 0);
+    ɗiɗaɓo = dup(종단점);
+    ƴeewtaade(close(종단점) == 0); 종단점 = ɗiɗaɓo;
     giƴiraaɗo_njaru.sin_family = AF_INET; giƴiraaɗo_njaru.sin_port = 망차례짧은수(접속번호);
     ƴeewtaade(망주소해석하기(AF_INET, "10.0.2.2", &giƴiraaɗo_njaru.sin_addr) == 1);
     struct timeval 대기 = {0, 200000};

@@ -54,8 +54,8 @@ def Suorita_2():
         with silta_TYYPPI(portin_numero,siepata=True,vieras_OSOITE=ipTestText('10.0.2.20'),isäntä_OSOITE='127.0.0.2') as silta_ARVO:
             prosessi_ARVO=subprocess.Popen(komento()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(ohjain_polku)]+silta_ARVO.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             valita_kohde=selectors.DefaultSelector();valita_kohde.register(prosessi_ARVO.stdout,selectors.EVENT_READ)
-            def saada(näyttää_ARVO,Suorita_2=0,제한=45):
-                끝=time.monotonic()+제한
+            def saada(näyttää_ARVO,Suorita_2=0,Rajattu_määrä=45):
+                끝=time.monotonic()+Rajattu_määrä
                 while näyttää_ARVO not in LOG_TIETUE[Suorita_2:]:
                     if time.monotonic()>끝 or prosessi_ARVO.poll() is not None:raise AssertionError('Missing '+repr(näyttää_ARVO)+'\n'+LOG_TIETUE[Suorita_2:].decode('utf-8','replace'))
                     for Avain_ARVO,_ in valita_kohde.select(.1):

@@ -13,7 +13,7 @@ def 리눅스예제(ရလဒ်ဒေတာ):
         subprocess.check_call(['clang', '--target=aarch64-linux-gnu', '-mcpu=cortex-a72',
             '-ffreestanding', '-fno-builtin', '-fno-stack-protector', '-fno-pic',
             '-fno-unwind-tables', '-fno-asynchronous-unwind-tables', '-O2',
-            '-c', str(စီမံကိန်းအမြစ်/'ဥပမာ/리눅스ABI'/မူရင်းဒေတာ), '-o', str(ရလဒ်ဒေတာ/အမည်)])
+            '-c', str(စီမံကိန်းအမြစ်/'ဥပမာ/Linuxဒွိစုံကြားခံစံ'/မူရင်းဒေတာ), '-o', str(ရလဒ်ဒေတာ/အမည်)])
     စက်ဖိုင်စက်ပုံရိပ် = ရလဒ်ဒေတာ/'리눅스인사'
     subprocess.check_call(['aarch64-linux-gnu-ld', '-static', '-z', 'max-page-size=4096',
         '-Ttext-segment=0x02000000', '-s', '-o', str(စက်ဖိုင်စက်ပုံရိပ်), str(ရလဒ်ဒေတာ/'start.o'), str(ရလဒ်ဒေတာ/'hello.o')])

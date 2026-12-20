@@ -19,15 +19,15 @@ public final class 통신 {
     }
     public static void 보내기(DatagramSocket 종단, String 주소, int 창구, String 내용) throws 입출력예외 {
         try {
-        byte[] 바이트 = 문자.부호화(내용);
-        종단.send(new DatagramPacket(바이트, 바이트.length, InetAddress.getByName(주소), 창구));
+        byte[] بائٹ = 문자.부호화(내용);
+        종단.send(new DatagramPacket(بائٹ, بائٹ.length, InetAddress.getByName(주소), 창구));
         } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
         catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
     }
     public static String 받기(DatagramSocket 종단) throws 입출력예외 {
         try {
-        byte[] 바이트 = new byte[512]; DatagramPacket 전문 = new DatagramPacket(바이트, 바이트.length); 종단.receive(전문);
-        byte[] 결과 = new byte[전문.getLength()]; System.arraycopy(바이트, 0, 결과, 0, 결과.length); return 문자.복호화(결과);
+        byte[] بائٹ = new byte[512]; DatagramPacket 전문 = new DatagramPacket(بائٹ, بائٹ.length); 종단.receive(전문);
+        byte[] 결과 = new byte[전문.getLength()]; System.arraycopy(بائٹ, 0, 결과, 0, 결과.length); return 문자.복호화(결과);
         } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
         catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
     }
@@ -36,5 +36,5 @@ public final class 통신 {
         } catch (java.io.IOException 오류) { throw 예외변환.입출력(오류); }
         catch (RuntimeException 오류) { throw 예외변환.실행(오류); }
     }
-    public static void 닫기(DatagramSocket 종단) { 종단.close(); }
+    public static void بان_کو(DatagramSocket 종단) { 종단.close(); }
 }

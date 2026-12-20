@@ -16,9 +16,9 @@ static mp_obj_t 파일읽기(mp_obj_t 이름) {
     // Allocate before opening would need a maximum-sized buffer. Protect fd across allocation failure.
     nlr_buf_t 비지역복귀;
     if (nlr_push(&비지역복귀) == 0) {
-        size_t 크기 = 결과검사(사용자호출(9, 파일기술자, 0, 0, 0, 0, 0));
-        vstr_t 자료; vstr_init_len(&자료, 크기);
-        intptr_t 결과 = 사용자호출(2, 파일기술자, (uintptr_t)자료.buf, 크기, 0, 0, 0);
+        size_t ꓪꓴꓺ = 결과검사(사용자호출(9, 파일기술자, 0, 0, 0, 0, 0));
+        vstr_t 자료; vstr_init_len(&자료, ꓪꓴꓺ);
+        intptr_t 결과 = 사용자호출(2, 파일기술자, (uintptr_t)자료.buf, ꓪꓴꓺ, 0, 0, 0);
         결과검사(결과); 자료.len = 결과;
         mp_obj_t 값 = mp_obj_new_bytes_from_vstr(&자료);
         nlr_pop(); 사용자호출(4, 파일기술자, 0, 0, 0, 0, 0); return 값;
@@ -27,10 +27,10 @@ static mp_obj_t 파일읽기(mp_obj_t 이름) {
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(파일읽기객체, 파일읽기);
 static mp_obj_t 표준입력읽기(mp_obj_t 한도) {
-    mp_int_t 크기=mp_obj_get_int(한도);
-    if(크기<0||크기>16384) mp_raise_OSError(MP_EINVAL);
-    vstr_t 자료; vstr_init_len(&자료,크기);
-    intptr_t 개수=사용자호출(2,0,(uintptr_t)자료.buf,크기,0,0,0);
+    mp_int_t ꓪꓴꓺ=mp_obj_get_int(한도);
+    if(ꓪꓴꓺ<0||ꓪꓴꓺ>16384) mp_raise_OSError(MP_EINVAL);
+    vstr_t 자료; vstr_init_len(&자료,ꓪꓴꓺ);
+    intptr_t 개수=사용자호출(2,0,(uintptr_t)자료.buf,ꓪꓴꓺ,0,0,0);
     if(개수<0) { vstr_clear(&자료); 결과검사(개수); }
     자료.len=개수; return mp_obj_new_bytes_from_vstr(&자료);
 }
@@ -52,8 +52,8 @@ static mp_obj_t 사각형그리기(size_t 개수, const mp_obj_t *인수배열) 
 }
 static MP_DEFINE_CONST_FUN_OBJ_VAR_BETWEEN(사각형객체, 5, 5, 사각형그리기);
 static mp_obj_t 화면크기읽기(void) {
-    mp_obj_t 크기[2] = {mp_obj_new_int(결과검사(화면너비읽기())), mp_obj_new_int(결과검사(화면높이읽기()))};
-    return mp_obj_new_tuple(2, 크기);
+    mp_obj_t ꓪꓴꓺ[2] = {mp_obj_new_int(결과검사(화면너비읽기())), mp_obj_new_int(결과검사(화면높이읽기()))};
+    return mp_obj_new_tuple(2, ꓪꓴꓺ);
 }
 static MP_DEFINE_CONST_FUN_OBJ_0(화면크기객체, 화면크기읽기);
 static mp_obj_t 화면입력기다리기(void) { return mp_obj_new_int(결과검사(화면키기다리기())); }
@@ -101,8 +101,8 @@ static mp_obj_t 전문주소전송(size_t 항목수, const mp_obj_t *인수배�
 static MP_DEFINE_CONST_FUN_OBJ_VAR_BETWEEN(전문주소전송객체,4,4,전문주소전송);
 static mp_obj_t 전문수신(mp_obj_t 파일기술자) {
     unsigned char 자료[512]; struct pk_sockaddr_in 상대; pk_socklen_t 길이값 = sizeof(상대);
-    intptr_t 크기 = 결과검사(사용자호출(35, mp_obj_get_int(파일기술자), (uintptr_t)자료, 512, 0, (uintptr_t)&상대, (uintptr_t)&길이값));
-    mp_obj_t 값들[2] = {mp_obj_new_bytes(자료, 크기), MP_OBJ_NEW_SMALL_INT(pk_htons(상대.sin_port))};
+    intptr_t ꓪꓴꓺ = 결과검사(사용자호출(35, mp_obj_get_int(파일기술자), (uintptr_t)자료, 512, 0, (uintptr_t)&상대, (uintptr_t)&길이값));
+    mp_obj_t 값들[2] = {mp_obj_new_bytes(자료, ꓪꓴꓺ), MP_OBJ_NEW_SMALL_INT(pk_htons(상대.sin_port))};
     return mp_obj_new_tuple(2, 값들);
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(전문수신객체, 전문수신);

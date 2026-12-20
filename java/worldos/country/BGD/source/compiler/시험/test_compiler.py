@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.ডিরেক্টরি_মান = Path(self.임시.name)
 
-    def গঠন_উত্স(self, উৎস_নথি, 추가=None, 성공=True, লক্ষ্য='linux', 내보냄=None):
+    def গঠন_উত্স(self, উৎস_নথি, 추가=None, কামিয়াবি=True, লক্ষ্য='linux', 내보냄=None):
         পথ_তালিকা = []
         for নাম, সামগ্রি_মান in dict({'시험': উৎস_নথি}, **(추가 or {})).items():
             পথ_2 = self.ডিরেক্টরি_মান / (নাম + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: আদেশ += ['--export', 내보냄]
         পরিমাপ = subprocess.run(আদেশ + পথ_তালিকা,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if কামিয়াবি:
             self.assertEqual(পরিমাপ.returncode, 0, পরিমাপ.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(পরিমাপ.returncode, 0)
@@ -52,14 +52,14 @@ class 네이티브시험(unittest.TestCase):
                     + (가 << 나) + (가 >> 나) + (가 >>> 나);
             }
             public static int চালনা() {
-                int 합 = 7;
+                int যোগফল = 7;
                 int মান = 12345;
                 for (int সূচি = -65; সূচি <= 65; সূচি++) {
                     মান = মান * 1664525 + 1013904223;
-                    합 = 합 * 31 + 섞기(মান, সূচি);
-                    합 += (byte)মান + (short)মান + (char)মান;
+                    যোগফল = যোগফল * 31 + 섞기(মান, সূচি);
+                    যোগফল += (byte)মান + (short)মান + (char)মান;
                 }
-                return (합 & 0x7fffffff) % 251;
+                return (যোগফল & 0x7fffffff) % 251;
             }
         }''')
 
@@ -67,11 +67,11 @@ class 네이티브시험(unittest.TestCase):
         self.자바대조('''public class 시험 {
             static int[] মান = {0, 1, -1, 7, -7, 2147483647, -2147483648};
             public static int চালনা() {
-                int 합 = 13;
+                int যোগফল = 13;
                 for (int 가 = 0; 가 < মান.length; 가++)
                     for (int 나 = 1; 나 < মান.length; 나++)
-                        합 = 합 * 31 + মান[가] / মান[나] + মান[가] % মান[나];
-                return (합 & 0x7fffffff) % 251;
+                        যোগফল = যোগফল * 31 + মান[가] / মান[나] + মান[가] % মান[나];
+                return (যোগফল & 0x7fffffff) % 251;
             }
         }''')
 
@@ -89,10 +89,10 @@ class 네이티브시험(unittest.TestCase):
     def test_정적필드와인수순서(self):
         self.자바대조('''public class 시험 {
             static int মান = 보조.초기값();
-            static int 계산(int 가, int 나, int 다, int 라, int 마) {
+            static int গণনা(int 가, int 나, int 다, int 라, int 마) {
                 return 가 + 나 * 2 + 다 * 3 + 라 * 4 + 마 * 5;
             }
-            public static int চালনা() { return 계산(1, 2, 3, 4, মান) + 보조.পড়া(); }
+            public static int চালনা() { return গণনা(1, 2, 3, 4, মান) + 보조.পড়া(); }
         }''', {'보조': '''public class 보조 {
             static int মান = 3;
             static int 초기값() { return ++মান; }
@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         ঘোষণা = '\n'.join('int মান{} = {};'.format(সূচি, সূচি) for সূচি in range(270))
         덧셈 = '+'.join('মান{}'.format(সূচি) for সূচি in range(270))
         self.자바대조('public class 시험 { public static int চালনা() {' + ঘোষণা +
-                    'মান_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'মান269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for বডি_মান in 경우들:
             with self.subTest(বডি_মান=বডি_মান):
-                self.গঠন_উত্স('public class 시험 { ' + বডি_মান + ' }', 성공=False)
+                self.গঠন_উত্স('public class 시험 { ' + বডি_মান + ' }', কামিয়াবি=False)
 
     def test_실패시기존출력보존(self):
         নির্গম = self.ডিরেক্টরি_মান / 'native'
         নির্গম.write_bytes(b'original-output')
-        self.গঠন_উত্স('public class 시험 { public static int চালনা() { return missing; } }', 성공=False)
+        self.গঠন_উত্স('public class 시험 { public static int চালনা() { return missing; } }', কামিয়াবি=False)
         self.assertEqual(নির্গম.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.ডিরেক্টরি_মান / 'native')]))
         # ব্যবহারকারী ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.গঠন_উত্স('public class 시험 { public static int চালনা() { return ডিভাইস_মান.포트읽기(1); } }',
-                    {'ডিভাইস_মান': 'public class ডিভাইস_মান { public static native int 포트읽기(int মান); }'}, 성공=False, লক্ষ্য='user')
+                    {'ডিভাইস_মান': 'public class ডিভাইস_মান { public static native int 포트읽기(int মান); }'}, কামিয়াবি=False, লক্ষ্য='user')
 
     def test_내보내기검증(self):
         উৎস_নথি = 'public class 시험 { public static int চালনা() { return 0; } static int 호출(int মান) { return মান; } }'
         self.গঠন_উত্স(উৎস_নথি, লক্ষ্য='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.ডিরেক্টরি_মান / 'native')]))
-        self.গঠন_উত্স(উৎস_নথি, 성공=False, 내보냄='bad;name=시험.호출')
-        self.গঠন_উত্স(উৎস_নথি, 성공=False, 내보냄='missing=시험.없음')
+        self.গঠন_উত্স(উৎস_নথি, কামিয়াবি=False, 내보냄='bad;name=시험.호출')
+        self.গঠন_উত্স(উৎস_নথি, কামিয়াবি=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

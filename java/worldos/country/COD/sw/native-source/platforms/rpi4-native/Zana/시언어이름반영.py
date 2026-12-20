@@ -53,8 +53,8 @@ def tekeleza_amri():
             전처리 = 이어짐 or bool(re.match(r'\s*#',laini))
             이어짐 = 전처리 and laini.rstrip().endswith('\\')
             if 전처리:
-                표 = jina_jedwali if re.match(r'\s*#\s*define\b',laini) or 이어짐 else makro_thamani
-                laini_Orodha[kielezo] = 낱말.sub(lambda 맞음: 표.get(맞음[0],맞음[0]) if 맞음[0] not in SD else 맞음[0],laini)
+                meza = jina_jedwali if re.match(r'\s*#\s*define\b',laini) or 이어짐 else makro_thamani
+                laini_Orodha[kielezo] = 낱말.sub(lambda 맞음: meza.get(맞음[0],맞음[0]) if 맞음[0] not in SD else 맞음[0],laini)
         njia.write_text(''.join(laini_Orodha))
     # 각 자체 Tafsiri_chanzo 단위에만 연결표를 넣는다. 외부 배포본에는 전파하지 않는다.
     for njia in sorted({Path(ingizo_thamani['faili']) for ingizo_thamani in tamko_jedwali.values()}):

@@ -34,7 +34,7 @@ def ರಚಿಸು_ಬಳಕೆದಾರ_ಸ್ಪೇಸ್(ಮೂಲ_ಹಾದ
         ವರ್ಗ_ಹಾದಿ = Path(작업경로)
         ಪೂರೈಸು_ಆದೇಶ(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', ವರ್ಗ_ಹಾದಿ, '-sourcepath', ವರ್ಗ_ಹಾದಿ, '-d', ವರ್ಗ_ಹಾದಿ] +
-            [ಡೇಟಾ_ಹುದ್ದೆ for ಡೇಟಾ_ಹುದ್ದೆ in sorted((ಸಂಗ್ರಹಣೆ_ಹಾದಿ / 'os/ಬಳಕೆದಾರ/자바').glob('*.java')) if ಡೇಟಾ_ಹುದ್ದೆ.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [ಡೇಟಾ_ಹುದ್ದೆ for ಡೇಟಾ_ಹುದ್ದೆ in sorted((ಸಂಗ್ರಹಣೆ_ಹಾದಿ / 'os/ಬಳಕೆದಾರ/ಜಾವಾ').glob('*.java')) if ಡೇಟಾ_ಹುದ್ದೆ.name != '자바가상기계.java'] + sorted((원본자료 / 'ಜಾವಾ').glob('*.java')))
         ಪೂರೈಸು_ಆದೇಶ(['sh', ಸಂಗ್ರಹಣೆ_ಹಾದಿ / 'compiler/미리번역.sh', '--entry', 'ಪರಿಕರ_ನಮೂದು.ಚಲಾಯಿಸು_2',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(ವರ್ಗ_ಹಾದಿ.glob('*.class')))
     압축해제경로 = ಮೂಲ_ಹಾದಿ / 'vendor/uzlib'

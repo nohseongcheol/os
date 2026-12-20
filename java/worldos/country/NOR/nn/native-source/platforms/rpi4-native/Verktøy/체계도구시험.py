@@ -22,10 +22,10 @@ def Køyr_2():
     해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');Argument=해석기.parse_args()
     spegle_rot=Path(__file__).resolve().parents[1];Innstillingar={};namn_tabell={}
     if Argument.edition:
-        나라=Argument.edition.resolve();Innstillingar=json.loads((나라/'native.json').read_text());namn_tabell=Innstillingar['identifiers'];spegle_rot=나라/Innstillingar['source']/Innstillingar['native']
+        land=Argument.edition.resolve();Innstillingar=json.loads((land/'native.json').read_text());namn_tabell=Innstillingar['identifiers'];spegle_rot=land/Innstillingar['source']/Innstillingar['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        vert=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(land/'native-edition.py'),'check'])
+        vert=land/'host/qemu'
         if vert.is_file():os.environ['QEMU_AARCH64']=str(vert)
     Verktøy=spegle_rot/Path(Innstillingar.get('runner','Verktøy/Utfør_kommando.py')).parent
     sys.path.insert(0,str(Verktøy))
@@ -54,8 +54,8 @@ def Køyr_2():
         with bru_TYPE(portnummer,ta_opp=True,gjest_ADDRESS=ipTestText('10.0.2.20'),vert_ADDRESS='127.0.0.2') as bru_VALUE:
             Prosess_VALUE=subprocess.Popen(Kommando()+['-display','none','-monitor','none','-serial','stdio','-qmp','unix:{},server=on,wait=off'.format(styring_bane)]+bru_VALUE.전달인수(),stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,start_new_session=True)
             velje_vare=selectors.DefaultSelector();velje_vare.register(Prosess_VALUE.stdout,selectors.EVENT_READ)
-            def 받기(vise_VALUE_487749b8,Køyr_2=0,제한=45):
-                끝=time.monotonic()+제한
+            def 받기(vise_VALUE_487749b8,Køyr_2=0,Avgrensing=45):
+                끝=time.monotonic()+Avgrensing
                 while vise_VALUE_487749b8 not in LOG_rad[Køyr_2:]:
                     if time.monotonic()>끝 or Prosess_VALUE.poll() is not None:raise AssertionError('Missing '+repr(vise_VALUE_487749b8)+'\n'+LOG_rad[Køyr_2:].decode('utf-8','replace'))
                     for tast_VALUE,_ in velje_vare.select(.1):

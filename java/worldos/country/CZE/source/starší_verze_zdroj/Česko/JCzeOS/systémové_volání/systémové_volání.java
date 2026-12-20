@@ -78,8 +78,8 @@ public final class systémové_volání {
         return dobrá_Proces.Soubor_popisovač().Zavřené(popisovač_položka);
     }
 
-    public int přesunout_pozice(Proces_HODNOTA dobrá_Proces, int popisovač_položka, int 거리, int akce_kořen) {
-        return dobrá_Proces.Soubor_popisovač().přesunout_pozice(popisovač_položka, 거리, akce_kořen);
+    public int přesunout_pozice(Proces_HODNOTA dobrá_Proces, int popisovač_položka, int vzdálenost, int akce_kořen) {
+        return dobrá_Proces.Soubor_popisovač().přesunout_pozice(popisovač_položka, vzdálenost, akce_kořen);
     }
 
     public int duplikát_popisovač(Proces_HODNOTA dobrá_Proces, int popisovač_položka) {

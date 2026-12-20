@@ -9,7 +9,7 @@ public final class 수신창구 {
         } catch (java.io.IOException Brek) { throw 예외변환.입출력(Brek); }
         catch (RuntimeException Brek) { throw 예외변환.실행(Brek); }
     }
-    public static 수신창구 열기(int 접속번호) throws 입출력예외 {
+    public static 수신창구 Opna(int 접속번호) throws 입출력예외 {
         try { return new 수신창구(접속번호);
         } catch (java.io.IOException Brek) { throw 예외변환.입출력(Brek); }
         catch (RuntimeException Brek) { throw 예외변환.실행(Brek); }
@@ -20,13 +20,13 @@ public final class 수신창구 {
         catch (RuntimeException Brek) { throw 예외변환.실행(Brek); }
     }
     public int 접속번호() { return 표준창구.getLocalPort(); }
-    public void 대기시간(int 밀리초) throws 입출력예외 {
-        try { 표준창구.setSoTimeout(밀리초);
+    public void 대기시간(int millisekund) throws 입출력예외 {
+        try { 표준창구.setSoTimeout(millisekund);
         } catch (java.io.IOException Brek) { throw 예외변환.입출력(Brek); }
         catch (RuntimeException Brek) { throw 예외변환.실행(Brek); }
     }
     public boolean 닫힘() { return 표준창구.isClosed(); }
-    public void 닫기() throws 입출력예외 {
+    public void Lat_aftur() throws 입출력예외 {
         try { 표준창구.close();
         } catch (java.io.IOException Brek) { throw 예외변환.입출력(Brek); }
         catch (RuntimeException Brek) { throw 예외변환.실행(Brek); }

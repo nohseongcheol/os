@@ -2,6 +2,6 @@
 public class 파일예제 {
     public static void ruith() throws 한국어.자체.입출력예외 {
         한국어.자체.faidhle.sgrìobh("java.txt", "JAVA faidhle: gd 😀\n");
-        한국어.자체.출력.sgrìobh(한국어.자체.faidhle.읽기("java.txt"));
+        한국어.자체.às_chur.sgrìobh(한국어.자체.faidhle.읽기("java.txt"));
     }
 }

@@ -5,8 +5,8 @@ int αρχή_χρήστης_εφαρμογή(int περιοχή_τιμή) {
     case 0: *(volatile unsigned *)0x80000 = 1; break; // πυρήνας_τιμή Εγγραφή
     case 1: *(volatile unsigned *)(uintptr_t)_start = 0; break; // RX text Εγγραφή
     case 2: { // NX stack εκτελώ_εντολή
-        volatile unsigned 명령어 = 0xd65f03c0; // ret
-        ((void (*)(void))(uintptr_t)&명령어)(); break;
+        volatile unsigned εντολή = 0xd65f03c0; // ret
+        ((void (*)(void))(uintptr_t)&εντολή)(); break;
     }
     case 3: return *(volatile unsigned *)0x02eff000; // stack guard
     case 4: __asm__ volatile("msr sctlr_el1, xzr"); break;

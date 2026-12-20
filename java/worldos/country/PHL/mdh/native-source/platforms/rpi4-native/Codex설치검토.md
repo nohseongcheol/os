@@ -14,7 +14,7 @@
 | 실행 파일 | `기계/사용자.c`: AArch64 ET_EXEC만, PT_INTERP/PT_DYNAMIC/PT_TLS 거부, 업로드 실행 버퍼 16384바이트 | 대상 바이너리에 맞는 ELF 적재·재배치·실행 초기화, 메모리/파일 제한 확장 |
 | Linux ABI | `기계/리눅스호환.inc`: read/write/openat/brk 등 제한된 번호만 처리, 나머지는 ENOSYS | libc/런타임에 필요한 시스템 호출을 추가하거나 자체 ABI용 런타임 이식 |
 | 프로세스·스레드 | 일반 fork/clone/execve, pthread/futex, 시그널, mmap, poll/epoll 계열이 미완성 | 비동기 I/O·스레드·자식 명령 실행·종료/취소 기능 |
-| 파일 | `원문/기억파일.java`: RAM 파일 64개, 파일당 16 KiB, 비영속 | 큰 실행 파일·프로젝트·설정·세션을 위한 영속 VFS, 파일 권한·경로·디렉터리 확장 |
+| 파일 | `원문/기억파일.java`: RAM 파일 64개, 파일당 16 KiB, 비영속 | 큰 실행 파일·프로젝트·Pagumbayan·세션을 위한 영속 VFS, 파일 권한·경로·디렉터리 확장 |
 | 네트워크 | lwIP TCP/UDP는 있으나 `통신망/lwipopts.h`의 LWIP_DNS=0, 일반 HTTPS 클라이언트 없음 | DNS, TLS 인증서 검증·신뢰 저장소·정확한 시각, HTTPS/스트리밍 |
 | 터미널·도구 | 자체 셸과 GUI 터미널은 있지만 표준 PTY·일반 프로세스 작업 제어 없음 | 대화형 CLI용 터미널 기능, 셸/파일 검색/빌드 도구 연결 |
 | 실행 권한 | EL0 보호는 있으나 Codex의 Linux 샌드박스와 같은 정책 집행 환경 없음 | 파일·네트워크·명령 권한 정책과 승인 기능; 자체 커널에 맞는 격리 구현 |
@@ -55,7 +55,7 @@ SSH/VNC를 위한 암호 라이브러리를 넣은 상태도 HTTPS 구현 완료
 ## 단계별 완료 기준
 
 - 직접 이식: `--version` 시작 → 인증/HTTPS → 파일 읽기·수정 → 자식 명령 실행 →
-  대화형 입력/스트리밍 → 권한 제한·취소 → 재부팅 후 설정/세션 보존을 각각 실제 게스트에서 확인한다.
+  대화형 입력/스트리밍 → 권한 제한·취소 → 재부팅 후 Pagumbayan/세션 보존을 각각 실제 게스트에서 확인한다.
 - 호스트 연결: 게스트에서 요청 입력 → 호스트 Codex 처리 → 게스트 파일 변경 확인 →
   게스트 javac/cc 실행 → 결과 표시를 처음부터 끝까지 검증한다.
 - COSL 상업 조건을 유지하려면 새로 도입하는 런타임/통신 라이브러리의 라이선스와
@@ -64,7 +64,7 @@ SSH/VNC를 위한 암호 라이브러리를 넣은 상태도 HTTPS 구현 완료
 ## 공식 문서
 
 - [Codex CLI 설치 및 동작](https://learn.chatgpt.com/docs/codex/cli): 표준 Linux/macOS 독립 설치 경로와 프로젝트 파일·명령 작업.
-- [인증](https://learn.chatgpt.com/docs/auth): ChatGPT/API 인증, 헤드리스 장치의 `codex login --device-auth`, HTTPS 인증서 설정.
+- [인증](https://learn.chatgpt.com/docs/auth): ChatGPT/API 인증, 헤드리스 장치의 `codex login --device-auth`, HTTPS 인증서 Pagumbayan.
 - [샌드박스](https://learn.chatgpt.com/docs/sandboxing): 운영체제별 집행 방식, Linux의 bubblewrap 및 사용자 네임스페이스 요구 사항.
 - [공개 구성요소](https://learn.chatgpt.com/docs/open-source): CLI/SDK/app-server의 공개 소스 위치와 비공개 구성요소 구분.
 

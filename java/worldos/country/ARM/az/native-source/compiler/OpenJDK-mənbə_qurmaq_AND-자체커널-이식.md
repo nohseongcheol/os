@@ -22,8 +22,8 @@ Sinif_VALUE 라이브러리의 C/C++ 구현, proqram_işəsalma, modul_VALUE qur
 ## mənbə_ağac qurmaq_sistem Əmr
 
 호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ 컴파일러·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux kitabxana 빌드에는 X11·şrift_VALUE 등의
-개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
+inkişaf 헤더를 준비한다. Swing/AWT의 Linux kitabxana 빌드에는 X11·şrift_VALUE 등의
+inkişaf 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
 cd /home/user/jkoros
@@ -40,7 +40,7 @@ mənbə_ağac·qurmaq_sistem·부트 JDK 경로에 공백을 허용하지 않는
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI kitabxana
-- `jkoros-openjdk-build.json`: səhnə_VALUE·Əmr·mənbə_ağac 식별 heş_fayl·성공/xəta_VALUE·ABI 검사
+- `jkoros-openjdk-build.json`: səhnə_VALUE·Əmr·mənbə_ağac 식별 heş_fayl·uğur/xəta_VALUE·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 LOG_VALUE
 
 실패하면 Çıxış_proqram 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -82,7 +82,7 @@ java·libjvm 해시가 일치하는지도 확인한 결과다.
 [icra_etmək_əmr 시험](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 icra_etmək_əmr 시험은 새로 빌드한 java/javac로 한글 mənbə_ağac, long/double, UTF-8 FAYL,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 faktiki_verilənlər JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 faktiki_verilənlər JFrame ekran 시험을 뜻하지 않는다.
 Linux에서 한 시험이 자체 nüvə_VALUE 시험으로 바뀌는 것은 아니다.
 
 ```sh
@@ -91,7 +91,7 @@ python3 compiler/test_openjdk_image.py \
 ```
 
 현재 별도 환경에서 만든 JDK는 **Linux x86_64 musl용**이다. 일반 glibc 호스트에서
-경로만 지정해 실행할 수 없으며, 준비한 musl 환경 또는 일치하는 Linux 환경이 필요하다.
+경로만 지정해 실행할 수 없으며, 준비한 musl mühit 또는 일치하는 Linux 환경이 필요하다.
 Raspberry Pi용 ARM64 산출물이라고 표시하지 않는다.
 
 준비된 이 작업 공간에서는 Sonrakı_element 단축 명령으로 같은 musl 환경을 사용한다.
@@ -164,7 +164,7 @@ OpenJDK의 네이티브 VM도 əməliyyat_sistemi ABI를 갖춘 istifadəçi 프
    표준 FAYL/Saat 인터페이스, XƏTA INDEX·C 런타임·hədəf sysroot를 구현한다.
 2. **faktiki_verilənlər 네이티브 스레드와 sinxronlaşdırmaq**: pthread에 대응하는 스케줄링·TLS·뮤텍스·şərt 변수,
    원자 əməliyyat_VALUE·Yaddaş_verilənlər ardıcıllıq_VALUE·중단/깨우기, 신호/istisna 문맥과 가드 페이지를 제공한다.
-   현재 vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
+   현재 vi/Swing의 giriş 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 kitabxana·TLS 또는 이식에 맞는 statik_VALUE Bağlan,
    JVM 네이티브 simvol 해결, 영속 FAYL 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
 4. **HotSpot OS 포트**: qurmaq_sistem 시스템과 `src/hotspot/os`, `os_cpu`에 자체 OS/AArch64 경계를
@@ -172,7 +172,7 @@ OpenJDK의 네이티브 VM도 əməliyyat_sistemi ABI를 갖춘 istifadəçi 프
    첫 icra_etmək_əmr 목표는 `java -Xint -version`과 작은 HelloWorld다.
 5. **Sinif_VALUE kitabxana·javac**: java.base의 JNI/FAYL/네트워크/프로세스 연결과 modul_VALUE 적재를
    구현한 GERİ_VALUE 자체 nüvə_VALUE 안에서 `javac Hello.java`, `java Hello`를 확인한다.
-6. **GUI와 외부 네트워크**: AWT/Java2D의 pəncərə·입력·şrift_VALUE 백엔드와 faktiki_verilənlər NIC/TCP/IP를
+6. **GUI와 외부 네트워크**: AWT/Java2D의 pəncərə·giriş·şrift_VALUE 백엔드와 faktiki_verilənlər NIC/TCP/IP를
    이식한다. 현재 자체 Swing 부분집합이나 루프백 API가 OpenJDK의 구현을 대신하지 않는다.
 7. **təsdiqlə**: 단계별 OS ABI 시험, OpenJDK jtreg 시험, GUI/한글/네트워크 부하 시험,
    faktiki_verilənlər Pi4 검증을 수행한다. 일부 시험 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.

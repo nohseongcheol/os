@@ -35,7 +35,7 @@ def ଚଳାନ୍ତୁ():
     ଫଣ୍ଟ_ଡାଟା = (ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍ / 'vendor/terminal-font.bin').read_bytes()
     if len(ଫଣ୍ଟ_ଡାଟା) != 65616 * 32 or hashlib.sha256(ଫଣ୍ଟ_ଡାଟା).hexdigest() != ଫଣ୍ଟ_ସୂଚନା['sha256']:
         raise SystemExit('ଟର୍ମିନାଲ ଫଣ୍ଟ_ମୂଲ୍ୟ ଆକାର/SHA256 불일치')
-    ରପ୍ତାନି_କରନ୍ତୁ_ସାରଣୀ = {'jshell_interactive': '셸입출력.ସୂଚନା_ପ୍ରଯୁକ୍ତିବିଦ୍ୟା_ଆଦାନ_ପ୍ରଦାନ_ଯୋଗ୍ୟ', 'jshell_output': '셸입출력.ନିର୍ଗମ', 'jshell_input': '셸입출력.입력', 'java_task': 'କେନ୍ଦ୍ରିକ.작업', 'jfs_path_start': 'ମୋମରୀ_ଫାଇଲ୍_ଗୁଡିକ.ପଥ_ଆରମ୍ଭ',
+    ରପ୍ତାନି_କରନ୍ତୁ_ସାରଣୀ = {'jshell_interactive': '셸입출력.ସୂଚନା_ପ୍ରଯୁକ୍ତିବିଦ୍ୟା_ଆଦାନ_ପ୍ରଦାନ_ଯୋଗ୍ୟ', 'jshell_output': '셸입출력.ନିର୍ଗମ', 'jshell_input': '셸입출력.ଇନପୁଟ', 'java_task': 'କେନ୍ଦ୍ରିକ.작업', 'jfs_path_start': 'ମୋମରୀ_ଫାଇଲ୍_ଗୁଡିକ.ପଥ_ଆରମ୍ଭ',
                'jfs_path_byte': 'ମୋମରୀ_ଫାଇଲ୍_ଗୁଡିକ.ପଥ_ବାଇଟ୍', 'jfs_open': 'ମୋମରୀ_ଫାଇଲ୍_ଗୁଡିକ.ଖୋଲନ୍ତୁ',
                'jfs_read': 'ମୋମରୀ_ଫାଇଲ୍_ଗୁଡିକ.ପଢନ୍ତୁ', 'jfs_write': 'ମୋମରୀ_ଫାଇଲ୍_ଗୁଡିକ.ଲେଖନ୍ତୁ',
                'jfs_seek': 'ମୋମରୀ_ଫାଇଲ୍_ଗୁଡିକ.ସୀକ୍_ସ୍ଥିତି', 'jfs_close': 'ମୋମରୀ_ଫାଇଲ୍_ଗୁଡିକ.ବନ୍ଦ_କରନ୍ତୁ',
@@ -58,7 +58,7 @@ def ଚଳାନ୍ତୁ():
         if ସଙ୍କେତ_ମୂଲ୍ୟ.startswith('jstream_') or ସଙ୍କେତ_ମୂଲ୍ୟ.startswith('jnet_') and ସଙ୍କେତ_ମୂଲ୍ୟ not in ('jnet_put', 'jnet_get'):
             ରପ୍ତାନି_କରନ୍ତୁ_ସାରଣୀ[ସଙ୍କେତ_ମୂଲ୍ୟ.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = ରପ୍ତାନି_କରନ୍ତୁ_ସାରଣୀ.pop(ସଙ୍କେତ_ମୂଲ୍ୟ)
     예제들 = ['public final class ବଣ୍ଡଲ୍ { public static void ପ୍ରସ୍ତୁତ() {']
-    for ପଥ in sorted((ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍ / '예제').iterdir()):
+    for ପଥ in sorted((ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍ / 'ଉଦାହରଣଗୁଡ଼ିକ').iterdir()):
         if ପଥ.is_file():
             예제들.append('명령해석기.ସ୍ଥିର_ଫାଇଲ୍(%s, %s);' %
                 (json.dumps(ପଥ.name), json.dumps(ପଥ.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def ଚଳାନ୍ତୁ():
         ଶ୍ରେଣୀ_ପଥ = Path(작업경로)
         ନିର୍ବାହ_କରିବା_ନିର୍ଦ୍ଦେଶ(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', ଶ୍ରେଣୀ_ପଥ, '-sourcepath', ଶ୍ରେଣୀ_ପଥ, '-d', ଶ୍ରେଣୀ_ପଥ] + sorted((ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍ / 'ଉତ୍ସ').glob('*.java')) + [ବିଲ୍ଡ୍_ପଥ / 'ବଣ୍ଡଲ୍.java', ବିଲ୍ଡ୍_ପଥ / '예제꾸러미.java'])
-        # ଫାଇଲ·ଖୋଳ·ଓ୍ୱିଣ୍ଡୋ 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # ଫାଇଲ·ଖୋଳ·ଓ୍ୱିଣ୍ଡୋ 세션·통신과 Java ପରଦା 합성 배열을 모두 수용한다.
         ଯୁକ୍ତି_ଆରେ = ['sh', 저장소 / 'compiler/미리번역.sh', '--entry', 'କେନ୍ଦ୍ରିକ.ଚଳାନ୍ତୁ', '--heap-words', '1048576', '-o', ବିଲ୍ଡ୍_ପଥ / 'kernel-java.c']
         for ସଙ୍କେତ_ମୂଲ୍ୟ, ପଦ୍ଧତି_ଏଣ୍ଟ୍ରି in sorted(ରପ୍ତାନି_କରନ୍ତୁ_ସାରଣୀ.items()):
             ଯୁକ୍ତି_ଆରେ += ['--export', ସଙ୍କେତ_ମୂଲ୍ୟ + '=' + ପଦ୍ଧତି_ଏଣ୍ଟ୍ରି]

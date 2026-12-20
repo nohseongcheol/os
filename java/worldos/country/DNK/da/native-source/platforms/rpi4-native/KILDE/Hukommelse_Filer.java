@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** RAM Fil 64개, 파일당 16384바이트, 서술자 16개. 모든 data/정책은 Java에 있다.
  * 호출 도중 양보하지 않으므로 현재의 단일 코어 협력식 작업 사이에서 원자적이다.
- * 디스크 저장이나 POSIX 전체 구현을 뜻하지 않는다. 음수 반환은 fejl 번호다.
+ * 디스크 저장이나 POSIX 전체 구현을 뜻하지 않는다. Negativ 반환은 fejl 번호다.
  */
 public final class Hukommelse_Filer {
     static final int fil_TÆL = 64;
@@ -37,19 +37,19 @@ public final class Hukommelse_Filer {
         Sti[INDEKS] = VÆRDI; return 0;
     }
     static int Søg_post() {
-        for (int fil_INDEKS = 0; fil_INDEKS < fil_TÆL; fil_INDEKS++) if (이름길이[fil_INDEKS] > 0 && 이름길이[fil_INDEKS] == Canonical_varighed && 접두(Navn, fil_INDEKS * 64, 이름길이[fil_INDEKS], Canonical_VÆRDI, Canonical_varighed)) return fil_INDEKS;
+        for (int fil_INDEKS = 0; fil_INDEKS < fil_TÆL; fil_INDEKS++) if (이름길이[fil_INDEKS] > 0 && 이름길이[fil_INDEKS] == Canonical_varighed && Præfiks(Navn, fil_INDEKS * 64, 이름길이[fil_INDEKS], Canonical_VÆRDI, Canonical_varighed)) return fil_INDEKS;
         return -1;
     }
-    public static int Åbn(int 플래그) {
-        if (sti_varighed == 0 || (플래그 & ~0x6c3) != 0 || (플래그 & 3) == 3) return -22;
+    public static int Åbn(int Tilvalg) {
+        if (sti_varighed == 0 || (Tilvalg & ~0x6c3) != 0 || (Tilvalg & 3) == 3) return -22;
         for (int Loop_INDEKS = 0; Loop_INDEKS < sti_varighed; Loop_INDEKS++) if (Sti[Loop_INDEKS] == 0) return -22;
-        if ((플래그 & 0x200) != 0 && (플래그 & 3) == 0) return -22;
+        if ((Tilvalg & 0x200) != 0 && (Tilvalg & 3) == 0) return -22;
         int KR = normalisere_VÆRDI(); if (KR < 0) return KR;
         if (Søg_mappe(Canonical_varighed) >= 0) return -21;
         KR = check_overordnet(); if (KR < 0) return KR;
         int Fil = Søg_post();
-        if (Fil >= 0 && (플래그 & 0xc0) == 0xc0) return -17;
-        if (Fil < 0 && (플래그 & 0x40) == 0) return -2;
+        if (Fil >= 0 && (Tilvalg & 0xc0) == 0xc0) return -17;
+        if (Fil < 0 && (Tilvalg & 0x40) == 0) return -2;
         int 서술자 = -1;
         for (int Loop_INDEKS = 0; Loop_INDEKS < 16; Loop_INDEKS++) if (brug_VÆRDI[Loop_INDEKS] == 0) { 서술자 = Loop_INDEKS; break; }
         if (서술자 < 0) return -24;
@@ -60,8 +60,8 @@ public final class Hukommelse_Filer {
             for (int Loop_INDEKS = 0; Loop_INDEKS < Canonical_varighed; Loop_INDEKS++) Navn[Fil * 64 + Loop_INDEKS] = Canonical_VÆRDI[Loop_INDEKS];
             varighed_VÆRDI[Fil] = 0;
         }
-        if ((플래그 & 0x200) != 0) varighed_VÆRDI[Fil] = 0;
-        brug_VÆRDI[서술자] = 1; mål[서술자] = Fil; Placering[서술자] = 0; metode_HYPPIGST[서술자] = 플래그;
+        if ((Tilvalg & 0x200) != 0) varighed_VÆRDI[Fil] = 0;
+        brug_VÆRDI[서술자] = 1; mål[서술자] = Fil; Placering[서술자] = 0; metode_HYPPIGST[서술자] = Tilvalg;
         referere_TÆL[Fil]++;
         return 서술자 + 3;
     }
@@ -86,11 +86,11 @@ public final class Hukommelse_Filer {
         if (varighed_VÆRDI[Fil] < Placering[udvidelsesstik_post]) varighed_VÆRDI[Fil] = Placering[udvidelsesstik_post];
         return 1;
     }
-    public static int søge_placere(int 서술자, int 거리, int To_do_rod) {
+    public static int søge_placere(int 서술자, int afstand, int To_do_rod) {
         int udvidelsesstik_post = bekræfte(서술자);
         if (udvidelsesstik_post < 0) return -9;
-        if (To_do_rod < 0 || To_do_rod > 2 || 거리 < -16384 || 거리 > 16384) return -22;
-        int 새위치 = 거리 + (To_do_rod == 0 ? 0 : To_do_rod == 1 ? Placering[udvidelsesstik_post] : varighed_VÆRDI[mål[udvidelsesstik_post]]);
+        if (To_do_rod < 0 || To_do_rod > 2 || afstand < -16384 || afstand > 16384) return -22;
+        int 새위치 = afstand + (To_do_rod == 0 ? 0 : To_do_rod == 1 ? Placering[udvidelsesstik_post] : varighed_VÆRDI[mål[udvidelsesstik_post]]);
         if (새위치 < 0 || 새위치 > 16384) return -22;
         Placering[udvidelsesstik_post] = 새위치; return 새위치;
     }
@@ -133,7 +133,7 @@ public final class Hukommelse_Filer {
     public static int 공개파일크기(int INDEKS) { return INDEKS >= 0 && INDEKS < fil_TÆL ? varighed_VÆRDI[INDEKS] : -22; }
     static int[] Canonical_VÆRDI = new int[64], aktuel_vare = new int[64], mappe_navn = new int[16 * 64], mappe_varighed = new int[16];
     static int Canonical_varighed, aktuel_varighed;
-    static boolean 접두(int[] 이름들, int Kør_2, int sti_VÆRDI, int[] frontvendt_VÆRDI, int skydning_sti) {
+    static boolean Præfiks(int[] 이름들, int Kør_2, int sti_VÆRDI, int[] frontvendt_VÆRDI, int skydning_sti) {
         if (sti_VÆRDI < skydning_sti) return false;
         for (int Loop_INDEKS = 0; Loop_INDEKS < skydning_sti; Loop_INDEKS++) if (이름들[Kør_2 + Loop_INDEKS] != frontvendt_VÆRDI[Loop_INDEKS]) return false;
         return true;
@@ -160,7 +160,7 @@ public final class Hukommelse_Filer {
     }
     static int Søg_mappe(int post_TÆL_8f7753a1) {
         if (post_TÆL_8f7753a1 == 0) return 0;
-        for (int Loop_INDEKS = 1; Loop_INDEKS < 16; Loop_INDEKS++) if (mappe_varighed[Loop_INDEKS] == post_TÆL_8f7753a1 && 접두(mappe_navn, Loop_INDEKS * 64, post_TÆL_8f7753a1, Canonical_VÆRDI, post_TÆL_8f7753a1)) return Loop_INDEKS;
+        for (int Loop_INDEKS = 1; Loop_INDEKS < 16; Loop_INDEKS++) if (mappe_varighed[Loop_INDEKS] == post_TÆL_8f7753a1 && Præfiks(mappe_navn, Loop_INDEKS * 64, post_TÆL_8f7753a1, Canonical_VÆRDI, post_TÆL_8f7753a1)) return Loop_INDEKS;
         return -1;
     }
     static int check_overordnet() {
@@ -189,12 +189,12 @@ public final class Hukommelse_Filer {
     public static int fjerne_mappe() {
         int 처리값 = normalisere_VÆRDI(); if (처리값 < 0) return 처리값;
         int mappe_tal = Søg_mappe(Canonical_varighed); if (mappe_tal < 0) return -2; if (mappe_tal == 0) return -16;
-        if (aktuel_varighed == Canonical_varighed && 접두(aktuel_vare, 0, aktuel_varighed, Canonical_VÆRDI, Canonical_varighed)) return -16;
+        if (aktuel_varighed == Canonical_varighed && Præfiks(aktuel_vare, 0, aktuel_varighed, Canonical_VÆRDI, Canonical_varighed)) return -16;
         for (int Loop_INDEKS = 0; Loop_INDEKS < fil_TÆL; Loop_INDEKS++) {
-            if (이름길이[Loop_INDEKS] > Canonical_varighed && 접두(Navn, Loop_INDEKS * 64, 이름길이[Loop_INDEKS], Canonical_VÆRDI, Canonical_varighed) && Navn[Loop_INDEKS * 64 + Canonical_varighed] == '/') return -39;
+            if (이름길이[Loop_INDEKS] > Canonical_varighed && Præfiks(Navn, Loop_INDEKS * 64, 이름길이[Loop_INDEKS], Canonical_VÆRDI, Canonical_varighed) && Navn[Loop_INDEKS * 64 + Canonical_varighed] == '/') return -39;
         }
         for (int Loop_INDEKS = 0; Loop_INDEKS < 16; Loop_INDEKS++) {
-            if (mappe_varighed[Loop_INDEKS] > Canonical_varighed && 접두(mappe_navn, Loop_INDEKS * 64, mappe_varighed[Loop_INDEKS], Canonical_VÆRDI, Canonical_varighed) && mappe_navn[Loop_INDEKS * 64 + Canonical_varighed] == '/') return -39;
+            if (mappe_varighed[Loop_INDEKS] > Canonical_varighed && Præfiks(mappe_navn, Loop_INDEKS * 64, mappe_varighed[Loop_INDEKS], Canonical_VÆRDI, Canonical_varighed) && mappe_navn[Loop_INDEKS * 64 + Canonical_varighed] == '/') return -39;
         }
         mappe_varighed[mappe_tal] = 0; return 0;
     }
@@ -208,7 +208,7 @@ public final class Hukommelse_Filer {
         이름길이[원본번호] = Canonical_varighed; for (int Loop_INDEKS = 0; Loop_INDEKS < Canonical_varighed; Loop_INDEKS++) Navn[원본번호 * 64 + Loop_INDEKS] = Canonical_VÆRDI[Loop_INDEKS]; return 0;
     }
     static int post_START(int[] data_MATRIX, int 시작점, int post_TÆL_8f7753a1) {
-        if (!접두(data_MATRIX, 시작점, post_TÆL_8f7753a1, Canonical_VÆRDI, Canonical_varighed)) return -1;
+        if (!Præfiks(data_MATRIX, 시작점, post_TÆL_8f7753a1, Canonical_VÆRDI, Canonical_varighed)) return -1;
         int START_placere = Canonical_varighed;
         if (START_placere > 0) { if (post_TÆL_8f7753a1 <= START_placere || data_MATRIX[시작점 + START_placere] != '/') return -1; START_placere++; }
         if (post_TÆL_8f7753a1 <= START_placere) return -1;

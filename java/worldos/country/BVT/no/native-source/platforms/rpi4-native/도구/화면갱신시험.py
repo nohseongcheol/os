@@ -14,7 +14,7 @@ def 시작():
     목적 = 기준/'build/verification/redraw'; 목적.mkdir(parents=True, exist_ok=True)
     기록 = {'passed': False, 'test_environment': 'host CPU, Java AOT framebuffer composition and native terminal/widgets with memory framebuffer',
           'kernel_sha256': hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest(),
-          'source_sha256': {이름: hashlib.sha256((기준/이름).read_bytes()).hexdigest() for 이름 in 검증원문들}}
+          'source_sha256': {navn: hashlib.sha256((기준/navn).read_bytes()).hexdigest() for navn in 검증원문들}}
     try:
         클래스경로 = 목적/'classes'; 클래스경로.mkdir(exist_ok=True)
         subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(클래스경로),
@@ -22,7 +22,7 @@ def 시작():
         공개목록 = {'jdraw_prepare': '준비', 'jdraw_width': '너비얻기', 'jdraw_height': '높이얻기',
             'jdraw_count_low': '기록아래얻기', 'jdraw_count_high': '기록위얻기', 'jdraw_clip': '범위',
             'jdraw_clip_value': '범위값', 'jdraw_begin': '시작', 'jdraw_end': '마침',
-            'jdraw_pixel': '화소', 'jdraw_rectangle': '사각그림', 'jdraw_pointer': '포인터'}
+            'jdraw_pixel': 'piksel', 'jdraw_rectangle': '사각그림', 'jdraw_pointer': '포인터'}
         번역명령 = ['sh', str(기준.parents[1]/'compiler/미리번역.sh'), '--entry', '화면합성.너비얻기', '-o', str(목적/'그림.c')]
         for 연결, 함수 in 공개목록.items(): 번역명령.extend(['--export', 연결+'=화면합성.'+함수])
         subprocess.check_call(번역명령+[str(경로) for 경로 in sorted(클래스경로.glob('*.class'))])

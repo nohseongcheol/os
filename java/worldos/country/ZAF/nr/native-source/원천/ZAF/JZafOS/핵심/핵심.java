@@ -3,7 +3,7 @@ package ZAF.JZafOS.핵심;
 
 import ZAF.JZafOS.기억공간.기억공간관리자;
 import ZAF.JZafOS.기억공간.쪽관리자;
-import ZAF.JZafOS.입력.입력관리자;
+import ZAF.JZafOS.Okufakwako.입력관리자;
 import ZAF.JZafOS.작업.과정;
 import ZAF.JZafOS.작업.배정기;
 import ZAF.JZafOS.체계호출.체계호출;

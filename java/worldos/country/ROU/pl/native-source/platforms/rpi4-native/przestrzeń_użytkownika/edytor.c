@@ -3,7 +3,7 @@
 #include "Plik_ABI.h"
 #define edytor_pojemność 16384
 static unsigned char tekst[edytor_pojemność],cofnąć_dane[edytor_pojemność],복사자료[edytor_pojemność],KR_dane[1024];
-static int długość_WARTOŚĆ,INDEKS_WARTOŚĆ,맨위,왼쪽,변경됨,Wstawianie,cofnąć_długość,위쪽,cofnąć_Zmiany,되돌림있음,kopiować_długość,사용량,LICZBA_KOLUMN=68,WIERSZ_ILE_LICZB=19;
+static int długość_WARTOŚĆ,INDEKS_WARTOŚĆ,맨위,lewy,변경됨,Wstawianie,cofnąć_długość,위쪽,cofnąć_Zmiany,되돌림있음,kopiować_długość,사용량,LICZBA_KOLUMN=68,WIERSZ_ILE_LICZB=19;
 static char Plik_wpis_nazwa[64],polecenie[128],ZNAJDŹ_wpis[128];
 static const char *powiadomienie_SMS="NORMAL  i:insert  :w:save  :q:quit";
 static unsigned oczekujący_Klucz;
@@ -17,24 +17,24 @@ static int Wstecz(int dane_stanowisko){if(dane_stanowisko){dane_stanowisko--;whi
 static int Dalej_towar(int dane_stanowisko){if(dane_stanowisko<długość_WARTOŚĆ){dane_stanowisko++;while(dane_stanowisko<długość_WARTOŚĆ&&(tekst[dane_stanowisko]&192)==128)dane_stanowisko++;}return dane_stanowisko;}
 static int Uruchom_2(int dane_stanowisko){while(dane_stanowisko>0&&tekst[dane_stanowisko-1]!='\n')dane_stanowisko--;return dane_stanowisko;}
 static int Koniec_przesunąć(int dane_stanowisko){while(dane_stanowisko<długość_WARTOŚĆ&&tekst[dane_stanowisko]!='\n')dane_stanowisko++;return dane_stanowisko;}
-static int 너비(unsigned kod_znaku){return kod_znaku>=196?2:1;}
-static int kolumna(int dane_stanowisko){int kod_znaku=0;for(int 순번=Uruchom_2(dane_stanowisko);순번<dane_stanowisko;순번=Dalej_towar(순번))kod_znaku+=tekst[순번]=='\t'?4-kod_znaku%4:너비(tekst[순번]);return kod_znaku;}
+static int szerokość(unsigned kod_znaku){return kod_znaku>=196?2:1;}
+static int kolumna(int dane_stanowisko){int kod_znaku=0;for(int 순번=Uruchom_2(dane_stanowisko);순번<dane_stanowisko;순번=Dalej_towar(순번))kod_znaku+=tekst[순번]=='\t'?4-kod_znaku%4:szerokość(tekst[순번]);return kod_znaku;}
 static void punkt_kontrolny(void){for(int 순번=0;순번<długość_WARTOŚĆ;순번++)cofnąć_dane[순번]=tekst[순번];cofnąć_długość=długość_WARTOŚĆ;위쪽=INDEKS_WARTOŚĆ;cofnąć_Zmiany=변경됨;되돌림있음=1;}
 static void 바이트지우기(int 출발위치,int 도착위치){punkt_kontrolny();for(int 순번=도착위치;순번<długość_WARTOŚĆ;순번++)tekst[출발위치+순번-도착위치]=tekst[순번];długość_WARTOŚĆ-=도착위치-출발위치;INDEKS_WARTOŚĆ=출발위치;변경됨=1;}
 static int dołączać_WARTOŚĆ(const unsigned char *ciąg_dane,int towar_ILE_LICZB){if(towar_ILE_LICZB>edytor_pojemność-długość_WARTOŚĆ){powiadomienie_SMS="File full (16384 bytes)";return 0;}punkt_kontrolny();for(int 순번=długość_WARTOŚĆ-1;순번>=INDEKS_WARTOŚĆ;순번--)tekst[순번+towar_ILE_LICZB]=tekst[순번];for(int 순번=0;순번<towar_ILE_LICZB;순번++)tekst[INDEKS_WARTOŚĆ+순번]=ciąg_dane[순번];długość_WARTOŚĆ+=towar_ILE_LICZB;INDEKS_WARTOŚĆ+=towar_ILE_LICZB;변경됨=1;return 1;}
-static void gałąź(int 차이){int kolumna_stanowisko=kolumna(INDEKS_WARTOŚĆ),dane_stanowisko=Uruchom_2(INDEKS_WARTOŚĆ);if(차이<0){if(!dane_stanowisko)return;dane_stanowisko=Uruchom_2(dane_stanowisko-1);}else{dane_stanowisko=Koniec_przesunąć(dane_stanowisko);if(dane_stanowisko==długość_WARTOŚĆ)return;dane_stanowisko++;}int kod_znaku=0;while(dane_stanowisko<długość_WARTOŚĆ&&tekst[dane_stanowisko]!='\n'&&kod_znaku<kolumna_stanowisko){kod_znaku+=tekst[dane_stanowisko]=='\t'?4-kod_znaku%4:너비(tekst[dane_stanowisko]);dane_stanowisko=Dalej_towar(dane_stanowisko);}INDEKS_WARTOŚĆ=dane_stanowisko;}
+static void gałąź(int różnica){int kolumna_stanowisko=kolumna(INDEKS_WARTOŚĆ),dane_stanowisko=Uruchom_2(INDEKS_WARTOŚĆ);if(różnica<0){if(!dane_stanowisko)return;dane_stanowisko=Uruchom_2(dane_stanowisko-1);}else{dane_stanowisko=Koniec_przesunąć(dane_stanowisko);if(dane_stanowisko==długość_WARTOŚĆ)return;dane_stanowisko++;}int kod_znaku=0;while(dane_stanowisko<długość_WARTOŚĆ&&tekst[dane_stanowisko]!='\n'&&kod_znaku<kolumna_stanowisko){kod_znaku+=tekst[dane_stanowisko]=='\t'?4-kod_znaku%4:szerokość(tekst[dane_stanowisko]);dane_stanowisko=Dalej_towar(dane_stanowisko);}INDEKS_WARTOŚĆ=dane_stanowisko;}
 static void 화면그리기(void){
     if(INDEKS_WARTOŚĆ>długość_WARTOŚĆ)INDEKS_WARTOŚĆ=długość_WARTOŚĆ;if(맨위>INDEKS_WARTOŚĆ)맨위=Uruchom_2(INDEKS_WARTOŚĆ);맨위=Uruchom_2(맨위);
     int WIERSZ_stanowisko=0;for(int 순번=맨위;순번<INDEKS_WARTOŚĆ;순번++)if(tekst[순번]=='\n')WIERSZ_stanowisko++;
     while(WIERSZ_stanowisko>=WIERSZ_ILE_LICZB-1){맨위=Koniec_przesunąć(맨위);if(맨위<długość_WARTOŚĆ)맨위++;WIERSZ_stanowisko--;}
-    int kolumna_stanowisko=kolumna(INDEKS_WARTOŚĆ);if(kolumna_stanowisko<왼쪽)왼쪽=kolumna_stanowisko;if(kolumna_stanowisko-왼쪽>=LICZBA_KOLUMN-1)왼쪽=kolumna_stanowisko-LICZBA_KOLUMN+2;
+    int kolumna_stanowisko=kolumna(INDEKS_WARTOŚĆ);if(kolumna_stanowisko<lewy)lewy=kolumna_stanowisko;if(kolumna_stanowisko-lewy>=LICZBA_KOLUMN-1)lewy=kolumna_stanowisko-LICZBA_KOLUMN+2;
     글내보내기("\033[?25l");int dane_stanowisko=맨위;
     for(int 반환값=0;반환값<WIERSZ_ILE_LICZB-1;반환값++){
         przenosić_WARTOŚĆ(반환값+1,1);글내보내기("\033[0m\033[2K");int kod_znaku=0,그려진상태=0;
         if(dane_stanowisko>=długość_WARTOŚĆ&&반환값>WIERSZ_stanowisko){글내보내기("\033[90m~\033[0m");continue;}
         while(dane_stanowisko<długość_WARTOŚĆ&&tekst[dane_stanowisko]!='\n'){
-            int Dalej_przesunąć=Dalej_towar(dane_stanowisko),너비값=tekst[dane_stanowisko]=='\t'?4-kod_znaku%4:너비(tekst[dane_stanowisko]);
-            if(kod_znaku>=왼쪽&&kod_znaku-왼쪽+너비값<LICZBA_KOLUMN){
+            int Dalej_przesunąć=Dalej_towar(dane_stanowisko),너비값=tekst[dane_stanowisko]=='\t'?4-kod_znaku%4:szerokość(tekst[dane_stanowisko]);
+            if(kod_znaku>=lewy&&kod_znaku-lewy+너비값<LICZBA_KOLUMN){
                 if(tekst[dane_stanowisko]=='\t'){for(int 안쪽순번=0;안쪽순번<너비값;안쪽순번++)bajt_dane(' ');}else if(tekst[dane_stanowisko]<32||tekst[dane_stanowisko]==127){bajt_dane('?');}else for(int 안쪽순번=dane_stanowisko;안쪽순번<Dalej_przesunąć;안쪽순번++)bajt_dane(tekst[안쪽순번]);그려진상태+=너비값;
             }kod_znaku+=너비값;dane_stanowisko=Dalej_przesunąć;
         }
@@ -45,7 +45,7 @@ static void 화면그리기(void){
     글내보내기("L");int wiersz_wejścia=1;for(int 순번=0;순번<INDEKS_WARTOŚĆ;순번++)if(tekst[순번]=='\n')wiersz_wejścia++;수치(wiersz_wejścia);글내보내기(" ");
     // A second status is printed only when it fits; command/message is ASCII.
     if(powiadomienie_SMS){int towar_ILE_LICZB=0;글내보내기(" | ");while(powiadomienie_SMS[towar_ILE_LICZB]&&towar_ILE_LICZB<20)bajt_dane(powiadomienie_SMS[towar_ILE_LICZB++]);}
-    Stan_OBRAZ=0;글내보내기("\033[0m");przenosić_WARTOŚĆ(WIERSZ_stanowisko+1,kolumna_stanowisko-왼쪽+1);글내보내기("\033[?25h");opróżnić();
+    Stan_OBRAZ=0;글내보내기("\033[0m");przenosić_WARTOŚĆ(WIERSZ_stanowisko+1,kolumna_stanowisko-lewy+1);글내보내기("\033[?25h");opróżnić();
 }
 static int 누름값(void){
     if(oczekujący_Klucz){int 셋째순번=oczekujący_Klucz;oczekujący_Klucz=0;return 셋째순번;}

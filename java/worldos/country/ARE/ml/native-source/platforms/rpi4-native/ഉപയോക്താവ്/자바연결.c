@@ -238,3 +238,28 @@ static uint32_t 바이트순서뒤집기(uint32_t 개수) { return (개수>>24)|
     for(മെഷീൻ_വാക്ക് 순번=0;순번<개수;순번++){unsigned പ്രതീകം_എന്_കോഡുചെയ്യല്=원본주소[순번+1];if(പ്രതീകം_എന്_കോഡുചെയ്യല്>=0xd800&&പ്രതീകം_എന്_കോഡുചെയ്യല്<=0xdbff&&순번+1<개수){unsigned 낮은값=원본주소[++순번+1];if(낮은값<0xdc00||낮은값>0xdfff)return (uint32_t)-22;പ്രതീകം_എന്_കോഡുചെയ്യല്=0x10000+((പ്രതീകം_എന്_കോഡുചെയ്യല്-0xd800)<<10)+낮은값-0xdc00;}if(항목수==127)return (uint32_t)-22;ഡാറ്റാ[항목수++]=പ്രതീകം_എന്_കോഡുചെയ്യല്;}
     return (uint32_t)사용자호출(21,ఐడెంటిఫయర్_മൂല്യം,(മെഷീൻ_വാക്ക്)ഡാറ്റാ,항목수,0,0,0);
 }
+
+extern __typeof__(ഉപകരണം_അടയ്ക്കുക) tool_close __attribute__((alias("ഉപകരണം_അടയ്ക്കുക")));
+extern __typeof__(ഉപകരണം_ആര്_ഗ്യുമെന്_റ്) tool_argument __attribute__((alias("ഉപകരണം_ആര്_ഗ്യുമെന്_റ്")));
+extern __typeof__(ഉപകരണം_കണക്റ്റ്) tool_connect __attribute__((alias("ഉപകരണം_കണക്റ്റ്")));
+extern __typeof__(ഉപകരണം_ഗ്രാഫിക്_സ്_കാക്കുക) tool_graphics_wait __attribute__((alias("ഉപകരണം_ഗ്രാഫിക്_സ്_കാക്കുക")));
+extern __typeof__(ഉപകരണം_തുറക്കുക) tool_open __attribute__((alias("ഉപകരണം_തുറക്കുക")));
+extern __typeof__(ഉപകരണം_ദൃശ്യ_പൊതുപ്രതലം) tool_gui __attribute__((alias("ഉപകരണം_ദൃശ്യ_പൊതുപ്രതലം")));
+extern __typeof__(ഉപകരണം_ദൃശ്യ_പൊതുപ്രതലം_ലിഖിതം) tool_gui_text __attribute__((alias("ഉപകരണം_ദൃശ്യ_പൊതുപ്രതലം_ലിഖിതം")));
+extern __typeof__(ഉപകരണം_പ്രതീകം) tool_character __attribute__((alias("ഉപകരണം_പ്രതീകം")));
+extern __typeof__(ഉപകരണം_റൈറ്റ്_ചെയ്യുക) tool_write __attribute__((alias("ഉപകരണം_റൈറ്റ്_ചെയ്യുക")));
+extern __typeof__(ഉപകരണം_റൈറ്റ്_ചെയ്യുക_బైట్) tool_write_byte __attribute__((alias("ഉപകരണം_റൈറ്റ്_ചെയ്യുക_బైట్")));
+extern __typeof__(ഉപകരണം_സ്ട്രീം) tool_stream __attribute__((alias("ഉപകരണം_സ്ട്രീം")));
+extern __typeof__(도구밀리초) tool_millis __attribute__((alias("도구밀리초")));
+extern __typeof__(도구바이트읽기) tool_read_byte __attribute__((alias("도구바이트읽기")));
+extern __typeof__(도구분류) tool_kind __attribute__((alias("도구분류")));
+extern __typeof__(도구사각형) tool_rectangle __attribute__((alias("도구사각형")));
+extern __typeof__(도구인수개수) tool_argc __attribute__((alias("도구인수개수")));
+extern __typeof__(도구읽기) tool_read __attribute__((alias("도구읽기")));
+extern __typeof__(도구전문받기) tool_udp_recv __attribute__((alias("도구전문받기")));
+extern __typeof__(도구전문보내기) tool_udp_send __attribute__((alias("도구전문보내기")));
+extern __typeof__(도구전문열기) tool_udp_open __attribute__((alias("도구전문열기")));
+extern __typeof__(도구전문접속번호) tool_udp_port __attribute__((alias("도구전문접속번호")));
+extern __typeof__(도구전문주소보내기) tool_udp_send_address __attribute__((alias("도구전문주소보내기")));
+extern __typeof__(도구출력) tool_print __attribute__((alias("도구출력")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

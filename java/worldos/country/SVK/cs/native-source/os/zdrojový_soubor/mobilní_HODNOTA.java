@@ -21,7 +21,7 @@ public final class mobilní_HODNOTA {
     public static native void Připravit_uživatel_program();
     public static native void uživatel_vymazat_Obsah();
     public static native int spustit_uživatel_program(int položka_ODKAZ, int operand_Štos_ODKAZ);
-    public static native int 밀리초();
+    public static native int milisekunda();
     public static native int 사용자남은밀리초();
     public static native int spustitelný_sada();
     public static native int spustitelný_sada_změnit_velikost();

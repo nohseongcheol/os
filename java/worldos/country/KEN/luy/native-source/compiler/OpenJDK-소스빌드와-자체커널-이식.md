@@ -22,8 +22,8 @@ OpenJDK는 Java 파일 묶음만으로 이루어져 있지 않다. HotSpot VM, J
 ## 소스 빌드 명령
 
 호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ 컴파일러·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux 라이브러리 빌드에는 X11·글꼴 등의
-개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
+kamaendeleo 헤더를 준비한다. Swing/AWT의 Linux 라이브러리 빌드에는 X11·글꼴 등의
+kamaendeleo 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
 cd /home/user/jkoros

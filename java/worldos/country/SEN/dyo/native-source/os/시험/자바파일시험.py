@@ -5,14 +5,14 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
-from 사용자통신시험 import 가상기계, 위치
+from 사용자통신시험 import 가상기계, baab
 from 자바시험 import 편집, 게스트파일
 
 def 실행():
     결과 = {}
-    원문 = (위치.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
+    원문 = (baab.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
     for 종류 in ('elf', 'iso'):
-        기계 = 가상기계(위치 / ('build/kernel.' + 종류), 종류, 망=False)
+        기계 = 가상기계(baab / ('build/kernel.' + 종류), 종류, 망=False)
         try:
             편집(기계, 'FileDemo.java', 원문)
             기계.명령('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
@@ -42,7 +42,7 @@ public class FileDemo {
         finally:
             기계.닫기()
         print('PASS:', 종류, '게스트 Java 파일 생성/이어쓰기/바이트/EOF/닫힘/실패/OpenJDK 교차 실행', flush=True)
-    (위치 / 'build/자바파일시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+    (baab / 'build/자바파일시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':
     실행()

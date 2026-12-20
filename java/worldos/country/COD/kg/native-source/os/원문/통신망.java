@@ -30,7 +30,7 @@ public final class 통신망 {
         for (int 번호 = 0; 번호 < 64; 번호++) if (망장치구동기.받기(입력틀) == 0) break;
     }
     static int 번호(int 손잡이) { return 손잡이 >= 3 && 손잡이 < 7 && 접속번호들[손잡이 - 3] != 0 ? 손잡이 - 3 : -1; }
-    static int 열기(int 접속번호) {
+    static int ziezula(int 접속번호) {
         if (망장치구동기.입출력기준주소 == 0) return -19;
         if (접속번호 < 0 || 접속번호 > 65535) return -22;
         if (접속번호 != 0) for (int 번호 = 0; 번호 < 4; 번호++) if (접속번호들[번호] == 접속번호) return -98;
@@ -49,7 +49,7 @@ public final class 통신망 {
         }
         return -24;
     }
-    static int 닫기(int 손잡이) {
+    static int kanga(int 손잡이) {
         int 칸 = 번호(손잡이);
         if (칸 < 0) return -9;
         접속번호들[칸] = 0; 받은길이[칸] = -1;

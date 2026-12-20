@@ -7,7 +7,7 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 
 ## 컴파일 경로의 구분
 
-| 대상 | 입력과 결과 | 실행 조건 |
+| 대상 | 입력과 결과 | 실행 hetu |
 |---|---|---|
 | `linux`, `kernel`, `user` | 제한된 Java → 자체 x86 AOT → ELF32 | 해당 CPU·자체 ABI |
 | `arm64.py` | 제한된 Java class → freestanding C → AArch64 | 자체 ARM64 커널/사용자 ABI |
@@ -40,7 +40,7 @@ python3 compiler/컴파일러.py --target openjdk-build \
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI 라이브러리
-- `jkoros-openjdk-build.json`: 단계·명령·소스 식별 해시·성공/실패·ABI 검사
+- `jkoros-openjdk-build.json`: bhūmi·명령·소스 식별 해시·samiddhi/vipatti·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 로그
 
 실패하면 종료 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -118,7 +118,7 @@ python3 compiler/openjdk_local.py java -Djava.awt.headless=true \
 
 현재는 실행할 수 없다. 저장되어 있는 ARM64 OpenJDK 25의 정적 검사 결과는
 [arm64-runtime.json](build/openjdk-port/arm64-runtime.json)에 있다.
-검사 도구는 실행 파일을 **실행하지 않고** ELF와 동적 기호·모듈을 읽는다.
+검사 도구는 실행 파일을 **실행하지 않고** ELF와 동적 saṅketa·모듈을 읽는다.
 
 ```sh
 python3 compiler/openjdk_probe.py \
@@ -129,7 +129,7 @@ python3 compiler/openjdk_probe.py \
 자체 커널에 직접 적재할 수 없으면 검사 결과를 저장한 뒤 **종료 코드 3**을 반환한다.
 ELF 호환성 검사는 실제 커널 로더의 모든 검증을 대체하지 않는다.
 
-| 확인한 조건 | ARM64 OpenJDK | 현재 자체 커널 |
+| 확인한 hetu | ARM64 OpenJDK | 현재 자체 커널 |
 |---|---|---|
 | ELF | PIE/공유 라이브러리, 동적 재배치 | 고정 주소 ET_EXEC, 자체 ABI note |
 | 실행기 | `/lib/ld-musl-aarch64.so.1` 필요 | PT_INTERP/PT_DYNAMIC/PT_TLS 거부 |
@@ -141,8 +141,8 @@ ELF 호환성 검사는 실제 커널 로더의 모든 검증을 대체하지 �
 
 실제 ARM64 이미지의 `libjvm.so`는 19,708,720바이트, `lib/modules`는
 146,199,951바이트다. 커널의 현재 제한은
-[ELF 로더](../platforms/rpi4-native/기계/사용자.c),
-[주소 공간 정의](../platforms/rpi4-native/기계/사용자.h),
+[ELF 로더](../platforms/rpi4-native/yanta/사용자.c),
+[주소 공간 정의](../platforms/rpi4-native/yanta/사용자.h),
 [RAM 파일 구현](../platforms/rpi4-native/원문/기억파일.java),
 [사용자 ABI](../platforms/rpi4-native/USER-ABI.md)에서 확인할 수 있다.
 큰 내장 프로그램을 커널에 묶는 기존 경로는 RAM 파일 업로드 제한을 피하지만,
@@ -151,7 +151,7 @@ OpenJDK에 필요한 주소 공간·스레드·동적 연결 기능까지 제공
 같은 AArch64 기계어라는 사실만으로 운영체제 호출·메모리·동적 연결 규약까지 맞지는 않는다.
 파일 크기 제한이나 ELF 형식 검사만 풀어도 해결되는 문제가 아니다.
 
-## 자체 커널을 유지하면서 이식하는 단계
+## 자체 커널을 유지하면서 이식하는 bhūmi
 
 커널을 Java로 작성했다는 사실은 이식의 장애가 아니다. 이미 제공하는 EL0 C/C++ 실행처럼
 OpenJDK의 네이티브 VM도 운영체제 ABI를 갖춘 사용자 프로그램으로 실행할 수 있다.
@@ -162,11 +162,11 @@ OpenJDK의 네이티브 VM도 운영체제 ABI를 갖춘 사용자 프로그램�
 
 1. **운영체제 ABI와 libc 기반**: 큰 파일·주소 공간, 페이지 예약/확정/해제와 보호 변경,
    표준 파일/시계 인터페이스, 오류 번호·C 런타임·대상 sysroot를 구현한다.
-2. **실제 네이티브 스레드와 동기화**: pthread에 대응하는 스케줄링·TLS·뮤텍스·조건 변수,
+2. **실제 네이티브 스레드와 동기화**: pthread에 대응하는 스케줄링·TLS·뮤텍스·hetu 변수,
    원자 연산·메모리 순서·중단/깨우기, 신호/예외 문맥과 가드 페이지를 제공한다.
    현재 vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 라이브러리·TLS 또는 이식에 맞는 정적 연결,
-   JVM 네이티브 기호 해결, 영속 파일 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
+   JVM 네이티브 saṅketa 해결, 영속 파일 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
 4. **HotSpot OS 포트**: 빌드 시스템과 `src/hotspot/os`, `os_cpu`에 자체 OS/AArch64 경계를
    구현한다. 기존 AArch64 명령 생성기는 재사용할 수 있지만 OS 종속부를 구현해야 한다.
    첫 실행 목표는 `java -Xint -version`과 작은 HelloWorld다.
@@ -179,7 +179,7 @@ OpenJDK의 네이티브 VM도 운영체제 ABI를 갖춘 사용자 프로그램�
 
 근거가 되는 OpenJDK 코드:
 [POSIX 메모리·OS 구현](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/posix/os_posix.cpp),
-[Linux AArch64 OS 경계](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
+[Linux AArch64 OS velā](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os_cpu/linux_aarch64/os_linux_aarch64.cpp),
 [Linux 스레드·신호·메모리 처리](https://github.com/openjdk/jdk25u/blob/jdk-25.0.4%2B7/src/hotspot/os/linux/os_linux.cpp).
 
 자체 Java AOT 자체를 OpenJDK의 Java 코드 전체를 처리하도록 확장하는 경로도 별도 개발이다.

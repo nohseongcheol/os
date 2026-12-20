@@ -17,37 +17,37 @@ class 가짜상자:
         self.가상기계들 = {}
         self.ବିଫଳତା_ମୂଲ୍ୟ = None
 
-    def __call__(self, 인수):
-        인수 = list(map(str, 인수))
-        self.명령들.append(인수)
-        if self.ବିଫଳତା_ମୂଲ୍ୟ == 인수[1] or (인수[0] == 'make' and self.ବିଫଳତା_ମୂଲ୍ୟ == 'make'):
+    def __call__(self, ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ):
+        ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ = list(map(str, ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ))
+        self.명령들.append(ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ)
+        if self.ବିଫଳତା_ମୂଲ୍ୟ == ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ[1] or (ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ[0] == 'make' and self.ବିଫଳତା_ମୂଲ୍ୟ == 'make'):
             self.ବିଫଳତା_ମୂଲ୍ୟ = None
             raise ମଡ୍ୟୁଲ୍_ମୂଲ୍ୟ.실행오류('시험용 ବିଫଳତା_ମୂଲ୍ୟ')
-        if 인수[0] == 'make':
+        if ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ[0] == 'make':
             ପଥ = self.ରୁଟ୍_ମୂଲ୍ୟ / 'os/build/kernel.iso'
             ପଥ.parent.mkdir(parents=True, exist_ok=True)
             ପଥ.write_bytes(b'fake-iso-for-launcher-test')
             return 'build complete\n'
-        କାମ = 인수[1]
+        କାମ = ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ[1]
         if କାମ == 'list':
             return '\n'.join('"{}" {{{}}}'.format(ମୂଲ୍ୟ['name'], ଅନୁକ୍ରମଣିକା) for ଅନୁକ୍ରମଣିକା, ମୂଲ୍ୟ in self.가상기계들.items())
         if କାମ == 'createvm':
-            ଅନୁକ୍ରମଣିକା, ନାମ = 인수[인수.index('--uuid') + 1], 인수[인수.index('--name') + 1]
+            ଅନୁକ୍ରମଣିକା, ନାମ = ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ[ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.index('--uuid') + 1], ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ[ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.index('--name') + 1]
             self.가상기계들[ଅନୁକ୍ରମଣିକା] = {'UUID': ଅନୁକ୍ରମଣିକା, 'name': ନାମ, 'VMState': 'poweroff',
                 'CfgFile': str(self.ରୁଟ୍_ମୂଲ୍ୟ / '.vbox/machines' / ନାମ / (ନାମ + '.vbox')), 'owner': None}
             return ''
-        ମେସିନ୍ = self.가상기계들[인수[2]]
+        ମେସିନ୍ = self.가상기계들[ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ[2]]
         if କାମ == 'showvminfo':
             return '\n'.join('{}={}'.format(json.dumps(ନାମ), json.dumps(ମୂଲ୍ୟ)) for ନାମ, ମୂଲ୍ୟ in ମେସିନ୍.items() if ନାମ != 'owner')
         if କାମ == 'getextradata': return 'Value: ' + ମେସିନ୍['owner'] if ମେସିନ୍['owner'] else 'No value set!'
-        if କାମ == 'setextradata': ମେସିନ୍['owner'] = 인수[4]
+        if କାମ == 'setextradata': ମେସିନ୍['owner'] = ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ[4]
         elif କାମ == 'storagectl': ମେସିନ୍['storagecontrollername0'] = 'JKOROS IDE'
-        elif କାମ == 'storageattach': ମେସିନ୍['JKOROS IDE-0-0'] = 인수[인수.index('--medium') + 1]
+        elif କାମ == 'storageattach': ମେସିନ୍['JKOROS IDE-0-0'] = ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ[ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ.index('--medium') + 1]
         elif କାମ == 'startvm': ମେସିନ୍['VMState'] = 'running'
         elif କାମ == 'controlvm':
-            assert 인수[3] == 'resume'
+            assert ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ[3] == 'resume'
             ମେସିନ୍['VMState'] = 'running'
-        elif କାମ != 'modifyvm': raise AssertionError(인수)
+        elif କାମ != 'modifyvm': raise AssertionError(ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ)
         return ''
 
 

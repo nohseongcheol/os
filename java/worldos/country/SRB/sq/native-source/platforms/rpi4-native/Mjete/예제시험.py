@@ -16,7 +16,7 @@ from 예제되돌림서버 import 되돌림서버
 from zbatoj_komandë import Project_rrënjë
 
 
-def test_언어(Gjuha,되돌림서버항목,llogaritje_të_dhëna):
+def test_Gjuha(Gjuha,되돌림서버항목,llogaritje_të_dhëna):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));skedar_transferim_numri_i_portës=임시자원.getsockname()[1]
     Proçes=subprocess.Popen(['python3',str(Project_rrënjë/'Mjete/zbatoj_komandë.py'),'--desktop','--network','--port','0','--ftp-port',str(skedar_transferim_numri_i_portës)],
@@ -107,13 +107,13 @@ def test_언어(Gjuha,되돌림서버항목,llogaritje_të_dhëna):
         elif Gjuha=='c':
             for Emër,전달값,예상결과 in [('출력','', 'C 출력: 안녕하세요 😀'),('Kartelë','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.UDP_portë),'C 네트워크 verifikoj: UDP 한글')]:
-                zbatoj_komandë('cc '+Emër+'예제.c -o zbatoj_komandë','Compiled native ARM64 ELF:')
+                zbatoj_komandë('cc '+Emër+'ibret.c -o zbatoj_komandë','Compiled native ARM64 ELF:')
                 zbatoj_komandë('./zbatoj_komandë'+전달값,예상결과)
             zbatoj_komandë('cc 그래픽예제.c -o zbatoj_komandë','Compiled native ARM64 ELF:');figura_komandë='./zbatoj_komandë'
         else:
             for Emër,전달값,예상결과 in [('출력','','PYTHON 출력: 안녕하세요 😀'),('Kartelë','',예상파일),
                     ('네트워크',' '+str(되돌림서버항목.UDP_portë),'PYTHON 네트워크 verifikoj: UDP 한글')]:
-                zbatoj_komandë('python '+Emër+'예제.py'+전달값,예상결과)
+                zbatoj_komandë('python '+Emër+'ibret.py'+전달값,예상결과)
             figura_komandë='python 그래픽예제.py'
         nis_vizatim=nis_OFFSET(figura_komandë)
         Teksti=수신하기('그림을 확인한 PAS_VALUE Enter를 누르세요.\r\n'.encode(),nis_vizatim)
@@ -130,7 +130,7 @@ def test_언어(Gjuha,되돌림서버항목,llogaritje_të_dhëna):
         assert 'exit 0' in 수신하기(b'jkoros-native> ',nis_vizatim)
         if Gjuha=='java':
             nis_dritare=nis_OFFSET('java 창예제')
-            수신하기('GUI 예제 Përgatit: 창예제'.encode(),nis_dritare)
+            수신하기('GUI ibret Përgatit: 창예제'.encode(),nis_dritare)
             def klik_VALUE(가로,Vertikal_pozicioni):
                 for Buton in (1,0):klient.sendall(struct.pack('>BBHH',5,Buton,가로,Vertikal_pozicioni))
             time.sleep(.3)
@@ -176,7 +176,7 @@ def Ekzekuto():
     try:
         with 되돌림서버() as 되돌림서버항목:
             for Gjuha in ('java','c','python'):
-                test_언어(Gjuha,되돌림서버항목,llogaritje_të_dhëna);miratim_raport['languages'].append(Gjuha)
+                test_Gjuha(Gjuha,되돌림서버항목,llogaritje_të_dhëna);miratim_raport['languages'].append(Gjuha)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert 되돌림서버항목.수신됨==[(kategori_VALUE,të_dhëna.encode()) for kategori_VALUE,të_dhëna in 예상결과],되돌림서버항목.수신됨
             miratim_raport['host_network_payloads']=[{'protocol':kategori_VALUE,'text':të_dhëna.decode()} for kategori_VALUE,të_dhëna in 되돌림서버항목.수신됨]

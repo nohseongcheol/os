@@ -20,7 +20,7 @@ class 한글입력시험(unittest.TestCase):
     def тип_област(자신, 누름열):
         for 누름값 in 누름열: 자신.отиснути_Кључ(ord(누름값))
 
-    def test_낱말(자신):
+    def test_реч(자신):
         for 누름열,예상결과 in [('gksrmf','한글'),('dkssudgktpdy','안녕하세요'),
                 ('rhk','과'),('rhos','괜'),('dml','의'),('rkqt','값'),
                 ('rkqtk','갑사'),('dkswdk','앉아'),('qkfrk','발가'),
@@ -34,7 +34,7 @@ class 한글입력시험(unittest.TestCase):
         자신.assertEqual(자신.Текст_бафер,'읽')
         for 예상결과 in ('일','이','ㅇ',''):
             자신.отиснути_Кључ(0xff08); 자신.assertEqual(자신.Текст_бафер,예상결과)
-        자신.тип_област('gksk'); 자신.assertEqual(자신.Текст_бафер,'하나')
+        자신.тип_област('gksk'); 자신.assertEqual(자신.Текст_бафер,'један')
         자신.отиснути_Кључ(0xff08); 자신.assertEqual(자신.Текст_бафер,'하ㄴ')
 
     def test_전환반복확정(자신):

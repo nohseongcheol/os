@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 पाळो_दिवचो_आदेश, अपेस_मोल/साधनसामुग्री_मोल 경계 시험."""
+"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 पाळो_दिवचो_आदेश, अपेस_मोल/साधनसामुग्री_मोल शीम 시험."""
 import argparse
 import hashlib
 import json

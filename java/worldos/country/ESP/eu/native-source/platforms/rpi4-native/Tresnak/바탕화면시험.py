@@ -61,7 +61,7 @@ def Exekutatu_2():
             까지('한글 읽'.encode(),Geruzak_balio); 까지(b'jkoros-native> ',Geruzak_balio)
             Geruzak_balio=len(대화기록); 글자입력('help ko\n')
             까지('한/영 gako_balio, Shift+Space 또는 F9'.encode(),Geruzak_balio); 까지(b'jkoros-native> ',Geruzak_balio)
-            Geruzak_balio=len(대화기록); 글자입력('clear\necho "VNC 한글 입력 😀"\n'); 까지('VNC 한글 입력 😀\r\n'.encode(),Geruzak_balio)
+            Geruzak_balio=len(대화기록); 글자입력('clear\necho "VNC 한글 Sarrera 😀"\n'); 까지('VNC 한글 Sarrera 😀\r\n'.encode(),Geruzak_balio)
             Geruzak_balio=len(대화기록); 누름값(0xffe3); 누름값(ord('u')); 누름값(ord('u'),False); 누름값(0xffe3,False); 글자입력('echo CONTROL_OK\n'); 까지(b'\r\nCONTROL_OK\r\n',Geruzak_balio)
             # A shared clipboard is not a paste command. Require explicit Ctrl+Shift+V.
             arbel_balio='echo "itsatsi_balio 완료"\n'.encode(); Geruzak_balio=len(대화기록)

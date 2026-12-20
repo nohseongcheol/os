@@ -38,7 +38,9 @@ def main():
             if re.search(r'_\d+$',symbol):collisions.append(key)
         languages[language]={'untranslated':missing,'role_review_pending':unchecked,'numeric_collision_suffixes':collisions,
             'native_review': 'pending','etymology_review':'pending','reviewed_roles':sum(r.get('implementation_role_review')=='checked' for r in rows.values()),
-            'verified_lexeme_history':proof['languages'].get(language,{}).get('verified_lexeme_history',[])}
+            'verified_lexeme_history':proof['languages'].get(language,{}).get('verified_lexeme_history',[])+[
+                {'lexeme':r['historical_stem'],'history':r['stem_origin'],'reference':r['references'][0]}
+                for r in rows.values() if 'historical_stem' in r]}
         for key in missing:pending.append((language,key,'translation-required'))
         for key in unchecked:pending.append((language,key,'implementation-context-and-language-review-required'))
     generated=json.loads((ROOT/'naming/generated-files.json').read_text());source_files=0

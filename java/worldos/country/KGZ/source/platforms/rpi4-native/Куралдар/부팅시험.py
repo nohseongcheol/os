@@ -51,12 +51,12 @@ def Жүргүзүү():
             with socket.socket(socket.AF_UNIX) as 화면접속자:
                 화면접속자.settimeout(5); 화면접속자.connect(str(Path(작업경로) / 'vnc.sock'))
                 def 정확한값(Өлчөмү):
-                    결과 = b''
-                    while len(결과) < Өлчөмү:
-                        조각 = 화면접속자.recv(Өлчөмү - len(결과))
+                    натыйжа = b''
+                    while len(натыйжа) < Өлчөмү:
+                        조각 = 화면접속자.recv(Өлчөмү - len(натыйжа))
                         if not 조각: raise AssertionError('VNC disconnected')
-                        결과 += 조각
-                    return 결과
+                        натыйжа += 조각
+                    return натыйжа
                 assert 정확한값(12) == b'RFB 003.008\n'
                 화면접속자.sendall(b'RFB 003.008\n')
                 assert 1 in 정확한값(정확한값(1)[0]); 화면접속자.sendall(b'\x01')
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             сырты('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             чийүү_жол = 출력결과 / 'java-framebuffer'; чийүү_жол.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(чийүү_жол), str(기준 / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(기준 / 'dist/jkoros-native-korean.jar'), '-d', str(чийүү_жол), str(기준 / '시험/Java/화면시험.java')])
             жүктөп_жөнөтүү_Файлдар('화면시험.class', (чийүү_жол / '화면시험.class').read_bytes())
-            сырты('java 화면시험', ['화면 клип 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            сырты('java 화면시험', ['экран клип 거부', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             сырты('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as керектөөчү:
                 керектөөчү.settimeout(10)

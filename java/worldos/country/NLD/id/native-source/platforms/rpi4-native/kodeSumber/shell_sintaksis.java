@@ -4,7 +4,7 @@ public final class shell_sintaksis {
     static int[] kodeSumber = new int[4 * 4096], 종류 = new int[4 * 128], jalankan = new int[4 * 128], 끝 = new int[4 * 128];
     static int[] variabel_nama = new int[16 * 32], variabel_data = new int[16 * 256], 이름길이 = new int[16], VALUE_panjang = new int[16];
     static int[] skrip_VALUE = new int[4 * 16384];
-    static int Status_VALUE, 깊이, 쓴수;
+    static int Status_VALUE, Kedalaman, 쓴수;
     static boolean 연결중, skrip_mengakhiri, ekstensi_kesalahan;
     static boolean nama_karakter(int kode_karakter) { return kode_karakter >= 'a' && kode_karakter <= 'z' || kode_karakter >= 'A' && kode_karakter <= 'Z' || kode_karakter == '_' || kode_karakter >= 128; }
     static boolean 이름뒤(int kode_karakter) { return nama_karakter(kode_karakter) || kode_karakter >= '0' && kode_karakter <= '9'; }
@@ -136,7 +136,7 @@ public final class shell_sintaksis {
                     PenafsirPerintah.token_COUNT = 0; 쓴수 = 0; ekstensi_kesalahan = false;
                     for (int Loop_INDEX = 읽는자리; Loop_INDEX < Berikutnya_posisi; Loop_INDEX++) {
                         int 자료종류 = 종류[중첩깊이 * 128 + Loop_INDEX];
-                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { galat("입력 전환이 겹쳤습니다"); return; } 입력쪽 = ++Loop_INDEX; } else { if (출력쪽 >= 0) { galat("keluaranTeks 전환이 겹쳤습니다"); return; } 출력쪽 = ++Loop_INDEX; 출력방식 = 자료종류; } continue; }
+                        if (자료종류 >= 5) { if (자료종류 == 7) { if (입력쪽 >= 0) { galat("Masukan 전환이 겹쳤습니다"); return; } 입력쪽 = ++Loop_INDEX; } else { if (출력쪽 >= 0) { galat("keluaranTeks 전환이 겹쳤습니다"); return; } 출력쪽 = ++Loop_INDEX; 출력방식 = 자료종류; } continue; }
                         if (PenafsirPerintah.token_COUNT == 32) { galat("인수가 너무 많습니다"); return; }
                         int argumen_INDEX = PenafsirPerintah.token_COUNT++; PenafsirPerintah.시작점[argumen_INDEX] = 쓴수;
                         if (!Kata_VALUE(Loop_INDEX, 중첩깊이)) return;
@@ -155,7 +155,7 @@ public final class shell_sintaksis {
                         if (입출력바꿈 == 0) 셸입출력.file_input = 처리값; else 셸입출력.file_output = 처리값;
                     }
                     셸입출력.Perbolehkan_interaktif = 중첩깊이 == 0 && 읽는자리 == 0 && Berikutnya_posisi == total_COUNT;
-                    깊이 = 중첩깊이; PenafsirPerintah.hasil = 0; Papan.입출력전환(1);
+                    Kedalaman = 중첩깊이; PenafsirPerintah.hasil = 0; Papan.입출력전환(1);
                     PenafsirPerintah.perintah();
                     Papan.terminal(3);
                     int 반환값 = PenafsirPerintah.hasil, Stream_kesalahan = 셸입출력.kegagalan_VALUE;
@@ -171,8 +171,8 @@ public final class shell_sintaksis {
         }
     }
     static void Jalankan_file() {
-        if (PenafsirPerintah.token_COUNT != 2 || 깊이 >= 3) { PenafsirPerintah.hasil = 2; 단말.Tulis("사용법: sh berkas (berlapis_VALUE 깊이 <= 3)\n"); return; }
-        int 중첩깊이 = 깊이 + 1, 처리값 = PenafsirPerintah.jalur(1); if (처리값 >= 0) 처리값 = BerkasMemori.Buka(0);
+        if (PenafsirPerintah.token_COUNT != 2 || Kedalaman >= 3) { PenafsirPerintah.hasil = 2; 단말.Tulis("사용법: sh berkas (berlapis_VALUE Kedalaman <= 3)\n"); return; }
+        int 중첩깊이 = Kedalaman + 1, 처리값 = PenafsirPerintah.jalur(1); if (처리값 >= 0) 처리값 = BerkasMemori.Buka(0);
         if (처리값 < 0) { PenafsirPerintah.galat(처리값); return; }
         int entri_COUNT = 0, byte_data;
         while ((byte_data = BerkasMemori.Baca(처리값)) != 256 && byte_data >= 0 && entri_COUNT < 16384) skrip_VALUE[중첩깊이 * 16384 + entri_COUNT++] = byte_data;
@@ -182,6 +182,6 @@ public final class shell_sintaksis {
             int 유효길이 = mengakhiri_posisi - 읽는자리; if (유효길이 > 0 && skrip_VALUE[중첩깊이 * 16384 + mengakhiri_posisi - 1] == 13) 유효길이--;
             Jalankan_perintah(skrip_VALUE, 중첩깊이 * 16384 + 읽는자리, 유효길이, 중첩깊이); 읽는자리 = mengakhiri_posisi + 1;
         }
-        PenafsirPerintah.hasil = Status_VALUE; skrip_mengakhiri = false; 깊이 = 중첩깊이 - 1;
+        PenafsirPerintah.hasil = Status_VALUE; skrip_mengakhiri = false; Kedalaman = 중첩깊이 - 1;
     }
 }

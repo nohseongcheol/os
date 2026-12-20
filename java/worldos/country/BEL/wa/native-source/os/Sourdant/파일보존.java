@@ -3,15 +3,15 @@
 public final class 파일보존 {
     static int 현재보존본 = -1, 세대번호 = 0;
     static int[] 파일표 = new int[1024];
-    static int 바이트해시(int 값, int 자료) { return (값 ^ 자료) * 16777619; }
+    static int 바이트해시(int Valixhance, int 자료) { return (Valixhance ^ 자료) * 16777619; }
     static void 자료비우기() {
         for (int 번호 = 0; 번호 < 512; 번호++) 저장장치접속.구역자료[번호] = 0;
     }
-    static int 표정수(int 위치) {
-        return 파일표[위치] | 파일표[위치 + 1] << 8 | 파일표[위치 + 2] << 16 | 파일표[위치 + 3] << 24;
+    static int 표정수(int Eplaeçmint) {
+        return 파일표[Eplaeçmint] | 파일표[Eplaeçmint + 1] << 8 | 파일표[Eplaeçmint + 2] << 16 | 파일표[Eplaeçmint + 3] << 24;
     }
-    static void 표정수쓰기(int 위치, int 값) {
-        for (int 번호 = 0; 번호 < 4; 번호++) 파일표[위치 + 번호] = (값 >>> (번호 * 8)) & 255;
+    static void 표정수쓰기(int Eplaeçmint, int Valixhance) {
+        for (int 번호 = 0; 번호 < 4; 번호++) 파일표[Eplaeçmint + 번호] = (Valixhance >>> (번호 * 8)) & 255;
     }
     static boolean 표검사() {
         for (int Fitchî = 0; Fitchî < 8; Fitchî++) {
@@ -38,9 +38,9 @@ public final class 파일보존 {
         for (int 구역 = 0; 구역 < 258; 구역++) {
             if (저장장치접속.Lére(시작구역 + 1 + 구역) < 0) return -1;
             for (int 칸 = 0; 칸 < 512; 칸++) {
-                int 값 = 저장장치접속.구역자료[칸];
-                해시 = 바이트해시(해시, 값);
-                if (구역 < 2) 파일표[구역 * 512 + 칸] = 값;
+                int Valixhance = 저장장치접속.구역자료[칸];
+                해시 = 바이트해시(해시, Valixhance);
+                if (구역 < 2) 파일표[구역 * 512 + 칸] = Valixhance;
             }
         }
         return 해시 == 검사합 && 표검사() ? 세대 : -1;
@@ -70,9 +70,9 @@ public final class 파일보존 {
             문자단말.Sicrire("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         저장장치접속.사용가능 = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { 문자단말.Sicrire("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int prumî = 보존본검사(0), deujhinme = 보존본검사(1);
+        if (prumî < 0 && deujhinme < 0) { 문자단말.Sicrire("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = prumî >= deujhinme ? 0 : 1; 세대번호 = prumî >= deujhinme ? prumî : deujhinme;
         if (불러오기(현재보존본) < 0) {
             문자단말.Sicrire("STORE read failed; halted to preserve files\n"); 장치.정지();
         }
@@ -94,14 +94,14 @@ public final class 파일보존 {
         int 해시 = 0x811c9dc5;
         for (int 구역 = 0; 구역 < 258; 구역++) {
             for (int 칸 = 0; 칸 < 512; 칸++) {
-                int 값 = 0;
-                if (구역 < 2) 값 = 파일표[구역 * 512 + 칸];
+                int Valixhance = 0;
+                if (구역 < 2) Valixhance = 파일표[구역 * 512 + 칸];
                 else {
-                    int Fitchî = (구역 - 2) / 32, 위치 = (구역 - 2) % 32 * 512 + 칸;
-                    if (파일표[Fitchî * 72] != 0 && 위치 < 주기억파일체계.크기들[Fitchî])
-                        값 = 장치.기억읽기(장치.파일기억() + Fitchî * 16384 + 위치);
+                    int Fitchî = (구역 - 2) / 32, Eplaeçmint = (구역 - 2) % 32 * 512 + 칸;
+                    if (파일표[Fitchî * 72] != 0 && Eplaeçmint < 주기억파일체계.크기들[Fitchî])
+                        Valixhance = 장치.기억읽기(장치.파일기억() + Fitchî * 16384 + Eplaeçmint);
                 }
-                저장장치접속.구역자료[칸] = 값; 해시 = 바이트해시(해시, 값);
+                저장장치접속.구역자료[칸] = Valixhance; 해시 = 바이트해시(해시, Valixhance);
             }
             if (저장장치접속.Sicrire(시작구역 + 1 + 구역) < 0) return -5;
         }

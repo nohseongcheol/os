@@ -12,7 +12,7 @@ import zipfile
 
 def კლასი_შენატანი_სახელი(path):
     """Read this_class, accepting all current constant-pool tags."""
-    from 컴파일러 import 자료읽기, 수정유티에프해독, 컴파일오류
+    from კომპილატორი import 자료읽기, 수정유티에프해독, 컴파일오류
     r = 자료읽기(Path(path).read_bytes())
     if r.수('I') != 0xcafebabe:
         raise 컴파일오류('Java კლასი_მნიშვნელობა 표식이 아님: ' + str(path))
@@ -33,7 +33,7 @@ def კლასი_შენატანი_სახელი(path):
         elif tag == 15:
             r.კითხვა(3)
         else:
-            raise 컴파일오류('알 수 없는 მუდმივა_მნიშვნელობა 종류: ' + str(tag))
+            raise 컴파일오류('알 수 없는 მუდმივა_მნიშვნელობა ტიპი: ' + str(tag))
         i += 1
     r.კითხვა(2)
     try:
@@ -52,7 +52,7 @@ def c문자열(text):
 
 
 def შექმნა_შენატანი(args):
-    from 컴파일러 import 컴파일오류
+    from კომპილატორი import 컴파일오류
     output = Path(args.output).absolute()
     if ':' in str(output):
         raise 컴파일오류('შესრულება_ბრძანება ფაილი 경로에는 Java კლასი_მნიშვნელობა გეზი 구분자인 콜론(:)을 사용할 수 없음')
@@ -86,7 +86,7 @@ def შექმნა_შენატანი(args):
         for i, p in enumerate(inputs + dependencies):
             if p.is_dir():
                 if p == output.parent or p in output.parents:
-                    raise 컴파일오류('출력 디렉터리를 포함한 입력 디렉터리는 사용할 수 없음')
+                    raise 컴파일오류('გამოტანა 디렉터리를 포함한 입력 디렉터리는 사용할 수 없음')
                 dest = lib / ('dependency-' + str(i))
                 shutil.copytree(str(p), str(dest), symlinks=False)
                 paths.append(str(dest.relative_to(app)))

@@ -17,8 +17,8 @@ void *memcpy(void *목적, const void *원본, size_t 바이트수) {
     return 목적;
 }
 void *memset(void *목적, int 값, size_t 바이트수) {
-    unsigned char *자료 = 목적;
-    for (size_t 칸 = 0; 칸 < 바이트수; 칸++) 자료[칸] = 값;
+    unsigned char *nheeghyn = 목적;
+    for (size_t 칸 = 0; 칸 < 바이트수; 칸++) nheeghyn[칸] = 값;
     return 목적;
 }
 int putchar(int 문자) { unsigned char 값 = 문자; return write(1, &값, 1) == 1 ? 값 : EOF; }

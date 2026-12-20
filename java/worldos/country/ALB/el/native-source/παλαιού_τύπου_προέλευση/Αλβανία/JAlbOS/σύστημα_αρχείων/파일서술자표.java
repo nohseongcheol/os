@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int μετακινώ_θέση(int Ευρετήριο, int 거리, int έργο_ρίζα) {
+    public int μετακινώ_θέση(int Ευρετήριο, int απομάκρυνση, int έργο_ρίζα) {
         서술자 καταχώρηση_τιμή = 서술자들.get(Integer.valueOf(Ευρετήριο));
         if (καταχώρηση_τιμή == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = φόντο_τιμή + 거리;
+        int 새위치 = φόντο_τιμή + απομάκρυνση;
         if (새위치 < 0) {
             return -22;
         }

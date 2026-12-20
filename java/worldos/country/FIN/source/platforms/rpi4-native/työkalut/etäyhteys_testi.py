@@ -49,8 +49,8 @@ def Suorita_2():
                     LOG_TIETUE.extend(data)
             säie_ARVO = threading.Thread(target=수집, daemon=True)
             säie_ARVO.start()
-            def odotustila(Word_SMS, 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def odotustila(Word_SMS, 처음=0, Rajattu_määrä=60):
+                끝 = time.monotonic() + Rajattu_määrä
                 while Word_SMS not in LOG_TIETUE[처음:]:
                     if time.monotonic()>끝 or prosessi_ARVO.poll() is not None:
                         raise AssertionError('Missing '+repr(Word_SMS)+'\n'+LOG_TIETUE[처음:].decode('utf-8','replace'))
@@ -105,8 +105,8 @@ def Suorita_2():
                 while näyttää_ARVO not in transkriptio:
                     if time.monotonic()>määräaika_ARVO or vuorovaikutteinen_istunto.poll() is not None:raise AssertionError('SSH interactive missing '+repr(näyttää_ARVO)+' '+repr(bytes(transkriptio)))
                     for merkintä_ARVO_962f286b,_ in valinta_ARVO.select(.1):
-                        조각=merkintä_ARVO_962f286b.fileobj.read(4096)
-                        if 조각:transkriptio.extend(조각)
+                        fragmentti=merkintä_ARVO_962f286b.fileobj.read(4096)
+                        if fragmentti:transkriptio.extend(fragmentti)
             try:
                 lukea_vuorovaikutteinen(b'shared native console')
                 vuorovaikutteinen_istunto.stdin.write(b'echo SSH_INTERACTIVE_PASS\r');vuorovaikutteinen_istunto.stdin.flush();lukea_vuorovaikutteinen(b'\r\nSSH_INTERACTIVE_PASS\r\n')
@@ -139,22 +139,22 @@ def Suorita_2():
             raportti_ARVO['checks'].append('VNC incorrect password rejected')
             Yhdistä,Tila_ARVO=화면인증(Asetukset['vnc_password']);assert Tila_ARVO==0
             with Yhdistä:
-                Yhdistä.sendall(b'\x01');alkutila=정확히(Yhdistä,24);너비,높이=struct.unpack('!HH',alkutila[:4]);Nimi=정확히(Yhdistä,struct.unpack('!I',alkutila[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Nimi
-                def 화면(증분=0):
-                    Yhdistä.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(Yhdistä,4);numero=struct.unpack('!H',머리[2:])[0];summa_ARVO=0
-                    piirustus_ARVO=bytearray(너비*높이*4)
+                Yhdistä.sendall(b'\x01');alkutila=정확히(Yhdistä,24);leveys,korkeus=struct.unpack('!HH',alkutila[:4]);Nimi=정확히(Yhdistä,struct.unpack('!I',alkutila[20:24])[0])
+                assert (leveys,korkeus)==(640,480) and b'jkoros native'==Nimi
+                def kuvaruutu(증분=0):
+                    Yhdistä.sendall(struct.pack('!BBHHHH',3,증분,0,0,leveys,korkeus));머리=정확히(Yhdistä,4);numero=struct.unpack('!H',머리[2:])[0];summa_ARVO=0
+                    piirustus_ARVO=bytearray(leveys*korkeus*4)
                     for _ in range(numero):
-                        x_koordinaatti,Y_koordinaatti,영역너비,영역높이,menetelmä_tila=struct.unpack('!HHHHi',정확히(Yhdistä,12));assert menetelmä_tila==0 and x_koordinaatti+영역너비<=너비 and Y_koordinaatti+영역높이<=높이
+                        x_koordinaatti,Y_koordinaatti,영역너비,영역높이,menetelmä_tila=struct.unpack('!HHHHi',정확히(Yhdistä,12));assert menetelmä_tila==0 and x_koordinaatti+영역너비<=leveys and Y_koordinaatti+영역높이<=korkeus
                         kuvapiste=정확히(Yhdistä,영역너비*영역높이*4);summa_ARVO+=len(kuvapiste)
-                        for syöterivi in range(영역높이):piirustus_ARVO[((Y_koordinaatti+syöterivi)*너비+x_koordinaatti)*4:((Y_koordinaatti+syöterivi)*너비+x_koordinaatti+영역너비)*4]=kuvapiste[syöterivi*영역너비*4:(syöterivi+1)*영역너비*4]
+                        for syöterivi in range(영역높이):piirustus_ARVO[((Y_koordinaatti+syöterivi)*leveys+x_koordinaatti)*4:((Y_koordinaatti+syöterivi)*leveys+x_koordinaatti+영역너비)*4]=kuvapiste[syöterivi*영역너비*4:(syöterivi+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(piirustus_ARVO),'raw','BGRX').save(str(tulostuspaikka/'native-vnc.png'))
+                        Image.frombytes('RGB',(leveys,korkeus),bytes(piirustus_ARVO),'raw','BGRX').save(str(tulostuspaikka/'native-vnc.png'))
                     return numero,summa_ARVO
-                numero,summa_ARVO=화면();assert numero>0 and summa_ARVO==너비*높이*4
+                numero,summa_ARVO=kuvaruutu();assert numero>0 and summa_ARVO==leveys*korkeus*4
                 raportti_ARVO['checks'].append('Native framebuffer RFB full update {} bytes'.format(summa_ARVO))
-                numero,summa_ARVO=화면(1);assert summa_ARVO<너비*높이*4
+                numero,summa_ARVO=kuvaruutu(1);assert summa_ARVO<leveys*korkeus*4
                 raportti_ARVO['checks'].append('RFB incremental update')
                 처음=len(LOG_TIETUE)
                 for merkki_ARVO in 'echo VNC_NATIVE_PASS\r':

@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import नेपाली.자바.*;
+import नेपाली.जावा.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -31,10 +31,10 @@ public class 통합시험 {
         रुजू_गर्नुहोस्(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("वैध_गर्नुहोस्"); }
         catch (IOException 예외) { रुजू_गर्नुहोस्(예외.getMessage().equals("वैध_गर्नुहोस्"), "EXCEPTION"); }
-        AtomicInteger 합 = new AtomicInteger();
-        Thread धागो_मान = 작업.चलाउनुहोस्("한글 धागो_मान", () -> 합.set(123));
+        AtomicInteger योगफल = new AtomicInteger();
+        Thread धागो_मान = 작업.चलाउनुहोस्("한글 धागो_मान", () -> योगफल.set(123));
         작업.기다리기(धागो_मान);
-        रुजू_गर्नुहोस्(합.get() == 123, "THREAD");
+        रुजू_गर्नुहोस्(योगफल.get() == 123, "THREAD");
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
         try (ServerSocket सर्भर_मान = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> जवाफ_दिनुहोस् = 일꾼.submit(() -> {
@@ -47,7 +47,7 @@ public class 통합시험 {
                     소켓.getOutputStream().write(मुख्य_पाठ);
                 } catch (IOException त्रुटि) { throw new UncheckedIOException(त्रुटि); }
             });
-            रुजू_गर्नुहोस्(통신.가져오기(URI.create("http://127.0.0.1:" + सर्भर_मान.getLocalPort()), Duration.ofSeconds(30)).body().equals(पाठ), "HTTP_TCP");
+            रुजू_गर्नुहोस्(सञ्चार.가져오기(URI.create("http://127.0.0.1:" + सर्भर_मान.getLocalPort()), Duration.ofSeconds(30)).body().equals(पाठ), "HTTP_TCP");
             जवाफ_दिनुहोस्.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         रुजू_गर्नुहोस्(new ProcessBuilder("/bin/echo", "प्रक्रिया_मान").start().waitFor() == 0, "PROCESS");
@@ -58,7 +58,7 @@ public class 통합시험 {
                 रुजू_गर्नुहोस्(फन्ट_मान.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea पाठ_बाकस = new JTextArea(पाठ);
                 पाठ_बाकस.setFont(फन्ट_मान);
-                JFrame सन्झ्याल = 화면.सन्झ्याल("그래픽 वैध_गर्नुहोस्", पाठ_बाकस, 800, 240);
+                JFrame सन्झ्याल = पर्दा.सन्झ्याल("그래픽 वैध_गर्नुहोस्", पाठ_बाकस, 800, 240);
                 BufferedImage चित्रकारी_मान = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = चित्रकारी_मान.createGraphics();
                 सन्झ्याल.paint(붓); 붓.dispose();

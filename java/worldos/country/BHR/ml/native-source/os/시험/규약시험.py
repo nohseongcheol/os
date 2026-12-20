@@ -27,8 +27,8 @@ def നടപ്പാക്കുക_കമാന്_ഡ്():
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            മെഷീൻ = അയഥാര്_ഥ_മെഷീൻ(സ്ഥാനം / ('build/kernel.' + 종류), 종류)
+        for ഗണം in ('elf', 'iso'):
+            മെഷീൻ = അയഥാര്_ഥ_മെഷീൻ(സ്ഥാനം / ('build/kernel.' + ഗണം), ഗണം)
             try:
                 for ആവര്_ത്തനം_മൂല്യം in range(2):
                     മെഷീൻ.ആജ്ഞ('run posixcheck check', ['POSIX FILE CHECK PASS', 'Korean identifiers and C ABI PASS', 'Exit: 0'])
@@ -42,8 +42,8 @@ def നടപ്പാക്കുക_കമാന്_ഡ്():
                 മെഷീൻ.ആജ്ഞ('javac Hello.java', ['Exit: 0'])
                 മെഷീൻ.ആജ്ഞ('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 മെഷീൻ.ആജ്ഞ('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                അളവ്[종류] = മെഷീൻ.ലോഗ്_രേഖ.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX ഫയല്/공유 സ്ഥാനം/삭제 수명/ഇമെയിൽ പരിരക്ഷിക്കുക_മൂല്യം/UDP/표준 입력/기존 Java', flush=True)
+                അളവ്[ഗണം] = മെഷീൻ.ലോഗ്_രേഖ.decode('utf-8', 'replace')
+                print('PASS:', ഗണം, 'POSIX ഫയല്/공유 സ്ഥാനം/삭제 수명/ഇമെയിൽ പരിരക്ഷിക്കുക_മൂല്യം/UDP/표준 ഇന്പുട്ട്/기존 Java', flush=True)
             finally:
                 മെഷീൻ.അടയ്ക്കു()
         assert b'posix-udp' in 받은자료 and b'truncate' in 받은자료 and b'' in 받은자료

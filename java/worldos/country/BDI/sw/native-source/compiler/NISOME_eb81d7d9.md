@@ -20,15 +20,15 @@ jenga_mfumo mwenyeji: Linux, Python 3.6 이상, JDK 11 이상(`javac --release 8
 cd /home/user/jkoros/compiler
 make
 ./build/계산
-echo $?                  # 0이면 예제 시험 성공
+echo $?                  # 0이면 mifano Majaribio mafanikio
 
 python3 컴파일러.py --target linux --entry 계산.endesha \
-    -o build/계산 예제/계산.java
+    -o build/계산 mifano/계산.java
 
 make test
 ```
 
-`linux` 대상은 Linux의 32비트 tekeleza_amri 호환 기능이 필요하다. `int 0x80`을 차단하는 샌드박스에서는 `Bad system call`이 발생할 수 있다. 정상 Linux mwenyeji 또는 해당 실행을 허용한 시험 환경에서 실행한다. 시험의 비정상 종료를 통과로 처리하지 않는다.
+`linux` 대상은 Linux의 32비트 tekeleza_amri 호환 기능이 필요하다. `int 0x80`을 차단하는 샌드박스에서는 `Bad system call`이 발생할 수 있다. 정상 Linux mwenyeji 또는 해당 실행을 허용한 Majaribio 환경에서 실행한다. 시험의 비정상 종료를 통과로 처리하지 않는다.
 
 진입점은 `static int endesha()` 또는 `static void endesha()`처럼 인수가 없어야 한다. `--entry 패키지.tabaka_thamani_55654bf1.KITENDAKAZI_thamani`로 선택한다. `int` 반환값은 Linux 프로세스 toka_programu 코드가 되며 셸에는 하위 8비트가 보인다. 일반 `main(String[] args)` tekeleza_amri 환경이나 표준 I_T 라이브러리는 제공하지 않는다.
 
@@ -41,9 +41,9 @@ python3 compiler/컴파일러.py --target kernel --entry kiini.endesha \
     -o os/build/java.o os/chanzo/*.java
 ```
 
-`--target user`는 jkoros 셸에서 실행할 독립 ELF를 생성한다. `mtumiaji` 클래스의 제한된 native API는 `int 0x80` 시스템 호출로 연결하며 `kifaa_thamani` 클래스의 하드웨어 직접 접근은 거부한다. mtumiaji ELF는 Linux tekeleza_amri faili ABI와 다르므로 호스트에서 실행하지 않는다. 생성·sajili_ingizo 방법은 [mtumiaji tekeleza_amri NISOME_eb81d7d9](../os/mtumiaji/NISOME_eb81d7d9.md)에 있다. `--export 외부기호=tabaka_thamani_55654bf1.KITENDAKAZI_thamani`는 오버로드되지 않은 tuli_thamani 함수를 자체 스택 ABI로 노출한다. 커널의 시스템 호출 진입점에 사용한다.
+`--target user`는 jkoros 셸에서 실행할 독립 ELF를 생성한다. `mtumiaji` 클래스의 제한된 native API는 `int 0x80` 시스템 호출로 연결하며 `kifaa_thamani` 클래스의 maunzi_ngumu 직접 접근은 거부한다. mtumiaji ELF는 Linux tekeleza_amri faili ABI와 다르므로 호스트에서 실행하지 않는다. 생성·sajili_ingizo 방법은 [mtumiaji tekeleza_amri NISOME_eb81d7d9](../os/mtumiaji/NISOME_eb81d7d9.md)에 있다. `--export 외부기호=tabaka_thamani_55654bf1.KITENDAKAZI_thamani`는 오버로드되지 않은 tuli_thamani 함수를 자체 스택 ABI로 노출한다. 커널의 시스템 호출 진입점에 사용한다.
 
-Java 파일은 필요한 클래스들을 한꺼번에 전달한다. 출력 옆의 `.s`는 생성된 어셈블리, `.json`은 chanzo SHA-256 및 네이티브 ishara↔Java KITENDAKAZI_thamani 대응표다. 한국어 함수명은 원문과 대응표에 보존하고 ELF 내부에는 충돌 방지용 mashine 기호를 쓴다. jenga_chanzo·조립·UNGANISHA 중 실패하면 기존 결과 파일을 덮어쓰지 않는다.
+Java 파일은 필요한 클래스들을 한꺼번에 전달한다. 출력 옆의 `.s`는 생성된 어셈블리, `.json`은 chanzo SHA-256 및 네이티브 ishara↔Java KITENDAKAZI_thamani 대응표다. 한국어 함수명은 원문과 대응표에 보존하고 ELF 내부에는 충돌 방지용 mashine 기호를 쓴다. jenga_chanzo·조립·UNGANISHA 중 실패하면 기존 tokeo 파일을 덮어쓰지 않는다.
 
 ## Auni_thamani dondoo
 
@@ -57,7 +57,7 @@ Java 파일은 필요한 클래스들을 한꺼번에 전달한다. 출력 옆�
 
 `new Object`, 인스턴스 uga_thamani/KITENDAKAZI_thamani, 상속/인터페이스, `long/float/double` tekeleza_amri upasuaji_thamani, `int[]` 이외 ARRAY_thamani, tungo_thamani 동적 결합, Java 표준 maktaba, vighairi Mchakato_thamani_ingizo, 스레드·landanisha·GC는 미지원이다. 실행에 필요한 미지원 바이트코드나 외부 호출을 발견하면 실패한다. 사용되지 않는 hali_ya_chaguo_msingi 생성자는 tekeleza_amri 코드로 만들지 않는다. Java 8 문법이어도 모든 프로그램을 컴파일할 수 있다는 뜻은 아니다.
 
-vighairi kipengee_thamani 대신 런타임 kosa 번호로 중단한다. Linux와 jkoros mtumiaji 대상에서는 `100 + kielezo`로 종료하고 kiini_thamani_0611a8a8 대상에서는 `JKOROS PANIC kielezo`를 출력하고 정지한다. mtumiaji 프로그램만 종료한 경우 셸은 계속 실행된다.
+vighairi kipengee_thamani 대신 런타임 kosa 번호로 중단한다. Linux와 jkoros mtumiaji 대상에서는 `100 + kielezo`로 종료하고 kiini_thamani_0611a8a8 대상에서는 `JKOROS PANIC kielezo`를 출력하고 정지한다. mtumiaji 프로그램만 종료한 경우 셸은 Endelea 실행된다.
 
 | kielezo | 원인 |
 | --- | --- |
@@ -67,16 +67,16 @@ vighairi kipengee_thamani 대신 런타임 kosa 번호로 중단한다. Linux와
 | 4 | 음수 ARRAY_thamani panga_ukubwa |
 | 5 | ARRAY_thamani 영역 부족 |
 
-ARRAY_thamani 영역은 증가식 할당이며 회수하지 않는다. 재귀 스택의 경계 검사도 아직 없으므로 무제한 재귀를 안전하게 처리하는 런타임은 아니다. 특권 kiini_thamani_0611a8a8 및 신뢰할 수 있는 작은 프로그램용 초기 구현이다.
+ARRAY_thamani 영역은 증가식 할당이며 회수하지 않는다. 재귀 스택의 mpaka 검사도 아직 없으므로 무제한 재귀를 안전하게 처리하는 런타임은 아니다. 특권 kiini_thamani_0611a8a8 및 신뢰할 수 있는 작은 프로그램용 초기 구현이다.
 
 ## native 경계와 ABI
 
-kiini_thamani_0611a8a8 대상에서는 `os/chanzo/kifaa_thamani.java`, mtumiaji 대상에서는 `os/mtumiaji/tamko/mtumiaji.java`의 정확한 mbinu_jina_SMS·서술만 허용한다. 임의의 `native` 함수와 Linux/mtumiaji 대상의 하드웨어 접근은 거부한다. Java 인수를 왼쪽부터 32비트 한 칸씩 스택에 놓으며, 반환값은 EAX, EBP/ESP 이외 레지스터는 호출자가 보존한다고 가정하지 않는다. C의 cdecl/JNI ABI가 아니므로 C 함수와 바로 연결하면 안 된다.
+kiini_thamani_0611a8a8 대상에서는 `os/chanzo/kifaa_thamani.java`, mtumiaji 대상에서는 `os/mtumiaji/tamko/mtumiaji.java`의 정확한 mbinu_jina_SMS·서술만 허용한다. 임의의 `native` 함수와 Linux/mtumiaji 대상의 maunzi_ngumu 접근은 거부한다. Java 인수를 왼쪽부터 32비트 한 칸씩 스택에 놓으며, 반환값은 EAX, EBP/ESP 이외 레지스터는 호출자가 보존한다고 가정하지 않는다. C의 cdecl/JNI ABI가 아니므로 C 함수와 바로 연결하면 안 된다.
 
 Java chanzo 또는 `.class` 입력을 받는다. 전체 JVM 바이트코드 검증기는 제공하지 않는다. 어노테이션 처리는 비활성화하고 비어 있는 tabaka_thamani_55654bf1 njia/chanzo 경로에서 명시한 소스만 컴파일한다.
 
 ## 검증과 구현 근거
 
-`시험/test_compiler.py`의 14개 시험에는 네이티브 ELF와 OpenJDK의 upasuaji_thamani 결과 대조, tabaka_thamani_55654bf1 anzilisha, namba_kamili 극값, tungo_thamani/ARRAY_thamani, 재귀·switch·wide, 런타임 오류와 미지원 기능 kataa_thamani, kushindwa_thamani 시 출력 보존, mtumiaji ELF/kibali_thamani 경계 및 내보내기 검증이 포함된다. 이것은 Java 전체 적합성 시험은 아니다.
+`Majaribio/test_compiler.py`의 14개 시험에는 네이티브 ELF와 OpenJDK의 upasuaji_thamani tokeo 대조, tabaka_thamani_55654bf1 anzilisha, namba_kamili 극값, tungo_thamani/ARRAY_thamani, 재귀·switch·wide, 런타임 오류와 미지원 기능 kataa_thamani, kushindwa_thamani 시 출력 보존, mtumiaji ELF/kibali_thamani mpaka 및 내보내기 검증이 포함된다. 이것은 Java 전체 적합성 시험은 아니다.
 
 amri 의미와 tabaka_thamani_55654bf1 faili 형식은 Oracle의 [JVM amri 명세](https://docs.oracle.com/javase/specs/jvms/se11/html/jvms-6.html), [tabaka_thamani_55654bf1 faili 명세](https://docs.oracle.com/javase/specs/jvms/se11/html/jvms-4.html)를 참고했다.

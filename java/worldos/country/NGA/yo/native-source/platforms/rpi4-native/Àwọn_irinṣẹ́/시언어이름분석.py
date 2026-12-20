@@ -8,7 +8,7 @@ from pathlib import Path
 기준 = Path(__file__).resolve().parents[1]
 구현 = 씨.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
 class fọ́nrán_iye(씨.Structure): _fields_ = [('détà',씨.c_void_p),('ṣàfihàn_iye',씨.c_uint)]
-class kọ́sọ̀_iye(씨.Structure): _fields_ = [('종류',씨.c_uint),('보조',씨.c_int),('détà',씨.c_void_p*3)]
+class kọ́sọ̀_iye(씨.Structure): _fields_ = [('ẹka',씨.c_uint),('보조',씨.c_int),('détà',씨.c_void_p*3)]
 class 위치(씨.Structure): _fields_ = [('détà',씨.c_void_p*2),('Ìtayọ_iye',씨.c_uint)]
 def ÀKÀNṢEFỌMÚLÀ_iye(Orúkọ, 반환, *인수):
     ìgbéwọlé_iye = getattr(구현, Orúkọ); ìgbéwọlé_iye.restype = 반환; ìgbéwọlé_iye.argtypes = list(인수); return ìgbéwọlé_iye
@@ -43,7 +43,7 @@ def 자리(ìgbéwọlé_iye):
 def ṣiṣẹ́_àṣẹ():
     색인 = 생성(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # 번역기.c는 자체 선언 없이 TinyCC 외부 단일 Aṣàtúmọ̀_èdè_orísun 단위만 포함한다.
-    # 외부 선언을 자체 이름으로 세지 않으며, gangan_détà 빌드에서는 계속 컴파일한다.
+    # 외부 선언을 자체 이름으로 세지 않으며, gangan_détà 빌드에서는 Tẹ̀_síwájú 컴파일한다.
     소유파일 = {str(ọ̀nà.resolve()) for ọ̀nà in 기준.rglob('*') if ọ̀nà.suffix in ('.c','.h','.cpp','.inc')
               and not set(ọ̀nà.relative_to(기준).parts)&{'build','dist','vendor','__pycache__'}
               and ọ̀nà.relative_to(기준).as_posix() != '시언어번역기/번역기.c'}
@@ -74,12 +74,12 @@ def ṣiṣẹ́_àṣẹ():
         @방문형
         def 살피기(ìgbéwọlé_iye,부모,détà):
             Fáìlì,Ìtayọ_iye,ìlà = 자리(ìgbéwọlé_iye)
-            if Fáìlì not in 소유파일: return 2 if ìgbéwọlé_iye.종류==300 else 1
+            if Fáìlì not in 소유파일: return 2 if ìgbéwọlé_iye.ẹka==300 else 1
             낱말 = SMS(이름얻기(ìgbéwọlé_iye))
             if not 낱말 or any(ord(ẹyọ_ọ̀rọ̀_iye)>127 for ẹyọ_ọ̀rọ̀_iye in 낱말): return 2
-            if ìgbéwọlé_iye.종류 in (2,3,4,5,6,7,8,9,10,20,21,501):
+            if ìgbéwọlé_iye.ẹka in (2,3,4,5,6,7,8,9,10,20,21,501):
                 Ọ̀TỌ̀_iye = SMS(Ọ̀TỌ̀_orúkọ(ìgbéwọlé_iye)) or Fáìlì+':'+str(Ìtayọ_iye)
-                선언들[Ọ̀TỌ̀_iye] = {'Fáìlì':Fáìlì,'Ìtayọ_iye':Ìtayọ_iye,'줄':ìlà,'종류':ìgbéwọlé_iye.종류,'Orúkọ':낱말,'Darapọ̀':연결종류(ìgbéwọlé_iye)}
+                선언들[Ọ̀TỌ̀_iye] = {'Fáìlì':Fáìlì,'Ìtayọ_iye':Ìtayọ_iye,'줄':ìlà,'ẹka':ìgbéwọlé_iye.ẹka,'Orúkọ':낱말,'Darapọ̀':연결종류(ìgbéwọlé_iye)}
                 참조들.append((Fáìlì,Ìtayọ_iye,낱말,Ọ̀TỌ̀_iye))
             else:
                 Ìtọ́ka = 참조얻기(ìgbéwọlé_iye)

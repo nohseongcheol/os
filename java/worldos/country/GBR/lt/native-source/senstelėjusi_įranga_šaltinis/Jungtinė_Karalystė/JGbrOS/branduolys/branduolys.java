@@ -3,7 +3,7 @@ package Jungtinė_Karalystė.JGbrOS.branduolys;
 
 import Jungtinė_Karalystė.JGbrOS.atmintis_sritis.기억공간관리자;
 import Jungtinė_Karalystė.JGbrOS.atmintis_sritis.쪽관리자;
-import Jungtinė_Karalystė.JGbrOS.입력.입력관리자;
+import Jungtinė_Karalystė.JGbrOS.Įvesti.입력관리자;
 import Jungtinė_Karalystė.JGbrOS.작업.Procesas_VALUE;
 import Jungtinė_Karalystė.JGbrOS.작업.planuotojas;
 import Jungtinė_Karalystė.JGbrOS.체계호출.체계호출;

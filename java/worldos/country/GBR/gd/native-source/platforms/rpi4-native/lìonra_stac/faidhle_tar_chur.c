@@ -68,17 +68,17 @@ static void Ullaich_de_làimh_ceangal(int 확장여부) {
     if (수행작업) { freagair("450 Transfer in progress\r\n"); return; }
     Stad_tar_chur(); de_làimh_ceangal = 통신끝점만들기(1);
     if (de_làimh_ceangal >= 0) 통신주소재사용(de_làimh_ceangal);
-    unsigned 접속번호 = 50000 + 다음접속번호++ % 8;
-    if (de_làimh_ceangal < 0 || 망주소묶기(de_làimh_ceangal, 망상태읽기(0,0), 접속번호) || 연결기다리기(de_làimh_ceangal)) {
+    unsigned Àireamh_a_phuirt = 50000 + 다음접속번호++ % 8;
+    if (de_làimh_ceangal < 0 || 망주소묶기(de_làimh_ceangal, 망상태읽기(0,0), Àireamh_a_phuirt) || 연결기다리기(de_làimh_ceangal)) {
         Stad_tar_chur(); freagair("425 Cannot open passive listener\r\n"); return;
     }
     char 응답자료[96]; const char *앞부분 = 확장여부 ? "229 Entering Extended Passive Mode (|||" : "227 Entering Passive Mode (";
     unsigned nì_COUNT = strlen(앞부분); memcpy(응답자료, 앞부분, nì_COUNT);
-    if (확장여부) { 수치(접속번호, 응답자료, &nì_COUNT); 응답자료[nì_COUNT++] = '|'; }
+    if (확장여부) { 수치(Àireamh_a_phuirt, 응답자료, &nì_COUNT); 응답자료[nì_COUNT++] = '|'; }
     else {
         uint32_t ADDRESS=망상태읽기(0,0);
         for (int suidhich_INDEX=24;suidhich_INDEX>=0;suidhich_INDEX-=8) { 수치((ADDRESS>>suidhich_INDEX)&255,응답자료,&nì_COUNT);응답자료[nì_COUNT++]=','; }
-        수치(접속번호 / 256, 응답자료, &nì_COUNT); 응답자료[nì_COUNT++] = ','; 수치(접속번호 % 256, 응답자료, &nì_COUNT);
+        수치(Àireamh_a_phuirt / 256, 응답자료, &nì_COUNT); 응답자료[nì_COUNT++] = ','; 수치(Àireamh_a_phuirt % 256, 응답자료, &nì_COUNT);
     }
     응답자료[nì_COUNT++] = ')'; 응답자료[nì_COUNT++] = '\r'; 응답자료[nì_COUNT++] = '\n'; 응답자료[nì_COUNT] = 0; freagair(응답자료);
 }
@@ -177,3 +177,6 @@ void 파일전송살피기(void) {
     }
     if (응답전송량 == freagair_atharraich_am_meud) { freagair_atharraich_am_meud = 응답전송량 = 0; if (fàg_an_seo_ap) dì_cheangail(); }
 }
+
+extern __typeof__(faidhle_tar_chur_smachd) ftp_control __attribute__((alias("faidhle_tar_chur_smachd")));
+extern __typeof__(파일전송살피기) ftp_poll __attribute__((alias("파일전송살피기")));

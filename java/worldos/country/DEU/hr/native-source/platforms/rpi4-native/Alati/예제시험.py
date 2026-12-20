@@ -16,7 +16,7 @@ from 예제되돌림서버 import eho_Poslužitelji
 from Izvrši_naredba import akcija_korijen
 
 
-def test_언어(Jezik,eho_server_unos,KR_podaci):
+def test_Jezik(Jezik,eho_server_unos,KR_podaci):
     with socket.socket() as 임시자원:
         임시자원.bind(('127.0.0.1',0));prijenos_datoteka_broj_priključka=임시자원.getsockname()[1]
     Proces=subprocess.Popen(['python3',str(akcija_korijen/'Alati/Izvrši_naredba.py'),'--desktop','--network','--port','0','--ftp-port',str(prijenos_datoteka_broj_priključka)],
@@ -102,18 +102,18 @@ def test_언어(Jezik,eho_server_unos,KR_podaci):
         if Jezik=='java':
             Izvrši_naredba('javac PrimjerIspisa.java','Compiled:');Izvrši_naredba('java PrimjerIspisa','JAVA Izlaz: 안녕하세요 😀')
             Izvrši_naredba('javac PrimjerDatoteke.java','Compiled:');Izvrši_naredba('java PrimjerDatoteke',예상파일)
-            Izvrši_naredba('java PrimjerMreže {} {}'.format(eho_server_unos.TCP_prebaciti,eho_server_unos.UDP_prebaciti),'JAVA 네트워크 provjeriti: TCP UDP 한글')
+            Izvrši_naredba('java PrimjerMreže {} {}'.format(eho_server_unos.TCP_prebaciti,eho_server_unos.UDP_prebaciti),'JAVA sustav provjeriti: TCP UDP 한글')
             grafika_naredba='java PrimjerCrtanja'
         elif Jezik=='c':
             for Ime,전달값,예상결과 in [('Izlaz','', 'C Izlaz: 안녕하세요 😀'),('Datoteka','',예상파일),
-                    ('네트워크',' '+str(eho_server_unos.UDP_prebaciti),'C 네트워크 provjeriti: UDP 한글')]:
-                Izvrši_naredba('cc '+Ime+'예제.c -o Izvrši_naredba','Compiled native ARM64 ELF:')
+                    ('sustav',' '+str(eho_server_unos.UDP_prebaciti),'C sustav provjeriti: UDP 한글')]:
+                Izvrši_naredba('cc '+Ime+'Primjeri.c -o Izvrši_naredba','Compiled native ARM64 ELF:')
                 Izvrši_naredba('./Izvrši_naredba'+전달값,예상결과)
             Izvrši_naredba('cc PrimjerCrtanja.c -o Izvrši_naredba','Compiled native ARM64 ELF:');grafika_naredba='./Izvrši_naredba'
         else:
             for Ime,전달값,예상결과 in [('Izlaz','','PYTHON Izlaz: 안녕하세요 😀'),('Datoteka','',예상파일),
-                    ('네트워크',' '+str(eho_server_unos.UDP_prebaciti),'PYTHON 네트워크 provjeriti: UDP 한글')]:
-                Izvrši_naredba('python '+Ime+'예제.py'+전달값,예상결과)
+                    ('sustav',' '+str(eho_server_unos.UDP_prebaciti),'PYTHON sustav provjeriti: UDP 한글')]:
+                Izvrši_naredba('python '+Ime+'Primjeri.py'+전달값,예상결과)
             grafika_naredba='python PrimjerCrtanja.py'
         START_crtež=START_pomak(grafika_naredba)
         Tekst=primiti_poruka('그림을 확인한 TRAG_VALUE Enter를 누르세요.\r\n'.encode(),START_crtež)
@@ -130,7 +130,7 @@ def test_언어(Jezik,eho_server_unos,KR_podaci):
         assert 'exit 0' in primiti_poruka(b'jkoros-native> ',START_crtež)
         if Jezik=='java':
             START_prozor=START_pomak('java PrimjerProzora')
-            primiti_poruka('GUI 예제 Pripremi: PrimjerProzora'.encode(),START_prozor)
+            primiti_poruka('GUI Primjeri Pripremi: PrimjerProzora'.encode(),START_prozor)
             def klik_VALUE(가로,Okomito_položaj):
                 for gumb in (1,0):klijent.sendall(struct.pack('>BBHH',5,gumb,가로,Okomito_položaj))
             time.sleep(.3)
@@ -176,7 +176,7 @@ def Pokreni():
     try:
         with eho_Poslužitelji() as eho_server_unos:
             for Jezik in ('java','c','python'):
-                test_언어(Jezik,eho_server_unos,KR_podaci);provjera_izvješće['languages'].append(Jezik)
+                test_Jezik(Jezik,eho_server_unos,KR_podaci);provjera_izvješće['languages'].append(Jezik)
             예상결과=[('tcp','JAVA TCP 한글\n'),('udp','JAVA UDP 한글'),('udp','C UDP 한글'),('udp','PYTHON UDP 한글')]
             assert eho_server_unos.수신됨==[(područje_VALUE,podaci.encode()) for područje_VALUE,podaci in 예상결과],eho_server_unos.수신됨
             provjera_izvješće['host_network_payloads']=[{'protocol':područje_VALUE,'text':podaci.decode()} for područje_VALUE,podaci in eho_server_unos.수신됨]

@@ -34,7 +34,7 @@ def সঞ্চালন():
             기다리기(b'jkoros-native> ',0)
             শ্বেল('terminal');হেণ্ডেল_ইভেণ্ট(.3)
             শ্বেল('mkdir first; cd first; export NAME=one')
-            ই_মেইল_কৰক('vi 첫째.py\n'.encode(),b'NORMAL')
+            ই_মেইল_কৰক('vi পহিলা.py\n'.encode(),b'NORMAL')
             ই_মেইল_কৰক('i값 = 21\nprint(মান * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             অন্ত_কৰক_অফছেট=time.monotonic()+3
@@ -42,22 +42,22 @@ def সঞ্চালন():
             ই_মেইল_কৰক(চমুপথ_মান(1),b'TERMINAL FOCUS 2');হেণ্ডেল_ইভেণ্ট(.2)
             assert b'/\r\n' in শ্বেল('pwd')
             শ্বেল('export NAME=two')
-            ই_মেইল_কৰক('vi 둘째.txt\n'.encode(),b'NORMAL')
+            ই_মেইল_কৰক('vi দ্বিতীয়.txt\n'.encode(),b'NORMAL')
             ই_মেইল_কৰক('i두 번째 উইণ্ড\n'.encode(),b'INSERT')
             ই_মেইল_কৰক(ক্লিক_কৰক_বুটাম(180,12),b'TERMINAL FOCUS 1');হেণ্ডেল_ইভেণ্ট(.2)
             আদেশ_মোড();ই_মেইল_কৰক(b':wq\r')
             assert b'one:/first' in শ্বেল('echo "$NAME:$PWD"')
-            assert 'মান = 21\r\nprint(মান * 2)'.encode() in শ্বেল('cat 첫째.py')
-            পৰিমাপ=শ্বেল('python 첫째.py');assert b'42\r\n' in পৰিমাপ,পৰিমাপ
+            assert 'মান = 21\r\nprint(মান * 2)'.encode() in শ্বেল('cat পহিলা.py')
+            পৰিমাপ=শ্বেল('python পহিলা.py');assert b'42\r\n' in পৰিমাপ,পৰিমাপ
             # Close the first shell with its actual title-bar X; second editor resumes.
             ই_মেইল_কৰক(ক্লিক_কৰক_বুটাম(560,63),b'TERMINAL FOCUS 2');হেণ্ডেল_ইভেণ্ট(.2)
             আদেশ_মোড();ই_মেইল_কৰক(b':wq\r')
             assert b'two:/' in শ্বেল('echo "$NAME:$PWD"')
-            assert '두 번째 উইণ্ড'.encode() in শ্বেল('cat 둘째.txt')
+            assert '두 번째 উইণ্ড'.encode() in শ্বেল('cat দ্বিতীয়.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            ই_মেইল_কৰক('vi 둘째.txt\n'.encode(),b'NORMAL');ই_মেইল_কৰক(b'xu',b'NORMAL')
+            ই_মেইল_কৰক('vi দ্বিতীয়.txt\n'.encode(),b'NORMAL');ই_মেইল_কৰক(b'xu',b'NORMAL')
             ই_মেইল_কৰক(b'iX',b'INSERT');আদেশ_মোড();ই_মেইল_কৰক(b':q\r',b'Unsaved')
-            ই_মেইল_কৰক(b':q!\r');assert '두 번째 উইণ্ড'.encode() in শ্বেল('cat 둘째.txt')
+            ই_মেইল_কৰক(b':q!\r');assert '두 번째 উইণ্ড'.encode() in শ্বেল('cat দ্বিতীয়.txt')
             ই_মেইল_কৰক(চমুপথ_মান(1),b'TERMINAL FOCUS 1');হেণ্ডেল_ইভেণ্ট(.2)
             ই_মেইল_কৰক(চমুপথ_মান(1),b'TERMINAL FOCUS 3');হেণ্ডেল_ইভেণ্ট(.2)
             ই_মেইল_কৰক(চমুপথ_মান(1),b'TERMINAL FOCUS 4');হেণ্ডেল_ইভেণ্ট(.2)

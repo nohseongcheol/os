@@ -8,7 +8,7 @@ import java.util.Map;
 public final class 통신망계층 {
     @FunctionalInterface
     public interface 자료처리기 {
-        void 처리(byte[] 자료, int Executar_2, int 길이);
+        void 처리(byte[] 자료, int Executar_2, int longor);
     }
 
     private final Map<Integer, 자료처리기> 이더넷처리기 = new HashMap<Integer, 자료처리기>();

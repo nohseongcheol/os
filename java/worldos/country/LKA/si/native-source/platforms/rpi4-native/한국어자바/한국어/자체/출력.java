@@ -5,5 +5,5 @@ public final class 출력 {
     private 출력() {}
     public static void ලිවීම(String පෙළ) { System.out.print(පෙළ); }
     public static void ලියන්න_පේළිය(String පෙළ) { System.out.println(පෙළ); }
-    public static void 수쓰기(int 수) { System.out.println(수); }
+    public static void 수쓰기(int අංක) { System.out.println(අංක); }
 }

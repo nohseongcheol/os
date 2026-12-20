@@ -156,7 +156,7 @@ def 보호커널(mooftordu_njaru):
     for innde, keɓe in 변형들.items():
         fiilde = mooftordu_njaru / (innde + '.elf'); fiilde.write_bytes(keɓe)
         항목들.append(innde + '=' + str(fiilde))
-    subprocess.run([sys.executable, str(위치 / '도구/묶기.py'), '-o', str(mooftordu_njaru / 'apps.bin')] + 항목들, check=True)
+    subprocess.run([sys.executable, str(위치 / 'Kuuruɗum/묶기.py'), '-o', str(mooftordu_njaru / 'apps.bin')] + 항목들, check=True)
     sewnde = mooftordu_njaru / 'apps.s'
     sewnde.write_text('.section .rodata.apps,"a"\n.globl app_blob_start,app_blob_end\napp_blob_start:\n.incbin "' +
                    str(mooftordu_njaru / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')

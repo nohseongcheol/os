@@ -31,7 +31,7 @@ def затвердити_шлях(Назва, інсталяція_шлях=True
     if '\\' in Назва or any(ord(символ_значення_068c2631) < 32 or ord(символ_значення_068c2631) == 127 for символ_значення_068c2631 in Назва):
         raise ValueError('잘못된 набір шлях 문자')
     if інсталяція_шлях and (len(('/lib/' + Назва).encode()) > 63 or Назва in ('українська.py', 'набір.py')):
-        raise ValueError('набір шлях 제한 또는 стандартне_значення бібліотека 충돌: ' + Назва)
+        raise ValueError('набір шлях Обмеження 또는 стандартне_значення бібліотека 충돌: ' + Назва)
     return Назва
 
 
@@ -43,7 +43,7 @@ def розпакувати(Файл_запис_ім_я, дані, Назва, в
         if шлях in 파일들:
             raise ValueError('중복 набір шлях: ' + шлях)
         if len(Вміст_значення) > 16384:
-            raise ValueError('파일당 16 KiB 제한 초과: ' + шлях)
+            raise ValueError('파일당 16 KiB Обмеження 초과: ' + шлях)
         Вміст_значення.decode('utf-8')
         파일들[шлях] = Вміст_значення
         if len(파일들) > 16 or sum(map(len, 파일들.values())) > 65536:
@@ -52,7 +52,7 @@ def розпакувати(Файл_запис_ім_я, дані, Назва, в
         with zipfile.ZipFile(io.BytesIO(дані)) as набір:
             항목들 = набір.infolist()
             if len(항목들) > 256 or sum(запис_значення_962f286b.file_size for запис_значення_962f286b in 항목들) > 1048576:
-                raise ValueError('Архів_значення випуск_місце Розмір 제한 초과')
+                raise ValueError('Архів_значення випуск_місце Розмір Обмеження 초과')
             контракт_список = [запис_значення_962f286b for запис_значення_962f286b in 항목들 if запис_значення_962f286b.filename.endswith('.dist-info/WHEEL')]
             if len(контракт_список) != 1:
                 raise ValueError('wheel контракт_значення 명세가 필요합니다.')
@@ -63,7 +63,7 @@ def розпакувати(Файл_запис_ім_я, дані, Назва, в
                 шлях = запис_значення_962f286b.filename.rstrip('/')
                 затвердити_шлях(шлях, False)
                 if (запис_значення_962f286b.external_attr >> 16) & 0o170000 == 0o120000:
-                    raise ValueError('심볼릭 링크는 설치할 수 없습니다.')
+                    raise ValueError('심볼릭 링크는 설치할 числівник 없습니다.')
                 if запис_значення_962f286b.filename.endswith('/'):
                     continue
                 if '.dist-info/' in шлях:
@@ -83,7 +83,7 @@ def розпакувати(Файл_запис_ім_я, дані, Назва, в
                 항목수 += 1
                 усього_змінювати_розмір += запис_значення_962f286b.size
                 if 항목수 > 256 or усього_змінювати_розмір > 1048576:
-                    raise ValueError('Архів_значення випуск_місце Розмір 제한 초과')
+                    raise ValueError('Архів_значення випуск_місце Розмір Обмеження 초과')
                 затвердити_шлях(запис_значення_962f286b.name, False)
                 부분들 = запис_значення_962f286b.name.split('/')
                 뿌리들.add(부분들[0])
@@ -104,10 +104,10 @@ def розпакувати(Файл_запис_ім_я, дані, Назва, в
     else:
         raise ValueError('순수 Python wheel 또는 micropython-* джерело_дерево 배포형이 필요합니다.')
     if not 파일들 or len(명세들) != 1:
-        raise ValueError('소스와 배포 메타데이터가 필요합니다.')
+        raise ValueError('소스와 Розподіл 메타데이터가 필요합니다.')
     명세 = email.parser.Parser().parsestr(명세들[0])
     if аналізувати_запит(명세.get('Name', ''))[0] != Назва or 명세.get('Version') != версія_значення:
-        raise ValueError('배포 메타데이터의 Назва·버전 불일치')
+        raise ValueError('Розподіл 메타데이터의 Назва·버전 불일치')
     if 명세.get_all('Requires-Dist') or 명세.get_all('Requires'):
         raise ValueError('자동 의존성 해결은 아직 지원하지 않습니다. 의존성 없는 호환 꾸러미를 사용하십시오.')
     return 파일들
@@ -115,13 +115,13 @@ def розпакувати(Файл_запис_ім_я, дані, Назва, в
 
 def 웹읽기(Адреса, 한도):
     if not Адреса.startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-        raise ValueError('PyPI HTTPS 배포 주소만 허용합니다.')
+        raise ValueError('PyPI HTTPS Розподіл 주소만 허용합니다.')
     with urllib.request.urlopen(Адреса, timeout=30) as відповідь:
         if not відповідь.geturl().startswith(('https://pypi.org/', 'https://files.pythonhosted.org/')):
-            raise ValueError('예상하지 않은 배포 Адреса переміщати_значення')
+            raise ValueError('예상하지 않은 Розподіл Адреса переміщати_значення')
         дані = відповідь.read(한도 + 1)
     if len(дані) > 한도:
-        raise ValueError('배포 файл Розмір 제한 초과')
+        raise ValueError('Розподіл файл Розмір Обмеження 초과')
     return дані
 
 
@@ -150,7 +150,7 @@ class набір_репозиторій:
             журнал_запис = json.loads(журнал_шлях.read_text())
             дані = 배포경로.read_bytes()
             if hashlib.sha256(дані).hexdigest() != журнал_запис['sha256']:
-                raise ValueError('저장된 배포 파일의 SHA-256 불일치')
+                raise ValueError('저장된 Розподіл 파일의 SHA-256 불일치')
         else:
             if 자신.ІТ_відділ_Офлайн:
                 raise ValueError('ІТ_відділ_Офлайн 저장소에 없는 набір: ' + запит)
@@ -162,11 +162,11 @@ class набір_репозиторій:
             if not кандидат and Назва.startswith('micropython-'):
                 кандидат = [запис_значення_962f286b for запис_значення_962f286b in Відомості_про_систему['urls'] if not запис_значення_962f286b.get('yanked') and запис_значення_962f286b['filename'].endswith('.tar.gz')]
             if not кандидат:
-                raise ValueError('지원되는 순수 Python 배포 파일이 없습니다.')
+                raise ValueError('지원되는 순수 Python Розподіл 파일이 없습니다.')
             вибране_значення = кандидат[0]
             дані = 웹읽기(вибране_значення['url'], 4194304)
             if hashlib.sha256(дані).hexdigest() != вибране_значення['digests']['sha256']:
-                raise ValueError('PyPI 배포 файл SHA-256 불일치')
+                raise ValueError('PyPI Розподіл файл SHA-256 불일치')
             журнал_запис = {'name': Назва, 'version': Відомості_про_систему['info']['version'], 'filename': вибране_значення['filename'],
                     'url': вибране_значення['url'], 'sha256': вибране_значення['digests']['sha256']}
             # 검사가 끝나기 전에는 저장하지 않는다.
@@ -185,10 +185,10 @@ class набір_запит(socketserver.BaseRequestHandler):
         try:
             запит = bytearray()
             while b'\n' not in запит and len(запит) < 100:
-                조각 = 자신.request.recv(100 - len(запит))
-                if not 조각:
+                фрагмент = 자신.request.recv(100 - len(запит))
+                if not фрагмент:
                     return
-                запит.extend(조각)
+                запит.extend(фрагмент)
             if not запит.endswith(b'\n') or запит.count(b'\n') != 1:
                 raise ValueError('잘못된 набір запит')
             відповідь = 자신.server.репозиторій_корінь.Готувати(запит[:-1].decode('ascii'))
@@ -226,7 +226,7 @@ def запустити():
     аналізатор_48ee4b1b.add_argument('--port', type=int, default=8027)
     аналізатор_48ee4b1b.add_argument('--cache', type=Path, default=Дії_корінь/'build/pip-cache')
     аналізатор_48ee4b1b.add_argument('--offline', action='store_true')
-    аналізатор_48ee4b1b.add_argument('--fetch', help='Виконати_команда 없이 호환 배포 파일을 내려받아 검사·сховище_значення')
+    аналізатор_48ee4b1b.add_argument('--fetch', help='Виконати_команда 없이 호환 Розподіл 파일을 내려받아 검사·сховище_значення')
     аргументи = аналізатор_48ee4b1b.parse_args()
     if аргументи.fetch:
         дані = набір_репозиторій(аргументи.cache, аргументи.offline).Готувати(аргументи.fetch)

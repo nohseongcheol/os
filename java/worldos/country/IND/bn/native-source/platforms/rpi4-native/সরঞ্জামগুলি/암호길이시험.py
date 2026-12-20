@@ -28,8 +28,8 @@ def চালনা():
             def লেখা_সেটিংস(ডাটা):
                 সেটিংস_ফাইল.write_text(json.dumps(ডাটা, ensure_ascii=False) + '\n')
                 সেটিংস_ফাইল.chmod(0o600)
-            def যাচাই_করা_সেটিংস(শেল, 화면):
-                লেখা_সেটিংস({'user': 'user', 'ssh_password': শেল, 'vnc_password': 화면})
+            def যাচাই_করা_সেটিংস(শেল, পর্দা):
+                লেখা_সেটিংস({'user': 'user', 'ssh_password': শেল, 'vnc_password': পর্দা})
                 원본 = সেটিংস_ফাইল.read_bytes()
                 প্রস্তুত_করুন(시험터)
                 assert সেটিংস_ফাইল.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def চালনা():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (সেটিংস_পথ / 'বিবরণী.h').stat().st_mode & 0o777 == 0o600
-            for শেল, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for শেল, পর্দা in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                যাচাই_করা_সেটিংস(শেল, 화면)
+                যাচাই_করা_সেটিংস(শেল, পর্দা)
             রিপোর্ট_মান['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for পরিবর্তন_করা_মান, ভুক্তি_মান in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,9 +61,9 @@ def চালনা():
             def কার্যকর_করুন_আদেশ(আর্গুমেন্ট_তালিকা, লগ_সারি):
                 subprocess.run(list(map(str, আর্গুমেন্ট_তালিকা)), cwd=str(প্রকল্প_মূল), stdout=লগ_সারি,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for নাম, শেল, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for নাম, শেল, পর্দা in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + নাম, flush=True)
-                যাচাই_করা_সেটিংস(শেল, 화면)
+                যাচাই_করা_সেটিংস(শেল, পর্দা)
                 পরিমাপ = নির্গম / নাম
                 পরিমাপ.mkdir(exist_ok=True)
                 with (পরিমাপ / 'build.log').open('wb') as লগ_সারি:

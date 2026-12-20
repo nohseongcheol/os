@@ -87,15 +87,15 @@ public class 수신점검 {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             CHOOSE_njësi = selectors.DefaultSelector()
             CHOOSE_njësi.register(Proces_VALUE.stdout, selectors.EVENT_READ)
-            def 받기(shfaq_VALUE=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def 받기(shfaq_VALUE=b'jkoros-native> ', 처음=0, Limiti=60):
+                끝 = time.monotonic() + Limiti
                 while shfaq_VALUE not in LOG_RECORD[처음:]:
                     if time.monotonic() > 끝 or Proces_VALUE.poll() is not None:
                         raise AssertionError('Missing ' + repr(shfaq_VALUE) + '\n' + LOG_RECORD[처음:].decode('utf-8', 'replace'))
                     for tast_VALUE, _ in CHOOSE_njësi.select(.05):
-                        조각 = tast_VALUE.fileobj.read(65536)
-                        if 조각:
-                            LOG_RECORD.extend(조각)
+                        thyez = tast_VALUE.fileobj.read(65536)
+                        if thyez:
+                            LOG_RECORD.extend(thyez)
                 return LOG_RECORD[처음:].decode('utf-8', 'replace').replace('\r\n', '\n')
             def dërgoj(të_dhëna):
                 Proces_VALUE.stdin.write(të_dhëna)
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOG_RECORD)
                 dërgoj('java 창예제\n'.encode())
-                받기('GUI 예제 Përgatit: 창예제\r\n'.encode(), 처음)
+                받기('GUI ibret Përgatit: 창예제\r\n'.encode(), 처음)
                 처음 = len(LOG_RECORD)
                 dërgoj(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)

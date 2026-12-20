@@ -11,6 +11,9 @@ test-remote: build
 	$(PYTHON) 도구/원격접속시험.py
 test-passwords: build
 	$(PYTHON) 도구/암호길이시험.py
+.PHONY: test-multiuser
+test-multiuser: build
+	$(PYTHON) 도구/다중사용자시험.py
 .PHONY: test-genet
 test-genet:
 	mkdir -p build

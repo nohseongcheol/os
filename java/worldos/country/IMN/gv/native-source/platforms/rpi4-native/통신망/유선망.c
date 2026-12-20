@@ -92,15 +92,15 @@ static void 동기화(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 #endif
 }
-static void 캐시정리(void *자료, unsigned 길이, int 받기) {
+static void 캐시정리(void *nheeghyn, unsigned 길이, int 받기) {
 #ifndef JKOROS_GENET_TEST
-    uintptr_t 끝 = (uintptr_t)자료 + 길이;
-    for (uintptr_t 주소 = (uintptr_t)자료 & ~(uintptr_t)63; 주소 < 끝; 주소 += 64) {
+    uintptr_t 끝 = (uintptr_t)nheeghyn + 길이;
+    for (uintptr_t 주소 = (uintptr_t)nheeghyn & ~(uintptr_t)63; 주소 < 끝; 주소 += 64) {
         if (받기) __asm__ volatile("dc ivac, %0" :: "r"(주소) : "memory");
         else __asm__ volatile("dc cvac, %0" :: "r"(주소) : "memory");
     }
 #else
-    (void)자료; (void)길이; (void)받기;
+    (void)nheeghyn; (void)길이; (void)받기;
 #endif
     동기화();
 }
@@ -165,24 +165,24 @@ static void 받는주소(unsigned 자리) {
 }
 static err_t 전문보내기(struct netif *장치, struct pbuf *전문) {
     if (!유선.준비 || !netif_is_link_up(장치)) return ERR_RTE;
-    unsigned 크기 = 전문->tot_len;
-    if (!크기 || 크기 > 1536) return ERR_BUF;
+    unsigned Mooadys = 전문->tot_len;
+    if (!Mooadys || Mooadys > 1536) return ERR_BUF;
     uint16_t 소비 = 유선저장기(GENET_TX_DMA_CONS_INDEX(고리번호));
     if ((uint16_t)(유선.생산 - 소비) >= 고리개수 - 1) return ERR_MEM;
-    unsigned 자리 = 유선.생산 % 고리개수, 송신길이 = 크기 < 60 ? 60 : 크기;
-    unsigned char *자료 = 유선.보내기[자리];
-    memset(자료, 0, 송신길이);
-    if (pbuf_copy_partial(전문, 자료, 크기, 0) != 크기) return ERR_BUF;
-    캐시정리(자료, 송신길이, 0);
-    유선저장기(GENET_TX_DESC_ADDRESS_LO(자리)) = (uint32_t)(uintptr_t)자료;
-    유선저장기(GENET_TX_DESC_ADDRESS_HI(자리)) = (uint64_t)(uintptr_t)자료 >> 32;
+    unsigned 자리 = 유선.생산 % 고리개수, 송신길이 = Mooadys < 60 ? 60 : Mooadys;
+    unsigned char *nheeghyn = 유선.보내기[자리];
+    memset(nheeghyn, 0, 송신길이);
+    if (pbuf_copy_partial(전문, nheeghyn, Mooadys, 0) != Mooadys) return ERR_BUF;
+    캐시정리(nheeghyn, 송신길이, 0);
+    유선저장기(GENET_TX_DESC_ADDRESS_LO(자리)) = (uint32_t)(uintptr_t)nheeghyn;
+    유선저장기(GENET_TX_DESC_ADDRESS_HI(자리)) = (uint64_t)(uintptr_t)nheeghyn >> 32;
     유선저장기(GENET_TX_DESC_STATUS(자리)) = (송신길이 << 16) |
         GENET_TX_DESC_STATUS_SOP | GENET_TX_DESC_STATUS_EOP |
         GENET_TX_DESC_STATUS_CRC | GENET_TX_DESC_STATUS_QTAG_MASK;
     동기화();
     유선.생산++;
     유선저장기(GENET_TX_DMA_PROD_INDEX(고리번호)) = 유선.생산;
-    유선.집계[2]++; 유선.집계[3] += 크기;
+    유선.집계[2]++; 유선.집계[3] += Mooadys;
     return ERR_OK;
 }
 int 유선장치있음(void) {
@@ -257,10 +257,10 @@ void 유선망살피기(struct netif *장치) {
         if ((상태 & (경계 | GENET_RX_DESC_STATUS_RX_ERROR)) != 경계 || 길이 < 16 || 길이 > 1538) 유선.집계[4]++;
         else {
             캐시정리(유선.받기[자리], 길이, 1);
-            struct pbuf *자료 = pbuf_alloc(PBUF_RAW, 길이 - 2, PBUF_POOL);
-            if (!자료) 유선.집계[4]++;
-            else if (pbuf_take(자료, 유선.받기[자리] + 2, 길이 - 2) != ERR_OK || 장치->input(자료, 장치) != ERR_OK) {
-                pbuf_free(자료); 유선.집계[4]++;
+            struct pbuf *nheeghyn = pbuf_alloc(PBUF_RAW, 길이 - 2, PBUF_POOL);
+            if (!nheeghyn) 유선.집계[4]++;
+            else if (pbuf_take(nheeghyn, 유선.받기[자리] + 2, 길이 - 2) != ERR_OK || 장치->input(nheeghyn, 장치) != ERR_OK) {
+                pbuf_free(nheeghyn); 유선.집계[4]++;
             } else { 유선.집계[0]++; 유선.집계[1] += 길이 - 2; }
         }
         받는주소(자리); 동기화(); 유선.소비++;

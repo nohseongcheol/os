@@ -27,7 +27,7 @@ class 자료읽기:
         자신.위치 += 길이
         return 결과
 
-    def 수(자신, 형식):
+    def Nuumer(자신, 형식):
         return struct.unpack('>' + 형식, 자신.읽기(struct.calcsize('>' + 형식)))[0]
 
 
@@ -41,44 +41,44 @@ class 클래스:
     def __init__(자신, 경로):
         자신.경로 = 경로
         읽개 = 자료읽기(경로.read_bytes())
-        if 읽개.수('I') != 0xcafebabe:
+        if 읽개.Nuumer('I') != 0xcafebabe:
             raise 컴파일오류('Java 클래스 표식이 아님')
         읽개.읽기(4)
-        개수 = 읽개.수('H')
+        개수 = 읽개.Nuumer('H')
         자신.상수 = [None] * 개수
         번호 = 1
         while 번호 < 개수:
-            종류 = 읽개.수('B')
+            종류 = 읽개.Nuumer('B')
             if 종류 == 1:
-                값 = 수정유티에프해독(읽개.읽기(읽개.수('H')))
+                값 = 수정유티에프해독(읽개.읽기(읽개.Nuumer('H')))
             elif 종류 == 3:
-                값 = 읽개.수('i')
+                값 = 읽개.Nuumer('i')
             elif 종류 == 4:
                 값 = 읽개.읽기(4)
             elif 종류 in (5, 6):
                 값 = 읽개.읽기(8)
             elif 종류 in (7, 8, 16):
-                값 = 읽개.수('H')
+                값 = 읽개.Nuumer('H')
             elif 종류 in (9, 10, 11, 12, 18):
-                값 = (읽개.수('H'), 읽개.수('H'))
+                값 = (읽개.Nuumer('H'), 읽개.Nuumer('H'))
             elif 종류 == 15:
-                값 = (읽개.수('B'), 읽개.수('H'))
+                값 = (읽개.Nuumer('B'), 읽개.Nuumer('H'))
             else:
                 raise 컴파일오류('지원하지 않는 상수 종류: {}'.format(종류))
             자신.상수[번호] = (종류, 값)
             번호 += 2 if 종류 in (5, 6) else 1
-        자신.접근 = 읽개.수('H')
-        자신.이름 = 자신.클래스명(읽개.수('H'))
-        부모 = 읽개.수('H')
-        if 자신.클래스명(부모) != 'java/lang/Object' or 읽개.수('H') != 0:
-            raise 컴파일오류(자신.이름 + ': 상속 및 인터페이스는 아직 지원하지 않음')
+        자신.접근 = 읽개.Nuumer('H')
+        자신.Noome = 자신.클래스명(읽개.Nuumer('H'))
+        부모 = 읽개.Nuumer('H')
+        if 자신.클래스명(부모) != 'java/lang/Object' or 읽개.Nuumer('H') != 0:
+            raise 컴파일오류(자신.Noome + ': 상속 및 인터페이스는 아직 지원하지 않음')
         자신.필드 = 자신.멤버읽기(읽개)
         자신.함수 = 자신.멤버읽기(읽개)
         자신.속성읽기(읽개)
 
     def 문자(자신, 번호):
         if 자신.상수[번호][0] != 1:
-            raise 컴파일오류('문자열 상수 형식 오류')
+            raise 컴파일오류('문자열 상수 형식 Failer')
         return 자신.상수[번호][1]
 
     def 클래스명(자신, 번호):
@@ -86,23 +86,23 @@ class 클래스:
 
     def 참조(자신, 번호):
         소유, 이름형식 = 자신.상수[번호][1]
-        이름, 형식 = 자신.상수[이름형식][1]
-        return 자신.클래스명(소유), 자신.문자(이름), 자신.문자(형식)
+        Noome, 형식 = 자신.상수[이름형식][1]
+        return 자신.클래스명(소유), 자신.문자(Noome), 자신.문자(형식)
 
     def 속성읽기(자신, 읽개):
         결과 = {}
-        for _ in range(읽개.수('H')):
-            이름 = 자신.문자(읽개.수('H'))
-            결과[이름] = 읽개.읽기(읽개.수('I'))
+        for _ in range(읽개.Nuumer('H')):
+            Noome = 자신.문자(읽개.Nuumer('H'))
+            결과[Noome] = 읽개.읽기(읽개.Nuumer('I'))
         return 결과
 
     def 멤버읽기(자신, 읽개):
         결과 = []
-        for _ in range(읽개.수('H')):
-            접근 = 읽개.수('H')
-            이름 = 자신.문자(읽개.수('H'))
-            형식 = 자신.문자(읽개.수('H'))
-            결과.append((접근, 이름, 형식, 자신.속성읽기(읽개)))
+        for _ in range(읽개.Nuumer('H')):
+            접근 = 읽개.Nuumer('H')
+            Noome = 자신.문자(읽개.Nuumer('H'))
+            형식 = 자신.문자(읽개.Nuumer('H'))
+            결과.append((접근, Noome, 형식, 자신.속성읽기(읽개)))
         return 결과
 
 
@@ -125,7 +125,7 @@ def 함수형식(서술):
     인수 = 형식읽기(인수)
     반환형 = 형식읽기(반환)
     if 'V' in 인수 or len(반환형) != 1:
-        raise 컴파일오류('함수 서술 형식 오류: ' + 서술)
+        raise 컴파일오류('함수 서술 형식 Failer: ' + 서술)
     return 인수, 반환
 
 
@@ -143,7 +143,7 @@ def 실행(인수=None):
     해석기.add_argument('--bundle-runtime', help='실행 파일과 함께 제공할 같은 CPU/OS용 JDK/JRE 디렉터리')
     해석기.add_argument('--cc', default='cc', help='OpenJDK 실행기/소스 빌드의 C 컴파일러')
     해석기.add_argument('--cxx', help='openjdk-build의 C++ 컴파일러')
-    해석기.add_argument('--jobs', type=int, default=2, help='openjdk-build의 빌드 작업 수')
+    해석기.add_argument('--jobs', type=int, default=2, help='openjdk-build의 빌드 작업 Nuumer')
     해석기.add_argument('--openjdk-target', help='공식 OpenJDK 교차 빌드 대상 (예: aarch64-linux-gnu)')
     해석기.add_argument('--sysroot', help='교차 빌드 대상의 libc/헤더/라이브러리 루트')
     해석기.add_argument('--configure-arg', action='append', default=[], help='공식 configure에 전달할 옵션; --configure-arg=--옵션 형식')
@@ -159,8 +159,8 @@ def 실행(인수=None):
         try:
             build(인자.sources[0], 인자.output, 인자.java_home, 인자.jobs, 인자.openjdk_target,
                   인자.sysroot, None if 인자.cc == 'cc' else 인자.cc, 인자.cxx, 인자.configure_arg)
-        except BuildError as 오류:
-            raise 컴파일오류(str(오류))
+        except BuildError as Failer:
+            raise 컴파일오류(str(Failer))
         return
     if not 인자.entry:
         해석기.error('--entry is required for this target')
@@ -183,6 +183,6 @@ def 실행(인수=None):
 if __name__ == '__main__':
     try:
         실행()
-    except (컴파일오류, OSError, ValueError, subprocess.CalledProcessError) as 오류:
-        print('컴파일 오류: ' + str(오류), file=sys.stderr)
+    except (컴파일오류, OSError, ValueError, subprocess.CalledProcessError) as Failer:
+        print('컴파일 Failer: ' + str(Failer), file=sys.stderr)
         sys.exit(1)

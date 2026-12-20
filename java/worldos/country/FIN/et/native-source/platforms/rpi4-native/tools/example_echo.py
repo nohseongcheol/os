@@ -9,6 +9,6 @@ if __name__ == '__main__':
     programm_käiviti.run_module('예제되돌림서버', run_name='__main__', alter_sys=True)
 else:
     구현 = TAKE_VALUE.import_module('예제되돌림서버')
-    vastendamine_VALUE = {'data': 'andmed', 'sock': '소켓', 'tcp_port': 'TCP_port', 'chunk': '조각', 'received': '수신됨', 'self': '자신', 'UDP': 'datagramm_pide_päring', 'thread': 'töötaja', 'echo': 'kaja_server_kirje', 'TCP': 'pide_ühendus_päring', 'EchoServers': 'kaja_Serverid', 'parser': 'parser', 'server': 'server_VALUE', 'udp_port': 'UDP_port', 'args': 'argument_ARRAY'}
+    vastendamine_VALUE = {'data': 'andmed', 'sock': 'Pesa', 'tcp_port': 'TCP_port', 'chunk': '조각', 'received': '수신됨', 'self': '자신', 'UDP': 'datagramm_pide_päring', 'thread': 'töötaja', 'echo': 'kaja_server_kirje', 'TCP': 'pide_ühendus_päring', 'EchoServers': 'kaja_Serverid', 'parser': 'parser', 'server': 'server_VALUE', 'udp_port': 'UDP_port', 'args': 'argument_ARRAY'}
     for 이전, tähtaja_piires_kaup in vastendamine_VALUE.items():
         if hasattr(구현, tähtaja_piires_kaup): globals()[이전] = getattr(구현, tähtaja_piires_kaup)

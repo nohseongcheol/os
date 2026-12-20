@@ -32,7 +32,7 @@ static intptr_t 리눅스체계호출(bruger_ramme *fil_post) {
     case 113: {                           /* clock_gettime, MONOTONIC only */
         if (fil_post->register_data[0] != 1) return -22;
         if (!bruger_område(fil_post->register_data[1], 16, 1)) return -14;
-        uint64_t 밀리초 = 보드밀리초(), VÆRDI[2] = {밀리초 / 1000, (밀리초 % 1000) * 1000000};
+        uint64_t millisekund = 보드밀리초(), VÆRDI[2] = {millisekund / 1000, (millisekund % 1000) * 1000000};
         memcpy((void *)fil_post->register_data[1], VÆRDI, sizeof(VÆRDI)); return 0;
     }
     case 172:                             /* getpid */

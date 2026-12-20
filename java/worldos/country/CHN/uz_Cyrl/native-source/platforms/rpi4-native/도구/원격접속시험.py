@@ -110,8 +110,8 @@ def 시작():
             try:
                 대화읽기(b'shared native console')
                 대화.stdin.write(b'echo SSH_INTERACTIVE_PASS\r');대화.stdin.flush();대화읽기(b'\r\nSSH_INTERACTIVE_PASS\r\n')
-                대화.stdin.write(b'\x04');대화.stdin.flush();나머지,오류=대화.communicate(timeout=15)
-                assert 대화.returncode==0 and b'PTY allocation request failed' not in 오류,(대화.returncode,오류)
+                대화.stdin.write(b'\x04');대화.stdin.flush();나머지,Хатолик=대화.communicate(timeout=15)
+                assert 대화.returncode==0 and b'PTY allocation request failed' not in Хатолик,(대화.returncode,Хатолик)
                 (출력/'ssh-interactive.txt').write_bytes(대화기록+나머지)
             finally:
                 선택.close()
@@ -139,22 +139,22 @@ def 시작():
             보고['checks'].append('VNC incorrect password rejected')
             Уланиш,상태=화면인증(Созламалар['vnc_password']);assert 상태==0
             with Уланиш:
-                Уланиш.sendall(b'\x01');초기=정확히(Уланиш,24);너비,높이=struct.unpack('!HH',초기[:4]);이름=정확히(Уланиш,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==이름
-                def 화면(증분=0):
-                    Уланиш.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(Уланиш,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    그림=bytearray(너비*높이*4)
+                Уланиш.sendall(b'\x01');초기=정확히(Уланиш,24);Кенглиги,Баландлиги=struct.unpack('!HH',초기[:4]);Номи=정확히(Уланиш,struct.unpack('!I',초기[20:24])[0])
+                assert (Кенглиги,Баландлиги)==(640,480) and b'jkoros native'==Номи
+                def Экран(증분=0):
+                    Уланиш.sendall(struct.pack('!BBHHHH',3,증분,0,0,Кенглиги,Баландлиги));머리=정확히(Уланиш,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    그림=bytearray(Кенглиги*Баландлиги*4)
                     for _ in range(수):
-                        가로좌표,세로좌표,영역너비,영역높이,방식=struct.unpack('!HHHHi',정확히(Уланиш,12));assert 방식==0 and 가로좌표+영역너비<=너비 and 세로좌표+영역높이<=높이
+                        가로좌표,세로좌표,영역너비,영역높이,방식=struct.unpack('!HHHHi',정확히(Уланиш,12));assert 방식==0 and 가로좌표+영역너비<=Кенглиги and 세로좌표+영역높이<=Баландлиги
                         화소=정확히(Уланиш,영역너비*영역높이*4);합계+=len(화소)
-                        for 줄 in range(영역높이):그림[((세로좌표+줄)*너비+가로좌표)*4:((세로좌표+줄)*너비+가로좌표+영역너비)*4]=화소[줄*영역너비*4:(줄+1)*영역너비*4]
+                        for 줄 in range(영역높이):그림[((세로좌표+줄)*Кенглиги+가로좌표)*4:((세로좌표+줄)*Кенглиги+가로좌표+영역너비)*4]=화소[줄*영역너비*4:(줄+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(그림),'raw','BGRX').save(str(출력/'native-vnc.png'))
+                        Image.frombytes('RGB',(Кенглиги,Баландлиги),bytes(그림),'raw','BGRX').save(str(출력/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=Экран();assert 수>0 and 합계==Кенглиги*Баландлиги*4
                 보고['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=Экран(1);assert 합계<Кенглиги*Баландлиги*4
                 보고['checks'].append('RFB incremental update')
                 처음=len(기록)
                 for 글자 in 'echo VNC_NATIVE_PASS\r':

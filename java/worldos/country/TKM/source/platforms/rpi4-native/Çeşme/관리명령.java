@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (indeks==10) return "öçürmek";
         return "kömek";
     }
-    static String 설명(int indeks) {
+    static String Düşündiriş(int indeks) {
         if (indeks==0) return "IPv4 settings: address, netmask, gateway";
         if (indeks==1) return "IPv4 interface and route tools";
         if (indeks==2) return "ICMP echo and round-trip time";

@@ -6,8 +6,8 @@ public final class Urusobemiyoboro_mukoresha {
     static int[] igendanwa_aderesi = new int[6];
     static int 송신수 = 0, 수신수 = 0, 오류수 = 0;
 
-    static int 설정읽기(int 장치번호, int 위치) {
-        igendanwa_agaciro.입출력정수쓰기(0xcf8, 0x80000000 | (장치번호 << 11) | 위치);
+    static int 설정읽기(int 장치번호, int umwanya) {
+        igendanwa_agaciro.입출력정수쓰기(0xcf8, 0x80000000 | (장치번호 << 11) | umwanya);
         return igendanwa_agaciro.입출력정수읽기(0xcfc);
     }
 
@@ -31,9 +31,9 @@ public final class Urusobemiyoboro_mukoresha {
 
     static boolean kugaruraho_agaciro() {
         igendanwa_agaciro.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int ihuriro = igendanwa_agaciro.밀리초();
+        int ihuriro = igendanwa_agaciro.milisegonda();
         while ((igendanwa_agaciro.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (igendanwa_agaciro.밀리초() - ihuriro > 100) return false;
+            if (igendanwa_agaciro.milisegonda() - ihuriro > 100) return false;
         수신위치 = 0; 송신칸 = 0;
         igendanwa_agaciro.입출력정수쓰기(입출력기준주소 + 0x30, igendanwa_agaciro.Urusobemiyoboro_ububiko());
         for (int umugerekashakiro = 0; umugerekashakiro < 4; umugerekashakiro++) igendanwa_agaciro.입출력정수쓰기(입출력기준주소 + 0x20 + umugerekashakiro * 4, igendanwa_agaciro.Urusobemiyoboro_ububiko() + 12288);
@@ -49,16 +49,16 @@ public final class Urusobemiyoboro_mukoresha {
         if (입출력기준주소 == 0) return -19;
         if (uburebure_agaciro < 14 || uburebure_agaciro > 1514) return -90;
         int imimerere_poti = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int ihuriro = igendanwa_agaciro.밀리초();
+        int ihuriro = igendanwa_agaciro.milisegonda();
         while ((igendanwa_agaciro.입출력정수읽기(imimerere_poti) & 0x2000) == 0)
-            if (igendanwa_agaciro.밀리초() - ihuriro > 100) return -110;
+            if (igendanwa_agaciro.milisegonda() - ihuriro > 100) return -110;
         int Ingano = uburebure_agaciro < 60 ? 60 : uburebure_agaciro;
         for (int umugerekashakiro = 0; umugerekashakiro < Ingano; umugerekashakiro++)
             igendanwa_agaciro.kwandika_ububiko(igendanwa_agaciro.Urusobemiyoboro_ububiko() + 12288 + umugerekashakiro, umugerekashakiro < uburebure_agaciro ? amakurushingiro[umugerekashakiro] : 0);
         igendanwa_agaciro.입출력정수쓰기(imimerere_poti, Ingano | 0x00080000);
-        ihuriro = igendanwa_agaciro.밀리초();
+        ihuriro = igendanwa_agaciro.milisegonda();
         while ((igendanwa_agaciro.입출력정수읽기(imimerere_poti) & 0xe0008000) == 0)
-            if (igendanwa_agaciro.밀리초() - ihuriro > 100) return -110;
+            if (igendanwa_agaciro.milisegonda() - ihuriro > 100) return -110;
         if ((igendanwa_agaciro.입출력정수읽기(imimerere_poti) & 0x8000) == 0) { 오류수++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;

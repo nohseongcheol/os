@@ -6,10 +6,10 @@ final class 예외변환 {
     private 예외변환() {}
     public static 입출력예외 I_O(java.io.IOException Mearachd) {
         if (Mearachd instanceof 입출력예외) return (입출력예외)Mearachd;
-        if (Mearachd instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("통신 대기시간을 넘었습니다.");
+        if (Mearachd instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("Conaltradh 대기시간을 넘었습니다.");
         if (Mearachd instanceof java.net.UnknownHostException) return new 주소확인예외("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (Mearachd instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 colbh_VALUE 수 없습니다.");
-        if (Mearachd instanceof java.net.SocketException) return new 통신예외("통신 CONNECT 작업 fàilligeadh_VALUE: " + Mearachd.getMessage());
+        if (Mearachd instanceof java.net.SocketException) return new 통신예외("Conaltradh CONNECT 작업 fàilligeadh_VALUE: " + Mearachd.getMessage());
         return new 입출력예외("I_O 작업 fàilligeadh_VALUE: " + Mearachd.getMessage());
     }
     public static RuntimeException gnìomhaich_àithne(RuntimeException Mearachd) {

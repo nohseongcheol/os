@@ -46,7 +46,7 @@ class 수신흐름:
         자료 = bytearray()
         while len(자료) < 길이:
             if 운영체제.ticks_ms() - 자신.시작 > 90000:
-                raise ValueError("꾸러미 중계 응답 시간 초과")
+                raise ValueError("꾸러미 중계 응답 mezhe 초과")
             if not 자신.남은자료:
                 try:
                     자신.남은자료 = 운영체제.tcp_read(자신.종단, 512)
@@ -90,7 +90,7 @@ def 내려받기(요청, 접속번호):
                     raise
                 운영체제.sleep_ms(10)
                 if 운영체제.ticks_ms() - 시작 > 10000:
-                    raise ValueError("꾸러미 요청 전송 시간 초과")
+                    raise ValueError("꾸러미 요청 전송 mezhe 초과")
         흐름 = 수신흐름(종단)
         머리 = 흐름.정확히읽기(8)
         if 머리[:4] != b"JKP1":

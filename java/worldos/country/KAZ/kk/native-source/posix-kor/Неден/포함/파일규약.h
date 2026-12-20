@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define ашу_файл open
-#define жасау_файл creat
-#define 파일자료읽기 read
-#define жазу_файл_деректер write
-#define Жабу_файл close
-#define іздеу_файл lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define жою_файл_енгізу_аты unlink
-#define жинақ_файл_ұзындық ftruncate
-#define бекіту_файл_сақтау_орны fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int ашу_файл(const char *файл_енгізу_аты, int ашу_Параметрлер, ...);
+int жасау_файл(const char *файл_енгізу_аты, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *деректер, size_t 바이트수);
+ssize_t жазу_файл_деректер(int 파일서술자, const void *деректер, size_t 바이트수);
+int Жабу_файл(int 파일서술자);
+off_t іздеу_файл(int 파일서술자, off_t жылжыту_мән_450fc799, int жоба_түбір);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int жою_файл_енгізу_аты(const char *файл_енгізу_аты);
+int жинақ_файл_ұзындық(int 파일서술자, off_t 바이트수);
+int бекіту_файл_сақтау_орны(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *күй_мән);
+int 파일서술자제어(int 파일서술자, int Команда, ...);
+#ifdef __cplusplus
+}
+#endif
 #define тек_оқу_үшін_мән O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define оқу_жазу O_RDWR

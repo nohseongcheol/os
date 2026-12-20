@@ -18,3 +18,14 @@ void 자바출력(mashine_Neno 자료위치,int 수치,int 줄바꿈){
 }
 mashine_Neno 자바파일쓰기(mashine_Neno njia,mashine_Neno thamani){const char*tungo_data=(const char*)thamani;unsigned 개수=urefu_thamani(tungo_data);int faili_kishiko=unda_faili((const char*)njia,쓰기전용|없으면만들기|내용비우기,0600);if(faili_kishiko<0)자바실패();int 반환값=andika_faili_data(faili_kishiko,tungo_data,개수);funga_faili(faili_kishiko);if(반환값!=(int)개수)자바실패();return 0;}
 mashine_Neno 자바파일읽기(mashine_Neno njia){int faili_kishiko=unda_faili((const char*)njia,soma_tu_thamani,0);if(faili_kishiko<0)자바실패();int 개수=faili_panga_ukubwa(faili_kishiko);if(개수<0||개수>16384||(unsigned)(개수+8)/8>8192-사용량)자바실패();char*자료위치=(char*)(동적기억공간+사용량);사용량+=(개수+8)/8;int 반환값=파일자료읽기(faili_kishiko,자료위치,개수);funga_faili(faili_kishiko);if(반환값!=개수)자바실패();자료위치[개수]=0;return (mashine_Neno)자료위치;}
+
+extern __typeof__(자바길이) jlength __attribute__((alias("자바길이")));
+extern __typeof__(자바꺼내기) jpop __attribute__((alias("자바꺼내기")));
+extern __typeof__(자바나누기) jdivide __attribute__((alias("자바나누기")));
+extern __typeof__(자바배열) jarray __attribute__((alias("자바배열")));
+extern __typeof__(자바색인) jindex __attribute__((alias("자바색인")));
+extern __typeof__(자바실패) jfail __attribute__((alias("자바실패")));
+extern __typeof__(자바쌓기) jpush __attribute__((alias("자바쌓기")));
+extern __typeof__(자바출력) jprint __attribute__((alias("자바출력")));
+extern __typeof__(자바파일쓰기) jfwrite __attribute__((alias("자바파일쓰기")));
+extern __typeof__(자바파일읽기) jfread __attribute__((alias("자바파일읽기")));

@@ -18,15 +18,15 @@ public final class input_Leder {
     }
 
     public synchronized void tast_nede(int tast_data) {
-        넣기(new inputhændelse(inputhændelse.종류.tast_nede, tast_data & 0xff, 0));
+        넣기(new inputhændelse(inputhændelse.art.tast_nede, tast_data & 0xff, 0));
     }
 
     public synchronized void 키놓음(int tast_data) {
-        넣기(new inputhændelse(inputhændelse.종류.키놓음, tast_data & 0xff, 0));
+        넣기(new inputhændelse(inputhændelse.art.키놓음, tast_data & 0xff, 0));
     }
 
     public synchronized void 쥐이동(int 가로, int Lodret_placere) {
-        넣기(new inputhændelse(inputhændelse.종류.쥐이동, 가로, Lodret_placere));
+        넣기(new inputhændelse(inputhændelse.art.쥐이동, 가로, Lodret_placere));
     }
 
     public synchronized inputhændelse Næste_hændelse() {

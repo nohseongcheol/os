@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""faktisks_dati raspi4b 부팅, UART 입력, 재실행, framebuffer 픽셀을 검사한다."""
+"""faktisks_dati raspi4b 부팅, UART Ievade, 재실행, framebuffer 픽셀을 검사한다."""
 import hashlib
 import json
 from pathlib import Path
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             čaula('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             zīmējums_ceļš = ražojums / 'java-framebuffer'; zīmējums_ceļš.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(Project_sakne / 'dist/jkoros-native-korean.jar'), '-d', str(zīmējums_ceļš), str(Project_sakne / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(Project_sakne / 'dist/jkoros-native-korean.jar'), '-d', str(zīmējums_ceļš), str(Project_sakne / '시험/Java/화면시험.java')])
             Upload_Faili('화면시험.class', (zīmējums_ceļš / '화면시험.class').read_bytes())
-            čaula('java 화면시험', ['화면 klips noraidīt_VALUE', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            čaula('java 화면시험', ['ekrāns klips noraidīt_VALUE', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             čaula('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as klients:
                 klients.settimeout(10)

@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -19,7 +19,7 @@ public class 통합시험 {
         if (!умова) throw new AssertionError(Назва);
         System.out.println("PASS " + Назва);
     }
-    public static void main(String[] 인수) throws Exception {
+    public static void main(String[] Аргументы) throws Exception {
         String Тэкст = "한글 日本語 العربية हिन्दी 😀";
         Path сховішча_значэнне = Path.of(System.getProperty("user.home"), "праверка_дадзеныя.txt");
         Файл.Запіс(сховішча_значэнне, Тэкст);
@@ -31,34 +31,34 @@ public class 통합시험 {
         праверыць(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("праверыць_5fb2b747"); }
         catch (IOException выключэнне) { праверыць(выключэнне.getMessage().equals("праверыць_5fb2b747"), "EXCEPTION"); }
-        AtomicInteger 합 = new AtomicInteger();
-        Thread паток_значэнне_5b72a632 = 작업.Выканаць("한글 паток_значэнне_5b72a632", () -> 합.set(123));
+        AtomicInteger сума = new AtomicInteger();
+        Thread паток_значэнне_5b72a632 = 작업.Выканаць("한글 паток_значэнне_5b72a632", () -> сума.set(123));
         작업.기다리기(паток_значэнне_5b72a632);
-        праверыць(합.get() == 123, "THREAD");
+        праверыць(сума.get() == 123, "THREAD");
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
         try (ServerSocket сервер_значэнне = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> адказаць = 일꾼.submit(() -> {
-                try (Socket 소켓 = сервер_значэнне.accept()) {
-                    BufferedReader Чытанне = new BufferedReader(new InputStreamReader(소켓.getInputStream()));
+                try (Socket Сокет = сервер_значэнне.accept()) {
+                    BufferedReader Чытанне = new BufferedReader(new InputStreamReader(Сокет.getInputStream()));
                     String лінія;
                     while ((лінія = Чытанне.readLine()) != null && !лінія.isEmpty()) {}
                     byte[] асноўны_тэкст = 문자.부호화(Тэкст);
-                    소켓.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + асноўны_тэкст.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
-                    소켓.getOutputStream().write(асноўны_тэкст);
+                    Сокет.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + асноўны_тэкст.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
+                    Сокет.getOutputStream().write(асноўны_тэкст);
                 } catch (IOException ПАМЫЛКА) { throw new UncheckedIOException(ПАМЫЛКА); }
             });
-            праверыць(통신.가져오기(URI.create("http://127.0.0.1:" + сервер_значэнне.getLocalPort()), Duration.ofSeconds(30)).body().equals(Тэкст), "HTTP_TCP");
+            праверыць(Камунікацыі.가져오기(URI.create("http://127.0.0.1:" + сервер_значэнне.getLocalPort()), Duration.ofSeconds(30)).body().equals(Тэкст), "HTTP_TCP");
             адказаць.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         праверыць(new ProcessBuilder("/bin/echo", "Працэс_значэнне").start().waitFor() == 0, "PROCESS");
-        if (인수.length > 0 && 인수[0].equals("gui")) {
+        if (Аргументы.length > 0 && Аргументы[0].equals("gui")) {
             SwingUtilities.invokeAndWait(() -> {
                 Font шрыфт_значэнне = new Font("Dialog", Font.PLAIN, 18);
                 праверыць(шрыфт_значэнне.canDisplayUpTo("한글日本語") == -1, "CJK_FONT");
                 праверыць(шрыфт_значэнне.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea тэкставае_поле = new JTextArea(Тэкст);
                 тэкставае_поле.setFont(шрыфт_значэнне);
-                JFrame акно = 화면.акно("그래픽 праверыць_5fb2b747", тэкставае_поле, 800, 240);
+                JFrame акно = экран.акно("그래픽 праверыць_5fb2b747", тэкставае_поле, 800, 240);
                 BufferedImage рукапісная_графіка_значэнне = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = рукапісная_графіка_значэнне.createGraphics();
                 акно.paint(붓); 붓.dispose();

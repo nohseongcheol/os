@@ -24,6 +24,6 @@ void *memset(void *barylmaly_ýer_baha, int baha, size_t 바이트수) {
 int putchar(int 문자) { unsigned char baha = 문자; return write(1, &baha, 1) == 1 ? baha : EOF; }
 int puts(const char *setir_baha_6ca8363c) {
     size_t dowamlylyk_baha = strlen(setir_baha_6ca8363c), 위치 = 0;
-    while (위치 < dowamlylyk_baha) { ssize_t 결과 = write(1, setir_baha_6ca8363c + 위치, dowamlylyk_baha - 위치); if (결과 <= 0) return EOF; 위치 += 결과; }
+    while (위치 < dowamlylyk_baha) { ssize_t netije = write(1, setir_baha_6ca8363c + 위치, dowamlylyk_baha - 위치); if (netije <= 0) return EOF; 위치 += netije; }
     return putchar('\n') == EOF ? EOF : 0;
 }

@@ -309,3 +309,20 @@ int 응답시험읽기(unsigned kirje_VALUE) {
     통신망살피기();
     return kirje_VALUE == 0 ? vastus_Olek : kirje_VALUE == 1 ? (int)reaktsiooniaeg : kirje_VALUE == 2 ? (int)vastus_SEQUENCE : -22;
 }
+
+extern __typeof__(Ettevalmistamine_võrk) network_init __attribute__((alias("Ettevalmistamine_võrk")));
+extern __typeof__(NET_BIND) net_bind __attribute__((alias("NET_BIND")));
+extern __typeof__(NET_aktsepteerima) net_accept __attribute__((alias("NET_aktsepteerima")));
+extern __typeof__(NET_jälgima) net_listen __attribute__((alias("NET_jälgima")));
+extern __typeof__(NET_kirjutamine) net_write __attribute__((alias("NET_kirjutamine")));
+extern __typeof__(NET_partner_ADDRESS) net_peer_address __attribute__((alias("NET_partner_ADDRESS")));
+extern __typeof__(NET_Ühenda) net_connect __attribute__((alias("NET_Ühenda")));
+extern __typeof__(Sule_võrk) net_close __attribute__((alias("Sule_võrk")));
+extern __typeof__(partner_pordinumber) net_peer_port __attribute__((alias("partner_pordinumber")));
+extern __typeof__(saama_datagramm) net_recvfrom __attribute__((alias("saama_datagramm")));
+extern __typeof__(saatma_datagramm) net_sendto __attribute__((alias("saatma_datagramm")));
+extern __typeof__(võrk_pordinumber) net_port __attribute__((alias("võrk_pordinumber")));
+extern __typeof__(통신끝점만들기) net_socket __attribute__((alias("통신끝점만들기")));
+extern __typeof__(통신망살피기) network_poll __attribute__((alias("통신망살피기")));
+extern __typeof__(통신읽기) net_read __attribute__((alias("통신읽기")));
+extern __typeof__(통신주소재사용) net_reuse __attribute__((alias("통신주소재사용")));

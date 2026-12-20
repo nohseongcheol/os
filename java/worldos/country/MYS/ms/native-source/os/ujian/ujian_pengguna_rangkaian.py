@@ -16,7 +16,7 @@ Kedudukan = Path(__file__).resolve().parents[1]
 
 
 class mesin_maya:
-    def __init__(self, LALUAN, 종류='elf', rangkaian_VALUE=True, Storan_medium=None):
+    def __init__(self, LALUAN, jenis='elf', rangkaian_VALUE=True, Storan_medium=None):
         self.임시 = tempfile.TemporaryDirectory(prefix='jkoros-user-test-')
         direktori_VALUE = Path(self.임시.name)
         self.LOG_baris = bytearray()
@@ -27,7 +27,7 @@ class mesin_maya:
                 '-serial', 'unix:' + str(직렬경로) + ',server,nowait',
                 '-monitor', 'unix:' + str(pantau_laluan) + ',server,nowait']
         Perintah += ['-netdev', 'user,id=net0', '-device', 'rtl8139,netdev=net0'] if rangkaian_VALUE else ['-net', 'none']
-        Perintah += ['-kernel', str(LALUAN)] if 종류 == 'elf' else ['-cdrom', str(LALUAN), '-boot', 'd']
+        Perintah += ['-kernel', str(LALUAN)] if jenis == 'elf' else ['-cdrom', str(LALUAN), '-boot', 'd']
         if Storan_medium is not None:
             Perintah += ['-drive', 'file=' + str(Storan_medium) + ',format=raw,if=ide,index=0']
         self.Proses_VALUE = subprocess.Popen(Perintah, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -184,8 +184,8 @@ def laksanakan_perintah():
     일꾼 = threading.Thread(target=되보내기, daemon=True)
     일꾼.start()
     try:
-        for 종류 in ('elf', 'iso'):
-            mesin = mesin_maya(Kedudukan / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+        for jenis in ('elf', 'iso'):
+            mesin = mesin_maya(Kedudukan / ('build/kernel.elf' if jenis == 'elf' else 'build/kernel.iso'), jenis)
             try:
                 mesin.Perintah('apps', ['hello', 'udp', 'netcheck', 'stress'])
                 mesin.Perintah('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
@@ -198,8 +198,8 @@ def laksanakan_perintah():
                 mesin.Perintah('run stress {}'.format(port_VALUE), ['UDP STRESS PASS', 'Exit: 0'])
                 mesin.Perintah('run udp 10.0.2.2 {} drop-me'.format(port_VALUE), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 mesin.Perintah('run hello recovered', ['arg: recovered', 'Exit: 0'])
-                ukuran[종류] = mesin.LOG_baris.decode('utf-8', 'replace')
-                print('PASS: {} ruang_pengguna ELF/ring 3/인수/UDP hos 왕복/nilai_masa 초과/cangkerang 복귀'.format(종류), flush=True)
+                ukuran[jenis] = mesin.LOG_baris.decode('utf-8', 'replace')
+                print('PASS: {} ruang_pengguna ELF/ring 3/Argumen/UDP hos 왕복/nilai_masa 초과/cangkerang 복귀'.format(jenis), flush=True)
             finally:
                 try: mesin.Perintah('net', [])
                 except Exception: pass

@@ -44,7 +44,7 @@ Linux 실행판의 host narzędzia, OpenJDK 보조 narzędzia 및 zewnętrzny_WA
 | implementacja | polski ścieżka_2 |
 |---|---|
 | jądro_WARTOŚĆ·powłoka·nazwa_pliku warstwa_WARTOŚĆ | `plik_źródłowy/*.java` |
-| przestrzeń_użytkownika JVM | `przestrzeń_użytkownika/자바/자바가상기계.java` |
+| przestrzeń_użytkownika JVM | `przestrzeń_użytkownika/Java/자바가상기계.java` |
 | ARM64 maszyna Połącz | `maszyna/*.c`, `rozruch_maszyny/` |
 | TCP·UDP·FTP | `sieć_Stos/sieć_Stos.c`, `sieć_Stos/transfer_plików.c` |
 | C kompilator_narzędzie 이식 | `C_kompilator/` |
@@ -61,8 +61,8 @@ Wstecz_towar 이름과 바뀐 이름이 있다. C/Java 대응표의 nazwa_pliku�
 ## 보존하는 SD Nazwa
 
 `public`, `class`, `int`는 예약어다. `String`, `main`, 배열의 `length`는 예약어가 아니다.
-bieżący_towar 다섯 Java 예제는 `Uruchom_2()`·`실행인수`·polski 화면/wątek_WARTOŚĆ API를 사용해
-예약어·리터럴 외의 식별자를 한국어로 작성한다. 화면/가닥은 표준 객체를
+bieżący_towar 다섯 Java 예제는 `Uruchom_2()`·`실행인수`·polski ekran/wątek_WARTOŚĆ API를 사용해
+예약어·리터럴 외의 식별자를 한국어로 작성한다. ekran/가닥은 표준 객체를
 감싸지 않고 własny JVM에 직접 구현했다. 자세한 계약은 [polski Java API](../한국어자바/plik_README_eb81d7d9.md)를 본다.
 
 표준 javac는 ciąg_WARTOŚĆ 리터럴에 `java.lang.String`, ciąg_WARTOŚĆ 결합에 `StringBuilder`
@@ -138,7 +138,7 @@ ASCII 파일명과 Python의 영어 deklaracja 위치를 기록한다.
 기존 호환 진입점에는 영어 이름이 남아 있다. 따라서 전체 저장소가
 예약어 외 100% 한국어라고 판정하지 않는다.
 `narzędzia/명명검사.py --C_Język`는 Aktywny ARM64 소스의 deklaracja, C 의미 Analiza_WARTOŚĆ,
-x86 Java 커널과 공용 번역기의 własny deklaracja, Java 예제 전체 identyfikator_WARTOŚĆ,
+x86 Java 커널과 공용 번역기의 własny deklaracja, Java przykład 전체 identyfikator_WARTOŚĆ,
 ARM64 Python 예제와 직접 GUI/가닥에 표준 래퍼가 없는지를 별도로 검사한다.
 
 ## bieżący_towar 기능을 기준으로 보완한 Nazwa
@@ -156,7 +156,7 @@ nazwa_pliku 이름은 주된 기능을 나타내고, FUNKCJA_WARTOŚĆ 이름은
 | `profile`, `heap_words` | `wykonanie_cel`, `sterta_Word_ILE_LICZB` | jądro_WARTOŚĆ·przestrzeń_użytkownika 구분과 przydzielić_Pamięć Pamięć_WARTOŚĆ 공간의 maszyna 낱말 identyfikator |
 | `pc`, `op` | `polecenie_stanowisko`, `명령번호` | 바이트코드에서의 위치와 수행할 명령의 INDEKS |
 | `x`, `y`, `w`, `h` | `współrzędna_X`, `Y_współrzędna`, `영역너비`, `region_wysokość` | zdalny_WARTOŚĆ 화면의 위치와 직사각형 Rozmiar |
-| `p`, `n`, `i`, `j` | `dane_stanowisko`, `WARTOŚĆ`, `순번`, `안쪽순번` | zdalny_WARTOŚĆ 화면 dane·cyfra_WARTOŚĆ·iteracja_WARTOŚĆ indeks_pozycji; 파일별 기능을 확인해 적용 |
+| `p`, `n`, `i`, `j` | `dane_stanowisko`, `WARTOŚĆ`, `순번`, `안쪽순번` | zdalny_WARTOŚĆ ekran dane·cyfra_WARTOŚĆ·iteracja_WARTOŚĆ indeks_pozycji; 파일별 기능을 확인해 적용 |
 | `aot_heap_info`, `__stack_top` | `drzewo_obiektów_aplikacji_Pamięć_WYSZUKAJ`, `커널쌓임공간끝` | maszyna Połącz 규약을 유지하면서 własny 소스에서 사용하는 Nazwa |
 | `앞캐리지` | `앞줄복귀` | 앞서 받은 문자가 줄복귀였는지 기억하여 중복 줄바꿈을 막음 |
 
@@ -164,7 +164,7 @@ nazwa_pliku 이름은 주된 기능을 나타내고, FUNKCJA_WARTOŚĆ 이름은
 추가로 보존한 C·POSIX/lwIP/libassh 이름의 이유는
 [Standard_nazwa_dowód.json](Standard_nazwa_dowód.json)에 기록한다.
 `C_kompilator/kompilator_narzędzie.c`는 TinyCC zewnętrzny_WARTOŚĆ 원문을 포함하는 Połącz 파일로 własny 선언이 없어서
-C własny deklaracja 분석에서는 제외한다. rzeczywisty_dane jądro_WARTOŚĆ 빌드에서는 계속 컴파일한다.
+C własny deklaracja 분석에서는 제외한다. rzeczywisty_dane jądro_WARTOŚĆ 빌드에서는 Kontynuuj 컴파일한다.
 
 ### 말의 뿌리와 새로운 복합 Nazwa
 

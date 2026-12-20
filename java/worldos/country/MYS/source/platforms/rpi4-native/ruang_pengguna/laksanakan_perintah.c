@@ -11,3 +11,5 @@ int pengguna_Mula(int 전달값) {
 }
 void *memset(void *data_jawatan, int VALUE, size_t pemasukan_COUNT) { unsigned char *destinasi_data = data_jawatan; while (pemasukan_COUNT--) *destinasi_data++ = VALUE; return data_jawatan; }
 void *memcpy(void *destinasi_data, const void *rentetan_data, size_t pemasukan_COUNT) { unsigned char *첫째값 = destinasi_data; const unsigned char *SECOND_VALUE = rentetan_data; while (pemasukan_COUNT--) *첫째값++ = *SECOND_VALUE++; return destinasi_data; }
+
+extern __typeof__(pengguna_Mula) user_start __attribute__((alias("pengguna_Mula")));

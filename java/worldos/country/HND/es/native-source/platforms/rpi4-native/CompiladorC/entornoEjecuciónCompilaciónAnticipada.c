@@ -18,3 +18,14 @@ void salidaJava(palabraMáquina posiciónDatos,int valorNumérico,int nuevaLíne
 }
 palabraMáquina escrituraArchivoJava(palabraMáquina ruta,palabraMáquina valor){const char*datosCadena=(const char*)valor;unsigned númeroElementosElementoLista=longitud(datosCadena);int manejadorArchivo=abrirArchivo((const char*)ruta,escribirValorSolamente|AusenteSiCrear|ContenidoTruncar,0600);if(manejadorArchivo<0)pruebaFalloJava();int valorDevuelto=escribirDatosArchivo(manejadorArchivo,datosCadena,númeroElementosElementoLista);cerrarArchivo(manejadorArchivo);if(valorDevuelto!=(int)númeroElementosElementoLista)pruebaFalloJava();return 0;}
 palabraMáquina lecturaArchivoJava(palabraMáquina ruta){int manejadorArchivo=abrirArchivo((const char*)ruta,leerValorSolamente,0);if(manejadorArchivo<0)pruebaFalloJava();int númeroElementosElementoLista=tamañoArchivo(manejadorArchivo);if(númeroElementosElementoLista<0||númeroElementosElementoLista>16384||(unsigned)(númeroElementosElementoLista+8)/8>8192-capacidadUsado)pruebaFalloJava();char*posiciónDatos=(char*)(almacenamientoMontículo+capacidadUsado);capacidadUsado+=(númeroElementosElementoLista+8)/8;int valorDevuelto=leerDatosArchivo(manejadorArchivo,posiciónDatos,númeroElementosElementoLista);cerrarArchivo(manejadorArchivo);if(valorDevuelto!=númeroElementosElementoLista)pruebaFalloJava();posiciónDatos[númeroElementosElementoLista]=0;return (palabraMáquina)posiciónDatos;}
+
+extern __typeof__(apiladoJava) jpush __attribute__((alias("apiladoJava")));
+extern __typeof__(arregloJava) jarray __attribute__((alias("arregloJava")));
+extern __typeof__(divisiónJava) jdivide __attribute__((alias("divisiónJava")));
+extern __typeof__(escrituraArchivoJava) jfwrite __attribute__((alias("escrituraArchivoJava")));
+extern __typeof__(lecturaArchivoJava) jfread __attribute__((alias("lecturaArchivoJava")));
+extern __typeof__(longitudJava) jlength __attribute__((alias("longitudJava")));
+extern __typeof__(pruebaFalloJava) jfail __attribute__((alias("pruebaFalloJava")));
+extern __typeof__(salidaJava) jprint __attribute__((alias("salidaJava")));
+extern __typeof__(valorDesapilarJava) jpop __attribute__((alias("valorDesapilarJava")));
+extern __typeof__(índiceJava) jindex __attribute__((alias("índiceJava")));

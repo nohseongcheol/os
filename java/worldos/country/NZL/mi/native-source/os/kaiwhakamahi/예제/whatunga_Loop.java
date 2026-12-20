@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 최대 rahi/홀수 roa_uara 데이터그램으로 tūturu_raraunga RTL8139 수신 Loop_uara 순환을 시험한다. */
+/** mōrahi rahi/홀수 roa_uara 데이터그램으로 tūturu_raraunga RTL8139 수신 Loop_uara 순환을 시험한다. */
 public final class whatunga_Loop {
     public static int whakahaere() {
         if (kaiwhakamahi.인수개수() != 1) { kaiwhakamahi.Tuhia("Usage: run stress PORT\n"); return 2; }

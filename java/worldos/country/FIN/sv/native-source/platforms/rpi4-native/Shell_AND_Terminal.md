@@ -22,7 +22,7 @@ QEMU köra_kommando 도구가 VNC 키보드/마우스를 UART 입력으로 변�
 
 ## 창과 indata_värde
 
-- 640×480~1920×1080 화면에서 최대 네 개 kommandotolk Fönster, standardvärde 568×360(68열 × 19행)과 senaste_värde 160행 보관, standardvärde ANSI 색상·markör_värde_04ee3e20·radera_post Process_värde_post.
+- 640×480~1920×1080 화면에서 maximum 네 개 kommandotolk Fönster, standardvärde 568×360(68열 × 19행)과 senaste_värde 160행 보관, standardvärde ANSI 색상·markör_värde_04ee3e20·radera_post Process_värde_post.
 - 상단 **+ New terminal** 또는 Ctrl+Shift+T로 새 창을 연다. 제목줄을 끌어 이동하고 Fönster/상단 버튼을 클릭하거나 F6으로 전환한다. 각 창의 작업 sökväg_2·variabel_värde·kommando LOG_POST·indata_värde 중인 줄은 독립적이다.
 - UTF-8 한글·CJK·라틴 문자와 일부 이모지 비트맵 teckensnitt_värde. 복잡한 문자 조판·결합 문자·양방향 länkningslayout·모든 Unicode 글리프를 보장하지 않는다.
 - 좌우 방향키/Home/End/Delete/Backspace로 명령을 편집하고 위아래 방향키로 senaste_värde 16개 명령을 찾는다. 긴 명령은 indata_värde 줄을 가로로 이동해 보여 주며 `<`, `>`가 숨겨진 부분을 나타낸다.
@@ -67,7 +67,7 @@ eget 처리하면 **F9**를 사용한다. Alt 단독은 byta_läge 키가 아니
 | `head [-n N] [FILE]`, `tail [-n N] [FILE]` | framåtvänd_värde/BACK_värde N줄, standardvärde 10줄 |
 | `tee [-a] FILE` | 표준 입력을 파일과 표준 출력에 LOG_POST |
 | `export NAME=VALUE`, `unset NAME`, `env` | Shell variabel_värde Inställningar·삭제·post_ange; HOME/PWD는 Läs 전용 |
-| `sh FILE`, `source FILE` | kommando 파일을 같은 Shell 환경에서 줄별 köra_kommando; 최대 kapsling_värde 3 |
+| `sh FILE`, `source FILE` | kommando 파일을 같은 Shell 환경에서 줄별 köra_kommando; maximum kapsling_värde 3 |
 | `true`, `false`, `exit [N]` | status_värde 0/1; skript_värde 안의 exit는 aktuellt_objekt skript_värde Utgång_app |
 | `history`, `clear` | kommando LOG_POST·skärmbild radera_post |
 | `vi FILE` | EL0 vi metod_läge Editor: indata_värde/kommando läge_värde, UTF-8 flytta_värde, 검색, 삭제·kopia_värde·klistra_in_SMS·되돌리기, `:w`/`:q`/`:wq` |
@@ -83,7 +83,7 @@ echo "안녕하세요" > 인사.txt
 echo "반갑습니다" >> 인사.txt
 cat < 인사.txt | grep 안녕 | tee 추림.txt | wc -l
 cp 인사.txt kopia_värde.txt
-mv kopia_värde.txt 새이름.txt
+mv kopia_värde.txt Nytt_namn.txt
 export Namn=누리
 echo "$이름: ${PWD}"
 false && echo 건너뜀 || echo återställa_status
@@ -94,17 +94,17 @@ sh köra_kommando.sh
 echo $?
 ```
 
-## 문법과 제한
+## 문법과 Gräns
 
 작은따옴표·큰따옴표·백슬래시, `$NAME`/`${NAME}`/`$?`, Ord_värde framåtvänd_värde `~`, inmatningsrad 주석 `#`, 순차 köra_kommando `;`, villkor köra_kommando `&&`/`||`, 파이프 `|`, indata_värde `<`, 새 utmatningsposition `>`, Lägga_till_post utmatningsposition `>>`를 제공한다. variabel_värde 확장은 argument 안에서 수행하며 tillägg_värde 결과를 공백으로 försöka_igen_värde 나누지 않는다. `export`의 값은 Shell 안에서만 공유하며 användarutrymme ELF의 envp/getenv 환경은 아직 없다.
 
-파이프는 각 단계를 순서대로 실행하고 최대 **16384바이트**를 Nästa_objekt 단계로 넘긴다. 여러 프로세스가 동시에 읽고 쓰는 POSIX 파이프가 아니다. kapacitet_värde 초과는 fel 28과 fel_värde 상태를 반환하고 해당 실행을 중단한다. `<`는 EOF를 제공하며 `>`/`>>`는 stdout만 바꾼다. EL0 fd 2는 skärmbild/UART로 출력된다. `2>` 등 번호를 붙인 리다이렉션은 거부한다. 일부 내장 명령의 진단은 stdout을 사용한다. 연결한 프로그램의 `exit N` 진단은 데이터에 섞이지 않도록 생략한다.
+파이프는 각 단계를 순서대로 실행하고 maximum **16384바이트**를 Nästa_objekt 단계로 넘긴다. 여러 프로세스가 동시에 읽고 쓰는 POSIX 파이프가 아니다. kapacitet_värde 초과는 fel 28과 fel_värde 상태를 반환하고 해당 실행을 중단한다. `<`는 EOF를 제공하며 `>`/`>>`는 stdout만 바꾼다. EL0 fd 2는 skärmbild/UART로 출력된다. `2>` 등 번호를 붙인 리다이렉션은 거부한다. 일부 내장 명령의 진단은 stdout을 사용한다. 연결한 프로그램의 `exit N` 진단은 데이터에 섞이지 않도록 생략한다.
 
 `vi`, `edit`, `load`, `gui`, `terminal`, `sh`, `source`에는 파이프와 리다이렉션을 적용할 nummer 없다. 리다이렉션 파일을 열지 못하거나 파이프 용량을 초과하면 aktuellt_objekt 명령줄을 중단하며, 그 줄의 뒤쪽 `||` 명령도 실행하지 않는다. skript_värde 파일을 입력할 때 멀티라인 Citat·이어 쓰기는 제공하지 않는다. `if`/`for`/`while`, FUNKTION_värde, kommando 치환, glob, 별칭, 백그라운드 `&`, jobs/fg/bg, 일반 프로세스·신호·PTY는 아직 없다. Bash/POSIX sh 전체 호환으로 표시하지 않는다.
 
-filnamn 64개 × 각 16384바이트, 루트 외 디렉터리 15개, filnamn 서술자 16개, sökväg_2 최대 UTF-8 63바이트다. peer_värde/절대 경로와 `.`/`..`를 정규화하지만 behörighet_värde·심볼릭 링크·마운트·디스크 영속 저장은 없다. **filnamn·디렉터리·variabel_värde·기록의 수정 내용은 재부팅하면 사라진다.** användarutrymme 실행도 aktuellt_objekt Shell 경로를 사용한다. Java/Python/C++의 filnamn API는 같은 RAM 저장소를 본다. `/example`의 세 Språk 예제와 설명서는 부팅할 때 원본으로 준비된다.
+filnamn 64개 × 각 16384바이트, 루트 외 디렉터리 15개, filnamn 서술자 16개, sökväg_2 maximum UTF-8 63바이트다. peer_värde/절대 경로와 `.`/`..`를 정규화하지만 behörighet_värde·심볼릭 링크·마운트·디스크 영속 저장은 없다. **filnamn·디렉터리·variabel_värde·기록의 Ändra 내용은 재부팅하면 사라진다.** användarutrymme 실행도 aktuellt_objekt Shell 경로를 사용한다. Java/Python/C++의 filnamn API는 같은 RAM 저장소를 본다. `/example`의 세 Språk 예제와 설명서는 부팅할 때 원본으로 준비된다.
 
-한 명령줄은 4096바이트, 구문 kod_värde 128개, köra_kommando argument 32개, 변수는 16개(Namn 31바이트·värde 255바이트)까지다. användarutrymme 프로그램에 전달하는 인수는 기존 ABI대로 최대 8개·각 255바이트다. kommando 기록은 1024바이트 이하 줄을 senaste_värde 16개까지 저장한다.
+한 명령줄은 4096바이트, 구문 kod_värde 128개, köra_kommando argument 32개, 변수는 16개(Namn 31바이트·värde 255바이트)까지다. användarutrymme 프로그램에 전달하는 인수는 기존 ABI대로 maximum 8개·각 255바이트다. kommando 기록은 1024바이트 이하 줄을 senaste_värde 16개까지 저장한다.
 
 ## 재현 가능한 tester
 
@@ -123,20 +123,20 @@ Shell 시험은 verklig_data raspi4b QEMU에서 sökväg_2·filnamn·variabel_v�
 ## 마우스로 Storlek ändra_värde
 
 네 모서리의 안쪽 8픽셀에 마우스를 대면 방향에 맞는 대각선 양방향 포인터가
-나타난다. **왼쪽 버튼을 누른 채 끌고 놓는다.** HÖGER 버튼으로는 크기가 바뀌지 않는다.
-fönster_titel 표시줄의 나머지 부분은 flytta_värde, HÖGER 위 X는 닫기다.
-최소 크기는 360×216이며 최대 크기는 aktuellt_objekt skärmbild 안에 제한된다.
-각 창의 tecken_värde 칸은 `(폭-24)/8`spalt_värde, `(높이-56)/16`행이다. `terminal size`로 조회한다.
+나타난다. **vänster 버튼을 누른 채 끌고 놓는다.** HÖGER 버튼으로는 크기가 바뀌지 않는다.
+fönster_titel 표시줄의 나머지 부분은 flytta_värde, HÖGER Överkant X는 닫기다.
+minimum 크기는 360×216이며 maximum 크기는 aktuellt_objekt skärmbild 안에 제한된다.
+각 창의 tecken_värde 칸은 `(폭-24)/8`spalt_värde, `(höjd-56)/16`행이다. `terminal size`로 조회한다.
 
 명령줄의 indata_värde·markör_värde_04ee3e20·기록과 vi의 미저장 문서를 유지하며 보이는 영역을 갱신한다.
 지난 출력은 저장된 inmatningsrad 단위를 유지하고, 좁아진 창에서 가려진 열은 försöka_igen_värde 넓히면
 볼 nummer 있다. 과거 utmatningsposition 전체를 새 너비에 맞춰 재배열하는 기능은 아니다.
 크기를 바꾼 BACK_värde 출력되는 글은 새 spalt_värde 수로 줄바꿈한다. vi는 indata_värde vänta_värde 중에도
 SVC 16의 Åtgärd 3으로 aktuellt_objekt Storlek(상위 16비트 RAD_värde, 하위 16비트 spalt_värde)를 조회한다.
-interaktiv tty의 kärna_värde skärmbild utmatningsposition 시간은 användarutrymme 계산 기한에서 제외하며, indata_värde vänta_värde 없이
+interaktiv tty의 kärna_värde skärmbild utmatningsposition 시간은 användarutrymme kalkylering 기한에서 제외하며, indata_värde vänta_värde 없이
 계산만 반복하는 användarutrymme 프로그램의 tid_värde 제한은 유지한다.
 커널이 프레임버퍼에 포인터를 그리며, Remmina 중계는 fjärr_värde 포인터를 숨겨 중복을 피한다.
 로컬 VNC 중계는 standardvärde Raw 인코딩을 사용한다.
 
-validera: `make test-resize` — 640×480·1920×1080에서 네 모서리, 왼쪽/HÖGER 버튼,
-최소·최대 Storlek, markör 복원, indata_värde 보존, vi Store_värde·계속 indata_värde, 창별 크기를 확인한다.
+validera: `make test-resize` — 640×480·1920×1080에서 네 모서리, vänster/HÖGER 버튼,
+minimum·maximum Storlek, markör 복원, indata_värde 보존, vi Store_värde·계속 indata_värde, 창별 크기를 확인한다.

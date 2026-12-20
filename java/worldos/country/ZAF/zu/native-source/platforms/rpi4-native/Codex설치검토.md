@@ -17,7 +17,7 @@
 | Ihele | `umthombo/inkumbulo_Amafayela.java`: RAM Ihele 64개, 파일당 16 KiB, 비영속 | 큰 yenza_umyalo Ihele·프로젝트·Izinhlelo·세션을 위한 영속 VFS, Ihele imvume_inani·Indlela_2·디렉터리 iselulo_inani |
 | 네트워크 | lwIP TCP/UDP는 있으나 `iNethiwekhi_Isitaki/lwipopts.h`의 LWIP_DNS=0, 일반 HTTPS 클라이언트 없음 | DNS, TLS 인증서 qinisekisa·신뢰 저장소·정확한 시각, HTTPS/스트리밍 |
 | 터미널·Amathuluzi | 자체 셸과 GUI 터미널은 있지만 표준 PTY·일반 프로세스 작업 isilawuli_inani 없음 | ingxoxo_nekhompiyutha CLI용 터미널 기능, isihumushi_miyalelo/Ihele 검색/akha_isistimu Amathuluzi Xhumanisa |
-| yenza_umyalo imvume_inani | EL0 보호는 있으나 Codex의 Linux 샌드박스와 같은 정책 집행 환경 없음 | Ihele·네트워크·Umlayelo imvume_inani 정책과 승인 기능; 자체 커널에 맞는 격리 구현 |
+| yenza_umyalo imvume_inani | EL0 보호는 있으나 Codex의 Linux 샌드박스와 같은 정책 집행 inhlalo 없음 | Ihele·네트워크·Umlayelo imvume_inani 정책과 승인 기능; 자체 커널에 맞는 격리 구현 |
 
 여기서 ELF의 PT_TLS는 스레드별 Store_inani 공간이다. HTTPS의 TLS iphasiwedi_inani 통신과 서로 다른 기능이다.
 ELF Ihele 형식을 읽을 수 있다는 사실만으로 Linux yenza_umyalo 환경을 제공하는 것은 아니다.
@@ -37,7 +37,7 @@ SSH/VNC를 위한 iphasiwedi_inani 라이브러리를 넣은 상태도 HTTPS 구
 
 2. **외부 singatha Codex와 자체 ikhenela_inani Xhumanisa — 첫 구현으로 권장**
    Linux PC에서 공식 CLI 또는 app-server를 실행하고 jkoros에는 전용 umsebenzisi Umlayelo/화면을 만든다.
-   호스트의 인증된 연결과 게스트 Ihele Funda·수정·업로드·Umlayelo yenza_umyalo 어댑터가 필요하다.
+   호스트의 인증된 연결과 게스트 Ihele Funda·Lungisa·업로드·Umlayelo yenza_umyalo 어댑터가 필요하다.
    기존 SSH/TCP 경로를 활용할 수 있으나, Ihele 동기화나 Codex 전용 어댑터는 현재 구현되어 있지 않다.
    호스트에서 수행한 빌드와 게스트에서 수행한 yenza_umyalo 결과를 명확히 구분한다.
    이 구성은 자체 커널을 유지하지만, 공식 CLI 자체는 외부 호스트에서 실행된다.
@@ -54,11 +54,11 @@ SSH/VNC를 위한 iphasiwedi_inani 라이브러리를 넣은 상태도 HTTPS 구
 
 ## 단계별 완료 기준
 
-- 직접 이식: `--version` Sebenzisa → 인증/HTTPS → Ihele Funda·수정 → ingane_inani Umlayelo yenza_umyalo →
-  ingxoxo_nekhompiyutha 입력/스트리밍 → imvume_inani 제한·khansela_umsebenzi → 재부팅 후 Izinhlelo/세션 보존을 각각 ulwazi_ngokwenzekile_imininingwane 게스트에서 확인한다.
-- singatha Xhumanisa: 게스트에서 요청 입력 → singatha Codex Inqubo_inani_okufakwayo → 게스트 Ihele guqula_inani qiniseka →
+- 직접 이식: `--version` Sebenzisa → 인증/HTTPS → Ihele Funda·Lungisa → ingane_inani Umlayelo yenza_umyalo →
+  ingxoxo_nekhompiyutha Umfakela/스트리밍 → imvume_inani 제한·khansela_umsebenzi → 재부팅 후 Izinhlelo/세션 보존을 각각 ulwazi_ngokwenzekile_imininingwane 게스트에서 확인한다.
+- singatha Xhumanisa: 게스트에서 요청 Umfakela → singatha Codex Inqubo_inani_okufakwayo → 게스트 Ihele guqula_inani qiniseka →
   게스트 javac/cc yenza_umyalo → 결과 표시를 처음부터 끝까지 검증한다.
-- COSL 상업 조건을 유지하려면 새로 도입하는 런타임/통신 라이브러리의 라이선스와
+- COSL 상업 조건을 유지하려면 새로 도입하는 런타임/Ukuxoxisana 라이브러리의 라이선스와
   Codex 배포 버전의 제3자 고지를 검토한다. 외부 구성요소를 일괄 COSL로 재라이선스하지 않는다.
 
 ## 공식 문서
@@ -68,5 +68,5 @@ SSH/VNC를 위한 iphasiwedi_inani 라이브러리를 넣은 상태도 HTTPS 구
 - [샌드박스](https://learn.chatgpt.com/docs/sandboxing): 운영체제별 집행 indlela_inqubo, Linux의 bubblewrap 및 umsebenzisi 네임스페이스 요구 사항.
 - [공개 구성요소](https://learn.chatgpt.com/docs/open-source): CLI/SDK/app-server의 공개 umthombo_isihlahla 위치와 비공개 구성요소 okunqandayo_inani.
 
-공식 문서에는 jkoros를 uxhaso_inani 대상으로 명시한 내용이 없다. 위 구현 Indlela_2·개발 순서는
+공식 문서에는 jkoros를 uxhaso_inani 대상으로 명시한 내용이 없다. Phezulu 구현 Indlela_2·개발 순서는
 현재 소스와 요구 기능을 대조한 기술적 판단이다.

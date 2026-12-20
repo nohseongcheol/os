@@ -92,3 +92,5 @@ int përdorues_nis(int 미사용값) {
     }
     mp_deinit(); return status_VALUE;
 }
+
+extern __typeof__(përdorues_nis) user_start __attribute__((alias("përdorues_nis")));

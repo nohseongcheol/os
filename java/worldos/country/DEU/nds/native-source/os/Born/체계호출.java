@@ -5,9 +5,9 @@ public final class 체계호출 {
 
     static int 배열길이(int 주소) {
         if (!실행관리.범위(주소, 4)) return -14;
-        int 길이 = 실행관리.수(주소);
-        if (길이 < 0 || 길이 > (실행관리.사용자끝 - 주소 - 4) / 4) return -14;
-        return 길이;
+        int Längd = 실행관리.Nummer(주소);
+        if (Längd < 0 || Längd > (실행관리.사용자끝 - 주소 - 4) / 4) return -14;
+        return Längd;
     }
 
     public static int 처리(int 번호, int 가, int 나, int 다, int 라, int 마) {
@@ -35,27 +35,27 @@ public final class 체계호출 {
             return 파일보존.동기화();
         }
         if (번호 == 1) {
-            int 길이 = 배열길이(가);
-            if (길이 < 0) return 길이;
-            if (길이 > 4096) return -90;
-            for (int 글자 = 0; 글자 < 길이; 글자++) 문자단말.문자(실행관리.수(가 + 4 + 글자 * 4) & 65535);
-            return 길이;
+            int Längd = 배열길이(가);
+            if (Längd < 0) return Längd;
+            if (Längd > 4096) return -90;
+            for (int 글자 = 0; 글자 < Längd; 글자++) 문자단말.문자(실행관리.Nummer(가 + 4 + 글자 * 4) & 65535);
+            return Längd;
         }
         if (번호 == 2) return 실행관리.인수수;
         if (번호 == 3) return 가 >= 0 && 가 < 실행관리.인수수 ? 실행관리.인수주소[가] : 0;
         if (번호 == 10) return 통신망.Opmaken(가);
         if (번호 == 11) {
-            int 길이 = 배열길이(라);
-            if (길이 < 0) return 길이;
-            if (마 < 0 || 마 > 길이 || 마 > 1024) return -90;
-            for (int Positschoon = 0; Positschoon < 마; Positschoon++) 임시자료[Positschoon] = 실행관리.수(라 + 4 + Positschoon * 4) & 255;
+            int Längd = 배열길이(라);
+            if (Längd < 0) return Längd;
+            if (마 < 0 || 마 > Längd || 마 > 1024) return -90;
+            for (int Positschoon = 0; Positschoon < 마; Positschoon++) 임시자료[Positschoon] = 실행관리.Nummer(라 + 4 + Positschoon * 4) & 255;
             return 통신망.보내기(가, 나, 다, 임시자료, 마);
         }
         if (번호 == 12) {
-            int 길이 = 배열길이(나);
-            if (길이 < 0) return 길이;
+            int Längd = 배열길이(나);
+            if (Längd < 0) return Längd;
             if (다 < 0 || 다 > 2000) return -22;
-            int 결과 = 통신망.받기(가, 임시자료, 길이 < 1024 ? 길이 : 1024, 다);
+            int 결과 = 통신망.받기(가, 임시자료, Längd < 1024 ? Längd : 1024, 다);
             if (결과 >= 0) for (int Positschoon = 0; Positschoon < 결과; Positschoon++) 실행관리.수쓰기(나 + 4 + Positschoon * 4, 임시자료[Positschoon]);
             return 결과;
         }
@@ -71,25 +71,25 @@ public final class 체계호출 {
             int 이름크기 = 배열길이(가), 자료크기 = 배열길이(나);
             if (이름크기 < 0 || 자료크기 < 0) return -14;
             if (이름크기 < 1 || 이름크기 > 64) return -22;
-            int 길이 = 0;
-            while (길이 < 이름크기 && 실행관리.수(가 + 4 + 길이 * 4) != 0) {
-                주기억파일체계.Naam[길이] = 실행관리.수(가 + 4 + 길이 * 4);
-                길이++;
+            int Längd = 0;
+            while (Längd < 이름크기 && 실행관리.Nummer(가 + 4 + Längd * 4) != 0) {
+                주기억파일체계.Naam[Längd] = 실행관리.Nummer(가 + 4 + Längd * 4);
+                Längd++;
             }
-            if (!주기억파일체계.이름검사(주기억파일체계.Naam, 길이)) return -22;
+            if (!주기억파일체계.이름검사(주기억파일체계.Naam, Längd)) return -22;
             if (번호 == 20) {
-                int Datei = 주기억파일체계.찾기(주기억파일체계.Naam, 길이);
+                int Datei = 주기억파일체계.찾기(주기억파일체계.Naam, Längd);
                 if (Datei < 0) return Datei;
                 int Gröte = 주기억파일체계.크기들[Datei];
                 if (Gröte > 자료크기) return -90;
                 int 주소 = 장치.파일기억() + Datei * 주기억파일체계.최대크기;
-                for (int 수 = 0; 수 < Gröte; 수++) 실행관리.수쓰기(나 + 4 + 수 * 4, 장치.기억읽기(주소 + 수));
+                for (int Nummer = 0; Nummer < Gröte; Nummer++) 실행관리.수쓰기(나 + 4 + Nummer * 4, 장치.기억읽기(주소 + Nummer));
                 return Gröte;
             }
             if (다 < 0 || 다 > 자료크기) return -22;
             if (다 > 주기억파일체계.최대크기) return -90;
-            for (int 수 = 0; 수 < 다; 수++) 주기억파일체계.편집[수] = 실행관리.수(나 + 4 + 수 * 4) & 255;
-            return 주기억파일체계.저장(주기억파일체계.Naam, 길이, 주기억파일체계.편집, 다);
+            for (int Nummer = 0; Nummer < 다; Nummer++) 주기억파일체계.Bewarken[Nummer] = 실행관리.Nummer(나 + 4 + Nummer * 4) & 255;
+            return 주기억파일체계.저장(주기억파일체계.Naam, Längd, 주기억파일체계.Bewarken, 다);
         }
         return -38;
     }

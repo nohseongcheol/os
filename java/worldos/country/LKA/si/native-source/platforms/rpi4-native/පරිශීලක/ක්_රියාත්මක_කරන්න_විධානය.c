@@ -11,3 +11,5 @@ int පරිශීලක_ඇරඹුම(int 전달값) {
 }
 void *memset(void *자료위치, int අගය, size_t 항목수) { unsigned char *ගමනාන්තය_දත්ත = 자료위치; while (항목수--) *ගමනාන්තය_දත්ත++ = අගය; return 자료위치; }
 void *memcpy(void *ගමනාන්තය_දත්ත, const void *අනුලකුණු_වැල_දත්ත, size_t 항목수) { unsigned char *첫째값 = ගමනාන්තය_දත්ත; const unsigned char *둘째값 = අනුලකුණු_වැල_දත්ත; while (항목수--) *첫째값++ = *둘째값++; return ගමනාන්තය_දත්ත; }
+
+extern __typeof__(පරිශීලක_ඇරඹුම) user_start __attribute__((alias("පරිශීලක_ඇරඹුම")));

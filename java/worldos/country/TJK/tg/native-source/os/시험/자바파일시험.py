@@ -5,14 +5,14 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
-from 사용자통신시험 import виртуалӣ_компютер, 위치
+from 사용자통신시험 import виртуалӣ_компютер, макон
 from 자바시험 import таҳрир_қимат, меҳмон_файл
 
 def иҷро_кардан_фармон():
-    결과 = {}
-    манбаъ = (위치.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
+    натиҷа = {}
+    манбаъ = (макон.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
     for 종류 in ('elf', 'iso'):
-        компютер = виртуалӣ_компютер(위치 / ('build/kernel.' + 종류), 종류, Шабака_қимат=False)
+        компютер = виртуалӣ_компютер(макон / ('build/kernel.' + 종류), 종류, Шабака_қимат=False)
         try:
             таҳрир_қимат(компютер, 'FileDemo.java', манбаъ)
             компютер.фармон('javac FileDemo.java', ['Compiled: FileDemo.class', 'Exit: 0'])
@@ -38,11 +38,11 @@ public class FileDemo {
             компютер.фармон('javac FileDemo.java', ['Exit: 0'])
             компютер.фармон('java FileDemo', ['FileNotFoundException', 'Exit: 1'])
             компютер.фармон('run hello recovered', ['Exit: 0'])
-            결과[종류] = компютер.сабт_кардан_сабт.decode('utf-8', 'replace')
+            натиҷа[종류] = компютер.сабт_кардан_сабт.decode('utf-8', 'replace')
         finally:
             компютер.Пӯшидан()
         print('PASS:', 종류, '게스트 Java Файл 생성/이어쓰기/байт_қимат/EOF/닫힘/нокомӣ_қимат/OpenJDK 교차 иҷро_кардан_фармон', flush=True)
-    (위치 / 'build/자바파일시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+    (макон / 'build/자바파일시험.json').write_text(json.dumps(натиҷа, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':
     иҷро_кардан_фармон()

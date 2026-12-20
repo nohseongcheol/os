@@ -2,7 +2,7 @@
 /** UTF-8 tavu_ARVO 경계를 지키는 삽입/삭제, 방향키, komento LOG_TIETUE, Tab valmis_ARVO. */
 public final class rivi_editori {
     static boolean komentorivi;
-    static int[] LOG_TIETUE = new int[16 * 1024], LOG_kesto = new int[16], Store_ARVO = new int[4096], 후보 = new int[64];
+    static int[] LOG_TIETUE = new int[16 * 1024], LOG_kesto = new int[16], Store_ARVO = new int[4096], kandidaatti = new int[64];
     static int LOG_LASKE, LOG_TIETUE_lopettaa_puhelu, Hae_ARVO, 저장길이, Koko, kohdistin_ARVO, 후보수, 후보길이, alku_ikkuna;
     static boolean 가로보기;
     static String 명령들 = "help info pwd cd ls mkdir rmdir touch cp mv rm cat edit load hex echo clear wc grep head tail tee env export unset history sh source true false exit terminal gui vi javac java python pip jaot cc tcc ftpd sshd vncd suojattu_liittymä etä_näyttö run samples example tasks selftest ipconfig ip ifconfig ping route netstat ss ps top free df uptime poweroff";
@@ -19,7 +19,7 @@ public final class rivi_editori {
         if(tavu_LASKE<syöte_kesto)return;
         for(int sijainti=0;sijainti<syöte_kesto;sijainti++)if(명령후보[sijainti]!=명령해석기.syöterivi[sijainti])return;
         후보수++;후보길이=tavu_LASKE+1;
-        for(int sijainti=0;sijainti<tavu_LASKE;sijainti++)후보[sijainti]=명령후보[sijainti];후보[tavu_LASKE]=' ';
+        for(int sijainti=0;sijainti<tavu_LASKE;sijainti++)kandidaatti[sijainti]=명령후보[sijainti];kandidaatti[tavu_LASKE]=' ';
     }
     static int etukamera_ARVO(int lukea_kohdistin) { if (lukea_kohdistin > 0) { lukea_kohdistin--; while (lukea_kohdistin > 0 && (명령해석기.syöterivi[lukea_kohdistin] & 192) == 128) lukea_kohdistin--; } return lukea_kohdistin; }
     static int BACK_ARVO(int lukea_kohdistin) { if (lukea_kohdistin < Koko) { lukea_kohdistin++; while (lukea_kohdistin < Koko && (명령해석기.syöterivi[lukea_kohdistin] & 192) == 128) lukea_kohdistin++; } return lukea_kohdistin; }
@@ -29,8 +29,8 @@ public final class rivi_editori {
         return 글칸수;
     }
     static void yrittää_uudelleen_ARVO() {
-        단말.Kirjoitus("\r\u001b[2K");
-        단말.Kirjoitus(komentorivi ? "jkoros-native> " : "edit> ");
+        pääte.Kirjoitus("\r\u001b[2K");
+        pääte.Kirjoitus(komentorivi ? "jkoros-native> " : "edit> ");
         보이는줄();
     }
     // 한 물리 syöterivi 안에서 좌우로 이동한다. 긴 명령의 재표시가 위쪽 출력을 지우지 않는다.
@@ -40,11 +40,11 @@ public final class rivi_editori {
         while (폭(alku_ikkuna, kohdistin_ARVO) > 보이는폭()) alku_ikkuna = BACK_ARVO(alku_ikkuna);
         int lopettaa_puhelu_toimi = alku_ikkuna;
         while (lopettaa_puhelu_toimi < Koko && 폭(alku_ikkuna, BACK_ARVO(lopettaa_puhelu_toimi)) <= 보이는폭()) lopettaa_puhelu_toimi = BACK_ARVO(lopettaa_puhelu_toimi);
-        단말.Kirjoitus("\r\u001b["); 단말.numero(komentorivi ? 16 : 7); 단말.Kirjoitus("G\u001b[K");
-        if (alku_ikkuna > 0) 단말.문자('<');
+        pääte.Kirjoitus("\r\u001b["); pääte.numero(komentorivi ? 16 : 7); pääte.Kirjoitus("G\u001b[K");
+        if (alku_ikkuna > 0) pääte.문자('<');
         for (int Loop_INDEKSI = alku_ikkuna; Loop_INDEKSI < lopettaa_puhelu_toimi; Loop_INDEKSI++) Taulu.직렬쓰기(명령해석기.syöterivi[Loop_INDEKSI]);
-        단말.문자(lopettaa_puhelu_toimi < Koko ? '>' : ' ');
-        단말.Kirjoitus("\u001b["); 단말.numero(폭(kohdistin_ARVO, lopettaa_puhelu_toimi) + 1); 단말.문자('D');
+        pääte.문자(lopettaa_puhelu_toimi < Koko ? '>' : ' ');
+        pääte.Kirjoitus("\u001b["); pääte.numero(폭(kohdistin_ARVO, lopettaa_puhelu_toimi) + 1); pääte.문자('D');
         가로보기 = alku_ikkuna > 0 || lopettaa_puhelu_toimi < Koko || 폭(0, Koko) > 보이는폭();
     }
     static void liitä_LOG() {
@@ -67,15 +67,15 @@ public final class rivi_editori {
     }
     static void näyttää_LOG() {
         for (int merkintä_LASKE = 0; merkintä_LASKE < LOG_LASKE; merkintä_LASKE++) {
-            int 보관칸 = (LOG_TIETUE_lopettaa_puhelu + 16 - LOG_LASKE + merkintä_LASKE) % 16; 단말.numero(merkintä_LASKE + 1); 단말.Kirjoitus("  ");
-            for (int Loop_INDEKSI = 0; Loop_INDEKSI < LOG_kesto[보관칸]; Loop_INDEKSI++) Taulu.직렬쓰기(LOG_TIETUE[보관칸 * 1024 + Loop_INDEKSI]); 단말.문자(10);
+            int 보관칸 = (LOG_TIETUE_lopettaa_puhelu + 16 - LOG_LASKE + merkintä_LASKE) % 16; pääte.numero(merkintä_LASKE + 1); pääte.Kirjoitus("  ");
+            for (int Loop_INDEKSI = 0; Loop_INDEKSI < LOG_kesto[보관칸]; Loop_INDEKSI++) Taulu.직렬쓰기(LOG_TIETUE[보관칸 * 1024 + Loop_INDEKSI]); pääte.문자(10);
         }
     }
     static void 후보넣기(int[] data_MATRIISI, int alku_toimi, int merkintä_LASKE, int 접두말, int summa_LASKE, boolean Directory_numero) {
         if (merkintä_LASKE < summa_LASKE || merkintä_LASKE > 62) return;
         for (int Loop_INDEKSI = 0; Loop_INDEKSI < summa_LASKE; Loop_INDEKSI++) if (data_MATRIISI[alku_toimi + Loop_INDEKSI] != 명령해석기.syöterivi[접두말 + Loop_INDEKSI]) return;
         후보수++; 후보길이 = merkintä_LASKE + 1;
-        for (int Loop_INDEKSI = 0; Loop_INDEKSI < merkintä_LASKE; Loop_INDEKSI++) 후보[Loop_INDEKSI] = data_MATRIISI[alku_toimi + Loop_INDEKSI]; 후보[merkintä_LASKE] = Directory_numero ? '/' : ' ';
+        for (int Loop_INDEKSI = 0; Loop_INDEKSI < merkintä_LASKE; Loop_INDEKSI++) kandidaatti[Loop_INDEKSI] = data_MATRIISI[alku_toimi + Loop_INDEKSI]; kandidaatti[merkintä_LASKE] = Directory_numero ? '/' : ' ';
     }
     static void valmis_ARVO() {
         if (!komentorivi || kohdistin_ARVO != Koko) return;
@@ -104,14 +104,14 @@ public final class rivi_editori {
         }
         if (후보수 != 1) { Taulu.직렬쓰기(7); return; }
         for (int Loop_INDEKSI = merkintä_LASKE; Loop_INDEKSI < 후보길이 && Koko < 명령해석기.syöterivi.length - 1; Loop_INDEKSI++) {
-            if (후보[Loop_INDEKSI] == ' ' && Loop_INDEKSI != 후보길이 - 1) 명령해석기.syöterivi[Koko++] = '\\';
-            명령해석기.syöterivi[Koko++] = 후보[Loop_INDEKSI];
+            if (kandidaatti[Loop_INDEKSI] == ' ' && Loop_INDEKSI != 후보길이 - 1) 명령해석기.syöterivi[Koko++] = '\\';
+            명령해석기.syöterivi[Koko++] = kandidaatti[Loop_INDEKSI];
         }
         kohdistin_ARVO = Koko; yrittää_uudelleen_ARVO();
     }
     static int 탈출읽기() {
-        int 시작점 = Taulu.밀리초();
-        while (Taulu.밀리초() - 시작점 < 80) { int tavu_data = Taulu.직렬읽기(); if (tavu_data >= 0) return tavu_data; Taulu.TUOTTO_suoritin(); }
+        int 시작점 = Taulu.millisekunti();
+        while (Taulu.millisekunti() - 시작점 < 80) { int tavu_data = Taulu.직렬읽기(); if (tavu_data >= 0) return tavu_data; Taulu.TUOTTO_suoritin(); }
         return -1;
     }
     static void 탈출() {
@@ -138,9 +138,9 @@ public final class rivi_editori {
             if (Taulu.komentotulkki(14) != 0) yrittää_uudelleen_ARVO(); if (tavu_data < 0) { Taulu.TUOTTO_suoritin(); continue; }
             if (tavu_data == 10 && 명령해석기.Edellinen_rivi) { 명령해석기.Edellinen_rivi = false; continue; } 명령해석기.Edellinen_rivi = tavu_data == 13;
             if (tavu_data == 27) { 탈출(); continue; }
-            if (tavu_data == 3) { 단말.Kirjoitus("^C\n"); return -1; }
+            if (tavu_data == 3) { pääte.Kirjoitus("^C\n"); return -1; }
             if (tavu_data == 4 && Koko == 0 && komentorivi) { if (Taulu.komentotulkki(2) != 0) 명령해석기.komentotulkki(true); return -1; }
-            if (tavu_data == 13 || tavu_data == 10) { 단말.문자(10); if (!ylivuoto) liitä_LOG(); return ylivuoto ? -2 : Koko; }
+            if (tavu_data == 13 || tavu_data == 10) { pääte.문자(10); if (!ylivuoto) liitä_LOG(); return ylivuoto ? -2 : Koko; }
             if (tavu_data == 9 && komentorivi) { valmis_ARVO(); continue; }
             if (tavu_data == 1 || tavu_data == 5) { kohdistin_ARVO = tavu_data == 1 ? 0 : Koko; yrittää_uudelleen_ARVO(); continue; }
             if (tavu_data == 8 || tavu_data == 127 || tavu_data == 21) {

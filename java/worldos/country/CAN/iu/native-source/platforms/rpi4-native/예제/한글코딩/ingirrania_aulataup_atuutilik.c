@@ -15,7 +15,7 @@ int pigiarli_atuqtuq_pilirijjut(int 인수) {
     int kasurli = 통신연결받기(ikiaqqitittivik_atuutilik, 0, 0);
     if (kasurli < 0) return 4;
     unsigned char 보낼것[1500], 받은것[1500];
-    for (int 수 = 0; 수 < 1500; 수++) 보낼것[수] = (unsigned char)수;
+    for (int ᓈᓴᐅᑦ = 0; ᓈᓴᐅᑦ < 1500; ᓈᓴᐅᑦ++) 보낼것[ᓈᓴᐅᑦ] = (unsigned char)ᓈᓴᐅᑦ;
     int 보낸수 = 0;
     while (보낸수 < 1024) {
         int takininga_atuutilik = titiraq_ini_titiqqat(손님, 보낼것 + 보낸수, sizeof(보낼것) - 보낸수);
@@ -31,7 +31,7 @@ int pigiarli_atuqtuq_pilirijjut(int 인수) {
         if (takininga_atuutilik <= 0) return 7;
         받은수 += takininga_atuutilik;
     }
-    for (int 수 = 0; 수 < 받은수; 수++) if (받은것[수] != 보낼것[수]) return 8;
+    for (int ᓈᓴᐅᑦ = 0; ᓈᓴᐅᑦ < 받은수; ᓈᓴᐅᑦ++) if (받은것[ᓈᓴᐅᑦ] != 보낼것[ᓈᓴᐅᑦ]) return 8;
     if (파일자료읽기(kasurli, 받은것, 1) != 0) return 9;
     if (titiraq_ini_titiqqat(kasurli, 보낼것, 1) != -1 || 오류번호 != 32) return 10;
     matuli_ini(kasurli); matuli_ini(ikiaqqitittivik_atuutilik);

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""dejanski_podatki raspi4b 부팅, UART 입력, 재실행, framebuffer 픽셀을 검사한다."""
+"""dejanski_podatki raspi4b 부팅, UART Vnos, 재실행, framebuffer 픽셀을 검사한다."""
 import hashlib
 import json
 from pathlib import Path
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             lupina('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             risba_pot = 출력결과 / 'java-framebuffer'; risba_pot.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(pobuda_koren / 'dist/jkoros-native-korean.jar'), '-d', str(risba_pot), str(pobuda_koren / '시험/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(pobuda_koren / 'dist/jkoros-native-korean.jar'), '-d', str(risba_pot), str(pobuda_koren / '시험/Java/화면시험.java')])
             Upload_Datoteke('화면시험.class', (risba_pot / '화면시험.class').read_bytes())
-            lupina('java 화면시험', ['화면 izrezek zavrniti_VALUE', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            lupina('java 화면시험', ['ekran izrezek zavrniti_VALUE', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             lupina('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as odjemalec:
                 odjemalec.settimeout(10)

@@ -51,9 +51,9 @@ Java 파일은 필요한 클래스들을 한꺼번에 전달한다. 출력 옆�
 - jimatüsü_ajutuu 필드와 jimatüsü_ajutuu 함수, 매개변수·반환값, 재귀, 클래스별 지연 초기화와 anaajaa 순환.
 - 조건문, 반복문, 단락 평가, 삼항식, waneepiasü `switch`, 넓은 지역 변수 인덱스.
 - 덧셈·뺄셈·곱셈·나눗셈·나머지·wiitü_ajutuu 연산과 이동. Java의 오버플로 및 `MIN_VALUE / -1` 동작을 유지한다.
-- `int[]` 생성·초기값 0·akaliaa_ajutuu·읽기·ashajaa·참조 비교. 256KiB 고정 matüriisü_ajutuu 영역, 널/첨자/크기/공간 검사.
+- `int[]` 생성·초기값 0·akaliaa_ajutuu·읽기·ashajaa·참조 비교. 256KiB 고정 matüriisü_ajutuu 영역, 널/첨자/Ajaꞌapüin/공간 검사.
 - kaleena_ajutuu 리터럴과 `String` 참조, `length()` 및 `charAt()`. 문자열은 UTF-16 코드 단위로 저장하고 같은 리터럴은 공유한다. NUL 및 대리쌍도 시험한다.
-- 한국어 akotchijuushi_ajutuu_55654bf1·함수·변수·anaajaalaa 이름.
+- 한국어 akotchijuushi_ajutuu_55654bf1·함수·변수·anaajaalaa anülia.
 
 `new Object`, 인스턴스 apülajanaa_ajutuu/함수, 상속/인터페이스, `long/float/double` 실행 akumajiraa_ajutuu, `int[]` 이외 matüriisü_ajutuu, kaleena_ajutuu 동적 결합, Java 표준 anaajaalee, 예외 처리, 스레드·awanaawajaa·GC는 미지원이다. 실행에 필요한 미지원 바이트코드나 외부 호출을 발견하면 실패한다. 사용되지 않는 ajutuu_aneekuushitüjülia 생성자는 실행 코드로 만들지 않는다. Java 8 문법이어도 모든 프로그램을 컴파일할 수 있다는 뜻은 아니다.
 
@@ -64,7 +64,7 @@ Java 파일은 필요한 클래스들을 한꺼번에 전달한다. 출력 옆�
 | 1 | 0으로 나눔 |
 | 2 | 널 참조 |
 | 3 | matüriisü_ajutuu/kaleena_ajutuu 첨자 külipü_ayaakuaapijana 초과 |
-| 4 | 음수 matüriisü_ajutuu 크기 |
+| 4 | 음수 matüriisü_ajutuu Ajaꞌapüin |
 | 5 | matüriisü_ajutuu 영역 부족 |
 
 matüriisü_ajutuu 영역은 증가식 할당이며 회수하지 않는다. 재귀 스택의 경계 검사도 아직 없으므로 무제한 재귀를 안전하게 처리하는 런타임은 아니다. 특권 keetnerü_ajutuu 및 신뢰할 수 있는 작은 프로그램용 초기 구현이다.

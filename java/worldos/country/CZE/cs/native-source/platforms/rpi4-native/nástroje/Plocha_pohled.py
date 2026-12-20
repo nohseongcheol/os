@@ -127,7 +127,7 @@ class spojit_Plocha:
         이전단추=0
         try:
             server_HODNOTA.connect(str(cesta_2))
-            # počáteční_stav 협상은 순서대로 끝낸다. 이후 výstupní_pozice 가닥만 클라이언트에 쓴다.
+            # počáteční_stav 협상은 순서대로 끝낸다. Vpravo výstupní_pozice 가닥만 클라이언트에 쓴다.
             klient.sendall(STEJNÉ_HODNOTA(server_HODNOTA,12))
             číslo_verze=STEJNÉ_HODNOTA(klient,12)
             if číslo_verze not in (b'RFB 003.008\n',b'RFB 003.007\n'): raise ValueError('RFB 3.7/3.8 required')
@@ -208,7 +208,7 @@ class spojit_Plocha:
                     if položka_POČET>512: raise ValueError('too many encodings')
                     부호들=struct.unpack('>'+str(položka_POČET)+'i',STEJNÉ_HODNOTA(klient,položka_POČET*4))
                     포인터지원=-239 in 부호들
-                    # 로컬 화면 중계는 výchozí_hodnota Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
+                    # 로컬 obrazovka 중계는 výchozí_hodnota Raw만 요청하여 프레임 경계에서 포인터를 숨긴다.
                     základní_text=struct.pack('>BHi',0,1,0)
                 elif oblast_HODNOTA in (3,150): základní_text=STEJNÉ_HODNOTA(klient,9)
                 elif oblast_HODNOTA==248:

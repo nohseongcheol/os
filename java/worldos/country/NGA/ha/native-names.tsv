@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_kalma	functional-proposal
+test_언어	test_harshe	functional-proposal
 가닥	hira_Daraja	functional-proposal
 가닥객체	hira_abu	functional-proposal
 가닥대상	hira_tageti	functional-proposal
@@ -32,6 +34,7 @@ original	localized	status
 객체	abu_Daraja	functional-proposal
 객체참조	abu_Manazarta	functional-proposal
 갱신	Wartsakewa	functional-proposal
+거리	nisa	functional-proposal
 거부	kore_Daraja	functional-proposal
 검사식	Bincika_Aiyana_alƙaluma	functional-proposal
 검사합	checksum	functional-proposal
@@ -57,6 +60,7 @@ original	localized	status
 경로이름	Hanyar_shiga_Suna	functional-proposal
 경로인수	Hanyar_shiga_Tubalin_aiki	functional-proposal
 경로확인	inganta_Hanyar_shiga	functional-proposal
+계속	Ci_gaba	functional-proposal
 계승	faktoriyal	functional-proposal
 계층	Tsarkiya_Daraja	functional-proposal
 고객	abokin_hulda_Daraja	functional-proposal
@@ -168,6 +172,7 @@ original	localized	status
 길이주소	Tsawo_imel	functional-proposal
 길이포인터	Tsawo_manuni	functional-proposal
 깃발	Tuta_Daraja	functional-proposal
+까닭	sila	functional-proposal
 꺼내기	POP_Daraja	functional-proposal
 꼬리	na_karshe_Daraja	functional-proposal
 꼬리표들	Nau_o_i_Jeri	functional-proposal
@@ -186,6 +191,7 @@ original	localized	status
 끝점	Ƙarshe_maki	functional-proposal
 끝주소	Ƙarshe_imel	functional-proposal
 끼워넣기	Saka	functional-proposal
+나누기	rabawa	functional-proposal
 내려받기	zazzage	functional-proposal
 내보낼함수	Fitar_da_tsari	functional-proposal
 내부값	na_gida	functional-proposal
@@ -196,6 +202,7 @@ original	localized	status
 넘침	Mamayar_bayanai_Daraja	functional-proposal
 넘침여부	Mamayar_bayanai	functional-proposal
 누르기	Danna_maɓali	functional-proposal
+다음	Na_gaba	functional-proposal
 단계	mumbari_Daraja	functional-proposal
 단어	Microsoft_Word_Daraja	functional-proposal
 단어값	Microsoft_Word_Tarin_bayani	functional-proposal
@@ -213,6 +220,7 @@ original	localized	status
 대화가능	kimiyar_bayanai_Shigar_da_umarni_na_kwamfuta	functional-proposal
 대화허용	Bada_izini_Shigar_da_umarni_na_kwamfuta	functional-proposal
 대화형	Shigar_da_umarni_na_kwamfuta	functional-proposal
+더하기	tarawa	functional-proposal
 도구	Kaya	functional-proposal
 도구글자	kayan_aiki_Harafi	functional-proposal
 도구닫기	kayan_aiki_Rufe	functional-proposal
@@ -236,11 +244,14 @@ original	localized	status
 되돌림변경	fasayi_Canje_canje	functional-proposal
 되돌림자료	fasayi_Tarin_bayani	functional-proposal
 되돌림저장	Tashar_bincike	functional-proposal
+둘	biyu	functional-proposal
 뒤	Baya_Daraja	functional-proposal
 뒤길이	Baya_Daraja_Tsawo	functional-proposal
+뒤로	Baya	functional-proposal
 뒤형	Baya_Daraja_rubuta	functional-proposal
 들어가기	Shiga	functional-proposal
 들어온연결	Mai_shigowa_haɗi	functional-proposal
+뜻	ma_ana	functional-proposal
 라이브러리	laburare	functional-proposal
 라이선스검토	Lasisi_bita	functional-proposal
 로그	logu_Daraja	functional-proposal
@@ -347,6 +358,7 @@ original	localized	status
 문자출력	yi_ɗab_i_Harafi	functional-proposal
 문자화면	Harafi_Nuna	functional-proposal
 문장	bayani_Daraja	functional-proposal
+밀리초	millisakan	functional-proposal
 밀어올리기	Jirgawa	functional-proposal
 바꾸기	Maye_gurbi_Daraja	functional-proposal
 바로가기	Hada_lambobi_Daraja	functional-proposal
@@ -363,6 +375,7 @@ original	localized	status
 반복자리	Warware_Indes	functional-proposal
 방송	watsar_da_Daraja	functional-proposal
 방식	tsari_yanayin_aiki	functional-proposal
+방향	jiha	functional-proposal
 배열	TSARI_Daraja	functional-proposal
 배열길이	TSARI_Tsawo	functional-proposal
 배열만들기	kasafta_TSARI	functional-proposal
@@ -443,6 +456,7 @@ original	localized	status
 빌드	Gina_na_ura	functional-proposal
 빌드경로	Gina_Hanyar_shiga	functional-proposal
 빌드하기	Gina	functional-proposal
+빼기	deɓewa	functional-proposal
 사건	Faruwa	functional-proposal
 사건들	Al_amura_Jeri	functional-proposal
 사건목록	Faruwa_Jeri	functional-proposal
@@ -504,6 +518,7 @@ original	localized	status
 상태열	Matsayi_Jerin_ayyukan_da_za_a_yi	functional-proposal
 상태예외	Matsayi_banbanchi	functional-proposal
 상태포트	samuwa_fot	functional-proposal
+색	launi	functional-proposal
 서버	Saba_Daraja	functional-proposal
 서버연결접속번호	Saba_watsuwa_fot	functional-proposal
 서버원문	Saba_tushe	functional-proposal
@@ -515,6 +530,7 @@ original	localized	status
 선택기	mai_zabe_a916db4e	functional-proposal
 선택번호	zaɓe	functional-proposal
 선택사항	Zaɓuɓɓuka	functional-proposal
+설명	Kwatanci	functional-proposal
 설정	Saituna	functional-proposal
 설정값	Saituna_Daraja	functional-proposal
 설정경로	Saituna_Hanyar_shiga	functional-proposal
@@ -526,9 +542,11 @@ original	localized	status
 설정확인	Tabbatar_da_Saituna	functional-proposal
 설치	Girka_Daraja	functional-proposal
 설치경로	Girkawa_Hanyar_shiga	functional-proposal
+성공	sa_ida	functional-proposal
 세로이동	Tsaye	functional-proposal
 세로좌표	Maɓallin_Y_Mai_tsarawa	functional-proposal
 셈통	mai_kirga_Daraja	functional-proposal
+셋째	na_uku	functional-proposal
 셸	Mai_fayyace_umani	functional-proposal
 셸대기중	Mai_fayyace_umani_Ana_jirawa	functional-proposal
 셸도구	Mai_fayyace_umani_Kaya	functional-proposal
@@ -553,6 +571,7 @@ original	localized	status
 수동배치	Aikin_hannu_Zagaye	functional-proposal
 수동연결	Aikin_hannu_haɗi	functional-proposal
 수동연결준비	Shirya_Aikin_hannu_haɗi	functional-proposal
+수량	yawa	functional-proposal
 수문자	lamba_Harafi	functional-proposal
 순서	Hanyar_jejjerawa_Daraja	functional-proposal
 순서들	Hanyar_jejjerawa_Jeri	functional-proposal
@@ -796,6 +815,7 @@ original	localized	status
 자르기	Yanka_Daraja	functional-proposal
 자리값	Indes_Daraja	functional-proposal
 자릿값	lamba	functional-proposal
+자바	Java_programming_language	functional-proposal
 자식	yaro_Daraja	functional-proposal
 자식공간	yaro_wuri	functional-proposal
 자식식별자	yaro_mai_ganewa	functional-proposal
@@ -992,6 +1012,7 @@ original	localized	status
 체계도구	na_ura_kayan_aiki	functional-proposal
 체계이름	na_ura_Suna	functional-proposal
 체계조회	Matantanci_na_ura	functional-proposal
+초	daƙiƙa	functional-proposal
 초기화	Farko	functional-proposal
 초점	Himma	functional-proposal
 초점요소	Muhimmi	functional-proposal
@@ -1078,6 +1099,7 @@ original	localized	status
 틀처리	haryar_aikin_na_ura_allo	functional-proposal
 틀초기화	Farko_allo	functional-proposal
 틀함수	allo_tsari	functional-proposal
+파이썬	Python_programming_language	functional-proposal
 파일	Fayil	functional-proposal
 파일객체열기	buɗe_Fayil_abu	functional-proposal
 파일기술자	Fayil_Mariki	functional-proposal
@@ -1122,6 +1144,7 @@ original	localized	status
 파일흐름호출	Fayil_watsuwa_Kira	functional-proposal
 판	siga_Daraja	functional-proposal
 판매자식별자	mai_ƙirƙira_mai_ganewa	functional-proposal
+판번호	Nau_i	functional-proposal
 판이름	siga_Suna	functional-proposal
 패턴	Rodi_rodi_Daraja	functional-proposal
 편집	gyaran_Daraja	functional-proposal
@@ -1170,6 +1193,7 @@ original	localized	status
 필드	Fili_Daraja	functional-proposal
 필드상수	Fili_Jurarre	functional-proposal
 필드이름	Sunan_fili	functional-proposal
+하나	ɗaya	functional-proposal
 하드웨어	kayan_haɗi_na_kwamfuta_Daraja	functional-proposal
 한국	Nijeriya	functional-proposal
 할당	kasafta_Wurin_adana	functional-proposal

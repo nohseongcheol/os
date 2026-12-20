@@ -1,19 +1,19 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** ARM64 ማሽን 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
+/** ARM64 ማሽን ወሰን. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class ቦርድ {
     public static native int 표시화소읽기(int 가로, int ቋሚ_በቦታ_አስቀመጠ);
-    public static native void ጻፍ_ማሳያ_ፒክስል(int 가로, int ቋሚ_በቦታ_አስቀመጠ, int 색);
+    public static native void ጻፍ_ማሳያ_ፒክስል(int 가로, int ቋሚ_በቦታ_አስቀመጠ, int ቀለም);
     public static native int ማጥላት(int 종류, int ተግባር);
     public static native void ጨርስ_የሩቅ_ትእዛዝ(int ዞን_እሴት);
     public static native void የሩቅ_መጠበቅ(int ዞን_እሴት);
     public static native void 직렬쓰기(int እሴት);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int ሚሊሰከንድ();
     public static native int ፕሮሰሰር_ፈቃድ_ደረጃ();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int ቋሚ_በቦታ_አስቀመጠ, int 색);
+    public static native void 화면점(int 가로, int ቋሚ_በቦታ_አስቀመጠ, int ቀለም);
     public static native void አግድ_አሂያጅ();
     public static native int ፍጠር_ተግባር(int መረጃ_ጠቆመ);
     public static native int ተግባር_ዞን(int መረጃ_ጠቆመ);

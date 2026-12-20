@@ -103,10 +103,10 @@ void 원격화면살피기(void){
     if(TYPE_kategorya==2){unsigned 수=읽기16(입력+2);if(수>128){isara();return;}필요+=수*4;}
     if(TYPE_kategorya==6){unsigned 수=읽기32(입력+4);if(수>4096){isara();return;}필요+=수;}
     if(입력수<필요)return;
-    if(TYPE_kategorya==0){unsigned bit_VALUE=입력[4],빨=읽기16(입력+8),초=읽기16(입력+10),파=읽기16(입력+12),빨이=입력[14],초이=입력[15],파이=입력[16];
-        if((bit_VALUE!=16&&bit_VALUE!=32)||!입력[7]||입력[6]>1||!빨||!초||!파||빨>255||초>255||파>255||빨이>24||초이>24||파이>24||
-           ((uint64_t)빨<<빨이)>((1ull<<bit_VALUE)-1)||((uint64_t)초<<초이)>((1ull<<bit_VALUE)-1)||((uint64_t)파<<파이)>((1ull<<bit_VALUE)-1)){isara();return;}
-        pel_sukat=bit_VALUE/8;큰끝=입력[6];빨강최대=빨;초록최대=초;파랑최대=파;빨강이동=빨이;초록이동=초이;파랑이동=파이;memset(지난요약,0,sizeof(지난요약));
+    if(TYPE_kategorya==0){unsigned bit_VALUE=입력[4],빨=읽기16(입력+8),segundo=읽기16(입력+10),파=읽기16(입력+12),빨이=입력[14],초이=입력[15],파이=입력[16];
+        if((bit_VALUE!=16&&bit_VALUE!=32)||!입력[7]||입력[6]>1||!빨||!segundo||!파||빨>255||segundo>255||파>255||빨이>24||초이>24||파이>24||
+           ((uint64_t)빨<<빨이)>((1ull<<bit_VALUE)-1)||((uint64_t)segundo<<초이)>((1ull<<bit_VALUE)-1)||((uint64_t)파<<파이)>((1ull<<bit_VALUE)-1)){isara();return;}
+        pel_sukat=bit_VALUE/8;큰끝=입력[6];빨강최대=빨;초록최대=segundo;파랑최대=파;빨강이동=빨이;초록이동=초이;파랑이동=파이;memset(지난요약,0,sizeof(지난요약));
     }else if(TYPE_kategorya==3)화면요청(입력);
     else if(TYPE_kategorya==4)원격글쇠(읽기32(입력+4),입력[1]!=0);
     else if(TYPE_kategorya==5){unsigned x_coordinate=읽기16(입력+2),Y_button_coordinate=읽기16(입력+4);if(x_coordinate>=너비)x_coordinate=너비-1;if(Y_button_coordinate>=높이)Y_button_coordinate=높이-1;

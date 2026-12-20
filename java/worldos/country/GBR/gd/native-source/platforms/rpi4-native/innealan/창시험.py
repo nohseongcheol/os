@@ -34,7 +34,7 @@ def ruith():
             기다리기(b'jkoros-native> ',0)
             slige('terminal');làmhrachan_tachartas(.3)
             slige('mkdir first; cd first; export NAME=one')
-            cuir('vi 첫째.py\n'.encode(),b'NORMAL')
+            cuir('vi a_chiad.py\n'.encode(),b'NORMAL')
             cuir('i값 = 21\nprint(VALUE * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             crìochnaich_OFFSET=time.monotonic()+3
@@ -42,22 +42,22 @@ def ruith():
             cuir(ath_ghoirid_VALUE(1),b'TERMINAL FOCUS 2');làmhrachan_tachartas(.2)
             assert b'/\r\n' in slige('pwd')
             slige('export NAME=two')
-            cuir('vi 둘째.txt\n'.encode(),b'NORMAL')
+            cuir('vi an_dara.txt\n'.encode(),b'NORMAL')
             cuir('i두 번째 uinneag\n'.encode(),b'INSERT')
             cuir(briog_putan(180,12),b'TERMINAL FOCUS 1');làmhrachan_tachartas(.2)
             àithne_MODE();cuir(b':wq\r')
             assert b'one:/first' in slige('echo "$NAME:$PWD"')
-            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in slige('cat 첫째.py')
-            tomhas=slige('python 첫째.py');assert b'42\r\n' in tomhas,tomhas
+            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in slige('cat a_chiad.py')
+            tomhas=slige('python a_chiad.py');assert b'42\r\n' in tomhas,tomhas
             # Close the first shell with its actual title-bar X; second editor resumes.
             cuir(briog_putan(560,63),b'TERMINAL FOCUS 2');làmhrachan_tachartas(.2)
             àithne_MODE();cuir(b':wq\r')
             assert b'two:/' in slige('echo "$NAME:$PWD"')
-            assert '두 번째 uinneag'.encode() in slige('cat 둘째.txt')
+            assert '두 번째 uinneag'.encode() in slige('cat an_dara.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            cuir('vi 둘째.txt\n'.encode(),b'NORMAL');cuir(b'xu',b'NORMAL')
+            cuir('vi an_dara.txt\n'.encode(),b'NORMAL');cuir(b'xu',b'NORMAL')
             cuir(b'iX',b'INSERT');àithne_MODE();cuir(b':q\r',b'Unsaved')
-            cuir(b':q!\r');assert '두 번째 uinneag'.encode() in slige('cat 둘째.txt')
+            cuir(b':q!\r');assert '두 번째 uinneag'.encode() in slige('cat an_dara.txt')
             cuir(ath_ghoirid_VALUE(1),b'TERMINAL FOCUS 1');làmhrachan_tachartas(.2)
             cuir(ath_ghoirid_VALUE(1),b'TERMINAL FOCUS 3');làmhrachan_tachartas(.2)
             cuir(ath_ghoirid_VALUE(1),b'TERMINAL FOCUS 4');làmhrachan_tachartas(.2)

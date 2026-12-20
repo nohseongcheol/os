@@ -73,3 +73,24 @@ int32_t cổngLuồngJava(int32_t thẻXửLýTệp){int sốLượngPhầnMục
 int32_t đốiTácLuồngJava(int32_t thẻXửLýTệp){int sốLượngPhầnMục=sốBênNgoài(thẻXửLýTệp);return sốLượngPhầnMục<0?đốiTácLuồngVòngJava(thẻXửLýTệp):(int32_t)sốCổngĐốiTác(sốLượngPhầnMục);}
 int32_t địaChỉLuồngJava(int32_t thẻXửLýTệp){return sốBênNgoài(thẻXửLýTệp)<0?0x7f000001:bộLắngNgheKép[thẻXửLýTệp-32]?0:đọcTìnhTrạngMạng(0,0);}
 int32_t đóngLuồngJava(int32_t thẻXửLýTệp){int sốLượngPhầnMục=sốBênNgoài(thẻXửLýTệp);if(sốLượngPhầnMục>=0){đóngMạng(sốLượngPhầnMục);bênNgoài[thẻXửLýTệp-32]=0;}if(thẻXửLýTệp>=40&&thẻXửLýTệp<56)địaChỉBấtKỳ[thẻXửLýTệp-32]=bộLắngNgheKép[thẻXửLýTệp-32]=0;return đóngLuồngVòngJava(thẻXửLýTệp);}
+
+extern __typeof__(chấpNhậnLuồngJava) jstream_accept __attribute__((alias("chấpNhậnLuồngJava")));
+extern __typeof__(cổngLuồngJava) jstream_port __attribute__((alias("cổngLuồngJava")));
+extern __typeof__(cổngMạngJava) jnet_port __attribute__((alias("cổngMạngJava")));
+extern __typeof__(ghiLuồngJava) jstream_write __attribute__((alias("ghiLuồngJava")));
+extern __typeof__(gửiMạngJava) jnet_send __attribute__((alias("gửiMạngJava")));
+extern __typeof__(kếtNốiLuồngJava) jstream_connect __attribute__((alias("kếtNốiLuồngJava")));
+extern __typeof__(lắngNgheLuồngJava) jstream_listen __attribute__((alias("lắngNgheLuồngJava")));
+extern __typeof__(nhậnGọnMạngJava) jnet_recv __attribute__((alias("nhậnGọnMạngJava")));
+extern __typeof__(ràngBuộcLuồngJava) jstream_bind __attribute__((alias("ràngBuộcLuồngJava")));
+extern __typeof__(ràngBuộcMạngJava) jnet_bind __attribute__((alias("ràngBuộcMạngJava")));
+extern __typeof__(tạoLuồngJava) jstream_create __attribute__((alias("tạoLuồngJava")));
+extern __typeof__(từXaMạngJava) jnet_remote __attribute__((alias("từXaMạngJava")));
+extern __typeof__(đóngLuồngJava) jstream_close __attribute__((alias("đóngLuồngJava")));
+extern __typeof__(đóngMạngJava) jnet_close __attribute__((alias("đóngMạngJava")));
+extern __typeof__(địaChỉLuồngJava) jstream_address __attribute__((alias("địaChỉLuồngJava")));
+extern __typeof__(địaChỉMạngJava) jnet_address __attribute__((alias("địaChỉMạngJava")));
+extern __typeof__(đọcLuồngJava) jstream_read __attribute__((alias("đọcLuồngJava")));
+extern __typeof__(đốiTácLuồngJava) jstream_peer __attribute__((alias("đốiTácLuồngJava")));
+extern __typeof__(đốiTácMạngJava) jnet_peer __attribute__((alias("đốiTácMạngJava")));
+extern __typeof__(ổCắmMạngMạngJava) jnet_socket __attribute__((alias("ổCắmMạngMạngJava")));

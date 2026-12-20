@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* Български 자료형은 макрос_стойност 별칭이 아닌 독립된 구조체다.
- * адрес(住所)는 도착할 곳, 갈래는 адрес операционна_система_стойност, дейтаграма(電文)은 경계 있는 통신 자료다. */
+ * адрес(住所)는 도착할 곳, 갈래는 адрес операционна_система_стойност, дейтаграма(電文)은 граница 있는 Връзка 자료다. */
 enum мрежа_константа {
     облак_семейни = 2, поток_мрежа = 1, дейтаграмно_гнездо = 2,
     поток_транспортен_протокол = 6, дейтаграма_протокол = 17,
@@ -38,22 +38,22 @@ typedef char 인터넷통신주소배치검사[(offsetof(struct 인터넷통신�
 extern "C" {
 #endif
 int Създаване_участник(int адрес_семейни, int 통신방식, int прехвърлям_протокол);
-int обвързвам_адрес(int участник, const struct 통신주소 *адрес, 통신주소길이형 길이);
-intptr_t изпращам_дейтаграма_данни(int участник, const void *данни, size_t 개수, int избор_стойност, const struct 통신주소 *адрес, 통신주소길이형 길이);
-intptr_t получавам_дейтаграма_данни(int участник, void *данни, size_t 개수, int избор_стойност, struct 통신주소 *адрес, 통신주소길이형 *길이);
-int 통신주소읽기(int участник, struct 통신주소 *адрес, 통신주소길이형 *길이);
-int връзка_мрежа(int участник, const struct 통신주소 *адрес, 통신주소길이형 길이);
+int обвързвам_адрес(int участник, const struct 통신주소 *адрес, 통신주소길이형 дължина);
+intptr_t изпращам_дейтаграма_данни(int участник, const void *данни, size_t 개수, int избор_стойност, const struct 통신주소 *адрес, 통신주소길이형 дължина);
+intptr_t получавам_дейтаграма_данни(int участник, void *данни, size_t 개수, int избор_стойност, struct 통신주소 *адрес, 통신주소길이형 *дължина);
+int 통신주소읽기(int участник, struct 통신주소 *адрес, 통신주소길이형 *дължина);
+int връзка_мрежа(int участник, const struct 통신주소 *адрес, 통신주소길이형 дължина);
 int 통신연결기다리기(int участник, int 대기수);
-int приемам_мрежова_връзка(int участник, struct 통신주소 *адрес, 통신주소길이형 *길이);
+int приемам_мрежова_връзка(int участник, struct 통신주소 *адрес, 통신주소길이형 *дължина);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
+int pk_connect(int fd, const struct pk_sockaddr *адрес, pk_socklen_t length);
 int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_accept(int fd, struct pk_sockaddr *адрес, pk_socklen_t *length);
+int pk_socket(int адрес_семейни, int type, int прехвърлям_протокол);
+int pk_bind(int fd, const struct pk_sockaddr *адрес, pk_socklen_t length);
+intptr_t pk_sendto(int fd, const void *данни, size_t count, int Настройки, const struct pk_sockaddr *адрес, pk_socklen_t length);
+intptr_t pk_recvfrom(int fd, void *данни, size_t count, int Настройки, struct pk_sockaddr *адрес, pk_socklen_t *length);
+int pk_getsockname(int fd, struct pk_sockaddr *адрес, pk_socklen_t *length);
 #ifdef __cplusplus
 }
 #endif

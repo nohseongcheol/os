@@ -1,7 +1,7 @@
 .code32
 .text
 .globl jkoros_syscall, _exit
-# i386 cdecl 호출 경계. ბირთვი_მნიშვნელობა ABI EAX/EBX/ECX/EDX/ESI/EDI와 변환한다.
+# i386 cdecl 호출 მიჯნა. ბირთვი_მნიშვნელობა ABI EAX/EBX/ECX/EDX/ESI/EDI와 변환한다.
 jkoros_syscall:
     pushl %ebp
     movl %esp, %ebp

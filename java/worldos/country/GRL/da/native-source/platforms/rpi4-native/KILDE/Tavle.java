@@ -2,18 +2,18 @@
 /** ARM64 maskine grænse_VÆRDI. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class Tavle {
     public static native int 표시화소읽기(int 가로, int Lodret_placere);
-    public static native void skrive_vise_pixel(int 가로, int Lodret_placere, int 색);
-    public static native int skygning(int 종류, int Handling);
+    public static native void skrive_vise_pixel(int 가로, int Lodret_placere, int farve);
+    public static native int skygning(int art, int Handling);
     public static native void afslutte_et_opkald_fjern_kommando(int status_VÆRDI);
     public static native void fjern_vent(int status_VÆRDI);
     public static native void 직렬쓰기(int VÆRDI);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int millisekund();
     public static native int CPU_rettighed_vater();
     public static native int Tilrettelæg_skærmbillede();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int Lodret_placere, int 색);
+    public static native void 화면점(int 가로, int Lodret_placere, int farve);
     public static native void AFKAST_CPU();
     public static native int åbne_job(int INDEKS);
     public static native int job_status(int INDEKS);

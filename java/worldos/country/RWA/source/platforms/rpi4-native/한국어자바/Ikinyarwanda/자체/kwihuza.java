@@ -11,7 +11,7 @@ public final class kwihuza {
         } catch (java.io.IOException IKOSA) { throw 예외변환.I_O(IKOSA); }
         catch (RuntimeException IKOSA) { throw 예외변환.gukora_ibwiriza(IKOSA); }
     }
-    public 입력흐름 입력() throws 입출력예외 {
+    public 입력흐름 Iyinjiza() throws 입출력예외 {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException IKOSA) { throw 예외변환.I_O(IKOSA); }
         catch (RuntimeException IKOSA) { throw 예외변환.gukora_ibwiriza(IKOSA); }
@@ -21,8 +21,8 @@ public final class kwihuza {
         } catch (java.io.IOException IKOSA) { throw 예외변환.I_O(IKOSA); }
         catch (RuntimeException IKOSA) { throw 예외변환.gukora_ibwiriza(IKOSA); }
     }
-    public void 대기시간(int 밀리초) throws 입출력예외 {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void 대기시간(int milisegonda) throws 입출력예외 {
+        try { 표준연결.setSoTimeout(milisegonda);
         } catch (java.io.IOException IKOSA) { throw 예외변환.I_O(IKOSA); }
         catch (RuntimeException IKOSA) { throw 예외변환.gukora_ibwiriza(IKOSA); }
     }

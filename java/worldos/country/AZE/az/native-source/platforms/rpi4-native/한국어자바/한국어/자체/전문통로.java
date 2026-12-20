@@ -24,8 +24,8 @@ public final class 전문통로 {
         } catch (java.io.IOException XƏTA) { throw CONVERT_istisna.giriş_çıxış(XƏTA); }
         catch (RuntimeException XƏTA) { throw CONVERT_istisna.icra_etmək_əmr(XƏTA); }
     }
-    public void FASİLƏ(int 밀리초) throws giriş_çıxış_istisna {
-        try { 통신.FASİLƏ(표준종단, 밀리초);
+    public void FASİLƏ(int millisaniyə) throws giriş_çıxış_istisna {
+        try { 통신.FASİLƏ(표준종단, millisaniyə);
         } catch (java.io.IOException XƏTA) { throw CONVERT_istisna.giriş_çıxış(XƏTA); }
         catch (RuntimeException XƏTA) { throw CONVERT_istisna.icra_etmək_əmr(XƏTA); }
     }

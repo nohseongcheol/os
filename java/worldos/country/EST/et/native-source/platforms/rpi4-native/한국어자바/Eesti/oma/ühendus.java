@@ -11,7 +11,7 @@ public final class ühendus {
         } catch (java.io.IOException VIGA) { throw CONVERT_erand.I_O(VIGA); }
         catch (RuntimeException VIGA) { throw CONVERT_erand.Täida_käsk(VIGA); }
     }
-    public sisendvoog 입력() throws I_O_erand {
+    public sisendvoog Sisend() throws I_O_erand {
         try { return new sisendvoog(표준연결.getInputStream());
         } catch (java.io.IOException VIGA) { throw CONVERT_erand.I_O(VIGA); }
         catch (RuntimeException VIGA) { throw CONVERT_erand.Täida_käsk(VIGA); }
@@ -21,8 +21,8 @@ public final class ühendus {
         } catch (java.io.IOException VIGA) { throw CONVERT_erand.I_O(VIGA); }
         catch (RuntimeException VIGA) { throw CONVERT_erand.Täida_käsk(VIGA); }
     }
-    public void TIMEOUT(int 밀리초) throws I_O_erand {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void TIMEOUT(int millisekund) throws I_O_erand {
+        try { 표준연결.setSoTimeout(millisekund);
         } catch (java.io.IOException VIGA) { throw CONVERT_erand.I_O(VIGA); }
         catch (RuntimeException VIGA) { throw CONVERT_erand.Täida_käsk(VIGA); }
     }

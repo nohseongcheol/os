@@ -24,7 +24,7 @@ def ኣኺድ():
         상대경로 = 'report.json' if ሽም == 'boot' else ሽም+'/report.json'
         ሓበሬታ = json.loads((ምርግጋፅ_መገዲ/상대경로).read_text())
         if not ሓበሬታ.get('passed') or ሓበሬታ.get('kernel_sha256') != 커널해시:
-            raise SystemExit('현재 커널에 대한 성공 기록이 필요합니다: '+상대경로)
+            raise SystemExit('현재 커널에 대한 ዕዉት 기록이 필요합니다: '+상대경로)
         기록들[ሽም] = {'passed': True, 'report': 상대경로}
     ፈትሽ_ሽም = json.loads((ምርግጋፅ_መገዲ/'naming/report.json').read_text())
     if not ፈትሽ_ሽም['passed'] or not ፈትሽ_ሽም['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -53,14 +53,14 @@ def ኣኺድ():
     if sorted(ፈትሽ_ንጹርነት['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
         raise SystemExit('640×480, 1280×720, 1920×1080 ትኽክለኛ_ሓበሬታ 화면 시험 필요')
     if 자바검사['korean_library_sha256'] != 해시(기준/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 ድሕሪት_ዋጋ 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java 시험 ድሕሪት_ዋጋ 라이브러리가 바뀌었습니다.')
     for ሽም in ('한국어통신시험','한국어예외시험'):
         if not any(ምእታው_ዋጋ['name']==ሽም and ምእታው_ዋጋ.get('openjdk_output_equal') for ምእታው_ዋጋ in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+ሽም)
     예외들 = sorted(መገዲ.stem for መገዲ in (기준/'한국어자바/ትግርኛ/자체').glob('*예외.java'))
     예외기록 = (ምርግጋፅ_መገዲ/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for ሽም in 예외들:
-        if '\n'+ሽም+'\n' not in 예외기록: raise SystemExit('예외 생성·잡기·설명 시험 필요: '+ሽም)
+        if '\n'+ሽም+'\n' not in 예외기록: raise SystemExit('예외 생성·잡기·መግለጺ 시험 필요: '+ሽም)
     명세 = json.loads((기준/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != 해시(기준/'dist/jkoros-native-rpi4.img'):
         raise SystemExit('배포 ምስሊ_ዋጋ 해시 불일치')

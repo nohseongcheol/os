@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import Aotearoa.JNzlOS.기억공간.Pūmahara_pouwhakahaere;
 import Aotearoa.JNzlOS.기억공간.whārangi_pouwhakahaere;
-import Aotearoa.JNzlOS.입력.입력사건;
+import Aotearoa.JNzlOS.kōkuhunga.입력사건;
 import Aotearoa.JNzlOS.작업.Hātepe_uara;
 import Aotearoa.JNzlOS.체계호출.체계호출;
 import Aotearoa.JNzlOS.pūnaha_kōnae.실행파일적재기;
@@ -19,7 +19,7 @@ import Aotearoa.JNzlOS.whatunga_Huinga.whatunga_Ngā_Utauta;
 import Aotearoa.JNzlOS.whatunga_Huinga.whatunga_apa;
 import Aotearoa.JNzlOS.pūkoro_uara.Karaka;
 import Aotearoa.JNzlOS.서술자.tūmahi_tūnga_tapahanga;
-import Aotearoa.JNzlOS.화면.pūāhua_whakaatu;
+import Aotearoa.JNzlOS.mata.pūāhua_whakaatu;
 import Aotearoa.JNzlOS.pūnaha_kōnae.기본분할영역표;
 
 public final class 전체시험 {
@@ -98,7 +98,7 @@ public final class 전체시험 {
         manatoko(호출.접근가능("시험", 1) == -13, "kawe_tono mana_uru_uara 거부");
         manatoko(호출.kaiwhakamahi_pūtāutu() == 0 && 호출.rōpū_pūtāutu() == 0, "사용자와 무리 pūtāutu_uara");
         manatoko("/".equals(호출.현재작업목록(2)) && 호출.SWITCH_rārangi_tūmahi("/") == 0, "현재 작업 tāurunga_Rārangi");
-        manatoko(호출.단말인가(부모, 1), "표준 출력 단말");
+        manatoko(호출.단말인가(부모, 1), "표준 huaputa 단말");
         manatoko("JNzlOS".equals(호출.체계정보().pūnaha_ingoa()), "pūnaha_mahi_uara msinfo32_exe");
     }
 
@@ -142,7 +142,7 @@ public final class 전체시험 {
 
     private static void 하드웨어시험(호스트하드웨어 pūkoro_uara) {
         pūkoro_uara.tuhi_kawe_paita(0x3f8, 0xab);
-        manatoko(pūkoro_uara.포트바이트읽기(0x3f8) == 0xab, "포트 I_O 경계");
+        manatoko(pūkoro_uara.포트바이트읽기(0x3f8) == 0xab, "포트 I_O kotinga");
         manatoko(pūkoro_uara.직렬기록().contains("JNzlOS"), "직렬 LOG_RECORD");
     }
 
@@ -207,9 +207,9 @@ public final class 전체시험 {
     }
 
     private static void 화면과시계시험() {
-        pūāhua_whakaatu 화면 = new pūāhua_whakaatu();
-        화면.출력("가나\n다");
-        manatoko(화면.문자(0, 0) == '가' && 화면.문자(0, 1) == '다', "문자 화면 출력");
+        pūāhua_whakaatu mata = new pūāhua_whakaatu();
+        mata.huaputa("가나\n다");
+        manatoko(mata.문자(0, 0) == '가' && mata.문자(0, 1) == '다', "문자 mata huaputa");
         Karaka Karaka = new Karaka(100);
         for (int INDEX = 0; INDEX < 10; INDEX++) {
             Karaka.틱();

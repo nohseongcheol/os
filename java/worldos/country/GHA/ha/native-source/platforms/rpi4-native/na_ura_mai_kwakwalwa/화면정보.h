@@ -11,7 +11,7 @@ void 보드그림준비(volatile uint32_t *Tarin_bayani, unsigned 폭, unsigned 
 int 보드그림범위(int *가로, int *세로, int *폭, int *Tsawo_Daraja);
 int 보드그림시작(int 가로, int 세로, int 폭, int Tsawo_Daraja);
 void 보드그림마침(void);
-void 보드사각그림(int 가로, int 세로, int 폭, int Tsawo_Daraja, uint32_t 색);
+void 보드사각그림(int 가로, int 세로, int 폭, int Tsawo_Daraja, uint32_t launi);
 /* Na_hakika_Tarin_bayani Nuna_Daraja 메모리에 기록한 pel 수. manuni 갱신은 제외한다. */
 uint64_t 보드그림기록수(void);
 uint32_t 보드화면읽기(unsigned 가로, unsigned 세로);

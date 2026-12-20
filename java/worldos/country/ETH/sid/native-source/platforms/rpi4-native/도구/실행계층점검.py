@@ -66,10 +66,10 @@ public class 수신점검 {
  }
 }''',
     }
-    for 이름, 원문 in 원문들.items():
-        (출력 / (이름 + '.java')).write_text(원문, encoding='utf-8')
+    for suʼma, Buete_koodde in 원문들.items():
+        (출력 / (suʼma + '.java')).write_text(Buete_koodde, encoding='utf-8')
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(출력)] +
-                          [str(출력 / (이름 + '.java')) for 이름 in 원문들])
+                          [str(출력 / (suʼma + '.java')) for suʼma in 원문들])
     기록 = bytearray()
     def 빈접속번호(유형=socket.SOCK_STREAM):
         with socket.socket(socket.AF_INET, 유형) as 탐색:
@@ -97,13 +97,13 @@ public class 수신점검 {
                         if 조각:
                             기록.extend(조각)
                 return 기록[처음:].decode('utf-8', 'replace').replace('\r\n', '\n')
-            def 보내기(자료):
+            def Soy(자료):
                 과정.stdin.write(자료)
                 과정.stdin.flush()
             def 셸(글):
                 print(글, flush=True)
                 처음 = len(기록)
-                보내기((글 + '\n').encode())
+                Soy((글 + '\n').encode())
                 return 받기(처음=처음)
             받기()
             with socket.socket(socket.AF_UNIX) as 제어:
@@ -143,10 +143,10 @@ public class 수신점검 {
                     전송.encoding = 'utf-8'
                     전송.connect('127.0.0.4', 파일접속번호, timeout=20)
                     전송.login()
-                    for 이름 in 원문들:
-                        전송.storbinary('STOR ' + 이름 + '.class', io.BytesIO((출력 / (이름 + '.class')).read_bytes()))
+                    for suʼma in 원문들:
+                        전송.storbinary('STOR ' + suʼma + '.class', io.BytesIO((출력 / (suʼma + '.class')).read_bytes()))
                 처음 = len(기록)
-                보내기('java 권한점검\n'.encode())
+                Soy('java 권한점검\n'.encode())
                 받기(b'EL0_PROBE_READY\r\n', 처음)
                 # The output syscall may still be finishing: inspect until CPU 0 is in EL0.
                 for _ in range(30):
@@ -166,7 +166,7 @@ public class 수신점검 {
                     assert not 상대.오류들, 상대.오류들
                     보고['outbound_peers'] = {종류: 자료.decode() for 종류, 자료 in 상대.수신됨.items()}
                 처음 = len(기록)
-                보내기('java 수신점검\n'.encode())
+                Soy('java 수신점검\n'.encode())
                 받기(b'INBOUND_READY\r\n', 처음)
                 with socket.create_connection(('127.0.0.4', 연결접속번호), timeout=5) as 상대:
                     상대.sendall(b'A')
@@ -183,10 +183,10 @@ public class 수신점검 {
                 # This GUI source exceeds the guest compiler subset; use the class
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(기록)
-                보내기('java 창예제\n'.encode())
-                받기('GUI 예제 준비: 창예제\r\n'.encode(), 처음)
+                Soy('java 창예제\n'.encode())
+                받기('GUI Leikkisha 준비: 창예제\r\n'.encode(), 처음)
                 처음 = len(기록)
-                보내기(bytes([30, 2, 1, 0, 0, 0, 0]))
+                Soy(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)
                 보고['suspended_java_ps'] = 셸('ps')
                 assert re.search(r'\n\d+ 0 SUSPENDED \d+ \d+ \d+ java 창예제', 보고['suspended_java_ps']), 보고['suspended_java_ps']
@@ -194,13 +194,13 @@ public class 수신점검 {
                 assert 'java 창예제' in 보고['top'] and 'kernel/shell' in 보고['top']
                 보고['checks'].append('Bundled Java GUI parked on terminal switch; separate Java PID visible in ps and top')
                 보고['network_trace'] = 다리.추적기록
-                assert not 다리.오류, 다리.오류
-                보내기(b'poweroff\n')
+                assert not 다리.So_ro, 다리.So_ro
+                Soy(b'poweroff\n')
                 assert 과정.wait(timeout=15) == 0
                 보고['passed'] = True
             고르기.close()
-    except Exception as 오류:
-        보고['error'] = str(오류)
+    except Exception as So_ro:
+        보고['error'] = str(So_ro)
         raise
     finally:
         if 과정 is not None and 과정.poll() is None:

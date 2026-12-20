@@ -32,7 +32,7 @@ static intptr_t 리눅스체계호출(usuario_marco *Ficheiro_introdución) {
     case 113: {                           /* clock_gettime, MONOTONIC only */
         if (Ficheiro_introdución->rexistrarse_datos[0] != 1) return -22;
         if (!usuario_intervalo(Ficheiro_introdución->rexistrarse_datos[1], 16, 1)) return -14;
-        uint64_t 밀리초 = 보드밀리초(), VALOR[2] = {밀리초 / 1000, (밀리초 % 1000) * 1000000};
+        uint64_t milisegundo = 보드밀리초(), VALOR[2] = {milisegundo / 1000, (milisegundo % 1000) * 1000000};
         memcpy((void *)Ficheiro_introdución->rexistrarse_datos[1], VALOR, sizeof(VALOR)); return 0;
     }
     case 172:                             /* getpid */

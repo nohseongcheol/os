@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.Imenik_VALUE = Path(self.임시.name)
 
-    def prevajati_vir(self, VIR, dodati_vnos=None, 성공=True, tarča='linux', 내보냄=None):
+    def prevajati_vir(self, VIR, dodati_vnos=None, uspeh=True, tarča='linux', 내보냄=None):
         pot_Seznam = []
         for Ime, vsebina_VALUE in dict({'시험': VIR}, **(dodati_vnos or {})).items():
             POT = self.Imenik_VALUE / (Ime + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: Ukaz += ['--export', 내보냄]
         REZULTAT = subprocess.run(Ukaz + pot_Seznam,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if uspeh:
             self.assertEqual(REZULTAT.returncode, 0, REZULTAT.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(REZULTAT.returncode, 0)
@@ -42,7 +42,7 @@ class 네이티브시험(unittest.TestCase):
                        [str(POT) for POT in self.Imenik_VALUE.glob('*.java')], check=True, timeout=30)
         기대 = subprocess.run(['java', '-cp', str(self.Imenik_VALUE), 'gostiti'], timeout=5).returncode
         dejanski_podatki = self.실행결과()
-        self.assertGreaterEqual(dejanski_podatki, 0, '신호로 종료됨 (샌드박스의 32비트 syscall 제한 여부 확인)')
+        self.assertGreaterEqual(dejanski_podatki, 0, '신호로 종료됨 (샌드박스의 32비트 syscall Meja 여부 확인)')
         self.assertEqual(dejanski_podatki, 기대)
 
     def test_정수연산과이동(self):
@@ -131,9 +131,9 @@ class 네이티브시험(unittest.TestCase):
 
     def test_wide지역변수(self):
         deklaracija = '\n'.join('int VALUE{} = {};'.format(INDEX, INDEX) for INDEX in range(270))
-        덧셈 = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
+        seštevanje = '+'.join('VALUE{}'.format(INDEX) for INDEX in range(270))
         self.자바대조('public class 시험 { public static int Zaženi() {' + deklaracija +
-                    'VALUE_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'VALUE269 += 300; return (' + seštevanje + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,12 +163,12 @@ class 네이티브시험(unittest.TestCase):
         ]
         for telo_VALUE in 경우들:
             with self.subTest(telo_VALUE=telo_VALUE):
-                self.prevajati_vir('public class 시험 { ' + telo_VALUE + ' }', 성공=False)
+                self.prevajati_vir('public class 시험 { ' + telo_VALUE + ' }', uspeh=False)
 
     def test_실패시기존출력보존(self):
         Izpis = self.Imenik_VALUE / 'native'
         Izpis.write_bytes(b'original-output')
-        self.prevajati_vir('public class 시험 { public static int Zaženi() { return missing; } }', 성공=False)
+        self.prevajati_vir('public class 시험 { public static int Zaženi() { return missing; } }', uspeh=False)
         self.assertEqual(Izpis.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
@@ -188,15 +188,20 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.Imenik_VALUE / 'native')]))
         # uporabnik ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.prevajati_vir('public class 시험 { public static int Zaženi() { return naprava_VALUE.포트읽기(1); } }',
-                    {'naprava_VALUE': 'public class naprava_VALUE { public static native int 포트읽기(int VALUE); }'}, 성공=False, tarča='user')
+                    {'naprava_VALUE': 'public class naprava_VALUE { public static native int 포트읽기(int VALUE); }'}, uspeh=False, tarča='user')
 
     def preskusiti_izvoziti_preverjanje_veljavnosti(self):
         VIR = 'public class 시험 { public static int Zaženi() { return 0; } static int 호출(int VALUE) { return VALUE; } }'
         self.prevajati_vir(VIR, tarča='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.Imenik_VALUE / 'native')]))
-        self.prevajati_vir(VIR, 성공=False, 내보냄='bad;name=시험.호출')
-        self.prevajati_vir(VIR, 성공=False, 내보냄='missing=시험.없음')
+        self.prevajati_vir(VIR, uspeh=False, 내보냄='bad;name=시험.호출')
+        self.prevajati_vir(VIR, uspeh=False, 내보냄='missing=시험.없음')
 
+
+
+네이티브시험.test_preskusiti_SWITCH_AND_rekurzija = 네이티브시험.preskusiti_SWITCH_AND_rekurzija
+네이티브시험.test_preskusiti_inicializacija_Krog = 네이티브시험.preskusiti_inicializacija_Krog
+네이티브시험.test_preskusiti_izvoziti_preverjanje_veljavnosti = 네이티브시험.preskusiti_izvoziti_preverjanje_veljavnosti
 
 if __name__ == '__main__':
     unittest.main()

@@ -5,22 +5,22 @@ import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
 import Frañs.JFraOS.기억공간.기억공간관리자;
 import Frañs.JFraOS.기억공간.쪽관리자;
-import Frañs.JFraOS.입력.입력사건;
+import Frañs.JFraOS.Enankañ.입력사건;
 import Frañs.JFraOS.작업.과정;
 import Frañs.JFraOS.체계호출.체계호출;
-import Frañs.JFraOS.파일체계.실행파일적재기;
+import Frañs.JFraOS.Reizhiad_restroù.실행파일적재기;
 import Frañs.JFraOS.핵심.핵심;
-import Frañs.JFraOS.호스트.호스트하드웨어;
+import Frañs.JFraOS.Ostiz.호스트하드웨어;
 import Frañs.JFraOS.개입중단.개입중단관리자;
 import Frañs.JFraOS.서술자.전역서술자표;
 import Frañs.JFraOS.저장장치.고급기술결합장치;
-import Frañs.JFraOS.장치.주변장치연결관리자;
+import Frañs.JFraOS.Trobarzhell.주변장치연결관리자;
 import Frañs.JFraOS.통신망.통신망도구;
 import Frañs.JFraOS.통신망.통신망계층;
-import Frañs.JFraOS.장치.시계;
+import Frañs.JFraOS.Trobarzhell.시계;
 import Frañs.JFraOS.서술자.작업상태구역;
-import Frañs.JFraOS.화면.문자화면;
-import Frañs.JFraOS.파일체계.기본분할영역표;
+import Frañs.JFraOS.Skramm.문자화면;
+import Frañs.JFraOS.Reizhiad_restroù.기본분할영역표;
 
 public final class 전체시험 {
     private static int 통과수;
@@ -29,8 +29,8 @@ public final class 전체시험 {
     }
 
     public static void main(String[] 인자) {
-        호스트하드웨어 장치 = new 호스트하드웨어();
-        핵심 커널 = new 핵심(장치);
+        호스트하드웨어 Trobarzhell = new 호스트하드웨어();
+        핵심 커널 = new 핵심(Trobarzhell);
         커널.Seveniñ_2();
 
         기억공간시험(커널);
@@ -38,7 +38,7 @@ public final class 전체시험 {
         파일과과정시험(커널);
         실행파일시험(커널);
         입력시험(커널);
-        하드웨어시험(장치);
+        하드웨어시험(Trobarzhell);
         개입중단과서술자시험();
         저장장치와통신망시험();
         화면과시계시험();
@@ -64,22 +64,22 @@ public final class 전체시험 {
         관리자.바이트쓰기(부모공간, 0x1010, (byte) 7);
         쪽관리자.주소공간 자식공간 = 관리자.쓰기시복사복제(부모공간);
         관리자.바이트쓰기(자식공간, 0x1010, (byte) 9);
-        확인(관리자.바이트읽기(부모공간, 0x1010) == 7, "Skrivañ 시 복사 부모 격리");
-        확인(관리자.바이트읽기(자식공간, 0x1010) == 9, "Skrivañ 시 복사 자식 Skrivañ");
+        확인(관리자.바이트읽기(부모공간, 0x1010) == 7, "Skrivañ 시 Eilañ 부모 격리");
+        확인(관리자.바이트읽기(자식공간, 0x1010) == 9, "Skrivañ 시 Eilañ 자식 Skrivañ");
     }
 
     private static void 파일과과정시험(핵심 커널) {
-        byte[] 내용 = "안녕하세요".getBytes(StandardCharsets.UTF_8);
-        커널.파일체계().파일추가("시험", 내용);
+        byte[] Endalc_had = "안녕하세요".getBytes(StandardCharsets.UTF_8);
+        커널.Reizhiad_restroù().파일추가("시험", Endalc_had);
         과정 부모 = 커널.첫과정();
         체계호출 호출 = 커널.체계호출();
         int 서술자 = 호출.Digeriñ(부모, "/시험", 체계호출.읽기만);
         확인(서술자 >= 3, "Restr Digeriñ");
 
-        byte[] 받을곳 = new byte[내용.length];
-        확인(호출.Lenn(부모, 서술자, 받을곳, 받을곳.length) == 내용.length, "Restr Lenn");
-        확인(Arrays.equals(내용, 받을곳), "Restr 내용");
-        확인(호출.위치옮기기(부모, 서술자, 0, 체계호출.찾기시작) == 0, "Restr Lec_hiadur 이동");
+        byte[] 받을곳 = new byte[Endalc_had.length];
+        확인(호출.Lenn(부모, 서술자, 받을곳, 받을곳.length) == Endalc_had.length, "Restr Lenn");
+        확인(Arrays.equals(Endalc_had, 받을곳), "Restr Endalc_had");
+        확인(호출.위치옮기기(부모, 서술자, 0, 체계호출.찾기시작) == 0, "Restr Lec_hiadur Dilec_hiañ");
 
         int 복제서술자 = 호출.서술자복제(부모, 서술자);
         확인(복제서술자 >= 0, "서술자 복제");
@@ -95,11 +95,11 @@ public final class 전체시험 {
 
         자식.종료(7);
         확인(호출.자식기다리기(부모, 자식.식별자(), false) == (7 << 8), "자식 종료 기다리기");
-        확인(호출.접근가능("시험", 1) == -13, "실행 권한 거부");
+        확인(호출.접근가능("시험", 1) == -13, "실행 권한 Nac_hañ");
         확인(호출.사용자식별자() == 0 && 호출.무리식별자() == 0, "사용자와 무리 식별자");
-        확인("/".equals(호출.현재작업목록(2)) && 호출.작업목록바꾸기("/") == 0, "현재 작업 목록");
+        확인("/".equals(호출.현재작업목록(2)) && 호출.작업목록바꾸기("/") == 0, "현재 작업 Roll");
         확인(호출.단말인가(부모, 1), "표준 Ec_hankad 단말");
-        확인("JFraOS".equals(호출.체계정보().체계이름()), "체계 정보");
+        확인("JFraOS".equals(호출.체계정보().체계이름()), "Reizhiad_korvoiñ titour");
     }
 
     private static void 실행파일시험(핵심 커널) {
@@ -120,13 +120,13 @@ public final class 전체시험 {
         정수쓰기(자료, 72, 64);
 
         실행파일적재기.실행영상 영상 = new 실행파일적재기().검사(자료);
-        확인(영상.시작주소() == 0x04001000, "ELF Seveniñ_2 주소");
+        확인(영상.시작주소() == 0x04001000, "ELF Seveniñ_2 Chomlec_h");
         확인(영상.구역들().size() == 1 && 영상.구역들().get(0).종류() == 8, "ELF 빈 자료 구역");
         int 서술자 = 커널.체계호출().Digeriñ(커널.첫과정(), "시험", 체계호출.읽기만);
         확인(커널.체계호출().파일제어(커널.첫과정(), 서술자, 2, 1) == 0, "실행 시 Serriñ Arventennoù_2");
-        확인(커널.체계호출().실행(커널.첫과정(), 자료, new String[] {"시험", "값"}, new String[] {"언어=한국어"}) == 0, "ELF 실행 영상 적재");
-        확인(커널.첫과정().실행시작주소() == 0x04001000, "실행 Seveniñ_2 주소 반영");
-        확인(커널.첫과정().실행인자().length == 2 && 커널.첫과정().환경값().length == 1, "실행 인자와 환경");
+        확인(커널.체계호출().실행(커널.첫과정(), 자료, new String[] {"시험", "값"}, new String[] {"Yezh=한국어"}) == 0, "ELF 실행 영상 적재");
+        확인(커널.첫과정().실행시작주소() == 0x04001000, "실행 Seveniñ_2 Chomlec_h 반영");
+        확인(커널.첫과정().실행인자().length == 2 && 커널.첫과정().환경값().length == 1, "실행 인자와 endro");
         확인(!커널.첫과정().파일서술자().열려있음(서술자), "실행 시 서술자 Serriñ");
         확인(커널.쪽관리().바이트읽기(커널.첫과정().주소공간(), 0x04002000) == 0, "빈 자료 구역 영 초기화");
     }
@@ -137,29 +137,29 @@ public final class 전체시험 {
         입력사건 첫사건 = 커널.입력관리().다음사건();
         입력사건 둘째사건 = 커널.입력관리().다음사건();
         확인(첫사건.사건종류() == 입력사건.종류.키누름, "자판 사건");
-        확인(둘째사건.첫째값() == 3 && 둘째사건.둘째값() == -2, "쥐 이동 사건");
+        확인(둘째사건.첫째값() == 3 && 둘째사건.둘째값() == -2, "쥐 Dilec_hiañ 사건");
     }
 
-    private static void 하드웨어시험(호스트하드웨어 장치) {
-        장치.포트바이트쓰기(0x3f8, 0xab);
-        확인(장치.포트바이트읽기(0x3f8) == 0xab, "포트 입출력 경계");
-        확인(장치.직렬기록().contains("JFraOS"), "직렬 기록");
+    private static void 하드웨어시험(호스트하드웨어 Trobarzhell) {
+        Trobarzhell.포트바이트쓰기(0x3f8, 0xab);
+        확인(Trobarzhell.포트바이트읽기(0x3f8) == 0xab, "포트 입출력 경계");
+        확인(Trobarzhell.직렬기록().contains("JFraOS"), "직렬 기록");
     }
 
     private static void 개입중단과서술자시험() {
         개입중단관리자 관리자 = new 개입중단관리자();
         관리자.등록(0x21, 저장주소 -> 저장주소 + 4);
-        관리자.활성화();
+        관리자.Gweredekaat();
         확인(관리자.분배(0x21, 100) == 104, "개입중단 분배");
         관리자.비활성화();
         확인(관리자.분배(0x21, 100) == 100, "개입중단 비활성화");
 
         전역서술자표 서술자표 = new 전역서술자표();
-        서술자표.기본값설정();
+        서술자표.Despizañ_dre_ziouer();
         확인(서술자표.조각들().size() == 5, "전역 서술자표");
         작업상태구역 작업상태 = new 작업상태구역();
         작업상태.특권쌓임공간설정(0x10, 0x800000);
-        확인(작업상태.영번쌓임조각() == 0x10 && 작업상태.영번쌓임주소() == 0x800000, "작업 상태 구역");
+        확인(작업상태.영번쌓임조각() == 0x10 && 작업상태.영번쌓임주소() == 0x800000, "작업 Stad 구역");
     }
 
     private static void 저장장치와통신망시험() {
@@ -172,8 +172,8 @@ public final class 전체시험 {
         확인(읽은자료[17] == 42, "ATA 구역 읽고 Skrivañ");
 
         주변장치연결관리자 주변장치 = new 주변장치연결관리자();
-        주변장치.발견(new 주변장치연결관리자.장치(0x1022, 0x2000, 0xc000, 11));
-        확인(주변장치.찾기(0x1022, 0x2000) != null, "주변 장치 찾기");
+        주변장치.발견(new 주변장치연결관리자.Trobarzhell(0x1022, 0x2000, 0xc000, 11));
+        확인(주변장치.찾기(0x1022, 0x2000) != null, "주변 Trobarzhell 찾기");
 
         byte[] 이더넷틀 = new byte[34];
         이더넷틀[12] = 0x08;
@@ -189,11 +189,11 @@ public final class 전체시험 {
         첫구역[450] = 0x0b;
         정수쓰기(첫구역, 454, 63);
         정수쓰기(첫구역, 458, 1024);
-        확인(new 기본분할영역표().Lenn(첫구역).size() == 1, "기본 분할 영역표");
+        확인(new 기본분할영역표().Lenn(첫구역).size() == 1, "dre_ziouer 분할 영역표");
 
         통신망계층 계층 = new 통신망계층();
         int[] 받은수 = new int[1];
-        계층.사용자자료단위등록(7, (자료, Seveniñ_2, 길이) -> 받은수[0]++);
+        계층.사용자자료단위등록(7, (자료, Seveniñ_2, hed) -> 받은수[0]++);
         byte[] 틀 = new byte[14 + 20 + 8];
         틀[12] = 0x08;
         틀[13] = 0x00;
@@ -203,34 +203,34 @@ public final class 전체시험 {
         틀[23] = 17;
         틀[36] = 0;
         틀[37] = 7;
-        확인(계층.이더넷받기(틀) && 받은수[0] == 1, "사용자 자료 단위 분배");
+        확인(계층.이더넷받기(틀) && 받은수[0] == 1, "Arveriad 자료 Unanenn 분배");
     }
 
     private static void 화면과시계시험() {
-        문자화면 화면 = new 문자화면();
-        화면.Ec_hankad("가나\n다");
-        확인(화면.문자(0, 0) == '가' && 화면.문자(0, 1) == '다', "문자 화면 Ec_hankad");
+        문자화면 Skramm = new 문자화면();
+        Skramm.Ec_hankad("가나\n다");
+        확인(Skramm.문자(0, 0) == '가' && Skramm.문자(0, 1) == '다', "문자 Skramm Ec_hankad");
         시계 시계 = new 시계(100);
         for (int 번호 = 0; 번호 < 10; 번호++) {
             시계.틱();
         }
-        확인(시계.지난밀리초() == 100, "시계 틱 변환");
+        확인(시계.지난밀리초() == 100, "시계 틱 Amdreiñ");
     }
 
-    private static void 정수쓰기(byte[] 자료, int Lec_hiadur, int 값) {
-        자료[Lec_hiadur] = (byte) 값;
-        자료[Lec_hiadur + 1] = (byte) (값 >>> 8);
-        자료[Lec_hiadur + 2] = (byte) (값 >>> 16);
-        자료[Lec_hiadur + 3] = (byte) (값 >>> 24);
+    private static void 정수쓰기(byte[] 자료, int Lec_hiadur, int Talvoud) {
+        자료[Lec_hiadur] = (byte) Talvoud;
+        자료[Lec_hiadur + 1] = (byte) (Talvoud >>> 8);
+        자료[Lec_hiadur + 2] = (byte) (Talvoud >>> 16);
+        자료[Lec_hiadur + 3] = (byte) (Talvoud >>> 24);
     }
 
-    private static void 짧은정수쓰기(byte[] 자료, int Lec_hiadur, int 값) {
-        자료[Lec_hiadur] = (byte) 값;
-        자료[Lec_hiadur + 1] = (byte) (값 >>> 8);
+    private static void 짧은정수쓰기(byte[] 자료, int Lec_hiadur, int Talvoud) {
+        자료[Lec_hiadur] = (byte) Talvoud;
+        자료[Lec_hiadur + 1] = (byte) (Talvoud >>> 8);
     }
 
-    private static void 확인(boolean 조건, String Anv) {
-        if (!조건) {
+    private static void 확인(boolean Diferadenn, String Anv) {
+        if (!Diferadenn) {
             throw new AssertionError("실패: " + Anv);
         }
         통과수++;

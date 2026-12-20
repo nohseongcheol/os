@@ -29,13 +29,13 @@ public final class okno_sesja {
         int Dalej_stanowisko = (konkurs_identyfikator & 15) - 1; if (Dalej_stanowisko < 0) Dalej_stanowisko = 0;
         if (Przygotuj[Dalej_stanowisko] == 0) for (int Loop_INDEKS = 0; Loop_INDEKS < 30000; Loop_INDEKS++) 보관[Dalej_stanowisko * 30000 + Loop_INDEKS] = 0;
         bieżący_towar = Dalej_stanowisko; szukać_stanowisko(bieżący_towar, false); Tablica.interpretator_poleceń(100 + bieżący_towar); 이어읽기 = true;
-        단말.Zapis("\nTERMINAL FOCUS "); 단말.identyfikator(bieżący_towar + 1); 단말.문자(10);
+        terminal.Zapis("\nTERMINAL FOCUS "); terminal.identyfikator(bieżący_towar + 1); terminal.문자(10);
     }
     static boolean CV_wykonanie() {
         if (Tablica.kontrola_użytkownik_program(16 + bieżący_towar) == 0) return false;
         셸입출력.Zezwalaj_interakcyjny = true; 셸입출력.Uruchom_2(false, false); Tablica.입출력전환(1);
         int 처리값 = Tablica.kontrola_użytkownik_program(bieżący_towar); 셸입출력.끝();
-        if (처리값 != -1005) { 이어읽기 = false; powłoka_składnia.Stan_WARTOŚĆ = 처리값 < 0 ? 126 : 처리값; 단말.Zapis("exit "); 단말.identyfikator(처리값); 단말.문자(10); Tablica.interpretator_poleceń(3); }
+        if (처리값 != -1005) { 이어읽기 = false; powłoka_składnia.Stan_WARTOŚĆ = 처리값 < 0 ? 126 : 처리값; terminal.Zapis("exit "); terminal.identyfikator(처리값); terminal.문자(10); Tablica.interpretator_poleceń(3); }
         return true;
     }
 }

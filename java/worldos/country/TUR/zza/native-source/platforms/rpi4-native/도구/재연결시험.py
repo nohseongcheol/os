@@ -29,8 +29,8 @@ def 시작():
                         raise AssertionError('Unsafe relink archive member: ' + 항목.name)
                 묶음.extractall(str(경로))
             원문 = 경로 / 'jkoros-native-relink'
-            def 재연결(이름, 인수들):
-                with (출력 / 이름).open('wb') as 기록:
+            def 재연결(name, 인수들):
+                with (출력 / name).open('wb') as 기록:
                     subprocess.run(['python3', 'relink.py'] + 인수들, cwd=str(원문),
                                    stdout=기록, stderr=subprocess.STDOUT, check=True, timeout=180)
             재연결('original.log', ['--verify'])
@@ -38,9 +38,9 @@ def 시작():
             # Only the extracted test copy is modified. The actual vendored source stays unchanged.
             번역기 = 원문 / 'vendor/tinycc/libtcc.c'
             본문 = 번역기.read_text()
-            위치 = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
-            assert 본문.count(위치) == 1
-            번역기.write_text(본문.replace(위치, 위치 + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
+            ca = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
+            assert 본문.count(ca) == 1
+            번역기.write_text(본문.replace(ca, ca + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
             재연결('modified-tinycc.log', ['--tinycc', '--sdk', str(인수.sdk.resolve()),
                                          '--libassh-archive', 'build/relinked/libassh.a'])
             영상 = 원문 / 'build/relinked/kernel8.img'

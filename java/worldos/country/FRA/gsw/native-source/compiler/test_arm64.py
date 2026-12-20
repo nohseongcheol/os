@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """ARM64 C 후단의 Java 의미를 OpenJDK 실행 결과와 비교한다.
 
-실제 ARM64 ABI/장치 부팅 시험은 platforms/rpi4-native/tools/test_boot.py에 있다.
+실제 ARM64 ABI/Gräät 부팅 시험은 platforms/rpi4-native/tools/test_boot.py에 있다.
 """
 from pathlib import Path
 import subprocess

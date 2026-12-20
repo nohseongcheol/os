@@ -12,12 +12,12 @@ def Exekutatu_2():
     letra_tipo_Zerrenda = [ImageFont.truetype(bide_izen_Zerrenda[0], 13), ImageFont.truetype(bide_izen_Zerrenda[1], 16, index=1), ImageFont.truetype(bide_izen_Zerrenda[2], 16)]
     datuak = bytearray()
     for karaktere_kodeketa in list(range(65536)) + list(range(0x1f600, 0x1f650)):
-        그림 = Image.new('L', (16, 16)); 화면그리기 = ImageDraw.Draw(그림)
+        Marrazkia = Image.new('L', (16, 16)); 화면그리기 = ImageDraw.Draw(Marrazkia)
         if not (karaktere_kodeketa < 32 or 0xd800 <= karaktere_kodeketa <= 0xdfff):
             화면그리기.text((0, -1 if karaktere_kodeketa < 256 else -5 if karaktere_kodeketa < 65536 else -3), chr(karaktere_kodeketa), font=letra_tipo_Zerrenda[0 if karaktere_kodeketa < 256 else 1 if karaktere_kodeketa < 65536 else 2], fill=255)
         for Y_koordenatu in range(16):
             Atzeko_planoko_transferentzia_zerbitzu_adimenduna_Zerrenda = 0
-            for X_koordenatu in range(16): Atzeko_planoko_transferentzia_zerbitzu_adimenduna_Zerrenda = Atzeko_planoko_transferentzia_zerbitzu_adimenduna_Zerrenda * 2 + (그림.getpixel((X_koordenatu, Y_koordenatu)) >= 96)
+            for X_koordenatu in range(16): Atzeko_planoko_transferentzia_zerbitzu_adimenduna_Zerrenda = Atzeko_planoko_transferentzia_zerbitzu_adimenduna_Zerrenda * 2 + (Marrazkia.getpixel((X_koordenatu, Y_koordenatu)) >= 96)
             datuak += Atzeko_planoko_transferentzia_zerbitzu_adimenduna_Zerrenda.to_bytes(2, 'big')
     helburu_balio = Project_erro / 'vendor/terminal-font.bin'; helburu_balio.write_bytes(datuak)
     이용허락목록 = [Path('/usr/share/doc/fonts-noto-cjk/copyright'), Path('/usr/share/doc/fonts-dejavu-core/copyright')]

@@ -43,7 +43,7 @@ def Gweithredu_gorchymyn():
                 peiriant.Gorchymyn('java Hello', ['Hello from jkoros JVM!', '55', 'Exit: 0'])
                 peiriant.Gorchymyn('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 mesur[종류] = peiriant.LOG_rhes.decode('utf-8', 'replace')
-                print('PASS:', 종류, 'POSIX Ffeil/공유 safle/삭제 수명/ADDRESS diogelu_VALUE/UDP/표준 입력/기존 Java', flush=True)
+                print('PASS:', 종류, 'POSIX Ffeil/공유 safle/삭제 수명/ADDRESS diogelu_VALUE/UDP/표준 mewnbwn/기존 Java', flush=True)
             finally:
                 peiriant.Cau()
         assert b'posix-udp' in RECEIVED_data and b'truncate' in RECEIVED_data and b'' in RECEIVED_data

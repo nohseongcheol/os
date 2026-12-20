@@ -20,8 +20,8 @@ public final class modtage_port {
         catch (RuntimeException fejl) { throw KONVERTER_undtagelse.Udfør_kommando(fejl); }
     }
     public int portnummer() { return Standard_port.getLocalPort(); }
-    public void TIMEOUT(int 밀리초) throws I_O_undtagelse {
-        try { Standard_port.setSoTimeout(밀리초);
+    public void TIMEOUT(int millisekund) throws I_O_undtagelse {
+        try { Standard_port.setSoTimeout(millisekund);
         } catch (java.io.IOException fejl) { throw KONVERTER_undtagelse.I_O(fejl); }
         catch (RuntimeException fejl) { throw KONVERTER_undtagelse.Udfør_kommando(fejl); }
     }

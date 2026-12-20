@@ -58,7 +58,7 @@ def Spustiť_2():
         if symbol_VALUE.startswith('jstream_') or symbol_VALUE.startswith('jnet_') and symbol_VALUE not in ('jnet_put', 'jnet_get'):
             exportovať_tabuľka[symbol_VALUE.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = exportovať_tabuľka.pop(symbol_VALUE)
     예제들 = ['public final class zväzok { public static void Pripraviť() {']
-    for Cesta in sorted((akcia_koreň / '예제').iterdir()):
+    for Cesta in sorted((akcia_koreň / 'príklad').iterdir()):
         if Cesta.is_file():
             예제들.append('명령해석기.정적파일(%s, %s);' %
                 (json.dumps(Cesta.name), json.dumps(Cesta.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def Spustiť_2():
         lekcia_cesta = Path(작업경로)
         Vykonať_príkaz(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', lekcia_cesta, '-sourcepath', lekcia_cesta, '-d', lekcia_cesta] + sorted((akcia_koreň / 'ZDROJ').glob('*.java')) + [zostava_cesta / 'zväzok.java', zostava_cesta / '예제꾸러미.java'])
-        # Súbor·셸·Okno 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # Súbor·셸·Okno 세션·통신과 Java obrazovka 합성 배열을 모두 수용한다.
         argument_pole = ['sh', odkladací_priestor_koreň / 'compiler/미리번역.sh', '--entry', 'jadro.Spustiť_2', '--heap-words', '1048576', '-o', zostava_cesta / 'kernel-java.c']
         for symbol_VALUE, metóda_položka in sorted(exportovať_tabuľka.items()):
             argument_pole += ['--export', symbol_VALUE + '=' + metóda_položka]

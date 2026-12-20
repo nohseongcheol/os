@@ -11,16 +11,16 @@ public final class 통신망 {
 
     static int 수16(int[] 틀, int 위치) { return (틀[위치] << 8) | 틀[위치 + 1]; }
     static int 수32(int[] 틀, int 위치) { return (수16(틀, 위치) << 16) | 수16(틀, 위치 + 2); }
-    static void 넣기16(int[] 틀, int 위치, int 값) { 틀[위치] = (값 >>> 8) & 255; 틀[위치 + 1] = 값 & 255; }
-    static void 넣기32(int[] 틀, int 위치, int 값) { 넣기16(틀, 위치, 값 >>> 16); 넣기16(틀, 위치 + 2, 값); }
-    static int 합(int[] 틀, int 시작, int 길이, int 값) {
-        for (int 번호 = 0; 번호 < 길이; 번호 += 2)
-            값 += (틀[시작 + 번호] << 8) | (번호 + 1 < 길이 ? 틀[시작 + 번호 + 1] : 0);
-        while ((값 >>> 16) != 0) 값 = (값 & 65535) + (값 >>> 16);
-        return 값;
+    static void 넣기16(int[] 틀, int 위치, int Cu_valuri) { 틀[위치] = (Cu_valuri >>> 8) & 255; 틀[위치 + 1] = Cu_valuri & 255; }
+    static void 넣기32(int[] 틀, int 위치, int Cu_valuri) { 넣기16(틀, 위치, Cu_valuri >>> 16); 넣기16(틀, 위치 + 2, Cu_valuri); }
+    static int 합(int[] 틀, int 시작, int lunghizza, int Cu_valuri) {
+        for (int 번호 = 0; 번호 < lunghizza; 번호 += 2)
+            Cu_valuri += (틀[시작 + 번호] << 8) | (번호 + 1 < lunghizza ? 틀[시작 + 번호 + 1] : 0);
+        while ((Cu_valuri >>> 16) != 0) Cu_valuri = (Cu_valuri & 65535) + (Cu_valuri >>> 16);
+        return Cu_valuri;
     }
-    static int 가상머리합(int 출발, int 도착, int 길이) {
-        return (출발 >>> 16) + (출발 & 65535) + (도착 >>> 16) + (도착 & 65535) + 17 + 길이;
+    static int 가상머리합(int 출발, int 도착, int lunghizza) {
+        return (출발 >>> 16) + (출발 & 65535) + (도착 >>> 16) + (도착 & 65535) + 17 + lunghizza;
     }
 
     static void 과정정리() {
@@ -49,7 +49,7 @@ public final class 통신망 {
         }
         return -24;
     }
-    static int 닫기(int 손잡이) {
+    static int Chiuji(int 손잡이) {
         int 칸 = 번호(손잡이);
         if (칸 < 0) return -9;
         접속번호들[칸] = 0; 받은길이[칸] = -1;
@@ -75,8 +75,8 @@ public final class 통신망 {
         넣기32(출력틀, 28, 내주소); 넣기32(출력틀, 38, 목적);
         망장치구동기.보내기(출력틀, 42);
     }
-    static void 주소처리(int 길이) {
-        if (길이 < 42 || 수16(입력틀, 14) != 1 || 수16(입력틀, 16) != 0x0800
+    static void 주소처리(int lunghizza) {
+        if (lunghizza < 42 || 수16(입력틀, 14) != 1 || 수16(입력틀, 16) != 0x0800
             || 입력틀[18] != 6 || 입력틀[19] != 4 || 수32(입력틀, 38) != 내주소) { 폐기수++; return; }
         int 종류 = 수16(입력틀, 20), 상대 = 수32(입력틀, 28);
         if (종류 == 2 && 상대 == 찾을주소) {
@@ -98,19 +98,19 @@ public final class 통신망 {
         }
     }
 
-    static void 틀처리(int 길이) {
-        if (길이 < 14 || 길이 > 입력틀.length) { 폐기수++; return; }
+    static void 틀처리(int lunghizza) {
+        if (lunghizza < 14 || lunghizza > 입력틀.length) { 폐기수++; return; }
         boolean 자기 = true, 방송 = true;
         for (int 번호 = 0; 번호 < 6; 번호++) {
             if (입력틀[번호] != 망장치구동기.장치주소[번호]) 자기 = false;
             if (입력틀[번호] != 255) 방송 = false;
         }
         if (!자기 && !방송) return;
-        if (수16(입력틀, 12) == 0x0806) { 주소처리(길이); return; }
+        if (수16(입력틀, 12) == 0x0806) { 주소처리(lunghizza); return; }
         if (수16(입력틀, 12) != 0x0800) return;
-        if (길이 < 34 || (입력틀[14] >>> 4) != 4) { 폐기수++; return; }
+        if (lunghizza < 34 || (입력틀[14] >>> 4) != 4) { 폐기수++; return; }
         int 머리길이 = (입력틀[14] & 15) * 4, 전체길이 = 수16(입력틀, 16);
-        if (머리길이 < 20 || 머리길이 > 60 || 전체길이 < 머리길이 + 8 || 전체길이 > 길이 - 14
+        if (머리길이 < 20 || 머리길이 > 60 || 전체길이 < 머리길이 + 8 || 전체길이 > lunghizza - 14
             || (수16(입력틀, 20) & 0x3fff) != 0 || 입력틀[23] != 17
             || 수32(입력틀, 30) != 내주소 || 합(입력틀, 14, 머리길이, 0) != 65535) { 폐기수++; return; }
         int 시작 = 14 + 머리길이, 자료길이 = 수16(입력틀, 시작 + 4);
@@ -130,61 +130,61 @@ public final class 통신망 {
 
     static void 확인() {
         for (int 번호 = 0; 번호 < 16; 번호++) {
-            int 길이 = 망장치구동기.받기(입력틀);
-            if (길이 == 0) return;
-            틀처리(길이);
+            int lunghizza = 망장치구동기.받기(입력틀);
+            if (lunghizza == 0) return;
+            틀처리(lunghizza);
         }
     }
     static int 주소찾기(int 주소) {
         if (주소 == 0 || 주소 == -1 || (주소 >>> 28) >= 14 || (주소 >>> 24) == 127 || 주소 == 내주소) return -101;
-        int 다음 = (주소 & 망경계) == (내주소 & 망경계) ? 주소 : 관문;
-        if (다음 == 찾은주소) return 0;
-        찾을주소 = 다음;
-        int 시작 = 장치.밀리초(), 다음요청 = 시작;
-        while (장치.밀리초() - 시작 < 1000) {
-            if (장치.밀리초() - 다음요청 >= 0) { 주소요청(다음); 다음요청 += 300; }
+        int Avanti = (주소 & 망경계) == (내주소 & 망경계) ? 주소 : 관문;
+        if (Avanti == 찾은주소) return 0;
+        찾을주소 = Avanti;
+        int 시작 = 장치.Millisecunnu(), 다음요청 = 시작;
+        while (장치.Millisecunnu() - 시작 < 1000) {
+            if (장치.Millisecunnu() - 다음요청 >= 0) { 주소요청(Avanti); 다음요청 += 300; }
             확인();
-            if (찾은주소 == 다음) return 0;
+            if (찾은주소 == Avanti) return 0;
             장치.잠시양보();
         }
         return -110;
     }
-    static int 보내기(int 손잡이, int 주소, int 접속번호, int[] 자료, int 길이) {
+    static int 보내기(int 손잡이, int 주소, int 접속번호, int[] 자료, int lunghizza) {
         int 칸 = 번호(손잡이);
         if (칸 < 0) return -9;
         if (망장치구동기.입출력기준주소 == 0) return -19;
-        if (접속번호 < 1 || 접속번호 > 65535 || 길이 < 0 || 길이 > 1024) return -22;
-        int 결과 = 주소찾기(주소);
-        if (결과 < 0) return 결과;
+        if (접속번호 < 1 || 접속번호 > 65535 || lunghizza < 0 || lunghizza > 1024) return -22;
+        int dicisioni = 주소찾기(주소);
+        if (dicisioni < 0) return dicisioni;
         바깥머리(0x0800, false);
-        출력틀[14] = 0x45; 출력틀[15] = 0; 넣기16(출력틀, 16, 28 + 길이);
+        출력틀[14] = 0x45; 출력틀[15] = 0; 넣기16(출력틀, 16, 28 + lunghizza);
         넣기16(출력틀, 18, 식별자++); 넣기16(출력틀, 20, 0x4000);
         출력틀[22] = 64; 출력틀[23] = 17; 넣기16(출력틀, 24, 0);
         넣기32(출력틀, 26, 내주소); 넣기32(출력틀, 30, 주소);
         넣기16(출력틀, 24, ~합(출력틀, 14, 20, 0));
         넣기16(출력틀, 34, 접속번호들[칸]); 넣기16(출력틀, 36, 접속번호);
-        넣기16(출력틀, 38, 길이 + 8); 넣기16(출력틀, 40, 0);
-        for (int 번호 = 0; 번호 < 길이; 번호++) 출력틀[42 + 번호] = 자료[번호] & 255;
-        int 검사합 = (~합(출력틀, 34, 길이 + 8, 가상머리합(내주소, 주소, 길이 + 8))) & 65535;
+        넣기16(출력틀, 38, lunghizza + 8); 넣기16(출력틀, 40, 0);
+        for (int 번호 = 0; 번호 < lunghizza; 번호++) 출력틀[42 + 번호] = 자료[번호] & 255;
+        int 검사합 = (~합(출력틀, 34, lunghizza + 8, 가상머리합(내주소, 주소, lunghizza + 8))) & 65535;
         넣기16(출력틀, 40, 검사합 == 0 ? 65535 : 검사합);
-        결과 = 망장치구동기.보내기(출력틀, 길이 + 42);
-        return 결과 < 0 ? 결과 : 길이;
+        dicisioni = 망장치구동기.보내기(출력틀, lunghizza + 42);
+        return dicisioni < 0 ? dicisioni : lunghizza;
     }
     static int 받기(int 손잡이, int[] 자료, int 용량, int 제한) {
         int 칸 = 번호(손잡이);
         if (칸 < 0) return -9;
-        int 시작 = 장치.밀리초();
+        int 시작 = 장치.Millisecunnu();
         while (true) {
             확인();
-            int 길이 = 받은길이[칸];
-            if (길이 >= 0) {
+            int lunghizza = 받은길이[칸];
+            if (lunghizza >= 0) {
                 받은길이[칸] = -1;
-                if (길이 > 용량) return -90;
-                for (int 번호 = 0; 번호 < 길이; 번호++) 자료[번호] = 받은자료[칸 * 1024 + 번호];
-                return 길이;
+                if (lunghizza > 용량) return -90;
+                for (int 번호 = 0; 번호 < lunghizza; 번호++) 자료[번호] = 받은자료[칸 * 1024 + 번호];
+                return lunghizza;
             }
             if (제한 == 0) return -11;
-            if (장치.밀리초() - 시작 >= 제한) return -110;
+            if (장치.Millisecunnu() - 시작 >= 제한) return -110;
             장치.잠시양보();
         }
     }

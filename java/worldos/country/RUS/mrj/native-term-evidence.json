@@ -38,5 +38,263 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Настройкывлӓ",
+      "오류": "Самынь",
+      "이름": "Лӹм",
+      "크기": "Висӹк",
+      "파일": "Файл",
+      "도구": "Хӓдӹрвлӓ",
+      "취소": "Цӓрӓш",
+      "파일명": "Файлын_лӹмжӹ",
+      "값": "Значени",
+      "글쇠판": "кывыл",
+      "설명": "Сирен_анжыктымаш",
+      "암호": "Пароль",
+      "언어": "Йӹлмӹ",
+      "판번호": "Верси",
+      "둘": "кок",
+      "첫째": "икымше",
+      "하나": "ик",
+      "test_언어": "test_Йӹлмӹ",
+      "계속": "Пакыла_ӹштӓш",
+      "내려받기": "Качаен_нӓлӓш",
+      "다음": "Весӹ",
+      "도움말": "Палшык",
+      "뒤로": "Шайык",
+      "성공": "Аш",
+      "자바": "Java",
+      "저장": "Переген_кодаш",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Значени",
+      "mw/redirect-value"
+    ],
+    "계속": [
+      "Пакыла ӹштӓш",
+      "commonvoice/mrj/pages/contribute/common.ftl#continue"
+    ],
+    "글쇠판": [
+      "кывыл",
+      "wd/Q250"
+    ],
+    "내려받기": [
+      "Качаен нӓлӓш",
+      "commonvoice/mrj/pages/datasets.ftl#download"
+    ],
+    "다음": [
+      "Весӹ",
+      "commonvoice/mrj/pages/demo.ftl#card-button-next"
+    ],
+    "도구": [
+      "Хӓдӹрвлӓ",
+      "mw/toolbox"
+    ],
+    "도움말": [
+      "Палшык",
+      "commonvoice/mrj/pages/common.ftl#help"
+    ],
+    "둘": [
+      "кок",
+      "wikt-native/Western Mari",
+      {
+        "entry_language": "Western Mari",
+        "form": "*kok",
+        "language": "chm-pro",
+        "relation": "inherited"
+      }
+    ],
+    "뒤로": [
+      "Шайык",
+      "commonvoice/mrj/pages/demo.ftl#card-button-back"
+    ],
+    "설명": [
+      "Сирен анжыктымаш",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "Аш",
+      "commonvoice/mrj/pages/contribute/common.ftl#success"
+    ],
+    "암호": [
+      "Пароль",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Йӹлмӹ",
+      "mw/pagelang-language",
+      {
+        "entry_language_code": "mrj",
+        "form": "*jĭlmə",
+        "language": "chm-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Переген кодаш",
+      "commonvoice/mrj/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "첫째": [
+      "икымше",
+      "wikt-native/Western Mari",
+      {
+        "entry_language": "Western Mari",
+        "form": "*üktemte",
+        "language": "urj-pro",
+        "relation": "derived"
+      }
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Файлын лӹмжӹ",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "Верси",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "ик",
+      "wikt-native/Western Mari",
+      {
+        "entry_language": "Western Mari",
+        "form": "*ik",
+        "language": "chm-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "commonvoice/mrj/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mrj/pages/contribute/common.ftl"
+    },
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "commonvoice/mrj/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mrj/pages/datasets.ftl"
+    },
+    "commonvoice/mrj/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mrj/pages/demo.ftl"
+    },
+    "commonvoice/mrj/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mrj/pages/common.ftl"
+    },
+    "wikt-native/Western Mari/кок": {
+      "url": "https://en.wiktionary.org/wiki/%D0%BA%D0%BE%D0%BA#Western_Mari",
+      "language": "mrj"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "commonvoice/mrj/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mrj/pages/demo.ftl"
+    },
+    "commonvoice/mrj/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mrj/pages/contribute/common.ftl"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/mrj/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/mrj/pages/profile/info.ftl"
+    },
+    "wikt-native/Western Mari/икымше": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B8%D0%BA%D1%8B%D0%BC%D1%88%D0%B5#Western_Mari",
+      "language": "mrj"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt-native/Western Mari/ик": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B8%D0%BA#Western_Mari",
+      "language": "mrj"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_Йӹлмӹ",
+      "subject_role": "언어",
+      "attestation": [
+        "Йӹлмӹ",
+        "mw/pagelang-language",
+        {
+          "entry_language_code": "mrj",
+          "form": "*jĭlmə",
+          "language": "chm-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

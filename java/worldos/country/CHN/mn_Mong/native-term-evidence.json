@@ -38,5 +38,114 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "단어": "ᠦᠭᠡ",
+      "둘": "ᠬᠣᠶᠠᠷ",
+      "둘째": "ᠬᠣᠶᠠᠳᠤᠭᠠᠷ",
+      "test_낱말": "test_ᠦᠭᠡ",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "단어": [
+      "ᠦᠭᠡ",
+      "wikt-native/Mongolian",
+      {
+        "entry_language": "Mongolian",
+        "form": "ᠦᠭᠡ",
+        "language": "cmg",
+        "relation": "inherited"
+      }
+    ],
+    "둘": [
+      "ᠬᠣᠶᠠᠷ",
+      "wikt-native/Mongolian"
+    ],
+    "둘째": [
+      "ᠬᠣᠶᠠᠳᠤᠭᠠᠷ",
+      "wikt-native/Mongolian"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Mongolian/ᠦᠭᠡ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%A0%A6%E1%A0%AD%E1%A0%A1#Mongolian",
+      "language": "mn_Mong"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Mongolian/ᠬᠣᠶᠠᠷ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%A0%AC%E1%A0%A3%E1%A0%B6%E1%A0%A0%E1%A0%B7#Mongolian",
+      "language": "mn_Mong"
+    },
+    "wikt-native/Mongolian/ᠬᠣᠶᠠᠳᠤᠭᠠᠷ": {
+      "url": "https://en.wiktionary.org/wiki/%E1%A0%AC%E1%A0%A3%E1%A0%B6%E1%A0%A0%E1%A0%B3%E1%A0%A4%E1%A0%AD%E1%A0%A0%E1%A0%B7#Mongolian",
+      "language": "mn_Mong"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_ᠦᠭᠡ",
+      "subject_role": "단어",
+      "attestation": [
+        "ᠦᠭᠡ",
+        "wikt-native/Mongolian",
+        {
+          "entry_language": "Mongolian",
+          "form": "ᠦᠭᠡ",
+          "language": "cmg",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Mongolian/ᠦᠭᠡ": {
+          "url": "https://en.wiktionary.org/wiki/%E1%A0%A6%E1%A0%AD%E1%A0%A1#Mongolian",
+          "language": "mn_Mong"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

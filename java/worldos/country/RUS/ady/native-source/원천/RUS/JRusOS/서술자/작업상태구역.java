@@ -7,8 +7,8 @@ public final class 작업상태구역 {
     private int 영번쌓임주소;
     private int 입출력허용표위치 = 104;
 
-    public void 특권쌓임공간설정(int 조각, int 주소) {
-        영번쌓임조각 = 조각;
+    public void 특권쌓임공간설정(int къутаф, int 주소) {
+        영번쌓임조각 = къутаф;
         영번쌓임주소 = 주소;
     }
 

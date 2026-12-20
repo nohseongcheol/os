@@ -69,7 +69,7 @@ def រត់():
     실물기록 = json.loads((ការផ្ទុក_ផ្លូវ/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for ឈ្មោះ, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .គណនា import សញ្ញាបូក\n', '검증꾸러미/គណនា.py': 'def សញ្ញាបូក(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'តំលៃ=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         ទិន្នន័យ = 시험휠(ឈ្មោះ, 파일들)
@@ -113,17 +113,17 @@ def រត់():
     try:
         기다리기()
         អនុវត្ត_ពាក្យបញ្ជា('pip --help', 'MicroPython ប្រភព_មែកធាង 설치기')
-        បង្ហោះ_ឯកសារ('오류시험.py', (បញ្ចាំង_ឬស/'시험/파이썬/한국어오류시험.py').read_bytes())
+        បង្ហោះ_ឯកសារ('오류시험.py', (បញ្ចាំង_ឬស/'시험/ផាយថុន/한국어오류시험.py').read_bytes())
         អនុវត្ត_ពាក្យបញ្ជា('python 오류시험.py', '한국어 ឯកសារ ការលើកលែង ផ្ទៀងផ្ទាត់')
         អនុវត្ត_ពាក្យបញ្ជា('pip install micropython-bisect==3.3.3 --port '+str(លេខរន្ធ), 'ដំឡើង_តំលៃ 완료: micropython-bisect 3.3.3')
         អនុវត្ត_ពាក្យបញ្ជា('python -c \'from bisect import insort as 순서대로넣기; តំលៃ=[1,5]; 순서대로넣기(តំលៃ,3); print(តំលៃ)\'', '[1, 3, 5]')
         អនុវត្ត_ពាក្យបញ្ជា('python -m pip list', 'micropython-bisect 3.3.3')
         អនុវត្ត_ពាក្យបញ្ជា('pip install micropython-bisect==3.3.3 --port '+str(លេខរន្ធ), '이미 설치됨:')
         អនុវត្ត_ពាក្យបញ្ជា('pip install jkoros-fixture==1.0 --port '+str(លេខរន្ធ), 'ដំឡើង_តំលៃ 완료: jkoros-fixture')
-        អនុវត្ត_ពាក្យបញ្ជា('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        អនុវត្ត_ពាក្យបញ្ជា('python -c \'from 검증꾸러미 import សញ្ញាបូក; print(សញ្ញាបូក(20,22))\'', '\n42\n')
         អនុវត្ត_ពាក្យបញ្ជា('pip install jkoros-syntax==1.0 --port '+str(លេខរន្ធ), 'បាច់ កំហុស:', 1)
         អនុវត្ត_ពាក្យបញ្ជា('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 កំហុស 보존")\'', '구문 កំហុស 보존')
-        បង្ហោះ_ឯកសារ('공간시험.py', (បញ្ចាំង_ឬស/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        បង្ហោះ_ឯកសារ('공간시험.py', (បញ្ចាំង_ឬស/'시험/ផាយថុន/꾸러미공간시험.py').read_bytes())
         អនុវត្ត_ពាក្យបញ្ជា('python 공간시험.py '+str(លេខរន្ធ), 'បាច់ 공간 부족 되돌림 ផ្ទៀងផ្ទាត់')
         អនុវត្ត_ពាក្យបញ្ជា('pip uninstall jkoros-fixture', 'យកចេញ_ការបញ្ចូល 완료: jkoros-fixture')
         អនុវត្ត_ពាក្យបញ្ជា('pip uninstall micropython-bisect', 'យកចេញ_ការបញ្ចូល 완료: micropython-bisect')

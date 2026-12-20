@@ -11,14 +11,14 @@ def 시작():
         with tarfile.open(str(기준/'dist/jkoros-native-aarch64-sdk.tar.gz')) as 압축묶음:압축묶음.extractall(str(결과자료))
         개발꾸러미=결과자료/'jkoros-native-sdk'
         심볼목록=subprocess.check_output(['aarch64-linux-gnu-nm','--defined-only',str(개발꾸러미/'lib/libposix-kor-user.a')]).decode()
-        for 이름 in ('통신종단점만들기','통신주소묶기','자료전문보내기','자료전문받기','파일열기','파일자료읽기','파일자료쓰기'):
-            assert ' T '+이름+'\n' in 심볼목록, 이름
+        for onduko in ('통신종단점만들기','통신주소묶기','자료전문보내기','자료전문받기','파일열기','파일자료읽기','파일자료쓰기'):
+            assert ' T '+onduko+'\n' in 심볼목록, onduko
         (결과자료/'korean-function-symbols.txt').write_text(심볼목록)
         검증기록['checks'].append('real-korean-c-function-symbols')
-        def 실행(이름,경로,인수배열,예상결과):
+        def 실행(onduko,경로,인수배열,예상결과):
             자료위치=subprocess.run(['python3',str(기준/'도구/파일실행.py'),str(경로)]+인수배열,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=120)
-            (결과자료/(이름+'.log')).write_bytes(자료위치.stdout);assert 자료위치.returncode==0,자료위치.stdout.decode('utf-8','replace')
-            assert 예상결과.encode() in 자료위치.stdout,자료위치.stdout;검증기록['checks'].append(이름)
+            (결과자료/(onduko+'.log')).write_bytes(자료위치.stdout);assert 자료위치.returncode==0,자료위치.stdout.decode('utf-8','replace')
+            assert 예상결과.encode() in 자료위치.stdout,자료위치.stdout;검증기록['checks'].append(onduko)
         for 뒷부분 in ('c','cpp'):
             실행파일=결과자료/('인사-'+뒷부분+'.elf')
             subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples'/('인사.'+뒷부분)),'-o',str(실행파일)])

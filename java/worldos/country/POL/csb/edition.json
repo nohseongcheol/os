@@ -10,7 +10,7 @@
     "source/Workspace.java",
     "source/SystemCalls.java"
   ],
-  "messages": "messages.properties",
+  "messages": "Wszëtczé_systemòwé_ògłosë.properties",
   "examples": "Katalog",
   "posix": "posix-POL/SystemCalls.h",
   "identifiers": {
@@ -41,7 +41,7 @@
     "label": "label",
     "line": "line",
     "load": "Zladëjë",
-    "messages": "messages",
+    "messages": "Wszëtczé_systemòwé_ògłosë",
     "mode": "mode",
     "name": "name",
     "open": "open",
@@ -59,7 +59,7 @@
     "run": "run",
     "save": "save",
     "seek": "seek",
-    "settings": "settings",
+    "settings": "Nastôwë",
     "size": "size",
     "source": "source",
     "split": "split",
@@ -73,6 +73,16 @@
     "worker": "worker",
     "workspace": "Workspace",
     "write": "Zapiszë"
+  },
+  "posix_identifiers": {
+    "open": "SystemCalls_open",
+    "read": "Przeczëtóné",
+    "write": "Zapiszë",
+    "close": "SystemCalls_close",
+    "seek": "seek",
+    "sync": "SystemCalls_sync",
+    "remove": "Rëmôj",
+    "connect": "SystemCalls_connect"
   },
   "untranslated": [
     "address",
@@ -95,7 +105,6 @@
     "key",
     "label",
     "line",
-    "messages",
     "mode",
     "name",
     "open",
@@ -111,7 +120,6 @@
     "run",
     "save",
     "seek",
-    "settings",
     "size",
     "source",
     "split",

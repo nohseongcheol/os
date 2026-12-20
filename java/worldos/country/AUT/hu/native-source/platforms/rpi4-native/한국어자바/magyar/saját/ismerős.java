@@ -21,15 +21,15 @@ public final class ismerős {
         } catch (java.io.IOException HIBA) { throw konvertál_kivétel.I_O(HIBA); }
         catch (RuntimeException HIBA) { throw konvertál_kivétel.végrehajt_parancs(HIBA); }
     }
-    public void IDŐTÚLLÉPÉS(int 밀리초) throws I_O_kivétel {
-        try { Standard_kódtár_híd.setSoTimeout(밀리초);
+    public void IDŐTÚLLÉPÉS(int ezredmásodperc) throws I_O_kivétel {
+        try { Standard_kódtár_híd.setSoTimeout(ezredmásodperc);
         } catch (java.io.IOException HIBA) { throw konvertál_kivétel.I_O(HIBA); }
         catch (RuntimeException HIBA) { throw konvertál_kivétel.végrehajt_parancs(HIBA); }
     }
     public int portszám() { return Standard_kódtár_híd.getPort(); }
     public int helyi_portszám() { return Standard_kódtár_híd.getLocalPort(); }
     public boolean informatikai_részleg_lezárt() { return Standard_kódtár_híd.isClosed(); }
-    public boolean 연결됨() { return Standard_kódtár_híd.isConnected(); }
+    public boolean Kapcsolódva() { return Standard_kódtár_híd.isConnected(); }
     public void Bezárás() throws I_O_kivétel {
         try { Standard_kódtár_híd.close();
         } catch (java.io.IOException HIBA) { throw konvertál_kivétel.I_O(HIBA); }

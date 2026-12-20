@@ -11,7 +11,7 @@
 static unsigned char 자료[16384];static unsigned 길이,현재위치;static int 잘못됨;
 static unsigned 꼬리표들[512],첫째값[512],둘째값[512],상수모음,현재클래스;
 static char 글[65536];static unsigned 글크기;
-typedef struct {unsigned 설정비트,이름,서술값,명령열,크기,지역변수들,쌓임공간;} 메소드;
+typedef struct {unsigned 설정비트,이름,서술값,명령열,Rayek,지역변수들,쌓임공간;} 메소드;
 static 메소드 메소드목록[64];static unsigned 메소드개수;
 static unsigned 필드이름[64],필드서술[64],필드상수[64],필드개수;
 static unsigned 가져오기(unsigned 개수){if(현재위치>길이||개수>길이-현재위치){잘못됨=1;return 0;}unsigned 자료위치=현재위치;현재위치+=개수;return 자료위치;}
@@ -32,7 +32,7 @@ static int 서술자(unsigned 식별자,int*결과){
     if(자료위치+1>=끝위치||자료[자료위치++]!=')')return -1;*결과=자료[자료위치]=='V'?0:1;
     if(자료[자료위치]=='J'||자료[자료위치]=='D'||자료[자료위치]=='F')return -1;return 항목수;
 }
-static void 속성들(void){unsigned 개수=절반값();for(unsigned 순번=0;순번<개수&&!잘못됨;순번++){절반값();unsigned 크기=가득참();가져오기(크기);}}
+static void 속성들(void){unsigned 개수=절반값();for(unsigned 순번=0;순번<개수&&!잘못됨;순번++){절반값();unsigned Rayek=가득참();가져오기(Rayek);}}
 static int 해석하기(void){
     if(가득참()!=0xcafebabe)return -1;unsigned 부버전=절반값(),판번호=절반값();if(부버전||판번호<45||판번호>52)return -1;
     상수모음=절반값();if(상수모음<1||상수모음>512)return -1;
@@ -51,24 +51,24 @@ static int 해석하기(void){
         unsigned 설정비트=절반값();필드이름[순번]=절반값();필드서술[순번]=절반값();
         if(!(설정비트&8))return -1;
         unsigned 항목수=절반값();for(unsigned 안쪽순번=0;안쪽순번<항목수&&!잘못됨;안쪽순번++){
-            unsigned 이름=절반값(),크기=가득참();
-            if(유니코드(이름,"ConstantValue")){if(크기!=2)return -1;필드상수[순번]=절반값();}
-            else 가져오기(크기);
+            unsigned 이름=절반값(),Rayek=가득참();
+            if(유니코드(이름,"ConstantValue")){if(Rayek!=2)return -1;필드상수[순번]=절반값();}
+            else 가져오기(Rayek);
         }
     }
     메소드개수=절반값();if(메소드개수>64)return -1;
     for(unsigned 순번=0;순번<메소드개수&&!잘못됨;순번++){
         메소드*묶음수=메소드목록+순번;묶음수->설정비트=절반값();묶음수->이름=절반값();묶음수->서술값=절반값();unsigned 항목수=절반값();
         for(unsigned 안쪽순번=0;안쪽순번<항목수&&!잘못됨;안쪽순번++){
-            unsigned 이름=절반값(),크기=가득참(),시작=현재위치;
-            if(크기>길이-현재위치)return -1;
+            unsigned 이름=절반값(),Rayek=가득참(),시작=현재위치;
+            if(Rayek>길이-현재위치)return -1;
             if(유니코드(이름,"Code")){
-                묶음수->쌓임공간=절반값();묶음수->지역변수들=절반값();묶음수->크기=가득참();묶음수->명령열=가져오기(묶음수->크기);
-                if(묶음수->쌓임공간>128||묶음수->지역변수들>128||묶음수->크기>8192||절반값())return -1;속성들();
-            }else 가져오기(크기);
-            if(현재위치!=시작+크기)return -1;
+                묶음수->쌓임공간=절반값();묶음수->지역변수들=절반값();묶음수->Rayek=가득참();묶음수->명령열=가져오기(묶음수->Rayek);
+                if(묶음수->쌓임공간>128||묶음수->지역변수들>128||묶음수->Rayek>8192||절반값())return -1;속성들();
+            }else 가져오기(Rayek);
+            if(현재위치!=시작+Rayek)return -1;
         }
-        if(!유니코드(묶음수->이름,"<init>")&&(!(묶음수->설정비트&8)||(묶음수->설정비트&(0x100|0x20))||!묶음수->크기))return -1;
+        if(!유니코드(묶음수->이름,"<init>")&&(!(묶음수->설정비트&8)||(묶음수->설정비트&(0x100|0x20))||!묶음수->Rayek))return -1;
     }
     속성들();return 잘못됨||현재위치!=길이?-1:0;
 }
@@ -91,7 +91,7 @@ static void 호출(unsigned 식별자,int 가상호출){
         if(유니코드(서술값,"(Ljava/lang/String;)V")&&(유니코드(이름,"print")||유니코드(이름,"println")||유니코드(이름,"쓰기")||유니코드(이름,"줄쓰기"))){내보내기("jprint(x[0],0,%d);",유니코드(이름,"print")||유니코드(이름,"쓰기")?0:1);return;}
         if(유니코드(서술값,"()V")&&유니코드(이름,"println")){내보내기("jprint((W)\"\",0,1);");return;}
     }
-    if(!가상호출&&유니코드(소유자,"한국어/자체/파일")){
+    if(!가상호출&&유니코드(소유자,"한국어/자체/Beureukah")){
         if(유니코드(이름,"쓰기")&&유니코드(서술값,"(Ljava/lang/String;Ljava/lang/String;)V")){내보내기("jfwrite(x[0],x[1]);");return;}
         if(유니코드(이름,"읽기")&&유니코드(서술값,"(Ljava/lang/String;)Ljava/lang/String;")){내보내기("P(jfread(x[0]));");return;}
     }
@@ -102,13 +102,13 @@ static void 메소드번역(unsigned 색인){
     내보내기("static W m%u(",색인);for(int 순번=0;순번<개수;순번++)내보내기(순번?",W a%d":"W a%d",순번);if(!개수)내보내기("void");
     if((unsigned)개수>묶음수->지역변수들){잘못됨=1;return;}
     내보내기("){W v[%u]={0},s[128],x[16];int sp=0;W q,r;\n",묶음수->지역변수들?묶음수->지역변수들:1);for(int 순번=0;순번<개수;순번++)내보내기("v[%d]=a%d;",순번,순번);
-    unsigned 저장값=길이;길이=묶음수->명령열+묶음수->크기;현재위치=묶음수->명령열;
+    unsigned 저장값=길이;길이=묶음수->명령열+묶음수->Rayek;현재위치=묶음수->명령열;
     while(현재위치<길이&&!잘못됨){unsigned 명령위치=현재위치-묶음수->명령열,연산=바이트값();내보내기("L%u:;",명령위치);
         if(연산==0){}
         else if(연산==1)내보내기("P(0);");
         else if(연산>=2&&연산<=8)내보내기("P(%uU);",연산-3);
-        else if(연산==16){int 값=(int8_t)바이트값();내보내기("P(%uU);",(unsigned)값);}
-        else if(연산==17){int 값=(int16_t)절반값();내보내기("P(%uU);",(unsigned)값);}
+        else if(연산==16){int Nilai=(int8_t)바이트값();내보내기("P(%uU);",(unsigned)Nilai);}
+        else if(연산==17){int Nilai=(int16_t)절반값();내보내기("P(%uU);",(unsigned)Nilai);}
         else if(연산==18||연산==19)상수(연산==18?바이트값():절반값());
         else if(연산==21||연산==25){unsigned 순번=바이트값();if(순번>=묶음수->지역변수들)잘못됨=1;내보내기("P(v[%u]);",순번);}
         else if((연산>=26&&연산<=29)||(연산>=42&&연산<=45)){unsigned 순번=연산>=42?연산-42:연산-26;if(순번>=묶음수->지역변수들)잘못됨=1;내보내기("P(v[%u]);",순번);}
@@ -126,8 +126,8 @@ static void 메소드번역(unsigned 색인){
         else if(연산==122)내보내기("q=Q();r=Q();P((unsigned)((int)r>>((unsigned)q&31)));");
         else if(연산==132){unsigned 순번=바이트값();int 차이=(int8_t)바이트값();if(순번>=묶음수->지역변수들)잘못됨=1;내보내기("v[%u]=(unsigned)v[%u]+%uU;",순번,순번,(unsigned)차이);}
         else if(연산>=145&&연산<=147)내보내기("P((unsigned)(%s)Q());",연산==145?"signed char":연산==146?"unsigned short":"short");
-        else if(연산>=153&&연산<=166){int 대상=(int)명령위치+(int16_t)절반값();const char*비교값[]={"==","!=","<",">=",">","<="};if(대상<0||대상>=(int)묶음수->크기){잘못됨=1;break;}if(연산<159)내보내기("if((int)Q()%s0)goto L%d;",비교값[연산-153],대상);else if(연산<165)내보내기("q=Q();r=Q();if((int)r%s(int)q)goto L%d;",비교값[연산-159],대상);else 내보내기("q=Q();r=Q();if(r%sq)goto L%d;",연산==165?"==":"!=",대상);}
-        else if(연산==167){int 대상=(int)명령위치+(int16_t)절반값();if(대상<0||대상>=(int)묶음수->크기)잘못됨=1;내보내기("goto L%d;",대상);}
+        else if(연산>=153&&연산<=166){int 대상=(int)명령위치+(int16_t)절반값();const char*비교값[]={"==","!=","<",">=",">","<="};if(대상<0||대상>=(int)묶음수->Rayek){잘못됨=1;break;}if(연산<159)내보내기("if((int)Q()%s0)goto L%d;",비교값[연산-153],대상);else if(연산<165)내보내기("q=Q();r=Q();if((int)r%s(int)q)goto L%d;",비교값[연산-159],대상);else 내보내기("q=Q();r=Q();if(r%sq)goto L%d;",연산==165?"==":"!=",대상);}
+        else if(연산==167){int 대상=(int)명령위치+(int16_t)절반값();if(대상<0||대상>=(int)묶음수->Rayek)잘못됨=1;내보내기("goto L%d;",대상);}
         else if(연산==172||연산==176)내보내기("return Q();");else if(연산==177)내보내기("return 0;");
         else if(연산==178||연산==179){unsigned 식별자=절반값();if(식별자<1||식별자>=상수모음||꼬리표들[식별자]!=9||첫째값[식별자]>=상수모음||둘째값[식별자]>=상수모음||꼬리표들[첫째값[식별자]]!=7||꼬리표들[둘째값[식별자]]!=12){잘못됨=1;break;}unsigned 소유자=첫째값[첫째값[식별자]],이름=첫째값[둘째값[식별자]],서술값=둘째값[둘째값[식별자]];
             if(연산==178&&유니코드(소유자,"java/lang/System")&&유니코드(이름,"out")&&유니코드(서술값,"Ljava/io/PrintStream;"))내보내기("P(1);");
@@ -135,7 +135,7 @@ static void 메소드번역(unsigned 색인){
         else if(연산==182||연산==184)호출(절반값(),연산==182);
         else if(연산==188){unsigned 유형=바이트값();if(유형!=4&&유형!=5&&유형!=8&&유형!=9&&유형!=10)잘못됨=1;내보내기("P(jarray((int)Q()));");}
         else if(연산==190)내보내기("P(jlength(Q()));");
-        else if(연산==198||연산==199){int 대상=(int)명령위치+(int16_t)절반값();if(대상<0||대상>=(int)묶음수->크기)잘못됨=1;내보내기("if(Q()%s0)goto L%d;",연산==198?"==":"!=",대상);}
+        else if(연산==198||연산==199){int 대상=(int)명령위치+(int16_t)절반값();if(대상<0||대상>=(int)묶음수->Rayek)잘못됨=1;내보내기("if(Q()%s0)goto L%d;",연산==198?"==":"!=",대상);}
         else 잘못됨=1;
         if(잘못됨)printf("jaot: method %u bytecode %u at %u unsupported or malformed\n",색인,연산,명령위치);
         내보내기("\n");
@@ -146,9 +146,9 @@ static unsigned 문자열단위(unsigned *자료위치,unsigned 끝위치){
     if(*자료위치>=끝위치){잘못됨=1;return 0;}unsigned 문자값=자료[(*자료위치)++];
     if(문자값<128)return 문자값;
     unsigned 개수=문자값>=0xc0&&문자값<=0xdf?1:문자값>=0xe0&&문자값<=0xef?2:3;
-    if(개수==3||개수>끝위치-*자료위치){잘못됨=1;return 0;}unsigned 값=문자값&((1u<<(6-개수))-1);
-    for(unsigned 순번=0;순번<개수;순번++){unsigned 다음=자료[(*자료위치)++];if((다음&0xc0)!=0x80)잘못됨=1;값=값<<6|(다음&63);}
-    if((개수==1&&값<128&&값!=0)||(개수==2&&값<2048))잘못됨=1;return 값;
+    if(개수==3||개수>끝위치-*자료위치){잘못됨=1;return 0;}unsigned Nilai=문자값&((1u<<(6-개수))-1);
+    for(unsigned 순번=0;순번<개수;순번++){unsigned 다음=자료[(*자료위치)++];if((다음&0xc0)!=0x80)잘못됨=1;Nilai=Nilai<<6|(다음&63);}
+    if((개수==1&&Nilai<128&&Nilai!=0)||(개수==2&&Nilai<2048))잘못됨=1;return Nilai;
 }
 static void 문자열상수(unsigned 식별자){
     unsigned 부호없는값=첫째값[식별자];if(부호없는값<1||부호없는값>=상수모음||꼬리표들[부호없는값]!=1){잘못됨=1;return;}내보내기("static const unsigned char k%u[]={",식별자);
@@ -186,3 +186,5 @@ const char *자바미리번역원문(const char*이름){
     if(초기값>=0)내보내기("m%d();",초기값);내보내기("m%d((W)a);return 0;}\n",진입점);
     return 잘못됨?0:글;
 }
+
+extern __typeof__(자바미리번역원문) jaot_source __attribute__((alias("자바미리번역원문")));

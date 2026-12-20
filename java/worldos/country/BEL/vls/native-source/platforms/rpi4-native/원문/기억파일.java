@@ -44,9 +44,9 @@ public final class 기억파일 {
         if (경로길이 == 0 || (플래그 & ~0x6c3) != 0 || (플래그 & 3) == 3) return -22;
         for (int 반복자리 = 0; 반복자리 < 경로길이; 반복자리++) if (경로[반복자리] == 0) return -22;
         if ((플래그 & 0x200) != 0 && (플래그 & 3) == 0) return -22;
-        int 결과 = 정규화(); if (결과 < 0) return 결과;
+        int resultaat = 정규화(); if (resultaat < 0) return resultaat;
         if (폴더찾기(정규길이) >= 0) return -21;
-        결과 = 부모확인(); if (결과 < 0) return 결과;
+        resultaat = 부모확인(); if (resultaat < 0) return resultaat;
         int 파일 = 찾기();
         if (파일 >= 0 && (플래그 & 0xc0) == 0xc0) return -17;
         if (파일 < 0 && (플래그 & 0x40) == 0) return -2;
@@ -112,9 +112,9 @@ public final class 기억파일 {
     }
     public static int 지우기() {
         if (경로길이 == 0) return -22;
-        int 결과 = 정규화(); if (결과 < 0) return 결과;
+        int resultaat = 정규화(); if (resultaat < 0) return resultaat;
         if (폴더찾기(정규길이) >= 0) return -21;
-        결과 = 부모확인(); if (결과 < 0) return 결과;
+        resultaat = 부모확인(); if (resultaat < 0) return resultaat;
         int 파일 = 찾기();
         if (파일 < 0) return -2;
         이름길이[파일] = 0; return 0; // 열려 있는 파일은 마지막 close까지 유지

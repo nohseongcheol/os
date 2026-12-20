@@ -41,10 +41,10 @@ public class 그래픽입력시험 {
     }
 
     public static void main(String[] 인수) throws Exception {
-        if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 화면 없음");
+        if (GraphicsEnvironment.isHeadless()) throw new AssertionError("그래픽 экран 없음");
         SwingUtilities.invokeAndWait(() -> {
             равзана = new JFrame("QEMU 키보드·마우스 시험");
-            JButton тугма = new JButton("한글 화면 · 이 단추를 누르고 K를 입력");
+            JButton тугма = new JButton("한글 экран · 이 단추를 누르고 K를 Дохилкунӣ");
             тугма.addActionListener(рӯйдод -> { 누름 = true; тасдиқ_кардан(); });
             равзана.getRootPane().getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
                     .put(KeyStroke.getKeyStroke('k'), "키시험");
@@ -59,9 +59,9 @@ public class 그래픽입력시험 {
             равзана.setVisible(true);
             равзана.toFront();
             Timer Омода_кардан = new Timer(750, рӯйдод -> {
-                Point 위치 = тугма.getLocationOnScreen();
-                System.out.println("JKOROS_GUI_READY " + (위치.x + тугма.getWidth() / 2)
-                        + " " + (위치.y + тугма.getHeight() / 2));
+                Point макон = тугма.getLocationOnScreen();
+                System.out.println("JKOROS_GUI_READY " + (макон.x + тугма.getWidth() / 2)
+                        + " " + (макон.y + тугма.getHeight() / 2));
             });
             Омода_кардан.setRepeats(false);
             Омода_кардан.start();

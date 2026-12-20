@@ -8,7 +8,7 @@ from pathlib import Path
 대응 = json.loads((기준 / '명명/자바이름.json').read_text())
 토막식 = re.compile(r'//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|[\w$]+|[^\w\s]', re.UNICODE)
 ilog_umqolo = []
-for isalathisi_ixabiso_e5561a2b in ('UMTHOMBO', 'umsebenzisi/자바', '한국어자바'):
+for isalathisi_ixabiso_e5561a2b in ('UMTHOMBO', 'umsebenzisi/Java', '한국어자바'):
     for INDLELA in sorted((기준 / isalathisi_ixabiso_e5561a2b).rglob('*.java')):
         UMTHOMBO = INDLELA.read_text()
         토막들 = list(토막식.finditer(UMTHOMBO))
@@ -19,16 +19,16 @@ for isalathisi_ixabiso_e5561a2b in ('UMTHOMBO', 'umsebenzisi/자바', '한국어
             새이름 = 이후
             while 새이름 in 사용이름: 새이름 = 'eyale_ndawo_umda' + 새이름
             이파일대응[이전] = 새이름
-        수정 = []
+        Hlenga_hlengisa = []
         이전토막 = ''
         for 토막 in 토막들:
             낱말 = 토막.group()
             if 낱말.startswith(('//', '/*', '"', "'")): continue
             if 낱말 in 이파일대응 and 이전토막 != '.':
-                수정.append((토막.start(), 토막.end(), 이파일대응[낱말]))
+                Hlenga_hlengisa.append((토막.start(), 토막.end(), 이파일대응[낱말]))
                 ilog_umqolo.append((str(INDLELA.relative_to(기준)), 낱말, 이파일대응[낱말]))
             이전토막 = 낱말
-        for Phumeza, 끝, 새이름 in reversed(수정): UMTHOMBO = UMTHOMBO[:Phumeza] + 새이름 + UMTHOMBO[끝:]
-        if 수정: INDLELA.write_text(UMTHOMBO)
+        for Phumeza, 끝, 새이름 in reversed(Hlenga_hlengisa): UMTHOMBO = UMTHOMBO[:Phumeza] + 새이름 + UMTHOMBO[끝:]
+        if Hlenga_hlengisa: INDLELA.write_text(UMTHOMBO)
 (기준 / '명명/자바이름대응.tsv').write_text('iFayili\t이전\t이후\n' + ''.join('\t'.join(ufako_nkcukacha_ixabiso)+'\n' for ufako_nkcukacha_ixabiso in sorted(set(ilog_umqolo))))
 print('Java Igama Isalathiso tshintsha_ixabiso:', len(ilog_umqolo))

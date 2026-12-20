@@ -4,6 +4,6 @@ package עברית.עצמי;
 /** 한국어로 הצהרה·던지기·잡기를 할 수 있는 חריגה. */
 public class חריגה extends java.lang.Exception {
     public חריגה() { super(); }
-    public חריגה(String 설명) { super(설명); }
-    public String 설명() { return getMessage(); }
+    public חריגה(String תיאור) { super(תיאור); }
+    public String תיאור() { return getMessage(); }
 }

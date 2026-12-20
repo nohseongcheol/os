@@ -54,14 +54,14 @@ public final class 화면합성 {
             if (manuni_bit(가로 + rami_Mashigar_bayanai, 세로 + Layi, manuni_siffa)) return 1;
         return 0;
     }
-    static void Nuna_pel(int 가로, int 세로, int 색) {
+    static void Nuna_pel(int 가로, int 세로, int launi) {
         int rami_Mashigar_bayanai = 가로 - manuni_Maɓallin_X, Layi = 세로 - manuni_Maɓallin_Y;
         if (manuni_siffa != 0 && rami_Mashigar_bayanai >= 0 && Layi >= 0 && rami_Mashigar_bayanai < 21 && Layi < 21) {
-            manuni_Bi_bango[Layi * 21 + rami_Mashigar_bayanai] = 색;
-            int maki_Daraja = manuni_pel(rami_Mashigar_bayanai, Layi); if (maki_Daraja != 0) 색 = maki_Daraja == 2 ? 0xffffff : 0x101010;
+            manuni_Bi_bango[Layi * 21 + rami_Mashigar_bayanai] = launi;
+            int maki_Daraja = manuni_pel(rami_Mashigar_bayanai, Layi); if (maki_Daraja != 0) launi = maki_Daraja == 2 ? 0xffffff : 0x101010;
         }
-        if (보드.표시화소읽기(가로, 세로) != 색) {
-            보드.Rubuta_Nuna_pel(가로, 세로, 색);
+        if (보드.표시화소읽기(가로, 세로) != launi) {
+            보드.Rubuta_Nuna_pel(가로, 세로, launi);
             기록아래낱말++; if (기록아래낱말 == 0) 기록위낱말++;
         }
     }
@@ -71,20 +71,20 @@ public final class 화면합성 {
             Nuna_pel(rami_Mashigar_bayanai, Layi, 완성그림[(Layi - 위경계) * 1920 + rami_Mashigar_bayanai]);
         합성중 = 0;
     }
-    public static int pel(int 가로, int 세로, int 색) {
+    public static int pel(int 가로, int 세로, int launi) {
         if (가로 < 0 || 세로 < 0 || 가로 >= 너비 || 세로 >= 높이) return 0;
         if (합성중 != 0) {
             if (가로 >= 왼경계 && 가로 < 오른경계 && 세로 >= 위경계 && 세로 < 아래경계)
-                완성그림[(세로 - 위경계) * 1920 + 가로] = 색;
-        } else Nuna_pel(가로, 세로, 색);
+                완성그림[(세로 - 위경계) * 1920 + 가로] = launi;
+        } else Nuna_pel(가로, 세로, launi);
         return 0;
     }
-    public static void 사각그림(int 가로, int 세로, int 폭, int Tsawo_Daraja, int 색) {
+    public static void 사각그림(int 가로, int 세로, int 폭, int Tsawo_Daraja, int launi) {
         if (darfi(가로, 세로, 폭, Tsawo_Daraja) == 0) return;
         가로 = 잘린범위[0]; 세로 = 잘린범위[1]; 폭 = 잘린범위[2]; Tsawo_Daraja = 잘린범위[3];
         for (int Layi = 세로; Layi < 세로 + Tsawo_Daraja; Layi++) for (int rami_Mashigar_bayanai = 가로; rami_Mashigar_bayanai < 가로 + 폭; rami_Mashigar_bayanai++) {
-            if (합성중 != 0) 완성그림[(Layi - 위경계) * 1920 + rami_Mashigar_bayanai] = 색;
-            else Nuna_pel(rami_Mashigar_bayanai, Layi, 색);
+            if (합성중 != 0) 완성그림[(Layi - 위경계) * 1920 + rami_Mashigar_bayanai] = launi;
+            else Nuna_pel(rami_Mashigar_bayanai, Layi, launi);
         }
     }
     public static void manuni(int 가로, int 세로, int siffa_Daraja) {

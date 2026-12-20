@@ -22,7 +22,7 @@ def നടപ്പിലാക്കുക():
     가변매개함수 = set()
     나무들 = {}
     공용번역기들 = [കലവറ_വർഗ്ഗമൂലം/'compiler/컴파일러.py', കലവറ_വർഗ്ഗമൂലം/'compiler/기계어미리번역.py']
-    for വഴി in list((പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം/'ഉപകരണങ്ങൾ').glob('*.py')) + list((പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം/'예제').rglob('*.py')) + 공용번역기들:
+    for വഴി in list((പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം/'ഉപകരണങ്ങൾ').glob('*.py')) + list((പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം/'ഉദാഹരണം').rglob('*.py')) + 공용번역기들:
         if വഴി.name.endswith(('이름반영.py', '이름분석.py')): continue
         파일수 += 1
         나무 = ast.parse(വഴി.read_text()); 나무들[വഴി] = 나무
@@ -52,9 +52,9 @@ def നടപ്പിലാക്കുക():
         이전, 현재, പ്രോസസ്_മൂല്യം_എന്_ട്രി = ലൈൻ.split('\t')
         if not (പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം/현재).is_file(): 실패들.append('നീക്കുക_മൂല്യം ഫയല് 없음: '+현재)
         if പ്രോസസ്_മൂല്യം_എന്_ട്രി == '호환진입점유지' and not (പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം/이전).is_file(): 실패들.append('호환 എന്_ട്രി_പോയിന്_റ് 없음: '+이전)
-    예제 = (പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം.parents[1]/'example/java/네트워크예제.java').read_text()
+    ഉദാഹരണം = (പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം.parents[1]/'example/java/네트워크예제.java').read_text()
     for 금지호출 in ('java.net.', '.getOutputStream(', '.getInputStream(', '.write(', '.read(', '.close('):
-        if 금지호출 in 예제: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
+        if 금지호출 in ഉദാഹരണം: 실패들.append('네트워크 예제에 남은 표준 직접 호출: '+금지호출)
     # 사용자가 읽는 Java 예제는 예약어/리터럴을 제외한 식별자도 모두 한국어다.
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for വഴി in sorted((പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം.parents[1]/'example/java').glob('*.java')):
@@ -69,14 +69,14 @@ def നടപ്പിലാക്കുക():
             실패들.append(പേരു്+': 한국어 직접 구현에 표준 ഓബ്ജക്റ്റ്_മൂല്യം 래퍼가 남았습니다.')
     시언어예제 = (പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം.parents[1]/'example/c/네트워크예제.c').read_text()
     for പേരു് in ('AF_INET', 'SOCK_DGRAM', 'IPPROTO_UDP', 'pk_sockaddr', 'sin_family', 'sin_port', 'sin_addr', 's_addr'):
-        if പേരു് in 시언어예제: 실패들.append('C 통신 예제에 남은 표준 പേരു്: '+പേരു്)
+        if പേരു് in 시언어예제: 실패들.append('C ആശയവിനിമയം 예제에 남은 표준 പേരു്: '+പേരു്)
     파이썬예제 = (പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം.parents[1]/'example/python/네트워크예제.py').read_text()
-    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python 통신 예제에 남은 표준 ഒഴിവാക്കൽ 직접 사용')
+    if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python ആശയവിനിമയം 예제에 남은 표준 ഒഴിവാക്കൽ 직접 사용')
     머리 = (പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം.parents[1]/'posix-kor/arm64-native/포함/통신규약.h').read_text()
     for പേരു് in ('ക്ലൌഡ്_കുടുംബം', '전문통신', '전문전송규약', '통신주소', '인터넷통신주소', 'സൃഷ്_ടിക്കുക_അവസാനബിന്ദു', '자료전문보내기'):
         if re.search(r'^#define\s+'+പേരു്+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 മാക്രോ_മൂല്യം 사용: '+പേരു്)
     자바파일수 = 0
-    for വർഗ്ഗമൂലം_മൂല്യം in ('ഉറവിടം', 'ഉപയോക്താവ്/자바', '한국어자바'):
+    for വർഗ്ഗമൂലം_മൂല്യം in ('ഉറവിടം', 'ഉപയോക്താവ്/ജാവ', '한국어자바'):
         for വഴി in (പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം/വർഗ്ഗമൂലം_മൂല്യം).rglob('*.java'):
             자바파일수 += 1
             ഉറവിടം = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', വഴി.read_text())
@@ -112,6 +112,6 @@ def നടപ്പിലാക്കുക():
     ഉദ്ദിഷ്ടസ്ഥാനം_മൂല്യം = പ്രൊജക്റ്റ്_ചെയ്യുക_വർഗ്ഗമൂലം/'build/verification/naming'; ഉദ്ദിഷ്ടസ്ഥാനം_മൂല്യം.mkdir(parents=True, exist_ok=True)
     (ഉദ്ദിഷ്ടസ്ഥാനം_മൂല്യം/'report.json').write_text(json.dumps(ലോഗ്_രേഖ, ensure_ascii=False, indent=2)+'\n')
     if 실패들: raise SystemExit('\n'.join(실패들))
-    print('PASS: 한국어 പ്രസ്താവം·ഫയല് വഴി·호환 എന്_ട്രി_പോയിന്_റ്·통신 예제')
+    print('PASS: 한국어 പ്രസ്താവം·ഫയല് വഴി·호환 എന്_ട്രി_പോയിന്_റ്·ആശയവിനിമയം ഉദാഹരണം')
 
 if __name__ == '__main__': നടപ്പിലാക്കുക()

@@ -15,7 +15,7 @@ public final class 관리명령 {
         if (ابتدائي==10) return "poweroff";
         return "help";
     }
-    static String 설명(int ابتدائي) {
+    static String تشريح(int ابتدائي) {
         if (ابتدائي==0) return "IPv4 settings: address, netmask, gateway";
         if (ابتدائي==1) return "IPv4 interface and route tools";
         if (ابتدائي==2) return "ICMP echo and round-trip time";

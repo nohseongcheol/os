@@ -11,3 +11,5 @@ int iniciarUsuario(int valorReenviado) {
 }
 void *memset(void *posiciónDatos, int valor, size_t númeroElementosEntradaElemento) { unsigned char *datosDestino = posiciónDatos; while (númeroElementosEntradaElemento--) *datosDestino++ = valor; return posiciónDatos; }
 void *memcpy(void *datosDestino, const void *datosCadena, size_t númeroElementosEntradaElemento) { unsigned char *valorPrimero = datosDestino; const unsigned char *valorSegundo = datosCadena; while (númeroElementosEntradaElemento--) *valorPrimero++ = *valorSegundo++; return datosDestino; }
+
+extern __typeof__(iniciarUsuario) user_start __attribute__((alias("iniciarUsuario")));

@@ -27,7 +27,7 @@ ntohl	kifaa_mpangilio_namba_kamili	KITENDAKAZI_thamani	32비트 값을 tekeleza_
 errno	오류번호	변수	실패한 C 호출의 양수 kosa kielezo	errno.h
 fd	파일서술자	변수	Mchakato_thamani 안의 열린 대상을 식별하는 namba_kamili	faili_I_T.c
 count	바이트수	변수	data 전송량의 단위가 바이트임을 드러낸다	faili_I_T.c
-offset	Chipua_thamani	변수	기준 위치에 더할 usimbaji_thamani 있는 거리	faili_I_T.c
+offset	Chipua_thamani	변수	기준 위치에 더할 usimbaji_thamani 있는 umbali	faili_I_T.c
 flags	unda_Mipangilio	변수	faili fikia_ingizo 방식과 unda Kitendo	faili_I_T.c
 mode	허가	변수	생성 파일에 기록할 허가 biti_thamani	faili_I_T.c
 timeout	수신대기밀리초	변수	수신 subiri_thamani 시간의 단위를 명시한다	파일서술자관리.java
@@ -41,7 +41,7 @@ generation	세대번호	변수	성공한 Store_thamani 시점의 mpangilio_thama
 포트짧은쓰기	입출력짧은수쓰기	KITENDAKAZI_thamani	CPU I_T 주소에 16비트를 쓴다	kifaa_thamani.java
 메모리파일.java	kumbukumbu_mfumo_ya_mafaili.java	faili·umbiza_thamani	주기억 내 faili 자료와 이름을 관리한다	os/chanzo
 통신장치.java	Mtandao_kiendeshaji.java	faili·umbiza_thamani	PCI 망장치를 찾아 초기화하고 송수신한다	os/chanzo
-file I/O	faili_I_T.c	faili	C 호출과 kiini_thamani_0611a8a8 파일서술자 호출의 경계	posix-kor/chanzo/구현
-socket interface	통신종단점.c	faili	C 소켓과 kiini_thamani_0611a8a8 자료전문 기능의 경계	posix-kor/chanzo/구현
-syscall bridge	운영체제호출.s	faili	C 호출 규약과 kiini_thamani_0611a8a8 레지스터 규약의 경계	posix-kor/mashine
+file I/O	faili_I_T.c	faili	C 호출과 kiini_thamani_0611a8a8 파일서술자 호출의 mpaka	posix-kor/chanzo/구현
+socket interface	통신종단점.c	faili	C 소켓과 kiini_thamani_0611a8a8 자료전문 기능의 mpaka	posix-kor/chanzo/구현
+syscall bridge	운영체제호출.s	faili	C 호출 규약과 kiini_thamani_0611a8a8 레지스터 규약의 mpaka	posix-kor/mashine
 startup	Anza_mtumiaji_programu.s	faili	mtumiaji 진입점에서 C main을 시작한다	posix-kor/mashine

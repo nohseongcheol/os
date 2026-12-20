@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_збор	functional-proposal
+test_언어	test_Јазик	functional-proposal
 가닥	нишка_VALUE	functional-proposal
 가닥객체	нишка_објект	functional-proposal
 가닥대상	нишка_цел	functional-proposal
@@ -20,13 +22,16 @@ original	localized	status
 가상주소	виртуелна_адреса	functional-proposal
 가상표시장치	виртуелен_екран	functional-proposal
 가상호출	виртуелен_CALL	functional-proposal
+가운데	средина	functional-proposal
 가져오기	TAKE_VALUE	functional-proposal
 가지	гранка_VALUE	functional-proposal
+간격	Растојание	functional-proposal
 감시	монитор_VALUE	functional-proposal
 감시경로	монитор_патека	functional-proposal
 값	VALUE	functional-proposal
 값269	VALUE_269	functional-proposal
 값길이	VALUE_должина	functional-proposal
+개발	развој	functional-proposal
 개발꾸러미내보내기	извези_SDK	functional-proposal
 개발꾸러미번역	SDK_изгради	functional-proposal
 개수	ставка_COUNT	functional-proposal
@@ -38,6 +43,7 @@ original	localized	status
 객체	објект_VALUE	functional-proposal
 객체참조	објект_Референци	functional-proposal
 갱신	освежи	functional-proposal
+거리	диста́нца	functional-proposal
 거부	одбива_VALUE	functional-proposal
 거짓	FALSE_VALUE	functional-proposal
 검사수	провери_COUNT	functional-proposal
@@ -70,6 +76,8 @@ original	localized	status
 경로이름	патека_име	functional-proposal
 경로인수	патека_аргумент	functional-proposal
 경로확인	потврди_патека	functional-proposal
+계산	калкулација	functional-proposal
+계속	Продолжи	functional-proposal
 계승	факторијал	functional-proposal
 계층	слој_VALUE_e65604ef	functional-proposal
 고객	клиент_VALUE	functional-proposal
@@ -132,6 +140,7 @@ original	localized	status
 글바이트	СМС_бајт	functional-proposal
 글보내기	испрати_СМС	functional-proposal
 글상자	област_со_текст	functional-proposal
+글쇠	дирка	functional-proposal
 글쇠기호	Клуч_симбол	functional-proposal
 글쇠넣기	навестување_Клуч	functional-proposal
 글쇠배열	Клуч_Распоред	functional-proposal
@@ -193,6 +202,8 @@ original	localized	status
 길이주소	должина_адреса	functional-proposal
 길이포인터	должина_покажувач	functional-proposal
 깃발	знаменце_VALUE	functional-proposal
+깊이	Длабочина	functional-proposal
+까닭	при́чина	functional-proposal
 꺼내기	ПОП_VALUE	functional-proposal
 꼬리	крак_VALUE	functional-proposal
 꼬리표들	Ознаки_Список	functional-proposal
@@ -210,7 +221,9 @@ original	localized	status
 끝점	крај_поен	functional-proposal
 끝주소	крај_адреса	functional-proposal
 끼워넣기	вметни	functional-proposal
+나누기	делење	functional-proposal
 나눔	делење_мерка	functional-proposal
+나라	земја	functional-proposal
 내려받기	преземи	functional-proposal
 내보낼함수	извези_метод	functional-proposal
 내부값	локален	functional-proposal
@@ -218,11 +231,15 @@ original	localized	status
 내용길이	Содржина_должина	functional-proposal
 내용시작	Содржина_Start	functional-proposal
 내용자료	капацитет_податоци	functional-proposal
+너비	ширина	functional-proposal
 넘침	прелевање_VALUE	functional-proposal
 넘침여부	прелевање	functional-proposal
+넷째	четврт	functional-proposal
+높이	висина	functional-proposal
 누르기	кликни_копче	functional-proposal
 다리	мост_VALUE	functional-proposal
 다리형	мост_TYPE	functional-proposal
+다섯째	петти	functional-proposal
 다음	Следно_ставка	functional-proposal
 다음가닥	Следно_нишка	functional-proposal
 다음과정	Следно_Процес	functional-proposal
@@ -237,6 +254,7 @@ original	localized	status
 다음확인	провери_Следно_ставка	functional-proposal
 단계	фаза_VALUE	functional-proposal
 단계수	фаза_COUNT	functional-proposal
+단말	термина́л	functional-proposal
 단말인가	информатичка_технологија_Терминал	functional-proposal
 단어	Word_VALUE	functional-proposal
 단어값	Word_податоци	functional-proposal
@@ -257,6 +275,8 @@ original	localized	status
 대화가능	информатичка_технологија_интерактивен	functional-proposal
 대화허용	Дозволи_интерактивен	functional-proposal
 대화형	интерактивен	functional-proposal
+더하기	плус	functional-proposal
+덧셈	собирање	functional-proposal
 도구	Алатки	functional-proposal
 도구글자	алатка_знак	functional-proposal
 도구닫기	алатка_затвори	functional-proposal
@@ -286,6 +306,8 @@ original	localized	status
 되돌림자료	врати_податоци	functional-proposal
 되돌림저장	контролен_пункт	functional-proposal
 되돌림주소	адреса_на_неуспешен_обид_за_остварување_на_врска	functional-proposal
+둘	два	functional-proposal
+둘째	втор	functional-proposal
 둘째값	SECOND_VALUE	functional-proposal
 둘째글자	SECOND_знак	functional-proposal
 둘째사건	SECOND_настан	functional-proposal
@@ -294,6 +316,7 @@ original	localized	status
 둘째화면	SECOND_ГУИ	functional-proposal
 뒤	Назад_VALUE	functional-proposal
 뒤길이	Назад_VALUE_должина	functional-proposal
+뒤로	Назад	functional-proposal
 뒤형	Назад_VALUE_TYPE	functional-proposal
 들어가기	внеси	functional-proposal
 들어온수	Дојдовен_COUNT	functional-proposal
@@ -390,6 +413,7 @@ original	localized	status
 묶음도구	Архива_алатка	functional-proposal
 묶음수	Група_големина	functional-proposal
 문맥	Контекст_VALUE	functional-proposal
+문서	документација	functional-proposal
 문서관리	документ_управник	functional-proposal
 문자값	кодна_точка	functional-proposal
 문자단말	СМС_Терминал	functional-proposal
@@ -408,6 +432,7 @@ original	localized	status
 문자자료	знак_меѓумеморија	functional-proposal
 문자화면	знак_екран	functional-proposal
 문장	изјава_VALUE	functional-proposal
+밀리초	милисекунда	functional-proposal
 밀어올리기	лизгање	functional-proposal
 밑	BASE_VALUE	functional-proposal
 바꾸기	замени_VALUE	functional-proposal
@@ -442,6 +467,7 @@ original	localized	status
 받음	прифати_врска	functional-proposal
 방송	емитување_VALUE	functional-proposal
 방식	метод_MODE	functional-proposal
+방향	насока	functional-proposal
 배열	низа_VALUE	functional-proposal
 배열길이	низа_должина	functional-proposal
 배열만들기	додели_низа	functional-proposal
@@ -555,8 +581,10 @@ original	localized	status
 빌드	верзија_систем	functional-proposal
 빌드경로	верзија_патека	functional-proposal
 빌드하기	верзија	functional-proposal
+빼기	минус	functional-proposal
 뿌리	корен_VALUE	functional-proposal
 뿌리주소	корен_адреса	functional-proposal
+사각형	правоа́голник	functional-proposal
 사건	настан	functional-proposal
 사건들	Настани_Список	functional-proposal
 사건목록	настан_Список	functional-proposal
@@ -629,6 +657,8 @@ original	localized	status
 상태예외	статус_исклучок	functional-proposal
 상태포트	статус_порта	functional-proposal
 상호통신망등록	регистрирај_ИП	functional-proposal
+새라이브러리	Нова_библиотека	functional-proposal
+색	боја	functional-proposal
 색인	LOOKUP_INDEX	functional-proposal
 생성	генерира	functional-proposal
 서버	сервер_VALUE	functional-proposal
@@ -641,6 +671,7 @@ original	localized	status
 선택	селекција_VALUE	functional-proposal
 선택기	избирач_a916db4e	functional-proposal
 선택사항	Опции	functional-proposal
+설명	Опис	functional-proposal
 설정	Подесувања	functional-proposal
 설정값	Параметри_VALUE	functional-proposal
 설정경로	Параметри_патека	functional-proposal
@@ -652,9 +683,11 @@ original	localized	status
 설정확인	провери_Параметри	functional-proposal
 설치	инсталирај_VALUE	functional-proposal
 설치경로	инсталација_патека	functional-proposal
+성공	успех	functional-proposal
 세로	вертикала_позиционирање	functional-proposal
 세로이동	вертикала	functional-proposal
 셈통	бројач_VALUE	functional-proposal
+셋째	тре́ти	functional-proposal
 셸	обвивка	functional-proposal
 셸과터미널	обвивка_AND_Терминал	functional-proposal
 셸대기중	обвивка_Чекам	functional-proposal
@@ -670,6 +703,7 @@ original	localized	status
 소유	сопственик_VALUE	functional-proposal
 소유자	сопственик_објект	functional-proposal
 소유종	сопственик	functional-proposal
+속도	брзина	functional-proposal
 속성	атрибут_VALUE	functional-proposal
 속성값	атрибут_податоци	functional-proposal
 속성수	атрибут_COUNT	functional-proposal
@@ -688,7 +722,9 @@ original	localized	status
 수동연결	рачно_врска	functional-proposal
 수동연결준비	Подготви_рачно_врска	functional-proposal
 수들	COUNT_Список	functional-proposal
+수량	квантитет	functional-proposal
 수문자	цифра_знак	functional-proposal
+수정	Измени	functional-proposal
 순서	редослед_VALUE	functional-proposal
 순서들	редослед_Список	functional-proposal
 순환	Циклус_VALUE	functional-proposal
@@ -757,6 +793,7 @@ original	localized	status
 쓰기위치	запиши_позиционирање	functional-proposal
 씨앗	семе_VALUE	functional-proposal
 씨앗상태	семе_статус	functional-proposal
+아래	Долу	functional-proposal
 아이피	ИП_адреса	functional-proposal
 안내	информации_пред_употреба_eb81d7d9	functional-proposal
 안내문	промпт	functional-proposal
@@ -819,6 +856,7 @@ original	localized	status
 예외종	исклучок_класа	functional-proposal
 예외참조	исклучок_Референци	functional-proposal
 예외처리	рачка_исклучок	functional-proposal
+예제	пример	functional-proposal
 오류	ГРЕШКА	functional-proposal
 오류값	идентификатор_на_грешката	functional-proposal
 오류수	грешка_COUNT	functional-proposal
@@ -835,6 +873,7 @@ original	localized	status
 외부원문	изворно	functional-proposal
 외부참조	надворешна_референца	functional-proposal
 왼	LEFT_VALUE	functional-proposal
+왼쪽	лев	functional-proposal
 요소	елемент_VALUE	functional-proposal
 요약	резиме_VALUE	functional-proposal
 요청	Барање_на_HTTP	functional-proposal
@@ -874,6 +913,7 @@ original	localized	status
 원소형식	компонента	functional-proposal
 원천	наследен_извор	functional-proposal
 원천파일	наследен_извор_Датотеки	functional-proposal
+위	Горе	functional-proposal
 위쪽기억크기	UPPER_Меморија_големина	functional-proposal
 위치	Позиција	functional-proposal
 위치값	позиционирање_VALUE	functional-proposal
@@ -944,6 +984,8 @@ original	localized	status
 읽기작업	Читач	functional-proposal
 읽기전용	само_за_читање_VALUE	functional-proposal
 읽기전용값	само_за_читање_CODE	functional-proposal
+입력	внос	functional-proposal
+입력줄	Линија_за_внес	functional-proposal
 입력칸	СМС_поле	functional-proposal
 입출력	В_И	functional-proposal
 입출력예외	В_И_исклучок	functional-proposal
@@ -971,6 +1013,7 @@ original	localized	status
 자리	позиционирање_INDEX	functional-proposal
 자리값	INDEX_VALUE	functional-proposal
 자릿값	цифра	functional-proposal
+자바	Java	functional-proposal
 자식	дете_VALUE	functional-proposal
 자식공간	дете_простор	functional-proposal
 자식식별자	дете_идентификатор	functional-proposal
@@ -1044,6 +1087,7 @@ original	localized	status
 접근	пристап_внес	functional-proposal
 접근값	пристап_VALUE	functional-proposal
 접근권한	дозволи	functional-proposal
+접두	Претставка	functional-proposal
 접면수	интерфејс_COUNT	functional-proposal
 접속	врска_e05f319b	functional-proposal
 접속번호	број_на_порта	functional-proposal
@@ -1078,6 +1122,7 @@ original	localized	status
 제어열처리	рачка_контрола_SEQUENCE	functional-proposal
 제이코로스	JGrcOS	functional-proposal
 제한시간	временско_ограничување	functional-proposal
+조각	одломка	functional-proposal
 조건	услов	functional-proposal
 조회	прашалник_VALUE	functional-proposal
 종	класа_Дефиниција	functional-proposal
@@ -1171,6 +1216,7 @@ original	localized	status
 쪽크기	големина_на_страницата	functional-proposal
 쪽표	страница_табела	functional-proposal
 차례	SEQUENCE_VALUE	functional-proposal
+차이	разлика	functional-proposal
 참	TRUE_VALUE	functional-proposal
 참조	Референци	functional-proposal
 참조수	Референци_COUNT	functional-proposal
@@ -1196,15 +1242,20 @@ original	localized	status
 처리	Процес_VALUE_внес	functional-proposal
 처리방식	Процес_MODE	functional-proposal
 첨자	индекс_VALUE	functional-proposal
+첫째	прв	functional-proposal
 체계	оперативен_систем_VALUE	functional-proposal
 체계도구	систем_алатка	functional-proposal
 체계이름	систем_име	functional-proposal
 체계조회	прашалник_систем	functional-proposal
+초	секунда	functional-proposal
 초기화	иницијализирај	functional-proposal
 초점	Фокус	functional-proposal
 초점요소	Фокусирано	functional-proposal
 최근	неодамна_VALUE	functional-proposal
+최대	максимум	functional-proposal
+최소	минимум	functional-proposal
 추적기록	трага_LOG	functional-proposal
+출력	излезен_податок	functional-proposal
 출력파일	излезна_датотека	functional-proposal
 취소	Откажи_операција	functional-proposal
 층	слој_INDEX	functional-proposal
@@ -1278,6 +1329,7 @@ original	localized	status
 통과수	предава_COUNT	functional-proposal
 통로	канал_внес	functional-proposal
 통로번호	канал	functional-proposal
+통신	комуникација	functional-proposal
 통신기억	Мрежа_Меморија	functional-proposal
 통신다리	Мрежа_мост	functional-proposal
 통신다리항목	Мрежа_мост_внес	functional-proposal
@@ -1304,6 +1356,7 @@ original	localized	status
 통신제어블록	пренос_контрола_блокирај	functional-proposal
 통신주소묶기	БИНД_адреса	functional-proposal
 통신창구	Мрежа_порта	functional-proposal
+특수	специјални	functional-proposal
 특수문자	специјален_знак	functional-proposal
 틀	врами_INDEX	functional-proposal
 틀명령	врами_инструкција	functional-proposal
@@ -1412,12 +1465,15 @@ original	localized	status
 프로그램머리크기	програма_Заглавие_големина	functional-proposal
 프로그램머리항목크기	програма_Заглавие_внес_големина	functional-proposal
 프로그램실행	изврши_програма	functional-proposal
+플래그	Знаменца	functional-proposal
 필드	поле_VALUE	functional-proposal
 필드상수	поле_константа	functional-proposal
 필드수	поле_COUNT	functional-proposal
 필드이름	име_на_полето	functional-proposal
+하나	еден	functional-proposal
 한국	Грција	functional-proposal
 한국어	Македонски	functional-proposal
+한쌍	пар	functional-proposal
 할당	додели_Склад	functional-proposal
 할일	задача_Дејство	functional-proposal
 함수	ФУНКЦИЈА_VALUE	functional-proposal
@@ -1476,6 +1532,7 @@ original	localized	status
 호스트시작	вдоми_подигање	functional-proposal
 호스트주소	вдоми_адреса	functional-proposal
 호출틀	врами	functional-proposal
+화면	екра́н	functional-proposal
 화면갈무리	Отсекување_екран	functional-proposal
 화면마당	десктоп	functional-proposal
 화면요소	графичка_контрола	functional-proposal
@@ -1496,6 +1553,7 @@ original	localized	status
 활성인가	информатичка_технологија_Активен	functional-proposal
 활성화	вклучи	functional-proposal
 회전	ротација_COUNT	functional-proposal
+후보	кандидат	functional-proposal
 흐름	Stream_VALUE	functional-proposal
 흐름쓰기	запиши_Stream	functional-proposal
 흐름쓰기객체	Stream_Писател_објект	functional-proposal

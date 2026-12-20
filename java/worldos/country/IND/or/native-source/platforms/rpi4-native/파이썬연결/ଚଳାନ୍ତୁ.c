@@ -13,8 +13,8 @@ static char 원본자료[16385];
 static char 전달인수[8][256];
 
 // JSON이 사용하는 StringIO/BytesIO를 제공한다. 디스크 FileIO는 기존 한국어 API를 쓴다.
-static mp_obj_t ଖୋଲିବା_ଫାଇଲ୍_ଅବଜେକ୍ଟ(size_t 개수, const mp_obj_t *인수, mp_map_t *ଚୟନ_ମୂଲ୍ୟ) {
-    (void)개수; (void)인수; (void)ଚୟନ_ମୂଲ୍ୟ;
+static mp_obj_t ଖୋଲିବା_ଫାଇଲ୍_ଅବଜେକ୍ଟ(size_t 개수, const mp_obj_t *ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ, mp_map_t *ଚୟନ_ମୂଲ୍ୟ) {
+    (void)개수; (void)ସ୍ୱତନ୍ତ୍ରଚରଗୁଡ଼ିକ; (void)ଚୟନ_ମୂଲ୍ୟ;
     mp_raise_msg(&mp_type_NotImplementedError, MP_ERROR_TEXT("use jkoros.read/write or Korean file API"));
 }
 MP_DEFINE_CONST_FUN_OBJ_KW(mp_builtin_open_obj, 1, ଖୋଲିବା_ଫାଇଲ୍_ଅବଜେକ୍ଟ);
@@ -33,8 +33,8 @@ void nlr_jump_fail(void *ମୂଲ୍ୟ) {
 void abort(void) { nlr_jump_fail(NULL); }
 void gc_collect(void) { gc_collect_start(); gc_helper_collect_regs_and_stack(); gc_collect_end(); }
 mp_import_stat_t mp_import_stat(const char *ପଥ) {
-    intptr_t 종류 = 사용자호출(18, (uintptr_t)ପଥ, 0, 0, 0, 0, 0);
-    return 종류 == 2 ? MP_IMPORT_STAT_DIR : 종류 == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
+    intptr_t ଲେଖ = 사용자호출(18, (uintptr_t)ପଥ, 0, 0, 0, 0, 0);
+    return ଲେଖ == 2 ? MP_IMPORT_STAT_DIR : ଲେଖ == 1 ? MP_IMPORT_STAT_FILE : MP_IMPORT_STAT_NO_EXIST;
 }
 mp_lexer_t *mp_lexer_new_from_file(qstr ଫାଇଲ୍_ଏଣ୍ଟ୍ରି_ନାମ) {
     intptr_t ଫାଇଲ୍_ହାଣ୍ଡେଲ୍ = 사용자호출(3, (uintptr_t)qstr_str(ଫାଇଲ୍_ଏଣ୍ଟ୍ରି_ନାମ), 0, 0, 0, 0, 0);
@@ -92,3 +92,5 @@ int ଉପଭୋକ୍ତା_ଆରମ୍ଭ(int 미사용값) {
     }
     mp_deinit(); return ସ୍ଥିତି_ମୂଲ୍ୟ_e10195a1;
 }
+
+extern __typeof__(ଉପଭୋକ୍ତା_ଆରମ୍ଭ) user_start __attribute__((alias("ଉପଭୋକ୍ତା_ଆରମ୍ଭ")));

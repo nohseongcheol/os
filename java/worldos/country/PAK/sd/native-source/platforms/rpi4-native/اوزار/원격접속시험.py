@@ -23,8 +23,8 @@ def هلائڻ():
     해석기.add_argument('--access', type=Path, default=기준 / 'build/remote/access.json')
     해석기.add_argument('--output', type=Path, default=기준 / 'build/verification/native-remote')
     인수 = 해석기.parse_args()
-    출력 = 인수.output
-    출력.mkdir(parents=True, exist_ok=True)
+    آئوٽ_پٽ = 인수.output
+    آئوٽ_پٽ.mkdir(parents=True, exist_ok=True)
     سيٽنگون = json.loads(인수.access.read_text())
     رپورٽ_قدر = {'passed': False, 'physical_board_tested': False, 'linux_loaded': False,
           'kernel_sha256': hashlib.sha256(인수.kernel.read_bytes()).hexdigest(), 'checks': []}
@@ -65,35 +65,35 @@ def هلائڻ():
                 인수=['ssh','-v']+list(추가)+['-p',str(شيل_پورٽ),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',هدايت_قدر]
-                결과=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
+                نتيجو=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                                     env=환경,start_new_session=True,timeout=50)
-                return 결과
-            결과=محفوظ_شيل('!' + سيٽنگون['ssh_password'], 'echo SHOULD_NOT_RUN')
-            (출력/'ssh-rejected.log').write_bytes(결과.stderr)
-            assert 결과.returncode!=0 and b'Permission denied' in 결과.stderr and b'SHOULD_NOT_RUN' not in لاگ_صف, 결과.stderr
+                return نتيجو
+            نتيجو=محفوظ_شيل('!' + سيٽنگون['ssh_password'], 'echo SHOULD_NOT_RUN')
+            (آئوٽ_پٽ/'ssh-rejected.log').write_bytes(نتيجو.stderr)
+            assert نتيجو.returncode!=0 and b'Permission denied' in نتيجو.stderr and b'SHOULD_NOT_RUN' not in لاگ_صف, نتيجو.stderr
             رپورٽ_قدر['checks'].append('SSH incorrect password rejected')
             time.sleep(.5)
-            결과=محفوظ_شيل(سيٽنگون['ssh_password'], 'echo SSH_NATIVE_PASS')
-            (출력/'ssh.log').write_bytes(결과.stderr)
-            (출력/'ssh-output.txt').write_bytes(결과.stdout)
-            assert 결과.returncode==0 and b'SSH_NATIVE_PASS' in 결과.stdout, (결과.returncode,결과.stdout,결과.stderr)
+            نتيجو=محفوظ_شيل(سيٽنگون['ssh_password'], 'echo SSH_NATIVE_PASS')
+            (آئوٽ_پٽ/'ssh.log').write_bytes(نتيجو.stderr)
+            (آئوٽ_پٽ/'ssh-output.txt').write_bytes(نتيجو.stdout)
+            assert نتيجو.returncode==0 and b'SSH_NATIVE_PASS' in نتيجو.stdout, (نتيجو.returncode,نتيجو.stdout,نتيجو.stderr)
             رپورٽ_قدر['checks'].append('OpenSSH password authentication and native shell exec')
-            assert b'cipher: aes128-ctr MAC: hmac-sha2-256' in 결과.stderr, 결과.stderr
+            assert b'cipher: aes128-ctr MAC: hmac-sha2-256' in نتيجو.stderr, نتيجو.stderr
             رپورٽ_قدر['checks'].append('Negotiated allowlisted AES-CTR / HMAC-SHA256')
             print('SSH authentication / exec PASS',flush=True)
             time.sleep(.3)
-            결과=محفوظ_شيل(سيٽنگون['ssh_password'], 'cd /example/java; java 출력예제; cd /')
-            assert 결과.returncode==0 and 'JAVA 출력: 안녕하세요 😀'.encode() in 결과.stdout,결과.stdout
+            نتيجو=محفوظ_شيل(سيٽنگون['ssh_password'], 'cd /example/java; java 출력예제; cd /')
+            assert نتيجو.returncode==0 and 'JAVA آئوٽ_پٽ: 안녕하세요 😀'.encode() in نتيجو.stdout,نتيجو.stdout
             رپورٽ_قدر['checks'].append('SSH executes EL0 Java example with UTF-8 output')
             time.sleep(.3)
-            결과=محفوظ_شيل(سيٽنگون['ssh_password'], 'missing_remote_command')
-            assert 결과.returncode==127,결과.returncode
+            نتيجو=محفوظ_شيل(سيٽنگون['ssh_password'], 'missing_remote_command')
+            assert نتيجو.returncode==127,نتيجو.returncode
             رپورٽ_قدر['checks'].append('SSH nonzero command exit status')
             time.sleep(.3)
-            결과=محفوظ_شيل(سيٽنگون['ssh_password'], 'cat /example/java/창예제.java', ('-o', 'RekeyLimit=1K'))
-            (출력/'ssh-rekey.log').write_bytes(결과.stderr)
-            assert 결과.returncode==0 and 'class 창예제'.encode() in 결과.stdout, (결과.returncode,결과.stdout,결과.stderr)
-            assert 결과.stderr.count(b'SSH2_MSG_NEWKEYS received')>=2, 결과.stderr
+            نتيجو=محفوظ_شيل(سيٽنگون['ssh_password'], 'cat /example/java/창예제.java', ('-o', 'RekeyLimit=1K'))
+            (آئوٽ_پٽ/'ssh-rekey.log').write_bytes(نتيجو.stderr)
+            assert نتيجو.returncode==0 and 'class 창예제'.encode() in نتيجو.stdout, (نتيجو.returncode,نتيجو.stdout,نتيجو.stderr)
+            assert نتيجو.stderr.count(b'SSH2_MSG_NEWKEYS received')>=2, نتيجو.stderr
             رپورٽ_قدر['checks'].append('OpenSSH rekey during native command output')
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(شيل_پورٽ),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
@@ -112,15 +112,15 @@ def هلائڻ():
                 متعامل_سيشن.stdin.write(b'echo SSH_INTERACTIVE_PASS\r');متعامل_سيشن.stdin.flush();대화읽기(b'\r\nSSH_INTERACTIVE_PASS\r\n')
                 متعامل_سيشن.stdin.write(b'\x04');متعامل_سيشن.stdin.flush();나머지,نقص=متعامل_سيشن.communicate(timeout=15)
                 assert متعامل_سيشن.returncode==0 and b'PTY allocation request failed' not in نقص,(متعامل_سيشن.returncode,نقص)
-                (출력/'ssh-interactive.txt').write_bytes(대화기록+나머지)
+                (آئوٽ_پٽ/'ssh-interactive.txt').write_bytes(대화기록+나머지)
             finally:
                 چونڊ_قدر.close()
                 if متعامل_سيشن.poll() is None:متعامل_سيشن.kill();متعامل_سيشن.wait()
             رپورٽ_قدر['checks'].append('SSH interactive terminal request, command, Ctrl-D disconnect')
-            def 정확히(ڪنيڪٽ, 수):
+            def 정확히(ڪنيڪٽ, عَدَدُ):
                 ڪوائف=bytearray()
-                while len(ڪوائف)<수:
-                    덩이=ڪنيڪٽ.recv(수-len(ڪوائف))
+                while len(ڪوائف)<عَدَدُ:
+                    덩이=ڪنيڪٽ.recv(عَدَدُ-len(ڪوائف))
                     if not 덩이: raise AssertionError('RFB EOF')
                     ڪوائف.extend(덩이)
                 return bytes(ڪوائف)
@@ -130,7 +130,7 @@ def هلائڻ():
                 ڪنيڪٽ.sendall(b'RFB 003.008\n');assert 정확히(ڪنيڪٽ,2)==b'\x01\x02'
                 ڪنيڪٽ.sendall(b'\x02');للڪار_قدر=정확히(ڪنيڪٽ,16)
                 입력암호=پاس_ورڊ_قدر.encode('ascii')[:8].ljust(8, b'\0')
-                열쇠=bytes(int('{:08b}'.format(수)[::-1],2) for 수 in 입력암호)
+                열쇠=bytes(int('{:08b}'.format(عَدَدُ)[::-1],2) for عَدَدُ in 입력암호)
                 ڪنيڪٽ.sendall(DES.new(열쇠,DES.MODE_ECB).encrypt(للڪار_قدر))
                 حالت_قدر=struct.unpack('!I',정확히(ڪنيڪٽ,4))[0]
                 return ڪنيڪٽ,حالت_قدر
@@ -139,22 +139,22 @@ def هلائڻ():
             رپورٽ_قدر['checks'].append('VNC incorrect password rejected')
             ڪنيڪٽ,حالت_قدر=화면인증(سيٽنگون['vnc_password']);assert حالت_قدر==0
             with ڪنيڪٽ:
-                ڪنيڪٽ.sendall(b'\x01');초기=정확히(ڪنيڪٽ,24);너비,높이=struct.unpack('!HH',초기[:4]);نالو=정확히(ڪنيڪٽ,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==نالو
+                ڪنيڪٽ.sendall(b'\x01');초기=정확히(ڪنيڪٽ,24);ويڪر,اوچائي=struct.unpack('!HH',초기[:4]);نالو=정확히(ڪنيڪٽ,struct.unpack('!I',초기[20:24])[0])
+                assert (ويڪر,اوچائي)==(640,480) and b'jkoros native'==نالو
                 def 화면(증분=0):
-                    ڪنيڪٽ.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(ڪنيڪٽ,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    ڊرائنگ_قدر=bytearray(너비*높이*4)
-                    for _ in range(수):
-                        x_رطبو,세로좌표,영역너비,영역높이,طريقو_موڊ=struct.unpack('!HHHHi',정확히(ڪنيڪٽ,12));assert طريقو_موڊ==0 and x_رطبو+영역너비<=너비 and 세로좌표+영역높이<=높이
+                    ڪنيڪٽ.sendall(struct.pack('!BBHHHH',3,증분,0,0,ويڪر,اوچائي));머리=정확히(ڪنيڪٽ,4);عَدَدُ=struct.unpack('!H',머리[2:])[0];합계=0
+                    ڊرائنگ_قدر=bytearray(ويڪر*اوچائي*4)
+                    for _ in range(عَدَدُ):
+                        x_رطبو,세로좌표,영역너비,영역높이,طريقو_موڊ=struct.unpack('!HHHHi',정확히(ڪنيڪٽ,12));assert طريقو_موڊ==0 and x_رطبو+영역너비<=ويڪر and 세로좌표+영역높이<=اوچائي
                         پيل=정확히(ڪنيڪٽ,영역너비*영역높이*4);합계+=len(پيل)
-                        for لڪير in range(영역높이):ڊرائنگ_قدر[((세로좌표+لڪير)*너비+x_رطبو)*4:((세로좌표+لڪير)*너비+x_رطبو+영역너비)*4]=پيل[لڪير*영역너비*4:(لڪير+1)*영역너비*4]
+                        for لڪير in range(영역높이):ڊرائنگ_قدر[((세로좌표+لڪير)*ويڪر+x_رطبو)*4:((세로좌표+لڪير)*ويڪر+x_رطبو+영역너비)*4]=پيل[لڪير*영역너비*4:(لڪير+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(ڊرائنگ_قدر),'raw','BGRX').save(str(출력/'native-vnc.png'))
-                    return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                        Image.frombytes('RGB',(ويڪر,اوچائي),bytes(ڊرائنگ_قدر),'raw','BGRX').save(str(آئوٽ_پٽ/'native-vnc.png'))
+                    return عَدَدُ,합계
+                عَدَدُ,합계=화면();assert عَدَدُ>0 and 합계==ويڪر*اوچائي*4
                 رپورٽ_قدر['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                عَدَدُ,합계=화면(1);assert 합계<ويڪر*اوچائي*4
                 رپورٽ_قدر['checks'].append('RFB incremental update')
                 처음=len(لاگ_صف)
                 for ڪريڪٽر_قدر in 'echo VNC_NATIVE_PASS\r':
@@ -179,8 +179,8 @@ def هلائڻ():
             عمل_قدر.terminate()
             try: عمل_قدر.wait(timeout=5)
             except subprocess.TimeoutExpired: عمل_قدر.kill();عمل_قدر.wait()
-        (출력/'serial.log').write_bytes(لاگ_صف)
-        (출력/'report.json').write_text(json.dumps(رپورٽ_قدر,ensure_ascii=False,indent=2)+'\n')
+        (آئوٽ_پٽ/'serial.log').write_bytes(لاگ_صف)
+        (آئوٽ_پٽ/'report.json').write_text(json.dumps(رپورٽ_قدر,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(رپورٽ_قدر,ensure_ascii=False,indent=2))
 
 

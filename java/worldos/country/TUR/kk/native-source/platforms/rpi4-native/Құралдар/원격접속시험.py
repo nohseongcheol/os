@@ -49,8 +49,8 @@ def Орындау_2():
                     журнал_жол.extend(деректер)
             ағын_мән = threading.Thread(target=수집, daemon=True)
             ағын_мән.start()
-            def күту_күйі(Сөз_Мәтін, 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def күту_күйі(Сөз_Мәтін, 처음=0, Шегі=60):
+                끝 = time.monotonic() + Шегі
                 while Сөз_Мәтін not in журнал_жол[처음:]:
                     if time.monotonic()>끝 or Процесс_мән.poll() is not None:
                         raise AssertionError('Missing '+repr(Сөз_Мәтін)+'\n'+журнал_жол[처음:].decode('utf-8','replace'))
@@ -59,14 +59,14 @@ def Орындау_2():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            Қоршам = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def қауіпсіз_қоршам(құпиясөз_мән, нұсқау_мән_4c26ea1b, қосу_енгізу=()):
-                환경['JKOROS_TEST_PASSWORD']=құпиясөз_мән
+                Қоршам['JKOROS_TEST_PASSWORD']=құпиясөз_мән
                 Аргументтер=['ssh','-v']+list(қосу_енгізу)+['-p',str(қоршам_порт),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',нұсқау_мән_4c26ea1b]
                 НӘТИЖЕ=subprocess.run(Аргументтер,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                                    env=Қоршам,start_new_session=True,timeout=50)
                 return НӘТИЖЕ
             НӘТИЖЕ=қауіпсіз_қоршам('!' + Баптаулар['ssh_password'], 'echo SHOULD_NOT_RUN')
             (Шығысы/'ssh-rejected.log').write_bytes(НӘТИЖЕ.stderr)
@@ -98,7 +98,7 @@ def Орындау_2():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(қоршам_порт),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            көзбе_көз_белсенді_сеанс=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            көзбе_көз_белсенді_сеанс=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=Қоршам,start_new_session=True,bufsize=0)
             대화기록=bytearray();таңдау_мән=selectors.DefaultSelector();таңдау_мән.register(көзбе_көз_белсенді_сеанс.stdout,selectors.EVENT_READ)
             def 대화읽기(көрсету_мән):
                 ең_соңғы_мерзім_мән=time.monotonic()+30
@@ -139,22 +139,22 @@ def Орындау_2():
             есеп_мән['checks'].append('VNC incorrect password rejected')
             Байланысу,күй_мән=화면인증(Баптаулар['vnc_password']);assert күй_мән==0
             with Байланысу:
-                Байланысу.sendall(b'\x01');бастапқы_күй=정확히(Байланысу,24);너비,높이=struct.unpack('!HH',бастапқы_күй[:4]);Аты=정확히(Байланысу,struct.unpack('!I',бастапқы_күй[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Аты
-                def 화면(өсім_қадамы_қадам=0):
-                    Байланысу.sendall(struct.pack('!BBHHHH',3,өсім_қадамы_қадам,0,0,너비,높이));머리=정확히(Байланысу,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    сызба_мән=bytearray(너비*높이*4)
+                Байланысу.sendall(b'\x01');бастапқы_күй=정확히(Байланысу,24);ені,биіктік=struct.unpack('!HH',бастапқы_күй[:4]);Аты=정확히(Байланысу,struct.unpack('!I',бастапқы_күй[20:24])[0])
+                assert (ені,биіктік)==(640,480) and b'jkoros native'==Аты
+                def бейнебет(өсім_қадамы_қадам=0):
+                    Байланысу.sendall(struct.pack('!BBHHHH',3,өсім_қадамы_қадам,0,0,ені,биіктік));머리=정확히(Байланысу,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    сызба_мән=bytearray(ені*биіктік*4)
                     for _ in range(수):
-                        x_координатасы,Y_түймешігі_координата,영역너비,영역높이,әдіс_режим=struct.unpack('!HHHHi',정확히(Байланысу,12));assert әдіс_режим==0 and x_координатасы+영역너비<=너비 and Y_түймешігі_координата+영역높이<=높이
+                        x_координатасы,Y_түймешігі_координата,영역너비,영역높이,әдіс_режим=struct.unpack('!HHHHi',정확히(Байланысу,12));assert әдіс_режим==0 and x_координатасы+영역너비<=ені and Y_түймешігі_координата+영역높이<=биіктік
                         нүкте=정확히(Байланысу,영역너비*영역높이*4);합계+=len(нүкте)
-                        for Жол in range(영역높이):сызба_мән[((Y_түймешігі_координата+Жол)*너비+x_координатасы)*4:((Y_түймешігі_координата+Жол)*너비+x_координатасы+영역너비)*4]=нүкте[Жол*영역너비*4:(Жол+1)*영역너비*4]
+                        for Жол in range(영역높이):сызба_мән[((Y_түймешігі_координата+Жол)*ені+x_координатасы)*4:((Y_түймешігі_координата+Жол)*ені+x_координатасы+영역너비)*4]=нүкте[Жол*영역너비*4:(Жол+1)*영역너비*4]
                     if not өсім_қадамы_қадам:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(сызба_мән),'raw','BGRX').save(str(Шығысы/'native-vnc.png'))
+                        Image.frombytes('RGB',(ені,биіктік),bytes(сызба_мән),'raw','BGRX').save(str(Шығысы/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=бейнебет();assert 수>0 and 합계==ені*биіктік*4
                 есеп_мән['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=бейнебет(1);assert 합계<ені*биіктік*4
                 есеп_мән['checks'].append('RFB incremental update')
                 처음=len(журнал_жол)
                 for таңба_мән in 'echo VNC_NATIVE_PASS\r':

@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** statický_HODNOTA IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** statický_HODNOTA IPv4/ARP/UDP. maximum 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class síť_Štos {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int síť_maska = 0xffffff00; /* ip.conf:NETMASK */
@@ -140,9 +140,9 @@ public final class síť_Štos {
         int Další_zboží = (Adresa & síť_maska) == (내주소 & síť_maska) ? Adresa : brána_HODNOTA;
         if (Další_zboží == 찾은주소) return 0;
         찾을주소 = Další_zboží;
-        int Spustit_2 = mobilní_HODNOTA.밀리초(), Další_žádost = Spustit_2;
-        while (mobilní_HODNOTA.밀리초() - Spustit_2 < 1000) {
-            if (mobilní_HODNOTA.밀리초() - Další_žádost >= 0) { žádost_ODKAZ(Další_zboží); Další_žádost += 300; }
+        int Spustit_2 = mobilní_HODNOTA.milisekunda(), Další_žádost = Spustit_2;
+        while (mobilní_HODNOTA.milisekunda() - Spustit_2 < 1000) {
+            if (mobilní_HODNOTA.milisekunda() - Další_žádost >= 0) { žádost_ODKAZ(Další_zboží); Další_žádost += 300; }
             ověřit();
             if (찾은주소 == Další_zboží) return 0;
             mobilní_HODNOTA.잠시양보();
@@ -170,10 +170,10 @@ public final class síť_Štos {
         VÝSLEDEK = síť_ovladač.poslat(výstup_rámec, délka_HODNOTA + 42);
         return VÝSLEDEK < 0 ? VÝSLEDEK : délka_HODNOTA;
     }
-    static int dostat(int úchyt_HODNOTA, int[] data, int kapacita_HODNOTA, int 제한) {
+    static int dostat(int úchyt_HODNOTA, int[] data, int kapacita_HODNOTA, int Limit) {
         int přihrádka_položka = INDEX(úchyt_HODNOTA);
         if (přihrádka_položka < 0) return -9;
-        int Spustit_2 = mobilní_HODNOTA.밀리초();
+        int Spustit_2 = mobilní_HODNOTA.milisekunda();
         while (true) {
             ověřit();
             int délka_HODNOTA = RECEIVED_délka[přihrádka_položka];
@@ -183,8 +183,8 @@ public final class síť_Štos {
                 for (int INDEX = 0; INDEX < délka_HODNOTA; INDEX++) data[INDEX] = RECEIVED_data[přihrádka_položka * 1024 + INDEX];
                 return délka_HODNOTA;
             }
-            if (제한 == 0) return -11;
-            if (mobilní_HODNOTA.밀리초() - Spustit_2 >= 제한) return -110;
+            if (Limit == 0) return -11;
+            if (mobilní_HODNOTA.milisekunda() - Spustit_2 >= Limit) return -110;
             mobilní_HODNOTA.잠시양보();
         }
     }

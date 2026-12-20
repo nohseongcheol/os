@@ -13,7 +13,7 @@ def run():
     출력결과 = Project_root / 'build/verification/jvm'
     kategorya_path = 출력결과 / 'classes'; kategorya_path.mkdir(parents=True, exist_ok=True)
     자바꾸러미 = Project_root / 'dist/jkoros-native-korean.jar'
-    원문목록 = sorted((Project_root / '시험/자바').rglob('*.java'))
+    원문목록 = sorted((Project_root / '시험/Java').rglob('*.java'))
     subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(자바꾸러미), '-d', str(kategorya_path)] + [str(string_data) for string_data in 원문목록])
     시험목록 = [('객체시험', ['wallpaper_VALUE', 'sanga_VALUE', '계산가능']), ('예외시험', []), ('모음시험', []),
              ('가닥시험', ['counter_VALUE', 'gawain_aksyon', 'thread_VALUE']), ('한글시험', []), ('통신시험', []), ('한국어통신시험', []), ('한국어예외시험', []), ('한글소스', []), ('경계시험', []), ('patunayan.꾸러미시험', []), ('진입호환시험', [])]
@@ -27,7 +27,7 @@ def run():
             명령인수 = ['python3', str(Project_root / 'Mga_Tool/Mag_execute_file.py'), str(kategorya_path / (pangalan.replace('.', '/') + '.class'))]
             if '.' in pangalan: 명령인수 += ['--class-name', pangalan]
             for 포함항목 in 포함인수: 명령인수 += ['--include', str(kategorya_path / (포함항목 + '.class'))]
-            if pangalan == '한글소스': 명령인수[2] = str(Project_root / '시험/자바/한글소스.java')
+            if pangalan == '한글소스': 명령인수[2] = str(Project_root / '시험/Java/한글소스.java')
             완료량 = subprocess.run(명령인수, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=90)
             totoo_sukat = 완료량.stdout.decode('utf-8').replace('\r\n', '\n')
             (출력결과 / (pangalan + '.log')).write_text(totoo_sukat, encoding='utf-8')

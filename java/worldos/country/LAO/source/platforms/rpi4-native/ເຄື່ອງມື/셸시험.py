@@ -72,11 +72,11 @@ def ແລ່ນ():
             ເຊລ('echo recovered | wc -c','10\n')
             ເຊລ("python -c 'import jkoros; print(jkoros.read("+'"/작업/ແອັບ_f5044b9b.txt"'+"))'",'456','exit 0')
             ເຊລ('cd /; javac Hello.java','Compiled:','exit 0')
-            ເຊລ('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in ຟາຍ('/작업/자바.txt')
+            ເຊລ('java Hello > /작업/ພາສາຈາວາ.txt'); assert '안녕하세요'.encode() in ຟາຍ('/작업/ພາສາຈາວາ.txt')
             ເຊລ('cd 작업; echo "echo script > 실행결과" > ຄໍາສັ່ງ_1f12b8e2.sh; echo "false || echo recovered >> 실행결과" >> ຄໍາສັ່ງ_1f12b8e2.sh; sh ຄໍາສັ່ງ_1f12b8e2.sh')
             assert ຟາຍ('실행결과')==b'script\nrecovered\n'
             ເຊລ('rm 실행결과; echo "exit 7" > ອອກ_ແອັບ.sh; sh ອອກ_ແອັບ.sh; echo $?','7\n')
-            ເຊລ('rm ອອກ_ແອັບ.sh ຄໍາສັ່ງ_1f12b8e2.sh ແອັບ_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            ເຊລ('rm ອອກ_ແອັບ.sh ຄໍາສັ່ງ_1f12b8e2.sh ແອັບ_f5044b9b.txt ພາສາຈາວາ.txt 인사.txt; cd /; rmdir 작업')
             ໃຊ້ໄດ້_ລາຍງານ['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             ເຊລ('echo history-proof','history-proof')
             ມາດຕະການ=ສົ່ງ(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert ມາດຕະການ.count('history-proof')>=2, ມາດຕະການ

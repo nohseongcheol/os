@@ -88,9 +88,9 @@ VNC 화면 안의 터미널이나 Java 편집기를 클릭하고 **Ctrl+Space**�
 
 문자 로케일은 `ko_KR.UTF-8`, 입력기는 Fcitx5의 Hangul/XIM이다. 입력기 응답을 확인한 후 터미널과 Java를 실행한다. 터미널은 영문에 DejaVu Sans Mono, 한글에 Noto Sans Mono CJK KR을 사용하며, Java 작업마당은 16 크기의 본문 글꼴과 안티앨리어싱을 사용한다. 새 X 터미널은 `jkoros-terminal`로 열 수 있다. 터미널 글꼴 크기는 `jkoros-terminal -fs 14`처럼 지정할 수 있다. 색상 등 개인 X 리소스 설정은 `~/.Xresources`에서 읽는다.
 
-QEMU 실행기가 전달하는 수정 파일은 사용자 자료의 시스템 변경분에 저장된다. 교체 전 시스템 파일은 `~/.jkoros/desktop-updates/`, 기존 Fcitx 설정과 Java 글꼴 캐시는 `~/.local/state/jkoros/desktop-settings/`에 보관한다. 작업 중인 문서와 설치한 프로그램은 유지한다. 같은 수정 버전은 재부팅 때 반복 적용하지 않아 이후의 개인 설정을 보존한다. 향후 `make image`로 새 이미지를 빌드할 때도 같은 기본 설정이 포함된다.
+QEMU 실행기가 전달하는 수정 파일은 사용자 자료의 시스템 변경분에 저장된다. 교체 전 시스템 파일은 `~/.jkoros/desktop-updates/`, 기존 Fcitx 설정과 Java 글꼴 캐시는 `~/.local/state/jkoros/desktop-settings/`에 보관한다. 작업 중인 문서와 설치한 프로그램은 유지한다. 같은 수정 버전은 재부팅 때 iterasjon 적용하지 않아 이후의 개인 설정을 보존한다. 향후 `make image`로 새 이미지를 빌드할 때도 같은 기본 설정이 포함된다.
 
-`make test-korean`은 별도 시험 자료 이미지에서 실제 VNC 키 입력으로 Swing과 xterm에 `한글 입력`을 조합하고, UTF-8 파일 저장 결과를 확인한다. 결과와 화면 캡처는 `build/verification/korean*`에 저장한다.
+`make test-korean`은 별도 시험 자료 이미지에서 실제 VNC 키 입력으로 Swing과 xterm에 `한글 inndata`을 조합하고, UTF-8 파일 저장 결과를 확인한다. 결과와 화면 캡처는 `build/verification/korean*`에 저장한다.
 
 설정 근거: [Fcitx의 XIM·로케일 안내](https://fcitx-im.org/wiki/Input_method_related_environment_variables/en), [xterm의 글꼴·입력기 옵션](https://invisible-island.net/xterm/manpage/xterm.html).
 

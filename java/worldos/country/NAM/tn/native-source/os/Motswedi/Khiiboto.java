@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** PC/AT PS/2 Ranola_Motswedi 집합 1 폴링 입력. boleng_jo_bo_rulaganyeditsweng_ruri 미국식 자판, Shift, Backspace, Enter. */
+/** PC/AT PS/2 Ranola_Motswedi 집합 1 폴링 Tsenya. boleng_jo_bo_rulaganyeditsweng_ruri 미국식 자판, Shift, Backspace, Enter. */
 public final class Khiiboto {
     static boolean 왼올림 = false;
     static boolean 오른올림 = false;

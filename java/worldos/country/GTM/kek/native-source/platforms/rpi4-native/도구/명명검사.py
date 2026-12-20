@@ -34,20 +34,20 @@ def 시작():
                 for 함수 in 항목.body:
                     if isinstance(함수, ast.FunctionDef) and 함수.name == '__init__':
                         매개변수표.setdefault(항목.name, set()).update(인자.arg for 인자 in 함수.args.args + 함수.args.kwonlyargs)
-            이름 = ''
-            if isinstance(항목, (ast.FunctionDef, ast.ClassDef)): 이름 = 항목.name
-            elif isinstance(항목, ast.Name) and isinstance(항목.ctx, ast.Store): 이름 = 항목.id
-            elif isinstance(항목, ast.arg): 이름 = 항목.arg
-            if 이름 and 이름 not in 규약 and all(ord(글자)<128 for 글자 in 이름):
-                실패들.append('{}:{}: {}'.format(경로.relative_to(저장소), 항목.lineno, 이름))
+            kʼabʼaʼej = ''
+            if isinstance(항목, (ast.FunctionDef, ast.ClassDef)): kʼabʼaʼej = 항목.name
+            elif isinstance(항목, ast.Name) and isinstance(항목.ctx, ast.Store): kʼabʼaʼej = 항목.id
+            elif isinstance(항목, ast.arg): kʼabʼaʼej = 항목.arg
+            if kʼabʼaʼej and kʼabʼaʼej not in 규약 and all(ord(글자)<128 for 글자 in kʼabʼaʼej):
+                실패들.append('{}:{}: {}'.format(경로.relative_to(저장소), 항목.lineno, kʼabʼaʼej))
     for 경로, 나무 in 나무들.items():
         for 호출 in ast.walk(나무):
             if not isinstance(호출, ast.Call): continue
-            이름 = 호출.func.id if isinstance(호출.func, ast.Name) else 호출.func.attr if isinstance(호출.func, ast.Attribute) else ''
-            if 이름 not in 매개변수표 or 이름 in 가변매개함수 or not any(ord(글자)>127 for 글자 in 이름): continue
+            kʼabʼaʼej = 호출.func.id if isinstance(호출.func, ast.Name) else 호출.func.attr if isinstance(호출.func, ast.Attribute) else ''
+            if kʼabʼaʼej not in 매개변수표 or kʼabʼaʼej in 가변매개함수 or not any(ord(글자)>127 for 글자 in kʼabʼaʼej): continue
             for 인자 in 호출.keywords:
-                if 인자.arg and 인자.arg not in 매개변수표[이름]:
-                    실패들.append('{}:{}: {}의 매개변수 {}'.format(경로.relative_to(저장소), 호출.lineno, 이름, 인자.arg))
+                if 인자.arg and 인자.arg not in 매개변수표[kʼabʼaʼej]:
+                    실패들.append('{}:{}: {}의 매개변수 {}'.format(경로.relative_to(저장소), 호출.lineno, kʼabʼaʼej, 인자.arg))
     for 줄 in (기준/'명명/파일이름대응.tsv').read_text().splitlines()[1:]:
         이전, 현재, 처리 = 줄.split('\t')
         if not (기준/현재).is_file(): 실패들.append('이동 파일 없음: '+현재)
@@ -59,24 +59,24 @@ def 시작():
     예약어 = set('abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while true false null'.split())
     for 경로 in sorted((기준.parents[1]/'example/java').glob('*.java')):
         원문 = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', 경로.read_text())
-        for 이름 in re.findall(r'\b[^\W\d]\w*\b', 원문, re.UNICODE):
-            if 이름 not in 예약어 and all(ord(글자)<128 for 글자 in 이름):
-                실패들.append('{}: 예제의 영어 식별자 {}'.format(경로.name, 이름))
-    for 이름 in ('창', '단추', '글표지', '입력칸', '화면구성요소', '화면일정', '작업가닥', '실행할일', '동작받이', '동작알림', '작업'):
-        원문 = (기준/'한국어자바/한국어/자체'/(이름+'.java')).read_text()
+        for kʼabʼaʼej in re.findall(r'\b[^\W\d]\w*\b', 원문, re.UNICODE):
+            if kʼabʼaʼej not in 예약어 and all(ord(글자)<128 for 글자 in kʼabʼaʼej):
+                실패들.append('{}: 예제의 영어 식별자 {}'.format(경로.name, kʼabʼaʼej))
+    for kʼabʼaʼej in ('창', '단추', '글표지', '입력칸', '화면구성요소', '화면일정', '작업가닥', '실행할일', '동작받이', '동작알림', '작업'):
+        원문 = (기준/'한국어자바/한국어/자체'/(kʼabʼaʼej+'.java')).read_text()
         원문 = re.sub(r'//[^\n]*|/\*[\s\S]*?\*/', '', 원문)
         if re.search(r'\b(?:Runnable|Thread|JButton|SwingUtilities|ActionListener|ActionEvent)\b|javax\.swing|java\.awt', 원문):
-            실패들.append(이름+': 한국어 직접 구현에 표준 객체 래퍼가 남았습니다.')
+            실패들.append(kʼabʼaʼej+': 한국어 직접 구현에 표준 객체 래퍼가 남았습니다.')
     시언어예제 = (기준.parents[1]/'example/c/네트워크예제.c').read_text()
-    for 이름 in ('AF_INET', 'SOCK_DGRAM', 'IPPROTO_UDP', 'pk_sockaddr', 'sin_family', 'sin_port', 'sin_addr', 's_addr'):
-        if 이름 in 시언어예제: 실패들.append('C 통신 예제에 남은 표준 이름: '+이름)
+    for kʼabʼaʼej in ('AF_INET', 'SOCK_DGRAM', 'IPPROTO_UDP', 'pk_sockaddr', 'sin_family', 'sin_port', 'sin_addr', 's_addr'):
+        if kʼabʼaʼej in 시언어예제: 실패들.append('C 통신 예제에 남은 표준 kʼabʼaʼej: '+kʼabʼaʼej)
     파이썬예제 = (기준.parents[1]/'example/python/네트워크예제.py').read_text()
     if 'OSError' in 파이썬예제 or '.args' in 파이썬예제: 실패들.append('Python 통신 예제에 남은 표준 예외 직접 사용')
     머리 = (기준.parents[1]/'posix-kor/arm64-native/포함/통신규약.h').read_text()
-    for 이름 in ('인터넷주소갈래', '전문통신', '전문전송규약', '통신주소', '인터넷통신주소', '통신종단점만들기', '자료전문보내기'):
-        if re.search(r'^#define\s+'+이름+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 매크로 사용: '+이름)
+    for kʼabʼaʼej in ('인터넷주소갈래', '전문통신', '전문전송규약', '통신주소', '인터넷통신주소', '통신종단점만들기', '자료전문보내기'):
+        if re.search(r'^#define\s+'+kʼabʼaʼej+r'\b', 머리, re.M): 실패들.append('C 직접 구현 대신 매크로 사용: '+kʼabʼaʼej)
     자바파일수 = 0
-    for 뿌리 in ('원문', '사용자/자바', '한국어자바'):
+    for 뿌리 in ('원문', '사용자/Java', '한국어자바'):
         for 경로 in (기준/뿌리).rglob('*.java'):
             자바파일수 += 1
             원문 = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', 경로.read_text())
@@ -89,9 +89,9 @@ def 시작():
     for 경로 in sorted((저장소/'os/원문').glob('*.java')):
         x86자바파일수 += 1
         원문 = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'|//[^\n]*|/\*[\s\S]*?\*/', ' ', 경로.read_text())
-        for 이름 in re.findall(r'\b[^\W\d]\w*\b', 원문, re.UNICODE):
-            if 이름 not in 예약어 | 표준자바이름 and all(ord(글자)<128 for 글자 in 이름):
-                실패들.append('{}: 자체 영어 식별자 {}'.format(경로.relative_to(저장소), 이름))
+        for kʼabʼaʼej in re.findall(r'\b[^\W\d]\w*\b', 원문, re.UNICODE):
+            if kʼabʼaʼej not in 예약어 | 표준자바이름 and all(ord(글자)<128 for 글자 in kʼabʼaʼej):
+                실패들.append('{}: 자체 영어 식별자 {}'.format(경로.relative_to(저장소), kʼabʼaʼej))
     기록 = {'passed': False, 'python_files': 파일수, 'java_files': 자바파일수,
           'x86_java_files': x86자바파일수, 'host_compiler_python_files': len(공용번역기들), 'c_semantic_checked': False,
           'java_examples_korean_identifiers': True, 'direct_korean_gui_thread_without_standard_wrappers': True}
@@ -101,11 +101,11 @@ def 시작():
         실패들.extend(str(오류) for 오류 in 분석['오류'])
         공개규약 = set(json.loads((기준/'명명/규격이름.json').read_text()))
         for 항목 in 분석['선언'].values():
-            이름 = 항목['이름']; 경로 = Path(항목['파일'])
+            kʼabʼaʼej = 항목['kʼabʼaʼej']; 경로 = Path(항목['파일'])
             원문 = 경로.read_bytes()
             # 한국어 소스가 공개 ABI 매크로를 거쳐 영어 심볼이 된 경우는 허용한다.
-            if 원문[항목['변위']:항목['변위']+len(이름)] == 이름.encode() and 이름 not in 공개규약:
-                실패들.append('{}:{}: {}'.format(경로.relative_to(기준), 항목['줄'], 이름))
+            if 원문[항목['변위']:항목['변위']+len(kʼabʼaʼej)] == kʼabʼaʼej.encode() and kʼabʼaʼej not in 공개규약:
+                실패들.append('{}:{}: {}'.format(경로.relative_to(기준), 항목['줄'], kʼabʼaʼej))
         기록['c_semantic_checked'] = True
         기록['c_source_sha256'] = {str(Path(파일).relative_to(기준)):해시 for 파일,해시 in 분석['원문해시'].items()}
     기록['passed'] = not 실패들; 기록['failures'] = 실패들

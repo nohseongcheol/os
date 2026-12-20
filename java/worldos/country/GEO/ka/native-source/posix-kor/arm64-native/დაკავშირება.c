@@ -11,74 +11,74 @@ extern int32_t jfs_unlink(void);
 extern int32_t jfs_truncate(int32_t, int32_t);
 extern int32_t jfs_size(int32_t);
 
-static int result(int value) {
-    if (value < 0) { 오류번호 = -value; return -1; }
-    return value;
+static int result(int მნიშვნელობა) {
+    if (მნიშვნელობა < 0) { 오류번호 = -მნიშვნელობა; return -1; }
+    return მნიშვნელობა;
 }
-static int path_set(const char *path) {
-    if (!path) return result(-14);
-    size_t length = 0;
-    while (length < 64 && path[length]) length++;
-    if (result(jfs_path_start((int32_t)length)) < 0) return -1;
-    for (size_t i = 0; i < length; i++)
-        if (result(jfs_path_byte(i, (unsigned char)path[i])) < 0) return -1;
+static int ბირთვისთვის_ბილიკის_გადაცემა(const char *გეზი) {
+    if (!გეზი) return result(-14);
+    size_t სიგრძე_მნიშვნელობა = 0;
+    while (სიგრძე_მნიშვნელობა < 64 && გეზი[სიგრძე_მნიშვნელობა]) სიგრძე_მნიშვნელობა++;
+    if (result(jfs_path_start((int32_t)სიგრძე_მნიშვნელობა)) < 0) return -1;
+    for (size_t ქვედა_ინდექსი_მნიშვნელობა = 0; ქვედა_ინდექსი_მნიშვნელობა < სიგრძე_მნიშვნელობა; ქვედა_ინდექსი_მნიშვნელობა++)
+        if (result(jfs_path_byte(ქვედა_ინდექსი_მნიშვნელობა, (unsigned char)გეზი[ქვედა_ინდექსი_მნიშვნელობა])) < 0) return -1;
     return 0;
 }
-int pk_open(const char *path, int flags, ...) {
+int გახსნა_ფაილი(const char *გეზი, int გახსნა_პარამეტრები, ...) {
     // 현재 파일에는 უფლებები 메타데이터가 없다. 가변 mode 인수는 저장하지 않는다.
-    if (path_set(path) < 0) return -1;
-    return result(jfs_open(flags));
+    if (ბირთვისთვის_ბილიკის_გადაცემა(გეზი) < 0) return -1;
+    return result(jfs_open(გახსნა_პარამეტრები));
 }
-입출력결과형 pk_read(int fd, void *buffer, size_t count) {
+입출력결과형 파일자료읽기(int fd, void *მონაცემები, size_t count) {
     if (count > INTPTR_MAX) return result(-22);
-    if (!buffer && count) return result(-14);
+    if (!მონაცემები && count) return result(-14);
     if (!count) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
-    unsigned char *p = buffer;
+    unsigned char *მონაცემები_პოზიცია = მონაცემები;
     size_t done = 0;
     while (done < count) {
-        int value = jfs_read(fd);
-        if (value < 0) return done ? (입출력결과형)done : result(value);
-        if (value == 256) break;
-        p[done++] = value;
+        int მნიშვნელობა = jfs_read(fd);
+        if (მნიშვნელობა < 0) return done ? (입출력결과형)done : result(მნიშვნელობა);
+        if (მნიშვნელობა == 256) break;
+        მონაცემები_პოზიცია[done++] = მნიშვნელობა;
     }
     return done;
 }
-입출력결과형 pk_write(int fd, const void *buffer, size_t count) {
+입출력결과형 ჩაწერა_ფაილი_მონაცემები(int fd, const void *მონაცემები, size_t count) {
     if (count > INTPTR_MAX) return result(-22);
-    if (!buffer && count) return result(-14);
+    if (!მონაცემები && count) return result(-14);
     if (!count) return result(jfs_seek(fd, 0, 1)) < 0 ? -1 : 0;
-    const unsigned char *p = buffer;
+    const unsigned char *მონაცემები_პოზიცია = მონაცემები;
     size_t done = 0;
     while (done < count) {
-        int value = jfs_write(fd, p[done]);
-        if (value < 0) return done ? (입출력결과형)done : result(value);
+        int მნიშვნელობა = jfs_write(fd, მონაცემები_პოზიცია[done]);
+        if (მნიშვნელობა < 0) return done ? (입출력결과형)done : result(მნიშვნელობა);
         done++;
     }
     return done;
 }
-int pk_close(int fd) { return result(jfs_close(fd)); }
-ფაილი_ოფსეტი_აკრეფა pk_lseek(int fd, ფაილი_ოფსეტი_აკრეფა offset, int origin) {
-    if (offset < -16384 || offset > 16384) return result(-22);
-    return result(jfs_seek(fd, (int32_t)offset, origin));
+int დახურვა_ფაილი(int fd) { return result(jfs_close(fd)); }
+ფაილი_ოფსეტი_აკრეფა ძებნა_ფაილი(int fd, ფაილი_ოფსეტი_აკრეფა ოფსეტი_მნიშვნელობა, int origin) {
+    if (ოფსეტი_მნიშვნელობა < -16384 || ოფსეტი_მნიშვნელობა > 16384) return result(-22);
+    return result(jfs_seek(fd, (int32_t)ოფსეტი_მნიშვნელობა, origin));
 }
-int pk_unlink(const char *path) { return path_set(path) < 0 ? -1 : result(jfs_unlink()); }
-int pk_ftruncate(int fd, ფაილი_ოფსეტი_აკრეფა size) {
-    if (size < 0 || size > 16384) return result(-22);
-    return result(jfs_truncate(fd, (int32_t)size));
+int ამოშლა_ფაილი_შენატანი_სახელი(const char *გეზი) { return ბირთვისთვის_ბილიკის_გადაცემა(გეზი) < 0 ? -1 : result(jfs_unlink()); }
+int ნაკრები_ფაილი_სიგრძე(int fd, ფაილი_ოფსეტი_აკრეფა ზომა) {
+    if (ზომა < 0 || ზომა > 16384) return result(-22);
+    return result(jfs_truncate(fd, (int32_t)ზომა));
 }
-int pk_fsync(int fd) {
+int 파일저장확정(int fd) {
     if (result(jfs_size(fd)) < 0) return -1;
-    return result(-38); // ENOSYS: RAM 내용이 디스크에 저장되었다고 거짓 응답하지 않는다.
+    return result(-38); // ENOSYS: RAM 내용이 디스크에 저장되었다고 ცრუ 응답하지 않는다.
 }
-int pk_size(int fd) { return result(jfs_size(fd)); }
+int ფაილი_ზომის_შეცვლა(int fd) { return result(jfs_size(fd)); }
 
 /* ფაილი 함수도 독립된 한국어 ფუნქცია_მნიშვნელობა 심볼로 제공한다. */
-int გახსნა_ფაილი(const char *გეზი,int მეთოდი_რეჟიმი,...) { return pk_open(გეზი,მეთოდი_რეჟიმი); }
-입출력결과형 파일자료읽기(int ფაილი,void *მონაცემები,size_t 개수) { return pk_read(ფაილი,მონაცემები,개수); }
-입출력결과형 ჩაწერა_ფაილი_მონაცემები(int ფაილი,const void *მონაცემები,size_t 개수) { return pk_write(ფაილი,მონაცემები,개수); }
-int დახურვა_ფაილი(int ფაილი) { return pk_close(ფაილი); }
-ფაილი_ოფსეტი_აკრეფა ძებნა_ფაილი(int ფაილი,ფაილი_ოფსეტი_აკრეფა 거리,int პროეცირება_ფესვი) { return pk_lseek(ფაილი,거리,პროეცირება_ფესვი); }
-int ამოშლა_ფაილი_შენატანი_სახელი(const char *გეზი) { return pk_unlink(გეზი); }
-int ნაკრები_ფაილი_სიგრძე(int ფაილი,ფაილი_ოფსეტი_აკრეფა ზომა) { return pk_ftruncate(ფაილი,ზომა); }
-int 파일저장확정(int ფაილი) { return pk_fsync(ფაილი); }
-int ფაილი_ზომის_შეცვლა(int ფაილი) { return pk_size(ფაილი); }
+int pk_open(const char *გეზი,int მეთოდი_რეჟიმი,...) { return გახსნა_ფაილი(გეზი,მეთოდი_რეჟიმი); }
+입출력결과형 pk_read(int ფაილი,void *მონაცემები,size_t 개수) { return 파일자료읽기(ფაილი,მონაცემები,개수); }
+입출력결과형 pk_write(int ფაილი,const void *მონაცემები,size_t 개수) { return ჩაწერა_ფაილი_მონაცემები(ფაილი,მონაცემები,개수); }
+int pk_close(int ფაილი) { return დახურვა_ფაილი(ფაილი); }
+ფაილი_ოფსეტი_აკრეფა pk_lseek(int ფაილი,ფაილი_ოფსეტი_აკრეფა დაშორება,int პროეცირება_ფესვი) { return ძებნა_ფაილი(ფაილი,დაშორება,პროეცირება_ფესვი); }
+int pk_unlink(const char *გეზი) { return ამოშლა_ფაილი_შენატანი_სახელი(გეზი); }
+int pk_ftruncate(int ფაილი,ფაილი_ოფსეტი_აკრეფა ზომა) { return ნაკრები_ფაილი_სიგრძე(ფაილი,ზომა); }
+int pk_fsync(int ფაილი) { return 파일저장확정(ფაილი); }
+int pk_size(int ფაილი) { return ფაილი_ზომის_შეცვლა(ფაილი); }

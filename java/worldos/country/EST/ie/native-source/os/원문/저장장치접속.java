@@ -9,11 +9,11 @@ public final class 저장장치접속 {
     static int 준비기다리기(boolean 자료필요) {
         int 시작 = 장치.밀리초();
         while (장치.밀리초() - 시작 < 500) {
-            int 상태 = 장치.입출력바이트읽기(0x1f7);
-            if (상태 == 0 || 상태 == 255) return -19;
-            if ((상태 & 128) == 0) {
-                if ((상태 & 33) != 0) return -5;
-                if (!자료필요 || (상태 & 8) != 0) return 0;
+            int Statu = 장치.입출력바이트읽기(0x1f7);
+            if (Statu == 0 || Statu == 255) return -19;
+            if ((Statu & 128) == 0) {
+                if ((Statu & 33) != 0) return -5;
+                if (!자료필요 || (Statu & 8) != 0) return 0;
             }
             장치.잠시양보();
         }
@@ -36,8 +36,8 @@ public final class 저장장치접속 {
         int 결과 = 요청(구역, 0x20);
         if (결과 < 0) return 결과;
         for (int 번호 = 0; 번호 < 256; 번호++) {
-            int 값 = 장치.입출력짧은수읽기(0x1f0);
-            구역자료[번호 * 2] = 값 & 255; 구역자료[번호 * 2 + 1] = 값 >>> 8;
+            int Valore = 장치.입출력짧은수읽기(0x1f0);
+            구역자료[번호 * 2] = Valore & 255; 구역자료[번호 * 2 + 1] = Valore >>> 8;
         }
         잠깐기다리기(); return 준비기다리기(false);
     }
@@ -54,10 +54,10 @@ public final class 저장장치접속 {
         장치.입출력바이트쓰기(0x1f7, 0xe7); 잠깐기다리기();
         return 준비기다리기(false);
     }
-    static int 정수읽기(int 위치) {
-        return 구역자료[위치] | 구역자료[위치 + 1] << 8 | 구역자료[위치 + 2] << 16 | 구역자료[위치 + 3] << 24;
+    static int 정수읽기(int Position) {
+        return 구역자료[Position] | 구역자료[Position + 1] << 8 | 구역자료[Position + 2] << 16 | 구역자료[Position + 3] << 24;
     }
-    static void 정수쓰기(int 위치, int 값) {
-        for (int 번호 = 0; 번호 < 4; 번호++) 구역자료[위치 + 번호] = (값 >>> (번호 * 8)) & 255;
+    static void 정수쓰기(int Position, int Valore) {
+        for (int 번호 = 0; 번호 < 4; 번호++) 구역자료[Position + 번호] = (Valore >>> (번호 * 8)) & 255;
     }
 }

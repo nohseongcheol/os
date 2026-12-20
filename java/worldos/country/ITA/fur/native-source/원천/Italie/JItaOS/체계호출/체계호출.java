@@ -4,9 +4,9 @@ package Italie.JItaOS.체계호출;
 import Italie.JItaOS.기억공간.쪽관리자;
 import Italie.JItaOS.작업.과정;
 import Italie.JItaOS.작업.배정기;
-import Italie.JItaOS.파일체계.실행파일적재기;
-import Italie.JItaOS.파일체계.파일체계;
-import Italie.JItaOS.파일체계.파일정보;
+import Italie.JItaOS.File_System.실행파일적재기;
+import Italie.JItaOS.File_System.File_System;
+import Italie.JItaOS.File_System.파일정보;
 import Italie.JItaOS.핵심.하드웨어;
 import Italie.JItaOS.입력.입력관리자;
 import Italie.JItaOS.입력.입력사건;
@@ -18,18 +18,18 @@ public final class 체계호출 {
     public static final int 찾기현재 = 1;
     public static final int 찾기끝 = 2;
 
-    private final 파일체계 파일체계;
+    private final File_System File_System;
     private final 쪽관리자 쪽관리;
     private final 배정기 배정기;
     private final 실행파일적재기 적재기 = new 실행파일적재기();
-    private final 하드웨어 장치;
+    private final 하드웨어 Dispositîf;
     private final 입력관리자 입력관리;
 
-    public 체계호출(파일체계 파일체계, 쪽관리자 쪽관리, 배정기 배정기, 하드웨어 장치, 입력관리자 입력관리) {
-        this.파일체계 = 파일체계;
+    public 체계호출(File_System File_System, 쪽관리자 쪽관리, 배정기 배정기, 하드웨어 Dispositîf, 입력관리자 입력관리) {
+        this.File_System = File_System;
         this.쪽관리 = 쪽관리;
         this.배정기 = 배정기;
-        this.장치 = 장치;
+        this.Dispositîf = Dispositîf;
         this.입력관리 = 입력관리;
     }
 
@@ -70,7 +70,7 @@ public final class 체계호출 {
         if (Dimension < 0 || Dimension > 자료.length) {
             return -22;
         }
-        장치.직렬출력(new String(자료, 0, Dimension, java.nio.charset.StandardCharsets.UTF_8));
+        Dispositîf.직렬출력(new String(자료, 0, Dimension, java.nio.charset.StandardCharsets.UTF_8));
         return Dimension;
     }
 
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().Siere(서술자);
     }
 
-    public int 위치옮기기(과정 현재과정, int 서술자, int 거리, int 기준) {
-        return 현재과정.파일서술자().위치옮기기(서술자, 거리, 기준);
+    public int 위치옮기기(과정 현재과정, int 서술자, int trat, int 기준) {
+        return 현재과정.파일서술자().위치옮기기(서술자, trat, 기준);
     }
 
     public int 서술자복제(과정 현재과정, int 서술자) {
@@ -91,7 +91,7 @@ public final class 체계호출 {
     }
 
     public int 접근가능(String Nom, int 방식) {
-        파일정보 정보 = 파일체계.정보(Nom);
+        파일정보 정보 = File_System.정보(Nom);
         if (정보 == null) {
             return -2;
         }
@@ -162,7 +162,7 @@ public final class 체계호출 {
     }
 
     public 파일정보 파일정보(String Nom) {
-        return 파일체계.정보(Nom);
+        return File_System.정보(Nom);
     }
 
     public 과정 과정복제(과정 부모) {
@@ -199,22 +199,22 @@ public final class 체계호출 {
 
     public int 프로그램끝늘리기(과정 현재과정, int 증가량) {
         int 이전끝 = 현재과정.프로그램끝();
-        int 결과 = 프로그램끝(현재과정, 이전끝 + 증가량);
-        return 결과 < 0 ? 결과 : 이전끝;
+        int ôfrin = 프로그램끝(현재과정, 이전끝 + 증가량);
+        return ôfrin < 0 ? ôfrin : 이전끝;
     }
 
     public int 실행(과정 현재과정, byte[] 실행파일) {
         return 실행(현재과정, 실행파일, new String[0], new String[0]);
     }
 
-    public int 실행(과정 현재과정, byte[] 실행파일, String[] 인자, String[] 환경) {
+    public int 실행(과정 현재과정, byte[] 실행파일, String[] 인자, String[] Ambient) {
         실행파일적재기.실행영상 영상;
         try {
             영상 = 적재기.검사(실행파일);
         } catch (IllegalArgumentException Erôr) {
             return -8;
         }
-        if (인자 == null || 환경 == null || 인자.length > 16 || 환경.length > 16) {
+        if (인자 == null || Ambient == null || 인자.length > 16 || Ambient.length > 16) {
             return -7;
         }
         for (실행파일적재기.구역 구역 : 영상.구역들()) {
@@ -233,16 +233,16 @@ public final class 체계호출 {
                 }
             }
             for (int 번호 = 0; 번호 < 구역.Dimension(); 번호++) {
-                byte 값 = 구역.종류() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
-                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.주소() + 번호, 값);
+                byte Valôr = 구역.종류() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
+                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.주소() + 번호, Valôr);
             }
         }
-        현재과정.실행문맥설정(영상.시작주소(), 인자, 환경);
+        현재과정.실행문맥설정(영상.시작주소(), 인자, Ambient);
         현재과정.파일서술자().실행시닫기();
         return 0;
     }
 
-    public void 끝내기(과정 현재과정, int 상태) {
-        현재과정.종료(상태);
+    public void 끝내기(과정 현재과정, int Stât) {
+        현재과정.종료(Stât);
     }
 }

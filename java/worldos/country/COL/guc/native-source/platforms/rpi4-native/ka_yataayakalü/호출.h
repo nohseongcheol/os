@@ -29,7 +29,7 @@ static inline intptr_t 화면키기다리기(void) {
     return 결과;
 }
 static inline intptr_t 사용자인수개수(void) { return 사용자호출(15, UINTPTR_MAX, 0, 0, 0, 0, 0); }
-static inline intptr_t ka_yataayakalü_ajutuu(unsigned ee_iyatialujuna, char *alu_ujatüü_ajutuu, size_t 크기) {
-    return 사용자호출(15, ee_iyatialujuna, (uintptr_t)alu_ujatüü_ajutuu, 크기, 0, 0, 0);
+static inline intptr_t ka_yataayakalü_ajutuu(unsigned ee_iyatialujuna, char *alu_ujatüü_ajutuu, size_t Ajaꞌapüin) {
+    return 사용자호출(15, ee_iyatialujuna, (uintptr_t)alu_ujatüü_ajutuu, Ajaꞌapüin, 0, 0, 0);
 }
 #endif

@@ -81,7 +81,7 @@ public final class 파일보존 {
     static int daidaita() {
         if (!Wurin_adana_na_ura_haɗi.kimiyar_bayanai_Aiki_9e72441a) return -19;
         if (세대번호 == 2147483647) return -75;
-        int 다음 = 현재보존본 == 0 ? 1 : 0, Fara_Sashi = 1 + 다음 * 259;
+        int Na_gaba = 현재보존본 == 0 ? 1 : 0, Fara_Sashi = 1 + Na_gaba * 259;
         // 새 본문보다 먼저 이전 commit을 무효화하고 na_ura_Daraja 캐시를 비운다.
         Share_Tarin_bayani();
         if (Wurin_adana_na_ura_haɗi.Yi_Rubutu(Fara_Sashi) < 0 || Wurin_adana_na_ura_haɗi.밀어쓰기() < 0) return -5;
@@ -110,7 +110,7 @@ public final class 파일보존 {
         Wurin_adana_na_ura_haɗi.Rubuta_Lamba_mara_Daraja(4, 세대번호 + 1); Wurin_adana_na_ura_haɗi.Rubuta_Lamba_mara_Daraja(8, hash_Fayil);
         Wurin_adana_na_ura_haɗi.Rubuta_Lamba_mara_Daraja(12, (세대번호 + 1) ^ hash_Fayil ^ 0x4a4b534e);
         if (Wurin_adana_na_ura_haɗi.Yi_Rubutu(Fara_Sashi) < 0 || Wurin_adana_na_ura_haɗi.밀어쓰기() < 0) return -5;
-        현재보존본 = 다음; 세대번호++;
+        현재보존본 = Na_gaba; 세대번호++;
         return 0;
     }
 }

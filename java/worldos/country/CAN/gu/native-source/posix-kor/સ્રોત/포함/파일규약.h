@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define બનાવો_ફાઇલ open
-#define બનાવો_ફાઇલ_e47823fb creat
-#define 파일자료읽기 read
-#define લખો_ફાઇલ_ડેટા write
-#define બંધ_કરો_ફાઇલ close
-#define સીક_ફાઇલ lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define કાઢી_નાંખો_ફાઇલ_પ્રવેશ_નામ unlink
-#define સેટ_ફાઇલ_લંબાઈ ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int બનાવો_ફાઇલ(const char *ફાઇલ_પ્રવેશ_નામ, int બનાવો_સેટિંગ્સ, ...);
+int બનાવો_ફાઇલ_e47823fb(const char *ફાઇલ_પ્રવેશ_નામ, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *ડેટા, size_t 바이트수);
+ssize_t લખો_ફાઇલ_ડેટા(int 파일서술자, const void *ડેટા, size_t 바이트수);
+int બંધ_કરો_ફાઇલ(int 파일서술자);
+off_t સીક_ફાઇલ(int 파일서술자, off_t ઑફસેટ_મૂલ્ય, int પ્રોજેક્ટ_રૂટ);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int કાઢી_નાંખો_ફાઇલ_પ્રવેશ_નામ(const char *ફાઇલ_પ્રવેશ_નામ);
+int સેટ_ફાઇલ_લંબાઈ(int 파일서술자, off_t 바이트수);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *સ્થિતિ_મૂલ્ય_e10195a1);
+int 파일서술자제어(int 파일서술자, int આદેશ, ...);
+#ifdef __cplusplus
+}
+#endif
 #define ફક્ત_વાંચવા_માટે_મૂલ્ય O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define વાંચન_લેખન O_RDWR

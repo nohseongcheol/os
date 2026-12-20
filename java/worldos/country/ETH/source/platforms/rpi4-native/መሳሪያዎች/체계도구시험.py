@@ -22,10 +22,10 @@ def ማስኬጃ():
     አግልሎ_ማስቀመጥ_48ee4b1b=argparse.ArgumentParser();አግልሎ_ማስቀመጥ_48ee4b1b.add_argument('--edition',type=Path);አግልሎ_ማስቀመጥ_48ee4b1b.add_argument('--output',type=Path);አግልሎ_ማስቀመጥ_48ee4b1b.add_argument('--poweroff-only',action='store_true');인수=አግልሎ_ማስቀመጥ_48ee4b1b.parse_args()
     አሳይ_ስር=Path(__file__).resolve().parents[1];ማሰናጃዎች={};ስም_ሰንጠረዥ={}
     if 인수.edition:
-        나라=인수.edition.resolve();ማሰናጃዎች=json.loads((나라/'native.json').read_text());ስም_ሰንጠረዥ=ማሰናጃዎች['identifiers'];አሳይ_ስር=나라/ማሰናጃዎች['source']/ማሰናጃዎች['native']
+        አገር=인수.edition.resolve();ማሰናጃዎች=json.loads((አገር/'native.json').read_text());ስም_ሰንጠረዥ=ማሰናጃዎች['identifiers'];አሳይ_ስር=አገር/ማሰናጃዎች['source']/ማሰናጃዎች['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
-        subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
-        አዘጋጅ_b78e430d=나라/'host/qemu'
+        subprocess.check_call([sys.executable,str(አገር/'native-edition.py'),'check'])
+        አዘጋጅ_b78e430d=አገር/'host/qemu'
         if አዘጋጅ_b78e430d.is_file():os.environ['QEMU_AARCH64']=str(አዘጋጅ_b78e430d)
     መሳሪያዎች=አሳይ_ስር/Path(ማሰናጃዎች.get('runner','መሳሪያዎች/ፈጽም_ትእዛዝ.py')).parent
     sys.path.insert(0,str(መሳሪያዎች))

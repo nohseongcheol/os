@@ -2,9 +2,9 @@
 #include <통신규약.h>
 int main(int 인수수,char **인수) {
     if(인수수!=2)return 출력("사용법: ./네트워크 UDP창구번호\n");
-    unsigned iphothi_ixabiso=0;for(int 수=0;인수[1][수];수++) {
-        if(인수[1][수]<'0'||인수[1][수]>'9')return 2;
-        iphothi_ixabiso=iphothi_ixabiso*10+인수[1][수]-'0';if(iphothi_ixabiso>65535)return 2;
+    unsigned iphothi_ixabiso=0;for(int inamba=0;인수[1][inamba];inamba++) {
+        if(인수[1][inamba]<'0'||인수[1][inamba]>'9')return 2;
+        iphothi_ixabiso=iphothi_ixabiso*10+인수[1][inamba]-'0';if(iphothi_ixabiso>65535)return 2;
     }
     if(!iphothi_ixabiso)return 2;
     int 종단=통신종단점만들기(ilifu_Usapho,전문통신,전문전송규약);if(종단<0)return 3;
@@ -19,6 +19,6 @@ int main(int 인수수,char **인수) {
         if(받은수<0&&오류번호!=다시시도오류)return 6;
     } while(받은수<0&&(unsigned)(밀리초()-Phumeza)<700);
     vala_ifayile(종단);if(받은수!=sizeof(전문)-1)return 7;
-    for(int 수=0;수<받은수;수++)if(전문[수]!=phendula[수])return 8;
+    for(int inamba=0;inamba<받은수;inamba++)if(전문[inamba]!=phendula[inamba])return 8;
     return 출력("C 네트워크 ngqinisisa: UDP xh\n");
 }

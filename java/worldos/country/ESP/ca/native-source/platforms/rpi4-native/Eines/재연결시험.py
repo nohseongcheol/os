@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배포 자료만으로 LGPL 재연결과 수정한 TinyCC의 real_dades 게스트 실행을 검사한다."""
+"""Distribució 자료만으로 LGPL 재연결과 수정한 TinyCC의 real_dades 게스트 실행을 검사한다."""
 import argparse
 import hashlib
 import json
@@ -15,7 +15,7 @@ from Executa_ordre import Project_rel, Ordre
 def Executa_2():
     analitzador_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     analitzador_48ee4b1b.add_argument('--sdk', type=Path, default=Project_rel.parent / 'rpi4/build/rootfs')
-    인수 = analitzador_48ee4b1b.parse_args()
+    argument = analitzador_48ee4b1b.parse_args()
     Sortida = Project_rel / 'build/verification/cosl-relink'
     Sortida.mkdir(parents=True, exist_ok=True)
     informe_VALOR = {'passed': False, 'physical_board_tested': False, 'checks': [],
@@ -41,7 +41,7 @@ def Executa_2():
             Posició = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
             assert text_del_cos.count(Posició) == 1
             번역기.write_text(text_del_cos.replace(Posició, Posició + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
-            재연결('modified-tinycc.log', ['--tinycc', '--sdk', str(인수.sdk.resolve()),
+            재연결('modified-tinycc.log', ['--tinycc', '--sdk', str(argument.sdk.resolve()),
                                          '--libassh-archive', 'build/relinked/libassh.a'])
             IMATGE_VALOR = FONT / 'build/relinked/kernel8.img'
             informe_VALOR['modified_kernel_sha256'] = hashlib.sha256(IMATGE_VALOR.read_bytes()).hexdigest()

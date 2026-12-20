@@ -8,7 +8,7 @@ public final class 보드 {
     public static native void 원격대기(int стање_вриједност);
     public static native void 직렬쓰기(int вриједност);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int милисекунда();
     public static native int CPU_дозвола_ниво();
     public static native int 화면준비();
     public static native int 화면너비();

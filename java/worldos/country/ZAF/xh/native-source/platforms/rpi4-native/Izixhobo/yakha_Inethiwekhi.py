@@ -24,7 +24,7 @@ def yila_Inethiwekhi(기준경로, 시언어번역기, Uvimba_isixhobo_sokutayip
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        ukwenza_umyalelo([Uvimba_isixhobo_sokutayipha, 'rcs', 새라이브러리] + indawo_ekuyiwa_kuyo_Iifayile)
-        새라이브러리.replace(ilayibhrari)
+        Ilayibrari_Entsha=Path(임시경로)/'libnetwork.a'
+        ukwenza_umyalelo([Uvimba_isixhobo_sokutayipha, 'rcs', Ilayibrari_Entsha] + indawo_ekuyiwa_kuyo_Iifayile)
+        Ilayibrari_Entsha.replace(ilayibhrari)
     return ilayibhrari

@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 /** RAM Skrá 64개, 파일당 16384바이트, 서술자 16개. 모든 gögn/정책은 Java에 있다.
  * 호출 도중 양보하지 않으므로 현재의 단일 코어 협력식 작업 사이에서 원자적이다.
- * 디스크 저장이나 POSIX 전체 구현을 뜻하지 않는다. 음수 반환은 Villa 번호다.
+ * 디스크 저장이나 POSIX 전체 구현을 뜻하지 않는다. Neikvætt 반환은 Villa 번호다.
  */
 public final class Minni_Skrár {
     static final int skrá_COUNT = 64;
@@ -37,19 +37,19 @@ public final class Minni_Skrár {
         SLÓÐ[INDEX] = VALUE; return 0;
     }
     static int FIND_færsla() {
-        for (int skrá_INDEX = 0; skrá_INDEX < skrá_COUNT; skrá_INDEX++) if (이름길이[skrá_INDEX] > 0 && 이름길이[skrá_INDEX] == 정규길이 && 접두(Heiti, skrá_INDEX * 64, 이름길이[skrá_INDEX], 정규, 정규길이)) return skrá_INDEX;
+        for (int skrá_INDEX = 0; skrá_INDEX < skrá_COUNT; skrá_INDEX++) if (이름길이[skrá_INDEX] > 0 && 이름길이[skrá_INDEX] == 정규길이 && Forskeyti(Heiti, skrá_INDEX * 64, 이름길이[skrá_INDEX], 정규, 정규길이)) return skrá_INDEX;
         return -1;
     }
-    public static int Opna(int 플래그) {
-        if (slóð_lengd == 0 || (플래그 & ~0x6c3) != 0 || (플래그 & 3) == 3) return -22;
+    public static int Opna(int Fánar) {
+        if (slóð_lengd == 0 || (Fánar & ~0x6c3) != 0 || (Fánar & 3) == 3) return -22;
         for (int Loop_INDEX = 0; Loop_INDEX < slóð_lengd; Loop_INDEX++) if (SLÓÐ[Loop_INDEX] == 0) return -22;
-        if ((플래그 & 0x200) != 0 && (플래그 & 3) == 0) return -22;
+        if ((Fánar & 0x200) != 0 && (Fánar & 3) == 0) return -22;
         int NIÐURSTAÐA = staðla_VALUE(); if (NIÐURSTAÐA < 0) return NIÐURSTAÐA;
         if (FIND_skráasafn(정규길이) >= 0) return -21;
         NIÐURSTAÐA = athuga_yfireining(); if (NIÐURSTAÐA < 0) return NIÐURSTAÐA;
         int Skrá = FIND_færsla();
-        if (Skrá >= 0 && (플래그 & 0xc0) == 0xc0) return -17;
-        if (Skrá < 0 && (플래그 & 0x40) == 0) return -2;
+        if (Skrá >= 0 && (Fánar & 0xc0) == 0xc0) return -17;
+        if (Skrá < 0 && (Fánar & 0x40) == 0) return -2;
         int 서술자 = -1;
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) if (사용[Loop_INDEX] == 0) { 서술자 = Loop_INDEX; break; }
         if (서술자 < 0) return -24;
@@ -60,8 +60,8 @@ public final class Minni_Skrár {
             for (int Loop_INDEX = 0; Loop_INDEX < 정규길이; Loop_INDEX++) Heiti[Skrá * 64 + Loop_INDEX] = 정규[Loop_INDEX];
             lengd_VALUE[Skrá] = 0;
         }
-        if ((플래그 & 0x200) != 0) lengd_VALUE[Skrá] = 0;
-        사용[서술자] = 1; markmið[서술자] = Skrá; Staðsetning[서술자] = 0; aðferð_MODE[서술자] = 플래그;
+        if ((Fánar & 0x200) != 0) lengd_VALUE[Skrá] = 0;
+        사용[서술자] = 1; markmið[서술자] = Skrá; Staðsetning[서술자] = 0; aðferð_MODE[서술자] = Fánar;
         tilvísun_COUNT[Skrá]++;
         return 서술자 + 3;
     }
@@ -86,11 +86,11 @@ public final class Minni_Skrár {
         if (lengd_VALUE[Skrá] < Staðsetning[rauf_færsla]) lengd_VALUE[Skrá] = Staðsetning[rauf_færsla];
         return 1;
     }
-    public static int leita_staða(int 서술자, int 거리, int verk_rót) {
+    public static int leita_staða(int 서술자, int fjarlægð, int verk_rót) {
         int rauf_færsla = sannprófa(서술자);
         if (rauf_færsla < 0) return -9;
-        if (verk_rót < 0 || verk_rót > 2 || 거리 < -16384 || 거리 > 16384) return -22;
-        int 새위치 = 거리 + (verk_rót == 0 ? 0 : verk_rót == 1 ? Staðsetning[rauf_færsla] : lengd_VALUE[markmið[rauf_færsla]]);
+        if (verk_rót < 0 || verk_rót > 2 || fjarlægð < -16384 || fjarlægð > 16384) return -22;
+        int 새위치 = fjarlægð + (verk_rót == 0 ? 0 : verk_rót == 1 ? Staðsetning[rauf_færsla] : lengd_VALUE[markmið[rauf_færsla]]);
         if (새위치 < 0 || 새위치 > 16384) return -22;
         Staðsetning[rauf_færsla] = 새위치; return 새위치;
     }
@@ -133,7 +133,7 @@ public final class Minni_Skrár {
     public static int 공개파일크기(int INDEX) { return INDEX >= 0 && INDEX < skrá_COUNT ? lengd_VALUE[INDEX] : -22; }
     static int[] 정규 = new int[64], 현재 = new int[64], skráasafn_heiti = new int[16 * 64], skráasafn_lengd = new int[16];
     static int 정규길이, 현재길이;
-    static boolean 접두(int[] 이름들, int Keyra_2, int slóð_VALUE_d72c8434, int[] myndavél_að_framan_VALUE, int línubil_slóð) {
+    static boolean Forskeyti(int[] 이름들, int Keyra_2, int slóð_VALUE_d72c8434, int[] myndavél_að_framan_VALUE, int línubil_slóð) {
         if (slóð_VALUE_d72c8434 < línubil_slóð) return false;
         for (int Loop_INDEX = 0; Loop_INDEX < línubil_slóð; Loop_INDEX++) if (이름들[Keyra_2 + Loop_INDEX] != myndavél_að_framan_VALUE[Loop_INDEX]) return false;
         return true;
@@ -160,7 +160,7 @@ public final class Minni_Skrár {
     }
     static int FIND_skráasafn(int færsla_COUNT) {
         if (færsla_COUNT == 0) return 0;
-        for (int Loop_INDEX = 1; Loop_INDEX < 16; Loop_INDEX++) if (skráasafn_lengd[Loop_INDEX] == færsla_COUNT && 접두(skráasafn_heiti, Loop_INDEX * 64, færsla_COUNT, 정규, færsla_COUNT)) return Loop_INDEX;
+        for (int Loop_INDEX = 1; Loop_INDEX < 16; Loop_INDEX++) if (skráasafn_lengd[Loop_INDEX] == færsla_COUNT && Forskeyti(skráasafn_heiti, Loop_INDEX * 64, færsla_COUNT, 정규, færsla_COUNT)) return Loop_INDEX;
         return -1;
     }
     static int athuga_yfireining() {
@@ -189,12 +189,12 @@ public final class Minni_Skrár {
     public static int fjarlægja_skráasafn() {
         int 처리값 = staðla_VALUE(); if (처리값 < 0) return 처리값;
         int skráasafn_númer = FIND_skráasafn(정규길이); if (skráasafn_númer < 0) return -2; if (skráasafn_númer == 0) return -16;
-        if (현재길이 == 정규길이 && 접두(현재, 0, 현재길이, 정규, 정규길이)) return -16;
+        if (현재길이 == 정규길이 && Forskeyti(현재, 0, 현재길이, 정규, 정규길이)) return -16;
         for (int Loop_INDEX = 0; Loop_INDEX < skrá_COUNT; Loop_INDEX++) {
-            if (이름길이[Loop_INDEX] > 정규길이 && 접두(Heiti, Loop_INDEX * 64, 이름길이[Loop_INDEX], 정규, 정규길이) && Heiti[Loop_INDEX * 64 + 정규길이] == '/') return -39;
+            if (이름길이[Loop_INDEX] > 정규길이 && Forskeyti(Heiti, Loop_INDEX * 64, 이름길이[Loop_INDEX], 정규, 정규길이) && Heiti[Loop_INDEX * 64 + 정규길이] == '/') return -39;
         }
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) {
-            if (skráasafn_lengd[Loop_INDEX] > 정규길이 && 접두(skráasafn_heiti, Loop_INDEX * 64, skráasafn_lengd[Loop_INDEX], 정규, 정규길이) && skráasafn_heiti[Loop_INDEX * 64 + 정규길이] == '/') return -39;
+            if (skráasafn_lengd[Loop_INDEX] > 정규길이 && Forskeyti(skráasafn_heiti, Loop_INDEX * 64, skráasafn_lengd[Loop_INDEX], 정규, 정규길이) && skráasafn_heiti[Loop_INDEX * 64 + 정규길이] == '/') return -39;
         }
         skráasafn_lengd[skráasafn_númer] = 0; return 0;
     }
@@ -208,7 +208,7 @@ public final class Minni_Skrár {
         이름길이[원본번호] = 정규길이; for (int Loop_INDEX = 0; Loop_INDEX < 정규길이; Loop_INDEX++) Heiti[원본번호 * 64 + Loop_INDEX] = 정규[Loop_INDEX]; return 0;
     }
     static int færsla_Opna(int[] gögn_ARRAY, int 시작점, int færsla_COUNT) {
-        if (!접두(gögn_ARRAY, 시작점, færsla_COUNT, 정규, 정규길이)) return -1;
+        if (!Forskeyti(gögn_ARRAY, 시작점, færsla_COUNT, 정규, 정규길이)) return -1;
         int Opna_staða = 정규길이;
         if (Opna_staða > 0) { if (færsla_COUNT <= Opna_staða || gögn_ARRAY[시작점 + Opna_staða] != '/') return -1; Opna_staða++; }
         if (færsla_COUNT <= Opna_staða) return -1;

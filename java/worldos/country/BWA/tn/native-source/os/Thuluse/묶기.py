@@ -11,7 +11,7 @@ def 묶기():
     go_lokolola_Boleng.add_argument('files', nargs='+', help='leina=ELF경로')
     인자 = go_lokolola_Boleng.parse_args()
     if len(인자.files) > 32:
-        go_lokolola_Boleng.error('Tiriso_f5044b9b 최대 32개')
+        go_lokolola_Boleng.error('Tiriso_f5044b9b Bogolo 32개')
     항목들 = []
     이름들 = set()
     for tsenyo_Boleng in 인자.files:
@@ -23,13 +23,13 @@ def 묶기():
         if len(tshedimosetso) > 2 * 1024 * 1024:
             go_lokolola_Boleng.error('diragatsa_Taelo 파일이 너무 큼')
         항목들.append((leina.encode(), tshedimosetso))
-    결과 = bytearray(8 + 24 * len(항목들))
-    struct.pack_into('<II', 결과, 0, 0x50414b4a, len(항목들))
+    botso = bytearray(8 + 24 * len(항목들))
+    struct.pack_into('<II', botso, 0, 0x50414b4a, len(항목들))
     for tshupane, (leina, tshedimosetso) in enumerate(항목들):
-        결과.extend(bytes((-len(결과)) % 16))
-        struct.pack_into('<16sII', 결과, 8 + tshupane * 24, leina, len(결과), len(tshedimosetso))
-        결과.extend(tshedimosetso)
-    Path(인자.o).write_bytes(결과)
+        botso.extend(bytes((-len(botso)) % 16))
+        struct.pack_into('<16sII', botso, 8 + tshupane * 24, leina, len(botso), len(tshedimosetso))
+        botso.extend(tshedimosetso)
+    Path(인자.o).write_bytes(botso)
 
 if __name__ == '__main__':
     묶기()

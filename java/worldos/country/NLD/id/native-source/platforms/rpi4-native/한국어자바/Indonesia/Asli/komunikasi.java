@@ -31,8 +31,8 @@ public final class komunikasi {
         } catch (java.io.IOException galat) { throw CONVERT_pengecualian.I_O(galat); }
         catch (RuntimeException galat) { throw CONVERT_pengecualian.Jalankan_perintah(galat); }
     }
-    public static void TIMEOUT(DatagramSocket peserta, int 밀리초) throws I_O_pengecualian {
-        try { peserta.setSoTimeout(밀리초);
+    public static void TIMEOUT(DatagramSocket peserta, int milidetik) throws I_O_pengecualian {
+        try { peserta.setSoTimeout(milidetik);
         } catch (java.io.IOException galat) { throw CONVERT_pengecualian.I_O(galat); }
         catch (RuntimeException galat) { throw CONVERT_pengecualian.Jalankan_perintah(galat); }
     }

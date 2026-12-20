@@ -25,7 +25,7 @@ def skryf_LOG(Pad, data):
 
 def tjek_pad(Pad):
     if not isinstance(Pad, str) or not Pad.endswith(".py"):
-        raise ValueError("Python 소스만 설치할 수 있습니다.")
+        raise ValueError("Python 소스만 설치할 aantal 있습니다.")
     if any(부분 in ("", ".", "..") or 부분.startswith(".") for 부분 in Pad.split("/")):
         raise ValueError("허용하지 않는 bondel Pad")
     if "\\" in Pad or any(ord(karakter_VALUE) < 32 or ord(karakter_VALUE) == 127 for karakter_VALUE in Pad):
@@ -64,7 +64,7 @@ class 수신흐름:
         return bytes(data)
 
 
-def aflaai(요청, 접속번호):
+def aflaai(요청, Poortnommer):
     if len(요청) > 96 or any(karakter_VALUE not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-=" for karakter_VALUE in 요청):
         raise ValueError("사용법: pip install Naam 또는 Naam==버전")
     종단 = bedryfstelsel.tcp_open()
@@ -72,7 +72,7 @@ def aflaai(요청, 접속번호):
         Loop = bedryfstelsel.ticks_ms()
         while True:
             try:
-                bedryfstelsel.tcp_connect(종단, "10.0.2.2", 접속번호)
+                bedryfstelsel.tcp_connect(종단, "10.0.2.2", Poortnommer)
                 break
             except OSError as Fout:
                 if Fout.args[0] not in (11, 115) or bedryfstelsel.ticks_ms() - Loop > 5000:
@@ -122,9 +122,9 @@ def aflaai(요청, 접속번호):
         bedryfstelsel.udp_close(종단)
 
 
-def installeer_VALUE(요청, 접속번호):
+def installeer_VALUE(요청, Poortnommer):
     print("bondel aflaai:", 요청)
-    명세, 파일들 = aflaai(요청, 접속번호)
+    명세, 파일들 = aflaai(요청, Poortnommer)
     inskrywing_Lys = 목록읽기()
     Naam = 명세["name"]
     if Naam in inskrywing_Lys:
@@ -148,8 +148,8 @@ def installeer_VALUE(요청, 접속번호):
     try:
         for Pad, data in 파일들.items():
             부분들 = Pad.split("/")
-            for 수 in range(2, len(부분들)):
-                gids_VALUE = "/".join(부분들[:수])
+            for aantal in range(2, len(부분들)):
+                gids_VALUE = "/".join(부분들[:aantal])
                 종류 = bedryfstelsel.path_kind(gids_VALUE)
                 if 종류 == 0:
                     bedryfstelsel.mkdir(gids_VALUE)
@@ -188,15 +188,15 @@ def verwyder_inskrywing(Naam):
 
 
 def Loop(인수):
-    접속번호 = 8027
+    Poortnommer = 8027
     if len(인수) >= 2 and 인수[-2] == "--port":
-        접속번호 = int(인수[-1])
+        Poortnommer = int(인수[-1])
         인수 = 인수[:-2]
     if 인수 == ["list"]:
         for Naam, Stelselinfo in 목록읽기().items():
             print(Naam, Stelselinfo["version"])
     elif len(인수) == 2 and 인수[0] == "install":
-        installeer_VALUE(인수[1], 접속번호)
+        installeer_VALUE(인수[1], Poortnommer)
     elif len(인수) == 2 and 인수[0] == "uninstall":
         verwyder_inskrywing(인수[1])
     elif not 인수 or 인수 in (["--help"], ["--version"]):

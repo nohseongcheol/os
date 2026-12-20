@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배포 자료만으로 LGPL 재연결과 수정한 TinyCC의 iarbhír_sonraí 게스트 실행을 검사한다."""
+"""Dáileadh 자료만으로 LGPL 재연결과 수정한 TinyCC의 iarbhír_sonraí 게스트 실행을 검사한다."""
 import argparse
 import hashlib
 import json
@@ -71,10 +71,10 @@ def Rith_2():
                 return 기다림(seó_VALUE, 처음)
             try:
                 기다림()
-                시험 = '#include <파일규약.h>\n#if JKOROS_RELINK_TEST != 2026\n#error Modified_TinyCC_required\n#endif\nint main(void){const char s[]="LGPL_RELINKED_TINYCC_2026\\n";return scríobh_comhad_sonraí(1,s,sizeof(s)-1)==sizeof(s)-1?0:1;}\n'.encode()
+                Tástálacha = '#include <파일규약.h>\n#if JKOROS_RELINK_TEST != 2026\n#error Modified_TinyCC_required\n#endif\nint main(void){const char s[]="LGPL_RELINKED_TINYCC_2026\\n";return scríobh_comhad_sonraí(1,s,sizeof(s)-1)==sizeof(s)-1?0:1;}\n'.encode()
                 seol('load /relink.c', b'hex> ')
-                for suíomh_INDEX in range(0, len(시험), 64):
-                    seol(시험[suíomh_INDEX:suíomh_INDEX+64].hex(), b'hex> ')
+                for suíomh_INDEX in range(0, len(Tástálacha), 64):
+                    seol(Tástálacha[suíomh_INDEX:suíomh_INDEX+64].hex(), b'hex> ')
                 assert b'LOADED' in seol('.')
                 tomhas = seol('cc /relink.c -o /relink')
                 assert b'Compiled native ARM64 ELF' in tomhas, tomhas

@@ -9,15 +9,15 @@ public class ALLIKAS {
         Files.writeString(Fail, "Hello from WorldOS!\n");
         System.out.print(Files.readString(Fail));
         SwingUtilities.invokeLater(() -> {
-            JFrame window = new JFrame("WorldOS · OpenJDK · Swing");
+            JFrame aken = new JFrame("WorldOS · OpenJDK · Swing");
             JButton nupp = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
             nupp.setFont(new Font("Dialog", Font.PLAIN, 24));
-            nupp.addActionListener(Sündmus -> JOptionPane.showMessageDialog(window, "Swing is running inside Linux."));
-            window.add(nupp);
-            window.setSize(720, 200);
-            window.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-            window.setLocationRelativeTo(null);
-            window.setVisible(true);
+            nupp.addActionListener(Sündmus -> JOptionPane.showMessageDialog(aken, "Swing is running inside Linux."));
+            aken.add(nupp);
+            aken.setSize(720, 200);
+            aken.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+            aken.setLocationRelativeTo(null);
+            aken.setVisible(true);
         });
     }
 }

@@ -38,5 +38,367 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "오류": "Хата",
+      "이름": "Ат",
+      "크기": "Гёлем",
+      "파일": "Саплам",
+      "도구": "Къураллар",
+      "취소": "Гери_этмек",
+      "파일명": "Сапламны_аты",
+      "값": "Къыймат",
+      "둘": "эки",
+      "사각형": "тюз_мююшлюк",
+      "설명": "Тасвир",
+      "암호": "Чечил",
+      "언어": "тил",
+      "오른쪽": "онг",
+      "왼쪽": "сол",
+      "한쌍": "жут",
+      "길이": "узунлукъ",
+      "까닭": "себеп",
+      "나라": "эл",
+      "넷째": "дёртюнчю",
+      "다섯째": "бешинчи",
+      "단어": "сёз",
+      "둘째": "экинчи",
+      "량": "гьисабы",
+      "색": "ренк",
+      "셋째": "уьчюнчю",
+      "수": "номер",
+      "시간": "вакъти",
+      "예제": "уьлгю",
+      "첫째": "биринчи",
+      "하나": "бир",
+      "test_낱말": "test_сёз",
+      "test_언어": "test_тил",
+      "규칙": "къайда",
+      "다음": "Сонгъ",
+      "뒤로": "Артгъа",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Къыймат",
+      "mw/redirect-value"
+    ],
+    "규칙": [
+      "къайда",
+      "wikt-fr/40062121/1"
+    ],
+    "길이": [
+      "узунлукъ",
+      "plm/28197344/kum-000"
+    ],
+    "까닭": [
+      "себеп",
+      "plm/28592122/kum-000"
+    ],
+    "나라": [
+      "эл",
+      "wikt-native/Kumyk",
+      {
+        "entry_language": "Kumyk",
+        "form": "*ēl",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "넷째": [
+      "дёртюнчю",
+      "wikt-native/Kumyk"
+    ],
+    "다섯째": [
+      "бешинчи",
+      "wikt-native/Kumyk"
+    ],
+    "다음": [
+      "Сонгъ",
+      "commonvoice/kum/pages/demo.ftl#card-button-next"
+    ],
+    "단어": [
+      "сёз",
+      "wikt-native/Kumyk",
+      {
+        "entry_language": "Kumyk",
+        "form": "*söŕ",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "도구": [
+      "Къураллар",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "эки",
+      "wikt/two",
+      {
+        "entry_language": "Kumyk",
+        "form": "*ẹk(k)i",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "экинчи",
+      "wikt-native/Kumyk"
+    ],
+    "뒤로": [
+      "Артгъа",
+      "commonvoice/kum/pages/demo.ftl#card-button-back"
+    ],
+    "량": [
+      "гьисабы",
+      "plm/28558354/kum-000"
+    ],
+    "사각형": [
+      "тюз мююшлюк",
+      "wikt/rectangle"
+    ],
+    "색": [
+      "ренк",
+      "wikt-native/Kumyk"
+    ],
+    "설명": [
+      "Тасвир",
+      "mw/listfiles_description",
+      {
+        "entry_language_code": "kum",
+        "form": "تَصْوِير",
+        "language": "ar",
+        "relation": "borrowed"
+      }
+    ],
+    "셋째": [
+      "уьчюнчю",
+      "wikt-native/Kumyk"
+    ],
+    "수": [
+      "номер",
+      "plm/37301377/kum-000"
+    ],
+    "시간": [
+      "вакъти",
+      "plm/28534963/kum-000"
+    ],
+    "암호": [
+      "Чечил",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "тил",
+      "wikt/language"
+    ],
+    "예제": [
+      "уьлгю",
+      "wikt-native/Kumyk"
+    ],
+    "오른쪽": [
+      "онг",
+      "wikt/right"
+    ],
+    "왼쪽": [
+      "сол",
+      "panlex/207/kum-000/200",
+      {
+        "entry_language_code": "kum",
+        "form": "*sōl",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "биринчи",
+      "wikt-native/Kumyk"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Сапламны аты",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "하나": [
+      "бир",
+      "wikt-native/Kumyk",
+      {
+        "entry_language": "Kumyk",
+        "form": "*bīr",
+        "language": "trk-pro",
+        "relation": "inherited"
+      }
+    ],
+    "한쌍": [
+      "жут",
+      "wikt/pair"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-fr/40062121/1": {
+      "entry": "règle",
+      "role": "규칙",
+      "translation_section": 1,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40062121"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wikt-native/Kumyk/эл": {
+      "url": "https://en.wiktionary.org/wiki/%D1%8D%D0%BB#Kumyk",
+      "language": "kum"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/Kumyk/дёртюнчю": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B4%D1%91%D1%80%D1%82%D1%8E%D0%BD%D1%87%D1%8E#Kumyk",
+      "language": "kum"
+    },
+    "wikt-native/Kumyk/бешинчи": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B1%D0%B5%D1%88%D0%B8%D0%BD%D1%87%D0%B8#Kumyk",
+      "language": "kum"
+    },
+    "commonvoice/kum/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kum/pages/demo.ftl"
+    },
+    "wikt-native/Kumyk/сёз": {
+      "url": "https://en.wiktionary.org/wiki/%D1%81%D1%91%D0%B7#Kumyk",
+      "language": "kum"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/Kumyk/экинчи": {
+      "url": "https://en.wiktionary.org/wiki/%D1%8D%D0%BA%D0%B8%D0%BD%D1%87%D0%B8#Kumyk",
+      "language": "kum"
+    },
+    "commonvoice/kum/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/kum/pages/demo.ftl"
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "wikt-native/Kumyk/ренк": {
+      "url": "https://en.wiktionary.org/wiki/%D1%80%D0%B5%D0%BD%D0%BA#Kumyk",
+      "language": "kum"
+    },
+    "wikt-native/Kumyk/уьчюнчю": {
+      "url": "https://en.wiktionary.org/wiki/%D1%83%D1%8C%D1%87%D1%8E%D0%BD%D1%87%D1%8E#Kumyk",
+      "language": "kum"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt-native/Kumyk/уьлгю": {
+      "url": "https://en.wiktionary.org/wiki/%D1%83%D1%8C%D0%BB%D0%B3%D1%8E#Kumyk",
+      "language": "kum"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "panlex": {
+      "archive": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/panlex_swadesh.zip",
+      "release": "January 2017, edited by Jonathan Pool",
+      "url": "https://dev.panlex.org/panlex-swadesh-corpus/"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Kumyk/биринчи": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B1%D0%B8%D1%80%D0%B8%D0%BD%D1%87%D0%B8#Kumyk",
+      "language": "kum"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt-native/Kumyk/бир": {
+      "url": "https://en.wiktionary.org/wiki/%D0%B1%D0%B8%D1%80#Kumyk",
+      "language": "kum"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_сёз",
+      "subject_role": "단어",
+      "attestation": [
+        "сёз",
+        "wikt-native/Kumyk",
+        {
+          "entry_language": "Kumyk",
+          "form": "*söŕ",
+          "language": "trk-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Kumyk/сёз": {
+          "url": "https://en.wiktionary.org/wiki/%D1%81%D1%91%D0%B7#Kumyk",
+          "language": "kum"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_тил",
+      "subject_role": "언어",
+      "attestation": [
+        "тил",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

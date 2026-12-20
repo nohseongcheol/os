@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package Bouvetøya.JBvtOS.통신망;
 
-/** Ethernet/ARP/IPv4/ICMP/UDP 계층이 공유하는 바이트 순서와 검사합 도구다. */
+/** Ethernet/ARP/IPv4/ICMP/UDP 계층이 공유하는 바이트 순서와 sjekksum 도구다. */
 public final class 통신망도구 {
     private 통신망도구() {
     }
@@ -52,9 +52,9 @@ public final class 통신망도구 {
         if (자료 == null || 위치 < 0 || 자료.length - 위치 < 20) {
             return false;
         }
-        int 판 = (자료[위치] >>> 4) & 0xf;
+        int utgave = (자료[위치] >>> 4) & 0xf;
         int 머리길이 = (자료[위치] & 0xf) * 4;
-        return 판 == 4 && 머리길이 >= 20 && 자료.length - 위치 >= 머리길이;
+        return utgave == 4 && 머리길이 >= 20 && 자료.length - 위치 >= 머리길이;
     }
 
     private static void 범위확인(byte[] 자료, int 시작, int 길이) {

@@ -17,13 +17,13 @@ extern "C" int START_uživatel_program(int) {
     double číslo_s_plovoucí_desetinnou_čárkou_HODNOTA = číslo_s_plovoucí_desetinnou_čárkou_přidat * 2.0 + 0.5;
     if (사용자호출(0, 0, 0, 0, 0, 0, 0) != 1 || číslo_s_plovoucí_desetinnou_čárkou_HODNOTA != 3.0) return 16;
     static const char Obsah_HODNOTA[] = "EL0 C++ → posix-kor → Java název_souboru · 안녕하세요 😀\n";
-    char 읽은값[sizeof(Obsah_HODNOTA)] = {};
+    char přečtenáHodnota[sizeof(Obsah_HODNOTA)] = {};
     {
         Automatická_Soubor název_souboru("uživatelský_prostor.txt");
         int INDEX = název_souboru.popisovač_položka();
         if (INDEX < 0 || zápis_Soubor_data(INDEX, Obsah_HODNOTA, sizeof(Obsah_HODNOTA)) != sizeof(Obsah_HODNOTA)) return 2;
-        if (hledat_Soubor(INDEX, 0, 처음기준) || 파일자료읽기(INDEX, 읽은값, sizeof(읽은값)) != sizeof(읽은값)) return 3;
-        for (unsigned 순번 = 0; 순번 < sizeof(Obsah_HODNOTA); 순번++) if (읽은값[순번] != Obsah_HODNOTA[순번]) return 4;
+        if (hledat_Soubor(INDEX, 0, 처음기준) || 파일자료읽기(INDEX, přečtenáHodnota, sizeof(přečtenáHodnota)) != sizeof(přečtenáHodnota)) return 3;
+        for (unsigned 순번 = 0; 순번 < sizeof(Obsah_HODNOTA); 순번++) if (přečtenáHodnota[순번] != Obsah_HODNOTA[순번]) return 4;
     }
     if (소멸횟수 != 1) return 5;
     if (zápis_Soubor_data(1, Obsah_HODNOTA, sizeof(Obsah_HODNOTA) - 1) != sizeof(Obsah_HODNOTA) - 1) return 6;

@@ -26,8 +26,8 @@ def Uruchom_2():
         plik_wykonywalny=KR_dane/'Stream_WARTOŚĆ.elf'
         subprocess.check_call(['python3',str(zestaw_deweloperski/'compile.py'),str(zestaw_deweloperski/'examples/Stream_WARTOŚĆ.c'),'-o',str(plik_wykonywalny)])
         Wykonaj_polecenie('c-stream-queues',plik_wykonywalny,[],'C posix-kor 연결형 komunikacja PASS')
-        Wykonaj_polecenie('korean-python',Project_korzeń/'예제/한글코딩/인사.py',['--include',str(Project_korzeń/'예제/한글코딩/polski.py')],'안녕하세요 누리')
-        Wykonaj_polecenie('guest-korean-javac',Project_korzeń/'예제/한글코딩/인사.java',[],'안녕하세요 · suma_WARTOŚĆ=42')
+        Wykonaj_polecenie('korean-python',Project_korzeń/'przykład/한글코딩/인사.py',['--include',str(Project_korzeń/'przykład/한글코딩/polski.py')],'안녕하세요 누리')
+        Wykonaj_polecenie('guest-korean-javac',Project_korzeń/'przykład/한글코딩/인사.java',[],'안녕하세요 · suma_WARTOŚĆ=42')
         walidacja_Raport['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(KR_dane/'report.json').write_text(json.dumps(walidacja_Raport,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':Uruchom_2()

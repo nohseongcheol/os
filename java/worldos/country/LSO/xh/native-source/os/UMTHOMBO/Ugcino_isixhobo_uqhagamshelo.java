@@ -54,10 +54,10 @@ public final class Ugcino_isixhobo_uqhagamshelo {
         isixhobo_ixabiso.입출력바이트쓰기(0x1f7, 0xe7); 잠깐기다리기();
         return 준비기다리기(false);
     }
-    static int ingcaciso_yegama_inani_elipheleleyo(int 위치) {
-        return icandelo_iingcombolo[위치] | icandelo_iingcombolo[위치 + 1] << 8 | icandelo_iingcombolo[위치 + 2] << 16 | icandelo_iingcombolo[위치 + 3] << 24;
+    static int ingcaciso_yegama_inani_elipheleleyo(int Indawo) {
+        return icandelo_iingcombolo[Indawo] | icandelo_iingcombolo[Indawo + 1] << 8 | icandelo_iingcombolo[Indawo + 2] << 16 | icandelo_iingcombolo[Indawo + 3] << 24;
     }
-    static void bhala_inani_elipheleleyo_ixabiso(int 위치, int ixabiso) {
-        for (int indeksa = 0; indeksa < 4; indeksa++) icandelo_iingcombolo[위치 + indeksa] = (ixabiso >>> (indeksa * 8)) & 255;
+    static void bhala_inani_elipheleleyo_ixabiso(int Indawo, int ixabiso) {
+        for (int indeksa = 0; indeksa < 4; indeksa++) icandelo_iingcombolo[Indawo + indeksa] = (ixabiso >>> (indeksa * 8)) & 255;
     }
 }

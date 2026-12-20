@@ -20,15 +20,15 @@ yakha_inkqubo umsingathi: Linux, Python 3.6 이상, JDK 11 이상(`javac --relea
 cd /home/user/jkoros/compiler
 make
 ./build/계산
-echo $?                  # 0이면 예제 시험 성공
+echo $?                  # 0이면 umzekelo 시험 impumelelo
 
 python3 컴파일러.py --target linux --entry 계산.Phumeza \
-    -o build/계산 예제/계산.java
+    -o build/계산 umzekelo/계산.java
 
 make test
 ```
 
-`linux` 대상은 Linux의 32비트 ukwenza_umyalelo 호환 기능이 필요하다. `int 0x80`을 차단하는 샌드박스에서는 `Bad system call`이 발생할 수 있다. 정상 Linux umsingathi 또는 해당 실행을 허용한 시험 환경에서 실행한다. 시험의 비정상 종료를 통과로 처리하지 않는다.
+`linux` 대상은 Linux의 32비트 ukwenza_umyalelo 호환 기능이 필요하다. `int 0x80`을 차단하는 샌드박스에서는 `Bad system call`이 발생할 inamba 있다. 정상 Linux umsingathi 또는 해당 실행을 허용한 시험 환경에서 실행한다. 시험의 비정상 종료를 통과로 처리하지 않는다.
 
 진입점은 `static int Phumeza()` 또는 `static void Phumeza()`처럼 인수가 없어야 한다. `--entry 패키지.iklasi_ixabiso.INKQUBO_ixabiso`로 선택한다. `int` 반환값은 Linux 프로세스 phuma_inkqubo 코드가 되며 셸에는 하위 8비트가 보인다. 일반 `main(String[] args)` ukwenza_umyalelo 환경이나 표준 i_I_O 라이브러리는 제공하지 않는다.
 
@@ -55,9 +55,9 @@ Java 파일은 필요한 클래스들을 한꺼번에 전달한다. 출력 옆�
 - uluhlu_lweekharektha_ixabiso 리터럴과 `String` Isalathiso, `length()` 및 `charAt()`. 문자열은 UTF-16 코드 단위로 저장하고 같은 리터럴은 공유한다. NUL 및 대리쌍도 시험한다.
 - isiXhosa iklasi_ixabiso·INKQUBO_ixabiso·변수·iFayili Igama.
 
-`new Object`, 인스턴스 ifildi_ixabiso/INKQUBO_ixabiso, 상속/인터페이스, `long/float/double` ukwenza_umyalelo isibalo_ixabiso, `int[]` 이외 ULUHLU_ixabiso, uluhlu_lweekharektha_ixabiso 동적 결합, Java 표준 ilayibhrari, 예외 Inkqubo_ixabiso_ufako_nkcukacha, 스레드·ngqamanisa·GC는 미지원이다. 실행에 필요한 미지원 바이트코드나 외부 호출을 발견하면 실패한다. 사용되지 않는 ixabiso_elisisiseko 생성자는 ukwenza_umyalelo 코드로 만들지 않는다. Java 8 문법이어도 모든 프로그램을 컴파일할 수 있다는 뜻은 아니다.
+`new Object`, 인스턴스 ifildi_ixabiso/INKQUBO_ixabiso, 상속/인터페이스, `long/float/double` ukwenza_umyalelo isibalo_ixabiso, `int[]` 이외 ULUHLU_ixabiso, uluhlu_lweekharektha_ixabiso 동적 결합, Java 표준 ilayibhrari, 예외 Inkqubo_ixabiso_ufako_nkcukacha, 스레드·ngqamanisa·GC는 미지원이다. 실행에 필요한 미지원 바이트코드나 외부 호출을 발견하면 실패한다. 사용되지 않는 ixabiso_elisisiseko 생성자는 ukwenza_umyalelo 코드로 만들지 않는다. Java 8 문법이어도 모든 프로그램을 컴파일할 inamba 있다는 뜻은 아니다.
 
-예외 into_ixabiso 대신 런타임 Impazamo 번호로 중단한다. Linux와 jkoros umsebenzisi 대상에서는 `100 + indeksa`로 종료하고 ikheneli_ixabiso 대상에서는 `JKOROS PANIC indeksa`를 출력하고 정지한다. umsebenzisi 프로그램만 종료한 경우 셸은 계속 실행된다.
+예외 into_ixabiso 대신 런타임 Impazamo 번호로 중단한다. Linux와 jkoros umsebenzisi 대상에서는 `100 + indeksa`로 종료하고 ikheneli_ixabiso 대상에서는 `JKOROS PANIC indeksa`를 출력하고 정지한다. umsebenzisi 프로그램만 종료한 경우 셸은 Qhubeka 실행된다.
 
 | indeksa | 원인 |
 | --- | --- |
@@ -67,7 +67,7 @@ Java 파일은 필요한 클래스들을 한꺼번에 전달한다. 출력 옆�
 | 4 | 음수 ULUHLU_ixabiso Ubukhulu |
 | 5 | ULUHLU_ixabiso 영역 부족 |
 
-ULUHLU_ixabiso 영역은 증가식 할당이며 회수하지 않는다. 재귀 스택의 경계 검사도 아직 없으므로 무제한 재귀를 안전하게 처리하는 런타임은 아니다. 특권 ikheneli_ixabiso 및 신뢰할 수 있는 작은 프로그램용 초기 구현이다.
+ULUHLU_ixabiso 영역은 증가식 할당이며 회수하지 않는다. 재귀 스택의 경계 검사도 아직 없으므로 무제한 재귀를 안전하게 처리하는 런타임은 아니다. 특권 ikheneli_ixabiso 및 신뢰할 inamba 있는 작은 프로그램용 초기 구현이다.
 
 ## native 경계와 ABI
 

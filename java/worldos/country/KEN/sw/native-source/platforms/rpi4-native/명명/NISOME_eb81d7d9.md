@@ -1,7 +1,7 @@
 # 자체 커널과 번역기의 한국어 Jina
 
 대상은 `platforms/rpi4-native`의 자체 Java kiini_thamani_0611a8a8, mtumiaji JVM, C mashine UNGANISHA,
-TCP/UDP·FTP, C 번역기 이식부, MicroPython 이식부, jenga_mfumo·tekeleza_amri·시험 도구다.
+TCP/UDP·FTP, C 번역기 이식부, MicroPython 이식부, jenga_mfumo·tekeleza_amri·Majaribio 도구다.
 `golang/worldos/나라/KOR/chanzo`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
 x86 Java 커널과 공용 x86·ARM64 미리 번역기의 자체 선언도 명명 검사에 포함한다.
 Linux 실행판의 mwenyeji Zana, OpenJDK 보조 Zana 및 외부 배포 chanzo_mti 전체를
@@ -11,7 +11,7 @@ Linux 실행판의 mwenyeji Zana, OpenJDK 보조 Zana 및 외부 배포 chanzo_m
 
 - 명사는 자료의 역할을 나타낸다: `faili_kishiko`, `kompyuta_rika_namba_ya_kituo`, `동적기억공간`, `kibodi`.
 - 함수는 행위를 나타낸다: `읽기`, `andika`, `unda`, `funga`, `망주소묶기`, `endesha_programu`.
-- TCP의 이어진 baiti_thamani 흐름과 UDP의 경계 있는 자료를 `muunganisho`와 `전문통로`로 구별한다.
+- TCP의 이어진 baiti_thamani 흐름과 UDP의 mpaka 있는 자료를 `muunganisho`와 `전문통로`로 구별한다.
 - 짧은 영어 변수도 쓰임에 따라 `urefu_thamani`, `자료위치`, `색인`, `반환값`으로 풀어 쓴다.
   순번·임시 산술값처럼 여러 역할에 재사용되는 변수는 `순번`, `첫째값`, `둘째값`으로 구별한다.
 - 이름이 같아도 외부 구조체의 필드와 자체 변수는 별도로 분석한다.
@@ -44,12 +44,12 @@ Linux 실행판의 mwenyeji Zana, OpenJDK 보조 Zana 및 외부 배포 chanzo_m
 | 구현 | 한국어 njia |
 |---|---|
 | kiini_thamani_0611a8a8·sheli·faili tabaka_thamani | `chanzo/*.java` |
-| mtumiaji JVM | `mtumiaji/자바/자바가상기계.java` |
+| mtumiaji JVM | `mtumiaji/Java/자바가상기계.java` |
 | ARM64 mashine UNGANISHA | `mashine/*.c`, `부팅/` |
 | TCP·UDP·FTP | `Mtandao_Mpororo/Mtandao_Mpororo.c`, `Mtandao_Mpororo/faili_hamisha.c` |
 | C 번역기 이식 | `시언어번역기/` |
 | MicroPython 이식 | `파이썬연결/` |
-| jenga_mfumo·tekeleza_amri·시험 | `Zana/`, `unda_ingizo.mk` |
+| jenga_mfumo·tekeleza_amri·Majaribio | `Zana/`, `unda_ingizo.mk` |
 | Java mtumiaji API | `한국어자바/한국어/자체/` |
 
 [파일이름대응.tsv](파일이름대응.tsv), [자바이름대응.tsv](자바이름대응.tsv),
@@ -86,7 +86,7 @@ Python의 `__init__`, `setUp`, `handle`, 표준 moduli_thamani sifa_thamani, 명
 cd /home/user/jkoros/platforms/rpi4-native
 python3 Zana/명명검사.py
 make jenga_mfumo
-make 시험
+make Majaribio
 make test-examples test-ftp test-elf
 python3 Zana/tekeleza_amri.py --desktop --network
 ```
@@ -138,7 +138,7 @@ ASCII 파일명과 Python의 영어 tamko 위치를 기록한다.
 기존 호환 진입점에는 영어 이름이 남아 있다. 따라서 전체 저장소가
 예약어 외 100% 한국어라고 판정하지 않는다.
 `Zana/명명검사.py --시언어`는 Amilifu ARM64 소스의 tamko, C 의미 분석,
-x86 Java 커널과 공용 번역기의 자체 tamko, Java 예제 전체 kitambulishi_thamani,
+x86 Java 커널과 공용 번역기의 자체 tamko, Java mifano 전체 kitambulishi_thamani,
 ARM64 Python 예제와 직접 GUI/가닥에 표준 래퍼가 없는지를 별도로 검사한다.
 
 ## 현재 기능을 기준으로 보완한 Jina
@@ -164,7 +164,7 @@ faili 이름은 주된 기능을 나타내고, KITENDAKAZI_thamani 이름은 행
 추가로 보존한 C·POSIX/lwIP/libassh 이름의 이유는
 [규격이름근거.json](규격이름근거.json)에 기록한다.
 `시언어번역기/번역기.c`는 TinyCC 외부 원문을 포함하는 UNGANISHA 파일로 자체 선언이 없어서
-C 자체 tamko 분석에서는 제외한다. halisi_data kiini_thamani_0611a8a8 빌드에서는 계속 컴파일한다.
+C 자체 tamko 분석에서는 제외한다. halisi_data kiini_thamani_0611a8a8 빌드에서는 Endelea 컴파일한다.
 
 ### 말의 뿌리와 새로운 복합 Jina
 
@@ -189,6 +189,6 @@ kamusi 근거는 국립국어원 한국어기초사전의
 tungo_thamani, C 표준 KITENDAKAZI_thamani, `java_entry` 같은 공개 UNGANISHA 이름은 바꾸지 않는다.
 
 셸의 사용법·문법 kosa·faili 및 kumbukumbu_thamani_603669bd 공간 안내도 한국어로 보완했다.
-`READY`, `PASS`, `HEX BEGIN`처럼 시험·faili hamisha_thamani_630ba093 도구가 읽는 표식,
+`READY`, `PASS`, `HEX BEGIN`처럼 Majaribio·faili hamisha_thamani_630ba093 도구가 읽는 표식,
 명령행 옵션과 기존 agizo_thamani, JVM tabaka_thamani_55654bf1 Jina·faili umbiza_thamani·kifaa_thamani 이름은 호환 표기로 남는다.
 x86 VGA 문자 화면은 한글을 표시하지 못하므로 한국어 문구는 UTF-8 직렬 단말에서 확인한다.

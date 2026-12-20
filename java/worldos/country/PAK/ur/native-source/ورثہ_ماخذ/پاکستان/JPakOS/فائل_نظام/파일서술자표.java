@@ -52,7 +52,7 @@ public final class 파일서술자표 {
         return 읽을크기;
     }
 
-    public int منتقل_کریں_پوزیشن_ٹھیک_کریں(int اشاریہ, int 거리, int عکس_ڈالنا_روٹ) {
+    public int منتقل_کریں_پوزیشن_ٹھیک_کریں(int اشاریہ, int دُوری, int عکس_ڈالنا_روٹ) {
         서술자 اندراج_قدر = 서술자들.get(Integer.valueOf(اشاریہ));
         if (اندراج_قدر == null) {
             return -9;
@@ -67,7 +67,7 @@ public final class 파일서술자표 {
         } else {
             return -22;
         }
-        int 새위치 = پس_منظر_قدر + 거리;
+        int 새위치 = پس_منظر_قدر + دُوری;
         if (새위치 < 0) {
             return -22;
         }

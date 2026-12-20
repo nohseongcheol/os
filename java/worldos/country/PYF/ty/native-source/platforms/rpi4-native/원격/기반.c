@@ -47,10 +47,10 @@ unsigned long strtoul(const char *말, char **끝, int 밑) {
     const char *처음=말;
     for(;;말++) {
         unsigned 글자=(unsigned char)*말;
-        unsigned 수=글자>='0'&&글자<='9'?글자-'0':글자>='a'&&글자<='z'?글자-'a'+10:글자>='A'&&글자<='Z'?글자-'A'+10:36;
-        if(수>=(unsigned)밑)break;
-        if(값>(~0ul-수)/(unsigned)밑)넘침=1;
-        if(!넘침)값=값*(unsigned)밑+수;
+        unsigned nūmera=글자>='0'&&글자<='9'?글자-'0':글자>='a'&&글자<='z'?글자-'a'+10:글자>='A'&&글자<='Z'?글자-'A'+10:36;
+        if(nūmera>=(unsigned)밑)break;
+        if(값>(~0ul-nūmera)/(unsigned)밑)넘침=1;
+        if(!넘침)값=값*(unsigned)밑+nūmera;
     }
     if(끝)*끝=(char*)(말==처음?원문:말);
     return 넘침?~0ul:음수?0ul-값:값;
@@ -76,7 +76,7 @@ int 원격난수(unsigned char *목적,unsigned 길이){
     }
     if(씨앗상태==2){while(길이){unsigned char 다음[32],입력[33];memcpy(입력,모의씨앗,32);입력[32]=0;원격요약(입력,33,다음);
         입력[32]=1;원격요약(입력,33,모의씨앗);memset(입력,0,33);
-        unsigned 수=길이<32?길이:32;memcpy(목적,다음,수);memset(다음,0,32);목적+=수;길이-=수;}return 0;}
+        unsigned nūmera=길이<32?길이:32;memcpy(목적,다음,nūmera);memset(다음,0,32);목적+=nūmera;길이-=nūmera;}return 0;}
     uintptr_t 제한=보드밀리초()+1000;
     while(길이){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>제한)return -1;
         if(!(난수저장기(0x24)&255))continue;uint32_t 값=난수저장기(0x20);

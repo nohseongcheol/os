@@ -72,11 +72,11 @@ def ଚଳାନ୍ତୁ():
             ଖୋଳ('echo recovered | wc -c','10\n')
             ଖୋଳ("python -c 'import jkoros; print(jkoros.read("+'"/작업/ଅନୁପ୍ରୟୋଗ_f5044b9b.txt"'+"))'",'456','exit 0')
             ଖୋଳ('cd /; javac Hello.java','Compiled:','exit 0')
-            ଖୋଳ('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in ଫାଇଲ('/작업/자바.txt')
+            ଖୋଳ('java Hello > /작업/ଜାଭା.txt'); assert '안녕하세요'.encode() in ଫାଇଲ('/작업/ଜାଭା.txt')
             ଖୋଳ('cd 작업; echo "echo script > 실행결과" > ନିର୍ଦ୍ଦେଶ.sh; echo "false || echo recovered >> 실행결과" >> ନିର୍ଦ୍ଦେଶ.sh; sh ନିର୍ଦ୍ଦେଶ.sh')
             assert ଫାଇଲ('실행결과')==b'script\nrecovered\n'
             ଖୋଳ('rm 실행결과; echo "exit 7" > ପ୍ରସ୍ଥାନ_ଅନୁପ୍ରୟୋଗ.sh; sh ପ୍ରସ୍ଥାନ_ଅନୁପ୍ରୟୋଗ.sh; echo $?','7\n')
-            ଖୋଳ('rm ପ୍ରସ୍ଥାନ_ଅନୁପ୍ରୟୋଗ.sh ନିର୍ଦ୍ଦେଶ.sh ଅନୁପ୍ରୟୋଗ_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            ଖୋଳ('rm ପ୍ରସ୍ଥାନ_ଅନୁପ୍ରୟୋଗ.sh ନିର୍ଦ୍ଦେଶ.sh ଅନୁପ୍ରୟୋଗ_f5044b9b.txt ଜାଭା.txt 인사.txt; cd /; rmdir 작업')
             ବୈଧକରଣ_ରିପୋର୍ଟ['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             ଖୋଳ('echo history-proof','history-proof')
             ମାପ=ପଠାନ୍ତୁ(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert ମାପ.count('history-proof')>=2, ମାପ

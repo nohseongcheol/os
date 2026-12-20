@@ -7,8 +7,8 @@ public final class detyrë_status_segment {
     private int 영번쌓임주소;
     private int 입출력허용표위치 = 104;
 
-    public void 특권쌓임공간설정(int 조각, int email) {
-        영번쌓임조각 = 조각;
+    public void 특권쌓임공간설정(int thyez, int email) {
+        영번쌓임조각 = thyez;
         영번쌓임주소 = email;
     }
 

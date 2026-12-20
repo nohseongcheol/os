@@ -48,8 +48,8 @@ def qonaq_fayl(maşın, slot_VALUE, Böyüklük, Cığır):
     raise AssertionError('guest file export failed')
 
 
-def 실행시험(종류):
-    maşın = virtual_maşın(yerinə_qoymaq / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, Şəbəkə_VALUE=False)
+def 실행시험(tip):
+    maşın = virtual_maşın(yerinə_qoymaq / ('build/kernel.elf' if tip == 'elf' else 'build/kernel.iso'), tip, Şəbəkə_VALUE=False)
     ölçü = {}
     try:
         maşın.Əmr('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
@@ -98,8 +98,8 @@ def 실행시험(종류):
         maşın.Əmr('javac Calc.java', ['Compiled: Calc.class', 'Exit: 0'])
         기대 = ['720', '21', '0', 'true', 'false', 'true', '-2147483648', 'guest', '5', '2',
                 'sum=21', '12xfalse', 'logic=true', 'b', 'letter=b', '20']
-        출력 = maşın.Əmr('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
-        ölçü['guest_output'] = 출력
+        çıxış = maşın.Əmr('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
+        ölçü['guest_output'] = çıxış
         daxiletmə_Siyahı = maşın.Əmr('ls', ['Calc.class'])
         Böyüklük = int(re.search(r'Calc\.class\s+(\d+) bytes', daxiletmə_Siyahı).group(1))
         with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as kataloq_VALUE:
@@ -157,7 +157,7 @@ def 실행시험(종류):
         maşın.Əmr('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in maşın.LOG_yaz.decode('utf-8', 'replace')
         ölçü['serial'] = maşın.LOG_yaz.decode('utf-8', 'replace')
-        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
+        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(tip))
         return ölçü
     finally:
         maşın.Bağla()
@@ -178,15 +178,15 @@ def 주코드(verilənlər):
         return VALUE
     문자들 = {}
     for 수 in range(1, 짧()):
-        종류 = verilənlər[yerinə_qoymaq_VALUE]
+        tip = verilənlər[yerinə_qoymaq_VALUE]
         yerinə_qoymaq_VALUE += 1
-        if 종류 == 1:
+        if tip == 1:
             uzunluq_VALUE = 짧()
             문자들[수] = verilənlər[yerinə_qoymaq_VALUE:yerinə_qoymaq_VALUE + uzunluq_VALUE]
             yerinə_qoymaq_VALUE += uzunluq_VALUE
-        elif 종류 in (7, 8): yerinə_qoymaq_VALUE += 2
-        elif 종류 in (3, 9, 10, 12): yerinə_qoymaq_VALUE += 4
-        else: raise AssertionError(종류)
+        elif tip in (7, 8): yerinə_qoymaq_VALUE += 2
+        elif tip in (3, 9, 10, 12): yerinə_qoymaq_VALUE += 4
+        else: raise AssertionError(tip)
     yerinə_qoymaq_VALUE += 6
     element_COUNT = 짧()
     yerinə_qoymaq_VALUE += element_COUNT * 2
@@ -259,6 +259,6 @@ if __name__ == '__main__':
     parselləmək_VALUE = argparse.ArgumentParser()
     parselləmək_VALUE.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
     인수 = parselləmək_VALUE.parse_args()
-    ölçü = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
+    ölçü = {tip: 실행시험(tip) for tip in (('elf', 'iso') if 인수.boot == 'both' else (인수.boot,))}
     ölçü['import'] = 적재시험()
     (yerinə_qoymaq / 'build/자바시험.json').write_text(json.dumps(ölçü, ensure_ascii=False, indent=2) + '\n')

@@ -9,7 +9,7 @@ import subprocess
 import tempfile
 from بنية_مستخدم_مساحة import فتح_مستخدم_مساحة
 from بنية_شبكة import فتح_شبكة_48d29d6d
-from 예제빌드 import 예제만들기
+from بناء_الأمثلة import إنشاء_الأمثلة
 from بنية_بعيد import فتح_بعيد
 
 يعرض_جذر = Path(__file__).resolve().parents[1]
@@ -18,58 +18,58 @@ from بنية_بعيد import فتح_بعيد
 
 
 def ينفذ_أمر(وسيطة_صفيف):
-    subprocess.check_call([str(첫째값) for 첫째값 in وسيطة_صفيف], cwd=str(يعرض_جذر))
+    subprocess.check_call([str(القيمة_الأولى) for القيمة_الأولى in وسيطة_صفيف], cwd=str(يعرض_جذر))
 
 
 def تشغيل():
     بنية_مسار.mkdir(exist_ok=True)
     الرمز_البريدي_محول_برمجي = os.environ.get('ARM64_CC', 'clang')
-    시플플번역기 = os.environ.get('ARM64_CXX', 'clang++')
+    مترجم_Cpp = os.environ.get('ARM64_CXX', 'clang++')
     برنامج_ربط_أداة = os.environ.get('ARM64_LD', 'aarch64-linux-gnu-ld')
     عنصر_ملف_محوّل = os.environ.get('ARM64_OBJCOPY', 'aarch64-linux-gnu-objcopy')
     أرشيف_أداة = os.environ.get('ARM64_AR', 'aarch64-linux-gnu-ar')
-    for أدوات in ('javac', الرمز_البريدي_محول_برمجي, 시플플번역기, برنامج_ربط_أداة, عنصر_ملف_محوّل, أرشيف_أداة):
+    for أدوات in ('javac', الرمز_البريدي_محول_برمجي, مترجم_Cpp, برنامج_ربط_أداة, عنصر_ملف_محوّل, أرشيف_أداة):
         if not shutil.which(أدوات):
             raise SystemExit('필요한 بنية_نظام أدوات 없음: ' + أدوات)
     خط_معلومات = json.loads((يعرض_جذر / 'vendor/terminal-font.json').read_text())
     خط_بيانات = (يعرض_جذر / 'vendor/terminal-font.bin').read_bytes()
     if len(خط_بيانات) != 65616 * 32 or hashlib.sha256(خط_بيانات).hexdigest() != خط_معلومات['sha256']:
         raise SystemExit('طرفية خط_قيمة حجم/SHA256 불일치')
-    تصدير_جدول = {'jshell_interactive': '셸입출력.أنظمة_المعلومات_تفاعلي', 'jshell_output': '셸입출력.مخرجات', 'jshell_input': '셸입출력.إدخال_قيمة', 'java_task': 'نواة.작업', 'jfs_path_start': 'ذاكرة_الملفات.مسار_بدء',
+    تصدير_جدول = {'jshell_interactive': 'دخل_الصدفة_وخرجها.أنظمة_المعلومات_تفاعلي', 'jshell_output': 'دخل_الصدفة_وخرجها.مخرجات', 'jshell_input': 'دخل_الصدفة_وخرجها.إدخال_قيمة', 'java_task': 'نواة.تنفيذ_المهمة', 'jfs_path_start': 'ذاكرة_الملفات.مسار_بدء',
                'jfs_path_byte': 'ذاكرة_الملفات.مسار_بايت', 'jfs_open': 'ذاكرة_الملفات.فتح',
                'jfs_read': 'ذاكرة_الملفات.قراءة', 'jfs_write': 'ذاكرة_الملفات.كتابة',
                'jfs_seek': 'ذاكرة_الملفات.يبحث_منصب', 'jfs_close': 'ذاكرة_الملفات.إغلاق',
                'jfs_size': 'ذاكرة_الملفات.حجم', 'jfs_unlink': 'ذاكرة_الملفات.مسح_إدخال',
-               'jfs_truncate': 'ذاكرة_الملفات.길이정하기'}
-    تصدير_جدول.update({'jfs_entry_count': 'ذاكرة_الملفات.파일한도', 'jfs_entry_length': 'ذاكرة_الملفات.공개이름길이', 'jfs_entry_byte': 'ذاكرة_الملفات.공개이름바이트', 'jfs_entry_size': 'ذاكرة_الملفات.공개파일크기'})
-    تصدير_جدول.update({'jdraw_prepare': 'تركيبالشاشة.إعداد', 'jdraw_width': 'تركيبالشاشة.너비얻기',
-        'jdraw_height': 'تركيبالشاشة.الحصول_على_ارتفاع', 'jdraw_count_low': 'تركيبالشاشة.기록아래얻기',
-        'jdraw_count_high': 'تركيبالشاشة.기록위얻기', 'jdraw_clip': 'تركيبالشاشة.يقص',
+               'jfs_truncate': 'ذاكرة_الملفات.ضبط_الطول'}
+    تصدير_جدول.update({'jfs_entry_count': 'ذاكرة_الملفات.حد_الملفات', 'jfs_entry_length': 'ذاكرة_الملفات.طول_الاسم_المصدر', 'jfs_entry_byte': 'ذاكرة_الملفات.بايت_الاسم_المصدر', 'jfs_entry_size': 'ذاكرة_الملفات.حجم_الملف_المصدر'})
+    تصدير_جدول.update({'jdraw_prepare': 'تركيبالشاشة.إعداد', 'jdraw_width': 'تركيبالشاشة.جلب_العرض',
+        'jdraw_height': 'تركيبالشاشة.الحصول_على_ارتفاع', 'jdraw_count_low': 'تركيبالشاشة.قراءة_النصف_الأدنى_للعداد',
+        'jdraw_count_high': 'تركيبالشاشة.قراءة_النصف_الأعلى_للعداد', 'jdraw_clip': 'تركيبالشاشة.يقص',
         'jdraw_clip_value': 'تركيبالشاشة.يقص_قيمة', 'jdraw_begin': 'تركيبالشاشة.تشغيل',
         'jdraw_end': 'تركيبالشاشة.إنهاء', 'jdraw_pixel': 'تركيبالشاشة.عنصر_صورة',
         'jdraw_rectangle': 'تركيبالشاشة.مستطيل_يملأ', 'jdraw_pointer': 'تركيبالشاشة.مؤشر'})
-    تصدير_جدول.update({'jfs_mkdir': 'ذاكرة_الملفات.فتح_دليل', 'jfs_rmdir': 'ذاكرة_الملفات.يزيل_دليل', 'jfs_kind': 'ذاكرة_الملفات.항목종류'})
+    تصدير_جدول.update({'jfs_mkdir': 'ذاكرة_الملفات.فتح_دليل', 'jfs_rmdir': 'ذاكرة_الملفات.يزيل_دليل', 'jfs_kind': 'ذاكرة_الملفات.نوع_المدخل'})
     تصدير_جدول.update({'jnet_socket': 'استرجاع_شبكة.فتح_إدخال', 'jnet_bind': 'استرجاع_شبكة.يربط_المشارك',
-        'jnet_put': 'استرجاع_شبكة.자료넣기', 'jnet_get': 'استرجاع_شبكة.يقرأ_بيانات', 'jnet_send': 'استرجاع_شبكة.يرسل',
+        'jnet_put': 'استرجاع_شبكة.إدراج_البيانات', 'jnet_get': 'استرجاع_شبكة.يقرأ_بيانات', 'jnet_send': 'استرجاع_شبكة.يرسل',
         'jnet_recv': 'استرجاع_شبكة.يستلم', 'jnet_port': 'استرجاع_شبكة.يقرأ_المشارك_منفذ', 'jnet_address': 'استرجاع_شبكة.يقرأ_عنوان',
         'jnet_peer': 'استرجاع_شبكة.مرسل_المشارك', 'jnet_close': 'استرجاع_شبكة.إغلاق'})
     تصدير_جدول.update({'jstream_create': 'بث_شبكة.فتح_إدخال', 'jstream_bind': 'بث_شبكة.يربط_المشارك', 'jstream_listen': 'بث_شبكة.انصات_المشارك', 'jstream_connect': 'بث_شبكة.اتصال', 'jstream_accept': 'بث_شبكة.قبول_صديق', 'jstream_read': 'بث_شبكة.قراءة', 'jstream_write': 'بث_شبكة.كتابة', 'jstream_port': 'بث_شبكة.يقرأ_المشارك_منفذ', 'jstream_peer': 'بث_شبكة.يقرأ_نظير_منفذ', 'jstream_close': 'بث_شبكة.إغلاق'})
     for رمز_قيمة in list(تصدير_جدول):
         if رمز_قيمة.startswith('jstream_') or رمز_قيمة.startswith('jnet_') and رمز_قيمة not in ('jnet_put', 'jnet_get'):
             تصدير_جدول[رمز_قيمة.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = تصدير_جدول.pop(رمز_قيمة)
-    예제들 = ['public final class يُجمع { public static void إعداد() {']
-    for مسار in sorted((يعرض_جذر / '예제').iterdir()):
+    مدخلات_الأمثلة = ['public final class يُجمع { public static void إعداد() {']
+    for مسار in sorted((يعرض_جذر / 'مِثَال').iterdir()):
         if مسار.is_file():
-            예제들.append('مفسر_الأوامر.ثابت_ملف(%s, %s);' %
+            مدخلات_الأمثلة.append('مفسر_الأوامر.ثابت_ملف(%s, %s);' %
                 (json.dumps(مسار.name), json.dumps(مسار.read_text(encoding='utf-8'), ensure_ascii=True)))
-    (بنية_مسار / 'يُجمع.java').write_text('\n'.join(예제들 + ['}}']), encoding='utf-8')
-    예제만들기(يعرض_جذر, مستودع_جذر, ينفذ_أمر)
-    with tempfile.TemporaryDirectory(prefix='classes-', dir=str(بنية_مسار)) as 작업경로:
-        فئة_مسار = Path(작업경로)
+    (بنية_مسار / 'يُجمع.java').write_text('\n'.join(مدخلات_الأمثلة + ['}}']), encoding='utf-8')
+    إنشاء_الأمثلة(يعرض_جذر, مستودع_جذر, ينفذ_أمر)
+    with tempfile.TemporaryDirectory(prefix='classes-', dir=str(بنية_مسار)) as مسار_العمل:
+        فئة_مسار = Path(مسار_العمل)
         ينفذ_أمر(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
-             '-classpath', فئة_مسار, '-sourcepath', فئة_مسار, '-d', فئة_مسار] + sorted((يعرض_جذر / 'مصدر').glob('*.java')) + [بنية_مسار / 'يُجمع.java', بنية_مسار / '예제꾸러미.java'])
-        # ملف·셸·نافذة 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
-        وسيطة_صفيف = ['sh', مستودع_جذر / 'compiler/미리번역.sh', '--entry', 'نواة.تشغيل', '--heap-words', '1048576', '-o', بنية_مسار / 'kernel-java.c']
+             '-classpath', فئة_مسار, '-sourcepath', فئة_مسار, '-d', فئة_مسار] + sorted((يعرض_جذر / 'مصدر').glob('*.java')) + [بنية_مسار / 'يُجمع.java', بنية_مسار / 'حزمة_الأمثلة.java'])
+        # ملف·الصدفة·نافذة 세션·통신과 Java شَاشَة 합성 배열을 بناء_الكل 수용한다.
+        وسيطة_صفيف = ['sh', مستودع_جذر / 'compiler/الترجمة_المسبقة.sh', '--entry', 'نواة.تشغيل', '--heap-words', '1048576', '-o', بنية_مسار / 'kernel-java.c']
         for رمز_قيمة, أسلوب_إدخال in sorted(تصدير_جدول.items()):
             وسيطة_صفيف += ['--export', رمز_قيمة + '=' + أسلوب_إدخال]
         ينفذ_أمر(وسيطة_صفيف + sorted(فئة_مسار.glob('*.class')))
@@ -77,24 +77,24 @@ def تشغيل():
     تكوين_خدمة_النقل_الذكي_في_الخلفية = ['--target=aarch64-none-elf', '-mcpu=cortex-a72', '-mgeneral-regs-only',
              '-ffreestanding', '-fno-builtin', '-fno-stack-protector', '-fno-pic',
              '-fno-unwind-tables', '-fno-asynchronous-unwind-tables', '-O2']
-    포직스경로 = مستودع_جذر / 'posix-kor/arm64-native'
-    فتح_مستخدم_مساحة(يعرض_جذر, مستودع_جذر, الرمز_البريدي_محول_برمجي, 시플플번역기, برنامج_ربط_أداة, أرشيف_أداة, تكوين_خدمة_النقل_الذكي_في_الخلفية, ينفذ_أمر)
+    مسار_مصدر_POSIX = مستودع_جذر / 'posix-kor/arm64-native'
+    فتح_مستخدم_مساحة(يعرض_جذر, مستودع_جذر, الرمز_البريدي_محول_برمجي, مترجم_Cpp, برنامج_ربط_أداة, أرشيف_أداة, تكوين_خدمة_النقل_الذكي_في_الخلفية, ينفذ_أمر)
     شبكة = فتح_شبكة_48d29d6d(يعرض_جذر, الرمز_البريدي_محول_برمجي, أرشيف_أداة, تكوين_خدمة_النقل_الذكي_في_الخلفية, ينفذ_أمر)
     بعيد_يستخدم = فتح_بعيد(يعرض_جذر, الرمز_البريدي_محول_برمجي, أرشيف_أداة, تكوين_خدمة_النقل_الذكي_في_الخلفية, ينفذ_أمر)
-    포함인수 = ['-I', 포직스경로 / 'تصريحات', '-I', بنية_مسار]
-    빌드작업 = [(الرمز_البريدي_محول_برمجي, [], بنية_مسار / 'terminal-font.S', 'font.o'),
+    التضمينات = ['-I', مسار_مصدر_POSIX / 'تصريحات', '-I', بنية_مسار]
+    مهام_البناء = [(الرمز_البريدي_محول_برمجي, [], بنية_مسار / 'terminal-font.S', 'font.o'),
             (الرمز_البريدي_محول_برمجي, ['-std=c11', '-Wall', '-Wextra', '-Werror'], يعرض_جذر / 'جهاز/طرفية.c', 'terminal.o'),
             (الرمز_البريدي_محول_برمجي, ['-std=c11', '-Wall', '-Wextra', '-Werror'], يعرض_جذر / 'جهاز/عنصر_شاشة.c', 'widgets.o'),
             (الرمز_البريدي_محول_برمجي, ['-std=c11'], بنية_مسار / 'kernel-java.c', 'java.o'),
             (الرمز_البريدي_محول_برمجي, ['-std=c11', '-Wall', '-Wextra', '-Werror'], يعرض_جذر / 'جهاز/لوحة.c', 'board.o'),
-            (الرمز_البريدي_محول_برمجي, ['-std=c11', '-Wall', '-Wextra', '-Werror'], يعرض_جذر / 'جهاز/화면그림.c', 'drawing.o'),
+            (الرمز_البريدي_محول_برمجي, ['-std=c11', '-Wall', '-Wextra', '-Werror'], يعرض_جذر / 'جهاز/رسم_الشاشة_الحالي.c', 'drawing.o'),
             (الرمز_البريدي_محول_برمجي, ['-std=c11', '-Wall', '-Wextra', '-Werror'], يعرض_جذر / 'جهاز/فضاء_المستخدم.c', 'user.o'),
             (الرمز_البريدي_محول_برمجي, [], يعرض_جذر / 'إقلاع_الآلة/نقطة_الإدخال_قيمة.S', 'entry.o'),
-            (الرمز_البريدي_محول_برمجي, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 포직스경로 / 'اتصال.c', 'posix.o'),
-            (시플플번역기, ['-std=c++11', '-fno-exceptions', '-fno-rtti', '-Wall', '-Wextra', '-Werror'], يعرض_جذر / 'اختبارات/ملف_المكالمات.cpp', 'cpp.o')]
-    for محول_برمجي_أداة, 추가영역, 원본자료, الناتج in 빌드작업:
-        원본설정 = [ملف_إدخال_3d0c1245 for ملف_إدخال_3d0c1245 in تكوين_خدمة_النقل_الذكي_في_الخلفية if ملف_إدخال_3d0c1245 != '-mgeneral-regs-only'] if 원본자료.suffix == '.S' else تكوين_خدمة_النقل_الذكي_في_الخلفية
-        ينفذ_أمر([محول_برمجي_أداة] + 원본설정 + 추가영역 + 포함인수 + ['-c', 원본자료, '-o', بنية_مسار / الناتج])
+            (الرمز_البريدي_محول_برمجي, ['-std=c11', '-Wall', '-Wextra', '-Werror'], مسار_مصدر_POSIX / 'اتصال.c', 'posix.o'),
+            (مترجم_Cpp, ['-std=c++11', '-fno-exceptions', '-fno-rtti', '-Wall', '-Wextra', '-Werror'], يعرض_جذر / 'اختبارات/ملف_المكالمات.cpp', 'cpp.o')]
+    for محول_برمجي_أداة, منطقة_إضافية, البيانات_الأصلية, الناتج in مهام_البناء:
+        التهيئة_الأصلية = [ملف_إدخال_3d0c1245 for ملف_إدخال_3d0c1245 in تكوين_خدمة_النقل_الذكي_في_الخلفية if ملف_إدخال_3d0c1245 != '-mgeneral-regs-only'] if البيانات_الأصلية.suffix == '.S' else تكوين_خدمة_النقل_الذكي_في_الخلفية
+        ينفذ_أمر([محول_برمجي_أداة] + التهيئة_الأصلية + منطقة_إضافية + التضمينات + ['-c', البيانات_الأصلية, '-o', بنية_مسار / الناتج])
     ينفذ_أمر([أرشيف_أداة, 'rcs', بنية_مسار / 'libposix-kor-arm64.a', بنية_مسار / 'posix.o'])
     ينفذ_أمر([برنامج_ربط_أداة, '--gc-sections', '-T', يعرض_جذر / 'إقلاع_الآلة/تخطيط_الربط.ld', '-Map', بنية_مسار / 'kernel.map', '-o', بنية_مسار / 'kernel.elf'] +
         [بنية_مسار / اسم for اسم in ('entry.o', 'java.o', 'board.o', 'drawing.o', 'terminal.o', 'widgets.o', 'font.o', 'user.o', 'programs.o', 'cpp.o')] + ['--start-group', بنية_مسار / 'libposix-kor-arm64.a', شبكة, بعيد_يستخدم, بنية_مسار / 'remote/libassh.a', بنية_مسار / 'remote/libbearssl.a', '--end-group'])
@@ -137,7 +137,7 @@ def تشغيل():
     for اسم in ('kernel8.img', 'kernel.elf', 'libposix-kor-arm64.a', 'libposix-kor-user.a', 'user/demo.elf', 'user/fault.elf', 'user/network.elf', 'user/java-tools.elf', 'user/python.elf', 'user/vi.elf', 'user/cc.elf'):
         يُجمع_بيان['sha256'][اسم] = hashlib.sha256((بنية_مسار / اسم).read_bytes()).hexdigest()
     (بنية_مسار / 'build.json').write_text(json.dumps(يُجمع_بيان, indent=2) + '\n')
-    print('완료:', بنية_مسار / 'kernel8.img')
+    print('مكتمل:', بنية_مسار / 'kernel8.img')
 
 
 if __name__ == '__main__':

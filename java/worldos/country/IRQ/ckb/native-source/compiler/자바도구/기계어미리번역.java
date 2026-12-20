@@ -9,17 +9,17 @@ import java.util.regex.*;
 /** Java کلاس_نرخ 파일에서 독립 ARM64 커널용 C 원문을 만든다. جێدەر JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class وەرگێڕان_هەڵە extends RuntimeException {
-        وەرگێڕان_هەڵە(String 설명) { super(설명); }
+        وەرگێڕان_هەڵە(String وەسف) { super(وەسف); }
     }
     static final class دەیتا_خوێنەر {
         final byte[] دەیتا;
-        int 위치;
+        int شوێن;
         دەیتا_خوێنەر(byte[] 입력자료) { دەیتا = 입력자료; }
         byte[] 읽기(int درێژی_نرخ) {
-            if (درێژی_نرخ < 0 || درێژی_نرخ > دەیتا.length - 위치) throw new وەرگێڕان_هەڵە("잘린 کلاس_نرخ 또는 فەرمان دەیتا");
-            byte[] 결과 = Arrays.copyOfRange(دەیتا, 위치, 위치 + درێژی_نرخ); 위치 += درێژی_نرخ; return 결과;
+            if (درێژی_نرخ < 0 || درێژی_نرخ > دەیتا.length - شوێن) throw new وەرگێڕان_هەڵە("잘린 کلاس_نرخ 또는 فەرمان دەیتا");
+            byte[] ئەنجام = Arrays.copyOfRange(دەیتا, شوێن, شوێن + درێژی_نرخ); شوێن += درێژی_نرخ; return ئەنجام;
         }
-        int 한바이트() { if (위치 >= دەیتا.length) throw new وەرگێڕان_هەڵە("잘린 فەرمان دەیتا"); return دەیتا[위치++] & 255; }
+        int 한바이트() { if (شوێن >= دەیتا.length) throw new وەرگێڕان_هەڵە("잘린 فەرمان دەیتا"); return دەیتا[شوێن++] & 255; }
         int 두바이트() { return (한바이트() << 8) | 한바이트(); }
         int 네바이트() { return (두바이트() << 16) | 두바이트(); }
         int 부호한바이트() { return (byte) 한바이트(); }
@@ -78,7 +78,7 @@ public final class 기계어미리번역 {
             if (!کلاس_ناو(خوێنەر_نرخ.두바이트()).equals("java/lang/Object") || خوێنەر_نرخ.두바이트() != 0)
                 throw new وەرگێڕان_هەڵە(ناو + ": 상속 및 인터페이스 미지원");
             خانە_نرخ = 멤버읽기(خوێنەر_نرخ); کردار_نرخ = 멤버읽기(خوێنەر_نرخ); 속성읽기(خوێنەر_نرخ);
-            if (خوێنەر_نرخ.위치 != خوێنەر_نرخ.دەیتا.length) throw new وەرگێڕان_هەڵە("کلاس_نرخ 뒤에 남은 دەیتا");
+            if (خوێنەر_نرخ.شوێن != خوێنەر_نرخ.دەیتا.length) throw new وەرگێڕان_هەڵە("کلاس_نرخ 뒤에 남은 دەیتا");
         }
         String 문자(int پێرست) {
             if (پێرست < 1 || پێرست >= 상수종류.length || 상수종류[پێرست] != 1) throw new وەرگێڕان_هەڵە("문자 نەگۆڕ_نرخ پێرست هەڵە");
@@ -94,21 +94,21 @@ public final class 기계어미리번역 {
             return new ڕێگا_سەرچاوە(کلاس_ناو(جووت_کردن_نرخ[0]), 문자(ناو_جووت_کردن[0]), 문자(ناو_جووت_کردن[1]));
         }
         Map<String, byte[]> 속성읽기(دەیتا_خوێنەر خوێنەر_نرخ) {
-            Map<String, byte[]> 결과 = new LinkedHashMap<>();
+            Map<String, byte[]> ئەنجام = new LinkedHashMap<>();
             int 개수 = خوێنەر_نرخ.두바이트();
             for (int 순번 = 0; 순번 < 개수; 순번++) {
                 String تایبەتمەندی_ناو = 문자(خوێنەر_نرخ.두바이트()); byte[] نرخ = خوێنەر_نرخ.읽기(خوێنەر_نرخ.네바이트());
-                if (결과.put(تایبەتمەندی_ناو, نرخ) != null) throw new وەرگێڕان_هەڵە("겹친 تایبەتمەندی_نرخ: " + تایبەتمەندی_ناو);
+                if (ئەنجام.put(تایبەتمەندی_ناو, نرخ) != null) throw new وەرگێڕان_هەڵە("겹친 تایبەتمەندی_نرخ: " + تایبەتمەندی_ناو);
             }
-            return 결과;
+            return ئەنجام;
         }
         List<ئەندام_دەیتا> 멤버읽기(دەیتا_خوێنەر خوێنەر_نرخ) {
-            List<ئەندام_دەیتا> 결과 = new ArrayList<>(); int 개수 = خوێنەر_نرخ.두바이트();
+            List<ئەندام_دەیتا> ئەنجام = new ArrayList<>(); int 개수 = خوێنەر_نرخ.두바이트();
             for (int 순번 = 0; 순번 < 개수; 순번++) {
                 int دەسگەیشتن_تێنووسین = خوێنەر_نرخ.두바이트(); String ڕێگا_تێنووسین_ناو = 문자(خوێنەر_نرخ.두바이트()), 서술 = 문자(خوێنەر_نرخ.두바이트());
-                결과.add(new ئەندام_دەیتا(دەسگەیشتن_تێنووسین, ڕێگا_تێنووسین_ناو, 서술, 속성읽기(خوێنەر_نرخ)));
+                ئەنجام.add(new ئەندام_دەیتا(دەسگەیشتن_تێنووسین, ڕێگا_تێنووسین_ناو, 서술, 속성읽기(خوێنەر_نرخ)));
             }
-            return 결과;
+            return ئەنجام;
         }
     }
     static final class 함수형식 {
@@ -124,15 +124,15 @@ public final class 기계어미리번역 {
         }
     }
     static List<String> 형식읽기(String 서술) {
-        List<String> 결과 = new ArrayList<>();
+        List<String> ئەنجام = new ArrayList<>();
         String[] 허용형식 = {"Ljava/lang/String;", "[I", "I", "Z", "B", "C", "S", "V"};
-        for (int 위치 = 0; 위치 < 서술.length();) {
+        for (int شوێن = 0; شوێن < 서술.length();) {
             String بژاردە_نرخ = null;
-            for (String بیچم_نرخ : 허용형식) if (서술.startsWith(بیچم_نرخ, 위치)) { بژاردە_نرخ = بیچم_نرخ; break; }
+            for (String بیچم_نرخ : 허용형식) if (서술.startsWith(بیچم_نرخ, شوێن)) { بژاردە_نرخ = بیچم_نرخ; break; }
             if (بژاردە_نرخ == null) throw new وەرگێڕان_هەڵە("지원하지 않는 جۆری_دەیتا: " + 서술);
-            결과.add(بژاردە_نرخ); 위치 += بژاردە_نرخ.length();
+            ئەنجام.add(بژاردە_نرخ); شوێن += بژاردە_نرخ.length();
         }
-        return 결과;
+        return ئەنجام;
     }
     static String سیمبۆل(String 종류, String... 부분들) {
         try {
@@ -186,9 +186,9 @@ public final class 기계어미리번역 {
         return "static word " + سیمبۆل("method", سەرچاوە.부분들()) + "(" + (개수 == 0 ? "void" : String.join(", ", 인수들)) + ")";
     }
     void پشکنین_مەحەلی(int پێرست, int 지역변수수) { if (پێرست < 0 || پێرست >= 지역변수수) throw new وەرگێڕان_هەڵە("مەحەلی_داوێنە 변수 پێرست کلیپ هەڵە"); }
-    void 분기넣기(List<String> 출력, Set<Integer> لق_لیست, int 위치, int 이동량, String دۆخ) {
-        int جێمەبەست_نرخ = 위치 + 이동량; لق_لیست.add(جێمەبەست_نرخ);
-        출력.add((دۆخ == null ? "" : "if (" + دۆخ + ") ") + "goto b" + جێمەبەست_نرخ + ";");
+    void 분기넣기(List<String> دەرخستە, Set<Integer> لق_لیست, int شوێن, int 이동량, String دۆخ) {
+        int جێمەبەست_نرخ = شوێن + 이동량; لق_لیست.add(جێمەبەست_نرخ);
+        دەرخستە.add((دۆخ == null ? "" : "if (" + دۆخ + ") ") + "goto b" + جێمەبەست_نرخ + ";");
     }
     String 함수본문(ڕێگا_سەرچاوە کردار_نرخ, ئەندام_دەیتا دەیتا) {
         byte[] 본문자료 = دەیتا.تایبەتمەندی_نرخ.get("Code"); if (본문자료 == null) throw new وەرگێڕان_هەڵە("کردار_نرخ 몸체가 없음: " + کردار_نرخ.ناو);
@@ -197,95 +197,95 @@ public final class 기계어미리번역 {
         if (خوێنەر_نرخ.두바이트() != 0) throw new وەرگێڕان_هەڵە("try/catch/finally 미지원");
         함수형식 بیچم_نرخ = new 함수형식(کردار_نرخ.서술); if (지역변수수 < بیچم_نرخ.인수.size()) throw new وەرگێڕان_هەڵە("매개변수보다 적은 مەحەلی_داوێنە 변수");
         کلاس_دەیتا کلاس_نرخ = 클래스들.get(کردار_نرخ.خاوەن_نرخ);
-        List<String> 출력 = new ArrayList<>(); 출력.add(함수원형(کردار_نرخ) + " {");
-        출력.add("word s[" + Math.max(쌓임깊이, 1) + "], l[" + Math.max(지역변수수, 1) + "] = {0}, a,b,c,d; size_t sp = 0;");
-        for (int 순번 = 0; 순번 < بیچم_نرخ.인수.size(); 순번++) 출력.add("l[" + 순번 + "] = a" + 순번 + ";");
+        List<String> دەرخستە = new ArrayList<>(); دەرخستە.add(함수원형(کردار_نرخ) + " {");
+        دەرخستە.add("word s[" + Math.max(쌓임깊이, 1) + "], l[" + Math.max(지역변수수, 1) + "] = {0}, a,b,c,d; size_t sp = 0;");
+        for (int 순번 = 0; 순번 < بیچم_نرخ.인수.size(); 순번++) دەرخستە.add("l[" + 순번 + "] = a" + 순번 + ";");
         Set<Integer> 경계들 = new HashSet<>(), لق_لیست = new HashSet<>();
         String[] 비교들 = {"==", "!=", "<", ">=", ">", "<=", "==", "!="};
-        while (فەرمان_دەیتا.위치 < فەرمان_دەیتا.دەیتا.length) {
-            int 위치 = فەرمان_دەیتا.위치, فەرمان = فەرمان_دەیتا.한바이트(); 경계들.add(위치); 출력.add("b" + 위치 + ":;");
+        while (فەرمان_دەیتا.شوێن < فەرمان_دەیتا.دەیتا.length) {
+            int شوێن = فەرمان_دەیتا.شوێن, فەرمان = فەرمان_دەیتا.한바이트(); 경계들.add(شوێن); دەرخستە.add("b" + شوێن + ":;");
             if (فەرمان == 0) continue;
-            if (فەرمان == 1) 출력.add("PUSH(0);");
-            else if (فەرمان >= 2 && فەرمان <= 8) 출력.add("PUSH((uint32_t)(" + (فەرمان - 3) + "));");
-            else if (فەرمان == 16 || فەرمان == 17) 출력.add("PUSH((uint32_t)(" + (فەرمان == 16 ? فەرمان_دەیتا.부호한바이트() : فەرمان_دەیتا.부호두바이트()) + "));");
-            else if (فەرمان == 18 || فەرمان == 19) 출력.add("PUSH(" + نەگۆڕ_دەربڕین(کلاس_نرخ, فەرمان == 18 ? فەرمان_دەیتا.한바이트() : فەرمان_دەیتا.두바이트()) + ");");
+            if (فەرمان == 1) دەرخستە.add("PUSH(0);");
+            else if (فەرمان >= 2 && فەرمان <= 8) دەرخستە.add("PUSH((uint32_t)(" + (فەرمان - 3) + "));");
+            else if (فەرمان == 16 || فەرمان == 17) دەرخستە.add("PUSH((uint32_t)(" + (فەرمان == 16 ? فەرمان_دەیتا.부호한바이트() : فەرمان_دەیتا.부호두바이트()) + "));");
+            else if (فەرمان == 18 || فەرمان == 19) دەرخستە.add("PUSH(" + نەگۆڕ_دەربڕین(کلاس_نرخ, فەرمان == 18 ? فەرمان_دەیتا.한바이트() : فەرمان_دەیتا.두바이트()) + ");");
             else if (فەرمان == 21 || فەرمان == 25 || (فەرمان >= 26 && فەرمان <= 29) || (فەرمان >= 42 && فەرمان <= 45)) {
                 int پێرست = فەرمان == 21 || فەرمان == 25 ? فەرمان_دەیتا.한바이트() : فەرمان - (فەرمان <= 29 ? 26 : 42);
-                پشکنین_مەحەلی(پێرست, 지역변수수); 출력.add("PUSH(l[" + پێرست + "]);");
+                پشکنین_مەحەلی(پێرست, 지역변수수); دەرخستە.add("PUSH(l[" + پێرست + "]);");
             } else if (فەرمان == 54 || فەرمان == 58 || (فەرمان >= 59 && فەرمان <= 62) || (فەرمان >= 75 && فەرمان <= 78)) {
                 int پێرست = فەرمان == 54 || فەرمان == 58 ? فەرمان_دەیتا.한바이트() : فەرمان - (فەرمان <= 62 ? 59 : 75);
-                پشکنین_مەحەلی(پێرست, 지역변수수); 출력.add("l[" + پێرست + "] = POP();");
-            } else if (فەرمان == 46) 출력.add("b = POP(); a = POP(); PUSH(*checked(a,(int32_t)b));");
-            else if (فەرمان == 79) 출력.add("c = POP(); b = POP(); a = POP(); *checked(a,(int32_t)b) = (uint32_t)c;");
-            else if (فەرمان == 87 || فەرمان == 88) 출력.add(فەرمان == 87 ? "(void)POP();" : "(void)POP(); (void)POP();");
+                پشکنین_مەحەلی(پێرست, 지역변수수); دەرخستە.add("l[" + پێرست + "] = POP();");
+            } else if (فەرمان == 46) دەرخستە.add("b = POP(); a = POP(); PUSH(*checked(a,(int32_t)b));");
+            else if (فەرمان == 79) دەرخستە.add("c = POP(); b = POP(); a = POP(); *checked(a,(int32_t)b) = (uint32_t)c;");
+            else if (فەرمان == 87 || فەرمان == 88) دەرخستە.add(فەرمان == 87 ? "(void)POP();" : "(void)POP(); (void)POP();");
             else if (فەرمان >= 89 && فەرمان <= 95) {
                 int[] 개수들 = {1,2,3,2,3,4,2}; String[] ئۆردەر_لیست = {"aa","aba","acba","baba","bacba","badcba","ab"};
-                for (int 순번 = 0; 순번 < 개수들[فەرمان - 89]; 순번++) 출력.add("abcd".charAt(순번) + " = POP();");
-                for (char نرخ : ئۆردەر_لیست[فەرمان - 89].toCharArray()) 출력.add("PUSH(" + نرخ + ");");
+                for (int 순번 = 0; 순번 < 개수들[فەرمان - 89]; 순번++) دەرخستە.add("abcd".charAt(순번) + " = POP();");
+                for (char نرخ : ئۆردەر_لیست[فەرمان - 89].toCharArray()) دەرخستە.add("PUSH(" + نرخ + ");");
             } else if (فەرمان == 96 || فەرمان == 100 || فەرمان == 104 || فەرمان == 126 || فەرمان == 128 || فەرمان == 130) {
                 String کار_نرخ = فەرمان == 96 ? "+" : فەرمان == 100 ? "-" : فەرمان == 104 ? "*" : فەرمان == 126 ? "&" : فەرمان == 128 ? "|" : "^";
-                출력.add("b = POP(); a = POP(); PUSH((uint32_t)a " + کار_نرخ + " (uint32_t)b);");
-            } else if (فەرمان == 108 || فەرمان == 112) 출력.add("b = POP(); a = POP(); PUSH(divide(a,b," + (فەرمان == 112 ? 1 : 0) + "));");
-            else if (فەرمان == 116) 출력.add("a = POP(); PUSH(0u-(uint32_t)a);");
+                دەرخستە.add("b = POP(); a = POP(); PUSH((uint32_t)a " + کار_نرخ + " (uint32_t)b);");
+            } else if (فەرمان == 108 || فەرمان == 112) دەرخستە.add("b = POP(); a = POP(); PUSH(divide(a,b," + (فەرمان == 112 ? 1 : 0) + "));");
+            else if (فەرمان == 116) دەرخستە.add("a = POP(); PUSH(0u-(uint32_t)a);");
             else if (فەرمان == 120 || فەرمان == 122 || فەرمان == 124) {
-                출력.add("b = POP(); a = POP();"); 출력.add("PUSH(" + (فەرمان == 122 ? "arithmetic_shift(a,b)" : "(uint32_t)a " + (فەرمان == 120 ? "<<" : ">>") + " ((uint32_t)b & 31)") + ");");
+                دەرخستە.add("b = POP(); a = POP();"); دەرخستە.add("PUSH(" + (فەرمان == 122 ? "arithmetic_shift(a,b)" : "(uint32_t)a " + (فەرمان == 120 ? "<<" : ">>") + " ((uint32_t)b & 31)") + ");");
             } else if (فەرمان == 132) {
                 int پێرست = فەرمان_دەیتا.한바이트(), 증가량 = فەرمان_دەیتا.부호한바이트(); پشکنین_مەحەلی(پێرست, 지역변수수);
-                출력.add("l[" + پێرست + "] = (uint32_t)l[" + پێرست + "] + (uint32_t)(" + 증가량 + ");");
-            } else if (فەرمان >= 145 && فەرمان <= 147) 출력.add("a = POP(); PUSH((uint32_t)(" + (فەرمان == 145 ? "int8_t" : فەرمان == 146 ? "uint16_t" : "int16_t") + ")a);");
+                دەرخستە.add("l[" + پێرست + "] = (uint32_t)l[" + پێرست + "] + (uint32_t)(" + 증가량 + ");");
+            } else if (فەرمان >= 145 && فەرمان <= 147) دەرخستە.add("a = POP(); PUSH((uint32_t)(" + (فەرمان == 145 ? "int8_t" : فەرمان == 146 ? "uint16_t" : "int16_t") + ")a);");
             else if (فەرمان >= 153 && فەرمان <= 158) {
-                출력.add("a = POP();"); 분기넣기(출력, لق_لیست, 위치, فەرمان_دەیتا.부호두바이트(), "(int32_t)a " + 비교들[فەرمان - 153] + " 0");
+                دەرخستە.add("a = POP();"); 분기넣기(دەرخستە, لق_لیست, شوێن, فەرمان_دەیتا.부호두바이트(), "(int32_t)a " + 비교들[فەرمان - 153] + " 0");
             } else if (فەرمان >= 159 && فەرمان <= 166) {
-                출력.add("b = POP(); a = POP();"); 분기넣기(출력, لق_لیست, 위치, فەرمان_دەیتا.부호두바이트(), فەرمان >= 165 ? "a " + 비교들[فەرمان - 159] + " b" : "(int32_t)a " + 비교들[فەرمان - 159] + " (int32_t)b");
-            } else if (فەرمان == 167 || فەرمان == 200) 분기넣기(출력, لق_لیست, 위치, فەرمان == 167 ? فەرمان_دەیتا.부호두바이트() : فەرمان_دەیتا.네바이트(), null);
+                دەرخستە.add("b = POP(); a = POP();"); 분기넣기(دەرخستە, لق_لیست, شوێن, فەرمان_دەیتا.부호두바이트(), فەرمان >= 165 ? "a " + 비교들[فەرمان - 159] + " b" : "(int32_t)a " + 비교들[فەرمان - 159] + " (int32_t)b");
+            } else if (فەرمان == 167 || فەرمان == 200) 분기넣기(دەرخستە, لق_لیست, شوێن, فەرمان == 167 ? فەرمان_دەیتا.부호두바이트() : فەرمان_دەیتا.네바이트(), null);
             else if (فەرمان == 170 || فەرمان == 171) {
-                while (فەرمان_دەیتا.위치 % 4 != 0) فەرمان_دەیتا.한바이트();
-                int بەهای_گریمانە = فەرمان_دەیتا.네바이트(); 출력.add("a = POP();");
+                while (فەرمان_دەیتا.شوێن % 4 != 0) فەرمان_دەیتا.한바이트();
+                int بەهای_گریمانە = فەرمان_دەیتا.네바이트(); دەرخستە.add("a = POP();");
                 if (فەرمان == 170) {
-                    int 아래 = فەرمان_دەیتا.네바이트(), 위 = فەرمان_دەیتا.네바이트(); long 개수 = (long)위 - 아래 + 1;
-                    if (개수 < 1 || 개수 > (فەرمان_دەیتا.دەیتا.length - فەرمان_دەیتا.위치) / 4) throw new وەرگێڕان_هەڵە("switch کلیپ هەڵە");
-                    for (long نرخ = 아래; نرخ <= 위; نرخ++) 분기넣기(출력, لق_لیست, 위치, فەرمان_دەیتا.네바이트(), "(int32_t)a == (" + نرخ + ")");
+                    int خوارەوە = فەرمان_دەیتا.네바이트(), سەرەوە = فەرمان_دەیتا.네바이트(); long 개수 = (long)سەرەوە - خوارەوە + 1;
+                    if (개수 < 1 || 개수 > (فەرمان_دەیتا.دەیتا.length - فەرمان_دەیتا.شوێن) / 4) throw new وەرگێڕان_هەڵە("switch کلیپ هەڵە");
+                    for (long نرخ = خوارەوە; نرخ <= سەرەوە; نرخ++) 분기넣기(دەرخستە, لق_لیست, شوێن, فەرمان_دەیتا.네바이트(), "(int32_t)a == (" + نرخ + ")");
                 } else {
                     int 개수 = فەرمان_دەیتا.네바이트(), 앞값 = 0;
-                    if (개수 < 0 || 개수 > (فەرمان_دەیتا.دەیتا.length - فەرمان_دەیتا.위치) / 8) throw new وەرگێڕان_هەڵە("switch گۆڕینی_ئەندازە هەڵە");
+                    if (개수 < 0 || 개수 > (فەرمان_دەیتا.دەیتا.length - فەرمان_دەیتا.شوێن) / 8) throw new وەرگێڕان_هەڵە("switch گۆڕینی_ئەندازە هەڵە");
                     for (int 순번 = 0; 순번 < 개수; 순번++) {
                         int نرخ = فەرمان_دەیتا.네바이트(); if (순번 > 0 && نرخ <= 앞값) throw new وەرگێڕان_هەڵە("switch ئۆردەر_نرخ هەڵە"); 앞값 = نرخ;
-                        분기넣기(출력, لق_لیست, 위치, فەرمان_دەیتا.네바이트(), "(int32_t)a == (" + نرخ + ")");
+                        분기넣기(دەرخستە, لق_لیست, شوێن, فەرمان_دەیتا.네바이트(), "(int32_t)a == (" + نرخ + ")");
                     }
                 }
-                분기넣기(출력, لق_لیست, 위치, بەهای_گریمانە, null);
-            } else if (فەرمان == 172 || فەرمان == 176 || فەرمان == 177) 출력.add("return " + (فەرمان == 177 ? "0" : "POP()") + ";");
+                분기넣기(دەرخستە, لق_لیست, شوێن, بەهای_گریمانە, null);
+            } else if (فەرمان == 172 || فەرمان == 176 || فەرمان == 177) دەرخستە.add("return " + (فەرمان == 177 ? "0" : "POP()") + ";");
             else if (فەرمان == 178 || فەرمان == 179) {
-                ڕێگا_سەرچاوە سەرچاوە = کلاس_نرخ.سەرچاوە(فەرمان_دەیتا.두바이트()); if (!필드들.containsKey(سەرچاوە)) throw new وەرگێڕان_هەڵە("알 수 없는 خانە_نرخ");
-                출력.add(سیمبۆل("init", سەرچاوە.خاوەن_نرخ) + "();"); String خانە_نرخ = سیمبۆل("field", سەرچاوە.부분들());
-                출력.add(فەرمان == 178 ? "PUSH(" + خانە_نرخ + ");" : خانە_نرخ + " = POP();");
+                ڕێگا_سەرچاوە سەرچاوە = کلاس_نرخ.سەرچاوە(فەرمان_دەیتا.두바이트()); if (!필드들.containsKey(سەرچاوە)) throw new وەرگێڕان_هەڵە("알 زمارە 없는 خانە_نرخ");
+                دەرخستە.add(سیمبۆل("init", سەرچاوە.خاوەن_نرخ) + "();"); String خانە_نرخ = سیمبۆل("field", سەرچاوە.부분들());
+                دەرخستە.add(فەرمان == 178 ? "PUSH(" + خانە_نرخ + ");" : خانە_نرخ + " = POP();");
             } else if (فەرمان == 184) {
-                ڕێگا_سەرچاوە سەرچاوە = کلاس_نرخ.سەرچاوە(فەرمان_دەیتا.두바이트()); if (!함수들.containsKey(سەرچاوە)) throw new وەرگێڕان_هەڵە("알 수 없는 کردار_نرخ");
+                ڕێگا_سەرچاوە سەرچاوە = کلاس_نرخ.سەرچاوە(فەرمان_دەیتا.두바이트()); if (!함수들.containsKey(سەرچاوە)) throw new وەرگێڕان_هەڵە("알 زمارە 없는 کردار_نرخ");
                 함수형식 호출형식 = new 함수형식(سەرچاوە.서술); int 개수 = 호출형식.인수.size();
-                출력.add(سیمبۆل("init", سەرچاوە.خاوەن_نرخ) + "();"); 출력.add("if(sp < " + 개수 + ") kernel_panic(\"call stack underflow\"); sp -= " + 개수 + ";");
+                دەرخستە.add(سیمبۆل("init", سەرچاوە.خاوەن_نرخ) + "();"); دەرخستە.add("if(sp < " + 개수 + ") kernel_panic(\"call stack underflow\"); sp -= " + 개수 + ";");
                 List<String> 호출인수 = new ArrayList<>(); for (int 순번 = 0; 순번 < 개수; 순번++) 호출인수.add("s[sp + " + 순번 + "]");
-                출력.add("a = " + سیمبۆل("method", سەرچاوە.부분들()) + "(" + String.join(",", 호출인수) + ");");
-                if (!호출형식.반환.equals("V")) 출력.add("PUSH(a);");
+                دەرخستە.add("a = " + سیمبۆل("method", سەرچاوە.부분들()) + "(" + String.join(",", 호출인수) + ");");
+                if (!호출형식.반환.equals("V")) دەرخستە.add("PUSH(a);");
             } else if (فەرمان == 182) {
                 ڕێگا_سەرچاوە سەرچاوە = کلاس_نرخ.سەرچاوە(فەرمان_دەیتا.두바이트());
-                if (سەرچاوە.equals(new ڕێگا_سەرچاوە("java/lang/String", "length", "()I"))) 출력.add("a = POP(); PUSH(length(a));");
-                else if (سەرچاوە.equals(new ڕێگا_سەرچاوە("java/lang/String", "charAt", "(I)C"))) 출력.add("b = POP(); a = POP(); PUSH(*checked(a,(int32_t)b));");
+                if (سەرچاوە.equals(new ڕێگا_سەرچاوە("java/lang/String", "length", "()I"))) دەرخستە.add("a = POP(); PUSH(length(a));");
+                else if (سەرچاوە.equals(new ڕێگا_سەرچاوە("java/lang/String", "charAt", "(I)C"))) دەرخستە.add("b = POP(); a = POP(); PUSH(*checked(a,(int32_t)b));");
                 else throw new وەرگێڕان_هەڵە("가상 کردار_نرخ 호출 미지원");
             } else if (فەرمان == 188) {
-                if (فەرمان_دەیتا.한바이트() != 10) throw new وەرگێڕان_هەڵە("new int[]만 پشتیوانی_نرخ"); 출력.add("a = POP(); PUSH(new_array((int32_t)a));");
-            } else if (فەرمان == 190) 출력.add("a = POP(); PUSH(length(a));");
+                if (فەرمان_دەیتا.한바이트() != 10) throw new وەرگێڕان_هەڵە("new int[]만 پشتیوانی_نرخ"); دەرخستە.add("a = POP(); PUSH(new_array((int32_t)a));");
+            } else if (فەرمان == 190) دەرخستە.add("a = POP(); PUSH(length(a));");
             else if (فەرمان == 196) {
                 int پاشبەند_نرخ = فەرمان_دەیتا.한바이트(), پێرست = فەرمان_دەیتا.두바이트(); پشکنین_مەحەلی(پێرست, 지역변수수);
-                if (پاشبەند_نرخ == 21 || پاشبەند_نرخ == 25) 출력.add("PUSH(l[" + پێرست + "]);");
-                else if (پاشبەند_نرخ == 54 || پاشبەند_نرخ == 58) 출력.add("l[" + پێرست + "] = POP();");
-                else if (پاشبەند_نرخ == 132) 출력.add("l[" + پێرست + "] = (uint32_t)l[" + پێرست + "] + (uint32_t)(" + فەرمان_دەیتا.부호두바이트() + ");");
+                if (پاشبەند_نرخ == 21 || پاشبەند_نرخ == 25) دەرخستە.add("PUSH(l[" + پێرست + "]);");
+                else if (پاشبەند_نرخ == 54 || پاشبەند_نرخ == 58) دەرخستە.add("l[" + پێرست + "] = POP();");
+                else if (پاشبەند_نرخ == 132) دەرخستە.add("l[" + پێرست + "] = (uint32_t)l[" + پێرست + "] + (uint32_t)(" + فەرمان_دەیتا.부호두바이트() + ");");
                 else throw new وەرگێڕان_هەڵە("미지원 wide فەرمان");
             } else if (فەرمان == 198 || فەرمان == 199) {
-                출력.add("a = POP();"); 분기넣기(출력, لق_لیست, 위치, فەرمان_دەیتا.부호두바이트(), "a " + (فەرمان == 198 ? "==" : "!=") + " 0");
-            } else throw new وەرگێڕان_هەڵە(کردار_نرخ.خاوەن_نرخ + "." + کردار_نرخ.ناو + ", بایت_نرخ " + 위치 + ": 미지원 فەرمان " + فەرمان);
+                دەرخستە.add("a = POP();"); 분기넣기(دەرخستە, لق_لیست, شوێن, فەرمان_دەیتا.부호두바이트(), "a " + (فەرمان == 198 ? "==" : "!=") + " 0");
+            } else throw new وەرگێڕان_هەڵە(کردار_نرخ.خاوەن_نرخ + "." + کردار_نرخ.ناو + ", بایت_نرخ " + شوێن + ": 미지원 فەرمان " + فەرمان);
         }
         if (!경계들.containsAll(لق_لیست)) throw new وەرگێڕان_هەڵە("فەرمان 경계가 아닌 곳으로 لق");
-        출력.add("kernel_panic(\"method fell through\"); }"); return String.join("\n", 출력);
+        دەرخستە.add("kernel_panic(\"method fell through\"); }"); return String.join("\n", دەرخستە);
     }
     String دەرهێنان_ڕێگا(String لینك_سیمبۆل, String مەبەست, boolean 진입점여부) {
         int 자리 = مەبەست.lastIndexOf('.'); if (자리 < 0 || !لینك_سیمبۆل.matches("[A-Za-z_][A-Za-z0-9_]*")) throw new وەرگێڕان_هەڵە("내보내기 지정 هەڵە");
@@ -295,7 +295,7 @@ public final class 기계어미리번역 {
         }
         if (بژاردە_نرخ == null || (함수들.get(بژاردە_نرخ).دەسگەیشتن_تێنووسین & 0x100) != 0) throw new وەرگێڕان_هەڵە("내보낼 함수가 없음 또는 native کردار_نرخ");
         함수형식 بیچم_نرخ = new 함수형식(بژاردە_نرخ.서술);
-        if ((진입점여부 && !بیچم_نرخ.인수.isEmpty()) || !Arrays.asList("V", "I").contains(بیچم_نرخ.반환)) throw new وەرگێڕان_هەڵە("تێنووسین_خاڵ_نرخ 또는 C 경계 بیچم_نرخ هەڵە");
+        if ((진입점여부 && !بیچم_نرخ.인수.isEmpty()) || !Arrays.asList("V", "I").contains(بیچم_نرخ.반환)) throw new وەرگێڕان_هەڵە("تێنووسین_خاڵ_نرخ 또는 C سِنور بیچم_نرخ هەڵە");
         List<String> 인수들 = new ArrayList<>(), 호출인수 = new ArrayList<>();
         for (int 순번 = 0; 순번 < بیچم_نرخ.인수.size(); 순번++) {
             if (!بیچم_نرخ.인수.get(순번).equals("I")) throw new وەرگێڕان_هەڵە("C 경계는 int 인수만 پشتیوانی_نرخ");
@@ -347,22 +347,22 @@ public final class 기계어미리번역 {
             String[] جووت_کردن_نرخ = دێڕ.split("\t"); ناو_خشتە.put(جووت_کردن_نرخ[0], جووت_کردن_نرخ[1]);
         }
         Pattern 토막식 = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
-        Matcher 찾개 = 토막식.matcher(ژێدەر); StringBuffer 결과 = new StringBuffer();
+        Matcher 찾개 = 토막식.matcher(ژێدەر); StringBuffer ئەنجام = new StringBuffer();
         while (찾개.find()) {
-            String ناو = 찾개.group(), 새이름 = ناو;
+            String ناو = 찾개.group(), ناوێكی_نوێ = ناو;
             if (!ناو.startsWith("//") && !ناو.startsWith("/*") && !ناو.startsWith("\"") && !ناو.startsWith("'") && !공개이름.contains(ناو)) {
-                새이름 = ناو_خشتە.getOrDefault(ناو, ناو);
-                if (ناو.matches("a[0-9]+")) 새이름 = "인수" + ناو.substring(1);
-                if (ناو.matches("b[0-9]+")) 새이름 = "لق" + ناو.substring(1);
+                ناوێكی_نوێ = ناو_خشتە.getOrDefault(ناو, ناو);
+                if (ناو.matches("a[0-9]+")) ناوێكی_نوێ = "인수" + ناو.substring(1);
+                if (ناو.matches("b[0-9]+")) ناوێكی_نوێ = "لق" + ناو.substring(1);
                 if (범용표기) {
                     StringBuilder 표기 = new StringBuilder();
-                    for (char نووسە_نرخ : 새이름.toCharArray()) 표기.append(نووسە_نرخ < 128 ? Character.toString(نووسە_نرخ) : String.format(Locale.ROOT, "\\u%04x", (int)نووسە_نرخ));
-                    새이름 = 표기.toString();
+                    for (char نووسە_نرخ : ناوێكی_نوێ.toCharArray()) 표기.append(نووسە_نرخ < 128 ? Character.toString(نووسە_نرخ) : String.format(Locale.ROOT, "\\u%04x", (int)نووسە_نرخ));
+                    ناوێكی_نوێ = 표기.toString();
                 }
             }
-            찾개.appendReplacement(결과, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(ئەنجام, Matcher.quoteReplacement(ناوێكی_نوێ));
         }
-        찾개.appendTail(결과); return 결과.toString();
+        찾개.appendTail(ئەنجام); return ئەنجام.toString();
     }
     String 엑스함수본문(ڕێگا_سەرچاوە کردار_نرخ, ئەندام_دەیتا دەیتا, Map<String,String> مەکینه_خشتە, String مەبەست) {
         String 표식 = سیمبۆل("method", کردار_نرخ.부분들());
@@ -381,9 +381,9 @@ public final class 기계어미리번역 {
         for (int 순번 = 0; 순번 < بیچم_نرخ.인수.size(); 순번++) Collections.addAll(دێڕ,"movl " + (8 + 4 * (بیچم_نرخ.인수.size() - 순번 - 1)) + "(%ebp), %eax","movl %eax, -" + (4 * (순번 + 1)) + "(%ebp)");
         کلاس_دەیتا کلاس_نرخ = 클래스들.get(کردار_نرخ.خاوەن_نرخ); Set<Integer> 경계들 = new HashSet<>(), لق_لیست = new HashSet<>();
         String[] 비교들 = {"je","jne","jl","jge","jg","jle","je","jne"};
-        while (فەرمان_دەیتا.위치 < فەرمان_دەیتا.دەیتا.length) {
-            int 위치 = فەرمان_دەیتا.위치, فەرمان = فەرمان_دەیتا.한바이트(); String 자리 = 표식 + "_b" + 위치;
-            دێڕ.add(자리 + ":"); 경계들.add(위치);
+        while (فەرمان_دەیتا.شوێن < فەرمان_دەیتا.دەیتا.length) {
+            int شوێن = فەرمان_دەیتا.شوێن, فەرمان = فەرمان_دەیتا.한바이트(); String 자리 = 표식 + "_b" + شوێن;
+            دێڕ.add(자리 + ":"); 경계들.add(شوێن);
             if (فەرمان == 0) دێڕ.add("nop");
             else if (فەرمان == 1) دێڕ.add("pushl $0");
             else if (فەرمان >= 2 && فەرمان <= 8) دێڕ.add("pushl $" + (فەرمان - 3));
@@ -413,27 +413,27 @@ public final class 기계어미리번역 {
             else if (فەرمان >= 153 && فەرمان <= 166) {
                 if (فەرمان <= 158) Collections.addAll(دێڕ,"popl %eax","testl %eax, %eax");
                 else Collections.addAll(دێڕ,"popl %ecx","popl %eax","cmpl %ecx, %eax");
-                int جێمەبەست_نرخ = 위치 + فەرمان_دەیتا.부호두바이트(); لق_لیست.add(جێمەبەست_نرخ); دێڕ.add(비교들[فەرمان - (فەرمان <= 158 ? 153 : 159)] + " " + 표식 + "_b" + جێمەبەست_نرخ);
+                int جێمەبەست_نرخ = شوێن + فەرمان_دەیتا.부호두바이트(); لق_لیست.add(جێمەبەست_نرخ); دێڕ.add(비교들[فەرمان - (فەرمان <= 158 ? 153 : 159)] + " " + 표식 + "_b" + جێمەبەست_نرخ);
             } else if (فەرمان == 167 || فەرمان == 200) {
-                int جێمەبەست_نرخ = 위치 + (فەرمان == 167 ? فەرمان_دەیتا.부호두바이트() : فەرمان_دەیتا.네바이트()); لق_لیست.add(جێمەبەست_نرخ); دێڕ.add("jmp " + 표식 + "_b" + جێمەبەست_نرخ);
+                int جێمەبەست_نرخ = شوێن + (فەرمان == 167 ? فەرمان_دەیتا.부호두바이트() : فەرمان_دەیتا.네바이트()); لق_لیست.add(جێمەبەست_نرخ); دێڕ.add("jmp " + 표식 + "_b" + جێمەبەست_نرخ);
             } else if (فەرمان == 170 || فەرمان == 171) {
-                while (فەرمان_دەیتا.위치 % 4 != 0) فەرمان_دەیتا.한바이트();
-                int بەهای_گریمانە = 위치 + فەرمان_دەیتا.네바이트(); لق_لیست.add(بەهای_گریمانە); دێڕ.add("popl %eax");
-                int 개수, 아래 = 0;
-                if (فەرمان == 170) { 아래 = فەرمان_دەیتا.네바이트(); int 위 = فەرمان_دەیتا.네바이트(); long درێژی_نرخ = (long)위 - 아래 + 1; if (درێژی_نرخ < 1 || درێژی_نرخ > (فەرمان_دەیتا.دەیتا.length - فەرمان_دەیتا.위치) / 4) throw new وەرگێڕان_هەڵە("switch کلیپ هەڵە"); 개수 = (int)درێژی_نرخ; }
-                else { 개수 = فەرمان_دەیتا.네바이트(); if (개수 < 0 || 개수 > (فەرمان_دەیتا.دەیتا.length - فەرمان_دەیتا.위치) / 8) throw new وەرگێڕان_هەڵە("switch گۆڕینی_ئەندازە هەڵە"); }
+                while (فەرمان_دەیتا.شوێن % 4 != 0) فەرمان_دەیتا.한바이트();
+                int بەهای_گریمانە = شوێن + فەرمان_دەیتا.네바이트(); لق_لیست.add(بەهای_گریمانە); دێڕ.add("popl %eax");
+                int 개수, خوارەوە = 0;
+                if (فەرمان == 170) { خوارەوە = فەرمان_دەیتا.네바이트(); int سەرەوە = فەرمان_دەیتا.네바이트(); long درێژی_نرخ = (long)سەرەوە - خوارەوە + 1; if (درێژی_نرخ < 1 || درێژی_نرخ > (فەرمان_دەیتا.دەیتا.length - فەرمان_دەیتا.شوێن) / 4) throw new وەرگێڕان_هەڵە("switch کلیپ هەڵە"); 개수 = (int)درێژی_نرخ; }
+                else { 개수 = فەرمان_دەیتا.네바이트(); if (개수 < 0 || 개수 > (فەرمان_دەیتا.دەیتا.length - فەرمان_دەیتا.شوێن) / 8) throw new وەرگێڕان_هەڵە("switch گۆڕینی_ئەندازە هەڵە"); }
                 for (int 순번 = 0; 순번 < 개수; 순번++) {
-                    int نرخ = فەرمان == 170 ? 아래 + 순번 : فەرمان_دەیتا.네바이트(), جێمەبەست_نرخ = 위치 + فەرمان_دەیتا.네바이트(); لق_لیست.add(جێمەبەست_نرخ);
+                    int نرخ = فەرمان == 170 ? خوارەوە + 순번 : فەرمان_دەیتا.네바이트(), جێمەبەست_نرخ = شوێن + فەرمان_دەیتا.네바이트(); لق_لیست.add(جێمەبەست_نرخ);
                     Collections.addAll(دێڕ,"cmpl $" + نرخ + ", %eax","je " + 표식 + "_b" + جێمەبەست_نرخ);
                 }
                 دێڕ.add("jmp " + 표식 + "_b" + بەهای_گریمانە);
             } else if (فەرمان == 172 || فەرمان == 176 || فەرمان == 177) {
                 if (فەرمان != 177) دێڕ.add("popl %eax"); Collections.addAll(دێڕ,"leave","ret");
             } else if (فەرمان == 178 || فەرمان == 179) {
-                ڕێگا_سەرچاوە سەرچاوە = کلاس_نرخ.سەرچاوە(فەرمان_دەیتا.두바이트()); if (!필드들.containsKey(سەرچاوە)) throw new وەرگێڕان_هەڵە("알 수 없는 خانە_نرخ");
+                ڕێگا_سەرچاوە سەرچاوە = کلاس_نرخ.سەرچاوە(فەرمان_دەیتا.두바이트()); if (!필드들.containsKey(سەرچاوە)) throw new وەرگێڕان_هەڵە("알 زمارە 없는 خانە_نرخ");
                 Collections.addAll(دێڕ,"call " + سیمبۆل("init",سەرچاوە.خاوەن_نرخ),(فەرمان == 178 ? "pushl " : "popl ") + سیمبۆل("field",سەرچاوە.부분들()));
             } else if (فەرمان == 184) {
-                ڕێگا_سەرچاوە سەرچاوە = کلاس_نرخ.سەرچاوە(فەرمان_دەیتا.두바이트()); if (!함수들.containsKey(سەرچاوە)) throw new وەرگێڕان_هەڵە("알 수 없는 کردار_نرخ");
+                ڕێگا_سەرچاوە سەرچاوە = کلاس_نرخ.سەرچاوە(فەرمان_دەیتا.두바이트()); if (!함수들.containsKey(سەرچاوە)) throw new وەرگێڕان_هەڵە("알 زمارە 없는 کردار_نرخ");
                 함수형식 호출형식 = new 함수형식(سەرچاوە.서술); Collections.addAll(دێڕ,"call " + سیمبۆل("init",سەرچاوە.خاوەن_نرخ),"call " + سیمبۆل("method",سەرچاوە.부분들()));
                 if (!호출형식.인수.isEmpty()) دێڕ.add("addl $" + 호출형식.인수.size() * 4 + ", %esp");
                 if (!호출형식.반환.equals("V")) دێڕ.add("pushl %eax");
@@ -451,7 +451,7 @@ public final class 기계어미리번역 {
                 else if (پاشبەند_نرخ == 132) دێڕ.add("addl $" + فەرمان_دەیتا.부호두바이트() + ", -" + 4 * (پێرست + 1) + "(%ebp)");
                 else throw new وەرگێڕان_هەڵە("wide فەرمان 미지원");
             } else if (فەرمان == 198 || فەرمان == 199) {
-                int جێمەبەست_نرخ = 위치 + فەرمان_دەیتا.부호두바이트(); لق_لیست.add(جێمەبەست_نرخ); Collections.addAll(دێڕ,"popl %eax","testl %eax, %eax",(فەرمان == 198 ? "je " : "jne ") + 표식 + "_b" + جێمەبەست_نرخ);
+                int جێمەبەست_نرخ = شوێن + فەرمان_دەیتا.부호두바이트(); لق_لیست.add(جێمەبەست_نرخ); Collections.addAll(دێڕ,"popl %eax","testl %eax, %eax",(فەرمان == 198 ? "je " : "jne ") + 표식 + "_b" + جێمەبەست_نرخ);
             } else throw new وەرگێڕان_هەڵە("미지원 فەرمان: " + فەرمان);
         }
         if (!경계들.containsAll(لق_لیست)) throw new وەرگێڕان_هەڵە("فەرمان 경계가 아닌 곳으로 لق");
@@ -503,21 +503,21 @@ public final class 기계어미리번역 {
         if (new ProcessBuilder(فەرمان).inheritIO().start().waitFor() != 0) throw new وەرگێڕان_هەڵە("دروست_کردن_ژێدەر هەڵە: " + فەرمان.get(0));
     }
     static String دەیتا_رست(String دەق) { return "\"" + دەق.replace("\\","\\\\").replace("\"","\\\"").replace("\n","\\n").replace("\r","\\r").replace("\t","\\t") + "\""; }
-    static void 엑스번역(List<Path> 입력들, String مەبەست, String تێنووسین_خاڵ, List<String> 내보냄, Path 출력, Path ژێدەر_نرخ) throws Exception {
+    static void 엑스번역(List<Path> 입력들, String مەبەست, String تێنووسین_خاڵ, List<String> 내보냄, Path دەرخستە, Path ژێدەر_نرخ) throws Exception {
         Path 임시 = Files.createTempDirectory("jkoros-java-x86-"), کلاس_گوزەر = 임시.resolve("classes"); Files.createDirectory(کلاس_گوزەر);
         try {
             List<String> 자바명령 = new ArrayList<>(Arrays.asList("javac","-J-XX:-UsePerfData","--release","8","-encoding","UTF-8","-g:none","-proc:none","-implicit:none","-classpath",کلاس_گوزەر.toString(),"-sourcepath",کلاس_گوزەر.toString(),"-d",کلاس_گوزەر.toString()));
             List<Path> 바이트코드 = new ArrayList<>(); int 원문수 = 0;
-            for (Path 입력 : 입력들) {
-                if (출력.toAbsolutePath().normalize().equals(입력.toAbsolutePath().normalize())) throw new وەرگێڕان_هەڵە("출력 파일과 입력이 같음");
-                if (입력.toString().endsWith(".java")) { 자바명령.add(입력.toString()); 원문수++; }
-                else if (입력.toString().endsWith(".class")) 바이트코드.add(입력);
+            for (Path تێخستە : 입력들) {
+                if (دەرخستە.toAbsolutePath().normalize().equals(تێخستە.toAbsolutePath().normalize())) throw new وەرگێڕان_هەڵە("دەرخستە 파일과 입력이 같음");
+                if (تێخستە.toString().endsWith(".java")) { 자바명령.add(تێخستە.toString()); 원문수++; }
+                else if (تێخستە.toString().endsWith(".class")) 바이트코드.add(تێخستە);
                 else throw new وەرگێڕان_هەڵە(".java 또는 .class만 پشتیوانی_نرخ");
             }
             if (원문수 > 0) جێبەجێکردن_ئامراز(자바명령);
             try (java.util.stream.Stream<Path> گوزەر_لیست = Files.walk(کلاس_گوزەر)) { گوزەر_لیست.filter(گوزەر -> گوزەر.toString().endsWith(".class")).sorted().forEach(바이트코드::add); }
-            기계어미리번역 변환 = new 기계어미리번역(바이트코드,مەبەست.equals("user") ? "user" : "kernel",262144,ژێدەر_نرخ);
-            String 조립 = 변환.엑스조립본(تێنووسین_خاڵ,내보냄,مەبەست); Files.writeString(임시.resolve("program.s"),조립,StandardCharsets.UTF_8);
+            기계어미리번역 ـگۆڕین = new 기계어미리번역(바이트코드,مەبەست.equals("user") ? "user" : "kernel",262144,ژێدەر_نرخ);
+            String 조립 = ـگۆڕین.엑스조립본(تێنووسین_خاڵ,내보냄,مەبەست); Files.writeString(임시.resolve("program.s"),조립,StandardCharsets.UTF_8);
             Path 도구위치 = ژێدەر_نرخ.getParent();
             جێبەجێکردن_ئامراز(Arrays.asList("as","--32","-o",임시.resolve("program.o").toString(),임시.resolve("program.s").toString()));
             جێبەجێکردن_ئامراز(Arrays.asList("as","--32","-o",임시.resolve("runtime.o").toString(),도구위치.resolve("ڕەنتایمی_زمانی_هاوبەش_پشتیوانی.s").toString()));
@@ -529,17 +529,17 @@ public final class 기계어미리번역 {
                 if (مەبەست.equals("user")) Collections.addAll(لكاندن,"-T",도구위치.resolve("بەکارهێنەر_لینك_ڕیزبەست.ld").toString());
             }
             Collections.addAll(لكاندن,"-o",임시.resolve("result").toString(),임시.resolve("program.o").toString(),임시.resolve("runtime.o").toString()); جێبەجێکردن_ئامراز(لكاندن);
-            출력 = 출력.toAbsolutePath(); Files.createDirectories(출력.getParent()); Path بڵاو_کردن_نرخ = Files.createTempFile(출력.getParent(),".elf-",".tmp");
-            try { Files.copy(임시.resolve("result"),بڵاو_کردن_نرخ,StandardCopyOption.REPLACE_EXISTING); Files.move(بڵاو_کردن_نرخ,출력,StandardCopyOption.REPLACE_EXISTING); } finally { Files.deleteIfExists(بڵاو_کردن_نرخ); }
-            Files.setPosixFilePermissions(출력,java.nio.file.attribute.PosixFilePermissions.fromString(مەبەست.equals("linux") ? "rwxr-xr-x" : "rw-r--r--"));
-            Files.writeString(Paths.get(출력 + ".s"),조립,StandardCharsets.UTF_8);
+            دەرخستە = دەرخستە.toAbsolutePath(); Files.createDirectories(دەرخستە.getParent()); Path بڵاو_کردن_نرخ = Files.createTempFile(دەرخستە.getParent(),".elf-",".tmp");
+            try { Files.copy(임시.resolve("result"),بڵاو_کردن_نرخ,StandardCopyOption.REPLACE_EXISTING); Files.move(بڵاو_کردن_نرخ,دەرخستە,StandardCopyOption.REPLACE_EXISTING); } finally { Files.deleteIfExists(بڵاو_کردن_نرخ); }
+            Files.setPosixFilePermissions(دەرخستە,java.nio.file.attribute.PosixFilePermissions.fromString(مەبەست.equals("linux") ? "rwxr-xr-x" : "rw-r--r--"));
+            Files.writeString(Paths.get(دەرخستە + ".s"),조립,StandardCharsets.UTF_8);
             List<String> سیمبۆل_دەیتا = new ArrayList<>(), داتای_سەرچاوە = new ArrayList<>();
-            for (ڕێگا_سەرچاوە سەرچاوە : 변환.함수들.keySet()) سیمبۆل_دەیتا.add(دەیتا_رست(سیمبۆل("method",سەرچاوە.부분들())) + ":" + دەیتا_رست(سەرچاوە.خاوەن_نرخ + "." + سەرچاوە.ناو + سەرچاوە.서술));
-            for (Path 입력 : 입력들) {
-                byte[] دەرەنجام_فایل = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(입력)); StringBuilder دەق = new StringBuilder(); for (byte نرخ : دەرەنجام_فایل) دەق.append(String.format(Locale.ROOT,"%02x",نرخ & 255));
-                داتای_سەرچاوە.add(دەیتا_رست(입력.toAbsolutePath().toString()) + ":" + دەیتا_رست(دەق.toString()));
+            for (ڕێگا_سەرچاوە سەرچاوە : ـگۆڕین.함수들.keySet()) سیمبۆل_دەیتا.add(دەیتا_رست(سیمبۆل("method",سەرچاوە.부분들())) + ":" + دەیتا_رست(سەرچاوە.خاوەن_نرخ + "." + سەرچاوە.ناو + سەرچاوە.서술));
+            for (Path تێخستە : 입력들) {
+                byte[] دەرەنجام_فایل = MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(تێخستە)); StringBuilder دەق = new StringBuilder(); for (byte نرخ : دەرەنجام_فایل) دەق.append(String.format(Locale.ROOT,"%02x",نرخ & 255));
+                داتای_سەرچاوە.add(دەیتا_رست(تێخستە.toAbsolutePath().toString()) + ":" + دەیتا_رست(دەق.toString()));
             }
-            Files.writeString(Paths.get(출력 + ".json"),"{\"target\":" + دەیتا_رست(مەبەست) + ",\"entry\":" + دەیتا_رست(تێنووسین_خاڵ) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",سیمبۆل_دەیتا) + "},\"sources\":{" + String.join(",",داتای_سەرچاوە) + "}}\n",StandardCharsets.UTF_8);
+            Files.writeString(Paths.get(دەرخستە + ".json"),"{\"target\":" + دەیتا_رست(مەبەست) + ",\"entry\":" + دەیتا_رست(تێنووسین_خاڵ) + ",\"format\":\"ELF32 i386\",\"runtime_jvm\":false,\"symbols\":{" + String.join(",",سیمبۆل_دەیتا) + "},\"sources\":{" + String.join(",",داتای_سەرچاوە) + "}}\n",StandardCharsets.UTF_8);
         } finally {
             try (java.util.stream.Stream<Path> گوزەر_لیست = Files.walk(임시)) { for (Path گوزەر : (Iterable<Path>)گوزەر_لیست.sorted(Comparator.reverseOrder())::iterator) Files.deleteIfExists(گوزەر); }
         }
@@ -552,20 +552,20 @@ public final class 기계어미리번역 {
                 String نرخ = 인수[순번];
                 switch (نرخ) {
                     case "--target": 엑스대상 = 인수[++순번]; break;
-                    case "--help": case "-h": System.out.println("사용법: --entry کلاس_نرخ.کردار_نرخ -o 출력 [--target linux|kernel|user] [--profile kernel|user] [--export سیمبۆل=کلاس_نرخ.کردار_نرخ] 클래스파일 또는 Java원문"); return;
+                    case "--help": case "-h": System.out.println("사용법: --entry کلاس_نرخ.کردار_نرخ -o دەرخستە [--target linux|kernel|user] [--profile kernel|user] [--export سیمبۆل=کلاس_نرخ.کردار_نرخ] 클래스파일 또는 Java원문"); return;
                     case "--entry": تێنووسین_خاڵ = 인수[++순번]; break;
                     case "--profile": مەبەست = 인수[++순번]; break;
                     case "--heap-words": 낱말수 = Integer.parseInt(인수[++순번]); break;
                     case "--export": 내보냄.add(인수[++순번]); break;
                     case "-o": 출력경로 = Paths.get(인수[++순번]); break;
                     case "--ucn": 범용표기 = true; break;
-                    default: if (نرخ.startsWith("-")) throw new وەرگێڕان_هەڵە("알 수 없는 옵션: " + نرخ); گوزەر_لیست.add(Paths.get(نرخ));
+                    default: if (نرخ.startsWith("-")) throw new وەرگێڕان_هەڵە("알 زمارە 없는 옵션: " + نرخ); گوزەر_لیست.add(Paths.get(نرخ));
                 }
             }
             if (تێنووسین_خاڵ == null || 출력경로 == null || گوزەر_لیست.isEmpty()) throw new وەرگێڕان_هەڵە("--entry, -o, کلاس_نرخ 파일이 필요합니다");
             Path ژێدەر_نرخ = Paths.get(System.getProperty("jkoros.compiler.resources"));
             if (엑스대상 != null) {
-                if (!Arrays.asList("linux","kernel","user").contains(엑스대상)) throw new وەرگێڕان_هەڵە("알 수 없는 جێبەجێکردن_فەرمان مەبەست");
+                if (!Arrays.asList("linux","kernel","user").contains(엑스대상)) throw new وەرگێڕان_هەڵە("알 زمارە 없는 جێبەجێکردن_فەرمان مەبەست");
                 엑스번역(گوزەر_لیست,엑스대상,تێنووسین_خاڵ,내보냄,출력경로,ژێدەر_نرخ); return;
             }
             String ژێدەر = new 기계어미리번역(گوزەر_لیست, مەبەست, 낱말수, ژێدەر_نرخ).생성(تێنووسین_خاڵ, 내보냄, 범용표기);

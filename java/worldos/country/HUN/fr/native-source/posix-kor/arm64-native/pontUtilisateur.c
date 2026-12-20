@@ -5,31 +5,31 @@
 static int codeErreur;
 int *pk_errno_location(void) { return &codeErreur; }
 static intptr_t contrôlé(intptr_t résultat) { if (résultat < 0) { codeErreur = -résultat; return -1; } return résultat; }
-int pk_open(const char *path, int flags, ...) { return contrôlé(invoquerUtilisateur(3, (uintptr_t)path, flags, 0, 0, 0, 0)); }
-typeRésultatEntréeSortie pk_read(int fd, void *p, size_t n) { return contrôlé(invoquerUtilisateur(2, fd, (uintptr_t)p, n, 0, 0, 0)); }
-typeRésultatEntréeSortie pk_write(int fd, const void *p, size_t n) { return contrôlé(invoquerUtilisateur(1, fd, (uintptr_t)p, n, 0, 0, 0)); }
-int pk_close(int fd) { return contrôlé(invoquerUtilisateur(4, fd, 0, 0, 0, 0, 0)); }
-typeDécalageFichier pk_lseek(int fd, typeDécalageFichier offset, int origin) { return contrôlé(invoquerUtilisateur(5, fd, offset, origin, 0, 0, 0)); }
-int pk_unlink(const char *path) { return contrôlé(invoquerUtilisateur(11, (uintptr_t)path, 0, 0, 0, 0, 0)); }
-int pk_ftruncate(int fd, typeDécalageFichier size) { return contrôlé(invoquerUtilisateur(10, fd, size, 0, 0, 0, 0)); }
-int pk_fsync(int fd) { return contrôlé(invoquerUtilisateur(12, fd, 0, 0, 0, 0, 0)); }
-int pk_size(int fd) { return contrôlé(invoquerUtilisateur(9, fd, 0, 0, 0, 0, 0)); }
-int pk_socket(int domain, int type, int protocol) { return contrôlé(invoquerUtilisateur(32, domain, type, protocol, 0, 0, 0)); }
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return contrôlé(invoquerUtilisateur(33, fd, (uintptr_t)address, length, 0, 0, 0));
+int pk_open(const char *chemin, int ouvrirRéglages, ...) { return contrôlé(invoquerUtilisateur(3, (uintptr_t)chemin, ouvrirRéglages, 0, 0, 0, 0)); }
+typeRésultatEntréeSortie pk_read(int descripteurFichier, void *positionDonnées, size_t n) { return contrôlé(invoquerUtilisateur(2, descripteurFichier, (uintptr_t)positionDonnées, n, 0, 0, 0)); }
+typeRésultatEntréeSortie pk_write(int descripteurFichier, const void *positionDonnées, size_t n) { return contrôlé(invoquerUtilisateur(1, descripteurFichier, (uintptr_t)positionDonnées, n, 0, 0, 0)); }
+int pk_close(int descripteurFichier) { return contrôlé(invoquerUtilisateur(4, descripteurFichier, 0, 0, 0, 0, 0)); }
+typeDécalageFichier pk_lseek(int descripteurFichier, typeDécalageFichier valeurDécalage, int positionnerOrigine) { return contrôlé(invoquerUtilisateur(5, descripteurFichier, valeurDécalage, positionnerOrigine, 0, 0, 0)); }
+int pk_unlink(const char *chemin) { return contrôlé(invoquerUtilisateur(11, (uintptr_t)chemin, 0, 0, 0, 0, 0)); }
+int pk_ftruncate(int descripteurFichier, typeDécalageFichier taille) { return contrôlé(invoquerUtilisateur(10, descripteurFichier, taille, 0, 0, 0, 0)); }
+int pk_fsync(int descripteurFichier) { return contrôlé(invoquerUtilisateur(12, descripteurFichier, 0, 0, 0, 0, 0)); }
+int pk_size(int descripteurFichier) { return contrôlé(invoquerUtilisateur(9, descripteurFichier, 0, 0, 0, 0, 0)); }
+int pk_socket(int familleAdresse, int modeCommunication, int protocoleTransfert) { return contrôlé(invoquerUtilisateur(32, familleAdresse, modeCommunication, protocoleTransfert, 0, 0, 0)); }
+int pk_bind(int descripteurFichier, const struct pk_sockaddr *adresse, pk_socklen_t longueur) {
+    return contrôlé(invoquerUtilisateur(33, descripteurFichier, (uintptr_t)adresse, longueur, 0, 0, 0));
 }
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length) {
-    return contrôlé(invoquerUtilisateur(34, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, length));
+intptr_t pk_sendto(int descripteurFichier, const void *Données, size_t nombreÉlémentsOctet, int réglages, const struct pk_sockaddr *adresse, pk_socklen_t longueur) {
+    return contrôlé(invoquerUtilisateur(34, descripteurFichier, (uintptr_t)Données, nombreÉlémentsOctet, réglages, (uintptr_t)adresse, longueur));
 }
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return contrôlé(invoquerUtilisateur(35, fd, (uintptr_t)buffer, count, flags, (uintptr_t)address, (uintptr_t)length));
+intptr_t pk_recvfrom(int descripteurFichier, void *Données, size_t nombreÉlémentsOctet, int réglages, struct pk_sockaddr *adresse, pk_socklen_t *longueur) {
+    return contrôlé(invoquerUtilisateur(35, descripteurFichier, (uintptr_t)Données, nombreÉlémentsOctet, réglages, (uintptr_t)adresse, (uintptr_t)longueur));
 }
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length) {
-    return contrôlé(invoquerUtilisateur(36, fd, (uintptr_t)address, (uintptr_t)length, 0, 0, 0));
+int pk_getsockname(int descripteurFichier, struct pk_sockaddr *adresse, pk_socklen_t *longueur) {
+    return contrôlé(invoquerUtilisateur(36, descripteurFichier, (uintptr_t)adresse, (uintptr_t)longueur, 0, 0, 0));
 }
-int pk_connect(int fd,const struct pk_sockaddr *address,pk_socklen_t length){return contrôlé(invoquerUtilisateur(37,fd,(uintptr_t)address,length,0,0,0));}
-int pk_listen(int fd,int backlog){return contrôlé(invoquerUtilisateur(38,fd,backlog,0,0,0,0));}
-int pk_accept(int fd,struct pk_sockaddr *address,pk_socklen_t *length){return contrôlé(invoquerUtilisateur(39,fd,(uintptr_t)address,(uintptr_t)length,0,0,0));}
+int pk_connect(int descripteurFichier,const struct pk_sockaddr *adresse,pk_socklen_t longueur){return contrôlé(invoquerUtilisateur(37,descripteurFichier,(uintptr_t)adresse,longueur,0,0,0));}
+int pk_listen(int descripteurFichier,int nombreÉlémentsAttenteEnCours){return contrôlé(invoquerUtilisateur(38,descripteurFichier,nombreÉlémentsAttenteEnCours,0,0,0,0));}
+int pk_accept(int descripteurFichier,struct pk_sockaddr *adresse,pk_socklen_t *longueur){return contrôlé(invoquerUtilisateur(39,descripteurFichier,(uintptr_t)adresse,(uintptr_t)longueur,0,0,0));}
 
 /* français 공개 함수의 donnéesEffectif EL0 réalisation. 구조체는 SVC에서 copierValeur·검증한다. */
 int créerExtrémité(int familleAdresse,int modeCommunication,int protocoleTransfert) {

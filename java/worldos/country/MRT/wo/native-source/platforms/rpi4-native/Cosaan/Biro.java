@@ -17,7 +17,7 @@ public final class Biro {
         "0E10101E11110E" + "1F010204080808" + "0E11110E11110E" + "0E11110F01010E" +
         "0004041F040400" + "0000001F000000" + "00000000000C0C" + "000C0C000C0C00";
     static int siifar_xëyma(int Araf_xëyma) { return Araf_xëyma <= '9' ? Araf_xëyma - '0' : Araf_xëyma - 'A' + 10; }
-    static void Tekst(int 가로, int 세로, String Këmb_xëyma, int 색) {
+    static void Tekst(int 가로, int 세로, String Këmb_xëyma, int melo) {
         for (int Araf_xëyma = 0; Araf_xëyma < Këmb_xëyma.length(); Araf_xëyma++) {
             int 찾음 = -1;
             for (int 후보 = 0; 후보 < 문자들.length(); 후보++) if (문자들.charAt(후보) == Këmb_xëyma.charAt(Araf_xëyma)) 찾음 = 후보;
@@ -26,7 +26,7 @@ public final class Biro {
                 int 위치 = 찾음 * 14 + Dënk_xëyma * 2;
                 int bit_xëyma = siifar_xëyma(모양들.charAt(위치)) * 16 + siifar_xëyma(모양들.charAt(위치 + 1));
                 for (int Jen_xëyma = 0; Jen_xëyma < 5; Jen_xëyma++) if ((bit_xëyma & (16 >> Jen_xëyma)) != 0)
-                    xoox.사각형(가로 + Araf_xëyma * 12 + Jen_xëyma * 2, 세로 + Dënk_xëyma * 2, 2, 2, 색);
+                    xoox.사각형(가로 + Araf_xëyma * 12 + Jen_xëyma * 2, 세로 + Dënk_xëyma * 2, 2, 2, melo);
             }
         }
     }
@@ -58,7 +58,7 @@ public final class Biro {
             if (입력 == 't' || 입력 == 'T') { 명령해석기.터미널(false); return; }
             if (입력 == 'q' || 입력 == 'Q' || 입력 == 27) break;
             if (입력 == 9 || 입력 == 'j') {
-                tanneef_xëyma = (tanneef_xëyma + 1) % 5; 그리기(tanneef_xëyma, nekkin_xëyma); 단말.biir("GUI FOCUS "); 단말.수(tanneef_xëyma); 단말.문자(10);
+                tanneef_xëyma = (tanneef_xëyma + 1) % 5; 그리기(tanneef_xëyma, nekkin_xëyma); 단말.biir("GUI FOCUS "); 단말.lim(tanneef_xëyma); 단말.문자(10);
             } else if (입력 == 13 || 입력 == 10) {
                 if (tanneef_xëyma == 4) { 명령해석기.터미널(false); return; }
                 int 결과;
@@ -69,7 +69,7 @@ public final class Biro {
                 } else 결과 = 명령해석기.예제실행(12, "hello.py");
                 nekkin_xëyma = 결과 != 0 ? "PROGRAM FAILED" : tanneef_xëyma == 0 ? "C++ FILE OK" : tanneef_xëyma == 1 ? "UDP LOOPBACK OK" : tanneef_xëyma == 2 ? "JAVA OK" : "MICROPYTHON OK";
                 그리기(tanneef_xëyma, nekkin_xëyma);
-                단말.biir("GUI ACTION "); 단말.수(tanneef_xëyma); 단말.biir(" RESULT "); 단말.수(결과); 단말.문자(10);
+                단말.biir("GUI ACTION "); 단말.lim(tanneef_xëyma); 단말.biir(" RESULT "); 단말.lim(결과); 단말.문자(10);
             }
         }
         xoox.화면();

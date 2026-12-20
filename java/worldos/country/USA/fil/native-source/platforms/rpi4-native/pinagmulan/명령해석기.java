@@ -7,7 +7,7 @@ public final class 명령해석기 {
     static boolean 앞줄;
     static void 원바이트(int VALUE) { board.직렬쓰기(VALUE); }
     static int 줄읽기() { return linya_Editor.읽기(); }
-    static boolean 나누기(int sukat_82232621) {
+    static boolean divide(int sukat_82232621) {
         int posisyon = 0, 끝 = 0; token_COUNT = 0;
         while (posisyon < sukat_82232621) {
             while (posisyon < sukat_82232621 && (linya[posisyon] == 32 || linya[posisyon] == 9)) posisyon++;

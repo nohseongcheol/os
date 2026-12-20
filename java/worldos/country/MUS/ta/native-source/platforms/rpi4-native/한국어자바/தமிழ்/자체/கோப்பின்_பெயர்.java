@@ -10,7 +10,7 @@ public final class கோப்பின்_பெயர் {
         FileInputStream தொடரோடி_மதிப்பு = new FileInputStream(பெயர்);
         try {
             byte[] 임시 = new byte[16384]; int 수 = 0, மதிப்பு;
-            while ((மதிப்பு = தொடரோடி_மதிப்பு.read()) != -1) { if (수 == 임시.length) throw new உள்ளீடு_வெளியீடு_விதிவிலக்கு("கோப்பின்_பெயர் அளவு 제한"); 임시[수++] = (byte)மதிப்பு; }
+            while ((மதிப்பு = தொடரோடி_மதிப்பு.read()) != -1) { if (수 == 임시.length) throw new உள்ளீடு_வெளியீடு_விதிவிலக்கு("கோப்பின்_பெயர் அளவு வரம்பு"); 임시[수++] = (byte)மதிப்பு; }
             byte[] அளவிடக்கூடியது = new byte[수]; System.arraycopy(임시, 0, அளவிடக்கூடியது, 0, 수); return அளவிடக்கூடியது;
         } finally { தொடரோடி_மதிப்பு.close(); }
         } catch (java.io.IOException பிழை) { throw 예외변환.உள்ளீடு_வெளியீடு(பிழை); }

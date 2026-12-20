@@ -1,4 +1,4 @@
-"""독립된 자체 ABI ELF64와 로더 diúltaigh_VALUE 시험 자료를 만든다."""
+"""독립된 자체 ABI ELF64와 로더 diúltaigh_VALUE Tástálacha 자료를 만든다."""
 import struct
 import tempfile
 from pathlib import Path
@@ -29,12 +29,12 @@ def Create_úsáideoir_spás(fréamh_cosán, 저장소경로, 시언어번역기
         Rith_ordú([연결편집기, '-T', 원본자료 / 'Nasc_dáileadh.ld', '-z', 'max-page-size=4096', '-o', 출력결과 / (Ainm + '.elf'),
              출력결과 / 'start.o', 출력결과 / 'runtime.o', 출력결과 / (Ainm + '.o'), tóg_cosán / 'libposix-kor-user.a'])
     자바라이브러리만들기(fréamh_cosán, Rith_ordú)
-    # 기존 자체 Java 컴파일러/JVM을 별도의 EL0 ELF로 재사용한다.
+    # 기존 자체 Java tiomsaitheoir/JVM을 별도의 EL0 ELF로 재사용한다.
     with tempfile.TemporaryDirectory(prefix='java-tools-', dir=str(tóg_cosán)) as 작업경로:
         aicme_cosán = Path(작업경로)
         Rith_ordú(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', aicme_cosán, '-sourcepath', aicme_cosán, '-d', aicme_cosán] +
-            [sonraí_suíomh for sonraí_suíomh in sorted((저장소경로 / 'os/úsáideoir/자바').glob('*.java')) if sonraí_suíomh.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [sonraí_suíomh for sonraí_suíomh in sorted((저장소경로 / 'os/úsáideoir/Java').glob('*.java')) if sonraí_suíomh.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         Rith_ordú(['sh', 저장소경로 / 'compiler/미리번역.sh', '--entry', 'uirlis_iontráil.Rith_2',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(aicme_cosán.glob('*.class')))
     압축해제경로 = fréamh_cosán / 'vendor/uzlib'

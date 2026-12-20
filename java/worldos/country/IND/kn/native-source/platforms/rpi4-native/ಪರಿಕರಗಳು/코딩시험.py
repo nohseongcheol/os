@@ -26,8 +26,8 @@ def ಚಲಾಯಿಸು_2():
         실행파일=ಮಾಪನ_ಡೇಟಾ/'ಸ್ಟ್ರೀಮ್_ಮೌಲ್ಯ.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/ಸ್ಟ್ರೀಮ್_ಮೌಲ್ಯ.c'),'-o',str(실행파일)])
         ಪೂರೈಸು_ಆದೇಶ('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        ಪೂರೈಸು_ಆದೇಶ('korean-python',ಬಿಂಬಿಸು_ಮೂಲ/'예제/한글코딩/인사.py',['--include',str(ಬಿಂಬಿಸು_ಮೂಲ/'예제/한글코딩/ಕನ್ನಡ.py')],'안녕하세요 누리')
-        ಪೂರೈಸು_ಆದೇಶ('guest-korean-javac',ಬಿಂಬಿಸು_ಮೂಲ/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        ಪೂರೈಸು_ಆದೇಶ('korean-python',ಬಿಂಬಿಸು_ಮೂಲ/'ಉದಾಹರಣೆಗಳು/한글코딩/인사.py',['--include',str(ಬಿಂಬಿಸು_ಮೂಲ/'ಉದಾಹರಣೆಗಳು/한글코딩/ಕನ್ನಡ.py')],'안녕하세요 누리')
+        ಪೂರೈಸು_ಆದೇಶ('guest-korean-javac',ಬಿಂಬಿಸು_ಮೂಲ/'ಉದಾಹರಣೆಗಳು/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         ದೃಢೀಕರಣ_ವರದಿ['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(ಮಾಪನ_ಡೇಟಾ/'report.json').write_text(json.dumps(ದೃಢೀಕರಣ_ವರದಿ,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':ಚಲಾಯಿಸು_2()

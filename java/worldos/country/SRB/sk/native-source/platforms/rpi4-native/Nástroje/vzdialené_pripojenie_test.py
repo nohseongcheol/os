@@ -49,8 +49,8 @@ def Spustiť_2():
                     LOG_RECORD.extend(údaje)
             vlákno_VALUE = threading.Thread(target=수집, daemon=True)
             vlákno_VALUE.start()
-            def stav_čakania(Word_SMS, 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def stav_čakania(Word_SMS, 처음=0, Ohraničenie=60):
+                끝 = time.monotonic() + Ohraničenie
                 while Word_SMS not in LOG_RECORD[처음:]:
                     if time.monotonic()>끝 or Proces_VALUE.poll() is not None:
                         raise AssertionError('Missing '+repr(Word_SMS)+'\n'+LOG_RECORD[처음:].decode('utf-8','replace'))
@@ -59,14 +59,14 @@ def Spustiť_2():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            Prostredie = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def 보안셸(heslo_VALUE, inštrukcia_VALUE, Pripojiť_položka=()):
-                환경['JKOROS_TEST_PASSWORD']=heslo_VALUE
+                Prostredie['JKOROS_TEST_PASSWORD']=heslo_VALUE
                 Argumenty=['ssh','-v']+list(Pripojiť_položka)+['-p',str(셸포트),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',inštrukcia_VALUE]
                 KR=subprocess.run(Argumenty,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                                    env=Prostredie,start_new_session=True,timeout=50)
                 return KR
             KR=보안셸('!' + Nastavenia['ssh_password'], 'echo SHOULD_NOT_RUN')
             (Výstup/'ssh-rejected.log').write_bytes(KR.stderr)
@@ -98,7 +98,7 @@ def Spustiť_2():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(셸포트),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            interaktívny_relácia=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            interaktívny_relácia=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=Prostredie,start_new_session=True,bufsize=0)
             prepis=bytearray();výber_VALUE=selectors.DefaultSelector();výber_VALUE.register(interaktívny_relácia.stdout,selectors.EVENT_READ)
             def 대화읽기(zobraziť_VALUE_487749b8):
                 termín_VALUE=time.monotonic()+30
@@ -117,10 +117,10 @@ def Spustiť_2():
                 výber_VALUE.close()
                 if interaktívny_relácia.poll() is None:interaktívny_relácia.kill();interaktívny_relácia.wait()
             správa_VALUE['checks'].append('SSH interactive terminal request, command, Ctrl-D disconnect')
-            def 정확히(Pripojiť, 수):
+            def 정확히(Pripojiť, číslo):
                 údaje=bytearray()
-                while len(údaje)<수:
-                    blok_údajov_VALUE=Pripojiť.recv(수-len(údaje))
+                while len(údaje)<číslo:
+                    blok_údajov_VALUE=Pripojiť.recv(číslo-len(údaje))
                     if not blok_údajov_VALUE: raise AssertionError('RFB EOF')
                     údaje.extend(blok_údajov_VALUE)
                 return bytes(údaje)
@@ -130,7 +130,7 @@ def Spustiť_2():
                 Pripojiť.sendall(b'RFB 003.008\n');assert 정확히(Pripojiť,2)==b'\x01\x02'
                 Pripojiť.sendall(b'\x02');výzva_VALUE=정확히(Pripojiť,16)
                 vstup_heslo=heslo_VALUE.encode('ascii')[:8].ljust(8, b'\0')
-                열쇠=bytes(int('{:08b}'.format(수)[::-1],2) for 수 in vstup_heslo)
+                열쇠=bytes(int('{:08b}'.format(číslo)[::-1],2) for číslo in vstup_heslo)
                 Pripojiť.sendall(DES.new(열쇠,DES.MODE_ECB).encrypt(výzva_VALUE))
                 Stav_VALUE=struct.unpack('!I',정확히(Pripojiť,4))[0]
                 return Pripojiť,Stav_VALUE
@@ -139,22 +139,22 @@ def Spustiť_2():
             správa_VALUE['checks'].append('VNC incorrect password rejected')
             Pripojiť,Stav_VALUE=화면인증(Nastavenia['vnc_password']);assert Stav_VALUE==0
             with Pripojiť:
-                Pripojiť.sendall(b'\x01');počiatočný_stav=정확히(Pripojiť,24);너비,výška_VALUE=struct.unpack('!HH',počiatočný_stav[:4]);Názov=정확히(Pripojiť,struct.unpack('!I',počiatočný_stav[20:24])[0])
-                assert (너비,výška_VALUE)==(640,480) and b'jkoros native'==Názov
-                def 화면(prírastok_krok=0):
-                    Pripojiť.sendall(struct.pack('!BBHHHH',3,prírastok_krok,0,0,너비,výška_VALUE));머리=정확히(Pripojiť,4);수=struct.unpack('!H',머리[2:])[0];celkovo_VALUE=0
-                    kresba_VALUE=bytearray(너비*výška_VALUE*4)
-                    for _ in range(수):
-                        X_súradnica,Y_súradnica,영역너비,oblasť_výška,metóda_MODE=struct.unpack('!HHHHi',정확히(Pripojiť,12));assert metóda_MODE==0 and X_súradnica+영역너비<=너비 and Y_súradnica+oblasť_výška<=výška_VALUE
+                Pripojiť.sendall(b'\x01');počiatočný_stav=정확히(Pripojiť,24);šírka,výška_VALUE=struct.unpack('!HH',počiatočný_stav[:4]);Názov=정확히(Pripojiť,struct.unpack('!I',počiatočný_stav[20:24])[0])
+                assert (šírka,výška_VALUE)==(640,480) and b'jkoros native'==Názov
+                def obrazovka(prírastok_krok=0):
+                    Pripojiť.sendall(struct.pack('!BBHHHH',3,prírastok_krok,0,0,šírka,výška_VALUE));머리=정확히(Pripojiť,4);číslo=struct.unpack('!H',머리[2:])[0];celkovo_VALUE=0
+                    kresba_VALUE=bytearray(šírka*výška_VALUE*4)
+                    for _ in range(číslo):
+                        X_súradnica,Y_súradnica,영역너비,oblasť_výška,metóda_MODE=struct.unpack('!HHHHi',정확히(Pripojiť,12));assert metóda_MODE==0 and X_súradnica+영역너비<=šírka and Y_súradnica+oblasť_výška<=výška_VALUE
                         pixel=정확히(Pripojiť,영역너비*oblasť_výška*4);celkovo_VALUE+=len(pixel)
-                        for riadok in range(oblasť_výška):kresba_VALUE[((Y_súradnica+riadok)*너비+X_súradnica)*4:((Y_súradnica+riadok)*너비+X_súradnica+영역너비)*4]=pixel[riadok*영역너비*4:(riadok+1)*영역너비*4]
+                        for riadok in range(oblasť_výška):kresba_VALUE[((Y_súradnica+riadok)*šírka+X_súradnica)*4:((Y_súradnica+riadok)*šírka+X_súradnica+영역너비)*4]=pixel[riadok*영역너비*4:(riadok+1)*영역너비*4]
                     if not prírastok_krok:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,výška_VALUE),bytes(kresba_VALUE),'raw','BGRX').save(str(Výstup/'native-vnc.png'))
-                    return 수,celkovo_VALUE
-                수,celkovo_VALUE=화면();assert 수>0 and celkovo_VALUE==너비*výška_VALUE*4
+                        Image.frombytes('RGB',(šírka,výška_VALUE),bytes(kresba_VALUE),'raw','BGRX').save(str(Výstup/'native-vnc.png'))
+                    return číslo,celkovo_VALUE
+                číslo,celkovo_VALUE=obrazovka();assert číslo>0 and celkovo_VALUE==šírka*výška_VALUE*4
                 správa_VALUE['checks'].append('Native framebuffer RFB full update {} bytes'.format(celkovo_VALUE))
-                수,celkovo_VALUE=화면(1);assert celkovo_VALUE<너비*výška_VALUE*4
+                číslo,celkovo_VALUE=obrazovka(1);assert celkovo_VALUE<šírka*výška_VALUE*4
                 správa_VALUE['checks'].append('RFB incremental update')
                 처음=len(LOG_RECORD)
                 for znak_VALUE in 'echo VNC_NATIVE_PASS\r':

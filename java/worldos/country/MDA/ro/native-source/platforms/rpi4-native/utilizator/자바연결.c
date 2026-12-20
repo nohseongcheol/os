@@ -238,3 +238,28 @@ mașină_Word instrument_GUI_SMS(mașină_Word identificator_VALUE,mașină_Word
     for(mașină_Word 순번=0;순번<element_COUNT;순번++){unsigned codificare_caractere=원본주소[순번+1];if(codificare_caractere>=0xd800&&codificare_caractere<=0xdbff&&순번+1<element_COUNT){unsigned 낮은값=원본주소[++순번+1];if(낮은값<0xdc00||낮은값>0xdfff)return (uint32_t)-22;codificare_caractere=0x10000+((codificare_caractere-0xd800)<<10)+낮은값-0xdc00;}if(intrare_COUNT==127)return (uint32_t)-22;date[intrare_COUNT++]=codificare_caractere;}
     return (uint32_t)사용자호출(21,identificator_VALUE,(mașină_Word)date,intrare_COUNT,0,0,0);
 }
+
+extern __typeof__(instrument_GUI) tool_gui __attribute__((alias("instrument_GUI")));
+extern __typeof__(instrument_GUI_SMS) tool_gui_text __attribute__((alias("instrument_GUI_SMS")));
+extern __typeof__(instrument_UDP_crea) tool_udp_open __attribute__((alias("instrument_UDP_crea")));
+extern __typeof__(instrument_UDP_muta) tool_udp_port __attribute__((alias("instrument_UDP_muta")));
+extern __typeof__(instrument_UDP_trimite) tool_udp_send __attribute__((alias("instrument_UDP_trimite")));
+extern __typeof__(instrument_UDP_trimite_adresa) tool_udp_send_address __attribute__((alias("instrument_UDP_trimite_adresa")));
+extern __typeof__(instrument_argument) tool_argument __attribute__((alias("instrument_argument")));
+extern __typeof__(instrument_caracter) tool_character __attribute__((alias("instrument_caracter")));
+extern __typeof__(instrument_conecta) tool_connect __attribute__((alias("instrument_conecta")));
+extern __typeof__(instrument_crea) tool_open __attribute__((alias("instrument_crea")));
+extern __typeof__(instrument_dreptunghi) tool_rectangle __attribute__((alias("instrument_dreptunghi")));
+extern __typeof__(instrument_flux) tool_stream __attribute__((alias("instrument_flux")));
+extern __typeof__(instrument_scriere) tool_write __attribute__((alias("instrument_scriere")));
+extern __typeof__(instrument_scriere_byte) tool_write_byte __attribute__((alias("instrument_scriere_byte")));
+extern __typeof__(instrument_închide) tool_close __attribute__((alias("instrument_închide")));
+extern __typeof__(도구밀리초) tool_millis __attribute__((alias("도구밀리초")));
+extern __typeof__(도구바이트읽기) tool_read_byte __attribute__((alias("도구바이트읽기")));
+extern __typeof__(도구분류) tool_kind __attribute__((alias("도구분류")));
+extern __typeof__(도구인수개수) tool_argc __attribute__((alias("도구인수개수")));
+extern __typeof__(도구읽기) tool_read __attribute__((alias("도구읽기")));
+extern __typeof__(도구전문받기) tool_udp_recv __attribute__((alias("도구전문받기")));
+extern __typeof__(도구출력) tool_print __attribute__((alias("도구출력")));
+extern __typeof__(도구화면기다리기) tool_graphics_wait __attribute__((alias("도구화면기다리기")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

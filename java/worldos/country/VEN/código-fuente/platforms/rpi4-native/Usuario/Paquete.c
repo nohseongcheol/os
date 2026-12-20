@@ -94,3 +94,7 @@ int abrirJAR(const char *nombreEntradaElementoArchivo) {
     int resultado=datosAtributo(lógico,capacidadUsado,&existePuntoEntradaElemento);if(resultado)return resultado;
     return existePuntoEntradaElemento?0:-8;
 }
+
+extern __typeof__(abrirJAR) jar_open __attribute__((alias("abrirJAR")));
+extern __typeof__(leerJAR) jar_read __attribute__((alias("leerJAR")));
+extern __typeof__(principalJAR) jar_main __attribute__((alias("principalJAR")));

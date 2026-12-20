@@ -9,6 +9,6 @@ if __name__ == '__main__':
     program_Launcher.run_module('SDK_derlemek', run_name='__main__', alter_sys=True)
 else:
     gerçekleme = AL_değer.import_module('SDK_derlemek')
-    eşleme_değer = {'compiler': 'derleyici_araç', 'obj': 'hedef_dosya', 'sdk': 'geliştirme_seti', 'output': 'çıktı', 'main': 'çalıştır', 'elf': 'çalıştırılabilir', 'is_c': 'bilgi_teknolojisi_C_Dil', 'parser': 'ayrıştırıcı', 'language': 'Dil', 'work': '작업경로', 'args': 'bağımsız_değişken_DİZİ'}
+    eşleme_değer = {'compiler': 'derleyici_araç', 'obj': 'hedef_dosya', 'sdk': 'geliştirme_seti', 'output': 'çıktı', 'main': 'çalıştır', 'elf': 'çalıştırılabilir', 'is_c': 'bilgi_teknolojisi_C_Dil', 'parser': 'ayrıştırıcı', 'language': 'Dil', 'work': 'çalışmaYolu', 'args': 'bağımsız_değişken_DİZİ'}
     for Önceki_öğe, geçerli_öğe in eşleme_değer.items():
         if hasattr(gerçekleme, geçerli_öğe): globals()[Önceki_öğe] = getattr(gerçekleme, geçerli_öğe)

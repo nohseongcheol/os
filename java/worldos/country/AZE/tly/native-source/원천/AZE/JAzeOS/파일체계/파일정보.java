@@ -2,16 +2,16 @@
 package AZE.JAzeOS.파일체계;
 
 public final class 파일정보 {
-    private final int 크기;
+    private final int Pamjə;
     private final int 형태;
 
-    public 파일정보(int 크기, int 형태) {
-        this.크기 = 크기;
+    public 파일정보(int Pamjə, int 형태) {
+        this.Pamjə = Pamjə;
         this.형태 = 형태;
     }
 
-    public int 크기() {
-        return 크기;
+    public int Pamjə() {
+        return Pamjə;
     }
 
     public int 형태() {

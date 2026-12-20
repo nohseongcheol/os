@@ -53,10 +53,10 @@ public final class Workspace {
 
     private boolean save() {
         try {
-            Path file = directory.resolve(path.getText()).normalize();
-            Files.createDirectories(file.getParent());
-            Files.writeString(file, source.getText(), StandardCharsets.UTF_8);
-            append(label("save") + ": " + file + "\n");
+            Path 𑄜𑄭𑄣𑄴 = directory.resolve(path.getText()).normalize();
+            Files.createDirectories(𑄜𑄭𑄣𑄴.getParent());
+            Files.writeString(𑄜𑄭𑄣𑄴, source.getText(), StandardCharsets.UTF_8);
+            append(label("save") + ": " + 𑄜𑄭𑄣𑄴 + "\n");
             return true;
         } catch (Exception exception) { error(exception); return false; }
     }
@@ -75,14 +75,14 @@ public final class Workspace {
 
     private void compile(boolean run) {
         if (!save()) return;
-        String file = directory.resolve(path.getText()).toString();
+        String 𑄜𑄭𑄣𑄴 = directory.resolve(path.getText()).toString();
         String className = name.getText().trim();
         String text = arguments.getText();
         worker.submit(() -> {
             try {
                 Files.createDirectories(directory.resolve("classes"));
                 int result = execute(Arrays.asList("javac", "-encoding", "UTF-8", "-cp", "/opt/worldos/edition.jar",
-                        "-d", directory.resolve("classes").toString(), file));
+                        "-d", directory.resolve("classes").toString(), 𑄜𑄭𑄣𑄴));
                 if (run && result == 0) {
                     List<String> command = new ArrayList<>(Arrays.asList("java", "-cp", directory.resolve("classes")
                             + File.pathSeparator + "/opt/worldos/edition.jar", className));
@@ -110,7 +110,7 @@ public final class Workspace {
         catch (Exception exception) { error(exception); }
     }
 
-    private void choose() {
+    private void 𑄃𑄨𑄇𑄴𑄮_𑄜𑄭𑄣𑄴_𑄥𑄨𑄣𑄬𑄇𑄴𑄑𑄴_𑄉𑄧𑄢𑄴() {
         JFileChooser chooser = new JFileChooser(directory.toFile());
         if (chooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION) {
             path.setText(chooser.getSelectedFile().getAbsolutePath());
@@ -135,21 +135,21 @@ public final class Workspace {
         output.setFont(new Font("Monospaced", Font.PLAIN, 14));
         output.setEditable(false);
         JPanel panel = new JPanel(new GridLayout(0, 1));
-        JPanel file = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        file.add(new JLabel(label("file"))); file.add(path);
-        panel.add(file);
+        JPanel 𑄜𑄭𑄣𑄴 = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        𑄜𑄭𑄣𑄴.add(new JLabel(label("file"))); 𑄜𑄭𑄣𑄴.add(path);
+        panel.add(𑄜𑄭𑄣𑄴);
         JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        button(toolbar, "open", () -> choose());
+        button(toolbar, "open", () -> 𑄃𑄨𑄇𑄴𑄮_𑄜𑄭𑄣𑄴_𑄥𑄨𑄣𑄬𑄇𑄴𑄑𑄴_𑄉𑄧𑄢𑄴());
         button(toolbar, "save", () -> save());
         button(toolbar, "compile", () -> compile(false));
         button(toolbar, "run", () -> compile(true));
         button(toolbar, "stop", () -> stop());
         button(toolbar, "terminal", () -> terminal());
         panel.add(toolbar);
-        JPanel settings = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        settings.add(new JLabel(label("class"))); settings.add(name);
-        settings.add(new JLabel(label("arguments"))); settings.add(arguments);
-        panel.add(settings);
+        JPanel 𑄥𑄬𑄑𑄨𑄁𑄥𑄴 = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        𑄥𑄬𑄑𑄨𑄁𑄥𑄴.add(new JLabel(label("class"))); 𑄥𑄬𑄑𑄨𑄁𑄥𑄴.add(name);
+        𑄥𑄬𑄑𑄨𑄁𑄥𑄴.add(new JLabel(label("arguments"))); 𑄥𑄬𑄑𑄨𑄁𑄥𑄴.add(arguments);
+        panel.add(𑄥𑄬𑄑𑄨𑄁𑄥𑄴);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(source), new JScrollPane(output));
         split.setResizeWeight(0.72);
         window.add(panel, BorderLayout.NORTH);

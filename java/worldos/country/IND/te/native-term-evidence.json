@@ -51,5 +51,914 @@
     "etymology_review": "pending",
     "whole_roles": 1334,
     "pending_roles": 2294
+  },
+  "residual_names": {
+    "global_roles": {
+      "개발": "పెరుగుదల",
+      "너비": "వెడల్పు",
+      "높이": "ఎత్తు",
+      "덧셈": "కూడిక",
+      "둘": "రెండు",
+      "둘째": "రెండవ",
+      "문서": "పత్రికీకరణ",
+      "밀리초": "మిల్లీసెకను",
+      "사각형": "దీర్ఘ_చతురస్రం",
+      "색": "రంగు",
+      "설명": "వివరణ",
+      "성공": "లక్ష్యాన్ని_చేరుట",
+      "셋째": "మూడో",
+      "속도": "వడి",
+      "예제": "ఉదాహరణము",
+      "오른쪽": "కుడి",
+      "왼쪽": "ఎడమ",
+      "용량": "సామర్థ్యం",
+      "접두": "ఉపసర్గ",
+      "차이": "భేదము",
+      "첫째": "మొదటి",
+      "초": "సెకను",
+      "최대": "గరిష్ఠం",
+      "최소": "కనిష్టం",
+      "판번호": "వెర్షను",
+      "하나": "ఒకటి",
+      "화면": "తెర",
+      "가운데": "మధ్యము",
+      "간격": "ఖాళీ_వదులుట",
+      "거리": "ఎడ",
+      "나누기": "భాగహారం",
+      "나라": "దేశము",
+      "넷째": "చతుర్థము",
+      "다섯째": "అయిదవ",
+      "더하기": "కూడిక_చేయడం",
+      "뜻": "అర్థము",
+      "방향": "దిక్కు",
+      "변환": "పరివర్తించు",
+      "빼기": "తీసివేత",
+      "수량": "పరిమాణము",
+      "연결됨": "అనుసంధానమైంది",
+      "인수": "వాదనలు",
+      "지금": "ఇప్పడు",
+      "test_낱말": "test_నుడి",
+      "test_언어": "test_భాష",
+      "거짓": "అబద్దము",
+      "계속": "కొనసాగించు",
+      "깊이": "లోతు",
+      "뒤로": "వెనుకకు",
+      "새라이브러리": "కొత్త_లైబ్రరీ",
+      "새이름": "కొత్త_పేరు",
+      "수정": "మార్చు",
+      "아래": "దిగువ",
+      "위": "పైన",
+      "음수": "ఋణ",
+      "입력": "ఎగుబడి",
+      "입력줄": "ప్రవేశపెట్టిన_వరుస",
+      "자바": "జావా",
+      "참": "నిజము",
+      "통신": "కమ్యూనికేషన్",
+      "특수": "ప్రత్యేకమైన",
+      "파이썬": "పైథాన్",
+      "플래그": "ఙండా",
+      "합": "మొత్తము",
+      "환경": "పరిసరం"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "మధ్యము",
+      "wikt-native/Telugu"
+    ],
+    "간격": [
+      "ఖాళీ వదులుట",
+      "ui/gtk/176e8c515ba16d7e"
+    ],
+    "개발": [
+      "పెరుగుదల",
+      "wikt/development"
+    ],
+    "거리": [
+      "ఎడ",
+      "wikt-native/Telugu"
+    ],
+    "거짓": [
+      "అబద్దము",
+      "ui/libreoffice/6b1ce6e34b2305b9"
+    ],
+    "경로": [
+      "పాత్",
+      "ui/gtk/696dcda53f7e14ba"
+    ],
+    "계속": [
+      "కొనసాగించు",
+      "commonvoice/te/pages/contribute/common.ftl#continue"
+    ],
+    "깊이": [
+      "లోతు",
+      "ui/libreoffice/81f12a100b2e348a"
+    ],
+    "나누기": [
+      "భాగహారం",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "దేశము",
+      "wikt-native/Telugu"
+    ],
+    "너비": [
+      "వెడల్పు",
+      "wd/P2049"
+    ],
+    "넷째": [
+      "చతుర్థము",
+      "wikt-native/Telugu"
+    ],
+    "높이": [
+      "ఎత్తు",
+      "wd/P2048"
+    ],
+    "다섯째": [
+      "అయిదవ",
+      "wikt-native/Telugu"
+    ],
+    "대상": [
+      "లక్ష్యం",
+      "ui/gtk/36abc913b9ba5188"
+    ],
+    "더하기": [
+      "కూడిక చేయడం",
+      "cldr/annotation-➕"
+    ],
+    "덧셈": [
+      "కూడిక",
+      "wikt/addition"
+    ],
+    "동작": [
+      "చర్య",
+      "ui/gtk/deb5f0947cc1e3f4"
+    ],
+    "둘": [
+      "రెండు",
+      "wikt/two",
+      {
+        "entry_language_code": "te",
+        "form": "*ir-",
+        "language": "dra-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "రెండవ",
+      "wikt/second"
+    ],
+    "뒤로": [
+      "వెనుకకు",
+      "commonvoice/te/pages/demo.ftl#card-button-back"
+    ],
+    "뜻": [
+      "అర్థము",
+      "wikt-native/Telugu"
+    ],
+    "문서": [
+      "పత్రికీకరణ",
+      "wikt/documentation"
+    ],
+    "밀리초": [
+      "మిల్లీసెకను",
+      "cldr/duration-millisecond"
+    ],
+    "방향": [
+      "దిక్కు",
+      "ui/gtk/60041dd87409b06f"
+    ],
+    "변환": [
+      "పరివర్తించు",
+      "ui/gtk/c3d9f540b5890330"
+    ],
+    "빼기": [
+      "తీసివేత",
+      "cldr/annotation-➖"
+    ],
+    "사각형": [
+      "దీర్ఘ చతురస్రం",
+      "wikt/rectangle"
+    ],
+    "새라이브러리": [
+      "కొత్త లైబ్రరీ",
+      "ui/libreoffice/03d67aa0e55aaff4"
+    ],
+    "새이름": [
+      "కొత్త పేరు",
+      "ui/libreoffice/4db13c920910af6d"
+    ],
+    "색": [
+      "రంగు",
+      "wd/Q1075",
+      {
+        "entry_language_code": "te",
+        "form": "रङ्ग",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "선택사항": [
+      "ఐచ్ఛికాలు",
+      "ui/libreoffice/29c4cb07d8bf5f46"
+    ],
+    "설명": [
+      "వివరణ",
+      "mw/listfiles_description",
+      {
+        "entry_language_code": "te",
+        "form": "विवरण",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "설정": [
+      "అమరికలు",
+      "ui/gtk/2762d4edf524f1a9"
+    ],
+    "성공": [
+      "లక్ష్యాన్ని చేరుట",
+      "wikt/success"
+    ],
+    "셋째": [
+      "మూడో",
+      "wikt/third"
+    ],
+    "속도": [
+      "వడి",
+      "wikt/speed"
+    ],
+    "수량": [
+      "పరిమాణము",
+      "wikt-native/Telugu"
+    ],
+    "수정": [
+      "మార్చు",
+      "ui/libreoffice/e7f16165711fa81c"
+    ],
+    "아래": [
+      "దిగువ",
+      "ui/libreoffice/140db5c02f36512e"
+    ],
+    "언어": [
+      "భాష",
+      "mw/pagelang-language",
+      {
+        "entry_language": "Telugu",
+        "form": "भाषा",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "연결됨": [
+      "అనుసంధానమైంది",
+      "ui/gtk/f357a636d8d50424"
+    ],
+    "열기": [
+      "తెరువు",
+      "ui/gtk/37641390454eacb7"
+    ],
+    "예제": [
+      "ఉదాహరణము",
+      "wikt/example"
+    ],
+    "오른쪽": [
+      "కుడి",
+      "wikt/right"
+    ],
+    "왼쪽": [
+      "ఎడమ",
+      "wikt/left"
+    ],
+    "용량": [
+      "సామర్థ్యం",
+      "wikt/capacity"
+    ],
+    "위": [
+      "పైన",
+      "ui/libreoffice/249f07f66cac5ce9"
+    ],
+    "위치": [
+      "స్థానము",
+      "ui/gtk/0b99c5b0c00a3636"
+    ],
+    "음수": [
+      "ఋణ",
+      "ui/libreoffice/39372842516ea1ca"
+    ],
+    "이름": [
+      "పేరు",
+      "wd/Q82799",
+      {
+        "entry_language": "Telugu",
+        "form": "*picar",
+        "language": "dra-pro",
+        "relation": "inherited"
+      }
+    ],
+    "인수": [
+      "వాదనలు",
+      "ui/glib/ba23e6e8b44596bf"
+    ],
+    "입력": [
+      "ఎగుబడి",
+      "ui/libreoffice/5cae4a7f052f6bef"
+    ],
+    "입력줄": [
+      "ప్రవేశపెట్టిన వరుస",
+      "ui/libreoffice/f4f43a0b999be8b3"
+    ],
+    "자바": [
+      "జావా",
+      "wd/Q251"
+    ],
+    "접두": [
+      "ఉపసర్గ",
+      "mw/interwiki-prefix-label",
+      {
+        "entry_language_code": "te",
+        "form": "उपसर्ग",
+        "language": "sa",
+        "relation": "borrowed"
+      }
+    ],
+    "지금": [
+      "ఇప్పడు",
+      "ui/gtk/14b30289393fb03b"
+    ],
+    "차이": [
+      "భేదము",
+      "wikt/difference"
+    ],
+    "참": [
+      "నిజము",
+      "ui/libreoffice/9f9fa95c9ef33971"
+    ],
+    "창": [
+      "విండో",
+      "ui/gtk/528cf8107333e52d"
+    ],
+    "첫째": [
+      "మొదటి",
+      "wikt/first"
+    ],
+    "초": [
+      "సెకను",
+      "cldr/duration-second"
+    ],
+    "최대": [
+      "గరిష్ఠం",
+      "wikt/maximum"
+    ],
+    "최소": [
+      "కనిష్టం",
+      "wikt/minimum"
+    ],
+    "크기": [
+      "పరిమాణం",
+      "ui/gtk/00d9ea57eea249ec"
+    ],
+    "통신": [
+      "కమ్యూనికేషన్",
+      "ui/libreoffice/38d789ae55867e43"
+    ],
+    "특수": [
+      "ప్రత్యేకమైన",
+      "ui/libreoffice/cc89a04692e5af71"
+    ],
+    "파이썬": [
+      "పైథాన్",
+      "wd/Q28865"
+    ],
+    "판번호": [
+      "వెర్షను",
+      "mw/version-software-version"
+    ],
+    "플래그": [
+      "ఙండా",
+      "ui/libreoffice/c71b577c9238c294"
+    ],
+    "하나": [
+      "ఒకటి",
+      "wikt/one",
+      {
+        "entry_language_code": "te",
+        "form": "*o-",
+        "language": "dra-pro",
+        "relation": "derived"
+      }
+    ],
+    "합": [
+      "మొత్తము",
+      "ui/libreoffice/31cc81ab3ef514dc"
+    ],
+    "화면": [
+      "తెర",
+      "wikt/screen",
+      {
+        "entry_language_code": "te",
+        "form": "*tiṯV-",
+        "language": "dra-pro",
+        "relation": "derived"
+      }
+    ],
+    "환경": [
+      "పరిసరం",
+      "ui/libreoffice/d397b7025ae62fa7"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Telugu/మధ్యము": {
+      "url": "https://en.wiktionary.org/wiki/%E0%B0%AE%E0%B0%A7%E0%B1%8D%E0%B0%AF%E0%B0%AE%E0%B1%81#Telugu",
+      "language": "te"
+    },
+    "ui/gtk": {
+      "sha256": "7e04f0648515034b806b74ae5d774d87cffb1a2a96c468cb5be476d51bf2f3c7",
+      "url": "https://download.gnome.org/sources/gtk+/3.24/gtk+-3.24.43.tar.xz"
+    },
+    "ui/gtk/176e8c515ba16d7e": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "간격",
+      "msgid": "Spacing",
+      "roles": [
+        "간격"
+      ]
+    },
+    "wikt/development": {
+      "url": "https://en.wiktionary.org/wiki/development#English"
+    },
+    "wikt-native/Telugu/ఎడ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%B0%8E%E0%B0%A1#Telugu",
+      "language": "te"
+    },
+    "ui/libreoffice": {
+      "sha256": "d3d2224cba2228a3647686cb66cb998f3a9a4652270ca07d0a9d0c66b5c80c47",
+      "url": "https://dev-builds.libreoffice.org/pre-releases/src/libreoffice-translations-25.2.3.2.tar.xz"
+    },
+    "ui/libreoffice/6b1ce6e34b2305b9": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_FALSE",
+      "korean": "거짓",
+      "msgid": "False",
+      "roles": [
+        "거짓"
+      ]
+    },
+    "ui/gtk/696dcda53f7e14ba": {
+      "component": "po",
+      "context": "",
+      "korean": "경로",
+      "msgid": "Path",
+      "roles": [
+        "경로"
+      ]
+    },
+    "commonvoice/te/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/te/pages/contribute/common.ftl"
+    },
+    "ui/libreoffice/81f12a100b2e348a": {
+      "component": "svx",
+      "context": "extrustiondepthdialog|label2",
+      "korean": "깊이",
+      "msgid": "Depth",
+      "roles": [
+        "깊이"
+      ]
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/Telugu/దేశము": {
+      "url": "https://en.wiktionary.org/wiki/%E0%B0%A6%E0%B1%87%E0%B0%B6%E0%B0%AE%E0%B1%81#Telugu",
+      "language": "te"
+    },
+    "wd/P2049": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2049.json",
+      "revision": 2581059737
+    },
+    "wikt-native/Telugu/చతుర్థము": {
+      "url": "https://en.wiktionary.org/wiki/%E0%B0%9A%E0%B0%A4%E0%B1%81%E0%B0%B0%E0%B1%8D%E0%B0%A5%E0%B0%AE%E0%B1%81#Telugu",
+      "language": "te"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "wikt-native/Telugu/అయిదవ": {
+      "url": "https://en.wiktionary.org/wiki/%E0%B0%85%E0%B0%AF%E0%B0%BF%E0%B0%A6%E0%B0%B5#Telugu",
+      "language": "te"
+    },
+    "ui/gtk/36abc913b9ba5188": {
+      "component": "po",
+      "context": "",
+      "korean": "대상",
+      "msgid": "Target",
+      "roles": [
+        "대상"
+      ]
+    },
+    "wikt/addition": {
+      "url": "https://en.wiktionary.org/wiki/addition#English"
+    },
+    "ui/gtk/deb5f0947cc1e3f4": {
+      "component": "po",
+      "context": "",
+      "korean": "동작",
+      "msgid": "Action",
+      "roles": [
+        "동작"
+      ]
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt/second": {
+      "url": "https://en.wiktionary.org/wiki/second#English"
+    },
+    "commonvoice/te/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/te/pages/demo.ftl"
+    },
+    "wikt-native/Telugu/అర్థము": {
+      "url": "https://en.wiktionary.org/wiki/%E0%B0%85%E0%B0%B0%E0%B1%8D%E0%B0%A5%E0%B0%AE%E0%B1%81#Telugu",
+      "language": "te"
+    },
+    "wikt/documentation": {
+      "url": "https://en.wiktionary.org/wiki/documentation#English"
+    },
+    "ui/gtk/60041dd87409b06f": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "방향",
+      "msgid": "Direction",
+      "roles": [
+        "방향"
+      ]
+    },
+    "ui/gtk/c3d9f540b5890330": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "변환(_C)",
+      "msgid": "_Convert",
+      "roles": [
+        "변환"
+      ]
+    },
+    "wikt/rectangle": {
+      "url": "https://en.wiktionary.org/wiki/rectangle#English"
+    },
+    "ui/libreoffice/03d67aa0e55aaff4": {
+      "component": "cui",
+      "context": "STR_INPUTDIALOG_NEWLIBRARYTITLE",
+      "korean": "새 라이브러리",
+      "msgid": "New Library",
+      "roles": [
+        "새라이브러리"
+      ]
+    },
+    "ui/libreoffice/4db13c920910af6d": {
+      "component": "sc",
+      "context": "movecopysheet|newNameLabel",
+      "korean": "새 이름(_N)",
+      "msgid": "New _name",
+      "roles": [
+        "새이름"
+      ]
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "ui/libreoffice/29c4cb07d8bf5f46": {
+      "component": "sfx2",
+      "context": "STR_GID_OPTIONS",
+      "korean": "선택사항",
+      "msgid": "Options",
+      "roles": [
+        "선택사항"
+      ]
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "ui/gtk/2762d4edf524f1a9": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "설정",
+      "msgid": "Settings",
+      "roles": [
+        "설정"
+      ]
+    },
+    "wikt/success": {
+      "url": "https://en.wiktionary.org/wiki/success#English"
+    },
+    "wikt/third": {
+      "url": "https://en.wiktionary.org/wiki/third#English"
+    },
+    "wikt/speed": {
+      "url": "https://en.wiktionary.org/wiki/speed#English"
+    },
+    "wikt-native/Telugu/పరిమాణము": {
+      "url": "https://en.wiktionary.org/wiki/%E0%B0%AA%E0%B0%B0%E0%B0%BF%E0%B0%AE%E0%B0%BE%E0%B0%A3%E0%B0%AE%E0%B1%81#Telugu",
+      "language": "te"
+    },
+    "ui/libreoffice/e7f16165711fa81c": {
+      "component": "sfx2",
+      "context": "STR_GID_MODIFY",
+      "korean": "수정",
+      "msgid": "Modify",
+      "roles": [
+        "수정"
+      ]
+    },
+    "ui/libreoffice/140db5c02f36512e": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "아래",
+      "msgid": "Bottom",
+      "roles": [
+        "아래"
+      ]
+    },
+    "ui/gtk/f357a636d8d50424": {
+      "component": "po",
+      "context": "",
+      "korean": "연결됨",
+      "msgid": "Connected",
+      "roles": [
+        "연결됨"
+      ]
+    },
+    "ui/gtk/37641390454eacb7": {
+      "component": "po",
+      "context": "Stock label",
+      "korean": "열기(_O)",
+      "msgid": "_Open",
+      "roles": [
+        "열기"
+      ]
+    },
+    "wikt/example": {
+      "url": "https://en.wiktionary.org/wiki/example#English"
+    },
+    "wikt/right": {
+      "url": "https://en.wiktionary.org/wiki/right#English"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt/capacity": {
+      "url": "https://en.wiktionary.org/wiki/capacity#English"
+    },
+    "ui/libreoffice/249f07f66cac5ce9": {
+      "component": "svx",
+      "context": "RID_SVXSW_FRAMEPOSITIONS",
+      "korean": "위",
+      "msgid": "Top",
+      "roles": [
+        "위"
+      ]
+    },
+    "ui/gtk/0b99c5b0c00a3636": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "위치",
+      "msgid": "Position",
+      "roles": [
+        "위치"
+      ]
+    },
+    "ui/libreoffice/39372842516ea1ca": {
+      "component": "sc",
+      "context": "databaroptions|label7",
+      "korean": "음수:",
+      "msgid": "Negative:",
+      "roles": [
+        "음수"
+      ]
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "ui/glib": {
+      "sha256": "05c2031f9bdf6b5aba7a06ca84f0b4aced28b19bf1b50c6ab25cc675277cbc3f",
+      "url": "https://download.gnome.org/sources/glib/2.82/glib-2.82.5.tar.xz"
+    },
+    "ui/glib/ba23e6e8b44596bf": {
+      "component": "po",
+      "context": "",
+      "korean": "인수:\n",
+      "msgid": "Arguments:\n",
+      "roles": [
+        "인수"
+      ]
+    },
+    "ui/libreoffice/5cae4a7f052f6bef": {
+      "component": "sc",
+      "context": "STR_UNDO_ENTERDATA",
+      "korean": "입력",
+      "msgid": "Input",
+      "roles": [
+        "입력"
+      ]
+    },
+    "ui/libreoffice/f4f43a0b999be8b3": {
+      "component": "sc",
+      "context": "SCSTR_QHELP_INPUTWND",
+      "korean": "입력줄",
+      "msgid": "Input line",
+      "roles": [
+        "입력줄"
+      ]
+    },
+    "wd/Q251": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q251.json",
+      "revision": 2582093256
+    },
+    "ui/gtk/14b30289393fb03b": {
+      "component": "po",
+      "context": "",
+      "korean": "지금(_N)",
+      "msgid": "_Now",
+      "roles": [
+        "지금"
+      ]
+    },
+    "wikt/difference": {
+      "url": "https://en.wiktionary.org/wiki/difference#English"
+    },
+    "ui/libreoffice/9f9fa95c9ef33971": {
+      "component": "sfx2",
+      "context": "STR_ANY_VALUE_TRUE",
+      "korean": "참",
+      "msgid": "True",
+      "roles": [
+        "참"
+      ]
+    },
+    "ui/gtk/528cf8107333e52d": {
+      "component": "po-properties",
+      "context": "",
+      "korean": "창",
+      "msgid": "Window",
+      "roles": [
+        "창"
+      ]
+    },
+    "wikt/first": {
+      "url": "https://en.wiktionary.org/wiki/first#English"
+    },
+    "wikt/maximum": {
+      "url": "https://en.wiktionary.org/wiki/maximum#English"
+    },
+    "wikt/minimum": {
+      "url": "https://en.wiktionary.org/wiki/minimum#English"
+    },
+    "ui/gtk/00d9ea57eea249ec": {
+      "component": "po",
+      "context": "",
+      "korean": "크기",
+      "msgid": "Size",
+      "roles": [
+        "크기"
+      ]
+    },
+    "ui/libreoffice/38d789ae55867e43": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_COMMUNICATION",
+      "korean": "통신",
+      "msgid": "Communication",
+      "roles": [
+        "통신"
+      ]
+    },
+    "ui/libreoffice/cc89a04692e5af71": {
+      "component": "starmath",
+      "context": "RID_UI_SYMBOLSET_NAMES",
+      "korean": "특수",
+      "msgid": "Special",
+      "roles": [
+        "특수"
+      ]
+    },
+    "wd/Q28865": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q28865.json",
+      "revision": 2579905709
+    },
+    "ui/libreoffice/c71b577c9238c294": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_FLAGS",
+      "korean": "플래그",
+      "msgid": "Flags",
+      "roles": [
+        "플래그"
+      ]
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "ui/libreoffice/31cc81ab3ef514dc": {
+      "component": "svx",
+      "context": "functionmenu|sum",
+      "korean": "합",
+      "msgid": "Sum",
+      "roles": [
+        "합"
+      ]
+    },
+    "wikt/screen": {
+      "url": "https://en.wiktionary.org/wiki/screen#English"
+    },
+    "ui/libreoffice/d397b7025ae62fa7": {
+      "component": "svx",
+      "context": "RID_GALLERYSTR_THEME_ENVIRONMENT",
+      "korean": "환경",
+      "msgid": "Environment",
+      "roles": [
+        "환경"
+      ]
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_నుడి",
+      "subject_role": "단어",
+      "attestation": [
+        "నుడి",
+        "wikt-native/Telugu",
+        {
+          "entry_language": "Telugu",
+          "form": "*noṭV",
+          "language": "dra-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wikt-native/Telugu/నుడి": {
+          "url": "https://en.wiktionary.org/wiki/%E0%B0%A8%E0%B1%81%E0%B0%A1%E0%B0%BF#Telugu",
+          "language": "te"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    },
+    "test_언어": {
+      "identifier": "test_భాష",
+      "subject_role": "언어",
+      "attestation": [
+        "భాష",
+        "mw/pagelang-language",
+        {
+          "entry_language": "Telugu",
+          "form": "भाषा",
+          "language": "sa",
+          "relation": "borrowed"
+        }
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

@@ -1,6 +1,6 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package 한국어.자체;
-/** 문자(文字), 부호(符號): UTF-8 바이트와 UTF-16 문자열의 변환. 정규화/조합 입력기는 별개다. */
+/** 문자(文字), 부호(符號): UTF-8 바이트와 UTF-16 문자열의 kaalula. 정규화/조합 입력기는 별개다. */
 public final class 문자 {
     public static int 바이트수(byte[] 자료) { return 자료.length; }
     private 문자() {}
@@ -8,7 +8,7 @@ public final class 문자 {
     public static boolean 같음(String 앞, String 뒤) { return 앞 == null ? 뒤 == null : 앞.equals(뒤); }
     public static String 붙이기(String 앞, String 뒤) { return 앞.concat(뒤); }
     public static String 자르기(String 글, int 시작, int 끝) { return 글.substring(시작, 끝); }
-    public static int 정수읽기(String 글) { try { return Integer.parseInt(글); } catch (NumberFormatException 오류) { throw new 숫자형식예외("숫자의 형식이나 범위를 확인하십시오."); } }
+    public static int 정수읽기(String 글) { try { return Integer.parseInt(글); } catch (NumberFormatException Fôti) { throw new 숫자형식예외("숫자의 형식이나 범위를 확인하십시오."); } }
     public static String 정수쓰기(int 수) { return Integer.toString(수); }
     public static int 코드포인트수(String 글) {
         int 수 = 0;

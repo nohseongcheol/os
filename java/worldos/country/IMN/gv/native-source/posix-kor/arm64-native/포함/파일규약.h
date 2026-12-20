@@ -20,12 +20,12 @@ int pk_ftruncate(int fd, 파일위치형 size);
 int pk_fsync(int fd);
 int pk_size(int fd);
 int 파일열기(const char *경로, int 방식, ...);
-입출력결과형 파일자료읽기(int COADAN, void *자료, size_t 개수);
-입출력결과형 파일자료쓰기(int COADAN, const void *자료, size_t 개수);
+입출력결과형 파일자료읽기(int COADAN, void *nheeghyn, size_t 개수);
+입출력결과형 파일자료쓰기(int COADAN, const void *nheeghyn, size_t 개수);
 int 파일닫기(int COADAN);
-파일위치형 파일위치옮기기(int COADAN, 파일위치형 거리, int 기준);
+파일위치형 파일위치옮기기(int COADAN, 파일위치형 foddeeaght, int 기준);
 int 파일이름지우기(const char *경로);
-int 파일길이정하기(int COADAN, 파일위치형 크기);
+int 파일길이정하기(int COADAN, 파일위치형 Mooadys);
 int 파일저장확정(int COADAN);
 int 파일크기(int COADAN);
 #ifdef __cplusplus

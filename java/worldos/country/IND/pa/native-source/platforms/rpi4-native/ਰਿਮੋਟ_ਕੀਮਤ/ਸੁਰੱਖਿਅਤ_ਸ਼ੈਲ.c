@@ -146,11 +146,11 @@ static void 요청처리(struct assh_event_request_s *ਇਵੈਂਟ) {
 void 원격살피기(void) {
     원격화면살피기();
     if(듣는곳<0)return;
-    uintptr_t 지금=보드밀리초();
-    if(ਪਿਅਰ_ਕੀਮਤ<0){if(지금<재접속시각)return;ਪਿਅਰ_ਕੀਮਤ=망연결받기(듣는곳);if(ਪਿਅਰ_ਕੀਮਤ<0)return;
-        접속시각=지금;assh_status_t ਗਲਤੀ=assh_session_create(ਸੰਦਰਭ_ਕੀਮਤ,&ਸਬੰਧ_e05f319b);
+    uintptr_t ਹੁਣੇ=보드밀리초();
+    if(ਪਿਅਰ_ਕੀਮਤ<0){if(ਹੁਣੇ<재접속시각)return;ਪਿਅਰ_ਕੀਮਤ=망연결받기(듣는곳);if(ਪਿਅਰ_ਕੀਮਤ<0)return;
+        접속시각=ਹੁਣੇ;assh_status_t ਗਲਤੀ=assh_session_create(ਸੰਦਰਭ_ਕੀਮਤ,&ਸਬੰਧ_e05f319b);
         if(ਗਲਤੀ){ਸਬੰਧ_e05f319b=0;진단("SSH session error ",ਗਲਤੀ);ਬੰਦ_ਕਰੋ_ਸਬੰਧ();return;}}
-    if((!인증됨&&지금-접속시각>30000)||닫을예정==2||(닫을예정&&지금>=닫는시각)){ਬੰਦ_ਕਰੋ_ਸਬੰਧ();return;}
+    if((!인증됨&&ਹੁਣੇ-접속시각>30000)||닫을예정==2||(닫을예정&&ਹੁਣੇ>=닫는시각)){ਬੰਦ_ਕਰੋ_ਸਬੰਧ();return;}
     if(ਚੈਨਲ_ਦਾਖਲਾ&&셸시작됨&&!닫을예정) {
         if(출력수){size_t 수=sizeof(출력줄)-출력앞;if(수>출력수)수=출력수;if(수>2048)수=2048;
             assh_status_t ਗਲਤੀ=assh_channel_data(ਚੈਨਲ_ਦਾਖਲਾ,출력줄+출력앞,&수);
@@ -159,12 +159,12 @@ void 원격살피기(void) {
         }
         if(ਅੰਤ_ਸਥਿਤੀ>=0&&!출력수){unsigned char ਸਥਿਤੀ_ਕੀਮਤ[4];assh_store_u32(ਸਥਿਤੀ_ਕੀਮਤ,(uint32_t)ਅੰਤ_ਸਥਿਤੀ);
             if(assh_request(ਸਬੰਧ_e05f319b,ਚੈਨਲ_ਦਾਖਲਾ,"exit-status",11,ਸਥਿਤੀ_ਕੀਮਤ,4,0)||assh_channel_eof(ਚੈਨਲ_ਦਾਖਲਾ)||assh_channel_close(ਚੈਨਲ_ਦਾਖਲਾ)) {ਬੰਦ_ਕਰੋ_ਸਬੰਧ();return;}
-            닫을예정=1;닫는시각=지금+3000;
+            닫을예정=1;닫는시각=ਹੁਣੇ+3000;
         }
     }
     for(unsigned 차례=0;차례<16;차례++) {
         struct assh_event_s ਇਵੈਂਟ;
-        if(!assh_event_get(ਸਬੰਧ_e05f319b,&ਇਵੈਂਟ,지금/1000)){ਬੰਦ_ਕਰੋ_ਸਬੰਧ();return;}
+        if(!assh_event_get(ਸਬੰਧ_e05f319b,&ਇਵੈਂਟ,ਹੁਣੇ/1000)){ਬੰਦ_ਕਰੋ_ਸਬੰਧ();return;}
         assh_status_t ਗਲਤੀ=ASSH_OK;int 쉬기=0,끊기=0;
         switch(ਇਵੈਂਟ.id) {
         case ASSH_EVENT_READ: {
@@ -211,7 +211,7 @@ void 원격살피기(void) {
         }
         case ASSH_EVENT_CHANNEL_EOF: break; /* stdin EOF does not close stdout. */
         case ASSH_EVENT_CHANNEL_CLOSE:
-        case ASSH_EVENT_CHANNEL_ABORT: ਚੈਨਲ_ਦਾਖਲਾ=0;셸시작됨=0;닫을예정=1;닫는시각=지금+1000;break;
+        case ASSH_EVENT_CHANNEL_ABORT: ਚੈਨਲ_ਦਾਖਲਾ=0;셸시작됨=0;닫을예정=1;닫는시각=ਹੁਣੇ+1000;break;
         case ASSH_EVENT_SESSION_ERROR: 인증됨=셸시작됨=0;진단("SSH error ",ਇਵੈਂਟ.session.error.code);끊기=1;break;
         case ASSH_EVENT_DISCONNECT: 끊기=1;break;
         default: break;

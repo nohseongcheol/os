@@ -7,12 +7,12 @@ import java.util.List;
 
 /** x86 전역 서술자표와 작업 अवस्था_मान खंड_मान 설정값을 보관한다. */
 public final class 전역서술자표 {
-    public static final class 조각 {
+    public static final class खंडा {
         private final int वॉलपेपर_मान;
         private final int 한계;
         private final int पहुँच_मान;
 
-        조각(int वॉलपेपर_मान, int 한계, int पहुँच_मान) {
+        खंडा(int वॉलपेपर_मान, int 한계, int पहुँच_मान) {
             this.वॉलपेपर_मान = वॉलपेपर_मान;
             this.한계 = 한계;
             this.पहुँच_मान = पहुँच_मान;
@@ -23,14 +23,14 @@ public final class 전역서술자표 {
         public int पहुँच_मान() { return पहुँच_मान; }
     }
 
-    private final List<조각> 조각들 = new ArrayList<조각>();
+    private final List<खंडा> 조각들 = new ArrayList<खंडा>();
 
     public int जोड़ें_एन्ट्री(int वॉलपेपर_मान, int 한계, int पहुँच_मान) {
-        조각들.add(new 조각(वॉलपेपर_मान, 한계, पहुँच_मान));
+        조각들.add(new खंडा(वॉलपेपर_मान, 한계, पहुँच_मान));
         return (조각들.size() - 1) * 8;
     }
 
-    public List<조각> 조각들() {
+    public List<खंडा> 조각들() {
         return Collections.unmodifiableList(조각들);
     }
 

@@ -5,9 +5,9 @@ import java.util.Arrays;
 
 /** VGA 문자 방식과 같은 80x25 문자 화면 모형이다. */
 public final class teikn_vise {
-    public static final int 너비 = 80;
-    public static final int 높이 = 25;
-    private final char[] 문자들 = new char[너비 * 높이];
+    public static final int breidd = 80;
+    public static final int høgd = 25;
+    private final char[] 문자들 = new char[breidd * høgd];
     private int 가로;
     private int vertikalvising_plassere;
 
@@ -24,11 +24,11 @@ public final class teikn_vise {
             } else {
                 문자출력(가로++, vertikalvising_plassere, 문자);
             }
-            if (가로 >= 너비) {
+            if (가로 >= breidd) {
                 가로 = 0;
                 vertikalvising_plassere++;
             }
-            if (vertikalvising_plassere >= 높이) {
+            if (vertikalvising_plassere >= høgd) {
                 위로밀기();
             }
         }
@@ -36,7 +36,7 @@ public final class teikn_vise {
 
     public char 문자(int 가로, int vertikalvising_plassere) {
         stadfeste_plassere(가로, vertikalvising_plassere);
-        return 문자들[vertikalvising_plassere * 너비 + 가로];
+        return 문자들[vertikalvising_plassere * breidd + 가로];
     }
 
     public void 지우기() {
@@ -47,17 +47,17 @@ public final class teikn_vise {
 
     private void 문자출력(int 가로, int vertikalvising_plassere, char 문자) {
         stadfeste_plassere(가로, vertikalvising_plassere);
-        문자들[vertikalvising_plassere * 너비 + 가로] = 문자;
+        문자들[vertikalvising_plassere * breidd + 가로] = 문자;
     }
 
     private void 위로밀기() {
-        System.arraycopy(문자들, 너비, 문자들, 0, 너비 * (높이 - 1));
-        Arrays.fill(문자들, 너비 * (높이 - 1), 문자들.length, ' ');
-        vertikalvising_plassere = 높이 - 1;
+        System.arraycopy(문자들, breidd, 문자들, 0, breidd * (høgd - 1));
+        Arrays.fill(문자들, breidd * (høgd - 1), 문자들.length, ' ');
+        vertikalvising_plassere = høgd - 1;
     }
 
     private void stadfeste_plassere(int 가로, int vertikalvising_plassere) {
-        if (가로 < 0 || 가로 >= 너비 || vertikalvising_plassere < 0 || vertikalvising_plassere >= 높이) {
+        if (가로 < 0 || 가로 >= breidd || vertikalvising_plassere < 0 || vertikalvising_plassere >= høgd) {
             throw new IllegalArgumentException("화면 위치가 올바르지 않습니다.");
         }
     }

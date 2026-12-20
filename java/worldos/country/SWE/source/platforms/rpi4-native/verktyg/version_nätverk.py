@@ -24,7 +24,7 @@ def Skapa_nätverk(rot_väg, C_kompilerare, Arkiv_verktyg, konfiguration_BITS, k
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(utleverans)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        köra_kommando([Arkiv_verktyg, 'rcs', 새라이브러리] + mål_Filer)
-        새라이브러리.replace(bibliotek)
+        Nytt_bibliotek=Path(임시경로)/'libnetwork.a'
+        köra_kommando([Arkiv_verktyg, 'rcs', Nytt_bibliotek] + mål_Filer)
+        Nytt_bibliotek.replace(bibliotek)
     return bibliotek

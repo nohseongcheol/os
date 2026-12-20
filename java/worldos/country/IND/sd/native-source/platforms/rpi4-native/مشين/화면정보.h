@@ -11,8 +11,8 @@ void 보드그림준비(volatile uint32_t *ڪوائف, unsigned 폭, unsigned ل
 int 보드그림범위(int *가로, int *세로, int *폭, int *لمبائي_قدر);
 int 보드그림시작(int 가로, int 세로, int 폭, int لمبائي_قدر);
 void 보드그림마침(void);
-void 보드사각그림(int 가로, int 세로, int 폭, int لمبائي_قدر, uint32_t 색);
-/* اصلي_ڪوائف نمائش_ڪريو_قدر 메모리에 기록한 پيل 수. پوائنٽر 갱신은 제외한다. */
+void 보드사각그림(int 가로, int 세로, int 폭, int لمبائي_قدر, uint32_t رنگ);
+/* اصلي_ڪوائف نمائش_ڪريو_قدر 메모리에 기록한 پيل عَدَدُ. پوائنٽر 갱신은 제외한다. */
 uint64_t 보드그림기록수(void);
 uint32_t 보드화면읽기(unsigned 가로, unsigned 세로);
 #endif

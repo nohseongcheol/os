@@ -133,7 +133,7 @@ class 네이티브시험(unittest.TestCase):
         선언 = '\n'.join('int вриједност{} = {};'.format(индекс, индекс) for индекс in range(270))
         덧셈 = '+'.join('вриједност{}'.format(индекс) for индекс in range(270))
         self.자바대조('public class 시험 { public static int 시작() {' + 선언 +
-                    'вриједност_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'вриједност269 += 300; return (' + 덧셈 + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [

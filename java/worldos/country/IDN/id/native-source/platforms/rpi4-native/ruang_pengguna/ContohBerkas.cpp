@@ -17,13 +17,13 @@ extern "C" int Mulai_pengguna_apl(int) {
     double terapung_p_VALUE = terapung_p_seed * 2.0 + 0.5;
     if (사용자호출(0, 0, 0, 0, 0, 0, 0) != 1 || terapung_p_VALUE != 3.0) return 16;
     static const char Isi_VALUE[] = "EL0 C++ → posix-kor → Java berkas · 안녕하세요 😀\n";
-    char 읽은값[sizeof(Isi_VALUE)] = {};
+    char nilaiTerbaca[sizeof(Isi_VALUE)] = {};
     {
         Otomatis_file berkas("ruang_pengguna.txt");
         int INDEX = berkas.서술자();
         if (INDEX < 0 || tulis_file_data(INDEX, Isi_VALUE, sizeof(Isi_VALUE)) != sizeof(Isi_VALUE)) return 2;
-        if (cari_file(INDEX, 0, 처음기준) || 파일자료읽기(INDEX, 읽은값, sizeof(읽은값)) != sizeof(읽은값)) return 3;
-        for (unsigned 순번 = 0; 순번 < sizeof(Isi_VALUE); 순번++) if (읽은값[순번] != Isi_VALUE[순번]) return 4;
+        if (cari_file(INDEX, 0, 처음기준) || 파일자료읽기(INDEX, nilaiTerbaca, sizeof(nilaiTerbaca)) != sizeof(nilaiTerbaca)) return 3;
+        for (unsigned 순번 = 0; 순번 < sizeof(Isi_VALUE); 순번++) if (nilaiTerbaca[순번] != Isi_VALUE[순번]) return 4;
     }
     if (소멸횟수 != 1) return 5;
     if (tulis_file_data(1, Isi_VALUE, sizeof(Isi_VALUE) - 1) != sizeof(Isi_VALUE) - 1) return 6;

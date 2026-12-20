@@ -34,7 +34,7 @@ class 한글입력시험(unittest.TestCase):
         자신.assertEqual(자신.SMS_buffer,'읽')
         for 예상결과 in ('일','이','ㅇ',''):
             자신.글쇠누르기(0xff08); 자신.assertEqual(자신.SMS_buffer,예상결과)
-        자신.TYPE_kategorya('gksk'); 자신.assertEqual(자신.SMS_buffer,'하나')
+        자신.TYPE_kategorya('gksk'); 자신.assertEqual(자신.SMS_buffer,'isá')
         자신.글쇠누르기(0xff08); 자신.assertEqual(자신.SMS_buffer,'하ㄴ')
 
     def test_전환반복확정(자신):

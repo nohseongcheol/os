@@ -3,7 +3,7 @@ package EMzantsi_Afrika.JZafOS.ikheneli;
 
 import EMzantsi_Afrika.JZafOS.기억공간.imemori_umphathi;
 import EMzantsi_Afrika.JZafOS.기억공간.ikhasi_umphathi;
-import EMzantsi_Afrika.JZafOS.입력.입력관리자;
+import EMzantsi_Afrika.JZafOS.Igalelo.입력관리자;
 import EMzantsi_Afrika.JZafOS.작업.Inkqubo_ixabiso;
 import EMzantsi_Afrika.JZafOS.작업.배정기;
 import EMzantsi_Afrika.JZafOS.체계호출.체계호출;

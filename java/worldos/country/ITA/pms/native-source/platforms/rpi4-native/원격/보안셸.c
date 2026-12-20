@@ -33,24 +33,24 @@ static int 듣는곳=-1,상대=-1,인증됨,셸시작됨,명령형,끝상태=-1,
 static uintptr_t 접속시각,재접속시각,닫는시각;
 static unsigned char 입력줄[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
-static void 진단(const char *말,unsigned 값) {
+static void 진단(const char *말,unsigned Valor) {
     while(*말)보드글자쓰기(*말++);
-    char 숫자[12];unsigned 수=0;do{숫자[수++]='0'+값%10;값/=10;}while(값);
+    char 숫자[12];unsigned 수=0;do{숫자[수++]='0'+Valor%10;Valor/=10;}while(Valor);
     while(수)보드글자쓰기(숫자[--수]);보드글자쓰기(10);
 }
-static assh_status_t 기억마련(void *자료,void **주소,size_t 크기,enum assh_alloc_type_e 종류) {
+static assh_status_t 기억마련(void *자료,void **주소,size_t Amzura_an_otet,enum assh_alloc_type_e 종류) {
     (void)자료;(void)종류;
-    if(!크기){원격해제(*주소);*주소=0;return ASSH_OK;}
-    void *새주소=원격재할당(*주소,크기);
+    if(!Amzura_an_otet){원격해제(*주소);*주소=0;return ASSH_OK;}
+    void *새주소=원격재할당(*주소,Amzura_an_otet);
     if(!새주소)return ASSH_ERR_MEM;*주소=새주소;return ASSH_OK;
 }
 static assh_status_t 난수준비(struct assh_context_s *자료,const struct assh_buffer_s *씨앗) {
-    (void)자료;(void)씨앗;unsigned char 시험[32];int 결과=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
-    return 결과?ASSH_ERR_CRYPTO:ASSH_OK;
+    (void)자료;(void)씨앗;unsigned char 시험[32];int arzultà=원격난수(시험,sizeof(시험));memset(시험,0,sizeof(시험));
+    return arzultà?ASSH_ERR_CRYPTO:ASSH_OK;
 }
-static assh_status_t 난수받기(struct assh_context_s *자료,uint8_t *결과,size_t 길이,uint_fast8_t 종류) {
+static assh_status_t 난수받기(struct assh_context_s *자료,uint8_t *arzultà,size_t 길이,uint_fast8_t 종류) {
     (void)자료;(void)종류;if(길이>65536)return ASSH_ERR_CRYPTO;
-    return 원격난수(결과,길이)?ASSH_ERR_CRYPTO:ASSH_OK;
+    return 원격난수(arzultà,길이)?ASSH_ERR_CRYPTO:ASSH_OK;
 }
 static void 난수끝(struct assh_context_s *자료){(void)자료;}
 static const struct assh_prng_s 난수기={난수준비,난수받기,난수끝};
@@ -97,8 +97,8 @@ static int 셸준비(void) {
         if(Eror){진단("SSH init error ",Eror);assh_context_release(문맥);문맥=0;return -5;}
     }
     int 창구=통신끝점만들기(1);if(창구<0)return 창구;통신주소재사용(창구);
-    int 결과=망주소묶기(창구,0,22);if(!결과)결과=연결기다리기(창구);
-    if(결과<0){통신닫기(창구);return 결과;}듣는곳=창구;return 0;
+    int arzultà=망주소묶기(창구,0,22);if(!arzultà)arzultà=연결기다리기(창구);
+    if(arzultà<0){통신닫기(창구);return arzultà;}듣는곳=창구;return 0;
 }
 uintptr_t 보드원격제어(uintptr_t 종류,uintptr_t 동작) {
     if(종류==1)return(uint32_t)원격화면제어(동작);

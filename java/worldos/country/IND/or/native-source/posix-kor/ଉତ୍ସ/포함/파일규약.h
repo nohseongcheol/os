@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define ଖୋଲିବା_ଫାଇଲ୍ open
-#define ସୃଷ୍ଟି_ଫାଇଲ୍ creat
-#define 파일자료읽기 read
-#define ଲିଖନ_ଫାଇଲ୍_ଡାଟା write
-#define ବନ୍ଦ_ଫାଇଲ୍ close
-#define ସୀକ୍_ଫାଇଲ୍ lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define ଅପସାରଣ_କରିବା_ଫାଇଲ୍_ଏଣ୍ଟ୍ରି_ନାମ unlink
-#define ସେଟ୍_ଫାଇଲ୍_ଦୈର୍ଘ୍ୟ ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int ଖୋଲିବା_ଫାଇଲ୍(const char *ଫାଇଲ୍_ଏଣ୍ଟ୍ରି_ନାମ, int ଖୋଲିବା_ସେଟିଂସ୍, ...);
+int ସୃଷ୍ଟି_ଫାଇଲ୍(const char *ଫାଇଲ୍_ଏଣ୍ଟ୍ରି_ନାମ, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *ଡାଟା, size_t 바이트수);
+ssize_t ଲିଖନ_ଫାଇଲ୍_ଡାଟା(int 파일서술자, const void *ଡାଟା, size_t 바이트수);
+int ବନ୍ଦ_ଫାଇଲ୍(int 파일서술자);
+off_t ସୀକ୍_ଫାଇଲ୍(int 파일서술자, off_t ଅଫ୍_ସେଟ୍_ମୂଲ୍ୟ, int ପ୍ରୋଜେକ୍ଟ୍_ରୁଟ୍);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int ଅପସାରଣ_କରିବା_ଫାଇଲ୍_ଏଣ୍ଟ୍ରି_ନାମ(const char *ଫାଇଲ୍_ଏଣ୍ଟ୍ରି_ନାମ);
+int ସେଟ୍_ଫାଇଲ୍_ଦୈର୍ଘ୍ୟ(int 파일서술자, off_t 바이트수);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *ସ୍ଥିତି_ମୂଲ୍ୟ_e10195a1);
+int 파일서술자제어(int 파일서술자, int ନିର୍ଦ୍ଦେଶ, ...);
+#ifdef __cplusplus
+}
+#endif
 #define ରିଡ଼୍_ଓନ୍ଲି_ମୂଲ୍ୟ O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define ପଢିବା_ଲେଖିବା O_RDWR

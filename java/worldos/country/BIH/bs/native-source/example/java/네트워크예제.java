@@ -16,9 +16,9 @@ public class 네트워크예제 {
             Spoji_se.TIMEOUT(700);
             byte[] poruka = 문자.부호화("JAVA TCP bs\n");
             Spoji_se.Ispis().Piši(poruka);
-            입력흐름 입력 = Spoji_se.입력();
+            입력흐름 Ulaz = Spoji_se.Ulaz();
             for (int 수 = 0; 수 < 문자.bajt_COUNT(poruka); 수++) {
-                검사.참인지(입력.Čitaj() == (poruka[수] & 255), "TCP odgovoriti 불일치");
+                검사.참인지(Ulaz.Čitaj() == (poruka[수] & 255), "TCP odgovoriti 불일치");
             }
         } finally { Spoji_se.Zatvori(); }
         전문통로 završna_tačka = 전문통로.Otvori(0);

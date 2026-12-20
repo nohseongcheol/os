@@ -5,12 +5,12 @@ import Português.nativo.campo_de_texto;
 import Português.nativo.botão;
 import Português.nativo.Evento_Fila;
 import Português.nativo.saídaTexto;
-import Português.nativo.실행할일;
-import Português.nativo.동작받이;
+import Português.nativo.TarefaExecutável;
+import Português.nativo.RecetorDeAções;
 import Português.nativo.Ação_aviso;
 
 /** nativo 커널의 Swing Janela: Português entrada_VALOR → botão → LEIAME_eb81d7d9 texto renovar. */
-public class ExemploJanela implements 실행할일, 동작받이 {
+public class ExemploJanela implements TarefaExecutável, RecetorDeAções {
     private Janela saudação_janela;
     private campo_de_texto nome_Campo;
     private Etiqueta saudação;
@@ -22,14 +22,14 @@ public class ExemploJanela implements 실행할일, 동작받이 {
         nome_Campo = new campo_de_texto("Português", 20, 64, 420, 30);
         saudação = new Etiqueta("Olá", 20, 152, 420, 28);
         saudação_janela.Adicionar_elemento(nome_Campo);
-        saudação_janela.Adicionar_elemento(new botão("인사하기", 20, 108, 180, 32, this));
+        saudação_janela.Adicionar_elemento(new botão("saudar", 20, 108, 180, 32, this));
         saudação_janela.Adicionar_elemento(saudação);
         saudação_janela.Adicionar_elemento(new Etiqueta("F9 / Shift+Space | X", 20, 204, 420, 28));
         saudação_janela.mostrar_janela();
-        saídaTexto.gravar_linha("GUI 예제 Preparar: ExemploJanela");
+        saídaTexto.gravar_linha("GUI Exemplos Preparar: ExemploJanela");
     }
 
-    public void 인사하기() {
+    public void saudar() {
         saudação_CONT_NÚM++;
         saudação.gravar_SMS("Olá, " + nome_Campo.leitura_SMS() + "님! (" + saudação_CONT_NÚM + ")");
         saídaTexto.gravar_linha("GUI saudação_ae353e94: " + saudação.leitura_SMS());
@@ -38,9 +38,9 @@ public class ExemploJanela implements 실행할일, 동작받이 {
     public void Executar() { abrir_janela(); }
     public void receber_Ação(Ação_aviso aviso) {
         saídaTexto.gravar_linha("Acção aviso: " + aviso.comando_SMS());
-        인사하기();
+        saudar();
     }
     public static void iniciar() {
-        Evento_Fila.나중에실행(new ExemploJanela());
+        Evento_Fila.invocarMaisTarde(new ExemploJanela());
     }
 }

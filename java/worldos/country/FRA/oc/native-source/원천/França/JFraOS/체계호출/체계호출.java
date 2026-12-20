@@ -4,12 +4,12 @@ package França.JFraOS.체계호출;
 import França.JFraOS.기억공간.쪽관리자;
 import França.JFraOS.작업.과정;
 import França.JFraOS.작업.배정기;
-import França.JFraOS.파일체계.실행파일적재기;
-import França.JFraOS.파일체계.파일체계;
-import França.JFraOS.파일체계.파일정보;
+import França.JFraOS.Sistèma_de_fichièrs.실행파일적재기;
+import França.JFraOS.Sistèma_de_fichièrs.Sistèma_de_fichièrs;
+import França.JFraOS.Sistèma_de_fichièrs.파일정보;
 import França.JFraOS.핵심.하드웨어;
-import França.JFraOS.입력.입력관리자;
-import França.JFraOS.입력.입력사건;
+import França.JFraOS.Entrada.입력관리자;
+import França.JFraOS.Entrada.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {
@@ -18,18 +18,18 @@ public final class 체계호출 {
     public static final int 찾기현재 = 1;
     public static final int 찾기끝 = 2;
 
-    private final 파일체계 파일체계;
+    private final Sistèma_de_fichièrs Sistèma_de_fichièrs;
     private final 쪽관리자 쪽관리;
     private final 배정기 배정기;
     private final 실행파일적재기 적재기 = new 실행파일적재기();
-    private final 하드웨어 장치;
+    private final 하드웨어 Aparelh;
     private final 입력관리자 입력관리;
 
-    public 체계호출(파일체계 파일체계, 쪽관리자 쪽관리, 배정기 배정기, 하드웨어 장치, 입력관리자 입력관리) {
-        this.파일체계 = 파일체계;
+    public 체계호출(Sistèma_de_fichièrs Sistèma_de_fichièrs, 쪽관리자 쪽관리, 배정기 배정기, 하드웨어 Aparelh, 입력관리자 입력관리) {
+        this.Sistèma_de_fichièrs = Sistèma_de_fichièrs;
         this.쪽관리 = 쪽관리;
         this.배정기 = 배정기;
-        this.장치 = 장치;
+        this.Aparelh = Aparelh;
         this.입력관리 = 입력관리;
     }
 
@@ -70,7 +70,7 @@ public final class 체계호출 {
         if (Talha < 0 || Talha > 자료.length) {
             return -22;
         }
-        장치.직렬출력(new String(자료, 0, Talha, java.nio.charset.StandardCharsets.UTF_8));
+        Aparelh.직렬출력(new String(자료, 0, Talha, java.nio.charset.StandardCharsets.UTF_8));
         return Talha;
     }
 
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().Tampar(서술자);
     }
 
-    public int 위치옮기기(과정 현재과정, int 서술자, int 거리, int 기준) {
-        return 현재과정.파일서술자().위치옮기기(서술자, 거리, 기준);
+    public int 위치옮기기(과정 현재과정, int 서술자, int distància, int 기준) {
+        return 현재과정.파일서술자().위치옮기기(서술자, distància, 기준);
     }
 
     public int 서술자복제(과정 현재과정, int 서술자) {
@@ -91,11 +91,11 @@ public final class 체계호출 {
     }
 
     public int 접근가능(String Nom, int 방식) {
-        파일정보 정보 = 파일체계.정보(Nom);
-        if (정보 == null) {
+        파일정보 informacion = Sistèma_de_fichièrs.informacion(Nom);
+        if (informacion == null) {
             return -2;
         }
-        if ((방식 & 1) != 0 && (정보.형태() & 0111) == 0) {
+        if ((방식 & 1) != 0 && (informacion.형태() & 0111) == 0) {
             return -13;
         }
         if ((방식 & 2) != 0) {
@@ -118,7 +118,7 @@ public final class 체계호출 {
     public int 유효무리식별자() { return 0; }
 
     public int 파일동기화(과정 현재과정, int 서술자) {
-        return 현재과정.파일서술자().정보(서술자) == null ? -9 : 0;
+        return 현재과정.파일서술자().informacion(서술자) == null ? -9 : 0;
     }
 
     public void 모두동기화() {
@@ -126,8 +126,8 @@ public final class 체계호출 {
     }
 
     public boolean 단말인가(과정 현재과정, int 서술자) {
-        파일정보 정보 = 현재과정.파일서술자().정보(서술자);
-        return 정보 != null && (정보.형태() & 0170000) == 0020000;
+        파일정보 informacion = 현재과정.파일서술자().informacion(서술자);
+        return informacion != null && (informacion.형태() & 0170000) == 0020000;
     }
 
     public int 파일제어(과정 현재과정, int 서술자, int Comanda, int 인자) {
@@ -141,7 +141,7 @@ public final class 체계호출 {
             return 현재과정.파일서술자().실행시닫기설정(서술자, (인자 & 1) != 0);
         }
         if (Comanda == 3) {
-            return 현재과정.파일서술자().정보(서술자) == null ? -9 : 읽기만;
+            return 현재과정.파일서술자().informacion(서술자) == null ? -9 : 읽기만;
         }
         if (Comanda == 4) {
             return 인자 == 읽기만 ? 0 : -30;
@@ -154,7 +154,7 @@ public final class 체계호출 {
     }
 
     public 파일정보 서술자정보(과정 현재과정, int 서술자) {
-        return 현재과정.파일서술자().정보(서술자);
+        return 현재과정.파일서술자().informacion(서술자);
     }
 
     public 체계정보 체계정보() {
@@ -162,7 +162,7 @@ public final class 체계호출 {
     }
 
     public 파일정보 파일정보(String Nom) {
-        return 파일체계.정보(Nom);
+        return Sistèma_de_fichièrs.informacion(Nom);
     }
 
     public 과정 과정복제(과정 부모) {
@@ -185,11 +185,11 @@ public final class 체계호출 {
         int 끝쪽 = (새끝 + 쪽관리자.쪽크기 - 1) / 쪽관리자.쪽크기;
         if (새끝 > 이전끝) {
             for (int 번호 = 첫쪽; 번호 < 끝쪽; 번호++) {
-                int 주소 = 번호 * 쪽관리자.쪽크기;
+                int Adreça = 번호 * 쪽관리자.쪽크기;
                 try {
-                    쪽관리.바이트읽기(현재과정.주소공간(), 주소);
-                } catch (IllegalStateException 오류) {
-                    쪽관리.쪽연결(현재과정.주소공간(), 주소, true);
+                    쪽관리.바이트읽기(현재과정.주소공간(), Adreça);
+                } catch (IllegalStateException ERROR) {
+                    쪽관리.쪽연결(현재과정.주소공간(), Adreça, true);
                 }
             }
         }
@@ -199,50 +199,50 @@ public final class 체계호출 {
 
     public int 프로그램끝늘리기(과정 현재과정, int 증가량) {
         int 이전끝 = 현재과정.프로그램끝();
-        int 결과 = 프로그램끝(현재과정, 이전끝 + 증가량);
-        return 결과 < 0 ? 결과 : 이전끝;
+        int resultat = 프로그램끝(현재과정, 이전끝 + 증가량);
+        return resultat < 0 ? resultat : 이전끝;
     }
 
     public int 실행(과정 현재과정, byte[] 실행파일) {
         return 실행(현재과정, 실행파일, new String[0], new String[0]);
     }
 
-    public int 실행(과정 현재과정, byte[] 실행파일, String[] 인자, String[] 환경) {
+    public int 실행(과정 현재과정, byte[] 실행파일, String[] 인자, String[] Environament) {
         실행파일적재기.실행영상 영상;
         try {
             영상 = 적재기.검사(실행파일);
-        } catch (IllegalArgumentException 오류) {
+        } catch (IllegalArgumentException ERROR) {
             return -8;
         }
-        if (인자 == null || 환경 == null || 인자.length > 16 || 환경.length > 16) {
+        if (인자 == null || Environament == null || 인자.length > 16 || Environament.length > 16) {
             return -7;
         }
         for (실행파일적재기.구역 구역 : 영상.구역들()) {
             if ((구역.깃발() & 2) == 0 || 구역.Talha() == 0) {
                 continue;
             }
-            int 첫쪽 = 구역.주소() / 쪽관리자.쪽크기;
-            int 끝쪽 = (구역.주소() + 구역.Talha() + 쪽관리자.쪽크기 - 1) / 쪽관리자.쪽크기;
+            int 첫쪽 = 구역.Adreça() / 쪽관리자.쪽크기;
+            int 끝쪽 = (구역.Adreça() + 구역.Talha() + 쪽관리자.쪽크기 - 1) / 쪽관리자.쪽크기;
             for (int 번호 = 첫쪽; 번호 < 끝쪽; 번호++) {
-                int 주소 = 번호 * 쪽관리자.쪽크기;
+                int Adreça = 번호 * 쪽관리자.쪽크기;
                 try {
-                    쪽관리.바이트읽기(현재과정.주소공간(), 주소);
-                    쪽관리.범위개인쓰기(현재과정.주소공간(), 주소, 쪽관리자.쪽크기);
-                } catch (IllegalStateException 오류) {
-                    쪽관리.쪽연결(현재과정.주소공간(), 주소, true);
+                    쪽관리.바이트읽기(현재과정.주소공간(), Adreça);
+                    쪽관리.범위개인쓰기(현재과정.주소공간(), Adreça, 쪽관리자.쪽크기);
+                } catch (IllegalStateException ERROR) {
+                    쪽관리.쪽연결(현재과정.주소공간(), Adreça, true);
                 }
             }
             for (int 번호 = 0; 번호 < 구역.Talha(); 번호++) {
-                byte 값 = 구역.종류() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
-                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.주소() + 번호, 값);
+                byte Valor = 구역.종류() == 8 ? 0 : 실행파일[구역.파일위치() + 번호];
+                쪽관리.바이트쓰기(현재과정.주소공간(), 구역.Adreça() + 번호, Valor);
             }
         }
-        현재과정.실행문맥설정(영상.시작주소(), 인자, 환경);
+        현재과정.실행문맥설정(영상.시작주소(), 인자, Environament);
         현재과정.파일서술자().실행시닫기();
         return 0;
     }
 
-    public void 끝내기(과정 현재과정, int 상태) {
-        현재과정.종료(상태);
+    public void 끝내기(과정 현재과정, int Estat) {
+        현재과정.종료(Estat);
     }
 }

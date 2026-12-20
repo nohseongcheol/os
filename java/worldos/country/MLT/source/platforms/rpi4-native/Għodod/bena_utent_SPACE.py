@@ -34,7 +34,7 @@ def ħalaq_utent_SPACE(għerq_mogħdija, 저장소경로, 시언어번역기, �
         klassi_mogħdija = Path(작업경로)
         eżegwixxa_kmand(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', klassi_mogħdija, '-sourcepath', klassi_mogħdija, '-d', klassi_mogħdija] +
-            [data_pożizzjoni for data_pożizzjoni in sorted((저장소경로 / 'os/utent/자바').glob('*.java')) if data_pożizzjoni.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [data_pożizzjoni for data_pożizzjoni in sorted((저장소경로 / 'os/utent/Java').glob('*.java')) if data_pożizzjoni.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         eżegwixxa_kmand(['sh', 저장소경로 / 'compiler/미리번역.sh', '--entry', 'għodda_entrata.serje',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(klassi_mogħdija.glob('*.class')))
     압축해제경로 = għerq_mogħdija / 'vendor/uzlib'

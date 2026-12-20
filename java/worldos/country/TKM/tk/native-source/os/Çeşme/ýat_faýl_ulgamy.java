@@ -90,9 +90,9 @@ public final class ýat_faýl_ulgamy {
             if (gyrmalanma_baha) { 문자단말.Ýaz("입력이 너무 깁니다. 원래 파일은 그대로입니다\n"); return; }
             int 수 = 0;
             while (수 < 64 && Ad[수] != 0) 수++;
-            int 결과 = Store_baha(Ad, 수, redaktirle_baha, redaktirle_ölçegi_üýtget);
-            문자단말.Ýaz(결과 >= 0 ? "보존한 baýt_baha 수: " : "보존 näsazlyk_baha: ");
-            문자단말.수쓰기(결과); 문자단말.문자(10);
+            int netije = Store_baha(Ad, 수, redaktirle_baha, redaktirle_ölçegi_üýtget);
+            문자단말.Ýaz(netije >= 0 ? "보존한 baýt_baha 수: " : "보존 näsazlyk_baha: ");
+            문자단말.수쓰기(netije); 문자단말.문자(10);
         } else if (setir_gyrmalanma || dowamlylyk_baha + 1 > 최대크기 - redaktirle_ölçegi_üýtget) gyrmalanma_baha = true;
         else {
             for (int 수 = 0; 수 < dowamlylyk_baha; 수++) redaktirle_baha[redaktirle_ölçegi_üýtget++] = 입력[수];
@@ -100,14 +100,14 @@ public final class ýat_faýl_ulgamy {
         }
     }
 
-    static void 예제(String Faýl, String Mazmun_baha) {
+    static void mysal(String Faýl, String Mazmun_baha) {
         for (int 수 = 0; 수 < 64; 수++) Ad[수] = 수 < Faýl.length() ? Faýl.charAt(수) : 0;
         for (int 수 = 0; 수 < Mazmun_baha.length(); 수++) redaktirle_baha[수] = Mazmun_baha.charAt(수);
         Store_baha(Ad, Faýl.length(), redaktirle_baha, Mazmun_baha.length());
     }
 
     static void Taýýarla() {
-        예제("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
+        mysal("Hello.java", "public class Hello {\n public static void main(String[] args) {\n  System.out.println(\"Hello from jkoros JVM!\");\n  int sum = 0;\n  for (int i = 1; i <= 10; i++) { sum = sum + i; }\n  System.out.println(sum);\n }\n}\n");
         int topar_baha = enjam_baha.자바파일묶음(), Ululyk = enjam_baha.자바파일묶음크기();
         if (Ululyk < 8 || 실행관리.수(topar_baha) != 0x464a4b4a) { 문자단말.Ýaz("올바르지 않은 Java Faýl topar_baha\n"); return; }
         int 개수 = 실행관리.수(topar_baha + 4);

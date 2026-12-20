@@ -164,7 +164,7 @@ public class לקבל_שיק {
                     assert 'OUTBOUND_TCP_UDP_PASS' in טקסט and 'exit 0' in טקסט, טקסט
                     assert עמית_ערך.수신됨 == {'tcp': 'TCP 한글\n'.encode(), 'udp': 'UDP 한글'.encode()}, עמית_ערך.수신됨
                     assert not עמית_ערך.오류들, עמית_ערך.오류들
-                    דוח_ערך_ddf2aaf3['outbound_peers'] = {종류: נתונים.decode() for 종류, נתונים in עמית_ערך.수신됨.items()}
+                    דוח_ערך_ddf2aaf3['outbound_peers'] = {מין: נתונים.decode() for מין, נתונים in עמית_ערך.수신됨.items()}
                 처음 = len(לרשום_שיא)
                 שלח('java לקבל_שיק\n'.encode())
                 לקבל(b'INBOUND_READY\r\n', 처음)
@@ -184,7 +184,7 @@ public class לקבל_שיק {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(לרשום_שיא)
                 שלח('java דוגמתחלון\n'.encode())
-                לקבל('GUI 예제 להכין: דוגמתחלון\r\n'.encode(), 처음)
+                לקבל('GUI דוגמאות להכין: דוגמתחלון\r\n'.encode(), 처음)
                 처음 = len(לרשום_שיא)
                 שלח(bytes([30, 2, 1, 0, 0, 0, 0]))
                 לקבל(처음=처음)

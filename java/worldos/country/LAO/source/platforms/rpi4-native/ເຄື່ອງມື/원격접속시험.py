@@ -59,14 +59,14 @@ def ແລ່ນ():
             도우미 = Path(임시)/'askpass'
             도우미.write_text('#!/usr/bin/python3\nimport os\nprint(os.environ["JKOROS_TEST_PASSWORD"])\n')
             도우미.chmod(0o700)
-            환경 = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
+            ສະພາບແວດລ້ອມ = dict(os.environ, DISPLAY=':999', SSH_ASKPASS=str(도우미), SSH_ASKPASS_REQUIRE='force')
             def ຮັກສາຄວາມປອດໄພ_ເຊລ(ລະຫັດຜ່ານ_ຄ່າ, ຄໍາແນະນໍາ_ຄ່າ, 추가=()):
-                환경['JKOROS_TEST_PASSWORD']=ລະຫັດຜ່ານ_ຄ່າ
+                ສະພາບແວດລ້ອມ['JKOROS_TEST_PASSWORD']=ລະຫັດຜ່ານ_ຄ່າ
                 인수=['ssh','-v']+list(추가)+['-p',str(ເຊລ_ຜອດ),'-o','StrictHostKeyChecking=no','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                     '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1',
                     '-o','ConnectTimeout=20','user@127.0.0.5',ຄໍາແນະນໍາ_ຄ່າ]
                 ມາດຕະການ=subprocess.run(인수,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
-                                    env=환경,start_new_session=True,timeout=50)
+                                    env=ສະພາບແວດລ້ອມ,start_new_session=True,timeout=50)
                 return ມາດຕະການ
             ມາດຕະການ=ຮັກສາຄວາມປອດໄພ_ເຊລ('!' + ການຕັ້ງຄ່າ['ssh_password'], 'echo SHOULD_NOT_RUN')
             (출력/'ssh-rejected.log').write_bytes(ມາດຕະການ.stderr)
@@ -98,7 +98,7 @@ def ແລ່ນ():
             time.sleep(.3)
             대화인수=['ssh','-tt','-p',str(ເຊລ_ຜອດ),'-o','StrictHostKeyChecking=yes','-o','UserKnownHostsFile='+str(Path(임시)/'known_hosts'),
                 '-o','PreferredAuthentications=password','-o','PubkeyAuthentication=no','-o','NumberOfPasswordPrompts=1','user@127.0.0.5']
-            ແບບໂຕ້ຕອບ_ສະໄຫມ=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=환경,start_new_session=True,bufsize=0)
+            ແບບໂຕ້ຕອບ_ສະໄຫມ=subprocess.Popen(대화인수,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,env=ສະພາບແວດລ້ອມ,start_new_session=True,bufsize=0)
             대화기록=bytearray();ການ_ເລືອກ_ຄ່າ=selectors.DefaultSelector();ການ_ເລືອກ_ຄ່າ.register(ແບບໂຕ້ຕອບ_ສະໄຫມ.stdout,selectors.EVENT_READ)
             def 대화읽기(ລາຍການ_ຄ່າ):
                 마감=time.monotonic()+30
@@ -139,22 +139,22 @@ def ແລ່ນ():
             ລາຍງານ_ຄ່າ['checks'].append('VNC incorrect password rejected')
             ເຊື່ອມຕໍ່,ສະຖານະ_ຄ່າ=화면인증(ການຕັ້ງຄ່າ['vnc_password']);assert ສະຖານະ_ຄ່າ==0
             with ເຊື່ອມຕໍ່:
-                ເຊື່ອມຕໍ່.sendall(b'\x01');초기=정확히(ເຊື່ອມຕໍ່,24);너비,높이=struct.unpack('!HH',초기[:4]);ຊື່=정확히(ເຊື່ອມຕໍ່,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==ຊື່
-                def 화면(증분=0):
-                    ເຊື່ອມຕໍ່.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(ເຊື່ອມຕໍ່,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    ການ_ແຕ້ມ_ຄ່າ=bytearray(너비*높이*4)
+                ເຊື່ອມຕໍ່.sendall(b'\x01');초기=정확히(ເຊື່ອມຕໍ່,24);ຄວາມກວ້າງ,ຄວາມສຸງ=struct.unpack('!HH',초기[:4]);ຊື່=정확히(ເຊື່ອມຕໍ່,struct.unpack('!I',초기[20:24])[0])
+                assert (ຄວາມກວ້າງ,ຄວາມສຸງ)==(640,480) and b'jkoros native'==ຊື່
+                def ຫນ້າຈໍ(증분=0):
+                    ເຊື່ອມຕໍ່.sendall(struct.pack('!BBHHHH',3,증분,0,0,ຄວາມກວ້າງ,ຄວາມສຸງ));머리=정확히(ເຊື່ອມຕໍ່,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    ການ_ແຕ້ມ_ຄ່າ=bytearray(ຄວາມກວ້າງ*ຄວາມສຸງ*4)
                     for _ in range(수):
-                        ຈຸດ_ພິ_ກັດ_x,ປຸ່ມ_Y_ຈຸດປະສານ,영역너비,영역높이,ວິ_ທີ_ໂຫມດ=struct.unpack('!HHHHi',정확히(ເຊື່ອມຕໍ່,12));assert ວິ_ທີ_ໂຫມດ==0 and ຈຸດ_ພິ_ກັດ_x+영역너비<=너비 and ປຸ່ມ_Y_ຈຸດປະສານ+영역높이<=높이
+                        ຈຸດ_ພິ_ກັດ_x,ປຸ່ມ_Y_ຈຸດປະສານ,영역너비,영역높이,ວິ_ທີ_ໂຫມດ=struct.unpack('!HHHHi',정확히(ເຊື່ອມຕໍ່,12));assert ວິ_ທີ_ໂຫມດ==0 and ຈຸດ_ພິ_ກັດ_x+영역너비<=ຄວາມກວ້າງ and ປຸ່ມ_Y_ຈຸດປະສານ+영역높이<=ຄວາມສຸງ
                         ເປ_ລ=정확히(ເຊື່ອມຕໍ່,영역너비*영역높이*4);합계+=len(ເປ_ລ)
-                        for ສາຍ in range(영역높이):ການ_ແຕ້ມ_ຄ່າ[((ປຸ່ມ_Y_ຈຸດປະສານ+ສາຍ)*너비+ຈຸດ_ພິ_ກັດ_x)*4:((ປຸ່ມ_Y_ຈຸດປະສານ+ສາຍ)*너비+ຈຸດ_ພິ_ກັດ_x+영역너비)*4]=ເປ_ລ[ສາຍ*영역너비*4:(ສາຍ+1)*영역너비*4]
+                        for ສາຍ in range(영역높이):ການ_ແຕ້ມ_ຄ່າ[((ປຸ່ມ_Y_ຈຸດປະສານ+ສາຍ)*ຄວາມກວ້າງ+ຈຸດ_ພິ_ກັດ_x)*4:((ປຸ່ມ_Y_ຈຸດປະສານ+ສາຍ)*ຄວາມກວ້າງ+ຈຸດ_ພິ_ກັດ_x+영역너비)*4]=ເປ_ລ[ສາຍ*영역너비*4:(ສາຍ+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(ການ_ແຕ້ມ_ຄ່າ),'raw','BGRX').save(str(출력/'native-vnc.png'))
+                        Image.frombytes('RGB',(ຄວາມກວ້າງ,ຄວາມສຸງ),bytes(ການ_ແຕ້ມ_ຄ່າ),'raw','BGRX').save(str(출력/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=ຫນ້າຈໍ();assert 수>0 and 합계==ຄວາມກວ້າງ*ຄວາມສຸງ*4
                 ລາຍງານ_ຄ່າ['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=ຫນ້າຈໍ(1);assert 합계<ຄວາມກວ້າງ*ຄວາມສຸງ*4
                 ລາຍງານ_ຄ່າ['checks'].append('RFB incremental update')
                 처음=len(ບັນທຶກ_ແຖວ)
                 for ຕົວອັກສອນ_ຄ່າ in 'echo VNC_NATIVE_PASS\r':

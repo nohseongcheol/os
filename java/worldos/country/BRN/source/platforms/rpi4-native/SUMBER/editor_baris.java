@@ -2,7 +2,7 @@
 /** UTF-8 bait_VALUE 경계를 지키는 삽입/삭제, 방향키, Perintah LOG_baris, Tab Selesai_VALUE. */
 public final class editor_baris {
     static boolean baris_perintah;
-    static int[] LOG_baris = new int[16 * 1024], LOG_kepanjangan = new int[16], stor_VALUE = new int[4096], 후보 = new int[64];
+    static int[] LOG_baris = new int[16 * 1024], LOG_kepanjangan = new int[16], stor_VALUE = new int[4096], calon = new int[64];
     static int LOG_COUNT, LOG_baris_tamat, Cari_VALUE, 저장길이, Saiz, kursor_VALUE, 후보수, 후보길이, Mula_tetingkap;
     static boolean 가로보기;
     static String 명령들 = "help info pwd cd ls mkdir rmdir touch cp mv rm cat edit load hex echo clear wc grep head tail tee env export unset history sh source true false exit terminal gui vi javac java python pip jaot cc tcc ftpd sshd vncd selamat_cangkerang jauh_papar run samples example tasks selftest ipconfig ip ifconfig ping route netstat ss ps top free df uptime poweroff";
@@ -19,7 +19,7 @@ public final class editor_baris {
         if(bait_COUNT<입력길이)return;
         for(int jawatan_INDEX=0;jawatan_INDEX<입력길이;jawatan_INDEX++)if(명령후보[jawatan_INDEX]!=pentafsir_perintah.baris[jawatan_INDEX])return;
         후보수++;후보길이=bait_COUNT+1;
-        for(int jawatan_INDEX=0;jawatan_INDEX<bait_COUNT;jawatan_INDEX++)후보[jawatan_INDEX]=명령후보[jawatan_INDEX];후보[bait_COUNT]=' ';
+        for(int jawatan_INDEX=0;jawatan_INDEX<bait_COUNT;jawatan_INDEX++)calon[jawatan_INDEX]=명령후보[jawatan_INDEX];calon[bait_COUNT]=' ';
     }
     static int hadapan_VALUE(int 읽는자리) { if (읽는자리 > 0) { 읽는자리--; while (읽는자리 > 0 && (pentafsir_perintah.baris[읽는자리] & 192) == 128) 읽는자리--; } return 읽는자리; }
     static int BACK_VALUE(int 읽는자리) { if (읽는자리 < Saiz) { 읽는자리++; while (읽는자리 < Saiz && (pentafsir_perintah.baris[읽는자리] & 192) == 128) 읽는자리++; } return 읽는자리; }
@@ -75,7 +75,7 @@ public final class editor_baris {
         if (pemasukan_COUNT < 총수 || pemasukan_COUNT > 62) return;
         for (int Loop_INDEX = 0; Loop_INDEX < 총수; Loop_INDEX++) if (data_ARRAY[Mula_jawatan + Loop_INDEX] != pentafsir_perintah.baris[접두말 + Loop_INDEX]) return;
         후보수++; 후보길이 = pemasukan_COUNT + 1;
-        for (int Loop_INDEX = 0; Loop_INDEX < pemasukan_COUNT; Loop_INDEX++) 후보[Loop_INDEX] = data_ARRAY[Mula_jawatan + Loop_INDEX]; 후보[pemasukan_COUNT] = 폴더번호 ? '/' : ' ';
+        for (int Loop_INDEX = 0; Loop_INDEX < pemasukan_COUNT; Loop_INDEX++) calon[Loop_INDEX] = data_ARRAY[Mula_jawatan + Loop_INDEX]; calon[pemasukan_COUNT] = 폴더번호 ? '/' : ' ';
     }
     static void Selesai_VALUE() {
         if (!baris_perintah || kursor_VALUE != Saiz) return;
@@ -104,14 +104,14 @@ public final class editor_baris {
         }
         if (후보수 != 1) { Papan.직렬쓰기(7); return; }
         for (int Loop_INDEX = pemasukan_COUNT; Loop_INDEX < 후보길이 && Saiz < pentafsir_perintah.baris.length - 1; Loop_INDEX++) {
-            if (후보[Loop_INDEX] == ' ' && Loop_INDEX != 후보길이 - 1) pentafsir_perintah.baris[Saiz++] = '\\';
-            pentafsir_perintah.baris[Saiz++] = 후보[Loop_INDEX];
+            if (calon[Loop_INDEX] == ' ' && Loop_INDEX != 후보길이 - 1) pentafsir_perintah.baris[Saiz++] = '\\';
+            pentafsir_perintah.baris[Saiz++] = calon[Loop_INDEX];
         }
         kursor_VALUE = Saiz; 다시();
     }
     static int 탈출읽기() {
-        int 시작점 = Papan.밀리초();
-        while (Papan.밀리초() - 시작점 < 80) { int bait_data = Papan.직렬읽기(); if (bait_data >= 0) return bait_data; Papan.YIELD_CPU(); }
+        int 시작점 = Papan.milisaat();
+        while (Papan.milisaat() - 시작점 < 80) { int bait_data = Papan.직렬읽기(); if (bait_data >= 0) return bait_data; Papan.YIELD_CPU(); }
         return -1;
     }
     static void 탈출() {

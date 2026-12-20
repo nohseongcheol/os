@@ -31,12 +31,12 @@ static struct assh_session_s *કનેક્શન_e05f319b;
 static struct assh_channel_s *ચૅનલ_પ્રવેશ;
 static int 듣는곳=-1,પીઅર_મૂલ્ય=-1,인증됨,셸시작됨,આદેશ_લખો,અંત_કરો_સ્થિતિ_2bce2943=-1,닫을예정,બૂટ_ભૂલ,શેલ_પ્રતીક્ષા_કરવી;
 static uintptr_t કનેક્શન_સમય,재접속시각,닫는시각;
-static unsigned char 입력줄[8192],출력줄[65536];
+static unsigned char ઈનપુટ_લીટી[8192],출력줄[65536];
 static unsigned 입력앞,입력수,출력앞,출력수,이전출력;
 static void 진단(const char *શબ્દ_પાઠ,unsigned મૂલ્ય) {
     while(*શબ્દ_પાઠ)보드글자쓰기(*શબ્દ_પાઠ++);
-    char અંક_મૂલ્ય[12];unsigned 수=0;do{અંક_મૂલ્ય[수++]='0'+મૂલ્ય%10;મૂલ્ય/=10;}while(મૂલ્ય);
-    while(수)보드글자쓰기(અંક_મૂલ્ય[--수]);보드글자쓰기(10);
+    char અંક_મૂલ્ય[12];unsigned નંબર=0;do{અંક_મૂલ્ય[નંબર++]='0'+મૂલ્ય%10;મૂલ્ય/=10;}while(મૂલ્ય);
+    while(નંબર)보드글자쓰기(અંક_મૂલ્ય[--નંબર]);보드글자쓰기(10);
 }
 static assh_status_t તૈયાર_કરો_મેમરી(void *ડેટા,void **સરનામું,size_t માપ,enum assh_alloc_type_e 종류) {
     (void)ડેટા;(void)종류;
@@ -60,12 +60,12 @@ static void બંધ_કરો_કનેક્શન(void) {
     if(પીઅર_મૂલ્ય>=0)બંધ_કરો_નેટવર્ક(પીઅર_મૂલ્ય);પીઅર_મૂલ્ય=-1;આદેશ_લખો=0;અંત_કરો_સ્થિતિ_2bce2943=-1;닫을예정=0;
     입력앞=입력수=출력앞=출력수=이전출력=0;재접속시각=보드밀리초()+250;
 }
-int 원격입력넣기(const unsigned char *ડેટા,unsigned 수) {
-    if(수>sizeof(입력줄)-입력수)return -11;
-    for(unsigned 순번=0;순번<수;순번++)입력줄[(입력앞+입력수++)%sizeof(입력줄)]=ડેટા[순번];return 수;
+int 원격입력넣기(const unsigned char *ડેટા,unsigned નંબર) {
+    if(નંબર>sizeof(ઈનપુટ_લીટી)-입력수)return -11;
+    for(unsigned 순번=0;순번<નંબર;순번++)ઈનપુટ_લીટી[(입력앞+입력수++)%sizeof(ઈનપુટ_લીટી)]=ડેટા[순번];return નંબર;
 }
 int 원격입력(void) {
-    if(!입력수)return -1;int વર્ણ_મૂલ્ય=입력줄[입력앞];입력앞=(입력앞+1)%sizeof(입력줄);입력수--;return વર્ણ_મૂલ્ય;
+    if(!입력수)return -1;int વર્ણ_મૂલ્ય=ઈનપુટ_લીટી[입력앞];입력앞=(입력앞+1)%sizeof(ઈનપુટ_લીટી);입력수--;return વર્ણ_મૂલ્ય;
 }
 void 원격출력(unsigned char વર્ણ_મૂલ્ય) {
     if(!셸시작됨||닫을예정)return;
@@ -137,7 +137,7 @@ static void 요청처리(struct assh_event_request_s *ઇવેંટ) {
         for(unsigned 순번=0;순번<લંબાઈ_મૂલ્ય;순번++)if(!આદેશ[순번])return;
         આદેશ_લખો=1;
     }else if(!같은말(&ઇવેંટ->type,"shell")||ઇવેંટ->rq_data.size)return;
-    if(sizeof(입력줄)-입력수<લંબાઈ_મૂલ્ય+2)return;
+    if(sizeof(ઈનપુટ_લીટી)-입력수<લંબાઈ_મૂલ્ય+2)return;
     const unsigned char 지움=21,끝=13;
     원격입력넣기(&지움,1);if(લંબાઈ_મૂલ્ય)원격입력넣기(આદેશ,લંબાઈ_મૂલ્ય);원격입력넣기(&끝,1);
     셸시작됨=1;ઇવેંટ->reply=ASSH_CONNECTION_REPLY_SUCCESS;
@@ -146,37 +146,37 @@ static void 요청처리(struct assh_event_request_s *ઇવેંટ) {
 void 원격살피기(void) {
     원격화면살피기();
     if(듣는곳<0)return;
-    uintptr_t 지금=보드밀리초();
-    if(પીઅર_મૂલ્ય<0){if(지금<재접속시각)return;પીઅર_મૂલ્ય=망연결받기(듣는곳);if(પીઅર_મૂલ્ય<0)return;
-        કનેક્શન_સમય=지금;assh_status_t ભૂલ=assh_session_create(સંદર્ભ_મૂલ્ય,&કનેક્શન_e05f319b);
+    uintptr_t હમણાં=보드밀리초();
+    if(પીઅર_મૂલ્ય<0){if(હમણાં<재접속시각)return;પીઅર_મૂલ્ય=망연결받기(듣는곳);if(પીઅર_મૂલ્ય<0)return;
+        કનેક્શન_સમય=હમણાં;assh_status_t ભૂલ=assh_session_create(સંદર્ભ_મૂલ્ય,&કનેક્શન_e05f319b);
         if(ભૂલ){કનેક્શન_e05f319b=0;진단("SSH session error ",ભૂલ);બંધ_કરો_કનેક્શન();return;}}
-    if((!인증됨&&지금-કનેક્શન_સમય>30000)||닫을예정==2||(닫을예정&&지금>=닫는시각)){બંધ_કરો_કનેક્શન();return;}
+    if((!인증됨&&હમણાં-કનેક્શન_સમય>30000)||닫을예정==2||(닫을예정&&હમણાં>=닫는시각)){બંધ_કરો_કનેક્શન();return;}
     if(ચૅનલ_પ્રવેશ&&셸시작됨&&!닫을예정) {
-        if(출력수){size_t 수=sizeof(출력줄)-출력앞;if(수>출력수)수=출력수;if(수>2048)수=2048;
-            assh_status_t ભૂલ=assh_channel_data(ચૅનલ_પ્રવેશ,출력줄+출력앞,&수);
-            if(!ભૂલ){출력앞=(출력앞+수)%sizeof(출력줄);출력수-=수;}
+        if(출력수){size_t નંબર=sizeof(출력줄)-출력앞;if(નંબર>출력수)નંબર=출력수;if(નંબર>2048)નંબર=2048;
+            assh_status_t ભૂલ=assh_channel_data(ચૅનલ_પ્રવેશ,출력줄+출력앞,&નંબર);
+            if(!ભૂલ){출력앞=(출력앞+નંબર)%sizeof(출력줄);출력수-=નંબર;}
             else if(ભૂલ!=ASSH_NO_DATA){બંધ_કરો_કનેક્શન();return;}
         }
         if(અંત_કરો_સ્થિતિ_2bce2943>=0&&!출력수){unsigned char સ્થિતિ_મૂલ્ય_e10195a1[4];assh_store_u32(સ્થિતિ_મૂલ્ય_e10195a1,(uint32_t)અંત_કરો_સ્થિતિ_2bce2943);
             if(assh_request(કનેક્શન_e05f319b,ચૅનલ_પ્રવેશ,"exit-status",11,સ્થિતિ_મૂલ્ય_e10195a1,4,0)||assh_channel_eof(ચૅનલ_પ્રવેશ)||assh_channel_close(ચૅનલ_પ્રવેશ)) {બંધ_કરો_કનેક્શન();return;}
-            닫을예정=1;닫는시각=지금+3000;
+            닫을예정=1;닫는시각=હમણાં+3000;
         }
     }
     for(unsigned 차례=0;차례<16;차례++) {
         struct assh_event_s ઇવેંટ;
-        if(!assh_event_get(કનેક્શન_e05f319b,&ઇવેંટ,지금/1000)){બંધ_કરો_કનેક્શન();return;}
+        if(!assh_event_get(કનેક્શન_e05f319b,&ઇવેંટ,હમણાં/1000)){બંધ_કરો_કનેક્શન();return;}
         assh_status_t ભૂલ=ASSH_OK;int 쉬기=0,끊기=0;
         switch(ઇવેંટ.id) {
         case ASSH_EVENT_READ: {
-            int 수=통신읽기(પીઅર_મૂલ્ય,ઇવેંટ.transport.read.buf.data,ઇવેંટ.transport.read.buf.size);
-            if(수>0)ઇવેંટ.transport.read.transferred=수;
-            else if(수==-11)쉬기=1;else 끊기=1;
+            int નંબર=통신읽기(પીઅર_મૂલ્ય,ઇવેંટ.transport.read.buf.data,ઇવેંટ.transport.read.buf.size);
+            if(નંબર>0)ઇવેંટ.transport.read.transferred=નંબર;
+            else if(નંબર==-11)쉬기=1;else 끊기=1;
             break;
         }
         case ASSH_EVENT_WRITE: {
-            int 수=통신쓰기(પીઅર_મૂલ્ય,ઇવેંટ.transport.write.buf.data,ઇવેંટ.transport.write.buf.size);
-            if(수>0)ઇવેંટ.transport.write.transferred=수;
-            else if(수==-11)쉬기=1;else 끊기=1;
+            int નંબર=통신쓰기(પીઅર_મૂલ્ય,ઇવેંટ.transport.write.buf.data,ઇવેંટ.transport.write.buf.size);
+            if(નંબર>0)ઇવેંટ.transport.write.transferred=નંબર;
+            else if(નંબર==-11)쉬기=1;else 끊기=1;
             break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_METHODS:
@@ -203,15 +203,15 @@ void 원격살피기(void) {
         case ASSH_EVENT_CHANNEL_DATA: {
             struct assh_event_channel_data_s *ડેટા=&ઇવેંટ.connection.channel_data;
             if(!셸시작됨||ડેટા->ch!=ચૅનલ_પ્રવેશ||ડેટા->ext){끊기=1;break;}
-            unsigned 수=ડેટા->data.size;if(수>sizeof(입력줄)-입력수)수=sizeof(입력줄)-입력수;
-            for(unsigned 순번=0;순번<수;순번++)if(ડેટા->data.data[순번]==4){અંત_કરો_સ્થિતિ_2bce2943=0;수=순번;ડેટા->transferred=ડેટા->data.size;break;}
-            원격입력넣기(ડેટા->data.data,수);if(!ડેટા->transferred)ડેટા->transferred=수;
-            if(!수&&અંત_કરો_સ્થિતિ_2bce2943<0)쉬기=1;
+            unsigned નંબર=ડેટા->data.size;if(નંબર>sizeof(ઈનપુટ_લીટી)-입력수)નંબર=sizeof(ઈનપુટ_લીટી)-입력수;
+            for(unsigned 순번=0;순번<નંબર;순번++)if(ડેટા->data.data[순번]==4){અંત_કરો_સ્થિતિ_2bce2943=0;નંબર=순번;ડેટા->transferred=ડેટા->data.size;break;}
+            원격입력넣기(ડેટા->data.data,નંબર);if(!ડેટા->transferred)ડેટા->transferred=નંબર;
+            if(!નંબર&&અંત_કરો_સ્થિતિ_2bce2943<0)쉬기=1;
             break;
         }
         case ASSH_EVENT_CHANNEL_EOF: break; /* stdin EOF does not close stdout. */
         case ASSH_EVENT_CHANNEL_CLOSE:
-        case ASSH_EVENT_CHANNEL_ABORT: ચૅનલ_પ્રવેશ=0;셸시작됨=0;닫을예정=1;닫는시각=지금+1000;break;
+        case ASSH_EVENT_CHANNEL_ABORT: ચૅનલ_પ્રવેશ=0;셸시작됨=0;닫을예정=1;닫는시각=હમણાં+1000;break;
         case ASSH_EVENT_SESSION_ERROR: 인증됨=셸시작됨=0;진단("SSH error ",ઇવેંટ.session.error.code);끊기=1;break;
         case ASSH_EVENT_DISCONNECT: 끊기=1;break;
         default: break;

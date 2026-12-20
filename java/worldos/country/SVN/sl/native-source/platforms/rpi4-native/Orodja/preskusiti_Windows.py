@@ -34,7 +34,7 @@ def Zaženi():
             기다리기(b'jkoros-native> ',0)
             lupina('terminal');ročica_dogodek(.3)
             lupina('mkdir first; cd first; export NAME=one')
-            poslati('vi 첫째.py\n'.encode(),b'NORMAL')
+            poslati('vi pŕvi.py\n'.encode(),b'NORMAL')
             poslati('i값 = 21\nprint(VALUE * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             končati_klic_odmik=time.monotonic()+3
@@ -42,22 +42,22 @@ def Zaženi():
             poslati(bližnjica_VALUE(1),b'TERMINAL FOCUS 2');ročica_dogodek(.2)
             assert b'/\r\n' in lupina('pwd')
             lupina('export NAME=two')
-            poslati('vi 둘째.txt\n'.encode(),b'NORMAL')
+            poslati('vi drúgi.txt\n'.encode(),b'NORMAL')
             poslati('i두 번째 okno\n'.encode(),b'INSERT')
             poslati(klik_gumb(180,12),b'TERMINAL FOCUS 1');ročica_dogodek(.2)
             ukaz_MODE();poslati(b':wq\r')
             assert b'one:/first' in lupina('echo "$NAME:$PWD"')
-            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in lupina('cat 첫째.py')
-            REZULTAT=lupina('python 첫째.py');assert b'42\r\n' in REZULTAT,REZULTAT
+            assert 'VALUE = 21\r\nprint(VALUE * 2)'.encode() in lupina('cat pŕvi.py')
+            REZULTAT=lupina('python pŕvi.py');assert b'42\r\n' in REZULTAT,REZULTAT
             # Close the first shell with its actual title-bar X; second editor resumes.
             poslati(klik_gumb(560,63),b'TERMINAL FOCUS 2');ročica_dogodek(.2)
             ukaz_MODE();poslati(b':wq\r')
             assert b'two:/' in lupina('echo "$NAME:$PWD"')
-            assert '두 번째 okno'.encode() in lupina('cat 둘째.txt')
+            assert '두 번째 okno'.encode() in lupina('cat drúgi.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            poslati('vi 둘째.txt\n'.encode(),b'NORMAL');poslati(b'xu',b'NORMAL')
+            poslati('vi drúgi.txt\n'.encode(),b'NORMAL');poslati(b'xu',b'NORMAL')
             poslati(b'iX',b'INSERT');ukaz_MODE();poslati(b':q\r',b'Unsaved')
-            poslati(b':q!\r');assert '두 번째 okno'.encode() in lupina('cat 둘째.txt')
+            poslati(b':q!\r');assert '두 번째 okno'.encode() in lupina('cat drúgi.txt')
             poslati(bližnjica_VALUE(1),b'TERMINAL FOCUS 1');ročica_dogodek(.2)
             poslati(bližnjica_VALUE(1),b'TERMINAL FOCUS 3');ročica_dogodek(.2)
             poslati(bližnjica_VALUE(1),b'TERMINAL FOCUS 4');ročica_dogodek(.2)

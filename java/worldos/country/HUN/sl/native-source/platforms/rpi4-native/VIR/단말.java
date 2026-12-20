@@ -15,9 +15,9 @@ public final class 단말 {
         for (int INDEX = 0; INDEX < Besedilo.length(); INDEX++) {
             int VALUE = Besedilo.charAt(INDEX);
             if (VALUE >= 0xd800 && VALUE <= 0xdbff && INDEX + 1 < Besedilo.length()) {
-                int 아래 = Besedilo.charAt(INDEX + 1);
-                if (아래 >= 0xdc00 && 아래 <= 0xdfff) {
-                    VALUE = 0x10000 + ((VALUE - 0xd800) << 10) + 아래 - 0xdc00; INDEX++;
+                int Spodaj = Besedilo.charAt(INDEX + 1);
+                if (Spodaj >= 0xdc00 && Spodaj <= 0xdfff) {
+                    VALUE = 0x10000 + ((VALUE - 0xd800) << 10) + Spodaj - 0xdc00; INDEX++;
                 }
             }
             if (VALUE >= 0xd800 && VALUE <= 0xdfff) VALUE = 0xfffd;

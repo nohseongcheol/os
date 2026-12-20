@@ -61,7 +61,7 @@ def Executar_2():
             까지('한글 읽'.encode(),DESPRAZAMENTO_VALOR); 까지(b'jkoros-native> ',DESPRAZAMENTO_VALOR)
             DESPRAZAMENTO_VALOR=len(대화기록); 글자입력('help ko\n')
             까지('한/영 Chave_VALOR, Shift+Space 또는 F9'.encode(),DESPRAZAMENTO_VALOR); 까지(b'jkoros-native> ',DESPRAZAMENTO_VALOR)
-            DESPRAZAMENTO_VALOR=len(대화기록); 글자입력('clear\necho "VNC 한글 입력 😀"\n'); 까지('VNC 한글 입력 😀\r\n'.encode(),DESPRAZAMENTO_VALOR)
+            DESPRAZAMENTO_VALOR=len(대화기록); 글자입력('clear\necho "VNC 한글 Entrada 😀"\n'); 까지('VNC 한글 Entrada 😀\r\n'.encode(),DESPRAZAMENTO_VALOR)
             DESPRAZAMENTO_VALOR=len(대화기록); 누름값(0xffe3); 누름값(ord('u')); 누름값(ord('u'),False); 누름값(0xffe3,False); 글자입력('echo CONTROL_OK\n'); 까지(b'\r\nCONTROL_OK\r\n',DESPRAZAMENTO_VALOR)
             # A shared clipboard is not a paste command. Require explicit Ctrl+Shift+V.
             portapapeis_VALOR='echo "pegar_VALOR 완료"\n'.encode(); DESPRAZAMENTO_VALOR=len(대화기록)

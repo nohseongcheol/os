@@ -191,8 +191,8 @@ int 유선장치있음(void) {
 err_t រៀបចំ_ដែលប្រើខ្សែ_ណិតវឺក(struct netif *ឧបករណ៍_តំលៃ) {
     unsigned char អ៊ីម៉ែល[6];
     if (!유선장치있음() || !ផ្ទាំង_ម៉ាស៊ីន_អ៊ីម៉ែល(អ៊ីម៉ែល) || (អ៊ីម៉ែល[0] & 1)) return ERR_IF;
-    unsigned 합 = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) 합 |= អ៊ីម៉ែល[순번];
-    if (!합) return ERR_IF;
+    unsigned ផលបូក = 0; for (unsigned 순번 = 0; 순번 < 6; 순번++) ផលបូក |= អ៊ីម៉ែល[순번];
+    if (!ផលបូក) return ERR_IF;
     memset(&ដែលប្រើខ្សែ_តំលៃ, 0, sizeof(ដែលប្រើខ្សែ_តំលៃ));
     유선저장기(GENET_INTRL2_CPU_SET_MASK) = UINT32_MAX;
     유선저장기(GENET_RX_DMA_CTRL) = 유선저장기(GENET_TX_DMA_CTRL) = 0;

@@ -50,15 +50,15 @@ def endesha():
     if 인수.tinycc:
         if not 인수.sdk:
             kichanganuzi_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = 인수.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        khuendelea = 인수.sdk.resolve()
+        산술 = sorted((khuendelea / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (khuendelea / 'usr/include/stdio.h').is_file():
             kichanganuzi_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [uteuzi_thamani for uteuzi_thamani in Mipangilio if uteuzi_thamani != '-mgeneral-regs-only']
         fikio_thamani = 새묶음 / '번역기.o'
         tekeleza_amri([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', 기준 / '시언어번역기', '-I', 기준 / 'vendor/tinycc', '-I', 기준 / 'mtumiaji',
-             '-I', jenga_mfumo / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', 기준 / '시언어번역기/번역기.c', '-o', fikio_thamani])
+             '-I', jenga_mfumo / 'ccompiler', '-isystem', khuendelea / 'usr/include', '-c', 기준 / '시언어번역기/번역기.c', '-o', fikio_thamani])
         tekeleza_amri([kiunganisho, '--gc-sections', '-T', 기준 / 'mtumiaji/Kiungo_Muundo.ld', '-z', 'max-page-size=4096',
              '-o', jenga_mfumo / 'user/cc.elf', jenga_mfumo / 'user/start.o', jenga_mfumo / 'user/runtime.o', fikio_thamani] +
              [jenga_mfumo / 'ccompiler' / (Jina + '.o') for Jina in ('muda_wa_kuendesha_lugha_ya_kawaida_Auni', 'endesha', '미리번역', '되돌림')] +

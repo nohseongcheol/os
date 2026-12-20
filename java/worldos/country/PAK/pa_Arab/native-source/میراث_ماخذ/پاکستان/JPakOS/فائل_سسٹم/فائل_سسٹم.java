@@ -48,7 +48,7 @@ public final class فائل_سسٹم {
         if (ناں == null) {
             throw new NullPointerException("فائل 이름이 없습니다.");
         }
-        String 결과 = ناں.startsWith("/") ? ناں.substring(1) : ناں;
-        return 결과.toUpperCase(Locale.ROOT);
+        String نَتِیجَہ = ناں.startsWith("/") ? ناں.substring(1) : ناں;
+        return نَتِیجَہ.toUpperCase(Locale.ROOT);
     }
 }

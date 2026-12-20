@@ -27,7 +27,7 @@ def 시작():
         'pijunnautitaarumaniq_qaujigiarli': '''public class pijunnautitaarumaniq_qaujigiarli {
  public static void main(String[] 인수) {
   System.out.println("EL0_PROBE_READY");
-  int 수 = 0; while (true) { 수++; }
+  int ᓈᓴᐅᑦ = 0; while (true) { ᓈᓴᐅᑦ++; }
  }
 }''',
         'Kasuqatigiitsimajut_qaujigiarli': '''import java.net.*;

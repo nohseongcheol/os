@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** e_e_emeng_Boleng IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** e_e_emeng_Boleng IPv4/ARP/UDP. Bogolo 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class Neteweke_kokoanyodinepe {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int Neteweke_mmaseke = 0xffffff00; /* ip.conf:NETMASK */
@@ -9,11 +9,11 @@ public final class Neteweke_kokoanyodinepe {
     static int[] 받은자료 = new int[4096], 찾은장치 = new int[6];
     static int 찾을주소 = 0, 찾은주소 = 0, setlhaodi_Boleng = 0, 폐기수 = 0;
 
-    static int Palotlalo_16(int[] Foreimi_tshupane, int 위치) { return (Foreimi_tshupane[위치] << 8) | Foreimi_tshupane[위치 + 1]; }
-    static int Palotlalo_32(int[] Foreimi_tshupane, int 위치) { return (Palotlalo_16(Foreimi_tshupane, 위치) << 16) | Palotlalo_16(Foreimi_tshupane, 위치 + 2); }
-    static void 넣기16(int[] Foreimi_tshupane, int 위치, int Boleng) { Foreimi_tshupane[위치] = (Boleng >>> 8) & 255; Foreimi_tshupane[위치 + 1] = Boleng & 255; }
-    static void 넣기32(int[] Foreimi_tshupane, int 위치, int Boleng) { 넣기16(Foreimi_tshupane, 위치, Boleng >>> 16); 넣기16(Foreimi_tshupane, 위치 + 2, Boleng); }
-    static int 합(int[] Foreimi_tshupane, int dirisa, int boleele_Boleng, int Boleng) {
+    static int Palotlalo_16(int[] Foreimi_tshupane, int felo) { return (Foreimi_tshupane[felo] << 8) | Foreimi_tshupane[felo + 1]; }
+    static int Palotlalo_32(int[] Foreimi_tshupane, int felo) { return (Palotlalo_16(Foreimi_tshupane, felo) << 16) | Palotlalo_16(Foreimi_tshupane, felo + 2); }
+    static void 넣기16(int[] Foreimi_tshupane, int felo, int Boleng) { Foreimi_tshupane[felo] = (Boleng >>> 8) & 255; Foreimi_tshupane[felo + 1] = Boleng & 255; }
+    static void 넣기32(int[] Foreimi_tshupane, int felo, int Boleng) { 넣기16(Foreimi_tshupane, felo, Boleng >>> 16); 넣기16(Foreimi_tshupane, felo + 2, Boleng); }
+    static int Palo(int[] Foreimi_tshupane, int dirisa, int boleele_Boleng, int Boleng) {
         for (int tshupane = 0; tshupane < boleele_Boleng; tshupane += 2)
             Boleng += (Foreimi_tshupane[dirisa + tshupane] << 8) | (tshupane + 1 < boleele_Boleng ? Foreimi_tshupane[dirisa + tshupane + 1] : 0);
         while ((Boleng >>> 16) != 0) Boleng = (Boleng & 65535) + (Boleng >>> 16);
@@ -112,11 +112,11 @@ public final class Neteweke_kokoanyodinepe {
         int setlhogo_boleele = (입력틀[14] & 15) * 4, 전체길이 = Palotlalo_16(입력틀, 16);
         if (setlhogo_boleele < 20 || setlhogo_boleele > 60 || 전체길이 < setlhogo_boleele + 8 || 전체길이 > boleele_Boleng - 14
             || (Palotlalo_16(입력틀, 20) & 0x3fff) != 0 || 입력틀[23] != 17
-            || Palotlalo_32(입력틀, 30) != 내주소 || 합(입력틀, 14, setlhogo_boleele, 0) != 65535) { 폐기수++; return; }
+            || Palotlalo_32(입력틀, 30) != 내주소 || Palo(입력틀, 14, setlhogo_boleele, 0) != 65535) { 폐기수++; return; }
         int dirisa = 14 + setlhogo_boleele, tshedimosetso_boleele = Palotlalo_16(입력틀, dirisa + 4);
         if (tshedimosetso_boleele < 8 || tshedimosetso_boleele != 전체길이 - setlhogo_boleele || tshedimosetso_boleele > 1032) { 폐기수++; return; }
         int 출발 = Palotlalo_32(입력틀, 26);
-        if (Palotlalo_16(입력틀, dirisa + 6) != 0 && 합(입력틀, dirisa, tshedimosetso_boleele, 가상머리합(출발, 내주소, tshedimosetso_boleele)) != 65535) {
+        if (Palotlalo_16(입력틀, dirisa + 6) != 0 && Palo(입력틀, dirisa, tshedimosetso_boleele, 가상머리합(출발, 내주소, tshedimosetso_boleele)) != 65535) {
             폐기수++; return;
         }
         int bogorogelo_Boleng = Palotlalo_16(입력틀, dirisa + 2);
@@ -137,14 +137,14 @@ public final class Neteweke_kokoanyodinepe {
     }
     static int batla_aterese(int aterese) {
         if (aterese == 0 || aterese == -1 || (aterese >>> 28) >= 14 || (aterese >>> 24) == 127 || aterese == 내주소) return -101;
-        int 다음 = (aterese & Neteweke_mmaseke) == (내주소 & Neteweke_mmaseke) ? aterese : kgorotsamaiso_Boleng;
-        if (다음 == 찾은주소) return 0;
-        찾을주소 = 다음;
+        int E_e_Latelang = (aterese & Neteweke_mmaseke) == (내주소 & Neteweke_mmaseke) ? aterese : kgorotsamaiso_Boleng;
+        if (E_e_Latelang == 찾은주소) return 0;
+        찾을주소 = E_e_Latelang;
         int dirisa = mobaele_Boleng.밀리초(), 다음요청 = dirisa;
         while (mobaele_Boleng.밀리초() - dirisa < 1000) {
-            if (mobaele_Boleng.밀리초() - 다음요청 >= 0) { 주소요청(다음); 다음요청 += 300; }
+            if (mobaele_Boleng.밀리초() - 다음요청 >= 0) { 주소요청(E_e_Latelang); 다음요청 += 300; }
             netefatsa();
-            if (찾은주소 == 다음) return 0;
+            if (찾은주소 == E_e_Latelang) return 0;
             mobaele_Boleng.잠시양보();
         }
         return -110;
@@ -154,21 +154,21 @@ public final class Neteweke_kokoanyodinepe {
         if (sebaka_tsenyo < 0) return -9;
         if (Neteweke_selaodi.입출력기준주소 == 0) return -19;
         if (접속번호 < 1 || 접속번호 > 65535 || boleele_Boleng < 0 || boleele_Boleng > 1024) return -22;
-        int 결과 = batla_aterese(aterese);
-        if (결과 < 0) return 결과;
+        int botso = batla_aterese(aterese);
+        if (botso < 0) return botso;
         바깥머리(0x0800, false);
         출력틀[14] = 0x45; 출력틀[15] = 0; 넣기16(출력틀, 16, 28 + boleele_Boleng);
         넣기16(출력틀, 18, setlhaodi_Boleng++); 넣기16(출력틀, 20, 0x4000);
         출력틀[22] = 64; 출력틀[23] = 17; 넣기16(출력틀, 24, 0);
         넣기32(출력틀, 26, 내주소); 넣기32(출력틀, 30, aterese);
-        넣기16(출력틀, 24, ~합(출력틀, 14, 20, 0));
+        넣기16(출력틀, 24, ~Palo(출력틀, 14, 20, 0));
         넣기16(출력틀, 34, 접속번호들[sebaka_tsenyo]); 넣기16(출력틀, 36, 접속번호);
         넣기16(출력틀, 38, boleele_Boleng + 8); 넣기16(출력틀, 40, 0);
         for (int tshupane = 0; tshupane < boleele_Boleng; tshupane++) 출력틀[42 + tshupane] = tshedimosetso[tshupane] & 255;
-        int 검사합 = (~합(출력틀, 34, boleele_Boleng + 8, 가상머리합(내주소, aterese, boleele_Boleng + 8))) & 65535;
+        int 검사합 = (~Palo(출력틀, 34, boleele_Boleng + 8, 가상머리합(내주소, aterese, boleele_Boleng + 8))) & 65535;
         넣기16(출력틀, 40, 검사합 == 0 ? 65535 : 검사합);
-        결과 = Neteweke_selaodi.romela(출력틀, boleele_Boleng + 42);
-        return 결과 < 0 ? 결과 : boleele_Boleng;
+        botso = Neteweke_selaodi.romela(출력틀, boleele_Boleng + 42);
+        return botso < 0 ? botso : boleele_Boleng;
     }
     static int 받기(int mokgwakamogelo_Boleng, int[] tshedimosetso, int 용량, int 제한) {
         int sebaka_tsenyo = tshupane(mokgwakamogelo_Boleng);

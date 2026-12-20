@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배포 묶음에서 libassh/TinyCC를 교체하고 자체 커널을 다시 연결한다."""
+"""Dáileadh 묶음에서 libassh/TinyCC를 교체하고 자체 커널을 다시 연결한다."""
 import argparse
 import hashlib
 import json
@@ -19,7 +19,7 @@ def Rith_ordú(Word_SMS):
 def Rith_2():
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 fíoraigh')
-    해석기.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a 사용')
+    해석기.add_argument('--libassh-archive', type=Path, help='별도로 Athraigh·컴파일한 libassh.a 사용')
     해석기.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 다시 컴파일하고 커널에 탑재')
     해석기.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     Argóintí = 해석기.parse_args()
@@ -50,15 +50,15 @@ def Rith_2():
     if Argóintí.tinycc:
         if not Argóintí.sdk:
             해석기.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = Argóintí.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        forás = Argóintí.sdk.resolve()
+        산술 = sorted((forás / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (forás / 'usr/include/stdio.h').is_file():
             해석기.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [roghnú_VALUE for roghnú_VALUE in Socruithe if roghnú_VALUE != '-mgeneral-regs-only']
         sprioc_VALUE = 새묶음 / '번역기.o'
         Rith_ordú([번역기] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', teilgean_fréamh / '시언어번역기', '-I', teilgean_fréamh / 'vendor/tinycc', '-I', teilgean_fréamh / 'úsáideoir',
-             '-I', tóg_córas / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', teilgean_fréamh / '시언어번역기/번역기.c', '-o', sprioc_VALUE])
+             '-I', tóg_córas / 'ccompiler', '-isystem', forás / 'usr/include', '-c', teilgean_fréamh / '시언어번역기/번역기.c', '-o', sprioc_VALUE])
         Rith_ordú([nascóir, '--gc-sections', '-T', teilgean_fréamh / 'úsáideoir/Nasc_dáileadh.ld', '-z', 'max-page-size=4096',
              '-o', tóg_córas / 'user/cc.elf', tóg_córas / 'user/start.o', tóg_córas / 'user/runtime.o', sprioc_VALUE] +
              [tóg_córas / 'ccompiler' / (Ainm + '.o') for Ainm in ('am_rite_teanga_coiteann_Tacaíocht', 'Rith_2', '미리번역', 'return_traschóiritheoir')] +

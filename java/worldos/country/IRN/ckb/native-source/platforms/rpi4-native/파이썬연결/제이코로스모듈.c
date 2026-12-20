@@ -4,7 +4,7 @@
 #include "py/mperrno.h"
 #include "호출.h"
 #include "통신규약.h"
-static intptr_t 결과검사(intptr_t 결과) { if (결과 < 0) mp_raise_OSError(-결과); return 결과; }
+static intptr_t 결과검사(intptr_t ئەنجام) { if (ئەنجام < 0) mp_raise_OSError(-ئەنجام); return ئەنجام; }
 static const char *گوزەر_ئارگیومێنت(mp_obj_t نرخ) {
     size_t 개수; const char *گوزەر = mp_obj_str_get_data(نرخ, &개수);
     if (!개수 || 개수 > 63) mp_raise_OSError(36 /* ENAMETOOLONG */);
@@ -18,8 +18,8 @@ static mp_obj_t 파일읽기(mp_obj_t ناو) {
     if (nlr_push(&비지역복귀) == 0) {
         size_t گۆڕینی_ئەندازە = 결과검사(사용자호출(9, فایل_دەسک, 0, 0, 0, 0, 0));
         vstr_t دەیتا; vstr_init_len(&دەیتا, گۆڕینی_ئەندازە);
-        intptr_t 결과 = 사용자호출(2, فایل_دەسک, (uintptr_t)دەیتا.buf, گۆڕینی_ئەندازە, 0, 0, 0);
-        결과검사(결과); دەیتا.len = 결과;
+        intptr_t ئەنجام = 사용자호출(2, فایل_دەسک, (uintptr_t)دەیتا.buf, گۆڕینی_ئەندازە, 0, 0, 0);
+        결과검사(ئەنجام); دەیتا.len = ئەنجام;
         mp_obj_t نرخ = mp_obj_new_bytes_from_vstr(&دەیتا);
         nlr_pop(); 사용자호출(4, فایل_دەسک, 0, 0, 0, 0, 0); return نرخ;
     }
@@ -64,8 +64,8 @@ static mp_obj_t 전문열기(mp_obj_t 접속번호) {
     int 자료위치 = mp_obj_get_int(접속번호); if (자료위치 < 0 || 자료위치 > 65535) mp_raise_OSError(MP_EINVAL);
     intptr_t فایل_دەسک = 결과검사(사용자호출(32, AF_INET, SOCK_DGRAM, 0, 0, 0, 0));
     struct pk_sockaddr_in 첫째값 = {0}; 첫째값.sin_family = AF_INET; 첫째값.sin_port = pk_htons(자료위치); 첫째값.sin_addr.s_addr = 0;
-    intptr_t 결과 = 사용자호출(33, فایل_دەسک, (uintptr_t)&첫째값, sizeof(첫째값), 0, 0, 0);
-    if (결과 < 0) { 사용자호출(4, فایل_دەسک, 0, 0, 0, 0, 0); 결과검사(결과); }
+    intptr_t ئەنجام = 사용자호출(33, فایل_دەسک, (uintptr_t)&첫째값, sizeof(첫째값), 0, 0, 0);
+    if (ئەنجام < 0) { 사용자호출(4, فایل_دەسک, 0, 0, 0, 0, 0); 결과검사(ئەنجام); }
     return mp_obj_new_int(فایل_دەسک);
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(전문열기객체, 전문열기);

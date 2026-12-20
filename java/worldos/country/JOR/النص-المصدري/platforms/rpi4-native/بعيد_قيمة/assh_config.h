@@ -1,6 +1,6 @@
 /* jkoros freestanding libassh configuration; no POSIX helper modules. */
-#ifndef 자체보안셸설정
-#define 자체보안셸설정
+#ifndef إعدادات_الصدفة_الآمنة_الأصلية
+#define إعدادات_الصدفة_الآمنة_الأصلية
 #define NDEBUG 1
 #define CONFIG_ASSH_SERVER 1
 #define CONFIG_ASSH_SERVER_AUTH_PASSWORD 1

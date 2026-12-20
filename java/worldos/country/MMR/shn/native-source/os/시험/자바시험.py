@@ -13,9 +13,9 @@ import time
 from 사용자통신시험 import 가상기계, 위치
 
 
-def 편집(기계, 이름, 내용, 저장=True):
+def 편집(기계, ၸိုဝ်ႈ, 내용, ၵဵပ်းသိမ်း=True):
     시작 = len(기계.기록)
-    기계.직렬.sendall(('edit ' + 이름 + '\n').encode())
+    기계.직렬.sendall(('edit ' + ၸိုဝ်ႈ + '\n').encode())
     기계.기다림('...> ', 시작)
     for 줄 in 내용.splitlines():
         assert len(줄) <= 128
@@ -23,9 +23,9 @@ def 편집(기계, 이름, 내용, 저장=True):
         기계.직렬.sendall((줄 + '\n').encode())
         기계.기다림('...> ', 시작)
     시작 = len(기계.기록)
-    기계.직렬.sendall(b'.save\n' if 저장 else b'.cancel\n')
+    기계.직렬.sendall(b'.save\n' if ၵဵပ်းသိမ်း else b'.cancel\n')
     결과 = 기계.기다림('jkoros> ', 시작)
-    assert ('Saved:' if 저장 else 'Cancelled; original preserved') in 결과, 결과
+    assert ('Saved:' if ၵဵပ်းသိမ်း else 'Cancelled; original preserved') in 결과, 결과
 
 
 def 파일주소():
@@ -36,13 +36,13 @@ def 파일주소():
     raise AssertionError('ram_files symbol missing')
 
 
-def 게스트파일(기계, 슬롯, 크기, 경로):
+def 게스트파일(기계, 슬롯, သႅၼ်း, 경로):
     # 시험 VM의 메모리에서 실제 생성한 파일을 읽어 독립 OpenJDK로 검증한다.
     주소 = 파일주소() + 슬롯 * 16384
-    기계.감시.sendall(('pmemsave 0x{:x} {} "{}"\n'.format(주소, 크기, 경로)).encode())
+    기계.감시.sendall(('pmemsave 0x{:x} {} "{}"\n'.format(주소, သႅၼ်း, 경로)).encode())
     끝 = time.monotonic() + 5
     while time.monotonic() < 끝:
-        if 경로.exists() and 경로.stat().st_size == 크기:
+        if 경로.exists() and 경로.stat().st_size == သႅၼ်း:
             return 경로.read_bytes()
         time.sleep(0.03)
     raise AssertionError('guest file export failed')
@@ -101,16 +101,16 @@ def 실행시험(종류):
         출력 = 기계.명령('java Calc 6 guest', ['\r\n' + '\r\n'.join(기대) + '\r\n', 'Exit: 0'])
         결과['guest_output'] = 출력
         목록 = 기계.명령('ls', ['Calc.class'])
-        크기 = int(re.search(r'Calc\.class\s+(\d+) bytes', 목록).group(1))
-        with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as 폴더:
-            경로 = Path(폴더) / 'Calc.class'
-            자료 = 게스트파일(기계, 3, 크기, 경로)
-            실제 = subprocess.check_output(['java', '-Xverify:all', '-cp', 폴더, 'Calc', '6', 'guest'], universal_newlines=True)
+        သႅၼ်း = int(re.search(r'Calc\.class\s+(\d+) bytes', 목록).group(1))
+        with tempfile.TemporaryDirectory(prefix='jkoros-java-cross-') as ၾူဝ်ႇတႃႇၾၢႆႇ:
+            경로 = Path(ၾူဝ်ႇတႃႇၾၢႆႇ) / 'Calc.class'
+            자료 = 게스트파일(기계, 3, သႅၼ်း, 경로)
+            실제 = subprocess.check_output(['java', '-Xverify:all', '-cp', ၾူဝ်ႇတႃႇၾၢႆႇ, 'Calc', '6', 'guest'], universal_newlines=True)
             assert 실제.splitlines() == 기대, 실제
             결과['class_sha256'] = hashlib.sha256(자료).hexdigest()
             결과['openjdk_output'] = 실제
         # 실패한 편집/컴파일은 기존 class를 보존한다.
-        편집(기계, 'Calc.java', 'not Java at all', 저장=False)
+        편집(기계, 'Calc.java', 'not Java at all', ၵဵပ်းသိမ်း=False)
         기계.명령('javac Calc.java', ['Compiled:', 'Exit: 0'])
         for 잘못 in [
             'public class Calc { public static void main(String[] args) { int x = ; } }',
@@ -160,30 +160,30 @@ def 실행시험(종류):
         print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
         return 결과
     finally:
-        기계.닫기()
+        기계.ပိၵ်ႉ()
 
 
 def 주코드(자료):
-    """손상 시험용 main Code의 실제 파일 오프셋/길이만 읽는다."""
+    """손상 시험용 main Code의 실제 ၾၢႆႇ 오프셋/길이만 읽는다."""
     위치값 = 8
     def 짧():
         nonlocal 위치값
-        값 = struct.unpack_from('>H', 자료, 위치값)[0]
+        ၶေႃႈၶၼ် = struct.unpack_from('>H', 자료, 위치값)[0]
         위치값 += 2
-        return 값
+        return ၶေႃႈၶၼ်
     def 정():
         nonlocal 위치값
-        값 = struct.unpack_from('>I', 자료, 위치값)[0]
+        ၶေႃႈၶၼ် = struct.unpack_from('>I', 자료, 위치값)[0]
         위치값 += 4
-        return 값
+        return ၶေႃႈၶၼ်
     문자들 = {}
     for 수 in range(1, 짧()):
         종류 = 자료[위치값]
         위치값 += 1
         if 종류 == 1:
-            길이 = 짧()
-            문자들[수] = 자료[위치값:위치값 + 길이]
-            위치값 += 길이
+            တၢင်းယၢဝ်း = 짧()
+            문자들[수] = 자료[위치값:위치값 + တၢင်းယၢဝ်း]
+            위치값 += တၢင်းယၢဝ်း
         elif 종류 in (7, 8): 위치값 += 2
         elif 종류 in (3, 9, 10, 12): 위치값 += 4
         else: raise AssertionError(종류)
@@ -193,22 +193,22 @@ def 주코드(자료):
     assert 짧() == 0
     for 수 in range(짧()):
         짧()
-        이름 = 짧()
+        ၸိုဝ်ႈ = 짧()
         짧()
         for 수 in range(짧()):
             속성 = 짧()
-            크기 = 정()
-            if 문자들[이름] == b'main' and 문자들[속성] == b'Code':
+            သႅၼ်း = 정()
+            if 문자들[ၸိုဝ်ႈ] == b'main' and 문자들[속성] == b'Code':
                 return 위치값 + 8, struct.unpack_from('>I', 자료, 위치값 + 4)[0]
-            위치값 += 크기
+            위치값 += သႅၼ်း
     raise AssertionError('main Code missing')
 
 
 def 적재시험():
     with tempfile.TemporaryDirectory(prefix='jkoros-java-import-') as 임시:
-        폴더 = Path(임시)
-        (폴더 / 'build').mkdir()
-        원문 = 폴더 / 'Imported.java'
+        ၾူဝ်ႇတႃႇၾၢႆႇ = Path(임시)
+        (ၾူဝ်ႇတႃႇၾၢႆႇ / 'build').mkdir()
+        원문 = ၾူဝ်ႇတႃႇၾၢႆႇ / 'Imported.java'
         원문.write_text('''public class Imported {
  public static void main(String[] args) {
   int[] values = new int[3];
@@ -219,40 +219,40 @@ def 적재시험():
  }
 }''')
         subprocess.run(['javac', '--release', '8', '-encoding', 'UTF-8', str(원문)], check=True)
-        원본 = (폴더 / 'Imported.class').read_bytes()
-        코드, 길이 = 주코드(원본)
+        원본 = (ၾူဝ်ႇတႃႇၾၢႆႇ / 'Imported.class').read_bytes()
+        코드, တၢင်းယၢဝ်း = 주코드(원본)
         변형 = {}
         자료 = bytearray(원본); 자료[0] = 0; 변형['BadMagic'] = 자료
         자료 = bytearray(원본); 자료[7] = 61; 변형['BadVer'] = 자료
         자료 = bytearray(원본); 자료[8:10] = b'\xff\xff'; 변형['BadPool'] = 자료
-        자료 = bytearray(원본); 자료[코드:코드 + 길이] = bytes(길이)
-        자료[코드:코드 + 3] = b'\xa7\x00\x01'; 자료[코드 + 길이 - 1] = 177; 변형['BadJump'] = 자료
-        자료 = bytearray(원본); 자료[코드:코드 + 길이] = bytes(길이)
-        자료[코드] = 87; 자료[코드 + 길이 - 1] = 177; 변형['BadStack'] = 자료
-        # 이름 검사를 통과시켜 실제 실행 중의 스택 오류까지 검사한다.
+        자료 = bytearray(원본); 자료[코드:코드 + တၢင်းယၢဝ်း] = bytes(တၢင်းယၢဝ်း)
+        자료[코드:코드 + 3] = b'\xa7\x00\x01'; 자료[코드 + တၢင်းယၢဝ်း - 1] = 177; 변형['BadJump'] = 자료
+        자료 = bytearray(원본); 자료[코드:코드 + တၢင်းယၢဝ်း] = bytes(တၢင်းယၢဝ်း)
+        자료[코드] = 87; 자료[코드 + တၢင်းယၢဝ်း - 1] = 177; 변형['BadStack'] = 자료
+        # ၸိုဝ်ႈ 검사를 통과시켜 실제 실행 중의 스택 오류까지 검사한다.
         변형['BadStack'] = 변형['BadStack'].replace(b'Imported', b'BadStack')
-        항목 = ['Imported.class=' + str(폴더 / 'Imported.class'), 'Imported.java=' + str(원문)]
-        for 이름, 자료 in 변형.items():
-            경로 = 폴더 / (이름 + '.class'); 경로.write_bytes(자료)
-            항목.append(이름 + '.class=' + str(경로))
-        묶음 = 폴더 / 'build/java-files.bin'
-        subprocess.run([sys.executable, str(위치 / '도구/자바파일묶기.py'), '-o', str(묶음)] + 항목, check=True)
-        subprocess.run(['as', '--32', '-o', str(폴더 / 'user.o'), str(위치 / '부팅/사용자.s')], cwd=str(폴더), check=True)
-        커널 = 폴더 / 'kernel.elf'
+        항목 = ['Imported.class=' + str(ၾူဝ်ႇတႃႇၾၢႆႇ / 'Imported.class'), 'Imported.java=' + str(원문)]
+        for ၸိုဝ်ႈ, 자료 in 변형.items():
+            경로 = ၾူဝ်ႇတႃႇၾၢႆႇ / (ၸိုဝ်ႈ + '.class'); 경로.write_bytes(자료)
+            항목.append(ၸိုဝ်ႈ + '.class=' + str(경로))
+        묶음 = ၾူဝ်ႇတႃႇၾၢႆႇ / 'build/java-files.bin'
+        subprocess.run([sys.executable, str(위치 / 'ၶိူင်ႈၵမ်ႉၵႅမ်/자바파일묶기.py'), '-o', str(묶음)] + 항목, check=True)
+        subprocess.run(['as', '--32', '-o', str(ၾူဝ်ႇတႃႇၾၢႆႇ / 'user.o'), str(위치 / '부팅/사용자.s')], cwd=str(ၾူဝ်ႇတႃႇၾၢႆႇ), check=True)
+        커널 = ၾူဝ်ႇတႃႇၾၢႆႇ / 'kernel.elf'
         subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/배치.ld'), '-o', str(커널),
-                        str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(폴더 / 'user.o'), str(위치 / 'build/apps.o')], check=True)
+                        str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(ၾူဝ်ႇတႃႇၾၢႆႇ / 'user.o'), str(위치 / 'build/apps.o')], check=True)
         기계 = 가상기계(커널, 망=False)
         try:
             기계.명령('java Imported guest', ['from OpenJDK: 12', '\r\nu\r\n', '한글', 'Exit: 0'])
             기계.명령('cat Imported.java', ['int[] values = new int[3]'])
-            for 이름, 문구 in [('BadMagic', 'not a class file'), ('BadVer', 'supported class versions'),
+            for ၸိုဝ်ႈ, 문구 in [('BadMagic', 'not a class file'), ('BadVer', 'supported class versions'),
                                  ('BadPool', 'constant pool limit'), ('BadJump', 'invalid branch target'), ('BadStack', 'operand stack underflow')]:
-                기계.명령('java ' + 이름, [문구, 'Exit: 1'])
+                기계.명령('java ' + ၸိုဝ်ႈ, [문구, 'Exit: 1'])
                 기계.명령('java Imported again', ['from OpenJDK: 12', 'Exit: 0'])
             print('PASS: OpenJDK -> guest class loading, int arrays, UTF-8, malformed classes')
             return 기계.기록.decode('utf-8', 'replace')
         finally:
-            기계.닫기()
+            기계.ပိၵ်ႉ()
 
 
 if __name__ == '__main__':

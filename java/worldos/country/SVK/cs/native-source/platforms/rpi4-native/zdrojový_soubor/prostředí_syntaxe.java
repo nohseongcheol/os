@@ -4,11 +4,11 @@ public final class prostředí_syntaxe {
     static int[] zdrojový_soubor = new int[4 * 4096], Druh_HODNOTA = new int[4 * 128], Spustit_2 = new int[4 * 128], 끝 = new int[4 * 128];
     static int[] proměnná_název = new int[16 * 32], proměnná_data = new int[16 * 256], 이름길이 = new int[16], HODNOTA_délka = new int[16];
     static int[] skript_HODNOTA = new int[4 * 16384];
-    static int Stav_HODNOTA, 깊이, 쓴수;
+    static int Stav_HODNOTA, Hloubka, 쓴수;
     static boolean 연결중, skript_konec, přípona_chyba;
     static boolean název_znak(int bod_kódu) { return bod_kódu >= 'a' && bod_kódu <= 'z' || bod_kódu >= 'A' && bod_kódu <= 'Z' || bod_kódu == '_' || bod_kódu >= 128; }
     static boolean 이름뒤(int bod_kódu) { return název_znak(bod_kódu) || bod_kódu >= '0' && bod_kódu <= '9'; }
-    static void chyba(String text) { Panel.입출력전환(0); 단말.Zápis("příkaz parsovat_HODNOTA: "); 단말.Zápis(text); 단말.문자(10); Stav_HODNOTA = 2; }
+    static void chyba(String text) { Panel.입출력전환(0); terminál.Zápis("příkaz parsovat_HODNOTA: "); terminál.Zápis(text); terminál.문자(10); Stav_HODNOTA = 2; }
     static int Čtení(int položka_POČET, int 중첩깊이) {
         int dobrá_INDEX = 0, celkem_POČET = 0, BASE_pozice = 중첩깊이 * 4096, speciální_znak = 중첩깊이 * 128;
         while (dobrá_INDEX < položka_POČET) {
@@ -113,10 +113,10 @@ public final class prostředí_syntaxe {
         return 0;
     }
     static void zobrazit_prostředí() {
-        단말.Zápis("HOME=/\nPWD="); Paměť_Files.dobrá_zápis(); 단말.문자(10);
+        terminál.Zápis("HOME=/\nPWD="); Paměť_Files.dobrá_zápis(); terminál.문자(10);
         for (int Loop_INDEX = 0; Loop_INDEX < 16; Loop_INDEX++) if (이름길이[Loop_INDEX] > 0) {
-            for (int vnitřní_pozice = 0; vnitřní_pozice < 이름길이[Loop_INDEX]; vnitřní_pozice++) Panel.직렬쓰기(proměnná_název[Loop_INDEX * 32 + vnitřní_pozice]); 단말.문자('=');
-            for (int vnitřní_pozice = 0; vnitřní_pozice < HODNOTA_délka[Loop_INDEX]; vnitřní_pozice++) Panel.직렬쓰기(proměnná_data[Loop_INDEX * 256 + vnitřní_pozice]); 단말.문자(10);
+            for (int vnitřní_pozice = 0; vnitřní_pozice < 이름길이[Loop_INDEX]; vnitřní_pozice++) Panel.직렬쓰기(proměnná_název[Loop_INDEX * 32 + vnitřní_pozice]); terminál.문자('=');
+            for (int vnitřní_pozice = 0; vnitřní_pozice < HODNOTA_délka[Loop_INDEX]; vnitřní_pozice++) Panel.직렬쓰기(proměnná_data[Loop_INDEX * 256 + vnitřní_pozice]); terminál.문자(10);
         }
     }
     static void Provést_příkaz(int[] data_pole, int 시작변위, int položka_POČET, int 중첩깊이) {
@@ -155,7 +155,7 @@ public final class prostředí_syntaxe {
                         if (입출력바꿈 == 0) 셸입출력.vstupní_soubor = 처리값; else 셸입출력.výstupní_soubor = 처리값;
                     }
                     셸입출력.Povolit_interaktivní = 중첩깊이 == 0 && 읽는자리 == 0 && Další_pozice == celkem_POČET;
-                    깊이 = 중첩깊이; příkaz_interpret.VÝSLEDEK = 0; Panel.입출력전환(1);
+                    Hloubka = 중첩깊이; příkaz_interpret.VÝSLEDEK = 0; Panel.입출력전환(1);
                     příkaz_interpret.příkaz();
                     Panel.interpret_příkazů(3);
                     int 반환값 = příkaz_interpret.VÝSLEDEK, tok_chyba = 셸입출력.selhání_HODNOTA;
@@ -171,8 +171,8 @@ public final class prostředí_syntaxe {
         }
     }
     static void Provést_Soubor() {
-        if (příkaz_interpret.token_POČET != 2 || 깊이 >= 3) { příkaz_interpret.VÝSLEDEK = 2; 단말.Zápis("사용법: sh název_souboru (vnoření_HODNOTA 깊이 <= 3)\n"); return; }
-        int 중첩깊이 = 깊이 + 1, 처리값 = příkaz_interpret.cesta_2(1); if (처리값 >= 0) 처리값 = Paměť_Files.Otevřít(0);
+        if (příkaz_interpret.token_POČET != 2 || Hloubka >= 3) { příkaz_interpret.VÝSLEDEK = 2; terminál.Zápis("사용법: sh název_souboru (vnoření_HODNOTA Hloubka <= 3)\n"); return; }
+        int 중첩깊이 = Hloubka + 1, 처리값 = příkaz_interpret.cesta_2(1); if (처리값 >= 0) 처리값 = Paměť_Files.Otevřít(0);
         if (처리값 < 0) { příkaz_interpret.chyba(처리값); return; }
         int položka_POČET = 0, bajt_data;
         while ((bajt_data = Paměť_Files.Čtení(처리값)) != 256 && bajt_data >= 0 && položka_POČET < 16384) skript_HODNOTA[중첩깊이 * 16384 + položka_POČET++] = bajt_data;
@@ -182,6 +182,6 @@ public final class prostředí_syntaxe {
             int platný_délka = konec_pozice - 읽는자리; if (platný_délka > 0 && skript_HODNOTA[중첩깊이 * 16384 + konec_pozice - 1] == 13) platný_délka--;
             Provést_příkaz(skript_HODNOTA, 중첩깊이 * 16384 + 읽는자리, platný_délka, 중첩깊이); 읽는자리 = konec_pozice + 1;
         }
-        příkaz_interpret.VÝSLEDEK = Stav_HODNOTA; skript_konec = false; 깊이 = 중첩깊이 - 1;
+        příkaz_interpret.VÝSLEDEK = Stav_HODNOTA; skript_konec = false; Hloubka = 중첩깊이 - 1;
     }
 }

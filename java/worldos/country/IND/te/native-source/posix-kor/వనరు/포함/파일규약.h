@@ -4,19 +4,25 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/stat.h>
-#define తెరువు_ఫైలు open
-#define క్రియేట్_ఫైలు creat
-#define 파일자료읽기 read
-#define వ్రాయి_ఫైలు_డేటా write
-#define మూసివేయి_ఫైలు close
-#define శోధించు_ఫైలు lseek
-#define 파일서술자복제 dup
-#define 파일서술자지정복제 dup2
-#define తీసివెయ్యి_ఫైలు_ప్రవేశం_పేరు unlink
-#define సెట్_ఫైలు_పొడవు ftruncate
-#define 파일저장확정 fsync
-#define 파일상태읽기 fstat
-#define 파일서술자제어 fcntl
+#ifdef __cplusplus
+extern "C" {
+#endif
+int తెరువు_ఫైలు(const char *ఫైలు_ప్రవేశం_పేరు, int తెరువు_సెట్టింగ్_లు, ...);
+int క్రియేట్_ఫైలు(const char *ఫైలు_ప్రవేశం_పేరు, mode_t 허가);
+ssize_t 파일자료읽기(int 파일서술자, void *డేటా, size_t 바이트수);
+ssize_t వ్రాయి_ఫైలు_డేటా(int 파일서술자, const void *డేటా, size_t 바이트수);
+int మూసివేయి_ఫైలు(int 파일서술자);
+off_t శోధించు_ఫైలు(int 파일서술자, off_t ఆఫ్_సెట్_మూల్యం, int ప్రొజెక్ట్_మూలం);
+int 파일서술자복제(int 파일서술자);
+int 파일서술자지정복제(int 파일서술자, int 새서술자);
+int తీసివెయ్యి_ఫైలు_ప్రవేశం_పేరు(const char *ఫైలు_ప్రవేశం_పేరు);
+int సెట్_ఫైలు_పొడవు(int 파일서술자, off_t 바이트수);
+int 파일저장확정(int 파일서술자);
+int 파일상태읽기(int 파일서술자, struct stat *స్థితి_మూల్యం);
+int 파일서술자제어(int 파일서술자, int ఆదేశము, ...);
+#ifdef __cplusplus
+}
+#endif
 #define చదవడానికి_మాత్రమే_మూల్యం O_RDONLY
 #define 쓰기전용 O_WRONLY
 #define పఠన_లేఖన O_RDWR

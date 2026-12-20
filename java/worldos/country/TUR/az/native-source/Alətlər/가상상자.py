@@ -19,9 +19,9 @@ class 실행오류(RuntimeError):
 
 
 def icra_etmək_örtük_əmr(인수):
-    환경 = dict(os.environ, LC_ALL='C')
+    mühit = dict(os.environ, LC_ALL='C')
     ölçü = subprocess.run([str(VALUE) for VALUE in 인수], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+                         env=mühit, timeout=180)
     Məzmun_VALUE = ölçü.stdout.decode('utf-8', 'replace')
     if ölçü.returncode:
         raise 실행오류('Əmr xəta_VALUE: ' + ' '.join(str(VALUE) for VALUE in 인수) + '\n' + Məzmun_VALUE[-10000:])

@@ -36,7 +36,7 @@ extern int användare_ange(uintptr_t startpunkt, uintptr_t stackminne, uintptr_t
 extern void användare_Retur(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t rot_ADRESS[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t mitt[4][512] __attribute__((aligned(4096)));
 static uint64_t page_ange[användare_page_ANTAL] __attribute__((aligned(4096)));
 static uint8_t Behörigheter_ange[användare_page_ANTAL];
 static int Aktiv, fillista[16], 리눅스규약;
@@ -101,22 +101,22 @@ static void Stopp_TIMEOUT(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void START_TIMEOUT(void) {
-    uint64_t 간격 = FREKVENS * 2, aktivera = 1;
-    måldatum_tid = Klocka_värde() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(aktivera) : "memory");
+    uint64_t Utrymme = FREKVENS * 2, aktivera = 1;
+    måldatum_tid = Klocka_värde() + Utrymme;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(Utrymme), "r"(aktivera) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned datablock = 0; datablock < 4; datablock++) {
-        rot_ADRESS[datablock] = (uintptr_t)가운데[datablock] | 3;
+        rot_ADRESS[datablock] = (uintptr_t)mitt[datablock] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t Adress = ((uintptr_t)datablock << 30) | ((uintptr_t)순번 << 21);
-            가운데[datablock][순번] = Adress | 1 | ansluta_markör | användare_nej_köra;
-            if (Adress >= 0xfc000000ul) 가운데[datablock][순번] |= nej_köra_behörighet; // Device-nGnRnE
-            else 가운데[datablock][순번] |= normal_Minne; // Normal, non-cacheable
+            mitt[datablock][순번] = Adress | 1 | ansluta_markör | användare_nej_köra;
+            if (Adress >= 0xfc000000ul) mitt[datablock][순번] |= nej_köra_behörighet; // Device-nGnRnE
+            else mitt[datablock][순번] |= normal_Minne; // Normal, non-cacheable
         }
     }
     for (unsigned SEKUND_värde = 0; SEKUND_värde < användare_page_ANTAL / 512; SEKUND_värde++)
-        가운데[0][(användare_BAS >> 21) + SEKUND_värde] = (uintptr_t)(page_ange + SEKUND_värde * 512) | 3;
+        mitt[0][(användare_BAS >> 21) + SEKUND_värde] = (uintptr_t)(page_ange + SEKUND_värde * 512) | 3;
     for (unsigned 순번 = 0; 순번 < användare_page_ANTAL; 순번++) page_ange[순번] = (användare_BAS + 순번 * sidstorlek) | kärna_page;
     uint64_t Minne_attribut_register = 0x4400, ADRESS_Översättning_kontroll = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -267,7 +267,7 @@ static intptr_t ursprunglig_System_ring(användare_ram *fil_post) {
         if (첫째값 == 1 || 첫째값 == 2) {
             uint64_t START_utleverans=Klocka_värde();
             for (size_t 순번 = 0; 순번 < kodpunkt; 순번++) Tavla_Kanal(첫째값, ((const unsigned char *)SEKUND_värde)[순번]);
-            /* 큰 tty를 그린 kärna_värde 시간만 돌려준다. EL0 계산 기한은 늘리지 않는다. */
+            /* 큰 tty를 그린 kärna_värde 시간만 돌려준다. EL0 kalkylering 기한은 늘리지 않는다. */
             if(interaktiv){
                 måldatum_tid+=Klocka_värde()-START_utleverans;
                 __asm__ volatile("msr cntp_cval_el0, %0; isb" :: "r"(måldatum_tid) : "memory");
@@ -384,7 +384,7 @@ static intptr_t ursprunglig_System_ring(användare_ram *fil_post) {
     case 21:
         if(kodpunkt>127)return -22;if(!användare_område(SEKUND_värde,kodpunkt*sizeof(uint32_t),0))return -14;
         return skärmbild_SMS(ägare_objekt,첫째값,(const uint32_t *)SEKUND_värde,kodpunkt);
-    case 22: // skärmbild Storlek fråga_värde: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // skärmbild Storlek fråga_värde: 0=bredd, 1=höjd. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t ursprunglig_System_ring(användare_ram *fil_post) {
 }
 #include "리눅스호환.inc"
 static intptr_t systemanrop(användare_ram *fil_post) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(fil_post) : ursprunglig_System_ring(fil_post);
 }
 static void Retur_kärna(användare_ram *fil_post, int RESULTAT) {
@@ -581,3 +581,14 @@ uintptr_t Tavla_användare_validera(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].data, 잘못된실행항목들[순번].Storlek) != användare_körbar_fil_fel) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(Tavla_användare_fil) board_user_file __attribute__((alias("Tavla_användare_fil")));
+extern __typeof__(Tavla_användare_köra) board_user_run __attribute__((alias("Tavla_användare_köra")));
+extern __typeof__(Tavla_användare_validera) board_user_validate __attribute__((alias("Tavla_användare_validera")));
+extern __typeof__(Tavla_användarkontroll) board_user_control __attribute__((alias("Tavla_användarkontroll")));
+extern __typeof__(undantagsfel_för_användare) user_exception __attribute__((alias("undantagsfel_för_användare")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

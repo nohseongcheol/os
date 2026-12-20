@@ -73,3 +73,24 @@ int32_t javaDatenstromPort(int32_t dateiKennwert){int elementeintragAnzahl=exter
 int32_t javaDatenstromGegenstelle(int32_t dateiKennwert){int elementeintragAnzahl=externNummer(dateiKennwert);return elementeintragAnzahl<0?javaRücklaufstromGegenstelle(dateiKennwert):(int32_t)gegenstellePortNummer(elementeintragAnzahl);}
 int32_t javaDatenstromAdresse(int32_t dateiKennwert){return externNummer(dateiKennwert)<0?0x7f000001:doppeltLauscher[dateiKennwert-32]?0:netzwerkZustandLesen(0,0);}
 int32_t javaDatenstromSchließen(int32_t dateiKennwert){int elementeintragAnzahl=externNummer(dateiKennwert);if(elementeintragAnzahl>=0){netzwerkSchließen(elementeintragAnzahl);externeBindung[dateiKennwert-32]=0;}if(dateiKennwert>=40&&dateiKennwert<56)beliebigAdresse[dateiKennwert-32]=doppeltLauscher[dateiKennwert-32]=0;return javaRücklaufstromSchließen(dateiKennwert);}
+
+extern __typeof__(javaDatenstromAdresse) jstream_address __attribute__((alias("javaDatenstromAdresse")));
+extern __typeof__(javaDatenstromAnnehmen) jstream_accept __attribute__((alias("javaDatenstromAnnehmen")));
+extern __typeof__(javaDatenstromErstellen) jstream_create __attribute__((alias("javaDatenstromErstellen")));
+extern __typeof__(javaDatenstromGegenstelle) jstream_peer __attribute__((alias("javaDatenstromGegenstelle")));
+extern __typeof__(javaDatenstromLauschen) jstream_listen __attribute__((alias("javaDatenstromLauschen")));
+extern __typeof__(javaDatenstromLesen) jstream_read __attribute__((alias("javaDatenstromLesen")));
+extern __typeof__(javaDatenstromPort) jstream_port __attribute__((alias("javaDatenstromPort")));
+extern __typeof__(javaDatenstromSchließen) jstream_close __attribute__((alias("javaDatenstromSchließen")));
+extern __typeof__(javaDatenstromSchreiben) jstream_write __attribute__((alias("javaDatenstromSchreiben")));
+extern __typeof__(javaDatenstromVerbinden) jstream_connect __attribute__((alias("javaDatenstromVerbinden")));
+extern __typeof__(javaDatenstromZuordnen) jstream_bind __attribute__((alias("javaDatenstromZuordnen")));
+extern __typeof__(javaNetzAdresse) jnet_address __attribute__((alias("javaNetzAdresse")));
+extern __typeof__(javaNetzEmpfangsvorgang) jnet_recv __attribute__((alias("javaNetzEmpfangsvorgang")));
+extern __typeof__(javaNetzEntfernt) jnet_remote __attribute__((alias("javaNetzEntfernt")));
+extern __typeof__(javaNetzGegenstelle) jnet_peer __attribute__((alias("javaNetzGegenstelle")));
+extern __typeof__(javaNetzNetzbuchse) jnet_socket __attribute__((alias("javaNetzNetzbuchse")));
+extern __typeof__(javaNetzPort) jnet_port __attribute__((alias("javaNetzPort")));
+extern __typeof__(javaNetzSchließen) jnet_close __attribute__((alias("javaNetzSchließen")));
+extern __typeof__(javaNetzSenden) jnet_send __attribute__((alias("javaNetzSenden")));
+extern __typeof__(javaNetzZuordnen) jnet_bind __attribute__((alias("javaNetzZuordnen")));

@@ -5,9 +5,9 @@ import java.util.HashMap;
 public final class 사전 {
     private final HashMap<String, String> ننوت_ارزښت = new HashMap<String, String>();
     public String 넣기(String 열쇠, String ارزښت) { return ننوت_ارزښت.put(열쇠, ارزښت); }
-    public String 찾기(String 열쇠) { return ننوت_ارزښت.get(열쇠); }
+    public String لټون(String 열쇠) { return ننوت_ارزښت.get(열쇠); }
     public boolean 있는가(String 열쇠) { return ننوت_ارزښت.containsKey(열쇠); }
-    public String 지우기(String 열쇠) { return ننوت_ارزښت.remove(열쇠); }
+    public String ړنګول(String 열쇠) { return ننوت_ارزښت.remove(열쇠); }
     public int کچ() { return ننوت_ارزښت.size(); }
     public void پاک_منځپانګې() { ننوت_ارزښت.clear(); }
 }

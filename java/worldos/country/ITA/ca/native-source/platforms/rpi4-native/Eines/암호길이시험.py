@@ -58,8 +58,8 @@ def Executa_2():
             번역기 = os.environ.get('ARM64_CC', 'clang')
             Connector = os.environ.get('ARM64_LD', 'aarch64-linux-gnu-ld')
             Arxiu_eina = os.environ.get('ARM64_AR', 'aarch64-linux-gnu-ar')
-            def Executa_ordre(인수, LOG_fila):
-                subprocess.run(list(map(str, 인수)), cwd=str(Project_rel), stdout=LOG_fila,
+            def Executa_ordre(argument, LOG_fila):
+                subprocess.run(list(map(str, argument)), cwd=str(Project_rel), stdout=LOG_fila,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
             for Nom, shell, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + Nom, flush=True)

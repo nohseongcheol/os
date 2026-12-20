@@ -6,11 +6,11 @@ public final class 패킷시험 {
     static int 횟수 = 0;
     static void 확인(boolean 값) { if (!값) throw new AssertionError("case " + 횟수); 횟수++; }
     static int 검사합(int[] 값, int 시작, int 길이, int 초기) {
-        int 합 = 초기;
-        for (int 번호 = 0; 번호 < 길이; 번호++) 합 += 값[시작 + 번호] << ((번호 & 1) == 0 ? 8 : 0);
-        합 = (합 & 65535) + (합 >>> 16);
-        합 = (합 & 65535) + (합 >>> 16);
-        return ~합 & 65535;
+        int tingob = 초기;
+        for (int 번호 = 0; 번호 < 길이; 번호++) tingob += 값[시작 + 번호] << ((번호 & 1) == 0 ? 8 : 0);
+        tingob = (tingob & 65535) + (tingob >>> 16);
+        tingob = (tingob & 65535) + (tingob >>> 16);
+        return ~tingob & 65535;
     }
     static void 준비(int 길이) {
         통신망.과정정리();
@@ -31,8 +31,8 @@ public final class 패킷시험 {
         통신망.넣기16(틀, 24, 0); 통신망.넣기16(틀, 40, 0);
         통신망.넣기16(틀, 24, 검사합(틀, 14, 20, 0));
         int 초기 = 통신망.가상머리합(통신망.수32(틀, 26), 통신망.내주소, 길이 + 8);
-        int 합 = 검사합(틀, 34, 길이 + 8, 초기);
-        통신망.넣기16(틀, 40, 합 == 0 ? 65535 : 합);
+        int tingob = 검사합(틀, 34, 길이 + 8, 초기);
+        통신망.넣기16(틀, 40, tingob == 0 ? 65535 : tingob);
     }
     static void 거부(int 길이) { 통신망.틀처리(길이); 확인(통신망.받은길이[0] == -1); }
     public static void main(String[] 인수) {

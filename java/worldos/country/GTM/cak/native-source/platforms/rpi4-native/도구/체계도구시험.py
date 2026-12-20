@@ -20,19 +20,19 @@ import time
 
 def 시작():
     해석기=argparse.ArgumentParser();해석기.add_argument('--edition',type=Path);해석기.add_argument('--output',type=Path);해석기.add_argument('--poweroff-only',action='store_true');인수=해석기.parse_args()
-    기준=Path(__file__).resolve().parents[1];설정={};이름표={}
+    기준=Path(__file__).resolve().parents[1];Taq_Runuk_ulem={};이름표={}
     if 인수.edition:
-        나라=인수.edition.resolve();설정=json.loads((나라/'native.json').read_text());이름표=설정['identifiers'];기준=나라/설정['source']/설정['native']
+        나라=인수.edition.resolve();Taq_Runuk_ulem=json.loads((나라/'native.json').read_text());이름표=Taq_Runuk_ulem['identifiers'];기준=나라/Taq_Runuk_ulem['source']/Taq_Runuk_ulem['native']
         # Edition runner extracts its own QEMU archive and verifies source stamps.
         subprocess.check_call([sys.executable,str(나라/'native-edition.py'),'check'])
         호스트=나라/'host/qemu'
         if 호스트.is_file():os.environ['QEMU_AARCH64']=str(호스트)
-    도구=기준/Path(설정.get('runner','도구/실행.py')).parent
+    도구=기준/Path(Taq_Runuk_ulem.get('runner','도구/실행.py')).parent
     sys.path.insert(0,str(도구))
     def 읽기(이름):
         경로=도구/(이름표.get(이름,이름)+'.py');규약=importlib.util.spec_from_file_location('test_'+이름,str(경로));모듈=importlib.util.module_from_spec(규약);규약.loader.exec_module(모듈);return 모듈
     실행모듈=읽기('실행');망모듈=읽기('통신다리');명령=getattr(실행모듈,이름표.get('명령','명령'));다리형=getattr(망모듈,이름표.get('통신다리','통신다리'))
-    별명=설정.get('commands',{}).get('aliases',{'ipconfig':'아이피설정','ip':'아이피','ping':'응답시험','route':'경로표','netstat':'통신현황','ps':'작업목록','top':'작업현황','free':'기억현황','df':'저장현황','uptime':'가동시간','poweroff':'전원끄기','help':'도움말'})
+    별명=Taq_Runuk_ulem.get('commands',{}).get('aliases',{'ipconfig':'아이피설정','ip':'아이피','ping':'응답시험','route':'경로표','netstat':'통신현황','ps':'작업목록','top':'작업현황','free':'기억현황','df':'저장현황','uptime':'가동시간','poweroff':'전원끄기','help':'Tob_äl'})
     sys.path.insert(0,str(기준/'tools'))
     from ip_config import read_config
     import ipaddress
@@ -44,7 +44,7 @@ def 시작():
     def ipTestText(text):
         return re.sub(r'10\.0\.2\.(?:254|15|20|21|0|2)(?![0-9])|255\.255\.255\.0',lambda match:ipTestMap[match.group()],text)
     출력=인수.output or 기준/'build/verification/system-tools';출력.mkdir(parents=True,exist_ok=True)
-    보고={'passed':False,'country':설정.get('country','jkoros'),'linux_loaded':False,'kernel_sha256':hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest(),'checks':[]}
+    보고={'passed':False,'country':Taq_Runuk_ulem.get('country','jkoros'),'linux_loaded':False,'kernel_sha256':hashlib.sha256((기준/'build/kernel8.img').read_bytes()).hexdigest(),'checks':[]}
     기록=bytearray();차례=[0]
     with tempfile.TemporaryDirectory(prefix='native-system-') as 임시:
         제어경로=Path(임시)/'qmp.sock'

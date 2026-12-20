@@ -61,11 +61,11 @@ public final class kodols {
         verificēt(uzdevums_SUM[1] == 155 && uzdevums_SUM[2] == 265, 23);
         단말.Rakstīt("TASK PASS two stacks / 20 alternating steps (cooperative)\n");
     }
-    static void taisnstūris(int 가로, int vertikāle_amats, int 너비, int 높이, int 색) {
-        for (int 세로좌표 = vertikāle_amats; 세로좌표 < vertikāle_amats + 높이; 세로좌표++)
-            for (int x_koordināta = 가로; x_koordināta < 가로 + 너비; x_koordināta++) Panelis.화면점(x_koordināta, 세로좌표, 색);
+    static void taisnstūris(int 가로, int vertikāle_amats, int platums, int augstums, int krāsa) {
+        for (int 세로좌표 = vertikāle_amats; 세로좌표 < vertikāle_amats + augstums; 세로좌표++)
+            for (int x_koordināta = 가로; x_koordināta < 가로 + platums; x_koordināta++) Panelis.화면점(x_koordināta, 세로좌표, krāsa);
     }
-    static void 화면() {
+    static void ekrāns() {
         if (Panelis.화면준비() == 0) { 단말.Rakstīt("FRAMEBUFFER unavailable\n"); return; }
         taisnstūris(0, 0, Panelis.화면너비(), Panelis.화면높이(), 0x302018);
         taisnstūris(40, 40, 560, 400, 0xefe8e2);
@@ -115,7 +115,7 @@ public final class kodols {
         계산시험();
         씨시험();
         작업시험();
-        화면();
+        ekrāns();
         사용자시험();
         통신시험();
         단말.Rakstīt("NATIVE READY\n");

@@ -30,7 +30,7 @@ def ଚଳାନ୍ତୁ():
     if ବର୍ଗ_ମୂଲ୍ୟ not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         인수해석기.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(ଯୁକ୍ତି_ଆରେ.arguments) > 7 or any(len(ଷ୍ଟ୍ରିଂ_ଡାଟା.encode('utf-8')) > 255 or '\n' in ଷ୍ଟ୍ରିଂ_ଡାଟା or '\r' in ଷ୍ଟ୍ରିଂ_ଡାଟା for ଷ୍ଟ୍ରିଂ_ଡାଟା in ଯୁକ୍ତି_ଆରେ.arguments):
-        인수해석기.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        인수해석기.error('인수는 ସର୍ବାଧିକ 7개, 각각 UTF-8 255바이트 이하입니다.')
     ବିକଳ୍ପ_ସମୂହ = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if ଯୁକ୍ତି_ଆରେ.vnc: ବିକଳ୍ପ_ସମୂହ += ['-vnc', ଯୁକ୍ତି_ଆରେ.vnc]
     ପ୍ରକ୍ରିୟା = subprocess.Popen(ନିର୍ଦ୍ଦେଶ() + ବିକଳ୍ପ_ସମୂହ, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)

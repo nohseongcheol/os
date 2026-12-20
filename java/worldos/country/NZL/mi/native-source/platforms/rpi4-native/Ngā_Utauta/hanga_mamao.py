@@ -6,8 +6,8 @@ from mamao_Ngā_Tautuhinga import Whakarite
 
 
 def Waihanga_mamao(whakaatu_pūtake, 번역기, Pūranga_utauta, Ngā_Tautuhinga, kawe_tono):
-    출력 = whakaatu_pūtake / 'build/remote'
-    출력.mkdir(exist_ok=True)
+    huaputa = whakaatu_pūtake / 'build/remote'
+    huaputa.mkdir(exist_ok=True)
     Whakarite(whakaatu_pūtake)
     haumaru_anga = whakaatu_pūtake / 'vendor/libassh/src'
     kupuhipa_uara = whakaatu_pūtake / 'vendor/bearssl'
@@ -20,21 +20,21 @@ def Waihanga_mamao(whakaatu_pūtake, 번역기, Pūranga_utauta, Ngā_Tautuhinga
         'ecc_weierstrass', 'cipher_builtin_aes', 'cipher_builtin_arc4', 'cipher_builtin_chachapoly',
         'mac_builtin', 'compress_none', 'cipher_none', 'mac_none', 'sign_none', 'key_none')]
     인수 = Ngā_Tautuhinga + ['-ffunction-sections', '-fdata-sections', '-std=c11', '-DNDEBUG',
-                    '-I', whakaatu_pūtake / 'mamao_uara', '-I', 출력, '-I', haumaru_anga,
+                    '-I', whakaatu_pūtake / 'mamao_uara', '-I', huaputa, '-I', haumaru_anga,
                     '-I', kupuhipa_uara / 'inc', '-I', kupuhipa_uara / 'src', '-isystem', '/usr/include/newlib']
     def 묶기(Ingoa, ara_Rārangi, 접두):
         목적들 = []
         for ara in ara_Rārangi:
-            ūnga_uara = 출력 / (접두 + ara.stem + '.o')
+            ūnga_uara = huaputa / (접두 + ara.stem + '.o')
             kawe_tono([번역기] + 인수 + ['-c', ara, '-o', ūnga_uara])
             목적들.append(ūnga_uara)
-        with tempfile.TemporaryDirectory(dir=str(출력)) as 임시:
+        with tempfile.TemporaryDirectory(dir=str(huaputa)) as 임시:
             rōpū_uara = Path(임시) / Ingoa
             kawe_tono([Pūranga_utauta, 'rcs', rōpū_uara] + 목적들)
-            rōpū_uara.replace(출력 / Ingoa)
-        return 출력 / Ingoa
+            rōpū_uara.replace(huaputa / Ingoa)
+        return huaputa / Ingoa
     묶기('libassh.a', 원본들, 'assh-')
-    (출력 / 'libassh-build.json').write_text(json.dumps({
+    (huaputa / 'libassh-build.json').write_text(json.dumps({
         'sources': [str(ara.relative_to(whakaatu_pūtake)) for ara in 원본들],
         'flags': list(map(str, Ngā_Tautuhinga)), 'license': 'LGPL-2.1-or-later',
     }, ensure_ascii=False, indent=2) + '\n')

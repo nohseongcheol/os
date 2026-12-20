@@ -18,22 +18,22 @@ from 되돌림시험서버 import 되돌림시험서버
 
 
 def Jalan():
-    출력 = projek_akar / 'build/verification/execution-network-review'
-    출력.mkdir(parents=True, exist_ok=True)
+    output = projek_akar / 'build/verification/execution-network-review'
+    output.mkdir(parents=True, exist_ok=True)
     lapor_VALUE = {'passed': False, 'linux_loaded': False, 'checks': [],
           'kernel_sha256': hashlib.sha256((projek_akar / 'build/kernel8.img').read_bytes()).hexdigest(),
           'network_scope': 'QEMU guest <-> independent host TCP/UDP peers; not a public Internet or remote LAN test'}
     sumber_Fail = {
         'keizinan_cek': '''public class keizinan_cek {
- public static void main(String[] 인수) {
+ public static void main(String[] Argumen) {
   System.out.println("EL0_PROBE_READY");
   int 수 = 0; while (true) { 수++; }
  }
 }''',
         'rangkaian_cek': '''import java.net.*;
 public class rangkaian_cek {
- public static void main(String[] 인수) throws Exception {
-  Socket Sambung = new Socket("10.0.2.2", Integer.parseInt(인수[0]));
+ public static void main(String[] Argumen) throws Exception {
+  Socket Sambung = new Socket("10.0.2.2", Integer.parseInt(Argumen[0]));
   Sambung.setSoTimeout(3000);
   byte[] Teks = "TCP 한글\\n".getBytes("UTF-8");
   Sambung.getOutputStream().write(Teks);
@@ -42,7 +42,7 @@ public class rangkaian_cek {
   Sambung.close();
   DatagramSocket peserta = new DatagramSocket(); peserta.setSoTimeout(3000);
   Teks = "UDP 한글".getBytes("UTF-8");
-  peserta.send(new DatagramPacket(Teks, Teks.length, InetAddress.getByName("10.0.2.2"), Integer.parseInt(인수[1])));
+  peserta.send(new DatagramPacket(Teks, Teks.length, InetAddress.getByName("10.0.2.2"), Integer.parseInt(Argumen[1])));
   byte[] balas = new byte[64]; DatagramPacket 전문 = new DatagramPacket(balas, balas.length);
   peserta.receive(전문);
   if (전문.getLength() != Teks.length) throw new RuntimeException("UDP length");
@@ -53,7 +53,7 @@ public class rangkaian_cek {
 }''',
         '수신점검': '''import java.net.*;
 public class 수신점검 {
- public static void main(String[] 인수) throws Exception {
+ public static void main(String[] Argumen) throws Exception {
   ServerSocket pelayan_VALUE = new ServerSocket(9300); pelayan_VALUE.setSoTimeout(5000);
   DatagramSocket peserta = new DatagramSocket(9301); peserta.setSoTimeout(5000);
   System.out.println("INBOUND_READY");
@@ -67,9 +67,9 @@ public class 수신점검 {
 }''',
     }
     for Nama, SUMBER in sumber_Fail.items():
-        (출력 / (Nama + '.java')).write_text(SUMBER, encoding='utf-8')
-    subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(출력)] +
-                          [str(출력 / (Nama + '.java')) for Nama in sumber_Fail])
+        (output / (Nama + '.java')).write_text(SUMBER, encoding='utf-8')
+    subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(output)] +
+                          [str(output / (Nama + '.java')) for Nama in sumber_Fail])
     LOG_baris = bytearray()
     def 빈접속번호(TYPE_bidang=socket.SOCK_STREAM):
         with socket.socket(socket.AF_INET, TYPE_bidang) as Cari_VALUE:
@@ -93,9 +93,9 @@ public class 수신점검 {
                     if time.monotonic() > 끝 or Proses_VALUE.poll() is not None:
                         raise AssertionError('Missing ' + repr(tayang_VALUE) + '\n' + LOG_baris[처음:].decode('utf-8', 'replace'))
                     for Kunci_VALUE, _ in pilih_item.select(.05):
-                        조각 = Kunci_VALUE.fileobj.read(65536)
-                        if 조각:
-                            LOG_baris.extend(조각)
+                        serpih = Kunci_VALUE.fileobj.read(65536)
+                        if serpih:
+                            LOG_baris.extend(serpih)
                 return LOG_baris[처음:].decode('utf-8', 'replace').replace('\r\n', '\n')
             def e_mel_9aee63bd(data):
                 Proses_VALUE.stdin.write(data)
@@ -111,10 +111,10 @@ public class 수신점검 {
                 kawalan_VALUE.connect(str(kawalan_laluan))
                 strim_VALUE = kawalan_VALUE.makefile('rwb')
                 json.loads(strim_VALUE.readline())
-                def permintaan(suruhan_VALUE, 인수=None):
+                def permintaan(suruhan_VALUE, Argumen=None):
                     data = {'execute': suruhan_VALUE}
-                    if 인수 is not None:
-                        data['arguments'] = 인수
+                    if Argumen is not None:
+                        data['arguments'] = Argumen
                     strim_VALUE.write((json.dumps(data) + '\n').encode())
                     strim_VALUE.flush()
                     while True:
@@ -144,7 +144,7 @@ public class 수신점검 {
                     pindah_VALUE.connect('127.0.0.4', fail_nombor_port, timeout=20)
                     pindah_VALUE.login()
                     for Nama in sumber_Fail:
-                        pindah_VALUE.storbinary('STOR ' + Nama + '.class', io.BytesIO((출력 / (Nama + '.class')).read_bytes()))
+                        pindah_VALUE.storbinary('STOR ' + Nama + '.class', io.BytesIO((output / (Nama + '.class')).read_bytes()))
                 처음 = len(LOG_baris)
                 e_mel_9aee63bd('java keizinan_cek\n'.encode())
                 받기(b'EL0_PROBE_READY\r\n', 처음)
@@ -164,7 +164,7 @@ public class 수신점검 {
                     assert 'OUTBOUND_TCP_UDP_PASS' in Teks and 'exit 0' in Teks, Teks
                     assert rakan_VALUE.수신됨 == {'tcp': 'TCP 한글\n'.encode(), 'udp': 'UDP 한글'.encode()}, rakan_VALUE.수신됨
                     assert not rakan_VALUE.오류들, rakan_VALUE.오류들
-                    lapor_VALUE['outbound_peers'] = {종류: data.decode() for 종류, data in rakan_VALUE.수신됨.items()}
+                    lapor_VALUE['outbound_peers'] = {jenis: data.decode() for jenis, data in rakan_VALUE.수신됨.items()}
                 처음 = len(LOG_baris)
                 e_mel_9aee63bd('java 수신점검\n'.encode())
                 받기(b'INBOUND_READY\r\n', 처음)
@@ -184,7 +184,7 @@ public class 수신점검 {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOG_baris)
                 e_mel_9aee63bd('java ContohTetingkap\n'.encode())
-                받기('GUI 예제 Sediakan: ContohTetingkap\r\n'.encode(), 처음)
+                받기('GUI contoh Sediakan: ContohTetingkap\r\n'.encode(), 처음)
                 처음 = len(LOG_baris)
                 e_mel_9aee63bd(bytes([30, 2, 1, 0, 0, 0, 0]))
                 받기(처음=처음)
@@ -210,8 +210,8 @@ public class 수신점검 {
             except subprocess.TimeoutExpired:
                 Proses_VALUE.kill()
                 Proses_VALUE.wait()
-        (출력 / 'serial.log').write_bytes(LOG_baris)
-        (출력 / 'report.json').write_text(json.dumps(lapor_VALUE, ensure_ascii=False, indent=2) + '\n')
+        (output / 'serial.log').write_bytes(LOG_baris)
+        (output / 'report.json').write_text(json.dumps(lapor_VALUE, ensure_ascii=False, indent=2) + '\n')
     print(json.dumps({Kunci_VALUE: lapor_VALUE[Kunci_VALUE] for Kunci_VALUE in ('passed', 'checks', 'network_scope')}, ensure_ascii=False, indent=2))
 
 

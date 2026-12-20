@@ -26,7 +26,7 @@ static unsigned char 송신자료[32768];
 static unsigned 송신앞자리, 송신개수;
 static uint32_t KAPOTT_datagram_DARAB, 보낸전문수, KAPOTT_bájt_DARAB, 보낸바이트수, 버린전문수;
 typedef struct {
-    int beír_terület, fogad_port, informatikai_részleg_Függő, 연결됨, Fájl_megszüntet, HIBA;
+    int beír_terület, fogad_port, informatikai_részleg_Függő, Kapcsolódva, Fájl_megszüntet, HIBA;
     struct tcp_pcb *ismerős_vezérlő;
     struct udp_pcb *datagram_vezérlő;
     unsigned elülső_kamera_bejegyzés, bejegyzés_DARAB;
@@ -86,13 +86,13 @@ static err_t 수신됨(void *부가인수, struct tcp_pcb *통신제어블록, s
 }
 static void 실패여부(void *부가인수, err_t HIBA) { szoftvercsatorna_végpont_3db661a2 *sztring_adat = 부가인수; sztring_adat->ismerős_vezérlő = 0; sztring_adat->HIBA = hibaszám(HIBA); }
 static void 되부름목록(szoftvercsatorna_végpont_3db661a2 *sztring_adat) { tcp_arg(sztring_adat->ismerős_vezérlő, sztring_adat); tcp_recv(sztring_adat->ismerős_vezérlő, 수신됨); tcp_err(sztring_adat->ismerős_vezérlő, 실패여부); }
-static err_t 연결됨(void *부가인수, struct tcp_pcb *통신제어블록, err_t HIBA) {
-    szoftvercsatorna_végpont_3db661a2 *sztring_adat = 부가인수; (void)통신제어블록; if (HIBA) sztring_adat->HIBA = hibaszám(HIBA); else sztring_adat->연결됨 = 1; return ERR_OK;
+static err_t Kapcsolódva(void *부가인수, struct tcp_pcb *통신제어블록, err_t HIBA) {
+    szoftvercsatorna_végpont_3db661a2 *sztring_adat = 부가인수; (void)통신제어블록; if (HIBA) sztring_adat->HIBA = hibaszám(HIBA); else sztring_adat->Kapcsolódva = 1; return ERR_OK;
 }
 static err_t 연결받음(void *부가인수, struct tcp_pcb *통신제어블록, err_t HIBA) {
     szoftvercsatorna_végpont_3db661a2 *szülő = 부가인수; if (HIBA) return HIBA;
     int fájlleíró = 예약하기(1); if (fájlleíró < 0) return ERR_MEM;
-    szoftvercsatorna_végpont_3db661a2 *sztring_adat = &통신끝점들[fájlleíró]; sztring_adat->ismerős_vezérlő = 통신제어블록; sztring_adat->연결됨 = 1; sztring_adat->informatikai_részleg_Függő = (int)(szülő - 통신끝점들);
+    szoftvercsatorna_végpont_3db661a2 *sztring_adat = &통신끝점들[fájlleíró]; sztring_adat->ismerős_vezérlő = 통신제어블록; sztring_adat->Kapcsolódva = 1; sztring_adat->informatikai_részleg_Függő = (int)(szülő - 통신끝점들);
     sztring_adat->társ_CÍM = lwip_ntohl(ip4_addr_get_u32(ip_2_ip4(&통신제어블록->remote_ip))); sztring_adat->társ_végpont_szám = 통신제어블록->remote_port;
     되부름목록(sztring_adat); return ERR_OK;
 }
@@ -131,12 +131,12 @@ int NET_figyelés(int fájlleíró) {
 int NET_KAPCSOLAT(int fájlleíró, uint32_t CÍM, unsigned portszám) {
     szoftvercsatorna_végpont_3db661a2 *sztring_adat = áthúz_ÉRTÉK(fájlleíró); if (!sztring_adat || sztring_adat->beír_terület != 1) return -9;
     if (sztring_adat->HIBA) return sztring_adat->HIBA;
-    if (sztring_adat->연결됨) return 0;
+    if (sztring_adat->Kapcsolódva) return 0;
     if (sztring_adat->társ_végpont_szám) return -115;
     if (!portszám || portszám > 65535 || !CÍM) return -22;
     ip_addr_t internetcím; ip_addr_set_ip4_u32(&internetcím, lwip_htonl(CÍM));
     sztring_adat->társ_CÍM = CÍM; sztring_adat->társ_végpont_szám = portszám;
-    err_t 보조항목 = tcp_connect(sztring_adat->ismerős_vezérlő, &internetcím, portszám, 연결됨); return 보조항목 ? hibaszám(보조항목) : -115;
+    err_t 보조항목 = tcp_connect(sztring_adat->ismerős_vezérlő, &internetcím, portszám, Kapcsolódva); return 보조항목 ? hibaszám(보조항목) : -115;
 }
 int NET_elfogad(int fájlleíró) {
     szoftvercsatorna_végpont_3db661a2 *sztring_adat = áthúz_ÉRTÉK(fájlleíró); if (!sztring_adat || !sztring_adat->fogad_port) return -22;
@@ -152,7 +152,7 @@ int 통신읽기(int fájlleíró, void *adat, unsigned cikk_DARAB) {
 }
 int NET_ír(int fájlleíró, const void *adat, unsigned cikk_DARAB) {
     szoftvercsatorna_végpont_3db661a2 *sztring_adat = áthúz_ÉRTÉK(fájlleíró); if (!sztring_adat || sztring_adat->beír_terület != 1) return -9;
-    if (sztring_adat->HIBA) return sztring_adat->HIBA; if (!sztring_adat->ismerős_vezérlő || !sztring_adat->연결됨) return -107;
+    if (sztring_adat->HIBA) return sztring_adat->HIBA; if (!sztring_adat->ismerős_vezérlő || !sztring_adat->Kapcsolódva) return -107;
     if (!cikk_DARAB) return 0; if (cikk_DARAB > tcp_sndbuf(sztring_adat->ismerős_vezérlő)) cikk_DARAB = tcp_sndbuf(sztring_adat->ismerős_vezérlő);
     if (!cikk_DARAB) return -11; if (cikk_DARAB > 1024) cikk_DARAB = 1024;
     err_t 보조항목 = tcp_write(sztring_adat->ismerős_vezérlő, adat, cikk_DARAB, TCP_WRITE_FLAG_COPY); if (보조항목) return hibaszám(보조항목);
@@ -233,7 +233,7 @@ uint32_t 망상태읽기(unsigned bejegyzés_ÉRTÉK, unsigned INDEX) {
     if (bejegyzés_ÉRTÉK == 11) return hálózat_portszám(INDEX);
     if (bejegyzés_ÉRTÉK == 12) return megszüntet_pont->társ_CÍM;
     if (bejegyzés_ÉRTÉK == 13) return megszüntet_pont->társ_végpont_szám;
-    if (bejegyzés_ÉRTÉK == 14) return megszüntet_pont->fogad_port ? 1 : megszüntet_pont->Fájl_megszüntet ? 3 : megszüntet_pont->HIBA ? 4 : megszüntet_pont->연결됨 ? 2 : 0;
+    if (bejegyzés_ÉRTÉK == 14) return megszüntet_pont->fogad_port ? 1 : megszüntet_pont->Fájl_megszüntet ? 3 : megszüntet_pont->HIBA ? 4 : megszüntet_pont->Kapcsolódva ? 2 : 0;
     if (bejegyzés_ÉRTÉK == 15) return megszüntet_pont->bejegyzés_DARAB;
     if (bejegyzés_ÉRTÉK == 16) {
         const ip_addr_t *CÍM = megszüntet_pont->beír_terület == 1 && megszüntet_pont->ismerős_vezérlő ? &megszüntet_pont->ismerős_vezérlő->local_ip :
@@ -309,3 +309,20 @@ int 응답시험읽기(unsigned bejegyzés_ÉRTÉK) {
     통신망살피기();
     return bejegyzés_ÉRTÉK == 0 ? válasz_Állapot : bejegyzés_ÉRTÉK == 1 ? (int)válaszidő : bejegyzés_ÉRTÉK == 2 ? (int)válasz_szekvencia : -22;
 }
+
+extern __typeof__(Előkészítés_hálózat) network_init __attribute__((alias("Előkészítés_hálózat")));
+extern __typeof__(NET_BIND) net_bind __attribute__((alias("NET_BIND")));
+extern __typeof__(NET_KAPCSOLAT) net_connect __attribute__((alias("NET_KAPCSOLAT")));
+extern __typeof__(NET_elfogad) net_accept __attribute__((alias("NET_elfogad")));
+extern __typeof__(NET_figyelés) net_listen __attribute__((alias("NET_figyelés")));
+extern __typeof__(NET_társ_CÍM) net_peer_address __attribute__((alias("NET_társ_CÍM")));
+extern __typeof__(NET_ír) net_write __attribute__((alias("NET_ír")));
+extern __typeof__(bezár_hálózat) net_close __attribute__((alias("bezár_hálózat")));
+extern __typeof__(fogad_datagram) net_recvfrom __attribute__((alias("fogad_datagram")));
+extern __typeof__(hálózat_portszám) net_port __attribute__((alias("hálózat_portszám")));
+extern __typeof__(készít_szoftvercsatorna_végpont) net_socket __attribute__((alias("készít_szoftvercsatorna_végpont")));
+extern __typeof__(küld_datagram) net_sendto __attribute__((alias("küld_datagram")));
+extern __typeof__(társ_portszám) net_peer_port __attribute__((alias("társ_portszám")));
+extern __typeof__(통신망살피기) network_poll __attribute__((alias("통신망살피기")));
+extern __typeof__(통신읽기) net_read __attribute__((alias("통신읽기")));
+extern __typeof__(통신주소재사용) net_reuse __attribute__((alias("통신주소재사용")));

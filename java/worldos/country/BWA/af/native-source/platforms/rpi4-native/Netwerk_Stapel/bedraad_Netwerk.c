@@ -82,7 +82,7 @@ static struct {
     unsigned char 받기[lus_COUNT][buffer_verstel];
     unsigned char e_pos[lus_COUNT][buffer_verstel];
     uint16_t 소비, 생산;
-    int 물리주소, Maak_gereed, 속도;
+    int 물리주소, Maak_gereed, vaart;
     uint32_t 집계[5];
     uintptr_t verifieer_Volgende_item;
 } bedraad_VALUE __attribute__((aligned(64)));
@@ -234,14 +234,14 @@ void 유선망살피기(struct netif *mobiel_VALUE) {
         물리읽기(BRGPHY_MII_BMSR);
         int stand_VALUE = 물리읽기(BRGPHY_MII_BMSR), 보조 = 물리읽기(BRGPHY_MII_AUXSTS);
         unsigned metode_MODE = 보조 < 0 ? 0 : (보조 & BRGPHY_AUXSTS_AN_RES) >> 8;
-        int 속도 = metode_MODE == 7 ? 1000 : metode_MODE == 5 ? 100 : metode_MODE == 2 ? 10 : 0;
-        bedraad_VALUE.속도 = stand_VALUE >= 0 && (stand_VALUE & BRGPHY_BMSR_LINK) ? 속도 : 0;
-        if (bedraad_VALUE.속도) {
+        int vaart = metode_MODE == 7 ? 1000 : metode_MODE == 5 ? 100 : metode_MODE == 2 ? 10 : 0;
+        bedraad_VALUE.vaart = stand_VALUE >= 0 && (stand_VALUE & BRGPHY_BMSR_LINK) ? vaart : 0;
+        if (bedraad_VALUE.vaart) {
             uint32_t Instellings = 유선저장기(GENET_EXT_RGMII_OOB_CTRL);
             Instellings &= ~(GENET_EXT_RGMII_OOB_OOB_DISABLE | GENET_EXT_RGMII_OOB_ID_MODE_DISABLE);
             유선저장기(GENET_EXT_RGMII_OOB_CTRL) = Instellings | GENET_EXT_RGMII_OOB_RGMII_LINK | GENET_EXT_RGMII_OOB_RGMII_MODE_EN;
             Instellings = 유선저장기(GENET_UMAC_CMD) & ~GENET_UMAC_CMD_SPEED;
-            유선저장기(GENET_UMAC_CMD) = Instellings | (속도 == 1000 ? GENET_UMAC_CMD_SPEED_1000 : 속도 == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
+            유선저장기(GENET_UMAC_CMD) = Instellings | (vaart == 1000 ? GENET_UMAC_CMD_SPEED_1000 : vaart == 100 ? GENET_UMAC_CMD_SPEED_100 : 0);
             if (!netif_is_link_up(mobiel_VALUE)) netif_set_link_up(mobiel_VALUE);
         } else if (netif_is_link_up(mobiel_VALUE)) netif_set_link_down(mobiel_VALUE);
     }
@@ -268,5 +268,5 @@ void 유선망살피기(struct netif *mobiel_VALUE) {
     }
 }
 uint32_t 유선망집계(unsigned inskrywing_VALUE) {
-    return inskrywing_VALUE < 5 ? bedraad_VALUE.집계[inskrywing_VALUE] : inskrywing_VALUE == 5 ? bedraad_VALUE.속도 : inskrywing_VALUE == 6 ? bedraad_VALUE.Maak_gereed : 0;
+    return inskrywing_VALUE < 5 ? bedraad_VALUE.집계[inskrywing_VALUE] : inskrywing_VALUE == 5 ? bedraad_VALUE.vaart : inskrywing_VALUE == 6 ? bedraad_VALUE.Maak_gereed : 0;
 }

@@ -20,5 +20,5 @@
 #define FD_CLOEXEC 1
 int open(const char *Bestand_invoer_naam, int open_Instellingen, ...);
 int creat(const char *Bestand_invoer_naam, mode_t toekenning_machtiging);
-int fcntl(int 파일서술자, int opdracht, ...);
+int fcntl(int bestandsdescriptor, int opdracht, ...);
 #endif

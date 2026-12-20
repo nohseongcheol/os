@@ -4,7 +4,7 @@ import java.util.ArrayList;
 /** καταχώρηση_Λίστα(目錄): 순서가 있는 항목의 모음. 이 판은 συμβολοσειρά_τιμή 목록을 제공한다. */
 public final class καταχώρηση_Λίστα {
     private final ArrayList<String> καταχώρηση_τιμή = new ArrayList<String>();
-    public void 더하기(String τιμή) { καταχώρηση_τιμή.add(τιμή); }
+    public void συν(String τιμή) { καταχώρηση_τιμή.add(τιμή); }
     public String Ανάγνωση(int σειρά_τιμή) { return καταχώρηση_τιμή.get(σειρά_τιμή); }
     public String αντικαθιστώ_τιμή(int σειρά_τιμή, String τιμή) { return καταχώρηση_τιμή.set(σειρά_τιμή, τιμή); }
     public String διαγράφω_καταχώρηση(int σειρά_τιμή) { return καταχώρηση_τιμή.remove(σειρά_τιμή); }

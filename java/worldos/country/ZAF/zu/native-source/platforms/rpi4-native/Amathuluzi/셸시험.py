@@ -72,11 +72,11 @@ def Sebenzisa():
             isihumushi_miyalelo('echo recovered | wc -c','10\n')
             isihumushi_miyalelo("python -c 'import jkoros; print(jkoros.read("+'"/작업/i_app_f5044b9b.txt"'+"))'",'456','exit 0')
             isihumushi_miyalelo('cd /; javac Hello.java','Compiled:','exit 0')
-            isihumushi_miyalelo('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in Ihele('/작업/자바.txt')
+            isihumushi_miyalelo('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in Ihele('/작업/Java.txt')
             isihumushi_miyalelo('cd 작업; echo "echo script > 실행결과" > Umlayelo.sh; echo "false || echo recovered >> 실행결과" >> Umlayelo.sh; sh Umlayelo.sh')
             assert Ihele('실행결과')==b'script\nrecovered\n'
             isihumushi_miyalelo('rm 실행결과; echo "exit 7" > phuma_i_app.sh; sh phuma_i_app.sh; echo $?','7\n')
-            isihumushi_miyalelo('rm phuma_i_app.sh Umlayelo.sh i_app_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            isihumushi_miyalelo('rm phuma_i_app.sh Umlayelo.sh i_app_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             ukufakazisa_umbiko['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             isihumushi_miyalelo('echo history-proof','history-proof')
             결과=Thumela(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert 결과.count('history-proof')>=2, 결과

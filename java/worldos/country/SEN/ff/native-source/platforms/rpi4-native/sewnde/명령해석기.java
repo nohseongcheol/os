@@ -121,7 +121,7 @@ public final class 명령해석기 {
         for (int kowal_joopirdu = 0; kowal_joopirdu < waylude_etannde; kowal_joopirdu++) 기억파일.winndude(fiilde, 편집내용[kowal_joopirdu]);
         기억파일.uddude(fiilde); 단말.winndude("LOADED "); 단말.수(waylude_etannde); 단말.winndude("oktee_njaru(주기억 fiilde)\n");
     }
-    static int 도구(int joopirdu) {
+    static int Kuuruɗum(int joopirdu) {
         return kuutorgal_naatnugol(joopirdu, 1);
     }
     static int kuutorgal_naatnugol(int joopirdu, int huutoraade) {
@@ -304,12 +304,12 @@ public final class 명령해석기 {
         }
         else if (같음(0, "clear")) 단말.winndude("\u001b[2J\u001b[H");
         else if (같음(0, "javac") || 같음(0, "java") || 같음(0, "python") || 같음(0, "pip")) {
-            int 처리값 = 같음(0, "pip") ? 파이썬꾸러미() : 도구(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
+            int 처리값 = 같음(0, "pip") ? 파이썬꾸러미() : Kuuruɗum(같음(0, "javac") ? 10 : 같음(0, "java") ? 11 : 12); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값;
             if (처리값 != -1005 && !셸문법.연결중) { 단말.winndude("exit "); 단말.수(처리값); 단말.문자(10); }
         }
-        else if (같음(0, "vi")) { int 처리값 = 도구(13); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
-        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = 도구(15); 결과 = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.winndude("exit "); 단말.수(처리값); 단말.문자(10); } }
-        else if (같음(0, "jaot")) { int 처리값 = 도구(16); 결과 = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.winndude("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "vi")) { int 처리값 = Kuuruɗum(13); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; }
+        else if (같음(0, "cc") || 같음(0, "tcc")) { int 처리값 = Kuuruɗum(15); 결과 = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.winndude("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "jaot")) { int 처리값 = Kuuruɗum(16); 결과 = 처리값 < 0 ? 126 : 처리값; if (!셸문법.연결중) { 단말.winndude("exit "); 단말.수(처리값); 단말.문자(10); } }
         else if (같음(0, "terminal")) {
             if (같음(1, "size")) { int waylude_etannde = 보드.터미널(13); 단말.winndude("TERMINAL SIZE "); 단말.수(waylude_etannde & 65535); 단말.문자('x'); 단말.수(waylude_etannde >>> 16); 단말.문자(10); }
             else 터미널(false);
@@ -317,12 +317,12 @@ public final class 명령해석기 {
         else if (같음(0, "gui") || 같음(0, "v")) { 보드.터미널(9); biro.실행(); }
         else if (같음(0, "c")) aaluude.씨시험();
         else if (같음(0, "tasks") || 같음(0, "t")) aaluude.작업시험();
-        else if (같음(0, "g")) aaluude.화면();
+        else if (같음(0, "g")) aaluude.peewnoowo();
         else if (같음(0, "selftest") || 같음(0, "u")) aaluude.사용자시험();
         else if (같음(0, "e") || (같음(0, "run") && 같음(1, "cpp"))) {
             int 처리값 = 보드.huutoraade_kuutoro_tafirde(0); if (처리값 == 0) 단말.winndude("ELF DEMO PASS\n"); else juumre(처리값);
         }
-        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? kuutorgal_naatnugol(-2, 2) : 도구(-1); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !셸문법.연결중) { 단말.winndude("exit "); 단말.수(처리값); 단말.문자(10); } }
+        else if (같음(0, "run")) { int 처리값 = 같음(1, "--linux") ? kuutorgal_naatnugol(-2, 2) : Kuuruɗum(-1); 결과 = 처리값 == -1005 ? -1005 : 처리값 < 0 ? 126 : 처리값; if (처리값 != -1005 && !셸문법.연결중) { 단말.winndude("exit "); 단말.수(처리값); 단말.문자(10); } }
         else if (같음(0, "n") || (같음(0, "net") && 같음(1, "test"))) aaluude.통신시험();
         else if (같음(0, "ftpd")) {
             if (같음(1, "start")) { int 처리값 = 보드.fiilde_egginde_carwol(1); if (처리값 < 0) juumre(처리값); else { 단말.winndude("FTP listening "); yuɓɓo_kuutorgal.winndude_ñiiɓirde(보드.laylaytol_ngonka(0,0)); 단말.winndude(":21 (SLIP / anonymous / RAM)\n"); } }
@@ -331,9 +331,9 @@ public final class 명령해석기 {
         }
         else if (같음(0, "samples")) { 꾸러미.Heblu(); 단말.winndude("SAMPLES READY (existing files kept)\n"); }
         else if (같음(0, "example")) {
-            int 언어 = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
-            if (토큰수 != 2 || 언어 < 0) 단말.winndude("example java|c|python: 출력, fiilde, 네트워크, 그래픽, Java Swing falanteere 예제\n");
-            else { int 처리값 = 예제꾸러미.diiñde_njaru(언어); if (처리값 < 0) { juumre(처리값); if (처리값 == -28) 단말.winndude("RAM full: remove unused files, then retry example\n"); } else 단말.winndude("EXAMPLES READY /example (existing files kept)\n"); }
+            int ɗemŋgal = 같음(1, "java") ? 0 : 같음(1, "c") ? 1 : 같음(1, "python") ? 2 : -1;
+            if (토큰수 != 2 || ɗemŋgal < 0) 단말.winndude("example java|c|python: 출력, fiilde, 네트워크, 그래픽, Java Swing falanteere 예제\n");
+            else { int 처리값 = 예제꾸러미.diiñde_njaru(ɗemŋgal); if (처리값 < 0) { juumre(처리값); if (처리값 == -28) 단말.winndude("RAM full: remove unused files, then retry example\n"); } else 단말.winndude("EXAMPLES READY /example (existing files kept)\n"); }
         }
         else {
             int formaa_njaru = 실행형식();
@@ -346,7 +346,7 @@ public final class 명령해석기 {
     }
     public static void 실행() {
         꾸러미.Heblu();
-        for (int 언어 = 0; 언어 < 3; 언어++) { int 처리값 = 예제꾸러미.diiñde_njaru(언어); if (처리값 < 0) juumre(처리값); }
+        for (int ɗemŋgal = 0; ɗemŋgal < 3; ɗemŋgal++) { int 처리값 = 예제꾸러미.diiñde_njaru(ɗemŋgal); if (처리값 < 0) juumre(처리값); }
         hollirde_ballal();
         while (true) {
             falanteere_jokkondiral.Yuɓɓo_golle_njaru_naatnugol(); if (falanteere_jokkondiral.재개()) continue;

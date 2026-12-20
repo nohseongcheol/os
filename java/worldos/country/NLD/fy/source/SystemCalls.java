@@ -35,11 +35,11 @@ public final class SystemCalls {
     public static long Grutte(String path) throws IOException {
         return Files.size(Paths.get(path));
     }
-    public static Socket connect(String address, int port) throws IOException {
-        return new Socket(address, port);
+    public static Socket connect(String address, int poarte) throws IOException {
+        return new Socket(address, poarte);
     }
-    public static DatagramSocket datagram(int port) throws SocketException {
-        return new DatagramSocket(port);
+    public static DatagramSocket datagram(int poarte) throws SocketException {
+        return new DatagramSocket(poarte);
     }
     public static Thread thread(Runnable Aksje) {
         Thread thread = new Thread(Aksje);

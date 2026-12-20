@@ -38,5 +38,244 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "파일": "fijlla",
+      "글쇠판": "boallobievdde",
+      "언어": "giella",
+      "이름": "namma",
+      "초": "sekunnda",
+      "가운데": "gasska",
+      "넷째": "nälját",
+      "다섯째": "vidát",
+      "둘": "guokta",
+      "둘째": "nubbe",
+      "셋째": "goalmát",
+      "첫째": "vuostasj",
+      "하나": "akta",
+      "test_언어": "test_giella",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "gasska",
+      "wikt-native/Lule Sami",
+      {
+        "entry_language": "Lule Sami",
+        "form": "*këskë",
+        "language": "smi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "글쇠판": [
+      "boallobievdde",
+      "wd/Q250"
+    ],
+    "넷째": [
+      "nälját",
+      "wikt-native/Lule Sami",
+      {
+        "entry_language": "Lule Sami",
+        "form": "*nealjāntë",
+        "language": "smi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "다섯째": [
+      "vidát",
+      "wikt-native/Lule Sami",
+      {
+        "entry_language": "Lule Sami",
+        "form": "*vitëntë",
+        "language": "smi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘": [
+      "guokta",
+      "wikt-native/Lule Sami",
+      {
+        "entry_language": "Lule Sami",
+        "form": "*kuoktē",
+        "language": "smi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "둘째": [
+      "nubbe",
+      "wikt-native/Lule Sami",
+      {
+        "entry_language": "Lule Sami",
+        "form": "*mumpē",
+        "language": "smi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "셋째": [
+      "goalmát",
+      "wikt-native/Lule Sami",
+      {
+        "entry_language": "Lule Sami",
+        "form": "*koalmāntë",
+        "language": "smi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "언어": [
+      "giella",
+      "wd/Q34770",
+      {
+        "entry_language": "Lule Sami",
+        "form": "*kielë",
+        "language": "smi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "이름": [
+      "namma",
+      "wd/Q82799",
+      {
+        "entry_language": "Lule Sami",
+        "form": "*nëmë",
+        "language": "smi-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "첫째": [
+      "vuostasj",
+      "wikt-native/Lule Sami"
+    ],
+    "초": [
+      "sekunnda",
+      "wd/Q11574"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "akta",
+      "wikt-native/Lule Sami",
+      {
+        "entry_language": "Lule Sami",
+        "form": "*ëktë",
+        "language": "smi-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Lule Sami/gasska": {
+      "url": "https://en.wiktionary.org/wiki/gasska#Lule_Sami",
+      "language": "smj"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "wikt-native/Lule Sami/nälját": {
+      "url": "https://en.wiktionary.org/wiki/n%C3%A4lj%C3%A1t#Lule_Sami",
+      "language": "smj"
+    },
+    "wikt-native/Lule Sami/vidát": {
+      "url": "https://en.wiktionary.org/wiki/vid%C3%A1t#Lule_Sami",
+      "language": "smj"
+    },
+    "wikt-native/Lule Sami/guokta": {
+      "url": "https://en.wiktionary.org/wiki/guokta#Lule_Sami",
+      "language": "smj"
+    },
+    "wikt-native/Lule Sami/nubbe": {
+      "url": "https://en.wiktionary.org/wiki/nubbe#Lule_Sami",
+      "language": "smj"
+    },
+    "wikt-native/Lule Sami/goalmát": {
+      "url": "https://en.wiktionary.org/wiki/goalm%C3%A1t#Lule_Sami",
+      "language": "smj"
+    },
+    "wd/Q34770": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+      "revision": 2581487674
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/Lule Sami/vuostasj": {
+      "url": "https://en.wiktionary.org/wiki/vuostasj#Lule_Sami",
+      "language": "smj"
+    },
+    "wd/Q11574": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q11574.json",
+      "revision": 2580348252
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt-native/Lule Sami/akta": {
+      "url": "https://en.wiktionary.org/wiki/akta#Lule_Sami",
+      "language": "smj"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_giella",
+      "subject_role": "언어",
+      "attestation": [
+        "giella",
+        "wd/Q34770",
+        {
+          "entry_language": "Lule Sami",
+          "form": "*kielë",
+          "language": "smi-pro",
+          "relation": "inherited"
+        }
+      ],
+      "sources": {
+        "wd/Q34770": {
+          "url": "https://www.wikidata.org/wiki/Special:EntityData/Q34770.json",
+          "revision": 2581487674
+        },
+        "word_histories": {
+          "url": "https://en.wiktionary.org/wiki/",
+          "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+        }
+      }
+    }
   }
 }

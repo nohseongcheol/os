@@ -11,10 +11,10 @@ import zipfile
 speile_rot = Path(__file__).resolve().parents[1]
 
 def hash_Fil(Sti):
-    계산 = hashlib.sha256()
+    regning = hashlib.sha256()
     with Sti.open('rb') as Fil:
-        for data in iter(lambda: Fil.read(1048576), b''): 계산.update(data)
-    return 계산.hexdigest()
+        for data in iter(lambda: Fil.read(1048576), b''): regning.update(data)
+    return regning.hexdigest()
 
 def Kjør_2():
     validering_bane = speile_rot/'build/verification'
@@ -24,7 +24,7 @@ def Kjør_2():
         relativ_bane = 'report.json' if Navn == 'boot' else Navn+'/report.json'
         data = json.loads((validering_bane/relativ_bane).read_text())
         if not data.get('passed') or data.get('kernel_sha256') != kjerne_hash:
-            raise SystemExit('betalt_vare 커널에 대한 성공 기록이 필요합니다: '+relativ_bane)
+            raise SystemExit('betalt_vare 커널에 대한 suksess 기록이 필요합니다: '+relativ_bane)
         기록들[Navn] = {'passed': True, 'report': relativ_bane}
     sjekk_navn = json.loads((validering_bane/'naming/report.json').read_text())
     if not sjekk_navn['passed'] or not sjekk_navn['c_semantic_checked']: raise SystemExit('C 선언을 포함한 명명 검사 필요')
@@ -49,18 +49,18 @@ def Kjør_2():
     if sorted(sjekk_skalere['resolutions']) != [[640,480],[1920,1080]]:
         raise SystemExit('두 해상도의 모서리 Størrelse 조절 시험 필요')
     if not 예제검사.get('swing_example_korean_input_button_label_and_close') or 예제검사['examples_executed'] != 13:
-        raise SystemExit('norsk Swing 창을 포함한 예제 13개 시험 필요')
+        raise SystemExit('norsk Swing 창을 포함한 Eksempler 13개 시험 필요')
     if sorted(sjekk_oppløsning['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
         raise SystemExit('640×480, 1280×720, 1920×1080 faktisk_data skjermbilde 시험 필요')
     if 자바검사['korean_library_sha256'] != hash_Fil(speile_rot/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 TILBAKE_VERDI 라이브러리가 바뀌었습니다.')
+        raise SystemExit('Java 시험 TILBAKE_VERDI 라이브러리가 바뀌었습니다.')
     for Navn in ('한국어통신시험','한국어예외시험'):
         if not any(oppføring_VERDI['name']==Navn and oppføring_VERDI.get('openjdk_output_equal') for oppføring_VERDI in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+Navn)
     unntak_Liste = sorted(Sti.stem for Sti in (speile_rot/'한국어자바/norsk/eget').glob('*unntak.java'))
     unntak_LOG = (validering_bane/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for Navn in unntak_Liste:
-        if '\n'+Navn+'\n' not in unntak_LOG: raise SystemExit('unntak generere·잡기·설명 시험 필요: '+Navn)
+        if '\n'+Navn+'\n' not in unntak_LOG: raise SystemExit('unntak generere·잡기·Beskrivelse 시험 필요: '+Navn)
     명세 = json.loads((speile_rot/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != hash_Fil(speile_rot/'dist/jkoros-native-rpi4.img'):
         raise SystemExit('distribusjon_VERDI BILDE_VERDI hash_Fil 불일치')

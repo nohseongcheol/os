@@ -61,17 +61,17 @@ class 실행시험(unittest.TestCase):
         self.gukora_ibwiriza = 모듈.porogaramu_umukozi(self.뿌리, 'jkoros operating system', Icyo_wifuza=self.상자)
 
     def kurema_icyinjizwa(self):
-        결과 = self.gukora_ibwiriza.gukora_ibwiriza()
+        Igisubizo = self.gukora_ibwiriza.gukora_ibwiriza()
         self.상자.명령들.clear()
-        return self.상자.가상기계들[결과['uuid']]
+        return self.상자.가상기계들[Igisubizo['uuid']]
 
     def 변경없음(self):
         self.assertTrue(all(Icyo_wifuza[0] == 'VBoxManage' and Icyo_wifuza[1] in ('list', 'showvminfo', 'getextradata') for Icyo_wifuza in self.상자.명령들))
 
     def test_첫생성과광학부팅(self):
-        결과 = self.gukora_ibwiriza.gukora_ibwiriza()
-        self.assertEqual(결과['state'], 'running')
-        self.assertTrue(Path(결과['iso']).is_file())
+        Igisubizo = self.gukora_ibwiriza.gukora_ibwiriza()
+        self.assertEqual(Igisubizo['state'], 'running')
+        self.assertTrue(Path(Igisubizo['iso']).is_file())
         self.assertTrue(any('--nic1' in Icyo_wifuza and 'none' in Icyo_wifuza for Icyo_wifuza in self.상자.명령들))
         self.assertFalse(any('hdd' in Icyo_wifuza or 'discardstate' in Icyo_wifuza or 'createmedium' in Icyo_wifuza for Icyo_wifuza in self.상자.명령들))
 
@@ -160,9 +160,9 @@ class 실행시험(unittest.TestCase):
         with self.assertRaises(모듈.실행오류): self.gukora_ibwiriza.Inzira('media/kernel.iso')
 
     def test_VirtualBox52복합속성(self):
-        결과 = 모듈.ikiranga_agaciro('VMState="running"\nVideoMode="720,400,0"@0,0 1\n"IDE-0-0"="/a b.iso"')
-        self.assertEqual(결과['VMState'], 'running')
-        self.assertEqual(결과['IDE-0-0'], '/a b.iso')
+        Igisubizo = 모듈.ikiranga_agaciro('VMState="running"\nVideoMode="720,400,0"@0,0 1\n"IDE-0-0"="/a b.iso"')
+        self.assertEqual(Igisubizo['VMState'], 'running')
+        self.assertEqual(Igisubizo['IDE-0-0'], '/a b.iso')
 
 
 if __name__ == '__main__': unittest.main()

@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 검사합과 두 보존본을 사용하는 작은 전용 저장 형식. fsync/sync에서만 영구 반영한다. */
+/** 검사합과 두 보존본을 사용하는 작은 전용 Seevinga 형식. fsync/sync에서만 영구 반영한다. */
 public final class 파일보존 {
     static int 현재보존본 = -1, 세대번호 = 0;
     static int[] 파일표 = new int[1024];
@@ -81,7 +81,7 @@ public final class 파일보존 {
     static int 동기화() {
         if (!저장장치접속.사용가능) return -19;
         if (세대번호 == 2147483647) return -75;
-        int 다음 = 현재보존본 == 0 ? 1 : 0, 시작구역 = 1 + 다음 * 259;
+        int ewaddako = 현재보존본 == 0 ? 1 : 0, 시작구역 = 1 + ewaddako * 259;
         // 새 본문보다 먼저 이전 commit을 무효화하고 장치 캐시를 비운다.
         자료비우기();
         if (저장장치접속.쓰기(시작구역) < 0 || 저장장치접속.밀어쓰기() < 0) return -5;
@@ -110,7 +110,7 @@ public final class 파일보존 {
         저장장치접속.정수쓰기(4, 세대번호 + 1); 저장장치접속.정수쓰기(8, 해시);
         저장장치접속.정수쓰기(12, (세대번호 + 1) ^ 해시 ^ 0x4a4b534e);
         if (저장장치접속.쓰기(시작구역) < 0 || 저장장치접속.밀어쓰기() < 0) return -5;
-        현재보존본 = 다음; 세대번호++;
+        현재보존본 = ewaddako; 세대번호++;
         return 0;
     }
 }

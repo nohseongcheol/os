@@ -41,11 +41,11 @@ public final class 배정기 {
     public yokkute_xëyma 다음과정() {
         int 검사수 = 준비대기열.size();
         for (int àlluwa_tur = 0; àlluwa_tur < 검사수; àlluwa_tur++) {
-            yokkute_xëyma 다음 = 준비대기열.poll();
-            if (다음 != null && (다음.nekkin_xëyma() == yokkute_nekkin.jël_matuwaay || 다음.nekkin_xëyma() == yokkute_nekkin.def_ndigel)) {
-                다음.Boole_gi_nekkin(yokkute_nekkin.def_ndigel);
-                준비대기열.offer(다음);
-                return 다음;
+            yokkute_xëyma Bi_ci_topp = 준비대기열.poll();
+            if (Bi_ci_topp != null && (Bi_ci_topp.nekkin_xëyma() == yokkute_nekkin.jël_matuwaay || Bi_ci_topp.nekkin_xëyma() == yokkute_nekkin.def_ndigel)) {
+                Bi_ci_topp.Boole_gi_nekkin(yokkute_nekkin.def_ndigel);
+                준비대기열.offer(Bi_ci_topp);
+                return Bi_ci_topp;
             }
         }
         return null;

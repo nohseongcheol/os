@@ -74,42 +74,42 @@ public final class sistem_alat {
         }
         단말.Tulis("TCP queue: bytes; UDP queue: datagrams. IPv4 endpoints.\n");
     }
-    static boolean tunggu_Status(int 밀리초) {
-        int jalankan=Papan.밀리초();
-        while(Papan.밀리초()-jalankan<밀리초) {
+    static boolean tunggu_Status(int milidetik) {
+        int jalankan=Papan.milidetik();
+        while(Papan.milidetik()-jalankan<milidetik) {
             if(셸입출력.teknologi_informasi_interaktif()!=0){int karakter_VALUE=Papan.직렬읽기();if(karakter_VALUE==3 || karakter_VALUE=='q' || karakter_VALUE=='Q' || karakter_VALUE==27 || karakter_VALUE==-4096)return false;}
             Papan.YIELD_CPU();
         }
         return true;
     }
     static void 응답시험() {
-        int pengulangan_COUNT=4, 제한=1000, target=-1;
+        int pengulangan_COUNT=4, Batas=1000, target=-1;
         for(int posisi_INDEX=1;posisi_INDEX<item_COUNT();posisi_INDEX++) {
             if(같음(posisi_INDEX,"-c")){pengulangan_COUNT=angka_VALUE(++posisi_INDEX,100);if(pengulangan_COUNT<1){kegagalan_VALUE("ping: -c 1..100");return;}}
-            else if(같음(posisi_INDEX,"-W")){제한=angka_VALUE(++posisi_INDEX,10);if(제한<1){kegagalan_VALUE("ping: -W 1..10 seconds");return;}제한*=1000;}
-            else if(target<0)target=posisi_INDEX;else{kegagalan_VALUE("사용법: ping [-c pengulangan_COUNT] [-W 초] IPv4");return;}
+            else if(같음(posisi_INDEX,"-W")){Batas=angka_VALUE(++posisi_INDEX,10);if(Batas<1){kegagalan_VALUE("ping: -W 1..10 seconds");return;}Batas*=1000;}
+            else if(target<0)target=posisi_INDEX;else{kegagalan_VALUE("사용법: ping [-c pengulangan_COUNT] [-W detik] IPv4");return;}
         }
         if(target<0 || !주소읽기(target)){kegagalan_VALUE("ping: an IPv4 address is required (DNS is not configured)");return;}
         int surel=surel_VALUE, 보낸수=0, RECEIVED_COUNT=0, 누적=0, 최솟값=100000, 최댓값=0;
         단말.Tulis("PING ");tulis_surel(surel);단말.Tulis(" 32 ICMP bytes\n");
-        boolean 계속=true;
-        for(int urutan_VALUE=1;urutan_VALUE<=pengulangan_COUNT && 계속;urutan_VALUE++) {
+        boolean Lanjut=true;
+        for(int urutan_VALUE=1;urutan_VALUE<=pengulangan_COUNT && Lanjut;urutan_VALUE++) {
             int 처리값=Papan.kirim_respons(surel,urutan_VALUE);
             if(처리값<0){galat(처리값);break;}보낸수++;
-            int jalankan=Papan.밀리초();
-            while(Papan.응답읽기(0)==-11 && Papan.밀리초()-jalankan<제한)if(!tunggu_Status(1)){계속=false;break;}
-            if(!계속)break;
+            int jalankan=Papan.milidetik();
+            while(Papan.응답읽기(0)==-11 && Papan.milidetik()-jalankan<Batas)if(!tunggu_Status(1)){Lanjut=false;break;}
+            if(!Lanjut)break;
             if(Papan.응답읽기(0)==0){
                 int TIME_VALUE=Papan.응답읽기(1);RECEIVED_COUNT++;누적+=TIME_VALUE;if(TIME_VALUE<최솟값)최솟값=TIME_VALUE;if(TIME_VALUE>최댓값)최댓값=TIME_VALUE;
                 단말.Tulis("32 bytes from ");tulis_surel(surel);단말.Tulis(" seq=");단말.수(urutan_VALUE);단말.Tulis(" ttl=");단말.수(Papan.응답읽기(2));단말.Tulis(" time=");단말.수(TIME_VALUE);단말.Tulis(" ms\n");
             }else{단말.Tulis("Request timeout seq=");단말.수(urutan_VALUE);단말.문자(10);}
-            if(urutan_VALUE<pengulangan_COUNT)계속=tunggu_Status(200);
+            if(urutan_VALUE<pengulangan_COUNT)Lanjut=tunggu_Status(200);
         }
         단말.수(보낸수);단말.Tulis(" transmitted, ");단말.수(RECEIVED_COUNT);단말.Tulis(" received, ");단말.수(보낸수==0?100:(보낸수-RECEIVED_COUNT)*100/보낸수);단말.Tulis("% packet loss\n");
         if(RECEIVED_COUNT>0){단말.Tulis("rtt min/avg/max = ");단말.수(최솟값);단말.문자('/');단말.수(누적/RECEIVED_COUNT);단말.문자('/');단말.수(최댓값);단말.Tulis(" ms\n");}
-        PenafsirPerintah.hasil=계속?(RECEIVED_COUNT==0?1:0):130;
+        PenafsirPerintah.hasil=Lanjut?(RECEIVED_COUNT==0?1:0):130;
     }
-    static void show_Aktivitas() { 단말.Tulis("up ");단말.수(Papan.밀리초()/1000);단말.Tulis(" seconds\n"); }
+    static void show_Aktivitas() { 단말.Tulis("up ");단말.수(Papan.milidetik()/1000);단말.Tulis(" seconds\n"); }
     static void show_Memori() {
         수항목("ARM RAM KiB (firmware): ",Papan.kueri_sistem(0,0));
         수항목("Kernel image+BSS+stack KiB: ",Papan.kueri_sistem(1,0));
@@ -123,7 +123,7 @@ public final class sistem_alat {
     }
     static void show_Tasks() {
         단말.Tulis("PID SLOT STATE MAPPED_KiB RUN_ms AGE_ms COMMAND\n");
-        단말.Tulis("1 - RUN - - ");단말.수(Papan.밀리초());단말.Tulis(" kernel/shell\n");
+        단말.Tulis("1 - RUN - - ");단말.수(Papan.milidetik());단말.Tulis(" kernel/shell\n");
         for(int INDEX=1;INDEX<3;INDEX++)if(Papan.tugas_Status(INDEX)>0){단말.수(INDEX+1);단말.Tulis(" - READY 64 - - kernel-task\n");}
         for(int INDEX=0;INDEX<4;INDEX++){
             int Status_VALUE=Papan.kueri_sistem(20,INDEX);if(Status_VALUE==0)continue;
@@ -153,7 +153,7 @@ public final class sistem_alat {
     }
     static void tampilkan_bantuan() {
         단말.Tulis("--- Network / system commands ---\n");
-        for(int INDEX=0;INDEX<12;INDEX++){단말.Tulis(standar_Kata(INDEX));단말.Tulis(" / ");단말.Tulis(관리명령.Kata_SMS(INDEX));단말.Tulis(" : ");단말.Tulis(관리명령.설명(INDEX));단말.문자(10);}
+        for(int INDEX=0;INDEX<12;INDEX++){단말.Tulis(standar_Kata(INDEX));단말.Tulis(" / ");단말.Tulis(관리명령.Kata_SMS(INDEX));단말.Tulis(" : ");단말.Tulis(관리명령.Deskripsi(INDEX));단말.문자(10);}
         단말.Tulis("ipconfig set ADDRESS NETMASK GATEWAY | ip addr show | ip route show\n");
         단말.Tulis("ip link set dev sl0 up|down | ping -c 4 -W 1 IPv4 | top -n 1\n");
         단말.Tulis("ifconfig: ipconfig alias; ss: netstat alias. --network enables external QEMU SLIP.\n");

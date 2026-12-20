@@ -8,8 +8,8 @@ import EMzantsi_Afrika.JZafOS.uhlobo_loseto_lwefayile.실행파일적재기;
 import EMzantsi_Afrika.JZafOS.uhlobo_loseto_lwefayile.uhlobo_loseto_lwefayile;
 import EMzantsi_Afrika.JZafOS.uhlobo_loseto_lwefayile.ifayile_ingcaciso;
 import EMzantsi_Afrika.JZafOS.ikheneli.하드웨어;
-import EMzantsi_Afrika.JZafOS.입력.입력관리자;
-import EMzantsi_Afrika.JZafOS.입력.입력사건;
+import EMzantsi_Afrika.JZafOS.Igalelo.입력관리자;
+import EMzantsi_Afrika.JZafOS.Igalelo.입력사건;
 
 /** engos POSIX 1단계 호출의 Java 관리 계층이다. */
 public final class 체계호출 {
@@ -54,7 +54,7 @@ public final class 체계호출 {
                 return 0;
             }
             입력사건 umcimbi = 입력관리.다음사건();
-            if (umcimbi == null || umcimbi.사건종류() != 입력사건.종류.키누름) {
+            if (umcimbi == null || umcimbi.사건종류() != 입력사건.udidi.키누름) {
                 return -11;
             }
             받을곳[0] = (byte) umcimbi.첫째값();
@@ -78,8 +78,8 @@ public final class 체계호출 {
         return 현재과정.파일서술자().Vala(서술자);
     }
 
-    public int 위치옮기기(Inkqubo_ixabiso 현재과정, int 서술자, int 거리, int 기준) {
-        return 현재과정.파일서술자().위치옮기기(서술자, 거리, 기준);
+    public int 위치옮기기(Inkqubo_ixabiso 현재과정, int 서술자, int umgama, int 기준) {
+        return 현재과정.파일서술자().위치옮기기(서술자, umgama, 기준);
     }
 
     public int 서술자복제(Inkqubo_ixabiso 현재과정, int 서술자) {
@@ -233,7 +233,7 @@ public final class 체계호출 {
                 }
             }
             for (int indeksa = 0; indeksa < icandelo_ixabiso.Ubukhulu(); indeksa++) {
-                byte ixabiso = icandelo_ixabiso.종류() == 8 ? 0 : 실행파일[icandelo_ixabiso.파일위치() + indeksa];
+                byte ixabiso = icandelo_ixabiso.udidi() == 8 ? 0 : 실행파일[icandelo_ixabiso.파일위치() + indeksa];
                 쪽관리.bhala_ibhayithi_ixabiso(현재과정.idilesi_isithuba(), icandelo_ixabiso.idilesi() + indeksa, ixabiso);
             }
         }

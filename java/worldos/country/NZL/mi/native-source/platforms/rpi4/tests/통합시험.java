@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import Reo_Māori.자바.*;
+import Reo_Māori.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -58,7 +58,7 @@ public class 통합시험 {
                 manatoko(momotuhi_uara.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea pouaka_kuputuhi = new JTextArea(Ngā_kupu);
                 pouaka_kuputuhi.setFont(momotuhi_uara);
-                JFrame matapihi = 화면.matapihi("그래픽 whakamana", pouaka_kuputuhi, 800, 240);
+                JFrame matapihi = mata.matapihi("그래픽 whakamana", pouaka_kuputuhi, 800, 240);
                 BufferedImage tātuhi_uara = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = tātuhi_uara.createGraphics();
                 matapihi.paint(붓); 붓.dispose();

@@ -20,7 +20,7 @@ class 한글입력시험(unittest.TestCase):
     def ටයිප්_කරන්න_ප්_රවර්ගය(자신, 누름열):
         for 누름값 in 누름열: 자신.글쇠누르기(ord(누름값))
 
-    def test_낱말(자신):
+    def test_බණ(자신):
         for 누름열,예상결과 in [('gksrmf','한글'),('dkssudgktpdy','안녕하세요'),
                 ('rhk','과'),('rhos','괜'),('dml','의'),('rkqt','값'),
                 ('rkqtk','갑사'),('dkswdk','앉아'),('qkfrk','발가'),
@@ -34,7 +34,7 @@ class 한글입력시험(unittest.TestCase):
         자신.assertEqual(자신.පෙළ_බෆරය,'읽')
         for 예상결과 in ('일','이','ㅇ',''):
             자신.글쇠누르기(0xff08); 자신.assertEqual(자신.පෙළ_බෆරය,예상결과)
-        자신.ටයිප්_කරන්න_ප්_රවර්ගය('gksk'); 자신.assertEqual(자신.පෙළ_බෆරය,'하나')
+        자신.ටයිප්_කරන්න_ප්_රවර්ගය('gksk'); 자신.assertEqual(자신.පෙළ_බෆරය,'එක')
         자신.글쇠누르기(0xff08); 자신.assertEqual(자신.පෙළ_බෆරය,'하ㄴ')
 
     def test_전환반복확정(자신):

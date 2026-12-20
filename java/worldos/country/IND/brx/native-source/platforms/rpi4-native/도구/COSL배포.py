@@ -13,7 +13,7 @@ import tempfile
 기준 = Path(__file__).resolve().parents[1]
 저장소 = 기준.parents[1]
 목적이름 = ('entry', 'java', 'board', 'drawing', 'terminal', 'widgets', 'font', 'user', 'programs', 'cpp')
-라이브러리 = ('libposix-kor-arm64.a', 'network/libnetwork.a', 'remote/libremote.a', 'remote/libassh.a', 'remote/libbearssl.a')
+बिजाब_बाख्रि = ('libposix-kor-arm64.a', 'network/libnetwork.a', 'remote/libremote.a', 'remote/libassh.a', 'remote/libbearssl.a')
 
 
 def 해시(경로):
@@ -32,7 +32,7 @@ def 점검():
             raise SystemExit('COSL 배포 고지 없음: ' + मुं)
     심볼 = subprocess.check_output(['aarch64-linux-gnu-nm', str(기준 / 'build/kernel.elf')]).decode()
     if re.search(r'\b(?:wolfSSH_|wolfSSL_|wc_[A-Z])\w*', 심볼):
-        raise SystemExit('COSL 배포 중지: 커널에 이전 GPL 암호/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
+        raise SystemExit('COSL 배포 중지: 커널에 이전 GPL पासवर्ड/SSH 심볼이 남아 있습니다. 다시 빌드하세요.')
     for मुं in ('assh_context_create', 'br_des_ct_cbcenc_run', 'br_sha256_init'):
         if not re.search(r'\b' + मुं + r'$', 심볼, re.M):
             raise SystemExit('COSL 대체 구현 누락: ' + मुं)
@@ -46,7 +46,7 @@ def 점검():
           'genet': 'FreeBSD BSD-2-Clause AND BSD-4-Clause port', 'ssh': 'libassh LGPL-2.1-or-later',
           'vnc_crypto': 'BearSSL MIT', 'physical_board_tested': False,
           'third_party_terms_preserved': True, 'legal_certification': False,
-          'libraries': {मुं: 해시(기준 / 'build' / मुं) for मुं in 라이브러리}}
+          'libraries': {मुं: 해시(기준 / 'build' / मुं) for मुं in बिजाब_बाख्रि}}
     (기준 / 'build/cosl-distribution-check.json').write_text(json.dumps(보고, ensure_ascii=False, indent=2) + '\n')
     return 보고
 
@@ -58,7 +58,7 @@ def 묶기():
     with tempfile.TemporaryDirectory(prefix='cosl-', dir=str(기준 / 'build')) as 임시:
         묶음 = Path(임시) / 'jkoros-native-relink'
         묶음.mkdir()
-        def 복사(원본, 상대):
+        def कपि_खालाम(원본, 상대):
             목적 = 묶음 / 상대
             목적.parent.mkdir(parents=True, exist_ok=True)
             if 원본.is_dir():
@@ -66,31 +66,31 @@ def 묶기():
             else:
                 shutil.copy2(str(원본), str(목적))
         for मुं in 목적이름:
-            복사(기준 / 'build' / (मुं + '.o'), 'objects/' + मुं + '.o')
-        for मुं in 라이브러리:
-            복사(기준 / 'build' / मुं, 'objects/' + Path(मुं).name)
+            कपि_खालाम(기준 / 'build' / (मुं + '.o'), 'objects/' + मुं + '.o')
+        for मुं in बिजाब_बाख्रि:
+            कपि_खालाम(기준 / 'build' / मुं, 'objects/' + Path(मुं).name)
         for मुं in ('vendor/libassh', 'vendor/tinycc', 'vendor/uzlib', 'vendor/bearssl', 'vendor/freebsd-genet',
                      '시언어번역기', '사용자', '명명', '기계', '통신망/통신망.h', '부팅/배치.ld',
                      '원격/assh_config.h', '원격/config.h', '원격/ctype.h', '원격/arpa',
                      'build/remote/libassh-build.json', 'build/programs.S', 'build/programs.h',
                      'build/ccompiler/resources.h', 'vendor/remote-sources.json', 'COSL배포안내.md'):
-            복사(기준 / मुं, मुं)
+            कपि_खालाम(기준 / मुं, मुं)
         for मुं in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
-            복사(저장소 / मुं, मुं)
+            कपि_खालाम(저장소 / मुं, मुं)
         for 경로 in sorted((기준 / 'vendor').glob('LICENSE*')):
-            복사(경로, 'vendor/' + 경로.name)
-        복사(기준 / 'vendor/LICENCE.broadcom', 'vendor/LICENCE.broadcom')
-        복사(기준 / 'vendor/lwip/COPYING', 'vendor/LICENSE.lwip')
-        복사(저장소 / 'posix-kor/arm64-native', 'posix-kor/arm64-native')
-        복사(기준 / '도구/재연결.py', 'relink.py')
+            कपि_खालाम(경로, 'vendor/' + 경로.name)
+        कपि_खालाम(기준 / 'vendor/LICENCE.broadcom', 'vendor/LICENCE.broadcom')
+        कपि_खालाम(기준 / 'vendor/lwip/COPYING', 'vendor/LICENSE.lwip')
+        कपि_खालाम(저장소 / 'posix-kor/arm64-native', 'posix-kor/arm64-native')
+        कपि_खालाम(기준 / '도구/재연결.py', 'relink.py')
         for 경로 in sorted((기준 / 'build/user').glob('*.elf')):
-            복사(경로, 'build/user/' + 경로.name)
+            कपि_खालाम(경로, 'build/user/' + 경로.name)
         for मुं in ('start', 'runtime', 'jar', 'tinflate', 'crc32', 'adler32'):
-            복사(기준 / 'build/user' / (मुं + '.o'), 'build/user/' + मुं + '.o')
+            कपि_खालाम(기준 / 'build/user' / (मुं + '.o'), 'build/user/' + मुं + '.o')
         for मुं in ('crt', 'aot-runtime', '실행지원', '시작', '미리번역', '되돌림'):
-            복사(기준 / 'build/ccompiler' / (मुं + '.o'), 'build/ccompiler/' + मुं + '.o')
+            कपि_खालाम(기준 / 'build/ccompiler' / (मुं + '.o'), 'build/ccompiler/' + मुं + '.o')
         명세 = dict(보고, objects=['objects/' + मुं + '.o' for मुं in 목적이름],
-                    libraries=['objects/' + Path(경로).name for 경로 in 라이브러리])
+                    libraries=['objects/' + Path(경로).name for 경로 in बिजाब_बाख्रि])
         (묶음 / 'relink.json').write_text(json.dumps(명세, ensure_ascii=False, indent=2) + '\n')
         (묶음 / 'README.md').write_text('''# jkoros native LGPL source and relink kit
 
@@ -129,21 +129,21 @@ This is a relink kit for one device image. Objects contain the same embedded dev
 key as that image. Keep personal development images and build/remote credentials
 out of public source uploads; provision appropriate images for recipients.
 ''')
-        대상 = 배포 / 'jkoros-native-relink.tar.gz'
-        임시압축 = Path(임시) / 대상.name
+        थांखिनाय = 배포 / 'jkoros-native-relink.tar.gz'
+        임시압축 = Path(임시) / थांखिनाय.name
         with tarfile.open(str(임시압축), 'w:gz') as 압축:
             압축.add(str(묶음), arcname=묶음.name)
-        임시압축.replace(대상)
-    보고['relink_archive_sha256'] = 해시(대상)
+        임시압축.replace(थांखिनाय)
+    보고['relink_archive_sha256'] = 해시(थांखिनाय)
     (배포 / 'cosl-distribution.json').write_text(json.dumps(보고, ensure_ascii=False, indent=2) + '\n')
-    return 대상
+    return थांखिनाय
 
 
 if __name__ == '__main__':
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('command', choices=('check', 'bundle'), nargs='?', default='check')
-    값 = 해석기.parse_args()
-    if 값.command == 'bundle':
+    बेसेन = 해석기.parse_args()
+    if बेसेन.command == 'bundle':
         print('COSL source/relink kit:', 묶기())
     else:
         print(json.dumps(점검(), ensure_ascii=False, indent=2))

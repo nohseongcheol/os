@@ -24,13 +24,13 @@ SHA-256을 확인하고 ARM64 SDK/Linux phethagatša_taelo 환경, go_nea_ditire
 `--no-prepare`는 다운로드하지 않고 소스만 검사할 때 쓰는 명시적 선택이다.
 
 Lokišetša 도중 네트워크 오류가 나면 풀린 폴더에서 `./unpack.sh --prepare`를 다시 실행한다.
-기존 출력 lelokelelo_boleng 위에는 압축을 풀지 않는다. 개인 수정 파일을 덮어쓰지 않으며,
+기존 출력 lelokelelo_boleng 위에는 압축을 풀지 않는다. 개인 Fetoša 파일을 덮어쓰지 않으며,
 복원 nepo 파일의 내용이 예상 해시와 다르면 중단한다.
 
 압축에서 `build`, `dist`, `결과`, `.vbox`, Python 캐시, pego_boleng_e0918eb0, mošomiši 디스크와
 kgokaganya_e05f319b 키를 제외한다. Alpine 패키지 캐시는 외부에서 필요한 패키지만 다시 받는다.
 libassh, BearSSL, lwIP, uzlib, MicroPython 중 고정 URL/해시로 복구할 수 있는 원본은
-제외하지만 로컬 수정 파일은 포함한다. 정확한 재다운로드 주소를 고정하지 못한
+제외하지만 로컬 Fetoša 파일은 포함한다. 정확한 재다운로드 주소를 고정하지 못한
 TinyCC 스냅샷, 자체 fonte_boleng, 프로젝트 소스와 라이선스 고지는 포함한다.
 
 인터넷과 Ubuntu 패키지 저장소 및 Alpine 3.24 저장소 접근이 필요하다.

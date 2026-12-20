@@ -27,7 +27,7 @@ def Pornește():
         'permisiune_verifica': '''public class permisiune_verifica {
  public static void main(String[] Argumente) {
   System.out.println("EL0_PROBE_READY");
-  int 수 = 0; while (true) { 수++; }
+  int număr = 0; while (true) { număr++; }
  }
 }''',
         'rețea_verifica': '''import java.net.*;
@@ -87,15 +87,15 @@ public class primi_verifica {
                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
             alege_element = selectors.DefaultSelector()
             alege_element.register(Proces_VALUE.stdout, selectors.EVENT_READ)
-            def primi(afișa_VALUE=b'jkoros-native> ', 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def primi(afișa_VALUE=b'jkoros-native> ', 처음=0, Limită=60):
+                끝 = time.monotonic() + Limită
                 while afișa_VALUE not in LOG_RECORD[처음:]:
                     if time.monotonic() > 끝 or Proces_VALUE.poll() is not None:
                         raise AssertionError('Missing ' + repr(afișa_VALUE) + '\n' + LOG_RECORD[처음:].decode('utf-8', 'replace'))
                     for Cheie_VALUE, _ in alege_element.select(.05):
-                        조각 = Cheie_VALUE.fileobj.read(65536)
-                        if 조각:
-                            LOG_RECORD.extend(조각)
+                        crâmpei = Cheie_VALUE.fileobj.read(65536)
+                        if crâmpei:
+                            LOG_RECORD.extend(crâmpei)
                 return LOG_RECORD[처음:].decode('utf-8', 'replace').replace('\r\n', '\n')
             def trimite(date):
                 Proces_VALUE.stdin.write(date)
@@ -111,8 +111,8 @@ public class primi_verifica {
                 control_VALUE.connect(str(control_cale))
                 flux_VALUE = control_VALUE.makefile('rwb')
                 json.loads(flux_VALUE.readline())
-                def cerere(명령어, Argumente=None):
-                    date = {'execute': 명령어}
+                def cerere(instrucțiune, Argumente=None):
+                    date = {'execute': instrucțiune}
                     if Argumente is not None:
                         date['arguments'] = Argumente
                     flux_VALUE.write((json.dumps(date) + '\n').encode())
@@ -164,7 +164,7 @@ public class primi_verifica {
                     assert 'OUTBOUND_TCP_UDP_PASS' in SMS and 'exit 0' in SMS, SMS
                     assert pereche_VALUE.수신됨 == {'tcp': 'TCP 한글\n'.encode(), 'udp': 'UDP 한글'.encode()}, pereche_VALUE.수신됨
                     assert not pereche_VALUE.오류들, pereche_VALUE.오류들
-                    raport_VALUE['outbound_peers'] = {종류: date.decode() for 종류, date in pereche_VALUE.수신됨.items()}
+                    raport_VALUE['outbound_peers'] = {tipar: date.decode() for tipar, date in pereche_VALUE.수신됨.items()}
                 처음 = len(LOG_RECORD)
                 trimite('java primi_verifica\n'.encode())
                 primi(b'INBOUND_READY\r\n', 처음)
@@ -184,7 +184,7 @@ public class primi_verifica {
                 # compiled by the normal image build and installed alongside it.
                 처음 = len(LOG_RECORD)
                 trimite('java ExempluFereastră\n'.encode())
-                primi('GUI 예제 Pregătiți: ExempluFereastră\r\n'.encode(), 처음)
+                primi('GUI exemplu Pregătiți: ExempluFereastră\r\n'.encode(), 처음)
                 처음 = len(LOG_RECORD)
                 trimite(bytes([30, 2, 1, 0, 0, 0, 0]))
                 primi(처음=처음)

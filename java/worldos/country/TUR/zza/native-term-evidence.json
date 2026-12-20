@@ -38,5 +38,339 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "경계": "sinor",
+      "기억": "hafıze",
+      "까닭": "sebeb",
+      "배열": "rêz",
+      "소유자": "wêr",
+      "언어": "zowan",
+      "예외": "weziyeto_ecayıb",
+      "왼쪽": "çep",
+      "이름": "name",
+      "하나": "yu",
+      "행": "qor",
+      "둘": "dı",
+      "목표": "gol",
+      "색": "rang",
+      "예제": "orneg",
+      "test_언어": "test_zowan",
+      "계속": "Dewam_ke",
+      "내려받기": "Bîyare_war",
+      "다음": "Aver",
+      "닫기": "Pade",
+      "도움말": "Hetkarî",
+      "뒤로": "Apey",
+      "설정": "Eyarî",
+      "위치": "ca",
+      "자바": "Java",
+      "저장": "Qeyd_ke",
+      "크기": "Girsîye",
+      "파이썬": "Python",
+      "판번호": "Versîyon"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "경계": [
+      "sinor",
+      "wikt/boundary"
+    ],
+    "계속": [
+      "Dewam ke",
+      "commonvoice/zza/pages/contribute/common.ftl#continue"
+    ],
+    "기억": [
+      "hafıze",
+      "wikt/memory"
+    ],
+    "까닭": [
+      "sebeb",
+      "wikt/cause",
+      {
+        "entry_language_code": "zza",
+        "form": "سَبَب",
+        "language": "ar",
+        "relation": "derived"
+      }
+    ],
+    "내려받기": [
+      "Bîyare war",
+      "commonvoice/zza/pages/datasets.ftl#download"
+    ],
+    "다음": [
+      "Aver",
+      "commonvoice/zza/pages/demo.ftl#card-button-next"
+    ],
+    "닫기": [
+      "Pade",
+      "commonvoice/zza/pages/profile/info.ftl#profile-close"
+    ],
+    "도움말": [
+      "Hetkarî",
+      "commonvoice/zza/pages/common.ftl#help"
+    ],
+    "둘": [
+      "dı",
+      "wikt-native/Zazaki"
+    ],
+    "뒤로": [
+      "Apey",
+      "commonvoice/zza/pages/demo.ftl#card-button-back"
+    ],
+    "목표": [
+      "gol",
+      "wikt-native/Zazaki",
+      {
+        "entry_language": "Zazaki",
+        "form": "goal",
+        "language": "en",
+        "relation": "borrowed"
+      }
+    ],
+    "배열": [
+      "rêz",
+      "wikt/array"
+    ],
+    "색": [
+      "rang",
+      "wikt-native/Zazaki",
+      {
+        "entry_language": "Zazaki",
+        "form": "رنگ",
+        "language": "fa",
+        "relation": "derived"
+      }
+    ],
+    "설정": [
+      "Eyarî",
+      "commonvoice/zza/pages/profile/info.ftl#settings"
+    ],
+    "소유자": [
+      "wêr",
+      "wikt/owner"
+    ],
+    "언어": [
+      "zowan",
+      "wikt/language"
+    ],
+    "예외": [
+      "weziyeto ecayıb",
+      "wikt/exception"
+    ],
+    "예제": [
+      "orneg",
+      "wikt-native/Zazaki"
+    ],
+    "왼쪽": [
+      "çep",
+      "wikt/left"
+    ],
+    "위치": [
+      "ca",
+      "wikt-fr/39810279/0"
+    ],
+    "이름": [
+      "name",
+      "wikt/name",
+      {
+        "entry_language": "Zazaki",
+        "form": "*Hnā́ma",
+        "language": "ira-pro",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "저장": [
+      "Qeyd ke",
+      "commonvoice/zza/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "크기": [
+      "Girsîye",
+      "commonvoice/zza/pages/datasets.ftl#size"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "판번호": [
+      "Versîyon",
+      "commonvoice/zza/pages/datasets.ftl#dataset-version"
+    ],
+    "하나": [
+      "yu",
+      "wikt/one"
+    ],
+    "행": [
+      "qor",
+      "wikt/row"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt/boundary": {
+      "url": "https://en.wiktionary.org/wiki/boundary#English"
+    },
+    "commonvoice/zza/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/zza/pages/contribute/common.ftl"
+    },
+    "wikt/memory": {
+      "url": "https://en.wiktionary.org/wiki/memory#English"
+    },
+    "wikt/cause": {
+      "url": "https://en.wiktionary.org/wiki/cause#English"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "commonvoice/zza/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/zza/pages/datasets.ftl"
+    },
+    "commonvoice/zza/pages/demo.ftl#card-button-next": {
+      "key": "card-button-next",
+      "english": "Next",
+      "korean": "다음",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/zza/pages/demo.ftl"
+    },
+    "commonvoice/zza/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/zza/pages/profile/info.ftl"
+    },
+    "commonvoice/zza/pages/common.ftl#help": {
+      "key": "help",
+      "english": "Help",
+      "korean": "도움말",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/zza/pages/common.ftl"
+    },
+    "wikt-native/Zazaki/dı": {
+      "url": "https://en.wiktionary.org/wiki/d%C4%B1#Zazaki",
+      "language": "zza"
+    },
+    "commonvoice/zza/pages/demo.ftl#card-button-back": {
+      "key": "card-button-back",
+      "english": "Back",
+      "korean": "뒤로",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/zza/pages/demo.ftl"
+    },
+    "wikt-native/Zazaki/gol": {
+      "url": "https://en.wiktionary.org/wiki/gol#Zazaki",
+      "language": "zza"
+    },
+    "wikt/array": {
+      "url": "https://en.wiktionary.org/wiki/array#English"
+    },
+    "wikt-native/Zazaki/rang": {
+      "url": "https://en.wiktionary.org/wiki/rang#Zazaki",
+      "language": "zza"
+    },
+    "commonvoice/zza/pages/profile/info.ftl#settings": {
+      "key": "settings",
+      "english": "Settings",
+      "korean": "설정",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/zza/pages/profile/info.ftl"
+    },
+    "wikt/owner": {
+      "url": "https://en.wiktionary.org/wiki/owner#English"
+    },
+    "wikt/language": {
+      "url": "https://en.wiktionary.org/wiki/language#English"
+    },
+    "wikt/exception": {
+      "url": "https://en.wiktionary.org/wiki/exception#English"
+    },
+    "wikt-native/Zazaki/orneg": {
+      "url": "https://en.wiktionary.org/wiki/orneg#Zazaki",
+      "language": "zza"
+    },
+    "wikt/left": {
+      "url": "https://en.wiktionary.org/wiki/left#English"
+    },
+    "wikt-fr/39810279/0": {
+      "entry": "position",
+      "role": "위치",
+      "translation_section": 0,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=39810279"
+    },
+    "wikt/name": {
+      "url": "https://en.wiktionary.org/wiki/name#English"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "commonvoice/zza/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/zza/pages/profile/info.ftl"
+    },
+    "commonvoice/zza/pages/datasets.ftl#size": {
+      "key": "size",
+      "english": "Size",
+      "korean": "크기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/zza/pages/datasets.ftl"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "commonvoice/zza/pages/datasets.ftl#dataset-version": {
+      "key": "dataset-version",
+      "english": "Version",
+      "korean": "버전",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/zza/pages/datasets.ftl"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    },
+    "wikt/row": {
+      "url": "https://en.wiktionary.org/wiki/row#English"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_zowan",
+      "subject_role": "언어",
+      "attestation": [
+        "zowan",
+        "wikt/language"
+      ],
+      "sources": {
+        "wikt/language": {
+          "url": "https://en.wiktionary.org/wiki/language#English"
+        }
+      }
+    }
   }
 }

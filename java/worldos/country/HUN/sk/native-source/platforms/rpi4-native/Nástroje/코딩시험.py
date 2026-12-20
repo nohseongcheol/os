@@ -25,9 +25,9 @@ def Spustiť_2():
             Vykonať_príkaz('korean-'+뒷부분,spustiteľný_súbor,[],'posix-kor 호출')
         spustiteľný_súbor=KR_údaje/'Stream_VALUE.elf'
         subprocess.check_call(['python3',str(Development_Kit/'compile.py'),str(Development_Kit/'examples/Stream_VALUE.c'),'-o',str(spustiteľný_súbor)])
-        Vykonať_príkaz('c-stream-queues',spustiteľný_súbor,[],'C posix-kor 연결형 통신 PASS')
-        Vykonať_príkaz('korean-python',akcia_koreň/'예제/한글코딩/인사.py',['--include',str(akcia_koreň/'예제/한글코딩/Slovenský.py')],'안녕하세요 누리')
-        Vykonať_príkaz('guest-korean-javac',akcia_koreň/'예제/한글코딩/인사.java',[],'안녕하세요 · celkovo_VALUE=42')
+        Vykonať_príkaz('c-stream-queues',spustiteľný_súbor,[],'C posix-kor 연결형 Komunikácia PASS')
+        Vykonať_príkaz('korean-python',akcia_koreň/'príklad/한글코딩/인사.py',['--include',str(akcia_koreň/'príklad/한글코딩/Slovenský.py')],'안녕하세요 누리')
+        Vykonať_príkaz('guest-korean-javac',akcia_koreň/'príklad/한글코딩/인사.java',[],'안녕하세요 · celkovo_VALUE=42')
         overenie_správa['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(KR_údaje/'report.json').write_text(json.dumps(overenie_správa,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':Spustiť_2()

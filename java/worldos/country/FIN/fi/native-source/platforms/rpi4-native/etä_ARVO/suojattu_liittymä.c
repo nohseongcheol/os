@@ -187,8 +187,8 @@ void 원격살피기(void) {
             struct assh_event_userauth_server_password_s *data=&Tapahtuma.userauth_server.password;
             if(kohdistus_Word(&data->username,"user")&&data->password.size<=256&&!data->new_password.size) {
                 unsigned char yhteenveto_ARVO[32];etä_yhteenveto(data->password.data,data->password.size,yhteenveto_ARVO);
-                unsigned 차이=0;for(unsigned 순번=0;순번<32;순번++)차이|=yhteenveto_ARVO[순번]^liittymä_salasana_yhteenveto[순번];memset(yhteenveto_ARVO,0,32);
-                if(!차이)data->result=ASSH_SERVER_PWSTATUS_SUCCESS;
+                unsigned erotus=0;for(unsigned 순번=0;순번<32;순번++)erotus|=yhteenveto_ARVO[순번]^liittymä_salasana_yhteenveto[순번];memset(yhteenveto_ARVO,0,32);
+                if(!erotus)data->result=ASSH_SERVER_PWSTATUS_SUCCESS;
             }break;
         }
         case ASSH_EVENT_USERAUTH_SERVER_SUCCESS: 인증됨=1;break;

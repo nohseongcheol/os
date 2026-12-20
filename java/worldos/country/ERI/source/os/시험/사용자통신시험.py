@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ትኽክለኛ_ሓበሬታ ring 3 ELF/አዐንግድ UDP 왕복/ሓልው_ዋጋ ጌጋ/시간 제한/잘못된 ELF를 검증한다."""
+"""ትኽክለኛ_ሓበሬታ ring 3 ELF/አዐንግድ UDP 왕복/ሓልው_ዋጋ ጌጋ/ግዜ 제한/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -12,7 +12,7 @@ import tempfile
 import threading
 import time
 
-위치 = Path(__file__).resolve().parents[1]
+ኣቀማምጣ = Path(__file__).resolve().parents[1]
 
 
 class መሳሊ_ማሽን:
@@ -36,7 +36,7 @@ class መሳሊ_ማሽን:
             while not (직렬경로.exists() and መርኣዪ_መገዲ.exists()):
                 if self.መስርሕ_ዋጋ.poll() is not None:
                     raise AssertionError(self.መስርሕ_ዋጋ.stderr.read().decode())
-                if time.monotonic() > 끝: raise AssertionError('QEMU ኣኺድ 시간 초과')
+                if time.monotonic() > 끝: raise AssertionError('QEMU ኣኺድ ግዜ 초과')
                 time.sleep(0.03)
             self.직렬.connect(str(직렬경로))
             self.መርኣዪ_ዋጋ.connect(str(መርኣዪ_መገዲ))
@@ -137,16 +137,16 @@ def 보호커널(ሓባሪ_ማህደር_ዋጋ):
         negative: .long -1
         ''',
     }
-    항목들 = ['hello=' + str(위치 / 'build/apps/hello.elf')]
+    항목들 = ['hello=' + str(ኣቀማምጣ / 'build/apps/hello.elf')]
     for ሽም, ትሕዝቶ_ዋጋ in 사례들.items():
         ምንጪ = ሓባሪ_ማህደር_ዋጋ / (ሽም + '.s')
         ምንጪ.write_text('.code32\n.text\n.globl _start\n_start:\n' + ትሕዝቶ_ዋጋ +
                        '\nmovl $99,%ebx\nxorl %eax,%eax\nint $0x80\n.section .note.GNU-stack,"",@progbits\n')
         subprocess.run(['as', '--32', '-o', str(ሓባሪ_ማህደር_ዋጋ / (ሽም + '.o')), str(ምንጪ)], check=True)
-        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치.parent / 'compiler/ተጠቃሚ_መጋጠሚ_ኣቀማምጣ.ld'),
+        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(ኣቀማምጣ.parent / 'compiler/ተጠቃሚ_መጋጠሚ_ኣቀማምጣ.ld'),
                         '-o', str(ሓባሪ_ማህደር_ዋጋ / (ሽም + '.elf')), str(ሓባሪ_ማህደር_ዋጋ / (ሽም + '.o'))], check=True)
         항목들.append(ሽም + '=' + str(ሓባሪ_ማህደር_ዋጋ / (ሽም + '.elf')))
-    정상 = bytearray((위치 / 'build/apps/hello.elf').read_bytes())
+    정상 = bytearray((ኣቀማምጣ / 'build/apps/hello.elf').read_bytes())
     변형들 = {}
     잘못 = bytearray(정상); 잘못[0] = 0; 변형들['badelf'] = 잘못
     잘못 = bytearray(정상); struct.pack_into('<I', 잘못, 24, 0x00100000); 변형들['badentry'] = 잘못
@@ -156,14 +156,14 @@ def 보호커널(ሓባሪ_ማህደር_ዋጋ):
     for ሽም, ሓበሬታ in 변형들.items():
         ፋይል = ሓባሪ_ማህደር_ዋጋ / (ሽም + '.elf'); ፋይል.write_bytes(ሓበሬታ)
         항목들.append(ሽም + '=' + str(ፋይል))
-    subprocess.run([sys.executable, str(위치 / 'መሳርሒታት/묶기.py'), '-o', str(ሓባሪ_ማህደር_ዋጋ / 'apps.bin')] + 항목들, check=True)
+    subprocess.run([sys.executable, str(ኣቀማምጣ / 'መሳርሒታት/묶기.py'), '-o', str(ሓባሪ_ማህደር_ዋጋ / 'apps.bin')] + 항목들, check=True)
     ምንጪ = ሓባሪ_ማህደር_ዋጋ / 'apps.s'
     ምንጪ.write_text('.section .rodata.apps,"a"\n.globl app_blob_start,app_blob_end\napp_blob_start:\n.incbin "' +
                    str(ሓባሪ_ማህደር_ዋጋ / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')
     subprocess.run(['as', '--32', '-o', str(ሓባሪ_ማህደር_ዋጋ / 'apps.o'), str(ምንጪ)], check=True)
     ፍረ_ዋጋ = ሓባሪ_ማህደር_ዋጋ / 'kernel.elf'
-    subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/መጋጠሚ_ኣቀማምጣ.ld'), '-o', str(ፍረ_ዋጋ),
-                    str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(위치 / 'build/user.o'), str(ሓባሪ_ማህደር_ዋጋ / 'apps.o')], check=True)
+    subprocess.run(['ld', '-m', 'elf_i386', '-T', str(ኣቀማምጣ / '부팅/መጋጠሚ_ኣቀማምጣ.ld'), '-o', str(ፍረ_ዋጋ),
+                    str(ኣቀማምጣ / 'build/boot.o'), str(ኣቀማምጣ / 'build/java.o'), str(ኣቀማምጣ / 'build/user.o'), str(ሓባሪ_ማህደር_ዋጋ / 'apps.o')], check=True)
     return ፍረ_ዋጋ
 
 
@@ -185,7 +185,7 @@ def ተግብር_ትእዛዝ():
     일꾼.start()
     try:
         for 종류 in ('elf', 'iso'):
-            ማሽን = መሳሊ_ማሽን(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+            ማሽን = መሳሊ_ማሽን(ኣቀማምጣ / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
             try:
                 ማሽን.ትእዛዝ('apps', ['hello', 'udp', 'netcheck', 'stress'])
                 ማሽን.ትእዛዝ('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
@@ -199,13 +199,13 @@ def ተግብር_ትእዛዝ():
                 ማሽን.ትእዛዝ('run udp 10.0.2.2 {} drop-me'.format(ወደብ_ዋጋ), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 ማሽን.ትእዛዝ('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 결과[종류] = ማሽን.ምዝጉብ_ሪጋ.decode('utf-8', 'replace')
-                print('PASS: {} ተጠቃሚ ELF/ring 3/인수/UDP አዐንግድ 왕복/시간 초과/ሽፋን 복귀'.format(종류), flush=True)
+                print('PASS: {} ተጠቃሚ ELF/ring 3/인수/UDP አዐንግድ 왕복/ግዜ 초과/ሽፋን 복귀'.format(종류), flush=True)
             finally:
                 try: ማሽን.ትእዛዝ('net', [])
                 except Exception: pass
-                (위치 / 'build/사용자통신-last.log').write_bytes(ማሽን.ምዝጉብ_ሪጋ)
+                (ኣቀማምጣ / 'build/사용자통신-last.log').write_bytes(ማሽን.ምዝጉብ_ሪጋ)
                 ማሽን.ዕጸው()
-        ማሽን = መሳሊ_ማሽን(위치 / 'build/kernel.elf', ማሕበራዊ_ኔትወርክ_ዋጋ=False)
+        ማሽን = መሳሊ_ማሽን(ኣቀማምጣ / 'build/kernel.elf', ማሕበራዊ_ኔትወርክ_ዋጋ=False)
         try:
             ማሽን.ትእዛዝ('net', ['NET unavailable'])
             ማሽን.ትእዛዝ('run udp 10.0.2.2 9 hello', ['UDP OPEN FAILED', 'Exit: 3'])
@@ -222,14 +222,14 @@ def ተግብር_ትእዛዝ():
                 결과['protection'] = ማሽን.ምዝጉብ_ሪጋ.decode()
                 print('PASS: ተጠቃሚ ማህደር_ዝኽረት_ሓበሬታ/ሃርድዌር_ወደብ 격리, 잘못된 ኣመልካቲ/ELF, CPU 예외, 무한 ዝርዝር_ዋጋ 제한', flush=True)
             finally:
-                (위치 / 'build/보호시험-last.log').write_bytes(ማሽን.ምዝጉብ_ሪጋ)
+                (ኣቀማምጣ / 'build/보호시험-last.log').write_bytes(ማሽን.ምዝጉብ_ሪጋ)
                 ማሽን.ዕጸው()
     finally:
         ውጻእ_መተግበሪ.set()
         일꾼.join(timeout=2)
         ኣገልጋሊ_ዋጋ.close()
     결과['host_udp_received'] = [{'length': len(ሓበሬታ), 'sha256': hashlib.sha256(ሓበሬታ).hexdigest()} for ሓበሬታ in 받은것]
-    (위치 / 'build/사용자통신시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    (ኣቀማምጣ / 'build/사용자통신시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

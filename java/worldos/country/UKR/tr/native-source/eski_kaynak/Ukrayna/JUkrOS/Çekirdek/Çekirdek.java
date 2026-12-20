@@ -4,8 +4,8 @@ package Ukrayna.JUkrOS.Çekirdek;
 import Ukrayna.JUkrOS.Bellek_bölge.Bellek_yönetici;
 import Ukrayna.JUkrOS.Bellek_bölge.sayfa_yönetici;
 import Ukrayna.JUkrOS.artış_değer.artış_yönetici;
-import Ukrayna.JUkrOS.작업.işlem_değer;
-import Ukrayna.JUkrOS.작업.Scheduler;
+import Ukrayna.JUkrOS.göreviYap.işlem_değer;
+import Ukrayna.JUkrOS.göreviYap.Scheduler;
 import Ukrayna.JUkrOS.sistem_çağrısı.sistem_çağrısı;
 import Ukrayna.JUkrOS.dosya_sistemi.Dosya_tanımlayıcı_tablo;
 import Ukrayna.JUkrOS.dosya_sistemi.dosya_sistemi;
@@ -14,33 +14,33 @@ import Ukrayna.JUkrOS.dosya_sistemi.dosya_sistemi;
 public final class Çekirdek {
     private final donanım_değer cihaz_değer;
     private final Bellek_yönetici Bellek_bölge = new Bellek_yönetici(32 * 1024 * 1024);
-    private final sayfa_yönetici 쪽관리 = new sayfa_yönetici();
+    private final sayfa_yönetici sayfaYönetimi = new sayfa_yönetici();
     private final dosya_sistemi dosya_sistemi = new dosya_sistemi();
-    private final Scheduler Scheduler = new Scheduler(쪽관리);
-    private final artış_yönetici 입력관리 = new artış_yönetici(256);
-    private final işlem_değer 첫과정;
+    private final Scheduler Scheduler = new Scheduler(sayfaYönetimi);
+    private final artış_yönetici GirdiYönetimi = new artış_yönetici(256);
+    private final işlem_değer ilkSüreç;
     private final sistem_çağrısı sistem_çağrısı;
 
     public Çekirdek(donanım_değer cihaz_değer) {
         this.cihaz_değer = cihaz_değer;
-        첫과정 = Scheduler.첫과정(new Dosya_tanımlayıcı_tablo(dosya_sistemi));
-        sistem_çağrısı = new sistem_çağrısı(dosya_sistemi, 쪽관리, Scheduler, cihaz_değer, 입력관리);
+        ilkSüreç = Scheduler.ilkSüreç(new Dosya_tanımlayıcı_tablo(dosya_sistemi));
+        sistem_çağrısı = new sistem_çağrısı(dosya_sistemi, sayfaYönetimi, Scheduler, cihaz_değer, GirdiYönetimi);
     }
 
     public void çalıştır() {
-        cihaz_değer.직렬출력("=== JUkrOS 관리 çekirdek_değer ===\n");
+        cihaz_değer.seriÇıkış("=== JUkrOS 관리 çekirdek_değer ===\n");
     }
 
     public void yürütmek_adım() {
-        cihaz_değer.중앙처리장치멈춤();
+        cihaz_değer.işlemciyiDurdur();
     }
 
     public Bellek_yönetici Bellek_bölge() {
         return Bellek_bölge;
     }
 
-    public sayfa_yönetici 쪽관리() {
-        return 쪽관리;
+    public sayfa_yönetici sayfaYönetimi() {
+        return sayfaYönetimi;
     }
 
     public dosya_sistemi dosya_sistemi() {
@@ -51,12 +51,12 @@ public final class Çekirdek {
         return Scheduler;
     }
 
-    public artış_yönetici 입력관리() {
-        return 입력관리;
+    public artış_yönetici GirdiYönetimi() {
+        return GirdiYönetimi;
     }
 
-    public işlem_değer 첫과정() {
-        return 첫과정;
+    public işlem_değer ilkSüreç() {
+        return ilkSüreç;
     }
 
     public sistem_çağrısı sistem_çağrısı() {

@@ -6,23 +6,23 @@ public final class 명령해석기 {
     static boolean 앞줄복귀 = false;
     static boolean 줄넘침 = false;
 
-    static boolean 명령(String 이름) {
-        if (길이 < 이름.length()) return false;
-        for (int 번호 = 0; 번호 < 이름.length(); 번호++)
-            if (입력[번호] != 이름.charAt(번호)) return false;
-        return 길이 == 이름.length() || 입력[이름.length()] == ' ';
+    static boolean 명령(String At) {
+        if (길이 < At.length()) return false;
+        for (int 번호 = 0; 번호 < At.length(); 번호++)
+            if (입력[번호] != At.charAt(번호)) return false;
+        return 길이 == At.length() || 입력[At.length()] == ' ';
     }
 
-    static void 도움말() {
+    static void Жәрдем() {
         문자단말.쓰기("help | info | mem | alloc | free N | echo TEXT | clear | test | halt\n");
         문자단말.쓰기("apps | run NAME [ARGS] | net\n");
         문자단말.쓰기("ls | cat FILE | edit FILE | rm FILE | javac FILE.java | java CLASS [ARGS]\n");
-        문자단말.쓰기("sync (연결된 JKSTORE1 저장 장치에 파일 보존)\n");
+        문자단말.쓰기("sync (연결된 JKSTORE1 Сақлаў 장치에 Fayl_beti 보존)\n");
     }
 
     static void 처리() {
         if (길이 == 0) return;
-        if (명령("help")) 도움말();
+        if (명령("help")) Жәрдем();
         else if (명령("sync")) {
             int 결과 = 파일보존.동기화();
             문자단말.쓰기("Sync: "); 문자단말.수쓰기(결과); 문자단말.문자(10);
@@ -88,7 +88,7 @@ public final class 명령해석기 {
     }
 
     static void 시작() {
-        도움말();
+        Жәрдем();
         문자단말.쓰기("READY\njkoros> ");
         while (true) {
             int 값 = 문자단말.직렬읽기();

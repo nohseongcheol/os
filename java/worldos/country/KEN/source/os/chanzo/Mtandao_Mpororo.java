@@ -137,14 +137,14 @@ public final class Mtandao_Mpororo {
     }
     static int gundua_anwani(int anwani) {
         if (anwani == 0 || anwani == -1 || (anwani >>> 28) >= 14 || (anwani >>> 24) == 127 || anwani == 내주소) return -101;
-        int 다음 = (anwani & Mtandao_barakoa) == (내주소 & Mtandao_barakoa) ? anwani : kichanganishi_mtandao_thamani;
-        if (다음 == 찾은주소) return 0;
-        찾을주소 = 다음;
-        int endesha = kifaa_thamani.밀리초(), 다음요청 = endesha;
-        while (kifaa_thamani.밀리초() - endesha < 1000) {
-            if (kifaa_thamani.밀리초() - 다음요청 >= 0) { 주소요청(다음); 다음요청 += 300; }
+        int Mbele = (anwani & Mtandao_barakoa) == (내주소 & Mtandao_barakoa) ? anwani : kichanganishi_mtandao_thamani;
+        if (Mbele == 찾은주소) return 0;
+        찾을주소 = Mbele;
+        int endesha = kifaa_thamani.millisekunde(), 다음요청 = endesha;
+        while (kifaa_thamani.millisekunde() - endesha < 1000) {
+            if (kifaa_thamani.millisekunde() - 다음요청 >= 0) { 주소요청(Mbele); 다음요청 += 300; }
             thibitisha();
-            if (찾은주소 == 다음) return 0;
+            if (찾은주소 == Mbele) return 0;
             kifaa_thamani.잠시양보();
         }
         return -110;
@@ -154,8 +154,8 @@ public final class Mtandao_Mpororo {
         if (Sloti_ingizo < 0) return -9;
         if (Mtandao_kiendeshaji.입출력기준주소 == 0) return -19;
         if (namba_ya_kituo < 1 || namba_ya_kituo > 65535 || urefu_thamani < 0 || urefu_thamani > 1024) return -22;
-        int 결과 = gundua_anwani(anwani);
-        if (결과 < 0) return 결과;
+        int tokeo = gundua_anwani(anwani);
+        if (tokeo < 0) return tokeo;
         바깥머리(0x0800, false);
         출력틀[14] = 0x45; 출력틀[15] = 0; 넣기16(출력틀, 16, 28 + urefu_thamani);
         넣기16(출력틀, 18, kitambulishi_thamani++); 넣기16(출력틀, 20, 0x4000);
@@ -167,13 +167,13 @@ public final class Mtandao_Mpororo {
         for (int kielezo = 0; kielezo < urefu_thamani; kielezo++) 출력틀[42 + kielezo] = data[kielezo] & 255;
         int jumla = (~합(출력틀, 34, urefu_thamani + 8, 가상머리합(내주소, anwani, urefu_thamani + 8))) & 65535;
         넣기16(출력틀, 40, jumla == 0 ? 65535 : jumla);
-        결과 = Mtandao_kiendeshaji.tuma(출력틀, urefu_thamani + 42);
-        return 결과 < 0 ? 결과 : urefu_thamani;
+        tokeo = Mtandao_kiendeshaji.tuma(출력틀, urefu_thamani + 42);
+        return tokeo < 0 ? tokeo : urefu_thamani;
     }
     static int 받기(int kishiko_thamani, int[] data, int 용량, int 제한) {
         int Sloti_ingizo = kielezo(kishiko_thamani);
         if (Sloti_ingizo < 0) return -9;
-        int endesha = kifaa_thamani.밀리초();
+        int endesha = kifaa_thamani.millisekunde();
         while (true) {
             thibitisha();
             int urefu_thamani = 받은길이[Sloti_ingizo];
@@ -184,7 +184,7 @@ public final class Mtandao_Mpororo {
                 return urefu_thamani;
             }
             if (제한 == 0) return -11;
-            if (kifaa_thamani.밀리초() - endesha >= 제한) return -110;
+            if (kifaa_thamani.millisekunde() - endesha >= 제한) return -110;
             kifaa_thamani.잠시양보();
         }
     }

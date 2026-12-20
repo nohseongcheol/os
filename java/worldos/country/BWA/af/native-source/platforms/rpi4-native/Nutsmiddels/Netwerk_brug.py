@@ -59,8 +59,8 @@ class Netwerk_brug:
     def 전달인수(자신):
         직렬접속번호, Eternetpoort = [string_data.getsockname()[1] for string_data in 자신.수신창구들]
         전달규칙 = 'user,id=wan,' + qemu_network(자신.ip_config, 자신.gas_adres) + ',hostfwd=tcp:127.0.0.1:{}-{}:21'.format(자신.파일전송접속번호, 자신.gas_adres)
-        for 접속번호 in range(50000, 50008):
-            전달규칙 += ',hostfwd=tcp:127.0.0.1:{0}-{1}:{0}'.format(접속번호, 자신.gas_adres)
+        for Poortnommer in range(50000, 50008):
+            전달규칙 += ',hostfwd=tcp:127.0.0.1:{0}-{1}:{0}'.format(Poortnommer, 자신.gas_adres)
         for 통신규약, hou, gas in 자신.전달규칙들:
             전달규칙 += ',hostfwd={}:127.0.0.1:{}-{}:{}'.format(통신규약, hou, 자신.gas_adres, gas)
         전달규칙=전달규칙.replace('127.0.0.1:',자신.hou_adres+':')
@@ -73,10 +73,10 @@ class Netwerk_brug:
     def 실행틀(자신, pakket_data):
         자신.대기중[1] += struct.pack('!I', len(pakket_data)) + pakket_data
 
-    def spoor_pakket(자신, 방향, pakket_data):
+    def spoor_pakket(자신, rigting, pakket_data):
         if not 자신.lê_vas or len(pakket_data)<20: return
         OFFSET_VALUE=(pakket_data[0]&15)*4
-        inskrywing_VALUE={'time':time.monotonic(),'direction':방향,'bytes':len(pakket_data),'protocol':pakket_data[9]}
+        inskrywing_VALUE={'time':time.monotonic(),'direction':rigting,'bytes':len(pakket_data),'protocol':pakket_data[9]}
         if pakket_data[9]==6 and len(pakket_data)>=OFFSET_VALUE+20:
             원본자료,bestemming_data_adres,순서번호,확인번호,konfigurasie_Agtergrond_intelligente_oordragdiens,venster=struct.unpack_from('!HHIIHH',pakket_data,OFFSET_VALUE)
             inskrywing_VALUE.update(source=원본자료,destination=bestemming_data_adres,seq=순서번호,ack=확인번호,flags=konfigurasie_Agtergrond_intelligente_oordragdiens&255,window=venster,

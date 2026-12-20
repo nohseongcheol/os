@@ -7,7 +7,7 @@ public final class 셸입출력 {
     static int विफल_मान;
     static boolean अनुमति_दिनुहोस्_अन्तरक्रियाशील = true;
     public static int 대화가능() { return अनुमति_दिनुहोस्_अन्तरक्रियाशील && 입력파일 < 3 && निर्गत_फाइल < 3 && !파이프입력 && !파이프출력 ? 1 : 0; }
-    public static int 출력(int च्यानल_मान, int मान) {
+    public static int आगत(int च्यानल_मान, int मान) {
         if (च्यानल_मान != 1) return 0;
         if (निर्गत_फाइल >= 3) { int 처리값 = मेमोरी_फाइलहरू.लेख्नुहोस्(निर्गत_फाइल, मान); if (처리값 < 0) विफल_मान = 처리값; return 1; }
         if (!파이프출력) return 0;

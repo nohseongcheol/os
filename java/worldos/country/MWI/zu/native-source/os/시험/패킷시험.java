@@ -6,11 +6,11 @@ public final class 패킷시험 {
     static int 횟수 = 0;
     static void qiniseka(boolean inani) { if (!inani) throw new AssertionError("case " + 횟수); 횟수++; }
     static int 검사합(int[] inani, int Sebenzisa, int ubude_inani, int 초기) {
-        int 합 = 초기;
-        for (int thola_inkomba = 0; thola_inkomba < ubude_inani; thola_inkomba++) 합 += inani[Sebenzisa + thola_inkomba] << ((thola_inkomba & 1) == 0 ? 8 : 0);
-        합 = (합 & 65535) + (합 >>> 16);
-        합 = (합 & 65535) + (합 >>> 16);
-        return ~합 & 65535;
+        int Inani = 초기;
+        for (int thola_inkomba = 0; thola_inkomba < ubude_inani; thola_inkomba++) Inani += inani[Sebenzisa + thola_inkomba] << ((thola_inkomba & 1) == 0 ? 8 : 0);
+        Inani = (Inani & 65535) + (Inani >>> 16);
+        Inani = (Inani & 65535) + (Inani >>> 16);
+        return ~Inani & 65535;
     }
     static void Hlela(int ubude_inani) {
         iNethiwekhi_Isitaki.과정정리();
@@ -31,8 +31,8 @@ public final class 패킷시험 {
         iNethiwekhi_Isitaki.넣기16(uhlaka_thola_inkomba, 24, 0); iNethiwekhi_Isitaki.넣기16(uhlaka_thola_inkomba, 40, 0);
         iNethiwekhi_Isitaki.넣기16(uhlaka_thola_inkomba, 24, 검사합(uhlaka_thola_inkomba, 14, 20, 0));
         int 초기 = iNethiwekhi_Isitaki.가상머리합(iNethiwekhi_Isitaki.inamba_32(uhlaka_thola_inkomba, 26), iNethiwekhi_Isitaki.내주소, ubude_inani + 8);
-        int 합 = 검사합(uhlaka_thola_inkomba, 34, ubude_inani + 8, 초기);
-        iNethiwekhi_Isitaki.넣기16(uhlaka_thola_inkomba, 40, 합 == 0 ? 65535 : 합);
+        int Inani = 검사합(uhlaka_thola_inkomba, 34, ubude_inani + 8, 초기);
+        iNethiwekhi_Isitaki.넣기16(uhlaka_thola_inkomba, 40, Inani == 0 ? 65535 : Inani);
     }
     static void 거부(int ubude_inani) { iNethiwekhi_Isitaki.Inqubo_uhlaka(ubude_inani); qiniseka(iNethiwekhi_Isitaki.받은길이[0] == -1); }
     public static void main(String[] 인수) {

@@ -9,7 +9,7 @@ import java.util.TreeMap;
 public final class Memória_gerente {
     private final byte[] Memória_região;
     private final TreeMap<Integer, Integer> vazio_região = new TreeMap<Integer, Integer>();
-    private final TreeMap<Integer, Integer> 사용영역 = new TreeMap<Integer, Integer>();
+    private final TreeMap<Integer, Integer> regiãoUsada = new TreeMap<Integer, Integer>();
 
     public Memória_gerente(int total_dimensionar) {
         if (total_dimensionar < 8192) {
@@ -20,38 +20,38 @@ public final class Memória_gerente {
     }
 
     public synchronized int alocar_Armazenamento(int Tamanho) {
-        return 정렬할당(Tamanho, 1);
+        return alocarComAlinhamento(Tamanho, 1);
     }
 
-    public synchronized int 정렬할당(int Tamanho, int alinhar_VALOR) {
+    public synchronized int alocarComAlinhamento(int Tamanho, int alinhar_VALOR) {
         if (Tamanho <= 0 || alinhar_VALOR <= 0 || (alinhar_VALOR & (alinhar_VALOR - 1)) != 0) {
             throw new IllegalArgumentException("크기와 정렬이 올바르지 않습니다.");
         }
         for (Map.Entry<Integer, Integer> entrada_VALOR_962f286b : vazio_região.entrySet()) {
             int iniciar = entrada_VALOR_962f286b.getKey().intValue();
             int região_dimensionar = entrada_VALOR_962f286b.getValue().intValue();
-            int 정렬시작 = (iniciar + alinhar_VALOR - 1) & -alinhar_VALOR;
-            int câmera_frontal_VALOR_dimensionar = 정렬시작 - iniciar;
-            int 끝크기 = região_dimensionar - câmera_frontal_VALOR_dimensionar - Tamanho;
-            if (끝크기 < 0) {
+            int inícioAlinhado = (iniciar + alinhar_VALOR - 1) & -alinhar_VALOR;
+            int câmera_frontal_VALOR_dimensionar = inícioAlinhado - iniciar;
+            int tamanhoFinal = região_dimensionar - câmera_frontal_VALOR_dimensionar - Tamanho;
+            if (tamanhoFinal < 0) {
                 continue;
             }
             vazio_região.remove(Integer.valueOf(iniciar));
             if (câmera_frontal_VALOR_dimensionar > 0) {
                 vazio_região.put(Integer.valueOf(iniciar), Integer.valueOf(câmera_frontal_VALOR_dimensionar));
             }
-            if (끝크기 > 0) {
-                vazio_região.put(Integer.valueOf(정렬시작 + Tamanho), Integer.valueOf(끝크기));
+            if (tamanhoFinal > 0) {
+                vazio_região.put(Integer.valueOf(inícioAlinhado + Tamanho), Integer.valueOf(tamanhoFinal));
             }
-            사용영역.put(Integer.valueOf(정렬시작), Integer.valueOf(Tamanho));
-            Arrays.fill(Memória_região, 정렬시작, 정렬시작 + Tamanho, (byte) 0);
-            return 정렬시작;
+            regiãoUsada.put(Integer.valueOf(inícioAlinhado), Integer.valueOf(Tamanho));
+            Arrays.fill(Memória_região, inícioAlinhado, inícioAlinhado + Tamanho, (byte) 0);
+            return inícioAlinhado;
         }
         throw new OutOfMemoryError("물리 기억공간이 부족합니다.");
     }
 
     public synchronized void lançar_Armazenamento(int Endereço) {
-        Integer dimensionar_objeto = 사용영역.remove(Integer.valueOf(Endereço));
+        Integer dimensionar_objeto = regiãoUsada.remove(Integer.valueOf(Endereço));
         if (dimensionar_objeto == null) {
             throw new IllegalArgumentException("할당되지 않은 주소입니다.");
         }
@@ -85,9 +85,9 @@ public final class Memória_gerente {
         return Memória_região.length;
     }
 
-    public synchronized int 사용크기() {
+    public synchronized int tamanhoUtilizado() {
         int total_VALOR = 0;
-        for (Integer Tamanho : 사용영역.values()) {
+        for (Integer Tamanho : regiãoUsada.values()) {
             total_VALOR += Tamanho.intValue();
         }
         return total_VALOR;

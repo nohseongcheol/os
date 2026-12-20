@@ -34,7 +34,7 @@ def Rọ́ọ̀nù():
             기다리기(b'jkoros-native> ',0)
             ṣẹ́ẹ̀lì('terminal');èkù_ìgbéṣẹ̀(.3)
             ṣẹ́ẹ̀lì('mkdir first; cd first; export NAME=one')
-            í_meèlì('vi 첫째.py\n'.encode(),b'NORMAL')
+            í_meèlì('vi àkọ́kọ́.py\n'.encode(),b'NORMAL')
             í_meèlì('i값 = 21\nprint(iye * 2)\n'.encode(),b'INSERT')
             # A live editor survives the old two-second deadline and can be suspended.
             parí_Ìtayọ=time.monotonic()+3
@@ -42,22 +42,22 @@ def Rọ́ọ̀nù():
             í_meèlì(àbùjá_iye(1),b'TERMINAL FOCUS 2');èkù_ìgbéṣẹ̀(.2)
             assert b'/\r\n' in ṣẹ́ẹ̀lì('pwd')
             ṣẹ́ẹ̀lì('export NAME=two')
-            í_meèlì('vi 둘째.txt\n'.encode(),b'NORMAL')
+            í_meèlì('vi kéjì.txt\n'.encode(),b'NORMAL')
             í_meèlì('i두 번째 wínńdò\n'.encode(),b'INSERT')
             í_meèlì(ṣíra_tẹ_bọ́tìnnì(180,12),b'TERMINAL FOCUS 1');èkù_ìgbéṣẹ̀(.2)
             àṣẹ_móòdù();í_meèlì(b':wq\r')
             assert b'one:/first' in ṣẹ́ẹ̀lì('echo "$NAME:$PWD"')
-            assert 'iye = 21\r\nprint(iye * 2)'.encode() in ṣẹ́ẹ̀lì('cat 첫째.py')
-            결과=ṣẹ́ẹ̀lì('python 첫째.py');assert b'42\r\n' in 결과,결과
+            assert 'iye = 21\r\nprint(iye * 2)'.encode() in ṣẹ́ẹ̀lì('cat àkọ́kọ́.py')
+            결과=ṣẹ́ẹ̀lì('python àkọ́kọ́.py');assert b'42\r\n' in 결과,결과
             # Close the first shell with its actual title-bar X; second editor resumes.
             í_meèlì(ṣíra_tẹ_bọ́tìnnì(560,63),b'TERMINAL FOCUS 2');èkù_ìgbéṣẹ̀(.2)
             àṣẹ_móòdù();í_meèlì(b':wq\r')
             assert b'two:/' in ṣẹ́ẹ̀lì('echo "$NAME:$PWD"')
-            assert '두 번째 wínńdò'.encode() in ṣẹ́ẹ̀lì('cat 둘째.txt')
+            assert '두 번째 wínńdò'.encode() in ṣẹ́ẹ̀lì('cat kéjì.txt')
             # Edit persisted text, undo, refuse an unsaved quit, then explicitly discard.
-            í_meèlì('vi 둘째.txt\n'.encode(),b'NORMAL');í_meèlì(b'xu',b'NORMAL')
+            í_meèlì('vi kéjì.txt\n'.encode(),b'NORMAL');í_meèlì(b'xu',b'NORMAL')
             í_meèlì(b'iX',b'INSERT');àṣẹ_móòdù();í_meèlì(b':q\r',b'Unsaved')
-            í_meèlì(b':q!\r');assert '두 번째 wínńdò'.encode() in ṣẹ́ẹ̀lì('cat 둘째.txt')
+            í_meèlì(b':q!\r');assert '두 번째 wínńdò'.encode() in ṣẹ́ẹ̀lì('cat kéjì.txt')
             í_meèlì(àbùjá_iye(1),b'TERMINAL FOCUS 1');èkù_ìgbéṣẹ̀(.2)
             í_meèlì(àbùjá_iye(1),b'TERMINAL FOCUS 3');èkù_ìgbéṣẹ̀(.2)
             í_meèlì(àbùjá_iye(1),b'TERMINAL FOCUS 4');èkù_ìgbéṣẹ̀(.2)

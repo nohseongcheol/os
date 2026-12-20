@@ -6,12 +6,12 @@ import json
 from pathlib import Path
 
 نمایش_دادن_جذر = Path(__file__).resolve().parents[1]
-구현 = 씨.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
+پیادهسازی = 씨.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
 class رشته_مقدار_6ca8363c(씨.Structure): _fields_ = [('داده_ها',씨.c_void_p),('نمایش_مقدار',씨.c_uint)]
 class مکان_نما_مقدار(씨.Structure): _fields_ = [('종류',씨.c_uint),('보조',씨.c_int),('داده_ها',씨.c_void_p*3)]
 class مرتب_کردن(씨.Structure): _fields_ = [('داده_ها',씨.c_void_p*2),('جابجایی_لایه_ای_مقدار',씨.c_uint)]
 def عملکرد_مقدار(نام, بازگرداندن_سنجش, *نشانوندها):
-    ورودی_مقدار = getattr(구현, نام); ورودی_مقدار.restype = بازگرداندن_سنجش; ورودی_مقدار.argtypes = list(نشانوندها); return ورودی_مقدار
+    ورودی_مقدار = getattr(پیادهسازی, نام); ورودی_مقدار.restype = بازگرداندن_سنجش; ورودی_مقدار.argtypes = list(نشانوندها); return ورودی_مقدار
 دریافت_متن = عملکرد_مقدار('clang_getCString',씨.c_char_p,رشته_مقدار_6ca8363c)
 انتشار_متن = عملکرد_مقدار('clang_disposeString',None,رشته_مقدار_6ca8363c)
 def متن(مقدار):
@@ -43,7 +43,7 @@ def مرتب_کردن_فهرست(ورودی_مقدار):
 def اجرا_فرمان():
     جستجو_فهرست = ایجاد(0,0); 선언들 = {}; 참조들 = []; 오류들 = []
     # 번역기.c는 بومی اعلامیه 없이 TinyCC 외부 단일 تبدیل_منبع 단위만 포함한다.
-    # 외부 선언을 بومی 이름으로 세지 않으며, واقعی_داده_ها 빌드에서는 계속 컴파일한다.
+    # 외부 선언을 بومی 이름으로 세지 않으며, واقعی_داده_ها 빌드에서는 ادامه 컴파일한다.
     소유파일 = {str(مسیر.resolve()) for مسیر in نمایش_دادن_جذر.rglob('*') if مسیر.suffix in ('.c','.h','.cpp','.inc')
               and not set(مسیر.relative_to(نمایش_دادن_جذر).parts)&{'build','dist','vendor','__pycache__'}
               and مسیر.relative_to(نمایش_دادن_جذر).as_posix() != '시언어번역기/번역기.c'}

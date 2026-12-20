@@ -53,9 +53,9 @@ def Jalan():
                 def EXACT_VALUE(Saiz):
                     ukuran = b''
                     while len(ukuran) < Saiz:
-                        조각 = 화면접속자.recv(Saiz - len(ukuran))
-                        if not 조각: raise AssertionError('VNC disconnected')
-                        ukuran += 조각
+                        serpih = 화면접속자.recv(Saiz - len(ukuran))
+                        if not serpih: raise AssertionError('VNC disconnected')
+                        ukuran += serpih
                     return ukuran
                 assert EXACT_VALUE(12) == b'RFB 003.008\n'
                 화면접속자.sendall(b'RFB 003.008\n')
@@ -110,14 +110,14 @@ def Jalan():
             cangkerang('javac -version', ['subset compiler; not OpenJDK', 'exit 0'])
             cangkerang('java -version', ['not OpenJDK', 'exit 0'])
             cangkerang('javac Hello.java', ['Compiled: Hello.class', 'exit 0'])
-            cangkerang('java Hello "한글 인수 😀"', ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 인수 😀', 'exit 0'])
+            cangkerang('java Hello "한글 Argumen 😀"', ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 Argumen 😀', 'exit 0'])
             cangkerang('python --version', ['MicroPython 1.24.1', 'exit 0'])
             cangkerang('python hello.py', ['squares: [0, 1, 4, 9, 16, 25]', '한글 Fail', 'exit 0'])
             cangkerang('cat python.txt', ['한글 Fail'])
             # The guest-produced .class must also pass the independent OpenJDK verifier.
             자바클래스 = 출력결과 / 'Hello.class'; 자바클래스.write_bytes(muat_turun('Hello.class'))
-            예상결과 = subprocess.check_output(['java', '-Xverify:all', '-cp', str(출력결과), 'Hello', '한글 인수 😀']).decode('utf-8')
-            assert 예상결과.splitlines() == ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 인수 😀'], 예상결과
+            예상결과 = subprocess.check_output(['java', '-Xverify:all', '-cp', str(출력결과), 'Hello', '한글 Argumen 😀']).decode('utf-8')
+            assert 예상결과.splitlines() == ['안녕하세요 · 日本語 · العربية · 😀', 'square=49', '한글 Argumen 😀'], 예상결과
             edit_VALUE('인사.java', 'public class 인사 { public static void main(String[] args) { int VALUE = 7; System.out.println("한글=" + VALUE); } }')
             cangkerang('javac 인사.java', ['Compiled: 인사.class', 'exit 0'])
             cangkerang('java 인사', ['한글=7', 'exit 0'])
@@ -192,9 +192,9 @@ print('PY GC UNICODE MPZ CLASS UDP OK')
             cangkerang('run cpp', ['ELF DEMO PASS'])
             # Java framebuffer uses the same EL0 SVC boundary as C++/Python.
             lukisan_laluan = 출력결과 / 'java-framebuffer'; lukisan_laluan.mkdir(exist_ok=True)
-            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(projek_akar / 'dist/jkoros-native-korean.jar'), '-d', str(lukisan_laluan), str(projek_akar / 'ujian/자바/화면시험.java')])
+            subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(projek_akar / 'dist/jkoros-native-korean.jar'), '-d', str(lukisan_laluan), str(projek_akar / 'ujian/Java/화면시험.java')])
             Upload_Fail('화면시험.class', (lukisan_laluan / '화면시험.class').read_bytes())
-            cangkerang('java 화면시험', ['화면 klip tolak_VALUE', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
+            cangkerang('java 화면시험', ['skrin klip tolak_VALUE', 'JAVA FRAMEBUFFER PASS', 'exit 0'])
             cangkerang('rm 화면시험.class', [])
             with socket.socket(socket.AF_UNIX) as klien:
                 klien.settimeout(10)

@@ -11,7 +11,7 @@ public final class tenging {
         } catch (java.io.IOException Villa) { throw CONVERT_undantekning.I_Ú(Villa); }
         catch (RuntimeException Villa) { throw CONVERT_undantekning.keyra_skipun(Villa); }
     }
-    public 입력흐름 입력() throws I_Ú_undantekning {
+    public 입력흐름 Inntak() throws I_Ú_undantekning {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException Villa) { throw CONVERT_undantekning.I_Ú(Villa); }
         catch (RuntimeException Villa) { throw CONVERT_undantekning.keyra_skipun(Villa); }
@@ -21,8 +21,8 @@ public final class tenging {
         } catch (java.io.IOException Villa) { throw CONVERT_undantekning.I_Ú(Villa); }
         catch (RuntimeException Villa) { throw CONVERT_undantekning.keyra_skipun(Villa); }
     }
-    public void TIMEOUT(int 밀리초) throws I_Ú_undantekning {
-        try { 표준연결.setSoTimeout(밀리초);
+    public void TIMEOUT(int millisekúnda) throws I_Ú_undantekning {
+        try { 표준연결.setSoTimeout(millisekúnda);
         } catch (java.io.IOException Villa) { throw CONVERT_undantekning.I_Ú(Villa); }
         catch (RuntimeException Villa) { throw CONVERT_undantekning.keyra_skipun(Villa); }
     }

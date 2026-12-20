@@ -139,22 +139,22 @@ def Bajarish():
             hisobot_VALUE['checks'].append('VNC incorrect password rejected')
             Ulanish,holat_VALUE_e10195a1=화면인증(Moslamalar['vnc_password']);assert holat_VALUE_e10195a1==0
             with Ulanish:
-                Ulanish.sendall(b'\x01');초기=정확히(Ulanish,24);너비,높이=struct.unpack('!HH',초기[:4]);Nomi=정확히(Ulanish,struct.unpack('!I',초기[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Nomi
+                Ulanish.sendall(b'\x01');초기=정확히(Ulanish,24);kenglik,balandlik=struct.unpack('!HH',초기[:4]);Nomi=정확히(Ulanish,struct.unpack('!I',초기[20:24])[0])
+                assert (kenglik,balandlik)==(640,480) and b'jkoros native'==Nomi
                 def 화면(증분=0):
-                    Ulanish.sendall(struct.pack('!BBHHHH',3,증분,0,0,너비,높이));머리=정확히(Ulanish,4);수=struct.unpack('!H',머리[2:])[0];합계=0
-                    chizish_VALUE=bytearray(너비*높이*4)
+                    Ulanish.sendall(struct.pack('!BBHHHH',3,증분,0,0,kenglik,balandlik));머리=정확히(Ulanish,4);수=struct.unpack('!H',머리[2:])[0];합계=0
+                    chizish_VALUE=bytearray(kenglik*balandlik*4)
                     for _ in range(수):
-                        x_koordinata,Y_tugmasi_koordinat,영역너비,영역높이,uslub_MODE=struct.unpack('!HHHHi',정확히(Ulanish,12));assert uslub_MODE==0 and x_koordinata+영역너비<=너비 and Y_tugmasi_koordinat+영역높이<=높이
+                        x_koordinata,Y_tugmasi_koordinat,영역너비,영역높이,uslub_MODE=struct.unpack('!HHHHi',정확히(Ulanish,12));assert uslub_MODE==0 and x_koordinata+영역너비<=kenglik and Y_tugmasi_koordinat+영역높이<=balandlik
                         piksel=정확히(Ulanish,영역너비*영역높이*4);합계+=len(piksel)
-                        for satr in range(영역높이):chizish_VALUE[((Y_tugmasi_koordinat+satr)*너비+x_koordinata)*4:((Y_tugmasi_koordinat+satr)*너비+x_koordinata+영역너비)*4]=piksel[satr*영역너비*4:(satr+1)*영역너비*4]
+                        for satr in range(영역높이):chizish_VALUE[((Y_tugmasi_koordinat+satr)*kenglik+x_koordinata)*4:((Y_tugmasi_koordinat+satr)*kenglik+x_koordinata+영역너비)*4]=piksel[satr*영역너비*4:(satr+1)*영역너비*4]
                     if not 증분:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(chizish_VALUE),'raw','BGRX').save(str(출력/'native-vnc.png'))
+                        Image.frombytes('RGB',(kenglik,balandlik),bytes(chizish_VALUE),'raw','BGRX').save(str(출력/'native-vnc.png'))
                     return 수,합계
-                수,합계=화면();assert 수>0 and 합계==너비*높이*4
+                수,합계=화면();assert 수>0 and 합계==kenglik*balandlik*4
                 hisobot_VALUE['checks'].append('Native framebuffer RFB full update {} bytes'.format(합계))
-                수,합계=화면(1);assert 합계<너비*높이*4
+                수,합계=화면(1);assert 합계<kenglik*balandlik*4
                 hisobot_VALUE['checks'].append('RFB incremental update')
                 처음=len(LOG_satr)
                 for belgi_VALUE in 'echo VNC_NATIVE_PASS\r':

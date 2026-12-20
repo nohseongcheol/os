@@ -1,7 +1,7 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
 package Frañs.JFraOS.통신망;
 
-/** Ethernet/ARP/IPv4/ICMP/UDP 계층이 공유하는 바이트 순서와 검사합 도구다. */
+/** Ethernet/ARP/IPv4/ICMP/UDP 계층이 공유하는 okted 순서와 검사합 도구다. */
 public final class 통신망도구 {
     private 통신망도구() {
     }
@@ -19,22 +19,22 @@ public final class 통신망도구 {
                 | (자료[Lec_hiadur + 3] & 0xffL);
     }
 
-    public static int 인터넷검사합(byte[] 자료, int Seveniñ_2, int 길이) {
-        범위확인(자료, Seveniñ_2, 길이);
-        long 합 = 0;
-        int 끝 = Seveniñ_2 + 길이;
+    public static int 인터넷검사합(byte[] 자료, int Seveniñ_2, int hed) {
+        범위확인(자료, Seveniñ_2, hed);
+        long Sammad = 0;
+        int 끝 = Seveniñ_2 + hed;
         int Lec_hiadur = Seveniñ_2;
         while (Lec_hiadur + 1 < 끝) {
-            합 += 큰순서짧은정수(자료, Lec_hiadur);
+            Sammad += 큰순서짧은정수(자료, Lec_hiadur);
             Lec_hiadur += 2;
         }
         if (Lec_hiadur < 끝) {
-            합 += (자료[Lec_hiadur] & 0xff) << 8;
+            Sammad += (자료[Lec_hiadur] & 0xff) << 8;
         }
-        while ((합 >>> 16) != 0) {
-            합 = (합 & 0xffff) + (합 >>> 16);
+        while ((Sammad >>> 16) != 0) {
+            Sammad = (Sammad & 0xffff) + (Sammad >>> 16);
         }
-        return (int) (~합) & 0xffff;
+        return (int) (~Sammad) & 0xffff;
     }
 
     public static boolean 이더넷틀인가(byte[] 자료) {
@@ -52,13 +52,13 @@ public final class 통신망도구 {
         if (자료 == null || Lec_hiadur < 0 || 자료.length - Lec_hiadur < 20) {
             return false;
         }
-        int 판 = (자료[Lec_hiadur] >>> 4) & 0xf;
+        int stumm = (자료[Lec_hiadur] >>> 4) & 0xf;
         int 머리길이 = (자료[Lec_hiadur] & 0xf) * 4;
-        return 판 == 4 && 머리길이 >= 20 && 자료.length - Lec_hiadur >= 머리길이;
+        return stumm == 4 && 머리길이 >= 20 && 자료.length - Lec_hiadur >= 머리길이;
     }
 
-    private static void 범위확인(byte[] 자료, int Seveniñ_2, int 길이) {
-        if (자료 == null || Seveniñ_2 < 0 || 길이 < 0 || Seveniñ_2 > 자료.length - 길이) {
+    private static void 범위확인(byte[] 자료, int Seveniñ_2, int hed) {
+        if (자료 == null || Seveniñ_2 < 0 || hed < 0 || Seveniñ_2 > 자료.length - hed) {
             throw new IllegalArgumentException("통신망 자료 범위를 벗어났습니다.");
         }
     }

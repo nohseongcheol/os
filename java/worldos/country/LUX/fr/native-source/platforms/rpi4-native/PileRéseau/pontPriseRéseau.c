@@ -73,3 +73,24 @@ int32_t portFluxJava(int32_t poignéeFichier){int nombreÉlémentsÉlémentListe
 int32_t pairRéseauFluxJava(int32_t poignéeFichier){int nombreÉlémentsÉlémentListe=numéroExtérieur(poignéeFichier);return nombreÉlémentsÉlémentListe<0?pairRéseauFluxBoucleJava(poignéeFichier):(int32_t)numéroPortPairRéseau(nombreÉlémentsÉlémentListe);}
 int32_t adresseFluxJava(int32_t poignéeFichier){return numéroExtérieur(poignéeFichier)<0?0x7f000001:écouteurDouble[poignéeFichier-32]?0:lireÉtatRéseau(0,0);}
 int32_t fermerFluxJava(int32_t poignéeFichier){int nombreÉlémentsÉlémentListe=numéroExtérieur(poignéeFichier);if(nombreÉlémentsÉlémentListe>=0){fermerRéseau(nombreÉlémentsÉlémentListe);extérieur[poignéeFichier-32]=0;}if(poignéeFichier>=40&&poignéeFichier<56)adresseQuelconque[poignéeFichier-32]=écouteurDouble[poignéeFichier-32]=0;return fermerFluxBoucleJava(poignéeFichier);}
+
+extern __typeof__(accepterFluxJava) jstream_accept __attribute__((alias("accepterFluxJava")));
+extern __typeof__(adresseFluxJava) jstream_address __attribute__((alias("adresseFluxJava")));
+extern __typeof__(adresseRéseauJava) jnet_address __attribute__((alias("adresseRéseauJava")));
+extern __typeof__(associerFluxJava) jstream_bind __attribute__((alias("associerFluxJava")));
+extern __typeof__(associerRéseauJava) jnet_bind __attribute__((alias("associerRéseauJava")));
+extern __typeof__(connecterFluxJava) jstream_connect __attribute__((alias("connecterFluxJava")));
+extern __typeof__(créerFluxJava) jstream_create __attribute__((alias("créerFluxJava")));
+extern __typeof__(distantRéseauJava) jnet_remote __attribute__((alias("distantRéseauJava")));
+extern __typeof__(envoyerRéseauJava) jnet_send __attribute__((alias("envoyerRéseauJava")));
+extern __typeof__(fermerFluxJava) jstream_close __attribute__((alias("fermerFluxJava")));
+extern __typeof__(fermerRéseauJava) jnet_close __attribute__((alias("fermerRéseauJava")));
+extern __typeof__(lireFluxJava) jstream_read __attribute__((alias("lireFluxJava")));
+extern __typeof__(opérationRéceptionRéseauJava) jnet_recv __attribute__((alias("opérationRéceptionRéseauJava")));
+extern __typeof__(pairRéseauFluxJava) jstream_peer __attribute__((alias("pairRéseauFluxJava")));
+extern __typeof__(pairRéseauRéseauJava) jnet_peer __attribute__((alias("pairRéseauRéseauJava")));
+extern __typeof__(portFluxJava) jstream_port __attribute__((alias("portFluxJava")));
+extern __typeof__(portRéseauJava) jnet_port __attribute__((alias("portRéseauJava")));
+extern __typeof__(priseRéseauRéseauJava) jnet_socket __attribute__((alias("priseRéseauRéseauJava")));
+extern __typeof__(écouterFluxJava) jstream_listen __attribute__((alias("écouterFluxJava")));
+extern __typeof__(écrireFluxJava) jstream_write __attribute__((alias("écrireFluxJava")));

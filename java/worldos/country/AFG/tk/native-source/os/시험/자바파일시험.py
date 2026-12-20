@@ -9,7 +9,7 @@ from 사용자통신시험 import hyýaly_kompýuter, 위치
 from 자바시험 import redaktirle_baha, 게스트파일
 
 def ýerine_ýetir_buýruk():
-    결과 = {}
+    netije = {}
     Çeşme = (위치.parent / 'posix-kor/자바예제/FileDemo.java').read_text()
     for 종류 in ('elf', 'iso'):
         kompýuter = hyýaly_kompýuter(위치 / ('build/kernel.' + 종류), 종류, Tor_baha=False)
@@ -38,11 +38,11 @@ public class FileDemo {
             kompýuter.buýruk('javac FileDemo.java', ['Exit: 0'])
             kompýuter.buýruk('java FileDemo', ['FileNotFoundException', 'Exit: 1'])
             kompýuter.buýruk('run hello recovered', ['Exit: 0'])
-            결과[종류] = kompýuter.hasaba_alyş_setir.decode('utf-8', 'replace')
+            netije[종류] = kompýuter.hasaba_alyş_setir.decode('utf-8', 'replace')
         finally:
             kompýuter.Ýap()
         print('PASS:', 종류, '게스트 Java Faýl 생성/이어쓰기/baýt_baha/EOF/닫힘/näsazlyk_baha/OpenJDK 교차 ýerine_ýetir_buýruk', flush=True)
-    (위치 / 'build/자바파일시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2))
+    (위치 / 'build/자바파일시험.json').write_text(json.dumps(netije, ensure_ascii=False, indent=2))
 
 if __name__ == '__main__':
     ýerine_ýetir_buýruk()

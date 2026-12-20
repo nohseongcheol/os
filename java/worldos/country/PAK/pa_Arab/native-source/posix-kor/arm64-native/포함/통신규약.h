@@ -46,14 +46,14 @@ int جڑو_نیٹ_ورک(int 종단, const struct 통신주소 *پتا, 통신�
 int 통신연결기다리기(int 종단, int 대기수);
 int قبول_کرو_نیٹ_ورک_کنکشن(int 종단, struct 통신주소 *پتا, 통신주소길이형 *لمبائی_قدر);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
+int pk_connect(int fd, const struct pk_sockaddr *پتا, pk_socklen_t لمبائی_قدر);
 int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_accept(int fd, struct pk_sockaddr *پتا, pk_socklen_t *لمبائی_قدر);
+int pk_socket(int پتا_خاندان, int type, int منتقلی_پروٹوکول);
+int pk_bind(int fd, const struct pk_sockaddr *پتا, pk_socklen_t لمبائی_قدر);
+intptr_t pk_sendto(int fd, const void *کوائف, size_t count, int سیٹنگاں, const struct pk_sockaddr *پتا, pk_socklen_t لمبائی_قدر);
+intptr_t pk_recvfrom(int fd, void *کوائف, size_t count, int سیٹنگاں, struct pk_sockaddr *پتا, pk_socklen_t *لمبائی_قدر);
+int pk_getsockname(int fd, struct pk_sockaddr *پتا, pk_socklen_t *لمبائی_قدر);
 #ifdef __cplusplus
 }
 #endif

@@ -173,7 +173,7 @@ def စက်မောင်း(အချက်များ=None):
         return
     if သတ်မှတ်အချက်ပေးအချက်.classpath or သတ်မှတ်အချက်ပေးအချက်.java_home or သတ်မှတ်အချက်ပေးအချက်.bundle_runtime or သတ်မှတ်အချက်ပေးအချက်.cc != 'cc':
         raise ဘာသာပြန်မှုအမှား('classpath/java-home/bundle-runtime/cc 옵션은 openjdk ဦးတည်ချက်တန်ဖိုး 전용')
-    Javaအမိန့် = ['sh', str(Path(__file__).resolve().parent/'미리번역.sh'),
+    Javaအမိန့် = ['sh', str(Path(__file__).resolve().parent/'ကြိုတင်ပြုစု.sh'),
                 '--target', သတ်မှတ်အချက်ပေးအချက်.target, '--entry', သတ်မှတ်အချက်ပေးအချက်.entry, '-o', သတ်မှတ်အချက်ပေးအချက်.output]
     for သတ်မှတ်ပေးတန်ဖိုး in သတ်မှတ်အချက်ပေးအချက်.export: Javaအမိန့်.extend(['--export', သတ်မှတ်ပေးတန်ဖိုး])
     subprocess.run(Javaအမိန့်+သတ်မှတ်အချက်ပေးအချက်.sources, check=True)

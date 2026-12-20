@@ -12,19 +12,19 @@ import zipfile
 
 def Класс_ввод_имя(path):
     """Read this_class, accepting all current constant-pool tags."""
-    from компилятор import чтение_данные, 수정유티에프해독, ошибка_компиляции
+    from компилятор import чтение_данные, декодироватьИзменённуюUTF8, ошибка_компиляции
     r = чтение_данные(Path(path).read_bytes())
-    if r.수('I') != 0xcafebabe:
+    if r.числоЗаписи('I') != 0xcafebabe:
         raise ошибка_компиляции('Java Класс_ЗНАЧЕН 표식이 아님: ' + str(path))
     r.Чтение(4)
-    pool = [None] * r.수('H')
+    pool = [None] * r.числоЗаписи('H')
     i = 1
     while i < len(pool):
-        tag = r.수('B')
+        tag = r.числоЗаписи('B')
         if tag == 1:
-            pool[i] = 수정유티에프해독(r.Чтение(r.수('H')))
+            pool[i] = декодироватьИзменённуюUTF8(r.Чтение(r.числоЗаписи('H')))
         elif tag in (7, 8, 16, 19, 20):
-            pool[i] = r.수('H')
+            pool[i] = r.числоЗаписи('H')
         elif tag in (3, 4, 9, 10, 11, 12, 17, 18):
             r.Чтение(4)
         elif tag in (5, 6):
@@ -33,11 +33,11 @@ def Класс_ввод_имя(path):
         elif tag == 15:
             r.Чтение(3)
         else:
-            raise ошибка_компиляции('알 수 없는 константа_ЗНАЧЕН Вид_ЗНАЧЕН: ' + str(tag))
+            raise ошибка_компиляции('알 числоЗаписи 없는 константа_ЗНАЧЕН Вид_ЗНАЧЕН: ' + str(tag))
         i += 1
     r.Чтение(2)
     try:
-        name = pool[pool[r.수('H')]]
+        name = pool[pool[r.числоЗаписи('H')]]
     except (IndexError, TypeError):
         raise ошибка_компиляции('잘못된 Класс_ЗНАЧЕН Название ссылка')
     if not isinstance(name, str) or any(p in ('', '.', '..') for p in name.split('/')) or '\\' in name:
@@ -55,18 +55,18 @@ def Create_ввод(args):
     from компилятор import ошибка_компиляции
     output = Path(args.output).absolute()
     if ':' in str(output):
-        raise ошибка_компиляции('실행 файл 경로에는 Java Класс_ЗНАЧЕН путь 구분자인 콜론(:)을 사용할 수 없음')
+        raise ошибка_компиляции('ВыполнитьСистемнуюКоманду файл 경로에는 Java Класс_ЗНАЧЕН путь 구분자인 콜론(:)을 사용할 числоЗаписи 없음')
     if output.is_symlink():
-        raise ошибка_компиляции('출력은 심볼릭 링크일 수 없음')
+        raise ошибка_компиляции('출력은 심볼릭 링크일 числоЗаписи 없음')
     inputs = [Path(p).resolve() for p in args.sources]
     dependencies = [Path(p).resolve() for p in args.classpath]
     if output.resolve() in inputs + dependencies:
-        raise ошибка_компиляции('출력이 입력과 같음')
+        raise ошибка_компиляции('출력이 입력과 текстРавенства')
     for p in inputs + dependencies:
         if not p.exists():
             raise ошибка_компиляции('입력이 없음: ' + str(p))
     if args.export:
-        raise ошибка_компиляции('openjdk 실행 파일은 свой ядро_ЗНАЧЕН ABI 내보내기를 지원하지 않음')
+        raise ошибка_компиляции('openjdk ВыполнитьСистемнуюКоманду 파일은 свой ядро_ЗНАЧЕН ABI 내보내기를 지원하지 않음')
     if not args.entry or args.entry.startswith('-') or '/' in args.entry:
         raise ошибка_компиляции('진입점은 public static void main(String[])을 가진 Класс_ЗНАЧЕН Название')
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -86,7 +86,7 @@ def Create_ввод(args):
         for i, p in enumerate(inputs + dependencies):
             if p.is_dir():
                 if p == output.parent or p in output.parents:
-                    raise ошибка_компиляции('текстовыйВывод 디렉터리를 포함한 входные_данные_ЗНАЧЕН 디렉터리는 사용할 수 없음')
+                    raise ошибка_компиляции('текстовыйВывод 디렉터리를 포함한 входные_данные_ЗНАЧЕН 디렉터리는 사용할 числоЗаписи 없음')
                 dest = lib / ('dependency-' + str(i))
                 shutil.copytree(str(p), str(dest), symlinks=False)
                 paths.append(str(dest.relative_to(app)))
@@ -120,7 +120,7 @@ def Create_ввод(args):
                 with zipfile.ZipFile(str(app / p)) as z:
                     found = found or entry_file in z.namelist()
         if not found:
-            raise ошибка_компиляции('точка_входа_ЗНАЧЕН 클래스를 찾을 수 없음: ' + args.entry)
+            raise ошибка_компиляции('точка_входа_ЗНАЧЕН 클래스를 찾을 числоЗаписи 없음: ' + args.entry)
         if args.bundle_runtime:
             runtime = Path(args.bundle_runtime).resolve()
             if not (runtime / 'bin/java').is_file():
@@ -149,4 +149,4 @@ def Create_ввод(args):
             if old.exists():
                 old.rename(bundle)
             raise
-    print('OpenJDK 실행 файл генерировать: {} (함께 переместить_ЗНАЧЕН: {})'.format(output, bundle))
+    print('OpenJDK ВыполнитьСистемнуюКоманду файл генерировать: {} (함께 переместить_ЗНАЧЕН: {})'.format(output, bundle))

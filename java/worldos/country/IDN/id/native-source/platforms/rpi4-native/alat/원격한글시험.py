@@ -66,10 +66,10 @@ def jalankan():
             while time.monotonic()<tenggat_waktu_TIME:
                 Cari_KR=subprocess.run(['xdotool','search','--onlyvisible','--name','JKOROS_KOREAN_TEST'],env=lingkungan,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
                 if Cari_KR.returncode==0:
-                    후보=Cari_KR.stdout.splitlines()[-1].decode()
+                    aspiran=Cari_KR.stdout.splitlines()[-1].decode()
                     time.sleep(.5)
-                    Prioritas=subprocess.run(['xdotool','windowfocus','--sync',후보],env=lingkungan,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
-                    if Prioritas.returncode==0:Jendela=후보;break
+                    Prioritas=subprocess.run(['xdotool','windowfocus','--sync',aspiran],env=lingkungan,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+                    if Prioritas.returncode==0:Jendela=aspiran;break
                 time.sleep(.1)
             assert Jendela,'Remmina window not found'
             # Click the VNC surface, away from its toolbar and title bar.
@@ -88,7 +88,7 @@ def jalankan():
             subprocess.check_call(['import','-display',lingkungan['DISPLAY'],'-window',Jendela,str(KR_data/'remmina-korean.png')])
             누름값('F9','Return')
             기다리기(b'jkoros-native> ',OFFSET_VALUE)
-            # aktual_data Remmina의 화면 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
+            # aktual_data Remmina의 layar 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
             from PIL import Image
             gambar_VALUE=Image.open(str(KR_data/'remmina-korean.png')).convert('RGB')
             bilah_judul=None

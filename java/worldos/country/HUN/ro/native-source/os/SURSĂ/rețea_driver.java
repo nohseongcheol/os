@@ -31,9 +31,9 @@ public final class rețea_driver {
 
     static boolean reseta_VALUE() {
         mobil_VALUE.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int Pornește = mobil_VALUE.밀리초();
+        int Pornește = mobil_VALUE.milisecundă();
         while ((mobil_VALUE.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (mobil_VALUE.밀리초() - Pornește > 100) return false;
+            if (mobil_VALUE.milisecundă() - Pornește > 100) return false;
         primi_poziție = 0; 송신칸 = 0;
         mobil_VALUE.입출력정수쓰기(입출력기준주소 + 0x30, mobil_VALUE.rețea_Memorie());
         for (int INDEX = 0; INDEX < 4; INDEX++) mobil_VALUE.입출력정수쓰기(입출력기준주소 + 0x20 + INDEX * 4, mobil_VALUE.rețea_Memorie() + 12288);
@@ -49,16 +49,16 @@ public final class rețea_driver {
         if (입출력기준주소 == 0) return -19;
         if (lungime_VALUE < 14 || lungime_VALUE > 1514) return -90;
         int stare_muta = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int Pornește = mobil_VALUE.밀리초();
+        int Pornește = mobil_VALUE.milisecundă();
         while ((mobil_VALUE.입출력정수읽기(stare_muta) & 0x2000) == 0)
-            if (mobil_VALUE.밀리초() - Pornește > 100) return -110;
+            if (mobil_VALUE.milisecundă() - Pornește > 100) return -110;
         int Mărime = lungime_VALUE < 60 ? 60 : lungime_VALUE;
         for (int INDEX = 0; INDEX < Mărime; INDEX++)
             mobil_VALUE.scriere_Memorie(mobil_VALUE.rețea_Memorie() + 12288 + INDEX, INDEX < lungime_VALUE ? date[INDEX] : 0);
         mobil_VALUE.입출력정수쓰기(stare_muta, Mărime | 0x00080000);
-        Pornește = mobil_VALUE.밀리초();
+        Pornește = mobil_VALUE.milisecundă();
         while ((mobil_VALUE.입출력정수읽기(stare_muta) & 0xe0008000) == 0)
-            if (mobil_VALUE.밀리초() - Pornește > 100) return -110;
+            if (mobil_VALUE.milisecundă() - Pornește > 100) return -110;
         if ((mobil_VALUE.입출력정수읽기(stare_muta) & 0x8000) == 0) { eroare_COUNT++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;

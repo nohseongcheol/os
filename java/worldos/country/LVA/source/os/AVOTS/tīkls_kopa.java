@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-/** 정적 IPv4/ARP/UDP. 최대 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
+/** Statisks IPv4/ARP/UDP. Maksimums 네 통신접속번호와 접속번호마다 한 데이터그램을 보관한다. */
 public final class tīkls_kopa {
     static final int 내주소 = 0xc0a80064; /* ip.conf:IP */
     static final int tīkls_maska = 0xffffff00; /* ip.conf:NETMASK */
@@ -13,14 +13,14 @@ public final class tīkls_kopa {
     static int vesels_skaitlis_32(int[] kadrs_INDEX, int Novietojums) { return (vesels_skaitlis_16(kadrs_INDEX, Novietojums) << 16) | vesels_skaitlis_16(kadrs_INDEX, Novietojums + 2); }
     static void 넣기16(int[] kadrs_INDEX, int Novietojums, int VALUE) { kadrs_INDEX[Novietojums] = (VALUE >>> 8) & 255; kadrs_INDEX[Novietojums + 1] = VALUE & 255; }
     static void 넣기32(int[] kadrs_INDEX, int Novietojums, int VALUE) { 넣기16(kadrs_INDEX, Novietojums, VALUE >>> 16); 넣기16(kadrs_INDEX, Novietojums + 2, VALUE); }
-    static int SUM_VALUE(int[] kadrs_INDEX, int Palaist, int 길이, int VALUE) {
-        for (int INDEX = 0; INDEX < 길이; INDEX += 2)
-            VALUE += (kadrs_INDEX[Palaist + INDEX] << 8) | (INDEX + 1 < 길이 ? kadrs_INDEX[Palaist + INDEX + 1] : 0);
+    static int SUM_VALUE(int[] kadrs_INDEX, int Palaist, int garums, int VALUE) {
+        for (int INDEX = 0; INDEX < garums; INDEX += 2)
+            VALUE += (kadrs_INDEX[Palaist + INDEX] << 8) | (INDEX + 1 < garums ? kadrs_INDEX[Palaist + INDEX + 1] : 0);
         while ((VALUE >>> 16) != 0) VALUE = (VALUE & 65535) + (VALUE >>> 16);
         return VALUE;
     }
-    static int 가상머리합(int 출발, int 도착, int 길이) {
-        return (출발 >>> 16) + (출발 & 65535) + (도착 >>> 16) + (도착 & 65535) + 17 + 길이;
+    static int 가상머리합(int 출발, int 도착, int garums) {
+        return (출발 >>> 16) + (출발 & 65535) + (도착 >>> 16) + (도착 & 65535) + 17 + garums;
     }
 
     static void CLEAN_Process() {
@@ -75,8 +75,8 @@ public final class tīkls_kopa {
         넣기32(ražojums_kadrs, 28, 내주소); 넣기32(ražojums_kadrs, 38, mērķis_VALUE);
         tīkls_draiveris.sūtīt(ražojums_kadrs, 42);
     }
-    static void Process_adrese(int 길이) {
-        if (길이 < 42 || vesels_skaitlis_16(입력틀, 14) != 1 || vesels_skaitlis_16(입력틀, 16) != 0x0800
+    static void Process_adrese(int garums) {
+        if (garums < 42 || vesels_skaitlis_16(입력틀, 14) != 1 || vesels_skaitlis_16(입력틀, 16) != 0x0800
             || 입력틀[18] != 6 || 입력틀[19] != 4 || vesels_skaitlis_32(입력틀, 38) != 내주소) { 폐기수++; return; }
         int 종류 = vesels_skaitlis_16(입력틀, 20), vienranga_VALUE = vesels_skaitlis_32(입력틀, 28);
         if (종류 == 2 && vienranga_VALUE == 찾을주소) {
@@ -98,19 +98,19 @@ public final class tīkls_kopa {
         }
     }
 
-    static void Process_kadrs(int 길이) {
-        if (길이 < 14 || 길이 > 입력틀.length) { 폐기수++; return; }
+    static void Process_kadrs(int garums) {
+        if (garums < 14 || garums > 입력틀.length) { 폐기수++; return; }
         boolean 자기 = true, apraide_VALUE = true;
         for (int INDEX = 0; INDEX < 6; INDEX++) {
             if (입력틀[INDEX] != tīkls_draiveris.ierīce_adrese[INDEX]) 자기 = false;
             if (입력틀[INDEX] != 255) apraide_VALUE = false;
         }
         if (!자기 && !apraide_VALUE) return;
-        if (vesels_skaitlis_16(입력틀, 12) == 0x0806) { Process_adrese(길이); return; }
+        if (vesels_skaitlis_16(입력틀, 12) == 0x0806) { Process_adrese(garums); return; }
         if (vesels_skaitlis_16(입력틀, 12) != 0x0800) return;
-        if (길이 < 34 || (입력틀[14] >>> 4) != 4) { 폐기수++; return; }
+        if (garums < 34 || (입력틀[14] >>> 4) != 4) { 폐기수++; return; }
         int 머리길이 = (입력틀[14] & 15) * 4, 전체길이 = vesels_skaitlis_16(입력틀, 16);
-        if (머리길이 < 20 || 머리길이 > 60 || 전체길이 < 머리길이 + 8 || 전체길이 > 길이 - 14
+        if (머리길이 < 20 || 머리길이 > 60 || 전체길이 < 머리길이 + 8 || 전체길이 > garums - 14
             || (vesels_skaitlis_16(입력틀, 20) & 0x3fff) != 0 || 입력틀[23] != 17
             || vesels_skaitlis_32(입력틀, 30) != 내주소 || SUM_VALUE(입력틀, 14, 머리길이, 0) != 65535) { 폐기수++; return; }
         int Palaist = 14 + 머리길이, 자료길이 = vesels_skaitlis_16(입력틀, Palaist + 4);
@@ -130,9 +130,9 @@ public final class tīkls_kopa {
 
     static void verificēt() {
         for (int INDEX = 0; INDEX < 16; INDEX++) {
-            int 길이 = tīkls_draiveris.saņemt(입력틀);
-            if (길이 == 0) return;
-            Process_kadrs(길이);
+            int garums = tīkls_draiveris.saņemt(입력틀);
+            if (garums == 0) return;
+            Process_kadrs(garums);
         }
     }
     static int FIND_adrese(int adrese) {
@@ -140,51 +140,51 @@ public final class tīkls_kopa {
         int Tālāk_krājums = (adrese & tīkls_maska) == (내주소 & tīkls_maska) ? adrese : vārteja_VALUE;
         if (Tālāk_krājums == 찾은주소) return 0;
         찾을주소 = Tālāk_krājums;
-        int Palaist = ierīce_VALUE.밀리초(), Tālāk_pieprasījums = Palaist;
-        while (ierīce_VALUE.밀리초() - Palaist < 1000) {
-            if (ierīce_VALUE.밀리초() - Tālāk_pieprasījums >= 0) { pieprasījums_adrese(Tālāk_krājums); Tālāk_pieprasījums += 300; }
+        int Palaist = ierīce_VALUE.milisekunde(), Tālāk_pieprasījums = Palaist;
+        while (ierīce_VALUE.milisekunde() - Palaist < 1000) {
+            if (ierīce_VALUE.milisekunde() - Tālāk_pieprasījums >= 0) { pieprasījums_adrese(Tālāk_krājums); Tālāk_pieprasījums += 300; }
             verificēt();
             if (찾은주소 == Tālāk_krājums) return 0;
             ierīce_VALUE.잠시양보();
         }
         return -110;
     }
-    static int sūtīt(int turis_VALUE, int adrese, int porta_numurs, int[] dati, int 길이) {
+    static int sūtīt(int turis_VALUE, int adrese, int porta_numurs, int[] dati, int garums) {
         int 칸 = INDEX(turis_VALUE);
         if (칸 < 0) return -9;
         if (tīkls_draiveris.입출력기준주소 == 0) return -19;
-        if (porta_numurs < 1 || porta_numurs > 65535 || 길이 < 0 || 길이 > 1024) return -22;
+        if (porta_numurs < 1 || porta_numurs > 65535 || garums < 0 || garums > 1024) return -22;
         int mērs = FIND_adrese(adrese);
         if (mērs < 0) return mērs;
         바깥머리(0x0800, false);
-        ražojums_kadrs[14] = 0x45; ražojums_kadrs[15] = 0; 넣기16(ražojums_kadrs, 16, 28 + 길이);
+        ražojums_kadrs[14] = 0x45; ražojums_kadrs[15] = 0; 넣기16(ražojums_kadrs, 16, 28 + garums);
         넣기16(ražojums_kadrs, 18, identifikators_VALUE++); 넣기16(ražojums_kadrs, 20, 0x4000);
         ražojums_kadrs[22] = 64; ražojums_kadrs[23] = 17; 넣기16(ražojums_kadrs, 24, 0);
         넣기32(ražojums_kadrs, 26, 내주소); 넣기32(ražojums_kadrs, 30, adrese);
         넣기16(ražojums_kadrs, 24, ~SUM_VALUE(ražojums_kadrs, 14, 20, 0));
         넣기16(ražojums_kadrs, 34, 접속번호들[칸]); 넣기16(ražojums_kadrs, 36, porta_numurs);
-        넣기16(ražojums_kadrs, 38, 길이 + 8); 넣기16(ražojums_kadrs, 40, 0);
-        for (int INDEX = 0; INDEX < 길이; INDEX++) ražojums_kadrs[42 + INDEX] = dati[INDEX] & 255;
-        int kontrolsumma = (~SUM_VALUE(ražojums_kadrs, 34, 길이 + 8, 가상머리합(내주소, adrese, 길이 + 8))) & 65535;
+        넣기16(ražojums_kadrs, 38, garums + 8); 넣기16(ražojums_kadrs, 40, 0);
+        for (int INDEX = 0; INDEX < garums; INDEX++) ražojums_kadrs[42 + INDEX] = dati[INDEX] & 255;
+        int kontrolsumma = (~SUM_VALUE(ražojums_kadrs, 34, garums + 8, 가상머리합(내주소, adrese, garums + 8))) & 65535;
         넣기16(ražojums_kadrs, 40, kontrolsumma == 0 ? 65535 : kontrolsumma);
-        mērs = tīkls_draiveris.sūtīt(ražojums_kadrs, 길이 + 42);
-        return mērs < 0 ? mērs : 길이;
+        mērs = tīkls_draiveris.sūtīt(ražojums_kadrs, garums + 42);
+        return mērs < 0 ? mērs : garums;
     }
-    static int saņemt(int turis_VALUE, int[] dati, int noslodze_VALUE, int 제한) {
+    static int saņemt(int turis_VALUE, int[] dati, int noslodze_VALUE, int Robeža) {
         int 칸 = INDEX(turis_VALUE);
         if (칸 < 0) return -9;
-        int Palaist = ierīce_VALUE.밀리초();
+        int Palaist = ierīce_VALUE.milisekunde();
         while (true) {
             verificēt();
-            int 길이 = 받은길이[칸];
-            if (길이 >= 0) {
+            int garums = 받은길이[칸];
+            if (garums >= 0) {
                 받은길이[칸] = -1;
-                if (길이 > noslodze_VALUE) return -90;
-                for (int INDEX = 0; INDEX < 길이; INDEX++) dati[INDEX] = RECEIVED_dati[칸 * 1024 + INDEX];
-                return 길이;
+                if (garums > noslodze_VALUE) return -90;
+                for (int INDEX = 0; INDEX < garums; INDEX++) dati[INDEX] = RECEIVED_dati[칸 * 1024 + INDEX];
+                return garums;
             }
-            if (제한 == 0) return -11;
-            if (ierīce_VALUE.밀리초() - Palaist >= 제한) return -110;
+            if (Robeža == 0) return -11;
+            if (ierīce_VALUE.milisekunde() - Palaist >= Robeža) return -110;
             ierīce_VALUE.잠시양보();
         }
     }

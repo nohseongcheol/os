@@ -1,4 +1,4 @@
-#include "../명명/စက်ချိတ်အမည်များ.h"
+#include "../အမည်ပေးခြင်း/စက်ချိတ်အမည်များ.h"
 /* Read-only ZIP/JAR class path in EL0; no host extraction or code execution. */
 #include "ခေါ်လုပ်.h"
 #include "အထုပ်.h"
@@ -94,3 +94,7 @@ int 꾸러미열기(const char *ဖိုင်အချက်အမည်) {
     int ရလဒ်=ဂုဏ်သတ္တိဒေတာ(논리크기,သုံးထားပမာဏ,&진입점있음);if(ရလဒ်)return ရလဒ်;
     return 진입점있음?0:-8;
 }
+
+extern __typeof__(꾸러미열기) jar_open __attribute__((alias("꾸러미열기")));
+extern __typeof__(꾸러미읽기) jar_read __attribute__((alias("꾸러미읽기")));
+extern __typeof__(꾸러미진입클래스) jar_main __attribute__((alias("꾸러미진입클래스")));

@@ -35,7 +35,7 @@ def Phumeza():
     ifonti_iingcombolo = (기준 / 'vendor/terminal-font.bin').read_bytes()
     if len(ifonti_iingcombolo) != 65616 * 32 or hashlib.sha256(ifonti_iingcombolo).hexdigest() != ifonti_ingcaciso['sha256']:
         raise SystemExit('i_Terminal ifonti_ixabiso Ubukhulu/SHA256 불일치')
-    thumela_ngaphandle_itheyibhile = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.입력', 'java_task': 'ikheneli.작업', 'jfs_path_start': 'imemori_Iifayile.indlela_qala',
+    thumela_ngaphandle_itheyibhile = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.Igalelo', 'java_task': 'ikheneli.작업', 'jfs_path_start': 'imemori_Iifayile.indlela_qala',
                'jfs_path_byte': 'imemori_Iifayile.indlela_ibhayithi', 'jfs_open': 'imemori_Iifayile.Vula',
                'jfs_read': 'imemori_Iifayile.Funda', 'jfs_write': 'imemori_Iifayile.Bhala',
                'jfs_seek': 'imemori_Iifayile.옮기기', 'jfs_close': 'imemori_Iifayile.Vala',
@@ -58,7 +58,7 @@ def Phumeza():
         if isimboli_ixabiso.startswith('jstream_') or isimboli_ixabiso.startswith('jnet_') and isimboli_ixabiso not in ('jnet_put', 'jnet_get'):
             thumela_ngaphandle_itheyibhile[isimboli_ixabiso.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = thumela_ngaphandle_itheyibhile.pop(isimboli_ixabiso)
     예제들 = ['public final class umqulu { public static void lungisa() {']
-    for INDLELA in sorted((기준 / '예제').iterdir()):
+    for INDLELA in sorted((기준 / 'umzekelo').iterdir()):
         if INDLELA.is_file():
             예제들.append('명령해석기.imi_ndawonye_ifayile(%s, %s);' %
                 (json.dumps(INDLELA.name), json.dumps(INDLELA.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -68,7 +68,7 @@ def Phumeza():
         iklasi_indlela = Path(작업경로)
         ukwenza_umyalelo(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', iklasi_indlela, '-sourcepath', iklasi_indlela, '-d', iklasi_indlela] + sorted((기준 / 'UMTHOMBO').glob('*.java')) + [yakha_indlela / 'umqulu.java', yakha_indlela / '예제꾸러미.java'])
-        # iFayili·isiniki_myalelo·i_window 세션·통신과 Java 화면 합성 배열을 모두 수용한다.
+        # iFayili·isiniki_myalelo·i_window 세션·통신과 Java Iskrini 합성 배열을 모두 수용한다.
         isiniki_myalelo_ULUHLU = ['sh', 저장소 / 'compiler/미리번역.sh', '--entry', 'ikheneli.Phumeza', '--heap-words', '1048576', '-o', yakha_indlela / 'kernel-java.c']
         for isimboli_ixabiso, imethodi_ufako_nkcukacha in sorted(thumela_ngaphandle_itheyibhile.items()):
             isiniki_myalelo_ULUHLU += ['--export', isimboli_ixabiso + '=' + imethodi_ufako_nkcukacha]

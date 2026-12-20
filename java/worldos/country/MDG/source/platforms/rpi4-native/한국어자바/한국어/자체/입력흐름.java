@@ -15,8 +15,8 @@ public final class 입력흐름 {
         } catch (java.io.IOException Tsy_fetezana) { throw 예외변환.입출력(Tsy_fetezana); }
         catch (RuntimeException Tsy_fetezana) { throw 예외변환.실행(Tsy_fetezana); }
     }
-    public int Mamaky(byte[] 자료, int Alefaso, int 길이) throws 입출력예외 {
-        try { return 표준흐름.read(자료, Alefaso, 길이);
+    public int Mamaky(byte[] 자료, int Alefaso, int halavana) throws 입출력예외 {
+        try { return 표준흐름.read(자료, Alefaso, halavana);
         } catch (java.io.IOException Tsy_fetezana) { throw 예외변환.입출력(Tsy_fetezana); }
         catch (RuntimeException Tsy_fetezana) { throw 예외변환.실행(Tsy_fetezana); }
     }

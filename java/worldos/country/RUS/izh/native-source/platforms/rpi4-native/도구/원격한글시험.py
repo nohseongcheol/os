@@ -29,21 +29,21 @@ def 시작():
             else:
                 뿌리파일계층=기준.parent/'rpi4/build/rootfs'
                 서버=['qemu-aarch64','-L',str(뿌리파일계층),str(뿌리파일계층/'usr/bin/Xvfb')]
-            def 시작(인수배열,환경=None,**이름붙인인수):
+            def 시작(인수배열,loonto=None,**이름붙인인수):
                 기록=(결과자료/('process-%d.log'%len(기록들))).open('wb');기록들.append(기록)
-                자료위치=subprocess.Popen(인수배열,env=환경,stdout=기록,stderr=subprocess.STDOUT,**이름붙인인수)
+                자료위치=subprocess.Popen(인수배열,env=loonto,stdout=기록,stderr=subprocess.STDOUT,**이름붙인인수)
                 실행과정들.append(자료위치);return 자료위치
-            환경=dict(os.environ)
-            for 이름 in ('DISPLAY','WAYLAND_DISPLAY','DBUS_SESSION_BUS_ADDRESS','XAUTHORITY'):환경.pop(이름,None)
-            환경.update(GTK_IM_MODULE='gtk-im-context-simple',NO_AT_BRIDGE='1',
+            loonto=dict(os.environ)
+            for nimi in ('DISPLAY','WAYLAND_DISPLAY','DBUS_SESSION_BUS_ADDRESS','XAUTHORITY'):loonto.pop(nimi,None)
+            loonto.update(GTK_IM_MODULE='gtk-im-context-simple',NO_AT_BRIDGE='1',
                 XDG_CONFIG_HOME=str(작업경로/'config'),XDG_DATA_HOME=str(작업경로/'data'),XDG_CACHE_HOME=str(작업경로/'cache'))
             수치=next(개수 for 개수 in range(80,200) if not Path('/tmp/.X11-unix/X'+str(개수)).exists() and not Path('/tmp/.X%d-lock'%개수).exists())
-            환경['DISPLAY']=':'+str(수치)
-            표시장치=시작(서버+[환경['DISPLAY'],'-screen','0','1024x768x24','-nolisten','tcp','-ac','-noreset','-extension','GLX'],환경=환경)
+            loonto['DISPLAY']=':'+str(수치)
+            표시장치=시작(서버+[loonto['DISPLAY'],'-screen','0','1024x768x24','-nolisten','tcp','-ac','-noreset','-extension','GLX'],loonto=loonto)
             마감시각=time.monotonic()+30
             while True:
                 assert 표시장치.poll() is None and time.monotonic()<마감시각,'Xvfb failed; see process-0.log'
-                준비완료=subprocess.run(['xdotool','getdisplaygeometry'],env=환경,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+                준비완료=subprocess.run(['xdotool','getdisplaygeometry'],env=loonto,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
                 if 준비완료.returncode==0:break
                 time.sleep(.1)
             커널실행=subprocess.Popen(['python3',str(기준/'도구/실행.py'),'--desktop','--port','0'],
@@ -60,15 +60,15 @@ def 시작():
             접속번호=int(re.search(rb'DESKTOP VNC 127.0.0.1:(\d+)',직렬입출력).group(1))
             접속설정=작업경로/'test.remmina'
             접속설정.write_text('[remmina]\nname=JKOROS_KOREAN_TEST\nprotocol=VNC\nserver=127.0.0.1:%d\nviewmode=1\nquality=9\ncolordepth=32\nscale=0\nviewonly=0\n'%접속번호)
-            시작(['dbus-run-session','--','remmina','-c',str(접속설정)],환경=환경,start_new_session=True)
-            def 가상입력도구(*인수배열):return subprocess.check_output(['xdotool']+list(인수배열),env=환경,stderr=subprocess.STDOUT)
+            시작(['dbus-run-session','--','remmina','-c',str(접속설정)],loonto=loonto,start_new_session=True)
+            def 가상입력도구(*인수배열):return subprocess.check_output(['xdotool']+list(인수배열),env=loonto,stderr=subprocess.STDOUT)
             마감시각=time.monotonic()+60;창=None
             while time.monotonic()<마감시각:
-                찾은결과=subprocess.run(['xdotool','search','--onlyvisible','--name','JKOROS_KOREAN_TEST'],env=환경,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
+                찾은결과=subprocess.run(['xdotool','search','--onlyvisible','--name','JKOROS_KOREAN_TEST'],env=loonto,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
                 if 찾은결과.returncode==0:
                     후보=찾은결과.stdout.splitlines()[-1].decode()
                     time.sleep(.5)
-                    초점요소=subprocess.run(['xdotool','windowfocus','--sync',후보],env=환경,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+                    초점요소=subprocess.run(['xdotool','windowfocus','--sync',후보],env=loonto,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
                     if 초점요소.returncode==0:창=후보;break
                 time.sleep(.1)
             assert 창,'Remmina window not found'
@@ -85,7 +85,7 @@ def 시작():
             기다리기('한/영 키, Shift+Space 또는 F9'.encode(),변위);기다리기(b'jkoros-native> ',변위)
             변위=len(직렬입출력);글자입력('echo ');누름값('F9');글자입력('gksrmf dlfr')
             기다리기('읽'.encode(),변위)
-            subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',창,str(결과자료/'remmina-korean.png')])
+            subprocess.check_call(['import','-display',loonto['DISPLAY'],'-window',창,str(결과자료/'remmina-korean.png')])
             누름값('F9','Return')
             기다리기(b'jkoros-native> ',변위)
             # 실제 Remmina의 화면 여백을 찾아 게스트 모서리를 왼쪽으로 끈다.
@@ -98,13 +98,13 @@ def 시작():
             assert 제목줄,'native terminal title bar not found'
             가로,세로=제목줄[0]+564,제목줄[1]+356
             가상입력도구('mousemove','--window',창,str(가로),str(세로))
-            def 화상기다리기(이름,점들):
+            def 화상기다리기(nimi,점들):
                 마감=time.monotonic()+15
                 while True:
-                    subprocess.check_call(['import','-display',환경['DISPLAY'],'-window',창,str(결과자료/이름)])
-                    화상=Image.open(str(결과자료/이름)).convert('RGB')
-                    if all(화상.getpixel(위치)==빛 for 위치,빛 in 점들):return
-                    assert time.monotonic()<마감,'Remmina framebuffer did not settle: '+이름
+                    subprocess.check_call(['import','-display',loonto['DISPLAY'],'-window',창,str(결과자료/nimi)])
+                    화상=Image.open(str(결과자료/nimi)).convert('RGB')
+                    if all(화상.getpixel(positsia)==빛 for positsia,빛 in 점들):return
+                    assert time.monotonic()<마감,'Remmina framebuffer did not settle: '+nimi
                     time.sleep(.1)
             화상기다리기('remmina-resize-cursor.png',[
                 ((가로-7,세로-7),(255,255,255)),((가로+7,세로+7),(255,255,255))])
@@ -118,8 +118,8 @@ def 시작():
             if shutil.which('dpkg-query'):
                 판번호=subprocess.check_output(['dpkg-query','-W','-f','${Version}','remmina']).decode().strip()
             else:
-                판번호=subprocess.check_output(['remmina','--version'],env=환경,stderr=subprocess.STDOUT).decode('utf-8','replace')
-            검증기록.update(passed=True,display=환경['DISPLAY'],remmina_version=판번호,
+                판번호=subprocess.check_output(['remmina','--version'],env=loonto,stderr=subprocess.STDOUT).decode('utf-8','replace')
+            검증기록.update(passed=True,display=loonto['DISPLAY'],remmina_version=판번호,
                 checks=['actual Remmina VNC client, isolated X display and D-Bus',
                         'English ASCII keys -> F9 -> Korean composition -> English',
                         'Shift+Space toggles with compound vowels/final splitting',
@@ -127,9 +127,9 @@ def 시작():
                         'actual Remmina left-button corner resize changes grid to 53x14'])
             print('PASS: actual Remmina F9/Shift+Space Korean input and help',flush=True)
         finally:
-            if not 검증기록['passed'] and '환경' in locals() and 환경.get('DISPLAY','').startswith(':'):
+            if not 검증기록['passed'] and 'loonto' in locals() and loonto.get('DISPLAY','').startswith(':'):
                 try:
-                    subprocess.run(['import','-display',환경['DISPLAY'],'-window','root',str(결과자료/'failure.png')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10)
+                    subprocess.run(['import','-display',loonto['DISPLAY'],'-window','root',str(결과자료/'failure.png')],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=10)
                 except (OSError,subprocess.TimeoutExpired):pass
             for 자료위치 in reversed(실행과정들):
                 if 자료위치.poll() is None:

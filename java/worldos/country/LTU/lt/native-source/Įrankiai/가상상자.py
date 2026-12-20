@@ -19,9 +19,9 @@ class 실행오류(RuntimeError):
 
 
 def Vykdyti_apvalkalas_komanda(Argumentai):
-    환경 = dict(os.environ, LC_ALL='C')
+    Aplinka = dict(os.environ, LC_ALL='C')
     REZULTATAS = subprocess.run([str(VALUE) for VALUE in Argumentai], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                         env=환경, timeout=180)
+                         env=Aplinka, timeout=180)
     Turinys_VALUE = REZULTATAS.stdout.decode('utf-8', 'replace')
     if REZULTATAS.returncode:
         raise 실행오류('Komanda triktis_VALUE: ' + ' '.join(str(VALUE) for VALUE in Argumentai) + '\n' + Turinys_VALUE[-10000:])

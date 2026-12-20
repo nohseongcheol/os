@@ -60,8 +60,8 @@ static mp_obj_t 화면입력기다리기(void) { return mp_obj_new_int(결과검
 static MP_DEFINE_CONST_FUN_OBJ_0(화면기다림객체, 화면입력기다리기);
 static mp_obj_t საათი_მნიშვნელობა(void) { return mp_obj_new_int_from_uint(사용자호출(7, 0, 0, 0, 0, 0, 0)); }
 static MP_DEFINE_CONST_FUN_OBJ_0(საათი_ობიექტი, საათი_მნიშვნელობა);
-static mp_obj_t 전문열기(mp_obj_t 접속번호) {
-    int მონაცემები_პოზიცია = mp_obj_get_int(접속번호); if (მონაცემები_პოზიცია < 0 || მონაცემები_პოზიცია > 65535) mp_raise_OSError(MP_EINVAL);
+static mp_obj_t 전문열기(mp_obj_t პორტის_ნომერი) {
+    int მონაცემები_პოზიცია = mp_obj_get_int(პორტის_ნომერი); if (მონაცემები_პოზიცია < 0 || მონაცემები_პოზიცია > 65535) mp_raise_OSError(MP_EINVAL);
     intptr_t ფაილი_სახელური = 결과검사(사용자호출(32, AF_INET, SOCK_DGRAM, 0, 0, 0, 0));
     struct pk_sockaddr_in 첫째값 = {0}; 첫째값.sin_family = AF_INET; 첫째값.sin_port = pk_htons(მონაცემები_პოზიცია); 첫째값.sin_addr.s_addr = 0;
     intptr_t გაზომვა = 사용자호출(33, ფაილი_სახელური, (uintptr_t)&첫째값, sizeof(첫째값), 0, 0, 0);
@@ -69,8 +69,8 @@ static mp_obj_t 전문열기(mp_obj_t 접속번호) {
     return mp_obj_new_int(ფაილი_სახელური);
 }
 static MP_DEFINE_CONST_FUN_OBJ_1(전문열기객체, 전문열기);
-static mp_obj_t 전문전송(mp_obj_t ფაილი_სახელური, mp_obj_t 접속번호, mp_obj_t შიგთავსი_მნიშვნელობა) {
-    int მონაცემები_პოზიცია = mp_obj_get_int(접속번호); if (მონაცემები_პოზიცია < 1 || მონაცემები_პოზიცია > 65535) mp_raise_OSError(MP_EINVAL);
+static mp_obj_t 전문전송(mp_obj_t ფაილი_სახელური, mp_obj_t პორტის_ნომერი, mp_obj_t შიგთავსი_მნიშვნელობა) {
+    int მონაცემები_პოზიცია = mp_obj_get_int(პორტის_ნომერი); if (მონაცემები_პოზიცია < 1 || მონაცემები_პოზიცია > 65535) mp_raise_OSError(MP_EINVAL);
     mp_buffer_info_t მონაცემები; mp_get_buffer_raise(შიგთავსი_მნიშვნელობა, &მონაცემები, MP_BUFFER_READ);
     struct pk_sockaddr_in 첫째값 = {0}; 첫째값.sin_family = AF_INET; 첫째값.sin_port = pk_htons(მონაცემები_პოზიცია); 첫째값.sin_addr.s_addr = pk_htonl(0x7f000001);
     return mp_obj_new_int(결과검사(사용자호출(34, mp_obj_get_int(ფაილი_სახელური), (uintptr_t)მონაცემები.buf, მონაცემები.len, 0, (uintptr_t)&첫째값, sizeof(첫째값))));
@@ -93,9 +93,9 @@ static uint32_t 인터넷주소읽기(mp_obj_t მნიშვნელობა
 }
 static mp_obj_t 전문주소전송(size_t 항목수, const mp_obj_t *არგუმენტი_მასივი) {
     (void)항목수; uint32_t მისამართი=인터넷주소읽기(არგუმენტი_მასივი[1]);
-    int 접속번호=mp_obj_get_int(არგუმენტი_მასივი[2]);if(접속번호<1||접속번호>65535)mp_raise_OSError(MP_EINVAL);
+    int პორტის_ნომერი=mp_obj_get_int(არგუმენტი_მასივი[2]);if(პორტის_ნომერი<1||პორტის_ნომერი>65535)mp_raise_OSError(MP_EINVAL);
     mp_buffer_info_t მონაცემები;mp_get_buffer_raise(არგუმენტი_მასივი[3],&მონაცემები,MP_BUFFER_READ);
-    struct pk_sockaddr_in მიზანი={0};მიზანი.sin_family=AF_INET;მიზანი.sin_port=pk_htons(접속번호);მიზანი.sin_addr.s_addr=pk_htonl(მისამართი);
+    struct pk_sockaddr_in მიზანი={0};მიზანი.sin_family=AF_INET;მიზანი.sin_port=pk_htons(პორტის_ნომერი);მიზანი.sin_addr.s_addr=pk_htonl(მისამართი);
     return mp_obj_new_int(결과검사(사용자호출(34,mp_obj_get_int(არგუმენტი_მასივი[0]),(uintptr_t)მონაცემები.buf,მონაცემები.len,0,(uintptr_t)&მიზანი,sizeof(მიზანი))));
 }
 static MP_DEFINE_CONST_FUN_OBJ_VAR_BETWEEN(전문주소전송객체,4,4,전문주소전송);
@@ -113,9 +113,9 @@ static mp_obj_t გახსნა_ნაკადი(void) {
 }
 static MP_DEFINE_CONST_FUN_OBJ_0(흐름열기객체,გახსნა_ნაკადი);
 static mp_obj_t დაკავშირება_ნაკადი(mp_obj_t 종단,mp_obj_t მისამართი_ტექსტი,mp_obj_t ინდექსი) {
-    int 접속번호=mp_obj_get_int(ინდექსი); if(접속번호<1||접속번호>65535)mp_raise_OSError(MP_EINVAL);
+    int პორტის_ნომერი=mp_obj_get_int(ინდექსი); if(პორტის_ნომერი<1||პორტის_ნომერი>65535)mp_raise_OSError(MP_EINVAL);
     struct 인터넷통신주소 მისამართი={0}; მისამართი.მისამართი_ოჯახი=ინტერნეტი_ოჯახი;
-    მისამართი.접속번호=망차례짧은수(접속번호); მისამართი.ინტერნეტის_მისამართი.მისამართი_მნიშვნელობა=ქსელი_მთელი_რიცხვი(인터넷주소읽기(მისამართი_ტექსტი));
+    მისამართი.პორტის_ნომერი=망차례짧은수(პორტის_ნომერი); მისამართი.ინტერნეტის_მისამართი.მისამართი_მნიშვნელობა=ქსელი_მთელი_რიცხვი(인터넷주소읽기(მისამართი_ტექსტი));
     결과검사(사용자호출(37,mp_obj_get_int(종단),(uintptr_t)&მისამართი,sizeof(მისამართი),0,0,0));
     return mp_const_none;
 }

@@ -38,5 +38,364 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Yystellige",
+      "오류": "Fähler",
+      "크기": "Gressi",
+      "파일": "Bildli",
+      "도구": "Wärchzyyg",
+      "취소": "Abbräche",
+      "파일명": "Dateiname",
+      "값": "Wärt",
+      "글쇠판": "tastatur",
+      "길이": "Lengi",
+      "높이": "Höchi",
+      "밀리초": "Millisekunde",
+      "색": "Farbe",
+      "설명": "Bschryybig",
+      "암호": "Passwort",
+      "언어": "Sprach",
+      "이름": "Name",
+      "장치": "Gräät",
+      "접두": "Präfix",
+      "정수": "ganze_Zahl",
+      "초": "Sekunde",
+      "판번호": "Version",
+      "가운데": "Mitti",
+      "결과": "Ergebnis",
+      "나라": "Land",
+      "둘": "zwöi",
+      "뜻": "Bedütig",
+      "속도": "Gschwindikeit",
+      "시간": "Ziit",
+      "아이피": "IP_Adresse",
+      "체계": "Betriebssystem",
+      "하나": "eis",
+      "나눗셈": "Division",
+      "자바": "Java",
+      "파이썬": "Python",
+      "test_언어": "test_Sprach",
+      "계속": "Witterscht",
+      "내려받기": "Rùnterlàde",
+      "닫기": "Zümàche",
+      "성공": "Erfolig",
+      "저장": "Speichere"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "가운데": [
+      "Mitti",
+      "wikt-native/Alemannic German"
+    ],
+    "값": [
+      "Wärt",
+      "mw/redirect-value"
+    ],
+    "결과": [
+      "Ergebnis",
+      "wikt-native/Alemannic German"
+    ],
+    "계속": [
+      "Witterscht",
+      "commonvoice/gsw/pages/contribute/common.ftl#continue"
+    ],
+    "글쇠판": [
+      "tastatur",
+      "wd/Q250"
+    ],
+    "길이": [
+      "Lengi",
+      "wd/P2043"
+    ],
+    "나눗셈": [
+      "Division",
+      "wikt-fr/40102092/2"
+    ],
+    "나라": [
+      "Land",
+      "wikt-native/Alemannic German",
+      {
+        "entry_language": "Alemannic German",
+        "form": "lant",
+        "language": "gmh",
+        "relation": "inherited"
+      }
+    ],
+    "내려받기": [
+      "Rùnterlàde",
+      "commonvoice/gsw/pages/datasets.ftl#download"
+    ],
+    "높이": [
+      "Höchi",
+      "wd/P2048"
+    ],
+    "닫기": [
+      "Zümàche",
+      "commonvoice/gsw/pages/profile/info.ftl#profile-close"
+    ],
+    "도구": [
+      "Wärchzyyg",
+      "mw/toolbox"
+    ],
+    "둘": [
+      "zwöi",
+      "wikt-native/Alemannic German",
+      {
+        "entry_language": "Alemannic German",
+        "form": "zwei",
+        "language": "gmh",
+        "relation": "inherited"
+      }
+    ],
+    "뜻": [
+      "Bedütig",
+      "wikt-native/Alemannic German"
+    ],
+    "밀리초": [
+      "Millisekunde",
+      "cldr/duration-millisecond"
+    ],
+    "색": [
+      "Farbe",
+      "wd/Q1075"
+    ],
+    "설명": [
+      "Bschryybig",
+      "mw/listfiles_description"
+    ],
+    "성공": [
+      "Erfolig",
+      "commonvoice/gsw/pages/contribute/common.ftl#success"
+    ],
+    "속도": [
+      "Gschwindikeit",
+      "plm/28602793/gsw-000"
+    ],
+    "시간": [
+      "Ziit",
+      "plm/27951667/gsw-000",
+      {
+        "entry_language_code": "gsw",
+        "form": "zīt",
+        "language": "gmh",
+        "relation": "inherited"
+      }
+    ],
+    "아이피": [
+      "IP-Adresse",
+      "plm/28077299/gsw-000"
+    ],
+    "암호": [
+      "Passwort",
+      "mw/userlogin-yourpassword"
+    ],
+    "언어": [
+      "Sprach",
+      "mw/pagelang-language"
+    ],
+    "이름": [
+      "Name",
+      "wd/Q82799",
+      {
+        "entry_language": "Alemannic German",
+        "form": "namo",
+        "language": "goh",
+        "relation": "inherited"
+      }
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "장치": [
+      "Gräät",
+      "wikt/device"
+    ],
+    "저장": [
+      "Speichere",
+      "commonvoice/gsw/pages/profile/info.ftl#profile-form-submit-save"
+    ],
+    "접두": [
+      "Präfix",
+      "mw/interwiki-prefix-label"
+    ],
+    "정수": [
+      "ganze Zahl",
+      "wd/Q12503"
+    ],
+    "체계": [
+      "Betriebssystem",
+      "plm/1249164/gsw-000"
+    ],
+    "초": [
+      "Sekunde",
+      "cldr/duration-second"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "파일명": [
+      "Dateiname",
+      "mw/upload-form-label-usage-filename"
+    ],
+    "판번호": [
+      "Version",
+      "mw/version-software-version"
+    ],
+    "하나": [
+      "eis",
+      "wikt-native/Alemannic German"
+    ]
+  },
+  "dictionary_sources": {
+    "wikt-native/Alemannic German/Mitti": {
+      "url": "https://en.wiktionary.org/wiki/Mitti#Alemannic_German",
+      "language": "gsw"
+    },
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Alemannic German/Ergebnis": {
+      "url": "https://en.wiktionary.org/wiki/Ergebnis#Alemannic_German",
+      "language": "gsw"
+    },
+    "commonvoice/gsw/pages/contribute/common.ftl#continue": {
+      "key": "continue",
+      "english": "Continue",
+      "korean": "계속",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/gsw/pages/contribute/common.ftl"
+    },
+    "wd/Q250": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q250.json",
+      "revision": 2582093251
+    },
+    "wd/P2043": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2043.json",
+      "revision": 2581058780
+    },
+    "wikt-fr/40102092/2": {
+      "entry": "division",
+      "role": "나눗셈",
+      "translation_section": 2,
+      "url": "https://fr.wiktionary.org/w/index.php?oldid=40102092"
+    },
+    "wikt-native/Alemannic German/Land": {
+      "url": "https://en.wiktionary.org/wiki/Land#Alemannic_German",
+      "language": "gsw"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "commonvoice/gsw/pages/datasets.ftl#download": {
+      "key": "download",
+      "english": "Download",
+      "korean": "다운로드",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/gsw/pages/datasets.ftl"
+    },
+    "wd/P2048": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/P2048.json",
+      "revision": 2581058732
+    },
+    "commonvoice/gsw/pages/profile/info.ftl#profile-close": {
+      "key": "profile-close",
+      "english": "Close",
+      "korean": "닫기",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/gsw/pages/profile/info.ftl"
+    },
+    "wikt-native/Alemannic German/zwöi": {
+      "url": "https://en.wiktionary.org/wiki/zw%C3%B6i#Alemannic_German",
+      "language": "gsw"
+    },
+    "wikt-native/Alemannic German/Bedütig": {
+      "url": "https://en.wiktionary.org/wiki/Bed%C3%BCtig#Alemannic_German",
+      "language": "gsw"
+    },
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wd/Q1075": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q1075.json",
+      "revision": 2578743782
+    },
+    "commonvoice/gsw/pages/contribute/common.ftl#success": {
+      "key": "success",
+      "english": "Success",
+      "korean": "성공",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/gsw/pages/contribute/common.ftl"
+    },
+    "plm": {
+      "revision": "0422f0e60f39a5ed9306ee637555789fdc5b5837",
+      "url": "https://huggingface.co/datasets/cointegrated/panlex-meanings/tree/0422f0e60f39a5ed9306ee637555789fdc5b5837"
+    },
+    "wd/Q82799": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q82799.json",
+      "revision": 2581933565
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt/device": {
+      "url": "https://en.wiktionary.org/wiki/device#English"
+    },
+    "commonvoice/gsw/pages/profile/info.ftl#profile-form-submit-save": {
+      "key": "profile-form-submit-save",
+      "english": "Save",
+      "korean": "저장",
+      "url": "https://github.com/common-voice/common-voice/blob/d15442953b85ff96132351786332eaa4b6b75f49/web/locales/common-voice/gsw/pages/profile/info.ftl"
+    },
+    "wd/Q12503": {
+      "url": "https://www.wikidata.org/wiki/Special:EntityData/Q12503.json",
+      "revision": 2582070103
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt-native/Alemannic German/eis": {
+      "url": "https://en.wiktionary.org/wiki/eis#Alemannic_German",
+      "language": "gsw"
+    }
+  },
+  "test_names": {
+    "test_언어": {
+      "identifier": "test_Sprach",
+      "subject_role": "언어",
+      "attestation": [
+        "Sprach",
+        "mw/pagelang-language"
+      ],
+      "sources": {
+        "mw": {
+          "release": "1.44.0",
+          "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+        }
+      }
+    }
   }
 }

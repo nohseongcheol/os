@@ -25,9 +25,9 @@ def Diriša():
             phethagatša_taelo('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=결과자료/'Stream_boleng.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/Stream_boleng.c'),'-o',str(실행파일)])
-        phethagatša_taelo('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        phethagatša_taelo('korean-python',기준/'예제/한글코딩/인사.py',['--include',str(기준/'예제/한글코딩/한국어.py')],'안녕하세요 누리')
-        phethagatša_taelo('guest-korean-javac',기준/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        phethagatša_taelo('c-stream-queues',실행파일,[],'C posix-kor 연결형 Poledišano PASS')
+        phethagatša_taelo('korean-python',기준/'Mohlala/한글코딩/인사.py',['--include',str(기준/'Mohlala/한글코딩/한국어.py')],'안녕하세요 누리')
+        phethagatša_taelo('guest-korean-javac',기준/'Mohlala/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         tiišetšo_pego['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(결과자료/'report.json').write_text(json.dumps(tiišetšo_pego,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':Diriša()

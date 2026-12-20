@@ -4,7 +4,7 @@
 
 자체 ARM64 판의 `ipconfig`/`ip`, `ping`, `ps`/`top`, `free`/`df`, `poweroff`와 한국어 명령은 [네트워크·ऑपरेटिंग_प्रणाली_मोल आदेश README_eb81d7d9](platforms/rpi4-native/네트워크와체계명령.md)를 참고한다. 새 커널을 부팅한 फाटीं_मोल `help system`으로 볼 수 있다.
 
-Raspberry Pi 4 **자체 Java ARM64 कर्नेल_मोल**은 [자체 Pi4 README_eb81d7d9](platforms/rpi4-native/README_eb81d7d9.md)에 있다. Linux 없이 부팅하며 GUI टर्मिनल·vi, 자체 JVM의 Swing 일부 API, TCP/UDP·FTP, 게스트 TinyCC·MicroPython, C/C++의 posix-kor 호출을 제공한다. [한국어 Java 통신·예외 API](platforms/rpi4-native/한국어자바/README_eb81d7d9.md)와 [한국어 स्त्रोत_ट्री 명명](platforms/rpi4-native/명명/README_eb81d7d9.md)을 지원한다. [자체 SSH·VNC 및 GENET 드라이버](platforms/rpi4-native/외부접속안내.md)를 포함하며, 네트워크는 QEMU의 UART SLIP 경로로 검증했다. प्रत्यक्ष_डेटा Pi 4 GENET 동작은 미검증이고, USB 입력·영속 저장과 전체 OpenJDK·Swing은 아직 तेंको_मोल क्लिप 밖이다.
+Raspberry Pi 4 **자체 Java ARM64 कर्नेल_मोल**은 [자체 Pi4 README_eb81d7d9](platforms/rpi4-native/README_eb81d7d9.md)에 있다. Linux 없이 부팅하며 GUI टर्मिनल·vi, 자체 JVM의 Swing 일부 API, TCP/UDP·FTP, 게스트 TinyCC·MicroPython, C/C++의 posix-kor 호출을 제공한다. [한국어 Java दळणवळण·예외 API](platforms/rpi4-native/한국어자바/README_eb81d7d9.md)와 [한국어 स्त्रोत_ट्री 명명](platforms/rpi4-native/명명/README_eb81d7d9.md)을 지원한다. [자체 SSH·VNC 및 GENET 드라이버](platforms/rpi4-native/외부접속안내.md)를 포함하며, 네트워크는 QEMU의 UART SLIP 경로로 검증했다. प्रत्यक्ष_डेटा Pi 4 GENET 동작은 미검증이고, USB आदान·영속 저장과 전체 OpenJDK·Swing은 아직 तेंको_मोल क्लिप 밖이다.
 
 Raspberry Pi 4용 Linux·OpenJDK 실행판과 उपेगकर्तो 환경 हालोवचें_मोल 기능은 [라즈베리파이 실행판](platforms/rpi4/README.md)에 있다. प्रत्यक्ष_डेटा ARM64 JDK/JRE와 시스템·उपेगकर्तो दाळचे_IMAGE दाळचे_प्रणाली 경로를 제공한다. 기존 자체 x86 커널과는 별도 पाळो_दिवचो_आदेश 기반이다. 일반 Java `.class`/JAR의 पाळो_दिवचो_आदेश फायल 생성은 [OpenJDK पाळो_दिवचो_आदेश फायल](compiler/OpenJDK-실행파일.md), 한국어 API는 [한국어 Java लायब्ररी](한국어자바/README_eb81d7d9.md)를 참고한다.
 
@@ -12,15 +12,15 @@ Raspberry Pi 4용 Linux·OpenJDK 실행판과 उपेगकर्तो 환경
 
 ## 현재 구현
 
-아래 목록은 기존 `लिगसी_स्त्रोत/`의 JVM 관리 커널에 대한 것이다. प्रत्यक्ष_डेटा 네이티브 커널의 범위는 `os/README_eb81d7d9.md`에서 별도로 설명한다.
+तळ 목록은 기존 `लिगसी_स्त्रोत/`의 JVM 관리 커널에 대한 것이다. प्रत्यक्ष_डेटा 네이티브 커널의 범위는 `os/README_eb81d7d9.md`에서 별도로 설명한다.
 
 - आंखचें_मोल 할당과 해제를 지원하는 기억공간 वेवस्थापक_मोल
 - नामो 공간, पान_मोल कनॅक्ट, बरोवचें 시 इन्सटन्स_मोल(COW)
 - प्रक्रिया_मोल वळखुपी_मोल, तयार_करचें_9ce364fc 대기열, fork/wait स्थिती_मोल_e10195a1
 - 과정별 फायल 서술자, open/read/seek/dup/close
 - ELF32 식별 및 विभाग_मोल 검사
-- 키보드·마우스 입력 प्रसंग 대기열
-- 직렬 단말과 네이티브 हार्डवॅर_मोल 경계
+- 키보드·마우스 आदान प्रसंग 대기열
+- 직렬 단말과 네이티브 हार्डवॅर_मोल शीम
 - 관리 कर्नेल_मोल 전체 자동 시험
 
 세부 대응 범위와 아직 필요한 네이티브 연결은 [기능 대응표](문서/기능대응.md)에 기록한다.
@@ -31,21 +31,21 @@ Raspberry Pi 4용 Linux·OpenJDK 실행판과 उपेगकर्तो 환경
 
 ```sh
 cd /home/user/jkoros
-make                 # 네이티브 계산 예제 + Java कर्नेल_मोल ELF
+make                 # 네이티브 계산 देख + Java कर्नेल_मोल ELF
 make iso             # os/build/kernel.iso
-make run             # QEMU 직렬 단말; help 입력 (종료는 Ctrl+A, X)
+make run             # QEMU 직렬 단말; help आदान (종료는 Ctrl+A, X)
 make run-gui         # ISO를 QEMU 화면/PS2 키보드로 पाळो_दिवचो_आदेश
 make vbox            # 전용 VirtualBox VM 자동 तयार_करचें·पाळो_दिवचो_आदेश (GUI)
 make vbox-status     # VirtualBox स्थिती_मोल_e10195a1·ISO·직렬 LOG_नोंद पाथ पुनर्तपासणी_करची
 make test-vbox       # VirtualBox एप्लिकेशन_ऍप्लिकेशन_ड्रॉवर स्थिती_मोल_e10195a1 प्रक्रिया_मोल_प्रवेश 시험 (प्रत्यक्ष_डेटा VM बदलचें_मोल 없음)
-make test            # 컴파일러 시험 + ELF/ISO 부팅 및 आदेश 입력 시험
+make test            # 컴파일러 시험 + ELF/ISO 부팅 및 आदेश आदान 시험
 make apps            # 독립 उपेगकर्तो ELF एप्लिकेशन_f5044b9b दाळचे_प्रणाली
 make test-network    # उपेगकर्तो मोड_मोल·UDP 왕복·मेमरी_डेटा राखचें_मोल 시험
 make test-java       # 게스트 javac/JVM + OpenJDK 양방향 교차 पाळो_दिवचो_आदेश 시험
 make posix-kor       # 한국어 C 헤더와 प्रत्यक्ष_डेटा कर्नेल_मोल 호출 लायब्ररी
 make test-posix      # फायल/UDP/Store_मोल/Java फायल I_O 시험
 make -C os run-store # 전용 Store_मोल 매체로 QEMU 부팅
-make legacy-test     # 아래 기존 JVM 관리 커널의 47개 시험
+make legacy-test     # तळ 기존 JVM 관리 커널의 47개 시험
 ```
 
 `compiler/`는 호스트의 `javac`를 문법·TYPE_मोल 검사 전단으로 사용하고 자체 바이트코드→x86 변환기로 ELF32 기계어를 만든다. 빌드할 때는 JDK가 필요하지만 생성된 커널과 ELF는 외부 JVM 없이 실행된다. 전체 Java, ऑब्जॅक्ट_मोल 모델, 표준 라이브러리와 기존 관리 कर्नेल_मोल 전체의 AOT 변환은 아직 지원하지 않는다. 자세한 तेंको_मोल 문법과 명령은 [컴파일러 README_eb81d7d9](compiler/README_eb81d7d9.md), प्रत्यक्ष_डेटा 부팅 기능과 한계는 [네이티브 ऑपरेटिंग_प्रणाली README_eb81d7d9](os/README_eb81d7d9.md)를 참고한다.

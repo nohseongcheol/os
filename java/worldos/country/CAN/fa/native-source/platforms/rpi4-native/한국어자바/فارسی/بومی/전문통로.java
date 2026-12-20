@@ -5,7 +5,7 @@ package فارسی.بومی;
 public final class 전문통로 {
     private final java.net.DatagramSocket 표준종단;
     private 전문통로(int شماره_درگاه) throws ورودی_خروجی_استثنا {
-        try { 표준종단 = 통신.باز_کردن(شماره_درگاه);
+        try { 표준종단 = ارتباط.باز_کردن(شماره_درگاه);
         } catch (java.io.IOException خطا) { throw 예외변환.ورودی_خروجی(خطا); }
         catch (RuntimeException خطا) { throw 예외변환.اجرا_فرمان(خطا); }
     }
@@ -15,21 +15,21 @@ public final class 전문통로 {
         catch (RuntimeException خطا) { throw 예외변환.اجرا_فرمان(خطا); }
     }
     public void ارسال(String آدرس, int شماره_درگاه, String داده_ها) throws ورودی_خروجی_استثنا {
-        try { 통신.ارسال(표준종단, آدرس, شماره_درگاه, داده_ها);
+        try { ارتباط.ارسال(표준종단, آدرس, شماره_درگاه, داده_ها);
         } catch (java.io.IOException خطا) { throw 예외변환.ورودی_خروجی(خطا); }
         catch (RuntimeException خطا) { throw 예외변환.اجرا_فرمان(خطا); }
     }
     public String 받기() throws ورودی_خروجی_استثنا {
-        try { return 통신.받기(표준종단);
+        try { return ارتباط.받기(표준종단);
         } catch (java.io.IOException خطا) { throw 예외변환.ورودی_خروجی(خطا); }
         catch (RuntimeException خطا) { throw 예외변환.اجرا_فرمان(خطا); }
     }
     public void پایان_مهلت_زمانی(int 밀리초) throws ورودی_خروجی_استثنا {
-        try { 통신.پایان_مهلت_زمانی(표준종단, 밀리초);
+        try { ارتباط.پایان_مهلت_زمانی(표준종단, 밀리초);
         } catch (java.io.IOException خطا) { throw 예외변환.ورودی_خروجی(خطا); }
         catch (RuntimeException خطا) { throw 예외변환.اجرا_فرمان(خطا); }
     }
     public int شماره_درگاه() { return 표준종단.getLocalPort(); }
     public boolean 닫힘() { return 표준종단.isClosed(); }
-    public void بستن() { 통신.بستن(표준종단); }
+    public void بستن() { ارتباط.بستن(표준종단); }
 }

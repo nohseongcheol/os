@@ -9,7 +9,7 @@ import java.util.regex.*;
 /** Java Kurs_värde 파일에서 독립 ARM64 커널용 C 원문을 만든다. värd JDK에서 실행한다. */
 public final class 기계어미리번역 {
     static final class Översättning_fel extends RuntimeException {
-        Översättning_fel(String 설명) { super(설명); }
+        Översättning_fel(String Beskrivning) { super(Beskrivning); }
     }
     static final class data_Läsare {
         final byte[] data;
@@ -242,9 +242,9 @@ public final class 기계어미리번역 {
                 while (kommando_data.position % 4 != 0) kommando_data.läsa_byte();
                 int standardvärde = kommando_data.läsa_HELTAL(); utmatningsposition.add("a = POP();");
                 if (kommando == 170) {
-                    int 아래 = kommando_data.läsa_HELTAL(), 위 = kommando_data.läsa_HELTAL(); long objekt_ANTAL = (long)위 - 아래 + 1;
+                    int Underkant = kommando_data.läsa_HELTAL(), Överkant = kommando_data.läsa_HELTAL(); long objekt_ANTAL = (long)Överkant - Underkant + 1;
                     if (objekt_ANTAL < 1 || objekt_ANTAL > (kommando_data.data.length - kommando_data.position) / 4) throw new Översättning_fel("switch klipp fel");
-                    for (long värde = 아래; värde <= 위; värde++) 분기넣기(utmatningsposition, gren_ange, position, kommando_data.läsa_HELTAL(), "(int32_t)a == (" + värde + ")");
+                    for (long värde = Underkant; värde <= Överkant; värde++) 분기넣기(utmatningsposition, gren_ange, position, kommando_data.läsa_HELTAL(), "(int32_t)a == (" + värde + ")");
                 } else {
                     int objekt_ANTAL = kommando_data.läsa_HELTAL(), framåtvänd_data = 0;
                     if (objekt_ANTAL < 0 || objekt_ANTAL > (kommando_data.data.length - kommando_data.position) / 8) throw new Översättning_fel("switch Storlek fel");
@@ -349,18 +349,18 @@ public final class 기계어미리번역 {
         Pattern segment_uttryck = Pattern.compile("//[^\\n]*|/\\*[\\s\\S]*?\\*/|\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'|\\b[A-Za-z_]\\w*\\b");
         Matcher 찾개 = segment_uttryck.matcher(källfil); StringBuffer RESULTAT = new StringBuffer();
         while (찾개.find()) {
-            String Namn = 찾개.group(), 새이름 = Namn;
+            String Namn = 찾개.group(), Nytt_namn = Namn;
             if (!Namn.startsWith("//") && !Namn.startsWith("/*") && !Namn.startsWith("\"") && !Namn.startsWith("'") && !공개이름.contains(Namn)) {
-                새이름 = namn_tabell.getOrDefault(Namn, Namn);
-                if (Namn.matches("a[0-9]+")) 새이름 = "argument" + Namn.substring(1);
-                if (Namn.matches("b[0-9]+")) 새이름 = "gren" + Namn.substring(1);
+                Nytt_namn = namn_tabell.getOrDefault(Namn, Namn);
+                if (Namn.matches("a[0-9]+")) Nytt_namn = "argument" + Namn.substring(1);
+                if (Namn.matches("b[0-9]+")) Nytt_namn = "gren" + Namn.substring(1);
                 if (범용표기) {
                     StringBuilder notation_värde = new StringBuilder();
-                    for (char tecken_värde : 새이름.toCharArray()) notation_värde.append(tecken_värde < 128 ? Character.toString(tecken_värde) : String.format(Locale.ROOT, "\\u%04x", (int)tecken_värde));
-                    새이름 = notation_värde.toString();
+                    for (char tecken_värde : Nytt_namn.toCharArray()) notation_värde.append(tecken_värde < 128 ? Character.toString(tecken_värde) : String.format(Locale.ROOT, "\\u%04x", (int)tecken_värde));
+                    Nytt_namn = notation_värde.toString();
                 }
             }
-            찾개.appendReplacement(RESULTAT, Matcher.quoteReplacement(새이름));
+            찾개.appendReplacement(RESULTAT, Matcher.quoteReplacement(Nytt_namn));
         }
         찾개.appendTail(RESULTAT); return RESULTAT.toString();
     }
@@ -419,11 +419,11 @@ public final class 기계어미리번역 {
             } else if (kommando == 170 || kommando == 171) {
                 while (kommando_data.position % 4 != 0) kommando_data.läsa_byte();
                 int standardvärde = position + kommando_data.läsa_HELTAL(); gren_ange.add(standardvärde); inmatningsrad.add("popl %eax");
-                int objekt_ANTAL, 아래 = 0;
-                if (kommando == 170) { 아래 = kommando_data.läsa_HELTAL(); int 위 = kommando_data.läsa_HELTAL(); long längd_värde = (long)위 - 아래 + 1; if (längd_värde < 1 || längd_värde > (kommando_data.data.length - kommando_data.position) / 4) throw new Översättning_fel("switch klipp fel"); objekt_ANTAL = (int)längd_värde; }
+                int objekt_ANTAL, Underkant = 0;
+                if (kommando == 170) { Underkant = kommando_data.läsa_HELTAL(); int Överkant = kommando_data.läsa_HELTAL(); long längd_värde = (long)Överkant - Underkant + 1; if (längd_värde < 1 || längd_värde > (kommando_data.data.length - kommando_data.position) / 4) throw new Översättning_fel("switch klipp fel"); objekt_ANTAL = (int)längd_värde; }
                 else { objekt_ANTAL = kommando_data.läsa_HELTAL(); if (objekt_ANTAL < 0 || objekt_ANTAL > (kommando_data.data.length - kommando_data.position) / 8) throw new Översättning_fel("switch Storlek fel"); }
                 for (int 순번 = 0; 순번 < objekt_ANTAL; 순번++) {
-                    int värde = kommando == 170 ? 아래 + 순번 : kommando_data.läsa_HELTAL(), mål_värde = position + kommando_data.läsa_HELTAL(); gren_ange.add(mål_värde);
+                    int värde = kommando == 170 ? Underkant + 순번 : kommando_data.läsa_HELTAL(), mål_värde = position + kommando_data.läsa_HELTAL(); gren_ange.add(mål_värde);
                     Collections.addAll(inmatningsrad,"cmpl $" + värde + ", %eax","je " + markör_värde + "_b" + mål_värde);
                 }
                 inmatningsrad.add("jmp " + markör_värde + "_b" + standardvärde);
@@ -524,7 +524,7 @@ public final class 기계어미리번역 {
             List<String> Anslut = new ArrayList<>(Arrays.asList("ld","-m","elf_i386"));
             if (mål.equals("kernel")) Anslut.add("-r");
             else {
-                köra_verktyg(Arrays.asList("as","--32","-o",임시.resolve("start.o").toString(),verktyg_placera.resolve(mål.equals("user") ? "START_användare_app.s" : "리눅스시작.s").toString()));
+                köra_verktyg(Arrays.asList("as","--32","-o",임시.resolve("start.o").toString(),verktyg_placera.resolve(mål.equals("user") ? "START_användare_app.s" : "StartpunktFörLinuxprocess.s").toString()));
                 Collections.addAll(Anslut,"-e","_start",임시.resolve("start.o").toString());
                 if (mål.equals("user")) Collections.addAll(Anslut,"-T",verktyg_placera.resolve("användare_Länk_Layout.ld").toString());
             }

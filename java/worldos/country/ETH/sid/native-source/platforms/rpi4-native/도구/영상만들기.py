@@ -15,18 +15,18 @@ from COSL배포 import 묶기
 
 
 def 해시계산(경로):
-    값 = hashlib.sha256()
+    Hornyo = hashlib.sha256()
     with 경로.open('rb') as 파일항목:
-        for 자료덩이 in iter(lambda: 파일항목.read(1024 * 1024), b''): 값.update(자료덩이)
-    return 값.hexdigest()
+        for 자료덩이 in iter(lambda: 파일항목.read(1024 * 1024), b''): Hornyo.update(자료덩이)
+    return Hornyo.hexdigest()
 
 
 def 시작():
     해석기 = argparse.ArgumentParser(description=__doc__)
-    해석기.add_argument('--resolution', choices=('640x480', '1280x720', '1920x1080'), default='640x480', help='SD 부팅 HDMI/프레임버퍼 크기')
-    해상도 = 해석기.parse_args().resolution
-    너비, 높이 = map(int, 해상도.split('x'))
-    화면무리, 화면방식 = {'640x480': (2, 4), '1280x720': (1, 4), '1920x1080': (1, 16)}[해상도]
+    해석기.add_argument('--resolution', choices=('640x480', '1280x720', '1920x1080'), default='640x480', help='SD 부팅 HDMI/프레임버퍼 Bikka')
+    Balkimma = 해석기.parse_args().resolution
+    Baqqo, Hojja = map(int, Balkimma.split('x'))
+    화면무리, 화면방식 = {'640x480': (2, 4), '1280x720': (1, 4), '1920x1080': (1, 16)}[Balkimma]
     기초제어프로그램 = 기준 / 'vendor/pi4-firmware.tar.gz'
     예상결과 = 기초제어프로그램.with_name(기초제어프로그램.name + '.sha256')
     이용허락파일 = 기준 / 'vendor/LICENCE.broadcom'
@@ -35,7 +35,7 @@ def 시작():
     if 해시계산(기초제어프로그램) != 예상결과.read_text().split()[0]:
         raise SystemExit('펌웨어 묶음 SHA256 불일치')
     if not 이용허락파일.is_file():
-        raise SystemExit('부팅 펌웨어 라이선스 파일 없음: ' + str(이용허락파일))
+        raise SystemExit('부팅 펌웨어 라이선스 Fayle 없음: ' + str(이용허락파일))
     배포경로 = 기준 / 'dist'
     배포경로.mkdir(exist_ok=True)
     재연결꾸러미 = 묶기()
@@ -47,22 +47,22 @@ def 시작():
         (부팅경로 / 'overlays').mkdir(parents=True)
         파일목록 = ['start4.elf', 'fixup4.dat', 'bcm2711-rpi-4-b.dtb', 'overlays/disable-bt.dtbo']
         with tarfile.open(str(기초제어프로그램)) as 압축꾸러미:
-            for 이름 in 파일목록:
-                구성원 = 압축꾸러미.getmember('./' + 이름)
-                if not 구성원.isfile(): raise SystemExit('펌웨어에 일반 파일이 아님: ' + 이름)
-                with 압축꾸러미.extractfile(구성원) as 원본주소, (부팅경로 / 이름).open('wb') as 목적위치:
+            for suʼma in 파일목록:
+                구성원 = 압축꾸러미.getmember('./' + suʼma)
+                if not 구성원.isfile(): raise SystemExit('펌웨어에 일반 파일이 아님: ' + suʼma)
+                with 압축꾸러미.extractfile(구성원) as 원본주소, (부팅경로 / suʼma).open('wb') as 목적위치:
                     shutil.copyfileobj(원본주소, 목적위치)
         shutil.copyfile(str(기준 / 'build/kernel8.img'), str(부팅경로 / 'kernel8.img'))
-        설정 = (기준 / '부팅/config.txt').read_text()
-        설정 = 설정.replace('hdmi_group=2', 'hdmi_group=' + str(화면무리)).replace('hdmi_mode=4', 'hdmi_mode=' + str(화면방식))
-        설정 = 설정.replace('framebuffer_width=640', 'framebuffer_width=' + str(너비)).replace('framebuffer_height=480', 'framebuffer_height=' + str(높이))
-        (부팅경로 / 'config.txt').write_text(설정)
+        Darguwa = (기준 / '부팅/config.txt').read_text()
+        Darguwa = Darguwa.replace('hdmi_group=2', 'hdmi_group=' + str(화면무리)).replace('hdmi_mode=4', 'hdmi_mode=' + str(화면방식))
+        Darguwa = Darguwa.replace('framebuffer_width=640', 'framebuffer_width=' + str(Baqqo)).replace('framebuffer_height=480', 'framebuffer_height=' + str(Hojja))
+        (부팅경로 / 'config.txt').write_text(Darguwa)
         shutil.copyfile(str(이용허락파일), str(부팅경로 / 'LICENCE.broadcom'))
         shutil.copyfile(str(기준 / 'vendor/LICENSE.micropython'), str(부팅경로 / 'LICENSE.micropython'))
-        for 이름 in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
-            shutil.copyfile(str(기준.parents[1] / 이름), str(부팅경로 / 이름))
+        for suʼma in ('LICENSE', 'THIRD_PARTY_NOTICES.md'):
+            shutil.copyfile(str(기준.parents[1] / suʼma), str(부팅경로 / suʼma))
         shutil.copyfile(str(재연결꾸러미), str(부팅경로 / 재연결꾸러미.name))
-        for 원본자료, 이름 in ((기준/'vendor/lwip/COPYING','LICENSE.lwip'),
+        for 원본자료, suʼma in ((기준/'vendor/lwip/COPYING','LICENSE.lwip'),
                              (기준/'vendor/libassh/COPYING','LICENSE.libassh'),
                              (기준/'vendor/bearssl/LICENSE.txt','LICENSE.bearssl'),
                              (기준/'vendor/LICENSE.genet','LICENSE.genet'),
@@ -70,9 +70,9 @@ def 시작():
                              (기준/'vendor/uzlib/uzlib.h','LICENSE.uzlib'),
                              (기준/'vendor/LICENSE.libgcc-runtime','LICENSE.libgcc-runtime'),
                              (기준/'vendor/LICENSE.gcc-gpl3','LICENSE.gcc-gpl3')):
-            shutil.copyfile(str(원본자료), str(부팅경로/이름))
-        for 이름 in ('LICENSE.fonts-noto-cjk', 'LICENSE.fonts-dejavu-core', 'terminal-font.json'):
-            shutil.copyfile(str(기준 / 'vendor' / 이름), str(부팅경로 / 이름))
+            shutil.copyfile(str(원본자료), str(부팅경로/suʼma))
+        for suʼma in ('LICENSE.fonts-noto-cjk', 'LICENSE.fonts-dejavu-core', 'terminal-font.json'):
+            shutil.copyfile(str(기준 / 'vendor' / suʼma), str(부팅경로 / suʼma))
         (부팅경로 / 'README.txt').write_text('JKOROS own Java AOT kernel for Raspberry Pi 4.\n'
             'COSL commercial terms apply to author-owned code; third-party terms take precedence.\n'
             'LGPL libassh/TinyCC sources and relink material: jkoros-native-relink.tar.gz (included).\n'
@@ -120,7 +120,7 @@ def 시작():
                     'gui': 'four resizable terminal windows and native Swing subset peers',
                     'terminal_resize': 'hover corner; hold left mouse button and drag; live shell/vi grid',
                     'java_gui_example': '/example/java/창예제.java; run: java 창예제',
-                    'framebuffer_resolution': [너비, 높이], 'framebuffer_format': 'RGB32',
+                    'framebuffer_resolution': [Baqqo, Hojja], 'framebuffer_format': 'RGB32',
                     'vi': 'EL0 vi command subset', 'cooperative_user_sessions': 4, 'full_swing': False,
                     'shell': 'directories, scripts, variables, sequential 16 KiB pipes, redirects',
                     'qemu_input': 'host VNC-to-UART bridge', 'native_usb_input': False,
@@ -133,7 +133,7 @@ def 시작():
                     'image_sha256': 해시계산(실행영상), 'boot_files': {}}
         for 자료위치 in sorted(부팅경로.rglob('*')):
             if 자료위치.is_file(): 꾸러미명세['boot_files'][str(자료위치.relative_to(부팅경로))] = 해시계산(자료위치)
-        # 네이티브 산출물 이름으로만 교체: 기존 Linux 이미지/사용자 디스크는 건드리지 않는다.
+        # 네이티브 산출물 이름으로만 교체: 기존 Linux 이미지/Horonsiraancho 디스크는 건드리지 않는다.
         os.replace(str(실행영상), str(배포경로 / 실행영상.name))
         압축기준 = 단계 / 'jkoros-native-rpi4-boot'
         shutil.make_archive(str(압축기준), 'zip', str(부팅경로))

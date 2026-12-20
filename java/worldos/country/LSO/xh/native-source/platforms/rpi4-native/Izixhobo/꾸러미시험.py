@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PyPI 실물 배포와 부정 입력·RAM 되돌림을 자체 커널에서 검사한다."""
+"""PyPI 실물 배포와 부정 Igalelo·RAM 되돌림을 자체 커널에서 검사한다."""
 import argparse
 import hashlib
 import io
@@ -69,8 +69,8 @@ def Phumeza():
     실물기록 = json.loads((Ugcino_indlela/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for Igama, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
-            ('jkoros-space', {'space%d.py' % 수: 'ixabiso=1\n' for 수 in range(4)}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import uphawu_lokudibanisa_olungqindilili\n', '검증꾸러미/계산.py': 'def uphawu_lokudibanisa_olungqindilili(가,나):\n return 가+나\n'}),
+            ('jkoros-space', {'space%d.py' % inamba: 'ixabiso=1\n' for inamba in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         iingcombolo = 시험휠(Igama, 파일들)
         (Ugcino_indlela/(Igama+'==1.0.archive')).write_bytes(iingcombolo)
@@ -113,17 +113,17 @@ def Phumeza():
     try:
         기다리기()
         ukwenza_umyalelo('pip --help', 'MicroPython umthombo_umthi 설치기')
-        layisha_Iifayile('오류시험.py', (기준/'시험/파이썬/한국어오류시험.py').read_bytes())
+        layisha_Iifayile('오류시험.py', (기준/'시험/Python/한국어오류시험.py').read_bytes())
         ukwenza_umyalelo('python 오류시험.py', 'isiXhosa iFayili 예외 ngqinisisa')
         ukwenza_umyalelo('pip install micropython-bisect==3.3.3 --port '+str(접속번호), 'fakela_ixabiso 완료: micropython-bisect 3.3.3')
         ukwenza_umyalelo('python -c \'from bisect import insort as 순서대로넣기; ixabiso=[1,5]; 순서대로넣기(ixabiso,3); print(ixabiso)\'', '[1, 3, 5]')
         ukwenza_umyalelo('python -m pip list', 'micropython-bisect 3.3.3')
         ukwenza_umyalelo('pip install micropython-bisect==3.3.3 --port '+str(접속번호), '이미 설치됨:')
         ukwenza_umyalelo('pip install jkoros-fixture==1.0 --port '+str(접속번호), 'fakela_ixabiso 완료: jkoros-fixture')
-        ukwenza_umyalelo('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
+        ukwenza_umyalelo('python -c \'from 검증꾸러미 import uphawu_lokudibanisa_olungqindilili; print(uphawu_lokudibanisa_olungqindilili(20,22))\'', '\n42\n')
         ukwenza_umyalelo('pip install jkoros-syntax==1.0 --port '+str(접속번호), 'umqulu Impazamo:', 1)
         ukwenza_umyalelo('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 Impazamo 보존")\'', '구문 Impazamo 보존')
-        layisha_Iifayile('공간시험.py', (기준/'시험/파이썬/꾸러미공간시험.py').read_bytes())
+        layisha_Iifayile('공간시험.py', (기준/'시험/Python/꾸러미공간시험.py').read_bytes())
         ukwenza_umyalelo('python 공간시험.py '+str(접속번호), 'umqulu 공간 부족 되돌림 ngqinisisa')
         ukwenza_umyalelo('pip uninstall jkoros-fixture', 'shenxisa_ufako_nkcukacha 완료: jkoros-fixture')
         ukwenza_umyalelo('pip uninstall micropython-bisect', 'shenxisa_ufako_nkcukacha 완료: micropython-bisect')

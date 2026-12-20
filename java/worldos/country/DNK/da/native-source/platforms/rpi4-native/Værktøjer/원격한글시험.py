@@ -66,10 +66,10 @@ def Kør_2():
             while time.monotonic()<deadline_TID:
                 SØG_KR=subprocess.run(['xdotool','search','--onlyvisible','--name','JKOROS_KOREAN_TEST'],env=miljø,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
                 if SØG_KR.returncode==0:
-                    후보=SØG_KR.stdout.splitlines()[-1].decode()
+                    emne=SØG_KR.stdout.splitlines()[-1].decode()
                     time.sleep(.5)
-                    Fokuseret=subprocess.run(['xdotool','windowfocus','--sync',후보],env=miljø,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
-                    if Fokuseret.returncode==0:Vindue=후보;break
+                    Fokuseret=subprocess.run(['xdotool','windowfocus','--sync',emne],env=miljø,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+                    if Fokuseret.returncode==0:Vindue=emne;break
                 time.sleep(.1)
             assert Vindue,'Remmina window not found'
             # Click the VNC surface, away from its toolbar and title bar.

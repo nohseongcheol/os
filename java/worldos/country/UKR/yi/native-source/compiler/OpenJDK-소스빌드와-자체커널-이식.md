@@ -7,7 +7,7 @@ Java 코드에는 부트 JDK의 javac, HotSpot·네이티브 라이브러리에�
 
 ## 컴파일 경로의 구분
 
-| 대상 | 입력과 결과 | 실행 조건 |
+| 대상 | 입력과 רעזולטאַט | 실행 조건 |
 |---|---|---|
 | `linux`, `kernel`, `user` | 제한된 Java → 자체 x86 AOT → ELF32 | 해당 CPU·자체 ABI |
 | `arm64.py` | 제한된 Java class → freestanding C → AArch64 | 자체 ARM64 커널/사용자 ABI |
@@ -22,7 +22,7 @@ OpenJDK는 Java טעקע 묶음만으로 이루어져 있지 않다. HotSpot VM,
 ## 소스 빌드 명령
 
 호스트에 해당 OpenJDK 버전이 요구하는 부트 JDK·C/C++ 컴파일러·Autoconf·Make와
-개발 헤더를 준비한다. Swing/AWT의 Linux 라이브러리 빌드에는 X11·글꼴 등의
+개발 헤더를 준비한다. Swing/AWT의 Linux 라이브러리 빌드에는 X11·שריפֿט 등의
 개발 라이브러리도 필요하다. 이 도구가 시스템 패키지를 자동으로 설치하지는 않는다.
 
 ```sh
@@ -40,7 +40,7 @@ python3 compiler/컴파일러.py --target openjdk-build \
 
 - `images/jdk/bin/java`, `images/jdk/bin/javac`
 - `images/jdk/lib/server/libjvm.so`, `images/jdk/lib/modules`, JNI 라이브러리
-- `jkoros-openjdk-build.json`: 단계·명령·소스 식별 해시·성공/실패·ABI 검사
+- `jkoros-openjdk-build.json`: בינע·명령·소스 식별 해시·הצלחה/실패·ABI 검사
 - `driver-configure.log`, `images.log`: 단계별 로그
 
 실패하면 종료 상태가 0이 아니며 보고서의 `passed`도 false다. 예전 이미지가 남아
@@ -64,7 +64,7 @@ python3 compiler/컴파일러.py --target openjdk-build \
 `aarch64-jkoros`를 지정하는 것만으로 새 OS 이식이 생기지 않으므로 현재는 거부한다.
 공식 configure 옵션은 `--configure-arg=--옵션`을 반복해 전달한다.
 
-## 현재 작업 공간의 검증 자료
+## 현재 작업 공간의 검증 דאַטן
 
 분석 기준 소스는 OpenJDK `jdk25u`, 태그 `jdk-25.0.4+7`, 커밋
 `0b8bc780f976dab23ec798018fef0b674e885b0c`이다.
@@ -82,7 +82,7 @@ java·libjvm 해시가 일치하는지도 확인한 결과다.
 [실행 시험](build/openjdk-port/smoke/report.json)을 각각 확인한다.
 실행 시험은 새로 빌드한 java/javac로 한글 소스, long/double, UTF-8 טעקע,
 Thread·Linux 루프백 TCP·Swing 이벤트 처리를 검사한다.
-`window_tested: false`인 결과는 실제 JFrame 화면 시험을 뜻하지 않는다.
+`window_tested: false`인 결과는 실제 JFrame עקראַן 시험을 뜻하지 않는다.
 Linux에서 한 시험이 자체 커널 시험으로 바뀌는 것은 아니다.
 
 ```sh
@@ -94,7 +94,7 @@ python3 compiler/test_openjdk_image.py \
 경로만 지정해 실행할 수 없으며, 준비한 musl 환경 또는 일치하는 Linux 환경이 필요하다.
 Raspberry Pi용 ARM64 산출물이라고 표시하지 않는다.
 
-준비된 이 작업 공간에서는 다음 단축 명령으로 같은 musl 환경을 사용한다.
+준비된 이 작업 공간에서는 קומענדיגע 단축 명령으로 같은 musl 환경을 사용한다.
 사용자·마운트·PID 네임스페이스를 허용하는 호스트에서 실행하며, `build`는 앞의 고정 소스/전용 환경을 재사용한다. 마운트는 새 네임스페이스 안에서만 생성되고 종료하면 사라진다. 네임스페이스를 사용할 수 없으면 `openjdk_local.py --proot build` 형식의 느린 대체 경로가 있다.
 
 ```sh
@@ -118,7 +118,7 @@ python3 compiler/openjdk_local.py java -Djava.awt.headless=true \
 
 현재는 실행할 수 없다. 저장되어 있는 ARM64 OpenJDK 25의 정적 검사 결과는
 [arm64-runtime.json](build/openjdk-port/arm64-runtime.json)에 있다.
-검사 도구는 실행 파일을 **실행하지 않고** ELF와 동적 기호·모듈을 읽는다.
+검사 도구는 실행 파일을 **실행하지 않고** ELF와 동적 סימבאָל·모듈을 읽는다.
 
 ```sh
 python3 compiler/openjdk_probe.py \
@@ -135,14 +135,14 @@ ELF 호환성 검사는 실제 커널 로더의 모든 검증을 대체하지 �
 | 실행기 | `/lib/ld-musl-aarch64.so.1` 필요 | PT_INTERP/PT_DYNAMIC/PT_TLS 거부 |
 | 네이티브 VM | pthread, mmap/mprotect, signal, dlopen 등 호출 | 일부 טעקע·루프백·GUI SVC와 협력식 세션 |
 | 메모리 | VM·GC·클래스·코드 캐시의 동적 주소 공간 | 사용자 영역 16 MiB, 이미지 영역 12 MiB |
-| טעקע | 큰 `lib/modules`, 공유 라이브러리 및 자료 | RAM טעקע 하나당 16 KiB, 영속 저장 없음 |
+| טעקע | 큰 `lib/modules`, 공유 라이브러리 및 דאַטן | RAM טעקע 하나당 16 KiB, 영속 היט_אפ 없음 |
 | Java 클래스 | OpenJDK 25 class 버전 69 | 자체 JVM은 class 45…52 부분집합 |
-| Swing | OpenJDK AWT/Java2D/JNI·글꼴·창 시스템 | 별도로 구현한 Swing API 부분집합 |
+| Swing | OpenJDK AWT/Java2D/JNI·שריפֿט·창 시스템 | 별도로 구현한 Swing API 부분집합 |
 
 실제 ARM64 이미지의 `libjvm.so`는 19,708,720바이트, `lib/modules`는
 146,199,951바이트다. 커널의 현재 제한은
-[ELF 로더](../platforms/rpi4-native/기계/사용자.c),
-[주소 공간 정의](../platforms/rpi4-native/기계/사용자.h),
+[ELF 로더](../platforms/rpi4-native/מאַשין/사용자.c),
+[주소 공간 정의](../platforms/rpi4-native/מאַשין/사용자.h),
 [RAM טעקע 구현](../platforms/rpi4-native/원문/기억파일.java),
 [사용자 ABI](../platforms/rpi4-native/USER-ABI.md)에서 확인할 수 있다.
 큰 내장 프로그램을 커널에 묶는 기존 경로는 RAM טעקע 업로드 제한을 피하지만,
@@ -151,7 +151,7 @@ OpenJDK에 필요한 주소 공간·스레드·동적 연결 기능까지 제공
 같은 AArch64 기계어라는 사실만으로 운영체제 호출·메모리·동적 연결 규약까지 맞지는 않는다.
 טעקע גרײס 제한이나 ELF 형식 검사만 풀어도 해결되는 문제가 아니다.
 
-## 자체 커널을 유지하면서 이식하는 단계
+## 자체 커널을 유지하면서 이식하는 בינע
 
 커널을 Java로 작성했다는 사실은 이식의 장애가 아니다. 이미 제공하는 EL0 C/C++ 실행처럼
 OpenJDK의 네이티브 VM도 운영체제 ABI를 갖춘 사용자 프로그램으로 실행할 수 있다.
@@ -166,13 +166,13 @@ OpenJDK의 네이티브 VM도 운영체제 ABI를 갖춘 사용자 프로그램�
    원자 연산·메모리 순서·중단/깨우기, 신호/예외 문맥과 가드 페이지를 제공한다.
    현재 vi/Swing의 입력 대기에서 문맥을 보관하는 기능만으로 대체할 수 없다.
 3. **로더와 런타임 수명**: ELF 재배치·공유 라이브러리·TLS 또는 이식에 맞는 정적 연결,
-   JVM 네이티브 기호 해결, 영속 טעקע 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
+   JVM 네이티브 סימבאָל 해결, 영속 טעקע 시스템, 일반 프로그램의 2초 제한 재설계를 수행한다.
 4. **HotSpot OS 포트**: 빌드 시스템과 `src/hotspot/os`, `os_cpu`에 자체 OS/AArch64 경계를
    구현한다. 기존 AArch64 명령 생성기는 재사용할 수 있지만 OS 종속부를 구현해야 한다.
    첫 실행 목표는 `java -Xint -version`과 작은 HelloWorld다.
 5. **클래스 라이브러리·javac**: java.base의 JNI/טעקע/네트워크/프로세스 연결과 모듈 적재를
    구현한 뒤 자체 커널 안에서 `javac Hello.java`, `java Hello`를 확인한다.
-6. **GUI와 외부 네트워크**: AWT/Java2D의 창·입력·글꼴 백엔드와 실제 NIC/TCP/IP를
+6. **GUI와 외부 네트워크**: AWT/Java2D의 창·입력·שריפֿט 백엔드와 실제 NIC/TCP/IP를
    이식한다. 현재 자체 Swing 부분집합이나 루프백 API가 OpenJDK의 구현을 대신하지 않는다.
 7. **검증**: 단계별 OS ABI 시험, OpenJDK jtreg 시험, GUI/한글/네트워크 부하 시험,
    실제 Pi4 검증을 수행한다. 일부 시험 통과를 Java SE 전체 호환 인증으로 표시하지 않는다.

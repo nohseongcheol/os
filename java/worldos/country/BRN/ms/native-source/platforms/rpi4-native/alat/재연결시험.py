@@ -15,9 +15,9 @@ from laksanakan_perintah import projek_akar, Perintah
 def Jalan():
     penghurai_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     penghurai_48ee4b1b.add_argument('--sdk', type=Path, default=projek_akar.parent / 'rpi4/build/rootfs')
-    인수 = penghurai_48ee4b1b.parse_args()
-    출력 = projek_akar / 'build/verification/cosl-relink'
-    출력.mkdir(parents=True, exist_ok=True)
+    Argumen = penghurai_48ee4b1b.parse_args()
+    output = projek_akar / 'build/verification/cosl-relink'
+    output.mkdir(parents=True, exist_ok=True)
     lapor_VALUE = {'passed': False, 'physical_board_tested': False, 'checks': [],
           'kernel_sha256': hashlib.sha256((projek_akar / 'build/kernel8.img').read_bytes()).hexdigest()}
     try:
@@ -30,7 +30,7 @@ def Jalan():
                 Kumpulan_VALUE.extractall(str(LALUAN))
             SUMBER = LALUAN / 'jkoros-native-relink'
             def 재연결(Nama, 인수들):
-                with (출력 / Nama).open('wb') as LOG_baris:
+                with (output / Nama).open('wb') as LOG_baris:
                     subprocess.run(['python3', 'relink.py'] + 인수들, cwd=str(SUMBER),
                                    stdout=LOG_baris, stderr=subprocess.STDOUT, check=True, timeout=180)
             재연결('original.log', ['--verify'])
@@ -41,7 +41,7 @@ def Jalan():
             Kedudukan = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
             assert teks_jasad.count(Kedudukan) == 1
             번역기.write_text(teks_jasad.replace(Kedudukan, Kedudukan + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
-            재연결('modified-tinycc.log', ['--tinycc', '--sdk', str(인수.sdk.resolve()),
+            재연결('modified-tinycc.log', ['--tinycc', '--sdk', str(Argumen.sdk.resolve()),
                                          '--libassh-archive', 'build/relinked/libassh.a'])
             imej_VALUE = SUMBER / 'build/relinked/kernel8.img'
             lapor_VALUE['modified_kernel_sha256'] = hashlib.sha256(imej_VALUE.read_bytes()).hexdigest()
@@ -90,11 +90,11 @@ def Jalan():
                     except subprocess.TimeoutExpired:
                         Proses_VALUE.kill()
                         Proses_VALUE.wait()
-                (출력 / 'guest.log').write_bytes(LOG_baris)
+                (output / 'guest.log').write_bytes(LOG_baris)
         lapor_VALUE['passed'] = True
         print(json.dumps(lapor_VALUE, ensure_ascii=False, indent=2))
     finally:
-        (출력 / 'report.json').write_text(json.dumps(lapor_VALUE, ensure_ascii=False, indent=2) + '\n')
+        (output / 'report.json').write_text(json.dumps(lapor_VALUE, ensure_ascii=False, indent=2) + '\n')
 
 
 if __name__ == '__main__':

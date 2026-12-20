@@ -14,7 +14,7 @@ class 네이티브시험(unittest.TestCase):
         self.addCleanup(self.임시.cleanup)
         self.whaiaronga_uara = Path(self.임시.name)
 
-    def hanga_pūtake(self, pūtake, 추가=None, 성공=True, ūnga='linux', 내보냄=None):
+    def hanga_pūtake(self, pūtake, 추가=None, angitu=True, ūnga='linux', 내보냄=None):
         ara_Rārangi = []
         for Ingoa, Ihirangi_uara in dict({'시험': pūtake}, **(추가 or {})).items():
             ara = self.whaiaronga_uara / (Ingoa + '.java')
@@ -24,7 +24,7 @@ class 네이티브시험(unittest.TestCase):
         if 내보냄 is not None: tono += ['--export', 내보냄]
         mēhua = subprocess.run(tono + ara_Rārangi,
                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30)
-        if 성공:
+        if angitu:
             self.assertEqual(mēhua.returncode, 0, mēhua.stderr.decode('utf-8'))
         else:
             self.assertNotEqual(mēhua.returncode, 0)
@@ -131,9 +131,9 @@ class 네이티브시험(unittest.TestCase):
 
     def test_wide지역변수(self):
         선언 = '\n'.join('int uara{} = {};'.format(INDEX, INDEX) for INDEX in range(270))
-        덧셈 = '+'.join('uara{}'.format(INDEX) for INDEX in range(270))
+        tāpiritanga = '+'.join('uara{}'.format(INDEX) for INDEX in range(270))
         self.자바대조('public class 시험 { public static int whakahaere() {' + 선언 +
-                    'uara_269 += 300; return (' + 덧셈 + ') % 251; } }')
+                    'uara269 += 300; return (' + tāpiritanga + ') % 251; } }')
 
     def test_런타임오류번호(self):
         경우들 = [
@@ -163,13 +163,13 @@ class 네이티브시험(unittest.TestCase):
         ]
         for 몸체 in 경우들:
             with self.subTest(몸체=몸체):
-                self.hanga_pūtake('public class 시험 { ' + 몸체 + ' }', 성공=False)
+                self.hanga_pūtake('public class 시험 { ' + 몸체 + ' }', angitu=False)
 
     def test_실패시기존출력보존(self):
-        출력 = self.whaiaronga_uara / 'native'
-        출력.write_bytes(b'original-output')
-        self.hanga_pūtake('public class 시험 { public static int whakahaere() { return missing; } }', 성공=False)
-        self.assertEqual(출력.read_bytes(), b'original-output')
+        huaputa = self.whaiaronga_uara / 'native'
+        huaputa.write_bytes(b'original-output')
+        self.hanga_pūtake('public class 시험 { public static int whakahaere() { return missing; } }', angitu=False)
+        self.assertEqual(huaputa.read_bytes(), b'original-output')
 
     def test_ELF와독립실행(self):
         self.hanga_pūtake('public class 시험 { public static int whakahaere() { return 37; } }')
@@ -188,14 +188,14 @@ class 네이티브시험(unittest.TestCase):
         self.assertNotIn(b'INTERP', subprocess.check_output(['readelf', '-l', str(self.whaiaronga_uara / 'native')]))
         # kaiwhakamahi ELF는 Linux syscall ABI가 아니므로 호스트에서 실행하지 않는다.
         self.hanga_pūtake('public class 시험 { public static int whakahaere() { return pūkoro_uara.포트읽기(1); } }',
-                    {'pūkoro_uara': 'public class pūkoro_uara { public static native int 포트읽기(int uara); }'}, 성공=False, ūnga='user')
+                    {'pūkoro_uara': 'public class pūkoro_uara { public static native int 포트읽기(int uara); }'}, angitu=False, ūnga='user')
 
     def test_내보내기검증(self):
         pūtake = 'public class 시험 { public static int whakahaere() { return 0; } static int 호출(int uara) { return uara; } }'
         self.hanga_pūtake(pūtake, ūnga='kernel', 내보냄='kernel_dispatch=시험.호출')
         self.assertIn(b'kernel_dispatch', subprocess.check_output(['nm', str(self.whaiaronga_uara / 'native')]))
-        self.hanga_pūtake(pūtake, 성공=False, 내보냄='bad;name=시험.호출')
-        self.hanga_pūtake(pūtake, 성공=False, 내보냄='missing=시험.없음')
+        self.hanga_pūtake(pūtake, angitu=False, 내보냄='bad;name=시험.호출')
+        self.hanga_pūtake(pūtake, angitu=False, 내보냄='missing=시험.없음')
 
 
 if __name__ == '__main__':

@@ -16,14 +16,14 @@ public final class 파일보존 {
     static boolean 표검사() {
         for (int 파일 = 0; 파일 < 8; 파일++) {
             int 길이 = 0;
-            for (int 칸 = 0; 칸 < 64; 칸++) 주기억파일체계.이름[칸] = 파일표[파일 * 72 + 칸];
-            while (길이 < 64 && 주기억파일체계.이름[길이] != 0) 길이++;
+            for (int 칸 = 0; 칸 < 64; 칸++) 주기억파일체계.navn[칸] = 파일표[파일 * 72 + 칸];
+            while (길이 < 64 && 주기억파일체계.navn[길이] != 0) 길이++;
             if (길이 == 0) continue;
-            if (!주기억파일체계.이름검사(주기억파일체계.이름, 길이)
+            if (!주기억파일체계.이름검사(주기억파일체계.navn, 길이)
                 || 표정수(파일 * 72 + 64) < 0 || 표정수(파일 * 72 + 64) > 16384) return false;
             for (int 앞 = 0; 앞 < 파일; 앞++) {
                 boolean 같음 = 파일표[앞 * 72 + 길이] == 0;
-                for (int 칸 = 0; 칸 < 길이; 칸++) if (파일표[앞 * 72 + 칸] != 주기억파일체계.이름[칸]) 같음 = false;
+                for (int 칸 = 0; 칸 < 길이; 칸++) if (파일표[앞 * 72 + 칸] != 주기억파일체계.navn[칸]) 같음 = false;
                 if (같음) return false;
             }
         }
@@ -32,8 +32,8 @@ public final class 파일보존 {
     static int 보존본검사(int 보존본) {
         int 시작구역 = 1 + 보존본 * 259;
         if (저장장치접속.읽기(시작구역) < 0 || 저장장치접속.정수읽기(0) != 0x4a4b534e) return -1;
-        int 세대 = 저장장치접속.정수읽기(4), 검사합 = 저장장치접속.정수읽기(8);
-        if (세대 < 1 || 저장장치접속.정수읽기(12) != (세대 ^ 검사합 ^ 0x4a4b534e)) return -1;
+        int 세대 = 저장장치접속.정수읽기(4), sjekksum = 저장장치접속.정수읽기(8);
+        if (세대 < 1 || 저장장치접속.정수읽기(12) != (세대 ^ sjekksum ^ 0x4a4b534e)) return -1;
         int 해시 = 0x811c9dc5;
         for (int 구역 = 0; 구역 < 258; 구역++) {
             if (저장장치접속.읽기(시작구역 + 1 + 구역) < 0) return -1;
@@ -43,7 +43,7 @@ public final class 파일보존 {
                 if (구역 < 2) 파일표[구역 * 512 + 칸] = 값;
             }
         }
-        return 해시 == 검사합 && 표검사() ? 세대 : -1;
+        return 해시 == sjekksum && 표검사() ? 세대 : -1;
     }
     static int 불러오기(int 보존본) {
         int 시작구역 = 1 + 보존본 * 259;
@@ -70,9 +70,9 @@ public final class 파일보존 {
             문자단말.쓰기("STORE RAM only (no JKSTORE1 disk)\n"); return;
         }
         저장장치접속.사용가능 = true;
-        int 첫째 = 보존본검사(0), 둘째 = 보존본검사(1);
-        if (첫째 < 0 && 둘째 < 0) { 문자단말.쓰기("STORE ready; no valid snapshot\n"); return; }
-        현재보존본 = 첫째 >= 둘째 ? 0 : 1; 세대번호 = 첫째 >= 둘째 ? 첫째 : 둘째;
+        int første = 보존본검사(0), andre = 보존본검사(1);
+        if (første < 0 && andre < 0) { 문자단말.쓰기("STORE ready; no valid snapshot\n"); return; }
+        현재보존본 = første >= andre ? 0 : 1; 세대번호 = første >= andre ? første : andre;
         if (불러오기(현재보존본) < 0) {
             문자단말.쓰기("STORE read failed; halted to preserve files\n"); 장치.정지();
         }

@@ -35,7 +35,7 @@ def Bajarish():
     shrift_ma_lumotlar = (Project_ildiz / 'vendor/terminal-font.bin').read_bytes()
     if len(shrift_ma_lumotlar) != 65616 * 32 or hashlib.sha256(shrift_ma_lumotlar).hexdigest() != shrift_ma_lumot['sha256']:
         raise SystemExit('Terminal shrift_VALUE Hajmi/SHA256 불일치')
-    eksport_qilmoq_jadval = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.입력', 'java_task': 'o_zak.작업', 'jfs_path_start': 'Xotira_Fayllar.yo_l_Start',
+    eksport_qilmoq_jadval = {'jshell_interactive': '셸입출력.대화가능', 'jshell_output': '셸입출력.출력', 'jshell_input': '셸입출력.Kiritish', 'java_task': 'o_zak.작업', 'jfs_path_start': 'Xotira_Fayllar.yo_l_Start',
                'jfs_path_byte': 'Xotira_Fayllar.yo_l_bayt', 'jfs_open': 'Xotira_Fayllar.Ochish',
                'jfs_read': 'Xotira_Fayllar.Oʻqish', 'jfs_write': 'Xotira_Fayllar.Yozish',
                'jfs_seek': 'Xotira_Fayllar.izlamoq_holat', 'jfs_close': 'Xotira_Fayllar.Yopish',
@@ -58,7 +58,7 @@ def Bajarish():
         if ramz_VALUE.startswith('jstream_') or ramz_VALUE.startswith('jnet_') and ramz_VALUE not in ('jnet_put', 'jnet_get'):
             eksport_qilmoq_jadval[ramz_VALUE.replace('jstream_', 'jloopstream_').replace('jnet_', 'jloopnet_')] = eksport_qilmoq_jadval.pop(ramz_VALUE)
     예제들 = ['public final class to_plam { public static void Tayyorlamoq() {']
-    for yo_l in sorted((Project_ildiz / '예제').iterdir()):
+    for yo_l in sorted((Project_ildiz / 'misol').iterdir()):
         if yo_l.is_file():
             예제들.append('명령해석기.statik_fayl(%s, %s);' %
                 (json.dumps(yo_l.name), json.dumps(yo_l.read_text(encoding='utf-8'), ensure_ascii=True)))
@@ -83,12 +83,12 @@ def Bajarish():
     원격사용 = Yaratish_masofaviy(Project_ildiz, 시언어번역기, Arxiv_vosita, tarkibiy_tuzilma_fonda_intellektual_uzatish_xizmati, bajarmoq_buyruq)
     포함인수 = ['-I', 포직스경로 / '포함', '-I', nashr_yo_l]
     빌드작업 = [(시언어번역기, [], nashr_yo_l / 'terminal-font.S', 'font.o'),
-            (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], Project_ildiz / '기계/Terminal.c', 'terminal.o'),
-            (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], Project_ildiz / '기계/vidjet.c', 'widgets.o'),
+            (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], Project_ildiz / 'mashina/Terminal.c', 'terminal.o'),
+            (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], Project_ildiz / 'mashina/vidjet.c', 'widgets.o'),
             (시언어번역기, ['-std=c11'], nashr_yo_l / 'kernel-java.c', 'java.o'),
-            (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], Project_ildiz / '기계/yozuv_taxtasi.c', 'board.o'),
-            (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], Project_ildiz / '기계/화면그림.c', 'drawing.o'),
-            (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], Project_ildiz / '기계/foydalanuvchi.c', 'user.o'),
+            (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], Project_ildiz / 'mashina/yozuv_taxtasi.c', 'board.o'),
+            (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], Project_ildiz / 'mashina/화면그림.c', 'drawing.o'),
+            (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], Project_ildiz / 'mashina/foydalanuvchi.c', 'user.o'),
             (시언어번역기, [], Project_ildiz / '부팅/kiritish_nuqta_VALUE.S', 'entry.o'),
             (시언어번역기, ['-std=c11', '-Wall', '-Wextra', '-Werror'], 포직스경로 / 'Ulanish.c', 'posix.o'),
             (시플플번역기, ['-std=c++11', '-fno-exceptions', '-fno-rtti', '-Wall', '-Wextra', '-Werror'], Project_ildiz / '시험/fayl_Qo_ng_iroqlar.cpp', 'cpp.o')]

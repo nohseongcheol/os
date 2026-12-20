@@ -38,5 +38,173 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "글쇠판": "pitz_b_al",
+      "둘": "kieb",
+      "하나": "jun",
+      "나누기": "Al_Etal_rech_Elesab_al",
+      "나라": "amaqʼ",
+      "단어": "tzij",
+      "더하기": "Al_Etal_rech_Mulinem",
+      "빼기": "Al_Etal_rech_Elesanem",
+      "이름": "biʼ",
+      "조건": "wäch",
+      "종류": "achʼ",
+      "폴더": "K_olkemchak_rech_Kemk_olib_al",
+      "test_낱말": "test_tzij",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "글쇠판": [
+      "pitz’b’al",
+      "cldr/keyboard"
+    ],
+    "나누기": [
+      "Al Etal rech Elesab’al",
+      "cldr/annotation-➗"
+    ],
+    "나라": [
+      "amaqʼ",
+      "wikt-native/K'iche'",
+      {
+        "entry_language": "K'iche'",
+        "form": "*ʔaamaaqʼ",
+        "language": "myn-pro",
+        "relation": "inherited"
+      }
+    ],
+    "단어": [
+      "tzij",
+      "wikt-native/K'iche'"
+    ],
+    "더하기": [
+      "Al Etal rech Mulinem",
+      "cldr/annotation-➕"
+    ],
+    "둘": [
+      "kieb",
+      "wikt/two"
+    ],
+    "빼기": [
+      "Al Etal rech Elesanem",
+      "cldr/annotation-➖"
+    ],
+    "이름": [
+      "biʼ",
+      "wikt-native/K'iche'"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "조건": [
+      "wäch",
+      "wikt-native/K'iche'"
+    ],
+    "종류": [
+      "achʼ",
+      "wikt-native/K'iche'"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "폴더": [
+      "K’olkemchak rech Kemk’olib’al",
+      "cldr/annotation-📁"
+    ],
+    "하나": [
+      "jun",
+      "wikt/one",
+      {
+        "entry_language": "K'iche'",
+        "form": "*juun",
+        "language": "myn-pro",
+        "relation": "inherited"
+      }
+    ]
+  },
+  "dictionary_sources": {
+    "cldr": {
+      "release": "48",
+      "url": "https://www.unicode.org/Public/cldr/48/core.zip"
+    },
+    "wikt-native/K'iche'/amaqʼ": {
+      "url": "https://en.wiktionary.org/wiki/amaq%CA%BC#K%27iche%27",
+      "language": "quc"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "wikt-native/K'iche'/tzij": {
+      "url": "https://en.wiktionary.org/wiki/tzij#K%27iche%27",
+      "language": "quc"
+    },
+    "wikt/two": {
+      "url": "https://en.wiktionary.org/wiki/two#English"
+    },
+    "wikt-native/K'iche'/biʼ": {
+      "url": "https://en.wiktionary.org/wiki/bi%CA%BC#K%27iche%27",
+      "language": "quc"
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "wikt-native/K'iche'/wäch": {
+      "url": "https://en.wiktionary.org/wiki/w%C3%A4ch#K%27iche%27",
+      "language": "quc"
+    },
+    "wikt-native/K'iche'/achʼ": {
+      "url": "https://en.wiktionary.org/wiki/ach%CA%BC#K%27iche%27",
+      "language": "quc"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "wikt/one": {
+      "url": "https://en.wiktionary.org/wiki/one#English"
+    }
+  },
+  "test_names": {
+    "test_낱말": {
+      "identifier": "test_tzij",
+      "subject_role": "단어",
+      "attestation": [
+        "tzij",
+        "wikt-native/K'iche'"
+      ],
+      "sources": {
+        "wikt-native/K'iche'/tzij": {
+          "url": "https://en.wiktionary.org/wiki/tzij#K%27iche%27",
+          "language": "quc"
+        }
+      }
+    }
   }
 }

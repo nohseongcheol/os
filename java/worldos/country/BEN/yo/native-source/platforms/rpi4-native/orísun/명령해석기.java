@@ -7,7 +7,7 @@ public final class 명령해석기 {
     static boolean 앞줄;
     static void 원바이트(int iye) { 보드.직렬쓰기(iye); }
     static int 줄읽기() { return ìlà_aṣàtúnṣe.Kàá(); }
-    static boolean 나누기(int Ìwọ̀n) {
+    static boolean aami_gige_nla(int Ìwọ̀n) {
         int 위치 = 0, 끝 = 0; 토큰수 = 0;
         while (위치 < Ìwọ̀n) {
             while (위치 < Ìwọ̀n && (ìlà[위치] == 32 || ìlà[위치] == 9)) 위치++;
@@ -225,7 +225,7 @@ public final class 명령해석기 {
         단말.Kọ("wc grep head tail tee env export unset history sh source true false exit\n");
         단말.Kọ("Syntax: quotes, backslash, $NAME ${NAME} $? ; && || | < > >>\n");
         단말.Kọ("terminal / F12: GUI terminal; arrows/history/Tab; pipes <= 16384 bytes\n");
-        단말.Kọ("모서리 + 왼쪽 버튼 wọ́_iye: 터미널 Ìwọ̀n ṣàyípadà_iye; terminal size: ìlà_òró_iye/ìlà_ìbú_iye\n");
+        단말.Kọ("모서리 + òsì 버튼 wọ́_iye: 터미널 Ìwọ̀n ṣàyípadà_iye; terminal size: ìlà_òró_iye/ìlà_ìbú_iye\n");
         단말.Kọ("Ctrl+Shift+T: new terminal (max 4); F6: switch; drag title / X: close\n");
         단말.Kọ("vi FILE: i to insert; Esc then :wq to save and quit\n");
         단말.Kọ("load FILE | hex FILE | run FILE [ARGS] | ./FILE [ARGS] (ELF header, no suffix needed)\n");
@@ -252,10 +252,10 @@ public final class 명령해석기 {
         if (토큰수 == 0) return;
         if (ètò_irinṣẹ́.ṣiṣẹ́_àṣẹ()) return;
         if (같음(0,"sshd") || 같음(0,"Tóláàbò_ṣẹ́ẹ̀lì") || 같음(0,"vncd") || 같음(0,"Ìjìnnà_ṣàfihàn")) {
-            int 종류=같음(0,"vncd")||같음(0,"Ìjìnnà_ṣàfihàn")?1:0;
+            int ẹka=같음(0,"vncd")||같음(0,"Ìjìnnà_ṣàfihàn")?1:0;
             int ìṣe=같음(1,"start")||같음(1,"Rọ́ọ̀nù")?1:같음(1,"stop")||같음(1,"Dúró")?0:2;
-            int ipò_iye=보드.ìṣòjìjí(종류,ìṣe);
-            if(ipò_iye<0)àṣìṣe(ipò_iye);else 단말.Kọ(보드.ìṣòjìjí(종류,2)>0?"RUNNING\n":"STOPPED\n");return;
+            int ipò_iye=보드.ìṣòjìjí(ẹka,ìṣe);
+            if(ipò_iye<0)àṣìṣe(ipò_iye);else 단말.Kọ(보드.ìṣòjìjí(ẹka,2)>0?"RUNNING\n":"STOPPED\n");return;
         }
         if (같음(0, "help") || 같음(0, "h")) { if (같음(1, "ko") || 같음(1, "input")) 한글도움말(); else ṣàfihàn_ìrànwọ́(); }
         else if (같음(0, "info") || 같음(0, "i")) kánẹ́ẹ̀lì.msinfo32_exe();

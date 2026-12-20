@@ -7,7 +7,7 @@ from कार्यान्वयन_गर्नुहोस्_आदेश 
 def चलाउनुहोस्():
     गन्तव्य_मान_राख्नुहोस्=परियोजना_रूट/'build/verification/swing';गन्तव्य_मान_राख्नुहोस्.mkdir(parents=True,exist_ok=True)
     वर्ग_बाटो=परियोजना_रूट/'build/verification/new-java';वर्ग_बाटो.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(परियोजना_रूट/'dist/jkoros-native-korean.jar'),'-d',str(वर्ग_बाटो),str(परियोजना_रूट/'시험/자바/스윙시험.java'),str(परियोजना_रूट/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(परियोजना_रूट/'dist/jkoros-native-korean.jar'),'-d',str(वर्ग_बाटो),str(परियोजना_रूट/'시험/जावा/스윙시험.java'),str(परियोजना_रूट/'시험/जावा/한글창시험.java')])
     वैधानिकता_रिपोर्ट={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((परियोजना_रूट/'build/kernel8.img').read_bytes()).hexdigest()};लग_रेकर्ड=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

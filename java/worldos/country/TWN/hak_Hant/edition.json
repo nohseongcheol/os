@@ -60,7 +60,7 @@
     "save": "save",
     "seek": "seek",
     "settings": "settings",
-    "size": "size",
+    "size": "大細",
     "source": "source",
     "split": "split",
     "stop": "stop",
@@ -73,6 +73,16 @@
     "worker": "worker",
     "workspace": "Workspace",
     "write": "write"
+  },
+  "posix_identifiers": {
+    "open": "SystemCalls_open",
+    "read": "SystemCalls_read",
+    "write": "SystemCalls_write",
+    "close": "SystemCalls_close",
+    "seek": "seek",
+    "sync": "SystemCalls_sync",
+    "remove": "SystemCalls_remove",
+    "connect": "SystemCalls_connect"
   },
   "untranslated": [
     "action",
@@ -121,7 +131,6 @@
     "save",
     "seek",
     "settings",
-    "size",
     "source",
     "split",
     "stop",

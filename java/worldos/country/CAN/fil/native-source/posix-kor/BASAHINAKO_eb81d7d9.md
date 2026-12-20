@@ -59,7 +59,7 @@ int main(int 인수개수, char **argumento_list) {
 | clip | 구현 | 현재 제한 |
 |---|---|---|
 | file | open/creat/read/write/close/lseek/unlink/ftruncate/fstat/fsync | 루트의 단일 pangalan, ASCII 63바이트, 8개 file, 파일당 16KiB |
-| 서술자 | dup/dup2, F_DUPFD/F_DUPFD_CLOEXEC/F_GETFD/F_SETFD/F_GETFL/F_SETFL | Proseso_VALUE 하나, 최대 32개; 잠금·exec 미구현 |
+| 서술자 | dup/dup2, F_DUPFD/F_DUPFD_CLOEXEC/F_GETFD/F_SETFD/F_GETFL/F_SETFL | Proseso_VALUE isá, 최대 32개; 잠금·exec 미구현 |
 | I_O Mga_Setting | O_RDONLY/O_WRONLY/O_RDWR/O_CREAT/O_EXCL/O_TRUNC/O_APPEND/O_NONBLOCK/O_CLOEXEC | 그 밖의 비트는 ENOTSUP; totoo_data gumagamit·그룹 access_pagpasok pahintulot_VALUE 검사는 없음 |
 | 표준 단말 | 0 읽기, 1·2 sumulat, byte_VALUE aralin_VALUE 입력 | Terminal edit_VALUE·termios·시그널 없음, 한글 font_VALUE/입력기 없음 |
 | UDP | socket/bind/sendto/recvfrom/getsockname, SO_RCVTIMEO | IPv4 UDP만, 묶인 종단점 4개, 전문당 1,024바이트, 수신 maghintay_VALUE Mga_Setting 최대 2초 |

@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) työkalut/viedä_SDK.py
 
-.PHONY: 모두 kääntää_Järjestelmä Suorita_komento testit 통신 työpöytä_Näkymä KUVA_ARVO ohjelmankehityspaketti
+.PHONY: 모두 kääntää_Järjestelmä Suorita_komento testit kommunikaatio työpöytä_Näkymä KUVA_ARVO ohjelmankehityspaketti
 모두: all
 kääntää_Järjestelmä: build
 Suorita_komento: run
 testit: test
-통신: network
+kommunikaatio: network
 työpöytä_Näkymä: desktop
 KUVA_ARVO: image
 ohjelmankehityspaketti: sdk

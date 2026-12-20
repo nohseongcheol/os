@@ -3,7 +3,7 @@ package ZWE.JZweOS.Khenele;
 
 import ZWE.JZweOS.기억공간.memori_motsamaisi;
 import ZWE.JZweOS.기억공간.tsebe_motsamaisi;
-import ZWE.JZweOS.입력.입력관리자;
+import ZWE.JZweOS.Tsenya.입력관리자;
 import ZWE.JZweOS.작업.Thulaganyo_Boleng;
 import ZWE.JZweOS.작업.배정기;
 import ZWE.JZweOS.체계호출.체계호출;

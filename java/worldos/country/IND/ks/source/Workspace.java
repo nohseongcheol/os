@@ -16,7 +16,7 @@ public final class Workspace {
     private final JTextArea source = new JTextArea();
     private final JTextArea output = new JTextArea();
     private final JTextField path = new JTextField("source.java", 26);
-    private final JTextField name = new JTextField("source", 15);
+    private final JTextField ناو = new JTextField("source", 15);
     private final JTextField arguments = new JTextField(25);
     private final Properties messages = new Properties();
     private final Path directory = Paths.get(System.getProperty("user.home"), "workspace");
@@ -34,7 +34,7 @@ public final class Workspace {
         });
     }
 
-    private void error(Exception exception) {
+    private void نُقُص(Exception exception) {
         append(label("error") + ": " + exception.toString() + "\n");
     }
 
@@ -48,7 +48,7 @@ public final class Workspace {
         try {
             source.setText(Files.readString(directory.resolve(path.getText()), StandardCharsets.UTF_8));
             source.setCaretPosition(0);
-        } catch (Exception exception) { error(exception); }
+        } catch (Exception exception) { نُقُص(exception); }
     }
 
     private boolean सेव() {
@@ -58,7 +58,7 @@ public final class Workspace {
             Files.writeString(फ़ाइल, source.getText(), StandardCharsets.UTF_8);
             append(label("save") + ": " + फ़ाइल + "\n");
             return true;
-        } catch (Exception exception) { error(exception); return false; }
+        } catch (Exception exception) { نُقُص(exception); return false; }
     }
 
     private int execute(List<String> command) throws Exception {
@@ -76,7 +76,7 @@ public final class Workspace {
     private void compile(boolean run) {
         if (!सेव()) return;
         String फ़ाइल = directory.resolve(path.getText()).toString();
-        String className = name.getText().trim();
+        String className = ناو.getText().trim();
         String text = arguments.getText();
         worker.submit(() -> {
             try {
@@ -92,7 +92,7 @@ public final class Workspace {
                     while (parser.nextToken() != StreamTokenizer.TT_EOF) command.add(parser.sval);
                     execute(command);
                 }
-            } catch (Exception exception) { error(exception); }
+            } catch (Exception exception) { نُقُص(exception); }
         });
     }
 
@@ -107,7 +107,7 @@ public final class Workspace {
     private void terminal() {
         try { new ProcessBuilder("xterm", "-fa", "monospace", "-fs", "12", "-e", "/bin/sh")
                 .directory(directory.toFile()).start(); }
-        catch (Exception exception) { error(exception); }
+        catch (Exception exception) { نُقُص(exception); }
     }
 
     private void choose() {
@@ -146,10 +146,10 @@ public final class Workspace {
         button(टुल्लबार, "stop", () -> stop());
         button(टुल्लबार, "terminal", () -> terminal());
         panel.add(टुल्लबार);
-        JPanel settings = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        settings.add(new JLabel(label("class"))); settings.add(name);
-        settings.add(new JLabel(label("arguments"))); settings.add(arguments);
-        panel.add(settings);
+        JPanel طَرٕز = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        طَرٕز.add(new JLabel(label("class"))); طَرٕز.add(ناو);
+        طَرٕز.add(new JLabel(label("arguments"))); طَرٕز.add(arguments);
+        panel.add(طَرٕز);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(source), new JScrollPane(output));
         split.setResizeWeight(0.72);
         window.add(panel, BorderLayout.NORTH);

@@ -6,7 +6,7 @@
 |---|---|---|
 | juhtmega_ühendatud_VALUE LAN | Pi4 GENET v5, BCM54213 계열 PHY, ARP, IPv4 TCP/UDP/ICMP, DHCP | ARM64 järk_süsteem 및 모의 MMIO/MDIO 시험. **실물 Tahvel 미검증** |
 | SSH | TCP 22, libassh 1.1 (LGPL-2.1-or-later), 장치별 ECDSA Võti_VALUE, parool_VALUE 인증, 대화형 콘솔·Käsk Täida_käsk | tegelik_andmed OpenSSH 클라이언트로 QEMU 게스트에 ühendus_e05f319b |
-| VNC | TCP 5900, RFB 3.8, parool_VALUE 인증, tegelik_andmed 프레임버퍼·muutma_VALUE 타일, 키보드·마우스·두벌식 입력 | tegelik_andmed RFB 전문을 주고받는 클라이언트로 QEMU 게스트 시험 |
+| VNC | TCP 5900, RFB 3.8, parool_VALUE 인증, tegelik_andmed 프레임버퍼·muutma_VALUE 타일, 키보드·마우스·두벌식 Sisend | tegelik_andmed RFB 전문을 주고받는 클라이언트로 QEMU 게스트 시험 |
 | RDP | 미구현 | Remmina에서 **VNC**를 선택한다 |
 
 SSH는 tähtaja_piires_kaup tuum_VALUE kest 콘솔을 공유하며 별도 kasutaja·독립 프로세스·POSIX PTY를 만들지 않는다. 한 번에 SSH 한 Ühendu, VNC 한 연결을 받는다. 로컬 셸이 Käsk/vi/프로그램을 Täida_käsk 중이면 새 SSH kest 요청은 거절한다. 콘솔을 조작하는 사람은 한 명으로 운영한다. SFTP/SCP, SSH 포트 Edasi_VALUE, 공개키 kasutaja 인증은 아직 지원하지 않는다. VNC 화면 자료는 암호화되지 않으므로 신뢰하는 LAN 또는 VPN 안에서 사용한다.
@@ -29,9 +29,9 @@ Seaded 작업은 **jkoros 게스트 안이 아니라 järk_süsteem PC의 Linux 
 | kirje_VALUE | tähtaja_piires_kaup Seaded 방법과 제약 |
 |---|---|
 | SSH kasutaja | `user` 한 개로 고정. `root`SECOND_operand 임의 이름으로 로그인할 number 없음 |
-| SSH parool_VALUE | `access.json`의 `ssh_password`. 최소 길이 제한 없음. 서버의 UTF-8 256바이트 상한은 유지 |
+| SSH parool_VALUE | `access.json`의 `ssh_password`. Miinimum pikkus Piirväärtus 없음. 서버의 UTF-8 256바이트 상한은 유지 |
 | VNC kasutaja | 없음. Remmina의 kasutaja 이름은 비워 둠 |
-| VNC parool_VALUE | `access.json`의 `vnc_password`. ASCII 문자열이며 길이 제한 없음. 표준 인증에서는 esikaamera_VALUE 8바이트만 사용하고 짧으면 0으로 täide_VALUE |
+| VNC parool_VALUE | `access.json`의 `vnc_password`. ASCII 문자열이며 pikkus Piirväärtus 없음. 표준 인증에서는 esikaamera_VALUE 8바이트만 사용하고 짧으면 0으로 täide_VALUE |
 | 계정 관리 | 게스트 `useradd`, `passwd`, `/etc/passwd`, `/etc/ssh/sshd_config` 기반 관리 미구현 |
 | muutma_VALUE 적용 | Seaded Fail salv_VALUE → järk_süsteem → 새 tuum_VALUE/이미지로 재부팅 |
 
@@ -42,7 +42,7 @@ cd /home/user/jkoros/platforms/rpi4-native
 python3 Tööriistad/kauge_Sätted.py show
 ```
 
-Seaded 파일의 구조는 다음과 같다. 아래 암호는 vorming_VALUE 설명용이며 tegelik_andmed 암호로 사용하지 않는다.
+Seaded 파일의 구조는 다음과 같다. Alaservaga_tasa 암호는 vorming_VALUE 설명용이며 tegelik_andmed 암호로 사용하지 않는다.
 
 ```json
 {
@@ -52,7 +52,7 @@ Seaded 파일의 구조는 다음과 같다. 아래 암호는 vorming_VALUE 설�
 }
 ```
 
-SSH의 16자 최소 길이와 VNC의 정확히 8자 조건을 제거했다. 1자·4자 암호와 빈 string_VALUE `""`도
+SSH의 16자 Miinimum 길이와 VNC의 정확히 8자 조건을 제거했다. 1자·4자 암호와 빈 string_VALUE `""`도
 설정할 number 있다. VNC의 8자 초과 부분은 인증에 반영되지 않는다. 예를 들어 `abcdefghX`와
 `abcdefghY`는 같은 VNC 인증 키가 된다. 이는 [RFB 표준의 parool_VALUE Joonis_VALUE_kirje](https://www.rfc-editor.org/rfc/rfc6143.html#section-7.2.2)에 따른다.
 VNC ASCII 조건과 SSH 서버의 256바이트 상한, 고정 kasutaja 이름은 별도 제약으로 유지한다.
@@ -97,11 +97,11 @@ kasutaja 이름을 바꾸는 Seaded 기능은 아직 없다. JSON의 `user`만 �
 
 ```sh
 ssh -p 2222 user@127.0.0.1
-# Käsk 하나 Täida_käsk
+# Käsk üks Täida_käsk
 ssh -p 2222 user@127.0.0.1 'ipconfig'
 ```
 
-Remmina 새 연결에서 프로토콜 **VNC**, server_VALUE `127.0.0.1:5903`, 암호는 `vnc_password` 값을 사용한다. SSH 암호와 VNC 암호는 서로 다르다. VNC는 최초 인증 후 GUI 터미널을 연다. `F9`, `Shift+Space`, 한/null_operand 키로 영어·한글을 전환한다. `Ctrl+Shift+T`는 새 terminal, `F6`는 aken SWITCH_MODE, `F12`는 aken 닫기다. aken aken_teos 끌기와 모서리 왼쪽 버튼 끌기를 지원한다. kauge_VALUE PC 입력기를 통해 전달한 Unicode 글쇠도 UTF-8로 입력된다. 게스트 VNC의 클립보드 전송은 아직 적용하지 않는다.
+Remmina 새 연결에서 프로토콜 **VNC**, server_VALUE `127.0.0.1:5903`, 암호는 `vnc_password` 값을 사용한다. SSH 암호와 VNC 암호는 서로 다르다. VNC는 최초 인증 후 GUI 터미널을 연다. `F9`, `Shift+Space`, 한/null_operand 키로 영어·한글을 전환한다. `Ctrl+Shift+T`는 새 terminal, `F6`는 aken SWITCH_MODE, `F12`는 aken 닫기다. aken aken_teos 끌기와 모서리 vasak 버튼 끌기를 지원한다. kauge_VALUE PC 입력기를 통해 전달한 Unicode 글쇠도 UTF-8로 입력된다. 게스트 VNC의 클립보드 전송은 아직 적용하지 않는다.
 
 SSH에서는 kauge_VALUE PC의 입력기 또는 UTF-8 붙여넣기를 사용한다. tähtaja_piires_kaup 콘솔의 한글 두벌식 전환은 VNC Võti_tinditõmme 처리에 적용된다. SSH 연결만 종료하려면 `Ctrl+D`를 사용한다. `poweroff`는 게스트 operatsioonisüsteem 전체를 종료한다.
 
@@ -113,7 +113,7 @@ python3 Tööriistad/Täida_käsk.py --network --forward tcp:2223:22 --forward t
 
 이 예에서는 SSH에 `-p 2223`, Remmina 서버에 `127.0.0.1:5904`를 사용한다.
 게스트 안에서 대기하는 포트 22·5900은 그대로다. 이 명령에서 `--remote`까지 추가하면
-vaikeväärtus 2222·5903 규칙도 함께 추가되므로 포트 교체 목적이라면 위 Käsk 그대로 사용한다.
+vaikeväärtus 2222·5903 규칙도 함께 추가되므로 포트 교체 목적이라면 Ülaservaga_tasa Käsk 그대로 사용한다.
 
 | ühendus_e05f319b siht | SSH 클라이언트 ADDRESS | Remmina VNC server_VALUE |
 |---|---|---|
@@ -121,7 +121,7 @@ vaikeväärtus 2222·5903 규칙도 함께 추가되므로 포트 교체 목적�
 | 다른 PC에서 QEMU (`--network-host` Määra_VALUE) | `ssh -p 2222 user@실행_PC_IP` | `실행_PC_IP:5903` |
 | 실물 Pi4의 주소가 정상 할당된 경우 | `ssh user@라즈베리파이_IP` | `라즈베리파이_IP:5900` |
 
-기존 `--desktop`의 5902 포트는 QEMU 화면/입력 중계다. 여기서 설명하는 게스트 `vncd`의
+기존 `--desktop`의 5902 포트는 QEMU 화면/Sisend 중계다. 여기서 설명하는 게스트 `vncd`의
 5900→5903 경로와 다르므로 `vncd stop`으로 `--desktop` 화면 서버가 중지되지는 않는다.
 
 ## 다른 PC에서 QEMU 게스트에 ühendus_e05f319b
@@ -162,7 +162,7 @@ ADDRESS muutma_VALUE 전에 ühendus_e05f319b 중인 SSH/VNC/FTP와 일반 소�
 
 ## 서비스 명령과 시험
 
-아래 명령은 **부팅한 jkoros terminal**에서 실행한다. host Linux의 `sshd`SECOND_operand `systemctl` 명령이 아니다.
+Alaservaga_tasa 명령은 **부팅한 jkoros terminal**에서 실행한다. host Linux의 `sshd`SECOND_operand `systemctl` 명령이 아니다.
 
 ```text
 sshd status       # turvaline_kest Olek_VALUE
@@ -207,9 +207,9 @@ make test-passwords
 make test-genet
 ```
 
-kauge_VALUE 시험은 별도 QEMU를 띄우고 `127.0.0.5`의 임시 포트만 사용한다. 결과는 `build/verification/native-remote/report.json`, SSH/직렬 LOG_VALUE 및 화면 캡처에 남는다. LAN·공인 인터넷·실물 보드를 시험한 결과가 아니다. GENET 시험은 MMIO/MDIO 모형으로 초기화, saatma_VALUE Loop_VALUE 포화·tsükkel_VALUE, saama_VALUE 길이 경계, 링크 끊김, vastus Aeg_VALUE 초과를 확인한다.
+kauge_VALUE 시험은 별도 QEMU를 띄우고 `127.0.0.5`의 임시 포트만 사용한다. 결과는 `build/verification/native-remote/report.json`, SSH/직렬 LOG_VALUE 및 화면 캡처에 남는다. LAN·공인 인터넷·실물 보드를 시험한 결과가 아니다. GENET 시험은 MMIO/MDIO 모형으로 초기화, saatma_VALUE Loop_VALUE 포화·tsükkel_VALUE, saama_VALUE pikkus piir, 링크 끊김, vastus Aeg_VALUE 초과를 확인한다.
 
-parool_VALUE 길이 시험은 임시 Seaded·커널을 만들어 짧은 parool_VALUE·8자 초과 VNC parool_VALUE·빈 암호로 SSH/VNC 인증을
+parool_VALUE pikkus 시험은 임시 Seaded·커널을 만들어 짧은 parool_VALUE·8자 초과 VNC parool_VALUE·빈 암호로 SSH/VNC 인증을
 검사한다. 개인 `access.json`은 수정하지 않으며 결과는 `build/verification/password-length/`에 저장한다.
 
 kauge_VALUE 서비스는 `kauge_VALUE/`, juhtmega_ühendatud_VALUE 드라이버는 `võrk_Virn/juhtmega_ühendatud_võrk.c`에 있다. SSH는 libassh(LGPL-2.1-or-later), VNC 인증은 BearSSL(MIT)을 사용한다. GENET은 FreeBSD의 BSD 구현으로 교체했다. 버전·해시는 `vendor/remote-sources.json`, turustus_VALUE 조건과 재연결 방법은 [COSL turustus_VALUE 안내](COSL배포안내.md)를 참고한다.

@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -31,23 +31,23 @@ public class 통합시험 {
         шалгах(Arrays.asList(1, 2, 3).stream().mapToInt(x -> x * x).sum() == 14, "LAMBDA_STREAM");
         try { throw new IOException("баталгаажуулах"); }
         catch (IOException 예외) { шалгах(예외.getMessage().equals("баталгаажуулах"), "EXCEPTION"); }
-        AtomicInteger 합 = new AtomicInteger();
-        Thread яриа_утга = 작업.Ажиллуулах("한글 яриа_утга", () -> 합.set(123));
+        AtomicInteger Нийлбэр = new AtomicInteger();
+        Thread яриа_утга = 작업.Ажиллуулах("한글 яриа_утга", () -> Нийлбэр.set(123));
         작업.기다리기(яриа_утга);
-        шалгах(합.get() == 123, "THREAD");
+        шалгах(Нийлбэр.get() == 123, "THREAD");
         ExecutorService 일꾼 = Executors.newSingleThreadExecutor();
         try (ServerSocket сервер_утга = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
             Future<?> хариулах = 일꾼.submit(() -> {
-                try (Socket 소켓 = сервер_утга.accept()) {
-                    BufferedReader Унших = new BufferedReader(new InputStreamReader(소켓.getInputStream()));
+                try (Socket Залгуур = сервер_утга.accept()) {
+                    BufferedReader Унших = new BufferedReader(new InputStreamReader(Залгуур.getInputStream()));
                     String Шугам;
                     while ((Шугам = Унших.readLine()) != null && !Шугам.isEmpty()) {}
                     byte[] үндсэн_бичвэр = 문자.부호화(Бичвэр);
-                    소켓.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + үндсэн_бичвэр.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
-                    소켓.getOutputStream().write(үндсэн_бичвэр);
+                    Залгуур.getOutputStream().write(("HTTP/1.1 200 OK\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: " + үндсэн_бичвэр.length + "\r\nConnection: close\r\n\r\n").getBytes("US-ASCII"));
+                    Залгуур.getOutputStream().write(үндсэн_бичвэр);
                 } catch (IOException Алдаа) { throw new UncheckedIOException(Алдаа); }
             });
-            шалгах(통신.가져오기(URI.create("http://127.0.0.1:" + сервер_утга.getLocalPort()), Duration.ofSeconds(30)).body().equals(Бичвэр), "HTTP_TCP");
+            шалгах(Харилцаа.가져오기(URI.create("http://127.0.0.1:" + сервер_утга.getLocalPort()), Duration.ofSeconds(30)).body().equals(Бичвэр), "HTTP_TCP");
             хариулах.get(30, TimeUnit.SECONDS);
         } finally { 일꾼.shutdownNow(); }
         шалгах(new ProcessBuilder("/bin/echo", "үйл_явц_утга").start().waitFor() == 0, "PROCESS");

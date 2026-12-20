@@ -59,9 +59,9 @@ public class 그래픽입력시험 {
             መስኮት.setVisible(true);
             መስኮት.toFront();
             Timer ኣዳልው = new Timer(750, ፍጻመ -> {
-                Point 위치 = መጠወቒ.getLocationOnScreen();
-                System.out.println("JKOROS_GUI_READY " + (위치.x + መጠወቒ.getWidth() / 2)
-                        + " " + (위치.y + መጠወቒ.getHeight() / 2));
+                Point ኣቀማምጣ = መጠወቒ.getLocationOnScreen();
+                System.out.println("JKOROS_GUI_READY " + (ኣቀማምጣ.x + መጠወቒ.getWidth() / 2)
+                        + " " + (ኣቀማምጣ.y + መጠወቒ.getHeight() / 2));
             });
             ኣዳልው.setRepeats(false);
             ኣዳልው.start();

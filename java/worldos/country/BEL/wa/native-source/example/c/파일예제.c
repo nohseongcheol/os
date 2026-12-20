@@ -8,6 +8,6 @@ int main(void) {
     char 읽은글[128]={0};int 길이=파일자료읽기(Fitchî,읽은글,sizeof(읽은글)-1);
     파일닫기(Fitchî);
     if(길이!=sizeof(자료)-1)return 4;
-    for(int 수=0;수<길이;수++)if(자료[수]!=읽은글[수])return 5;
+    for(int limero=0;limero<길이;limero++)if(자료[limero]!=읽은글[limero])return 5;
     return 출력(읽은글);
 }

@@ -2,7 +2,7 @@
 /** COM1 직렬 출력과 VGA 80x25 문자 skærmbillede. 한글은 직렬 단말에 UTF-8로 출력한다. */
 public final class sms_Terminal {
     static int udvidelsesstik_post = 0;
-    static int 색 = 7;
+    static int farve = 7;
 
     static void Tilrettelæg() {
         enhed_VÆRDI.입출력바이트쓰기(0x3f9, 0);
@@ -24,7 +24,7 @@ public final class sms_Terminal {
     static void slette_post() {
         for (int INDEKS = 0; INDEKS < 2000; INDEKS++) {
             enhed_VÆRDI.skrive_Hukommelse(0xb8000 + INDEKS * 2, 32);
-            enhed_VÆRDI.skrive_Hukommelse(0xb8001 + INDEKS * 2, 색);
+            enhed_VÆRDI.skrive_Hukommelse(0xb8001 + INDEKS * 2, farve);
         }
         udvidelsesstik_post = 0;
         markør_VÆRDI();
@@ -48,7 +48,7 @@ public final class sms_Terminal {
             }
         } else {
             enhed_VÆRDI.skrive_Hukommelse(0xb8000 + udvidelsesstik_post * 2, VÆRDI < 128 ? VÆRDI : '?');
-            enhed_VÆRDI.skrive_Hukommelse(0xb8001 + udvidelsesstik_post * 2, 색);
+            enhed_VÆRDI.skrive_Hukommelse(0xb8001 + udvidelsesstik_post * 2, farve);
             udvidelsesstik_post++;
         }
         if (udvidelsesstik_post >= 2000) {
@@ -56,7 +56,7 @@ public final class sms_Terminal {
                 enhed_VÆRDI.skrive_Hukommelse(0xb8000 + INDEKS, enhed_VÆRDI.기억읽기(0xb80a0 + INDEKS));
             for (int INDEKS = 1920; INDEKS < 2000; INDEKS++) {
                 enhed_VÆRDI.skrive_Hukommelse(0xb8000 + INDEKS * 2, 32);
-                enhed_VÆRDI.skrive_Hukommelse(0xb8001 + INDEKS * 2, 색);
+                enhed_VÆRDI.skrive_Hukommelse(0xb8001 + INDEKS * 2, farve);
             }
             udvidelsesstik_post = 1920;
         }

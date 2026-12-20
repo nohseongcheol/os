@@ -15,8 +15,8 @@ def запустить():
     комплект_SDK = Path(__file__).resolve().parent
     выход = аргумент_МАССИВ.output.resolve()
     выход.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix='jkoros-sdk-', dir=str(выход.parent)) as 작업경로:
-        конечный_файл, исполняемый_файл = Path(작업경로) / 'program.o', Path(작업경로) / 'program.elf'
+    with tempfile.TemporaryDirectory(prefix='jkoros-sdk-', dir=str(выход.parent)) as рабочийПуть:
+        конечный_файл, исполняемый_файл = Path(рабочийПуть) / 'program.o', Path(рабочийПуть) / 'program.elf'
         ИТ_службы_C_Язык = аргумент_МАССИВ.source.suffix == '.c'
         компилятор_средство = os.environ.get('ARM64_CC', 'clang') if ИТ_службы_C_Язык else os.environ.get('ARM64_CXX', 'clang++')
         Язык = ['-std=c11'] if ИТ_службы_C_Язык else ['-std=c++11', '-fno-exceptions', '-fno-rtti']

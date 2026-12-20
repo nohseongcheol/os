@@ -24,7 +24,7 @@ def सिर्जना_सञ्जाल_48d29d6d(रूट_बाटो, �
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        कार्यान्वयन_गर्नुहोस्_आदेश([सङ्ग्रह_उपकरण, 'rcs', 새라이브러리] + गन्तव्य_फाइलहरू)
-        새라이브러리.replace(पुस्तकालय)
+        नयाँ_लाइब्रेरी=Path(임시경로)/'libnetwork.a'
+        कार्यान्वयन_गर्नुहोस्_आदेश([सङ्ग्रह_उपकरण, 'rcs', नयाँ_लाइब्रेरी] + गन्तव्य_फाइलहरू)
+        नयाँ_लाइब्रेरी.replace(पुस्तकालय)
     return पुस्तकालय

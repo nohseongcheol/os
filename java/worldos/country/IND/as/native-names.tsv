@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_শব্দ	functional-proposal
+test_언어	test_ভাষা	functional-proposal
 가닥	আঁহ_মান	functional-proposal
 가닥객체	আঁহ_অবজেক্ট	functional-proposal
 가닥대상	আঁহ_লক্ষ্য	functional-proposal
@@ -18,12 +20,15 @@ original	localized	status
 가상주소	ভাৰ্ছুৱেল_ঠিকনা	functional-proposal
 가상표시장치	ভাৰ্ছুৱেল_প্রদর্শন	functional-proposal
 가상호출	ভাৰ্ছুৱেল_কল	functional-proposal
+가운데	মাজ	functional-proposal
 가지	শাখা_মান	functional-proposal
+간격	মধ্যৱৰ্তী_স্থান	functional-proposal
 감시	মনিটৰ_মান	functional-proposal
 감시경로	মনিটৰ_পথ	functional-proposal
 값	মান	functional-proposal
 값269	মান_269	functional-proposal
 값길이	মান_দৈর্ঘ্য	functional-proposal
+개발	উন্নতি	functional-proposal
 개인설정	ব্যক্তিগত_ছেটিংছ	functional-proposal
 개인쪽	নিজস্ব_পৃষ্ঠা	functional-proposal
 개인쪽만들기	ক্ৰিয়েট_নিজস্ব_পৃষ্ঠা	functional-proposal
@@ -31,6 +36,9 @@ original	localized	status
 개입중단관리자	ব্যাঘাত_মেনেজাৰ	functional-proposal
 객체	অবজেক্ট_মান	functional-proposal
 갱신	সতেজ_কৰক	functional-proposal
+거리	দূৰৈ	functional-proposal
+거부	অস্বীকাৰ_কৰক	functional-proposal
+거짓	মিছা	functional-proposal
 검사식	পৰীক্ষণ_অভিব্যক্তি	functional-proposal
 검사자리	পৰীক্ষণ_স্থান_সলনি_কৰক	functional-proposal
 검증	বৈধকৰণ_কৰক	functional-proposal
@@ -45,6 +53,7 @@ original	localized	status
 결과경로	পৰিমাপ_পথ	functional-proposal
 결과자료	পৰিমাপ_ডাটা	functional-proposal
 겹	অভাৰলে_মান	functional-proposal
+경계	সীমানা	functional-proposal
 경로	পথ	functional-proposal
 경로검사	পৰীক্ষণ_পথ	functional-proposal
 경로길이	পথ_দৈর্ঘ্য	functional-proposal
@@ -57,6 +66,8 @@ original	localized	status
 경로이름	পথ_নাম	functional-proposal
 경로인수	পথ_যুক্তি	functional-proposal
 경로확인	বৈধকৰণ_কৰক_পথ	functional-proposal
+계산	গণনা	functional-proposal
+계속	অব্যাহত_ৰাখক	functional-proposal
 계승	গৌণিক	functional-proposal
 계층	তৰপ_মান	functional-proposal
 고객	ক্লায়েণ্ট_মান	functional-proposal
@@ -162,6 +173,7 @@ original	localized	status
 길이주소	দৈর্ঘ্য_ঠিকনা	functional-proposal
 길이포인터	দৈর্ঘ্য_পইণ্টাৰ	functional-proposal
 깃발	পতাকা_মান	functional-proposal
+깊이	গভীৰতা	functional-proposal
 꺼내기	ডাকঘৰ_প্ৰ_টোকল_মান	functional-proposal
 꼬리	শেষ_অংশ_মান	functional-proposal
 꼬리표들	বৰ্গ_সূচী	functional-proposal
@@ -176,7 +188,9 @@ original	localized	status
 끝점	অন্ত_কৰক_পইণ্ট	functional-proposal
 끝주소	অন্ত_কৰক_ঠিকনা	functional-proposal
 끼워넣기	আন্তঃসংযোগ_কৰক	functional-proposal
+나누기	হৰণ	functional-proposal
 나눔	হৰণ_পৰিমাপ	functional-proposal
+나라	ৰাষ্ট্ৰ	functional-proposal
 내려받기	ডাউনলোড	functional-proposal
 내보낼함수	ৰপ্তানি_কৰক_পদ্ধতি	functional-proposal
 내부값	স্থানীয়	functional-proposal
@@ -184,11 +198,15 @@ original	localized	status
 내용길이	সামগ্ৰী_দৈর্ঘ্য	functional-proposal
 내용시작	সামগ্ৰী_আৰম্ভ	functional-proposal
 내용자료	প্লেল_ড_ডাটা	functional-proposal
+너비	পথালি	functional-proposal
 넘침	অ_ভাৰফ্ল_মান	functional-proposal
 넘침여부	অ_ভাৰফ্ল	functional-proposal
+넷째	চতুৰ্থ	functional-proposal
+높이	উচ্চতা	functional-proposal
 누르기	ক্লিক_কৰক_বুটাম	functional-proposal
 다리	ব্ৰীজ_মান	functional-proposal
 다리형	ব্ৰীজ_প্ৰকাৰ	functional-proposal
+다섯째	পঞ্চম	functional-proposal
 다음	পৰৱৰ্তী_আইটেম	functional-proposal
 다음가닥	পৰৱৰ্তী_আঁহ	functional-proposal
 다음과정	পৰৱৰ্তী_প্ৰক্ৰিয়া	functional-proposal
@@ -200,6 +218,7 @@ original	localized	status
 다음찾기	বিচাৰক_পৰৱৰ্তী	functional-proposal
 다음확인	প্ৰমাণিত_কৰক_পৰৱৰ্তী_আইটেম	functional-proposal
 단계	ষ্টেজ_মান	functional-proposal
+단어	শব্দ	functional-proposal
 단위	পাঠ্য_মান	functional-proposal
 단추	বুটাম	functional-proposal
 닫기	বন্ধ_কৰক	functional-proposal
@@ -211,6 +230,7 @@ original	localized	status
 대화	আন্তঃসক্রিয়_চেচন	functional-proposal
 대화허용	অনুমতি_দিয়ক_আন্তঃসক্রিয়	functional-proposal
 대화형	আন্তঃসক্রিয়	functional-proposal
+더하기	যোগ	functional-proposal
 도구	সঁজুলিসমূহ	functional-proposal
 도구글자	সঁজুলি_বৰ্ণ	functional-proposal
 도구닫기	সঁজুলি_বন্ধ_কৰক	functional-proposal
@@ -234,12 +254,16 @@ original	localized	status
 되돌림변경	পূৰ্বৰ_দৰে_কৰক_পৰিৱৰ্তনসমূহ	functional-proposal
 되돌림자료	পূৰ্বৰ_দৰে_কৰক_ডাটা	functional-proposal
 되돌림저장	পৰীক্ষণ_বিন্দু	functional-proposal
+둘	দুই	functional-proposal
+둘째	দ্বিতীয়	functional-proposal
 뒤	পাছলৈ_মান	functional-proposal
 뒤길이	পাছলৈ_মান_দৈর্ঘ্য	functional-proposal
+뒤로	পিছলৈ	functional-proposal
 뒤형	পাছলৈ_মান_প্ৰকাৰ	functional-proposal
 들어가기	প্ৰৱেশ_কৰক	functional-proposal
 등록	পঞ্জীয়ন_কৰক_প্রবিষ্ট	functional-proposal
 따옴표	কোট	functional-proposal
+뜻	অৰ্থ	functional-proposal
 라이브러리	লাইব্ৰেৰী	functional-proposal
 라이선스검토	লাইচেঞ্চ_সমীক্ষা	functional-proposal
 로그	লগ_মান	functional-proposal
@@ -317,6 +341,7 @@ original	localized	status
 묶음도구	অভিলেখাগাৰ_সঁজুলি	functional-proposal
 묶음수	দল_আকাৰ_কৰক	functional-proposal
 문맥	প্ৰসংগ_মান	functional-proposal
+문서	আলেখ্যন	functional-proposal
 문서관리	নথিপত্র_মেনেজাৰ	functional-proposal
 문자값	বৰ্ণ_ক_ড	functional-proposal
 문자단말	পাঠ_টাৰ্মিনেল	functional-proposal
@@ -334,6 +359,7 @@ original	localized	status
 문자자료	বৰ্ণ_বাফাৰ	functional-proposal
 문자화면	বৰ্ণ_প্রদর্শন	functional-proposal
 문장	বিবৃতি_মান	functional-proposal
+밀리초	মিলিছেকেণ্ড	functional-proposal
 밀어올리기	স্ক্ৰ_ল_কৰক	functional-proposal
 바꾸기	পুনঃস্থাপন_কৰক_মান	functional-proposal
 바로가기	চমুপথ_মান	functional-proposal
@@ -351,6 +377,7 @@ original	localized	status
 받음	গ্ৰহণ_সংযোগ	functional-proposal
 방송	সম্প্ৰচাৰ_মান	functional-proposal
 방식	পদ্ধতি_মোড	functional-proposal
+방향	দিশ	functional-proposal
 배열	শৃঙ্খলা_মান	functional-proposal
 배열길이	শৃঙ্খলা_দৈর্ঘ্য	functional-proposal
 배열만들기	আৱণ্টন_শৃঙ্খলা	functional-proposal
@@ -375,6 +402,7 @@ original	localized	status
 변경	পৰিবৰ্তন_কৰক_মান	functional-proposal
 변경들	পৰিৱৰ্তনসমূহ_সূচী	functional-proposal
 변위	অফছেট_মান	functional-proposal
+변환	ৰূপান্তৰ_কৰক	functional-proposal
 별명	উপনাম_মান	functional-proposal
 보고	ৰিপ_ৰ্ট_মান	functional-proposal
 보기	দর্শন_মান	functional-proposal
@@ -448,6 +476,7 @@ original	localized	status
 빌드	বিল্ড_ছিষ্টেম	functional-proposal
 빌드경로	বিল্ড_পথ	functional-proposal
 빌드하기	বিল্ড	functional-proposal
+빼기	বিয়োগ	functional-proposal
 뿌리	ৰুট_মান	functional-proposal
 뿌리주소	ৰুট_ঠিকনা	functional-proposal
 사건	ইভেণ্ট	functional-proposal
@@ -509,6 +538,9 @@ original	localized	status
 상태열	অৱস্থা_লানি	functional-proposal
 상태포트	অৱস্থা_পৰ্ট	functional-proposal
 상호통신망등록	পঞ্জীয়ন_কৰক_ইন্টাৰনেট_প্ৰ_ট_ক_ল	functional-proposal
+새라이브러리	নতুন_লাইব্রেৰী	functional-proposal
+새이름	নতুন_নাম	functional-proposal
+색	ৰং	functional-proposal
 색인	লুকআপ_ইনডেক্স	functional-proposal
 생성	সৃষ্টি_কৰক	functional-proposal
 서버	ছাৰ্ভাৰ_মান	functional-proposal
@@ -518,6 +550,7 @@ original	localized	status
 선택	চয়ন_মান	functional-proposal
 선택기	চয়নকাৰী_a916db4e	functional-proposal
 선택사항	বিকল্প	functional-proposal
+설명	বিৱৰণ	functional-proposal
 설정	বৈশিষ্ট্য	functional-proposal
 설정값	ছেটিংছ_মান	functional-proposal
 설정경로	ছেটিংছ_পথ	functional-proposal
@@ -528,9 +561,11 @@ original	localized	status
 설정확인	প্ৰমাণিত_কৰক_ছেটিংছ	functional-proposal
 설치	ইনষ্টল_কৰক_মান	functional-proposal
 설치경로	ইনষ্টলেশ্বন_পথ	functional-proposal
+성공	সফল	functional-proposal
 세로	উলম্ব_স্থান_সলনি_কৰক	functional-proposal
 세로이동	উলম্ব	functional-proposal
 셈통	কাউণ্টাৰ_মান	functional-proposal
+셋째	তৃতীয়	functional-proposal
 셸	শ্বেল	functional-proposal
 셸도구	শ্বেল_সঁজুলিসমূহ	functional-proposal
 셸문법	শ্বেল_ছিনটেক্স	functional-proposal
@@ -565,6 +600,7 @@ original	localized	status
 스크립트끝	লিপি_অন্ত_কৰক	functional-proposal
 스택명령	ষ্টেক_নিৰ্দেশনা	functional-proposal
 슬롯	শ্লট_মান	functional-proposal
+시간	সময়	functional-proposal
 시계	ঘড়ী	functional-proposal
 시계값	ঘড়ী_মান	functional-proposal
 시계객체	ঘড়ী_অবজেক্ট	functional-proposal
@@ -616,6 +652,7 @@ original	localized	status
 쓰기위치	লিখক_স্থান_সলনি_কৰক	functional-proposal
 씨앗	বীজ_মান	functional-proposal
 씨앗상태	বীজ_অৱস্থা	functional-proposal
+아래	তলত	functional-proposal
 아이피	IP_ঠিকনা	functional-proposal
 안내	ৰিডমি_ফাইল_eb81d7d9	functional-proposal
 안내문	সংকেত	functional-proposal
@@ -640,6 +677,7 @@ original	localized	status
 연결끊기	সংযোগহীন_কৰক	functional-proposal
 연결다리	ব্ৰীজ	functional-proposal
 연결닫기	বন্ধ_কৰক_সংযোগ	functional-proposal
+연결됨	সংযুক্ত	functional-proposal
 연결장치	সংযোগ_চেলফোন	functional-proposal
 연결접속번호	প্রচাৰণ_নিয়ন্ত্রণ_প্ৰ_ট_ক_ল_পৰ্ট	functional-proposal
 연결제어	সংযোগ_নিয়ন্ত্রণ	functional-proposal
@@ -655,14 +693,17 @@ original	localized	status
 영상	ছবি_মান	functional-proposal
 영상끝	ছবি_অন্ত_কৰক_ঠিকনা	functional-proposal
 영상만들기	ক্ৰিয়েট_ছবি	functional-proposal
+예제	উদাহৰণসমূহ	functional-proposal
 오류	ত্ৰুটি	functional-proposal
 오류값	ত্ৰুটি_ক_ড	functional-proposal
+오른쪽	সোঁ	functional-proposal
 올리기	আপল_ড_কৰক_ফাইলসমূহ	functional-proposal
 올릴이름	আপল_ড_কৰক_নাম	functional-proposal
 올릴자료	আপল_ড_কৰক_ডাটা	functional-proposal
 옮기기	ছীক_স্থান_সলনি_কৰক	functional-proposal
 완충공간	বাফাৰ_ষ্ট_ৰেজ	functional-proposal
 완충크기	বাফাৰ_আকাৰ_কৰক	functional-proposal
+왼쪽	বাওঁ	functional-proposal
 요소	উপাদান_মান	functional-proposal
 요약	সাৰাংশ_মান	functional-proposal
 우편자료	মেইল_বাকচ_ডাটা	functional-proposal
@@ -696,6 +737,7 @@ original	localized	status
 원소형식	উপাদান	functional-proposal
 원천	লীগেছি_উৎস	functional-proposal
 원천파일	লীগেছি_উৎস_ফাইলসমূহ	functional-proposal
+위	ওপৰ	functional-proposal
 위치	অৱস্থান	functional-proposal
 위치값	স্থান_সলনি_কৰক_মান	functional-proposal
 위치옮기기	লৈ_যাওক_স্থান_সলনি_কৰক	functional-proposal
@@ -709,6 +751,7 @@ original	localized	status
 유형	প্ৰকাৰ_বর্গ	functional-proposal
 유효무리식별자	প্ৰভাৱী_দল_চিনাক্তকাৰী	functional-proposal
 유효사용자식별자	প্ৰভাৱী_ব্যৱহাৰকৰ্তা_চিনাক্তকাৰী	functional-proposal
+음수	ঋণাত্মক	functional-proposal
 응답	প্ৰত্যুত্তৰ_দিয়ক	functional-proposal
 응답크기	প্ৰত্যুত্তৰ_দিয়ক_আকাৰ_কৰক	functional-proposal
 이더넷등록	পঞ্জীয়ন_কৰক_ইথাৰনেট	functional-proposal
@@ -733,6 +776,8 @@ original	localized	status
 이름형식	নাম_সজ্জা	functional-proposal
 이미지	বিল্ড_ছবি	functional-proposal
 이용허락파일	লাইচেঞ্চ	functional-proposal
+이유	কাৰণ	functional-proposal
+인수	তৰ্কসমূহ	functional-proposal
 인수기억	যুক্তি_মেম_ৰি	functional-proposal
 인수목록	যুক্তি_সূচী	functional-proposal
 인수바이트	যুক্তি_বাইট	functional-proposal
@@ -753,6 +798,8 @@ original	localized	status
 읽기쓰기	পঢ়িব_লিখিব_পৰা_পতাকা	functional-proposal
 읽기작업	পাঠক	functional-proposal
 읽기전용	ৰিড_অনলি_মান	functional-proposal
+입력	ইনপুট	functional-proposal
+입력줄	ইনপুট_ৰেখা	functional-proposal
 입력칸	পাঠৰ_ক্ষেত্ৰ	functional-proposal
 입출력	ইনপুট_আউটপুট	functional-proposal
 잇기	লিংক_মান	functional-proposal
@@ -776,6 +823,7 @@ original	localized	status
 자리	স্থান_সলনি_কৰক_ইনডেক্স	functional-proposal
 자리값	ইনডেক্স_মান	functional-proposal
 자릿값	অংক	functional-proposal
+자바	জাভা	functional-proposal
 자식	শিশু_মান	functional-proposal
 자식공간	শিশু_স্থান	functional-proposal
 자식식별자	শিশু_চিনাক্তকাৰী	functional-proposal
@@ -911,6 +959,7 @@ original	localized	status
 줄쓰기	লিখক_লাইন	functional-proposal
 줄편집	লাইন_সম্পাদক	functional-proposal
 중지	বন্ধ_কৰক_2	functional-proposal
+지금	এতিয়া	functional-proposal
 지난기록	ইতিহাস	functional-proposal
 지역	স্থানীয়_সুযোগ	functional-proposal
 지역값	স্থানীয়_মান	functional-proposal
@@ -937,6 +986,7 @@ original	localized	status
 쪽찾기	বিচাৰক_পৃষ্ঠা	functional-proposal
 쪽크기	পৃষ্ঠা_আকাৰ	functional-proposal
 쪽표	পৃষ্ঠা_তালিকা	functional-proposal
+참	সঁচা	functional-proposal
 창	উইণ্ড	functional-proposal
 창구	পৰ্ট_মান	functional-proposal
 창그림	উইণ্ড_অংকন	functional-proposal
@@ -954,14 +1004,18 @@ original	localized	status
 처리	প্ৰক্ৰিয়া_মান_প্রবিষ্ট	functional-proposal
 처리방식	প্ৰক্ৰিয়া_মোড	functional-proposal
 첨자	চাবস্ক্ৰিপ্ট_মান	functional-proposal
+첫째	পহিলা	functional-proposal
 체계	অপাৰেটিং_ছিষ্টেম_মান	functional-proposal
 체계도구	ছিষ্টেম_সঁজুলি	functional-proposal
 체계이름	ছিষ্টেম_নাম	functional-proposal
 체계조회	কুৱেৰী_ছিষ্টেম	functional-proposal
+초	ছেকেণ্ড	functional-proposal
 초기화	আৰম্ভণি_কৰক	functional-proposal
 초점	ফ_কাচ	functional-proposal
 초점요소	দৃষ্টি_নিবদ্ধ	functional-proposal
 최근	শেহতীয়া_মান	functional-proposal
+최대	সর্বাধিক	functional-proposal
+최소	নূন্যতম	functional-proposal
 추적기록	ট্ৰেচ_লগ	functional-proposal
 출력	নিৰ্গম	functional-proposal
 출력파일	আউটপুট_ফাইল	functional-proposal
@@ -1025,6 +1079,7 @@ original	localized	status
 통과	পাছ_মান	functional-proposal
 통로	চেনেল_প্রবিষ্ট	functional-proposal
 통로번호	চেনেল	functional-proposal
+통신	যোগাযোগ	functional-proposal
 통신기억	নেটৱৰ্ক_মেম_ৰি	functional-proposal
 통신다리	নেটৱৰ্ক_ব্ৰীজ	functional-proposal
 통신다리항목	নেটৱৰ্ক_ব্ৰীজ_প্রবিষ্ট	functional-proposal
@@ -1050,6 +1105,7 @@ original	localized	status
 통신제어블록	প্রচাৰণ_নিয়ন্ত্রণ_অৱৰুদ্ধ_কৰক	functional-proposal
 통신주소묶기	বান্ধক_ঠিকনা	functional-proposal
 통신창구	নেটৱৰ্ক_পৰ্ট	functional-proposal
+특수	বিশেষ	functional-proposal
 특수문자	বিশেষ_বৰ্ণ	functional-proposal
 틀	ফ্ৰেম_ইনডেক্স	functional-proposal
 틀명령	ফ্ৰেম_নিৰ্দেশনা	functional-proposal
@@ -1058,6 +1114,7 @@ original	localized	status
 틀처리	প্ৰক্ৰিয়া_ফ্ৰেম	functional-proposal
 틀초기화	আৰম্ভণি_কৰক_ফ্ৰেম	functional-proposal
 틀함수	ফ্ৰেম_পদ্ধতি	functional-proposal
+파이썬	পাইথন	functional-proposal
 파일	নথিপত্ৰ	functional-proposal
 파일객체열기	খোলক_ফাইল_অবজেক্ট	functional-proposal
 파일기술자	ফাইল_হেণ্ডেল	functional-proposal
@@ -1101,6 +1158,7 @@ original	localized	status
 파일호출	ফাইল_কলসমূহ	functional-proposal
 파일흐름호출	ফাইল_ষ্ট্ৰিম_কল	functional-proposal
 판	সংস্কৰণ_মান	functional-proposal
+판번호	সংস্কৰণ	functional-proposal
 판이름	সংস্কৰণ_নাম	functional-proposal
 패턴	আৰ্হি_মান	functional-proposal
 편집	সম্পাদনা_মান	functional-proposal
@@ -1142,9 +1200,11 @@ original	localized	status
 프로그램머리크기	এপ্প্_শিৰো_আকাৰ_কৰক	functional-proposal
 프로그램머리항목크기	এপ্প্_শিৰো_প্রবিষ্ট_আকাৰ_কৰক	functional-proposal
 프로그램실행	চলন_এপ্প্	functional-proposal
+플래그	পতাকাবোৰ	functional-proposal
 필드	ফিল্ড_মান	functional-proposal
 필드상수	ফিল্ড_ধ্রুৱক	functional-proposal
 필드이름	ফিল্ড_নাম	functional-proposal
+하나	এক	functional-proposal
 한국	ভাৰত	functional-proposal
 할당	আৱণ্টন_ষ্ট_ৰেজ	functional-proposal
 할일	কার্য্য_কাৰ্য	functional-proposal
@@ -1164,6 +1224,7 @@ original	localized	status
 함수찾기	বিচাৰক_পদ্ধতি	functional-proposal
 함수형	পদ্ধতি_প্ৰকাৰ	functional-proposal
 함수호출	কল_পদ্ধতি	functional-proposal
+합	যোগফল	functional-proposal
 항목	প্রবিষ্ট_মান	functional-proposal
 항목시작	প্রবিষ্ট_আৰম্ভ	functional-proposal
 항목자리	প্রবিষ্ট_স্থান_সলনি_কৰক	functional-proposal
@@ -1192,6 +1253,7 @@ original	localized	status
 호스트시작	হ_ষ্ট_বুট	functional-proposal
 호스트주소	হ_ষ্ট_ঠিকনা	functional-proposal
 호출틀	ফ্ৰেম	functional-proposal
+화면	ইস্ক্ৰিন	functional-proposal
 화면갈무리	স্ক্ৰীণ_ক্লিপিং	functional-proposal
 화면마당	ডেস্কটপ	functional-proposal
 화면요소	ৱিজেট	functional-proposal
@@ -1206,6 +1268,7 @@ original	localized	status
 확인	প্ৰমাণিত_কৰক	functional-proposal
 확장	সম্প্রসাৰণ_মান	functional-proposal
 확장오류	সম্প্রসাৰণ_ত্ৰুটি	functional-proposal
+환경	পৰিৱেশ	functional-proposal
 활동시각	ক্ৰিয়া_কলাপ	functional-proposal
 활성	সক্ৰিয়	functional-proposal
 활성화	সক্ষম_কৰক	functional-proposal

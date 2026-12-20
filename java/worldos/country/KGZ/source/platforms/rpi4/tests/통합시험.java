@@ -1,5 +1,5 @@
 // Copyright 2020. (노성철, nsch78@nate.com, nsch@naver.com) All right reserved
-import 한국어.자바.*;
+import 한국어.Java.*;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import javax.swing.*;
@@ -58,7 +58,7 @@ public class 통합시험 {
                 тууралыгын_аныктоо(арип_маани.canDisplayUpTo("العربيةहिन्दी") == -1, "ARABIC_DEVANAGARI_FONT");
                 JTextArea текст_аймагы = new JTextArea(Текст);
                 текст_аймагы.setFont(арип_маани);
-                JFrame терезе = 화면.терезе("그래픽 жарактуулугун_текшерүү", текст_аймагы, 800, 240);
+                JFrame терезе = экран.терезе("그래픽 жарактуулугун_текшерүү", текст_аймагы, 800, 240);
                 BufferedImage чийүү_маани = new BufferedImage(800, 240, BufferedImage.TYPE_INT_RGB);
                 Graphics2D 붓 = чийүү_маани.createGraphics();
                 терезе.paint(붓); 붓.dispose();

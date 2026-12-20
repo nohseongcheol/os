@@ -38,5 +38,118 @@
     "references": [],
     "verified_lexeme_history": [],
     "compound_status": "Modern function-based project proposals; native-speaker review pending."
+  },
+  "residual_names": {
+    "global_roles": {
+      "설정": "Lebse_zĩiga",
+      "오류": "Yʋsg",
+      "이름": "Yʋʋre",
+      "크기": "Tʋʋmdã_sõor",
+      "파일": "Fisiye",
+      "도구": "Teedo",
+      "취소": "Base",
+      "파일명": "Fisiye_yʋʋre",
+      "값": "Ziiri",
+      "설명": "Bilsi",
+      "암호": "Sogbo",
+      "한쌍": "yɩɩbse",
+      "그림": "desẽ",
+      "하나": "a_ye",
+      "자바": "Java",
+      "파이썬": "Python"
+    },
+    "launcher_local_roles": {},
+    "basis": [
+      "native/inputs/native-tool-roles.tsv",
+      "native/inputs/launcher-local-roles.tsv",
+      "native/inputs/native-path-roles.tsv",
+      "native/inputs/burmese-native-paths.tsv",
+      "naming/desktop-terms.json",
+      "naming/editor-terms.json",
+      "naming/native-tool-terms.json",
+      "naming/native-dictionary-terms.json",
+      "native/inputs/kernel-dictionary-senses.tsv",
+      "native/inputs/kernel-semantic-concepts.tsv",
+      "native/inputs/kernel-community-terms.tsv",
+      "native/inputs/kernel-french-senses.tsv"
+    ],
+    "lexeme_notes": "naming/native-role-evidence.md",
+    "native_review": "pending",
+    "catalog_release": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+  },
+  "dictionary_attestations": {
+    "값": [
+      "Ziiri",
+      "mw/redirect-value"
+    ],
+    "그림": [
+      "desẽ",
+      "wikt-native/Moore",
+      {
+        "entry_language": "Moore",
+        "form": "dessin",
+        "language": "fr",
+        "relation": "borrowed"
+      }
+    ],
+    "도구": [
+      "Teedo",
+      "mw/toolbox"
+    ],
+    "설명": [
+      "Bilsi",
+      "mw/listfiles_description"
+    ],
+    "암호": [
+      "Sogbo",
+      "mw/userlogin-yourpassword"
+    ],
+    "자바": [
+      "Java",
+      "technology/Java"
+    ],
+    "파이썬": [
+      "Python",
+      "technology/Python"
+    ],
+    "하나": [
+      "a ye",
+      "number-tables/mossi.htm"
+    ],
+    "한쌍": [
+      "yɩɩbse",
+      "wikt/pair"
+    ]
+  },
+  "dictionary_sources": {
+    "mw": {
+      "release": "1.44.0",
+      "url": "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    },
+    "wikt-native/Moore/desẽ": {
+      "url": "https://en.wiktionary.org/wiki/des%E1%BA%BD#Moore",
+      "language": "mos"
+    },
+    "word_histories": {
+      "url": "https://en.wiktionary.org/wiki/",
+      "entry": "Look up the recorded local lemma under its language. Explicit comparative sources are linked alongside their forms."
+    },
+    "technology/Java": {
+      "kind": "published programming language name",
+      "url": "https://docs.oracle.com/javase/specs/jls/se21/html/index.html"
+    },
+    "technology/Python": {
+      "kind": "published programming language name",
+      "name_history": "https://docs.python.org/3/faq/general.html#why-is-it-called-python",
+      "url": "https://www.python.org/psf/trademarks/"
+    },
+    "number-tables/mossi.htm": {
+      "language": "Mossi",
+      "sha256": "df7965a39fafa5c0830e40dd04218dad0a9e0888410abe328616d8b5fe5498be",
+      "url": "https://www.omniglot.com/language/numbers/mossi.htm"
+    },
+    "wikt/pair": {
+      "url": "https://en.wiktionary.org/wiki/pair#English"
+    }
   }
 }

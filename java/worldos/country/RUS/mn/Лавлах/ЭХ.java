@@ -9,15 +9,15 @@ public class ЭХ {
         Files.writeString(Файл, "Hello from WorldOS!\n");
         System.out.print(Files.readString(Файл));
         SwingUtilities.invokeLater(() -> {
-            JFrame window = new JFrame("WorldOS · OpenJDK · Swing");
+            JFrame цонх = new JFrame("WorldOS · OpenJDK · Swing");
             JButton button = new JButton("Hello / 안녕하세요 / こんにちは / مرحباً");
             button.setFont(new Font("Dialog", Font.PLAIN, 24));
-            button.addActionListener(event -> JOptionPane.showMessageDialog(window, "Swing is running inside Linux."));
-            window.add(button);
-            window.setSize(720, 200);
-            window.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-            window.setLocationRelativeTo(null);
-            window.setVisible(true);
+            button.addActionListener(үйлдэл -> JOptionPane.showMessageDialog(цонх, "Swing is running inside Linux."));
+            цонх.add(button);
+            цонх.setSize(720, 200);
+            цонх.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+            цонх.setLocationRelativeTo(null);
+            цонх.setVisible(true);
         });
     }
 }

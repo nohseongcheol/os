@@ -23,7 +23,7 @@ void *memset(void *መዓልቦ_ዋጋ, int ዋጋ, size_t 바이트수) {
 }
 int putchar(int 문자) { unsigned char ዋጋ = 문자; return write(1, &ዋጋ, 1) == 1 ? ዋጋ : EOF; }
 int puts(const char *ሕብረ_ቁምፊ_ዋጋ) {
-    size_t ንውሓት_ዋጋ = strlen(ሕብረ_ቁምፊ_ዋጋ), 위치 = 0;
-    while (위치 < ንውሓት_ዋጋ) { ssize_t 결과 = write(1, ሕብረ_ቁምፊ_ዋጋ + 위치, ንውሓት_ዋጋ - 위치); if (결과 <= 0) return EOF; 위치 += 결과; }
+    size_t ንውሓት_ዋጋ = strlen(ሕብረ_ቁምፊ_ዋጋ), ኣቀማምጣ = 0;
+    while (ኣቀማምጣ < ንውሓት_ዋጋ) { ssize_t 결과 = write(1, ሕብረ_ቁምፊ_ዋጋ + ኣቀማምጣ, ንውሓት_ዋጋ - ኣቀማምጣ); if (결과 <= 0) return EOF; ኣቀማምጣ += 결과; }
     return putchar('\n') == EOF ? EOF : 0;
 }

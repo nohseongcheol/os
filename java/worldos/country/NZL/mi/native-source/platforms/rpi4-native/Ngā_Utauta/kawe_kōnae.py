@@ -30,7 +30,7 @@ def whakahaere():
     if kāwai_uara not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         인수해석기.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(tohenga_HUĀNGA.arguments) > 7 or any(len(aho_raraunga.encode('utf-8')) > 255 or '\n' in aho_raraunga or '\r' in aho_raraunga for aho_raraunga in tohenga_HUĀNGA.arguments):
-        인수해석기.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        인수해석기.error('인수는 mōrahi 7개, 각각 UTF-8 255바이트 이하입니다.')
     Kōwhiringa = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if tohenga_HUĀNGA.vnc: Kōwhiringa += ['-vnc', tohenga_HUĀNGA.vnc]
     Hātepe = subprocess.Popen(tono() + Kōwhiringa, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -40,8 +40,8 @@ def whakahaere():
         while 확인표시 not in 출력결과:
             if time.monotonic() > mutu_OFFSET: raise RuntimeError('UART timeout: ' + 출력결과.decode('utf-8', 'replace'))
             for 누름값, _ in pūtīpako.select(0.1):
-                조각 = 누름값.fileobj.read(4096)
-                if 조각: 출력결과.extend(조각)
+                kongakonga = 누름값.fileobj.read(4096)
+                if kongakonga: 출력결과.extend(kongakonga)
             if b'PANIC:' in 출력결과 or b'FAIL ' in 출력결과: raise RuntimeError(출력결과.decode('utf-8', 'replace'))
             if Hātepe.poll() is not None: raise RuntimeError('QEMU exited: ' + 출력결과.decode('utf-8', 'replace'))
         return bytes(출력결과)

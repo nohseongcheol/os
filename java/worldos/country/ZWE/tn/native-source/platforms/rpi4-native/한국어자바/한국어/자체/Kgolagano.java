@@ -11,7 +11,7 @@ public final class Kgolagano {
         } catch (java.io.IOException phoso) { throw 예외변환.I_O(phoso); }
         catch (RuntimeException phoso) { throw 예외변환.diragatsa_Taelo(phoso); }
     }
-    public 입력흐름 입력() throws 입출력예외 {
+    public 입력흐름 Tsenya() throws 입출력예외 {
         try { return new 입력흐름(표준연결.getInputStream());
         } catch (java.io.IOException phoso) { throw 예외변환.I_O(phoso); }
         catch (RuntimeException phoso) { throw 예외변환.diragatsa_Taelo(phoso); }

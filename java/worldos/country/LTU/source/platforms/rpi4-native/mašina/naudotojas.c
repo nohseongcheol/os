@@ -36,7 +36,7 @@ extern int naudotojas_įvesti(uintptr_t įrašas_p, uintptr_t eilė_Saugykla, ui
 extern void naudotojas_grąžinti(void);
 extern void 커널중단(const char *) __attribute__((noreturn));
 static uint64_t šaknis_ADDRESS[512] __attribute__((aligned(4096)));
-static uint64_t 가운데[4][512] __attribute__((aligned(4096)));
+static uint64_t vidurys[4][512] __attribute__((aligned(4096)));
 static uint64_t puslapis_Sąrašas[naudotojas_puslapis_COUNT] __attribute__((aligned(4096)));
 static uint8_t Teisės_Sąrašas[naudotojas_puslapis_COUNT];
 static int Aktyvus, Failas_Sąrašas[16], 리눅스규약;
@@ -101,22 +101,22 @@ static void Stok_SKIRTASIS_LAIKAS(void) {
     __asm__ volatile("dsb sy" ::: "memory");
 }
 static void Start_SKIRTASIS_LAIKAS(void) {
-    uint64_t 간격 = dažnis * 2, įjungti = 1;
-    terminas_TIME = laikrodis_VALUE() + 간격;
-    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(간격), "r"(įjungti) : "memory");
+    uint64_t Tarpai = dažnis * 2, įjungti = 1;
+    terminas_TIME = laikrodis_VALUE() + Tarpai;
+    __asm__ volatile("msr cntp_tval_el0, %0; msr cntp_ctl_el0, %1; isb" :: "r"(Tarpai), "r"(įjungti) : "memory");
 }
 void 사용자체계준비(void) {
     for (unsigned duomenų_blokas = 0; duomenų_blokas < 4; duomenų_blokas++) {
-        šaknis_ADDRESS[duomenų_blokas] = (uintptr_t)가운데[duomenų_blokas] | 3;
+        šaknis_ADDRESS[duomenų_blokas] = (uintptr_t)vidurys[duomenų_blokas] | 3;
         for (unsigned 순번 = 0; 순번 < 512; 순번++) {
             uintptr_t ADDRESS = ((uintptr_t)duomenų_blokas << 30) | ((uintptr_t)순번 << 21);
-            가운데[duomenų_blokas][순번] = ADDRESS | 1 | prieiga_žymeklis | naudotojas_Ne_Vykdyti;
-            if (ADDRESS >= 0xfc000000ul) 가운데[duomenų_blokas][순번] |= Ne_Vykdyti_teisė; // Device-nGnRnE
-            else 가운데[duomenų_blokas][순번] |= 보통기억; // Normal, non-cacheable
+            vidurys[duomenų_blokas][순번] = ADDRESS | 1 | prieiga_žymeklis | naudotojas_Ne_Vykdyti;
+            if (ADDRESS >= 0xfc000000ul) vidurys[duomenų_blokas][순번] |= Ne_Vykdyti_teisė; // Device-nGnRnE
+            else vidurys[duomenų_blokas][순번] |= 보통기억; // Normal, non-cacheable
         }
     }
     for (unsigned SECOND_VALUE = 0; SECOND_VALUE < naudotojas_puslapis_COUNT / 512; SECOND_VALUE++)
-        가운데[0][(naudotojas_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(puslapis_Sąrašas + SECOND_VALUE * 512) | 3;
+        vidurys[0][(naudotojas_BASE >> 21) + SECOND_VALUE] = (uintptr_t)(puslapis_Sąrašas + SECOND_VALUE * 512) | 3;
     for (unsigned 순번 = 0; 순번 < naudotojas_puslapis_COUNT; 순번++) puslapis_Sąrašas[순번] = (naudotojas_BASE + 순번 * puslapio_formatas) | branduolys_puslapis;
     uint64_t atmintis_atributas_registras = 0x4400, ADDRESS_Vertimas_valdymas = 32 | (3ul << 12) | (1ul << 23), 체계제어저장값;
     __asm__ volatile("dsb sy; msr mair_el1, %0; msr tcr_el1, %1; msr ttbr0_el1, %2; msr ttbr1_el1, xzr; isb"
@@ -235,9 +235,9 @@ static int kopijuoti_kelias(uintptr_t ADDRESS, char *KELIAS) {
 static intptr_t branduolys_KR(intptr_t REZULTATAS) { return REZULTATAS < 0 ? -klaidos_numeris : REZULTATAS; }
 static int 대응파일기술자(uint64_t Failas_rodyklė) { return Failas_rodyklė >= 3 && Failas_rodyklė < 19 ? Failas_Sąrašas[Failas_rodyklė - 3] : -1; }
 static int 통신끝점소유(uint64_t Failas_rodyklė) { return Failas_rodyklė >= 32 && Failas_rodyklė < 56 && 통신끝점들[Failas_rodyklė - 32]; }
-static int 주소입력(uintptr_t 가리킴값, size_t 길이, struct pk_sockaddr_in *ADDRESS) {
-    if (길이 != sizeof(*ADDRESS)) return -22;
-    if (!naudotojas_diapazonas(가리킴값, 길이, 0)) return -14;
+static int 주소입력(uintptr_t 가리킴값, size_t ilgis, struct pk_sockaddr_in *ADDRESS) {
+    if (ilgis != sizeof(*ADDRESS)) return -22;
+    if (!naudotojas_diapazonas(가리킴값, ilgis, 0)) return -14;
     memcpy(ADDRESS, (const void *)가리킴값, sizeof(*ADDRESS));
     return ADDRESS->sin_family == AF_INET ? 0 : -97;
 }
@@ -252,7 +252,7 @@ static void ADDRESS_išeiga(uintptr_t 가리킴값, uintptr_t 길이포인터, p
     struct pk_sockaddr_in VALUE; memset(&VALUE, 0, sizeof(VALUE));
     VALUE.sin_family = AF_INET; VALUE.sin_port = pk_htons(prievado_numeris); VALUE.sin_addr.s_addr = pk_htonl(ADDRESS);
     if (kaupti_pajėgumas) memcpy((void *)가리킴값, &VALUE, kaupti_pajėgumas);
-    pk_socklen_t 길이 = sizeof(VALUE); memcpy((void *)길이포인터, &길이, sizeof(길이));
+    pk_socklen_t ilgis = sizeof(VALUE); memcpy((void *)길이포인터, &ilgis, sizeof(ilgis));
 }
 extern uintptr_t Lenta_kanalas(uintptr_t, uintptr_t);
 static intptr_t 자체체계호출(naudotojas_kadras *Failas_įrašas) {
@@ -348,7 +348,7 @@ static intptr_t 자체체계호출(naudotojas_kadras *Failas_įrašas) {
         return 0;
     }
     case 14: return (int32_t)보드글자읽기();
-    case 15: // args(-1,0,0)=prekė_COUNT; args(index,buffer,capacity)=UTF-8 길이
+    case 15: // args(-1,0,0)=prekė_COUNT; args(index,buffer,capacity)=UTF-8 ilgis
         if (첫째값 == UINTPTR_MAX) return 전달인수개수;
         if (첫째값 >= 전달인수개수) return -22;
         if (simbolio_kodas <= 전달인수길이[첫째값]) return -36;
@@ -363,7 +363,7 @@ static intptr_t 자체체계호출(naudotojas_kadras *Failas_įrašas) {
         REZULTATAS=(int32_t)보드글자읽기();
         if(REZULTATAS==-4096)return REZULTATAS;
         Start_SKIRTASIS_LAIKAS();return REZULTATAS<0?-11:REZULTATAS;
-    case 17: { // 유한한 협력 Palauk_VALUE: 통신 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
+    case 17: { // 유한한 협력 Palauk_VALUE: Ryšiai 처리를 계속하며 CPU 독점 제한을 새로 시작한다.
         if (첫째값 > 100) return -22;
         uint64_t baigti_pokalbį_TIME = laikrodis_VALUE() + dažnis * 첫째값 / 1000;
         do { 통신망살피기(); 파일전송살피기(); __asm__ volatile("yield"); } while (laikrodis_VALUE() < baigti_pokalbį_TIME);
@@ -372,9 +372,9 @@ static intptr_t 자체체계호출(naudotojas_kadras *Failas_įrašas) {
     case 18: { // kind(0), mkdir(1), rmdir(2); VFS가 경로와 pirminis_VALUE·빈 폴더를 검사한다.
         if (SECOND_VALUE > 2) return -22;
         REZULTATAS = kopijuoti_kelias(첫째값, KELIAS); if (REZULTATAS) return REZULTATAS;
-        unsigned 길이 = 0; while (KELIAS[길이]) 길이++;
-        REZULTATAS = 자바경로시작(길이); if (REZULTATAS < 0) return REZULTATAS;
-        for (unsigned 순번 = 0; 순번 < 길이; 순번++) 자바경로바이트(순번, (unsigned char)KELIAS[순번]);
+        unsigned ilgis = 0; while (KELIAS[ilgis]) ilgis++;
+        REZULTATAS = 자바경로시작(ilgis); if (REZULTATAS < 0) return REZULTATAS;
+        for (unsigned 순번 = 0; 순번 < ilgis; 순번++) 자바경로바이트(순번, (unsigned char)KELIAS[순번]);
         return SECOND_VALUE == 0 ? 자바항목종류() : SECOND_VALUE == 1 ? 자바폴더만들기() : 자바폴더지우기();
     }
     case 20:
@@ -384,7 +384,7 @@ static intptr_t 자체체계호출(naudotojas_kadras *Failas_įrašas) {
     case 21:
         if(simbolio_kodas>127)return -22;if(!naudotojas_diapazonas(SECOND_VALUE,simbolio_kodas*sizeof(uint32_t),0))return -14;
         return 화면글(savininkas_objektas,첫째값,(const uint32_t *)SECOND_VALUE,simbolio_kodas);
-    case 22: // 화면 Dydis užklausa_VALUE: 0=너비, 1=높이. 사용자에게 주소를 노출하지 않는다.
+    case 22: // 화면 Dydis užklausa_VALUE: 0=plotis, 1=aukštis. 사용자에게 주소를 노출하지 않는다.
         if (첫째값 > 1) return -22;
         if (!보드화면기억공간()) return -19;
         return 첫째값 == 0 ? 보드화면너비() : 보드화면높이();
@@ -446,7 +446,7 @@ static intptr_t 자체체계호출(naudotojas_kadras *Failas_įrašas) {
 }
 #include "리눅스호환.inc"
 static intptr_t 체계호출(naudotojas_kadras *Failas_įrašas) {
-    network_poll();
+    통신망살피기();
     return 리눅스규약 ? 리눅스체계호출(Failas_įrašas) : 자체체계호출(Failas_įrašas);
 }
 static void grąžinti_branduolys(naudotojas_kadras *Failas_įrašas, int REZULTATAS) {
@@ -581,3 +581,14 @@ uintptr_t Lenta_naudotojas_tikrinti(void) {
         if (사용자실행파일검사(잘못된실행항목들[순번].duomenys, 잘못된실행항목들[순번].Dydis) != 사용자실행파일오류) return 순번 + 1;
     return 0;
 }
+
+extern __typeof__(Lenta_naudotojas_Failas) board_user_file __attribute__((alias("Lenta_naudotojas_Failas")));
+extern __typeof__(Lenta_naudotojas_tikrinti) board_user_validate __attribute__((alias("Lenta_naudotojas_tikrinti")));
+extern __typeof__(Lenta_naudotojas_vykdyti) board_user_run __attribute__((alias("Lenta_naudotojas_vykdyti")));
+extern __typeof__(Lenta_vartotojo_valdiklis) board_user_control __attribute__((alias("Lenta_vartotojo_valdiklis")));
+extern __typeof__(vartotojo_išimtinė_situacija) user_exception __attribute__((alias("vartotojo_išimtinė_situacija")));
+extern __typeof__(보드사용자리눅스파일) board_user_linux_file __attribute__((alias("보드사용자리눅스파일")));
+extern __typeof__(보드인수바이트) board_args_byte __attribute__((alias("보드인수바이트")));
+extern __typeof__(보드인수시작) board_args_begin __attribute__((alias("보드인수시작")));
+extern __typeof__(사용자실행파일검사) user_validate_elf __attribute__((alias("사용자실행파일검사")));
+extern __typeof__(사용자체계준비) user_system_init __attribute__((alias("사용자체계준비")));

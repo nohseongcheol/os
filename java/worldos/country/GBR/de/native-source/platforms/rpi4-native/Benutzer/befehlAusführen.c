@@ -11,3 +11,5 @@ int benutzerStarten(int weitergeleitetWert) {
 }
 void *memset(void *datenPosition, int Wert, size_t eintragAnzahl) { unsigned char *zielDaten = datenPosition; while (eintragAnzahl--) *zielDaten++ = Wert; return datenPosition; }
 void *memcpy(void *zielDaten, const void *zeichenketteDaten, size_t eintragAnzahl) { unsigned char *ersterWert = zielDaten; const unsigned char *zweiterWert = zeichenketteDaten; while (eintragAnzahl--) *ersterWert++ = *zweiterWert++; return zielDaten; }
+
+extern __typeof__(benutzerStarten) user_start __attribute__((alias("benutzerStarten")));

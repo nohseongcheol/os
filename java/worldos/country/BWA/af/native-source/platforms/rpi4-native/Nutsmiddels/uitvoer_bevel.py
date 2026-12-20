@@ -50,10 +50,10 @@ def 모의기계():
 def 해상도읽기(Teks):
     if not re.fullmatch(r'[0-9]{3,4}x[0-9]{3,4}', Teks):
         raise argparse.ArgumentTypeError('resolusie_VALUE formaat_VALUE: 1920x1080')
-    너비, 높이 = map(int, Teks.split('x'))
-    if not (640 <= 너비 <= 1920 and 480 <= 높이 <= 1080):
-        raise argparse.ArgumentTypeError('Bystand_VALUE snit: 너비 640~1920, 높이 480~1080')
-    return 너비, 높이
+    breedte, hoogte = map(int, Teks.split('x'))
+    if not (640 <= breedte <= 1920 and 480 <= hoogte <= 1080):
+        raise argparse.ArgumentTypeError('Bystand_VALUE snit: breedte 640~1920, hoogte 480~1080')
+    return breedte, hoogte
 
 
 def Opdrag(resolusie_VALUE=(640, 480)):
@@ -61,10 +61,10 @@ def Opdrag(resolusie_VALUE=(640, 480)):
     지원목록 = subprocess.check_output(muur_VALUE + ['-machine', 'help'], universal_newlines=True)
     if 'raspi4b ' not in 지원목록:
         raise SystemExit('이 QEMU는 raspi4b를 지원하지 않습니다. 최신 QEMU 경로를 QEMU_AARCH64로 지정하세요.')
-    너비, 높이 = 해상도읽기('{}x{}'.format(*resolusie_VALUE))
+    breedte, hoogte = 해상도읽기('{}x{}'.format(*resolusie_VALUE))
     return muur_VALUE + ['-M', 'raspi4b', '-smp', '4', '-m', '2G',
-                   '-global', 'bcm2835-fb.xres=' + str(너비),
-                   '-global', 'bcm2835-fb.yres=' + str(높이), '-kernel',
+                   '-global', 'bcm2835-fb.xres=' + str(breedte),
+                   '-global', 'bcm2835-fb.yres=' + str(hoogte), '-kernel',
                    str(Project_wortel / 'build/kernel8.img'), '-no-reboot'] + 원격난수인수()
 
 
@@ -84,7 +84,7 @@ def Loop():
     ontleder.add_argument('--pip', action='store_true', help='PyPI bron_boom bondel 중계 Loop (--network 필요, MicroPython 호환 소스만)')
     ontleder.add_argument('--pip-port', type=int, default=8027, help='bondel 중계의 localhost TCP hardeware_ombou')
     ontleder.add_argument('--pip-cache', type=Path, default=Project_wortel/'build/pip-cache')
-    ontleder.add_argument('--pip-offline', action='store_true', help='이미 받은 배포 파일만 제공')
+    ontleder.add_argument('--pip-offline', action='store_true', help='이미 받은 Verdeling 파일만 제공')
     argument_ARRAY = ontleder.parse_args()
     if argument_ARRAY.remote:
         argument_ARRAY.network=True

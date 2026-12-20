@@ -11,11 +11,13 @@ int používateľ_START(int 미사용값){
 void *memset(void*údaje_pozícia,int bod_kódu,size_t položka_COUNT){unsigned char*cieľ_údaje=údaje_pozícia;while(položka_COUNT--)*cieľ_údaje++=bod_kódu;return údaje_pozícia;}
 void *memcpy(void*cieľ_údaje,const void*reťazec_údaje,size_t položka_COUNT){unsigned char*첫째값=cieľ_údaje;const unsigned char*SECOND_VALUE=reťazec_údaje;while(položka_COUNT--)*첫째값++=*SECOND_VALUE++;return cieľ_údaje;}
 /* 게스트 ELF는 16 KiB 이하: 두 이름이 같은 SVC 본문을 복제하지 않게 한다. */
-__attribute__((noinline)) int pk_rectangle(unsigned X_súradnica,unsigned Y_súradnica,unsigned 너비,unsigned výška_VALUE,unsigned 색상){return 화면사각형(X_súradnica,Y_súradnica,너비,výška_VALUE,색상);}
+__attribute__((noinline)) int pk_rectangle(unsigned X_súradnica,unsigned Y_súradnica,unsigned šírka,unsigned výška_VALUE,unsigned 색상){return 화면사각형(X_súradnica,Y_súradnica,šírka,výška_VALUE,색상);}
 __attribute__((noinline)) unsigned pk_ticks_ms(void){return 사용자호출(7,0,0,0,0,0,0);}
 __attribute__((noinline)) int pk_graphics_wait(void){return 화면키기다리기();}
-int kresliť_obdĺžnik(unsigned 가로,unsigned vertikála_pozícia,unsigned 너비,unsigned výška_VALUE,unsigned 색상){return pk_rectangle(가로,vertikála_pozícia,너비,výška_VALUE,색상);}
-unsigned 밀리초(void){return pk_ticks_ms();}
+int kresliť_obdĺžnik(unsigned 가로,unsigned vertikála_pozícia,unsigned šírka,unsigned výška_VALUE,unsigned 색상){return pk_rectangle(가로,vertikála_pozícia,šírka,výška_VALUE,색상);}
+unsigned milisekunda(void){return pk_ticks_ms();}
 int 그림기다리기(void){return pk_graphics_wait();}
 int 화면너비(void){return 화면너비읽기();}
 int 화면높이(void){return 화면높이읽기();}
+
+extern __typeof__(používateľ_START) user_start __attribute__((alias("používateľ_START")));

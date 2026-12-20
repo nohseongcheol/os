@@ -16,8 +16,18 @@ static volatile uint32_t mailboxData[64] __attribute__((aligned(16)));
 static unsigned screenReady;
 static uint32_t armMemoryKiB;
 
-void *memset(void *dataPosition, int characterCode, size_t itemCount) { unsigned char *nextOffset = dataPosition; while (itemCount--) *nextOffset++ = characterCode; return dataPosition; }
-void *memcpy(void *destinationData, const void *stringData, size_t itemCount) { unsigned char *firstValue = destinationData; const unsigned char *secondValue = stringData; while (itemCount--) *firstValue++ = *secondValue++; return destinationData; }
+void *fillMemoryBytes(void *destination, int fillByte, size_t byteCount) {
+    for (size_t byteIndex = 0; byteIndex < byteCount; ++byteIndex) {
+        ((unsigned char *)destination)[byteIndex] = (unsigned char)fillByte;
+    }
+    return destination;
+}
+void *copyMemoryBytes(void *destination, const void *source, size_t byteCount) {
+    for (size_t byteIndex = 0; byteIndex < byteCount; ++byteIndex) {
+        ((unsigned char *)destination)[byteIndex] = ((const unsigned char *)source)[byteIndex];
+    }
+    return destination;
+}
 
 static int mailbox(void) {
     uint32_t request = (uint32_t)(uintptr_t)mailboxData | 8;
@@ -66,7 +76,7 @@ machineWord boardRawGetc(void) {
     return value & 255;
 }
 machineWord boardGetc(void) {
-    network_poll();
+    inspectNetwork();
     static unsigned inPacket,usedCapacity; static unsigned char packetData[6];
     if(terminalPending())return (uint32_t)-4096;
     if(streams){int32_t characterCode=jshellInput();if(characterCode!=-3)return (uint32_t)characterCode;}
@@ -132,15 +142,15 @@ void boardInit(void) {
     memoryBarrier();
     putsUart("JKOROS AARCH64 BARE METAL\r\n");
     userSystemInit();
-    network_init();
+    prepareNetwork();
 }
-machineWord boardFtp(machineWord action) { return (uint32_t)ftp_control((int)action); }
+machineWord boardFtp(machineWord action) { return (uint32_t)fileTransferControl((int)action); }
 machineWord boardNetworkStatus(machineWord entryValue, machineWord index) { return readNetworkStatus(entryValue, index); }
 machineWord boardNetworkSettings(machineWord action, machineWord address, machineWord maskValue, machineWord gatewayValue) { return (uint32_t)configureNetwork(action, address, maskValue, gatewayValue); }
 machineWord boardSendResponse(machineWord address, machineWord orderValue) { return (uint32_t)startResponseTest(address, orderValue); }
 machineWord boardReadResponse(machineWord entryValue) { return (uint32_t)readResponseTest(entryValue); }
 machineWord boardPowerOff(void) {
-    ftp_control(0);
+    fileTransferControl(0);
     for (unsigned index=0; index<32; index++) closeNetwork(index);
     for (unsigned index=0; index<4; index++) boardUserControl(32+index);
     __asm__ volatile("msr daifset, #15; dsb sy" ::: "memory");
@@ -207,7 +217,7 @@ static int currentTask;
 extern void contextSwitch(context *, context *);
 extern void javaTask(int32_t);
 machineWord boardYield(void) {
-    network_poll();
+    inspectNetwork();
     int previousItem = currentTask, nextItem = (previousItem + 1) % 3;
     while (nextItem != previousItem && !isRunning[nextItem]) nextItem = (nextItem + 1) % 3;
     if (nextItem != previousItem) {
@@ -227,7 +237,7 @@ static void taskBootstrap(void) {
 }
 machineWord boardTaskCreate(machineWord identifierValue) {
     if (identifierValue < 1 || identifierValue > 2 || isRunning[identifierValue]) return (uint32_t)-1;
-    memset(&contexts[identifierValue], 0, sizeof(context));
+    fillMemoryBytes(&contexts[identifierValue], 0, sizeof(context));
     *(uint64_t *)stacks[identifierValue - 1] = 0x6b6f726f7373746bull;
     contexts[identifierValue].saved[11] = (uintptr_t)taskBootstrap;
     contexts[identifierValue].saved[12] = (uintptr_t)(stacks[identifierValue - 1] + sizeof(stacks[0]));
@@ -248,3 +258,22 @@ machineWord boardQuerySystem(machineWord entryValue, machineWord index) {
     return 0;
 }
 int *pk_errno_location(void) { static int errors[3]; return &errors[currentTask]; }
+
+extern __typeof__(boardChannel) board_channel __attribute__((alias("boardChannel")));
+extern __typeof__(boardEl) board_el __attribute__((alias("boardEl")));
+extern __typeof__(boardException) board_exception __attribute__((alias("boardException")));
+extern __typeof__(boardFramebuffer) board_framebuffer __attribute__((alias("boardFramebuffer")));
+extern __typeof__(boardFtp) board_ftp __attribute__((alias("boardFtp")));
+extern __typeof__(boardGetc) board_getc __attribute__((alias("boardGetc")));
+extern __typeof__(boardInit) board_init __attribute__((alias("boardInit")));
+extern __typeof__(boardMillis) board_millis __attribute__((alias("boardMillis")));
+extern __typeof__(boardPutc) board_putc __attribute__((alias("boardPutc")));
+extern __typeof__(boardRawGetc) board_raw_getc __attribute__((alias("boardRawGetc")));
+extern __typeof__(boardStop) board_stop __attribute__((alias("boardStop")));
+extern __typeof__(boardStreams) board_streams __attribute__((alias("boardStreams")));
+extern __typeof__(boardTaskCreate) board_task_create __attribute__((alias("boardTaskCreate")));
+extern __typeof__(boardTaskState) board_task_state __attribute__((alias("boardTaskState")));
+extern __typeof__(boardYield) board_yield __attribute__((alias("boardYield")));
+extern __typeof__(kernelPanic) kernel_panic __attribute__((alias("kernelPanic")));
+extern __typeof__(fillMemoryBytes) memset __attribute__((alias("fillMemoryBytes")));
+extern __typeof__(copyMemoryBytes) memcpy __attribute__((alias("copyMemoryBytes")));

@@ -41,11 +41,11 @@ public final class 체계호출 {
         return 현재과정.부모식별자();
     }
 
-    public int 열기(과정 현재과정, String 이름, int 깃발) {
+    public int 열기(과정 현재과정, String नालो, int 깃발) {
         if (깃발 != 읽기만) {
             return -30;
         }
-        return 현재과정.파일서술자().열기(이름);
+        return 현재과정.파일서술자().열기(नालो);
     }
 
     public int 읽기(과정 현재과정, int 서술자, byte[] 받을곳, int 크기) {
@@ -90,12 +90,12 @@ public final class 체계호출 {
         return 현재과정.파일서술자().지정복제(서술자, 새서술자);
     }
 
-    public int 접근가능(String 이름, int 방식) {
-        파일정보 정보 = 파일체계.정보(이름);
-        if (정보 == null) {
+    public int 접근가능(String नालो, int 방식) {
+        파일정보 ॼाण = 파일체계.ॼाण(नालो);
+        if (ॼाण == null) {
             return -2;
         }
-        if ((방식 & 1) != 0 && (정보.형태() & 0111) == 0) {
+        if ((방식 & 1) != 0 && (ॼाण.형태() & 0111) == 0) {
             return -13;
         }
         if ((방식 & 2) != 0) {
@@ -104,8 +104,8 @@ public final class 체계호출 {
         return 0;
     }
 
-    public int 작업목록바꾸기(String 이름) {
-        return "/".equals(이름) ? 0 : -20;
+    public int 작업목록바꾸기(String नालो) {
+        return "/".equals(नालो) ? 0 : -20;
     }
 
     public String 현재작업목록(int 받을크기) {
@@ -118,7 +118,7 @@ public final class 체계호출 {
     public int 유효무리식별자() { return 0; }
 
     public int 파일동기화(과정 현재과정, int 서술자) {
-        return 현재과정.파일서술자().정보(서술자) == null ? -9 : 0;
+        return 현재과정.파일서술자().ॼाण(서술자) == null ? -9 : 0;
     }
 
     public void 모두동기화() {
@@ -126,8 +126,8 @@ public final class 체계호출 {
     }
 
     public boolean 단말인가(과정 현재과정, int 서술자) {
-        파일정보 정보 = 현재과정.파일서술자().정보(서술자);
-        return 정보 != null && (정보.형태() & 0170000) == 0020000;
+        파일정보 ॼाण = 현재과정.파일서술자().ॼाण(서술자);
+        return ॼाण != null && (ॼाण.형태() & 0170000) == 0020000;
     }
 
     public int 파일제어(과정 현재과정, int 서술자, int 명령, int 인자) {
@@ -141,7 +141,7 @@ public final class 체계호출 {
             return 현재과정.파일서술자().실행시닫기설정(서술자, (인자 & 1) != 0);
         }
         if (명령 == 3) {
-            return 현재과정.파일서술자().정보(서술자) == null ? -9 : 읽기만;
+            return 현재과정.파일서술자().ॼाण(서술자) == null ? -9 : 읽기만;
         }
         if (명령 == 4) {
             return 인자 == 읽기만 ? 0 : -30;
@@ -149,20 +149,20 @@ public final class 체계호출 {
         return -22;
     }
 
-    public int 만들기(String 이름, int 권한) {
+    public int 만들기(String नालो, int 권한) {
         return -30;
     }
 
     public 파일정보 서술자정보(과정 현재과정, int 서술자) {
-        return 현재과정.파일서술자().정보(서술자);
+        return 현재과정.파일서술자().ॼाण(서술자);
     }
 
     public 체계정보 체계정보() {
         return new 체계정보("JIndOS", "JIndOS", "0.1", "Java managed kernel", "i386");
     }
 
-    public 파일정보 파일정보(String 이름) {
-        return 파일체계.정보(이름);
+    public 파일정보 파일정보(String नालो) {
+        return 파일체계.ॼाण(नालो);
     }
 
     public 과정 과정복제(과정 부모) {
@@ -199,8 +199,8 @@ public final class 체계호출 {
 
     public int 프로그램끝늘리기(과정 현재과정, int 증가량) {
         int 이전끝 = 현재과정.프로그램끝();
-        int 결과 = 프로그램끝(현재과정, 이전끝 + 증가량);
-        return 결과 < 0 ? 결과 : 이전끝;
+        int फलु = 프로그램끝(현재과정, 이전끝 + 증가량);
+        return फलु < 0 ? फलु : 이전끝;
     }
 
     public int 실행(과정 현재과정, byte[] 실행파일) {

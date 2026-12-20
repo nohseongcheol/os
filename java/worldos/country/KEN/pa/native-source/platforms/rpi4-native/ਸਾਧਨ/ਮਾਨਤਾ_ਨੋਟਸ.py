@@ -32,7 +32,7 @@ def ਚਲਾਓ_2():
         if ਹੈਸ਼_ਲਿਖਤ_ਪੱਤਰ(ਪ੍ਰੋਜੈਕਟ_ਰੂਟ/ਮਾਰਗ) != 기대값: raise SystemExit('명명 검사 ਪਿਛਲਾ_ਕੀਮਤ 바뀐 C ਸਰੋਤ: '+ਮਾਰਗ)
     자바검사 = json.loads((ਮਾਨਤਾ_ਰਸਤਾ/'jvm/report.json').read_text())
     직접화면 = json.loads((ਮਾਨਤਾ_ਰਸਤਾ/'swing/report.json').read_text())
-    if not 직접화면.get('direct_korean_gui'): raise SystemExit('ਪੰਜਾਬੀ 직접 화면 ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼ 시험 필요')
+    if not 직접화면.get('direct_korean_gui'): raise SystemExit('ਪੰਜਾਬੀ 직접 ਸਕਰੀਨ ਅਮਲ_ਕਰੋ_ਆਦੇਸ਼ 시험 필요')
     ਚੈਕ_ਕਰੋ_ਬਾਈਟ_ਕੀਮਤ = json.loads((ਮਾਨਤਾ_ਰਸਤਾ/'naming/direct-bytecode.json').read_text())
     if not ਚੈਕ_ਕਰੋ_ਬਾਈਟ_ਕੀਮਤ['passed'] or ਚੈਕ_ਕਰੋ_ਬਾਈਟ_ਕੀਮਤ['jar_sha256'] != ਹੈਸ਼_ਲਿਖਤ_ਪੱਤਰ(ਪ੍ਰੋਜੈਕਟ_ਰੂਟ/'dist/jkoros-native-korean.jar'):
         raise SystemExit('현재 ਪੰਜਾਬੀ 라이브러리의 직접 호출 바이트코드 ਤਸਦੀਕ 필요')
@@ -49,18 +49,18 @@ def ਚਲਾਓ_2():
     if sorted(ਚੈਕ_ਕਰੋ_ਆਕਾਰ['resolutions']) != [[640,480],[1920,1080]]:
         raise SystemExit('두 해상도의 모서리 ਆਕਾਰ 조절 시험 필요')
     if not 예제검사.get('swing_example_korean_input_button_label_and_close') or 예제검사['examples_executed'] != 13:
-        raise SystemExit('ਪੰਜਾਬੀ Swing 창을 포함한 예제 13개 시험 필요')
+        raise SystemExit('ਪੰਜਾਬੀ Swing 창을 포함한 ਉਦਾਹਰਨਾਂ 13개 시험 필요')
     if sorted(ਚੈਕ_ਕਰੋ_ਰੂਪਾਂਤਰ['resolutions']) != [[640,480], [1280,720], [1920,1080]]:
-        raise SystemExit('640×480, 1280×720, 1920×1080 ਅਸਲ_ਸਮੱਗਰੀ 화면 시험 필요')
+        raise SystemExit('640×480, 1280×720, 1920×1080 ਅਸਲ_ਸਮੱਗਰੀ ਸਕਰੀਨ 시험 필요')
     if 자바검사['korean_library_sha256'] != ਹੈਸ਼_ਲਿਖਤ_ਪੱਤਰ(ਪ੍ਰੋਜੈਕਟ_ਰੂਟ/'dist/jkoros-native-korean.jar'):
-        raise SystemExit('자바 시험 ਪਿਛਲਾ_ਕੀਮਤ 라이브러리가 바뀌었습니다.')
+        raise SystemExit('ਜਾਵਾ_ਪ੍ਰੋਗਰਾਮਿੰਗ_ਭਾਸ਼ਾ 시험 ਪਿਛਲਾ_ਕੀਮਤ 라이브러리가 바뀌었습니다.')
     for ਨਾਂ in ('한국어통신시험','한국어예외시험'):
         if not any(ਦਾਖਲਾ_ਕੀਮਤ['name']==ਨਾਂ and ਦਾਖਲਾ_ਕੀਮਤ.get('openjdk_output_equal') for ਦਾਖਲਾ_ਕੀਮਤ in 자바검사['tests']):
             raise SystemExit('OpenJDK 대조 시험 필요: '+ਨਾਂ)
     예외들 = sorted(ਮਾਰਗ.stem for ਮਾਰਗ in (ਪ੍ਰੋਜੈਕਟ_ਰੂਟ/'한국어자바/ਪੰਜਾਬੀ/자체').glob('*예외.java'))
     예외기록 = (ਮਾਨਤਾ_ਰਸਤਾ/'jvm/한국어예외시험.log').read_text().replace('\r\n','\n')
     for ਨਾਂ in 예외들:
-        if '\n'+ਨਾਂ+'\n' not in 예외기록: raise SystemExit('예외 ਜਨਰੇਟ_ਕਰੋ·잡기·설명 시험 필요: '+ਨਾਂ)
+        if '\n'+ਨਾਂ+'\n' not in 예외기록: raise SystemExit('예외 ਜਨਰੇਟ_ਕਰੋ·잡기·ਵੇਰਵਾ 시험 필요: '+ਨਾਂ)
     명세 = json.loads((ਪ੍ਰੋਜੈਕਟ_ਰੂਟ/'dist/manifest.json').read_text())
     if 명세['image_sha256'] != ਹੈਸ਼_ਲਿਖਤ_ਪੱਤਰ(ਪ੍ਰੋਜੈਕਟ_ਰੂਟ/'dist/jkoros-native-rpi4.img'):
         raise SystemExit('배포 ਤਸਵੀਰ_ਕੀਮਤ ਹੈਸ਼_ਲਿਖਤ_ਪੱਤਰ 불일치')
@@ -70,14 +70,14 @@ def ਚਲਾਓ_2():
         부팅설정 = ਬੰਡਲ.read('config.txt')
         for ਨਾਂ, ਆਕਾਰ in zip(('width', 'height'), 명세['framebuffer_resolution']):
             if 'framebuffer_'+ਨਾਂ+'='+str(ਆਕਾਰ) not in 부팅설정.decode().splitlines():
-                raise SystemExit('부팅 ZIP 화면 ਸੈਟਿੰਗ 불일치')
+                raise SystemExit('부팅 ZIP ਸਕਰੀਨ ਸੈਟਿੰਗ 불일치')
     with tempfile.TemporaryDirectory(prefix='release-check-', dir=str(ਪ੍ਰੋਜੈਕਟ_ਰੂਟ/'build')) as 임시:
         복사본 = Path(임시)/'kernel8.img'
         subprocess.check_call(['mcopy','-i',str(ਪ੍ਰੋਜੈਕਟ_ਰੂਟ/'dist/jkoros-native-rpi4.img')+'@@1048576','::/kernel8.img',str(복사본)])
         if ਹੈਸ਼_ਲਿਖਤ_ਪੱਤਰ(복사본) != ਪੱਕੇ_ਹੋਣਾ_ਹੈਸ਼: raise SystemExit('SD ਤਸਵੀਰ_ਕੀਮਤ ਪੱਕੇ_ਹੋਣਾ_ਕੀਮਤ 불일치')
         ਇਨਸਟੈਂਸ_ਸੈਟਿੰਗਾਂ = Path(임시)/'config.txt'
         subprocess.check_call(['mcopy','-i',str(ਪ੍ਰੋਜੈਕਟ_ਰੂਟ/'dist/jkoros-native-rpi4.img')+'@@1048576','::/config.txt',str(ਇਨਸਟੈਂਸ_ਸੈਟਿੰਗਾਂ)])
-        if ਇਨਸਟੈਂਸ_ਸੈਟਿੰਗਾਂ.read_bytes() != 부팅설정: raise SystemExit('SD 영상과 ZIP 화면 ਸੈਟਿੰਗ 불일치')
+        if ਇਨਸਟੈਂਸ_ਸੈਟਿੰਗਾਂ.read_bytes() != 부팅설정: raise SystemExit('SD 영상과 ZIP ਸਕਰੀਨ ਸੈਟਿੰਗ 불일치')
     ਲੌਗ_ਕਤਾਰ = {'passed': True, 'verified_at_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
             'target': 'own Java AOT kernel, Raspberry Pi 4 ARM64', 'kernel_sha256': ਪੱਕੇ_ਹੋਣਾ_ਹੈਸ਼,
             'linux_kernel_loaded': False, 'physical_board_tested': False,

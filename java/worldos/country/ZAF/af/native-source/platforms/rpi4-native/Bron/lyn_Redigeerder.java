@@ -2,7 +2,7 @@
 /** UTF-8 greep_VALUE 경계를 지키는 삽입/삭제, 방향키, Opdrag LOG_ry, Tab 완성. */
 public final class lyn_Redigeerder {
     static boolean bevelreël;
-    static int[] LOG_ry = new int[16 * 1024], LOG_lengte = new int[16], bêre_VALUE = new int[4096], 후보 = new int[64];
+    static int[] LOG_ry = new int[16 * 1024], LOG_lengte = new int[16], bêre_VALUE = new int[4096], kandidaat = new int[64];
     static int LOG_COUNT, LOG_ry_beëindig, Soek_VALUE, 저장길이, Grootte, loper_VALUE, 후보수, 후보길이, BEGIN_venster;
     static boolean 가로보기;
     static String 명령들 = "help info pwd cd ls mkdir rmdir touch cp mv rm cat edit load hex echo clear wc grep head tail tee env export unset history sh source true false exit terminal gui vi javac java python pip jaot cc tcc ftpd sshd vncd beveiligde_dop afstands_wys run samples example tasks selftest ipconfig ip ifconfig ping route netstat ss ps top free df uptime poweroff";
@@ -12,14 +12,14 @@ public final class lyn_Redigeerder {
         for(int plaas_INDEX=BEGIN_plaas;plaas_INDEX<beëindig_plaas;plaas_INDEX++) {
             int karakterkode=inskrywing_Lys.charAt(plaas_INDEX);
             if(karakterkode>=0xd800 && karakterkode<=0xdbff && plaas_INDEX+1<beëindig_plaas)karakterkode=0x10000+((karakterkode-0xd800)<<10)+inskrywing_Lys.charAt(++plaas_INDEX)-0xdc00;
-            int 수=karakterkode<128?1:karakterkode<2048?2:karakterkode<65536?3:4;
-            if(greep_COUNT+수>62)return;
-            for(int SEQUENCE_VALUE=수-1;SEQUENCE_VALUE>=0;SEQUENCE_VALUE--)명령후보[greep_COUNT++]=수==1?karakterkode:SEQUENCE_VALUE==수-1?(수==2?0xc0:수==3?0xe0:0xf0)|(karakterkode>>(6*SEQUENCE_VALUE)):0x80|((karakterkode>>(6*SEQUENCE_VALUE))&63);
+            int aantal=karakterkode<128?1:karakterkode<2048?2:karakterkode<65536?3:4;
+            if(greep_COUNT+aantal>62)return;
+            for(int SEQUENCE_VALUE=aantal-1;SEQUENCE_VALUE>=0;SEQUENCE_VALUE--)명령후보[greep_COUNT++]=aantal==1?karakterkode:SEQUENCE_VALUE==aantal-1?(aantal==2?0xc0:aantal==3?0xe0:0xf0)|(karakterkode>>(6*SEQUENCE_VALUE)):0x80|((karakterkode>>(6*SEQUENCE_VALUE))&63);
         }
         if(greep_COUNT<입력길이)return;
         for(int plaas_INDEX=0;plaas_INDEX<입력길이;plaas_INDEX++)if(명령후보[plaas_INDEX]!=명령해석기.lyn[plaas_INDEX])return;
         후보수++;후보길이=greep_COUNT+1;
-        for(int plaas_INDEX=0;plaas_INDEX<greep_COUNT;plaas_INDEX++)후보[plaas_INDEX]=명령후보[plaas_INDEX];후보[greep_COUNT]=' ';
+        for(int plaas_INDEX=0;plaas_INDEX<greep_COUNT;plaas_INDEX++)kandidaat[plaas_INDEX]=명령후보[plaas_INDEX];kandidaat[greep_COUNT]=' ';
     }
     static int voor_VALUE(int 읽는자리) { if (읽는자리 > 0) { 읽는자리--; while (읽는자리 > 0 && (명령해석기.lyn[읽는자리] & 192) == 128) 읽는자리--; } return 읽는자리; }
     static int TERUG_VALUE(int 읽는자리) { if (읽는자리 < Grootte) { 읽는자리++; while (읽는자리 < Grootte && (명령해석기.lyn[읽는자리] & 192) == 128) 읽는자리++; } return 읽는자리; }
@@ -29,8 +29,8 @@ public final class lyn_Redigeerder {
         return 글칸수;
     }
     static void 다시() {
-        단말.Skryf("\r\u001b[2K");
-        단말.Skryf(bevelreël ? "jkoros-native> " : "edit> ");
+        rekenaarterminaal.Skryf("\r\u001b[2K");
+        rekenaarterminaal.Skryf(bevelreël ? "jkoros-native> " : "edit> ");
         보이는줄();
     }
     // 한 물리 lyn 안에서 좌우로 이동한다. 긴 명령의 재표시가 위쪽 출력을 지우지 않는다.
@@ -40,11 +40,11 @@ public final class lyn_Redigeerder {
         while (폭(BEGIN_venster, loper_VALUE) > 보이는폭()) BEGIN_venster = TERUG_VALUE(BEGIN_venster);
         int beëindig_plaas = BEGIN_venster;
         while (beëindig_plaas < Grootte && 폭(BEGIN_venster, TERUG_VALUE(beëindig_plaas)) <= 보이는폭()) beëindig_plaas = TERUG_VALUE(beëindig_plaas);
-        단말.Skryf("\r\u001b["); 단말.수(bevelreël ? 16 : 7); 단말.Skryf("G\u001b[K");
-        if (BEGIN_venster > 0) 단말.문자('<');
+        rekenaarterminaal.Skryf("\r\u001b["); rekenaarterminaal.aantal(bevelreël ? 16 : 7); rekenaarterminaal.Skryf("G\u001b[K");
+        if (BEGIN_venster > 0) rekenaarterminaal.문자('<');
         for (int lus_INDEX = BEGIN_venster; lus_INDEX < beëindig_plaas; lus_INDEX++) bord.직렬쓰기(명령해석기.lyn[lus_INDEX]);
-        단말.문자(beëindig_plaas < Grootte ? '>' : ' ');
-        단말.Skryf("\u001b["); 단말.수(폭(loper_VALUE, beëindig_plaas) + 1); 단말.문자('D');
+        rekenaarterminaal.문자(beëindig_plaas < Grootte ? '>' : ' ');
+        rekenaarterminaal.Skryf("\u001b["); rekenaarterminaal.aantal(폭(loper_VALUE, beëindig_plaas) + 1); rekenaarterminaal.문자('D');
         가로보기 = BEGIN_venster > 0 || beëindig_plaas < Grootte || 폭(0, Grootte) > 보이는폭();
     }
     static void 기록넣기() {
@@ -67,15 +67,15 @@ public final class lyn_Redigeerder {
     }
     static void wys_LOG() {
         for (int inskrywing_COUNT = 0; inskrywing_COUNT < LOG_COUNT; inskrywing_COUNT++) {
-            int 보관칸 = (LOG_ry_beëindig + 16 - LOG_COUNT + inskrywing_COUNT) % 16; 단말.수(inskrywing_COUNT + 1); 단말.Skryf("  ");
-            for (int lus_INDEX = 0; lus_INDEX < LOG_lengte[보관칸]; lus_INDEX++) bord.직렬쓰기(LOG_ry[보관칸 * 1024 + lus_INDEX]); 단말.문자(10);
+            int 보관칸 = (LOG_ry_beëindig + 16 - LOG_COUNT + inskrywing_COUNT) % 16; rekenaarterminaal.aantal(inskrywing_COUNT + 1); rekenaarterminaal.Skryf("  ");
+            for (int lus_INDEX = 0; lus_INDEX < LOG_lengte[보관칸]; lus_INDEX++) bord.직렬쓰기(LOG_ry[보관칸 * 1024 + lus_INDEX]); rekenaarterminaal.문자(10);
         }
     }
     static void 후보넣기(int[] data_ARRAY, int BEGIN_plaas, int inskrywing_COUNT, int 접두말, int 총수, boolean 폴더번호) {
         if (inskrywing_COUNT < 총수 || inskrywing_COUNT > 62) return;
         for (int lus_INDEX = 0; lus_INDEX < 총수; lus_INDEX++) if (data_ARRAY[BEGIN_plaas + lus_INDEX] != 명령해석기.lyn[접두말 + lus_INDEX]) return;
         후보수++; 후보길이 = inskrywing_COUNT + 1;
-        for (int lus_INDEX = 0; lus_INDEX < inskrywing_COUNT; lus_INDEX++) 후보[lus_INDEX] = data_ARRAY[BEGIN_plaas + lus_INDEX]; 후보[inskrywing_COUNT] = 폴더번호 ? '/' : ' ';
+        for (int lus_INDEX = 0; lus_INDEX < inskrywing_COUNT; lus_INDEX++) kandidaat[lus_INDEX] = data_ARRAY[BEGIN_plaas + lus_INDEX]; kandidaat[inskrywing_COUNT] = 폴더번호 ? '/' : ' ';
     }
     static void 완성() {
         if (!bevelreël || loper_VALUE != Grootte) return;
@@ -104,14 +104,14 @@ public final class lyn_Redigeerder {
         }
         if (후보수 != 1) { bord.직렬쓰기(7); return; }
         for (int lus_INDEX = inskrywing_COUNT; lus_INDEX < 후보길이 && Grootte < 명령해석기.lyn.length - 1; lus_INDEX++) {
-            if (후보[lus_INDEX] == ' ' && lus_INDEX != 후보길이 - 1) 명령해석기.lyn[Grootte++] = '\\';
-            명령해석기.lyn[Grootte++] = 후보[lus_INDEX];
+            if (kandidaat[lus_INDEX] == ' ' && lus_INDEX != 후보길이 - 1) 명령해석기.lyn[Grootte++] = '\\';
+            명령해석기.lyn[Grootte++] = kandidaat[lus_INDEX];
         }
         loper_VALUE = Grootte; 다시();
     }
     static int 탈출읽기() {
-        int 시작점 = bord.밀리초();
-        while (bord.밀리초() - 시작점 < 80) { int greep_data = bord.직렬읽기(); if (greep_data >= 0) return greep_data; bord.YIELD_SVE(); }
+        int 시작점 = bord.millisekonde();
+        while (bord.millisekonde() - 시작점 < 80) { int greep_data = bord.직렬읽기(); if (greep_data >= 0) return greep_data; bord.YIELD_SVE(); }
         return -1;
     }
     static void 탈출() {
@@ -138,9 +138,9 @@ public final class lyn_Redigeerder {
             if (bord.Terminaal(14) != 0) 다시(); if (greep_data < 0) { bord.YIELD_SVE(); continue; }
             if (greep_data == 10 && 명령해석기.앞줄) { 명령해석기.앞줄 = false; continue; } 명령해석기.앞줄 = greep_data == 13;
             if (greep_data == 27) { 탈출(); continue; }
-            if (greep_data == 3) { 단말.Skryf("^C\n"); return -1; }
+            if (greep_data == 3) { rekenaarterminaal.Skryf("^C\n"); return -1; }
             if (greep_data == 4 && Grootte == 0 && bevelreël) { if (bord.Terminaal(2) != 0) 명령해석기.Terminaal(true); return -1; }
-            if (greep_data == 13 || greep_data == 10) { 단말.문자(10); if (!oorloop) 기록넣기(); return oorloop ? -2 : Grootte; }
+            if (greep_data == 13 || greep_data == 10) { rekenaarterminaal.문자(10); if (!oorloop) 기록넣기(); return oorloop ? -2 : Grootte; }
             if (greep_data == 9 && bevelreël) { 완성(); continue; }
             if (greep_data == 1 || greep_data == 5) { loper_VALUE = greep_data == 1 ? 0 : Grootte; 다시(); continue; }
             if (greep_data == 8 || greep_data == 127 || greep_data == 21) {

@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_söz	functional-proposal
+test_언어	test_Dil	functional-proposal
 가닥	akym_baha	functional-proposal
 가닥객체	akym_obýekt	functional-proposal
 가닥대상	akym_niýet	functional-proposal
@@ -17,6 +19,7 @@ original	localized	status
 가상주소	hyýaly_salgy	functional-proposal
 가상표시장치	hyýaly_ekran	functional-proposal
 가상호출	hyýaly_Jaň	functional-proposal
+가운데	orta	functional-proposal
 가지	şahalanma_baha	functional-proposal
 감시	monitor_baha	functional-proposal
 감시경로	monitor_ýol	functional-proposal
@@ -31,6 +34,7 @@ original	localized	status
 객체	obýekt_baha	functional-proposal
 객체참조	obýekt_Salgylanma	functional-proposal
 갱신	täzelendir	functional-proposal
+거리	aralyk	functional-proposal
 검사식	derňe_aňlatma	functional-proposal
 검증	tassykla	functional-proposal
 검증경로	barlag_ýol	functional-proposal
@@ -38,6 +42,7 @@ original	localized	status
 검증자료	barlag_maglumat	functional-proposal
 검증해시	barlag_heş_kody	functional-proposal
 게시	neşir_et_baha	functional-proposal
+결과	netije	functional-proposal
 겹	ýokarky_gatlak_baha	functional-proposal
 경로	Ýol	functional-proposal
 경로검사	derňe_ýol	functional-proposal
@@ -51,6 +56,7 @@ original	localized	status
 경로이름	ýol_at	functional-proposal
 경로인수	ýol_argument	functional-proposal
 경로확인	tassykla_ýol	functional-proposal
+계속	Dowam_et	functional-proposal
 계승	faktorial	functional-proposal
 계층	dereje_baha	functional-proposal
 고객	müşderi_baha	functional-proposal
@@ -167,6 +173,7 @@ original	localized	status
 끝점	tamamla_utuk	functional-proposal
 끝주소	tamamla_salgy	functional-proposal
 끼워넣기	giriz	functional-proposal
+나누기	bölmek	functional-proposal
 내려받기	göçürim	functional-proposal
 내보낼함수	eksport_et_usul	functional-proposal
 내부값	ýerli	functional-proposal
@@ -176,7 +183,11 @@ original	localized	status
 내용자료	ýük_gutujygy_maglumat	functional-proposal
 넘침	gyrmalanma_baha	functional-proposal
 넘침여부	gyrmalanma	functional-proposal
+넷째	dördünji	functional-proposal
+높이	beýiklik	functional-proposal
 누르기	bas_düwme	functional-proposal
+다섯째	bäşinji	functional-proposal
+다음	Indiki	functional-proposal
 단계	tapgyr_baha	functional-proposal
 단어	Söz_baha	functional-proposal
 단어값	Söz_maglumat	functional-proposal
@@ -191,6 +202,7 @@ original	localized	status
 대화	interaktiw_seans	functional-proposal
 대화허용	Rugsat_ber_interaktiw	functional-proposal
 대화형	interaktiw	functional-proposal
+더하기	goşmak	functional-proposal
 도구	Gurallar	functional-proposal
 도구글자	gural_nyşan	functional-proposal
 도구닫기	gural_ýap	functional-proposal
@@ -213,8 +225,11 @@ original	localized	status
 되돌림변경	gaýtar_Üýtgeşiklikler	functional-proposal
 되돌림자료	gaýtar_maglumat	functional-proposal
 되돌림저장	barlag_nokady	functional-proposal
+둘	iki	functional-proposal
+둘째	ikinji	functional-proposal
 뒤	Yza_baha	functional-proposal
 뒤길이	Yza_baha_dowamlylyk	functional-proposal
+뒤로	Yza	functional-proposal
 뒤형	Yza_baha_ýaz	functional-proposal
 들어가기	giriz_851ea840	functional-proposal
 라이브러리	Kitaphana	functional-proposal
@@ -309,6 +324,7 @@ original	localized	status
 문자자료	nyşan_bufer	functional-proposal
 문자화면	nyşan_ekran	functional-proposal
 문장	beýannama_baha	functional-proposal
+밀리초	millisekunt	functional-proposal
 밀어올리기	towla	functional-proposal
 바꾸기	çalşyr_baha	functional-proposal
 바로가기	ýarlyk_baha	functional-proposal
@@ -396,6 +412,8 @@ original	localized	status
 빌드	düz_ulgam	functional-proposal
 빌드경로	düz_ýol	functional-proposal
 빌드하기	düz	functional-proposal
+빼기	aýyrmak	functional-proposal
+사각형	gönüburçluk	functional-proposal
 사건	waka	functional-proposal
 사건들	Wakalar_Sanaw	functional-proposal
 사건목록	waka_Sanaw	functional-proposal
@@ -450,6 +468,7 @@ original	localized	status
 상태설정	köplük_ýagdaý	functional-proposal
 상태열	ýagdaý_nobat	functional-proposal
 상태포트	ýagdaý_port	functional-proposal
+색	reňk	functional-proposal
 서버	serwer_baha	functional-proposal
 서버연결접속번호	serwer_Stream_port	functional-proposal
 서버원문	serwer_gor	functional-proposal
@@ -458,6 +477,7 @@ original	localized	status
 선택기	saýlaýjy_a916db4e	functional-proposal
 선택번호	opsiýa	functional-proposal
 선택사항	Opsiýalar	functional-proposal
+설명	Düşündiriş	functional-proposal
 설정	Düzümler	functional-proposal
 설정값	Sazlamalar_baha	functional-proposal
 설정경로	Sazlamalar_ýol	functional-proposal
@@ -468,8 +488,10 @@ original	localized	status
 설정확인	barla_Sazlamalar	functional-proposal
 설치	gurna_baha	functional-proposal
 설치경로	gurnama_ýol	functional-proposal
+성공	üstünlik	functional-proposal
 세로이동	Dik	functional-proposal
 셈통	sanaýjy_baha	functional-proposal
+셋째	üçünji	functional-proposal
 셸	gabyjak	functional-proposal
 셸도구	gabyjak_Gurallar	functional-proposal
 셸문법	gabyjak_sintaksis	functional-proposal
@@ -482,6 +504,7 @@ original	localized	status
 소유	eýe_baha	functional-proposal
 소유자	eýe_obýekt	functional-proposal
 소유종	eýe	functional-proposal
+속도	tizlik	functional-proposal
 속성	alamat_baha	functional-proposal
 속성값	alamat_maglumat	functional-proposal
 속성이름	alamat_at	functional-proposal
@@ -492,6 +515,7 @@ original	localized	status
 수동배치	el_bilen_edilýän_Ýerleşiş	functional-proposal
 수동연결	el_bilen_edilýän_birikme	functional-proposal
 수동연결준비	Taýýarla_el_bilen_edilýän_birikme	functional-proposal
+수량	mukdar	functional-proposal
 수문자	san_nyşan	functional-proposal
 순서	tertip_baha	functional-proposal
 순서들	tertip_Sanaw	functional-proposal
@@ -586,14 +610,17 @@ original	localized	status
 영상	surat_baha	functional-proposal
 영상끝	surat_tamamla_salgy	functional-proposal
 영상만들기	döretmek_surat	functional-proposal
+예제	mysal	functional-proposal
 오류	Hata	functional-proposal
 오류값	säwlik_kody	functional-proposal
 오류참조	säwlik_Salgylanma	functional-proposal
+오른쪽	sag	functional-proposal
 올리기	ýükle_Faýllar	functional-proposal
 올릴이름	ýükle_at	functional-proposal
 올릴자료	ýükle_maglumat	functional-proposal
 완충공간	bufer_Ammar	functional-proposal
 완충크기	bufer_ölçegi_üýtget	functional-proposal
+왼쪽	çep	functional-proposal
 요소	element_baha	functional-proposal
 요약	gysgaça_mazmun_baha	functional-proposal
 우편자료	poçta_gutusy_maglumat	functional-proposal
@@ -657,6 +684,7 @@ original	localized	status
 이름형식	at_format	functional-proposal
 이미지	düz_surat	functional-proposal
 이용허락파일	ygtyýarlylyk	functional-proposal
+이유	sebäp	functional-proposal
 인수기억	argument_ýat	functional-proposal
 인수목록	argument_Sanaw	functional-proposal
 인수바이트	argument_baýt	functional-proposal
@@ -697,6 +725,7 @@ original	localized	status
 자르기	kes_baha	functional-proposal
 자리값	indeks_baha	functional-proposal
 자릿값	san	functional-proposal
+자바	Java	functional-proposal
 자식	çaga_baha	functional-proposal
 자식공간	çaga_ýer	functional-proposal
 자식식별자	çaga_tanaýjy	functional-proposal
@@ -873,10 +902,12 @@ original	localized	status
 처리	Proses_baha_girizmeklik	functional-proposal
 처리방식	Proses_reje	functional-proposal
 첨자	aşaky_indeks_baha	functional-proposal
+첫째	birinji	functional-proposal
 체계	operasiýa_ulgamy_baha	functional-proposal
 체계도구	ulgam_gural	functional-proposal
 체계이름	ulgam_at	functional-proposal
 체계조회	talap_ulgam	functional-proposal
+초	sekunt	functional-proposal
 초기화	ulanyşa_taýýarla	functional-proposal
 초점	Fokus	functional-proposal
 초점요소	Fokusly	functional-proposal
@@ -959,6 +990,7 @@ original	localized	status
 틀처리	Proses_kadr	functional-proposal
 틀초기화	ulanyşa_taýýarla_kadr	functional-proposal
 틀함수	kadr_usul	functional-proposal
+파이썬	Python	functional-proposal
 파일	Faýl	functional-proposal
 파일객체열기	aç_faýl_obýekt	functional-proposal
 파일기술자	faýl_ryçag	functional-proposal
@@ -1000,6 +1032,7 @@ original	localized	status
 파일항목	faýl_girizmeklik	functional-proposal
 파일흐름호출	faýl_Stream_Jaň	functional-proposal
 판	wersiýa_baha	functional-proposal
+판번호	Wersiýa	functional-proposal
 판이름	wersiýa_at	functional-proposal
 패턴	nagyş_baha	functional-proposal
 편집	redaktirle_baha	functional-proposal
@@ -1042,7 +1075,10 @@ original	localized	status
 필드	meýdan_baha	functional-proposal
 필드상수	meýdan_hemişelik	functional-proposal
 필드이름	meýdanyň_ady	functional-proposal
+하나	bir	functional-proposal
+하드웨어	apparat_üpjünçiligi	functional-proposal
 한국	Türkmenistan	functional-proposal
+한쌍	jübüt	functional-proposal
 할당	bölüp_aýyr_Ammar	functional-proposal
 할일	tabşyryk_iş	functional-proposal
 함수	FUNCTION_baha	functional-proposal

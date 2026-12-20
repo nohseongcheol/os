@@ -37,9 +37,9 @@ int strncasecmp(const char *가,const char *SECOND_operand,size_t dĺžka_VALUE)
 int strcasecmp(const char *가,const char *SECOND_operand){return strncasecmp(가,SECOND_operand,(size_t)-1);}
 char *strtok_r(char *Word_SMS,const char *oddeľovač_VALUE_d8ba4873,char **Ďalej_položka){if(!Word_SMS)Word_SMS=*Ďalej_položka;while(*Word_SMS&&strchr(oddeľovač_VALUE_d8ba4873,*Word_SMS))Word_SMS++;if(!*Word_SMS){*Ďalej_položka=Word_SMS;return 0;}char *처음=Word_SMS;while(*Word_SMS&&!strchr(oddeľovač_VALUE_d8ba4873,*Word_SMS))Word_SMS++;if(*Word_SMS)*Word_SMS++=0;*Ďalej_položka=Word_SMS;return 처음;}
 unsigned long strtoul(const char *Word_SMS, char **끝, int BASE_VALUE) {
-    const char *ZDROJ=Word_SMS;unsigned long VALUE=0;int 음수=0,pretečenie_VALUE=0;
+    const char *ZDROJ=Word_SMS;unsigned long VALUE=0;int Záporné=0,pretečenie_VALUE=0;
     while(*Word_SMS==' '||(*Word_SMS>=9&&*Word_SMS<=13))Word_SMS++;
-    if(*Word_SMS=='-'||*Word_SMS=='+')음수=*Word_SMS++=='-';
+    if(*Word_SMS=='-'||*Word_SMS=='+')Záporné=*Word_SMS++=='-';
     if((BASE_VALUE==0||BASE_VALUE==16)&&Word_SMS[0]=='0'&&(Word_SMS[1]=='x'||Word_SMS[1]=='X')&&
        ((Word_SMS[2]>='0'&&Word_SMS[2]<='9')||(Word_SMS[2]>='a'&&Word_SMS[2]<='f')||(Word_SMS[2]>='A'&&Word_SMS[2]<='F'))) {BASE_VALUE=16;Word_SMS+=2;}
     if(!BASE_VALUE)BASE_VALUE=*Word_SMS=='0'?8:10;
@@ -47,13 +47,13 @@ unsigned long strtoul(const char *Word_SMS, char **끝, int BASE_VALUE) {
     const char *처음=Word_SMS;
     for(;;Word_SMS++) {
         unsigned znak_VALUE=(unsigned char)*Word_SMS;
-        unsigned 수=znak_VALUE>='0'&&znak_VALUE<='9'?znak_VALUE-'0':znak_VALUE>='a'&&znak_VALUE<='z'?znak_VALUE-'a'+10:znak_VALUE>='A'&&znak_VALUE<='Z'?znak_VALUE-'A'+10:36;
-        if(수>=(unsigned)BASE_VALUE)break;
-        if(VALUE>(~0ul-수)/(unsigned)BASE_VALUE)pretečenie_VALUE=1;
-        if(!pretečenie_VALUE)VALUE=VALUE*(unsigned)BASE_VALUE+수;
+        unsigned číslo=znak_VALUE>='0'&&znak_VALUE<='9'?znak_VALUE-'0':znak_VALUE>='a'&&znak_VALUE<='z'?znak_VALUE-'a'+10:znak_VALUE>='A'&&znak_VALUE<='Z'?znak_VALUE-'A'+10:36;
+        if(číslo>=(unsigned)BASE_VALUE)break;
+        if(VALUE>(~0ul-číslo)/(unsigned)BASE_VALUE)pretečenie_VALUE=1;
+        if(!pretečenie_VALUE)VALUE=VALUE*(unsigned)BASE_VALUE+číslo;
     }
     if(끝)*끝=(char*)(Word_SMS==처음?ZDROJ:Word_SMS);
-    return pretečenie_VALUE?~0ul:음수?0ul-VALUE:VALUE;
+    return pretečenie_VALUE?~0ul:Záporné?0ul-VALUE:VALUE;
 }
 
 /* RNG200: BCM2711 peripheral map, health errors cause fail-closed.
@@ -63,9 +63,9 @@ unsigned long strtoul(const char *Word_SMS, char **끝, int BASE_VALUE) {
 static unsigned char 모의씨앗[32];
 static int počiatočná_hodnota_Stav;
 void vzdialený_súhrn(const void *údaje, size_t dĺžka_VALUE, unsigned char KR[32]) {
-    br_sha256_context 문맥;
-    br_sha256_init(&문맥); br_sha256_update(&문맥, údaje, dĺžka_VALUE); br_sha256_out(&문맥, KR);
-    memset(&문맥, 0, sizeof(문맥));
+    br_sha256_context Kontext;
+    br_sha256_init(&Kontext); br_sha256_update(&Kontext, údaje, dĺžka_VALUE); br_sha256_out(&Kontext, KR);
+    memset(&Kontext, 0, sizeof(Kontext));
 }
 #define 난수저장기(Pozícia) (*(volatile uint32_t*)(uintptr_t)(0xfe104000ul+(Pozícia)))
 int vzdialený_náhodný(unsigned char *cieľ_VALUE,unsigned dĺžka_VALUE){
@@ -76,9 +76,9 @@ int vzdialený_náhodný(unsigned char *cieľ_VALUE,unsigned dĺžka_VALUE){
     }
     if(počiatočná_hodnota_Stav==2){while(dĺžka_VALUE){unsigned char Ďalej_položka[32],vstup_VALUE[33];memcpy(vstup_VALUE,모의씨앗,32);vstup_VALUE[32]=0;vzdialený_súhrn(vstup_VALUE,33,Ďalej_položka);
         vstup_VALUE[32]=1;vzdialený_súhrn(vstup_VALUE,33,모의씨앗);memset(vstup_VALUE,0,33);
-        unsigned 수=dĺžka_VALUE<32?dĺžka_VALUE:32;memcpy(cieľ_VALUE,Ďalej_položka,수);memset(Ďalej_položka,0,32);cieľ_VALUE+=수;dĺžka_VALUE-=수;}return 0;}
-    uintptr_t 제한=보드밀리초()+1000;
-    while(dĺžka_VALUE){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>제한)return -1;
+        unsigned číslo=dĺžka_VALUE<32?dĺžka_VALUE:32;memcpy(cieľ_VALUE,Ďalej_položka,číslo);memset(Ďalej_položka,0,32);cieľ_VALUE+=číslo;dĺžka_VALUE-=číslo;}return 0;}
+    uintptr_t Ohraničenie=보드밀리초()+1000;
+    while(dĺžka_VALUE){if((난수저장기(0x18)&0x80000020u)||보드밀리초()>Ohraničenie)return -1;
         if(!(난수저장기(0x24)&255))continue;uint32_t VALUE=난수저장기(0x20);
         for(unsigned 순번=0;순번<4&&dĺžka_VALUE;순번++,dĺžka_VALUE--){*cieľ_VALUE++=VALUE&255;VALUE>>=8;}}
     return 0;

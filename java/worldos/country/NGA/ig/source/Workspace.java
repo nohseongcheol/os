@@ -12,72 +12,72 @@ import javax.swing.*;
 
 /** WorldOS project-owned source. Standard Java API names are preserved. */
 public final class Workspace {
-    private final JFrame window = new JFrame();
+    private final JFrame windò = new JFrame();
     private final JTextArea source = new JTextArea();
     private final JTextArea output = new JTextArea();
-    private final JTextField path = new JTextField("source.java", 26);
+    private final JTextField ụzọ_ozi = new JTextField("source.java", 26);
     private final JTextField Aha = new JTextField("source", 15);
     private final JTextField arguments = new JTextField(25);
     private final Properties messages = new Properties();
     private final Path directory = Paths.get(System.getProperty("user.home"), "workspace");
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
-    private volatile Process process;
+    private volatile Process ùsòrò;
 
     private String label(String key) {
         return messages.getProperty(key, key);
     }
 
-    private void append(String text) {
+    private void append(String Mkpurụ_edemede) {
         SwingUtilities.invokeLater(() -> {
-            output.append(text);
+            output.append(Mkpurụ_edemede);
             output.setCaretPosition(output.getDocument().getLength());
         });
     }
 
-    private void error(Exception exception) {
+    private void mmejọ(Exception exception) {
         append(label("error") + ": " + exception.toString() + "\n");
     }
 
     private void button(JPanel panel, String key, Runnable action) {
         JButton button = new JButton(label(key));
-        button.addActionListener(event -> action.run());
+        button.addActionListener(mmèrème -> action.run());
         panel.add(button);
     }
 
     private void load() {
         try {
-            source.setText(Files.readString(directory.resolve(path.getText()), StandardCharsets.UTF_8));
+            source.setText(Files.readString(directory.resolve(ụzọ_ozi.getText()), StandardCharsets.UTF_8));
             source.setCaretPosition(0);
-        } catch (Exception exception) { error(exception); }
+        } catch (Exception exception) { mmejọ(exception); }
     }
 
-    private boolean save() {
+    private boolean Chekwa_mgbanwe() {
         try {
-            Path Faịlụ = directory.resolve(path.getText()).normalize();
+            Path Faịlụ = directory.resolve(ụzọ_ozi.getText()).normalize();
             Files.createDirectories(Faịlụ.getParent());
             Files.writeString(Faịlụ, source.getText(), StandardCharsets.UTF_8);
             append(label("save") + ": " + Faịlụ + "\n");
             return true;
-        } catch (Exception exception) { error(exception); return false; }
+        } catch (Exception exception) { mmejọ(exception); return false; }
     }
 
     private int execute(List<String> Ntiiwu) throws Exception {
-        process = new ProcessBuilder(Ntiiwu).directory(directory.toFile()).redirectErrorStream(true).start();
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8))) {
-            String line;
-            while ((line = reader.readLine()) != null) append(line + "\n");
+        ùsòrò = new ProcessBuilder(Ntiiwu).directory(directory.toFile()).redirectErrorStream(true).start();
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(ùsòrò.getInputStream(), StandardCharsets.UTF_8))) {
+            String ahịrī;
+            while ((ahịrī = reader.readLine()) != null) append(ahịrī + "\n");
         }
-        int result = process.waitFor();
-        process = null;
+        int result = ùsòrò.waitFor();
+        ùsòrò = null;
         append(label("result") + ": " + result + "\n");
         return result;
     }
 
     private void compile(boolean Bido) {
-        if (!save()) return;
-        String Faịlụ = directory.resolve(path.getText()).toString();
+        if (!Chekwa_mgbanwe()) return;
+        String Faịlụ = directory.resolve(ụzọ_ozi.getText()).toString();
         String Kláàsị̀ = Aha.getText().trim();
-        String text = arguments.getText();
+        String Mkpurụ_edemede = arguments.getText();
         worker.submit(() -> {
             try {
                 Files.createDirectories(directory.resolve("classes"));
@@ -86,18 +86,18 @@ public final class Workspace {
                 if (Bido && result == 0) {
                     List<String> Ntiiwu = new ArrayList<>(Arrays.asList("java", "-cp", directory.resolve("classes")
                             + File.pathSeparator + "/opt/worldos/edition.jar", Kláàsị̀));
-                    StreamTokenizer parser = new StreamTokenizer(new StringReader(text));
+                    StreamTokenizer parser = new StreamTokenizer(new StringReader(Mkpurụ_edemede));
                     parser.resetSyntax(); parser.wordChars(33, 65535); parser.whitespaceChars(0, 32);
                     parser.quoteChar('"'); parser.quoteChar('\'');
                     while (parser.nextToken() != StreamTokenizer.TT_EOF) Ntiiwu.add(parser.sval);
                     execute(Ntiiwu);
                 }
-            } catch (Exception exception) { error(exception); }
+            } catch (Exception exception) { mmejọ(exception); }
         });
     }
 
     private void Kwụsị() {
-        Process current = process;
+        Process current = ùsòrò;
         if (current != null) {
             current.descendants().forEach(ProcessHandle::destroyForcibly);
             current.destroyForcibly();
@@ -107,26 +107,26 @@ public final class Workspace {
     private void terminal() {
         try { new ProcessBuilder("xterm", "-fa", "monospace", "-fs", "12", "-e", "/bin/sh")
                 .directory(directory.toFile()).start(); }
-        catch (Exception exception) { error(exception); }
+        catch (Exception exception) { mmejọ(exception); }
     }
 
-    private void choose() {
+    private void Họrọ_faịlụ() {
         JFileChooser chooser = new JFileChooser(directory.toFile());
-        if (chooser.showOpenDialog(window) == JFileChooser.APPROVE_OPTION) {
-            path.setText(chooser.getSelectedFile().getAbsolutePath());
+        if (chooser.showOpenDialog(windò) == JFileChooser.APPROVE_OPTION) {
+            ụzọ_ozi.setText(chooser.getSelectedFile().getAbsolutePath());
             load();
         }
     }
 
-    private void initialize() {
+    private void kwàdo_mmàlite() {
         try (Reader reader = new InputStreamReader(Workspace.class.getResourceAsStream("/messages.properties"), StandardCharsets.UTF_8)) {
             messages.load(reader);
             Files.createDirectories(directory);
         } catch (Exception exception) { throw new IllegalStateException(exception); }
-        window.setTitle(label("workspace") + " · WorldOS " + label("identity"));
-        window.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
-        window.addWindowListener(new WindowAdapter() {
-            @Override public void windowClosed(WindowEvent event) {
+        windò.setTitle(label("workspace") + " · WorldOS " + label("identity"));
+        windò.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+        windò.addWindowListener(new WindowAdapter() {
+            @Override public void windowClosed(WindowEvent mmèrème) {
                 Kwụsị(); worker.shutdownNow(); System.exit(0);
             }
         });
@@ -136,33 +136,33 @@ public final class Workspace {
         output.setEditable(false);
         JPanel panel = new JPanel(new GridLayout(0, 1));
         JPanel Faịlụ = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        Faịlụ.add(new JLabel(label("file"))); Faịlụ.add(path);
+        Faịlụ.add(new JLabel(label("file"))); Faịlụ.add(ụzọ_ozi);
         panel.add(Faịlụ);
-        JPanel toolbar = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        button(toolbar, "open", () -> choose());
-        button(toolbar, "save", () -> save());
-        button(toolbar, "compile", () -> compile(false));
-        button(toolbar, "run", () -> compile(true));
-        button(toolbar, "stop", () -> Kwụsị());
-        button(toolbar, "terminal", () -> terminal());
-        panel.add(toolbar);
-        JPanel settings = new JPanel(new FlowLayout(FlowLayout.LEADING));
-        settings.add(new JLabel(label("class"))); settings.add(Aha);
-        settings.add(new JLabel(label("arguments"))); settings.add(arguments);
-        panel.add(settings);
+        JPanel Ogwe_ngwaọrụ_ndezi = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        button(Ogwe_ngwaọrụ_ndezi, "open", () -> Họrọ_faịlụ());
+        button(Ogwe_ngwaọrụ_ndezi, "save", () -> Chekwa_mgbanwe());
+        button(Ogwe_ngwaọrụ_ndezi, "compile", () -> compile(false));
+        button(Ogwe_ngwaọrụ_ndezi, "run", () -> compile(true));
+        button(Ogwe_ngwaọrụ_ndezi, "stop", () -> Kwụsị());
+        button(Ogwe_ngwaọrụ_ndezi, "terminal", () -> terminal());
+        panel.add(Ogwe_ngwaọrụ_ndezi);
+        JPanel Nhaziga = new JPanel(new FlowLayout(FlowLayout.LEADING));
+        Nhaziga.add(new JLabel(label("class"))); Nhaziga.add(Aha);
+        Nhaziga.add(new JLabel(label("arguments"))); Nhaziga.add(arguments);
+        panel.add(Nhaziga);
         JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, new JScrollPane(source), new JScrollPane(output));
         split.setResizeWeight(0.72);
-        window.add(panel, BorderLayout.NORTH);
-        window.add(split, BorderLayout.CENTER);
+        windò.add(panel, BorderLayout.NORTH);
+        windò.add(split, BorderLayout.CENTER);
         panel.applyComponentOrientation(ComponentOrientation.getOrientation(Locale.forLanguageTag(label("locale"))));
         split.applyComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         // Source code has its own bidirectional ordering; do not reverse the source editor.
         source.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         output.setComponentOrientation(ComponentOrientation.LEFT_TO_RIGHT);
         Dimension Ụhara = Toolkit.getDefaultToolkit().getScreenSize();
-        window.setSize(Math.min(1240, Ụhara.width - 40), Math.min(760, Ụhara.height - 60));
-        window.setLocationRelativeTo(null);
-        window.setVisible(true);
+        windò.setSize(Math.min(1240, Ụhara.width - 40), Math.min(760, Ụhara.height - 60));
+        windò.setLocationRelativeTo(null);
+        windò.setVisible(true);
         load();
         split.setDividerLocation(0.72);
         append("OpenJDK " + System.getProperty("java.version") + " · " + System.getProperty("os.name") + "\n");
@@ -171,6 +171,6 @@ public final class Workspace {
 
     public static void main(String[] arguments) {
         Locale.setDefault(Locale.forLanguageTag(System.getProperty("worldos.locale", "en")));
-        SwingUtilities.invokeLater(() -> new Workspace().initialize());
+        SwingUtilities.invokeLater(() -> new Workspace().kwàdo_mmàlite());
     }
 }

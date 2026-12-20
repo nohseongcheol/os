@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""자체 커널의 sheli, 프로세스 I_T, Unicode GUI 터미널을 halisi_data raspi4b에서 시험."""
+"""자체 커널의 sheli, 프로세스 I_T, Unicode GUI 터미널을 halisi_data raspi4b에서 Majaribio."""
 import hashlib
 import json
 from pathlib import Path
@@ -32,9 +32,9 @@ def endesha():
         def tuma(data, 확인표시=b'jkoros-native> '):
             Mchakato.stdin.write(data); Mchakato.stdin.flush(); return 수신하기(확인표시)
         def sheli(laini, *예상결과):
-            결과=tuma(laini.encode()+b'\n')
-            for thamani in 예상결과: assert thamani in 결과, (laini,thamani,결과)
-            return 결과
+            tokeo=tuma(laini.encode()+b'\n')
+            for thamani in 예상결과: assert thamani in tokeo, (laini,thamani,tokeo)
+            return tokeo
         def faili(Jina):
             SMS=sheli('hex '+Jina,'HEX BEGIN','HEX END'); 찾은결과=re.search(r'HEX BEGIN (\d+)\n(.*?)HEX END',SMS,re.S)
             data=bytes.fromhex(''.join(찾은결과.group(2).split())); assert len(data)==int(찾은결과.group(1)); return data
@@ -72,20 +72,20 @@ def endesha():
             sheli('echo recovered | wc -c','10\n')
             sheli("python -c 'import jkoros; print(jkoros.read("+'"/작업/programu_f5044b9b.txt"'+"))'",'456','exit 0')
             sheli('cd /; javac Hello.java','Compiled:','exit 0')
-            sheli('java Hello > /작업/자바.txt'); assert '안녕하세요'.encode() in faili('/작업/자바.txt')
+            sheli('java Hello > /작업/Java.txt'); assert '안녕하세요'.encode() in faili('/작업/Java.txt')
             sheli('cd 작업; echo "echo script > 실행결과" > amri.sh; echo "false || echo recovered >> 실행결과" >> amri.sh; sh amri.sh')
             assert faili('실행결과')==b'script\nrecovered\n'
             sheli('rm 실행결과; echo "exit 7" > toka_programu.sh; sh toka_programu.sh; echo $?','7\n')
-            sheli('rm toka_programu.sh amri.sh programu_f5044b9b.txt 자바.txt 인사.txt; cd /; rmdir 작업')
+            sheli('rm toka_programu.sh amri.sh programu_f5044b9b.txt Java.txt 인사.txt; cd /; rmdir 작업')
             uhakikishi_ripoti['checks'].append('EL0 Python/Java stdout routing and absolute VFS paths; script execution and exit status')
             sheli('echo history-proof','history-proof')
-            결과=tuma(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert 결과.count('history-proof')>=2, 결과
+            tokeo=tuma(b'\x1b[A\n',b'\r\nhistory-proof\r\njkoros-native> '); assert tokeo.count('history-proof')>=2, tokeo
             tuma(b'echo eraseX\x7f\n',b'\r\nerase\r\njkoros-native> ')
-            결과=tuma(b'echo ac\x1b[Db\n',b'\r\nabc\r\njkoros-native> '); assert '\nabc\n' in 결과, 결과
-            결과=tuma(b'ec\tcomplete\n',b'\r\ncomplete\r\njkoros-native> '); assert '\ncomplete\n' in 결과,결과
-            결과=tuma('echo 한글X'.encode()+b'\x7f\n', '\r\n한글\r\njkoros-native> '.encode()); assert '\n한글\n' in 결과,결과
+            tokeo=tuma(b'echo ac\x1b[Db\n',b'\r\nabc\r\njkoros-native> '); assert '\nabc\n' in tokeo, tokeo
+            tokeo=tuma(b'ec\tcomplete\n',b'\r\ncomplete\r\njkoros-native> '); assert '\ncomplete\n' in tokeo,tokeo
+            tokeo=tuma('echo 한글X'.encode()+b'\x7f\n', '\r\n한글\r\njkoros-native> '.encode()); assert '\n한글\n' in tokeo,tokeo
             긴글='한글'*50
-            결과=tuma(('echo '+긴글+'X').encode()+b'\x7f\x01\x05\n', ('\r\n'+긴글+'\r\njkoros-native> ').encode()); assert '\n'+긴글+'\n' in 결과
+            tokeo=tuma(('echo '+긴글+'X').encode()+b'\x7f\x01\x05\n', ('\r\n'+긴글+'\r\njkoros-native> ').encode()); assert '\n'+긴글+'\n' in tokeo
             sheli('terminal','TERMINAL READY')
             sheli('clear')
             sheli('echo "한글 터미널 ABC xyz 012 😀"','한글 터미널 ABC xyz 012 😀')
@@ -117,7 +117,7 @@ def endesha():
                     for 순번 in range(27): sheli('echo scroll-'+str(순번),'scroll-'+str(순번))
                     tuma(b'\x1b[5~\x1b[6~\n')
                     호출('screendump',{'filename':str(출력결과/'terminal-scroll.png'),'format':'png'})
-                    결과=tuma(b'\x1b[24~\n',b'jkoros-native> '); assert 'TERMINAL CLOSED' in 결과,결과
+                    tokeo=tuma(b'\x1b[24~\n',b'jkoros-native> '); assert 'TERMINAL CLOSED' in tokeo,tokeo
                     sheli('rm visible.txt')
                     호출('quit')
             Mchakato.wait(timeout=5)

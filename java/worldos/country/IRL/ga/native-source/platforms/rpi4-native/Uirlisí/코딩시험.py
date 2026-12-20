@@ -25,9 +25,9 @@ def Rith_2():
             Rith_ordú('korean-'+뒷부분,실행파일,[],'posix-kor 호출')
         실행파일=tomhas_sonraí/'sruth_VALUE.elf'
         subprocess.check_call(['python3',str(개발꾸러미/'compile.py'),str(개발꾸러미/'examples/sruth_VALUE.c'),'-o',str(실행파일)])
-        Rith_ordú('c-stream-queues',실행파일,[],'C posix-kor 연결형 통신 PASS')
-        Rith_ordú('korean-python',teilgean_fréamh/'예제/한글코딩/인사.py',['--include',str(teilgean_fréamh/'예제/한글코딩/Gaeilge.py')],'안녕하세요 누리')
-        Rith_ordú('guest-korean-javac',teilgean_fréamh/'예제/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
+        Rith_ordú('c-stream-queues',실행파일,[],'C posix-kor 연결형 cumarsáid PASS')
+        Rith_ordú('korean-python',teilgean_fréamh/'sampla/한글코딩/인사.py',['--include',str(teilgean_fréamh/'sampla/한글코딩/Gaeilge.py')],'안녕하세요 누리')
+        Rith_ordú('guest-korean-javac',teilgean_fréamh/'sampla/한글코딩/인사.java',[],'안녕하세요 · 합계=42')
         bailíochtú_tuairisc['passed']=True;print('PASS: Korean C/C++ identifiers and posix-kor SDK; Korean Python module; guest javac')
     finally:(tomhas_sonraí/'report.json').write_text(json.dumps(bailíochtú_tuairisc,ensure_ascii=False,indent=2)+'\n')
 if __name__=='__main__':Rith_2()

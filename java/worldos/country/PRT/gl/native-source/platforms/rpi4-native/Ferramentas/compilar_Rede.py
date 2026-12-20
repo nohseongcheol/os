@@ -24,7 +24,7 @@ def crear_Rede(raíz_camiño, 시언어번역기, Arquivo_ferramenta, configurac
     # ar rcs retains members removed or renamed in the source tree. Build a
     # fresh archive so old English/Korean object names cannot coexist.
     with tempfile.TemporaryDirectory(prefix='archive-', dir=str(출력결과)) as 임시경로:
-        새라이브러리=Path(임시경로)/'libnetwork.a'
-        executar_comando([Arquivo_ferramenta, 'rcs', 새라이브러리] + destino_Ficheiros)
-        새라이브러리.replace(biblioteca)
+        Nova_biblioteca=Path(임시경로)/'libnetwork.a'
+        executar_comando([Arquivo_ferramenta, 'rcs', Nova_biblioteca] + destino_Ficheiros)
+        Nova_biblioteca.replace(biblioteca)
     return biblioteca

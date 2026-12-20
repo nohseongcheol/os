@@ -17,7 +17,7 @@ $(완료표시): $(örökség_forrás_Files)
 	@sh Eszközök/한글이름검사.sh
 
 검사: 한글검사 $(완료표시)
-	$(자바실행기) -ea -cp $(tanóra_kimenet_címtár) Kanada.JCanOS.시험.전체시험
+	$(자바실행기) -ea -cp $(tanóra_kimenet_címtár) Kanada.JCanOS.Tesztek.전체시험
 
 gazda: 검사
 	$(자바실행기) -cp $(tanóra_kimenet_címtár) Kanada.JCanOS.gazda.gazda_rendszerindítás

@@ -1,5 +1,5 @@
 #include "../명명/기계연결이름.h"
-// AOT 슬롯은 uintptr_t. Java 도구의 faidhle/출력/인수는 모두 EL0 SVC를 거친다.
+// AOT 슬롯은 uintptr_t. Java 도구의 faidhle/às_chur/인수는 모두 EL0 SVC를 거친다.
 #include "호출.h"
 #include "java-resources.h"
 #include "trusgan.h"
@@ -164,35 +164,35 @@ int Start_cleachdaiche_ap(int dòigh_MODE) {
 }
 
 // UDP는 자체 커널의 SVC를 통과하며 현재 127.0.0.1만 제공한다.
-struct 자바주소 { uint16_t teaghlach, 접속번호; uint32_t ADDRESS; unsigned char 영값[8]; };
-static struct 자바주소 UDP_ADDRESS(unsigned 접속번호) {
-    struct 자바주소 첫째값 = {2, (uint16_t)((접속번호 << 8) | (접속번호 >> 8)), 0x0100007f, {0}}; return 첫째값;
+struct 자바주소 { uint16_t teaghlach, Àireamh_a_phuirt; uint32_t ADDRESS; unsigned char 영값[8]; };
+static struct 자바주소 UDP_ADDRESS(unsigned Àireamh_a_phuirt) {
+    struct 자바주소 첫째값 = {2, (uint16_t)((Àireamh_a_phuirt << 8) | (Àireamh_a_phuirt >> 8)), 0x0100007f, {0}}; return 첫째값;
 }
-inneal_Word inneal_UDP_fosgail(inneal_Word 접속번호) {
+inneal_Word inneal_UDP_fosgail(inneal_Word Àireamh_a_phuirt) {
     intptr_t faidhle_làmhrachan = 호출(32, 2, 2, 17); if (faidhle_làmhrachan < 0) return (uint32_t)faidhle_làmhrachan;
-    struct 자바주소 첫째값 = UDP_ADDRESS(접속번호);
+    struct 자바주소 첫째값 = UDP_ADDRESS(Àireamh_a_phuirt);
     첫째값.ADDRESS = 0;
     intptr_t cor_VALUE = 호출(33, faidhle_làmhrachan, (inneal_Word)&첫째값, sizeof(첫째값));
     if (cor_VALUE < 0) { inneal_dùin(faidhle_làmhrachan); return (uint32_t)cor_VALUE; }
     return faidhle_làmhrachan;
 }
-inneal_Word inneal_UDP_cuir(inneal_Word faidhle_làmhrachan, inneal_Word 접속번호, inneal_Word ARRAY_VALUE, inneal_Word faid_VALUE) {
+inneal_Word inneal_UDP_cuir(inneal_Word faidhle_làmhrachan, inneal_Word Àireamh_a_phuirt, inneal_Word ARRAY_VALUE, inneal_Word faid_VALUE) {
     const inneal_Word *원본주소 = (const inneal_Word *)ARRAY_VALUE; unsigned char dàta[512];
     if (faid_VALUE > 512 || faid_VALUE > 원본주소[0]) return (uint32_t)-90;
     for (inneal_Word 순번 = 0; 순번 < faid_VALUE; 순번++) dàta[순번] = 원본주소[순번 + 1];
-    struct 자바주소 첫째값 = UDP_ADDRESS(접속번호);
+    struct 자바주소 첫째값 = UDP_ADDRESS(Àireamh_a_phuirt);
     return (uint32_t)사용자호출(34, faidhle_làmhrachan, (inneal_Word)dàta, faid_VALUE, 0, (inneal_Word)&첫째값, sizeof(첫째값));
 }
 static uint32_t 바이트순서뒤집기(uint32_t nì_COUNT) { return (nì_COUNT>>24)|((nì_COUNT>>8)&0xff00)|((nì_COUNT<<8)&0xff0000)|(nì_COUNT<<24); }
-inneal_Word inneal_UDP_cuir_ADDRESS(inneal_Word faidhle_làmhrachan, inneal_Word ADDRESS, inneal_Word 접속번호, inneal_Word ARRAY_VALUE, inneal_Word faid_VALUE) {
+inneal_Word inneal_UDP_cuir_ADDRESS(inneal_Word faidhle_làmhrachan, inneal_Word ADDRESS, inneal_Word Àireamh_a_phuirt, inneal_Word ARRAY_VALUE, inneal_Word faid_VALUE) {
     const inneal_Word *원본주소 = (const inneal_Word *)ARRAY_VALUE; unsigned char dàta[512];
     if (faid_VALUE > 512 || faid_VALUE > 원본주소[0]) return (uint32_t)-90;
     for (inneal_Word 순번 = 0; 순번 < faid_VALUE; 순번++) dàta[순번] = 원본주소[순번 + 1];
-    struct 자바주소 첫째값 = UDP_ADDRESS(접속번호); 첫째값.ADDRESS = 바이트순서뒤집기(ADDRESS);
+    struct 자바주소 첫째값 = UDP_ADDRESS(Àireamh_a_phuirt); 첫째값.ADDRESS = 바이트순서뒤집기(ADDRESS);
     return (uint32_t)사용자호출(34, faidhle_làmhrachan, (inneal_Word)dàta, faid_VALUE, 0, (inneal_Word)&첫째값, sizeof(첫째값));
 }
-inneal_Word inneal_CONNECT(inneal_Word faidhle_làmhrachan, inneal_Word ADDRESS, inneal_Word 접속번호) {
-    struct 자바주소 첫째값 = UDP_ADDRESS(접속번호); 첫째값.ADDRESS = 바이트순서뒤집기(ADDRESS);
+inneal_Word inneal_CONNECT(inneal_Word faidhle_làmhrachan, inneal_Word ADDRESS, inneal_Word Àireamh_a_phuirt) {
+    struct 자바주소 첫째값 = UDP_ADDRESS(Àireamh_a_phuirt); 첫째값.ADDRESS = 바이트순서뒤집기(ADDRESS);
     uint32_t ruith = 호출(7, 0, 0, 0);
     for (;;) {
         intptr_t tomhas = 호출(37, faidhle_làmhrachan, (inneal_Word)&첫째값, sizeof(첫째값));
@@ -205,13 +205,13 @@ inneal_Word 도구전문받기(inneal_Word faidhle_làmhrachan, inneal_Word ARRA
     if (수용량 > 512 || ceann_uidhe_ADDRESS[0] < 514) return (uint32_t)-90;
     struct 자바주소 첫째값; unsigned faid_dàta = sizeof(첫째값);
     intptr_t nì_COUNT = 사용자호출(35, faidhle_làmhrachan, (inneal_Word)dàta, 수용량, 0, (inneal_Word)&첫째값, (inneal_Word)&faid_dàta);
-    if (nì_COUNT >= 0) { for (intptr_t 순번 = 0; 순번 < nì_COUNT; 순번++) ceann_uidhe_ADDRESS[순번 + 1] = dàta[순번]; ceann_uidhe_ADDRESS[513] = (첫째값.접속번호 << 8 | 첫째값.접속번호 >> 8) & 65535; ceann_uidhe_ADDRESS[514] = 바이트순서뒤집기(첫째값.ADDRESS); }
+    if (nì_COUNT >= 0) { for (intptr_t 순번 = 0; 순번 < nì_COUNT; 순번++) ceann_uidhe_ADDRESS[순번 + 1] = dàta[순번]; ceann_uidhe_ADDRESS[513] = (첫째값.Àireamh_a_phuirt << 8 | 첫째값.Àireamh_a_phuirt >> 8) & 65535; ceann_uidhe_ADDRESS[514] = 바이트순서뒤집기(첫째값.ADDRESS); }
     return (uint32_t)nì_COUNT;
 }
 inneal_Word inneal_UDP_port(inneal_Word faidhle_làmhrachan) {
     struct 자바주소 첫째값; unsigned faid_dàta = sizeof(첫째값);
     intptr_t 반환값 = 호출(36, faidhle_làmhrachan, (inneal_Word)&첫째값, (inneal_Word)&faid_dàta);
-    return (uint32_t)(반환값 < 0 ? 반환값 : (첫째값.접속번호 << 8 | 첫째값.접속번호 >> 8) & 65535);
+    return (uint32_t)(반환값 < 0 ? 반환값 : (첫째값.Àireamh_a_phuirt << 8 | 첫째값.Àireamh_a_phuirt >> 8) & 65535);
 }
 inneal_Word 도구밀리초(void) { return (uint32_t)호출(7, 0, 0, 0); }
 inneal_Word 도구화면너비(void) { return (uint32_t)화면너비읽기(); }
@@ -238,3 +238,28 @@ inneal_Word inneal_GUI_SMS(inneal_Word aithnichear_VALUE,inneal_Word ARRAY_VALUE
     for(inneal_Word 순번=0;순번<nì_COUNT;순번++){unsigned caractar_còdachadh=원본주소[순번+1];if(caractar_còdachadh>=0xd800&&caractar_còdachadh<=0xdbff&&순번+1<nì_COUNT){unsigned 낮은값=원본주소[++순번+1];if(낮은값<0xdc00||낮은값>0xdfff)return (uint32_t)-22;caractar_còdachadh=0x10000+((caractar_còdachadh-0xd800)<<10)+낮은값-0xdc00;}if(cur_a_steach_COUNT==127)return (uint32_t)-22;dàta[cur_a_steach_COUNT++]=caractar_còdachadh;}
     return (uint32_t)사용자호출(21,aithnichear_VALUE,(inneal_Word)dàta,cur_a_steach_COUNT,0,0,0);
 }
+
+extern __typeof__(inneal_CONNECT) tool_connect __attribute__((alias("inneal_CONNECT")));
+extern __typeof__(inneal_GUI) tool_gui __attribute__((alias("inneal_GUI")));
+extern __typeof__(inneal_GUI_SMS) tool_gui_text __attribute__((alias("inneal_GUI_SMS")));
+extern __typeof__(inneal_UDP_cuir) tool_udp_send __attribute__((alias("inneal_UDP_cuir")));
+extern __typeof__(inneal_UDP_cuir_ADDRESS) tool_udp_send_address __attribute__((alias("inneal_UDP_cuir_ADDRESS")));
+extern __typeof__(inneal_UDP_fosgail) tool_udp_open __attribute__((alias("inneal_UDP_fosgail")));
+extern __typeof__(inneal_UDP_port) tool_udp_port __attribute__((alias("inneal_UDP_port")));
+extern __typeof__(inneal_argamaid) tool_argument __attribute__((alias("inneal_argamaid")));
+extern __typeof__(inneal_caractar) tool_character __attribute__((alias("inneal_caractar")));
+extern __typeof__(inneal_dùin) tool_close __attribute__((alias("inneal_dùin")));
+extern __typeof__(inneal_fosgail) tool_open __attribute__((alias("inneal_fosgail")));
+extern __typeof__(inneal_grafaigean_fuirich) tool_graphics_wait __attribute__((alias("inneal_grafaigean_fuirich")));
+extern __typeof__(inneal_sgrìobh) tool_write __attribute__((alias("inneal_sgrìobh")));
+extern __typeof__(inneal_sgrìobh_baidht) tool_write_byte __attribute__((alias("inneal_sgrìobh_baidht")));
+extern __typeof__(inneal_sruth) tool_stream __attribute__((alias("inneal_sruth")));
+extern __typeof__(도구밀리초) tool_millis __attribute__((alias("도구밀리초")));
+extern __typeof__(도구바이트읽기) tool_read_byte __attribute__((alias("도구바이트읽기")));
+extern __typeof__(도구분류) tool_kind __attribute__((alias("도구분류")));
+extern __typeof__(도구사각형) tool_rectangle __attribute__((alias("도구사각형")));
+extern __typeof__(도구인수개수) tool_argc __attribute__((alias("도구인수개수")));
+extern __typeof__(도구읽기) tool_read __attribute__((alias("도구읽기")));
+extern __typeof__(도구전문받기) tool_udp_recv __attribute__((alias("도구전문받기")));
+extern __typeof__(도구출력) tool_print __attribute__((alias("도구출력")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

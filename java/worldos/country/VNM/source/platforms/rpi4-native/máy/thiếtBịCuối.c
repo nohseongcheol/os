@@ -251,3 +251,11 @@ từMáy thiếtBịCuốiBoMạch(từMáy hànhĐộng){
     if(hànhĐộng==3){vẽLại();return 0;}mụcThiếtBịCuối=&danhSáchCácCửaSổ[đầuRa];if(!mụcThiếtBịCuối->làĐangSống)return 0;
     if(hànhĐộng==4)xóaSạchCácNộiDung();if(hànhĐộng==5||hànhĐộng==6){unsigned phầnMụcTrướcĐó=cácNút;conTrỏThiếtBịCuối(hànhĐộng==5?8:16,0,0);cácNút=phầnMụcTrướcĐó;}return 1;
 }
+
+extern __typeof__(byteThiếtBịCuối) terminal_byte __attribute__((alias("byteThiếtBịCuối")));
+extern __typeof__(chếĐộĐầuVàoThiếtBịCuối) terminal_input_mode __attribute__((alias("chếĐộĐầuVàoThiếtBịCuối")));
+extern __typeof__(conTrỏThiếtBịCuối) terminal_pointer __attribute__((alias("conTrỏThiếtBịCuối")));
+extern __typeof__(hìnhChữThiếtBịCuối) terminal_glyph __attribute__((alias("hìnhChữThiếtBịCuối")));
+extern __typeof__(phímTắtThiếtBịCuối) terminal_hotkey __attribute__((alias("phímTắtThiếtBịCuối")));
+extern __typeof__(thiếtBịCuốiBoMạch) board_terminal __attribute__((alias("thiếtBịCuốiBoMạch")));
+extern __typeof__(đangChờThiếtBịCuối) terminal_pending __attribute__((alias("đangChờThiếtBịCuối")));

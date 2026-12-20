@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""kgonthe_data ring 3 ELF/go_nea_ditirelo UDP 왕복/šireletša_boleng Phošo/시간 제한/잘못된 ELF를 검증한다."""
+"""kgonthe_data ring 3 ELF/go_nea_ditirelo UDP 왕복/šireletša_boleng Phošo/Nako 제한/잘못된 ELF를 검증한다."""
 import json
 import hashlib
 from pathlib import Path
@@ -12,7 +12,7 @@ import tempfile
 import threading
 import time
 
-위치 = Path(__file__).resolve().parents[1]
+Boemo = Path(__file__).resolve().parents[1]
 
 
 class sethalwa_motšhene:
@@ -36,7 +36,7 @@ class sethalwa_motšhene:
             while not (직렬경로.exists() and mmonithara_tsela.exists()):
                 if self.tiragalo_boleng.poll() is not None:
                     raise AssertionError(self.tiragalo_boleng.stderr.read().decode())
-                if time.monotonic() > 끝: raise AssertionError('QEMU Diriša 시간 초과')
+                if time.monotonic() > 끝: raise AssertionError('QEMU Diriša Nako 초과')
                 time.sleep(0.03)
             self.직렬.connect(str(직렬경로))
             self.mmonithara_boleng.connect(str(mmonithara_tsela))
@@ -137,33 +137,33 @@ def 보호커널(lelokelelo_boleng):
         negative: .long -1
         ''',
     }
-    항목들 = ['hello=' + str(위치 / 'build/apps/hello.elf')]
+    항목들 = ['hello=' + str(Boemo / 'build/apps/hello.elf')]
     for Leina, Diteng_boleng in 사례들.items():
         mohlodi = lelokelelo_boleng / (Leina + '.s')
         mohlodi.write_text('.code32\n.text\n.globl _start\n_start:\n' + Diteng_boleng +
                        '\nmovl $99,%ebx\nxorl %eax,%eax\nint $0x80\n.section .note.GNU-stack,"",@progbits\n')
         subprocess.run(['as', '--32', '-o', str(lelokelelo_boleng / (Leina + '.o')), str(mohlodi)], check=True)
-        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치.parent / 'compiler/mošomiši_linke_Sebopego.ld'),
+        subprocess.run(['ld', '-m', 'elf_i386', '-T', str(Boemo.parent / 'compiler/mošomiši_linke_Sebopego.ld'),
                         '-o', str(lelokelelo_boleng / (Leina + '.elf')), str(lelokelelo_boleng / (Leina + '.o'))], check=True)
         항목들.append(Leina + '=' + str(lelokelelo_boleng / (Leina + '.elf')))
-    정상 = bytearray((위치 / 'build/apps/hello.elf').read_bytes())
+    정상 = bytearray((Boemo / 'build/apps/hello.elf').read_bytes())
     변형들 = {}
     잘못 = bytearray(정상); 잘못[0] = 0; 변형들['badelf'] = 잘못
     잘못 = bytearray(정상); struct.pack_into('<I', 잘못, 24, 0x00100000); 변형들['badentry'] = 잘못
     잘못 = bytearray(정상); struct.pack_into('<I', 잘못, 28, 0x7fffffff); 변형들['badtable'] = 잘못
-    잘못 = bytearray(정상); 표 = struct.unpack_from('<I', 잘못, 28)[0]
-    struct.pack_into('<I', 잘못, 표 + 20, 0x7fffffff); 변형들['badsize'] = 잘못
+    잘못 = bytearray(정상); Lenaneo = struct.unpack_from('<I', 잘못, 28)[0]
+    struct.pack_into('<I', 잘못, Lenaneo + 20, 0x7fffffff); 변형들['badsize'] = 잘못
     for Leina, data in 변형들.items():
         Faele = lelokelelo_boleng / (Leina + '.elf'); Faele.write_bytes(data)
         항목들.append(Leina + '=' + str(Faele))
-    subprocess.run([sys.executable, str(위치 / 'Ditholosi/묶기.py'), '-o', str(lelokelelo_boleng / 'apps.bin')] + 항목들, check=True)
+    subprocess.run([sys.executable, str(Boemo / 'Ditholosi/묶기.py'), '-o', str(lelokelelo_boleng / 'apps.bin')] + 항목들, check=True)
     mohlodi = lelokelelo_boleng / 'apps.s'
     mohlodi.write_text('.section .rodata.apps,"a"\n.globl app_blob_start,app_blob_end\napp_blob_start:\n.incbin "' +
                    str(lelokelelo_boleng / 'apps.bin') + '"\napp_blob_end:\n.section .note.GNU-stack,"",@progbits\n')
     subprocess.run(['as', '--32', '-o', str(lelokelelo_boleng / 'apps.o'), str(mohlodi)], check=True)
     khenele_boleng = lelokelelo_boleng / 'kernel.elf'
-    subprocess.run(['ld', '-m', 'elf_i386', '-T', str(위치 / '부팅/linke_Sebopego.ld'), '-o', str(khenele_boleng),
-                    str(위치 / 'build/boot.o'), str(위치 / 'build/java.o'), str(위치 / 'build/user.o'), str(lelokelelo_boleng / 'apps.o')], check=True)
+    subprocess.run(['ld', '-m', 'elf_i386', '-T', str(Boemo / '부팅/linke_Sebopego.ld'), '-o', str(khenele_boleng),
+                    str(Boemo / 'build/boot.o'), str(Boemo / 'build/java.o'), str(Boemo / 'build/user.o'), str(lelokelelo_boleng / 'apps.o')], check=True)
     return khenele_boleng
 
 
@@ -185,7 +185,7 @@ def phethagatša_taelo():
     일꾼.start()
     try:
         for 종류 in ('elf', 'iso'):
-            motšhene = sethalwa_motšhene(위치 / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
+            motšhene = sethalwa_motšhene(Boemo / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류)
             try:
                 motšhene.Taelo('apps', ['hello', 'udp', 'netcheck', 'stress'])
                 motšhene.Taelo('run hello first second', ['separate Java ELF', 'USER MODE ring 3', 'arg: first', 'arg: second', 'Exit: 0'])
@@ -199,13 +199,13 @@ def phethagatša_taelo():
                 motšhene.Taelo('run udp 10.0.2.2 {} drop-me'.format(phote_boleng), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 motšhene.Taelo('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 결과[종류] = motšhene.pego_rei.decode('utf-8', 'replace')
-                print('PASS: {} mošomiši ELF/ring 3/인수/UDP go_nea_ditirelo 왕복/시간 초과/šele 복귀'.format(종류), flush=True)
+                print('PASS: {} mošomiši ELF/ring 3/인수/UDP go_nea_ditirelo 왕복/Nako 초과/šele 복귀'.format(종류), flush=True)
             finally:
                 try: motšhene.Taelo('net', [])
                 except Exception: pass
-                (위치 / 'build/사용자통신-last.log').write_bytes(motšhene.pego_rei)
+                (Boemo / 'build/사용자통신-last.log').write_bytes(motšhene.pego_rei)
                 motšhene.Tswalela()
-        motšhene = sethalwa_motšhene(위치 / 'build/kernel.elf', Netweke_boleng=False)
+        motšhene = sethalwa_motšhene(Boemo / 'build/kernel.elf', Netweke_boleng=False)
         try:
             motšhene.Taelo('net', ['NET unavailable'])
             motšhene.Taelo('run udp 10.0.2.2 9 hello', ['UDP OPEN FAILED', 'Exit: 3'])
@@ -222,14 +222,14 @@ def phethagatša_taelo():
                 결과['protection'] = motšhene.pego_rei.decode()
                 print('PASS: mošomiši memori_data/포트 격리, 잘못된 sešupi/ELF, CPU 예외, 무한 poeletšo_boleng 제한', flush=True)
             finally:
-                (위치 / 'build/보호시험-last.log').write_bytes(motšhene.pego_rei)
+                (Boemo / 'build/보호시험-last.log').write_bytes(motšhene.pego_rei)
                 motšhene.Tswalela()
     finally:
         Etšwa_tirišo.set()
         일꾼.join(timeout=2)
         seba_boleng.close()
     결과['host_udp_received'] = [{'length': len(data), 'sha256': hashlib.sha256(data).hexdigest()} for data in 받은것]
-    (위치 / 'build/사용자통신시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    (Boemo / 'build/사용자통신시험.json').write_text(json.dumps(결과, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

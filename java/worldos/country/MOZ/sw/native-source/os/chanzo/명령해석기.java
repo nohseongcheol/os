@@ -24,22 +24,22 @@ public final class 명령해석기 {
         if (urefu_thamani == 0) return;
         if (amri("help")) onyesha_msaada();
         else if (amri("sync")) {
-            int 결과 = 파일보존.landanisha();
-            문자단말.andika("Sync: "); 문자단말.수쓰기(결과); 문자단말.문자(10);
+            int tokeo = 파일보존.landanisha();
+            문자단말.andika("Sync: "); 문자단말.수쓰기(tokeo); 문자단말.문자(10);
         }
         else if (amri("ls")) kumbukumbu_mfumo_ya_mafaili.ingizo_Orodha();
         else if (amri("edit")) kumbukumbu_mfumo_ya_mafaili.amri(입력, 4, urefu_thamani, 0);
         else if (amri("cat")) kumbukumbu_mfumo_ya_mafaili.amri(입력, 3, urefu_thamani, 1);
         else if (amri("rm")) kumbukumbu_mfumo_ya_mafaili.amri(입력, 2, urefu_thamani, 2);
         else if (amri("java") || amri("javac")) {
-            int 결과 = 실행관리.tekeleza_amri(입력, 0, urefu_thamani);
-            문자단말.andika("Exit: "); 문자단말.수쓰기(결과); 문자단말.문자(10);
+            int tokeo = 실행관리.tekeleza_amri(입력, 0, urefu_thamani);
+            문자단말.andika("Exit: "); 문자단말.수쓰기(tokeo); 문자단말.문자(10);
         }
         else if (amri("apps")) 실행관리.ingizo_Orodha();
         else if (amri("net")) Mtandao_Mpororo.hali_thamani();
         else if (amri("run")) {
-            int 결과 = 실행관리.tekeleza_amri(입력, 3, urefu_thamani);
-            문자단말.andika("Exit: "); 문자단말.수쓰기(결과); 문자단말.andika("\n");
+            int tokeo = 실행관리.tekeleza_amri(입력, 3, urefu_thamani);
+            문자단말.andika("Exit: "); 문자단말.수쓰기(tokeo); 문자단말.andika("\n");
         } else if (amri("info")) {
             문자단말.andika("JKOROS: Java AOT / x86 32-bit / embedded subset JVM / polling kernel\n");
         } else if (amri("mem")) {
@@ -58,7 +58,7 @@ public final class 명령해석기 {
             for (int kielezo = 5; kielezo < urefu_thamani; kielezo++) 문자단말.문자(입력[kielezo]);
             문자단말.문자(10);
         } else if (amri("clear")) 문자단말.futa_ingizo();
-        else if (amri("test")) kiini.시험();
+        else if (amri("test")) kiini.Majaribio();
         else if (amri("halt")) {
             문자단말.andika("HALTED\n");
             kifaa_thamani.정지();

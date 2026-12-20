@@ -34,7 +34,7 @@ def Create_Benotzer_Plaz(Racinn_Wee, 저장소경로, 시언어번역기, 시플
         Klass_Wee = Path(작업경로)
         ausféieren_Befeel(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', Klass_Wee, '-sourcepath', Klass_Wee, '-d', Klass_Wee] +
-            [Daten_positionéieren for Daten_positionéieren in sorted((저장소경로 / 'os/Benotzer/자바').glob('*.java')) if Daten_positionéieren.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [Daten_positionéieren for Daten_positionéieren in sorted((저장소경로 / 'os/Benotzer/Java').glob('*.java')) if Daten_positionéieren.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         ausféieren_Befeel(['sh', 저장소경로 / 'compiler/미리번역.sh', '--entry', 'Tool_Agab.Laf',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(Klass_Wee.glob('*.class')))
     압축해제경로 = Racinn_Wee / 'vendor/uzlib'

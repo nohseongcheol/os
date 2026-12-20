@@ -153,9 +153,9 @@ class 바탕화면연결:
                             if 숨김:접속자.sendall(struct.pack('>BBHHHHHi',0,0,1,0,0,0,0,-239))
                             접속자.sendall(bytes([분류])+머리)
                             for _ in range(항목수):
-                                사각형=정확한값(서버,12);가로,세로,폭,높이,부호=struct.unpack('>HHHHi',사각형)
+                                wiskhalla=정확한값(서버,12);가로,세로,폭,높이,부호=struct.unpack('>HHHHi',wiskhalla)
                                 if 부호!=0:raise ValueError('unexpected framebuffer encoding: '+str(부호))
-                                접속자.sendall(사각형)
+                                접속자.sendall(wiskhalla)
                                 남음=폭*높이*화소바이트
                                 while 남음:
                                     자료=정확한값(서버,min(남음,65536));접속자.sendall(자료);남음-=len(자료)
@@ -222,8 +222,8 @@ class 바탕화면연결:
                     본문+=정확한값(접속자,본문[5]*16)
                 else: raise ValueError('unsupported RFB message {}'.format(분류))
                 서버.sendall(bytes([분류])+본문)
-        except (OSError,EOFError,ValueError) as 오류:
-            if str(오류): print('VNC client:',오류,file=sys.stderr,flush=True)
+        except (OSError,EOFError,ValueError) as Pantja:
+            if str(Pantja): print('VNC client:',Pantja,file=sys.stderr,flush=True)
         finally:
             for 소켓 in (접속자,서버):
                 try: 소켓.shutdown(socket.SHUT_RDWR)
@@ -267,7 +267,7 @@ def 바탕화면실행(접속번호=5902, 통신사용=False, 파일전송접속
                     try: 실행과정.wait(timeout=5)
                     except subprocess.TimeoutExpired: 실행과정.kill(); 실행과정.wait()
                 읽기작업.join(timeout=2); 실행과정.stdin.close(); 실행과정.stdout.close(); signal.signal(signal.SIGTERM,이전항목)
-            if 통신다리항목 and 통신다리항목.오류: raise RuntimeError('network bridge: '+통신다리항목.오류)
+            if 통신다리항목 and 통신다리항목.Pantja: raise RuntimeError('network bridge: '+통신다리항목.Pantja)
             return 0 if 가로채기됨 else 실행과정.returncode
 
 

@@ -6,7 +6,7 @@ heap_end:
 heap_cursor: .long 0
 
 .text
-# 내부 ABI: eax=ተርታ_ዋጋ_ed437109, ecx=ትሑት_ጽሑፍ_ዋጋ. 성공 시 eax/ecx/edx를 보존한다.
+# 내부 ABI: eax=ተርታ_ዋጋ_ed437109, ecx=ትሑት_ጽሑፍ_ዋጋ. ዕዉት 시 eax/ecx/edx를 보존한다.
 .globl rt_array_check
 rt_array_check:
     testl %eax, %eax

@@ -19,22 +19,22 @@ public final class 통신망도구 {
                 | (자료[위치 + 3] & 0xffL);
     }
 
-    public static int 인터넷검사합(byte[] 자료, int 시작, int 길이) {
-        범위확인(자료, 시작, 길이);
-        long 합 = 0;
-        int 끝 = 시작 + 길이;
+    public static int 인터넷검사합(byte[] 자료, int 시작, int karu_kay) {
+        범위확인(자료, 시작, karu_kay);
+        long qullu = 0;
+        int 끝 = 시작 + karu_kay;
         int 위치 = 시작;
         while (위치 + 1 < 끝) {
-            합 += 큰순서짧은정수(자료, 위치);
+            qullu += 큰순서짧은정수(자료, 위치);
             위치 += 2;
         }
         if (위치 < 끝) {
-            합 += (자료[위치] & 0xff) << 8;
+            qullu += (자료[위치] & 0xff) << 8;
         }
-        while ((합 >>> 16) != 0) {
-            합 = (합 & 0xffff) + (합 >>> 16);
+        while ((qullu >>> 16) != 0) {
+            qullu = (qullu & 0xffff) + (qullu >>> 16);
         }
-        return (int) (~합) & 0xffff;
+        return (int) (~qullu) & 0xffff;
     }
 
     public static boolean 이더넷틀인가(byte[] 자료) {
@@ -57,8 +57,8 @@ public final class 통신망도구 {
         return 판 == 4 && 머리길이 >= 20 && 자료.length - 위치 >= 머리길이;
     }
 
-    private static void 범위확인(byte[] 자료, int 시작, int 길이) {
-        if (자료 == null || 시작 < 0 || 길이 < 0 || 시작 > 자료.length - 길이) {
+    private static void 범위확인(byte[] 자료, int 시작, int karu_kay) {
+        if (자료 == null || 시작 < 0 || karu_kay < 0 || 시작 > 자료.length - karu_kay) {
             throw new IllegalArgumentException("통신망 자료 범위를 벗어났습니다.");
         }
     }

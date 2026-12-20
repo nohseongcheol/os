@@ -28,24 +28,24 @@ public final class 기본분할영역표 {
                 || (첫구역[510] & 0xff) != 0x55 || (첫구역[511] & 0xff) != 0xaa) {
             throw new IllegalArgumentException("올바른 MBR이 아닙니다.");
         }
-        List<igice_cya_disiki_agaciro> 결과 = new ArrayList<igice_cya_disiki_agaciro>();
+        List<igice_cya_disiki_agaciro> Igisubizo = new ArrayList<igice_cya_disiki_agaciro>();
         for (int umugerekashakiro = 0; umugerekashakiro < 4; umugerekashakiro++) {
-            int 위치 = 446 + umugerekashakiro * 16;
-            int 종류 = 첫구역[위치 + 4] & 0xff;
-            long ihuriro = 작은순서정수(첫구역, 위치 + 8);
-            long Ingano = 작은순서정수(첫구역, 위치 + 12);
+            int umwanya = 446 + umugerekashakiro * 16;
+            int 종류 = 첫구역[umwanya + 4] & 0xff;
+            long ihuriro = 작은순서정수(첫구역, umwanya + 8);
+            long Ingano = 작은순서정수(첫구역, umwanya + 12);
             if (종류 != 0 && Ingano != 0) {
-                결과.add(new igice_cya_disiki_agaciro(종류, ihuriro, Ingano));
+                Igisubizo.add(new igice_cya_disiki_agaciro(종류, ihuriro, Ingano));
             }
         }
-        return Collections.unmodifiableList(결과);
+        return Collections.unmodifiableList(Igisubizo);
     }
 
-    private long 작은순서정수(byte[] amakurushingiro, int 위치) {
-        return (amakurushingiro[위치] & 0xffL)
-                | ((amakurushingiro[위치 + 1] & 0xffL) << 8)
-                | ((amakurushingiro[위치 + 2] & 0xffL) << 16)
-                | ((amakurushingiro[위치 + 3] & 0xffL) << 24);
+    private long 작은순서정수(byte[] amakurushingiro, int umwanya) {
+        return (amakurushingiro[umwanya] & 0xffL)
+                | ((amakurushingiro[umwanya + 1] & 0xffL) << 8)
+                | ((amakurushingiro[umwanya + 2] & 0xffL) << 16)
+                | ((amakurushingiro[umwanya + 3] & 0xffL) << 24);
     }
 }
 

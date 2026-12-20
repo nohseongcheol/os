@@ -251,3 +251,11 @@ motMachine terminalCarteMatérielle(motMachine action){
     if(action==3){redessiner();return 0;}entréeÉlémentTerminal=&listeFenêtres[sortie];if(!entréeÉlémentTerminal->estEnVie)return 0;
     if(action==4)effacerContenuContenu();if(action==5||action==6){unsigned élémentListePrécédentÉlément=boutons;pointeurTerminal(action==5?8:16,0,0);boutons=élémentListePrécédentÉlément;}return 1;
 }
+
+extern __typeof__(enAttenteTerminal) terminal_pending __attribute__((alias("enAttenteTerminal")));
+extern __typeof__(glypheTerminal) terminal_glyph __attribute__((alias("glypheTerminal")));
+extern __typeof__(modeEntréeTerminal) terminal_input_mode __attribute__((alias("modeEntréeTerminal")));
+extern __typeof__(octetTerminal) terminal_byte __attribute__((alias("octetTerminal")));
+extern __typeof__(pointeurTerminal) terminal_pointer __attribute__((alias("pointeurTerminal")));
+extern __typeof__(raccourciClavierTerminal) terminal_hotkey __attribute__((alias("raccourciClavierTerminal")));
+extern __typeof__(terminalCarteMatérielle) board_terminal __attribute__((alias("terminalCarteMatérielle")));

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 কার্যকর_করুন_আদেশ, বিফলতা_মান/রিসোর্স_মান 경계 시험."""
+"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 কার্যকর_করুন_আদেশ, বিফলতা_মান/রিসোর্স_মান সীমানা 시험."""
 import argparse
 import hashlib
 import json
@@ -48,8 +48,8 @@ def অতিথি_ফাইল(মেশিন, স্লট_মান, আক
     raise AssertionError('guest file export failed')
 
 
-def 실행시험(종류):
-    মেশিন = কল্পিত_মেশিন(অবস্থান / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, নেটওয়ার্ক_মান=False)
+def 실행시험(জিনিস):
+    মেশিন = কল্পিত_মেশিন(অবস্থান / ('build/kernel.elf' if জিনিস == 'elf' else 'build/kernel.iso'), জিনিস, নেটওয়ার্ক_মান=False)
     পরিমাপ = {}
     try:
         মেশিন.আদেশ('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
@@ -157,7 +157,7 @@ def 실행시험(종류):
         মেশিন.আদেশ('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in মেশিন.লগ_সারি.decode('utf-8', 'replace')
         পরিমাপ['serial'] = মেশিন.লগ_সারি.decode('utf-8', 'replace')
-        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
+        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(জিনিস))
         return পরিমাপ
     finally:
         মেশিন.বন্ধ_করুন()
@@ -178,15 +178,15 @@ def 주코드(ডাটা):
         return মান
     문자들 = {}
     for 수 in range(1, 짧()):
-        종류 = ডাটা[পদ_মান]
+        জিনিস = ডাটা[পদ_মান]
         পদ_মান += 1
-        if 종류 == 1:
+        if জিনিস == 1:
             দৈর্ঘ্য_মান = 짧()
             문자들[수] = ডাটা[পদ_মান:পদ_মান + দৈর্ঘ্য_মান]
             পদ_মান += দৈর্ঘ্য_মান
-        elif 종류 in (7, 8): পদ_মান += 2
-        elif 종류 in (3, 9, 10, 12): পদ_মান += 4
-        else: raise AssertionError(종류)
+        elif জিনিস in (7, 8): পদ_মান += 2
+        elif জিনিস in (3, 9, 10, 12): পদ_মান += 4
+        else: raise AssertionError(জিনিস)
     পদ_মান += 6
     개수 = 짧()
     পদ_মান += 개수 * 2
@@ -259,6 +259,6 @@ if __name__ == '__main__':
     বিভাজন_করা_মান = argparse.ArgumentParser()
     বিভাজন_করা_মান.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
     আর্গুমেন্ট_তালিকা = বিভাজন_করা_মান.parse_args()
-    পরিমাপ = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if আর্গুমেন্ট_তালিকা.boot == 'both' else (আর্গুমেন্ট_তালিকা.boot,))}
+    পরিমাপ = {জিনিস: 실행시험(জিনিস) for জিনিস in (('elf', 'iso') if আর্গুমেন্ট_তালিকা.boot == 'both' else (আর্গুমেন্ট_তালিকা.boot,))}
     পরিমাপ['import'] = 적재시험()
     (অবস্থান / 'build/자바시험.json').write_text(json.dumps(পরিমাপ, ensure_ascii=False, indent=2) + '\n')

@@ -86,11 +86,11 @@ public final class Pūmahara_Ngā_Kōnae {
         if (roa_uara[Kōnae] < tūranga[kāniwha_tāurunga]) roa_uara[Kōnae] = tūranga[kāniwha_tāurunga];
         return 1;
     }
-    public static int kimi_tūranga(int 서술자, int 거리, int whakaatu_pūtake) {
+    public static int kimi_tūranga(int 서술자, int mataratanga, int whakaatu_pūtake) {
         int kāniwha_tāurunga = manatoko(서술자);
         if (kāniwha_tāurunga < 0) return -9;
-        if (whakaatu_pūtake < 0 || whakaatu_pūtake > 2 || 거리 < -16384 || 거리 > 16384) return -22;
-        int 새위치 = 거리 + (whakaatu_pūtake == 0 ? 0 : whakaatu_pūtake == 1 ? tūranga[kāniwha_tāurunga] : roa_uara[ūnga[kāniwha_tāurunga]]);
+        if (whakaatu_pūtake < 0 || whakaatu_pūtake > 2 || mataratanga < -16384 || mataratanga > 16384) return -22;
+        int 새위치 = mataratanga + (whakaatu_pūtake == 0 ? 0 : whakaatu_pūtake == 1 ? tūranga[kāniwha_tāurunga] : roa_uara[ūnga[kāniwha_tāurunga]]);
         if (새위치 < 0 || 새위치 > 16384) return -22;
         tūranga[kāniwha_tāurunga] = 새위치; return 새위치;
     }

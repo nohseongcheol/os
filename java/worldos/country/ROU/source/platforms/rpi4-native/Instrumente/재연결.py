@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배포 묶음에서 libassh/TinyCC를 교체하고 propriu 커널을 reîncerca_VALUE 연결한다."""
+"""Distribuție 묶음에서 libassh/TinyCC를 교체하고 propriu 커널을 reîncerca_VALUE 연결한다."""
 import argparse
 import hashlib
 import json
@@ -19,7 +19,7 @@ def executa_comandă(Word_SMS):
 def Pornește():
     parser_48ee4b1b = argparse.ArgumentParser(description=__doc__)
     parser_48ee4b1b.add_argument('--verify', action='store_true', help='원래 이미지와 동일한 SHA256인지 verifica')
-    parser_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 수정·컴파일한 libassh.a utiliza_VALUE')
+    parser_48ee4b1b.add_argument('--libassh-archive', type=Path, help='별도로 Modifică·컴파일한 libassh.a utiliza_VALUE')
     parser_48ee4b1b.add_argument('--tinycc', action='store_true', help='TinyCC 소스도 reîncerca_VALUE 컴파일하고 커널에 탑재')
     parser_48ee4b1b.add_argument('--sdk', type=Path, help='TinyCC용 Alpine ARM64 SDK rootfs (원래 헤더·libgcc)')
     Argumente = parser_48ee4b1b.parse_args()
@@ -50,15 +50,15 @@ def Pornește():
     if Argumente.tinycc:
         if not Argumente.sdk:
             parser_48ee4b1b.error('--tinycc requires --sdk pointing to the documented Alpine ARM64 SDK rootfs')
-        개발 = Argumente.sdk.resolve()
-        산술 = sorted((개발 / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
-        if not 산술 or not (개발 / 'usr/include/stdio.h').is_file():
+        dezvoltare = Argumente.sdk.resolve()
+        산술 = sorted((dezvoltare / 'usr/lib/gcc/aarch64-alpine-linux-musl').glob('*/libgcc.a'))
+        if not 산술 or not (dezvoltare / 'usr/include/stdio.h').is_file():
             parser_48ee4b1b.error('SDK must contain ARM64 musl headers and libgcc.a')
         설정시 = [selecție_VALUE for selecție_VALUE in Setări if selecție_VALUE != '-mgeneral-regs-only']
         destinație_VALUE = 새묶음 / 'compilator_instrument.o'
         executa_comandă([compilator_instrument] + 설정시 + ['-ffunction-sections', '-fdata-sections',
              '-I', Project_rădăcină / 'C_compilator', '-I', Project_rădăcină / 'vendor/tinycc', '-I', Project_rădăcină / 'utilizator',
-             '-I', generare_sistem / 'ccompiler', '-isystem', 개발 / 'usr/include', '-c', Project_rădăcină / 'C_compilator/compilator_instrument.c', '-o', destinație_VALUE])
+             '-I', generare_sistem / 'ccompiler', '-isystem', dezvoltare / 'usr/include', '-c', Project_rădăcină / 'C_compilator/compilator_instrument.c', '-o', destinație_VALUE])
         executa_comandă([Conector, '--gc-sections', '-T', Project_rădăcină / 'utilizator/Link_Aspect.ld', '-z', 'max-page-size=4096',
              '-o', generare_sistem / 'user/cc.elf', generare_sistem / 'user/start.o', generare_sistem / 'user/runtime.o', destinație_VALUE] +
              [generare_sistem / 'ccompiler' / (Nume + '.o') for Nume in ('CLR_suport', 'Pornește', '미리번역', 'restitui_punte')] +

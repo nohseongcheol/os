@@ -1,0 +1,781 @@
+{
+  "action": {
+    "text": "လုပ်ဆောင်ချက်",
+    "identifier": "လုပ်ဆောင်ချက်",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "action",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "address": {
+    "text": "ကွန်ရက်လိပ်စာ",
+    "identifier": "ကွန်ရက်လိပ်စာ",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "address",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "api": {
+    "text": "စနစ်လုပ်ဆောင်ချက်များ",
+    "identifier": "စနစ်လုပ်ဆောင်ချက်များ",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "SystemCalls",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "append": {
+    "text": "အထွက်စာသားအဆုံးတွင်ထည့်ရန်",
+    "identifier": "အထွက်စာသားအဆုံးတွင်ထည့်ရန်",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "append",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "arguments": {
+    "text": "အမိန့်အတွက်တန်ဖိုးများ",
+    "identifier": "အမိန့်အတွက်တန်ဖိုးများ",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "arguments",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "button": {
+    "text": "ခလုတ်",
+    "identifier": "ခလုတ်",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "button",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "choose": {
+    "text": "ဖိုင်တစ်ခု ရွေးချယ်ရန်",
+    "identifier": "ဖိုင်တစ်ခု_ရွေးချယ်ရန်",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / resources/lib/ooui/i18n/my.json / ooui-selectfile-button-select",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "choose",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
+  },
+  "chooser": {
+    "text": "ဖိုင်ရွေးချယ်ရာဝင်းဒိုး",
+    "identifier": "ဖိုင်ရွေးချယ်ရာဝင်းဒိုး",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "chooser",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "class": {
+    "text": "အတန်းအမည်",
+    "identifier": "အတန်းအမည်",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "className",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "close": {
+    "text": "ဖိုင်ပိတ်ရန်",
+    "identifier": "ဖိုင်ပိတ်ရန်",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "close",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "command": {
+    "text": "အမိန့်",
+    "identifier": "အမိန့်",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "command",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "compile": {
+    "text": "မူရင်းကုဒ်ကိုကွန်ပိုင်လုပ်ရန်",
+    "identifier": "မူရင်းကုဒ်ကိုကွန်ပိုင်လုပ်ရန်",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "compile",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "connect": {
+    "text": "ကွန်ရက်ချိတ်ဆက်ရန်",
+    "identifier": "ကွန်ရက်ချိတ်ဆက်ရန်",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "connect",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "current": {
+    "text": "လက်ရှိပရိုဆက်စ်",
+    "identifier": "လက်ရှိပရိုဆက်စ်",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "current",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "data": {
+    "text": "ဘိုက်ဒေတာ",
+    "identifier": "ဘိုက်ဒေတာ",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "data",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "datagram": {
+    "text": "ဒေတာဂရမ်ဆော့ကက်ဖွင့်ရန်",
+    "identifier": "ဒေတာဂရမ်ဆော့ကက်ဖွင့်ရန်",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "datagram",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "directory": {
+    "text": "ဖိုင်တွဲ",
+    "identifier": "ဖိုင်တွဲ",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "directory",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "error": {
+    "text": "အမှား",
+    "identifier": "အမှား",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/my.json / error",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "error",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
+  },
+  "event": {
+    "text": "ဖြစ်ရပ်",
+    "identifier": "ဖြစ်ရပ်",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "event",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "exception": {
+    "text": "ခြွင်းချက်",
+    "identifier": "ခြွင်းချက်",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "exception",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "execute": {
+    "text": "အမိန့်ပေးလုပ်ဆောင်ရန်",
+    "identifier": "အမိန့်ပေးလုပ်ဆောင်ရန်",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "execute",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "file": {
+    "text": "ဖိုင်",
+    "identifier": "ဖိုင်",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/my.json / nstab-image",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "file",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
+  },
+  "initialize": {
+    "text": "ဝင်းဒိုးပြင်ဆင်ရန်",
+    "identifier": "ဝင်းဒိုးပြင်ဆင်ရန်",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "initialize",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "key": {
+    "text": "စာတိုသော့",
+    "identifier": "စာတိုသော့",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "key",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "label": {
+    "text": "အညွှန်းစာသား",
+    "identifier": "အညွှန်းစာသား",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "label",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "line": {
+    "text": "စာတစ်ကြောင်း",
+    "identifier": "စာတစ်ကြောင်း",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "line",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "load": {
+    "text": "မူရင်းကုဒ်ဖတ်သွင်းရန်",
+    "identifier": "မူရင်းကုဒ်ဖတ်သွင်းရန်",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "load",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "messages": {
+    "text": "မျက်နှာပြင်စာတိုများ",
+    "identifier": "မျက်နှာပြင်စာတိုများ",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "messages",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "mode": {
+    "text": "_M သုံမည့်ပုံစံ",
+    "identifier": "M_သုံမည့်ပုံစံ",
+    "status": "proposal",
+    "source": "GNU gettext catalogue /usr/share/locale/my/LC_MESSAGES/mate-calc.mo",
+    "native_review": "pending"
+  },
+  "name": {
+    "text": "အမည်",
+    "identifier": "အမည်",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/my.json / rcfilters-savedqueries-new-name-label",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "name",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
+  },
+  "open": {
+    "text": "ဖိုင်ဖွင့်ရန်",
+    "identifier": "ဖိုင်ဖွင့်ရန်",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "open",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "output": {
+    "text": "အထွက်စာသား",
+    "identifier": "အထွက်စာသား",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "output",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "panel": {
+    "text": "ထိန်းချုပ်မှုအကန့်",
+    "identifier": "ထိန်းချုပ်မှုအကန့်",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "panel",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "parser": {
+    "text": "အမိန့်တန်ဖိုးခွဲခြမ်းကိရိယာ",
+    "identifier": "အမိန့်တန်ဖိုးခွဲခြမ်းကိရိယာ",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "parser",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "path": {
+    "text": "ဖိုင်လမ်းကြောင်း",
+    "identifier": "ဖိုင်လမ်းကြောင်း",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "path",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "port": {
+    "text": "ပေါက်နံပါတ်",
+    "identifier": "ပေါက်နံပါတ်",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "port",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "position": {
+    "text": "ဖိုင်တွင်းနေရာ",
+    "identifier": "ဖိုင်တွင်းနေရာ",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "position",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "process": {
+    "text": "ပရိုဆက်စ်",
+    "identifier": "ပရိုဆက်စ်",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "process",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "read": {
+    "text": "ဘိုက်များဖတ်ရန်",
+    "identifier": "ဘိုက်များဖတ်ရန်",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "read",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "reader": {
+    "text": "စာသားဖတ်ကိရိယာ",
+    "identifier": "စာသားဖတ်ကိရိယာ",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "reader",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "remove": {
+    "text": "ဖိုင်ကိုဖျက်ပါ",
+    "identifier": "ဖိုင်ကိုဖျက်ပါ",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/my.json / filedelete-legend",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "remove",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
+  },
+  "result": {
+    "text": "အဆုံးသတ်ကုဒ်",
+    "identifier": "အဆုံးသတ်ကုဒ်",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "result",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "run": {
+    "text": "_R ဆောင်ရွက်ပါ",
+    "identifier": "R_ဆောင်ရွက်ပါ",
+    "status": "proposal",
+    "source": "GNU gettext catalogue /usr/share/locale/my/LC_MESSAGES/gnome-panel.mo",
+    "native_review": "pending"
+  },
+  "save": {
+    "text": "ပြောင်းလဲမှုများကို သိမ်းရန်",
+    "identifier": "ပြောင်းလဲမှုများကို_သိမ်းရန်",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/my.json / savechanges",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "save",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
+  },
+  "seek": {
+    "text": "ဖိုင်တွင်းနေရာရွှေ့ရန်",
+    "identifier": "ဖိုင်တွင်းနေရာရွှေ့ရန်",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "seek",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "settings": {
+    "text": "သတ်မှတ်ချက်များ",
+    "identifier": "သတ်မှတ်ချက်များ",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "settings",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "size": {
+    "text": "အရွယ်အစား",
+    "identifier": "အရွယ်အစား",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / languages/i18n/my.json / listfiles_size",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "size",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
+  },
+  "source": {
+    "text": "မူရင်းကုဒ်",
+    "identifier": "မူရင်းကုဒ်",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "source",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "split": {
+    "text": "နှစ်ပိုင်းခွဲအကန့်",
+    "identifier": "နှစ်ပိုင်းခွဲအကန့်",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "split",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "stop": {
+    "text": "ပရိုဆက်စ်ရပ်ရန်",
+    "identifier": "ပရိုဆက်စ်ရပ်ရန်",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "stop",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "sync": {
+    "text": "ဖိုင်ဒေတာကိုစက်တွင်သိမ်းရန်",
+    "identifier": "ဖိုင်ဒေတာကိုစက်တွင်သိမ်းရန်",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "sync",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "terminal": {
+    "text": "တာမီနယ်ဖွင့်ရန်",
+    "identifier": "တာမီနယ်ဖွင့်ရန်",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "terminal",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "text": {
+    "text": "စာသား",
+    "identifier": "စာသား",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "text",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "thread": {
+    "text": "သရက်ဒ်စတင်ရန်",
+    "identifier": "သရက်ဒ်စတင်ရန်",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "thread",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "toolbar": {
+    "text": "တည်းဖြတ် ကိရိယာဘား",
+    "identifier": "တည်းဖြတ်_ကိရိယာဘား",
+    "status": "proposal",
+    "source": "MediaWiki 1.44.0 / extensions/WikiEditor/i18n/my.json / wikieditor-toolbar",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "toolbar",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending",
+    "references": [
+      "https://releases.wikimedia.org/mediawiki/1.44/mediawiki-1.44.0.tar.gz"
+    ]
+  },
+  "window": {
+    "text": "ဝင်းဒိုး",
+    "identifier": "ဝင်းဒိုး",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "window",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "worker": {
+    "text": "နောက်ခံလုပ်ငန်းဆောင်ရွက်သူ",
+    "identifier": "နောက်ခံလုပ်ငန်းဆောင်ရွက်သူ",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "worker",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "workspace": {
+    "text": "ပရိုဂရမ်ရေးသားရာနေရာ",
+    "identifier": "ပရိုဂရမ်ရေးသားရာနေရာ",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "Workspace",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  },
+  "write": {
+    "text": "ဘိုက်များရေးရန်",
+    "identifier": "ဘိုက်များရေးရန်",
+    "status": "proposal",
+    "source": "WorldOS function proposal; naming/desktop-operations.json",
+    "native_review": "pending",
+    "native_source_term": {
+      "identifier": "write",
+      "status": "untranslated"
+    },
+    "implementation_role_review": "checked",
+    "etymology_review": "pending"
+  }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 keyra_skipun, bilun_VALUE/tilfang_VALUE 경계 시험."""
+"""ELF/ISO 게스트 javac->class->java, OpenJDK 교차 keyra_skipun, bilun_VALUE/tilfang_VALUE jaðar 시험."""
 import argparse
 import hashlib
 import json
@@ -48,8 +48,8 @@ def gestur_skrá(vél, rauf_VALUE, Stærð, SLÓÐ):
     raise AssertionError('guest file export failed')
 
 
-def 실행시험(종류):
-    vél = sýndar_vél(Staðsetning / ('build/kernel.elf' if 종류 == 'elf' else 'build/kernel.iso'), 종류, Net_VALUE=False)
+def 실행시험(stíll):
+    vél = sýndar_vél(Staðsetning / ('build/kernel.elf' if stíll == 'elf' else 'build/kernel.iso'), stíll, Net_VALUE=False)
     NIÐURSTAÐA = {}
     try:
         vél.Skipun('javac -version', ['subset compiler; not OpenJDK', 'Exit: 0'])
@@ -157,7 +157,7 @@ def 실행시험(종류):
         vél.Skipun('java Hello', ['\r\n55\r\n', 'Exit: 0'])
         assert 'PANIC' not in vél.LOG_lína.decode('utf-8', 'replace')
         NIÐURSTAÐA['serial'] = vél.LOG_lína.decode('utf-8', 'replace')
-        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(종류))
+        print('PASS: {} guest compile/run, OpenJDK class verification, errors, repeat, limits'.format(stíll))
         return NIÐURSTAÐA
     finally:
         vél.Loka()
@@ -178,15 +178,15 @@ def 주코드(gögn):
         return VALUE
     문자들 = {}
     for númer in range(1, 짧()):
-        종류 = gögn[staða_VALUE]
+        stíll = gögn[staða_VALUE]
         staða_VALUE += 1
-        if 종류 == 1:
+        if stíll == 1:
             lengd_VALUE = 짧()
             문자들[númer] = gögn[staða_VALUE:staða_VALUE + lengd_VALUE]
             staða_VALUE += lengd_VALUE
-        elif 종류 in (7, 8): staða_VALUE += 2
-        elif 종류 in (3, 9, 10, 12): staða_VALUE += 4
-        else: raise AssertionError(종류)
+        elif stíll in (7, 8): staða_VALUE += 2
+        elif stíll in (3, 9, 10, 12): staða_VALUE += 4
+        else: raise AssertionError(stíll)
     staða_VALUE += 6
     vara_COUNT = 짧()
     staða_VALUE += vara_COUNT * 2
@@ -259,6 +259,6 @@ if __name__ == '__main__':
     þátta_VALUE = argparse.ArgumentParser()
     þátta_VALUE.add_argument('--boot', choices=('elf', 'iso', 'both'), default='both')
     Viðföng = þátta_VALUE.parse_args()
-    NIÐURSTAÐA = {종류: 실행시험(종류) for 종류 in (('elf', 'iso') if Viðföng.boot == 'both' else (Viðföng.boot,))}
+    NIÐURSTAÐA = {stíll: 실행시험(stíll) for stíll in (('elf', 'iso') if Viðföng.boot == 'both' else (Viðföng.boot,))}
     NIÐURSTAÐA['import'] = 적재시험()
     (Staðsetning / 'build/자바시험.json').write_text(json.dumps(NIÐURSTAÐA, ensure_ascii=False, indent=2) + '\n')

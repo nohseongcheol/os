@@ -1,4 +1,6 @@
 original	localized	status
+test_낱말	test_لفظ	functional-proposal
+test_언어	test_ٻولي	functional-proposal
 가닥	لڙي_قدر	functional-proposal
 가닥객체	لڙي_عنصر	functional-proposal
 가닥대상	لڙي_هدف	functional-proposal
@@ -15,7 +17,9 @@ original	localized	status
 가상주소	مجازي_پتو	functional-proposal
 가상표시장치	مجازي_ڊسپلي	functional-proposal
 가상호출	مجازي_ڪال	functional-proposal
+가운데	وچ	functional-proposal
 가지	شاخ_قدر	functional-proposal
+간격	وٿي_ڏيڻ	functional-proposal
 감시	مانيٽر_قدر	functional-proposal
 감시경로	مانيٽر_راههه	functional-proposal
 값	قدر	functional-proposal
@@ -29,6 +33,7 @@ original	localized	status
 객체	عنصر_قدر_2ed200e9	functional-proposal
 객체참조	عنصر_حوالو	functional-proposal
 갱신	ٻيهر_تازو_ڪريو	functional-proposal
+거짓	غلط	functional-proposal
 검사식	پڙتال_ڪريو_اظهار	functional-proposal
 검증	ڪارگر_ڪريو	functional-proposal
 검증경로	ڪارگر_راههه	functional-proposal
@@ -36,6 +41,7 @@ original	localized	status
 검증자료	ڪارگر_ڪوائف	functional-proposal
 검증해시	ڪارگر_هيش	functional-proposal
 게시	چاپيو_قدر	functional-proposal
+결과	نتيجو	functional-proposal
 겹	تهه_قدر	functional-proposal
 경로	راههه	functional-proposal
 경로검사	پڙتال_ڪريو_راههه	functional-proposal
@@ -49,6 +55,7 @@ original	localized	status
 경로이름	راههه_نالو	functional-proposal
 경로인수	راههه_دليل	functional-proposal
 경로확인	ڪارگر_ڪريو_راههه	functional-proposal
+계속	جاري_رکو	functional-proposal
 계승	ڪارخاني_جو	functional-proposal
 계층	پرت_قدر	functional-proposal
 고객	گراهڪ_قدر	functional-proposal
@@ -149,6 +156,7 @@ original	localized	status
 길이주소	لمبائي_پتو	functional-proposal
 길이포인터	لمبائي_پوائنٽر	functional-proposal
 깃발	جهنڊو_قدر	functional-proposal
+깊이	اونهائي	functional-proposal
 꺼내기	پوسٽ_آفيس_پروٽوڪول_قدر	functional-proposal
 꼬리	پڇڙ_قدر	functional-proposal
 꼬리표들	ٽيگ_فهرست	functional-proposal
@@ -160,6 +168,8 @@ original	localized	status
 끝점	ختم_ڪريو_هنڌ	functional-proposal
 끝주소	ختم_ڪريو_پتو	functional-proposal
 끼워넣기	شامل_ڪريو	functional-proposal
+나누기	ونڊ	functional-proposal
+나라	ملڪ	functional-proposal
 내려받기	ڊائونلوڊ	functional-proposal
 내보낼함수	برآمد_طريقو	functional-proposal
 내부값	مقامي	functional-proposal
@@ -167,9 +177,12 @@ original	localized	status
 내용길이	مواد_لمبائي	functional-proposal
 내용시작	مواد_شروع	functional-proposal
 내용자료	بنيادي_بار_ڪوائف	functional-proposal
+너비	ويڪر	functional-proposal
 넘침	اوور_فلو_قدر	functional-proposal
 넘침여부	اوور_فلو	functional-proposal
+높이	اوچائي	functional-proposal
 누르기	ڪلڪ_ڪريو_بٽن	functional-proposal
+다음	اڳيان_هلو	functional-proposal
 단계	اسٽيج_قدر	functional-proposal
 단어	ورڊ_قدر	functional-proposal
 단어값	ورڊ_ڪوائف	functional-proposal
@@ -184,6 +197,7 @@ original	localized	status
 대화	متعامل_سيشن	functional-proposal
 대화허용	اجازت_ڏيو_متعامل	functional-proposal
 대화형	متعامل	functional-proposal
+더하기	واڌو_جي_نشاني	functional-proposal
 도구	اوزار	functional-proposal
 도구글자	ٽول_ڪريڪٽر	functional-proposal
 도구닫기	ٽول_بند_ڪرڻ	functional-proposal
@@ -204,8 +218,11 @@ original	localized	status
 되돌림변경	ڪالعدم_تبديليون	functional-proposal
 되돌림자료	ڪالعدم_ڪوائف	functional-proposal
 되돌림저장	پڙتال_جڳهه	functional-proposal
+둘	ٻَه	functional-proposal
+둘째	ٻيو	functional-proposal
 뒤	واپس_قدر	functional-proposal
 뒤길이	واپس_قدر_لمبائي	functional-proposal
+뒤로	واپس_وڃو	functional-proposal
 뒤형	واپس_قدر_قسم	functional-proposal
 들어가기	داخل_ڪريو	functional-proposal
 라이브러리	لائبريري	functional-proposal
@@ -317,6 +334,7 @@ original	localized	status
 반복자리	لوپ_ابتدائي	functional-proposal
 받음	قبول_ڪريو_ڪنيڪشن	functional-proposal
 방식	طريقو_موڊ	functional-proposal
+방향	طرف	functional-proposal
 배열	ترتيب_قدر_ed437109	functional-proposal
 배열길이	ترتيب_لمبائي	functional-proposal
 배열만들기	مختص_ڪريو_ترتيب	functional-proposal
@@ -387,6 +405,7 @@ original	localized	status
 빌드	گڏ_ڪريو_سسٽم	functional-proposal
 빌드경로	گڏ_ڪريو_راههه	functional-proposal
 빌드하기	گڏ_ڪريو	functional-proposal
+빼기	ڪاٽو_جي_نشاني	functional-proposal
 사건	واقعو	functional-proposal
 사건들	واقعا_فهرست	functional-proposal
 사건목록	واقعو_فهرست	functional-proposal
@@ -441,6 +460,8 @@ original	localized	status
 상태설정	سيٽ_حالت	functional-proposal
 상태열	حالت_قطار	functional-proposal
 상태포트	حالت_پورٽ	functional-proposal
+새라이브러리	نئين_لائبرري	functional-proposal
+색	رنگ	functional-proposal
 서버	سرور_قدر	functional-proposal
 서버연결접속번호	سرور_اسٽريم_پورٽ	functional-proposal
 서버원문	سرور_ماخذ	functional-proposal
@@ -448,6 +469,7 @@ original	localized	status
 선택	چونڊ_قدر	functional-proposal
 선택기	چونڊيندڙ_a916db4e	functional-proposal
 선택사항	اختيار	functional-proposal
+설명	تشريح	functional-proposal
 설정	سيٽنگون	functional-proposal
 설정값	سيٽنگون_قدر	functional-proposal
 설정경로	سيٽنگون_راههه	functional-proposal
@@ -458,8 +480,10 @@ original	localized	status
 설정확인	تصديق_ڪريو_سيٽنگون	functional-proposal
 설치	نصب_ڪريو_قدر	functional-proposal
 설치경로	تنصيب_راههه	functional-proposal
+성공	ڪاميابي	functional-proposal
 세로이동	عمودي	functional-proposal
 셈통	ڳڻندڙ_قدر	functional-proposal
+셋째	ٽيون	functional-proposal
 셸	شيل	functional-proposal
 셸도구	شيل_اوزار	functional-proposal
 셸암호	شيل_پاس_ورڊ	functional-proposal
@@ -475,12 +499,14 @@ original	localized	status
 속성이름	منسوب_ڪرڻ_نالو	functional-proposal
 손잡이	منهن_ڏيڻ_قدر	functional-proposal
 송신	اي_ميل_قدر	functional-proposal
+수	عَدَدُ	functional-proposal
 수16	عدد_صحيح_16	functional-proposal
 수32	عدد_صحيح_32	functional-proposal
 수동배치	مينوئل_لي_آئوٽ	functional-proposal
 수동연결	مينوئل_ڪنيڪشن	functional-proposal
 수동연결준비	تياري_ڪريو_مينوئل_ڪنيڪشن	functional-proposal
 수문자	ڊجٽ_ڪريڪٽر	functional-proposal
+수정	بدل_سدل_ڪريو	functional-proposal
 순서	ترتيب_قدر	functional-proposal
 순서들	ترتيب_فهرست	functional-proposal
 순환	ڦيرو_قدر	functional-proposal
@@ -491,6 +517,7 @@ original	localized	status
 스크립트끝	نوشته_ختم_ڪريو	functional-proposal
 스택명령	اڀرڻ_هدايت	functional-proposal
 슬롯	سوراخ_قدر	functional-proposal
+시간	وقت	functional-proposal
 시계	گهڙي	functional-proposal
 시계값	گهڙي_قدر	functional-proposal
 시계객체	گهڙي_عنصر	functional-proposal
@@ -536,6 +563,7 @@ original	localized	status
 쓰기32	لکو_32	functional-proposal
 씨앗	ٻج_قدر	functional-proposal
 씨앗상태	ٻج_حالت	functional-proposal
+아래	ترُ	functional-proposal
 아이피	پتو_IP	functional-proposal
 안내	پڙهو_فائل_eb81d7d9	functional-proposal
 안내문	لقميا	functional-proposal
@@ -572,13 +600,17 @@ original	localized	status
 영상	نقش_قدر	functional-proposal
 영상끝	نقش_ختم_ڪريو_پتو	functional-proposal
 영상만들기	ٺاھيو_نقش	functional-proposal
+예제	نمونو	functional-proposal
 오류	نقص	functional-proposal
+오류값	چوڪ_جو_ڪوڊ	functional-proposal
 오류참조	نقص_حوالو	functional-proposal
+오른쪽	ساڄو	functional-proposal
 올리기	اپ_لوڊ_ڪريو_فائلون	functional-proposal
 올릴이름	اپ_لوڊ_ڪريو_نالو	functional-proposal
 올릴자료	اپ_لوڊ_ڪريو_ڪوائف	functional-proposal
 완충공간	بفر_ذخيرو	functional-proposal
 완충크기	بفر_سائيز	functional-proposal
+왼쪽	کاٻو	functional-proposal
 요소	عنصر_قدر	functional-proposal
 우편자료	ميل_باڪس_ڪوائف	functional-proposal
 우편함	ميل_باڪس	functional-proposal
@@ -609,7 +641,10 @@ original	localized	status
 원소형식	جز	functional-proposal
 원천	ميراث_ماخذ	functional-proposal
 원천파일	ميراث_ماخذ_فائلون	functional-proposal
+위	مَٿ	functional-proposal
+위치	بيهڪ	functional-proposal
 윗글쇠	ڪليد_SHIFT	functional-proposal
+유니코드	يونيڪوڊ	functional-proposal
 유형	قسم_قسم	functional-proposal
 유효무리식별자	پراثر_گروپ_سڃاڻپ_ڪندڙ	functional-proposal
 유효사용자식별자	پراثر_صارف_سڃاڻپ_ڪندڙ	functional-proposal
@@ -654,6 +689,8 @@ original	localized	status
 읽기쓰기	پڙهڻ_لکڻ_جهنڊو	functional-proposal
 읽기작업	ريڊر	functional-proposal
 읽기전용	صرف_مطالعو_قدر	functional-proposal
+입력	اِن_پُٽ	functional-proposal
+입력줄	ان_پوٽ_ليڪ	functional-proposal
 입력칸	متن_فيلڊ	functional-proposal
 잇기	ڪڙي_قدر	functional-proposal
 자동파일	خودڪار_فائل	functional-proposal
@@ -674,6 +711,7 @@ original	localized	status
 자르기	ڪٽيو_قدر	functional-proposal
 자리값	ابتدائي_قدر	functional-proposal
 자릿값	ڊجٽ	functional-proposal
+자바	جاوا	functional-proposal
 자식	ٻار_قدر	functional-proposal
 자식공간	ٻار_جڳهه	functional-proposal
 자식식별자	ٻار_سڃاڻپ_ڪندڙ	functional-proposal
@@ -726,6 +764,7 @@ original	localized	status
 접근	پهچ_داخلا	functional-proposal
 접근값	پهچ_قدر	functional-proposal
 접근권한	اجازتون	functional-proposal
+접두	اڳياڙي	functional-proposal
 접속	ڪنيڪشن_e05f319b	functional-proposal
 접속설정	پروفائيل	functional-proposal
 접속자	گراهڪ	functional-proposal
@@ -758,6 +797,7 @@ original	localized	status
 종가닥	درجو_لڙي	functional-proposal
 종료	خارج_ڪريو_ائپ	functional-proposal
 종료정책	پاليسي	functional-proposal
+종류	قسم	functional-proposal
 종상태	درجو_وصف_حالت	functional-proposal
 종이름	درجو_وصف_نالو	functional-proposal
 종적재	لوڊ_ڪريو_درجو_وصف	functional-proposal
@@ -829,6 +869,7 @@ original	localized	status
 쪽크기	صفحي_جي_ماپ	functional-proposal
 쪽표	صفحو_جدول	functional-proposal
 차례	ترتيب_قدر_e9fa7815	functional-proposal
+참	صحيح	functional-proposal
 참조	حوالو	functional-proposal
 참조이름	حوالو_نالو	functional-proposal
 참조파일	حوالو_فائل	functional-proposal
@@ -848,14 +889,17 @@ original	localized	status
 처리	عمل_قدر_داخلا	functional-proposal
 처리방식	عمل_موڊ	functional-proposal
 첨자	ذيلي_نوشته_قدر	functional-proposal
+첫째	پهريون	functional-proposal
 체계	آپريٽنگ_سسٽم_قدر	functional-proposal
 체계도구	سسٽم_ٽول	functional-proposal
 체계이름	سسٽم_نالو	functional-proposal
 체계조회	سوال_سسٽم	functional-proposal
+초	في_سيڪنڊ	functional-proposal
 초기화	شروع_ڪريو	functional-proposal
 초점	فوڪس	functional-proposal
 초점요소	فوڪسڊ	functional-proposal
 최근	حالیہ_قدر	functional-proposal
+출력	آئوٽ_پٽ	functional-proposal
 출력파일	آئوٽ_پٽ_فائل	functional-proposal
 취소	رد_ڪريو_عمل	functional-proposal
 층	پرت_ابتدائي	functional-proposal
@@ -903,6 +947,7 @@ original	localized	status
 통	ڳڻندڙ_حوالو	functional-proposal
 통로	چينل_داخلا	functional-proposal
 통로번호	چينل	functional-proposal
+통신	سنچار	functional-proposal
 통신기억	نيٽ_ورڪ_ميموري	functional-proposal
 통신닫기	بند_ڪرڻ_نيٽ_ورڪ	functional-proposal
 통신망	نيٽ_ورڪ_اڀرڻ	functional-proposal
@@ -925,6 +970,7 @@ original	localized	status
 통신점검	نيٽ_ورڪ_پڙتال_ڪريو	functional-proposal
 통신주소묶기	ٻڌو_پتو	functional-proposal
 통신창구	نيٽ_ورڪ_پورٽ	functional-proposal
+특수	خاص	functional-proposal
 특수문자	خاص_ڪريڪٽر	functional-proposal
 틀	فريم_ابتدائي	functional-proposal
 틀명령	فريم_هدايت	functional-proposal
@@ -932,6 +978,7 @@ original	localized	status
 틀처리	عمل_فريم	functional-proposal
 틀초기화	شروع_ڪريو_فريم	functional-proposal
 틀함수	فريم_طريقو	functional-proposal
+파이썬	Python	functional-proposal
 파일	فائل	functional-proposal
 파일객체열기	ٺاھيو_فائل_عنصر	functional-proposal
 파일기술자	فائل_منهن_ڏيڻ	functional-proposal
@@ -972,6 +1019,7 @@ original	localized	status
 파일항목	فائل_داخلا	functional-proposal
 파일흐름호출	فائل_اسٽريم_ڪال	functional-proposal
 판	ورزين_قدر	functional-proposal
+판번호	ورجاءُ	functional-proposal
 판이름	ورزين_نالو	functional-proposal
 패턴	نمونو_قدر	functional-proposal
 편집	تدوين_قدر	functional-proposal
@@ -996,6 +1044,7 @@ original	localized	status
 폴더이름	ڊائريڪٽري_نالو	functional-proposal
 폴더지우기	هٽايو_ڊائريڪٽري	functional-proposal
 폴더찾기	ڳوليو_ڊائريڪٽري	functional-proposal
+표	تختي	functional-proposal
 표검사	پڙتال_ڪريو_جدول	functional-proposal
 표시	نمائش_ڪريو_قدر	functional-proposal
 표시장치	ڊسپلي	functional-proposal
@@ -1011,9 +1060,11 @@ original	localized	status
 프로그램머리크기	ائپ_هيڊر_سائيز	functional-proposal
 프로그램머리항목크기	ائپ_هيڊر_داخلا_سائيز	functional-proposal
 프로그램실행	هلائڻ_ائپ	functional-proposal
+플래그	جهنڊيون	functional-proposal
 필드	قطعه_قدر	functional-proposal
 필드상수	قطعه_لاڳاتار_جزو	functional-proposal
 필드이름	فيلڊ_جو_نالو	functional-proposal
+하나	هڪ	functional-proposal
 한국	پاڪستان	functional-proposal
 할당	مختص_ڪريو_ذخيرو	functional-proposal
 할일	ٽاسڪ_عمل	functional-proposal
@@ -1034,6 +1085,7 @@ original	localized	status
 함수찾기	ڳوليو_طريقو	functional-proposal
 함수형	طريقو_قسم	functional-proposal
 함수호출	ڪال_طريقو	functional-proposal
+합	جوڙ	functional-proposal
 항목	داخلا_قدر	functional-proposal
 항목시작	داخلا_شروع	functional-proposal
 항목참조	داخلا_حوالو	functional-proposal

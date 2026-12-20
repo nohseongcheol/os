@@ -6,11 +6,11 @@ public final class 명령해석기 {
     static boolean 앞줄복귀 = false;
     static boolean 줄넘침 = false;
 
-    static boolean 명령(String 이름) {
-        if (길이 < 이름.length()) return false;
-        for (int 번호 = 0; 번호 < 이름.length(); 번호++)
-            if (입력[번호] != 이름.charAt(번호)) return false;
-        return 길이 == 이름.length() || 입력[이름.length()] == ' ';
+    static boolean 명령(String lina) {
+        if (길이 < lina.length()) return false;
+        for (int 번호 = 0; 번호 < lina.length(); 번호++)
+            if (입력[번호] != lina.charAt(번호)) return false;
+        return 길이 == lina.length() || 입력[lina.length()] == ' ';
     }
 
     static void 도움말() {

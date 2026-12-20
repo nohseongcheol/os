@@ -7,7 +7,7 @@ from executar_comando import Project_raíz,Orde
 def Executar_2():
     destino_VALOR_cargo=Project_raíz/'build/verification/swing';destino_VALOR_cargo.mkdir(parents=True,exist_ok=True)
     Clase_camiño=Project_raíz/'build/verification/new-java';Clase_camiño.mkdir(parents=True,exist_ok=True)
-    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(Project_raíz/'dist/jkoros-native-korean.jar'),'-d',str(Clase_camiño),str(Project_raíz/'시험/자바/스윙시험.java'),str(Project_raíz/'시험/자바/한글창시험.java')])
+    subprocess.check_call(['javac','--release','8','-encoding','UTF-8','-cp',str(Project_raíz/'dist/jkoros-native-korean.jar'),'-d',str(Clase_camiño),str(Project_raíz/'시험/Java/스윙시험.java'),str(Project_raíz/'시험/Java/한글창시험.java')])
     validación_informe={'passed':False,'linux_loaded':False,'kernel_sha256':hashlib.sha256((Project_raíz/'build/kernel8.img').read_bytes()).hexdigest()};LOG_fila=bytearray()
     with tempfile.TemporaryDirectory(prefix='native-windows-') as 작업경로:
         모의제어접속=Path(작업경로)/'qmp.sock'

@@ -199,7 +199,7 @@ def అమలు_చేయి_ఆదేశం():
                 యంత్రం.ఆదేశము('run udp 10.0.2.2 {} drop-me'.format(పోర్టు_మూల్యం), ['UDP SENT', 'UDP RECEIVE TIMEOUT/ERROR', 'Exit: 5'])
                 యంత్రం.ఆదేశము('run hello recovered', ['arg: recovered', 'Exit: 0'])
                 ప్రమాణం[종류] = యంత్రం.లాగ్_వరుస.decode('utf-8', 'replace')
-                print('PASS: {} వినియోగదారు ELF/ring 3/인수/UDP హోస్ట్ 왕복/సమయం_మూల్యం 초과/షెల్ 복귀'.format(종류), flush=True)
+                print('PASS: {} వినియోగదారు ELF/ring 3/వాదనలు/UDP హోస్ట్ 왕복/సమయం_మూల్యం 초과/షెల్ 복귀'.format(종류), flush=True)
             finally:
                 try: యంత్రం.ఆదేశము('net', [])
                 except Exception: pass

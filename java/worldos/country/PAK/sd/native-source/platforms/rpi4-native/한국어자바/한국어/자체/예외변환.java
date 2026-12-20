@@ -6,10 +6,10 @@ final class 예외변환 {
     private 예외변환() {}
     public static 입출력예외 입출력(java.io.IOException نقص) {
         if (نقص instanceof 입출력예외) return (입출력예외)نقص;
-        if (نقص instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("통신 대기시간을 넘었습니다.");
-        if (نقص instanceof java.net.UnknownHostException) return new 주소확인예외("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
-        if (نقص instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 ڪالم_قدر 수 없습니다.");
-        if (نقص instanceof java.net.SocketException) return new 통신예외("통신 ڪنيڪٽ 작업 ناڪامي_قدر: " + نقص.getMessage());
+        if (نقص instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("سنچار 대기시간을 넘었습니다.");
+        if (نقص instanceof java.net.UnknownHostException) return new 주소확인예외("주소를 확인할 عَدَدُ 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
+        if (نقص instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 ڪالم_قدر عَدَدُ 없습니다.");
+        if (نقص instanceof java.net.SocketException) return new 통신예외("سنچار ڪنيڪٽ 작업 ناڪامي_قدر: " + نقص.getMessage());
         return new 입출력예외("입출력 작업 ناڪامي_قدر: " + نقص.getMessage());
     }
     public static RuntimeException تعميل_ڪرڻ_حڪم(RuntimeException نقص) {

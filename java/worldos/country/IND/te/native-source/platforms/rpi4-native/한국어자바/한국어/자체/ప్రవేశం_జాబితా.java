@@ -4,7 +4,7 @@ import java.util.ArrayList;
 /** ప్రవేశం_జాబితా(目錄): 순서가 있는 항목의 모음. 이 판은 అక్షరసరం_మూల్యం 목록을 제공한다. */
 public final class ప్రవేశం_జాబితా {
     private final ArrayList<String> ప్రవేశం_మూల్యం = new ArrayList<String>();
-    public void 더하기(String మూల్యం) { ప్రవేశం_మూల్యం.add(మూల్యం); }
+    public void కూడిక_చేయడం(String మూల్యం) { ప్రవేశం_మూల్యం.add(మూల్యం); }
     public String చదువు(int క్రమం_మూల్యం) { return ప్రవేశం_మూల్యం.get(క్రమం_మూల్యం); }
     public String మళ్లీ_పెట్టు_మూల్యం(int క్రమం_మూల్యం, String మూల్యం) { return ప్రవేశం_మూల్యం.set(క్రమం_మూల్యం, మూల్యం); }
     public String తుడిచివేయి_ప్రవేశం(int క్రమం_మూల్యం) { return ప్రవేశం_మూల్యం.remove(క్రమం_మూల్యం); }

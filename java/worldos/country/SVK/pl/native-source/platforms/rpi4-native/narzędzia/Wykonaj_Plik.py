@@ -30,7 +30,7 @@ def Uruchom_2():
     if obszar_WARTOŚĆ not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         parser.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(argument_TABLICA.arguments) > 7 or any(len(ciąg_dane.encode('utf-8')) > 255 or '\n' in ciąg_dane or '\r' in ciąg_dane for ciąg_dane in argument_TABLICA.arguments):
-        parser.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        parser.error('인수는 maksimum 7개, 각각 UTF-8 255바이트 이하입니다.')
     Opcje = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if argument_TABLICA.vnc: Opcje += ['-vnc', argument_TABLICA.vnc]
     Proces = subprocess.Popen(polecenie() + Opcje, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -64,7 +64,7 @@ def Uruchom_2():
         lista_plików = [(towar_ILE_LICZB, cel_dane) for towar_ILE_LICZB, cel_dane in lista_plików if towar_ILE_LICZB != Nazwa] + [(Nazwa, dane)]
         for Upload_nazwa, Upload_dane in lista_plików:
             if len(Upload_dane) > 16384 or len(Upload_nazwa.encode('utf-8')) > 63 or '\n' in Upload_nazwa or '\r' in Upload_nazwa:
-                raise ValueError('dołączać_wpis 파일의 Nazwa/Rozmiar 제한 초과: ' + Upload_nazwa)
+                raise ValueError('dołączać_wpis 파일의 Nazwa/Rozmiar Ograniczenie 초과: ' + Upload_nazwa)
             wysłać('load ' + shlex.quote(Upload_nazwa), b'hex> ')
             for 순번 in range(0, len(Upload_dane), 64): wysłać(Upload_dane[순번:순번+64].hex(), b'hex> ')
             if b'LOADED' not in wysłać('.'): raise RuntimeError('upload failed: ' + Upload_nazwa)

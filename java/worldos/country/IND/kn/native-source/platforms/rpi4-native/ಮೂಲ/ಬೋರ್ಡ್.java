@@ -2,18 +2,18 @@
 /** ARM64 ಯಂತ್ರ 경계. 포인터를 Java int로 잘라 넘기지 않는다. */
 public final class ಬೋರ್ಡ್ {
     public static native int 표시화소읽기(int 가로, int ಲಂಬ_ಹುದ್ದೆ);
-    public static native void ಬರೆ_ಪ್ರದರ್ಶನ_ಪೆಲ್(int 가로, int ಲಂಬ_ಹುದ್ದೆ, int 색);
+    public static native void ಬರೆ_ಪ್ರದರ್ಶನ_ಪೆಲ್(int 가로, int ಲಂಬ_ಹುದ್ದೆ, int ಬಣ್ಣ);
     public static native int ಶಾಡೋಯಿಂಗ್(int 종류, int ಹಕ್ರಿಯೆ);
     public static native void ಅಂತ್ಯಗೊಳಿಸು_ರಿಮೋಟ್_ಆದೇಶ(int ಸ್ಥಿತಿ_ಮೌಲ್ಯ);
     public static native void ರಿಮೋಟ್_ನಿರೀಕ್ಷಣೆ(int ಸ್ಥಿತಿ_ಮೌಲ್ಯ);
     public static native void 직렬쓰기(int ಮೌಲ್ಯ);
     public static native int 직렬읽기();
-    public static native int 밀리초();
+    public static native int ಮಿಲಿಸೆಕೆಂಡ್();
     public static native int ಪ್ರಾಸೆಸರ್_ಅನುಮತಿ_ಹಂತ();
     public static native int 화면준비();
     public static native int 화면너비();
     public static native int 화면높이();
-    public static native void 화면점(int 가로, int ಲಂಬ_ಹುದ್ದೆ, int 색);
+    public static native void 화면점(int 가로, int ಲಂಬ_ಹುದ್ದೆ, int ಬಣ್ಣ);
     public static native void ಸ್ಥಗಿತಗೊಳಿಸಲಾಗಿದೆ_ಸಂಸ್ಕಾರಕ();
     public static native int ರಚಿಸು_ಕಾರ್ಯ(int ಪದಸೂಚಿ);
     public static native int ಕಾರ್ಯ_ಸ್ಥಿತಿ(int ಪದಸೂಚಿ);

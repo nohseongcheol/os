@@ -42,34 +42,34 @@ def შემოწმება_მასპინძელი():
             pass
         else:
             raise AssertionError('지원하지 않는 wheel을 받아들였습니다.')
-    print('PASS: wheel გეზი·ზომა·C გაფართოება_მნიშვნელობა·의존성 거부')
+    print('PASS: wheel გეზი·ზომა·C გაფართოება_მნიშვნელობა·의존성 უარყოფა')
 
 
 def 빈접속번호():
-    with socket.socket() as 소켓:
-        소켓.bind(('127.0.0.1', 0))
-        return 소켓.getsockname()[1]
+    with socket.socket() as სოკეტი:
+        სოკეტი.bind(('127.0.0.1', 0))
+        return სოკეტი.getsockname()[1]
 
 
 def გაშვება():
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('--host-only', action='store_true')
-    인수 = 해석기.parse_args()
+    არგუმენტები = 해석기.parse_args()
     შემოწმება_მასპინძელი()
-    if 인수.host_only:
+    if არგუმენტები.host_only:
         return
     გაზომვა_მდებარეობა = პროეცირება_ფესვი/'build/verification/pip'
     გაზომვა_მდებარეობა.mkdir(parents=True, exist_ok=True)
     საცავი_მდებარეობა = გაზომვა_მდებარეობა/'cache'
     საცავი_მდებარეობა.mkdir(exist_ok=True)
-    # რეალური_მონაცემები PyPI 배포 ფაილი. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
+    # რეალური_მონაცემები PyPI განაწილება ფაილი. 시험용 wheel과 분리하고 PyPI SHA256도 기록한다.
     꾸러미저장소(პროეცირება_ფესვი/'build/pip-cache').მომზადება('micropython-bisect==3.3.3')
     for დაბოლოება_მნიშვნელობა in ('.archive', '.json'):
         shutil.copyfile(str(პროეცირება_ფესვი/'build/pip-cache'/('micropython-bisect==3.3.3'+დაბოლოება_მნიშვნელობა)), str(საცავი_მდებარეობა/('micropython-bisect==3.3.3'+დაბოლოება_მნიშვნელობა)))
     실물기록 = json.loads((საცავი_მდებარეობა/'micropython-bisect==3.3.3.json').read_text())
     assert 실물기록['sha256'] == 'b8d09d0bb4b2add706078dfa3f306e22fad1f4b5340b87d13f2c852507d720c8'
     for სახელი, 파일들 in (
-            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .계산 import 더하기\n', '검증꾸러미/계산.py': 'def 더하기(가,나):\n return 가+나\n'}),
+            ('jkoros-fixture', {'검증꾸러미/__init__.py': 'from .ანგარიში import პლუსი\n', '검증꾸러미/ანგარიში.py': 'def პლუსი(가,나):\n return 가+나\n'}),
             ('jkoros-space', {'space%d.py' % 수: 'მნიშვნელობა=1\n' for 수 in range(4)}),
             ('jkoros-syntax', {'bad.py': 'def broken(:\n'})):
         მონაცემები = 시험휠(სახელი, 파일들)
@@ -78,9 +78,9 @@ def გაშვება():
             'filename': სახელი.replace('-', '_')+'-1.0-py3-none-any.whl', 'url': 'test-fixture-only', 'sha256': hashlib.sha256(მონაცემები).hexdigest()}))
     შემოწმება = {'passed': False, 'kernel_sha256': hashlib.sha256((პროეცირება_ფესვი/'build/kernel8.img').read_bytes()).hexdigest(),
             'external_package': 실물기록, 'checks': []}
-    접속번호 = 빈접속번호()
+    პორტის_ნომერი = 빈접속번호()
     პროცესი = subprocess.Popen(['python3', str(პროეცირება_ფესვი/'ხელსაწყოები/შესრულება_ბრძანება.py'), '--network', '--pip', '--pip-offline',
-                '--pip-port', str(접속번호), '--pip-cache', str(საცავი_მდებარეობა), '--ftp-port', str(빈접속번호())],
+                '--pip-port', str(პორტის_ნომერი), '--pip-cache', str(საცავი_მდებარეობა), '--ftp-port', str(빈접속번호())],
                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
     სელექტორი_a916db4e = selectors.DefaultSelector()
     სელექტორი_a916db4e.register(პროცესი.stdout, selectors.EVENT_READ)
@@ -92,9 +92,9 @@ def გაშვება():
             if time.monotonic() > 끝 or პროცესი.poll() is not None:
                 raise AssertionError('게스트 პასუხი 없음: '+შიგთავსი_მნიშვნელობა.decode('utf-8','replace'))
             for შენატანი_მნიშვნელობა, _ in სელექტორი_a916db4e.select(.1):
-                조각 = შენატანი_მნიშვნელობა.fileobj.read(4096)
-                შიგთავსი_მნიშვნელობა.extend(조각)
-                대화기록.extend(조각)
+                ფარჩა = შენატანი_მნიშვნელობა.fileobj.read(4096)
+                შიგთავსი_მნიშვნელობა.extend(ფარჩა)
+                대화기록.extend(ფარჩა)
         return შიგთავსი_მნიშვნელობა.decode('utf-8', 'replace').replace('\r\n','\n')
     def გარემო(ბრძანება, ჩვენება_მნიშვნელობა=b'jkoros-native> '):
         პროცესი.stdin.write(ბრძანება.encode()+b'\n')
@@ -113,18 +113,18 @@ def გაშვება():
     try:
         기다리기()
         შესრულება_ბრძანება('pip --help', 'MicroPython წყარო_ხე 설치기')
-        ატვირთვა_ფაილები('오류시험.py', (პროეცირება_ფესვი/'시험/파이썬/한국어오류시험.py').read_bytes())
+        ატვირთვა_ფაილები('오류시험.py', (პროეცირება_ფესვი/'시험/პითონი/한국어오류시험.py').read_bytes())
         შესრულება_ბრძანება('python 오류시험.py', '한국어 ფაილი 예외 გადამოწმება')
-        შესრულება_ბრძანება('pip install micropython-bisect==3.3.3 --port '+str(접속번호), 'ინსტალაცია_მნიშვნელობა 완료: micropython-bisect 3.3.3')
+        შესრულება_ბრძანება('pip install micropython-bisect==3.3.3 --port '+str(პორტის_ნომერი), 'ინსტალაცია_მნიშვნელობა 완료: micropython-bisect 3.3.3')
         შესრულება_ბრძანება('python -c \'from bisect import insort as 순서대로넣기; მნიშვნელობა=[1,5]; 순서대로넣기(მნიშვნელობა,3); print(მნიშვნელობა)\'', '[1, 3, 5]')
         შესრულება_ბრძანება('python -m pip list', 'micropython-bisect 3.3.3')
-        შესრულება_ბრძანება('pip install micropython-bisect==3.3.3 --port '+str(접속번호), '이미 설치됨:')
-        შესრულება_ბრძანება('pip install jkoros-fixture==1.0 --port '+str(접속번호), 'ინსტალაცია_მნიშვნელობა 완료: jkoros-fixture')
-        შესრულება_ბრძანება('python -c \'from 검증꾸러미 import 더하기; print(더하기(20,22))\'', '\n42\n')
-        შესრულება_ბრძანება('pip install jkoros-syntax==1.0 --port '+str(접속번호), 'შეკვრა შეცდომა:', 1)
+        შესრულება_ბრძანება('pip install micropython-bisect==3.3.3 --port '+str(პორტის_ნომერი), '이미 설치됨:')
+        შესრულება_ბრძანება('pip install jkoros-fixture==1.0 --port '+str(პორტის_ნომერი), 'ინსტალაცია_მნიშვნელობა 완료: jkoros-fixture')
+        შესრულება_ბრძანება('python -c \'from 검증꾸러미 import პლუსი; print(პლუსი(20,22))\'', '\n42\n')
+        შესრულება_ბრძანება('pip install jkoros-syntax==1.0 --port '+str(პორტის_ნომერი), 'შეკვრა შეცდომა:', 1)
         შესრულება_ბრძანება('python -c \'import jkoros; assert jkoros.path_kind("/lib/bad.py")==0; print("구문 შეცდომა 보존")\'', '구문 შეცდომა 보존')
-        ატვირთვა_ფაილები('공간시험.py', (პროეცირება_ფესვი/'시험/파이썬/꾸러미공간시험.py').read_bytes())
-        შესრულება_ბრძანება('python 공간시험.py '+str(접속번호), 'შეკვრა 공간 부족 დაბრუნება_ხიდი გადამოწმება')
+        ატვირთვა_ფაილები('공간시험.py', (პროეცირება_ფესვი/'시험/პითონი/꾸러미공간시험.py').read_bytes())
+        შესრულება_ბრძანება('python 공간시험.py '+str(პორტის_ნომერი), 'შეკვრა 공간 부족 დაბრუნება_ხიდი გადამოწმება')
         შესრულება_ბრძანება('pip uninstall jkoros-fixture', 'ამოშლა_შენატანი 완료: jkoros-fixture')
         შესრულება_ბრძანება('pip uninstall micropython-bisect', 'ამოშლა_შენატანი 완료: micropython-bisect')
         შესრულება_ბრძანება('python -c \'import jkoros; assert jkoros.path_kind("/lib/bisect.py")==0; print("ამოშლა_შენატანი გადამოწმება")\'', 'ამოშლა_შენატანი გადამოწმება')

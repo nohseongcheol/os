@@ -69,12 +69,12 @@ def 해상도시험(너비, 높이, 결과경로):
                 assert ngiir_xëyma_9285603e == 너비*높이, ngiir_xëyma_9285603e
                 return deseñ_xëyma
 
-    def sek_piksel(tolluwaay_xëyma, 색):
+    def sek_piksel(tolluwaay_xëyma, melo):
         마감 = time.monotonic()+10
         while True:
             deseñ_xëyma = Nataal_bu_sosoo_ci_ay_tomb_nataal()
-            if deseñ_xëyma.getpixel(tolluwaay_xëyma) == 색: return deseñ_xëyma
-            if time.monotonic() > 마감: raise AssertionError((tolluwaay_xëyma, deseñ_xëyma.getpixel(tolluwaay_xëyma), 색))
+            if deseñ_xëyma.getpixel(tolluwaay_xëyma) == melo: return deseñ_xëyma
+            if time.monotonic() > 마감: raise AssertionError((tolluwaay_xëyma, deseñ_xëyma.getpixel(tolluwaay_xëyma), melo))
 
     def toxalsi_Fisiye_yi(tur_253d1510, mbir): toxal_xëyma_630ba093.storbinary('STOR '+tur_253d1510, io.BytesIO(mbir))
 
@@ -92,7 +92,7 @@ def 해상도시험(너비, 높이, 결과경로):
         lu_soree_xëyma.sendall(b'\0\0\0\0'+struct.pack('>BBBBHHHBBB3x', 32, 24, 0, 1, 255, 255, 255, 16, 8, 0))
         lu_soree_xëyma.sendall(struct.pack('>BBHi', 2, 0, 1, 0))
         sek_piksel((너비-1, 높이-1), (24, 32, 48))
-        # 화면 오른쪽 아래까지 이동한다. 이전 640×480 경계 밖에서 X를 누른다.
+        # 화면 ndɛǯoːr 아래까지 이동한다. 이전 640×480 경계 밖에서 X를 누른다.
         가리키기(40, 60, 1); 가리키기(너비-568+28, 높이-360+12, 1); 가리키기(너비-568+28, 높이-360+12, 0)
         sek_piksel((너비-568, 높이-360), (32, 80, 144))
         daw = len(làq_Dënk); bës_xëyma(너비-20, 높이-345); 기다리기(b'TERMINAL FOCUS 1', daw)
@@ -205,7 +205,7 @@ def daw():
         for baaxul_xëyma in ('0x0', '639x480', '1920x1081', '1921x1080', '1920*1080'):
             결과 = subprocess.run(['python3', str(기준/'Jumtukaay_yi/def_ndigel.py'), '--resolution', baaxul_xëyma], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             assert 결과.returncode == 2 and b'--resolution' in 결과.stderr
-        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(결과경로), str(기준/'시험/자바/스윙시험.java')])
+        subprocess.check_call(['javac', '--release', '8', '-encoding', 'UTF-8', '-d', str(결과경로), str(기준/'시험/Java/스윙시험.java')])
         for 너비, 높이 in ((1920,1080), (1280,720), (640,480)):
             해상도시험(너비, 높이, 결과경로); làq_Dënk['resolutions'].append([너비, 높이])
         làq_Dënk.update(passed=True, linux_loaded=False, physical_board_tested=False,

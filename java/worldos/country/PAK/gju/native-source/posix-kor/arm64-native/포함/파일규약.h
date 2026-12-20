@@ -25,7 +25,7 @@ int 파일열기(const char *경로, int 방식, ...);
 int 파일닫기(int 파일);
 파일위치형 파일위치옮기기(int 파일, 파일위치형 거리, int 기준);
 int 파일이름지우기(const char *경로);
-int 파일길이정하기(int 파일, 파일위치형 크기);
+int 파일길이정하기(int 파일, 파일위치형 ناپ);
 int 파일저장확정(int 파일);
 int 파일크기(int 파일);
 #ifdef __cplusplus

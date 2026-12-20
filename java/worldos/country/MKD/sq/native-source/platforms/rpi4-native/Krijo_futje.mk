@@ -73,12 +73,12 @@ image: build
 sdk: build
 	$(PYTHON) Mjete/개발꾸러미내보내기.py
 
-.PHONY: 모두 ndërtoj_sistem zbatoj_komandë 시험 통신 desktop_Pamja IMAGE_VALUE 개발꾸러미
+.PHONY: 모두 ndërtoj_sistem zbatoj_komandë 시험 Komunikimi desktop_Pamja IMAGE_VALUE 개발꾸러미
 모두: all
 ndërtoj_sistem: build
 zbatoj_komandë: run
 시험: test
-통신: network
+Komunikimi: network
 desktop_Pamja: desktop
 IMAGE_VALUE: image
 개발꾸러미: sdk

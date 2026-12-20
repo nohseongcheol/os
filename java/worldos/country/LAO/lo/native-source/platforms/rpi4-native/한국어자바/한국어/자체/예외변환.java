@@ -6,10 +6,10 @@ final class 예외변환 {
     private 예외변환() {}
     public static ໄອ_ໂອ_ຂໍ້ຍົກເວັ້ນ ໄອ_ໂອ(java.io.IOException ຂໍ້ຜິດພາດ) {
         if (ຂໍ້ຜິດພາດ instanceof ໄອ_ໂອ_ຂໍ້ຍົກເວັ້ນ) return (ໄອ_ໂອ_ຂໍ້ຍົກເວັ້ນ)ຂໍ້ຜິດພາດ;
-        if (ຂໍ້ຜິດພາດ instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("통신 대기시간을 넘었습니다.");
+        if (ຂໍ້ຜິດພາດ instanceof java.net.SocketTimeoutException) return new 대기시간초과예외("ການຕິດຕໍ່ 대기시간을 넘었습니다.");
         if (ຂໍ້ຜິດພາດ instanceof java.net.UnknownHostException) return new ອີເມວ_ຄົ້ນຫາ_ຂໍ້ຍົກເວັ້ນ("주소를 확인할 수 없습니다. 현재는 숫자로 된 IPv4 주소를 사용하십시오.");
         if (ຂໍ້ຜິດພາດ instanceof java.io.FileNotFoundException) return new 파일없음예외("파일을 ຖັນ_ຄ່າ 수 없습니다.");
-        if (ຂໍ້ຜິດພາດ instanceof java.net.SocketException) return new 통신예외("통신 ເຊື່ອມຕໍ່ 작업 ຫຼົ້ມເຫຼວ_ຄ່າ: " + ຂໍ້ຜິດພາດ.getMessage());
+        if (ຂໍ້ຜິດພາດ instanceof java.net.SocketException) return new 통신예외("ການຕິດຕໍ່ ເຊື່ອມຕໍ່ 작업 ຫຼົ້ມເຫຼວ_ຄ່າ: " + ຂໍ້ຜິດພາດ.getMessage());
         return new ໄອ_ໂອ_ຂໍ້ຍົກເວັ້ນ("ໄອ_ໂອ 작업 ຫຼົ້ມເຫຼວ_ຄ່າ: " + ຂໍ້ຜິດພາດ.getMessage());
     }
     public static RuntimeException ປະ_ຕິ_ບັດ_ຄໍາສັ່ງ(RuntimeException ຂໍ້ຜິດພາດ) {

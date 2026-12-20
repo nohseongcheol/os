@@ -112,9 +112,9 @@ static int ЖОЛ(машина_Сөз объект_Шилтемелер, char �
     while (완료량 < 항목수) {
         машина_Сөз 개수 = 항목수 - 완료량 < 256 ? 항목수 - 완료량 : 256;
         for (машина_Сөз 순번 = 0; 순번 < 개수; 순번++) берилмелер_тосмолоо[순번] = 첫째값[1 + 완료량 + 순번];
-        intptr_t 결과 = 호출(1, файл_тутка, (машина_Сөз)берилмелер_тосмолоо, 개수);
-        if (결과 <= 0) { курал_жабуу(файл_тутка); return (uint32_t)(결과 ? 결과 : -5); }
-        완료량 += 결과;
+        intptr_t натыйжа = 호출(1, файл_тутка, (машина_Сөз)берилмелер_тосмолоо, 개수);
+        if (натыйжа <= 0) { курал_жабуу(файл_тутка); return (uint32_t)(натыйжа ? натыйжа : -5); }
+        완료량 += натыйжа;
     }
     курал_жабуу(файл_тутка); return 항목수;
 }
@@ -158,9 +158,9 @@ int Баштоо_колдонуучу_програм(int ыкма_режим) {
         }
         꾸러미사용중 = 1;
     }
-    int 결과 = 자바진입();
+    int натыйжа = 자바진입();
     if (대기중짝글자) символ_a5317f02(0xfffd);
-    return 결과;
+    return натыйжа;
 }
 
 // UDP는 자체 커널의 SVC를 통과하며 현재 127.0.0.1만 제공한다.
@@ -195,8 +195,8 @@ static uint32_t 바이트순서뒤집기(uint32_t 개수) { return (개수>>24)|
     struct 자바주소 첫째값 = 전문주소(접속번호); 첫째값.дарек = 바이트순서뒤집기(дарек);
     uint32_t Жүргүзүү = 호출(7, 0, 0, 0);
     for (;;) {
-        intptr_t 결과 = 호출(37, файл_тутка, (машина_Сөз)&첫째값, sizeof(첫째값));
-        if (결과 != -115) return (uint32_t)결과;
+        intptr_t натыйжа = 호출(37, файл_тутка, (машина_Сөз)&첫째값, sizeof(첫째값));
+        if (натыйжа != -115) return (uint32_t)натыйжа;
         if ((uint32_t)(호출(7, 0, 0, 0) - Жүргүзүү) >= 1000) return (uint32_t)-110;
     }
 }
@@ -238,3 +238,28 @@ static uint32_t 바이트순서뒤집기(uint32_t 개수) { return (개수>>24)|
     for(машина_Сөз 순번=0;순번<개수;순번++){unsigned символ_коддоо=원본주소[순번+1];if(символ_коддоо>=0xd800&&символ_коддоо<=0xdbff&&순번+1<개수){unsigned 낮은값=원본주소[++순번+1];if(낮은값<0xdc00||낮은값>0xdfff)return (uint32_t)-22;символ_коддоо=0x10000+((символ_коддоо-0xd800)<<10)+낮은값-0xdc00;}if(항목수==127)return (uint32_t)-22;берилмелер[항목수++]=символ_коддоо;}
     return (uint32_t)사용자호출(21,аныктагыч_маани,(машина_Сөз)берилмелер,항목수,0,0,0);
 }
+
+extern __typeof__(курал_ТУТАШУУ) tool_connect __attribute__((alias("курал_ТУТАШУУ")));
+extern __typeof__(курал_агым) tool_stream __attribute__((alias("курал_агым")));
+extern __typeof__(курал_аргумент) tool_argument __attribute__((alias("курал_аргумент")));
+extern __typeof__(курал_ачуу) tool_open __attribute__((alias("курал_ачуу")));
+extern __typeof__(курал_графикалык_колдонуучу_интерфейси) tool_gui __attribute__((alias("курал_графикалык_колдонуучу_интерфейси")));
+extern __typeof__(курал_графикалык_колдонуучу_интерфейси_СМС) tool_gui_text __attribute__((alias("курал_графикалык_колдонуучу_интерфейси_СМС")));
+extern __typeof__(курал_жабуу) tool_close __attribute__((alias("курал_жабуу")));
+extern __typeof__(курал_жазуу) tool_write __attribute__((alias("курал_жазуу")));
+extern __typeof__(курал_жазуу_байт) tool_write_byte __attribute__((alias("курал_жазуу_байт")));
+extern __typeof__(курал_символ) tool_character __attribute__((alias("курал_символ")));
+extern __typeof__(도구밀리초) tool_millis __attribute__((alias("도구밀리초")));
+extern __typeof__(도구바이트읽기) tool_read_byte __attribute__((alias("도구바이트읽기")));
+extern __typeof__(도구분류) tool_kind __attribute__((alias("도구분류")));
+extern __typeof__(도구사각형) tool_rectangle __attribute__((alias("도구사각형")));
+extern __typeof__(도구인수개수) tool_argc __attribute__((alias("도구인수개수")));
+extern __typeof__(도구읽기) tool_read __attribute__((alias("도구읽기")));
+extern __typeof__(도구전문받기) tool_udp_recv __attribute__((alias("도구전문받기")));
+extern __typeof__(도구전문보내기) tool_udp_send __attribute__((alias("도구전문보내기")));
+extern __typeof__(도구전문열기) tool_udp_open __attribute__((alias("도구전문열기")));
+extern __typeof__(도구전문접속번호) tool_udp_port __attribute__((alias("도구전문접속번호")));
+extern __typeof__(도구전문주소보내기) tool_udp_send_address __attribute__((alias("도구전문주소보내기")));
+extern __typeof__(도구출력) tool_print __attribute__((alias("도구출력")));
+extern __typeof__(도구화면기다리기) tool_graphics_wait __attribute__((alias("도구화면기다리기")));
+extern __typeof__(커널중단) kernel_panic __attribute__((alias("커널중단")));

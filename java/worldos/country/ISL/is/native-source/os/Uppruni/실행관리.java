@@ -35,13 +35,13 @@ public final class 실행관리 {
         }
     }
 
-    static int FIND_færsla(int[] 입력, int Keyra_2, int lengd_VALUE) {
+    static int FIND_færsla(int[] Inntak, int Keyra_2, int lengd_VALUE) {
         if (lengd_VALUE <= 0 || lengd_VALUE >= 16) return 0;
         for (int INDEX = 0; INDEX < Hópur_COUNT(); INDEX++) {
             int færsla_VALUE = tæki_VALUE.실행묶음() + 8 + INDEX * 24;
             boolean 같음 = tæki_VALUE.기억읽기(færsla_VALUE + lengd_VALUE) == 0;
             for (int stafur_VALUE = 0; stafur_VALUE < lengd_VALUE; stafur_VALUE++)
-                if (입력[Keyra_2 + stafur_VALUE] != tæki_VALUE.기억읽기(færsla_VALUE + stafur_VALUE)) 같음 = false;
+                if (Inntak[Keyra_2 + stafur_VALUE] != tæki_VALUE.기억읽기(færsla_VALUE + stafur_VALUE)) 같음 = false;
             if (같음) return færsla_VALUE;
         }
         return 0;
@@ -59,9 +59,9 @@ public final class 실행관리 {
         boolean 실행가능 = false;
         for (int INDEX = 0; INDEX < vara_COUNT; INDEX++) {
             int LOOKUP_tafla = Skrá + tafla_staða + INDEX * 32;
-            int 종류 = númer(LOOKUP_tafla);
-            if (종류 == 2 || 종류 == 3) return -8; // 동적 Tengjast/þáttari_48ee4b1b 미지원
-            if (종류 != 1) continue;
+            int stíll = númer(LOOKUP_tafla);
+            if (stíll == 2 || stíll == 3) return -8; // 동적 Tengjast/þáttari_48ee4b1b 미지원
+            if (stíll != 1) continue;
             int Staðsetning = númer(LOOKUP_tafla + 4), slóð = númer(LOOKUP_tafla + 8), skrá_breyta_stærð = númer(LOOKUP_tafla + 16), Minni_breyta_stærð = númer(LOOKUP_tafla + 20);
             int stilla_VALUE = númer(LOOKUP_tafla + 28);
             if (slóð < Opna_notandi_forrit || slóð >= mynd_ljúka_slóð || Minni_breyta_stærð < 0 || Minni_breyta_stærð > mynd_ljúka_slóð - slóð
@@ -78,11 +78,11 @@ public final class 실행관리 {
         return 실행가능 ? færsla_P_VALUE : -8;
     }
 
-    static int keyra_skipun(int[] 입력, int Keyra_2, int lengd_VALUE) {
-        while (Keyra_2 < lengd_VALUE && 입력[Keyra_2] == ' ') Keyra_2++;
+    static int keyra_skipun(int[] Inntak, int Keyra_2, int lengd_VALUE) {
+        while (Keyra_2 < lengd_VALUE && Inntak[Keyra_2] == ' ') Keyra_2++;
         int 끝 = Keyra_2;
-        while (끝 < lengd_VALUE && 입력[끝] != ' ') 끝++;
-        int færsla_VALUE = FIND_færsla(입력, Keyra_2, 끝 - Keyra_2);
+        while (끝 < lengd_VALUE && Inntak[끝] != ' ') 끝++;
+        int færsla_VALUE = FIND_færsla(Inntak, Keyra_2, 끝 - Keyra_2);
         if (færsla_VALUE == 0) return -2;
         int Staðsetning = númer(færsla_VALUE + 16), Stærð = númer(færsla_VALUE + 20);
         if (Staðsetning < 8 + Hópur_COUNT() * 24 || Stærð < 52 || Staðsetning > tæki_VALUE.실행묶음크기() - Stærð) return -8;
@@ -100,14 +100,14 @@ public final class 실행관리 {
         frumbreyta_COUNT = 0;
         int Store_VALUE = frumbreyta_Opna;
         while (끝 < lengd_VALUE) {
-            while (끝 < lengd_VALUE && 입력[끝] == ' ') 끝++;
+            while (끝 < lengd_VALUE && Inntak[끝] == ' ') 끝++;
             if (끝 == lengd_VALUE) break;
             if (frumbreyta_COUNT == frumbreyta_slóð.length) return -22;
             Keyra_2 = 끝;
-            while (끝 < lengd_VALUE && 입력[끝] != ' ') 끝++;
+            while (끝 < lengd_VALUE && Inntak[끝] != ' ') 끝++;
             frumbreyta_slóð[frumbreyta_COUNT++] = Store_VALUE;
             skrifa_númer(Store_VALUE, 끝 - Keyra_2);
-            for (int stafur_VALUE = Keyra_2; stafur_VALUE < 끝; stafur_VALUE++) skrifa_númer(Store_VALUE + 4 + (stafur_VALUE - Keyra_2) * 4, 입력[stafur_VALUE]);
+            for (int stafur_VALUE = Keyra_2; stafur_VALUE < 끝; stafur_VALUE++) skrifa_númer(Store_VALUE + 4 + (stafur_VALUE - Keyra_2) * 4, Inntak[stafur_VALUE]);
             Store_VALUE += 4 + (끝 - Keyra_2) * 4;
         }
         Net_bunki.CLEAN_Ferli();

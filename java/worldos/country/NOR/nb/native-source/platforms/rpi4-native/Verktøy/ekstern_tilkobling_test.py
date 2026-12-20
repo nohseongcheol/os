@@ -49,8 +49,8 @@ def Kjør_2():
                     LOG_POST.extend(data)
             tråd_VERDI = threading.Thread(target=수집, daemon=True)
             tråd_VERDI.start()
-            def ventende_tilstand(ord_SMS, 처음=0, 제한=60):
-                끝 = time.monotonic() + 제한
+            def ventende_tilstand(ord_SMS, 처음=0, Grense=60):
+                끝 = time.monotonic() + Grense
                 while ord_SMS not in LOG_POST[처음:]:
                     if time.monotonic()>끝 or Prosess_VERDI.poll() is not None:
                         raise AssertionError('Missing '+repr(ord_SMS)+'\n'+LOG_POST[처음:].decode('utf-8','replace'))
@@ -120,9 +120,9 @@ def Kjør_2():
             def 정확히(Koble_til, nummer):
                 data=bytearray()
                 while len(data)<nummer:
-                    덩이=Koble_til.recv(nummer-len(data))
-                    if not 덩이: raise AssertionError('RFB EOF')
-                    data.extend(덩이)
+                    bit=Koble_til.recv(nummer-len(data))
+                    if not bit: raise AssertionError('RFB EOF')
+                    data.extend(bit)
                 return bytes(data)
             def skjermbilde_godkjenning(passord_VERDI):
                 Koble_til=socket.create_connection(('127.0.0.5',skjermbilde_port),10);Koble_til.settimeout(30)
@@ -139,22 +139,22 @@ def Kjør_2():
             rapport_VERDI['checks'].append('VNC incorrect password rejected')
             Koble_til,status_VERDI=skjermbilde_godkjenning(Innstillinger['vnc_password']);assert status_VERDI==0
             with Koble_til:
-                Koble_til.sendall(b'\x01');opprinnelig_tilstand=정확히(Koble_til,24);너비,높이=struct.unpack('!HH',opprinnelig_tilstand[:4]);Navn=정확히(Koble_til,struct.unpack('!I',opprinnelig_tilstand[20:24])[0])
-                assert (너비,높이)==(640,480) and b'jkoros native'==Navn
+                Koble_til.sendall(b'\x01');opprinnelig_tilstand=정확히(Koble_til,24);bredde,høyde=struct.unpack('!HH',opprinnelig_tilstand[:4]);Navn=정확히(Koble_til,struct.unpack('!I',opprinnelig_tilstand[20:24])[0])
+                assert (bredde,høyde)==(640,480) and b'jkoros native'==Navn
                 def skjermbilde(øke_trinnvis_trinn=0):
-                    Koble_til.sendall(struct.pack('!BBHHHH',3,øke_trinnvis_trinn,0,0,너비,높이));머리=정확히(Koble_til,4);nummer=struct.unpack('!H',머리[2:])[0];total_VERDI=0
-                    tegning_VERDI=bytearray(너비*높이*4)
+                    Koble_til.sendall(struct.pack('!BBHHHH',3,øke_trinnvis_trinn,0,0,bredde,høyde));머리=정확히(Koble_til,4);nummer=struct.unpack('!H',머리[2:])[0];total_VERDI=0
+                    tegning_VERDI=bytearray(bredde*høyde*4)
                     for _ in range(nummer):
-                        x_koordinat,Y_koordinat,영역너비,영역높이,metode_MODUS=struct.unpack('!HHHHi',정확히(Koble_til,12));assert metode_MODUS==0 and x_koordinat+영역너비<=너비 and Y_koordinat+영역높이<=높이
+                        x_koordinat,Y_koordinat,영역너비,영역높이,metode_MODUS=struct.unpack('!HHHHi',정확히(Koble_til,12));assert metode_MODUS==0 and x_koordinat+영역너비<=bredde and Y_koordinat+영역높이<=høyde
                         piksel=정확히(Koble_til,영역너비*영역높이*4);total_VERDI+=len(piksel)
-                        for Linje in range(영역높이):tegning_VERDI[((Y_koordinat+Linje)*너비+x_koordinat)*4:((Y_koordinat+Linje)*너비+x_koordinat+영역너비)*4]=piksel[Linje*영역너비*4:(Linje+1)*영역너비*4]
+                        for Linje in range(영역높이):tegning_VERDI[((Y_koordinat+Linje)*bredde+x_koordinat)*4:((Y_koordinat+Linje)*bredde+x_koordinat+영역너비)*4]=piksel[Linje*영역너비*4:(Linje+1)*영역너비*4]
                     if not øke_trinnvis_trinn:
                         from PIL import Image
-                        Image.frombytes('RGB',(너비,높이),bytes(tegning_VERDI),'raw','BGRX').save(str(Utgang/'native-vnc.png'))
+                        Image.frombytes('RGB',(bredde,høyde),bytes(tegning_VERDI),'raw','BGRX').save(str(Utgang/'native-vnc.png'))
                     return nummer,total_VERDI
-                nummer,total_VERDI=skjermbilde();assert nummer>0 and total_VERDI==너비*높이*4
+                nummer,total_VERDI=skjermbilde();assert nummer>0 and total_VERDI==bredde*høyde*4
                 rapport_VERDI['checks'].append('Native framebuffer RFB full update {} bytes'.format(total_VERDI))
-                nummer,total_VERDI=skjermbilde(1);assert total_VERDI<너비*높이*4
+                nummer,total_VERDI=skjermbilde(1);assert total_VERDI<bredde*høyde*4
                 rapport_VERDI['checks'].append('RFB incremental update')
                 처음=len(LOG_POST)
                 for tegn_VERDI in 'echo VNC_NATIVE_PASS\r':

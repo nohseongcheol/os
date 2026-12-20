@@ -8,7 +8,7 @@ from pathlib import Path
 Project_juur = Path(__file__).resolve().parents[1]
 구현 = _15_lähe.CDLL('/usr/lib/llvm-6.0/lib/libclang.so.1')
 class string_VALUE(_15_lähe.Structure): _fields_ = [('andmed',_15_lähe.c_void_p),('saade_VALUE',_15_lähe.c_uint)]
-class kursor_VALUE(_15_lähe.Structure): _fields_ = [('종류',_15_lähe.c_uint),('보조',_15_lähe.c_int),('andmed',_15_lähe.c_void_p*3)]
+class kursor_VALUE(_15_lähe.Structure): _fields_ = [('tüüp',_15_lähe.c_uint),('보조',_15_lähe.c_int),('andmed',_15_lähe.c_void_p*3)]
 class Asukoht(_15_lähe.Structure): _fields_ = [('andmed',_15_lähe.c_void_p*2),('nihe_VALUE',_15_lähe.c_uint)]
 def FUNCTION_VALUE(Nimi_2, tagasi_saatma_näitaja, *Argumendid):
     kirje_VALUE = getattr(구현, Nimi_2); kirje_VALUE.restype = tagasi_saatma_näitaja; kirje_VALUE.argtypes = list(Argumendid); return kirje_VALUE
@@ -74,12 +74,12 @@ def Täida_käsk():
         @방문형
         def 살피기(kirje_VALUE,ema_VALUE,andmed):
             Fail,nihe_VALUE,Joon = asukohaindeks(kirje_VALUE)
-            if Fail not in 소유파일: return 2 if kirje_VALUE.종류==300 else 1
+            if Fail not in 소유파일: return 2 if kirje_VALUE.tüüp==300 else 1
             낱말 = Tekst(tooma_nimetus(kirje_VALUE))
             if not 낱말 or any(ord(märk_VALUE)>127 for märk_VALUE in 낱말): return 2
-            if kirje_VALUE.종류 in (2,3,4,5,6,7,8,9,10,20,21,501):
+            if kirje_VALUE.tüüp in (2,3,4,5,6,7,8,9,10,20,21,501):
                 UNIQUE_VALUE = Tekst(UNIQUE_nimetus(kirje_VALUE)) or Fail+':'+str(nihe_VALUE)
-                선언들[UNIQUE_VALUE] = {'Fail':Fail,'nihe_VALUE':nihe_VALUE,'Joon':Joon,'종류':kirje_VALUE.종류,'Nimi_2':낱말,'Ühendu':연결종류(kirje_VALUE)}
+                선언들[UNIQUE_VALUE] = {'Fail':Fail,'nihe_VALUE':nihe_VALUE,'Joon':Joon,'tüüp':kirje_VALUE.tüüp,'Nimi_2':낱말,'Ühendu':연결종류(kirje_VALUE)}
                 참조들.append((Fail,nihe_VALUE,낱말,UNIQUE_VALUE))
             else:
                 viide = tooma_viide(kirje_VALUE)

@@ -8,7 +8,7 @@ ebenlereanya: `jkoros-rpi4-aarch64-349b52891a471c8e782da597`
 
 ## 배포물
 
-| Faịlụ | Ụhara(baịtị_valuu) | 설명 |
+| Faịlụ | Ụhara(baịtị_valuu) | Nkówá |
 |---|---:|---|
 | `dist/jkoros-rpi4-system.img.gz` | 1,218,093,871 | ọkpụ_valuu 시스템 wue_foto; bupute_Nchekwa 후 1,475,747,840 baịtị_valuu |
 | `dist/jkoros-user.img.gz` | 18,761,147 | 빈 òjìàrụ datà wue_foto; bupute_Nchekwa 후 4 GiB |
@@ -28,11 +28,11 @@ ARM64 게스트에서 직접 확인한 버전은 OpenJDK/Javac 25.0.4, Python 3.
 | Pi wue_foto 구조 | MBR 경계, FAT 부팅 파티션, Pi 펌웨어, ARM64 mkpụrụobī_kọmpùta_valuu, Pi 4 DTB, initramfs, SquashFS 및 di_ike_ọbọakwụkwọ | [image.json](build/verification/image.json) |
 | ARM64 JDK/JRE | 아카이브 해시와 ELF 아키텍처 검사, 부팅 후 두 런타임의 ǹdịnezie_datà mee_nnyemiwu | [런타임 ndekọ_NDEKỌ](dist/java-runtimes.json), [seed.log](build/verification/seed.log) |
 | 첫 부팅 | Wepụta_ọzi 전용 시스템, Java Faịlụ·Yunīkoòdù_valuu·예외·ihe_valuu·스레드·HTTP/TCP·njìmebe_nnwā_valuu 프로세스, Swing, CJK·아랍어·데바나가리 ọnụndèe_valuu, Python Faịlụ·스레드·소켓·가상환경·pip, GCC pthread | [seed.log](build/verification/seed.log) |
-| ARM64 mee_nnyemiwu Faịlụ 생성 | 게스트의 javac/GCC로 Java 프로그램을 ELF 실행기로 묶고 JRE를 동봉; 유효한 JAVA_HOME 없이 mee_nnyemiwu 성공 | [seed.log](build/verification/seed.log) |
+| ARM64 mee_nnyemiwu Faịlụ 생성 | 게스트의 javac/GCC로 Java 프로그램을 ELF 실행기로 묶고 JRE를 동봉; 유효한 JAVA_HOME 없이 mee_nnyemiwu Ọ́_gàrà_ǹkè_ọ́má | [seed.log](build/verification/seed.log) |
 | 재부팅 복원 | òjìàrụ datà, `/etc` Mwube, `/usr/local/bin` app_f5044b9b, APK로 설치한 tree, pip 패키지, Faịlụ 삭제 Ozi_Sistèm, 소유권, sudo, Java mee_nnyemiwu Faịlụ 유지 | [restore.log](build/verification/restore.log) |
 | 오프라인 홈 gàa_valuu | 기존 환경을 사용하지 않는 유지보수 부팅에서 `/user` 전체를 새 ext4 이미지에 `cp -a`로 ṅomie_valuu | [migrate.log](build/verification/migrate.log) |
 | gàa_valuu 후 부팅 | 새 datà 이미지로 부팅하여 재부팅 복원 항목을 다시 nkwàdo_eziokwū | [migrated-restore.log](build/verification/migrated-restore.log) |
-| 정상 pụọ_app 및 datà 무결성 | 일반 부팅 3회 모두 OverlayFS/datà njìarụ_valuu Wepụta_ọzi 전용 ngbanwụ_moòdù 성공; 원본·복사본 ext4의 `e2fsck -fn` pụọ_app 코드 0 | [원본 검사](build/verification/fsck-original.log), [복사본 검사](build/verification/fsck-migrated.log) |
+| 정상 pụọ_app 및 datà 무결성 | 일반 부팅 3회 모두 OverlayFS/datà njìarụ_valuu Wepụta_ọzi 전용 ngbanwụ_moòdù Ọ́_gàrà_ǹkè_ọ́má; 원본·복사본 ext4의 `e2fsck -fn` pụọ_app 코드 0 | [원본 검사](build/verification/fsck-original.log), [복사본 검사](build/verification/fsck-migrated.log) |
 
 네 NSOTANSO_valuu 부팅은 모두 QEMU `virt`, ARM64 Cortex-A72 TCG, RAM 2 GiB, vCPU 2개 환경에서 pụọ_app 코드 0으로 통과했다. [전체 부팅 결과와 ndekọ_valuu di_ike_ọbọakwụkwọ](build/verification/boot.json)
 
@@ -42,7 +42,7 @@ QEMU 가상 NIC의 DHCP àdreèsì 취득도 확인했다. HTTP/TCP 시험은 �
 
 ### QEMU 그래픽 mee_nnyemiwu 보완
 
-터미널 전용 실행에서 `인사.java`가 Swing 창을 만들 때 발생한 `HeadlessException`을 해결하기 위해 `make run`과 `make run-console`을 추가했다. 그래픽 실행은 bochs 가상 GPU, USB 키보드·태블릿, Xorg, 로컬 VNC를 사용한다. QEMU 전용 initramfs가 필요한 드라이버를 기존 루트 파일시스템에서 로딩한다. 배포 시스템 이미지와 base-id는 변경하지 않아 기존 òjìàrụ datà 이미지를 계속 사용할 수 있다.
+터미널 전용 실행에서 `인사.java`가 Swing 창을 만들 때 발생한 `HeadlessException`을 해결하기 위해 `make run`과 `make run-console`을 추가했다. 그래픽 실행은 bochs 가상 GPU, USB 키보드·태블릿, Xorg, 로컬 VNC를 사용한다. QEMU 전용 initramfs가 필요한 드라이버를 기존 루트 파일시스템에서 로딩한다. 배포 시스템 이미지와 base-id는 변경하지 않아 기존 òjìàrụ datà 이미지를 Gàá_n_íhú 사용할 수 있다.
 
 ǹdịnezie_datà Xorg/VNC 화면에서 한국어 Java òhèrèọrụ, Swing 시험 windò, 기존 이미지의 `인사.java` 창을 표시했다. VNC를 통한 USB 마우스 클릭과 키보드 입력이 Swing 이벤트로 전달되는 것도 확인했다. pụọ_app 시 시스템 OverlayFS와 datà 파일시스템의 Wepụta_ọzi 전용 전환을 확인했다. 이번 시험은 Xvfb를 사용하지 않는다.
 

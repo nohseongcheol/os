@@ -2,7 +2,7 @@
 
 대상은 `platforms/rpi4-native`의 자체 Java kākano_uara_0611a8a8, kaiwhakamahi JVM, C mīhini TŪHONO,
 TCP/UDP·FTP, C 번역기 이식부, MicroPython 이식부, hanga_pūnaha·kawe_tono·시험 도구다.
-`golang/worldos/나라/KOR/pūtake`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
+`golang/worldos/whenua/KOR/pūtake`의 원칙처럼 기능을 먼저 구분하고 이름을 정한다.
 x86 Java 커널과 공용 x86·ARM64 미리 번역기의 자체 선언도 명명 검사에 포함한다.
 Linux 실행판의 taurima Ngā_Utauta, OpenJDK 보조 Ngā_Utauta 및 외부 배포 pūtake_rākau 전체를
 한국어로 다시 작성했다는 뜻은 아니다.
@@ -11,7 +11,7 @@ Linux 실행판의 taurima Ngā_Utauta, OpenJDK 보조 Ngā_Utauta 및 외부 �
 
 - 명사는 자료의 역할을 나타낸다: `kōnae_raweke`, `상대접속번호`, `동적기억공간`, `papapātuhi`.
 - 함수는 행위를 나타낸다: `Pānuitia`, `Tuhia`, `Huaki`, `Kati`, `망주소묶기`, `whakahaere_kaupapa`.
-- TCP의 이어진 paita_uara 흐름과 UDP의 경계 있는 자료를 `hononga_d584d28a`와 `전문통로`로 구별한다.
+- TCP의 이어진 paita_uara 흐름과 UDP의 kotinga 있는 자료를 `hononga_d584d28a`와 `전문통로`로 구별한다.
 - 짧은 영어 변수도 쓰임에 따라 `roa_uara`, `raraunga_tūranga`, `Rapu_INDEX`, `반환값`으로 풀어 쓴다.
   순번·임시 산술값처럼 여러 역할에 재사용되는 변수는 `순번`, `첫째값`, `SECOND_uara`으로 구별한다.
 - 이름이 같아도 외부 구조체의 필드와 자체 변수는 별도로 분석한다.
@@ -44,7 +44,7 @@ Linux 실행판의 taurima Ngā_Utauta, OpenJDK 보조 Ngā_Utauta 및 외부 �
 | 구현 | Reo_Māori ara |
 |---|---|
 | kākano_uara_0611a8a8·anga·Kōnae apa_uara | `pūtake/*.java` |
-| kaiwhakamahi JVM | `kaiwhakamahi/자바/자바가상기계.java` |
+| kaiwhakamahi JVM | `kaiwhakamahi/Java/자바가상기계.java` |
 | ARM64 mīhini TŪHONO | `mīhini/*.c`, `부팅/` |
 | TCP·UDP·FTP | `whatunga_Huinga/whatunga_Huinga.c`, `whatunga_Huinga/kōnae_whakawhiti.c` |
 | C 번역기 이식 | `시언어번역기/` |
@@ -61,8 +61,8 @@ ara 이동은 Kōnae 대응표를 함께 본다. 기존 `tools/*.py`는 Reo_Māo
 ## 보존하는 SD Ingoa
 
 `public`, `class`, `int`는 예약어다. `String`, `main`, 배열의 `length`는 예약어가 아니다.
-현재 다섯 Java 예제는 `whakahaere()`·`실행인수`·Reo_Māori 화면/miro_uara API를 사용해
-예약어·리터럴 외의 식별자를 한국어로 작성한다. 화면/가닥은 표준 객체를
+현재 다섯 Java 예제는 `whakahaere()`·`실행인수`·Reo_Māori mata/miro_uara API를 사용해
+예약어·리터럴 외의 식별자를 한국어로 작성한다. mata/가닥은 표준 객체를
 감싸지 않고 자체 JVM에 직접 구현했다. 자세한 계약은 [Reo_Māori Java API](../한국어자바/PĀNUIMAI_eb81d7d9.md)를 본다.
 
 표준 javac는 aho_uara 리터럴에 `java.lang.String`, aho_uara 결합에 `StringBuilder`
@@ -156,7 +156,7 @@ Kōnae 이름은 주된 기능을 나타내고, TAUMAHI_uara 이름은 행동을
 | `profile`, `heap_words` | `실행대상`, `동적기억낱말수` | kākano_uara_0611a8a8·kaiwhakamahi 구분과 tiritiri_Rokiroki Pūmahara_uara 공간의 mīhini 낱말 수 |
 | `pc`, `op` | `tono_tūranga`, `명령번호` | 바이트코드에서의 위치와 수행할 명령의 INDEX |
 | `x`, `y`, `w`, `h` | `taunga_x`, `세로좌표`, `영역너비`, `영역높이` | mamao_uara 화면의 위치와 직사각형 rahi |
-| `p`, `n`, `i`, `j` | `raraunga_tūranga`, `uara`, `순번`, `안쪽순번` | mamao_uara 화면 raraunga·mati_uara·whitiauau_uara tūranga_INDEX; 파일별 기능을 확인해 적용 |
+| `p`, `n`, `i`, `j` | `raraunga_tūranga`, `uara`, `순번`, `안쪽순번` | mamao_uara mata raraunga·mati_uara·whitiauau_uara tūranga_INDEX; 파일별 기능을 확인해 적용 |
 | `aot_heap_info`, `__stack_top` | `미리번역기억조회`, `커널쌓임공간끝` | mīhini TŪHONO 규약을 유지하면서 자체 소스에서 사용하는 Ingoa |
 | `앞캐리지` | `앞줄복귀` | 앞서 받은 문자가 줄복귀였는지 기억하여 중복 줄바꿈을 막음 |
 

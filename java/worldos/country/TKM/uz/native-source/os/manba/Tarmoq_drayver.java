@@ -31,9 +31,9 @@ public final class Tarmoq_drayver {
 
     static boolean Tashlamoq_VALUE() {
         qurilma_VALUE.입출력바이트쓰기(입출력기준주소 + 0x37, 0x10);
-        int Bajarish = qurilma_VALUE.밀리초();
+        int Bajarish = qurilma_VALUE.millisoniya();
         while ((qurilma_VALUE.입출력바이트읽기(입출력기준주소 + 0x37) & 0x10) != 0)
-            if (qurilma_VALUE.밀리초() - Bajarish > 100) return false;
+            if (qurilma_VALUE.millisoniya() - Bajarish > 100) return false;
         수신위치 = 0; 송신칸 = 0;
         qurilma_VALUE.입출력정수쓰기(입출력기준주소 + 0x30, qurilma_VALUE.Tarmoq_Xotira());
         for (int INDEX = 0; INDEX < 4; INDEX++) qurilma_VALUE.입출력정수쓰기(입출력기준주소 + 0x20 + INDEX * 4, qurilma_VALUE.Tarmoq_Xotira() + 12288);
@@ -49,16 +49,16 @@ public final class Tarmoq_drayver {
         if (입출력기준주소 == 0) return -19;
         if (uzunlik_VALUE < 14 || uzunlik_VALUE > 1514) return -90;
         int holat_port = 입출력기준주소 + 0x10 + 송신칸 * 4;
-        int Bajarish = qurilma_VALUE.밀리초();
+        int Bajarish = qurilma_VALUE.millisoniya();
         while ((qurilma_VALUE.입출력정수읽기(holat_port) & 0x2000) == 0)
-            if (qurilma_VALUE.밀리초() - Bajarish > 100) return -110;
+            if (qurilma_VALUE.millisoniya() - Bajarish > 100) return -110;
         int Hajmi = uzunlik_VALUE < 60 ? 60 : uzunlik_VALUE;
         for (int INDEX = 0; INDEX < Hajmi; INDEX++)
             qurilma_VALUE.yozmoq_Xotira(qurilma_VALUE.Tarmoq_Xotira() + 12288 + INDEX, INDEX < uzunlik_VALUE ? ma_lumotlar[INDEX] : 0);
         qurilma_VALUE.입출력정수쓰기(holat_port, Hajmi | 0x00080000);
-        Bajarish = qurilma_VALUE.밀리초();
+        Bajarish = qurilma_VALUE.millisoniya();
         while ((qurilma_VALUE.입출력정수읽기(holat_port) & 0xe0008000) == 0)
-            if (qurilma_VALUE.밀리초() - Bajarish > 100) return -110;
+            if (qurilma_VALUE.millisoniya() - Bajarish > 100) return -110;
         if ((qurilma_VALUE.입출력정수읽기(holat_port) & 0x8000) == 0) { xato_COUNT++; return -5; }
         송신칸 = (송신칸 + 1) & 3;
         송신수++;

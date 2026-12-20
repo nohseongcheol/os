@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""배포 자료만으로 LGPL 재연결과 수정한 TinyCC의 իրական_տվյալ 게스트 실행을 검사한다."""
+"""Բաշխում 자료만으로 LGPL 재연결과 수정한 TinyCC의 իրական_տվյալ 게스트 실행을 검사한다."""
 import argparse
 import hashlib
 import json
@@ -15,7 +15,7 @@ from կատարել_հրաման import արձակել_արմատ, Հրահան�
 def Գործարկել():
     해석기 = argparse.ArgumentParser(description=__doc__)
     해석기.add_argument('--sdk', type=Path, default=արձակել_արմատ.parent / 'rpi4/build/rootfs')
-    인수 = 해석기.parse_args()
+    արգումենտ = 해석기.parse_args()
     Ելք = արձակել_արմատ / 'build/verification/cosl-relink'
     Ելք.mkdir(parents=True, exist_ok=True)
     զեկույց_արժեք = {'passed': False, 'physical_board_tested': False, 'checks': [],
@@ -41,7 +41,7 @@ def Գործարկել():
             Դիրք = '    tcc_set_lib_path(s, CONFIG_TCCDIR);'
             assert հիմնական_գրվածք.count(Դիրք) == 1
             번역기.write_text(հիմնական_գրվածք.replace(Դիրք, Դիրք + '\n    tcc_define_symbol(s, "JKOROS_RELINK_TEST", "2026");'))
-            재연결('modified-tinycc.log', ['--tinycc', '--sdk', str(인수.sdk.resolve()),
+            재연결('modified-tinycc.log', ['--tinycc', '--sdk', str(արգումենտ.sdk.resolve()),
                                          '--libassh-archive', 'build/relinked/libassh.a'])
             նկար_արժեք = ԱՂԲՅՈՒՐ / 'build/relinked/kernel8.img'
             զեկույց_արժեք['modified_kernel_sha256'] = hashlib.sha256(նկար_արժեք.read_bytes()).hexdigest()

@@ -28,8 +28,8 @@ def ihuriro():
             def kwandika_Amagenamiterere(amakurushingiro):
                 Amagenamiterere_dosiye.write_text(json.dumps(amakurushingiro, ensure_ascii=False) + '\n')
                 Amagenamiterere_dosiye.chmod(0o600)
-            def gusuzuma_Amagenamiterere(insomamabwiriza, 화면):
-                kwandika_Amagenamiterere({'user': 'user', 'ssh_password': insomamabwiriza, 'vnc_password': 화면})
+            def gusuzuma_Amagenamiterere(insomamabwiriza, Ikirahuri):
+                kwandika_Amagenamiterere({'user': 'user', 'ssh_password': insomamabwiriza, 'vnc_password': Ikirahuri})
                 원본 = Amagenamiterere_dosiye.read_bytes()
                 Gutegura(시험터)
                 assert Amagenamiterere_dosiye.read_bytes() == 원본, 'Settings were rewritten'
@@ -37,9 +37,9 @@ def ihuriro():
                 일치 = re.search(r'화면암호\[\] = \{([^}]+)\}', 머리)
                 assert 일치 and len(일치.group(1).split(',')) == 8, 'Native VNC key must be eight bytes'
                 assert (Amagenamiterere_inzira / 'Umwirondoro.h').stat().st_mode & 0o777 == 0o600
-            for insomamabwiriza, 화면 in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
+            for insomamabwiriza, Ikirahuri in [('', ''), ('a', '1'), ('1234', '1234'), ('한글', '1234567'),
                               ('a' * 15, '12345678'), ('a' * 16, '123456789'), ('a' * 256, 'v' * 1024)]:
-                gusuzuma_Amagenamiterere(insomamabwiriza, 화면)
+                gusuzuma_Amagenamiterere(insomamabwiriza, Ikirahuri)
             raporo_agaciro['checks'].append('Configuration accepts empty, one-character, short, long and UTF-8 SSH passwords; VNC key has fixed storage')
             for guhindura_agaciro_16f64fe4, icyinjizwa_agaciro in [({'user': 'other'}, 'user'), ({'ssh_password': 1234}, 'ssh_password'),
                                ({'ssh_password': '한' * 86}, 'ssh_password'),
@@ -61,12 +61,12 @@ def ihuriro():
             def gukora_ibwiriza(인수, kubika_umurongo):
                 subprocess.run(list(map(str, 인수)), cwd=str(기준), stdout=kubika_umurongo,
                                stderr=subprocess.STDOUT, check=True, timeout=240)
-            for Izina, insomamabwiriza, 화면 in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
+            for Izina, insomamabwiriza, Ikirahuri in [('short', '1234', '1234'), ('long-vnc', 'x', 'abcdefgh-extra'), ('empty', '', '')]:
                 print('Password authentication case: ' + Izina, flush=True)
-                gusuzuma_Amagenamiterere(insomamabwiriza, 화면)
-                결과 = 출력 / Izina
-                결과.mkdir(exist_ok=True)
-                with (결과 / 'build.log').open('wb') as kubika_umurongo:
+                gusuzuma_Amagenamiterere(insomamabwiriza, Ikirahuri)
+                Igisubizo = 출력 / Izina
+                Igisubizo.mkdir(exist_ok=True)
+                with (Igisubizo / 'build.log').open('wb') as kubika_umurongo:
                     목적들 = []
                     for 원본 in sorted((기준 / 'kure_agaciro').glob('*.c')):
                         aho_ijya_agaciro = 시험터 / (원본.stem + '.o')
@@ -82,10 +82,10 @@ def ihuriro():
                          [kure_ipaki if Inzira == 'remote/libremote.a' else 기준 / 'build' / Inzira for Inzira in isomero] + ['--end-group'], kubika_umurongo)
                     gukora_ibwiriza([os.environ.get('ARM64_OBJCOPY', 'aarch64-linux-gnu-objcopy'), '-O', 'binary',
                          시험터 / 'kernel.elf', 시험터 / 'kernel8.img'], kubika_umurongo)
-                with (결과 / 'remote-test.log').open('wb') as kubika_umurongo:
+                with (Igisubizo / 'remote-test.log').open('wb') as kubika_umurongo:
                     gukora_ibwiriza(['python3', 기준 / 'Ibikoresho/원격접속시험.py', '--kernel', 시험터 / 'kernel8.img',
-                         '--access', Amagenamiterere_dosiye, '--output', 결과], kubika_umurongo)
-                kwemeza = json.loads((결과 / 'report.json').read_text())
+                         '--access', Amagenamiterere_dosiye, '--output', Igisubizo], kubika_umurongo)
+                kwemeza = json.loads((Igisubizo / 'report.json').read_text())
                 assert kwemeza['passed']
                 raporo_agaciro['checks'].append(Izina + ': actual OpenSSH authentication/exec and VNC authentication/framebuffer/input passed; wrong passwords rejected')
         raporo_agaciro['passed'] = True

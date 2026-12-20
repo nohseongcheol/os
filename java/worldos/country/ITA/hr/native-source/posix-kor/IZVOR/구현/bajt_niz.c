@@ -1,7 +1,7 @@
 #include <string.h>
 #include <stdio.h>
 #include <unistd.h>
-size_t strlen(const char *niz_VALUE) { size_t 길이 = 0; while (niz_VALUE[길이]) 길이++; return 길이; }
+size_t strlen(const char *niz_VALUE) { size_t duljina = 0; while (niz_VALUE[duljina]) duljina++; return duljina; }
 int strcmp(const char *prednja_VALUE, const char *TRAG_VALUE) {
     while (*prednja_VALUE && *prednja_VALUE == *TRAG_VALUE) { prednja_VALUE++; TRAG_VALUE++; }
     return (unsigned char)*prednja_VALUE - (unsigned char)*TRAG_VALUE;
@@ -23,7 +23,7 @@ void *memset(void *odredište_VALUE, int VALUE, size_t bajt_COUNT) {
 }
 int putchar(int 문자) { unsigned char VALUE = 문자; return write(1, &VALUE, 1) == 1 ? VALUE : EOF; }
 int puts(const char *niz_VALUE) {
-    size_t 길이 = strlen(niz_VALUE), Položaj = 0;
-    while (Položaj < 길이) { ssize_t REZULTAT = write(1, niz_VALUE + Položaj, 길이 - Položaj); if (REZULTAT <= 0) return EOF; Položaj += REZULTAT; }
+    size_t duljina = strlen(niz_VALUE), Položaj = 0;
+    while (Položaj < duljina) { ssize_t REZULTAT = write(1, niz_VALUE + Položaj, duljina - Položaj); if (REZULTAT <= 0) return EOF; Položaj += REZULTAT; }
     return putchar('\n') == EOF ? EOF : 0;
 }

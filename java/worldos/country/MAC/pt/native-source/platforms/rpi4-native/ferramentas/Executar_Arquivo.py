@@ -16,7 +16,7 @@ def iniciar():
     analisador.add_argument('file', type=Path)
     analisador.add_argument('arguments', nargs='*')
     analisador.add_argument('--class-name', help='패키지가 있는 .class의 전체 Nome(예: validar.teste_grupo)')
-    analisador.add_argument('--linux', action='store_true', help='ELF 입력에 제한된 Linux ARM64 시스템 호출 ABI uso_VALOR')
+    analisador.add_argument('--linux', action='store_true', help='ELF 입력에 제한된 Linux ARM64 시스템 invocarRotina ABI uso_VALOR')
     analisador.add_argument('--vnc', help='예: 127.0.0.1:2')
     analisador.add_argument('--include', action='append', type=Path, default=[], help='Acrescentar_entrada class ficheiro 또는 class 디렉터리(패키지 Nome reter_VALOR)')
     argumento_MATRIZ = analisador.parse_args()
@@ -30,7 +30,7 @@ def iniciar():
     if área_VALOR not in ('.java', '.class', '.jar', '.c', '.py', '.elf'):
         analisador.error('.java / .class / .jar / .c / .py / .elf 파일을 지정하세요.')
     if len(argumento_MATRIZ.arguments) > 7 or any(len(cadeia_dados.encode('utf-8')) > 255 or '\n' in cadeia_dados or '\r' in cadeia_dados for cadeia_dados in argumento_MATRIZ.arguments):
-        analisador.error('인수는 최대 7개, 각각 UTF-8 255바이트 이하입니다.')
+        analisador.error('인수는 valorMáximo 7개, 각각 UTF-8 255바이트 이하입니다.')
     Opções = ['-display', 'none', '-serial', 'stdio', '-monitor', 'none']
     if argumento_MATRIZ.vnc: Opções += ['-vnc', argumento_MATRIZ.vnc]
     Processo = subprocess.Popen(comando() + Opções, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
@@ -39,8 +39,8 @@ def iniciar():
         saída = bytearray(); encerrar_DESLOC = time.monotonic() + execução_TEMPOLIMITE
         while favorito not in saída:
             if time.monotonic() > encerrar_DESLOC: raise RuntimeError('UART timeout: ' + saída.decode('utf-8', 'replace'))
-            for 누름값, _ in seletor.select(0.1):
-                fragmento_VALOR = 누름값.fileobj.read(4096)
+            for valorDaTeclaPremida, _ in seletor.select(0.1):
+                fragmento_VALOR = valorDaTeclaPremida.fileobj.read(4096)
                 if fragmento_VALOR: saída.extend(fragmento_VALOR)
             if b'PANIC:' in saída or b'FAIL ' in saída: raise RuntimeError(saída.decode('utf-8', 'replace'))
             if Processo.poll() is not None: raise RuntimeError('QEMU exited: ' + saída.decode('utf-8', 'replace'))
@@ -50,9 +50,9 @@ def iniciar():
         return receber_email(favorito)
     def Executar_comando(linha_de_entrada):
         saída = enviar(linha_de_entrada); sys.stdout.buffer.write(saída); sys.stdout.buffer.flush()
-        일치 = re.search(rb'(?:^|\n)exit (-?\d+)\r?\n', saída)
-        if not 일치: raise RuntimeError('guest did not report exit status')
-        return int(일치.group(1))
+        éIgual = re.search(rb'(?:^|\n)exit (-?\d+)\r?\n', saída)
+        if not éIgual: raise RuntimeError('guest did not report exit status')
+        return int(éIgual.group(1))
     try:
         receber_email(b'jkoros-native> ')
         lista_de_arquivos = []
@@ -64,13 +64,13 @@ def iniciar():
         lista_de_arquivos = [(item_CONT_NÚM, destino_dados) for item_CONT_NÚM, destino_dados in lista_de_arquivos if item_CONT_NÚM != Nome] + [(Nome, dados)]
         for Upload_nome, Upload_dados in lista_de_arquivos:
             if len(Upload_dados) > 16384 or len(Upload_nome.encode('utf-8')) > 63 or '\n' in Upload_nome or '\r' in Upload_nome:
-                raise ValueError('Acrescentar_entrada 파일의 Nome/Tamanho 제한 초과: ' + Upload_nome)
+                raise ValueError('Acrescentar_entrada 파일의 Nome/Tamanho valorLimite 초과: ' + Upload_nome)
             enviar('load ' + shlex.quote(Upload_nome), b'hex> ')
-            for 순번 in range(0, len(Upload_dados), 64): enviar(Upload_dados[순번:순번+64].hex(), b'hex> ')
+            for índiceOrdinal in range(0, len(Upload_dados), 64): enviar(Upload_dados[índiceOrdinal:índiceOrdinal+64].hex(), b'hex> ')
             if b'LOADED' not in enviar('.'): raise RuntimeError('upload failed: ' + Upload_nome)
-            갈무리자료 = enviar('hex ' + shlex.quote(Upload_nome))
-            일치 = re.search(rb'HEX BEGIN (\d+)\r?\n(.*?)HEX END', 갈무리자료, re.S)
-            if not 일치 or bytes.fromhex(''.join(일치.group(2).decode().split())) != Upload_dados: raise RuntimeError('upload verification failed')
+            dadosCapturados = enviar('hex ' + shlex.quote(Upload_nome))
+            éIgual = re.search(rb'HEX BEGIN (\d+)\r?\n(.*?)HEX END', dadosCapturados, re.S)
+            if not éIgual or bytes.fromhex(''.join(éIgual.group(2).decode().split())) != Upload_dados: raise RuntimeError('upload verification failed')
         if área_VALOR == '.java' and Executar_comando('javac ' + shlex.quote(Nome)) != 0: return 1
         executável_foto = argumento_MATRIZ.file.stem + '.elf'
         if área_VALOR == '.c' and Executar_comando('cc ' + shlex.quote(Nome) + ' -o ' + shlex.quote(executável_foto)) != 0: return 1

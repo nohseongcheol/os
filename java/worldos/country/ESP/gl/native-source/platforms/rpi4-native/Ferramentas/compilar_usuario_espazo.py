@@ -29,12 +29,12 @@ def crear_usuario_espazo(raíz_camiño, repositorio_camiño, 시언어번역기,
         executar_comando([연결편집기, '-T', 원본자료 / 'Ligar_deseño.ld', '-z', 'max-page-size=4096', '-o', 출력결과 / (Nome + '.elf'),
              출력결과 / 'start.o', 출력결과 / 'runtime.o', 출력결과 / (Nome + '.o'), compilar_camiño / 'libposix-kor-user.a'])
     자바라이브러리만들기(raíz_camiño, executar_comando)
-    # 기존 자체 Java 컴파일러/JVM을 별도의 EL0 ELF로 재사용한다.
+    # 기존 자체 Java Compilador/JVM을 별도의 EL0 ELF로 재사용한다.
     with tempfile.TemporaryDirectory(prefix='java-tools-', dir=str(compilar_camiño)) as 작업경로:
         Clase_camiño = Path(작업경로)
         executar_comando(['javac', '--release', '8', '-encoding', 'UTF-8', '-proc:none',
              '-classpath', Clase_camiño, '-sourcepath', Clase_camiño, '-d', Clase_camiño] +
-            [datos_cargo for datos_cargo in sorted((repositorio_camiño / 'os/usuario/자바').glob('*.java')) if datos_cargo.name != '자바가상기계.java'] + sorted((원본자료 / '자바').glob('*.java')))
+            [datos_cargo for datos_cargo in sorted((repositorio_camiño / 'os/usuario/Java').glob('*.java')) if datos_cargo.name != '자바가상기계.java'] + sorted((원본자료 / 'Java').glob('*.java')))
         executar_comando(['sh', repositorio_camiño / 'compiler/미리번역.sh', '--entry', 'ferramenta_introdución.Executar_2',
              '--profile', 'user', '--heap-words', '1048576', '-o', 출력결과 / 'java-tools.c'] + sorted(Clase_camiño.glob('*.class')))
     압축해제경로 = raíz_camiño / 'vendor/uzlib'

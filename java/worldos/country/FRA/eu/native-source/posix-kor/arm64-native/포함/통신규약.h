@@ -14,7 +14,7 @@ struct pk_in_addr { uint32_t s_addr; };
 struct pk_sockaddr_in { uint16_t sin_family, sin_port; struct pk_in_addr sin_addr; unsigned char sin_zero[8]; };
 
 /* Euskara 자료형은 makro_balio 별칭이 아닌 독립된 구조체다.
- * helbide(住所)는 도착할 곳, 갈래는 helbide sistema_eragile_balio, 전문(電文)은 경계 있는 통신 자료다. */
+ * helbide(住所)는 도착할 곳, 갈래는 helbide sistema_eragile_balio, 전문(電文)은 경계 있는 Komunikazioa 자료다. */
 enum sare_konstante {
     hodei_sorta = 2, Stream_sare = 1, 전문통신 = 2,
     Stream_garraio_protokolo = 6, 전문전송규약 = 17,
@@ -46,14 +46,14 @@ int KONEKTATU_sare(int amaiera_puntu, const struct 통신주소 *helbide, 통신
 int 통신연결기다리기(int amaiera_puntu, int Zain_ZENBATU);
 int onartu_sare_konexio(int amaiera_puntu, struct 통신주소 *helbide, 통신주소길이형 *luzera_balio);
 
-int pk_connect(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-int pk_listen(int fd, int backlog);
-int pk_accept(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_socket(int domain, int type, int protocol);
-int pk_bind(int fd, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_sendto(int fd, const void *buffer, size_t count, int flags, const struct pk_sockaddr *address, pk_socklen_t length);
-intptr_t pk_recvfrom(int fd, void *buffer, size_t count, int flags, struct pk_sockaddr *address, pk_socklen_t *length);
-int pk_getsockname(int fd, struct pk_sockaddr *address, pk_socklen_t *length);
+int pk_connect(int fd, const struct pk_sockaddr *helbide, pk_socklen_t luzera_balio);
+int pk_listen(int fd, int Zain_ZENBATU);
+int pk_accept(int fd, struct pk_sockaddr *helbide, pk_socklen_t *luzera_balio);
+int pk_socket(int helbide_sorta, int type, int transferitu_protokolo);
+int pk_bind(int fd, const struct pk_sockaddr *helbide, pk_socklen_t luzera_balio);
+intptr_t pk_sendto(int fd, const void *datuak, size_t byte_ZENBATU, int Ezarpenak, const struct pk_sockaddr *helbide, pk_socklen_t luzera_balio);
+intptr_t pk_recvfrom(int fd, void *datuak, size_t byte_ZENBATU, int Ezarpenak, struct pk_sockaddr *helbide, pk_socklen_t *luzera_balio);
+int pk_getsockname(int fd, struct pk_sockaddr *helbide, pk_socklen_t *luzera_balio);
 #ifdef __cplusplus
 }
 #endif
